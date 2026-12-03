@@ -711,7 +711,7 @@ $$
 
 <a id="mirror-arc-octant-angular-clock-common-slope"></a>
 
-**遮住前两对零点以后，钟计数的平均斜率和波动怎样变化？** `ARGUED` 对[两对零点的八次角权](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-positive-angular-two-nulls)，线性基准仍为 $X/\pi$。事实上，取任意固定、均值为一、有界变差的偶周期角权 $w$（周期 $2\pi$）。记 $C_w(X)$ 为既约分母不超过 $X$ 的正边界钟之加权和。则
+**遮住前两对零点以后，钟计数的平均斜率和波动怎样变化？** `ARGUED` 对[两对零点的八次角权](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L724)，线性基准仍为 $X/\pi$。事实上，取任意固定、均值为一、有界变差的偶周期角权 $w$（周期 $2\pi$）。记 $C_w(X)$ 为既约分母不超过 $X$ 的正边界钟之加权和。则
 
 $$
 C_w(X)=X/\pi+O\!\left((\|w\|_\infty+\operatorname{Var}(w))\sqrt X\log(2X)\right),\qquad X\ge2 .
@@ -730,7 +730,7 @@ $$
 
 <a id="mirror-arc-rational-angular-frame-averages"></a>
 
-**把观察标架转几次再作正权平均，能保证读回等权钟计数吗？** `MODEL` 保持有理边界点不动，将角响应 $w(4\alpha)$ 的探测器转过物理角 $\delta_j$，记录 $w(4\alpha-4\delta_j)$。容许权函数整体的标定初相未知。要求对每个均值为一、次数至多为 $d$ 的角响应，以及每个方向，都以同一组非负读数权恢复常数一。于是逐点恢复的等权计数也恢复了[被角向选择消去的零点信号](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-positive-angular-two-nulls)。
+**把观察标架转几次再作正权平均，能保证读回等权钟计数吗？** `MODEL` 保持有理边界点不动，将角响应 $w(4\alpha)$ 的探测器转过物理角 $\delta_j$，记录 $w(4\alpha-4\delta_j)$。容许权函数整体的标定初相未知。要求对每个均值为一、次数至多为 $d$ 的角响应，以及每个方向，都以同一组非负读数权恢复常数一。于是逐点恢复的等权计数也恢复了[被角向选择消去的零点信号](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L724)。
 
 `ARGUED` 记不同的有效节点为 $z_j=e^{4i\delta_j}$，正权为 $b_j$。判据是 $\sum b_j=1$ 且 $\sum b_jz_j^k=0$ 对 $1\le k\le d$ 成立。充分性来自有限傅里叶展开；必要性只需用带任意初相的非负测试权 $1+\cos(k\theta+\beta)$。负频率由共轭恢复。对任意实旋转角，最少需要 $d+1$ 次。事实上，函数 $1,z,\ldots,z^d$ 在该离散测度中有单位 Gram 矩阵，所以至少要有 $d+1$ 个节点；均匀正多边形达到此数。
 
@@ -773,17 +773,17 @@ $$
 
 <a id="mirror-arc-hexagram-prime-lapse-calibration"></a>
 
-**若 §38.18 的六十四卦门能到达的每只静止钟都同速，还能漏掉哪一片空间？** `MODEL` 在[正交光程无法测出共形钟速的模型](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-orthogonal-light-conformal-clock-rates)中，取
+**若 §38.18 的六十四卦门能到达的每只静止钟都同速，还能漏掉哪一片空间？** `MODEL` 在[正交光程无法测出共形钟速的模型](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L868)中，取
 
 $$
 V(n)=1+\eta n_1n_2n_3,\qquad |\eta|\le1 .
 $$
 
-由 $|n_1n_2n_3|\le1/(3\sqrt3)$，这是正钟速。由带符号旋子 $q=1$ 开始，卦门作 $q\mapsto lq\bar r$，把 $H(q)=qi\bar q/\|q\|^2$ 选为接收钟的位置。读同一路线上的两个相继脉冲，按两地静止钟的接收周期与发射周期之比记录 $V(H(q))/V(e_1)$。[原生卦门的六个有向轴](#mirror-pole-marking-hexagram-hours)
+由 $|n_1n_2n_3|\le1/(3\sqrt3)$，这是正钟速。由带符号旋子 $q=1$ 开始，卦门作 $q\mapsto lq\bar r$，把 $H(q)=qi\bar q/\|q\|^2$ 选为接收钟的位置。读同一路线上的两个相继脉冲，按两地静止钟的接收周期与发射周期之比记录 $V(H(q))/V(e_1)$。[原生卦门的六个有向轴](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-g-native-population-clock-calibration.md?plain=1#L951)
 
 `ARGUED` 任意多次卦门只产生赫维茨单位，它们的共轭作用由坐标循环置换与偶数次变号生成。因而从单位初值选出的接收钟只能在六个坐标轴端，全部给出周期比一。上述 $V$ 在整个四面体旋转群下也不变。对这种对称性的球面多项式，没有次数一或二的非恒定例子：偶数次变号消去一次项和全部混合二次项，循环置换给三个平方项相同系数，而球面上平方和为一。因此三次是可以隐藏此种对称钟差的最低次数。
 
-再允许[§30.6 的范数五素旋子](#mirror-arc-prime-throat-signed-octant-word)左乘，其六个轴向选项为 $1\pm2i,1\pm2j,1\pm2k$。即使前后免费插入任意卦门，单枚素旋子 $p$ 只能使末态成为 $h_1 p h_2$，其中 $h_1,h_2$ 是赫维茨单位。$h_2$ 先把被共轭的 $i$ 送到某个带符号坐标轴；$p$ 绕一个坐标轴旋转，所得向量至少有一个零坐标，$h_1$ 仍保留这项性质。这些钟依旧读一。
+再允许[§30.6 的范数五素旋子](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-g-native-population-clock-calibration.md?plain=1#L959)左乘，其六个轴向选项为 $1\pm2i,1\pm2j,1\pm2k$。即使前后免费插入任意卦门，单枚素旋子 $p$ 只能使末态成为 $h_1 p h_2$，其中 $h_1,h_2$ 是赫维茨单位。$h_2$ 先把被共轭的 $i$ 送到某个带符号坐标轴；$p$ 绕一个坐标轴旋转，所得向量至少有一个零坐标，$h_1$ 仍保留这项性质。这些钟依旧读一。
 
 两枚素旋子就足够。依次左乘 $1+2k$ 与 $1+2i$，得 $q=1+2i-4j+2k$，霍普夫位置为 $(-15,-12,16)/25$。那里相对于 $e_1$ 的脉冲周期比为 $1+(2880/15625)\eta$。只要 $\eta\ne0$，两步就使隐藏钟差显现，一步的下界说明它已最短。这里的门数计算的是把接收器指向指定位置的代价，脉冲时间在制备完成后测量。
 
@@ -861,7 +861,7 @@ $$
 
 <a id="mirror-arc-conformal-wave-propagation-and-cut"></a>
 
-**若传播在观察者的中间切面上拼接，共形钟速会被计算两次吗？** `MODEL` 在[正交光程实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-orthogonal-light-conformal-clock-rates)的三维时空 $g=V^2\bar g$ 上另设一台波动仪器。这次选无质量、共形耦合的标量场，$P_g=\Box_g-R_g/8$，$R_g$ 表示标量曲率。用推迟基本解表示脉冲响应，核按源处的时空体积元归一化。背景是无边界的全局双曲圆球柱，$V$ 为与时间无关的光滑正函数。该方程指定了相干传播的动力学。[共形标量场与推迟解的方法](https://arxiv.org/abs/0806.0803)
+**若传播在观察者的中间切面上拼接，共形钟速会被计算两次吗？** `MODEL` 在[正交光程实验](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L868)的三维时空 $g=V^2\bar g$ 上另设一台波动仪器。这次选无质量、共形耦合的标量场，$P_g=\Box_g-R_g/8$，$R_g$ 表示标量曲率。用推迟基本解表示脉冲响应，核按源处的时空体积元归一化。背景是无边界的全局双曲圆球柱，$V$ 为与时间无关的光滑正函数。该方程指定了相干传播的动力学。[共形标量场与推迟解的方法](https://arxiv.org/abs/0806.0803)
 
 `ARGUED` 写 $f=\log V$，以下内积和微分先按 $\bar g$ 取。由三维变换式 $\Box_g\phi=V^{-2}(\bar\Box\phi+\langle df,d\phi\rangle)$ 及 $R_g=V^{-2}(\bar R-4\bar\Box f-2\langle df,df\rangle)$，对乘积微分可得 $P_g(V^{-1/2}\psi)=V^{-5/2}P_{\bar g}\psi$。两度规有同样的因果支撑，体积元则乘 $V^3$，所以推迟核满足分布恒等式
 
@@ -878,92 +878,3 @@ J_g^a (n_g)_a\,d\Sigma_g=J_{\bar g}^a(n_{\bar g})_a\,d\Sigma_{\bar g}.
 $$
 
 在源时间支撑之后、探测窗之前取一张类空柯西面。令 $\phi$ 为源激发的推迟场，$\psi$ 为伴随探测源 $h$ 的超前场，故在切面以后 $P_g\phi=0,\ P_g\psi=h$。由 $\nabla_aJ^a=\phi P_g\psi-\psi P_g\phi$ 在未来半区积分，超前场在探测窗之后为零，于是以朝未来的单位法协向量计，$\int_\Sigma J^a(n_g)_a\,d\Sigma_g=\int\phi h\,d{\rm vol}_g$ 就是完整探测响应。可先对光滑源和探测包作此计算，再按核归一化取时间抹平的定点探测。后者的前向场相对基准在切面点 $z$ 多出 $V(a)^{-1/2}V(z)^{-1/2}$，后向场多出 $V(b)^{-1/2}V(z)^{-1/2}$。由逐点流关系，取同一窗口只留下公共端点因子 $(V(a)V(b))^{-1/2}$。窗口读数等于完整响应的条件是补集中净通量为零。这里明确选择了波方程、源与积分元，故可直接检验一次读完和中途切割后的比较。
-
-## 观测轴与门读数的依赖段落
-
-<a id="mirror-round-shell-one-two-orthogonal-same-clocks"></a>
-
-**能否在同一个紧致三维球面上实际画出一次与两次正交转弯，使两路同长、同钟，末端的普通指针也重合？** `MODEL` 在单位 $S^3$ 内取全测地的单位 $S^2$，用余纬 $\chi$ 与经度 $\phi$ 表示。允许走经线和纬线圆弧，接点处连续进行空间平行输运。取
-$$
-c=\arcsin(3/5),\qquad b=\pi-\arcsin(4/5),\qquad a=c+\pi/7,\qquad \theta=10\pi/7 .
-$$
-有 $0<c<a<b<\pi$。两路从 $(a,0)$ 出发，以 $(b,\theta)$ 为终点。甲沿经线走到 $b$，再沿纬线扫过 $\theta$，只转一个直角。乙先反向沿经线走到 $c$，再沿纬线扫过 $\theta$，最后沿经线走到 $b$，共转两个直角。两路的初始速度方向可以区分它们。
-
-`ARGUED` 甲的长度是 $b-a+(4/5)\theta$，乙的长度是 $a-c+(3/5)\theta+b-c$，两式都等于 $L=b-c+\pi$。在时间与圆球空间的超静态直积模型内，两路均以 $3/5$ 的速率行进，光速取一，则两只钟同时在 $T=5L/3$ 抵达，固有时同为 $4L/3$。每个只耦合这项固有时的相同零点相位读数也相等。
-
-平行指针沿经线相对极坐标正交标架的转角为零，沿一条纬线则为 $-\cos\chi\,d\phi$。甲减乙的累计转角为 $\theta(\cos c-\cos b)=2\pi$，故有向量标架的整个末端输运相同。此 $S^2$ 在 $S^3$ 内的单位法向沿两路也平行。在覆盖这两路的同一极坐标片上连续提升到自旋标架，一圈的差给出相对符号 $-1$。相干支路参考可测这个符号。这里规定了圆弧、共同速率、接点不额外旋转指针和自旋读出；所得等价精确到指定的观测量。
-
-<a id="mirror-antipodes-great-arc-right-join-classification"></a>
-
-**若把过去极点和未来极点指定为 $S^3$ 上的对径点，圆弧的选取怎样改变[一次与两次转弯的比较](#mirror-round-shell-one-two-orthogonal-same-clocks)？** `MODEL` 令两极为 $p,-p$，规定每一段都走长度严格介于 $0$ 与 $\pi$ 的短大圆弧。“正交”指接点处的两条切线正交，另允许用一个平滑的大圆半圈作基准路线。
-
-`ARGUED` 一次直角转弯的路线 $p\to u\to-p$ 不存在。两段同在由 $p,u$ 张成的二维平面与球面的交圆上，到达和离开 $u$ 的切线重合。对于两次直角转弯，写成 $p\to u\to v\to-p$，并令 $x=p\cdot u,\ y=u\cdot v,\ z=p\cdot v$。在 $u$ 处把 $p,v$ 投到球面切空间，两投影正交给出 $z=xy$。同理，在 $v$ 处得到 $x=yz$。中段非退化意味着 $|y|<1$，从而 $x=z=0$。反过来，任选赤道 $p^\perp\cap S^3$ 上两点 $u,v$，只要它们既不重合也不对径，就能给出两个直角。两外段的长度都为 $\pi/2$，全长为 $\pi+\arccos(u\cdot v)$。因此从极点到极点的提问既要指定能走哪些弧，也要区分“走过一个象限”和“在接点转一个直角”。
-
-<a id="mirror-antipodes-right-joins-bisector-spin"></a>
-
-**[赤道上的两个正交接点](#mirror-antipodes-great-arc-right-join-classification)能让末端指针看起来恰好走过了哪一条直达半圈？** `MODEL` 沿用 $p\to u\to v\to-p$，令 $w=(u+v)/\|u+v\|$。在环境四维空间中，两极的切空间都是 $p^\perp$。经赤道点 $w$ 直达的半圈把 $w$ 送到 $-w$，固定与它垂直的切向量，故它的输运写成 $H_w x=x-2(w\cdot x)w$。
-
-`ARGUED` 在折行路线上，初始切向量 $u$ 先变为 $-p$，在中间赤道大圆弧上保持 $-p$，最后变为 $-v$。另取 $y=u\cdot v$，切向量 $(v-yu)/\sqrt{1-y^2}$ 在中段沿切线输运至 $(yv-u)/\sqrt{1-y^2}$，在首尾两段均不变。垂直于 $\operatorname{span}(p,u,v)$ 的向量也全程平行不变。将两极的切空间用同一个环境坐标表示，沿每条路线的输运行列式都是 $-1$，因为两个端点的外法向相反，而内禀输运保持定向。折行路线在 $\operatorname{span}(u,v)$ 上因而是一个把 $u$ 送到 $-v$ 的反射，正是 $H_w$。末端普通标架只把直达半圈限定到 $w,-w$ 两种选择。
-
-若实验有带符号的相干自旋参考，把中段连续缩短到 $v=u$，折行路线与经 $w=u$ 的直达路线重合。沿此连续变形，两种普通标架的输运一直相同，故相对自旋提升恒为 $+1$。换作经 $-w$ 的直达参考，相对符号是 $-1$：在单位四元数对应的左平移标架中，取 $p=1$，沿 $\exp(tw)$ 的切向量输运相对标架绕 $w$ 旋转 $-t$，半圈的自旋因子为 $\exp(-\pi w/2)$；换成 $-w$ 得其负值。例取 $u=i,\ v=(7i+24j)/25$，正向平分点 $w=(4i+3j)/5$ 也有有理坐标。各类指针能读出的区别由此可以逐项计算，折行全长仍比直达半圈多一个赤道弧长。
-
-<a id="mirror-poles-equal-clock-midpoint-transport"></a>
-
-**两路若从同一极点出发，在赤道相遇后又在对极相遇，两次相遇时所有固有时相位都相同，中途还能测出什么？** `MODEL` 在单位 $S^3$ 与时间的超静态直积内，令 $p=1,\ u=i,\ v=j,\ w=(i+j)/\sqrt2$。折行路 $p\to u\to v\to-p$ 以 $3/5$ 的恒速走三段四分之一大圆弧，中间有两个直角接点。直达路走经 $w$ 的平滑大圆半圈，以 $4/5$ 的速率移动，并在距起点弧长 $\pi/4$ 和 $3\pi/4$ 处各停留 $5\pi/8$。光速取一，指针在移动时作空间平行输运，停留和转角都不另加旋转。
-
-`ARGUED` 折行路的赤道中段以 $w$ 为中点。两钟都在 $t=5\pi/4$ 首次到达 $w$，其固有时都是 $\pi$：折行钟按 $4/5$ 的钟速积累，直达钟的前半程累计 $3\pi/8+5\pi/8$。随后两钟在 $t=5\pi/2$ 首次到达 $-p$，固有时同为 $2\pi$。每个只与固有时耦合的零点钟，因而在这两次共同事件上逐频相等。末端任意有向指针与带相干参考的自旋也相同，因为 $w$ 是[正向平分点](#mirror-antipodes-right-joins-bisector-spin)。
-
-但在共同赤道事件 $w$，直达前半程的参考与折行前半程围成球面三角形 $p,u,w$。它的三个内角为 $\pi/4,\pi/2,\pi/2$，所以单位球上的平行输运转角相差 $\pi/4$。在该三角形的切平面内放一根指针，就能在两钟完全一致的时刻分出走法。后半程的反向转角使这项差异在终点抵消。
-
-<a id="mirror-pole-midpoint-whichway-visibility"></a>
-
-**如果观察者在[两钟相遇的赤道事件](#mirror-poles-equal-clock-midpoint-transport)给自旋留下一份记忆，再让两路相干抵达对极，终点会看到什么？** `MODEL` 以直达路线校准中点标架，直达和折行的中途自旋输运分别为 $I,R$，在布洛赫平面 $(w,h)$ 中相对旋转 $-\alpha$。两路的完整带符号输运原本相同。准备 $w$ 向纯自旋，在中点给两路施加同一个标记作用 $M|\pm w\rangle=|\pm w\rangle|m_\pm\rangle$。两份归一化记忆的内积标定为实数 $\kappa\in[0,1]$。两路径等幅，补偿其他相位并使末端模式重合。
-
-`ARGUED` 扣除共同的完整输运后，两臂的联合态由 $M$ 和 $(R^\dagger\otimes I)MR$ 分别作用于 $|+w\rangle$ 得到。令 $p=(1-\cos\alpha)/2$。直达路只留下 $m_+$；在折行路上单独读取记忆，得到权重 $1-p,p$ 的 $m_+,m_-$ 混合。两份记忆态的迹距离为 $D_{\rm mem}=p\sqrt{1-\kappa^2}$。两臂纯联合态的内积则为 $V=1-p(1-\kappa)$：投到初始自旋与 $m_+$ 的联合方向上，折行的两个投影贡献 $1-p$ 和 $p\kappa$。校准暗端口的概率为 $P_{\rm dark}=(1-V)/2$，所以
-$$
-\left(1-\frac{2P_{\rm dark}}{p}\right)^2+\left(\frac{D_{\rm mem}}{p}\right)^2=1 .
-$$
-在 $\alpha=\pi/4$ 且两份记忆正交时，$P_{\rm dark}=(1-1/\sqrt2)/4$。这项终点变化来自中途记录，两臂的钟时和无标记时的末端输运已分别对齐。
-
-<a id="mirror-pole-midpoint-detector-axis-knowledge"></a>
-
-**保持[终点干涉](#mirror-pole-midpoint-whichway-visibility)相同，观察者能否通过改变记忆窗方向，读到更多的路径信息？** `MODEL` 仍以 $w$ 向纯自旋出发。直达与折行在中点给出的布洛赫向量为 $w$ 与 $v=\cos\alpha\,w-\sin\alpha\,h$。让两份记忆记录自旋沿单位方向 $n$ 的正负本征态，记录内积为固定的 $\kappa\in[0,1)$。两路的记忆混合只有权重不同，因此迹距离为
-$$
-D_n=\tfrac12 |n\cdot(w-v)|\sqrt{1-\kappa^2}.
-$$
-
-`ARGUED` 若已标定 $h$，取 $n$ 平行于 $w-v$，便达到最大值 $\sin(\alpha/2)\sqrt{1-\kappa^2}$。若须在 $h$ 未告知时选定单一固定轴，记 $n_\parallel=n\cdot w$、$n_\perp=n-n_\parallel w$。让 $h$ 遍历横向平面，$|n\cdot(w-v)|$ 的最小值为 $\max\{0,(1-\cos\alpha)|n_\parallel|-\sin\alpha\|n_\perp\|\}$。故只有 $n=\pm w$ 把最坏情形的迹距离提高到 $\sin^2(\alpha/2)\sqrt{1-\kappa^2}$。
-
-在给定 $h$ 的同一实验内，上述两种轴都位于 $(w,h)$ 平面。把标记写成记忆和态乘 $I$ 加记忆差态乘泡利矩阵 $\sigma_n$，两个记忆分量因 $\kappa$ 实而正交。两臂的联合态重叠为 $\big[(1+\kappa)+(1-\kappa)\cos\alpha\big]/2$，因为 $n$ 与逆旋转后的轴相差 $\alpha$，两轴的叉积垂直于初始布洛赫向量 $w$。因此这两种轴给出相同的终点条纹，同时能在记忆中留下不同数量的可辨路径信息。例如 $\cos\alpha=3/5,\ \sin\alpha=4/5,\ \kappa=3/5$ 时，事先知道方位与预先固定纵轴的迹距离分别为 $4/(5\sqrt5)$ 与 $4/25$，两者的可见度同为 $23/25$。
-
-<a id="mirror-pole-marker-random-axis-disclosure"></a>
-
-**[中点自旋的测量轴](#mirror-pole-midpoint-detector-axis-knowledge)能随机选择并记入日志时，何时应把测量方向放在横向平面？** `MODEL` 未知行程方向 $h$ 先固定，测量者随后独立抽取轴 $n$ 并保留轴标号。制备记忆后，解码者获知 $h$，再判别等先验的直达与折行。令 $A=1-\cos\alpha,\ B=\sin\alpha$。给定 $h$，带轴标号的记忆态迹距离是 $\sqrt{1-\kappa^2}\,\mathbb E_n|n\cdot(Aw+Bh)|/2$。
-
-`ARGUED` 将轴的选择绕 $w$ 随机旋转可使各 $h$ 的性能一致，达到原策略对所有方位的平均值。只需在固定极角 $\delta\in[0,\pi/2]$ 上取均匀方位，再选最佳极角。写 $a=A\cos\delta,\ b=B\sin\delta$，待最大化的是 $|a+b\cos\phi|$ 对均匀 $\phi$ 的均值。$a\ge b$ 时该均值为 $a$。$0\le t=a/b\le1$ 时，积分为
-$$
-\frac{2AB}{\pi}\frac{\sqrt{1-t^2}+t\arcsin t}{\sqrt{A^2+B^2t^2}} .
-$$
-导数的符号由 $A^2\arcsin t-B^2t\sqrt{1-t^2}$ 给出。令 $x=\arcsin t$，则 $t\sqrt{1-t^2}/\arcsin t=\sin(2x)/(2x)$ 严格递减，内部临界点只可能为极小值。比较纵轴与横向平面两个端点，最优的最坏情形迹距离是 $\sqrt{1-\kappa^2}\max\{A/2,B/\pi\}$。分界为 $\tan(\alpha/2)=2/\pi$，小绕角时选横向随机轴。
-
-若解码者始终收不到 $h$，以均匀方位作先验便给最坏情形判别率一个上界。此时横向分量平均为零，任意已记入日志的轴分布都有迹距离至多 $\sqrt{1-\kappa^2}\,A/2$；选 $n=w$ 对每个 $h$ 都能取到。路径标签何时进入记忆，决定了随机选轴能否带来增益。
-
-<a id="mirror-pole-marking-hexagram-hours"></a>
-
-**若用六十四卦门为中点自旋选择观测轴，一拍与两拍会给出相同的路径信息吗？** `MODEL` 取 $w=i,\ q_0=1$。每拍独立均匀选取左右卦旋子 $l,r\in\{(1\pm i\pm j\pm k)/2\}$，更新 $q\mapsto l q r^{-1}$，以 $n=q i q^{-1}$ 为有向标记轴。解码者保留轴标号，并在标记后获知 $h=h_jj+h_kk$。[《量子几何》§38.18 的双侧门](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
-
-`ARGUED` 首拍的六十四种组合在 $+i,-i$ 各有 16 种，在 $+j,-j,+k,-k$ 各有 8 种。忽略正负后，每枚卦旋子把三条坐标轴线循环移一位，正向和反向各有四枚。左右指数之差在三元循环群的非平凡特征标上均值为 $1/4$。因此独立更新 $m$ 拍后的轴线概率为 $P_i=(1+2\cdot4^{-m})/3$、$P_j=P_k=(1-4^{-m})/3$。对 $m\ge1$，每条线上正负等概率：每类四枚旋转的坐标符号模式遍历保持定向的四种对角符号变换，与独立旋转相乘仍在相应类内均匀。
-
-令 $A=1-\cos\alpha,\ B=\sin\alpha$。由[带轴标号的记忆读数](#mirror-pole-marker-random-axis-disclosure)，固定 $h$ 的迹距离为 $\sqrt{1-\kappa^2}[A P_i+B P_j(|h_j|+|h_k|)]/2$。最坏方位使括号中的绝对值之和为一。增加拍数会在 $B>2A$ 时提高最坏迹距离，在 $B<2A$ 时降低它。恰好 $\tan(\alpha/2)=1/2$ 时，$(\cos\alpha,\sin\alpha)=(3/5,4/5)$，每一拍数的最坏迹距离都等于 $\sqrt{1-\kappa^2}/5$。若有向轴标号全部丢弃且仪器保持原来的正负记忆标号，任意 $m\ge1$ 时，正负对称使两路径给出相同的记忆混合。
-
-<a id="mirror-arc-prime-throat-signed-octant-word"></a>
-
-**同样的生成元各用一次，观察者凭什么读出弧段的拼接顺序？** `MODEL` 从信息可生成性沙盘取范数五素数旋子 $1+2i$。此处让它在四元数寄存器上左乘为 $A(q)=(1+2i)q$；原沙盘在空间方向上用旋子共轭。用三次正交切割所得的八分球符号标记空间分量，另保留四个归一化坐标平方。取 $w>0$ 的输出代表元以固定整体符号。[§30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js) · [§30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js)
-
-把咽喉门取为 $J(q)=\bar q i$，即 $J(w,x,y,z)=(x,w,-z,y)$。从 $q=(0,1,1,1)$ 出发，直接用整数计算得到
-$$
-A(Jq)=(1,2,-3,-1),\qquad J(Aq)=(1,-2,-3,-1).
-$$
-`ARGUED` 两个输出的模方都为 $15$，全部四个坐标平方份额都为 $(1,4,9,1)/15$。两者却分别落在空间八分球 $(+,-,-)$ 和 $(-,-,-)$。相对共同腰部射线 $(1,1,0,0)$ 的平方投影 $(w+x)^2/(2\|q\|^2)$ 给出 $3/10$ 和 $1/30$。仅多保留这个有理读数，便能看到次序差 $4/15$。[§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-klein-mobius-reflux-sandbox/main.js)
-
-再在两条指令末尾各接六个相同的 $A$，所得都是七次 $A$ 加一次 $J$。用已知的共同旋转作逆标定，仍给出同一读数差。这个安排借用 Spectre／Mystic 计数矩阵第一列的七与一作为受控字数。Chair44 的七外围加一中心是空间装配规则；判断拼法是否合法及是否非周期，还需分别使用相应拼片的匹配条件。这里检验的是从计数能恢复多少顺序信息。[§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js)
