@@ -308,6 +308,16 @@ Then $0<c<a<b<\pi$. Both routes start at $(a,0)$ and end at $(b,\theta)$. Route 
 
 Relative to the polar orthonormal frame, a parallel pointer accumulates zero angle on a meridian and $-\cos\chi\,d\phi$ along a latitude. The accumulated difference A minus B is $\theta(\cos c-\cos b)=2\pi$, so the entire terminal vector transport agrees. The unit normal to this $S^2$ inside $S^3$ is parallel along both routes as well. Lifting the transport continuously in a common polar patch gives the relative spin sign $-1$ for the extra full turn. A coherent path reference can measure it. The admissible arcs, common speed, absence of additional pointer rotation at corners and spin readout specify the extent of this observational equivalence.
 
+<a id="mirror-round-one-two-join-detuning-first-prime"></a>
+
+**How sensitively can a zero phase clock detect a departure from the [equal-clock one- and two-turn itineraries](#mirror-round-shell-one-two-orthogonal-same-clocks)?** `MODEL` Fix the latitudes $c=\arcsin(3/5)$ and $b=\pi-\arcsin(4/5)$ and the sweep $10\pi/7$. The inverse sines are complementary, giving $b-c=\pi/2$. At initial colatitude $a_0=c+\pi/7$ both path lengths are $3\pi/2$. At common speed $3/5$ they arrive at $5\pi/2$ with proper time $2\pi$. Move the shared starting point to $a=a_0+\xi$, keeping $c<a<b$. The two routes still have the same start and end in each run.
+
+`ARGUED` The length difference A minus B is $-2\xi$, so the proper-time difference is $-8\xi/3$. The latitudes and their sweep stay fixed, leaving equal vector transport and relative spin sign $-1$. Coherently store the first-arrival readings and compensate their arrival lag. Erase distinguishable path records and recombine the two branches with equal amplitudes and unit visibility throughout the gain scan. Use a common calibrated phase reference for which the positive-sign branch comparison gives a dark port at zero gain. In each trial, share one draw from all signed zero ordinates counted with multiplicity, with weight $1/[Z(1+\gamma^2)]$ per entry and $Z=\sum_\gamma(1+\gamma^2)^{-1}$. With the other phases calibrated, set $F(t)=\mathbb E\cos(\gamma t)$ and $D=8|\xi|/3$. The port dark for the positive reference now gives $P(g)=[1+F(gD)]/2$. At exact tuning this port is bright at every gain. For $\xi\ne0$ the [first prime corner in the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) gives
+$$
+g_*=\frac{3\log2}{8|\xi|},\qquad P'(g_*+)-P'(g_*-)=\frac{4|\xi|\log2}{3Z\sqrt2}.
+$$
+A corner search on the open interval $0<g<G$ thus misses the first prime jump whenever $|\xi|\le3\log2/(8G)$. This bound describes full-spectrum corner observations. Evaluating a finite-precision experiment also requires spectral truncation and gain-resolution errors.
+
 <a id="mirror-round-shell-equal-route-aperture-cut"></a>
 
 **Can the latitude sweep in the [equal-clock, one- and two-join example](#mirror-round-shell-one-two-orthogonal-same-clocks) be reduced to half a turn?** `MODEL` Keep the same itineraries and take the two colatitudes $c,b$ with $0<c<b<\pi$ and $c+b<\pi$, so $\sin b>\sin c$. Start at $a\in(c,b)$ and use a positive latitude sweep $\theta$. `ARGUED` Equality of lengths and equality of terminal oriented vector transport respectively require
@@ -335,9 +345,17 @@ A sweep shorter than one full turn additionally requires $k<\cos c-\cos b<2$. On
 
 For a coherent signed spin reference, continuously shrink the middle arc to $v=u$. The broken route then coincides with the direct route through $w=u$. The vector transports agree throughout the deformation, so the relative spin sign stays $+1$. The direct reference through $-w$ gives relative sign $-1$. To check this in the unit-quaternion left translation frame, take $p=1$. Along $\exp(tw)$ the relative tangent rotation about $w$ has angle $-t$. The semicircle's spin factor is $\exp(-\pi w/2)$, whose sign reverses on replacing $w$ by $-w$. For example $u=i$ and $v=(7i+24j)/25$ have rational positive bisector $w=(4i+3j)/5$. These pointer comparisons coexist with a broken path exceeding the direct semicircle in length by the middle equatorial arc.
 
+<a id="mirror-poles-equal-clock-midpoint-transport"></a>
+
+**If two paths leave the same pole, meet at the equator and meet again at the antipode with equal proper-time phases at both events, what can still be measured in transit?** `MODEL` In the ultrastatic time product with the unit $S^3$, take $p=1,\ u=i,\ v=j,\ w=(i+j)/\sqrt2$. The broken route $p\to u\to v\to-p$ travels three great-circle quadrants at constant speed $3/5$, making two right-angle joins. The direct route follows the smooth great semicircle through $w$, moving at $4/5$ and waiting $5\pi/8$ at each of the arclengths $\pi/4$ and $3\pi/4$. Light speed is one. Pointers undergo spatial parallel transport with no extra rotation during waits or at corners.
+
+`ARGUED` The central equatorial arc of the broken route has midpoint $w$. Both clocks first reach $w$ at $t=5\pi/4$ with proper time $\pi$. The broken clock runs at $4/5$, while the direct clock accumulates $3\pi/8+5\pi/8$ on its first half. Both first reach $-p$ at $t=5\pi/2$ with proper time $2\pi$. Any zero clock coupled only to proper time therefore agrees entry by entry at both common events. Every terminal oriented pointer and coherently referenced spin also agrees because $w$ is the [positive bisector](#mirror-antipodes-right-joins-bisector-spin).
+
+At the common equatorial event $w$, however, the two first halves enclose the spherical triangle $p,u,w$. Its angles are $\pi/4,\pi/2,\pi/2$, so parallel transport on the unit sphere differs by $\pi/4$. A pointer in the triangle's tangent plane distinguishes the routes at the exact event where the clocks agree. The second halves cancel this angular difference at the antipode.
+
 <a id="mirror-pole-clock-spin-circle-of-routes"></a>
 
-**Do the [terminal pole-to-pole transport](#mirror-antipodes-right-joins-bisector-spin) and a zero clock recover both equatorial waypoints?** `MODEL` First read the terminal vector frame to determine the bisector axis $\{\pm w\}$. Choose one end $w_0$ for the direct reference semicircle. Let $\sigma=+1$ if the true oriented bisector is $w_0$, and $\sigma=-1$ for the other end. At common speed $3/5$ in the ultrastatic product, the broken route adds the middle arc length $\beta\in(0,\pi)$, giving a proper-time difference $D=4\beta/3$ at first arrival. Coherently store the first-arrival readings, compensate the arrival lag, erase distinguishable path records and recombine equal-amplitude branches with unit visibility and a common calibrated phase reference, dark at zero gain for $\sigma=+1$. Each trial uses one shared ordinate $\gamma$, drawn from the signed zeros with multiplicity and weights $1/[Z(1+\gamma^2)]$. Put $F(t)=\mathbb E\cos(\gamma t)$. [Upstream frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+**Do the [terminal pole-to-pole transport](#mirror-antipodes-right-joins-bisector-spin) and a zero clock recover both equatorial waypoints?** `MODEL` First read the terminal vector frame to determine the bisector axis $\{\pm w\}$. Choose one end $w_0$ for the direct reference semicircle. Let $\sigma=+1$ if the true oriented bisector is $w_0$, and $\sigma=-1$ for the other end. At common speed $3/5$ in the ultrastatic product, the broken route adds the middle arc length $\beta\in(0,\pi)$, giving a proper-time difference $D=4\beta/3$ at first arrival. Coherently store the first-arrival readings, compensate the arrival lag, erase distinguishable path records and recombine equal-amplitude branches with unit visibility and a common calibrated phase reference, dark at zero gain for $\sigma=+1$. By [@thm-ou-ch03-imported-rh], write each nontrivial zero as $1/2+i\gamma$. Each trial uses one shared ordinate $\gamma$, drawn from the signed zeros with multiplicity and weights $1/[Z(1+\gamma^2)]$. Put $F(t)=\mathbb E\cos(\gamma t)$. [Upstream frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
 
 `ARGUED` The dark port gives $P(g)=[1-\sigma F(gD)]/2$. Its zero-gain reading determines $\sigma$ and thus the oriented $w$. The [first prime corner of the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) puts the first positive-gain corner of the full spectrum at $g_*=3\log2/(4\beta)$, with slope jump $-\sigma\,2\beta\log2/(3Z\sqrt2)$. This location determines $\beta$. The ordered waypoint pairs giving all these terminal readings are precisely
 $$
@@ -345,6 +363,31 @@ u=\cos(\beta/2)w+\sin(\beta/2)h,\qquad
 v=\cos(\beta/2)w-\sin(\beta/2)h,\qquad h\in p^\perp\cap w^\perp,\quad \|h\|=1 .
 $$
 The unit circle in this plane is the remaining freedom. Measuring the components of $u$ along two calibrated orthogonal directions in the plane recovers $h$. Measuring one component generally leaves two reflected routes. A finite zero table smooths the corner used by this inversion.
+
+<a id="mirror-pole-circle-four-coherent-memory-copies"></a>
+
+**How many directional memories distinguish preparations on the [unresolved circle of pole-to-pole paths](#mirror-pole-clock-spin-circle-of-routes)?** `MODEL` Take $p=1,\ w=i$ and set $u=(4i+3h)/5,\ v=(4i-3h)/5$, with $h=(\cos\phi)j+(\sin\phi)k$. The first preparation chooses uniformly from $\phi=0,\pi/2,\pi,3\pi/2$. The second rotates all four choices through $\theta$ with $(\cos\theta,\sin\theta)=(3/5,4/5)$. All eight directions are distinct and rational. Terminal transport, proper time and any zero clock coupled only to proper time agree. From one selected classical direction prepare $n$ fresh memories, each in $|\phi\rangle=(|0\rangle+e^{i\phi}|1\rangle)/\sqrt2$. Give the two preparations equal prior probabilities.
+
+`ARGUED` A computational-basis matrix element of the $n$-memory state carries the factor $e^{i(k-\ell)\phi}$, where $k,\ell$ are the excitation counts of its basis vectors. The four directions leave only terms with $4\mid k-\ell$. With $n\le3$ this requires $k=\ell$, so the two density matrices agree. With $n=4$ their difference contains only $|0000\rangle\langle1111|$ and its adjoint, with single coefficient of modulus $|1-e^{4i\theta}|/16$. The Hermitian two-state block has opposite eigenvalues. Its optimal equal-prior binary measurement gives success
+$$
+\frac12+\frac{|1-e^{4i\theta}|}{32}=\frac{14}{25}.
+$$
+If each new memory instead uses an independent fresh direction draw, both models produce $(I/2)^{\otimes n}$ and the best success is one half for every $n$. The four-memory difference comes from retaining the same route choice across the four preparations.
+
+<a id="mirror-pole-circle-memory-error-exponent"></a>
+
+**How does the error change when the [four records of one waypoint direction](#mirror-pole-circle-four-coherent-memory-copies) are extended to any number $n$?** `MODEL` Compare the same two four-direction preparations at relative angle $\theta$. Share one direction draw across all records and permit a joint measurement. Group excitation counts $k$ by their residue modulo four and write
+$$
+p_r=2^{-n}\sum_{k\equiv r(4)}\binom nk,\qquad
+b_r=2^{-n}\sum_{k\equiv r(4)}\binom nk e^{ik\theta},\qquad 0\le r<4,
+$$
+with $0\le k\le n$ in each sum. `ARGUED` Each preparation has a positive operator of rank at most one in each block. Its vector has squared norm $p_r$, and the two vectors have inner product $b_r$ up to conjugation. Their difference of outer products has trace norm $2\sqrt{p_r^2-|b_r|^2}$. Thus optimal equal-prior success is $P_n=1/2+(1/2)\sum_r\sqrt{p_r^2-|b_r|^2}$.
+
+The fourth-root filter gives $b_r=(1/4)\sum_{\ell=0}^3 i^{-r\ell}[(1+i^\ell e^{i\theta})/2]^n$. The four squared moduli in brackets are $4/5,1/10,1/5,9/10$, respectively. The unique largest term gives $|b_r|\sim(1/4)(9/10)^{n/2}$, and $p_r\to1/4$. Rationalizing $p_r-\sqrt{p_r^2-|b_r|^2}$ as $|b_r|^2/(p_r+\sqrt{p_r^2-|b_r|^2})$ before summing yields
+$$
+1-P_n\sim\tfrac14(9/10)^n .
+$$
+Here the growing resource is the number of memories prepared from one chosen itinerary. The terminal position and both travel clock readings agree under the two direction preparations.
 
 ## Calibration, direction and phase in reunion experiments
 
