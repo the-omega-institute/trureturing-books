@@ -53,7 +53,7 @@ $$
 
 这里 $\alpha,\beta$ 是仅有的两个零点。任选两个不同且不平行的窗，把其中一个的方向号取到 $a\cdot b\ge0$，不影响四次读数。取 $n_0=\sqrt\alpha(a+b)/(1+a\cdot b)$，它在两窗上的投影均为 $\sqrt\alpha$，平方长度至多 $2\alpha<1$。加上垂直两窗的分量即可补成单位轴。因此两个窗可以同时失明，平行窗也只提供同一读数。
 
-三个正交窗则足够。其 $w_1+w_2+w_3=1$。从 $\alpha,\beta$ 任取三个数，所得和到一的最小距离为 $g=(2\sqrt{30}-10)/35>0$，可由取 $\beta$ 的个数 $0,1,2,3$ 直接比较。至少一个 $w_i$ 到最近零点的距离为 $g/3$ 或更大，到另一零点的距离至少为 $(\beta-\alpha)/2$。由 $|p(w)|=(7/2)|w-\alpha||w-\beta|$，至少一个窗的绝对四次矩差达到 $(12-2\sqrt{30})/105$。这个保证适用于预设窗口与系综矩的比较。
+三个正交窗则足够。其 $w_1+w_2+w_3=1$。从 $\alpha,\beta$ 任取三个数，所得和到一的最小距离为 $g=(2\sqrt{30}-10)/35>0$，可由取 $\beta$ 的个数 $0,1,2,3$ 直接比较。至少一个 $w_i$ 到最近零点的距离为 $g/3$ 或更大，到另一零点的距离至少为 $(\beta-\alpha)/2$。由 $|p(w)|=(7/2)|w-\alpha||w-\beta|$，至少一个窗的绝对四次矩差达到 $(12-2\sqrt{30})/105$。这个保证适用于预设窗口与系综矩的比较。 精确误差阈值见[三窗口的最坏方向](appendix-a-native-haar-moment-denominators.md#mirror-arc-exact-triad-prime-fourth-gap)。
 
 <a id="measurement-arc-two-tick-prime-direction-lift-signs"></a>
 
@@ -228,7 +228,7 @@ $$
 
 将系数取为常数，可把差别带回有共同起终点的路径。取 $A=1,b=0,C=\operatorname{diag}(1+\delta,1-\delta,1)$，$|\delta|<1$，$0<s<1/\sqrt3$。静止与八个方向的钟率在所有这些度规中逐一相同。选择总实验室时长 $T$，对于只取原有已测速度的分段路线，在这些常系数下，已知各段实验室时长即可将固有时逐段相加。现在引入原八组方向之外的速度。一条路线以 $s e_1$ 行进 $T/2$，再用 $-s e_1$ 返回 $T/2$，另一条沿 $e_2$ 作同样往返。两条钟分别积累 $T\sqrt{1-(1+\delta)s^2}$ 和 $T\sqrt{1-(1-\delta)s^2}$。它们在 $\delta=0$ 相等，$\delta\ne0$ 时分开。端点事件和总实验室时间已经匹配，改变观察方向还能查出原有八个钟读数遗漏的空间各向异性。
 
-[补测两个方向的钟时，怎样使对角度规误差最小？](appendix-g-finite-clock-calibration.md#mirror-arc-octant-clock-optimal-diagonal-recovery) · [用共轭零点与用一对正交方向补测局部钟，能得到同样的度规信息吗？](appendix-g-finite-clock-calibration.md#mirror-arc-prime-clock-octant-design-frequency)
+[补测两个方向的钟时，怎样使对角度规误差最小？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-octant-clock-optimal-diagonal-recovery) · [用共轭零点与用一对正交方向补测局部钟，能得到同样的度规信息吗？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-prime-clock-octant-design-frequency)
 
 <a id="mirror-arc-common-endpoint-clock-reconstruction"></a>
 
@@ -251,7 +251,7 @@ $$
 
 半周反号是一项实质性条件。任取 $0<d_0<1$，两种时程 $d(t)=\pm d_0\sin(4\pi t/T)$ 具有半周期 $T/2$。每个移动窗都包括 $r$ 的一个完整周期，而两种时程在这个周期上只相差一次平移，故两者的 $R(c)$ 完全相同且不随 $c$ 改变。这个对照把已知端点、终点钟读数与中途速率的可辨识范围分开了。
 
-[允许把半段沿第一轴的时间拆成许多段，所有共端点路线合起来还会漏掉什么？](appendix-g-finite-clock-calibration.md#mirror-arc-all-half-route-clock-equivalence)
+[允许把半段沿第一轴的时间拆成许多段，所有共端点路线合起来还会漏掉什么？](appendix-g-two-route-arrival-and-proper-time.md#mirror-arc-all-half-route-clock-equivalence)
 
 <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a>
 

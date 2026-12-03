@@ -535,6 +535,36 @@ Let $\sigma$ be the unique real root of $X(\sigma)=1$. For $\operatorname{Re}s>\
 
 Both the unweighted count and the nonnegative square have a simple pole at $\sigma$, with residues $1/g$ and $1/(2g)$ respectively, where $g=2^{-\sigma}\log2+3^{-\sigma}\log3$. Numerically $\sigma\approx0.7878849110$ and the residues are approximately $1.157715735$ and $0.578857867$. With the same geometric transport, selecting its signed trace or its nonnegative square can thus remove or retain the positive count's real pole. This tests positivity in the two-letter divisibility model. The classical zeta zero location is the book's separate frozen input.
 
+### How many centers does a two-point clock require? {#sec-ou-appc-adaptive-prime-centers}
+
+**Hand derivation (ARGUED).** Use the smoothed prime-power window $M$ with $e=1/10,\ d=1/25$. The elapsed shift $U$ lies in a known positive interval $I=[b-H,b]$, where $0<H<d/3$, and its unknown law has at most two atoms. At every chosen center $s$, the instrument returns the exact population mean $Y(s)=\mathbb E M(s-U)$ for the same law. This recovers a distribution of elapsed shifts. Assigning those shifts to individual paths requires a path preparation model.
+
+Start at the leading edge of the window for the first prime. Write $s(t)=\log2-e-d+t$ and normalize the reading as $Q(t)=(1-\cos(2d))Y(s(t))/(\log(2)/\sqrt2)$. For all three settings below, only the prime 2 can enter the window, and every active term lies on its first taper. Thus $Q(t)=\mathbb E\sin^2((t-U)_+)$. At the first two settings $t_1=b+d/3$ and $t_2=b+2d/3$, the whole support is on that taper. Write $m=\mathbb E e^{2iU}$. Then $1-2Q(t_j)=\cos(2t_j)\Re m+\sin(2t_j)\Im m$. The determinant $\sin(2d/3)>0$, so these readings determine $m$.
+
+Choose the third setting from the data. The short arc gives $|m|\ge\cos H>0$, so $e^{2it}=m/|m|$ has a unique solution $t$ in $I$. If $|m|=1$, the law is concentrated at $t$. Otherwise write the law as $p\delta_u+(1-p)\delta_v$ with $u<t<v$. Put $K=Q(t)$, $S=(1-|m|)/2$ and $L=S-K$. Only the left atom enters the window, giving $K=p\sin^2(t-u)$ and leaving $L=(1-p)\sin^2(v-t)$. The vanishing imaginary part of $e^{-2it}m$ gives $p\sin(2(t-u))=(1-p)\sin(2(v-t))$. Squaring yields $K(p-K)=L(1-p-L)$, hence
+
+$$
+p=L/S+K-L,\qquad u=t-\arcsin\sqrt{K/p},\qquad v=t+\arcsin\sqrt{L/(1-p)}.
+$$
+
+The short arc fixes both inverse-sine branches. With the first two readings held exact, the recovered weight $p$ has slope $2-1/S$ in $K$. For fixed $0<p<1$, the identity $S=p(1-p)\sin^2(v-u)\,2/(1+|m|)$ shows that $S$ decreases quadratically as the atoms approach each other, amplifying error in the third reading.
+
+Why are three readings necessary in the worst case? Fix the first setting, with continuous single-atom response $f$. If two interior points give distinct values, any ordered pair $(u,v)$ near them admits a positive weight $p$ that keeps the first mean at the midpoint of those original values. If $f$ is constant, fix $p=1/2$ and vary the two atom positions. In either case a two-dimensional open set gives the same first reading, fixing the choice of second setting throughout. On a small circle inside this set, the difference in second readings at antipodal points is continuous and changes sign after a half turn. Two distinct atom pairs therefore agree on both readings.
+
+Any finite list of centers fixed in advance also admits an exact counterexample. Inside $I$, exclude shifts at which a relevant prime power crosses a window breakpoint for one of the centers. Only finitely many shifts are excluded. On each remaining open interval every preset single-atom response is a linear combination of $1,\cos(2U),\sin(2U)$. Choose four points $a,a+h,a+2h,a+3h$ in one such interval with $0<h<d$, and put $A=1+2\cos(2h)$. Give the first and third points relative weights $(1,A)$ in one law and the second and fourth relative weights $(A,1)$ in the other. Both normalizations are $1+A$. The signed weights have generating polynomial $(1-z)(1-2\cos(2h)z+z^2)$, which vanishes at $1,e^{\pm2ih}$. Every preset reading therefore agrees. At the new center take $t=a+h/2$. For all four support points the upper edge is $\log2+t-U\le\log2+H<\log3$, so every larger prime power contributes zero. Only the first point satisfies $U<t$, and the two normalized readings are $\sin^2(h/2)/(1+A)$ and zero. [Preset-center counterexample and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7277658743) · [Adaptive inversion and the minimum number of readings](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7277659524)
+
+**How does a spectral tail affect the gap estimate?** Use one law for all three readings. Let $\Delta$ be its support gap and let each branch have mass at least $p_0$, where $0<p_0\le1/2$. The first two readings give $S=(1-|m|)/2$, with $\sin^2\Delta=S(1-S)/[p(1-p)]$. Clip the estimate of $S$ to $[0,S_m]$, where $S_m=(1-\cos H)/2$, and call it $s$. Write $\widehat K$ for the third measured reading. When $s>0$, clip $1+2\widehat K-s-\widehat K/s$ to $[p_0,1-p_0]$ to get $q$. Clip $s(1-s)/[q(1-q)]$ to $[0,\sin^2H]$. Return gap zero when $s=0$.
+
+Write $\sigma\ge|s-S|$, $k\ge|\widehat K-K|$ and $d_0=p_0(1-p_0)$. Clipping contracts distances and $0\le K\le S$, so $s|q-p|\le s(2k+\sigma)+k+\sigma$. Compare the numerators of the two squared sines, then compare their denominators using the Lipschitz constant $1-2p_0$ of $p(1-p)$ on the mass interval. The absolute error is at most
+
+$$
+B=\sigma/d_0+(1-2p_0)\{S_m(2k+\sigma)+k+\sigma\}/d_0^2 .
+$$
+
+When either $s$ or $S$ is zero, the other squared sine is bounded directly by $\sigma/d_0$. Since $|\sin^2a-\sin^2b|\ge\sin^2|a-b|$ for $0\le a,b\le H$, the gap error, including coincident support points, is at most $\arcsin\sqrt{\min(B,\sin^2H)}$.
+
+For the taper in the chapter, let $\eta$ bound the normalized single-reading tail. The inverse of the first two linear measurements gives $E=2\eta/\sin(d/3)$ as a bound on complex-moment error. If $E<\cos H$, the error disk displaces the half-argument by at most $V=\tfrac12\arcsin(E/\cos H)$. Projection onto the support interval contracts this error, giving $k=\eta+\sin(2H)V$. The first-order radial error is at most $R\eta$, where $R=2[\sin(2H+4d/3)+\sin(2H+2d/3)]/\sin(2d/3)$. The quadratic norm remainder is at most $E^2/[2(\cos H-E)]$. Thus one can take $\sigma=[R\eta+E^2/(2(\cos H-E))]/2$. For $H=0.012$, $p_0=1/4$ and $A=0.01$, 192-bit interval arithmetic puts the error bound at $T=44\,398\,609\,235$ within $4\times10^{-25}$ of $7.365824537960434\times10^{-9}$. The exact critical-drift tolerance $[\sqrt2 A-2\arcsin(\sin A/\sqrt2)]/16$ lies within $4\times10^{-25}$ of $7.365824538107666\times10^{-9}$. [Uniform error derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278061574) · [Interval evaluation of the cutoff](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7284878225)
+
 ## Rational frame averages and angular readings of the Riemann zeros
 
 <a id="mirror-arc-octant-angular-clock-common-slope"></a>
@@ -938,45 +968,3 @@ Write $m_{(k)}(s)$ for the $k$-th largest value. Every start retains at least $k
 `ARGUED` For the first 128 actual zeros both limiting rows occur at $s=0$. The threshold for retaining 101 rows is $e_{101}=b-u_{108,2}$, about $2.313516\%$ of a run. For 100 rows it is $e_{100}=b-u_{25,3}$, about $2.732009\%$. At the latter threshold the prime-three shutter for zero 25 can fire just as the detour ends. Its prime-two shutter is already outside the window.
 
 The following finite comparisons certify the result. Each $m_n$ and each order statistic is piecewise one of the lines $u_i-s$ and $s+b-u_j$, where $i,j$ span the 256 phases. A minimum occurs at a domain endpoint or at a crossing $s=(u_i+u_j-b)/2$ in the domain. Lines with the same slope have no isolated crossing. Enclose the positive zeros with 128-bit interval arithmetic, certify $h_i=\lfloor10^{10}u_i\rfloor$ separately for each phase, and use $(h_i+1/2)/10^{10}$ as its midpoint. In units of $1/(36\cdot10^{10})$, each phase and each candidate start has midpoint error at most 18. The order statistic at a candidate has error at most 36 because minimum, maximum and order statistics are all 1-Lipschitz under uniform perturbations. Keep every candidate within 18 units of the domain. For both $k=101$ and $k=100$, all candidate midpoint readings other than that at the fixed start zero exceed its reading by at least $37354544$ units. The two midpoint readings at zero are $8328656522$ and $9835232690$ units respectively. Both are separated from their neighboring ranks by over $32000000$ units. Comparing the two shutters and the two boundaries on each limiting row yields the zero indices and right-boundary formulas above. [Zero enclosure routine](https://python-flint.readthedocs.io/en/latest/acb.html#flint.acb.zeta_zeros)
-
-## Additional octant metric readings and prime frequencies
-
-<a id="mirror-arc-octant-clock-optimal-diagonal-recovery"></a>
-
-**Which two extra clock directions minimize the error in the diagonal metric components?** `MODEL` In the [octant clock calibration](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric), take the rest clock and eight original squared clock rates as exact. The remaining parameter is a perturbation $h=(h_1,h_2,h_3)$ of the spatial diagonal with $h_1+h_2+h_3=0$. Both additional velocities have fixed laboratory magnitude $s>0$. Allow every direction and take $s$ small enough that all are timelike. The vector of the two additional squared rates has Euclidean error at most $\epsilon$. Measure the reconstruction error in $h$ in Euclidean norm.
-
-`ARGUED` For one unit direction $u$ put $\alpha_i=u_i^2$. The other gives $\beta_i$, so both rows are probability vectors. The reading perturbations are $-s^2(\alpha\cdot h,\beta\cdot h)$. The minimum gain on unit vectors in the traceless plane is at most $s^2/\sqrt3$. Each probability vector has at most one coordinate strictly greater than $2/3$, leaving an index $j$ for which both entries are at most $2/3$. For the unit traceless vector $h=(3e_j-\mathbf1)/\sqrt6$, each inner product has magnitude at most $1/\sqrt6$. Two distinct coordinate axes attain the bound. For example, for axes one and two the basis $(1,-1,0)/\sqrt2,(1,1,-2)/\sqrt6$ gives singular values $1,1/\sqrt3$ after removing the factor $s^2$.
-
-Thus the best inverse error factor over all two-direction designs is $\sqrt3/s^2$. Using the axes and inverting guarantees error at most $\sqrt3\,\epsilon/s^2$. Two sufficiently small opposite metric perturbations along the least singular direction have error balls meeting at their reading midpoint, making the local bound sharp. Tilted optima also exist. Choose squared coordinates $(0,t,1-t)$ and $(0,1-t,t)$ with $0\le t\le1$. Their singular values on the traceless plane, in units of $s^2$, are $1/\sqrt3,|2t-1|$. They attain the same optimal accuracy whenever $|2t-1|\ge1/\sqrt3$.
-
-<a id="mirror-arc-prime-clock-octant-design-frequency"></a>
-
-**Do conjugate zeros and orthogonal directions supply the same information in a two-clock metric calibration?** `MODEL` In the [two extra directions for the octant clocks](#mirror-arc-octant-clock-optimal-diagonal-recovery), take the rest and eight original readings as exact and fix the magnitude $s$ of the two added velocities. Only the traceless part of the spatial diagonal remains unknown. For a positive nontrivial zero ordinate $\gamma$ and prime $p$ put $\theta=\gamma\log p$ and use the unit direction $u(\theta)=(0,\cos\theta,\sin\theta)$. Pairing it with $u(-\theta)$ from the conjugate ordinate leaves the squared coordinates identical, yielding at most one independent additional equation. Pairing it with the orthogonal direction $u(\theta+\pi/2)$ in the same plane interchanges the two squared coordinates.
-
-`ARGUED` The orthogonal pair has singular values $s^2/\sqrt3$ and $s^2|\cos(2\theta)|$. It attains the best possible two-direction inverse error factor $\sqrt3/s^2$ exactly when $\cos^2(2\gamma\log p)\ge1/3$. Count positive ordinates with analytic multiplicity. The [book’s classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) and [fixed-frequency prime-clock equidistribution](#mirror-arc-proper-time-prime-snapshot-probability) give limiting optimal fraction $P=2\arccos(1/\sqrt3)/\pi$ for one fixed prime. Two distinct prime phases are jointly uniform and the angular boundary has zero measure. Choosing the better pair for primes two and three from the known ordinate before taking the readings still takes only two additional readings per row. Its limiting optimal fraction is $1-(1-P)^2$, about $0.84647$.
-
-`CERT` At 128-bit working precision in python-flint, `acb.zeta_zeros(1, 129)` places exactly the first 128 positive ordinates below height 284. On those 128 rows and for $p=2,3$, enclose $\cos^2(2\gamma\log p)-1/3$. All 256 intervals are separated from zero by more than $0.00247$. Both primes give optimal pairs on 44 rows, only prime two on 32, only prime three on 36, and neither on 16. Thus 112 rows permit an optimal pair. The zero phase selects the directions while the local metric supplies the clock rates.
-
-## Common-endpoint clock records for all half-route schedules
-
-<a id="mirror-arc-all-half-route-clock-equivalence"></a>
-
-**If the first-axis half of the run may be split into many pieces, what can all common-endpoint routes still miss?** `MODEL` Use the metric, velocities and endpoints of the [movable-window clock experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-common-endpoint-clock-reconstruction), allowing any continuous $T$-periodic history with $|d(t)|<1$. Choose a finite union of intervals $S\subset[0,T]$ of total length $T/2$ for first-axis travel, and use the second axis on its complement. Write $r=f_1-f_2$ for the rate difference and $H=\int_0^T(f_1+f_2)\,dt$ for the integral of the rate sum. Each route has a complementary route $S^c$.
-
-`ARGUED` For every such concatenation the exact terminal reading is
-
-$$
-R(S)=\frac H2+\int_0^T\left(\mathbf1_S(t)-\frac12\right)r(t)\,dt .
-$$
-
-Two histories agree on every such route exactly when their values of $H$ agree and their functions $r$ differ by a constant. Adding complementary readings recovers $H$. To compare times $t,u$, take small intervals $I,J$ of equal length at the two times. Choose a common finite union $E$ outside both so that $E\cup I$ and $E\cup J$ each has length $T/2$. Subtract the readings, divide by the small interval length and let it tend to zero. This gives $r(t)-r(u)$, with one-sided limits at endpoints by continuity. Conversely the weight in the integral has mean zero, proving sufficiency.
-
-Even without an imposed half-period reversal, at most two complete metric histories remain possible. Fix $t_0$ and recover $r_0(t)=r(t)-r(t_0)$ by the interval exchanges. With $a=1-s^2$, an admissible constant $c$ must satisfy
-
-$$
-H=\int_0^T\sqrt{4a-(r_0(t)+c)^2}\,dt .
-$$
-
-Indeed $f_1^2+f_2^2=2a$ gives the displayed positive rate sum. Feasible values of $c$ lie in an interval on which the right side is strictly concave, so a given height has at most two solutions. Each solution gives a unique $d=-r\sqrt{a-r^2/4}/s^2$. Two possibilities can occur: constant histories $d=\delta$ and $d=-\delta$, for $0<\delta<1$, agree on every one of these terminal readings. One instantaneous first-axis clock rate at $t_0$ fixes $d(t_0)$ and hence $c$, recovering the entire history.
-
-Next, [realize the common-endpoint clocks on a Clifford torus](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier).
