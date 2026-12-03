@@ -390,6 +390,14 @@ $$
 
 例如取 $|c|\le3/5$、$\eta=1/8$。任意相位给出的共同半宽为 $K=3H/5$。若仪器把信号相位对准中间观测，并将未知实振幅限定在 $0\le c\le3/5$，残差区间为 $[0,3H/5]$，居中后半宽为 $3H/10$。在第一个前缀帧，两种校准分别给出几何误差临界半径 $1/252$ 与 $4/425$。即使两次参考读数都已知，这两个界也能达到，因为每个候选信号的仿射项都可以拟合同一对参考值。零点的位置由算术证书提供，同相与振幅范围由仪器指定。[全深度推导和有限谱窗推广](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7384889019)
 
+<a id="ou-octant-full-poisson-bracket"></a>
+
+**把所有零点都放回读数，能辨认多深的子胞？** `MODEL / ARGUED` 沿用[两通道误差界](#ou-octant-spectral-bracket)的参考时刻 $\pm\log 2$、总振幅预算 $A=3/5$ 和逐坐标误差 $\eta=1/8$。给每个正纵坐标分配 $p_\gamma=1/[Z(1/4+\gamma^2)]$，按重数计，$2Z=2+\gamma_{\rm E}-\log(4\pi)$。仪器允许第 $\gamma$ 项取任意相位、振幅至多 $A p_\gamma$。减去参考读数的均值后，共同残差半宽恰为 $K=A D$，其中 $D=\sum p_\gamma(1-\cos(\gamma\log2))$。因为每项括号都非负，取 $c_\gamma=t A p_\gamma$、$-1\le t\le1$ 就遍历整个残差区间。若逐项限制为同相非负振幅，居中后的半宽为 $AD/2$。
+
+[首个素数幂处的全谱显式公式](ch03-s04-s06-periodic-probes-and-rotation-axes.md)给出 $1.3752242883<D<1.3752242884$。自由相位对应 $K+\eta\approx0.95013$，同相非负振幅对应 $0.53757$，两者在第一个前缀帧都允许几何误差严格小于 $4/425$。在完整泊松分布中混入比例为 $u$ 的首零点专用读数，谱权重变为 $(1-u)p+u\delta_{\gamma_1}$。自由相位的分辨率首次从 $1/n$ 转为 $1/n^2$ 的比例满足 $0.14944032<u_*<0.14944033$。在 $u=u_*$ 时，地址 `310` 和 `313` 已经可能给出相同的辅助读数，首帧几何误差临界值降至 $1/252$。同相非负振幅在整个混合区间都保留 $1/n$ 分辨率。
+
+这个比较可以在有限高度复核。保留 $0<\gamma\le10000$ 后重新归一化，[正纵坐标的平方倒数尾界](ch03-s04-s09-prime-power-local-recovery.md#prime-local-native-lap-finite-zero-certificate)给出遗漏泊松质量小于 $0.005772$。未混入首零点专用读数时，截断后自由相位的 $K+\eta$ 仍介于 $0.9479$ 与 $0.9550$。冻结 RH 提供相位，逐零点振幅上限和混合比例由仪器设定。[推导与截断界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7385646810)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **首尾已知时，判断一次或两次门的最小平均误判率是多少？** `MODEL / ARGUED` 两种长度各以 $1/2$ 概率出现。给定长度，每步独立均匀选门。读者得到完整末态算子，可选择是否保留其整体符号。由[单门的十个两步表示](#mirror-arc-octant-each-gate-ten-two-step-words)，最优平均误判率如下。
