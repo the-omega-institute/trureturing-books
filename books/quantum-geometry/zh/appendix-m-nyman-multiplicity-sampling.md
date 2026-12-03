@@ -193,6 +193,10 @@ $$
 
 写 $A=\sum_{u\in U}(u-z)=(k+1)h-S$ 和 $Q=\sum_{u\in U}(u-z)^2$。在中心化节点上插值 $X^{k+2}$，从它减去 $(X+A)$ 乘首一节点多项式，得到 $k$ 次项系数 $(A^2+Q)/2$。对局部商与其 Taylor 多项式之差应用差商中值定理，得到 $D(T)=cA+d(A^2+Q)/2+O(h^3)$。此处界定的是归一化 $k$ 阶导数的 Taylor 余项，因而常数与节点间距无关。由 $D(T)=0$ 和 $A=O(h^2)$ 得到上式。
 
+**早阈值处的修正符号。** 沿用同一固定上部节点、$k\ge1$ 和合流阈值。若 $0<z\le 1/2$，则 $g_B^{(k+2)}(z)>0$。因此 $d/(2c)<0$，奇异网格的总距离 $S$ 在充分靠近阈值时小于 $(k+1)h$。对 $B=\{1,1-\varepsilon^2\}$，当 $0<\varepsilon\le1/2048$ 时，$g_B''$ 在 $(\varepsilon,1/2)$ 中有零点，所以上述区间确实能由含深度一的上部节点实现。 [早阈值符号](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.early_threshold_derivative_pos) · [含端点的上部节点族](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.endpoint_block_has_early_threshold)
+
+把核写成深度零处的有理极点项减去一个正积分，再把这两个部分分别作固定上部节点的插值。积分以 $1+u^2$ 为谱参数。若 $1\in B$，节点多项式产生的 $u^2$ 与积分密度中的同一因子约去。在 $g_B^{(k)}(z)=0$ 处，两部分除以 $k!$ 后正好相等。导数提高两阶并按新阶数归一时，积分的被积函数乘上 $(1+u^2-z)^{-2}\le z^{-2}$。极点部分在乘上 $z^{-2}$ 之外还增加严格正的一项。这个比较保留了同一个节点集与同一个阈值。取空上部节点集时，正偶阶阈值从右侧趋于 $1/2$，且下一偶阶导数在这些阈值处为负。因此任何更大的统一深度上界都包含二阶修正为正的例子。 [差商的预解核恒等式](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18) · [偶阶阈值的次序](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order) · [偶阶阈值的渐近式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 
 上面的合流公式此时只有一个其余节点。令 $s=\sqrt{1-a}$，合流极限等于 $(3s-1-s^2)/(s^3(1-s)^3)$。分母为正，分子在 $0<s<1$ 的唯一零点是 $(3-\sqrt5)/2$。在阈值处，重合极限为零，互异节点的系数仍由固定尾部判据保持严格为正。这个阈值适用于恰好三个取样深度且最深处为一的设计。 [三节点精确阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "578e97ef911bd158ca51e91c629095bb6275bde5",
-  "pinned_at": "2026-12-03T14:39:00Z",
+  "commit": "daf7d48d1b627026afa5c1d9389eb877020dd425",
+  "pinned_at": "2026-12-03T15:15:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1801,6 +1801,32 @@
       "statement_id": "sha256:e92221b2a63349bb150735a2ac2b05870f0eec0cb7ffca495c0cce0749f325e6",
       "line": 199,
       "signature": "theorem confluent_fixed_tail (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (hOdd : Odd ((insert a B).card + 1)) : let D (u t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.early_threshold_derivative_pos": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.early_threshold_derivative_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:1b3597e4ee0c85c838bdd064e2aad54158c4a011ce1a9b8d099af7bd52f917d4",
+      "line": 559,
+      "signature": "theorem early_threshold_derivative_pos (B : Finset ℝ) (k : ℕ) {z : ℝ} (hz : z ∈ Ioc 0 (1/2 : ℝ)) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (heven : Even (B.card + k)) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.endpoint_block_has_early_threshold": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.endpoint_block_has_early_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:1b3597e4ee0c85c838bdd064e2aad54158c4a011ce1a9b8d099af7bd52f917d4",
+      "line": 727,
+      "signature": "theorem endpoint_block_has_early_threshold {e : ℝ} (he : 0 < e) (he' : e ≤ 1/2048) : let D",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
