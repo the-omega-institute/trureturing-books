@@ -318,7 +318,7 @@ Every claim in this section is partitioned strictly across four epistemic tiers:
 
 The strip construction realizes the substitution counts and relative orientation signs while retaining a rank-one translation group. A Euclidean readout of the proposed Klein cell still needs its own mechanism to exclude periods in every direction.
 
-The next chapter uses prime minimal circular-arc bodies $\Delta\mathcal T_p$ to explore a geometric relation between the equatorial waist and zeros. The MODEL / OPEN spectral-lock question asks for a construction that reads the zeros of $\xi$ from these prime cells and accounts for the unit modulus of the Cayley ratio. The functional equation pairs $\rho$ with $1-\rho$. For example, $(s-\tfrac14)(s-\tfrac34)$ is also symmetric under $s\mapsto1-s$ and has two off-line zeros. The book's frozen critical-line theorem independently locates the nontrivial Riemann zeros ([@conj-riemann-hypothesis]). The Cayley equivalence assumes $\rho\ne0$. [@thm-cayley-critical-line-criterion]
+[Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md) uses prime minimal circular-arc bodies $\Delta\mathcal T_p$ to explore a geometric relation between the equatorial waist and zeros. The MODEL / OPEN spectral-lock question asks for a construction that reads the zeros of $\xi$ from these prime cells and accounts for the unit modulus of the Cayley ratio. The functional equation pairs $\rho$ with $1-\rho$. For example, $(s-\tfrac14)(s-\tfrac34)$ is also symmetric under $s\mapsto1-s$ and has two off-line zeros. The book's frozen critical-line theorem independently locates the nontrivial Riemann zeros ([@conj-riemann-hypothesis]). The Cayley equivalence assumes $\rho\ne0$. [@thm-cayley-critical-line-criterion]
 
 $$
 \begin{aligned}
@@ -329,7 +329,7 @@ $$
 \end{aligned}
 $$
 
-The laboratory below gathers the seams, substitutions, superchair assembly, and spiral-shell drawing. [Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md) continues with [prime-arc path integrals](ch34-s28-riemann-path-integral-and-prime-arcs.md) and [the equatorial waist and Riemann spectrum](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md).
+The laboratory below gathers the seams, substitutions, superchair assembly, and spiral-shell drawing; [§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) next closes the octant Berry path integral, hierarchical attention antigravity, and root self-referential $\theta^*$ temporal gravity before [Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md) continues with [prime-arc path integrals](ch34-s28-riemann-path-integral-and-prime-arcs.md) and [the equatorial waist and Riemann spectrum](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md).
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" height="620"}
 **Laboratory for the Spectre, Chair44, and the Taiji–Klein unfolding model (`spectre-chair44-taiji-klein-sandbox`).** The five cards let you adjust the arc height scale $\sigma\in[0,1]$, `Mystic` substitution level $L\in\{0,1,2,3\}$, `Chair44` carrier assembly $\lambda\in[0,1]$, Klein-bottle throat phase $\theta\in[0^\circ,720^\circ]$, and dimension $d\in\{2,3,4\}$. The assembly card can show the homochiral or mirror-defect drawing. The throat card can switch between finite spiral shells and a grid at one height.
