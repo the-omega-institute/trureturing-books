@@ -106,6 +106,43 @@ The biases reverse order by size between $H=512$ and $1024$.
 
 [Main result in Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
 
+<a id="ou-four-gaussian-latitude-inverse"></a>
+
+**Four Gaussian readings at a fixed latitude (`MODEL / ARGUED`).** [Full heat-trace uniqueness](ch03-s04-s04-prime-frequency-clock-filters.md) concerns general displacement laws. Now fix the unit endpoint's third coordinate at $v_3=4/5$, set $m=v_1$, and couple the detector to the signed coordinate $m$ while retaining the third coordinate exactly. By [@thm-ou-ch03-imported-rh], use both signs of each ordinate with analytic multiplicity. Put $s=\sqrt{\tau}$ and $\alpha(z)=1+2sz/\log4$. At $\lambda=0,\log4,\log2-s/2,\log2+s/2$ read
+
+$$
+S_{s,T}(x)=2\sqrt{\pi}s\sum_{|\gamma|\le T}e^{-s^2\gamma^2}\cos(x\gamma),
+\qquad Y(\lambda)=mS_{s,T}(\alpha\lambda)+bB_s(\alpha\lambda).
+$$
+
+Here $B_s$ is the full pole and gamma background in the same normalization, with $\psi$ the digamma function,
+
+$$
+\begin{aligned}
+B_s(x)&=4\sqrt{\pi}s e^{s^2/4}\cosh(x/2)\\
+&\quad+\frac{s}{\sqrt\pi}\int_{\mathbb R}e^{-s^2u^2}\cos(xu)
+ [\operatorname{Re}\psi(1/4+iu/2)-\log\pi]\,du .
+\end{aligned}
+$$
+
+The four channels share $|z|\le4/5$ and $|b|\le M$ (fixed $M>0$) within each record. Competing records can fit them separately and share known $s,T$. Each reading permits arbitrary absolute error $\eta$.
+
+Write $C_0=S_{s,T}(0)/B_s(0)$ and $U=Y(0)/B_s(0)$. At the three positive lags put $A_j(z)=C_0B_j(z)-S_{s,T}(\alpha\lambda_j)$ and $B_j(z)=B_s(\alpha\lambda_j)$, so $-Y_j=mA_j(z)-UB_j(z)$. To compare drifts $z,z'$, subtract the $\log4$ row from each flank row with secant coefficient $k_\pm=(B_\pm(z)-B_\pm(z'))/(B_4(z)-B_4(z'))$, using the derivative ratio at coinciding drifts. This cancels the background difference and the contribution of the error in $U$ is $O(\eta)$.
+
+The [Landau main term](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) and Gaussian partial summation approximate the projected responses divided by $\nu=\log2/\sqrt2$ in $C^1([-4/5,4/5])$ by
+
+$$
+f_\pm(u)=e^{-(u/2\pm1/4)^2}-\frac{925}{1958}e^{-u^2}.
+$$
+
+With an inclusive cutoff and $sT\ge4$, the Gaussian tail and drift derivative contribute error at most $8e^{-16}$. The other errors tend uniformly to zero as $s\downarrow0$. Hold the two secant coefficients fixed during differentiation. For the half-sum $P$ and half-difference $D$ (minus flank minus plus flank), the limiting ratio is $\sinh(u/4)/[\cosh(u/4)-(925/1958)e^{1/16-3u^2/4}]$. In the limit $P>1/3$ and $(D/P)'>1/16$. With total $C^1$ error at most $1/4096$, one still has $P>1/4$ and $(D/P)'>1/32$. Hence $\lvert P(z)D(z')-D(z)P(z')\rvert\ge |z-z'|/512$. Eliminate each amplitude using the determinant and substitute back into the half-sum to obtain, uniformly for sufficiently small $s$ and common $T\ge4/s$,
+
+$$
+|m-m'|+\max(|m|,|m'|)|z-z'|\le C\|Y-Y'\|_\infty .
+$$
+
+Two explanations of a report with per-channel error $\eta$ thus have $O(\eta)$ ambiguity in $m$ and in the squared share $m^2$ of the labeled memory line $\mathbb Re_1$. The starting point $(3/5,0,4/5)$ and the quarter-turn endpoint $(0,3/5,4/5)$ are distinguishable, with shares $9/25$ and $0$. The opposite quarter turn ends at $(0,-3/5,4/5)$ and agrees exactly at matching drift and background, so ideal endpoint equivalence is precisely the orbit under reflection across $v_2=0$. Chord-distance ambiguity modulo reflection is $O(\sqrt{\eta})$. Near the latitude extremum $m=3/5$, take $m'=m-\delta$ and $b'=b+C_0\delta$ to match the zero lag. A sufficiently small fixed multiple $\delta$ of $\eta$ attains the square-root order. `NUM` Using rounded zeros at $s=1/64,T=256,M=1$, choose $z=-4/5,b=0$ at the start and $z=4/5$ at the endpoint with background adjusted to match zero lag. The maximum reading difference is about $0.28835$. The upper bound on sufficiently small heat scales is existential. [Stability derivation and four-channel calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288810316)
+
 ## Multiple signals with a shared phase from five prime-clock stations {#ou-prime-stations-with-shared-phase}
 
 `MODEL` Encode two coherent paths as early and late modes $|E\rangle,|L\rangle$. A phase shifter leaves the early path unchanged and multiplies the late path by $z$. Draw $z$ once per batch, apply the same setting to every signal in the batch, and discard the setting label. Compare a phase drawn uniformly on the circle with a draw from five phases at prime $2$, given by $z_j=\exp(i\gamma_j\log 2)$, where $\gamma_j$ is the ordinate of the $j$th positive zero in order of height and $j\in\{1,2,6,7,11\}$. Draw the reference independently after preparing the signals and selecting the gate. Write $M_m=\sum_j w_j z_j^m$ and choose the weights $w_j$ to satisfy $M_0=1,\ M_1=M_2=0$. `CERT` Interval enclosures of the fixed zero ordinates give a unique solution to these equations and establish that all five weights are positive. [Construction of the five positive weights](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7330269339)
@@ -123,6 +160,24 @@ The biases reverse order by size between $H=512$ and $1024$.
 `MODEL` Recording one gate bit for each signal lets a pair of bits and one interference reading separate two kinds of memory. For the first signal draw a uniform hidden direction and independently draw a phase from the chosen reference. For the second, reuse the phase with probability $s$ and the direction with probability $c$. The two decisions are independent, and each quantity that is refreshed is drawn independently. Record the semicircle sign $F_i=\operatorname{sgn}\Re(z_i e^{-i\theta_i})$ for each signal. Prepare $(|EL\rangle+|LE\rangle)/\sqrt2$ and, after the phase shifts, project onto the symmetric and antisymmetric combinations of these histories to obtain $Y=\pm1$. `ARGUED` Phase reuse gives mean interference one. Independent phases give zero because their first moment vanishes, so $\mathbb E Y=s$. Write $G=\mathbb E(F_1F_2)$ and $H=\mathbb E(F_1F_2Y)$. For phases separated by the shorter angle $d$, a common uniform direction gives mean sign product $K(d)=1-2d/\pi$. For independently drawn phases write $g=\mathbb E K(d)$ and $J=\mathbb E[K(d)\cos d]$. Then $G=c[s+(1-s)g]$ and $H=c[s+(1-s)J]$.
 
 `ARGUED` Uniform phases give $g=0$ and $J_0=4/\pi^2$. Substitute the measured $s$ into $W=[s+(1-s)J_0]G-sH$. The uniform reference gives zero for every pair of reuse probabilities. At the five stations $W=c(1-s)[(1-s)gJ_0+s(g+J_0-J)]$. `CERT` Summing over two independent station draws with the cited interval enclosures gives approximately $0.02502656$ and $0.02632536$ for the two coefficients in brackets. Both are positive. `ARGUED` The three population means exclude every uniform-reference reuse model precisely when $c>0,\ s<1$. At $c=0$ the flags are independent and fair. At $s=1$ their conditional distribution is independent of the chosen common station. The full two-signal channels with flags coincide at either boundary. [Paired interference, the continuous reference and the five-station double sum](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7332465176)
+
+<a id="ou-fixed-exchange-recurrent-lags"></a>
+
+**One fixed exchange setting for equal-time routes (`MODEL / ARGUED`).** Take the [equal-time routes of equal principal angle and different axial transport](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details), departing together at the same constant subluminal speed in ultrastatic spacetime. In a common oriented orthonormal pair $e,f$, the closed transport $U_R$ has component $\chi_R=(\langle f,U_Re\rangle-\langle e,U_Rf\rangle)/2$. Assume two Petersson-orthonormal lift states $e_0,e_1$ with coherent preparation and a common phase reference. See the lift pairings in [Section 3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). Calibrate the route phases $\theta_R=g\chi_R$ to differ by $\pi/3$. Set the analyzer in midpoint quadrature and take unit visibility. The endpoints, both elapsed times, principal loop angles and real-part zero readings agree.
+
+Use the [C.8 tent window](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) with $h=1/128$ and the full spectrum from [@thm-ou-ch03-imported-rh]. Give each signed ordinate weight $H(\gamma)=h\operatorname{sinc}^2(h\gamma/2)$ with multiplicity, normalized by $Z=\sum_\gamma H(\gamma)$. The two arms $\Gamma_1,\Gamma_2$ have this marginal and any coupling shared by both routes. Let $F(s)=\mathbb E e^{is\Gamma}$, set $s_1=m\log2+t$, $|t|\le2^{-40}$, $s_2=\log5$, and put $a=s_1\Gamma_1,b=s_2\Gamma_2$. Prepare
+
+$$
+\frac{(e_0+r_Re^{ia}e_1)\otimes(e_0+e^{ib}e_1)}2,
+$$
+
+where the unit route factors satisfy $r_2-r_1=1$. Project onto $(e_1\otimes e_0+e_0\otimes e_1)/\sqrt2$ and count every other outcome together. The absolute click-rate gap is $|\mathbb E\cos(a-b)|/4$, or $|F(\log5)|/4$ under continuous first-arm locking. For every common coupling, removing the lock changes the cosine mean by at most $\|e^{ia}-1\|_2$.
+
+The tent explicit formula gives $19/10<Z<7/2$ and $-1<\sum_\gamma H(\gamma)\cos(\gamma\log5)<-311/512$, hence $|F(\log5)|>311/1792$. The small-lag bound is $1-F(t)\le(5/3)(|t|/h)(\log(1/|t|)+9)$ for $0<|t|\le h/2$. Averaging on $0\le t\le2^{-40}$ and bounding the sinc tail gives mass below $185/12884901888$ at $|\gamma|>2^{41}$.
+
+Retain the ordinates of positive weight up to absolute height $2^{41}$ and let $M$ count their distinct positive ordinates. Divide each phase circle into $4096$ bins. Two integer multiples of $\log2$ in the same product cell yield a difference $m\log2$ with retained phases within one bin width of zero. Among the first $n$ multiples, at least $(n^2/4096^M-n)/2$ unordered pairs share a cell. Each difference occurs at most $n$ times, so the good positive integers $m$ have lower density at least $1/(2\cdot4096^M)$. Conjugation gives the same bound for negative ordinates. Combining the discarded mass and the common lag offset with the small-lag norm bound gives $\|e^{ia}-1\|_2<69/40960$. The click-rate gap thus exceeds $99\%$ of the continuously locked gap and is strictly greater than $30789/716800$.
+
+Choosing a recurrent lag matters. At $s_1=s_2=\log5$ with zero offset and product coupling, the best gap for any fixed analyzer angle is at most $|F(\log5)|^2/4$, retaining less than $10/19$ of the ideal locked gap. See [the recurrence of single-route visibility in C.7.2](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity). An explicit usable recurrence lag and an automorphic realization of exchange control remain open. [Recurrence proof and rational bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323605269)
 
 ## Reading two spectral draws through a phase aperture {#ou-app-prime-fresnel-pairing}
 
@@ -694,6 +749,27 @@ Since $N(X)=O(X\log X)$, using $A=1/\log X$ gives the fixed-$m$ limit with a fin
 If each visibility has absolute error at most $\eta$, the height-normalized measurement error is at most $4\eta N(X)/(XA^2)$. For $A=1/\log X$, the bound $N(X)=O(X\log X)$ gives the sufficient condition $\eta=o((\log X)^{-3})$.
 
 `CERT` For height 284 and $A=1/4$, evaluate the first 129 positive zeros with 128-bit ball arithmetic and check that ordinates 128 and 129 bracket 284. Summing $Q_\gamma$ over the first 128 ordinates and dividing by 284 gives $-0.01186,-0.02936,-0.06213$ for $m=2,4,6$ respectively, rounded to five decimal places. At this height the two-prime integer $m=6$ gives the largest magnitude of the three, an explicit distinction between finite-height amplitude ranking and the prime-power limit criterion.
+
+<a id="ou-four-click-calibration-thresholds"></a>
+
+**Keep only the total of four clicks (`MODEL / ARGUED`).** The [equal-length rational waist routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) travel simultaneously at the same constant speed in static product spacetime. Register the endpoint frame by the two-turn route. Choose the relative angle $J$ of the one-turn route with squared pointer chord $1764/48841$, so $h=\sin^2(J/2)=441/48841$. By [@thm-ou-ch03-imported-rh], take positive ordinates $0<\gamma\le32\log2$ and normalize the weights $e^{-\gamma^2/32}$ with multiplicity. The window contains exactly two simple zeros of probabilities $p,q$. [First two ordinates](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [Zero count up to $23$](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+The shared preparation sets $G_1=G_2$ and the redrawn preparation draws $G_1,G_2$ independently. Each block of four copies shares one ordinate pair. Use two mountings with rotation-axis coordinates $(0,1,\pm1)/\sqrt2$, each at analyzer offsets $\alpha=0,\pi/2$. Each copy draws an independent uniform $\theta\in\{0,2\pi/3,4\pi/3\}$, then independently draws signs $S,T$ with means $\cos(G_1\log4+\theta)$ and $\cos(G_2\log4+\theta+\alpha)$. For $u=(1,S,T)/\sqrt3$, project $Pu$ onto the complement of the memory line $\operatorname{span}(u)$, giving click probability $1-(u\cdot Pu)^2$. The ideal clicks are independent given the ordinate pair. Keep only their total $K$.
+
+Set $X=(G_2-G_1)\log4$, $U=\cos4X$, $b=8h/3-20h^2/9$, $a=(2h/3)(1-4h/3)$ and $A=a^4$. The four rates are $b\pm a\cos X,b\pm a\sin X$. In terms of $t=z-1$ the count generating function is
+
+$$
+\mathbb E(z^K\mid G_1,G_2)
+=(1+bt)^4-a^2(1+bt)^2t^2+\frac{A}{8}(1-U)t^4.
+$$
+
+The phase contribution to the count law is $A(1-U)W$, where $W_k=(-1)^k\binom4k/8$ has total variation norm (half the sum of absolute values) one. The even-count probability increases by exactly $A(1-U)$.
+
+Require every labeled three-click marginal given the ordinate pair to be exact. If the four-bit word $x$ changes in probability by $f(x)$, flipping any bit must reverse that change, so $f(x)=d(U)(-1)^{\sum x_i}/8$. This has conditional total variation $|d(U)|$ and changes the count law by $d(U)W$. The budget $|d|\le\epsilon\le A$ is feasible because for $0<h\le3/8$ every ideal four-bit word has probability at least $a^4$.
+
+Write $D=1-\cos(4(\gamma_2-\gamma_1)\log4)$. Under redraw the nonzero difference $D$ has probability $2pq$, and the ideal population count distance is $G=2pqAD$. If both preparations use one function $d$ of Lipschitz constant at most $A$, the minimum population distance is $[G-2pq\min(2\epsilon,AD)]_+$. The function $d(u)=\epsilon-\min(2\epsilon,A(1-u))$ attains maximal cancellation and can be scaled down to achieve exact agreement. Separate fits attain opposite constant shifts, giving the sharp distance $[G-2\epsilon]_+$. The first conditional budgets permitting agreement are therefore $AD/2$ and $2pqAD/2$, respectively.
+
+`NUM` These lie in $(7.42621,7.42622)\times10^{-11}$ and $(7.67634,7.67635)\times10^{-14}$. At budget $10^{-12}$, separate fits can equate the laws, whereas common calibration retains at least $98.653\%$ of the ideal distance. The two-turn route has identity relative transport and three-click calibration forces $K=0$. The one-turn mean is still $4b$, giving total variation at least $b$ from the two-turn law. Accurate lower-order calibration can conceal the fourth-order population count signal. See [ordered-click lag readouts](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md) and the [count derivation and interval calculations](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329379458).
 
 <a id="mirror-arc-four-route-fourth-order-prime-harmonic"></a>
 

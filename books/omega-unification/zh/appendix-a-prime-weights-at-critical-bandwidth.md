@@ -106,6 +106,43 @@ $$
 
 [素数频率与时钟筛选中的主结论](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
 
+<a id="ou-four-gaussian-latitude-inverse"></a>
+
+**固定纬度上的四个高斯读数（`MODEL / ARGUED`）。** [完整热迹的唯一性](ch03-s04-s04-prime-frequency-clock-filters.md)针对一般增量律。现在固定单位端点 $v_3=4/5$，令 $m=v_1$，仪器耦合到有向坐标 $m$，并精确保留第三坐标。由 [@thm-ou-ch03-imported-rh] 取全部带符号纵坐标，按解析重数计。设 $s=\sqrt{\tau}$、$\alpha(z)=1+2sz/\log4$，在 $\lambda=0,\log4,\log2-s/2,\log2+s/2$ 读取
+
+$$
+S_{s,T}(x)=2\sqrt{\pi}s\sum_{|\gamma|\le T}e^{-s^2\gamma^2}\cos(x\gamma),
+\qquad Y(\lambda)=mS_{s,T}(\alpha\lambda)+bB_s(\alpha\lambda).
+$$
+
+这里 $B_s$ 是同一归一化的完整极点与伽马背景，$\psi$ 为 digamma 函数，
+
+$$
+\begin{aligned}
+B_s(x)&=4\sqrt{\pi}s e^{s^2/4}\cosh(x/2)\\
+&\quad+\frac{s}{\sqrt\pi}\int_{\mathbb R}e^{-s^2u^2}\cos(xu)
+ [\operatorname{Re}\psi(1/4+iu/2)-\log\pi]\,du .
+\end{aligned}
+$$
+
+同组四档共用 $|z|\le4/5$、$|b|\le M$（固定 $M>0$），不同组可各自拟合，两组共享已知的 $s,T$。逐档读数允许任意绝对误差 $\eta$。
+
+记 $C_0=S_{s,T}(0)/B_s(0)$、$U=Y(0)/B_s(0)$。对于三个正时滞，写 $A_j(z)=C_0B_j(z)-S_{s,T}(\alpha\lambda_j)$、$B_j(z)=B_s(\alpha\lambda_j)$，于是 $-Y_j=mA_j(z)-UB_j(z)$。比较漂移 $z,z'$ 时，以 $\log4$ 档消元，从两侧窗的行分别减去该行乘以割线系数 $k_\pm=(B_\pm(z)-B_\pm(z'))/(B_4(z)-B_4(z'))$，同点用导数比。背景差就消失，$U$ 的误差贡献为 $O(\eta)$。
+
+由[陆道主项](appendix-c.md#尖截断的陆道和)和高斯分部求和，除以 $\nu=\log2/\sqrt2$ 后的投影响应在 $C^1([-4/5,4/5])$ 内接近
+
+$$
+f_\pm(u)=e^{-(u/2\pm1/4)^2}-\frac{925}{1958}e^{-u^2}.
+$$
+
+截高包含上端点且 $sT\ge4$ 时，高斯尾及漂移导数的误差贡献至多 $8e^{-16}$，其余误差随 $s\downarrow0$ 一致趋零。两系数在求导期间固定。取半和 $P$ 与半差 $D$（负侧减正侧），极限比值为 $\sinh(u/4)/[\cosh(u/4)-(925/1958)e^{1/16-3u^2/4}]$。极限 $P>1/3$ 且 $(D/P)'>1/16$，在总 $C^1$ 误差至多 $1/4096$ 时仍有 $P>1/4$、$(D/P)'>1/32$。因此 $\lvert P(z)D(z')-D(z)P(z')\rvert\ge |z-z'|/512$。用行列式消去两个幅度，再代回半和，得到对所有充分小的 $s$、共同截高 $T\ge4/s$ 一致成立的界
+
+$$
+|m-m'|+\max(|m|,|m'|)|z-z'|\le C\|Y-Y'\|_\infty .
+$$
+
+故两组能共报逐档误差 $\eta$ 的记录时，$m$ 的歧义为 $O(\eta)$，固定纬度的记忆线 $\mathbb Re_1$ 的平方份额 $m^2$ 亦然。起点 $(3/5,0,4/5)$ 与四分之一转后的 $(0,3/5,4/5)$ 可区分，份额从 $9/25$ 变为 $0$。反向四分之一转所得 $(0,-3/5,4/5)$ 在相同漂移与背景下逐档精确同读，故理想记录的端点等价类恰为关于 $v_2=0$ 的反射轨道。反射商上的弦距歧义为 $O(\sqrt{\eta})$，在纬度极端 $m=3/5$ 附近以 $m'=m-\delta$、$b'=b+C_0\delta$ 配平零时滞就达到平方根阶，取 $\delta$ 为充分小的 $\eta$ 的固定倍数。`NUM` 取舍入零点表、$s=1/64,T=256,M=1$，起点 $z=-4/5,b=0$，终点 $z=4/5$ 且配平零时滞，最大读数差约 $0.28835$。充分小的热尺度上界是存在性结论。 [稳定性推导与四档复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288810316)
+
 ## 五个素数钟相位的多信号读数 {#ou-prime-stations-with-shared-phase}
 
 `MODEL` 给早、晚两条相干路径编码为 $|E\rangle,|L\rangle$。相位器保持早路不动，给晚路乘 $z$。每批抽一次 $z$，对其中的每份信号使用同一设置，再舍去设置标签。比较两种参考，一种在圆周上均匀抽取，另一种在素数 $2$ 的五个相位 $z_j=\exp(i\gamma_j\log 2)$ 上抽取，其中 $\gamma_j$ 是按高度排列的第 $j$ 枚正零点纵坐标，$j\in\{1,2,6,7,11\}$。先制备信号并选定门，再独立抽取参考。令 $M_m=\sum_j w_j z_j^m$，取满足 $M_0=1,\ M_1=M_2=0$ 的权 $w_j$。 `CERT` 固定零点纵标的区间包围给出这组方程的唯一解，并确认五个权均为正。[五站正权的构造](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7330269339)
@@ -123,6 +160,24 @@ $$
 `MODEL` 若每个信号都报告一个门位，两个门位和一次干涉读数还可分开两种记忆。第一份均匀抽隐藏切向，并独立地从所选参考分布抽相位。第二份以概率 $s$ 复用相位，以概率 $c$ 复用切向；两项决定彼此独立，未复用的量各自独立重抽。给每份记半圆符号 $F_i=\operatorname{sgn}\Re(z_i e^{-i\theta_i})$。制备 $(|EL\rangle+|LE\rangle)/\sqrt2$，相移后投到这两条历史的对称、反对称组合，得到 $Y=\pm1$。`ARGUED` 两份复用相位时干涉均值为一，独立抽相位时因首矩为零而给零，故 $\mathbb E Y=s$。记 $G=\mathbb E(F_1F_2)$、$H=\mathbb E(F_1F_2Y)$。两相位相距短角 $d$ 时，共用均匀切向的符号积均值为 $K(d)=1-2d/\pi$。独立抽相位时记 $g=\mathbb E K(d)$、$J=\mathbb E[K(d)\cos d]$，于是 $G=c[s+(1-s)g]$、$H=c[s+(1-s)J]$。
 
 `ARGUED` 均匀相位给 $g=0$、$J_0=4/\pi^2$。将实测的 $s$ 代入 $W=[s+(1-s)J_0]G-sH$，均匀参考在全部复用概率下均给零。五站上 $W=c(1-s)[(1-s)gJ_0+s(g+J_0-J)]$。`CERT` 用所引区间包围对两个独立站点求正权和，括号内两个系数分别约为 $0.02502656$ 与 $0.02632536$，均为正。`ARGUED` 因此恰在 $c>0,\ s<1$ 时，这三个总体均值能排除任何复用参数的均匀参考。若 $c=0$，两门位独立公平；若 $s=1$，条件门位分布与同一站点的选择无关。两种边界上，完整的两份带标签信道均相同。[配对干涉、连续参考与五站双重求和](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7332465176)
+
+<a id="ou-fixed-exchange-recurrent-lags"></a>
+
+**用一个固定交换设置分辨等时路线（`MODEL / ARGUED`）。** 取[等时等主角、轴向输运不同的两路](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)，在超静态时空中以同一恒定亚光速同步行进。闭路输运 $U_R$ 在共同有向正交对 $e,f$ 上的分量为 $\chi_R=(\langle f,U_Re\rangle-\langle e,U_Rf\rangle)/2$。假设有两条 Petersson 正交归一的提升态 $e_0,e_1$ 可相干制备，共用相位基准。提升态的配对依据见 [§3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)。将路线相位 $\theta_R=g\chi_R$ 标定为相差 $\pi/3$，分析器按两相位的中点正交标定，取单位可见度。端点、两种经过时间、闭路主角及零点实部读数相同。
+
+沿用 [C.8 帐篷窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，取 $h=1/128$ 及 [@thm-ou-ch03-imported-rh] 的全谱，按重数赋予带符号纵坐标权 $H(\gamma)=h\operatorname{sinc}^2(h\gamma/2)$，以 $Z=\sum_\gamma H(\gamma)$ 归一化。两臂 $\Gamma_1,\Gamma_2$ 有同一边缘律，耦合任意但两路共用。设 $F(s)=\mathbb E e^{is\Gamma}$，取 $s_1=m\log2+t$、$|t|\le2^{-40}$、$s_2=\log5$，令 $a=s_1\Gamma_1,b=s_2\Gamma_2$。制备
+
+$$
+\frac{(e_0+r_Re^{ia}e_1)\otimes(e_0+e^{ib}e_1)}2,
+$$
+
+其中单位路线因子满足 $r_2-r_1=1$。向 $(e_1\otimes e_0+e_0\otimes e_1)/\sqrt2$ 投影，其他结果合并为一位。点击率差的绝对值为 $|\mathbb E\cos(a-b)|/4$，连续锁定第一臂时为 $|F(\log5)|/4$。任意共用耦合下，解除锁相引起的余弦均值改变量至多 $\|e^{ia}-1\|_2$。
+
+由帐篷显式公式，$19/10<Z<7/2$，且 $-1<\sum_\gamma H(\gamma)\cos(\gamma\log5)<-311/512$，故 $|F(\log5)|>311/1792$。小延迟满足 $1-F(t)\le(5/3)(|t|/h)(\log(1/|t|)+9)$（$0<|t|\le h/2$）。对 $0\le t\le2^{-40}$ 平均后利用 sinc 尾部界，在 $|\gamma|>2^{41}$ 的质量小于 $185/12884901888$。
+
+保留绝对高度至多 $2^{41}$ 的正权纵标，设不同正纵标数为 $M$。把每个相位圆周等分成 $4096$ 格。两个整数倍 $\log2$ 的相位向量位于同一个乘积格时，其差 $m\log2$ 的保留相位距零至多一格。对前 $n$ 个整数倍，同格无序对至少 $(n^2/4096^M-n)/2$，每个差至多出现 $n$ 次，故良好正整数 $m$ 的下密度至少 $1/(2\cdot4096^M)$。负纵标由共轭共享此界。结合截尾与时偏，小延迟范数估计给出 $\|e^{ia}-1\|_2<69/40960$。于是点击率差超过连续锁相间隔的 $99\%$，并严格大于 $30789/716800$。
+
+回归时滞的选择有实质作用。在 $s_1=s_2=\log5$、零时偏和独立耦合时，任意固定分析角的最佳间隔至多为 $|F(\log5)|^2/4$，只保留不到 $10/19$ 的理想锁相间隔。参见 [C.7.2 单路可见度的回归](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity)。具体可用的回归时滞以及交换控制的自守实现仍是开放问题。 [回归推导与有理界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323605269)
 
 ## 相位孔径下两次谱抽样的联合读数 {#ou-app-prime-fresnel-pairing}
 
@@ -694,6 +749,27 @@ $$
 若每个可见度读数的绝对误差不超过 $\eta$，高度归一化的测量误差至多为 $4\eta N(X)/(XA^2)$。取 $A=1/\log X$，$N(X)=O(X\log X)$ 给出充分条件 $\eta=o((\log X)^{-3})$。
 
 `CERT` 将高度取为 284、$A=1/4$，以 128 位球算术求首 129 个正零点，验证第 128 和 129 个纵标夹住 284。对前 128 个纵标逐一代入 $Q_\gamma$、求和除以 284，在 $m=2,4,6$ 时分别得到 $-0.01186,-0.02936,-0.06213$（保留五位小数）。这一高度上，含素因子 2 与 3 的 $m=6$ 给出的绝对读数最大，提供了有限高度幅值排序与素数幂极限判据分离的实例。
+
+<a id="ou-four-click-calibration-thresholds"></a>
+
+**只保留四次点击的总数（`MODEL / ARGUED`）。** [等长有理腰路](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)在静态乘积时空中以同一恒速同步行进，以二转路注册终点标架。取一转路的相对转角 $J$ 使指针弦距平方为 $1764/48841$，故 $h=\sin^2(J/2)=441/48841$。由 [@thm-ou-ch03-imported-rh]，取 $0<\gamma\le32\log2$ 的正纵坐标，按重数和 $e^{-\gamma^2/32}$ 归一化。窗内恰有两个单零点，概率记为 $p,q$。[首两枚纵标](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [高度 $23$ 内的计数](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+共用制备令 $G_1=G_2$，重抽制备独立抽取 $G_1,G_2$。整组四份探针共用纵标对。在两种安装中相对转动的轴坐标为 $(0,1,\pm1)/\sqrt2$，各用分析相移 $\alpha=0,\pi/2$。每份独立均匀抽取 $\theta\in\{0,2\pi/3,4\pi/3\}$，再以 $\cos(G_1\log4+\theta)$ 与 $\cos(G_2\log4+\theta+\alpha)$ 为均值独立抽取符号 $S,T$。令 $u=(1,S,T)/\sqrt3$，将 $Pu$ 投影到记忆线 $\operatorname{span}(u)$ 的正交补，点击概率为 $1-(u\cdot Pu)^2$。理想点击在给定纵标对后独立，只保留总数 $K$。
+
+设 $X=(G_2-G_1)\log4$、$U=\cos4X$、$b=8h/3-20h^2/9$、$a=(2h/3)(1-4h/3)$、$A=a^4$。四档率为 $b\pm a\cos X,b\pm a\sin X$。以 $t=z-1$ 写计数生成函数
+
+$$
+\mathbb E(z^K\mid G_1,G_2)
+=(1+bt)^4-a^2(1+bt)^2t^2+\frac{A}{8}(1-U)t^4.
+$$
+
+相位项在计数律中为 $A(1-U)W$，其中 $W_k=(-1)^k\binom4k/8$ 的总变差范数（绝对值和的一半）为一，偶数概率正好增加 $A(1-U)$。
+
+要求给定纵标对时每组三次点击的带标签边缘律精确不变。若四位字 $x$ 的概率改变量为 $f(x)$，则翻转任一位必使 $f$ 换号，故 $f(x)=d(U)(-1)^{\sum x_i}/8$。条件总变差为 $|d(U)|$，计数律改变量为 $d(U)W$。预算 $|d|\le\epsilon\le A$ 可实现，因为 $0<h\le3/8$ 时每个理想四位字的概率至少为 $a^4$。
+
+令 $D=1-\cos(4(\gamma_2-\gamma_1)\log4)$。重抽时非零位差 $D$ 的概率为 $2pq$，理想总体计数距离为 $G=2pqAD$。若两制备共用同一函数 $d$，且其 Lipschitz 常数至多 $A$，最小总体距离为 $[G-2pq\min(2\epsilon,AD)]_+$。函数 $d(u)=\epsilon-\min(2\epsilon,A(1-u))$ 取到最大抵消量，必要时缩放即可精确配平。各自拟合时用反向常量偏移，锐距离为 $[G-2\epsilon]_+$。因此首次同读的两个条件预算分别为 $AD/2$ 与 $2pqAD/2$。
+
+`NUM` 两界分别位于 $(7.42621,7.42622)\times10^{-11}$ 与 $(7.67634,7.67635)\times10^{-14}$。预算 $10^{-12}$ 允许各自拟合后完全同读，共用校准仍保留理想距离的至少 $98.653\%$。二转路的相对输运为恒等，三次边缘校准迫使 $K=0$，一转路的均值仍为 $4b$，故和二转路的总变差至少为 $b$。保持低阶校准并不意味着保留完整的四次总体计数信息。参见[有序点击的滞后读数](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)及[计数推导与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329379458)。
 
 <a id="mirror-arc-four-route-fourth-order-prime-harmonic"></a>
 

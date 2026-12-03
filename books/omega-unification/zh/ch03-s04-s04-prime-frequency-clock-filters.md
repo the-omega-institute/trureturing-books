@@ -44,6 +44,8 @@
 
 在已知同一高斯方差 $v>0$ 和带符号的读数坐标 $t$ 时，任一开区间上的精确完整读数唯一确定满足 $\int e^{|x|/2}\,d\mu(x)<\infty$ 的增量律（手工推导，`ARGUED`）。指数矩保证读数延拓为整函数。对读数差施加 $\partial_t^2-1/4$ 消去极点项后，傅里叶变换中的离散零点质量与连续伽马密度可由测度分解分开。伽马乘子在稠密开集上非零，特征函数连续，因此区间同读迫使两种律相同。这个等价条件适用于指定制备。把极小圆弧体上的一次与两次正交同它联系起来，还需要由共同联络和实际读钟规则给出各自的增量律。由带噪有限读数反演的稳定界仍待确定。[完整热迹的唯一性证明](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7277186014)
 
+在固定纬度且背景振幅、时钟漂移有界的有限维模型中，[零时滞与两个素数幂附近的四档高斯读数](appendix-a-prime-weights-at-critical-bandwidth.md#ou-four-gaussian-latitude-inverse)足以把有向坐标的歧义控制在逐档误差的一阶量级。另一横向坐标的符号仍不可见。
+
 连续扫完整段窗心，读数误差能有多大？独立均匀抽取 $m$ 个原生门地址，令 $n=6m$，统计这批六位地址标签中负号的总数。一种制备只收偶数计数 $K$，另一种只收奇数。把窗心移动 $h(2K/n-1)$，取 $h=1/1024$。每个实际位移都能唯一指认制备。两种位移律的总变差距离为一，在各格间距上累加两组累积概率之差的绝对值，可得一阶 Wasserstein 距离 $2h/n$。
 
 取标准差 $\sigma=1/192$，在整个扫描带 $|t-\log3|\le3\sigma$ 上允许两条均值曲线各有绝对误差。以原始素数密度为单位，两份曲线首次能交出同一报告的误差，一个地址时约为 $6.74093\times10^{-7}$，两个地址时约为 $1.06268\times10^{-16}$。两种奇偶制备的差作用在单独的素数三高斯峰上，傅里叶乘子为 $2(-i)^n\sin^n(h\xi/n)$。因其符号固定，该原子的绝对读数差在峰心取最大。`CERT` 其余素数幂及全部镜像使临界误差改变不到 $2^{-1730}$。允许任意多个地址时，对完整素数窗使用 Cauchy 导数界，整段曲线差的上确界至多为 $98e^{1/2}(3/16)^n$。而 $2h/n$ 仅按倒数衰减，所以即使扫完整段窗心，以一阶 Wasserstein 距离恢复这类位移律也没有统一的 Hölder 误差界。[奇偶制备、全部素数幂尾项与误差复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7310366785)
@@ -420,6 +422,8 @@ $$
 
 这个全角域算例是合成制备。若 $a,b>0$、两臂相位均落在 $[-\pi/2,\pi/2]$，且 $X$ 非恒定，两臂正弦严格同向单调，故有向的 $e_y\to e_x$ 投影已能区分共享与重抽。若改取 $X=\gamma/T$（$T>0$），经典 RH 给出零点的实部条件。每个满足 $\zeta(s)=0$、$s\ne1$ 且排除负偶整数的 $s$ 都有 $\operatorname{Re}s=1/2$。归一化窗、联合抽样和读轴仍由模型指定。
 
+若保留排序后的三路平方分数与双钟过线位，误差范围内的总体同读还需要联合质量的配对容量。[等时腰路的拉普拉斯钟算例](appendix-g-fixed-clock-shutters.md#ou-waist-and-clock-sorted-fejer)给出两端分别可配对、合计却无法配对的反例。
+
 若按高斯权抽取实际正纵标，只用前两枚正纵标的认证区间和高斯总质量，就能用两个固定的平方读头区分两种制备。
 
 ::: {.example #ex-ou-centered-gaussian-mirror-readout title="用零频素数读数认证镜像平方差"}
@@ -543,6 +547,8 @@ $$
 
 用 Python 和 python-flint 0.9.0 运行 `three-axis-gaussian-count-certificate.py`。程序另从光谱端直接展开八个有标签事件。第 $14,15$ 枚正零点夹住 $T=64$，而 $\gamma^2e^{-\gamma^2/128}$ 在 $\gamma\ge64$ 递减。用 $1/\gamma^2$ 求和上界乘 $T^2e^{-T^2/128}$，未归一化的高斯尾权小于 $4.60\times10^{-13}$。这个独立包围覆盖表中每格，较窄的区间来自素数侧。三次点击的联合律和组间独立都是制备条件。原生门的有向平均值标定只约束一阶读数，实现这里的试验还需标定联合点击和同一钟时。[证书程序](../assets/three-axis-gaussian-count-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [Brent、Platt 和 Trudgian，引理 1 与例 1](https://doi.org/10.1090/mcom/3652) · [原生门的一阶标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
 :::
+
+对于给定纵标对的四次点击，即使每组三次带标签边缘律完全准确，第四阶相位信号仍可被校准误差抹去。[四次点击的计数锐界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-four-click-calibration-thresholds)区分共用校准函数和两种制备各自拟合的条件总变差预算。
 
 回到上文抹去中心标签的四因子接受律，取有符号零点纵坐标 $X=\gamma$，两臂增益为 $a=b=\omega/2$。无偏移径向探针 $v=n=e_z$ 的共享减独立平方均值差 $S_{00}$ 是 $\cos(\omega X)$ 方差的四分之一，只用到前两阶时钟谐波的实部。代入上文同一接受律的正交回路界，得到 $0.1239949994<S_{00}<0.1240050006$。固定接受归一化，只去掉 $\log 2$ 项，完整读数减去去项后的读数介于 $-0.001005$ 和 $-0.000995$ 之间。附录还给出仅由谐波模长推出的四组探针最大绝对差的下界。 [径向区间与四组读轴](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
@@ -789,6 +795,8 @@ $$
 **逐档擦去扫线归属。** `MODEL` 沿用两条路线和标定份额 $\kappa$。给上文的 $H(y)$ 乘上 $\operatorname{sinc}^{16}(y/8192)$，记为 $W(y)$。取 $T=2^{16}$，定义 $C_T(x)=\sum_{|\gamma|\le T}W(\gamma)\cos(\gamma\log4)\cos(\gamma x)$，按重数保留两个符号的纵标。在六档 $u=(-70,-35,-15,15,35,70)/1000$，端口 $p=\pm1$ 沿反向扫线，读数模型为 $a_p+b_pu+G_p C_T(pu+\delta+p(2\kappa-1)/500)$。每种拟合各选两组仿射系数和增益 $G_p\ge g_0>0$，两端口共用 $|\delta|\le1/250$，每种拟合都可在路线和六档既定后，自选十二格中的一格任意误报。保留档位，只报告每档的无序数对。
 
 `ARGUED / CERT` 令一转与两转的原点分别为 $1/250$ 和 $-1/250$，按正、负端口的顺序，两路扫线分别记为 $A,B$ 与 $C,D$。取增益 $g_0(a,a+2,1,2a+1)$，其中 $a=1105255429971/10^{12}$。以显式公式所给有限读数区间的中心求三条弦，再用仿射响应分别从 $A-C$、$A-D$、$A+B-C-D$ 中减去它们。三条弦的端点档位依次为 $(-70,35)$、$(-35,70)$、$(-70,70)$，单位均为千分之一。于 $-70,15,35$ 配对 $A,C$，于 $-35,70$ 配对 $A,D$，另一对由剩下的端口组成，各取中点作为共同报告。正常格的误差按最终报告与该格预测之差计算。于 $-15$ 报告 $B,C$ 两个正常格的读数，一转拟合把 $A$ 记为坏格，两转拟合把 $D$ 记为坏格。两路可在每个正常格的绝对误差小于 $2.16\times10^{-10}g_0$ 时同报。若报告还保留读数属于哪一整条扫线，两路同报所需误差大于 $0.005869g_0$。[有限读数区间、同报构造与整线下界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7381809235)
+
+同一帐篷权也适用于[等时路线的固定交换读头](appendix-a-prime-weights-at-critical-bandwidth.md#ou-fixed-exchange-recurrent-lags)。在正下密度的一组回归时滞上，这一读头对两臂任意共用耦合均保留超过 $99\%$ 的连续锁相间隔。
 
 **四重交叠的有向读数（`MODEL`，手工推导）。** 同一帐篷窗还能让一条相干边在素数幂附近恰好读零。沿用上面的经典 RH 零点权重，记 $\kappa(u)=S(u)/Z$。在 $I=[\log4+27/800,\log4+3/80]$ 内，$S$ 严格递增且恰有一根 $d_4$，而 $S(d/3)>1/40$。用八分球面上直达与折行输运的有向夹角标定 $E=0,\pi/2$。下述模型假设仪器把这个角写入各臂的相位，并可独立调节谱延迟。若另用所引的等钟安排，两路可共享抵达事件与固有时。[八分球面输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) · [等钟安排](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
 
