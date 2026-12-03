@@ -256,7 +256,7 @@ For $b>1$, use a fixed smooth bump of amplitude $c\epsilon$ supported in $(1/4,3
 
 ## Can the repeat counts be chosen for a given noise level? {#ou-observed-clock-adapted-repeat-counts}
 
-`ARGUED`. Keep doubling and observe one power-of-two reference count $m_0$ and $d$ additional integer counts $m_i$. Let the counts depend on the error bound $\epsilon$. Counts of order $\epsilon^{-1}$ attain worst calibration error $\Theta(\epsilon^{d/(d+1)})$ with constants independent of their magnitude. If the additional counts must be prime, take classical RH as an input. Counts of order $\epsilon^{-2}\log^4(1/\epsilon)$ then give the same error order.
+`ARGUED`. Keep doubling and observe one power-of-two reference count $m_0$ and $d$ additional integer counts $m_i$. Let the counts depend on the error bound $\epsilon$. Counts of order $\epsilon^{-1}$ attain worst calibration error $\Theta(\epsilon^{d/(d+1)})$ with constants independent of their magnitude. If the additional counts must be prime, apply the Chebyshev error bound supplied by the [classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). Counts of order $\epsilon^{-2}\log^4(1/\epsilon)$ then give the same error order.
 
 Put $c_i=m_i/m_0\in(1,2)$, and keep $G$ for the change between two compatible calibrations. For $t\le1-3M\epsilon$, evaluate both count maps at the same raw input $H_1^{-1}(t/m_i)$. Eliminating the intermediate scale gives
 $$

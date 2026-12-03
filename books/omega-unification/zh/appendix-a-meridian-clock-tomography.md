@@ -481,7 +481,7 @@ $$
 
 ### 临界线二值读数恢复两种时率需要多少次观测？ {#ou-forward-clock-lorentz-critical-line-budget}
 
-`MODEL / ARGUED` 对[子午路线恢复的洛伦兹钟率](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion)，采用上文的临界线二值模型，反差为已知的 $\kappa$，纵坐标上限为 $\Gamma$，允许失败概率为 $\rho\le1/4$。把经典黎曼猜想作为输入以登记临界线上的正纵坐标。对共同钟率 $z$ 和相对混合率 $w$ 分别要求精度 $\epsilon_z,\epsilon_w$。令 $\beta=k+\alpha$、$h(e)=(e/L)^{1/\beta}$、$t_z=d^2\epsilon_z h(\epsilon_z)$、$t_w=d\epsilon_w h(\epsilon_w)$。在所需尺度均可放入规则坐标区的小误差范围，最优固定二值观测次数为
+`MODEL / ARGUED` 对[子午路线恢复的洛伦兹钟率](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion)，采用上文的临界线二值模型，反差为已知的 $\kappa$，纵坐标上限为 $\Gamma$，允许失败概率为 $\rho\le1/4$。由[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点均在临界线上，可按正纵坐标登记相应零点。对共同钟率 $z$ 和相对混合率 $w$ 分别要求精度 $\epsilon_z,\epsilon_w$。令 $\beta=k+\alpha$、$h(e)=(e/L)^{1/\beta}$、$t_z=d^2\epsilon_z h(\epsilon_z)$、$t_w=d\epsilon_w h(\epsilon_w)$。在所需尺度均可放入规则坐标区的小误差范围，最优固定二值观测次数为
 $$
 \Theta\!\left(\kappa^{-2}\left[
 \log\!\left(2+\frac{1}{\min(\epsilon_z,\epsilon_w)}\right)

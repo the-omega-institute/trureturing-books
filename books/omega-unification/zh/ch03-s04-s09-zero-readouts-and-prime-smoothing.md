@@ -363,7 +363,7 @@ $$
 
 `MODEL` 配对也可能遮住两条路径的差别。取直达四分之一圆弧 $i\to k$ 与两段四分之一圆弧 $i\to j\to k$。提升 $q_0=(1-j)/\sqrt2$ 与 $q_1=q_0e^{i\pi/4}$ 的 Hopf 端点都是 $k$，在 $\operatorname{span}_{\mathbb R}(1,i)$ 中的平方范数份额也都是一半。以 $q_0$ 为相干参考，将两末端相位标定为载频之和 $p$ 与 $p+\delta$，其中 $\varepsilon=1/64$、$\delta=\varepsilon/4$、$p=\log4-\varepsilon/2$。[八分球面圆弧的输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
-以经典 RH 为输入，每次试验抽取一个绝对纵标 $w=|\gamma|$。每个零点按重数计入，正负号均计，取权重 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$，其中 $\operatorname{sinc}(u)=\sin(u)/u$ 在零取一，再以总质量 $Z$ 归一化。对路径 $x=0,1$，取 $a=\sin(w/2)$、$b_x=\sin((p+\delta x-1/2)w)$。给定 $w$，以概率 $r(w)\in[1/4,1]$ 令 $\sigma,\tau$ 共用一个等概率正负号，其余情形独立抽取两个等概率正负号。另以独立开关按已知概率 $0<\lambda\le1$ 令 $\xi=\tau$，其余情形为 $\xi$ 独立抽取一个等概率正负号。给定 $w$ 及所配符号，独立抽取 $U,V,W\in\{-1,1\}$，条件均值分别为 $\sigma a,\tau b_x,\xi a$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+由[本书引用的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点均可写作 $1/2+i\gamma$。每次试验抽取一个绝对纵标 $w=|\gamma|$。每个零点按重数计入，正负号均计，取权重 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$，其中 $\operatorname{sinc}(u)=\sin(u)/u$ 在零取一，再以总质量 $Z$ 归一化。对路径 $x=0,1$，取 $a=\sin(w/2)$、$b_x=\sin((p+\delta x-1/2)w)$。给定 $w$，以概率 $r(w)\in[1/4,1]$ 令 $\sigma,\tau$ 共用一个等概率正负号，其余情形独立抽取两个等概率正负号。另以独立开关按已知概率 $0<\lambda\le1$ 令 $\xi=\tau$，其余情形为 $\xi$ 独立抽取一个等概率正负号。给定 $w$ 及所配符号，独立抽取 $U,V,W\in\{-1,1\}$，条件均值分别为 $\sigma a,\tau b_x,\xi a$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 `ARGUED` 原来的两位给出 $\mathbb E(UV)=\mathbb E[r(w)ab_x]$，两路可以取得相同的值。第三个探测器沿用第一个的载频，却可共用第二个的符号。对每个允许的 $r(w)$ 都有 $\mathbb E(VW\mid w)=\lambda ab_x$。按同样方式对零点求和，记 $D=\sum_\gamma H(\gamma)a(b_1-b_0)$。积化和差后，$D$ 的素数幂项只来自 $4$。计入平滑项得到 $0.081<D<0.082$ 与 $2.87<Z<2.96$。
 
@@ -486,7 +486,7 @@ $$
 
 这是逐点不等式对正概率核取平均的结果。平滑主项保留指数矩，二次间隙得到方差修正。若使用两个独立的有界中心化位移，复合窗口的指数矩是两项之积，方差是两项之和。若两段复用同一个等概率正负号，分别移动 $\pm a,\pm b$，复合窗口的指数矩为 $\cosh((a+b)/2)$，方差为 $(a+b)^2$。独立时这两项分别为 $\cosh(a/2)\cosh(b/2)$ 与 $a^2+b^2$。将路径时钟的偏移识别为这里的 $S$ 是另加的仪器假设。 对四面体对称制备的三次指针，指定正权实验的跨高度平均使反演的最坏误差增益升至约 $14.01458$ 倍。[指针标定与素数幂复算](appendix-a-native-haar-moment-denominators.md#ou-native-cubic-prime-averaging)
 
-**有纵坐标误差时的两次标定读数（手工推导，`ARGUED`）。** 以经典 RH 为输入，每个正纵坐标 $\gamma$ 按重数计入。把它移到正实数 $f(\gamma)$，保留原权重 $2/(\gamma^2+1/4)$，并要求 $|f(\gamma)-\gamma|\leq\pi/[3\log\max(2,\gamma)]$。在归一化差额 $M-e^{-t/2}U(e^t)$ 的显式零点和中，以 $\cos(tf(\gamma))$ 代替 $\cos(t\gamma)$。取固定 $h>0$，在 $t=y\pm hye^{-y/2}$ 各读一次并取平均，两次使用同一组重建高度。
+**有纵坐标误差时的两次标定读数（手工推导，`ARGUED`）。** 由[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，共轭零点 $1/2\pm i\gamma$ 的配对权重为 $2/(\gamma^2+1/4)$。每个正纵坐标按重数计入。把它移到正实数 $f(\gamma)$，保留原权重 $2/(\gamma^2+1/4)$，并要求 $|f(\gamma)-\gamma|\leq\pi/[3\log\max(2,\gamma)]$。在归一化差额 $M-e^{-t/2}U(e^t)$ 的显式零点和中，以 $\cos(tf(\gamma))$ 代替 $\cos(t\gamma)$。取固定 $h>0$，在 $t=y\pm hye^{-y/2}$ 各读一次并取平均，两次使用同一组重建高度。
 
 在中心时刻 $y$，高度不超过 $e^{y/3}$ 的相位都可以移到 $2\pi$ 的整数倍。在 $\gamma=e^{y/3+u}$、$u>0$ 处，容许的最大相位位移距半圈还差 $\delta=\pi u/(y/3+u)$。残余代价的角平均为 $(\delta-\sin\delta)/\pi$，在 $\delta$ 趋零时按三次方衰减。加权零点计数给出首项系数 $\frac{3\pi}{2}\int_0^\infty u^3e^{-u}\,du=9\pi$。在每个充分靠后的单位窗 $[Y,Y+1]$ 内，除去由原零点谱决定、总长度为 $O(Y^8e^{-Y/3})$ 的例外集，平均差额的下确界渐近于 $9\pi e^{-y/3}/y^2$。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365494068)
 
