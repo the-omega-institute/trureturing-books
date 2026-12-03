@@ -87,6 +87,10 @@ The exact rational decoherence ledgers of both benchmark states across $\eta \in
 | $\eta = \frac{1}{2}$ (self-dual half-pinch) | $1$ | $\mathbf{\frac{27}{10}}$ | $\mathbf{\frac{83}{200}}$ ($\frac{11}{50} + \frac{39}{200}$) | $\mathbf{\frac{11}{32}}$ ($\frac{1}{8} + \frac{7}{32}$) |
 | $\eta = 1$ (pinched classical slots) | $1$ | $\mathbf{0}$ | $\mathbf{\frac{11}{50}}$ (discarded mass $\frac{39}{50}$) | $\mathbf{\frac{1}{8}}$ (discarded mass $\frac{7}{8}$) |
 
+**How many extra bits recover an address from a matrix entry? (Manual derivation.)** Choose the ordered integer amplitudes $(2,3,5,7,11,13,17,19)$, denoted by $p_1,\ldots,p_8$, so that $N^2=1027$. At $\eta=0$, a reading of $15/1027$ has numerator $15=3\cdot5$. It comes from row $2$, column $3$, or from row $3$, column $2$. In general, unique prime factorization of $1027\rho_{ij}=p_i p_j$ determines the unordered pair of indices, including multiplicity. Distinct unordered pairs have distinct integer numerators, and $3^2=9$ and $2\cdot5=10$ are consecutive. Thus the exact minimum spacing between readings is $1/1027$. With absolute error at most $\varepsilon$ per frame, $\varepsilon<1/2054$ guarantees recovery of the unordered pair. At equality the two entries above can produce the same midpoint.
+
+Suppose each frame can choose its address independently and the record consists of the successive entry values for this preparation. If $r$ frames select off-diagonal entries, each admits two orders of its indices, giving exactly $2^r$ ordered histories for the same exact readings. One extra bit for each such frame records whether the row index is smaller than the column index. This recovers every address. Starting from the sentinel $1$ of §30.8 then gives the integer history to which the [Robin criterion of §22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold) applies above its threshold. A fixed-length supplementary record needs at least $r$ bits to distinguish the $2^r$ histories. The preparation parameters matter. At $\eta=1/3$, even a diagonal and an off-diagonal entry can coincide, since $\rho_{11}=4/1027=\rho_{12}$.
+
 Inspect how decoherence pinching precipitates quantum superpositions into the $L_{\max} = 3$ ($64$-cell) classical slots of $\mathcal{E}_{1/8}$ in the second preset card below:
 
 ::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="decoherence-pinching-octant-64-cell-lock" height="540"}
@@ -121,6 +125,17 @@ Consequently, the single base count **$64$** simultaneously supports three compl
 | **Kinematic density-matrix split** | $64 = 56 + 8$ ($\frac{7}{8} + \frac{1}{8}$) | $\boldsymbol{\rho}(\eta) = (1-\eta)\boldsymbol{\rho} + \eta\,\mathcal{D}(\boldsymbol{\rho})$ | $56$ cross-octant fusion bridges $+$ $8$ diagonal classical slots |
 | **Bilateral rotor gate split** | $64 = 32 + 32$ ($\frac{1}{2} + \frac{1}{2}$) | $\mathbf{L}_\alpha\overline{\mathbf{R}}_\beta \bmod 4$ & $\Psi + (-1)^m\Psi$ | $32$ bosonic lattice gates (even pass) $+$ $32$ fermionic spinor gates |
 | **Six-prime Pauli occupation** | $64 = 2^6 = \lvert\operatorname{SqFree}(30{,}030)\rvert$ | $\{c_p, c_p^\dagger\} = \mathbf{1},\; c_p^2 = 0$ ($p \in \mathcal{P}_3$) | Bars $p^2$ double occupancy across six gap-free prime slots |
+
+**Which prototile reading retains the Robin margin? (Manual derivation.)** In the experiment, a frame submits a digit $d$ selecting row $1+\lfloor d/8\rfloor$ and column $1+(d\bmod8)$ of the density matrix. Start at the standard octant. Take the base-four word `111` on one path and `222` on the other, then take `000` on both. Interchanging the second and third coordinate axes carries one unoriented spherical triangle onto the other. The first digits $21=(010101)_2$ and $42=(101010)_2$ exchange the row and column indices, selecting $\rho_{36}(\eta)$ and $\rho_{63}(\eta)$. Integer-amplitude preparation and dephasing in this model give a real symmetric matrix. For any common preparation and any common $\eta$, the first-frame values therefore agree. Both second frames select $\rho_{11}(\eta)$.
+
+Now retain the history register of §30.8, starting at $h=1$ and writing $h\gets64h+d$ at each frame. The two paths give $5440=64(64+21)=2^6\cdot5\cdot17$ and $6784=64(64+42)=2^7\cdot53$. The divisor ratios of [§22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold) satisfy
+
+$$
+D(5440)=\frac{127}{64}\frac65\frac{18}{17}>\frac52,
+\qquad D(6784)=\frac{255}{128}\frac{54}{53}<\frac94.
+$$
+
+The Robin ruler $e^\gamma\ln\ln n$ also increases strictly with $n$, so $R(6784)-R(5440)>1/4$. The matrix-entry values agree at both frames, and the final cells have the same unoriented shape. The ordered corner labels retain the address information that distinguishes the two margins.
 
 Compare $720^\circ$ uninhibited bosonic fusion against $360^\circ$ fermionic Pauli exclusion across the Klein throat parity gate in the third preset card below:
 

@@ -2,6 +2,18 @@
 
 [独立校准误差与共享轴向漂移](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)
 
+## 无向霍普夫读数的口径阈值 {#ou-unoriented-hopf-half-turn-stabilizer}
+
+读数协议见 [无向霍普夫读数的口径阈值](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-unoriented-hopf-layer).
+
+`ARGUED` 固定两根不平行的单位虚轴 $n,m$，并设终点旋子位于已知极角层 $q=\cos c+u\sin c$，其中 $0<c<\pi/2$、$\lVert u\rVert=1$。仪器分别报告 $qn\bar q$ 与 $qm\bar q$ 所张成的无向直线，保留两根轴的标签。这一读出在整个极角层上单射，当且仅当 $c<\pi/4$。
+
+若 $q,r$ 的报告相同，则 $\bar q r$ 的共轭旋转保持两条输入直线。非恒等且转角不为 $\pi$ 的空间旋转只有一条实不变直线，因此不同终点只能相差半转。半转保持其轴上的向量，并反转垂直平面内的向量。若 $n,m$ 不正交，半转轴只能沿 $n\times m$。若两轴正交，半转轴可沿 $n$、$m$ 或 $n\times m$。恒等旋转的两种旋子提升为 $\pm1$，而固定的正实部排除了 $r=-q$。
+
+对于任一允许的单位半转轴 $w$，有 $r=\pm qw$。由 $\operatorname{Re}(qw)=-\sin c\,(u\cdot w)$，可选出同层的 $r$ 当且仅当 $|u\cdot w|=\cot c$。当 $c<\pi/4$ 时该式无解。等号处取 $u=w$，而 $c>\pi/4$ 时可在满足该式的锥面上取 $u$。两种情形都给出不同的同层终点和相同的报告。对于满足 $\cos c=\cos^2 a$ 的两段等长正交弧，首次出现歧义的单段角长为 $a=\arccos(2^{-1/4})$。
+
+第三根带标签的无向轴可以消除所有这些歧义。例如，取 $n=(1,0,0)$、$m=(1,1,0)/\sqrt2$，再取第三轴 $(1,1,1)/\sqrt3$。绕前两轴的共同法线半转会把第三轴送到另一条直线。若三根轴彼此正交，绕任一坐标轴的半转仍会保留全部三条直线。[无向轴读数的半转分类与口径推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285708663)
+
 ## 小轴向校准误差下的原生探针精确分辨率 {#ou-native-cayley-balance-sensitivity}
 
 `ARGUED` 两个名义旋转分别为恒等旋转和绕 $i$ 轴的半转。保持球半径 $r_1=\alpha-t$ 和 $r_2=\pi-\alpha-t$，让第二个球心沿轴在带符号的区间 $[-\varepsilon,\varepsilon]$ 内移动。使用原生横向探针 $j,k$。在同钟 S 弧比较中，对数半径误差 $|\log R|\le\eta$ 给出 $\varepsilon=\pi\tanh\eta$。对 ζ 函数非平凡零点，[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $R=1$，从而标定名义半转。[校准与扩大球下界](https://github.com/the-omega-institute/trureturing-books/pull/4940)
@@ -62,6 +74,19 @@ $$
 对于 $z=1/2+x+\mathrm{i}T$，令 $T>0$ 且 $|x|\le1/2$，取 $R=|(z-1)/z|$。在所选轴取向下，带符号的球心偏移为 $\delta\phi=-\pi x/(T^2+x^2+1/4)$。高度已知时，临界线附近反演的角误差增益为 $(T^2+1/4)/\pi$。高度未知时，同一非零偏移可容许连续多组 $(T,x)$。[临界线的校准与反演](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
 对于 $0<\theta=|\delta\phi|\le\pi/2$，半转读数和单个偏移读数在原生轴上的无误差盒距为 $\sin\theta$。正负对称的两组偏移读数之盒距为 $2\sin\theta$。两种比较中，分别给读数加同半径闭误差盒，首次相交的半径为 $\sin\theta/2$ 和 $\sin\theta$。固定非零 $x$ 时，两种尺度都按 $T^{-2}$ 衰减。对零点输入，同一算术定理给出 $x=0$，从而在此标定下精确获得基准半转。
+
+## 共用门与固定极点的霍普夫重叠 {#ou-shared-gate-fixed-pole}
+
+在两臂始终共用同一卦址时，还可以比较有向指针。取[两条腰面路线](appendix-g-waist-spin-calibration.md#waist-coherent-address-fringes)的单位旋子 $q_1,q_2$。令 $l,r$ 分别为左右半单位门，两者的实部均取 $+1/2$，在两条路上都施加 $Q_a=lq_a\bar r$。用同一个纯虚向量 $n=xi+yj+zk$ 作输入，读两支指针 $Q_a n\bar Q_a$ 的实内积 $A_n(l,r)$。
+
+::: {.theorem #thm-ou-shared-gate-hopf-right-parity title="同门 Hopf 指针按右地址奇偶的重叠读数" lean="D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity"}
+令 $\kappa=(180^2-19^2)/181^2$，$e$ 为右地址三个符号的乘积。对任意实向量 $n$ 和每个地址，读数为 $A_n(l,r)=\kappa\|n\|^2+(1-\kappa)t_e$，其中 $t_{+1}=y^2$，$t_{-1}=z^2$。
+读数在全部地址上相同，当且仅当 $y=z$ 或 $y=-z$。对左右地址分别独立均匀取平均，所得值为 $\kappa\|n\|^2+(1-\kappa)(y^2+z^2)/2$。
+:::
+
+::: proof
+在单位球上，方程 $y=z$ 和 $y=-z$ 各截出一个大圆。沿这些大圆选取极向时，改变门地址仍给出相同的重叠读数。两支指针共用左门，内积消去了这次共同旋转。由 $q_1=q_2(180+19i)/181$，相对旋转的余弦为 $\kappa$。右门将共轭拉回的极向在 $i$ 轴上的投影平方选为 $y^2$ 或 $z^2$，分别对应正、负奇偶。因此沿 $j$ 轴读数在 $1$ 与 $\kappa$ 间切换，而沿 $i$ 轴两类地址都给 $\kappa$。完整证明由 Lean 内核检查。
+:::
 
 ## 混合轴向校准与最近见证对的交接 {#ou-native-mixed-axial-calibration}
 
