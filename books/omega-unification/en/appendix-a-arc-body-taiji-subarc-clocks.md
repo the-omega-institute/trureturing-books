@@ -120,6 +120,24 @@ If the angle tolerance is zero, a common interior $t$ fixes the angle $\alpha=t/
 
 An exact radial report alone, with no angle, has finite-height worst error $(\sqrt{16T^4+3T^2}-4T^2)/2$, tending to $3/16$. For $k=R^2-1>0$ the radius fiber is $\sigma=(\sqrt{1+k-k^2\gamma^2}-1)/k$. Its width over $[T,2T]$ increases with $k$ while the full band is feasible, since the integrand $k\gamma/\sqrt{1+k-k^2\gamma^2}$ increases there. After the boundary $k=1/(4T^2)$, the high endpoint is cut off by $\sigma=0$ and the width strictly decreases. At the boundary the remaining endpoint solves $\sigma^2+8T^2\sigma-3T^2=0$. The strip reflection $\sigma\mapsto1-\sigma$ sends $R$ to $1/R$ and gives the same width on the other branch.
 
+### Three anchored phases with unknown gain and offset {#ou-taiji-join-phase-affine-calibration}
+
+`ARGUED` For the join-anchored loop at normalized planar angle $\theta$, let $F_R(\theta)=\tfrac12\int_0^\theta f_{R^2}(a(t))\,dt$ with $a(t)=\sin^2(t/2)$ and $f_X(a)=Xa/(1+Xa)$. Assume the phase reports are $M_j=gF_R(\theta_j)+b$ on a common unwrapped branch with one unknown gain $g>0$ and offset $b$. Fix $0\le\theta_0<\theta_1<\theta_2\le\pi$ and let $A=F_R(\theta_1)-F_R(\theta_0)$, $B=F_R(\theta_2)-F_R(\theta_1)$. The ratio of reported adjacent differences equals $\tau=A/B$.
+
+For $a>0$, $\partial_X\log f_X(a)=1/[X(1+Xa)]$ is strictly decreasing in $a$. Since $a(t)$ increases, the $f_X$-weighted average of this derivative on the earlier interval exceeds the average on the later one. Thus $\tau$ is strictly increasing in $R$. The feasible ratio interval runs from the ratio of the integrals of $a(t)$ on the two intervals to the ratio of their lengths, with both endpoints excluded. Feasible real reports have $M_2>M_1$ and their ratio in this interval. Once $R$ is known, $g=(M_2-M_1)/B$ and $b=M_0-gF_R(\theta_0)$. With only two chosen angles any positive scale admits a gain and an offset matching two increasing reports.
+
+If each raw report has absolute error at most $\eta$ and $gB>2\eta$, the exact worst ratio error is $2(1+\tau)\eta/(gB-2\eta)$. Its numerator is bounded using $(1+\tau)e_1-e_0-\tau e_2$, and the error corner $e_1=\eta$, $e_0=e_2=-\eta$ also minimizes the denominator. On a compact positive scale interval a positive gain floor permits uniform scale recovery for small noise.
+
+Take $\theta_j=\lambda_j\epsilon$ for fixed $0\le\lambda_0<\lambda_1<\lambda_2$. The phase is $R^2\theta^3/24-R^2(1+3R^2)\theta^5/480+O(\theta^7)$. Put $L_A=(\lambda_1^5-\lambda_0^5)/(\lambda_1^3-\lambda_0^3)$, $L_B=(\lambda_2^5-\lambda_1^5)/(\lambda_2^3-\lambda_1^3)$, and $\tau_0=(\lambda_1^3-\lambda_0^3)/(\lambda_2^3-\lambda_1^3)$. Then
+
+$$
+\tau=\tau_0\left(1+\frac{(1+3R^2)(L_B-L_A)}{20}\epsilon^2+O(\epsilon^4)\right).
+$$
+
+Since $L_B>L_A$, the scale derivative of the ratio is of order $\epsilon^2$, while $B$ is of order $\epsilon^3$. The sharp small-noise scale error on compact positive scales has order $\eta/\epsilon^5$ when $\eta=o(\epsilon^5)$. For a matching lower bound start with a gain above its floor and shift the scale, adjusting gain and offset to match the first and last reports. The middle report changes by order $\epsilon^5$ times the scale shift. The midpoint of the two compatible reports gives ambiguity.
+
+With phases available only modulo $T=2\pi$, let $d_1,d_2$ be the forward residues of the adjacent differences. For unrestricted gain the ratios $(d_1+kT)/(d_2+mT)$ with positive lifted gaps are dense in the feasible ratio interval, so the compatible scales are dense. A known upper gain $g_{\max}$ with $g_{\max}(\theta_{j+1}-\theta_j)/2\le T$ on both intervals makes every true gap lie in $(0,T)$. In that case the forward residues give the actual gaps and the real-branch inverse applies.
+
 ### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are

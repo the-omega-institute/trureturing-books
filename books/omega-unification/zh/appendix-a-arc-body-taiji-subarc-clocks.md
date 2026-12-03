@@ -120,6 +120,24 @@ $$
 
 只知道精确径向读数时，有限高度的锐最坏误差为 $(\sqrt{16T^4+3T^2}-4T^2)/2$，趋于 $3/16$。对 $k=R^2-1>0$，等径纤维满足 $\sigma=(\sqrt{1+k-k^2\gamma^2}-1)/k$。完整高度带可行时，宽度随 $k$ 增大，因为被积函数 $k\gamma/\sqrt{1+k-k^2\gamma^2}$ 随 $k$ 增大。过边界 $k=1/(4T^2)$ 后，高端被 $\sigma=0$ 截断，宽度严格递减。边界处另一端满足 $\sigma^2+8T^2\sigma-3T^2=0$。临界带反射 $\sigma\mapsto1-\sigma$ 将 $R$ 变为 $1/R$，两支得到同一宽度。
 
+### 增益与偏置未知时的三次接合点相位 {#ou-taiji-join-phase-affine-calibration}
+
+`ARGUED` 对归一化平面角 $\theta$ 上的接合点闭路，记 $F_R(\theta)=\tfrac12\int_0^\theta f_{R^2}(a(t))\,dt$，其中 $a(t)=\sin^2(t/2)$、$f_X(a)=Xa/(1+Xa)$。设三个相位报告在共同展开支上满足 $M_j=gF_R(\theta_j)+b$，共享未知增益 $g>0$ 与偏置 $b$。固定 $0\le\theta_0<\theta_1<\theta_2\le\pi$，记 $A=F_R(\theta_1)-F_R(\theta_0)$、$B=F_R(\theta_2)-F_R(\theta_1)$。相邻报告之差的比值为 $\tau=A/B$。
+
+对 $a>0$，$\partial_X\log f_X(a)=1/[X(1+Xa)]$ 随 $a$ 严格递减。$a(t)$ 递增，所以该导数以 $f_X$ 加权后，前区间的平均严格大于后区间。因此 $\tau$ 随 $R$ 严格递增。可行比值区间的开端点为两区间的 $a(t)$ 积分之比与长度之比。可行的实值报告须满足 $M_2>M_1$ 且比值位于该区间。求出 $R$ 后有 $g=(M_2-M_1)/B$、$b=M_0-gF_R(\theta_0)$。若只取两个角点，任意正尺度都可通过调整增益与偏置匹配两个递增报告。
+
+若每项原始报告的绝对误差至多为 $\eta$，且 $gB>2\eta$，则锐比值误差为 $2(1+\tau)\eta/(gB-2\eta)$。分子由 $(1+\tau)e_1-e_0-\tau e_2$ 控制，误差角点 $e_1=\eta$、$e_0=e_2=-\eta$ 同时使分母最小。在内部紧尺度区间且增益有正下界时，小噪声下可一致恢复尺度。
+
+对固定 $0\le\lambda_0<\lambda_1<\lambda_2$，取 $\theta_j=\lambda_j\epsilon$。相位展开为 $R^2\theta^3/24-R^2(1+3R^2)\theta^5/480+O(\theta^7)$。记 $L_A=(\lambda_1^5-\lambda_0^5)/(\lambda_1^3-\lambda_0^3)$、$L_B=(\lambda_2^5-\lambda_1^5)/(\lambda_2^3-\lambda_1^3)$、$\tau_0=(\lambda_1^3-\lambda_0^3)/(\lambda_2^3-\lambda_1^3)$。于是
+
+$$
+\tau=\tau_0\left(1+\frac{(1+3R^2)(L_B-L_A)}{20}\epsilon^2+O(\epsilon^4)\right).
+$$
+
+由于 $L_B>L_A$，比值的尺度导数为 $\epsilon^2$ 阶，而 $B$ 为 $\epsilon^3$ 阶。若 $\eta=o(\epsilon^5)$，内部紧尺度区间上的锐误差为 $\eta/\epsilon^5$ 阶。为取到下界，从严格高于增益下界的设置起步，改变尺度并调整增益和偏置以匹配首尾报告。中间报告的变化为 $\epsilon^5$ 乘尺度改变量的量级。两个兼容报告的中点给出歧义。
+
+若相位仅按 $T=2\pi$ 给出，记相邻差的正向余数为 $d_1,d_2$。增益无限制时，正提升差的比值 $(d_1+kT)/(d_2+mT)$ 在可行比值区间稠密，因此兼容尺度稠密。若已知增益上界 $g_{\max}$，并且两区间均满足 $g_{\max}(\theta_{j+1}-\theta_j)/2\le T$，真实相邻差严格落在 $(0,T)$。此时正向余数即真实相邻差，可用实值展开支反演。
+
 ### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
