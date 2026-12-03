@@ -155,6 +155,58 @@ async function checkLens(page, control, layout) {
 }
 
 await checkLens(lab, '#lens', 'desktop lens');
+for (const lang of ['zh', 'en']) {
+  const { clocks, berry } = await lab.evaluate(({ lang, wellCard, berryCard }) => {
+    TRV.setLang(lang);
+    const probe = window.__ATTN_THETA_TEST__;
+    const text = (id) => document.getElementById(id).textContent;
+    probe.setPreset(wellCard);
+    const clocks = [4, 3].map((station) => {
+      probe.setStation(station);
+      return { caption: text('presetNote'), legend: text('legend'), title: text('plotTitle'), metric: text('plotMeta') };
+    });
+    probe.setPreset(berryCard);
+    probe.setStation(4);
+    const berry = { hud: text('hudSub'), caption: probe.noteAt(4).fig[lang] };
+    return { clocks, berry };
+  }, { lang, wellCard: CARDS[1][0], berryCard: CARDS[0][0] });
+
+  const dialLabel = lang === 'zh' ? '井底预算盘' : 'Well budget dial';
+  const legendLabel = lang === 'zh' ? '模型预算盘' : 'model budget dials';
+  const metricLabel = lang === 'zh' ? '静态度规下' : 'under the static metric';
+  check(`${lang} well caption and stage legend name the budget dials and the chart reads static proper time`,
+    clocks.every(({ caption, legend, title, metric }, i) =>
+      caption.includes(dialLabel) && caption.includes('3/4') && caption.includes(['3/20', '3/8'][i])
+      && legend.includes(legendLabel) && title.includes(metricLabel)
+      && metric.includes(['0.447214', '0.707107'][i]) && metric.includes(['0.335410', '0.530330'][i])),
+    JSON.stringify(clocks));
+  check(`${lang} pole HUD and figure caption give both phases of the oriented loop`,
+    Object.values(berry).every((reading) => /e₁ → e₂ → e₃ → e₁.*−π\/4.*\+π\/4/u.test(reading)),
+    JSON.stringify(berry));
+}
+const liveEscape = await lab.evaluate(() => {
+  const probe = window.__ATTN_THETA_TEST__;
+  const atChip = Array.from(document.querySelectorAll('#borrowChips [data-borrow]'), (chip) => {
+    chip.click();
+    const { escape } = probe.state();
+    return [escape.exact?.b3, escape.canEscape];
+  });
+  // 1.6 is in [1, 2), where adjacent doubles are one Number.EPSILON apart.
+  const rail = [1.6 - Number.EPSILON, 1.6, 1.6 + Number.EPSILON, 1.600000002];
+  const betweenChips = rail.map((t) => {
+    const { at, escape } = probe.setRail(t);
+    return { t: at.escape, moving: escape.moving, canEscape: escape.canEscape };
+  });
+  return { atChip, rail, betweenChips };
+});
+check('the borrow chips produce their exact shares and escape outcomes',
+  same(liveEscape.atChip, [['0', false], ['1/4', false], ['1/2', true], ['3/4', true]]),
+  JSON.stringify(liveEscape.atChip));
+check('the live rail escapes immediately above 2/5 and stays bound at equality',
+  liveEscape.betweenChips.every(({ t, moving }, i) => t === liveEscape.rail[i] && moving)
+  && same(liveEscape.betweenChips.map(({ canEscape }) => canEscape), [false, false, true, true]),
+  JSON.stringify(liveEscape.betweenChips));
+
 await lab.context().close();
 
 for (const [layout, query, viewport] of [

@@ -30,6 +30,20 @@ $$
 
 The speed is $v_0(1+\epsilon\eta')$. In the proper-time integral the first variation vanishes because $\int_0^1\eta'=0$. With the direct route's fractional clock fixed, the two reflected minimizers of the full position record can respond at first order. A bump equal to one near $t=0.2834364\ldots$ and supported away from the other contact times lowers one minimum by $0.6414260\ldots\,\epsilon+O(\epsilon^2)$ and leaves the other minimum at its original value. For a fixed perturbation shape with a nonzero first variation, the resulting difference between the minima therefore scales as the square root of the proper-time loss. [Clock perturbation, contact derivatives, and the sharp energy bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295828284)
 
+## Closed right squares with the same clock and different frame transport {#ou-closed-right-square-frame-holonomy}
+
+Take perpendicular imaginary quaternion axes $I,J$, an acute angle $\alpha$, and the round total-space arcs through $1,A,AB,B,1$, where $A=\cos\alpha+I\sin\alpha$ and $B=\cos\alpha+J\sin\alpha$. The neighboring overlaps are $c=\cos\alpha$ and the diagonal overlaps are $c^2$. Thus every join is right. The loop returns to its starting spinor and its selected log-overlap clock, the sum of the negative logarithms of the four positive leg overlaps, is $-4\log c$.
+
+Write tangent vectors in the left-translated body frame. Along a round leg of relative quaternion $r$, a tangent with initial body value $v$ reaches the body value $r^{-1/2}vr^{1/2}$. Along the geodesic the component parallel to the initial direction follows its tangent and the ambient perpendicular component stays constant. These two facts give the conjugation formula. For $P=A^{1/2}$ and $Q=B^{1/2}$, the product of the four principal leg roots in route order is
+
+$$
+P Q B^{-1} P^{-1} B Q^{-1}=P Q^{-1}P^{-1}Q .
+$$
+
+The returned frame is conjugated by the inverse of this commutator. Its scalar part is $1-2\sin^4(\alpha/2)$, so its action on the tangent frame is a rotation through $4\arcsin(\sin^2(\alpha/2))$. For the continuous spin lift $H$ of the transported frame, AXIOM-Ω's signed comparison with identity is $(1+\operatorname{Re}H)/2$, here $1-\sin^4(\alpha/2)$. Its deficit is of order $\alpha^4$, while the frame angle is of order $\alpha^2$.
+
+Compare $m$ copies of the same square with $m$ squares alternating between $J$ and $-J$. The incoming tangent of each square at the root is $\pm J$, and the outgoing tangent of the next is $I$, so the joins between squares are also right. Both routes have the same endpoint and clock. Changing $J$ to $-J$ negates the second-order generator of frame rotation, so every alternate pair has operator error $O(\alpha^3)$ from the identity. In the limit $\alpha\to0$ with $m\alpha^2\to\tau>0$, the identical squares give a rotation of angle $\tau$ modulo $2\pi$ around $IJ$, and the alternating squares give the identity. The limiting frames differ exactly when $\tau\notin2\pi\mathbb Z$. The common clock tends to $2\tau$.
+
 ## An axial frame reading separates one and two right corners {#ou-axial-frame-right-join-separation}
 
 Use the round unit spinor sphere and two routes with the same signed start and endpoint. Translate the start to $1$, and write the endpoint as $P=\cos d+n\sin d$ with $0<d<\pi/2$. Every leg is a shortest arc of positive angle less than $\pi/2$. Compare a two-leg route with one right corner and a three-leg route with two right corners. Each has total log-overlap clock equal to the direct endpoint clock $-\log\cos d$. For the two-leg route this follows from its right angle. Both routes can share the signed endpoint and clock. Their round Levi-Civita transports differ.
