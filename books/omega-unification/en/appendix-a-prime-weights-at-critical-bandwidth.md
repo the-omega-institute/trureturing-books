@@ -414,3 +414,54 @@ $$
 Under the error budget $\eta+(101/100)d\le1/(5L)$, the classical critical-line result [@thm-ou-ch03-imported-rh] and the signed cutoff estimate in Appendix C give a nonzero observed denominator. The rising weight then gives $S>8/13$ and the falling weight gives $S<41/74$. The threshold $3/5$ distinguishes the paths with independently fitted calibrations. The rising weight is near $2$ on the six-unit support where the shutters differ, while the falling weight there is at most $12/L$. [Finite-height estimates and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299824208)
 
 **A halfway frequency reading (worked example).** Keep the route weights and take $H\ge2^{64}$. Let $\theta_j$ be the signed phase of $\sum_{H<\gamma\le2H}m_\gamma w((\gamma-H)/H)e^{i\gamma[\log 2+(d+2\pi j)/H]}$, where $m_\gamma$ is the analytic multiplicity, $|d|\le2\pi$, and $j=0,1/2,1,2$. At $d=2\pi$ in the continuous prime-$2$ profile, a constant phase shift matches the three integer labels between routes. With the halfway label, $\theta_0-2\theta_{1/2}+\theta_1$ is about $-0.41821$ radians for the direct route and $+0.41821$ for the broken route. Read it together with $2\theta_1-\theta_0-\theta_2$, both modulo $2\pi$. Under classical RH the two combinations distinguish the routes throughout the stated detuning range. Each candidate may fit its own $d$, affine phase origin $a+bj$, and positive channel gains, with at most $1.8$ milliradians of circular error in each reading. [Signed Landau estimate and derivation of the phase separation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7312075312)
+
+## Paired zeros, one prime and full-spectrum error under a window shift
+
+<a id="mirror-arc-paired-zero-quarter-shift"></a>
+
+**Can shifting the observation center forward by one sample interval distinguish a time reflection using the same Riemann zeros?** `MODEL` Take the four-step intensity records $(1,0,1,1/5,1)$ and $(1,1/5,1,0,1)$. Their sample times relative to the midpoint are $u=-1/2,-1/4,0,1/4,1/2$. Subtracting the second record from the first gives the signed measure $D=(\delta_{1/4}-\delta_{-1/4})/5$. The book's [frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis) places the nontrivial zeros on the line with real part $1/2$. Using conjugation symmetry, select a nonempty finite collection of positive ordinates $0<\gamma\le H$. Give each conjugate pair a positive total weight $w_\gamma$, split equally between the signs, with all pair weights summing to one. For calibrated gain $g>0$ the real detector kernel is $C(u)=\sum_\gamma w_\gamma\cos(g\gamma u)$.
+
+`ARGUED` At the midpoint symmetry gives $\int C(u)\,dD(u)=0$. Move the same detector's reference from $u=0$ to $u=+1/4$, one full sample interval later. Its difference reading becomes
+
+$$
+\int C(u-1/4)\,dD(u)=\frac15\sum_\gamma w_\gamma[1-\cos(g\gamma/2)]
+=\frac25\sum_\gamma w_\gamma\sin^2(g\gamma/4).
+$$
+
+If $0<g\le4/H$, every sine argument lies in $(0,1]$. Concavity gives $\sin x\ge x\sin 1$ there, so the difference is at least $g^2\sin^2(1)\sum_\gamma w_\gamma\gamma^2/40>0$. These two histories are equivalent under the centered reading and distinguishable under the displaced reading. RH identifies the spectral line. The path samples and the calibrated gain are additional model data.
+
+<a id="mirror-arc-calibrated-prime-window-smoothing"></a>
+
+**At fixed bandwidth, can smoothing remove the first-order calibration error in the prime contribution to the route reading?** `MODEL` For the reflected midpoint records use the displacement factor $(1-\cos(at))/5$ with $a=\log2+\delta$. Put $K_W(x)=(1-|x|/W)_+$ and compare the frequency windows $F_1=K_{2L}$ and $F_2=(K_L*K_L)/(2L/3)$ in the explicit formula, where the star denotes convolution. Both peak at one and have support $[-2L,2L]$. Take $L>0$ and $|\delta|+2L<\log(3/2)$. Only the prime power $2$ can contribute after modulation. For $|\delta|\le L$ its contribution is $[\log2/(10\pi\sqrt2)]F_j(\delta)$. The comparison concerns the prime term in the [explicit formula](appendix-a-two-shape-tangent-clocks.md#ou-native-bridge-weil-prime-trace).
+
+`ARGUED` Write $r=|\delta|/L\le1$. The triangular window has relative loss $1-F_1(\delta)=r/2$. Rescaling the convolution variable by $L$ and integrating between the breakpoints of the two piecewise linear factors gives $(K_L*K_L)(\delta)=L(2/3-r^2+r^3/2)$. Hence
+
+$$
+1-F_2(\delta)=\frac32r^2-\frac34r^3 .
+$$
+
+Both windows give nonnegative inverse Fourier weights. The triangle transforms back to a squared sinc and its convolution square to a positive multiple of the squared weight. At $r=1/10$ the first window loses $1/20$ of the aligned prime contribution and the smoothed window loses $57/4000$ at the same support width. The smoothed loss is strictly smaller throughout $0<r<1-1/\sqrt3$. An error estimate for the complete spectral reading must also include the calibration response of the pole and gamma terms.
+
+<a id="mirror-arc-quarter-shift-one-prime-weil"></a>
+
+**Can the quarter-shifted contrast select a single prime from the prime-power term in the explicit formula?** `MODEL` In the [displaced-window experiment](#mirror-arc-paired-zero-quarter-shift), subtract $(1,1/5,1,0,1)$ from $(1,0,1,1/5,1)$. The displaced difference at ordinate $t$ is $(1-\cos(at))/5$, where $a$ is half the gain. Take $a=\log 2$ and choose $0<L<\log(3/2)$. Set $K_L(x)=(1-|x|/L)_+$ and weight each frequency by its inverse Fourier transform $b_L(t)=L\,\operatorname{sinc}^2(Lt/2)/(2\pi)$, where $\operatorname{sinc}(y)=\sin(y)/y$ is continued at zero. Let $h(t)=b_L(t)(1-\cos(at))/5$. Use the [book's explicit formula and Fourier convention](appendix-a-two-shape-tangent-clocks.md#ou-native-bridge-weil-prime-trace), $\widehat h(x)=\int h(t)e^{-ixt}\,dt$.
+
+`ARGUED` Modulation gives $\widehat h(x)=[K_L(x)-(K_L(x-a)+K_L(x+a))/2]/5$. Of the positive prime-power logarithms, only $\log 2$ belongs to the support, with $\widehat h(\log 2)=-1/10$. The central band ends before $\log 2$ and the positive shifted band ends before $\log 3$. Using the [book's frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis), sum over both signs of the real ordinates of the nontrivial zeros with multiplicity to obtain
+
+$$
+\sum_\gamma h(\gamma)=h(i/2)+h(-i/2)+\frac1{2\pi}\int_{\mathbb R}h(t)\bigl[\Re\psi(1/4+it/2)-\log\pi\bigr]\,dt+\frac{\log2}{10\pi\sqrt2},
+$$
+
+where $\psi=\Gamma'/\Gamma$. The test $h$ is entire and decays as $O((1+|t|)^{-2})$ in every fixed horizontal strip, giving absolute convergence of the zero sum and the integral. The left side is the unnormalized nonnegative spectral reading. The last term is the entire prime-power contribution at this bandwidth. The full reading also contains the pole and gamma terms.
+
+<a id="mirror-arc-full-zero-trace-symmetric-error"></a>
+
+**Can a two-sided gain scan bound the error in the whole zero reading?** `MODEL` Subtract the record $(1,1/5,1,0,1)$ from $(1,0,1,1/5,1)$, using the midpoint as time zero. The result is $D=(\delta_{1/4}-\delta_{-1/4})/5$. Shifting the real cosine detector to $+1/4$ gives the single-frequency difference $(1-\cos(a\gamma))/5$, where $a$ is half the gain. For $L>0$ let $B(t)=\operatorname{sinc}^4(Lt/2)$, with $\operatorname{sinc}(y)=\sin(y)/y$ continued by $1$ at zero. Using the [book's frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis), sum over all signed zero ordinates with multiplicity and put $S(a)=\sum_\gamma B(\gamma)(1-\cos(a\gamma))/5$ and $M_2=\sum_\gamma B(\gamma)\gamma^2$. Summing over dyadic intervals using $N(T)=O(T\log T)$ and $B(t)=O((1+|t|)^{-4})$ gives $M_2<\infty$.
+
+`ARGUED` Make one reading at $a+\eta$ and one at $a-\eta$ and average them equally. Their deviation from $S(a)$ is
+
+$$
+\frac{S(a+\eta)+S(a-\eta)}2-S(a)=\frac15\sum_\gamma B(\gamma)\cos(a\gamma)[1-\cos(\eta\gamma)].
+$$
+
+Thus the absolute error is at most $M_2\eta^2/10$ for all real $a,\eta$. At $a=0$, dominated convergence gives limit $M_2/10$ for the deviation divided by $\eta^2$, so the uniform constant is sharp. A single setting $S(a+\eta)$ generally retains the term $S'(a)\eta$. The symmetric scan can also be centered at $a=\log2$. The bound covers the entire spectral reading. The two-setting protocol uses equal and opposite half-gain offsets to cancel the linear terms. At $a=0$, evenness gives $S(-\eta)=S(\eta)$, so either setting alone suffices there.

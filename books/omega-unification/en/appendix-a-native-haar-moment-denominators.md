@@ -784,3 +784,65 @@ A_s(\alpha)=
 $$
 
 For odd $d\ge3$ exactly two sampled angles lie at distance $\pi/d$ from the nearest multiple of $2\pi$, and the others are farther away. The specified observer memory is an orthogonal register entangled with the winding label. Each probability refers to the same final projection.
+
+### A prime-power correction for two native-invariant frame readings {#ou-native-frame-prime-order}
+
+For three distinct fixed primes $p_1,p_2,p_3$ and each actual positive ordinate $\gamma\le T$, put $a=\gamma\log p_1$, $b=\gamma\log p_2$, and $c=\gamma\log p_3$. Compare the spatial products
+
+$$
+R_{XYZ}=R_i(a)R_j(b)R_k(c),\qquad
+R_{XYX}=R_i(a)R_j(b)R_i(c).
+$$
+
+They use the same three registered angles. The fourth-degree reading $J_4(R)=\sum_{r,s}R_{rs}^4$ is invariant under bilateral native rotations, since each factor acts by signed coordinate permutations. With independent uniform angles both mean readings are $243/128$. Haar measure on $SO(3)$ gives $9/5$, because each of the nine entries has fourth moment $1/5$.
+
+The entire limiting law on native orbits is the same for the two schedules. The level coordinate is $R_{13}=\sin b$ for $XYZ$ and $R_{11}=\cos b$ for $XYX$. At each regular level, the left rotation about $i$ moves the chosen column arbitrarily with its fixed projection. The right rotation about the chosen column axis completes any frame with that column. Uniform $a,c$ therefore give the Haar conditional law on each level. The level density is $1/2$ on $(-1,1)$ under Haar and $1/(\pi\sqrt{1-t^2})$ for uniform $b$. The two frame densities relative to Haar are $2/(\pi\sqrt{1-R_{13}^2})$ and $2/(\pi\sqrt{1-R_{11}^2})$. Bilateral native cycling is transitive on the nine entry positions. Averaging either density over those cycles gives the same invariant density $\frac{2}{9\pi}\sum_{i,j}(1-R_{ij}^2)^{-1/2}$.
+
+The actual zero averages with multiplicities satisfy
+
+$$
+\frac{1}{N(T)}\sum_{0<\gamma\le T}
+\bigl(J_4(R_{XYZ})-J_4(R_{XYX})\bigr)
+=\frac{7\log p_2}{16p_2}\frac{T}{2\pi N(T)}
+ +o((\log T)^{-1}).
+$$
+
+Expand the frame entries and integrate over two of the angular variables to obtain the pure Fourier modes of the third. For either outer angle $\theta$, both schedules give $243/128+(21/128)\cos(4\theta)$. On the middle angle they give $243/128\mp(7/32)\cos(2b)+(49/128)\cos(4b)$ respectively. These are exact circular moment identities. [Fourier coefficient replay](../replay/native-frame-prime-order-correction.py)
+
+Every term has a fixed frequency $u=\sum_j k_j\log p_j$. The sharp Landau formula with the imported RH gives the normalized mean at $u>0$ as $-\Lambda(e^u)e^{-u/2}T/(2\pi N(T))+o((\log T)^{-1})$, with conjugation for $u<0$. By prime factorization the main terms of all mixed frequencies vanish. In the difference the constants and outer pure modes cancel, and the middle pure difference is $-(7/16)\cos(2b)$. Its Landau term at $p_2^2$ gives the stated correction. [Sharp Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+Degree four is the least degree of a native-invariant polynomial frame reading that separates these two means at order $(\log T)^{-1}$. Through degree three, pullback to unit spinors and the native invariant algebra give only the constant and the sextic spinor invariant. On proper frames the sextic is the permanent of $R$, up to a constant and normalization. The replay checks that all three pure-angle projections of this permanent vanish for both schedules. Its actual-zero mean is therefore $o((\log T)^{-1})$ under the same fixed-frequency Landau estimate.
+
+### Actual prime phases near a native orbit {#ou-native-prime-orbit-small-balls}
+
+Fix distinct primes $p_1,\ldots,p_d$. Under RH let $\mu_T$ be the empirical law of the angular phases $\gamma\log p_j\bmod 2\pi$ on $(0,T]$, with multiplicity, let $m$ be uniform torus measure, and put $a_T=T/(2\pi N(T))$. The analytic first correction has density
+
+$$
+f(\theta)=\sum_j\log p_j\bigl(1-P_{p_j^{-1/2}}(\theta_j)\bigr),\qquad
+P_r(t)=\frac{1-r^2}{1-2r\cos t+r^2}.
+$$
+
+For fixed $s>d/2$ the angular Sobolev estimate is
+
+$$
+\|\mu_T-(1+a_T f)m\|_{H^{-s}}
+\ll T^{-3/4}+(\log T)^{d/2-s}.
+$$
+
+Indeed, write $L=\log T$, take $M=\lfloor L/(8\sum_j\log p_j)\rfloor$ and consider modes $0<|k|_\infty\le M$. The exponential of the positive frequency is a rational $x=A/B>1$ with numerator and denominator at most $H=T^{1/8}$. Then $\log x\ge1/(2H)$, and any retained prime power $q\ne x$ has $|\log(x/q)|\ge1/(2H^2)$. The normalized sharp Landau remainder and the nonresonant sinc term are therefore $O(T^{-3/4})$ in the whole box. Exact resonance occurs only on a pure axis and gives the corresponding Fourier coefficient of $a_Tf$. Bounded coefficients outside the box cost $O(M^{d/2-s})$ in the negative Sobolev norm. At $s=d/2+1$, pairing with a fixed test also gives $o(1/L)$, since its high-frequency Sobolev tail tends to zero. [Sharp Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+For either three-prime frame schedule above, take a fixed spatial frame $R_0$ with $m_0$ distinct points in its native orbit. Let $s_0$ be its number of entries of modulus one and $D(R)=\frac{2}{9\pi}\sum_{ij}(1-R_{ij}^2)^{-1/2}$ the common orbit density. In the rotation-angle metric, the actual fraction within distance $r$ of the orbit is asymptotic to
+
+$$
+\begin{cases}
+m_0s_0r^2/(36\pi),&s_0>0,\\
+m_0D(R_0)r^3/(6\pi),&s_0=0
+\end{cases}
+\qquad (r\to0,\ r\log T\to\infty).
+$$
+
+To compute the uniform-phase mass, write a nearby frame as $R_0\exp([v]_\times)$, $|v|<r$. Normalized Haar has density $(1+O(|v|^2))/(8\pi^2)$ in these coordinates. For an entry of modulus one the Rodrigues formula gives $1-R_{ij}^2=|v_\perp|^2(1+O(r^2))$, with $v_\perp$ perpendicular to its column axis. The integral of $1/|v_\perp|$ over the ball is $\pi^2r^2$. A nonsingular term has smooth density and contributes at order $r^3$. The distinct orbit balls are disjoint at small $r$ and have equal mass under the invariant density. The identity orbit has $m_0=12$, $s_0=3$, and coefficient $1/\pi$ at order $r^2$.
+
+For transfer to the actual phase law, the phase preimage of a regular frame ball consists locally of two ellipsoidal regions to leading order. The middle-angle derivative of the selected entry is nonzero and the two outer circles act freely on that level. For a target whose selected column is parallel to the first axis, let $b_0$ be the middle angle at that level and let $\sigma$ be the alignment sign. The ball is determined by two angular variables $u=b-b_0$ and $v=\sigma a+c-c_0$. The relative frame has angle $2\arccos|\cos(u/2)\cos(v/2)|$, by conjugating the aligned axis and multiplying the two perpendicular rotations. Thus the phase preimage is a disk to leading order in $(u,v)$ with the remaining angle free.
+
+For a fixed relative mesh, sandwich each scaled disk or ellipsoid by boxes. An interval of length $O(r)$ has degree-$M$ Vaaler bounds with integral gap $O(1/M)$. Multiply upper bounds for boxes, and subtract the sum of individual gaps times the remaining upper bounds for a lower bound. The box integral gap is $o(r^j)$ in dimension $j=2$ or $3$ since $Mr\to\infty$. Both bounding polynomials have $L^1$ norm $O(r^j)$. Composition with the indicated angular coordinates stays in a fixed multiple of the phase frequency box, absorbed by a smaller fixed constant in $M$. The low-mode error is then $O(T^{-3/4}M^3r^j)$ and the analytic correction is $O(a_Tr^j)$. Sending the mesh size to zero after the height limit proves the stated local probabilities. [Vaaler bounds in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4-3)

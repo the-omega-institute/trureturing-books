@@ -685,23 +685,37 @@ $$
 
 [下文由互异单位质量点构成的谱](#ou-three-clock-infinite-small-alpha-obstruction)在这些窄窗上也给出障碍。于其二进截断取 $\lambda=(L/D)^{1/4}$。每条轴上至少有 $\gg n/L$ 个好谐波在距离 $c\lambda/T$ 内保持 $\gg\lambda N$ 的振幅。由中央半窗的下界 $K_w\ge2w$，得到 $c_w\gg w\lambda^2\min(Tw,\lambda)$。对每个固定的 $\alpha<1$，取 $w=T^{-\alpha}$ 时此下界为 $\gg w(L/D)^{3/4}$。
 
-**实际零点差的有限判据。** 取 $w=T^{-3/4}$、$b=T^{-4/5}$、$B=T^{1/5}$。记 $a_s(\gamma)=(e^{(1/2+i\gamma)s/T}-1)/(1/2+i\gamma)$ 和 $S_{Y,s}(u)=\sum_{|\gamma|\le Y}a_s(\gamma)e^{i\gamma u}$。这个辅助和包括正负两侧及重数。选取 $H(v)=C\operatorname{sinc}^2(dv/2)$，使 $|v|\le1$ 时 $H(v)\ge e^{3v}$，其中 $0<d<\min(1,\pi/\log p)$。定义
+**实际零点差的有限判据。** 取 $w=T^{-3/4}$、$b=T^{-4/5}$、$B=T^{1/5}$。对 $s\in[0,B]$，记 $\delta=s/T$、$h=\log 2$、$a_s(\gamma)=(e^{(1/2+i\gamma)\delta}-1)/(1/2+i\gamma)$ 及 $S_{Y,s}(u)=\sum_{|\gamma|\le Y}a_s(\gamma)e^{i\gamma u}$。辅助和包括正负两侧及重数。令
 
 $$
-F_Y(s)=\frac{1}{|R|}\sum_{k\in R}\int_{\mathbb R}H(v)|S_{Y,s}(k\log p+v)|^4\,dv,\qquad
+H_0(v)=e^{3v}1_{[-h,h]}(v),\qquad H_s(v)=H_0(v)+e^{\delta}e^{3v}1_{[-h-\delta,h-\delta]}(v).
+$$
+
+右连续的素数增量满足 $Q_u(-s)=-e^{-\delta/2}Q_{u-\delta}(s)$，在素数幂端点亦成立。代换 $y=v-\delta$ 后，$M_k(s)+M_k(-s)$ 恰为 $|Q_{k\log p+v}(s)|^4$ 对 $H_s(v)\,dv$ 的积分。von Mangoldt 公式在这些窗口的连续点给出 $Q_u(s)=-S_{\infty,s}(u)+O(\delta e^{-5u/2})$。定义
+
+$$
+F_Y(s)=\frac{1}{|R|}\sum_{k\in R}\int_{\mathbb R}H_s(v)|S_{Y,s}(k\log p+v)|^4\,dv,\qquad
 I_{T,Y}=\frac{T^2}{B}\int_0^B\frac{F_Y(s)}{(1+s)^2}\,ds.
 $$
 
-von Mangoldt 公式在连续点给出 $Q_u(s)=-S_{\infty,s}(u)+O((|s|/T)e^{-5u/2})$。反向步长满足 $Q_u(-s)=-e^{-s/(2T)}Q_{u-s/T}(s)$。$[-1,1]$ 上的上界函数在每个对数积分区间纳入了这个位移。对壳层 $Y_0<|\gamma|\le2Y_0$，由 $H$ 的傅里叶支集可知，参与求和的四元组至多有 $O((Y_0\log(2Y_0))^3\log(2Y_0))$ 个。前三个纵坐标决定第四个纵坐标所在的长度 $2d$ 区间。利用 $|a_s(\gamma)|\ll|\gamma|^{-1}$，该壳层的四次方积分为 $O((\log(2Y_0))^4/Y_0)$。沿二进壳层对四次根求和，得到 $Y$ 以上整段尾和的同阶四次方积分界。
+按 $\widehat H(\Delta)=\int H(v)e^{iv\Delta}\,dv$ 的约定，$\widehat H_s(\Delta)=(1+e^{-(2+i\Delta)\delta})\widehat H_0(\Delta)$，且 $|\widehat H_s(\Delta)|\ll(1+|\Delta|)^{-1}$ 对 $s$ 一致。在二进壳层 $U<|\gamma|\le 2U$ 上展开四次方。前三个纵坐标有 $O((U\log(2U))^3)$ 种选择。固定三元组后，按单位区间划分 $\Delta=\gamma_1+\gamma_2-\gamma_3-\gamma_4$。每个区间中第四个纵坐标有 $O(\log(2U))$ 种选择，$O(U)$ 个区间的傅里叶权之和为 $O(\log(2U))$。结合壳层上的 $|a_s(\gamma)|\ll U^{-1}$，四次方积分为 $O(U^{-1}\log^5(2U))$。同一估计也适用于部分壳层。沿壳层使用 Minkowski 不等式可控制 $Y$ 以上全尾和的加权四次范数。显式公式给出所用窗口上的几乎处处极限，且由 $k\log p>2L-A\log L$ 得平凡零点项的加权四次范数为 $o(1)$。
 
-在上述转移中，对 $s$ 用 Cauchy–Schwarz 不等式，将 $\int_{-B}^B(\operatorname{mean}_k M_k(s))^{1/2}/(1+|s|)\,ds$ 控制为 $O((B/T)\sqrt{I_{T,Y}+T^{9/5}(\log(2Y))^4/Y+1})$。Weil 转移后，观测量相对界为
+对 $s$ 使用 Cauchy–Schwarz 不等式，结合上文的局部矩估计及 Weil 转移，得
 
 $$
 \frac{c_w}{wL/D}\ll \frac DL T^{-7/40}
-\sqrt{I_{T,Y}+T^{9/5}(\log(2Y))^4/Y+1}+D T^{-3/20}.
+\sqrt{I_{T,Y}+T^{9/5}(\log(2Y))^5/Y+1}+D T^{-3/20}.
 $$
 
-因此 $\eta<7/20$ 时，$I_{T,T^{3/2}}=O(T^\eta L^C)$ 即充分。此时除对数因子外，辅助尾项节省 $T^{-1/40}$，观测截断仍为 $(0,T]$。展开 $F_Y$ 会引入 $\widehat H(\Delta)|R|^{-1}\sum_{k\in R}e^{ik\log p\,\Delta}$，其中 $\Delta=\gamma_1+\gamma_2-\gamma_3-\gamma_4$。在 $1\le s\le B$ 时取 $U=T/s$。由于 $T^{4/5}\le U\le T$，$\gamma_j\in[U/4,U/2]$ 的有序对和一致有 $\asymp U^2L^2$ 个。它们落在 $O(U|R|)$ 个宽度 $c/|R|$ 的分箱。处于同箱的两个对和使两个傅里叶因子的模均有正下界，权至少为常数倍的 $U^{-4}$。对箱计数用 Cauchy–Schwarz，得到逐项绝对值之和 $\gg L^4/(U|R|)$。当 $Y\ge T$，按 $I_{T,Y}$ 的权积分后贡献至少为常数倍的 $T^{4/5}L^5/|R|$。充分估计须保留带符号权和数列相位。[von Mangoldt 公式](appendix-c.md)
+因此，若某个 $\eta<7/20$ 满足 $I_{T,T^{3/2}}=O(T^\eta L^C)$，即得到单轴充分条件。观测截断为包含右端点的 $(0,T]$。辅助截断 $Y$ 用于控制显式公式的尾项。
+
+**全局 sinc 权中的小素数跳跃。** 若沿用 $H(v)=C\operatorname{sinc}^2(dv/2)$，其中 $0<d<\min(1,\pi/\log p)$，则输入临界线条件后，同样定义的量满足 $I^{\mathrm{sinc}}_{T,T^{3/2}}\gg T^{4/5}/|R|$。事实上，对 $r=2,3$，在 $\log r-\delta<u<\log r$ 上，充分小的 $\delta$ 使素数增量恰为 $\log r$，其主项与平凡零点余项均为 $O(\delta)$，故 $|S_{\infty,s}(u)|\gg1$。对每个 $k$，$v=\log r-k\log p$ 处的两个正弦相位相差固定的 $d\log(3/2)/2\in(0,\pi)$。因此 $T$ 足够大时，至少一个正弦在对应的整个区间内有一致的正下界（取绝对值）。取 $K=\lceil3L/\log p\rceil$。$K\le k\le2K$ 的指标都在 $R$ 中，每个中心的贡献至少为常数倍的 $\delta/L^2$。对 $1\le s\le B$ 积分得到 $I^{\mathrm{sinc}}_{T,\infty}\gg (T/B)\log B/(L|R|)\gg T^{4/5}/|R|$。sinc 权的傅里叶变换有紧支集，壳层估计少一个对数因子。$Y=T^{3/2}$ 时，对 $s$ 积分后的尾项四次方为 $O(T^{3/10}L^4)$。反三角不等式给出有限截断上的下界。[von Mangoldt 公式](appendix-c.md)
+
+**分离后的带符号和。** 展开 $F_Y$，记 $(\xi_1,\xi_2,\xi_3,\xi_4)=(\gamma_1,\gamma_2,-\gamma_3,-\gamma_4)$、$\Delta=\sum_j\xi_j$。权中包含 $\widehat H_s(\Delta)|R|^{-1}\sum_{k\in R}e^{ik\log p\,\Delta}$。取 $Y=T^{3/2}$，有某一对满足 $|\xi_i+\xi_j|\le W$ 的项对 $I_{T,Y}$ 的绝对贡献为 $O((W+1)L^5)$。证明时用 $b_\delta(\xi)=\min(\delta,(1+|\xi|)^{-1})$ 控制系数。对任意固定长度的对和区间，每个纵坐标至多有 $O(\log(2Y))$ 个搭档。由 $2ab\le a^2+b^2$ 和单位区间零点计数知，区间内的对权重之和为 $O(\delta\log(2Y)\log(2+1/\delta))$。将小对和分入 $O(W+1)$ 个单位区间，再将 $|\Delta|\le4Y$ 分箱。每组选择把另一对和限制在长度为二的区间。相乘两个对权界，再求和 $\Delta$ 分箱的调和权并按上式对 $s$ 积分，即得所述界。取 $W=T^{7/20-\nu}$、$0<\nu<7/20$ 固定，尚待估计的是六个带符号对和的模全都大于 $W$ 的四元组。
+
+分离后的部分带符号和已有超过目标尺度的正贡献。对 $1\le s\le B$，令 $U=T/s$、$V=1+\max_{k\in R}k\log p\asymp |R|$。由 $[U/4,U/2]$ 内两个正纵坐标组成的有序对和有 $\asymp U^2L^2$ 个，将其分入 $O(UV)$ 个宽度为 $1/(8V)$ 的箱。对箱计数用 Cauchy–Schwarz，至少有常数倍的 $U^3L^4/V$ 个同箱四元组。若其中某个交叉差不超过 $W$，一个纵坐标须在另一纵坐标的 $W$ 邻域内，且同箱约束把第四个纵坐标限制在单位区间内。四类交叉差合计至多剔除 $O(U^2(W+1)L^4)$ 个四元组。由 $(W+1)V=o(U)$，该比例趋于零。两组同号的对和本就超过 $W$。
+
+对剩余四元组，由 $a_s(\gamma)=\int_0^{1/U}e^{t/2+i\gamma t}dt$，四个系数的乘积之模至少为常数倍的 $U^{-4}$，辐角在 $[-1,1]$ 内。在每个观测中心和 $H_s$ 支集上的每个 $v$，$e^{i(k\log p+v)\Delta}$ 增加的辐角绝对值至多为 $1/8$。$H_s$ 非负且质量有固定正下界，故每项积分的实部至少为常数倍的 $U^{-4}$。交换两对纵坐标得到共轭项，仍在所选集合内。对 $s$ 积分后，这些项的带符号贡献至少为常数倍的 $T^{4/5}L^5/|R|$。目标估计需要集合外的项与此子和相消。
 
 ### Montgomery 低频带仍允许三个素数轴的高频聚集 {#ou-three-clock-infinite-small-alpha-obstruction}
 
