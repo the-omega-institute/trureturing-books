@@ -137,6 +137,10 @@ $$
 
 The Robin ruler $e^\gamma\ln\ln n$ also increases strictly with $n$, so $R(6784)-R(5440)>1/4$. The matrix-entry values agree at both frames, and the final cells have the same unoriented shape. The ordered corner labels retain the address information that distinguishes the two margins.
 
+Suppose the observer knows the parent address. Can one unknown transposition still change where to stop? Take the central frame `333` on both paths, giving $h=127$. The next frame, `111` or `222`, gives $A=8149=29\cdot281$ or $B=8170=2\cdot5\cdot19\cdot43$. Append only `000` on both paths. Swapping the second and third axes preserves the central parent and takes one unoriented triangle to the other at every frame. The matrix entries also agree throughout. Starting at $A$, the Robin margin first reaches its minimum along the ray one frame later. Starting at $B$, it is already at its minimum.
+
+Fractions suffice to check the difference. In §22.4 the Robin threshold rises by $H(n)=e^\gamma\ln(1+\ln64/\ln n)$ on passing from $n$ to $64n$. The divisor ratio rises by $133245/130384$ at $A$ and $2079/3268$ at $B$. Both threshold increments lie between $13/20$ and $5/6$, so the margin falls at $A$ and rises at $B$. At $A$ the divisor increment divided by the threshold increment is less than $2$. Each further frame reduces this ratio to less than $1/32$ of its previous value, so the margin rises thereafter. To read the orientation, label the two possibilities and prepare a pure qubit along the sum of the three child columns as in [§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md). The root-coordinate markers are $(26,20,26)$ and $(26,26,20)$, with squared state overlap $289/292$. With equal priors and an optimal measurement, $161$ independently prepared copies of the selected state suffice for a mean error of $5\%$, while $160$ fall short.
+
 Compare $720^\circ$ uninhibited bosonic fusion against $360^\circ$ fermionic Pauli exclusion across the Klein throat parity gate in the third preset card below:
 
 ::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="klein-throat-parity-boson-fermion-split" height="540"}

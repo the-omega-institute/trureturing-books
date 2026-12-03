@@ -933,6 +933,18 @@ Use the [equal-mean criterion at every start](appendix-a-native-transverse-probe
 
 A discontinuous direction bit behaves differently. In a fixed coordinate order, let $\sigma(x)$ be the sign of the first nonzero coordinate of a unit quaternion. Then $\sigma(-x)=-\sigma(x)$ at every point. The one-step and two-step endpoint distributions are each antipodally symmetric. At every start, both give precisely half their mass to each of $+1$ and $-1$. This sign slice gives a nonconstant instrument with identical full readout laws and shows the role of continuity.
 
+<a id="mirror-arc-exact-triad-prime-fourth-gap"></a>
+
+**Once three orthogonal windows are installed, which hidden axis is hardest to distinguish from a uniform sphere?** `ARGUED` In the [three-window experiment](appendix-a-native-transverse-probe-resolution.md#measurement-arc-three-windows-test-hidden-prime-axis), let $w_i$ be the squared coordinate of the hidden unit axis along window $i$, and let $p(w)=(-3+30w-35w^2)/10$ be that window's fourth-moment deviation. Read the largest absolute deviation over the three windows. Set
+
+$$
+u=\frac{11-2\sqrt{11}}{35},\qquad v=1-2u,\qquad e_*=p(u)\simeq0.01981144 .
+$$
+
+The equation $p(u)+p(1-2u)=0$ reduces to $175u^2-110u+11=0$. Its smaller root gives $p(v)=-e_*$. A coordinate with $|p(w)|<e_*$ must satisfy either $w<u$ or $1/2<w<v$. Indeed, $p$ is concave on $[u,1/2]$ with $p(1/2)>p(u)$, and on $[v,1]$ it decreases strictly from $-e_*$. At most one of the three coordinates can exceed $1/2$ because they sum to one. If all three deviations had magnitude strictly below $e_*$, their squared axis coordinates would sum to strictly less than $2u+v=1$. The axis $(\sqrt u,\sqrt u,\sqrt v)$ attains deviations $(e_*,e_*,-e_*)$.
+
+Thus $e_*$ is the exact fourth-moment separation at the hardest orientation. Under coordinatewise absolute measurement error at most $\eta$ in each window, the sets of possible readings of the two models are disjoint for all axis orientations precisely when $2\eta<e_*$. At equality their coordinatewise midpoint for the hardest orientation is compatible with both models.
+
 <a id="mirror-arc-one-two-orthogonal-inverse-gain"></a>
 
 **When does orthogonal averaging suppress an error, and how much can reconstruction amplify it?** `MODEL` In the [one-step and two-step endpoint experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-starts-even-readout), write $D=(P-P^2)f$ for the difference of the mean readings at each start. Measure errors across all starts in $L^2$ for normalized spherical measure. Reconstruct an even readout with its constant term removed and a prescribed maximum even harmonic degree $N\ge2$. Each retained degree can then be recovered from $D$.
@@ -940,6 +952,20 @@ A discontinuous direction bit behaves differently. In a fixed coordinate order, 
 `ARGUED` In positive even degree $n$, put $\lambda_n=(-1)^{n/2}/(n+1)$. The magnitude of the multiplier for the difference of means is $a_n=|\lambda_n(1-\lambda_n)|$. The sharp forward norm is $4/9$, attained in degree two. The sharp inverse error factor is $1/\min_{2\le n\le N,\ n\ {\rm even}} a_n$. This is $9/4$ at $N=2$. For $N=4j$ or $4j+2$ with $j\ge1$, the factor is $(4j+1)^2/(4j)$. Extending from degree four to degree six therefore leaves the worst inverse error factor at $25/4$. Including degree eight raises it to $81/8$.
 
 Indeed, for $n=4j>0$ we have $a_n=n/(n+1)^2$ and $a_{n+2}=(n+4)/(n+3)^2$. Subtracting the former from the latter over a common denominator gives numerator $4$. The first value of each pair, $n/(n+1)^2$, decreases strictly for $n\ge4$. The separate degree-two value is $4/9$, larger than every higher-degree value. Distinct degrees are orthogonal in $L^2$, so an error supported in one extremizing degree attains each bound. In this experiment the forward linear average comparison contracts perturbations. Reconstructing finer spatial variation from the difference produces an inverse error that grows with bandwidth.
+
+<a id="mirror-arc-quarter-turn-detector-resolution"></a>
+
+**When the one- and two-arc means nearly agree, how much directional structure can the observer's slice retain?** `MODEL` The [all-start equatorial experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-starts-even-readout) gives two means at each starting point $p\in S^3$. Let $g$ be the even part of the common endpoint readout minus its spherical mean, and let $Dg=(P-P^2)g$ be the difference of the two means. Errors below are root mean squares over all starts with normalized spherical measure. For the degree-$d$ spherical harmonic component $g_d$, write $\|g\|_{H^{-1}}^2=\sum_{d\ge2}\|g_d\|_2^2/(d+1)^2$. This is the standard norm defined by $1-\Delta$ on the unit three-sphere.
+
+`ARGUED` The mean discrepancy measures one negative derivative, with optimal bounds
+
+$$
+\frac45\|g\|_{H^{-1}}\ \le\ \|Dg\|_2\ \le\ \frac43\|g\|_{H^{-1}}.
+$$
+
+Indeed, for $d=2r$ and $n=d+1$, one-step sampling has multiplier $\lambda=(-1)^r/n$, so the magnitude of the multiplier of $D$ is $(1-\lambda)/n$. On positive even degrees the minimum and maximum of $1-\lambda$ are $4/5$ and $4/3$, attained at degrees four and two respectively. Summing the squared norms of orthogonal components gives the bounds. With only $\|g\|_2=1$ prescribed, single even harmonics of increasing degree make $\|Dg\|_2$ tend to zero.
+
+For an instrument with a specified highest even degree, the [finite-band inverse bound](#mirror-arc-one-two-orthogonal-inverse-gain) gives the optimal factor for recovering the centered even readout from the mean discrepancy.
 
 ## Return protocols and coherent ports for two-tick gates
 
