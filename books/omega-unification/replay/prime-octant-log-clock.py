@@ -2385,6 +2385,7 @@ def verify_auxiliary_error(matrices, markers, universal_probes):
 
     outputs = [integer_readout(matrix, (1,2,4,17)) for matrix in matrices]
     verify_common_drift(outputs, markers, pairs)
+    verify_spectral_bracket(outputs, parallel)
     gaps = {(i,j): distance(outputs, i, j) for i,j in pairs}
     # With closed error boxes the middle regime admits distances 1 through 14,
     # as well as zero. Check its two endpoints to cover every intermediate set.
@@ -2411,6 +2412,27 @@ def verify_auxiliary_error(matrices, markers, universal_probes):
     assert min(distance(best, i, j) for i,j in parallel) == 4
     print("Half-unit error boundary; universal probes by doubled threshold:",
           sorted(thresholds.items()))
+
+
+def verify_spectral_bracket(outputs, equal_slope_pairs):
+    """Find the offset and contrast gaps that first hide a transverse slope."""
+    gaps = set()
+    for i, j in equal_slope_pairs:
+        dy = outputs[i][0] - outputs[j][0]
+        dz = outputs[i][1] - outputs[j][1]
+        gaps.add((max(abs(dy), abs(dz)), abs(dy-dz)))
+    minimal = {(m, c) for m, c in gaps
+               if not any((a, b) != (m, c) and a <= m and b <= c for a, b in gaps)}
+    assert minimal == {(1, 2), (2, 0)}
+    # The independent prime-window certificate encloses the first ordinate here.
+    gamma = arb("14.134725142 +/- 0.000000003")
+    response = 1 - (gamma * arb(2).log()).cos()
+    assert arb("1.9313") < response < arb("1.9314")
+    noise = arb(1)/8
+    free_phase = 3*response/5
+    aligned = free_phase/2
+    assert arb(1)/2 < aligned + noise < 1 < free_phase + noise < arb(3)/2
+    print("Spectral reference at log 2: minimal offset and contrast gaps", sorted(minimal))
 
 
 def verify_common_drift(outputs, markers, pairs):
