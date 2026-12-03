@@ -968,6 +968,14 @@ If $-3N$ is an integer square, take $p\equiv5\pmod6$. Otherwise take the quadrat
 
 For each such prime the congruence $3H^2+N\equiv0\bmod p$ has two simple roots, since $(3H)^2\equiv-3N\bmod p$. If $p$ divides $3H^2+N$ exactly once, the identity $s^2+3a^2=(3H^2+N)/2$ is impossible. The reciprocal prime sum in the chosen fixed progression diverges, so the preceding finite Chinese remainder sieve gives upper density zero for this $N$. Take the finite union over the allowed $N$. The Pell preparations still give the exact reading $1/H^2$ at infinitely many heights. Under uniform sampling over heights, the success proportion tends to zero for every fixed $B$.
 
+<a id="mirror-arc-two-tick-substitution-mixtures"></a>
+
+**At which level can a two-tick memory distinguish two seven-plus-one unfoldings?** `MODEL` Use the [two inventories of §30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) to weight the [two-tick rotation experiment](#mirror-arc-two-tick-prime-direction-lift-signs). In the Spectre inventory take a forward step for each single $S$ and a reverse step for each Mystic compound $M$, counting each compound once. At positive depth $d\ge1$ in the Chair44 address tree choose direction by the last child address, forward for the seven outer children and reverse for the central child. Run all four branches $h$ with equal weight for each object. These are experimental preparations weighted by the geometric inventories.
+
+`ARGUED` The four single-tick readings have exactly the same multiset in both directions. After normalizing each inventory by its own size, its single-tick clock record therefore agrees with the other at every positive depth. The adjacent-tick reading $J$ gives $-25\mathbb E[J]/48=p_+-p_-$. On the chair address tree this equals $3/4$ at every positive depth. Beginning at one $S$, the Spectre counts follow $(S,M)\mapsto(7S+6M,S+M)$. Level one gives $(7,1)$ and level two gives $(55,8)$. At level two the normalized directional readings are $47/63$ and $3/4$, giving the first separation in $\mathbb E[J]$, an absolute difference of $4/525$.
+
+The count matrix has eigenvalues $4\pm\sqrt{15}$. Its dominant eigenvector gives $S/M\to3+\sqrt{15}$. The Spectre normalized directional reading thus tends to $(2+\sqrt{15})/(4+\sqrt{15})=2\sqrt{15}-7$. Ordered two-tick coordinates can measure its difference from $3/4$. The matching rules of the respective tilings govern translation periods and legal assemblies.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
