@@ -430,7 +430,7 @@ Use a uniform prior on the three-dimensional unit ball and fix the strategy's ra
 
 ### How can wrapped critical-line phases recover curvature in successive rounds? {#ou-forward-clock-wrapped-phase-curvature}
 
-`MODEL / ARGUED`. Fix a target with curvature vector $k$ known to lie within distance $E_0$ of an initial estimate. A query selects a positive zero ordinate $\gamma$ and an orthogonal route comparison of signed difference $D$. It reports $\gamma D\bmod 2\pi$ with circular error at most $\delta$. In this model the classical Riemann hypothesis is an input that registers the selected zeros on the critical line. For sufficiently small $\delta>0$, three comparisons reduce a certified radius $E$ to $C\delta E$ if arbitrarily large ordinates are available. With an ordinate cap $\gamma\le\Gamma$, the attainable error floor has order
+`MODEL / ARGUED`. Fix a target with curvature vector $k$ known to lie within distance $E_0$ of an initial estimate. For each selected positive zero ordinate $\gamma$, the imported critical-line theorem [@thm-ou-ch03-imported-rh] gives the corresponding zero $1/2+i\gamma$. The model assumes that, for the chosen orthogonal route comparison of signed difference $D$, the instrument reports $\gamma D\bmod 2\pi$ with circular error at most $\delta$. For sufficiently small $\delta>0$, three comparisons reduce a certified radius $E$ to $C\delta E$ if arbitrarily large ordinates are available. With an ordinate cap $\gamma\le\Gamma$, the attainable error floor has order
 $$
 F_\Gamma=L^{2/(2+\alpha)}(\delta/\Gamma)^{\alpha/(2+\alpha)} .
 $$
