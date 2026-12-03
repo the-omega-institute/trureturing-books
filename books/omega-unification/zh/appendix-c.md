@@ -16,21 +16,9 @@ $$
 
 其中 $\rho=\beta+i\gamma$ 按重数计，$\Lambda$ 是冯·曼戈尔特函数。这一步不使用黎曼假设。
 
-令 $\lambda=\log x$、$\sigma=1+1/\log(3x)$、$s=\sigma+it$。完备化 zeta 函数的 Hadamard 乘积给出
+主项由最近的素数幂 $q$ 决定。当 $x=q$ 时，振荡积分化为 $J_T(0)=T$。
 
-$$
-\sum_{\rho}\frac{\sigma-\beta}{(\sigma-\beta)^2+(t-\gamma)^2}
-=\Re\left(\frac1s+\frac1{s-1}-\frac{\log\pi}{2}
- +\frac12\psi(s/2)+\frac{\zeta'}{\zeta}(s)\right).
-$$
-
-乘以 $e^{i\lambda t}$，在 $[0,T]$ 上积分，再乘 $x^\sigma/\pi$。左边每个核的全线 Fourier 积分为 $\pi e^{-(\sigma-\beta)\lambda}e^{i\lambda\gamma}$。对区间内零点，以全线积分替代有限积分。对其余零点，以零替代有限积分。由显式总零点计数界，任一以 $u$ 为中心的单位区间中，含正负高度的零点数至多 $50\log(3+|u|)$。对 $|\gamma|\le2T$，Poisson 核的尾积分给出单点误差至多 $8/(1+|\gamma|)+8/(1+|\gamma-T|)$，也覆盖 $\gamma=T$。按到两个端点的整数距离分组，合计至多 $1600\log(8T)(1+\log(4T))$。对 $R<|\gamma|\le2R$、$R=2^{j+1}T$，单点误差至多 $8T/R^2$，点数至多 $200R\log(4R)$。再求和得至多 $1600(\log(8T)+\log2)$。在乘 $x^\sigma/\pi$ 之前，两项之和小于 $10^5\log^2(2T)$。[显式总计数，推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
-
-右边的两个极点项实部在 $t\ge0$ 单调递减。$\psi$ 项的实部单调递增。由 $\Re\psi(u+iv)-\psi(u)=\sum_{m\ge0}v^2/((m+u)((m+u)^2+v^2))$，在 $1/2\le u\le1$、$0\le v\le T/2$ 时，把和式在 $\lceil T\rceil$ 处分开，可把变差界在 $5+\log(2T)$ 内，且 $|\psi(u)|<3$。分部积分把这些项和常数项的积分界在 $30(\log(3x)+\log(2T))/\lambda$ 内。
-
-展开 $\Re(\zeta'/\zeta)$ 后，对每个整数 $n\ge2$，得到系数为 $-\Lambda(n)(x/n)^\sigma/(2\pi)$ 的 $J_T(\lambda\pm\log n)$。所有加号项及 $n\notin[x/2,2x]$ 的减号项用 $|J_T(v)|\le2/|v|$ 控制，再用 $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$ 求和。后一界可逐个区间 $[n-1,n]$ 积分 $\log(t+1)t^{-\sigma}$ 得到。
-
-在 $[x/2,2x]$ 内保留最近的素数幂 $q$。其余素数幂中，第 $j$ 近的距 $x$ 至少 $j/2$。由 $|\log(x/n)|\ge|x-n|/(2x)$ 和 $(x/n)^\sigma\le4$，这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。由 $|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 至多再花费 $16\log(2x)$。最后用 $x^\sigma\le ex$ 合并各项即得尖截断估计。文献式 (1.6) 给出带大 O 余项的统一公式。上面的数值常数来自本节的逐项估计。[Ford、Soundararajan 与 Zaharescu，第 4 页式 (1.6)](https://arxiv.org/pdf/0805.2745#page=4) 这条公式还给出一个对仪器安装原点一致的结论。固定素数 $p$，按重数取 $0<\gamma\le T$ 的全部零点相位 $\{\gamma\log p/(2\pi)\}$。对固定整数 $m\ge1$，令 $x=p^m$。由[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，第 $m$ 个傅里叶均值是 $\sum x^\rho/(\sqrt{x}\,N(T))$；固定 $x$ 的陆道主项为 $-T\Lambda(x)/(2\pi)$，而 $N(T)\sim T\log T/(2\pi)$。所有非零次平均因此趋于零，Weyl 判别给出圆弧差异度 $D_T\to0$。在等终端的腰球曝光算例中，计圈与连续往返快门的时刻分布函数都由转动后的圆弧求值，两路各自的分位偏差至多为 $D_T$。取 $0<e\le1/8$，按[一转和两转的腰球路线与回闭后相同的终端旋子](https://github.com/the-omega-institute/trureturing-books/blob/f7eadafaf566c1717c8ab6ee21b38eecd0d61796/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)以相同恒速曝光。此时第一路活动段的读数密度大于 $0.4802$，第二路两段各大于 $1.0268$ 和 $0.2793$。各段归一化前缀的斜率为相应密度的倒数，平台上为零，连续拼接后分别以 $2.1$ 和 $3.6$ 为 Lipschitz 上界。[三段密度的区间证明](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366617343) 因此经验共律误差半径与均匀曝光半径相差至多 $(2.1+3.6)D_T/2=2.85D_T$，对两路原点同时成立。取 $e_T=\arctan(\log2/T)$，均匀曝光半径趋于 $1/8$，经验半径也有此极限。 [快门分位界与实际相位差异](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367149219) 这个极限还有无条件的收敛阶。星差异 $D^*$ 以一端固定在零点的区间定义，所以任意圆弧的差异至多 $2D^*$。对每个固定 $p$，Fujii 给出无条件界 $D^*=O_p(\log\log T/\log T)$，Hlawka 在 RH 下给出 $O_p(1/\log T)$。均匀半径为 $1/8-(1+\sqrt2)e^2/16+O(e^4)$，所以经验半径对 $1/8$ 的误差分别具有同样的上界，且对所有安装一致。 [两项差异估计的文献与半径展开](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367293468)
+证明用到下文也会用的单位高度计数界。以 $u$ 为中心的任一单位区间内，正负高度合计的零点数按重数计至多为 $50\log(3+|u|)$。[C.7.3 的逐项证明](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-appc-landau-sharp-cutoff-proof)
 
 **两次共相位点击的素数幂读数。** 取固定窗宽 $h>0$。先以概率 $\eta_h(t)>0$ 决定本条记录是否活跃，该概率可以随窗宽和钟读数变化。在活跃记录中，对正负两侧的非平凡零点按解析重数乘以权重 $G_h(\gamma)=2(\cosh h-\cos(h\gamma))/(1+\gamma^2)$ 归一化抽取一个纵坐标。活跃的记录共享 $V_t=(1-\cos(t\gamma))/2$，其余记录取 $V=0$。活跃比例可以未知。下文 $V_t$ 的期望均取自活跃记录的这个条件分布。每次实验固定同一条路线。给定共享状态后，每次试验各自独立抽取共装探测器的门，并按相应点击概率重新作一次伯努利抽样，直接与折线路线的条件概率为 $a\pm bV$，其中 $a=5/9,b=2/9$。令 $K$ 为同一记录的两次点击数，$q_1=\mathbb E[K]/2$、$q_2=\Pr(K=2)$。当 $q_1\ne a$ 时，两路都给出
 
@@ -896,9 +884,9 @@ $$
 
 两最大值都非负，$U_s(0)=0$。若 $(a-A)_+\le C\Delta^\alpha$ 且 $0<\alpha\le1/2$，用 $a^2-A^2\le2M_0(a-A)_+$ 并对 $k y^\alpha-sy$ 在 $y\ge0$ 上求最大，得到 $U_s(r),V_s=O_{r_{\max}}(s^{-\alpha/(1-\alpha)})$。反过来，若剖面误差在某个 $[0,r_{\max}]$、$r_{\max}>0$ 上为 $O_{r_{\max}}(s^{-\beta})$ 且 $0<\beta\le1$，依次取 $r=0,r_{\max}$ 可知 $V_s,U_s(r_{\max})=O_{r_{\max}}(s^{-\beta})$。于是 $2r_{\max}(a-A)_+\le s\Delta+O_{r_{\max}}(s^{-\beta})$。在小的 $\Delta>0$ 处取 $s=\Delta^{-1/(1+\beta)}$，便得所需的增长界，指数 $\alpha=\beta/(1+\beta)$。$\Delta=0$ 由 $A$ 的定义覆盖，其余 $\Delta$ 可增大常数覆盖。
 
-十九站模型本身保证存在这样一个正的增长指数。把两枚单位钟相写成实部、虚部并加单位圆方程。负荷幂在圆上用共轭的正幂表示，故每荷磁拉普拉斯 $L_q$ 的实、虚部都是这些坐标的多项式。取 $c=9.1425$。谱投影 $P_q$ 由 $P_q=P_q^*=P_q^2$、$\operatorname{tr}P_q=3$、$[P_q,L_q]=0$ 及 $(cI-L_q)(2P_q-I)\succ0$ 唯一确定。最后一项正定性可用首要主子式写成多项式不等式。共谱隙确保这些约束精确选出三条轻线的总投影。取 $P=\bigoplus_q P_q$，以 $n^2=\|Pe\|^2$、$n>0$、$nv=Pe$ 写归一化，模可用非负平方根变量表示。这样静默条件、普通读数和耦合都可用有限实多项式约束写出。
+十九站模型保证固定亏额下存在正的增长指数。把两枚单位钟相写成实部、虚部并加单位圆方程。负荷幂用共轭的正幂表示，故 $L_q$ 的矩阵元是多项式。取 $c=9.1425$。由共谱隙，$P_q=P_q^*=P_q^2$、$\operatorname{tr}P_q=3$、$[P_q,L_q]=0$、$(cI-L_q)(2P_q-I)\succ0$ 唯一选出轻带，正定性可用首要主子式表示。取 $P=\bigoplus_q P_q$，用 $n^2=\|Pe\|^2$、$n>0$、$nv=Pe$ 及非负平方根表示模与归一化。因此静默单位态与背景的紧空间及其读数、耦合均为半代数的。记静默极小集为 $\mathcal A=\{\Delta=0\}$，$g(t)=\max_{\Delta\le t}\operatorname{dist}(x,\mathcal A)$，其中 $x$ 包含布局、单位钟相和静默单位态。用可行见证与全称上界表示距离和最大值，实闭域量词消去给出 $g$ 图的有限多项式符号描述。紧致性给 $g(t)\to0$。图没有内点，故每点至少有一个非零定义多项式取零。乘起这些多项式再约去公因子 $t$ 的最高次幂，得到 $F(t,g(t))=0$ 且 $F(0,y)$ 是非零多项式。若零根重数为 $m$，则小 $y\ge0$ 时 $|F(0,y)|\ge c_1 y^m$，而 $F(t,y)-F(0,y)=O(t)$，故 $g(t)=O(t^{1/m})$。耦合 $a$ 在紧空间上 Lipschitz，因而 $(a-A)_+=O(\Delta^{1/m})$。取 $\alpha=\min(1/m,1/2)$ 得到上述正幂速率，常数与指数此处按固定亏额取得。 [实闭域量词消去](https://www.ucpress.edu/books/a-decision-method-for-elementary-algebra-and-geometry/epub-pdf)
 
-令 $g(t)=\max_{\Delta\le t}(a-A)_+$，$t\ge0$。极大值的图可用一个可行见证和一个全称上界写出。实闭域量词消去使该图成为有限多项式符号条件的布尔组合。紧致性与 $A$ 的定义给出 $g(t)\to0$。图没有内点，因此每个图点至少有一个非零定义多项式在该点取零，否则所有符号在邻域恒定。取这些多项式的乘积并去掉公因子 $t$ 的最高次幂，得 $F(t,g(t))=0$（$t>0$）且 $F(0,y)$ 非零。由连续性 $F(0,0)=0$，记该根的重数为 $m\ge1$。小 $y\ge0$ 时 $|F(0,y)|\ge c_1 y^m$，而 $F(t,y)-F(0,y)=O(t)$ 在小矩形上一致成立。故 $g(t)=O(t^{1/m})$。取 $\alpha=\min(1/m,1/2)$ 即得某个正幂速率。指数和常数在此按固定亏额取得。 [实闭域量词消去](https://www.ucpress.edu/books/a-decision-method-for-elementary-algebra-and-geometry/epub-pdf)
+**共同亏额与增益联动。** 令 $\delta=\tau/s$，$\tau,r$ 均在非负有界区间。以零亏额的 $\mathcal A$ 为基准，写 $E_0=\|Bu\|^2$、$D_0=\min E_0$、$\Delta_0=E_0-D_0$。令静默投影 $S_\delta=P_\delta-v_\delta v_\delta^*$。共同谱隙使 $P_\delta$ 的 Riesz 围道可一致选取，因而 $S_\delta$ 有有界二阶导数。归一化的 $S_\delta u$ 遍历新静默单位球，因为 $\|S_\delta-S_0\|<1$ 时两等秩子空间的限制映射可逆。由 $S_0S'_0S_0=0$，输运的导数为 $S'_0u$。记 $\ell=2\Re\langle Ru,S'_0u\rangle$，则普通读数为 $E_0+\delta\ell+O(\delta^2)$，耦合为 $a_0+O(\delta)$，余项在布局、钟角和单位态上一致。代入上面的平方读数展开，得 $s(Q-D_0)=s\Delta_0+\tau\ell+r^2-2ra_0+O(1/s)$。自由极小仍有 $r\le4M_0$。对静默极小集 $\mathcal A$ 取试输入给两种极小值的上界。又 $\tau\ell-2ra_0$ 在紧空间上对输入和钟相一致 Lipschitz，到 $\mathcal A$ 的距离界使离开极小集的收益至多为 $\max_{t\ge0}(Ct^\alpha-st)=O(s^{-\alpha/(1-\alpha)})$。所以 $s(P_s(r)-\lambda_s)$ 一致趋于 $\min_{\mathcal A}[(r-a_0)^2+\tau\ell-a_0^2]-\min_{\mathcal A}(\tau\ell-a_0^2)$，误差为 $O(s^{-\alpha/(1-\alpha)})$，指数取自零亏额空间。剖面的零点恰为达到 $\min_{\mathcal A}(\tau\ell-a_0^2)$ 的方向所对应的 $a_0$。若某个受限背景集使固定振幅极小值与自由极小值分别升高 $e_r,e_*$，缩放相对代价的差精确等于 $s(e_r-e_*)$，首项保留恰需此差趋零，整段保留要求一致趋零。单位极点行 $(0,1)$、两个正定普通 Gram 矩阵 $\left(\begin{smallmatrix}1+\delta&1\\1&2\end{smallmatrix}\right)$、$\left(\begin{smallmatrix}1-\delta&1/2\\1/2&2\end{smallmatrix}\right)$ 在 $\tau=3/8$ 给出剖面 $\min((r-1)^2,(r-1/2)^2)$。仅保留首支时，$r=1/2$ 处两升量分别满足 $se_r\to1/4$ 和 $se_*\to0$。若受限背景只在 Gram 上增加 $I/s$，两升量恰好相等而完全抵消。两个算例验证联合尺度的一般变分机制。壳模型的实际极小支仍待求出。
 
 以下仍取零亏额，对钟角扰动考察未加固定振幅约束的近极小窗。
 
@@ -937,7 +925,7 @@ $$
 
 正定性先把所有合格的相位限制在 $\theta_f+O(\eta^4)$。将偏移除以 $\eta^4$，合格窗就夹在 $|Jh|^2\le 2\kappa c-\epsilon$ 与 $|Jh|^2\le 2\kappa c+\epsilon$ 之间，任取固定 $0<\epsilon<2\kappa c$。对每个固定的内外方格逼近，用上文对平移一致的正方形计数逐格求和。方格边长是固定倍数的 $\eta^4$，故总误差为 $o(N(T)\eta^8)$。内方格可略微收缩，使计数不重叠。细化方格并令 $\epsilon\downarrow0$ 后，椭圆的弧度面积为 $2\pi\kappa c/|\det_{\mathbb R}J|$，再除以环面面积 $(2\pi)^2$。舍去的零点至多有 $O(\sqrt T\log T)=o(N(T)\eta^8)$。这给出各闭盒自己的渐近率。仍待分类的包括盒外盲点，以及在所有布局中取最小值时可能出现的角。
 
-**旋转椭圆窗（手工推导）。** 简单盲点的线性化选出两个主轴，方向随布局而变。以弧度计，设闭椭圆 $E$ 的半轴满足 $r/2\le s\le r\le r_0$，其中 $r_0$ 固定且充分小。取 $h=2\pi/n$，并令 $s\ge C/L$，其中固定的 $C$ 足够大，使 $h\le s/2$。沿周长至多 $2\pi r$ 的椭圆边界每隔至多 $h/2$ 标一点。边界的 $h$ 邻域可由 $O(r/h)$ 个半径 $2h$ 的球覆盖。每个球又可由固定个半径 $h/2$ 的球覆盖。在每个小球的球心处放置一个边界经过该点、半径为 $2h$ 的辅助圆盘，则该小球落在辅助圆盘的 $h$ 宽边界管中。环面投影保留这一覆盖。把指标不等式与同一非负慢核卷积，椭圆边界权就逐点受这些圆盘边界权之和控制。每个圆盘权的均值为 $O(h^2)$，故上面的加权尾界相加只损失 $O((r/h)h^2)=O(rh)$ 的总质量。
+**旋转椭圆窗（手工推导）。** `ARGUED` 简单盲点的线性化选出两个主轴，方向随布局而变。以弧度计，设闭椭圆 $E$ 的半轴满足 $r/2\le s\le r\le r_0$，其中 $r_0$ 固定且充分小。取 $h=2\pi/n$，并令 $s\ge C/L$，其中固定的 $C$ 足够大，使 $h\le s/2$。沿周长至多 $2\pi r$ 的椭圆边界每隔至多 $h/2$ 标一点。边界的 $h$ 邻域可由 $O(r/h)$ 个半径 $2h$ 的球覆盖。每个球又可由固定个半径 $h/2$ 的球覆盖。在每个小球的球心处放置一个边界经过该点、半径为 $2h$ 的辅助圆盘，则该小球落在辅助圆盘的 $h$ 宽边界管中。环面投影保留这一覆盖。把指标不等式与同一非负慢核卷积，椭圆边界权就逐点受这些圆盘边界权之和控制。每个圆盘权的均值为 $O(h^2)$，故上面的加权尾界相加只损失 $O((r/h)h^2)=O(rh)$ 的总质量。
 
 快核夹逼及复移二阶导数估计仍用固定坐标轴上的核：从一点跨越椭圆边界至少要走到最近边界点，而该边界点周围半径 $h/2$ 的球在边界管内。这两个距离性质对旋转一致。代入上述逐模 Landau 估计与圆盘加权尾界，先吸收边界权的内带误差，再夹逼闭窗，得到
 

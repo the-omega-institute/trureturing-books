@@ -143,6 +143,49 @@ $$
 
 At quarter turns, $G=1$, although both absolute tangent inner products are $1/\sqrt2$. Projected orthogonality and one or two actual right joins therefore have distinct meanings. These path statements use the fixed unit-sphere model; [actual geodesic right joins in the induced metric](appendix-a-induced-geodesic-orthogonal-clocks.md) have separate metric and path hypotheses. Arbitrary real axes also need not belong to the alphabet of the [six-rule coordinate-axis controller](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity).
 
+### Native acute joins and midpoint fidelity {#ou-native-acute-joins-midpoint-fidelity}
+
+`MODEL` On the signed unit quaternion sphere $S^3$ with its round metric, use one native gate per leg and follow the unique shortest great-circle arc between its endpoints. Require the signed overlap to lie in $(0,1)$. Let $G_{ab}(q)=h_aq\bar h_b/4$, where $h_a=(1,\pm1,\pm1,\pm1)$ and the final three signs are ordered lexicographically using $+,-$, with indices $0,\ldots,7$. The join angle at $B$ is the angle between the tangent rays pointing toward the preceding and following endpoints $A,C$. [Native bilateral gate convention in §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/922710c051722190bc2a6c31150f900aed569464/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+`ARGUED` When the two consecutive overlaps equal $c$, the tangent rays are represented by $A-cB$ and $C-cB$, each with squared norm $1-c^2$. The join cosine is therefore $(A\cdot C-c^2)/(1-c^2)$. The vertices reachable from $1$ are exactly the $24$ Hurwitz units. The eight signed coordinate units and sixteen half-integer units have pairwise inner products in $\{-1,-1/2,0,1/2,1\}$, so every acute leg has $c=1/2$ and length $\pi/3$. Two legs have total length $2\pi/3$, too short to reach the antipode of the start. The join cosine $(4A\cdot C-1)/3$ lies in $\{-1,-1/3,1/3,1\}$, and the angle differs from a right angle by at least $\arcsin(1/3)$. The main text's projective experiment also allows zero-overlap legs, which include right joins within a single orthonormal basis. [Identity-seed closure replay](#ou-native-identity-closure) · [Hurwitz-ray joins in the main text](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-clock-native-ray-corners)
+
+<a id="ou-native-identity-closure"></a>
+
+`CERT / NUM` On the integer scale $X=2q$, let $F_{ab}(X)=h_aX\bar h_b/4$. Start both reachable sets at $U_0=V_0=\{(2,0,0,0)\}$. The all-gate set after exactly $d+1$ steps is $U_{d+1}=\{F_{ab}(X):X\in U_d,\ 0\le a,b<8\}$ with unrestricted consecutive overlap. The set after exactly $d+1$ acute legs is $V_{d+1}=\{F_{ab}(X):X\in V_d,\ 0\le a,b<8,\ X\cdot F_{ab}(X)=2\}$. Both recurrences deduplicate by the full signed coordinates.
+
+| Exact gate count $d$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+| --- | --- | --- | --- | --- | --- |
+| All gates, $U_d$ | 1 | 23 | 24 | 24 | 24 |
+| Acute legs, $V_d$ | 1 | 8 | 23 | 24 | 24 |
+
+For a budget of at most $d$ steps, take the union of layers zero through $d$. The all-gate counts are the same. The acute counts are $1,9,23,24,24$, since the one-step budget includes the seed. The equalities $U_2=U_3$ and $V_3=V_4$ give the two closures. Both consist of the eight signed coordinate vectors $\pm2e_i$ and the sixteen $(\pm1,\pm1,\pm1,\pm1)$, with $e_i$ the standard coordinate basis. To replay each layer, use the integer gate function in the linked certificate in the recurrences above. [Integer gate function and 24-state closure check](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388501163)
+
+`CERT / NUM` With $A=1$, among the $64^2$ ordered gate pairs exactly $576$ give two acute legs. The cosines $-1,-1/3,1/3,1$ occur $72,216,216,72$ times, respectively. The counts retain distinct gate addresses even when they have the same output. Both cosines closest to $0$ occur, so the gap is attained on both sides of a right angle. [Exact counts for two acute legs](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388501163)
+
+`MODEL` The cosine observer receives a single real report. The true value is known to be either a join cosine from this identity-seed acute model or the cosine $0$ of an exact right angle. The report adds an unknown error of absolute value at most $\varepsilon$ to the true value, with $\varepsilon\ge0$.
+
+`ARGUED` Correct classification of every allowed report in the two classes is possible exactly when $\varepsilon<1/6$. The smallest distance across classes is $1/3$, so the closed intervals of radius $\varepsilon$ must be disjoint. At equality, either true cosine $0$ or $1/3$ can yield the report $1/6$. [Cosine gap and closed-error criterion](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388501163)
+
+`MODEL` Use the same gate table with fixed seed $p=(-1,2,2,0)/3$, signed overlap $2/3$ per leg, and shared positive constant arc speed $v$. A route is projectively simple when no two of its vertices are equal or antipodal. The endpoint and clock observer records only the signed start and finish and the duration of each leg, hence also the total time. Compare routes with a common signed endpoint. The two-gate right-join example from this seed resets the join vertex to $1$ and transports the gate table with the vertices to replay both legs. [Denominator-three right join and frame change in Appendix G](appendix-g-octant-gate-area.md#chart-resets-and-transport-in-the-parent-sphere) · [Replay for the two gates and the reset](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7380699134)
+
+`CERT / NUM` Each coordinate tuple in the table is $X_j=6q_j$. The first route uses gates $(2,7),(2,2),(2,2),(6,0)$ in order, and the second uses $(2,7),(6,6),(4,2),(4,2)$. The five projective vertices are distinct within each route. [Gate words, vertices, and integer replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+| Vertex index $j$ | One right join | Two right joins |
+| --- | --- | --- |
+| 0 | $(-2,4,4,0)$ | $(-2,4,4,0)$ |
+| 1 | $(-4,0,4,-2)$ | $(-4,0,4,-2)$ |
+| 2 | $(-4,-4,2,0)$ | $(-4,2,0,-4)$ |
+| 3 | $(-4,-2,0,-4)$ | $(0,4,2,-4)$ |
+| 4 | $(-2,0,4,-4)$ | $(-2,0,4,-4)$ |
+
+`ARGUED` Consecutive integer dot products in the table are all $24$, so each leg lasts $\arccos(2/3)/v$. Both routes share signed endpoints and total time $4\arccos(2/3)/v$, giving identical endpoint and clock reports. The two lists of dot products across the joins are $(0,24,16)$ and $(16,16,24)$. The tangent projection formula yields join cosines $(-4/5,2/5,0)$ and $(0,0,2/5)$. Thus the same report is compatible with both right-join counts. A spherical isometry preserves each join angle, so no isometry carries the first timed route to the second. [Exact dot products for the four-leg witness](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+`CERT / NUM` At each vertex, apply all 64 gates, deduplicate by signed output, and keep the edges with consecutive integer dot product $24$. Extend each path after discarding previously visited vertices and their negatives. For each signed endpoint, record each path's number of right joins by counting dot products equal to $16$ across joins. At depths $1,2,3,4$ the path counts are $8,56,384,2600$, the signed endpoint counts are $8,43,89,94$, and the numbers of endpoints admitting both exactly one and exactly two right joins are $0,0,0,42$. Among all signed endpoints, four is the first depth with such a pair for this seed, gate table, overlap, and projective simplicity constraint. With revisits allowed, three legs already give $512$ paths ending at $90$ signed vertices, of which $8$ admit both types of path. [Enumeration by depth under both revisit rules](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+`MODEL` The midpoint observer knows the preparation is one of the two fixed routes in the table. At the end of the second leg, $t=2\arccos(2/3)/v$, use the known start $p$ as reference. Report only the squared fidelity $\kappa=|p\cdot q_2|^2$ plus an unknown error of absolute value at most $\varepsilon$, with $\varepsilon\ge0$.
+
+`ARGUED` For the two routes in the table, $p\cdot q_2$ is $0$ and $4/9$, respectively, giving true fidelities $0$ and $16/81$. The report intervals $[-\varepsilon,\varepsilon]$ and $[16/81-\varepsilon,16/81+\varepsilon]$ are disjoint exactly when $\varepsilon<8/81$. In that range, $8/81$ is a separating threshold. At equality, either route can yield $8/81$. The guarantee covers the two displayed preparations and every error allowed for either. [Exact rational midpoint replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
 ## The Complete-Call Experiment at Quarter Turns {#ou-tft-rotation-pauli-experiment}
 
 Now fix $\alpha=\beta=\gamma=\pi/2$. Then $A_u=uu^{\mathsf T}$, so

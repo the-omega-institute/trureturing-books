@@ -890,3 +890,29 @@ $$
 Thus, on this fixed orbit and in these units, completion cost and accumulated raw duration differ by fixed factors. This is not wall-clock time for parallel paths, and assigns no preparation or instrument cost. Zero or infinite weights, an altered or unknown prior, mark refresh and selective retention do not meet this experiment's premises. The budget theorem concerns predeclared common whole-completion lengths; it asserts no optimality for unequal lengths, adaptive allocation or data-dependent stopping. Optimal constants, risk curves at positive critical scales and actual instrument error budgets remain undetermined.
 
 These results use the original kernel and full spectral probability law. Classical RH supplies the zeros' critical-line positions; static Omega, Hopf or Gram identities do not supply sampling, persistence or physical gain. A domain-, connection- and clock-preserving identification from the minimal arc body to these paths, and physical preparation and calibration, still need their own arguments or observations. The written asymptotics and risk bounds here are neither full unification nor a numerical conditioning certificate.
+
+### Comparing the two native frames at the same zero {#ou-native-prime-paired-noncoincidence}
+
+Use the same positive zero ordinate for the XYZ and XYX schedules, with spatial angles $a=\gamma\log p_1$, $b=\gamma\log p_2$, $c=\gamma\log p_3$ for fixed distinct primes. The fourth reading $J_4(R)=\sum_{r,s}R_{rs}^4$ is invariant under native bilateral actions. Write $s=\sin b$, $t=\cos b$ and $s_u=\sin(2u)$, $c_u=\cos(2u)$. The pointwise difference is
+
+$$
+F=J_4(R_{XYZ})-J_4(R_{XYX})=(t-s)s_as_c\big[(2+st)c_ac_c-\tfrac74(t+s)s_as_c\big].
+$$
+
+For each schedule the mixed two-by-two block, up to signs and ordering of columns, is $R_2(a)\operatorname{diag}(1,z)R_2(c)$ for $z=s$ or $z=t$, where $R_2$ is the planar rotation. Set $P_u=\sin^2u\cos^2u$, $Q_u=1-2P_u$. Its fourth-power sum is $Q_aQ_c(1+z^4)+24P_aP_cz^2-(\sin(4a)\sin(4c)/4)(z+z^3)$. The five other entries give $t^4(Q_a+Q_c)+s^4$ or $s^4(Q_a+Q_c)+t^4$. Subtracting gives the factorization. [First arithmetic correction](appendix-a-native-haar-moment-denominators.md#ou-native-frame-prime-order)
+
+**Exact coincidence condition.** For every positive real $\gamma$ and distinct primes, the two frames lie in one native orbit exactly when $c=\gamma\log p_3\in(\pi/2)\mathbb Z$. The native spatial rotations have even coordinate permutations and sign product $+1$. They preserve the permanent, whose difference factors as
+
+$$
+\operatorname{per}(R_{XYZ})-\operatorname{per}(R_{XYX})=\tfrac12s_as_c(t+s)(2-3st).
+$$
+
+The factorization follows by expanding the permanent, which gives $\tfrac12s_as_c(3t^3-3t^2s-t+2s)$, and using $s^2+t^2=1$. The last factor $2-3st$ is strictly positive. If the orbit agrees and $s_as_c\ne0$, then $t+s=0$. The fourth-reading equation then forces $c_ac_c=0$. This makes two different prime angles rational multiples of $\pi$, which is impossible since their prime logarithms have irrational ratio.
+
+If $s_a=0$, the common leading rotation normalizes the native spatial group, so it can be canceled by conjugating the left action. The two remaining matrices have their sole zero in row two at columns three and one, since both sine and cosine of $b,c$ are nonzero by the same irrationality. An even row permutation fixing row two is the identity. Moving column three to column one forces $|s|=|t|$ from the first-row entries. That would make both $a,b$ rational multiples of $\pi$. The only remaining possibility is $s_c=0$. In this case the two terminal rotations are proper signed permutations of the same permutation parity, so their quotient is native and the full frames are right equivalent. Central sign is a native action on the spin lifts.
+
+The exact condition gives the sharper proportion $O(1/\log T)$ for actual ordinates using the frozen critical-line theorem to replace $x^\rho$ by $\sqrt{x}x^{i\gamma}$ in the Landau sum. Use the nonnegative Fejér kernel of degree $M=\lfloor\log T/(32\log p_3)\rfloor$ at angle $4c$, with mean one and value $M+1$ at zero. Its actual mean is $O(1)$ by the fixed one-prime Landau band because all modes in $c$ have absolute degree at most $4M$. The atom at $4c=0$ thus has mass at most $O(1/(M+1))$. [Critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Exact factorization](../replay/native-prime-paired-noncoincidence.py)
+
+For normalized Haar measure $m$ on the angle torus, $m\{|F|\le\epsilon\}=O(\epsilon(1+\log(1/\epsilon))^2)$. At fixed $b,c$, the bracket in $F$ has the form $r\sin(2a+\phi)$ with $r\sin\phi=(2+st)c_c$. The inequality $|\sin\phi|\le |\sin(2a)|+|\sin(2a+\phi)|$ bounds the conditional $a$-measure by $C\min(1,\epsilon/(|t-s|\,|s_c c_c|))$ at every nonzero denominator. Both denominator factors have simple zeros and involve independent angles. The region where either factor is at most $\epsilon$ has measure $O(\epsilon)$, and integrating each truncated reciprocal gives one logarithm. The corresponding lower order is attained locally near $a=c=0$, $b=\pi/4$, where exactly the three exterior factors vanish simply and the bracket stays away from zero.
+
+With the critical-line input, use the actual phase law with multiplicity and inclusive cutoff $(0,T]$. For $M=\lfloor(\log T)/(8\sum_j\log p_j)\rfloor$, the Fourier coefficients in $|k|_\infty\le M$ agree up to $O(T^{-3/4})$ with those of the bounded prime-power-corrected density. The product Fejér kernel of bandwidth $M$ has a fixed positive mass on the cube of radius $1/M$, so the convolution of $1_{\{|F|\le \epsilon+C/M\}}$ with this kernel, multiplied by a fixed constant, majorizes $1_{\{|F|\le\epsilon\}}$. Summing the coefficient errors costs $O(M^3T^{-3/4})$. The resulting tolerance bound has order $(\epsilon+1/\log T)(1+\log(1/(\epsilon+1/\log T)))^2$. [Uniform Landau cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
