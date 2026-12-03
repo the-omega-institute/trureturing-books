@@ -22,7 +22,15 @@
 
 `ARGUED / CERT` 取素数 $2,3,5,7$，限制 $20\le t,u\le1000$、$|u-t|\le7\pi/[2\log(7/2)]$、$|g|\le1/20$。用模 $2\pi$ 的短弧距离比较四倍相位。在擦去标签处，取同向与镜像两种距离中的较小值，再取四处距离的最大值。只在 $2,7$ 保留偏移标签时，这两处可以精确相合，整组的最小差额约为 $0.000610074858$，由 $3,5$ 的镜像约束给出。改在 $3,5$ 保留标签，整组的最小差额升至 $0.000999064405\ldots$。令 $\Delta=u-t$，取 $g=-1/20$，在 $3,5$ 分别用绕数 $n_p=-2,-3$，让残差 $2(d-2\Delta\log p-g-n_p\pi)$ 等大反号。取 $(t,u)\approx(645.457492856,648.531529713)$ 时，另两处的镜像差额都更小。[绕数枚举与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367677897)
 
-若两路在各素数处的相位都可独立选择，保留标签处取相等相位，其余取相反相位，整组读数便相合。用实际零点作钟时，由 [@thm-ou-ch03-imported-rh] 得 $\rho=1/2+i\gamma$，于是 $p^{-2}e^{4\rho\log p}=e^{4i\gamma\log p}$。窗口内满足时差限制的零点对也服从上述下界。证书给出的取等时钟是实参数。
+若两路在各素数处的相位都可独立选择，保留标签处取相等相位，其余取相反相位，整组读数便相合。用实际零点作钟时，由 [@thm-ou-ch03-imported-rh] 得 $\rho=1/2+i\gamma$，于是 $p^{-2}e^{4\rho\log p}=e^{4i\gamma\log p}$。窗口内满足时差限制的零点对也服从上述下界，证书用实参数给出取等的时钟。若只用素数 $2$，还可用少量带符号的曝光来区分镜像。
+
+**多大比例的曝光要保留零点符号？** `MODEL` 仍用上面两条端点对齐、用时相同的腰面路线。沿共同有向法向，在行程结束后对各路施加轴向修正 $V^mW^n$，其中 $V=1+2i$、$W=3+2i$，整数指数满足 $|m|\le6$、$|n|\le1$。用 $q$ 表示修正后的自旋，令 $z=(q/\bar q)^4$。若横向指针按 Hamilton 共轭输运，偏转 $\theta$ 后的一条记忆线占比为 $x=\cos^2\theta$，两分量的对称读数 $1-8x(1-x)$ 就是 $\cos(4\theta)$。让两路共用四倍相位的安装偏差 $|\phi|\le2\arctan(1/64)$ 和钟率 $L$，每次从 $\pm\gamma_1,\pm\gamma_2$ 等权抽取纵坐标，以 $\gamma L$ 调整四倍相位，得到读数 $Y=\Re(e^{i(\phi+\gamma L)}z)$。[两纵坐标窗的证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+标记概率 $r_j$ 只随高度 $|\gamma|=\gamma_j$ 变。记标记指示量为 $I$，报告 $\mathbb E Y$ 与 $\mathbb E[I\,\mathrm{sgn}(\gamma)Y]$，两项都按全部曝光平均。令 $s_j=\sin(\gamma_j L)$，第二项等于 $-(r_1s_1+r_2s_2)\Im(e^{i\phi}z)/2$。在 $L=\log 2$ 时，$s_1<0<s_2$。把同一预算用在第二个高度，就能避免这两项相互抵消。
+
+`ARGUED / CERT` 每路每项均值的绝对误差至多 $10^{-4}$。在 $L=\log 2$ 时，遍历两路的 $1521$ 对修正，只有 $33$ 对能在某个共用安装角下使第一项误差区间重叠。限制标记比例的是一次转弯取 $(m,n)=(0,-1)$、两次转弯取 $(4,1)$ 的一对。均匀标记的临界曝光比例在 $(0.055917,0.055920)$，在第二个高度优先标记时降到 $(0.016737,0.016740)$。超过各自临界值才能保证区分，临界处两个闭误差框相接。
+
+总预算为 $2\%$ 时，在第二个高度的正负纵坐标各标记 $4\%$，即使共用钟率满足 $|L-\log 2|\le0.001$，只要第一项的差不超过 $2\times10^{-4}$，第二项的差就大于 $0.00023$。在标定钟率下，同样的预算若均匀标记，仍有重叠。对限制阈值的那一对，有理安装转子 $1-282i$ 使第一项均值完全相等，而相对标架的约分后旋转分母含素数 $181$。[标记比例锐界与有限复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7372956356)
 
 **零点相位的回放标定。** `MODEL` 取高度 $23$ 以下已认证的两个正零点 $\rho_j=1/2+i\gamma_j$。把带标签的零点坐标等距制备到一组正交归一的 theta 提升基上。假设装置能相干地回放凯莱乘子 $c_j=(\rho_j-1)/\rho_j$，并用同一个探测器投影到两个基向量的归一化和。若两态密度差矩阵的左下角为 $z$，则回放 $k$ 次后的点击概率差为 $\operatorname{Re}(e^{-ik\delta}z)$，其中 $\delta=\arg(c_1\bar c_2)\approx0.02315811$。回放次数独立于制备抽取，并随点击一起记录。[正零点纵坐标证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Theta 提升的 Gram 公式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
 
