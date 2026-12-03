@@ -417,8 +417,11 @@ $$
 
 三次选中心胞尤其容易检验。令 $J$ 为三阶全一矩阵。中心子胞的矩阵为 $D=J-I$，一帧后 $D^3=3J-I$。它将 $(1,1,1)$ 变成其八倍，因此中心射线是一个精确的射影不动点。在 $\sum_i x_i=1$ 的截面上，写 $x=(1,1,1)/3+h$，其中 $\sum_i h_i=0$。将局部坐标送回父空间并按坐标和归一，得到 $x\mapsto(1,1,1)/3-h/8$。于是深探一轮的逆坐标变换将该截面上的偏差放大八倍并反向。这个中心不动点给出了与 §30.10 的自指角作比较的几何对象；要把迭代次数读成物理钟时还需另定动力学。 这里前向坐标始终取当前父胞自己的和一截面，逆映射仅定义在被选中的中央子三角形上。有非中央前缀时，换回根坐标还需复合该前缀的射影映射。
 
-三个角胞矩阵的行列式都是一，中心胞的行列式为二。在 §30.7 的原始边和递推中边和已是本原向量。于是含 $k$ 次中心选择的单帧有 $\det B=2^k$。若 $x$ 为本原整数向量、正整数 $d$ 整除 $Bx$ 的每个分量，则伴随矩阵恒等式给出 $d\mid\det B$。中心帧与 $x=(1,1,1)$ 恰好达到 $d=8$。这给出每次重整可消去多少公因子的精确有限处检验。单帧只读六位；可逆编址到第 $r$ 帧要区分 $64^r$ 个地址，最坏情形需要 $6r$ 位历史，或可重建同一历史的外部记录。
- 上式取 $B$ 为本次三步的相对矩阵，$0\le k\le3$。多帧累积矩阵 $T$ 满足 $|\det T|=2^{\sum k_j}$，同样的伴随矩阵论证给出 $\gcd(Tx)\mid|\det T|$。具体输入应直接计算 $\gcd(Tx)$，例如中央帧在 $x=e_1$ 时只读到一。 [四叉本原性](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [局部注意力与根角](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) · [双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+三个角胞矩阵的行列式都是一，中心胞的行列式为二。在 §30.7 的原始边和递推中边和已是本原向量。于是含 $k$ 次中心选择的单帧有 $\det B=2^k$。若 $x$ 为本原整数向量、正整数 $d$ 整除 $Bx$ 的每个分量，则伴随矩阵恒等式给出 $d\mid\det B$。中心帧与 $x=(1,1,1)$ 恰好达到 $d=8$。这给出每次重整可消去多少公因子的精确有限处检验。单帧只读六位；可逆编址到第 $r$ 帧要区分 $64^r$ 个地址，最坏情形需要 $6r$ 位历史，或可重建同一历史的外部记录。 上式取 $B$ 为本次三步的相对矩阵，$0\le k\le3$。多帧累积矩阵 $T$ 满足 $|\det T|=2^{\sum k_j}$，同样的伴随矩阵论证给出 $\gcd(Tx)\mid|\det T|$。具体输入应直接计算 $\gcd(Tx)$，例如中央帧在 $x=e_1$ 时只读到一。 [四叉本原性](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [局部注意力与根角](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) · [双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+**哪些局部对角方向容许原生门走出切向直角？** `MODEL` 在根八分球的 64 个三级子胞中，各取局部方向 $[1:1:1]$。用该胞的有序本原整数列矩阵 $B$ 置 $v=B(1,1,1)^\top$，在保留符号的单位四元数球上取 $y=(0,v)/\|v\|$。`CERT` 对每个 $y$ 独立选一枚入门 $A$ 和一枚出门 $D$，遍历 §38.18 的 $64^2$ 个有序单门对。端点 $p=A^{-1}y,\ s=Dy$ 须满足 $(p\cdot y,s\cdot y)\in(0,1)^2$。以 $p\cdot s=(p\cdot y)(s\cdot y)$ 精确检验切向正交，仅地址 $303,313,323$ 各命中八对。命中时两腿的有符号重叠均为 $2/3$，首尾重叠为 $4/9$。计数限于这 64 个选点和两次单门。 [六十四个选点的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7380862402)
+
+`ARGUED` 取 $303$ 的 $y=(0,1,2,2)/3$，一对命中的端点是 $p=(-1,2,2,0)/3$ 与 $s=(-2,0,1,2)/3$。右乘重置 $U_y(q)=q\bar y$ 将 $y$ 送到 $1$ 并保持内积。搬运门表时，$T(q)=a q\bar b$ 按 $U_yTU_y^{-1}$ 作用，左因子仍为 $a$，右因子变为 $yb\bar y$，两步便能逐点重演。若在 $1$ 上重用原门表，任意有限门字都落在赫维茨单位群中，其实部只取 $0,\pm1/2,\pm1$。搬运后的两个端点实部均为 $2/3$，因此都无法从 $1$ 用原门表到达。 [两次单门与归零复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7380699134)
 
 <a id="mirror-arc-parent-berry-alternating-block-poles"></a>
 
@@ -555,6 +558,18 @@ $$
 余项全纯，因为其系数为 $O(r^{-6}\log r)$。在 $s=-1,-3$ 的留数分别为 $1/(9\pi),-1/(162\pi)$，第二处用到 $\zeta(-1)\ne0$。第一处也是原非负级数的收敛边界。书中[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)把两组平移的非平凡零点极点分别置于 $\Re s=-3/2,-7/2$；两组互不相交。对于重新取样的读数，$\sum_{r\ge1}\Lambda(r)q^r r^{-s}$ 在每个紧集上一致绝对收敛，给出整函数。相同整数末态可以伴随这两种不同的算术读数。选择哪个测度是观测模型的一部分。
 
 在上述延拓域内，最靠右的两个实极点是 $-1$ 和 $-3$。第三个实极点为 $s=-4$，来自 $\zeta(-2)=0$ 这个单平凡零点，留数为 $-1/(9\pi)$。此时第二个对数导数在 $s+4=0$ 处正则，因为 $\zeta(0)=-1/2$。
+
+<a id="mirror-arc-octant-fixed-memory-area-sampling"></a>
+
+**从单个整数探针的读数，怎样辨认选址方式？** `MODEL` 上例通过指定的 $000$ 路径比较面积取样规则。现在考虑根正八分球按有序本原边和细分三次所得的全部 64 个地址。令 $B_w$ 的三列为地址 $w$ 的有序本原整数顶点向量。固定根向量 $e_2=(0,1,0)$，只记录 $B_w^{-1}e_2\in\mathbb Z^3$ 是否成立，允许局部坐标为负。实验开始时固定一种未知制备，每次按该制备独立选址。两种制备分别为在 64 个地址中等权重抽，以及在根八分球面上按面积均匀重抽方向并选取包含它的子胞。公共边的面积为零。[有序四分约定](#mirror-arc-interleaved-octant-gate-domain) [单比特取样协议](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7379254488)
+
+`CERT` 对这 64 个深三地址，用精确整除检验固定探针 $e_2$，得到 39 个通过地址，故等权制备的通过概率为 $u=39/64$。在等面积制备下，同一批通过胞的半立体角之和除以全部 64 胞的半立体角之和，给出通过概率 $q$。整数平方根与反正切的交错级数给出有理界 $q_-=0.5238231804<q<0.5238231805=q_+$。[面积取样原件](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378951548) [格点计数与面积区间复算](https://github.com/the-omega-institute/trureturing-books/blob/e40d67ae5dae3ff331856c793703023b869fc4ab/books/omega-unification/replay/octant-pole-parent-area.py#L26-L67)
+
+`ARGUED` 按上述协议对两种制备分别独立选址，若要求各自的误判概率都不超过 $1/100$，则最小的最坏选址次数是 724。记通过次数为 $K$。抽满 724 次后，若 $K\ge411$ 就判为地址等权，其余判为父球等面积。可用同一列独立均匀随机数以各自的成功概率为阈值生成比特，故等面积制备的二项上尾误判随 $q$ 非减。`CERT` 对上述规则，在输入 $u=39/64$ 和 $q_+=0.5238231805$ 处复算精确二项尾和，分别得到误判上界 $0.009994$ 和 $0.009920$，两项均为严格上界。[724 次的误判尾和复算](https://github.com/the-omega-institute/trureturing-books/blob/e40d67ae5dae3ff331856c793703023b869fc4ab/books/omega-unification/replay/octant-fixed-memory-minimum.py#L4-L12)
+
+`ARGUED` 对 723 次选址，给定 $K$ 的比特串在两种制备下都等可能，故任何判决规则都可按 $K$ 作条件平均，包括使用独立外加随机数的规则。面积制备与等权制备的二项概率质量之比随 $K$ 严格递减，其相邻两项之比为 $q(1-u)/(u(1-q))<1$。把相同的一份等权误判预算从较大的 $K$ 移到较小的 $K$，会提高等面积制备下的正确率。`CERT` 对 $u=39/64$ 和 $1/100$ 的预算，精确尾和表明，最优规则在 $K<410$ 判等面积，在 $K>410$ 判等权，在 $K=410$ 随机判决以用满预算。在输入 $q_-=0.5238231804$ 处，该规则的面积误判已大于 $0.0100813$。`ARGUED` 这条规则判为等权的概率随 $K$ 非减，因此面积误判随 $q$ 非减。任何保证至多选址 723 次的提前停读规则，都可在预先抽取的 723 个比特上运行并丢弃未用的后缀，故也受这一下界约束。[随机化下界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7379254488) [723 次的随机化概率和尾和复算](https://github.com/the-omega-institute/trureturing-books/blob/e40d67ae5dae3ff331856c793703023b869fc4ab/books/omega-unification/replay/octant-fixed-memory-minimum.py#L8-L17)
+
+`MODEL` 若从第 1 拍开始，每隔固定的正整数 $h$ 拍独立重选地址，且块边界已知、读出无噪声，则每块的读数都是其首拍比特的重复。`ARGUED` 在相同误判要求下，最小的最坏判决拍数为 $1+723h$，即第 724 块的首拍。[固定地址记忆协议](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7379254488)
 
 <a id="mirror-arc-octant-reset-segment-extrema"></a>
 
