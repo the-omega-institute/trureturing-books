@@ -1,0 +1,148 @@
+# C.13 第一条红线的规范句子与纯有理证书 {#sec-ou-appc-red-line-one-rational}
+
+[@prob-ou-ch15-three-unclosed-red-lines] 的第一条红线要求在 `axioms = []` 的库里陈述并证明一条与经典黎曼猜想同强度的纯算术句子。[第 15.5.4 节](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound)给出了对任意素数秩成立的有理除数和界，[附录 C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision) 给出了 Robin 判官的预定成功索引。本节补上三件事：一条只含自然数的规范句子，它在经典栈里与黎曼猜想互推；任意素数秩界的更小常数与一把不含常数的素数阶乘尺；有界素数秩时不含实数的 Robin 型句子及其有限证书。三者都是手工推导（`ARGUED`）加精确复算，都还没有进入零公理库。
+
+## C.13.1 只含自然数的规范句子 {#ou-red-line-one-canonical-sentence}
+
+对正整数 $m$，记 $b(m)$ 为 $m$ 的二进制位数，$\lfloor\sqrt m\rfloor$ 为整数平方根，并置
+
+$$
+E(m)=m+\lfloor\sqrt m\rfloor\,b(m)^2 .
+$$
+
+规范句子是“对每个正整数 $m$，$R_\psi(m)$ 成立”，其中
+
+$$
+R_\psi(m):\qquad (2E)!\cdot\operatorname{lcm}(1,2,\dots,m)\ \le\ \sum_{j=0}^{2E}E^j\,\frac{(2E)!}{j!},\qquad E=E(m).
+$$
+
+两边都是自然数，判定 $R_\psi(m)$ 只需有限次整数运算。式中没有 $e$、$\gamma$、对数，也没有精度索引。
+
+**手工推导（`ARGUED`）。** 记 $\psi(m)=\log\operatorname{lcm}(1,\dots,m)$。把 $R_\psi(m)$ 两边除以 $(2E)!$，右端是 $e^E$ 的幂级数的前 $2E+1$ 项之和，小于 $e^E$。所以 $R_\psi(m)$ 推出
+
+$$
+\psi(m)<m+\lfloor\sqrt m\rfloor\,b(m)^2 .
+$$
+
+*由规范句子推出黎曼猜想，不借用临界线定理。* 设 $\zeta$ 有零点 $\rho$ 满足 $1/2<\operatorname{Re}\rho<1$，取 $\sigma=(1/2+\operatorname{Re}\rho)/2$。[`psi_two_sided_power_excursions_of_off_line_zero`](lean:D5/S3/Weil/Mertens/PsiPowerExcursions.psi_two_sided_power_excursions_of_off_line_zero) 给出任意大的实数 $u$ 使 $\psi(u)-u>u^\sigma$。令 $m=\lfloor u\rfloor$，则 $\psi(m)=\psi(u)$，故 $\psi(m)-m>u^\sigma$。另一方面 $\lfloor\sqrt m\rfloor\,b(m)^2\le\sqrt u\,(\log_2u+1)^2$，而 $\sigma>1/2$，所以 $u$ 足够大时它小于 $u^\sigma$，与上面的不等式矛盾。右半临界带内因此没有零点，[`golden_right_half_strip_implies_rh`](lean:D5/S3/Weil/ZetaBridge/RightHalfStripRiemannReduction.golden_right_half_strip_implies_rh) 把这一结论化为黎曼猜想。这里只需要 $\psi$ 的单侧上界，因为冻结定理对两个方向的偏离都给出了任意大的见证。
+
+*由黎曼猜想推出规范句子。* [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供 [`abs_psi_sub_self_le_seven_eighths_of_five_thousand_le`](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le) 的前提，后者对实数 $x\ge5000$ 给出 $\lvert\psi(x)-x\rvert\le\tfrac78\sqrt x\log^2x$。当 $m\ge5000$ 时 $\lfloor\sqrt m\rfloor\ge(1-5000^{-1/2})\sqrt m$ 且 $b(m)>\log_2m$，于是
+
+$$
+\lfloor\sqrt m\rfloor\,b(m)^2\ \ge\ \frac{1-5000^{-1/2}}{(\log2)^2}\,\sqrt m\log^2m\ >\ 2\sqrt m\log^2m\ >\ \tfrac78\sqrt m\log^2m+\log2 ,
+$$
+
+即 $2\operatorname{lcm}(1,\dots,m)\le e^{E}$。另一方面，对整数 $E\ge1$，
+
+$$
+\sum_{j>2E}\frac{E^j}{j!}\ \le\ \frac1{2E+1}\sum_{j\ge0}j\,\frac{E^j}{j!}=\frac{E}{2E+1}\,e^E<\frac{e^E}2 ,
+$$
+
+所以 $\sum_{j\le2E}E^j/j!>e^E/2\ge\operatorname{lcm}(1,\dots,m)$，即 $R_\psi(m)$。余下的 $1\le m<5000$ 是有限的整数检查。右端求和中 $j=E$ 的一项是 $E^E(2E)!/E!$，而由 $(1+1/E)^E\ge2$ 归纳得 $E!\cdot2^{E-1}\le E^E$，所以只要 $\operatorname{lcm}(1,\dots,m)\le2^{E(m)-1}$ 就有 $R_\psi(m)$。这一整数不等式对 $1\le m\le6000$ 逐个验证成立；$1\le m\le200$ 另按原式逐项判定，全部成立。
+
+在经典栈里临界线定理已经冻结，规范句子因此是定理，上面第二段就是它的证明。第一段说明它没有丢掉内容：在零公理库里证明这条句子，再搬回经典栈，就重新得到黎曼猜想。这条句子不涉及 Robin 不等式的锐常数 $e^\gamma$，逐点的 Robin 陈述仍由[附录 C.1 的判官](appendix-c.md#sec-ou-appc-robin-explicit-precision)承担；它也不涉及狄利克雷 $L$ 函数。
+
+## C.13.2 任意素数秩的除数和界与更小的常数 {#ou-arbitrary-rank-sharper-constant}
+
+沿用[第 15.5.4 节](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound)的记号：$c(x)$ 是二进深度，$B=c(n)$，$L=c(B)$，$h_i=\sum_{d=2^i}^{2^{i+1}-1}1/d$。
+
+**手工推导（`ARGUED`）。** 对每个整数 $j\ge1$ 和每个整数 $n\ge16$，
+
+$$
+\frac{\sigma_1(n)}{n}<\bigl(A_jL+D_j\bigr)\frac{L}{L-1},\qquad
+A_j=2h_j\bigl(1+2^{-j}\bigr),\qquad
+D_j=2h_j\Bigl(\frac92+\frac{3}{2^{j+3}}\Bigr)+3h_j+2\sum_{i<j}(h_i-h_j).
+$$
+
+$A_j$ 与 $D_j$ 都是有理数。$j=2$ 时 $A_2=319/168$，$D_2=22143/2240$。$j=5$ 时 $A_5<1.446$，$D_5<9.474$，由此对每个 $n\ge16$ 有
+
+$$
+\frac{\sigma_1(n)}{n}<\frac32L+22 .
+$$
+
+正文的界 $6L^2/(L-1)$ 从 $L=3$ 起弱于它。
+
+证明分五步。取 $q=2^j$，$x=B\ge4$，$S$ 为不超过 $x$ 的全部素数，$P_S=\prod_{p\in S}p/(p-1)$。正文已证大于 $B$ 的素因子对欧拉乘积的贡献小于 $L/(L-1)$，所以 $\sigma_1(n)/n<P_S\cdot L/(L-1)$，只需证 $P_S<A_jL+D_j$。
+
+*权重。* 对素数 $p$，令 $m_p$ 为满足 $p^q\le2^{m}$ 的最小整数 $m$，并置 $w(p)=m_p/q$。于是 $2^{m_p-1}<p^q\le2^{m_p}$，且 $w(p)\le c(p)+1$。
+
+*平均。* 取正文的截断几何变量 $J_p$，截断上限为 $qM$，$M$ 是待定的正整数；再取整数权 $V=\sum_{p\in S}m_pJ_p$。对 $0\le t<qM$，事件 $V\le t$ 的权重恰为 $T(t)/P_S$，其中 $T(t)$ 是 $\prod_pp^{-a_p}$ 对满足 $\sum_pm_pa_p\le t$ 的指数向量求和。由 $\sum_{t<qM}1_{V>t}=\min(V,qM)$ 与 $\mathbb EJ_p\le1/(p-1)$ 得
+
+$$
+P_S\,(M-\mu)\ \le\ \frac1q\sum_{t=0}^{qM-1}T(t),\qquad \mu=\sum_{p\in S}\frac{w(p)}{p-1}.
+$$
+
+*调和比较。* 满足 $\sum_pm_pa_p\le t$ 的不同指数向量给出不同的整数 $d=\prod_pp^{a_p}$，且 $d^q\le2^t$，故 $d<2^{\lfloor t/q\rfloor+1}$，$T(t)\le\sum_{i\le\lfloor t/q\rfloor}h_i$。由 $h_{i+1}\le h_i$，对每个 $i\ge0$ 有 $\sum_{i'\le i}h_{i'}\le(i+1)h_j+g_j$，其中 $g_j=\sum_{i<j}(h_i-h_j)$。代入并对 $t$ 求和：
+
+$$
+P_S\,(M-\mu)\ \le\ h_j\,\frac{M(M+1)}2+g_jM .
+$$
+
+*$\mu$ 的有理上界。* 记 $v_p$ 为 $p$ 在 $x!$ 中的指数。下面四条都是整数或有限有理事实。
+
+1. $u<2^{c(u)+1}$，且 $\sum_{u\le x}(c(u)+1)=(L+1)x-2^{L+1}+L+2\le Lx+L+1$，所以 $x!<2^{Lx+L+1}$。再由 $2^{m_p-1}<p^q$ 得 $\sum_p(m_p-1)v_p<q(Lx+L+1)$。
+2. 记 $\Omega(u)$ 为 $u$ 的素因子个数（计重数），则 $2^{\Omega(u)}\le u$，所以 $\sum_pv_p=\sum_{u\le x}\Omega(u)\le\sum_{u\le x}c(u)\le(L-1)x+L+1$。
+3. 不超过 $x$ 的素数之积小于 $4^x$（由 $\binom{2m+1}{m}<4^m$ 归纳），这样的素数至多 $(x+1)/2$ 个，所以 $\sum_{p\le x}m_p<2qx+(x+1)/2$。
+4. $\sum_p(c(p)+1)/(p(p-1))<7/4$。对 $p<2^{10}$ 的 $172$ 个素数精确求和，其值小于 $1.713$；其余按二进块用 $\sum_{d=2^i}^{2^{i+1}-1}1/(d(d-1))=1/(2^i-1)-1/(2^{i+1}-1)$ 求和，至多 $11/1023+2/1024<0.013$。
+
+由 $v_p\ge\lfloor x/p\rfloor>x/p-1$ 得 $x\sum_pw(p)/p<\sum_pw(p)v_p+\sum_pw(p)$。代入前三条，除以 $x$，再用 $(L+1)/x\le3/4$ 与 $x\ge4$：
+
+$$
+\sum_{p\le x}\frac{w(p)}p<\Bigl(1+\frac1q\Bigr)L+\frac{11}4+\frac3{8q}.
+$$
+
+再由 $w(p)/(p-1)=w(p)/p+w(p)/(p(p-1))$、$w(p)\le c(p)+1$ 与第 4 条，
+
+$$
+\mu<\bar\mu:=\Bigl(1+\frac1q\Bigr)L+\frac92+\frac3{8q}.
+$$
+
+*取 $M$。* 令 $M=2\lceil\bar\mu\rceil$，则 $M-\mu>M/2$，调和比较给出 $P_S<h_j(M+1)+2g_j<2h_j\bar\mu+3h_j+2g_j=A_jL+D_j$。
+
+$A_j$ 随 $j$ 严格递减。经典分析给出 $h_j\to\log2$，所以这一族乘法常数的下确界是 $2\log2\approx1.3863$，没有哪个 $j$ 取到它。另一方面，[`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes) 说明对任意 $\varepsilon>0$ 都有任意大的 $n$ 满足 $\sigma_1(n)\ge(1-\varepsilon)e^\gamma n\log\log n$，而 $\log\log n\ge L\log2+\log\log2$。因此任何对全部 $n$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都必须有 $a\ge e^\gamma\log2\approx1.2345$。这一平均法的下确界与这个下界之间还差因子 $2/e^\gamma\approx1.123$。
+
+## C.13.3 素数阶乘尺 {#ou-primorial-ruler}
+
+上一小节的界对一切 $n$ 一致成立，代价是加法常数很大。知道 $n$ 落在哪两个相邻素数阶乘之间时，有一把不含任何常数的尺子。
+
+**手工推导（`ARGUED`）。** 设 $p_1<p_2<\cdots$ 为全体素数。若 $k\ge1$ 且 $p_1\cdots p_k\le n<p_1\cdots p_{k+1}$，则 $\omega(n)\le k$，并且
+
+$$
+\frac{\sigma_1(n)}n<\prod_{p\mid n}\frac{p}{p-1}\le\prod_{i\le k}\frac{p_i}{p_i-1}.
+$$
+
+若 $n$ 有 $k+1$ 个不同素因子 $q_1<\dots<q_{k+1}$，则 $q_i\ge p_i$，$n\ge p_1\cdots p_{k+1}$，矛盾。第一个不等号来自各素数幂上的有限几何和。第二个不等号：$n$ 的第 $i$ 小素因子不小于 $p_i$，而 $p/(p-1)$ 关于 $p$ 递减，补上的因子都大于 $1$。
+
+对 $16\le n\le10^6$ 的精确复算中，$\sigma_1(n)/n$ 与这把尺子之比最大为 $0.842$，在 $n=27720$ 处取到；与上一小节 $j=2$ 的界之比最大只有 $0.193$，在 $n=720720$ 处取到。
+
+## C.13.4 有界素数秩的 Robin 型有理句子 {#ou-bounded-rank-rational-robin}
+
+对正整数 $K$ 和有理数 $0\le y<K$，置
+
+$$
+U_K(y)=\Bigl(\frac{K}{K-y}\Bigr)^{K}.
+$$
+
+它是有理数，关于 $y$ 递增，并且 $U_K(y)\ge e^y$，因为 $1-y/K\le e^{-y/K}$。对有理数 $g>0$ 和正整数 $k$，记 $T_k(g,K)$ 为下述句子：对每个满足 $n>5040$ 且 $\omega(n)\le k$ 的整数 $n$，令 $y=\sigma_1(n)/(gn)$，则
+
+$$
+y<K,\qquad U_K(y)<K,\qquad U_K\bigl(U_K(y)\bigr)\le n .
+$$
+
+句中只有自然数与有理数的四则运算和整数幂。
+
+**与 Robin 不等式的关系（经典推理）。** 若 $T_k(g,K)$ 成立且 $g<e^\gamma$，则 $e^{e^{y}}\le U_K(U_K(y))\le n$，即 $\sigma_1(n)\le g\,n\log\log n<e^\gamma n\log\log n$。对 $g=177/100$，不等式 $g<e^\gamma$ 有一个有理证书。$H_N-\log(N+1)$ 递增趋于 $\gamma$，所以 $e^\gamma>e^{H_N}/(N+1)\ge\prod_{j\le N}E_4(1/j)/(N+1)$，其中 $E_4(x)=\sum_{i\le4}x^i/i!$。取 $N=211$，精确有理运算给出 $\prod_{j\le211}E_4(1/j)>\tfrac{177}{100}\cdot212$；$211$ 是使这一不等式成立的最小 $N$。
+
+**手工推导（`ARGUED`）：$T_{11}(177/100,1024)$ 成立。** 对素数集合 $S$，凡素因子集合恰为 $S$ 的 $n$ 都满足 $y<Y(S)$ 与 $n\ge\operatorname{rad}(S)$，其中
+
+$$
+Y(S)=\frac1g\prod_{p\in S}\frac{p}{p-1},\qquad \operatorname{rad}(S)=\prod_{p\in S}p .
+$$
+
+$U_K$ 递增，所以只要 $U_K\bigl(U_K(Y(S))\bigr)\le\operatorname{rad}(S)$，这些 $n$ 就全部满足句子。把 $S$ 中某个素数换成更大的素数，$Y(S)$ 不增而 $\operatorname{rad}(S)$ 增大，所以这一检验是单调的：按递增顺序逐个选取素数，一旦“其后紧接最小可用素数”的补全通过检验，这一分支余下的全部集合都通过。$\lvert S\rvert\le11$ 的全部集合由此归结为有限个未通过检验的集合。对其中每一个，再枚举素因子集合恰为 $S$ 且 $n<U_K(U_K(Y(S)))$ 的整数，逐一判定。
+
+复算结果：未通过检验的集合共 $701637$ 个，需要逐一判定的 $n>5040$ 共 $6079034$ 个，都小于 $2^{60}$。它们全部满足句子，没有一例落在 256 位区间算术的不可判定带内。最紧的是 $n=10080$，$U_K(U_K(y))/n\approx0.904$。同一判定对 $n=5040$ 与 $n=2520$ 给出“不满足”，与这两个数是 Robin 不等式的例外一致。$\lvert S\rvert\le8$ 的部分（$12280$ 个集合，$102360$ 个整数，都小于 $2^{40}$）另由一套按指数交换正规形枚举的独立程序复算，结论相同。
+
+经典栈里已有 [`robin_of_card_primeFactors_le_eight`](lean:D5/S3/Arith/Robin/FewDistinctPrimes.robin_of_card_primeFactors_le_eight)，它给出 $\omega(n)\le8$ 时的 Robin 不等式。$T_{11}$ 在更大的范围内给出不含实数的加强陈述，证明只用有限几何和、$U_K$ 的单调性与有限枚举，不经过黎曼猜想。固定 $g=177/100$ 时，句子不可能对所有 $k$ 成立，否则与上面引用的 Gronwall 下包络矛盾；增大 $k$ 需要同时让 $g$ 更接近 $e^\gamma$。
+
+这几项结果把第一条红线的义务分成两层。$T_{11}$ 的证明是有限的，把它写进零公理库只缺除数和、素因子分解与有理幂的基本引理。规范句子则与黎曼猜想同强度：在 `axioms = []` 下证明它，等于给出一个不经过选择公理与实数连续统的证明，这仍是 [@prob-ou-ch15-three-unclosed-red-lines] 中的 `OPEN` 项。

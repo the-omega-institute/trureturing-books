@@ -33468,6 +33468,19 @@
       "line": 77,
       "signature": "theorem prime_tail_wide_window_mass (b : ℝ) (hb : 1 < b) : let tail"
     },
+    "D5/S3/Weil/Mertens/PsiPowerExcursions.psi_two_sided_power_excursions_of_off_line_zero": {
+      "module": "D5/S3/Weil/Mertens/PsiPowerExcursions",
+      "name": "PsiPowerExcursions.psi_two_sided_power_excursions_of_off_line_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:8ee4fcd02c4d45696966ea7733c25d26a6e7f210c1544f05d0f78299d16631e6",
+      "line": 188,
+      "signature": "theorem psi_two_sided_power_excursions_of_off_line_zero {σ : ℝ} {ρ : ℂ} (hσ : 0 < σ) (hσρ : σ < ρ.re) (hρlt : ρ.re < 1) (hρ : riemannZeta ρ = 0) (M : ℝ) (hM : 0 < M) (X : ℝ) : (∃ u > X, M * u ^ σ < Chebyshev.psi u - u) ∧ (∃ v > X, M * v ^ σ < v - Chebyshev.psi v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Weil/Mertens/Third.E₃.bound''": {
       "module": "D5/S3/Weil/Mertens/Third",
       "name": "Mertens.E₃.bound''",
