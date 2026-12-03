@@ -72,6 +72,54 @@ The inverse loses resolution on small arcs. Its latitude sensitivities are $b_\P
 
 For $\rho=\sigma+i\gamma$ at known $\gamma>0$, the Cayley scale satisfies $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$. It decreases strictly in $\sigma\in[0,1]$ and the classical RH input gives $R=1$. In a perturbation of the chart scale at fixed height, the derivative of the inverse at $R=1$ is $-(\gamma^2+1/4)$. Thus recovering the real part near the centre of the strip incurs local measurement gain of order $(\gamma^2+1/4)d^{-3}$. [Pinned Cayley norm criterion](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Midline/CayleyCriticalLine.lean)
 
+### When one phase recovers the Cayley scale {#ou-taiji-join-phase-scale-inverse}
+
+`ARGUED` On the upper arm $z_R(t)=R(e^{it}-1)/2$, mark the join $t=0$ and an endpoint with known normalized planar angle $0<\theta\le\pi$. Close by the shorter round geodesic. From the stereographic origin this is the radial return, on which $\operatorname{Im}(\bar z\,dz)=0$. Take the positive phase to be the connection circulation along the increasing arc, equivalently the horizontal lift angle for the reversed loop. Then
+
+$$
+\Phi_R(\theta)=\frac12\int_0^\theta
+\frac{R^2\sin^2(t/2)}{1+R^2\sin^2(t/2)}\,dt
+=\frac{\theta}{2}-\frac{\arctan(\sqrt{1+R^2}\tan(\theta/2))}{\sqrt{1+R^2}}.
+$$
+
+Use the continuous value at $\theta=\pi$. Differentiating inside the integral gives the strictly positive derivative $R\int_0^\theta\sin^2(t/2)/(1+R^2\sin^2(t/2))^2\,dt$. As $R$ rises from zero to infinity, the phase increases from zero to $\theta/2$. The phase therefore determines $R$ without a calibrated length unit. A second report of the round excess then determines the round radius by the subarc formula. At a fixed interior $R$ the small-angle expansion is $\Phi_R=R^2\theta^3/24+O(\theta^5)$, so the inverse differential gain is $12/(R\theta^3)(1+O(\theta^2))$. At fixed $\theta>0$, the small-$R$ phase is $R^2(\theta-\sin\theta)/4+O(R^4)$. At large $R$ the phase deficit is $\theta/2-\Phi_R=\pi/(2R)+O(R^{-2})$.
+
+Now mark $0<\theta_a<\theta_b\le\pi$, both away from the join. Put $l=\cot(\theta_b/2)$, $h=\cot(\theta_a/2)$, $p=lh$, $w=h-l$, and $Y=1+R^2$. Write $u=w/(Y+p)$ and $v=\sqrt Y\,u$. The half-longitude is $\arctan v$ and the positive phase is $\arctan u-Y^{-1/2}\arctan v$. It tends to zero at both ends of the scale range. At large $R$ its leading term is $w^3/(3R^4)$.
+
+There is exactly one maximum in $R$. Differentiation gives
+
+$$
+\frac{d\Phi}{dY}=\frac{v^3}{2Y^{3/2}(1+v^2)}\bigl(K(v)-J(Y)\bigr),\quad
+K(v)=\int_0^1\frac{1-t^2}{1+v^2t^2}\,dt,\quad
+J(Y)=\frac{2(Y-1)}{(Y+p)(1+u^2)}.
+$$
+
+The function $J$ increases from zero to two and $0<K<2/3$. When $v$ increases, $K$ decreases. When $v$ decreases, the integral gives $(\log K)'<-2v'/v\le1/(Y+p)$. As long as $J\le2/3$, its logarithmic derivative satisfies $(Y+p)(\log J)'=(p+1)/(Y-1)+2u^2/(1+u^2)\ge4/3+(p+1)/(3(Y-1))>1$. This follows from $1/(1+u^2)\le(Y+p)/(3(Y-1))$. The ratio $J/K$ therefore increases through one before $J$ reaches $2/3$, and stays above one thereafter. Every phase strictly between zero and the maximum has exactly two scale preimages for these marked endpoints. With classical RH as input the scale is the specified value $R=1$.
+
+The crossing has $J'>K'$ and occurs at $R_*>0$, so $\Phi_{RR}(R_*)<0$. For phase deficit $s=\Phi(R_*)-\Phi>0$ the two local preimages are $R_* \pm \sqrt{2s/|\Phi_{RR}(R_*)|}+O(s)$. The inverse thus has square-root resolution near the maximum even when a separate measurement identifies its branch.
+
+### Joint recovery from Cayley angle and Hopf phase {#ou-cayley-angle-anchored-phase-inverse}
+
+`ARGUED` Write $z=(\rho-1)/\rho=Re^{i\alpha}$ for $\rho=\sigma+i\gamma$, with $0\le\sigma\le1$ and $\gamma>0$. The exact inverse is $\rho=1/(1-z)$. With $D=1+R^2-2R\cos\alpha$ it gives $\sigma=1/2+(1-R^2)/(2D)$ and $\gamma=R\sin\alpha/D$. Differentiation gives $\partial_R\rho=(\rho^2-\rho)/R$ and $\partial_\alpha\rho=i(\rho^2-\rho)$. At $R=1$ the Jacobian in $(R,\alpha)$ is diagonal with both diagonal entries $-(\gamma^2+1/4)$. In particular an angle change at fixed unit scale preserves the real part exactly. Classical RH supplies that unit scale for nontrivial zeros.
+
+For the strip perturbation experiment let $T\le\gamma\le2T$, $t=T/\gamma$, and $a=1/2-\sigma$. Uniformly over the strip and band, $T^2(R-1)=at^2+O(T^{-2})$ and $T\alpha=t+O(T^{-2})$. The first follows from $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$. For the second, expand $\arctan(\gamma/(\sigma^2+\gamma^2-\sigma))$ on its positive high-height branch. At a fixed join-anchored planar angle the calibrated phase report $T^2(\Phi_R-\Phi_1)/(\partial_R\Phi_1)$ has the same radial limit. Thus the limiting two coordinates are $(at^2,t)$ for $a\in[-1/2,1/2]$, $t\in[1/2,1]$.
+
+Let $\eta_x,\eta_t$ bound the absolute errors of the two limiting reports. Set $\delta=2\eta_x$ and $s_*=\min(1,1/2+2\eta_t)$. The sharp worst real-part error is half the diameter
+
+$$
+\mathcal D=
+\begin{cases}
+\dfrac12-\dfrac{1/8-\delta}{s_*^2},&0\le\delta\le1/8,\\[4pt]
+\min(1,4\delta),&\delta\ge1/8.
+\end{cases}
+$$
+
+The midpoint of the feasible $a$ interval attains half its diameter. A pair fits one report exactly when the two noiseless reports are within twice each error tolerance. For angle coordinates $t\le s$, sign symmetry lets the offsets be ordered $a\ge b$. The gap $a-b$ is maximized at $a=1/2$, $b=\max(-1/2,((t^2/2)-\delta)/s^2)$, because $t^2/s^2\le1$. If $\delta<1/8$, take $s=\min(1,t+2\eta_t)$ and then $t=1/2$, since $(t^2/2-\delta)/(t+2\eta_t)^2$ is nondecreasing and remains so under the cap on $s$. For $\delta\ge1/8$ a negative numerator $\delta-t^2/2$ yields a gap below $1/2$. Otherwise $s=t$ and $t=1/2$ maximize the gap. Uniform convergence of the two coordinates gives the same limiting radius for positive normalized tolerances, by enlarging the tolerances for the upper bound and using strictly smaller tolerances for the lower bound.
+
+If the angle tolerance is zero, a common interior $t$ fixes the angle $\alpha=t/T$. Its positive height solution is $[1+\sqrt{1+4\tan^2\alpha\,\sigma(1-\sigma)}]/(2\tan\alpha)=T/t+O(T^{-1})$. This realizes a pair at the same exact angle. If the radial tolerance is zero, solve one strip offset to match the other radius exactly. The normalized radius has positive offset derivative tending to $t^2$, so the correction is $O(T^{-2})$ for interior pairs approaching the limiting optimum. Both coordinates exact determine the parameter by complex inversion.
+
+An exact radial report alone, with no angle, has finite-height worst error $(\sqrt{16T^4+3T^2}-4T^2)/2$, tending to $3/16$. For $k=R^2-1>0$ the radius fiber is $\sigma=(\sqrt{1+k-k^2\gamma^2}-1)/k$. Its width over $[T,2T]$ increases with $k$ while the full band is feasible, since the integrand $k\gamma/\sqrt{1+k-k^2\gamma^2}$ increases there. After the boundary $k=1/(4T^2)$, the high endpoint is cut off by $\sigma=0$ and the width strictly decreases. At the boundary the remaining endpoint solves $\sigma^2+8T^2\sigma-3T^2=0$. The strip reflection $\sigma\mapsto1-\sigma$ sends $R$ to $1/R$ and gives the same width on the other branch.
+
 ### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are
@@ -439,6 +487,42 @@ The quadratic term in $s$ uses the two equal-axis pairs. The quartic term uses $
 For the clock write $R=t(2-3t)/(1-t)^2$. Each alternating $d$ word has a five-leg relative error $-R$. A consecutive $++$ in $d$ gives a four-leg relative error below $-R$. Both cases exceed $\kappa\log(1+R)$ because $0<R<1$. All other words contain a consecutive $--$ in $d$, yielding relative error $+R$. With $d=(-1,-1,-1,-1)$, the normalized word is $++--++$. For respective block lengths three through six the signed errors are $at$, $t(2-3t)$, $at(2-5t)$ and $a^2t(2-5t)$. Dividing by $P$ places them in $[0,R]$ and attains the second minimum. Any other remaining $d$ word has a triple $+--$ or $--+$. On that five-leg block the same-axis quadratic terms sum to $2a^3t$, and the three quartic terms sum to $at^2$. Its relative error $t(2-t)/(1-t)^2$ exceeds $R$. This makes $++--++$ the unique normalized clock minimizer.
 
 The overlap minimum is $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$. The clock minimum divided by $\kappa$ is $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$. With classical RH as input, put $\alpha=2\arctan(1/(2\gamma))$ for a positive critical-line ordinate $\gamma$. Both normalized discrepancies then have leading size $2/\gamma^2$. The observables here use total-space overlaps of horizontal lifts. The Taiji S-arc's constant-speed timing uses its specified arclength. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Taiji S-arc](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+### Which acute right joins can the coordinate-horizontal gates make? {#ou-coordinate-native-horizontal-right-joins}
+
+`ARGUED` Fix one registered imaginary coordinate $K$ for $q\mapsto qK\bar q$ and use one [native bilateral gate](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) per leg. The acute horizontal real possibilities are the equal-angle pair $(\pi/4,\pi/4)$ and six unequal pairs up to reversal. A rational projective seed, including a common integer shell, permits no pair.
+
+Write a leg of angle $\alpha_i$ as right multiplication by $X_i=\cos\alpha_i+\sin\alpha_i A_i$ and put $v_i=\tan(\alpha_i/2)\in(0,1)$. The gate $L_iq\bar R_i$ has native rotors of scalar $1/2$. Choosing successive acute lifts gives effective left scalar $\ell_i/2$ for $\ell_i=\pm1$. In $\bar qL_iq=X_iR_i$, with $L_i$ the effective rotor, the scalar equation makes the horizontal coordinate sum selected by the right rotor equal to $-v_i$ or $1/v_i$ for respective signs $+$ and $-$. At a right join the horizontal axes are $A=xI+yJ$ and $B=\tau(-yI+xJ)$ with $\tau=\pm1$ and $IJ=K$. Both have available absolute coordinate sums $|x+y|,|x-y|$, whose squares sum to 2. Equal effective signs force equal angles. Mixed signs require unequal angles because $v^2+1/v^2>2$.
+
+For equal angles write $w=v^2$ and rotate the registered coordinates so that $R_1=(1+I+J+\epsilon K)/2$. The two horizontal signs of $R_2$ must be $(-\tau,\tau)$ and its vertical sign is $\eta$. For two positive effective signs set $z=x-y$, so $z^2=2-w$. The scalar of $X_1X_2R_2R_1$, which must equal the scalar of the two effective left rotors' product, is
+
+$$
+\begin{cases}
+2w(1-w)/(1+w)^2,&\eta=\epsilon,\ \tau\epsilon=+1,\\
+4w/(1+w)^2,&\eta=\epsilon,\ \tau\epsilon=-1,\\
+\frac12+v(1-w)(v-\epsilon z)/(1+w)^2,&\eta=-\epsilon .
+\end{cases}
+$$
+
+The first lies strictly between zero and $1/2$. The third lies between zero and one, with nonzero deviation from $1/2$. To bound the deviation, compare $2\sqrt w(1-w)\sqrt{2-w}$ with $1+3w^2$. The latter is larger because the difference of the squares is $(1-4w)^2+w^2(13w^2-16w+10)>0$. The second is a Hurwitz scalar only at $w=3-2\sqrt2$, where it is $1/2$. This gives $\alpha=\pi/4$. With two negative effective signs, $w\ge1/2$ and $z^2=2-1/w$. Negating both $X_i$ replaces $v,z$ by $1/v,-z$ in the table. The three values then lie in $(-1/2,0)$, $(1/2,1)$, and $(0,1/2)$ respectively. The last interval follows from $v|z|=\sqrt{2w-1}<1$ and $(1-w)(1+v|z|)/(1+w)^2<4/9$.
+
+For unequal angles reverse the route if needed so the positive effective sign comes first. Put $v=v_1$, $c=1-v^2$, $u=\sqrt{1-c^2}$, $t=c^2$, and $D=4-t$. The two available magnitudes give $v_2=1/\sqrt{1+c}$. Choose the coordinate orientation with $x+y=-v$ and $x-y>0$. Then $R_1=(1+I+J+\epsilon K)/2$ and $R_2=(1+\tau I+\tau J+\eta K)/2$. Multiplication gives the scalar and admissible values below.
+
+| $\tau$ | $(\epsilon,\eta)$ | Product scalar | Admissible parameters |
+| --- | --- | --- | --- |
+| $+$ | $++$ | $-(4u+5t)/(2D)$ | none |
+| $+$ | $--$ | $(4u-5t)/(2D)$ | $u=1/3$ or $u=(\sqrt{29}-2)/5$ |
+| $+$ | $+-$ | $-2c(u+c)/D$ | $t=(28-8\sqrt2)/41$ |
+| $+$ | $-+$ | $2c(u-c)/D$ | $t=(28+8\sqrt2)/41$ or $t=1/2$ |
+| $-$ | $++$ | $(4u+t)/(2D)$ | none |
+| $-$ | $--$ | $(t-4u)/(2D)$ | $u=\sqrt5-2$ |
+| $-$ | opposite | $t/D$ | none |
+
+Every row lies in $(-1,1/2)$. For the first use $4u+7t\le53/7<8$ and $u>1-t$ to place it below $-1/2$. The second increases strictly in $u$ from $-5/6$ to $1/2$ and reaches $-1/2$ and zero at the listed values. The third and fourth reach $-1/2$ when $4cu=4-5t$ and $4cu=5t-4$ respectively. Squaring gives $41t^2-56t+16=0$, and the right-hand sign selects the respective root. The fourth also vanishes when $c=u$. The last three rows lie in $(-1/2,1/2)$, and only the sixth vanishes. Its equation is $1-u^2=4u$.
+
+Each listed real case occurs. Put $U_1=X_1R_1$ and $U_2=X_1X_2R_2\bar X_1$. Their scalars equal the prescribed effective scalars, and the product scalar fixes their imaginary inner product to $1/4$ or $-1/4$. Ordered pairs of signed native left rotors attain these values with the required scalars. An oriented orthogonal frame from each imaginary pair gives a common rotation aligning the two pairs. A unit quaternion lifting that rotation gives the initial preparation. For the equal case one can use $\tau=+1$ and $\epsilon=\eta=-1$.
+
+In the unequal cases $c$ is irrational, and the positive-sign leg overlap is $c/(2-c)$. In the equal case it is $1/\sqrt2$. A rational projective input and rational orthogonal gates give rational overlaps, even after acute lift signs are chosen. The critical-line theorem [@thm-ou-ch03-imported-rh] fixes the real part at $1/2$, so the Cayley parameter for a positive ordinate is $v_i=1/(2\gamma_i)$. The prime-window certificate uses the same theorem to enclose and order the first two positive ordinates. It gives $\gamma_1>14$, so every actual Cayley leg has $v_i<1/28$. This forces both signs positive, which would require the excluded angle $\pi/4$. [Prime-window ordinate certificate](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
 ### A short-angle obstruction for native gate words {#ou-native-short-horizontal-affine}
 

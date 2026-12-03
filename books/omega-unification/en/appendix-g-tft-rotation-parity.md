@@ -340,6 +340,132 @@ $$
 
 An optional arithmetic input is $\mu(T)=|c_p(T)|\sim\log p/(\sqrt p\log T)$ from the [single-prime phase preparation](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity), whose critical-line input is supplied by the frozen classical RH theorem [@thm-ou-ch03-imported-rh]. At fixed parameters with $s\ne0$ and $\alpha\ne\pi/2$, the improvement is therefore asymptotic to $[\sin\alpha(\sqrt{1+s^2\cos^2\alpha}-1)/2]\log p/(\sqrt p\log T)$. These risks count complete calls at a known calibrated bias; the [prime-phase budget theorem](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-theorem) separately accounts for preparation cost.
 
+## Sharp Local Risk for the Detuned Channel {#ou-tft-rotation-detuned-local-risk}
+
+`MODEL / ARGUED` Does the two-call advantage persist through arbitrarily many weak signals? Fix the known axes and angles above, put $B=s\cos\alpha$ and $D=\sqrt{1-B^2}>0$, and let $A=\mu\sin\alpha\to0$. Write $R_n^{\rm q}(A,B)$ for the optimal equal-prior risk using at most $n$ fresh complete calls, allowing arbitrary quantum memory, adaptive operations, and parallel input entanglement. Whenever $nA^2\to v\in[0,\infty)$,
+
+$$
+\boxed{R_n^{\rm q}(A,B)\longrightarrow
+\Phi\!\left(-\sqrt{\frac{v}{1-B^2}}\right)}.
+$$
+
+This is a written derivation at fixed $|B|<1$. An exact convex-mixture simulation gives the converse for every strategy; a parallel entangled probe independent of $h$ attains it. The fixed-$B$ assumption also enters the limits and error estimates below.
+
+**Exact simulation and the quantum converse.** For $\ell=\pm1$, define fixed measure-and-prepare channels $\mathcal M_\ell$ with effects
+
+$$
+F_{\ell,t}=\frac{I+t(BZ+\ell DX)}2,\qquad
+p_h(\ell)=\frac{1+h\ell A/D}{2}.
+$$
+
+The vector $(\ell D,0,B)$ has length one, so $F_{\ell,t}$ are orthogonal projections; the output is still prepared as $\lvert t_b\rangle$. Since $A^2+B^2\le1$, $p_h$ is a probability law, and averaging gives $\sum_\ell p_h(\ell)F_{\ell,t}=E_{h,t}$. Thus
+
+$$
+\mathcal E_h^{(s)}=\sum_{\ell=\pm1}p_h(\ell)\mathcal M_\ell
+$$
+
+is an exact linear channel identity, including arbitrary ancillary systems. Drawing a fresh sign of mean $hA/D$ and applying its fixed channel simulates each call. Sequential replacement makes every quantum strategy an $h$-independent post-processing of $n$ independent signs; pad unused calls with unread signs. The optimal sign-experiment risk therefore lower-bounds every such strategy, and its binomial likelihood limit is exactly $\Phi(-\sqrt v/D)$.
+
+Moving the parameter into mixing probabilities is the mechanism of local classical channel simulation in Demkowicz-Dobrzański, Kołodyński, and Guţă, *The elusive Heisenberg limit in quantum-enhanced metrology* (2012, [arXiv:1201.3940, Figure 3 and (6)–(7)](https://arxiv.org/abs/1201.3940)), and of the environment parametrization in [Wilde et al., VII.2, (239)–(240)](https://arxiv.org/html/1808.01498v2#S7.SS2) cited above. Here the displayed identity proves exact simulation of the two hypotheses; attainability follows separately from the probe below.
+
+**Attainment by a parallel superposition of Dicke states.** First suppose $B\ne0$ and $v>0$, so $n\to\infty$. In the computational basis of $Z$, let $\lvert D_{n,k}\rangle$ be the normalized equal superposition of strings containing exactly $k$ ones. Set
+
+$$
+\begin{aligned}
+w_n&=\lfloor n^{1/4}\rfloor,\\
+K_n&=\{k\in\{0,\ldots,n\}:|k-n/2|\le w_n\},\\
+M_n&=|K_n|,\qquad
+\lvert\psi_n\rangle=M_n^{-1/2}\sum_{k\in K_n}\lvert D_{n,k}\rangle,\\
+J_Z&=\sum_{i=1}^n Z_i,\qquad J_X=\sum_{i=1}^n X_i.
+\end{aligned}
+$$
+
+Symmetry of $K_n$ under $k\mapsto n-k$ gives $\langle J_Z\rangle=0$ and $\operatorname{Var}J_Z\le4w_n^2=o(n)$. Counting the strings obtained by flipping one bit gives
+
+$$
+\begin{aligned}
+J_X\lvert D_{n,k}\rangle
+&=\sqrt{(n-k)(k+1)}\lvert D_{n,k+1}\rangle\\
+&\quad+\sqrt{k(n-k+1)}\lvert D_{n,k-1}\rangle,\\
+\langle J_X\rangle
+&=\frac2{M_n}\sum_{\substack{k,k+1\in K_n}}
+\sqrt{(n-k)(k+1)}=n(1-o(1)).
+\end{aligned}
+$$
+
+Omit a boundary state when its coefficient vanishes. The last step uses $M_n\to\infty$ and $w_n/n\to0$. Since $\|J_X\|\le n$, also $\operatorname{Var}J_X\le n^2-\langle J_X\rangle^2=o(n^2)$.
+
+Send the $n$ inputs through independent calls and put $r_n=\sqrt{B^2+A^2}$. Each effect is equivalent to a projective measurement along $(BZ+hAX)/r_n$, producing a sign $q_i$, followed independently by retaining that sign with probability $(1+r_n)/2$ and otherwise flipping it, producing $t_i$. This is a mathematical decomposition of the effect. If $Q_h=\sum_iq_i$, its law is the spectral measurement of $(BJ_Z+hAJ_X)/r_n$, hence
+
+$$
+\begin{aligned}
+\mathbb E_h(r_nQ_h)&=hA\langle J_X\rangle,\\
+\sqrt{\operatorname{Var}_h(r_nQ_h)}
+&\le |B|\sqrt{\operatorname{Var}J_Z}
++A\sqrt{\operatorname{Var}J_X}=o(\sqrt n).
+\end{aligned}
+$$
+
+Here $A=O(n^{-1/2})$, giving $r_nQ_h/\sqrt n\to h\sqrt v$ in probability. Conditional on the entire projective sign string, the subsequent flips are independent, and for each fixed real $u$, uniformly over that string,
+
+$$
+\begin{aligned}
+\mathbb E_h\!\left[
+e^{iu(t_i-r_nq_i)/\sqrt n}\mid(q_j)_j\right]
+&=1-\frac{u^2(1-r_n^2)}{2n}+O_u(n^{-3/2}),\\
+\mathbb E_h\!\left[
+e^{iu\sum_i(t_i-r_nq_i)/\sqrt n}\mid(q_j)_j\right]
+&\longrightarrow e^{-u^2D^2/2}.
+\end{aligned}
+$$
+
+The uniform remainder follows because a centered sign has absolute value at most two. Multiply the conditional characteristic function by $e^{iu r_nQ_h/\sqrt n}$ and average to obtain $\sum_i t_i/\sqrt n\Rightarrow N(h\sqrt v,D^2)$. Thresholding at zero gives error tending to $\Phi(-\sqrt v/D)$ under each hypothesis, with vanishing tie probability.
+
+At $B=0$, use the preceding exact sign equivalence and a $+X$ probe directly, giving the same limit with variance one. When $A=0$, the hypotheses coincide, including $A=B=0$. If $nA^2\to0$, the sign converse and random guessing squeeze the risk to $1/2$. If $nA^2\to\infty$, first use a subbudget with $mA^2\to c$, then let $c\to\infty$; monotonicity gives risk tending to zero. For fixed $0<\delta<1/2$, squeezing integer budgets around the normal quantile $z_\delta=\Phi^{-1}(1-\delta)$ gives
+
+$$
+n_\delta^{\rm q}(A,B)\sim
+\frac{z_\delta^2(1-B^2)}{A^2}.
+$$
+
+**The coefficient for fresh single-qubit classical feedback.** If each call receives a fresh single-qubit preparation unentangled with any auxiliary system and only classical records are retained, allowing feedback, randomization, and stopping, the optimal risk under the same $nA^2\to v$ tends to $\Phi(-\sqrt v)$. Thus the preceding two-call classical-feedback advantage does not change this class's weak-bias asymptotic coefficient.
+
+To also cover phase budgets, allow signed coefficients $A_i$ tending uniformly to zero, a deterministic finite call cap, and a pathwise bound $\sum_iA_i^2\le V\to v$. Given the past, the input coordinates obey $x_i^2+z_i^2\le1$ and the output mean is $m_i+ha_i$, where $m_i=Bz_i$ and $a_i=A_ix_i$. Under a common reference law $Q$ with conditional output probability $(1+m_it_i)/2$, define
+
+$$
+\begin{aligned}
+\xi_i&=\frac{a_it_i}{1+m_it_i},\\
+\mathbb E_Q(\xi_i\mid\mathrm{past})&=0,\\
+v_i&:=\mathbb E_Q(\xi_i^2\mid\mathrm{past})
+=\frac{a_i^2}{1-m_i^2}\le A_i^2.
+\end{aligned}
+$$
+
+The inequality uses $x_i^2\le1-z_i^2\le1-B^2z_i^2$. Choose a deterministic bound $q\ge\max_i|A_i|$ tending to zero, with $q>0$. Then $|\xi_i|\le\kappa:=q/(1-|B|)\to0$; $q=0$ gives an uninformative experiment. The original one-step density relative to $Q$ is exactly $1+h\xi_i$, eventually strictly positive, so the original pathwise constraints hold under $Q$ too.
+
+After stopping, append signs solely in a comparison experiment, with reference mean zero and squared bias $\min(q^2,V-\sum_jv_j)$, until $\sum_iv_i=V$; then pad with fair signs to a deterministic length. At most $\lceil V/q^2\rceil$ biased signs are added. Deleting them recovers the original experiment, so completion can only lower optimal risk. Its densities relative to $Q$ are $D_h=\prod_i(1+h\xi_i)$, and conditional Taylor expansion gives
+
+$$
+\mathbb E_Q(e^{iu\xi_i}\mid\mathrm{past})
+=1-\frac{u^2v_i}{2}+O_u(\kappa v_i).
+$$
+
+Condition successively in $\exp(iu\sum_{i\le k}\xi_i+u^2\sum_{i\le k}v_i/2)$ and telescope. The total error is at most $C_u e^{u^2V/2}\kappa V\to0$, proving $\sum_i\xi_i\Rightarrow N(0,v)$. The martingale differences of the quadratic terms also satisfy
+
+$$
+\begin{aligned}
+\mathbb E_Q\left|\sum_i(\xi_i^2-v_i)\right|^2
+&\le\sum_i\mathbb E_Q\xi_i^4\le\kappa^2V\to0,\\
+\log D_h=\sum_i\log(1+h\xi_i)
+&=h\sum_i\xi_i-\tfrac12\sum_i\xi_i^2
++O\!\left(\kappa\sum_i\xi_i^2\right).
+\end{aligned}
+$$
+
+Thus $\min(D_+,D_-)\Rightarrow e^{-v/2-|N(0,v)|}$. Since $0\le\min(D_+,D_-)\le\sqrt{D_+D_-}=\prod_i\sqrt{1-\xi_i^2}\le1$, expectations converge, and the completed risk tends to $\tfrac12e^{-v/2}\mathbb E e^{-|N(0,v)|}=\Phi(-\sqrt v)$. All remainder bounds depend only on $q,V,B$, so this converse also holds uniformly for varying feedback policies. Always preparing $+X$ extracts independent signs of bias $hA$ and attains the fixed-call lower bound.
+
+These results fix the geometry and count ordinary complete calls. Entangled input preparation has a separate cost; the [detuned phase budget](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-detuned) connects the same local coefficient to the specified arithmetic preparation cost.
+
 ## Complete Information Ordering at Fixed One-Call Gain {#ou-tft-rotation-fixed-gain-order}
 
 `MODEL / ARGUED` In the quarter-turn model above, with known axes and fresh hidden masks, two geometries with the same optimal one-call contrast can carry different complete statistical information. Fix the input bias $\mu$ and write
