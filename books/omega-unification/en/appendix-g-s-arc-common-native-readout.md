@@ -421,6 +421,22 @@ Write $n=3h$ for $h\ge1$ known `000` prefix frames. The table gives the critical
 
 Permuting the probe coordinates can move the threshold. Among the $2304$ oriented integer probes of squared norm $310$ that execute every gate and realize every cut’s maximal partition, $v=(1,16,7,2)$ retains first-order resolution for $\eta<2$. At equality, `000` and `303` can already report the same coordinate pair. With the three-port branch bit retained, the worst-case number of independent preparations changes from $\Theta(n/\lambda)$ to $\Theta(n^3/\lambda)$, with the conjugate-zero calibration of $\lambda$ defined above. These counts include every three-port preparation. The instrument must separately guarantee the stated accuracy of the auxiliary coordinates. [All-depth certificate and equal-norm enumeration](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7381543765)
 
+<a id="ou-octant-bracket-reference"></a>
+
+**Can reference shots before and after the final gate resolve deeper cells?** `MODEL / ARGUED` Keep the integer probe $(1,2,4,17)$ and the laboratory axes fixed. Suppose the same scalar offset $b(t)$ is added to both auxiliary coordinates at each exposure. Addresses `301` and `332` have contrasts $y-z$ of $-1$ and $+1$, so any common offset preserves their distinction. Addresses `310` and `313` give $(-12,9)$ and $(-10,11)$. Both have contrast $-21$ and transverse proportion $1/3$. For this pair, the reference timing determines how precisely the observer must read the geometric marker.
+
+Use known reference states to read the offset exactly at times $-a$ and $c$, with $a,c>0$. Read the unknown gate at time $0$. If the instrument satisfies $|b''|\le M$, subtracting the linearly interpolated reference leaves the same residual $e\in[-K,K]$ in each coordinate, where $K=Mac/2$. Varying the coefficient of $(t+a)(t-c)$ attains every residual while preserving both endpoint readings. The references remove constant and linear drift exactly. All other auxiliary readings here are exact. [Three-exposure interpolation bound](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md)
+
+Write $n=3h$ for $h\ge1$ known `000` prefix frames. The table uses the largest absolute error among the three normalized geometric coordinates. Error strictly below the radius guarantees unique decoding. At equality the listed suffixes admit identical auxiliary and geometric readings.
+
+| Common residual half-width | Critical geometric error radius | Attaining suffixes |
+| --- | --- | --- |
+| $0\le K<1/2$ | $1/(8n+9)$ | `123 / 213` |
+| $1/2\le K<1$ | $(n+5)/[2(4n+13)(3n+8)]$ | `001 / 032` |
+| $K\ge1$ | $1/[2(2n+3)(3n+5)]$ | `310 / 313` |
+
+At $K=1$ the last pair can report $(-11,10)$ in both cases. The geometric separation that must be resolved drops from order $1/n$ to order $1/n^2$. If the instrument separately certifies $0\le b''\le M$, the residual is confined to $[-K,0]$. Center this interval and use the table with half-width $K/2$. Frozen classical RH supplies the arithmetic phase calibration used in this chapter. The sign of the curvature requires evidence about the instrument itself. [Common-record construction and all-depth certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7383211200)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **With only the full endpoint available, what is the smallest average error in judging one traversal versus two?** `MODEL / ARGUED` Give each length probability $1/2$ and, conditional on length, sample gates independently and uniformly. The observer is given the complete endpoint operator, with a choice of retaining its global sign. The [ten two-step realizations of each gate](#mirror-arc-octant-each-gate-ten-two-step-words) give the following optimal error probabilities.
@@ -825,3 +841,20 @@ $$
 E=\delta\sqrt{\sum_{r=1}^{90}r^2\sum_{i\ne j}(d_j-d_i)^2}.
 $$
 The extremal singular values of the cyclic matrix are $\sqrt{91}$ and one. For $E<1$ the rational design therefore has two-norm condition number at most $(\sqrt{91}+E)/(1-E)$. For $(a,b)=(22,637)$, evaluating the arctangent in 96-bit real balls gives $\delta<3.470\cdot10^{-7}$ and $E<0.06759$, yielding condition number below $10.31$. With $(309,8947)$ one has $\delta<3.560\cdot10^{-9}$ and $E<0.000694$, giving a bound below $9.547$. The actual controls require only integer powers of one rational rotor. The real angle is used to certify stability against the ideal condition number $\sqrt{91}\approx9.5394$.
+
+## Landau drift against a stationary reference arm
+
+<a id="mirror-arc-octant-stationary-reference-landau-drift"></a>
+
+**What complex phase can a stationary reference arm recover after individual zero timestamps are discarded?** `MODEL / ARGUED` Give each of the [ten two-step histories](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-path-rh-memory-readout) a distinct prime $p_j$ and a unit memory tag $m_j$. Add a stationary unit reference $r$. Use the inner product linear in its second argument and set $g_j=\langle r,m_j\rangle$. Only the known phase $\alpha$ is applied to the reference. Equal weighting gives the bright-port intensity
+$$
+W_\alpha(\gamma)=\frac1{121}\Big\|e^{i\alpha}r+\sum_{j=1}^{10}p_j^{i\gamma}m_j\Big\|^2.
+$$
+Let $W_{\alpha,k}^{-}$ negate path $k$. Sample the same positive zero ordinates with multiplicity at each setting, retaining only the total intensity and cutoff height $Y$. The book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-frequency Landau formula give
+$$
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W_\alpha-W_{\alpha,k}^{-})(\gamma)
+=-\frac{2\log p_k}{121\pi\sqrt{p_k}}\operatorname{Re}(e^{-i\alpha}g_k).
+$$
+Expansion leaves just the cross terms incident to path $k$, each with factor $4/121$. A ratio of two distinct primes, taken in the direction greater than one, is a noninteger and has zero Landau main term. The stationary arm instead leaves frequency $p_k$, whose exponential sum divided by $Y$ tends to $-\log p_k/(2\pi\sqrt{p_k})$. Choosing $\alpha=0,\pi/2$ reads the real and imaginary parts of $g_k$. Dividing by the count $N(Y)$ suppresses each height drift through $Y/N(Y)\to0$. Giving the reference its own eleventh distinct prime clock also makes the first-order height drift vanish. These alternatives specify which reference converts a prime frequency into a measurable mean. [Fixed-frequency formula](https://arxiv.org/abs/2601.18025)
+
+For $p_k=2$, take $m_k=e^{i\pi/4}r$ and the other nine unit tags orthogonal to $r$. Both readings tend to $-\log2/(121\pi)$. Use the first $100000$ positive ordinates in Odlyzko's table and divide by the last ordinate. With input intervals of radius $3\cdot10^{-9}$, sum $\cos(\gamma\log2)$ and $\sin(\gamma\log2)$ separately. Multiply their difference and sum respectively by $4/(121\sqrt2\,\gamma_{100000})$. The resulting enclosures are $[-0.001822190,-0.001822188]$ and $[-0.001823097,-0.001823095]$ for this finite sample. The two exposures require the same height window and zero set. Individual readings within each exposure may be freely reordered. [Zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)

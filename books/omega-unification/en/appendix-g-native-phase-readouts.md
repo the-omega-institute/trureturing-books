@@ -864,3 +864,42 @@ $$
 Indeed $\cos\theta_0=1/\sqrt{10}$ and $\sin\theta_0=3/\sqrt{10}$, while $\cos^2$ decreases strictly on $[0,\theta_0]$. Both readings at balance are approximately $0.658114$.
 
 Feeding the optimal route success back as the next intensity gives $V_{r+1}=f(V_r)$. In angle coordinates this is the reflection $\theta\mapsto\theta_0-\theta$. Hence $f^2(V)=V$. Every initial value other than the unique balance point lies on a two-cycle, including the alternating endpoints $1$ and $1/10$. A unique fixed point alone supplies no dissipative or attracting time law. This balance angle depends on the ten equal-amplitude paths and the chosen calibration. The diagonal catalog construction of §30.10 specifies a map, a catalog, and a capture condition for its self-reference test. Connecting these constructions to each other or to a physical gravitational observable would require a corresponding measurement map. [Diagonal capture condition in *Quantum Geometry*](https://github.com/the-omega-institute/trureturing-books/blob/acf106ed000b955adcfb7d1f075a7f7a3ad630e5/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L312)
+
+## Phase, purity, and cycle moments without clock labels
+
+<a id="mirror-arc-octant-untimed-paired-sign-cut"></a>
+
+**How can an observer without space for the zero ordinates distinguish the [equal-histogram star and chain memories](#mirror-arc-octant-untimed-forest-memory-ranks)?** `MODEL / ARGUED` Take two port readings at the same prime-clock setting. Measure $V$ with the original phases and $V_A$ after multiplying every phase in a set of paths $A$ by $-1$. Keep their pairing. Let $D(A)$ be the zero-count-normalized limiting mean of $(V-V_A)^2$ over the positive ordinates. Orthogonality of the oriented prime-ratio characters gives
+$$
+D(A)=\frac8{10^4}\sum_{j\in A,\,k\notin A}|G_{jk}|^2 .
+$$
+Same-side edges cancel under subtraction. Each crossing edge leaves $4/100$ times the real part of its phased amplitude. Distinct unoriented edges have zero cross mean and the mean square of one real part is $|G_{jk}|^2/2$. Flipping only path one gives $1/1250$ for the star and $1/11250$ for the chain. Assign the first ten primes in increasing order. Enclosing each of the first 100,000 tabulated ordinates at radius $3\cdot10^{-9}$ and evaluating in 96-bit real balls gives finite averages of approximately $0.00080009682$ and $0.000088888052$, respectively. [Ordinate data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+In general $D(\{j\})+D(\{k\})-D(\{j,k\})=16|G_{jk}|^2/10^4$, recovering every memory-overlap magnitude from paired sign cuts. This operation keeps the association between two observations at the same hidden phase. Separate histograms of the two columns lose that association.
+
+<a id="mirror-arc-octant-finite-memory-dimension-witness"></a>
+
+**Can the intensity fluctuations in one finite frame certify memory dimension with measurement error?** `MODEL / ARGUED` In the [ninety-one-point cyclic design](#mirror-arc-octant-ninety-path-memory-readings), the Fourier coefficients at the ninety nonzero frequencies are the off-diagonal $G_{jk}/100$. By discrete Parseval, a single frame gives exactly
+$$
+S_{\rm cyc}=\frac1{91}\sum_{r=0}^{90}(V_r-1/10)^2
+=\frac1{10^4}\sum_{j\ne k}|G_{jk}|^2 .
+$$
+This is the same second centered moment as the limit for ten distinct prime clocks at the classical zeros. The mean memory state has purity $1/10+100S_{\rm cyc}$. If every measured intensity has error at most $\epsilon$, let $\widehat S$ use those measured values. The root-mean-square triangle inequality gives
+$$
+\mathrm{rank}(\rho_M)\ \ge\
+\left\lceil [\,1/10+100(\sqrt{\widehat S}+\epsilon)^2\,]^{-1}\right\rceil .
+$$
+When only ninety points are measured, the inferred zeroth value from the known sum has error at most $90\epsilon$. The root-mean-square error over the entire frame is then at most $\sqrt{90}\epsilon$, which can replace $\epsilon$ in the certificate.
+
+Even exact determination of the single scalar $S_{\rm cyc}$ requires at least ninety intensity readings for unrestricted ten-dimensional unit tags. This also holds for deterministic phase choices made after seeing earlier readings. Follow the observation branch for $G=I$ and fix the settings it selects. Fewer than ninety real constraints leave a nonzero zero-diagonal Hermitian direction $X$ in the measurement kernel. For small real $t\ne0$, $I+tX$ is positive definite and is a realizable unit-tag Gram matrix. It follows the same adaptive branch at every step. Its centered second moment is strictly positive, whereas the identity gives zero.
+
+<a id="mirror-arc-octant-fourth-moment-cycle-sign"></a>
+
+**When the nonzero memory overlaps form a chordless square, which terminal intensity moment first detects its cycle sign?** `MODEL / ARGUED` In the [ten-path prime-clock experiment](#mirror-arc-octant-ten-path-rh-memory-readout), take unit diagonal and assign weight $1/2$ to edges $12,23,34$ and $\sigma/2$ to edge $41$, with $\sigma=\pm1$ and all remaining overlaps zero. Both assignments have the same edge magnitudes and every Bargmann product on three distinct vertices vanishes. Their four-edge products are $\sigma/16$. The four-vertex block has eigenvalues $1+\cos((\phi+2\pi k)/4)$ for $k=0,1,2,3$, with $\phi=0$ or $\pi$ for the two signs, by the cyclic shift boundary condition $z^4=\sigma$. The full positive-sign Gram matrix has rank nine and the negative-sign matrix rank ten.
+
+Put $X=100(V-1/10)$. Its limiting zero-count-normalized moments are uniform vertex-phase averages. In the expansion of $X^r$, only ordered lists of directed edges balancing arrivals and departures at each vertex contribute. Below length four a balanced list must cancel edge by edge and cannot detect the sign. The first and third moments vanish and the second is two. At length four one edge used twice each way gives $4\binom42$ terms. Two distinct edges each used once in each direction give $\binom42\,4!$ terms. Each has weight $1/16$. Traversing the square once in either direction additionally gives $4!$ orderings per direction, of weight $\sigma/16$ each. Thus
+$$
+\lim_{Y\to\infty}\frac1{N(Y)}\sum_{0<\gamma\le Y}X(\gamma)^4
+=\frac{21}2+3\sigma .
+$$
+The two values are $27/2$ and $15/2$. The fourth is the first centered intensity moment distinguishing the ranks in this pair of examples. For the original intensity $V$, divide these values by $100^4$.

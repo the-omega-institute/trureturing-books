@@ -748,7 +748,6 @@ $$
 也可以给连续方向选定一整族相干标记。对圆周上每个方向，取以它为中心、弧长为 $\theta_*$ 的圆弧指示函数，并在 $L^2$ 中归一化。两标记的内积等于重叠弧长除以 $\theta_*$，在最短角距 $d\in[0,\pi]$ 时为 $\max(1-d/\theta_*,0)$。于是钟预算内部的方向对有正重叠，在恰好相切的可行边界上重叠降到零。这个标记方案给出了额外的可见度预测，可用合束器比较。
 
 <a id="mirror-minimal-arc-sampled-right-turn-defect"></a>
-
 **把两段正交位移直连成一步，会怎样改变重逢钟的允许范围？** 在[多时标实验](#mirror-minimal-arc-composable-camera-slices)中，记相邻两段的归一化时长为 $\delta_i>0$，各段横向平均速度为 $v_i=(z_i-z_{i-1})/\delta_i$，速度以 $c$ 为单位。添上一个非负分量得到单位向量 $U_i=(v_i,\sqrt{1-|v_i|^2})$。精读取样时各段贡献 $s_i=\delta_i\sqrt{1-|v_i|^2}$，删去中间照片后，直连两端给出的贡献记为 $s_{\rm coarse}$。
 
 `ARGUED` 展开平方，利用 $|U_i|=1$，得到
@@ -762,7 +761,6 @@ $$
 沿用[两段正交位移的原生门计时算例](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-right-turn-proper-time-witness)，补入一段返回轴线的运动。取三个去程时段 $\delta=(1/4,1/4,1/2)$，横向平均速度依次为 $(3/5,0)$、$(0,3/5)$、$(-3/10,-3/10)$。去程末端的横向位移为零。只记录去程半程的横向位置，把前两段直连，得 $C_{\rm coarse}=\sqrt{82}/10$。再拍下去程四分之一时刻的位置，前两段的正交位移可以分别辨认，此时 $C_{\rm fine}=2/5+\sqrt{82}/20$。取 $r=3/5$，把两值代入 $(4/5+\sqrt{C^2-r^2})/2$，粗读与细读允许的最大 $B$ 分别约为 $0.73912$ 与 $0.70299$。若重逢钟读出 $18T/25$，粗读可以相容，加上这张照片就能排除该路线。若交换等长的头两段，四分之一时刻的横向位置会改变，亏量与两个钟上界均保持相同。
 
 <a id="mirror-minimal-arc-camera-radius-exclusion"></a>
-
 **相机位置要有多准，两张照片与端点钟的冲突才仍可判定？** `MODEL` 在[反向照片实验](#mirror-minimal-arc-composable-camera-slices)中保留 $r=B=3/5$。在去程的三分之一和三分之二处，两个相机中心读数为 $h e$ 和 $-h e$，其中 $h=4/25$，$e$ 是横向单位向量。两次真实位置可各自在中心周围半径 $\epsilon$ 的闭球内变化，长度以 $cD$ 为单位。
 
 `ARGUED` 设 $k=\max(h-\epsilon,0)$。首末两段的横向位移至少为 $k$，中段至少为 $2k$。取真实位置 $ke,-ke$，三个下界同时取到。因此两张照片所允许的最大 $C$ 为 $2\sqrt{1/9-k^2}+\sqrt{1/9-4k^2}$。令它等于钟读数所需的 $a=\sqrt{13}/5$，写 $x=\sqrt{1/9-k^2}$，即得 $2x+\sqrt{4x^2-1/3}=a$。解得 $x=(a^2+1/3)/(4a)$、$k^2=23/975$。位置误差的临界半径为
@@ -783,7 +781,6 @@ $$
 各段的不等式来自 $(p_i,1)$ 与 $(z_i-z_{i-1},s_i)$ 的柯西不等式，按位置合并一次项就得到支撑函数。只需一组 $p_i$ 使右侧低于所需的 $a$，即可排除整个定位区域。若最大值在各段 $d_i<\delta_i$ 的位置取得，取 $p_i=(z_i-z_{i-1})/s_i$。对每一项单独变动 $z_j$ 的一阶最优条件，正好使 $z_j$ 达到相应支撑函数的最大值，证书取等。
 
 <a id="mirror-sixbeat-minimal-quantum-memory"></a>
-
 **把一位中途记忆换成可取任意方向的量子比特，能提高六拍时序的辨认率吗？** `MODEL` 沿用[中途记录的四行数据](#mirror-sixbeat-one-bit-memory)。在相同的理想投影产生两个经典读数后，按标签 $j=00,01,10,11$ 制备一个记忆态 $\rho_j$。编码规则对两种时序相同。在最后一段中，记忆与路线系统各自演化，读者在终点可对记忆和四个路线模式联合测量。只把编码所得的记忆传给末端，不附带其他记录或预共享纠缠。
 
 `ARGUED` 若 $h=\sqrt{11}/1331$，两个输出的迹距离除以 $h$ 为
@@ -916,6 +913,9 @@ $$
 - <a id="mirror-arc-octant-ten-path-rh-memory-readout"></a> [若十条等端点路径共享一个终点强度读数，能从中恢复中点究竟记录了多少路径信息吗？](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-path-rh-memory-readout)
 - <a id="mirror-arc-octant-entangled-two-midpoint-payloads"></a> [一次调用隐藏的两位符号，能否让两枚载荷同过该门后在中点无误读出？](appendix-g-native-phase-readouts.md#mirror-arc-octant-entangled-two-midpoint-payloads)
 - <a id="mirror-arc-octant-ten-route-information-and-interference"></a> [在中点写入路径记忆后，十条等端点历史还能在终点保留多少相干合束强度？](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-route-information-and-interference)
+- [无时标记忆的相位、纯度与环矩](appendix-g-native-phase-readouts.md#mirror-arc-octant-untimed-paired-sign-cut)
+- [克莱因喉道的半线性复用与整除留存](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-semilinear-klein-throat)
+- [静止参考臂的兰道漂移](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-stationary-reference-landau-drift)
 - [经典零点上的反演与数值条件](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ninety-classical-zero-memory-certificate)
 - [端口波动、注意力权重与观察者记忆](appendix-g-native-phase-readouts.md#mirror-arc-octant-zero-variance-memory-dimension)
 - [有限次查询怎样分辨原生门](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-uses-all-native-labels)

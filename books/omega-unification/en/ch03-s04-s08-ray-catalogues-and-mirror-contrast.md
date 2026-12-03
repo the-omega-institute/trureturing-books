@@ -733,7 +733,6 @@ $$
 For $r=3/5$ and $u=8/25$ the limiting coefficient is $\sqrt6/5$. Every exponent above $1/4$ requires an unbounded error constant in this neighbourhood. Two constraints become tight together. The shorter sampling segment exhausts its transverse light travel distance, and the whole outward leg exhausts its available time for axial displacement. The limiting route has lightlike segments. This estimate concerns the maximum clock reading inferred from position. The precision of a direct clock measurement has its own calibration.
 
 <a id="mirror-minimal-arc-clock-compatibility-overlap"></a>
-
 **If two directions are compatible with a common clock budget, can their coherent overlap be assigned the value one?** In the [two transverse photographs](#mirror-minimal-arc-composable-camera-slices), $r=B=3/5$ and both radii are $4/25$. The clock admits angular separations $0\le d\le\theta_*$, with $\pi/2<\theta_*<\pi$. Take three directions $e_1,e_2,-e_1$ in the transverse plane. Scoring a compatible pair as one and an incompatible pair as zero gives
 
 $$
@@ -747,7 +746,6 @@ $$
 One can also assign coherent markers to the full circle of directions. At each direction use the $L^2$-normalized indicator of an arc of angular length $\theta_*$ centered on that direction. The inner product is the length of the intersection divided by $\theta_*$. At shortest angular distance $d\in[0,\pi]$ it equals $\max(1-d/\theta_*,0)$. This gives positive overlaps in the interior of the admissible clock range and zero overlap at its tangent boundary, where motion is still feasible. The marker assignment makes an additional visibility prediction that a recombiner can test.
 
 <a id="mirror-minimal-arc-sampled-right-turn-defect"></a>
-
 **How does replacing two orthogonal displacements by one direct link change the range of possible reunion clocks?** In the [multi-time experiment](#mirror-minimal-arc-composable-camera-slices), let $\delta_i>0$ be the normalized durations of two adjacent intervals. Their mean transverse velocities in units of $c$ are $v_i=(z_i-z_{i-1})/\delta_i$. Append a nonnegative component to get the unit vector $U_i=(v_i,\sqrt{1-|v_i|^2})$. With the intermediate sample retained the segments contribute $s_i=\delta_i\sqrt{1-|v_i|^2}$. Write $s_{\rm coarse}$ for the contribution of the direct link when the intermediate position is omitted.
 
 `ARGUED` Expanding the squares and using $|U_i|=1$ gives
@@ -761,7 +759,6 @@ For any run of consecutive segments merged into one interval, the right side bec
 Extend the [right-turn native clock example](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-right-turn-proper-time-witness) by a final transverse return to the axis. Use three outward intervals $\delta=(1/4,1/4,1/2)$ and mean transverse velocities $(3/5,0)$, $(0,3/5)$ and $(-3/10,-3/10)$. The outward leg ends with zero transverse displacement. Recording the transverse position at the halfway time of the outward leg and merging the first two intervals gives $C_{\rm coarse}=\sqrt{82}/10$. Add an exposure one quarter of the way through the outward leg. It resolves the two orthogonal displacements and gives $C_{\rm fine}=2/5+\sqrt{82}/20$. Take $r=3/5$. Substitution in $(4/5+\sqrt{C^2-r^2})/2$ gives respective clock ceilings of about $0.73912$ and $0.70299$. A reunion reading of $18T/25$ is compatible with the coarse record. The extra photograph excludes this route. Exchanging the equal-duration first two segments changes the quarter-time transverse position while leaving the defect and both clock ceilings invariant.
 
 <a id="mirror-minimal-arc-camera-radius-exclusion"></a>
-
 **How precise must localization be to establish a conflict between two photographs and the reunion clock?** `MODEL` Keep $r=B=3/5$ in the [opposite-direction photograph experiment](#mirror-minimal-arc-composable-camera-slices). At one third and two thirds of the outward leg the position readings are $h e$ and $-h e$, where $h=4/25$ and $e$ is a transverse unit vector. Each true position may lie anywhere in its own closed ball of radius $\epsilon$ around the reported center, in units of $cD$.
 
 `ARGUED` Put $k=\max(h-\epsilon,0)$. The first and last transverse displacements are at least $k$, and the middle one is at least $2k$. The positions $ke,-ke$ attain all three minima together. Thus the largest $C$ compatible with the photographs is $2\sqrt{1/9-k^2}+\sqrt{1/9-4k^2}$. Set this equal to the clock requirement $a=\sqrt{13}/5$. With $x=\sqrt{1/9-k^2}$ the equation is $2x+\sqrt{4x^2-1/3}=a$, giving $x=(a^2+1/3)/(4a)$ and $k^2=23/975$. The critical localization radius is
@@ -915,6 +912,9 @@ The advantage is strict exactly for $0<k<32/49$, where the optimal $x$ lies in t
 - <a id="mirror-arc-octant-ten-path-rh-memory-readout"></a> [Can a single terminal intensity reveal what the midpoint recorded about ten equal-terminal paths?](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-path-rh-memory-readout)
 - <a id="mirror-arc-octant-entangled-two-midpoint-payloads"></a> [Can two payloads passing through the same gate expose both sign bits perfectly at the midpoint?](appendix-g-native-phase-readouts.md#mirror-arc-octant-entangled-two-midpoint-payloads)
 - <a id="mirror-arc-octant-ten-route-information-and-interference"></a> [How much interference can ten equal-terminal histories retain after a midpoint memory records their paths?](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-route-information-and-interference)
+- [Phase, purity, and cycle moments without clock labels](appendix-g-native-phase-readouts.md#mirror-arc-octant-untimed-paired-sign-cut)
+- [Semilinear reuse and divisibility across Klein throats](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-semilinear-klein-throat)
+- [Landau drift against a stationary reference arm](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-stationary-reference-landau-drift)
 - [Inversion and conditioning at classical zeros](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ninety-classical-zero-memory-certificate)
 - [Port fluctuations, attention weights, and observer memory](appendix-g-native-phase-readouts.md#mirror-arc-octant-zero-variance-memory-dimension)
 - [Distinguishing native gates with a finite number of calls](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-uses-all-native-labels)
