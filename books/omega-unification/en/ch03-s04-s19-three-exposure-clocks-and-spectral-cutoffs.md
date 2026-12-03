@@ -654,6 +654,52 @@ $$
 $$
 This inequality for the finite prime-power discrepancy remains open. Establishing it on one of the three axes suffices for the shrinking simultaneous-hit conclusion.
 
+### A narrower observation window reduces the sufficient moment order {#ou-three-clock-narrow-window-moment}
+
+Keep the inclusive cutoff $(0,T]$ and the same residual prime powers $X_k=p^k$. Set $w=T^{-\alpha}$ and $b=T^{-\sigma}$ with $0<\alpha,\sigma<1$. In the [three-reading estimate](#ou-three-clock-montgomery-three-point), the kernel lower bound on $[-w/2,w/2]$ holds for every $0<w\le1$. The reproduction tail $\sqrt D(1+Tw)^{(1-J)/2}$ tends to zero at the chosen width for fixed $J\ge2$. Thus the same $c_w=o(wL/D)$ criterion suffices. The [sharp Weil transfer](#ou-three-clock-sharp-prime-window-moment) extends to $T^{-1}\le b\le1$. Its endpoint tails sum to $O(b^{-1}[\log(3+T)+\log(2+1/b)])$, and the gamma variation is $O(\log(2+T+b^{-1}))$. The remote part of the derivative integral is $O(Tb^{-3}/(T+b^{-1})^4)=O(1)$. The squared transfer error relative to $wL/D$ is then $O(DT^{2\sigma-1-\alpha})$.
+
+Write $E_s(x)=\psi(xe^{s/T})-\psi(x)-x(e^{s/T}-1)$ and $B=Tb$. For $r>2$, suppose the mean over the residual $k$ of the normalized global moments
+
+$$
+M_k(s)=X_k^{-1-r/2}\int_{X_k/2}^{2X_k}|E_s(x)|^r\,dx
+$$
+
+is $O(T^\eta [(1+|s|)/T]^{r/2}L^C)$ uniformly for $|s|\le B$, with fixed $\eta\ge0$ and $C$. For $u=k\log p+wz$, put $Q_u(s)=e^{-u/2}E_s(e^u)$. Change variables $x=X_k e^{wz}$. The triangular average of $|Q_u(s)|^2$ is bounded by $O((wX_k^2)^{-1}\int_{X_ke^{-w}}^{X_ke^w}|E_s(x)|^2\,dx)$. Hölder bounds this by $O(w^{-2/r}M_k(s)^{2/r})$. Concavity of the power $2/r$ permits the global moment hypothesis averaged over $k$.
+
+In the Stieltjes formula for $P_{T,b}(u)$ the weight on $dQ_u(s)$ is $T e^{-s/(2T)}F(s/B)g(s)$, where $g(s)=\int_0^1e^{-isy}\,dy$. Its endpoints vanish. After removing the factor $T$, its derivative is $O((1+|s|)^{-1})$ by integration by parts for $g$ and $g'$. Cauchy–Schwarz bounds $|P_{T,b}(u)|^2$ by
+
+$$
+O\left(T^2\log(2+B)\int_{-B}^{B}\frac{|Q_u(s)|^2}{1+|s|}\,ds\right).
+$$
+
+The mean in $k,z$ with triangular weights is therefore $O(T^{2-\sigma+(2\alpha+2\eta)/r}L^{C+1})$. Since $K_w(wz)\asymp w(1-|z|)$, the required mean is $o(NL/(wD))$. Both the prime moment and transfer error have power savings if
+
+$$
+1-\alpha+\frac{2\alpha+2\eta}{r}<\sigma<\frac{1+\alpha}{2}.
+$$
+
+For $r=4$, $w=T^{-3/4}$ and $b=T^{-4/5}$, any $\eta<7/20$ suffices. The prime transform saves $T^{-7/40+\eta/2}$ and the squared transfer error has power $-3/20$. With $\eta=0$, each fixed $r>2$ admits $\alpha$ in $(r/(3r-4),1)$ and then an admissible $\sigma$. The required global moment still covers the full proportional range on the actual prime progression. Near the largest $k$, a step of size $X_k/T$ exceeds every fixed upper power $X_k^{1-\delta}$. The additive result of Montgomery and Soundararajan requires uniform prime-tuple estimates and has range $H\le N^{1/r}$ for an even moment of order $r$. Chan transfers assumed asymptotics in fixed power ranges. The actual prime estimate here remains open. [Montgomery and Soundararajan, Theorem 3](https://arxiv.org/abs/math/0409258) · [Chan, Theorem 1.1](https://arxiv.org/abs/math/0409530)
+
+The [distinct unit-mass spectrum below](#ou-three-clock-infinite-small-alpha-obstruction) also obstructs inference at these narrower widths. At its dyadic cutoffs, put $\lambda=(L/D)^{1/4}$. On each axis, $\gg n/L$ good harmonics retain amplitude $\gg \lambda N$ within distance $c\lambda/T$. The lower bound $K_w\ge2w$ on the central half-window gives $c_w\gg w\lambda^2\min(Tw,\lambda)$. For every fixed $\alpha<1$ and $w=T^{-\alpha}$ this is $\gg w(L/D)^{3/4}$.
+
+**A finite condition on the actual zero differences.** Use $w=T^{-3/4}$, $b=T^{-4/5}$ and $B=T^{1/5}$. Write $a_s(\gamma)=(e^{(1/2+i\gamma)s/T}-1)/(1/2+i\gamma)$ and $S_{Y,s}(u)=\sum_{|\gamma|\le Y}a_s(\gamma)e^{i\gamma u}$. This auxiliary sum includes both signs and multiplicities. Choose $H(v)=C\operatorname{sinc}^2(dv/2)\ge e^{3v}$ for $|v|\le1$, with $0<d<\min(1,\pi/\log p)$. Define
+
+$$
+F_Y(s)=\frac{1}{|R|}\sum_{k\in R}\int_{\mathbb R}H(v)|S_{Y,s}(k\log p+v)|^4\,dv,\qquad
+I_{T,Y}=\frac{T^2}{B}\int_0^B\frac{F_Y(s)}{(1+s)^2}\,ds.
+$$
+
+The von Mangoldt formula gives $Q_u(s)=-S_{\infty,s}(u)+O((|s|/T)e^{-5u/2})$ at continuity points. The negative step satisfies $Q_u(-s)=-e^{-s/(2T)}Q_{u-s/T}(s)$. The majorant on $[-1,1]$ accommodates this shift in each logarithmic integration interval. In a shell $Y_0<|\gamma|\le2Y_0$, the Fourier support of $H$ allows at most $O((Y_0\log(2Y_0))^3\log(2Y_0))$ quadruples. Here three ordinates determine an interval of length $2d$ for the fourth. Since $|a_s(\gamma)|\ll|\gamma|^{-1}$, the fourth-power integral for that shell is $O((\log(2Y_0))^4/Y_0)$. Summing fourth roots along dyadic shells proves the same fourth-power tail bound for the full tail above $Y$.
+
+In the transfer above, Cauchy–Schwarz in $s$ bounds $\int_{-B}^B(\operatorname{mean}_k M_k(s))^{1/2}/(1+|s|)\,ds$ by $O((B/T)\sqrt{I_{T,Y}+T^{9/5}(\log(2Y))^4/Y+1})$. After the Weil transfer the relative observer bound is
+
+$$
+\frac{c_w}{wL/D}\ll \frac DL T^{-7/40}
+\sqrt{I_{T,Y}+T^{9/5}(\log(2Y))^4/Y+1}+D T^{-3/20}.
+$$
+
+Thus $I_{T,T^{3/2}}=O(T^\eta L^C)$ for $\eta<7/20$ suffices. The auxiliary tail then saves $T^{-1/40}$ apart from logarithms, with the observation cutoff still $(0,T]$. Expanding $F_Y$ inserts $\widehat H(\Delta)|R|^{-1}\sum_{k\in R}e^{ik\log p\,\Delta}$, where $\Delta=\gamma_1+\gamma_2-\gamma_3-\gamma_4$. For $1\le s\le B$, put $U=T/s$. There are $\asymp U^2 L^2$ ordered pair sums with $\gamma_j\in[U/4,U/2]$, uniformly since $T^{4/5}\le U\le T$. They fit into $O(U|R|)$ bins of width $c/|R|$. Two sums in the same bin keep both Fourier factors bounded below in magnitude and contribute weights $\gg U^{-4}$. Cauchy–Schwarz on the bin counts gives $\gg L^4/(U|R|)$ for the termwise absolute sum. Its contribution with the $I_{T,Y}$ weights is $\gg T^{4/5}L^5/|R|$ at $Y\ge T$. The sufficient estimate retains the signed weights and progression phases. [Von Mangoldt formula](appendix-c.md)
+
 ### The restricted Montgomery band also permits high prime-axis concentration {#ou-three-clock-infinite-small-alpha-obstruction}
 
 With the critical-line input and the classical Montgomery theorem, one can construct a single increasing sequence of distinct unit-mass ordinates that retains sharp counting, the full signed low directional strip, and the qualitative Montgomery formula on every fixed compact subset of $|v|/L<1$. At every sufficiently large dyadic cutoff its three high prime-axis means satisfy $c_w\gg w(L/D)^{3/4}$ for $T^{-1/2}\le w\le1$, simultaneously. These means exceed the scale $wL/D$ by an unbounded factor. The construction tests which estimates suffice for the high three-point criterion. The problem of estimating that criterion for the actual zeros remains open.

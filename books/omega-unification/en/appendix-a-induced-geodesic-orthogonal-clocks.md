@@ -663,6 +663,36 @@ g_\delta=\bigl[\sin^2(z\sin r)-\sin^2(z h_2/h_1)\bigr]_+ .
 $$
 The strict per-reading noise allowance is half the positive gap. For finite packets first subtract the route-specific uniform approximation allowances from $g_\delta$. When that residual is positive, both settings can be sampled with a fixed number of repetitions at fixed confidence, keeping each packet's setting and mount fixed. A positive limiting gap occurs exactly when $\delta<\alpha-2\arcsin(h_2/h_1)$. For the actual waist coefficients and two orthogonal settings, the critical cap is about $30.1672^\circ$. For instance, at $\delta=15^\circ$ and $z=\pi/3$, the limiting probability gap is about $0.10539$.
 
+#### Three orthogonal settings in chronological order {#ou-waist-high-zero-three-setting-drift}
+
+Use three labeled orthogonal settings $e_1,e_2,e_3$ in that order, with the same static mount on repetitions of each setting and at most $\delta$ axis-line drift between consecutive settings. The first and third mounts have no further constraint. Normalize the two angle magnitudes to $1$ and $k=h_2/h_1\in(0,1)$. In the same coherent limit, the two scalar Bell record sets first intersect at
+
+$$
+\delta_3(k)=
+\begin{cases}
+\arccos(k/\sqrt2)-\arcsin k, & 0<k\le 1/\sqrt5,\\
+\arctan((\sqrt{2-k^2}-k)/(2k)), & 1/\sqrt5< k<1 .
+\end{cases}
+$$
+
+The common monotone Bell transformation lets us work in normalized squared responses $x_i$, so a collision has $0\le x_i\le k^2$. For a route of magnitude $h$ the setting-axis distances are $\rho_i=\arcsin(\sqrt{x_i}/h)$. The middle mount has $|n_2|=\cos\rho_2$. To reach each endpoint under the drift cap, its distance to the endpoint's setting axis must differ from $\rho_i$ by at most $\delta$. This condition follows from the triangle inequality and is sufficient by moving along a great circle to the required distance. Thus the possible values of $n_1^2$ and $n_3^2$ each form an interval. Their sum must be $\sin^2\rho_2$.
+
+Set $G(x)=\cos^2(\min(\pi/2,\arcsin\sqrt x+\delta))$ and $F(x)=\cos^2((\arcsin\sqrt x-\delta)_+)$. The two interval tests together reduce to
+$$
+G(x_1)+G(x_3)\le x_2\le k^2\bigl(F(x_1/k^2)+F(x_3/k^2)\bigr),\qquad x_2\le k^2 .
+$$
+The left inequality for the smaller route is weaker since $G$ decreases and its prefactor is $k^2$. The right inequality for the larger route is weaker since $F$ decreases. Expanding the cosines shows that $G$ is convex and $F$ concave. On their nonconstant pieces the nonlinear terms are respectively $-\sin(2\delta)\sqrt{x(1-x)}$ and $+\sin(2\delta)\sqrt{x(1-x)}$. At each interior join with a constant piece the derivative is zero. Averaging $x_1,x_3$ therefore preserves feasibility. Write their common square root as $s$.
+
+Let $\beta=\arccos(k/\sqrt2)$. The lower test requires $\arcsin s+\delta\ge\beta$. For $k\le1/\sqrt5$ this forces $\delta\ge\beta-\arcsin k\ge\pi/4$. At equality the record $x_1=x_2=x_3=k^2$ passes both tests, since $F(1)=\sin^2\delta\ge1/2$.
+
+For $k>1/\sqrt5$ write $t=\arctan((\sqrt{2-k^2}-k)/(2k))<\pi/4$. Put $s_\ast=\sin(\beta-t)=k\sin(t+\pi/4)$; the equality follows by multiplying out $\tan t$. At $\delta=t$ and $s=s_\ast$ the two bounds on $x_2$ equal $k^2$, giving a collision. For $\delta\le t$ the lower test forces $s\ge s_\ast$. Then $\arcsin(s/k)\ge t+\pi/4>\delta$, and comparing the two bounds on $x_2$ requires
+$$
+\frac{\sqrt{1-s^2}-\sqrt{k^2-s^2}}{2s}\le\tan\delta .
+$$
+The function on the left is increasing for $s\ge k/\sqrt{1+k^2}$, by differentiating it as a function of $1/s^2$. In fact $s_\ast\ge k/\sqrt{1+k^2}$, since $\tan t\ge (1-k)/(1+k)$. After clearing denominators and squaring the latter comparison, the numerator difference is $2(1-k)(k^3-k^2+3k+1)>0$. At $s_\ast$ the left side equals $\tan t$, excluding any earlier collision.
+
+For the actual waist pair, $\delta_3\simeq39.58078^\circ$. Below this cap the compact limiting record sets have positive separation. At the cap the interval construction gives explicit coincident limiting records.
+
 #### Exact risk for a single native coordinate setting {#ou-waist-high-zero-single-risk}
 
 For a fixed budget of $n$ forward calls, give the two routes equal prior probabilities and take the worst pair of allowed mountings. Restrict the experiment to the calibrated singleton setting on one native coordinate, with private fresh signs and no controller record. Put $p_j=\sin^2(\theta_j/2)$. The minimum worst-mount mean error, even with adaptive operations and quantum memory, is
