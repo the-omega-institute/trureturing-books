@@ -267,6 +267,19 @@ $$
 $$
 The correction retains the actual evaluation depth and pole term at the zero. [First correction to the pole balance](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction)
 
+**The next coefficient of the zero-depth integral.** Take upper depths $1,1-p^2,1-q^2$, where $q\to0$ and eventually $0<p<q$. Fix a natural order $k$ and put $n=k+3$ and $N=pq(p+q)$. At evaluation depth $x=0$, write $A(u)=[(u^2+p^2)(u^2+q^2)]^{-1}$ and $r(u)=(1+u^2)^{-1}$. The resolvent integral is $I(0)=(4/\pi)\int_0^\infty A(u)r(u)^n\,du$.
+
+The half-line mass of $A$ is $\pi/(2N)$. The substitution $u=pq/v$ gives the mass of $u^2A(u)$ as $\pi/[2(p+q)]$. With $H_n(u)=\sum_{j=1}^n(n+1-j)r(u)^j$, the identity $r(u)^n=1-nu^2+u^4H_n(u)$ separates the first two terms exactly. It follows that
+
+$$
+\frac{NI(0)-2+2npq}{N}
+=\frac4\pi\int_0^\infty u^4A(u)H_n(u)\,du
+\longrightarrow
+2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
+$$
+
+For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. Using this coefficient at a moving zero requires an additional estimate for the changing evaluation depth at scale $N$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 
 The confluent formula above has just one other node in this case. With $s=\sqrt{1-a}$, the limit is $(3s-1-s^2)/(s^3(1-s)^3)$. The denominator is positive, and the numerator has its only zero on $0<s<1$ at $(3-\sqrt5)/2$. At the threshold the confluent limit vanishes, and the fixed-tail criterion keeps the coefficient strictly positive for distinct admissible nodes. This cutoff applies to grids of three sampling depths whose last depth is one. [Exact three-node threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)
