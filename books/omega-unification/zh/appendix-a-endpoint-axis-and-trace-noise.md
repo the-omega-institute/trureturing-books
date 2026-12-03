@@ -420,6 +420,74 @@ $$
 
 这比较同一实际路线、两个普通调用与不同隐藏原生标架律；$V_4$ 的较大首项包含边际轴信息，均匀 $T$ 则精确抹去单次调用的轴信息。
 
+## 原生坐标参照轴下的两调用风险 {#ou-body-native-coordinate-reference-risk}
+
+`MODEL / ARGUED` 固定已知单位轴 $u=-e_z$、$v=(X,Y,Z)$，令 $\kappa=-Z$。沿用[两次普通调用模型](#ou-body-shared-frame-ordinary-pair)的 $w,a\ge0$、$w^2+a^2=1$、等先验与访问约束；隐藏标架均匀取自 $T$，独立于假设及入块记忆，且无相关旁信息。允许预选任一定序、任意辅助系统、量子存储及保留全部结果的中间仪器。记最优风险为 $R_T^*$、最优输出半迹距为 $D_T^*=1-2R_T^*$，则精确有
+
+$$
+p=1-(w^2+a^2\kappa)^2,\qquad
+p\le D_T^*\le\min\{1,p+2wa^3|XY|\}.
+$$
+
+为推导此界，写 $R=D_sC^\ell$，其中三种循环与满足 $s_xs_ys_z=1$ 的四组符号独立均匀。置 $r=Ru,t=Rv$，并按 $(i,j,k)=(x,y,z),(y,z,x),(z,x,y)$ 登记循环。每个 $r=\epsilon e_i$（$\epsilon=\pm1$）的概率为 $1/6$。给定它，$s_i=-\epsilon$，其余两组符号等概率且 $s_js_k=-\epsilon$，故
+
+$$
+\begin{aligned}
+t_i&=\kappa\epsilon,\qquad t_j^2=X^2,\qquad t_k^2=Y^2,\\
+\mathbb E[t_j\mid r]&=\mathbb E[t_k\mid r]=0,\qquad
+\mathbb E[t_jt_k\mid r]=-\epsilon XY.
+\end{aligned}
+$$
+
+沿用 $\mathcal P_i=\mathcal P_{e_i}$、$\mathcal L_i=\mathcal L_{e_i}$，定义
+
+$$
+A_i=X^2\mathcal P_j+Y^2\mathcal P_k-(X^2+Y^2)\mathcal P_i,\qquad
+Q_{jk}(H)=\sigma_jH\sigma_k+\sigma_kH\sigma_j.
+$$
+
+展开 Pauli 共轭并使用上述条件矩，得到
+
+$$
+\begin{aligned}
+\mathbb E[\mathcal P_t-\mathcal P_r\mid r]&=A_i-\epsilon XYQ_{jk},\\
+\mathbb E[\mathcal L_t-\mathcal L_r\mid r]&=(\kappa-1)\epsilon\mathcal L_i.
+\end{aligned}
+$$
+
+先调用参照时，$\Delta_{\mathcal M}=\mathbb E[(\mathcal C_t-\mathcal C_r)\mathcal M\mathcal C_r]$。单调用平均相等，消去了 $\mathcal C_r$ 的恒等部分。代入 $\mathcal P_r=\mathcal P_i$、$\mathcal L_r=\epsilon\mathcal L_i$ 并平均 $\epsilon$，精确得
+
+$$
+\begin{aligned}
+\Delta_{\mathcal M}=\frac13\sum_i\bigl\{&
+a^4A_i\mathcal M\mathcal P_i-w^2a^2(1-\kappa)\mathcal L_i\mathcal M\mathcal L_i\\
+&-wa^3XYQ_{jk}\mathcal M\mathcal L_i\bigr\}.
+\end{aligned}
+$$
+
+另一三次项为 $wa^3\mathbb E[(\mathcal L_t-\mathcal L_r)\mathcal M\mathcal P_r]$，因含单个 $\epsilon$ 而消失。先调用待测时，将各乘积中的左右算子交换，依次得到 $\mathcal P_i\mathcal M A_i$、$\mathcal L_i\mathcal M\mathcal L_i$、$\mathcal L_i\mathcal M Q_{jk}$，系数不变。
+
+由 $A_i=X^2(\mathcal P_j-\mathcal P_i)+Y^2(\mathcal P_k-\mathcal P_i)$，有 $\|A_i\|_\diamond\le2(1-\kappa^2)$。又 $Q_{jk}=\mathcal P_{(e_j+e_k)/\sqrt2}-\mathcal P_{(e_j-e_k)/\sqrt2}$，故 $\|Q_{jk}\|_\diamond\le2$；结合 $\|\mathcal L_i\|_\diamond\le2$ 及 $\|\mathcal M\|_\diamond=1$，两种顺序均满足
+
+$$
+\begin{aligned}
+\|\Delta_{\mathcal M}\|_\diamond
+&\le2a^4(1-\kappa^2)+4w^2a^2(1-\kappa)+4wa^3|XY|\\
+&=2p+4wa^3|XY|.
+\end{aligned}
+$$
+
+此界稳定于任意辅助输入；已知交换和全部仪器反馈均包含在固定的 CPTP 映射 $\mathcal M$ 中，因此它约束全部允许策略。逐标架单态比较给出下界 $p$，合起来证明所述区间。若 $XY=0$ 或 $wa=0$，便精确有 $D_T^*=p$、$R_T^*=R_H^*=(1-p)/2$，涵盖所有角度、$\kappa=\pm1$ 及模型端点。
+
+对[经典 RH 与 Cayley 校准的实际同报腰部分支](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)，[下节固定源安装的轴计算](#ou-body-native-equivalent-marginals)给出 $u=-e_z$、$X/g\to-\sqrt2/24$、$Y\to1$，其中 $g=\gamma^{-2}$；同一源分支有 $a=(\sqrt2/384)g^2+O(g^3)$。由上述风险区间及 Haar 精确值，
+
+$$
+0\le R_H^*(\gamma)-R_T^*(\gamma)\le wa^3|XY|
+=\left(\frac1{6\cdot384^3}+o(1)\right)\gamma^{-14}.
+$$
+
+这里 $w\to1$，系数为 $(\sqrt2/384)^3(\sqrt2/24)=1/(6\cdot384^3)$。这将此前 $O(a^3)=O(\gamma^{-12})$ 的风险差上界加强到 $O(\gamma^{-14})$。实际分支在充分大高度有 $XY\ne0$，其有限高度精确风险是否仍等于 Haar 最优值，仍是开放问题。
+
 ## 相同边缘信道下的原生共享标架增益 {#ou-body-native-equivalent-marginals}
 
 `MODEL / ARGUED` 能否精确隐藏每条路线的单调用标签，同时增强共享标架的联合信号？答案由一个三阶矩阵的核范数给出。下述首项公式覆盖本页的一次参照、一次待测实验；三点原生律在逐对校准安装下达到全局首项上界，而固定源安装也允许精确保持边缘相等并取得严格首项增益。
