@@ -142,6 +142,14 @@ Both probes undergo this transport in parallel with the same unknown midpoint. A
 
 Start with $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ and flip the bit between successive uses. The extreme histories each have norm $1/\sqrt2$ after factoring and end in orthogonal states. This attains the bound, giving optimal equal-prior success $1/2+2^{-r-2}$. With the four Hurwitz midpoints, two transports and one intervening flip attain $9/16$, matching the parallel two-pointer experiment.
 
+<a id="mirror-arc-shared-unknown-reference-two-detours"></a>
+
+**If the four native azimuths are misaligned with the laboratory, can [repeated spin transport](#mirror-arc-orthogonal-repeated-turn-query-limit) still reveal the grid?** `MODEL` In each run the entire grid has a uniform offset $\theta_0$. Each route chooses uniformly among the four grid points. The two choices are independent of each other and of the shared offset $\theta_0$. The alternative assigns independent uniform continuous azimuths to the two routes. Repeated uses of one route apply its fixed transport. The sequence of routes to be queried is specified in advance. Either individual route has a uniform circular marginal under both preparations.
+
+`ARGUED` For a harmonic $e^{i(k\theta_1+l\theta_2)}$, grid averaging requires each of $k,l$ to be a multiple of four, while averaging the common offset requires $k+l=0$. The first distinguishing modes are $(4,-4)$ and $(-4,4)$. With initially aligned pointers polarized along $i$, at least four copies on each route are needed. At exactly four each, the difference of the joint states is $(|1111,0000\rangle\langle0000,1111|+\text{its Hermitian conjugate})/256$, with trace distance $1/256$.
+
+With freely chosen inputs and intermediate controls, each forward use adds at most two to the density-matrix degree for that route. At least two uses per route are necessary. With exactly two each, the distinguishing harmonic comes only from pairing the two amplitude histories that raise on every use of one route and lower on every use of the other. The common coefficient on the cross terms is $1/16$. The two vectors remaining after extracting the amplitude factors have norm product at most $1/2$, bounded by the polarization probabilities at the first use. The final trace distance is therefore at most $1/32$. Start one spin in $|+\rangle$ and use the first route twice, then the second twice. Flip the spin between the two uses within each route and carry it straight across the change of route. The extreme histories have equal norm and orthogonal outputs, attaining optimal equal-prior success $33/64$. The two routes supply a common angular frame without having to calibrate its origin.
+
 <a id="schedule-arc-relative-detour-finite-order-trigram"></a>
 
 **If two detours have identical speed histories, which rational midpoint alignments make their relative parallel transport return after finitely many repeats?** `MODEL` In the [round orthogonal-arc experiment](#schedule-orthogonal-octant-clock-matching), fix $p=1,q=i$ and choose unit intermediate points $m,n$ in $\operatorname{span}(j,k)$. Traverse each two-leg detour along its short great-circle arcs with the same speed schedule. Distance, laboratory time, proper time and every integrated speed-only reading agree. Denote spatial Levi–Civita transport via $m$ by $P_m$ and transport on the direct short arc by $D$, both from $T_pS^3$ to $T_qS^3$. Compare $P_n^{-1}P_m$ in the oriented basis $(i,j,k)$.
@@ -363,3 +371,55 @@ J_g^a(n_g)_a\,d\Sigma_g=J_{\bar g}^a(n_{\bar g})_a\,d\Sigma_{\bar g}.
 $$
 
 Take a spacelike Cauchy slice after the source support and before the detector window. Let $\phi$ be the retarded source field and $\psi$ the advanced field of the adjoint detector source $h$. After the slice, $P_g\phi=0$ and $P_g\psi=h$. Integrate $\nabla_aJ^a=\phi P_g\psi-\psi P_g\phi$ over this future region. The advanced field vanishes after the detector window. With the future unit conormal the result is $\int_\Sigma J^a(n_g)_a\,d\Sigma_g=\int\phi h\,d{\rm vol}_g$, the full detector response. One can apply the identity first to smooth packets and then take the time-smeared fixed-site limit in the kernel convention. At a slice point $z$ the forward field in that convention acquires $V(a)^{-1/2}V(z)^{-1/2}$ and the backward field acquires $V(b)^{-1/2}V(z)^{-1/2}$ relative to the reference. The pointwise current identity therefore leaves the same external factor $(V(a)V(b))^{-1/2}$ on any common window. The window reading equals the full response exactly when the complement contributes zero net flux. The wave dynamics, source and measure specify the comparison between an end-to-end reading and one cut at an intermediate slice.
+
+## Curvature tests with rational paths and complete transport
+
+<a id="mirror-arc-all-hurwitz-holonomy-alias-classes"></a>
+
+**Can all native spin loops certify continuum flatness for the [same connection family](#mirror-arc-octant-spin-connection-strength)?** `MODEL` Use the group $G$ of twenty-four signed Hurwitz rotors. Each step follows a minor great-circle arc from $x$ to any $y\ne-x$. With $h=x^{-1}y$ the edge transport is $h^{-t}$, taking the power along that arc. Use a calibrated reference distinguishing the spin returns $+1$ and $-1$.
+
+`ARGUED` Every native loop returns to $+1$ exactly when
+
+$$
+t\equiv0\quad\text{or}\quad t\equiv1\pmod{12}.
+$$
+
+The octant loop first forces integer $t$ congruent to zero or one modulo four. Invert the transports and multiply them in path order, giving ordinary integer powers $h^t$ of the successive increments. If every loop is trivial, products along paths from the identity define a homomorphism. Left translation preserves the increments, so concatenation of translated paths gives the group law. For the excluded single increment $-1$, a path using $i^2$ gives the image $(-1)^t$ as well.
+
+For $t\equiv0\pmod4$ the quaternion subgroup $Q_8$ maps to the identity. Then $h$ and $uhu^{-1}$ have the same image for each $u\in Q_8$, while $(uhu^{-1})^t=uh^tu^{-1}$. Thus $h^t$ commutes with $Q_8$ and lies in $\{\pm1\}$. Taking the order-six element $h=(1+i+j+k)/2$ gives $3\mid t$. For $t\equiv1\pmod4$ the homomorphism fixes $Q_8$. Now $h^t$ and $h$ induce the same conjugation on $Q_8$, so $h^{t-1}\in\{\pm1\}$ and $3\mid(t-1)$. Conversely every element order in $G$ divides twelve. The two displayed classes reproduce the transports at $t=0$ or $t=1$ on every native edge. Thus at $t=12$ all native spin loops close trivially even though the continuum connection has nonzero curvature.
+
+<a id="mirror-arc-two-rational-triangles-exact-flatness"></a>
+
+**Can one extra rational waypoint remove the [flatness aliases of the native loops](#mirror-arc-all-hurwitz-holonomy-alias-classes)?** `MODEL` Keep the specified family $A_t=t\omega$. First compare the spin transport along $1\to j\to i$ with the direct arc $1\to i$. Add the rational midpoint $m=(3+4j)/5=\exp(j\alpha)$ outside the native catalog, and compare $1\to m\to i$ to the same reference. Here $\cos\alpha=3/5$ and $\alpha/\pi$ is irrational. Otherwise $e^{i\alpha}$ would be a root of unity and its sum with its inverse, $2\cos\alpha=6/5$, would be a rational algebraic integer.
+
+`ARGUED` An exact $+1$ on the first loop forces integer $t$ congruent to zero or one modulo four. The last leg of the second detour has length $\pi/2$ and generator $m^{-1}i=i\cos\alpha+k\sin\alpha$. For $t\equiv0\pmod4$ both the direct and last-leg transports are the identity, giving loop $\exp(-jt\alpha)$. For $t\equiv1\pmod4$ the inverse direct transport times the last-leg transport equals $m$, giving $\exp[-j(t-1)\alpha]$. Irrationality of $\alpha/\pi$ makes simultaneous exact $+1$ returns equivalent to $t=0$ or $t=1$. These are precisely the zero-curvature members of this family.
+
+Finite precision gives a different inference. For convergent denominators $q$ of $6\alpha/\pi$ take $t=12q$. Every native path reading agrees with $t=0$, and the quaternion distance from the second loop to the identity can be at most $2\pi/q$, since $12q\alpha$ lies within $2\pi/q$ of a multiple of $2\pi$. The curvature coefficient $t(t-1)$ grows without bound along these denominators. The two rational triangles give exact identification. Turning instrumental tolerance into a curvature bound requires control of the parameter range or further measurements.
+
+<a id="mirror-arc-rational-waypoint-random-spin-test"></a>
+
+**If the observer draws a [test waypoint](#mirror-arc-two-rational-triangles-exact-flatness) at random, can finite precision detect every native-flat alias uniformly?** `MODEL` Assume all native spin returns are exactly trivial, so $t=12k$ or $t=1+12k$ with integer $k$. Relative to the direct route, the detour via $m=\exp(j\alpha)$ has loop $\exp(-12kj\alpha)$ in either class. Coherent comparison against its calibrated reference gives dark-port probability $p(\alpha)=[1-\cos(12k\alpha)]/2$.
+
+`ARGUED` Uniform continuous sampling on $(0,\pi/6)$ gives a permanently dark port for $k=0$ and mean dark probability $1/2$ for every nonzero $k$, since the integral covers an integer number of cosine periods. For any fixed countably supported law, including one supported on rational-coordinate waypoints, arbitrarily large $k$ make the mean dark probability arbitrarily small. Retain finitely many waypoints with omitted mass less than $\delta$. Simultaneous approximation on their finite-dimensional torus makes all retained phases $12k\alpha$ approach multiples of $2\pi$ for arbitrarily large $k$. If they have an exact common period, its multiples suffice. The omitted points add at most $\delta$ to the mean.
+
+With a known bound $|k|\le K$ for an integer $K\ge1$, finite rational calibration is possible. Take $M=K+1$ target angles $\alpha_r=(r+1/2)\pi/(6M)$ for $0\le r<M$, with equal weights. Summing roots of unity gives mean dark probability $1/2$ for every $1\le|k|\le K$. Replace each target by a rational-coordinate waypoint on the same arc within angular error $\varepsilon$. The mean probability changes by at most $6K\varepsilon$. Thus $\varepsilon\le1/(24K)$ guarantees dark probability at least $1/4$ for all these nonzero parameters.
+
+<a id="mirror-arc-logarithmic-rational-waypoint-bank"></a>
+
+**With $1\le|k|\le K$ known in the [random waypoint test](#mirror-arc-rational-waypoint-random-spin-test), how many fixed waypoints guarantee a mean dark probability of at least $1/4$?** `MODEL` Choose fixed angles $\alpha_l$ and nonnegative normalized weights. The readings are $p_k(\alpha_l)=[1-\cos(12k\alpha_l)]/2$ for an integer bound $K\ge1$.
+
+`ARGUED` For $m$ waypoints divide each phase circle into six equal half-open intervals. The $K+1$ vectors $(12j\alpha_l\bmod 2\pi)_l$, $j=0,\ldots,K$, then occupy $6^m$ boxes. If $K+1>6^m$, two share a box. Their index difference gives some $1\le k\le K$ for which every phase has distance less than $\pi/3$ from zero. Every port probability for this $k$ is below $1/4$. Thus at least $\log_6(K+1)$ settings are needed.
+
+Conversely take $m=\lceil32\log(2K)\rceil$ independent uniform angles in $(0,\pi/6)$ with equal weights. For each positive $k\le K$ the mean is $1/2$. Hoeffding's inequality bounds the probability of an empirical mean below $3/8$ by $e^{-m/32}$. The union bound for all $K$ positive indices gives failure probability at most $1/2$. Choose a successful sample and approximate each angle by a rational circle point within $1/(48K)$, changing the mean readings by at most $1/8$. The optimal order of the number of fixed rational settings is therefore $\log(K+1)$. Each certificate for rational circle points can be checked from the real parts of rational complex powers.
+
+<a id="mirror-arc-three-rational-waypoints-thirty-six"></a>
+
+**Can the [minimum number of fixed waypoints](#mirror-arc-logarithmic-rational-waypoint-bank) be determined exactly for $1\le |k|\le36$?** `CERT` Use the arguments of the three equally weighted rational circle points
+
+$$
+z_1=(35+12i)/37,\qquad z_2=(40+9i)/41,\qquad z_3=(285+68i)/293 .
+$$
+
+The mean dark-port probability is $p_k=(3-\sum_l\operatorname{Re}z_l^{12k})/6$. The certificate can be reproduced entirely in rational arithmetic. For each $z_l$ initialize $C_0=1$, $C_1=\operatorname{Re}z_l^{12}$ and iterate $C_{j+1}=2C_1C_j-C_{j-1}$ through index $36$. Combine the three entries at each index to obtain $p_j$. The unique minimum among positive indices occurs at $j=16$ and satisfies $255/1000<p_{16}<256/1000$, putting every tested index above $1/4$.
+
+`ARGUED` For two waypoints, $37>6^2$ guarantees some positive index at which both readings fall below $1/4$. Thus this weighted-port experiment requires exactly three settings.
