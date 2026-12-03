@@ -143,6 +143,49 @@ $$
 
 取四分之一转角即有 $G=1$，但两个接点的切向内积绝对值均为 $1/\sqrt2$。因此“投影正交”“一次／两次实际直角转向”须分别使用。这些路径结论针对固定单位球面模型；[诱导度量中的实际测地直角](appendix-a-induced-geodesic-orthogonal-clocks.md)另有自己的度量与路径前提。任意实轴也不自动属于[六规则坐标轴控制器](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity)的字母表。
 
+### 原生锐弧的接角与中点保真 {#ou-native-acute-joins-midpoint-fidelity}
+
+`MODEL` 在圆度量的有符号单位四元数球 $S^3$ 上，每段用一枚原生门，沿门指定两端之间的唯一最短大圆弧走，带符号重叠须在 $(0,1)$ 内。令 $G_{ab}(q)=h_aq\bar h_b/4$，其中 $h_a=(1,\pm1,\pm1,\pm1)$，后三个符号按 $+,-$ 的字典序编号 $0,\ldots,7$。接角取接点 $B$ 处指向前、后端点 $A,C$ 的两条切向射线之间的角。[§38.18.3 的原生双侧门约定](https://github.com/the-omega-institute/trureturing-books/blob/922710c051722190bc2a6c31150f900aed569464/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+`ARGUED` 若两个相邻重叠同为 $c$，两条切向射线由 $A-cB$ 和 $C-cB$ 给出，平方范数均为 $1-c^2$，故接角余弦为 $(A\cdot C-c^2)/(1-c^2)$。从 $1$ 出发，可达顶点恰为 $24$ 个 Hurwitz 单位。由这八个带符号的坐标单位和十六个半整数单位可读出，两两内积只取 $\{-1,-1/2,0,1/2,1\}$，所以每段锐弧都有 $c=1/2$、角长 $\pi/3$。两段总长 $2\pi/3$，首尾到不了对跖，接角余弦 $(4A\cdot C-1)/3$ 只能取 $\{-1,-1/3,1/3,1\}$，接角距直角至少 $\arcsin(1/3)$。正文的射影接角实验还允许零重叠腿，因而包含同一正交基中的直角。[单位种子的闭包复算](#ou-native-identity-closure) · [正文的 Hurwitz 射线接角](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-clock-native-ray-corners)
+
+<a id="ou-native-identity-closure"></a>
+
+`CERT / NUM` 在整数尺度 $X=2q$ 上，令 $F_{ab}(X)=h_aX\bar h_b/4$。两种可达集均从 $U_0=V_0=\{(2,0,0,0)\}$ 开始。恰走 $d+1$ 步的全门可达集为 $U_{d+1}=\{F_{ab}(X):X\in U_d,\ 0\le a,b<8\}$，相邻重叠任意。恰走 $d+1$ 段锐弧的可达集为 $V_{d+1}=\{F_{ab}(X):X\in V_d,\ 0\le a,b<8,\ X\cdot F_{ab}(X)=2\}$。两种递推都按完整带符号坐标去重。
+
+| 恰走门数 $d$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+| --- | --- | --- | --- | --- | --- |
+| 全门可达集 $U_d$ | 1 | 23 | 24 | 24 | 24 |
+| 锐弧可达集 $V_d$ | 1 | 8 | 23 | 24 | 24 |
+
+若改按至多 $d$ 步计数，把第零层到第 $d$ 层取并集。全门计数相同，锐弧计数依次为 $1,9,23,24,24$，其中第一步的累计计数含起点。$U_2=U_3$ 和 $V_3=V_4$ 分别给出两个闭包。它们都由八个带符号的坐标向量 $\pm2e_i$ 与十六个 $(\pm1,\pm1,\pm1,\pm1)$ 组成，$e_i$ 为标准坐标基。用所链接证书中的整数门函数执行上面的递推即可逐层核对。[全门闭包的整数门函数与 24 态检查](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388501163)
+
+`CERT / NUM` 固定 $A=1$，在 $64^2$ 个有序门对中有 $576$ 对两段均为锐弧。余弦 $-1,-1/3,1/3,1$ 依次出现 $72,216,216,72$ 次。计数保留同一输出的门址重数。最靠近 $0$ 的两个余弦均出现，故角度间隙在直角两侧都达到。[两门锐弧的精确计数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388501163)
+
+`MODEL` 余弦观察者只收到一个实数报告。已知真值要么是上述单位种子锐弧接角的余弦，要么是精确直角的余弦 $0$。报告等于真值加一个绝对值至多为 $\varepsilon$ 的未知误差，其中 $\varepsilon\ge0$。
+
+`ARGUED` 对这两类的全部允许报告都能正确判别，当且仅当 $\varepsilon<1/6$。真值之间的最小跨类距离为 $1/3$，半径 $\varepsilon$ 的闭区间须严格分离。等号处，真值 $0$ 与 $1/3$ 都可报告 $1/6$。[余弦间隙与闭误差判据](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388501163)
+
+`MODEL` 沿用上述门表，固定种子 $p=(-1,2,2,0)/3$、每段带符号重叠 $2/3$ 和共同恒正弧速 $v$。射影简单指同一路线内任意两个顶点既不相等也不互为负数。端点与钟时观察者只记录带符号首末态和各段历时，也就知道总行时。比较的两路须共用带符号终点。该种子的两门直角算例把接点重置为 $1$，并同步搬运门表来重放两段。[附录 G 的分母三直角与换标架](appendix-g-octant-gate-area.md#标架重置与父球面上的输运) · [两门与换标架复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7380699134)
+
+`CERT / NUM` 下表每个坐标元组是 $X_j=6q_j$。第一路依次用门 $(2,7),(2,2),(2,2),(6,0)$，第二路依次用门 $(2,7),(6,6),(4,2),(4,2)$。每路线内的五个射影顶点各异。[两条门词、顶点与整数复算证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+| 顶点编号 $j$ | 一次直角 | 两次直角 |
+| --- | --- | --- |
+| 0 | $(-2,4,4,0)$ | $(-2,4,4,0)$ |
+| 1 | $(-4,0,4,-2)$ | $(-4,0,4,-2)$ |
+| 2 | $(-4,-4,2,0)$ | $(-4,2,0,-4)$ |
+| 3 | $(-4,-2,0,-4)$ | $(0,4,2,-4)$ |
+| 4 | $(-2,0,4,-4)$ | $(-2,0,4,-4)$ |
+
+`ARGUED` 表中相邻整数点积均为 $24$，所以每段历时都是 $\arccos(2/3)/v$。两路的带符号首末态相同，总行时同为 $4\arccos(2/3)/v$，端点与钟时报告完全相同。隔步整数点积各为 $(0,24,16)$ 和 $(16,16,24)$。代入切向投影公式，接角余弦各为 $(-4/5,2/5,0)$ 和 $(0,0,2/5)$。因此上述报告无法确定直角次数。球面等距变换保持逐项接角，因而无法把第一条有时标路线送到第二条。[四段见证的精确点积](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+`CERT / NUM` 从每个当前顶点作用全部 64 门，按带符号输出去重，保留相邻整数点积 $24$ 的边。逐路扩展时剔除已见顶点及其负值，对同一带符号终点记录各路径的直角数，即隔步点积等于 $16$ 的次数。在深度 $1,2,3,4$，路径数依次为 $8,56,384,2600$，带符号终点数为 $8,43,89,94$，同时容许恰一次和恰两次直角的终点数为 $0,0,0,42$。对这个种子、门表、重叠和射影简单性条件，在所有带符号终点中，四段是首次存在这类共终点对的深度。去掉射影简单性限制，三段已有 $512$ 条路径、$90$ 个带符号终点，其中 $8$ 个各有这两类路径。[两种复访条件的分层枚举证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+`MODEL` 中点观察者事先知道制备是表中两条固定路线之一。在第二段末 $t=2\arccos(2/3)/v$，以已知初态 $p$ 作参照，只报告平方保真度 $\kappa=|p\cdot q_2|^2$ 加一个绝对值至多为 $\varepsilon$ 的未知误差，其中 $\varepsilon\ge0$。
+
+`ARGUED` 表中两条路线的 $p\cdot q_2$ 分别为 $0$ 和 $4/9$，故真保真度分别为 $0$ 和 $16/81$。报告区间 $[-\varepsilon,\varepsilon]$ 与 $[16/81-\varepsilon,16/81+\varepsilon]$ 不相交当且仅当 $\varepsilon<8/81$，这时用 $8/81$ 作分界即可。等号处两者均可报告 $8/81$。这项保证针对表中两种制备及其全部允许误差。[中点保真度的有理复算证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
 ## 四分之一转角的完整调用实验 {#ou-tft-rotation-pauli-experiment}
 
 现在固定 $\alpha=\beta=\gamma=\pi/2$。此时 $A_u=uu^{\mathsf T}$，所以

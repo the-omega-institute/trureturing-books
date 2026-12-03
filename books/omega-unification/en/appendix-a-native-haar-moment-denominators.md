@@ -146,7 +146,77 @@ The reduced denominator has $2$-part $2^{r-1}$. Since this moment is a linear co
 
 Suppose an equal-weight list of $N$ entries integrates these polynomials exactly and its node matrices have entries in $\mathcal O_K[1/D]$ for a fixed number field $K$. Multiplying each Haar moment by $N$ gives an element of $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$, since clearing powers of $D$ leaves a rational algebraic integer, which is an integer. Hence $\prod_{p\nmid D}p^{v_p(H_B)}$ divides $N$. The count $N$ includes repetitions. For the unrounded rational native loops, take $D=5$.
 
+This common denominator constrains the length of an equal-weight list. We first construct positive-weight cubature at one clock time, then turn rational weights into an equal-weight list.
+
+## Rational cubature at one native clock time {#ou-native-haar-clock-cubature}
+
+The prefixes, loop clock and frame distribution come from [equal-clock native prefix calibration](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration). [Two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing) specifies the rational loop pair $g,h$, their averaging operator $P$, the two-step norm $q$, and the covering exponent $\beta$. The [finite common-frame test](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame) gives the moment conditions for the band-limited space.
+
+`ARGUED` For $L\ge1$, sufficiently dense prefix coverage lets us choose new weights so that native frames of exact word length $n$ integrate $V_{2L}$ exactly. Here $V_{2L}$ is the real space of spin at most $2L$, of dimension $d=d_{2L}=\sum_{\ell=0}^{2L}(2\ell+1)^2$. Start with Euler-angle cubature of bandwidth $2L$, which integrates the square of every readout in this space. Write $X_i,p_i$ for its nodes and positive normalized weights. Replace each node by a reachable frame $X_i'$ at distance at most $r$. The weighted derivative estimate gives
+
+$$
+\left(\sum_i p_i|G(X_i')-G(X_i)|^2\right)^{1/2}
+\le\kappa\|G\|_2,\qquad
+\kappa=e^{r\sqrt{(2L)(2L+1)}}-1 .
+$$
+
+Point evaluation has norm $\sqrt{d-1}$ on the mean-zero subspace. Indeed, the sum of the squared values of any orthonormal basis of that subspace is translation invariant, and its Haar average is $d-1$. Take any nonzero mean-zero readout $G\in V_{2L}$. If all $G(X_i')\ge0$, then $G(X_i')^2\le \sqrt{d-1}\|G\|_2G(X_i')$. The weighted root mean square at the original nodes is $\|G\|_2$ and their weighted mean is zero. The perturbation bound therefore gives
+
+$$
+\frac{(1-\kappa)^2}{\sqrt{d-1}}\|G\|_2
+\le \sum_i p_iG(X_i')
+\le\kappa\|G\|_2 .
+$$
+
+For $\kappa\le1/(4\sqrt{d-1})$, we have $\kappa\le1/4$ and $(1-\kappa)^2\ge9/16>1/4$, so the bounds contradict each other. Applying the same argument to $-G$ shows that every nonzero mean-zero readout takes both signs at the moved nodes.
+
+Choose a basis of monomials in the rotation entries that includes the constant $1$. Map each reachable frame to the vector of its remaining basis values. If the Haar moment vector lay on the boundary or outside the convex hull of these vectors, a hyperplane through it would place all nodes in one closed half-space. The affine functional defining that hyperplane would give a nonzero mean-zero band-limited readout, contradicting the sign condition. The Haar moment vector is therefore in the interior of the convex hull. Carathéodory's theorem gives at most $d$ nodes. A smallest subset whose convex hull still contains the Haar moment vector is affinely independent with strictly positive barycentric weights. In coordinates based at the reference frame, rational native rotation entries give rational weights, since the Haar moments are rational and the barycentric equations have a unique solution. For the fixed physical rounded loops, the weights likewise belong to the real algebraic field of the rotation entries.
+
+A sufficient radius threshold is
+
+$$
+r_*=\frac{\log(1+1/(4\sqrt{d-1}))}{\sqrt{(2L)(2L+1)}}\asymp L^{-5/2}.
+$$
+
+Depth $n=(15/(2\beta))\log L+O(1)$ therefore suffices to obtain the required native prefix coverage. For prefixes selected by zeros, $\log T$ at least a sufficiently large constant times $L^{(15/2)(1+\log 2/\beta)}$ also suffices for this radius. All three suffixes at each frame reuse that frame's prefix. For a readout $F\in V_L$, both squared pair differences belong to $V_{2L}$, so the new weights give their exact Haar root-mean-square values.
+
+Exact quadrature is also possible when every frame must be prepared by rational loops at the same depth. For $L\ge1$, write $D=d_{2L}-1$, $E=d_{4L}-1$ and use $s_n=q^{\lfloor n/2\rfloor}$ from the two-step mixing bound. Let $S$ consist of the frames of all length-$n$ words, or of the frames actually reached by the zero-ordinate words through height $T$. Set $\varepsilon=0$ in the first case and use the word-law total variation bound derived using the critical-line theorem [@thm-ou-ch03-imported-rh], $\varepsilon=\varepsilon_{n,T}$ in the second. If
+$$
+\bigl(D+\sqrt{E(D-1)}\bigr)s_n+2D\varepsilon<1,
+$$
+then at most $d_{2L}$ frames from $S$ with positive rational weights suffice for exact quadrature. The common preparation depth gives the selected paths the same endpoint and clock reading. For $L=0$, any available frame suffices.
+
+To test whether the Haar moment vector is interior to the convex hull of these frames, take any real $f\in V_{2L}$ of Haar mean zero and unit $L^2$ norm. The sum of squares of an orthonormal basis of the mean-zero subspace is invariant under left translation and integrates to $D$. Therefore $|f|\le\sqrt D$. In the same way, the point-evaluation norm on the mean-zero part of $V_{4L}$ is $\sqrt E$. Let $\nu_n$ be the frame distribution of fair length-$n$ words. For any mean-zero function $H$ in either space, $\int H\,d\nu_n=(P^nH)(I)$, with $P$ the fair right average above. The spectral gap therefore gives $\left|\int f\,d\nu_n\right|\le\sqrt D\,s_n$. Also $f^2-1$ belongs to the mean-zero part of $V_{4L}$ and $\|f^2-1\|_2^2=\int f^4\,d\mu-1\le D-1$, so
+$$
+\int(f^2-\sqrt D\,f)\,d\nu_n\ge 1-\bigl(D+\sqrt{E(D-1)}\bigr)s_n.
+$$
+If $f$ is nonnegative throughout $S$, then $f^2-\sqrt D\,f$ is at most zero on $S$ and at most $2D$ on the whole group. Since $\nu_n(S^c)\le\varepsilon$, the integral is at most $2D\varepsilon$, contradicting the threshold. Applying this to $-f$ as well gives both signs of every nonzero linear direction on $S$. The separating hyperplane theorem gives the required convex-hull interior. The rational moment equations above then give at most $d_{2L}$ nodes with positive rational weights. In the full-word case one can increase $n$ until the threshold holds. At any fixed sufficiently large depth, the RH word-law error tends to zero as $T$ increases.
+
+Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$ with a sufficiently large additive constant makes the spectral-gap term at most $1/2$. It then suffices to have $\varepsilon<1/(4D)$. By the zero-word estimate above, taking $\log T$ to be a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ gives this bound.
+
+To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$.
+
+`CERT` Take $L=1$ for the [rational loop pair used for two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing). Realifying the Hermitian matrices for $\ell=1,2,3,4$ gives rational symmetric matrices of orders $6,10,14,18$. Successive elimination in the monomial order above gives positive pivots throughout. The rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
+
+### Exact Equal-Weight Cubature at One Native Clock Time {#ou-native-haar-equal-weight-clock-cubature}
+
+`ARGUED` For the unrounded rational loop pair and the fixed algebraic rounded pair, put $B=2L$ with $L\ge1$. Existing positive rational cubature integrates $V_B$ exactly at one prefix depth $n=O(\log(L+1))$. The rational pair uses a construction over $\mathbb Q$. The rounded construction obtains a common positive solution across all eight real embeddings. Averaging over the subgroup of order four that fixes $\mathbb Q(\sqrt{42})$ gives weights in that quadratic subfield. Symmetrized convolution with the remaining conjugate gives rational weights. Here $n$ is the final prefix depth. Let $K$ be the corresponding number field, and fix a positive integer $D$ such that multiplying either generator matrix by $D$ makes its entries algebraic integers.
+
+Take a basis of monomials in the rotation entries that includes the constant $1$. Expand the nonconstant evaluations in a fixed integral basis of $K$ to obtain rational moment equations, keeping a normalization row of ones. Eliminate support points by moving the weights along rational affine dependencies until a weight reaches zero. The remaining support is affinely independent and has size $s\le 1+k(d_B-1)$, where $k=[K:\mathbb Q]$ and $d_B=\dim V_B$. Thus $s=O(L^3)$. Select $s$ independent rows including normalization. Multiply each nonconstant row of degree $b_i\ge1$ by $D^{nb_i}$ to obtain an integer matrix $A$. Every native word is a rotation under every embedding. Thus the integer coordinates in that row have absolute value at most $C_K D^{nb_i}$, where $C_K$ depends only on the fixed integral basis and embedding matrix.
+
+The least common denominator of Haar moments of integer-coefficient polynomials in the rotation entries of degree at most $j\ge1$ is $H_j=\operatorname{lcm}(1,\ldots,j+1)/2$. Put $H_B^{(D)}=\prod_{p\nmid D}p^{v_p(H_B)}$. The integral-basis coordinates of a rational Haar moment are that rational number times the integer coordinates of $1$. Since $v_p(H_{b_i})\le\lfloor\log_p(b_i+1)\rfloor\le b_i$, the scaling factor $D^{nb_i}$ clears the entire denominator at each $p\mid D$ when $n\ge1$. The remaining denominator divides $H_B^{(D)}$, and the normalization row has right-hand side $1$. By Cramer’s rule, $N=H_B^{(D)}|\det A|$ makes every positive weight times $N$ a positive integer. Repeating each node that many times gives exactly $N$ list entries. Hadamard’s inequality yields
+
+$$
+N\le H_B^{(D)}s^{s/2}C_K^{s-1}D^{n\sum_{i=1}^{s-1}b_i}.
+$$
+
+Thus both loop pairs admit exact equal-weight cubature of $V_{2L}$ at one clock time with $\log N=O(L^4\log(L+1))$. The localized common denominator $H_{2L}^{(D)}$ must divide $N$. For the two specified models the integer-valued binomials give stronger asymptotic lower bounds on $\log N$, namely $2L\log L-O(L)$ for the rational loops and $\tfrac{1}{4} L\log L-O_{K,D}(L)$ for the fixed rounded loops. Here $N$ counts all prefixes with repetition. [Denominator tests on the same prefix list](appendix-a-rational-orthogonal-gates.md#ou-s3-native-padic-binomial)
+
+A zero ordinate can select each complete route in the equal-weight list. Let $w$ be a length-$n$ prefix from the list. For either same-clock loop pair, the three routes $wgg,wgh,whg$ share this prefix and have complete length $d=n+2$. The condition $\log T\ge C2^{n+2}$ suffices to find a representative ordinate through height $T$ for every such binary word. Applying the whole-word total variation bound to a single word gave the sufficient condition $\log T\ge C_0 4^{n+2}$. The improvement comes from the first-prime binary selector. The equal duration of the two loops follows from their geometric construction. [Zero heights for individual native words](appendix-a-rational-orthogonal-gates.md#ou-s3-native-single-word-zero-height) · [Positive rational cubature for rounded loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-positive-rational-cubature)
+
 Return to the [native gate preparations](appendix-a-rational-orthogonal-gates.md#ou-s3-native-haar-moment-denominators).
+
+Return to the [equal-clock cubature overview in G.7](appendix-a-native-gate-calibration-and-clocks.md#ou-app-exact-native-prefix-cubature).
 
 ## Exact two-call risk with a coordinate reference axis {#ou-native-coordinate-reference-exact-risk}
 
@@ -812,3 +882,112 @@ Expand the frame entries and integrate over two of the angular variables to obta
 Every term has a fixed frequency $u=\sum_j k_j\log p_j$. The sharp Landau formula with the imported RH gives the normalized mean at $u>0$ as $-\Lambda(e^u)e^{-u/2}T/(2\pi N(T))+o((\log T)^{-1})$, with conjugation for $u<0$. By prime factorization the main terms of all mixed frequencies vanish. In the difference the constants and outer pure modes cancel, and the middle pure difference is $-(7/16)\cos(2b)$. Its Landau term at $p_2^2$ gives the stated correction. [Sharp Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
 
 Degree four is the least degree of a native-invariant polynomial frame reading that separates these two means at order $(\log T)^{-1}$. Through degree three, pullback to unit spinors and the native invariant algebra give only the constant and the sextic spinor invariant. On proper frames the sextic is the permanent of $R$, up to a constant and normalization. The replay checks that all three pure-angle projections of this permanent vanish for both schedules. Its actual-zero mean is therefore $o((\log T)^{-1})$ under the same fixed-frequency Landau estimate.
+
+### Actual prime phases near a native orbit {#ou-native-prime-orbit-small-balls}
+
+Fix distinct primes $p_1,\ldots,p_d$. Under RH let $\mu_T$ be the empirical law of the angular phases $\gamma\log p_j\bmod 2\pi$ on $(0,T]$, with multiplicity, let $m$ be uniform torus measure, and put $a_T=T/(2\pi N(T))$. The analytic first correction has density
+
+$$
+f(\theta)=\sum_j\log p_j\bigl(1-P_{p_j^{-1/2}}(\theta_j)\bigr),\qquad
+P_r(t)=\frac{1-r^2}{1-2r\cos t+r^2}.
+$$
+
+For fixed $s>d/2$ the angular Sobolev estimate is
+
+$$
+\|\mu_T-(1+a_T f)m\|_{H^{-s}}
+\ll T^{-3/4}+(\log T)^{d/2-s}.
+$$
+
+Indeed, write $L=\log T$, take $M=\lfloor L/(8\sum_j\log p_j)\rfloor$ and consider modes $0<|k|_\infty\le M$. The exponential of the positive frequency is a rational $x=A/B>1$ with numerator and denominator at most $H=T^{1/8}$. Then $\log x\ge1/(2H)$, and any retained prime power $q\ne x$ has $|\log(x/q)|\ge1/(2H^2)$. The normalized sharp Landau remainder and the nonresonant sinc term are therefore $O(T^{-3/4})$ in the whole box. Exact resonance occurs only on a pure axis and gives the corresponding Fourier coefficient of $a_Tf$. Bounded coefficients outside the box cost $O(M^{d/2-s})$ in the negative Sobolev norm. At $s=d/2+1$, pairing with a fixed test also gives $o(1/L)$, since its high-frequency Sobolev tail tends to zero. [Sharp Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+For either three-prime frame schedule above, take a fixed spatial frame $R_0$ with $m_0$ distinct points in its native orbit. Let $s_0$ be its number of entries of modulus one and $D(R)=\frac{2}{9\pi}\sum_{ij}(1-R_{ij}^2)^{-1/2}$ the common orbit density. In the rotation-angle metric, the actual fraction within distance $r$ of the orbit is asymptotic to
+
+$$
+\begin{cases}
+m_0s_0r^2/(36\pi),&s_0>0,\\
+m_0D(R_0)r^3/(6\pi),&s_0=0
+\end{cases}
+\qquad (r\to0,\ r\log T\to\infty).
+$$
+
+To compute the uniform-phase mass, write a nearby frame as $R_0\exp([v]_\times)$, $|v|<r$. Normalized Haar has density $(1+O(|v|^2))/(8\pi^2)$ in these coordinates. For an entry of modulus one the Rodrigues formula gives $1-R_{ij}^2=|v_\perp|^2(1+O(r^2))$, with $v_\perp$ perpendicular to its column axis. The integral of $1/|v_\perp|$ over the ball is $\pi^2r^2$. A nonsingular term has smooth density and contributes at order $r^3$. The distinct orbit balls are disjoint at small $r$ and have equal mass under the invariant density. The identity orbit has $m_0=12$, $s_0=3$, and coefficient $1/\pi$ at order $r^2$.
+
+For transfer to the actual phase law, the phase preimage of a regular frame ball consists locally of two ellipsoidal regions to leading order. The middle-angle derivative of the selected entry is nonzero and the two outer circles act freely on that level. For a target whose selected column is parallel to the first axis, let $b_0$ be the middle angle at that level and let $\sigma$ be the alignment sign. The ball is determined by two angular variables $u=b-b_0$ and $v=\sigma a+c-c_0$. The relative frame has angle $2\arccos|\cos(u/2)\cos(v/2)|$, by conjugating the aligned axis and multiplying the two perpendicular rotations. Thus the phase preimage is a disk to leading order in $(u,v)$ with the remaining angle free.
+
+For a fixed relative mesh, sandwich each scaled disk or ellipsoid by boxes. An interval of length $O(r)$ has degree-$M$ Vaaler bounds with integral gap $O(1/M)$. Multiply upper bounds for boxes, and subtract the sum of individual gaps times the remaining upper bounds for a lower bound. The box integral gap is $o(r^j)$ in dimension $j=2$ or $3$ since $Mr\to\infty$. Both bounding polynomials have $L^1$ norm $O(r^j)$. Composition with the indicated angular coordinates stays in a fixed multiple of the phase frequency box, absorbed by a smaller fixed constant in $M$. The low-mode error is then $O(T^{-3/4}M^3r^j)$ and the analytic correction is $O(a_Tr^j)$. Sending the mesh size to zero after the height limit proves the stated local probabilities. [Vaaler bounds in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4-3)
+
+## Two moments and inverse gains of orthogonal averaging
+
+Use the [equal-mean criterion at every start](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-starts-even-readout) to test the second moment and the stability of inversion.
+
+<a id="mirror-arc-two-moments-all-starts"></a>
+
+**If the same instrument records both mean and variance, can one and two orthogonal steps agree everywhere?** `MODEL` In the [experiment with a fixed readout at every start](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-starts-even-readout), measure the endpoint with one continuous real-valued instrument $f$ and repeat the preparation to estimate its mean and variance. At each start perform separate one-step and two-step trials. If both statistics agree at every start, $f$ must be constant. Every nonconstant continuous readout thus reveals the extra step through either its mean or its variance at some start.
+
+`ARGUED` Equality of the two means at every start gives $f=c+h$ with $h(-x)=-h(x)$ by the parity criterion for one and two equatorial averages. If the variances also agree, so do the second raw moments. Applying the same criterion to $f^2$ makes its even part constant. That even part is $c^2+h(x)^2$. If $h$ were nonzero at any point, continuity along an arc to its antipode would force a zero of $h$, contradicting a positive constant value of $h^2$. Hence $h$ vanishes. Since two moments suffice, the conclusion also applies if the full readout distributions coincide at every start.
+
+A discontinuous direction bit behaves differently. In a fixed coordinate order, let $\sigma(x)$ be the sign of the first nonzero coordinate of a unit quaternion. Then $\sigma(-x)=-\sigma(x)$ at every point. The one-step and two-step endpoint distributions are each antipodally symmetric. At every start, both give precisely half their mass to each of $+1$ and $-1$. This sign slice gives a nonconstant instrument with identical full readout laws and shows the role of continuity.
+
+<a id="mirror-arc-exact-triad-prime-fourth-gap"></a>
+
+**Once three orthogonal windows are installed, which hidden axis is hardest to distinguish from a uniform sphere?** `ARGUED` In the [three-window experiment](appendix-a-native-transverse-probe-resolution.md#measurement-arc-three-windows-test-hidden-prime-axis), let $w_i$ be the squared coordinate of the hidden unit axis along window $i$, and let $p(w)=(-3+30w-35w^2)/10$ be that window's fourth-moment deviation. Read the largest absolute deviation over the three windows. Set
+
+$$
+u=\frac{11-2\sqrt{11}}{35},\qquad v=1-2u,\qquad e_*=p(u)\simeq0.01981144 .
+$$
+
+The equation $p(u)+p(1-2u)=0$ reduces to $175u^2-110u+11=0$. Its smaller root gives $p(v)=-e_*$. A coordinate with $|p(w)|<e_*$ must satisfy either $w<u$ or $1/2<w<v$. Indeed, $p$ is concave on $[u,1/2]$ with $p(1/2)>p(u)$, and on $[v,1]$ it decreases strictly from $-e_*$. At most one of the three coordinates can exceed $1/2$ because they sum to one. If all three deviations had magnitude strictly below $e_*$, their squared axis coordinates would sum to strictly less than $2u+v=1$. The axis $(\sqrt u,\sqrt u,\sqrt v)$ attains deviations $(e_*,e_*,-e_*)$.
+
+Thus $e_*$ is the exact fourth-moment separation at the hardest orientation. Under coordinatewise absolute measurement error at most $\eta$ in each window, the sets of possible readings of the two models are disjoint for all axis orientations precisely when $2\eta<e_*$. At equality their coordinatewise midpoint for the hardest orientation is compatible with both models.
+
+<a id="mirror-arc-one-two-orthogonal-inverse-gain"></a>
+
+**When does orthogonal averaging suppress an error, and how much can reconstruction amplify it?** `MODEL` In the [one-step and two-step endpoint experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-starts-even-readout), write $D=(P-P^2)f$ for the difference of the mean readings at each start. Measure errors across all starts in $L^2$ for normalized spherical measure. Reconstruct an even readout with its constant term removed and a prescribed maximum even harmonic degree $N\ge2$. Each retained degree can then be recovered from $D$.
+
+`ARGUED` In positive even degree $n$, put $\lambda_n=(-1)^{n/2}/(n+1)$. The magnitude of the multiplier for the difference of means is $a_n=|\lambda_n(1-\lambda_n)|$. The sharp forward norm is $4/9$, attained in degree two. The sharp inverse error factor is $1/\min_{2\le n\le N,\ n\ {\rm even}} a_n$. This is $9/4$ at $N=2$. For $N=4j$ or $4j+2$ with $j\ge1$, the factor is $(4j+1)^2/(4j)$. Extending from degree four to degree six therefore leaves the worst inverse error factor at $25/4$. Including degree eight raises it to $81/8$.
+
+Indeed, for $n=4j>0$ we have $a_n=n/(n+1)^2$ and $a_{n+2}=(n+4)/(n+3)^2$. Subtracting the former from the latter over a common denominator gives numerator $4$. The first value of each pair, $n/(n+1)^2$, decreases strictly for $n\ge4$. The separate degree-two value is $4/9$, larger than every higher-degree value. Distinct degrees are orthogonal in $L^2$, so an error supported in one extremizing degree attains each bound. In this experiment the forward linear average comparison contracts perturbations. Reconstructing finer spatial variation from the difference produces an inverse error that grows with bandwidth.
+
+<a id="mirror-arc-quarter-turn-detector-resolution"></a>
+
+**When the one- and two-arc means nearly agree, how much directional structure can the observer's slice retain?** `MODEL` The [all-start equatorial experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-starts-even-readout) gives two means at each starting point $p\in S^3$. Let $g$ be the even part of the common endpoint readout minus its spherical mean, and let $Dg=(P-P^2)g$ be the difference of the two means. Errors below are root mean squares over all starts with normalized spherical measure. For the degree-$d$ spherical harmonic component $g_d$, write $\|g\|_{H^{-1}}^2=\sum_{d\ge2}\|g_d\|_2^2/(d+1)^2$. This is the standard norm defined by $1-\Delta$ on the unit three-sphere.
+
+`ARGUED` The mean discrepancy measures one negative derivative, with optimal bounds
+
+$$
+\frac45\|g\|_{H^{-1}}\ \le\ \|Dg\|_2\ \le\ \frac43\|g\|_{H^{-1}}.
+$$
+
+Indeed, for $d=2r$ and $n=d+1$, one-step sampling has multiplier $\lambda=(-1)^r/n$, so the magnitude of the multiplier of $D$ is $(1-\lambda)/n$. On positive even degrees the minimum and maximum of $1-\lambda$ are $4/5$ and $4/3$, attained at degrees four and two respectively. Summing the squared norms of orthogonal components gives the bounds. With only $\|g\|_2=1$ prescribed, single even harmonics of increasing degree make $\|Dg\|_2$ tend to zero.
+
+For an instrument with a specified highest even degree, the [finite-band inverse bound](#mirror-arc-one-two-orthogonal-inverse-gain) gives the optimal factor for recovering the centered even readout from the mean discrepancy.
+
+## Return protocols and coherent ports for two-tick gates
+
+<a id="mirror-arc-prime-clocks-reused-trigram-returns"></a>
+
+**When one zeta zero drives two native gate ticks, what returns to its starting value if the trigrams swap sides?** `MODEL` Use the book’s [frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis). For a positive ordinate $\gamma$ and the first twelve primes $p=2,3,\ldots,37$, record the sign $2(\lfloor\gamma\log(p)/\pi\rfloor\bmod2)-1$. Group the primes in increasing order in triples to obtain four trigram rotors $L,R,U,V$. Three signs $(a,b,c)$ encode $(1+ai+bj+ck)/2$. Start at $q=1$ and apply one [native bilateral gate](appendix-a-complementary-calibration-design.md#mirror-arc-native-fractional-clock-gate-law) $q\mapsto lqr^{-1}$ per tick. Use $(L,R)$ first. Test three returns in order: the projective endpoint is in the four-element identity coset $H$, the projective endpoint is $[1]$, and the signed spinor is $+1$. Each gate takes one tick of the program clock.
+
+| Second address | Three return counts among 4096 equally weighted tuples | Three return counts for the first 128 positive ordinates |
+| --- | --- | --- |
+| $(U,V)$ | $1536,\ 384,\ 240$ | $48,\ 11,\ 6$ |
+| $(L,V)$ | $1024,\ 256,\ 64$ | $35,\ 10,\ 1$ |
+| $(L,R)$ | $2048,\ 512,\ 512$ | $62,\ 11,\ 11$ |
+| $(R,L)$ | $4096,\ 1024,\ 1024$ | $128,\ 24,\ 24$ |
+
+`ARGUED` For the first count column enumerate all $8^4$ tuples, including unused rotors. With second address $(A,B)$ form the integer quaternion $W=(2A)(2L)\overline{(2R)}\,\overline{(2B)}$. The output is $W/16$. The three tests require, respectively, exactly one nonzero coordinate of $W$, three zero imaginary coordinates, and $W=(16,0,0,0)$. For the second count column use the first 128 positive ordinates in increasing order with analytic multiplicity as the loop inputs. At 128-bit working precision `acb.zeta_zeros(1, 129)` encloses ordinates 128 and 129 on opposite sides of 284 and certifies a unique integer in each floor operation above. By [joint equidistribution of the prime clocks](appendix-g-finite-clock-calibration.md#mirror-arc-proper-time-prime-snapshot-probability), these address cells are products of half-period intervals with boundaries of zero measure. The counts divided by 4096 therefore also give limiting frequencies along the positive zeros. [Zero enclosure routine](https://python-flint.readthedocs.io/en/latest/acb.html#flint.acb.zeta_zeros)
+
+Swapping addresses gives the commutator $RLR^{-1}L^{-1}$. The three cosets form the abelian group $A_4/H$, so the coset always returns. The signed spinor returns to $+1$ precisely when the trigrams commute, which requires parallel imaginary vectors. For every $L$ exactly two of the eight choices for $R$ qualify. A return to $-1$ would require anticommutation. As both real parts equal $1/2$, this would force opposite imaginary vectors, in which case their product is $1$. Projective and signed identity thus coincide for the swapped protocol. Its coset closes on every input, while the spinor closes on one quarter of the equally weighted inputs.
+
+From the repository root, run `python3 books/omega-unification/replay/trigram-prime-clock-returns.py` to reproduce the three return counts for each two-tick protocol, every conjugate-endpoint difference vector, and the minimum gap attained by the optimal one-axis probe. To replay the first 128 positive zero rows and enclose the two mean return probabilities under smooth sign sampling, install `python-flint==0.8.*` and append `--zeros` to the command. The calculation uses 128-bit interval arithmetic. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/d3a7ea8d8e34adbc74490878f82273b260028fb9/books/omega-unification/replay/trigram-prime-clock-returns.py)
+
+<a id="mirror-arc-swapped-gates-dark-port"></a>
+
+**When every path takes two ticks, can all 64 addresses cancel at one detection port?** `MODEL` Use the spinor $C(L,R)=RLR^{-1}L^{-1}$ from the [swapped-address protocol](#mirror-arc-prime-clocks-reused-trigram-returns). Give each row its own orthogonal address label $|j\rangle$. Assign orthogonal computational register labels $|C_j\rangle$ to the seven possible endpoints $1,\pm i,\pm j,\pm k$. Prepare $N$ rows with equal amplitudes, assign path phases $w_j=\pm1$, and form $N^{-1/2}\sum_j w_j|j\rangle|C_j\rangle$. Project the address register onto its uniform state $N^{-1/2}\sum_j|j\rangle$, counting a successful projection as a detection. The uniformly weighted address table has $N=64$. In a zero-driven preparation each positive ordinate keeps its own row label, including rows that select the same address.
+
+`ARGUED` Let $n_q$ count the rows ending at $q$ and put $b_q=\sum_{j:C_j=q}w_j$. The unnormalized successful amplitude is $\sum_q(b_q/N)|q\rangle$, giving detection probability $\sum_q b_q^2/N^2$. Bypassing the address projection and reading just the endpoint instead gives probability $n_q/N$ for $q$. Even with equal gate durations along all paths, these readings depend on how the experiment treats the address record and the path phases.
+
+Order the labels as $(1,+i,-i,+j,-j,+k,-k)$. Quaternion multiplication over the 64 addresses gives $n_q=(16,8,8,8,8,8,8)$. With all phases positive the address projection succeeds with probability $5/32$. Among successes the endpoint equals $1$ with probability $2/5$. Now take $w_j$ to be the product of the six signs in the imaginary coordinates of the two trigrams. All seven $b_q$ vanish, giving a dark port. This can be checked in the same enumeration by adding the sign product of each trigram pair to the bin for its commutator.
+
+For the addresses chosen by the first six primes at the first 128 positive ordinates, $n_q=(24,16,25,21,18,9,15)$. The sign-product weights give $b_q=(-2,6,-1,-1,2,1,-9)$ and detection probability $1/128$. All-positive phases give $79/512$. This finite path sum specifies its amplitudes, phases and projection. Relating its readout to a spacetime detector would require a physical implementation of those operations.

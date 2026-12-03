@@ -688,6 +688,20 @@ $$
 
    若观察者改在每一候选自己的全程中均匀抽一次曝光，随后擦去时刻，则须比较读数的分布。给定两转路线的 $e$，令 $t=(1+\sqrt2)\tan e\sin e$。取一转路线的半总长 $P_1=2\arctan\sqrt t$，两转路线为 $P_2=e+b/2$，使终端旋量精确相同。以前缀半面积正切除以共同终值 $t$，记比值为 $Z$。令两转路线的第一腿长为 $0<e\le1/8$。只记一个事件 $0<Z<1/(1+\cos e)$，其概率差就等于两种归一读数分布的总变差。小弧极限为 $3/4-1/(2+\sqrt2)\approx0.457107$。该极限采用准确的归一读数，同时实际前缀的角度振幅按 $e^2$ 缩小。 [无时标曝光的概率律](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366617343)
 
+   取周长为 $1$ 的相位圆，在整个圆上按归一化弧长抽取曝光相位，例如匀速走一整圈并在这段时间内均匀抽样。若快门读数遍历 $[0,1]$，且相对于最短弧长距离有 Lipschitz 增益上界，则该上界也约束曝光分布。对 $[0,1]$ 的任一 Borel 子集，读数落入其中的概率乘以增益上界，至少是该集合长度的两倍。[圆周快门的输出律](lean:D5/S3/Observer/Conditioning/ShutterOutputMeasures.shutter_output_measures)
+
+   换用由素数钟触发的快门，可检验安装原点是否也要标定。取 $e=\arctan(\log 2/\gamma_{649})$，令 $k=1+\sqrt2$、$t=k\tan e\sin e$。两条路线的腿长分别为 $(P,P)$ 与 $(e,b,e)$，其中 $P=2\arctan\sqrt t$、$b=2\arctan(k\tan e)$，终端旋量相同。从第 270 至 649 个正零点中均匀取一个，在全程比例 $\{\phi_r+\gamma_j\log p/(2\pi)\}$ 处曝光，只保留已走前缀沿短弧闭回所得半面积的正切除以 $t$。若每个读数都能在实线上移动至多 $\eta$，两份经验分布第一次可以相同的半径是两列排序读数逐秩最大差的一半，因为各秩能在中点相遇。
+
+   在 $p=2,3,5,7,11,13$ 六只钟中，若两条路线共用未知原点且各自保留整份经验分布，最坏安装下最能分辨路线的是钟 $5$，标量半径约 $0.12177208$。若两路的原点 $\phi_1,\phi_2$ 可分别拟合，而每一路的 380 次曝光仍共用同一个原点，钟 $2$ 唯一最优，半径落在 $[0.0883540675,0.0883965675]$。其余五只钟中最大的上界为 $0.0789026935$。 [共用原点](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366725055) · [分别拟合](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366941650)
+
+   若把原点间距限制为 $\delta$ 圈，直接计圈的快门在零容差处会跳变。切口处的相位小数部分为零，曝光在起点。若两次安装落在切口两侧且趋向切口，一条路线的曝光时刻趋于终点，另一条趋于起点。有限窗内最佳钟随容差变化：在 $\delta=1/1024,1/256,1/16,1/4$ 处依次为 $13,7,13,2$。改用连续的往返快门 $\tau(\theta)=2\operatorname{dist}(\theta,\mathbb Z)$ 时，回绕两侧在同一端曝光；共用未知原点时，钟 $3$ 的半径约为 $0.12143609$，领先其余五钟。 [切口右极限](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367003699) · [有限容差](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367051914) · [连续快门](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367108545)
+
+   对于任一固定素数，若改用从第一枚正零点到高度 $T$ 的全部纵标，按重数等权，并取 $e_T=\arctan(\log 2/T)$，两种快门的最坏安装半径都趋于 $1/8$。原因是任意原点上，曝光时刻落在 $[0,v]$ 内的相位恰组成弧长为 $v$ 的圆弧。零点相位趋于均匀遂控制两条路线的全部分位数，容许分别拟合原点也保持这个极限。 [圆弧差异与极限](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367149219)
+
+   归一化的面积钟还要经过所选分析方向，才给出仪器的物理标量。固定共同门接线，在两路的运动平面中共用一个分析器方向。切向投影的误差半径随 $e^2$ 缩小。每次试验可按弧长参数 $e$ 选择共同方向，此后在整次绕行中固定。使两路最难分辨的选择趋近极向。取 $m=1/\sqrt2$、$c_*=(2m-1)/(\sqrt{15/8}-3+4m)$。在连续均匀曝光或上述增长的固定素数零点样本下，最小物理半径与 $t^2$ 之比趋于 $7c_*^2/8\approx0.10464929$，因而呈 $e^4$ 阶。取极向为零、沿运动方向为正，达到该首项的方向是 $\theta=2c_*t+o(t)$ 及其反向。平面外的法向分量两路始终为零。 [分析角与分位误差](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367384657)
+
+   在均匀连续曝光或上述固定素数的增长零点样本中，把两个正交分析器装在等投影的 $45^\circ$ 附近。为每条路线固定安装偏角 $2c_rt$。每次独立于曝光时刻随机选一台读数，擦去其编号。两个读数分别为 $1/\sqrt2\pm\sqrt2t(Z_r-c_r)+O_{c_r}(t^2)$。公平选台时，两路的最小误差半径除以 $t$，极限等于 $|Z_1-c_1|$ 与 $|Z_2-c_2|$ 两个分布之间的无穷阶 Wasserstein 距离除以 $\sqrt2$。共用偏角时，最优 $c_1=c_2=0.28084680\ldots$，半径除以 $t$ 趋于 $0.12837697\ldots$。分别安装时，最优 $c_1=0.17677670\ldots$、$c_2=0.08394661\ldots$，极限为 $0.08080583\ldots$。若贯穿全部曝光且两路共用的选台概率可预先选定，只有概率 $1/2$ 能达到各自的最小首项。 [隐去选台比特的分位计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367682000)
+
    也可按高度取样生成这些标签（模型与手工推导）。由冻结定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每枚虚部为 $\gamma>0$ 的非平凡黎曼零点均可写成 $\rho=1/2+i\gamma$。令 $\theta_p=\gamma\log p$，以 $\operatorname{sgn}\cos(2^j\theta_p)$ 给寄存器素数 $p$ 指定第 $j$ 步的爻，遇零取正。六个素数的对数在有理数上线性无关，故每个非零整数模态的频率 $t=\sum_p k_p\log p$ 均非零。取 $X=e^{|t|}$，于是 $X^\rho$ 分解为共同因子 $\sqrt X$ 与相位 $e^{i\gamma\log X}$ 的乘积。负频率取共轭。由 [@thm-ch34-landau-inclusive-cutoff]，固定 $t$ 的相位和为 $O_t(T)$，其中 $0<\gamma\le T$ 且按解析重数计。除以黎曼–冯·曼戈尔特公式给出的计数 $N(T)\sim T\log T/(2\pi)$，再用韦伊判据，六个初始相位等分布于六维环面。
 
    对固定字长，取整边界是零测集。离开边界时，平移半周翻转首爻，倍增后的各爻保持原值。倍增保持均匀测度，按字长归纳，每个长度 $d$ 的门字占正零点的比例趋于 $64^{-d}$。因此，对 $0<\gamma\le T$ 的正零点按重数各取一个双门字，其中保持同纤维等价关系的比例趋于 $1/2$。逐步倍增属于给定的编码规则。[六爻取样推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264642771)

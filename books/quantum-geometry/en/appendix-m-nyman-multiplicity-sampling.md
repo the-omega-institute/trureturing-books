@@ -112,6 +112,36 @@ $$
 
 On $2/3<x<1$, the sum $R=\sqrt{1-sx}+\sqrt{1-tx}$ satisfies $0<R\le2$ and $R'\le0$. The derivative of the expression in parentheses is positive because $4(2x-1)>(1-x)^2R$. The cost difference therefore strictly decreases on the interval containing both minimizers. The minimizing inequalities rule out $x_s>x_t$. Equal ratios would make both cost derivatives vanish there, although their difference has negative derivative. This orders the optimal designs for the same common absolute error bound on the three original readings, including at $t=1$. An exact formula for $x_t$ remains open. [Strict ordering by scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
 
+The same three readings can have different accuracies. Let $\alpha,\beta,\gamma$ bound the absolute errors of the original readings at depths $0,tx,ty$, respectively. Allow the error vector to range over the Cartesian product of these three intervals and measure the absolute error in each weight after linear inversion. The following expression gives the largest such error multiplied by the normalization factor $\pi t^3$.
+
+$$
+\pi t^3\bigl\|L_{x,y}(t)^{-1}\operatorname{diag}(\alpha,\beta,\gamma)\bigr\|_{\infty\to\infty}.
+$$
+
+This is a deterministic model of reading errors. For optimal recovery with bounded observation errors, see the work of Ettehad and Foucart. [Source](https://arxiv.org/abs/2004.00192)
+
+::: {.theorem #thm-app-m-nyman-weighted-outer-endpoint title="The optimal outer depth with unequal tolerances" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion"}
+Let the multiplicity cap be three, with $\alpha,\gamma\ge0$ and $\beta>0$. For each $0<t\le1$, the displayed cost attains a minimum over $0<x<y\le1$. Every minimizing design at every scale has $y=1$ if and only if $\alpha\le\gamma$. If $\gamma<\alpha$, every minimizing design at $t=1$ has $y<1$.
+:::
+
+::: proof
+After multiplication by the diagonal matrix, the row for the weight of multiplicity two still has the largest absolute entry in each column. Its inner-reading term gives a lower bound of $3\beta/[x^2(y-x)]$. This confines the search for a minimum to a closed set on which both $x$ and $y-x$ stay away from zero. The cost is continuous there and attains its minimum.
+
+If $\alpha\le\gamma$, fix $x/y$ and increase $y$. Rationalizing the differences of square roots shows that the absolute row sum multiplied by $y^3$ strictly decreases. Multiplying back by $y^{-3}$ preserves the strict decrease. If $\gamma<\alpha$, fix $x$ at $t=1$ and move the endpoint $y=1$ to $1-s^2$. The term linear in $s$ in the cost change has a negative coefficient, so it dominates the quadratic remainder for sufficiently small $s>0$. The full proof is checked by the Lean kernel.
+:::
+
+When the outer tolerance is tighter than the anchor tolerance, all optima at scale one are interior. At small scales the endpoint result holds uniformly over the tolerances.
+
+::: {.theorem #thm-app-m-nyman-weighted-outer-early-scale title="The optimal outer endpoint at small scales" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale"}
+Use the same deterministic error model for linear inversion of three readings, with $\alpha,\gamma\ge0$ and $\beta>0$. If $0<t\le1/2$, replacing a design $0<x<y<1$ by $(x/y,1)$ strictly decreases the cost. Thus every minimizing design over $0<x<y\le1$ has $y=1$.
+:::
+
+::: proof
+Fix $r=x/y$ and write the cost as a numerator divided by $(1-r)y^3$. The numerator depends on the physical outer depth $ty$ and separates into the anchor, inner-reading and outer-reading terms. The earlier radial comparison with zero anchor tolerance controls the last two terms. Rationalizing the square root differences in the anchor term gives a uniform bound proportional to $1-r$ on the difference between the reciprocal root sums, provided both outer depths are at most $1/2$. This gives the required decrease of the anchor term and preserves the strict comparison for the whole objective. The full proof is checked by the Lean kernel.
+:::
+
+The interval $0<t\le1/2$ is a uniform sufficient range. The exact transition for a tighter outer tolerance remains open.
+
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 Order the sample locations and keep their readings in the same order. Set $r=4k/(1+k)^2$. Using $1+k=2/(1+\sqrt{1-r})$, the rescaled positive reading is
@@ -230,6 +260,21 @@ x^{k+2}P_\varepsilon(x)
 =\frac{4(k+1)+x(2+4/d_a+4/d_b)}{d_a d_b}.
 $$
 It tends to $4(k+1)$ as $(\varepsilon,x)\to(0,0)$ and stays bounded at each fixed positive depth $x<1/2$. At $x=\varepsilon^2$, the derivative is eventually positive because $x^{k+2}I_\varepsilon(x)$ equals $\varepsilon^{2k+1}$ times a bounded quantity. At each fixed $x\in(0,1/2)$, the integral $I_\varepsilon(x)$ diverges to positive infinity, so the derivative is eventually negative. Continuity and strict decrease from the fixed-upper-block derivative bound give a unique zero and force it to converge to zero. At the zero, $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. Taking the ratio of the normalized limits gives the constant. [Resolvent divided-difference formula](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18)
+
+**Gaps shrinking at different rates.** Fix an odd order $k$. As $\varepsilon\downarrow0$, let $q=q(\varepsilon)\to0$ and assume eventually $0<p(\varepsilon)<q(\varepsilon)$. Then $p\to0$ as well. For the upper block $B_\varepsilon=\{1,1-p^2,1-q^2\}$, the derivative $g_{B_\varepsilon}^{(k)}$ eventually has a unique zero $z_\varepsilon$ in $(0,1-q^2)$. With $N=pq(p+q)$,
+$$
+\lim_{\varepsilon\downarrow0}\frac{z_\varepsilon^{k+2}}{N}=2(k+1).
+$$
+The non-endpoint depths are at distances $p^2$ and $q^2$ from one. The ratio $p/q$ of their square roots may vary or oscillate in $(0,1)$, or tend to either endpoint. Taking $p=a\varepsilon$ and $q=b\varepsilon$ recovers the fixed-shape limit above. Taking $p=\varepsilon^2$, $q=\varepsilon$, and $k=1$ gives $N=\varepsilon^4(1+\varepsilon)$ and hence $z_\varepsilon^3/\varepsilon^4\to4$. [Unique zero for varying gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold) · [Normalized limit for varying gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.varying_threshold_scale)
+
+In the same decomposition into pole and integral, substitute $u=pv$ and set $r=p/q$. Then $N I_\varepsilon(x)$ is $4/\pi$ times $\int_0^\infty K_r(v)F_{p,x}(v)\,dv$, where
+$$
+K_r(v)=\frac{1+r}{(1+v^2)(1+r^2v^2)},\qquad
+F_{p,x}(v)=\frac{1}{(1+(pv)^2)^2(1+(pv)^2-x)^{k+1}}.
+$$
+For each $0<r<1$, the partial-fraction integral above with $a=1$ and $b=1/r$ gives $\int_0^\infty K_r(v)\,dv=\pi/2$. Set $C_k=2^{k+2}(k+2)$. For $x\le1/2$, comparing the two inverse powers bounds $(1-x)^{-(k+1)}-F_{p,x}(v)$ between zero and $C_k(pv)^2/(1+(pv)^2)$. Since $K_r(v)\le2/(1+v^2)$, the error in the integrand is bounded by $2C_kp^2/(1+(pv)^2)$. Integration bounds the error by $\pi C_kp$ uniformly for $0<r<1$.
+
+At $x=pq$, the ratio $x^{k+2}/N$ tends to zero, so the derivative is eventually positive. At each fixed $x\in(0,1/2)$, $N I_\varepsilon(x)$ has a strictly positive limit and the derivative is eventually negative. Strict decrease forces the zero to tend to zero. At the zero, the normalized pole and integral tend to $4(k+1)$ and $2$, respectively. Their ratio gives the scale. Applying it to the coalescence law for the free nodes uses the error constant for each fixed $B_\varepsilon$.
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 

@@ -53,7 +53,7 @@ $$
 
 这里 $\alpha,\beta$ 是仅有的两个零点。任选两个不同且不平行的窗，把其中一个的方向号取到 $a\cdot b\ge0$，不影响四次读数。取 $n_0=\sqrt\alpha(a+b)/(1+a\cdot b)$，它在两窗上的投影均为 $\sqrt\alpha$，平方长度至多 $2\alpha<1$。加上垂直两窗的分量即可补成单位轴。因此两个窗可以同时失明，平行窗也只提供同一读数。
 
-三个正交窗则足够。其 $w_1+w_2+w_3=1$。从 $\alpha,\beta$ 任取三个数，所得和到一的最小距离为 $g=(2\sqrt{30}-10)/35>0$，可由取 $\beta$ 的个数 $0,1,2,3$ 直接比较。至少一个 $w_i$ 到最近零点的距离为 $g/3$ 或更大，到另一零点的距离至少为 $(\beta-\alpha)/2$。由 $|p(w)|=(7/2)|w-\alpha||w-\beta|$，至少一个窗的绝对四次矩差达到 $(12-2\sqrt{30})/105$。这个保证适用于预设窗口与系综矩的比较。
+三个正交窗则足够。其 $w_1+w_2+w_3=1$。从 $\alpha,\beta$ 任取三个数，所得和到一的最小距离为 $g=(2\sqrt{30}-10)/35>0$，可由取 $\beta$ 的个数 $0,1,2,3$ 直接比较。至少一个 $w_i$ 到最近零点的距离为 $g/3$ 或更大，到另一零点的距离至少为 $(\beta-\alpha)/2$。由 $|p(w)|=(7/2)|w-\alpha||w-\beta|$，至少一个窗的绝对四次矩差达到 $(12-2\sqrt{30})/105$。这个保证适用于预设窗口与系综矩的比较。 精确误差阈值见[三窗口的最坏方向](appendix-a-native-haar-moment-denominators.md#mirror-arc-exact-triad-prime-fourth-gap)。
 
 <a id="measurement-arc-two-tick-prime-direction-lift-signs"></a>
 
@@ -228,6 +228,8 @@ $$
 
 将系数取为常数，可把差别带回有共同起终点的路径。取 $A=1,b=0,C=\operatorname{diag}(1+\delta,1-\delta,1)$，$|\delta|<1$，$0<s<1/\sqrt3$。静止与八个方向的钟率在所有这些度规中逐一相同。选择总实验室时长 $T$，对于只取原有已测速度的分段路线，在这些常系数下，已知各段实验室时长即可将固有时逐段相加。现在引入原八组方向之外的速度。一条路线以 $s e_1$ 行进 $T/2$，再用 $-s e_1$ 返回 $T/2$，另一条沿 $e_2$ 作同样往返。两条钟分别积累 $T\sqrt{1-(1+\delta)s^2}$ 和 $T\sqrt{1-(1-\delta)s^2}$。它们在 $\delta=0$ 相等，$\delta\ne0$ 时分开。端点事件和总实验室时间已经匹配，改变观察方向还能查出原有八个钟读数遗漏的空间各向异性。
 
+[补测两个方向的钟时，怎样使对角度规误差最小？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-octant-clock-optimal-diagonal-recovery) · [用共轭零点与用一对正交方向补测局部钟，能得到同样的度规信息吗？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-prime-clock-octant-design-frequency)
+
 <a id="mirror-arc-common-endpoint-clock-reconstruction"></a>
 
 **只读到达终点的钟，能否恢复途中何时沿哪个方向变慢？** `MODEL` 在[八分球钟实验](#mirror-arc-eight-octant-clock-metric)的固定实验室标架上取空间均匀、随时间变化的度规：$A=1,b=0,C(t)=\operatorname{diag}(1+d(t),1-d(t),1)$。设 $d$ 连续、以 $T$ 为周期、$|d|<1$，$0<s<1/\sqrt3$。在时长 $T$ 的每次重复制备中，用速度 $s e_1$ 走一个长为 $T/2$ 的可移动时间窗，窗外用 $s e_2$；时间窗在模 $T$ 的圆上从 $c$ 开始。若窗跨过零点，就在同一次实验的开头和末尾沿第一轴走。所有路线从原点出发并到达同一事件 $(T,sT/2,sT/2,0)$。记末钟总固有时为 $R(c)$。实验需要可重现的度规时程和标定过的实验室切换时刻。
@@ -248,6 +250,8 @@ $$
 因此只要知道精确的全体末钟读数 $R(c)$，就可逐点恢复这种反号的时程。所有八分球方向 $s\epsilon$ 的瞬时平方钟率却始终是 $1-3s^2$，与 $d$ 无关。
 
 半周反号是一项实质性条件。任取 $0<d_0<1$，两种时程 $d(t)=\pm d_0\sin(4\pi t/T)$ 具有半周期 $T/2$。每个移动窗都包括 $r$ 的一个完整周期，而两种时程在这个周期上只相差一次平移，故两者的 $R(c)$ 完全相同且不随 $c$ 改变。这个对照把已知端点、终点钟读数与中途速率的可辨识范围分开了。
+
+[允许把半段沿第一轴的时间拆成许多段，所有共端点路线合起来还会漏掉什么？](appendix-g-two-route-arrival-and-proper-time.md#mirror-arc-all-half-route-clock-equivalence)
 
 <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a>
 
@@ -331,6 +335,8 @@ $$
 `ARGUED` 在所有起点都有 $Pf=P^2f$，恰好等价于存在一个常数 $c$ 使 $f(x)+f(-x)=2c$ 对每个 $x$ 成立。因此，如果观察者只能读取射影旋量 $[x]=\{x,-x\}$，每个非常数的连续读数都能在某个起点区分两种平均。举例来说，固定单位参照 $a$，取 $f(x)=\langle a,x\rangle^2$，从 $p=a$ 出发，一步的读数恒为零，两步的平均为 $1/3$。这是对一个观测切片的检验，不需要给圆弧指定物理时钟。
 
 可以逐阶算出哪些平均相同。球谐函数由对称无迹张量 $H$ 与 $x^{\otimes d}$ 缩并得到。奇数阶在对径平均时消失。若 $d=2r$，记 $Q=I-pp^\mathsf T$。均匀二球的 $2r$ 阶矩是把 $2r$ 个指标两两配对、每对填入一个 $Q$ 后求和，再除以 $3\cdot5\cdots(2r+1)$。这可由三维标准高斯的方向与半径独立、以及高斯配对公式得到。将各项与 $H$ 缩并，含 $I$ 的收缩均为迹而消失，每一项留下 $(-1)^rH(p,\ldots,p)$。共有 $(2r-1)!!$ 个配对，故一步在 $2r$ 阶上的乘数为 $\lambda_{2r}=(-1)^r/(2r+1)$，常数乘数为一。两步乘数为 $\lambda_{2r}^2$。正偶数阶的这两个数全都不同。均匀有序正交对的分布可交换，故 $P$ 对归一化球面测度自伴；球谐的完备性就将逐阶判据推广到每个连续读数。若读数可随起点重新设定，须另外规定标定方法。[Funk–Radon 变换的球谐分析](https://doi.org/10.1007/s11854-024-0348-x)
+
+接续计算见[二阶矩与反演增益](appendix-a-native-haar-moment-denominators.md#mirror-arc-two-moments-all-starts)。
 
 <a id="mirror-arc-24-native-starts-miss-quartic"></a>
 

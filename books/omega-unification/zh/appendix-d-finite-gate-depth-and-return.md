@@ -76,6 +76,36 @@ $$
 
 当 $\log T\ge C2^d$ 时，逐词估计给每个长度为 $d$ 的门词质量 $64^{-d}(1+O(2^d/\log T))$，其中 $C$ 和误差常数对门词与深度一致。[逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)将两个词的质量相乘，再对目标词对求和。同一门词的首返标签相同，去掉同一索引的配对只需乘归一化因子 $N(T)/(N(T)-1)$。因此在有限 $T$ 下，当 $1\le m<d$、$\log T\ge C2^d$ 且 $N(T)\ge2$ 时，实际频率等于上式乘 $1+O(2^d/\log T+1/N(T))$，误差对 $m,d$ 一致。在 $2^d=o(\log T)$ 时也允许 $d$ 增长。RH 用于零点位置和逐词估计，配对因子来自书面组合计数。[配对计数与相对误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297434323)
 
+## 选取七个标记即可判定回返等价 {#ou-seven-mark-return-choice-proof}
+
+读数协议见 [选取七个标记即可判定回返等价](appendix-a-transfer-spectrum.md#ou-native-seven-selected-marks).
+
+`ARGUED` 从任何预先给定的无限正标记集中，可以选出七个互异标记，使精确两步报告判定所有单位起点的扩展 $F_4$ 轨道。第 3.1 节的黎曼猜想冻结定理给出每个非平凡零点的实部为 $1/2$。`MODEL` 读出取固定标定 $\kappa>0$，以正纵坐标 $\gamma$ 给出标记 $s=\kappa\gamma$。`ARGUED` 可从该无限集中选出七个标记。[临界线冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+概率 $p_q(s)$ 在实指数域 $\mathbb R_{\exp}$ 中可定义。其守卫和端点重数由 $q$ 的多项式符号及等式条件指定，正权重的幂写成 $u^s=\exp(s\log u)$。不同轨道的点对构成 $S^3\times S^3$ 中维数至多六的可定义集 $X$。不同扩展 $F_4$ 轨道的回返概率函数不同，见[自由轨道的识别](appendix-a-transfer-spectrum.md#ou-native-two-step-overlap-quotient)及[非自由轨道的识别](appendix-a-transfer-spectrum.md#ou-native-two-step-nonfree)。因此两步回返概率的指数交叉乘积不恒为零。其零点数有限，所以每个点对仅在有限个正标记上同报。
+
+设 $X_j$ 为选过 $j$ 个标记后仍无法区分的点对集。若 $X_j$ 维数为 $d\ge0$，点对与其额外同报标记的关联集维数至多 $d$，因为每个点对的标记纤维有限。极小结构的纤维维数定理给出，点对纤维维数至少 $d$ 的标记构成维数至多零的可定义集。该集合有限。从预设的无限集中排除它与已选标记，再取一个，即有 $\dim X_{j+1}<d$。在零维时这一步清空所有剩余点对，故至多七次足够。实指数域的极小性用到 Wilkie 定理。
+
+允许任取正标记时，不同轨道点对与七项同报列表的关联集同样维数至多六，因为点对上的纤维有限。把它投影到七维标记空间，再取闭包，维数仍至多六。因此一个开稠密的七项互异正标记集合可用。选取的列表可精确判定。也可直接使用[任意 $13{,}824$ 个互异正标记的保证](appendix-a-transfer-spectrum.md#ou-native-return-arbitrary-marks)。
+
+## 用三个符号确定登记后的原生类 {#ou-three-sign-return-class-proof}
+
+读数协议见 [用三个符号确定登记后的原生类](appendix-a-transfer-spectrum.md#ou-native-return-registered-three-signs).
+
+`ARGUED` 取首个非零坐标为正的短根和长根方向，略去正的归一化常数后，其乘积分别为
+$$
+P_{\mathrm S}(q)=q_0q_1q_2q_3\prod_{\epsilon_i=\pm1}(q_0+\epsilon_1q_1+\epsilon_2q_2+\epsilon_3q_3),
+\qquad
+P_{\mathrm L}(q)=\prod_{i<j}(q_i^2-q_j^2).
+$$
+两者次数均为十二，故在反足 lift 上符号相同。$W$ 的元素在各根长度内置换带符号的因子，因此两乘积各按一个特征标变换。短根反射只改变短根特征标，长根反射只改变长根特征标。可在反射墙附近取一般位置比较前后各线性因子，只有该墙的因子越过零，而仅有对应长度的乘积含此因子。联合核的阶为 $288$，包含由三阶字面地址生成的 $G\subset W$，因为每个三阶地址在两个符号特征标下均平凡。故联合核就是 $G$。
+
+在同一 $W$ 轨道内，两种墙符号区分全部原生轨道。若 $q'=wq$ 且某个墙乘积非零，符号相等使 $w$ 的相应特征标为正。若乘积为零，存在通过 $q$ 的相应类型反射墙。在 $w$ 右侧复合这个固定 $q$ 的反射，只调整该类型的特征标。因此两墙符号相等就给出从 $q$ 到 $q'$ 的原生作用。
+
+回返数据确定 $(A,C)$ 到共同符号。取首个非零坐标的符号，两项均为零时记零。对非零对，$\sigma$ 同时反号，故此符号确定扩展轨道中的 $W$ 轨道。两项均零时，$q$ 与 $\sigma q$ 的四个 $W$ 生成量相同，属于同一 $W$ 轨道。再加两个墙符号即可精确恢复原生射影轨道。泛型起点的回返纤维含八个原生轨道，所以至少需要三个额外二值读数，这三个符号恰达到该数。齐次式可直接施于有理射线代表。
+
+实际登记先检验 $P_{\mathrm S}=0$。一切满足此式的起点均登记为同一合并尖点类。若 $P_{\mathrm S}\ne0$，登记类由回返剖面和三个符号确定。[由急性词可达性得到的登记](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)
+
 ## 深度二时，四个相位足以分辨两个原生标架 {#ou-even-depth-four-phase-orthogonality-detail}
 
 `MODEL` 按素数 $2,3,5,7,11,13$ 的顺序取六个圆周相位。深度二时，每轴给出 $\cos\theta,\cos 2\theta$ 的符号 $s_0,s_1$，恰为零时取正。前三轴驱动左侧四元数门字 $L$，后三轴驱动右侧门字 $R$。每步由三轴符号 $u,v,w$ 取得单位门 $(1+ui+vj+wk)/2$，后一步从左相乘。沿用同一次抽样，将 $F(x)=Lx\bar R$ 连用两次。令 $Y_x$ 表示 $x,F(x),F^2(x)$ 两两正交这一事件的指示量。换射线代表元保持零内积，所以这个事件定义在射线上。[三点正交与深度一制备](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples)
@@ -140,4 +170,56 @@ $$
 
 `CERT` 折叠倍角映射在单轴的两个逆分支是 $t'/2$ 和 $\pi-t'/2$。逐轴代入复指数的积分，选定一对阶数后，每个深度层只需保留四种频率符号组合的 $3\times3$ 矩阵。对 $(d,a,b)=(2,1,1)$，Arb 区间包含前段的 $(\sqrt2-1)^2/\pi^4$。在 $(4,8,15)$ 处系数位于 $(0.00014698443986414112,0.00014698443986414114)$，在 $(32,1,1)$ 处位于 $(5.35756071987003,5.35756071987004)\times10^{-40}$。在深度二直接枚举全部 4096 个地址，所得 $(d,a,b)=(2,1,1)$ 系数与此相同。原始计算报告还记录了逐对枚举的结果，深度二的 9 对和深度四的 225 对均与递推一致。[枚举结果记录](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352949325)。[区间复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/64a1ccdd064a46471477048ddc4ad522860c06e1/experiments/ch39-omega-research/replay/native-axis-order/even-depth-matched-harmonics.py) · [深度二的地址枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/cf65d4afd1b9d365edbeaeac36c20fc742574e92/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)
 
-`MODEL / ARGUED` 在同一次试验中令 $\theta_p=\gamma\log p$，固定一对满足上述下界的阶数并置 $x=(7/2)^a(11/3)^b$。原始条件概率差为 $\epsilon C_{ab}\cos(\gamma\log x)$。令 $Y$ 表示正交事件的示性变量。给定 $\gamma$，取一个与门偏移独立的随机符号，其均值为 $\cos(\gamma\log(2x))$。它等于 $2Y-1$ 的条件概率差为 $\epsilon C_{ab}[\cos(\gamma\log2)+\cos(\gamma\log(2x^2))]/2$。$x$ 和 $2x^2$ 的分母都留有因子三，所以只剩 $2$ 贡献素数幂主项。将 $0<\gamma<T$ 内的正纵标按解析重数逐个计入，对每一项以概率 $w_\gamma/Z_T$ 抽取共用纵标，其中 $w_\gamma=(\gamma/T)^2(1-\gamma/T)^2$、$Z_T=\sum_{0<\gamma<T}w_\gamma>0$。对频率对应的底数 $y>1$，临界线定理 [@thm-ou-ch03-imported-rh] 给出 $\rho=1/2+i\gamma$，从而 $y^\rho/\sqrt y=\exp(i\gamma\log y)$。对带标记的两个频率应用[尖截断的陆道和](appendix-c.md#尖截断的陆道和)，再作分部求和。固定 $d,a,b$，令 $T\to\infty$，带标记的平均概率差为 $-\epsilon C_{ab}T\log2/(120\pi\sqrt2\, Z_T)+O_{a,b}(\epsilon C_{ab}\log^2(3T)/Z_T)$。这里 $\int_0^1u^2(1-u)^2\,du=1/30$，换到高度区间 $(0,T)$ 上积分为 $T/30$。固定阶数时，余项常数与深度无关。当阶数随高度变化时，还须对相应频率给出一致的误差界。这一读数比较的是两个标架的事件概率。若要从中推知路线耗时，还须指定时钟规律。[推导与核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352949325)
+`MODEL / ARGUED` 在同一次试验中令 $\theta_p=\gamma\log p$，固定一对满足上述下界的阶数并置 $x=(7/2)^a(11/3)^b$。原始条件概率差为 $\epsilon C_{ab}\cos(\gamma\log x)$。令 $Y$ 表示正交事件的示性变量。给定 $\gamma$，取一个与门偏移独立的随机符号，其均值为 $\cos(\gamma\log(2x))$。它等于 $2Y-1$ 的条件概率差为 $\epsilon C_{ab}[\cos(\gamma\log2)+\cos(\gamma\log(2x^2))]/2$。$x$ 和 $2x^2$ 的分母都留有因子三，所以只剩 $2$ 贡献素数幂主项。将 $0<\gamma<T$ 内的正纵标按解析重数逐个计入，对每一项以概率 $w_\gamma/Z_T$ 抽取共用纵标，其中 $w_\gamma=(\gamma/T)^2(1-\gamma/T)^2$、$Z_T=\sum_{0<\gamma<T}w_\gamma>0$。对频率对应的底数 $y>1$，临界线定理 [@thm-ou-ch03-imported-rh] 给出 $\rho=1/2+i\gamma$，从而 $y^\rho/\sqrt y=\exp(i\gamma\log y)$。对带标记的两个频率应用[尖截断的陆道和](appendix-c.md#尖截断的陆道和)，再作分部求和。固定 $d,a,b$，令 $T\to\infty$，带标记的平均概率差为 $-\epsilon C_{ab}T\log2/(120\pi\sqrt2\, Z_T)+O_{a,b}(\epsilon C_{ab}\log^2(3T)/Z_T)$。这里 $\int_0^1u^2(1-u)^2\,du=1/30$，换到高度区间 $(0,T)$ 上积分为 $T/30$。固定阶数时，余项常数与深度无关。当阶数随高度变化时，还须对相应频率给出一致的误差界。这一读数比较的是两个标架的事件概率。若要从中推知路线耗时，还须指定时钟规律。[深度二的推导、RH 输入与纵标约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351701327) · [推导与核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352949325)
+
+## 退相干端口、素数平方偏差与共轭指针
+
+<a id="mirror-arc-zero-catalogue-dephasing-invisible-total"></a>
+
+**有限零点表上，所有相干性都丢掉了，总点击率还能与完全相干时一模一样吗？** `MODEL` 用[两拍门的有符号路径和](appendix-a-native-haar-moment-denominators.md#mirror-arc-swapped-gates-dark-port)，取前 128 个正纵标为等幅行标签，路径相位是左右三爻六个符号的乘积。制备完成后只让地址寄存器退相干：以概率 $\eta$ 保留原态，以概率 $1-\eta$ 完全去掉不同行之间的非对角元，$0\le\eta\le1$。然后将地址投回等幅态，既记录成功旗标，也可在成功时读取旋子标签。
+
+`ARGUED` 若一个末端有 $n_q$ 行，路径符号和为 $b_q$，同时点击并读出 $q$ 的概率是 $[(1-\eta)n_q+\eta b_q^2]/128^2$。
+
+`CERT` 在 $(1,+i,-i,+j,-j,+k,-k)$ 的固定次序下，实际计数为 $n=(24,16,25,21,18,9,15)$，而 $b^2=(4,36,1,1,4,1,81)$。两组数的和恰好都为 128。因此用这张有限零点表做实验，只记录成功旗标时，任何 $\eta$ 都给出同一个点击率 $1/128$。
+
+`ARGUED` 给成功样本添加一位末端读数即可恢复参数。若旋子标签属于 $\{+i,-k\}$ 就点亮它，其条件亮灯概率为 $(31+86\eta)/128$。这两个标签正好是 $b_q^2-n_q>0$ 的全部位置，故在完全退相干与完全相干两端，成功样本上这个二值仪表的概率差 $43/64$ 达到完整末端分布的总变差。用全体试次做分母，记录“成功且亮灯”，差值相应为 $43/8192$。这里可见性取决于保存哪一位末端信息，也取决于成功样本如何归一化。相等的总点击率是这 128 行的精确算术性质。
+
+<a id="mirror-arc-dark-port-best-memory-bit"></a>
+
+**记录哪一位路径信息，才能使六十四门的全暗端口最亮？** `MODEL` 在[两拍等时的暗端口](appendix-a-native-haar-moment-denominators.md#mirror-arc-swapped-gates-dark-port)中，64 个地址等幅制备，每行相位 $w_j$ 为左右三爻六个符号的乘积。末端 $q$ 收到 $n_q$ 行，其中正负相位各半。观察者将一个确定的地址比特 $m_j\in\{+1,-1\}$ 复制到两个正交记忆态，保留全部试次。在记忆未被读取时对地址寄存器作原来的等幅投影。记录行为只复制比特，不另加相位。
+
+`ARGUED` 对每个终点，原有带符号行和为零。令 $t_q=\sum_{j\to q} w_jm_j$。两个记忆分支内的带符号行和分别为 $t_q/2,-t_q/2$，因此总点击率是
+
+$$
+P(m)=\frac{1}{2\cdot64^2}\sum_q t_q^2
+ \ \le\ \frac{1}{2\cdot64^2}\sum_q n_q^2=\frac5{64}.
+$$
+
+等号恰好要求对每一个终点都存在符号 $s_q$ 使 $m_j=s_qw_j$ 对所有到达该点的行成立。这样一个比特就能达到上界。完整复制六位地址时，每一行都有自己的记忆标签，总点击率为 $1/64$；粗细不同的记忆分别保留了不同的路径干涉项。
+
+若只容许读取六个地址位中某些位的奇偶性，忽略固定的整体翻转，一共有 63 种非空选择。把每个选择的符号乘积代入 $t_q$，所得点击率 $0,1/256,1/128,1/64,3/128,5/128,5/64$ 依次出现 $20,24,6,6,3,3,1$ 次。复算时枚举两组三爻的全部符号，按交换子 $q=RLR^{-1}L^{-1}$ 分组，对每个掩码累加 $w_jm_j$ 即可。单独记录六爻中的任意一爻，端口都保持全暗；记录六爻的总奇偶性达到唯一的奇偶读数最大值。
+
+<a id="mirror-arc-smooth-gate-prime-square-bias"></a>
+
+**平滑地选取三爻符号时，黎曼显式公式能预测两拍旋子返回率的偏差吗？** `MODEL` 两拍地址依次为 $(L,R)$、$(R,L)$。在纵标 $\gamma$ 上，给素数 $p$ 的符号取值 $\pm1$，条件均值设为 $c_p=\cos(\gamma\log p)$，即取正号的概率为 $(1+c_p)/2$。这是一种可调的随机读出。记左右三爻的三对符号乘积为 $d_1,d_2,d_3$。末态回到 $+1$ 恰好要求三个 $d_i$ 全相同，因为两个旋子的虚部必须平行。回到 $+1$ 的指标等于 $(1+d_1d_2+d_1d_3+d_2d_3)/4$。余弦在正负纵标上的取值相同。用 $N(T)$ 表示高度 $T$ 以内的正纵标数，按解析重数计；下文对各行的条件返回概率取等权平均。
+
+`ARGUED` 先给左卦的三爻分配素数 $2,3,5$，右卦为 $7,11,13$，给定 $\gamma$ 后六次随机取号独立。每个非恒定期望项都是四个不同素数余弦的乘积。展开成指数后，各项频率为 $\lambda=\sum_{j=1}^4\pm\log p_j$。唯一分解给出 $\lambda\ne0$，且 $x=\exp|\lambda|$ 不是素数幂。用[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)将[附录 C.1 的 Landau 和](appendix-c.md)除以 $\sqrt x$。对每个固定的非共振 $x$，最近素数幂给出的振荡积分有界，余项为 $O_x(\log^2 T)$。因 $N(T)\sim T\log T/(2\pi)$，六枚不同素数的平均返回概率为 $1/4+O(\log T/T)$。
+
+仅改变取号方式即可留下素数平方的贡献。第一对直接共用一个符号，令 $d_1=1$。第二对由两个独立取号器共读素数 $p=2$ 的同一相位；第三对各读 $q=3,r=5$，这些取号器在给定 $\gamma$ 后独立。条件返回概率化为 $(1+c_p^2)(1+c_qc_r)/4$。由于 $c_p^2=(1+\cos(2\gamma\log p))/2$，唯一非恒定的素数幂共振是 $x=p^2$，系数为 $1/8$。故第二种制备的平均返回概率为
+
+$$
+\frac38-\frac{\log p}{16\pi p}\frac{T}{N(T)}
+   +O\!\left(\frac{\log T}{T}\right).
+$$
+
+`CERT` 在 $p=2$ 时，以 128 位区间算术计算前 128 个正纵标的条件返回概率，两种平均值分别落在 $(0.246910,0.246912)$ 与 $(0.368944,0.368946)$。这里的样本量以零点行数计，重复取号的随机性已在每行内求了期望。
+
+<a id="mirror-arc-swapped-prime-conjugate-optimal-probe"></a>
+
+**两拍交换地址后，哪一根探针最能读出共轭零点留下的方向差？** `MODEL` 在[两拍交换左右卦的实验](appendix-a-native-haar-moment-denominators.md#mirror-arc-prime-clocks-reused-trigram-returns)中，用前六个素数给同一正零点编出 $L,R$。分别用这枚零点与其共轭另做一次制备。假定各个 $\gamma\log(p)/\pi$ 均非整数，则换 $\gamma$ 为 $-\gamma$ 使每一比特翻转，三爻旋子变为各自的共轭。固定带符号的四元数标架。要在一对已知候选之间辨认所用零点的符号，只准读取一个实数 $\langle a,\operatorname{Im}q\rangle$，其中单位方向 $a$ 对全部地址相同。
+
+`ARGUED` 两个候选末态分别为 $C=RLR^{-1}L^{-1}$ 与 $C'=R^{-1}L^{-1}RL$。它们分别是 $(RL)(R^{-1}L^{-1})$ 和反序乘积，彼此共轭，实部始终相等。
+
+`CERT` 在全部 64 个 $(L,R)$ 中，16 对给出同一末态，24 对给出互为负号的纯虚末态，余下 24 对落在不同坐标轴。可直接对八组符号三元组的两个独立选择，用前述整数四元数乘法复算。非零的虚部差全部是 $\pm2e_i$ 和 $\pm e_i\pm e_j$（$i<j$），其中每个带符号的单轴差出现四次，每个带符号的双轴差出现两次。在前 128 个正零点上，逐项以区间算术确认六枚素数的相位都严格避开比特边界。这三类的实测行数依次为 $24,53,51$。
+
+`ARGUED` 对 $a$ 的坐标绝对值重新排序，写为 $0\le x\le y\le z$。要让所有不重合的候选都至少相隔 $d$，必须有 $2x\ge d,\ y-x\ge d,\ z-y\ge d$；差向量的完整清单也保证这三个条件充分。平方相加给出 $1\ge(1^2+3^2+5^2)d^2/4$，方向 $a=(1,3,5)/\sqrt{35}$ 达到最大值 $d=2/\sqrt{35}$。故对任何一对不同候选，单个标量读数的绝对误差严格小于 $1/\sqrt{35}$ 即可辨认符号；到该误差时最近两读数的中点变得含混。这项解码以已知候选地址和有符号参照为条件。
