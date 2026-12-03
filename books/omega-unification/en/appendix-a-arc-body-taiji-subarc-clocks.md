@@ -120,6 +120,24 @@ If the angle tolerance is zero, a common interior $t$ fixes the angle $\alpha=t/
 
 An exact radial report alone, with no angle, has finite-height worst error $(\sqrt{16T^4+3T^2}-4T^2)/2$, tending to $3/16$. For $k=R^2-1>0$ the radius fiber is $\sigma=(\sqrt{1+k-k^2\gamma^2}-1)/k$. Its width over $[T,2T]$ increases with $k$ while the full band is feasible, since the integrand $k\gamma/\sqrt{1+k-k^2\gamma^2}$ increases there. After the boundary $k=1/(4T^2)$, the high endpoint is cut off by $\sigma=0$ and the width strictly decreases. At the boundary the remaining endpoint solves $\sigma^2+8T^2\sigma-3T^2=0$. The strip reflection $\sigma\mapsto1-\sigma$ sends $R$ to $1/R$ and gives the same width on the other branch.
 
+### Three anchored phases with unknown gain and offset {#ou-taiji-join-phase-affine-calibration}
+
+`ARGUED` For the join-anchored loop at normalized planar angle $\theta$, let $F_R(\theta)=\tfrac12\int_0^\theta f_{R^2}(a(t))\,dt$ with $a(t)=\sin^2(t/2)$ and $f_X(a)=Xa/(1+Xa)$. Assume the phase reports are $M_j=gF_R(\theta_j)+b$ on a common unwrapped branch with one unknown gain $g>0$ and offset $b$. Fix $0\le\theta_0<\theta_1<\theta_2\le\pi$ and let $A=F_R(\theta_1)-F_R(\theta_0)$, $B=F_R(\theta_2)-F_R(\theta_1)$. The ratio of reported adjacent differences equals $\tau=A/B$.
+
+For $a>0$, $\partial_X\log f_X(a)=1/[X(1+Xa)]$ is strictly decreasing in $a$. Since $a(t)$ increases, the $f_X$-weighted average of this derivative on the earlier interval exceeds the average on the later one. Thus $\tau$ is strictly increasing in $R$. The feasible ratio interval runs from the ratio of the integrals of $a(t)$ on the two intervals to the ratio of their lengths, with both endpoints excluded. Feasible real reports have $M_2>M_1$ and their ratio in this interval. Once $R$ is known, $g=(M_2-M_1)/B$ and $b=M_0-gF_R(\theta_0)$. With only two chosen angles any positive scale admits a gain and an offset matching two increasing reports.
+
+If each raw report has absolute error at most $\eta$ and $gB>2\eta$, the exact worst ratio error is $2(1+\tau)\eta/(gB-2\eta)$. Its numerator is bounded using $(1+\tau)e_1-e_0-\tau e_2$, and the error corner $e_1=\eta$, $e_0=e_2=-\eta$ also minimizes the denominator. On a compact positive scale interval a positive gain floor permits uniform scale recovery for small noise.
+
+Take $\theta_j=\lambda_j\epsilon$ for fixed $0\le\lambda_0<\lambda_1<\lambda_2$. The phase is $R^2\theta^3/24-R^2(1+3R^2)\theta^5/480+O(\theta^7)$. Put $L_A=(\lambda_1^5-\lambda_0^5)/(\lambda_1^3-\lambda_0^3)$, $L_B=(\lambda_2^5-\lambda_1^5)/(\lambda_2^3-\lambda_1^3)$, and $\tau_0=(\lambda_1^3-\lambda_0^3)/(\lambda_2^3-\lambda_1^3)$. Then
+
+$$
+\tau=\tau_0\left(1+\frac{(1+3R^2)(L_B-L_A)}{20}\epsilon^2+O(\epsilon^4)\right).
+$$
+
+Since $L_B>L_A$, the scale derivative of the ratio is of order $\epsilon^2$, while $B$ is of order $\epsilon^3$. The sharp small-noise scale error on compact positive scales has order $\eta/\epsilon^5$ when $\eta=o(\epsilon^5)$. For a matching lower bound start with a gain above its floor and shift the scale, adjusting gain and offset to match the first and last reports. The middle report changes by order $\epsilon^5$ times the scale shift. The midpoint of the two compatible reports gives ambiguity.
+
+With phases available only modulo $T=2\pi$, let $d_1,d_2$ be the forward residues of the adjacent differences. For unrestricted gain the ratios $(d_1+kT)/(d_2+mT)$ with positive lifted gaps are dense in the feasible ratio interval, so the compatible scales are dense. A known upper gain $g_{\max}$ with $g_{\max}(\theta_{j+1}-\theta_j)/2\le T$ on both intervals makes every true gap lie in $(0,T)$. In that case the forward residues give the actual gaps and the real-branch inverse applies.
+
 ### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are
@@ -312,6 +330,8 @@ $$
 the example gives $P=(-441/25,43848/125)$ through $X=-16u^2$ and $Y=240u\sqrt{1+u^2}\sqrt{1-16u^2/225}$. The short integral coordinates $X'=9X+3\cdot209$, $Y'=27Y$ give $X'(P)=11706/25$. Nagell–Lutz therefore excludes torsion. If a tangent line $L$ at coordinate $x$ doubles to coordinate $x_2$, then $X(X-16)(X+225)-L(X)^2=(X-x)^2(X-x_2)$. At each root $e=0,16,-225$, this makes $x_2-e$ a rational square. Now write $Q=2nP$ with coordinate $x_Q$, and translate by $T=(0,0)$. The chord through $T,Q$ gives $X=X(T+Q)=-3600/x_Q$. For this $X$, the three quantities $-X$, $16-X$, and $225+X$ are $3600/x_Q$, $16(x_Q+225)/x_Q$, and $225(x_Q-16)/x_Q$. All are rational squares by the tangent calculation. In the compact real elliptic group, differences of distinct multiples of $2P$ approach the identity. Their coordinates $x_Q$ tend to $+\infty$, so the translated negative coordinates $X$ approach zero. They give positive rational $u=\sqrt{-X}/4$ tending to zero with both desired square conditions.
 
 The rational replacement for each point uses the scalar and vertical parts of its two-leg product, divided by the rational product of adjacent cosines. All its unit vertices therefore share an integer shell after clearing denominators. For any other rational unit Hopf axis, the Householder reflection sending the third coordinate axis to it, composed with a coordinate reflection fixing the third axis, gives the same construction in rational horizontal coordinates.
+
+See also [Native Cayley right routes and their Hopf projections](appendix-a-native-cayley-projections.md).
 
 ### Native gate words and the planar clock {#ou-taiji-gate-planar-clock-details}
 
@@ -566,6 +586,36 @@ The native gates lie in the bilateral action group of the 24 Hurwitz units. The 
 
 If $1148d<\sqrt2$, each image has positive inner product with $q_0$. Their average is a nonzero fixed vector. All five endpoints must then have the same inner product with that vector, contradicting the affine span. In the RH-conditioned Cayley preparation, $d=2/\sqrt{4\gamma^2+1}<1/\gamma$. Thus $\gamma>1148/\sqrt2$ precludes placing even the first four legs of either six-leg optimum in a common native orbit, including when several gates are allowed between consecutive endpoints. The optimal angle threshold remains open. [64 bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
+## Denominator depth of an odd cyclic right return {#ou-odd-right-return-denominator-bounds}
+
+Consider an acute round route on a common integer shell of squared norm $N$, with unit vertices $q_i=Q_i/\sqrt N$. Choose lifts with consecutive overlap $c\in(0,1)$, so a cyclic projective return may end at either sign of its initial lift. A right turn means the two-step overlap is $c^2$ in these lifts, including across the cyclic junction. At each odd prime $p$ in the reduced denominator of $c$, put $d=-\nu_p(c)>0$. Any cyclic return of length at least five needs at least two relative quaternions with a coordinate of valuation below $-d$. An **odd** cyclic return also requires $\nu_p(N)\ge3d$.
+
+For the step bound, call a relative unit quaternion $g_i=\bar q_{i-1}q_i$ ordinary at $p$ if $p^d g_i$ has integral coordinates. Reduce these scaled steps in the split quaternion algebra $M_2(\mathbb F_p)$. Each reduced matrix has rank one and trace $2C$, where $C=p^dc\bmod p$. Consecutive ordinary matrices have product trace $2C^2$. This is nonzero, and it differs from $4C^2$, the trace of their product if they shared an image or a kernel. An ordinary block product is therefore rank one with the image of its first matrix and the kernel of its last matrix. Its trace vanishes exactly when those lines coincide.
+
+An entirely ordinary cyclic product would reduce to a nonzero matrix, while the scaled return $\pm p^{nd}$ reduces to zero. With only one deeper step, cyclically place it last after an ordinary block of length $m\ge4$. Closure makes the block trace $\pm2c$ and the suffix trace after dropping the first factor $\pm2c^2$. The latter follows because the omitted cyclic pair is a right join. Their reductions both have trace zero since the scaling powers are $p^{md}$ and $p^{(m-1)d}$. They have the same last kernel, which would coincide with both first images. The first two ordinary steps cannot share an image. Four legs can have just one deeper step. For $X=c+s i$ and $Y=c+s j$ with $c,s>0$ rational and $c^2+s^2=1$, the vertices $1,X,XY,Y,1$ give depths $(d,d,3d,d)$ at every such $p$. The $k$-coordinate of $\bar Y\bar X Y$ is $-2cs^2$, of valuation $-3d$.
+
+For the shell bound, write $h=\nu_p(N)$. The gap-two integer inner products imply $h\ge2d$. Suppose $h=2d+t$ with $0\le t<d$. The content $k_i$, the minimum coordinate valuation of vertex $Q_i$, satisfies $k_i+k_{i+2}\le t$. Use the integral split quaternion basis over $\mathbb Z_p$, obtained by lifting any solution of $a^2+b^2=-1$ modulo $p$. After dividing the matrix of $Q_i$ by $p^{k_i}$, a unit-entry pivot writes it as $u_i v_i^{\mathsf T}$ plus an error divisible by $p^{h-2k_i}$, with both vectors primitive. Indeed, after putting the unit pivot in the upper left corner, the error in the opposite corner is the determinant divided by the pivot.
+
+The polarized determinant of two rank-one matrices is $(u_i\wedge u_j)(v_i\wedge v_j)$. For the raw matrices, the error in using this product times $p^{k_i+k_j}$ has valuation at least $h-|k_i-k_j|>h-d$. Since the polarized determinant is twice the quaternion inner product, the two wedge valuations $a_{ij},b_{ij}$ sum to $d+t-k_i-k_j$ for adjacent vertices, and $t-k_i-k_j$ at gap two. Each valuation obeys the ultrametric inequality for primitive projective lines.
+
+Label an edge by the larger of $a,b$ and choose either label on a tie. Suppose consecutive edges $AB,BC$ both have label $a$, reversing the cyclic order if necessary so that $a_{AB}\le a_{BC}$. Use the vertex names also for their contents in scalar expressions. The gap-two bound gives
+
+$$
+\frac{d+t-A-B}{2}\le a_{AB}\le a_{AC}\le t-A-C,
+$$
+
+so $B>A$. Also $b_{AB}\ge d+C-B>t-B$. If $D$ precedes $A$, then $b_{DB}\le t-D-B<b_{AB}$ forces $b_{DA}\le t-D-B$. Hence $a_{DA}\ge d+B-A>t$, and $DA$ also has label $a$. For the pair $DA,AB$ the smaller chosen valuation is again $a_{AB}$, so the first inequality now implies $A>B$. This rules out two consecutive edges with label $a$. The same argument with the wedges exchanged rules out two label-$b$ edges. The labels must alternate, forcing even length under $h<3d$.
+
+The two-adic integrality of $c$ at a rational right join makes its reduced denominator $D$ odd, so an odd return requires $D^3\mid N$. In the exact rational Cayley setting $\tan(\alpha/2)=r/s$ in lowest terms, with $\gamma=s/(2r)$, the reduced denominator of $c$ is at least $(r^2+s^2)/2>2\gamma^2$. Thus $N>8\gamma^6$ on this rational calibration.
+
+Under RH take an actual positive zero ordinate $\gamma>1/2$ and the target overlap $c_\gamma=(4\gamma^2-1)/(4\gamma^2+1)$. If an exact odd return with rational overlap $c'$ matches the per-leg clock $T_\gamma=-\log c_\gamma$ up to relative tolerance $\eta\ge0$, then $c'\ge c_\gamma^{1+\eta}$. Convexity gives $1-c'\le(1+\eta)(1-c_\gamma)$. The reduced denominator of $c'$ is at least $1/(1-c')$, so
+
+$$
+N\ge\left(\frac{4\gamma^2+1}{2(1+\eta)}\right)^3.
+$$
+
+This conditional comparison permits an irrational target ordinate. Each leg of the rational route can share its clock $-\log c'$, while the shell norm still pays the indicated arithmetic cost. The existence of rational odd returns in the allowed shell range remains open. [Cayley critical-line criterion](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap)
+
 ## Overlap and turn error at an antipodal return {#ou-antipodal-right-return-stability}
 
 An acute equal-leg projective route in $\mathbb{RP}^3$ can close at the antipodal lift. Take unit lifts in $\mathbb R^4$, write $q_{j+n}=-q_j$, and let $c\in(0,1)$ be their common adjacent overlap. If $t_j$ is the cosine between the incoming forward tangent and the outgoing tangent, then $q_{j-1}\cdot q_{j+1}=c^2-(1-c^2)t_j$. The geometric bounds here use signed comparisons across the cyclic junction.
@@ -625,6 +675,25 @@ $$
 The two products are identical polynomials exactly when the even and odd offset multisets agree, as is seen from their roots with imaginary part $+1$. If the multisets agree, the arctangent increments cancel in pairs for sufficiently large $|T|$. They give arbitrarily small nonconstant periodic phases. If the polynomials differ, their equality permits only finitely many real $T$, so it excludes such a family approaching a common phase, which would require $|T|\to\infty$. This gives the criterion together with the seam equation. At a common $\lambda$ every step of $\lambda a_i$ is $\pm1$, so $\lambda a_i\equiv i\pmod2$. Thus equal-angle horizontal cyclic right routes are locally rigid up to a common phase. This includes any such route at a common Cayley angle under classical RH as input [@thm-ou-ch03-imported-rh].
 
 Variable angles give an exact round example with nonconstant phase motions. Set $K=\mathbf k$ and take six axes $(\mathbf i,\mathbf j,-\mathbf i,\mathbf j,\mathbf i,-\mathbf j)$ with positive tangents $(t,(2t)^{-1},2t,(2t)^{-1},t,t^{-1})$. Their offsets are $(0,2,1,0,2,1)$ and the seam equation holds. Let $W$ be the product of the unnormalized factors $1+U_i\tan\alpha_i$. At $t=1/8$ and $t=1/2$ the real parts are positive and $4(\Re W)^2-|W|^2$ is respectively $-659434929/65536$ and $267/2$. Continuity gives $\Re W/|W|=1/2$ between those values. Repeating that normalized motif three times returns to the negative lift in eighteen legs. The offset multisets agree along the full route, so the nonconstant phase family preserves every round right join. Exact reachability by the bilateral gates remains open.
+
+## The least integral shell for phase motion at both ends of a horizontal leg {#ou-horizontal-integral-phase-budget}
+
+Use the coordinate Hopf readout $q\mapsto qiq^{-1}$ and represent a primitive integral preparation by $q=(z_1+jz_2)/\sqrt N$, where $z_1,z_2\in\mathbb Z[i]$, $N=|z_1|^2+|z_2|^2$ and the four integer coordinates have gcd one. Let $g$ be a Gaussian gcd of $z_1,z_2$, $M=|g|^2$, and $A=(z_1/g,z_2/g)$. The other primitive points of this fiber on the same shell are $wA$ with $w$ primitive and $|w|^2=M$. Indeed a unit phase $\omega$ fixes the Hopf readout, and Gaussian Bézout on $A$ makes both coordinates of $\omega gA$ integral exactly when $\omega g$ is integral. The same identity tests primitivity. If $s$ distinct split rational primes divide $M$, there are $4\cdot2^s$ primitive lifts and $2\cdot2^s$ real projective lines. A primitive Gaussian integer chooses one of the two conjugate Gaussian primes over each split factor, excludes inert primes, and has exponent at most one at $1+i$.
+
+For a distinct projective lift at phase distance $\delta$, the closer signed squared Gaussian chord is $2M(1-\cos\delta)$. This is an even positive integer. For even $M$, both coordinates of each primitive representative are odd, so the squared chord is a multiple of four. For $0<\epsilon\le\pi/2$, the least possible norm for a phase distance at most $\epsilon$ is
+
+$$
+M_{\min}(\epsilon)=2k^2+2k+1,
+\qquad k=\min\{j\ge0:2\arctan(1/(2j+1))\le\epsilon\}.
+$$
+
+The two primitives $g=k-(k+1)i$, $w=k+1-ki$ attain it. Every squared chord of two has displacement $(\pm1,\pm1)$, which a Gaussian unit and conjugation carry to $(1,1)$. Equal norms then require the coordinates of the starting integer to sum to $-1$, giving precisely the listed candidate norms. A competing chord of square at least four has norm greater than $2M_{k-1}$ if $k\ge1$, where $M_j=2j^2+2j+1$. For $k\ge3$, $M_k\le2M_{k-1}$. For $k=1,2$ the only smaller competing norms above that threshold are $3,4$ and $11,12$, respectively, which have no primitive Gaussian representatives. The minimum for $k=0$ is one.
+
+For a nontrivial acute horizontal leg between two preparations on the same shell, write its round overlap as $c=u/v$ in lowest terms. If the endpoint Gaussian gcd norms are $M_a,M_b$, put $D_a=N/M_a$, $D_b=N/M_b$. The complex component of the relative quaternion is the normalized Hermitian overlap, and horizontality makes its unnormalized numerator the ordinary integer $S=Nc$. Each endpoint Gaussian gcd, or its conjugate, divides $S$. A primitive Gaussian integer $r+si$ dividing an ordinary integer $S$ has norm dividing $S$, since both $Sr/(r^2+s^2)$ and $Ss/(r^2+s^2)$ are integers and $\gcd(r,s)=1$. Consequently $v\mid D_a,D_b$, and $N\ge v\max(M_a,M_b)$.
+
+The cosine $u/v$ is attainable exactly when $v^2-u^2$ is a sum of two integer squares. Necessity follows by writing the other two coordinates of the relative unit quaternion as rationals and clearing the denominator $v$ in their squared sum. A positive integer that is a Gaussian rational norm has even inert-prime valuations and is therefore a Gaussian integer norm. For sufficiency put $e=\gcd(v+u,v-u)$. The coprime positive factors $(v+u)/e,(v-u)/e$ each have Gaussian realizations $a,b$. If $e=2$, take $(a,b)$ and $(a,-b)$. If $e=1$, choose the unit of $b$ so $a\equiv b\pmod 2$ and use $((a+b)/2,(a-b)/2)$ and its swap. In both cases the pairs are Gaussian-coprime, have squared norm $v$, and have real Hermitian overlap $u$.
+
+Multiplying these two pairs by a minimizing $g$, and their alternate phase lifts by $w$, attains both endpoint bounds on the same shell. The exact least shell is $vM_{\min}(\epsilon)$. With classical RH as input [@thm-ou-ch03-imported-rh], take $c=(4\gamma^2-1)/(4\gamma^2+1)$ and $\epsilon=C\gamma^{-2}$. At a realizable cosine the minimum is asymptotic to $2v\gamma^4/C^2$. Since $v\ge1/(1-c)$, it is at least $\gamma^4(4\gamma^2+1)/C^2$. The leading constant is attained at the model parameters $\gamma=m+1/2$ with integer $m$. Realization at prescribed actual zero ordinates and by the specific bilateral gates of [Quantum Geometry §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates) remains open.
 
 ## Seven right legs at the minimum vertical component {#ou-seven-leg-sharp-clock}
 
