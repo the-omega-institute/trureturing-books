@@ -205,6 +205,30 @@ $$
 
 两点插值在 $x$ 处等于 $1+\frac{2-\varepsilon}{\varepsilon(1-\varepsilon)^2}(1-x)$。除以节点多项式后，被减去的插值斜率项变为 $-\frac{2-\varepsilon}{\varepsilon(1-\varepsilon)^2(b-x)}$。将它和零深度的极点项提出，剩余项在 $(b,x)=(1,0)$ 附近平滑。对 $k$ 阶导数除以 $k!$，再乘 $\varepsilon x^{k+2}$，得到 $\varepsilon R(\varepsilon,x)-x^{k+2}A(\varepsilon,x)$，其中两项的系数在 $(0,0)$ 连续，且 $R(0,0)=4(k+1)$、$A(0,0)=2$。导数在 $x=\varepsilon$ 处最终为正，在任意固定 $0<x<1$ 处最终为负。奇总阶差商界给出严格递减，因此唯一零点趋于零。在零点处两项相等，所求比值正是 $R/A$ 的极限。
 
+**三个上部节点逼近深度一时的阈值。** 固定 $0<a<b$ 和奇数阶 $k$，取 $B_\varepsilon=\{1,1-\varepsilon^2a^2,1-\varepsilon^2b^2\}$。当正 $\varepsilon$ 充分小时，$g_{B_\varepsilon}^{(k)}$ 在 $(0,1-\varepsilon^2b^2)$ 内有唯一零点 $z_\varepsilon$，且
+$$
+\lim_{\varepsilon\to0^+}\frac{z_\varepsilon^{k+2}}{\varepsilon^3}=2(k+1)ab(a+b).
+$$
+例如 $a=1$、$b=2$、$k=1$ 时，$z_\varepsilon^3/\varepsilon^3$ 趋于 $24$。这里的极限固定 $a,b,k$。将此阈值代入前面的聚拢律时，误差常数仍依赖于所选的固定 $B_\varepsilon$。 [阈值存在且唯一](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale.eventually_unique_three_node_threshold) · [阈值的渐近尺度](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale.three_node_threshold_scale)
+
+把 $g_{B_\varepsilon}^{(k)}(x)/k!$ 写成深度零的极点项 $P_\varepsilon(x)$ 减去正积分项 $I_\varepsilon(x)$。取谱参数 $1+u^2$ 后，深度一的节点因子抵消分子中的 $u^2$。再令 $u=\varepsilon v$，两个剩余节点因子各给出 $\varepsilon^{-2}$，积分微元给出一因子 $\varepsilon$。因此 $\varepsilon^3 I_\varepsilon(x)$ 等于 $4/\pi$ 乘以
+$$
+\int_0^\infty
+\frac{dv}{(v^2+a^2)(v^2+b^2)(1+\varepsilon^2v^2)^2
+(1+\varepsilon^2v^2-x)^{k+1}}.
+$$
+当 $x<1/2$ 时，被积函数由 $2^{k+1}b^{-2}(v^2+a^2)^{-1}$ 控制。令 $(\varepsilon,x)$ 趋于 $(0,\xi)$，其中 $0\le\xi<1/2$，支配收敛给出极限 $2(1-\xi)^{-(k+1)}/[ab(a+b)]$。其中形状积分由部分分式得到
+$$
+\int_0^\infty\frac{dv}{(v^2+a^2)(v^2+b^2)}
+=\frac{\pi}{2ab(a+b)}.
+$$
+记 $d_c=1-\varepsilon^2c^2$。插值后的极点项满足
+$$
+x^{k+2}P_\varepsilon(x)
+=\frac{4(k+1)+x(2+4/d_a+4/d_b)}{d_a d_b}.
+$$
+它在 $(\varepsilon,x)\to(0,0)$ 时趋于 $4(k+1)$，在每个固定正深度 $x<1/2$ 处有界。导数在 $x=\varepsilon^2$ 处最终为正，因为此时 $x^{k+2}I_\varepsilon(x)$ 是 $\varepsilon^{2k+1}$ 乘一个有界量。在每个固定的 $x\in(0,1/2)$ 处，$I_\varepsilon(x)$ 发散至正无穷，导数最终为负。连续性和固定上部节点导数界给出的严格递减性保证零点唯一，并迫使它趋于零。在零点处 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$，取两个归一化极限之比即得常数。 [差商的预解核恒等式](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18)
+
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 
 上面的合流公式此时只有一个其余节点。令 $s=\sqrt{1-a}$，合流极限等于 $(3s-1-s^2)/(s^3(1-s)^3)$。分母为正，分子在 $0<s<1$ 的唯一零点是 $(3-\sqrt5)/2$。在阈值处，重合极限为零，互异节点的系数仍由固定尾部判据保持严格为正。这个阈值适用于恰好三个取样深度且最深处为一的设计。 [三节点精确阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)
