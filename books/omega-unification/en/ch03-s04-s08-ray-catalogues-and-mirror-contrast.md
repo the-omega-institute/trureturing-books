@@ -967,6 +967,18 @@ Since $x^2+y^2=r^2$, the sum $x+y$ runs continuously through $[r,\sqrt2\,r]$ on 
 
 `MODEL` Superpose equal coherent amplitudes for a loop and its reverse, both based at $e_1$, with matched dynamical phases. The two spin-half geometric phases are $\pm\Omega/2$, so the dark-port probability is $\sin^2(\Omega/2)=t^2/(1+t^2)$. For $w=(4/5,0,3/5)$ and $w'=(12/25,16/25,3/5)$ the paths via the pivots share endpoints and clock share $16/25$. Their values of $t$ are $1/3$ and $15/53$, giving dark-port probabilities $1/10$ and $225/3034$. Under the stated preparation and recombination, these two rational predictions test whether equal clock share suffices for equal transport readings.
 
+<a id="mirror-arc-octant-recover-two-leg-lengths"></a>
+
+**Which route can a clock and an interferometer identify together?** `MODEL` In the [octant pivot experiment](#mirror-arc-octant-equal-clock-phase-interval), travel from $e_1$ via $w=(x,y,z)$ to $e_2$. The two angular leg lengths are $a=\arccos x$ and $b=\arccos y$. Prescribe a known constant angular speed $\omega>0$ on both legs, with no holds en route or at either endpoint. The laboratory clock yields the total angle $\ell=\omega T=a+b$. A separate calibrated experiment with the loop and its reverse gives dark-port probability $P=\sin^2(\Omega/2)$.
+
+`ARGUED` For a pivot off the floor, $z>0$, these two numbers recover the unordered pair $\{a,b\}$. Set
+
+$$
+A=\cos(\ell/2),\qquad B=\cos((a-b)/2),\qquad K=\sqrt{2(1-P)}.
+$$
+
+Since $z^2=1-x^2-y^2$ and $\tan(|\Omega|/2)=z/(1+x+y)$, we have $K=(1+x+y)/\sqrt{(1+x)(1+y)}=(1+2AB)/(A+B)$. For $z>0$ we have $\sin a\sin b>\cos a\cos b$, so $\ell>\pi/2$ and $K-2A=(1-2A^2)/(A+B)>0$. Thus $B=(1-KA)/(K-2A)$ and the lengths are $\ell/2\pm\arccos B$. Exchanging $x$ and $y$ gives the same clock and fringe readings. Recording the waypoint time $a/\omega$ also fixes the order. When $z=0$, every floor pivot gives $\ell=\pi/2$ and $P=0$. These two endpoint readings cannot locate a mark along the same direct arc traversed at constant speed.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
