@@ -751,3 +751,20 @@ python3 books/omega-unification/replay/waist-three-six-cover-prime-sweep.py <cer
 python3 books/omega-unification/replay/waist-three-six-cover-geometric-reduction.py --target 4 --sign -1 --checkpoint-dir <minor-directory>
 python3 books/omega-unification/replay/waist-three-six-cover-large-primes.py <minor-directory> <result.json> --target 4 --sign -1 --require-all
 ~~~
+
+#### The dyadic squareclasses of the outer Kummer controls {#ou-waist-three-six-dyadic-twist}
+
+For either fixed long-first target, a rational six-edge match has odd squarefree twist representatives $d,e$ for its outer controls. If the even cosine is at edge $5$, then $e$ also belongs to the classes $1,7$ in $\mathbb Q_2^\times/\mathbb Q_2^{\times 2}$. Equivalently, $e\equiv\pm1\pmod8$. The residue restriction applies to every rational matching height and either of the certified middle signs.
+
+The unique even cosine is at edge $3$ or $5$ by the preceding frame and phase comparison. The outer cosines are therefore odd. For an outer Cayley control $t$, the signed moving-frame circle satisfies
+$$
+\frac{t-1}{t+1}=-\frac{C(t)}{1+S(t)},\qquad
+C(t)=\frac{1-t^2}{1+t^2},\quad S(t)=\frac{2t}{1+t^2}.
+$$
+With odd cosine, the primitive Cayley chart has numerator and denominator of opposite parity, and the sine is divisible by four. The displayed quotient is a $2$-adic unit, with squareclass determined by its residue modulo eight. Its squareclass is also that of the corresponding twist parameter, since their product is a square. Reversing the sign of the last half-angle inverts the quotient and gives the same squareclass.
+
+The exact half-word replay retains the two outer quotient residues along with the frame, phase, reset and signed comparison $2J$. With the even cosine at edge $3$, all sixteen pairs of unit squareclasses occur among the retained residue words. At edge $5$, both targets retain exactly the pairs in $\{1,3,5,7\}\times\{1,7\}$. These are necessary restrictions on the marked matches from the full invariants. The residue words alone provide the exclusions.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-dyadic-twist.py
+~~~
