@@ -1,0 +1,593 @@
+# M.8.7 Integrated absolute-coefficient certificates for signed Nyman kernels {#sec-appm-nyman-k14-signed-kernel}
+
+[The thirteen-function precision repair](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction) controls complete direction error by tightening the reciprocal enclosure. Adding the fourteenth function makes the shared kernel genuinely change sign at the first invertible cutoff. Geometrically, two local error directions can form an obtuse angle in the inverse Gram metric; a constant error sign need not maximize the energy. Integrating the mass of each nonnegative Bernstein basis function before taking absolute coefficient values retains the full cost of this sign change. The resulting certificate bounds squared direction error below $9991/10000<1$ for every integer $M\ge14$. Everything below is a **manual derivation, not formalized in Lean**. The fifteen-function extension recomputes the midpoint and explains why budgets beyond the first cutoff must also be checked. The sixteen-function continuation then retains mixed terms in a complete inverse sandwich to reduce the sufficient budget for one midpoint.
+
+## M.8.7.1 The actual Gram form and complete error
+
+In $L^2(0,\infty)$ let $\rho_k(u)=\{1/(ku)\}$, $Tc=\sum_{k=1}^{14}c_k\rho_k$ and $a_k=1/k$; the columns of $Z_0$ are $e_k-e_1/k$, $2\le k\le14$. On each open cell $1/(j+1)<u<1/j$, $TZ_0$ equals the residue vector below, and it vanishes for $u>1$; cell endpoints form a null set.
+
+$$
+\begin{aligned}
+v_j&=\left(\frac{j\bmod k}{k}\right)_{k=2}^{14},&
+A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&
+A&=\lim_{M\to\infty}A_M,\\
+\mathsf J_M&=A_M^{-1},&
+q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),\\
+B&=\sum_{k=2}^{14}\left(\frac{k-1}{k}\right)^2<\frac{9073}{1000},&
+0&\preceq A-A_N\preceq\frac BN I.
+\end{aligned}
+$$
+
+The tail bound follows from $\lVert v_j\rVert^2\le B$ and telescoping. The first thirteen residue vectors are independent: if $\sum_{j=1}^{13}c_jv_j=0$, coordinate fourteen gives $\sum_jjc_j=0$, and the others give $\sum_j\lfloor j/k\rfloor c_j=0$. Descending from $k=13$ to $2$ eliminates $c_{13},\ldots,c_2$, then $c_1=0$. Thus $A_M$ is positive definite exactly for $M\ge14$.
+
+The constraint $a^{\top}c=1$ is affine normalization, not unit Hilbert norm. Completing the square gives the unique minimum-norm direction under this constraint. For the midpoint $\widehat q$ recomputed below, retain the complete quadratic:
+
+$$
+\begin{aligned}
+w_*&=T(e_1-Z_0A^{-1}q),&y_M&=\mathsf J_M\widehat q,&r_M&=e_1-Z_0y_M,\\
+R_M&=A-A_M,&e&=q-\widehat q,\\
+\lVert Tr_M-w_*\rVert_2^2
+ &=(e-R_My_M)^{\top}A^{-1}(e-R_My_M)\\
+ &\le e^{\top}\mathsf J_Me+y_M^{\top}R_My_M.
+\end{aligned}
+$$
+
+The last inequality holds for every $e$. In the variational formula $b^{\top}A^{-1}b=\sup_z(2z^{\top}b-z^{\top}Az)$ take $b=e-R_My_M$. Its $A_M$ part is at most $e^{\top}\mathsf J_Me$; the remainder is exactly $y_M^{\top}R_My_M-(z+y_M)^{\top}R_M(z+y_M)$, at most its first term. This retains the mixed terms and requires no matrix commutation.
+
+## M.8.7.2 Recompute all twenty-six rational moments
+
+Let $P_k=\sum_{r=0}^{k-1}x^r$ and $R_k=\sum_{j=1}^{k-1}(j/k)x^{j-1}$. Retain the thirteen-function denominator, while recomputing the entire product enclosure:
+
+$$
+\begin{aligned}
+S_{13}&=P_3P_4P_5(1-x+x^2)P_7(1+x^4)(1+x^3+x^6)\\
+ &\qquad\cdot(1-x+x^2-x^3+x^4)P_{11}(1-x^2+x^4)P_{13},\\
+\Phi_{14}&=1-x+x^2-x^3+x^4-x^5+x^6=\frac{1+x^7}{1+x},\\
+S_{14}&=S_{13}\Phi_{14}=\prod_{d=2}^{14}\Phi_d,&
+Q_k&=R_kS_{14}/P_k\quad(2\le k\le14),\\
+K(x)&=\frac{\int_0^1x^s\,ds-x}{1-x},&K(0)&=0,&K(1)&=\tfrac12,\\
+q&=\int_0^1\frac{Q(x)K(x)}{S_{14}(x)}\,dx.
+\end{aligned}
+$$
+
+Every $P_k$ divides $S_{14}$, and $S_{14}$ divides $P_{360360}$; the residue period remains $360360$, but $S_{14}$ has degree $63$ and each $Q_k$ has degree $62$. All factors are positive on $[0,1]$. The anchor integral follows by common-period cancellation; equivalently, first verify $\int_0^1x^{j-1}(1-x)K(x)\,dx=\log((j+1)/j)-1/(j+1)$, then sum the nonnegative residue generating series.
+
+Specify every reciprocal choice so that the enclosure has no implicit inherited midpoint. For $p=3,4,5,7,11,13$, use $0\le z_p\le1-1/p$ and
+
+$$
+\begin{aligned}
+z_p&=1-P_p/p,&
+h_{p,\ell}^-&=\frac1p\sum_{j=0}^{\ell}z_p^j,&
+h_{p,\ell}^+&=h_{p,\ell}^-+z_p^{\ell+1},\\
+\ell_{13}&=7,&\ell_{11}&=3,&
+\ell_3&=\ell_4=\ell_5=\ell_7=1,\\
+P_ph_{p,\ell}^-&=1-z_p^{\ell+1},&
+P_ph_{p,\ell}^+-1&=(P_p-1)z_p^{\ell+1}\ge0.
+\end{aligned}
+$$
+
+For $F_6=1-x+x^2$ and $F_{12}=1-x^2+x^4$, use $z=x(1-x)$ and $z=x^2(1-x^2)$, respectively, with $h^-=1+z$, $h^+=1+z+(4/3)z^2$. For $F_8=1+x^4$ and $F_9=1+x^3+x^6$, use $c=2,3$ and $z=1-F/c$, respectively, with $h^-=(1+z)/c$, $h^+=h^-+z^2$. For $F_{10}=1-x+x^2-x^3+x^4$, use $z=x(1-x)(1+x^2)$ with $h^-=1+z$, $h^+=1+z+2z^2$. Geometric remainder identities and $F_6,F_{12}\ge3/4$, $F_{10}\ge1/2$ prove these bounds.
+
+The new factor also needs its own bounds. Since $1/2\le\Phi_{14}\le1$,
+
+$$
+\begin{aligned}
+z_{14}&=1-\Phi_{14}=x(1-x)(1+x^2+x^4)\in[0,1/2],\\
+h_{14}^-&=1+z_{14},&h_{14}^+&=1+z_{14}+2z_{14}^2,\\
+\Phi_{14}h_{14}^-&=1-z_{14}^2,&
+\Phi_{14}h_{14}^+-1&=z_{14}^2(1-2z_{14})\ge0.
+\end{aligned}
+$$
+
+Multiplying all twelve lower and upper factors gives $H^-\le1/S_{14}\le H^+$. Apply two-panel midpoint and four-panel trapezoid quadrature to the convex function $s\mapsto t^{4s}$, subtract $t^4$ and divide by $1-t^4$:
+
+$$
+\frac{t(1+t+2t^2)}{2(1+t)(1+t^2)}
+ \le K(t^4)\le
+\frac{1+3t+5t^2+7t^3}{8(1+t)(1+t^2)}.
+$$
+
+Endpoint values follow by continuity; the difference of the two bounds is exactly $(1-t)/(8(1+t))$. For $0\le s\le1$, enclose the two remaining reciprocals by polynomials as well:
+
+$$
+\begin{aligned}
+z&=(1-s)/2,&g^-(s)&=(1+z+z^2+z^3)/2,&g^+(s)&=g^-(s)+z^4,\\
+(1+s)g^-(s)&=1-z^4,&(1+s)g^+(s)-1&=sz^4\ge0,\\
+G^\pm(t)&=g^\pm(t)g^\pm(t^2),\\
+L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H^-(t^4),\\
+U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt.
+\end{aligned}
+$$
+
+Here $L\le K(t^4)/S_{14}(t^4)\le U$, with the full Jacobian $4t^3$ retained. Both $D,m$ have degree $887$, and the moment integrands have degree at most $1138$. Termwise integration by $\int_0^1t^n\,dt=1/(n+1)$ specifies all twenty-six rational inputs. The true anchor error belongs to
+
+$$
+q-\widehat q\in\mathcal C
+ :=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+$$
+
+Where $D=0$, the error integrand also vanishes; take $\xi=0$ there. The budgets below cover every $e\in\mathcal C$, including the true error and errors beyond the two constant-sign endpoints.
+
+## M.8.7.3 Integrated absolute coefficients for a signed kernel
+
+Use the degree-sixty-two Bernstein expansion:
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{62}{i}x^i(1-x)^{62-i},&
+Q(x)&=Z\beta(x),\\
+Q_k(x)&=\sum_rW_{kr}x^r,&
+Z_{ki}&=\sum_{r\le i}W_{kr}\frac{\binom{i}{r}}{\binom{62}{r}},&
+H&=Z^{\top}\mathsf J_{14}Z.
+\end{aligned}
+$$
+
+Exact rational computation finds six negative entries of $H$: the following three and their transposes. This is not merely a coarse choice of basis; the kernel itself is negative at a corner:
+
+$$
+\begin{aligned}
+H_{0,62}&=-5880,&H_{1,62}&=-\frac{104076}{31},&
+H_{2,62}&=-\frac{850836}{1891},\\
+q_0&=(1/k)_{k=2}^{14},&q_1&=((k-1)/(2k))_{k=2}^{14},\\
+q_0^{\top}\mathsf J_{14}q_1&=-\frac7{429},&
+Q(0)^{\top}\mathsf J_{14}Q(1)&=360360\left(-\frac7{429}\right)=-5880.
+\end{aligned}
+$$
+
+The constant-sign maximum argument for a positive first-cutoff kernel therefore does not apply. Instead introduce sixty-three strictly positive rational masses. For any allowed $\xi$, put
+
+$$
+\begin{aligned}
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt,\\
+\eta_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\xi(t)\,dt,&
+|\eta_i|&\le\omega_i,& e&=Z\eta,&b&=Z\omega,\\
+e^{\top}\mathsf J_{14}e
+ &\le\sum_{i,j}|H_{ij}|\omega_i\omega_j\\
+ &=b^{\top}\mathsf J_{14}b
+   +2\sum_{H_{ij}<0}|H_{ij}|\omega_i\omega_j
+ =:E_{\mathrm{abs}}<\frac{3831}{5000}.
+\end{aligned}
+$$
+
+Since $D(0)>0$ and each $\beta_i$ is positive on $(0,1)$, every $\omega_i$ is strictly positive. The sum includes ordered entries $(i,j)$. The absolute-value inequality proves the bound term by term, without kernel positivity or any claim of attainment. Only the six negative entries contribute an extra cost:
+
+$$
+\begin{aligned}
+0.76616170&<b^{\top}\mathsf J_{14}b<0.76616172,\\
+0.00000029753597&<E_{\mathrm{abs}}-b^{\top}\mathsf J_{14}b
+ <0.00000029753599,\\
+0.76616200&<E_{\mathrm{abs}}<0.76616201.
+\end{aligned}
+$$
+
+All finite decimals denote exact rationals. The masses can be computed directly from power moments:
+
+$$
+v_k=\int_0^1 4t^3D(t)t^{4k}\,dt,\qquad
+\omega_i=\binom{62}{i}\sum_{j=0}^{62-i}(-1)^j\binom{62-i}{j}v_{i+j}.
+$$
+
+## M.8.7.4 Finite Gram blocks and the entire infinite tail
+
+For every $M\ge14$, inverse order gives $\mathsf J_M\preceq\mathsf J_{14}$. Use the absolute-coefficient bound for the anchor term and retain the complete finite Gram block through $A_{1024}$ for the tail. Comparing all $242$ rational budgets gives
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&:=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),\\
+\mathcal F_M(e)&<C_M:=\frac{3831}{5000}
+ +y_M^{\top}(A_{1024}-A_M)y_M
+ +\frac B{1024}\lVert y_M\rVert^2<\frac{93}{100}\\
+ &\hspace{35mm}(14\le M\le255,\ e\in\mathcal C).
+\end{aligned}
+$$
+
+The largest sufficient budget occurs at $M=14$; this asserts no monotonicity of actual errors. The finite computation can proceed by the rank-one recurrence
+
+$$
+\mathsf J_{M+1}=\mathsf J_M-
+\frac{(\mathsf J_Mv_M)(\mathsf J_Mv_M)^{\top}}
+ {M(M+1)+v_M^{\top}\mathsf J_Mv_M}.
+$$
+
+At $M=256$, a positive-kernel certificate on the entire square becomes available. Exact rational comparisons give
+
+$$
+\min_{i,j}(Z^{\top}\mathsf J_{256}Z)_{ij}>\frac{15}{8},\qquad
+E_{256}:=b^{\top}\mathsf J_{256}b<\frac{701}{1000}.
+$$
+
+Nonnegative Bernstein basis functions, Fubini and $|\xi|\le1$ give $e^{\top}\mathsf J_{256}e\le E_{256}$ for every $e\in\mathcal C$. The remaining infinitely many cutoffs use inverse order alone, without pointwise positivity of each kernel. Define
+
+$$
+\begin{aligned}
+L_0&=(A_{4096}+(B/4096)I)^{-1},&\mathcal D_0&=\mathsf J_{256}-L_0,\\
+L_0&\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{256},&
+0&\preceq\Delta_M:=\mathsf J_{256}-\mathsf J_M\preceq\mathcal D_0,\\
+\lVert\mathsf J_{256}\widehat q\rVert^2&<\left(\frac{77}{50}\right)^2,&
+\operatorname{tr}\mathcal D_0&<211,&
+\widehat q^{\top}\mathcal D_0\widehat q&<\frac{87}{10000}.
+\end{aligned}
+$$
+
+The first two lines follow from the Gram-tail bound and inverse order; the last line is finite rational computation. For a positive semidefinite matrix, $\Delta_M^2\preceq(\operatorname{tr}\Delta_M)\Delta_M$, so
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q\rVert^2
+ &\le(\operatorname{tr}\mathcal D_0)\widehat q^{\top}\mathcal D_0\widehat q
+ <211\cdot\frac{87}{10000}<\left(\frac{34}{25}\right)^2,\\
+\lVert y_M\rVert&<\frac{77}{50}+\frac{34}{25}=\frac{29}{10},\\
+\mathcal F_M(e)&<\frac{701}{1000}
+ +\frac{9073}{1000M}\left(\frac{29}{10}\right)^2\\
+ &\le\frac{25575993}{25600000}<\frac{9991}{10000}<1
+ \quad(M\ge256,\ e\in\mathcal C).
+\end{aligned}
+$$
+
+Together with the finite budgets, this bounds the complete relaxed quadratic below $9991/10000$ for every $M\ge14$ and every $e\in\mathcal C$. Substituting the true error $e=q-\widehat q$ identifies the comparison direction with $w_*$ and yields the actual squared direction-error bound.
+
+Two exact algorithms cross-check all twenty-six anchor moments, sixty-three positive masses, both kernels, every finite budget and the inverse sandwich. The first uses power-basis integration, Gaussian inversion and rank-one updates. The second reconstructs kernel factors of degree at most fifteen from sixteen rational nodes, integrates at two hundred eighty-one rational Newton nodes with shifted moments $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$, and reconstructs $Q_k$ and the Bernstein basis from sixty-three nodes. Positive LDL solves have exactly zero residuals. Cross-checking two algorithms is neither independent review nor Lean verification; the analytic integrals, error-set membership and variational inequality remain the responsibility of the manual argument above.
+
+This fourteen-function certificate shows that a sign-changing first-cutoff kernel need not prevent subunit complete direction error; the integrated cost of its negative coefficients is what must be controlled. It does not compare actual errors for different midpoints, prove Nyman density as dimension grows, settle zero simplicity or provide a new independent RH proof. The derivation does not use the separate frozen classical RH theorem.
+
+## M.8.7.5 Fifteen functions: signed cost and a later budget peak {#sec-appm-nyman-k15-signed-kernel}
+
+The integrated method also handles the fifteenth function, but cannot inherit the fourteen-function numerical midpoint. The new factor leaves the residue period unchanged while changing every anchor moment. All matrices, anchors and error sets below are redefined in the fifteen-function space. The complete squared direction error is below $97/100$ for every integer $M\ge15$. This remains a **manual derivation, not formalized in Lean**.
+
+### M.8.7.5.1 The actual space and the new reciprocal factor
+
+Now take $Tc=\sum_{k=1}^{15}c_k\rho_k$, $a_k=1/k$, with columns $e_k-e_1/k$ in $Z_0$, $2\le k\le15$. The cell calculation, affine constraint $a^{\top}c=1$ and complete variational inequality still apply, with newly defined objects:
+
+$$
+\begin{aligned}
+v_j&=\left(\frac{j\bmod k}{k}\right)_{k=2}^{15},&
+A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&
+A&=\lim_{M\to\infty}A_M,\\
+\mathsf J_M&=A_M^{-1},&
+q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),\\
+B&=\sum_{k=2}^{15}\left(\frac{k-1}{k}\right)^2
+ =\frac{1291318874641}{129859329600}<\frac{1243}{125},&
+0&\preceq A-A_N\preceq\frac BN I.
+\end{aligned}
+$$
+
+In a linear relation among the first fourteen residue vectors, coordinate fifteen gives $\sum_jjc_j=0$. Descending from coordinate fourteen to coordinate two eliminates $c_{14},\ldots,c_2$, then $c_1$. Thus $A_M$ is positive definite exactly for $M\ge15$. Denote the explicitly specified fourteen-function denominator and reciprocal polynomial products above by $S_{14}$ and $H_{14}^{\pm}$, and set
+
+$$
+\begin{aligned}
+\Phi_{15}&=1-x+x^3-x^4+x^5-x^7+x^8,\\
+S_{15}&=S_{14}\Phi_{15}=\prod_{d=2}^{15}\Phi_d,&
+Q_k&=R_kS_{15}/P_k\quad(2\le k\le15).
+\end{aligned}
+$$
+
+Each $P_k$ divides $S_{15}$, which divides $P_{360360}$: all roots are simple and have orders at most fifteen dividing $360360=\operatorname{lcm}(1,\ldots,15)$. The degree of $S_{15}$ is $71$, each $Q_k$ has degree $70$, and $S_{15}(0)=1$, $S_{15}(1)=360360$. The new factor has degree-eight Bernstein coefficients
+
+$$
+\left(1,\frac78,\frac34,\frac9{14},\frac{39}{70},\frac12,\frac12,\frac12,1\right).
+$$
+
+Nonnegative basis functions summing to one give $1/2\le\Phi_{15}\le1$. This proves the new reciprocal bounds directly, without floating-point sampling:
+
+$$
+\begin{aligned}
+z_{15}&=1-\Phi_{15}=x(1-x)(1+x+x^3+x^6)\in[0,1/2],\\
+h_{15}^-&=1+z_{15},&h_{15}^+&=1+z_{15}+2z_{15}^2,\\
+\Phi_{15}h_{15}^-&=1-z_{15}^2,&
+\Phi_{15}h_{15}^+-1&=z_{15}^2(1-2z_{15})\ge0,\\
+H_{15}^{\pm}&=H_{14}^{\pm}h_{15}^{\pm},&
+H_{15}^-&\le1/S_{15}\le H_{15}^+.
+\end{aligned}
+$$
+
+### M.8.7.5.2 Recompute the midpoint and complete shared error
+
+Common-period cancellation again gives $q=\int_0^1Q(x)K(x)/S_{15}(x)\,dx$. Retain the composite quadrature bounds and $G^{\pm}$ above, but use the new products to define
+
+$$
+\begin{aligned}
+L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{15}^-(t^4),\\
+U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{15}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,\\
+\mathcal C&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+Here $L\le K(t^4)/S_{15}(t^4)\le U$, so the actual error satisfies $q-\widehat q\in\mathcal C$: where $D>0$, divide the enclosed function minus $m$ by $D$; where $D=0$, take zero. The full Jacobian is $4t^3$. Both $D,m$ have degree $951$; the fourteen width and fourteen midpoint integrands have degree at most $1234$. Monomial integration specifies all twenty-eight new rational inputs.
+
+Define the actual minimum direction and complete relaxed error. The variational proof above applies verbatim to the new matrices and every real vector $e$:
+
+$$
+\begin{aligned}
+w_*&=T(e_1-Z_0A^{-1}q),&y_M&=\mathsf J_M\widehat q,&
+r_M&=e_1-Z_0y_M,&R_M&=A-A_M,\\
+\mathcal F_M(e)&=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e)\\
+ &\le e^{\top}\mathsf J_Me+y_M^{\top}R_My_M,\\
+\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q).
+\end{aligned}
+$$
+
+Only the last line identifies the comparison direction with the actual $w_*$. For other allowed $e$, use the complete quadratic without this identification.
+
+### M.8.7.5.3 The full integrated cost of eight negative coefficients
+
+Use the degree-seventy Bernstein basis and the same exact change of basis:
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{70}{i}x^i(1-x)^{70-i},&Q&=Z\beta,\\
+Q_k(x)&=\sum_rW_{kr}x^r,&
+Z_{ki}&=\sum_{r\le i}W_{kr}\frac{\binom{i}{r}}{\binom{70}{r}},&
+H&=Z^{\top}\mathsf J_{15}Z.
+\end{aligned}
+$$
+
+Now $H$ has eight negative entries, precisely the following four and their transposes. The corner proves actual kernel negativity; constant-sign endpoints alone cannot control every shared error:
+
+$$
+\begin{aligned}
+H_{0,70}&=-6300,&H_{1,70}&=-\frac{34434}{7},&
+H_{2,70}&=-\frac{76290}{23},&H_{3,70}&=-\frac{175158}{119},\\
+q_0&=(1/k)_{k=2}^{15},&q_1&=((k-1)/(2k))_{k=2}^{15},\\
+q_0^{\top}\mathsf J_{15}q_1&=-\frac5{286},&
+Q(0)^{\top}\mathsf J_{15}Q(1)&=360360\left(-\frac5{286}\right)=-6300.
+\end{aligned}
+$$
+
+Set $\omega_i=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt$, giving seventy-one strictly positive rational masses: $D(0)>0$ with continuity, and each basis function is positive on $(0,1)$. Every $e\in\mathcal C$ is $Z\eta$ with $|\eta_i|\le\omega_i$, and $b=Z\omega$. The same termwise absolute-value argument as for fourteen functions gives
+
+$$
+\begin{aligned}
+e^{\top}\mathsf J_{15}e
+ &\le\sum_{i,j}|H_{ij}|\omega_i\omega_j\\
+ &=b^{\top}\mathsf J_{15}b
+  +2\sum_{H_{ij}<0}|H_{ij}|\omega_i\omega_j
+ =:E_{\mathrm{abs}}<\frac{81113}{100000},\\
+0.81112380&<b^{\top}\mathsf J_{15}b<0.81112382,\\
+0.00000038345088&<E_{\mathrm{abs}}-b^{\top}\mathsf J_{15}b
+ <0.00000038345089,\\
+0.81112419&<E_{\mathrm{abs}}<0.81112420.
+\end{aligned}
+$$
+
+The sum again counts ordered entries, and every finite decimal is an exact rational. Compute masses by the power-moment formula above, replacing degree sixty-two by seventy. The bound covers every measurable shared error, without asserting attainability.
+
+### M.8.7.5.4 A later finite peak and all infinite cutoffs
+
+For all $497$ integer cutoffs, inverse order and the complete finite Gram block through $A_{1024}$ give
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&<C_M:=\frac{81113}{100000}
+ +y_M^{\top}(A_{1024}-A_M)y_M
+ +\frac B{1024}\lVert y_M\rVert^2<\frac{97}{100}\\
+ &\hspace{35mm}(15\le M\le511,\ e\in\mathcal C),\\
+0.96859373&<C_{16}<0.96859374<\frac{97}{100}.
+\end{aligned}
+$$
+
+The unique maximum sufficient budget occurs at $M=16$, after the first invertible cutoff $M=15$; checking only the first cutoff would miss it. Each budget can still be recomputed exactly using the inverse rank-one recurrence above. This asserts no monotonicity of actual errors.
+
+At $M=512$ a positive kernel on the whole square becomes available again; inverse order then controls all later cutoffs. Finite rational calculations give
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{512}Z)_{ij}&>\frac{15}{8},&
+E_{512}:=b^{\top}\mathsf J_{512}b&<\frac{747}{1000},\\
+L_0&=(A_{8192}+(B/8192)I)^{-1},&\mathcal D_0&=\mathsf J_{512}-L_0,\\
+L_0&\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512},&
+0&\preceq\Delta_M:=\mathsf J_{512}-\mathsf J_M\preceq\mathcal D_0,\\
+\lVert\mathsf J_{512}\widehat q\rVert^2&<\left(\frac{39}{25}\right)^2,&
+\operatorname{tr}\mathcal D_0&<170,&
+\widehat q^{\top}\mathcal D_0\widehat q&<\frac{477}{100000}.
+\end{aligned}
+$$
+
+Bernstein nonnegativity and Fubini give $e^{\top}\mathsf J_{512}e\le E_{512}$ for every $e\in\mathcal C$. The same trace bound for positive semidefinite matrices yields
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q\rVert^2
+ &<170\cdot\frac{477}{100000}<\left(\frac{91}{100}\right)^2,\\
+\lVert y_M\rVert&<\frac{39}{25}+\frac{91}{100}=\frac{247}{100},\\
+\mathcal F_M(e)&<\frac{747}{1000}
+ +\frac{1243}{125M}\left(\frac{247}{100}\right)^2\\
+ &\le\frac{553914187}{640000000}<\frac{87}{100}<\frac{97}{100}<1
+ \quad(M\ge512,\ e\in\mathcal C).
+\end{aligned}
+$$
+
+Thus the complete quadratic is below $97/100$ for every integer $M\ge15$ and every $e\in\mathcal C$. Membership of the actual error gives the actual squared direction-error bound. No mixed term was discarded, and positivity was not assumed at infinitely many cutoffs.
+
+Two exact algorithms checked all twenty-eight moments, seventy-one positive masses, both cutoff kernels, all $497$ finite budgets and the infinite-tail sandwich quantities. Power-basis integration, Gaussian inversion and rank-one updates form the first method. The second reconstructs kernel factors at sixteen rational nodes, integrates degree-at-most-$304$ polynomials in $x$ at three hundred and five rational Newton nodes with shifted moments $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$, and reconstructs $Q_k$ and Bernstein basis functions at seventy-one nodes. Positive LDL decomposition separately checks solves with exactly zero residuals. These are two algorithms by the same worker, neither independent review nor Lean verification; the analytic integrals, measurable error set and variational comparison are supplied by the manual argument above.
+
+This fixed fifteen-function certificate shows why controlling the integrated sign-change cost also requires checking complete budgets beyond the first cutoff. The fourteen- and fifteen-function midpoints are recomputed separately; sufficient bounds do not compare their actual errors. It does not prove vanishing error as the number of functions grows, Nyman density, zero simplicity or an independent RH proof; the derivation does not use the separate frozen classical RH theorem.
+
+## M.8.7.6 Sixteen functions: retain mixed terms in a complete inverse sandwich {#sec-appm-nyman-k16-complete-sandwich}
+
+Adding the sixteenth function restores positivity of the entire first-cutoff kernel, but estimating anchor energy and the Gram tail separately still loses precision. Expanding the complete error within one finite inverse sandwich retains the interaction between the midpoint and the tail. The resulting certificate bounds complete squared direction error below $24/25$ for every integer $M\ge16$ and every allowed measurable shared error. This is a **manual derivation, not formalized in Lean**.
+
+### M.8.7.6.1 The new space, period and all thirty moments
+
+Now take $Tc=\sum_{k=1}^{16}c_k\rho_k$, $a_k=1/k$, and columns $e_k-e_1/k$ of $Z_0$ for $2\le k\le16$. Redefine the objects in this new space by
+
+$$
+\begin{aligned}
+v_j&=\left(\frac{j\bmod k}{k}\right)_{k=2}^{16},&
+A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&
+A&=\lim_{M\to\infty}A_M,\\
+\mathsf J_M&=A_M^{-1},&
+q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),\\
+B&=\sum_{k=2}^{16}\left(\frac{k-1}{k}\right)^2<\frac{10823}{1000},&
+0&\preceq A-A_N\preceq\frac BN I.
+\end{aligned}
+$$
+
+Direct integration on the open cells and telescoping again give these identities. Bounded residue vectors ensure convergence of the integrals and series. The first fifteen residue vectors are independent: coordinate sixteen of a linear relation first gives $\sum_jjc_j=0$, and the other coordinates give $\sum_j\lfloor j/k\rfloor c_j=0$. Descending from coordinate fifteen to two eliminates the coefficients, ending with $c_1$. Thus $A_M$ is positive definite exactly when $M\ge16$.
+
+Retain $S_{15}$, $H_{15}^{\pm}$, $P_k$ and $R_k$, whose factor bounds were proved above, and add
+
+$$
+\begin{aligned}
+\Phi_{16}&=1+x^8,&S_{16}&=S_{15}\Phi_{16}=\prod_{d=2}^{16}\Phi_d,&
+Q_k&=R_kS_{16}/P_k\quad(2\le k\le16),\\
+z_{16}&=(1-x^8)/2\in[0,1/2],&
+h_{16}^-&=(1+z_{16})/2,&h_{16}^+&=h_{16}^-+z_{16}^2,\\
+\Phi_{16}h_{16}^-&=1-z_{16}^2,&
+\Phi_{16}h_{16}^+-1&=x^8z_{16}^2\ge0,\\
+H_{16}^{\pm}&=H_{15}^{\pm}h_{16}^{\pm},&
+H_{16}^-&\le1/S_{16}\le H_{16}^+.
+\end{aligned}
+$$
+
+Every $P_k$ divides $S_{16}$, which divides $P_{720720}$, since $720720=\operatorname{lcm}(1,\ldots,16)$ and all cyclotomic roots are simple. The degree of $S_{16}$ is $79$, each $Q_k$ has degree $78$, and $S_{16}(0)=1$, $S_{16}(1)=720720$. Both the common period and the denominator have changed.
+
+The anchor still satisfies $q=\int_0^1Q(x)K(x)/S_{16}(x)\,dx$. Using the composite quadrature bounds, their continuous endpoints and $G^{\pm}$ proved above, redefine
+
+$$
+\begin{aligned}
+L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{16}^-(t^4),\\
+U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{16}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,\\
+\mathcal C&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ real measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+Here $L\le K(t^4)/S_{16}(t^4)\le U$, with the full Jacobian $4t^3$. Both $D,m$ have degree $1015$, and the thirty moment integrands have degree at most $1330$. Termwise monomial integration specifies fifteen width moments and fifteen midpoint moments; no numerical midpoint is inherited from fifteen functions. Taking $\xi=(K(t^4)/S_{16}(t^4)-m)/D$ where $D>0$, and zero elsewhere, proves actual-error membership $q-\widehat q\in\mathcal C$.
+
+### M.8.7.6.2 Whole-square positivity and the complete quadratic
+
+Use the degree-seventy-eight Bernstein basis and seventy-nine positive masses:
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{78}{i}x^i(1-x)^{78-i},&Q&=Z\beta,\\
+Z_{ki}&=\sum_{r\le i}[x^r]Q_k\frac{\binom{i}{r}}{\binom{78}{r}},&
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt,\\
+e&=Z\eta,&|\eta_i|&\le\omega_i,&b&=Z\omega\quad(e\in\mathcal C).
+\end{aligned}
+$$
+
+Since $D(0)>0$ and is continuous, every $\omega_i$ is strictly positive. Exact rational computation establishes positivity of the entire coefficient matrix, beyond the positive corner:
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{16}Z)_{ij}&=2,&
+q_0&=(1/k)_{k=2}^{16},&q_1&=((k-1)/(2k))_{k=2}^{16},\\
+q_0^{\top}\mathsf J_{16}q_1&=\frac{103}{2145},&
+Q(0)^{\top}\mathsf J_{16}Q(1)&=34608,\\
+0.83207524&<b^{\top}\mathsf J_{16}b<0.83207526<1.
+\end{aligned}
+$$
+
+The nonnegative Bernstein basis, Fubini and $|\xi|\le1$ therefore give $e^{\top}\mathsf J_{16}e\le b^{\top}\mathsf J_{16}b$ for every $e\in\mathcal C$. The same argument applies at the other explicitly checked positive cutoffs below; it assumes no positivity at all cutoffs.
+
+The constraint $a^{\top}c=1$ remains an affine normalization. Completing the square gives the unique minimum direction and the complete quadratic defined for every real error vector:
+
+$$
+\begin{aligned}
+w_*&=T(e_1-Z_0A^{-1}q),&y_M&=\mathsf J_M\widehat q,&r_M&=e_1-Z_0y_M,\\
+\mathcal F_M(e)&=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),\\
+\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q).
+\end{aligned}
+$$
+
+Only the last line uses the actual anchor to identify $w_*$. For other allowed errors, the estimates below control the complete quadratic.
+
+### M.8.7.6.3 A finite inverse sandwich retains every mixed term
+
+For any $N\ge16$, we have $A_N\preceq A\preceq A_N+(B/N)I$ and $A^{-1}\preceq\mathsf J_N$. Expand first, then apply these two positive-order bounds separately. Writing $y_N=\mathsf J_N\widehat q$ and $d_M=y_M-y_N$ gives
+
+$$
+\begin{aligned}
+\mathcal F_M(e)
+ &=y_M^{\top}Ay_M-2y_M^{\top}(\widehat q+e)
+   +(\widehat q+e)^{\top}A^{-1}(\widehat q+e)\\
+ &\le d_M^{\top}A_Nd_M+\frac BN\lVert y_M\rVert^2
+      -2d_M^{\top}e+e^{\top}\mathsf J_Ne.
+\end{aligned}
+$$
+
+This complete expansion holds for every real vector $e$ and requires no commutation. If the whole shared kernel at the selected cutoff is positive, set $E_N=b^{\top}\mathsf J_Nb$ and bound the linear term by an absolute sum of Bernstein masses:
+
+$$
+\mathcal F_M(e)\le E_N+d_M^{\top}A_Nd_M
+ +\frac BN\lVert y_M\rVert^2
+ +2\sum_{i=0}^{78}\omega_i\left|(Z^{\top}d_M)_i\right|
+ \qquad(e\in\mathcal C).
+$$
+
+This bound does not require constant-sign errors to maximize the complete quadratic. Taking $N=4096$, exact rational comparisons give
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{4096}Z)_{ij}&>\frac{187}{100},&
+E_{4096}&<\frac{76704}{100000},\\
+C'_M&:=\frac{76704}{100000}+d_M^{\top}A_{4096}d_M
+ +\frac B{4096}\lVert y_M\rVert^2
+ +2\sum_{i=0}^{78}\omega_i|(Z^{\top}d_M)_i|,\\
+\mathcal F_M(e)&<C'_M<\frac{24}{25}
+ \quad(16\le M\le511,\ e\in\mathcal C),\\
+0.95937989&<C'_{16}<0.95937990<\frac{24}{25}.
+\end{aligned}
+$$
+
+All $496$ finite comparisons hold, with a unique largest sufficient budget at $M=16$. At these cutoffs $Z^{\top}d_M$ is entrywise nonnegative, so the absolute sum also equals $b^{\top}d_M$; retaining the general absolute-sum formula displays the cost of every sign change. The rank-one recurrence above exactly reproduces the finite budgets without asserting monotonicity of actual errors.
+
+For the same midpoint and error set, the coarser variational budgets also satisfy
+
+$$
+\mathcal F_M(e)<\frac{8321}{10000}
+ +y_M^{\top}(A_{1024}-A_M)y_M
+ +\frac B{1024}\lVert y_M\rVert^2<\frac{249}{250}
+ \quad(16\le M\le511,\ e\in\mathcal C).
+$$
+
+These budgets peak at $M=18$, in the exact rational interval $(0.99555624,0.99555625)$. The complete sandwich tightens the sufficient guarantee to $24/25$ for this same direction family. Neither budget peak asserts where the actual error is largest.
+
+### M.8.7.6.4 One inverse sandwich covers the entire infinite tail
+
+For the infinite tail, use the variational bound $\mathcal F_M(e)\le e^{\top}\mathsf J_Me+y_M^{\top}(A-A_M)y_M$ proved above. Positivity at one selected cutoff, followed by inverse order, controls every later cutoff. Finite rational computation gives
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{512}Z)_{ij}&>\frac{15}{8},&
+b^{\top}\mathsf J_{512}b&<\frac{769}{1000},\\
+L_0&=(A_{8192}+(B/8192)I)^{-1},&\mathcal D_0&=\mathsf J_{512}-L_0,\\
+L_0&\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512},&
+0&\preceq\Delta_M:=\mathsf J_{512}-\mathsf J_M\preceq\mathcal D_0,\\
+\lVert\mathsf J_{512}\widehat q\rVert^2&<\left(\frac{77}{50}\right)^2,&
+\operatorname{tr}\mathcal D_0&<235,&
+\widehat q^{\top}\mathcal D_0\widehat q&<\frac{493}{100000}.
+\end{aligned}
+$$
+
+The matrix-order bounds hold for $M\ge512$. The positive-semidefinite trace inequality gives $\Delta_M^2\preceq(\operatorname{tr}\Delta_M)\Delta_M$, hence
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q\rVert^2
+ &<235\cdot\frac{493}{100000}<\left(\frac{27}{25}\right)^2,\\
+\lVert y_M\rVert&<\frac{77}{50}+\frac{27}{25}=\frac{131}{50},\\
+\mathcal F_M(e)&<\frac{769}{1000}
+ +\frac{10823}{1000M}\left(\frac{131}{50}\right)^2\\
+ &\le\frac{1170053503}{1280000000}<\frac{23}{25}<\frac{24}{25}<1
+ \quad(M\ge512,\ e\in\mathcal C).
+\end{aligned}
+$$
+
+Here $e^{\top}\mathsf J_Me\le e^{\top}\mathsf J_{512}e\le b^{\top}\mathsf J_{512}b$ uses only inverse order and whole-square kernel positivity at the selected cutoff. Combined with the finite budgets, this bounds the complete quadratic below $24/25$ for every integer $M\ge16$ and every $e\in\mathcal C$. Actual-anchor membership then gives the actual squared direction-error bound.
+
+Two exact algorithms cross-checked all thirty moments, seventy-nine positive masses, the entire kernels at three selected cutoffs, all $496$ finite budgets and the infinite-tail sandwich. The first integrates in the power basis and uses Gaussian inversion and rank-one updates. The second reconstructs kernel factors at sixteen rational nodes, integrates degree-at-most-$328$ polynomials in $x$ at three hundred and twenty-nine rational Newton nodes with shifted moments $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$, and reconstructs $Q_k$ and the Bernstein basis at seventy-nine nodes. Separate positive LDL solves have exactly zero residuals; expanded and unexpanded expressions agree exactly at $M=16,18,511$. These are two algorithms by the same worker, neither independent review nor Lean verification. Integrability, actual-error membership and the matrix-order arguments remain the responsibility of the manual proof.
+
+This fixed sixteen-function certificate improves the sufficient guarantee for one midpoint. It does not compare actual errors between fifteen and sixteen functions or prove vanishing error with dimension, Nyman density, zero simplicity or an independent RH proof; the derivation does not use the separate frozen classical RH theorem.

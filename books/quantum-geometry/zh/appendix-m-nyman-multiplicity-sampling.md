@@ -82,9 +82,20 @@ $$
 
 在该集合中按递增顺序编号，$P(z_i)$ 与 $\beta_i$ 的符号均为 $(-1)^{M-1-i}$。为核对锚点符号，取 $Q(X)=\prod_i(z_i-X)$。多项式 $Q(X)(Q(0)-Q'(0)X)$ 的一次项为零，在锚点取正值，在每个正节点都为零。由 $Q'(0)<0$，其最高次系数的符号为 $(-1)^{M-1}$。再用同一插值恒等式，得 $-\sum_i\beta_i$ 与 $P(0)$ 也同为此符号。因此所有项同时取到绝对值上界。[切比雪夫三角公式](https://dlmf.nist.gov/18.5.E1)
 
-**随尺度选择深度比例。** 对每个 $0<t\le1$，对可用比例取 $t^M\|L(t)^{-1}\|_{\infty\to\infty}$ 的下确界。当 $t\downarrow0$ 时，该下确界收敛到同一个首项常数。下界一致地适用，即使正深度比例相互靠近或趋于零。在指定的正尺度上求最优比例，需要单独分析。[比例随尺度变化时的最优首项](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto)
+**随尺度选择深度比例。** 对每个 $0<t\le1$，对可用比例取 $t^M\|L(t)^{-1}\|_{\infty\to\infty}$ 的下确界。当 $t\downarrow0$ 时，该下确界收敛到同一个首项常数。下界一致地适用，即使正深度比例相互靠近或趋于零。当重数上界为三时，可以进一步确定正尺度下最优比例的位置。[比例随尺度变化时的最优首项](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto)
 
 为得下界，仍用同一个多项式 $P$，取原始读数扰动 $a_0=P(0)$ 和 $a_i=a_0-(1+k_i)(a_0-P(z_i)+t z_i a_0/4)$。锚点与正节点的插值数据于是来自同一个多项式 $(P(0)-P(X))/X+tP(0)/4$，与取样比例无关。因为 $P$ 的一次项为零，该多项式在零处的值为 $tP(0)/4$。由 $0\le k_i\le t z_i\le t$，读数的最大范数至多为 $1+3t$。缩放反演的中央坐标绝对值趋于上面的最优常数。用读数范数上界作除数，便得到在同一尺度上适用于所有取样比例的下界。固定的切比雪夫比例给出匹配的上极限。[多项式给出的一致下界](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial)
+
+**正尺度下的三点最优设计。** 设重数上界为三，取样深度为 $0,tx,ty$，其中 $0<t\le1$ 且 $0<x<y\le1$。在原始读数上，反演误差放大率满足
+$$
+\pi t^3\|L_{x,y}(t)^{-1}\|_{\infty\to\infty}
+=
+\frac{(8-2ty)(1+\sqrt{1-tx})}{x^2(y-x)}
++\frac{-2t+t^2(x+y)/2}{xy}.
+$$
+重数二的权重所对应的绝对行和给出这个范数。对归一化读数作二次插值，代入 $I_2=\pi/2$ 与 $I_3=3\pi/8$，即可写出反演的三行。两个积分矩来自 $j\ge1$ 时的递推 $2jI_{j+1}=(2j-1)I_j$。[三点反演范数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.three_anchored_inverse_norm) · [柯西矩递推](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.moment_succ_recurrence)
+
+固定 $x/y$ 时，增大 $y$ 会严格降低上式。取 $y=1$ 后，上式以 $4/[x^2(1-x)]$ 为下界。这个下界把搜索范围缩到 $(0,1)$ 内的一个闭区间，连续性保证最小值能取得。放大率在 $x\le2/3$ 的可行区间严格下降，并在 $x=2/3$ 具有负导数。因此在给定范围的每个正尺度上，任何最优设计都满足 $y=1$ 与 $x>2/3$。最优首比例的具体值和唯一性仍待求解。[正尺度下的三点最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
 
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -133,6 +144,18 @@ L=\lim_{t\uparrow a}D_{\mathrm{tail}}(t)
 $$
 
 导数只在 $0<a<1$ 处取。其余固定节点可以包含深度一。若 $L<0$，则在 $0<t<a$ 有唯一奇异首点。若 $L\ge0$，则该区间上的系数严格为正。首点接近零时的正号来自 $t^2H(t)\to4$ 和首项分母中偶数个负节点差，而靠近 $a$ 时有 $D_{\mathrm{tail}}(t)\ge L+2(a-t)$。因此即使 $L=0$，也没有合法的奇异首点。两个节点重合只用于计算极限，奇异性判据适用于互异的取样点。 [固定尾部的符号判据](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth.confluent_fixed_tail) · [合流与 Newton 插值](https://dlmf.nist.gov/3.3.iv)
+
+**给定上部节点，允许多个下部节点变化。** 固定内点深度 $0<a<1$ 和有限节点集 $B\subset(a,1]$。令 $T$ 由 $k\ge1$ 个互异深度组成，均在 $(0,a)$ 内，并要求 $n=|B|+k$ 为偶数。记 $D(T)$ 为 $H$ 在 $B\cup\{a\}\cup T$ 上的插值多项式的 $n$ 次项系数。令 $P_B$ 为 $H$ 在 $B$ 上的插值多项式，$Q_B(x)=\prod_{b\in B}(x-b)$。局部商函数及其聚并值为
+
+$$
+g_B(x)=\frac{H(x)-P_B(x)}{Q_B(x)},\qquad C=\frac{g_B^{(k)}(a)}{k!}.
+$$
+
+$C$ 是 $D(T)$ 的下确界。每组合法节点都满足 $D(T)>C$，而对任意 $\varepsilon>0$ 都有合法节点使 $D(T)<C+\varepsilon$。因此存在奇异网格恰当且仅当 $C<0$。当 $C=0$ 时，可以使系数任意接近零，每组互异节点的系数仍严格为正。 [固定上部节点的判据](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanPrescribedUpperBlock.prescribed_upper_block)
+
+在 $\{a\}\cup T$ 上对 $g_B$ 插值，记所得多项式为 $R_T$。由插值唯一性，完整插值多项式为 $P_B+Q_B R_T$，而 $Q_B$ 首一，所以 $D(T)$ 是 $R_T$ 的 $k$ 次项系数。对多一个局部节点的网格使用同一分解并令节点聚并，奇阶差商上界给出 $g_B^{(k+1)}(x)/(k+1)!\le-2$，其中 $0<x\le a$。差商中值公式于是给出 $D(T)\ge C$。只把最浅节点向右挪动一小段会严格降低系数，因此原系数严格大于 $C$。若 $C<0$，把自由节点取在 $a$ 附近便得到负系数。保持其余节点固定，固定尾部判据给出一个使系数归零的首点。 [差商的积分表示](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf)
+
+导数仅在 $a$ 或更浅的内点计算，$B$ 可以包含深度一。$B=\varnothing$ 时 $g_B=H$，得到内部末深判据。$k=1$ 时，$g_B'(a)$ 是上面固定尾部极限 $L$ 的另一种写法，此时对固定尾部的唯一性仍由割线界给出。
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 

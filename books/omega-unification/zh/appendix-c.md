@@ -48,7 +48,15 @@ $$
 
 余项可从分部求和直接估计。置 $g_t(y)=(1-\cos(ty))/(1+y^2)$。正零点计数与固定 $e^h$ 的余弦扭曲计数，在减去各自连续主项后，累积误差分别为 $O(\log(2+y))$、$O_h(\log^2(2+y))$。在 $1\le y\le1/t$ 上有 $|g_t^\prime(y)|\ll t^2/y$，再往上有 $|g_t^\prime(y)|\ll t/y^2+1/y^3$。将两段各与累积误差相乘求积，总误差为 $O_h(t^2\log^3(2/t))$。平滑主项中把分母换为 $y^2$ 并向零延拓只增添 $O_h(t^2)$；令 $u=ty$ 后，$(1-\cos u)/u^2$ 的积分为 $\pi/2$，乘 $\log u$ 后积分为 $(1-\gamma_{\rm E})\pi/2$。[固定频率的陆道公式](https://doi.org/10.1007/BF02418819)
 
-取 $W_h(t)=\log2/(2S_h(t)-1)$，代入便有 $W_h(t)=\log(1/t)+C_0+e^{-h/2}\Lambda(e^h)/\cosh h+o(1)$。同时用两个固定窗宽 $h,k$ 读同一只趋零的钟，$W_h-W_k$ 的极限正是两个素数幂系数之差，两窗的活跃比例可分别变化。以 $e^k=6$ 为参考时 $\Lambda(6)=0$。若分别用钟，$t_h/t_k\to c>0$ 会给极限加上 $-\log c$。这里的 $q_1,q_2$ 是总体概率，实验还要分辨非零的 $|q_1-a|$。由 $S_h$ 到 $W_h$ 的局部误差放大因子为 $2\log2/(2S_h-1)^2$，随 $t\downarrow0$ 渐近于 $2\log^2(1/t)/\log2$。[陆道渐近、素数侧数值核对与误差放大](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292490325)若按素数相位筛选高度，普通与平方费耶尔快门给出相同的时钟主项，普通快门还留下一个与 $\log\log T/\log T$ 成正比的修正。[分倍频程的快门计算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-height-dependent-fejer-shutters)
+取 $W_h(t)=\log2/(2S_h(t)-1)$，代入便有 $W_h(t)=\log(1/t)+C_0+e^{-h/2}\Lambda(e^h)/\cosh h+o(1)$。同时用两个固定窗宽 $h,k$ 读同一只趋零的钟，$W_h-W_k$ 的极限正是两个素数幂系数之差，两窗的活跃比例可分别变化。以 $e^k=6$ 为参考时 $\Lambda(6)=0$。若分别用钟，$t_h/t_k\to c>0$ 会给极限加上 $-\log c$。这里的 $q_1,q_2$ 是总体概率，实验还要分辨非零的 $|q_1-a|$。由 $S_h$ 到 $W_h$ 的局部误差放大因子为 $2\log2/(2S_h-1)^2$，随 $t\downarrow0$ 渐近于 $2\log^2(1/t)/\log2$。[陆道渐近、素数侧数值核对与误差放大](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292490325)
+
+若按素数相位筛选高度，普通与平方费耶尔快门给出相同的时钟主项，普通快门还留下一个与 $\log\log T/\log T$ 成正比的修正。[分倍频程的快门计算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-height-dependent-fejer-shutters)
+
+**等时路线的带标签热相位算例（`MODEL / ARGUED`，数值区间 `CERT`）。** 沿用腰球面上角向指针内积为 $47959/48841$ 的等时路线。在同一平分线标架下，两路的四倍角分别偏移 $-t$ 与 $+t$，其中 $t=4\arg((220+21i)/221)$。由 [@thm-ou-ch03-imported-rh]，用正负零点纵坐标的权重 $m_\gamma e^{-\gamma^2/H^2}$ 抽取 $\Gamma_1$，其中 $m_\gamma$ 为解析重数。以概率 $\alpha$ 取 $\Gamma_2=-\Gamma_1$，其余情形从同一分布独立抽取 $\Gamma_2$。将 $(\log2+2/H)(\Gamma_2-\Gamma_1)$ 加到四倍角上，再加独立的归一化费耶尔噪声，次数为 $\lfloor\log_2(H)/2\rfloor$。[等时路线与指针夹角](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+独立于路线相位，从 $\pm\pi/4$ 等概率选取安装轴，记录其标签和两组三个保留通道标签的相位读数，一组读路线相位，一组读安装轴。共同旋转与同时取共轭视为同一读数。六个通道至多一个任意失效，其余通道的圆周角误差至多为 $\eta$。九个组间圆周距离的中位数距真实折叠角至多 $2\eta$。两路各自用一个 $\alpha$ 拟合两个安装位。设 $p_H(\eta)$ 为两路获得同一总体报告分布时每路所需的最小标签误报预算，令 $h=2\sqrt{\pi}\sum_\gamma m_\gamma e^{-\gamma^2/H^2}/H$，取 $\eta=\lambda/(4h^2)$。
+
+对 $x=2^m$ 的陆道和作高斯分部求和，得到极限系数 $b_m=(\log2)2^{-m/2}e^{-m^2}$。令 $\beta=h\alpha$，在 $+\pi/4$ 安装位把两路的条件累积分布之差乘以 $\pi h^2$，其极限为 $G_\beta(w)=-4\sum_{m\ge1}\sin(m\pi/4)\sin(mt)(b_m^2-\beta b_{2m})\sin(mw)/m$。在本例的最优拟合附近，$G_\beta$ 恰有一个正峰和一个负谷。最小化峰谷差的拟合一直适用到 $\lambda\approx5.5456981183\times10^{-5}$。此后拟合随预算改变，使正峰恰等于 $\lambda$。负谷的深度若为 $D$，剩余的极限标签成本为 $(D-\lambda)/(2\pi)$。这段成本曲线严格凸，在 $\lambda\approx5.5457934040\times10^{-5}$ 降到零。取两阈值之间的 $\lambda=5.54575\times10^{-5}$，则 $h^2p_H(\lambda/(4h^2))$ 的极限介于 $1.3815\times10^{-10}$ 与 $1.3819\times10^{-10}$ 之间。[总体同读推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369842776)
 
 <a id="ou-overlapping-prime-power-windows"></a>
 
@@ -240,11 +248,21 @@ $$
 
 在实模型中，先测横向霍普夫向量 $v$ 的直线，设角度误差上界为 $\epsilon\in[0,\pi/2]$。取报告直线的单位代表 $w$，以共用标架中的有符号内积 $v\cdot w$ 标定第二次素数得分，设其绝对误差至多为 $\delta$。两类符号的最近得分为 $R_Q(\pm\cos\epsilon)$，用两者的中点作阈值即可给直线定向。两次报告能保证判别的充要条件是 $\epsilon<G/2$ 且 $\delta<[R_Q(\cos\epsilon)-R_Q(-\cos\epsilon)]/2$。达到角度界时，$\eta,u$ 对应的向量中点给出同一条线和相同得分。达到得分界时，$\pm\pi/2$ 两向量共报一条偏转 $\epsilon$ 的线，并共报两得分的中点。第二次测量要求能对所选的实内积标定时延。 [纤维、误差阈值与等号见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300193677)
 
-**同一高度带上的矩形窗与三角窗（手工推导）。** 在固定的霍普夫标架中，把从极轴 $e_3$ 转到赤道点 $e_1$ 的四分之一大圆弧，与继续沿正交方向转到 $e_2$ 的折线相比。两个终点的极轴及其正交补投影权重都是 $(0,1)$。若仪器独立标定赤道方位 $\phi$ 的标称失谐为 $z_0=2\pi+4\phi$，两条路径便分别对应 $2\pi$ 与 $4\pi$。[第 3.1 节的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+**素数 $2$ 共振附近的高度权重（手工推导）。** 先在固定的霍普夫标架中，把从极轴 $e_3$ 转到赤道点 $e_1$ 的四分之一大圆弧，与继续沿正交方向转到 $e_2$ 的折线相比。两个终点的极轴及其正交补投影权重都是 $(0,1)$。若仪器独立标定赤道方位 $\phi$ 的标称失谐为 $z_0=2\pi+4\phi$，两条路径便分别对应 $2\pi$ 与 $4\pi$。[第 3.1 节的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 取 $H=2^{60}$、$c=3H/2$，在 $(H,2H]$ 上用矩形权 $w_B(t)=1$ 或三角权 $w_T(t)=2-4|t-c|/H$，带外权重为零。两者的高度积分均为 $H$。令 $z$ 为实际失谐，$x=\exp(\log 2+z/H)$。对正零点按重数相干加权，读出 $R_w(z)=-2\pi\,\Re(e^{-izc/H}\sum_{\gamma>0}m_\gamma w(\gamma)x^{1/2+i\gamma})/(H\log 2)$。这一有符号读数的中心相位参考跟随实际失谐。
 
 在这两档设置附近，最近的素数幂为 $2$。将上面的估计分部求和，矩形窗由两个端点项控制，三角窗由总变差 $4$ 控制。相应连续峰形为 $\operatorname{sinc}(z/2)$ 与 $\operatorname{sinc}^2(z/4)$，其中 $\operatorname{sinc}(u)=\sin(u)/u$。两档标称失谐处，矩形峰形均为零，三角峰形分别为 $4/\pi^2$ 和 $0$。若 $|z-z_0|\le1/4$，矩形读数的绝对值小于 $0.042$，两条路径在探测器绝对误差至多 $1/8$ 时都可报告零。相同误差下，三角窗的一转报告大于 $0.248$，两转报告小于 $0.127$，故阈值 $1/5$ 可区分两条路径。[尖截断传递与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278568401)
+
+复均值给出了另一种利用高度权重的办法，此时两条路线共用同一失谐。在圆腰球面上，取一转路线的弧段角 $3\pi/8,3\pi/8$，两转路线的弧段角 $\pi/8,\pi/2,\pi/8$。每次均转直角，两转路线的两次转弯同向。对齐起点和终点，用同一条测地线闭合，记一转路线减去两转路线的有向输运角差为 $\Delta$。[圆腰球面上的输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+在两个已标号的端点 $j=p,q$，用分析角 $0$ 和 $\pi/8$ 读取同一指针。若 $u$ 是该分析角下两项无序平方投影中较小的一项，则 $2(1-2u)^2-1$ 依次给出 $z_j=e^{4i\theta_j}$ 的实部和虚部。两端共用的安装角在 $Q=z_q/z_p$ 中抵消。取 $p=100000000000031$、$q=109050773266529$ 和 $\lambda=4\log(q/p)$。仪器独立标定 $Q=e^{i(\lambda\gamma+6r\Delta+\epsilon)}$，其中一转取 $r=1$，两转取 $r=-1$。假定 $\mathbb E[e^{2i\epsilon}\mid\gamma,r,H]=b_2$ 对两条路线和各个窗设置相同，且 $|b_2|\ge0.95$。
+
+取窗中心 $T=2^{64}$，以解析重数乘窗权重为比例抽取正零点纵坐标。令 $y=(\gamma-T)/H$，在 $|y|\le1$ 上比较对称四次权 $(1-y^2)^2$ 与权重 $(1-y^2)^2(1+y)$，窗外权重为零。记 $d=\log 2-2\lambda$，以 $F$ 表示对称四次权的归一化余弦变换，满足 $F(0)=1$。奇部给去掉中心相位的素数 $2$ 峰形 $F(dH)$ 增加正交分量 $iF'(dH)$。在变换变量 $u>0$ 处，模平方 $F^2+(F')^2$ 的导数为 $-12(F')^2/u$，故模平方随 $u$ 增大而不增。
+
+两种权重的高度积分均为 $I=16H/15$。由显式零点计数，乘入重数后的总权重 $W$ 满足 $6.69I<W<6.81I$。在失谐频率 $x=(q/p)^8$ 上，对窗内每个含端点的高度截断，减去素数 $2$ 的主项后，有符号和的余项绝对值小于 $6\times10^6$。最大半宽处 $F(dH)<-0.0404$，故整个区间上的倾斜峰形模都大于 $0.0404$。
+
+每条路线的复均值报告误差至多为 $10^{-4}$ 时，对任一共用半宽 $10^{12}\le H\le3.2\times10^{12}$，倾斜窗的两个 $\mathbb E[Q^2]$ 报告相差大于 $0.00062$。在 $H=2.57\times10^{12}$ 处，倾斜窗的报告差大于 $0.0013$，对称窗的报告差小于 $0.000203$。比较使用同一校准下的复报告。[有符号陆道余项与数值界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365327640)
 
 **用两次相干读数定位平移窗（手工推导）。** 按解析重数 $m_\gamma$ 计正零点。令 $H=2^{64}$、$a=\log 2/(2\pi\sqrt2)$，在未知的右闭窗 $W_u=(H(1+u),H(2+u)]$ 内取归一化相干和。这里 $|u|\le1/8$，两次设置共用同一窗、同一频率标尺和相位基准。设仪器将整个相干和乘以方位因子 $e^{i\phi}$，并以不超过 $10^{-7}$ 的复模误差报告读数。
 
@@ -814,7 +832,13 @@ $$
  B(b\gamma) \ll TLw_0e^{-c_1uL}\qquad(2/L\le u\le1/2).
 $$
 
-同高对称零点的虚移一阶项相消。内条带的二阶代价至多是实轴上 $\sum B$ 的四分之一。外条带以 $u^2e^{Cnu}$ 对上面的尾计数分部积分，再乘 $n^2$，给出 $O(TLw_0)$。先对 $B$ 自身换和并吸收内条带误差，再用 $P^\pm$ 夹逼。均值误差 $O(N(T)r/n)$ 与换和误差都并入 $O(Tr+TL^{-2})$。[带权二阶矩与 Green 归约](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234629760) · [二倍区间的截止](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234728563)
+同高对称零点的虚移一阶项相消。内条带的二阶代价至多是实轴上 $\sum B$ 的四分之一。外条带以 $u^2e^{Cnu}$ 对尾计数分部积分，再乘 $n^2$，给出 $O(TLw_0)$。先对 $B$ 自身换和以吸收内条带误差，再用 $P^\pm$ 夹逼。连同均值误差 $O(N(T)r/n)$，总误差为 $O(Tr+TL^{-2})$。[带权二阶矩与 Green 归约](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234629760) · [二倍区间的截止](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234728563)
+
+**单个零点窗内的两档时滞（`MODEL / ARGUED`）。** 沿用腰球读头的四倍角相位。擦去素数 $2$，保留 $\{3,5\}$ 到 $\{7,11,13\}$ 的六个素数对及两档设置的标签。由 [@thm-ou-ch03-imported-rh]，实际非平凡零点均在临界线上。按重数从 $H<\gamma\le2H$ 中均匀抽一个正零点纵标，所有读数共用它。对预先固定的时钟原点 $\Delta_H$，令 $v_p=4\log(p/3)$、$\lambda_{pq}=v_q-v_p$。在设置 $s$ 上，素数对 $(p,q)$ 的二阶 Toeplitz 行列式为 $(1-\cos((\gamma+\Delta_H+s)\lambda_{pq}))/2$。令 $a=1/32$，比较设置 $(0,a)$ 与 $(h,h+3a)$，其中两档共用 $|h|\le R$。共报指存在一组读数，与两项预测的每个对应行列式都相差至多 $\varepsilon$。[腰球的无序端口](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)
+
+每族恰有 $16$ 个相位中心，第一族在 $h=0$，第二族在 $h=-1/16$。把中心附近的相位位移除以 $2\varepsilon$。每条边给出一条带，交成 $P=\{x:x_3=0,\ |x_q-x_p|\le1/\sin(a\lambda_{pq})\}$。共用原点时，每个中心的归一化相容区趋于 $P$。在 $R=1/16$ 时，两族分别沿 $-v$ 扫过参数区间 $[-b,b]$ 与 $[0,b]$，其中 $b=1/\max_{p,q}(\lambda_{pq}\sin(2a\lambda_{pq}))$。沿 $v$ 切片可见，扫掠增加的体积与区间长度成正比。
+
+令各窗的误差为 $\varepsilon=(\log H)^{-1/2}$。以素数 $3$ 作相位参考，使非零整数频率对应的正有理数都带分母。尖截断陆道和在对数带宽内控制这些频率，带限盒夹逼则把上述四维体积换成同一个零点窗内的概率。共用原点时，共报概率渐近于 $16\operatorname{vol}_4(P)\varepsilon^4/\pi^4$。允许 $|h|\le1/16$ 后，共报概率与共用原点时的概率之比趋于约 $3.80247$。这个比值比较时滞假设。同装同钟时，两条正交到达线的无序份额相同。[单窗推导与体积复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369933916)
 
 **联动双钟的横向校准（手工推导）。** 固定三缺站布局和一个闭角盒。对每个共同亏额 $0\le\delta\le10^{-8}$，设该盒内唯一的普通站盲点 $\theta_0(\delta)$ 位于内点、秩为十四，且读出行列式的实雅可比可逆。第 7 章固定布局的两盒证书满足这些条件。取相对于当次盲点的物理钟角 $h$，以 $B(h,\delta)$ 和 $p(h,\delta)$ 分别表示普通站读出和极点行。写 $t=\eta^2$，令 $\lambda(h,t,\delta)$ 为 $B^*B+t p^*p$ 的最低本征值。盒内的自由极小允许两钟独立调节。联动扫描在同一盒内沿共同高度方向取固定长度的短线段，中心随横向偏移量 $z$ 移动，零偏移时盲点是线段的内点。每次扫描的 $\delta$ 固定。 [双盒证书](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7238582634) · [共同高度方向](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)
 
