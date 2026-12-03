@@ -742,3 +742,31 @@ $$
 The height-normalized Landau main term at frequency $p^r$ is $-\log(p)/(2\pi p^{r/2})$. For the full Fourier series set $L=\lceil2\log\log Y/\log5\rceil$. After division by $Y$, the Fourier tail contributes $O(5^{-L}\log Y)=o(1)$ since $N(Y)=O(Y\log Y)$. The retained frequencies are bounded by $p^L$, at most a fixed power of $\log Y$ up to a constant. Each integer frequency is at distance at least one from a distinct prime power. [Gonek's uniform formula, Theorem 1](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf) bounds the total error for the $L$ terms by a fixed power of $\log Y$, which vanishes after division by $Y$. Summing the two geometric series in the main term gives the displayed expression.
 
 Using the first 100,000 positive ordinates with the last as the denominator, enlarge each tabulated ordinate by $3\cdot10^{-9}$ on either side and evaluate in 96-bit ball arithmetic. For $p=2,5$, the centered readings are approximately $-0.01086562,-0.01336353$, against respective limits of $-0.01087064,-0.01336966$. [Ordinate data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## Inversion and conditioning at classical zeros
+
+<a id="mirror-arc-octant-ninety-classical-zero-memory-certificate"></a>
+
+**With the same ninety single-port readings, how much does changing the zero-sampling window affect inversion error?** `MODEL / ARGUED` For the [ten-path prime clocks](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-path-rh-memory-readout), take the first ten primes in increasing order, $2,3,5,7,11,13,17,19,23,29$. List $j<k$ lexicographically and put $w_{jk}=\log(p_k/p_j)>0$. Order the unknowns as the forty-five real parts followed by the forty-five imaginary parts. For $y=(100V-10)/2$, the matrix row at height $g$ contains the forty-five $\cos(g w_{jk})$ followed by the forty-five $-\sin(g w_{jk})$.
+
+Index positive zeros starting at one and select indices $1+h t$, $0\le t<90$. Compare strides $h=1$ and $h=500$. Enclose each tabulated ordinate in a ball of radius $3\cdot10^{-9}$ and evaluate logarithms, trigonometric functions, and the matrix inverse in 128-bit real ball arithmetic. Both matrices are invertible. Sum the lower endpoints of the absolute inverse entries in each row and take the maximum to bound the induced infinity norm below. Repeating with upper endpoints bounds it above. The results are
+$$
+61187<\|A_1^{-1}\|_\infty<62621,\qquad
+17.940<\|A_{500}^{-1}\|_\infty<17.942 .
+$$
+Both designs use the same instrument, paths, and number of observations. For componentwise bounded perturbations of $y$, the worst-case amplification at the first ninety consecutive zeros exceeds that for the spaced sample by a factor of $3400$. [Ordinate data and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+Inverting at the tabulated centers while sampling at the actual ordinates adds at most $3\cdot10^{-9}\sum_{j<k}w_{jk}<1.435\cdot10^{-7}$ to each $y$ error, since $|G_{jk}|\le1$. At stride $500$, if each intensity $V$ has absolute error at most $\epsilon$, each recovered real or imaginary part has error at most $17.942(50\epsilon+1.435\cdot10^{-7})$. This is a finite calculation for the specified ordinates and linear measurement design.
+
+<a id="mirror-arc-octant-rational-setting-stability"></a>
+
+**How stable can the ninety-reading inversion be when every reference phase must have rational coordinates?** `MODEL / ARGUED` Retain the ten integer carriers of the [ten-path cyclic design](appendix-g-native-phase-readouts.md#mirror-arc-octant-ninety-path-memory-readings) and the readings $r=1,\ldots,90$. Use the rational unit rotor
+$$
+\lambda=\frac{(b+ia)^2}{b^2+a^2},\qquad
+\delta=\left|2\arctan(a/b)-2\pi/91\right|.
+$$
+The matrix coefficient in row $r$ at frequency $k=d_j-d_i\ne0$ is $\lambda^{rk}$. By $|e^{ix}-e^{iy}|\le|x-y|$, the operator two-norm difference from the ideal cyclic matrix is bounded by the Frobenius norm and hence by
+$$
+E=\delta\sqrt{\sum_{r=1}^{90}r^2\sum_{i\ne j}(d_j-d_i)^2}.
+$$
+The extremal singular values of the cyclic matrix are $\sqrt{91}$ and one. For $E<1$ the rational design therefore has two-norm condition number at most $(\sqrt{91}+E)/(1-E)$. For $(a,b)=(22,637)$, evaluating the arctangent in 96-bit real balls gives $\delta<3.470\cdot10^{-7}$ and $E<0.06759$, yielding condition number below $10.31$. With $(309,8947)$ one has $\delta<3.560\cdot10^{-9}$ and $E<0.000694$, giving a bound below $9.547$. The actual controls require only integer powers of one rational rotor. The real angle is used to certify stability against the ideal condition number $\sqrt{91}\approx9.5394$.
