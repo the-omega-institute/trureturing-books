@@ -493,7 +493,7 @@ We verify the three quantitative benchmarks of this section in exact rational an
 
 ---
 
-**If the primordial minimal circular-arc body $\mathcal{B}_\Omega$ defines the corner-free geometry of the causal drum (`0 ⇉ 1/2 ⇉ 1`), then the critical-line Riemann zeros $\{\rho_n = \frac{1}{2} + \hat{\mathbf{i}}\gamma_n\}$ are the resonant equatorial overtones struck upon that drum—a crease-free drumhead and an equatorial spectrum are two faces of one self-dual least-action law!**
+**In the geometric model, the smooth waist of $\mathcal{B}_\Omega$ serves as a drumhead, and the ordinates $\gamma_n$ of critical-line zeros label its imagined overtones. The circular arcs determine the waist, while the arithmetic theorem cited in this section determines the real parts of the zeros.**
 
 In the full 3D interactive laboratory `OMEGA//ARC-RH` below, toggle freely between dual lenses and tour all five progressive experiment cards—from `0 · 1/2 · 1` equatorial standing-wave modes, Landau ramp smoothing, and the Adelic Gram covolume floor for nondegenerate data to the square-root saddle of the $m$-step $\theta$-lift seesaw cost model (`X = 64, m* = 8, 8 + 8 = 16`) and counterfactual off-line $\delta > 0$ spindle tearing—sealing all **nine** stages of Chapter 31 from prime minimal circular-arc path integrals, arithmetic pivot tunneling, the Hermite–Biehler monotonicity lock, Adelic error-axis closure, the holographic solenoid, Riemann's 1854 + 1859 spectral polishing, prime-register / zero-eigenmode dual uniformity, and primorial cascade bootstrap with its finite register cap to the equatorial spectral conservation law of $\mathcal{B}_\Omega$!
 

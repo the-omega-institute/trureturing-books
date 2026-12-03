@@ -1556,7 +1556,7 @@
       case 'gram':
         return L(`κ(1, pHalf) = 1/2 是 kappaJetAt(1) = ${tuple(JET1)} 的常数项，κ(1, 1 + 2i) = 1/5 是 kappaJetAt(2) = ${tuple(JET2)} 的常数项。`, `κ(1, pHalf) = 1/2 is the constant term of kappaJetAt(1) = ${tuple(JET1)}, and κ(1, 1 + 2i) = 1/5 that of kappaJetAt(2) = ${tuple(JET2)}.`);
       case 'seesaw':
-        return L('(X/m + m)² − 4X = (X/m − m)²：两边都按分数精确算，等号只在 X/m = m。', '(X/m + m)² − 4X = (X/m − m)²: both sides in exact fractions, with equality only at X/m = m.');
+        return L('(X/m + m)² − 4X = (X/m − m)²：两边按分数精确计算，所得共同值在 X/m = m 时为零，其余情况为正。', '(X/m + m)² − 4X = (X/m − m)²: both sides have the same exact fractional value. It is zero at X/m = m and positive elsewhere.');
       default:
         return L('零点 ρ、1 − ρ̄、ρ̄、1 − ρ 的凯莱像 u、1/ū、ū、1/u 在 z ↦ 1/z̄ 下封闭；幂和 p(k) = 4 cosh(ka) cos(kθ)，a = log‖u‖。', 'The Cayley images u, 1/ū, ū and 1/u of the zeros ρ, 1 − ρ̄, ρ̄ and 1 − ρ are closed under z ↦ 1/z̄; the power sums are p(k) = 4 cosh(ka) cos(kθ) with a = log‖u‖.');
     }
