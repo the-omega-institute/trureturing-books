@@ -177,7 +177,7 @@ Every admissible route stays on the same axis throughout any one interval outsid
 
 Taking the bins as vertices, the $2N-1$ measured differences form a tree. Every second-half vertex is adjacent to $r$, including the last bin via the last sliding exchange. Every other first-half vertex is adjacent to its second-half partner. At most two edges from $r$ therefore recover each $D_i-D_r$, with absolute error at most $4\eta/(\sqrt2s\Delta)$ per bin. For this phase-difference instrument, $K$ settings give at most $K-1$ independent real contrasts. All bin differences have dimension $2N-1$, so at least $2N$ settings are needed on any open set where phases unwrap locally. Taking $N=32$ gives an explicit 64-bin design. The waveform inside each bin enters only through its average.
 
-## Prime readout, rational density and the swap window
+## Reduced denominators and counting density for rational octant clocks
 
 <a id="mirror-arc-two-rational-isochrones-read-primes"></a>
 
@@ -237,3 +237,25 @@ $$
 $$
 
 The identity $H\cos(a-b)=z^2$ follows by multiplying the sum- and difference-angle cosine formulas with the appropriate sign. Expanding the squared distance gives $D(t)^2=2[H^2\sin^2d+z^2\sin^2(t-C)]/\sin^2a$, strictly increasing with the distance from the center on the middle segment. For a synchronized snapshot with Euclidean position error at most $\eta$, the candidate error balls are disjoint exactly when $D(t)>2\eta$. Fix an off-median interior floor direction with $0<x/\sqrt{1-z^2}<y/\sqrt{1-z^2}$ and let $z\downarrow0$. Then $d$ has a nonzero limit and $H$ is of order $z^2$. The optimal snapshot has chord separation of order $z$, while the halfway snapshot has separation of order $z^2$.
+
+<a id="mirror-arc-octant-clock-inert-height"></a>
+
+**Which rational preparations can the total angular length alone exclude?** `MODEL` In the [constant-speed octant experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair) let $H=-\cos\ell\in\mathbb Q$, with $0<H<1$, and write $w=(x,y,z)$ for the pivot. Let $\nu_p$ denote the valuation at the prime $p$ and $d$ the pivot's least common denominator.
+
+`ARGUED` Suppose $p\equiv3\pmod4$ occurs in the reduced denominator of $H$. The existence of a rational pivot then forces
+
+$$
+-\nu_p(H)=2\nu_p(d).
+$$
+
+Write $k=-\nu_p(H)>0$. If $p\nmid d$, the leading term in $H^2+2xyH-z^2=0$ has strictly lower valuation than every other nonzero term and cannot cancel. Thus $m=\nu_p(d)>0$. Clear the least denominator in the sphere equation to obtain $i^2+j^2+l^2=d^2$. All three numerators must be units modulo $p$. If one vanished, the remaining two squares would sum to zero modulo $p$. Since $-1$ is a quadratic nonresidue, both would vanish, contradicting primitivity. Each coordinate therefore has valuation $-m$. The three clock-equation terms have valuations $-2k,-k-2m,-2m$ respectively. The middle valuation is below the last. The minimum must occur twice, forcing $k=2m$.
+
+For example, $H=1/3$ occurs in the real octant at $x=y=z=1/\sqrt3$, while this clock reading excludes every rational pivot. At $H=1/9$, every coordinate of every rational pivot has valuation $-1$ at three. Starting from any positive coordinate axis, conjugation by a rational unit spinor gives a component $w_j$ along that input axis for which $(1+w_j)/2$ is the sum of two rational squares. Every nonzero such sum has even valuation at three. All rational pivots at this clock reading therefore require an additional initial-direction preparation. The [dense phase experiment](#mirror-arc-octant-fixed-clock-elliptic-density) allows externally supplied rational pivots, giving an operational distinction between preparation rules.
+
+<a id="mirror-arc-octant-rational-clock-farey-density"></a>
+
+**Rational octant preparation can approximate every clock setting. How frequent are exact hits when denominators are counted?** `MODEL` Take $H=-\cos\ell\in(0,1)$ as the clock readout. At each integer cutoff $Q$, give equal weight to every reduced fraction $H=h/q$ with $0<h<q\le Q$. Count a hit whenever some rational unit pivot gives that exact value in the constant-speed experiment without waiting.
+
+`ARGUED` The attainable rational readings are dense in $(0,1)$. For a median pivot take rational $0<t<1/\sqrt2$ and set $x=y=2t/(1+2t^2)$, $z=(1-2t^2)/(1+2t^2)$. The pivot has unit norm, the legs have equal length and $H=1-2x^2=z^2$. As the real parameter increases across this interval, $z^2$ decreases continuously from one to zero, so rational parameters approximate every target.
+
+The proportion of exact hits under the stated count tends to zero. The [clock valuation constraint](#mirror-arc-octant-clock-inert-height) forces every prime $p\equiv3\pmod4$ in $q$ to have even exponent. For a finite set of such primes the natural density of qualifying integer denominators is $\prod_p p/(p+1)$. Each factor is the geometric series $\sum_{j\ge0}(1-1/p)p^{-2j}$. Truncating the exponents, applying the Chinese remainder theorem and then removing the truncation gives the finite product. The reciprocal sum of primes in this progression diverges. Indeed, as $\sigma\downarrow1$, the logarithms of the Euler products satisfy $\log\zeta(\sigma)-\log L(\sigma,\chi_4)=2\sum_{p\equiv3(4)}p^{-\sigma}+O(1)$, where $\chi_4$ is the nonprincipal character modulo four and $L(1,\chi_4)=\pi/4$. Thus the product can be made arbitrarily small and at most $o(Q)$ integer denominators can contribute hits. Each contributes at most $Q$ fractions, whereas there are $\sum_{2\le q\le Q}\varphi(q)\sim3Q^2/\pi^2$ candidates. The proportion therefore tends to zero. Every open tolerance window contains a hit, while the fraction of exactly attainable rational targets in the denominator-ordered sample vanishes.

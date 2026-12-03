@@ -146,6 +146,35 @@ The derivative $H^{(M)}$ is negative throughout $0<r<1$, so $H^{(M-1)}$ is stric
 
 For $M=3$, the criterion agrees with the three-point classification above. At an interior last depth $b$, $H''(b)$ is strictly negative exactly when $b>15/16$. At $b=15/16$, every admissible distinct grid still has positive coefficient. The endpoint construction below gives existence when the last depth is one.
 
+**The last-depth threshold as the sample count grows.** Write the odd sample count as $M=n+1$, with $n$ positive and even. Let $b_n$ be the unique zero of $H^{(n)}$ in $(0,1)$, where the derivative of order $n$ is strictly decreasing. By the last-depth criterion, a prescribed $b\in(0,1)$ admits a singular grid with the earlier depths free exactly when $b>b_n$. For $b\le b_n$ the leading interpolation coefficient is strictly positive on every admissible grid of distinct positive nodes. Three samples give $b_2=15/16$. When every node except the first is prescribed, use the confluent criterion for a fixed tail. The existence result at the endpoint covers last depth one. [Unique interior zero](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.kernel_even_unique_root)
+
+As $n$ tends to infinity through the positive even integers,
+
+$$
+b_n=\frac12+\frac{\tfrac58\log n+\tfrac14\log(16\sqrt{2\pi})}{n}
+       +o(n^{-1}).
+$$
+
+Consequently a fixed last depth at or below $1/2$ keeps the coefficient positive for all sufficiently large odd grids. A fixed last depth in $(1/2,1)$ admits singular grids for all sufficiently large odd sample counts. [Last-depth threshold asymptotic](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+
+For $0<b<1$, set $F(b)=(1+\sqrt{1-b})^{-2}$, so $H(b)=4b^{-2}-2b^{-1}-F(b)$. Differentiating the positive integral for $F$ gives
+
+$$
+\frac{F^{(n)}(b)}{n!}
+=\frac{4}{\pi}\int_0^\infty
+  \frac{u^2}{(1+u^2)^2(1+u^2-b)^{n+1}}\,du.
+$$
+
+Substitute $u=\sqrt{(1-b)x/(1-x)}$. After taking out the factor $(2/\pi)(1-b)^{1/2-n}$, the density is $x^{1/2}(1-x)^{n+1/2}/(1-bx)^2$. For $n\ge2$ and $0<x<1$, it lies between $x^{1/2}(1-x)^{n+1}$ and $x^{1/2}(1-x)^{n-2}$. Both bounding integrals tend to $\Gamma(3/2)$ after multiplication by $n^{3/2}$, and the squeeze holds uniformly over $0<b<1$.
+
+At a fixed depth $b$, the ratio of the pole contribution to the square-root contribution has the exponential factor $((1-b)/b)^n$. At fixed test depths on either side of $1/2$, this factor dominates powers of $n$. Thus $H^{(n)}$ is eventually positive at the left depth and negative at the right depth, giving $b_n\to1/2$. At the zero the two contributions balance, yielding
+
+$$
+\frac{(b_n/(1-b_n))^n}{n^{5/2}}\longrightarrow16\sqrt{2\pi}.
+$$
+
+Taking logarithms gives $n\log(b_n/(1-b_n))=(5/2)\log n+\log(16\sqrt{2\pi})+o(1)$. The linear coefficient of the log odds at $1/2$ is $4$, so $b_n-1/2=O(\log n/n)$. The quadratic remainder times $n$ tends to zero, yielding the depth expansion. [Euler beta integral](https://dlmf.nist.gov/5.12.E3) · [Gamma ratio](https://dlmf.nist.gov/5.11.E12)
+
 **Singular designs that reach depth one.** For every odd $M\ge3$, some strictly increasing grid of $M$ positive depths ends at $r=1$ and has $D_{\mathrm{tail}}=0$. Start with a singular interior grid and translate it until its last depth reaches one. The new coefficient is negative by strict decrease. Keep all but the first depth fixed and call the first depth $t$. On the interval from zero to its translated value, all pairs of nodes remain distinct. The divided-difference formula writes the coefficient as a sum of the node values divided by products of node gaps. Multiplying by $t^2$ removes the singularity of the first node's value at zero. The extended function is continuous. At zero its value is $4/\prod_{i=1}^{M-1}(-r_i)>0$ because $M-1$ is even, whereas at the translated grid it is negative. A zero occurs at a positive first depth while the last depth stays one. [Lean existence theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSingularDesign.singular_right_endpoint_exists) · [Divided differences](https://dlmf.nist.gov/3.3.E35)
 
 **Manual derivation.** Subtracting the first depth from every node gives fixed offsets. The original grid is the right endpoint of this translation family. Approaching it from below gives the inverse-square-root amplification rate by the endpoint theorem below. Such a grid exists for each odd multiplicity bound $M\ge3$. The rate measures worst-case errors in the signed readings and signed weights for each fixed array. [Inverse-square-root amplification](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm)
