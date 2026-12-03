@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a8466f5366a9955e26d34cf911d55e9c644ce3c8",
-  "pinned_at": "2026-12-02T22:32:24Z",
+  "commit": "aa1674f2db81f6c221e1a8dbec6167df252d8d39",
+  "pinned_at": "2026-12-03T00:23:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1679,6 +1679,19 @@
       "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
       "line": 549,
       "signature": "theorem translated_scaled_inverse_limit (n : ℕ) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) {c : ℝ} (hc : c ∈ Ioc (0 : ℝ) (1 - u (Fin.last (n + 1)))) (hsingular : translationCoeff n u c = 0) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVariableTailThreshold.fixed_last_depth_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:27ce47ad5dee5e7a90f06e7820ea24b25b759b9603aac17b13bf4e8d42902bab",
+      "line": 236,
+      "signature": "theorem fixed_last_depth_classification {b : ℝ} (hb : b ∈ Ioc (0 : ℝ) 1) : let D (a t : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14617,27 +14630,17 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDecoder.stable_pair",
       "kind": "theorem",
-      "statement_id": "sha256:b71d2045bdd18c283cd6d8aeca583081304186c72bb9f64dc4d783f811db7e97",
-      "line": 443,
-      "signature": "theorem stable_pair (p q : Fin 64 → ℝ) (hm : margins *ᵥ p = margins *ᵥ q) : ‖p - q‖ ≤ 600000 * ‖readings *ᵥ p - readings *ᵥ q‖",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:f0aabd36edc3ec9ac55db324ba37152765760b0ea5b8ccd150559c810b97ccce",
+      "line": 445,
+      "signature": "theorem stable_pair (p q : Fin 64 → ℝ) (hm : margins *ᵥ p = margins *ᵥ q) : ‖p - q‖ ≤ 600000 * ‖readings *ᵥ p - readings *ᵥ q‖"
     },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder.stable_reconstruction": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDecoder.stable_reconstruction",
       "kind": "theorem",
-      "statement_id": "sha256:b71d2045bdd18c283cd6d8aeca583081304186c72bb9f64dc4d783f811db7e97",
-      "line": 463,
-      "signature": "theorem stable_reconstruction (p : Fin 64 → ℝ) (y : Fin 54 → ℝ) (epsilon : ℝ) (hy : ‖y - readings *ᵥ p‖ ≤ epsilon) : ∃ q : Fin 64 → ℝ, margins *ᵥ q = margins *ᵥ p ∧ readings *ᵥ q = y ∧ ‖q - p‖ ≤ 600000 * epsilon ∧ ∀ r : Fin 64 → ℝ, margins *ᵥ r = margins *ᵥ p → readings *ᵥ r = y → r = q",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:f0aabd36edc3ec9ac55db324ba37152765760b0ea5b8ccd150559c810b97ccce",
+      "line": 465,
+      "signature": "theorem stable_reconstruction (p : Fin 64 → ℝ) (y : Fin 54 → ℝ) (epsilon : ℝ) (hy : ‖y - readings *ᵥ p‖ ≤ epsilon) : ∃ q : Fin 64 → ℝ, margins *ᵥ q = margins *ᵥ p ∧ readings *ᵥ q = y ∧ ‖q - p‖ ≤ 600000 * epsilon ∧ ∀ r : Fin 64 → ℝ, margins *ᵥ r = margins *ᵥ p → readings *ᵥ r = y → r = q"
     },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation.adaptive_readings_not_injective": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation",
@@ -33245,7 +33248,7 @@
       "name": "D5.S3.Weil.ZetaBridge.RightHalfStripRiemannReduction.golden_right_half_strip_implies_rh",
       "kind": "theorem",
       "statement_id": "sha256:0c230a6759a124696a2512db419424da8cec03eefde3f5514acdc29e7f51bce3",
-      "line": 143,
+      "line": 124,
       "signature": "theorem golden_right_half_strip_implies_rh (hRight : forall rho : Complex, riemannZeta rho = 0 -> (1 : Real) / 2 < rho.re -> rho.re < 1 -> False) : RiemannHypothesis"
     },
     "D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral": {
