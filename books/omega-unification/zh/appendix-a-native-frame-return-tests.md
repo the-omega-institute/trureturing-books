@@ -412,6 +412,8 @@ I_F=64^{-1}\sum_{\omega}\bigl(C(\omega)-C(F^{-1}\omega)\bigr)^2,
 
 对固定整数 $x>1$，由经典 RH [@thm-ou-ch03-imported-rh] 和 Landau 公式，响应 $f_x(t)=e^{it\log x}$ 满足 $\log T\,(P_T(f_x)-S_T(f_x))\to-\Lambda(x)/\sqrt x$。取 $x=2,4,6$，依次读出 $-\log(2)/\sqrt2,-\log(2)/2,0$。若六位符号在给定纵标下独立抽样且均值为相应素数相位的余弦，每个完整地址保留六个一阶素数系数的带符号和。合并为单位种子的十二条射线时，每条原像中每一位的符号和都为零，故十二个一阶差值全部抵消。[连续扫描、素数幂与地址原像计数](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365477663)
 
+在合并成射线之前多保存一个比特，就能在同一实验里分别估计六个素数系数。令 $u_i$ 表示对应位置的符号为正，先取左臂三个符号，再取右臂三个。除终点射线外记录 $b=u_1\mathbin{\mathrm{XOR}}(u_2\mathbin{\mathrm{OR}}u_4)$。每条射线上单独取 $b=1$ 类的概率差，仍以 $\log T$ 归一。这十二项读数的线性反演在普通欧氏误差下有最坏增益 $16\sqrt2$。对全部真值表的整数矩阵验算表明，只访问一个或两个输入位时最高秩分别为四、五。可访问三个输入位时，这个比特使秩达到六，并取得这类门中最小的最坏增益。[三输入门、精确特征多项式与误差增益](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365679901)
+
 ne I}I_F=2\Delta^2.
 $$
 均匀 Walsh 正交性把 $I_F$ 化为系数差的平方和。移动实轴至少留下四个绝对值不小于 $\min_p c_p$ 的不匹配系数，改号至少留下一个绝对值不小于 $2\min_p c_p$ 的系数。其余非平凡置换至少移动两项，每项的绝对差至少为 $\Delta$。交换右侧的 $11,13$ 达到下界。任意两种不同重标记都可通过共同置换化为这一相对比较。
