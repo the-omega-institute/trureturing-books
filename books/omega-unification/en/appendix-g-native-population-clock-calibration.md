@@ -4,6 +4,8 @@ Consider the [raw-clock histories of a complete native orbit](appendix-a-hopf-fi
 
 If the width and center of the same full Poisson preparation are also unknown, the [population-law classification](#ou-population-unknown-preparation) still determines gain, width, squared center and relative weights. Center reflection and a common weight scale are invisible; on a predeclared compact box, a finite but unevaluated prefix length suffices. We first prove the explicit length bound for a known preparation, then treat the unknown preparation with its distinct premises.
 
+If the initial native orbit is also unknown, the [conjugate seed pair](#ou-population-unknown-native-orbit) gives distinct rational unit orbits with equal raw-duration laws at every finite length, even under shared calibrated weights and identical gain and preparation. Away from the exception, gain and preparation remain identifiable, while orbit and weights enter the observation through the duration support and proportional aggregate coefficients. Address counts are not an additional observed quantity.
+
 ## Identifying a retained mark from clock histories {#ou-population-mark-clock-histories}
 
 **A finite legal record never determines the mark.** At every finite supported mark, every original legal edge has strictly positive probability. Each finite legal record therefore has positive likelihood at every supported mark, giving $\pi_n(\lambda)>0$. With at least two marks, this refutes the assertion that every finite exact ray/raw-clock record uniquely determines its persistent ordinate. Even if an observer chooses when to stop from the observed history, a finite stopping prefix has positive probability under other marks and triggers the same stopping decision. Conditional on the initial ray, the countably many finite stopping prefixes thus cannot give a zero-error mark certificate. Single-step conditional distributions may nevertheless differ: statistical identifiability does not identify a parameter from a finite random realization.
@@ -221,6 +223,64 @@ $$
 Each class word has exactly $\prod_hc_{j_h}$ compatible address words. Given the class word, choose uniformly at each step among that class's addresses at the actual current state. This reconstruction kernel is independent of every unknown parameter; erasing address labels gives the reverse map. Exact equivalence and total variation distances are therefore preserved. The [full-ray and exact-jump-time contract](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction) also recovers the class word and is a deterministic readout of the address record, so it has the same parameter quotient.
 
 At $\kappa=0$, the full row $b_j/\sum_i b_i$ still identifies weight ratios, while every $a,u$ is invisible. For $m\ge2$, $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ is strictly positive at positive gain and zero at zero gain, so exact population laws distinguish them. For $m=1$, each step is uniform within the sole duration class, and every gain and preparation is invisible. Every finite collection of realized legal records still has positive likelihood at every admissible tuple. Neither the global classification nor compact-box finite population identification therefore gives a universally error-free certificate from finite random data. Selecting a physical preparation, gain and clock unit remains separate. This classification is `ARGUED` mathematics within the stated `MODEL`, not new Lean verification or complete unification.
+
+## What can raw durations distinguish when the initial native orbit is unknown? {#ou-population-unknown-native-orbit}
+
+`MODEL` Each independent path begins at an ordinary instruction epoch from the same unknown deterministic rational unit seed $q$ and evolves on the complete native orbit $O_q=Gq$, where $G=(H\times H)/\{(1,1),(-1,-1)\}$ and $H$ is the 24-element Hurwitz unit group. Observe each completed raw duration, erasing addresses and rays. Retain all 64 bilateral addresses, the strict signed guard $0<u_\alpha<1$, durations $-\log u_\alpha$, every multiplicity and positive finite weights. Each path draws one absolute-ordinate mark from the preceding section's same signed, multiplicity-counted, single-center full Poisson family and retains it throughout. Gain, width, finite center and weights are common across paths; there is no random mixture of seeds or orbits.
+
+**An all-length collision between distinct orbits (`ARGUED`).** Take the existing [rational Hopf preparation](appendix-a-arc-body-taiji-subarc-clocks.md#ou-fiber-fixed-axis-gate-depth) and its quaternion conjugate
+
+$$
+q=\frac{1+2i+2j+4k}{5},\qquad q'=\bar q=\frac{1-2i-2j-4k}{5}.
+$$
+
+They belong to distinct intrinsic native $G$-orbits, yet give the same duration population law at every finite length for any common $\kappa>0,a>0,u\in\mathbb R$ and any common positive finite overlap weight law $w$. Conjugation is an existing alphabet symmetry; we prove what it preserves under the original guard and persistent kernel.
+
+**Rational units and orbit separation.** Both seeds have squared norm $(1+4+4+16)/25=1$. By the [coordinate description of native Hurwitz actions](appendix-a-rational-orthogonal-gates.md#ou-native-integral-clock-gap), every $G$-action matrix is either a signed coordinate permutation with even underlying permutation, or has every entry equal to $\pm1/2$; all these actions have determinant one. Put $X=(1,2,2,4)$ and $X'=(1,-2,-2,-4)$. In the half-integral case each output coordinate is half an odd integer, since the coordinate sum of $X$ is odd, so the output cannot be the integral vector $X'$. In the coordinate-permutation case, matching absolute values permits only the identity or the transposition of the two coordinates equal to two. The latter is odd, leaving the identity. It would require three sign changes, contradicting determinant one. Thus $q'\notin Gq$. Since $-I\in G$, their ray orbits are distinct as well.
+
+**The guard, multiplicities and entire paths.** Write $Jx=\bar x$ and $g_{\ell,r}x=L_\ell x\overline{R_r}$, with each factor ranging over the eight values $(1\pm i\pm j\pm k)/2$. The anti-automorphism gives directly
+
+$$
+Jg_{\ell,r}J=g_{r,\ell},\qquad
+u_{r,\ell}(Jx)=(Jx)\cdot g_{r,\ell}(Jx)=x\cdot g_{\ell,r}x=u_{\ell,r}(x).
+$$
+
+Swapping the two address factors is therefore a bijection of all 64 letters, and $J$ maps $O_q$ onto $O_{q'}$. It preserves the signed overlap itself: negative values remain excluded, as do overlaps zero and one. Admission has not changed to absolute overlap. Legal addresses retain their raw durations and multiplicities term by term, so $T_{O_q}=T_{O_{q'}}$ and $c_{O_q}(t)=c_{O_{q'}}(t)$. These orbits are not constant-duration exceptions. In the [original addressed overlap formula](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state) $u_{\ell,r}(q)=(1+\ell^{\mathsf T}\operatorname{Ad}_q r)/4$, take $\ell=(1,1,1)$ and $r=(1,1,1)$ or $(1,1,-1)$. The conjugation rotation already given for this seed yields $21/25$ and $1/50$, respectively, both strictly legal and distinct.
+
+For each finite mark $\lambda$, this bijection preserves the original kernel numerator and full normalizer $D_O(\kappa\lambda)$. Starting at corresponding points and swapping each address maps every legal path bijectively to its conjugate path, preserving every duration and its conditional path probability. Summing against the same full $p_{a,u}(\lambda)$ preserves the mixed path law: the mixing masses are nonnegative and sum to one, and each conditional path probability is at most one, requiring neither spectral moments nor truncation. Erasing addresses and rays therefore gives equal duration laws at every finite length, with equal raw total elapsed times. This is a path argument with one persistent mark, rather than an inference from equal one-step marginals. Neither durations nor marks have been rescaled or refreshed.
+
+**The parameter quotient with an unknown orbit.** More generally, compare any two candidate orbits in this model, each with its admissible parameters held common across paths. First read the support $T_O$ from the exact one-completion population law: every legal address and every spectral mass is strictly positive, so every $t\in T_O$ has positive probability and every value outside it has probability zero. All-length equivalence first requires the same actual support $T=T_O=T_{O'}$. Only then put
+
+$$
+\begin{aligned}
+b_O(t)&=c_O(t)w(e^{-t}),\quad b_{O'}(t)=c_{O'}(t)w'(e^{-t}),\\
+f_{O,\kappa\lambda}(t)&=\frac{b_O(t)e^{-\kappa\lambda t}}
+{\sum_{s\in T}b_O(s)e^{-\kappa\lambda s}}.
+\end{aligned}
+$$
+
+The [histogram proof for the original persistent kernel](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail) makes successive durations conditionally independent and identically distributed given the mark. Write $Q_\ell^O$ for the joint duration law of the first $\ell$ completions. If $|T|\ge2$, the preceding section's ordered-atom, exponential-sum and Poisson-mass recovery proofs use precisely the same actual $T$, positive coefficients $b$, positive gains and this full preparation family. They therefore apply term by term and give the exact equivalence
+
+$$
+Q_\ell^{O}=Q_\ell^{O'}\ (\ell\ge1)
+\quad\Longleftrightarrow\quad
+\begin{cases}
+\kappa'=\kappa,\quad a'=a,\quad (u')^2=u^2,\\
+\exists C>0:\ b_{O'}(t)=C b_O(t)\quad(t\in T).
+\end{cases}
+$$
+
+with equal supports already checked as a premise. Conversely, the displayed relations preserve each conditional duration row and the mixing masses. Population laws identify the proportionality class of $b$, without observing $c_O$ and $w$ separately. With one shared calibrated $w$, the last condition becomes $c_{O'}(t)=C c_O(t)$; the conjugate pair above has $C=1$. With weights freely fitted as nuisance parameters, any two candidates with the same support can instead be made duration-equivalent by setting
+
+$$
+w'(e^{-t})=C\frac{c_O(t)}{c_{O'}(t)}w(e^{-t})\qquad(t\in T).
+$$
+
+These weights remain positive, finite and fixed across all paths of their respective candidate. Off-orbit weights are invisible. The known-preparation bound $2|T|-2$ and compact-box inverse bounds retain their respective premises; no uniform prefix or inverse bound over unknown seeds is supplied here.
+
+**The exception and the remaining geometry.** The [complete constant-duration classification](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) shows that among rational unit seeds, $|T_O|=1$ holds exactly on the single Hurwitz orbit: $T_O=\{\log2\}$, with 24 legal addresses per row, all of overlap $1/2$. Overlaps zero and one fail the guard. Duration records are then deterministic repetitions of $\log2$; gain, preparation and the sole attained weight are invisible. Every other rational unit orbit satisfies the nonexceptional parameter quotient above. The conjugate pair proves that this duration projection does not determine the intrinsic orbit. What remains unclassified is the full collection of fibers of $q\mapsto T_{O_q}$ on rational units: in particular, whether equal supports occur beyond the verified alphabet symmetries, and when further proportional histograms occur under shared calibrated weights. The existing [anonymous angular multiset classification](appendix-a-hopf-fiber-clocks.md#ou-anonymous-gate-turn-spectrum) retains all 64 angles and multiplicities within its specified angular band. Its observation differs from guarded, randomly sampled durations. Likewise, the preceding section's address reconstruction kernel depends on the known orbit; it cannot automatically turn erased durations on unknown orbits into fixed-label or ray observations.
+
+**The support boundary for finite data.** For any fixed candidate, a finite collection of realized duration records from independent paths has strictly positive likelihood if and only if every observed duration belongs to its $T_O$. Within the support, each finite word has a strictly positive conditional probability product, followed by a mixture with positive spectral masses; outside it, the probability is zero. An observed duration outside the support can therefore exclude a candidate, while finite nonobservation cannot certify zero probability. Candidates with the same support have mutually absolutely continuous finite data laws and supply no universally error-free exact parameter certificate. That common-likelihood statement does not extend to different supports. The conjugate pair is stronger: all its finite population laws already agree exactly. These conclusions are `ARGUED` mathematics within the original `MODEL`; they select no physical preparation and establish no complete unification.
 
 ## How a reference bit changes the cost of recovering a clock partition law {#ou-reference-partition-sampling-cost}
 
@@ -625,13 +685,19 @@ $$
 
 The parity bound gives $|F|\ge1/H^2$. If the numerator has magnitude one, its residue modulo three is $2(b+c+d)^2$. Hence it can only be $-1$.
 
-Infinitely many heights attain equality. Start at $(s,H)=(1,1)$ and iterate $(s,H)\mapsto(5s+6H,4s+5H)$. Expansion preserves $2s^2-3H^2=-1$, and the heights are strictly increasing odd integers. Choose $S=\pm s$ with $S\equiv1\pmod3$, and set
-
+::: {.theorem #thm-ou-pell-sharp-diagonal-rotors title="Pell rotors at arbitrarily large least denominators" lean="D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal.unbounded_pell_rotors"}
+For every natural number $N$, there are integers $H,x,y,z$ with $H>N$ such that the pure rational quaternion $q=(xi+yj+zk)/H$ has squared norm one. Let $F$ be the sum of the three imaginary coordinates of $q\ell\bar q$ for $\ell=i+j+k$. Then
 $$
-z=(S-1)/3,\qquad x+y=(2S+1)/3,\qquad x-y=H .
+2(x+y+z)^2-3H^2=-1,\qquad H^2F=-1 .
 $$
+The coordinates of $Hq$ are integers. For every integer $k$ such that $kq$ has integer coordinates, $H$ divides $k$. Thus $H$ is the least positive common denominator of $q$.
+:::
 
-The sum and difference on the right are odd, so $x,y,z$ are integers. Their sum is $S$, and their squared norm is $H^2/2+(2S^2+1)/6=H^2$. A prime dividing $H,x,y,z$ would divide both $H$ and $S$, in contradiction with the Pell identity. The pure unit spinor $q=(xi+yj+zk)/H$ thus has least denominator $H$, and the first formula gives exactly $F=-1/H^2$. The first two nontrivial starts are $(i-8j-4k)/9$ and $(81i-8j+36k)/89$. This family has $H^2|F|=1$ throughout. Fixed coordinate-axis preparations have the [first-order resolution floor](#mirror-arc-axial-rational-height-sharp-law). With common tick duration $D>2\pi/3$, the two four-tick routes have the same endpoint and the same total proper time for every start in the family.
+::: proof
+Starting at $(s,H)=(1,1)$, take two steps at a time in the Pell recursion $(s,H)\mapsto(5s+6H,4s+5H)$. The resulting heights grow without bound, $s\equiv 1\pmod3$, and $2s^2-3H^2=-1$. Set $z=(s-1)/3$, $x+y=(2s+1)/3$, and $x-y=H$. Then $x+y+z=s$ and $x^2+y^2+z^2=H^2$. Substitution into the conjugation formula gives $H^2F=-1$. If an integer $k$ clears every coordinate denominator of $q$, then $H$ divides $ks$. The identity $k=3kH^2-2s(ks)$ shows that $H$ divides $k$. The full proof is checked by the Lean kernel.
+:::
+
+The first two nontrivial starts in this two-step family are $(81i-8j+36k)/89$ and $(7921i-800j+3560k)/8721$. This family has $H^2|F|=1$ throughout. Fixed coordinate-axis preparations have the [first-order resolution floor](#mirror-arc-axial-rational-height-sharp-law). With common tick duration $D>2\pi/3$, the two four-tick routes have the same endpoint and the same total proper time for every start in the family.
 
 <a id="measurement-arc-rational-height-prime-obstruction"></a>
 

@@ -274,6 +274,50 @@ For any subsequential limit, form a nonnegative polynomial vanishing on the supp
 
 An interior rare span has two switches separated by $\Theta(\varepsilon)$. When there is such a pair the local derivative of the inverse from moments to switches has norm $\Theta(1/\varepsilon)$. Replace each pair of columns by one column and their difference divided by the spacing. The limit is a nonsingular confluent Vandermonde matrix, giving the upper bound. A unit difference vector for one colliding pair gives the lower bound. With all switches separated, the ordinary Vandermonde limit is nonsingular and the inverse derivative stays bounded.
 
+### Can equal time slots match the higher moments exactly? {#ou-forward-clock-digital-moments}
+
+`MODEL / ARGUED` For rational duty $\theta=a/b$, divide each normalized cell into $b^{k+1}$ equal slots. Index them in base $b$, group the indices by digit sum modulo $b$, and activate any $a$ groups. For a nontrivial $b$th root of unity $\omega$, the weighted exponential sum factors as
+$$
+\sum_j\omega^{s_b(j)}e^{jt}
+  =\prod_{\ell=0}^k\left(\sum_{d=0}^{b-1}\omega^d e^{d b^\ell t}\right).
+$$
+Each factor vanishes at $t=0$. Derivatives through order $k$ therefore vanish, and the residue classes have equal index power sums. Integrating a polynomial over one slot gives a polynomial of the same degree in its index, so the slot construction preserves the required moments exactly. At $b=2,k=5$, it uses $64$ equal slots, activates half by binary digit parity, and matches moments through degree five.
+
+The sign weight used for estimating at the center can also be built with rational slots. Divide $[-1/2,1/2]$ into $k+1$ equal consecutive intervals. Let column $i$ of the moment matrix contain the integrals of $1,t,\ldots,t^k$ over interval $i$. Its determinant is an integral of the Vandermonde determinant over ordered intervals, so it is positive. Rational interval weights therefore realize a nonzero mass and zero higher moments through degree $k$. Scale the weights to absolute value less than one, convert each weight $v$ to duty $(1+v)/2$, and use its digit-sum construction inside the interval. Doubling the resulting binary function and subtracting one gives the required sign weight.
+
+For example, use $t_1=1/4,t_2=1/2$, giving $x_1/x_2=3/4$. Implement each slot with the common-endpoint subpaths above. The long and short comparisons retain their separately chosen widths, and all switch positions divided by their respective widths are rational. At fixed $k$ the long comparison still uses $O_k(d^{-1/(k+\alpha)})$ straight segments and attains the same point-estimation orders.
+
+### How many equal slots does half duty need through degree five? {#ou-forward-clock-minimum-half-duty-slots}
+
+`MODEL / ARGUED` For reduced duty $a/b$ on $N$ equal slots, matching moments through degree $k$ requires $b\mid\binom Nr$ for $1\le r\le k+1$. The slot integral of a monomial is a monic polynomial of the same degree in the index. Thus the moment condition is equivalent to matching index-polynomial sums in the same proportion. Testing $\binom{j}{r-1}$ and summing over consecutive indices yields the divisibility. If $p^e$ exactly divides $b$, then $v_p(N)\ge e+\lfloor\log_p(k+1)\rfloor$. Write $s=v_p(N)$. For $1\le r\le p^s$, the factor $\binom{N-1}{r-1}$ is a $p$-adic unit, so $v_p\binom Nr=s-v_p(r)$. First exclude $p^s\le k+1$ using $r=p^s$. Then take the largest power of $p$ in the range.
+
+At half duty and $k=5$, the minimum is $48$ slots. The divisibility condition leaves $8,16,24,32,40$ below $48$. For each candidate the exact computation splits the indices into halves and represents a subset by its six integer power sums. Enumerate and sort all right-half sums, then check each left-half subset for the required complement. There are no matches at any of the five lengths. For $48$ slots use positive centered indices $1,3,\ldots,47$ and activate $\{1,3,9,11,13,19,31,33,37,39,41,43\}$ and their negative reflections. Symmetry cancels the odd moments. The selected positive-side sums of degrees zero, two, and four are $12,9212,12721772$, exactly half the full positive-side sums.
+
+Replay the integer exclusions and witness from the repository root.
+
+```sh
+c++ -std=c++20 -O2 books/omega-unification/replay/half-duty-five-moment-certificate.cpp -o /tmp/half-duty-five-moment
+/tmp/half-duty-five-moment
+```
+
+### Can smooth turns preserve the same-endpoint measurement rates? {#ou-forward-clock-lorentz-smooth-routes}
+
+`MODEL / ARGUED` Parameterize by $\tau=s+t$ and put $a=ds/d\tau$, so the other velocity component is $1-a$. On a span of radius $r$ around a turn, join $a_-$ to $a_+$ using the integral $H$ of a smooth even kernel. Since $H(-x)=1-H(x)$, the $s$ displacement is still $r(a_-+a_+)$, and the $t$ displacement is preserved as well. The transition joins smoothly to the constant velocities. Both coordinates remain monotone within the rectangle defined by the span endpoints.
+
+The endpoint increment $z(\tau)\,d\tau$ is unaffected. For $x=a(1-a)$ the directional residual is $G_x=z(\sqrt{1+2dwx/z}-1)$. Its derivative $dw/\sqrt{1+2dwx/z}$ is at most $2d$. A route with $J$ turns therefore changes its reading by at most $CdJr$. Choose disjoint smoothing spans so the total change for either pair is of the same order as the observation tolerance $\eta$. The two comparisons then attain the original error orders. The normalized velocity derivative of the smoothed path is $O(1/r)$ in each turn span.
+
+The scalar binary gate also admits a smooth selector with the same linear moments. Let the gate have $k+1$ distinct switches $a_i$, with jump signs $\sigma_i$. Smooth with an even kernel of half-width $\delta$ and allow the centers to move to $r_i$. The contribution of switch $i$ to moment $j$ becomes $\sigma_i(1-\mathbb E(r_i+\delta Z)^{j+1})/(j+1)$, where $Z$ has the even kernel density. This formula is polynomial in the centers and even in the width. At $\delta=0$ its derivative in the centers is a signed Vandermonde matrix. The implicit function theorem moves each center of a fixed gate by $O(\delta^2)$ to keep moments through degree $k$ exact. These are the linear moments of the scalar selector.
+
+### Can direction moments allow wider smooth turns? {#ou-forward-clock-lorentz-smooth-direction-moments}
+
+`MODEL / ARGUED` For the long comparison, write the directional residual as $G_x=dwx+d^2H_x$, with $H_x$ uniformly bounded on the parameter range. To keep the smoothing effect at the second-order scale, match the moments of $x=a(1-a)$ through degree $k$ exactly between the two routes in each cell.
+
+First choose an even binary gate. On the positive half, match only the even moments. The substitution $y=t^2$ gives the ordinary moment problem with positive measure $dy/(2\sqrt y)$ and $\lfloor k/2\rfloor+1$ interior switches. Use controls satisfying $a(-t)=1-a(t)$. Each coordinate advances by half the cell width and $x$ is even. Smooth the interior turns and bring both controls to $(1/2,1/2)$ at the cell ends with all higher derivatives zero there. The cells join smoothly, including when the sign weight swaps their two paths.
+
+Let $\delta$ be the normalized turn half-width. The even moments of the direction contrast have a polynomial extension in the positive switch centers and $\delta$. At $\delta=0$ the center derivative columns are $2x_2\sigma_i(1,r_i^2,\ldots,r_i^{2\lfloor k/2\rfloor})$, where $\sigma_i$ is the right-minus-left jump. The implicit function theorem moves the centers by $O(\delta)$ to preserve the exact moments. The modified control differs from the original only on $O_k(\delta)$ times the cell length.
+
+To compare the smooth and original designs, subtract the degree-$k$ Taylor polynomial of $w$ within each cell. Both direction contrasts kill its moments, so $dwx$ contributes only the local remainder. Integrate $d^2H_x$ over the modified part. For total width $h$ and maximum cell length $h/m$, the normalized change is $O_k\bigl(\delta[1+(L/d)(h/m)^\beta]\bigr)$. Taking $m=\lceil d^{-1/\beta}\rceil$ allows a relative turn width of order $Lh^\beta$ at the original accuracy.
+
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` Use the [right-join routes on the regular section of the minimal arc body](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock). Let the forward clock integrate the one-form $\omega=A\,dx+B\,d\varphi$, and let $K=B_x-A_\varphi$ have Lipschitz constant at most $L>0$ in coordinate distance. Each trial returns the reading on a one-join route minus the reading on a two-join route with the same endpoints, to absolute error at most $\delta>0$. The error may take any value within this bound on each trial.
