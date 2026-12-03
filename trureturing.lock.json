@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "48408f54fb6b01bbefa40233067ce49996163c95",
-  "pinned_at": "2026-12-03T13:28:30Z",
+  "commit": "0697ffb173c49c6913e4ef737ae8d36384513c15",
+  "pinned_at": "2026-12-03T14:06:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1596,6 +1596,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered",
+      "kind": "theorem",
+      "statement_id": "sha256:c38a990828e2bdcf35ded3c92e07d42abcd3a1a376fa12dabe8513dc80c9a173",
+      "line": 146,
+      "signature": "theorem three_anchored_optima_strictly_ordered {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ 1) {z w : ℝ × ℝ} (hz : 0 < z.1 ∧ z.1 < z.2 ∧ z.2 ≤ 1) (hw : 0 < w.1 ∧ w.1 < w.2 ∧ w.2 ≤ 1) : let costS (p : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.eventually_lower_of_bounded_polynomial",
@@ -1665,7 +1678,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:263c3c7d71ce57ce82a1e3ed749503ec564f2ab8763a32af244c3299fd0d1e01",
+      "statement_id": "sha256:e18a2711c03149f527a1ba648a8889b2e530a73cbb826ff651f6a3123ce5cc34",
       "line": 154,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
