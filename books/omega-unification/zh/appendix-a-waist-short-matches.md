@@ -733,3 +733,21 @@ $$\operatorname{Res}\left(h_i(z),[x^{m_i/2}]F(\varepsilon+x,z)\right).$$
 python3 books/omega-unification/replay/waist-three-six-cover-hensel.py
 python3 books/omega-unification/replay/waist-three-six-kummer-support.py
 ~~~
+
+#### 两个处处局部可解的四次扭曲 {#ou-waist-three-six-kummer-adelic-first}
+
+对于目标 4 的两个中段符号，四次 Kummer 覆盖的 $(-1,-1)$ 扭曲在 $\mathbb Q$ 的每个位置都有点。对同一对扭曲符号的四条选定曲线，有限素数重放均验证至 $9\,253\,764$。
+
+小素数例外约化沿用前文重缩放的剩余球。对 $20\,000$ 以上的素数，取正整数 $x$，将外坐标特化为 $a=(1-x^2)/(1+x^2)$。重放保存特化多项式的单根 $b$，核对 $b\ne\pm1$、$(1-b)/(1+b)$ 为非零剩余平方以及 $1+x^2\not\equiv0$。固定 $x$，由 Hensel 提升 $b$ 及这个平方根。含小素数重放在内，截至所述上界一共核验 $618\,302$ 个素数。实点来自所选认证弧的严格锐角盒。
+
+代入 $a=(1-x^2)/(1+x^2)$、$b=(1-y^2)/(1+y^2)$ 后的本原模型为 $P(x,y)$，双次数为 $(40,40)$，且对两个变量各自为偶。对于次数至多 $(39,40),(40,39)$ 的 $G,H$，闭形式方程 $P(G_y-H_x)-GP_y+HP_x=0$ 按两个反射分成四个块。$x^iy^j\,dx$ 与 $x^iy^j\,dy$ 的特征分别为模二的 $(i+1,j)$ 与 $(i,j+1)$。按 $(0,0),(0,1),(1,0),(1,1)$ 排序，四块的列数为 $840,820,820,800$，在相应整子式的素因子之外认证秩为 $839,820,820,800$。在特征超过上界时，每个重数为 $m$ 的不同不可约因子 $h$ 给出独立的闭形式 $dh/h^k$，其中 $1\le k\le m$。在每个因子处，最高极点的系数可单独检出，因为某个偏导模 $h$ 非零。乘 $P$ 后，其分子符合上述次数界。故核维数至多一保证约化几何整，常数约化也因有更多闭形式而排除。
+
+对目标 4 的负中段符号，在模 $1\,000\,003$ 下用两种行序选取每块的两个整极大子式。去除截至上界的素因子后，各块子式的最大公因数依次为 $49446253^9,49446253^9,49446253^{17},49446253^{19}$。目标 4 的两个外因子由 $a\mapsto-1/a$ 互相变换。作扭曲代换后，在代数闭包上的对应变换为 $x\mapsto i/x$。在任意奇特征中这是一个射影变换，其中 $i^2=-1$。对本原多项式的精确比较核对了代换，故两种约化的几何整性相同。在例外素数 $49446253$，两种符号均取 $x=1$ 得单根证书。负号用 $b=3935042$，正号用 $b=40111802$。
+
+其余更大素数的约化几何整。设光滑正规化的亏格为 $g$，算术亏格至多为 $39^2=1521$。一个 delta 不变量为 $d$ 的奇点，上方至多有 $d+1\le2d$ 个几何正规化点。故约化的光滑有理点数至少为 $p+1-2g\sqrt p-2(1521-g)$。当 $p>(2\cdot1521)^2=9\,253\,764$ 时该式为正。光滑射影剩余点在相应仿射图内由 Hensel 提升。目标 4 的两个扭曲完成了局部检验，其全局有理点仍未判定。
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-cover-prime-sweep.py <certificate-directory> --start 103
+python3 books/omega-unification/replay/waist-three-six-cover-geometric-reduction.py --target 4 --sign -1 --checkpoint-dir <minor-directory>
+python3 books/omega-unification/replay/waist-three-six-cover-large-primes.py <minor-directory> <result.json> --target 4 --sign -1 --require-all
+~~~
