@@ -578,3 +578,36 @@ $$
 $$
 
 [带外尺度、最少次数及最坏误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291640183)
+
+## 原生门报告的误差与兼容高度 {#ou-fiber-clock-inversion}
+
+取固定制备尺度 $s=\lambda/2$。四种单门设置分行读取 $uW(h)^{\mathsf T}$，其中 $u$ 是单位右相位向量。允许至多 $r$ 个准备重置边界，区段内相位固定。在互反高度 $xy=s^2$ 上，$W$ 的两坐标幅值为 $k,j>0$，第一坐标反号。对实际零点，以经典 RH 为条件。 [四次共同相位读数](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)
+
+### 闭误差预算怎样改变有记录边界的最少曝光数？ {#ou-fiber-reset-adaptive-noise}
+
+对已知的互反高度对，记列幅值 $a=\max(k,j)$，$b=\min(k,j)$，比值 $\rho=b/a$。在一个共同相位区段内，三次自适应曝光与四次固定曝光分别有锐误差半径
+
+$$
+E_3=\frac{b}{\sqrt{\max\{1+4\rho+5\rho^2,\ 2+8\rho^2\}}},
+\qquad E_4=\frac{ab}{\sqrt2}.
+$$
+
+三次策略先读小幅值列。首报足够远离零时，在同行改读大列。其余情况下，根据首报选择另一行的一列。两份参考读数把单位相位限制在方盒与圆周的交集。若某行所有允许相位在符号校正后都大于该行的误差阈值，同行未读的设置可使两候选的误差盒分离。临界点处，两种跨行选择都能续出使两种第三选择失效的报告。 [三次曝光的最优策略与临界见证](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291978803)
+
+若每次重置在选择下一设置前可见，允许至多 $r$ 个边界，则 $\epsilon<E_3$ 时最少最坏次数为 $2r+3$。每个中断区段至多消耗两次，最后的区段执行三次策略。若 $E_3\le\epsilon<E_4$，这个次数升至 $3r+4$。对更短序列，可分段为每段至多三次，并在每段拼接三次策略的歧义见证。四设置周期序列取 $3r+4$ 次保证留出一个读齐四项的区段。若 $\epsilon\ge E_4$，两个候选即使全程保持相位也能为每种设置各选一份共同报告，重复设置仍可得到该份报告。 [完整的闭误差计数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292195179)
+
+### 已收到的报告允许哪些高度？ {#ou-fiber-reset-height-inversion}
+
+固定一个候选高度 $h$。每次标量报告 $Y$ 给所在行的单位相位分量一个闭区间，由 $W_\ell(h)u_i\in[Y-\epsilon,Y+\epsilon]$ 计算，此处下标 $\ell$ 指所读列。若列值为零，检验报告是否在零的误差区间内。每个区段累积两行各自的区间交集 $I_1,I_2$。两者非空时，只需检验
+
+$$
+\min_{v\in I_1}v^2+\min_{v\in I_2}v^2
+\le1\le
+\max_{v\in I_1}v^2+\max_{v\in I_2}v^2 .
+$$
+
+这个检验等价于矩形和单位圆有交点。边界隐藏时，每次取最长可行前缀再重启，得到最少区段数。任何可行区段的子区段仍可行，因而延长首段后，剩余部分所需区段数至多是原数减一。每个高度只需一次扫描。有理或实代数输入时，可把所有候选区间端点的相等、平方和等于一以及列值为零的高度作为切点。所得方程次数至多八。开区间内分段判据恒定，切点单独检验。若兼容集非空，返回其两极端的中点可使最坏绝对高度误差最小。 [隐藏边界的反演和兼容集](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292195752)
+
+若角校准给出了相邻曝光之间相位二倍角的测地位移上界 $\delta_i$，候选高度的每份报告允许至多两个闭圆弧。逐次取上一组可达相位的 $\delta_i$ 邻域，再与当前报告的圆弧相交。若还可在当前间隙重置并能到达上一项，则当前报告允许的所有相位都可达。维护消耗不同重置次数时的圆弧即可判定高度。对同一无重置四曝光窗口，若三段位移预算之和是 $\Delta$，以路径中点的相位替代各曝光相位，每项读数变化至多 $2a\sin(\min\{\Delta/4,\pi/2\})$。互反高度之间的盒距离因此至少为 $\max\{0,\sqrt2\,kj-4a\sin(\min\{\Delta/4,\pi/2\})\}$。 [有界角位移的圆弧反演及误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292223210)
+
+四种设置共用同一相位且报告无误差时，四项读数恢复每个正高度。现在取逐项误差 $\epsilon>0$，在连续高度带上使用[带外尺度与交替曝光方案](#ou-fiber-clock-exposure-resets)。带上任意两高度可由一条共报链连接，链中相邻两项各有共同报告。两端高度 $x,y$ 之间的最短共报链有 $\lceil|W_j(x)-W_j(y)|/(2\sqrt2\,\epsilon)\rceil$ 步。整条链共用一份报告的充要条件是最大与最小 $W_j$ 值之差至多为 $2\sqrt2\,\epsilon$。 [共报链与传递闭包](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292223827)
