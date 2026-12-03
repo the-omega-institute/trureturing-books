@@ -386,7 +386,15 @@ Chair44 给出欧氏三维空间中独立的非周期拼砖结果。太极克莱
 
 把端点对齐、等时等长的两条腰路的共同法向装在这条对角线上，以四元数共轭施加终端自旋。两路从同一指针出发，终端指针的带符号轴向分量相同。若将二转路线校准到恰好就位，一转路线会留下角差 $\delta=2\arctan(19/180)$。在质心坐标中取 $t=x+y+z$、$w=x+\omega y+\omega^2z$，其中 $\omega=e^{2\pi i/3}$。保留深度时，首次能随转角 $\theta$ 改变的矩出现在四阶，$\mathbb E[tw^3]=-(127/280)e^{3i\theta}$。只保留各列质量时，首次出现在六阶，$\mathbb E[w^6]=(73/84)e^{6i\theta}$。在同一安装下，两种矩都能辨别这对路线。
 
-也可给两路共用一个随零点变化的安装相位 $\gamma\log 2+\beta_0$，其中 $\beta_0$ 固定。先将每种矩除以其原位值，再在同一探测标架中各取实部的符号。经典 RH 定理给出非平凡零点的实部 $1/2$。含端点的 Landau 界与零点计数给出相位等分布。按重数计入 $0<\gamma\le T$ 的零点，四阶读数的两路异号比例趋于 $3\delta/\pi$，六阶读数趋于 $6\delta/\pi$。每路单独看，两种读法的正负号比例各趋于 $1/2$。[经典 RH](ch22-s04-critical-line-and-rh.md#conj-riemann-hypothesis) · [含端点的 Landau 界](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope) · [骨架算例的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371505962)
+也可给两路共用一个随零点变化的安装相位 $\gamma\log 2+\beta_0$，其中 $\beta_0$ 固定。先将两种矩各自除以其原位值，再在同一探测标架中取实部的符号。经典 RH 定理给出非平凡零点的实部 $1/2$。含端点的 Landau 界与零点计数给出相位等分布。按重数计入 $0<\gamma\le T$ 的零点，四阶与六阶读数的两路异号比例分别趋于 $3\delta/\pi$ 与 $6\delta/\pi$。每路单看一个符号，正负号的比例各趋于 $1/2$。这是单个读数的边缘分布，下面改用同一零点的五次曝测来保留联合分布。[经典 RH](ch22-s04-critical-line-and-rh.md#conj-riemann-hypothesis) · [含端点的 Landau 界](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope) · [骨架算例的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371505962)
+
+**五次净空曝测（MODEL 算例）。** 固定中心椅的大立方体中心，将七把无修饰外椅沿各自朝外的三个坐标方向分别撤开 $1/10$ 个格长。先在有净空时设定转角，再测是否相交。允许边界接触。对于折到 $[0,\pi/3]$ 的转角 $\alpha$，中心椅在坐标方向的最大伸出量为 $2(\cos\alpha-1)/3+2\sin\alpha/\sqrt3$。这个量达到 $1/10$ 时恰可通过，再增大角度就会侵入外椅。按椅身的 $120^\circ$ 周期把角度乘三，得到通过窗半径 $r=6\arctan(\sqrt3(40-\sqrt{1428})/86)$。
+
+取约化相位 $x=3\gamma\log 2$ 和步长 $s=\pi/3$。每路在抽取任何零点之前固定安装偏移，整个样本共用这一偏移。五次曝测共享同一零点和相位零位。设 $y$ 为终端转角和安装偏移之和的三倍。若 $x+y$ 在模 $2\pi$ 的半径 $r$ 窗内，则记 $\log 2$ 位 $A=1$。四次 $\log 4$ 曝测分别检查 $2x+y+c_j$，其中 $(c_1,c_2,c_3,c_4)=(0,s,3s,4s)$。至多通过一档，记其标签为 $J$，全未通过时记 $J=0$。擦去零点和两路的试验配对后，仍保留每路 $(A,J)$ 的联合分布。
+
+在均匀相位下，容许两路安装偏移相差至多 $0.02$ 弧度时，遍历共同安装角与允许的相对偏移，两份联合分布的最小总变差约为 $0.006262615$。容许偏移首次增至 $\delta-\frac23(s/2-r)\approx0.039277141$ 弧度时，可取两路的 $y$ 为 $s-3r$ 与 $-r$。此时两路在 $A=1$ 的窗内都有等长的 $J=1$ 子窗，其余三档的子窗为空。边缘分布也相同，所以两份联合分布完全一致。若两路仍按同一零点与同一相位零位配对，$\log 2$ 位在约 $16.33\%$ 的相位上不同。安装偏移差达到 $\delta$ 时才可抵消相对转角，使同一输入下的五个位逐次一致。[净空阈值、总变差与配对复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7386630579)
+
+为量化有限高度误差，在 $X=8^m$ 处用[有符号的尖截断陆道和](https://github.com/the-omega-institute/trureturing-books/blob/2a4f27702de5e240aba07d7df2dfbbd3e799b3f6/books/omega-unification/zh/appendix-c.md#L7-L33)。RH 把零点幂和除以 $\sqrt X$ 后化为相位和，主项为 $-T\log 2/(2\pi\sqrt X)$。在 $1\le m\le M=\lfloor\log T/(3\log2)\rfloor$ 上以 $1/m$ 加权，主项合计为 $O(T)$，余项合计为 $O(\sqrt T(1+\log T)^3)$。除以按重数计的零点数 $N(T)\asymp T\log T$，Erdős–Turán 界给出的区间误差为 $O(1/\log T)$。每个记录事件只用有界个相位区间，故同一估计对所有固定安装角一致，也适用于最小总变差。
 
 第三张卡展示无修饰椅的组装。完整实验室逐格核对覆盖。
 

@@ -837,6 +837,8 @@ $$
 
 `ARGUED` 令两个区间和同时取边界值得到六步候选。`CERT` 整数区间给出根的夹定、全域盒覆盖及剩余小盒上的严格导数符号。`ARGUED` 这些包围与沿水平集的比较共同给出全局下界。 [推导与计算](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-six-minimum)
 
+[有限短角下的精确钟差极小值](appendix-d-short-orthogonal-clock-finite.md)
+
 ## 每个连续子区间都能等绝对钟的最长路径 {#ou-projective-contiguous-five-leg-bound}
 
 `ARGUED` 取 $S^3$ 上依次采用急弧提升的路径 $q_0,\ldots,q_m$，记 $a_i=q_{i-1}\cdot q_i$ 并要求 $0<a_i<1$。要求每处局部转角为直角，并且每个连续子路径的端点绝对重叠等于相邻重叠的乘积。这样的路径最长有五条腿。这里用绝对重叠扩展了[有向连续乘积比较](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)。

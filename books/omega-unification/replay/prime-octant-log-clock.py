@@ -2461,6 +2461,7 @@ def verify_poisson_reference(first, gamma):
     verify_prime_threshold_jump(gamma, mass, (1-noise)/gain)
     verify_prime_window_moments(gamma, mass, (1-noise)/gain)
     verify_rational_octant_stations(gamma, mass, (1-noise)/gain)
+    verify_aperture_gains(gamma, (1-noise)/gain)
     print("Full-spectrum response", full.str(13), "first-zero mixture threshold", fraction.str(9))
 
 
@@ -2659,6 +2660,156 @@ def verify_rational_octant_stations(gamma, mass, threshold):
     assert arb("-0.169919") < phase < arb("-0.169918")
 
 
+def verify_inherited_apertures(children):
+    """Certify the sharp cell delays and one common rational angle in all 64 cells."""
+    from itertools import combinations, permutations
+    from flint import fmpz_mat
+
+    # Local nonnegative coefficients for one representative of each axis-permutation orbit.
+    rays = {
+        (0, 0, 0): ((223, 68, 1), (22, 1, 7)),
+        (0, 0, 1): ((41, 125, 40), (3, 0, 70)),
+        (0, 0, 3): ((5, 123, 69), (2, 9, 41)),
+        (0, 1, 0): ((0, 28, 1), (23, 48, 235)),
+        (0, 1, 1): ((41, 188, 4), (4, 7, 14)),
+        (0, 1, 2): ((1, 0, 0), (0, 0, 1)),
+        (0, 1, 3): ((76, 7, 0), (11, 11, 69)),
+        (0, 3, 0): ((0, 1, 0), (1, 7, 13)),
+        (0, 3, 1): ((8, 31, 0), (13, 13, 46)),
+        (0, 3, 3): ((0, 1, 0), (21, 45, 89)),
+        (3, 0, 0): ((17, 87, 13), (7, 8, 18)),
+        (3, 0, 1): ((123, 1519, 161), (8, 64, 241)),
+        (3, 0, 3): ((17, 169, 53), (15, 5, 41)),
+        (3, 3, 0): ((17, 55, 3), (17, 6, 30)),
+        (3, 3, 3): ((53, 5, 13), (1, 13, 5)),
+    }
+    diameters = {}
+    child_matrices = {}
+    pivot_types = []
+    for word, ray_pair in rays.items():
+        for perm in permutations(range(3)):
+            suffix = tuple(3 if digit == 3 else perm[digit] for digit in word)
+            if suffix in diameters:
+                continue
+            matrix = children[suffix[0]] * children[suffix[1]] * children[suffix[2]]
+            gram = matrix.transpose()*matrix
+            squared_cosines = [Fraction(int(gram[i,j])**2, int(gram[i,i]*gram[j,j]))
+                               for i,j in combinations(range(3),2)]
+            diameters[suffix] = min(squared_cosines)
+            child_matrices[suffix] = matrix
+            minors = []
+            for pivot in range(3):
+                i,j = sorted({0,1,2}-{pivot})
+                minors.append(int(gram[pivot,pivot]*gram[i,j]-gram[pivot,i]*gram[pivot,j]))
+            pivot_types.append(min(minors))
+            coefficients = fmpz_mat([[v[perm.index(i)] for v in ray_pair] for i in range(3)])
+            assert min(coefficients.entries()) >= 0
+            pair = matrix*coefficients
+            products = pair.transpose()*pair
+            assert products[0,1] > 0
+            assert 126*products[0,1]**2 == 121*products[0,0]*products[1,1]
+    assert set(diameters) == set(product(range(4), repeat=3))
+    widest, tightest = min(diameters.values()), max(diameters.values())
+    assert widest == Fraction(81,100) and tightest == Fraction(121,126)
+    assert {w for w,v in diameters.items() if v == widest} == {
+        (i,i,j) for i in range(3) for j in (i,3)}
+    assert {w for w,v in diameters.items() if v == tightest} == set(permutations(range(3)))
+    assert [sum(x>0 for x in pivot_types), pivot_types.count(0), sum(x<0 for x in pivot_types)] == [25,15,24]
+
+    verify_fixed_pivot_readouts(child_matrices)
+    print("Inherited apertures",widest,tightest,"64 exact rational common-angle pairs")
+
+
+def verify_fixed_pivot_readouts(cells):
+    """Test exact shared readout and enclose a forbidden target in all 64 closed cells."""
+    target = Fraction(7, 256)
+    gain = 2 * arb(2).log() / (arb(263) / 256).log()
+    planes = {
+        (1, 1, 1): ((1, 0, 0), (0, 0, 1)),
+        (0, 1, 1): ((0, 0, 1), (1, -1, 0)),
+        (0, 1, 2): ((2, -3, 0), (3, 2, -13)),
+    }
+
+    def dot(left, right):
+        return sum(x*y for x,y in zip(left, right))
+
+    signatures = []
+    for word, (u, v) in planes.items():
+        pivot = tuple(int(cells[word][i, 1]) for i in range(3))
+        assert dot(pivot, u) == dot(pivot, v) == dot(u, v) == 0
+        a, b = dot(u, u), dot(v, v)
+        residues = {(a*x*x + b*y*y) % 128 for x in range(128) for y in range(128)
+                    if (x | y) & 1}
+        classes = set()
+        for residue in residues:
+            power = residue & -residue
+            assert power and 8*power <= 128
+            classes.add(((power.bit_length()-1) % 2, (residue // power) % 8))
+        signatures.append(classes)
+    assert signatures[0] & signatures[1] == {(0, 1), (1, 1)}
+    assert signatures[2] == {(0, 3), (0, 5), (1, 3), (1, 5)}
+    print("Fixed-pivot dyadic square classes for 111, 011, 012:", [sorted(s) for s in signatures])
+
+    farthest = {}
+    brackets = {bits: [] for bits in (12, 18, 24)}
+    for word, matrix in cells.items():
+        gram = matrix.transpose() * matrix
+        norm = int(gram[1, 1])
+        edges = []
+        for j in (0, 2):
+            mixed = int(gram[1, j])
+            discriminant = norm * int(gram[j,j]) - mixed**2
+            edges.append((Fraction(discriminant, mixed**2), discriminant, mixed))
+        farthest[word], discriminant, mixed = max(edges)
+        assert farthest[word] > target
+        for bits, pairs in brackets.items():
+            denominator = 2**bits
+
+            def squared_tangent(m):
+                return Fraction(discriminant * m**2, (norm*denominator + mixed*m)**2)
+
+            lo, hi = 0, 1
+            while squared_tangent(hi) < target:
+                hi *= 2
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                if squared_tangent(mid) < target:
+                    lo = mid
+                else:
+                    hi = mid
+            lower, upper = squared_tangent(lo), squared_tangent(hi)
+            assert lower < target < upper
+            pairs.append((lower, upper))
+    assert min(farthest.values()) == Fraction(1, 27)
+    assert {w for w in cells if farthest[w] == Fraction(1, 27)} == {(0,1,2), (2,1,0)}
+    print("Fixed-pivot minimum farthest-vertex squared tangent:", min(farthest.values()))
+    print("Calibrated gain at 7/256:", gain.str(14))
+    error_bounds = {12: "0.000471", 18: "0.00000622", 24: "0.00000008411"}
+    for bits, pairs in brackets.items():
+        assert len(pairs) == 64
+        # The logarithm is increasing. These two endpoints bound all 64 brackets.
+        ends = (min(low for low, high in pairs), max(high for low, high in pairs))
+        ratios = [(1 + r) / (1 + target) for r in ends]
+        errors = [abs((arb(q.numerator) / q.denominator).log()) * gain/2 for q in ratios]
+        max_error = errors[0].max(errors[1])
+        assert max_error < arb(error_bounds[bits])
+        print("Dyadic edge parameter:", bits, "fractional bits; maximum endpoint error:",
+              max_error.str(14))
+
+
+def verify_aperture_gains(gamma, threshold):
+    """Use the first crossing of the first-zero-only response."""
+    first_crossing = (1-threshold).acos()/gamma
+    broad = (arb(10)/9).log()
+    narrow = (arb(126)/121).log()/2
+    assert first_crossing < arb("0.15256548578")
+    assert arb("1.37446") < first_crossing/broad < arb("1.37448")
+    assert arb("7.15286") < first_crossing/narrow < arb("7.15288")
+    assert arb("6.57880") < arb(2).log()/broad < arb("6.57882")
+    assert arb("34.23678") < arb(2).log()/narrow < arb("34.23681")
+    print("First compatibility gains", (first_crossing/broad).str(10), (first_crossing/narrow).str(10))
+
+
 def verify_common_drift(outputs, markers, pairs):
     """Certify the exact ray margins after two bracketed scalar references."""
     from flint import fmpq_poly
@@ -2773,6 +2924,7 @@ def verify_frame_signals():
     center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
     children = corners + [center]
     verify_registered_ray_gaps(children)
+    verify_inherited_apertures(children)
     counts = Counter()
     mixed_minors = {}
     for word in product(range(4), repeat=3):

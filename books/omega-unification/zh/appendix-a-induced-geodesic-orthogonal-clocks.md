@@ -279,6 +279,9 @@ $$
 `ARGUED` 双曲正弦严格凸，等分 $S$ 时读数最小。正份额下 $\sinh(u+v)>\sinh u+\sinh v$，故读数严格小于 $1$。把钟份额向一段连续集中，读数趋向 $1$，途中取得每个中间值。因此 $k$ 段读数恰好填满 $[b_k(S),1)$，其中 $b_k(S)=k\sinh(S/k)/\sinh S$。由于 $\sinh x/x$ 随 $x>0$ 严格增加，$b_3(S)<b_2(S)$。在可达读数中，低于 $b_2(S)$ 的只能来自两处直角，达到或超过 $b_2(S)$ 的可来自两类路线。
 
 `ARGUED` 若给三段路线的每段加上统一下限 $s_i\ge S/4$，则每个固定的 $S$ 下都能用精确读数区分两类。凸性使三段的最大读数在分配 $(S/2,S/4,S/4)$ 或其排列处取得，且 $2\sinh(S/4)<\sinh(S/2)$，所以该最大值严格低于 $b_2(S)$。四分之一是对所有 $S$ 都有效的最小统一比例。若 $0<\lambda<1/4$，分配 $((1-2\lambda)S,\lambda S,\lambda S)$ 在足够大的 $S$ 下会越过 $b_2(S)$，因为 $1-2\lambda>1/2$。这个比例以各段的对数钟读数计。 [读数区间与四分之一界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7366590041)
+### 两种单角粗化及其输运标架 {#ou-two-coarsenings-clock-and-frame}
+
+[两种单直角粗化与标架输运](appendix-a-two-coarsenings-clock-and-frame.md)
 
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 

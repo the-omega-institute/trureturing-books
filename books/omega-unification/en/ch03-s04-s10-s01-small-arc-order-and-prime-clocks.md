@@ -837,6 +837,8 @@ At the same order, a scalar clock $-\kappa\log$ with $\kappa>0$ multiplies each 
 
 `ARGUED` Setting two block sums to their bounds gives the six-increment candidate. `CERT` Integer interval arithmetic brackets the root, covers the full domain with boxes, and bounds the derivative signs strictly on the remaining box. `ARGUED` These enclosures give the global lower bound through a comparison along a level set. [Derivation and calculation](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-six-minimum)
 
+[Exact clock minima at finite short angles](appendix-d-short-orthogonal-clock-finite.md)
+
 ## How long can every contiguous absolute clock match? {#ou-projective-contiguous-five-leg-bound}
 
 `ARGUED` Take an acute route $q_0,\ldots,q_m$ on $S^3$ in its successive acute lifts. Write $a_i=q_{i-1}\cdot q_i$ and require $0<a_i<1$. Suppose every local turn is right, and the absolute endpoint overlap of each contiguous subpath equals its product of adjacent overlaps. The longest such route has five legs. This is the absolute-overlap version of the [signed contiguous product comparison](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram).

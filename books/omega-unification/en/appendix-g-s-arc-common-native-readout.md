@@ -526,6 +526,35 @@ The [five readings](#ou-octant-positive-mass-window) can all use primitive rays.
 
 **Which right angles survive the inherited metric?** Let $B$ be the ordered column matrix of a level-three child and $G=B^{\mathsf T}B$. Map the three rays through $B$ into the parent and normalize their lengths. The corner remains right exactly when $G_{22}G_{13}-G_{12}G_{23}=0$. Of the 64 addresses, precisely `100,101,111,121,122` satisfy this condition. The minor is positive at 51 others and negative at eight. At $k=1$ the direct clock minus the sum of the leg clocks is $-\log(714/713)$ for `310` and $\log(507/506)$ for `313`. The opposite signs give two explicit observational cuts. When the local coordinates carry the original metric, the Gram matrix determines which observer still reads a right angle at this corner. [Ray construction, enumeration and error bounds](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7389031812)
 
+<a id="ou-octant-inherited-clock-aperture"></a>
+
+**How much clock gain reaches the first prime inside a child?** `MODEL / ARGUED` Take two rays in a [child with the inherited metric](#ou-octant-rational-reference-legs). The instrument reads their opening angle $\theta$ as $-g\log\cos\theta$ with gain $g>0$. For its three unit vertices $c_1,c_2,c_3$, put $\mu=\min_{i<j}c_i\cdot c_j$. The normalized inner product of any two nonnegative combinations is at least $\mu$, and a minimizing vertex pair attains equality. The largest native delay in the child is therefore $-\log\mu$. Among the 64 level-three cells, the six widest have $\mu^2=81/100$ and the six narrowest have $\mu^2=121/126$. The widest are `000,003,111,113,222,223`. The narrowest are the six permutations of `012`.
+
+| Target reading | Minimum gain in at least one level-three child | Minimum common gain attaining the target in every child |
+| --- | ---: | ---: |
+| First compatible spectral delay $s_0$ for `310/313` | $1.37446801$ | $7.15286684$ |
+| First prime delay $\log2$ | $6.57881348$ | $34.23679310$ |
+
+Each entry approximates the target delay divided by the corresponding aperture $-\log\mu$. The first-zero-only reading of the free-phase instrument first reaches the threshold at $s_0=\arccos(1-35/24)/\gamma_1$. At smaller delays the full-spectrum loss stays below $1.20889$ and the first-zero response stays below $35/24$, so every mixture is below threshold. The right column allows a different ray pair in each cell. At the critical common gains all 64 cells admit integer witnesses. For example, vertices $(4,2,1),(2,1,1)$ of the narrowest cell `012` have dot product 11 and squared norms 21 and 6. Their squared cosine is $121/126$. Boundary rays are included in this comparison.
+
+The spherical diameter in §30.7 gives $\log(1+L^{-2})$ as the widest aperture over all cells at depth $L\ge1$. The minimum gain for a fixed target delay $s>0$ is $g_L=s/\log(1+L^{-2})$, so $sL^2\le g_L\le s(L^2+1)$. For $h$ three-level frames use $L=3h$. A fixed absolute error in the native delay is multiplied by $g_L$. At the greatest opening angle $\theta_L$, the local sensitivity to an angular error is $g_L\tan\theta_L\sim\sqrt2\,sL$. The two rates refer to errors entering at different stages of the clock. [Aperture bounds, rational witnesses and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7389414488)
+
+<a id="ou-octant-rational-angle-gains"></a>
+
+**Can a child keep its memory pivot and still read the same prime clock?** `MODEL / ARGUED` Consider the 64 rational cells of the four-beat reset in §30.10. Each child inherits the parent's spherical metric. The observer uses one gain $g>0$ and reads an opening angle $\theta$ as $s=-g\log\cos\theta$. First allow each cell to choose both endpoints. Put $r=e^{2s/g}-1$. Every cell can realize the prescribed $s>0$ exactly if and only if $0<r\le5/121$ and $r$ is a sum of three rational squares. The upper bound comes from the [narrowest child](#ou-octant-inherited-clock-aperture). The sum of squares comes from $w=(A\times C)/(A\cdot C)$. Conversely, choose a nonzero rational vector $A$ perpendicular to $w$ and set $C=A+w\times A$. The resulting rays have $\tan^2\theta=|w|^2$. A rational rotation can place an attainable angle smaller than the cell diameter strictly inside the cell. Boundary vertices attain the diameter.
+
+Now keep the second vertex of each cell as its memory pivot. In just three cells, `111`, `011` and `012`, the vector $w$ must lie in three different rational planes. Their squared lengths take the forms $x^2+y^2$, $x^2+2y^2$ and $13x^2+182y^2$, respectively. For a positive value, record the parity of its exponent at 2 and the residue of its odd part modulo 8. Multiplication by a rational square preserves both entries. The three forms have no common record. At one gain, these three pivots exclude every exact shared positive delay, even with arbitrarily fine rational rays in the closed cells.
+
+Finite precision gives a measurable comparison. Set $r_0=7/256$ and calibrate $g=2\log2/\log(263/256)\approx51.38879597$. The target is the first prime delay $\log2$. Squares modulo 8 and descent at 2 exclude $7/256$ as a sum of three rational squares. Keeping each pivot fixed, two adjacent dyadic parameters on one edge bracket the target. The table bounds the absolute calibrated error of both endpoints over all 64 cells.
+
+| Fractional bits in the edge parameter | Maximum error from $\log2$ is less than |
+| ---: | ---: |
+| 12 | $4.71\times10^{-4}$ |
+| 18 | $6.22\times10^{-6}$ |
+| 24 | $8.411\times10^{-8}$ |
+
+The book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) supplies the critical-line spectrum. For zeros with $|\gamma|\le H$ and nonnegative weights summing to one, a delay error $\varepsilon$ changes the weighted cosine reading by at most $H|\varepsilon|$. This termwise estimate applies directly to the table. The prime-power weight in Landau's formula is evaluated at an exact frequency. Removing the bandwidth cutoff requires separate tail control. A §30.8 throat reset that retains the old pivot must carry its rational plane into the next frame. A reset that reselects both endpoints obeys the sum-of-squares criterion above. [Derivation and replay for all cells](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7390210053)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **With only the full endpoint available, what is the smallest average error in judging one traversal versus two?** `MODEL / ARGUED` Give each length probability $1/2$ and, conditional on length, sample gates independently and uniformly. The observer is given the complete endpoint operator, with a choice of retaining its global sign. The [ten two-step realizations of each gate](#mirror-arc-octant-each-gate-ten-two-step-words) give the following optimal error probabilities.

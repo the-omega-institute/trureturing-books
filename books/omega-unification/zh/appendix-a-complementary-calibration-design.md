@@ -761,123 +761,22 @@ $$
 
 ## 原生路径钟的有限校准与稳定性
 
-<a id="mirror-arc-hurwitz-finite-path-clock-condition"></a>
+两条等深路径是否等时，可以先比较它们的两步片段。这些判据列在原生门的路径钟附录中。
 
-**要让[六十四门](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-uniform-two-step-source)中所有同拍数、同端点的路线严格等时，需要逐条检查任意长的历史吗？** `MODEL` 用二十四个带符号赫维茨旋子作顶点。一次门从 $x$ 可到除 $-x$ 外的每个点，也可停在 $x$。规定一步计时 $W(x,y)$ 只依赖这两个标签，连续行走的计时可加。实验要求任意两个相同起终点的两步走法总计时相等。
-
-`ARGUED` 比较 $x,x,y$ 与 $x,y,y$，可知每处等待都耗同样的时间 $c$。将每一步减去 $c$ 得 $d$。比较等待和往返得 $d(x,y)=-d(y,x)$；若直边 $x\to z$ 存在，比较经 $y$ 的两步路与先在 $x$ 等待再至 $z$，得 $d(x,y)+d(y,z)=d(x,z)$。固定北极 $p$，取 $\phi(x)=d(p,x)$（$x\ne-p$）。对南极置 $\phi(-p)=d(p,t)+d(t,-p)$，其中任取 $t\ne\pm p$；两步条件保证这个值与 $t$ 无关。三角关系给出非南极端点间的边值，经过南极的边由定义和反对称性确定。于是所有可走的边都满足
-$$
-W(x,y)=c+\phi(y)-\phi(x).
-$$
-反过来，每条 $m$ 步路径的总时长都等于 $mc+\phi(\mathrm{终})-\phi(\mathrm{始})$。这给出两步实验充分且必要的理由。若还要求反向走同一条边耗时相同，顶点势只能为常数，所有边就等时。若再要求同一条边走一步与插入一次等待走两步也等时，则 $c=0$；在每步计时非负的条件下，正反两步均只能为零。比较一次与两次正交转弯时，必须明确一次转弯占用的拍长与本实验中的一步门如何对应。
-
-<a id="mirror-arc-hurwitz-finite-clock-stability"></a>
-
-**[两步等时检验](#mirror-arc-hurwitz-finite-path-clock-condition)若每次只精确到 $\epsilon$，怎样把误差传到长路线？** `MODEL` 假设相同起终点的任何两条两步路径，真实总计时之差的绝对值至多为 $\epsilon$。固定 $p$ 和一处 $t\ne\pm p$。取 $c=W(p,p)$、$\phi(x)=W(p,x)-c$（$x\ne-p$），并置 $\phi(-p)=W(p,t)+W(t,-p)-2c$。
-
-`ARGUED` 对端点均非南极的每条边，比较 $p,x,y$ 与 $p,p,y$，直接得到 $|W(x,y)-c-\phi(y)+\phi(x)|\le\epsilon$。对进入南极的非等待边，比较 $p,x,-p$ 与 $p,t,-p$，同样得到 $\epsilon$。对离开南极的非等待边，将 $t,-p,y$ 与 $t,p,y$ 比较，再用 $|W(p,t)+W(t,p)-2c|\le\epsilon$，给出 $2\epsilon$。对南极等待边，把 $p$ 与 $t$ 的等待、$t$ 与 $-p$ 的等待分别沿公共边比较，总误差至多 $2\epsilon$。故每步都满足
-$$
-|W(x,y)-c-\phi(y)+\phi(x)|\le2\epsilon .
-$$
-沿整条路相加，势差望远镜相消。一条 $m$ 步路的钟与标定值 $mc+\phi(\mathrm{终})-\phi(\mathrm{始})$ 相差至多 $2m\epsilon$，两条同端同拍路线相差至多 $4m\epsilon$。这些界直接使用两步实验的容差。
-
-<a id="mirror-arc-native-unitary-flat-transport"></a>
-
-**把[两步等时比较](#mirror-arc-hurwitz-finite-path-clock-condition)改为比较整套指针或自旋输运，还能从短路径判定所有长路径吗？** `MODEL` 每顶点的探针空间维数相同，每一步 $x\to y$ 有一个酉矩阵 $U_{xy}$。以标定的参考相位比较两条两步路线的完整乘积，从 $x$ 经 $y$ 到 $z$ 按 $U_{yz}U_{xy}$ 记。保留等待步。
-
-`ARGUED` 在参考点 $p$ 定义 $C=U_{pp}$，取 $G_x=U_{px}C^\dagger$（$x\ne-p$），故 $G_p=I$。对南极取 $G_{-p}=U_{t,-p}U_{pt}(C^\dagger)^2$，其中 $t\ne\pm p$。两步乘积相等保证它与 $t$ 无关。比较 $p,x,y$ 与 $p,p,y$，可得不涉及南极的边满足 $U_{xy}=G_y C G_x^\dagger$。进入南极的边由 $G_{-p}$ 的定义给出。比较 $t,-p,y$ 与 $t,p,y$，并用 $U_{tp}U_{pt}=C^2$，即得从南极出发的非等待边；最后用 $-p,-p,t$ 与 $-p,t,t$ 确定南极的等待矩阵。
-
-沿路径依次相乘，中间的 $G_x^\dagger G_x$ 全部消去。因此任意 $m$ 步路线从 $x$ 到 $y$ 的输运都恰为 $G_y C^m G_x^\dagger$。反过来这个形式直接通过每项两步试验。判据适用于所比较的完整算子；只读普通指针时看不见的自旋总负号，需要相干参考单独读出。
-
-<a id="mirror-arc-finite-gain-flat-clock-alias"></a>
-
-**对[两步计时](#mirror-arc-hurwitz-finite-path-clock-condition)的差值 $D$，在若干个增益上都几乎观测不到暗端口，能给 $|D|$ 一个绝对上界吗？** `MODEL` 取配对泊松零点钟，端口概率为 $p_g(D)=[1-F_\eta(gD)]/2$。每个零点有正权重。在一个非零增益上精确测得零，要求每个 $\gamma gD$ 都是整周。若 $gD\ne0$，由书中冻结的 RH 定理 [@thm-ou-ch03-imported-rh] 和[附录 C.1 的尖截断兰道和](appendix-c.md#尖截断的陆道和)，对每个固定非零整数 $k$ 取 $x=e^{|kgD|}>1$，有 $\sum_{0<\gamma\le T}e^{ikgD\gamma}=O_{k,gD}(T)$。除以按重数计的 $N(T)\sim T\log T/(2\pi)$，再用魏尔判据即得相位在圆上等分布。因此精确暗端迫使 $D=0$。
-
-`ARGUED` 现在只规定有限个增益 $g_1,\dots,g_k$ 与任意正容差。先截取有限多个零点使剩余概率质量小于容差的一半。对保留的所有数 $g_j\gamma/(2\pi)$ 同时作整数逼近，便有任意大的整数 $D$ 使全部相位同时接近整周。若这些数有共同整周期，可直接取其倍数；否则同时逼近给出无界的回归序列。截断内各暗端口概率可以任意小，尾项对每个端口至多贡献尾质量。
-
-此效应也能发生在整个带正计时的门图中。给一条原有边的时长增加 $D$，其余边共用一个正拍长。两步比较的差值只会是 $0,\pm D,\pm2D$。将原增益和它们的两倍一起纳入同时逼近，所有被测暗端口可共同小于容差，而某个真实的两步钟差仍达 $D$。有限精度固定增益的实验若要作全局计时推断，需要额外的延迟范围或另一种增益采样。
-
-<a id="mirror-arc-minimum-native-clock-comparison-bank"></a>
-
-**[六十四门的同拍等时条件](#mirror-arc-hurwitz-finite-path-clock-condition)给出了所有边的形式。究竟需要测多少个两步钟差？** `MODEL` 每条可行有向边（含等待）有一个未知实计时，允许比较两个同起终点的两步行程，每次得到一个标量差值。二十四个旋子各有二十三条出边，因此共有 $552$ 个未知量。
-
-`ARGUED` 等时模型用一个拍长 $c$ 和二十四个顶点势表示，势的共同平移无影响，故模型维数为 $24$。要在线性比较下刻画这个子空间，至少需要 $552-24=528$ 个独立钟差。即使要求每边时长非负，在严格正的常数钟附近仍可沿未受约束的方向小幅扰动。
-
-确实只需 $528$ 个。固定两极 $p,S=-p$ 与第三点 $t$。自由读取从 $p$ 出发的二十三条边，再加 $t\to S$。对其余每条边，只用下列一个同端比较：
-
-| 待定边 | 第一条两步路 | 第二条两步路 |
-| --- | --- | --- |
-| $x\to y$，两端均非 $S$ 且 $x\ne p$ | $p,x,y$ | $p,p,y$ |
-| $x\to S$，$x\notin\{p,t,S\}$ | $p,x,S$ | $p,t,S$ |
-| $S\to y$，$y\notin\{p,S\}$ | $t,S,y$ | $t,p,y$ |
-| $S\to S$ | $S,S,t$ | $S,t,t$ |
-
-按表的顺序，每个等式唯一确定一个新的边值。它们同时通过便强制所有计时符合顶点势公式，证明下界可达。各比较容差若为 $\epsilon$，[相同的分步估计](#mirror-arc-hurwitz-finite-clock-stability)给出同端 $m$ 步路线之间的 $4m\epsilon$ 上界。
-
-<a id="mirror-arc-native-address-clock-ranks"></a>
-
-**[端点钟的 $528$ 项比较](#mirror-arc-minimum-native-clock-comparison-bank)把走同一条边的不同门地址合在一起。若每个地址自带一只钟，需要多少比较？** `MODEL` 登记带符号的起始旋子 $x$ 与门地址 $g=(l,r)$，终点为 $T_gx=l x r^{-1}$。每个寄存器有 $64$ 种地址，所以总共有 $24\cdot64=1536$ 个局部时长。仍要求同拍数、同端点的所有地址历史等时。
-
-`ARGUED` 任一条有向边上，先选一个地址作代表，分别与落到同一终点的其余地址比较。若只允许两步比较，可在两路之后接同一个等待地址。把每边地址的计时合并需要 $1536-552=984$ 个独立差值。再做端点层的 $528$ 个比较，总计 $1512$。平坦计时模型仍只有 $24$ 个自由度，故在每次测一个标量线性差值的约定下，这个数恰好最小。
-
-另有一种仪器只按地址给时长 $w_g$，同一个 $g$ 在所有寄存器上读数相同。若它通过全路径比较，则 $w_g=c+\phi(T_gx)-\phi(x)$。每个 $T_g$ 都是有限集上的置换，沿它的一整条周期求和可得 $w_g=c$。反向显然成立。因此六十四个地址在该仪器下都须等时。把前面的比较限制到地址计时的 $64$ 维空间，零空间维数为一，可从中选出 $63$ 个独立比较。这两种计数对应于实验中实际登记的变量。
+- <a id="mirror-arc-hurwitz-finite-path-clock-condition"></a>[两步校准条件](appendix-g-native-clock-angles.md#native-clock-hurwitz-finite-path-clock-condition)
+- <a id="mirror-arc-hurwitz-finite-clock-stability"></a>[长路线上误差的累积](appendix-g-native-clock-angles.md#native-clock-hurwitz-finite-clock-stability)
+- <a id="mirror-arc-native-unitary-flat-transport"></a>[指针和旋量的输运](appendix-g-native-clock-angles.md#native-clock-native-unitary-flat-transport)
+- <a id="mirror-arc-finite-gain-flat-clock-alias"></a>[有限增益下的读数歧义](appendix-g-native-clock-angles.md#native-clock-finite-gain-flat-clock-alias)
+- <a id="mirror-arc-minimum-native-clock-comparison-bank"></a>[校准所有端点钟所需的比较次数](appendix-g-native-clock-angles.md#native-clock-minimum-native-clock-comparison-bank)
+- <a id="mirror-arc-native-address-clock-ranks"></a>[按地址区分路径钟](appendix-g-native-clock-angles.md#native-clock-native-address-clock-ranks)
 
 ## 原生地址相位、标号与闭路校准
 
-<a id="mirror-arc-native-address-flat-phase-characters"></a>
-
-**若六十四个地址只给一个不依赖寄存器的单位复相位，同拍同端路线的相位一致，是否也须给每个地址同一个相位？** `MODEL` 在带符号的赫维茨群 $G$ 上，每步地址 $(l,r)$ 对所有 $x$ 都用同一个 $z_{lr}$，终点为 $l x r^{-1}$。相位比较使用共同参考。对[完整的两步输运](#mirror-arc-native-unitary-flat-transport)取一维，且先对同边的地址作比较，可得 $z_{lr}=C f(l x r^{-1})/f(x)$，其中 $C$ 与 $f$ 均取单位复数，规范化 $f(1)=1$。
-
-`ARGUED` 固定右卦，把两个左卦地址对应的置换相除，得到纯左平移 $x\mapsto l_1 l_2^{-1}x$。由于每个地址在所有寄存器上给固定相位，这些平移的 $f$ 比值也与 $x$ 无关。两卦相除的结果覆盖除 $-1$ 外的全部点，生成整个 $G$。故对每个 $h$ 都有 $f(hx)=f(h)f(x)$，即 $f$ 为群特征标 $\chi$。反过来，每个这样的特征标都使起点、终点和步数分别相同的路线具有相同相位，且
-
-$$
-z_{lr}=C\,\chi(lr^{-1}).
-$$
-
-二元四面体群的交换子群为 $Q_8$，阿贝尔化为三元循环群，因此除去公共相位，恰有三种分配。三者的差异是路径端点的相位。若相位来自同一组实地址时长，并在两个比值无理的非零增益上都要求同端等深相位相同，则每项实钟差都须为零：两种增益不可能把同一个非零差值都变成整周。[实地址时钟](#mirror-arc-native-address-clock-ranks)此时必须等时。
-
-<a id="mirror-arc-random-gain-flat-clock-certificate"></a>
-
-**怎样消除[固定增益的近回归](#mirror-arc-finite-gain-flat-clock-alias)，使暗端口读数可以界定真实钟差？** `MODEL` 每次试验独立、等概率地从区间 $[0,G]$ 抽取增益，并独立抽取带泊松权的零点纵坐标。设 $\gamma_1$ 为最小正纵坐标，$\operatorname{sinc}(x)=\sin(x)/x$ 且在零处取一。对增益积分得平均暗端口率 $\bar p=[1-\mathbb E_\gamma\operatorname{sinc}(G\gamma D)]/2$。
-
-`ARGUED` 在 $0\le x\le1$ 上，正弦的泰勒上界给 $1-\operatorname{sinc}(x)\ge19x^2/120$。在 $[1,\pi]$ 上 sinc 递减，更大的 $x$ 则有 $\operatorname{sinc}(x)\le1/\pi$。结合 $|\gamma|\ge\gamma_1$ 得
-
-$$
-\bar p\ \ge\ \frac{19}{240}\min\{(G\gamma_1D)^2,1\}.
-$$
-
-若平均概率的上界 $b<19/240$，则真实钟差满足 $|D|\le\sqrt{240b/19}/(G\gamma_1)$，无须预设延迟范围。
-
-对[全部 $528$ 项两步比较](#mirror-arc-minimum-native-clock-comparison-bank)各做 $n$ 次独立试验。若所有端口全暗，而实际至少有一项 $\bar p>b$，发生这一结果的概率至多为 $(1-b)^n$：只看该项的 $n$ 次已给出此界。因此预先指定该全暗认证规则，便能控制错误认证的概率。在通过时用上式作为每项钟差容差 $\epsilon$，同端 $m$ 步路线之间的全局界为 $4m\epsilon$。
-
-<a id="mirror-arc-native-character-optimal-erased-endpoint"></a>
-
-**同端点的相位配平后，哪种观察还能识别门上采用的相位？** `MODEL` 在[六十四门的有限相干路径和](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-coherent-path-sum)里，从恒等程序出发，固定步数 $m\ge1$。等概率选取三个[地址特征标](#mirror-arc-native-address-flat-phase-characters)中的一个，标号为 $k=0,1,2$。令 $\omega=e^{2\pi i/3}$。逐步把控制投回均匀叠加，仅在每步成功时保留终态。令 $|j\rangle$ 为第 $j$ 个陪集内四个程序的归一化均匀叠加。置 $t=4^{-m}$，$a=(1+2t,1-t,1-t)/3$。特征标的乘积只取决于终点陪集，因此终态为 $\sum_{j=0}^2 b_j\omega^{kj}|j\rangle$，其中 $b=a/\|a\|_2$。按程序基底逐个计数，三个设置的分布相同。
-
-`ARGUED` 允许对一份保留终态做任意测量。三个先验相等，可对测量与猜测标签同时作循环平均而保持平均成绩。对称测量中，猜 $0$ 的效应 $E_0$ 在三维陪集基底中每个对角元都是 $1/3$，由正性可知各非对角元的绝对值至多 $1/3$。所以正确率至多 $(\sum_j b_j)^2/3$。在离散傅里叶基底上测量达到此界。于是
-
-$$
-P(\text{猜对}\mid\text{每步擦除成功})=\frac1{1+2\cdot16^{-m}},\qquad
-P(\text{每步擦除成功且猜对})=\frac1{12}.
-$$
-
-一步和两步的有条件正确率分别为 $8/9$ 与 $128/129$。每次制备都计入分母时，还要乘以擦除成功率 $(1+2\cdot16^{-m})/12$。这个约定把投影失败的试验计为未获得识别结果。
-
-<a id="mirror-arc-hurwitz-minimum-interior-relabels"></a>
-
-**在[带符号的二十四个旋子](#mirror-arc-hurwitz-finite-path-clock-condition)上，两条同端点、同为 $m$ 步的路线最少经几次局部替换才能相互变换？** `MODEL` 每次只换一个内点，并保持左右相邻的两步均可执行。令 $c_i=(-1)^i x_i$，则原规则 $x_{i+1}\ne-x_i$ 正好变成相邻颜色不同。记两条颜色序列为 $a,b$，$D$ 是取值不同的内点集。若相邻两位置的颜色恰好对调，即 $a_i=b_{i+1},\ a_{i+1}=b_i$，便把它们连成一条互换边。设 $\nu$ 是接触每条互换边所需的最少内点数。
-
-`ARGUED` 最少替换次数恰为 $|D|+\nu$。每个不同的内点必须更改；在原本对调的一对中，先动者无法立即改成目标色，故至少有一端需要经过临时色。所有多走一步的点必须覆盖互换边。为达到下界，先把最小覆盖中的点各换一次临时色，避开该点自身的初色与目标色，以及两个邻点的初色、目标色、当前色。二十四种颜色足够。然后规定：若某邻点的当前色挡住本点的目标色，就让邻点先动。沿一条线，这些先后关系形成环只可能是相邻两点互相等待。原有此类边已被临时色打断，也没有引入新的互等。按剩余先后关系逐点换成目标色即完成变换。
-
-有 $m-1$ 个内点时，最坏替换次数为 $(m-1)+\lfloor(m-1)/2\rfloor$。选内点序号的偶数位就能覆盖每条互换边；两个未在端点出现的颜色交替排满内点，再整体互换，达到该数。若每次合法两步替换引起的总钟差至多为 $\epsilon$，则两条指定路线的钟差至多为 $(|D|+\nu)\epsilon$。替换计数是精确的；由三角不等式得到的计时上界还取决于不同局部误差能否同向累积。
-
-<a id="mirror-arc-native-fractional-clock-gate-law"></a>
-
-**一次均匀采样六十四门的更新，能否在相同端点读数下细分成两个半拍？** `MODEL` 在[射影旋子程序](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-coherent-path-sum)的十二个标签上，把输入记为 $x\in A_4$，$H$ 为克莱因四元子群。此实验经典抽取门地址。八个三爻旋子均匀填满 $A_4/H$ 中两个非恒等陪集。给定拍长 $t>0$，以总概率 $s_t=(1+2\cdot4^{-t})/3$ 在左右陪集相同的三十二个地址中均匀抽取，余下概率在另外三十二个地址中均分。
-
-`ARGUED` 对每个输入，输出 $l x r^{-1}$ 在给定终点陪集内均匀。固定左右陪集及一个右旋子时，左旋子遍历四个标签就遍历整个终点陪集。商群上的位移概率为 $s_t,(1-s_t)/2,(1-s_t)/2$。因此转移矩阵 $K_t$ 的三个商群傅里叶乘子是 $1,4^{-t},4^{-t}$，每个陪集内的零和分量均被消去。正拍长上精确有 $K_tK_u=K_{t+u}$。特别地，整拍 $s_1=1/2$ 恢复均匀六十四门，两个 $s_{1/2}=2/3$ 的半拍给出完全相同的终点转移矩阵。
-
-在只读三个陪集的层面，$t\downarrow0$ 时转移趋于恒等，连续时间生成元的非对角元为 $(\log 4)/3$，对角元为 $-2(\log 4)/3$。在十二标签层面，正拍长无论多短，都在起点陪集内部均匀化，零时右极限是陪集平均投影。任一从十二维恒等矩阵连续出发的齐次有限状态马尔可夫半群，在有限时刻都是可逆的矩阵指数，而原整拍转移的秩只有三。这里的半拍由地址概率定义；把它与一次空间正交转向对应，仍需指定转向协议。
+- <a id="mirror-arc-native-address-flat-phase-characters"></a>[端点相位与地址标号](appendix-g-native-clock-angles.md#native-clock-native-address-flat-phase-characters)
+- <a id="mirror-arc-random-gain-flat-clock-certificate"></a>[随机增益和钟差](appendix-g-native-clock-angles.md#native-clock-random-gain-flat-clock-certificate)
+- <a id="mirror-arc-native-character-optimal-erased-endpoint"></a>[从端点读出地址相位](appendix-g-native-clock-angles.md#native-clock-native-character-optimal-erased-endpoint)
+- <a id="mirror-arc-hurwitz-minimum-interior-relabels"></a>[路径中间标号的最少改动](appendix-g-native-clock-angles.md#native-clock-hurwitz-minimum-interior-relabels)
+- <a id="mirror-arc-native-fractional-clock-gate-law"></a>[把一次更新分成两个半拍](appendix-g-native-clock-angles.md#native-clock-native-fractional-clock-gate-law)
 
 ## 半拍门与连续标记
 
@@ -974,3 +873,99 @@ $$
 确实，所有非零自变量都满足 $0<g_n|S_n|\le b/\log n$，因而可以一致使用尖点式 $1-F(x)\sim c|x|\log(1/|x|)$。中心极限定理与有界二阶矩给出 $\mathbb E|S_n|/\sqrt n\to1/\sqrt\pi$。把对数拆成 $\log[1/(g_n\sqrt n)]+\log(\sqrt n/|S_n|)$；后一项乘以 $|S_n|/\sqrt n$ 的绝对平均有界，前一项与 $(\log n)/2$ 等价。由此得到第一式，再用总期望得到第二式。
 
 若每个小拍重新独立抽零点，$N_n$ 反而趋于均值 $cb/2$ 的泊松分布。共用同一零点时，总触发均值由越来越少、每次触发越来越密的行程承担。对任一介于零与一的末端计数，共用零点的策略与完全不标记的策略只会在 $N_n>0$ 的行程上产生差别，故总体概率差至多为上述趋零的概率。
+
+## 共享零点钟与有限记忆
+
+<a id="mirror-arc-zero-clock-finite-memory-blocks"></a>
+
+**每次都重新取零点与[整趟共用一个零点](#mirror-arc-shared-zero-clock-clustered-cuts)之间，可以直接按记忆长度标定吗？** `MODEL` 把 $n$ 个小拍分成长度相同的区块，每块有固定的 $m$ 个小拍，$m\mid n$。每块独立抽一次完整谱的零点纵坐标，块内给定它之后，各触发独立。取 $g_n=b/(n\log n)$，每次触发都在同一陪集基底上作正交标记，并忽略记录。观察三陪集空间中全部地址投影成功的分支。
+
+`ARGUED` 若 $S_m$ 是 $2m$ 个公平 $\pm1/2$ 变量之和，则一块至少触发一次的概率是 $p_m=\mathbb E[1-F(g_nS_m)]$。固定 $m$，用完整谱尖点和二项式给出
+
+$$
+n p_m\longrightarrow cb\,\mathbb E|S_m|,\qquad
+\mathbb E|S_m|=m\binom{2m}{m}4^{-m}.
+$$
+
+后一式可将二项和按 $S_m$ 正负对称后，把 $j\binom{2m}{m+j}$ 写成两个相邻二项系数之差再求和。整拍中，有触发的区块数趋于均值为 $\kappa_m=cb\binom{2m}{m}4^{-m}$ 的泊松分布，尽管所有触发信号的总均值仍趋于 $cb/2$。
+
+区块内只要存在一次标记，忽略各步 $O(m/n)$ 的门演化后，所有标记合起来都等于一次对角投影 $\mathcal D$，因为 $\mathcal D^2=\mathcal D$。有标记区块的概率是 $O(1/n)$，因此这一近似对单块平均演化的误差为 $O(n^{-2})$，常数可依赖固定的 $m$。未标记区块按长度 $m/n$ 的相干门演化，从而连续观察方程中的强度正好是 $\kappa_m$。先对每个固定 $m$ 作细分极限，再令 $m$ 增加，有 $\kappa_m\sim cb/\sqrt{\pi m}$。同一零点留在观察者时钟中越久，独立起作用的记忆标记就越稀疏。
+
+## 素数喉道的分母间隔与端点观测
+
+<a id="mirror-arc-klein-throat-prime-denominator-gap"></a>
+
+**允许任意插入[咽喉翻转](#mirror-arc-prime-throat-signed-octant-word)，能否替代可生成性沙盘里缺少的素数弧？** `MODEL` 从整数四元数 $q=1$ 出发。每个素数步用 §30.6 的六个范数五旋子之一左乘，其他步骤可任选 $J(q)=\bar q i$ 或整数坐标的带符号置换。以霍普夫方向 $H(q)=qi\bar q/\|q\|^2$ 读终点。目标是沙盘中的 $T=(3,4,12)/13$。[§30.6 正文](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md) · [素数旋子与目标的沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js)
+
+`ARGUED` 用过 $d$ 个素数步后，$q=(w,x,y,z)$ 仍为整数，模方为 $n=5^d$，独立于其间的翻转与拼接次序。故 $H(q)=(A,B,C)/n$，其中
+
+$$
+A=w^2+x^2-y^2-z^2,\qquad B=2(xy+wz),\qquad C=2(xz-wy).
+$$
+
+因 $13\nmid n$，无法精确达到 $T$。还可给出定量检验：$A$ 为奇数，$B,C$ 为偶数，故正整数 $13n-3A-4B-12C$ 至少为二。两个方向都是单位矢量，因此
+
+$$
+\|H(q)-T\|\ge\frac{2}{\sqrt{13\cdot5^d}} .
+$$
+
+这是固定素数步数的弦距下界，随深度增加趋于零。若两个候选读数的欧氏误差都至多为 $\varepsilon<1/\sqrt{13\cdot5^d}$，两个误差球便分离。开放范数十三的旋子 $(2,2,-1,2)$ 后，从起点一步就有 $H=T$。改变中途观察的符号和开放一种新的素数生成元，对精确可达性产生的效应可以由这个目标直接区分。
+
+<a id="mirror-arc-norm-five-dense-two-axis-approximation"></a>
+
+**没有范数十三的弧，探测器能分辨多小的空缺？** `MODEL` 沿用[分母为十三的靶方向](#mirror-arc-klein-throat-prime-denominator-gap) $T=(3,4,12)/13$。把 §30.6 的范数五旋子 $1+2i$ 与 $1+2k$ 作用在 Hopf 方向上，所得分别是绕 $x$ 轴和 $z$ 轴的旋转 $R_x(\alpha),R_z(\alpha)$，其中 $\cos\alpha=-3/5,\ \sin\alpha=4/5$。沙盘也给出两者的逆。取初始方向 $e_x$。[§30.6 沙盘的六个旋子](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L188)
+
+`ARGUED` 若 $\alpha/(2\pi)$ 为有理数，则 $2\cos\alpha=-6/5$ 是有理代数整数，矛盾。因此整数倍的 $\alpha$ 在圆周上稠密。只需允许两段旋转 $R_x(m\alpha)R_z(n\alpha)e_x$，两个角便各自可逼近任意角。连续映射 $(a,b)\mapsto(\cos b,\sin b\cos a,\sin b\sin a)$ 覆盖整个单位球面，故这些两段指令的终点也在球面上稠密。对本例可取 $\cos b=3/13,\ \sin b>0$ 及 $\tan a=3,\ 0<a<\pi/2$。
+
+有限步实验同时保留精确分母障碍。例如依次左乘 $1+2j,1+2j,1-2k$ 得 $q=(-3,8,4,6)$，其 Hopf 方向为 $(21,28,120)/125$，到靶的弦长平方为 $4/325$。任给正的测量容差，总有一个有限的范数五指令使距离小于该容差；每一个这样的指令又都留下严格正的距离。加入范数十三的旋子可将距离一次降到零。稠密性论证给出存在性，达到给定容差所需的最短指令长度仍是单独的定量问题。
+
+<a id="mirror-arc-identical-endpoint-midpoint-window"></a>
+
+**两条路线对每个终点窗口都等价，赤道上的同一扇窗还能看出先后吗？** `MODEL` 沿用[子午面指令](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-prime-eight-meridian-words)，令初值 $z=1$，$A(z)=(1+2i)z/\sqrt5$，$J(z)=i\bar z$。每条指令各占四分之一全局比较预算。比较两张按执行顺序书写的表 $J,J,A,A$ 与 $A,A,J,J$，只在全局预算 $1/2$ 处额外读取一次 $I(z)=(\operatorname{Re}z)^2/|z|^2$。该模型的预算按门数校准。
+
+`ARGUED` 在这个子午面上 $J^2=1$，故两条路线的终点是同一个带符号单位旋子 $A^2(1)=(-3+4i)/5$，总预算都是 $1$。因此任取依赖终点的仪器，两条路线的读数相同。半拍时，第一条回到 $1$，第二条已经到达 $(-3+4i)/5$。同一窗口给出 $1$ 与 $9/25$，相差 $16/25$。若每次读数的绝对误差都严格小于 $8/25$，两种半拍读数的允许区间仍然互不相交。两条路线在全局预算和带符号终点上均等价。记录中途切割后，观察者能区分两条路线。将预算与物理固有时对应还需要另外指定沿路径计时的规律。
+
+<a id="mirror-arc-seven-rational-endpoint-windows"></a>
+
+**保留四个坐标平方以后，还要从几个固定方向观察，才能区分所有实四元数端点射线？** `MODEL` 对[素数旋子与咽喉的顺序实验](#mirror-arc-prime-throat-signed-octant-word)，给每个非零四元数 $q$ 和每个非零窗口 $v$ 定义读数 $I_v(q)=(v\cdot q)^2/(\|v\|^2\|q\|^2)$。保留四个坐标窗口，再增加三个整数窗口 $v_t=(1,t,t^2,t^3)$，其中 $t=1,2,3$。这三个方向是给寄存器额外校准的终点投影。目标是覆盖实四元数端点射线构成的整个三维实射影空间 $\mathbb{RP}^3$，包括有零坐标的端点。原顺序实验中的那一对终点只用一扇斜窗就可分辨。
+
+`ARGUED` 七个窗口中任取四个都张成 $\mathbb R^4$。若其中有 $k$ 个斜向窗口，垂直于其余 $4-k$ 个坐标窗口的向量至多有 $k$ 个非零坐标。将这些坐标当作次数至多为三的多项式的系数，垂直于所选的 $k$ 个斜向窗口便要求它在 $k$ 个不同正数处为零。当 $k>0$ 时，至多 $k$ 项的非零多项式最多有 $k-1$ 次符号变化。由笛卡尔符号法则，它无法有 $k$ 个不同正根。$k=0$ 时直接由坐标窗口得证。若两个单位端点的七次读数完全相同，每个窗口必垂直于两端点之差或之和。其中至少四个垂直于同一向量，故两端点相等或互为负号。
+
+增加任意两个固定窗口仍会遗漏一对射线。将四个坐标窗口和这两个窗口分成每组三个，各取一个垂直于该组的非零向量 $u,v$。四个坐标窗口分属这两组，故 $u,v$ 的坐标支撑不相交。$u+v$ 与 $u-v$ 因此等长且代表不同射线，每个窗口却给它们同一个读数。这个界针对保留四轴的固定平方投影仪。新窗口能完整区分终点射线。落在同一射线的历史需要路径相关的额外记录才能分辨。例如，[半拍窗口](#mirror-arc-identical-endpoint-midpoint-window)能区分在该窗口给出不同读数的路线。每个终点投影均满足 $I_v(q)=I_v(-q)$。若要在终点比较自旋符号，可以与校准的参照臂相干干涉。若已知初始自旋子并连续追踪整条射影路径，也可由路径提升的唯一性恢复末端符号。[Balan、Casazza 与 Edidin，命题 2.5、推论 2.6](https://math.umd.edu/~rvbalan/PAPERS/MyPapers/AbsValFrame_ACHAarticle.pdf#page=7)
+
+## 四拍反射路线的定时采样与隐藏控制
+
+<a id="mirror-arc-reflected-block-sampling"></a>
+
+**如果全拍终点和半拍都相同，观察者至少要保存哪些信息才能还原四步的先后？** `MODEL` 沿用[子午面四步实验](#mirror-arc-identical-endpoint-midpoint-window)的 $A(z)=(1+2i)z/\sqrt5$、$J(z)=i\bar z$ 和窗口 $I(z)=(\operatorname{Re}z)^2/|z|^2$。从 $1$ 出发，每一块含四个等预算指令。允许两种按执行顺序书写的块 $P=(J,J,A,A^{-1})$ 和 $Q=(A,A^{-1},J,J)$。每次执行完一条指令后取样，初值另记。
+
+`ARGUED` 两块在初始、半程和终点的带符号状态都是 $1$。按四分之一拍排列，五个强度读数分别是
+
+$$
+P:(1,0,1,1/5,1),\qquad Q:(1,1/5,1,0,1).
+$$
+
+两者相差一次时间反射。任何关于半拍对称加权的线性和都相等，四分之一拍的单次读数却相差 $1/5$。读数误差严格小于 $1/10$ 即可分辨这一块。
+
+把 $n$ 块独立串接，任意一块都以同一状态开始并返回它。全部 $2^n$ 种历史的逐块起点、半程、终点、门数及门的总用量一致。若观察者只允许在已列的时刻逐点取样 $I$，要在最坏情形辨认整段历史，每一块都须选取至少一个奇数步位置。遗漏一块时，只需翻转该块的选择，所有已取的读数便完全相同。这一论证也允许根据先前读数选择下一次采样。每块读一次四分之一拍即可达到 $n$ 次的下界。这个界的适用范围是指定的逐点观察协议，预算单位由门数给定。
+
+<a id="mirror-arc-native-hexagram-reflected-orders"></a>
+
+**能用 §38.18 的六十四个原生门在整数寄存器上实现同端点、同半拍的时间反射吗？** `MODEL` 记 $G_{l,r}(q)=lq\bar r$。取三个原生卦旋子 $a=(1+i+j+k)/2,\ b=(1-i+j+k)/2,\ c=(1-i-j+k)/2$，令 $U=G_{a,b},\ V=G_{a,c}$。逆门为 $G_{\bar l,\bar r}$，也在同一张表中。按给定次序施门，每门占同样的比较预算，并检查每步整除。这里的选择次序是输入。单个固定优先表如何自动产生这个次序另需控制器。[§38.18 双侧旋子](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) · [沙盘门表](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js)
+
+`ARGUED` 从正整数标量 $q=2$ 出发，$U(2)=(1,1,1,-1)$，$V(2)=(0,0,2,0)$。各自紧随逆门就回到 $2$。两条四步记录 $V,V^{-1},U,U^{-1}$ 与 $U,U^{-1},V,V^{-1}$ 的半程和终点都是同一个带符号整数四元数 $2$。读窗口 $I(q)=(\Re q)^2/\|q\|^2$，在四分之一拍与四分之三拍分别得到 $(0,1/4)$ 和 $(1/4,0)$。种子 $1$ 在执行 $U$ 时产生半整数，故 $2$ 是让这两个完整程序均可执行的最小正整数标量种子。
+
+该种子也允许逐一测试全部六十四个首门。每个 $2l\bar r$ 的坐标都是四个带符号单位的和除以二，故为整数。若两卦三条符号中有 $k$ 条不同，则 $\Re(l\bar r)=1-k/2$。固定左卦时，有 $\binom 3k$ 个相应右卦。遍历门表后，强度 $0,1/4,1$ 分别出现 $24,32,8$ 次。这是在同一初值和同一观察窗下可以直接复算的全表计数。
+
+<a id="mirror-arc-native-prime-tag-controller"></a>
+
+**同一部确定性的整数机器怎样在半拍显示同一旋子，却接着走不同的门？** `MODEL` 取 $G_{l,r}(q)=lq\bar r$，$a=(1+i+j+k)/2,\ b=(1-i+j+k)/2,\ c=(1-i-j+k)/2$，记 $U=G_{a,b}, V=G_{a,c}$。从负载 $q=2$ 出发，$U(2)=(1,1,1,-1)$，$V(2)=(0,0,2,0)$。为执行次序增加素数标签 $p$，编码单一整数四元数 $\Psi=pq$。一条标记为 $p\to r$、负载门为 $G$ 的指令，尝试输出 $(r/p)G(\Psi)$，四个坐标均为整数时可执行。把两行一共八条指令放进同一张固定的优先表。
+
+| 初始标签及后续标签 | 按执行顺序作用的负载门 |
+| --- | --- |
+| $3\to5\to7\to11\to29$ | $V,V^{-1},U,U^{-1}$ |
+| $13\to17\to19\to23\to29$ | $U,U^{-1},V,V^{-1}$ |
+
+`ARGUED` 在每个可达阶段负载的平方范数都是 $4$，指定的门和它的逆都给出整数负载。对一条错误指令，设其分母标签为 $s$。当前标签与 $s$ 是不同奇素数，故 $\Psi$ 模 $s$ 非零。双侧门 $G$ 的矩阵系数以四为公分母，$G$ 在模 $s$ 下可逆，因为其逆门也只有二的幂作分母。该指令自身的分子标签亦与 $s$ 互素。因此错误指令至少留下一个不能被 $s$ 整除的坐标。正确指令恰好唯一，终止标签 $29$ 处无指令可用。
+
+两种输入在半拍均显示负载 $2$，完整寄存器分别为 $14$ 和 $38$，最后都到达 $58$ 并停机。若半拍的完整状态也相等，确定性更新会给出相同的后续负载，但这两条路线的第三步读数不同。因此半拍至少需要两个可区分的控制状态，即一个二元选择。表中在同一程序阶段恰好用了两个标签。比较预算约定为每条成功指令一单位。素数比负责控制，负载部分使用原生双侧门。

@@ -133,3 +133,36 @@ For $v\ge u$, the coefficients in the same order lie in $(-1.15645,-1.15644)$, $
 One can reproduce the enclosures by scaling the budgets by $\tau$ at fixed $t=t_*$. Write $a=a_0+\tau a_1+\tau^2a_2+O(\tau^3)$ and obtain $b=B-\tau a_0u+\tau^2(Bu^2/2-a_1u)+O(\tau^3)$. In the balance equation the coefficients multiplying $a_1$ in degree one and $a_2$ in degree two are both $2\sqrt2B+2a_0$. Substitute into $F$. If $F_2$ is its degree-two coefficient, the smooth quadratic is $[F_2+\sin t_*((u+v)^2+e^2+(v-u)^2)]/(-D_t(t_*,0))$. Evaluating at $(u,v)=(1,0),(0,1),(1,1)$ recovers the smooth quadratic coefficients. Adding the absolute-value term gives the two displayed enclosures.
 
 For small nonzero independent budgets, there is a unique small positive shared drift that keeps the switch exactly at $t_*$. At $e=0$, the balanced-minus-geodesic difference at $t_*$ is positive to first order and decreases strictly with $e$ near zero. The small root satisfies $e=e_{\rm lin}+Q(u,v)/\cos(\pi/8)+O((u+v)^3)$. Thus the signed quadratic shift also gives the direction of the correction to the shared drift prescribed by the linear rule.
+
+## How many endpoint labels change the midpoint measurement? {#ou-native-midpoint-endpoint-labels}
+
+Keep the exact endpoint $g$ at the decoder and stay in the intermediate error interval. The instrument receives the nominal midpoint line and a deterministic label of $g$. Its bounded-error report law is common to both orders. For each parity and each label, keep only the compatible endpoint coordinates with that label in [the vector radius program](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-midpoint-shared-law). Sum the resulting information over the two parities and all labels. The instrument may choose separate allocations for different labels and parities.
+
+Let $V(B)$ be the sum of the two parity contributions from a subset $B$ of endpoints assigned one label. For each set $S$ and label count $k$, let $F_k(S)$ be the least total over partitions into $k$ nonempty classes. With $F_1(S)=V(S)$, take the minimum of $V(B)+F_{k-1}(S\setminus B)$ over classes $B$ that contain the first endpoint of $S$ and leave at least $k-1$ endpoints. Every partition has exactly one such class containing the first endpoint. Increasing the label budget can only lower the minimum because the instrument may use the same report law in both parts of a split.
+
+For the six registered prime weights the strict bounds are
+
+| Labels | Lower bound | Upper bound |
+| --- | ---: | ---: |
+| $1$ | $1.4719980967778$ | $1.4719980967781$ |
+| $2$ | $1.1026084199944$ | $1.1026084199948$ |
+| $3$ | $0.9234322009796$ | $0.9234322009800$ |
+| $4$ | $0.9223200791665$ | $0.9223200791669$ |
+| $5$ | $0.9220014522555$ | $0.9220014522559$ |
+
+For the interval calculation, enclose each subset's information at rational midpoint weights using the outward edge-length bounds. Evaluate the partition recurrence separately on the lower and upper bounds. Apply the uniform contrast perturbation bound once to the resulting interval, since it applies to every partition and its allowable instruments.
+
+Five labels reach the exact-endpoint minimum. Number the endpoints in the order represented by
+
+$$
+\begin{gathered}
+k,\ j,\ i,\ 1-i-j-k,\ 1-i-j+k,\ 1-i+j-k,\\
+1-i+j+k,\ 1+i-j-k,\ 1+i-j+k,\ 1+i+j-k,\ 1+i+j+k,\ 1 .
+\end{gathered}
+$$
+
+starting at zero. Here $i,j,k$ in the list are the quaternion units. Order the four midpoint corners cyclically, starting with the lexicographically first sign word and using the earlier neighboring word as corner $1$. In negative midpoint parity, the instrument can use the common scalar-optimal matching $\{03,12\}$ for $\{0,1,7,10\}$ and $\{01,23\}$ for $\{2,4\}$. The remaining endpoints $5$ and $11$ each use their individual optimum. In positive parity the same two matchings apply to $\{0,1,6\}$ and $\{2,8\}$, with individual optima for $3,9,11$.
+
+For these matching claims, put $|x_i-x_j|/2$ at both ends of each matched edge for the scalar contrast $x$. The two disjoint edge constraints alone give the resulting radius lower bound. The unused edge constraints hold throughout the weight box. The matched gaps have fixed sign there, so the unused constraints reduce to affine inequalities and can be checked at the 64 box vertices. Each pair of endpoints in different classes within one parity has a shared-law information minimum exceeding the sum of its individual minima by more than $0.000318$. Apply the two-coordinate radius calculation and the same outward enclosures to all 45 such pairs. This covers any larger class containing one of those pairs, since every other endpoint contributes at least its individual optimum.
+
+The five global classes $\{0,1,6,7,10\}$, $\{2,4,8\}$, $\{3,5\}$, $\{9\}$, and $\{11\}$ therefore attain the exact-endpoint minimum. Each class intersects each parity in a subset that can use a common optimal allocation. The positive-parity endpoints $0,2,3,9,11$ are pairwise incompatible, so four labels cannot attain that minimum. These bounds describe leading order information under the registered preparation, with the upstream remainder under frozen classical RH.

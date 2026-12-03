@@ -279,6 +279,9 @@ $$
 `ARGUED` Strict convexity of the hyperbolic sine gives the minimum at the equal split of $S$. Since $\sinh(u+v)>\sinh u+\sinh v$ for positive shares, the reading is strictly below $1$. As the clock is concentrated continuously in one leg, the reading tends to $1$ and passes through every intermediate value. The readings for $k$ legs therefore fill $[b_k(S),1)$ exactly, with $b_k(S)=k\sinh(S/k)/\sinh S$. As $\sinh x/x$ increases strictly for $x>0$, we have $b_3(S)<b_2(S)$. Among attainable readings, those below $b_2(S)$ identify two right joins, while readings at or above $b_2(S)$ can come from either family.
 
 `ARGUED` Impose the same lower bound $s_i\ge S/4$ on each of the three legs. At every fixed $S$, an exact reading then distinguishes the two families. By convexity, the maximum for three legs occurs at $(S/2,S/4,S/4)$ or a permutation. Since $2\sinh(S/4)<\sinh(S/2)$, that maximum is strictly below $b_2(S)$. One quarter is the smallest common fraction that works for every $S$. For $0<\lambda<1/4$, take the split $((1-2\lambda)S,\lambda S,\lambda S)$. For sufficiently large $S$, its reading exceeds $b_2(S)$ because $1-2\lambda>1/2$. The fraction measures each leg's share of the logarithmic clock. [Derivation of the ranges and the quarter bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7366590041)
+### The two one-corner coarsenings and their transported frames {#ou-two-coarsenings-clock-and-frame}
+
+[The two one-corner coarsenings and their transported frames](appendix-a-two-coarsenings-clock-and-frame.md)
 
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
