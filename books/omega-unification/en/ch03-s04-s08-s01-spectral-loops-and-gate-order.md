@@ -274,7 +274,7 @@ An instrument executing continuous gate pulses permits a different test within i
 $$
  -0.04012<d_7<-0.03010,\qquad 0.03008<d_8<0.03952 .
 $$
-For verification give each of the first eight tabulated positive heights radius $3\cdot10^{-9}$. At each band evaluate interval cosines, average them with normalized weights $2/(1+\gamma^2)$ for the chosen prefix, and then square. The two errors $e_\pm$ may vary independently within their bands. [Seven- and eight-pair calibration](#mirror-native-cutoff-mixture-collision) · [Zero-table precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+For verification give each of the first eight tabulated positive heights radius $3\cdot10^{-9}$. Split each delay band into 64 equal closed intervals, evaluate the weighted cosine mean on each with normalized weights $2/(1+\gamma^2)$ for the chosen prefix, square, and take the interval hull before subtracting the two band enclosures. The two errors $e_\pm$ may vary independently within their bands. [Seven- and eight-pair calibration](#mirror-native-cutoff-mixture-collision) · [Zero-table precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
 Let a click be $X\in\{0,1\}$. Conditional on the past, allow a common additive contrast offset $b_j$ and common positive visibility $V_j$ to drift between trials. Both must be chosen before the fair setting, and the two conditional click probabilities must lie in $[0,1]$. Thus the conditional contrast at the realized setting is $b_j+V_j M_n(s)^2$. Score $Y_j=B_j(2X_j-1)$. Conditional averaging over the two possible settings cancels $b_j$ and yields a mean at most $-0.015V_j$ for seven pairs and at least $0.015V_j$ for eight. Random jitter within the stated bands obeys the same inequalities. A baseline allowed to follow the chosen address could cancel its entire contrast by setting $b_{j,B}=-V_jM_n(s)^2$ at zero jitter, producing a fair click at either cutoff.
 
@@ -504,7 +504,7 @@ The interval has width below $8\times10^{-8}$. Its lower end already exceeds the
 
 `ARGUED` Order the qubits as $Y_3X_3Y_2X_2Y_1X_1$, with outputs $Y_i$ and inputs $X_i$. Let $\Delta$ be the difference of the two mean **unnormalized** Choi operators, positive-axis-product hypothesis first. The positive decision operators $E,F$ of a tester satisfy $E+F=I_{Y_3}\otimes S_2$, $\operatorname{Tr}_{X_3}S_2=I_{Y_2}\otimes S_1$, $\operatorname{Tr}_{X_2}S_1=I_{Y_1}\otimes S_0$, and $\operatorname{Tr}S_0=1$. Every such tester is physically realizable. Its success is $(1+\operatorname{Tr}E\Delta)/2$. For an upper bound take $U\succeq0,\ U\succeq\Delta$, $\operatorname{Tr}_{Y_3}U\preceq I_{X_3}\otimes V$, $\operatorname{Tr}_{Y_2}V\preceq I_{X_2}\otimes W$, and $\operatorname{Tr}_{Y_1}W\preceq uI_{X_1}$. Success is at most $(1+u)/2$ by tracing through the three constraints. [Tester realization and normalization, Theorem 12](https://arxiv.org/abs/0904.4483)
 
-To reproduce the bounds, run `python3 books/omega-unification/replay/three-axis-comb-certificate.py` in the book repository. The script constructs $\Delta$ using the fifteen pairings of the six axis indices $(a,a,b,b,c,c)$. Contracting a pairing against the contrast gives $2/27$ when all three pairs link different axes and zero otherwise. The Haar average is an even isotropic tensor, so these contractions determine it in the span of the pairing tensors. Each gate contributes a half-turn weight $3/4$ after averaging its two senses, giving the factor $27/64$. Integer elimination checks the positive definiteness of the rational tester blocks and their dual slacks. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [Integer witnesses](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
+To reproduce the bounds, run `python3 books/omega-unification/replay/three-axis-comb-certificate.py` in the book repository. The script constructs $\Delta$ using the fifteen pairings of the six axis indices $(a,a,b,b,c,c)$. Contracting a pairing against the contrast gives $2/27$ when all three pairs link different axes and zero otherwise. The Haar average is an even isotropic tensor, so these contractions determine it in the span of the pairing tensors. After averaging the two rotation senses, each gate has weight $3/4$ in the imaginary sector of its unit quaternion, giving the three-gate factor $27/64$. Integer elimination checks the positive definiteness of the rational tester blocks and their dual slacks. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [Integer witnesses](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
 
 <a id="mirror-serial-bell-prime-aliases"></a>
 
@@ -554,7 +554,7 @@ $$
 $$
 The pair swap readouts already determine the $r_{ij}$. The probability of sharing only $ij$ is then $r_{ij}-a$, and that of three separate blocks is $1-R+2a$. For $a>0$ the cyclic readout $B$ gives $b_0=((27B-3+2R)/a-3)/27$. For $a=0$ every block contains at most two paths. The full joint channel laws then agree for the two intrinsic triples even under repeated queries to the fixed gates within a trial.
 
-Four is the minimum worst-case per-trial call cap for identifying these population parameters under an unrestricted partition law. In the earlier collision all three $r_{ij}$ equal $1/2$, but $K$ is $5/81$ for the native triple and $17/405$ for the acute one. With at most three calls, a record visiting all labels uses each exactly once, where the joint Choi states coincide. For a record visiting at most two labels the sampled channels already have the same joint law, including under repeated use. For adaptive schedules one can compare unnormalized record probabilities for each full label schedule. The four-call procedure identifies population parameters, with sampling fluctuations in the individual swap scores.
+Four is the minimum worst-case per-trial call cap for identifying all five partition probabilities over unrestricted partition laws. When the all-shared probability $a>0$, these readings together with the cyclic readout also determine the intrinsic cycle $b_0$. At $a=0$ the two values of $b_0$ induce identical full data laws for any number of calls. In the earlier collision all three $r_{ij}$ equal $1/2$, but $K$ is $5/81$ for the native triple and $17/405$ for the acute one. With at most three calls, a record visiting all labels uses each exactly once, where the joint Choi states coincide. For a record visiting at most two labels the sampled channels already have the same joint law, including under repeated use. For adaptive schedules one can compare unnormalized record probabilities for each full label schedule. The four-call procedure identifies the five partition probabilities across trials. Individual signed swap scores fluctuate from trial to trial.
 
 <a id="mirror-three-axis-rare-frame-sample-cost"></a>
 
@@ -702,3 +702,155 @@ $$
 where $|0\rangle$ is the scalar Choi basis vector. The reversed state has weight $1/2$ in the antisymmetric subspace. Since $q_0r_0=1/4$ and the imaginary inner product is $-1/4$, its weight on $w$ is $1/12$. Flagging either of these orthogonal events detects reversal with probability $7/12$. A zero-false-flag effect must vanish on the whole matching span, proving optimality.
 
 For $c=0$ both rotors are purely imaginary. The matching states span the full symmetric square of the three-dimensional imaginary space, giving optimal detection probability $1/2$. If both classes occur and the class record is unavailable, the purely imaginary matching states have nonzero projection on $w$. Together the two matching spans fill the ten-dimensional symmetric space, again giving optimal zero-false-flag detection probability $1/2$. Retaining the class bit permits a class-dependent measurement with mean detection probability $(7/12+1/2)/2=13/24$. These optima use the two stated Choi probes in the common random frame.
+
+<a id="mirror-singlet-first-zero-resonance"></a>
+
+**Can a high-order singlet resolve a zero resonance without assumptions on ratios of ordinates?** `ARGUED` Put $d=N+1$. For a fixed nonzero delay $s_*$, center a scan at $s=s_*+x/d$. The single-ordinate return is $\{\sin(d s\gamma/2)/(d\sin(s\gamma/2))\}^2$, with continuous values at removable zeros. If $s_*\gamma\notin2\pi\mathbb Z$ it tends to zero. If $s_*\gamma\in2\pi\mathbb Z$ it tends to $\operatorname{sinc}^2(x\gamma/2)$, where $\operatorname{sinc}(t)=\sin(t)/t$ and $\operatorname{sinc}(0)=1$. The probability is bounded by one, so its population limit is the integral of this latter profile over all resonant ordinates. At $s_*=2\pi/\gamma_1$, the center $x=0$ captures at least the mass of the first signed pair. At $x=s_*$ every resonant ordinate has zero limiting return because all are nonzero integer multiples of $\gamma_1$. This comparison allows further resonant heights in the tail. [Singlet return and weights](#mirror-singlet-fejer-harmonic-difference)
+
+`CERT` A finite pair of settings can use the table value $\widehat\gamma_1=14.134725142$. Take $N=4095$, $s_0=2\pi/\widehat\gamma_1$ and $s_1=(1+1/4096)s_0$. For the complete Poisson law the center return exceeds $0.21587$ and the second return is below $0.00592$. These population bounds assume the indicated delays. To reproduce them, enclose each of the first $10142$ positive heights to $3\cdot10^{-9}$ and use $\inf Z_{10142}\le Z<0.04614$. At the center use only the first pair with $y=\pi(\gamma_1/\widehat\gamma_1-1)$. Its conditional return is at least $(1-(dy)^2/6)^2$ by the small-argument sine bound. At the shifted setting its return is exactly $\{\sin((d+1)y)/(d\sin(\pi/d+(1+1/d)y))\}^2$. For each other tabulated pair use the upper bound $\min\{1,1/(d^2\sin^2(s_1\gamma/2))\}$, taking one if the denominator interval meets zero. Weight and sum, add $0.04614-\inf Z_{10142}$ for the omitted numerator, and divide by $\inf Z_{10142}$. No asymptotic tuning beyond the tabulated calibration is needed for this finite comparison. [Height table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Complete mass bound](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
+
+<a id="mirror-inverse-leg-calibrates-order"></a>
+
+## Calibrating the effect of order with both axes hidden
+
+`MODEL` The two fixed rotors $A,B$ have known spatial angles $t_1,t_2\in[0,\pi]$. The observer cannot see their axes $n,m$, but can repeatedly implement $AB$ and the word $AB^{-1}$ with the second leg reversed. Let $p_+,p_-$ be the probabilities of returning to the original Bell state after applying these operations to one half of a maximally entangled qubit pair. The same axes are required throughout. The two readings determine the signed overlap between the two forward orders:
+
+$$
+ r=\tfrac12\operatorname{tr}((AB)^\dagger BA)
+   =p_++p_--\cos t_1\cos t_2 .
+$$
+
+Changing the sign of either elementary spin lift leaves $r$ invariant. For ordinary quantum channels the relative half-angle is $\theta=\arccos |r|$. Calibration predicts the separation of the orders. Identifying the order of an unknown sample also requires a reference carrying an order label.
+
+`ARGUED` Set $C=\cos(t_1/2)\cos(t_2/2)$, $S=\sin(t_1/2)\sin(t_2/2)$ and $d=n\cdot m$. The scalar parts of the forward and reversed-leg words are $C-Sd$ and $C+Sd$. Their squares give $p_+,p_-$. Exchanging the legs changes the quaternion by $2S(n\times m)$ in its vector part, up to sign. The inner product of the two unit quaternions is therefore $1-2S^2(1-d^2)$. Eliminate $d^2$ using $2(C^2+S^2)=1+\cos t_1\cos t_2$ to obtain the identity.
+
+If $t_1+t_2\le\pi$, the forward scalar $x$ belongs to $[l,u]=[\cos((t_1+t_2)/2),\cos((t_1-t_2)/2)]\subset[0,1]$. A forward reading alone gives $x=\sqrt{p_+}$ and hence $r=1-2(u-x)(x-l)$. When the interval straddles zero, one reading can give two different channel separations. For $t_1=t_2=2\pi/3$, both $x=1/4$ and $x=-1/4$ give $p_+=1/16$, with respective overlaps $-1/8$ and $3/8$. Here the admissible axes range continuously over the unit sphere.
+
+<a id="mirror-inverse-leg-prime-diagonals"></a>
+
+**Which prime powers are visible when two arc delays share one signed zero?** `MODEL` Fix the angle $\beta$ between the oriented axes and put $K=\sin^2\beta$. Each trial uses the same signed ordinate $\gamma$ on angles $s\gamma,t\gamma$ with the centered width-one Poisson law, $M(v)=\mathbb E\cos(v\gamma)$ and $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ counting multiplicities. For the signed order overlap $r=\operatorname{tr}((AB)^\dagger BA)/2$, the quaternion product gives $1-r=2K\sin^2(s\gamma/2)\sin^2(t\gamma/2)$. Hence
+$$
+ R(s,t)=1-\mathbb E r=\frac K4\{2-2M(s)-2M(t)+M(s+t)+M(s-t)\}.
+$$
+This population quantity can be calibrated using only endpoint probabilities if inverse access and a parallel-axis reference are available. In each of the two preparations measure both Bell returns for $AB$ and $AB^{-1}$. Subtract the sum for angle $\beta$ from the sum for parallel axes. The term $\mathbb E[\cos(s\gamma)\cos(t\gamma)]$ cancels since the joint spectral law and delays match, and the parallel order overlap is one. [Inverse leg and the signed overlap](#mirror-inverse-leg-calibrates-order)
+
+`ARGUED` Put $u=s+t$, $v=s-t$ and $D_hf(z)=f(z+h)-2f(z)+f(z-h)$. At four corners form $B_h=\sum_{i,j=\pm1}ijR(s+ih/2,t+jh/2)$. Exactly
+$$
+ B_h=\frac K4\{D_hM(u)-D_hM(v)\}.
+$$
+For $s,t>0$ and $v\ne0$, the limit of $4B_h/(Kh)$ at $K>0$ is $J(u)-J(v)$, where $J(z)=\Lambda(n)/(Z\sqrt n)$ at $|z|=\log n$ for a prime power $n$ and $J(z)=0$ at other nonzero arguments. Reflection gives the same right-minus-left derivative jump at negative arguments. Thus the two diagonal families have opposite signs in the mixed reading. At the crossing $u=\log4$, $v=\log2$ the result is $(1/2-1/\sqrt2)\log2/Z<0$. At $u=\log3$, $v=\log2$ it is positive since $\log3/\sqrt3>\log2/\sqrt2$. Only atoms in the two diagonal arguments survive this limit. The smooth pole and archimedean terms give zero after division by $h$ away from zero delay. At equal positive delays, $v=0$ and $D_hM(0)/h=Z^{-1}\log h+O(1)$. The shared-spectrum normalized reading then diverges to $+\infty$. For parallel axes $R$ vanishes. [Width-one explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+<a id="mirror-two-delay-shifted-prime-crossing"></a>
+
+**Can the two diagonal contributions be measured separately at their crossing?** `ARGUED` Use the calibrated square $B_h(s,t)$ and $K>0$ from the [two-delay experiment](#mirror-inverse-leg-prime-diagonals). Start at interior delays $s,t>0$ with $u=s+t$, $v=s-t\ne0$. Center the first square at $(s+h,t-h)$, retaining $u$ and moving $v$ to $v+2h$. The window for the competing argument now lies on the single side $[v+h,v+3h]$. For small $h$ it contains no atom and the one-sided second derivative stays bounded there. Thus $4B_h(s+h,t-h)/(Kh)\to J(u)$. Centering the other square at $(s+h,t+h)$ instead moves $u$ to $u+2h$ while retaining $v$, giving $4B_h(s+h,t+h)/(Kh)\to-J(v)$. These two settings isolate both strengths when both original lines contain a prime power. For a mixture in which a fixed fraction $\lambda$ of trials share the ordinate and the rest draw the two ordinates independently from the same law, these limits acquire a factor $\lambda$. The independent response is $K(1-M(s))(1-M(t))/2$. Its four-corner product of first differences is $O(h^2)$ since $M$ is locally Lipschitz at positive $s,t$, also at a prime-power corner. Calibration uses the same mixture in the reference.
+
+There is a different behavior at $s=t>0$. The full width-one spectrum gives $D_hM(0)/h=Z^{-1}\log h+O(1)$ as $h\downarrow0$, from $M(t)=1+|t|\log|t|/(2Z)+O(|t|)$. For the shared preparation the unshifted normalized square therefore diverges to $+\infty$. To read the finite jump at $u=2s$, use the center $(s+\sqrt h,t-\sqrt h)$, which is interior for small $h$. Now $v=2\sqrt h$ and the local explicit formula gives $M''(v)=O(1/v)$ on the positive side near zero. Consequently $|D_hM(2\sqrt h)|/h=O(\sqrt h)$ and the measured limit is $J(2s)$. If either physical delay is exactly zero then $R(s,0)=R(0,t)=0$. An interior four-corner protocol requires positive delays so both signs of the offsets are available. These limits are population statements. [Local logarithmic term](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)
+
+<a id="mirror-unknown-axis-short-order-budget"></a>
+
+### How many observations resolve the order of two short arcs?
+
+`MODEL` Both legs have spatial angle $0<t\le\pi/3$, with angle $\beta$ between their axes. The gates and axes stay fixed throughout the experiment. The observer has a labelled $AB$ reference and repeated calls to a sample promised to be $AB$ or $BA$. Equal orders must give zero false alarms. The miss probability on exchanged orders must be at most a fixed $0<\delta<1$. Given $|\sin\beta|\ge b>0$, write $\theta_L=2\arcsin(b\sin^2(t/2))$. The number $k$ of calls to the unknown sample obeys
+
+$$
+ k\ge\frac{\arccos\sqrt{\delta}}{\theta_L},
+ \qquad
+ (k+1)\sin\theta_L\ge\delta^{-1/2}
+ \ \Longrightarrow\ \text{a test exists with }k\text{ calls each to sample and reference.}
+$$
+
+At fixed $b,\delta$ both bounds scale as $t^{-2}$. If the axes are neither parallel nor antiparallel but $|\sin\beta|$ can approach zero, the supremum of the miss probability is one for every finite test with zero false alarms.
+
+`ARGUED` The overlap of the two orders is $1-2\sin^4(t/2)\sin^2\beta$. Their relative half-angle $\theta=2\arcsin(\sin^2(t/2)|\sin\beta|)$ stays below $\pi/2$ in this short-arc range. The relative gate has eigenvalues $e^{\pm i\theta}$. Replacing one call to $AB$ by $BA$ moves any pure input, including its ancilla, by ray distance $\arccos|\langle\psi|\phi\rangle|\le\theta$, since the expectation of the relative gate lies on the segment between its eigenvalues. Purify all intermediate measurements together with their records and replace the calls one at a time. The triangle inequality bounds the final distance by $k\theta$. Zero false alarms require the equal-order acceptance effect to act as the identity on the null output. Acceptance of the other output with probability at most $\delta$ therefore requires distance at least $\arccos\sqrt\delta$. Taking the smallest allowed half-angle gives the lower bound, even with additional calibration operations independent of which order the sample uses.
+
+For the upper bound, prepare two spin-$k/2$ systems in a singlet. Send one side through $k$ parallel reference calls and the other through $k$ parallel sample calls. Equal orders always return. For exchanged orders the return probability is the squared normalized character $[\sin((k+1)\theta)/((k+1)\sin\theta)]^2$, at most $[(k+1)\sin\theta_L]^{-2}$. The cost counts calls needed to witness the unknown transport order. Its conversion to clock time requires a physical duration per call and a specification of which calls can run concurrently.
+
+<a id="mirror-short-order-calibration-noise"></a>
+
+**How precisely can endpoint counts predict a small order defect?** Use the [forward and inverse-leg calibration](#mirror-inverse-leg-calibrates-order) with known equal short angles $t$ and an unknown fixed axis inner product $d\in(-1,1)$. Put $u=\sin^2(t/2),\ C=1-u$. The quantity to estimate is the separation $D=1-r=2u^2(1-d^2)$ between the two possible orders. Each group makes $n$ independent Bell measurements per setting. The frequencies $\hat p_\pm$ estimate $p_\pm=(C\mp ud)^2$.
+
+`ARGUED` Direct substitution gives the unbiased estimate $1+\cos^2 t-\hat p_+-\hat p_-$. Its variance is $V/n$, where $V=p_+(1-p_+)+p_-(1-p_-)=4u+O(u^2)$. The quantity of interest is of order $u^2$. To maintain a fixed relative root mean square error, this estimator needs a number of shots per setting of order $u^{-3}$, or $t^{-6}$.
+
+Alternatively, use the difference $Z=\hat p_--\hat p_+$. Its mean $\mu=4Cud$ carries the axis inner product, and its variance is again $V/n$. Take $Z_1,Z_2$ from two independent groups. Independence gives
+
+$$
+\widehat D=2u^2-\frac{Z_1Z_2}{8C^2},\qquad
+\mathbb E\widehat D=D,\qquad
+\operatorname{Var}(\widehat D)=\frac{2\mu^2 V/n+(V/n)^2}{64C^4}.
+$$
+
+For each fixed $|d|<1$, choosing $n$ to be a sufficiently large constant times $u^{-1}$ attains the specified relative root mean square precision. This costs order $t^{-2}$ shots as $t$ shrinks. Within this independent Bell measurement scheme the order is necessary if one estimator must attain relative root mean square error at most $1\%$ at both $d=0$ and $d=1/2$. The target values are $2u^2$ and $3u^2/2$. Thresholding at their midpoint discriminates them reliably by the second-moment bound. Yet if $nu\to0$, each shot fails to return with probability $O(u)$, and both settings yield the identical all-returns record with probability tending to one. These counts estimate a property of the two fixed gates. The [order test](#mirror-unknown-axis-short-order-budget) addresses the separate task of identifying the route taken by an unknown sample.
+
+<a id="mirror-native-unknown-angle-minimax"></a>
+
+**How should an observer allocate spin weights if only a range of relative rotation angles is calibrated?** `MODEL` Use the [parallel comparator](#mirror-native-parallel-angle-comparator) with $k$ ordinary calls per slot and zero false flags on every projectively equal pair. The alternative half-angle lies in $[\theta_0,\pi/2]$. Put $x=\cos\theta$ and $c=\cos\theta_0$. For the Chebyshev polynomial $U_\ell$ of the second kind, $f_\ell(x)=U_\ell(x)/(\ell+1)$ is the normalized spin character.
+
+`ARGUED` With arbitrary parallel reference systems and endpoint measurements, the minimum worst-case miss probability is
+$$
+\min_{\substack{w_\ell\ge0,\ \sum w_\ell=1\\ \ell=k,k-2,\ldots}}
+\ \max_{0\le x\le c}\left|\sum_\ell w_\ell f_\ell(x)\right|^2.
+$$
+Hold the first slot at identity and purify the input. Zero false flags give the miss effect eigenvalue one on the identity output. Its expectation on the alternative is at least the squared output overlap. Averaging over the unknown axis bounds the mean squared overlap below by the squared modulus of its mean. The latter amplitude is the character sum above, with weights equal to the input probabilities of the spin sectors. The same weights apply for every candidate angle. Conversely, coherently combine the corresponding cross-slot spin singlets with these weights and test for return to the input. For every axis and angle the return probability equals the squared character sum. The optimization thus supplies an attainable performance bound.
+
+At $k=2$ the amplitude is $1-t(1-x^2)$, with $0\le t=4w_2/3\le4/3$. It is monotone in $x^2$, so the endpoints determine its largest absolute value. For $c^2\le1/2$, taking $t=2/(2-c^2)$ gives opposite endpoint values of equal magnitude and optimal miss probability $[c^2/(2-c^2)]^2$. For $c^2>1/2$, take $t=4/3$, giving $[(4c^2-1)/3]^2$. For a single nonzero half-angle with $(k+1)\theta<\pi$, all characters are positive and $\sin y/y$ decreases on $(0,\pi)$. The highest-spin singlet alone then minimizes misses.
+
+<a id="mirror-native-angle-band-chebyshev-threshold"></a>
+
+**When can a spin preparation attain the best polynomial error bound over a continuous band of rotation angles?** `MODEL` Use the [zero-false-flag parallel comparator](#mirror-native-unknown-angle-minimax) with $N\ge2$ calls per side and $c=\cos\theta_0\in(0,1)$. Let $T_N(\cos t)=\cos(Nt)$ be the first-kind Chebyshev polynomial. Among real polynomials of degree at most $N$ with $A(1)=1$, the unique minimizer of $\max_{[-c,c]}|A|$ is
+$$
+A_*(x)=\frac{T_N(x/c)}{T_N(1/c)} .
+$$
+Interpolate at the descending nodes $x_i=c\cos(i\pi/N)$. The sign of the $i$th Lagrange basis function at $1$ is $(-1)^i$. Interpolation of $A(1)$ together with $T_N(x_i/c)=(-1)^i$ gives $1\le\max|A|\,T_N(1/c)$. Equality fixes the value at every node and hence the whole polynomial. Spin amplitudes have parity $N$, so their maximum modulus is the same on $[0,c]$.
+
+`ARGUED` A physical amplitude must also be a convex combination of the normalized characters $U_\ell(x)/(\ell+1)$. This holds for $A_*$ exactly when
+$$
+N(1-c^2)=N\sin^2\theta_0\ \ge1 .
+$$
+Write $\lambda=1/c$. At $\lambda=1$, the identity $T_N=(U_N-U_{N-2})/2$ leaves just the $U_{N-2}$ coefficient negative. Every character coefficient of $T_N(\lambda x)$ is nondecreasing in $\lambda\ge1$. Indeed the derivative is $NxU_{N-1}(\lambda x)$. To verify its coefficient signs expand the generating function $(1-2x\lambda t+t^2)^{-1}$ as
+$$
+\sum_{m\ge0}(\lambda^2-1)^m t^{2m}
+\left(\sum_{\ell\ge0}U_\ell(x)(\lambda t)^\ell\right)^{m+1}.
+$$
+The product formula $U_iU_j=\sum_{r=0}^{\min(i,j)}U_{i+j-2r}$ preserves coefficient positivity, as does multiplication by $x=U_1/2$. Comparing the two highest powers in $T_N(\lambda x)$ gives the $U_{N-2}$ coefficient $\lambda^{N-2}((N-1)\lambda^2-N)/2$. Its nonnegativity is the stated threshold. Since $U_\ell(1)=\ell+1$, normalization at $1$ converts the nonnegative coefficients to probability weights.
+
+At and above the threshold the optimal worst-case miss probability is exactly $\operatorname{sech}^2(N\operatorname{arcosh}(1/c))$. Below it the feasible weights form a compact set and the unique alternating polynomial is infeasible, so the optimal miss probability is strictly larger. For a fixed nondegenerate angle band this also gives the eventual exponential decay rate with the call count.
+
+<a id="mirror-native-narrow-angle-confidence"></a>
+
+**How many parallel calls resolve short arcs when both the smallest angle and the tolerated miss probability shrink?** `MODEL` Use the [angle-band comparator](#mirror-native-angle-band-chebyshev-threshold) on all relative half-angles $\theta\in[\theta_0,\pi/2]$, allowing zero false flags on equal gates. Put $c=\cos\theta_0\in(0,1)$, $\eta=\operatorname{arcosh}(1/c)$, and let $N_{\min}$ be the minimum per-slot parallel count for worst-case miss probability at most $\delta\in(0,1)$. The first-kind Chebyshev extremal bound gives $N_{\min}\eta\ge\operatorname{arcosh}(\delta^{-1/2})$.
+
+`ARGUED` An alternative preparation available at every $N$ has amplitude $U_N(x/c)/U_N(1/c)$, since dilation preserves nonnegative character coefficients for the second-kind polynomial. On $0\le x\le c$ the largest modulus of $U_N(x/c)$ is $N+1$, attained at $x=c$. The worst-case miss probability of this preparation is therefore
+$$
+\left(\frac{(N+1)\sinh\eta}{\sinh((N+1)\eta)}\right)^2 .
+$$
+Write $L=\log(1/\sqrt\delta)$ and $y=(N+1)\eta$. For $\eta\le1,\ y\ge1$, the return amplitude is bounded by $6y e^{-y}$. For sufficiently large $L$, choosing $y\ge L+2\log L+4$ and rounding the call count up makes this at most $e^{-L}$. The lower bound and $\eta/\theta_0\to1$ then give, along every joint limit $\theta_0\downarrow0,\ \delta\downarrow0$,
+$$
+N_{\min}\sim\frac{\log(1/\sqrt\delta)}{\theta_0}.
+$$
+For instance, suppose both legs have small spatial angle $t$ and their axes stay at least a fixed $\beta_{\min}\in(0,\pi/2]$ away from both parallel and antiparallel alignment. A universal instrument for testing reversed order may use the half-angle floor $\theta_0=2\arcsin(\sin^2(t/2)\sin\beta_{\min})$. Covering the entire band from this floor to $\pi/2$ takes asymptotically $\log(1/\delta)/(t^2\sin\beta_{\min})$ calls on each side.
+
+<a id="mirror-three-rational-clock-fringes"></a>
+
+**Can a full fringe scan tell the observer how much weight each equal-budget path carries?** `MODEL` Choose three arcs $\nu=(1/2,1/3,0)$ with the same master beat. Their [rational equatorial clock readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget) are $q=(3/5,4/5,1)$. Prepare a pure state with probabilities $p_j$ on three orthogonal path labels, apply phases $\theta q_j$ and project back onto the prepared state. The return probability is $|A_p(\theta)|^2$, with $A_p(\theta)=\sum_jp_j e^{i\theta q_j}$. This specifies both the phase coupling and the output measurement.
+
+`ARGUED` Compare the preparations $p=(1,5,6)/12$ and $w=(3,7,2)/12$. Set $z=e^{i\theta/5}$. Removing the common factor $e^{3i\theta/5}$ from the amplitudes leaves
+
+$$
+F(z)=\frac{(1+2z)(1+3z)}{12},\qquad
+G(z)=\frac{(1+2z)(3+z)}{12}.
+$$
+
+On the unit circle $|1+3z|=|3+z|$, so the return probabilities coincide at **every** $\theta$. Yet the middle clock has respective weights $5/12$ and $7/12$. Reading the middle path directly at the equator on separately prepared trials resolves the ambiguity. An alternative endpoint test requires a calibrated coherent phase reference. Apply the identity on one arm of a control qubit and the phase evolution on the other. Its bright-port probability is $(1+\operatorname{Re}A)/2$. At $\theta=5\pi$ the original return probability is $1/36$ in both cases, while the reference gives bright-port probabilities $5/12$ and $7/12$. The local clocks and the global beat are the same throughout. The additional measurement distinguishes the path populations hidden behind the coincident fringes.
+
+<a id="mirror-three-rational-clock-phase-inversion"></a>
+
+**Which single phase setting resolves all three path weights best?** `MODEL` Keep the [three rational clocks](#mirror-three-rational-clock-fringes) and read two referenced quadratures at the same $\theta$. They give the complex amplitude $A=\sum_jp_jv_j$, where $v_j=e^{i\theta q_j}$. One real quadrature is an affine function on the probability triangle and leaves indistinguishable interior populations. The two quadratures together locate the weighted centroid of the three phase points $v_j$.
+
+`ARGUED` At $\theta=10\pi/3$ the three phase points in order are $1,e^{2\pi i/3},e^{4\pi i/3}$. Inversion and error conversion then take the form
+
+$$
+p_j=\frac{1+2\operatorname{Re}(A\overline{v_j})}{3},
+\qquad \|\Delta p\|_2=\sqrt{2/3}\,|\Delta A|.
+$$
+
+The design maximizes the smallest amplitude response $|\Delta A|/\|\Delta p\|_2$ over real zero-sum perturbations. To bound this response, subtract their mean $\bar v$ from the three phase columns. The two squared singular values of the resulting real map on the zero-sum plane sum to $\sum_j|v_j-\bar v|^2=3-|\sum_jv_j|^2/3\le3$. The smaller squared value is at most $3/2$. The equilateral setting attains $3/2$ in both directions, giving the stated conversion. Equality requires the three unit phases to have zero sum, so they form an equilateral triangle. All optimal settings therefore satisfy $\theta/5\equiv\pm2\pi/3\pmod{2\pi}$. This criterion concerns errors in calibrated complex amplitude. With finite quadrature counts their sampling variances must be propagated separately.
