@@ -235,6 +235,43 @@ for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
 }
 await lab.context().close();
 
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  for (const lang of ['zh', 'en']) {
+    const page = await T.open(BOOK, ID, `?lang=${lang}`, { viewport, reducedMotion: 'reduce' });
+    for (const [t, lambda, value, relation, seamDrawn] of [
+      [0, 1, '0', '=', false],
+      [0.002, 0.9995, '0.0015', '≈', false],
+      [0.11, 0.9725, '0.083', '≈', true]
+    ]) {
+      await page.evaluate((t) => window.ARC_GAP_DEBUG.setState({ scene: 'bridge', t }), t);
+      await settle(page);
+      const current = await state(page);
+      const shown = await page.evaluate(() => {
+        const text = (id) => document.getElementById(id).textContent;
+        const tags = [...document.querySelectorAll('#stage .tag:not([hidden])')].map((tag) => tag.textContent);
+        return { hud: text('hudBig'), panel: text('roBridge'), plot: text('plotMeta'), pill: text('keyPill'),
+          stageWidth: document.getElementById('stage').clientWidth,
+          seam: tags.find((tag) => tag.startsWith('Σ e_λ')) ?? null,
+          bridge: tags.find((tag) => tag.startsWith('λ') || tag.startsWith('[y, x, x]')) ?? null };
+      });
+      const loop = `Σ e_λ ${relation} ${value}`;
+      const curl = `d₁e_λ ${relation} ${value}`;
+      const lambdaText = t === 0 ? 'λ = 1' : `λ ≈ ${lambda.toFixed(4)}`;
+      const expectedSeam = t !== 0 || viewport.width === 1440 ? loop : null;
+      const returnDrawn = current.marks.some((mark) => mark.key === 'b-return');
+      check(`bridge ${lang} / ${viewport.width}px / t = ${t} shows ${loop} and ${curl}`,
+        current.lang === lang && (shown.stageWidth < 480) === (viewport.width === 390)
+        && close(current.bridge.lam, lambda) && close(current.bridge.loop, 3 * t / 4)
+        && close(current.bridge.face, 3 * t / 4) && current.bridge.moving === (t !== 0)
+        && shown.hud.includes(loop) && shown.panel.includes(loop) && shown.panel.includes(curl)
+        && shown.panel.startsWith(lambdaText) && shown.plot === loop && shown.pill === loop
+        && shown.seam === expectedSeam && shown.bridge === lambdaText && returnDrawn === seamDrawn,
+        JSON.stringify({ shown, bridge: current.bridge, returnDrawn }));
+    }
+    await page.context().close();
+  }
+}
+
 for (const [preset, scene, station, id, expected] of CARDS) for (const lang of ['zh', 'en']) {
   const page = await openStill(T, BOOK, ID, preset, lang);
   const shot = await state(page);

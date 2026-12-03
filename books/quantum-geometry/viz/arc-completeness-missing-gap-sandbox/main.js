@@ -576,18 +576,31 @@
     return { k, f: k >= max || t - k < TINY ? 0 : t - k };
   }
   const lerpAt = (arr, { k, f }) => lerp(arr[k], arr[Math.min(k + 1, arr.length - 1)], f);
+  function bridgeAt(t) {
+    const b = split(t, RAILS.bridge.max);
+    const lam = lerpAt(LAMF, b);
+    const st = b.f ? null : BR[b.k];
+    // The unchanged edges telescope. In rail coordinates, 1 − λ = (k + f) / 4.
+    // Use that difference directly so circulation and face curl round from the same value.
+    const defect = -D_BRIDGE * ((b.k + b.f) / RAILS.bridge.max);
+    const lambdaDecimal = fix(lam, 4);
+    let lambdaLabel = `≈ ${lambdaDecimal}`;
+    if (st) lambdaLabel = `= ${fstr(st.lam)}`;
+    else if (lambdaDecimal === '1.0000') lambdaLabel = '&lt; 1';
+    else if (lambdaDecimal === '0.0000') lambdaLabel = '&gt; 0';
+    const defectLabel = st ? `= ${fstr(st.loop)}` : `≈ ${defect < 0.01 ? defect.toPrecision(2) : fix(defect, 3)}`;
+    return { v: t, ...b, st, lam, ...ringAt(lam), defect, lambdaLabel, defectLabel };
+  }
   /** Everything the page shows of a state. */
   function compute(s) {
     const g = split(s.at.gram, RAILS.gram.max),
       f = split(s.at.fill, RAILS.fill.max),
       c = split(s.at.cage, RAILS.cage.max),
-      o = split(s.at.collapse, RAILS.collapse.max),
-      b = split(s.at.bridge, RAILS.bridge.max);
+      o = split(s.at.collapse, RAILS.collapse.max);
     const sF = lerpAt(S_STF, g),
       det = detF(sF),
       cage = CAGE[s.seed],
-      nu = lerpAt(NUF, o),
-      lam = lerpAt(LAMF, b);
+      nu = lerpAt(NUF, o);
     return {
       gram: { v: s.at.gram, ...g, st: g.f ? null : G1[g.k], s: sF, c: sF * A0, det, B: sF / 4, k31: (sF * sF) / 2, legal: det >= -TINY },
       fill: { v: s.at.fill, ...f, st: f.f ? null : f.k, best: FILL.best[f.k], rots: FILL.rotCount[f.k], nodes: FILL.nodeCount[f.k], next: f.f ? FILL.layers[f.k + 1].length : 0 },
@@ -600,7 +613,7 @@
         ring: { best: RING.best[o.k], nodes: RING.nodeCount[o.k], next: o.f ? RING.layers[o.k + 1].length : 0, turn: s.at.collapse * ALPHA },
         spin: { st: o.f ? null : SPINDLE[o.k], nu, R: RF(nu), V: RF(nu) ** 3, gram: RF(nu) ** 2 / 4, dphi: 2 * Math.atan(nu) }
       },
-      bridge: { v: s.at.bridge, ...b, st: b.f ? null : BR[b.k], lam, ...ringAt(lam) }
+      bridge: bridgeAt(s.at.bridge)
     };
   }
   const calc = () => compute(state);
@@ -1029,7 +1042,7 @@
       }
       default: {
         const g = m.bridge;
-        return g.st ? `Σ e_λ = ${fstr(g.st.loop)}` : `Σ e_λ ${approx(g.loop, 3)}`;
+        return `Σ e_λ ${g.defectLabel}`;
       }
     }
   }
@@ -1107,7 +1120,10 @@
     }
     const g = m.bridge,
       st = g.st;
-    if (!st) return L(`λ ${approx(g.lam, 3)}：Σ e_λ ${approx(g.loop, 3)}，锁住 ${g.locked.filter(Boolean).length}/6。`, `λ ${approx(g.lam, 3)}: Σ e_λ ${approx(g.loop, 3)}, ${g.locked.filter(Boolean).length}/6 locked.`);
+    if (!st) {
+      const locked = g.locked.filter(Boolean).length;
+      return L(`λ ${g.lambdaLabel}，锁住 ${locked}/6。`, `λ ${g.lambdaLabel}, ${locked}/6 locked.`);
+    }
     if (tiny) return `λ = ${fstr(st.lam)} · Σ e_λ = ${fstr(st.loop)} · ${st.locked}/6`;
     if (lens)
       return L(
@@ -1267,8 +1283,8 @@
       st = g.st;
     if (!st)
       return {
-        long: two(`桥弧正在变弱：λ ${approx(g.lam, 3)}，闭链和 Σ e_λ ${approx(g.loop, 3)}，接缝处的品红缺口跟着张开。`, `The bridge arc is weakening: λ ${approx(g.lam, 3)}, loop sum Σ e_λ ${approx(g.loop, 3)}, and the magenta gap at the seam opens with it.`),
-        fig: two(`λ ${approx(g.lam, 3)}：Σ e_λ ${approx(g.loop, 3)}。`, `λ ${approx(g.lam, 3)}: Σ e_λ ${approx(g.loop, 3)}.`)
+        long: two(`桥弧完整度 λ ${g.lambdaLabel}。闭链和等于桥面上的旋度，Σ e_λ = d₁e_λ ${g.defectLabel}。`, `Bridge completeness λ ${g.lambdaLabel}. The loop sum equals the curl on the bridge face, Σ e_λ = d₁e_λ ${g.defectLabel}.`),
+        fig: two(`λ ${g.lambdaLabel}，Σ e_λ ${g.defectLabel}。`, `λ ${g.lambdaLabel}, Σ e_λ ${g.defectLabel}.`)
       };
     if (st.locked === 6)
       return {
@@ -1342,9 +1358,15 @@
       for (let i = 0; i < 6; i++) N('v' + i, offOut(nodeAt(i, g.g[i]), HUB, 20, [0, 6]), `v${'₁₂₃₄₅₆'[i]}`, g.locked[i] ? 'c-cy' : 'c-mg');
       N('hub', off(HUB, 0, -16), 'H', 'c-vi');
       const mid = [RR * 1.02 * cs(betaAt(BRIDGE + 0.5)), RR * 1.02 * sn(betaAt(BRIDGE + 0.5)), ZB + HS * heightAt(hs, BRIDGE + 0.5)];
-      N('bridge', offOut(mid, HUB, 26, [0, -10]), g.lam > 1 - TINY ? '[y, x, x] = y' : g.st ? `λ = ${fstr(g.st.lam)}` : `λ ${approx(g.lam, 2)}`, g.lam > 1 - TINY ? 'c-cy' : 'c-mg');
-      if (abs(g.back - g.g[0]) > 0.002) N('seam', offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30), g.st ? `Σ e_λ = ${fstr(g.st.loop)}` : `Σ e_λ ${approx(g.loop, 2)}`, 'c-mg');
-      else if (!tiny) N('seam', offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]), 'Σ e_λ = 0', 'c-cy');
+      const intact = g.st && isZero(g.st.loop);
+      const cls = intact ? 'c-cy' : 'c-mg';
+      N('bridge', offOut(mid, HUB, 26, [0, -10]), `λ ${g.lambdaLabel}`, cls);
+      if (!tiny || !intact) {
+        const anchor = abs(g.back - g.g[0]) > 0.002
+          ? offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30)
+          : offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]);
+        N('seam', anchor, `Σ e_λ ${g.defectLabel}`, cls);
+      }
     }
   }
   /** A relation and its digits stay on one line; ‖ in the data face. */
@@ -1686,12 +1708,12 @@
     } else {
       const g0 = m.bridge;
       $('plotTitle').innerHTML = kept(L('闭链和 Σ e_λ = 3(1 − λ)：只有桥弧完整（λ = 1）时为 0', 'The loop sum Σ e_λ = 3(1 − λ): zero only with the bridge arc whole (λ = 1)'));
-      $('plotMeta').innerHTML = kept(g0.st ? `Σ e_λ = ${fstr(g0.st.loop)}` : `Σ e_λ ${approx(g0.loop, 3)}`);
+      $('plotMeta').innerHTML = kept(`Σ e_λ ${g0.defectLabel}`);
       strip(cv, [[P.magenta, 'Σ e_λ'], [P.cyan, L('完整 λ = 1', 'whole λ = 1'), 'dot'], NOW], [-0.05, 1.05], 0, 3.2, { xTicks: LAM.map((l) => [fval(l), fstr(l)]), yTicks: [[0, '0'], [1.5, '3/2'], [3, '3']] }, (g) => {
         g.hline(0, P.ink, { width: 1.1, alpha: 0.7 });
         g.line(sample(40, (t) => [t, 3 * (1 - t)]), P.magenta, { width: 2 });
         BR.forEach((st) => g.dot(fval(st.lam), fval(st.loop), st.locked === 6 ? P.cyan : P.magenta, st.locked === 6 ? 4.4 : 3.4));
-        nowMark(g, g0.lam, g0.loop);
+        nowMark(g, g0.lam, g0.defect);
       });
     }
   }
@@ -1726,7 +1748,7 @@
       fill: gf.st != null ? L(`${gf.rots} 个转动 · 余弦 ${fstr(gf.best.cos)}`, `${gf.rots} rotations · cosine ${fstr(gf.best.cos)}`) : `L ${approx(gf.v, 2)}`,
       cage: gc.st != null ? L(`${gc.rots} 个转动 ≤ 24`, `${gc.rots} rotations ≤ 24`) : `L ${approx(gc.v, 2)}`,
       collapse: go.mode === 'transverse' ? (go.st != null ? `detGram3 = 0 · ${nodeCount(go.ring.nodes)}` : `L ${approx(go.v, 2)}`) : go.spin.st ? `detGram3 = R²/4 = ${fstr(go.spin.st.gram)}` : `detGram3 ${approx(go.spin.gram, 4)}`,
-      bridge: gb.st ? `Σ e_λ = ${fstr(gb.st.loop)}` : `Σ e_λ ${approx(gb.loop, 3)}`
+      bridge: `Σ e_λ ${gb.defectLabel}`
     }[s];
     put('roKey', key);
     put('roKeySub', ` · ${L(...SCENE_NAME[s][state.lens])}`);
@@ -1739,18 +1761,18 @@
         ? `${L('缺横向', 'no transverse')} · ${go.st != null ? `L = ${go.k}` : `L ${approx(go.v, 2)}`} · ${nodeCount(go.ring.nodes)} · detGram3 = 0`
         : `${L('缺共轭', 'no conjugate')} · ${go.spin.st ? `ν = ${fstr(go.spin.st.nu)} · R = ${fstr(go.spin.st.R)} · ${fstr(go.spin.st.gram)}` : `ν ${approx(go.spin.nu, 3)} · R ${approx(go.spin.R, 4)} · ${fix(go.spin.gram, 4)}`}`
     );
-    put('roBridge', gb.st ? `λ = ${fstr(gb.st.lam)} · Σ e_λ = ${fstr(gb.st.loop)} · ${gb.st.locked}/6 · d₁e_λ = ${fstr(gb.st.face)}` : `λ ${approx(gb.lam, 3)} · Σ e_λ ${approx(gb.loop, 3)} · ${gb.locked.filter(Boolean).length}/6 · d₁e_λ ${approx(gb.face, 3)}`);
+    const locked = gb.st ? gb.st.locked : gb.locked.filter(Boolean).length;
+    put('roBridge', `λ ${gb.lambdaLabel} · Σ e_λ ${gb.defectLabel} · ${locked}/6 · d₁e_λ ${gb.defectLabel}`);
     put('roNote', readNote());
     put('scenePill', `${L(...LENS_NAME[state.lens])} <strong>${L(...SCENE_NAME[s][state.lens])}</strong>`);
     const pillKey = {
       gram: ['detGram3', gg.st ? fstr(gg.st.det) : fix(gg.det, 3)],
       fill: ['cos', fstr(gf.best.cos)],
       cage: [L('转动', 'turns'), String(gc.rots)],
-      collapse: go.mode === 'transverse' ? ['detGram3', '0'] : ['R', go.spin.st ? fstr(go.spin.st.R) : fix(go.spin.R, 3)],
-      bridge: ['Σ e_λ', gb.st ? fstr(gb.st.loop) : fix(gb.loop, 3)]
+      collapse: go.mode === 'transverse' ? ['detGram3', '0'] : ['R', go.spin.st ? fstr(go.spin.st.R) : fix(go.spin.R, 3)]
     }[s];
-    const exactPill = { gram: !!gg.st, fill: true, cage: true, collapse: go.mode === 'transverse' || !!go.spin.st, bridge: !!gb.st }[s];
-    put('keyPill', `${pillKey[0]} <strong>${(exactPill ? '' : '≈ ') + pillKey[1]}</strong>`);
+    const exactPill = { gram: !!gg.st, fill: true, cage: true, collapse: go.mode === 'transverse' || !!go.spin.st }[s];
+    put('keyPill', s === 'bridge' ? `Σ e_λ <strong>${gb.defectLabel}</strong>` : `${pillKey[0]} <strong>${(exactPill ? '' : '≈ ') + pillKey[1]}</strong>`);
     $('hint').textContent = L('拖琥珀手柄改本卡的量 · 拖空白处转视角 · 空格播放', 'drag the amber handle to change the card · drag empty space to orbit · Space plays');
     $('formula').innerHTML = kept({
       gram: 'detGram3 = 1 + 2B − (κ₁₂ + κ₂₃ + κ₃₁) ≥ 0 · bell² = 8 · diag ∉ range g',
@@ -1809,7 +1831,7 @@
       case 'collapse':
         return state.mode === 'transverse' ? (f > 0 ? `L ${approx(v, 2)}` : `L = ${k}`) : f > 0 ? `ν ${approx(m.collapse.spin.nu, 3)}` : `ν = ${fstr(SPINDLE[k].nu)}`;
       default:
-        return f > 0 ? `λ ${approx(m.bridge.lam, 3)}` : `λ = ${fstr(LAM[k])}`;
+        return `λ ${m.bridge.lambdaLabel}`;
     }
   }
   const clockOpts = {
