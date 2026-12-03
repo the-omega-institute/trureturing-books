@@ -65,6 +65,14 @@ $$
 
 The phase $q(t)$ runs through the unit circle with $1$ removed. Given $E(u,t)=(u,w)$, take $q=w/h(u)$ and recover the height from $t=\operatorname{Im}(1/(1-q))$. Transporting each zero through this chart preserves its multiplicity. The reflection $u+it\mapsto1-u+it$ keeps $q$ and takes the axial position to $1-u$. Classical RH thus places the transported points on the equator $u=1/2$, where the normalized azimuth $q$ equals the Cayley image of the zero. An off-axis point can also be recovered from $(u,w)$. Retaining only $q$ discards $u$.
 
+**Height ambiguity after phase normalization (hand derivation).** For a strip input $s=1/2+\delta+i\gamma$, where $|\delta|\le1/2$ and $\gamma>1$, the normalized value of $z=(s-1)/s$ has the phase of $\gamma^2-1/4+\delta^2+i\gamma$. Let $\gamma'>0$ be the unique solution of
+
+$$
+\gamma'-\frac1{4\gamma'}=\gamma-\frac1{4\gamma}+\frac{\delta^2}{\gamma}.
+$$
+
+The left side is strictly increasing from minus infinity to infinity. The equality of reciprocal phase slopes shows that $z/|z|=q(\gamma')$ exactly, with $\gamma'-\gamma=\delta^2/(\gamma+1/(4\gamma'))$. Thus the normalized reading admits an equatorial explanation at a shifted continuous height. The two signs of $\delta$ give the same normalized reading at each fixed height. If $\gamma$ is known independently, write $\theta_\delta(\gamma)=\arctan\!\bigl(\gamma/(\gamma^2-1/4+\delta^2)\bigr)$. The arctangent subtraction formula gives the phase decrease $\theta_0(\gamma)-\theta_\delta(\gamma)=\delta^2/\gamma^3+O(\delta^2/\gamma^5)$. The unnormalized squared modulus above changes at first order in $\delta$. For a half-angle rotor driven by the normalized phase, equality of phase gives equality of the entire terminal angular distribution for every gate depth. Using a zero catalogue constrains the admissible heights in addition to the phase equation. [Exact phase fibers and gate calibration](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287810793)
+
 **Fourth-weighted Cayley moments and the two-point criterion (hand derivation).** The height phase $q(t)$ lies on the unit circle by construction. To test radial deviation, retain the Cayley value $z_\rho=1-1/\rho$ of each actual zero. Sum all nontrivial zeros with multiplicity to form the fourth-weighted moments
 $$
 m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.
@@ -160,7 +168,7 @@ The sign of the logarithmic derivative of the limiting reading with respect to $
 
 The two heights can also be specified in advance. Fix locations on either side of $s_*$ and extend $\Psi(s,\xi)=J(s,\sqrt{\xi})/\xi^2$ smoothly to $\xi=0$. Both $\Psi$ and $\partial_s\Psi$ have positive lower bounds on a compact positive band containing these locations. For sufficiently small $\ell_1>\ell_2$, let $r=\ell_1/\ell_2$ and $\xi=\ell_2^2$. If $r-1$ is below a fixed threshold, for each $s_1$ moving near the fold there is a unique $s_2>s_1$ with $\Psi(s_2,\xi)=r^4\Psi(s_1,r^2\xi)$. The derivative of the right-hand side with respect to $r$ is positive and uniformly bounded, so $s_2-s_1=O(r-1)$ even for $r$ arbitrarily close to $1$. Along the common $J$ slice, the second normalized reading increases between the two locations on the left of the fold and decreases on the right. Moving $s_1$ between the fixed locations gives equality of $D$ by continuity. The comparison uses the sign of the slice derivative and allows arbitrarily small positive differences in the leg-length ratio.
 
-By the Riemann–von Mangoldt formula, for each fixed $\delta>0$ and sufficiently large $T$ the two disjoint windows $[T,(1+\delta)T]$ and $[(1+2\delta)T,(1+3\delta)T]$ each contain a positive ordinate of a nontrivial zeta zero. Fix one ordinate $\gamma_1,\gamma_2$ in each window first. Concavity of arctangent gives $1<\ell(\gamma_1)/\ell(\gamma_2)\le\gamma_2/\gamma_1\le1+3\delta$. Choose a fixed $\delta$ small enough to meet the ratio condition. With classical RH as input to the critical-line calibration, this gives an exact collision between two distinct actual zero ordinates. The two zeros are fixed while the boundary comparison locations vary.
+By the Riemann–von Mangoldt formula, for each fixed $\delta>0$ and sufficiently large $T$ the two disjoint windows $[T,(1+\delta)T]$ and $[(1+2\delta)T,(1+3\delta)T]$ each contain a positive ordinate of a nontrivial zeta zero. Fix one ordinate $\gamma_1,\gamma_2$ in each window first. Concavity of arctangent gives $1<\ell(\gamma_1)/\ell(\gamma_2)\le\gamma_2/\gamma_1\le1+3\delta$. Choose a fixed $\delta$ small enough to meet the ratio condition. By the critical-line theorem [@conj-riemann-hypothesis], both zeros have real part $1/2$. The calibration therefore gives an exact collision between their distinct ordinates. The two zeros are fixed while the boundary comparison locations vary.
 
 Keeping the purely angular squared diagonal $B$ removes this ambiguity. The expansion $B=2\ell^2-K_t\ell^4/3+O_{C^2}(\ell^6)$ gives the short-leg branch for each $s$. On that branch at fixed $B$, the ratio is $J/B^2=G/12+O_{C^2}(B)$. Since $G=1/f+1/(2f^2)$ has positive second meridional derivative, this even function increases strictly on the positive half-band. Thus $B,J$ determine $|s|,\ell$, and the calibration then recovers height. The oriented $D$ also determines the meridional sign when it is retained.
 
@@ -198,7 +206,7 @@ $$
 
 The averaged Gram matrix of the outer phase exponentials has diagonal one and off-diagonal magnitudes at most $2/(Ld)$ by geometric summation. Its least eigenvalue is at least $1/2$ by the row-sum bound. At least one exponential sum therefore has magnitude at least $A/\sqrt2$. The rest of the spectrum contributes at most $MR^n(r/R)^K$. In particular, if $M(r/R)^K\le A/(2\sqrt2)$ and $R^KA/(2\sqrt2)>|m_0|+4\eta$, then one lag no later than $K+L-1$ certifies failure of the true two-point test for every reported entry error bounded by $\eta$. The observed certificate compares $|\widehat m_n|-\widehat m_0$ to $2\eta$. If the true gap exceeds just $2\eta$, every perturbed two-point inequality still fails, although this observed certificate may need a larger margin.
 
-Take classical RH as input, using the frozen declaration in [@conj-riemann-hypothesis] to write each nontrivial zero as $\rho=1/2+i\gamma$. Let $\mu_n$ be the least eigenvalue of $(m_{j-k})_{0\le j,k<n}$. The node measure has positive weights and infinitely many distinct nodes, so each $\mu_n>0$. The ordinary zero count gives the upper bound
+By the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), each nontrivial zero has the form $\rho=1/2+i\gamma$. Let $\mu_n$ be the least eigenvalue of $(m_{j-k})_{0\le j,k<n}$. The node measure has positive weights and infinitely many distinct nodes, so each $\mu_n>0$. The ordinary zero count gives the upper bound
 
 $$
 \log\mu_n\le-2n\log n+2n\log\log n+O(n).
@@ -206,7 +214,7 @@ $$
 
 For the upper bound put $H=\lfloor n/\log n\rfloor$. Annihilate all distinct conjugate pairs through height $H$ with a polynomial $P$ of degree $n-1$, and put its remaining order at $z=1$. The positive-ordinate count with multiplicity guarantees the degree budget. There is no central ordinate, since the positive alternating Dirichlet eta sum at $1/2$ equals $(1-\sqrt2)\zeta(1/2)$. For a conjugate pair at height $\gamma$ the two Cayley distances multiply to at most $1/(\gamma^2+1/4)$ on the tail, and to $4\gamma^2/(\gamma^2+1/4)$ at $z=-1$. Each zero factor at $1$ costs at most $(2H)^{-1}$ in the normalized ratio $|P(z_\rho)/P(-1)|$. Hence the squared ratio is at most $(2H)^{-2(n-1)}\exp(4\sum_{\gamma\le H}\log(H/\gamma))$, summing distinct positive ordinates. The exponent is $O(H\log H)=O(n)$ by partial summation. The total tail weight is $O(\log H/H^3)$ and $|P(-1)|^2\le n\|\operatorname{coeff}(P)\|_2^2$. This gives the upper Rayleigh bound.
 
-For the lower bound use [the band-limited Montgomery formula (1.5)](https://arxiv.org/abs/1406.5462). Its RH asymptotic for the fixed nonnegative test $f(u)=(\sin(\pi u/2)/(\pi u/2))^2$ gives only $O(V\log V)$ ordered pairs of ordinates through $2V$ separated by at most $h=2\pi/\log(2V)$. The test has Fourier support $[-1/2,1/2]$ and is at least $4/\pi^2$ on $[-1,1]$. The Montgomery weight is bounded below on these pairs. Both the pair sum and the zero count retain multiplicity, including pairs of equal ordinates.
+For the lower bound use [the band-limited Montgomery formula (1.5)](https://arxiv.org/abs/1406.5462). Applying its asymptotic with the critical-line theorem above to the fixed nonnegative test $f(u)=(\sin(\pi u/2)/(\pi u/2))^2$ gives only $O(V\log V)$ ordered pairs of ordinates through $2V$ separated by at most $h=2\pi/\log(2V)$. The test has Fourier support $[-1/2,1/2]$ and is at least $4/\pi^2$ on $[-1,1]$. The Montgomery weight is bounded below on these pairs. Both the pair sum and the zero count retain multiplicity, including pairs of equal ordinates.
 
 Partition $(V,2V]$ into successive bins of width $h$, with a possibly shorter last bin. For bin counts $b_j$, the ordinary zero count gives $\sum_j b_j\asymp V\log V$, while the pair bound gives $\sum_j b_j^2=O(V\log V)$. By Cauchy–Schwarz there are $\gg V\log V$ occupied bins. Keep one ordinate per occupied bin in the more frequent parity class. The selected ordinates are distinct and spaced at least $h$ apart. Taking $V=Cn/\log n$ with sufficiently large fixed $C$ supplies $n$ ordered Cayley nodes with distances at least $c|i-j|\log n/n^2$ and weights at least $cn^{-4}$. The $j$-th Lagrange coefficient norm is at most $2^{n-1}(n^2/(c\log n))^{n-1}/((j-1)!(n-j)!)$, which is bounded by $(C'n/\log n)^{n-1}$. Interpolation gives $\mu_n\ge cn^{-5}(C'n/\log n)^{-2(n-1)}$. Thus
 
@@ -214,7 +222,7 @@ $$
 \log\mu_n=-2n\log n+2n\log\log n+O(n).
 $$
 
-Let $\eta_n$ be the least uniform lag-error budget that permits a real symmetric Toeplitz perturbation to make the block singular or indefinite. Its operator norm is at most $n\eta$, hence $\eta_n\ge\mu_n/n$. For the upper bound use $e_k=-\eta(-1)^k$, which changes the quadratic form of the same trial polynomial by exactly $-\eta|P(-1)|^2$. Dividing the unperturbed quadratic form by $|P(-1)|^2$ and using the earlier tail bound gives the same logarithmic upper estimate as for $\mu_n$. Consequently $\log\eta_n=-2n\log n+2n\log\log n+O(n)$. The lower bound uses a proved restricted-support correlation formula under RH.
+Let $\eta_n$ be the least uniform lag-error budget that permits a real symmetric Toeplitz perturbation to make the block singular or indefinite. Its operator norm is at most $n\eta$, hence $\eta_n\ge\mu_n/n$. For the upper bound use $e_k=-\eta(-1)^k$, which changes the quadratic form of the same trial polynomial by exactly $-\eta|P(-1)|^2$. Dividing the unperturbed quadratic form by $|P(-1)|^2$ and using the earlier tail bound gives the same logarithmic upper estimate as for $\mu_n$. Consequently $\log\eta_n=-2n\log n+2n\log\log n+O(n)$. The lower bound uses the band-limited Montgomery pair correlation formula above.
 
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
@@ -303,11 +311,33 @@ Seen through minimal circular-arc geometry (`MODEL`), $\sigma = \frac{1}{2}$ rev
 
 ### Which finite Li readings retain radial displacement? {#sec-ch31-9-li-radial-projection}
 
-For actual nontrivial zeta zeros, take the classical Riemann hypothesis as the input that puts their Cayley rotors $z=1-1/\rho$ on the unit circle. To compare the finite readings of [the Li–sagitta model](ch34-s30-arc-body-calculus-and-finite-stokes.md#prop-ch34-li-sagitta-frozen), use synthetic quartets at phases $\pm\theta_j$ and radial logarithms $\pm\eta_j$. Radial projection sends both radii to one and retains every occurrence. One quartet contributes $4-4\cos(n\theta_j)\cosh(n\eta_j)$ to the $n$th Li sum. Its difference from the projected sum is $-4\cos(n\theta_j)(\cosh(n\eta_j)-1)$.
+The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives $\operatorname{Re}\rho=1/2$ for each nontrivial zeta zero, so its Cayley rotor $z=1-1/\rho$ lies on the unit circle. To compare the finite readings of [the Li–sagitta model](ch34-s30-arc-body-calculus-and-finite-stokes.md#prop-ch34-li-sagitta-frozen), use synthetic quartets at phases $\pm\theta_j$ and radial logarithms $\pm\eta_j$. Radial projection sends both radii to one and retains every occurrence. One quartet contributes $4-4\cos(n\theta_j)\cosh(n\eta_j)$ to the $n$th Li sum. Its difference from the projected sum is $-4\cos(n\theta_j)(\cosh(n\eta_j)-1)$.
 
 Take $K$ quartets with $\theta_j=(2j+1)\pi/(2K)$ for $0\le j<K$ and a common radial displacement $\eta>0$. The $2K$ unit phases are the roots of $z^{2K}=-1$. Their $n$th power sum vanishes unless $n=2Km$, where it is $2K(-1)^m$. Consequently the first $2K-1$ Li readings agree exactly with the unit-phase projection. The first differing reading is $2K$, and the first negative reading is $4K$.
 
 The first difference cannot be delayed further for $K$ quartets. The original and projected monic root polynomials have degree $4K$, constant coefficient one and reciprocal coefficients, since the quartets are closed under inversion. Newton identities recover the first $2K$ coefficients from the first $2K$ power sums. Reciprocity supplies the rest. Equality of those Li readings would make the multisets coincide.
+
+**Detecting off-circle rotors with a finite matrix (by hand).** For $K$ quartets counted with multiplicity, set $m_n=(4K)^{-1}\sum_z z^n$. The finite Li readings give $m_n=1-\Lambda_n/(4K)$, with $m_0=1$ and $m_{-n}=m_n\in\mathbb R$. Set $x=(z+z^{-1})/2$ and identify conjugate values of $x$, leaving $r\le K$ classes. Then $T=(m_{j-i})_{0\le i,j\le 2r}$ is positive semidefinite exactly when all rotors lie on the unit circle.
+
+For a real-coefficient polynomial $f(z)=\sum_{j=0}^{2r}c_jz^j$, the matrix gives
+
+$$
+c^{\mathsf T}Tc=\frac1{4K}\sum_z f(z)f(z^{-1}).
+$$
+
+When every rotor lies on the unit circle, this averages squared absolute values. If any $x$ is nonreal, take $f(z)=z^rP(x)$ with $P$ real and of degree at most $r$. Requiring $\operatorname{Re}P(x)=0$ at the $r$ representatives leaves a nonzero solution. If it vanished at all representatives, conjugation would give more than $r$ roots. Thus at least one value of $P(x)$ is nonzero and purely imaginary. Each quartet contributes $\operatorname{Re}(P(x)^2)/K$, and the sum is strictly negative.
+
+If all representatives are real and some $x_*\notin[-1,1]$, take a polynomial $Q$ of degree $r-1$ vanishing at the other representatives and set $f(z)=z^r(z-z^{-1})Q(x)$. Each term is $-4(x^2-1)Q(x)^2$, with a negative contribution at $x_*$ and zero elsewhere. In the remaining case all $x$ lie in $[-1,1]$, so the two roots of $z^2-2xz+1=0$ lie on the unit circle.
+
+The common-displacement example above gives $T_{2K-1}=I$. Adding lag $2K$ makes the quadratic form on the unit vector $(e_0+e_{2K})/\sqrt2$ equal to $1-\cosh(2K\eta)$, attaining the uniform $2K$ bound. In this example matrix positivity fails at lag $2K$, while the first negative scalar Li reading occurs at $4K$.
+
+When the actual phase differs from its calibrated value $\theta_j$ by $\Delta_j$, the same vector gives
+
+$$
+1+m_{2K}=1-\frac1K\sum_j\cos(2K\Delta_j)\cosh(2K\eta_j).
+$$
+
+Suppose the phase errors independently satisfy $|2K\Delta_j|\le q_j\le\pi/2$ and the model admits every preparation in those intervals. The largest quadratic form occurs at the edges of the intervals and replaces each cosine by $\cos q_j$. If the last moment is measured within $\varepsilon$, a recorded form below $-\varepsilon$ certifies negativity. At small offsets the leading term is $2K\sum_j(\Delta_j^2-\eta_j^2)$. Phase drift and radial displacement compete at the same order.
 
 The inverse map is $\rho=1/(1-z)$. For $z=e^\eta e^{i\theta}$ the half-plane offset and height are
 

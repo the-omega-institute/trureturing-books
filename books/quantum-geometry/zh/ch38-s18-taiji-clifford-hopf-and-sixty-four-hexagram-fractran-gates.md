@@ -161,6 +161,16 @@ $$
 
    当 $w\le3/5$ 时，两路的转角之差不足一整圈，终点的空间转角相同恰好要求 $I_1=3I_2$。若两人都在终点静止，此时完整的随行标架也对齐。理想的两段巡航可取速率 $3/5$ 和 $5/13$。两路的坐标时间均为 $32L/15$，固有时均为 $28L/15$，最终陀螺转角均为 $\pi/6$，在半程沿切线制动至静止，外路与 S 路的陀螺分别读到 $\pi/8$ 和 $\pi/4$。在终点空间转角相同、容许任意快启停的条件下，坐标到达时长的下确界是 $32L/15$。设 $a=\Gamma-1$，则每单位弧长的耗时 $\frac{1+a}{\sqrt{a(a+2)}}$ 严格递减且严格凸。两半的 $a$ 均值最多是 $1/4$ 和 $1/12$，对两半分别用 Jensen 不等式即得下界。[限速下界与内半圆半径的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7266238994)
 
+   **手工推导。** 若两路各自寻求最短用时，实验室坐标加速度上限会打破等时。设外半圆直径为 $D$，两路总长 $L=\pi D/2$，均从静止出发并在终点静止，限速为 $V>0$，要求实验室坐标时间下的速度向量绝对连续，且欧氏加速度大小几乎处处不超过 $A>0$。若曲率大小为 $k$，用弧长 $s$ 参数化，并令 $y=v^2$，约束为 $(y')^2/4+k^2y^2\le A^2$。设 $m=\min(V^2,A/k)$、$\theta=\arcsin(km/A)$。在 $ky/A<1$ 时从起点积分 $\arcsin(ky/A)$ 的斜率界，得到加速包络 $y=(A/k)\sin(2ks)$。若达到 $ky/A=1$，则从下方取极限。达到 $m$ 后巡航，末段用镜像包络制动。两路长度均足够容纳巡航，且包络可达到。因此最短用时为
+
+   $$
+   T_k=\frac{1}{\sqrt{Ak}}\int_0^\theta\frac{du}{\sqrt{\sin u}}+\frac{L-\theta/k}{\sqrt m}.
+   $$
+
+   S 弧的 $k$ 是外半圆的两倍。它的可行速率也适用于外半圆，但离开起点的一小段，其最优平方速率仅为外半圆的 $\cos(4s/D)$ 倍。积分反速率可见，内 S 弧的最短用时对所有有限正 $A,V,D$ 都严格更长。接点切向连续，允许的有界加速度跳变使它可以匀速通过接点。 [速度包络、严格不等式与积分复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7278668405)
+
+   当 $A>4V^2/D$ 时，两路都达到限速 $V$。把加速和制动段改用速率作积分变量，两路都有相同的 $L/V$ 和 $V/A$ 项。固定 $D,V$ 放大加速度预算，首次分开的项给出 $T_{\mathrm S}-T_{\mathrm O}=2V^5/(5D^2A^3)+O(A^{-5})$。若仪器只报告最短用时，绝对误差严格低于钟差的一半时可保证分辨。 [大加速度展开与误差界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7278747441)
+
    **有限门读出模型（手工推导）。** 在共同实验室系中按前述标准无旋助推去掉瞬时速度，再在起点与半程各作一次霍普夫姿态读出。即使门的标定未知，两次读出也能分辨这两条等钟路径。对 $w\le3/5$ 的给定共同速率处方，外半圆与 S 弧在半程的陀螺转角分别是 $\theta=I_1/R_{\mathrm{out}}$ 和 $2\theta$，其中 $0<\theta\le\pi/8$。用体对角线 $n=(1,1,1)/\sqrt3$ 作探针，令每条待辨路径的两次读出共用下文的一个未知双侧门或门字。起点读数为立方体顶点，有向转轴是带符号坐标轴。不同起点顶点的距离至少为 $2/\sqrt3$。同一起点时，把该顶点移到 $n$，再把外路转轴移到 $+k$，只需比较 S 弧的六种有向轴。代入罗德里格斯公式并用 $0<\tan(\theta/2)<1/5$，最小距离在两轴同向时达到。起点与半程的联合欧氏距离最小为 $2\sqrt{2/3}\sin(\theta/2)$，给两个三维读出加上误差，以六维联合欧氏范数衡量总误差，仪器直接保留这些带噪向量。两份最近记录的中点给出锐噪声半径 $\sqrt{2/3}\sin(\theta/2)$。 [六种有向轴的距离计算](https://github.com/the-omega-institute/trureturing-books/pull/4241#%E5%A4%8D%E7%AE%97)
 
    连续加速度也允许终点等读数。令 $x$ 为各半段内部的归一化弧长，前半用 $a=3h[4x(1-x)]^{3/2}$，后半用 $a=h[4x(1-x)]^{3/2}$，其中 $0<h\le1/12$。两路在起点、半程和终点都静止，半程的陀螺差仍可读出。若把同一速率处方中的 $a$ 再乘 $e^{-\lambda\ell/L}$，两人仍全程等钟，但 $3I_2=e^{-\lambda/2}I_1$，外路减 S 弧的角差为 $-(1-e^{-\lambda/2})I_1/R_{\text{out}}$。由 $0<I_1\le L/8$ 可知，每个正 $\lambda$ 的角差都严格介于 $-\pi/8$ 与 $0$ 之间，终点姿态可以区分。取经典 RH 临界线上实际零点的高度 $\gamma>0$，可用 $\lambda=1/(4\gamma^2)$ 指定这组试验。转角差由两路的有向曲率和共同速率决定。经典 RH 确定零点的实部，所选零点的虚部给出实验标尺。[谱高标定与终点转角](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7266140593)
@@ -411,6 +421,20 @@ $$
 
    次数为 $8$ 的球面谐波可在一侧取平凡字符，另一侧取商群 $2T/Q_8$ 的非平凡字符。取实部给出等号见证。 [完整比较、卷积谱与整数四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279308672)
 
+### 原生双侧门怎样标定截面曲率的误差矩？ {#sec-ch38-18-native-curvature-moments}
+
+`ARGUED` 在极小圆弧体的三维正则边界选一个固定顶点，把它的已配准单位切标架识别为纯四元数空间。令 $e_1$ 为子午方向。若截面单位法向为 $n$，则截面曲率为 $K(n)=K_m+(K_t-K_m)(e_1\cdot n)^2$，其中 $K_m=2+1/f$、$K_t=(2+1/f)^2/2$，$f$ 为此处的角向半径。这个分解来自曲率算子在两个子午截面与纯角向截面上的特征值。对径向读数 $T(\ell)=\alpha\ell^2+\beta\ell^4+o(\ell^4)$，两条长度分别为 $a,b$ 的正交测地腿按固定正比例缩短时，折行读数减去直达读数为 $a^2b^2[\alpha K(n)/3-2\beta+o(1)]$。若在 $S^2$ 均匀抽取法向，$\xi=(e_1\cdot n)^2$ 的一、二阶矩分别为 $1/3,1/5$。
+
+原生双侧门给出一项有限标定。取乘法恒等旋量 $q_0=1$ 作种子，每步独立均匀地选一个 64 卦门。末态旋量的共轭作用用来旋转这个顶点的预先配准切标架。记射影四面体群及其对角半转子子群的均匀测度为 $t,v$。单侧卦的分布为 $(3t-v)/2$，逆元保持其分布。两边各取 $d\ge1$ 步后独立卷积，末态射影律为 $t+4^{-d}(v-t)$。对给定初始法向 $n$，半转子子群保留第一坐标的平方，另两个陪集分别把第二、第三坐标平方送入第一轴。因此 $\xi$ 取三个坐标平方的权重依次为
+
+$$
+w_0=\frac{1+2\cdot4^{-d}}3,\qquad w_1=w_2=\frac{1-4^{-d}}3 .
+$$
+
+对任一有限正步数，若只用一个初始法向，匹配 Haar 的一阶矩要求 $n_1^2=1/3$。余下两个平方坐标之和为 $2/3$，故 $\mathbb E\xi^2\le (2-w_0)/9$，在其中一个平方坐标为零时取等。相较 Haar 的 $1/5$，二阶矩最少缺少 $(5w_0-1)/45$。这也给出在保持均值标定时四阶钟误差系数的方差差。
+
+用两个初始法向可以同时匹配。令 $r=\sqrt{2/5}$，两个法向的平方坐标向量取 $(1-r)(1,1,1)/3+r e_1$ 与 $(1-r)(1,1,1)/3+r e_2$，选择概率分别为 $1/3,2/3$。归入第一轴的较大平方坐标权重恰为 $(w_0+2w_1)/3=1/3$，其余权重为 $2/3$。故 $\mathbb E\xi=1/3$、$\mathbb E\xi^2=(1+2r^2)/9=1/5$，任一正步数都适用。如果探针只接收有理法向方向和有理抽样权，可用 $[e_1],[e_2],[(1,1,1)]$，概率分别为 $2/15,4/15,3/5$。前两方向使 $\xi$ 在 $0,1$ 间取值，按条件概率 $1/3,2/3$ 混合时其均值为 $1/3$。第三方向恒给 $1/3$。按上述总权混合时得到同一组一、二阶矩。
+
 ::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="eight-trigrams-and-sixty-four-bilateral-rotors" height="520"}
 **伏羲八卦体对角旋量 $\mathcal{O}_8$ 与 $8 \times 8 = 64$ 卦双侧有理旋转变爻分层实验卡（`eight-trigrams-and-sixty-four-bilateral-rotors`）。** 紫色三维球极舞台点亮 `Hurwitz.Core` 的 12 枚晶核（8 枚青色体对角八卦旋量 $\mathcal{O}_8$ 全部锁在 $\kappa_+ = \kappa_- = 1/2$ 环面与 $\kappa = 1/4$ 鱼眼层上，配 4 枚品红色坐标轴单位），下方条带同步展开可点选的 $8 \times 8 = 64$ 双侧算子卦格 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(q) = u_{\boldsymbol{\alpha}} q \overline{u_{\boldsymbol{\beta}}}$；拨动琥珀色外卦 $\boldsymbol{\beta}$ 手柄或按变爻汉明距离 $d_H \in \{0, 1, 2, 3\}$ 筛选按钮点选任一重卦，实时核验 `8 + 24 + 24 + 8 = 64` 四壳层与系综均值 $\langle\kappa\rangle_{64} = 16/64 = 1/4$（蓝色 `LEAN ✓ · 无公理` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)，绿色 `LEAN ✓` 锚定 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit) 与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)）。
 :::
@@ -531,6 +555,14 @@ $$
    换轴并把 $\phi$ 变为 $\pi/2-\phi$ 时，$A$ 保持不变，$B$ 反号。中间读数决定两根带符号轴与其坐标系数，只有这种互换会产生另一组标架与角度。因此无序双曝光和单次中间曝光有相同的无噪声纤维。在连续门高模型中，按两种匹配里较短的乘积距离计量，预算 $\eta$ 的无序双曝光等价于预算 $\eta/\sqrt2$ 的单次曝光，二者给出相同的可混淆高度对。
 
    若仪器另外提供有序叉积在固定法线上的准确符号，观察者即可用一位信号恢复次序。对 $\lambda>0$，扰动使符号首次变得不可判定的距离，是两列投影到法线的正交平面后所得矩阵的较小奇异值。门目录的标架全在 $(e_1,e_2)$ 和 $(e_1,e_3)$ 两平面。在跨越 $\pi/4$ 的连续凯莱带上，法线可最优地取 $(0,1,1)/\sqrt2$。对 $a=\sigma/T$，最坏情况下的锐半径为 $2\lambda\sigma/(\sqrt3 T)+O(T^{-2})$。把差通道归一化为单位切向时，逆向扰动的尺度为 $1/(\sqrt2\lambda\sin a)$。一次与两次圆弧输运的比对若需区分次序，就要保留这类定向观测，或在所用纤维上证明方向固定。 [最优定向裕量](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7269530543) · [极小球面三棱锥中的读出](ch34-s04-infinitesimal-trihedron.md#sec-ch34-infinitesimal-spherical-trihedron)
+
+   **六个素数门作相位仪器。**取六位地址 $h=(l,r)$，左右各三位，令 $b(h)=l\cdot r\bmod 2$。当 $b=1$ 时读终端运输线，当 $b=0$ 时读共同参考线；读的是二倍方向，每个地址保留其标签。一次拟合有一个共同安装角和六个自由钟相位，因此地址相位以圈为单位写作 $a+v\cdot h+b(h)\alpha\pmod1$，其中 $\alpha$ 取候选路线的值。两套候选可分别拟合 $a,v$。取共同起始线，在同一终点标架中比较其运输像。[腰面算例的几何取向](https://github.com/the-omega-institute/trureturing-books/blob/a4fe968fc7eacc48b1e0cce93af98e637ef5e96e/books/omega-unification/zh/appendix-a-waist-equal-time-designs.md#L381)。在外腿为 $\pi/8$、有向面积同号的等时腰面算例中，令 $t_2=\sin(\pi/8)$、$t_1=(1-t_2)/(1+t_2)$。两终线的二倍方向相差 $d=2|\arctan t_1-\arctan t_2|/\pi=0.03464398951\ldots$ 圈。
+
+   各候选允许 $f$ 处任意替换，共用 $e$ 个已知擦除位置。将最多可掩盖的差异数记为 $q=2f+e$。对所有可选掩码取最坏情形。对 $0\le q\le27$ 定义 $\rho_q=\min_{|S|=64-q}\min_L\max_{h\in S}|b(h)-L(h)|$，其中 $L$ 遍历六个实变量的仿射函数。预算 $q\ge28$ 时规定 $\rho_q=0$。若 $0<d<1/14$，每份报告的临界半宽是 $d\rho_q/2$。实仿射函数在有限点集上的取值构成闭线性子空间，至该子空间的最短距离能取到。对固定擦除掩码，只有可替换位置还能选择，临界值可能更高。等号时，保留位置可取两预测的短弧中点，其余差异可在双方替换和擦除间分配。$q=0$–$15$ 时 $\rho_q=1/2$；对 $q=16,17,18,19$ 依次为 $7/16,3/7,5/12,2/5$。$q=20$–$21$、$22$–$27$ 和 $28$ 及以上依次为 $1/3,1/4,0$。
+
+   为何最小实误差能给出圆周角的精确门槛？常值拟合使圆周最大差 $\delta\le d/2$。只须考虑 $q\le27$，此时保留超过 32 个地址。沿每个坐标方向的 32 对相邻点至少留下一整对，所以相对钟相可提升到距 $0,d,-d$ 中某一个至多 $2\delta$ 的实数，绝对值至多 $2d$。在一个保留点把安装的提升选到使残差落在 $[-\delta,\delta]$。另一点至多相差六位、目标差至多 $d$，所以提升残差的绝对值至多 $13d+\delta$。它必须距某个整数至多 $\delta$，而 $13d+2\delta\le14d<1$，只可能是零。现在除以 $d$ 正好得到上面的实仿射问题，反向乘 $d$ 则给出相位拟合。删去全部 28 个 $b=1$ 地址时，常零拟合即可。
+
+   前十五次删除都保留一个四点满足 $h_1+h_2=h_3+h_4$、角色交错和绝对值为 $2$ 的平行四边形。600 个这样的四点组中，每组的仿射值交错和为零，故保留一组便迫使归一误差至少为 $1/2$。反向视为同类，按 165 个差向量类别选择要封住的边，整数枚举用 36 个分支状态确认同时击中全部四点组至少要删 16 个地址。常值 $1/2$ 达到上界。以 $q=16$ 为例，偏置 $-7/16$，两侧各用斜率 $(1,2,4)/8$，在 48 点达到误差上界 $7/16$。证书的下界可直接重算。若有不全为零的有理权重 $\lambda_h$ 满足 $\sum\lambda_h=0$、$\sum\lambda_hh=0$，而 $|\sum\lambda_h b(h)|\ge\rho\sum|\lambda_h|$，则误差严格小于 $\rho$ 的拟合必须删去其支撑中的至少一点。对 $q=16,17,18,19,21$ 分别把这些支撑写成删除子句，并限制至多删 $q$ 点，所得五个公式分别含 19,972、20,305、20,864、22,657、124,913 个子句。所引程序逐项检查权重关系并重建公式，DRAT 检查器分别确认五个矛盾证书。$q=20$ 的下界随 $q$ 单调。将地址按右侧三位分成八行。保留至少 37 点时，至少两行各有五点。取两行右字不同的一位，每行各留有一条沿相应左位的单位边。两条平行边可从不同列起步，其角色增量一奇一偶，便构成四角交错和绝对值为 1 的实仿射平行四边形。故归一误差至少为 $1/4$。 [双侧内积仪器的角误差界与可复算证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359386214)
 
 2. **第二层（三维非阿贝尔手征 $\Omega\text{-FRACTRAN}$ 旋子层——压缩至区区 `4` 枚基本赫维茨门！）**：一旦如 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 将状态载体升维至双侧整标度旋量对 $(\mathbf{\Psi}_L, \mathbf{\Psi}_R)$，三维球面的非交换曲率便把 `6` 条阿贝尔通道进一步极限压缩为**仅需 `4` 枚分母为 `2` 的基本手征旋子门**！仅取**乾门** $g_1 := u_{(+,+,+)} = \frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ 与**兑门** $g_2 := u_{(+,+,-)} = \frac{1+\mathbf{i}+\mathbf{j}-\mathbf{k}}{2}$，非对易乘积当场涌现整套泡利正交三轴与中心反演：
 
@@ -654,7 +686,7 @@ $$
 **六素数阶乘寄存器（$M_6 = 30{,}030$）对比四门手征赫维茨 $\Omega\text{-FRACTRAN}$ 双层极小门编码实验卡（`six-prime-primorial-and-four-gate-omega-fractran`）。** 同台对照第一层青色六素数阶乘无平方因子柱 $\{2, 3, 5\} \times \{7, 11, 13\}$（`泰 = 30 ↔ 否 = 1001`、`既济 = 110 ↔ 未济 = 273`，乘积恒为 $30{,}030$，配令牌素数 `17` 守卫一拍停机）与第二层紫色四门手征旋子 $\{L_{g_1}, L_{g_2}, R_{\overline{g_1}}, R_{\overline{g_2}}\}$（`g₁g₂ = +j`、`g₂g₁ = +i` 字长 $\le 3$ 生成全部射影八卦）；拨动琥珀色步进手柄逐拍校验一拍停机与手征旋子步径（并在依据面板核验词序分离；蓝色 `LEAN ✓ · 无公理` 锚定 [`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)，绿色 `LEAN ✓` 锚定 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals) 与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)）。
 :::
 
-**泰卦三拍读数的共同钟（手工推导）。** 令 $u=(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$，从 $1$ 开始反复施行泰卦 $q\mapsto uqu$。因为 $u^3=-1$，第 $n$ 拍的 $\kappa_+$ 呈 $1,1/2,1/2$ 的三拍周期。取三坐标循环置换 $C$ 和 $v=(1,1,0)$，同一读数等于 $\langle v,C^n v\rangle/2$。因此可绕 $(1,1,1)$ 轴匀速旋转，在整数时刻重放三拍读数。与 Cayley 相位旋转取张量积，就得到《Ω 统一》附录 A 的相干因子。若用实际 ζ 零点给定相位，取经典 RH 为输入。
+**泰卦三拍读数的共同钟（手工推导）。** 令 $u=(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$，从 $1$ 开始反复施行泰卦 $q\mapsto uqu$。因为 $u^3=-1$，第 $n$ 拍的 $\kappa_+$ 呈 $1,1/2,1/2$ 的三拍周期。取三坐标循环置换 $C$ 和 $v=(1,1,0)$，同一读数等于 $\langle v,C^n v\rangle/2$。因此可绕 $(1,1,1)$ 轴匀速旋转，在整数时刻重放三拍读数。与 Cayley 相位旋转取张量积，就得到《Ω 统一》附录 A 的相干因子。若以实际 ζ 零点给定相位，临界线定理 [@conj-riemann-hypothesis] 将每个非平凡零点定位在临界线上，其 Cayley 像因而在单位圆上。
 
 若背景沿这只钟由强连续的正自伴收缩半群演化，其一步算子在循环制备空间上的谱测度 $\nu$ 必须满足 $\nu(\{0\})=0$。全体整数矩确定 $\nu$，而一单位时间的谱乘子 $e^{-A}$ 在生成元 $A\ge0$ 的有限谱值上严格为正。反过来，在 $L^2(\nu)$ 上取 $A$ 为乘以 $-\log t$ 的算子，再和相干旋转取正交直和，即可得到附录 A 所设的同钟混合。两块共同的刻度属于这个模型。从零 $\pi$ S 弧及雷吉壳层动力学导出该刻度与制备权重仍然是开放问题。 [共同钟构造与锐噪声端点](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7281924890)
 

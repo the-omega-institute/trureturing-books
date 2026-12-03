@@ -564,7 +564,7 @@ $$
 
 ## D.7.2 哪些原生输入或有理输入能识别随机双侧门？ {#spinor-ou-bilateral-gate-shared-inputs}
 
-`ARGUED` 为检验 §38.18 的双侧作用，改为随机选择同一个门 $g:z\mapsto Lz\bar R$ 并在两个已知输入上复用。记 $H$ 为 $24$ 个 Hurwitz 单位，$\mathcal G=(H\times H)/\{\pm(1,1)\}$ 有 $288$ 个不同的作用。观察量为有符号端点；只确定作用时同时翻转 $L,R$ 给出同一个元素。每个实验记录选取输入对 $(1,a)$，其中 $a=i,j,k$ 之一，在不同记录间重新抽取门。令 $C_a:z\mapsto az\bar a$。固定 $1$ 的作用必为共轭，再固定 $a$ 要求共轭因子属于 $\{\pm1,\pm a\}$。因此给定一对输出后只有两个可能的门。若 $p(g)$ 为门的点质量，观察到候选 $g$ 的这对输出的概率就是 $S_a(g)=p(g)+p(gC_a)$。
+`ARGUED` 从 $1$ 出发，可给原生双侧门重权以匹配 Haar 四次矩。任意原生地址律的完整六次张量平方缺陷至少为 $1/64$。两侧各加同一组四枚有理单位标签，一次制备即可消掉这个缺陷。[六次矩的锐界与有理配方](appendix-a-native-haar-moment-denominators.md#ou-native-projective-sixth-moment)。若要辨认 §38.18 的双侧作用本身，随机选择同一个门 $g:z\mapsto Lz\bar R$ 并在两个已知输入上复用。记 $H$ 为 $24$ 个 Hurwitz 单位，$\mathcal G=(H\times H)/\{\pm(1,1)\}$ 有 $288$ 个不同的作用。观察量为有符号端点；只确定作用时同时翻转 $L,R$ 给出同一个元素。每个实验记录选取输入对 $(1,a)$，其中 $a=i,j,k$ 之一，在不同记录间重新抽取门。令 $C_a:z\mapsto az\bar a$。固定 $1$ 的作用必为共轭，再固定 $a$ 要求共轭因子属于 $\{\pm1,\pm a\}$。因此给定一对输出后只有两个可能的门。若 $p(g)$ 为门的点质量，观察到候选 $g$ 的这对输出的概率就是 $S_a(g)=p(g)+p(gC_a)$。
 
 三个共轭 $C_i,C_j,C_k$ 均为对合且 $C_jC_i=C_k$。从三个输入对的输出分布可逐门读出
 
@@ -721,7 +721,7 @@ $$
 \tau\ge\frac{k\log2-\log(2+(1+2R/A)^2)}{2(A+2R)}.
 $$
 
-由临界线单零点所占的正比例及黎曼–冯·曼戈尔特计数公式，固定 $A$ 时，精确匹配高度 $T$ 以内的全部纵标要求 $\tau$ 至少按 $\log T$ 的量级增长。对于更简单的 $m$ 个互异固定时延平面，若各平面的相干制备权重为 $p_j$，在书中所用的临界线前提下，带高度截断的 Landau 估计给出每个固定非零频率的相位和界 $O_\lambda(T)$，其中包括素数幂共振。除以量级为 $T\log T$ 的计重数正纵标总数，便得平均有符号超额的极限为 $\sum_j p_j^2\ge1/m$。每个非平凡特征标的均值都趋于零，因此相位向量在时延环面相应单参数子群的闭包上等分布。单位元邻域具有正测度，绝对误差的上极限因而为一。[已有的时钟分割论证](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/zh/ch03-s04-s02-four-leg-orthogonal-routes.md#L187) · [单零点密度，定理 1.1](https://arxiv.org/pdf/1002.4127) · [固定频率估计](appendix-c.md#尖截断的陆道和)
+由临界线单零点所占的正比例及黎曼–冯·曼戈尔特计数公式，固定 $A$ 时，精确匹配高度 $T$ 以内的全部纵标要求 $\tau$ 至少按 $\log T$ 的量级增长。对于更简单的 $m$ 个互异固定时延平面，若各平面的相干制备权重为 $p_j$，结合[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)与带高度截断的 Landau 估计，可以给出每个固定非零频率的相位和界 $O_\lambda(T)$，其中包括素数幂共振。除以量级为 $T\log T$ 的计重数正纵标总数，便得平均有符号超额的极限为 $\sum_j p_j^2\ge1/m$。每个非平凡特征标的均值都趋于零，因此相位向量在时延环面相应单参数子群的闭包上等分布。单位元邻域具有正测度，绝对误差的上极限因而为一。[已有的时钟分割论证](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/zh/ch03-s04-s02-four-leg-orthogonal-routes.md#L187) · [单零点密度，定理 1.1](https://arxiv.org/pdf/1002.4127) · [固定频率估计](appendix-c.md#尖截断的陆道和)
 
 ### 一次角度切分保留了频率源的哪些信息？ {#ou-angular-sector-frequency-source}
 

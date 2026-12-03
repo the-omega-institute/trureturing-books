@@ -154,6 +154,19 @@ $$
 | $[1 : 0]$ | $1$ | $0$ | $1$ | $(-1, 0)$ | 未来对径闭合极点（驯服 $\infty$） |
 | $[-1 : 1]$ | $2$ | $1/2$ | $1/2$ | $(0, -1)$ | 现在负半环自对偶镜像 |
 
+### 平方正弦读数的最优参考方向 {#ou-projective-spread-optimal-reference}
+
+`ARGUED` 设未知斜率 $u\in[L,U]$，其中 $1\le L<U$。以角度 $\theta$ 的固定射线为参考，平方正弦读数为 $D_\theta(u)=\sin^2(\arctan u-\theta)$。因为 $|D_\theta'(u)|\le(1+u^2)^{-1}$，任意参考在整个区间上的最小导数绝对值至多为 $(1+U^2)^{-1}$。
+
+取 $\theta_*=\arctan U-\pi/4$，对应参考斜率 $(U-1)/(U+1)$。当 $U$ 为有理数时，这就是一条有理射线。令 $\Delta=\arctan U-\arctan u$，则 $D_{\theta_*}'(u)=\cos(2\Delta)/(1+u^2)$，并且
+$$
+(1+U^2)\cos(2\Delta)-(1+u^2)
+=(U-u)\left(U+u-\frac{2(U-u)}{1+u^2}\right)\ge0.
+$$
+括号至少为 $2u$，因为 $u\ge1$。所以该参考的最小斜率导数恰为 $(1+U^2)^{-1}$，并在 $u=U$ 取得。
+
+若读数绝对误差至多为 $\delta$，裁剪到可行值域后求逆，最坏斜率误差至多为 $(1+U^2)\delta$。固定区间并令 $\delta\downarrow0$，对任给 $0<\varepsilon<1$，取 $h=2(1-\varepsilon)(1+U^2)\delta$。由 $[U-h,U]$ 上的统一导数上界，充分小的 $\delta$ 下两端在每个参考方向上的读数差都不超过 $2\delta$。给每次查询返回两读数的中点，可让两端斜率产生完全相同的观测，最坏误差至少为 $h/2$。令 $\varepsilon\downarrow0$ 得精确首项系数 $1+U^2$。[最优有理参考的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353298783)
+
 ## 2.3 齐次圆群乘法、婆罗摩笈多—斐波那契范数乘性与有限法雷视界 {#sec-ch02-circle-multiplication}
 
 齐次整数对不仅能静止地标记圆周上的点，它们自身就带有闭包的**纯整数圆群乘法**——无需把点换算成弧度角再做加法，直接用两次整数乘法就能复合任意两段圆弧！

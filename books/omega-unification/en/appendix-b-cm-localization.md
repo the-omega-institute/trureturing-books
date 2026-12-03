@@ -542,6 +542,50 @@ $$
 
 Consequently, every nonzero $h\in C_c^\infty((0,10);\mathbb C)$ with zero integral on each of these $524288$ cells satisfies $\mathcal W_{\rho,5}(h)>\|h\|_2^2/2$. This is a complement bound for the complete form; the continuous proof remains a manual derivation (`ARGUED`), and the rational calculation assembles or certifies no huge finite matrix. The finite block and all its coupling to the complement still require control, so positivity on the entire length-ten test class and on arbitrary support has not followed. The fixed truncated operator used in the [cell Schur comparison](appendix-b-cm-schur-inverses.md) requires its own positivity test.
 
+**Arithmetic crossings without a carrier-count loss.** Taking absolute block bounds and summing them incurs a harmonic loss; retaining endpoint phases gives a uniform bound. The following manual derivation (`ARGUED`) controls only the arithmetic blocks between distinct carriers. In $\mathcal H_{10}=L^2((0,10);\mathbb C)$, continue to use $Q_m$ for the preceding fine-cell-average complement projection. Put $N=256$, $m=524288$, $\Delta=10/N$, $t_1=m\pi/5$, choose any finite set $\mathcal P\subset\mathbb Z_{>0}$, and define
+
+$$
+\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)e^{ipt_1x},
+\qquad p\in\mathcal P,\quad0\le j<N.
+$$
+
+Each fine cell contains exactly $p$ periods, and each envelope cell exactly $2048p$. These functions are therefore orthonormal, and their synthesis map $U$ is an isometric embedding into $Q_m\mathcal H_{10}$; each carrier has $N$ independently chosen complex coefficients. For $0<r<10$, take the directed translation $T_rf(x)=f(x+r)$ on the original interval, with zero extension outside it. Write $r=(d+\theta)\Delta$, where $0\le d<N$, $0\le\theta<1$, and set $(\mathsf S_dx)_j=x_{j+d}$, taking out-of-range components as zero and $\mathsf S_N=0$. Define
+
+$$
+\begin{aligned}
+\mathsf H_{pq}&=\begin{cases}(p-q)^{-1},&p\ne q,\\0,&p=q,\end{cases}&
+\mathsf Z_r&=\operatorname{diag}_{p\in\mathcal P}(e^{ipt_1r}),\\
+\mathsf D_r&=\mathsf S_d-\mathsf S_{d+1},&
+\|\mathsf D_r\|&\le2.
+\end{aligned}
+$$
+
+For $p\ne q$, integrate directly over the intersection of two cells. Every carrier phase is $1$ at every cell endpoint, giving
+
+$$
+\langle\psi_{p,i},T_r\psi_{q,j}\rangle
+ =\frac{e^{ipt_1r}-e^{iqt_1r}}{i(q-p)\Delta t_1}
+   \bigl(\mathbf1_{j=i+d}-\mathbf1_{j=i+d+1}\bigr).
+$$
+
+The two possible intersections are the complementary pieces offset by $\theta$; their endpoint phase differences have opposite signs. Cells beyond the right endpoint remain zero, with no periodic wraparound. Thus removing the same-carrier blocks from $U^*T_rU$ gives exactly
+
+$$
+\mathsf C_r=\frac{i}{\Delta t_1}
+  (\mathsf Z_r\mathsf H-\mathsf H\mathsf Z_r)\otimes\mathsf D_r.
+$$
+
+The discrete Hilbert matrix satisfies $\|\mathsf H\|\le\pi$, independently of the size or gaps of $\mathcal P$: in the circle Fourier representation, the multiplier $i(\pi-u)$ for $0<u<2\pi$ has, at every $k\ne0$, Fourier coefficient $1/k$ and has zero constant coefficient. Extend a finite coefficient sequence by zero on the integer lattice, then use Parseval's identity and $|i(\pi-u)|\le\pi$ to obtain the compressed matrix bound. Since $\mathsf Z_r$ is unitary, its commutator has norm at most $2\pi$, so $\|\mathsf C_r\|\le4\pi/(\Delta t_1)$.
+
+Now sum $V_{10}=\frac12\sum_n a_n(T_{r_n}+T_{r_n}^*)$, where $r_n=\log n$, retaining all $322$ signed terms and the primitive corrections at $25,625,15625$. Write $V_{\rm cross}$ for the off-diagonal carrier part of $U^*V_{10}U$. The [complete rational coefficient enumeration](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d) gives $A=\sum_n|a_n|<97$, hence
+
+$$
+\|V_{\rm cross}\|\le\frac{4\pi A}{\Delta t_1}
+ =\frac A{1024}<\frac{97}{1024}<\frac1{10}.
+$$
+
+This holds for every finite set of positive integer carriers and extends by continuity to the closed span of all positive integer carriers; absolute values enter only this error bound. It does not control same-carrier arithmetic blocks or the complete Gamma coupling, and it does not exhaust $Q_m$. The continuous mixed tail floor, complete residual Gram acceptance and [$17/2$ gap with its finite-rank Schur correction](appendix-b-cm-multilevel-schur.md#sec-ou-appb-cm-signed-residual-certificate) each still require their own proofs.
+
 Returning to length nine, we now complete the exact block decomposition of one bounded truncated operator. The complete-tail estimate above does not automatically provide a complement bound for that truncation.
 
 **The Exact Schur Remainder of One Truncated Operator.** Let $Ux=\sum_{j=-3}^3x_jp_j$, so $U^*U=B$ and the orthogonal projection is $P=UB^{-1}U^*$. For $0\le\lambda\le9/100000$, take $J=2048$ and define
@@ -644,7 +688,285 @@ Any such uniform scalar bounds must therefore satisfy $\delta<9/4<27/10<\beta$, 
 
 ### Affine Inverse Bounds and Unresolved Residuals {#sec-ou-appb-cm-affine-inverse}
 
-After uniform scalar bounds fail for the seven-dimensional projection, a $4096$-cell space can separate the entire infinite complement. [Cell Schur certificates and inverse bounds](appendix-b-cm-schur-inverses.md) give the full reduction: on $\operatorname{ran}Q_N$, $I/2\preceq Q_NLQ_N\preceq33I$, while the sufficient conditions from scalar and affine inverse bounds are rigorously excluded. The quadratic inverse bound and error Gram comparison retain the true second moment and continuous residuals; each finite certificate requires its own precise scope. That page retains all arithmetic signs, primitive corrections and fine-cell error arguments. We now return to the global target for arbitrary support.
+After uniform scalar bounds fail for the seven-dimensional projection, a $4096$-cell space can separate the entire infinite complement. [Cell Schur certificates and inverse bounds](appendix-b-cm-schur-inverses.md) give the full reduction: on $\operatorname{ran}Q_N$, $I/2\preceq Q_NLQ_N\preceq33I$, while the sufficient conditions from scalar and affine inverse bounds are rigorously excluded. The quadratic inverse bound and error Gram comparison retain the true second moment and continuous residuals; each finite certificate requires its own precise scope. That page retains all arithmetic signs, primitive corrections and fine-cell error arguments. We next test the missing mixed floor on a richer carrier space before returning to the global target for arbitrary support.
+
+### Carrier Positivity Survives Envelope Refinement {#sec-ou-appb-cm-512-carriers}
+
+A continuous complement bound must cover arbitrary variation within cells. Refining each carrier's independent envelope to $512$ cells excludes a larger class of candidate negative directions than $256$-cell envelopes, while retaining all coupling between carriers. The following is a manual derivation (`ARGUED`), with its finite part supported by the [exact integer program and acceptance receipt](https://gist.github.com/AlyciaBHZ/e0f05523842220e3f37ff61b1115532e/8e5a7f2a88bf428c9e65cb4d8f881f8ef4213711), not a new Lean verification.
+
+In $\mathcal H_{10}=L^2((0,10);\mathbb C)$, put $N=512$, $m=524288$, $\Delta=10/N$, $T=m\pi/5$, $K=4096$, and take
+
+$$
+\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)e^{ipTx},
+\qquad 1\le p\le K,\quad0\le j<N.
+$$
+
+Each fine cell contains exactly $p$ periods and each envelope cell exactly $1024p$. These $NK=2097152$ functions are therefore orthonormal, with span $\mathcal S$ contained in $Q_m\mathcal H_{10}$. Each carrier admits an arbitrary independent complex envelope. The finitely many endpoint jumps give an $O(v)$ squared translation increment near zero, still integrable against $1/(2\sinh(v/2))$, so $\mathcal S$ lies in the complete Gamma form domain.
+
+**Uniform acceptance of the signed arithmetic blocks.** Write $V_{10}=\frac12\sum_n a_n(T_{r_n}+T_{r_n}^*)$, where $r_n=\log n$, using zero extension outside the original interval. Retain all $322$ signed terms and the primitive corrections at $25,625,15625$. Put $s_n=\lfloor r_n/\Delta\rfloor$ and $\theta_n=r_n/\Delta-s_n$; the same-carrier compression $V^{pp}$ has positive-distance Toeplitz coefficients
+
+$$
+b_{p,d}=\frac12\sum_n a_ne^{ipTr_n}
+ \bigl((1-\theta_n)\mathbf1_{d=s_n}+\theta_n\mathbf1_{d=s_n+1}\bigr).
+$$
+
+Negative distances take conjugates; the diagonal vanishes because $r_n>\Delta$. Rational intervals enclose each summand's real and imaginary parts before rounding with denominator $D=2^{18}$, with error at most $2/D$ per summand. Each term occupies only two positive-distance diagonals. Including Hermitian reflection, the resulting Hermitian integer matrix $Q_p$ satisfies $\|V^{pp}-Q_p/D\|\le5152/D=161/8192$. Phase powers are recomputed directly every $32$ steps and every rounding error is checked; a long interval recurrence's width is not assumed to guarantee precision.
+
+Set $q_d=(Q_p)_{0d}$, $q_{-d}=\overline{q_d}$, and $B_p=Q_p^2$. Integer convolution gives the first row; the remaining rows follow from the finite-interval identity
+
+$$
+(B_p)_{i+1,j+1}-(B_p)_{ij}
+ =\overline{q_{i+1}}q_{j+1}-q_{N-1-i}\overline{q_{N-1-j}},
+\qquad0\le i,j<N-1.
+$$
+
+An infinite Toeplitz symbol cannot discard the endpoint correction on the right. Enclosing moduli upwards with $|u+iv|\le\max(|u|,|v|)+\min(|u|,|v|)/2$ gives a maximum absolute row sum at most $22576849728803/2$ over all $4096$ blocks, with the widest bound at $p=3890$. Since $\|Q_p\|^2=\|B_p\|$, upward-rounded square roots and the coefficient error give
+
+$$
+\|V^{pp}\|\le\frac{1682489}{131072}<\frac{257}{20}<13<14
+\qquad(1\le p\le4096).
+$$
+
+All integer intermediates are bounded before the operations, including $8N(50D)^2=703687441776640000<2^{63}$. Arbitrary-precision direct integer matrix multiplication independently checks the blocks $p=1,3890$. Numerical eigenvalues and quadrature play no role in acceptance.
+
+**Complete cross energy without accumulation in the carrier count.** Let $\mathfrak g$ denote the complete Gamma energy and $G_{\mathcal S}$ its matrix in the displayed orthonormal basis. Write $G_{\mathcal S}=\operatorname{diag}_p(\tau_0(pT)I_N)+E$. Put $\alpha_\ell=\ell+1/2$, $u_\alpha=1-e^{-\alpha\Delta}$, and $z_{pq}(\alpha)=((\alpha-ipT)(\alpha-iqT))^{-1}$. Every endpoint phase is one. Exact integration over same-cell triangles and different-cell rectangles gives
+
+$$
+E_0^{pq}=\frac2\Delta\operatorname{Re}\sum_{\ell\ge0}u_\alpha z_{pq}(\alpha),\qquad
+E_d^{pq}=-\frac1\Delta\sum_{\ell\ge0}e^{-\alpha(d-1)\Delta}u_\alpha^2z_{pq}(\alpha),\qquad
+E_{-d}^{pq}=\overline{E_d^{qp}}.
+$$
+
+Here $1\le d<N$, with no truncation of the Gamma sum. Sum the geometric series in both cell-distance directions and split the integral in $\alpha$ at $T\min(p,q)$ and $T\max(p,q)$ to obtain
+
+$$
+\|E^{pq}\|\le\frac4\Delta\left(
+ \frac1{T^2pq}+\frac{2+|\log(p/q)|}{T\max(p,q)}\right).
+$$
+
+Use Schur weights $p^{-1/2}$. Decreasing-function integral comparisons bound the logarithmic term's weighted row sums over $q\le p$ and $q>p$ by $8/T$ each; $\sum_{q\ge1}q^{-3/2}<3$ controls the remaining term. Thus every finite set of positive integer carriers satisfies
+
+$$
+\|E\|\le\frac{64}{\Delta T}+\frac{12}{\Delta T^2}
+ <\frac1{100}+\frac3{524288000}<\frac1{64}.
+$$
+
+The numerical comparison uses only $\pi>25/8$, so $\Delta T=2048\pi>6400$ and $T>327680$. The arithmetic crossing also remains. Let $\mathsf H_{pq}=1/(p-q)$ for $p\ne q$, with zero diagonal, and $\mathsf Z_r=\operatorname{diag}_p(e^{ipTr})$. For $r=(d+\theta)\Delta$, put $(\mathsf S_dx)_j=x_{j+d}$ with out-of-range components zero, giving a cell shift without wraparound. The off-carrier part of a directed translation is exactly
+
+$$
+\mathsf C_r=\frac{i}{\Delta T}
+ (\mathsf Z_r\mathsf H-\mathsf H\mathsf Z_r)
+ \otimes(\mathsf S_d-\mathsf S_{d+1}).
+$$
+
+Direct integration gives opposite endpoint phase differences on the two intersecting subcells. The discrete Hilbert matrix has multiplier $i(\pi-u)$ in the circle Fourier representation, so $\|\mathsf H\|\le\pi$. Its commutator with a unitary diagonal matrix has norm at most $2\pi$, and the shift difference has norm at most two. Complete coefficient enumeration gives $A=\sum_n|a_n|<97$, hence the entire arithmetic off-carrier operator satisfies
+
+$$
+\|V_{\rm cross}\|\le\frac{4\pi A}{\Delta T}
+ =\frac A{512}<\frac{97}{512}<\frac15.
+$$
+
+Absolute values enter only the error bound; the same-carrier blocks retain the original signs. The complete Gamma scalar satisfies $\tau_0(pT)\ge\tau_0(T)>2933/100$. Finite acceptance retains the first $2048$ summands individually and includes the remaining infinite tail's lower bound $\log(1+T^2/(2048+1/2)^2)$. Thus every nonzero $h\in\mathcal S$ satisfies
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\frac{2933}{200}-\frac{257}{20}-\frac1{128}-\frac15
+ =\frac{5143}{3200}>\frac85.
+$$
+
+The coarser $256$-cell envelope space retains a stronger floor. Its [complete integer certificate](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d) gives, for the same $1\le p\le4096$, the bound $\|V^{pp}\|\le98823/8192<121/10$. Doubling the cell width reduces the preceding complete Gamma error and arithmetic crossing bounds below $1/128$ and $1/10$, respectively. Thus, in this $1048576$-dimensional space, every nonzero $h$ satisfies
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\frac{2933}{200}-\frac{121}{10}-\frac1{256}-\frac1{10}
+ =\frac{15751}{6400}>2.
+$$
+
+These bounds cover every complex linear combination in the specified carrier spaces, including all cross terms. They still do not exhaust $Q_m$: envelopes vary only on finitely many coarse cells and carriers are restricted to the listed positive integers. The full continuous mixed tail floor, actual complete residual Gram acceptance, and the $17/2$ gap retaining its finite-rank Schur correction remain unresolved. This independent CM positivity route does not extend the [scope of the compact Dirichlet GRH proof or the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), or prove general Hecke, Dedekind or Artin GRH, or zero simplicity.
+
+### The Signed Integer Carrier Closure and Its Missing Directions {#sec-ou-appb-cm-positive-carrier-closure}
+
+Adding negative carriers requires more than conjugating the positive-carrier result: the two signs retain complete Gamma coupling. The following manual derivation (`ARGUED`) controls that coupling before letting the carrier count tend to infinity. Keep the preceding $N=512$, $m=524288$, $\Delta=10/N$, $T=m\pi/5$ and $\psi_{p,j}$, but now take $p\in\mathbb Z\setminus\{0\}$. These functions remain orthonormal with zero mean on every fine cell. Write $U$ for their isometric synthesis map and $\mathcal S_{\pm}\subset Q_m\mathcal H_{10}$ for their closed span; every carrier has an arbitrary independent complex $512$-cell envelope.
+
+**Opposite-sign Gamma blocks.** The preceding complete triangle and rectangle formulas remain valid for all nonzero signed $p,q$. In particular, for $p\ne q$ their contribution to $K_\alpha$ from the two same-cell triangles is $-2\operatorname{Re}(u_\alpha z_{pq}(\alpha))/\Delta$, including when $q=-p$. The absolute bound uses only
+
+$$
+|z_{pq}(\alpha)|=
+ \frac1{\sqrt{(\alpha^2+p^2T^2)(\alpha^2+q^2T^2)}}.
+$$
+
+Thus the preceding block bound applies with $|p|,|q|$ in place of $p,q$. With Schur weights $|p|^{-1/2}$, every absolute frequency occurs twice, doubling the row budget. For every finite signed carrier set and every Gamma partial sum,
+
+$$
+\|E\|\le\varepsilon_{\pm}
+ :=\frac{128}{\Delta T}+\frac{24}{\Delta T^2}
+ <\frac1{50}+\frac3{262144000}<\frac1{32},
+\qquad
+G=\operatorname{diag}_{p\ne0}(\tau_0(|p|T)I_N)+E.
+$$
+
+The numerical comparison uses only $\pi>25/8$. For partial sums, the diagonal entries also use the corresponding partial sums, with the same error constant.
+
+**The arithmetic budget does not double.** Regard the preceding $\mathsf H$ as the compression to $\mathbb Z\setminus\{0\}$ of the discrete Hilbert transform on all integers. Its norm remains $\|\mathsf H\|\le\pi$. The same endpoint-phase commutator formula gives $\|V_{\rm cross}\|<97/512<1/5$, including opposite-sign crossings. Since $V_{10}$ is real, $V^{-p,-p}=\overline{V^{pp}}$, so for $1\le|p|\le4096$ the bound $\|V^{pp}\|<257/20$ remains valid; for higher carriers use the complete bound $\|V_{10}\|<1269/50$. All $322$ signed terms and the primitive corrections at $25,625,15625$ remain.
+
+**Complete Gamma growth at high carriers.** For $|p|\ge4097$, we have $|p|T>s_0=4097\cdot327680=1342504960$. Retain the first $64$ terms and an integral lower bound for the complete remaining tail:
+
+$$
+\tau_0(|p|T)>
+ \sum_{\ell=0}^{63}\frac{2s_0^2}{\alpha_\ell(\alpha_\ell^2+s_0^2)}
+ +\log\left(1+\frac{4s_0^2}{129^2}\right)
+ >\frac{3061}{250}+\frac{16851}{500}
+ =\frac{22973}{500}>\frac{4593}{100}.
+$$
+
+Both rational lower bounds are directly reproducible. Put $x=1+4s_0^2/129^2$, $y=x/2^{48}\in(1,2)$ and $\ell_{12}(w)=2\sum_{k=0}^{11}w^{2k+1}/(2k+1)$. The finite rational sum exceeds $3061/250$, while the positive logarithm series gives $\log x>48\ell_{12}(1/3)+\ell_{12}((y-1)/(y+1))>16851/500$.
+
+**The exact form domain in the closure.** Let $\mathfrak g_J$ retain the first $J$ nonnegative Gamma terms, and put
+
+$$
+d_J(p)=2\sum_{\ell<J}
+ \frac{(pT)^2}{\alpha_\ell(\alpha_\ell^2+(pT)^2)}.
+$$
+
+For fixed $J$, both the form and diagonal operator are bounded, so density of finite sequences extends the same error estimate to every $c\in\ell^2(\mathbb Z\setminus\{0\};\mathbb C^N)$:
+
+$$
+\left|\mathfrak g_J(Uc)-\sum_{p\ne0}d_J(p)\|c_p\|^2\right|
+ \le\varepsilon_{\pm}\|c\|^2,
+\qquad
+Uc\in\operatorname{Dom}\mathfrak g
+ \iff\sum_{p\ne0}\tau_0(|p|T)\|c_p\|^2<\infty.
+$$
+
+The equivalence follows by monotone convergence of the two nonnegative energies. A carrier cutoff's remainder has Gamma energy at most its weighted tail sum plus $\varepsilon_{\pm}$ times its squared norm, both tending to zero. Thus finite carrier combinations form a core for this restricted form; convergence in $L^2$ alone has not been used to extend an unbounded energy.
+
+Low carriers retain $\tau_0(T)>2933/100$; high carriers use the growth bound just proved. Subtracting the complete Gamma and arithmetic crossing budgets gives, for every nonzero $h\in\mathcal S_{\pm}\cap\operatorname{Dom}\mathfrak g$,
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\min\left\{\frac{2933}{200}-\frac{257}{20},
+              \frac{4593}{200}-\frac{1269}{50}\right\}
+  -\frac1{64}-\frac15
+ =-\frac{4209}{1600}>-\frac{53}{20}>-\frac{121}{40}.
+$$
+
+Restricting to positive carriers halves the Schur row budget, restoring the complete Gamma error $64/(\Delta T)+12/(\Delta T^2)<1/64$. The same form-domain argument therefore retains the stronger positive-carrier bound
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >-\frac{8393}{3200}>-\frac{21}{8}
+ \qquad(0\ne h\in\mathcal S_+\cap\operatorname{Dom}\mathfrak g),
+$$
+
+where $\mathcal S_+$ is the closed span using only $p>0$.
+
+**Resolve the fine-cell phase before taking the closure.** The missing directions have an exact coordinate system. Put $M=1024$, $h=10/m$, $w_s=e^{2\pi is/M}$, and write $x=(jM+k)h+u$, with $0\le k<M$ and $0<u<h$. Define
+
+$$
+\begin{aligned}
+\psi_{s,p,j}(x)&=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)
+ w_s^ke^{ipTx},\\
+(F_sz)_{jM+k}&=M^{-1/2}w_s^kz_j,
+\qquad p\in\mathbb Z\setminus\{0\}.
+\end{aligned}
+$$
+
+The nonzero integer Fourier modes form an orthonormal basis of each fine cell's zero-mean space; the finite Fourier transform in $k$ is unitary. Taking all $0\le s<M$ therefore exhausts $Q_m\mathcal H_{10}$. The preceding closure is exactly $s=0$. Take either $S=\{0,1\}$ or the balanced set $S=\{-1,0,1\}$, with independent complex envelopes and all coupling. Write $\mathcal S_S$ for its closed span, also denoted $\mathcal S_{01}$ and $\mathcal S_{\rm bal}$, respectively. Negative sector indices are interpreted modulo $M$.
+
+**The complete signed matching-carrier blocks.** Let $\mathsf S_d$ shift the fine-cell coordinates without wraparound, put $F=(F_s)_{s\in S}$ and $B_d=F^*\mathsf S_dF$, with blocks $B_d^{st}=F_s^*\mathsf S_dF_t$. For $d=aM+b$, $0\le b<M$, direct finite summation gives
+
+$$
+B_d^{st}=\frac{w_t^b}{M}\left[
+ \sum_{k=0}^{M-b-1}(w_t/w_s)^k\mathsf S_a
+ +\sum_{k=M-b}^{M-1}(w_t/w_s)^k\mathsf S_{a+1}\right],
+$$
+
+where the shifts on the right act on the $N$ envelope cells with zero extension. For $r=(d+\theta)h$, $0\le\theta<1$, exact integration gives the directed translation blocks
+
+$$
+(T_r)_{s,p;t,q}=\begin{cases}
+ e^{ipTr}[(1-\theta)B_d^{st}+\theta B_{d+1}^{st}],&p=q,\\
+ \displaystyle\frac{i(e^{ipTr}-e^{iqTr})}{2\pi(p-q)}
+ (B_d^{st}-B_{d+1}^{st}),&p\ne q.
+\end{cases}
+$$
+
+Matching-carrier coupling stays in the complete Hermitian block $V^{pp}$. The [two-sector integer certificate](https://gist.github.com/AlyciaBHZ/2909a08b3efd0c48b7e1ef2b78a8ee1f/d0155d062bec659d6b572799ae333cf108e395e5) proves, for every $1\le|p|\le8192$, that the $1024$-dimensional block norm is at most $7797869/524288<31/2$, checking both carrier signs separately. The [balanced three-sector integer certificate](https://gist.github.com/AlyciaBHZ/b1eee8a4e55582649fbbd1434b9496c3/f194b84caf07801f1c779ce415e784ddacbe6291) retains all sector coupling, arithmetic signs and primitive corrections and proves, for every $1\le p\le8192$, that the $1536$-dimensional block norm is at most $8419263/524288<82/5$. Complex conjugation sends $(s,p)$ to $(-s,-p)$; the balanced set is closed under this map, so its positive-carrier certificates also cover negative carriers. Both programs round phases and complex weights with $W=2^{25}$ and coefficients with $D=2^{20}$. Each complex summand's error is at most $200/W+2/D$; each row involves at most two lags per term, $|S|$ target sectors and Hermitian reflection. The two-sector total operator error is at most $5313/262144<1/40$; the three-sector error is at most $12\cdot322(200/W+2/D)=15939/524288<1/25$.
+
+Order the sector coordinates together in each envelope cell. For the rounded block coefficients $q_{-d}=q_d^*$ and $Q_{ij}=q_{j-i}$, integer convolution gives the first row of $Q^2$. All other entries use the exact noncommutative recurrence
+
+$$
+(Q^2)_{i+1,j+1}-(Q^2)_{ij}
+ =q_{-(i+1)}q_{j+1}-q_{N-1-i}q_{-(N-1-j)}.
+$$
+
+The order of the $2\times2$ or $3\times3$ products and both endpoint terms remain. The two-sector certificate bounds the modulus of an entry $a+ib$ by $\max(|a|,|b|)+\min(|a|,|b|)/2$. For three sectors, put $x=\max(|a|,|b|)$ and $y=\min(|a|,|b|)$ and use the tighter rational bound
+
+$$
+|a+ib|\le U(x,y):=\begin{cases}
+x+y/5,&12y\le5x,\\
+7x/8+y/2,&5x<12y,\ 4y\le3x,\\
+(53x+46y)/70,&3x<4y.
+\end{cases}
+$$
+
+These are chord bounds for the convex function $\sqrt{1+t^2}$ at $t=0,5/12,3/4,1$, with the final endpoint enclosed above by $99/70>\sqrt2$. Upward-rounded full scalar row sums and integer square roots certify the norm. Before arithmetic, $|q_d|$ component bounds below $50D$ give $128N^2(50D)^2<2^{100}$ for all intermediates in signed $128$-bit arithmetic. Arbitrary-precision direct multiplication independently checks interior and endpoint entries in both certificates; for three sectors it checks $p=1,3890,8192$. No numerical eigenvalue or infinite Toeplitz symbol enters acceptance.
+
+**The exact boundary symbol controls both complete cross budgets.** Work first with the balanced triple; compression to $S=\{0,1\}$ can only decrease the norm. Embed the finite zero-extended shifts in bilateral envelope shifts, with Fourier variable $|z|=1$. Set $W=\operatorname{diag}(w_s)$, $D=I-W$ and $J=\mathbf1\mathbf1^*$. Put $C_b(s,t)=M^{-1}\sum_{k=0}^{b-1}(w_t/w_s)^k$ for $0\le b<M$. For $d=aM+b$, direct finite summation gives
+
+$$
+\begin{aligned}
+B_d(z)-B_{d+1}(z)&=z^aW^bH_b(z),\\
+H_b(z)&=D+(1-z)K_b,\qquad K_b=WJ/M-C_bD.
+\end{aligned}
+$$
+
+The identity $WC_{b+1}-C_b=WJ/M-C_bD$ includes the carry at $b=M-1$, where $C_M=I$. The original finite operator is an orthogonal compression of this bilateral operator, retaining both outer endpoints. The matrix $C_b$ compresses the projection onto the first $b$ rows of the unitary Fourier transform, so $0\preceq C_b\preceq I$ and $\|K_b\|\le3/M+\|D\|<65/7168$. Thus $H_b(e^{i\theta})$ is Lipschitz in angle with constant $65/7168$.
+
+The [rational interval program and complete acceptance receipts](https://gist.github.com/AlyciaBHZ/1030b14240b3c4d61cd6c4a5ba92ca8d/9c2765a616c60af78303f428b44a335dadea5dea) certify three strictly positive leading principal minors for all $1024\cdot64=65536$ matrices $(19/2000)^2I-H_b(e^{2\pi ij/64})^*H_b(e^{2\pi ij/64}),\quad(0\le j<64)$. Sylvester's criterion gives norm strictly below $19/2000$ on the grid; every angle lies within $\pi/64$ of it. Combining the bilateral Fourier norm and finite compression gives
+
+$$
+\begin{aligned}
+\kappa_S:=\sup_d\|B_d-B_{d+1}\|&<\frac{19}{2000}+\frac{22}{7\cdot64}\frac{65}{7168}\\
+ &<\frac1{100}.
+\end{aligned}
+$$
+
+The arithmetic bound $\|V_{\mathrm{off}\ p}\|\le A\kappa_S<97/100$ follows from the full-integer Hilbert commutator above, including opposite signs; all matching-carrier sector coupling remains covered by the unchanged $V^{pp}$ certificates. This is a manual derivation (`ARGUED`), not Lean verification.
+
+For the complete Gamma form set $\rho=e^{-\alpha h}$, $u_\alpha=1-\rho$, $Z_-=((\alpha-ipT)(\alpha-iqT))^{-1}$ and
+
+$$
+\begin{aligned}
+R_\rho&=(I-\mathsf S_1)(I-\rho\mathsf S_1)^{-1}
+ =\sum_{d=0}^{m-1}\rho^d(\mathsf S_d-\mathsf S_{d+1}),\\
+E_\alpha^{pq}&=\frac{u_\alpha}{h}
+ \left[Z_-F^*R_\rho F+\overline{Z_-}F^*R_\rho^*F\right],
+\qquad \|F^*R_\rho F\|\le\kappa_S/u_\alpha.
+\end{aligned}
+$$
+
+Here $\mathsf S_m=0$. Exact fine-cell triangular integration gives diagonal error $u_\alpha(Z_-+\overline{Z_-})/h$ and positive-distance error $-u_\alpha^2\rho^{d-1}Z_-/h$; these are precisely the displayed resolvent coefficients before compression. Thus no Gamma term or boundary is dropped. The same absolute-frequency comparison and signed Schur weights as above give, uniformly for every partial Gamma form and its corresponding partial diagonal $D_J$,
+
+$$
+\|G_J-D_J\|\le\kappa_S\left(\frac{64}{hT}+\frac{12}{hT^2}\right)
+ <\varepsilon:=\frac1{100}\left(\frac{256}{25}+\frac3{512000}\right)
+ =\frac{5242883}{51200000}<\frac18.
+$$
+
+This compares finite partial forms with finite partial diagonals. The preceding monotone argument identifies the exact form domain in $\mathcal S_S$ as $\sum_{s\in S}\sum_{p\ne0}\tau_0(|p|T)\|c_{s,p}\|^2<\infty$ and makes finite carrier sums a form core.
+
+For $|p|\ge8193$, use the lower endpoint $8193\cdot327680$. The first $64$ positive Gamma terms and the complete logarithmic tail give $\tau_0(|p|T)>473/10$; the positive twelve-term logarithm series certifies this rational comparison. Combining the complete Gamma error, certified arithmetic blocks and off-carrier budget gives the manual bound for every $0\ne f\in\mathcal S_{\rm bal}\cap\operatorname{Dom}\mathfrak g$:
+
+$$
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+ >\min\left\{\frac{2933}{200}-\frac{82}{5},
+              \frac{473}{20}-\frac{1269}{50}\right\}
+ -\frac\varepsilon2-\frac{97}{100}
+ =-\frac{282234883}{102400000}>-\frac{61977}{22400}>-\frac{121}{40}.
+$$
+
+Restriction to $\mathcal S_{01}$ gives the same stronger lower bound. The $1021$ phase sectors outside the balanced triple contain actual continuous tail directions; a basis vector with $s=2$ is orthogonal to $\mathcal S_{\rm bal}$. Their energies and every coupling remain necessary for the full continuous mixed floor. Complete residual Gram acceptance and the $17/2$ gap retaining its finite-rank Schur correction also remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged; general Dedekind, Hecke and Artin GRH and zero simplicity retain their separate open status.
 
 ### A Suitable Target for Support Exhaustion
 
