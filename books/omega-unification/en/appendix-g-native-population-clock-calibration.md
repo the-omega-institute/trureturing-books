@@ -533,6 +533,68 @@ The native Hurwitz unit $t=(1+i+j+k)/2$ commutes with $\ell$, so right multiplic
 
 Conversely, if a primitive preparation has even denominator $H$, the four squared numerators sum to zero modulo four. Primitivity forces all four to be odd, and reduction modulo eight then gives $H=2h$ with $h$ odd. Write both $qt$ and $q\bar t$ over $4h$. For the first spinor, the scalar numerator is $a-b-c-d$. The differences of its other numerators from the scalar are $2(b+c),2(c+d),2(b+d)$, all divisible by four. Since $qt+q\bar t=q$, corresponding numerators of the two spinors sum to twice the original odd numerator. Exactly one of the two spinors has four numerators divisible by four. Its least denominator is $h$, since any further common divisor would have an odd prime factor and inverse multiplication would cancel that prime in the original preparation. This degeneracy comes from the symmetry of the preparation. On the Pell family attaining the odd-height bound, the minimum absolute reading at height $2h$ is again $1/h^2$.
 
+<a id="clock-sampling-rational-clock-phase-sign-decoder"></a>
+
+**Does the magnitude of the local speed gap identify the faster segment?** `ARGUED` In the [native reversal-gate experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-clock-spectrum-height-doubling), the signed difference is $v_B^2-v_A^2=4\mu^2F$. For any rational unit spinor, write the observed dimensionless gap as a positive reduced fraction $|F|=u/v$. Both integers are odd, and
+
+$$
+F=+u/v\quad\Longleftrightarrow\quad u\equiv-v\pmod4 .
+$$
+
+Every preparation has an odd-height representative giving the same vector. At such a height $h$, the signed numerator $N=h^2F$ satisfies $N\equiv3\bmod4$. If $F>0$ then $h^2u=Nv$, giving $u\equiv-v\bmod4$. For $F<0$ one obtains $u\equiv v\bmod4$. The reduced denominator divides the odd square $h^2$, and the numerator is odd, so the two tests are mutually exclusive. The exact unsigned reading suffices even when the preparation height is unknown.
+
+If the observer knows the odd height $h$, possible magnitudes are odd integers divided by $h^2$. Distinct values are separated by at least $2/h^2$, so absolute error strictly below $1/h^2$ permits nearest-value decoding. At $h=3$ both $N=-9$ and $N=11$ occur. An error radius of $1/9$ admits their common midpoint. If heights are unrestricted, the magnitudes of positive and negative readings are both dense in $(0,3)$. Indeed rational stereographic parameters give a dense set of unit spinors, and the continuous function $q\mapsto\ell\cdot R_q\ell$ ranges over $[-3,3]$. The ordering recovered from exact rational data therefore has no uniform positive error tolerance over unbounded heights.
+
+<a id="clock-sampling-exact-sharp-height-factorization"></a>
+
+**For a given odd height, can integer arithmetic decide whether the lower bound on the local squared-speed gap is attainable and produce a preparation?** `ARGUED` Let $H$ be positive and odd, and set $n=(3H^2-1)/2$. In the [bilateral reversal readout](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-rational-height-prime-obstruction), write $|F|=|v_B^2-v_A^2|/(4\mu^2)$ for the normalized squared-speed gap of the two segments. The two four-tick routes have equal accumulated proper times on each timelike run. Some start of least denominator $H$ attains $|F|=1/H^2$ precisely when every prime $p\equiv2\pmod3$ in the factorization of $n$ has even exponent.
+
+First reduce the preparation condition to $n=S^2+3a^2$. Attainment forces $H^2F=-1$, so such a representation is necessary. Conversely, given a representation, choose the sign of $S$ so that $S\equiv1\pmod3$, possible since $n\equiv1\bmod3$. Set $d=(S-1)/3$, $b+c=(2S+1)/3$ and $b-c=H$. The sum and difference are odd, so $b,c,d$ are integral and sum to $S$. Squaring gives $b^2+c^2+d^2=H^2/2+(2S^2+1)/6=H^2-a^2$. Thus $(a+bi+cj+dk)/H$ is a unit spinor whose reading is $-1/H^2$. A common divisor of the denominator and all four numerators would have its square divide the integer expansion of $H^2F=-1$, proving that this preparation has the required least denominator.
+
+It remains to decide the binary representation. The integer $n$ is odd and prime to three. The preceding modular argument forces every prime divisor $p\equiv2\bmod3$ of $S^2+3a^2$ to divide both $S$ and $a$. Iteration gives an even exponent.
+
+For sufficiency work in the Euclidean ring $\mathbb Z[\omega]$, where $\omega^2+\omega+1=0$. If $p\equiv1\bmod3$, choose a nontrivial cube root $r$ modulo $p$. Then $\gcd(p,r-\omega)$ has norm $p$. Indeed both elements lie in the kernel of evaluation at $\omega\mapsto r\bmod p$, so their gcd is a nonunit. Since $p$ does not divide $r-\omega$, the gcd’s norm is a nontrivial proper divisor of $p^2$. Multiply these norm-$p$ elements with the required exponents, and use the integer $p^e$ for an inert prime of exponent $2e$. The resulting element has norm $n$. Modulo two the ring is the field of four elements, whose nonzero classes are represented by $1,\omega,\omega^2$. Multiplication by a unit therefore makes the resulting $x+y\omega$ congruent to one modulo two. Now $y$ is even and $n=(x-y/2)^2+3(y/2)^2$, supplying $S,a$ for the construction. Among the 500 odd heights $1\le H\le999$, the criterion selects 299 sharp heights.
+
+<a id="clock-sampling-native-clock-divisor-multiplicity"></a>
+
+**Can prime factorization count all preparations giving a specified clock reading?** `ARGUED` Extend the [odd-height attainment criterion](#clock-sampling-exact-sharp-height-factorization) to a signed reading $F=N/H^2$. Fix odd $H>0$, $|N|<3H^2$ and $N\equiv3$ or $11\bmod12$. Put $M=(3H^2+N)/2$ and $K=(3H^2-N)/4$. Let $f(t)=\sum_{d\mid t}\chi_{-3}(d)$, where $\chi_{-3}$ takes values $0,1,-1$ on $0,1,2\bmod3$. First count all signed integer quadruples of squared norm $H^2$, allowing common factors. The number producing this reading is
+
+$$
+C(H,N)=
+\begin{cases}
+12f(M)f(K),&3\mid N,\\
+6f(M)f(K),&3\nmid N .
+\end{cases}
+$$
+
+Write $s=b+c+d$, $u=b-c$ and $v=c-d$. The reading and normalization become $s^2+3a^2=M$ and $u^2+uv+v^2=K$. Reconstruction requires only that $c=(s-u+v)/3$ be integral, giving $b=c+u$ and $d=c-v$. The two norm equations give $s^2\equiv(u-v)^2\bmod3$. When $3\mid N$ both residues are zero and every pair is compatible. Otherwise $(u,v)\mapsto(-u,-v)$ leaves exactly half the pairs compatible for each $s$.
+
+By unique factorization in the Eisenstein integers, the number of norm representations of a positive integer $t$ is $6f(t)$. The six units supply the factor six. Exponent $e$ at a split prime can be distributed between its conjugate factors in $e+1$ ways, an inert prime needs even exponent, and the ramified prime three allows one choice. The second equation has $6f(K)$ solutions directly. Since $M$ is odd, there are three equally represented nonzero classes modulo two, and the class of one corresponds exactly to the signed solutions of $s^2+3a^2=M$. This gives $2f(M)$ solutions of the first equation. Multiplication with the modulo-three compatibility factor gives the formula.
+
+Set $C=0$ for readings outside the allowed congruence classes. For preparations of least denominator exactly $H$, the count is $\sum_{e\mid H,\,e^2\mid N}\mu(e)\,C(H/e,N/e^2)$, where $\mu$ denotes the arithmetic Möbius function. Dividing all four numerators by $e$ divides the height by $e$ and the integer reading numerator by $e^2$, giving the inversion. For example $H=3,N=-1$ gives $24$ signed preparations and $H=13,N=11$ gives $48$. An observer identifying $q$ with $-q$ as one rotation divides every count by two.
+
+<a id="clock-sampling-zero-density-sharp-rational-heights"></a>
+
+**How often does the optimal local speed gap occur if preparation heights are sampled uniformly?** `ARGUED` Sample $H$ uniformly from the positive odd integers up to $X$. Call a height sharp if a rational unit spinor of least denominator $H$ gives $|F|=1/H^2$. The [inert-prime obstruction](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-rational-height-prime-obstruction) shows that the sharp heights form an infinite set of relative natural density zero among odd integers.
+
+Every prime $p\equiv11\pmod{12}$ is $2\bmod3$, while quadratic reciprocity gives $(3/p)=1$. Thus $3H^2-1$ has two nonzero simple roots modulo $p$, and precisely one of the $p$ lifts of each root still vanishes modulo $p^2$. Sharpness requires $H^2F=-1$, so $H$ must avoid the $2(p-1)$ residue classes modulo $p^2$ on which $v_p(3H^2-1)=1$. For any finite set $P$ of such primes, the Chinese remainder theorem gives the relative density of odd integers passing all these tests as
+
+$$
+\prod_{p\in P}\left(1-\frac{2(p-1)}{p^2}\right).
+$$
+
+This bounds the upper density of sharp heights. The fixed-modulus Mertens formula for modulus twelve gives $\sum_{p\le y,\ p\equiv11\bmod12}1/p=\tfrac14\log\log y+O(1)$, as in [Languasco and Zaccagnini](https://arxiv.org/abs/0906.2132). The product therefore tends to zero as $P$ exhausts the primes in this class. Here $X$ first tends to infinity for fixed finite $P$. Each height in the explicit Pell sequence still attains the floor exactly. The density describes uniform sampling over heights.
+
+<a id="clock-sampling-fixed-quadratic-speed-precision-density"></a>
+
+**Does allowing a constant factor in the error give a positive proportion of heights with quadratic precision?** `ARGUED` Fix a real $B>0$. Among the positive odd heights $H$, the set admitting a rational unit spinor of least denominator $H$ with $|F|\le B/H^2$ still has relative natural density zero. This extends the [zero density of exact attainment](#clock-sampling-zero-density-sharp-rational-heights) to every fixed precision constant.
+
+There are only finitely many possible nonzero integers $N=H^2F$ with $|N|\le B$ and $N\equiv3$ or $11\pmod{12}$. None is a rational square, since both classes are $3\bmod4$. Fix one such $N$. We seek a reduced prime progression in which $p\equiv2\pmod3$ and $-3N$ is a nonzero quadratic residue, dropping finitely many primes dividing $6N$.
+
+If $-3N$ is an integer square, take $p\equiv5\pmod6$. Otherwise take the quadratic character $\chi$ of $\mathbb Q(\sqrt{-3N})$ and the character $\psi$ of $\mathbb Q(\sqrt{-3})$. Both are nontrivial on the units modulo the least common multiple of the absolute fundamental discriminants. They are distinct because the ratio of the two square classes is $N$, a nonsquare. Some unit class in $\ker\chi$ therefore has $\psi=-1$, since otherwise the two index-two kernels, and hence the characters, would coincide. For the primes in that class, $\psi(p)=-1$ gives $p\equiv2\bmod3$ and $\chi(p)=1$ gives the required quadratic residue.
+
+For each such prime the congruence $3H^2+N\equiv0\bmod p$ has two simple roots, since $(3H)^2\equiv-3N\bmod p$. If $p$ divides $3H^2+N$ exactly once, the identity $s^2+3a^2=(3H^2+N)/2$ is impossible. The reciprocal prime sum in the chosen fixed progression diverges, so the preceding finite Chinese remainder sieve gives upper density zero for this $N$. Take the finite union over the allowed $N$. The Pell preparations still give the exact reading $1/H^2$ at infinitely many heights. Under uniform sampling over heights, the success proportion tends to zero for every fixed $B$.
+
 <a id="clock-sampling-octant-prime-fourth-clock-measure"></a>
 
 **Do equal limiting frequencies in all eight octants determine the preparation law?** `MODEL` Add the [octant cuts of §30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) to the [single norm-five arc experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-one-prime-speed-resolution-frequency). For each integer $1\le m\le N$, run the fixed pair of routes from each of four equally weighted starts $q=h z^m$, $h=1,i,j,k$. Average over all $4N$ preparations before taking $N\to\infty$. In unit radius and unit light speed choose a common tick length $D>2\pi/3$, so both segment speeds are subluminal for every start. Write $\ell=(1,1,1)$, $X=R_q\ell$ and $E=|\ell\cdot X|$ for the dimensionless local speed-gap reading. A second ensemble prepares its starts with normalized Haar measure on $S^3$.

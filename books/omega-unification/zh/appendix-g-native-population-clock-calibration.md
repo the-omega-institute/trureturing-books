@@ -533,6 +533,68 @@ $$
 
 反过来，设 $q$ 最小分母为偶数 $H$。四个分子模四的平方和为零，最小性迫使它们全为奇数；模八再知 $H=2h$ 且 $h$ 为奇数。把 $qt,q\bar t$ 都写到分母 $4h$ 上。对第一组，标量分子为 $a-b-c-d$，其余三个与它的差依次为 $2(b+c),2(c+d),2(b+d)$，均被四整除。又有 $qt+q\bar t=q$，所以第二组每一项与第一组对应项之和为原奇分子的两倍。两组中恰有一组的四个分子全被四整除。所得旋子最小分母恰为 $h$，因为再出现的公因子只能是一个奇素因子，而逆乘保轴单位后它也会约去原始分母。这种简并由旋子制备的对称性决定。沿 Pell 取等族，分母为 $2h$ 时可达到的最小绝对读数同样是 $1/h^2$。
 
+<a id="clock-sampling-rational-clock-phase-sign-decoder"></a>
+
+**只看两个局部速度的差距大小，能知道哪一段更快吗？** `ARGUED` 在[原生反转门实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-clock-spectrum-height-doubling)中，带符号差为 $v_B^2-v_A^2=4\mu^2F$。对任意有理单位旋子，若把测得的无量纲绝对差写成最简正分数 $|F|=u/v$，则 $u,v$ 均为奇数，并有
+
+$$
+F=+u/v\quad\Longleftrightarrow\quad u\equiv-v\pmod4 .
+$$
+
+确实，每个制备都有产生相同向量的奇数高度表示。设该高度为 $h$，带符号分子 $N=h^2F$ 满足 $N\equiv3\bmod4$。当 $F>0$ 时，$h^2u=Nv$，故 $u\equiv-v\bmod4$；当 $F<0$ 时则 $u\equiv v\bmod4$。既约分母整除奇平方 $h^2$，分子也是奇数，两个判据不能同时成立。解码仅用精确绝对差，连制备分母也无需提供。
+
+若观察者知道奇高度 $h$，各可能绝对差为奇数除以 $h^2$，不同值间隔至少 $2/h^2$。误差绝对值严格小于 $1/h^2$ 即可按最近值解码。以 $h=3$ 为例，$N=-9$ 与 $N=11$ 都可实现，在误差半径 $1/9$ 时存在兼容两者的中点读数。若完全放开高度，则正负两种读数的绝对值都在 $(0,3)$ 中稠密。因为有理球极参数在单位旋子球面上稠密，而连续函数 $q\mapsto\ell\cdot R_q\ell$ 的值域为 $[-3,3]$。所以精确有理表现恢复的顺序，在分母无界时没有统一的正误差容限。
+
+<a id="clock-sampling-exact-sharp-height-factorization"></a>
+
+**给定一个奇分母，能只用整数运算判定是否达到局部分段速度平方差的下界，并给出制备吗？** `ARGUED` 设 $H$ 为正奇数，令 $n=(3H^2-1)/2$。在[双侧反转读数](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-rational-height-prime-obstruction)中，用 $|F|=|v_B^2-v_A^2|/(4\mu^2)$ 表示归一化分段速差。两条四拍路线在每次类时实验中的累计固有时相同。存在一个最小分母为 $H$ 的起点达到 $|F|=1/H^2$，当且仅当 $n$ 的分解中每个 $p\equiv2\pmod3$ 的素因子指数都是偶数。
+
+先把制备条件化成 $n=S^2+3a^2$。取等强制 $H^2F=-1$，故这个表示必要。反过来，给定表示，用 $S$ 的符号使 $S\equiv1\pmod3$（因 $n\equiv1\bmod3$）。取 $d=(S-1)/3$、$b+c=(2S+1)/3$、$b-c=H$。和与差都是奇数，故 $b,c,d$ 均为整数，且 $b+c+d=S$。直接求平方和得 $b^2+c^2+d^2=H^2/2+(2S^2+1)/6=H^2-a^2$。于是 $(a+bi+cj+dk)/H$ 是单位旋子且读数为 $-1/H^2$。若有公因子同时约去分母与四个分子，它的平方将整除 $H^2F=-1$ 的整数展开式，故此制备具有所求最小分母。
+
+再检验这个二元表示。$n$ 为奇数且 $3\nmid n$。前文的模素数论证表明，$p\equiv2\bmod3$ 出现时须同时整除 $S,a$，迭代即知其指数为偶数。
+
+对充分性，使用欧几里得环 $\mathbb Z[\omega]$，其中 $\omega^2+\omega+1=0$。若 $p\equiv1\bmod3$，取模 $p$ 的非平凡三次单位根 $r$，则 $\gcd(p,r-\omega)$ 的范数为 $p$。事实上，两者都在代入 $\omega\mapsto r\bmod p$ 的核中，因此最大公因子非单位；同时 $p$ 不整除 $r-\omega$，所以这个因子的范数是 $p^2$ 的非平凡真因子。把这些范数为 $p$ 的因子按指数相乘，对指数 $2e$ 的惰性素数则乘入整数 $p^e$，得到范数为 $n$ 的元素。模二商环为四元域，$1,\omega,\omega^2$ 枚举其全部非零剩余类。乘一个单位即可使所得 $x+y\omega$ 模二为一，于是 $y$ 为偶数，$n=(x-y/2)^2+3(y/2)^2$。这给出了上一步要求的 $S,a$。在 $1\le H\le999$ 的 500 个奇数中，判据选出 299 个可取等高度。
+
+<a id="clock-sampling-native-clock-divisor-multiplicity"></a>
+
+**能从素数分解算出指定钟读数的全部制备数吗？** `ARGUED` 把[奇分母取等判据](#clock-sampling-exact-sharp-height-factorization)扩展到带符号读数 $F=N/H^2$。固定奇数 $H>0$，取 $|N|<3H^2$、$N\equiv3$ 或 $11\bmod12$。定义 $M=(3H^2+N)/2$、$K=(3H^2-N)/4$。令 $f(t)=\sum_{d\mid t}\chi_{-3}(d)$，其中 $\chi_{-3}$ 对剩余类 $0,1,2\bmod3$ 分别取 $0,1,-1$。先计所有平方和为 $H^2$ 的有符号整数四元数组，允许有公因子。给出该读数的数量为
+
+$$
+C(H,N)=
+\begin{cases}
+12f(M)f(K),&3\mid N,\\
+6f(M)f(K),&3\nmid N .
+\end{cases}
+$$
+
+令 $s=b+c+d$、$u=b-c$、$v=c-d$。读数与归一化条件化成 $s^2+3a^2=M$ 及 $u^2+uv+v^2=K$。逆向重建只需 $c=(s-u+v)/3$ 为整数，此时 $b=c+u$、$d=c-v$。两个范数方程保证 $s^2\equiv(u-v)^2\bmod3$。若 $3\mid N$，余数均为零，所有配对都可用；否则 $(u,v)\mapsto(-u,-v)$ 使每个 $s$ 恰有一半配对可用。
+
+由 Eisenstein 整数唯一分解，正整数 $t$ 的范数表示数为 $6f(t)$。六个单位给出因子六，分裂素数指数 $e$ 在两个共轭因子间有 $e+1$ 种分法，惰性素数须有偶指数，分歧素数三只有一种分法。第二个方程直接有 $6f(K)$ 个解。$M$ 为奇数，模二恰有三种非零单位类，取元素模二为一的那一类正好对应 $s^2+3a^2=M$ 的有符号解，因此第一个方程有 $2f(M)$ 个解。合并并施加模三条件即得上式。
+
+取不满足上述同余条件的读数时，约定 $C=0$。若只取最小分母恰为 $H$ 的制备，数量为 $\sum_{e\mid H,\,e^2\mid N}\mu(e)\,C(H/e,N/e^2)$，此处 $\mu$ 为算术 Möbius 函数。四个分子同时含因子 $e$ 时，除去它使高度除以 $e$、整数读数分子除以 $e^2$，故可反演计数。例如 $H=3,N=-1$ 给出 $24$ 个有符号制备，$H=13,N=11$ 给出 $48$ 个。若观察者把 $q$ 与 $-q$ 识别为同一旋转，每一项计数都除以二。
+
+<a id="clock-sampling-zero-density-sharp-rational-heights"></a>
+
+**按分母高度取样，达到最优局部速差的制备高度有多常见？** `ARGUED` 从所有不超过 $X$ 的正奇数中等权取 $H$。称 $H$ 可取等，若有最小分母恰为 $H$ 的有理单位旋子给出 $|F|=1/H^2$。用[惰性素数障碍](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-rational-height-prime-obstruction)可证明：可取等高度有无穷多个，但在全部奇数中自然密度为零。
+
+对每个素数 $p\equiv11\pmod{12}$ 都有 $p\equiv2\pmod3$，而二次互反律给出 $(3/p)=1$。故 $3H^2-1$ 模 $p$ 有两个非零单根，每个根的 $p$ 个模 $p^2$ 提升中恰有一个仍为根。取等要求 $H^2F=-1$，因此 $H$ 必须避开模 $p^2$ 下使 $v_p(3H^2-1)=1$ 的 $2(p-1)$ 个剩余类。对任一有限的这类素数集 $P$，中国剩余定理给出所有初筛条件同时满足的奇数相对密度
+
+$$
+\prod_{p\in P}\left(1-\frac{2(p-1)}{p^2}\right).
+$$
+
+可取等高度的上密度至多是这项乘积。固定模数 $12$ 的等差数列 Mertens 公式给出 $\sum_{p\le y,\ p\equiv11\bmod12}1/p=\tfrac14\log\log y+O(1)$，见 [Languasco 与 Zaccagnini 的公式](https://arxiv.org/abs/0906.2132)。因此令 $P$ 逐渐包含该剩余类的全部素数时，乘积趋于零。此处先对固定有限 $P$ 令 $X\to\infty$。前述 Pell 序列给出的每个高度仍精确取等，密度描述的是按高度等权取样的结果。
+
+<a id="clock-sampling-fixed-quadratic-speed-precision-density"></a>
+
+**若允许常数倍的误差，会有正比例的分母达到二次精度吗？** `ARGUED` 固定实数 $B>0$。在所有正奇数高度 $H$ 中，存在最小分母为 $H$ 的有理单位旋子且 $|F|\le B/H^2$ 的高度，仍具有相对自然密度零。这个结论把[精确取等的零密度](#clock-sampling-zero-density-sharp-rational-heights)扩展到每个固定精度常数。
+
+只需考察有限多个非零整数 $N=H^2F$，满足 $|N|\le B$ 且 $N\equiv3$ 或 $11\pmod{12}$。它们均非有理平方，因为两种余数都等于 $3\bmod4$。固定一个这样的 $N$。我们需要一条既满足 $p\equiv2\pmod3$ 又使 $-3N$ 成为非零平方剩余的素数等差数列，从中略去有限多个整除 $6N$ 的素数。
+
+若 $-3N$ 是整数平方，任取 $p\equiv5\pmod6$ 即可。其余情形取 $\mathbb Q(\sqrt{-3N})$ 的二次特征 $\chi$ 与 $\mathbb Q(\sqrt{-3})$ 的二次特征 $\psi$。在两基本判别式绝对值的最小公倍数的单位群上，它们都是非平凡特征，而且不同，因为两个平方类之比 $N$ 不是有理平方。因此 $\ker\chi$ 中存在 $\psi=-1$ 的单位剩余类，否则两个指数二的核必相等，特征也相等。在选定的素数类上，$\psi(p)=-1$ 给出 $p\equiv2\bmod3$，而 $\chi(p)=1$ 给出所需的平方剩余。
+
+对其中每个素数，$3H^2+N\equiv0\bmod p$ 有两个单根，因为 $(3H)^2\equiv-3N\bmod p$。若 $p$ 恰整除 $3H^2+N$ 一次，恒等式 $s^2+3a^2=(3H^2+N)/2$ 即不可能成立。沿这条固定等差数列的素数倒数之和发散，前文的有限中国剩余筛于是给出固定 $N$ 的上密度零。最后对允许的有限个 $N$ 取并集。Pell 初态仍给出无穷多个 $H$ 上的精确 $1/H^2$ 读数，而对高度等权取样时，任何固定 $B$ 的成功比例都趋于零。
+
 <a id="clock-sampling-octant-prime-fourth-clock-measure"></a>
 
 **三个正交切口的八个方向在长期采样中等频，能确定起点制备分布吗？** `MODEL` 在[单条范数五弧的实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-one-prime-speed-resolution-frequency)中加上[§30.7 的八分体切割](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)。对每个正整数 $m\le N$，为固定的一对路线各取四个起点 $q=h z^m$，$h=1,i,j,k$；四个起点等权。对全部 $4N$ 次制备取平均，再令 $N\to\infty$。取单位半径和单位光速，所有制备共用拍长 $D>2\pi/3$，所以两段速度都小于一。记 $\ell=(1,1,1)$、$X=R_q\ell$，局部速差的无量纲读数为 $E=|\ell\cdot X|$。另一组按 $S^3$ 上归一化 Haar 测度制备起点。
