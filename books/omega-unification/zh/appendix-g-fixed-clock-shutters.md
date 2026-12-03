@@ -444,3 +444,161 @@ $$
 标量输出的平方是 $\langle g,\bar u_\alpha u_\beta\rangle^2$，因为逆正交映射把标量单位拉回到 $\bar u_\alpha u_\beta$。这些方向属于 24 个 Hurwitz 单位，按正负识别得到四条坐标轴与八条半整数方向。逐对相乘，四条轴各出现八次，八条半整数直线各出现四次，合计 64。对于 $g=(x,y,0,0)$，半整数方向上的绝对投影至多 $(|x|+|y|)/2\le\max(|x|,|y|)$，而前两条坐标轴给出等号。在任意多帧中串联这些双侧门，标量拉回仍为 Hurwitz 单位，故在固定全局坐标和同一终端仪器下，上界继续成立。单个门已能达到它。此处允许任意门选择，实际整除前提会限制可选的字。
 
 取 $(p,q)=(12,5)$，则 $g=(119+120\mathbf i)/169$；原生门可达到的最小剩余量为 $14161/28561$。边中项射线稠密，故所有地址上这一最小剩余量的上确界为 $1/2$。这里固定的是 §38.18 的具体旋子及其标量端口。若允许标尺随帧任意旋转，须把新增的旋转计入可用操作。
+
+<a id="mirror-arc-octant-positive-rim-window-phase"></a>
+
+**怎样在有限地址数下，用非负探测窗读到主项两侧的余差？** `MODEL / COMPUTED` 在[一条边上的原始格点扫描](#mirror-arc-octant-rim-heat-landau-signs)中，取 $y=(p^2+q^2)/X$，给每个地址权重 $w(y)=e^{-y}(1+\cos(7\log y))$。记总读数为 $H_w(X)$。其 Mellin 窗函数为
+$$
+W(z)=\Gamma(z)+\tfrac12\{\Gamma(z+7i)+\Gamma(z-7i)\}.
+$$
+线性主项为 $cX$，其中 $c=3W(1)/(2\pi)\approx0.477488370430527$。这是该探测窗自己的校准值。
+
+直接计算 $1\le p,q\le64$ 内的互素对，以区间算术累加。方框外的总权重至多为
+$$
+4\left(\int_{64}^\infty e^{-t^2/X}\,dt\right)\left(\int_0^\infty e^{-t^2/X}\,dt\right)
+\le \frac{X\sqrt{\pi X}}{64}\, e^{-64^2/X}.
+$$
+两个因子来自方框两侧的并集上界及 $0\le1+\cos(7\log y)\le2$。所得 $H_w(X)-cX$ 在 $X=16$ 时位于 $(-2.285,-2.284)$，在 $X=32$ 时位于 $(3.594,3.595)$。$X=64,128$ 时分别位于 $(5.041,5.042)$ 和 $(-5.453,-5.452)$。这些符号由完整地址和的包含区间确定。
+
+这一选择还改变了每个复极点对 Mellin 读数的贡献。在 $z_0=\rho/2$，只要 $W(z_0)\ne0$，乘子从 $\Gamma(z_0)$ 变为 $W(z_0)$，最高阶洛朗系数的绝对值按 $|W(z_0)/\Gamma(z_0)|$ 缩放。这对任意重数均成立。用第一条正零点的表列纵坐标 $14.134725142$ 与半径 $3\times10^{-9}$ 的区间，取 $z_0=1/4+i\gamma_1/2$，以 150 比特球算术代入上式得到 $75229.04<|W(z_0)/\Gamma(z_0)|<75229.06$。固定频率 $7$ 使 $W$ 的一个伽玛因子落到接近实轴的位置。有限 $X$ 下的四个计数是所有地址的总响应。 [Odlyzko 零点表和精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-rim-orthogonal-zero-channels"></a>
+
+**把同一个边界地址投到两条正交读出轴后，黎曼零点对应的极点会同时消失吗？** `MODEL / ARGUED` 沿[原始边界地址](#mirror-arc-octant-rim-zeta-collision)取 $p+iq=\sqrt N e^{i\theta}$，在平面读出器中编码单位向量 $(\cos2\theta,\sin2\theta)$。两个正交端口分别记录平方投影 $\cos^2(2\theta)$ 和 $\sin^2(2\theta)$。这两项对坐标轴的四分之一转动和镜面对称都不变。记它们贡献的未归一面积矩系数为 $B_\parallel,B_\perp$。它们之和严格为原来的 $B(s)$，差值按 $\cos4\theta$ 加权。
+
+仍令 $u=3s/2,h=2+2^s$。在绝对收敛处定义 $L_4(u)=\tfrac14\sum_{w\in\mathbb Z[i]\setminus\{0\}}\cos(4\arg w)|w|^{-2u}$。将 $w$ 除以正的坐标最大公因数不改变角度，故
+$$
+B_\parallel(s)-B_\perp(s)=3\pi^{-s}\left[1+h\left(\frac{L_4(u)}{\zeta(2u)}-1\right)\right].
+$$
+角加权的分子是整函数。取四次调和齐次多项式 $P(x,y)=x^4-6x^2 y^2+y^4$。令 $\Theta(t)=\tfrac14\sum_w P(w)e^{-\pi t|w|^2}$。对高斯求四次微分，调和性消去低次迹项，傅里叶变换带来的系数为 $(-i)^4=1$，Poisson 求和于是给出 $\Theta(t)=t^{-5}\Theta(1/t)$。零向量没有贡献，因此 $\Theta$ 在无穷大指数衰减，在零点也快于任意幂衰减。它的 Mellin 积分给出 $\pi^{-u-2}\Gamma(u+2)L_4(u)$ 的整延拓。再乘伽玛倒数即可。
+
+在 $s=2/3$，差值正则，因此两端口各自的实留数都是总留数的一半。取黎曼 $\zeta$ 函数的一个重数为 $m$ 的非平凡零点 $\rho$。由[完整外边公式](#mirror-arc-octant-rim-zeta-collision)，两端口之和在 $s=\rho/3$ 有 $m$ 阶极点。每个端口的极点阶又都不超过 $m$，因为此处分母为 $\zeta(3s)$，分子解析。故至少一个端口保留完整的 $m$ 阶极点。单个端口是否发生抵消，取决于 $\zeta(\rho/2)\beta(\rho/2)\pm L_4(\rho/2)$；正交分解和总强度守恒已经足以保证双端口合读的结论。
+
+<a id="mirror-arc-octant-collision-prime-real-edges"></a>
+
+**按整个父球面的面积抽取子胞后，素数幂读数的实收敛边界在哪里？** `MODEL / ARGUED` 在[碰撞首项](#mirror-arc-octant-collision-leading-berry-constant)的两种测量中，取 $u_r=F_r-P_\infty$ 或 $u_r=d_r$，相应地有 $u_r\sim D r^{-a}$，指数 $a$ 分别为 $4,6$，首项常数 $D$ 均为正。这次在帧号 $r$ 上使用 von Mangoldt 权重 $\Lambda(r)$，定义 $Z_u(z)=\sum_{r\ge2}\Lambda(r)u_r r^{-z}$。实收敛横坐标分别是 $1-a=-3,-5$，且在实轴上有
+$$
+\lim_{t\downarrow0}t Z_u(1-a+t)=D.
+$$
+这里每个 $u_r$ 已对全部深度 $3r$ 的子胞按根球面面积平均。只跟踪一条固定角回路时，有另一组测量指数。 [单条回路的读数](https://github.com/the-omega-institute/trureturing-books/pull/6715)
+
+证明只需在大 $r$ 时将 $r^a u_r$ 夹在 $D-\epsilon$ 与 $D+\epsilon$ 之间，再用 $\sum_{r\ge2}\Lambda(r)r^{-1-t}=-\zeta'(1+t)/\zeta(1+t)=t^{-1}+O(1)$。有限个起始项对上述极限的贡献为零。比较还给出右侧半平面的绝对收敛，而在实边界上正尾发散。兰道单侧非负性使这个实边界成为解析奇点。原先的谱钟对比度已使用书中冻结的经典 RH，此处素数幂权重来自欧拉乘积的对数导数。 [谱钟与面积取样](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-area-weighted-landau-boundary)
+
+要把实轴极限进一步提升为复邻域中的单极点，需要控制余项。为看清所需精度，取同样首项的正序列 $\widetilde u_r=D r^{-a}(1+1/\log r)$。在 $z=1-a+t$ 处，多出的项恰为 $D\log\zeta(1+t)$，因为在每个素数幂 $r=p^k$ 处 $\Lambda(r)/\log r=1/k$。其大小为 $D\log(1/t)+O(1)$，仍有相同的 $tZ$ 极限，但扣去极项后留下了对数奇性。这一例说明，要从面积取样的实边界读出平移后的非实零点，还需关于实际几何余项的解析估计。
+
+<a id="mirror-arc-octant-hurwitz-angular-leakage-law"></a>
+
+**在全部可见的互素边地址上，原生门平均有多少强度留在标量端口外？** `MODEL / ARGUED` 在第一象限 $p,q\ge1,\ p^2+q^2\le R^2$ 内等权采样所有互素对。用[最优原生门](#mirror-arc-octant-native-hurwitz-bright-floor)后，令 $\ell$ 为互补端口强度。随 $R\to\infty$，对 $0\le a\le1/2$，有
+$$
+\Pr(\ell\ge a)\longrightarrow\frac{2}{\pi}\arcsin(1-2a),\qquad
+\mathbb E\,\ell\longrightarrow\frac12-\frac1\pi.
+$$
+从空间角 $\theta=\arg(p+iq)$ 来看，$\ell=(1-|\cos4\theta|)/2$。角宽 $\Delta$ 的一个固定扇区内，全格点数量为 $\Delta R^2/2+O(R+1)$，因只有边界带中的单位格会影响面积计数。按公因数作 Möbius 反演，互素格点数为 $\Delta R^2/(2\zeta(2))+O(R\log(2R))$。故 $\theta$ 渐近均匀，$4\theta$ 走遍整周，积分即得两式。半径 $1000$ 内有 $477443$ 个互素地址，其中 $159148$ 个满足 $\ell\ge1/4$；极限比例为 $1/3$，有限样本的平均强度为 $0.1816811$。
+
+同样的比例进入[未归一边界矩的实极点](#mirror-arc-octant-rim-zeta-collision)。对扇区的误差估计在扇区角上一致，因圆弧和两条半径的总长度有统一上界。对 $\ell$ 的超水平集作层积分时，每个超水平集由有界个扇区组成，故加权和也有 $O(R\log(2R))$ 误差。以 $u=3s/2$ 作分部求和，误差项对应的函数在 $\Re u>1/2$ 全纯。于是 $s=2/3$ 的总留数中，最优亮端口占 $1/2+1/\pi$，互补端口占 $1/2-1/\pi$。有限根角和三处边上共同的解析因子均与此留数比例相容。这两项是实极点上的比例。
+
+<a id="mirror-arc-octant-hurwitz-pell-envelope"></a>
+
+**哪些有理地址最接近原生门的半强度极限？** `MODEL / ARGUED` 在[固定标量端口](#mirror-arc-octant-native-hurwitz-bright-floor)上令 $\ell(p,q)$ 为选出最优原生门后落在互补端口的强度。利用根边反射取 $p\ge q\ge 1$，记 $N=p^2+q^2$。该地址与极限 $1/2$ 间的差满足
+$$
+\frac12-\ell(p,q)\ \ge\ \frac{\sqrt{2N^2-1}}{2N^2}.
+$$
+等号恰在 $|(p-q)^2-2q^2|=1$ 时成立。写 $x=(p^2-q^2)/N,\ y=2pq/N$，则 $x,y\ge0$。因 $1+\sqrt2$ 无理，整数 $p^2-2pq-q^2$ 非零，故 $d=|x-y|\ge1/N$。由 $x^2+y^2=1$ 得 $2(1/2-\ell)=|x^2-y^2|=d\sqrt{2-d^2}$。右边在 $0\le d\le1$ 严格递增，代入 $1/N$ 即得结论。
+
+从 $(2,1)$ 起反复取 $(p,q)\mapsto(2p+q,p)$，二次式 $p^2-2pq-q^2$ 每次变号，互素性保持。这给出无穷多个取等地址。前四个范数 $N=5,29,169,985$ 对应的二倍差恰为 $7/25,41/841,239/28561,1393/970225$。因此沿这一路径 $1/2-\ell\sim1/(\sqrt2\,N)$。观测最难分辨的两端口平衡点具有明确的算术逼近速率。
+
+<a id="mirror-arc-octant-trivial-zero-hidden-angular-poles"></a>
+
+**在哪些平凡零点处，两条正交读数的极点会在总量中互相抵消？** `MODEL / ARGUED` 将[边界角度探测器](#mirror-arc-octant-rim-orthogonal-zero-channels)推广为一对强度 $\cos^2(2h\theta),\sin^2(2h\theta)$，$h\ge1$ 为整数。总量仍为 $B(s)$，差值中的调和分子改为 $L_{4h}(u)=\tfrac14\sum_{w\ne0}\cos(4h\arg w)|w|^{-2u}$，其中 $u=3s/2$。令 $s=-2k/3$，$k$ 为正整数。总量在每个这样的点都正则。分别看两个端口时，恰好在 $1\le k<2h$ 出现留数相反的简单极点；当 $k\ge2h$ 时两个端口都正则。
+
+分母 $\zeta(2u)$ 在 $u=-k$ 有单零点。总量分子为 $\zeta(u)\beta(u)$。当 $k$ 偶时由 $\zeta(-k)=0$、当 $k$ 奇时由奇字符的 $\beta(-k)=0$ 消去分母零点。[黎曼函数反射公式](https://dlmf.nist.gov/25.4) · [狄利克雷函数反射公式](https://dlmf.nist.gov/25.15)
+
+对差值取调和多项式 $\Re(w^{4h})$。高斯 Poisson 公式给出 $\Lambda_h(u)=\pi^{-u-2h}\Gamma(u+2h)L_{4h}(u)$ 整且满足 $\Lambda_h(u)=\Lambda_h(1-u)$，因为傅里叶相位 $(-i)^{4h}=1$。在 $k\ge2h$ 处伽马因子的极点迫使 $L_{4h}(-k)=0$。在 $1\le k<2h$ 处，$\Lambda_h(-k)=\Lambda_h(1+k)>0$。确实对实 $v=1+k\ge2$，坐标轴贡献 $\zeta(2v)$，全部非轴项的绝对和至多 $\zeta(v)\beta(v)-\zeta(2v)$。因 $\zeta(v)<2,\ \beta(v)<1,\ \zeta(2v)>1$，轴项严格大于该上界。两侧的伽马因子均为正有限值，故 $L_{4h}(-k)>0$。边界系数 $2+2^s$ 在所考察的实点也为正。于是差值保留一个简单极点，而总量正则，两端口各有相反的半差留数。最小阶 $h=1$ 只留下 $s=-2/3$ 这一对隐藏极点，且 $L_4(-1)=6L_4(2)/\pi^3$。
+
+<a id="mirror-arc-octant-split-prime-adaptive-natural-boundary"></a>
+
+**只沿一个分裂素数的幂走，逐地址选门会怎样改变端口级数？** `MODEL / ARGUED` 取素数 $P\equiv1\bmod4$，写 $P=\varpi\bar\varpi$、$\theta=\arg\varpi$。$\varpi^k$ 的实虚坐标互素，因为共同的有理素因子必须是 $P$，而其整除需要共轭的两个高斯素因子同时出现。用四分之一转与反射把坐标送回根边，不改变[原生门的最佳剩余强度](#mirror-arc-octant-native-hurwitz-bright-floor)。因此 $\ell_k=(1-|\cos4k\theta|)/2$。角度 $\theta/\pi$ 无理，否则 $\varpi/\bar\varpi$ 为单位根，与两个不同高斯素数的赋值相矛盾。
+
+置 $F(z)=\sum_{k\ge1}\ell_k z^k$。在单位圆上，任意弧段都阻止该函数作亚纯延拓。精确地说，对所有整数 $m$，有
+$$
+c_0=\tfrac12-\tfrac1\pi,\qquad c_m=\frac{(-1)^m}{\pi(4m^2-1)}\quad(m\ne0),\qquad
+\lim_{r\uparrow1}(1-r)F(re^{-8im\theta})=c_m .
+$$
+将 $(1-|\cos t|)/2$ 在 $t=\pi/2$ 处分段积分可得绝对可和的傅里叶系数 $c_m$，所用基为 $e^{2imt}$。代入 $t=4k\theta$。在第 $m$ 个方向乘 $1-r$ 求径向极限时，其自身模态的几何级数留下 $c_m$。其余模态相位不同，各自趋于零；归一化几何和模至多一，故可逐项取极限。对单位圆上任何其余的 $w$，同一计算给出 $\lim_{r\uparrow1}(1-r)F(rw)=0$，因为所有模态的归一化几何级数都趋于零。每个 $c_m$ 均非零，方向 $e^{-8im\theta}$ 又稠密，因此任何局部亚纯延拓都须在内部有稠密的奇点，与亚纯性矛盾。代 $z=P^{-u}$ 得单一素数幂子序列的自然边界 $\Re u=0$。
+
+对固定的实坐标端口，读数 $\cos^2(2k\theta)$ 只有常数与一对共轭频率，令 $Q(v)=v/(1-v)$，幂级数为 $G(z)=Q(z)/2+[Q(ze^{4i\theta})+Q(ze^{-4i\theta})]/4$。这是有理函数，三个极点互异且均为简单极点。$(1-r)G(rw)$ 在 $w=1$ 的极限为 $1/2$，在 $w=e^{\pm4i\theta}$ 为 $1/4$，其余单位圆方向均为零。取 $P=5,\ \varpi=2+i$ 时，逐点选门给出的前四项 $\ell_k$ 为 $9/25,49/625,1936/15625,112896/390625$。端口选择改变了这个局部观测量的可延拓性。完整边界的黎曼零点结论属于全部互素地址之和，需单独分析。
+
+<a id="mirror-arc-octant-native-parity-priority"></a>
+
+**固定的“首条可整除门”能否选出每个边地址的最亮结果？** `MODEL / ARGUED` 用四个整数寄存器编码输入，以输出仍在 $\mathbb Z^4$ 作为 §38.18 双侧门的可用条件。取[最优标量读出](#mirror-arc-octant-native-hurwitz-bright-floor)中的地址，令 $A=p^2-q^2,\ C=2pq,\ d=\gcd(A,C)$，用最简整数载荷 $V=(A,C,0,0)/d$。此处方向用归一化后的载荷读出，整除性在整数载荷上检查。
+
+对任一整数四元数 $V$，按两组三爻符号的 Hamming 距离分类。距离偶数的 $8+24=32$ 个门始终可用。距离奇数的其余 32 个门恰在四个输入坐标之和为偶数时可用。事实上写 $H(V)=(u_\alpha V\bar u_\alpha)(u_\alpha\bar u_\beta)$。共轭先对三个虚坐标作带符号排列。后一因子在偶距时为带符号的坐标轴单位，故整个门是带符号排列。奇距时后一因子四个坐标均为 $\pm1/2$，四个输出都是输入四坐标某种带符号和的一半。这给出同一个模二条件。只要输出为整数，平方范数不变，坐标和的奇偶性也在以后的各帧保持。归纳可得整条门字逐步合法的判别。初始坐标和为偶数时，每一字的每个前缀都能在整数寄存器上运行；初始坐标和为奇数时，当且仅当字中的每一个门都属偶距离类，每个前缀才合法。对含奇距门 $H$ 的 $H^{-1}H$，合成端点总是初始输入，但奇坐标和输入的第一步已不合法。[整数门的端点与前缀](ch03-s04-s11-composable-smoothing-windows.md#ou-window-integer-gate-fusion) 逐个检查 64 个门和 16 种模二输入可复算此判别。
+
+最简边载荷的坐标和总是奇数。若 $p,q$ 异奇偶，则 $d=1$；若均为奇数，则 $d=2$ 且 $A/2$ 偶、$C/2$ 奇。没有奇素数能同时整除 $A,C$，因为 $p,q$ 互素。故恰有上述 32 个门通过整除检查，其中包含把实轴或 $\mathbf i$ 轴送入标量端口的两种选择。允许按地址重排优先级时，只需比较 $A^2$ 与 $C^2$ 的一位结果即可取到最优亮度。若预先固定一份门表，只执行首个可用门，则所有最简边地址都会选择同一个门。若门表可随预定帧数变动，但列表及停机步数均与地址无关，同样的归纳使每个输入执行同一串带符号排列。固定终端标量读头于是总拉回同一条轴。取地址 $(2,1)$ 与 $(4,1)$，最简整数载荷的前两项分别为 $(3,4)$、$(15,8)$，甚至有相同的逐坐标模二余数；前者的严格最优轴是 $\mathbf i$，后者的严格最优轴是实轴。所以本模型至少需要两种可区分的优先选择，上述比较位在单帧中即达到下界。把载荷整体乘二会开放另外 32 个门，因此整除模型要同时指定射线与整数寄存器的归一方式。
+
+<a id="mirror-arc-octant-first-zero-angular-split"></a>
+
+**第一个黎曼零点在两个正交观测方向上各留下多少信号？** `MODEL / ARGUED` 沿用[边界双通道](#mirror-arc-octant-rim-orthogonal-zero-channels)。取虚部最小的上半平面非平凡零点 $\rho_1$，记 $z=\rho_1/2$，$A=\zeta(z)\beta(z)$。在 $s=\rho_1/3$ 处，两个通道各自最高阶洛朗系数占总系数的复数比值为 $q_\pm=(1\pm L_4(z)/A)/2$。可以直接检验两者都接收到这个零点。
+
+把[双通道推导](#mirror-arc-octant-rim-orthogonal-zero-channels)中的调和 theta 积分在 $t=1$ 处分开，对低端作 $t\mapsto1/t$，得到可重算的式子。
+
+$$
+I_a(m)=(\pi m)^{-a}\Gamma(a,\pi m),\qquad
+\frac{\Gamma(z+2)}{\pi^{z+2}}L_4(z)=
+\frac14\sum_{w\ne0} P(w)\big[I_{z+2}(|w|^2)+I_{3-z}(|w|^2)\big].
+$$
+
+保留 $0<|w|^2\le20$ 的所有格点。对其余整数 $m>20$，壳上格点数至多 $9m$，$|P(w)|\le m^2$。两项积分的模都由 $\int_1^\infty t^2e^{-\pi mt}\,dt\le e^{-\pi m}$ 控制。因此上式右边的舍入前截尾误差不超过 $(9/2)\sum_{m\ge21}m^3e^{-\pi m}<9.78\cdot10^{-25}$，后一界用首项和公比上界 $e^{-\pi}(22/21)^3$ 得到。在 160 位球算术下以 FLINT 的 `acb.zeta_zero(1)` 包围 $\rho_1$，以 $\beta(z)=4^{-z}[\zeta(z,1/4)-\zeta(z,3/4)]$ 求另一个分子，得到
+
+$$
+1.14973<|A+L_4(z)|<1.14975,\qquad
+2.93720<|A-L_4(z)|<2.93723.
+$$
+
+在同一精度下，对 $\zeta(\rho_1+h)$ 作一阶球算术展开，线性项 $\zeta'(\rho_1)$ 落在 $(0.78329,0.78331)+i(0.12469,0.12471)$ 内，故这个零点是单零点。对 $\zeta(3s)$ 求导时出现的因子 3 与边界系数中的因子 3 抵消，两个端口的实际留数为
+
+$$
+C_\pm=\frac{\pi^{-s_0}(2+2^{s_0})}{2\zeta'(\rho_1)}\,[A\pm L_4(z)],\qquad s_0=\rho_1/3 .
+$$
+
+带入上述包围可得
+
+$$
+\begin{aligned}
+C_+&\in(-0.45393,-0.45391)+i(0.28734,0.28736),\\
+C_-&\in(-0.59290,-0.59287)+i(1.23777,1.23779).
+\end{aligned}
+$$
+
+两者均保留一阶极点。$q_+$ 的实部在 $(0.26693,0.26695)$，虚部在 $(0.11440,0.11442)$，且 $q_-=1-q_+$。两个比值满足 $q_++q_-=1$，实际留数满足 $C_++C_-=C_{\rm total}$。复数比值记录谱振荡的幅与相位，正实轴上每个地址的仪器强度仍为非负。这个计算只处理第一个零点。[零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-priority-bit-angular-precision"></a>
+
+**输出只有一位优先选择，读出这一位需要多少角精度？** `MODEL / ARGUED` 取 $p\ge q\ge1$，在固定实轴与 $\mathbf i$ 轴上测量边方向 $g=(x,y)$ 的角度 $\phi$，然后把更靠近的轴送入标量端口。噪声模型允许任意不超过 $\eta$ 的角误差，且仪器只由报告的角度作比较。对一个给定地址，其到两种选择边界的角距离为
+$$
+d(p,q)=\arcsin\frac{|p^2-2pq-q^2|}{\sqrt2\,N}
+\ \ge\ \arcsin\frac{1}{\sqrt2\,N}.
+$$
+这是因为 $\sin|\phi-\pi/4|=|x-y|/\sqrt2$。$\eta<d(p,q)$ 时最优轴可稳健判定；误差达到 $d$ 时允许刚好报告平局。[Pell 等号地址](#mirror-arc-octant-hurwitz-pell-envelope)交替位于边界两侧，因此任意固定正精度都能在足够深处容纳两个严格最优轴相反的地址。若已知 $N\le X$，则 $\eta<\arcsin(1/(\sqrt2 X))$ 对所有这些地址都够用。
+
+此量级对于只凭角报告、要求每个地址严格判对的仪器也是必要的。取连续的两条 Pell 等号射线，其范数之比趋于 $(1+\sqrt2)^2$，二者隔着边界，角间距为各自 $d$ 之和。对较大的范数 $N\le X$ 取不超过 $X$ 的最后一项，两个范数均与 $X$ 同阶。于是用 $O(1/X)$ 的角误差就能把两个报告合到同一点。若均匀角度量化的分辨率按 $2^{-b}$ 计，并用相应的最坏角误差检验，所需精度为 $b=\log_2 X+O(1)$ 位。最终控制输出始终只有二选一；保存有理坐标并做整数比较则使用另一种输入模型。
+
+<a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a>
+
+**同一原生门走一次与走两次，换观测角能对齐多少路径信息？** `MODEL / ARGUED` 取 §38.18 的等卦门 $C(h)=u h\bar u$，$u=(1+\mathbf i+\mathbf j+\mathbf k)/2$。在固定基上 $C$ 顺次把 $\mathbf i,\mathbf j,\mathbf k$ 循环置换，固定标量。对[根边输入](#mirror-arc-octant-native-hurwitz-bright-floor) $g=x+y\mathbf i$，一次与两次分别到达 $x+y\mathbf j$ 和 $x+y\mathbf k$。两者的标量强度同为 $x^2$，共同坐标系内的欧氏内积为 $x^2$，故射影重叠（欧氏内积的平方）为 $x^4$。例如 $(x,y)=(3/5,4/5)$ 给出 $81/625$。若外钟为单门分配一拍、为两门各分配半拍，则外部经过时间相等。这一时间表需单独给定。[《量子几何》§38.18.3 双侧门原定义](https://github.com/the-omega-institute/trureturing-books/blob/e0fa824cf815d4315a0159c20b2ba1c3524b0fe2/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L247)
+
+允许保持定向的有理正交标尺 $T$ 固定实轴与 $\mathbf i$，并把 $\mathbf j\mapsto\mathbf k,\ \mathbf k\mapsto-\mathbf j$，便能在整条根边上满足 $Tg=g$ 和 $T(Cg)=C^2g$。加入下一次拼接时，$T(C^2g)=x-y\mathbf j$，而 $(C^2)^2Tg=x+y\mathbf j$。对上面的有理输入，这两个端点的射影方向也不同。原生双侧门的任何字若逐点固定实轴与 $\mathbf i$，则它由一个与 $\mathbf i$ 交换的 Hurwitz 单位作共轭，只有 $\pm1,\pm\mathbf i$ 可选。这些操作都把 $\mathbf j$ 保持在同一直线上，达不到 $T$ 的单次端点校准。
+
+若要求同一线性正交标尺 $J$ 逐点固定输入面，即 $J(1)=1$ 且 $J(\mathbf i)=\mathbf i$，并对任意拼接满足 $JC=C^2J$，取实基逐项计算迫使 $J\mathbf j=\mathbf k,\ J\mathbf k=\mathbf j$。这个交换保持范数，行列式为 $-1$，并且确实对任意拼接成立。因此允许观测标尺翻转定向与否，给出了可检验的差别。同一标量切片、同一外部计时、单个端点的重新校准、对全部路径字的统一校准在这个模型中各有明确条件。
+
+<a id="mirror-arc-octant-one-two-signed-spinor-witness"></a>
+
+**把翻向标尺带到旋量层后，一次门与两次门的符号还相同吗？** `MODEL / ARGUED` 沿用[固定输入面、交换 $\mathbf j,\mathbf k$ 的标尺](#mirror-arc-octant-one-two-cyclic-frame-orientation) $J$ 和基本旋子 $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$。在三维虚部上，$J$ 与 $-J$ 对旋转群给出相同的共轭作用。后者是绕 $\mathbf j-\mathbf k$ 轴的半转，可用有理四元数 $n=\mathbf j-\mathbf k$ 实现 $S(h)=nhn^{-1}$，其中 $n^{-1}=(-\mathbf j+\mathbf k)/2$。这里的 $S$ 给旋转标尺间的变换提供了保持单位元的旋量表示。
+
+$S$ 把虚向量 $\mathbf i+\mathbf j+\mathbf k$ 变为其负，因而 $S(u)=\bar u$。由直接相乘可得 $u^3=-1,\ u^6=1$。若每步固定用同一带符号旋子 $u$ 实现 $C$，则对任意 $m\ge0$，
+$$
+S(u^m)=u^{-m}=(-1)^m\,u^{2m}.
+$$
+旋转端点的比较对所有 $m$ 都通过；带符号路径在奇数次拼接时相差负号。最短的共同投影闭环取 $m=3$，两路带符号端点为 $-1,+1$。这给 §30.8 的旋量闭环讨论一对具体的有理旋子字。
+
+普通的重叠平方会消去这个符号。若另设一个相位锁定、已知为单位元的等幅参考臂，并规定亮端口为 $\|(1+h)/2\|^2=(1+\Re h)/2$，则 $m=1$ 时两路读数为 $3/4,1/4$，$m=3$ 时为 $0,1$。此读数要求保留相对符号与参考臂。若只观测共轭作用或射影方向，则两路已在 $J$ 标定下对齐。
