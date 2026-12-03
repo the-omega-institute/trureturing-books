@@ -88,7 +88,7 @@ For observed endpoint and squared-frame values $\widehat r,\widehat F$ with resp
 
 ## Allowing first-corner error {#ou-corner-near-right-first-corner-error}
 
-In the same native model also allow $|\alpha|\le\eta/1024$, and keep $|\rho|\le p/64$ and $|H^2-H_0^2|\le p^2/64$. The second corner satisfies
+In the same native model also allow the true first corner $|\alpha|\le\eta/1024$, and keep $|\rho|\le p/64$ and $|H^2-H_0^2|\le p^2/64$ for the true endpoint and squared frame. The outer actions must coincide, giving the exact relation $\beta=-\alpha$. The intermediate bound is
 
 $$
 |\beta|\le\frac{|H^2-H_0^2|+5p|\rho|+55\eta^3|\alpha|}{p\eta}.
@@ -111,7 +111,9 @@ $$
 
 If $\beta/\eta\ge2$, the right-hand side forces $31/8<\beta/\eta<33/8$, using $[(6/64)+(55/1024)]/[(9/10)2]<9/100$. On the same side, different outer axes still give $r<t-1/3$. The bound follows from the same-side estimate with $|\alpha|+|\beta|$ in the term $m\ell s|\beta|$. Equal axes give $\beta=-\alpha$.
 
-For opposite sides use $j\cdot n=-\alpha$ and $j_0=(j+\alpha n)/\sqrt{1-\alpha^2}$. The parallel body diagonals have $|j\cdot n|=\eta$, outside the first-corner band. Thus $\xi=j\cdot u=\pm1/3$. Replace $\xi$ in the projected dot formula by $\xi'=(\xi+\alpha\eta)/\sqrt{1-\alpha^2}$, and use $C'=u\cdot(n\times j_0)$. Now $X=U/\sqrt{1-\alpha^2}$ and $Y_0^2=1-\beta^2-X^2$. In the second-root interval, $|X-(t+4\rho/3-\lambda\beta)|<p/128$ and $|\xi'-\xi|<p/1000$. Thus $6p<Y_0^2<31p$, $|C'Y_0|>2.3\eta$, and $|\xi'X-\xi-\eta\beta|<10p$. The required dot $\xi'X+C'Y_0-\eta\beta$ would be at a nonzero distance less than $1/6$ from $\xi$, excluding every allowed native value. Therefore $|\beta-\beta_2|>(19/10)\eta$ and the displayed bound follows. The first-corner error contributes with a height-independent coefficient, and the two frame and endpoint gains retain their previous orders. [Three-error native replay](../replay/two-coarsenings-clock-and-frame.py)
+For opposite sides use $j\cdot n=-\alpha$ and $j_0=(j+\alpha n)/\sqrt{1-\alpha^2}$. The parallel body diagonals have $|j\cdot n|=\eta$, outside the first-corner band. Thus $\xi=j\cdot u=\pm1/3$. Replace $\xi$ in the projected dot formula by $\xi'=(\xi+\alpha\eta)/\sqrt{1-\alpha^2}$, and use $C'=u\cdot(n\times j_0)$. Now $X=U/\sqrt{1-\alpha^2}$ and $Y_0^2=1-\beta^2-X^2$. In the second-root interval, $|X-(t+4\rho/3-\lambda\beta)|<p/128$ and $|\xi'-\xi|<p/1000$. Thus $6p<Y_0^2<31p$, $|C'Y_0|>2.3\eta$, and $|\xi'X-\xi-\eta\beta|<10p$. The required dot $\xi'X+C'Y_0-\eta\beta$ would be at a nonzero distance less than $1/6$ from $\xi$, excluding every allowed native value. Therefore $|\beta-\beta_2|>(19/10)\eta$ and the displayed bound follows.
+
+The bound gives $|\beta|\le151\eta/1024<3\eta/20$. In this smaller interval the same first-input correction leaves $|X-(t+4\rho/3-\lambda\beta)|<p/128$. With $|\beta|<3\eta/20$, the cross term in $1-\beta^2-(t+4\rho/3-\lambda\beta)^2$ is bounded by $3p/5$ and the quadratic term by $(1+4p)(3/20)^2p$. Thus $9p<Y_0^2<14p$, while $|\xi'X-\xi-\eta\beta|<3p$ and $|C'Y_0|>2\eta$. The last dot again lies at a strictly positive distance less than $1/6$ from $\xi$. This leaves equal same-side actions and hence $\beta=-\alpha$. The exact relation transmits first-corner measurement error with modulus gain one once the true bands are certified. [Three-error native replay](../replay/two-coarsenings-clock-and-frame.py)
 
 ## Coalescence as the continuous outer arcs widen {#ou-corner-continuous-outer-angle-transition}
 

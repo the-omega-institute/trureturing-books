@@ -88,7 +88,7 @@ $$
 
 ## 允许首角误差 {#ou-corner-near-right-first-corner-error}
 
-在同一原生模型中也允许 $|\alpha|\le\eta/1024$，并保持 $|\rho|\le p/64$ 和 $|H^2-H_0^2|\le p^2/64$。次角满足
+在同一原生模型中，允许真实首角 $|\alpha|\le\eta/1024$，并对真实端点与标架标量平方保持 $|\rho|\le p/64$ 和 $|H^2-H_0^2|\le p^2/64$。两外段动作必相同，故精确有 $\beta=-\alpha$。中间估计为
 
 $$
 |\beta|\le\frac{|H^2-H_0^2|+5p|\rho|+55\eta^3|\alpha|}{p\eta}.
@@ -111,7 +111,9 @@ $$
 
 若 $\beta/\eta\ge2$，由 $[(6/64)+(55/1024)]/[(9/10)2]<9/100$，右侧迫使 $31/8<\beta/\eta<33/8$。同侧不同外轴仍给 $r<t-1/3$，即在同侧估计的 $m\ell s|\beta|$ 一项改用 $|\alpha|+|\beta|$。同轴给出 $\beta=-\alpha$。
 
-异侧使用 $j\cdot n=-\alpha$ 与 $j_0=(j+\alpha n)/\sqrt{1-\alpha^2}$。平行体对角轴满足 $|j\cdot n|=\eta$，在首角容差带之外，故 $\xi=j\cdot u=\pm1/3$。把投影内积中的 $\xi$ 改为 $\xi'=(\xi+\alpha\eta)/\sqrt{1-\alpha^2}$，并令 $C'=u\cdot(n\times j_0)$。此时 $X=U/\sqrt{1-\alpha^2}$、$Y_0^2=1-\beta^2-X^2$。在第二根的区间内，$|X-(t+4\rho/3-\lambda\beta)|<p/128$、$|\xi'-\xi|<p/1000$。于是 $6p<Y_0^2<31p$、$|C'Y_0|>2.3\eta$，且 $|\xi'X-\xi-\eta\beta|<10p$。所需内积 $\xi'X+C'Y_0-\eta\beta$ 将与 $\xi$ 有非零且小于 $1/6$ 的距离，排除所有允许的原生取值。因而 $|\beta-\beta_2|>(19/10)\eta$，得到所示误差界。首角误差的系数与高度无关，标架与端点两项保留先前的增益阶。 [三项原生误差复算](../replay/two-coarsenings-clock-and-frame.py)
+异侧使用 $j\cdot n=-\alpha$ 与 $j_0=(j+\alpha n)/\sqrt{1-\alpha^2}$。平行体对角轴满足 $|j\cdot n|=\eta$，在首角容差带之外，故 $\xi=j\cdot u=\pm1/3$。把投影内积中的 $\xi$ 改为 $\xi'=(\xi+\alpha\eta)/\sqrt{1-\alpha^2}$，并令 $C'=u\cdot(n\times j_0)$。此时 $X=U/\sqrt{1-\alpha^2}$、$Y_0^2=1-\beta^2-X^2$。在第二根的区间内，$|X-(t+4\rho/3-\lambda\beta)|<p/128$、$|\xi'-\xi|<p/1000$。于是 $6p<Y_0^2<31p$、$|C'Y_0|>2.3\eta$，且 $|\xi'X-\xi-\eta\beta|<10p$。所需内积 $\xi'X+C'Y_0-\eta\beta$ 将与 $\xi$ 有非零且小于 $1/6$ 的距离，排除所有允许的原生取值。因而 $|\beta-\beta_2|>(19/10)\eta$，得到所示误差界。
+
+该界给出 $|\beta|\le151\eta/1024<3\eta/20$。在较小区间内，同一首角修正仍给 $|X-(t+4\rho/3-\lambda\beta)|<p/128$。由 $|\beta|<3\eta/20$，$1-\beta^2-(t+4\rho/3-\lambda\beta)^2$ 中的交叉项绝对值至多为 $3p/5$，二次项至多为 $(1+4p)(3/20)^2p$。故 $9p<Y_0^2<14p$，同时 $|\xi'X-\xi-\eta\beta|<3p$ 与 $|C'Y_0|>2\eta$。末轴内积到 $\xi$ 的距离再次为正且小于 $1/6$。只余同侧同轴动作，故 $\beta=-\alpha$。真实容差带得到证实后，该精确关系对首角测量误差的绝对值增益为一。 [三项原生误差复算](../replay/two-coarsenings-clock-and-frame.py)
 
 ## 连续外弧加宽时的根合并 {#ou-corner-continuous-outer-angle-transition}
 

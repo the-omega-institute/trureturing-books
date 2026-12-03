@@ -524,6 +524,13 @@ def verify_three_readout_constants():
     assert first + first**2 < Fraction(1, 1000)
     assert 6 * (1 - cap - Fraction(334, 1000)**2) > Fraction(23, 10)**2
     assert Fraction(31, 2000) < (Fraction(1, 6) - 10 * cap)**2
+    small = Fraction(3, 20)
+    assert Fraction(151, 1024) < small
+    assert 10 - 4 * small - (1 + 4 * cap) * small**2 - Fraction(3, 128) > 9
+    assert 13 + 4 * small + Fraction(3, 128) < 14
+    assert (6 + Fraction(1, 48) + 2 * small + Fraction(1, 128)) / 3 + Fraction(1, 1000) + small < 3
+    assert 9 * (1 - cap - Fraction(334, 1000)**2) > 4
+    assert Fraction(14, 2000) < (Fraction(1, 6) - 3 * cap)**2
 
 
 def verify_three_readout_stability(height):
@@ -544,25 +551,28 @@ def verify_three_readout_stability(height):
         alpha = first_sign * eta / 1024
         for overlap_sign in (-1, 1):
             rho = overlap_sign * p / 64
-            for scale in (arb(31) / 8, arb(4), arb(33) / 8):
-                beta = scale * eta
-                normalizer = (1 - alpha**2).sqrt()
-                axis = (t + 4 * rho / 3 - lam * (alpha + beta) + t * alpha * beta) / normalizer
-                axis_without_alpha = t + 4 * rho / 3 - lam * beta
-                remaining = 1 - beta**2 - axis**2
-                assert abs(axis - axis_without_alpha) < p / 128
-                assert 6 * p < remaining < 31 * p
-                for old_sign in (-1, 1):
-                    original_dot = arb(old_sign) / 3
-                    projected_dot = (original_dot + alpha * eta) / normalizer
-                    azimuth = (1 - p - projected_dot**2).sqrt()
-                    assert abs(projected_dot - original_dot) < p / 1000
-                    for final_sign in (-1, 1):
-                        native_displacement = (
-                            projected_dot * axis + final_sign * azimuth * remaining.sqrt()
-                            - eta * beta - original_dot
-                        )
-                        assert 2 * eta < abs(native_displacement) < arb(1) / 6
+            bands = (((arb(31) / 8, arb(4), arb(33) / 8), 6, 31),
+                     ((-arb(3) / 20, arb(0), arb(3) / 20), 9, 14))
+            for scales, lower, upper in bands:
+                for scale in scales:
+                    beta = scale * eta
+                    normalizer = (1 - alpha**2).sqrt()
+                    axis = (t + 4 * rho / 3 - lam * (alpha + beta) + t * alpha * beta) / normalizer
+                    axis_without_alpha = t + 4 * rho / 3 - lam * beta
+                    remaining = 1 - beta**2 - axis**2
+                    assert abs(axis - axis_without_alpha) < p / 128
+                    assert lower * p < remaining < upper * p
+                    for old_sign in (-1, 1):
+                        original_dot = arb(old_sign) / 3
+                        projected_dot = (original_dot + alpha * eta) / normalizer
+                        azimuth = (1 - p - projected_dot**2).sqrt()
+                        assert abs(projected_dot - original_dot) < p / 1000
+                        for final_sign in (-1, 1):
+                            native_displacement = (
+                                projected_dot * axis + final_sign * azimuth * remaining.sqrt()
+                                - eta * beta - original_dot
+                            )
+                            assert 2 * eta < abs(native_displacement) < arb(1) / 6
 
             for corner_sign in (-1, 1):
                 beta = corner_sign * eta / 1024
