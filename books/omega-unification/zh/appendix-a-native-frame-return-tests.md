@@ -419,12 +419,6 @@ $$
 
 若要从整个有限重标记族中识别标签，记其地址置换集合为 $\mathcal G$。两种分布 $p,q$ 的根积和 $\sum_\omega\sqrt{p_\omega q_\omega}$ 等于 $1-\lambda_H^2 I_F/8+o(\lambda_H^2)$。在真实分布下对竞争似然比的平方根应用 Markov 不等式，再对竞争者求和，可将最大似然规则的错误率界为 $(|\mathcal G|-1)\exp(-n\lambda_H^2\Delta^2/8)$，对充分大的 $H$ 成立。这样在固定置信度下，全族识别也只需与 $\lambda_H^{-2}$ 同阶的试验。冻结的经典 RH 与尖截断 Landau 估计给出所用的统一余项。[六素数频率的一阶校正](#ou-native-prime-frequency-calibration)
 
-**共享装架的时间会怎样改变素数镜像的识别成本？** 在一组内保留六位读数的相对方向。每发均匀选择六个位置中的一个，再等概率选择实际零点逐点抽样或按几何间距连续扫描。扫描时保留该位的符号，逐点时将其翻转，其余五位独立公平填充。这样在每个有限窗得到精确概率 $2^{-6}(1+b\cdot\theta_T)$，其中 $b$ 是报告的符号向量。扫描按实际总长度归一。经典 RH [@thm-ou-ch03-imported-rh] 定位零点，固定频率 Landau 公式与扫描误差给出 $(\log T)\theta_{T,i}\to\log(p_i)/(12\sqrt{p_i})$。比较的镜像同时交换两臂的前两个坐标。[概率制备与根积和](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366408527)
-
-若每组 $B$ 发共用同一未标记的四面体标架，组间独立重装，则前三次的联合项在镜像间精确抵消。第一项可辨信号出现于四发。令 $a=(\log T)^2$。在 $4\le B=o(a)$ 时，达到固定错误率的总发数为 $\Theta(Ba^4/\binom B4)$。每四发重装时，发数随 $(\log T)^8$ 增长；装架保持到 $B\asymp\log T$ 时，降为 $(\log T)^5$。若装架能保持到 $B\asymp a$，则 $\Theta(a)$ 发足够且必要。[成组读数的二项式展开与高斯极限](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366485711)
-
-同一个差别也能在有限零点对上直接计算。等概率取第 6709、6710 个零点作逐点制备，从首个零点扫描由两路线角差给出的长度。用区间相位积分包住许可的全部扫描长度。若每四发重装，在已知实际长度时，将等先验错误率降至 $10\%$ 需要至少 $1.98\times10^{36}$ 个独立组。若整场保持装架，比较六个样本均值与两个候选轨道，至多 $1.23\times10^{12}$ 发便已足够，即使只知道扫描长度的区间。这些界来自给定读出器的数学模型。[实际零点、角差及有限样本界](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366547480)
-
 ### Walsh 计数与逐次地址合并 {#ou-native-prime-walsh-compression}
 
 在 $n\lambda_H^2$ 有界的独立抽样中，固定的 **12 个 Walsh 字符计数**可以保留所有原生重标记的局部似然比较。每侧取六个坐标对字符 $s_i s_j$。任意两个重标记的首项 $C_1,C_2$ 有相同均方，差 $d=C_1-C_2$ 落在这 12 个字符张成的空间。以均匀地址取内积，$\langle d,C_1\rangle=\|d\|_2^2/2$，$\langle d,C_2\rangle=-\|d\|_2^2/2$。用 $-\lambda_H d$ 代替单次对数似然比，在两种候选下都保留它的 $\lambda_H^2$ 阶均值。两者逐项差为 $o(\lambda_H)$，所以独立求和后的替代误差在均方意义下趋于零。计数和即可给出替代后的所有似然比较。
