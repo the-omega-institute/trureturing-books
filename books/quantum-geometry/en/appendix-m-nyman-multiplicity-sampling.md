@@ -130,6 +130,18 @@ After multiplication by the diagonal matrix, the row for the weight of multiplic
 If $\alpha\le\gamma$, fix $x/y$ and increase $y$. Rationalizing the differences of square roots shows that the absolute row sum multiplied by $y^3$ strictly decreases. Multiplying back by $y^{-3}$ preserves the strict decrease. If $\gamma<\alpha$, fix $x$ at $t=1$ and move the endpoint $y=1$ to $1-s^2$. The term linear in $s$ in the cost change has a negative coefficient, so it dominates the quadratic remainder for sufficiently small $s>0$. The full proof is checked by the Lean kernel.
 :::
 
+When the outer tolerance is tighter than the anchor tolerance, all optima at scale one are interior. At small scales the endpoint result holds uniformly over the tolerances.
+
+::: {.theorem #thm-app-m-nyman-weighted-outer-early-scale title="The optimal outer endpoint at small scales" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale"}
+Use the same deterministic error model for linear inversion of three readings, with $\alpha,\gamma\ge0$ and $\beta>0$. If $0<t\le1/2$, replacing a design $0<x<y<1$ by $(x/y,1)$ strictly decreases the cost. Thus every minimizing design over $0<x<y\le1$ has $y=1$.
+:::
+
+::: proof
+Fix $r=x/y$ and write the cost as a numerator divided by $(1-r)y^3$. The numerator depends on the physical outer depth $ty$ and separates into the anchor, inner-reading and outer-reading terms. The earlier radial comparison with zero anchor tolerance controls the last two terms. Rationalizing the square root differences in the anchor term gives a uniform bound proportional to $1-r$ on the difference between the reciprocal root sums, provided both outer depths are at most $1/2$. This gives the required decrease of the anchor term and preserves the strict comparison for the whole objective. The full proof is checked by the Lean kernel.
+:::
+
+The interval $0<t\le1/2$ is a uniform sufficient range. The exact transition for a tighter outer tolerance remains open.
+
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 Order the sample locations and keep their readings in the same order. Set $r=4k/(1+k)^2$. Using $1+k=2/(1+\sqrt{1-r})$, the rescaled positive reading is

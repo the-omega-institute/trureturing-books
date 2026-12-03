@@ -130,6 +130,18 @@ $$
 若 $\alpha\le\gamma$，固定 $x/y$ 并增大 $y$。将根式差有理化后，绝对行和乘以 $y^3$ 严格下降，乘回 $y^{-3}$ 时代价也严格下降。若 $\gamma<\alpha$，在 $t=1$ 固定 $x$，并将端点 $y=1$ 移到 $1-s^2$。代价变化中与 $s$ 成正比的项系数为负，足够小的 $s>0$ 使该项压过二阶余项。完整证明由 Lean 内核检查。
 :::
 
+外侧容差比锚点容差更紧时，尺度一的最优点在内部。低尺度下还有一个统一的端点结论，可以直接与等容差设计比较。
+
+::: {.theorem #thm-app-m-nyman-weighted-outer-early-scale title="低尺度下的最优外端点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale"}
+沿用三点线性反演的确定性误差模型，设 $\alpha,\gamma\ge0$ 且 $\beta>0$。若 $0<t\le1/2$，那么每个满足 $0<x<y<1$ 的设计，改用 $(x/y,1)$ 都会严格降低代价。因此在 $0<x<y\le1$ 上，每个最优设计均取 $y=1$。
+:::
+
+::: proof
+固定 $r=x/y$，把代价写成一个分子除以 $(1-r)y^3$。分子随实际外深度 $ty$ 变化，分成锚点项、内侧读数项和外侧读数项。把锚点容差置零，已有的径向比较控制后两项。对锚点项的根式差作有理化。只要两次比较的外深度都至多为 $1/2$，两个倒数根式和之差便有与 $1-r$ 成正比的一致上界。这个上界控制了锚点项的下降，因此保留整个代价的不等式。完整证明由 Lean 内核检查。
+:::
+
+区间 $0<t\le1/2$ 是统一的充分范围。外侧容差更紧时的确切转折仍待确定。
+
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 先按取样位置排序，读数随之同序排列。设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成
