@@ -457,6 +457,16 @@ $$
 
 The unique minimizing multiplier is $k=\sqrt{B_2 A_4/(A_2 B_4)}\simeq2.10215$, below the lower endpoint required by the two windows. Restoring dimensions gives the positive fourth moment $\Lambda^4 J=s^4(A_4+k^4B_4)$, whose derivative in $d$ is nonzero everywhere. Taking an absolute value separately in each sector is a choice of model. [Field weights, second and fourth moments, and interval certificate for the multiplier](https://github.com/the-omega-institute/trureturing-experiments/blob/1922a9c010424eadf6b1ec7233be9fcb00911247/experiments/ch39-omega-research/replay/ch39-mass-scale-mixed-supertrace-stationarity.py#L31-L81)
 
+**A stationary point from competing second and fourth moments (hand derivation).** Use the same field table to set $P=\Lambda^2$ and $Q=\Lambda^4J$, and supply an external constant $\lambda>0$ with units of mass squared. At fixed $k$, completing the square gives
+
+$$
+Q-\lambda P=J(k^2)\left(P-\frac{\lambda}{2J(k^2)}\right)^2-\frac{\lambda^2}{4J(k^2)}.
+$$
+
+The minimum occurs at $P=\lambda/[2J(k^2)]$, so minimizing the resulting energy over $k$ amounts to minimizing $J$. In the independent squared scales $u=s^2$ and $v=k^2s^2$, the two terms are $A_4u^2-\lambda A_2u$ and $B_4v^2-\lambda B_2v$. Hence the unique global minimizer is $(u_*,v_*)=(\lambda A_2/(2A_4),\lambda B_2/(2B_4))$, with exact excess energy $A_4(u-u_*)^2+B_4(v-v_*)^2$. For example, use squared shapes $(1,2)$ in the odd sector and $(1,3)$ in the even sector, with unit weights. In dimensionless units, raising $\lambda$ from $5$ to $10$ changes the optimal squared scales from $(3/2,1)$ to $(3,2)$. Both have $k^2=2/3$. On the flagship field table, every common $\lambda$ likewise gives $k\simeq2.10215$, below the lower end of the two-window range. The external coefficient can select $d=(\bar M^2/u_*)^{1/4}$. If the same spectral anchor supplies $\lambda=c\Lambda^2$, the potential becomes $s^4(A_2+k^2B_2)^2[J(k^2)-c]$, returning to the stationarity conditions for a single homogeneous degree.
+
+With separate positive coefficients $\lambda_o,\lambda_e$ for the odd and even sectors, the same squares give $k_*/k_0=\sqrt{\lambda_e/\lambda_o}$, where $k_0$ is the multiplier for a common coefficient. If both logarithmic deviations from a common calibration $\lambda_0$ have magnitude at most $\eta$, the smallest budget that permits a specified multiplier $K$ is $|\log(K/k_0)|$. The deviations differ by at most $2\eta$, and $\lambda_o=\lambda_0k_0/K$, $\lambda_e=\lambda_0K/k_0$ attains the bound. Reaching even the necessary multiplier range for the flagship's two windows requires $\lambda_e/\lambda_o>203.34$. Specifying $d$ as well fixes the odd-sector coefficient.
+
 Even with a fixed external scale, an action that depends on the masses through these two moments faces a restriction on joint stationarity. Set $u=s^2,\ v=k^2u$. The readings are $P=A_2u+B_2v$ and $Q=A_4u^2+B_4v^2$. Let $t=B_2v/P$ be the even sector's share of the second moment, and set $a=A_4/A_2^2,\ b=B_4/B_2^2,\ t_0=a/(a+b)$. At fixed $P>0$, completing the square gives
 
 $$
@@ -464,6 +474,36 @@ R(t)=\frac{Q}{P^2}=\frac{ab}{a+b}+(a+b)(t-t_0)^2,\qquad 0<t<1.
 $$
 
 For given $P,Q$, each distinct real root in the open interval gives one positive solution through $u=P(1-t)/A_2,\ v=Pt/B_2$, and these exhaust the solutions. In the independent coordinates $(P,t)$, a differentiable action $F(P,Q)$ has partial derivatives $F_P+2PRF_Q$ and $2P^2(a+b)(t-t_0)F_Q$. At $t=t_0$ only the first must vanish. This is precisely the multiplier $k\simeq2.10215$ found above. At any multiplier in the required window, joint stationarity is therefore equivalent to $F_P=F_Q=0$ at the observed moments. Even when the action selects a unique pair of readings, the scales can admit two solutions. As an independent example, take one odd mode and two even modes, each of unit shape and weight. In dimensionless units, $(P-5)^2+(Q-9)^2$ has exactly two isolated global minima at $(u,v)=(1,2),(7/3,4/3)$, giving $k^2=2,4/7$. [Derivation of the inverse and rational example](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245473111)
+
+**Recovering mass scales with a separate gain for each preparation.** `MODEL` Fix the spectral shapes and weights, with all four spectral coefficients positive and $u,v>0$. In preparation $x$, multiply only the squared even-charge masses by a calibrated factor $x>0$. The instrument reports $P_x=g_x(A_2u+xB_2v)$ and $Q_x=g_x(A_4u^2+x^2B_4v^2)$ in fixed absolute units. The two moments within each preparation share an unknown positive gain $g_x$. The gains can vary independently across preparations.
+
+`ARGUED` Choose $0<x_1<x_2$ and set $\lambda=x_2/x_1$, $z=x_1B_2v/(A_2u)$, $c=B_4A_2^2/(A_4B_2^2)$, and $f(z)=(1+cz^2)/(1+z)$. The ratios are $R_1=Q_{x_1}/P_{x_1}=(A_4u/A_2)f(z)$ and $R_2=Q_{x_2}/P_{x_2}=(A_4u/A_2)f(\lambda z)$. Dividing gives the shape reading $R_2/R_1=H(z)=f(\lambda z)/f(z)$. At each compatible positive root $z$, the ratio $R_1$, in units of mass squared, recovers $u=A_2R_1/(A_4f(z))$ and $v=A_2uz/(x_1B_2)$. The raw readings then give $g_x=P_x/(A_2u+xB_2v)$. Substitution reproduces both $P_x$ and both $Q_x$ readings.
+
+The function $H$ falls from $1$ to a minimum $h_-<1$, rises to a maximum $h_+>\lambda$, and then tends to $\lambda$ from above. Multiplying $H'$ by the positive factor $[(1+cz^2)(1+\lambda z)]^2/(\lambda-1)$ gives
+
+$$
+D(z)=-1+2c(1+\lambda)z+c(1+4\lambda+\lambda^2)z^2+2c\lambda(1+\lambda)z^3-c^2\lambda^2z^4 .
+$$
+
+The quotient $D'(z)/z^3$ decreases strictly from positive infinity to a negative constant, so $D$ first increases and then decreases. The sign of $H-\lambda$ is the sign of $c\lambda z^2-(\lambda+1)z-1$. At the unique positive root it crosses from negative to positive with positive slope. Thus $D$ is positive there. Since $D(0)=-1$ and $D(z)\to-\infty$ as $z\to\infty$, it has one simple positive root on either side. The readings with exactly two compatible scale pairs are those in $(h_-,1)$ and $(\lambda,h_+)$. Readings in $[1,\lambda]$ and at $h_-,h_+$ give one pair each. Readings outside $[h_-,h_+]$ give none.
+
+`CERT` One odd mode and two even modes of unit shape and weight, with factors $1,8$, give $c=1/2$ and $\lambda=8$. At $z=3,4,8,16$ the values of $H(z)$ are $2312/275,95/11,6147/715,46427/5547$, respectively. The first and fourth values are strictly below $17/2$, and the second and third are strictly above it. Thus $17/2$ lies in $(8,h_+)$, and clearing denominators gives a cubic with one root in $(3,4)$ and one in $(8,16)$. Either root reproduces the reports $(P_1,Q_1)=(1,1)$ and $(P_8,Q_8)=(1,17/2)$.
+
+`ARGUED` At either turning point $z_*$, a deviation at most $\delta$ from the exact $\log H$ reading permits a maximum local displacement of $\sqrt{2H(z_*)/|H''(z_*)|}\sqrt{\delta}+o(\sqrt{\delta})$. The square root follows from the quadratic Taylor term. On a regular branch a positive lower bound for $|H'/H|$ gives linear error control. The contrast $\log H$ adds two of the four raw logarithms and subtracts the other two, so an error at most $\varepsilon$ in each gives $\delta\le4\varepsilon$. [Two-factor inversion and rational witness](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7357922130)
+
+When both moments have measurement errors, the precision of the absolute scale also depends on how the instrument can shift the two readings together. In fixed units, use the log report $(\log P,\log Q)$ and put each compatible reading within Euclidean distance $\delta/2$ of that report. Write $R_0=ab/(a+b)$, $K=(a+b)/R_0$ and $C=1-t_0$. The following hand derivation (`ARGUED`) uses a calibrated right branch $0\le t-t_0\le h$ with $h>0$, $h\le C/4$ and $Kh^2\le1/3$.
+
+Order the two compatible models so that $t_2\ge t_1$, and set $x=\log(P_2/P_1)$ and $r=\log[R(t_2)/R(t_1)]$. A common report exists exactly when the readings are at distance at most $\delta$, since their midpoint can serve as the report. Completing the square in the scale direction gives $x^2+(2x+r)^2=5(x+2r/5)^2+r^2/5$. Thus $r\le\sqrt5\delta$, while knowing $P$ exactly gives $r\le\delta$. The function $f(s)=\log(1+Ks^2)$ is increasing and convex on $0\le s\le h$, so at fixed separation in $t$ the smallest $r$ occurs at $t_1=t_0$. Set $\ell(r)=\sqrt{(e^r-1)/K}$ and $r_*=\min\{\sqrt5\delta,f(h)\}$. The largest separation in $t$ is exactly $\ell(r_*)$.
+
+The denominator error also depends on the component along the scale direction. Set $z=-\log[(1-t)/C]$ so that $\Delta\log d=(\Delta z-x)/4$. With $s=t-t_0$, the second derivative of $f$ with respect to $z$ is $(C-s)[(C-s)f''(s)-f'(s)]>0$ by $h\le C/4$ and $Kh^2\le1/3$. Thus for a fixed $r$ the largest $\Delta z$ also occurs at $t_1=t_0$. Taking the smallest $x$ allowed by the completed square gives the largest attainable difference between two compatible values of $\log d$
+
+$$
+\max|\Delta\log d|=\frac14\max_{0\le r\le r_*}
+\left[-\log(1-\ell(r)/C)+\frac{2r}{5}
++\frac{\sqrt{\delta^2-r^2/5}}{\sqrt5}\right].
+$$
+
+For a fixed report, the midpoint of the extreme compatible $\log d$ values minimizes worst-case absolute estimation error. Its radius is half the compatible diameter. Taking the worst report therefore gives half the displayed maximum. For the same unit shapes with one odd mode and two even modes, set $h=1/12$ and $\delta=\log(129/128)/\sqrt5$. The largest separation in $t$ is $1/24$, attained at $t_1=2/3$, $t_2=17/24$ and $P_2/P_1=(128/129)^{2/5}$. With $P$ known exactly, the same budget permits a maximum separation in $t$ of $\sqrt{2(\exp(\delta)-1)/9}$ (`NUM`, approximately $0.0278342$). [Compatible pairs with fixed or uncertain scale](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7334491932) Allowing both branches brings back the two solutions above.
 
 If the two moments share an unknown positive gain, one controlled preparation can recover the scales (hand derivation, ARGUED). At the same zero, phase, and field table, measure $Y_0=gP$ and $Y_2=gQ$. Then multiply only the even-sector squared masses by a known $\chi>1$ and measure $Y_1=g(A_2u+\chi B_2v)$. The three readings must have the same multiplicative gain $g$ after conversion to fixed units, and the extra preparation must preserve $u$. Then $Y_1/Y_0=1+(\chi-1)t$. A strictly positive report has exactly one positive solution if and only if $1<Y_1/Y_0<\chi$. Recover $t$ from the ratio and use $Q=P^2R(t)$ to obtain
 
@@ -483,7 +523,24 @@ $$
 
 For $r,Er\in[L,U]$, the fraction increases up to its maximum and decreases thereafter. The hardest pair to distinguish occurs at $r=L$ or $r=U/E$. At $\chi=E=2$ and $[L,U]=[1,4]$, the two differences are $\log(10/9)$ and $\log(27/25)$. This ratio of multipliers is always distinguishable for $\eta<\tfrac14\log(27/25)$, and equality allows a common report. Reading an absolute scale requires repeatable control of the even-sector multiplier, a fixed field table, and a shared gain. These are inputs to the observation model. The dynamics must still select the flagship vacuum.
 
-With a known gain, the sixth moment $W=A_6u^3+B_6v^3$ separates the two minima in this example. Their readings are $17$ and $157/9$. Can the three moments still identify the scales when the instrument multiplies all of them by the same unknown positive gain $g$?
+`ARGUED` With a known gain, the sixth moment $W=A_6u^3+B_6v^3$ separates the two minima in this example. Their readings are $17$ and $157/9$. To see how this separation weakens as the two branches meet, keep $P$ exact. For one odd and two even unit modes, the normalized moment of order $2n$ is $J_{2n}=(1-t)^n+2(t/2)^n$, with $J_4=R$ and $J_6=W/P^3$. Set $h=t-2/3$. The reading $J_4=1/3+3h^2/2$ agrees for the two signs of $h$. Expanding gives
+
+$$
+J_6(h)-J_6(-h)=-\frac32 h^3,\qquad
+C(h)-C(-h)=-\frac{15}{8}h^5,\qquad C=J_{10}-\frac{10}{9}J_6 .
+$$
+
+Here each reading is written as a function of $h$. The contrast $C$ cancels the cubic term exactly. Near the fold, both $(J_4,J_6)$ and $(J_4,C)$ determine $t$ uniquely. Their two-point error exponents are $1/3$ and $1/5$, respectively. An error exponent bounds the distance between parameter candidates by a constant times that power of $\epsilon$ when their readings are within Euclidean distance $\epsilon$. These are two different reporting schemes. The second retains only $J_4$ and the contrast $C$.
+
+`CERT` At $h=1/12$, the comparison is between $t=3/4$ and $t=7/12$. The differences are $-1/1152$ and $-5/663552$, respectively.
+
+`ARGUED` Fix the field table, mass unit, and gain. Let the homogeneous reports be $Y_j=s^{p_j}G_j(k)$, with each $G_j$ real analytic and nonzero near the reference multiplier $k_0$. Write $x=\log d$, $y=\log(k/k_0)$, and $F_j(y)=\log|G_j(k_0e^y)|$. The log-report vector is $\mathbf b=(\log\bar M-2x)\mathbf p+F(y)$, where $\mathbf p=(p_j)_j$. If $\mathbf p=0$, every $d>0$ gives the same report. Now suppose $\mathbf p\ne0$. Orthogonal projection onto $\mathbf p^\perp$ gives the shape reading $g(y)=\Pi F(y)$. Allowing shifts along $\mathbf p$, two shapes have minimum report distance $\|\Delta g\|_2$ because $\Delta x=\mathbf p^{\mathsf T}\Delta F/(2\|\mathbf p\|_2^2)$ cancels the parallel component. Once the shape is known, that component determines $x$ uniquely. If $\|\Delta\mathbf b\|_2\le\epsilon$, then $\|\Delta g\|_2\le\epsilon$ and $|\Delta x|\le(\epsilon+L|\Delta y|)/(2\|\mathbf p\|_2)$, where $L$ bounds $\|F'\|_2$ on the chosen neighborhood.
+
+A locally constant $g$ leaves the shape undetermined. Otherwise, let $r$ be its first nonzero order and choose a linear reading $\ell$ such that $\ell(g(y)-g(0))=y^r A(y)$ with $A(0)=1$. The local coordinate $\eta=yA(y)^{1/r}$ is bi-Lipschitz in $y$. Write $H(\eta)=g(y(\eta))-g(0)$, so $\ell(H(\eta))=\eta^r$. For odd $r$, the power difference is at least $2^{1-r}|\Delta\eta|^r$. This gives the sharp exponent $1/r$, as seen by taking one endpoint at zero.
+
+For even $r$, the leading reading gives $|\eta|$, and the odd part of $H$ in this coordinate distinguishes the branches. If that part vanishes identically, $\eta$ and $-\eta$ agree. Otherwise let $m$ be its first nonzero order. Write opposite-side points as $a,-b$ with $a,b\ge0$. The even part has derivative $O(\eta^{r-1})$, so its difference is bounded by a constant times $|a^r-b^r|$, which the leading reading measures exactly. In a linear reading positive on the first odd coefficient, the odd contribution is bounded below by a constant times $a^m+b^m$. Thus, even with partial cancellation by the even part, the full report distance is bounded below by a constant times $(a+b)^m$. For points on the same side, the power difference gives a lower bound of at least the same order. Taking $a=b$ cancels the even part exactly and makes the distance of order $m$, so the sharp two-point error exponent is $1/m$. In the unit-mode example, $J_4$ already supplies the quadratic coordinate, and the sixth moment and the contrast retain the cubic and quintic odd parts, respectively.
+
+Can the three moments still identify the scales when the instrument multiplies all of them by the same unknown positive gain $g$?
 
 **Three-moment inversion with an unknown common gain (direct calculation).** Use the same unit-shape example with one odd mode and two even modes. Write $x=v/u=k^2$ and $Y_j=g u^j(1+2x^j)$ for $j=1,2,3$. The ratio
 $$
