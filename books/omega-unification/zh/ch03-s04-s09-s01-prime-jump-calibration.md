@@ -188,7 +188,7 @@ $$
  <\frac{1195546}{2205}\frac{D_{22}}{T^{21}} .
 $$
 
-这里 $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$，且 $\log T<161$。积分有限也保证绝对收敛。若把高度减半，同样估计可用，但 $T^{-21}$ 因子增至原来的 $2^{21}$ 倍。要在 $T/2$ 仍给真实带符号尾和 $2.113\times10^{-30}$ 的误差预算，需要另一个界，例如控制振荡抵消的估计。 [带重数计数定义](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [计数上界](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
+这里 $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$，且 $\log T<161$。积分有限也保证绝对收敛。若把高度减半，同样估计可用，但 $T^{-21}$ 因子增至原来的 $2^{21}$ 倍。若要把截止高度降到 $T/32$，下面直接估计带符号尾和。 [带重数计数定义](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [计数上界](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
 
 <a id="jump-signed-prime-power-zero-replay"></a>
 
@@ -276,6 +276,35 @@ assert endpoints == (-9070745513978753948782663367803,
 print(prime_lo, prime_hi)
 print(*endpoints)
 ```
+
+<a id="jump-signed-prime-power-grouped-tail"></a>
+
+**把闭窗降到原高度的三十二分之一。** 取 $U=T/32=250(X+1)$，仍用同一个 $g$。令 $S_U=\sum_{|\gamma|\le U}m_\gamma H(\gamma)$，$R_U=\sum_{|\gamma|>U}m_\gamma H(\gamma)=S_\infty-S_U$。正负纵标均按解析重数计，$\pm U$ 上若有零点，归入 $S_U$。
+
+$$
+\begin{aligned}
+R_U&\in (2.731879038729397618745629725382,\,
+          2.731879038729397618745629725389)\times10^{-30},\\
+S_U&\in (-9.070752,\,-9.070751)\times10^{-25}.
+\end{aligned}
+$$
+
+`CERT` 尾和为正，区间宽 $7\times10^{-60}$。从全谱和减去这一尾和，得到仍为负的闭窗和。从下列复算程序可用固定测试数据核对两个区间的外舍入。[有理复算与固定输入](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-replay)
+
+`ARGUED` 低次幂的整数对数间隔更大，相应凸起可以向两侧扩张得更远，依旧只采到原来的整数对数。这样可以把高度端的平均集中在更窄的范围内，减少平移闭窗时跨过边界的零点。逐组应用 Weil 公式，保留全部 $120$ 项的 von Mangoldt 权，以近乎公共的系数合并。平移跨过 $\pm U$ 时用闭窗重数界控制，远距离平移用核的衰减控制。极点和无穷处积分也计入误差。[分组带宽与闭端点的推导](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-proof)
+
+`MODEL` 若固定闭窗内每个纵标的标定读数与 $H(\gamma)$ 的绝对误差至多为 $e_\gamma$，将读数按 $m_\gamma$ 加权，再加上上述尾和区间的中点。所得全谱估计的绝对误差至多为 $\sum_{|\gamma|\le U}m_\gamma e_\gamma+3.5\times10^{-60}$。应用于共用或独立重抽高度的实验，需要从实际记录的相位或端点标定这些读数，保留重数与闭窗索引。[配对零点钟制备](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+一个两门例子说明为什么要指定观测量。以纯虚单位四元数 $k$ 为输入，先后用 $(1,1)$ 或 $(i,j)$ 共轭，终点都是 $k$。交叉配对 $(1,j)$ 或 $(i,1)$ 时，终点都是 $-k$。如果两个门共用一个公平位来选择，终点恒为 $k$。若两门各抽一个独立公平位，有向终点的均值为零。这四个终点都在同一条过零直线上，因此代表同一个 $\mathrm{RayEquiv}$ 类。议题中的高斯高度按正纵标抽样，概率与 $m_\gamma e^{-\gamma^2/512}$ 成正比，使用 $\log 2$ 角度刻度，目标是规定同步共轭门制备下、针对特定正纵标分布的有向平均矩阵差。要把闭窗误差界用于这种制备，仍需把其读数映射到 $H(\gamma)$，将归一化的正纵标分布换算为正负两侧按解析重数加权的和，并核实同一个闭窗 $|\gamma|\le U$ 的索引，包括端点归属。相位误差预算之外，还需单独核实索引归属。四元数算例只涉及抽象共轭。用于原生门或硬件时，还需独立论证门的可达性和运行时间。[同步门的高斯高度实验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
+
+`CERT` 对同一个 $g$ 和闭截止，精度目标已经解决。在所有 $|v|\le U/2$ 的近区平移中，只要示性函数发生变化，相应零点就满足 $h|\gamma|\ge125/4$，包括端点零点。采用 $96/15625$ 的局部两次分部积分因子、$10^{58}$ 的四次根夹逼尺度、$10^{72}$ 的组权重外舍入尺度，以及 $1{,}200$ 个每板 $36$ 节点的有理复算，得到
+
+$$
+R_U\in [2731879038729397618745629725385244796,
+          2731879038729397618745629725385253362]\times10^{-66}.
+$$
+
+区间宽为 $8566\times10^{-66}=8.566\times10^{-63}<10^{-62}$。采用此区间的中点，前述标定误差界可收紧为 $\sum_{|\gamma|\le U}m_\gamma e_\gamma+4.283\times10^{-63}$。闭窗仍包含两个端点。[细化后的有理复算](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-replay)
 
 ### 在谱测量前平均转角读数，会改变所需的零点高度吗？ {#jump-native-shutter-prime-bandwidth}
 

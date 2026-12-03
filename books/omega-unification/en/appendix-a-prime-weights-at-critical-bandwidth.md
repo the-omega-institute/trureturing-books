@@ -102,7 +102,7 @@ Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. A
 
 
 
-### Optimal positive phase compression at small bandwidth {#ou-appa-positive-phase-compression-details}
+## Optimal positive phase compression at small bandwidth {#ou-appa-positive-phase-compression-details}
 
 **Hand derivation.** Let $\mu$ be an even probability measure with infinite support in $[-1,1]$. The limiting frequency distribution of a high Li–Cayley zero tail gives one example. For $b>0$ use the operator $K_{\mu,b}$ on $L^2[-1/2,1/2]$ with kernel $\int e^{\mathrm{i}b(x-y)u}\,d\mu(u)$. Approximate it by $K_{\nu,b}$, where $\nu$ is a probability measure on at most $m$ nodes in $[-1,1]$ with nonnegative weights. The nodes and weights may depend on $b$. Write $h_m(\mu)$ for the squared norm of the monic degree-$m$ orthogonal polynomial and $H_k$ for the operator with kernel $(x-y)^k$. Then
 
@@ -136,3 +136,281 @@ The counting formula guarantees at least one zero in every interval of sufficien
 In both cases the unmatched even moments of any degree $\ell$ differ by $O((1+\ell)/T)$, using the uniform node and weight bounds and the derivative bound for $u^\ell$ on $[-1,1]$. Summing the Taylor series from degree $d$ gives extra operator error $O(b^d/T)$. Thus $Tb^{2m-d}\to\infty$ makes the extra error $o(b^{2m})$, and the actual-zero restriction preserves the same leading constant.
 
 Return to the [spectral cutoff experiments](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail).
+
+<a id="grouped-prime-power-tail-proof"></a>
+
+**Bandwidth by exponent and inclusive endpoints (`ARGUED`).** Use $g, H, X, h, T$ and the full-spectrum formula $S_\infty=P-C+I$ from C.9.7, with $U=T/32$. [Pinned test data](https://github.com/the-omega-institute/trureturing-books/blob/ec641113b65f8428f8901395dd8f69f5c6fd8fb5/books/omega-unification/en/ch03-s04-s09-s01-prime-jump-calibration.md#jump-signed-prime-power-test-data)
+
+Split $g=\sum_{r=1}^{12}g_r$ by prime-power exponent, and write $H_r=\widehat g_r$, $A_r=\sum_p|a_{p^r}|$ and $P_r=\sum_p\epsilon_p E_{p^r}/r$, so $\sum_r P_r=C$ in the full-spectrum formula. Use $n_r=279857^r$ and $b_r=1/[2(n_r+1)]$. The wider spacing of the smaller powers allows a larger $b_r$. This narrows the averaging kernel in height while keeping each expanded bump isolated from neighboring integer logarithms. Use the even, unit-mass kernel $K_b(v)=(3b/8\pi)\operatorname{sinc}^4(bv/4)$, where $\operatorname{sinc}x=\sin x/x$ with value $1$ at zero. Its transform $Q_b=\widehat K_b$ is supported in $[-b,b]$. The transform of $\operatorname{sinc}(bv/4)$ is proportional to the indicator of $[-b/4,b/4]$. Its fourfold convolution has support $[-b,b]$. The unit mass follows from $\int_{\mathbb R}\operatorname{sinc}^4 x\,dx=2\pi/3$, obtained by Parseval from the triangular transform of $\operatorname{sinc}^2 x$. Integrating $\operatorname{sinc}^4 x\le\min(1,|x|^{-4})$ gives
+
+$$
+\int |v|K_b(v)\,dv<6/b,\qquad
+\int_{|v|\ge w}K_b(v)\,dv\le \frac{64}{\pi(bw)^3}\quad(w>0).
+$$
+
+Write $\chi=1_{[-U,U]}$ and $M_r=1-\chi*K_{b_r}$. The Cauchy estimate in C.9.7 gives $\|\phi''\|_1<96$ by integrating $2e\,d^{-2}e^{-1/(4d)}$ with $d=1-|x|$. Thus $|H_r(t)|\le\min(4hA_r,192A_r/(ht^2))$ for $t\ne0$, with the first bound also valid at zero. Split at $V=1/h$. For $|\gamma|\le V$ use $4hA_r N(V)$, and for $|\gamma|>V$ use $(384A_r/h)\int_V^\infty N(v)v^{-3}\,dv$. The global count in C.9.7 and $\log V<\log(2U)<161$ give $\sum_\gamma m_\gamma |H_r(\gamma)|<10^6 A_r$.
+
+For the refined near-bound, on $0<x<1$ the logarithmic derivative of $|\phi'|$ has numerator $1-3x^4$ over $x(1-x^2)^2$. Thus $|\phi'|$ is unimodal and $\|\phi''\|_1=4\max_{0<x<1}|\phi'(x)|\le32/e<12$. The last inequality follows by putting $z=(1-x^2)^{-1}$ in $|\phi'(x)|\le2e z^2e^{-z}$. Every zero whose indicator can change for $|v|\le U/2$ satisfies $h|\gamma|\ge125/4$, including zeros at the closed endpoints. With
+
+$$
+H_r(t)=2h\,\widehat{\phi}(ht)\sum_p a_{p^r}\cos\bigl(t\log(p^r)\bigr),
+$$
+
+two integrations by parts give $|\widehat{\phi}(h\gamma)|\le12/(125/4)^2=192/15625$. Compared with $\|\phi\|_1\le2$, this multiplies the near translation bound by $96/15625$.
+
+The replacement of $1-\chi$ by $M_r$ averages the error from translating the window. For $|v|\le U/2$, a change from $\chi(\gamma)$ to $\chi(\gamma-v)$ can occur only within distance $|v|$ of $U$ or $-U$. Cover the two closed intervals by at most $|v|+2$ closed windows of length $4$. Cover each interval of length $2|v|$ from its left endpoint with consecutive windows, using one window if $v=0$. Their centers $y$ satisfy $U-|v|-2\le |y|\le U+|v|+2$, hence $|y|\ge8$ and $|y|+4<2U$. The analytic multiplicity in each is bounded by $(256/41)\log(|y|+4)<1100$. For instance, if $v>0$, $-U$ lies in the closed window and $-U-v$ lies outside it. For $v<0$ the symmetric example occurs at $U$. The two closed intervals include the full analytic multiplicity at their endpoints. For $|v|>U/2$, use the full absolute sum bound. Integrating against $K_{b_r}$ gives the following bounds for the two regions. [Closed-window multiplicity bound](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis)
+
+$$
+4hA_r\,1100(6/b_r+2)\frac{96}{15625},\qquad
+\frac{64\cdot10^6 A_r}{3(b_r U/2)^3}.
+$$
+
+Fourier inversion gives $f_r=g_r-g_r*L_r$, where $L_r(u)=Q_{b_r}(u)\sin(Uu)/(\pi u)$ with its continuous value at zero, and $\widehat f_r=H_r M_r$. The test $f_r$ is real, even, smooth and compactly supported. Since $h+b_r<1/(n_r+1)$, its expanded bumps sample only their original integer logarithms and $f_r(0)=0$. Evaluating the convolution at each bump's center gives the prime term $D_rP_r$ in the same Weil formula, where
+
+$$
+D_r=1-\frac{2}{\pi}\int_0^1\phi(x)Q_{b_r}(hx)\frac{\sin(125x/2)}{x}\,dx .
+$$
+
+Here $hU=125/2$. Let $D$ denote the coefficient obtained by putting $Q_{b_r}(hx)=1$ in the integral. The first moment of $K_{b_r}$ gives $|Q_{b_r}(u)-1|\le6|u|/b_r$, so the replacement in the prime term costs at most $4h|P_r|/b_r$. The sum of the absolute values of the pole and archimedean kernels from C.9.7 is less than $4\sqrt{n_r+1}$ on $1<|u|\le\log(n_r+1)$. Since $|Q_{b_r}|\le1$ and $b_rU>1$, integration of $\min(U,1/|u|)/\pi$ over $[-b_r,b_r]$ gives $\|L_r\|_1\le(2/\pi)(1+\log(b_rU))<108$. Hence the continuous terms cost at most $4\sqrt{n_r+1}\cdot4hA_r\cdot109$ in group $r$. Apply the frozen Weil formula from C.9.7 to each $f_r$. Its Fourier transform decays rapidly, so the zero sum and archimedean integral both converge absolutely. The four errors enclose $R_U$ around $-DC$.
+
+`CERT` For the same test function and closed cutoff, the refined rational enclosure is
+
+$$
+R_U\in [2731879038729397618745629725385244796,
+          2731879038729397618745629725385253362]\times10^{-66}.
+$$
+
+Its width is $8566\times10^{-66}=8.566\times10^{-63}<10^{-62}$. The replay uses fourth-root scale $10^{58}$, group rounding scale $10^{72}$ and $1{,}200$ panels with $36$ nodes. The closed endpoints remain included.
+
+<a id="grouped-prime-power-tail-replay"></a>
+
+**Rational replay for the signed tail at a closed cutoff (`CERT`).** Run the following code with Python 3. It rebuilds the twelve groups of weights from the fixed primes, signs and coefficient equations and checks the outward rounding for both the signed tail and the closed-window sum.
+
+The replay sums the four bounds across all twelve groups and checks that their sum is below $6\times10^{-61}$. It brackets $p^{-1/4}$ at scale $10^{58}$ by integer fourth powers and evaluates the integral for $D$ by rational interpolation on $1{,}200$ panels with $36$ symmetric nodes per panel. The near translation term includes the factor $96/15625$, and the group weights use outward rounding at scale $10^{72}$. For $F(x)=\phi(x)\sin(125x/2)/x$, the Cauchy radius $\min(1-x,48/125)$ gives $|F^{(36)}(x)|/36!<(375/2)144^{36}$. Indeed, the identity $\sin(125z/2)/z=\int_0^{125/2}\cos(tz)\,dt$ bounds the sine factor in the disk by $(125/2)e^{24}$. Put $d=1-x$. For $d\le48/125$, use the bump bound $e\,e^{-1/(4d)}$ and maximize $d^{-36}e^{-1/(4d)}$ at $1/(4d)=36$, giving $(144/e)^{36}$. For $d>48/125$, the Cauchy bound is at most $(125/2)e^{25}(125/48)^{36}$, also below $(375/2)144^{36}$. The formula for the sine factor extends to $x=0$, and flatness gives the bound at $x=1$. The product of the $36$ node factors on the normalized panel $[-1,1]$ has absolute value at most $1$ by pairing opposite nodes. The integrated interpolation error is therefore at most $(375/2)(144/2400)^{36}$. The program adds this error to the outward-rounded Taylor evaluations. It evaluates $e^{-z}$ with $z=x^2/(1-x^2)$ by reducing the argument by $256$ before squaring eight times. At $z\ge200$, it uses $0\le e^{-z}<10^{-70}$. The sine and cosine use argument reduction by $64$ followed by six double-angle steps. Their reduced arguments have absolute value below $1$, so the first omitted terms bound the alternating remainders. Machin's formula supplies the rational bounds on $\pi$. It then subtracts the tail interval from the full-spectrum interval using the same prime weights and the bounds on $P,I$ above. [Pinned test data](https://github.com/the-omega-institute/trureturing-books/blob/ec641113b65f8428f8901395dd8f69f5c6fd8fb5/books/omega-unification/en/ch03-s04-s09-s01-prime-jump-calibration.md#jump-signed-prime-power-test-data)
+
+```python
+"""Replay the grouped prime-power certificate at U = T/32 using Python 3."""
+
+from fractions import Fraction as F
+from math import factorial, isqrt
+
+PRIMES = (150001, 150011, 160001, 160009, 194483,
+          194507, 234259, 234271, 279847, 279857)
+SIGNS = (1, -1, -1, 1, 1, -1, -1, 1, 1, -1)
+X = 300000**12
+H = F(1, 4 * (X + 1))
+U = 250 * (X + 1)
+SCALE = 10**70
+
+
+def bracket(value):
+    lower = value.numerator // value.denominator
+    upper = -(-value.numerator // value.denominator)
+    return lower, upper
+
+
+def coefficients():
+    def weight(k, j):
+        return sum(F(m, k**m - 1) for m in (8 + j, 12 + j))
+
+    original = [[weight(k, j) for j in range(5)] for k in range(20, 24)]
+    rows = [row[:4] + [-row[4]] for row in original]
+    for j in range(4):
+        pivot = next(i for i in range(j, 4) if rows[i][j])
+        rows[j], rows[pivot] = rows[pivot], rows[j]
+        rows[j] = [entry / rows[j][j] for entry in rows[j]]
+        for i, row in enumerate(rows):
+            if i != j:
+                rows[i] = [entry - row[j] * value
+                           for entry, value in zip(row, rows[j])]
+    result = [row[-1] for row in rows] + [F(1)]
+    assert all(sum(a * b for a, b in zip(row, result)) == 0 for row in original)
+    return result
+
+
+def prime_groups():
+    weights = coefficients()
+    root_scale, output_scale = 10**58, 10**72
+    lo, hi, absolute, pole = ([0] * 12 for _ in range(4))
+    for p, sign in zip(PRIMES, SIGNS):
+        s = isqrt(p)
+        assert p > 1 and all(p % d for d in range(2, s + 1))
+        radicand = p * root_scale**4
+        root = isqrt(isqrt(radicand))
+        assert root**4 <= radicand < (root + 1)**4
+        x_lo, x_hi = F(root_scale, root + 1), F(root_scale, root)
+        for i in range(12):
+            r = i + 1
+            terms = [sorted((c * x_lo**(r * m), c * x_hi**(r * m)))
+                     for j, c in enumerate(weights) for m in (8 + j, 12 + j)]
+            lower, upper = map(sum, zip(*terms))
+            assert 0 < lower <= upper
+            p_lo, p_hi = sorted((sign * lower / r, sign * upper / r))
+            lo_i, _ = bracket(output_scale * p_lo)
+            _, hi_i = bracket(output_scale * p_hi)
+            lo[i] += lo_i
+            hi[i] += hi_i
+            absolute[i] += bracket(output_scale * upper * (s + 1)**r / (22 * r))[1]
+            pole[i] += bracket(output_scale * upper * p**r / (22 * r))[1]
+    return tuple([F(entry, output_scale) for entry in row]
+                 for row in (lo, hi, absolute, pole))
+
+
+def add(x, y):
+    return x[0] + y[0], x[1] + y[1]
+
+
+def negate(x):
+    return -x[1], -x[0]
+
+
+def multiply(x, y):
+    products = [a * b for a in x for b in y]
+    return min(products) // SCALE, -(-max(products) // SCALE)
+
+
+def scale(x, factor):
+    a, b = sorted(factor * entry for entry in x)
+    return bracket(a)[0], bracket(b)[1]
+
+
+def fixed(value):
+    return bracket(SCALE * value)
+
+
+def series(x, start, terms, stride):
+    # Evaluate the alternating Taylor series on the input interval.
+    term = (SCALE, SCALE) if start == 0 else x
+    total = term
+    power = x if stride == 1 else multiply(x, x)
+    for degree in range(start + stride, start + stride * terms, stride):
+        divisor = degree if stride == 1 else degree * (degree - 1)
+        term = scale(multiply(power, term), F(-1, divisor))
+        total = add(total, term)
+    # The first omitted term has magnitude below one fixed-point unit.
+    return total[0] - 1, total[1] + 1
+
+
+def integrand(x):
+    z = x*x / (1 - x*x)
+    if z >= 200:
+        return scale((-1, 1), 1 / x)
+    exponential = series(fixed(z / 256), 0, 65, 1)
+    for _ in range(8):
+        exponential = multiply(exponential, exponential)
+    angle = fixed(F(125, 128) * x)
+    sine = series(angle, 1, 33, 2)
+    cosine = series(angle, 0, 33, 2)
+    for _ in range(6):
+        sine, cosine = (scale(multiply(sine, cosine), 2),
+                        add(multiply(cosine, cosine), negate(multiply(sine, sine))))
+    return scale(multiply(exponential, sine), 1 / x)
+
+
+def quadrature():
+    order, panels = 36, 1200
+    nodes = [F(2*j + 1 - order, order) for j in range(order)]
+    weights = []
+    for node in nodes:
+        # Integrate the Lagrange basis polynomial exactly.
+        basis = [F(1)]
+        for other in nodes:
+            if node != other:
+                basis = [-other * a + b
+                         for a, b in zip(basis + [F(0)], [F(0)] + basis)]
+        integral = sum(2 * basis[i] / (i + 1) for i in range(0, order, 2))
+        denominator = sum(a * node**i for i, a in enumerate(basis))
+        weights.append(integral / denominator)
+    for i in range(order):
+        moment = F(2, i + 1) if i % 2 == 0 else F(0)
+        assert sum(w * x**i for w, x in zip(weights, nodes)) == moment
+    result = (0, 0)
+    for i in range(panels):
+        for node, weight in zip(nodes, weights):
+            x = (2*i + 1 + node) / (2 * panels)
+            result = add(result, scale(integrand(x), weight / (2 * panels)))
+    remainder = F(375, 2) * F(144, 2 * panels)**order
+    return F(result[0], SCALE) - remainder, F(result[1], SCALE) + remainder
+
+
+def pi_interval():
+    def arctangent(k):
+        terms = 64
+        lower = sum(F((-1)**j, (2*j + 1) * k**(2*j + 1)) for j in range(terms))
+        return lower, lower + F(1, (2*terms + 1) * k**(2*terms + 1))
+
+    a, b = arctangent(5), arctangent(239)
+    return 16*a[0] - 4*b[1], 16*a[1] - 4*b[0]
+
+
+def main():
+    e_lo = F(1359, 500)
+    assert e_lo < sum(F(1, factorial(k)) for k in range(7))
+    assert sum(F(1, factorial(k)) for k in range(5)) + F(1, 100) < F(11, 4)
+    assert F(11, 4)**11 < min(PRIMES)
+    assert 2*U < e_lo**161 and e_lo**200 > SCALE and H*U == F(125, 2)
+    assert all(factorial(n) > SCALE for n in (65, 66, 67))
+
+    p_lo, p_hi, absolute, pole = prime_groups()
+    # Translation on the near and far regions, prime coefficient, continuous terms.
+    errors = [F(0)] * 4
+    for r, (lower, upper, mass) in enumerate(zip(p_lo, p_hi, absolute), 1):
+        largest = max(PRIMES)**r
+        band = F(1, 2 * (largest + 1))
+        assert H + band < F(1, largest + 1)
+        assert band*U > 1 and U - 4 >= 16 and 3*U + 12 < 4*U
+        errors[0] += F(96, 15625) * 4 * H * mass * 1100 * (6 / band + 2)
+        errors[1] += F(64, 3) * 10**6 * mass / (band*U/2)**3
+        errors[2] += 4 * H * max(abs(lower), abs(upper)) / band
+        errors[3] += 4 * (isqrt(largest + 1) + 1) * 4 * H * mass * 109
+    limits = (F(5733, 10**64), F(7158, 10**67), F(4343, 10**68), F(2690, 10**80))
+    assert all(error < limit for error, limit in zip(errors, limits))
+    assert sum(errors) < F(6, 10**61)
+
+    q_lo, q_hi = quadrature()
+    pi_lo, pi_hi = pi_interval()
+    assert q_lo > 0 and pi_lo > 3
+    factor_lo, factor_hi = 1 - 2*q_hi/pi_lo, 1 - 2*q_lo/pi_hi
+    assert factor_hi < 0 and sum(p_lo) > 0
+    lower = -factor_hi * sum(p_lo) - sum(errors)
+    upper = -factor_lo * sum(p_hi) + sum(errors)
+    refined_lo = F(2731879038729397618745629725385244796, 10**66)
+    refined_hi = F(2731879038729397618745629725385253362, 10**66)
+    assert refined_hi - refined_lo == F(8566, 10**66)
+    assert refined_lo < lower <= upper < refined_hi
+    tail_lo = F(2731879038729397618745629725382, 10**60)
+    tail_hi = F(2731879038729397618745629725389, 10**60)
+    assert tail_lo < lower <= upper < tail_hi
+    continuous = 16 * H * sum(pole) + 8 * H * sum(absolute)
+    closed_lo = -sum(p_hi) - continuous - tail_hi
+    closed_hi = -sum(p_lo) + continuous - tail_lo
+    assert F(-9070752, 10**31) < closed_lo <= closed_hi < F(-9070751, 10**31)
+    print("Tail endpoints at scale 10^66:", bracket(lower * 10**66)[0],
+          bracket(upper * 10**66)[1])
+    print("Closed-window endpoints at scale 10^37:", bracket(closed_lo * 10**37)[0],
+          bracket(closed_hi * 10**37)[1])
+
+
+if __name__ == "__main__":
+    main()
+```
+
+## Power readings at a registered height bin and phase readings near prime 2 {#ou-registered-height-four-shutters-details}
+
+**Four powers from a registered height bin (worked example).** The direct arc $e_3\to e_2$ and the broken arc $e_3\to e_1\to e_2$ both give endpoint shares $(0,1)$ on the polar axis and its complement. Independently calibrate the two routes to the rising and falling weights $w_+(u)=2u$ and $w_-(u)=2(1-u)$. Take $H=2^{64}$. At prime $2$, the signed sums at $2H$ and $5H/2$ have a main-term difference larger than their combined error. Thus there is a first ordinate above $2H$ in that band. Let $b$ be its ceiling and register the absolute height of the bin $(a,b]=(b-5,b]$. Put $U=b+1/2$, $L=U-H$, $m=(a+b)/2$, $\alpha=\log 2$ and $a_2=\alpha/(2\pi\sqrt2)$. [Sharp-cutoff Landau estimate at prime 2](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+Average the inclusive cutoff $\mathbf1_{\gamma\le q}$ over $q$ uniform on each of $[a-1/2,a]$, $[m-1/4,m+1/4]$ and $[b,U]$ to get shutters $G_0,G_1,G_2$. Put $u_\gamma=(\gamma-H)/L$. Count positive ordinates with analytic multiplicity $m_\gamma$ and read the power
+$$
+P_{w,k}(z)=\left|-\frac{1}{a_2L}\sum_{H<\gamma\le U}m_\gamma w(u_\gamma)G_k(\gamma)e^{i\alpha\gamma+iz(u_\gamma-1/2)}\right|^2 .
+$$
+
+The two shutter increments have support centers $c_1=m-11/8$ and $c_2=m+11/8$ with half-width $13/8$. For $j=1,2$ choose $z_j^*\in[-2\pi,2\pi]$ so that $C(z_j^*)e^{i\alpha c_j}$ is real, where $C(z)=\int_0^1 2(1-t)e^{izt}\,dt$. This puts the switched ordinates of each increment in a single half-plane for its real projection, with an angular margin. If the two detuning magnitudes $|z_1^*|$ and $|z_2^*|$ differ by less than $1/4$, increase the larger magnitude by $1/4$, breaking ties arbitrarily. Call the resulting settings $z_1,z_2$ and let $D_0=\big||C(z_1)|^2-|C(z_2)|^2\big|$. At setting $j$ read only shutters $j-1,j$, giving reports $Y_{j,-},Y_{j,+}$.
+
+Within each candidate explanation, the four reports share a positive gain $g$ and an additive background. Each pair shares an actual detuning within $1/64$ of its scheduled value. Each report may have extra detuning drift at most $d$ and additive error at most $g\eta$. The two pairs supply both the shutter contrast and the gain calibration.
+$$
+S=D_0L\,\frac{\max_j|Y_{j,+}-Y_{j,-}|}{|Y_{1,-}-Y_{2,-}|}.
+$$
+
+Under the error budget $\eta+(101/100)d\le1/(5L)$, the classical critical-line result [@thm-ou-ch03-imported-rh] and the signed cutoff estimate in Appendix C give a nonzero observed denominator. The rising weight then gives $S>8/13$ and the falling weight gives $S<41/74$. The threshold $3/5$ distinguishes the paths with independently fitted calibrations. The rising weight is near $2$ on the six-unit support where the shutters differ, while the falling weight there is at most $12/L$. [Finite-height estimates and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299824208)
+
+**A halfway frequency reading (worked example).** Keep the route weights and take $H\ge2^{64}$. Let $\theta_j$ be the signed phase of $\sum_{H<\gamma\le2H}m_\gamma w((\gamma-H)/H)e^{i\gamma[\log 2+(d+2\pi j)/H]}$, where $m_\gamma$ is the analytic multiplicity, $|d|\le2\pi$, and $j=0,1/2,1,2$. At $d=2\pi$ in the continuous prime-$2$ profile, a constant phase shift matches the three integer labels between routes. With the halfway label, $\theta_0-2\theta_{1/2}+\theta_1$ is about $-0.41821$ radians for the direct route and $+0.41821$ for the broken route. Read it together with $2\theta_1-\theta_0-\theta_2$, both modulo $2\pi$. Under classical RH the two combinations distinguish the routes throughout the stated detuning range. Each candidate may fit its own $d$, affine phase origin $a+bj$, and positive channel gains, with at most $1.8$ milliradians of circular error in each reading. [Signed Landau estimate and derivation of the phase separation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7312075312)

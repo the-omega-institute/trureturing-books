@@ -12377,6 +12377,134 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "quantum-prototile-chair44-klein-theta-sandbox",
+      "code": "OMEGA//Q-PROTOTILE",
+      "title": "基础量子时空原胞、Chair44 套座、克莱因喉宇称与注意力投影",
+      "title_en": "Quantum Spacetime Prototile, Chair44 Socket, Klein Throat Parity and Attention Projection",
+      "summary": "从七加一套座的 64 格构造有理密度矩阵，调节退相干强度与穿喉宇称，检验超砖升力模型及注意力投影的贝尔校准。",
+      "summary_en": "Explore the rational density matrix on the 64-cell seven-plus-one socket, vary decoherence and throat parity, and examine the supertile lift model and Bell calibration of attention projection.",
+      "path": "quantum-prototile-chair44-klein-theta-sandbox/",
+      "thumbnail": "quantum-prototile-chair44-klein-theta-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-04",
+      "chapter": 30,
+      "section": "30.12",
+      "presets": [
+        "chair44-density-matrix-56-plus-8-anatomy",
+        "decoherence-pinching-octant-64-cell-lock",
+        "klein-throat-parity-boson-fermion-split",
+        "theta-star-supertile-antigravity-lift",
+        "attention-projector-and-bell-tsirelson-audit"
+      ],
+      "preset_titles": {
+        "chair44-density-matrix-56-plus-8-anatomy": {
+          "zh": "Chair44 七加一套座与 8 × 8 密度矩阵",
+          "en": "The Chair44 seven-plus-one socket and the 8 × 8 density matrix"
+        },
+        "decoherence-pinching-octant-64-cell-lock": {
+          "zh": "连续退相干与 64 格八分体锁",
+          "en": "Continuous decoherence and the 64-cell octant lock"
+        },
+        "klein-throat-parity-boson-fermion-split": {
+          "zh": "克莱因喉宇称与玻色融合、费米排斥",
+          "en": "Klein throat parity, bosonic fusion and fermionic exclusion"
+        },
+        "theta-star-supertile-antigravity-lift": {
+          "zh": "θ* 共原点 [1:1:1] 超砖反重力升力",
+          "en": "The θ* co-origin [1:1:1] supertile antigravity lift"
+        },
+        "attention-projector-and-bell-tsirelson-audit": {
+          "zh": "注意力投影与贝尔—齐雷尔松校准",
+          "en": "The attention projector and Bell-Tsirelson calibration"
+        }
+      },
+      "tags": [
+        "Chair44 套座",
+        "密度矩阵",
+        "退相干",
+        "克莱因喉",
+        "注意力投影"
+      ],
+      "tags_en": [
+        "Chair44 socket",
+        "Density matrix",
+        "Decoherence",
+        "Klein throat",
+        "Attention projection"
+      ],
+      "theory": [
+        {
+          "label": "§30.12 · 基础量子时空原胞与注意力算符",
+          "label_en": "30.12 - Fundamental Quantum Spacetime Prototile and Attention Operator",
+          "href": "../zh/ch30-s12-quantum-spacetime-prototile-and-attention-operator.html#sec-ch30-quantum-spacetime-prototile-and-attention-operator",
+          "href_en": "../en/ch30-s12-quantum-spacetime-prototile-and-attention-operator.html#sec-ch30-quantum-spacetime-prototile-and-attention-operator"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

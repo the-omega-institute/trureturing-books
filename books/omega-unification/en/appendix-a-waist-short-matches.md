@@ -786,3 +786,48 @@ In each ball, rescale to integral coordinates and make the polynomial primitive.
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-kummer-twist-three.py
 ~~~
+
+#### Local squareclasses at five {#ou-waist-three-six-kummer-twist-five}
+
+On each of the four selected components, the smooth Kummer twist has a $\mathbb Q_5$-point exactly when at least one of the two twist valuations at $5$ is even. The replay gives smooth Hensel lifts for all twelve pairs of that form per component, with classes represented by $1,2,5,10$.
+
+For the pairs with both valuations odd, and outer controls $a,b$ away from $\pm1$, one must have $b\equiv21\pmod{25}$, second squareclass $10$, and $v_5(a-s)=1$ for $s\in\{-1,1\}$. The possible unit digits of $(a-s)/5$ are as follows.
+
+| Target | Middle sign | $s=-1$ | $s=1$ |
+| --- | --- | --- | --- |
+| 4 | − | $3$ | $4$ |
+| 4 | + | $4$ | $3$ |
+| 6 | − | $1$ | $2$ |
+| 6 | + | $2$ | none |
+
+Each of the seven nonempty entries contains exactly one isolated singular point of the plane curve $F(a,b)=0$. The first coordinate at each of these points is quadratic over $\mathbb Q$.
+
+For the leading-weight check, expand $F(s+x,t+y)$ at the four sign corners. Odd valuations of the squareclasses imply $m=v_5(x)$ and $n=v_5(y)$ are both positive odd integers. Each monomial of the expansion has weight $im+jn+v_5(A_{ij})$. The constant coefficient bounds the least weight. Once either order exceeds that bound, every term of positive degree in the corresponding variable is above the least weight. This makes the weight and unit-digit enumeration finite. It gives $n=1$, $y/5\equiv-1\pmod 5$, and $m\ge3$ in the negative second chart.
+
+For the negative second chart at each first sign, the boundary fibre has a double root $r\equiv-6\pmod {25}$ obtained from its quadratic factor by Hensel lifting. Expand at $(s,r)$ and put $z=b-r$. The terms of weight $2i+j<2$ vanish. The coefficients of $x$ and $z^2$ both have valuation $2$. The replay checks that all higher weighted terms have valuations above the smaller of the two leading valuations when $m\ge3$ and $v_5(z)\ge2$. The leading valuations cannot coincide for odd $m$.
+
+For the positive second chart and $m\ge5$, a residue calculation in $b$ places every possible solution in one of two verified balls about exact double or quadruple roots $r$ of the first boundary fibre. The enumeration allows every first-coordinate residue at each step. In each ball let $L$ be the boundary multiplicity and $c_i=v_5(A_{i,L-2i})$. All terms of weight $2i+j<L$ vanish by the boundary expansion. Write $D=(c_{L/2}-c_0)/(L/2)$. If the ball has precision $N$, the replay verifies for each higher-weight coefficient that
+$$
+v_5(A_{ij})-iD+(2i+j-L)\min((5+D)/2,N)>c_0.
+$$
+This puts every higher term above the smaller pure leading term. Among the remaining terms the relative weights are $i(m-2v_5(b-r))+c_i$. Their minimum is unique for odd $m$. The possible ties are checked by intersecting the finitely many affine weight functions. The same pure-term inequalities cover $b=r$ by setting its difference to zero in the polynomial. Thus the entire range $m\ge5$ is excluded. The finite residue refinement excludes $m=3$ and gives the displayed digits for $m=1$.
+
+In the $m=1$ charts, further residue refinement puts every remaining point within coordinate differences of valuation at least $44$ from an exact algebraic point $(\alpha,\beta)$. The coordinate certificate has a quadratic polynomial $A$ for $\alpha$ and a linear expression $B(\alpha)$ for $\beta$. Hensel locates the indicated root of $A$, which has no rational root. Write $a=\alpha+x$, $b=\beta+\lambda x+y$ with $\lambda=-F_{ab}(\alpha,\beta)/F_{bb}(\alpha,\beta)$. The identities in the quadratic field make all terms of weight $i+2j<4$ vanish. The weight-four part is $C y^2+E x^2y+G x^4$ with $v_5(C)=14$, $v_5(E)\ge14$ and $v_5(E^2-4CG)=35$. Both the shear and the further substitution $y=z-E x^2/(2C)$ have integral coefficients.
+
+The weight-four part in $x,z$ has pure coefficients of valuations $14$ and $21$ on $z^2$ and $x^4$. At a point distinct from the centre the least finite valuation of these two terms is unique, by parity. Put $\eta=\min(v_5(x),v_5(z)/2)\ge22$. The least valuation is at most $4\eta+21$, whereas every higher-weight term has valuation at least $5\eta$. This leaves only the isolated centre. A smooth $\mathbb Q_5$-point over an isolated plane point or over a boundary fibre would have nearby points away from those finitely many plane points, by the local analytic parameter and finiteness of the morphism to the plane curve. This excludes all sixteen double-odd pairs across the four smooth curves.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-kummer-twist-five.py
+~~~
+
+#### Local squareclasses at seven and shared twist support {#ou-waist-three-six-kummer-twist-seven}
+
+On all four selected components, a smooth Kummer twist has a $\mathbb Q_7$-point exactly when at least one twist valuation at $7$ is even. The replay uses representatives $1,3,7,21$. In each component the twelve pairs with at least one even valuation have Hensel lifts. The complete projective residue trees for the four remaining pairs are empty after one rescaling for target $4$ with positive middle sign and target $6$ with negative middle sign. They are empty after two rescalings for the other two components.
+
+The three local tests at $3,5,7$ constrain the common support of the two squarefree parameters of any rational marked physical solution. For a prime $p\equiv3\pmod4$, every rational circle pair $C_j,S_j$ with $C_j^2+S_j^2=1$ has both entries $p$-integral. A pole would force a pole of the same order in the other entry and a square root of $-1$ in the residue field. The six cosine valuations therefore sum to $v_p(\rho)$, using the common reset product $\rho=80196518556/105440311925$. Its only inert prime divisors are $3,7,11,227$, with respective valuations $4,3,1,1$.
+
+For an outer control $t=a,b$, the function $f_t=(t-1)/(t+1)$ is a unit unless $t\equiv1$ or $-1\pmod p$ in a finite chart. At either of those residues exactly one of $t-1,t+1$ is a nonunit, and $C(t)=(1-t^2)/(1+t^2)$ has valuation $|v_p(f_t)|$. Thus odd valuation of either twist parameter costs at least one unit of the reset valuation. The budgets at $11,227$ exclude a shared factor at those primes. Together with the local tables and the [dyadic exclusion](#ou-waist-three-six-dyadic-twist) for marked matches, this shows that every prime dividing $\gcd(|d|,|e|)$ must be congruent to $1\pmod4$ and distinct from $5$.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-kummer-twist-seven.py
+~~~

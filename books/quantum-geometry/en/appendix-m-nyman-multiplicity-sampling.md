@@ -102,7 +102,15 @@ $$
 \frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
 + \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
 $$
-On $0<x<1$, the affine factors $x$, $1-x$, and $1-tx$ are all positive. Their negative logarithms are convex. Each reciprocal product is the exponential of a nonnegative weighted sum of these negative logarithms. The exponential is increasing and convex, and the coefficients are nonnegative, so every displayed term is convex. The second derivative of $1/x^2$ is $6/x^4>0$, giving strict convexity of the sum even at $t=1$, where the last term vanishes. A minimum is attained, and every minimizer has $y=1$, so there is exactly one minimizing ordered pair. The exact dependence of the inner ratio on the scale remains open. [Strict convexity and the unique optimal design](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+On $0<x<1$, the affine factors $x$, $1-x$, and $1-tx$ are all positive. Their negative logarithms are convex. Each reciprocal product is the exponential of a nonnegative weighted sum of these negative logarithms. The exponential is increasing and convex, and the coefficients are nonnegative, so every displayed term is convex. The second derivative of $1/x^2$ is $6/x^4>0$, giving strict convexity of the sum even at $t=1$, where the last term vanishes. A minimum is attained, and every minimizer has $y=1$, so there is exactly one minimizing ordered pair. [Strict convexity and the unique optimal design](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+
+**How the optimal ratio varies with scale.** Let $x_t$ be the inner ratio of the unique optimal design at scale $t$. For $0<s<t\le1$, one has $x_s<x_t$. With $F(t,x)=(1+\sqrt{1-tx})/[x^2(1-x)]-t/(4x)$ the normalized cost at $y=1$, rationalization gives
+$$
+F(t,x)-F(s,x)
+=-(t-s)\left(\frac{1}{x(1-x)\bigl(\sqrt{1-sx}+\sqrt{1-tx}\bigr)}+\frac{1}{4x}\right).
+$$
+
+On $2/3<x<1$, the sum $R=\sqrt{1-sx}+\sqrt{1-tx}$ satisfies $0<R\le2$ and $R'\le0$. The derivative of the expression in parentheses is positive because $4(2x-1)>(1-x)^2R$. The cost difference therefore strictly decreases on the interval containing both minimizers. The minimizing inequalities rule out $x_s>x_t$. Equal ratios would make both cost derivatives vanish there, although their difference has negative derivative. This orders the optimal designs for the same common absolute error bound on the three original readings, including at $t=1$. An exact formula for $x_t$ remains open. [Strict ordering by scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
 
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -173,6 +181,55 @@ $$
 where $K$ and the allowed range of $h$ depend only on $B,k,z$. Sort the normalized deficits $(a-t)/h$ in decreasing order. Their possible limit vectors are exactly those with $y_1\ge\cdots\ge y_k\ge0$ and $\sum_i y_i=k+1$. Each such vector is realized as a limit along singular grids whose anchor depths decrease strictly to $z$. Every finite grid has distinct free nodes. Ties and zero coordinates can occur in the limit. The fixed set $B$ may include depth one. [Coalescence rate and limiting shapes for singular grids](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence)
 
 On the local knots $U=\{a\}\cup T$, the interpolant of $x^{k+1}$ is $x^{k+1}-\prod_{u\in U}(x-u)$. Its degree-$k$ coefficient is $\sum_{u\in U}u$. Comparing the residual quotient to a polynomial with this identity and the derivative bound gives $D(T)\ge C+2\sum_{t\in T}(a-t)$. Every free node of a singular grid therefore lies within $O(h)$ of $z$. Expanding the coefficient on this neighborhood gives a first-order term proportional to the sum of the local knot offsets from $z$ and gives a uniform $O(h^2)$ remainder. To approach a prescribed shape, blend it with a strictly decreasing positive vector of the same sum and scale all the deficits together. The coefficient is continuous in the scale and takes opposite signs at $1/2$ and $3/2$, so some intermediate grid has coefficient exactly zero.
+
+The total deficit also has a second-order term. With the same fixed upper nodes and threshold, write
+$$
+S=\sum_{t\in T}(a-t),\quad q_t=\frac{a-t}{h},\quad
+c=\frac{g_B^{(k+1)}(z)}{(k+1)!},\quad d=\frac{g_B^{(k+2)}(z)}{(k+2)!}.
+$$
+The odd divided-difference bound gives $c\le-2$. For sufficiently small $h>0$, every admissible singular grid satisfies
+$$
+\left|S-(k+1)h-\frac{d}{2c}\left(1+\sum_{t\in T}(1-q_t)^2\right)h^2\right|\le K_3 h^3,
+$$
+with a single constant $K_3$ for all admissible grids. Along singular grids approaching $z$, if the decreasingly sorted $q_t$ converge to $y$, then $(S-(k+1)h)/h^2$ tends to $\frac{d}{2c}(1+\sum_i(1-y_i)^2)$. The upper set can include depth one. The limiting profile can have ties or zero coordinates. When $d=0$, the second-order term vanishes for every profile. [Quadratic correction for singular grids](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanQuadraticCorrection.singular_grid_quadratic_correction)
+
+Let $A=\sum_{u\in U}(u-z)=(k+1)h-S$ and $Q=\sum_{u\in U}(u-z)^2$. On the centered nodes, subtracting $(X+A)$ times the monic nodal polynomial from $X^{k+2}$ yields an interpolant with degree-$k$ coefficient $(A^2+Q)/2$. Apply the divided-difference mean-value theorem to the residual quotient minus its Taylor polynomial. This gives $D(T)=cA+d(A^2+Q)/2+O(h^3)$. The bound uses the Taylor remainder of the normalized $k$th derivative, so its constant is independent of knot spacing. The estimate follows from $D(T)=0$ and $A=O(h^2)$.
+
+**The correction at early thresholds.** Keep the same fixed upper nodes, $k\ge1$, and confluent threshold. If $0<z\le 1/2$, then $g_B^{(k+2)}(z)>0$. Hence $d/(2c)<0$, and the total deficit $S$ of a singular grid lies below $(k+1)h$ sufficiently close to the threshold. For $B=\{1,1-\varepsilon^2\}$ with $0<\varepsilon\le1/2048$, the second derivative $g_B''$ has a zero in $(\varepsilon,1/2)$. These early thresholds can therefore occur with depth one in the upper block. [Early-threshold sign](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.early_threshold_derivative_pos) · [Upper blocks containing depth one](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.endpoint_block_has_early_threshold)
+
+Write the kernel as the rational pole terms at zero minus a positive integral, then interpolate both parts on the same upper block. The integral uses the spectral parameter $1+u^2$. If $1\in B$, the factor $u^2$ in the node polynomial cancels the corresponding factor in the integral density. At a zero of $g_B^{(k)}$, the two contributions divided by $k!$ agree. Raising the order by two and normalizing by the new factorial multiplies the integrand by $(1+u^2-z)^{-2}\le z^{-2}$. The pole contribution gains the same factor $z^{-2}$ and a strictly positive additional term. The comparison uses the same block and the same threshold. With the upper block empty, the positive even-order thresholds approach $1/2$ from above, and the derivative two orders higher is negative at those thresholds. Every larger uniform depth bound therefore includes examples with a positive quadratic correction. [Resolvent divided-difference formula](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18) · [Order of the even thresholds](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order) · [Even-threshold asymptotic](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+
+**When the two upper nodes approach depth one.** Fix a nonnegative even order $k$, and let $b=1-\varepsilon^2$ and $B_\varepsilon=\{1,b\}$. For sufficiently small $\varepsilon>0$, $g_{B_\varepsilon}^{(k)}$ has a unique zero $z_\varepsilon$ in $(0,b)$, and
+$$
+\lim_{\varepsilon\downarrow0}\frac{z_\varepsilon^{k+2}}{\varepsilon}=2(k+1).
+$$
+The upper nodes are separated by $\varepsilon^2$, so the threshold shrinks like the $1/[2(k+2)]$ power of their separation. The order $k$ stays fixed. For $k>0$, at each given $\varepsilon$, the preceding coalescence law then describes how the free nodes approach the corresponding threshold $z_\varepsilon$. [Existence and uniqueness of the threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale.eventually_unique_endpoint_threshold) · [Threshold scale](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale.endpoint_threshold_scale)
+
+The linear interpolant at $x$ is $1+\frac{2-\varepsilon}{\varepsilon(1-\varepsilon)^2}(1-x)$. Division by the node polynomial isolates the subtracted interpolant’s slope term $-\frac{2-\varepsilon}{\varepsilon(1-\varepsilon)^2(b-x)}$. Extracting this term and the poles at zero leaves a smooth remainder near $(b,x)=(1,0)$. Divide the $k$th derivative by $k!$ and multiply by $\varepsilon x^{k+2}$ to obtain $\varepsilon R(\varepsilon,x)-x^{k+2}A(\varepsilon,x)$. The coefficients are continuous at $(0,0)$, with $R(0,0)=4(k+1)$ and $A(0,0)=2$. The derivative is eventually positive at $x=\varepsilon$ and eventually negative at every fixed $0<x<1$. The divided-difference bound at odd total order gives strict decrease, so the unique zero tends to zero. The two terms agree at that zero and the normalized ratio tends to the limit of $R/A$.
+
+**The threshold as three upper nodes approach depth one.** Fix $0<a<b$ and an odd order $k$, and put $B_\varepsilon=\{1,1-\varepsilon^2a^2,1-\varepsilon^2b^2\}$. For all sufficiently small positive $\varepsilon$, $g_{B_\varepsilon}^{(k)}$ has a unique zero $z_\varepsilon$ in $(0,1-\varepsilon^2b^2)$, and
+$$
+\lim_{\varepsilon\to0^+}\frac{z_\varepsilon^{k+2}}{\varepsilon^3}=2(k+1)ab(a+b).
+$$
+For example, $z_\varepsilon^3/\varepsilon^3$ tends to $24$ when $a=1$, $b=2$, and $k=1$. The limit holds with $a,b,k$ fixed. When this threshold is used in the coalescence law above, the error constants still depend on the chosen fixed block $B_\varepsilon$. [Existence and uniqueness of the threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale.eventually_unique_three_node_threshold) · [Asymptotic scale of the threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale.three_node_threshold_scale)
+
+Write $g_{B_\varepsilon}^{(k)}(x)/k!$ as the pole term $P_\varepsilon(x)$ at depth zero minus the positive integral term $I_\varepsilon(x)$. In the spectral parameter $1+u^2$, the factor for the node at one cancels the numerator's $u^2$. Setting $u=\varepsilon v$ gives a factor $\varepsilon^{-2}$ from each remaining node and a factor $\varepsilon$ from the differential. Thus $\varepsilon^3 I_\varepsilon(x)$ is $4/\pi$ times
+$$
+\int_0^\infty
+\frac{dv}{(v^2+a^2)(v^2+b^2)(1+\varepsilon^2v^2)^2
+(1+\varepsilon^2v^2-x)^{k+1}}.
+$$
+For $x<1/2$, the integrand is bounded by $2^{k+1}b^{-2}(v^2+a^2)^{-1}$. As $(\varepsilon,x)$ tends to $(0,\xi)$ with $0\le\xi<1/2$, dominated convergence gives the limit $2(1-\xi)^{-(k+1)}/[ab(a+b)]$. The integral that depends on the shape of the block follows by partial fractions,
+$$
+\int_0^\infty\frac{dv}{(v^2+a^2)(v^2+b^2)}
+=\frac{\pi}{2ab(a+b)}.
+$$
+Write $d_c=1-\varepsilon^2c^2$. After interpolation, the pole term satisfies
+$$
+x^{k+2}P_\varepsilon(x)
+=\frac{4(k+1)+x(2+4/d_a+4/d_b)}{d_a d_b}.
+$$
+It tends to $4(k+1)$ as $(\varepsilon,x)\to(0,0)$ and stays bounded at each fixed positive depth $x<1/2$. At $x=\varepsilon^2$, the derivative is eventually positive because $x^{k+2}I_\varepsilon(x)$ equals $\varepsilon^{2k+1}$ times a bounded quantity. At each fixed $x\in(0,1/2)$, the integral $I_\varepsilon(x)$ diverges to positive infinity, so the derivative is eventually negative. Continuity and strict decrease from the fixed-upper-block derivative bound give a unique zero and force it to converge to zero. At the zero, $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. Taking the ratio of the normalized limits gives the constant. [Resolvent divided-difference formula](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18)
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 
