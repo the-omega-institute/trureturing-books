@@ -570,6 +570,32 @@ For a registered grid of radii, choose $\gamma$ of order $(ER^2)^{-1}$. The comp
 
 For a single-ordinate scalar prototype with $2\gamma D(r)=(16\pi/9)(r/R)^2$, the antipodal radius is $3R/4$. With $4k+2$ equal subintervals of $[0,R]$, this radius is halfway between two nodes. Every node misses the antipodal phase by at least $(2\pi/3)h/R$, where $h$ is the mesh spacing. The best arc margin in this prototype is at most $\max\{0,\pi-2B-(2\pi/3)h/R\}$.
 
+### How should the scale be chosen when only point curvatures are specified? {#ou-forward-clock-point-certified-test}
+
+`ARGUED`. Two hypotheses specify target curvatures $k_0,k_1$ separated by $E>0$. Each hypothesis allows curvature fields of Hölder seminorm at most $L$. Write $u=\pi-2B\in(0,1/4]$. When the collar permits the local scale, a sufficient ordinate cap for a uniform single-setting test is $C L^{2/\alpha}E^{-1-2/\alpha}u^{-2/\alpha}$, together with the fixed counting threshold. At that setting, $O(\kappa_*^{-2}u^{-2}\log(1/\rho))$ shots give error probability at most $\rho$. The cap exponents are necessary in the worst case for one preselected meridian square and one ordinate.
+
+Take $R$ to be the smaller of the permitted radius and $a(uE/L)^{1/\alpha}$ for small fixed $a$. Let $Q$ be the larger of the counting threshold and $c_1/(ER^2)$, and require $\Gamma\ge2Q$. Select $\gamma\in[Q,2Q]$. At $r_0=(c_1/(\gamma E))^{1/2}\le R$, the inverse bound gives a comparison with ideal absolute gap at least $cEr_0^2$. With $c_1$ large enough, continuously shrinking its radius gives an ideal gap of $\pi/(2\gamma)$. For either hypothesis, the actual doubled phase differs from its ideal center by at most $C\gamma Lr_0^{2+\alpha}\le u/8$. The arcs of radius $B+u/8$ about the antipodal centers retain a gap of at least $3u/4$. Estimate the normalized product using three fixed references in both orders and choose the nearer arc.
+
+For the single-square lower bound, use local backgrounds whose constant meridian curvatures differ by $E$, giving real gap $cEr^2$. Place a form perturbation at the midpoint of one square edge, with support missing the target and the other edges. Amplitude $c'Lr^{1+\alpha}$ preserves the point curvature and makes an interval $[-c''Lr^{2+\alpha},c''Lr^{2+\alpha}]$ of changes to the comparison attainable. If $\gamma Lr^{2+\alpha}$ is a sufficiently large multiple of $u$, both feasible phase arcs reach radius $\pi/2$ and intersect. Otherwise
+$$
+\gamma Er^2 \le C E\Gamma^{\alpha/(2+\alpha)}(u/L)^{2/(2+\alpha)} .
+$$
+When $\Gamma$ is below a sufficiently small fixed multiple of the stated cap order, the ideal phase centers are close enough that the original arcs of radius $B$ intersect. In both cases there are admissible clocks and biases with identical binary probabilities at every reference of the single preselected setting.
+
+### How many comparison radii suffice at one fixed ordinate? {#ou-forward-clock-point-certified-scale-library}
+
+`ARGUED`. For target-centered meridian squares, let two hypotheses differ by $E$ in point curvature and let the constant-curvature comparison gap be $c_0Er^2$. Fix a positive ordinate $\gamma$ and set $2\gamma c_0ER^2=\pi$. Suppose $4R$ fits in the regular collar and $\lambda=LR^\alpha/E$ is sufficiently small. Put $u=\pi-2B\in(0,1/4]$. A fixed list of $O(1+\lambda/u)$ radii in $[R/2,2R]$ suffices to distinguish the full prior classes. In the worst case a deterministic list that distinguishes them needs the same order of size.
+
+For every pair from opposite hypotheses, the actual doubled phase gap on the real lift is $\pi(r/R)^2+O(\lambda)$. It crosses $\pi$ between $R(1-C\lambda)$ and $R(1+C\lambda)$. The square annulus between radii $r,r'$ has area at most $CR|r-r'|$, and the curvature gap there is at most $CE$. The doubled phase is therefore Lipschitz in radius with constant at most $C/R$. A grid of spacing $cuR$ in the crossing interval gives each opposite pair a radius whose feasible phase arcs are separated by at least $3u/4$. Estimate the two-order product at every grid radius with simultaneous angle error at most $u/8$, and choose the closer feasible set of reading vectors in maximum circular distance. For $0<\rho\le1/4$ the shot count is at most
+$$
+O\!\left(\kappa_*^{-2}u^{-2}(1+\lambda/u)
+          [\log(2+\lambda/u)+\log(1/\rho)]\right).
+$$
+
+For the lower bound, put a curvature bump in the inner square away from the target, with flux $cLR^{2+\alpha}$. Take a meridian primitive, extend it to the full chart and place its outer cutoff beyond all tested squares. Its curvature seminorm uses a small fraction of $L$, and its curvature vanishes near the target. Multiplying by $p\in[-1,1]$ translates the doubled gap by the same $c'\lambda p$ at every tested radius. For uniform $p$, the arcs at any fixed radius are disjoint on at most a $C\min(1,u/\lambda)$ fraction of the parameters. A list below the claimed size admits a common parameter with overlap at every radius and therefore identical observation laws.
+
+Averaging over preselected randomized settings also yields a fixed $p$ with at most a $C\min(1,u/\lambda)$ expected fraction of separating shots. Those shots contribute at most $C\kappa_*^2u^2$ relative entropy each. The others contribute zero. Testing the two clocks needs total relative entropy $\Omega(\log(1/\rho))$. Thus any preplanned schedule needs $\Omega(\kappa_*^{-2}u^{-2}(1+\lambda/u)\log(1/\rho))$ shots, including schedules that repeat a radius.
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
