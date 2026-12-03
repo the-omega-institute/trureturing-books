@@ -60,6 +60,35 @@ At saturation put $\ell=1-d$. The second difference $G(1)-2G(1-\ell)+G(1-2\ell)$
 
 The cutoff perturbation for continuous doubling data gives the noise lower bound. For the budget term, run any deterministic strategy on the identity calibration and mark each raw query and its exact doubling output, together with the endpoints. A gap between marks has length $h\ge1/(2T+1)$. Insert a smooth bump of amplitude $c h^{1+\alpha}$ in that gap for small $c$. This preserves the derivative prior and fixes every queried input and output, so the two calibrations can share the complete adaptive transcript.
 
+## How does higher precision at small inputs change doubling calibration? {#ou-observed-clock-scale-dependent-doubling}
+
+`ARGUED`. Keep the $C^{1,\alpha}$ calibration prior. At raw input $y$ the doubling report now has error at most $\epsilon y^b$ for fixed $b\ge0$. The worst uniform calibration error has order
+$$
+\begin{cases}
+\epsilon^{\alpha/(1+\alpha-b)},&0\le b<1,\\
+\epsilon\log(1/\epsilon),&b=1,\\
+\epsilon,&b>1.
+\end{cases}
+$$
+
+Again set $G=H_2\circ H_1^{-1}$. For $t\le1-3M\epsilon$, both reports at $y=H_1^{-1}(t/2)$ are unsaturated and $y\le t/(2m)$. Thus $|G(t)-2G(t/2)|\le C\epsilon t^b$. With $B=G'(0)$, iterating backward $k$ times gives
+$$
+|G(t)-Bt|
+\le C\epsilon t^b\sum_{j=0}^{k-1}2^{j(1-b)}
+   +C t^{1+\alpha}2^{-k\alpha}.
+$$
+For $b<1$ take $2^k$ comparable to $\epsilon^{-1/(1+\alpha-b)}$. For $b=1$ take $k$ comparable to $\log(1/\epsilon)/\alpha$. For $b>1$ let $k$ tend to infinity. Endpoint normalization and the Lipschitz bound across the last short interval give the same orders on the whole band.
+
+When $b<1$, use the cutoff sine perturbation with $\tau=\epsilon^{1/(1+\alpha-b)}$ and amplitude $a$ a small fixed multiple of $\tau^\alpha$. The doubling defect is supported at inputs comparable to $\tau$, where it is $O(a\tau)$ and can make the raw discrepancy smaller than $2\epsilon y^b$. The calibration gap at a fixed interior point remains of order $a$.
+
+For $b=1$, take $\tau=\epsilon^{1/\alpha}$. Let $\chi_1$ be smooth, equal to zero for $s\le0$ and equal to $s$ for $s\ge1$, with bounded first and second derivatives. Perturb identity by
+$$
+g(y)=c\epsilon y\chi_1(\log_2(y/\tau))\sin(2\pi\log_2 y).
+$$
+Doubling shifts only the argument of $\chi_1$ by one, giving a defect $O(c\epsilon y)$. For $y\ge\tau$, the derivative has magnitude at most $Cc\epsilon(1+\log(y/\tau))$ and the second derivative has the same bound times $1/y$. For two points separated by at most half the larger one, use the second derivative bound. At larger separations use the first derivative magnitudes. Both estimates give $[g']_\alpha\le Cc\epsilon\tau^{-\alpha}=Cc$. A small fixed $c$ preserves the calibration prior, while the gap at a fixed interior point has order $\epsilon\log(1/\epsilon)$.
+
+When $b>1$, add $c\epsilon$ times a fixed smooth bump supported inside $(1/4,3/8)$. Every affected doubling input has $y\ge1/8$, so the raw discrepancy still fits inside $2\epsilon y^b$. All three constructions fix $1/2$ and $1$, aligning the saturation points. Common midpoint reports give the matching lower bounds.
+
 ## How does a larger library of repeat counts affect calibration error? {#ou-observed-clock-repeat-library}
 
 `ARGUED`. In addition to doubling, observe fixed maps $D_{m_i}$ with $i=1,\ldots,d$ and $m_i\ge2$. Keep the normalization and strict bi-Lipschitz bounds. Write $\omega_i=\log_2 m_i\bmod1$ and $\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$. For small positive noise $\epsilon$ put
