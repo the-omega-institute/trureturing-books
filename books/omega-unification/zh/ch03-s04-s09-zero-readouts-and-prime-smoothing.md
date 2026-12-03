@@ -431,7 +431,13 @@ $$
 
 若每个非零时刻的绝对读数误差至多为 $\epsilon$，估计 $w_i$ 的误差至多为 $\epsilon\sum_{j=1}^{K-1}|a_{ij}|$。若读数误差可独立取号，这一界可以取到。误差放大倍数取决于增益和采样间距给出的节点。
 
-下面两个实验共用同一个折叠读数。对每个端口，分析器在 $0,\pi/8$ 两个设置下将角度为 $\phi_j$ 的输运线的无序平方份额转成 $e^{4i\phi_j}=z_j^2$，其中 $z_j=e^{2i\phi_j}$。假定两端口共用安装相位及输运线因子，平方比 $X=(z_i\overline{z_j})^2$ 消去这两项。在制备和分析器设置匹配时，反射腰球的一转与两转路径的正交到达线给出相同的折叠读数。[腰球路径与端口角色](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)
+下面几个实验共用同一个折叠读数。对每个端口，分析器在 $0,\pi/8$ 两个设置下将角度为 $\phi_j$ 的输运线的无序平方份额转成 $e^{4i\phi_j}=z_j^2$，其中 $z_j=e^{2i\phi_j}$。假定两端口共用安装相位及输运线因子，平方比 $X=(z_i\overline{z_j})^2$ 消去这两项。在制备和分析器设置匹配时，反射腰球的一转与两转路径的正交到达线给出相同的折叠读数。[腰球路径与端口角色](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)
+
+**看过两次读数再选第三个增益。** `MODEL / ARGUED / CERT` 由经典 RH，非平凡零点在临界线上。取首三个正纵标 $\gamma_i$，两段的边缘权重均为 $(1/4,1/3,5/12)$，耦合 $P$ 在各次读取中固定。令 $g_k=k\pi/[64(\gamma_2-\gamma_1)]$，准确标定这个纵标差。记录 $r_k=-\mathbb E\cos(2Y_k)$，其中 $Y_k$ 是 $4g_k(\Gamma_2-\Gamma_1)+\pi/2+e_k$ 到 $2\pi\mathbb Z$ 的距离。角误差 $e_k$ 独立于纵标对，关于零对称且绝对值至多为 $0.009$。同一制备在各增益共用未知衰减 $\lambda=\mathbb E\cos(2e_k)$。记 $c_{k,ij}=\cos(8g_k(\gamma_j-\gamma_i))$，则 $r_k=q_0+\sum_{i<j}c_{k,ij}q_{ij}$，其中 $q_0=\lambda\sum_iP_{ii}$，$q_{ij}=\lambda(P_{ij}+P_{ji})$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [纵标区间](appendix-a-cayley-label-information.md#ou-cayley-full-spectrum-gain)
+
+取 $u_i=e^{4ig_3\gamma_i}$。在两段上各保留相位与其共轭，加上一个共用常数，所得带标签格拉姆矩阵在至少两条边 $ij$ 的质量为正时秩为五。先读 $k=3,19$，记 $D=r_{19}-r_3$。这两个设置在边 $12$ 的系数相等，在边 $13,23$ 的系数之差符号相反。若 $D=0$，读 $k=35$，秩五恰对应 $r_{35}\ne r_3$。若 $D\ne0$，读 $k=1$。秩至多四时唯一可占据的边 $ij$ 由 $D$ 的符号决定，正号选 $13$，负号选 $23$。比较 $(c_{1,ij}-c_{3,ij})D$ 与 $(c_{19,ij}-c_{3,ij})(r_1-r_3)$，两者不等恰对应秩五。
+
+例如，按 $(q_0,q_{12},q_{13},q_{23})$ 排列，以 $((1+\cos(0.018))/2-1/8,0,1/8,0)$ 为起点，再加 $10^{-6}(-c_{3,12},1,0,0)$。两组质量归一化后都可将边质量平均分给两个方向，再由边缘权重补齐对角项。带标签的秩从四变为五，而 $k=3,19,35$ 的读数都相同。两次初读之差为正，自适应选择 $k=1$，此处报告差约为 $5.412\times10^{-7}$。[分支判据、最少读数与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7377662276)
 
 **用格拉姆矩阵与一个功率和估计两段延迟。** `MODEL / ARGUED / CERT` 以经典 RH 为输入，两段都采用首三个正纵标 $\gamma_i$，已知权重为 $(1/4,1/3,5/12)$，允许任意耦合。每段在受控延迟前后使用同一纵标和校准。将两段各自的 $X_{\mathrm{after}}\overline{X_{\mathrm{before}}}$ 建模为 $A=u e^{4ih_1\Gamma_1}$ 与 $B=v e^{4ih_2\Gamma_2}$，其中 $u,v$ 为固定但未知的单位相位，可随制备而变。取 $h_1,h_2\in[0.0822,0.0978]$，并限制 $|h_1-h_2|\le0.004$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [纵标区间](appendix-a-cayley-label-information.md#ou-cayley-full-spectrum-gain)
 
