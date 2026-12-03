@@ -43,6 +43,23 @@ Use the same $G,d$. For $t\le d$ both reports are unsaturated, so $|G(t)-qG(t/q)
 
 For the lower bound use $H_2(y)=y[1+a\sin(2\pi q_j\log_2 y)]$, with $a$ a small fixed multiple of the claimed rate. Its derivative perturbation stays bounded because $aq_j$ is small, giving the same bi-Lipschitz bounds. Its doubling reports match the identity calibration exactly. Below tripling saturation the defect is bounded by $C a\|q_j\omega\|_{\mathbb R/\mathbb Z}$. At saturation, monotonicity bounds any discrepancy by the same order at $y=1/3$. Applying the inverse map bounds the raw tripling difference by $C a/q_{j+1}$, allowing common noisy reports. At $y=2^{-1/(4q_j)}$ the calibration gap is still of order $a$.
 
+## What accuracy can finitely many equal-leg queries attain? {#ou-observed-clock-finite-doubling}
+
+`ARGUED`. Allow doubling readings at $T$ raw inputs with error at most $\epsilon$, under the same $[H']_\alpha\le\Lambda$ prior. For large budgets and small noise, the worst uniform error is $\Theta(T^{-1-\alpha}+\epsilon^{\alpha/(1+\alpha)})$. The upper bound uses a fixed grid and the lower bound permits adaptive queries.
+
+Put $\tau=\max\{\epsilon^{1/(1+\alpha)},T^{-(1+\alpha)/\alpha}\}$. Divide the raw coordinate into bands $I_j=[2^{-j-1},2^{-j}]$ until the smallest sampled raw coordinate is at most $\tau/(2M)$. In band $j$ take $n_j=\max\{1,\lfloor cT2^{-\gamma j}\rfloor\}$ equal intervals, with $\gamma=\alpha/[2(1+\alpha)]$ and small fixed $c>0$. Summing the geometric allocation and $O(\log T)$ endpoints stays within budget. The mesh in band $j$ satisfies $h_j\le C T^{-1}2^{-j(1-\gamma)}$.
+
+For two compatible calibrations set $G=H_2\circ H_1^{-1}$. On its unsaturated range, $D_H=H^{-1}\circ2H$ has uniformly bounded derivative and Hölder seminorm of the derivative. Choose $d=1-A(\epsilon+1/T)$ for a large fixed $A$. If $t=2H_1(y)\le d$, then $D_1(y)$ is at least $(1-d)/M$ below saturation. The right grid endpoint changes this by at most $O(1/T)$, and the two candidates differ there by at most $2\epsilon$. Both maps are therefore unsaturated on the cell. Interpolating each between its endpoint values gives $|D_1(y)-D_2(y)|\le2\epsilon+C h_j^{1+\alpha}$ and hence
+$$
+|G(t)-2G(t/2)|\le C(\epsilon+h_j^{1+\alpha}).
+$$
+
+For $t\le d$, halve until the last time lies in $(\tau/2,\tau]$. Every raw point $y_k=H_1^{-1}(t/2^k)$ used is in the sampled range and its band index $j$ differs from $k-\log_2 t$ by a bounded amount. The amplified interpolation term $2^{k-1}h_j^{1+\alpha}$ is at most $CT^{-1-\alpha}2^{-j\alpha/2}$. Thus the sum is $O(T^{-1-\alpha})$, while the amplified noise is $O(\epsilon/\tau)$. With $B=G'(0)$, the rescaled Taylor remainder from the last time is $O(\tau^\alpha)$. For $t\le\tau$ the same Taylor estimate applies directly. This bounds $G(t)-Bt$ on $[0,d]$ by $U=O(T^{-1-\alpha}+\epsilon^{\alpha/(1+\alpha)})$.
+
+At saturation put $\ell=1-d$. The second difference $G(1)-2G(1-\ell)+G(1-2\ell)$ is $O(\ell^{1+\alpha})$. Both inner terms are already controlled, so $G(1)=1$ gives $|1-B|=O(U+\ell^{1+\alpha})$. Interpolating on $[d,1]$ extends the same error order.
+
+The cutoff perturbation for continuous doubling data gives the noise lower bound. For the budget term, run any deterministic strategy on the identity calibration and mark each raw query and its exact doubling output, together with the endpoints. A gap between marks has length $h\ge1/(2T+1)$. Insert a smooth bump of amplitude $c h^{1+\alpha}$ in that gap for small $c$. This preserves the derivative prior and fixes every queried input and output, so the two calibrations can share the complete adaptive transcript.
+
 ## How does a larger library of repeat counts affect calibration error? {#ou-observed-clock-repeat-library}
 
 `ARGUED`. In addition to doubling, observe fixed maps $D_{m_i}$ with $i=1,\ldots,d$ and $m_i\ge2$. Keep the normalization and strict bi-Lipschitz bounds. Write $\omega_i=\log_2 m_i\bmod1$ and $\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$. For small positive noise $\epsilon$ put
