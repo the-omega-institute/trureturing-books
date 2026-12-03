@@ -271,6 +271,10 @@ $$
 <a id="mirror-arc-octant-unknown-common-offset"></a> [计时仪每次还有相同的启动延迟，一次直达对照够吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-unknown-common-offset) · <a id="mirror-arc-native-octahedron-clock-field"></a> [十二条正交弧都报相同用时，可以排除怎样的局部钟场？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-native-octahedron-clock-field) · <a id="mirror-arc-octahedron-cubic-clock-kernel"></a> [把局部钟场放宽到三次，十二条原生正交弧会漏掉哪些变化？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octahedron-cubic-clock-kernel) · <a id="mirror-arc-klein-clock-order-crossings"></a> [把计时标架沿一条反向缝合的闭路接起来，会有几对读数不得不相遇？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-klein-clock-order-crossings) · <a id="mirror-arc-all-orthogonal-clock-triads"></a> [若一次与两次正交等预算，局部时钟还能有多大的差异？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-orthogonal-clock-triads)
 <a id="mirror-arc-polar-clocks-eleven-readings"></a> [只准沿连接一对南北极的经线计时，需要换几对极点才能判断局部钟是否均匀？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-polar-clocks-eleven-readings) · <a id="mirror-arc-octant-angular-clock-hecke"></a> [同一批有理边界钟，换个角向读法，哪些黎曼频率还能出现？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-angular-clock-hecke) · <a id="mirror-arc-octant-angular-first-zero"></a> [四倍角读数中，第一对黎曼零点真的留下了信号吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-angular-first-zero) · <a id="mirror-arc-octant-positive-angular-first-null"></a> [所有方向都至少保留百分之一的权重，还能使第一对零点从钟计数里消失吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-first-null)
 
+<a id="mirror-arc-positive-angular-first-zero-alignment"></a> [观察者转动角权之后，仍能完全压去同一对黎曼零点吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-positive-angular-first-zero-alignment) · <a id="mirror-arc-positive-angular-frames-from-two-residues"></a> [标架方向未知时，能否从同一份素数钟目录反推出观察角？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-positive-angular-frames-from-two-residues) · <a id="mirror-arc-octant-positive-angular-two-nulls"></a> [同时消去计数变换的前两对共轭极点，各方向仍保留正权重，需要几阶角分辨率？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-two-nulls) · <a id="mirror-arc-octant-all-frame-holonomy"></a> [若所有观察标架都给一次与两次正交相同的相位输运，曲率一定为零吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-all-frame-holonomy) · <a id="mirror-arc-directional-quarter-clock-blindness"></a> [若一只钟还对行进方向敏感，换遍所有正交标架能够检出多少变化？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-directional-quarter-clock-blindness)
+<a id="mirror-arc-orthogonal-clock-synchronization-drift"></a> [若顺行和逆行的钟速可以不同，怎样判别这种差异来自局部漂移，还是来自两端的对时约定？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-orthogonal-clock-synchronization-drift) · <a id="mirror-arc-directional-clock-minimum-angular-degree"></a> [若转动钟的行进方向，只到二阶的各向异性能否瞒过全部正交弧？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-directional-clock-minimum-angular-degree) · <a id="mirror-arc-directional-short-arc-noise"></a> [短弧读数若只有有限精度，上一实验能分辨多小的局部钟差？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-directional-short-arc-noise) · <a id="mirror-arc-riemannian-quarter-clock-rigidity"></a> [若时钟沿已知轨道测量一个未知正定度规的长度，所有正交比较相等能否确定这个度规？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-riemannian-quarter-clock-rigidity) · <a id="mirror-arc-bounded-charge-phase-readout"></a> [若陈数的范围已知，怎样给额外的相位测量规定误差？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-bounded-charge-phase-readout)
+<a id="mirror-arc-directional-adaptive-rational-arc"></a> [能否随仪器精度选短弧，使累计时差给出尽可能精确的局部钟差？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-directional-adaptive-rational-arc) · <a id="mirror-arc-orthogonal-light-conformal-clock-rates"></a> [在一个明确的时空模型里，每个标架的正交光程预算都相等，位于不同地方的钟还可以走得不同吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-orthogonal-light-conformal-clock-rates)
+
 <a id="mirror-s-arc-rational-clock-split"></a>
 
 [同一圆弧展度、端点与实验室总时能给出哪些随行钟读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-clock-split)
@@ -630,7 +634,6 @@ $$
 <a id="mirror-tetra-repeated-binary-readout"></a>
 
 [一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
-
 ### D.5.13.2 观察窗与六拍输运 {#mirror-observer-window-and-six-beat-transport}
 
 [两个原生方向首次进入同一窗口](#mirror-native-first-overlapping-slices)给出观察窗的宽度。固定窗口后，可比较[每拍都作切口](#mirror-native-sixfold-projection-transport)与[保留全部试次并丢弃中途记录](#mirror-native-sixbeat-unread-all-trials)的读数。
@@ -972,15 +975,12 @@ $$
 ### D.5.14.1 带标签卦门的旋子读出 {#mirror-labeled-gate-spinor-readout}
 
 [带标签卦门的旋子读出](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-labeled-gate-spinor)
-
 ## D.5.15 用三个标定标架恢复平方读数中的旋转 {#mirror-three-common-calibrations}
 
 [用三个标定标架恢复平方读数中的旋转](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-three-frame-calibration)
-
 ### D.5.15.1 恒等旋转附近的误差放大 {#mirror-common-frames-near-identity}
 
 [恒等旋转附近的误差放大](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-calibration-near-identity)
-
 ## D.5.16 用四项标量读数辨认门作用 {#mirror-four-projective-continuation-readings}
 
 [用四项标量读数辨认门作用](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-four-scalar-gate)
