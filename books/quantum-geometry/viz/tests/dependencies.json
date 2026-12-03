@@ -3690,6 +3690,35 @@
       "tools/tbook/summary.py",
       "tools/tbook/viz.py",
       "@lean-links"
+    ],
+    "octant-lmax-three-prime-gap-throat-sandbox.test.mjs": [
+      "@citations",
+      "books/quantum-geometry/book.toml",
+      "books/quantum-geometry/en/ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md",
+      "books/quantum-geometry/zh/ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md",
+      "@registry-entry",
+      "package-lock.json",
+      "package.json",
+      "site.toml",
+      "theme/generated/tokens.css",
+      "theme/tokens.json",
+      "theme/viz/favicon.svg",
+      "theme/viz/kit.js",
+      "theme/viz/shell.js",
+      "theme/viz/solid-core.js",
+      "theme/viz/theme.css",
+      "theme/viz/vendor/three.core.min.js",
+      "theme/viz/vendor/three.module.min.js",
+      "tools/tbook/__init__.py",
+      "tools/tbook/config.py",
+      "tools/tbook/lean.py",
+      "tools/tbook/mathrender.py",
+      "tools/tbook/mdscan.py",
+      "tools/tbook/model.py",
+      "tools/tbook/paths.py",
+      "tools/tbook/summary.py",
+      "tools/tbook/viz.py",
+      "@lean-links"
     ]
   }
 }
