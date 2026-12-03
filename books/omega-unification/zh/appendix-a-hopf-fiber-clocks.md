@@ -50,11 +50,33 @@ $$
 
 ## 收缩的三门闭路 {#ou-fiber-clock-shrinking}
 
-[收缩的三门闭路](appendix-a-native-transverse-probe-resolution.md#resolution-fiber-clock-shrinking)
+`ARGUED` 能否只用极小闭路读出纤维计时尺度？从 $q_0=w+ri$ 出发，其中 $w=\sqrt{1-r^2}$，$0<r<1$，连续执行地址 $30030$ 三次。三个顶点依次为 $w+ri,w+rj,w+rk$，再回到起点。用处方中的短轮圆大弧连接，三段的体角相同，为 $\alpha=\arccos(1-r^2)$。每段体轴是 $\bar q_{\rm start}q_{\rm end}$ 虚部的单位向量。其竖直分量平方依次为 $u,h,u$，其中 $u=(1-r^2)/(2-r^2)$、$h=r^2/(2-r^2)$。
+
+在齐性 Berger 钟中，把总用时 $T_3$ 除以一段水平弧的标称用时 $a\alpha/v$，便得
+
+$$
+\frac{vT_3}{a\alpha}
+=2\sqrt{1+((b/a)^2-1)u}+\sqrt{1+((b/a)^2-1)h}
+\ \longrightarrow\ 1+\sqrt{2(1+(b/a)^2)} .
+$$
+
+极限取 $r\downarrow0$。随 $b/a>0$ 严格递增的极限读数可反演出该比值。在纤维尺度连续变化的模型中，三段弧均收缩到 $q=1$，于是同一极限给出 $b=f(i)$ 处的值。由于归一化时除以 $\alpha$，使用有误差的绝对时钟来取得这个精确极限，需要计时误差为 $o(\alpha)$（时间单位固定）。这里的预设圆弧在非轮圆度量中可以作为规定的实验路径。
+
+取 $r^2=1/2$ 则三段权重都为 $1/3$，而 $\alpha=\pi/3$。用前述水平半圈时间 $T_H=\pi a/v$ 对照，在齐性模型中单次闭路的精确反演为 $b/a=\sqrt{3(T_3/T_H)^2-2}$。这提供了无需趋向零半径的独立标定。
 
 ## 两条闭路测出纤维钟的梯度 {#ou-fiber-clock-gradient}
 
-[两条闭路测出纤维钟的梯度](appendix-a-native-transverse-probe-resolution.md#resolution-fiber-clock-gradient)
+`ARGUED` 从同一条霍普夫纤维上取两个初态 $w\pm ri$。它们投到同一点 $i$，沿闭路行进时却从两侧采样基球。要测纤维钟在哪个方向变快，分别连续使用三次门 $30030$ 与三次门 $910$。前者把虚轴按 $i,j,k,i$ 排列，后者按 $i,k,-j,i$ 排列。沿用上面的短大圆路径、公共度量速率 $v$ 与水平尺度 $a$，记基球上的正纤维比为 $\kappa=f/a$，在极点的值为 $\kappa_0$。令 $B_m^\pm=vT_m^\pm/(a\alpha)$，$D_m=(B_m^+-B_m^-)/(2r)$。若 $\kappa$ 在极点附近为 $C^3$，则
+
+$$
+(D_{30030},D_{910})=
+\frac{\kappa_0}{\sqrt{2(1+\kappa_0^2)}}
+\bigl(\partial_j\kappa-\partial_k\kappa,\,\partial_j\kappa+\partial_k\kappa\bigr)_i+O(r^2).
+$$
+
+两次归一化读数的均值为 $1+\sqrt{2(1+\kappa_0^2)}+O(r^2)$。先由均值定标，再把两路差分相加、相减，即可测出两个独立方向的导数。
+
+沿首尾两边，纤维方向的平方权都趋于 $1/2$，中间边的平方权为 $O(r^2)$。在正初态的缩小路径上写 $q=1+rV+O(r^2)$，则 $H(q)=i+2r(V\times i)+O(r^2)$。第一套闭路首尾两边的平均位移系数之和为 $j-k$，第二套为 $j+k$。换负初态使奇次项变号，归一化弧参量在有符号半径上光滑，故中心差分余项为 $O(r^2)$。若每次计时的绝对误差至多 $\eta$，在 $a/v$ 固定时，差分误差另有 $O(\eta/r^2)$。有限精度下缩小闭路有其代价。
 
 ## 两条校准横向探针的锐二阶亏量 {#ou-fiber-transverse-quadratic-loss}
 
@@ -111,7 +133,37 @@ $$
 
 ## 原生词与半拍词的六个精确算术状态 {#ou-fiber-six-state-native-continuation}
 
-[原生词与半拍词的六个精确算术状态](appendix-a-native-transverse-probe-resolution.md#resolution-fiber-six-state-native-continuation)
+`ARGUED` 在 64 个双侧原生门之外，加入有理半拍连接门 $1+i,1+j$ 的左乘、右乘及其有理逆。对非零有理四元数 $q$，令 $N(q)=q\cdot q$，两个层由 $s=v_2(N(q))\bmod2$ 编号。用二的幂缩放代表使其模平方阶恰为 $s$。剩余的奇清分母 $D$ 与余类无关，可取使以下坐标为整数的任意正奇数。在层零写 $2Dq=B(X)$，在层一写 $2Dq=(1+i)B(X)$，其中
+
+$$
+B(a,b,c,d)=(2a+d,2b+d,2c+d,d),\qquad X=(a,b,c,d)\in\mathbb Z^4.
+$$
+
+为证此坐标图，将归一化四元数写为整分子除以 $2^jD$，分子至少一项奇。由平方模八，分子分别有一、二、三、四个奇坐标时，模平方的二阶依次为 $0,1,0,2$。故层零为一个奇分母上的奇模整数，或奇分母上的四个严格半整数坐标。层一恰为奇分母上的两个奇整数坐标。后一情形将整数分子乘 $1+i$ 的共轭，在倍增坐标图中四坐标同奇偶。上述 $B$ 正是两情形的同奇偶整数坐标图，其逆取 $d=B_z$ 以及三个偶差 $(B_l-d)/2$。
+
+$B(X)/2$ 的模平方为 $a^2+b^2+c^2+d(a+b+c)+d^2$。模二为 $r+rd+d$，其中 $r=a+b+c\pmod2$。其为奇数当且仅当 $(r,d\bmod2)\ne(0,0)$。将三种可能 $(1,0),(0,1),(1,1)$ 依次标记为 $k=0,1,2$。奇缩放保持这些余数，故 $(s,k)$ 为有理射线的内在数据。等价地，它记录去除层一因子 $1+i$ 后的整数或两种严格半整数 Hurwitz 余类。
+
+对于原生门 $q\mapsto a q\bar b$，令 $A,B\in\{1,-1\}\subset\mathbb Z/3$ 分别为其倍增三爻旋子 $(1,\pm1,\pm1,\pm1)$ 的三个符号之积。精确续接律为
+
+| 门 | 由 $(s,k)$ 出发的输出 |
+|:--|:--|
+| 原生 $(a,b)$ | $(s,k+(-1)^s A-B)$ |
+| 左乘 $1+i$ | $(1-s,k)$ |
+| 左乘 $1+j$ | $(1-s,k+(-1)^s)$ |
+| 右乘 $1+i$ | $(1-s,-k)$ |
+| 右乘 $1+j$ | $(1-s,1-k)$ |
+
+第二坐标皆模三，逆门采用逆排列。归一化连接因子恰在源层为一时除以二。逆连接门的字面实现另有本身的分母二，实际执行须另行保留。
+
+`CERT` 任意输入律有有限整数证书。定义 $Q_0(X)=B(X),Q_1(X)=(1+i)B(X)$。原生门的分子矩阵 $M$ 为 $Y\mapsto(2a)Y\overline{2b}$，清分母 $E=4$。连接门为指定的整数左或右乘，$E=2^s$。对每个门及源层，把每个坐标基向量 $e_l$ 的整数输出除入目标坐标图并验证 $M Q_s(e_l)=E Q_{s'}(v_l)$。四个解码列向量定义整数线性图 $C$，因线性分配得任意整数 $X$ 的恒等式。余数 $(a+b+c,d)\bmod2$ 的核由 $e_0+e_1,e_0+e_2$ 及所有整数向量的两倍生成。测试两个生成元及三个余类代表 $(1,0,0,0),(0,0,0,1),(-1,0,0,1)$ 即证任意 $X$ 的输出律。对全部 64 原生地址及八个正逆连接门，遍历两层，精确复算给出 576 个列恒等式、288 个核检查及 432 个代表检查，均为有限清分母整数等式及余数比较。随后由对字母归纳得到任意词定理。
+
+更明确地，令 $P$ 为始于 $Q_s(X)$、含 $n$ 个原生门和 $m$ 个任一方向连接门的某前缀未约分整数输出。置 $s'=(s+m)\bmod2,e=\lfloor(s+m)/2\rfloor$。反复坐标图恒等式给出 $P=4^n2^e Q_{s'}(X')$。层零取 $T=P$，层一取 $T=\overline{(1+i)}P$，并置 $L=4^n2^{e+s'}$。于是 $T=L B(X')$。若 $k'=0$，全部坐标模 $2L$ 为零。若 $k'=1,2$，全部坐标模 $2L$ 为 $L$，且四坐标和模 $4L$ 分别为零或 $2L$。由此无需实数归一化即可恢复每一前缀的精确余类。
+
+六状态是预测全部原生续接下归一化余类测试 $k=0$ 的最小数目。按 $(0,0),(0,1),(0,2),(1,0),(1,1),(1,2)$ 次序，六代表的整数输入 $Q_s(R_k)$ 为 $(2,0,0,0),(1,1,1,1),(-1,1,1,1),(2,2,0,0),(0,2,0,2),(-2,0,0,2)$。依次测试各单地址 $(2,1,14,7)$ 后，四比特签名为 $0110,1000,0001,1001,0100,0010$，两两不同。故任何更小确定性商均无法预测全部测试。特别地，地址 1 与 30030 在层零移位相同，在层一不同。在输入 $1$ 上先左乘 $1+i$ 再施这两个原生门，输出分别为 $1+k$ 与 $1+j$，后续原生余类测试能够区分。
+
+两层上的四种原生移位对为 $(0,\pm1),(\pm1,0)$，各由十六个地址给出。故原生词生成两层独立的 $C_3$ 平移。左 $1+i$ 连接交换两层，左扩展排列群阶为 18，同构于 $S_3\times C_3$。右 $1+i$ 连接交换两层并取余类负号。两交换对合在独立平移坐标 $(A,B)$ 上分别翻转符号，给出阶 36 的 $S_3\times S_3$，这是对应 $S_4\times S_4$ 射影连接动作的精确算术商（核为两个 Klein 四元群）。加入半拍菱形 Householder 得到保持或交换两个三元素集的 72 阶群。这些动作使用指定归一化射影余类。
+
+**字面整数前缀还读取尺度。** 对固定非零有理提升值保留 $h=v_2(N(q))$ 本身。正连接门将 $h$ 加一、逆连接门减一，原生门保持之。坐标均属二进有理数的性质在这些可逆二进矩阵下保持。若某一坐标约分后有奇分母，则每一字面整数门禁失败。对二进输入，由上述整数模平方图可知端点为整数当且仅当 $h>0$ 或 $h=0,k=0$。对包含初始值的每个前缀使用此判据即可确定字面全前缀执行。在正逆连接门下，阶与 $k$ 对任意端点续接均必要：用若干 $1+i$ 连接门或逆门将两个同阶状态调至阶零（保持 $k$），再用原生移位将恰一个余类送至零。若阶不同，将较高阶调至零，较低阶变为负。故有限射影商与字面积分性由精确可计算尺度计数连接。连续四个左 $1+i$ 连接门为 $-4I$，其射线动作恒等。对输入 $1$ 在此词后追加逆连接门得 $-2+2i$，而在空词后追加则得 $(1-i)/2$，仅前者通过整数门禁。当实际整数前缀属于物理执行的一部分时，64 门词代数保留额外算术数据。
 
 ## 用原生门串实现连续纤维相位 {#ou-fiber-phase-native-word-readouts}
 
@@ -160,26 +212,6 @@ $$
 `ARGUED` 上述输入标架平均至少需要多少种不同的原生制备？旋子整体变号不改变其旋转，因此将 $24$ 个赫尔维茨单位元中的对跖点合并为 $12$ 条射线。若对每个实矩阵 $M$ 都要求 $R_q^T M R_q$ 的平均为 $(\operatorname{tr} M)I_3/3$，则**十二条射线的权重必须全部等于 $1/12$**。每条射线在坐标上施加三种循环置换之一，并附上四种乘积为 $1$ 的符号模式之一。以对角矩阵单位测试，得到每种置换的总权重为 $1/3$。对于一个非对角矩阵单位，各置换分别向不同的矩阵元贡献数值，符号则是两个符号的乘积，等于第三个符号。故每种置换内的三个带符号权重和都必须为零。把它们连同总权重一起反演，得到该置换内的四项等概率。
 
 这项标定还给出锐利的有限误差界。若所有矩阵单位测试的每个矩阵元都准确到 $\eta$，则每条射线的概率与 $1/12$ 之差至多为 $\eta$。这是因为每个概率等于该置换的总权重与三个带相应符号的权重和相加后除以四，四项的误差各不超过 $\eta$。因此，遗漏一条射线必使某个受测矩阵元出现至少 $1/12$ 的误差。在同组其余三条射线上保留原权重，把缺失质量均分给另外两组的八条射线，正好达到这个界。此处的最少制备数针对用同一分布标定整个共轭平均的要求。
-
-<a id="ou-native-hurwitz-triple-distance"></a>
-
-**三次重用同一旋子时，偏离最近原生方向能保证多大的告警概率？** `MODEL` 令 $\mathcal H$ 为十二条赫尔维茨射线，代表元取四个坐标单位向量及八个 $(1,\pm1,\pm1,\pm1)/2$。在标定好的标架内，用同一未知单位旋子 $q$ 制备三个独立的归一化 Choi 态。把 $q^{\otimes3}$ 投到 $\{h^{\otimes3}:h\in\mathcal H\}$ 的张成空间的正交补，告警概率为 $F(q)=5\sum_i q_i^4-4\sum_i q_i^6-1$。到最近原生射线的重叠亏损记为 $d(q)=1-\max_{h\in\mathcal H}|q\cdot h|^2$。
-
-`ARGUED / CERT` 全部单位旋子都满足 **$F(q)\ge(5/6)d(q)$**。系数不能提高。在 $(2,1,1,0)/\sqrt6$ 处，$F=5/18$、$d=1/3$。此向量各坐标独立变号、任意置换所得的方向，给出全部非原生取等情形。特别地，若已知 $d(q)\ge\delta$，在 $N$ 个独立的三次重用实验中始终未告警的概率至多为 $(1-5\delta/6)^N$。
-
-可用如下有限整数计算复核这个全局界。将绝对坐标递减排列，写成 $q=x/\sqrt S$，其中 $x_0\ge x_1\ge x_2\ge x_3\ge0$、$S=\sum_i x_i^2$。最近射线的绝对重叠为 $M/(2\sqrt S)$，其中 $M=\max(2x_0,\sum_i x_i)$。把下式看成四个非负变量 $\lambda_j$ 的多项式：
-$$
-24S^3(F-5d/6)=120S\sum_i x_i^4-96\sum_i x_i^6-44S^3+5M^2S^2,\qquad x=\sum_{j=1}^4\lambda_j v_j.
-$$
-取生成向量 $A=(1,0,0,0)$、$B=(1,1,0,0)$、$C=(2,1,1,0)$、$D=(3,1,1,1)$、$E=(1,1,1,0)$、$G=(1,1,1,1)$。在截面 $x_0=1$ 上，排序区域是四面体 $ABEG$。平面 $\sum_{i>0}x_i=1$ 经过 $B$，在 $AE,AG$ 上分别切出射线 $C,D$。平面的另一侧为以 $B$ 为顶点、底面为 $CEGD$ 的四棱锥，以 $CG$ 切底得到后两行。
-
-| 有序生成向量与 $M$ | 正系数个数（共 84 个） | 最小正系数 | 四个纯六次系数 | 六个 $\lambda_i^3\lambda_j^3$（$i<j$）的最小系数 |
-|---|---:|---:|---|---:|
-| $A,B,C,D$，$2x_0$ | 78 | 16 | $0,16,0,576$ | 112 |
-| $B,C,E,G$，$\sum_i x_i$ | 78 | 9 | $16,0,9,0$ | 448 |
-| $B,C,D,G$，$\sum_i x_i$ | 78 | 16 | $16,0,576,0$ | 896 |
-
-逐行按所列向量形成四个线性式 $x_i=\sum_j(v_j)_i\lambda_j$，代入上式，收集所有 $\lambda_1^{k_1}\cdots\lambda_4^{k_4}$、$\sum k_j=6$ 的系数即可再生表格。每行另外六个系数均为零。任意两个 $\lambda_j$ 同为正时，混合三次乘三次项严格为正；只剩一个正坐标时，纯六次项仅在 $A,C,G$ 上消失。其中 $A,G$ 属于原生射线，$C$ 给出上面的非原生取等方向。
 
 ### 实旋子射线上的标定 {#ou-fiber-real-spinor-ray-calibration}
 
@@ -925,7 +957,25 @@ $$
 
 ## 四项读数能多精确地恢复高度？ {#ou-four-exposure-box-height}
 
-[四项读数能多精确地恢复高度？](appendix-a-native-transverse-probe-resolution.md#resolution-four-exposure-box-height)
+`ARGUED` 取临界线坐标 $W(h)=((h^2-p)/(h^2+p),2h\sqrt p/(h^2+p))$，其中 $p=(\lambda/2)^2>0$。在地址 $1,30,1001,30030$ 各作一次单门曝光，四项读数共享未知右相位。校准已知符号后，记录为 $uW(h)^{\mathsf T}$，其中 $u$ 是单位相位向量。每项报告的绝对误差至多为 $\epsilon$。制备取实际零点时，冻结定理 [@thm-ou-ch03-imported-rh] 给出 $\rho=1/2+ih$。代入已标定的霍普夫读数即得 $W(h)$。 [临界线高度读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+对候选高度 $x,y$，设 $D=W(y)-W(x)$、$S=W(y)+W(x)$、$A=\|D\|_2$、$B=\|S\|_2$。高度 $y$ 的相位向量 $u$ 和高度 $x$ 的相位向量 $v$ 可以不同。写成 $u=ce+sf$、$v=ce-sf$，其中 $e,f$ 为正交单位向量，$c,s\ge0$ 且 $c^2+s^2=1$。记录之差可写为 $ceD^{\mathsf T}+sfS^{\mathsf T}$。每列的最大绝对坐标至少为其欧氏范数除以 $\sqrt2$。令 $t=c^2$，则最大的列范数平方是两个仿射函数 $tD_i^2+(1-t)S_i^2$ 的最大值。其最小值在端点或平衡点 $t=B^2/4$ 取得。由于 $D,S$ 正交且 $A^2+B^2=4$，平衡点的两列正交且等长，长度为 $AB/2$。在端点，各非零列同向或反向。两种情况下，旋转 $e,f$ 使各列沿对角线，即可实现逐项下界。若 $A$ 或 $B$ 为零，取相同或相反的相位即可得到相同记录。因此最小盒距离为
+
+$$
+\frac{1}{\sqrt2}\min\{\|D\|_\infty,\ \|S\|_\infty,\ AB/2\}.
+$$
+
+对互反高度 $xy=p$，取 $W(x)=(-k,j)$、$W(y)=(k,j)$，其中 $k,j>0$。盒距离为 $\sqrt2\,kj$。距离不超过 $2\epsilon$ 时，两份闭误差盒相交。等号处可共享一对最近记录的中点。 [一般盒距离](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289645403) · [互反高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
+
+在高度带 $[H,2H]$ 上给定目标高度差 $Hd$，其中 $0<d\le1$，令 $t=d/(4-d)$。任一点对的弦长满足 $A\le2(y-x)/(y+x)\le2/3$。第一项界由 $(p+x^2)(p+y^2)-p(x+y)^2=(p-xy)^2$ 给出，两个高度不同时恰在 $p=xy$ 取等。一般盒距离不超过 $A\sqrt{1-A^2/4}/\sqrt2$，而此式在 $A\le2/3$ 的范围严格递增。因此顶端对 $H(2-d),2H$ 把可保证的距离限制在 $\sqrt2\,t\sqrt{1-t^2}$，只有在 $p=H^2(4-2d)$ 才能达到该界。
+
+取该尺度，临界线 $k$ 坐标的割线界给出每一对合格高度的 $\|D\|_\infty\ge2t$，也给出 $A\ge2t$。由 $A\le2/3$，和向量满足 $\|S\|_\infty\ge B/\sqrt2\ge4/3$。距离公式的三项都达到所需下界，顶端对实现等号。高度差大于 $Hd$ 时，由 $k$ 坐标的严格单调性，割线界也严格，故盒距离严格更大。 [割线界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
+
+当 $0<\epsilon\le2/9$ 时，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$、$d_\epsilon=4t_\epsilon/(1+t_\epsilon)$。相差 $Hd_\epsilon$ 的顶端对在任何尺度都可共享报告，因为其最佳盒距离等于 $2\epsilon$。选取 $d_\epsilon$ 对应的最佳尺度后，与同一报告兼容的紧高度集合不能含距离更远的点对。取极端兼容高度的中点，即达到最坏误差 $Hd_\epsilon/2$。零噪声时可以精确恢复高度。当 $\epsilon\ge2/9$ 时，带端点在任一尺度均可共享报告，返回带中心达到误差 $H/2$。 [连续高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
+
+另见 [任意带宽的四项读数与闭误差反演](appendix-g-native-phase-readouts.md#ou-four-exposure-wide-band)与[制备之间的右相位重置](appendix-g-native-phase-readouts.md#ou-fiber-clock-exposure-resets)。
+
+[实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection) 延续几何构造与精确法线时钟。
 
 ## 极小圆弧体的全局有理射影反射 {#ou-revolved-projective-reflection}
 
@@ -947,16 +997,3 @@ $$
 - <a id="ou-body-normal-bilateral-rotor"></a>[实际法线联络的双侧有理旋子](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)
 - <a id="ou-body-normal-right-join"></a>[实际圆弧路径上的精确法线正交接合时钟](appendix-a-actual-body-transport.md#ou-body-normal-right-join)
 - <a id="ou-s3-transport-gram-deficit"></a>[Gram 行列式度量直达与折行切标架输运之差](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)
-
-## 用共轭类与纤维探针辨认四分之一转分支 {#hopf-native-component-probes}
-
-- <a id="hopf-probe-quarter-class-coherent-query-count"></a> [若测站以自旋门作用在探针上，要查询多少次才能分出一对已知候选？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-class-coherent-query-count)
-- <a id="hopf-probe-quarter-hopf-axis-parity"></a> [丢弃旋子的纤维相位，只留下它把 $i$ 送往的方向，还能读出正交分支吗？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-axis-parity)
-- <a id="hopf-probe-quarter-hopf-dark-zero-budget"></a> [要做多少次暗端口试验，才能分辨霍普夫轴的小偏转？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-dark-zero-budget)
-## 角分辨率、有理轨道与重复霍普夫测量 {#hopf-native-station-resolution}
-
-- <a id="hopf-probe-quarter-hopf-two-station-resolution"></a> [两端测站都可以移动时，单轴读数会把两个不同分支拉得多近？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-two-station-resolution)
-- <a id="hopf-probe-quarter-three-label-universal-probe"></a> [只知道一个自旋门的分母上限，不预先给出两个候选，怎样读出它属于哪个正交分支？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-three-label-universal-probe)
-- <a id="hopf-probe-quarter-hopf-rational-orbits"></a> [改变仪器的起始方向，哪些有理切片可以由同一个旋子相连？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-rational-orbits)
-- <a id="hopf-probe-quarter-hopf-two-input-risk"></a> [只有独立制备的自旋态可读时，增加一根正交输入轴能节省多少次重复？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-two-input-risk)
-- <a id="hopf-probe-quarter-hopf-spectrum-band"></a> [把细小的霍普夫轴读数差编码为延迟后，零点钟需要多宽的谱带才能辨认它？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-spectrum-band)
