@@ -400,3 +400,17 @@ $$\sum_j k_j=v_\pi(\Phi),\qquad \sum_{j:k_j=0}v_p(C_j)=v_p(\rho)+\sum_j|k_j|.$$
 Indeed, $C_j=(z_j+z_j^{-1})/2$. When $k_j\ne0$, the two summands have distinct valuations, giving $v_p(C_j)=-|k_j|$. When $k_j=0$, the cosine is integral at $p$. Summing gives the second identity. The two places over $p$ reverse all the $k_j$ by conjugation, so the absolute-valuation identity is independent of this choice.
 
 In particular, take a split prime at which both the target phase and the target reset are units. If $p$ enters any edge denominator of a matching rational route, at least two edge denominators must contain $p$. Their phase valuations have both signs. The sum of their absolute valuations is positive and even, so a third edge with unit phase must have positive cosine valuation. Its cosine and the cosines of any other compensating edges have an even total valuation. This restriction uses the common length phase as well as the common reset. At either fixed long-first target the reset in the preceding section and the phase $(296616696+552259297i)/626874625$ show that the rule applies to every split prime outside $5,13,17,29,41,97$.
+
+#### The unique even cosine lies on an odd-numbered edge {#ou-waist-three-six-dyadic-edge}
+
+In a rational strictly acute reply to either fixed long-first target, exactly one of the six edge cosines has positive $2$-adic valuation. Its valuation is two and its edge number is $1,3$, or $5$.
+
+Start with a rational unit tangent and a rational unit normal in the first edge plane. A rational end vertex determines the cosine and signed sine by dot products with the start vertex and the unit tangent. The arrival tangent is rational, and a right join swaps it with the unit plane normal, with the join signs included. Thus all six sines and cosines are rational. A rational pair $C^2+S^2=1$ is $2$-integral, since clearing a negative minimum valuation would give one or two odd squares summing to zero modulo four. Exactly one entry is odd, and the even entry has valuation at least two by reduction modulo eight. The shared reset has valuation two, so there is exactly one even cosine and its valuation is two.
+
+Reduce the moving vertex, tangent and normal frame modulo two. At an odd cosine the edge preserves the three frame axes. At the even cosine it swaps the vertex and tangent axes. A right join interchanges tangent and normal for either sign. The fixed frames have $A=e_1,D=e_2,u=e_3$ modulo two, so the first moving frame is $(e_1,e_2,e_3)$. Before edge $j$, the tangent is $e_2$ for odd $j$ and $e_3$ for even $j$, provided the even cosine has yet to occur. The exceptional edge makes that tangent the vertex, which stays fixed through all subsequent edges and joins. The target vertex $e_2$ therefore forces $j$ odd.
+
+The half-angle controls $c,b$ are on edges $2,6$. Their primitive numerators and denominators have opposite parity. If the first control $a=n/d$ has both entries odd, its edge is exceptional and $v_2(d^2-n^2)=3$. Equivalently, the two odd squares have different residues modulo sixteen.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-dyadic-edge.py
+~~~
