@@ -211,6 +211,52 @@ def verify_transport_transition(gamma, signed, acute):
 
 
 
+def middle_overlap(parameter):
+    return (1 - parameter * parameter) / (1 + parameter * parameter)
+
+
+def endpoint_overlaps(middle):
+    weak = (2 + 5 * middle) / (4 * (1 + 2 * middle))
+    return ((middle - 3) / 4, -middle / 2, middle / 4 - weak,
+            middle / 4 + weak, middle, (middle + 3) / 4)
+
+
+def endpoint_readout_gaps(parameter, tolerance):
+    small = parameter / (1 + tolerance)
+    large = parameter / (1 - tolerance)
+    low = endpoint_overlaps(middle_overlap(large))
+    high = endpoint_overlaps(middle_overlap(small))
+    lower = [low[0], high[1], *low[2:]]
+    upper = [high[0], low[1], *high[2:]]
+    raw = [left - right for left, right in zip(lower[1:], upper[:-1], strict=True)]
+    lengths = [right.acos() - left.acos()
+               for left, right in zip(lower[1:], upper[:-1], strict=True)]
+    return raw, lengths
+
+
+def verify_direct_endpoint_calibration(height):
+    z = 1 / (2 * height)
+    cutoff = (5 - (16 - 9 * z * z).sqrt()) / 3
+    raw, lengths = endpoint_readout_gaps(z, cutoff)
+    assert raw[4].contains(0) and lengths[4].contains(0)
+    assert all(gap > arb(13) / 100 for gap in raw[1:4])
+    assert lengths[0] > 0
+
+    def signed_switch(tolerance):
+        raw_gaps, arc_gaps = endpoint_readout_gaps(z, tolerance)
+        assert all(gap > arb(13) / 100 for gap in raw_gaps[1:4])
+        return arc_gaps[4] - arc_gaps[0]
+
+    switch = enclose_transport_touch(cutoff.mid(), signed_switch)
+    assert signed_switch(switch).contains(0)
+    width = cutoff - switch
+    assert width > 0
+    if height >= 100:
+        assert abs(width * height - arb(3).sqrt() / 12) < 1 / height
+    return cutoff, width
+
+
+
 def verify_transport_calibration():
     assert arb(14).zeta_nzeros() == 0
     for index in (1, 16, 128):
@@ -218,16 +264,20 @@ def verify_transport_calibration():
         signed, acute = verify_transport_thresholds(gamma)
         transition = verify_transport_transition(gamma, signed, acute)
         print(f"zero {index}: acute pair transition width {transition.str(15)}")
+        cutoff, arc_width = verify_direct_endpoint_calibration(gamma)
+        print(f"zero {index}: endpoint cutoff {cutoff.str(14)}, arc width {arc_width.str(14)}")
         print(f"zero {index}: signed {signed.str(15)}, acute {acute.str(15)}")
     for gamma in (arb(100), arb(1000), arb(10000)):
         signed, acute = verify_transport_thresholds(gamma)
         verify_transport_transition(gamma, signed, acute)
+        verify_direct_endpoint_calibration(gamma)
         signed_next = (signed - 1 / (16 * gamma**2)) * gamma**4
         acute_next = (acute - 1 + (3 / gamma).sqrt() - 3 / (4 * gamma)) * gamma.sqrt()**3
         assert abs(signed_next - arb(1) / 192) < 1 / gamma**2
         assert abs(acute_next + 19 / (96 * arb(3).sqrt())) < 1 / gamma.sqrt()
     print("Arb enclosed the sharp pure-calibration boundaries and next coefficients.")
     print("Arb enclosed the acute changeover and the signed interpolation excess.")
+    print("Arb certified the common cutoff and the signed direct S-arc transition.")
 
 
 

@@ -366,6 +366,38 @@ $$
 
 由 $F_1(u)=4\arctan(u/\sqrt3)$ 与 $F_1(u)-F_2(u)=2u^3/\sqrt3+O(u^5)$，两端移位给出 $D''(\tau)=(24z^3-48z\tau)/\sqrt3+O(z^5)$，在 $\tau=O(z^2)$ 一致成立。用相对误差 $O(z^2)$ 的 $\tau_{\rm signed}\sim z^2/4$ 与同阶相对误差的 $D(0)\sim2z^3/\sqrt3$，得到关于 $p$ 的归一化二阶导数 $(12-6p)z^4/16+O(z^6)$。按零端值的格林函数积分即得所示修正及余项中的因子 $p(1-p)$。在充分高的标定下，直线插值高估了内部真实容差。 [切换与曲率复算](../replay/two-coarsenings-clock-and-frame.py)
 
+### 直达端点与恒速 S 弧标定 {#ou-native-two-corner-endpoint-calibration}
+
+保持同一高度不确定区间，记 $t_-=(1-u_+^2)/(1+u_+^2)$、$t_+=(1-u_-^2)/(1+u_-^2)$。当 $\tau\le1/2$ 时有 $t_-\ge195/197$。六个带符号端点重合依次为
+
+$$
+(r_1,\ldots,r_6)=\left(\frac{t-3}{4},-\frac t2,\frac t4-Q,\frac t4+Q,t,\frac{t+3}{4}\right),
+\qquad Q=\frac{2+5t}{4(1+2t)}.
+$$
+
+除 $r_2$ 外各支随 $t$ 递增。由 $1/2<Q<3/5$、$t_-\ge195/197$ 和 $r_4\le5/6$，中间三对的区间间隔均大于 $13/100$。第一对的重合间隔为 $G_{12}=3(1-t_+)/4$，末对为 $G_{56}=G_{12}+(t_--t_+)/4$。故三支锐角与六支带符号重合在接触前的锐加性半径均为 $G_{56}/2$。令 $r_6(t_-)=r_5(t_+)$，得 $(1+\tau)^2-4(1-\tau)^2=3z^2$ 和唯一的纯标定阈值
+
+$$
+\tau_{\rm endpoint}=\frac{5-\sqrt{16-9z^2}}{3}=\frac13+\frac38z^2+O(z^4).
+$$
+
+在共同单位半径和速率下，直达 S 弧时间 $\arccos r$ 有相同的纯标定阈值。两个可能最接近的时间对的间隔为
+
+$$
+A_+=2\arctan u_- -2\arcsin\frac{u_+}{2\sqrt{1+u_+^2}},
+\qquad A_-=\arccos r_1(t_+)-\arccos r_2(t_+).
+$$
+
+由于 $\arccos$ 的导数绝对值至少为一，中间三对的时间间隔仍大于 $13/100$。接触前，两端的间隔分别以 $2u_-$ 与 $2G_{12}$ 为上界。锐角时间的加性半径为 $A_+/2$，带符号时间的加性半径为 $\min(A_+,A_-)/2$。在 $\tau=0$，锐角值域内的导数绝对值严格较大，故锐角时间间隔大于负端。在 $\tau_{\rm endpoint}$ 时锐角时间间隔为零。导数界 $-A_+'>4z/5$、$|A_-'|\le6z^2$ 给出其间唯一切换点 $\tau_\times^{\rm arc}$。第一界已由 $2\arctan u_-$ 一项给出，第二界来自 $t_+'\le4z^2$ 与负端范围内的 $|(\arccos)'(r)|\le2$。
+
+由 $A_+/z=2/(1+\tau)-1/(1-\tau)+O(z^2)$ 及 $A_-=O(z^2)$，切换与接触点均趋于 $1/3$。在其间有 $-A_+'\sim27z/8$，切换点的 $A_-\sim9\sqrt3\,z^2/16$，故
+
+$$
+\tau_{\rm endpoint}-\tau_\times^{\rm arc}\sim\frac{\sqrt3}{12\gamma}.
+$$
+
+同一六支带符号端点的终点标架角在 $\gamma^{-2}$ 阶的纯标定误差下失去分离。仅保留锐角端点时，标架角允许的相对标定误差趋于一。S 弧时间的共同正比例系数会乘到两种直达时间半径上。 [端点与 S 弧复算](../replay/two-coarsenings-clock-and-frame.py)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

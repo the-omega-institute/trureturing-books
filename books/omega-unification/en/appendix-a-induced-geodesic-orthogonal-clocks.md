@@ -366,6 +366,38 @@ $$
 
 Indeed $F_1(u)=4\arctan(u/\sqrt3)$ and $F_1(u)-F_2(u)=2u^3/\sqrt3+O(u^5)$. The two shifted arguments give $D''(\tau)=(24z^3-48z\tau)/\sqrt3+O(z^5)$ uniformly on $\tau=O(z^2)$. Using $\tau_{\rm signed}\sim z^2/4$ with relative error $O(z^2)$ and $D(0)\sim2z^3/\sqrt3$ with the same error order, the normalized second derivative in $p$ is $(12-6p)z^4/16+O(z^6)$. Integrating against the zero-endpoint Green function gives the displayed correction and the factor $p(1-p)$ in the remainder. For sufficiently high calibration, the straight-line tolerance overestimates the true interior radius. [Transition and curvature replay](../replay/two-coarsenings-clock-and-frame.py)
 
+### Direct endpoint and constant-speed S-arc calibration {#ou-native-two-corner-endpoint-calibration}
+
+Keep the same uncertain heights and write $t_-=(1-u_+^2)/(1+u_+^2)$ and $t_+=(1-u_-^2)/(1+u_-^2)$. For $\tau\le1/2$ one has $t_-\ge195/197$. The six signed endpoint overlaps in increasing order are
+
+$$
+(r_1,\ldots,r_6)=\left(\frac{t-3}{4},-\frac t2,\frac t4-Q,\frac t4+Q,t,\frac{t+3}{4}\right),
+\qquad Q=\frac{2+5t}{4(1+2t)}.
+$$
+
+All increase in $t$ except $r_2$. Since $1/2<Q<3/5$, $t_-\ge195/197$ and $r_4\le5/6$, the three interior adjacent gaps exceed $13/100$. The first overlap gap is $G_{12}=3(1-t_+)/4$ and the last is $G_{56}=G_{12}+(t_--t_+)/4$. Thus both the three acute and the six signed overlap sets have sharp additive radius $G_{56}/2$ before contact. Equating $r_6(t_-)$ and $r_5(t_+)$ gives $(1+\tau)^2-4(1-\tau)^2=3z^2$ and the unique pure calibration cutoff
+
+$$
+\tau_{\rm endpoint}=\frac{5-\sqrt{16-9z^2}}{3}=\frac13+\frac38z^2+O(z^4).
+$$
+
+At common unit radius and speed, the direct S-arc time $\arccos r$ has the same pure calibration cutoff. Its two potentially closest time pairs have gaps
+
+$$
+A_+=2\arctan u_- -2\arcsin\frac{u_+}{2\sqrt{1+u_+^2}},
+\qquad A_-=\arccos r_1(t_+)-\arccos r_2(t_+).
+$$
+
+The three interior time gaps remain above $13/100$ because the derivative modulus of $\arccos$ is at least one. Before contact the end gaps are bounded by $2u_-$ and $2G_{12}$, respectively. The acute additive time radius is $A_+/2$, and the signed radius is $\min(A_+,A_-)/2$. At $\tau=0$ the acute time gap is larger than the negative one by the strict difference of the derivative moduli at their ranges. At $\tau_{\rm endpoint}$ the acute gap vanishes. The derivative bounds $-A_+'>4z/5$ and $|A_-'|\le6z^2$ give a unique intervening switch $\tau_\times^{\rm arc}$. The first bound follows already from the $2\arctan u_-$ term, and the second from $t_+'\le4z^2$ and $|(\arccos)'(r)|\le2$ on the negative range.
+
+Both switch and contact tend to $1/3$, from $A_+/z=2/(1+\tau)-1/(1-\tau)+O(z^2)$ and $A_-=O(z^2)$. Between them $-A_+'\sim27z/8$, while at the switch $A_-\sim9\sqrt3\,z^2/16$. Therefore
+
+$$
+\tau_{\rm endpoint}-\tau_\times^{\rm arc}\sim\frac{\sqrt3}{12\gamma}.
+$$
+
+The angle of the terminal frame in the same six signed branches exhausts its pure calibration allowance at order $\gamma^{-2}$. Its acute-only counterpart permits relative calibration error tending to one. A common positive S-arc time scale multiplies both direct time radii. [Direct endpoint and S-arc replay](../replay/two-coarsenings-clock-and-frame.py)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
