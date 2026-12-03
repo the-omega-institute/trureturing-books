@@ -113,6 +113,20 @@ $$
 
 若至少一个 $\omega_i$ 无理，则 $\Delta(\epsilon)$ 随噪声趋零而趋零，故精确标定唯一。若全有理，则共同分母给出精确对数周期歧义。若已有丢番图下界 $\lambda_k\ge c k^{-1/d}$，优化上式给出 $\epsilon^{d/(d+1)}$。同时丢番图逼近给出匹配的通用下界，因为可取 $k\lesssim\epsilon^{-d/(d+1)}$ 且 $\lambda_k\lesssim\epsilon^{1/(d+1)}$。
 
+## 固定的复合段数能消去相对噪声的对数损失吗？ {#ou-observed-clock-critical-repeat-library}
+
+`ARGUED`。保持 $C^{1,\alpha}$ 标定先验，固定一个含两段在内的有限段数表 $\{q_i\}_{i=1}^d$。每个原始输入 $y$ 的读数误差至多为 $\epsilon y^b$。当 $b=1$ 时，即使能完整读取表内每种复合映射，最坏均匀标定误差仍为 $\Theta(\epsilon\log(1/\epsilon))$。当 $b>1$ 时，误差为 $\Theta(\epsilon)$。若总共只读 $T$ 次，在这两个量级上各加 $T^{-1-\alpha}$。所有常数允许依赖固定段数表。上界直接使用两段的[完整读数](#ou-observed-clock-scale-dependent-doubling)或[分带网格](#ou-observed-clock-finite-scale-dependent-doubling)。
+
+对 $b=1$，每个等长段数在对数坐标中对应一次平移。频率可以随精度改变，使这些平移同时接近整周期。设 $\tau=\epsilon^{1/(2\alpha)}$、$L=\log_2(1/\tau)$、$Q=\lceil L\rceil$。在 $d$ 维单位环面上，用 $Q^d$ 个等边长小盒划分 $Q^d+1$ 个点 $j(\log_2 q_i)_{i=1}^d$，其中 $0\le j\le Q^d$。同盒两点的下标差给出 $1\le k\le Q^d$，且所有 $\|k\log_2 q_i\|_{\mathbb R/\mathbb Z}\le 1/Q$。取上文临界倍增构造中的光滑函数 $\chi_1$，将恒等标定扰动为 $H(y)=y+g(y)$，其中 $g(0)=0$，并在 $y>0$ 时令
+$$
+g(y)=c\epsilon y\chi_1(\log_2(y/\tau))\sin(2\pi k\log_2 y).
+$$
+扰动在 $y\le\tau$ 时为零，且 $g(1)=0$。直接微分给出 $|g'|\le Cc\epsilon(1+L)(1+k)$ 及 $|g''|\le Cc\epsilon(1+L)(1+k)^2/\tau$。相距至多 $\tau$ 的两点用二阶导数估计，相距更远的两点用一阶导数估计。因此 $[g']_\alpha\le Cc\epsilon(1+L)(1+k)^2\tau^{-\alpha}=o(1)$，标定满足先验。正弦在 $[1/2,1]$ 内取到 $1$，该处的扰动至少为 $c\epsilon(L-1)/2$。
+
+若 $0<y\le1/q_i$，把 $g(q_i y)-q_i g(y)$ 除以 $c\epsilon q_i y$。其中斜坡因子的变化至多为 $C\log_2 q_i$，正弦因子的变化至多为 $2\pi/Q$，斜坡的大小至多为 $C(1+L)$。因而绝对复合缺差至多为 $C_i c\epsilon y$。由于 $H(q_i y)\le1$，截断 $q_i H(y)$ 只会减小这项缺差。若 $y>1/q_i$，恒等标定的输出已经饱和。由单调性，另一标定在截断前离饱和的正缺口至多为 $y=1/q_i$ 处的缺差。再用 $H^{-1}$ 的 Lipschitz 界并取足够小的固定 $c$，每种段数的两个原始输出都相差至多 $2\epsilon y$。取输出中点，两种标定便有共同的完整读数。
+
+若 $b>1$，改用幅度为 $c\epsilon$、支撑在 $(1/4,3/8)$ 的固定光滑凸起。任何受影响的输入都有 $y\ge1/(4\max_i q_i)$，故足够小的 $c$ 使所有原始读数差至多为 $2\epsilon y^b$，再次得到同读数下界。有限预算时，用恒等标定运行查询过程，把每个输入与输出都作标记。连同两端点，标记之间有长度至少 $1/(2T+1)$ 的间隙。在其内部放置符合先验的光滑凸起，幅度取间隙长度的 $1+\alpha$ 次幂乘以一个足够小的固定常数。该扰动固定每个已查询输入和输出，因而完整保留自适应记录。这给出独立的预算下界。
+
 ## 能否按噪声水平选择复合段数？ {#ou-observed-clock-adapted-repeat-counts}
 
 `ARGUED`。保留倍增报告，并读取一个二幂基准段数 $m_0$ 与 $d$ 个额外整数段数 $m_i$。允许段数随误差上界 $\epsilon$ 选择。取段数与 $\epsilon^{-1}$ 同阶，可使最坏标定误差达到 $\Theta(\epsilon^{d/(d+1)})$，且界的常数不随段数增大。若要求额外段数均为素数，则以经典黎曼猜想为输入，段数与 $\epsilon^{-2}\log^4(1/\epsilon)$ 同阶也达到相同误差。
