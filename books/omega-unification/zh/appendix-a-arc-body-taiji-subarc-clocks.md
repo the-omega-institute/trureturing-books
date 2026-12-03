@@ -466,6 +466,42 @@ $s$ 的二阶项来自两对同轴腿，四阶项用到 $IJIJ=-1$。若相邻两
 
 重叠误差最小值为 $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$。钟差最小值除以 $\kappa$ 为 $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$。以经典黎曼猜想为输入，对临界线正零点高度 $\gamma$ 取 $\alpha=2\arctan(1/(2\gamma))$，两种归一化误差的首项都是 $2/\gamma^2$。这里读的是水平升举在总空间中的重叠。太极 S 弧的恒速计时依照其指定的弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [太极 S 弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
 
+### 登记坐标水平门能实现哪些急角直角连接？ {#ou-coordinate-native-horizontal-right-joins}
+
+`ARGUED` 固定一个登记纯虚坐标轴 $K$ 作 Hopf 投影 $q\mapsto qK\bar q$，每腿使用一枚[双侧原生门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)。急角水平两腿在实数中可实现等角对 $(\pi/4,\pi/4)$，或反向视为同一对的六个异角对。有理射影起点，包括共整壳起点，无法实现其中任何一对。
+
+将角长为 $\alpha_i$ 的腿写成右乘 $X_i=\cos\alpha_i+\sin\alpha_i A_i$，记 $v_i=\tan(\alpha_i/2)\in(0,1)$。门 $L_iq\bar R_i$ 的原生旋子标量为 $1/2$。依次选急角代表后，有效左旋子的标量为 $\ell_i/2$，其中 $\ell_i=\pm1$。在 $\bar qL_iq=X_iR_i$ 中取 $L_i$ 为有效旋子，比较标量给出右旋子选择的水平坐标带号和，正号时为 $-v_i$，负号时为 $1/v_i$。直角连接的水平轴是 $A=xI+yJ$ 与 $B=\tau(-yI+xJ)$，其中 $\tau=\pm1$、$IJ=K$。两轴可取的绝对坐标和均为 $|x+y|,|x-y|$，其平方和为 2。有效同号强制等角。因为 $v^2+1/v^2>2$，有效异号要求异角。
+
+等角时记 $w=v^2$，转动登记坐标使 $R_1=(1+I+J+\epsilon K)/2$。$R_2$ 的两个水平符号必须为 $(-\tau,\tau)$，竖直符号记为 $\eta$。两个有效符号都为正时，记 $z=x-y$，则 $z^2=2-w$。$X_1X_2R_2R_1$ 的标量必须等于两个有效左旋子乘积的标量，其值为
+
+$$
+\begin{cases}
+2w(1-w)/(1+w)^2,&\eta=\epsilon,\ \tau\epsilon=+1,\\
+4w/(1+w)^2,&\eta=\epsilon,\ \tau\epsilon=-1,\\
+\frac12+v(1-w)(v-\epsilon z)/(1+w)^2,&\eta=-\epsilon .
+\end{cases}
+$$
+
+第一式严格在零与 $1/2$ 之间。第三式在零与一之间，且与 $1/2$ 有非零偏差。为界定偏差，比较 $2\sqrt w(1-w)\sqrt{2-w}$ 与 $1+3w^2$。后者较大，因为两平方之差是 $(1-4w)^2+w^2(13w^2-16w+10)>0$。第二式只有在 $w=3-2\sqrt2$ 时取赫维茨标量 $1/2$，对应 $\alpha=\pi/4$。双负有效符号时 $w\ge1/2$ 且 $z^2=2-1/w$。将两个 $X_i$ 同时反号，等于表中把 $v,z$ 换成 $1/v,-z$。三式分别落在 $(-1/2,0)$、$(1/2,1)$、$(0,1/2)$。末式用到 $v|z|=\sqrt{2w-1}<1$ 与 $(1-w)(1+v|z|)/(1+w)^2<4/9$。
+
+异角时必要的话反向，使正有效符号在前。记 $v=v_1$、$c=1-v^2$、$u=\sqrt{1-c^2}$、$t=c^2$、$D=4-t$。可取的两种绝对和给出 $v_2=1/\sqrt{1+c}$。选择坐标朝向使 $x+y=-v$、$x-y>0$。于是 $R_1=(1+I+J+\epsilon K)/2$、$R_2=(1+\tau I+\tau J+\eta K)/2$。乘出标量与允许值如下。
+
+| $\tau$ | $(\epsilon,\eta)$ | 乘积标量 | 允许参数 |
+| --- | --- | --- | --- |
+| $+$ | $++$ | $-(4u+5t)/(2D)$ | 无 |
+| $+$ | $--$ | $(4u-5t)/(2D)$ | $u=1/3$ 或 $u=(\sqrt{29}-2)/5$ |
+| $+$ | $+-$ | $-2c(u+c)/D$ | $t=(28-8\sqrt2)/41$ |
+| $+$ | $-+$ | $2c(u-c)/D$ | $t=(28+8\sqrt2)/41$ 或 $t=1/2$ |
+| $-$ | $++$ | $(4u+t)/(2D)$ | 无 |
+| $-$ | $--$ | $(t-4u)/(2D)$ | $u=\sqrt5-2$ |
+| $-$ | 异号 | $t/D$ | 无 |
+
+各行都在 $(-1,1/2)$。第一行用 $4u+7t\le53/7<8$ 和 $u>1-t$ 可压到 $-1/2$ 以下。第二行随 $u$ 从 $-5/6$ 严格增至 $1/2$，在所列值取 $-1/2$ 与零。第三、四行取 $-1/2$ 的方程分别为 $4cu=4-5t$ 与 $4cu=5t-4$。平方给出 $41t^2-56t+16=0$，按右侧的符号选相应的根。第四行也在 $c=u$ 时取零。末三行在 $(-1/2,1/2)$，只有第六行取零，方程为 $1-u^2=4u$。
+
+所列实数情形都可实现。记 $U_1=X_1R_1$、$U_2=X_1X_2R_2\bar X_1$。它们的标量是指定的有效标量，乘积标量把虚部内积确定为 $1/4$ 或 $-1/4$。具有所需标量的带号原生左旋子对可以取得这两个值。分别由两组虚部构造有向正交架，可用同一旋转对齐两对向量。取该旋转的单位四元数提升作为起点。等角时可取 $\tau=+1$、$\epsilon=\eta=-1$。
+
+各异角情形中的 $c$ 都是无理数，正号腿的重叠为 $c/(2-c)$。等角重叠为 $1/\sqrt2$。有理射影起点与有理正交门给出的重叠必为有理数，选择急角符号后也一样。以经典 RH 为条件，本书的第一个正零点高度大于 $14$，故每条实际 Cayley 腿的 $v_i<1/28$。这强制两个有效符号都为正，因而要求已被排除的 $\pi/4$。[素数窗口零点证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
+
 ### 原生门词的短角障碍 {#ou-native-short-horizontal-affine}
 
 从 $q_0=1$ 出发依次右乘前四个因子，把 $q_i-q_0$（$1\le i\le4$）在 $1,I,J,IJ$ 中的坐标排成行列式。代入 $s^2=1-a^2$ 后，$\sigma_3=\sigma_4=+1$ 时为 $-2(1-a)^3(1+a)^3$，两号相反时为 $2a(1-a)^3(1+a)^2$，两号均负时为 $2(1-a)^4(1+a)^2$。对于正急角，这三式均不为零。因此五个端点仿射张成 $\mathbb R^4$。
