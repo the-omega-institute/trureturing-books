@@ -777,7 +777,7 @@ $$
 
 <a id="mirror-arc-octant-angular-clock-common-slope"></a>
 
-**遮住前两对零点以后，钟计数的平均斜率和波动怎样变化？** `ARGUED` 对[两对零点的八次角权](appendix-a-complementary-calibration-design.md#mirror-arc-octant-positive-angular-two-nulls)，线性基准仍为 $X/\pi$。事实上，取任意固定、均值为一、有界变差的偶周期角权 $w$（周期 $2\pi$）。记 $C_w(X)$ 为既约分母不超过 $X$ 的正边界钟之加权和。则
+**遮住前两对零点以后，钟计数的平均斜率和波动怎样变化？** `ARGUED` 对[两对零点的八次角权](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-two-nulls)，线性基准仍为 $X/\pi$。事实上，取任意固定、均值为一、有界变差的偶周期角权 $w$（周期 $2\pi$）。记 $C_w(X)$ 为既约分母不超过 $X$ 的正边界钟之加权和。则
 
 $$
 C_w(X)=X/\pi+O\!\left((\|w\|_\infty+\operatorname{Var}(w))\sqrt X\log(2X)\right),\qquad X\ge2 .
@@ -796,7 +796,7 @@ $$
 
 <a id="mirror-arc-rational-angular-frame-averages"></a>
 
-**把观察标架转几次再作正权平均，能保证读回等权钟计数吗？** `MODEL` 保持有理边界点不动，将角响应 $w(4\alpha)$ 的探测器转过物理角 $\delta_j$，记录 $w(4\alpha-4\delta_j)$。容许权函数整体的标定初相未知。要求对每个均值为一、次数至多为 $d$ 的角响应，以及每个方向，都以同一组非负读数权恢复常数一。于是逐点恢复的等权计数也恢复了[被角向选择消去的零点信号](appendix-a-complementary-calibration-design.md#mirror-arc-octant-positive-angular-two-nulls)。
+**把观察标架转几次再作正权平均，能保证读回等权钟计数吗？** `MODEL` 保持有理边界点不动，将角响应 $w(4\alpha)$ 的探测器转过物理角 $\delta_j$，记录 $w(4\alpha-4\delta_j)$。容许权函数整体的标定初相未知。要求对每个均值为一、次数至多为 $d$ 的角响应，以及每个方向，都以同一组非负读数权恢复常数一。于是逐点恢复的等权计数也恢复了[被角向选择消去的零点信号](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-two-nulls)。
 
 `ARGUED` 记不同的有效节点为 $z_j=e^{4i\delta_j}$，正权为 $b_j$。判据是 $\sum b_j=1$ 且 $\sum b_jz_j^k=0$ 对 $1\le k\le d$ 成立。充分性来自有限傅里叶展开；必要性只需用带任意初相的非负测试权 $1+\cos(k\theta+\beta)$。负频率由共轭恢复。对任意实旋转角，最少需要 $d+1$ 次。事实上，函数 $1,z,\ldots,z^d$ 在该离散测度中有单位 Gram 矩阵，所以至少要有 $d+1$ 个节点；均匀正多边形达到此数。
 
@@ -839,7 +839,7 @@ $$
 
 <a id="mirror-arc-hexagram-prime-lapse-calibration"></a>
 
-**若 [§38.18 的六十四卦门](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours)能到达的每只静止钟都同速，还能漏掉哪一片空间？** `MODEL` 在[正交光程无法测出共形钟速的模型](appendix-a-complementary-calibration-design.md#mirror-arc-orthogonal-light-conformal-clock-rates)中，取
+**若 [§38.18 的六十四卦门](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours)能到达的每只静止钟都同速，还能漏掉哪一片空间？** `MODEL` 在[正交光程无法测出共形钟速的模型](appendix-a-native-transverse-probe-resolution.md#mirror-arc-orthogonal-light-conformal-clock-rates)中，取
 
 $$
 V(n)=1+\eta n_1n_2n_3,\qquad |\eta|\le1 .
@@ -927,7 +927,7 @@ $$
 
 <a id="mirror-arc-conformal-wave-propagation-and-cut"></a>
 
-**若传播在观察者的中间切面上拼接，共形钟速会被计算两次吗？** `MODEL` 在[正交光程实验](appendix-a-complementary-calibration-design.md#mirror-arc-orthogonal-light-conformal-clock-rates)的三维时空 $g=V^2\bar g$ 上另设一台波动仪器。这次选无质量、共形耦合的标量场，$P_g=\Box_g-R_g/8$，$R_g$ 表示标量曲率。用推迟基本解表示脉冲响应，核按源处的时空体积元归一化。背景是无边界的全局双曲圆球柱，$V$ 为与时间无关的光滑正函数。该方程指定了相干传播的动力学。[共形标量场与推迟解的方法](https://arxiv.org/abs/0806.0803)
+**若传播在观察者的中间切面上拼接，共形钟速会被计算两次吗？** `MODEL` 在[正交光程实验](appendix-a-native-transverse-probe-resolution.md#mirror-arc-orthogonal-light-conformal-clock-rates)的三维时空 $g=V^2\bar g$ 上另设一台波动仪器。这次选无质量、共形耦合的标量场，$P_g=\Box_g-R_g/8$，$R_g$ 表示标量曲率。用推迟基本解表示脉冲响应，核按源处的时空体积元归一化。背景是无边界的全局双曲圆球柱，$V$ 为与时间无关的光滑正函数。该方程指定了相干传播的动力学。[共形标量场与推迟解的方法](https://arxiv.org/abs/0806.0803)
 
 `ARGUED` 写 $f=\log V$，以下内积和微分先按 $\bar g$ 取。由三维变换式 $\Box_g\phi=V^{-2}(\bar\Box\phi+\langle df,d\phi\rangle)$ 及 $R_g=V^{-2}(\bar R-4\bar\Box f-2\langle df,df\rangle)$，对乘积微分可得 $P_g(V^{-1/2}\psi)=V^{-5/2}P_{\bar g}\psi$。两度规有同样的因果支撑，体积元则乘 $V^3$，所以推迟核满足分布恒等式
 

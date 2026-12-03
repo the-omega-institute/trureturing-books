@@ -777,7 +777,7 @@ Even an adaptive choice of the second setting requires three readings in the wor
 
 <a id="mirror-arc-octant-angular-clock-common-slope"></a>
 
-**What happens to the mean slope and the oscillation after two pairs of poles have been hidden?** `ARGUED` For the [degree-eight weight cancelling two pairs](appendix-a-complementary-calibration-design.md#mirror-arc-octant-positive-angular-two-nulls), the linear baseline remains $X/\pi$. More generally, take any fixed even $2\pi$-periodic weight $w$ of mean one and bounded variation. Let $C_w(X)$ count the positive boundary clocks up to reduced denominator $X$, weighted by direction. Then
+**What happens to the mean slope and the oscillation after two pairs of poles have been hidden?** `ARGUED` For the [degree-eight weight cancelling two pairs](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-two-nulls), the linear baseline remains $X/\pi$. More generally, take any fixed even $2\pi$-periodic weight $w$ of mean one and bounded variation. Let $C_w(X)$ count the positive boundary clocks up to reduced denominator $X$, weighted by direction. Then
 
 $$
 C_w(X)=X/\pi+O\!\left((\|w\|_\infty+\operatorname{Var}(w))\sqrt X\log(2X)\right),\qquad X\ge2 .
@@ -796,7 +796,7 @@ The argument uses continuation along the real half-line $s>1/4$. The pole at $s=
 
 <a id="mirror-arc-rational-angular-frame-averages"></a>
 
-**How many positive-weight frame settings guarantee recovery of the unweighted clock count?** `MODEL` Keep the rational boundary points fixed and rotate the detector through physical angles $\delta_j$ so that it reads $w(4\alpha-4\delta_j)$. Allow an unknown common initial alignment. Require one nonnegative average to recover the constant one for every mean-one angular response of degree at most $d$, at every direction. Recovering the unweighted count point by point also restores the [spectral signal hidden by angular selection](appendix-a-complementary-calibration-design.md#mirror-arc-octant-positive-angular-two-nulls).
+**How many positive-weight frame settings guarantee recovery of the unweighted clock count?** `MODEL` Keep the rational boundary points fixed and rotate the detector through physical angles $\delta_j$ so that it reads $w(4\alpha-4\delta_j)$. Allow an unknown common initial alignment. Require one nonnegative average to recover the constant one for every mean-one angular response of degree at most $d$, at every direction. Recovering the unweighted count point by point also restores the [spectral signal hidden by angular selection](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-two-nulls).
 
 `ARGUED` Write $z_j=e^{4i\delta_j}$ for the distinct effective nodes and $b_j$ for their positive weights. The criterion is $\sum b_j=1$ and $\sum b_jz_j^k=0$ for $1\le k\le d$. A finite Fourier expansion proves sufficiency. For necessity use the nonnegative tests $1+\cos(k\theta+\beta)$ at arbitrary phase. Conjugation gives the negative moments. With unrestricted real rotation angles, $d+1$ settings are necessary and sufficient. The functions $1,z,\ldots,z^d$ have identity Gram matrix for the discrete measure, hence need at least $d+1$ nodes. A uniform regular polygon attains the bound.
 
@@ -839,7 +839,7 @@ For the upper bound, place $2d+1$ equally spaced effective nodes on the unit cir
 
 <a id="mirror-arc-hexagram-prime-lapse-calibration"></a>
 
-**If all stationary clocks reached by the [64 hexagram gates of §38.18](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours) run at the same rate, which spatial variation can the experiment miss?** `MODEL` In the [spacetime with conformal clock freedom](appendix-a-complementary-calibration-design.md#mirror-arc-orthogonal-light-conformal-clock-rates), take
+**If all stationary clocks reached by the [64 hexagram gates of §38.18](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours) run at the same rate, which spatial variation can the experiment miss?** `MODEL` In the [spacetime with conformal clock freedom](appendix-a-native-transverse-probe-resolution.md#mirror-arc-orthogonal-light-conformal-clock-rates), take
 
 $$
 V(n)=1+\eta n_1n_2n_3,\qquad |\eta|\le1 .
@@ -927,7 +927,7 @@ From the repository root, run `python3 books/omega-unification/replay/two-gate-c
 
 <a id="mirror-arc-conformal-wave-propagation-and-cut"></a>
 
-**Does composing propagation across an observer's intermediate slice count the conformal clock rate twice?** `MODEL` Add a wave probe to the three-dimensional spacetime $g=V^2\bar g$ of the [orthogonal light experiment](appendix-a-complementary-calibration-design.md#mirror-arc-orthogonal-light-conformal-clock-rates). Use a massless conformally coupled scalar with $P_g=\Box_g-R_g/8$, where $R_g$ is scalar curvature. The pulse response is the retarded fundamental solution with kernel normalized against spacetime volume at the source. The background is the globally hyperbolic spherical cylinder without boundary, and $V$ is smooth, positive and stationary. This equation specifies the coherent propagation dynamics. [Conformal scalar fields and retarded solutions](https://arxiv.org/abs/0806.0803)
+**Does composing propagation across an observer's intermediate slice count the conformal clock rate twice?** `MODEL` Add a wave probe to the three-dimensional spacetime $g=V^2\bar g$ of the [orthogonal light experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-orthogonal-light-conformal-clock-rates). Use a massless conformally coupled scalar with $P_g=\Box_g-R_g/8$, where $R_g$ is scalar curvature. The pulse response is the retarded fundamental solution with kernel normalized against spacetime volume at the source. The background is the globally hyperbolic spherical cylinder without boundary, and $V$ is smooth, positive and stationary. This equation specifies the coherent propagation dynamics. [Conformal scalar fields and retarded solutions](https://arxiv.org/abs/0806.0803)
 
 `ARGUED` Write $f=\log V$ and initially take inner products and derivatives with $\bar g$. The three-dimensional transformation laws are $\Box_g\phi=V^{-2}(\bar\Box\phi+\langle df,d\phi\rangle)$ and $R_g=V^{-2}(\bar R-4\bar\Box f-2\langle df,df\rangle)$. Differentiating the product gives $P_g(V^{-1/2}\psi)=V^{-5/2}P_{\bar g}\psi$. The metrics have the same causal support and their volumes differ by $V^3$, giving the distributional identity for retarded kernels
 
