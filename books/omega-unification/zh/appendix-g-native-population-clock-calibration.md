@@ -479,3 +479,108 @@ $$
 - <a id="mirror-arc-all-bilateral-native-right-turn-reunions"></a> [放开左右三爻相同的限制，64 个地址中哪些门对能在 $S^3$ 上直角重逢？](appendix-g-native-population-clock-calibration.md#four-turn-gates-all-bilateral-native-right-turn-reunions)
 
 - <a id="mirror-arc-native-suffix-traces-compose"></a> [同端点、同钟而末标架不同的两条路，拼接同一个卦门后还能怎样比较？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-suffix-traces-compose)
+
+## 时钟精度、分母与向量矩
+
+<a id="mirror-arc-rational-equal-speed-approach"></a>
+
+**在两路已经精确同钟的条件下，有理起点能否让两个方向也逐段等速？** `MODEL` 取[四拍双侧实验](#four-turn-gates-all-bilateral-native-right-turn-reunions)中只在右侧反转全部符号的门对。令 $A$ 左右三爻均为 $(+++)$，$B$ 左侧为 $(+++)$、右侧为 $(---)$。写 $\ell=r=(1,1,1)$、$R_qr=qrq^{-1}$，每拍时长 $D$，取 $\mu=\pi/(3\sqrt3D)$。在起点 $q$ 上，两轴速率分别是 $v_A=\mu|\ell-R_qr|$ 和 $v_B=\mu|\ell+R_qr|$。两门字各用两拍走每一轴，所以当两轴速度都小于一时，它们有完全相同的总固有时。另一个实验读数是 $\left|v_B^2-v_A^2\right|=4\mu^2|\ell\cdot R_qr|$。
+
+`ARGUED` 若 $q$ 的坐标均为有理数，设 $R_qr=(x,y,z)/d$ 是最简公分母表示。平方范数为三，即 $x^2+y^2+z^2=3d^2$。模四考察，若 $d$ 偶，则三个分子都偶，违背最简性。因此 $d$ 奇，且三个分子都奇。于是 $\ell\cdot R_qr$ 的分子也是奇数，精确等速不可能。若 $q$ 的最简公分母为 $H$，四元数共轭给出 $d\mid H^2$，故平方速差至少为 $4\mu^2/H^2$。例如 $q=(-2-2i+k)/3$ 满足 $\ell\cdot R_qr=-1/9$，达到这个界。
+
+有理制备仍能任意逼近等速。对正整数 $n$ 写 $Q+P\sqrt3=(2+\sqrt3)^n$，则 $Q^2-3P^2=1$。令
+
+$$
+H=Q^2+P^2,\qquad q=(Q^2-P^2+2PQk)/H .
+$$
+
+$P,Q$ 互素且奇偶不同，所以该单位旋子的公分母恰为 $H$。绕 $k$ 的旋转给出
+
+$$
+\ell\cdot R_qr=\frac{(3Q^2-P^2)(Q^2-3P^2)}{H^2}=\frac{2H+1}{H^2}.
+$$
+
+随 $n$ 增大，平方速差趋零。族内两切向始终非零且正交。这里精确实现的是端点与两路总计时等价，只能逼近的是两轴的局部等速。
+
+<a id="mirror-arc-axial-rational-height-sharp-law"></a>
+
+**沿一条固定坐标轴调节起点，局部等速的精度要付出多少分母？** `ARGUED` 沿用[右侧三爻反转实验](#mirror-arc-rational-equal-speed-approach)，把初态限制为围绕 $k$ 轴的有理单位旋子 $q=(a+bk)/H$。取 $H>0$ 为最小公分母，于是 $a^2+b^2=H^2$。用两条轴向速度的平方差定义无量纲读数 $E=|v_B^2-v_A^2|/(4\mu^2)$。转轴保留 $k$ 分量，在赤道平面上的旋转余弦为 $(a^2-b^2)/H^2$，给出
+
+$$
+E=\left|1+2\frac{a^2-b^2}{H^2}\right|=\frac{|4a^2-H^2|}{H^2}\ \ge\ \frac{2H-1}{H^2}.
+$$
+
+本原勾股三元组的斜边 $H$ 为奇数，两个直角边有一个为零时也成立。因此偶数 $2|a|$ 与 $H$ 至少相差一。小于 $H$ 时，它的平方最大为 $(H-1)^2$，大于 $H$ 时，平方最小为 $(H+1)^2$。两侧较小的平方差正是 $2H-1$。
+
+无穷多个分母能取等。令 $Q+P\sqrt3=(2+\sqrt3)^{2m+1}$，$m\ge0$。二项式展开给出 $Q\equiv2\pmod3$。取 $a=(Q-2)/3$、$b=P$、$H=2a+1$。将 $Q^2-3P^2=1$ 代入可得 $b^2=3a^2+4a+1$，从而 $a^2+b^2=H^2$。又因 $\gcd(a,H)=1$，$H$ 确为最小分母。前两个非平凡初态为 $(8+15k)/17$ 与 $(120+209k)/241$。所以在该固定轴的全部有理制备中，随分母趋于无穷，$HE$ 的下极限恰为 $2$。该精度限制作用于局部速度读数，两条四拍路线在每次实验中的端点和总钟读数仍然严格相合。
+
+<a id="measurement-arc-one-prime-speed-resolution-frequency"></a>
+
+**§30.6 的一条素数弧，能以多高的频率通过局部等速检测？** `MODEL` 在[固定转轴实验](#mirror-arc-axial-rational-height-sharp-law)中，只保留[§30.6 的范数五旋子](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md) $1+2k$。把其归一化后连用两次，得到单位旋子 $z=(-3+4k)/5$。第 $m$ 次实验从 $q_m=z^m$ 出发，$m=1,2,\ldots$。以 $E_m=|v_B^2-v_A^2|/(4\mu^2)$ 读取同一对四拍路线的局部速度差。若 $\alpha=\arg z$，则 $E_m=|1+2\cos(2m\alpha)|$。
+
+`ARGUED` 对检测阈值 $0\le e\le1$，通过检测的实验占有自然密度
+
+$$
+\lim_{N\to\infty}\frac{\#\{1\le m\le N:E_m\le e\}}{N}
+=\frac{\arccos((-1-e)/2)-\arccos((-1+e)/2)}{\pi}.
+$$
+
+在平面 $\mathbb Z[k]$ 上，$z=(1+2k)/(1-2k)$ 的分子与分母是互不相伴的高斯素数，因此 $z$ 的任意正整数次幂都不等于一。对任意非零整数 $h$，把 $z^{2hm}$ 从 $m=1$ 加到 $N$ 是公比异于一的有限几何级数，除以 $N$ 后趋于零。由圆周等分布判据，$2m\alpha$ 的极限分布均匀。阈值约束给出 $(-1-e)/2\le\cos(2m\alpha)\le(-1+e)/2$，两段圆弧的总长度除以整圆长度即得上式。$e$ 趋于零时，密度与 $2e/(\pi\sqrt3)$ 之比趋于一。每个正阈值都能被无穷多次达到；精确等速受有理起点的奇偶性排除。这里在固定轴轨道上按实验序号计频。
+
+<a id="measurement-arc-pell-sharp-full-rational-speed-gap"></a>
+
+**改变初始旋子的转轴，能在任意大的精度分母上达到局部速差的下界吗？** `ARGUED` 在[双侧反转门实验](#mirror-arc-rational-equal-speed-approach)中写 $\ell=(1,1,1)$、$q=(a+bi+cj+dk)/H$，$H>0$ 为最小公分母。定义带符号的读数 $F=\ell\cdot R_q\ell$。两段速度平方之差的绝对值为 $4\mu^2|F|$。用 $a^2+b^2+c^2+d^2=H^2$ 展开共轭，有
+
+$$
+H^2 F=6a^2+2(b+c+d)^2-3H^2 .
+$$
+
+已有奇偶性下界 $|F|\ge1/H^2$。当分子绝对值为一时，模三余数为 $2(b+c+d)^2$，故只能取 $-1$。
+
+下面构造无穷多种取等的分母。从 $(s,H)=(1,1)$ 出发，迭代 $(s,H)\mapsto(5s+6H,4s+5H)$。直接展开可见 $2s^2-3H^2=-1$ 保持不变，$H$ 为严格递增的奇数。取 $S=\pm s$ 使 $S\equiv1\pmod3$，并令
+
+$$
+z=(S-1)/3,\qquad x+y=(2S+1)/3,\qquad x-y=H .
+$$
+
+右侧给出的和与差均为奇数，所以 $x,y,z$ 为整数。它们的和为 $S$，平方和为 $H^2/2+(2S^2+1)/6=H^2$。若有公共素因子同时整除 $H,x,y,z$，它也整除 $H,S$，这与 Pell 恒等式矛盾。因此纯单位旋子 $q=(xi+yj+zk)/H$ 的最小分母就是 $H$，代入首式精确给出 $F=-1/H^2$。开头的两个非平凡起点是 $(i-8j-4k)/9$ 与 $(81i-8j+36k)/89$。沿这族制备 $H^2|F|$ 恒等于一，固定坐标轴制备则有[一阶精度下限](#mirror-arc-axial-rational-height-sharp-law)。共同拍长取 $D>2\pi/3$ 时，两条四拍路线在每个起点都有同一端点和同一总固有时。
+
+<a id="measurement-arc-rational-height-prime-obstruction"></a>
+
+**能达到 $1/H^2$ 的分母有无穷多个，哪些分母一定错过？** `ARGUED` 在[有理旋子速差实验](#measurement-arc-pell-sharp-full-rational-speed-gap)中，设 $H$ 为奇数，$s=b+c+d$，记 $N=H^2F$。则
+
+$$
+s^2+3a^2=(3H^2+N)/2,\qquad N\equiv3\ \text{或}\ 11\pmod{12}.
+$$
+
+模四结论来自四个分子恰有一个奇数，所以 $a,s$ 的奇偶性相反；模三有 $N\equiv2s^2$。对任意奇素数 $p\equiv2\pmod3$，若 $p\mid s^2+3a^2$，则 $p$ 同时整除 $a,s$。否则 $s/a$ 在模 $p$ 下给出 $-3$ 的平方根，$(-1+s/a)/2$ 将是非平凡三次单位根，与 $3\nmid(p-1)$ 矛盾。因此右侧出现这种素数的一次赋值就排除该 $N$。
+
+取 $N=-1$、$p=11$。奇分母 $H\equiv\pm2\pmod{11}$ 时分子 $3H^2-1$ 被 11 整除。每一类有 11 个模 121 的提升，因为导数 $6H$ 模 11 非零，其中恰有一个被 $121$ 整除。故在全部奇数分母中，至少 $20/121$ 的自然相对密度由此一条规则排除取等。
+
+例如 $H=13$ 时，绝对值小于 11 的容许分子只有 $-1,3,-9$。相应右侧分别是 $253=11\cdot23$、$255=3\cdot5\cdot17$、$249=3\cdot83$，均含上述类型的一次素因子。取 $(a,b,c,d)=(-9,-6,-4,6)$，平方和为 $169$，最小分母为 $13$，得到 $N=11$。所以此分母的最小归一化速差恰为 $11/169$。
+
+<a id="measurement-arc-native-clock-spectrum-height-doubling"></a>
+
+**把起点的最小分母从奇数 $h$ 翻倍，能获得新的局部钟读数吗？** `ARGUED` 沿用[双侧反转实验](#measurement-arc-pell-sharp-full-rational-speed-gap)的带符号读数 $F(q)=\ell\cdot(q\ell q^{-1})$，其中 $\ell=i+j+k$。令 $\mathcal F_H$ 为最小分母恰为 $H$ 的所有有理单位旋子的 $F$ 值集合。对每个奇数 $h$ 都有
+
+$$
+\mathcal F_{2h}=\mathcal F_h .
+$$
+
+取原生 Hurwitz 单位 $t=(1+i+j+k)/2$。它与 $\ell$ 可交换，因此右乘 $t$ 或 $\bar t$ 保留完整向量 $q\ell q^{-1}$。若 $q=(a+bi+cj+dk)/h$，四个整数的平方和等于奇数平方，模四可知恰有一个为奇数。将 $qt$ 写到分母 $2h$ 上，四个分子各为这四个数的带符号和，均为奇数。若某个整除 $h$ 的奇素数整除全部新分子，右乘共轭并清去二的幂，旧分子也均被它整除，违背最小分母。因此 $qt$ 恰有高度 $2h$。
+
+反过来，设 $q$ 最小分母为偶数 $H$。四个分子模四的平方和为零，最小性迫使它们全为奇数；模八再知 $H=2h$ 且 $h$ 为奇数。把 $qt,q\bar t$ 都写到分母 $4h$ 上。对第一组，标量分子为 $a-b-c-d$，其余三个与它的差依次为 $2(b+c),2(c+d),2(b+d)$，均被四整除。又有 $qt+q\bar t=q$，所以第二组每一项与第一组对应项之和为原奇分子的两倍。两组中恰有一组的四个分子全被四整除。所得旋子最小分母恰为 $h$，因为再出现的公因子只能是一个奇素因子，而逆乘保轴单位后它也会约去原始分母。这种简并由旋子制备的对称性决定。沿 Pell 取等族，分母为 $2h$ 时可达到的最小绝对读数同样是 $1/h^2$。
+
+<a id="measurement-arc-octant-prime-fourth-clock-measure"></a>
+
+**三个正交切口的八个方向在长期采样中等频，能确定起点制备分布吗？** `MODEL` 在[单条范数五弧的实验](#measurement-arc-one-prime-speed-resolution-frequency)中加上[§30.7 的八分体切割](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)。对每个正整数 $m\le N$，为固定的一对路线各取四个起点 $q=h z^m$，$h=1,i,j,k$；四个起点等权。对全部 $4N$ 次制备取平均，再令 $N\to\infty$。取单位半径和单位光速，所有制备共用拍长 $D>2\pi/3$，所以两段速度都小于一。记 $\ell=(1,1,1)$、$X=R_q\ell$，局部速差的无量纲读数为 $E=|\ell\cdot X|$。另一组按 $S^3$ 上归一化 Haar 测度制备起点。
+
+`ARGUED` 第一组的 $X$ 总在高度 $+1,-1$ 的两条纬圈上。固定 $h$ 后，绕轴的素数旋转使平面角等分布。四个 $h$ 保留或翻转坐标符号，两个保留高度，两个翻转高度，因此极限分布可写作 $X=(\sqrt2\cos\phi,\sqrt2\sin\phi,\epsilon)$，其中 $\phi$ 均匀、$\epsilon=\pm1$ 各半且独立。Haar 组的 $X$ 均匀覆盖半径 $\sqrt3$ 的整球面。两组都在每个开八分体给出 $1/8$ 的权重，并满足 $\mathbb E[XX^{\mathsf T}]=I_3$。
+
+在每拍内分别测得速度后，由两段速度平方之差计算 $E$。纬圈上的 $E$ 与 $|1+2\cos\phi|$ 同分布，利用 $\mathbb E[\cos^2\phi]=1/2$、$\mathbb E[\cos^4\phi]=3/8$ 及奇次矩消失，得 $\mathbb E[E^4]=19$。在均匀球面上，等厚球带面积相同，因此沿 $\ell$ 的有符号投影 $\ell\cdot X$ 均匀分布于 $[-3,3]$，有 $\mathbb E[E^4]=81/5$。四次矩相差 $14/5$。所以八分体的极限频率和二阶矩只能约束起点制备在 $X$ 上诱导的分布。即使用每条路线累计的固有时也能检验这个差别。每条路线在两种速度下各走两拍，平方速度的无序对为 $\{\mu^2(6-2E),\mu^2(6+2E)\}$，故同一制备下两条路线的总钟读数都为
+
+$$
+\tau(E)=2D\bigl(\sqrt{1-\mu^2(6-2E)}+\sqrt{1-\mu^2(6+2E)}\bigr).
+$$
+
+在 $0<E\le3$ 上，第一项的导数为正且绝对值比第二项的负导数小，因此 $\tau$ 在 $[0,3]$ 上严格递减。两种制备有不同的 $E$ 分布，故也有不同的总钟读数分布。
