@@ -400,23 +400,10 @@ $$
 
 ## 一次与两次正交的有向旋量读数
 
-<a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a>
+沿八分球的同一条根边比较一步与两步，端点可以用保持定向的标架对齐。带符号的旋量还记录拼接次数的奇偶。
 
-**同一原生门走一次与走两次，换观测角能对齐多少路径信息？** `MODEL / ARGUED` 取 §38.18 的等卦门 $C(h)=u h\bar u$，$u=(1+\mathbf i+\mathbf j+\mathbf k)/2$。在固定基上 $C$ 顺次把 $\mathbf i,\mathbf j,\mathbf k$ 循环置换，固定标量。对[根边输入](#mirror-arc-octant-native-hurwitz-bright-floor) $g=x+y\mathbf i$，一次与两次分别到达 $x+y\mathbf j$ 和 $x+y\mathbf k$。两者的标量强度同为 $x^2$，共同坐标系内的欧氏内积为 $x^2$，故射影重叠（欧氏内积的平方）为 $x^4$。例如 $(x,y)=(3/5,4/5)$ 给出 $81/625$。若外钟为单门分配一拍、为两门各分配半拍，则外部经过时间相等。这一时间表需单独给定。[《量子几何》§38.18.3 双侧门原定义](https://github.com/the-omega-institute/trureturing-books/blob/e0fa824cf815d4315a0159c20b2ba1c3524b0fe2/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L247)
-
-允许保持定向的有理正交标尺 $T$ 固定实轴与 $\mathbf i$，并把 $\mathbf j\mapsto\mathbf k,\ \mathbf k\mapsto-\mathbf j$，便能在整条根边上满足 $Tg=g$ 和 $T(Cg)=C^2g$。加入下一次拼接时，$T(C^2g)=x-y\mathbf j$，而 $(C^2)^2Tg=x+y\mathbf j$。对上面的有理输入，这两个端点的射影方向也不同。原生双侧门的任何字若逐点固定实轴与 $\mathbf i$，则它由一个与 $\mathbf i$ 交换的 Hurwitz 单位作共轭，只有 $\pm1,\pm\mathbf i$ 可选。这些操作都把 $\mathbf j$ 保持在同一直线上，达不到 $T$ 的单次端点校准。
-
-若要求同一线性正交标尺 $J$ 逐点固定输入面，即 $J(1)=1$ 且 $J(\mathbf i)=\mathbf i$，并对任意拼接满足 $JC=C^2J$，取实基逐项计算迫使 $J\mathbf j=\mathbf k,\ J\mathbf k=\mathbf j$。这个交换保持范数，行列式为 $-1$，并且确实对任意拼接成立。因此允许观测标尺翻转定向与否，给出了可检验的差别。同一标量切片、同一外部计时、单个端点的重新校准、对全部路径字的统一校准在这个模型中各有明确条件。
-
-<a id="mirror-arc-octant-one-two-signed-spinor-witness"></a>
-
-**把翻向标尺带到旋量层后，一次门与两次门的符号还相同吗？** `MODEL / ARGUED` 沿用[固定输入面、交换 $\mathbf j,\mathbf k$ 的标尺](#mirror-arc-octant-one-two-cyclic-frame-orientation) $J$ 和基本旋子 $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$。在三维虚部上，$J$ 与 $-J$ 对旋转群给出相同的共轭作用。后者是绕 $\mathbf j-\mathbf k$ 轴的半转，可用有理四元数 $n=\mathbf j-\mathbf k$ 实现 $S(h)=nhn^{-1}$，其中 $n^{-1}=(-\mathbf j+\mathbf k)/2$。这里的 $S$ 给旋转标尺间的变换提供了保持单位元的旋量表示。
-
-$S$ 把虚向量 $\mathbf i+\mathbf j+\mathbf k$ 变为其负，因而 $S(u)=\bar u$。由直接相乘可得 $u^3=-1,\ u^6=1$。若每步固定用同一带符号旋子 $u$ 实现 $C$，则对任意 $m\ge0$， $S(u^m)=u^{-m}=(-1)^m\,u^{2m}$。
-
-旋转端点的比较对所有 $m$ 都通过；带符号路径在奇数次拼接时相差负号。最短的共同投影闭环取 $m=3$，两路带符号端点为 $-1,+1$。这给 §30.8 的旋量闭环讨论一对具体的有理旋子字。
-
-普通的重叠平方会消去这个符号。若另设一个相位锁定、已知为单位元的等幅参考臂，并规定亮端口为 $\|(1+h)/2\|^2=(1+\Re h)/2$，则 $m=1$ 时两路读数为 $3/4,1/4$，$m=3$ 时为 $0,1$。此读数要求保留相对符号与参考臂。若只观测共轭作用或射影方向，则两路已在 $J$ 标定下对齐。
+- <a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a>[固定输入面的标架](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-one-two-cyclic-frame-orientation-detail)
+- <a id="mirror-arc-octant-one-two-signed-spinor-witness"></a>[带参考臂的旋量符号](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-one-two-signed-spinor-witness-detail)
 
 ## 标架重置与父球面上的输运
 
