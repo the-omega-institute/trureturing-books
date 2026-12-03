@@ -1,6 +1,6 @@
 # M.8 Complete error certificates for rational Nyman directions {#sec-appm-nyman-direction-certificates}
 
-[Shared-kernel positivity](appendix-m-nyman-kernel-positivity.md) determines exact worst energies on finite error sets, but the actual direction also depends on the truncated Gram matrix. First put both into one budget: recompute rational midpoints for eight, nine and ten functions, use finitely many continuum kernel certificates for the smaller cutoffs, and control the entire infinite tail by an inverse sandwich. Each construction starts at its first invertible cutoff. The final eleven-function example exposes a different limit: the kernel remains positive, yet the enclosure allows the full direction quadratic to exceed one. The anchor error set must then be tightened; refining the Gram tail alone is insufficient.
+[Shared-kernel positivity](appendix-m-nyman-kernel-positivity.md) determines exact worst energies on finite error sets, but the actual direction also depends on the truncated Gram matrix. First put both into one budget: recompute rational midpoints for eight, nine and ten functions, use finitely many continuum kernel certificates for the smaller cutoffs, and control the entire infinite tail by an inverse sandwich. Each construction starts at its first invertible cutoff. The eleven-function example further separates an enclosure obstruction from actual direction error: a broad enclosure allows the full direction quadratic to exceed one; tightening the new denominator's reciprocal bounds and recomputing the midpoint, together with finite Gram blocks and an inverse sandwich, bounds the actual squared error below $3579/4000$ from the first invertible cutoff onward. The twelve-function extension shows that even when an added function leaves the residue period unchanged, the rational midpoint must still be recomputed; the same method gives a squared-error bound of $143767/160000<9/10$ at every invertible cutoff.
 
 All new calculations here are **manual derivations, not separately checked by Lean**. Retain $P_k=1+x+\cdots+x^{k-1}$, $R_k=\sum_{j=1}^{k-1}(j/k)x^{j-1}$, $S_7=P_3P_4P_5(1-x+x^2)P_7$, and the logarithmic kernel $K(x)=(\int_0^1x^s\,ds-x)/(1-x)$, with endpoint values $K(0)=0$ and $K(1)=1/2$. The seven-function reciprocal products $H_7^\pm$ retain their explicit factor definitions from the preceding section. Each new denominator factor is added below while both midpoint and width are recomputed.
 
@@ -517,7 +517,7 @@ $$
 
 One omitted cell repairs the failing sufficient budget without changing the midpoint or asserting positivity of every later kernel. The eight-, nine- and ten-function target directions differ, so their constants do not form a monotone improvement of one error and supply no sequence tending to zero as the function count grows. This remains a manual direction-error certificate in a fixed ten-function space; it proves neither Nyman density nor zero simplicity and does not give an independent RH route.
 
-## M.8.4 Eleven functions: an enclosure obstruction despite a positive kernel {#sec-appm-nyman-k11-enclosure-obstruction}
+## M.8.4 Eleven functions: an enclosure obstruction and its repair {#sec-appm-nyman-k11-enclosure-obstruction}
 
 **Distinguish the actual error from errors allowed by the enclosure (manual derivation, not formalized).** In the ten-function example, retaining one omitted cell repaired the sufficient budget. The following obstruction is different: a specified eleven-function enclosure contains an endpoint that fails the target even with the full infinite Gram matrix. This endpoint is merely a vector in a relaxed set; it does not establish that the actual Nyman direction error exceeds one.
 
@@ -661,3 +661,279 @@ $$
 These strict comparisons use only the specified rational polynomial integrals, finite Gram sums and positive definite linear solves. Alternatively, take the rational variational witness $z=L_{256}u$: the inequalities $u^{\top}A^{-1}u\ge2z^{\top}u-z^{\top}Az\ge u^{\top}L_{256}u$ give the same lower bound without numerically inverting the infinite matrix. Two exact algorithms, power-basis integration with direct inversion and rational Newton integration with positive LDL decomposition, give the same twenty moments, Bernstein minimum, $E_{11}$ and $\ell_{\mathrm{rob}}$. These are two recomputation methods, not independent review or Lean verification.
 
 Therefore $\sup_{e\in\mathcal C}\mathcal F_{11}(e)>1.30312>1$. This disproves a direction budget below one throughout this specified enclosure; adding any number of exact Gram cells cannot make that universal statement true. The allowed anchor set must change, for example through tighter reciprocal bounds or by retaining more logarithmic-kernel correlations. The endpoint $u$ has not been identified with the true $q$; this argument leaves undetermined whether the actual value $\mathcal F_{11}(q-\widehat q)$ is below one. This local obstruction does not refute Nyman density or decide zero simplicity or an independent RH proof.
+
+**Tighten the reciprocal and recompute the midpoint.** The obstruction concerns the fixed midpoint and error set above. Keep $S_{11},Q,A_M,A,q$ unchanged and replace only the reciprocal enclosure for $P_{11}$; superscript $\sharp$ distinguishes the new rational inputs. Retain $z_{11}=1-P_{11}/11$, but put
+
+$$
+\begin{aligned}
+h_{11}^{-,\sharp}&=(1+z_{11}+z_{11}^2+z_{11}^3)/11,\\
+h_{11}^{+,\sharp}&=h_{11}^{-,\sharp}+z_{11}^4,\\
+P_{11}h_{11}^{-,\sharp}&=1-z_{11}^4,&
+P_{11}h_{11}^{+,\sharp}-1&=(P_{11}-1)z_{11}^4\ge0.
+\end{aligned}
+$$
+
+Since $0\le z_{11}<1$ and $P_{11}\ge1$, these are positive lower and upper reciprocal bounds. The other eight factors retain their explicit bounds above. Multiplying the nine new lower and upper bounds gives $H^{-,\sharp},H^{+,\sharp}$, so
+
+$$
+\begin{aligned}
+0<H^{-,\sharp}&\le1/S_{11}\le H^{+,\sharp},\\
+D^\sharp&=(H^{+,\sharp}-xH^{-,\sharp})/4,&
+m^\sharp&=(H^{+,\sharp}+xH^{-,\sharp})/4,\\
+b^\sharp&=\int_0^1D^\sharp Q\,dx,&
+\widehat q^\sharp&=\int_0^1m^\sharp Q\,dx,\\
+\mathcal C^\sharp&=\left\{\int_0^1D^\sharp Q\xi\,dx:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+The bounds $x/2\le K\le1/2$ place the actual error $e^\sharp=q-\widehat q^\sharp\in\mathcal C^\sharp$. Both $D^\sharp,m^\sharp$ now have degree $102$, and the twenty moment integrands have degree at most $142$. Monomial integration completely specifies the new rational midpoint and width; the broad enclosure's midpoint and solve vectors cannot be reused. Define
+
+$$
+y_M^\sharp=\mathsf J_M\widehat q^\sharp,\qquad
+r_M^\sharp=e_1-Z_0y_M^\sharp\qquad(M\ge11).
+$$
+
+**Combine anchor error and the Gram tail in one identity.** Put $T_M=A-A_M$. Since $A_My_M^\sharp=\widehat q^\sharp$, the actual direction-error expansion above becomes
+
+$$
+\begin{aligned}
+\lVert Tr_M^\sharp-w_*\rVert_2^2
+&=(e^\sharp-T_My_M^\sharp)^{\top}A^{-1}
+   (e^\sharp-T_My_M^\sharp)\\
+&\le(e^\sharp)^{\top}\mathsf J_Me^\sharp
+ +(y_M^\sharp)^{\top}T_My_M^\sharp.
+\end{aligned}
+$$
+
+This bound requires no matrix commutation. Indeed, the quadratic on the left is the supremum over $z$ of $2z^{\top}(e^\sharp-T_My_M^\sharp)-z^{\top}Az$. Split $A=A_M+T_M$: the first part is at most $(e^\sharp)^{\top}\mathsf J_Me^\sharp$, and the second is
+
+$$
+-2z^{\top}T_My_M^\sharp-z^{\top}T_Mz
+=(y_M^\sharp)^{\top}T_My_M^\sharp
+ -(z+y_M^\sharp)^{\top}T_M(z+y_M^\sharp),
+$$
+
+which gives the inequality because $T_M\succeq0$. The algebraic bound holds for any error vector; substituting the true $e^\sharp$ gives the claim about the actual synthesized direction.
+
+**Two continuum kernel certificates suffice.** Reuse the Bernstein matrix $Z$ above and set
+
+$$
+\begin{aligned}
+H_M&=Z^{\top}\mathsf J_MZ,&
+E_M^\sharp&=(b^\sharp)^{\top}\mathsf J_Mb^\sharp,\\
+\min_{i,j}(H_{11})_{ij}&=2,&
+\min_{i,j}(H_{128})_{ij}&>\frac{37}{20},\\
+\frac{64831}{100000}&<E_{11}^\sharp<\frac{64832}{100000}<\frac{13}{20},\\
+\frac{57421}{100000}&<E_{128}^\sharp<\frac{57422}{100000}<\frac35.
+\end{aligned}
+$$
+
+These are strict comparisons of finite rational matrices and polynomial moments. The Bernstein basis is nonnegative and sums to one, so the two coefficient minima prove strict kernel positivity throughout $[0,1]^2$, without sampling. The same Fubini argument as for the broad enclosure gives
+
+$$
+\max_{e\in\mathcal C^\sharp}e^{\top}\mathsf J_Ne=E_N^\sharp
+\qquad(N=11,128).
+$$
+
+Since $D^\sharp>0$ on $[0,1)$, equality again occurs only at the two constant-sign endpoints $\pm b^\sharp$. Kernel positivity need not be checked at each intervening cutoff: inverse order gives $\mathsf J_M\preceq\mathsf J_{11}$ for $M\ge11$, and $\mathsf J_M\preceq\mathsf J_{128}$ for $M\ge128$. These are PSD orders, not entrywise comparisons.
+
+**Retain the full finite Gram block at earlier cutoffs.** For $11\le M\le127$ put
+
+$$
+C_M=E_{11}^\sharp
+ +(y_M^\sharp)^{\top}(A_{256}-A_M)y_M^\sharp
+ +\frac B{256}\lVert y_M^\sharp\rVert^2.
+$$
+
+The bound $0\preceq A-A_{256}\preceq(B/256)I$ makes $C_M$ an upper bound for the actual squared error. Finite Gram sums and the exact rank-one recurrence
+
+$$
+\mathsf J_{m+1}=\mathsf J_m-
+ \frac{\mathsf J_mv_mv_m^{\top}\mathsf J_m}
+ {m(m+1)+v_m^{\top}\mathsf J_mv_m}.
+$$
+
+give all the comparisons. The denominator is strictly positive. Starting at $m=11$, exact comparison of each rational $C_M$ gives the table; every bound holds for each integer in its range.
+
+| Cutoff range | Strict upper bound for $C_M$ |
+| --- | --- |
+| $M=11$ | $169/200$ |
+| $M=12$ | $219/250$ |
+| $13\le M\le15$ | $83/100$ |
+| $16\le M\le31$ | $4/5$ |
+| $32\le M\le63$ | $73/100$ |
+| $64\le M\le127$ | $7/10$ |
+
+Among all $117$ cutoffs the unique largest budget is $C_{12}$, with $87519/100000<C_{12}<87520/100000$. This locates the peak of the sufficient budget, not of the actual direction error, and does not assert monotonicity. The actual squared error is therefore below $219/250$ at every one of these cutoffs.
+
+**One inverse sandwich handles the infinite tail.** Set
+
+$$
+\begin{aligned}
+L&=(A_{2048}+(B/2048)I)^{-1},&
+\mathcal D&=\mathsf J_{128}-L,\\
+\Delta_M&=\mathsf J_{128}-\mathsf J_M,&
+0&\preceq\Delta_M\preceq\mathcal D\qquad(M\ge128).
+\end{aligned}
+$$
+
+The final line follows from $L\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{128}$. Finite rational arithmetic gives
+
+$$
+\lVert y_{128}^\sharp\rVert^2<\left(\frac54\right)^2,\qquad
+\operatorname{tr}\mathcal D<115,\qquad
+(\widehat q^\sharp)^{\top}\mathcal D\widehat q^\sharp<\frac{23}{2000}.
+$$
+
+For any PSD matrix $\Delta$, one has $\Delta^2\preceq(\operatorname{tr}\Delta)\Delta$. Hence
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q^\sharp\rVert^2
+&\le(\operatorname{tr}\mathcal D)
+ (\widehat q^\sharp)^{\top}\mathcal D\widehat q^\sharp
+ <115\cdot\frac{23}{2000}=\left(\frac{23}{20}\right)^2,\\
+\lVert y_M^\sharp\rVert
+&\le\lVert y_{128}^\sharp\rVert
+ +\lVert\Delta_M\widehat q^\sharp\rVert
+ <\frac54+\frac{23}{20}=\frac{12}{5}.
+\end{aligned}
+$$
+
+Combining the two continuum kernel certificates, the actual-error identity and the Gram tail bound, every $M\ge128$ satisfies
+
+$$
+\begin{aligned}
+\lVert Tr_M^\sharp-w_*\rVert_2^2
+&<\frac35+\frac{131}{20M}\left(\frac{12}{5}\right)^2\\
+&\le\frac35+\frac{131}{20\cdot128}\left(\frac{12}{5}\right)^2
+ =\frac{3579}{4000}<\frac9{10},
+\end{aligned}
+$$
+
+using $B<131/20$. Together with $219/250<3579/4000$ in the finite table, this proves the actual squared direction-error bound at every integer $M\ge11$.
+
+The finite comparisons were recomputed by two exact algorithms: power-basis integration, Gaussian inversion and rank-one updates; and rational Newton integration, independent polynomial interpolation and positive LDL decomposition. They checked all twenty moments, both Bernstein kernels, the $117$ finite budgets and the three sandwich quantities, with exact zero residuals for the linear solves. These are two methods by one worker, not independent review or Lean verification. The broad-enclosure obstruction remains valid for its original midpoint and uncertainty set; this construction gives a complete precision guarantee for a different rational midpoint. It concerns a fixed eleven-function space and does not prove density as the function count grows, zero simplicity or completion of an independent RH route.
+
+## M.8.5 Twelve functions: the same period still needs new anchors {#sec-appm-nyman-k12-composite-direction}
+
+**A composite-denominator extension (manual derivation, not formalized).** The eleven-function repair connects reciprocal accuracy to the actual direction budget. Adding the twelfth function introduces a cyclotomic factor without increasing the residue period, but changes the shared enclosure and linear system. This subsection reuses the variational bound, finite Gram blocks and inverse-order argument above, specifying all rational inputs and comparisons needed for this extension.
+
+Now extend the function indices of $T,a,Z_0,H_0$ to $1\le k\le12$ and the coordinates of $v_j,Q,q$ to $2\le k\le12$, and redefine $A_M,A,\mathsf J_M,q$ by the same formulas. The first invertible cutoff is $M=12$: if $\sum_{j=1}^{11}c_jv_j=0$, coordinate $k=12$ gives $\sum_jjc_j=0$, and the other coordinates give $\sum_j\lfloor j/k\rfloor c_j=0$. Descending from $k=11$ to $2$ forces $c_{11}=\cdots=c_2=0$, and then $c_1=0$. For $M<12$, the rank is at most $M-1<11$. The same tail bound becomes
+
+$$
+B=\sum_{k=2}^{12}\left(\frac{k-1}{k}\right)^2
+ =\frac{1130860421}{153679680}<\frac{184}{25},\qquad
+0\preceq A-A_N\preceq\frac BN I\quad(N\ge12).
+$$
+
+**The new factor and twenty-two explicit rational moments.** Set
+
+$$
+\begin{aligned}
+F_{12}&=1-x^2+x^4,&S_{12}&=S_{11}F_{12}=\prod_{d=2}^{12}\Phi_d,\\
+Q_k&=R_kS_{12}/P_k\quad(2\le k\le12),&
+q&=\int_0^1\frac{QK}{S_{12}}\,dx.
+\end{aligned}
+$$
+
+Since $12\mid27720$, the period remains $27720$ and $P_{27720}/S_{12}$ is a polynomial; the same period cancellation proves the anchor formula. The degree of $S_{12}$ is $45$, and every $Q_k$ has degree $44$ and is strictly positive on $[0,1]$. Take
+
+$$
+\begin{aligned}
+z_{12}&=x^2(1-x^2)\in[0,1/4],&F_{12}&=1-z_{12}\ge3/4,\\
+h_{12}^-&=1+z_{12},&h_{12}^+&=1+z_{12}+\tfrac43z_{12}^2,\\
+H_{12}^-&=H^{-,\sharp}h_{12}^-,&
+H_{12}^+&=H^{+,\sharp}h_{12}^+.
+\end{aligned}
+$$
+
+The identity $1/(1-z)-(1+z)=z^2/(1-z)$ proves the new reciprocal bounds. Here $H^{\pm,\sharp}$ is exactly the repaired nine-factor product from the previous subsection, including the cubic lower bound and fourth-power remainder for $P_{11}$. Thus $0<H_{12}^-\le1/S_{12}\le H_{12}^+$. Define
+
+$$
+\begin{aligned}
+D_{12}&=(H_{12}^+-xH_{12}^-)/4,&
+m_{12}&=(H_{12}^++xH_{12}^-)/4,\\
+b_{12}&=\int_0^1D_{12}Q\,dx,&
+\widehat q_{12}&=\int_0^1m_{12}Q\,dx,\\
+\mathcal C_{12}&=\left\{\int_0^1D_{12}Q\xi\,dx:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+The bounds $x/2\le K\le1/2$ place the actual error $e=q-\widehat q_{12}$ in $\mathcal C_{12}$. Both $D_{12},m_{12}$ have degree $110$, and the twenty-two moment integrands have degree at most $154$; integrating each monomial by $\int_0^1x^n\,dx=1/(n+1)$ specifies every input. The true ratios for old coordinates remain $Q_k/S_{12}=R_k/P_k$, but the new enclosure does not preserve that cancellation, so solve anew
+
+$$
+y_M=\mathsf J_M\widehat q_{12},\qquad r_M=e_1-Z_0y_M,\qquad
+w_*=T(e_1-Z_0A^{-1}q).
+$$
+
+These directions share the tail $1/t$ for $t>1$; endpoints do not affect the integrals. The preceding strict-convexity and completing-square arguments do not depend on dimension. They give the same minimum direction and actual error bound here:
+
+$$
+\lVert Tr_M-w_*\rVert_2^2
+\le e^{\top}\mathsf J_Me+y_M^{\top}(A-A_M)y_M.
+$$
+
+**Two kernels and one finite Gram block.** Write $Q=U(1,x,\ldots,x^{44})^{\top}$, use the degree-$44$ Bernstein basis, set $\mathcal R_{ki}=\binom{i}{k}/\binom{44}{k}$ for $k\le i$ and zero otherwise, and take $Z=U\mathcal R$. Finite rational computation gives
+
+$$
+\begin{aligned}
+H_M&=Z^{\top}\mathsf J_MZ,&E_M&=b_{12}^{\top}\mathsf J_Mb_{12},\\
+\min_{i,j}(H_{12})_{ij}&=2,&\min_{i,j}(H_{128})_{ij}&>\frac{37}{20},\\
+\frac{64563}{100000}&<E_{12}<\frac{64564}{100000}<\frac{13}{20},\\
+\frac{58000}{100000}&<E_{128}<\frac{58001}{100000}<\frac{581}{1000}.
+\end{aligned}
+$$
+
+The Bernstein coefficients certify kernel positivity on the entire square. Fubini gives $\max_{e\in\mathcal C_{12}}e^{\top}\mathsf J_Ne=E_N$ for $N=12,128$, attained at the endpoints $\pm b_{12}$. Other cutoffs use inverse order alone, without point sampling or entrywise monotonicity of inverse matrices.
+
+For every $12\le M\le127$, retain the entire Gram block through $A_{512}$ to obtain
+
+$$
+\begin{aligned}
+\lVert Tr_M-w_*\rVert_2^2&<C_M,\\
+C_M&=\frac{13}{20}+y_M^{\top}(A_{512}-A_M)y_M
+ +\frac B{512}\lVert y_M\rVert^2<\frac{21}{25},\\
+\frac{83967}{100000}&<C_{12}<\frac{83968}{100000}.
+\end{aligned}
+$$
+
+Here $\mathsf J_M\preceq\mathsf J_{12}$ bounds the shared error, and the preceding rank-one recurrence compares all $116$ rational budgets. The unique largest budget is $C_{12}$; this identifies neither a maximum of the actual error nor monotone behavior.
+
+**One sandwich covers every larger cutoff.** Now take
+
+$$
+\begin{aligned}
+L&=(A_{4096}+(B/4096)I)^{-1},&\mathcal D&=\mathsf J_{128}-L,\\
+\Delta_M&=\mathsf J_{128}-\mathsf J_M,&
+0&\preceq\Delta_M\preceq\mathcal D\quad(M\ge128),\\
+\lVert y_{128}\rVert^2&<\left(\frac{51}{40}\right)^2,&
+\operatorname{tr}\mathcal D&<116,&
+\widehat q_{12}^{\top}\mathcal D\widehat q_{12}&<\frac{99}{10000}.
+\end{aligned}
+$$
+
+Using $\Delta_M^2\preceq(\operatorname{tr}\Delta_M)\Delta_M$ and these inverse-order bounds gives
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q_{12}\rVert^2
+&<116\cdot\frac{99}{10000}<\left(\frac{43}{40}\right)^2,\\
+\lVert y_M\rVert&<\frac{51}{40}+\frac{43}{40}=\frac{47}{20}.
+\end{aligned}
+$$
+
+Combining $\mathsf J_M\preceq\mathsf J_{128}$, the shared-error bound and the Gram tail bound, every $M\ge128$ satisfies
+
+$$
+\begin{aligned}
+\lVert Tr_M-w_*\rVert_2^2
+&<\frac{581}{1000}+\frac{184}{25M}\left(\frac{47}{20}\right)^2\\
+&\le\frac{581}{1000}+\frac{184}{25\cdot128}\left(\frac{47}{20}\right)^2
+ =\frac{143767}{160000}<\frac9{10}.
+\end{aligned}
+$$
+
+The finite bound $21/25<143767/160000$ extends this actual squared-direction-error guarantee to every integer $M\ge12$. Two exact algorithms checked all twenty-two moments, both kernels, all $116$ finite budgets and the three sandwich quantities, with exactly zero solve residuals: monomial integration with Gaussian inversion and rank-one updates; and $155$-node rational Newton integration with polynomial interpolation and positive LDL solves. These remain two methods used by the same worker, not independent review or Lean verification. The broad eleven-function enclosure obstruction still concerns its original midpoint and error set. This construction treats the fixed twelve-function space; it does not prove density as the dimension grows, zero simplicity, or completion of an independent RH route.

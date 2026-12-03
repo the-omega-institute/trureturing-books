@@ -405,6 +405,190 @@ def verify_memory_clock():
     print("Error for either bit after 948 turns at scale 5000:", long_error.str(16))
 
 
+def verify_transport_reset():
+    """Reset the transverse tangent before 17 ticks at each sampled log phase."""
+    # Each positive detour selects an arc (left, right] in initial phase.
+    ticks = 17
+    endpoints = []
+    for step in range(1, ticks + 1):
+        for point, jump in (((1-step)*beta, 1), (arb(1)/2-step*beta, -1)):
+            endpoints.append((point-floor_certified(point), jump))
+    endpoints.sort(key=lambda pair: float(pair[0]))
+    assert endpoints[0][0] == 0 and endpoints[0][1] == 1
+    assert all(left[0] < right[0] and left[1] == -right[1]
+               for left, right in zip(endpoints, endpoints[1:]))
+    assert endpoints[-1][1] == -1
+
+    data = prime_power_sample(5000)
+    numbers = [n for n, _ in data]
+    length = [arb(0) for _ in range(4)]
+    weight = [arb(0) for _ in range(4)]
+    counts = [0] * 4
+    edges = [point for point, _ in endpoints] + [arb(1)]
+    for left, right in zip(edges, edges[1:]):
+        midpoint = (left + right)/2
+        detours = 0
+        for step in range(1, ticks + 1):
+            phase = midpoint + step*beta
+            phase -= floor_certified(phase)
+            detours += int(beta < phase <= arb(1)/2)
+        assert detours in (2, 3)
+        start, stop = [bisect_right(numbers, floor_certified(5000*(u*period).exp()))
+                       for u in (left, right)]
+        length[detours] += right-left
+        weight[detours] += sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+        counts[detours] += stop-start
+    assert counts == [0, 0, 19685, 19893]
+    share = weight[3]/sum(weight)
+    assert arb("0.510261102126") < share < arb("0.510261102127")
+    continuous = ticks*(arb(1)/2-beta)-2
+    assert (length[3]-continuous).contains(0)
+    print("17-step reset counts for the four tangent directions:", counts)
+    print("Three-detour weight and phase shares:", share.str(15), continuous.str(15))
+
+    scale = arb(10**12)
+    rate = constant*scale.log()**2/scale.sqrt()
+    total_error = rate*(2/period+1)
+    numerator_error = rate*(2*ticks/period+continuous)
+    assert total_error < 1
+    error = (numerator_error+continuous*total_error)/(1-total_error)
+    assert arb("0.00580793") < error < arb("0.00580794")
+    print("Bound on the three-detour share error at 10^12:", error.str(15))
+
+    even_denominator = 262624
+    displacement = abs(beta - arb(92553)/even_denominator)
+    central_share = 1 - even_denominator**2*displacement/2
+    assert arb("0.7600420010") < central_share < arb("0.7600420011")
+    print("Central phase share at the 262624-tick reset:", central_share.str(16))
+
+    # All native scalar overlaps use doubled integer coordinates.
+    raw = native_seed_outputs()
+    references = set(raw) | {tuple(-v for v in item) for item in raw}
+    assert len(references) == 24
+    assert all(len({r[2], r[3], -r[2], -r[3]}) <= 3 for r in references)
+    # The unrestricted analyzer (j+3k)/sqrt(10) has four equally spaced scores.
+    scores = sorted((1, 3, -1, -3))
+    assert all(right-left == 2 for left, right in zip(scores, scores[1:]))
+    assert 1**2 + 3**2 == 10
+
+
+def tangent_histograms(ticks):
+    """Visit every initial-phase cell, including its right endpoint."""
+    cuts = []
+    residues = [0] * 4
+    detours = 0
+    for step in range(1, ticks + 1):
+        for point, jump in (((1-step)*beta, 1), (arb(1)/2-step*beta, -1)):
+            cuts.append((point-floor_certified(point), step, jump))
+        phase = step*beta
+        phase -= floor_certified(phase)
+        # At initial phase zero, the very first arrival is on the excluded edge.
+        if step > 1:
+            if beta < phase < arb(1)/2:
+                detours += 1
+            else:
+                assert phase < beta or phase > arb(1)/2
+        residues[detours % 4] |= 1 << (step-1)
+
+    cuts.sort(key=lambda item: float(item[0]))
+    right_ends = [point for point, _, _ in cuts[1:]] + [arb(1)]
+    assert cuts[0][0] == 0 and cuts[0][1:] == (1, 1)
+    all_ticks = (1 << ticks)-1
+    original = residues.copy()
+    for (left, step, jump), right in zip(cuts, right_ends):
+        assert left < right
+        # Crossing this cut shifts the sheet at every time from 'step' onwards.
+        prefix = (1 << (step-1))-1
+        suffix = all_ticks ^ prefix
+        residues = [(residues[r] & prefix) | (residues[(r-jump) % 4] & suffix)
+                    for r in range(4)]
+        yield right, tuple(group.bit_count() for group in residues)
+    assert residues == original
+
+
+def verify_observation_window():
+    """Uniformly sample one of M consecutive observation times after a reset."""
+    for ticks, expected in [(64, Fraction(23, 64)), (256, Fraction(21, 128)),
+                            (1024, Fraction(79, 1024)), (4096, Fraction(231, 4096)),
+                            (16384, Fraction(351, 8192))]:
+        largest = 0
+        for _, histogram in tangent_histograms(ticks):
+            difference = sum(abs(4*n-ticks) for n in histogram)
+            largest = max(largest, difference)
+        distance = Fraction(largest, 8*ticks)
+        assert distance == expected
+        print(f"{ticks} equally likely observation times: maximum TV = {distance}")
+
+    ticks = 4096
+    scale = 5000
+    data = prime_power_sample(scale)
+    assert len(data) == 39578
+    numbers = [n for n, _ in data]
+    masses = [arb(0)] * 4
+    stop = 0
+    for right, counts in tangent_histograms(ticks):
+        start = stop
+        end = floor_certified(scale*(right*period).exp())
+        stop = bisect_right(numbers, end)
+        weight = sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+        for r in range(4):
+            masses[r] += counts[r]*weight
+    assert stop == len(data)
+    total = sum(masses)
+    shares = [mass/total for mass in masses]
+    distance = sum(abs(share-arb(1)/4) for share in shares)/2
+    assert arb("0.001097946492217") < distance < arb("0.001097946492219")
+    print("4096-tick window, prime-power shares at 5000:",
+          [share.str(15) for share in shares])
+    print("4096-tick window, prime-power TV:", distance.str(15))
+
+    # Condition on the two powers 5X and 25X, with X=5^6. Their weight ratio is 5:1.
+    # Their phases differ by a single clock tick. Count their two parities directly.
+    assert 2*beta < 1
+    first_counts = [0] * 4
+    moves = [0] * 4
+    sheets = [0, 0]
+    for tick in range(1, ticks+1):
+        for seed in (0, 1):
+            arrival = (tick+seed+1)*beta
+            arrival -= floor_certified(arrival)
+            if beta < arrival < arb(1)/2:
+                sheets[seed] = (sheets[seed]+1) % 4
+            else:
+                assert arrival < beta or arrival > arb(1)/2
+        first, second = sheets
+        first_counts[first] += 1
+        assert second in (first, (first+1) % 4)
+        moves[first] += int(first != second)
+    first_even = moves[0]+moves[2]
+    second_even = moves[1]+moves[3]
+    both_even = first_counts[0]+first_counts[2]-first_even
+    both_odd = first_counts[1]+first_counts[3]-second_even
+    assert (both_even, first_even, second_even, both_odd) == (1672, 303, 303, 1818)
+    agreeing = both_even+both_odd
+    for selected_second in (first_even, second_even):
+        fill = (Fraction(ticks, 6)-selected_second)/agreeing
+        assert 0 <= fill <= 1
+    minimum = Fraction(both_even, ticks)
+    maximum = Fraction(ticks-both_odd, ticks)
+    independent = Fraction(6*both_even + 5*first_even + second_even, 6*ticks)
+    print("Two prime powers, even outcomes (minimum, independent, maximum):",
+          minimum, independent, maximum)
+
+    # Every choice on the disagreement ticks leaves enough slack to fill the seed quota.
+    assert sum(moves) <= Fraction(ticks, 6) <= ticks-sum(moves)
+    largest = 0
+    for transfers in product(*[(0, count) for count in moves]):
+        counts = [first_counts[r]-transfers[r]+transfers[r-1] for r in range(4)]
+        largest = max(largest, sum(abs(4*count-ticks) for count in counts))
+    assert first_counts == [982, 1066, 993, 1055] and moves == [152, 152, 151, 151]
+    assert Fraction(largest, 8*ticks) == Fraction(47, 512)
+    print("Two prime powers, first-seed counts and directional disagreements:",
+          first_counts, moves)
+    print("Two prime powers, largest TV over all couplings:",
+          Fraction(largest, 8*ticks))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -418,9 +602,17 @@ if __name__ == "__main__":
                        help="check variable output lengths on the octant clock")
     modes.add_argument("--finite-memory", action="store_true",
                        help="check a stateful clock on the trajectory and at prime powers")
+    modes.add_argument("--transport-reset", action="store_true",
+                       help="check a transverse tangent reset before each prime-power sample")
+    modes.add_argument("--observation-window", action="store_true",
+                       help="check tangent shares over consecutive observation times")
     args = parser.parse_args()
     if args.native_references:
         verify_native_references()
+    elif args.observation_window:
+        verify_observation_window()
+    elif args.transport_reset:
+        verify_transport_reset()
     elif args.finite_memory:
         verify_memory_clock()
     elif args.block_clock:
