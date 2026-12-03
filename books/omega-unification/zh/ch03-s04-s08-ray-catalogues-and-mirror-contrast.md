@@ -955,6 +955,20 @@ $$
 
 下界可完全用整数复算。依次取 $1\le d\le147$、$0\le i<d$ 和 $i\le j\le\lfloor\sqrt{d^2-i^2}\rfloor$。只保留 $d^2-i^2-j^2=k^2$、$k>0$ 且 $\gcd(i,j,k,d)=1$ 的行，这恰好列出 $2279$ 个按坐标交换归并的离面有理点。再检查 $(ij)^2+(kd)^2$ 是否为完全平方 $m^2$；命中的 $85$ 行才有有理 $H$。按约分后的 $(m-ij)/d^2$ 分组，唯一包含多行的组是上述 $H=1/9$ 的两行。这一有限校验覆盖了所有更小分母。
 
+<a id="mirror-arc-two-rational-isochrones-read-primes"></a>
+
+**只切换两条严格等时的有理路径，能从端口计数读出哪项素数信号？** `MODEL` 使用[最小分母重合中的两条路线](#mirror-arc-first-rational-same-duration-pair)。它们的角长均为 $\arccos(-1/9)$。在相同角速度下走完正向中转路线，再沿直达弧返回，或反向走完整个闭路，两种制备有相同的总用时。暗端口概率分别为 $p_+=1/50$、$p_-=961/97682$。记 $\Delta=p_+-p_->0$，$\bar p=(p_++p_-)/2$。
+
+`ARGUED` 固定整数 $m\ge2$。按升序输入外部给定的正零点纵坐标 $\gamma_j$，计解析重数。置 $A_0=K_0=0$，更新 $A_j=A_{j-1}+(1+\cos(\gamma_j\log m))/2$、$K_j=\lfloor A_j+1/2\rfloor$。增量 $b_j=K_j-K_{j-1}$ 只取零或一。一时制备 $p_+$ 路，零时制备 $p_-$ 路。于是对每个前缀，$\sum_{j\le n}(2b_j-1)-\sum_{j\le n}\cos(\gamma_j\log m)=2(K_n-A_n)$ 的绝对值至多为一。以 $T=284$ 为界，共有 $128$ 行；对于 $m=2,4,6$，选取正路的次数分别为 $54,56,64$。
+
+每行只做一次独立端口试验，记暗端口点击为 $Y_j=1$，否则 $Y_j=0$。在 $N=N(T)$ 个输入上构造
+
+$$
+S_T=\frac{2}{\Delta T}\left(\sum_{j=1}^{N}Y_j-N\bar p\right).
+$$
+
+因为 $\mathbb E Y_j=p_-+\Delta b_j$，确定性舍入使 $\mathbb E S_T$ 与 $T^{-1}\sum\cos(\gamma_j\log m)$ 之差至多为 $1/T$。由独立性和伯努利方差上界，$\operatorname{Var}S_T\le N/(\Delta^2T^2)$。[书库的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)与[附录 C.1 的固定频率显式公式](appendix-c.md)给出均值极限 $-\Lambda(m)/(2\pi\sqrt m)$。因 $N(T)=O(T\log T)$，$S_T$ 也均方收敛到这一极限。素数幂频率通过外部零点与路径选择程序进入实验；时钟在每一行给出相同读数。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

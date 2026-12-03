@@ -953,6 +953,20 @@ The first coincidence has pair height $147$. The pivots are $(2,2,1)/3$ and $(22
 
 An integer enumeration certifies the lower bound. Loop over $1\le d\le147$, $0\le i<d$ and $i\le j\le\lfloor\sqrt{d^2-i^2}\rfloor$. Keep $d^2-i^2-j^2=k^2$ only for positive integer $k$ with $\gcd(i,j,k,d)=1$. This gives all $2279$ off-floor rational pivots up to coordinate exchange in the stated range. Test whether $(ij)^2+(kd)^2$ is a perfect square $m^2$. Exactly $85$ rows pass and have rational $H$. Group these by the reduced fraction $(m-ij)/d^2$. The sole group with more than one row consists of the displayed pair with $H=1/9$. This finite check includes every smaller denominator.
 
+<a id="mirror-arc-two-rational-isochrones-read-primes"></a>
+
+**Which prime signal can port counts read by switching only between two exactly isochronous rational paths?** `MODEL` Use the [two routes in the first denominator coincidence](#mirror-arc-first-rational-same-duration-pair). Both have angular length $\arccos(-1/9)$. At the same angular speed, traversal via the pivot and return along the direct arc gives the same total duration for both preparations and for each reversed loop. The dark-port probabilities are $p_+=1/50$ and $p_-=961/97682$. Set $\Delta=p_+-p_->0$ and $\bar p=(p_++p_-)/2$.
+
+`ARGUED` Fix an integer $m\ge2$. Supply the positive zero ordinates $\gamma_j$ in increasing order with analytic multiplicity. Start at $A_0=K_0=0$, then set $A_j=A_{j-1}+(1+\cos(\gamma_j\log m))/2$ and $K_j=\lfloor A_j+1/2\rfloor$. The increment $b_j=K_j-K_{j-1}$ is zero or one. Select the $p_+$ route for one and the $p_-$ route for zero. On every prefix, $\sum_{j\le n}(2b_j-1)-\sum_{j\le n}\cos(\gamma_j\log m)=2(K_n-A_n)$ has absolute value at most one. Through $T=284$ there are $128$ rows. For $m=2,4,6$ the positive route is selected $54,56,64$ times respectively.
+
+Use one independent port trial per row, with $Y_j=1$ for a dark-port click and $Y_j=0$ otherwise. From $N=N(T)$ rows form
+
+$$
+S_T=\frac{2}{\Delta T}\left(\sum_{j=1}^{N}Y_j-N\bar p\right).
+$$
+
+Since $\mathbb E Y_j=p_-+\Delta b_j$, deterministic rounding places $\mathbb E S_T$ within $1/T$ of $T^{-1}\sum\cos(\gamma_j\log m)$. Independence and the Bernoulli variance bound give $\operatorname{Var}S_T\le N/(\Delta^2T^2)$. The [book's classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [fixed-frequency explicit formula in Appendix C.1](appendix-c.md) give the mean limit $-\Lambda(m)/(2\pi\sqrt m)$. Since $N(T)=O(T\log T)$, $S_T$ converges to this limit in mean square. The external zero ordinates and routing program supply the prime-power frequency. The clock reads the same duration on every row.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
