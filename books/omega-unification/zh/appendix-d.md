@@ -774,3 +774,13 @@ $$
 另有三个模数可排除。模 $224$ 的占位沿 $7,14,28,56,112$ 提升并按仿射类去重，模 $56$ 只剩一类，末级的 $24{,}576$ 个提升全部失败。模 $226$ 只有三种奇偶分组，投到 $\mathbb Z_{113}$ 后，满足内部差条件的 $21{,}328$ 个行对都有跨行差集 $S$ 满足 $S+S=\mathbb Z_{113}$，排除全部相对移位。模 $228$ 逐级投到 $19,38,76$，末级的 $7{,}829{,}504$ 个提升全部失败。[模 224 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237505734) · [模 226 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237532770) · [模 228 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237606610)
 
 更高的三个模数也可排除。模 $232$ 的占位依次投到 $29,58,116$，模 $116$ 无合格占位。模 $234$ 沿 $13,39,78$ 保留九个末级父类，均无法提升。模 $240$ 沿 $15,30,60,120$ 只余一个仿射类，提升时三组重复距离给出矛盾的奇偶条件。[模 232 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237738003) · [模 234 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237977966) · [模 240 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237961827)
+
+## 临界后缀分割中的等距报告 {#ou-critical-grid-finite-suffix}
+
+`ARGUED` [D.9 的二态点击模型](appendix-a-window-cutoffs-and-path-memory.md#ou-post-click-prediction)在 $r=(1+h^2)/2$ 时两幅首层像刚好相接，$0<h<1$，此时 $A=h^2$。写预测概率为 $p=(1+Az)/2$，两种更新在 $[-1,1]$ 上为 $F_t(z)=r(z+t)/(1+tAz)$，$t=\pm1$。它们把全段分成左右两半。深度 $n$ 的后缀像因而分割全段，内部端点恰是从 $0$ 出发经少于 $n$ 次更新所得的点。已知全部历史时，$N$ 个报告的最小最坏绝对误差为 $A/(2N)$。要达到这个值，$N$ 个报告的覆盖区间长度之和恰为 $A$，所以它们只能首尾相接，成为等距网格。有限后缀能达到同一误差，当且仅当每个内切点 $c_j=2j/N-1$ 都是后缀端点。此时每个后缀像都可分给包含它的网格单元。内切点穿过任何后缀像的内部时，该像无法由同一个报告覆盖。
+
+将 $r$ 换成变量 $X$，则端点是从 $0/1$ 出发的 $U(X)/V(X)$。每来一个符号 $t$，分子分母变为 $X(U+tV)$ 与 $V+t(2X-1)U$，故 $U(0)=0,V(0)=1$，次数至多为词长。若 $N\ge3$ 且前两个内切点都命中，由 $c_2-2c_1=1$ 得 $G(r)=0$，其中 $G=U_2V_1-2U_1V_2-V_1V_2$，$G(0)=-1$。反转系数后，$-Y^{\deg G}G(1/Y)$ 是以 $1/r$ 为根的首一整系数多项式。因此 $1/r$ 必为代数整数。有理的 $1/r$ 严格介于一和二之间，所以所有有理校准在 $N\ge3$ 时均无法取等。若长度小于 $n$ 的词命中非零有理切点 $a/b$，由非零多项式 $bU-aV$ 消去 $r$，还可知 $r$ 的代数次数最多为 $n-1$。[整性与记忆深度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351986199)
+
+`ARGUED` 四报告恰需四位的一个校准是 $A=(\sqrt{17}-3)/4$。直接代入有 $F_+\!\circ F_-\!\circ F_+(0)=(1+A)(3+A)/[2(4+A-A^2)]=1/2$，全体符号取反给出 $-1/2$。在深度三及以前，正的内部端点只有 $r,F_+(r),F_+(-r)$，前两个大于 $1/2$，末一个小于 $1/2$。于是含 $0,\pm1/2$ 的四报告等距网格在深度四首次出现。[二次校准的四步见证](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349858347)
+
+三报告和四报告各自在稠密的校准上可用有限后缀取等。同时，倒保留率为三次代数单位且排除所有非零有理内切点的校准也稠密。 [三报告的周期编码](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351792391) · [四报告的解析编码](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351514654) · [三次单位的模二障碍](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353105373)
