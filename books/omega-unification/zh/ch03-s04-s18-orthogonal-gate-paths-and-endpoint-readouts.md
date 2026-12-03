@@ -421,7 +421,7 @@ $$
 
 登记的六个素数权重给出 $1.471998096766<I_{\rm line}<1.471998096790$。复算时将 64 个 $D(m,b)$ 按奇偶类、直线和端点分组。沿用上面的对数级数和平方根括区包住每个权重，以有理中点权重计算各向量之差。这些边距的平方为有理数。对边距开方作向外舍入，每个奇偶类得到两个半径规划，分别给出中点权重下半径极小值的上下界。枚举线性无关的活跃约束行组，将原点投影到对应的仿射空间后取可行的最小平方范数，即可解出半径规划。为传播权重误差，设 $x,y$ 为两组完整首阶差，$\|\cdot\|_0$ 为共同先验下的范数。由条件期望的收缩性，固定仪器的信息变化量至多为 $(\|x\|_0+\|y\|_0)\|x-y\|_0$，该界也适用于两组最小信息。
 
-首阶差采用登记的双侧卦门与[三维克利福德—霍普夫流形](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)的等时观察模型。较高的信息下界来自对仪器输入的限制。均匀算术余项仍由冻结的经典 RH 与尖截断兰道估计给出。
+首阶差采用登记的双侧卦门与[三维克利福德—霍普夫流形](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)的等时观察模型。较高的信息下界来自对仪器输入的限制。均匀算术余项仍由冻结的经典 RH 与尖截断兰道估计给出。 仪器读取部分端点标签的情形见[有限标签计算](appendix-g-hopf-axial-calibration.md#ou-native-midpoint-endpoint-labels)。
 
 ## 整数可执行性与钟脉冲的次序 {#orthogonal-integer-execution}
 
