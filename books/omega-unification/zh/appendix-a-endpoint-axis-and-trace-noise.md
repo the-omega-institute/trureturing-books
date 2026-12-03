@@ -420,6 +420,133 @@ $$
 
 这比较同一实际路线、两个普通调用与不同隐藏原生标架律；$V_4$ 的较大首项包含边际轴信息，均匀 $T$ 则精确抹去单次调用的轴信息。
 
+## 相同边缘信道下的原生共享标架增益 {#ou-body-native-equivalent-marginals}
+
+`MODEL / ARGUED` 能否精确隐藏每条路线的单调用标签，同时增强共享标架的联合信号？答案由一个三阶矩阵的核范数给出。下述首项公式覆盖本页的一次参照、一次待测实验；三点原生律在逐对校准安装下达到全局首项上界，而固定源安装也允许精确保持边缘相等并取得严格首项增益。
+
+**假设与适用范围。** 保留前述 $U=wI+\mathrm ia\sigma_u,V=wI+\mathrm ia\sigma_v$、$w^2+a^2=1$ 及 $u\cdot v=\kappa$。取 $w,a>0$；小角极限指 $a\downarrow0$。在两个假设下使用同一个已知概率律抽取隐藏 $R\in SO(3)$，两调用共享该样本；概率律可依赖已知路线几何，但不依赖假设。记 $r=Ru,t=Rv,d=t-r,A=\mathbb ER$ 及 $B=\mathbb E[d r^{\mathsf T}]$。
+
+保留任意辅助系统、量子记忆、保留全部结果的已知中间仪器与经典反馈，以及预选的任一种确定调用顺序。调用仅为正向普通信道，不含逆调用、受控调用或相干选择路线与顺序。路线仍由外部供应，原生门只供应共轭标架；已知控制酉和 Bell 制备、投影是显式读出资源。样本不向实验者披露，也没有与它相关的旁信息。独立刷新时，每个新样本独立于全部输入记忆。
+
+要求两条单调用平均信道精确相同。这等价于以下两个分别成立的条件，不要求各自中心化：
+
+$$
+\mathbb Er=\mathbb Et,\qquad
+\mathbb E[rr^{\mathsf T}]=\mathbb E[tt^{\mathsf T}].
+$$
+
+确切地，前述信道多项式在 Bloch 向量 $b$ 上为 $(w^2-a^2)b+2a^2nn^{\mathsf T}b-2wa[n]_\times b$，其中 $[n]_\times b=n\times b$。相等的反对称部分分别给出第一条件，相等的对称部分给出第二条件；反向代入即充分。$a=0$ 或 $w=0$ 时不能据此反推两个条件。
+
+**普适两调用首项及其达到。** 以参照先调用，复用本页的 $\mathcal C_n=w^2\operatorname{Id}+a^2\mathcal P_n+wa\mathcal L_n$。边缘相等消去第一调用取恒等项时的全部 $w^2\mathbb E(\mathcal C_t-\mathcal C_r)\mathcal M$，所以
+
+$$
+\begin{aligned}
+\Delta_{\mathcal M}&=w^2a^2\sum_{i,j}B_{ij}\mathcal L_{e_i}\mathcal M\mathcal L_{e_j}+\mathcal E,\\
+\|\mathcal E\|_\diamond&\le8wa^3+2a^4.
+\end{aligned}
+$$
+
+余项正是 $wa^3\mathbb E[(\mathcal P_t-\mathcal P_r)\mathcal M\mathcal L_r+(\mathcal L_t-\mathcal L_r)\mathcal M\mathcal P_r]+a^4\mathbb E[(\mathcal P_t-\mathcal P_r)\mathcal M\mathcal P_r]$；用 $\|\mathcal P_n\|_\diamond=1$、$\|\mathcal L_n\|_\diamond\le2$ 逐项得到所示常数。反向顺序把首项换成 $\sum B_{ij}\mathcal L_{e_j}\mathcal M\mathcal L_{e_i}$，余项亦反转放置。把 $B$ 作奇异值分解，每个单位方向的两生成子乘积范数至多为 $4$。因而最优输出半迹距离满足
+
+$$
+D^*\le2w^2a^2\|B\|_*+4wa^3+a^4,
+$$
+
+其中 $\|B\|_*$ 是奇异值之和。交换查询寄存器、保留仪器结果及其反馈均可纳入固定 CPTP 映射 $\mathcal M$，故此界对全部上述资源一致。
+
+若 $B=P_0\Sigma Q_0^{\mathsf T}$，则已知正交矩阵 $O=P_0Q_0^{\mathsf T}$ 总满足 $\operatorname{tr}(O^{\mathsf T}B)=\|B\|_*$。当 $\det O=+1$，取其已知自旋提升 $K$，即 $K\sigma_nK^\dagger=\sigma_{On}$。制备 $\Phi^+$，在同一臂依次施加 $U_r,K,V_t,K^\dagger$，再测 $\Phi^+$ 投影。总酉为 $K^\dagger V_tKU_r$，其 Bell 振幅为
+
+$$
+\tfrac12\operatorname{tr}(K^\dagger V_tKU_r)=w^2-a^2t\cdot Or.
+$$
+
+在 $h=0$ 时以 $r$ 代 $t$。当 $\det O=-1$，令 $F=\operatorname{diag}(1,-1,1)$、$S=OF\in SO(3)$，并取 $S$ 的提升 $K$。一臂调用 $U_r$，另一臂在待测调用前施加 $K$、后施加 $K^\dagger$。由 $\langle\Phi^+|(U\otimes V)|\Phi^+\rangle=\operatorname{tr}(U^{\mathsf T}V)/2$ 及 $\sigma_r^{\mathsf T}=\sigma_{Fr}$，振幅仍为 $w^2-a^2t\cdot SFr=w^2-a^2t\cdot Or$。反向调用顺序也可实现：同臂依次施加 $V_t,K^\dagger,U_r,K$，用迹的循环性得到同一振幅；两臂方案的调用彼此交换。
+
+两假设的平均投影概率之差为 $-2w^2a^2\operatorname{tr}(O^{\mathsf T}B)+a^4\mathbb E[(t\cdot Or)^2-(r\cdot Or)^2]$，末项绝对值至多 $a^4$。此二元观测与上界一起给出
+
+$$
+\begin{aligned}
+2w^2a^2\|B\|_*-a^4&\le D^*\le2w^2a^2\|B\|_*+4wa^3+a^4,\\
+D^*&=2a^2\|B\|_*+O(a^3).
+\end{aligned}
+$$
+
+因 $\|B\|_*\le2$，余项常数对轴夹角、标架律和全部允许策略一致。这是弱角首项，不是有限角精确最优风险。
+
+边缘条件还给出可直接检验的结构：
+
+$$
+\begin{aligned}
+B+B^{\mathsf T}&=-\mathbb E[dd^{\mathsf T}],\\
+B-B^{\mathsf T}&=[A(u\times v)]_\times,\\
+\operatorname{tr}B&=\kappa-1.
+\end{aligned}
+$$
+
+因此 $\|B\|_*\ge-\operatorname{tr}B=1-\kappa$，等号恰在 $B$ 对称负半定时成立。为核对必要性，写 $B=\sum_\ell s_\ell p_\ell q_\ell^{\mathsf T}$；等号要求每个 $s_\ell>0$ 的项均有 $p_\ell\cdot q_\ell=-1$，所以 $B=-\sum_\ell s_\ell p_\ell p_\ell^{\mathsf T}$，反向亦然。结合对称部分的符号，严格超过 Haar 首项的充要条件正是 $A(u\times v)\ne0$：保留的是平均有向面积。
+
+独立刷新没有信息，因为逐调用替换为同一个平均信道仍使完整过程相等。寿命下界也无需单独中心化：在固定 $a,u,v$ 与策略后变动角度，块假设差在零处的一阶导数因 $A(v-u)=0$ 而为零；各块自身的一阶导数可不为零。沿用逐点 $\|T_{h,R}''\|_\diamond\le4L^2$，差的 Taylor 余项至多 $4L^2\theta^2$，其余混合替换证明不变。逐点单态方案的振幅仍是 $\cos^2(k\theta)+\kappa\sin^2(k\theta)$。故新块独立、长度可预选且上限为 $2m$ 时，仍有 $\Theta_{\epsilon,c_0}(\max\{a^{-1},(ma^2)^{-1}\})$；在源 RH 标定上为 $\Theta_\epsilon(\max\{\gamma^4,\gamma^8/m\})$。这里沿用 $0<\epsilon<1/2$、$0<c_0\le2$、$-1\le\kappa\le1-c_0$ 的范围。
+
+**逐对物理校准安装下的锐界。** 对任何旋转律，凸性给出
+
+$$
+\|B\|_*\le\mathbb E\|d r^{\mathsf T}\|_*
+=\sqrt{2(1-\kappa)}.
+$$
+
+假设已知路线平面被物理安装成垂直于原生体对角线 $e=(1,1,1)/\sqrt3$。均匀抽取原生旋转 $I,C,C^2$，其中 $C$ 绕 $e$ 转 $120^\circ$。记 $P_e=I-ee^{\mathsf T}$；对平面内任一单位 $n$，三点平均给出 $\mathbb ERn=0$ 及 $\mathbb E(Rn)(Rn)^{\mathsf T}=P_e/2$，因为平面上的一、二次非恒定角谐波之和为零。
+
+取定向角 $\alpha$ 使 $v=\operatorname{rot}_e(\alpha)u$，则 $\cos\alpha=\kappa$，且 $B=(\operatorname{rot}_e(\alpha)-I)P_e/2$，所以 $BB^{\mathsf T}=(1-\kappa)P_e/2$。它的两个平面奇异值均为 $\sqrt{2(1-\kappa)}/2$，第三个为零，故达到所有使两边缘信道相同的旋转律中的全局首项常数 $2\sqrt{2(1-\kappa)}$，独立刷新仍无信息。若 $u,v$ 线性无关，中心化且边缘相等的律至少需三个支点：一个支点不能中心化；两个支点的中心化迫使等权且分别为相反轴，二阶矩相等又迫使两个秩一轴投影相等，因而 $u,v$ 共线。此三支点结论不声称所有最优律唯一。
+
+在实际 RH 源分支逐对如此安装，$a^2=\gamma^{-8}/73728+O(\gamma^{-10})$、$\kappa\to0$，因此
+
+$$
+D^*=\frac{2\sqrt2}{73728}\gamma^{-8}+o(\gamma^{-8}).
+$$
+
+安装是已声明的物理校准；它不由有限原生门合成任意连续旋转。上述已知 $K$ 与 Bell 资源也仍须供应。
+
+**固定源安装、逐对调权也有严格增益。** 现在固定原生坐标 $(e_x,e_y,e_z)=(e_m,e_a,e_z)$，不作上段逐对转动。[源分支](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)的角向先行闭路及公共返回腿留在反射固定的全测地 $x,y$ 平面，且其虚部不为零、方向趋于 $-e_z$，故精确有 $u=-e_z$。写 $v=(X,Y,Z)$，则 $Y\to1$；精确轴向零点给出 $v\perp\mathcal L^{-1}D$。
+
+为避免与调用振幅 $a$ 混淆，把源形状参数记为 $a_{\rm shape},b_{\rm shape},w_{\rm shape}$，其和为 $H$，均趋于零。源端点 $D=p+xHm$ 与 $p=\sigma e_x+x\sigma e_y$、$m=-x\sigma e_x+\sigma e_y$ 给出
+
+$$
+\begin{aligned}
+\frac{D_y}{D_x}&=\frac{x(1+H)}{1-x^2H},\qquad
+\frac XY=-\frac hR\frac{D_y}{D_x},\\
+\frac Xg&\longrightarrow-\frac{\sqrt2}{24}\ne0,\qquad g=\gamma^{-2}.
+\end{aligned}
+$$
+
+这里 $h=1/\sqrt2,R=h-1/2$，$\mathcal L^{-1}$ 的 $x,y$ 特征值为 $R^2,hR$，并用 $x/g\to(\sqrt2-1)/24$。源上的基点输运沿实际支关于 $g$ 解析，虚部为 $O(g^2)$；把虚部除以 $g^2$，再除以解析正因子 $a/g^2\to\sqrt2/384$，所得方向仍解析。由 $Z\to0$ 得 $Z=O(g)$，无需它的首项系数。
+
+定义 $\phi(n)=(n_y n_z,n_z n_x,n_x n_y)$，并令 $N=(u-v)\times(\phi(u)-\phi(v))$。直接展开得
+
+$$
+\begin{aligned}
+N&=\bigl(X[Y^2-Z(1+Z)],\ Y[Z(1+Z)-X^2],\ Z[X^2-Y^2]\bigr),\\
+N\cdot(u\times v)&=XY(1+Z)(1-3Z).
+\end{aligned}
+$$
+
+所以 $N=O(g)$，而 $N\cdot(u\times v)/g\to-\sqrt2/24$。对充分大 $\gamma$，$N\ne0$ 且 $|N\cdot(u\times v)|/\|N\|_\infty$ 有正的一致下界。
+
+用坐标编号 $x=0,y=1,z=2$，约定 $(C^k n)_i=n_{(i+k)\bmod3}$。令 $\eta=N/\|N\|_\infty$，对 $R=D_sC^k$、$D_s=\operatorname{diag}(s_x,s_y,s_z)$、$s_xs_ys_z=1$，赋予概率
+
+$$
+\Pr(R=D_sC^k)=\frac{1+s_x\eta_{(x+k)\bmod3}}{12},\qquad k=0,1,2.
+$$
+
+这些概率非负，每个循环类质量为 $1/3$。四个符号的和满足 $\sum_s s_i=0$、$\sum_s s_is_j=4\delta_{ij}$，所以只有 $x$ 行均值可不为零，$A=\frac13e_x\eta^{\mathsf T}$。于是 $A(u-v)=0$。对单位 $n$，平方坐标的平均均为 $1/3$；按 $(yz,zx,xy)$ 次序排列的非对角二阶矩向量恰为 $A\phi(n)$：例如 $s_ys_z=s_x$，另两项用同一符号恒等式及循环移位。因 $N\perp\phi(u)-\phi(v)$，两个完整二阶矩也相等。这给出精确相同的单调用信道，且
+
+$$
+\|A(u\times v)\|=\frac{|N\cdot(u\times v)|}{3\|N\|_\infty}\ge c>0.
+$$
+
+因此增益在源极限上也严格保留。具体地，若 $\liminf\|B\|_*=1$，由 $B$ 有界可取收敛子列；其极限的迹为 $-1$，核范数为 $1$，等号判据迫使它对称负半定，却与上式及 $B-B^{\mathsf T}=[A(u\times v)]_\times$ 矛盾。故 $\liminf D^*/a^2>2$，而均匀 $T$ 下 $D_T^*/a^2\to2$。这是固定安装下的一致严格首项增益，不主张有限高度最优性。各目标旋转的质量可分配到已有地址原像；依赖已知路线几何的精确实数权重是此模型的显式前提。若披露抽中的标架，以上隐藏边缘的论证便不适用。
+
+**与 TFT 的同一代数组件。** [已出版的三输入运算](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition) $XY^{-1}Z$ 在矩阵表示中是 $SU(2)$ 的 $XY^\dagger Z$、$SO(3)$ 的 $XY^{\mathsf T}Z$。对供应的旋子取 $X=I,Y=U_r,Z=V_t$；在当前 Pauli 约定下，相对旋子 $(s,z)$ 满足 $s=w^2+a^2\kappa$、$z=wa(t-r)+a^2(r\times t)$。依旋子到旋转的符号约定，探针为 $\pm2sz$；相同第一矩使其平均成为 $\pm2sa^2A(u\times v)$，正是上面保留的有向面积；反向乘积可改变叉积项符号，其模相同。这里仅使用供应值及共同共轭，不把该代数恒等式当成额外逆路线访问、实验实现或算法运行时间结论。
+
 ## 弱支轴向零点的长墙过渡 {#ou-body-intrinsic-tip-unequal-wall}
 
 `ARGUED` 在弱支构造中取正的法向腿角比例 $X,M,Y$，沿用三分量输运计算的有向登记。记 $L=\log(1/\epsilon)$，以 $V$ 表示精确相对输运的反对称向量。近恒等的单位旋子提升为 $q=w+\mathbf v$，满足 $V=2w\mathbf v$。记 $\chi$ 为使用公共返回腿的两条端点轴读数之差。因各闭路输运均为 $I+O(\epsilon^2)$，它与 $e\cdot V$ 相差 $O(\epsilon^4)$。[不等法向腿角](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-tip-unequal-angles)

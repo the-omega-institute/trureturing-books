@@ -368,3 +368,49 @@ These fractions are also the limiting proportions of reduced acute controls reje
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-inner-projective-classes.py
 ~~~
+
+#### An inert-prime sieve from the common reset and transport {#ou-waist-three-six-reset-prime-sieve}
+
+For either fixed long-first target and for each of the three rational controls independently, at most $O(B^2/\log B)$ reduced acute values with denominator at most $B$ survive the following sieve. It uses the common reset and ordinary transport.
+
+Let $p\equiv 3\pmod4$ be an odd prime at which the fixed endpoint and tangent frames are integral. In the six-edge chart write $C(t)=(1-t^2)/(1+t^2)$ and $S(t)=2t/(1+t^2)$. For a reduced rational $t=n/d$, $d^2+n^2$ is a unit at $p$, so both circle functions are integral even when the reduced projective coordinate is infinite. In the moving frames of the six-edge chart, $(U,V,U\times V)$ and $(L,W,H)$ are orthonormal. Write $\ell=U\cdot L$, $m=U\cdot W$, $n_5=U\cdot H$, $g=-V\cdot L$, and $h=(U\times V)\cdot L$. The rational controls give integral entries for all these vectors and scalar products, and orthogonality gives
+
+$$m^2+n_5^2=1-\ell^2=g^2+h^2.$$
+
+The common reset identity is $C(a)C(b)C(c)\ell gm=\rho(m^2+n_5^2)$. The common squared norm is positive for a strictly acute reply. Since $-1$ is a nonresidue at $p$, the valuation of each of these sums of two squares is twice the minimum valuation of its two entries. Thus $v_p(m)=v_p(m^2+n_5^2)/2$ or larger, and likewise for $g$. This gives the exact bound
+
+$$v_p(C(a))+v_p(C(b))+v_p(C(c))+v_p(\ell)\le v_p(\rho).$$
+
+For both fixed long-first targets, every frame denominator has only prime factors $1$ modulo $4$. The reset is $80196518556/105440311925$, with numerator $2^2\cdot3^4\cdot7^3\cdot11\cdot17^2\cdot227$ and denominator $5^2\cdot13\cdot29^2\cdot41\cdot97^2$. Consequently the product of all inert-prime parts of the six positive integers $d\pm n$ from the three controls divides $3^4\cdot7^3\cdot11\cdot227$. Every inert prime outside this budget excludes the residues $\pm1$ for each control separately. For example, the positive real branch has a certified reply at $c=6455265006878513758372520491/125000000000000000000000000000$. This control survives the six-prime phase test and has $c=1$ modulo $23$.
+
+The three controlled reset readings $-\log C(a),-\log C(b),-\log C(c)$ cannot be combined with rational gains to produce $\log19$. If such an identity held, clearing the coefficient denominators and exponentiating would make a product of integer powers of the three cosines equal a positive power of $19$. The cosines have zero $19$-adic valuation. This gives an obstruction to using these controls as the $19$ clock from the rational waist right-join calibration.
+
+For any surviving control $a/b$ in $(-1,1)$, neither $b-a$ nor $b+a$ has a prime factor among the primes $p\equiv3\pmod4$ outside a fixed finite exceptional set. Write $f(n)$ for the completely multiplicative indicator of integers with no such prime factor, and $F(X)=\sum_{n\le X}f(n)$. The identity $\log n=\sum_{p^j\mid n}\log p$ and the Chebyshev estimate give $\sum_{n\le X} f(n)\log n\ll X\sum_{n\le X} f(n)/n$. Also $\sum_{n\le X}f(n)\log(X/n)\le X$. The harmonic sum is bounded by the product of $(1-1/p)^{-1}$ over allowed primes up to $X$. The Mertens estimate in the two classes modulo four shows that this product is $O(\sqrt{\log X})$. Hence $F(X)\ll X/\sqrt{\log X}$. The map $(a,b)\mapsto(b-a,b+a)$ is injective and its entries lie between $1$ and $2B$. Therefore at most $F(2B)^2$ controls survive.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-reset-prime-sieve.py
+~~~
+
+#### Split-prime compensation for length and reset {#ou-waist-split-prime-phase-budget}
+
+Suppose a strictly acute route has rational cosine and sine at every edge. Write $z_j=C_j+iS_j$ for its unit edge phases, $\Phi=\prod_j z_j$ for its length phase, and $\rho=\prod_j C_j$ for its reset. At a split prime $p\equiv1\pmod4$, fix one of the two places $\pi$ of $\mathbb Q(i)$ over $p$, normalized by $v_\pi(p)=1$. Set $k_j=v_\pi(z_j)$. Then
+
+$$\sum_j k_j=v_\pi(\Phi),\qquad \sum_{j:k_j=0}v_p(C_j)=v_p(\rho)+\sum_j|k_j|.$$
+
+Indeed, $C_j=(z_j+z_j^{-1})/2$. When $k_j\ne0$, the two summands have distinct valuations, giving $v_p(C_j)=-|k_j|$. When $k_j=0$, the cosine is integral at $p$. Summing gives the second identity. The two places over $p$ reverse all the $k_j$ by conjugation, so the absolute-valuation identity is independent of this choice.
+
+In particular, take a split prime at which both the target phase and the target reset are units. If $p$ enters any edge denominator of a matching rational route, at least two edge denominators must contain $p$. Their phase valuations have both signs. The sum of their absolute valuations is positive and even, so a third edge with unit phase must have positive cosine valuation. Its cosine and the cosines of any other compensating edges have an even total valuation. This restriction uses the common length phase as well as the common reset. At either fixed long-first target the reset in the preceding section and the phase $(296616696+552259297i)/626874625$ show that the rule applies to every split prime outside $5,13,17,29,41,97$.
+
+#### The unique even cosine lies on an odd-numbered edge {#ou-waist-three-six-dyadic-edge}
+
+In a rational strictly acute reply to either fixed long-first target, exactly one of the six edge cosines has positive $2$-adic valuation. Its valuation is two and its edge number is $1,3$, or $5$.
+
+Start with a rational unit tangent and a rational unit normal in the first edge plane. A rational end vertex determines the cosine and signed sine by dot products with the start vertex and the unit tangent. The arrival tangent is rational, and a right join swaps it with the unit plane normal, with the join signs included. Thus all six sines and cosines are rational. A rational pair $C^2+S^2=1$ is $2$-integral, since clearing a negative minimum valuation would give one or two odd squares summing to zero modulo four. Exactly one entry is odd, and the even entry has valuation at least two by reduction modulo eight. The shared reset has valuation two, so there is exactly one even cosine and its valuation is two.
+
+Reduce the moving vertex, tangent and normal frame modulo two. At an odd cosine the edge preserves the three frame axes. At the even cosine it swaps the vertex and tangent axes. A right join interchanges tangent and normal for either sign. The fixed frames have $A=e_1,D=e_2,u=e_3$ modulo two, so the first moving frame is $(e_1,e_2,e_3)$. Before edge $j$, the tangent is $e_2$ for odd $j$ and $e_3$ for even $j$, provided the even cosine has yet to occur. The exceptional edge makes that tangent the vertex, which stays fixed through all subsequent edges and joins. The target vertex $e_2$ therefore forces $j$ odd.
+
+The half-angle controls $c,b$ are on edges $2,6$. Their primitive numerators and denominators have opposite parity. If the first control $a=n/d$ has both entries odd, its edge is exceptional and $v_2(d^2-n^2)=3$. Equivalently, the two odd squares have different residues modulo sixteen.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-dyadic-edge.py
+~~~

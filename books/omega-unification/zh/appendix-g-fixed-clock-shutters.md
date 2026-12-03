@@ -127,7 +127,7 @@ $$
 
 <a id="mirror-arc-optical-lapse-null-curvature-support"></a>
 
-**在[保留全部正交光程的时空](https://github.com/the-omega-institute/trureturing-books/blob/eb45240b36008bf2fd29384f465a567a20a1b4ae/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L868)中，再要求类光方向的里奇曲率非负，南北极静止钟的比值会有上界吗？** `MODEL` 写 $g=V^2\bar g,\ \bar g=-dt^2+c^2g_{\rm round}$，令 $f=1/V>0$ 光滑。对每个类光向量 $k$ 要求 $\operatorname{Ric}_g(k,k)\ge0$。在采用爱因斯坦方程且耦合常数为正的模型里，这正是有效应力张量的零能量条件；宇宙学常数项在类光向量上消失。[零方向的共形曲率公式](https://arxiv.org/abs/2106.09037)
+**在[保留全部正交光程的时空](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-orthogonal-light-conformal-clock-rates)中，再要求类光方向的里奇曲率非负，南北极静止钟的比值会有上界吗？** `MODEL` 写 $g=V^2\bar g,\ \bar g=-dt^2+c^2g_{\rm round}$，令 $f=1/V>0$ 光滑。对每个类光向量 $k$ 要求 $\operatorname{Ric}_g(k,k)\ge0$。在采用爱因斯坦方程且耦合常数为正的模型里，这正是有效应力张量的零能量条件；宇宙学常数项在类光向量上消失。[零方向的共形曲率公式](https://arxiv.org/abs/2106.09037)
 
 `ARGUED` 写 $k=(c|u|,u)$，范数按单位圆球取。三维时空的共形里奇公式沿类光向量化为
 
@@ -158,7 +158,7 @@ $$
 
 <a id="mirror-arc-octant-pulse-cycle-consistency"></a>
 
-**沿一次正交传脉冲，与经第三轴作两次正交传递，哪种读数应当完全相等？** `MODEL` 在[静止钟的脉冲实验](https://github.com/the-omega-institute/trureturing-books/blob/eb45240b36008bf2fd29384f465a567a20a1b4ae/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L868)里，六个轴端各放一只钟，沿十二条正交边分别共同比较两列等间隔脉冲。中继钟按它测得的当地接收周期再发射，转发延迟对每个脉冲相同。记 $R_{ij}>0$ 为从 $i$ 到 $j$ 的接收周期除以发射周期。计入十二个独立边读数，反向值取倒数。若六只钟在同一定常场中取速率 $V_i$，则 $R_{ij}=V_j/V_i$。因而 $R_{ik}R_{kj}=R_{ij}$ 是不用除以二的路径拼接律。直接测量实际过境用时则须按每段所花时间相加。
+**沿一次正交传脉冲，与经第三轴作两次正交传递，哪种读数应当完全相等？** `MODEL` 在[静止钟的脉冲实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-orthogonal-light-conformal-clock-rates)里，六个轴端各放一只钟，沿十二条正交边分别共同比较两列等间隔脉冲。中继钟按它测得的当地接收周期再发射，转发延迟对每个脉冲相同。记 $R_{ij}>0$ 为从 $i$ 到 $j$ 的接收周期除以发射周期。计入十二个独立边读数，反向值取倒数。若六只钟在同一定常场中取速率 $V_i$，则 $R_{ij}=V_j/V_i$。因而 $R_{ik}R_{kj}=R_{ij}$ 是不用除以二的路径拼接律。直接测量实际过境用时则须按每段所花时间相加。
 
 `ARGUED` 一个精确的一致性实验是在八个有向八分球边界上各乘一圈的三个读数。它们全为一的充要条件是有一组正数 $V_i$ 解释全部边。取 $y_{ij}=\log R_{ij}$，三角乘积一意味着三边和为零。面边界生成球面图中的圈，故可从固定参考轴端沿任意路将 $y$ 相加得 $u_i$，再取 $V_i=e^{u_i}$。六个 $V_i$ 可同时乘任意正常数；一棵生成树的五条边已能指定相对值。十二条边的圈空间有 $12-6+1=7$ 维，向外定向的八个三角和相加恒为零，任意七面检查给出全部独立条件。
 
@@ -188,9 +188,9 @@ $$
 
 <a id="mirror-arc-prime-five-short-clock-arc"></a>
 
-**若校准器只许反复使用同一个素数旋子及其逆，[按噪声选取的短弧](https://github.com/the-omega-institute/trureturing-books/blob/eb45240b36008bf2fd29384f465a567a20a1b4ae/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L854)端点有多难制备？** `MODEL` 从[素旋子实验](https://github.com/the-omega-institute/trureturing-books/blob/eb45240b36008bf2fd29384f465a567a20a1b4ae/books/omega-unification/zh/appendix-g-native-population-clock-calibration.md?plain=1#L959)取 §30.6 的 $1+2i$，在垂直于其轴的平面以共轭作用旋转。一步在该平面乘以 $\zeta=(1+2i)^2/5=(-3+4i)/5$。观察标架先将此平面对准待测大圆，再以连续整数步制备端点。计时器随后从起点沿到达这个端点的主值短弧行进。制备时依次走过的各段若也纳入读数，则是另一条路线。
+**若校准器只许反复使用同一个素数旋子及其逆，[按噪声选取的短弧](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-directional-adaptive-rational-arc)端点有多难制备？** `MODEL` 从[素旋子实验](https://github.com/the-omega-institute/trureturing-books/blob/eb45240b36008bf2fd29384f465a567a20a1b4ae/books/omega-unification/zh/appendix-g-native-population-clock-calibration.md?plain=1#L959)取 §30.6 的 $1+2i$，在垂直于其轴的平面以共轭作用旋转。一步在该平面乘以 $\zeta=(1+2i)^2/5=(-3+4i)/5$。观察标架先将此平面对准待测大圆，再以连续整数步制备端点。计时器随后从起点沿到达这个端点的主值短弧行进。制备时依次走过的各段若也纳入读数，则是另一条路线。
 
-`ARGUED` 写 $\zeta=e^{2\pi i\xi}$、$0<\xi<1/2$。因 $2\operatorname{Re}\zeta=-6/5$ 是非整数有理数，$\zeta$ 不可能是单位根。对 $\xi$ 的任一连分数渐近分数 $p/q$，设下一分母为 $q'$。给任意目标角，从 $q$ 个均匀格点 $j/q$ 取最近者，再选 $0\le m<q$ 使 $mp\equiv j\pmod q$。由 $|\xi-p/q|<1/(qq')$，这 $m$ 个素数门制备的角与目标的圆周距离小于 $2\pi(1/(2q)+1/q')$。例如[按噪声选出的角](https://github.com/the-omega-institute/trureturing-books/blob/eb45240b36008bf2fd29384f465a567a20a1b4ae/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L854)为 $\alpha_*=2\sqrt{\epsilon/K}<\pi/2$ 时，取 $q>6\pi/\alpha_*$ 且 $q'>q$ 即可把实际短角置于 $(\alpha_*/2,3\alpha_*/2)$，从而钟差上界至多为最优界的 $5/4$ 倍。这个深度保证用的是实际的渐近分母。
+`ARGUED` 写 $\zeta=e^{2\pi i\xi}$、$0<\xi<1/2$。因 $2\operatorname{Re}\zeta=-6/5$ 是非整数有理数，$\zeta$ 不可能是单位根。对 $\xi$ 的任一连分数渐近分数 $p/q$，设下一分母为 $q'$。给任意目标角，从 $q$ 个均匀格点 $j/q$ 取最近者，再选 $0\le m<q$ 使 $mp\equiv j\pmod q$。由 $|\xi-p/q|<1/(qq')$，这 $m$ 个素数门制备的角与目标的圆周距离小于 $2\pi(1/(2q)+1/q')$。例如[按噪声选出的角](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-directional-adaptive-rational-arc)为 $\alpha_*=2\sqrt{\epsilon/K}<\pi/2$ 时，取 $q>6\pi/\alpha_*$ 且 $q'>q$ 即可把实际短角置于 $(\alpha_*/2,3\alpha_*/2)$，从而钟差上界至多为最优界的 $5/4$ 倍。这个深度保证用的是实际的渐近分母。
 
 一个有限窗口可以给出确切门数。设验收条件是短角 $\alpha$ 的半角正切属于 $[17/2000,23/2000]$。零步未达标；允许正逆两门时，首个达标的字长恰为 **454**。用下式仅作整数复查，三元组从 $(A,B,N)=(1,0,1)$ 出发，每步换成 $(-3A-4B,4A-3B,5N)$；第 $m$ 步有 $\zeta^m=(A+iB)/N$。令 $t_m=|B|/(N+A)$。遍历 $1\le m\le453$，下侧有两项，上侧有 451 项；下侧最大值与上侧最小值分别出现在 $m=332,105$，乘 $10^9$ 后向下取整为 $7033953,11687717$。第 454 项按同一标度得 $9306964$，落在窗口之内。反向门仅改变指数的符号，任何长度 $d$ 的字都化为 $|m|\le d$ 的一个幂，故这次首达也给出单轴双向门的最短字长。使用其他轴或另开素数门会改变可用字集。
 
