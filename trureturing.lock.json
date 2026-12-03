@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a8466f5366a9955e26d34cf911d55e9c644ce3c8",
-  "pinned_at": "2026-12-02T22:32:24Z",
+  "commit": "8bbdd4b53fefec3cbb60924395c2c7a5e15e9e77",
+  "pinned_at": "2026-12-03T00:28:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1392,6 +1392,19 @@
       "statement_id": "sha256:c3668a3804ac22227a00876a1cb051301e773d8599763071d21c8f70d633125d",
       "line": 124,
       "signature": "theorem elliptic_hyperbolic_reflection_trichotomy (delta gamma : ℝ) : (Matrix.trace (hyperbolicGenerator delta) = 0 ∧ Matrix.det (hyperbolicGenerator delta) = -(delta ^ 2) ∧ hyperbolicGenerator delta * hyperbolicGenerator delta = !![delta ^ 2, 0; 0, delta ^ 2]) ∧ (Matrix.trace neutralGenerator = 0 ∧ Matrix.det neutralGenerator = 0 ∧ neutralGenerator * neutralGenerator = 0) ∧ (Matrix.trace (ellipticGenerator gamma) = 0 ∧ Matrix.det (ellipticGenerator gamma) = gamma ^ 2 ∧ ellipticGenerator gamma * ellipticGenerator gamma = !![-(gamma ^ 2), 0; 0, -(gamma ^ 2)])"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualMultiplicityMoments.actual_multiplicity_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:95536b1c04754c67141a264a1b09ab85a2de70412033be9aca515b04c700e355",
+      "line": 295,
+      "signature": "theorem actual_multiplicity_moment (a : ℝ≥0) (q : ℕ) (hq : 1 ≤ q) : Summable (fun k : ℕ => (zetaZeroData.multiplicity k : ℝ) ^ q * cauchyPDFReal 0 a (zetaZeroData.zero k).im) ∧ HasSum (fun j : ℕ => (j + 1 : ℝ) ^ q * actualMultiplicityWeight a j) (∑' k : ℕ, (zetaZeroData.multiplicity k : ℝ) ^ q * cauchyPDFReal 0 a (zetaZeroData.zero k).im)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_boundary_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy",
@@ -33219,7 +33232,7 @@
       "name": "D5.S3.Weil.ZetaBridge.RightHalfStripRiemannReduction.golden_right_half_strip_implies_rh",
       "kind": "theorem",
       "statement_id": "sha256:0c230a6759a124696a2512db419424da8cec03eefde3f5514acdc29e7f51bce3",
-      "line": 143,
+      "line": 124,
       "signature": "theorem golden_right_half_strip_implies_rh (hRight : forall rho : Complex, riemannZeta rho = 0 -> (1 : Real) / 2 < rho.re -> rho.re < 1 -> False) : RiemannHypothesis"
     },
     "D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral": {
