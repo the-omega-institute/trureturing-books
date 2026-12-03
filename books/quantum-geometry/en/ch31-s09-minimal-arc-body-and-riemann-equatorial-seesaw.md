@@ -300,6 +300,26 @@ $$
 
 The ratios of successive squared evaluations tend to infinity by the preceding Szegő argument. The squared coefficient norms have the same property. The kernel is asymptotic to its last squared evaluation, and $\lambda_{\max}(T_n^{-1})$ is between the last squared coefficient norm and the sum of all squared coefficient norms, which are asymptotically equal. Dividing $K_n(-1,-1)$ by $\lambda_{\max}(T_n^{-1})$ gives the ratio above.
 
+### Which Cayley heights reach a signed bilateral endpoint? {#sec-ch31-9-native-cayley-single-endpoint}
+
+Fix an imaginary unit direction $u=(u_1,u_2,u_3)$ and set $h=\cos\alpha+\sin\alpha\,u$. Ask whether $h=q^{-1}Lq\overline R$ for some unit starting quaternion $q$ and Hurwitz units $L,R$. For fixed $R=r_0+\mathbf r$, the real part of $hR$ is $r_0\cos\alpha-(u\cdot\mathbf r)\sin\alpha$. The possible real parts of a left unit are $0,\pm1/2,\pm1$. Each such value determines an entire conjugacy sphere, including the point spheres at $\pm1$.
+
+The polar angles of these five spheres are separated by at least $\pi/6$. The polar angle changes by at most $\alpha$ between $R$ and $hR$, since it is spherical distance from $1$. For $0<\alpha<\pi/6$, a match must therefore use the scalar part of $R$ itself, so $u\cdot\mathbf r=-r_0\tan(\alpha/2)$. The axial right units give the conditions $u_i=0$, and the half-integral right units give $|\epsilon\cdot u|=\tan(\alpha/2)$ for a sign triple $\epsilon\in\{-1,1\}^3$. The scalar units give only the pole in this range. [Bilateral rotor catalogue](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+For a model height $\gamma>0$ set $\alpha_\gamma=2\arctan(1/(2\gamma))$. For an actual nontrivial zero with positive ordinate $\gamma$, take the frozen classical RH declaration [@conj-riemann-hypothesis] as input to obtain $\rho=1/2+i\gamma$, so $\alpha_\gamma=\arg((\rho-1)/\rho)$. For $\gamma>(2+\sqrt3)/2$, a fixed axis off the coordinate planes matches exactly at a model height $\gamma=1/(2|\epsilon\cdot u|)$ with $0<|\epsilon\cdot u|<2-\sqrt3$. At most two distinct values qualify. Indeed, if $a\ge b\ge c>0$ are the absolute coordinates, the four absolute signed sums are $a+b+c$, $a+b-c$, $a-b+c$ and $|a-b-c|$. The first two are at least $a\ge1/\sqrt3$. Both remaining values can qualify, as for $(12,10,1)/\sqrt{245}$. The two values there are geometric heights $\sqrt{245}/6$ and $\sqrt{245}/2$.
+
+Any two distinct heights in this range can be matched geometrically when the axis is allowed to depend on them. Let the reciprocals of twice their heights be $0<d<e<2-\sqrt3$. Set $c=(e-d)/2$, $A=(e+d)/2$ and $a,b=(\sqrt{2-2c^2-A^2}\pm A)/2$. Since $\sqrt{2-2c^2-A^2}>1>A+2c$, these are ordered positive coordinates of a unit vector. Their signed sums $a-b+c$ and $a-b-c$ are $e$ and $d$. With classical RH as input, this construction also applies to two supplied distinct actual zero ordinates, with a starting quaternion chosen independently for each target. A fixed axis has a match at an actual ordinate precisely when that ordinate passes the geometric equality.
+
+For a fixed right factor and target scalar $t$, minimizing chordal distance aligns the imaginary directions of the two unit quaternions. The resulting distance is
+
+$$
+2\left|\sin\!\left(\frac{\arccos(\operatorname{Re}(hR))-\arccos t}{2}\right)\right|.
+$$
+
+When $0<\alpha<\pi/12$, the nearest scalar latitude is that of $R$ for each right factor. The minimum over the right factors is zero for an axis with a zero coordinate. When every coordinate is nonzero and some signed sum vanishes, the minimum is $\alpha^2/(2\sqrt3)+O(\alpha^4)$. This follows from the half-integral right factor whose absolute scalar part changes from $1/2$ to $(\cos\alpha)/2$. If all coordinates and signed sums are nonzero, the distance is $C(u)\alpha+O(\alpha^2)$, where $C(u)$ is the smaller of $\min_i|u_i|$ and $\min_\epsilon|\epsilon\cdot u|/\sqrt3$. These terms come from the axial and half-integral scalar latitudes, respectively. The directions $(1,2,3)/\sqrt{14}$ and $(1,2,4)/\sqrt{21}$ give the quadratic case and the linear coefficient $1/\sqrt{63}$.
+
+Substituting $\alpha_\gamma$ gives distance of order $\gamma^{-2}$ in the quadratic case and $\gamma^{-1}$ in the linear case at actual ordinates under RH. This is the chordal readout of one signed endpoint with freely chosen starting quaternion. A prescribed gate word, Hopf lift or clock fixes additional data.
+
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
 As the symmetric quartic counterexample in [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) proved, functional symmetry $\xi(s) = \xi(1 - s)$ alone cannot prevent zeros from drifting off the critical line. To anchor our analysis of the critical-line locking mechanism on machine-checked ground, we first record the ten general frozen theorems (green **`LEAN ✓`**) covering completed-$\xi$ reflection and endpoints, Cayley midline and Toeplitz circle positivity, the integrated explicit formula and RH power threshold, the rational Adelic product formula, and classical RH alongside Dirichlet GRH:
