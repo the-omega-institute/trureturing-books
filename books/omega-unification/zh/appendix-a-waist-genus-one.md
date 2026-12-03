@@ -76,7 +76,7 @@ $$
 
 取至少包含一个正纵坐标的截止高度 $T$，从其中的带符号零点按重数均匀抽取首个纵坐标。第二个布局以 $1/2$ 的概率沿用该纵坐标，否则重新独立抽取。记 $M_T=\mathbb E e^{i\gamma\log16}$。配对得分 $\Im\mathbb E[256^2 Z_+Z_-\zeta_5^{4(q_+-q_-)}]$ 消去了共用的非路线相位偏移，分解为 $(1+|M_T|^2)/2$ 与 $\mathbb E\sin(2\sigma\Delta+D)$ 的乘积。由 $|D|\le\Delta$，两条路线的得分异号，绝对值均至少为 $\sin(\Delta)/2=21/442$。严格小于 $21/442$ 的加性报告误差仍可区分两条路线。[配对得分的推导与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370270698)
 
-**允许带符号参考改变纵坐标配对。** `MODEL / ARGUED / CERT` 沿用这两条路线与次序态，另取一种制备。在经典 RH 下，取截至高度 $23$ 的四个带符号纵坐标，各自的边缘概率为 $1/4$。两个纵坐标相同的总概率为 $5/8$。每次曝光中，$(\Gamma_1,\Gamma_2,D)$ 的联合分布在交换两纵坐标时不变，且 $|D|\le\Delta$。同一路线的两档使用同一纵坐标配对分布，联合分布的总变差距离至多为 $5/24$。同一档内，两条路线的相位误差分布的总变差距离至多为 $1/10$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [纵坐标区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [计数与单重性](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+**允许带符号参考改变纵坐标配对。** `MODEL / ARGUED / CERT` 沿用这两条路线与次序态，另取一种制备。引入的临界线定理给出非平凡零点的实部为 $1/2$，所引有限计数给出截至高度 $23$ 的四个带符号纵坐标。制备中各纵坐标的边缘概率均为 $1/4$。两个纵坐标相同的总概率为 $5/8$。每次曝光中，$(\Gamma_1,\Gamma_2,D)$ 的联合分布在交换两纵坐标时不变，且 $|D|\le\Delta$。同一路线的两档使用同一纵坐标配对分布，联合分布的总变差距离至多为 $5/24$。同一档内，两条路线的相位误差分布的总变差距离至多为 $1/10$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [纵坐标区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [计数与单重性](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
 
 在 $j=\pm1$ 档注入相位 $2j\sigma\Delta$，用两项次序正交分量读取 $\sec D\,e^{i(2j\sigma\Delta+(\Gamma_1-\Gamma_2)\log16+D)}$ 的复均值。参考曝光去掉旋子相位，加入标定相位 $\beta=\gamma_1\log(64/63)$。其制备与本路线两档等权混合的总变差距离至多为 $\eta$，两侧边缘分布和对角总质量相同。每种拟合用同一个允许反射的未知平面变换作用于三项带标签读数。
 
@@ -532,7 +532,7 @@ V_{v,H}(\delta)=\sum_{0<\gamma\le H}m_\gamma e^{-v\gamma^2/2}
 $
 各项均非负。取 $v=1/64,\ H=15$，只用第一枚标记零点就有 $V_{v,15}(\delta)>e^{-225/128}q_*^2$，其中 $q_*=23395739136/6726183492925$ 是统一的早期弦差下界。对 $x=225/128$，指数级数的有理上界为 $\sum_{j=0}^6 x^j/j!+x^7/(7!(1-x/8))<6$。因此八种情形均有 $V_v(\delta)\ge V_{v,15}(\delta)>q_*^2/6>1/500000$。在同步终点，$\delta=0$，两个对比均为零。
 
-在素数公式中，$V_v(\delta)$ 是同一中心化观测量在有符号钟差与零处的差。也可在共同登记的零点纵坐标上比较两路相位。冻结的 RH 输入提供临界线相位及共轭配对的高斯公式。应用这个对比需要保留共同相位参考，或把内点钟差送入现有观测量。[高斯素数观测量](ch03-s04-s04-prime-frequency-clock-filters.md) · [临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+在素数公式中，$V_v(\delta)$ 是同一中心化观测量在有符号钟差与零处的差。也可在共同登记的零点纵坐标上比较两路相位。引入的临界线定理将非平凡零点定位在临界线上。高斯观测量的显式公式将共轭零点的相位配对。应用这个对比需要保留共同相位参考，或把内点钟差送入现有观测量。[高斯素数观测量](ch03-s04-s04-prime-frequency-clock-filters.md) · [临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 在整个区间 $0\le d\le1/15$，有限和逐项微分给出 $d>0$ 时 $V_{1/64,15}'(d)>40d$。因 $\gamma d\le1$，保留项的导数均非负。第一项结合 $\sin(\gamma_1d)\ge2\gamma_1d/\pi$、$\gamma_1>14$ 与 $e^{-225/128}>1/6$ 即给出下界。因此
 $
