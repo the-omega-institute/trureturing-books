@@ -46,19 +46,118 @@ $$
  =\frac{6792357}{401408000}<\frac{17}{1000}.
 $$
 
-母节的全整数 Hilbert 对易子估计与完整 Gamma 预解式现在分别给出
+**保留正负载波抵消的 Gamma 估计。** 先写出完整压缩预解式。令 $0<\rho<1$、$u=1-\rho$、$\beta=\rho^M$，以 $\mathsf U$ 表示原 $N$ 个包络格上的零延拓一步移位，并设
+
+$$
+\begin{aligned}
+(a_\rho)_s&=(1-\rho w_s)^{-1},\qquad b_\rho=Wa_\rho,\\
+A_\rho&=\operatorname{diag}_s\frac{1-w_s}{1-\rho w_s},\\
+\mathcal R_\rho&:=F^*(I-\mathsf S_1)(I-\rho\mathsf S_1)^{-1}F\\
+ &=A_\rho\otimes I_N+
+ \frac{u(1-\beta)}M b_\rho a_\rho^{\mathsf T}\otimes
+ (I_N-\mathsf U)(I_N-\beta\mathsf U)^{-1}.
+\end{aligned}
+$$
+
+张量因子按扇区、包络排列；转置不取复共轭。这个有限恒等式保留两个外端点，因为 $\mathsf U^N=0$，其中的逆是有限几何和。它在 $\rho=0$ 连续延拓为 $F^*(I-\mathsf S_1)F$。验证公式时，先在双边包络符号 $|z|=1$ 上解 $y_k-\rho y_{k+1}=w_t^k$、$y_M=zy_0$：
+
+$$
+y_k=\frac1{1-\rho w_t}
+ \left(w_t^k+\frac{(z-1)\rho^{M-k}}{1-\beta z}\right).
+$$
+
+将 $y_k-y_{k+1}$ 与 $w_s^k$ 配对，利用 $\sum_{k=0}^{M-1}\rho^{M-k}w_s^{-k}=\rho w_s(1-\beta)/(1-\rho w_s)$，即得上式以 $\mathsf U=z$ 表示的五维对角加秩一符号。其非负移位幂再压缩回原有限区间，得到所写的有限恒等式。另一方面，直接由边界差的有限和，
+
+$$
+\mathcal R_\rho=\sum_{d=0}^{m-1}\rho^d(B_d-B_{d+1}),
+\qquad \|u\mathcal R_\rho\|\le\kappa_5.
+$$
+
+对每个 $\alpha_\ell=\ell+1/2$，取 $\rho_\ell=e^{-\alpha_\ell h}$。细格三角形与矩形积分给出误差块
+
+$$
+(E_\ell)^{pq}=\frac{u_\ell}h
+ \left[\frac{\mathcal R_{\rho_\ell}}
+ { (\alpha_\ell-ipT)(\alpha_\ell-iqT)}+
+ \frac{\mathcal R_{\rho_\ell}^*}
+ { (\alpha_\ell+ipT)(\alpha_\ell+iqT)}\right].
+$$
+
+逐项取绝对值会丢失载波符号之间的抵消。改用载波到 Gamma 项的算子
+
+$$
+(\mathcal L_Jc)_\ell=\sum_{p\ne0}\frac{c_p}{\alpha_\ell-ipT},
+\qquad 0\le\ell<J.
+$$
+
+这里 $c_p$ 可取包络空间中的向量。对 $p>0$ 令 $e_p=(c_p+c_{-p})/\sqrt2$、$o_p=(c_p-c_{-p})/\sqrt2$。则 $\mathcal L_Jc=\mathcal L_e e+i\mathcal L_o o$，其中两个实核分别为
+
+$$
+(\mathcal L_e)_{\ell p}=\frac{\sqrt2\alpha_\ell}{\alpha_\ell^2+p^2T^2},
+\qquad
+(\mathcal L_o)_{\ell p}=\frac{\sqrt2pT}{\alpha_\ell^2+p^2T^2}.
+$$
+
+这两个核可以先作完整求和。对任意绝对连续、总变差有限的可积函数 $f$，逐单位区间积分给出中点误差 $|\sum_{\ell\ge0}f(\ell+1/2)-\int_0^\infty f(x)\,dx|\le\frac12\int_0^\infty|f'(x)|\,dx$。取 $a=pT$、$b=qT$，有
+
+$$
+\int_0^\infty\frac{x^2\,dx}{(x^2+a^2)(x^2+b^2)}
+ =\int_0^\infty\frac{ab\,dx}{(x^2+a^2)(x^2+b^2)}
+ =\frac\pi{2(a+b)}.
+$$
+
+第一个被积函数单峰，最大值为 $(a+b)^{-2}$；第二个单调递减，起点值为 $(ab)^{-1}$。因此，包括任意部分和的 Gram 核都逐项满足
+
+$$
+\begin{aligned}
+(\mathcal L_e^*\mathcal L_e)_{pq}
+ &\le\frac\pi{T(p+q)}+\frac2{T^2(p+q)^2}
+ \le\frac\pi{T(p+q)}+\frac1{2T^2pq},\\
+(\mathcal L_o^*\mathcal L_o)_{pq}
+ &\le\frac\pi{T(p+q)}+\frac1{T^2pq}.
+\end{aligned}
+$$
+
+Hilbert 矩阵 $(p+q)^{-1}$ 的范数至多 $\pi$：用 Schur 权重 $p^{-1/2}$，将关于 $q$ 的递减和界于 $\int_0^\infty x^{-1/2}/(p+x)\,dx=\pi p^{-1/2}$。秩一核 $(pq)^{-1}$ 的范数是 $\sum_{p\ge1}p^{-2}<2$。这些逐项上界用于系数的绝对值，不将逐项比较误认作半正定序。于是
+
+$$
+\|\mathcal L_e\|^2\le\frac{\pi^2}T+\frac1{T^2},\qquad
+\|\mathcal L_o\|^2\le\frac{\pi^2}T+\frac2{T^2},\qquad
+\|\mathcal L_J\|^2\le\frac{2\pi^2}T+\frac3{T^2}.
+$$
+
+最后令 $\mathsf P(c)_p=c_{-p}$，并令 $\mathcal M_J$ 在第 $\ell$ 个 Gamma 坐标上等于 $u_\ell\mathcal R_{\rho_\ell}$。因 $\overline{(\alpha_\ell-ipT)^{-1}}=(\alpha_\ell+i pT)^{-1}$，完整部分误差精确分解为
+
+$$
+G_J-D_J=\frac1h\left(
+ \mathsf P\mathcal L_J^*\mathcal M_J\mathcal L_J+
+ \mathcal L_J^*\mathcal M_J^*\mathcal L_J\mathsf P\right).
+$$
+
+其中 $D_J$ 必须使用同一部分 Gamma 对角。$\mathsf P$ 是酉对合，$\|\mathcal M_J\|\le\kappa_5$。因而对每个 $J$、任意有限正负载波集合及其全部扇区耦合，
+
+$$
+\begin{aligned}
+\|G_J-D_J\|&\le\kappa_5\left(\frac{4\pi^2}{hT}+\frac6{hT^2}\right)
+ =\kappa_5\left(2\pi+\frac3{\pi T}\right)\\
+ &<\frac{17}{1000}\left(\frac{44}7+\frac3{1024000}\right)
+ =\frac{765952357}{7168000000}<\frac{107}{1000}<\frac18.
+\end{aligned}
+$$
+
+这里使用 $hT=2\pi$、$25/8<\pi<22/7$ 和 $T>327680$。任意有限载波集合可由全体有号载波上的算子作正交压缩，故不要求所选有限集合本身正负对称。该界由分析证明得到，没有重算算术匹配块或截断完整 Gamma 尾。
+
+母节的全整数 Hilbert 对易子估计与上面的完整 Gamma 估计分别给出
 
 $$
 \begin{aligned}
 \|V_{\mathrm{off}\ p}\|&<\eta_5:=\frac{1649}{1000},\\
-\|G_J-D_J\|&<\varepsilon_5:=\frac{17}{1000}
- \left(\frac{256}{25}+\frac3{512000}\right)
- =\frac{89129011}{512000000},\\
-\varepsilon_5/2+\eta_5&=\frac{1777705011}{1024000000}.
+\|G_J-D_J\|&<\varepsilon_5:=\frac{107}{1000}<\frac18,\\
+\varepsilon_5/2+\eta_5&=\frac{3405}{2000}.
 \end{aligned}
 $$
 
-第二行对每个 Gamma 部分型及其对应的部分对角都一致成立，包含所有正负载波与 Gamma 项。这里 $\varepsilon_5$ 大于 $1/8$，不能继续使用三扇区的 $1/16$ 半 Gamma 预算。相同的部分型一致比较与单调收敛论证给出精确定义域
+相同的部分型一致比较与单调收敛论证给出精确定义域
 
 $$
 \mathcal S_5\cap\operatorname{Dom}\mathfrak g
@@ -136,7 +235,141 @@ $$
 $$
 \frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
  >\frac{L_{12700}}2-\frac{1269}{50}-\frac{\varepsilon_5}{2}-\eta_5
- =-\frac{385427445543}{128000000000}>-\frac{121}{40}.
+ =-\frac{5955223737}{2000000000}>-\frac{149}{50}>-\frac{121}{40}.
 $$
 
-这扩大了满足目标混合下界的精确子空间。其余 $1019$ 个相位扇区及全部交叉耦合仍未控制；例如 $s=3$ 的基向量与 $\mathcal S_5$ 正交。原连续尾的混合下界、完整残差 Gram 验收及带有限秩修正的 $17/2$ Schur 谱隙仍未解决。[紧凑 Dirichlet GRH 证明与 Brox、Rubinstein 简化的范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)保持原状：一般 Dedekind、Hecke、Artin GRH 与零点单重性各有尚未填补的证明义务，独立完整的人类可读证明仍是另一目标。
+这给出了上述五扇区子空间上的完整混合下界。但 $s=3$ 的基向量仍与 $\mathcal S_5$ 正交。下面加入两个相邻扇区，先在 Gamma 增长足以承担完整算术代价的高载波范围控制这些新方向。
+
+<a id="七扇区的高载波下界"></a>
+
+## 七扇区的完整混合下界
+
+保留上述 $N,M,h,T$、原区间及两端的零延拓，改取 $S_7=\{-3,-2,-1,0,1,2,3\}$。每个非零有号载波仍有独立的七扇区包络。沿用上文的 $W,D_0,C_b,K_b,H_b$，只将扇区指标扩大。所有跨扇区条目均保留，且 $0\preceq C_b\preceq I$ 给出
+
+$$
+\|K_b\|\le\frac7M+2\sin\frac{3\pi}M
+ <\frac{181}{7168}.
+$$
+
+**角度覆盖的二次误差。** 对任意有限矩阵 $A,K$ 和正整数 $J$，令 $H(\theta)=A-e^{i\theta}K$、$\theta_j=2\pi j/J$。有
+
+$$
+\max_\theta\|H(\theta)\|
+ \le\max_{0\le j<J}\|H(\theta_j)\|
+   +\|K\|\left(1-\cos\frac\pi J\right)
+ \le\max_{0\le j<J}\|H(\theta_j)\|
+   +\frac{\|K\|\pi^2}{2J^2}.
+$$
+
+为证明它，取全局最大点 $\theta_*$，记最大值为 $F$。若 $F=0$ 则结论成立；否则取单位向量 $x$ 使 $\|H(\theta_*)x\|=F$，并置 $y=H(\theta_*)x/F$。标量函数 $f(\theta)=\operatorname{Re}\langle y,H(\theta)x\rangle$ 处处不超过 $F$，并在 $\theta_*$ 等于 $F$。令 $a=\langle y,Ax\rangle$、$b=\langle y,Kx\rangle$，则 $f(\theta)=\operatorname{Re}(a-e^{i\theta}b)$。若 $b=0$，它为常数；否则最大点满足 $e^{i\theta_*}b=-|b|$，所以
+
+$$
+f(\theta_*+\delta)=F-|b|(1-\cos\delta).
+$$
+
+取圆周距离不超过 $\pi/J$ 的最近网格点，使用 $|b|\le\|K\|$、$f(\theta_j)\le\|H(\theta_j)\|$ 和 $1-\cos\delta\le\delta^2/2$ 即得两式。这不要求谱范数可微或最大奇异值单重。
+
+[七扇区的完整程序与精确收据](https://gist.github.com/AlyciaBHZ/2e4fbed72b73b8e355523d6635d0e72e/5acc10ea7f064f741eb548dace578dcfef3fbc9f)在每个 $b=0,\ldots,1023$ 和 $j=0,\ldots,7$ 上，对
+
+$$
+\left(\frac{23}{1000}\right)^2I
+ -H_b(e^{2\pi ij/8})^*H_b(e^{2\pi ij/8})
+$$
+
+验证全部七个 LDL 主元严格为正。共 $8192$ 个矩阵、$57344$ 个严格主元，消元包含全部 $21$ 对跨扇区条目。区间尺度为 $10^{40}$，沿用上述 Machin 公式、余弦包围和正分母区间倒数；验收不使用数值特征值。将二次覆盖式用于 $A=D_0+K_b$、$K=K_b$、$J=8$，得到
+
+$$
+\kappa_7:=\sup_d\|B_d-B_{d+1}\|
+ <\frac{23}{1000}+\frac{181}{7168}\frac{(22/(7\cdot8))^2}{2}
+ =\frac{35050969}{1404928000}<\frac1{40}.
+$$
+
+这里仍先使用完整双边符号，再正交压缩到原来的 $N$ 个包络格；两个外端点和 $b=M-1$ 的进位均保留。独立的精确运算在 $\mathbb Q(\sqrt2,i)$ 中核对 $11025$ 个直接有限重叠条目，其中 $9800$ 个涉及端点、$1323$ 个涉及进位。这些有限核对支持程序；一般压缩恒等式由上文的推导给出。
+
+有号 Cauchy 核的估计与包络因子维数无关。上文的有限预解式、反射分解及 Hilbert 矩阵界因此适用于七扇区，给出
+
+$$
+\begin{aligned}
+\|G_J-D_J\|&<\varepsilon_7
+ :=\frac1{40}\left(\frac{44}7+\frac3{1024000}\right)
+ =\frac{45056021}{286720000}<\frac4{25},\\
+\|V_{\mathrm{off}\ p}\|&<\eta_7:=\frac{97}{40},\\
+\varepsilon_7/2+\eta_7&=\frac{1435648021}{573440000}.
+\end{aligned}
+$$
+
+第一行对每个 Gamma 前缀及任意有限 Gamma 指标集成立，$D_J$ 必须使用与 $G_J$ 相同的指标。它对有限有号载波集一致，保留正负载波、跨扇区及完整 Gamma 尾部的贡献。算术界仍包含全部 $322$ 个有号项和三个本原修正。独立的精确核对还覆盖 $2205$ 个有限预解式条目、$441$ 个扭曲符号条目和三个有号二次型分解。
+
+令 $\mathcal S_7$ 为全部 $p\ne0$ 的七扇区基向量的闭包。为在整个空间上给出下界，先用 Gamma 增长处理高载波。上文正项对数级数给出
+
+$$
+\begin{aligned}
+L_{27000}&=\frac{6214780751}{125000000},\\
+\tau_0(|p|T)/2-\|V^{pp}\|
+ &>\frac{L_{27000}}2-\frac{1269}{50}
+ =-\frac{130219249}{250000000},\qquad |p|\ge27000.
+\end{aligned}
+$$
+
+**完整有限匹配块。** 剩余 $26999$ 个正载波使用完整的 $3584$ 维块。[有限复现程序与完整验收收据](https://gist.github.com/AlyciaBHZ/9e1af59f7ffafa0bc415ed0fdf50b643/7a5e80eb0ece77fc3a29a28e9eb3ee2ed97ff8af)保留全部 $322$ 个有号算术项、$25,625,15625$ 处的修正、每个扇区耦合及两个原端点。平衡扇区集的共轭还覆盖负载波。
+
+沿用上文的相位与权重分母 $2^{25}$ 及系数分母 $D=2^{20}$。两个包络位移、七个目标扇区及 Hermitian 反射给出
+
+$$
+\|V^{pp}-Q_p\|\le\delta_7
+ :=28\cdot322\left(\frac{200}{2^{25}}+\frac2{2^{20}}\right)
+ =\frac{37191}{524288}.
+$$
+
+实际细位移模 $1024$ 的余数从不等于 $1023$，故插值与舍入使用同样的两个包络滞后。出现的滞后 $512$ 按原零延拓丢弃。上文有序的 $7\times7$ Toeplitz 平方递推保留两个有限端点修正。用同样的有理弦界包围完整标量行和，可认证其中 $26985$ 个正载波。它们使用 Gamma 下端点 $L_{\min(p,64)}$；对较大的有限载波，单调性允许使用 $L_{64}$。
+
+其余载波为
+
+$$
+\mathcal P_4=\{1,2,3,4,5,6,7,8,9,10,11,12,14,18\}.
+$$
+
+它们使用各自的 $L_p$ 及更紧的四次幂界。对每个 $p\in\mathcal P_4$，将 $EQ_p^2$ 的实虚分量朝零截断，其中 $E=4096$，得到 Hermitian 整数矩阵 $R_p$。取 $d=3584$，完整条目误差与全行证书给出
+
+$$
+\begin{aligned}
+\|Q_p^2-R_p/E\|&\le2d/E,\\
+\max_i\sum_j|(R_p^2)_{ij}|&\le r_p^2,\\
+\|V^{pp}\|&\le\sqrt{\frac{r_p+2d}{E}}+\delta_7\le C_p.
+\end{aligned}
+$$
+
+验收时将最后的平方根向上取有理包围。例如，$r_1=407160$ 给出 $\|Q_1^2\|\le51791/512$ 及 $\|V^{11}\|\le10620487/1048576$。整数范围检查先于乘法，覆盖每个乘积、累加器与弦界运算。对每个四次幂块，独立的任意精度乘法核对 $245$ 个舍入平方条目及五个四次幂条目，包含内部与边界位置。另在载波 $2,3,64,3890,26999$ 上直接核对五个完整的 $7\times7$ 平方条目。这些抽查支持程序；验收使用每一标量行，而非仅凭抽查。
+
+完整收据逐一验证
+
+$$
+\frac{L_{b(p)}}2-C_p>-\frac{130219249}{250000000},
+\qquad 1\le p\le26999,
+\qquad
+b(p)=\begin{cases}p,&p\in\mathcal P_4,\\\min(p,64),&p\notin\mathcal P_4.\end{cases}
+$$
+
+这里 $C_p$ 是平方或四次幂证书向上取整的完整算术界。因此，同一个匹配载波下界对每个非零有号载波成立；没有用五扇区的较小压缩推断任何低载波块。
+
+**精确定义域与完整混合下界。** 正的部分 Gamma 型单调收敛，且与相应部分对角型的误差一致有界。因此
+
+$$
+\mathcal S_7\cap\operatorname{Dom}\mathfrak g
+ =\left\{\sum_{p\ne0}c_p:
+   \sum_{p\ne0}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
+$$
+
+有限载波和是型核：加权对角尾与有界误差的尾均趋于零，无需以单独的 $L^2$ 收敛替代型收敛。完整交叉预算同时覆盖低高载波之间、正负号之间及扇区之间的耦合。对每个非零 $f\in\mathcal S_7\cap\operatorname{Dom}\mathfrak g$，有
+
+$$
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+ >-\frac{130219249}{250000000}
+   -\frac{1435648021}{573440000}
+ =-\frac{5419811642457}{1792000000000}
+ >-\frac{121}{40}.
+$$
+
+最后的严格余量为 $988357543/1792000000000$。这给出七扇区闭包上的完整混合下界，覆盖全部非零有号载波以及完整 Gamma 核和算术核。其余 $1017$ 个相位扇区仍在这个子空间之外。原连续尾的混合下界、完整残差 Gram 验收及带有限秩修正的 $17/2$ Schur 谱隙仍未解决。
+
+上述结论均为手工推导（`ARGUED`）。参考基线仍是 $76{,}149$ 行的紧凑 Dirichlet GRH 证明（2026 年 11 月 25 日）及 [Brox、Rubinstein 的简化](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)。经典 RH 与 Dirichlet GRH 已有冻结 Lean 证明；一般 Dedekind、Hecke、Artin GRH、零点单重性及独立完整的人类可读证明各有尚未填补的义务。
