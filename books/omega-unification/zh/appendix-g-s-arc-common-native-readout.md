@@ -797,3 +797,31 @@ $$
 对频率 $p^r$，兰道主项按高度为 $-\log(p)/(2\pi p^{r/2})$。为论证全频级数，取 $L=\lceil2\log\log Y/\log5\rceil$。剩余傅里叶尾在除以 $Y$ 后为 $O(5^{-L}\log Y)=o(1)$，用到了 $N(Y)=O(Y\log Y)$。保留的 $p^r$ 至多为 $p^L$，这是 $\log Y$ 的固定幂数量级。各整数频率距不同素数幂至少一，[Gonek 一致公式，定理 1](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)给这 $L$ 项的总误差一个 $\log Y$ 的固定幂上界，除以 $Y$ 即趋零。主项中两条几何级数求和给出所示有理式。
 
 取前十万个正零点，以末个纵坐标作分母，将每个表值扩成半径 $3\cdot10^{-9}$ 的实球，用 $96$ 位球算术计算同一公式。对 $p=2,5$，中心化读数分别约为 $-0.01086562,-0.01336353$，理论极限约为 $-0.01087064,-0.01336966$。[纵坐标原表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## 经典零点上的反演与数值条件
+
+<a id="mirror-arc-octant-ninety-classical-zero-memory-certificate"></a>
+
+**同样九十个单端口读数，改变零点采样窗口会把反演误差改变多少？** `MODEL / ARGUED` 在[十路径素数钟](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-path-rh-memory-readout)上取按升序排列的前十个素数 $2,3,5,7,11,13,17,19,23,29$。按字典序枚举 $j<k$，令 $w_{jk}=\log(p_k/p_j)>0$。将 $45$ 个实部及 $45$ 个虚部分别排列成未知向量。读 $y=(100V-10)/2$，在高度 $g$ 的矩阵行由 $45$ 项 $\cos(g w_{jk})$ 及 $45$ 项 $-\sin(g w_{jk})$ 组成。
+
+正零点从一号起算。取编号 $1+h t$，$0\le t<90$，分别比较 $h=1$ 与 $h=500$。将每个原表纵坐标扩大为半径 $3\cdot10^{-9}$ 的实球，以 $128$ 位实球求对数、正弦、余弦及矩阵逆。两个矩阵均可逆。在逆阵每行把各元素绝对值区间的下端相加，再对行取最大，给出诱导无穷范数的下界；上端同法给出上界。所得结果为
+$$
+61187<\|A_1^{-1}\|_\infty<62621,\qquad
+17.940<\|A_{500}^{-1}\|_\infty<17.942 .
+$$
+两种设计的仪器、路径和读数个数都相同。对分量分别有界的 $y$ 扰动，前九十个连续零点的最坏放大倍数超过间隔取样的 $3400$ 倍。[纵坐标原表与精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+用表中点做反演而在真实零点采样，单行额外 $y$ 误差至多为 $3\cdot10^{-9}\sum_{j<k}w_{jk}<1.435\cdot10^{-7}$，因为 $|G_{jk}|\le1$。对 $h=500$，若各次强度 $V$ 的绝对误差至多为 $\epsilon$，恢复的每个实部或虚部误差至多为 $17.942(50\epsilon+1.435\cdot10^{-7})$。这是有限表值与线性测量设计的计算结果。
+
+<a id="mirror-arc-octant-rational-setting-stability"></a>
+
+**把参考相位全部限制为有理坐标，九十次反演还能保持怎样的数值稳定性？** `MODEL / ARGUED` 沿用[十路径循环设计](appendix-g-native-phase-readouts.md#mirror-arc-octant-ninety-path-memory-readings)的十个整数载频和 $r=1,\ldots,90$ 的窗口。取有理单位旋子
+$$
+\lambda=\frac{(b+ia)^2}{b^2+a^2},\qquad
+\delta=\left|2\arctan(a/b)-2\pi/91\right|.
+$$
+矩阵第 $r$ 行、频率 $k=d_j-d_i\ne0$ 的系数为 $\lambda^{rk}$。由 $|e^{ix}-e^{iy}|\le|x-y|$，该矩阵与理想循环矩阵之差的算子二范数至多为其 Frobenius 范数，进而至多为
+$$
+E=\delta\sqrt{\sum_{r=1}^{90}r^2\sum_{i\ne j}(d_j-d_i)^2}.
+$$
+循环矩阵的最大、最小奇异值为 $\sqrt{91},1$。若 $E<1$，有理设计的二范数条件数至多为 $(\sqrt{91}+E)/(1-E)$。当 $(a,b)=(22,637)$ 时，用 $96$ 位实球求反正切给出 $\delta<3.470\cdot10^{-7}$、$E<0.06759$，条件数小于 $10.31$。取 $(309,8947)$ 时 $\delta<3.560\cdot10^{-9}$、$E<0.000694$，条件数小于 $9.547$。仪器只需将同一个有理旋子取整数幂。此处的实数角标尺用于核对稳定性；理想设计的条件数是 $\sqrt{91}\approx9.5394$。

@@ -784,3 +784,83 @@ For example, uniform-port intensity $9/10$ allows route success at most $9/25$. 
 Dilate any memory measurement isometrically to orthogonal outcome projections $\Pi_j$. Write $C=\sum_j|j\rangle\langle j|\otimes\Pi_j$ for correct guessing and $B=|s\rangle\langle s|\otimes I$ for the uniform port. Orthogonality gives $CBC=C/10$, hence $\|CB\|=1/\sqrt{10}$ and $\|C(I-B)\|=3/\sqrt{10}$. Split $C\Psi$ through $B$ and $I-B$ and apply the triangle inequality to obtain the bound.
 
 In a ten-dimensional memory with uniform unit vector $s_M$, take $f_j=(|j\rangle-s_M/\sqrt{10})/\sqrt{9/10}$ and $m_j=\sqrt V\,s_M+\sqrt{1-V}\,f_j$. Each tag is normalized and $\sum_j f_j=0$. Standard-basis measurement on the memory gives exactly the stated guessing probability, attaining the bound at every $0\le V\le1$. The relation uses coherent equal-amplitude control, the specified terminal port, and tunable memory tags.
+
+## Port fluctuations, attention weights, and observer memory
+
+<a id="mirror-arc-octant-zero-variance-memory-dimension"></a>
+
+**What can terminal intensity fluctuations tell us about the dimension of the observer's memory window?** `MODEL / ARGUED` For the [ten-path readings at the classical zeros](#mirror-arc-octant-ten-path-rh-memory-readout), let $S$ denote the zero-count-normalized limiting mean of $[V(\gamma)-1/10]^2$. The ten equiprobable unit tags have mean state $\rho_M=10^{-1}\sum_j|m_j\rangle\langle m_j|$. Orthogonality of the ordered prime-ratio frequencies gives
+$$
+\mathrm{tr}(\rho_M^2)=\tfrac1{10}+100S,\qquad
+\mathrm{rank}(\rho_M)\ge\frac{1}{1/10+100S}.
+$$
+The second inequality applies Cauchy–Schwarz to the nonzero eigenvalues of a trace-one positive matrix. For a memory of complex dimension at most $d$, $1\le d\le10$, this gives $S\ge(10-d)/(1000d)$. For instance a three-dimensional memory cannot bring the fluctuation below $7/3000$. At zero fluctuation the ten tags are mutually orthogonal. At $9/1000$ all tags share a ray.
+
+Every dimension attains its bound. Put $\xi=e^{2\pi i/10}$ and $m_j=(1,\xi^j,\ldots,\xi^{(d-1)j})/\sqrt d$ for $j=0,\ldots,9$, marking them with ten distinct primes. Fourier orthogonality gives $\rho_M=I_d/d$. The operators $(d/10)|m_j\rangle\langle m_j|$ sum to the identity on this space and report each route correctly with probability $d/10$. For any measurement, the uniform-prior success probability is at most the sum of its operator traces divided by ten, namely $d/10$. A single tag design thus attains both the minimum fluctuation and the maximum mean route success allowed by that dimension.
+
+<a id="mirror-arc-octant-weighted-qubit-attention-threshold"></a>
+
+**As attention concentrates on one equal-terminal history, how should a two-state memory allocate its tags to minimize terminal fluctuations?** `MODEL / ARGUED` In the [ten-path prime-clock experiment](#mirror-arc-octant-ten-path-rh-memory-readout), use the known amplitudes $\sqrt{w_j}$ at both launch and recombination, with $w_j>0$ and $\sum_jw_j=1$. The port intensity is $\|\sum_j w_jp_j^{i\gamma}m_j\|^2$. Write $r_j=w_j^2,\ t=\sum_jr_j$ for the zero-count-normalized mean intensity. For unit tags in a two-dimensional complex memory, the second moment $S_w$ centered at $t$ satisfies
+$$
+\min S_w=\frac{t^2+\max(0,\,2\max_jr_j-t)^2}{2}-\sum_jr_j^2 .
+$$
+Orthogonality of the ordered ratios of distinct primes gives $S_w=\mathrm{tr}(T^2)-\sum r_j^2$ for $T=\sum r_j|m_j\rangle\langle m_j|$. Using the unit Bloch vector $n_j$ of each pure tag gives $\mathrm{tr}(T^2)=(t^2+\|\sum r_j n_j\|^2)/2$. The smallest resultant of vectors of lengths $r_j$ is $\max(0,2\max r_j-t)$. When the longest exceeds the sum of the rest, point all shorter vectors in the opposite direction. Otherwise a closed planar polygon realizes zero. Each chosen unit vector represents an admissible pure memory state.
+
+Give the repeated-gate history weight $a\ge1/10$ and each of the other nine weight $b=(1-a)/9$. For $1/10\le a<1/4$ one can attain $T=tI/2$. A zero resultant in this range requires the nine alternatives to occupy more than one ray. The threshold follows from $a^2\ge9b^2\iff a\ge3b\iff a\ge1/4$. For $1/4\le a<1$, equality in the triangle bound forces all nine lighter Bloch vectors to align opposite the heavy one, including when the largest length equals the sum of the rest. Their tags occupy one common ray orthogonal to the heavy tag, giving $S_w=72b^4$. At $a=1/4$ this is $1/288$ and $T=tI/2$. The threshold depends on the shared launch and return weights and the two-state memory. Above it the minimum-fluctuation memory identifies the heavy path against all others, while the nine lighter paths have identical memory rays.
+
+<a id="mirror-arc-octant-ninety-path-memory-readings"></a>
+
+**How many fixed settings of a single real intensity port recover the entire Gram matrix of ten fixed unit memory tags?** `MODEL / ARGUED` In the [ten-path memory Gram matrix](#mirror-arc-octant-ten-path-rh-memory-readout), assume only that its ten diagonal entries are one, with memory dimension allowed to reach ten. The Gram matrix determines the tags up to an isometry of their spans. Use $D=(0,8,11,24,28,33,34,70,72,84)$. Its ninety ordered differences $d_k-d_j$ cover each nonzero residue modulo $91$ exactly once, verifiable by incrementing a residue count for each ordered pair of different positions. Take $\omega=e^{2\pi i/91}$, apply phase $\omega^{rd_j}$ to path $j$ at reading $r$, and observe the combined intensity $V_r$. Then
+$$
+100 V_r=10+\sum_{j\ne k}G_{jk}\omega^{r(d_k-d_j)}.
+$$
+The sum of all ninety-one intensities is known to be $91/10$. Measure only $r=1,\ldots,90$, recover $V_0$ from that sum, and invert by discrete Fourier transformation. Before deleting row zero the nonzero Fourier columns are orthogonal with squared norm ninety-one. After deletion the coefficient Gram matrix is $91I-\mathbf1\mathbf1^*$ with eigenvalues $91$ and $1$. The unnormalized coefficient matrix of the ninety readings therefore has two-norm condition number $\sqrt{91}$.
+
+All reference phases can alternatively have rational real and imaginary parts. Replace $\omega$ by $\lambda=(3+4i)/5$, take $r=0,\ldots,89$, and subtract the known constant ten. Since $2\mathrm{Re}\,\lambda=6/5$ is rational and nonintegral, $\lambda$ cannot be a root of unity. The ninety distinct integer differences give ninety distinct nodes $\lambda^{d_k-d_j}$, so the Vandermonde matrix is invertible. The stated condition number is for the cyclic design. Conversely, Hermitian perturbations with zero diagonal have ninety real degrees of freedom. Near the identity all sufficiently small such perturbations preserve positivity and are realizable as unit-tag Gram matrices. Each preset intensity supplies one real linear reading of the unknown entries. Fewer than ninety settings leave a nonzero kernel direction, proving the claimed minimum.
+
+<a id="mirror-arc-octant-midpoint-unambiguous-labels"></a>
+
+**If the midpoint observer may return an inconclusive outcome, what error-free identification rate can it guarantee for all eleven routes?** `MODEL / ARGUED` Fix the [coherent label probe and midpoint schedule](#mirror-arc-octant-midpoint-ten-equal-histories). The candidates are idle and ten distinct first gates. The latter states are orthonormal, each with overlap $1/4$ against idle. Allow eleven conclusive labels and one inconclusive outcome, with no erroneous labels. The optimal success guaranteed on every route is
+$$
+p_{\rm guaranteed}=1-\sqrt{10}/4 .
+$$
+The Gram matrix has unit diagonal and ten off-diagonal overlaps in the idle row and column. Its eigenvalues are nine copies of one and $1\pm\sqrt{10}/4$. Conclusive probabilities $p_i$ are feasible precisely when $G-\mathrm{diag}(p_i)\succeq0$. Indeed an isometry realizing the measurement maps each input to its own success label plus a vector in a common failure space. The residual Gram matrix must be positive semidefinite, and any such matrix can be realized by failure vectors. The smallest eigenvalue therefore bounds a common guarantee, attained by taking all $p_i$ equal to that eigenvalue.
+
+For uniform priors on the eleven routes, maximizing only the mean conclusive rate gives a different optimum. Symmetrize over the ten first gates and call the failure probabilities for idle and for each two-step route $q_0,q$. The residual matrix is positive semidefinite precisely when $q_0q\ge10/16=5/8$. Minimizing $q_0+10q$ for $0\le q_0,q\le1$ gives $q_0=1,q=5/8$ and mean conclusive rate $15/44$. The first objective protects every route. The second assigns idle entirely to the inconclusive outcome. Both optimize the measurement with the specified probe.
+
+<a id="mirror-arc-octant-untimed-forest-memory-ranks"></a>
+
+**Does the complete histogram of terminal intensity determine how many dimensions the midpoint memory occupies?** `MODEL / ARGUED` Use the [ten-path prime clocks](#mirror-arc-octant-ten-path-rh-memory-readout). Take two real Gram matrices with unit diagonal. Place weights $1/3,2/3,2/3$ on three undirected edges and set all other off-diagonal entries to zero. For the star use edges $12,13,14$ in that order. For the chain use $12,23,34$. Both have six further independent unit tags. The star's edge-weight vector has length one, so its four-dimensional block has eigenvalues $2,1,1,0$ and the ten-dimensional matrix has rank nine. Ordering the chain by its bipartition gives off-diagonal block
+$$
+C=\begin{pmatrix}1/3&0\\2/3&2/3\end{pmatrix}.
+$$
+Its singular values are both positive with squared sum one, hence each is less than one. The chain Gram eigenvalues are $1\pm\sigma_1,1\pm\sigma_2$ on the four vertices. The full matrix is positive definite of rank ten.
+
+Under equal sampling of positive zero ordinates with multiplicity up to increasing height, the phases of ten distinct primes jointly approach uniform torus measure. Under the imported RH, the fixed-frequency Landau formula divided by the zero count makes every nonconstant integer character average vanish. For uniform vertex phases on a tree, change coordinates to one root phase and the differences along oriented edges. This change has an integer inverse, so the three edge differences are independent and uniform. Both terminal intensities therefore have limiting law
+$$
+\frac1{10}+\frac1{50}\left(\tfrac13\cos U_1+\tfrac23\cos U_2+\tfrac23\cos U_3\right)
+$$
+with independent uniform circle angles $U_j$. Even all intensity moments in this clock-unlabeled limiting statistic cannot decide between ranks nine and ten. Retaining the ordinates makes the three edges separately identifiable through the ordered prime-ratio correlations.
+
+<a id="mirror-arc-octant-clockless-bargmann-orientation"></a>
+
+**Can any number of real sign cuts read the Berry handedness of an octant triangle after discarding clock ordinates?** `MODEL / ARGUED` In the [ten-path port](#mirror-arc-octant-ten-path-rh-memory-readout), compare a set of fixed unit memory tags with its complex conjugate. Apply any family of known real sign patterns $\pm1$, pairing readings taken at the same hidden clock phase. At vertex phases $\theta$ the entire vector of readings for conjugate tags equals the vector for the original tags at $-\theta$. Uniform torus measure induced by the classical zeros therefore gives identical limiting joint distributions for all such real sign observations.
+
+An oriented quarter turn additionally permits exact triangle transport at a single hidden setting. Put $H_{jk}=G_{jk}e^{i(\theta_k-\theta_j)}$ and let $V_A$ negate the paths in $A$. The double difference
+$$
+\frac{100}{8}(V_\varnothing-V_{\{j\}}-V_{\{k\}}+V_{\{j,k\}})=\mathrm{Re}\,H_{jk}
+$$
+isolates edge $jk$. Apply a preliminary phase $i$ to path $k$ and repeat the difference to read $-\mathrm{Im}\,H_{jk}$. Combining the complex readings on three directed edges gives $H_{12}H_{23}H_{31}=G_{12}G_{23}G_{31}$, since all hidden clock phases cancel. This requires a shared phase configuration across exposures and a calibrated direction for the extra quarter turn.
+
+For memory states $(1,0),(1,1)/\sqrt2,(1,i)/\sqrt2$, put the remaining seven on mutually orthogonal directions orthogonal to their span. The first three Bloch vectors point to the north pole and two perpendicular equatorial axes. Their Bargmann product is $(1+i)/4$, and conjugate tags give $(1-i)/4$. The measured arguments are $\pi/4$ and $-\pi/4$, respectively. This specifies the reference operation detecting octant orientation with a real intensity at each terminal exposure.
+
+<a id="mirror-arc-octant-measured-attention-fixed-point"></a>
+
+**How can a finite observer give a self-consistency angle an operational definition using both the port and the path record?** `MODEL / ARGUED` Add a testable calibration rule to the [ten-route interference and memory tradeoff](#mirror-arc-octant-ten-route-information-and-interference). Operate on the attainable upper bound and require the present uniform-port intensity $V$ to equal the optimal route-guessing probability $P$ at that setting. On the branch $1/10\le V\le1$, write $V=\cos^2\theta$ and $\theta_0=\arccos(1/\sqrt{10})$. Then
+$$
+P=f(V)=\cos^2(\theta_0-\theta),\qquad
+\theta_{\rm bal}=\theta_0/2,\qquad V_{\rm bal}=P_{\rm bal}=\frac{1+1/\sqrt{10}}2 .
+$$
+Indeed $\cos\theta_0=1/\sqrt{10}$ and $\sin\theta_0=3/\sqrt{10}$, while $\cos^2$ decreases strictly on $[0,\theta_0]$. Both readings at balance are approximately $0.658114$.
+
+Feeding the optimal route success back as the next intensity gives $V_{r+1}=f(V_r)$. In angle coordinates this is the reflection $\theta\mapsto\theta_0-\theta$. Hence $f^2(V)=V$. Every initial value other than the unique balance point lies on a two-cycle, including the alternating endpoints $1$ and $1/10$. A unique fixed point alone supplies no dissipative or attracting time law. This balance angle depends on the ten equal-amplitude paths and the chosen calibration. The diagonal catalog construction of §30.10 specifies a map, a catalog, and a capture condition for its self-reference test. Connecting these constructions to each other or to a physical gravitational observable would require a corresponding measurement map. [Diagonal capture condition in *Quantum Geometry*](https://github.com/the-omega-institute/trureturing-books/blob/acf106ed000b955adcfb7d1f075a7f7a3ad630e5/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L312)
