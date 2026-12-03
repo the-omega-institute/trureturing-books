@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "64592e98803f0b5f02132d0342ff2a54d3bfc7b0",
-  "pinned_at": "2026-12-03T09:50:15Z",
+  "commit": "dca028d47383d2a6a22ad0d5be1d3c0a262dd6a2",
+  "pinned_at": "2026-12-03T10:46:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1102,6 +1102,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Interpolation/DyadicCentralElementary.central_elementary_ne_zero": {
+      "module": "D5/S3/Analytic/Interpolation/DyadicCentralElementary",
+      "name": "D5.S3.Analytic.Interpolation.DyadicCentralElementary.central_elementary_ne_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:a9514b71b6d691a2c5633c74771d131e4324736fe6234198e739d1f2c9aec30e",
+      "line": 155,
+      "signature": "theorem central_elementary_ne_zero {R : Type*} [CommRing R] [IsDomain R] [CharZero R] (hunit : ¬ IsUnit (2:R)) (d : ℕ) (u : Fin (2*d) → R) : ∑ S ∈ (univ : Finset (Fin (2*d))).powersetCard d, (∏ i ∈ S, (1 + 4*u i)) ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Isolation/RiemannZetaPositiveRealSign.riemannZeta_ofReal_sign": {
       "module": "D5/S3/Analytic/Isolation/RiemannZetaPositiveRealSign",
       "name": "D5.S3.Analytic.Isolation.RiemannZetaPositiveRealSign.riemannZeta_ofReal_sign",
@@ -1548,40 +1561,25 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.bestAnchoredAmplification_tendsto",
       "kind": "theorem",
-      "statement_id": "sha256:bf98baa6b95c48bdb1e0e02afafce131007f996e2e00289edbf37169137bdcbf",
+      "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
       "line": 534,
-      "signature": "theorem bestAnchoredAmplification_tendsto (n : ℕ) : Tendsto (fun t => bestAnchoredAmplification n t) (𝓝[>] (0 : ℝ)) (𝓝 (((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * ((2:ℝ)^(n+1) * (1-cos ((n+1:ℕ)*π/(n+2:ℕ)))^(n+2))))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem bestAnchoredAmplification_tendsto (n : ℕ) : Tendsto (fun t => bestAnchoredAmplification n t) (𝓝[>] (0 : ℝ)) (𝓝 (((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * ((2:ℝ)^(n+1) * (1-cos ((n+1:ℕ)*π/(n+2:ℕ)))^(n+2))))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_inverse_amplification",
       "kind": "theorem",
-      "statement_id": "sha256:bf98baa6b95c48bdb1e0e02afafce131007f996e2e00289edbf37169137bdcbf",
+      "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
       "line": 502,
-      "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_three_anchored_ratios",
       "kind": "theorem",
-      "statement_id": "sha256:bf98baa6b95c48bdb1e0e02afafce131007f996e2e00289edbf37169137bdcbf",
+      "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
       "line": 895,
-      "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
@@ -14879,7 +14877,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability",
       "name": "D5.S3.Geometry.ProbabilityTransport.FiniteRateDelayStability.three_clock_uniform_stability",
       "kind": "theorem",
-      "statement_id": "sha256:6fce0ca4546a1283b59987a919408596d4287557838aff1d7c61d73490201505",
+      "statement_id": "sha256:02140319d81bda03e6a5fbb50762886cbf6530f1c8a520edac47df04d35ee4be",
       "line": 582,
       "signature": "theorem three_clock_uniform_stability : ∃ C : ℝ, 0 < C ∧ ∀ (p q : Fin 64 → ℝ) (x y η : ℝ), (∑ i, p i) = 1 → |x| ≤ offsetBound → |y| ≤ offsetBound → (∀ i, |mean p x (threeClockCommand i) - mean q y (threeClockCommand i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
       "axioms": [
@@ -14947,7 +14945,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelayStability.fixed_schedule_stability",
       "kind": "theorem",
-      "statement_id": "sha256:f1a9744cb1d8cd10209657f4d71345c30e66f4eeb935678b1832f15b9b6c0e55",
+      "statement_id": "sha256:fbb535f006cde788c6e9aab4b7ec2a109093e5737ac4d7d10e6dd9da7b4af8ef",
       "line": 238,
       "signature": "theorem fixed_schedule_stability {p q : Fin 64 → ℝ} {x y μ η : ℝ} (hμ : 0 < μ) (hp : μ ≤ p 63) (hq : ∀ c, 0 ≤ q c) (hq1 : ∑ c, q c = 1) (hx : |x| ≤ offsetBound) (hy : |y| ≤ offsetBound) (hm : margins *ᵥ p = margins *ᵥ q) (hmain : ∀ i, |mean p x (mainCommand i) - mean q y (mainCommand i)| ≤ η) (hextra : |mean p x extraCommand - mean q y extraCommand| ≤ η) : |x - y| ≤ 80 * η / μ ∧ ‖p - q‖ ≤ 620000 * (η + 160 * η / μ)",
       "axioms": [
@@ -14960,7 +14958,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelayStability.small_top_mass_delay_ambiguity",
       "kind": "theorem",
-      "statement_id": "sha256:f1a9744cb1d8cd10209657f4d71345c30e66f4eeb935678b1832f15b9b6c0e55",
+      "statement_id": "sha256:fbb535f006cde788c6e9aab4b7ec2a109093e5737ac4d7d10e6dd9da7b4af8ef",
       "line": 433,
       "signature": "theorem small_top_mass_delay_ambiguity : ∃ x y : ℝ, |x| ≤ offsetBound ∧ |y| ≤ offsetBound ∧ x ≠ y ∧ ∀ μ : ℝ, 0 < μ → μ ≤ 1 / 64 → ∃ p q : Fin 64 → ℝ, (∀ c, 0 < p c ∧ 0 < q c) ∧ (∑ c, p c) = 1 ∧ (∑ c, q c) = 1 ∧ margins *ᵥ p = margins *ᵥ (fun _ => (1 / 64 : ℝ)) ∧ margins *ᵥ q = margins *ᵥ (fun _ => (1 / 64 : ℝ)) ∧ p 63 = μ ∧ q 63 = μ ∧ (∀ i, |mean p x (mainCommand i) - mean q y (mainCommand i)| ≤ 128 * μ * |x - y|) ∧ |mean p x extraCommand - mean q y extraCommand| ≤ 128 * μ * |x - y|",
       "axioms": [
@@ -14986,9 +14984,22 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget",
       "name": "D5.S3.Geometry.ProbabilityTransport.WindowAdaptiveBudget.exists_three_clock_scan",
       "kind": "theorem",
-      "statement_id": "sha256:3d4a9ef280e8f9ca88ceeafce7dab7e0a71e9b220d1509d89825b6565cca60f6",
+      "statement_id": "sha256:0558521b2f7333558e85b2b12120a33c45c5ffd11732b725ea3e89ac1cadd321",
       "line": 399,
       "signature": "theorem exists_three_clock_scan : ∃ (coefficient : ℝ → ℝ → Fin 64 → ℝ) (step : List ℝ → ℝ), (∀ t x p, coefficient t x ⬝ᵥ p = mean p x t) ∧ (∀ history x, |x| ≤ offsetBound → Real.log 2 < step history + x ∧ step history + x < Real.log 3) ∧ ∀ (p q : Fin 64 → ℝ) (x y : ℝ), (∀ j, 0 ≤ p j) → (∀ j, 0 ≤ q j) → (∑ j, p j) = 1 → (∑ j, q j) = 1 → |x| ≤ offsetBound → |y| ≤ offsetBound → transcript coefficient step p x 64 = transcript coefficient step q y 64 → p = q ∧ x = y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.exists_noisy_scan": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.WindowAdaptiveStability.exists_noisy_scan",
+      "kind": "theorem",
+      "statement_id": "sha256:8bbf7f2c58542ac743af65f91d83a9f3c51a1e00946e4b93083b2208811d9d80",
+      "line": 775,
+      "signature": "theorem exists_noisy_scan (rate : Fin (n+1) → ℝ) (b : ℝ) (hb : 0 < b) (hr : ∀ j, 0 < rate j) (hgap : ∀ i j, i < j → 4*b ≤ activation rate j - activation rate i) : ∃ (step : List ℝ → ℝ) (C : ℝ), 0 < C ∧ (∀ history, ∃ i : Fin (n+1) × Fin 2, step history = pairedCommand rate b i) ∧ ∀ (h : List ℝ), h.length = n+1 → ∀ (p q : Fin (n+1) → ℝ) (x y η : ℝ), (∀ j, 0 ≤ p j) → (∀ j, 0 ≤ q j) → (∑ j,p j)=1 → (∑ j,q j)=1 → |x|≤b → |y|≤b → 0 ≤ η → (∀ l (hl : l < h.length), |finiteMean rate p x (step (h.take l)) - h[l]| ≤ η) → (∀ l (hl : l < h.length), |finiteMean rate q y (step (h.take l)) - h[l]| ≤ η) → |x-y",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18469,6 +18480,14 @@
       "statement_id": "sha256:8fcbf6f1a50e938336b037b295e52dec4f54b3d9aa68241b1359f134d54b16e8",
       "line": 59,
       "signature": "lemma inner_feature (p q : ℍ[ℝ]) : ⟪feature p, feature q⟫_ℝ = (1 + ⟪p, q⟫_ℝ) / 2"
+    },
+    "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel": {
+      "module": "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel",
+      "name": "D5.S3.Quantum.AURICOmega.QuaternionComparisonModel.quaternionModel",
+      "kind": "def",
+      "statement_id": "sha256:8fcbf6f1a50e938336b037b295e52dec4f54b3d9aa68241b1359f134d54b16e8",
+      "line": 72,
+      "signature": "def quaternionModel : TernaryComparison (unitary ℍ[ℝ]) where tri x y z"
     },
     "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_chainConnected": {
       "module": "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel",

@@ -264,7 +264,11 @@ $$
 
 沿用[相位采样设置](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification)中的未知公共相位与已标号读数，在制备侧插入门字，并在 $D_4$ 上执行全部原生门。保留时钟等价恰要求右因子保持无向 $i$ 轴。理想情形下，该轴每步等概率移向其余两轴之一，故返回概率满足 $p_0=1$、$p_{d+1}=(1-p_d)/2$，即 $p_d=[1+2(-1/2)^d]/3$。零点编码的保留概率与 $p_d$ 相差至多 $\Delta_{T,d}$，一步严格为零，两步为 $1/2+O(1/\log T)$。任何取值在 $[0,1]$ 且仅由门字决定的读数，其均值也有同一加性误差。例如固定输入和秩二观察面，在保留等价的双门上作条件平均，记忆份额为 $1/2+O(1/\log T)$，因为理想条件事件的概率为 $1/2$。同时读取 $\gamma$ 就能逐条核对 $W_d=W_d(x(\gamma))$，若独立均匀抽取门字，这项核对仅以 $64^{-d}$ 的概率通过。把这项有限门统计用于物理计时，还需另行标定轨迹与钟的耦合。
 
-当 $\log T\ge C2^d$ 时，任一指定深度 $d$ 门词在高度 $T$ 内的频率相对误差为 $O(2^d/\log T)$。[逐词频率与相位稳定性](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+当 $\log T\ge C2^d$ 时，任一指定深度 $d$ 门词在高度 $T$ 内的频率相对误差为 $O(2^d/\log T)$。只取一步时，完整门词分布决定任意地址标签的分箱质量。下面用双零点窗看箱内的标量分布怎样随安装方向变化。[逐词频率与相位稳定性](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+**用一位地址标签分辨两条等时路线。** `MODEL / CERT` 在到达平面选定共用的定向标架，两条单位方向写成 $q=xj+yk$ 与 $Jq=-yj+xk$。单步地址 $w=(a,b,c,d,e,f)$ 的带符号读数为 $\Re(u_{abc}q\bar u_{def})=r(w)\cdot(x,y)/4$，其中 $u_{abc}=(1+ai+bj+ck)/2$，$r(w)=(e-b+af-cd,f-c+bd-ae)$。保留一位标签，将 $1$ 赋给行向量为 $(4,0),(-2,2)$ 的地址以及额外的单个门词 $(-,-,-,-,+,+)$。比较两组总体读数时，以标量位移的绝对值为输运代价，把各箱内的 $W_1$ 距离按箱质量加权求和。若到达方向的符号可以逐次变化，也可依赖地址，则两种读数分布的最小距离等于绝对值分布的距离。取绝对值只能缩小距离，而两种制备都取与地址独立的等概率正负号时可达到这个下界。[腰球上的等时路线与原生预转](https://github.com/the-omega-institute/trureturing-books/blob/cf841bddc0154337e79f812b438905cd9e1bf7b6/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#sec-ch30-8-3)
+
+在 $T=22$ 时，两枚正零点给出门词 $(-,-,-,-,-,+)$ 与 $(-,-,-,-,+,-)$，分别给标签 $1$ 与 $0$ 等量的质量，绝对读数依次为 $(|x-y|/2,|x+y|/2)$。四分之一转交换这两项。在 $(x,y)=(1,0)$ 时两项均为 $1/2$，故等概率取正负号会使两条路线的读数分布相同。共同施加一次原生预转后，$(x,y)=(-3,4)/5$，两项变为 $(7/10,1/10)$。逐箱排序可得 $T=22$ 的距离为 $3/5$，均匀地址的距离为 $3/20$。此时两路喉部保真度仍同为 $49/50$。[首两枚正纵标的区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [正零点计数](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [精确输运及符号证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366776043)
 
 **用泊松制备生成增长的门字时，窗宽可缩到什么量级？** 按解析重数和与 $P_a(\gamma-U)$ 成正比的权重抽取一个实际的带符号零点纵坐标，其中 $P_a(t)=a/[\pi(a^2+t^2)]$。整条六素数门字沿用同一纵坐标。设 $T\le U\le2T$、$a\le\sqrt T$，取 $H=\lfloor\log(a/(48\log\log T))/\log 30030\rfloor$。当 $H\ge2$ 且 $T$ 充分大时，整条门字的总变差误差为
 

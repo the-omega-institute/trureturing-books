@@ -107,7 +107,7 @@
 
    以赫维茨晶核配奇素数旋子（$p \ge 5$）沿流群串联与跨枢轴并联，可在任意目标有理分辨率 $\varepsilon_{\mathrm{self}} > 0$ 下稠密组合出一切可容许球面态与正有理数素指数账本；
 
-3. **四类缺弧情形**。本节分别考察取走（I）共轭伴生半弧、（II）横向正交圆弧、（III）奇素数旋子弧或（IV）局部跨胞桥接圆弧的配置。维度塌缩、有限旋转轨道和非零和乐断连分别取决于各配置的剩余操作。第 III 类还要区分只剩 Clifford 转动时的有限轨道，与缺少某个模方素因子时的精确分母限制。
+3. **四类缺弧情形**。前三种配置分别取走（I）共轭伴生半弧、（II）横向正交圆弧或（III）奇素数旋子弧。第 IV 类实验保留轮缘与辐条，将局部跨胞桥弧的权重乘以 $\lambda\in[0,1]$，比较沿两条路径得到的读数。若另行删边，图谱的可达性取决于剩余有向边。第 III 类还要区分只剩 Clifford 转动时的有限轨道，与缺少某个模方素因子时的精确分母限制。
 :::
 
 为什么生成万象的原胞**偏偏是三维极小圆弧体 $\mathcal{B}_\Omega$**，少半维不够、多一阶冗余？沿着从 `0` 维孤点到 `4+` 阶复合体的**六阶维度临界唯一性阶梯**逐级叩问，上下两侧的淘汰机制一目了然（`MODEL` + `LEAN ✓` + `NUM`）：
@@ -526,25 +526,28 @@ $$
 
 将半径式有理化得 $h/S=(1-x^2)/[S(\sqrt{a^2-x^2}+b)]$。当 $S\to0^+$，分母在整条弦上一致趋于 $1$，所以 $V(S)/S^2\to\pi\int_{-1}^1(1-x^2)^2\,dx=16\pi/15$，并可连续延拓为 $V(0)=0$。例如 $\nu=1/3$ 时，$R=3/5$，站点读数为 $0.216$，圆弧旋转体的归一化体积约为 $0.349613$。
 
-**第 IV 类缺口怎样出现在跨胞读数中？** 在这个实验中，轮缘和辐条仍为同一组顶点提供两条测量路径。完整势差沿任何闭链相消，而逐边修改势差会在面边界上留下读数。给桥弧的原读数乘以 $\lambda\in[0,1]$ 时，得到
+最后看多胞拼接网上的**第 IV 类缺口（局部跨胞桥接圆弧的输运减弱）**。第五张实验卡保留六角环和枢纽 $0$，把有向边 $3\to4$ 的势差从 $-3$ 调为 $-3\lambda$。其余边沿环合计为 $3$。按 $0\to3\to4\to0$ 绕行三角面，三条边依次为 $2,-3\lambda,1$，所以三角边界与外环均有有向和 $H=3(1-\lambda)$。在 $\lambda=0$ 时，经枢纽走 $3\to0\to4$ 的边和仍为 $-3$，而整张七顶点单纯形对每个 $\lambda$ 都满足 $d_2d_1e=0$。[闭链和公式](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)适用于顶点势差，[二上链正合公式](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)适用于整张单纯形。要计算删边后的 Betti 数或 [Atlas DAG 可达性](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2)，须另行指定删除的面或依赖边。例如在十二节点图谱中，即使删去 $6\to7$，从节点 1 出发仍可循 $1\to3\to4\to7$ 抵达节点 7。
 
-$$
-(d_1e)(0,3,4)=\sum_{\partial(0,3,4)}e=3(1-\lambda).
-$$
 
-在 $\lambda=0$ 时，$v_3\to v_0\to v_4$ 仍是通路，单纯形的顶点、边和面也保持原样。要判断图谱的可达性，可直接追踪其有向边。例如十二节点图谱删去 $6\to7$ 后，仍可由 $1\to3\to4\to7$ 抵达节点 7。[十二节点图谱](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2) · [闭链上的势差和](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) · [完整单纯形的二上链正合判据](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)
+**算例（模型与手工推导）。** 取端点对齐、等时的两条腰面历史，初始旋子为 $(745+144i)/\sqrt{575761}$ 与 $(756+65i)/\sqrt{575761}$。用[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)写非平凡零点为 $\rho=1/2+i\gamma$。在同一素数 $p$，假设两臂的共同钟相因子是 $e^{i(\phi+\gamma\log p/2)}$，桥接缺量只给第二臂乘上 $(1-iH/57)/(1+iH/57)$。取 $\lambda=3/4$，并选共同钟相使闭合时的第二臂沿 $75+77i$，则缺量 $H=3/4$ 时该臂沿 $77+75i$。第一臂始终沿 $(180+19i)(75+77i)$。
 
-| 缺失的本原圆弧类别 | 受损代数／拓扑不变量 | 在所列条件下的缺口 | 内核形式化锚点与经典对应 |
+两臂各遍历全部 $64$ 个原生地址 $q\mapsto Lq\bar R$。其中 $L,R$ 各取八个旋子 $(1\pm i\pm j\pm k)/2$ 之一，三个符号独立。在单位增益下读出 $I=(\operatorname{Re}(Lq\bar R))^2$，将 $128$ 个读数汇成无标签多重集。第二臂实部与虚部的交换恰好置换其读数，所以两种准备给出相同的池。设两臂遍历时共用一个正乘性增益，原始强度 $Y$ 无加性误差且未经截幅。用池均值的四倍 $\hat g=4\overline Y$ 估计增益，取 $I=Y/\hat g$ 并以 $F=64\overline{I^2}-9$ 选址。单位增益时 $\overline Y=1/4$，故 $\hat g=1$。令 $u=(1+i+j+k)/2$，当 $F<0$ 时，保留 $(L,R)=(u,u)$ 的两个读数作为无序对。当 $F\ge0$ 时改取 $(u,\bar u)$。本例中 $F<0$，第二臂的标记读数从 $5625/11554$ 变为 $5929/11554$，第一臂的读数相同。无序对因此分开闭合与这个缺量。两臂可先暂存候选地址读数，再按完整池选址。
+
+这对标记还给出缺量的大小。对本例的两个标记值取 $w=2I-1=\cos(2\theta)$。两旋子的倍角都在正弦同号的半圆上，因此倍角间距是 $d=|\arcsin w_1-\arcsin w_2|$。代入缺量准备的两个读数，得 $d=2\arctan(19/180)+4\arctan(1/76)$，反解 $H=57\tan((d-2\arctan(19/180))/4)=3/4$。选址规则利用相同的几何条件。$F$ 的符号保证至少一臂在未读坐标上的绝对值不小于 $1/\sqrt 2$，而两臂的倍角间距小于 $\pi/4$，所以两臂在未读坐标上同号。[推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366651418)
+
+下表比较前三类缺弧与第四类桥弧输运减弱。桥弧行的两条冻结声明验证单纯形上的上链恒等式。上面的旋子读数、选址及缺量反演另由所引算例的有理运算给出。
+
+| 弧或输运的变化 | 相应的代数或拓扑量 | 在所列条件下的缺口 | 内核形式化锚点与经典对应 |
 | --- | --- | --- | --- |
-| **I. 缺共轭伴生半弧 $\Gamma_-$** | 闭链和 $\sum d_0 f \neq 0$，月牙外积归零 | 单向开路退相干，丢失玻恩模方握手与腔体容积 | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)；施温格—凯尔迪什断支 |
+| **I. 缺共轭伴生半弧 $\Gamma_-$** | 剩余开路的势差为两端点的势值之差，月牙外积归零 | 单向开路退相干，丢失玻恩模方握手与腔体容积 | [`sum_d0`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0)；施温格—凯尔迪什断支 |
 | **II. 缺横向正交圆弧 $q_{1/2}$** | $\operatorname{detGram3}(a,b,[b,a,b]) \approx 0$，$ab = ba$ | 塌缩为一维阿贝尔 $S^1$ 死环，零三维体积、词序盲视 | [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)、[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) |
 | **III. 奇素数旋子弧缺失** | 仅用 Clifford 时闭包为 $24$ 个转动。从 $\mathbf e_1$ 出发，若 $p_m$ 不整除任何旋子的本原模方，最简分母便不含 $p_m$ | 牢笼卡中，六极点到目标的最小角距为 $22.6199^\circ$。只留实验门和 Clifford 时，连部分最简分母为 $13$ 的点也无法精确到达 | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)；戈特斯曼—克尼尔笼 |
-| **IV. 缺局部跨胞桥接圆弧 $e_{ij}$** | 桥面边界和 $(d_1e)(0,3,4)=3(1-\lambda)$ | 下游节点的轮缘读数与辐条势值之间产生偏差 | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)；阿哈罗诺夫—玻姆穿孔缺陷 |
+| **IV. 局部跨胞桥接圆弧 $e_{ij}$** | 桥接权重改变使环和为 $H=3(1-\lambda)$ | 演示中的 $v_4,v_5,v_6$ 累计输运值偏离原势值 $H$ | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) |
 
-第五张预设实验卡把桥弧 $v_3\to v_4$ 的原始势差 $-3$ 缩放为 $-3\lambda$。沿轮缘回到起点得到闭链和 $H=3(1-\lambda)$，它也等于桥面上的 $(d_1e)(0,3,4)$。
+在第五张预设实验卡中移动手柄，比较环和与沿环累计的输运值。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-bridge-arc-holonomy-and-dag-gap" height="540"}
-**缺失局部跨胞桥接圆弧引发的非零闭链和与下游节点失锁实验卡（`missing-bridge-arc-holonomy-and-dag-gap`）。** 桥弧完整时（$\lambda=1$），沿轮缘累加的读数与从枢纽沿辐条取得的势值吻合。拖动手柄直至切断桥弧（$\lambda=0$），闭链和升到 $3$，下游节点 $v_4,v_5,v_6$ 的两种读数相差 $3$，节点转为品红色。在实验卡的完整单纯形上，任意 $\lambda$ 都有 $d_2d_1e=0$。[闭链和归零](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) · [两次余边界归零](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1) · [二上链正合判据](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)
+**局部跨胞桥接圆弧的闭链和与下游读数（`missing-bridge-arc-holonomy-and-dag-gap`）。** 在紫色六角网格上，将手柄从 $\lambda=1$ 拖到 $\lambda=0$，环和由 $0$ 增至 $3$，偏离原势值的节点 `v₄, v₅, v₆` 亮起品红色。
 :::
 
 **三条迹线怎样读出桥弧缺口？** `MODEL` 设单圈与双圈腰球路线等时且端点可对齐。取自旋 $q_1=(745+144i)/\sqrt{575761}$、$q_2=(756+65i)/\sqrt{575761}$，取 $\lambda\in[0,1]$，闭链和为 $H=3(1-\lambda)\in[0,3]$。设缺口只把双圈自旋改为 $q_2[(57+iH)/(57-iH)]^2$，同时保留等时与端点对齐。每种拟合可自行选取钟原点 $\phi$，并在所有地址共用。由[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点都在临界线上。两种拟合都等权扫过三个零点，高度分别在 $40.918719012$、$52.970321478$、$65.112544048$ 的 $3\times10^{-9}$ 邻域内。高度 $\gamma$ 给出相位 $z=e^{i(\phi+\gamma\log(2)/2)}$。

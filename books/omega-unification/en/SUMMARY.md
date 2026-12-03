@@ -149,6 +149,7 @@
       - [Lorentzian Clock Recovery from Meridian Paths](appendix-a-lorentz-clock-recovery.md)
   - [G.12 Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
     - [G.12.1 Prime-Shell Calibration and Native Readings of Waist Spins](appendix-g-waist-spin-calibration.md)
+      - [Coherent sign pointers on the zero pi S routes](appendix-g-zero-pis-signed-pointer.md)
     - [Fresh Calls for Equal-Time Holonomy Readout](appendix-a-holonomy-fresh-calls.md)
     - [First Visible Order and Optimal Native Slot Readout](appendix-a-ordered-mark-native-optimum.md)
     - [TFT Prime-Phase Budgets and Sharp Adaptive Risk](appendix-g-tft-phase-information-cost.md)
