@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "48408f54fb6b01bbefa40233067ce49996163c95",
-  "pinned_at": "2026-12-03T13:28:30Z",
+  "commit": "cc9ca76473a1965cd167e317d68f96aabce24356",
+  "pinned_at": "2026-12-03T14:20:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1665,7 +1665,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:263c3c7d71ce57ce82a1e3ed749503ec564f2ab8763a32af244c3299fd0d1e01",
+      "statement_id": "sha256:e18a2711c03149f527a1ba648a8889b2e530a73cbb826ff651f6a3123ce5cc34",
       "line": 154,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -16058,6 +16058,19 @@
       "statement_id": "sha256:d4eaf5a88e12d502fcfa9c225baff7ffbef2f26bd4331f5385c7c1ecfcf24d1e",
       "line": 67,
       "signature": "theorem retention_crossing (n : ℕ) (m v : ℕ → ℝ) (r : ℝ) : (r ≠ 1 → gap n m v r = (1-r)^n * (oddsPoly n m v).eval (r/(1-r))) ∧ ∀ l h : ℝ, 0 ≤ l → l < h → h ≤ 1 → (oddsPoly n m v).signVariations ≤ 1 → 0 < gap n m v l → gap n m v h < 0 → ∃ t ∈ Ioo l h, gap n m v t = 0 ∧ ∀ u ∈ Ioo (0:ℝ) 1, (gap n m v u = 0 ↔ u = t) ∧ (u < t → 0 < gap n m v u) ∧ (t < u → gap n m v u < 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Conditioning/TwoLevelContrastRadius.two_level_fit_radius_endpoints": {
+      "module": "D5/S3/Observer/Conditioning/TwoLevelContrastRadius",
+      "name": "D5.S3.Observer.Conditioning.TwoLevelContrastRadius.two_level_fit_radius_endpoints",
+      "kind": "theorem",
+      "statement_id": "sha256:76ad0c62fe84c9fa8f88b8d13a85dd2bee8e778fb5d1795a7915dd6531c2151f",
+      "line": 178,
+      "signature": "theorem two_level_fit_radius_endpoints {n : ℕ} (t : Trial n) (d : ℝ) : radiusLaw t d (error t)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
