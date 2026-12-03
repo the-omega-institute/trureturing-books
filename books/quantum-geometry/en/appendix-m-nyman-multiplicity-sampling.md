@@ -174,6 +174,19 @@ where $K$ and the allowed range of $h$ depend only on $B,k,z$. Sort the normaliz
 
 On the local knots $U=\{a\}\cup T$, the interpolant of $x^{k+1}$ is $x^{k+1}-\prod_{u\in U}(x-u)$. Its degree-$k$ coefficient is $\sum_{u\in U}u$. Comparing the residual quotient to a polynomial with this identity and the derivative bound gives $D(T)\ge C+2\sum_{t\in T}(a-t)$. Every free node of a singular grid therefore lies within $O(h)$ of $z$. Expanding the coefficient on this neighborhood gives a first-order term proportional to the sum of the local knot offsets from $z$ and gives a uniform $O(h^2)$ remainder. To approach a prescribed shape, blend it with a strictly decreasing positive vector of the same sum and scale all the deficits together. The coefficient is continuous in the scale and takes opposite signs at $1/2$ and $3/2$, so some intermediate grid has coefficient exactly zero.
 
+The total deficit also has a second-order term. With the same fixed upper nodes and threshold, write
+$$
+S=\sum_{t\in T}(a-t),\quad q_t=\frac{a-t}{h},\quad
+c=\frac{g_B^{(k+1)}(z)}{(k+1)!},\quad d=\frac{g_B^{(k+2)}(z)}{(k+2)!}.
+$$
+The odd divided-difference bound gives $c\le-2$. For sufficiently small $h>0$, every admissible singular grid satisfies
+$$
+\left|S-(k+1)h-\frac{d}{2c}\left(1+\sum_{t\in T}(1-q_t)^2\right)h^2\right|\le K_3 h^3,
+$$
+with a single constant $K_3$ for all admissible grids. Along singular grids approaching $z$, if the decreasingly sorted $q_t$ converge to $y$, then $(S-(k+1)h)/h^2$ tends to $\frac{d}{2c}(1+\sum_i(1-y_i)^2)$. The upper set can include depth one. The limiting profile can have ties or zero coordinates. When $d=0$, the second-order term vanishes for every profile. [Quadratic correction for singular grids](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanQuadraticCorrection.singular_grid_quadratic_correction)
+
+Let $A=\sum_{u\in U}(u-z)=(k+1)h-S$ and $Q=\sum_{u\in U}(u-z)^2$. On the centered nodes, subtracting $(X+A)$ times the monic nodal polynomial from $X^{k+2}$ yields an interpolant with degree-$k$ coefficient $(A^2+Q)/2$. Apply the divided-difference mean-value theorem to the residual quotient minus its Taylor polynomial. This gives $D(T)=cA+d(A^2+Q)/2+O(h^3)$. The bound uses the Taylor remainder of the normalized $k$th derivative, so its constant is independent of knot spacing. The estimate follows from $D(T)=0$ and $A=O(h^2)$.
+
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 
 The confluent formula above has just one other node in this case. With $s=\sqrt{1-a}$, the limit is $(3s-1-s^2)/(s^3(1-s)^3)$. The denominator is positive, and the numerator has its only zero on $0<s<1$ at $(3-\sqrt5)/2$. At the threshold the confluent limit vanishes, and the fixed-tail criterion keeps the coefficient strictly positive for distinct admissible nodes. This cutoff applies to grids of three sampling depths whose last depth is one. [Exact three-node threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)
