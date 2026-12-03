@@ -2,11 +2,7 @@
 
 ## A positive diffusive limit of the rational waist clock {#ou-waist-log-diffusion}
 
-`MODEL` Use the actual reflection-fixed waist of the revolved arc boundary with two transverse directions. A point is the ray $q(\varphi)=[1+v(\varphi)]$, where $v(\varphi)=\cos\varphi\,i+\sin\varphi\,j$, and its body arclength coordinate is $s=f_0\varphi$, with $f_0=(\sqrt2-1)/2$. The normalized spinor is $(1+v)/\sqrt2$. For rational $\varepsilon>0$, conjugate projectively by the rational quaternion $1+\varepsilon k$ or its inverse, each with probability one half. This is a tunable rational connector on the waist and preserves its rational rays. The angular increment is $\pm\delta$ with $\delta=2\arctan\varepsilon$. Its normalized signed endpoint overlap is $(1+\cos\delta)/2=1/(1+\varepsilon^2)$, so the exact logarithmic step clock and the body arc length are
-
-$$
-\tau=\log(1+\varepsilon^2),\qquad \ell=f_0\delta.
-$$
+`MODEL` Use the actual reflection-fixed waist of the revolved arc boundary with two transverse directions. A point is the ray $q(\varphi)=[1+v(\varphi)]$, where $v(\varphi)=\cos\varphi\,i+\sin\varphi\,j$, and its body arclength coordinate is $s=f_0\varphi$, with $f_0=(\sqrt2-1)/2$. The normalized spinor is $(1+v)/\sqrt2$. For rational $\varepsilon>0$, conjugate projectively by the rational quaternion $1+\varepsilon k$ or its inverse, each with probability one half. This is a tunable rational connector on the waist and preserves its rational rays. The angular increment is $\pm\delta$ with $\delta=2\arctan\varepsilon$. Its normalized signed endpoint overlap is $(1+\cos\delta)/2=1/(1+\varepsilon^2)$, so the exact logarithmic step clock and the body arc length are $\tau=\log(1+\varepsilon^2),\qquad \ell=f_0\delta.$
 
 Use independent such instructions every $\tau$ units, initially with uniform direction measure. The step transfer $P_\varepsilon=(T_\delta+T_{-\delta})/2$ is symmetric stochastic and its square gives exact link reflection positivity at two-instruction block epochs of duration $2\tau$. The actual reflection fixes every waist point. For the Fourier mode $e^{im\varphi}$ the one-step multiplier is $\cos(m\delta)$. At each elapsed time $u\ge0$ the even-block transfer with $2\lfloor u/(2\tau)\rfloor$ steps converges on this mode to $e^{-2m^2u}$, since $\delta^2/\tau\to4$. Finite Fourier polynomials are dense in the uniform $L^2$ space, so contractivity extends the convergence strongly to the whole space. The limiting Markov generator is $2\partial_\varphi^2=2f_0^2\partial_s^2$, the Brownian diffusion of this clock on the actual circular waist.
 
@@ -42,10 +38,7 @@ Moreover the common all-mode spectral law characterizes this refresh mechanism a
 
 `ARGUED` Pull a regular unit-normal great-circle arc back by the body Gauss map. Its inverse Gauss image is an intrinsic geodesic precisely for meridians and the waist equator. To see this, write $N=(\sin\lambda,\cos\lambda\,v)$ and $r(\lambda)=(\sqrt2\cos\lambda-1)/2$. The imaginary directions of a great circle stay in a fixed plane, so a nonmeridional arc lies in a meridian–angular section. The normal and actual sectional metrics are $d\lambda^2+\cos^2\lambda\,d\varphi^2$ and $d\lambda^2/2+r(\lambda)^2d\varphi^2$, respectively. [Actual normal rotor and regular belt](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
 
-Parametrize by unit normal speed and denote the normal Clairaut constant by $p=\cos^2\lambda\,\varphi'$. Put $z=\cos\lambda$. The squared body speed along the inverse arc is
-$$
-v_B^2=\frac12+\frac{p^2(1-2\sqrt2 z)}{4z^4}.
-$$
+Parametrize by unit normal speed and denote the normal Clairaut constant by $p=\cos^2\lambda\,\varphi'$. Put $z=\cos\lambda$. The squared body speed along the inverse arc is $v_B^2=\frac12+\frac{p^2(1-2\sqrt2 z)}{4z^4}.$
 The square of its body Clairaut reading is
 $$
 \left(r^2\frac{d\varphi}{d\ell_B}\right)^2
@@ -53,10 +46,7 @@ $$
 $$
 If $p\ne0$ and $z$ varies, this expression cannot be constant on an interval. Its numerator has nonzero cubic and quadratic terms in $z$, and the denominator has neither. A normal great circle with constant latitude is at the waist, since its first coordinate along normal arclength satisfies the unit-circle harmonic equation. When $p=0$ the direction is fixed and the pulled-back path is meridional. Both the meridian and the waist equator satisfy the actual geodesic equations.
 
-For a normal arc starting angularly at latitude $\lambda$, the initial body geodesic curvature, taken positive toward increasing latitude, is
-$$
-k_g=-\frac{\sin\lambda}{2r(\lambda)^2}.
-$$
+For a normal arc starting angularly at latitude $\lambda$, the initial body geodesic curvature, taken positive toward increasing latitude, is $k_g=-\frac{\sin\lambda}{2r(\lambda)^2}.$
 At that point the normal latitude acceleration is $-\tan\lambda$, and the conversion from normal to actual speed is $r(\lambda)/\cos\lambda$. The body geodesic equation would give latitude acceleration $2r'(\lambda)/r(\lambda)$ in actual arclength. Subtracting this from the converted acceleration and multiplying by the length $1/\sqrt2$ of the latitude coordinate vector yields the displayed curvature. The classification and curvature concern the regular metric. Prescribed inverse-Gauss arcs still realize the exact normal rotors and normal-clock comparisons.
 
 ## One and two right joins on the actual boundary {#ou-actual-boundary-joined-clock-calibration}
@@ -81,10 +71,7 @@ $$
 
 With both routes at constant speed and no waiting, a common arrival would give different proper times $\sqrt{T^2-(L_i/c)^2}$. The calibrated routes agree on their endpoints, arrival event, total proper time and AXIOM-Ω outputs computed from the same endpoint inputs, such as the endpoint heap translation. The constant-speed Taiji S-divider has its own arclength calibration. [Constant-speed S-arc calibration](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)
 
-Set $t=\sqrt2\,a$ and $x=b/2$. The endpoint normals give $N_A\cdot N_C=N_C\cdot N_B=\cos t\cos x$ and $N_A\cdot N_B=\sin^2 t+\cos^2 t\cos(2x)$, so
-$$
-N_A\cdot N_B-(N_A\cdot N_C)(N_C\cdot N_B)=\sin^2 t-\cos^2 t\sin^2 x.
-$$
+Set $t=\sqrt2\,a$ and $x=b/2$. The endpoint normals give $N_A\cdot N_C=N_C\cdot N_B=\cos t\cos x$ and $N_A\cdot N_B=\sin^2 t+\cos^2 t\cos(2x)$, so $N_A\cdot N_B-(N_A\cdot N_C)(N_C\cdot N_B)=\sin^2 t-\cos^2 t\sin^2 x.$
 For $0<a\le1/100$, the bounds $1/5<f(u)\le r$ give $1/r\le\Phi'(u)<6$, hence $4a<x<6a\le0.06$. Thus $\sin x>x/2>2a>\tan t$, making the difference strictly negative. All three overlaps are positive, so taking negative logarithms gives $\tau_N(A,B)>\tau_N(A,C)+\tau_N(C,B)$. [Definition of the normal overlap clock](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
 
 **Carrying the same probe along both routes.** A parallel vector turns through $d\theta=-f'(u)d\varphi$ in the section frame. Transport composes continuously at a corner and acts as the identity during the wait. Each leg of $\Gamma_2$ has $d\varphi=0$ or $f'=0$, giving $P_2=I$. The two legs of $\Gamma_1$ contribute equally, so in the common endpoint frames $P_1=\operatorname{diag}(R(-J),1)$, where $R(J)e_1=\cos J\,e_1+\sin J\,e_2$. Differentiating $\arccos(p/f)$ gives
@@ -262,11 +249,7 @@ $$
 
 The last bound is uniform over every $G$, every finite-dimensional ancilla $A$ and every input state $\omega$. Each slot remainder is a finite signed sum of unitary channels with total absolute weight $O(e_T)$. Post-composition by a unitary channel preserves this bound. Replacing the slots one at a time and using the bounded norms of the remaining finite signed sums gives the stated estimate, with a constant independent of $G$ and ancillary dimension. The Haar-phase baseline in every slot is exactly $\mathcal D\otimes\mathcal D$, unchanged after $S$ and composition. For comparison, conjugating the third slot as $SZS^{-1}$ gives block $R_GG^{\mathsf T}$, since $[Gz]_\times=G[z]_\times G^{\mathsf T}$. The blocks differ by the input-coordinate rotation $G^{\mathsf T}$; the forward construction does not call that rotation.
 
-**One matrix coefficient and a two-setting skew analyzer.** Given known unit vectors $v,w$, choose known unit vectors $y_0\perp w$ and $z_0\perp v$, and put $m=v\times z_0$. Fix $0<\lambda\le\min_{p\in\mathcal P_L}|\ell_p|$ and program
-
-$$
-x=\lambda w,\qquad y=\lambda y_0,\qquad z=\lambda z_0.
-$$
+**One matrix coefficient and a two-setting skew analyzer.** Given known unit vectors $v,w$, choose known unit vectors $y_0\perp w$ and $z_0\perp v$, and put $m=v\times z_0$. Fix $0<\lambda\le\min_{p\in\mathcal P_L}|\ell_p|$ and program $x=\lambda w,\qquad y=\lambda y_0,\qquad z=\lambda z_0.$
 
 Prepare $(I_2+\sigma(m))/2$ on the left, with Bloch vector $+m$, take any state on the right, and measure $\sigma(y_0)\otimes I_2$. Let $M_{v,w}(G)$ be its expectation relative to its zero Haar-phase baseline. The identities $[w]_\times[y_0]_\times^{\mathsf T}=-y_0w^{\mathsf T}$ and $z_0\times(v\times z_0)=v$ give $R_Gm=-\lambda^3y_0\langle w,Gv\rangle/8$. Thus
 
@@ -340,16 +323,10 @@ A separate observation interface adds just one disclosed total phase-parity sign
 
 ## Calibrating normal-clock thresholds from a rational height certificate {#ou-certified-cayley-clock-thresholds}
 
-`MODEL / ARGUED` The [actual-zero calibration](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) uses the Cayley half-angle for the normal angle spacing. If the instrument has only a rational height interval $[A,B]$ with $0<A\le B$, the frozen classical RH [@thm-ou-ch03-imported-rh] gives $h(\gamma)=\arctan(1/(2\gamma))$. Let $e\ge0$ bound the discrepancy between readings of $G$, and let $p\ge0$ be an integer. Multiply a normalized discrepancy by the common $\nu T$ first. Then $p=\lfloor 2e/h(\gamma)\rfloor$ holds at every compatible height precisely when
-$$
-\frac{p h(A)}2\le e<\frac{(p+1)h(B)}2 .
-$$
+`MODEL / ARGUED` The [actual-zero calibration](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) uses the Cayley half-angle for the normal angle spacing. If the instrument has only a rational height interval $[A,B]$ with $0<A\le B$, the frozen classical RH [@thm-ou-ch03-imported-rh] gives $h(\gamma)=\arctan(1/(2\gamma))$. Let $e\ge0$ bound the discrepancy between readings of $G$, and let $p\ge0$ be an integer. Multiply a normalized discrepancy by the common $\nu T$ first. Then $p=\lfloor 2e/h(\gamma)\rfloor$ holds at every compatible height precisely when $\frac{p h(A)}2\le e<\frac{(p+1)h(B)}2 .$
 Since $h$ decreases, the lower constraint is strongest at $A$ and the upper constraint at $B$. Thus a common tolerance exists exactly when $p[h(A)-h(B)]<h(B)$.
 
-Put $x_A=1/(2A)$ and $x_B=1/(2B)$. Integrating $1-t^2\le(1+t^2)^{-1}\le1$ gives $x-x^3/3\le\arctan x\le x$. A sufficient interval with rational endpoints is therefore
-$$
-\frac{p x_A}{2}\le e<\frac{p+1}{2}\left(x_B-\frac{x_B^3}{3}\right).
-$$
+Put $x_A=1/(2A)$ and $x_B=1/(2B)$. Integrating $1-t^2\le(1+t^2)^{-1}\le1$ gives $x-x^3/3\le\arctan x\le x$. A sufficient interval with rational endpoints is therefore $\frac{p x_A}{2}\le e<\frac{p+1}{2}\left(x_B-\frac{x_B^3}{3}\right).$
 For fixed $p>0$ and bounded $B-A$, its width is $1/(4A)+O(A^{-2})$. Rounding the lower endpoint upwards on a sufficiently fine binary grid gives an admissible tolerance. Any positive $m/2^d$ in the exact interval satisfies $2^{-d}\le e=O(A^{-1})$. The minimum number of denominator bits is therefore $\log_2 A+O(1)$. For $p=0$, one may take $e=0$.
 
 Use the first positive zero enclosure $[14.134724,14.134726]$ and $p=2$. Rational inequalities place $3/64$ inside the sufficient interval. Also $x_A-x_A^3/3>1/32$ and $3x_B/2<1/16$, so the exact interval lies between $1/32$ and $1/16$. A denominator dividing $32$ yields no admissible value. [The positive-zero certificate](appendix-a-transfer-spectrum.md#sec-ou-appa-blind-plane-gram)
@@ -368,10 +345,7 @@ With height confined to $[A,B]$, moving the shared $k$-th angular threshold from
 
 `ARGUED` One anchored normal clock gives the projection of the final normal along one direction. To recover the full normal, take the reference normal $e_0=i$ at the reflection waist, with tangent frame $e_1=1,e_2=j,e_3=k$. For the four sign triples with $\epsilon_1\epsilon_2\epsilon_3=1$, orient the native Hurwitz anchors as $a_\epsilon=(e_0+\sum_{j=1}^3\epsilon_j e_j)/2$. Each anchor lies in the regular belt. Any two distinct triples differ in exactly two signs, so the four anchors form an orthonormal basis. In their common positive region $q_i=a_i\cdot N>0$, the four endpoint readings $\tau_i=-\log q_i$ recover $N=\sum_i e^{-\tau_i}a_i$. Read two final normals this way to obtain their inner product $\sum_i e^{-\tau_i-\tau_i'}$. Applying a common native bilateral rotation to the anchors and final states preserves the inner products. Omitting one anchor permits a reflection across the span of the other three with identical readings at the two distinct belt normals $e_0$ and $e_0-a_k$, where $a_k$ is the omitted anchor. With the sign of the missing coordinate known in advance, its magnitude follows from the three coordinates and the unit norm.
 
-Decode noisy clock values $s_i$ as $\widehat N(s)=\sum_i a_i e^{-s_i}/\sqrt{\sum_i e^{-2s_i}}$ to cancel a common additive offset. Set $p_i=e^{-2s_i}/\sum_j e^{-2s_j}$. The squared rate of chordal displacement for a perturbation $w$ is the variance of $w_i$ under the weights $p_i$. The variance is at most one quarter of the squared range, and the range is at most $\sqrt2\|w\|_2$. Thus
-$$
-\|\widehat N(s)-\widehat N(s')\|_2\le \|s-s'\|_2/\sqrt2 .
-$$
+Decode noisy clock values $s_i$ as $\widehat N(s)=\sum_i a_i e^{-s_i}/\sqrt{\sum_i e^{-2s_i}}$ to cancel a common additive offset. Set $p_i=e^{-2s_i}/\sum_j e^{-2s_j}$. The squared rate of chordal displacement for a perturbation $w$ is the variance of $w_i$ under the weights $p_i$. The variance is at most one quarter of the squared range, and the range is at most $\sqrt2\|w\|_2$. Thus $\|\widehat N(s)-\widehat N(s')\|_2\le \|s-s'\|_2/\sqrt2 .$
 The derivative approaches equality when two anchor weights tend to $1/2,1/2$, the others tend to zero, and the perturbation points along $(1,-1,0,0)/\sqrt2$. At the balanced waist reference point, the chordal rate is exactly $\|w\|_2/2$ for every zero-sum perturbation. For two final normals whose anchor overlaps are all at least $\eta>0$, the reverse bound is $\|\tau-\tau'\|_2\le\|N-N'\|_2/\eta$. The slope of each clock has magnitude $1/q_i$, which diverges at the boundary of its positive region.
 
 `MODEL` The [frozen classical Riemann hypothesis](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) puts each nontrivial zero on the line $1/2+i\mathbb R$. Write the selected zero as $1/2+i\gamma$. At a calibrated $\gamma>0$, read $z_i=e^{i\gamma\tau_i}$. If each pair of candidate clock values lies in one known interval of length at most $\pi/\gamma$, then $\|N-N'\|_2\le\pi\|z-z'\|_2/(2\sqrt2\,\gamma)$. With cosine readings $y_i=\cos(\gamma\tau_i)$, the bound is $\|N-N'\|_2\le\|y-y'\|_2/(\sqrt2\,\gamma\sigma)$ on intervals where $|\sin(\gamma\tau)|\ge\sigma>0$. If $\gamma\log2\in\pi\mathbb Z$, swapping $q_1=e^t/2$ and $q_2=e^{-t}/2$ and using two equal coordinates to complete the unit norm gives distinct final normals arbitrarily close to the reference point with identical cosine readings at all four anchors. [Four-anchor reconstruction, sharp stability and phase derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322001732)
@@ -401,10 +375,7 @@ For $r\ne t$, the right side varies strictly monotonically between zero and $r-t
 
 For two compatible data sets whose inverse gains are at most $\Lambda$, the absolute inverse-gain difference is bounded by the range of the four reading errors divided by $\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))$, for $r\ne t$ in the reference data. The denominator comes from differentiating the integral. Within each group, its scaled log-sum-exp varies between the smaller and larger reading errors, so a common offset cancels in the bound. [Gain identifiability, degeneracies and normal error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324357184)
 
-`ARGUED` For a final normal slightly off the reflection waist, let $P_\pm$ be the two sums of anchor coordinates, $P=P_++P_-$, and $h=(P_+-P_-)/2=N\cdot1$. At the true inverse gain $\lambda$, write the preceding integral as $\Psi_y(\lambda)$ and its left side as $D=p-s$. The ratio of the exponential sums gives the exact residual
-$$
-D-\Psi_y(\lambda)=-\frac{2}{\lambda}\operatorname{artanh}(2h/P).
-$$
+`ARGUED` For a final normal slightly off the reflection waist, let $P_\pm$ be the two sums of anchor coordinates, $P=P_++P_-$, and $h=(P_+-P_-)/2=N\cdot1$. At the true inverse gain $\lambda$, write the preceding integral as $\Psi_y(\lambda)$ and its left side as $D=p-s$. The ratio of the exponential sums gives the exact residual $D-\Psi_y(\lambda)=-\frac{2}{\lambda}\operatorname{artanh}(2h/P).$
 With noiseless readings, $r\ne t$, and an existing waist fit, the inverse-gain bias has sign $-\operatorname{sgn}(h)\operatorname{sgn}(r-t)$. The unit norm gives $P\ge\sqrt{2-4h^2}$. For $|h|<1/2$, using this lower bound for $P$ bounds the absolute residual in terms of $h$ alone. That bound is attained on the closure of the positive anchor domain.
 
 If the readings also have errors $e$, set $E=\operatorname{osc}e+(2/\lambda)\operatorname{artanh}(2|h|/P)$ with $\operatorname{osc}e=\max_i e_i-\min_i e_i$. On the calibration interval $0<\ell<\lambda<\Lambda$, use the preceding slope bound $\kappa=\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))>0$. If $E<\kappa\min(\lambda-\ell,\Lambda-\lambda)$, the waist fit has a unique root and $|\widehat\lambda-\lambda|\le E/\kappa$. Near degeneracy, the fit error can remain fixed as $h\to0$. Let $r\downarrow t$ and use two distinct fixed inverse gains to define the true normalized normal and the waist equation respectively. The ratio of the two group sums tends to one, with the inverse gains still a fixed distance apart. [Off-waist residual, noise bound and degeneracy example](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324748842)
@@ -423,12 +394,7 @@ Take $2n$ radial cell centers $u_j=-L+(j+1/2)h$, $h=L/n$. Approximate them by ra
 
 Lift every move $x\to y$ by $F\mapsto C(N_y,N_x)F$. The inverse edge is its exact inverse and the rates are independent of the entering frame. Each rotation bijects the registered oriented tangent-frame fibers and preserves their uniform Haar measures. Together with the radial detailed balance, this gives an exact stationary reversible law, proportional to $w_j$ times spherical Haar times conditional frame Haar. From rational angular preparations all finite words have rational points and rational rotor matrices. An ordinary reflected orientation convention uses $(x,F)\mapsto(Rx,SFJ)$ with $J=\operatorname{diag}(1,-1,1,1)$, preserving determinant one and the prescribed normal column. The rotor equivariance makes this a symmetry of the lifted generator. The quotient process therefore has positive actual-reflected future cylinder pairings, equal to the squared present conditional norm. For a rational elapsed epoch $\Delta$ with $\Delta\,\sup_x(-G_{xx})\le1/2$, the self-adjoint stochastic transfer $I+\Delta G$ is nonnegative by the reversible energy estimate. Even powers are also nonnegative.
 
-The normal rotor agrees with true metric transport along a smooth coordinate curve through second order. If $P=N(t+s)$, write $A=N'N^T-N(N')^T$. Taylor expansion for three bounded derivatives gives $B=PN^T-NP^T=sA+s^2 A'/2+O(s^3)$, $1+N\cdot P=2+O(s^2)$, $B^2=s^2 A^2+O(s^3)$. Thus
-
-$$
-C(P,N)=I+sA+\frac{s^2}{2}(A'+A^2)+O(s^3),
-$$
-
+The normal rotor agrees with true metric transport along a smooth coordinate curve through second order. If $P=N(t+s)$, write $A=N'N^T-N(N')^T$. Taylor expansion for three bounded derivatives gives $B=PN^T-NP^T=sA+s^2 A'/2+O(s^3)$, $1+N\cdot P=2+O(s^2)$, $B^2=s^2 A^2+O(s^3)$. Thus $C(P,N)=I+sA+\frac{s^2}{2}(A'+A^2)+O(s^3),$
 which is precisely the second-order expansion of the solution of $Q'=AQ$ giving actual parallel transport. Use the smooth radial gauge $W=C(N(0,v),N(u,v))F$. Its normal column is $(0,v)$ and radial edges leave $W$ unchanged exactly, since their normals move on one meridian great circle. The remaining variable lies in the compact smooth space $\{(v,W):W\in SO(4),We_0=(0,v)\}$. Let $H_i(u)$ be the horizontal lift of $X_i$ in this gauge. A pair of angular graph steps acts on a smooth test as the time $\pm\delta$ flow of $H_i(u)$ up to uniform error $O(\delta^3)$. The paired angular difference therefore tends uniformly to $f^{-2}\sum_i H_i(u)^2$. The identities $\sum_i X_i\otimes X_i=I-vv^T$ and $\sum_i\nabla^S_{X_i}X_i=0$ follow by expanding the cross products: the projected derivative of $e_i\times(e_i\times v)$ is $v_i e_i-v_i^2v$. Its sum is zero. Hence the base angular operator is $\Delta_S$. In dimension two the corresponding lifted angular field in the oriented frame angle $\psi$ is $\partial_\varphi-f'\partial_\psi$.
 
 The centered radial flux difference gives $\partial_u^2+(p'/p)\partial_u+O(h^2)$ on smooth tests. For a Neumann test $q$ at the lower cut $b=-L$, the only inward difference is $[q(b+3h/2)-q(b+h/2)]/h^2=q''(b)+(13/24)h q'''(b)+O(h^2)$. Multiplication by $p(b+h)/p(b+h/2)=1+(h/2)(p'/p)(b)+O(h^2)$ and subtraction of the target value at $b+h/2$ leaves $(h/24)q'''(b)+O(h^2)$. The upper row follows by inward reflection. Relative $O(h^4)$ rate errors and $O(h^5)$ vertex errors preserve consistency. The limiting horizontal generator is
@@ -441,11 +407,7 @@ in the radial gauge, with Neumann tests at the radial cuts. Its base projection 
 
 For path convergence embed the compact gauge carrier by $(\sin(\pi u/(2L)),v,W)$ and use its coordinate functions as smooth Neumann tests. Their drifts are bounded by consistency and their martingale bracket rates by bounded vertex degree, rates $O(h^{-2})$ and jumps $O(h)$. For bounded stopping times, an increment of length at most $\eta$ has second moment $O(\eta+\eta^2)$ after stopping. This gives tightness by the Aldous criterion, and vanishing jumps imply continuous limits. Uniform generator consistency passes the martingale identity to each smooth Neumann test. The reflected limit is the unique solution of the radial Skorokhod equation with drift $m f'/f$ and diffusion coefficient $\sqrt2$, together with the Stratonovich angular/frame equation driven by independent Brownian motions through the smooth fields $\sqrt2 H_i(u)/f(u)$. The radial and angular Brownian cross variations are zero. The smooth angular fields are tangent to the compact gauge carrier. Lipschitz radial drift and inward reflecting regulators give pathwise uniqueness by the squared-difference inequality, and the angular equation has smooth bounded coefficients on the compact carrier. To see that the Neumann martingale problem enforces the stated reflection, tests $\epsilon^2\chi((u+L)/\epsilon)$ with $\chi'(0)=0$, $\chi''(0)=1$ give zero boundary occupation in the limit. Approximating a radial test with inward derivative one at a cut by tapering this derivative to zero over width $\epsilon$ then yields a nondecreasing regulator supported on that cut. The martingale brackets follow from product tests and give the displayed Brownian covariance. This identifies the unique reflected continuous stochastic parallel transport. The graph invariant laws converge to the actual volume measure $p(u)du\,d\sigma$ with Haar frames, and time reversal and reflection symmetry pass to the stationary limits.
 
-The graph now supplies a true accrued clock without assigning a new elapsed duration to each step. Use the exact normal edge duration $\tau_N(x,y)=-\log(N_x\cdot N_y)$ and count $C_n(t)=\sum_{s\le t}\tau_N(X_{s-},X_s)$ along the original auxiliary metric-time jump graph. Self-loops with zero duration may be omitted. Define $a_n(x)=\sum_y G_n(x,y)\tau_N(x,y)$. The compensated clock is a martingale with bracket rate $O(h^2)$ since the clocks are $O(h^2)$ and rates $O(h^{-2})$. Its supremum on bounded auxiliary intervals tends to zero in $L^2$. The local normal expansion $2\tau_N=\|N_y-N_x\|^2+O(h^4)$ gives
-
-$$
-a(u)=\|dN\|_g^2=2+\frac{m(2f+1)^2}{2f^2}.
-$$
+The graph now supplies a true accrued clock without assigning a new elapsed duration to each step. Use the exact normal edge duration $\tau_N(x,y)=-\log(N_x\cdot N_y)$ and count $C_n(t)=\sum_{s\le t}\tau_N(X_{s-},X_s)$ along the original auxiliary metric-time jump graph. Self-loops with zero duration may be omitted. Define $a_n(x)=\sum_y G_n(x,y)\tau_N(x,y)$. The compensated clock is a martingale with bracket rate $O(h^2)$ since the clocks are $O(h^2)$ and rates $O(h^{-2})$. Its supremum on bounded auxiliary intervals tends to zero in $L^2$. The local normal expansion $2\tau_N=\|N_y-N_x\|^2+O(h^4)$ gives $a(u)=\|dN\|_g^2=2+\frac{m(2f+1)^2}{2f^2}.$
 
 Each interior radial move contributes $1+O(h)$ to $a_n$ and the paired angular moves contribute $m(2f+1)^2/(2f^2)+O(h)$. Thus $a_n=a+O(h)$ in interior rows and differs by a bounded amount in the two outer rows. For all starting laws, the expected auxiliary time in the outer two rows up to $T$ is $O(h(1+T))$. In fact the bounded radial test $b(u)=(L^2-u^2)/(2L)$ has inward derivative one at both cuts. Its single inward difference at either outer row is $h+O(h^2)$ and the inward rate is at least a positive constant times $h^{-2}$. The interior centered rows are bounded below. Hence $G_n b\ge c h^{-1}1_{\rm outer}-C$, and Dynkin's identity gives the occupation bound. It follows that $C_n$ converges jointly with the lifted paths to the strictly increasing continuous clock $C(t)=\int_0^t a(U_s)ds$ on every compact interval. The inverse monotone clocks converge locally and so do the reparametrized continuous limiting paths. Interpolating each finite edge along its actual inverse-Gauss arc with its prescribed duration changes the lifted state by at most $O(h)$.
 
@@ -453,9 +415,92 @@ The actual normal-time lifted generator is consequently $a(u)^{-1}\mathcal L_H$ 
 
 The local normalization is also necessary for isotropic small-jump laws timed by the same exact normal edge clock. With tangent displacements $\xi_e$ and positive weights $w_e$, the second-order tensor per expected elapsed time is $T=\sum_e w_e\xi_e\xi_e^T/(2\sum_e w_e\tau_e)$. The uniform normal expansion forces $\operatorname{Tr}((dN)^*dN\,T)\to1$ as the largest displacement tends to zero, because the higher-order errors are negligible relative to the positive quadratic denominator on the regular band. If $T=c I$ is isotropic, $c=1/a(u)$. Thus the exact scalar normal clock itself determines a width-dependent time scale. A constant global conversion cannot yield the isotropic metric diffusion coefficient on the entire varying-width body. The actual rotor path record and this derived clock give a common geometric domain for the spectral model below.
 
+### Completing the actual normal-time base process at both tips {#ou-global-normal-time-base}
+
+`MODEL / ARGUED` Does the base diffusion on regular bands extend to the entire actual arc body? The original accrued normal clock determines the answer: interior paths cannot reach a tip in finite time, and the continuous Feller limit started at a tip is constant. We first take the preceding fixed-band continuum limit, then exhaust the bands in that same actual normal clock.
+
+Put $I=[-u_*,u_*]$, $u_*=\pi/(4\sqrt2)$, and normalize spherical measure $\sigma$ to one. The actual compact body is
+
+$$
+\begin{aligned}
+q(u,v)&=\left(\frac{1+\sqrt2\sin(\sqrt2u)}2,f(u)v\right),\\
+K&=q(I\times S^2),\qquad p_\pm=q(\pm u_*,v).
+\end{aligned}
+$$
+
+The map $q$ collapses each endpoint sphere to its own point and is injective in the interior. Its compact-to-Hausdorff quotient therefore gives the cone-tip topology. Use the Euclidean distance of this embedding throughout. In dimension three $\Delta_g=\partial_u^2+2(f'/f)\partial_u+f^{-2}\Delta_S$ and the original clock is $a=2+(2f+1)^2/f^2$; cancelling its tip divergence with $D=af^2=6f^2+4f+1$ gives the interior operator $\mathcal L=D^{-1}[\partial_u(f^2\partial_u)+\Delta_S]$.
+
+**Global statement.** There is a unique conservative continuous-path Feller Markov family $Q_x$ on $K$ solving the local interior martingale problem for $\mathcal L$; it is strong Markov. Both tips are inaccessible from the interior and absorbing as starting states. Uniqueness is within this class of continuous conservative Feller families, rather than arbitrary formal operator or $L^2$ extensions. For every $0\le T<\infty$, every sequence $0<\ell_n<u_*$ tending to $u_*$, and every sequence of probabilities $\eta_n$ supported on $q([-\ell_n,\ell_n]\times S^2)$ and converging weakly on $K$ to $\eta$, the original Neumann reflected-band path laws converge to $Q_\eta$ in $C([0,T],K)$ with the uniform metric induced by the displayed embedding. This includes cut-supported or angularly singular preparations and arbitrary initial mass approaching either tip.
+
+The limiting stationary band law and all global invariant probabilities are, respectively,
+
+$$
+\begin{aligned}
+\mu&=q_\#(Z^{-1}D\,du\,d\sigma),\qquad Z=\frac{\pi-1/2}{\sqrt2},\\
+\rho&=c\mu+c_-\delta_{p_-}+c_+\delta_{p_+},\quad c,c_-,c_+\ge0,\quad c+c_-+c_+=1.
+\end{aligned}
+$$
+
+Every such $\rho$ is reversible. The atomless-at-tips law $\mu$ is unique among invariant probabilities assigning zero mass to the tips. Actual spatial reflection $Rq(u,v)=q(-u,v)$ commutes with the semigroup, and $\rho$ is spatially reflection-invariant exactly when $c_-=c_+$. Ordinary stationary time reversal and time reversal composed with spatial reflection have the different observation-algebra scopes specified below.
+
+**Construction and endpoints.** On $I$, $f\ge0$ has exactly two simple zeros, $f'(\pm u_*)=\mp1/\sqrt2$, and $1\le D\le7/2-\sqrt2$. Set $b=2ff'/D$, $s=\sqrt2f/\sqrt D$. With independent one- and three-dimensional Brownian motions $B,W$, solve
+
+$$
+\begin{aligned}
+dU_t&=b(U_t)dt+s(U_t)dB_t,\\
+dV_t&=\sqrt{2/D(U_t)}(I_3-V_tV_t^{\mathsf T})dW_t-2V_tD(U_t)^{-1}dt.
+\end{aligned}
+$$
+
+The radial coefficients are smooth and zero at the endpoints. Indeed the trigonometric extension satisfies $D=6(f+1/3)^2+1/3>0$. Smoothly cutting off the angular coefficients outside a neighborhood of the unit sphere gives bounded Lipschitz coefficients for the whole system. Initial states have finite second moments, so global Lipschitz SDE existence, pathwise uniqueness and squared-supremum stability apply; see [Shalizi, Section 19.4, Theorem 259 and the following multidimensional version, pp. 151–153](https://www.stat.cmu.edu/~cshalizi/754/notes/lecture-19.pdf). Explicitly, successive Picard differences satisfy $A_{n+1}(t)\le C\int_0^t A_n(r)dr$ for their expected squared suprema; the factorial bound makes their square roots summable. The same estimate and Gronwall give uniqueness and continuous dependence. For $r=|V|^2$, Ito's formula gives noise $2\sqrt{2/D}(1-r)V\cdot dW$ and drift $2(r-1)(r-3)/D$; local uniqueness implies $r\equiv1$. The radial endpoints are constant solutions, so continuity and uniqueness keep $U$ in $I$. Zero cross brackets and spherical projection give the interior generator $\mathcal L$.
+
+Project to $X=q(U,V)$. At an endpoint this is the same constant tip path regardless of the auxiliary $V$. Transitions are therefore constant on every collapsed fiber and descend to a Markov family on $K$. The auxiliary spherical variable supplies no observable tip direction or tangent frame.
+
+For an interior start put $r_+=u_*-U$. The ratios $b/r_+$ and $s/r_+$ are bounded through that endpoint, so
+
+$$
+d\log r_+=\left(-\frac b{r_+}-\frac{s^2}{2r_+^2}\right)dt-\frac s{r_+}dB.
+$$
+
+Stop at $r_+=\epsilon$ or time $T$. The drift has absolute value at most $CT$ and the martingale bracket at most $CT$. The martingale maximal inequality bounds the probability of reaching $\epsilon$ by $CT/(|\log(\epsilon/r_+(0))|-CT)^2$ whenever $|\log(\epsilon/r_+(0))|>CT$. For fixed $T$ this condition holds for all sufficiently small $\epsilon$, and the bound tends to zero as $\epsilon\downarrow0$. The same calculation for $r_-=u_*+U$ gives the corresponding bound whenever $|\log(\epsilon/r_-(0))|>CT$. For fixed $T$ this condition likewise holds for all sufficiently small $\epsilon$, and the bound tends to zero, excluding finite-time access to either tip. Synchronous coupling with a constant endpoint solution also gives $\mathbb E\sup_{t\le T}|U_t\mp u_*|^2\le C_T|U_0\mp u_*|^2$. Since $|q(u,v)-p_\pm|\le C|u\mp u_*|$ uniformly in $v$, any interior starts approaching a tip converge on the entire path space to its constant path.
+
+Interior inverse coordinates are continuous. SDE stability there, together with the angularly uniform tip estimate, proves weak continuity of $x\mapsto Q_x$ on each stated path space. Bounded coefficients and Lipschitz $q$ also give $\sup_x\mathbb E_x\sup_{s\le t}|X_s-x|^2\le C(t+t^2)$. Uniform continuity of every function in $C(K)$ then gives strong continuity of the semigroup. The paths are conservative and continuous, so this is a Feller family. For its usual right-continuous augmented natural filtration, approximate a stopping time from above by dyadic times. Continuity of paths and of $P_th$ passes the discrete Markov identity to the limit and proves the strong Markov property; see also [Shalizi, Theorem 194, pp. 105–106](https://www.stat.cmu.edu/~cshalizi/754/notes/lecture-14.pdf).
+
+Any other continuous conservative completion has the same laws stopped inside each compact interior band, by local smooth SDE uniqueness. The stopped logarithmic estimate applies to its local martingale problem and excludes finite-time loss from the interior; exhaustion identifies its interior laws. Feller continuity then forces $P_th(p_\pm)=\lim_{x\to p_\pm}P_th(x)=h(p_\pm)$, deriving absorption. In one-dimensional terminology, radial scale density is $f^{-2}$ and speed density is $D$. At distance $r$ from either endpoint, $f^2\sim r^2/2$, $D\sim1$, and absolute scale diverges as $2/r$. The entrance-test integrand is endpoint-side speed mass times $f^{-2}$, asymptotic to $2/r$, whose integral also diverges. Thus these are natural boundaries of the open radial law. There is neither exit from the interior nor entrance from a tip; adjoining them to the compact body gives the absorbing Feller values just proved.
+
+**Uniform reflected-band approximation.** The original band process solves the same equations with inward radial regulators $dK^- -dK^+$, increasing only at $U^\ell=-\ell,+\ell$, respectively. The interval reflection map exists uniquely, preserves continuous inputs and is Lipschitz in uniform norm: [Kruk–Lehoczky–Ramanan–Shreve, *An explicit formula for the Skorokhod map on [0,a]* (2007), Definition 1.2, Theorem 1.4 and Corollary 1.6, pp. 5–7](https://arxiv.org/pdf/0710.2977). Translate $[0,2\ell]$ to $[-\ell,\ell]$. The initial state lies in the interval, the driver is continuous and $b,s$ are Lipschitz. Picard iteration through this map and the preceding integral estimate give the unique reflected SDE. Neumann tests remove the regulators, identifying the original band law even at cut starts.
+
+Couple the band and global solutions with identical $(u,v),B,W$. Write $\delta=u_*-\ell$, $Z_t=U_t^\ell-U_t$, $\psi(z)=(|z|-\delta)_+^2$. At the upper cut $Z\ge-\delta$, giving $-\psi'(Z)dK^+\le0$; at the lower cut $Z\le\delta$, giving $\psi'(Z)dK^-\le0$. The derivative $\psi'$ is continuous and absolutely continuous, so generalized Ito's formula has no local-time term; smooth convex approximation gives the same formula. Lipschitz coefficients and $|Z|^2\le2\psi(Z)+2\delta^2$ bound the drift by $C(\psi+\delta^2)$ and the martingale $M$ by $d\langle M\rangle\le C\psi(\psi+\delta^2)dt$. The martingale maximal and Young inequalities consequently give
+
+$$
+\begin{aligned}
+\mathbb E\sup_{r\le t}\psi(Z_r)&\le\tfrac12\mathbb E\sup_{r\le t}\psi(Z_r)\\
+&\quad+C_T\int_0^t\left(\mathbb E\sup_{r\le s}\psi(Z_r)+\delta^2\right)ds,\\
+\mathbb E\sup_{t\le T}|U_t^\ell-U_t|^2&\le C_T\delta^2.
+\end{aligned}
+$$
+
+The second inequality follows by absorbing the first term, Gronwall and $Z_0=0$. Joint Lipschitz stability of the angular equation on its compact carrier gives $\mathbb E\sup_{t\le T}|V_t^\ell-V_t|^2\le C_T\delta^2$. Lipschitz $q$ gives the same squared-path-distance bound on the actual body, with a constant independent of $\ell$ and every band initial state. This coupling first compares the band law from arbitrary $\eta_n$ with $Q_{\eta_n}$. For each bounded continuous path test $F$, the established path-law continuity gives $x\mapsto Q_xF\in C(K)$, so $Q_{\eta_n}\Rightarrow Q_\eta$. No angular lifts need converge: the tip estimate uniformly erases that coordinate. This proves the claimed path limit for all initial laws.
+
+**Stationary laws and exhaustiveness.** The exact band density is $D\,du\,d\sigma/\int_{-\ell}^{\ell}D$. Continuous positive bounded $D$ and dominated convergence give the limit $\mu$, with no endpoint atoms. Expanding $D=3\cos^2x-\sqrt2\cos x+1/2$ with $x=\sqrt2u$ and integrating over $[-\pi/4,\pi/4]$ gives $Z=(\pi-1/2)/\sqrt2$. Apply the all-start path convergence with stationary band initial laws. Stationarity and symmetric two-time expectations pass to the limit against continuous tests, proving invariance and reversibility of $\mu$. Absorbing tip point masses and their convex mixtures with $\mu$ are also invariant and reversible.
+
+Conversely the interior and the two tips exchange no mass. An invariant probability's interior restriction remains an invariant finite measure; if nonzero, normalize it to $\rho_0$. Write $\rho_U$ for its radial marginal and $\nu=D^{-1}\rho_U$. Stationarity on compactly supported radial tests gives $\int(f^2\phi')'d\nu=0$, or $(f^2\nu')'=0$ in distributions. Hence $f^2\nu'=C$, and integration gives $\nu=(A+CS(u))du$, $S'=f^{-2}$. Since $S$ tends to negative and positive infinity at the two endpoints, nonnegativity forces $C=0$. Normalization yields $\rho_U=Z^{-1}Ddu$.
+
+For a spherical harmonic $Y$ with $-\Delta_SY=\lambda Y$, $\lambda>0$, and bounded compactly supported $g$, independence of the angular Brownian motion gives
+
+$$
+P_t(gY)(u,v)=Y(v)\,\mathbb E_u\left[g(U_t)\exp\left(-\lambda\int_0^tD(U_s)^{-1}ds\right)\right].
+$$
+
+Conditional on the radial path, the angular process is spherical Brownian motion with generator $\Delta_S$ on the displayed clock, so its harmonic eigen-equation proves this identity. Its absolute value is at most $\|g\|_\infty\|Y\|_\infty e^{-\lambda t/\max D}$. Integrate under $\rho_0$, use invariance and let $t\to\infty$ to eliminate every nonconstant harmonic moment. Spherical harmonic polynomials are dense in $C(S^2)$ and compactly supported radial tests exhaust the interior. Therefore $\rho_0=Z^{-1}Ddu\,d\sigma$, proving the complete invariant-probability classification. This identifies invariant laws without asserting global mixing or rates.
+
+**Reflection and positivity.** The functions $f,D,s$ are even and $b$ odd. Replacing $(U,B)$ by $(-U,-B)$ while keeping $(V,W)$ preserves the equations and interchanges the band regulators. Thus $R$ commutes with the global semigroup and exchanges the two tips, giving the equal-tip-weight criterion. In a two-sided stationary version under any reversible invariant $\rho$, take a bounded future cylinder $F$ and put $G(x)=\mathbb E[F\mid X_0=x]$. Conditional independence of past and future given $X_0$ and time reversibility give the ordinary time-reflection pairing $\int|G|^2d\rho$. When $\rho$ is also $R$-invariant, time reflection composed with $R$ gives $\int\overline{G(Rx)}G(x)d\rho$. On the future algebra generated by $R$-invariant state observations, equivalently the future cylinder algebra of $K/R$, semigroup commutation makes $G\circ R=G$, so this is again the conditional squared norm. It cannot extend to the full position algebra: $F=u(X_0)$ is continuous even at the cone tips and has twisted pairing $-\int u^2d\mu<0$ under $\mu$.
+
+This completes one constructed actual normal-time base process. The density and two-time separation arguments on fixed regular bands retain that scope: global tip starts have atoms and constant paths, so global all-start density or separation does not follow. The limits here are sequential: fixed-band continuum base diffusion, then band exhaustion in the same clock. They do not address a joint microscopic mesh/tip limit or tip frames. Finite $A_{70}$ native arcs, the smooth elliptic signed-$S^3$ registration obstruction and this degenerate clock have distinct generators and observation contracts. This base process selects neither physical preparation, RH energy coupling nor first/second orthogonal physical equivalence; frozen RH retains its original arithmetic role.
+
 ## RH energy on the actual reflected normal-time frame process {#ou-marked-normal-frame-rh}
 
-`MODEL` Keep the accumulated normal-time horizontal diffusion of the preceding construction. Let $a(u)=\|dN\|_g^2$, $p=f^m$, and use the stationary frame law $\mu_e$ with base density proportional to $a p$ and conditional Haar frames. Its positive self-adjoint Hamiltonian is $H_0=-a^{-1}\mathcal L_H$. Let $\Pi$ denote conditional Haar averaging in the tangent-frame fibers. Horizontal transport maps the entering frame to the final frame by an isometry, with transition of the base independent of the entering frame. It preserves conditional Haar and gives $\Pi e^{-tH_0}=e^{-tH_0}\Pi$, which also holds directly in the exact rational rotor transitions. The physical reflected frame involution commutes with both operators.
+`MODEL` Keep the accumulated normal-time horizontal diffusion on the preceding fixed regular band. Let $a(u)=\|dN\|_g^2$, $p=f^m$, and use the stationary frame law $\mu_e$ with base density proportional to $a p$ and conditional Haar frames. Its positive self-adjoint Hamiltonian is $H_0=-a^{-1}\mathcal L_H$. Let $\Pi$ denote conditional Haar averaging in the tangent-frame fibers. Horizontal transport maps the entering frame to the final frame by an isometry, with transition of the base independent of the entering frame. It preserves conditional Haar and gives $\Pi e^{-tH_0}=e^{-tH_0}\Pi$, which also holds directly in the exact rational rotor transitions. The physical reflected frame involution commutes with both operators.
 
 Use the actual absolute Poisson ordinate law $p_\lambda$ from the full signed occurrence law and the imported RH theorem. Conditional on a persistent mark $\lambda$ and fixed gain $\kappa>0$, add a frame-Haar refresh at rate $\kappa\lambda$ per unit of the accumulated normal time, leaving the actual base path intact. The transition is exactly
 
@@ -489,17 +534,9 @@ $$
 
 Removing the determined geometric phase and taking the real part gives the exact book's full signed zero cosine $\sum_\lambda p_\lambda\cos(\kappa\lambda t)$. The mode and its eigenvalue use actual body geometry, stochastic normal transport and the accumulated clock. The chosen spectral input is the full critical-line zero law. The additional refresh rule is a physical dynamical condition whose precise selection can be tested as follows.
 
-For a fixed mark, let a bounded nonnegative even local intensity $r_\lambda(u)$ replace the uniform rate in normal elapsed time. On the fiber-mean-zero sector the new Hamiltonian is $H_0+r_\lambda$. For the normalized eigenmode let $M_\lambda(t)=\langle F_g,\exp[-t(H_0+r_\lambda)]F_g\rangle$. If $\nu$ is its positive spectral probability measure, then at every $t>0$
+For a fixed mark, let a bounded nonnegative even local intensity $r_\lambda(u)$ replace the uniform rate in normal elapsed time. On the fiber-mean-zero sector the new Hamiltonian is $H_0+r_\lambda$. For the normalized eigenmode let $M_\lambda(t)=\langle F_g,\exp[-t(H_0+r_\lambda)]F_g\rangle$. If $\nu$ is its positive spectral probability measure, then at every $t>0$ $M_\lambda(2t)-M_\lambda(t)^2=\operatorname{Var}_{\nu}(e^{-t\xi})\ge0.$
 
-$$
-M_\lambda(2t)-M_\lambda(t)^2=\operatorname{Var}_{\nu}(e^{-t\xi})\ge0.
-$$
-
-Equality at just one positive $t$ forces the spectral measure to be a point, by strict injectivity of the exponential on finite nonnegative energies. Hence $F_g$ is an eigenvector of $H_0+r_\lambda$, which implies $(r_\lambda-c)F_g=0$ for a constant $c$. Haar evaluation gives conditional $|F_g|^2$ mean proportional to $g^2/d$, strictly positive across the band, so the rate is spatially constant almost everywhere. The two mark-conditional tests $M_\lambda(t)=e^{-(E+\kappa\lambda)t}$ and $M_\lambda(2t)=M_\lambda(t)^2$ at a single $t>0$ thus characterize precisely the intensity $r_\lambda=\kappa\lambda$. Conversely constant rate gives both tests. This one/two elapsed-time equality genuinely distinguishes rates per actual normal elapsed time. A constant rate per auxiliary metric Brownian time becomes proportional to $1/a(u)$ in normal time and fails the second test. More locally, for the original mode with $H_0F_g=EF_g$, define $d\eta=|F_g|^2d\mu_e$. Because $F_g$ is in the domain of the boundedly perturbed Hamiltonian, the spectral second moment is finite, and Taylor expansion by dominated convergence gives
-
-$$
-M_\lambda(2t)-M_\lambda(t)^2=t^2\operatorname{Var}_{\eta}(r_\lambda)+o(t^2).
-$$
+Equality at just one positive $t$ forces the spectral measure to be a point, by strict injectivity of the exponential on finite nonnegative energies. Hence $F_g$ is an eigenvector of $H_0+r_\lambda$, which implies $(r_\lambda-c)F_g=0$ for a constant $c$. Haar evaluation gives conditional $|F_g|^2$ mean proportional to $g^2/d$, strictly positive across the band, so the rate is spatially constant almost everywhere. The two mark-conditional tests $M_\lambda(t)=e^{-(E+\kappa\lambda)t}$ and $M_\lambda(2t)=M_\lambda(t)^2$ at a single $t>0$ thus characterize precisely the intensity $r_\lambda=\kappa\lambda$. Conversely constant rate gives both tests. This one/two elapsed-time equality genuinely distinguishes rates per actual normal elapsed time. A constant rate per auxiliary metric Brownian time becomes proportional to $1/a(u)$ in normal time and fails the second test. More locally, for the original mode with $H_0F_g=EF_g$, define $d\eta=|F_g|^2d\mu_e$. Because $F_g$ is in the domain of the boundedly perturbed Hamiltonian, the spectral second moment is finite, and Taylor expansion by dominated convergence gives $M_\lambda(2t)-M_\lambda(t)^2=t^2\operatorname{Var}_{\eta}(r_\lambda)+o(t^2).$
 
 Here the variance follows from $\|(H_0+r_\lambda)F_g\|^2-(\langle F_g,(H_0+r_\lambda)F_g\rangle)^2=\operatorname{Var}_\eta(r_\lambda)$. Equal initial slopes alone leave this variance unmeasured.
 
@@ -570,11 +607,7 @@ $$
 
 A common mark attains $C$. Conversely, equality $\rho/r=C$ makes the clipped marks equal almost surely for every positive integer $M$. Intersecting these countably many full-probability events and using finiteness of both marks gives $\Lambda_1=\Lambda_2$ almost surely. Thus this ceiling has exactly the persistent couplings as its equality case.
 
-For uniform control assume $0<a\le s_i\le b<\infty$. Let $h=\log L$ and $d\mu_u(\lambda)=e^{-u\lambda}d\mu(\lambda)/L(u)$. Exponential domination on every compact positive $u$-interval justifies differentiation without raw mark moments and gives $h''(u)=\operatorname{Var}_{\mu_u}(\Lambda)$. This variance is continuous and strictly positive because $\mu_u$ and the nondegenerate $\mu$ have the same null sets. Hence $m=\min_{u\in[2a,2b]}h''(u)>0$. Applying the midpoint convexity inequality to $h(u)-mu^2/2$ yields
-
-$$
-C\le\exp\!\left[-\frac m2(s_1-s_2)^2\right].
-$$
+For uniform control assume $0<a\le s_i\le b<\infty$. Let $h=\log L$ and $d\mu_u(\lambda)=e^{-u\lambda}d\mu(\lambda)/L(u)$. Exponential domination on every compact positive $u$-interval justifies differentiation without raw mark moments and gives $h''(u)=\operatorname{Var}_{\mu_u}(\Lambda)$. This variance is continuous and strictly positive because $\mu_u$ and the nondegenerate $\mu$ have the same null sets. Hence $m=\min_{u\in[2a,2b]}h''(u)>0$. Applying the midpoint convexity inequality to $h(u)-mu^2/2$ yields $C\le\exp\!\left[-\frac m2(s_1-s_2)^2\right].$
 
 With $\delta=1-\rho/r\in[0,1)$, the two nonnegative deficit terms therefore imply
 
@@ -629,11 +662,7 @@ R_k^{\rm mult}(s)=\frac{L(2ks)}{L(2s)}
 {\mathbb E\|Z_i\|_{\rm HS}^2}=R_k^{\rm mult}(s_i).
 $$
 
-Here is an existence criterion for such a $k$. The frozen [RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies real ordinates. Count every signed ordinate $\gamma$ with its analytic multiplicity, using the fixed width $b>0$ and normalization $A=b/Z_b(0)$ of this section, so each occurrence has weight $A/(b^2+\gamma^2)$ and $\Lambda=|\gamma|\ge\lambda_0>0$. Here $\lambda_0$ is the smallest absolute ordinate used above. Write $N(x)=\#\{\gamma\mid0<|\gamma|\le x\}$. Riemann–von Mangoldt gives $N(x)\lesssim x\log(2+x)$ and $N(2R)-N(R)\sim R\log R/\pi$. For the tilted law $d\mu_t(\lambda)=e^{-t\lambda}d\mu(\lambda)/L(t)$ put $m(t)=\mathbb E_t\Lambda$ and $f(t)=tm(t)$. Exponential domination at positive $t$ justifies differentiation, giving $m'(t)=-\operatorname{Var}_t\Lambda$ and
-
-$$
-f'(t)=m(t)-t\operatorname{Var}_t\Lambda.
-$$
+Here is an existence criterion for such a $k$. The frozen [RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies real ordinates. Count every signed ordinate $\gamma$ with its analytic multiplicity, using the fixed width $b>0$ and normalization $A=b/Z_b(0)$ of this section, so each occurrence has weight $A/(b^2+\gamma^2)$ and $\Lambda=|\gamma|\ge\lambda_0>0$. Here $\lambda_0$ is the smallest absolute ordinate used above. Write $N(x)=\#\{\gamma\mid0<|\gamma|\le x\}$. Riemann–von Mangoldt gives $N(x)\lesssim x\log(2+x)$ and $N(2R)-N(R)\sim R\log R/\pi$. For the tilted law $d\mu_t(\lambda)=e^{-t\lambda}d\mu(\lambda)/L(t)$ put $m(t)=\mathbb E_t\Lambda$ and $f(t)=tm(t)$. Exponential domination at positive $t$ justifies differentiation, giving $m'(t)=-\operatorname{Var}_t\Lambda$ and $f'(t)=m(t)-t\operatorname{Var}_t\Lambda.$
 
 A sufficiently large dyadic shell $R<|\gamma|\le2R$ has asymptotically $R\log R/\pi$ occurrences, each contributing $A|\gamma|/(b^2+\gamma^2)\gtrsim1/R$ to the untilted weighted first moment. Its total contribution is therefore $\gtrsim\log R$. For $2R\le1/t$ the exponential factor is at least $e^{-1}$. Summing these disjoint dyadic shells gives $\gtrsim\log^2(1/t)$, and division by $L(t)\le1$ preserves this lower bound. For the second moment, $\gamma^2/(b^2+\gamma^2)\le1$ and $L(t)\to1$. Stieltjes partial summation therefore gives, as $t\downarrow0$,
 
@@ -795,11 +824,7 @@ For $n=4$, imposing a minimum quarter of the time on each leg gives $C=46879.97\
 
 ## An actual signed central transfer at equal-clock block epochs {#ou-actual-central-transfer}
 
-`ARGUED` Use the two rational waist routes of the [coherent loop experiment](appendix-a-actual-body-transport.md#ou-waist-central-refinement), with common normal-clock duration $\tau=2\log(625/63)$. Their endpoint positions, scalar elapsed times and terminal projected tangent frame agree. Let the carried coherent central state be $\sigma\in\{-1,1\}$. A path of central sign $\chi$ updates it by $\sigma\mapsto\chi\sigma$. Conditional on a persistent absolute ordinate $\Lambda$ of the full critical-zero Poisson occurrence law, specify the probability of the negative loop by
-
-$$
-p_\Lambda=\tfrac12(1-e^{-\kappa\Lambda\tau}),\qquad \kappa>0.
-$$
+`ARGUED` Use the two rational waist routes of the [coherent loop experiment](appendix-a-actual-body-transport.md#ou-waist-central-refinement), with common normal-clock duration $\tau=2\log(625/63)$. Their endpoint positions, scalar elapsed times and terminal projected tangent frame agree. Let the carried coherent central state be $\sigma\in\{-1,1\}$. A path of central sign $\chi$ updates it by $\sigma\mapsto\chi\sigma$. Conditional on a persistent absolute ordinate $\Lambda$ of the full critical-zero Poisson occurrence law, specify the probability of the negative loop by $p_\Lambda=\tfrac12(1-e^{-\kappa\Lambda\tau}),\qquad \kappa>0.$
 
 This is the unique negative-loop probability giving the calibrated one-block signed amplitude $e^{-\kappa\Lambda\tau}$. Independently choose the loops at successive blocks conditional on the same $\Lambda$. With the initial central state fair, its conditional transfer matrix has diagonal $1-p_\Lambda$ and off-diagonal $p_\Lambda$, with eigenvalues $1,e^{-\kappa\Lambda\tau}$. It is symmetric, stochastic and positive. Conditioning on the shared cut state gives a squared conditional norm for site reflection forms, and its positive matrix gives the link form. Integrating over the persistent mark preserves positivity. The signed correlation at block epochs is
 
@@ -815,11 +840,7 @@ A matched Wilson matrix comparison of two sectors differing by the prescribed fl
 
 ## A reflection-even coherent Spin mode with an exact RH energy shift {#ou-coherent-spin-rh-mode}
 
-`ARGUED` On the compact regular reflected three-dimensional body band write $\rho=\sqrt2u$, $N=\sin\rho+v\cos\rho$, $f(u)=(\sqrt2\cos\rho-1)/2$ and $a=2+2\cos^2\rho/f^2$ for the normal time speed. Set $S_v=\exp[(\pi/2-\rho)v/2]$, so $S_v^2=N$. Every signed registered frame pair has the unique global form $(A,B)=(S_vq,\bar qS_v)$, $q\in\operatorname{Spin}(3)$. The orientation-corrected spatial reflection acts on the signed pair by $(A,B)\mapsto(\bar B i,i\bar A)$, an exact involution, and on this gauge by
-
-$$
-(u,v,q)\mapsto(-u,v,-vqi).
-$$
+`ARGUED` On the compact regular reflected three-dimensional body band write $\rho=\sqrt2u$, $N=\sin\rho+v\cos\rho$, $f(u)=(\sqrt2\cos\rho-1)/2$ and $a=2+2\cos^2\rho/f^2$ for the normal time speed. Set $S_v=\exp[(\pi/2-\rho)v/2]$, so $S_v^2=N$. Every signed registered frame pair has the unique global form $(A,B)=(S_vq,\bar qS_v)$, $q\in\operatorname{Spin}(3)$. The orientation-corrected spatial reflection acts on the signed pair by $(A,B)\mapsto(\bar B i,i\bar A)$, an exact involution, and on this gauge by $(u,v,q)\mapsto(-u,v,-vqi).$
 
 The normal-plane rotor differential equation $dA=(dN\bar N/2)A$ gives $dq=b(v\times dv)q$, $b=(1-\sin\rho)/2$. Let $X_i=e_i\times v$ and $Y_i=e_i-v_i v$ for the three unit coordinate directions. The horizontal fields are $H_i=(X_i,bY_iq)$. The identities $\sum_i X_i(Y_i)=0$, $\sum_iY_i^2=-2$, $vY_i=-X_i$, $\sum_i X_i^2(v)=-2v$ and $\sum_iX_iY_i=2v$ (the last sum uses quaternion multiplication) give
 
@@ -835,21 +856,12 @@ H_-=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2b^2}{af^2},\qquad
 H_+=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2(1-b)^2}{af^2}.
 $$
 
-Their positive ground states $g_-,g_+$ with Neumann conditions have the same strictly positive energy $E$ since the two operators are interchanged by $u\mapsto-u$. Existence follows from compactness of the regular interval form embedding, and positivity from the scalar ODE. Select $g_+(u)=g_-(-u)$. The quaternion-valued observable
-
-$$
-F_{\mathrm{spin}}=g_-q-g_+vqi
-$$
-
+Their positive ground states $g_-,g_+$ with Neumann conditions have the same strictly positive energy $E$ since the two operators are interchanged by $u\mapsto-u$. Existence follows from compactness of the regular interval form embedding, and positivity from the scalar ODE. Select $g_+(u)=g_-(-u)$. The quaternion-valued observable $F_{\mathrm{spin}}=g_-q-g_+vqi$
 is reflection-even, odd under $q\mapsto-q$ and has Haar fiber mean zero. It is an exact eigenmode of energy $E$ and has positive squared norm. The orthogonality of its two sectors follows from Haar averaging $\bar qvq$ to zero. Its pointwise signed separation has a precise scope. For $u>0$ the Wronskian $W=f^2(g_-'g_+-g_-g_+')$ satisfies $W'=-2\sin\rho\,g_-g_+<0$ and $W(L)=0$ at the positive radial boundary. Thus $(g_-/g_+)'=W/(f^2g_+^2)>0$, and the ratio is one at zero. The two terms have different norms off the waist. On the waist the observable vanishes exactly at $q^{-1}vq=-i$, where reflection itself identifies the two signed states. Every reflection-even state observation aliases that pair.
 
 The specified persistent absolute-ordinate law $\Lambda$ and conditionally uniform signed Haar refresh at rate $\kappa\Lambda$ add $\kappa\Lambda$ to this mode energy, since the Haar projection kills the mode and commutes with the horizontal diffusion. The conditional Euclidean scalar is $e^{-(E+\kappa\Lambda)t}$. Its reconstructed real-time unitary scalar with the geometric phase removed gives the full RH cosine law. The statement uses the reversible actual normal-time diffusion and independently specified mark-rate calibration.
 
-There is an exact quantitative rate test on this same coherent mode. Normalize $F_{\mathrm{spin}}$ and consider a bounded nonnegative even radial refresh rate $r\in H^1$. On its two reducing radial sectors set $K=H-E\ge0$ and write $d\eta$ for the normalized radial weight $af^2(g_-^2+g_+^2)du$. Since $KF_{\mathrm{spin}}=rF_{\mathrm{spin}}$, testing the ground state ODE with $r^2g_\pm$ gives shifted spectral moments $S_1=\int r\,d\eta$, $S_2=\int r^2d\eta$ and
-
-$$
-S_3=\int [r^3+|r'|^2/a]d\eta.
-$$
+There is an exact quantitative rate test on this same coherent mode. Normalize $F_{\mathrm{spin}}$ and consider a bounded nonnegative even radial refresh rate $r\in H^1$. On its two reducing radial sectors set $K=H-E\ge0$ and write $d\eta$ for the normalized radial weight $af^2(g_-^2+g_+^2)du$. Since $KF_{\mathrm{spin}}=rF_{\mathrm{spin}}$, testing the ground state ODE with $r^2g_\pm$ gives shifted spectral moments $S_1=\int r\,d\eta$, $S_2=\int r^2d\eta$ and $S_3=\int [r^3+|r'|^2/a]d\eta.$
 
 Let $M(t)$ be the unshifted normalized mode amplitude and $\Delta=M(2t)-M(t)^2$. In terms of independent samples $X,Y$ of the shifted mode spectral law, $e^{2Et}\Delta=\frac12\mathbb E(e^{-tX}-e^{-tY})^2$. Comparing the integral slope $\int_Y^X e^{-ts}ds$ with $X-Y$ gives
 
@@ -888,11 +900,7 @@ $$
 N\to P=cN+s u\to Q=cN+s v\to N,\qquad c=\frac{1-r^2}{1+r^2},\quad s=\frac{2r}{1+r^2},
 $$
 
-where $u,v$ are orthogonal unit tangents. All its shortest normal arcs lie in a slightly larger regular band for sufficiently small $r$. The inverse Gauss map supplies the corresponding actual body paths. In the quaternion gauge that sends $N$ to $1$, the chronological left rotor numerator is
-
-$$
-(1+\bar Q)(1+Q\bar P)(1+P)=2[(1+c)^2+s^2 uv].
-$$
+where $u,v$ are orthogonal unit tangents. All its shortest normal arcs lie in a slightly larger regular band for sufficiently small $r$. The inverse Gauss map supplies the corresponding actual body paths. In the quaternion gauge that sends $N$ to $1$, the chronological left rotor numerator is $(1+\bar Q)(1+Q\bar P)(1+P)=2[(1+c)^2+s^2 uv].$
 
 Its positive unit normalization is $\exp(uv\,\phi_r)$ with $\phi_r=\arctan(r^2)$. Reversal gives the exact inverse signed factor. Divide each of the three normal great-circle legs into $M$ equal-angle subarcs. Normal-geodesic transport preserves the full signed rotor under subdivision, while its measured elapsed clock becomes
 
@@ -964,12 +972,7 @@ In the band estimate the squared coefficient $\sum_j a_j^2/w_j$ is minimized at 
 
 A continuous design uses density proportional to $c^{-3/2}$ on $[1/(2R),1/h_0]$. The calibration interval $[1/(2h_j),1/h_j]$ has mass comparable to $\sqrt{h_j/R}$. On its corresponding rate band the exponential gap is bounded below by a constant times $\min(1,|\Lambda_1-\Lambda_2|)/h_j$. Applying Cauchy–Schwarz on each band costs a squared coefficient of order $h_j\log(2h_j)/\sqrt{h_j/R}$. These squared coefficients sum to $O(R\log(2R))$ and the calibration intervals are disjoint except for endpoints, giving the same estimate.
 
-For a fixed law independent of $\epsilon$, let $H$ be positive and nondecreasing on $[1,\infty)$, with $H(2u)\le B H(u)$ for a constant $B$. Write $Q=\log(1/\epsilon)$. A fixed calibration law can guarantee
-
-$$
-D=O\!\left(\epsilon^{1/3}Q^{2/3}H(Q)^{1/3}\right)
-$$
-
+For a fixed law independent of $\epsilon$, let $H$ be positive and nondecreasing on $[1,\infty)$, with $H(2u)\le B H(u)$ for a constant $B$. Write $Q=\log(1/\epsilon)$. A fixed calibration law can guarantee $D=O\!\left(\epsilon^{1/3}Q^{2/3}H(Q)^{1/3}\right)$
 whenever its averaged gap is at most $\epsilon$ if and only if $\sum_{j\ge1}1/H(j)<\infty$. For the upper bound use the fixed weights $w_j\propto1/H(j+1)$. The squared coefficients through $R$ sum to $O(R\log(2R)H(\log(2R)))$. For $R$ of order $(Q/(\epsilon H(Q)))^{1/3}$, the doubling condition gives $\log R\sim Q/3$ and $H(\log R)\asymp H(Q)$. Both the square-root term and the tail are then $O(Q/R)$.
 
 For any fixed law $\nu$, the same swaps at $R=2^j$ give $D_R\gtrsim\log R/R$ and $\bar G_\nu\lesssim(\log R)R^{-3}I_j$, where $I_j=\int (2^jc)^2e^{-2\,2^jc}\,d\nu(c)$. The sum of $I_j$ is finite by the geometric estimate for $2^j c\le1$ and exponential decay above one, uniformly in $c>0$. If the reciprocal series diverges, some subsequence satisfies $I_jH(j)\to0$. Set $\epsilon_j=C(\log R)R^{-3}I_j$ from the swap bound. For $b=\log R$, $a=-\log I_j$, and $Q_j=\log(1/\epsilon_j)$, the cubed ratio of $D_R$ to the proposed bound is at least a constant times $b^2e^a/(Q_j^2H(Q_j))$. When $a\le b$, we have $Q_j\asymp j$ and the ratio diverges by $I_jH(j)\to0$. When $a>b$, we have $Q_j=O(a)$ and the doubling bound gives at most polynomial denominator growth. The ratio again diverges. For $H(u)=u(\log u)^\gamma$ at large $u$, the criterion gives the iterated logarithm factor $[\log\log(1/\epsilon)]^{\gamma/3}$ exactly for $\gamma>1$.
@@ -978,21 +981,13 @@ For any fixed law $\nu$, the same swaps at $R=2^j$ give $D_R\gtrsim\log R/R$ and
 
 `ARGUED` The following optimal cutoff order is a manual derivation. The frozen classical RH theorem [@thm-ou-ch03-imported-rh] gives the position of the zeros on the critical line. The Riemann–von Mangoldt count, with an $O(\log T)$ remainder, guarantees a zero in every sufficiently high window of a suitable fixed width. The coupling model draws the calibration height independently of the latent pair.
 
-Use the normalized logarithmic clock of a unit rotor for the calibration and its inversion below. At critical-line height $\gamma>0$, the projective principal angle is $\alpha_\gamma=2\arctan(1/(2\gamma))$ and the rotor overlap is $\cos(\alpha_\gamma/2)$, so
-
-$$
-c_\gamma=-\log\cos(\alpha_\gamma/2)=\tfrac12\log(1+1/(4\gamma^2)).
-$$
+Use the normalized logarithmic clock of a unit rotor for the calibration and its inversion below. At critical-line height $\gamma>0$, the projective principal angle is $\alpha_\gamma=2\arctan(1/(2\gamma))$ and the rotor overlap is $\cos(\alpha_\gamma/2)$, so $c_\gamma=-\log\cos(\alpha_\gamma/2)=\tfrac12\log(1+1/(4\gamma^2)).$
 
 For the actual waist using endpoint conjugation the overlap is $\cos^2(\alpha_\gamma/2)$, which multiplies the unit-rotor calibration by two.
 
 The continuous height giving $1/h$ is $\gamma_\ast(h)=[2\sqrt{e^{2/h}-1}]^{-1}\sim\sqrt{h/8}$. The zero count with multiplicity puts an ordinate in every sufficiently large interval $[T,T+A]$ for some fixed $A$. The main term changes by $(A/(2\pi))\log T+O_A(1)$, larger than the difference of the counting remainders for sufficiently large $A$. Since $c'_\gamma=-1/[\gamma(4\gamma^2+1)]$, choosing the first ordinate at or above $\gamma_\ast(h)$ gives $c_\gamma=1/h+O(h^{-3/2})$. Thus for large $h$ the allowed calibration lies in $[1/(2h),1/h]$. On the rate band $[h,2h)$ the exponential gap obeys the same clipped-distance lower bound as in the dyadic proof. Initial bands can use a fixed positive calibration with an enlarged constant.
 
-Write $R_\ast=(\log(1/\epsilon)/\epsilon)^{1/3}$. The accuracy-dependent weights therefore attain the sharp discrepancy order with largest calibration label $O(R_\ast^{1/2})$. The fixed-weight construction also carries over. Take a finite cutoff that retains at least one positive zero ordinate. Let $a$ be the exact smallest retained unit-rotor calibration and put $U=aR_\ast$. When $U$ stays bounded the optimal discrepancy has the original order $\log R_\ast/R_\ast$. When $U$ is large it has order
-
-$$
-\frac{a}{\log U}\log\!\left(\frac{\log U}{a}\right).
-$$
+Write $R_\ast=(\log(1/\epsilon)/\epsilon)^{1/3}$. The accuracy-dependent weights therefore attain the sharp discrepancy order with largest calibration label $O(R_\ast^{1/2})$. The fixed-weight construction also carries over. Take a finite cutoff that retains at least one positive zero ordinate. Let $a$ be the exact smallest retained unit-rotor calibration and put $U=aR_\ast$. When $U$ stays bounded the optimal discrepancy has the original order $\log R_\ast/R_\ast$. When $U$ is large it has order $\frac{a}{\log U}\log\!\left(\frac{\log U}{a}\right).$
 
 For the lower bound at large $U$, exchange masses at rate scale $R=2(\log U)/a$. All allowed $c$ have $c\ge a$, and the gap estimate from the exchange is at most $C(\log R)R^{-3}(aR)^2e^{-2aR}$ because the kernel decreases for $aR\ge1$. This is $O(\epsilon/(U\log U))$ and the discrepancy is of order $\log R/R$.
 
