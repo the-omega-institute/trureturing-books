@@ -312,176 +312,6 @@ Thus the root crossing form is positive semidefinite exactly when $b\ge -a\cos(4
 
 For the same filter on $r$ signed tangent copies, every integer phase $j\varphi$ with $|j|\le r$ occurs. Thus positivity at depth $r$ requires $b\ge a\max_{|j|\le r}[-\cos(2j\varphi)]$. Positivity at every depth holds exactly when $b\ge a$. Indeed $2\cos\varphi=4798/2601$ is rational and is not an integer. A rational algebraic integer would have to be an integer, so $e^{i\varphi}$ has infinite order and the phases $2j\varphi$ are dense modulo $2\pi$. The maximum converges to one.
 
-<a id="mirror-arc-pure-gate-one-sided-prime-rh"></a>
-
-**Can a one-sided calibration of a prime-power window still identify the critical line?** Use the [quantitative geometric tail](#mirror-arc-gate-tail-prime-power-window-error) $S_n=\Pr(T>n)$, the chance that one uniformly sampled root-sphere direction passes the first $n$ integer gates. Write $C=C_\Omega>0$. Set $W(x)=\sum_{x<n\le2x}\Lambda(n)S_n$. The inputs are spherical area, divisibility and the prime-power weights. The survival law itself requires no spectral bright-port calibration.
-
-The book's [classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives $W(x)=C/(2x)+O(x^{-3/2}\log^2x)$ through the preceding Chebyshev estimate. Conversely, either one-sided bound rules out zeros strictly to the right of the critical line. Precisely, take fixed $A>0$ and $X_0\ge2$ such that one of the following holds for every real $x\ge X_0$: $W(x)-C/(2x)\le Ax^{-3/2}\log^2 x$ or $W(x)-C/(2x)\ge-Ax^{-3/2}\log^2 x$. Keep the same side for every window. Finite measurements test this bound over their observed range.
-
-Let $G(s)=\sum_{n\ge1}\Lambda(n)S_n n^{-s}$. The geometric error $S_n=Cn^{-2}+O(n^{-8/3}\log^4 n)$ as $n\to\infty$ gives $G(s)=-C\zeta'(s+2)/\zeta(s+2)+E(s)$, with $E$ holomorphic on $\Re s>-5/3$. Since $n$ enters the window exactly for $n/2\le x<n$, on $0<\Re w<1$ one has
-
-$$
-\int_0^\infty W(x)x^{w-1}\,dx=M(w)G(-w),\qquad M(w)=\frac{1-2^{-w}}w .
-$$
-
-The factor $M$ has no zeros on $\Re w>0$. At $w=1$ the principal term of $G(-w)$ is $C/(1-w)$. Since $M(1)=1/2$, the pole cancels against the tail transform of $C/(2x)$. Integrating $W$ over a finite initial interval gives an entire function because $W$ vanishes near zero. For real $1<w<3/2$, $\zeta(2-w)$ is nonzero, as follows from positivity of the alternating eta series for $0<u<1$ and $\zeta(u)=\eta(u)/(1-2^{1-u})$.
-
-Choose the sign so that $F(x)=Ax^{-3/2}\log^2 x\pm(W(x)-C/(2x))$ is nonnegative for $x\ge X_0$. The preceding formula gives the tail Mellin transform a local holomorphic continuation at every real $0<w<3/2$. The envelope integral has its only possible pole at $w=3/2$. Positivity extends actual convergence throughout $\Re w<3/2$. Indeed, if its upper real abscissa is $\alpha<3/2$, at a real point just below $\alpha$ the Taylor coefficients are the nonnegative integrals $\int F(x)x^{w-1}(\log x)^j dx/j!$ over the tail. Holomorphy near $\alpha$ lets that Taylor series reach a point beyond $\alpha$, where monotone convergence now gives convergence of the original integral as well. This is the one-sided Landau argument for the stated observable.
-
-Any nontrivial zero $\rho$ with $\Re\rho>1/2$ would give $w=2-\rho$ in $1<\Re w<3/2$. The logarithmic derivative has a nonremovable pole there, $E(-w)$ is holomorphic there, and $M(w)$ is nonzero. This contradicts holomorphy of the nonnegative tail transform in that region. Symmetry of the completed zeta function about $1/2$ places all nontrivial zeros on the line. The converse describes an observable characterization of the registered theorem.
-
-<a id="mirror-arc-surviving-angle-spin-three-residues"></a>
-
-**If only the spherical direction and the current integer quaternion are recorded, can these identify the frame modulo three?** In the [conditional direction law](#mirror-arc-conditioned-direction-atoms), sample the root direction once and condition on $T>r$. Write $Q_r$ for the signed quaternion after frame $r$. The address $312$ has columns $(3,2,3),(3,1,2),(2,1,1)$ and determinant two. Its first output is $Q_1=-j$. Every $000$ frame applies $R(Q)=uQ\bar u$ with $u=(1-i-j-k)/2$, $u^3=-1$ and $R^3$ the identity. Appending $000$ frames to this prefix cycles the outputs through $-j,-i,-k$. The mirror address $321$ gives $+j,+i,+k$. [Bilateral gate and bit conventions](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
-
-**Reading the final state without the address.** End the prefix $p$ at the most recent frame other than $000$, taking the empty prefix if every frame has been $000$. Write $m=|p|$, let $q_p$ be the quaternion at that point, and set $x_p=B_pe_1/\|B_pe_1\|$. For $T>r$ the possibilities for $p$ are disjoint and exhaustive. With $p$ fixed the remaining $r-m$ frames are all $000$ and $Q_r=R^{r-m}(q_p)$. Multiplying that cell's unconditional probability by $r^2$ gives limit $c_p=|\det B_p|/(9\pi\|B_pe_1\|^3)$. All $c_p$ sum to $C_\Omega$. After normalization each discrete prefix probability converges pointwise to $c_p/C_\Omega$. The limits sum to one, yielding convergence of the prefix probabilities in total variation. For any fixed $p$ the cell shrinks to $x_p$. Thus along $r\equiv\ell\pmod3$ the conditional joint law of direction and final state converges weakly to
-
-$$
-\frac1{C_\Omega}\sum_p c_p\,\delta_{(x_p,\,R^{\ell-m}q_p)}.
-$$
-
-To distinguish the three limits by angle, one must account for every prefix leading to the target ray. The lab array lists the three corners in parent-vertex order $a,b,c$, followed by the center with ordered columns $(b+c,c+a,a+b)$. Use that array order for labels. Section 30.7 supplies the primitive edge sums and conforming subdivision. [Four ordered matrices in the lab](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L548-L561) Enumerate the 32 accepted three-digit addresses in this convention. Only $312$ has first column $(3,2,3)$. Any deeper entrance ends in one of the 31 accepted frames other than $000$. Each such relative matrix has at least two positive entries in its first column. The new first ray is therefore a strictly positive combination of at least two parent vertices and cannot equal a parent vertex. The target is already a vertex of the depth-three mesh. Subsequent conforming subdivisions retain it, and every cell containing it has it as a vertex. Thus no deeper entrance contributes the target. The same check singles out $321$ for $(3,3,2)$. This exclusion uses matching primitive edge sums on shared edges and the finite three-digit enumeration.
-
-Let $x=(3,2,3)/\sqrt{22}$. Use a continuous angular response centered on $x$, for example $f_\epsilon(v)=\max(0,1-\|v-x\|/\epsilon)$, and record the gated indicators $\mathbf1_{Q_r=-j},\mathbf1_{Q_r=-i},\mathbf1_{Q_r=-k}$. First send $r$ to infinity through one residue class and then send $\epsilon$ to zero. At residues $1,2,0$ the respective channels $-j,-i,-k$ alone retain the positive reading $2/(9\pi\,22^{3/2}C_\Omega)$. This experiment uses conditional sampling, one angular aperture and the final quaternion. Its period comes from an integer conjugation gate. Converting the frame count to proper time requires a separate clock calibration.
-
-<a id="mirror-arc-octant-spin-prime-three-character"></a>
-
-**Which prime powers reach the three final quaternion states of one gate history?** Start at integer seed $1$, request $312$ first, then request $000$ every frame. The first frame gives $-j$. Subsequent gates conjugate by $u=(1-i-j-k)/2$, cycling the outputs through $-j,-i,-k$ at frame indices $n\equiv1,2,0\pmod3$, respectively. Weight the specified cell by its original spherical area fraction $w_n$. The first columns are $a=(3,2,3),b=(3,1,2),d=(2,1,1)$. Frame $n$ has columns $a,b+3(n-1)a,d+3(n-1)a$, with determinant two. [Gate encoding and reflection](#mirror-arc-interleaved-octant-gate-domain)
-
-The solid angle is $2\arctan(\det B/D)$, where $D$ sums the product of the three norms and each pairwise inner product times the remaining norm. Thus $D=36n^2\|a\|^3+O(n)$. Normalizing by the root area $\pi/2$ gives $w_n=cn^{-2}+O(n^{-3})$ with $c=2/(9\pi\,22^{3/2})$. Define $H_\ell(s)=\sum_{n\ge1,\ n\equiv\ell\pmod3}\Lambda(n)w_n n^{-s}$. The von Mangoldt weight is $\log p$ for $n=p^j,\ j\ge1$, and zero elsewhere. Write $z=s+2$ and let $\chi$ be the nonprincipal real character modulo three. Logarithmic differentiation of the Euler products on $\Re s>-1$ gives
-
-$$
-H_1+H_2=c\left(-\frac{\zeta'(z)}{\zeta(z)}-\frac{\log 3}{3^z-1}\right)+E_+(s),\qquad
-H_1-H_2=-c\frac{L'(z,\chi)}{L(z,\chi)}+E_-(s).
-$$
-
-The errors $E_\pm$ are holomorphic on $\Re s>-2$ by the coefficient bound $O(n^{-3}\log n)$, giving meromorphic continuation there. At $s=-1$ the sum has residue $c$ and the difference is holomorphic since $L(1,\chi)=\sum_{j\ge0}(1/(3j+1)-1/(3j+2))>0$. Each positive port has residue $c/2$. A nontrivial zero of multiplicity $m$ gives the corresponding sum or difference residue $-cm$ at the translated point. The book's [classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) places the translated zeta zeros of the sum at $\Re s=-3/2$. For the difference the [separate frozen primitive Dirichlet zero result](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re_of_isPrimitive) places the translated $L$ zeros on the same line, since the nonprincipal character modulo three has conductor three.
-
-The third port receives only frame indices $3^j$. Thus $H_0=c\log3/(3^{s+2}-1)+E_0(s)$, initially on $\Re s>-2$. The error is $\sum_{j\ge1}O(3^{-3j})3^{-js}$ and is holomorphic on $\Re s>-3$. On this domain the third port has poles at $-2+2\pi i k/\log3$ for $k\in\mathbb Z$, each with residue $c$. Enumerating actual prime powers on $10000<n\le20000$ and multiplying the port sums by $10000$ gives $0.00016878934,\ 0.00017258210,\ 0.00000001944$. The third port sees only $19683=3^9$. Prime-power weights were assigned to integer frame indices. The geometric weights come directly from the original vertex rays.
-
-<a id="mirror-arc-octant-frame-origin-area-residual"></a>
-
-**Can a change of frame origin turn the spherical area of a fixed gate history into an exact inverse square?** Use the history $312$ followed by $000$ frames from the [three prime-power readings](#mirror-arc-octant-spin-prime-three-character). Let $w_n$ be the area of its frame-$n$ cell as a fraction of the root octant, and put $c=2/(9\pi\,22^{3/2})$. Among constant translations, only $t=n-26/33$ eliminates the cubic term. In that coordinate the area still has the expansion
-
-$$
-w_n/c=t^{-2}-\frac{5}{17424}t^{-4}+O(t^{-5}).
-$$
-
-Project from the sphere center to the tangent plane at the unit direction of $a=(3,2,3)$, using the point of tangency as origin. Write $A=a\cdot a=22$, $b=(3,1,2)$, $d=(2,1,1)$, and let $P$ project orthogonally onto $a^\perp$. Each ray through the sphere center cuts the plane in one point for this cell. Its three vertices map to $0,\ v_b/(n-\alpha),\ v_d/(n-\beta)$ with $v_x=Px/(3\sqrt A)$, $\alpha=1-a\cdot b/(3A)=49/66$, and $\beta=1-a\cdot d/(3A)=55/66$. These follow from the frame-$n$ columns $a,b+3(n-1)a,d+3(n-1)a$. The planar triangle area is proportional to $1/[(n-\alpha)(n-\beta)]$. Its cubic term determines the shift $\delta=(\alpha+\beta)/2$ uniquely. Setting $h=(\beta-\alpha)/2=1/22$ gives the translated denominator $t^2-h^2$.
-
-To recover spherical area, multiply the planar area element by $(1+\|y\|^2)^{-3/2}$. The uniform area average of $\|y\|^2$ over the triangle with vertices $0,v_b,v_d$ is $(\|v_b\|^2+v_b\cdot v_d+\|v_d\|^2)/6$. The three inner products are $19/4356,11/4356,11/4356$, respectively. Since the two edges of the shrinking cell are $t^{-1}v_x+O(t^{-2})$, the spherical area element contributes $-41/17424$ to the relative second-order coefficient. The planar denominator contributes $h^2=36/17424$. Their sum gives the fourth-order coefficient displayed above. Direct evaluation of the solid-angle formula gives $t^4(w_n/c-t^{-2})$ about $-0.00028654044$ and $-0.00028695634$ at $n=100$ and $10000$, respectively. This test uses integer gates and spherical area. Reading the discrete frames as an observer's proper time requires a clock model.
-
-## Geometric prerequisites
-
-<a id="mirror-arc-gate-tail-prime-power-window-error"></a>
-
-**When the stopping tail is sampled at prime-power depths, is the geometric approximation precise enough for the prime-counting error bound?** In the [single-parent-direction protocol](#mirror-arc-spherical-gate-tail-coefficient) put $S_n=\Pr(T>n)$ and $C_\Omega=\lim n^2 S_n$. The von Mangoldt weight $\Lambda(n)$ equals $\log p$ at a prime power $p^k$ and zero elsewhere. To use $C_\Omega/n^2$ in a window $X<n\le2X$, first bound the cost of that substitution.
-
-At the start of each run of corner frames $000$ the ratio of any two of the heights $h_0,h_1,h_2$ is at most $16$. Let $x_i$ be the three vertices normalized to the planar simplex. After $k$ corner frames the second and third vertices are $(3kh_0x_0+h_jx_j)/(3kh_0+h_j)$ for $j=1,2$. Both lie within $O(1/k)$ of $x_0$ uniformly. The normalized spherical density $J(x)=1/(\pi\|x\|^3)$ is positive, bounded and Lipschitz on the compact simplex. Replacing it by $J(x_0)$ throughout this corner cylinder incurs relative error $O(1/k)$. The exact planar conditional area $h_1h_2/((h_1+3kh_0)(h_2+3kh_0))$ also equals $h_1h_2/(9h_0^2k^2)$ times $1+O(1/k)$. Both estimates are uniform over starting cells.
-
-Let $L_i$ be the length of run $i$, including its terminating frame, and set it to zero for an unreached run. Let $c_i$ be the contribution to $C_\Omega$ from all starts of run $i$. Taking $k=\lfloor x\rfloor$ for real $x\ge2$ gives $\Pr(L_i>x)=c_i x^{-2}(1+O(1/x))$ with $\sum_i c_i=C_\Omega$. Both the probability of reaching run $i$ and $c_i$ decay geometrically in $i$, by the planar lower bound on immediate failure at each start and bounded spherical density. Conditional on a full starting history the spherical tail is also uniformly $O(x^{-2})$. Thus the probability that distinct runs exceed thresholds $a,b\ge2$ is $O(a^{-2}b^{-2})$. Condition at the start of the later run, where the earlier length is already known.
-
-`ARGUED` Take $N=\lceil A\log n\rceil$ with $A$ large enough that the probability of reaching run $N+1$ and $\sum_{i>N}c_i$ are both $O(n^{-4})$. Set $h=n^{1/3}$. If the sum of at most $N$ runs exceeds $n$ but the longest run is at most $n-Nh$, the longest is at least $n/N$ and some other run exceeds $h$. Summing over at most $N^2$ ordered pairs bounds the probability of this event by $O(N^4n^{-2}h^{-2})$. Conversely a run exceeding $n$ suffices for survival to $n$. Subtracting pairwise overlaps among the first $N$ such events costs $O(N^2n^{-4})$. Bound the total tail from below and above by the one-run sums at $n$ and $n-Nh$ with these errors. The leading terms at the two thresholds differ by $O(Nh/n^3)$. It follows that
-$$
-S_n=\frac{C_\Omega}{n^2}+O\!\left(n^{-8/3}\log^4 n\right).
-$$
-
-With the book's [classical Riemann hypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis) as spectral input, the von Koch estimate gives $\psi(x)=\sum_{n\le x}\Lambda(n)=x+O(\sqrt x\log^2 x)$. Apply partial summation with weight $n^{-2}$. The main integral is $\int_X^{2X}t^{-2}\,dt=1/(2X)$, and the endpoint and integrated errors are $O(X^{-3/2}\log^2 X)$. Substituting the geometric tail costs a further $O(X^{-5/3}\log^4 X)$ because the total prime-power weight in the window is $O(X)$. Consequently
-$$
-\sum_{X<n\le2X}\Lambda(n)S_n=\frac{C_\Omega}{2X}+O\!\left(X^{-3/2}\log^2 X\right).
-$$
-Depth here is an ordinary integer, and the weight applies to the spherical probability of surviving the entire address. The error comparison applies to this window and observation protocol.
-
-
-The quantitative remainder also locates arithmetic poles for the actual survival sequence. Put $G(s)=\sum_{n\ge1}\Lambda(n)S_n n^{-s}$. On $\Re s>-1$ the logarithmic derivative of the Euler product gives
-$$
-G(s)=-C_\Omega\frac{\zeta'(s+2)}{\zeta(s+2)}+E(s).
-$$
-Since $\Lambda(n)\le\log n$, the geometric error makes the series for $E$ absolutely and locally uniformly convergent in $\Re s>-5/3$. Thus $G$ extends meromorphically there. The residue at $s=-1$ is $C_\Omega$, and each nontrivial zero $\rho$ gives residue $-C_\Omega\operatorname{ord}_\rho\zeta$ at $s=\rho-2$. Classical RH places all these shifted zeros at $\Re s=-3/2$, inside the region of analyticity of the remainder.
-
-<a id="mirror-arc-spherical-gate-tail-coefficient"></a>
-
-**Which spherical vertices contribute the leading probability of a long accepted history?** Use the [first-rejection experiment](#mirror-arc-admissible-octant-area-stopping-moments). Sample one uniform direction on the original octant. Let $T$ be the first rejected frame and $S_r=\Pr(T>r)$. Group consecutive $000$ frames with the following frame that ends their run. An entrance prefix $p$ is the empty root or any accepted history ending in a successful frame other than $000$. Let $B_p$ denote its integer column matrix in root coordinates and $a_p$ its first column. The tail has leading coefficient
-
-$$
-\lim_{r\to\infty}r^2 S_r
-=C_\Omega=\sum_p\frac{|\det B_p|}{9\pi\|a_p\|^3}.
-$$
-
-**One fixed entrance.** Normalize each ray by its coordinate sum onto the root plane $x+y+z=1$. If the column heights are $\alpha,\beta,\gamma$, a further $k$ frames of $000$ increase the last two heights by $3k\alpha$. The resulting cell occupies fraction $|\det B_p|/(\alpha(\beta+3k\alpha)(\gamma+3k\alpha))$ of the root simplex. It shrinks to $x=a_p/\alpha$ as $k\to\infty$. The density of uniform spherical measure relative to normalized planar measure is $1/(\pi\|x\|^3)$, continuous and bounded above and below by positive constants on the simplex. Multiply by $k^2$ the unconditional probability of reaching entrance $p$ and then seeing at least $k$ consecutive $000$ frames. Its limit is the displayed summand. Frame $k+1$ after this entrance may also equal $000$. The closing frame increases the run length by one.
-
-**Why can the entrance contributions be added?** In order of appearance let $Z_i$ be the run lengths, using zero for an unreached run. Then $T=\sum_i Z_i$ almost surely. For each of the 31 accepted frames other than $000$, every output column has at least two positive entries, giving the uniform bound on the ratio of entrance heights proved above. The conditional area formula and the bounded density ratio give a constant $M$ such that $\Pr(Z_i>x\mid\text{given entrance})\le M/(1+x)^2$ uniformly over the history. At each entrance immediate rejection has probability uniformly bounded below. Consequently the probability of reaching run $i$ is at most $q^{i-1}$ for some $q<1$. The possible entrances of run $i$ are disjoint and the conditional tail bound permits passage of the limit through their sum. Its coefficient is bounded by $Mq^{i-1}$.
-
-First keep $N$ runs. At entrance $j$ each earlier $Z_i$ is known, so for $i<j$ the probability that both exceed $x$ is $O((1+x)^{-4})$. Fix $0<\eta<1$. If their sum exceeds $r$, one length exceeds $(1-\eta)r$ or at least two exceed $\eta r/N$. A single length exceeding $r$ suffices for the converse bound. Apply the two-run estimate and let $\eta\downarrow0$ to obtain the sum of the individual coefficients for fixed $N$. If the remaining lengths total more than $\eta r$, some $Z_{N+j}$ exceeds $\eta r/[j(j+1)]$. A union bound shows that $r^2$ times this probability is at most $M\eta^{-2}q^N\sum_{j\ge1}q^{j-1}j^2(j+1)^2$. Taking $N\to\infty$ to remove the remainder and then $\eta\downarrow0$ gives the formula.
-
-The entrances ending at depths zero through three frames contribute approximately $0.035368,0.077469,0.037167,0.016589$, with partial sum approximately $0.166592$. For the area-weighted bright readout $V_r$, the largest cell solid angle at depth $3r$ tends to zero, so $r^2V_r\to P_\infty C_\Omega$. Writing $H(s)=\sum V_r64^{-rs}$ gives $H(0)-H(\sigma)\sim P_\infty C_\Omega(\log64)\sigma\log(1/\sigma)$ as $\sigma\downarrow0$. Put $t=\sigma\log64$. For $r\le1/t$ expand $1-e^{-tr}=tr+O((tr)^2)$. Above $1/t$ the $r^{-2}$ tail contributes $O(t)$. This yields the leading term, with positivity and limit comparison allowing $V_r$ in place of a constant times $r^{-2}$.
-
-<a id="mirror-arc-admissible-octant-area-stopping-moments"></a>
-
-**With parent-sphere area sampling, how many frames elapse before the first integer gate fails?** `MODEL` Draw one uniform direction in the first spherical octant and descend into the successive cells containing it. Each frame has three quaternary digits. Send their high and low bits to the inner and outer trigram, respectively, starting from the integer quaternion seed $1$. After any successful frame the state is still a signed coordinate unit. The $32$ admissible addresses have an even total number of digits $1,2$. Shared edges have zero area. Let $T$ be the index of the first failure, starting at one, and put $S_r=\Pr(T>r)$. [Ordered quadtree subdivision](https://github.com/the-omega-institute/trureturing-books/blob/75dadc00d8419d744a9886fa3eb49778157bf5f2/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L549-L565) · [Parity criterion for the integer register](ch03-s04-s11-composable-smoothing-windows.md)
-
-First draw a point uniformly on the planar simplex $\sum x_i=1,\ x_i\ge0$. Write the three integer vertex rays of a parent as matrix columns and take their respective coordinate sums as the heights $h=(h_0,h_1,h_2)$. For a child matrix $D$ with columns $v_i$, normalizing each vertex by its height gives the ratio of child to parent triangle areas
-$$
-\frac{\det D\,h_0h_1h_2}{(h\cdot v_0)(h\cdot v_1)(h\cdot v_2)}.
-$$
-At the root all heights are equal. A corner choice gives $(a,a+b,a+c)$ up to permutation, and a central choice gives the three pairwise sums. These rules preserve the triangle inequalities between heights. If $M$ is the largest height, the second largest is at least $M/2$.
-
-Every successful frame other than $000$ brings the ratio of largest to smallest height to at most $16$. In each of these other $31$ frames every column of the child matrix has at least two positive components. To retain an original coordinate-axis ray one must follow its unique corner child at every subdivision. This gives only $000,111,222$, of which $111,222$ fail. Starting from unit columns, addition at most doubles the maximum coordinate sum at each subdivision, so the sum in any frame column is at most eight. Each new height therefore lies in $[M/2,8M]$. The root and the end of every such successful frame both give starting points with height ratio at most $16$.
-
-`ARGUED` From each starting point count consecutive $000$ frames and include the first subsequent frame of a different address in this run. If that last frame fails, stop. If it succeeds, start a new run. At each starting point the planar conditional probability of an immediate $111$ is $h_0h_2/((h_0+3h_1)(h_2+3h_1))\ge\delta=49^{-2}$. The probability of reaching run $i$ is thus at most $(1-\delta)^{i-1}$. The conditional probability that the first $k$ frames of a run are all $000$ is
-$$
-\frac{h_1h_2}{(h_1+3kh_0)(h_2+3kh_0)}\le\frac{16^2}{9k^2},\quad k\ge1 .
-$$
-The corner shear adds three times the same height at each frame. An infinite run has conditional probability zero. The run length $L_i$, including its last frame, satisfies $\Pr(L_i>x\mid\text{start and previous history})\le114/x^2$. For $x\ge2$ take $k=\lfloor x\rfloor\ge x/2$. For $0<x<2$ use the probability bound one.
-
-Take $a_i=1/(i(i+1))$, whose sum is one. If $T>r$, some run actually reached must satisfy $L_i>ra_i$. Hence for $r\ge1$ the planar probabilities obey
-$$
-(1+3r)^{-2}\le\Pr(T>r)\le
-\frac{114}{r^2}\sum_{i\ge1}(1-\delta)^{i-1}i^2(i+1)^2 .
-$$
-The lower bound comes from $r$ consecutive $000$ frames at the root. The density under radial projection to the sphere is proportional to $\|x\|^{-3}$, with $1/\sqrt3\le\|x\|\le1$. The two areas differ by bounded positive factors, so on the sphere $S_r$ has matching upper and lower bounds of order $r^{-2}$. The identity $\mathbb E[T^q]=\sum_{r\ge0}((r+1)^q-r^q)S_r$ gives finite positive moments precisely for $0<q<2$. Following a single sampled parent direction throughout retains the conditioning imposed by all previous addresses.
-
-<a id="mirror-arc-conditioned-direction-atoms"></a>
-
-**What does a detector see when it records only directions that still pass the gates?** Sample a single uniform direction $U$ on the original octant, use seed $1$ and keep following its address. Condition on all integer gates passing through frame $r$, written $T>r$. For any continuous angular response $f$,
-
-$$
-\lim_{r\to\infty}\mathbb E[f(U)\mid T>r]
-=\frac{1}{C_\Omega}\sum_p
-\frac{|\det B_p|}{9\pi\|a_p\|^3}\,
-f\!\left(\frac{a_p}{\|a_p\|}\right).
-$$
-
-Here $p$ ranges over the empty prefix and accepted prefixes ending in a successful frame other than $000$, with $a_p=B_pe_1$. Contributions on the same ray add. Apply the [survival-tail coefficient argument](#mirror-arc-spherical-gate-tail-coefficient) to the nonnegative measure $f(U)d\Pr$ for $f\ge0$. At a fixed entrance the cell with at least $k$ more consecutive $000$ frames shrinks to $a_p/\|a_p\|$, multiplying that entrance's coefficient by the value of $f$ at this direction. The estimates for two long runs and for the remaining runs increase by at most the factor $\|f\|_\infty$. Apply this to the positive and negative parts of a general continuous $f$ and divide by $r^2\Pr(T>r)\to C_\Omega$.
-
-At each finite $r$ the conditional law has a density with respect to spherical area. Its limiting law is concentrated on countably many integer rays, with convergence understood through continuous detector readings. The empty prefix contributes mass $1/(9\pi C_\Omega)$ at $e_1$. For a nonempty entrance the first column of its last frame uses a positive combination of at least two distinct parent columns. Those columns are nonnegative and linearly independent, so their combination cannot lie on a root coordinate axis. Thus the empty prefix gives the full mass at $e_1$, and the other two axes $e_2,e_3$ have zero singleton mass. At every finite frame the probability of sampling exactly $U=e_1$ is still zero. Point tests and finite-resolution observations can therefore be distinguished experimentally in the model.
-
-Shrink the aperture with frame depth. Write $y=u_2/u_1,\ z=u_3/u_1$, taking $y+z=+\infty$ on $u_1=0$. Measure $y+z\le\lambda/r$ at fixed $\lambda\ge0$. The entire cell of $r$ consecutive $000$ frames in this chart is the triangle $y+z\le1/(3r)$, $y,z\ge0$. The spherical area density is $(1+y^2+z^2)^{-3/2}$, normalized by root solid angle $\pi/2$. For $0\le\lambda\le1/3$ every direction in the aperture passes. Rescaling area gives unconditional mass asymptotic to $\lambda^2/(\pi r^2)$ for $\lambda>0$ and zero for $\lambda=0$. A larger aperture contains the repeated-corner cell and eventually fits within any fixed closed cap around $e_1$. Apply the closed-set bound for weak convergence and then shrink the fixed cap to the point. This gives
-
-$$
-\lim_{r\to\infty}\Pr\!\left(y+z\le\lambda/r\mid T>r\right)
-=\frac{\min(\lambda,1/3)^2}{\pi C_\Omega}.
-$$
-
-For instance, increasing the resolution parameter $\lambda$ from $1/6$ to $1/3$ quadruples the limiting count rate. Increasing it again to $1/2$ already yields the full limiting mass at $e_1$ under this scaling. This directional statistic depends jointly on gate selection and angular resolution.
-
-<a id="mirror-arc-interleaved-octant-gate-domain"></a>
-
-**What does an integer gate read on two mirror cells?** Number the three corner children in §30.7 by $0,1,2$ and the central child by $3$. `MODEL` connects the two chapters by an explicit convention. Write each successive quaternary digit as $c_t=2a_t+b_t$ and assemble the three bits of $a$ into the inner trigram and those of $b$ into the outer one, in descent order. The lines of each trigram run from bottom to top with $1$ for a solid line. The six-prime register of §38.18 assigns $2,3,5,7,11,13$ to these six bits in order. The address $312$ gives inner Li $101$ and outer Dui $110$, with register $770$. The address $321$ swaps the trigrams and gives register $546$. [Four children](https://github.com/the-omega-institute/trureturing-books/blob/cd059a16cf576bd205c9a848e7ba6281abb4e9e9/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L548-L561) · [Trigrams and register](https://github.com/the-omega-institute/trureturing-books/blob/cd059a16cf576bd205c9a848e7ba6281abb4e9e9/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js#L315-L428)
-
-Let the columns of $B_w$ be the integer vertex rays of the cell with address $w$. A parent $(p,q,r)$ gives the ordered central child $(q+r,r+p,p+q)$. Write $P$ for the matrix swapping coordinates two and three, and $\sigma$ for the digit permutation interchanging $1,2$. Each of the four child matrices obeys the mirror identity, hence $B_{\sigma w}=P B_w P^\top$ by cancellation of adjacent factors $P^\top P$. The two cells are reflections on the parent sphere and subtend the same unsigned solid angle. Form the quaternion $u_a=(1+(2a_1-1)i+(2a_2-1)j+(2a_3-1)k)/2$ and similarly $u_b$. The bilateral gate acts by $H_{ab}(q)=u_a q\bar u_b$. At $q=1$ the output for $312$ is $-j$, and the output for $321$ is $+j$. In general swapping the trigrams conjugates the quaternion $H_{ab}(1)$. These two outputs give the same projective unit quaternion. A readout retaining the spin sign can distinguish them. Relating the sign to interference requires a reference arm and a transport prescription.
-
-Suppose the observer requests one gate per frame and accepts its output whenever all four coordinates are integers. Let $m$ count central choices and $d$ be the Hamming distance between the trigrams. Digit $0$ contributes weight $1$, digits $1,2$ contribute $y$ each, and digit $3$ contributes $x$. Thus $(1+2y+x)^3$ counts the addresses by $x^m y^d$. The integer determinant of the geometric cell is $2^m$. In the gate calculation $H_{ab}(1)$ is a Hurwitz unit with real part $1-d/2$. Its coordinates are integral precisely when $d$ is even, since a Hurwitz unit has either integral coordinates or four strictly half-integral coordinates. Keep the even powers of $y$ and set $y=1$. For $m=0,1,2,3$ the admissible address counts are $13,15,3,1$.
-
-Starting at $1$, each admissible output belongs to the eight signed coordinate units. Conjugation by $u_a$ cycles signed imaginary axes, and right multiplication by a coordinate unit permutes the coordinates with signs. From $H_{ab}(q)=(u_a q\bar u_a)H_{ab}(1)$, exactly $32$ choices are again admissible from each signed coordinate unit. Hence $32^r$ ordered gate sequences satisfy the integer test at every step of $r$ frames. Starting at $2$, each output remains twice a Hurwitz unit, so all $64^r$ sequences pass. The two seeds represent the same direction. The scale kept in the quaternion coordinate register affects the set of possible descendants. These counts range over externally requested sequences. For a fixed priority-ordered program the first executable rule determines each step.
-
-
-Refine the counts by the total number $K$ of central choices and the sum $D$ of Hamming distances in $r$ frames. From seed $1$, every signed coordinate state admits the same even-distance gates. The number of ordered histories in this class is
-$$
-[x^K y^D]\big((1+x)^3+12(1+x)y^2\big)^r .
-$$
-The factor in parentheses retains the even powers of $y$ in $(1+x+2y)^3$ separately for each frame. Seed $2$ admits all gates at each frame, giving $[x^K y^D]\,(1+x+2y)^{3r}$. For example, two frames of distance one have total distance two, yet seed $1$ halts at the first frame. Filtering before multiplication excludes these paths.
-
 <a id="mirror-arc-octant-berry-dark-port-poles"></a>
 
 **Do two phase readings of the same Berry loop produce the same real pole under prime-power sampling?** Close the [frame-$n$ spherical triangle of the fixed address](#mirror-arc-octant-frame-origin-area-residual) along its three short great-circle arcs. Choose the orientation for which the spin-$1/2$ Bargmann phase is the positive half solid angle $\phi_n=\pi w_n/4$. Here $w_n$ is the triangle area divided by the root octant area $\pi/2$. Model the readout with two equally weighted arms and a tunable reference phase. At quadrature read the normalized port difference $X_n=\sin\phi_n$. With zero reference phase read the dark-port probability $Y_n=(1-\cos\phi_n)/2$. Both readings use the same triangle and the same geometric phase. [Three-point Bargmann loop in Quantum Geometry §30.10](https://github.com/the-omega-institute/trureturing-books/blob/8b0b5f905ab602b1dfdc3934afa2cc6abe9530e5/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
@@ -552,6 +382,50 @@ $$
 Separating prime factors gives the identity. Every term of the inner sum is positive. For $a,b\ge1$ that sum has its unique minimum at $a=b=1$, giving the equality condition for the lower bound as well. For $M=12,N=18$ the deficit equals $(\log2)(Z_2-Z_8)+(\log3)(Z_3-Z_{27})$. The quadrature reading gives about $0.00036678001$, and the dark port gives $2.65658\cdot10^{-8}$. When exactly one large prime $p$ is shared and its exponent on each side is one, the deficit for $Z_{k,n}$ is asymptotic to $K_k(\log p)/p^k$. Both instruments decide coprimality in exact arithmetic. The absolute resolution needed as $p$ grows depends on $k=2$ or $4$, respectively. The finite product criterion uses only monotonicity of the readings.
 
 ## Geometric prerequisites
+
+<a id="mirror-arc-octant-frame-origin-area-residual"></a>
+
+**Can a change of frame origin turn the spherical area of a fixed gate history into an exact inverse square?** Use the history $312$ followed by $000$ frames from the [three prime-power readings](#mirror-arc-octant-spin-prime-three-character). Let $w_n$ be the area of its frame-$n$ cell as a fraction of the root octant, and put $c=2/(9\pi\,22^{3/2})$. Among constant translations, only $t=n-26/33$ eliminates the cubic term. In that coordinate the area still has the expansion
+
+$$
+w_n/c=t^{-2}-\frac{5}{17424}t^{-4}+O(t^{-5}).
+$$
+
+Project from the sphere center to the tangent plane at the unit direction of $a=(3,2,3)$, using the point of tangency as origin. Write $A=a\cdot a=22$, $b=(3,1,2)$, $d=(2,1,1)$, and let $P$ project orthogonally onto $a^\perp$. Each ray through the sphere center cuts the plane in one point for this cell. Its three vertices map to $0,\ v_b/(n-\alpha),\ v_d/(n-\beta)$ with $v_x=Px/(3\sqrt A)$, $\alpha=1-a\cdot b/(3A)=49/66$, and $\beta=1-a\cdot d/(3A)=55/66$. These follow from the frame-$n$ columns $a,b+3(n-1)a,d+3(n-1)a$. The planar triangle area is proportional to $1/[(n-\alpha)(n-\beta)]$. Its cubic term determines the shift $\delta=(\alpha+\beta)/2$ uniquely. Setting $h=(\beta-\alpha)/2=1/22$ gives the translated denominator $t^2-h^2$.
+
+To recover spherical area, multiply the planar area element by $(1+\|y\|^2)^{-3/2}$. The uniform area average of $\|y\|^2$ over the triangle with vertices $0,v_b,v_d$ is $(\|v_b\|^2+v_b\cdot v_d+\|v_d\|^2)/6$. The three inner products are $19/4356,11/4356,11/4356$, respectively. Since the two edges of the shrinking cell are $t^{-1}v_x+O(t^{-2})$, the spherical area element contributes $-41/17424$ to the relative second-order coefficient. The planar denominator contributes $h^2=36/17424$. Their sum gives the fourth-order coefficient displayed above. Direct evaluation of the solid-angle formula gives $t^4(w_n/c-t^{-2})$ about $-0.00028654044$ and $-0.00028695634$ at $n=100$ and $10000$, respectively. This test uses integer gates and spherical area. Reading the discrete frames as an observer's proper time requires a clock model.
+
+<a id="mirror-arc-octant-spin-prime-three-character"></a>
+
+**Which prime powers reach the three final quaternion states of one gate history?** Start at integer seed $1$, request $312$ first, then request $000$ every frame. The first frame gives $-j$. Subsequent gates conjugate by $u=(1-i-j-k)/2$, cycling the outputs through $-j,-i,-k$ at frame indices $n\equiv1,2,0\pmod3$, respectively. Weight the specified cell by its original spherical area fraction $w_n$. The first columns are $a=(3,2,3),b=(3,1,2),d=(2,1,1)$. Frame $n$ has columns $a,b+3(n-1)a,d+3(n-1)a$, with determinant two. [Gate encoding and reflection](#mirror-arc-interleaved-octant-gate-domain)
+
+The solid angle is $2\arctan(\det B/D)$, where $D$ sums the product of the three norms and each pairwise inner product times the remaining norm. Thus $D=36n^2\|a\|^3+O(n)$. Normalizing by the root area $\pi/2$ gives $w_n=cn^{-2}+O(n^{-3})$ with $c=2/(9\pi\,22^{3/2})$. Define $H_\ell(s)=\sum_{n\ge1,\ n\equiv\ell\pmod3}\Lambda(n)w_n n^{-s}$. The von Mangoldt weight is $\log p$ for $n=p^j,\ j\ge1$, and zero elsewhere. Write $z=s+2$ and let $\chi$ be the nonprincipal real character modulo three. Logarithmic differentiation of the Euler products on $\Re s>-1$ gives
+
+$$
+H_1+H_2=c\left(-\frac{\zeta'(z)}{\zeta(z)}-\frac{\log 3}{3^z-1}\right)+E_+(s),\qquad
+H_1-H_2=-c\frac{L'(z,\chi)}{L(z,\chi)}+E_-(s).
+$$
+
+The errors $E_\pm$ are holomorphic on $\Re s>-2$ by the coefficient bound $O(n^{-3}\log n)$, giving meromorphic continuation there. At $s=-1$ the sum has residue $c$ and the difference is holomorphic since $L(1,\chi)=\sum_{j\ge0}(1/(3j+1)-1/(3j+2))>0$. Each positive port has residue $c/2$. A nontrivial zero of multiplicity $m$ gives the corresponding sum or difference residue $-cm$ at the translated point. The book's [classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) places the translated zeta zeros of the sum at $\Re s=-3/2$. For the difference the [separate frozen primitive Dirichlet zero result](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re_of_isPrimitive) places the translated $L$ zeros on the same line, since the nonprincipal character modulo three has conductor three.
+
+The third port receives only frame indices $3^j$. Thus $H_0=c\log3/(3^{s+2}-1)+E_0(s)$, initially on $\Re s>-2$. The error is $\sum_{j\ge1}O(3^{-3j})3^{-js}$ and is holomorphic on $\Re s>-3$. On this domain the third port has poles at $-2+2\pi i k/\log3$ for $k\in\mathbb Z$, each with residue $c$. Enumerating actual prime powers on $10000<n\le20000$ and multiplying the port sums by $10000$ gives $0.00016878934,\ 0.00017258210,\ 0.00000001944$. The third port sees only $19683=3^9$. Prime-power weights were assigned to integer frame indices. The geometric weights come directly from the original vertex rays.
+
+<a id="mirror-arc-interleaved-octant-gate-domain"></a>
+
+**What does an integer gate read on two mirror cells?** Number the three corner children in §30.7 by $0,1,2$ and the central child by $3$. `MODEL` connects the two chapters by an explicit convention. Write each successive quaternary digit as $c_t=2a_t+b_t$ and assemble the three bits of $a$ into the inner trigram and those of $b$ into the outer one, in descent order. The lines of each trigram run from bottom to top with $1$ for a solid line. The six-prime register of §38.18 assigns $2,3,5,7,11,13$ to these six bits in order. The address $312$ gives inner Li $101$ and outer Dui $110$, with register $770$. The address $321$ swaps the trigrams and gives register $546$. [Four children](https://github.com/the-omega-institute/trureturing-books/blob/cd059a16cf576bd205c9a848e7ba6281abb4e9e9/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L548-L561) · [Trigrams and register](https://github.com/the-omega-institute/trureturing-books/blob/cd059a16cf576bd205c9a848e7ba6281abb4e9e9/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js#L315-L428)
+
+Let the columns of $B_w$ be the integer vertex rays of the cell with address $w$. A parent $(p,q,r)$ gives the ordered central child $(q+r,r+p,p+q)$. Write $P$ for the matrix swapping coordinates two and three, and $\sigma$ for the digit permutation interchanging $1,2$. Each of the four child matrices obeys the mirror identity, hence $B_{\sigma w}=P B_w P^\top$ by cancellation of adjacent factors $P^\top P$. The two cells are reflections on the parent sphere and subtend the same unsigned solid angle. Form the quaternion $u_a=(1+(2a_1-1)i+(2a_2-1)j+(2a_3-1)k)/2$ and similarly $u_b$. The bilateral gate acts by $H_{ab}(q)=u_a q\bar u_b$. At $q=1$ the output for $312$ is $-j$, and the output for $321$ is $+j$. In general swapping the trigrams conjugates the quaternion $H_{ab}(1)$. These two outputs give the same projective unit quaternion. A readout retaining the spin sign can distinguish them. Relating the sign to interference requires a reference arm and a transport prescription.
+
+Suppose the observer requests one gate per frame and accepts its output whenever all four coordinates are integers. Let $m$ count central choices and $d$ be the Hamming distance between the trigrams. Digit $0$ contributes weight $1$, digits $1,2$ contribute $y$ each, and digit $3$ contributes $x$. Thus $(1+2y+x)^3$ counts the addresses by $x^m y^d$. The integer determinant of the geometric cell is $2^m$. In the gate calculation $H_{ab}(1)$ is a Hurwitz unit with real part $1-d/2$. Its coordinates are integral precisely when $d$ is even, since a Hurwitz unit has either integral coordinates or four strictly half-integral coordinates. Keep the even powers of $y$ and set $y=1$. For $m=0,1,2,3$ the admissible address counts are $13,15,3,1$.
+
+Starting at $1$, each admissible output belongs to the eight signed coordinate units. Conjugation by $u_a$ cycles signed imaginary axes, and right multiplication by a coordinate unit permutes the coordinates with signs. From $H_{ab}(q)=(u_a q\bar u_a)H_{ab}(1)$, exactly $32$ choices are again admissible from each signed coordinate unit. Hence $32^r$ ordered gate sequences satisfy the integer test at every step of $r$ frames. Starting at $2$, each output remains twice a Hurwitz unit, so all $64^r$ sequences pass. The two seeds represent the same direction. The scale kept in the quaternion coordinate register affects the set of possible descendants. These counts range over externally requested sequences. For a fixed priority-ordered program the first executable rule determines each step.
+
+
+Refine the counts by the total number $K$ of central choices and the sum $D$ of Hamming distances in $r$ frames. From seed $1$, every signed coordinate state admits the same even-distance gates. The number of ordered histories in this class is
+$$
+[x^K y^D]\big((1+x)^3+12(1+x)y^2\big)^r .
+$$
+The factor in parentheses retains the even powers of $y$ in $(1+x+2y)^3$ separately for each frame. Seed $2$ admits all gates at each frame, giving $[x^K y^D]\,(1+x+2y)^{3r}$. For example, two frames of distance one have total distance two, yet seed $1$ halts at the first frame. Filtering before multiplication excludes these paths.
 
 <a id="mirror-arc-octant-sphere-gate-lifetime"></a>
 
