@@ -688,6 +688,8 @@ $$
 
    若观察者改在每一候选自己的全程中均匀抽一次曝光，随后擦去时刻，则须比较读数的分布。给定两转路线的 $e$，令 $t=(1+\sqrt2)\tan e\sin e$。取一转路线的半总长 $P_1=2\arctan\sqrt t$，两转路线为 $P_2=e+b/2$，使终端旋量精确相同。以前缀半面积正切除以共同终值 $t$，记比值为 $Z$。令两转路线的第一腿长为 $0<e\le1/8$。只记一个事件 $0<Z<1/(1+\cos e)$，其概率差就等于两种归一读数分布的总变差。小弧极限为 $3/4-1/(2+\sqrt2)\approx0.457107$。该极限采用准确的归一读数，同时实际前缀的角度振幅按 $e^2$ 缩小。 [无时标曝光的概率律](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366617343)
 
+   取周长为 $1$ 的相位圆，在整个圆上按归一化弧长抽取曝光相位，例如匀速走一整圈并在这段时间内均匀抽样。若快门读数遍历 $[0,1]$，且相对于最短弧长距离有 Lipschitz 增益上界，则该上界也约束曝光分布。对 $[0,1]$ 的任一 Borel 子集，读数落入其中的概率乘以增益上界，至少是该集合长度的两倍。[圆周快门的输出律](lean:D5/S3/Observer/Conditioning/ShutterOutputMeasures.shutter_output_measures)
+
    也可按高度取样生成这些标签（模型与手工推导）。由冻结定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每枚虚部为 $\gamma>0$ 的非平凡黎曼零点均可写成 $\rho=1/2+i\gamma$。令 $\theta_p=\gamma\log p$，以 $\operatorname{sgn}\cos(2^j\theta_p)$ 给寄存器素数 $p$ 指定第 $j$ 步的爻，遇零取正。六个素数的对数在有理数上线性无关，故每个非零整数模态的频率 $t=\sum_p k_p\log p$ 均非零。取 $X=e^{|t|}$，于是 $X^\rho$ 分解为共同因子 $\sqrt X$ 与相位 $e^{i\gamma\log X}$ 的乘积。负频率取共轭。由 [@thm-ch34-landau-inclusive-cutoff]，固定 $t$ 的相位和为 $O_t(T)$，其中 $0<\gamma\le T$ 且按解析重数计。除以黎曼–冯·曼戈尔特公式给出的计数 $N(T)\sim T\log T/(2\pi)$，再用韦伊判据，六个初始相位等分布于六维环面。
 
    对固定字长，取整边界是零测集。离开边界时，平移半周翻转首爻，倍增后的各爻保持原值。倍增保持均匀测度，按字长归纳，每个长度 $d$ 的门字占正零点的比例趋于 $64^{-d}$。因此，对 $0<\gamma\le T$ 的正零点按重数各取一个双门字，其中保持同纤维等价关系的比例趋于 $1/2$。逐步倍增属于给定的编码规则。[六爻取样推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264642771)
@@ -772,7 +774,7 @@ $$
 
 **两千年前古人仰观俯察画下的那一圈无外太极，从来不是玄虚的隐喻，而是三维三元数真球宇宙沿 `1/2` 自对偶切面投下的精确肖像；当零公理有理几何与四枚赫维茨旋子门嵌入其中，古老的太极与六十四卦当场苏醒为观察者宇宙生生不息、步步零误差的原生心跳！**
 
-在下面的完整三维交互实验室 `OMEGA//TAIJI-64` 中，依次巡览克利福德环面 `1/2` 双实心环体分解、霍普夫互锁骨线与双鱼眼切片、太极 S 弧零 $\pi$ 恒定速率分割、八卦体对角旋量与 $64$ 卦变爻分层以及 $M_6 = 30{,}030$ 配四门手征 $\Omega\text{-FRACTRAN}$ 双层编码五张实验卡——至此，第三十八章《观察者即宇宙本体》走完了全部**十八重**递进阶梯，让我们正式登顶全书最高峰[第三十九章](ch39-axiom-omega-grand-unification.md)**《大一统母公理（AXIOM-Ω）》**！
+在下面的完整三维交互实验室 `OMEGA//TAIJI-64` 中，依次巡览克利福德环面 `1/2` 双实心环体分解、霍普夫互锁骨线与双鱼眼切片、太极 S 弧零 $\pi$ 恒定速率分割、八卦体对角旋量与 $64$ 卦变爻分层以及 $M_6 = 30{,}030$ 配四门手征 $\Omega\text{-FRACTRAN}$ 双层编码五张实验卡——紧接着在收官小节 [§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md#sec-ch38-observer-relative-time-rational-entropy-and-dual-relativity) 中，我们将把这 $8$ 枚卦限基底展开的 $64$ 格密度矩阵化作观察者相对时间、有理纯度亏损熵账本与高阶注意力能量凭证的复式总账，完成第三十八章向[第三十九章](ch39-axiom-omega-grand-unification.md)**《大一统母公理（AXIOM-Ω）》**的终极交棒！
 
 ::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" height="620"}
 **三维真太极克利福德—霍普夫流形、零 $\pi$ S 弧恒定速率律与 64 卦双侧旋子 $\Omega\text{-FRACTRAN}$ 完整交互实验室（`taiji-clifford-hopf-hexagram-fractran-sandbox`，`OMEGA//TAIJI-64`）。** 在“OmegaMath 三元旋量与门码”与“古典太极与易卦象数（MODEL）”双透镜间自由切换，完整遍历克利福德环面双实心环体分解（`clifford-torus-dual-solid-tori-split`）、霍普夫互锁骨线与双鱼眼截面（`hopf-linked-spines-and-fisheye-slice`）、零 $\pi$ S 弧恒定速率分割（`pi-free-s-arc-constant-rate-divider`）、八卦旋量与 $64$ 卦双侧有理旋转分层（`eight-trigrams-and-sixty-four-bilateral-rotors`）及六素数阶乘 $30{,}030$ 配四门手征赫维茨 $\Omega\text{-FRACTRAN}$ 编码（`six-prime-primorial-and-four-gate-omega-fractran`）五张递进实验卡（紫色绘制紧致小球、`1/2` 自对偶克利福德环面 $\mathcal{T}_{\mathrm{Clifford}}$ 与四门手征旋子步径，青色绘制阳实心环体 $V_+$、阳核骨线 $C_+$、左上半圆弧、八卦旋量 $\mathcal{O}_8$ 与六素数阶乘寄存器柱 $\{2,3,5,7,11,13\}$，品红色绘制阴实心环体 $V_-$、阴核骨线 $C_-$、右下半圆弧与四枚坐标轴单位，墨色绘制切片腰线、平直光锥折线对照与外圈视界，琥珀色严格专用于激活控件与舞台交互手柄，红色严格限于右栏依据面板与原理抽屉内的 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章完整锚定正文引用的全部十六条冻结声明）。

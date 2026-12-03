@@ -2,6 +2,18 @@
 
 [Independent calibration errors and a shared axial drift](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)
 
+## Aperture threshold for unoriented Hopf readouts {#ou-unoriented-hopf-half-turn-stabilizer}
+
+For the readout protocol, see [Aperture threshold for unoriented Hopf readouts](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-unoriented-hopf-layer).
+
+`ARGUED` Fix two nonparallel unit imaginary axes $n,m$. The endpoint spinor lies on the known polar layer $q=\cos c+u\sin c$, where $0<c<\pi/2$ and $\lVert u\rVert=1$. The instrument reports the unoriented lines spanned by $qn\bar q$ and $qm\bar q$, with both axis labels retained. The readout is injective on the entire layer exactly when $c<\pi/4$.
+
+If $q,r$ give the same reports, conjugation by $\bar q r$ preserves both input lines. A nonidentity spatial rotation with angle other than $\pi$ has only one real invariant line, so distinct endpoints can differ only by a half-turn. A half-turn fixes vectors on its axis and reverses vectors in the perpendicular plane. For nonorthogonal $n,m$, its axis must lie along $n\times m$. For orthogonal $n,m$, its axis can lie along $n$, $m$, or $n\times m$. The identity rotation has spinor lifts $\pm1$, and the fixed positive real part excludes $r=-q$.
+
+For any allowed unit half-turn axis $w$, we have $r=\pm qw$. Since $\operatorname{Re}(qw)=-\sin c\,(u\cdot w)$, a choice of sign puts $r$ on the same layer exactly when $|u\cdot w|=\cot c$. There is no solution for $c<\pi/4$. At equality take $u=w$, and for $c>\pi/4$ take $u$ on a cone satisfying the equation. Both cases give distinct endpoints on the same layer with identical reports. For two equal orthogonal arc legs with $\cos c=\cos^2 a$, the first ambiguous leg angle is $a=\arccos(2^{-1/4})$.
+
+A third labeled unoriented axis can remove all these ambiguities. For example, take $n=(1,0,0)$, $m=(1,1,0)/\sqrt2$, and third axis $(1,1,1)/\sqrt3$. The half-turn about the common normal to the first two axes sends the third axis to a different line. With three mutually orthogonal axes, a half-turn about any coordinate axis still preserves all three lines. [Half-turn classification and aperture derivation for unoriented readouts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285708663)
+
 ## Exact native resolution under a small axial calibration error {#ou-native-cayley-balance-sensitivity}
 
 `ARGUED` The two nominal rotations are the identity and the half-turn about $i$. Keep cap radii $r_1=\alpha-t$ and $r_2=\pi-\alpha-t$, and let the second center vary through all signed axial shifts in $[-\varepsilon,\varepsilon]$. Use two native transverse probes $j,k$. This calibration interval arises from $|\log R|\le\eta$ by $\varepsilon=\pi\tanh\eta$ in the same-clock S-arc comparison. For a nontrivial zeta zero, the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives $R=1$ and calibrates the nominal half-turn. [Calibration and the enlarged-ball bound](https://github.com/the-omega-institute/trureturing-books/pull/4940)
@@ -63,6 +75,19 @@ For $z=1/2+x+\mathrm{i}T$ with $T>0$ and $|x|\le1/2$, use $R=|(z-1)/z|$. Use the
 
 For $0<\theta=|\delta\phi|\le\pi/2$, the half-turn report and one displaced report have clean box distance $\sin\theta$ in the native axes. The two symmetric displacements have distance $2\sin\theta$. Their closed common-radius error boxes first intersect at radii $\sin\theta/2$ and $\sin\theta$, respectively. For fixed nonzero $x$ both scales decay as $T^{-2}$. For the zero inputs the same arithmetic theorem gives $x=0$, yielding the reference half-turn exactly under this calibration.
 
+## Hopf overlap at a fixed pole and a shared gate {#ou-shared-gate-fixed-pole}
+
+When both arms always receive the same address, we can also compare directed pointers. Take the unit spins $q_1,q_2$ of the [two waist routes](appendix-g-waist-spin-calibration.md#waist-coherent-address-fringes). Take left and right half-unit gates $l,r$, each with real part $+1/2$. Apply $Q_a=lq_a\bar r$ on both routes. Start with one pure quaternion $n=xi+yj+zk$ and read the real inner product $A_n(l,r)$ of the two pointers $Q_a n\bar Q_a$.
+
+::: {.theorem #thm-ou-shared-gate-hopf-right-parity title="Shared-gate Hopf overlap by right-address parity" lean="D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity"}
+Let $\kappa=(180^2-19^2)/181^2$ and let $e$ be the product of the three signs of the right address. For every real vector $n$ and every address, the reading is $A_n(l,r)=\kappa\|n\|^2+(1-\kappa)t_e$, where $t_{+1}=y^2$ and $t_{-1}=z^2$.
+The reading is constant across all addresses exactly when $y=z$ or $y=-z$. The mean over independent uniform left and right addresses is $\kappa\|n\|^2+(1-\kappa)(y^2+z^2)/2$.
+:::
+
+::: proof
+Each of the planes $y=z$ and $y=-z$ cuts the unit sphere in a great circle. Choosing a pole on either circle gives the same overlap for every gate address. The inner product cancels the left rotation shared by the two pointers. Since $q_1=q_2(180+19i)/181$, the cosine of their relative rotation is $\kappa$. Pulling the pole back by the right gate gives a squared projection onto the $i$-axis of $y^2$ for positive parity and $z^2$ for negative parity. At $n=j$ the reading therefore switches between $1$ and $\kappa$, while at $n=i$ both address classes give $\kappa$. The full proof is checked by the Lean kernel.
+:::
+
 ## Mixed axial calibration and the switch of the closest pair {#ou-native-mixed-axial-calibration}
 
 `ARGUED` Keep the native probes $j,k$ and the two rotation-angle balls of radii $r_1=\alpha-t$ and $r_2=\pi-\alpha-t$ about $I$ and the half-turn about $i$. Add a shared axial offset $s\in[-e,e]$ and independent offsets of magnitude at most $2v,2u$ to the respective centers. For a fixed $s$ the common rotation carries the comparison into a frame whose azimuth is shifted by $-s$. [One-center and shared calibration](https://github.com/the-omega-institute/trureturing-books/pull/4975)
@@ -121,3 +146,36 @@ For $v\ge u$, the coefficients in the same order lie in $(-1.15645,-1.15644)$, $
 One can reproduce the enclosures by scaling the budgets by $\tau$ at fixed $t=t_*$. Write $a=a_0+\tau a_1+\tau^2a_2+O(\tau^3)$ and obtain $b=B-\tau a_0u+\tau^2(Bu^2/2-a_1u)+O(\tau^3)$. In the balance equation the coefficients multiplying $a_1$ in degree one and $a_2$ in degree two are both $2\sqrt2B+2a_0$. Substitute into $F$. If $F_2$ is its degree-two coefficient, the smooth quadratic is $[F_2+\sin t_*((u+v)^2+e^2+(v-u)^2)]/(-D_t(t_*,0))$. Evaluating at $(u,v)=(1,0),(0,1),(1,1)$ recovers the smooth quadratic coefficients. Adding the absolute-value term gives the two displayed enclosures.
 
 For small nonzero independent budgets, there is a unique small positive shared drift that keeps the switch exactly at $t_*$. At $e=0$, the balanced-minus-geodesic difference at $t_*$ is positive to first order and decreases strictly with $e$ near zero. The small root satisfies $e=e_{\rm lin}+Q(u,v)/\cos(\pi/8)+O((u+v)^3)$. Thus the signed quadratic shift also gives the direction of the correction to the shared drift prescribed by the linear rule.
+
+## How many endpoint labels change the midpoint measurement? {#ou-native-midpoint-endpoint-labels}
+
+Keep the exact endpoint $g$ at the decoder and stay in the intermediate error interval. The instrument receives the nominal midpoint line and a deterministic label of $g$. Its bounded-error report law is common to both orders. For each parity and each label, keep only the compatible endpoint coordinates with that label in [the vector radius program](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-midpoint-shared-law). Sum the resulting information over the two parities and all labels. The instrument may choose separate allocations for different labels and parities.
+
+Let $V(B)$ be the sum of the two parity contributions from a subset $B$ of endpoints assigned one label. For each set $S$ and label count $k$, let $F_k(S)$ be the least total over partitions into $k$ nonempty classes. With $F_1(S)=V(S)$, take the minimum of $V(B)+F_{k-1}(S\setminus B)$ over classes $B$ that contain the first endpoint of $S$ and leave at least $k-1$ endpoints. Every partition has exactly one such class containing the first endpoint. Increasing the label budget can only lower the minimum because the instrument may use the same report law in both parts of a split.
+
+For the six registered prime weights the strict bounds are
+
+| Labels | Lower bound | Upper bound |
+| --- | ---: | ---: |
+| $1$ | $1.4719980967778$ | $1.4719980967781$ |
+| $2$ | $1.1026084199944$ | $1.1026084199948$ |
+| $3$ | $0.9234322009796$ | $0.9234322009800$ |
+| $4$ | $0.9223200791665$ | $0.9223200791669$ |
+| $5$ | $0.9220014522555$ | $0.9220014522559$ |
+
+For the interval calculation, enclose each subset's information at rational midpoint weights using the outward edge-length bounds. Evaluate the partition recurrence separately on the lower and upper bounds. Apply the uniform contrast perturbation bound once to the resulting interval, since it applies to every partition and its allowable instruments.
+
+Five labels reach the exact-endpoint minimum. Number the endpoints in the order represented by
+
+$$
+\begin{gathered}
+k,\ j,\ i,\ 1-i-j-k,\ 1-i-j+k,\ 1-i+j-k,\\
+1-i+j+k,\ 1+i-j-k,\ 1+i-j+k,\ 1+i+j-k,\ 1+i+j+k,\ 1 .
+\end{gathered}
+$$
+
+starting at zero. Here $i,j,k$ in the list are the quaternion units. Order the four midpoint corners cyclically, starting with the lexicographically first sign word and using the earlier neighboring word as corner $1$. In negative midpoint parity, the instrument can use the common scalar-optimal matching $\{03,12\}$ for $\{0,1,7,10\}$ and $\{01,23\}$ for $\{2,4\}$. The remaining endpoints $5$ and $11$ each use their individual optimum. In positive parity the same two matchings apply to $\{0,1,6\}$ and $\{2,8\}$, with individual optima for $3,9,11$.
+
+For these matching claims, put $|x_i-x_j|/2$ at both ends of each matched edge for the scalar contrast $x$. The two disjoint edge constraints alone give the resulting radius lower bound. The unused edge constraints hold throughout the weight box. The matched gaps have fixed sign there, so the unused constraints reduce to affine inequalities and can be checked at the 64 box vertices. Each pair of endpoints in different classes within one parity has a shared-law information minimum exceeding the sum of its individual minima by more than $0.000318$. Apply the two-coordinate radius calculation and the same outward enclosures to all 45 such pairs. This covers any larger class containing one of those pairs, since every other endpoint contributes at least its individual optimum.
+
+The five global classes $\{0,1,6,7,10\}$, $\{2,4,8\}$, $\{3,5\}$, $\{9\}$, and $\{11\}$ therefore attain the exact-endpoint minimum. Each class intersects each parity in a subset that can use a common optimal allocation. The positive-parity endpoints $0,2,3,9,11$ are pairwise incompatible, so four labels cannot attain that minimum. These bounds describe leading order information under the registered preparation, with the upstream remainder under frozen classical RH.

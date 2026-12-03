@@ -505,6 +505,19 @@ For $n=2^{13}$ the divisor ratio gains only $63/524288$, and the margin increase
 
 Where does repeated use of gate zero bring the margin closest to violating Robin's inequality? Set $n_k=64^k n$, $x_k=\ln n_k$, and $h=\ln64$. From $n_k$ to $n_{k+1}$ the ruler gains $H_k=e^\gamma\int_0^h(x_k+t)^{-1}\,dt$, and the divisor ratio gains $B_k=63D(m)/(64\cdot2^a\cdot64^k)$. Comparing the integrands pointwise gives $H_{k+1}/H_k\ge x_k/(x_k+h)>1/2$, while $B_{k+1}/B_k=1/64$. Thus $H_k/B_k$ grows by a factor greater than $32$ at each step. There is a first $k$ with $H_k\ge B_k$, and $R(n_k)$ is the minimum on this entire sequence. Equality gives a tie with the next term.
 
+Can integer arithmetic locate the minimum even if adjacent frames tie? Put $s_k=\lfloor\log_2 n\rfloor+6k$, the bit length of $n_k$ minus one. Since $1<e^\gamma<3$ and $u/(1+u)<\ln(1+u)<u$ for $u>0$, the ruler gain $H_k=e^\gamma\ln(1+6/\log_2 n_k)$ satisfies
+
+$$
+L_k=\frac{6}{s_k+7}<H_k<U_k=\frac{18}{s_k}.
+$$
+
+Compare rationals until the first index $k$ with $B_k\le U_k$. All earlier steps strictly decrease the margin. Since $s_k\ge12$, the ratio $B_k/U_k$ shrinks by a factor $(s_k+6)/(64s_k)\le3/128$ at every step, so the search terminates. Moreover, $3(s_k+13)<64s_k$ gives $U_k/64<L_{k+1}$ and hence $B_{k+1}\le U_k/64<H_{k+1}$. The margin increases strictly from frame $k+1$ onward. All minimizers lie in $\{k,k+1\}$. To test their signs, one can enclose each candidate margin separately with rational bounds, without having to decide which frame is lower.
+
+The [prototile of §30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-1) gives two paths that can be compared by hand. Starting from the sentinel $1$, take the base-four word `111` twice on one path and `222` twice on the other. The addresses are $64(64+21)+21=5461$ and $64(64+42)+42=6826$. The words select transposed matrix entries. If both paths then keep taking the zero digit, they select the same diagonal entry at every subsequent frame. The two scalar sequences agree throughout for a common real symmetric preparation. Their Robin margins reach their minima at different frames:
+
+- At $5461=43\cdot127$ the divisor ratio gains $B_0=5544/5461>1$, while $H_0<2\cdot6/12=1$ since $e^\gamma<2$. At the next frame, $B_1=B_0/64<2/64$ and $H_1>6/25$. The minimum occurs exactly one zero digit beyond the starting address.
+- At $6826=2\cdot3413$, where $3413$ is prime, $B_0=107541/218432<1/2$. Since $e^\gamma>8/5$ and $\log_2 6826<13$, we have $H_0>(8/5)\cdot6/19>1/2$. The starting address already attains the minimum.
+
 Given any $N>5040$, divide by $64$ as long as $64\mid N$ and $N/64>5040$. This gives a unique starting integer $b$. The starts are exactly those $b>5040$ for which $64\nmid b$ or $b\le64\cdot5040$. Robin's inequality on the full domain is therefore equivalent to strict positivity of one minimum for each start. There are still infinitely many starts.
 :::
 
@@ -562,12 +575,15 @@ A manual derivation follows: replace the constant $e^{\gamma}$ of the ruler by a
 ::: {.remark #rem-robin-criterion-literature title="Robin’s Criterion"}
 **Robin’s criterion (G. Robin, 1984).** [@thm-robin-of-rh] gives the forward implication. The reverse implication follows by the manual derivation above, using the symmetries and [@thm-off-line-zero-robin-violation]. Applying the forward implication to the frozen [@conj-riemann-hypothesis] and dividing by $n$ gives the original inequality $\sigma(n)/n < e^\gamma\ln\ln n$ for every $n>5040$.
 
-**Testing the endpoints where the least common multiple changes (manual derivation).** Write $R(N)=e^\gamma\ln\ln N-\sigma(N)/N$. For each prime power $q=p^a\ge11$, with $p$ prime and $a$ a positive integer, set $L_q=\operatorname{lcm}(1,\ldots,q)$. The first endpoint is $L_{11}=27720>5040$. Starting at $L_q$, divide by $64$ as long as the quotient is an integer greater than $5040$. This gives $L_q=64^{j_q}b_q$. On the sequence $64^k b$ starting at $b$, let $J(b)$ be the first index where the ruler gain $H_k$ reaches or exceeds the divisor-ratio gain $B_k$. By [@ex-robin-5040-threshold] the margin decreases up to $J(b)$ and is nondecreasing thereafter. Stopping at $L_q$ therefore gives
+**Testing the endpoints where the least common multiple changes (manual derivation).** Write $R(N)=e^\gamma\ln\ln N-\sigma(N)/N$. For each prime power $q=p^a\ge11$, with $p$ prime and $a$ a positive integer, set $L_q=\operatorname{lcm}(1,\ldots,q)$. The first endpoint is $L_{11}=27720>5040$. Starting at $L_q$, divide by $64$ as long as the quotient is an integer greater than $5040$. This gives $L_q=64^{j_q}b_q$. Which frame of this finite zero-digit path comes closest to violating Robin’s inequality? The minimum always occurs at the last frame:
 
 $$
-s_q=\min\{j_q,J(b_q)\},\qquad
-M_q=R(64^{s_q}b_q)=\min_{0\le k\le j_q} R(64^k b_q).
+M_q=\min_{0\le k\le j_q}R(64^k b_q)=R(L_q).
 $$
+
+When $q<64$, we have $64\nmid L_q$, so the endpoint is the only frame. A final step $L_q/64\to L_q$ therefore requires $q\ge64$. Write $L_q=2^a m$ with $m$ odd, so $2^a\le q$. By the increment formula in [@ex-robin-5040-threshold], the divisor ratio gains $B=63D(m)/2^a\ge63/q$ on this step, where $D(m)=\sigma(m)/m$.
+
+To bound the ruler gain, take $r=\lfloor q/2\rfloor$. The central binomial coefficient $\binom{2r}{r}$ divides $L_q$. Indeed, its valuation at a prime $p$ is a sum over $p^i\le2r$ in which each term $\lfloor 2r/p^i\rfloor-2\lfloor r/p^i\rfloor$ is at most $1$. The product $\prod_{i=1}^r(r+i)/i$ is at least $2^r$, giving $\log_2(L_q/64)\ge r-6\ge q/3$. Since $e^\gamma<3$ and $\ln(1+u)<u$ for $u>0$, the ruler gains $H<18/\log_2(L_q/64)\le54/q$. Thus the margin drops by more than $9/q$ in the final step. At each earlier step on the path, $B$ is larger and $H/B$ is smaller, so the drop $B(1-H/B)$ is larger too. This proves uniqueness of the endpoint minimum.
 
 For example, at $q=64$ the highest power of $2$ dividing $L_{64}$ is $64$. The odd quotient $b_{64}$ has a divisor $3^3\cdot5^2\cdot7\cdot11>5040$, so $j_{64}=1$. The finite Euler product gives the two margins as approximately $3.627315$ and $0.196602$, with the minimum at the endpoint $L_{64}$.
 
@@ -579,7 +595,7 @@ $$
 \quad\Longleftrightarrow\quad (\forall N>5040,\ R(N)>0).
 $$
 
-Under RH, [@thm-robin-of-rh] gives strict positivity of every $R(64^k b_q)$, hence of the attained minimum on each finite segment. Conversely, suppose RH failed. Every zero in the critical strip is nonreal, so reflection and conjugation give one with $\operatorname{Re}\rho>1/2$ and $\operatorname{Im}\rho>0$. By [@thm-off-line-zero-robin-violation] there is a $t$ for which $N=\operatorname{lcm}(1,\ldots,\lfloor t\rfloor)>5040$ and $R(N)<0$. The least common multiple changes only when a new prime power raises the exponent of its prime. Taking the largest prime power $q$ up to $\lfloor t\rfloor$ therefore gives $N=L_q$. Since $\operatorname{lcm}(1,\ldots,10)=2520$, we have $q\ge11$. Thus $M_q\le R(L_q)<0$, and the integer attaining that margin satisfies $5040<64^{s_q}b_q\le L_q\le\exp(B_0\ln B_0)$, preserving the original bound on the size of the witness. The same argument shows that requiring just $R(L_q)\ge0$ at every endpoint already implies RH.
+Under RH, [@thm-robin-of-rh] gives strict positivity of every $R(64^k b_q)$, hence of the attained minimum on each finite segment. Conversely, suppose RH failed. Every zero in the critical strip is nonreal, so reflection and conjugation give one with $\operatorname{Re}\rho>1/2$ and $\operatorname{Im}\rho>0$. By [@thm-off-line-zero-robin-violation] there is a $t$ for which $N=\operatorname{lcm}(1,\ldots,\lfloor t\rfloor)>5040$ and $R(N)<0$. The least common multiple changes only when a new prime power raises the exponent of its prime. Taking the largest prime power $q$ up to $\lfloor t\rfloor$ therefore gives $N=L_q$. Since $\operatorname{lcm}(1,\ldots,10)=2520$, we have $q\ge11$. Thus $M_q=R(L_q)<0$, and the witness $5040<L_q\le\exp(B_0\ln B_0)$ retains the original size bound. Nonnegativity of the margin at every endpoint therefore suffices for RH.
 :::
 
 As [@thm-full-symmetry-not-localization] shows, the symmetries allow zeros off the line. The theorem below cites `riemannHypothesis` and `LFunction_eq_zero_re`, both kernel-checked declarations frozen in D5. The original proof is due to Levent Alpöge.

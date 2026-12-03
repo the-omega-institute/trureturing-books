@@ -71,6 +71,174 @@ Along an infinite path the compatible image lines define a single $3$-adic line 
 
 A square congruence bounds the tail of that deficit. Put $N=u^2+v^2+z^2$, and let $R_m$ count the roots of $t^2\equiv-N\pmod{3^m}$. Since $Y$ is nonscalar modulo three, one may choose a basis $(v_0,Yv_0)$, in which the invariant lines are precisely the columns $(t,1)$ for these roots. Distinct prefixes of $\lceil m/2\rceil$ letters are already distinct at this modulus, giving $\Pr(M\ge m)\le R_m/(4\cdot3^{\lceil m/2\rceil-1})$. The $i+j$ example attains every bound and has $\mathbb E M=3/2$. Replacing the imaginary numerator by $6j+6k$ while keeping the same scalar part and denominator preserves the sum of squares. Two initial lines are invariant modulo three, but none is invariant modulo nine. Here $M$ takes the values zero and one with equal probability. [Invariant-line counts and the two tail laws](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369422679)
 
+## A stronger integer gap on the ordinary rational normal chart {#ou-app-rational-normal-chart-integer-gap}
+
+`ARGUED` Use a common positive denominator $D$ for the three ordinary rational chart registrations. Each integer normal has form $a=(Y-X,b)$, with $X,Y$ positive integers, $X^2+Y^2=D^2$ and $b\cdot b=(X+Y)^2$ in two or three transverse coordinates. Its squared norm is $N=2D^2$. For distinct, pairwise acute normal vertices $a,b_0,c$, put $U=a\cdot b_0$, $V=b_0\cdot c$, $W=a\cdot c$, $P=UV$, $R=NW$. The folded reading sums the legwise-reset normal logarithmic clocks $-\log(U/N)-\log(V/N)$. Subtracting the direct clock $-\log(W/N)$ gives exactly $\log(R/P)$. All three overlaps lie between 1 and $N-1$. [Normal logarithmic clock and reset convention](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+`ARGUED` The formal integer mixed-Gram gap allows the extreme pattern $U=V=N-1,W=N-2$ on a general integer shell. The ordinary body chart excludes that pattern. The first coordinates of all registered normals have parity $D$. If that pattern occurred, $a-b_0$ and $c-b_0$ would have squared norms two and mutual dot zero. Their first coordinates must vanish by parity. In at most three transverse coordinates, two vectors supported on exactly two coordinates with entries $\pm1$ and mutual dot zero must share their support. A signed coordinate permutation puts them at $(1,1,0),(1,-1,0)$. Equal norms force the first two transverse coordinates of $b_0$ to be $(-1,0)$ in this permutation. Its remaining transverse coordinate $z$ would then give the integer transverse length $m=X+Y$ with $m^2-z^2=1$. Factoring forces $m=1$, contradicting $m>D$. [Mixed-Gram gap on a general integer shell](appendix-a-rational-orthogonal-gates.md#thm-ou-integer-clock-products)
+
+`ARGUED` Let $t=\lceil2\sqrt{N-1}\rceil$ and $Q=\lfloor(2N-t)^2/4\rfloor$. If $|P-R|=1$, put $i=N-U$, $j=N-V$. Then $ij\equiv\pm1\pmod N$. The excluded corner is the only possibility with $ij=1$. Hence $ij\ge N-1$ and $i+j\ge t$. The arithmetic mean bound gives $4P\le(2N-i-j)^2\le(2N-t)^2$, so $P\le Q$. If $|P-R|\ge2$, write $N=2h$, $h\ge4$. The bound $t\le h+2$ gives $(2N-t)^2-2(N-1)^2\ge h(h-4)+2\ge2$. Since an integer square is 0 or 1 modulo 4, $2Q>(N-1)^2\ge P$. In all cases $P\ne R$ gives
+
+$$
+Q|P-R|\ge\min(P,R),\qquad
+|\log(R/P)|\ge\log(1+1/Q).
+$$
+
+Here $Q\le(N-\sqrt{N-1})^2$, strengthening the unconstrained shell bound.
+
+`ARGUED` In the ordinary rational chart with three transverse coordinates, take a positive integer $D$ and an integer $m>1$ with $m^2=2D^2-1$, and take integers $r,s$ with $2m-1=r^2+s^2$. The first equation makes $m$ odd, so $X=(m-1)/2,Y=(m+1)/2$ are positive Pythagorean legs. Take $b_0=(1,0,0,m)$, $a=(1,r,s,m-1)$ and $c=(1,-s,r,m-1)$. The three transverse vectors have length $m$. Substitution gives $U=V=N-m$, $W=N-2m+1$ and $t=2m$. Hence $P=Q=(N-m)^2$ and $R=P+1$, attaining the integer bound. This denominator convention uses ordinary rational normalized chart data. The rational projective waist examples can have irrational normalized spinor coordinates and require their own denominator convention.
+
+<a id="ou-app-rational-normal-chart-fixed-witnesses"></a>
+
+`CERT` The four fixed inputs $(D,m,r,s)$ are $(5,7,2,3)$, $(29,41,0,9)$, $(169,239,6,21)$ and $(985,1393,9,52)$. Form the normals above and take their integer dot products to check $UV=Q$, $NW=Q+1$ and, respectively, $Q=1849,2692881,3235675689,3759942049249$. At $D=5$, $X=3,Y=4$ and the normals are $(1,2,3,6),(1,0,0,7),(1,-3,2,6)$. They give $N=50,U=V=43,W=37$ and hence $R/P=1850/1849$. [Original example and construction at the fixed commit](https://github.com/the-omega-institute/trureturing-books/blob/dfb6ed10849cab6ae5ab057f68e966aaf98d6588/books/omega-unification/en/ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-orthogonal-normal-chart-integer-gap)
+
+## What can a single reference recover by varying the arc length? {#ou-pure-axis-angle-scan-details-derivation}
+
+`MODEL / ARGUED` Use the ordered axes $i,j$ or $j,i$, the split fraction $t=s/\pi$, and the [folded exponential preparation](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-small-arc-order-comparison) with conditional density $k_0\cosh(k_0(1-t))/\sinh k_0$, $k_0=\pi A/\gamma$, for the zero-clock application. Calibrate the detector to the unit quaternion $k$. Take one shot per newly prepared endpoint. Use the same split law at each angular length $L$. Either order of the legs gives the population hit probability $F(L)=\mathbb E[\sin^2(Lt)\sin^2(L(1-t))]$. The exact curve on any open interval of small angular lengths determines the entire law of the unordered split $v=|2t-1|$. Interchanging $t$ and $1-t$ preserves the hit probability on every trial.
+
+Write $\phi(u)=\mathbb E\cos(uv)$. Product-to-sum gives
+
+$$
+8F(L)=1+\phi(2L)-4\cos L\,\phi(L)+2\cos^2 L.
+$$
+
+Since $0\le v\le1$, this identity extends $F$ to an entire function. At $L=n\pi$, let $b_n=(-1)^n\phi(n\pi)=\mathbb E\cos(2\pi nt)$. The recurrence $4b_n=3-8F(n\pi)+b_{2n}$ leaves a remainder $b_{2^Jn}/4^J$ of magnitude at most $4^{-J}$ after $J$ iterations. This gives every Chebyshev moment of $\cos(\pi v)$, determining the law of $v$. The calculation uses continuation of the exact curve outside the measured interval. For this folded exponential clock, conditional on $x=A/\gamma$, the $n$th cosine mean is $x^2/(x^2+4n^2)$. For bounded $x$, the values $b_n$ give $G(y)=\mathbb E[yx^2/(1+yx^2)]$ at $y=1/(4n^2)$. Analyticity near zero determines all moments of $x^2$. For $S_2=\sum_{\gamma>0}\gamma^{-2}$ counting multiplicities, each positive zero has weight $\gamma^{-2}/S_2$. The atom at $x=A/\gamma$ has mass $m_\gamma x^2/(S_2 A^2)$. With the calibrated scale $A=S_2^{-1/2}$, dividing this mass by $x^2$ gives the multiplicity. Recovering absolute heights requires $A$.
+
+The preceding two-reference protocol recovers the same $z^2$ from contrasts at a fixed length. The forward endpoint against $U=(1+i+j+k)/2$ has hit probability $[\cos(Lv)+\sin L]^2/4$. Its population curve $P$ also recovers $\phi(L)$ through $P(L)-P(-L)=\sin L\,\phi(L)$ after exact continuation. For either leg order, the calibrated $k$ reference has conditional hit probability $z^2$, the square of the fourth quaternion coordinate. The strict Omega witness checks the readings against $U$ for the integer representatives of the rational endpoints. The inversion and stability bounds for a continuum of lengths follow from the analytic arguments here. [Two-reference identity](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-small-arc-quartic-readout) · [Integer witness](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/OmegaAxisRayReadout.lean)
+
+### How many arc lengths identify an unordered split law with at most two atoms? {#ou-two-atom-angle-scan-details-derivation}
+
+`MODEL / ARGUED` Record one exact population hit probability at each setting. Over all laws of $v=|2t-1|$ supported on at most two points, three settings are necessary and sufficient in the worst case. For the point mass at either endpoint, one positive-length reading suffices because the kernel attains its strict extrema there. The lengths $h,2h,3h$ work for every $0<h\le\pi/6$. The atoms may lie at the endpoints or merge, and a weight may vanish. The single-trial kernel is $f_L(v)=[\cos(Lv)-\cos L]^2/4$, so the reading is $F(L)=\mathbb E[f_L(v)]$.
+
+Fix the first length $0<L_1\le\pi/2$ and a point $v_0\in(0,1)$. Since $f_{L_1}$ is strictly decreasing, every pair $0<v_1<v_0<v_2<1$ can match the first reading of $\delta_{v_0}$. Assign probability
+
+$$
+w=\frac{f_{L_1}(v_0)-f_{L_1}(v_2)}{f_{L_1}(v_1)-f_{L_1}(v_2)}
+$$
+
+to $v_1$ and $1-w$ to $v_2$, with $0<w<1$. Draw a small circle inside the open rectangle of pairs $(v_1,v_2)$. Even if the second length depends on the first reading, it is fixed throughout the circle. Over a half turn, the difference between the second readings at opposite points varies continuously from its original value to its negative, so it must vanish somewhere. Those opposite points have different supports, giving two distinct two-atom laws with both readings equal.
+
+Three settings can distinguish the laws because their difference involves at most four nodes. Put $c=\cos h$, $r=\cos(hv)-c$, $A_h=12c^2-3$, and $B_h=12c$. The double- and triple-angle formulas give $4f_h=r^2$, $f_{2h}=r^2(2c+r)^2$, and $4f_{3h}=r^2(A_h+B_hr+4r^2)^2$. Elimination with the constant row gives the following basis for the same function space.
+
+$$
+1,\quad r^2,\quad r^3(4c+r),\quad
+r^4(B_h^2+2A_h+8B_hr+16r^2).
+$$
+
+In a nonzero linear combination, the coefficients of degrees five and six have the same sign or both vanish. Since $A_h,B_h,c>0$, the degree-four coefficient is a positive linear combination of the degree-three and degree-five coefficients. The nonzero coefficients from degrees three through six thus change sign at most once. Including the quadratic and constant terms gives at most three changes. If the constant term vanishes, there are at most two sign changes, with $r=0$ counted separately. Descartes' rule of signs therefore rules out four distinct nonnegative roots. Since $v\mapsto r$ is one-to-one on $[0,1]$, evaluation at any four nodes gives an invertible matrix. If there are fewer nodes, add distinct nodes with zero difference weights. Normalization and agreement at the three settings force every difference weight to vanish.
+
+**An exact two-setting collision.** `CERT` Take $\tan(h/2)=1/5$ and choose the four $v_i$ by $\tan(hv_i/2)=1/6,1/8,1/10,1/20$ in that order. Then $c=12/13$ and the $r_i$ are $11/481,3/65,75/1313,375/5213$. Form a three-row matrix with columns $(1,f_h(v_i),f_{2h}(v_i))^\mathsf{T}$. Multiply the determinant after deleting column $i$ by $(-1)^{i-1}$. This gives a null vector with signs $(+,-,+,-)$. Normalize its positive and negative parts separately to probability laws. The common readings at the first two settings are $1527238469484421875/2234896353345811446668$ and $933734857394839336875/94424370928860533621723$. At $3h$, subtract the reading of the law from the positive weights from that of the law from the negative weights. The difference is
+
+$$
+\frac{190559574614466183527362483200}{16310816009917370184700191934356599}>0.
+$$
+
+The readings can also be computed using integer legs. At length $h$ the real and imaginary coordinates of the four leg pairs are $((31,1),(29,11))$, $((41,3),(3,1))$, $((51,5),(49,15))$, and $((101,15),(99,25))$. The imaginary parts lie on the $i$ and $j$ axes, respectively. At length $mh$ raise each leg to the $m$th power. Divide the square of the fourth coordinate of their product by its squared norm.
+
+### How do two labelled references recover the orientation of the split? {#ou-signed-reference-angle-scan-details-derivation}
+
+`MODEL / ARGUED` Work in the same fixed frame. Let $u=2t-1$ and use $\sigma=\pm1$ to label the product order of $Q_\sigma=(w,x,y,\sigma z)$. Exchanging the leg lengths reverses $d=x-y=\sin(Lu)$ and preserves $z=[\cos(Lu)-\cos L]/2$. Take $P_\pm=(0,1,-1,\pm1)$. With ray fidelity $\kappa(p,q)=(p\cdot q)^2/(\|p\|^2\|q\|^2)$, the two squared overlaps are $(d+\sigma z)^2/3$ and $(d-\sigma z)^2/3$. Their difference singles out the cross term.
+
+$$
+\begin{aligned}
+D&=\tfrac34\bigl(\kappa(P_+,Q_\sigma)-\kappa(P_-,Q_\sigma)\bigr)
+   =\sigma K_L(u), \\
+K_L(u)&=zd=\frac{\sin(2Lu)-2\cos L\sin(Lu)}4.
+\end{aligned}
+$$
+
+In forward order, the sign of $D$ tells which labelled leg is longer. The equal split and both endpoint splits give zero. Reversing the product order also changes the sign of $D$. Multiplying an integer representative by any nonzero integer, including reversing its overall sign, preserves all three ray readings. Use the identity in the middle slot of the ternary transport of Law I. Exchanging the outer slots flips the fourth coordinate, an instance of the order sensitivity in Law III. For rational rays the fidelity is the rational-valued readout of Law II. At real arc lengths we use the same normalized squared overlap with values in $\mathbb R$. For instance, at $t=1/2$ and $L=\pi/4$ each signed reference has fidelity $\sin^4(\pi/8)/3=1/8-\sqrt2/12$. [*OMEGA MATH* §1.3](https://github.com/the-omega-institute/trureturing-books/blob/4f2ed78f3d8de0b57b69f7fc4128123a9871e3cb/books/omega-math/en/ch01-axiom-omega-and-cic.md#sec-ch01-mother-laws)
+
+`CERT` In the six-prime gate encoding, divisibility of the address $N$ by $2,3,5,7,11,13$ sets the left and right sign triples in that order, with a positive sign for divisibility. Double both Hurwitz half-units to obtain integer rotors $S,T$. The gate sends an integer input $X$ to $SX\bar T/4$. On the common input $X=(0,-1,1,1)$, address $30030$ produces $P_+$ and address $14$ produces $-P_-$. Address $10$ on input $1$ produces $k$. At $t=1/3$ and $L=3\arctan(1/4)$, the integer legs $(4,1,0,0)$ and $(15,0,8,0)$ multiply to $(60,15,32,8)$, a representative of $Q_+$. The two fidelities are $27/4913$ and $625/14739$, giving $D=-8/289$ and a pure-$k$ hit probability of $64/4913$. Switching to $t=2/3$ or reversing the order alone gives $D=8/289$ with the same pure-$k$ reading. The addresses prepare the reference rays here. The signal endpoints in the scan are specified by the two real angular legs. [*Quantum Geometry* §38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/4f2ed78f3d8de0b57b69f7fc4128123a9871e3cb/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+Let $\mu$ be the law of $u$, set $R(u)=-u$, and write $\mu^\pm=(\mu\pm R_*\mu)/2$. Hold $\mu$ fixed across settings and enforce forward order. The exact pure-$k$ curve determines the even component $\mu^+$, and the population contrast $\int K_L\,d\mu$ determines the odd component $\mu^-$ in the interior. Indeed, $K_L$ is odd under reflection and vanishes identically at $u=\pm1$. Its integral is entire in $L$, so exact values on any nonempty open interval determine every Taylor coefficient at zero.
+
+For $n\ge1$ the coefficient of $L^{2n+1}$ is an odd polynomial in $u$ that vanishes at $\pm1$. Expanding sine and cosine gives the leading coefficient of $u^{2n+1}$ as $(-1)^n(2^{2n}-1)/(2(2n+1)!)$. The polynomial is thus $u(1-u^2)$ times a polynomial in $u^2$ of degree exactly $n-1$. Successive elimination of lower-degree terms gives all moments of the pushforward of the signed measure $u(1-u^2)\mu^-$ by $u\mapsto u^2$. Polynomial density on the compact interval $[0,1]$ determines that pushforward. The weighted measure is even, so each half-axis receives half of the lifted measure. Dividing by the nonzero weight on $0<|u|<1$ recovers the odd component there. Its mass at the center is zero by oddness. Together the curves determine the full interior law and the total mass at the two ends. For instance, $\delta_{-1}$ and $\delta_1$ both give two identically zero curves.
+
+If the conditional order bias $\beta(u)=\mathbb E[\sigma\mid u]$ is fixed across the scan, the second channel gives the interior restriction of $(\beta\mu)^-$. For known $\beta$, use $(\beta\mu)^-=\beta_{\mathrm e}\mu^-+\beta_{\mathrm o}\mu^+$ to subtract the known term and divide wherever the even part satisfies $\beta_{\mathrm e}\ne0$. Fairly randomizing the order gives zero contrast. With unknown bias, put masses $(3/4,1/4)$ on a pair of interior mirror points and take $\beta=1/2$, or use masses $(5/8,3/8)$ and $\beta=1$. The two laws have the same even component and weighted odd component, so their entire scans agree.
+
+For short arcs, $K_L(u)=L^3u(1-u^2)/4+O(L^5)$ uniformly on $[-1,1]$. With absolute errors $|\epsilon_+|,|\epsilon_-|$ in the two reference readings, the absolute error in $D$ is at most $3(|\epsilon_+|+|\epsilon_-|)/4$. Estimating the cubic coefficient by $D/L^3$ multiplies the reading error by $L^{-3}$ and adds an $O(L^2)$ finite-length bias.
+
+In the folded exponential preparation of this section, each actual positive zero ordinate $\gamma$ gives the strictly decreasing density $\lambda_\gamma\cosh(\lambda_\gamma(1-t))/\sinh\lambda_\gamma$ of $t$, with $\lambda_\gamma=\pi A/\gamma>0$. For $0<L\le\pi/2$, $K_L(2t-1)$ is odd about the midpoint and strictly negative for $0<t<1/2$. Pairing $t$ with $1-t$ in the integral makes the forward population contrast strictly negative. The fixed inverse-square mixture preserves the sign and has no endpoint atoms. The classical Riemann theorem cited here supplies the critical-line location. The prescribed preparation and ray fidelity give the sign. The arithmetic calibration in this section evaluates $H(z)$ through the logarithmic derivative of $\xi$ and the prime-power series. The local smoothed prime readout uses the explicit formula for the chosen test function, including its pole and archimedean terms. Converting $L$ into measured time requires a calibration of arc-length ratios and speeds. [@thm-ou-ch03-imported-rh] · [Prime-power calibration](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-small-arc-prime-calibration) · [Local prime-power readout](ch03-s04-s09-s01-prime-jump-calibration.md#jump-local-prime-power-recovery)
+
+### How precisely must two split laws be measured to distinguish them? {#ou-pure-axis-scan-stability-details-derivation}
+
+Take $v=j/N$, drawing $j$ from the fair $\operatorname{Bin}(N,1/2)$ conditioned on even or odd parity. In the cost $|v-v'|$ the transport distance $W_1$ is $1/N$. Indeed the cumulative mass difference through grid point $j/N$ is $(-1)^j\binom{N-1}{j}/2^{N-1}$ for $0\le j<N$. Its absolute integral over the grid is $1/N$. The two characteristic functions differ by $2^{1-N}(1-e^{iu/N})^N$. Putting the real part into the product-to-sum identity for $F$ bounds the hit-probability difference over $0\le L\le\ell\le\pi/2$ by $(1/4+2^{-N})(\ell/N)^N$. For $N=16$ the laws are $1/16$ apart while the hit probabilities differ by less than $2\times10^{-17}$ throughout the accessible angular range. For unrestricted split laws, the bound decays faster than every inverse power of $N$, excluding any uniform positive Hölder bound of $W_1$ in terms of the sup error of $F$ on this interval.
+
+If actual positive zero ordinates may be reweighted at fixed clock rate $A$, there is also no uniform positive Hölder bound on the transport distance between ratio laws, with cost $|x-x'|$, in terms of the sup error of $F$ on the same interval. Choose $N+2$ actual heights. Assemble their conditional moments $1,\mathbb E[v^2\mid x],\ldots,\mathbb E[v^{2N}\mid x]$ as columns of a matrix. The positive and negative parts of a nonzero null vector normalize to probabilities with disjoint supports. The cosine Taylor remainder bounds the difference of their hit probabilities throughout the interval by $[(2\ell)^{2N+2}+4\ell^{2N+2}]/[4(2N+2)!]$. By the $O(\log T)$ remainder of the Riemann–von Mangoldt count, a sufficiently large fixed $D$ gives an ordinate in every sufficiently high $(T,T+D]$. Choose one in each interval $(3Dj,3Dj+D]$ for $j=N,\ldots,2N+1$. The heights are $O(N)$ and at least $2D$ apart. The ratio laws thus have $W_1\ge c_A/N^2$, while every fixed positive power of the factorial bound decays faster. This comparison allows freely reweighted frequencies. The book's full inverse-square clock prescribes all its weights. [Scale inversion and precision proofs](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324551132)
+
+## Half-step errors on integral orbits and their Hopf readouts {#ou-native-half-step-pell-and-hopf-details}
+
+**Cross-shell half-steps and orbits.** `MODEL` Fix the ordered quaternion frame $(1,i,j,k)$ and write $S(n)$ for the integer quaternions of squared norm $n$. A native bilateral gate takes $h_a,h_b\in\{(1,\pm1,\pm1,\pm1)\}$ and divides the four coordinates of $h_a q\bar h_b$ by four when all four divisions are exact. For comparisons across shells, take $Hq=(1+i)q$ along the $i$-axis.
+
+`CERT` Exact enumeration of the 64 gate matrices above gives 32 integral matrices and 32 whose entries are all $\pm1/2$. Taking the group closures of the 32 integral matrices and all 64 matrices gives groups $G,J$ of orders $96,288$. The first contains left multiplication by $i$, and $HGH^{-1}\subseteq J$. The second preserves the same-parity sublattice of the even-coordinate-sum lattice and permutes the three nonzero quotient classes transitively. The replay uses these 64 gate matrices, the five generators $2e_1,2e_2,2e_3,2e_4,(1,1,1,1)$ of the same-parity sublattice, and representatives of the three parity classes. [Gate matrices, group closure and parity checks at comment body lines 60–63 and 93–116](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369382990)
+
+`ARGUED` For $q\in S(p)$ with $p>3$ prime, the coordinate sum is odd, so only the integral gates are legal. On $S(2p)$ the sum is even, so all gates are legal. Iteration preserves the squared norm, and the inverse of each generator in a finite group can be realized by a positive power. Thus the two certified groups $G,J$ are the respective native word groups. Expanding gives $Hq=(w-x,w+x,y-z,y+z)=q+iq$ with $q\cdot iq=0$. Hence $Hq\in S(2p)$ and the squared normalized inner product is $\kappa(q,Hq)=1/2$. A second step gives $H^2q=2iq\in S(4p)$, so $\kappa(q,H^2q)=0$. Cancelling the common factor two gives $iq\in S(p)$ in the same orbit as $q$, since left multiplication by $i$ belongs to $G$.
+
+`ARGUED` On $S(2p)$ exactly two coordinates are odd. Identifying the pair of odd positions with its complement gives three sections corresponding to the three nonzero quotient classes above. The section with $w\equiv x,\ y\equiv z\pmod2$ is exactly $HS(p)$, and the inverse of $H$ on it is $H^{\mathsf T}/2$. By the replay above, $J$ acts transitively on the three sections, and $HGH^{-1}$ preserves the first and has order $96$. The stabilizer of the first has order $288/3=96$ and hence equals $HGH^{-1}$. Thus $H$ induces a bijection between the two orbit sets. An orbit of $s$ signed integer points on $S(p)$ corresponds to an orbit of $3s$ signed integer points on $S(2p)$, with exactly $s$ in each section. [Group closure, sections and the inverse map](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369382990)
+
+`CERT` The [classification of prime-shell endpoints](ch15-s05-s02-prime-octant-records.md#ou-prime-shell-gate-orbits) gives three signed orbits on $S(13)$. Enumerating all 336 signed points on $S(26)$ gives corresponding orbit sizes $144,96,96$. [Integer replay on both shells at comment body lines 79–90 and 119–128](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369382990)
+
+**Precision of the two-plane readout.** `MODEL` On the known prime shell $S(p)$ with $p>3$, read the projective direction in each of the complementary coordinate planes $(w,x)$ and $(y,z)$. Each plane reports its null flag exactly. Each non-null direction can independently incur an angular error of at most $\varepsilon$.
+
+`ARGUED` If different orbits yield exact reports with matching null flags, let $\delta_p$ be the minimum distance over such pairs. The distance takes the larger of the two projective angles, with a shared null channel contributing zero. The triangle inequality gives disjoint closed error regions for distinct orbits when $2\varepsilon<\delta_p$. When $2\varepsilon\ge\delta_p$, take a pair attaining the minimum and use a shortest-arc midpoint on each non-null channel. Both states can give this report, so guaranteed identification for every input holds exactly when $2\varepsilon<\delta_p$. [Angular distance and threshold argument](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369458099)
+
+`CERT` Group all 112 signed points on $S(13)$ and all 352 on $S(43)$ by their integral-gate orbits. Comparing every pair of reports from distinct orbits with matching null flags on each shell gives $\sin^2\delta_{13}=1/2$ and $\sin^2\delta_{43}=1/1025$. On $S(43)$, the states $(5,4,1,1)$ and $(4,3,3,3)$ belong to different orbits. Their second directions coincide. Their first-plane vectors have determinant $-1$ and squared lengths $41$ and $25$, attaining the minimum distance $\delta_{43}$. [Exact angular distances and integer replay at comment body lines 39–86 and 90–100](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369458099)
+
+We now fix a single integer shell and ask how close a native word can bring its endpoint fidelity to $1/2$.
+
+**Approximating a half-step on an integral orbit.** `ARGUED` For a native word that passes the mod-$4$ test at every step, its integer initial and final states $X,Y$ have the same squared norm $N$. Each gate has two unit factors after normalization, and [quaternion squared norms multiply](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul). Writing $D=X\cdot Y$ gives
+
+$$
+\left|\kappa(X,Y)-\frac12\right|=\frac{|2D^2-N^2|}{2N^2}\ \ge\ \frac1{2N^2}.
+$$
+
+The numerator is a nonzero integer since $N>0$ and $\sqrt2$ is irrational. This bound holds for every word length from a fixed integer seed.
+
+The lower bound is attained for infinitely many squared norms. Take the word $(1,26)$, which acts by $(w,x,y,z)\mapsto(x,w,z,y)$ and preserves the integer lattice at each step. For positive integers $p,q$ satisfying $p^2-2q^2=1$, let $X=(p,q,q,0)$. Then $Y=(q,p,0,q)$, $N=p^2+2q^2$ and $D=2pq$. The identity
+
+$$
+N^2-2D^2=(p^2-2q^2)^2=1
+$$
+
+gives error exactly $1/(2N^2)$. Starting at $(p,q)=(3,2)$, the update $(p,q)\mapsto(3p+4q,2p+3q)$ preserves the Pell equation and primitivity while $N$ grows without bound. Each seed uses the same two instructions.
+
+A two-coordinate seed $X=a+bj$ gives a word with integral prefixes that approaches a half-step. Use the two gates with matching left and right trigrams $(+,-,-)$ and $(+,-,+)$, in that order, with addresses $14,910$. Direct quaternion multiplication gives $a+bj\mapsto a+bk\mapsto a-bj$. Both mod-$4$ tests pass. Here $N=a^2+b^2$ and $D=a^2-b^2$. The gap numerator factors as $|(D-2ab)(D+2ab)|$. Both factors are nonzero integers, and the larger absolute value is $|D|+2|ab|\ge N$, so the error in this seed family is at least $1/(2N)$.
+
+Starting at $(a,b)=(2,1)$, iterate $(a,b)\mapsto(2a+b,a)$. Coprimality is preserved, and $D-2ab$ changes sign while its absolute value stays one. Since $D^2+4a^2b^2=N^2$,
+
+$$
+N\left|\kappa(X,Y)-\frac12\right|\ \longrightarrow\ \frac1{\sqrt2}.
+$$
+
+On any sequence in this seed family with $\kappa\to1/2$, both $|D|/N$ and $2|ab|/N$ tend to $1/\sqrt2$. The smaller factor has absolute value at least one, so the limiting constant is optimal. The optimal $N^{-1}$ order is for this fixed word and two-coordinate family. At the intermediate state the two segment fidelities are both $a^4/N^2$, while the unit tangents at the join pointing toward the starting and ending points have inner product $-b^2/(2a^2+b^2)$. The two-segment path thus has its own geometric readings as the endpoint comparison approaches a half-step.
+
+**Hopf readouts of the half-step error.** `ARGUED` For the attaining family with word $(1,26)$, express both outputs in the common initial frame. The actual relative rotor is $r=\bar X Y/N=(D+i+Dk)/N$. For an oriented unit imaginary probe $e$, report the vector $H_e(r)=re\bar r$. Given a second unit rotor $u$, write $\bar u r=a+b$ with imaginary part $b$. Conjugation preserves the norm, so $\|H_e(r)-H_e(u)\|^2=4(\|b\|^2-(b\cdot e)^2)$. With a calibrated ideal axis $k$, take $u=(1+k)/\sqrt2$. Then $b=(i-j)/(\sqrt2 N)$, giving chords $\sqrt2/N,\sqrt2/N,2/N$ for $i,j,k$ and joint Euclidean chord $\sqrt6/N$ for $(i,k)$. Recording only $H_e(r)\cdot e$ gives deviations from the ideal of $1/N^2,-1/N^2,-2/N^2$ on the three axes.
+
+If the ideal is specified only by fidelity $1/2$, its single-probe image is exactly the hemisphere $e\cdot z\ge0$. Write $u=w+v$ with imaginary part $v$. Then $H_e(u)\cdot e=2w^2-1+2(v\cdot e)^2$. Along the fiber of a report $z$, right rotation about $e$ varies the scalar component sinusoidally with amplitude $\sqrt{(1+e\cdot z)/2}$. Thus every direction in the hemisphere is attained with $w^2=1/2$. The actual reports on $i$ and $k$ each lie in the hemisphere. Axis $j$ gives an optimal single-probe separation because it minimizes $H_e(r)\cdot e$ at $-N^{-2}$. Its nearest point in the hemisphere is the normalized equatorial projection, at chord distance
+
+$$
+L_N=\sqrt{2\bigl(1-\sqrt{1-N^{-4}}\bigr)}\sim N^{-2}.
+$$
+
+With $(i,k)$ and one shared ideal rotor, the minimum joint chord also equals $L_N$. Its square is $4(\|b\|^2+b_j^2)$. Writing $r=w+v$, the absolute overlap with an ideal rotor is at most $(w+\|v\|)/\sqrt2$, attained by $u=(1+v/\|v\|)/\sqrt2$. Here $b$ is parallel to $v$ and $b_j=0$, attaining the bound. If each report may move within a closed ball in the ambient Euclidean space, guaranteed discrimination holds exactly when twice the error radius is strictly below the corresponding minimum chord. At equality the midpoint of the nearest reports is common to both candidates.
+
+**Axis calibration and probe choice.** `ARGUED` With only the $k$ probe, suppose the ideal half-step axis $n$ makes an angle at most $\phi\in[0,\pi/2]$ with $k$. Its reports fill the spherical cap of polar radius $\beta=\arccos(\cos^2\phi)$. Indeed $u=(1+n)/\sqrt2$ gives $H_k(u)=n(n\cdot k)+n\times k$, with polar cosine $(n\cdot k)^2$. Rotating $n$ about $k$ at a fixed tilt sweeps the corresponding latitude. The actual report has polar angle $\alpha=2\arcsin(1/N)$. The shortest chord to the cap stays on its meridian and has length
+
+$$
+2\sin\!\left(\frac{\max(0,\alpha-\beta)}2\right).
+$$
+
+The first noiseless collision occurs at $\phi=\arcsin(\sqrt2/N)$. For $\phi=\gamma/N$ with fixed $\gamma\ge0$, the chord times $N$ tends to $\max(0,2-\sqrt2\gamma)$.
+
+If the ideal axis is unknown and the two real orthogonal probes may be chosen for the specified actual endpoint, the largest minimum joint chord is $\sqrt2 L_N$. Write $r=w+v$, $s=\|v\|$, and $m=v/s$. For any probe pair with common unit normal $\ell$, the coaxial ideal rotor $(1+m)/\sqrt2$ makes the squared joint chord at most $8\|b\|^2=2L_N^2$. To attain this bound, choose $\ell=m$. For any ideal axis $n$, put $t=n\cdot m$. The expressions $a=(w+st)/\sqrt2$ and $b\cdot m=(s-wt)/\sqrt2$ give one quarter of the squared joint chord as
+
+$$
+1+\frac{s^2-w^2}{2}(1-t^2)-2ws t.
+$$
+
+Since $s>w>0$, the minimum occurs at $t=1$. One attaining pair is $j$ and $(Di-k)/\sqrt{1+D^2}$. These probes are chosen for the seed. For closed Euclidean error balls, the collision radius again equals half the corresponding minimum chord.
+
 ## Which positive scalar inputs admit both quarter-turn orders? {#ou-registered-quarter-turn-integer-words}
 
 `MODEL` In the tangent frame of the rational right corner $t=m/n$, take primitive Gaussian legs $U=1+i$, $V=1+j$, $X=n+mi$, $Y=n+mj$, with $0<m<n$ coprime and $S=n^2+m^2$. A forward letter multiplies the integer quaternion state on the right. An inverse letter multiplies by the conjugate and divides by the squared norm, checking divisibility in all four coordinates. For a current state $\psi$, integer numerator $G$, positive denominator $p$ and next integer state $z$, one step means $\psi G=pz$. [The original integer right-step relation](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean#L25)
@@ -315,3 +483,25 @@ An exact eight-leg negative return on the norm-eleven native orbit alternates ov
 For a calibrated single deletion, ratio error $\delta$ implies $t_i$ error at most $\delta/(\tan\alpha_i\tan\beta_i)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) writes a zero at positive height as $1/2+i\gamma$. If both angles use the Cayley calibration of that same zero, the inverse factor is asymptotic to $\gamma^2$. A cycle of $O(\gamma)$ legs at that angle has $|\tau|=(\cos\alpha_i)^n\to1$. Local recovery can therefore be ill-conditioned even with an order-one signed trace.
 
 To infer several local defects, put $\lambda_i=\tan\alpha_i\tan\beta_i\in(0,1)$ at each marked join and assume the marked three-vertex blocks are pairwise vertex-disjoint. Taking the real log of a positive ratio for a deletion subset $S$ gives $\sum_{i\in S}\log(1-\lambda_i t_i)$. For fixed subsets the resulting real linear system has the zero-one incidence matrix of the subsets. When the prescribed angles are below $\pi/4$, the local defects can vary independently. At each marked join use the same reference center, choose the two tangents freely, and attach the two neighboring points at their prescribed angles. Successive three-point blocks can be connected by acute edges because their endpoints lie within $\pi/4$ of the reference center. On this family, identifying all defects from the ratios alone is equivalent to full column rank. Singleton reports attain the resulting minimum of one report per marked join.
+
+## A common integral shell for a prescribed rational route {#ou-rational-route-integral-shell}
+
+Take rational unit quaternions $h_0=1,h_1,\ldots,h_m$ describing the cumulative right increments of a route. Let $D$ be their least common coordinate denominator and $D_0$ its odd part. An integer realization consists of $Q_j=Q_0h_j$ with integer coordinates and common squared norm $N>0$. If $h_m=\pm1$, the signed return is retained.
+
+A rational unit quaternion with an even reduced denominator must have four odd numerators, by reducing the norm equation modulo four. Their squares sum to four modulo eight, so the denominator has only one factor of two. Consequently every $D_0h_j$ belongs to the Hurwitz order $H$. The conditions $Qh_j\in H$ define a left ideal $I$ containing $D_0H$. Since $H$ is norm-Euclidean, write $I=HG$, and put $N_H=|G|^2$. The determinant of right multiplication gives $[H:I]=N_H^2$. The index divides $D_0^4$, so $N_H$ is odd.
+
+If $D$ is odd, the minimum integer norm is $N_H$. A half-integral generator $g/2$ becomes integral after left multiplication by the Hurwitz half-unit with numerator congruent to $\overline g$ modulo four. Each image then belongs to $H$ and has odd coordinate denominators, hence is integral. There are eight integer minimum routes from the eight integral units. A half-integral unit times an integral odd-norm quaternion has half-integral coordinates, as seen from the odd sum of its coordinates modulo two.
+
+If $D$ is even, $N\ge2N_H$ for any integer route. Indeed $D$ divides $N$ by $h_j=\overline Q_0Q_j/N$, and $N$ is a multiple of the odd $N_H$. This bound is attained by left multiplication of all $G h_j$ by $1+i$, which sends all Hurwitz integers into the integer lattice. Every norm-two quaternion of $H$ is integral with even coordinate sum and has the same property. All 24 such multipliers give the minimum integer routes.
+
+Every route in the integer lattice is a common left multiple of the Hurwitz generator route. A primitive integer route exists precisely when $Ih_j$ is not contained in $pH$ for every vertex and odd prime $p$ with $p^2\mid N_H$. Containment forces $p$ to divide that vertex for every realization. Conversely the multipliers of norm one or two used at the minimum are invertible modulo odd primes. The integer minimum has 2-adic valuation at most one, so two cannot divide all four coordinates at any vertex. When the test holds, the least primitive norm equals the integer minimum. In the odd-denominator case, the coordinate gcd of each integral $Gh_j$ gives the exact divisor forced at that vertex.
+
+In a fixed integral basis of $H$, stack the matrices of right multiplication by $D_0h_j$ into an integer matrix with four columns. The $h_0$ block is $D_0I$. Let the four nonzero Smith factors be $s_r$. The realization constraints are the kernel of the stacked map modulo $D_0$. Hence
+
+$$
+N_H = \sqrt{\prod_{r=1}^4 \frac{D_0}{\gcd(D_0,s_r)}}.
+$$
+
+The same diagonalization gives a basis of $I$. The primitivity test at a vertex checks whether all four images of those basis vectors are divisible by $p$ after right multiplication by $h_j$.
+
+For instance let $h=(3+4\mathbf j)/5$. The prescribed cumulative increments $(1,h,h^2,1)$ have $D=25$. The route starting at $3-4\mathbf j$ has squared norm $25$ and an interior vertex equal to $5$. It attains the lower bound $D$, so that interior factor of five is forced in every realization. Individual steps can still admit primitive pairs. For the two cumulative increments consisting of the identity and a half-integral Hurwitz unit, $N_H=1$ and the primitive integer minimum is two. Reachability under a selected finite gate family requires its orbit information. [Quantum Geometry §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates)

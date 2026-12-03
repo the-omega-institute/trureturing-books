@@ -64,12 +64,10 @@ Use consecutive normal angles $A\epsilon,B\epsilon,C\epsilon$ and take $N_A=\cos
 
 In the actual tangent-plane limit put $R=r_0$ and let $M,U$ be the magnitudes of the net meridian and angular displacements divided by $\epsilon$. Then
 $$
-\begin{aligned}
-M&=|A\cos\theta+C\sin\theta|/\sqrt2,\\
+\begin{aligned} M&=|A\cos\theta+C\sin\theta|/\sqrt2,\\
 U&=R\sqrt{B^2+(C\cos\theta-A\sin\theta)^2},\\
 T&=\sqrt{A^2\cos^2\theta/2+R^2A^2\sin^2\theta}
-   +RB+\sqrt{C^2\sin^2\theta/2+R^2C^2\cos^2\theta}.
-\end{aligned}
+   +RB+\sqrt{C^2\sin^2\theta/2+R^2C^2\cos^2\theta}. \end{aligned}
 $$
 Here $T$ is the limiting three-leg intrinsic length sum divided by $\epsilon$.
 
