@@ -582,6 +582,61 @@ For the oriented pair, concatenate the two vectors and allow raw reports in $\ma
 
 For an actual zero preparation, sample one ordinate with analytic multiplicity in a finite height window and read a depth-one or depth-two six-prime word, according to the hypothesis. Reuse that word for both input preparations. Applying the classical RH theorem, the [finite-window word law](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window) places each word distribution within $O(1/H+1/\log T)$ in total variation of its uniform model, for window bandwidth $H$. The readout and any common allowable error channel contract total variation. Consequently the optimal equal-prior success, including its worst-case value under an error budget, differs from the uniform model by the same order.
 
+## Split fraction, bending energy, and endpoint phase {#ou-s-arc-area-and-endpoint-phase-derivation}
+
+`MODEL` In a disk of radius $R$, split the horizontal diameter in the proportions $p,1-p$ with $0<p<1$. Draw one semicircle above the first segment and another below the second. Compare the resulting S-arc with the entire upper semicircle, traversing both at the same planar speed.
+
+`ARGUED` Area and curvature distinguish the splits. The upper region occupies half the disk less the first semicircular area plus the second, a fraction $1-p$ of the disk. The lower region occupies the fraction $p$. Equal areas therefore select $p=1/2$ uniquely. An alternative reading is the bending energy $E=\int\kappa_g^2\,ds$. On a semicircle its value is $\pi$ divided by the radius. Relative to the outer semicircle, the total for the two portions has ratio
+
+$$
+\frac{E_{\rm S}}{E_{\rm outer}}=\frac1p+\frac1{1-p}=\frac1{p(1-p)}\ge4.
+$$
+
+Equality occurs only at the symmetric split. This dimensionless formula relates the bending energy directly to the measured area fraction. Predicting a physical clock that also responds to acceleration or bending energy requires a coupling law for that response.
+
+`MODEL` The Hopf transport in §38.18 of *Quantum Geometry* gives another way to read the dividing point of the constant-speed S-arc. In its complex position chart take the outer radius $R>0$, and split the diameter into the fractions $p,1-p$ with $0<p<1$. Use the upper semicircle first and the lower one second. Both routes have the same length. With the connection $A=\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$, write $e^{-i\Phi_R(p)}$ for the horizontal phase of the S-arc relative to the upper outer semicircle.
+
+`ARGUED` On the real diameter $A=0$. On the upper boundary put $z=c+r e^{i\theta}$ for $0\le\theta\le\pi$. There $A=(r^2+cr\cos\theta)\,d\theta/(1+c^2+r^2+2cr\cos\theta)$. Integrating gives the following expression. The positive half-disk flux for a disk of real center $c$ and radius $r$ is
+
+$$
+J(c,r)=\frac{\pi}{2}\left[1-\frac{1+c^2-r^2}{\sqrt{(1+c^2+r^2)^2-4c^2r^2}}\right].
+$$
+
+`ARGUED` Then $\Phi_R(p)=J(0,R)-J((1-p)R,pR)+J(pR,(1-p)R)$. As $p$ increases, the first inner disk grows and the second shrinks. Since $dA=2\,dx\,dy/(1+|z|^2)^2$ is positive, the phase angle decreases strictly from $2\pi R^2/(1+R^2)$ to zero.
+
+`ARGUED` At the Cayley radius $R=1$ [@thm-ou-ch03-imported-rh], let both base paths traverse the radial length element $w(|z|^2)|dz|$ at the same fixed speed. Write $x=(1-2p)^2$ and let $H(x)$ denote the normalized time of the inner route. The outer route has normalized time $w(1)$. Equal times for every split characterize a constant density. One symmetric split can miss a varying density. [Reconstructing the clock from all split times, with error bounds](#ou-split-scan-radial-clock-inversion-derivation)
+
+The standard Hopf connection still supplies an independent fiber phase. For an interior split $0<p<1$, if the left frame is fixed and compensation uses native pure-right words after timing, equality of the oriented two-axis endpoint readings requires $\Phi_1(p)$ to be an integer multiple of $\pi/2$. Strict phase monotonicity selects exactly $p=1/2$. Thus equality of both clocks and frames additionally requires $H(0)=w(1)$. The radial sphere clock $w(y)=c/(1+y)$ gives $H(0)/w(1)=\sqrt2$, whereas the constant planar-speed clock gives one. These comparisons use a known speed, a shared initial phase and fixed endpoint frames. The complete split scan reconstructs the radial length density. [Radial sphere clock and phase calibration](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)
+
+**When are the two equal-duration routes equivalent in the endpoint readings?** `MODEL` Take the symmetric S split $p=1/2$. The two inner-disk contributions cancel in the formula above, leaving $\Phi=\pi R^2/(1+R^2)$. Starting with the same fiber phase, if the horizontal lift of the outer semicircle arrives at $q_{\rm out}$, the S-arc lift arrives at $q_{\rm out}e^{-i\Phi}$. With the planar arclength clock and a shared constant speed, both arrive at the same time. Apply the same left calibration at the endpoint to send the outer lift to a known $q_*$ and preserve the right phase difference. Choose $R_{q_*}i$ with positive, distinct coordinate magnitudes and use the [four gate readings at three equally spaced phases](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification). Quaternion conjugation doubles the spinor phase angle, so the two common phases differ by $-2\Phi$. Use a shared clock origin and starting phase, or compensate for a known relative difference.
+
+`ARGUED` Allow a different unknown Hurwitz gate on each route. The exact endpoint readings can coincide exactly at $R=1$. At that radius $-2\Phi=-\pi$, and a right factor $B$ on the outer route can be matched by $Bi$ on the S route. For finite positive $R$ the phase satisfies $0<\Phi<\pi$, so a zero phase difference cannot occur. With the same gate on both routes, the exact records differ at every finite positive radius. The comparison uses the equal duration, the common endpoint Hopf fiber and the specified readings.
+
+`MODEL` Impose an axial phase $v$ at the endpoint. In the canonical frame $Q=(1+j)/\sqrt2$ at $R=1$, native gate words compensate every quarter turn. Use an angular comparator that measures projective spinor distance to the reference after the best native bilateral gate correction. Its reading is $r=d(v,(\pi/2)\mathbb Z)$. Both $v=\pi/24$ and $v=\pi/12$ pass a fixed tolerance of $\pi/8$. Now draw $\Theta\in(0,\pi)$ independently on each trial with density $\tfrac12\sin\theta$ and set the tolerance to $\Theta/4$.
+
+`ARGUED` The probability of exceeding it is $\Pr(\Theta<4r)=(1-\cos 4v)/2$. The two inputs give probabilities $(2-\sqrt3)/4$ and $1/4$, respectively. If each trial independently resamples the height $|\Gamma|$, sets $v=s|\Gamma|$, and draws its tolerance independently of the height, trial averages estimate the mean cosine $\mathbb E\cos(4s|\Gamma|)$ at delay $s$. For the Poisson preparation the zero clock supplies the sampling weights. [Angular-tolerance calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7274428106)
+
+`ARGUED` With $x=R_{q_*}i$, set $\mu=\min_j|x_j|$, $\eta=\min_{j\ne k}\bigl||x_j|-|x_k|\bigr|$ and $m=\sqrt{1-\max_j|x_j|^2}$. The [three-phase protocol](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification) gives the imbalance gap bound $c=\min(\mu,\eta,\sqrt{3/2}\,m)$ between distinct gate classes. With gates allowed to differ, any records from different routes are separated by at least
+$$
+\min\bigl(c,\,\sqrt3\,m\min(|\sin\Phi|,|\cos\Phi|)\bigr).
+$$
+Different gate classes are separated by $c$. Within one class the phase difference is $-2\Phi$ or $-2\Phi+\pi$. A total memory-fraction error per reading below one quarter of the lower bound suffices to distinguish the routes. Near $R=1$, the leading term of $|\cos\Phi|$ is $\pi|R-1|/2$. Using the same gate or its compensating right half-turn gives the upper bound $2\min(|\sin\Phi|,|\cos\Phi|)$, so the ideal separation tends to zero in proportion to the radius error. If the radius is assigned by the Cayley calibration $R=|(\rho-1)/\rho|$, classical RH puts every nontrivial zeta zero at this coincidence.
+
+## Recovering a radial clock from S-arc split times {#ou-split-scan-radial-clock-inversion-derivation}
+
+`ARGUED` At the Cayley radius $R=1$ supplied by the critical-line theorem [@thm-ou-ch03-imported-rh], keep the centre and diameter fixed and scan the split fraction $p$ to test the radial length density. Let the length element be $w(|z|^2)|dz|$, with $w>0$ continuous, and let both horizontal lifts traverse their base paths at the same constant physical speed $0<v<1$. In a static product spacetime the outer coordinate time is $\pi w(1)/v$, and its proper time is the coordinate time multiplied by $\sqrt{1-v^2}$. Set $x=(1-2p)^2$. The inner coordinate time multiplied by $v/\pi$ is
+
+$$
+H(x)=\frac1\pi\int_x^1\frac{w(y)}{\sqrt{(y-x)(1-y)}}\,dy .
+$$
+
+On the two inner semicircles the squared radii have the forms $p^2+(1-p)^2\pm2p(1-p)\cos\theta$. Integrating over a half revolution gives the same value for both signs and yields this formula. The kernel integrates to one, with $H(1)=w(1)$ by continuity. Equality of both endpoint clocks requires exactly $H(x)=w(1)$. This holds for every split precisely when $w$ is constant. Indeed, exchange the two integrals and use $\int_x^y dt/\sqrt{(t-x)(y-t)}=\pi$ to obtain
+
+$$
+\int_x^1\frac{H(t)}{\sqrt{t-x}}\,dt=\int_x^1\frac{w(y)}{\sqrt{1-y}}\,dy .
+$$
+
+Differentiation of the right-hand side uniquely determines $w$. A single symmetric split can miss a nonconstant clock. For $w(y)=3/4+5y/4-y^2$, we have $H(0)=H(1)=1$ but $H(1/4)=137/128$. If the difference of two candidate densities has Lipschitz constant at most $M$ and the normalized timing curves differ by at most $\epsilon$ in the supremum norm, then $\|w_1-w_2\|_\infty\le Mh+4\epsilon/\sqrt h$ for $0<h\le1$. Subtract the displayed identity at points separated by $h$ and divide by the integrated weight on that interval. The resulting weighted mean has error at most $4\epsilon/\sqrt h$ and differs by at most $Mh$ from the true value at any point in the interval. For fixed $M>0$ the error order $\epsilon^{2/3}$ is optimal. The density $1+M(1-y)^n/n$ shares the constant clock’s outer time. Its maximum density difference is $M/n$ and its maximum timing-curve difference is $M\binom{2n}{n}/(n4^n)$.
 ## The tangent minimax problem for five and six short right-joined legs {#ou-geodesic-short-chain-minimax-proof}
 
 `MODEL` Take $m=5$ or $6$ selected round legs of common angle $\alpha$ on the unit $S^3$, with exact right turns and successive acute lifts $q_0,\ldots,q_m$. Let $\delta_m(\alpha)$ be the least possible maximum absolute difference between the absolute endpoint overlap of a contiguous subpath and the product of its adjacent overlaps. Put $h=2\sin(\alpha/2)$. `ARGUED` The tangent reduction gives the short-angle law below, and the five-leg constant follows from a construction and a matching analytic lower bound. `CERT` The sharp six-leg value also uses a root bracket, a global box covering, and interval bounds for derivative signs.
