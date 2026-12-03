@@ -352,6 +352,20 @@ Use these coordinates as an exact auxiliary record in the [repeated-corner exper
 
 In the three-port experiment, $\lambda$ is the calibrated probability of sampling the marker. Frozen classical RH puts the phase $(\rho-1)/\rho$ on the unit circle for actual nontrivial zeta zeros, supplying the conjugate-paired probe calibration. When the branch bit is retained, keeping every address error probability at most $5\%$ costs $\Theta(n^3/\lambda)$ independent preparations with $(w,x)$ and $\Theta(n/\lambda)$ with $(y,z)$. Both counts include all branches. Obtaining the exact auxiliary quaternion coordinates has a separate cost. [All six cuts, one-sided series boundaries and sampling bounds](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7380839682)
 
+<a id="ou-midpoint-auxiliary-error"></a>
+
+**How accurate must the auxiliary coordinates be?** `MODEL / ARGUED` Use $v=(1,2,4,17)$ to read the final gate’s signed $(y,z)$ coordinates. Each reported component may differ from its true value by up to $\eta$ on the raw integer scale, and the discrepancy can persist. Two gate outputs admit a common report when their maximum coordinate difference is at most $2\eta$. Addresses `301` and `332` give $(-7,-6)$ and $(-6,-7)$. At $\eta=1/2$ both can first report $(-6.5,-6.5)$. Their transverse proportions are both $3/7$, so distinguishing them then requires resolving the smaller axial difference.
+
+Write $n=3h$ for $h\ge1$ known `000` prefix frames. The table gives the critical geometric coordinate-error radius. Errors strictly below the radius allow unique decoding. At equality a common midpoint reading is possible.
+
+| Auxiliary error | Critical geometric error radius |
+| --- | --- |
+| $0\le\eta<1/2$ | $1/(8n+9)$ |
+| $1/2\le\eta<15/2$ | $2/649$ at the first frame and $7/[2(7n+9)(7n+10)]$ from the second frame onward |
+| $\eta\ge15/2$ | $1/[(6n+7)(4n+5)]$ |
+
+Permuting the probe coordinates can move the threshold. Among the $2304$ oriented integer probes of squared norm $310$ that execute every gate and realize every cut’s maximal partition, $v=(1,16,7,2)$ retains first-order resolution for $\eta<2$. At equality, `000` and `303` can already report the same coordinate pair. With the three-port branch bit retained, the worst-case number of independent preparations changes from $\Theta(n/\lambda)$ to $\Theta(n^3/\lambda)$, with the conjugate-zero calibration of $\lambda$ defined above. These counts include every three-port preparation. The instrument must separately guarantee the stated accuracy of the auxiliary coordinates. [All-depth certificate and equal-norm enumeration](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7381543765)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **With only the full endpoint available, what is the smallest average error in judging one traversal versus two?** `MODEL / ARGUED` Give each length probability $1/2$ and, conditional on length, sample gates independently and uniformly. The observer is given the complete endpoint operator, with a choice of retaining its global sign. The [ten two-step realizations of each gate](#mirror-arc-octant-each-gate-ten-two-step-words) give the following optimal error probabilities.
