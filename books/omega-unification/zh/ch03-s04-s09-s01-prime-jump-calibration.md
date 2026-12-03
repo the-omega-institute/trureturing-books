@@ -402,6 +402,16 @@ $$
 
 平方根阶可达到。取 $2m+1$ 个点 $jY/(2m)$。第一群在两个端点各放质量 $1/(2m)$，在各偶数内部点放 $1/m$。第二群在各奇数点放 $1/m$。相邻区间的累计概率差交替取 $\pm1/(2m)$，所以运输距离为 $Y/(2m)$，而 $\|H_1-H_2\|_\infty=Y/(4m^2)$。由上式，两条均值曲线的差至多为 $(1+BY)Y/(4m^2)$。对任意钟群采用同一误差界时，因此无法把指数提高到 $1/2$ 以上。
 
+### 偏移密度要多光滑，其上尾才能识别它？ {#ou-prime-clock-tail-holder}
+
+**MODEL / ARGUED。** 固定 $0<w<v=1-w$。独立抽取均匀分布于 $[0,1)$ 的 $X,Y$ 以及具有待识别分布的圆周偏移 $D$。参考固定，当 $S=wX+vY-\{X+Y+D\}\ge v$ 时记录其精确值，低于阈值只记一个删失符号。设 $\log w/\log v$ 无理，记 $\delta=v-w$，令 $\kappa\in(0,1)$ 满足 $w^{-\kappa}-v^{-\kappa}=\delta$。在圆周 Hölder 类 $C^\alpha$ 的密度中，$0<\alpha\le1$，观测律恰在 $\alpha\ge\kappa$ 时能区分该类中全部偏移律。原生权重 $w=2-\log_2 3$ 给出 $\kappa\simeq0.37851208$。该结论使用精确的删失分布。[光滑度阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+对同观测的两个密度取差 $g$，置 $r=w/v$，取 $H''=g$。在 $0<t<w$ 时，$1-t$ 处的上尾密度差为 $H(t)/(wv)-vH(t/v)/(w\delta)+wH(t/w)/(v\delta)$。令 $t=wx$ 后求两次导数，得到 $g(x)=g(rx)-\delta g(wx)$ 和 $g(0)=0$。若 $\alpha>\kappa$，$|g(x)|/x^\alpha$ 的上确界受因子 $r^\alpha+\delta w^\alpha<1$ 压缩，故 $g=0$。若 $\alpha<\kappa$，$v^q-w^q=\delta$ 有无穷多个复根满足 $\Re q<-\alpha$。各模态 $(x^{2-q})''$ 的实部属于 $C^\alpha$ 且上尾输出为零。施加两个线性条件，可取非零组合，其积分与接缝值均为零。以小系数正负扰动均匀密度即得严格正的同观测偏移律。[上尾三角形与复根](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662) · [每个低于阈值的指数都有反例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+在端点处，$p=r^\kappa$ 满足 $p+\delta w^\kappa=1$。令 $A=-\log r$、$B=-\log w$，并在 $u\ge0$ 上置 $h(u)=e^{\kappa u}g(e^{-u})$。有界连续函数 $(-1)^jh(u)$ 对步长 $(A,0),(B,1)$、概率 $p,1-p$ 的随机游走调和，第二个坐标按模二相加。两种首步各接 $n$ 步所得的平均值之差，绝对值至多为 $2\|h\|_\infty$ 乘以二项分布的最大点概率，后者趋于零。因此 $A$ 是 $h$ 的周期，$B$ 是反周期。作周期延拓后，$A$ 与 $2B$ 生成稠密子群。连续性使 $h$ 为常数，反周期使该常数为零。[端点证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+在 $\alpha=\kappa$ 时，精确识别与临界 Hölder 范数下的不稳定性同时成立。对输入密度 $f$，若 $Y(t)$ 是 $S=1-t$ 处的密度，则 $vw\delta\,Y''(wx)=Lf(x)=f(x)-f(rx)+\delta f(wx)$。在这一求导观测的值域上，从区间 $C^\kappa$ 到圆周 $C^\kappa$ 的逆算子无界。取任何大于 $\|1\|_{C^\kappa}$ 的范数上界，均能在该约束内取两列严格正的密度，其间距保持正下界，而求导观测相互逼近。实际上，$L(x^{\kappa+iT})=m(T)x^{\kappa+iT}$，其中 $m(T)=1-pr^{iT}+(1-p)w^{iT}$。取 $r^{iT}\to1$、$w^{iT}\to-1$ 的一列频率，则 $m(T)$ 与 $m(3T)$ 同时趋于零。取两个频率的线性组合可使积分为零且接缝值一致。高于临界点时，因子 $r^\alpha+\delta w^\alpha<1$ 给出相应 Hölder 范数下的有界逆估计。[临界不稳定性与归一化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362697028)
+
 ### 两段门路径上的共用与切换 {#jump-clock-switch-two-legs}
 
 [两段钟率实验与推导](ch03-s04-s09-two-leg-clock-sharing.md)
