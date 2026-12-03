@@ -880,6 +880,12 @@ $$
 
 取[佩尔地址](#mirror-arc-octant-pell-arc-clock-resolution) $N^2-2K^2=1$、$K\ge0$。此时 $\theta=\pi/4+\tfrac12\arcsin(N^{-2})$。实相角 $\beta_B=\pi-2\sqrt2\,\theta/\sin\theta$ 在 $\theta=\pi/4$ 取零，并且 $2\sqrt2\,\theta/\sin\theta$ 在该点的导数为 $4-\pi$。故 $N^2\beta_B\to-(4-\pi)/2$，同时 $N^2(T_B/T_S-1)\to2/\pi$。因此同一对实走弧线的时钟比趋于一，两路贝里相位的圆周距离却趋于 $\pi$。例如 $N=17$ 时，读者只需将 $\theta=\pi/4+\arcsin(1/289)/2$ 代入上式，就能在同一次路径选择下复算两个读数。这个实验采用给定的霍普夫相位联络与恒角速率。
 
+<a id="mirror-arc-octant-clock-phase-resolution-readout"></a>
+
+**观察者读到的偏差究竟按 $N^{-2}$ 还是 $N^{-4}$ 衰减？** `MODEL / ARGUED` 在[同路径相位实验](#mirror-arc-octant-same-arcs-phase-clock)中，令 $c=(4-\pi)/2$。佩尔输入上四段弧的微小几何相位为 $\beta_N=-c/N^2+o(N^{-2})$，两段弧的相位恒为半转。假定两臂到达同一时空波包模式、等幅平衡、可相干叠加，并允许在读出端加入已知相位 $\delta$。一次实验的和端口概率是 $p_\delta=(1-\cos(\beta_N+\delta))/2$。取 $\delta=0$ 时，该端口在零偏差参考上全暗，$N^4p_0\to c^2/4$。取 $\delta=\pi/2$ 时，$N^2(p_{\pi/2}-1/2)\to-c/2$。同一条路径因探测相位的选择而显出不同阶数；正交相位读数还保留了偏差的正负号。
+
+在理想独立重复实验中，以全暗参考为零假设，报告“至少探到一次”可保持零误报。备择地址 $N$ 下，该事件在 $n$ 次后的概率是 $1-(1-p_0)^n$。要达到固定检出概率 $s\in(0,1)$，最小次数为 $\lceil\log(1-s)/\log(1-p_0)\rceil$，除以 $N^4$ 后趋于 $4\log(1/(1-s))/c^2$。若接口允许[同一模态的相干多轮拼接](#mirror-arc-octant-phase-reset-depth-pell)，选择最接近 $\pi/|\beta_N|$ 的奇数 $m$，则 $m\sim\pi N^2/c$，且 $m\beta_N\to-\pi$。奇数深度上的零偏差参考仍是暗端口，而备择输入的和端口概率趋于一。这里分别计数独立制备次数与一次相干保持期间的路线遍历次数。探测器暗计数、相干性衰减或未补偿的波包到达时差均需要另设模型。
+
 <a id="mirror-arc-octant-shortest-arc-transcendental-phase-match"></a>
 
 **最短弧的两种贝里输运能在哪里完全吻合，该输入能否用代数坐标精确制备？** `MODEL / ARGUED` 对[同一条实际弧上的时钟与输运](#mirror-arc-octant-same-arcs-phase-clock)，相位相同等价于 $2\sqrt2\,\theta/\sin\theta$ 是 $2\pi$ 的整数倍。该函数在 $[\pi/4,3\pi/4]$ 的端点取值 $\pi,3\pi$，严格递增，因为 $\sin\theta-\theta\cos\theta$ 从 $\theta=0$ 开始具有正导数 $\theta\sin\theta$（在该正角范围内）。故相位完全吻合只在唯一的角度 $\theta_0$ 发生，满足 $\sin\theta_0=\sqrt2\,\theta_0/\pi$。连续实输入可以取遍 $H=(B+B^\mathsf{t})/2$ 的整个瑞利商区间，故这个角度确有实输入实现。二分计算给出 $\theta_0\approx2.01031143$、$\cos\theta_0\approx-0.42550071$，两路此时的耗时比约为 $2.55960801$。
