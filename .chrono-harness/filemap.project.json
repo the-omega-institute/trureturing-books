@@ -1385,6 +1385,7 @@
     {"path": "books/quantum-geometry/replay/chordal-separator-bound.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/replay/cubic-path-quaternion-bound.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/replay/dimer-gap-certificate.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/quantum-geometry/replay/l1-jung-five-six-certificate.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/replay/quaternion-k4-fit-certificate.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/replay/rauzy-entropy-phases.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/replay/rauzy-entropy-subleading.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},

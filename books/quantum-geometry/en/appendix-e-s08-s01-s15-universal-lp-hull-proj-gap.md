@@ -280,16 +280,40 @@ $$
 2\,\frac{n-k}{k}\sum_{a}\varphi_a(c_a)\le\Bigl(n-k+\frac{k^2}{2}\Bigr)M .
 $$
 
-Now take the rows $h_a$ of the Hadamard matrix of order $N$ above and put $k=N$, $c_a=h_a/N$ and $\varphi_a=h_a$. All pairwise $\ell_1$ distances equal $1$, every column sums to zero, $\varphi_a$ has $\ell_\infty$ norm $1$, and $\varphi_a(c_a)=(N-1)/N$. Letting $n\to\infty$ gives $\kappa_d\ge2(N-1)/N$ for $d\ge N-1$. For $N=4$ and $n=104$ the same construction gives the lower bound $75/53$, which is verified in Lean; see [@thm-appe-chordal-exact-l1-path104].
+Now take the rows $h_a$ of the Hadamard matrix of order $N$ above and put $k=N$, $c_a=h_a/N$ and $\varphi_a=h_a$. All pairwise $\ell_1$ distances equal $1$, every column sums to zero, $\varphi_a$ has $\ell_\infty$ norm $1$, and $\varphi_a(c_a)=(N-1)/N$. Letting $n\to\infty$ gives $\kappa_d\ge2(N-1)/N$ for $d\ge N-1$. For $N=12$ and $N=20$ use the Paley matrix: $q=N-1$ is a prime congruent to $3$ modulo $4$, $\chi$ is the Legendre symbol modulo $q$, the first row consists of ones, the remaining entries of the first column are $-1$, and the remaining $q\times q$ block has diagonal entries $1$ and $(i,j)$ entry $\chi(j-i)$; for $q=11,19$ the pairwise orthogonality of the rows can be checked directly. For $N=4$ and $n=104$ the same construction gives the lower bound $75/53$, which is verified in Lean; see [@thm-appe-chordal-exact-l1-path104].
 
 | $d$ | $N$ | Lower bound for $\kappa_d$ | Upper bound $A_d$ for $\kappa_d$ |
 |---|---|---|---|
 | $3,4$ | $4$ | $3/2$ | $A_3=A_4=3/2$ |
 | $5,6$ | $4$ | $3/2$ | $A_5=A_6=15/8$ |
-| $7$ to $14$ | $8$ | $7/4$ | $A_7=35/16$ to $A_{14}=3003/1024$ |
-| $15$ to $22$ | $16$ | $15/8$ | $A_{15}=6435/2048$ to $A_{22}=969969/262144$ |
+| $7$ to $10$ | $8$ | $7/4$ | $A_7=35/16$ to $A_{10}=315/128$ |
+| $11$ to $14$ | $12$ | $11/6$ | $A_{11}=693/256$ to $A_{14}=3003/1024$ |
+| $15$ to $18$ | $16$ | $15/8$ | $A_{15}=6435/2048$ to $A_{18}=109395/32768$ |
+| $19$ to $22$ | $20$ | $19/10$ | $A_{19}=230945/65536$ to $A_{22}=969969/262144$ |
 
 Hence $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$: in these two dimensions there is no strict gap at $p=1$. For $5\le d\le22$, $\kappa_d$ lies in the interval of the table, and a gap at $p=1$ exists exactly when $\kappa_d<A_d$.
+
+The lower bounds this path construction can give stop at twice the Jung constant. Write $J(E)$ for the supremum of the radii needed by clouds of diameter at most $1$ in $E$. On one side, for every $c\in E$ the identity $\sum_a\varphi_a=0$ gives $\sum_a\varphi_a(c_a)=\sum_a\varphi_a(c_a-c)\le k\max_a\|c_a-c\|$. The infimum of the right-hand side over $c\in E$ is $k$ times the radius of the cloud $\{c_a\}$, so $\tfrac2k\sum_a\varphi_a(c_a)\le2J(E)$. On the other side, take any finite cloud in $\ell_1^d$ of diameter at most $1$ and radius $R>0$. The contact certificate of [E.8.1.19.1](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap) gives affinely independent signs $s_i$, contact sites $y_i$ and positive weights $\alpha_i$ with $\sum_i\alpha_i=1$, $\sum_i\alpha_is_i=0$ and $s_i\cdot y_i=R$. The weights are the unique solution of a linear system with rational coefficients, hence rational. Let $k$ be their common denominator, repeat label $i$ exactly $k\alpha_i$ times, and for each copy put $\varphi_a=s_i$ and $c_a=y_i-\sum_j\alpha_jy_j$. Both sets of conditions hold, and $\tfrac1k\sum_a\varphi_a(c_a)=\sum_i\alpha_is_i\cdot y_i=R$. Therefore
+
+$$
+\kappa_d\ge2J(\ell_1^d),
+$$
+
+and no choice of $c_a$ and $\varphi_a$ lets the path construction give more.
+
+How far the table is from this limit depends on $J(\ell_1^d)$. The general bound $J(\ell_1^d)\le d/(d+1)$ of E.8.1.19.1 shows that the rows with $d=N-1$, that is, $d=3,7,11,15,19$, have reached it. For $d=8,9$ one has $J(\ell_1^d)=7/8$ by [@thm-appe-l1-jung-bounded-eight] and [@thm-appe-l1-jung-bounded-nine], so the limit is still $7/4$. For $d=4,5,6$ one has $J(\ell_1^d)=3/4$ and the limit is $3/2$; the argument follows.
+
+Let $d\le6$ and suppose a finite cloud of diameter at most $1$ has radius $R>3/4$. By E.8.1.19.1 every weight is at most $1-R<1/4$ and both shores of every coordinate have weight $1/2$, so each shore contains at least three labels and $n\ge6$; also $n\le d+1$. For $d=4$ this is already a contradiction. For $d=5$ one gets $n=6$, and every coordinate splits the labels three against three. For $d=6$ either the same holds, or $n=7$ and every coordinate splits the labels three against four. For any such sign pattern, if vectors $w_{ab}\in\mathbb R^d$ satisfy $w_{ab}=-w_{ba}$ and $\sum_bw_{ab}=\alpha_as_a$, then
+
+$$
+R=\sum_a\alpha_as_a\cdot y_a=\sum_{a<b}w_{ab}\cdot(y_a-y_b)\le\sum_{a<b}\|w_{ab}\|_\infty ,
+$$
+
+because $\|y_a-y_b\|_1\le1$. Up to permutations of the labels, the sign patterns whose weights are unique and all below $1/4$ form $2$ classes for $d=5$, and for $d=6$ they form $5$ classes with six labels and $9$ classes with seven labels. Every class has a family of rational vectors for which the right-hand side equals $13/18$ when $d=5$, equals $13/18$ or $3/4$ for the six-label patterns with $d=6$, and is at most $31/42$ for the seven-label patterns. This contradicts $R>3/4$, while the zero-padded Hadamard cloud of order four has radius $3/4$. The finite intersection property of closed balls and compactness extend the conclusion to bounded clouds. The replay program enumerates these sign patterns and checks every family of vectors in rational arithmetic:
+
+    python3 books/quantum-geometry/replay/l1-jung-five-six-certificate.py
+
+Thus for $3\le d\le9$ and for $d=11,15,19$ the lower bound in the table is all that the path construction can give. For $d=10$ one has $7/8\le J(\ell_1^{10})\le385/438$, see [@prob-appe-l1-jung-ten-exact], so this construction gives at most $385/219$. Raising the lower bound for $\kappa_d$ above $3/2$ at $d=5,6$ requires a different chordal graph or gain.
 :::
 
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}

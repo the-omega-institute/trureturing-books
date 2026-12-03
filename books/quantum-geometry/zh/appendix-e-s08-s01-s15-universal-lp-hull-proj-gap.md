@@ -280,16 +280,40 @@ $$
 2\,\frac{n-k}{k}\sum_{a}\varphi_a(c_a)\le\Bigl(n-k+\frac{k^2}{2}\Bigr)M .
 $$
 
-现在取上面的 $N$ 阶 Hadamard 行向量 $h_a$，令 $k=N$、$c_a=h_a/N$、$\varphi_a=h_a$。两两 $\ell_1$ 距离都是 $1$，每列之和为零，$\varphi_a$ 的 $\ell_\infty$ 范数为 $1$，且 $\varphi_a(c_a)=(N-1)/N$。令 $n\to\infty$，对 $d\ge N-1$ 得 $\kappa_d\ge2(N-1)/N$。同一构造在 $N=4$、$n=104$ 时的下界 $75/53$ 已由 Lean 验证，见 [@thm-appe-chordal-exact-l1-path104]。
+现在取上面的 $N$ 阶 Hadamard 行向量 $h_a$，令 $k=N$、$c_a=h_a/N$、$\varphi_a=h_a$。两两 $\ell_1$ 距离都是 $1$，每列之和为零，$\varphi_a$ 的 $\ell_\infty$ 范数为 $1$，且 $\varphi_a(c_a)=(N-1)/N$。令 $n\to\infty$，对 $d\ge N-1$ 得 $\kappa_d\ge2(N-1)/N$。$N=12$ 与 $N=20$ 时取 Paley 矩阵：$q=N-1$ 是模 $4$ 余 $3$ 的素数，$\chi$ 是模 $q$ 的 Legendre 符号，矩阵首行全为 $1$，首列其余各项为 $-1$，余下的 $q\times q$ 块对角线为 $1$、$(i,j)$ 项为 $\chi(j-i)$；$q=11,19$ 时各行两两正交可以直接验算。同一构造在 $N=4$、$n=104$ 时的下界 $75/53$ 已由 Lean 验证，见 [@thm-appe-chordal-exact-l1-path104]。
 
 | $d$ | $N$ | $\kappa_d$ 的下界 | $\kappa_d$ 的上界 $A_d$ |
 |---|---|---|---|
 | $3,4$ | $4$ | $3/2$ | $A_3=A_4=3/2$ |
 | $5,6$ | $4$ | $3/2$ | $A_5=A_6=15/8$ |
-| $7$ 至 $14$ | $8$ | $7/4$ | $A_7=35/16$ 至 $A_{14}=3003/1024$ |
-| $15$ 至 $22$ | $16$ | $15/8$ | $A_{15}=6435/2048$ 至 $A_{22}=969969/262144$ |
+| $7$ 至 $10$ | $8$ | $7/4$ | $A_7=35/16$ 至 $A_{10}=315/128$ |
+| $11$ 至 $14$ | $12$ | $11/6$ | $A_{11}=693/256$ 至 $A_{14}=3003/1024$ |
+| $15$ 至 $18$ | $16$ | $15/8$ | $A_{15}=6435/2048$ 至 $A_{18}=109395/32768$ |
+| $19$ 至 $22$ | $20$ | $19/10$ | $A_{19}=230945/65536$ 至 $A_{22}=969969/262144$ |
 
 所以 $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$：这两个维数在 $p=1$ 处没有严格间隙。对 $5\le d\le22$，$\kappa_d$ 落在表中的区间里，$p=1$ 处的间隙是否存在，等价于 $\kappa_d<A_d$ 是否成立。
+
+这个路径构造能给出的下界止于 Jung 常数的两倍。记 $J(E)$ 为 $E$ 中直径至多为 $1$ 的点云所需半径的上确界。一方面，对任意 $c\in E$，由 $\sum_a\varphi_a=0$ 得 $\sum_a\varphi_a(c_a)=\sum_a\varphi_a(c_a-c)\le k\max_a\|c_a-c\|$。让 $c$ 取遍 $E$，右端的下确界是 $k$ 乘以点云 $\{c_a\}$ 的半径，故 $\tfrac2k\sum_a\varphi_a(c_a)\le2J(E)$。另一方面，在 $\ell_1^d$ 中任取直径至多为 $1$、半径为 $R>0$ 的有限点云。[E.8.1.19.1](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md#sec-appe-l1-jung-exact-cube-gap) 的接触证书给出仿射无关的符号向量 $s_i$、接触点 $y_i$ 与正权重 $\alpha_i$，满足 $\sum_i\alpha_i=1$、$\sum_i\alpha_is_i=0$ 及 $s_i\cdot y_i=R$。权重是有理系数线性方程组的唯一解，因而是有理数。设 $k$ 为它们的公分母，把标签 $i$ 重复 $k\alpha_i$ 次，对每个副本令 $\varphi_a=s_i$、$c_a=y_i-\sum_j\alpha_jy_j$。两组条件都满足，且 $\tfrac1k\sum_a\varphi_a(c_a)=\sum_i\alpha_is_i\cdot y_i=R$。于是
+
+$$
+\kappa_d\ge2J(\ell_1^d),
+$$
+
+而无论怎样选取 $c_a$ 与 $\varphi_a$，路径构造都不能给出更多。
+
+表中的下界离这个极限多远，取决于 $J(\ell_1^d)$。E.8.1.19.1 的一般上界 $J(\ell_1^d)\le d/(d+1)$ 表明，$d=N-1$ 的各行，即 $d=3,7,11,15,19$，已到极限。$d=8,9$ 时 $J(\ell_1^d)=7/8$，见 [@thm-appe-l1-jung-bounded-eight] 与 [@thm-appe-l1-jung-bounded-nine]，极限仍是 $7/4$。$d=4,5,6$ 时 $J(\ell_1^d)=3/4$，极限是 $3/2$，论证如下。
+
+设 $d\le6$，而某个直径至多为 $1$ 的有限点云半径 $R>3/4$。由 E.8.1.19.1，每个权重至多为 $1-R<1/4$，每个坐标的两个符号组权重各为 $1/2$，故各含至少三枚标签，$n\ge6$；同时 $n\le d+1$。$d=4$ 时这已矛盾。$d=5$ 时 $n=6$，每个坐标都把标签三三均分。$d=6$ 时或者同样，或者 $n=7$ 且每个坐标把标签分成三与四。对任一这样的符号型，若向量 $w_{ab}\in\mathbb R^d$ 满足 $w_{ab}=-w_{ba}$ 与 $\sum_bw_{ab}=\alpha_as_a$，则
+
+$$
+R=\sum_a\alpha_as_a\cdot y_a=\sum_{a<b}w_{ab}\cdot(y_a-y_b)\le\sum_{a<b}\|w_{ab}\|_\infty ,
+$$
+
+因为 $\|y_a-y_b\|_1\le1$。按标签置换归并，权重唯一且都小于 $1/4$ 的符号型在 $d=5$ 有 $2$ 类，在 $d=6$ 有六标签的 $5$ 类与七标签的 $9$ 类。每一类都有一组有理向量，使右端在 $d=5$ 为 $13/18$，在 $d=6$ 的六标签型为 $13/18$ 或 $3/4$，在七标签型至多为 $31/42$。这与 $R>3/4$ 矛盾，而四阶 Hadamard 点云补零后半径为 $3/4$。闭球的有限交性质和紧性把结论推广到有界点云。复算程序枚举这些符号型，并用有理数核验每一组向量：
+
+    python3 books/quantum-geometry/replay/l1-jung-five-six-certificate.py
+
+所以在 $3\le d\le9$ 以及 $d=11,15,19$，表中的下界就是路径构造所能给出的全部。$d=10$ 时 $7/8\le J(\ell_1^{10})\le385/438$，见 [@prob-appe-l1-jung-ten-exact]，这一构造至多给出 $385/219$。要在 $d=5,6$ 把 $\kappa_d$ 的下界抬过 $3/2$，须换用别的弦图或增益。
 :::
 
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="较低维数的投影间隙"}
