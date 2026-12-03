@@ -58,7 +58,7 @@ $$
 
 The full-spectrum click probability per record is asymptotic to $16A\log H/H^4$. In a fixed band the quadratic cosine term gives $Vd_H^2/4$. For single-record probability $p$, the chance of missing every click in $M$ records is $(1-p)^M$. Resolving these routes depends on the spectrum the observer can prepare and the number of independent records.
 
-`MODEL` The Pell-family calculation uses an independent preparation for each record. In a different equal-leg experiment on the octant, a block of $d$ trials shares one preparation, and the detector counts clicks. Compare the direct arc $i\to k$ with the broken route $i\to j\to k$ using one fixed unit direction for both the input and detector axes. At each trial draw a fresh right rotation $B$ and relative gate $Q$ independently of the height and the other trials. Take $B$ uniform on the twelve tetrahedral rotations and independently choose $Q$ as a half-turn about $y$ or $z$ with probabilities $2/3$ and $1/3$. The left rotation is $BQ$. Set $h=\log(65/64)$. Under [the classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), draw a signed nontrivial zero ordinate with probability proportional to its analytic multiplicity times $2(\cosh h-\cos(h\gamma))/(1+\gamma^2)$. The block shares $V=(1-\cos(\gamma\log 3))/2$. Set $s=2V-1$ and use the co-mounted detector model with conditional mean operators $M_D=\operatorname{diag}(-1,s,-s)$ and $M_B=\operatorname{diag}(s,-1,-s)$. For a fixed common unit axis $w$, the click probability is one half plus half the reading $w^{\mathsf T}BQM B^{\mathsf T}w$. Uniform tetrahedral conjugation averages the reading to $\operatorname{tr}(QM)/3$. Averaging over $Q$ then gives the conditional direct and broken click probabilities $p_\pm(V)=(5\pm2V)/9$. An integer preparation also draws once per block, sampling an integer point $x^2+y^2=R^2$ with arbitrary fixed probability weights on one positive integer radius. Set $V=y^2/R^2$ and use the same Bernoulli response functions. [Common detector axis and gate distribution](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291281377)
+`MODEL` The Pell-family calculation uses an independent preparation for each record. In a different equal-leg experiment on the octant, a block of $d$ trials shares one preparation, and the detector counts clicks. Compare the direct arc $i\to k$ with the broken route $i\to j\to k$ using one fixed unit direction for both the input and detector axes. At each trial draw a fresh right rotation $B$ and relative gate $Q$ independently of the height and the other trials. Take $B$ uniform on the twelve tetrahedral rotations and independently choose $Q$ as a half-turn about $y$ or $z$ with probabilities $2/3$ and $1/3$. The left rotation is $BQ$. Set $h=\log(65/64)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives each nontrivial zero the form $1/2+i\gamma$. Draw a signed ordinate with probability proportional to its analytic multiplicity times $2(\cosh h-\cos(h\gamma))/(1+\gamma^2)$. The block shares $V=(1-\cos(\gamma\log 3))/2$. Set $s=2V-1$ and use the co-mounted detector model with conditional mean operators $M_D=\operatorname{diag}(-1,s,-s)$ and $M_B=\operatorname{diag}(s,-1,-s)$. For a fixed common unit axis $w$, the click probability is one half plus half the reading $w^{\mathsf T}BQM B^{\mathsf T}w$. Uniform tetrahedral conjugation averages the reading to $\operatorname{tr}(QM)/3$. Averaging over $Q$ then gives the conditional direct and broken click probabilities $p_\pm(V)=(5\pm2V)/9$. An integer preparation also draws once per block, sampling an integer point $x^2+y^2=R^2$ with arbitrary fixed probability weights on one positive integer radius. Set $V=y^2/R^2$ and use the same Bernoulli response functions. [Common detector axis and gate distribution](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291281377)
 
 `ARGUED` Write $C$ for the number of clicks in the $d$ trials and $(n)_k=n(n-1)\cdots(n-k+1)$. Conditional independence gives $\mathbb E[(C)_k]/(d)_k=\mathbb E[p_\pm(V)^k]$ for $1\le k\le d$. The factorial moments determine a count law supported on $0,\ldots,d$, and both affine click functions have nonzero slope. An integer preparation weighted for this fixed population therefore matches all count probabilities on one route exactly when the two laws of $V$ agree through degree $d$. The same weights then work on the other route.
 
@@ -150,6 +150,28 @@ In the order direct, two-leg, relative, a $1$ marks the existence of a rational 
 
 The endpoint inner product $K=2R-1$ for the same unit tangent probe transported along the two routes cannot distinguish all lift patterns. Take $(s,t)=(1/4,1/4)$ and $(1/2,1/8)$. Both have $st=1/16$, giving $R=256/257$ and $K=255/257$. Substitution gives $(D,F)=(257/289,256/289)$ and $(257/325,256/325)$, respectively. The latter two fractions are reduced and their denominator $325$ is nonsquare, so the second sample has pattern `000`. [Proof of the equal-leg classification and equal-reading counterexample](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312482137)
 
+### Recovering orthogonality from four endpoint overlaps {#ou-four-overlap-tangent-comparison}
+
+Take short geodesic legs on the unit sphere $S^3$. Write $\alpha_i\in(0,\pi/2)$ for the $i$th length, $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, and $F_{pq}=\langle q_{p-1},q_q\rangle$ for the signed real endpoint overlap across legs $p$ through $q$. An empty interval has overlap one. The incoming tangent $v_p=(c_pq_p-q_{p-1})/s_p$ and the outgoing tangent $w_q=(q_q-c_qq_{q-1})/s_q$ are compared in the common ambient $\mathbb R^4$.
+
+**Calculation.** Expanding the inner product of these tangents gives
+
+$$
+-s_ps_q\langle v_p,w_q\rangle=F_{pq}-c_pF_{p+1,q}-c_qF_{p,q-1}+c_pc_qF_{p+1,q-1}.
+$$
+
+The cosine products give zero in the same four-term expression. Substituting in order of increasing interval length shows that every endpoint overlap equals its product of leg cosines exactly when all these tangent readings vanish for $p<q$. If the total route is shorter than $\pi/2$, the direct overlaps are positive. The condition then gives equality of the direct and segmented unit logarithmic clock $T(P)=-\log P$ on each interval.
+
+For adjacent legs the formula reduces to $F_{p,p+1}-c_pc_{p+1}=-s_ps_{p+1}\langle v_p,w_{p+1}\rangle$, the right-angle test at one join. If both local turns of a three-leg route are right, $\langle v_1,w_3\rangle$ remains to be tested. Write $u_i$ for the directions transported back along the prefix to the same initial frame. The second leg's rotation fixes $u_3$, so the third defect is exactly $-s_1s_3\,u_1\cdot u_3$. For two legs each of length $\pi/3$, tangent products $0$ and $2/3$ give signed direct overlaps $+1/4$ and $-1/4$. The routes have the same absolute overlap and projective clock. Distinguishing the tangent products requires a sign reference.
+
+These formulas quantify the precision of the test. Suppose the leg lengths are calibrated and each endpoint overlap used in a reading may independently err by up to $\delta$. If all four entries carry error, the worst error of the recovered tangent product is
+
+$$
+\frac{(1+c_p)(1+c_q)}{s_ps_q}\,\delta .
+$$
+
+The bound is attained by aligning the signs of the errors with the four coefficients. Drop the contributions of calibrated adjacent overlaps and empty intervals. Two legs give the factor $1/(s_ps_q)$, three give $(1+c_p+c_q)/(s_ps_q)$, and four or more give the displayed factor. For actual zeros on the line given by [the critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), if height $\gamma_i>0$ supplies the Cayley leg angle $\alpha_i=2\arctan(1/(2\gamma_i))$, the three factors are asymptotic to $1$, $3$, and $4$ times $\gamma_p\gamma_q$, respectively, as both endpoint heights grow. If the perturbed overlaps must themselves come from a second route, its Gram matrix imposes further constraints on the feasible errors.
+
 ## Repeating and reordering loops at fixed elapsed time {#ou-native-repeated-corner-orders}
 
 Use the [two native right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order) based at the same point. Each of $A,B$ takes time $4\tau$.
@@ -196,34 +218,6 @@ $$
 With the positive-real-part lifts their signs are $+,+,+,-$. Every $e_g$ occurs an even number of times in the product, which therefore reads $-1$ under every fixed address calibration. Four is the smallest possible number of comparisons exhibiting this negative product. Each comparison depends on an odd number of address signs with odd multiplicity, so a calibration-independent product requires an even number of comparisons. A negative product of two would require one repeated gate and one pair of distinct gates. Their odd-multiplicity address sets have sizes one and three, so cannot cancel.
 
 `ARGUED / CERT` Among all $640$ ordered comparisons at least $64$ read negative. The original positive-real-part calibration uniquely attains this number. Reverse a canonically positive comparison $[a,b\to c]$ to obtain $[b,a\to d]$. The three calibrated signs for $[a,b\to c],[d,c\to a],[b,a\to d]$ have product $e_a$. The counts are reproducible in integers. Represent each trigram by $(1,\pm1,\pm1,\pm1)$, multiply two such quaternions and divide by two to get the doubled coordinates of their product. Compare both doubled factors to the target and retain the $576$ ordered pairs for which both match. Reversing each retained pair gives $d$, and $[d,c\to a]$ has positive canonical sign in every case. Among the resulting $576$ triples of comparisons, each $a$ starts nine triples and each positive comparison occurs three times as a member. Flipping $t$ addresses makes $9t$ triple products negative, requiring at least $3t$ distinct negative readings among those comparisons. Of the $64$ repeated-gate comparisons with distinct targets, $64-t$ still read negative. The total is at least $64+2t$. These counts test coherent gate transport. The clock on a native right-angle arc is determined separately by its path.
-
-<a id="ou-native-balanced-chiral-orders"></a>
-
-**How can a lift sign be tested when every gate carries an arbitrary phase?** `MODEL` In the [four lift comparisons](#ou-native-lift-compilation-signs), let address $g$ also multiply the amplitude in one chiral spin channel by $e^{i\phi_g}$. With each two-gate amplitude divided by its single-gate reference, the four extra phase factors multiply to $e^{2i(\phi_1+\phi_{14})}$. Taking only $\phi_1=\pi/2$ changes the fourfold product from negative to positive. An experiment can cancel these phases by executing the same three addresses once in each arm, with the same scalar phase at the two occurrences of each address.
-
-`CERT` Use addresses $1,14,33$, each with equal left and right trigrams. The doubled rotor coordinates are $(1,-1,-1,-1),(1,1,-1,-1),(1,-1,1,-1)$, respectively. In chronological order, $(14,1,33)$ gives the same product $U=(1-i-j+k)/2$ on the left and right. The reverse order $(33,1,14)$ gives $-U$ on both sides. Both arms send every quaternion input to $Uq\bar U$, and their relative transport in either chiral spin channel is $-I$. Equal address counts in both arms cancel every $\phi_g$ exactly. Three gates are the shortest such order comparison. For two gates the only change of order swaps $A,B$. Opposite lifts would require $BA=-AB$, giving $BAB^{-1}=-A$, whereas quaternion conjugation preserves the real part and every native trigram $A$ has real part $1/2$.
-
-`ARGUED` With an unpolarized chiral input, let $W$ be the relative $SU(2)$ transport after the common gate phases cancel. The real number $r=\operatorname{tr}(W)/2$ determines the interference signal. If each of the six gate occurrences has rotor angle error at most $\epsilon$ on the unit $S^3$, invariance of distance under multiplication puts $W$ within $6\epsilon$ of $-I$. Thus $r\le-\cos(6\epsilon)$ for $6\epsilon<\pi/2$. Two reference settings a known $\pi/2$ apart give the two fringe quadratures, with complex reading $Z=Ve^{i\delta}r$ and visibility $V>0$. A control with identical transport in its arms gives $Z_0=V_0e^{i\delta_0}$, $V_0>0$. If the offsets are stable across the quadrature exposures and the circular drift between test and control is at most $\eta<\pi/2$, then
-$$
-\operatorname{Re}(Z\bar Z_0)\le -VV_0\cos(6\epsilon)\cos\eta .
-$$
-For example, $\epsilon=\pi/36$ and $\eta=\pi/6$ give the upper bound $-3VV_0/4$. The comparison tolerates an unknown common phase origin. If the test and control offsets can drift independently without a bound, shifting the test offset by $\pi$ produces the same reading as reversing the chiral sign.
-
-<a id="ou-native-identical-short-state-arcs"></a>
-
-**Can an extra cut on an arbitrarily short state arc reveal a gate lift sign?** `MODEL / CERT` Start the [three-gate forward and reverse orders](#ou-native-balanced-chiral-orders) at $q_0=w+\rho i$, with $w=\sqrt{1-\rho^2}$ and $0<\rho<1/\sqrt2$. For both $(14,1,33)$ and $(33,1,14)$ the signed quaternion states at the gate boundaries are
-$$
-w+\rho i,\quad w-\rho j,\quad w-\rho i,\quad w+\rho j.
-$$
-If both instruments traverse the short spherical arcs between these vertices with the same timing, the entire state histories agree pointwise. Every state sample, Hopf projection and parallel transport along this history with a common connection consequently agrees. A separate coherent chiral channel recording the executed gate lifts still gives relative sign $-1$. This gate comparison persists as the state paths shrink with $\rho\downarrow0$.
-
-`ARGUED` Adjacent vertices have overlap $s=1-\rho^2$, and the first and third have overlap $1-2\rho^2$. The corner cosine of the first two legs is $-\rho^2/(2-\rho^2)$, so the angle is obtuse at every positive scale and tends to a right angle. Comparing the direct geometric short arc $q_0q_2$ with the two legs $q_0q_1,q_1q_2$ gives a direct logarithmic clock reading in excess of the two-leg reading by
-$$
-K\log\frac{(1-\rho^2)^2}{1-2\rho^2}=K\rho^4+O(\rho^6)>0 .
-$$
-Thus even when both gate orders agree at every cut, exact equality of the direct and broken arc clocks still depends on the actual corner angle.
-
-An instrument executing continuous gate pulses permits a different test within its first pulse. Let each gate conjugate by $u_g(t)=\exp(t\log u_g)$ for $0\le t\le1$, using the short arc to its trigram of positive real part. The first-pulse spatial axes are $(1,-1,-1)/\sqrt3$ and $(-1,1,-1)/\sqrt3$, with common rotation angle $\phi=2\pi t/3$. The axis-angle formula gives a state difference only along $k$, of magnitude $\rho[2\sin\phi/\sqrt3-2(1-\cos\phi)/3]$. It vanishes at both pulse boundaries and peaks at $2\rho/3$ halfway through. One signed $k$ reading there in the common laboratory frame identifies the order at absolute error below $\rho/3$. At equality the midpoint report fits both. Taking $w=4/5,\rho=3/5$ gives corner cosine $-9/41$, clock difference $K\log(256/175)$ and midpoint reading separation $2/5$. This experiment changes the pulse traversed between vertices while preserving every gate endpoint.
 
 `ARGUED` Two nonparallel oriented Hopf axes at the endpoint erase the common sign. Comparing these readings on all inputs gives $384$ further two-gate words with a unique native single-gate match, each satisfying $GF=-H$. The left and right Hamming distances are $(2,0)$ or $(0,2)$. Distance $0$ gives the negative of a native factor, while distance $2$ gives a positive native factor. Each case has $24\cdot8$ ordered pairs.
 
@@ -905,17 +899,95 @@ The adjoint of the spin-two right map sends a symmetric traceless matrix $Y$ to 
 
 Run `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` from the repository root to reconstruct the rounded axes.
 
+### Independent highest-weight replay and moment stability {#ou-s3-native-top-weight-exactness}
+
+`ARGUED` An independent check of the proof above verifies the two extremal left-weight spaces for both loop pairs at every integer $2\le L\le504$. The input top-row degrees $(2L,2L)$ and $(2L,2L-2)$ give output degrees $4L$ and $4L-2$. Work modulo $1009$, with imaginary unit $469$. For output degree $k\le1008$, use $k+1$ distinct evaluation points. For higher degrees, take values at all field elements and a formal derivative at the first $k+1-1009$ points. Vanishing on these coordinates would force $k+1$ roots counted with their specified multiplicities, so the evaluation map is invertible. All $2012$ matrices for the two models have full rank. [Evaluation and Hermite replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282200854)
+
+For each fixed $L\ge2$, the rotation pairs for which the summed energy determines all moments form a nonempty Zariski-open set. The coefficient matrix is polynomial in the unit quaternions $g,h$. At $g=1$ with $h$ of infinite order, the two comparisons coincide and the single-energy argument gives full rank. The corresponding maximal minor is a nonzero function on $S^3\times S^3$, whose zero set has Haar measure zero. Taking the countable intersection over integer bandwidths and passing through the double cover to $SO(3)^2$ gives the property at every integer $L\ge2$ for almost every rotation pair. [Almost-everywhere argument](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7280711793)
+
+For the two fixed pairs in this appendix, let $\nu$ be a candidate probability measure minus Haar probability. If $|\nu(Q(f,f))|\le\epsilon\|f\|_2^2$ for all real $f\in V_L$, then $|\nu(F)|\le C(L+1)^{3/2}\epsilon\|F\|_2$ for $F\in V_{2L}$. The constant $C$ depends only on the loop pair. In the symmetric tensor norm, construct right inverses for graph isolation and antisymmetric contraction. A Bézout right inverse for the fixed coprime factors extends to higher degrees by symmetric tensor multiplication with bounded norm. For the highest weight, division by the common quadratic costs $O(\sqrt L)$. The tensor nuclear norm and Haar normalization supply a compensating $O(L^{-1/2})$ factor. At the next weight, using input weights that differ by one or two keeps the phase denominators fixed and nonzero. This gives top-row functional norm $O(\epsilon)$ in each spin. Left translation and Schur orthogonality give the bound $O((2J+1)\epsilon)$ on the Haar-normalized spin-$J$ moments. Applying Cauchy–Schwarz to these blocks gives the stated polynomial bound. [Norm estimates and reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282505760)
+
 ## Haar Moment Denominators and Localization {#ou-s3-native-haar-moment-denominators}
 
 [Haar moment denominators for equal-weight native gates](appendix-a-native-haar-moment-denominators.md).
 
 ### Binomial moments and the equal-weight preparation count {#ou-s3-native-padic-binomial}
 
-[Binomial moments and the equal-weight preparation count](appendix-a-native-haar-moment-denominators.md#haar-count-padic-binomial)
+`ARGUED` Suppose an equal-weight list of $N$ frames integrates polynomials of degree at most $B$ in the rotation entries exactly. For the rational loops the entries lie in $\mathbb Z[1/5]$, so take any odd prime $p\ne5$. For the fixed $m=2$ rounded loops put $K=F'=\mathbb Q(\sqrt{3},\sqrt{14},\sqrt{1+s^2})$, where $s$ is the sine of the rounding angle. The entries lie in $\mathcal O_K[1/D]$ with $D=5^4\cdot2251879892501^8$. Take a prime $p\nmid 2D$ that splits completely in this degree-eight multiquadratic field and use an embedding $K\hookrightarrow\mathbb Q_p$. In both cases $x=(1+R_{33})/2$ belongs to $\mathbb Z_p$ at every node and is uniform on $[0,1]$ under Haar probability. [Parameters and denominator for the fixed rounded loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)
+
+The polynomial $\binom{x}{k}$ takes integer values at nonnegative integers, so by density and continuity it maps $\mathbb Z_p$ into $\mathbb Z_p$. Put $c_k=\int_0^1\binom{x}{k}\,dx$. Integrating $(1+t)^x$ coefficient by coefficient gives
+
+$$
+\sum_{k\ge0}c_kt^k=\frac{t}{\log(1+t)}
+=\left(1+\sum_{j\ge1}\frac{(-1)^j}{j+1}t^j\right)^{-1}.
+$$
+
+For $j\ge1$, we have $v_p(j+1)\le j/(p-1)$, with equality only at $j=p-1$. Indeed, if $a=v_p(j+1)>0$, then $j\ge p^a-1\ge a(p-1)$, with the second inequality strict for $a>1$. In the reciprocal series, each product of total degree $k$ has valuation at least $-k/(p-1)$. When $k=b(p-1)$, only the product of $b$ factors of degree $p-1$ attains that valuation. Thus $v_p(c_{b(p-1)})=-b$. Take $b=\lfloor B/(p-1)\rfloor$. Exactness makes $Nc_{b(p-1)}$ a sum of $p$-adic integers at the nodes, so
+
+$$
+v_p(N)\ge\left\lfloor\frac{B}{p-1}\right\rfloor .
+$$
+
+This is the largest denominator exponent detectable by an integer-valued polynomial in this coordinate through degree $B$. Extend the rational moment functional $\mathbb Q_p$-linearly. If $f\in\mathbb Q_p[x]$ is integer-valued on $\mathbb Z_p$, the coefficient of $\binom{x}{k}$ in its Newton expansion is the forward difference $(\Delta^k f)(0)\in\mathbb Z_p$. For $k\le B$ every $v_p(c_k)\ge-b$, and the single binomial above attains equality.
+
+Sum the exponents with weights $\log p$. Taking floors costs at most $\sum_{p\le B+1}\log p=O(B)$. For the rational loops, omitting $2,5$ still gives $\sum_{p\le B+1}\log p/(p-1)=\log B+O(1)$. For the rounded loops, the three independent quadratic characters are simultaneously $1$ on one eighth of the reduced residue classes modulo the fixed conductor. The prime number theorem in those progressions and partial summation give $\tfrac{1}{8}\log B+O_{K,D}(1)$ for the same weighted sum after omitting $p\mid 2D$. The resulting bounds are
+
+$$
+\begin{aligned}
+\log N &\ge B\log B-O(B) && \text{(rational loops)},\\
+\log N &\ge \tfrac{1}{8} B\log B-O_{K,D}(B) && \text{(fixed rounded loops)}.
+\end{aligned}
+$$
+
+These arithmetic bounds hold unconditionally. For the same-clock comparisons at integer bandwidth $L\ge2$, take $B=2L$, since all rotation-entry polynomials of degree at most $B$ belong to $V_B$. [Energy exactness and prefix moments](#ou-s3-native-exact-energy-moments) · [Classical prime-counting estimates](https://dlmf.nist.gov/27.12)
 
 ## Congruence obstructions for fixed-depth preparation {#ou-s3-native-fixed-depth-preparation-obstruction}
 
-[Congruence obstructions for fixed-depth preparation](appendix-a-native-haar-moment-denominators.md#haar-count-fixed-depth)
+`ARGUED` Let $g,h$ be the rational loop rotations in the common base frame and put $P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$. Substituting the two quaternion lifts into the rotation formula over $\mathbb Z[1/5]$ gives
+
+$$
+g\equiv\begin{pmatrix}0&3&0\\0&0&3\\1&0&0\end{pmatrix},\quad
+h\equiv\begin{pmatrix}0&1&0\\0&0&3\\3&0&0\end{pmatrix}\pmod4,
+\qquad g\equiv h\equiv P\pmod3.
+$$
+
+For each depth-$n$ forward word with rotation $X$, the matrix $Y=XP^{-n}$ is diagonal with signs modulo $4$ and satisfies $Y\equiv I\pmod3$. Suppose an equal-weight list of $N$ such words integrates $V_{2J}$ exactly, where $J\ge1$. The count includes repetitions.
+
+Right multiplication by $P^{-n}$ preserves Haar probability and $V_{2J}$, so we can test the moments of $Y$ directly. Its off-diagonal entries are multiples of $4$ and its diagonal entries are odd. Column orthogonality gives $Y_{12}+Y_{21}\equiv0\pmod8$, and $2Y_{21}\equiv0\pmod8$. Thus $T=(Y_{12}-Y_{21})/8$ belongs to $\mathbb Z_2$ at the nodes. Under Haar probability, $Y_{12}-Y_{21}=\pm4wz$ for a uniform unit quaternion $(w,x,y,z)$ on $S^3$. The odd moments of $T$ vanish. For even $k$ the sphere moment formula gives
+
+$$
+M_k=\int T^k\,d\mu=\frac{((k-1)!!)^2}{2^{2k}(k+1)!},
+\qquad v_2(M_k)=s_2(k)-3k .
+$$
+
+Here $s_2(k)$ is the binary digit sum, $v_2(k!)=k-s_2(k)$, and $k+1$ is odd. Adding one increases the digit sum by at most one, so the valuations of the nonzero moments decrease strictly over even degrees. The falling factorial $(2J)!\binom{T}{2J}$ is monic with integer coefficients. Only its top term attains the least valuation after integration. Dividing by $(2J)!$ and using $s_2(2J)=s_2(J)$ gives
+
+$$
+v_2\left(\int\binom{T}{2J}\,d\mu\right)=-8J+2s_2(J),
+\qquad v_2(N)\ge8J-2s_2(J).
+$$
+
+At $3$, the unit length of the third column gives $(Y_{33}-1)(Y_{33}+1)=-Y_{13}^2-Y_{23}^2$. Since $Y\equiv I\pmod3$, the right side is divisible by $9$ and $Y_{33}+1$ is a unit. Thus $U=(Y_{33}-1)/9$ belongs to $\mathbb Z_3$ at the nodes. Under Haar probability $U$ is uniform on $[a,0]$ with $a=-2/9$, so its degree-$j$ moment is $a^j/(j+1)$.
+
+To compare the integrated terms of $k!\binom{U}{k}$, let $E_d(k)$ be the elementary symmetric sum of degree $d$ in $0,\ldots,k-1$. From $E_0=1$ and $E_d(k+1)-E_d(k)=kE_{d-1}(k)$, induction gives a polynomial $E_d$ of degree at most $2d$. Its values at nonnegative integers, hence its Newton coefficients, are integers. Thus $(2d)!E_d(X)\in\mathbb Z[X]$. For $d\ge1$, the zero $E_d(d-1)=0$ gives the factor $X-d+1$ over $\mathbb Z$. Evaluating at $X=k$ controls the denominator of each lower term. For $1\le d\le k$,
+
+$$
+\begin{aligned}
+v_3\left(E_d(k)\frac{a^{k-d}}{k-d+1}\right)
+ &\ge -2(k-d)-v_3((2d)!)\\
+ &> -2k \ge v_3\left(\frac{a^k}{k+1}\right),
+\end{aligned}
+$$
+
+since $v_3((2d)!)=\sum_{i\ge1}\lfloor 2d/3^i\rfloor\le d<2d$. Only the leading term attains the least valuation. After division by $k!$, the binomial moment therefore has valuation exactly $-2k-v_3((k+1)!)$. Taking $k=2J$ and using integrality at the nodes gives
+
+$$
+v_3(N)\ge4J+v_3((2J+1)!).
+$$
+
+Through degree $2J$ these exponents are optimal for univariate integer-valued tests in $T$ and $U$, respectively. For $T$, every nonzero power moment in a lower-degree falling factorial has valuation above $v_2(M_{2J})$, and its factorial divisor has valuation at most $v_2((2J)!)$. For $U$, the binomial moment denominator exponents increase strictly with degree. Newton expansion extends both bounds to every integer-valued polynomial in the respective coordinate. The same rational prefix list satisfies these two bounds together with the binomial divisibility conditions for all $p\notin\{2,3,5\}$. Under the comparison-energy exactness hypothesis at integer bandwidth $L\ge2$, take $J=L$. [Binomial moments and the equal-weight preparation count](#ou-s3-native-padic-binomial)
+
+By the critical-line theorem and equidistribution of the ordinates, the height-$T$ gate-word law differs in total variation from the fair depth-$n$ word law by at most $C_{\mathrm{RH}}(2^n+1)/\log T$. In the range of the law, an error below $2^{-n}$ guarantees at least one zero ordinate representing each prescribed depth-$n$ word. The divisibility conditions apply to exact equal-weight lists formed from those words. [Finite-height gate-word law](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
 ## Exact Equal-Weight Cubature at One Native Clock Time {#ou-s3-native-equal-weight-existence}
 

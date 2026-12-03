@@ -414,7 +414,7 @@ $$
 
 $$
  \eta_\lambda=\alpha_0(\lambda)\alpha_1(\lambda)\alpha_2(\lambda)\alpha_3(\lambda),\qquad
- c(\mathcal P_W)=\prod_{\lambda\ {\rm with\ multiplicity}}(1+\eta_\lambda).
+ c(\mathcal P_W)=\prod_{\lambda\ \text{with multiplicity}}(1+\eta_\lambda).
 $$
 
 在按周期次序定向的四个超荷圆的乘积上，每个有限体积都有 $\int c_2=\sum_qM_q q^4=2280$。因此仅考虑平坦场，整个正谱空间就已不存在连续整体基。
@@ -521,7 +521,7 @@ $$
 
 记有限四维周期格为 $\Gamma=\mathbb Z^4/\Lambda$，其中周期格 $\Lambda$ 满秩，对应平坦欧氏四维环面 $T_\Lambda=\mathbb R^4/\Lambda$。Wilson 参数取 $1$，核取周期自旋边界，也允许沿 $\Lambda$ 采用各物质分量共用的固定标量边界特征标。扇区指容许链场域的连通分支，方格缺陷取算子范数。一个充分的条件是 $S_E<1/(5L)$，其中 $S_E$ 为定义表示 $E=C\oplus V$ 中六个坐标平面各自的方格最大缺陷之和，$S_R$ 为表示 $R$ 中的相应和。$L\ge1$ 为 $R$ 的各不可约成分出现在 $E,E^*$ 张量积中所需因子数的共同上界。由忠实性与 Peter–Weyl 定理，这样的 $L$ 存在。
 
-沿 $\operatorname{Hom}(\Lambda,U(1))$ 将共用特征标连续变形至平凡特征标。沿途每个方格的标量平行移动之积都是一，方格缺陷不变，且 $H_{-1,R}^2\ge(1-5S_R)I>0$ 保持严格谱隙，沿此同伦可识别两端的等变行列式线丛。以下指标论证取周期自旋边界。所得单位截面给出有限体积相位。行列式线丛的 Kato 联络仍可能有曲率，相应测度流的体积一致局域性仍需估计。[共用标量边界特征标与 Wilson 谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947) 在非空的弱场环面扇区上，一次荷和须为零，三次荷张量与六个磁通中的每一个收缩也须为零。对行列式特征标平凡的物理群表示，弱场真空分支容许纯中央三次项。在行列式磁通非零的固定光滑背景上，充分细的采样能检出这一项。 [Wilson 行列式的磁通扇区](appendix-a-periodic-wilson-holonomy.md#ou-wilson-torus-flux-sectors)
+沿 $\operatorname{Hom}(\Lambda,U(1))$ 将共用特征标连续变形至平凡特征标。沿途每个方格的标量平行移动之积都是一，方格缺陷不变，且 $H_{-1,R}^2\ge(1-5S_R)I>0$ 保持严格谱隙，沿此同伦可识别两端的等变行列式线丛。以下指标论证取周期自旋边界。所得单位截面给出有限体积相位。行列式线丛的 Kato 联络仍可能有曲率，相应测度流的体积一致局域性仍需估计。[共用标量边界特征标与 Wilson 谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947) 在非空的弱场环面扇区上，Wilson 行列式线具有光滑且对站点规范变换等变的单位截面，当且仅当一次荷和为零，且三次荷张量与六个磁通中的每一个收缩均为零。对行列式特征标平凡的物理群表示，弱场真空分支容许纯中央三次项。在行列式磁通非零的固定光滑背景上，充分细的采样能检出这一项。 [Wilson 行列式的磁通扇区](appendix-a-periodic-wilson-holonomy.md#ou-wilson-torus-flux-sectors)
 
 为看清三次条件的整数信息，令 $u=c_1(C)=-c_1(V)$、$b=c_2(C)$、$c=c_2(V)$、$d=c_3(C)$。色块的行列式映射给出底为 $BU(1)$、纤维为 $BSU(3)\times BSU(2)$ 的纤维化。$b,c,d$ 的单项式限制到纤维后构成整系数基，由 Leray–Hirsch 定理得到 $H^*(BG;\mathbb Z)=\mathbb Z[u,b,c,d]$。在 $c_1(R)=0$ 时，三次迹消失推出 $c_3(R)=0$。写 $c_2(R)=A u^2+B b+C' c$。由 Cartan 公式及模二恒等式 $\operatorname{Sq}^2c_i=c_1c_i+(i-1)c_{i+1}$，$\operatorname{Sq}^2$ 将 $u^2,b,c$ 分别送到 $0,ub+d,uc$，在 $c_2(R)$ 上的值为 $c_1(R)c_2(R)+c_3(R)=0$。[Joe Davighi、Ben Gripaios 与 Nakarin Lohitsiri，*Global anomalies in the Standard Model(s) and Beyond*，arXiv:1910.11277v3，第 3 节式 (3.16) 与第 4.3 节式 (4.32)](https://arxiv.org/pdf/1910.11277v3)
 

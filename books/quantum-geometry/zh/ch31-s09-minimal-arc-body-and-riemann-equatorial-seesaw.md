@@ -65,6 +65,14 @@ $$
 
 $q(t)$ 在单位圆上遍历除 $1$ 外的各点。从 $E(u,t)=(u,w)$ 先取 $q=w/h(u)$，再由 $t=\operatorname{Im}(1/(1-q))$ 恢复谱高。在这个坐标图上搬运零点时，每个点保留原来的重数。反射 $u+it\mapsto 1-u+it$ 保持 $q$，只把轴向位置换成 $1-u$。因此经典 RH 将这些点放到赤道 $u=1/2$，并使归一化方位 $q$ 等于零点的凯莱像。一般的离轴点仍可从 $(u,w)$ 恢复 $u+it$，只保留 $q$ 则会丢失 $u$。
 
+**相位归一后的高度歧义（手工推导）。** 对条带输入 $s=1/2+\delta+i\gamma$，其中 $|\delta|\le1/2$、$\gamma>1$，$z=(s-1)/s$ 的归一值具有 $\gamma^2-1/4+\delta^2+i\gamma$ 的相位。令 $\gamma'>0$ 为下式的唯一解。
+
+$$
+\gamma'-\frac1{4\gamma'}=\gamma-\frac1{4\gamma}+\frac{\delta^2}{\gamma}.
+$$
+
+左端严格递增并取遍实数。比较相位斜率的倒数，得到 $z/|z|=q(\gamma')$，且 $\gamma'-\gamma=\delta^2/(\gamma+1/(4\gamma'))$。因此这个归一读数在移高后的连续赤道坐标上有精确对应，也会把每个固定高度的 $\delta$ 两种符号合并。若独立知道 $\gamma$，记 $\theta_\delta(\gamma)=\arctan\!\bigl(\gamma/(\gamma^2-1/4+\delta^2)\bigr)$。由反正切差角公式，相位降幅为 $\theta_0(\gamma)-\theta_\delta(\gamma)=\delta^2/\gamma^3+O(\delta^2/\gamma^5)$。上面的原始凯莱平方模则在 $\delta$ 的一阶就有变化。对以归一相位驱动的半角旋子，相位相同会在任意门深下给出相同的末端角分布。若采用零点目录，容许高度还须满足该目录的约束。 [精确相位纤维与门角标定](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287810793)
+
 **四阶凯莱矩与两点判据（手工推导）。** 谱高相位 $q(t)$ 按定义落在单位圆上。若要检验径向偏差，必须保留实际零点的凯莱值 $z_\rho=1-1/\rho$。对所有非平凡零点按重数求和，取四阶权得到
 $$
 m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.
@@ -160,7 +168,7 @@ $$
 
 两个高度也可预先指定。取 $s_*$ 两侧的两个固定位置，并在该正半带内让 $\Psi(s,\xi)=J(s,\sqrt{\xi})/\xi^2$ 光滑延拓至 $\xi=0$。$\Psi$ 与 $\partial_s\Psi$ 在这段紧带上有正下界。给定充分小的 $\ell_1>\ell_2$，令 $r=\ell_1/\ell_2$、$\xi=\ell_2^2$。只要 $r-1$ 小于一个固定常数，对折叠点附近移动的每个 $s_1$ 都可唯一选 $s_2>s_1$ 使 $\Psi(s_2,\xi)=r^4\Psi(s_1,r^2\xi)$。右侧对 $r$ 的导数一致有界且为正，故 $s_2-s_1=O(r-1)$，在 $r$ 任意接近 $1$ 时仍成立。沿共同的 $J$ 切片，两点在折叠点左侧时第二项归一化读数增加，在右侧时减少。让 $s_1$ 从左端移动到右端，介值定理得到同一 $D$。这个比较只用切片导数的符号，任意小的正腿长比差都适用。
 
-固定 $\delta>0$。黎曼–冯·曼戈尔特公式保证两个不相交相对短窗 $[T,(1+\delta)T]$、$[(1+2\delta)T,(1+3\delta)T]$ 对充分大的 $T$ 各含一个非平凡泽塔零点的正虚部。先在两个窗中分别固定 $\gamma_1,\gamma_2$。反正切的凹性给出 $1<\ell(\gamma_1)/\ell(\gamma_2)\le\gamma_2/\gamma_1\le1+3\delta$，可选固定 $\delta$ 使该比满足上述局部条件。以经典 RH 作临界线标定的输入，便得到两个不同真实零点高度的精确读数碰撞。两个零点固定，变化的是边界上的比较点。
+固定 $\delta>0$。黎曼–冯·曼戈尔特公式保证两个不相交相对短窗 $[T,(1+\delta)T]$、$[(1+2\delta)T,(1+3\delta)T]$ 对充分大的 $T$ 各含一个非平凡泽塔零点的正虚部。先在两个窗中分别固定 $\gamma_1,\gamma_2$。反正切的凹性给出 $1<\ell(\gamma_1)/\ell(\gamma_2)\le\gamma_2/\gamma_1\le1+3\delta$，可选固定 $\delta$ 使该比满足上述局部条件。由临界线定理 [@conj-riemann-hypothesis]，这两个零点的实部均为 $1/2$。上述标定因而给出不同真实高度的精确读数碰撞。两个零点固定，变化的是边界上的比较点。
 
 保留纯角向对角线平方 $B$ 就能消去这项歧义。先由 $B=2\ell^2-K_t\ell^4/3+O_{C^2}(\ell^6)$ 确定每个 $s$ 对应的短腿分支。保持 $B$ 固定时，$J/B^2=G/12+O_{C^2}(B)$。因 $G=1/f+1/(2f^2)$ 的二阶子午导数为正，该偶函数在正半带严格递增。于是 $B,J$ 已确定 $|s|,\ell$，再通过步长标定得到高度。若同时保留带方向的 $D$，它还确定比较点的子午符号。
 
@@ -168,7 +176,113 @@ $$
 
 在 $B$ 坐标中，短腿分支可延拓到 $B\in[\tau^2,10\tau^2]$，仍有 $\ell\asymp\tau$。用同一报告兼容的任意两组参数时，三项真读数各相差至多 $2\eta$。先比较同一 $B$ 上的两点，补偿 $B$ 变化只引入 $O(\tau^2\eta)$ 的 $J$ 差与 $O(\tau^3\eta)$ 的 $|D|$ 差。固定 $B$ 的两个子午割线分别给出 $\big||s_1|^2-|s_2|^2\big|\lesssim\eta/\tau^4$ 与 $\big||s_1|-|s_2|\big|\lesssim\eta/\tau^5$。隐式反演满足 $|\partial_B\ell|\lesssim\tau^{-1}$、$|\partial_s\ell|\lesssim\tau^3|s|$，因此腿长相差至多 $O(\eta/\tau)$。因 $|dt/d\ell|\asymp\tau^{-2}$，得到高度上界。各目标可用其相容极值的中点估计。下界分别取同一 $B=B(0,3\tau/2)$ 的腰部与邻近点，以及同一比较点的两条略有不同的腿长。按上述误差量乘充分小的常数分离时，两组真读数可共用中点报告。
 
+### 两项报告与单读数的高度分辨限 {#sec-ch31-9-minimal-clock-report}
+
+令 $A_{\max}=\max(A_+,A_-)$。两项报告 $B,A_{\max}$ 已能恢复反射类与腿长，并保留三项方案的误差阶。在固定 $B=b$ 的短腿分支上，$A_{\max}-B=J+|D|/2$。正半带上两个分量同增，因此对 $0\le s_1\le s_2$，这个合成差的增量与 $b^2(s_2^2-s_1^2)+b^{5/2}(s_2-s_1)$ 同阶。对 $b$ 的导数为 $O(b)$，补偿两组参数间的 $B$ 差可沿用三项报告的估计。下界也仍由同一 $B$ 的腰部对和同一位置的腿长对给出。这里的两项是报告数量。取最大值需要两个原始候选，或先配准子午取向再直接取得较长对角线。若要恢复连续的两个坐标，任一单实数连续报告在参数平面内一个小圆上都有一对同值的对踵点。
+
+若仪器直接报告 $\sqrt B,\sqrt{A_{\max}}$，每项绝对长度误差为 $\varepsilon$，则同一小尺度窗内每条真对角线长度均与 $\tau$ 同阶。两状态的平方读数差等于长度读数差乘以两条真长度之和。因此直接比较可共享同一报告的两组真参数，可把平方读数的误差尺度换成 $\eta\asymp\tau\varepsilon$，上下界都保留。恢复 $|s|$ 的最小最坏误差为 $\asymp\min\{U,\sqrt{\varepsilon/\tau^3},\varepsilon/\tau^4\}$，恢复谱高的为 $\asymp\min\{\tau^{-1},\varepsilon/\tau^2\}$。腰部两项误差尺度在 $\varepsilon\asymp\tau^5$ 交接。
+
+保留固定标记的 $A_+$ 时，固定 $B=b$ 的函数 $A_+-B=J+D/2$ 严格凸。其在腰部的导数为负，远离腰部的半带内为正，故唯一极小落在 $s_b=\sqrt b\,K_m''(0)/(2^{5/2}G''(0))+O(b^{3/2})$。此式来自 $J$ 偶而 $D$ 奇，在腰部展开 $J'$ 和 $D'$。极小两侧有同值点。固定 $B$ 时正半带内腿长随 $s$ 严增，因为 $B_\ell>0$，而 $B_s=-K_t'(s)\ell^4/3+O(\ell^6s)<0$，故两点的标定高度不同。
+
+固定 $B=b$ 时还可求最大的精确共报高度差。令 $\ell_0=\ell(0,b)$、$H=K_m''(0)$。共同读数从极小值升至腰部读数时，左支位置减小，右支位置增大，故最远的一对由腰部及另一支的同值点构成。对 $J+D/2$ 与腰部值之差除以 $s$ 后展开，得该点位于 $s_2=\ell_0H/(2G''(0))+O(\ell_0^3)$。固定 $b$ 的隐式分支给出 $\ell(s,b)-\ell_0=K_t''(0)\ell_0^3s^2/24+O(\ell_0^3s^4+\ell_0^5s^2)$。再用 $dt/d\ell=-\ell^{-2}+O(1)$，得到最大高度差 $K_t''(0)H^2\ell_0^3/[96G''(0)^2]+O(\ell_0^5)$。
+
+单独保留 $B$ 仍能分开间距足够大的预定高度。对正则带 $|s|\le U$，固定 $\ell$ 时其值域恰为 $[B(U,\ell),B(0,\ell)]$。固定较高的 $t_2$，令 $t_*$ 为 $B(U,\ell(t_*))=B(0,\ell(t_2))$ 的小腿长根所对应的高度。对于 $t_1<t_2$，精确共报当且仅当 $t_2-t_1\le t_2-t_*$，其中
+
+$$
+t_2-t_*=\frac{K_t(U)-K_t(0)}{12t_2}+O(t_2^{-3}).
+$$
+
+把 $B$ 的展开代入根方程得到 $\ell(t_*)-\ell(t_2)=[K_t(U)-K_t(0)]\ell(t_2)^3/12+O(\ell(t_2)^5)$，再用 $t'(\ell)=-(t^2+1/4)$ 得到高度阈值。若两次报告各允许绝对误差 $\eta$，则共报的精确条件为 $B(U,\ell(t_1))-B(0,\ell(t_2))\le2\eta$。
+
 ---
+
+### 有限径向见证与 Toeplitz 最小特征值 {#sec-ch31-9-cayley-toeplitz-resolution}
+
+`ARGUED` 设上述 Cayley 谱在 $k$ 个不同点 $Re^{i\theta_j}$ 处取得最大模 $R>1$，其合计权重为 $\alpha_j$。其余点模至多 $r<R$，绝对权重和至多 $M$。由于谱高很大时节点趋于 $1$，这个径向间隙存在。记 $A^2=\sum_j|\alpha_j|^2$。当 $k\ge2$，令 $d=\min_{i\ne j}|1-e^{i(\theta_i-\theta_j)}|$ 和 $L=\max(1,\lceil4(k-1)/d\rceil)$。单点取 $L=1$。对从任意 $K\ge0$ 开始的 $L$ 项连续滞后，总有一项 $n$ 满足
+
+$$
+|m_n|\ge R^n\left(A/\sqrt2-M(r/R)^K\right).
+$$
+
+外层相位指数的平均 Gram 矩阵对角为一，几何级数给出非对角元模至多 $2/(Ld)$。行和界使最小特征值至少为 $1/2$，故至少一个相位和的模不低于 $A/\sqrt2$。其余谱点的贡献至多 $MR^n(r/R)^K$。若 $M(r/R)^K\le A/(2\sqrt2)$ 且 $R^KA/(2\sqrt2)>|m_0|+4\eta$，则至迟在滞后 $K+L-1$，所有逐项误差不超过 $\eta$ 的报告都能认证真实两点检验失败。报告认证条件是 $|\widehat m_n|-\widehat m_0>2\eta$。真间隙只超过 $2\eta$ 时，所有受扰两点不等式仍失败，而报告认证可能需要更大的间隙。
+
+由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点都可写为 $\rho=1/2+i\gamma$。令 $\mu_n$ 为 $(m_{j-k})_{0\le j,k<n}$ 的最小特征值。谱点测度有正权且包含无穷多个不同节点，所以每个 $\mu_n>0$。用普通零点计数给出上界
+
+$$
+\log\mu_n\le-2n\log n+2n\log\log n+O(n).
+$$
+
+上界取 $H=\lfloor n/\log n\rfloor$。用 $n-1$ 次多项式 $P$ 消去高度至 $H$ 的每对不同共轭节点，并把剩余零阶放在 $z=1$。按重数的正纵坐标计数保证次数预算。中心纵坐标不存在，因为 $1/2$ 处的交错 Dirichlet eta 级数为正，等于 $(1-\sqrt2)\zeta(1/2)$。对高度 $\gamma$ 的共轭对，两段 Cayley 距离的积在尾部至多为 $1/(\gamma^2+1/4)$，在 $z=-1$ 为 $4\gamma^2/(\gamma^2+1/4)$。$1$ 处每个零因子给归一化比值 $|P(z_\rho)/P(-1)|$ 至多 $(2H)^{-1}$。因此比值平方至多为 $(2H)^{-2(n-1)}\exp(4\sum_{\gamma\le H}\log(H/\gamma))$，这里对不同正纵坐标求和。分部求和及零点计数给出指数项 $O(H\log H)=O(n)$。尾权重为 $O(\log H/H^3)$，且 $|P(-1)|^2\le n\|\operatorname{coeff}(P)\|_2^2$，从而得到 Rayleigh 上界。
+
+下界用[带限 Montgomery 公式 (1.5)](https://arxiv.org/abs/1406.5462)。对固定非负测试函数 $f(u)=(\sin(\pi u/2)/(\pi u/2))^2$，将上述临界线定理代入该渐近式可知，高度至 $2V$ 且间距至多 $h=2\pi/\log(2V)$ 的有序零点对只有 $O(V\log V)$ 个。该测试函数的傅里叶支撑为 $[-1/2,1/2]$，在 $[-1,1]$ 上至少为 $4/\pi^2$。Montgomery 权重在这些零点对上也有统一的正下界。对相关求和与零点计数均保留重数，包括纵坐标相同的零点对。
+
+把 $(V,2V]$ 划为宽 $h$ 的连续区间，末区间可短一些。记各区间计数为 $b_j$，则普通零点计数给出 $\sum_j b_j\asymp V\log V$，近邻对上界给出 $\sum_j b_j^2=O(V\log V)$。Cauchy–Schwarz 不等式表明有 $\gg V\log V$ 个非空区间。选非空区间较多的奇偶类，从每个区间各留一个纵坐标。所得纵坐标互异且相隔至少 $h$。取 $V=Cn/\log n$，固定常数 $C$ 足够大，即有 $n$ 个依序排列的 Cayley 节点，其距离至少为 $c|i-j|\log n/n^2$，权至少为 $cn^{-4}$。第 $j$ 个 Lagrange 插值多项式的系数范数至多为 $2^{n-1}(n^2/(c\log n))^{n-1}/((j-1)!(n-j)!)$，从而至多为 $(C'n/\log n)^{n-1}$。插值得到 $\mu_n\ge cn^{-5}(C'n/\log n)^{-2(n-1)}$，故
+
+$$
+\log\mu_n=-2n\log n+2n\log\log n+O(n).
+$$
+
+记 $\eta_n$ 为使块矩阵奇异或不定的实对称 Toeplitz 扰动所需的最小统一滞后误差预算。相应扰动的算子范数至多为 $n\eta$，故 $\eta_n\ge\mu_n/n$。上界取 $e_k=-\eta(-1)^k$，使同一试验多项式的二次型恰改变 $-\eta|P(-1)|^2$。把原二次型除以 $|P(-1)|^2$，用前面的尾界，即得与 $\mu_n$ 相同的对数上界。因此 $\log\eta_n=-2n\log n+2n\log\log n+O(n)$。下界使用上述带限 Montgomery 对相关公式。
+
+### 误差只出现在最后一个 Cayley 滞后 {#sec-ch31-9-cayley-final-lag}
+
+`ARGUED` 沿用经典 RH 输入，令 $T_n=(m_{j-k})_{0\le j,k<n}$，其中 $n\ge2$。设前 $n-1$ 个滞后都精确，只有最后的实滞后可改变 $\delta$。记 $A=(T_n^{-1})_{00}=(T_n^{-1})_{n-1,n-1}$、$B=(T_n^{-1})_{0,n-1}$。由于反序与 $T_n$ 对易，两个逆矩阵对角项相同。逆矩阵正定给出 $A>|B|$。
+
+两角的更新为 $\delta(e_0e_{n-1}^{\mathsf T}+e_{n-1}e_0^{\mathsf T})$。用 $T_n^{-1/2}$ 作合同变换，原块成为单位矩阵。系数为一的更新在 $T_n^{-1/2}(e_0+e_{n-1})$ 和 $T_n^{-1/2}(e_0-e_{n-1})$ 上的特征值分别为 $A+B$、$B-A$，在正交补上为零。因此严格正定的充要条件是
+$$
+-\frac1{A+B}<\delta<\frac1{A-B}.
+$$
+两个端点各给一个零特征值。在原坐标下，其核分别由反序偶向量 $T_n^{-1}(e_0+e_{n-1})$ 和反序奇向量 $T_n^{-1}(e_0-e_{n-1})$ 张成。破坏正定性所需的最小绝对误差为 $b_n=(A+|B|)^{-1}$。
+
+单位角更新的算子范数为一，故 $b_n\ge\mu_n$。求另一方向的界时，前一小节的首一试验多项式的常数项和最高次系数的模都为一。故取合适符号的角更新，恰把它的二次型减小 $2|\delta|$。以 $Q(P)$ 记原二次型，得 $b_n\le Q(P)/2$。每个根都在单位圆上，故 $|P(-1)|^2\le4^{n-1}$。将前述界用于 $Q(P)/|P(-1)|^2$，即得
+$$
+\log b_n=-2n\log n+2n\log\log n+O(n).
+$$
+因此即使此前的滞后全都精确，误差预算的前两个对数项也相同。这里的误差加在最后的报告值上。
+
+### Cayley 滞后的精确加权容错预算 {#sec-ch31-9-cayley-weighted-lag-budget}
+
+`ARGUED` 沿用经典 RH 条件及四阶加权 Cayley 矩。每个节点 $z_\rho=(\rho-1)/\rho$ 都在开右半平面。事实上，对 $s=1/2+it$、$|t|\le1/2$，交错 Dirichlet eta 级数给出 $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$。到 $x=e^\pi$ 之前余弦非负，$[1,2]$ 内的实部贡献大于 $(7/4)(1-1/\sqrt2)>1/2$，尾部绝对值至多为 $2e^{-\pi/2}<1/2$。故临界线上 $|t|\le1/2$ 无零点。临界线上 $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$，在每个零点对应的节点上为正。
+
+令 $T_n=(m_{j-k})_{0\le j,k<n}$、$D=\operatorname{diag}(1,-1,\ldots,(-1)^{n-1})$、$S=DT_nD$。对正且共轭对称的节点测度，实首一正交多项式 $P_j=(z-a)Q$ 对 $Q$ 正交，给出 $a=\int z|Q|^2\,d\mu/\int|Q|^2\,d\mu$。根 $a$ 的实部为正。每个实根和每对共轭根都给出系数严格交错的因子。令 $C$ 按升幂排列归一正交多项式的系数，则 $CT_nC^\top=I$、$T_n^{-1}=C^\top C$。对矩阵元 $(i,k)$，每一非零乘积的符号都是 $(-1)^{i+k}$，且最后一行对每个位置均有贡献。故 $S^{-1}$ 逐项严格为正。
+
+给实滞后误差的约束 $|e_k|\le\eta w_k$，其中 $w_k\ge0$，令 $W_{ij}=w_{|i-j|}$ 且 $W\ne0$。首次失去严格正定性的精确预算为
+
+$$
+\eta_*=\rho(S^{-1}W)^{-1}
+=\lambda_{\max}(S^{-1/2}WS^{-1/2})^{-1}.
+$$
+
+由 $D$ 共轭后的误差矩阵 $F$ 满足逐项界 $|S^{-1}F|\le\eta S^{-1}W$。逐次取幂比较给出谱半径上界 $\eta\rho(S^{-1}W)$。低于 $\eta_*$ 时，$S+tF$ 在 $0\le t\le1$ 始终非奇异，因连续性仍正定。在 $\eta_*$ 处取 $e_k=-\eta_*(-1)^kw_k$，使 $F=-\eta_*W$。非负矩阵 $S^{-1}W$ 有正的 Perron 特征值，故 $S-\eta_*W$ 奇异且半正定。统一权重给出交错秩一误差和 $\eta_n=1/K_n(-1,-1)$，其中 $K_n$ 是次数小于 $n$ 的再生核。稀疏权重适用于任意指定的带误差滞后集。
+
+对离散 Cayley 测度，节点只在 $1$ 聚集，故 $L^2(\mu)$ 上乘以 $z-1$ 的算子紧。记 $\varphi_j$ 为首项系数为正的正交归一多项式，则实 Verblunsky 参数满足 $\sqrt{1-\alpha_j^2}=\langle(z-1)\varphi_j,\varphi_{j+1}\rangle\to0$，因为紧算子把此正交归一列送至范数趋零。系数交错给出 $\operatorname{sgn}\alpha_j=(-1)^j$。在 $-1$ 处，Szegő 递推给出
+
+$$
+\frac{|\varphi_{j+1}(-1)|^2}{|\varphi_j(-1)|^2}
+=\frac{1+|\alpha_j|}{1-|\alpha_j|}\longrightarrow\infty.
+$$
+
+故末项主导 $K_n(-1,-1)=\sum_{j<n}|\varphi_j(-1)|^2$。精确统一容错预算满足 $\eta_n\sim|\varphi_{n-1}(-1)|^{-2}$，且 $\eta_{n+1}/\eta_n\to0$。
+
+### 逐滞后误差与 Cayley 最小特征值 {#sec-ch31-9-cayley-lag-eigenvalue-ratio}
+
+`ARGUED` 沿用经典 RH 条件，记 $\mu_n$ 为 $T_n$ 的最小特征值，$\eta_n=1/K_n(-1,-1)$ 为统一实滞后误差预算。则
+
+$$
+\frac{\mu_n}{\eta_n}\sim\sqrt{\pi n}.
+$$
+
+次数 $m$ 的首一正交多项式 $P_m$ 是乘以 $z$ 在次数小于 $m$ 的空间上的压缩算子的特征多项式。在单项式基下，算子将其余单项式提升一阶，将末个单项式送至 $z^m-P_m$。取迹的实部便得 $\sum_{P_m(a)=0}(1-\operatorname{Re}a)=\sum_{j<m}\langle(1-\operatorname{Re}z)\varphi_j,\varphi_j\rangle$。对 Cayley 节点，由零点计数有 $\sum_\ell(1-\operatorname{Re}z_\ell)=\frac12\sum_\ell|1-z_\ell|^2<\infty$，故 Bessel 不等式给此迹一致上界。根都在支撑的凸包内，且 $1-|a|^2\le2(1-\operatorname{Re}a)$。
+
+把 $P_m$ 的绝对系数归一为总和一。每个实根给出 $(x+a)/(1+a)$ 在零和一次的两个权重，每对共轭根给出 $(x^2+2\operatorname{Re}a\,x+|a|^2)/(1+2\operatorname{Re}a+|a|^2)$ 在零、一次和二次的三个权重。全体系数是这些独立整数变量的分布卷积。在 $a=1$，两种因子分别贡献方差 $1/4$ 和 $1/2$，偏离量至多为常数乘 $1-\operatorname{Re}a$。总方差因而是 $V_m=m/4+O(1)$。由紧支撑在开右半平面的条件，每个因子在零和一次的概率都有统一正下界。
+
+令 $\chi_r$ 为每个因子的特征函数。$\prod_r|\chi_r(t)|^2$ 在 $[-\pi,\pi]$ 上不超过 $e^{-cm t^2}$，在零的固定邻域内其对数为 $-V_m t^2+O(m t^4)$。由 Parseval 恒等式，归一系数平方和等于 $(2\pi)^{-1}\int_{-\pi}^{\pi}\prod_r|\chi_r(t)|^2dt$，渐近于 $1/\sqrt{\pi m}$。归一因子是 $|P_m(-1)|$，所以
+
+$$
+\|\operatorname{coeff}\varphi_m\|_2^2\sim\frac{|\varphi_m(-1)|^2}{\sqrt{\pi m}}.
+$$
+
+由前一节的 Szegő 递推，相邻平方取值之比趋于无穷，平方系数范数也有同样性质。再生核渐近于末项平方取值，而 $\lambda_{\max}(T_n^{-1})$ 介于末项平方系数范数与全部平方系数范数之和之间，两者渐近相等。用 $K_n(-1,-1)$ 除以 $\lambda_{\max}(T_n^{-1})$ 即得上式。
 
 ## 31.9.2 为什么锁死在 1/2？从 2026 形式化证明架构看圆弧链的三大“拉锯平衡” {#sec-ch31-9-2}
 
@@ -191,14 +305,14 @@ $$
 ::: proof
 第 1 款由 `completedRiemannZeta₀` 去极点恒等式、对称性 $\Lambda_0(1 - s) = \Lambda_0(s)$ 与多项式因子 $s(s - 1)$ 在 $s \in \{0, 1\}$ 处归零直接给出；第 2 款由恒等式 $\lvert s - 1\rvert^2 - \lvert s\rvert^2 = 1 - 2\operatorname{Re}(s)$ 及拉格朗日插值检验向量对单位圆秩一正权外积分解双向证得。
 
-第 3 款在 `WholeFormula` 中由 $\operatorname{Re}(s) = 2$ 竖直拉普拉斯变换对消与 $L^1$ 傅里叶反演导出无条件显式恒等式，并在 `RHPowerThreshold` 中确立 $\frac{1}{2} < \theta$ 充要门槛；第 4 款对分子分母素因子分解逐素数对消实绝对值与 `padicNorm` 有限乘积证得恒等于 $1$；第 5 款在 `D5/S3/Zeros/GRH` 中由 $\theta$-提升协体积不等式导出的单侧加权素数余项界配合朗道引理给出 $\operatorname{Re}(s) > \frac{1}{2}$ 处的不消失性（主特征排除 $s = 1$），再由函数方程排除左半临界带零点并在模 $q = 1$ 处推出经典结论。完整证明由 Lean 内核检查。
+第 3 款在 `WholeFormula` 中由 $\operatorname{Re}(s) = 2$ 竖直拉普拉斯变换对消与 $L^1$ 傅里叶反演导出无条件显式恒等式，并在 `RHPowerThreshold` 中使用 `hRH` 确立 $\frac{1}{2} < \theta$ 充要门槛；第 4 款对分子分母素因子分解逐素数对消实绝对值与 `padicNorm` 有限乘积证得恒等于 $1$；第 5 款在 `D5/S3/Zeros/GRH` 中由 $\theta$-提升协体积不等式导出的单侧加权素数余项界配合极性朗道引理的实留数符号条件与二次扭曲的不抵消性，给出 $\operatorname{Re}(s) > \frac{1}{2}$ 处的不消失性（主特征排除 $s = 1$），再由函数方程排除左半临界带零点并在模 $q = 1$ 处推出经典结论。完整证明由 Lean 内核检查。
 :::
 
 现在审视 2026 年 11 月 Levent Alpöge 公布的 Lean 4 形式化证明架构及其在 `D5/S3/Zeros/GRH`（约 $76{,}000$ 行 `lsernau/grh-lean` 紧凑版与配套导读专著 *Symmetry on the Critical Line*）中的模块化实现：为什么全体非平凡零点被分毫不差地锁死在 $\sigma = \frac{1}{2}$，而不是 $\frac{3}{5}$ 或 $\frac{4}{7}$？其底层由三大环环相扣的数学引擎驱动，而每一台引擎都在 `OmegaMath` 的极小圆弧几何中亮出清晰的结构对应（`手工推导` / `MODEL`）：
 
 ### 31.9.2.1 朗道单侧正性与无折角斜坡平滑核 {#sec-ch31-9-2-1}
 
-若直接对冯·曼戈尔特函数做平直硬截断 $\psi(x) = \sum_{n \le x} \Lambda(n)$，不连续阶跃核 $\mathbf{1}_{u \ge 1}$ 的梅林变换仅为 $\frac{1}{s}$，在竖直线上仅按 $\mathcal{O}(\lvert t\rvert^{-1})$ 慢衰减并激发出剧烈的边界吉布斯—图兰假零点尖刺（[§31.2](ch34-s29-arithmetic-pivots-and-resonant-tunneling.md)）。反之，将不连续阶跃替换为在 $u = 1$ 处连续闭合的**分段线性斜坡平滑核** $k_{\mathrm{ramp}}(u) := (u - 1)_+ = \max(u - 1, 0)$，构造积分平滑和 $\psi_1(x) = \sum_{n \le x}\Lambda(n)\bigl(\frac{x}{n} - 1\bigr)$，其梅林核即刻升阶为二次绝对可积核（`手工推导`）：
+若直接对冯·曼戈尔特函数做平直硬截断 $\psi(x) = \sum_{n \le x} \Lambda(n)$，不连续阶跃核 $\mathbf{1}_{u \ge 1}$ 的梅林变换仅为 $\frac{1}{s}$，在竖直线上仅按 $\mathcal{O}(\lvert t\rvert^{-1})$ 慢衰减并激发出剧烈的边界吉布斯—图兰假零点尖刺（[§31.2](ch34-s29-arithmetic-pivots-and-resonant-tunneling.md)）。反之，将不连续阶跃替换为在 $u = 1$ 处连续闭合的**分段线性斜坡平滑核** $k_{\mathrm{ramp}}(u) := (u - 1)_+ = \max(u - 1, 0)$，构造积分平滑和 $\psi_1(x) = \sum_{n \le x}\Lambda(n)\bigl(\frac{x}{n} - 1\bigr)$。这里 $\Lambda(p^j)=\log p$（$p$ 为素数，$j\ge1$），其余情形取零。扣除主项后得到 $U(x)=\psi_1(x)-x\log x+(1+\gamma)x$，其中 $\gamma$ 为欧拉常数。斜坡核的梅林变换具有二次竖直衰减。第二式的 `hRH` 由冻结的 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供。
 
 $$
 \begin{aligned}
@@ -207,9 +321,15 @@ $$
 \end{aligned}
 $$
 
-其极点分母 $\frac{1}{s(s - 1)}$ 与冻结积分显式公式 [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) 中的零点权重 $\frac{1}{\rho(1 - \rho)}$ 严丝合缝同构，并与平方根阈值 [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff) 精确接轨！
+第一式的分母对应积分显式公式中的零点权重 $1/(\rho(1-\rho))$。第二式表明对每个 $\beta=\tfrac12+\varepsilon$（$\varepsilon>0$），$x^\beta-U(x)$ 在充分大的 $x$ 上非负，起点可依赖于 $\varepsilon$。令 $v=\log x$ 并除以 $e^v$，同一不等式写成 $e^{-v}U(e^v)\le e^{(\beta-1)v}$。[`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)、[`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)
 
-在 2026 形式化证明架构中（`文献结果`），利用斜坡型平滑组合消去 $s = 1$ 主极点尖刺，并结合**朗道（Landau 1905）非负系数狄利克雷级数实轴奇点引理**，证明 $\operatorname{Re}(s) > \frac{1}{2}$ 无零点便归约为对某一正性构造量建立**单侧上界** $G(x) \le x^{\frac{1}{2} + \varepsilon}$（而无需双侧绝对值夹逼）；在几何对照下（`MODEL`），用连续斜坡核抹除阶跃尖刺，恰如极小圆弧体 $\mathcal{B}_\Omega$ 用二阶光滑圆弧腰部（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）一举消除平直光锥小菱形 $\diamondsuit$ 在赤道中点 $u = \frac{1}{2}$ 处的 $90^\circ$ 导数折角棱 $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$（[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)）！
+冻结的广义黎曼猜想证明使用二次扭曲的余项。取素数 $d\equiv7\pmod8$ 与正整数 $M$，且 $(M,d)=1$。设 $\chi_d(n)=(n/d)$，权重 $w(n)=\Lambda(n)(1-\chi_d(n))$ 用于 $n\equiv1\pmod M$，其余取零。若 $C_{d,M}=\operatorname{Re}\operatorname{logDerivMean}(d,M,1)$，则对 $x>0$，斜坡尺度下的带扭曲余项为 $A_{d,M}(x)=R_w(x)-x\log x/\varphi(M)-xC_{d,M}$，其中 $R_w(x)=\sum_n w(n)(x/n-1)_+$。冻结引理以 $E(v)=e^{-v}A_{d,M}(e^v)=\operatorname{primeError}(d,M,e^v)$ 给出留数函数为 $r$ 的 `IsPolar` 表示。[`primeError_eq_sum`](lean:D5/S3/Zeros/GRH/New/Endgame/PrimeError.primeError_eq_sum)、[`isPolar_primeError`](lean:D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError)
+
+对 $\beta>0$，极性朗道引理同时要求 $E(v)\le e^{(\beta-1)v}$ 最终成立，以及对每个实数 $x>\beta$ 有 $\operatorname{Re}r(x)\ge0$。前一条件在斜坡尺度下等价于 $x^\beta-A_{d,M}(x)\ge0$ 最终成立。由此可推出 $\operatorname{Re}\rho>\beta$ 时 $r(\rho)=0$。留数含原函数与扭曲函数在同一点的零点重数之差，因此还需选择在目标处不消去重数的扭曲，才可从留数消失排除该零点。[`IsPolar.landau`](lean:D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau)、[`exists_entireL_quadTwist_ne_zero`](lean:D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero)
+
+在几何对照下（`MODEL`），用连续斜坡核抹除阶跃尖刺，恰如极小圆弧体 $\mathcal{B}_\Omega$ 用二阶光滑圆弧腰部（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）一举消除平直光锥小菱形 $\diamondsuit$ 在赤道中点 $u = \frac{1}{2}$ 处的 $90^\circ$ 导数折角棱 $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$（[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)）！
+
+八分球地址给出了一个可精确核验的正系数模型。给长度 $L$ 的地址 $w$ 赋权 $D(w)^{-t}$，其中 $t\ge0$，$D(w)$ 是三个本原列的格指数。将同层权重全部记在整数 $n=4^L$ 上，其余系数取零。每层的三个角分支保持指数，一个中心分支使指数加倍，故 $a_{4^L}=(3+2^{-t})^L$。在收敛半平面，狄利克雷级数为 $1/[1-(3+2^{-t})4^{-s}]$，实收敛横坐标 $\log_4(3+2^{-t})$ 处确有简单极点。这个地址模型同时满足系数非负和整数格体积下界，横坐标严格大于 $1/2$。实际素数余项的半平面控制还用到上文的单侧估计。[地址系数与极点计算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370039151)
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="landau-ramp-smoothing-vs-diamond-crease" height="520"}
 **朗道单侧正性斜坡平滑核对比平直阶跃与菱形 $90^\circ$ 折角实验卡（`landau-ramp-smoothing-vs-diamond-crease`）。** 左台并置半透明品红色外切光锥小菱形 $\diamondsuit$ 在 `u = 1/2` 处的品红色 $90^\circ$ 折角环（$\Delta w' = -2$）与紫色极小圆弧体 $\mathcal{B}_\Omega$ 的青色光滑腰环（$\Delta w' = 0$），右板对照品红色阶跃虚线 $1[t \ge 1]$、青色连续斜坡 $(t - 1)_+$ 与墨色插值核；将琥珀色手柄由 $\lambda = 0$ 推至 $\lambda = 1$，折角斜率跳变 $-2(1-\lambda)$ 与 $t = 1$ 处品红色尖刺高 $1 - \lambda$ 同步归零（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
@@ -217,43 +337,106 @@ $$
 
 ### 31.9.2.2 自守格拉姆行列式上界与阿代尔乘积公式刚性下界 {#sec-ch31-9-2-2}
 
-为了无循环地锁死上述增长率，第二台核心引擎在自守 $\theta$-级数辅助向量族 $\{v_1, \dots, v_r\}$ 上构造**格拉姆内积矩阵** $\mathbf{G} = [\langle v_i, v_j\rangle]$——几何上即高维圆弧单胞的有向余体积平方——并将其夹在两堵铁壁之间（`文献结果` + `手工推导`）：
+算术 $\theta$ 提升论证中的余体积界适用于在相应假设下选取的非退化辅助数据。模 $1$ 的 `HypsAlt` 构造使用 $\theta$ 提升、伽罗瓦表示、余体积界与局部匹配。下面的欧氏格拉姆计算给出一个具体对照。[@rem-ch31-alpoge-landau-seesaw-literature] [附录 M.1 的算术输入](ch34-s28-s03-s01-sampling-windows.md#sec-ch34-s28-s03-s01-sampling-windows)
+
+取三个非零整四元数 $a,b,c$，内积取 $\mathbb R^4$ 上的标准欧氏内积。记 $(v_1,v_2,v_3)=(a,b,c)$，令 $G=[\langle v_i,v_j\rangle]$。归一化前的格拉姆行列式是整数 $N=\det G$，并记 $P=\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2>0$。把 $G$ 的第 $i$ 行和第 $i$ 列各除以 $\lVert v_i\rVert$，便得到单位向量的格拉姆矩阵。它的行列式 $\operatorname{detGram3}(a,b,c)=N/P$ 是这三个单位向量张成的平行体的体积平方。由 $x^{\mathsf T}Gx=\lVert\sum_i x_i v_i\rVert^2$ 可知，$G$ 半正定，且 $N>0$ 当且仅当 $a,b,c$ 线性无关。阿达马不等式给出 $N\le P$。
+
+设非零有理行列式 $q$ 的既约分母整除正整数 $D$。那么 $Dq$ 是非零整数，对每个素数 $p$ 都有 $\operatorname{padicNorm}(p,Dq)\le 1$。对 $Dq$ 应用乘积公式，得到 $\lvert Dq\rvert=\left(\prod_p^{\mathrm{fin}}\operatorname{padicNorm}(p,Dq)\right)^{-1}\ge 1$，所以 $\lvert q\rvert\ge 1/D$。当 $N>0$ 时，整数下界 $N\ge1$ 除以 $P$ 就给出归一化下界 $1/P$。[`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)
 
 $$
 \begin{aligned}
-0 < \mathcal{F}_{\mathrm{Adelic}}(D) &\le \det\mathbf{G} \le \prod_{j=1}^{r} \langle v_j, v_j\rangle, \\
-\lvert N\rvert &= \prod_{p}^{\mathrm{fin}} \operatorname{padicNorm}(p, N)^{-1} \ge 1 \qquad (N \in \mathbb{Z} \setminus \{0\}).
+0\le N/P &\le 1,\\
+1/P\le N/P &\le 1 \qquad (N>0).
 \end{aligned}
 $$
 
-右端上界是经典的**阿达马（Hadamard）行列式对角范数乘积不等式**，左端正下界则植根于算术整性与乘积公式铁律——“任何非零整数的阿基米德绝对值至少为 $1$”！在 `OmegaMath` 有理底座上，这一刚性下界由冻结定理 [`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula) 给出最透明的算术原型（`手工推导`）：对一切非零整数 $N \in \mathbb{Z}\setminus\{0\}$，素数 $p$-进范数恒满足 $\operatorname{padicNorm}(p, N) \le 1$，故 $\lvert N\rvert \cdot \prod_p \operatorname{padicNorm}(p, N) = 1$ 直接迫使 $\lvert N\rvert \ge 1$（对公分母整除 $D \ge 1$ 的非零有理数 $q$ 则给出正下界 $\lvert q\rvert \ge D^{-1}$）；配合理想正交双弧三元组的严格正格拉姆余量 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4} > 0$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）与单纯二上链闭合正合律（[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)），算术体积单胞被彻底禁止坍缩为零体积平直碎片！
+对 $(\mathbf{1},p_{1/2},q_{1/2})$，范数平方分别为 $1,2,2$，且 $N=1$，所以归一化行列式恰好达到下界 $1/P=1/4$。冻结的正交三元组结果用 `IntRatio.Equivalent` 表达同一个等式。[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)
+
+对 $(\mathbf{1},p_{1/2},p_{1/2}^{2})$，第三个向量等于 $2(p_{1/2}-\mathbf{1})$，所以三者线性相关。此时 $P=8$，而 $N/P=0$。正下界以 $N>0$ 为前提。
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="gram-covolume-adelic-product-floor" height="520"}
-**格拉姆余体积阿达马上界与阿代尔乘积公式整性地板实验卡（`gram-covolume-adelic-product-floor`）。** 虚线墨色单位立方体标示阿达马上界 $1$，三条青色单位向量 $a, b, c$ 张成受光紫色平行体承载 $\operatorname{detGram3}$，当整数格拉姆行列式 $\det G \neq 0$ 时由乘积公式 $\lvert N\rvert\prod_p\lvert N\rvert_p = 1 \implies \lvert\det G\rvert \ge 1$ 托在青色整性地板 $1/(\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2)$ 之上（基准三元组 `(1, pHalf, qHalf)` 恰落在地板 $\frac{1}{4}$ 上）；拖动琥珀色手柄切换五组整四元数三元组，对比地板支撑与第五站共线倍增（$\det G = 0$）的零体积坍缩（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
+**格拉姆余体积阿达马上界与阿代尔乘积公式整性地板实验卡（`gram-covolume-adelic-product-floor`）。** 三条青色单位向量张成的紫色平行体，其体积平方为归一化格拉姆行列式 $N/P$。其中 $N=\det G$ 由原来的整四元数 $a,b,c$ 计算，$P=\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2$ 是它们的范数平方之积。虚线立方体标出阿达马上界 $1$。当 $N$ 是正整数时，青色地板 $1/P$ 给出 $N/P$ 的下界。拖动琥珀色手柄可切换五组三元组。`(1, pHalf, qHalf)` 的 $N=1$、$P=4$，所以 $N/P=1/4$ 恰好达到下界。第五站的共线倍增给出 $N=0$、$P=8$、$N/P=0$，图上标出参考值 $1/8$（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
 :::
 
 ### 31.9.2.3 m 步 θ-提升链的平方根最小作用量拉锯平衡 {#sec-ch31-9-2-3}
 
-最富戏剧性的关键一跃随之浮现：**为什么格拉姆行列式的上下界夹逼，最终精准吐出指数 $\frac{1}{2}$？** 在 2026 证明架构中（`文献结果`），为了控制不定酉群上的自守内积，证明借库德拉（Kudla）**拉锯对偶恒等式（seesaw identity）**铺设了一条长度为 **$m$ 步的 $\theta$-提升（theta-lift）中继链**，将问题逐步过渡到**正定紧致群／正定整格**——后者正是本书紧致三维球面赫维茨晶核与拉马努金素旋子赫克格（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces)）在高阶自守群上的同源亲族！在尺度 $x > 0$ 上，这条 $m$ 步中继链天然面临两股反向拉扯的代价：
+**平方根指数在拉锯代价模型中如何出现？** 2026 证明架构中的自守内积控制涉及库德拉（Kudla）的**拉锯对偶恒等式（seesaw identity）**、$\theta$-提升（theta-lift）与正定紧致群／正定整格（`文献结果`，见上节）。本书的紧致三维球面赫维茨晶核与拉马努金素旋子赫克格（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces)）提供几何对照。在尺度 $x>0$ 上，以 $m$ 步中继链定义两股反向拉扯的玩具代价（`MODEL`）：
 
-- **两端入口切向误差 $\mathcal{E}_{\mathrm{end}}(m) \sim \frac{x}{m}$**：首尾极点 `0` 与 `1` 处的平滑截断与入口残差，随中继步数 $m$ 加密而被反比摊薄；
-- **中段分母曲率税 $\mathcal{E}_{\mathrm{mid}}(m) \sim m$**：每多走一步 $\theta$-提升中继，有理阿代尔乘积下界 $\lvert q\rvert \ge D^{-1}$ 中的素数分母复杂度与判别式对数税便随步数 $m$ 线性累积！
+- **两端入口切向误差 $\mathcal{E}_{\mathrm{end}}(m):=\frac{x}{m}$**：以反比下降模拟中继加密时首尾极点 `0` 与 `1` 的入口残差；
+- **中段分母曲率税 $\mathcal{E}_{\mathrm{mid}}(m):=m$**：以线性增长模拟中继步数增加时的中段代价，类比有理阿代尔分母复杂度。
 
-将两端入口误差与中段分母曲率税相加，一行精确平方配方法（AM–GM 不等式，`手工推导`）当场锁定全局唯一极小鞍点：
+将两个模型代价相加，平方配方法（AM–GM 不等式，`手工推导`）对正实数 $m$ 给出唯一全局极小值：
 
 $$
 \mathcal{E}_{\mathrm{total}}(m; x) \;=\; \frac{x}{m} + m \;=\; \left(\sqrt{\frac{x}{m}} - \sqrt{m}\right)^2 + 2\sqrt{x} \;\ge\; 2\,x^{\mathbf{1/2}},
 $$
 
 $$
-\frac{x}{m} \;\asymp\; m \quad \Longleftrightarrow \quad m_* \;\asymp\; \sqrt{x} \;=\; x^{\mathbf{1/2}} \quad \Longrightarrow \quad \mathcal{E}_{\mathrm{total}}(m_*; x) \;\asymp\; 2\,x^{\mathbf{1/2}}!
+\frac{x}{m}=m \quad \Longleftrightarrow \quad m=m_*=\sqrt{x} \quad \Longrightarrow \quad \mathcal{E}_{\mathrm{total}}(m_*;x)=2\sqrt{x}.
 $$
 
-在极小圆弧几何视角下（`MODEL`），这揭示了临界实部 $\sigma = \frac{1}{2}$ 的变分本质：正如琴森凸性使连接 `0` 与 `1` 的 $m$ 段圆弧链在等步角对称分配时取得最小累积正矢，步数过少（$m \ll \sqrt{x}$）会让首尾两极切向误差 $\frac{x}{m}$ 爆表而退化为生硬折线，步数过多（$m \gg \sqrt{x}$）又会让中段有理分母复杂度 $m$ 压垮乘积公式正下界；**唯有在精确平方根步数 $m_* \asymp x^{1/2}$ 处，极点闭合张力与中段素数分母曲率税达成 `1 : 1` 等权握手，将最小总误差指数永久锁定在赤道 $\frac{1}{2}$！**
+若将 $m$ 限制为正整数，相邻差为 $\mathcal E_{\mathrm{total}}(m+1;x)-\mathcal E_{\mathrm{total}}(m;x)=1-x/[m(m+1)]$。差值随 $m$ 严格递增，故当且仅当 $x=m(m+1)$（$m\ge1$ 为整数）时有两个并列最优步数 $m,m+1$。例如 $x=2$ 时，$m=1,2$ 的总代价均为 $3$。
+
+在极小圆弧几何视角下（`MODEL`），正如琴森凸性使连接 `0` 与 `1` 的 $m$ 段圆弧链在等步角对称分配时取得最小累积正矢，步数过少（$m\ll\sqrt{x}$）时入口模型代价占优，步数过多（$m\gg\sqrt{x}$）时分母模型代价占优。连续模型在 $m_*=\sqrt{x}$ 达成 `1 : 1` 等权平衡。实际 RH 证明的指数来自算术单侧估计。附录 M.1 所述模 $1$ 的论证在 `TopG` 族与模 $1$ 宿主等相应假设下，固定损失指数 $e_D=2,e_L=0$，对每个充分小的 $\varepsilon>0$，以 $m\le x^{1/2+\varepsilon/2}$ 及群大小、特征权重和误差界导出 $U(x)\le x^{1/2+9\varepsilon}$，在任意晚的整段窗口 $[Y,Y^{3/2}]$ 上成立。取充分小的 $\varepsilon>0$ 并应用单侧窗口判据，得到 RH。$x/m+m$ 的最小值只给出本模型的平方根尺度。[附录 M.1 的算术单侧估计及假设](ch34-s28-s03-s01-sampling-windows.md#sec-ch34-s28-s03-s01-sampling-windows)
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="theta-lift-m-step-seesaw-sqrt-balance" height="520"}
-**$m$ 步 $\theta$-提升链拉锯平衡与 $x^{1/2}$ 平方根鞍点实验卡（`theta-lift-m-step-seesaw-sqrt-balance`）。** 在基准尺度 $X = 64$ 下，左台紫色纺锤 $\mathcal{B}_\Omega$ 上并列两端品红色切向喇叭 $X/m$、$m$ 根紫色中段横档与青色总误差链，底部墨色拉锯横梁两端悬挂 $X/m$ 与 $m$，右板同步绘制品红色曲线 $X/m$、紫色直线 $m$ 与青色总和包络；在唯一平方根鞍点 $m_* = \sqrt{X} = 8$（`8 + 8 = 16 = 2√64`）处链条贴合纺锤且横梁持平，拖动右端琥珀色手柄偏离 $m_*$ 即可直观对比欠剖分与过剖分的双向失衡（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]）。
+**$m$ 步 $\theta$-提升链拉锯代价模型（MODEL）与 $x^{1/2}$ 平方根鞍点实验卡（`theta-lift-m-step-seesaw-sqrt-balance`）。** 在基准尺度 $X = 64$ 下，左台紫色纺锤 $\mathcal{B}_\Omega$ 上并列两端品红色切向喇叭 $X/m$、$m$ 根紫色中段横档与青色总误差链，底部墨色拉锯横梁两端悬挂 $X/m$ 与 $m$，右板同步绘制品红色曲线 $X/m$、紫色直线 $m$ 与青色总和包络；在唯一平方根鞍点 $m_* = \sqrt{X} = 8$（`8 + 8 = 16 = 2√64`）处链条贴合纺锤且横梁持平，拖动右端琥珀色手柄偏离 $m_*$ 即可直观对比欠剖分与过剖分的双向失衡（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]）。
 :::
+
+### 哪些有限 Li 读数保留径向偏移？ {#sec-ch31-9-li-radial-projection}
+
+由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡泽塔零点 $\rho$ 的实部均为 $1/2$，故其 Cayley 旋子 $z=1-1/\rho$ 位于单位圆上。为比较[Li 矢高模型](ch34-s30-arc-body-calculus-and-finite-stokes.md#prop-ch34-li-sagitta-frozen)的有限读数，取相位为 $\pm\theta_j$、径向对数为 $\pm\eta_j$ 的合成四重组。径向投影把两种半径都置为一，并保留各项重数。一组对第 $n$ 项 Li 和的贡献为 $4-4\cos(n\theta_j)\cosh(n\eta_j)$，与投影和之差为 $-4\cos(n\theta_j)(\cosh(n\eta_j)-1)$。
+
+取 $K$ 个四重组，令 $\theta_j=(2j+1)\pi/(2K)$、$0\le j<K$，并固定共同径向偏移 $\eta>0$。这 $2K$ 个单位相位是 $z^{2K}=-1$ 的全部根。它们的第 $n$ 次幂和为零，除非 $n=2Km$，此时为 $2K(-1)^m$。故前 $2K-1$ 个 Li 读数与单位相位投影完全相同。第 $2K$ 项首次不同，第 $4K$ 项首次为负。
+
+对 $K$ 个四重组，首次差异的序号已达上界。原旋子和投影旋子的首一根多项式均为 $4K$ 次，常数项为一。四重组对取倒数封闭，所以系数回文。Newton 恒等式由前 $2K$ 个幂和确定前 $2K$ 个系数，其余由回文确定。若这些 Li 读数也一致，则两组带重数的根必相同。
+
+**用有限矩阵识别离圆（手工推导）。** 对按重数计的 $K$ 个四重组，取 $m_n=(4K)^{-1}\sum_z z^n$。有限 Li 读数给出 $m_n=1-\Lambda_n/(4K)$，并有 $m_0=1$、$m_{-n}=m_n\in\mathbb R$。令 $x=(z+z^{-1})/2$，将共轭的 $x$ 归为一类，共得 $r\le K$ 类。那么矩阵 $T=(m_{j-i})_{0\le i,j\le 2r}$ 半正定当且仅当全部旋子在单位圆上。
+
+对实系数多项式 $f(z)=\sum_{j=0}^{2r}c_jz^j$，有
+
+$$
+c^{\mathsf T}Tc=\frac1{4K}\sum_z f(z)f(z^{-1}).
+$$
+
+若每个旋子在单位圆上，右边是模平方的平均。若有非实的 $x$，取 $f(z)=z^rP(x)$，其中 $P$ 为次数至多 $r$ 的实多项式。在每类代表上要求 $\operatorname{Re}P(x)=0$。$r$ 个齐次条件容许非零解。若解在全部代表上取零，共轭对称性会给出多于 $r$ 个根。因此至少一个 $P(x)$ 为非零纯虚数。每个四重组的贡献为 $\operatorname{Re}(P(x)^2)/K$，总和严格为负。
+
+若所有代表 $x$ 为实数且有 $x_*\notin[-1,1]$，以次数为 $r-1$ 的多项式 $Q$ 在其余代表上取零，再令 $f(z)=z^r(z-z^{-1})Q(x)$。各项为 $-4(x^2-1)Q(x)^2$，仅 $x_*$ 留下负项。其余情形中 $x\in[-1,1]$，而 $z^2-2xz+1=0$ 的两根均在单位圆上。
+
+前述共同径移例给出 $T_{2K-1}=I$。加入第 $2K$ 阶矩后，单位向量 $(e_0+e_{2K})/\sqrt2$ 的二次型变成 $1-\cosh(2K\eta)$，所以统一的 $2K$ 界达到。此例的矩阵正性在第 $2K$ 阶就失效，单个 Li 读数到第 $4K$ 阶才出现负值。
+
+若每个实际相位偏离标定值 $\theta_j$ 达 $\Delta_j$，同一个向量给出
+
+$$
+1+m_{2K}=1-\frac1K\sum_j\cos(2K\Delta_j)\cosh(2K\eta_j).
+$$
+
+设每个相位误差独立满足 $|2K\Delta_j|\le q_j\le\pi/2$，并且误差区间内的制备在模型中均可取。使该二次型最大的选择在区间端点，故最坏情形只需将余弦替换成 $\cos q_j$。若最后一阶矩的测量误差至多为 $\varepsilon$，记录的二次型小于 $-\varepsilon$ 即可认证负性。在小偏移下，二次型的首项为 $2K\sum_j(\Delta_j^2-\eta_j^2)$。相位漂移与径移在同一阶竞争。
+
+由逆映射 $\rho=1/(1-z)$，当 $z=e^\eta e^{i\theta}$ 时，横向偏移与高度分别为
+
+$$
+\operatorname{Re}\rho-\tfrac12=-\frac{\sinh\eta}{2(\cosh\eta-\cos\theta)},\qquad
+\operatorname{Im}\rho=\frac{\sin\theta}{2(\cosh\eta-\cos\theta)}.
+$$
+
+当 $\cos\theta<e^{-|\eta|}$ 时，各点在开临界带内。取 $\eta=\alpha(\pi/(2K))^2$，其中 $0<\alpha<1/2$ 固定，即满足此条件。最小相位处的横向偏移绝对值趋于 $\alpha$，高度渐近于 $2K/\pi$。在这个合成比较中，即使横向偏移趋于固定非零值，起初的有限读数仍完全一致。
+
+若预先标定相位并允许各个 $\eta_j$ 独立变化，$K$ 个指定读数即可恢复径移平方 $u_j=\eta_j^2$。取 $\nu_0=2K$、$\nu_i=i$，其中 $1\le i<K$。正交余弦矩阵 $U$ 的第零行恒为 $1/\sqrt K$，其余元素为 $\sqrt{2/K}\cos(i\theta_j)$。因 $\cos(2K\theta_j)=-1$，第 $2K$ 项 Li 残差提供常数行。将各项残差除以 $-2\nu_i^2$ 并按行归一，常数行再变号，得到
+
+$$
+F_i(u)=\sum_j U_{ij}\frac{2(\cosh(\nu_i\sqrt{u_j})-1)}{\nu_i^2}.
+$$
+
+$U^{\mathsf T}F(u)$ 的首项为 $u$。第 $m\ge2$ 次项为 $2U^{\mathsf T}\operatorname{diag}(\nu_i^{2m-2})Uu^{\circ m}/(2m)!$。于是，在 $0\le u_j\le M$ 的盒上，余项 $R(u)=U^{\mathsf T}F(u)-u$ 的欧氏 Lipschitz 常数至多为 $\sinh z/z-1$，其中 $z=2K\sqrt M$。当 $z\le1$ 时，归一化读数映射的 Lipschitz 下界为 $2-\sinh1$。若比较点须在开临界带内，选择估计闭盒的各坐标上界，使 $\cos\theta_j<e^{-\eta_j}$ 在盒内处处成立。
+
+若标定的单位圆基线已知，且每个原始 Li 读数的误差至多为 $\varepsilon$，则归一化后的欧氏误差至多为
+
+$$
+\varepsilon\left[\frac1{64K^5}+\frac1{2K}\sum_{n=1}^{K-1}\frac1{n^4}\right]^{1/2}.
+$$
+
+对归一化数据 $y$，迭代 $v\mapsto\Pi(U^{\mathsf T}y-R(v))$，其中 $\Pi$ 是到容许盒的坐标投影。投影不扩张距离，该映射为压缩映射。所得平方径移误差至多为归一化读数误差除以 $2-\sinh1$。开平方即可得出各径移的误差界。由区域不变性，少于 $K$ 个连续实读数无法识别开 $K$ 维盒内的任意径移。共同径移恰好不出现在前 $K-1$ 个所选频率中，第 $2K$ 项给出这个自由度。
 
 ---
 
@@ -266,9 +449,9 @@ $$
 
 1. **`0 · 1/2 · 1` 腔体—临界带三锚映射**：将 $\mathcal{B}_\Omega$ 的过去出发极点 $u = 0$、光滑最大腰宽赤道 $u = \frac{1}{2}$（$\Delta w_+'(\frac{1}{2}) = 0$）与未来闭合极点 $u = 1$ 对读为完备 $\xi(s)$ 的边界端点 $\{0, 1\}$（$\xi(0) = \xi(1) = \frac{1}{2}$）与凯莱单位圆临界脊线 $\operatorname{Re}(\rho) = \frac{1}{2}$（$\lVert(\rho - 1)/\rho\rVert = 1$）；
 
-2. **斜坡消刺与格拉姆—阿代尔非退化体积夹逼**：以连续斜坡核 $k_{\mathrm{ramp}}(u) = (u - 1)_+$（梅林核 $\frac{1}{s(s-1)}$）对读 $\mathcal{B}_\Omega$ 消除平直菱形 $90^\circ$ 中点折角棱，并以格拉姆余体积正下界 $\det\mathbf{G} \ge \mathcal{F}_{\mathrm{Adelic}}(D) > 0$ 对读阿代尔乘积守恒与正交双弧体积非退化；
+2. **斜坡消刺与格拉姆—阿代尔非退化体积夹逼**：以连续斜坡核 $k_{\mathrm{ramp}}(u) = (u - 1)_+$（梅林核 $\frac{1}{s(s-1)}$）对读 $\mathcal{B}_\Omega$ 消除平直菱形 $90^\circ$ 中点折角棱，并以非退化格拉姆余体积的正下界 $\det\mathbf{G} \ge \mathcal{F}_{\mathrm{Adelic}}(D) > 0$ 对读阿代尔乘积守恒与正交双弧体积非退化；
 
-3. **$m$ 步中继链平方根最小作用量鞍点**：对尺度 $x > 0$ 与中继步数 $m > 0$，以总代价泛函 $\mathcal{E}_{\mathrm{total}}(m; x) := \frac{x}{m} + m \ge 2\sqrt{x}$ 在 $m_* = \sqrt{x}$ 处的唯一等权平衡刻画 $\sigma = \frac{1}{2}$ 赤道锁线律，并以 $\delta > 0$ 时的幂次分裂 $X^{1/2+\delta} - X^{1/2-\delta} > 0$ 表征反事实离轴腔体撕裂。
+3. **$m$ 步中继链平方根代价模型**：对尺度 $x>0$，玩具总代价 $\mathcal{E}_{\mathrm{total}}(m;x):=\frac{x}{m}+m\ge2\sqrt{x}$ 在正实数 $m_*=\sqrt{x}$ 处唯一等权最小，整数步数在 $x=m(m+1)$ 时可能并列。平方根尺度与 $\sigma=\frac12$ 作模型对照，实际 RH 的指数来自上文引用的算术单侧估计。以 $\delta>0$ 时的幂次分裂 $X^{1/2+\delta}-X^{1/2-\delta}>0$ 表征反事实离轴腔体撕裂（$X>1$）。
 :::
 
 下表沿四个结构维度汇总 $\mathcal{B}_\Omega$ 几何性质、黎曼临界线与 2026 证明架构核心机制及反事实离轴破缺后果（`MODEL`）：
@@ -276,8 +459,8 @@ $$
 | 对偶与审计维度 | 极小圆弧时空体 $\mathcal{B}_\Omega$（`OmegaMath` 原胞） | 黎曼猜想 $\operatorname{Re}(\rho) \equiv \frac{1}{2}$ 与 2026 证明架构机制 | 反事实破缺后果（假想存在离轴零点 $\delta > 0$） |
 | :--- | :--- | :--- | :--- |
 | **1. 因果与对称结构** | `0 ⇉ 1/2 ⇉ 1` 共轭双圆弧（$Q = \frac{1}{2}$），赤道 $u = \frac{1}{2}$ 跨过去—未来自对偶镜像 | $\xi(s) = \xi(1 - s)$，$\xi(0) = \xi(1) = \frac{1}{2}$，非平凡零点全锁在单位圆脊线 $\sigma = \frac{1}{2}$ | 正逆演化模长失衡 $X^{1/2+\delta} \neq X^{1/2-\delta}$，双圆弧在极点 `1` 撕裂不闭合 |
-| **2. 体积与非退化锁** | 母公理格拉姆半正定 $\det\mathbf{G}_n \ge 0$，正交双弧余量 $\operatorname{detGram3} = \frac{1}{4} > 0$ | 自守辅助向量格拉姆行列式阿达马上界配整性／乘积公式正下界 $\lvert N\rvert_\infty \ge 1$ | 幂和托普利茨核跌入负特征值 $\lambda_{\min} < 0$，圆弧胞坍缩为零体积平直片 |
-| **3. 最优步数与 `1/2` 起源** | 琴森凸性使 $m$ 段圆弧链在对称等分步角处最小化累积正矢 | $m$ 步 $\theta$-提升拉锯对偶：入口残差 $\frac{x}{m}$ 加分母税 $m$ 在 $m_* \asymp x^{1/2}$ 锁死 $2x^{1/2}$ | 边界切向误差发散（$m \ll \sqrt{x}$）或中间素分母复杂度雪崩（$m \gg \sqrt{x}$） |
+| **2. 体积与非退化锁** | 母公理格拉姆半正定 $\det\mathbf{G}_n \ge 0$，正交双弧余量 $\operatorname{detGram3} = \frac{1}{4} > 0$ | 自守辅助向量格拉姆行列式阿达马上界配非退化情形的整性／乘积公式正下界 $N\ge1$ | 幂和托普利茨核跌入负特征值 $\lambda_{\min} < 0$，圆弧胞坍缩为零体积平直片 |
+| **3. 最优步数与 `1/2` 模型尺度** | 琴森凸性使 $m$ 段圆弧链在对称等分步角处最小化累积正矢 | 拉锯代价（`MODEL`）$\frac{x}{m}+m$ 在正实数 $m_*=\sqrt{x}$ 处最小，为 $2\sqrt{x}$。实际 RH 指数见附录 M.1 的算术单侧估计 | 边界切向误差发散（$m \ll \sqrt{x}$）或中间素分母复杂度雪崩（$m \gg \sqrt{x}$） |
 | **4. 各向同性谱磨光** | 赫维茨／LPS 素旋子（`hurwitz_core_unit`、`lps_hecke_traces`）编织无折角圆弧纺锤 | 狄利克雷 GRH 保证全部模 $q$ 互素同余类 $\pi(X; q, a)/X$ 一致 $O(X^{-1/2}\ln(qX))$ 平方根相消 | 素数分布出现方向性偏聚褶皱，流形退化出 $90^\circ$ 光锥小菱形折角尖刺 |
 
 ::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="冻结的 RH 与狄利克雷 GRH、经典数论与自守提升文献及未决开放前沿边界（文献结果 / OPEN）"}
@@ -330,12 +513,12 @@ $$
 
 ---
 
-**如果说原初极小圆弧体 $\mathcal{B}_\Omega$ 给出了宇宙因果鼓面的几何形状（`0 ⇉ 1/2 ⇉ 1`），那么全部锁死在临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 上的黎曼零点 $\{\rho_n = \frac{1}{2} + \hat{\mathbf{i}}\gamma_n\}$ 就是敲响这面因果鼓时严守赤道腰环的本征泛音——鼓面无折角与泛音居赤道，本是同一条自对偶最小作用量定律的一体两面！**
+**在本书的几何图像（MODEL）中，$\mathcal{B}_\Omega$ 的光滑腰环充当鼓面，临界线零点的虚部 $\gamma_n$ 标记想象中的泛音。腰环的位置由圆弧给定，零点的实部由本节引用的算术定理给定。**
 
-在下面的完整三维交互实验室 `OMEGA//ARC-RH` 中，请自由切换双透镜并依次巡览全部五张递进实验卡——从 `0 · 1/2 · 1` 赤道腰环驻波模、朗道斜坡平滑消刺、格拉姆余体积阿代尔正下界、$m$ 步 $\theta$-提升平方根拉锯鞍点（`X = 64, m* = 8, 8 + 8 = 16`）直至反事实离轴 $\delta > 0$ 的纺锤撕裂检验——至此，整部第三十一章从素数极小圆弧路径积分、算术枢轴隧穿、埃尔米特—比勒单调锁、实数误差放大轴阿代尔闭合、全息圆弧螺线管、黎曼 1854 + 1859 谱磨光、素数寄存器—零点暗态双均匀对偶、素数阶乘级联自举与有限寄存器封顶，直至极小圆弧体与黎曼赤道谱守恒律的**九重严密阶梯**圆满合龙！
+在下面的完整三维交互实验室 `OMEGA//ARC-RH` 中，请自由切换双透镜并依次巡览全部五张递进实验卡——从 `0 · 1/2 · 1` 赤道腰环驻波模、朗道斜坡平滑消刺、非退化格拉姆余体积阿代尔正下界、$m$ 步 $\theta$-提升拉锯代价模型的平方根鞍点（`X = 64, m* = 8, 8 + 8 = 16`）直至反事实离轴 $\delta > 0$ 的纺锤撕裂检验——至此，第三十一章前九节从素数极小圆弧路径积分、算术枢轴隧穿、埃尔米特—比勒单调锁、实数误差放大轴阿代尔闭合、全息圆弧螺线管、黎曼 1854 + 1859 谱磨光、素数寄存器—零点暗态双均匀对偶、素数阶乘级联自举与有限寄存器封顶，直至极小圆弧体与黎曼赤道谱守恒律的几何—算术主干已全线合拢！
 
-既然因果腔体 $\mathcal{B}_\Omega$、素数寄存器与临界线赤道谱全都指向那只拒绝平直切板与特权外置实轴 $\mathbf{1}$ 的紧致三维母球 $\mathbb{T}_3 \cong S^3(1)$，现在让我们正式推开下一章——[第三十二章 不可表达的三元数与三维概念场封顶](ch32-inexpressible-ternions-and-three-dimensional-field.md)——的大门，直探万数归弧的原生三元数本源！
+接下来，在全章压轴收束节 [§31.10 黎曼猜想三代“正性”演进、2026 四步非对称闭合链与韦伊—李氏正定性输出反转](ch31-s10-positivity-three-generations-and-asymmetric-grh-closure.md) 中，我们将解剖为什么对称内积正性在 $\mathbb{Q}$ 上搁浅七十余年，并看清 `D5/S3/Zeros/GRH` 的四步非对称链条如何将韦伊—李氏正定性从“前提输入”彻底反转为“定理输出”，随后再正式迈入 [第三十二章 不可表达的三元数与三维概念场封顶](ch32-inexpressible-ternions-and-three-dimensional-field.md)！
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" height="620"}
-**极小圆弧时空体 $\mathcal{B}_\Omega$ 与黎曼临界线赤道拉锯守恒完整交互实验室（`minimal-arc-body-riemann-seesaw-sandbox`，`OMEGA//ARC-RH`）。** 支持在双透镜间自由切换并遍历五张实验卡：紫色绘制三维极小圆弧时空体 $\mathcal{B}_\Omega$、格拉姆平行体、拉锯中段横档 $m$ 以及离轴圆内像 $u_-$ 与收缩半支 $X^{1/2-\delta}$；青色绘制 `u = 1/2` 赤道零点驻波、凯莱单位圆、连续斜坡 $(t - 1)_+$、单位向量与整性地板、总误差链 $2\sqrt{X}$ 及 $\delta = 0$ 虚影纺锤；品红色标示外切光锥小菱形 $\diamondsuit$ 与 $90^\circ$ 折角棱、阶跃跳变、两端喇叭 $X/m$ 以及离轴圆外像 $u_+$、鼓胀半支 $X^{1/2+\delta}$ 与极点撕裂开口 $\Delta$；墨色绘制轴向基线、插值核、阿达马单位立方上界与拉锯横梁；琥珀色严格专用于激活控件与舞台交互手柄；红色严格专用于右栏依据面板与理论抽屉中的 `OPEN` 开放问题徽章；蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定本节全部十八条冻结内核定理。
+**极小圆弧时空体 $\mathcal{B}_\Omega$ 与黎曼临界线赤道拉锯守恒完整交互实验室（`minimal-arc-body-riemann-seesaw-sandbox`，`OMEGA//ARC-RH`）。** 支持在双透镜间自由切换并遍历五张实验卡：紫色绘制三维极小圆弧时空体 $\mathcal{B}_\Omega$、格拉姆平行体、拉锯中段横档 $m$ 以及离轴圆内像 $u_-$ 与收缩半支 $X^{1/2-\delta}$；青色绘制 `u = 1/2` 赤道零点驻波、凯莱单位圆、连续斜坡 $(t - 1)_+$、单位向量与整性地板（退化或插值时为参考面）、总误差链 $2\sqrt{X}$ 及 $\delta = 0$ 虚影纺锤；品红色标示外切光锥小菱形 $\diamondsuit$ 与 $90^\circ$ 折角棱、阶跃跳变、两端喇叭 $X/m$ 以及离轴圆外像 $u_+$、鼓胀半支 $X^{1/2+\delta}$ 与极点撕裂开口 $\Delta$；墨色绘制轴向基线、插值核、阿达马单位立方上界与拉锯横梁；琥珀色严格专用于激活控件与舞台交互手柄；红色严格专用于右栏依据面板与理论抽屉中的 `OPEN` 开放问题徽章；蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定本节全部十八条冻结内核定理。
 :::

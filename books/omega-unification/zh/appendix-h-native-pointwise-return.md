@@ -2,6 +2,8 @@
 
 原生指令按各自真实时长完成时，平稳源状态的回返是否仍有[历元与 Abel 平均中的对数首项](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)？有。在一条固定完整轨道上，首项系数相同；原始 Palm 准备另乘最短时长与平均时长之比。证明先在每一个时长层上保留原生三角形结构，再控制由实际时长决定的矩阵乘积，最后对完整持久标记先验作一致的阈值夹逼。这样既允许格点钟，也保留平稳切口的长度偏置。
 
+对整个原有理高度准备或实 Haar 准备，回返总趋于其准确平衡基线；锐对数首项则需要跨轨道控制。[实际权重的对数延迟矩](#ou-native-geometric-return-control)足以恢复它。[同一个全域合法 Borel 权重](#ou-native-geometric-return-counterexample)却使三种原准备的归一化回返上极限均为无穷，说明有限全局平均持时本身不够。论证依次给出局部逐点证明、整个准备的准确归一化与极限通过条件，再构造原生慢模态并证明其速率障碍。
+
 以下是既定 `MODEL` 内的 `ARGUED` 书面推导。经典 RH 的已证冻结输入为 [@thm-ou-ch03-imported-rh]，对应声明为 [D5.S3.Zeros.GRH.riemannHypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis)。它提供零点的临界线位置；下面的时钟、条件抽样与准备仍是模型合同，本页不赋予新推导 Lean 验证身份。
 
 ## 固定轨道、准确切口与逐点结论 {#ou-native-pointwise-return-law}
@@ -148,7 +150,7 @@ $$
 \sum_i f_i(z)(B_i^{(j)})^2
 \le I-\tfrac12\mathcal L_j(z)
 \le (1-\tfrac12\gamma_j e^{-b_jz})I
-\quad\hbox{在 }\operatorname{ran}H_j\hbox{ 上}.
+\quad\text{在 }\operatorname{ran}H_j\text{ 上}.
 $$
 
 设 $I_1,I_2,\ldots$ 是待完成边之后的独立时长层标签，$\Pr(I_l=i)=f_i(z)$，并置
@@ -318,6 +320,329 @@ $$
 
 Palm 系数再乘 $\log(18/17)/\bar m_O$。这里没有使用 96 状态整前缀的计数。
 
+## 整个几何准备的基线与普通极限 {#ou-native-geometric-return-baselines}
+
+从一条轨道走向整个原载体，问题变成：轨道上的逐点首项能否穿过几何积分？普通极限总能通过，除以 $h(t)$ 后则需要额外控制。本节起固定原发表的源射线读数 $X(t)=[q_{N(t)}]$，$O$ 表示其完整射线分支，$d(O)=|O|\le144$。若由有符号轨道索引同一准备，应取其大小的一半作为这里的 $d$；有符号状态回返是另一个观测量。
+
+令 $\eta$ 分别为[原有理高度律或另行指定的实 Haar 律](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations)，$\nu$ 为它在完整射线分支上的推前。沿用全部原生时长、全部地址重数及完整 $p_\lambda$，记
+
+$$
+\begin{aligned}
+m_{O,\lambda}&=m_O(\kappa\lambda),&
+\bar m(O)&=\sum_\lambda p_\lambda m_{O,\lambda},\\
+B_\eta(z)&=\int m_O(z)\,d\nu,&
+M_\eta&=\int\bar m(O)\,d\nu,\\
+\delta(O)&=\min T_O,&L(O)&=\max T_O,\\
+D_\eta&=\int\delta(O)\,d\nu.&
+\end{aligned}
+$$
+
+这里 $0<\delta\le m_{O,\lambda}\le L<\infty$ 逐轨道成立；原几何均值界给 $B_\eta(z)\ge b_\eta>0$ 与 $M_\eta<\infty$，可取
+
+$$
+b_\mu=\frac{24\log2}{Z},\qquad
+b_{\rm Haar}=\frac12\log\frac{256}{253}.
+$$
+
+$Z$ 仍为原**有符号点**高度律的归一化常数。三种平稳准备在不变标签 $(O,\lambda)$ 上的时间概率，以及各自的平衡基线，准确为
+
+$$
+\begin{aligned}
+d\alpha_{\rm comp}&=p_\lambda\,d\nu,&
+E_{\rm comp}&=\int\frac1{d(O)}\,d\nu,\\
+d\alpha_{\rm Palm}&=\frac{p_\lambda m_{O,\lambda}}{M_\eta}\,d\nu,&
+E_{\rm Palm}&=\frac1{M_\eta}\int\frac{\bar m(O)}{d(O)}\,d\nu,\\
+d\alpha_{\rm mark}&=\frac{p_\lambda m_{O,\lambda}}{B_\eta(\kappa\lambda)}\,d\nu,&
+E_{\rm mark}&=\int\sum_\lambda
+\frac{p_\lambda m_{O,\lambda}}{B_\eta(\kappa\lambda)d(O)}\,d\nu.
+\end{aligned}
+$$
+
+每个标签内仍使用前述准确平稳切口。$\alpha_{\rm Palm}$ 是**原乘积历元律**的悬挂：其轨道边际为 $\bar m\,d\nu/M_\eta$，给定轨道后的标记律才是 $p_\lambda m_{O,\lambda}/\bar m$。直接对局部 Palm 结论按 $\nu$ 平均会改变准备。$\alpha_{\rm mark}$ 的每个标记另除以 $B_\eta(\kappa\lambda)$，是第三种准备。分量准备允许无限全局事件强度，仍是平稳概率。
+
+高度律在一个完整射线分支上的质量是
+$\nu(O)=2d(O)h(O)^{-6}/Z$，故
+$E_{\rm comp}=(2/Z)\sum_O h(O)^{-6}$；另外两式保留所示时长偏置。这些是同一不变分支内的回返基线，不是两个独立全局源点的碰撞概率。
+
+Haar 几何下，忠实有效射影群 $\bar G$ 的阶为 $144$。每个非恒等元素的射线固定集包含于其四维正交代表的 $+1$ 或 $-1$ 特征子空间；这些是有限个真线性截面，Haar 测度为零。因此 $d(O)=144$ 几乎处处。三种时间概率都对 $\nu\times p$ 绝对连续，故三个 Haar 基线均为 $1/144$。
+
+**无条件普通收敛。** 对每一个合法的共同正有限 Borel 权重 $w$，两种几何、三种准备均有
+
+$$
+R_\alpha(t):=\int r_{O,\kappa\lambda}(t)\,d\alpha(O,\lambda)
+\longrightarrow E_\alpha\qquad(t\to\infty,\ t\in\mathbb R).
+$$
+
+事实上，固定 $O,\lambda$ 时，在[停止乘积估计](#ou-native-stopped-duration-product)中取全部时长层便给 $r_{O,\kappa\lambda}(t)\to1/d(O)$。被积函数在 $[0,1]$ 内，每个 $\alpha$ 是固定概率，有界收敛遂适用。对于任意趋向无穷的实数序列均如此，所以这是完整实时间极限。
+
+这里也没有隐含可测选择。所有轨道函数都可在原球面上计算，再按 $\eta$ 积分。有限群作用、解析重叠、严格守卫、Borel 权重、有限正行归一化均为 Borel；分支大小与有限层图连通性也是有限关系的 Borel 判定。对固定 $t$，按 $\lceil t/\delta(O)\rceil$ 分成可数个 Borel 集后，切口积分及有限个原生路径概率给出回返的可测性。完整可数标记和保持可测性。
+
+## 锐首项需要怎样的跨轨道控制 {#ou-native-geometric-return-control}
+
+在每个完整射线分支上，令 $C(O)$ 为[固定轨道系数](#ou-native-pointwise-return-law)，所有 $n_j,\Delta_j$ 也在该射线图上计算。只用重叠至少 $1/2$ 的地址已经连通，所以 $\Delta_j>0$ 的每个 $j\ge2$ 都有 $v_j\ge1/2$。于是
+
+$$
+0\le C(O)\le A\kappa\log2,\qquad
+0<\delta(O)\le\log2,\qquad A=\frac a{\pi Z_a(u)}.
+$$
+
+由 $m_O(z)\to\delta(O)$、$m_O(z)\le L(O)$ 及原几何可积界，有
+$B_\eta(z)\to D_\eta$；因 $B_\eta(z)\ge b_\eta$，还得 $D_\eta\ge b_\eta>0$。因而以下候选系数在所有合法权重下都有限：
+
+$$
+K_{\rm comp}=\int C\,d\nu,\qquad
+K_{\rm Palm}=\frac1{M_\eta}\int\delta C\,d\nu,\qquad
+K_{\rm mark}=\frac1{D_\eta}\int\delta C\,d\nu.
+$$
+
+系数可积还不保证归一化余项可积。为明确需要控制什么，置
+
+$$
+\begin{aligned}
+F_O(t)&=\sum_\lambda p_\lambda(r_{O,\kappa\lambda}(t)-1/d(O)),\\
+V_O(t)&=\sum_\lambda p_\lambda m_{O,\lambda}(r_{O,\kappa\lambda}(t)-1/d(O)),\\
+U_O(t)&=\sum_\lambda\frac{p_\lambda m_{O,\lambda}}{B_\eta(\kappa\lambda)}
+(r_{O,\kappa\lambda}(t)-1/d(O)).
+\end{aligned}
+$$
+
+逐轨道有 $F_O/h\to C$、$V_O/h\to\delta C$。第三个极限需单独核对：固定 $O$ 时，$m_{O,\lambda}/B_\eta(\kappa\lambda)\to\delta(O)/D_\eta$，且该比不超过 $L(O)/b_\eta$。因此
+
+$$
+\sum_{\lambda>T}\frac{p_\lambda m_{O,\lambda}}{B_\eta(\kappa\lambda)}
+\sim\frac{\delta(O)}{D_\eta}q(T).
+$$
+
+把此有限测度的尾式代入[完整先验阈值夹逼](#ou-native-pointwise-full-prior)，带外误差乘其有限总质量，带内用其尾差，便得 $U_O/h\to\delta C/D_\eta$。这一步只在固定轨道上，尚未交换几何极限。
+
+如果上述某一归一化族在 $\nu$ 下对所有充分大实时间一致可积，则其相应逐点极限可在 $L^1(\nu)$ 中通过。具体说，截到绝对值至多 $K$ 后用有界收敛；一致可积使截去部分的积分一致趋零，极限函数的尾部由 Fatou 控制。任取实时间序列即可完成极限。此条件是 $L^1$ 通过的充分条件；带符号的单个积分可能因抵消而收敛，不宣称一致可积对那种标量收敛必要。
+
+下面给出由**实际共同权重**计算的充分条件，而不假设统一谱隙。定义
+
+$$
+\begin{aligned}
+\rho(O)&=\frac{\min\{w(v):v\text{ 合法且 }v\ge1/2\}}
+{\max\{w(v):v\text{ 合法}\}}\in(0,1],\\
+c_0&=\frac1{32\cdot288\cdot287},\\
+T(O)&=\max\left\{e,6L(O),\frac{8L(O)}{c_0\rho(O)}\right\},
+\qquad G(O)=1+\log T(O).
+\end{aligned}
+$$
+
+强边集非空且连通，每个轨道只有有限个重叠，所以这些数逐轨道有限。若
+
+$$
+\int G\,d\nu<\infty,
+$$
+
+则 $R_{\rm comp}(t)-E_{\rm comp}=K_{\rm comp}h(t)+o(h(t))$。若
+
+$$
+\int\bar m(O)G(O)\,d\nu<\infty,
+$$
+
+则原乘积历元 Palm 与单独 mark 准备分别有
+
+$$
+\begin{aligned}
+R_{\rm Palm}(t)-E_{\rm Palm}&=K_{\rm Palm}h(t)+o(h(t)),\\
+R_{\rm mark}(t)-E_{\rm mark}&=K_{\rm mark}h(t)+o(h(t)).
+\end{aligned}
+$$
+
+**实际时长下的包络证明。** 原行和至多为 $64\max w$，而每条 $v\ge1/2$ 的地址概率至少为 $\rho\,2^{-z}/64$。对连通强边图选择生成树，沿树路径作 Cauchy 不等式；[已给出的树能量界](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-gap)遂给
+
+$$
+\operatorname{gap}(I-P_z)\ge c_0\rho(O)2^{-z}.
+$$
+
+常数使用至多 $288$ 个有符号点的保守界，对射线也有效。逐时长层的 $I-M_i^2\ge(I-M_i)/2$ 把它变成平方乘积的收缩。到 $t\ge6L$ 至少完成 $t/(2L)$ 个独立完整时长标签，Hilbert–Schmidt 二次均值开方再取归一迹，给出
+
+$$
+\left|r_{O,z}(t)-\frac1{d(O)}\right|
+\le\exp\left[-\frac{c_0\rho(O)t}{8L(O)}2^{-z}\right]
+\le\exp[-(t/T(O))2^{-z}],\qquad t\ge T(O).
+$$
+
+第一条待完成边仍按原长度偏置抽样，它的矩阵只是证明中的收缩因子。这里使用的是确定完成次数下界；没有把实际停止次数当作独立变量。
+
+令 $H(s)=\sum_\lambda p_\lambda e^{-s2^{-\kappa\lambda}}$。对充分大 $s$，在 $\lambda=\log s/(2\kappa\log2)$ 处分开完整先验，得到
+
+$$
+H(s)\le e^{-\sqrt s}
++q\left(\frac{\log s}{2\kappa\log2}\right)\le C h(s).
+$$
+
+常数只依赖固定先验与 $\kappa$。对充分大的通用 $t$，若 $\log t\le2\log T(O)$，用概率界及 $1/h(t)\le\log t$；否则 $t/T>\sqrt t$，且 $h(t/T)\le2h(t)$。从而
+
+$$
+\frac{\sum_\lambda p_\lambda|r_{O,\kappa\lambda}(t)-1/d(O)|}{h(t)}
+\le C G(O).
+$$
+
+加权版本可以保留 $\bar m$，不必粗换成 $L$。有限和微分给 $m'_O(z)=-\operatorname{Var}_{O,z}(\tau)\le0$，而 $e^{-s2^{-\kappa\lambda}}$ 随 $\lambda$ 递增。若 $a$ 递减、$b$ 递增，则
+$\sum p ab\le(\sum p a)(\sum p b)$：把两边之差写成
+$\tfrac12\sum_{i,j}p_ip_j(a_i-a_j)(b_i-b_j)\le0$ 即得；此处各函数在固定轨道有界。于是 $t\ge T$ 时
+
+$$
+\sum_\lambda p_\lambda m_{O,\lambda}e^{-(t/T)2^{-\kappa\lambda}}
+\le\bar m(O)H(t/T).
+$$
+
+较小 $t$ 用总质量 $\bar m$。同样两区间论证给
+
+$$
+\frac{|V_O(t)|}{h(t)}\le C\bar m(O)G(O),\qquad
+\frac{|U_O(t)|}{h(t)}\le\frac C{b_\eta}\bar m(O)G(O).
+$$
+
+结合已证的三个逐轨道极限，可测性与所列可积包络，支配收敛准确给出三个系数，Palm 最后除以 $M_\eta$。
+
+几何部分已经有足够矩。高度律给 $L\le\log(4h^2)$，所以对每个固定 $r\ge0$，
+
+$$
+\int L^r\,d\nu\le\frac{288}{Z}
+\sum_{h\ge1}(2h+1)^4h^{-6}\log^r(4h^2)<\infty.
+$$
+
+Haar 情形由单地址密度 $2/3$ 及并集界得
+$\Pr(L>s)\le(128/3)e^{-s}$，故所有固定正阶矩也有限。特别地 $L\log^+L$ 可积。因为
+$\log T\le C+\log^+L+\log(1/\rho)$，一个同时适用三种准备的便捷充分条件是
+
+$$
+\int(1+L(O))\log(1/\rho(O))\,d\nu<\infty.
+$$
+
+这些是充分条件，不是必要条件分类。$w=1$ 在两种原几何下都满足它们，无需全局时长下界；允许权重比无界，只要相应对数矩有限。
+
+## 一个共同合法权重的原生慢模态 {#ou-native-geometric-return-counterexample}
+
+原合同本身并不蕴含 $R_\alpha(t)-E_\alpha=O(h(t))$。同一个函数
+
+$$
+w(v)=\begin{cases}
+1,&0<v\le3/4,\\
+\exp((1-v)^{-8}),&3/4<v<1
+\end{cases}
+$$
+
+就在两种原几何、全部三种准备中给出
+
+$$
+\limsup_{t\to\infty}\frac{R_\alpha(t)-E_\alpha}{h(t)}=+\infty.
+$$
+
+它在每个合法 $v$ 上严格正且有限，是全域 Borel 函数；重复重叠在任何地址、任何轨道上都取同一个值。以下保留全部 $64$ 地址、严格守卫与原标记概率。
+
+先在 $1$ 附近写 $q=\cos r+\omega\sin r$，$0<r\ll1$，$\omega$ 位于方向 $(i+2j+4k)/\sqrt{21}$ 周围的固定小闭锥内。选择锥避开四面体旋转群的全部非平凡旋转轴。在 $q=1$，按 $\alpha,\beta$ 相差的符号数，原地址的 $8,24,24,8$ 个重叠分别为 $1,1/2,0,-1/2$。对八个等因子地址，直接用三维共轭旋转得
+
+$$
+1-u_{\alpha,\alpha}(q)
+=\frac32\sin^2r\left[1-
+\left(\omega\cdot\frac\alpha{\sqrt3}\right)^2\right].
+$$
+
+所选紧锥与四条对角轴有正角距，所以存在 $c,C>0$，使八个值均满足
+$c r^2\le1-u_{\alpha,\alpha}\le C r^2$。它们严格合法，实际时长在 $c r^2$ 与 $C r^2$ 之间。其余地址由连续性在充分小邻域内全部小于 $3/4$；其中仍只保留 $0<u<1$ 的地址。特别地每条合法时长至少为 $c r^2$，即 $m_O(z)\ge c r^2$。这没有要求弱边的最大时长在此邻域有界。
+
+在有效射影群中，$[1]$ 的稳定子是阶 $12$ 的对角子群 $K$。不固定 $[1]$ 的有限个群元素在足够小邻域无固定点；$K$ 在该锥中的虚方向上稳定子平凡。因此这里的射线轨道自由，$d=144$。八个等因子地址属于 $K$ 并生成它：两个同三阶商标签的不同半单位之比给出坐标四元数单位，其共轭生成 $Q_8$，再加一个半单位生成 $H$，取共同符号商即得 $K$。
+
+在顶点 $[gq]$，把原地址共轭回 $q$ 只是置换原 $64$ 字母并保持重叠。因此上述八类强移动在群标签中是 $g\mapsto gk$，$k\in K$，保持十二个标签 $[g1]$；自由轨道被分成十二个各有十二射线的强块。该分块来自原作用，未另造链。
+
+从完整先验中固定任一正质量有限标记 $\lambda_0$，置 $z_0=\kappa\lambda_0$。充分小 $r$ 时八个强因子的 $u^{z_0}\ge1/2$，权重至少为 $\exp(a_0r^{-16})$，其中 $a_0>0$ 固定。其余合法地址权重为一且 $u^{z_0}\le1$，所以每个顶点抽到弱地址的总历元概率满足
+
+$$
+\varepsilon_O\le C e^{-a_0r^{-16}}.
+$$
+
+取十二个标签上的非零零均值函数，并归一化其轨道 $L^2$ 范数为一。强边能量为零；弱边对称子核行和为 $\varepsilon_O$，其算子范数至多 $\varepsilon_O$，故弱边 Laplacian 的范数至多 $2\varepsilon_O$。Rayleigh 商因此给出完整原射线链的首个正谱隙
+
+$$
+0<\nu_2(O,z_0)\le2\varepsilon_O\le C e^{-a_0r^{-16}}.
+$$
+
+严格正性仍由完整合法图连通给出。这个极慢模式属于实际 $144$ 射线链；既未删边，也未改变原生时长。
+
+## 从精确原生变换得到逐点速率的障碍 {#ou-native-geometric-return-abel-obstruction}
+
+瞬时回返超额可以为负，不能把一个慢轨道的正贡献直接加到别的轨道上。这里用[准确源保持变换](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-held-abel-return)给出具有统一误差的非负比较量。固定 $O,z$，置
+
+$$
+\begin{aligned}
+a_{O,z}(s)&=s\int_0^\infty e^{-st}(r_{O,z}(t)-1/d(O))\,dt,\\
+J_{O,z}(s)&=\frac1{d(O)}\sum_{\ell=2}^{d(O)}
+\frac{s m_O(z)}{s m_O(z)+\nu_\ell(O,z)}\ge0.
+\end{aligned}
+$$
+
+对每个 $s>0$ 都有关键的跨轨道显式界
+
+$$
+|a_{O,z}(s)-J_{O,z}(s)|\le2sL(O).
+$$
+
+为核对常数，令 $\mathcal L=I-P_z$、$A_s=I-B_z(s)$，其中 $B_z(s)$ 和 $g_z(s)$ 为所引精确变换中的矩阵与标量，勿与几何均值 $B_\eta$ 混同。写 $x=sL$。原二次型界为
+
+$$
+e^{-x}(s m_O(z)I+\mathcal L)\le A_s
+\le s m_O(z)I+\mathcal L,\qquad e^{-x}\le g_z(s)\le1.
+$$
+
+在常数的正交补上，置
+$Q=d^{-1}\operatorname{tr}[\mathcal L(s m_O(z)I+\mathcal L)^{-1}]\le1$。
+逆矩阵反序，乘 $\mathcal L^{1/2}$ 后取迹保序，故
+$g_zd^{-1}\operatorname{tr}(\mathcal L A_s^{-1})$ 介于 $e^{-x}Q$ 与 $e^xQ$。
+精确恒等式 $s\widehat F=I-g_z\mathcal L A_s^{-1}$ 给
+$a=(d-1)/d-g_zd^{-1}\operatorname{tr}(\mathcal L A_s^{-1})$，而
+$J=(d-1)/d-Q$。当 $x\le1$，差至多 $e^x-1\le2x$；当 $x>1$，由概率界 $|a|\le1$、$0\le J\le1$ 也得所示界。不要求矩阵交换。
+
+三种准备下 $\int L\,d\alpha$ 都有限：分别由
+$\int L\,d\nu$、$\int L^2\,d\nu/M_\eta$、$\int L^2\,d\nu/b_\eta$ 控制。概率有界允许 Fubini，所以整个准备的中心 Abel 变换为
+
+$$
+\mathcal A_\alpha(s):=s\int_0^\infty e^{-st}(R_\alpha(t)-E_\alpha)\,dt
+=\int J_{O,\kappa\lambda}(s)\,d\alpha+O\left(s\int L\,d\alpha\right).
+$$
+
+这是处理所有其他轨道及所有负瞬时超额的地方。比较量非负，故可只取原先验中的 $\lambda_0$ 作下界。
+
+**原有理高度质量。** 使用明确有理单位种子
+
+$$
+q_n=\frac{n^2-21+2n(i+2j+4k)}{n^2+21},\qquad
+r_n=2\arctan(\sqrt{21}/n)\asymp n^{-1}.
+$$
+
+充分大 $n$ 时它位于上述自由锥内。其最小轨道高度不超过 $n^2+21$，所以原 $\nu$ 给该射线轨道至少 $c n^{-12}$ 的质量；这是原高度质量，不是重新挑选轨道分布。取
+$s_n=\exp[-a_0r_n^{-16}/2]$。因 $m_O(z_0)\ge c r_n^2$，有
+$\nu_2/(s_nm_O(z_0))\to0$，故 $J_{O_n,z_0}(s_n)\ge1/(2d)=1/288$。分量准备在此固定标记的质量至少为 $c n^{-12}$，原 Palm 与 mark 准备各至少为 $c n^{-14}$，后两者由 $m_O(z_0)\ge c n^{-2}$ 及固定有限正分母得到。因此
+
+$$
+\mathcal A_{\rm comp}(s_n)\ge c n^{-12}-O(s_n),\qquad
+\mathcal A_{\rm Palm}(s_n),\ \mathcal A_{\rm mark}(s_n)
+\ge c n^{-14}-O(s_n).
+$$
+
+各处正常数可不同。$h(1/s_n)\asymp n^{-16}\log n$，所以三个 Abel 比值均无界趋大。
+
+**原实 Haar 质量。** 在同一角锥取壳 $R\le r\le2R$。球面体积元为常数倍的 $\sin^2r\,dr\,d\omega$，壳质量至少为 $cR^3$。上述谱隙界在壳上至多为 $C\exp(-a_1R^{-16})$，其中可取 $a_1=a_0/2^{16}$。令 $s_R=\exp[-a_1R^{-16}/2]$。由 $m_O(z_0)\ge cR^2$，比较量在整个小壳上至少为 $1/288$。分量质量给 $cR^3$，Palm 与 mark 的准确时间偏置给 $cR^5$，从而
+
+$$
+\mathcal A_{\rm comp}(s_R)\ge cR^3-O(s_R),\qquad
+\mathcal A_{\rm Palm}(s_R),\ \mathcal A_{\rm mark}(s_R)
+\ge cR^5-O(s_R).
+$$
+
+而 $h(1/s_R)\asymp R^{16}\log(1/R)$。这里使用正 Haar 体积的壳，没有给单一特殊轨道添加质量。
+
+最后只使用一个 **Abelian 必要蕴含**。若有界函数 $e(t)=R_\alpha(t)-E_\alpha$ 最终满足 $e(t)\le K h(t)$，则其中心 Abel 变换至多为 $O(h(1/s))$。证明把积分分在 $t=s^{-1/2},s^{-2}$：第一段因有界性为 $O(\sqrt s)$；中段的 $h(t)\le C h(1/s)$，因为 $h$ 在充分大时间递减且 $h(s^{-1/2})/h(1/s)\to2$；末段的有界贡献至多为 $O(e^{-1/s})$。固定初始区间也是 $O(s)$。上述两种几何的三个正下界都与此矛盾。因此不存在任何最终有限上界 $K$，准确地说六个回返均有归一化上极限 $+\infty$。这没有从 Abel 渐近作 Tauberian 的逐点推断，也没有假设瞬时超额非负。
+
+所有全局均值仍有限且正，因为原几何时长上界完全不依赖权重。每个固定轨道只有有限个有限正权与有限正时长，仍满足前面的逐点首项；失效的是跨轨道归一化余项的通过。边界 $r=0$ 的八个重叠为一而被删除，反例只取 $r>0$ 的严格合法近邻。
+
+在所列充分控制下，任一整体系数为零恰当条件是顶重叠图几乎处处连通，因为 $C\ge0$、$\delta>0$ 且所有分母正。此时整体结论为 $o(h)$，不自动给统一指数率。格点相位、恒时长例外及可能的负有限时间超额均保留。正增益 $\kappa>0$ 与完整先验是此锐首项的合同；零增益或有限标记的轨道指数界不能替代跨轨道控制。
+
+以上新推导仍是 `MODEL` 内的 `ARGUED` 结论。源射线基线及首项只记录准备偏置下的分支大小与层合并信息；它们不恢复地址词、残龄或持久标记后验，也不选择物理权重与绝对钟。下面比较不同外钟时，正须保留这个区别。
+
 ## 相同慢首项与不同的素数外钟 {#ou-native-prime-pointwise-comparison}
 
 仅在已发表的[完整射线轨道素数簇合同](appendix-h-actual-guarded-intrinsic-epoch.md#ou-original-prime-directed-clusters)内比较。它使用分支时间标记律 $p$、相同 $P_z$ 与 $H_z=(I-P_z)/m_z$；固定有限 $N$ 且 $a_N>0$ 的共同速率校准给保守端点转移
@@ -343,10 +668,10 @@ $$
 两钟在短时已有严格区别。对原生平稳切口，$0<t<\delta$ 至多完成一条指令，每条合法边都改变源状态或完整射线。由剩余时间密度，
 
 $$
-\Pr_z(\hbox{一次完成于 }(0,t])
+\Pr_z(\text{一次完成于 }(0,t])
 =\sum_i\frac{f_i(z)}{m_z}\int_0^t dr
 =\frac t{m_z},\qquad
-r_z^{\rm native}(t)=1-\frac t{m_z}.
+r_z^{\mathrm{native}}(t)=1-\frac t{m_z}.
 $$
 
 对素数外钟，$1-e^{-sE}<sE$ 对 $s,E>0$，故 $0<f_N(E)<E$。严格守卫给 $P_z(x,x)=0$，所以 $d^{-1}\operatorname{tr}H_z=1/m_z$；连通性给 $d-1$ 个正能量。因此每个 $t>0$ 都有
@@ -356,7 +681,7 @@ $$
 \frac1d\operatorname{tr}e^{-tf_N(H_z)}
 &>1-\frac t d\operatorname{tr}f_N(H_z)\\
 &>1-\frac t{m_z}
-=r_z^{\rm native}(t),\qquad 0<t<\delta.
+=r_z^{\mathrm{native}}(t),\qquad 0<t<\delta.
 \end{aligned}
 $$
 

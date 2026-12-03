@@ -191,6 +191,98 @@ in `Omega.IntRatio.Equivalent` with zero axioms. The full proof is checked by th
 3. **Doubling and return with the same sign**. Keep $\mathbf{a}=1$ and $\mathbf{b}=2+\mathbf{i}$ but set $\mathbf{c}=\mathbf{a}$. Then $B=2\cdot2\cdot1/(1\cdot5\cdot1)=4/5$, the same sign as $12/25$ for doubling. Both Gram determinants vanish. Conjugating both $\mathbf{b}$ and $\mathbf{c}$ in the doubling example reverses the arc orientation while preserving $B$ and all three edge fidelities.
 :::
 
+### How much absolute noise can one spread reading tolerate? {#ou-projective-spread-finite-noise}
+
+`ARGUED` An unknown slope $u$ lies in $[L,U]$, where $1\le L<U$. Each query chooses a reference angle $\theta$ and reports $D_\theta(u)=\sin^2(\arctan u-\theta)$ with absolute error at most $\delta$. Let $A(x)=\arctan x$ and let $h_*$ be the largest $h\in[0,U-L]$ satisfying $\sin(A(U)-A(U-h))\le2\delta$. The smallest guaranteed worst-case absolute slope error is $h_*/2$. One suitably chosen reference attains it, with the midpoint of $[L,U]$ sufficing when $h_*=U-L$.
+
+For the lower bound compare $U-h_*$ with $U$. For every reference the spread difference has absolute value at most $\sin(A(U)-A(U-h_*))$, by the difference-of-squares identity for the sines. The instrument can return the midpoint of the two true readings at each query. Even a reference chosen from earlier answers then receives identical data on both slopes. The estimate has error at least $h_*/2$ on one of them.
+
+For the upper bound assume $0<h_*<U-L$, put $V=U-h_*$, and use $2\theta=A(V)+A(U)-\pi/2$. Here $D_\theta$ increases strictly on $[L,U]$. The endpoint pair $V,U$ has reading gap $2\delta$. For any $x,y=x+h_*$ in the interval write $t=V-x=U-y\ge0$. The sine difference identity gives
+$$
+D_\theta(y)-D_\theta(x)=
+\frac{h_*[(1+xV)(1+yU)-t^2]}
+{(1+x^2)(1+y^2)\sqrt{(1+V^2)(1+U^2)}}.
+$$
+The numerator in brackets is
+$$
+(1+x^2)(1+y^2)
++t[x(1+y^2)+y(1+x^2)]+t^2(xy-1).
+$$
+Since $x,y\ge1$, every pair separated by $h_*$ has a reading gap at least $2\delta$. Every wider pair has a strictly larger gap by monotonicity. Given a reading, take the midpoint of the feasible slope interval. Its diameter is at most $h_*$, proving the upper bound. When $\delta=0$, a strictly increasing reference reading gives exact inversion.
+
+Below saturation, the tangent subtraction identity gives
+
+$$
+w=\frac{2\delta}{\sqrt{1-4\delta^2}},\qquad
+h_*=\frac{(1+U^2)w}{1+Uw}.
+$$
+
+The finite-noise reference aligns the maximum angular secant with the uppermost pair still compatible with the error bound. As $\delta$ tends to zero, $h_*/2\sim(1+U^2)\delta$. Rational reference rays approximate the optimum arbitrarily closely because changing the reference by $\epsilon$ changes every spread by at most $|\epsilon|$. An exact rational case uses $L=2,\ U=4,\ \delta=13/170$. Then $V=19/8$, $\tan\theta=1/2$, and the minimax error is $13/16$.
+
+For $n\ge5000$, apply [Schoenfeld's Chebyshev estimate](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le) with the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). Accounting for the error of less than $2$ between the rational slope and $\psi(n)$ gives the arithmetic slope envelope $[L,U]$, where $U=n+E_n$, $L=n-E_n$, and $E_n=(7/8)\sqrt n\log^2n+2$. For sufficiently large $n$, $1\le L<U$. The error scale is $\min\{E_n,n^2\delta\}$, with the exact bound above applying to the unknown-slope model on this interval. [The arithmetic projection in Omega Unification](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/en/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
+
+### What changes when the reference rays come from a finite library? {#ou-projective-spread-finite-reference-library}
+
+`ARGUED`. Use the bounded-error spread model above on $[L,U]$, now with $L\ge\sqrt3$. Let the allowed reference angles form a nonempty finite set $\Theta\subset[0,\pi/4]$. For a slope gap $h\in[0,U-L]$ define
+$$
+F(h)=\max_{\theta\in\Theta}\bigl[D_\theta(U)-D_\theta(U-h)\bigr].
+$$
+The smallest guaranteed worst-case slope error is $h_\Theta/2$, where $h_\Theta$ is the largest $h$ for which $F(h)\le2\delta$.
+
+For any allowed reference, the spread increases and is concave on $[L,U]$. With $A(u)=\arctan u$, direct differentiation gives
+$$
+D_\theta''(u)=\frac{2\cos(3A(u)-2\theta)}{(1+u^2)^{3/2}}\le0,
+$$
+since $3A(u)-2\theta$ lies in $[\pi/2,3\pi/2)$. Thus among pairs of slopes separated by $h$, the smallest reading gap for this reference is the one at the upper endpoint. For $0<h_\Theta<U-L$, choose a reference attaining $F(h_\Theta)=2\delta$. All greater slope gaps then give reading gaps larger than $2\delta$, so the midpoint of the feasible interval attains error $h_\Theta/2$. In the saturated case use the interval midpoint. At zero noise any allowed reference inverts exactly. For the lower bound, $U-h_\Theta$ and $U$ give gaps at most $2\delta$ for every allowed reference. Their midpoint readings defeat even adaptive reference selection.
+
+Put $\theta_h=(A(U-h)+A(U))/2-\pi/4$. The reference attaining $F(h)$ is one of the nearest angles to $\theta_h$, since the gap is
+$$
+\sin\bigl(A(U)-A(U-h)\bigr)\cos\bigl(2(\theta-\theta_h)\bigr).
+$$
+For rational references of slope $p/q$ with $0\le p\le q\le H$, choose $q=H$ and round $H\tan\theta_h$. The angle error is at most $1/(2H)$. Hence $F(h)$ is at least $\cos(1/H)$ times the unrestricted maximum. The unrestricted gap $G(h)=\sin(A(U)-A(U-h))$ is convex in $h$, since its second derivative is $[2V\cos\Delta-\sin\Delta]/(1+V^2)^2>0$ for $V=U-h$, $\Delta=A(U)-A(V)$. With $G(0)=0$, this gives $h_*\le h_\Theta\le h_*/\cos(1/H)$ for the full library, including saturation. Thus even a finite height incurs a relative loss of order at most $H^{-2}$.
+
+For $H=1$ the available slopes are $0,1$. Take $[L,U]=[7/4,4]$ and $\delta=7/85$. The larger gap between slopes $2$ and $4$ is $14/85$, attained by slope $1$. Hence $h_\Theta=2$ and the exact error is $1$.
+
+### When do two available references improve on every single reference? {#ou-projective-spread-two-reference-threshold}
+
+`ARGUED`. Let $u\in[1,3]$ and allow only the two reference slopes $0$ and $1$, with spread functions $S_0,S_1$. Given $0<\delta\le29/2740$, let $0<h\le1/4$ solve $S_1(3)-S_1(3-h)=2\delta$. Two fixed readings attain the smallest worst-case error $h/2$. Either single reference has strictly greater worst-case error.
+
+The derivatives are $S_0'(u)=2u/(1+u^2)^2$ and $S_1'(u)=(u^2-1)/(1+u^2)^2$. Since $S_1'>S_0'$ on $[11/4,3]$, the slopes $3-h$ and $3$ can give identical midpoint readings under either reference. This gives the lower bound even for adaptive reference selection.
+
+For a gap $h$ beginning at $x\le2$, the reading difference under reference $0$ is at least $hS_0'(9/4)=1152h/9409$. This exceeds $hS_1'(11/4)=1680h/18769$, an upper bound on the gap for reference $1$ at the top. For a gap beginning at $x\ge2$, concavity of $S_1$ puts its smallest reading difference at the top. Thus every pair separated by $h$ has at least one reading difference of $2\delta$ or greater. Every wider pair has a strictly larger difference for one reference. Taking the midpoint of the interval compatible with both readings gives error at most $h/2$.
+
+With only reference $0$, the upper pair at gap $h$ has a reading difference strictly below $2\delta$, so a slightly wider pair is still indistinguishable. With only reference $1$, the lower pair $1,1+h$ has a gap at most $h^2/4\le h/16$, strictly below $2h/25\le S_1(3)-S_1(3-h)$. Again a wider pair is indistinguishable. At $\delta=29/2740$, the top gaps for the two references are $23/1370$ and $29/1370$, and the lower gap for reference $1$ is $1/82$. The exact two-reading error is $1/8$.
+
+### Can three references attain the exact minimax error at a known noise level? {#ou-projective-spread-calibrated-minimax}
+
+`MODEL / ARGUED`. Let the slope $u$ lie in $[L,U]$ with $2\le L<U$. A reference at angle $\theta$ gives the ideal reading $B+g\sin^2(\arctan u-\theta)$. The unknown offset $B\in\mathbb R$ and gain $g\ge g_*>0$ are fixed across readings. Each reading has absolute error at most $\delta$.
+
+Set $t(u)=\arctan(1/u)$ and $p(t)=(-\cos2t,\sin2t)$. For two slopes, the ideal reading difference is $C-\mathbf d\cdot(\cos2\theta,\sin2\theta)/2$, with $\mathbf d=g p(t(u))-g' p(t(v))$. The offsets let $C$ take any real value. For a finite library, optimizing $C$ gives a maximum absolute difference equal to one quarter of the range of the doubled-angle projections. Over all angles that difference is $\|\mathbf d\|_2/2$. Since $\|\mathbf d\|_2^2=(g-g')^2+4gg'\sin^2(t(u)-t(v))$, the smallest difference occurs at equal gains $g_*$. For a fixed slope gap, the smallest angular gap occurs at the upper endpoint because $|t'(u)|$ decreases with $u$.
+
+Let $h_*$ be the largest $h\in[0,U-L]$ satisfying $g_*\sin(t(U-h)-t(U))\le2\delta$. The slopes $U-h_*$ and $U$ can give the same midpoint reading at every angle. Every adaptive procedure therefore incurs worst-case error at least $h_*/2$. When $h_*=U-L$, the midpoint of the entire interval attains this bound. At zero noise, three distinct doubled-angle directions determine the shared constant and both coordinates, hence the slope.
+
+In the noisy, unsaturated case $0<h_*<U-L$, the critical slopes are $V_*=U-h_*$ and $U$. Their mean angle is $m_*=(t(V_*)+t(U))/2$, and their angular gap is $\Delta_*=t(V_*)-t(U)$, so $g_*\sin\Delta_*=2\delta$. Use doubled-angle references $r_*=p'(m_*)/2$ and $-r_*$. Rotate $r_*$ clockwise through $2\omega$ for the third doubled-angle direction, where $2(t(L)-m_*)<\omega<2t(L)$. These three fixed references attain worst-case slope error $h_*/2$.
+
+For a pair of slopes $u\ge v$ with $u-v>h_*$, write $t=t(v),\ t'=t(u),\ m=(t+t')/2$, and $\Delta=t-t'$. The angular separations satisfy
+$$
+\frac{\sin\Delta}{\sin\Delta_*}
+=\frac{u-v}{h_*}\frac{\sin t\,\sin t'}{\sin t(V_*)\,\sin t(U)}
+> \exp\big(2L(m-m_*)\big).
+$$
+Indeed $t\ge t(V_*)$ and $t'\ge t(U)$, and the derivative of $\log\sin t$ is $\cot t\ge L$ throughout the two integration intervals. Set $\varepsilon=2(m-m_*)$, so $0\le\varepsilon<\omega$. The chords from $-r_*$ to the other two references, divided by two, are vectors at clockwise angles $0$ and $\omega$ with lengths $1$ and $\cos\omega$. The unit tangent $p'(m)/2$ at angle $\varepsilon$ is their nonnegative linear combination with coefficient sum $\cos\varepsilon+\sin\varepsilon\tan\omega$. Thus the optimized maximum discrepancy of the three readings is at least
+$$
+\frac{g_*\sin\Delta}{\cos\varepsilon+\sin\varepsilon\tan\omega}>g_*\sin\Delta_*.
+$$
+The last inequality uses $\cos\varepsilon+\sin\varepsilon\tan\omega\le1+\varepsilon\tan\omega\le e^{L\varepsilon}$, since $\tan\omega<\tan(2t(L))=2L/(L^2-1)<L$. No pair of slopes more than $h_*$ apart shares compatible noisy readings. The midpoint of the compatible slope bounds gives the upper bound, and the critical pair gives the matching lower bound.
+
+A fixed finite rational library attains this exact error if and only if the ray at $\theta_*=\pi/4-m_*$ is rational, meaning $\tan\theta_*\in\mathbb Q$. For necessity, set both gains to $g_*$ in the critical pair. Then $\mathbf d$ points along $r_*$. If the doubled-angle library lacks either $r_*$ or $-r_*$, its range is strictly smaller than the all-angle range. Optimizing the two offsets gives a maximum discrepancy strictly below $2\delta$. The finite maximum depends continuously on the slopes, so a slightly larger slope gap still has compatible readings. Conversely, if the ray at $\theta_*$ is rational, its orthogonal ray is rational as well. A third rational ray exists in the open interval of allowed angles.
+
+For example, take $L=5$, $U=15$, $g_*=1$, and $\delta=543/32770$. The critical slopes are $2169/217$ and $15$, with $\tan m_*=1/12$. Choosing $\tan\omega=1/3$ gives the three reference rays represented by $(13,11),(-11,13),(5,2)$.
+
+In the unsaturated case, two fixed real references attain the same error exactly when $h_*\ge s_*-L$, where $s_*=\cot m_*$. The critical pair requires both doubled directions $r_*$ and $-r_*$, by the same range argument. The projection of $p(t)$ onto $r_*$ is $\sin 2(t-m_*)$. Two slopes strictly on the same side of $s_*$ have projections of the same nonzero sign. Independent choices of their unknown gains, both at least $g_*$, can make the projections identical. Their offsets can then make both ideal readings agree. If $s_*-L>h_*$, two interior slopes below $s_*$ give such an ambiguity at a gap larger than $h_*$.
+
+If $h_*\ge s_*-L$, every pair with gap greater than $h_*$ straddles $s_*$. The upper interval has width $U-s_*<h_*$. The projections of a straddling pair have opposite signs, so the minimum discrepancy occurs at both gains $g_*$. The centered two-reading discrepancy is $g_*\sin\Delta\cos\varepsilon$. The preceding gap estimate and $e^{L\varepsilon}\cos\varepsilon\ge1$ make this greater than $2\delta$. The last inequality follows because the logarithmic derivative $L-\tan\varepsilon$ is positive for $0\le\varepsilon\le2t(L)$. An adaptive second reference has the same necessity. Fix the first reply at zero to determine the second reference, then shift both offsets by the same constant so the two ideal first readings have midpoint zero. Every compatible two-reading pair for those fixed references can thus give a common transcript to the adaptive procedure. A single reference leaves the full envelope compatible by varying the offset.
+
 ## 6.4 Rational Spherical Excess, Vertex Spreads, and Worked Triads
 
 Whenever $\mathbf{a}, \mathbf{b}, \mathbf{c}$ are not collinear on any great circle (linearly independent), $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) > 0$ is a strictly positive rational number measuring the squared curvature volume spanned by the triad. Even better, this single closure determinant unifies the rational spherical sine, cosine, and Pythagorean laws.

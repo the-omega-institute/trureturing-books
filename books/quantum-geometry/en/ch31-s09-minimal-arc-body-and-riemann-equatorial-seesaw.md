@@ -65,6 +65,14 @@ $$
 
 The phase $q(t)$ runs through the unit circle with $1$ removed. Given $E(u,t)=(u,w)$, take $q=w/h(u)$ and recover the height from $t=\operatorname{Im}(1/(1-q))$. Transporting each zero through this chart preserves its multiplicity. The reflection $u+it\mapsto1-u+it$ keeps $q$ and takes the axial position to $1-u$. Classical RH thus places the transported points on the equator $u=1/2$, where the normalized azimuth $q$ equals the Cayley image of the zero. An off-axis point can also be recovered from $(u,w)$. Retaining only $q$ discards $u$.
 
+**Height ambiguity after phase normalization (hand derivation).** For a strip input $s=1/2+\delta+i\gamma$, where $|\delta|\le1/2$ and $\gamma>1$, the normalized value of $z=(s-1)/s$ has the phase of $\gamma^2-1/4+\delta^2+i\gamma$. Let $\gamma'>0$ be the unique solution of
+
+$$
+\gamma'-\frac1{4\gamma'}=\gamma-\frac1{4\gamma}+\frac{\delta^2}{\gamma}.
+$$
+
+The left side is strictly increasing from minus infinity to infinity. The equality of reciprocal phase slopes shows that $z/|z|=q(\gamma')$ exactly, with $\gamma'-\gamma=\delta^2/(\gamma+1/(4\gamma'))$. Thus the normalized reading admits an equatorial explanation at a shifted continuous height. The two signs of $\delta$ give the same normalized reading at each fixed height. If $\gamma$ is known independently, write $\theta_\delta(\gamma)=\arctan\!\bigl(\gamma/(\gamma^2-1/4+\delta^2)\bigr)$. The arctangent subtraction formula gives the phase decrease $\theta_0(\gamma)-\theta_\delta(\gamma)=\delta^2/\gamma^3+O(\delta^2/\gamma^5)$. The unnormalized squared modulus above changes at first order in $\delta$. For a half-angle rotor driven by the normalized phase, equality of phase gives equality of the entire terminal angular distribution for every gate depth. Using a zero catalogue constrains the admissible heights in addition to the phase equation. [Exact phase fibers and gate calibration](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287810793)
+
 **Fourth-weighted Cayley moments and the two-point criterion (hand derivation).** The height phase $q(t)$ lies on the unit circle by construction. To test radial deviation, retain the Cayley value $z_\rho=1-1/\rho$ of each actual zero. Sum all nontrivial zeros with multiplicity to form the fourth-weighted moments
 $$
 m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.
@@ -160,7 +168,7 @@ The sign of the logarithmic derivative of the limiting reading with respect to $
 
 The two heights can also be specified in advance. Fix locations on either side of $s_*$ and extend $\Psi(s,\xi)=J(s,\sqrt{\xi})/\xi^2$ smoothly to $\xi=0$. Both $\Psi$ and $\partial_s\Psi$ have positive lower bounds on a compact positive band containing these locations. For sufficiently small $\ell_1>\ell_2$, let $r=\ell_1/\ell_2$ and $\xi=\ell_2^2$. If $r-1$ is below a fixed threshold, for each $s_1$ moving near the fold there is a unique $s_2>s_1$ with $\Psi(s_2,\xi)=r^4\Psi(s_1,r^2\xi)$. The derivative of the right-hand side with respect to $r$ is positive and uniformly bounded, so $s_2-s_1=O(r-1)$ even for $r$ arbitrarily close to $1$. Along the common $J$ slice, the second normalized reading increases between the two locations on the left of the fold and decreases on the right. Moving $s_1$ between the fixed locations gives equality of $D$ by continuity. The comparison uses the sign of the slice derivative and allows arbitrarily small positive differences in the leg-length ratio.
 
-By the Riemann–von Mangoldt formula, for each fixed $\delta>0$ and sufficiently large $T$ the two disjoint windows $[T,(1+\delta)T]$ and $[(1+2\delta)T,(1+3\delta)T]$ each contain a positive ordinate of a nontrivial zeta zero. Fix one ordinate $\gamma_1,\gamma_2$ in each window first. Concavity of arctangent gives $1<\ell(\gamma_1)/\ell(\gamma_2)\le\gamma_2/\gamma_1\le1+3\delta$. Choose a fixed $\delta$ small enough to meet the ratio condition. With classical RH as input to the critical-line calibration, this gives an exact collision between two distinct actual zero ordinates. The two zeros are fixed while the boundary comparison locations vary.
+By the Riemann–von Mangoldt formula, for each fixed $\delta>0$ and sufficiently large $T$ the two disjoint windows $[T,(1+\delta)T]$ and $[(1+2\delta)T,(1+3\delta)T]$ each contain a positive ordinate of a nontrivial zeta zero. Fix one ordinate $\gamma_1,\gamma_2$ in each window first. Concavity of arctangent gives $1<\ell(\gamma_1)/\ell(\gamma_2)\le\gamma_2/\gamma_1\le1+3\delta$. Choose a fixed $\delta$ small enough to meet the ratio condition. By the critical-line theorem [@conj-riemann-hypothesis], both zeros have real part $1/2$. The calibration therefore gives an exact collision between their distinct ordinates. The two zeros are fixed while the boundary comparison locations vary.
 
 Keeping the purely angular squared diagonal $B$ removes this ambiguity. The expansion $B=2\ell^2-K_t\ell^4/3+O_{C^2}(\ell^6)$ gives the short-leg branch for each $s$. On that branch at fixed $B$, the ratio is $J/B^2=G/12+O_{C^2}(B)$. Since $G=1/f+1/(2f^2)$ has positive second meridional derivative, this even function increases strictly on the positive half-band. Thus $B,J$ determine $|s|,\ell$, and the calibration then recovers height. The oriented $D$ also determines the meridional sign when it is retained.
 
@@ -168,7 +176,113 @@ For the minimax estimates, the leg length and its calibrated height vary continu
 
 In the $B$ coordinate the short-leg branch extends to $B\in[\tau^2,10\tau^2]$ with $\ell\asymp\tau$. For any two parameter settings compatible with one report, each pair of true readings differs by at most $2\eta$. First compare the two locations at the same $B$. Correcting the change in $B$ introduces at most $O(\tau^2\eta)$ in $J$ and $O(\tau^3\eta)$ in $|D|$. The two secant bounds at fixed $B$ give $\big||s_1|^2-|s_2|^2\big|\lesssim\eta/\tau^4$ and $\big||s_1|-|s_2|\big|\lesssim\eta/\tau^5$. The implicit inverse has $|\partial_B\ell|\lesssim\tau^{-1}$ and $|\partial_s\ell|\lesssim\tau^3|s|$, so the leg lengths differ by at most $O(\eta/\tau)$. The height bound follows from $|dt/d\ell|\asymp\tau^{-2}$. The midpoint of the compatible extremes estimates each target. For the lower bounds, pair the waist with a nearby point sharing $B=B(0,3\tau/2)$ and pair nearby leg lengths at a fixed location. Separation by a sufficiently small constant times the stated bounds lets the two settings share their midpoint report.
 
+### Two reports and the height resolution of one diagonal {#sec-ch31-9-minimal-clock-report}
+
+Let $A_{\max}=\max(A_+,A_-)$. The two reports $B,A_{\max}$ suffice to recover the reflection class and the leg length with the same error orders as the three-report scheme. On the short-leg branch at fixed $B=b$, $A_{\max}-B=J+|D|/2$. Both components increase on the positive half-band. For $0\le s_1\le s_2$ the increment of the combined contrast is therefore comparable to $b^2(s_2^2-s_1^2)+b^{5/2}(s_2-s_1)$. Its derivative with respect to $b$ is $O(b)$, so correcting for a change in $B$ gives the same bounds as for three reports. The same pairs at fixed $B$ near the waist and at fixed location with nearby leg lengths give the lower bounds. The count is of reports. Taking the maximum requires both raw candidates or a prior orientation calibration that selects the longer diagonal. To recover both continuous coordinates from a single real continuous report, take a small circle in the interior of the parameter plane. Some antipodal pair on that circle has the same report.
+
+Suppose the instrument reports $\sqrt B,\sqrt{A_{\max}}$ with absolute length error at most $\varepsilon$ per report. Every true diagonal length in the scale window is comparable to $\tau$. The difference of squared readings equals the length difference times the sum of the two true lengths. Comparing pairs of settings that can share a report thus replaces the squared-reading error scale by $\eta\asymp\tau\varepsilon$ in both bounds. The minimax error for $|s|$ is $\asymp\min\{U,\sqrt{\varepsilon/\tau^3},\varepsilon/\tau^4\}$, and that for spectral height is $\asymp\min\{\tau^{-1},\varepsilon/\tau^2\}$. The two waist error rates cross at $\varepsilon\asymp\tau^5$.
+
+With the fixed label $A_+$, the function $A_+-B=J+D/2$ at fixed $B=b$ is strictly convex. Its derivative is negative at the waist and positive at a fixed point farther into the half-band. The unique minimum is at $s_b=\sqrt b\,K_m''(0)/(2^{5/2}G''(0))+O(b^{3/2})$, obtained by expanding the derivatives of the even $J$ and odd $D$ at the waist. There are equal readings on the two sides of the minimum. At fixed $B$ the leg length increases strictly with $s>0$ because $B_\ell>0$ and $B_s=-K_t'(s)\ell^4/3+O(\ell^6s)<0$. The two locations consequently give different calibrated heights.
+
+With $B=b$ fixed, the largest exact height ambiguity can also be computed. Let $\ell_0=\ell(0,b)$ and $H=K_m''(0)$. As a common reading rises from the minimum to the waist value, the left position decreases and the right position increases. The farthest pair is the waist and its matching point on the other branch. Dividing the change of $J+D/2$ from its waist value by $s$ and expanding gives $s_2=\ell_0 H/(2G''(0))+O(\ell_0^3)$. The implicit branch at fixed $b$ gives $\ell(s,b)-\ell_0=K_t''(0)\ell_0^3s^2/24+O(\ell_0^3s^4+\ell_0^5s^2)$. Since $dt/d\ell=-\ell^{-2}+O(1)$, the largest height difference is $K_t''(0)H^2\ell_0^3/[96G''(0)^2]+O(\ell_0^5)$.
+
+The report $B$ alone can still distinguish prescribed heights that are far enough apart. For the regular band $|s|\le U$ and fixed $\ell$ its range is exactly $[B(U,\ell),B(0,\ell)]$. Fix the greater height $t_2$ and let $t_*$ be the height of the short-leg root of $B(U,\ell(t_*))=B(0,\ell(t_2))$. For $t_1<t_2$ an exact common report is possible precisely when $t_2-t_1\le t_2-t_*$, where
+
+$$
+t_2-t_*=\frac{K_t(U)-K_t(0)}{12t_2}+O(t_2^{-3}).
+$$
+
+Substitution in the equation for $B$ gives $\ell(t_*)-\ell(t_2)=[K_t(U)-K_t(0)]\ell(t_2)^3/12+O(\ell(t_2)^5)$. The derivative $t'(\ell)=-(t^2+1/4)$ gives the height threshold. With absolute error at most $\eta$ in each report, the exact common-report condition is $B(U,\ell(t_1))-B(0,\ell(t_2))\le2\eta$.
+
 ---
+
+### Finite radial witnesses and the least Toeplitz eigenvalue {#sec-ch31-9-cayley-toeplitz-resolution}
+
+`ARGUED` Suppose a Cayley spectrum as above has maximal modulus $R>1$ at $k$ distinct nodes $Re^{i\theta_j}$ with aggregate weights $\alpha_j$. Let the other moduli be at most $r<R$ and their absolute weights sum to at most $M$. The radial gap exists because the nodes tend to $1$ at large height. Put $A^2=\sum_j|\alpha_j|^2$ and, for $k\ge2$, $d=\min_{i\ne j}|1-e^{i(\theta_i-\theta_j)}|$. Take $L=\max(1,\lceil4(k-1)/d\rceil)$, or $L=1$ for a singleton. In every block of $L$ consecutive lags starting at $K\ge0$, some $n$ satisfies
+
+$$
+|m_n|\ge R^n\left(A/\sqrt2-M(r/R)^K\right).
+$$
+
+The averaged Gram matrix of the outer phase exponentials has diagonal one and off-diagonal magnitudes at most $2/(Ld)$ by geometric summation. Its least eigenvalue is at least $1/2$ by the row-sum bound. At least one exponential sum therefore has magnitude at least $A/\sqrt2$. The rest of the spectrum contributes at most $MR^n(r/R)^K$. In particular, if $M(r/R)^K\le A/(2\sqrt2)$ and $R^KA/(2\sqrt2)>|m_0|+4\eta$, then one lag no later than $K+L-1$ certifies failure of the true two-point test for every reported entry error bounded by $\eta$. The observed certificate compares $|\widehat m_n|-\widehat m_0$ to $2\eta$. If the true gap exceeds just $2\eta$, every perturbed two-point inequality still fails, although this observed certificate may need a larger margin.
+
+By the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), each nontrivial zero has the form $\rho=1/2+i\gamma$. Let $\mu_n$ be the least eigenvalue of $(m_{j-k})_{0\le j,k<n}$. The node measure has positive weights and infinitely many distinct nodes, so each $\mu_n>0$. The ordinary zero count gives the upper bound
+
+$$
+\log\mu_n\le-2n\log n+2n\log\log n+O(n).
+$$
+
+For the upper bound put $H=\lfloor n/\log n\rfloor$. Annihilate all distinct conjugate pairs through height $H$ with a polynomial $P$ of degree $n-1$, and put its remaining order at $z=1$. The positive-ordinate count with multiplicity guarantees the degree budget. There is no central ordinate, since the positive alternating Dirichlet eta sum at $1/2$ equals $(1-\sqrt2)\zeta(1/2)$. For a conjugate pair at height $\gamma$ the two Cayley distances multiply to at most $1/(\gamma^2+1/4)$ on the tail, and to $4\gamma^2/(\gamma^2+1/4)$ at $z=-1$. Each zero factor at $1$ costs at most $(2H)^{-1}$ in the normalized ratio $|P(z_\rho)/P(-1)|$. Hence the squared ratio is at most $(2H)^{-2(n-1)}\exp(4\sum_{\gamma\le H}\log(H/\gamma))$, summing distinct positive ordinates. The exponent is $O(H\log H)=O(n)$ by partial summation. The total tail weight is $O(\log H/H^3)$ and $|P(-1)|^2\le n\|\operatorname{coeff}(P)\|_2^2$. This gives the upper Rayleigh bound.
+
+For the lower bound use [the band-limited Montgomery formula (1.5)](https://arxiv.org/abs/1406.5462). Applying its asymptotic with the critical-line theorem above to the fixed nonnegative test $f(u)=(\sin(\pi u/2)/(\pi u/2))^2$ gives only $O(V\log V)$ ordered pairs of ordinates through $2V$ separated by at most $h=2\pi/\log(2V)$. The test has Fourier support $[-1/2,1/2]$ and is at least $4/\pi^2$ on $[-1,1]$. The Montgomery weight is bounded below on these pairs. Both the pair sum and the zero count retain multiplicity, including pairs of equal ordinates.
+
+Partition $(V,2V]$ into successive bins of width $h$, with a possibly shorter last bin. For bin counts $b_j$, the ordinary zero count gives $\sum_j b_j\asymp V\log V$, while the pair bound gives $\sum_j b_j^2=O(V\log V)$. By Cauchy–Schwarz there are $\gg V\log V$ occupied bins. Keep one ordinate per occupied bin in the more frequent parity class. The selected ordinates are distinct and spaced at least $h$ apart. Taking $V=Cn/\log n$ with sufficiently large fixed $C$ supplies $n$ ordered Cayley nodes with distances at least $c|i-j|\log n/n^2$ and weights at least $cn^{-4}$. The $j$-th Lagrange coefficient norm is at most $2^{n-1}(n^2/(c\log n))^{n-1}/((j-1)!(n-j)!)$, which is bounded by $(C'n/\log n)^{n-1}$. Interpolation gives $\mu_n\ge cn^{-5}(C'n/\log n)^{-2(n-1)}$. Thus
+
+$$
+\log\mu_n=-2n\log n+2n\log\log n+O(n).
+$$
+
+Let $\eta_n$ be the least uniform lag-error budget that permits a real symmetric Toeplitz perturbation to make the block singular or indefinite. Its operator norm is at most $n\eta$, hence $\eta_n\ge\mu_n/n$. For the upper bound use $e_k=-\eta(-1)^k$, which changes the quadratic form of the same trial polynomial by exactly $-\eta|P(-1)|^2$. Dividing the unperturbed quadratic form by $|P(-1)|^2$ and using the earlier tail bound gives the same logarithmic upper estimate as for $\mu_n$. Consequently $\log\eta_n=-2n\log n+2n\log\log n+O(n)$. The lower bound uses the band-limited Montgomery pair correlation formula above.
+
+### Noise confined to the final Cayley lag {#sec-ch31-9-cayley-final-lag}
+
+`ARGUED` Under the same classical RH input, let $T_n=(m_{j-k})_{0\le j,k<n}$, with $n\ge2$. Suppose the first $n-1$ lags are exact and only the final real lag may change by $\delta$. Set $A=(T_n^{-1})_{00}=(T_n^{-1})_{n-1,n-1}$ and $B=(T_n^{-1})_{0,n-1}$. The two inverse diagonal entries agree because reversal commutes with $T_n$. Its inverse is positive definite, so $A>|B|$.
+
+The corner update is $\delta(e_0e_{n-1}^{\mathsf T}+e_{n-1}e_0^{\mathsf T})$. Congruence by $T_n^{-1/2}$ takes the unperturbed block to the identity. The update with unit coefficient has eigenvalues $A+B$ and $B-A$ on $T_n^{-1/2}(e_0+e_{n-1})$ and $T_n^{-1/2}(e_0-e_{n-1})$, respectively. It is zero on their orthogonal complement. Thus strict positive definiteness holds exactly for
+$$
+-\frac1{A+B}<\delta<\frac1{A-B}.
+$$
+Either endpoint gives one zero eigenvalue. Their kernels in the original coordinates are respectively reversal-even and reversal-odd, spanned by $T_n^{-1}(e_0+e_{n-1})$ and $T_n^{-1}(e_0-e_{n-1})$. The least absolute error that can destroy positive definiteness is $b_n=(A+|B|)^{-1}$.
+
+The unit corner update has operator norm one, giving $b_n\ge\mu_n$. For the reverse bound, the monic trial polynomial in the preceding subsection has constant and leading coefficients of absolute value one. A corner update of proper sign therefore reduces its quadratic form by $2|\delta|$. If $Q(P)$ is the unperturbed quadratic form, this gives $b_n\le Q(P)/2$. Every root is on the unit circle, so $|P(-1)|^2\le4^{n-1}$. Applying the earlier bound to $Q(P)/|P(-1)|^2$ now gives
+$$
+\log b_n=-2n\log n+2n\log\log n+O(n).
+$$
+Thus the same first two logarithmic terms govern the error budget even when all preceding lags are exact. The statement concerns an error in the reported final lag.
+
+### The exact weighted Cayley lag-error budget {#sec-ch31-9-cayley-weighted-lag-budget}
+
+`ARGUED` Under the same classical RH input, use the fourth-weight Cayley moments. Every node $z_\rho=(\rho-1)/\rho$ lies in the open right half-plane. Indeed, at $s=1/2+it$ with $|t|\le1/2$, the alternating Dirichlet eta series gives $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$. The cosine is nonnegative through $x=e^\pi$, the real contribution from $[1,2]$ exceeds $(7/4)(1-1/\sqrt2)>1/2$, and the absolute tail is at most $2e^{-\pi/2}<1/2$. Thus no critical-line zero has $|t|\le1/2$. On the critical line $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$, positive for every zero ordinate.
+
+Let $T_n=(m_{j-k})_{0\le j,k<n}$ and $D=\operatorname{diag}(1,-1,\ldots,(-1)^{n-1})$. Put $S=DT_nD$. For the real monic orthogonal polynomials of the positive conjugation-symmetric node measure, a root $a$ of $P_j=(z-a)Q$ satisfies $a=\int z|Q|^2\,d\mu/\int|Q|^2\,d\mu$ by orthogonality to $Q$. It has positive real part. Each real root and each conjugate pair then contributes a factor with strict alternating coefficient signs. If $C$ lists the normalized orthogonal polynomial coefficients in ascending order, $CT_nC^\top=I$ and $T_n^{-1}=C^\top C$. Nonzero products contributing to entry $(i,k)$ have sign $(-1)^{i+k}$ and the last row contributes at every entry. Hence $S^{-1}$ is strictly positive entrywise.
+
+Allow real lag errors $|e_k|\le\eta w_k$ with given weights $w_k\ge0$, and put $W_{ij}=w_{|i-j|}$, with $W\ne0$. The exact budget for first loss of strict positive definiteness is
+
+$$
+\eta_*=\rho(S^{-1}W)^{-1}
+=\lambda_{\max}(S^{-1/2}WS^{-1/2})^{-1}.
+$$
+
+After conjugation by $D$, the error matrix $F$ satisfies $|S^{-1}F|\le\eta S^{-1}W$ entrywise. Comparison of powers bounds its spectral radius by $\eta\rho(S^{-1}W)$. Below $\eta_*$, $S+tF$ is nonsingular for $0\le t\le1$ and remains positive definite. At $\eta_*$, choose $e_k=-\eta_*(-1)^kw_k$, giving $F=-\eta_*W$. The nonnegative matrix $S^{-1}W$ has positive Perron eigenvalue, so $S-\eta_*W$ is singular and positive semidefinite. Uniform weights give the alternating rank-one error and $\eta_n=1/K_n(-1,-1)$, where $K_n$ is the reproducing kernel for degrees below $n$. Sparse weights cover any prescribed set of noisy lags.
+
+For the discrete Cayley measure, multiplication by $z-1$ is compact on $L^2(\mu)$ since the nodes accumulate only at $1$. For orthonormal polynomials $\varphi_j$ with positive leading coefficients, the real Verblunsky parameters satisfy $\sqrt{1-\alpha_j^2}=\langle(z-1)\varphi_j,\varphi_{j+1}\rangle\to0$. Here compactness sends the orthonormal sequence to zero in norm. Alternating coefficients give $\operatorname{sgn}\alpha_j=(-1)^j$. The Szegő recurrence at $-1$ gives
+
+$$
+\frac{|\varphi_{j+1}(-1)|^2}{|\varphi_j(-1)|^2}
+=\frac{1+|\alpha_j|}{1-|\alpha_j|}\longrightarrow\infty.
+$$
+
+Consequently the last term dominates the sum $K_n(-1,-1)=\sum_{j<n}|\varphi_j(-1)|^2$. The exact uniform budgets satisfy $\eta_n\sim|\varphi_{n-1}(-1)|^{-2}$ and $\eta_{n+1}/\eta_n\to0$.
+
+### Entrywise lag errors and the least Cayley eigenvalue {#sec-ch31-9-cayley-lag-eigenvalue-ratio}
+
+`ARGUED` Under the same classical RH input, write $\mu_n$ for the least eigenvalue of $T_n$ and $\eta_n=1/K_n(-1,-1)$ for its uniform real-lag budget. Then
+
+$$
+\frac{\mu_n}{\eta_n}\sim\sqrt{\pi n}.
+$$
+
+The degree-$m$ monic orthogonal polynomial $P_m$ is the characteristic polynomial of multiplication by $z$ compressed to degrees below $m$. In the monomial basis the operator shifts each monomial up by one and sends the final monomial to $z^m-P_m$. Taking the real part of the trace gives $\sum_{P_m(a)=0}(1-\operatorname{Re}a)=\sum_{j<m}\langle(1-\operatorname{Re}z)\varphi_j,\varphi_j\rangle$. On the Cayley nodes $\sum_\ell (1-\operatorname{Re}z_\ell)=\frac12\sum_\ell|1-z_\ell|^2<\infty$ by zero counting, so Bessel's inequality bounds this trace uniformly. The roots are in the convex hull of the support and satisfy $1-|a|^2\le2(1-\operatorname{Re}a)$.
+
+Normalize the absolute coefficient sequence of $P_m$ to sum to one. It is the convolution of the degree-zero and degree-one weights of $(x+a)/(1+a)$ for each real root, and of the three weights of $(x^2+2\operatorname{Re}a\,x+|a|^2)/(1+2\operatorname{Re}a+|a|^2)$ for each conjugate pair. Regard the factors as independent integer-valued variables. Their variances at $a=1$ are $1/4$ and $1/2$, respectively. Their deviations are bounded by a constant times $1-\operatorname{Re}a$. Hence total variance $V_m=m/4+O(1)$. The probabilities at both zero and one are bounded below for every factor by compact right-half-plane support.
+
+If $\chi_r$ is each factor's characteristic function, the product of the $|\chi_r(t)|^2$ is bounded by $e^{-cm t^2}$ on $[-\pi,\pi]$ and has logarithm $-V_m t^2+O(m t^4)$ on a fixed neighborhood of zero. Parseval's identity gives the squared norm of the normalized coefficient sequence as $(2\pi)^{-1}\int_{-\pi}^{\pi}\prod_r|\chi_r(t)|^2dt\sim1/\sqrt{\pi m}$. Since the normalization is $|P_m(-1)|$, we obtain
+
+$$
+\|\operatorname{coeff}\varphi_m\|_2^2\sim\frac{|\varphi_m(-1)|^2}{\sqrt{\pi m}}.
+$$
+
+The ratios of successive squared evaluations tend to infinity by the preceding Szegő argument. The squared coefficient norms have the same property. The kernel is asymptotic to its last squared evaluation, and $\lambda_{\max}(T_n^{-1})$ is between the last squared coefficient norm and the sum of all squared coefficient norms, which are asymptotically equal. Dividing $K_n(-1,-1)$ by $\lambda_{\max}(T_n^{-1})$ gives the ratio above.
 
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
@@ -181,7 +295,7 @@ Across completed Riemann $\xi$ analysis, Cayley midline geometry, integrated exp
 
 2. **Cayley Unit-Circle Critical-Line Criterion and Finite Power-Sum Toeplitz Circle Lock** ([`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line), [`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one)): For every $s \in \mathbb{C}$, $\operatorname{cayleyRatio}(s) = \frac{s - 1}{s}$ (taking value $0$ at $s = 0$ under Lean's total division) satisfies $\lVert\operatorname{cayleyRatio}(s)\rVert = 1 \iff \operatorname{Re}(s) = \frac{1}{2}$; and for any finite nonzero family $u : \operatorname{Fin}\,m \to \mathbb{C}$ invariant under inverse conjugation $u(\sigma(j)) = (\overline{u(j)})^{-1}$ for some permutation $\sigma$ of $\operatorname{Fin}\,m$ and any $N \in \mathbb{N}$ with $\lvert\operatorname{range}(u)\rvert \le N + 1$, the power-sum Toeplitz matrix $[p_{j-k}]_{0 \le j,k \le N}$ ($p_n = \sum_j u_j^n$) is positive semidefinite if and only if $\lVert u(j)\rVert = 1$ for every $j$;
 
-3. **Unconditional Integrated Explicit Formula and Square-Root Threshold from the Riemann Hypothesis** ([`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula), [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)): Unconditionally for every real $y > 0$, the integrated zero sum $\operatorname{actualH}(y) = \sum_\rho \frac{e^{y\rho}}{\rho(1 - \rho)}$ over all nontrivial zeros with multiplicity equals $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$; and with Mathlib's `hRH : RiemannHypothesis` supplied by [@conj-riemann-hypothesis] (which states that every zero of `riemannZeta` outside $-2(n+1)$ and $1$ has real part $\frac{1}{2}$), every real $\theta \in \mathbb{R}$ satisfies $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$;
+3. **Unconditional Integrated Explicit Formula and Square-Root Threshold from the Riemann Hypothesis** ([`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula), [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)): Unconditionally for every real $y > 0$, the integrated zero sum $\operatorname{actualH}(y) = \sum_\rho \frac{e^{y\rho}}{\rho(1 - \rho)}$ over all nontrivial zeros with multiplicity equals $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$; and with Mathlib's `hRH : RiemannHypothesis` supplied by the frozen [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) (which states that every zero of `riemannZeta` outside $-2(n+1)$ and $1$ has real part $\frac{1}{2}$), every real $\theta \in \mathbb{R}$ satisfies $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$;
 
 4. **Rational Adelic Finite-Product Formula** ([`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)): For every nonzero rational $x \in \mathbb{Q} \setminus \{0\}$, the product of its real absolute value $\lvert x\rvert$ and the finitely supported product $\prod^{\mathrm{fin}}_{p : \mathrm{Nat.Primes}} \operatorname{padicNorm}(p, x)$ over all primes equals $1$;
 
@@ -191,14 +305,14 @@ Across completed Riemann $\xi$ analysis, Cayley midline geometry, integrated exp
 ::: proof
 Clause 1 follows from the pole-cleared `completedRiemannZeta₀` decomposition, symmetry $\Lambda_0(1 - s) = \Lambda_0(s)$, and vanishing of $s(s - 1)$ at $\{0, 1\}$; Clause 2 combines $\lvert s - 1\rvert^2 - \lvert s\rvert^2 = 1 - 2\operatorname{Re}(s)$ with Lagrange interpolation test vectors against unit-circle rank-one outer products.
 
-Clause 3 equates Laplace transforms along $\operatorname{Re}(s) = 2$ and applies $L^1$ Fourier inversion in `WholeFormula`, establishing the $\frac{1}{2} < \theta$ threshold in `RHPowerThreshold`; Clause 4 cancels prime factorizations between $\lvert x\rvert$ and `finprod padicNorm`; Clause 5 combines the $\theta$-lift covolume one-sided weighted prime-error bound with Landau's lemma in `D5/S3/Zeros/GRH` to rule out zeros on $\operatorname{Re}(s) > \frac{1}{2}$ (excluding $s = 1$ for the principal character), applies the functional equation on the left half-strip, and specializes to modulus $1$. The full proof is checked by the Lean kernel.
+Clause 3 equates Laplace transforms along $\operatorname{Re}(s) = 2$ and applies $L^1$ Fourier inversion in `WholeFormula`, and uses `hRH` in `RHPowerThreshold` to establish the $\frac{1}{2} < \theta$ threshold; Clause 4 cancels prime factorizations between $\lvert x\rvert$ and `finprod padicNorm`; Clause 5 combines the $\theta$-lift covolume one-sided weighted prime-error bound with the real-residue sign condition of the polar Landau lemma and noncancellation under a suitable quadratic twist to rule out zeros on $\operatorname{Re}(s) > \frac{1}{2}$ (excluding $s = 1$ for the principal character), applies the functional equation on the left half-strip, and specializes to modulus $1$. The full proof is checked by the Lean kernel.
 :::
 
 Now examine the November 2026 Lean 4 proof architecture of Levent Alpöge and its modular `D5/S3/Zeros/GRH` realization (~$76{,}000$-line `lsernau/grh-lean` compact edition and companion guide *Symmetry on the Critical Line*): why are all nontrivial zeros locked at $\sigma = \frac{1}{2}$ rather than $\frac{3}{5}$ or $\frac{4}{7}$? Three interlocking mathematical engines drive the proof, and each one exhibits a transparent structural counterpart inside the circular-arc geometry of `OmegaMath` (`manual derivation` / `MODEL`):
 
 ### 31.9.2.1 Landau One-Sided Positivity and the Corner-Free Ramp Smoothing Kernel {#sec-ch31-9-2-1}
 
-Truncating von Mangoldt's sum with a discontinuous flat step $\psi(x) = \sum_{n \le x} \Lambda(n)$ produces the Mellin kernel $\frac{1}{s}$, whose slow $\mathcal{O}(\lvert t\rvert^{-1})$ vertical decay unleashes boundary Gibbs–Turán pseudo-zero spikes ([§31.2](ch34-s29-arithmetic-pivots-and-resonant-tunneling.md)). Replacing the hard step $\mathbf{1}_{u \ge 1}$ by the continuous **piecewise-linear ramp smoothing kernel** $k_{\mathrm{ramp}}(u) := (u - 1)_+ = \max(u - 1, 0)$ in $\psi_1(x) = \sum_{n \le x}\Lambda(n)\bigl(\frac{x}{n} - 1\bigr)$ upgrades the Mellin kernel to quadratic vertical decay (`manual derivation`):
+Truncating von Mangoldt's sum with a discontinuous flat step $\psi(x) = \sum_{n \le x} \Lambda(n)$ produces the Mellin kernel $\frac{1}{s}$, whose slow $\mathcal{O}(\lvert t\rvert^{-1})$ vertical decay unleashes boundary Gibbs–Turán pseudo-zero spikes ([§31.2](ch34-s29-arithmetic-pivots-and-resonant-tunneling.md)). Replacing the hard step $\mathbf{1}_{u \ge 1}$ by the continuous **piecewise-linear ramp smoothing kernel** $k_{\mathrm{ramp}}(u) := (u - 1)_+ = \max(u - 1, 0)$ gives the integrated sum $\psi_1(x) = \sum_{n \le x}\Lambda(n)\bigl(\frac{x}{n} - 1\bigr)$. Here $\Lambda(p^j)=\log p$ for primes $p$ and $j\ge1$, and $\Lambda$ vanishes otherwise. Subtracting the main term gives $U(x)=\psi_1(x)-x\log x+(1+\gamma)x$, where $\gamma$ is Euler's constant. The ramp kernel has quadratic vertical Mellin decay. The frozen [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies `hRH` for the second formula.
 
 $$
 \begin{aligned}
@@ -207,9 +321,15 @@ $$
 \end{aligned}
 $$
 
-matching the exact weight $\frac{1}{\rho(1 - \rho)}$ in the frozen integrated explicit formula [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) alongside the square-root threshold [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)!
+The denominator in the first formula corresponds to the zero weight $1/(\rho(1-\rho))$ in the integrated explicit formula. The second formula gives $x^\beta-U(x)\ge0$ for each $\beta=\tfrac12+\varepsilon$ with $\varepsilon>0$, for all sufficiently large $x$ with the threshold allowed to depend on $\varepsilon$. With $v=\log x$, division by $e^v$ writes the same bound as $e^{-v}U(e^v)\le e^{(\beta-1)v}$. [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula), [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)
 
-In the 2026 proof architecture (`Literature`), combining ramp-smoothed pole cancellations at $s = 1$ with **Landau's (1905) real-axis singularity lemma** for Dirichlet series with nonnegative coefficients reduces zero-freeness on $\operatorname{Re}(s) > \frac{1}{2}$ to a **one-sided upper bound** $G(x) \le x^{\frac{1}{2} + \varepsilon}$ rather than a two-sided modulus estimate; geometrically (`MODEL`), smoothing away the step discontinuity mirrors how $\mathcal{B}_\Omega$'s second-order circular-arc waist ([`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one), [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)) eliminates the spurious $90^\circ$ midpoint crease $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$ of the flat causal diamond $\diamondsuit$ ([§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md))!
+The frozen GRH proof uses a quadratic-twist remainder. Take a prime $d\equiv7\pmod8$ and a positive integer $M$ with $(M,d)=1$. Write $\chi_d(n)=(n/d)$. Set $w(n)=\Lambda(n)(1-\chi_d(n))$ on $n\equiv1\pmod M$ and zero elsewhere. With $C_{d,M}=\operatorname{Re}\operatorname{logDerivMean}(d,M,1)$, the ramp-scale twisted remainder at $x>0$ is $A_{d,M}(x)=R_w(x)-x\log x/\varphi(M)-xC_{d,M}$, where $R_w(x)=\sum_n w(n)(x/n-1)_+$. The frozen lemma gives an `IsPolar` representation with residue function $r$ for $E(v)=e^{-v}A_{d,M}(e^v)=\operatorname{primeError}(d,M,e^v)$. [`primeError_eq_sum`](lean:D5/S3/Zeros/GRH/New/Endgame/PrimeError.primeError_eq_sum), [`isPolar_primeError`](lean:D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError)
+
+For $\beta>0$, the polar Landau lemma requires the eventual bound $E(v)\le e^{(\beta-1)v}$ and $\operatorname{Re}r(x)\ge0$ at every real $x>\beta$. At ramp scale the bound is equivalent to eventual nonnegativity of $x^\beta-A_{d,M}(x)$. The lemma gives $r(\rho)=0$ for $\operatorname{Re}\rho>\beta$. The residue contains differences of zero multiplicities between the original functions and their twists, so excluding a target zero also requires choosing a twist that leaves its multiplicity visible in the residue. [`IsPolar.landau`](lean:D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau), [`exists_entireL_quadTwist_ne_zero`](lean:D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero)
+
+Geometrically (`MODEL`), smoothing away the step discontinuity mirrors how $\mathcal{B}_\Omega$'s second-order circular-arc waist ([`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one), [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)) eliminates the spurious $90^\circ$ midpoint crease $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$ of the flat causal diamond $\diamondsuit$ ([§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md))!
+
+Octant addresses give an explicit model for the nonnegative-coefficient hypothesis. Assign each word $w$ of length $L$ the weight $D(w)^{-t}$, where $t\ge0$ and $D(w)$ is the lattice index of its three primitive columns. Put the total weight of level $L$ at the integer $n=4^L$ and set the other coefficients to zero. Three corner branches preserve the index and one central branch doubles it, giving $a_{4^L}=(3+2^{-t})^L$. In its half-plane of convergence the Dirichlet series is $1/[1-(3+2^{-t})4^{-s}]$, with a simple pole at its real abscissa of convergence $\log_4(3+2^{-t})$. This address model has nonnegative coefficients and an integral lattice-volume bound, with an abscissa strictly above $1/2$. For the actual prime remainder the one-sided estimate above supplies a further input. [Address coefficients and the pole computation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370039151)
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="landau-ramp-smoothing-vs-diamond-crease" height="520"}
 **Landau One-Sided Ramp Smoothing Kernel Versus Flat Step Cutoff and the $90^\circ$ Diamond Crease (`landau-ramp-smoothing-vs-diamond-crease`).** Contrasts the translucent magenta circumscribing causal diamond $\diamondsuit$ carrying its magenta $90^\circ$ midpoint crease ring ($\Delta w' = -2$) against the smooth violet spindle $\mathcal{B}_\Omega$ with its cyan zero-slope waist ($\Delta w' = 0$), alongside the right-hand kernel plate pairing the dashed magenta step $1[t \ge 1]$, cyan continuous ramp $(t - 1)_+$, and ink interpolated kernel; dragging the amber handle from $\lambda = 0$ to $\lambda = 1$ shrinks both the crease jump $-2(1-\lambda)$ and the $t = 1$ magenta spike $1 - \lambda$ to zero (see [@thm-ch31-arc-rh-omega-axiom-free-anchors], [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).
@@ -217,43 +337,106 @@ In the 2026 proof architecture (`Literature`), combining ramp-smoothed pole canc
 
 ### 31.9.2.2 Automorphic Gram Determinant Upper Bound and Adelic Product-Formula Floor {#sec-ch31-9-2-2}
 
-To enforce that growth bound without circularity, the second engine forms the **Gram matrix** $\mathbf{G} = [\langle v_i, v_j\rangle]$ of an auxiliary family of automorphic $\theta$-series vectors—geometrically the squared covolume of a higher-dimensional arc cell—and traps $\det\mathbf{G}$ between two rigid walls (`Literature` + `manual derivation`):
+The covolume bound in the arithmetic $\theta$-lift argument concerns nondegenerate auxiliary data under its stated hypotheses. For modulus one, the construction of `HypsAlt` uses $\theta$-lifts, Galois representations, the covolume bound, and local matching. The Euclidean Gram calculation gives a concrete comparison. [@rem-ch31-alpoge-landau-seesaw-literature] [Arithmetic inputs in Appendix M.1](ch34-s28-s03-s01-sampling-windows.md#sec-ch34-s28-s03-s01-sampling-windows)
+
+Take three nonzero integer quaternions $a,b,c$ with the usual Euclidean inner product on $\mathbb R^4$. Write $(v_1,v_2,v_3)=(a,b,c)$ and $G=[\langle v_i,v_j\rangle]$. Before normalization the Gram determinant is the integer $N=\det G$. Set $P=\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2>0$. Dividing row and column $i$ of $G$ by $\lVert v_i\rVert$ gives the Gram matrix of the unit vectors. Its determinant is $\operatorname{detGram3}(a,b,c)=N/P$, the squared volume of their parallelotope. Since $x^{\mathsf T}Gx=\lVert\sum_i x_i v_i\rVert^2$, $G$ is positive semidefinite and $N>0$ exactly when $a,b,c$ are linearly independent. Hadamard's inequality gives $N\le P$.
+
+For a nonzero rational determinant $q$, assume its reduced denominator divides a positive integer $D$. Then $Dq$ is a nonzero integer with $\operatorname{padicNorm}(p,Dq)\le 1$ for every prime $p$. The product formula applied to $Dq$ gives $\lvert Dq\rvert=\left(\prod_p^{\mathrm{fin}}\operatorname{padicNorm}(p,Dq)\right)^{-1}\ge 1$, hence $\lvert q\rvert\ge 1/D$. For $N>0$, the integer bound $N\ge1$ gives the floor $1/P$ after dividing by $P$. [`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)
 
 $$
 \begin{aligned}
-0 < \mathcal{F}_{\mathrm{Adelic}}(D) &\le \det\mathbf{G} \le \prod_{j=1}^{r} \langle v_j, v_j\rangle, \\
-\lvert N\rvert &= \prod_{p}^{\mathrm{fin}} \operatorname{padicNorm}(p, N)^{-1} \ge 1 \qquad (N \in \mathbb{Z} \setminus \{0\}).
+0\le N/P &\le 1,\\
+1/P\le N/P &\le 1 \qquad (N>0).
 \end{aligned}
 $$
 
-The upper wall is **Hadamard's determinant inequality**, while the strictly positive lower wall rests on arithmetic integrality and the product formula—"every nonzero integer has Archimedean absolute value at least $1$"! At the rational foundation of `OmegaMath`, [`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula) exhibits this floor directly (`manual derivation`): for every nonzero integer $N \in \mathbb{Z}\setminus\{0\}$, $\operatorname{padicNorm}(p, N) \le 1$ at every prime $p$, so $\lvert N\rvert \cdot \prod_p \operatorname{padicNorm}(p, N) = 1$ forces $\lvert N\rvert \ge 1$ (and $\lvert q\rvert \ge D^{-1}$ for any nonzero rational $q$ of denominator dividing $D \ge 1$); paired with the positive orthogonal-triad Gram covolume $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4} > 0$ ([`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)) and simplicial two-cochain exactness ([`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)), the volume cell cannot collapse into a flat zero-volume sliver!
+For $(\mathbf{1},p_{1/2},q_{1/2})$ the squared norms are $1,2,2$ and $N=1$, so the normalized determinant attains the floor $1/P=1/4$. The frozen orthogonal-triad result expresses the same equality under `IntRatio.Equivalent`. [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)
+
+For $(\mathbf{1},p_{1/2},p_{1/2}^{2})$, the third vector is $2(p_{1/2}-\mathbf{1})$, so the triple is linearly dependent. Here $P=8$ and $N/P=0$. The positive floor requires $N>0$.
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="gram-covolume-adelic-product-floor" height="520"}
-**Gram Covolume Hadamard Upper Bound and Adelic Product-Formula Integer Floor (`gram-covolume-adelic-product-floor`).** Inside the dashed ink Hadamard unit reference cube (bound $1$), three cyan unit vectors $a, b, c$ span a lit violet parallelotope carrying $\operatorname{detGram3}$, held on or above the cyan integer floor $1/(\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2)$ whenever $\det G \neq 0$ by $\lvert N\rvert\prod_p\lvert N\rvert_p = 1 \implies \lvert\det G\rvert \ge 1$ (with `(1, pHalf, qHalf)` resting directly on the floor at $\frac{1}{4}$); drag the amber handle across the five integer-quaternion triples to contrast floor support against station-`4` collinear doubling ($\det G = 0$) collapsing to zero (see [@thm-ch31-arc-rh-omega-axiom-free-anchors], [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).
+**Gram Covolume Hadamard Upper Bound and Adelic Product-Formula Integer Floor (`gram-covolume-adelic-product-floor`).** The three cyan unit vectors span a violet parallelotope whose squared volume is the normalized Gram determinant $N/P$. Here $N=\det G$ is computed from the original integer quaternions $a,b,c$, and $P=\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2$ uses their squared norms. The dashed cube marks Hadamard's upper bound $1$. The cyan floor $1/P$ bounds $N/P$ from below when $N$ is a positive integer. Drag the amber handle across the five triples. At `(1, pHalf, qHalf)`, $N=1$ and $P=4$, so $N/P=1/4$ meets the floor. At the fifth station, collinear doubling gives $N=0$, $P=8$, and $N/P=0$, with $1/8$ shown as a reference (see [@thm-ch31-arc-rh-omega-axiom-free-anchors], [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).
 :::
 
 ### 31.9.2.3 Square-Root Least-Action Seesaw Balance of the m-Step Theta-Lift Chain {#sec-ch31-9-2-3}
 
-Now comes the decisive question: **why does trapping that Gram determinant single out the exact exponent $\frac{1}{2}$?** In the 2026 proof architecture (`Literature`), controlling inner products on indefinite unitary groups invokes Kudla's **seesaw duality identity** across an **$m$-step $\theta$-lift relay chain** descending to **definite compact groups and positive-definite integral lattices**—higher-rank automorphic relatives of `OmegaMath`'s compact spherical Hurwitz and Ramanujan prime-rotor lattices ([`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit), [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five), [`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces))! At scale $x > 0$, an $m$-step relay faces two opposing costs:
+**How does the square-root exponent arise in the seesaw cost model?** Control of automorphic inner products in the 2026 proof architecture involves Kudla's **seesaw duality identity**, $\theta$-lifts, and definite compact groups and positive-definite integral lattices (`Literature`, preceding subsection). `OmegaMath`'s compact spherical Hurwitz and Ramanujan prime-rotor lattices ([`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit), [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five), [`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces)) provide a geometric comparison. At scale $x>0$ we define two opposing toy costs for an $m$-step relay (`MODEL`):
 
-- **Endpoint entry error $\mathcal{E}_{\mathrm{end}}(m) \sim \frac{x}{m}$**: the polar entry and smoothing residual at `0` and `1`, diluted inversely as the step count $m$ grows;
-- **Mid-chain denominator curvature tax $\mathcal{E}_{\mathrm{mid}}(m) \sim m$**: the prime-denominator and discriminant complexity accumulated linearly across the $m$ intermediate $\theta$-lift relays inside the Adelic floor $\lvert q\rvert \ge D^{-1}$!
+- **Endpoint entry error $\mathcal{E}_{\mathrm{end}}(m):=\frac{x}{m}$** mimics decreasing entry residuals at the poles `0` and `1` as the relay is refined.
+- **Mid-chain denominator curvature tax $\mathcal{E}_{\mathrm{mid}}(m):=m$** mimics increasing intermediate cost as steps are added, by analogy with rational Adelic denominator complexity.
 
-Summing both contributions yields an exact square-completion (AM–GM) identity (`manual derivation`) that locks the unique global minimum:
+Summing the two model costs gives an exact square-completion (AM–GM) identity (`manual derivation`) with a unique global minimum over positive real $m$:
 
 $$
 \mathcal{E}_{\mathrm{total}}(m; x) \;=\; \frac{x}{m} + m \;=\; \left(\sqrt{\frac{x}{m}} - \sqrt{m}\right)^2 + 2\sqrt{x} \;\ge\; 2\,x^{\mathbf{1/2}},
 $$
 
 $$
-\frac{x}{m} \;\asymp\; m \quad \Longleftrightarrow \quad m_* \;\asymp\; \sqrt{x} \;=\; x^{\mathbf{1/2}} \quad \Longrightarrow \quad \mathcal{E}_{\mathrm{total}}(m_*; x) \;\asymp\; 2\,x^{\mathbf{1/2}}!
+\frac{x}{m}=m \quad \Longleftrightarrow \quad m=m_*=\sqrt{x} \quad \Longrightarrow \quad \mathcal{E}_{\mathrm{total}}(m_*;x)=2\sqrt{x}.
 $$
 
-Seen through minimal circular-arc geometry (`MODEL`), $\sigma = \frac{1}{2}$ reveals its variational origin: just as Jensen convexity minimizes cumulative sagitta across an $m$-arc chain joining `0` and `1` at equal step angles, taking too few steps ($m \ll \sqrt{x}$) blows up polar tangent entry error $\frac{x}{m}$ into a coarse polygonal kink, whereas taking too many steps ($m \gg \sqrt{x}$) swamps the Adelic floor under linear denominator tax $m$; **only at the exact square-root step count $m_* \asymp x^{1/2}$ do polar closure tension and mid-chain prime-denominator curvature tax shake hands `1 : 1`, pinning the minimal exponent permanently at the equator $\frac{1}{2}$!**
+If $m$ is restricted to positive integers, the difference between consecutive costs is $\mathcal E_{\mathrm{total}}(m+1;x)-\mathcal E_{\mathrm{total}}(m;x)=1-x/[m(m+1)]$. This difference is strictly increasing in $m$, so two consecutive steps $m,m+1$ are tied for the minimum exactly when $x=m(m+1)$ for an integer $m\ge1$. For example, at $x=2$ the total cost is $3$ at both $m=1$ and $m=2$.
+
+In minimal circular-arc geometry (`MODEL`), Jensen convexity minimizes cumulative sagitta across an $m$-arc chain joining `0` and `1` at equal step angles. With too few steps ($m\ll\sqrt{x}$) the model entry cost dominates, and with too many ($m\gg\sqrt{x}$) the model denominator cost dominates. The continuous model balances the costs `1 : 1` at $m_*=\sqrt{x}$. The exponent in the actual RH proof comes from an arithmetic one-sided estimate. Under the applicable hypotheses for the modulus-one argument in Appendix M.1, including the `TopG` family and the modulus-one host, fix the loss exponents $e_D=2,e_L=0$. For each sufficiently small $\varepsilon>0$, the scale constraint $m\le x^{1/2+\varepsilon/2}$ and bounds on group sizes, character weights and errors give $U(x)\le x^{1/2+9\varepsilon}$ throughout arbitrarily late windows $[Y,Y^{3/2}]$. Taking sufficiently small $\varepsilon>0$ and applying the one-sided window criterion yields RH. The minimum of $x/m+m$ gives the square-root scale of the toy model. [Arithmetic one-sided estimate and hypotheses in Appendix M.1](ch34-s28-s03-s01-sampling-windows.md#sec-ch34-s28-s03-s01-sampling-windows)
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="theta-lift-m-step-seesaw-sqrt-balance" height="520"}
-**$m$-Step $\theta$-Lift Chain Seesaw Balance and the $x^{1/2}$ Square-Root Saddle (`theta-lift-m-step-seesaw-sqrt-balance`).** At benchmark scale $X = 64$, the violet spindle $\mathcal{B}_\Omega$ carries two magenta polar entry flares $X/m$, $m$ violet middle rungs, and the cyan total-error chain above the ink seesaw beam carrying $X/m$ and $m$, paired on the right-hand plate with the decaying magenta curve $X/m$, rising violet line $m$, and cyan sum envelope; at the unique square-root saddle $m_* = \sqrt{X} = 8$ (`8 + 8 = 16 = 2√64`) the chain lies flush on the spindle and the beam stands level, while dragging the right-end amber handle away from $m_*$ tilts the beam across under- and over-segmented regimes (see [@thm-ch31-arc-rh-omega-axiom-free-anchors]).
+**$m$-Step $\theta$-Lift Chain Seesaw Cost Model (MODEL) and the $x^{1/2}$ Square-Root Saddle (`theta-lift-m-step-seesaw-sqrt-balance`).** At benchmark scale $X = 64$, the violet spindle $\mathcal{B}_\Omega$ carries two magenta polar entry flares $X/m$, $m$ violet middle rungs, and the cyan total-error chain above the ink seesaw beam carrying $X/m$ and $m$, paired on the right-hand plate with the decaying magenta curve $X/m$, rising violet line $m$, and cyan sum envelope; at the unique square-root saddle $m_* = \sqrt{X} = 8$ (`8 + 8 = 16 = 2√64`) the chain lies flush on the spindle and the beam stands level, while dragging the right-end amber handle away from $m_*$ tilts the beam across under- and over-segmented regimes (see [@thm-ch31-arc-rh-omega-axiom-free-anchors]).
 :::
+
+### Which finite Li readings retain radial displacement? {#sec-ch31-9-li-radial-projection}
+
+The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives $\operatorname{Re}\rho=1/2$ for each nontrivial zeta zero, so its Cayley rotor $z=1-1/\rho$ lies on the unit circle. To compare the finite readings of [the Li–sagitta model](ch34-s30-arc-body-calculus-and-finite-stokes.md#prop-ch34-li-sagitta-frozen), use synthetic quartets at phases $\pm\theta_j$ and radial logarithms $\pm\eta_j$. Radial projection sends both radii to one and retains every occurrence. One quartet contributes $4-4\cos(n\theta_j)\cosh(n\eta_j)$ to the $n$th Li sum. Its difference from the projected sum is $-4\cos(n\theta_j)(\cosh(n\eta_j)-1)$.
+
+Take $K$ quartets with $\theta_j=(2j+1)\pi/(2K)$ for $0\le j<K$ and a common radial displacement $\eta>0$. The $2K$ unit phases are the roots of $z^{2K}=-1$. Their $n$th power sum vanishes unless $n=2Km$, where it is $2K(-1)^m$. Consequently the first $2K-1$ Li readings agree exactly with the unit-phase projection. The first differing reading is $2K$, and the first negative reading is $4K$.
+
+The first difference cannot be delayed further for $K$ quartets. The original and projected monic root polynomials have degree $4K$, constant coefficient one and reciprocal coefficients, since the quartets are closed under inversion. Newton identities recover the first $2K$ coefficients from the first $2K$ power sums. Reciprocity supplies the rest. Equality of those Li readings would make the multisets coincide.
+
+**Detecting off-circle rotors with a finite matrix (by hand).** For $K$ quartets counted with multiplicity, set $m_n=(4K)^{-1}\sum_z z^n$. The finite Li readings give $m_n=1-\Lambda_n/(4K)$, with $m_0=1$ and $m_{-n}=m_n\in\mathbb R$. Set $x=(z+z^{-1})/2$ and identify conjugate values of $x$, leaving $r\le K$ classes. Then $T=(m_{j-i})_{0\le i,j\le 2r}$ is positive semidefinite exactly when all rotors lie on the unit circle.
+
+For a real-coefficient polynomial $f(z)=\sum_{j=0}^{2r}c_jz^j$, the matrix gives
+
+$$
+c^{\mathsf T}Tc=\frac1{4K}\sum_z f(z)f(z^{-1}).
+$$
+
+When every rotor lies on the unit circle, this averages squared absolute values. If any $x$ is nonreal, take $f(z)=z^rP(x)$ with $P$ real and of degree at most $r$. Requiring $\operatorname{Re}P(x)=0$ at the $r$ representatives leaves a nonzero solution. If it vanished at all representatives, conjugation would give more than $r$ roots. Thus at least one value of $P(x)$ is nonzero and purely imaginary. Each quartet contributes $\operatorname{Re}(P(x)^2)/K$, and the sum is strictly negative.
+
+If all representatives are real and some $x_*\notin[-1,1]$, take a polynomial $Q$ of degree $r-1$ vanishing at the other representatives and set $f(z)=z^r(z-z^{-1})Q(x)$. Each term is $-4(x^2-1)Q(x)^2$, with a negative contribution at $x_*$ and zero elsewhere. In the remaining case all $x$ lie in $[-1,1]$, so the two roots of $z^2-2xz+1=0$ lie on the unit circle.
+
+The common-displacement example above gives $T_{2K-1}=I$. Adding lag $2K$ makes the quadratic form on the unit vector $(e_0+e_{2K})/\sqrt2$ equal to $1-\cosh(2K\eta)$, attaining the uniform $2K$ bound. In this example matrix positivity fails at lag $2K$, while the first negative scalar Li reading occurs at $4K$.
+
+When the actual phase differs from its calibrated value $\theta_j$ by $\Delta_j$, the same vector gives
+
+$$
+1+m_{2K}=1-\frac1K\sum_j\cos(2K\Delta_j)\cosh(2K\eta_j).
+$$
+
+Suppose the phase errors independently satisfy $|2K\Delta_j|\le q_j\le\pi/2$ and the model admits every preparation in those intervals. The largest quadratic form occurs at the edges of the intervals and replaces each cosine by $\cos q_j$. If the last moment is measured within $\varepsilon$, a recorded form below $-\varepsilon$ certifies negativity. At small offsets the leading term is $2K\sum_j(\Delta_j^2-\eta_j^2)$. Phase drift and radial displacement compete at the same order.
+
+The inverse map is $\rho=1/(1-z)$. For $z=e^\eta e^{i\theta}$ the half-plane offset and height are
+
+$$
+\operatorname{Re}\rho-\tfrac12=-\frac{\sinh\eta}{2(\cosh\eta-\cos\theta)},\qquad
+\operatorname{Im}\rho=\frac{\sin\theta}{2(\cosh\eta-\cos\theta)}.
+$$
+
+The points lie in the open strip if $\cos\theta<e^{-|\eta|}$. Taking $\eta=\alpha(\pi/(2K))^2$ with fixed $0<\alpha<1/2$ gives this condition. At the smallest phase the offset magnitude tends to $\alpha$ and the height is asymptotic to $2K/\pi$. The exact equality of the early finite readings therefore persists at a fixed nonzero limiting offset in this synthetic comparison.
+
+With the same phases calibrated in advance and separate small displacements $\eta_j$, only $K$ specified readings are needed to recover the squared displacements $u_j=\eta_j^2$. Use frequencies $\nu_0=2K$ and $\nu_i=i$ for $1\le i<K$. Let $U$ be the orthogonal cosine matrix with row zero constant $1/\sqrt K$ and entries $\sqrt{2/K}\cos(i\theta_j)$ in the other rows. Since $\cos(2K\theta_j)=-1$, the $2K$th Li residual supplies the constant row. After dividing each residual by $-2\nu_i^2$, applying the row normalization and reversing the sign of the constant row, the data are
+
+$$
+F_i(u)=\sum_j U_{ij}\frac{2(\cosh(\nu_i\sqrt{u_j})-1)}{\nu_i^2}.
+$$
+
+The leading term in $U^{\mathsf T}F(u)$ is $u$. The term of degree $m\ge2$ is $2U^{\mathsf T}\operatorname{diag}(\nu_i^{2m-2})Uu^{\circ m}/(2m)!$. Thus on $0\le u_j\le M$ the Euclidean Lipschitz constant of the remainder $R(u)=U^{\mathsf T}F(u)-u$ is at most $\sinh z/z-1$ for $z=2K\sqrt M$. At $z\le1$ this gives the lower Lipschitz bound $2-\sinh1$ on the normalized data map. For an open-strip comparison, choose the upper bounds of the closed estimation box so that $\cos\theta_j<e^{-\eta_j}$ holds throughout.
+
+If the calibrated unit baseline is known and each raw Li reading has error at most $\varepsilon$, normalization gives a Euclidean error bound
+
+$$
+\varepsilon\left[\frac1{64K^5}+\frac1{2K}\sum_{n=1}^{K-1}\frac1{n^4}\right]^{1/2}.
+$$
+
+For normalized data $y$, iterate $v\mapsto\Pi(U^{\mathsf T}y-R(v))$, where $\Pi$ projects onto the admitted box. Projection is nonexpansive and the map is a contraction. Its squared-displacement error is bounded by the normalized data error divided by $2-\sinh1$. Taking square roots gives coordinatewise radial error bounds. Fewer than $K$ continuous real readings cannot identify arbitrary displacements on an open $K$-dimensional box by invariance of domain. A common radial displacement is exactly invisible to the first $K-1$ selected frequencies, which explains the role of the $2K$th one.
 
 ---
 
@@ -266,9 +449,9 @@ On the ternion sphere $\mathbb{T}_3 \cong S^3(1)$ and primordial minimal circula
 
 1. **`0 · 1/2 · 1` Cavity–Strip Three-Anchor Map**: Pairs the past launch pole $u = 0$, corner-free maximal-waist equator $u = \frac{1}{2}$ ($\Delta w_+'(\frac{1}{2}) = 0$), and future re-closure pole $u = 1$ of $\mathcal{B}_\Omega$ with the polar endpoints $\{0, 1\}$ ($\xi(0) = \xi(1) = \frac{1}{2}$) and unit-circle Cayley critical line $\operatorname{Re}(\rho) = \frac{1}{2}$ ($\lVert(\rho - 1)/\rho\rVert = 1$) of $\xi(s)$;
 
-2. **Ramp De-Creasing and Gram–Adelic Non-Degeneracy**: Pairs the continuous ramp kernel $k_{\mathrm{ramp}}(u) = (u - 1)_+$ (Mellin kernel $\frac{1}{s(s-1)}$) with $\mathcal{B}_\Omega$'s elimination of the $90^\circ$ flat-diamond crease, and pairs $\det\mathbf{G} \ge \mathcal{F}_{\mathrm{Adelic}}(D) > 0$ with Adelic product conservation and positive dual-arc Gram volume;
+2. **Ramp De-Creasing and Gram–Adelic Non-Degeneracy**: Pairs the continuous ramp kernel $k_{\mathrm{ramp}}(u) = (u - 1)_+$ (Mellin kernel $\frac{1}{s(s-1)}$) with $\mathcal{B}_\Omega$'s elimination of the $90^\circ$ flat-diamond crease, and pairs the nondegenerate Gram volume bound $\det\mathbf{G} \ge \mathcal{F}_{\mathrm{Adelic}}(D) > 0$ with Adelic product conservation and positive dual-arc Gram volume;
 
-3. **$m$-Step Square-Root Least-Action Saddle**: Models critical-line pinning $\sigma = \frac{1}{2}$ via the unique equal-cost saddle $m_* = \sqrt{x}$ of $\mathcal{E}_{\mathrm{total}}(m; x) := \frac{x}{m} + m \ge 2\sqrt{x}$, and measures counterfactual off-line ($\delta > 0$) cavity tearing at pole `1` by $X^{1/2+\delta} - X^{1/2-\delta} > 0$.
+3. **$m$-Step Square-Root Cost Model**: At scale $x>0$ the toy total cost $\mathcal{E}_{\mathrm{total}}(m;x):=\frac{x}{m}+m\ge2\sqrt{x}$ has its unique equal-cost minimum over positive reals at $m_*=\sqrt{x}$. Integer steps can tie at $x=m(m+1)$. The square-root scale is a model comparison with $\sigma=\frac12$. The actual RH exponent comes from the arithmetic one-sided estimate cited above. Counterfactual off-line ($\delta>0$) cavity tearing at pole `1` is represented by $X^{1/2+\delta}-X^{1/2-\delta}>0$ for $X>1$.
 :::
 
 The table below synthesizes $\mathcal{B}_\Omega$ geometry, Riemann critical-line and 2026 proof-architecture mechanisms, and counterfactual off-line breakdown across four structural axes (`MODEL`):
@@ -276,8 +459,8 @@ The table below synthesizes $\mathcal{B}_\Omega$ geometry, Riemann critical-line
 | Duality & Audit Axis | Minimal Circular-Arc Body $\mathcal{B}_\Omega$ (`OmegaMath` Cell) | Riemann Law $\operatorname{Re}(\rho) \equiv \frac{1}{2}$ & 2026 Proof Architecture | Counterfactual Breakdown (Hypothetical Off-Line $\delta > 0$) |
 | :--- | :--- | :--- | :--- |
 | **1. Causal & Symmetry Skeleton** | `0 ⇉ 1/2 ⇉ 1` conjugate arcs ($Q = \frac{1}{2}$), past–future self-dual mirror at $u = \frac{1}{2}$ | $\xi(s) = \xi(1 - s)$, $\xi(0) = \xi(1) = \frac{1}{2}$, nontrivial zeros locked on $\sigma = \frac{1}{2}$ | Forward/reverse modulus split $X^{1/2+\delta} \neq X^{1/2-\delta}$ tears dual arcs open at pole `1` |
-| **2. Volume & Non-Degeneracy Lock** | Mother-axiom PSD $\det\mathbf{G}_n \ge 0$ and orthogonal-triad excess $\operatorname{detGram3} = \frac{1}{4} > 0$ | Automorphic Gram Hadamard upper bound paired with integrality / product-formula floor $\lvert N\rvert_\infty \ge 1$ | Power-sum Toeplitz kernel develops $\lambda_{\min} < 0$; arc volume collapses into flat slivers |
-| **3. Optimal Step Count & `1/2` Origin** | Jensen convexity minimizes cumulative sagitta of an $m$-arc chain at equal step angles | $m$-step $\theta$-lift seesaw: entry error $\frac{x}{m}$ plus denominator tax $m$ locks $2x^{1/2}$ at $m_* \asymp x^{1/2}$ | Polar tangent blowup ($m \ll \sqrt{x}$) or mid-chain prime-denominator explosion ($m \gg \sqrt{x}$) |
+| **2. Volume & Non-Degeneracy Lock** | Mother-axiom PSD $\det\mathbf{G}_n \ge 0$ and orthogonal-triad excess $\operatorname{detGram3} = \frac{1}{4} > 0$ | Automorphic Gram Hadamard upper bound paired with integrality / product-formula floor $N\ge1$ for nondegenerate data | Power-sum Toeplitz kernel develops $\lambda_{\min} < 0$; arc volume collapses into flat slivers |
+| **3. Optimal Step Count & `1/2` Model Scale** | Jensen convexity minimizes cumulative sagitta of an $m$-arc chain at equal step angles | Seesaw toy cost (`MODEL`) $\frac{x}{m}+m$ attains $2\sqrt{x}$ at the positive real minimizer $m_*=\sqrt{x}$. The actual RH exponent follows from the arithmetic one-sided estimate in Appendix M.1 | Polar tangent blowup ($m \ll \sqrt{x}$) or mid-chain prime-denominator explosion ($m \gg \sqrt{x}$) |
 | **4. Isotropic Spectral Polishing** | Hurwitz / LPS prime rotors (`hurwitz_core_unit`, `lps_hecke_traces`) weave a crease-free spindle | Dirichlet GRH enforces uniform $O(X^{-1/2}\ln(qX))$ square-root cancellation across all coprime residue classes $\pi(X; q, a)/X$ | Directional prime clumping and residual $90^\circ$ flat causal-diamond creases erupt |
 
 ::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="Frozen RH and Dirichlet GRH, Analytic & Automorphic Literature, and Open Frontiers (Literature / OPEN)"}
@@ -330,12 +513,12 @@ We verify the three quantitative benchmarks of this section in exact rational an
 
 ---
 
-**If the primordial minimal circular-arc body $\mathcal{B}_\Omega$ defines the corner-free geometry of the causal drum (`0 ⇉ 1/2 ⇉ 1`), then the critical-line Riemann zeros $\{\rho_n = \frac{1}{2} + \hat{\mathbf{i}}\gamma_n\}$ are the resonant equatorial overtones struck upon that drum—a crease-free drumhead and an equatorial spectrum are two faces of one self-dual least-action law!**
+**In the geometric model, the smooth waist of $\mathcal{B}_\Omega$ serves as a drumhead, and the ordinates $\gamma_n$ of critical-line zeros label its imagined overtones. The circular arcs determine the waist, while the arithmetic theorem cited in this section determines the real parts of the zeros.**
 
-In the full 3D interactive laboratory `OMEGA//ARC-RH` below, toggle freely between dual lenses and tour all five progressive experiment cards—from `0 · 1/2 · 1` equatorial standing-wave modes, Landau ramp smoothing, and the Adelic Gram covolume floor to the $m$-step $\theta$-lift square-root seesaw saddle (`X = 64, m* = 8, 8 + 8 = 16`) and counterfactual off-line $\delta > 0$ spindle tearing—sealing all **nine** stages of Chapter 31 from prime minimal circular-arc path integrals, arithmetic pivot tunneling, the Hermite–Biehler monotonicity lock, Adelic error-axis closure, the holographic solenoid, Riemann's 1854 + 1859 spectral polishing, prime-register / zero-eigenmode dual uniformity, and primorial cascade bootstrap with its finite register cap to the equatorial spectral conservation law of $\mathcal{B}_\Omega$!
+In the full 3D interactive laboratory `OMEGA//ARC-RH` below, toggle freely between dual lenses and tour all five progressive experiment cards—from `0 · 1/2 · 1` equatorial standing-wave modes, Landau ramp smoothing, and the Adelic Gram covolume floor for nondegenerate data to the $m$-step $\theta$-lift seesaw cost model’s square-root saddle (`X = 64, m* = 8, 8 + 8 = 16`) and counterfactual off-line $\delta > 0$ spindle tearing—bringing together the geometric–arithmetic backbone of the first nine sections of Chapter 31 from prime minimal circular-arc path integrals, arithmetic pivot tunneling, the Hermite–Biehler monotonicity lock, Adelic error-axis closure, the holographic solenoid, Riemann's 1854 + 1859 spectral polishing, prime-register / zero-eigenmode dual uniformity, and primorial cascade bootstrap with its finite register cap to the equatorial spectral conservation law of $\mathcal{B}_\Omega$!
 
-Because the causal cavity $\mathcal{B}_\Omega$, orthogonal prime registers, and the equatorial critical-line spectrum all converge upon the compact three-sphere $\mathbb{T}_3 \cong S^3(1)$ that refuses flat tangent plates and any external privileged real axis $\mathbf{1}$, let us now open [Chapter 32, *Inexpressible Ternions and the Three-Dimensional Concept-Field Cap*](ch32-inexpressible-ternions-and-three-dimensional-field.md), and meet the native ternion from which all numbers project!
+Next, in the chapter's crowning finale [§31.10, *Three Generations of Riemann Positivity, the 2026 Four-Step Asymmetric Closure Chain, and the Output Reversal of Weil–Li Positivity*](ch31-s10-positivity-three-generations-and-asymmetric-grh-closure.md), we dissect why symmetric inner-product positivity stalled on $\mathbb{Q}$ for over seven decades and watch the four-step asymmetric chain in `D5/S3/Zeros/GRH` reverse Weil–Li positivity from an input assumption into an output corollary, before opening [Chapter 32, *Inexpressible Ternions and the Three-Dimensional Concept-Field Cap*](ch32-inexpressible-ternions-and-three-dimensional-field.md)!
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" height="620"}
-**Full Interactive Laboratory for the Minimal Circular-Arc Spacetime Body $\mathcal{B}_\Omega$ and Riemann Equatorial Seesaw Balance (`minimal-arc-body-riemann-seesaw-sandbox`, `OMEGA//ARC-RH`).** Toggle between dual lenses across all five experiment cards: violet renders the 3D minimal circular-arc body $\mathcal{B}_\Omega$, Gram parallelotope, $m$ middle seesaw rungs, and the off-line inner bead $u_-$ and shrunk branch $X^{1/2-\delta}$; cyan renders the `u = 1/2` zero standing waves, Cayley unit circle, continuous ramp $(t - 1)_+$, unit vectors and integer floor, total-error chain $2\sqrt{X}$, and $\delta = 0$ ghost spindle; magenta marks the circumscribing causal diamond $\diamondsuit$ and its $90^\circ$ crease, step jump, polar flares $X/m$, and the off-line outer bead $u_+$, swollen branch $X^{1/2+\delta}$, and pole tear $\Delta$; ink renders axial baselines, interpolated kernels, the Hadamard unit cube, and the seesaw beam; amber is strictly reserved for active controls and the stage handle; red is strictly reserved for `OPEN` badges in the evidence panel and theory drawer; and blue `LEAN ✓ · Axiom-free` plus green `LEAN ✓` badges anchor all eighteen frozen kernel theorems of this section.
+**Full Interactive Laboratory for the Minimal Circular-Arc Spacetime Body $\mathcal{B}_\Omega$ and Riemann Equatorial Seesaw Balance (`minimal-arc-body-riemann-seesaw-sandbox`, `OMEGA//ARC-RH`).** Toggle between dual lenses across all five experiment cards: violet renders the 3D minimal circular-arc body $\mathcal{B}_\Omega$, Gram parallelotope, $m$ middle seesaw rungs, and the off-line inner bead $u_-$ and shrunk branch $X^{1/2-\delta}$; cyan renders the `u = 1/2` zero standing waves, Cayley unit circle, continuous ramp $(t - 1)_+$, unit vectors and integer floor (a reference plane for degenerate or interpolated frames), total-error chain $2\sqrt{X}$, and $\delta = 0$ ghost spindle; magenta marks the circumscribing causal diamond $\diamondsuit$ and its $90^\circ$ crease, step jump, polar flares $X/m$, and the off-line outer bead $u_+$, swollen branch $X^{1/2+\delta}$, and pole tear $\Delta$; ink renders axial baselines, interpolated kernels, the Hadamard unit cube, and the seesaw beam; amber is strictly reserved for active controls and the stage handle; red is strictly reserved for `OPEN` badges in the evidence panel and theory drawer; and blue `LEAN ✓ · Axiom-free` plus green `LEAN ✓` badges anchor all eighteen frozen kernel theorems of this section.
 :::
