@@ -2226,6 +2226,123 @@ def verify_stopped_phase():
         print(name, "trials", trials, "hard traversal cap", cap)
 
 
+def verify_corner_prefix_radius(records):
+    """Compare the worst pair against every competitor for all corner frames."""
+    from itertools import combinations
+    from math import lcm
+    from flint import fmpz_poly
+
+    # n = 3 + u allows every coefficient test below to cover u >= 0.
+    n = fmpz_poly([3, 1])
+    reference_denominator = (6*n+7)*(4*n+5)
+    rays = []
+    for word, marker, gate in records:
+        total = lcm(*(v.denominator for v in marker))
+        y, z = (int(total*v) for v in marker[1:])
+        transverse = y+z
+        # The axial difference equals the negative of the transverse-total difference.
+        rays.append((word, (transverse, y, z), total+n*transverse, gate))
+    witness = ((3,0,0), (3,0,3))
+    for (u, a, du, gu), (v, b, dv, gv) in combinations(rays, 2):
+        target = 2*du*dv
+        coordinates = [(x*dv-y*du)*reference_denominator for x,y in zip(a,b)]
+        if (u,v) == witness:
+            assert gu == gv == (2,0,0,0)
+            assert 6*du == (6*n+7)*a[0] and 4*dv == (4*n+5)*b[0]
+            assert coordinates[0] in (target,-target)
+            assert 2*coordinates[1] == 2*coordinates[2] == coordinates[0]
+            continue
+        for coordinate in coordinates:
+            signed = coordinate if coordinate[0] >= 0 else -coordinate
+            excess = signed-target
+            if excess[0] > 0 and all(c >= 0 for c in excess.coeffs()):
+                break
+        else:
+            raise AssertionError((u, v))
+    print("Corner-prefix radius 1/((18h+7)(12h+5)) for h >= 1; unique pair 300,303")
+    from flint import acb
+    height = acb.zeta_zero(1).imag
+    # Equate the two off-axis ports' combined uniform and marker probabilities.
+    for address, tau in (("300", arb(7)/6), ("303", arb(5)/4)):
+        crossing = 2*height**2-tau/3
+        assert 399 < crossing < 400
+        print("First-zero background crossover", address, crossing.str(12))
+
+
+def verify_cyclic_prefix_radius(children, records):
+    """Test address recovery for a rotating corner frame, with either readout."""
+    from itertools import combinations
+
+    frame = children[0] * children[1] * children[2]
+    assert tuple(frame.charpoly().coeffs()) == (-1, 5, -7, 1)
+    expected = [
+        ((Fraction(1, 754), "131", "133"), (Fraction(1, 682), "030", "033")),
+        ((Fraction(3, 38306), "131", "133"), (Fraction(13, 132012), "030", "033")),
+        ((Fraction(13, 2537423), "101", "103"), (Fraction(1, 134512), "030", "033")),
+    ]
+    for depth, (ray_only, with_gate) in enumerate(expected, 1):
+        transform = frame**depth
+        markers = []
+        for word, marker, gate in records:
+            coords = [sum(int(transform[i,j])*marker[j] for j in range(3))
+                      for i in range(3)]
+            total = sum(coords)
+            markers.append(("".join(map(str, word)), [x/total for x in coords], gate))
+        pairs = []
+        for (u, x, gate_u), (v, y, gate_v) in combinations(markers, 2):
+            distance = max(abs(a-b) for a,b in zip(x,y))
+            pairs.append(((distance/2, u, v), gate_u == gate_v))
+        for eligible, witness in (([r for r, _ in pairs], ray_only),
+                                  ([r for r, same in pairs if same], with_gate)):
+            minimum = min(r[0] for r in eligible)
+            assert [r for r in eligible if r[0] == minimum] == [witness]
+        print("012 prefix", depth, "ray radius", ray_only, "with signed gate", with_gate)
+
+
+def verify_registered_ray_gaps(children):
+    """Check one-frame marker reconstruction and its sharp readout tolerance."""
+    from itertools import combinations
+    from flint import fmpz_mat
+
+    unit_marker = fmpz_mat([[1], [1], [1]])
+    gates = native_seed_outputs()
+    records = []
+    for word in product(range(4), repeat=3):
+        matrix = children[word[0]] * children[word[1]] * children[word[2]]
+        coords = tuple(int(v) for v in matrix * unit_marker)
+        marker = tuple(Fraction(v, sum(coords)) for v in coords)
+        for digit in word:
+            total = sum(coords)
+            corner = next((j for j,x in enumerate(coords) if 2*x > total), 3)
+            assert corner == digit
+            if corner == 3:
+                coords = tuple(total-2*x for x in coords)
+            else:
+                coords = tuple(2*x-total if j == corner else x for j,x in enumerate(coords))
+            assert min(coords) > 0
+        assert len(set(coords)) == 1
+        left = sum((x//2)*place for x,place in zip(word, (4,2,1)))
+        right = sum((x%2)*place for x,place in zip(word, (4,2,1)))
+        records.append((word, marker, gates[8*left+right]))
+
+    verify_corner_prefix_radius(records)
+    verify_cyclic_prefix_radius(children, records)
+    distances = []
+    for (u,x,g), (v,y,k) in combinations(records, 2):
+        gap = max(abs(a-b) for a,b in zip(x,y))
+        distances.append((gap,u,v,g==k))
+    minimum = min(row[0] for row in distances)
+    closest = [(u,v) for gap,u,v,_ in distances if gap == minimum]
+    same_gate = [(u,v) for gap,u,v,equal in distances if equal and gap == minimum]
+    assert minimum == Fraction(2,45) and len(closest) == 9
+    assert same_gate == [((0,3,0),(0,3,3))]
+    assert records[12][1] == (Fraction(5,9), Fraction(2,9), Fraction(2,9))
+    assert records[15][1] == (Fraction(3,5), Fraction(1,5), Fraction(1,5))
+    assert records[12][2] == records[15][2] == (2,0,0,0)
+    print("Registered rays: closest pairs", len(closest),
+          "with equal signed output", len(same_gate), "sharp error radius", minimum/2)
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -2236,6 +2353,7 @@ def verify_frame_signals():
                           for i in range(3)]) for k in range(3)]
     center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
     children = corners + [center]
+    verify_registered_ray_gaps(children)
     counts = Counter()
     for word in product(range(4), repeat=3):
         matrix = children[word[0]] * children[word[1]] * children[word[2]]

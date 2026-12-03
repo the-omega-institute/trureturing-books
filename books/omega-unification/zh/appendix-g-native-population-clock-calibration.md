@@ -282,16 +282,6 @@ $$
 
 **有限数据的支撑边界。** 对任意固定候选，有限条独立路径的已实现时长记录有严格正似然，当且仅当每个已见时长都属于其 $T_O$：支撑内每个有限词的条件概率乘积严格正，再对正谱质量混合；支撑外则为零。因此一个支撑外时长可排除候选，有限次未见某时长则不能证明其概率为零。同支撑候选的每个有限数据律互相绝对连续，给不出普遍零错误的精确参数证书；不同支撑不能沿用这个共同似然断言。上面的共轭对更强，所有有限总体律本来就完全相同。这些结论是原 `MODEL` 内的 `ARGUED` 数学，未选择物理制备或建立完整统一。
 
-### 若不标顶点，组内共用的装架还能辨别镜像吗？ {#ou-population-tetrahedral-orbits}
-
-保留左右两臂的六位符号，允许十二个保向四面体旋转同时改变每次试验的坐标。令 $P_T$ 是实际零点的地址律，$S_T$ 是各段从实际零点纵标起扫、按总长归一的[连续扫描地址律](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365477663)。记地址为 $a\in\{-1,1\}^6$，两臂系数为 $c=(x,y)$。经典 RH [@thm-ou-ch03-imported-rh] 将 $p^{\rho-1/2}$ 化为纯相位。给定纵标，各位置按相应素数相位余弦作均值独立抽样。固定频率的 Landau 公式给出 $\log T\,[P_T(a)-S_T(a)]\to-a\cdot c/64$。以下对固定的有界报告取独立试次的归一化乘积差极限。单次观测把未标方向的系数平均为零。同一装架上独立取样两次，左右臂符号向量的内积却是可报告的量。对两次各选逐点或扫描，以乘积差取四种均值的交替和，再乘以 $(\log T)^2$，得到 $x\cdot y$ 的极限。同理，$k$ 个试次的乘积差乘以 $(-\log T)^k$，可读出 $c$ 的每个四面体不变的 $k$ 次齐次多项式。对每个单项式，把坐标符号分给不同试次，再对十二个共同旋转平均即可。
-
-取 $L_i=sx_i+ty_i$。二、三、四次观测给出 $\sum_i L_i^2$、$\prod_i L_i$、$\sum_i L_i^4$，从而可求出以三个 $L_i^2$ 为根的多项式。分解它可将两臂恢复到坐标置换及偶数次共同轴翻转。要决定剩余的镜像，把各坐标对表示为点 $(x_i^2,x_i y_i,y_i^2)$。两臂线性独立且三点互异时，三点必不共线，其在至少一个坐标平面上的有向面积给出非零四次读数，交换两轴便变号。若有两点重合，交换它们已与保向装架等价。对实际六素数 $(2,3,5;7,11,13)$，区间计算判定一个四次有向行列式约为 $-0.00269085187961$。在一至三次试验中，这些共同装架报告的归一化乘积差极限与镜像相同。[实际系数的镜像与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366186423)
-
-对退化输入也可给出统一界。若三个平方形式互异，再读 $(L_1^2-L_2^2)(L_2^2-L_3^2)(L_3^2-L_1^2)$ 即可决定镜像。这项六次读数在 $x=(1,2,3),y=0$ 与交换前两轴的输入上分别为 $120,-120$，而五次以内的归一化乘积差极限均相同。因此至多四次足以覆盖两臂线性独立的情形，对全体实系数对的统一最坏情形界恰为六次。这里计算的是同一组内的独立试次数，估计每个均值仍需重复实验。[一般因式分解、四次面积与六次反例](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366251920)
-
-若仪器只刻出四条无向体对角线，同时保留空间手性，容许的共同旋转增加到 24 个。此时至多四次试验的归一化乘积差极限均与镜像相同。五次量 $(x\times y)\cdot(x_1^3,x_2^3,x_3^3)$ 在保向旋转下不变，交换前两轴时变号。实际六素数给出约 $-0.00384812164$。若连手性也擦去，轴交换本身就是允许的重标记。在圆 $S^3$ 上，对同端点的直接弧与正交两折采用 Levi-Civita 平行输运，所得相对变换是一个微小的保向旋转。用同一副完整材料标架，可在终点测得它对标线的作用。[无向线、五次手性和实际输运角](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366767278)
-
 ## 两步原生回返所见的等价 {#ou-native-two-step-overlap-quotient-detail}
 
 `ARGUED` 对自由单位旋量，记字面 Hurwitz 地址的严格合格重叠为 $u_a$，令 $Z(s)=\sum_a u_a^s$。群坐标中的各地址是右增量，逆元的重叠相同。由自由性，两步有符号回返概率为 $p(s)=Z(2s)/Z(s)^2$。射影回返概率也相同。若两个字面地址的乘积是中心反足元，一项必为中心反号乘另一项的逆元。这种元素为六阶，而每个字面作用为三阶。[完整急性轨道与重叠核](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-gap)
@@ -365,6 +355,16 @@ $$
 回返数据确定 $(A,C)$ 到共同符号。取首个非零坐标的符号，两项均为零时记零。对非零对，$\sigma$ 同时反号，故此符号确定扩展轨道中的 $W$ 轨道。两项均零时，$q$ 与 $\sigma q$ 的四个 $W$ 生成量相同，属于同一 $W$ 轨道。再加两个墙符号即可精确恢复原生射影轨道。泛型起点的回返纤维含八个原生轨道，所以至少需要三个额外二值读数，这三个符号恰达到该数。齐次式可直接施于有理射线代表。
 
 实际登记先检验 $P_{\mathrm S}=0$。一切满足此式的起点均登记为同一合并尖点类。若 $P_{\mathrm S}\ne0$，登记类由回返剖面和三个符号确定。[由急性词可达性得到的登记](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)
+
+### 若不标顶点，组内共用的装架还能辨别镜像吗？ {#ou-population-tetrahedral-orbits}
+
+保留左右两臂的六位符号，允许十二个保向四面体旋转同时改变每次试验的坐标。令 $P_T$ 是实际零点的地址律，$S_T$ 是各段从实际零点纵标起扫、按总长归一的[连续扫描地址律](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365477663)。记地址为 $a\in\{-1,1\}^6$，两臂系数为 $c=(x,y)$。经典 RH [@thm-ou-ch03-imported-rh] 将 $p^{\rho-1/2}$ 化为纯相位。给定纵标，各位置按相应素数相位余弦作均值独立抽样。固定频率的 Landau 公式给出 $\log T\,[P_T(a)-S_T(a)]\to-a\cdot c/64$。以下对固定的有界报告取独立试次的归一化乘积差极限。单次观测把未标方向的系数平均为零。同一装架上独立取样两次，左右臂符号向量的内积却是可报告的量。对两次各选逐点或扫描，以乘积差取四种均值的交替和，再乘以 $(\log T)^2$，得到 $x\cdot y$ 的极限。同理，$k$ 个试次的乘积差乘以 $(-\log T)^k$，可读出 $c$ 的每个四面体不变的 $k$ 次齐次多项式。对每个单项式，把坐标符号分给不同试次，再对十二个共同旋转平均即可。
+
+取 $L_i=sx_i+ty_i$。二、三、四次观测给出 $\sum_i L_i^2$、$\prod_i L_i$、$\sum_i L_i^4$，从而可求出以三个 $L_i^2$ 为根的多项式。分解它可将两臂恢复到坐标置换及偶数次共同轴翻转。要决定剩余的镜像，把各坐标对表示为点 $(x_i^2,x_i y_i,y_i^2)$。两臂线性独立且三点互异时，三点必不共线，其在至少一个坐标平面上的有向面积给出非零四次读数，交换两轴便变号。若有两点重合，交换它们已与保向装架等价。对实际六素数 $(2,3,5;7,11,13)$，区间计算判定一个四次有向行列式约为 $-0.00269085187961$。在一至三次试验中，这些共同装架报告的归一化乘积差极限与镜像相同。[实际系数的镜像与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366186423)
+
+对退化输入也可给出统一界。若三个平方形式互异，再读 $(L_1^2-L_2^2)(L_2^2-L_3^2)(L_3^2-L_1^2)$ 即可决定镜像。这项六次读数在 $x=(1,2,3),y=0$ 与交换前两轴的输入上分别为 $120,-120$，而五次以内的归一化乘积差极限均相同。因此至多四次足以覆盖两臂线性独立的情形，对全体实系数对的统一最坏情形界恰为六次。这里计算的是同一组内的独立试次数，估计每个均值仍需重复实验。[一般因式分解、四次面积与六次反例](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366251920)
+
+若仪器只刻出四条无向体对角线，同时保留空间手性，容许的共同旋转增加到 24 个。此时至多四次试验的归一化乘积差极限均与镜像相同。五次量 $(x\times y)\cdot(x_1^3,x_2^3,x_3^3)$ 在保向旋转下不变，交换前两轴时变号。实际六素数给出约 $-0.00384812164$。若连手性也擦去，轴交换本身就是允许的重标记。在圆 $S^3$ 上，对同端点的直接弧与正交两折采用 Levi-Civita 平行输运，所得相对变换是一个微小的保向旋转。用同一副完整材料标架，可在终点测得它对标线的作用。[无向线、五次手性和实际输运角](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366767278)
 
 ## 一位参考读数怎样改变恢复时钟分组律的采样代价？ {#ou-reference-partition-sampling-cost}
 
@@ -835,122 +835,12 @@ $$
 
 ## 有理钟差的分母、出现频率与带符号读数
 
-<a id="mirror-arc-rational-clock-phase-sign-decoder"></a>
-
-**只看两个局部速度的差距大小，能知道哪一段更快吗？** `ARGUED` 在[原生反转门实验](#measurement-arc-native-clock-spectrum-height-doubling)中，带符号差为 $v_B^2-v_A^2=4\mu^2F$。对任意有理单位旋子，若把测得的无量纲绝对差写成最简正分数 $|F|=u/v$，则 $u,v$ 均为奇数，并有
-
-$$
-F=+u/v\quad\Longleftrightarrow\quad u\equiv-v\pmod4 .
-$$
-
-确实，每个制备都有产生相同向量的奇数高度表示。设该高度为 $h$，带符号分子 $N=h^2F$ 满足 $N\equiv3\bmod4$。当 $F>0$ 时，$h^2u=Nv$，故 $u\equiv-v\bmod4$；当 $F<0$ 时则 $u\equiv v\bmod4$。既约分母整除奇平方 $h^2$，分子也是奇数，两个判据不能同时成立。解码仅用精确绝对差，连制备分母也无需提供。
-
-若观察者知道奇高度 $h$，各可能绝对差为奇数除以 $h^2$，不同值间隔至少 $2/h^2$。误差绝对值严格小于 $1/h^2$ 即可按最近值解码。以 $h=3$ 为例，$N=-9$ 与 $N=11$ 都可实现，在误差半径 $1/9$ 时存在兼容两者的中点读数。若完全放开高度，则正负两种读数的绝对值都在 $(0,3)$ 中稠密。因为有理球极参数在单位旋子球面上稠密，而连续函数 $q\mapsto\ell\cdot R_q\ell$ 的值域为 $[-3,3]$。所以精确有理表现恢复的顺序，在分母无界时没有统一的正误差容限。
-
-<a id="mirror-arc-exact-sharp-height-factorization"></a>
-
-**给定一个奇分母，能只用整数运算判定是否达到局部分段速度平方差的下界，并给出制备吗？** `ARGUED` 设 $H$ 为正奇数，令 $n=(3H^2-1)/2$。在[双侧反转读数](#measurement-arc-rational-height-prime-obstruction)中，用 $|F|=|v_B^2-v_A^2|/(4\mu^2)$ 表示归一化分段速差。两条四拍路线在每次类时实验中的累计固有时相同。存在一个最小分母为 $H$ 的起点达到 $|F|=1/H^2$，当且仅当 $n$ 的分解中每个 $p\equiv2\pmod3$ 的素因子指数都是偶数。
-
-先把制备条件化成 $n=S^2+3a^2$。取等强制 $H^2F=-1$，故这个表示必要。反过来，给定表示，用 $S$ 的符号使 $S\equiv1\pmod3$（因 $n\equiv1\bmod3$）。取 $d=(S-1)/3$、$b+c=(2S+1)/3$、$b-c=H$。和与差都是奇数，故 $b,c,d$ 均为整数，且 $b+c+d=S$。直接求平方和得 $b^2+c^2+d^2=H^2/2+(2S^2+1)/6=H^2-a^2$。于是 $(a+bi+cj+dk)/H$ 是单位旋子且读数为 $-1/H^2$。若有公因子同时约去分母与四个分子，它的平方将整除 $H^2F=-1$ 的整数展开式，故此制备具有所求最小分母。
-
-再检验这个二元表示。$n$ 为奇数且 $3\nmid n$。前文的模素数论证表明，$p\equiv2\bmod3$ 出现时须同时整除 $S,a$，迭代即知其指数为偶数。
-
-对充分性，使用欧几里得环 $\mathbb Z[\omega]$，其中 $\omega^2+\omega+1=0$。若 $p\equiv1\bmod3$，取模 $p$ 的非平凡三次单位根 $r$，则 $\gcd(p,r-\omega)$ 的范数为 $p$。事实上，两者都在代入 $\omega\mapsto r\bmod p$ 的核中，因此最大公因子非单位；同时 $p$ 不整除 $r-\omega$，所以这个因子的范数是 $p^2$ 的非平凡真因子。把这些范数为 $p$ 的因子按指数相乘，对指数 $2e$ 的惰性素数则乘入整数 $p^e$，得到范数为 $n$ 的元素。模二商环为四元域，$1,\omega,\omega^2$ 枚举其全部非零剩余类。乘一个单位即可使所得 $x+y\omega$ 模二为一，于是 $y$ 为偶数，$n=(x-y/2)^2+3(y/2)^2$。这给出了上一步要求的 $S,a$。在 $1\le H\le999$ 的 500 个奇数中，判据选出 299 个可取等高度。
-
-<a id="mirror-arc-native-clock-divisor-multiplicity"></a>
-
-**能从素数分解算出指定钟读数的全部制备数吗？** `ARGUED` 把[奇分母取等判据](#mirror-arc-exact-sharp-height-factorization)扩展到带符号读数 $F=N/H^2$。固定奇数 $H>0$，取 $|N|<3H^2$、$N\equiv3$ 或 $11\bmod12$。定义 $M=(3H^2+N)/2$、$K=(3H^2-N)/4$。令 $f(t)=\sum_{d\mid t}\chi_{-3}(d)$，其中 $\chi_{-3}$ 对剩余类 $0,1,2\bmod3$ 分别取 $0,1,-1$。先计所有平方和为 $H^2$ 的有符号整数四元数组，允许有公因子。给出该读数的数量为
-
-$$
-C(H,N)=
-\begin{cases}
-12f(M)f(K),&3\mid N,\\
-6f(M)f(K),&3\nmid N .
-\end{cases}
-$$
-
-令 $s=b+c+d$、$u=b-c$、$v=c-d$。读数与归一化条件化成 $s^2+3a^2=M$ 及 $u^2+uv+v^2=K$。逆向重建只需 $c=(s-u+v)/3$ 为整数，此时 $b=c+u$、$d=c-v$。两个范数方程保证 $s^2\equiv(u-v)^2\bmod3$。若 $3\mid N$，余数均为零，所有配对都可用；否则 $(u,v)\mapsto(-u,-v)$ 使每个 $s$ 恰有一半配对可用。
-
-由 Eisenstein 整数唯一分解，正整数 $t$ 的范数表示数为 $6f(t)$。六个单位给出因子六，分裂素数指数 $e$ 在两个共轭因子间有 $e+1$ 种分法，惰性素数须有偶指数，分歧素数三只有一种分法。第二个方程直接有 $6f(K)$ 个解。$M$ 为奇数，模二恰有三种非零单位类，取元素模二为一的那一类正好对应 $s^2+3a^2=M$ 的有符号解，因此第一个方程有 $2f(M)$ 个解。合并并施加模三条件即得上式。
-
-取不满足上述同余条件的读数时，约定 $C=0$。若只取最小分母恰为 $H$ 的制备，数量为 $\sum_{e\mid H,\,e^2\mid N}\mu(e)\,C(H/e,N/e^2)$，此处 $\mu$ 为算术 Möbius 函数。四个分子同时含因子 $e$ 时，除去它使高度除以 $e$、整数读数分子除以 $e^2$，故可反演计数。例如 $H=3,N=-1$ 给出 $24$ 个有符号制备，$H=13,N=11$ 给出 $48$ 个。若观察者把 $q$ 与 $-q$ 识别为同一旋转，每一项计数都除以二。
-
-<a id="mirror-arc-zero-density-sharp-rational-heights"></a>
-
-**按分母高度取样，达到最优局部速差的制备高度有多常见？** `ARGUED` 从所有不超过 $X$ 的正奇数中等权取 $H$。称 $H$ 可取等，若有最小分母恰为 $H$ 的有理单位旋子给出 $|F|=1/H^2$。用[惰性素数障碍](#measurement-arc-rational-height-prime-obstruction)可证明：可取等高度有无穷多个，但在全部奇数中自然密度为零。
-
-对每个素数 $p\equiv11\pmod{12}$ 都有 $p\equiv2\pmod3$，而二次互反律给出 $(3/p)=1$。故 $3H^2-1$ 模 $p$ 有两个非零单根，每个根的 $p$ 个模 $p^2$ 提升中恰有一个仍为根。取等要求 $H^2F=-1$，因此 $H$ 必须避开模 $p^2$ 下使 $v_p(3H^2-1)=1$ 的 $2(p-1)$ 个剩余类。对任一有限的这类素数集 $P$，中国剩余定理给出所有初筛条件同时满足的奇数相对密度
-
-$$
-\prod_{p\in P}\left(1-\frac{2(p-1)}{p^2}\right).
-$$
-
-可取等高度的上密度至多是这项乘积。固定模数 $12$ 的等差数列 Mertens 公式给出 $\sum_{p\le y,\ p\equiv11\bmod12}1/p=\tfrac14\log\log y+O(1)$，见 [Languasco 与 Zaccagnini 的公式](https://arxiv.org/abs/0906.2132)。因此令 $P$ 逐渐包含该剩余类的全部素数时，乘积趋于零。此处先对固定有限 $P$ 令 $X\to\infty$。前述 Pell 序列给出的每个高度仍精确取等，密度描述的是按高度等权取样的结果。
-
-<a id="mirror-arc-fixed-quadratic-speed-precision-density"></a>
-
-**若允许常数倍的误差，会有正比例的分母达到二次精度吗？** `ARGUED` 固定实数 $B>0$。在所有正奇数高度 $H$ 中，存在最小分母为 $H$ 的有理单位旋子且 $|F|\le B/H^2$ 的高度，仍具有相对自然密度零。这个结论把[精确取等的零密度](#mirror-arc-zero-density-sharp-rational-heights)扩展到每个固定精度常数。
-
-只需考察有限多个非零整数 $N=H^2F$，满足 $|N|\le B$ 且 $N\equiv3$ 或 $11\pmod{12}$。它们均非有理平方，因为两种余数都等于 $3\bmod4$。固定一个这样的 $N$。我们需要一条既满足 $p\equiv2\pmod3$ 又使 $-3N$ 成为非零平方剩余的素数等差数列，从中略去有限多个整除 $6N$ 的素数。
-
-若 $-3N$ 是整数平方，任取 $p\equiv5\pmod6$ 即可。其余情形取 $\mathbb Q(\sqrt{-3N})$ 的二次特征 $\chi$ 与 $\mathbb Q(\sqrt{-3})$ 的二次特征 $\psi$。在两基本判别式绝对值的最小公倍数的单位群上，它们都是非平凡特征，而且不同，因为两个平方类之比 $N$ 不是有理平方。因此 $\ker\chi$ 中存在 $\psi=-1$ 的单位剩余类，否则两个指数二的核必相等，特征也相等。在选定的素数类上，$\psi(p)=-1$ 给出 $p\equiv2\bmod3$，而 $\chi(p)=1$ 给出所需的平方剩余。
-
-对其中每个素数，$3H^2+N\equiv0\bmod p$ 有两个单根，因为 $(3H)^2\equiv-3N\bmod p$。若 $p$ 恰整除 $3H^2+N$ 一次，恒等式 $s^2+3a^2=(3H^2+N)/2$ 即不可能成立。沿这条固定等差数列的素数倒数之和发散，前文的有限中国剩余筛于是给出固定 $N$ 的上密度零。最后对允许的有限个 $N$ 取并集。Pell 初态仍给出无穷多个 $H$ 上的精确 $1/H^2$ 读数，而对高度等权取样时，任何固定 $B$ 的成功比例都趋于零。
-
-<a id="mirror-arc-native-speed-cubic-prime-readout"></a>
-
-**同一对四拍路线能用局部钟速读出素数幂频率吗？** `MODEL` 取[原生双侧反转实验](#mirror-arc-rational-clock-phase-sign-decoder)的有符号读数 $F=(v_B^2-v_A^2)/(4\mu^2)$。拍长固定为 $D>2\pi/3$。给定一个单位旋子，把它四个实坐标的全部 $24$ 种排列和 $16$ 种符号选择作为等权初始制备，每次都运行相同的两条路线。某些制备在坐标上可以重复。用 $\mathbb E$ 表示这 $384$ 次制备的平均。
-
-`ARGUED` 令 $p_j=\sum_{r=0}^3 q_r^{2j}$，所以 $p_1=1$。上述制备给出
-
-$$
-\mathbb EF=0,\qquad \mathbb EF^2=3,\qquad
-\mathbb EF^3=30-120p_2+96p_3.
-$$
-
-为检验公式，把本次排列的坐标记为 $(a,b,c,d)$。有 $F=4a^2-1+4K$，其中 $K=bc+bd+cd$。先固定四个坐标的绝对值和标量位置，按符号取平均。$K$ 的前三个矩依次为 $0$、$b^2c^2+b^2d^2+c^2d^2$、$6b^2c^2d^2$。将它们代入 $F$ 的前三次幂，再对四种标量位置等权平均，即得上式。对轴向种子 $q=\cos(\theta/2)+k\sin(\theta/2)$，令 $u=\cos^2(\theta/2)\sin^2(\theta/2)$，则 $p_2=1-2u$、$p_3=1-3u$，因此 $\mathbb EF^3=6\cos(2\theta)$。
-
-固定整数 $m\ge2$，在每个正零点纵坐标 $\gamma$ 所在的实验行上预设 $\theta=\gamma\log(m)/2$，按解析重数计数。结合[仓库冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)与[附录 C.1 的显式公式](appendix-c.md)，得到
-
-$$
-\frac1T\sum_{0<\gamma\le T}\frac{\mathbb E_\gamma F^3}{6}
-=-\frac{\Lambda(m)}{2\pi\sqrt m}+O_m\!\left(\frac{\log^2 T}{T}\right).
-$$
-
-这里每次两条路线的累计固有时相同。测量使用拍内分段平方速差，零点纵坐标和制备角由外部给定。
-
-<a id="mirror-arc-cubic-clock-sharp-axial-trough"></a>
-
-**在上一实验中，波形的正峰和负峰都能用有理起点精确制备吗？** `ARGUED` 对[三次钟读数](#mirror-arc-native-speed-cubic-prime-readout)写 $C=\mathbb EF^3/6$、$y_i=q_i^2$。四个 $y_i$ 非负且和为一，$C=5-20\sum_i y_i^2+16\sum_i y_i^3$。其值域为 $[-1,1]$。正峰出现在坐标平方为 $(1,0,0,0)$ 或 $(1/4,1/4,1/4,1/4)$ 的排列上，具有有理制备。负峰只出现在 $(1/2,1/2,0,0)$ 的排列上，其中非零旋子坐标的绝对值为 $1/\sqrt2$。
-
-为核查端点，在每个单纯形面的相对内部施加拉格朗日乘数。每个正坐标都满足同一方程 $48y^2-40y=\lambda$。若 $k$ 个正坐标相等，$k=1,2,3,4$ 时 $C$ 分别为 $1,-1,1/9,1$。若出现两种不同值，其和为 $5/6$。结合总和为一及重数，可能的正坐标只有 $(2/3,1/6,1/6)$ 和 $(3/4,1/12,1/12,1/12)$ 的排列，分别给出 $-1/9,1/9$。连续性给出完整值域。
-
-对轴向有理种子 $q=(a+bk)/H$，取 $H$ 为最小分母并记 $d=\bigl||a|-|b|\bigr|$。本原勾股制备有一奇一偶的两个直角边，故 $1\le d\le H$。倍角公式给出
-
-$$
-1+C=\frac{2(a^2-b^2)^2}{H^4}=\frac{2d^2(2H^2-d^2)}{H^4}\ \ge\ \frac4{H^2}-\frac2{H^4}.
-$$
-
-右侧由 $d^2(2H^2-d^2)$ 在此范围单调得出。无穷多个高度取等：令 $s+H\sqrt2=(1+\sqrt2)(3+2\sqrt2)^n$，取 $a=(s+1)/2$、$b=(s-1)/2$。$s^2-2H^2=-1$ 给出 $a^2+b^2=H^2$，相邻整数互素，$d=1$。前三个非平凡高度为 $5,29,169$。因此即使连续目标波形在负峰取到 $-1$，有理轴向实验在每个有限高度仍有可量化的偏差。
-
-<a id="mirror-arc-two-unsigned-speed-reads-prime-signal"></a>
-
-**取绝对值的观察者，最少需要哪些制备来读出同一轴角的素数幂信号？** `MODEL` 在[三次矩实验](#mirror-arc-native-speed-cubic-prime-readout)中取 $q=a+bk$，$a=\cos(\theta/2)$、$b=\sin(\theta/2)$。令 $x=\cos\theta$、$y=\sin\theta$。把两非零位置之一移到标量位置，得到带符号的分段平方速差 $1+2x$ 或 $1-2x$。把两者都放入虚部并选择相对符号，则得到 $-1+2y$ 或 $-1-2y$。即使有零坐标或取值重合，按制备重数计，这四种结果各占四分之一。可分别采用 $a+bk$、$b+ak$、$ai+bj$、$ai-bj$。
-
-`ARGUED` 若仪器只给无符号的归一化局部速差，保留前两个设置，记 $E_1=|1+2x|$、$E_2=|1-2x|$。则
-
-$$
-\cos(2\theta)=\frac{E_1^2+E_2^2-6}{4}.
-$$
-
-所以即使丢失两个数之间的次序，也可重建高度和中的每一项。若各读数受绝对值不超过 $\eta$ 的扰动，因 $E_1+E_2\le4$，上式的绝对误差至多 $2\eta+\eta^2/2$。这对所有实轴角成立，解码时无需输入 $\theta$。
-
-在只准从上述四个设置中预选一个、仪器只读大小、角度未知且可连续变化时，一次读数不足。对设置 $|1+2x|$，$x=0,-1$ 都给出一，而目标 $\cos(2\theta)$ 分别为 $-1,1$。对 $|1-2x|$ 取 $x=0,1$；对 $|-1\pm2y|$ 可类似取 $y=0,\pm1$。故在这个仪器范围内，两次是最少的。若已知起点有理且读数精确，则[模四判据](#mirror-arc-rational-clock-phase-sign-decoder)可从 $E_1$ 恢复带符号的 $1+2x$，一个设置即能算出目标。
-
-<a id="mirror-arc-unsigned-axial-phase-collision"></a>
-
-**从钟速大小能否重建整个轴向角？** `MODEL` 沿用[四种无符号读数](#mirror-arc-two-unsigned-speed-reads-prime-signal)。令 $x=\cos\theta,\ y=\sin\theta$，先记录带有设置标签的一对数 $U=|1+2x|,\ V=|1+2y|$。相位按 $2\pi$ 取模。
-
-`ARGUED` 除了 $(-1,0)$ 和 $(0,-1)$ 同给 $(U,V)=(1,1)$，这对读数唯一决定圆上的点。事实上，同一 $U$ 要求 $x'=x$ 或 $x'=-1-x$，同一 $V$ 要求 $y'=y$ 或 $y'=-1-y$。只在一个坐标取第二种值且仍在单位圆上，必有该坐标不变。两个坐标都取第二种值时，两单位圆方程相减得 $x+y=-1$，再代回得到 $xy=0$。因此只在读到 $(1,1)$ 时补测 $|1-2x|$ 即可，它在两点分别为 $3$ 和 $1$。
-
-即使第二次设置允许根据第一次的数值选择，在连续角的全域上，最坏情形仍需三次。由坐标和符号对称性，第一次可取 $U$。若 $U=1$，候选有 $(-1,0),(0,-1),(0,1)$ 三点。余下三种设置在这三点上各只给出两个不同的值。若已知轴向单位旋子 $a+bk$ 的 $a,b$ 都有理，则 $x=a^2-b^2$ 不能等于零，因为这将给出 $a^2=1/2$。上述二读数在这一域上处处唯一。此精确辨认仍有精度限制。轴向有理单位旋子在单位圆上稠密，故其倍角能任意接近缺失方向 $(0,-1)$。所得读数任意接近可实现方向 $(-1,0)$ 的读数，而两方向的欧氏距离趋于 $\sqrt2$。即使两次局部读数都有同一对误差界，也没有随该误差界趋零而对整个有理域一致趋零的方向恢复误差保证。
+- <a id="mirror-arc-rational-clock-phase-sign-decoder"></a> [只看两个局部速度的差距大小，能知道哪一段更快吗？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-rational-clock-phase-sign-decoder)
+- <a id="mirror-arc-exact-sharp-height-factorization"></a> [给定一个奇分母，能只用整数运算判定是否达到局部分段速度平方差的下界，并给出制备吗？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-exact-sharp-height-factorization)
+- <a id="mirror-arc-native-clock-divisor-multiplicity"></a> [能从素数分解算出指定钟读数的全部制备数吗？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-native-clock-divisor-multiplicity)
+- <a id="mirror-arc-zero-density-sharp-rational-heights"></a> [按分母高度取样，达到最优局部速差的制备高度有多常见？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-zero-density-sharp-rational-heights)
+- <a id="mirror-arc-fixed-quadratic-speed-precision-density"></a> [若允许常数倍的误差，会有正比例的分母达到二次精度吗？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-fixed-quadratic-speed-precision-density)
+- <a id="mirror-arc-native-speed-cubic-prime-readout"></a> [同一对四拍路线能用局部钟速读出素数幂频率吗？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-native-speed-cubic-prime-readout)
+- <a id="mirror-arc-cubic-clock-sharp-axial-trough"></a> [在上一实验中，波形的正峰和负峰都能用有理起点精确制备吗？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-cubic-clock-sharp-axial-trough)
+- <a id="mirror-arc-two-unsigned-speed-reads-prime-signal"></a> [取绝对值的观察者，最少需要哪些制备来读出同一轴角的素数幂信号？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-two-unsigned-speed-reads-prime-signal)
+- <a id="mirror-arc-unsigned-axial-phase-collision"></a> [从钟速大小能否重建整个轴向角？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-unsigned-axial-phase-collision)

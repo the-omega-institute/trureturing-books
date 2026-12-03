@@ -277,7 +277,15 @@ $$
 **八枚八分球原胞拼合、内部边墙成对抵消与 `4 + 4 = 8` 三维太极网球缝实验卡（`eight-octant-assembly-and-taiji-seam`）。** 舞台上四枚青色阳八分球 $\mathcal{Y}_+$ 与四枚品红色阴八分球 $\mathcal{Y}_-$ 从离散展开态连续合拢为完整各向同性圆球，各自内部的墨色共享四分之一弧与内墙成对相消，仅留外围连续闭合的紫色 $540^\circ$ 三维网球 S 缝在 $R_z(180^\circ)$ 旋转下互换阴阳两半。网页图中可拖动播放滑杆查看拼合与相消（蓝色 `LEAN ✓ · 无公理` 锚定 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，绿色 `LEAN ✓` 锚定 [`triad_right_absorption`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption) 与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)）。
 :::
 
-顺着这 $8$ 枚八分球的拼合，题记第二段的惊人几何直觉——**把平面太极图提升到三维球体**——立刻水落石出（`手工推导` / `NUM` + `MODEL`）：
+**平方读数的各向同性检验（`MODEL` / `手工推导`）。** 拼合给出了均匀球面的几何基准。沿 $e_1\to e_3$ 及 $e_1\to e_2\to e_3$ 平行输运切向量并随行搬运径向分量，终点的相对旋转为绕 $e_3$ 的四分之一转。取 $U$ 在 $[0,1]$ 均匀分布，$r=U^2$，$q=1-r$，直达探针为 $(\sqrt q\cos K,\sqrt q\sin K,\pm\sqrt r)$，轴向符号独立等概率。若经度的条件分布在四分之一转下不变，两路的平方读数 $(X,Y,r)$ 分布相同，但配对有号探针的弦距为 $\sqrt{2q}$。
+
+令 $p=XY$。经度均匀且独立于纬度时，有 $\mathbb E(p,rp,r^2p,p^2)=(1/15,1/105,1/315,1/105)$。例如把经度等概率放在从零开始、间隔 $\pi/4$ 的八个方向上，则 $p$ 等概率取 $0,q^2/4$。将整个经度制备转过 $\pi/8$，则 $p=q^2/8$ 恒成立。二者均保持球面纬度分布并复现前三个混合矩，而 $\mathbb E p^2$ 分别为 $4/315$ 与 $2/315$。
+
+在算术钟模型中，每块独立均匀选取前三个正零点纵坐标之一 $\Gamma$，与 $U$ 独立。利用冻结的经典黎曼猜想得到单位相位 $e^{i\Gamma\log k}$。设校准相位为零，另取独立均匀抖动角 $V$（模 $\pi$）和固定安装角 $\alpha$，置 $\theta=V+K+\alpha+\Gamma\log k$，折行另加 $\pi/2$。条件于这些隐变量，各端口抽样及二值标签相互独立，端口概率为 $r,q(1+\cos2\theta)/2,q(1-\cos2\theta)/2$，标签 $L_i=\pm1$ 的条件均值为 $\cos4V$。单标签的任意次数计数只能保留经度零次与四次谐波，因此上述两种经度制备（均独立于 $U,\Gamma$）给出完全相同的单标签计数分布。
+
+让两个标签共用同一 $V$，四次端口抽样中若无轴向结果，则读 $(2L_1L_2-1)(-1)^{N_-}$，否则读零，其中 $N_-$ 是负横向端口计数。对 $V$ 平均后，读数均值为 $\mathbb E[q^4\cos(8K+8\alpha+8\Gamma\log k)]/16$。在 $k=1,\alpha=0$ 时两种制备分别给出 $8/315$ 和 $-8/315$。各设置共用同一制备分布时，可用 $k=1,3,9$ 与 $\alpha=0,\pi/16$ 恢复三个纵坐标的八次谐波贡献：复读数构成以 $e^{8i\gamma_s\log 3}$ 为节点的范德蒙德系统，节点互异。三次端口抽样的角频率最高为六次，即使增加标签也读不到八次谐波。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [矩判据、计数等价与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7372663514)
+
+顺着这 $8$ 枚八分球的拼合，题记第二段关于**把平面太极图提升到三维球体**的几何直觉引出以下构造（`手工推导` / `NUM` + `MODEL`）：
 
 1. **“双鱼眼实际上是一条线”——一维闭合核环 $\Gamma_{\mathrm{eye}}$ 的二维截面**：平面太极图（位于赤道截面 $\Pi = \{z = 0\}$）上的阴阳双鱼眼圆心 $(\pm\frac{1}{2}, 0, 0)$，在三维单位球 $B^3(1)$ 中绝非两粒孤立悬浮的零维尘点，而是子午面 $y = 0$ 内**同一根半径为 $\frac{1}{2}$ 的一维闭合核环圆 $\Gamma_{\mathrm{eye}} : x^2 + z^2 = \frac{1}{4},\; y = 0$** 穿过切面 $z = 0$ 时留下的零维交点对 $S^0 = \Gamma_{\mathrm{eye}} \cap \{z = 0\} = \{(\pm\frac{1}{2}, 0, 0)\}$（若再升入四维旋量流形 $\mathbb{T}_3 \cong S^3$，则如[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)经 [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf) 所示，阴阳核线化作互穿孔心的霍普夫链环）；
 

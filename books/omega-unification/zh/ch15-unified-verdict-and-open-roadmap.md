@@ -45,6 +45,8 @@
 
 四问的见证一旦共用同一作用量，时钟权重、重模耦合和绝对标度便须同时满足各自的约束。
 
+**共同作用的混合响应（作者推导，`ARGUED`）。** 在第 $11431$ 枚实际正零点上，固定十九点贝伦德球壳、素数与零点数据及弧迹刚度。取共用一个面的两座四面体，令规范场的双环 Wilson 归一迹为 $x\in\{-1,+1\}$，希格斯场在两个支撑站点的模方之差为 $y\in\{-1,+1\}$。源文构造的四种场配置具有同一作用相位 $S_0$。取两种正概率测度 $P_\pm(x,y)=(2\pm xy)/8$，各自沿任一个变量求和都得到均匀边缘分布。因此在固定算术输入下，所有纯规范场或纯希格斯场观测量的分布均相同，连同归一化的纯源生成函数也相同。但 $\mathbb E_\pm[x]=\mathbb E_\pm[y]=0$，而 $\mathbb E_\pm[xy]=\pm1/2$，故混合连通响应 $\partial_j\partial_t\log\mathbb E_\pm[e^{jx+ty}]|_{j=t=0}=\pm1/2$。此处在同一作用下改变的是态的计重测度。若规定四态单位计数，源文的另一对照则使用两个不同的相位作用。第一问的共同配分函数因而还须确定联合计重或能推出它的微观规律。这个结论限于上述四态切片，完整指定的局部作用及计数域能否推出联合响应与希格斯质量仍须研究。 [四态构造与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/efe6d14b04d630d0c1941c20fa618bddf83a0dba/experiments/ch39-omega-research/replay/ch39-common-action-wilson-higgs-response.md)
+
 ### 15.2.1 算术钟与味谱权的张力
 
 在三窗候选上，算术时间与参考味驻点共用同一组概率时，前四项可精确命中，第五项在全尺度上被 $31$ 位二进制格排除。改用十九点中性壳预解式迹重加权，前五项与参考味驻点可以同时命中，此时第六项偏移的下确界约为 $1.33015563912\times10^{-8}$。以基准共同尺度、前五项参考值及偏移 $+1.360900010\times10^{-8}$ 后的第六个参考值为输入，$44$ 位输入格已足以锁定第七项的 $35$ 位码 `32071996606`，比参考码高 $4{,}130$ 格。[@def-ou-ch12-shared-clock] · [第十二章 §§12.1–12.2](ch12-shared-arithmetic-clock.md#122-留出的第七时间三十五位二进制码与四十四位输入精度门槛)
@@ -89,7 +91,7 @@
 
 两枚素数各计一次也能选中一个规范交点。给十九态球壳的每个状态附上素数 $2$ 或 $3$ 的标签，将两组状态一起计入热迹，取温比 $29/21$。第 $4\,677\,296\,508$ 枚正零点给出两个实际素数相位。在满足恢复界的固定背景上，短线角的唯一全圆极小约为 $-2.234616$ 纳周，用同一速率校准后两个几何钟都通过原容差。在该角上，沿允许的顶输入带改变初值，在第一、第三支耦合相等的能标处，第一、第二支之差从负变正。因此有一个顶初值使三支耦合精确相等。在这个零点上，还可以让素数份额也参与变分。只要求份额随素数大小非增，将全部有限分布与整个角圆一起比较，自由能唯一选中这两枚等权素数。任一非增分布都是若干等权素数前缀的混合；RH 对较长前缀的相位消去给出能量下界，有限前缀逐一由区间运算排定。非增条件的物理来源仍须由作用量说明。 [角、共同钟速与精确交点](https://github.com/the-omega-institute/trureturing-experiments/blob/c064d049f8746609fbd4c9146f55b7b9be82465e/experiments/ch39-omega-research/replay/ch39-equal-prime-thermal-crossings.md) · [非增份额的全域比较](https://github.com/the-omega-institute/trureturing-experiments/blob/e3ff2a44125b990dccbe72816bb5dbc414ac3040/experiments/ch39-omega-research/replay/ch39-monotone-label-energy-selection.md)
 
-第 $5\,172\,506\,638$ 枚正零点在同一势中选出素数 $2,3,5$ 各占三分之一，也能单独达到精确交汇。若要求两枚共用同一组低能输入，在三支规范耦合与顶 Yukawa 的给定区间内同时调节这四项，并让每枚各选 $10^{13}$ 至 $10^{15}$ GeV 的能标，至少一枚的三支逆耦合极差仍超过 $1.14\times10^{-5}$。原 $10^{-3}$ 容差则可以同时达到。 [两枚共用四项低能输入的界](https://github.com/the-omega-institute/trureturing-experiments/blob/3b2bf49a1105ac5a047dafd9cd3193898bca0fd3/experiments/ch39-omega-research/replay/ch39-equal-prime-common-gauge-inputs.md)
+在零点高度不超过二十亿的范围内，分别给前两枚或前三枚素数等权，共有三个编号同时通过双钟并进入第一规范角窗。放开份额，在每个编号上对全部非增分布和角求最低能量，三个原处方都唯一胜出。三者各自容许精确规范交汇。若任取两枚共用同一组三支低能规范耦合及顶 Yukawa 输入，即使各自选择能标，至少一枚的三支逆耦合极差仍超过 $1.14\times10^{-5}$。同一组中心输入可以使三枚都达到原 $10^{-3}$ 容差。区分这三个真空只需把每个素数相位的实部与虚部分别读到二进小数点后十七位，六个角力符号就能把三个极小圈在彼此分离的有理区间内。 [三个编号与共同输入](https://github.com/the-omega-institute/trureturing-experiments/blob/ba4c588a99b88429b5bab7c9fe301aafd880a31b/experiments/ch39-omega-research/replay/ch39-equal-prefix-common-input-census.md) · [第三个最低能量分布](https://github.com/the-omega-institute/trureturing-experiments/blob/d0b7a3b768f84ba681fcc60ef023692738f0d1b4/experiments/ch39-omega-research/replay/ch39-local-curvature-third-prime-ground.md) · [十七位读数与角力符号](https://github.com/the-omega-institute/trureturing-experiments/blob/ec27679c5fe8ad4f4abe18f5f6eccd34be0336e1/experiments/ch39-omega-research/replay/ch39-three-ground-finite-separation.md)
 
 ::: {.problem #prob-ou-q1-action-and-ew title="第一问精炼开放问题：规范阈值、希格斯质量与电弱标度的第一性原理配分函数推导"}
 由十九点贝伦德球壳与黎曼零点谱的**单一底层配分函数**出发，在不使用事后拟合重阈值、不人为指定 $k / d^2$ 质量单位或手写四次门户多项式的前提下，同时推导：

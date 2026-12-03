@@ -453,3 +453,57 @@ $$\left(\int e^{-2|u-v|}|M_j(u)|^2du\right)^{1/2}\ll L_j+\sqrt{2^j L_j}+2^{j/2}L
 若 $T\in I_j$，在 $K_j<m\le\lfloor L_j^B/2\rfloor$ 上检验对角模式。设 $s=\lceil10\log_2 L\rceil$，在 $j-s$ 以前的各段总贡献至多 $O(TL2^{-s})$。对 $j-s\le i\le j$ 的各段，共用相位流使 $|c_{-m,i}-c_{-m,j}|\le2(J_j-J_i)/J_j=O(s/L)$，Fejér 系数也只差 $O(s/L)$。这里 $m>K_j\ge K_i$，故各段的低频删项均不影响这些系数。故最近项的归一化均值是 $w^{(j)}_{-m}\int^\tau g/N$ 加逐模式误差 $O(s/L+2^{-s})$，$\tau$ 为最后完整层端点。非最近项归一化误差为 $O(L^2/N)$，再加 $O(N^{-1/3})$ 的抽样误差。它们合计为 $o((L\log L)^{-1/2})$，故向量能量仍为 $\gg n/(L\log L)$。这些模式高度大于 $3L_j>2L$，因此都属于 $R_A$。
 
 沿用上文分母为 $N|R_A|$ 的 $B_h$。指数协方差界给出 $\sum_{R_A}|\mu_T|^2\ll n^2B_h/(hL)$，一致适用于 $0<h\le T$。结合能量下界，可得 $B_h D^2/(hL)\gg D^\epsilon/\log L$。真实零点的算术谱仍是要控制的对象。
+
+### 锐计数与完整低方向条带容许持续的有理匹配 {#ou-three-clock-infinite-directional-obstruction}
+
+固定三个不同素数 $p_j$，置 $\alpha_j=\log p_j$、$L=\log T$、$D=L^{1/(1-2\epsilon)}$、$r=D^{-1-\epsilon}$ 和 $n=\lceil1/r\rceil-1$。当 $0<\epsilon<1/24$ 时，存在一条由互异正实纵标组成的递增序列，计数满足 $N(T)=\int_0^T\rho(t)\,dt+O(1)$，其中 $\rho(t)=\max(0,\log(t/(2\pi)))/(2\pi)$。三相位同时落在约分分母至多为 $D$ 的有理单位圆点的弦距 $r$ 邻域内，其比例下极限为正。在整条 $0<|k\cdot\alpha|\le L$、$\|k\|_\infty\le n$ 的条带上，纯坐标矩 $k=\pm m e_j$ 为
+$$
+-\frac{T\log p_j}{2\pi N(T)}p_j^{-m/2}+\text{误差}.
+$$
+所有混合主项为零。条带内的绝对误差和对每个固定 $M$ 均为 $O_M(L^{-M})$。因此带符号低方向矩和锐计数容许下事件比例不消失。高频 Montgomery 控制及实际 ζ 零点分布仍各需相应输入。
+
+#### 有理相位集的短时加厚
+
+取角 $2\arctan(a/q)$ 对应的相位，其中 $Q/2\le q\le Q=\lfloor\sqrt{D/2}\rfloor$、$0\le a<q$ 且 $(a,q)=1$。约分后分母至多为 $D$。欧拉函数求和给出约 $D$ 个中心，Farey 间距给出不同中心间的角距离 $\gg D^{-1}$。这些中心的弦距 $r$ 邻域互不相交，其并集 $U$ 的 Haar 测度为 $u\asymp D^{-\epsilon}$。将 $r$ 缩小为固定比例，以下估计照样成立。
+
+令 $C r\le s\le2\tau$，其中 $C$ 只依赖各钟，$\tau\asymp L^{-1}$。对 $U\cap(U+s\alpha_j)$ 的一对重合邻域，其中心正角差与 $s\alpha_j$ 至多相差 $O(r)$。记前一中心的分数为 $x=a/q$，并令 $m=a'q-aq'>0$。半角正切为 $m/[qq'(1+x^2)+xm]$，所以 $m\ll Ds$。固定 $q,m$ 时，容许的 $q'$ 与
+$$
+\frac{m[\cot(s\alpha_j/2)-x]}{q(1+x^2)}
+$$
+至多相差 $O(Qr/s)$。中心式对 $x$ 的导数为 $O(Q)$。把 $[0,1]$ 等分为 $J=\lceil s/r\rceil$ 段。每段将 $q'$ 限于含 $O(Qr/s+1)$ 个整数的区间，并满足 $a q'\equiv-m\pmod q$。
+
+若 $I,B$ 为剩余类区间，则其中 $a\in I$、$q'\in B$ 且 $a$ 为单位的解数至多为
+$$
+\frac{|I||B|}{q}+O_\delta(q^{1/2+\delta}(m,q)^{1/2}).
+$$
+对两个区间指示函数作有限 Fourier 展开，使用 Weil 界 $|S_q(v,-mw)|\le d(q)q^{1/2}(v,mw,q)^{1/2}$。当 $v\ne0$，以 $(v,q)$ 界定公因子，并对未归一化系数使用 $\sum_{v\ne0}|\widehat{1_I}(v)|(v,q)^{1/2}\ll_\delta q^{1+\delta}$。该式由几何和界 $O(q/\min(v,q-v))$ 沿 $q$ 的各个因子的倍数求和得到。当 $v=0,w\ne0$，用 $(mw,q)\le(m,q)(w,q)$，对 $w$ 作同样估计。零频项至多为 $|I||B|/q$。
+
+固定 $q,m$ 后对各段求和，主项为 $O(Qr/s+1)$。误差用 $\sum_{m\le M}(m,q)^{1/2}\le M\sum_{d\mid q}d^{-1/2}$。再对 $q\asymp Q$ 与 $m\ll Ds$ 求和，配对数至多为
+$$
+O_\delta(D^2r+D^{3/2}s+JQ^{3/2+2\delta}Ds)
+ = O(D^{1-\epsilon}).
+$$
+末项为 $O_\delta(D^{3/4+5\epsilon+\delta})$，而 $\epsilon<1/24$ 容许选择正 $\delta$。每对重合的测度为 $O(r)$，故该范围内 $A_j(s)=m_{\rm Haar}(U\cap(U+s\alpha_j))\ll D^{-2\epsilon}$。当 $0\le s<C r$，用 $A_j(s)\le u$。对 Haar 分布的 $\theta$，轨道 $\theta+t\alpha$ 在 $|t|\le\tau$ 间停留于 $U^3$ 的时长，均值为 $2\tau u^3$，二阶矩至多为 $4\tau\int_0^{2\tau}\prod_j A_j(s)\,ds\ll\tau^2u^6$，其中 $r u^3\asymp\tau u^6$。因此 $U^3+[-\tau,\tau]\alpha$ 的 Haar 测度有正下界。 [Kloosterman 和的 Weil 界](https://doi.org/10.1090/coll/053)
+
+#### 移动质量并保持低频矩
+
+充分高处令 $g(t)=1-2\sum_j\beta_j(t)\sum_{m\ge1}p_j^{-m/2}\cos(m\alpha_j t)$，其中 $\beta_j(t)=\log p_j/(2\pi\rho(t))$。在有界高度延拓到 $1/2\le g\le3/2$。在二进区间 $I_j=[2^j,2^{j+1}]$，记 $L_j=\log(2^j)$，使用相应的分母界 $D_j$ 和四分之一半径 $r_j$。若共同轨道能在绝对值至多 $c/(2L_j)$ 的位移内进入三邻域，则在固定的有理数枚举中取第一个可用位移。位移保持在原区间内，区间外取零。
+
+每个充分高的区间都有正比例的高度可移动。把较小固定半径的角加厚指标与支撑在 $r_j$ 的充分小固定比例内的光滑概率核卷积。所得函数被可移动指标控制，均值有严格正下界。固定素数对数的线性形式界，给出非零频率关于 $\|k\|_\infty$ 的固定逆幂下界。沿共同轨道对 Fourier 展开积分，时均值与均值的差至多为 $2^{-j}$ 乘 $r_j^{-1}$ 的一个固定幂，趋于零。
+
+记 $\lambda_j$ 为整条实线上的位移对 $g(t)\,dt$ 的推前。穿过一点的有符号质量通量 $J_j$ 满足 $\lambda_j-g\,dt=-J_j'$，且 $\|J_j\|_\infty\ll c/L_j$。沿每段位移积分试验函数的导数即得此式。令 $K_j$ 为实偶 Schwartz 核，由固定核缩放得到，其 Fourier 变换在 $|v|\le2L_j$ 上为一。置
+$$
+\mu_j=\tfrac12\bigl[\lambda_j+(g+J_j*K_j')\,dt\bigr].
+$$
+因 $\|K_j'\|_1=O(L_j)$，固定充分小的 $c$ 即得正测度。它至少保留一半被移动的质量，且 $\mu_j-g\,dt=-\tfrac12(J_j-J_j*K_j)'$。
+
+在任何区间 $I$ 上，以 $e^{ivt}$ 对该差积分，在 $|v|\le2L_j$ 时一致为 $O(1/L_j)$。分部积分的端点项由通量界控制。另一项使用 $v$ 处的乘子恒等式和 $|I\triangle(I+s)|\le2|s|$，得到
+$$
+\bigl\|1_I e^{iv\cdot}-K_j*(1_I e^{iv\cdot})\bigr\|_1
+\le 2\int |sK_j(s)|\,ds=O(1/L_j).
+$$
+乘以 $|v|\|J_j\|_\infty$ 即得所需界。再乘 $\rho$ 后在完整或部分二进区间上分部积分，Fourier 误差和累计质量误差均为 $O(1)$。把各区间质量精确归一为 $\int_{I_j}\rho$ 后拼接。有界检验函数只多出 $O(1)$ 的误差，每个区间仍有正比例同时命中，累计质量误差保持 $O(1)$。
+
+取截止 $T$，起点低于 $\sqrt T$ 的区间合计质量为 $O(\sqrt T\log T)$。其余区间的修正带宽至少为 $L$，总 Fourier 误差为 $O(L)$。在 $\rho g$ 中，频率 $\pm m\alpha_j$ 的纯坐标系数为 $-(\log p_j)p_j^{-m/2}/(2\pi)$。共振项给出所述主项。对 $m\le C L$ 的非共振项，由分部积分和同一线性形式界得到 $L$ 的固定幂界，其中取 $C>1/\min_j\alpha_j$。$m>C L$ 的系数和随 $L$ 指数衰减，其时积分至多为此尾和乘 $T$。
+
+最后，将拼接后的测度按质量一分成连续层，并从各层独立取一点。位移只取可数个值，推前仍绝对连续。因此抽样几乎必然互异，随机计数与累计测度相差至多一。对二进高度块 $[X/2,X]$ 内所有层前缀和多对数数量的频率应用 Hoeffding 界及并集界，波动至多为 $O(\sqrt X\log X)$，失败概率可求和。区间两端的部分层只贡献常数误差。完整二进区间上的命中数也有可求和的失败概率。由此得到一个对所有充分高的截止都满足所述结论的实现。当 $T\in[2^j,2^{j+1}]$ 时，前一完整区间贡献固定比例的纵标，其分母界至多为 $D(T)$，且 $r_{j-1}/4\le r(T)$。

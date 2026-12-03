@@ -733,3 +733,89 @@ All listed integers are nonzero. Let $S$ be the prime divisors of these integers
 python3 books/omega-unification/replay/waist-three-six-cover-hensel.py
 python3 books/omega-unification/replay/waist-three-six-kummer-support.py
 ~~~
+
+#### Two everywhere locally soluble four-sheeted twists {#ou-waist-three-six-kummer-adelic-first}
+
+For target $4$ with either middle sign, the $(-1,-1)$ twist of the four-sheeted Kummer cover has points at every place of $\mathbb Q$. On all four selected twists of this sign pair the finite-prime replay finds local points at every prime through $9\,253\,764$.
+
+The small exceptional reductions use the rescaled residue balls above. For primes above $20\,000$, fix a positive integer $x$ and specialize the outer coordinate to $a=(1-x^2)/(1+x^2)$. The replay stores a simple residue root $b$ of the specialized polynomial with $b\ne\pm1$ and $(1-b)/(1+b)$ a nonzero residue square. It also checks $1+x^2\not\equiv0$. Hensel lifts $b$ with $x$ fixed and lifts that square root. The exact sweep checks all $618\,302$ primes through the cutoff, including the small-prime replays. The real point follows from the strict acuteness box of the selected arc.
+
+The primitive model after the substitutions $a=(1-x^2)/(1+x^2)$ and $b=(1-y^2)/(1+y^2)$ is $P(x,y)$, of bidegree $(40,40)$ and even in both variables. The closed differential equations $P(G_y-H_x)-GP_y+HP_x=0$, for $G,H$ of degrees at most $(39,40),(40,39)$, split into four blocks under the two reflections. The characters of $x^iy^j\,dx$ and $x^iy^j\,dy$ are $(i+1,j)$ and $(i,j+1)$ modulo two. The block column counts in order $(0,0),(0,1),(1,0),(1,1)$ are $840,820,820,800$. Their certified ranks are $839,820,820,800$ away from the prime divisors of the corresponding exact minors. For characteristic above the cutoff, each distinct irreducible factor $h$ of multiplicity $m$ gives the independent forms $dh/h^k$ for $1\le k\le m$. Indeed the highest pole on each factor detects its coefficient, since some partial derivative of $h$ is nonzero modulo $h$. Multiplying by $P$ puts all these forms in the stated degree bounds. Nullity at most one thus makes the reduction geometrically integral. A constant polynomial would have more closed forms and is excluded by the same rank.
+
+For the negative middle sign of target $4$, take two integral maximal minors of each block, by pivoting modulo $1\,000\,003$ in two row orders. The gcd in each block after stripping primes through the cutoff is respectively $49446253^9,49446253^9,49446253^{17},49446253^{19}$. The two target-$4$ outer factors are carried to one another by $a\mapsto-1/a$. After the twist substitutions the corresponding map over the algebraic closure is $x\mapsto i/x$. This is a projective change in every odd characteristic, with $i^2=-1$. Exact comparison of the primitive polynomials verifies the substitution, so geometric integrality transfers between the two reductions. At the exceptional prime $49446253$, both signs have simple fibre certificates with $x=1$. The negative sign uses $b=3935042$, and the positive sign uses $b=40111802$.
+
+For every other larger prime, the reduced model is geometrically integral. Let $g$ be the genus of its smooth normalization. The arithmetic genus is at most $39^2=1521$. A singularity with delta invariant $d$ has at most $d+1\le2d$ geometric normalization points above it. The number of smooth rational points on the reduction is therefore at least $p+1-2g\sqrt p-2(1521-g)$. This is positive for $p>(2\cdot1521)^2=9\,253\,764$. A smooth projective residue point lifts in an affine chart by Hensel's lemma. This completes the local test for the two target-$4$ twists. Their global rational points remain open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-cover-prime-sweep.py <certificate-directory> --start 103
+python3 books/omega-unification/replay/waist-three-six-cover-geometric-reduction.py --target 4 --sign -1 --checkpoint-dir <minor-directory>
+python3 books/omega-unification/replay/waist-three-six-cover-large-primes.py <minor-directory> <result.json> --target 4 --sign -1 --require-all
+~~~
+
+#### The dyadic squareclasses of the outer Kummer controls {#ou-waist-three-six-dyadic-twist}
+
+For either fixed long-first target, a rational six-edge match has odd squarefree twist representatives $d,e$ for its outer controls. If the even cosine is at edge $5$, then $e$ also belongs to the classes $1,7$ in $\mathbb Q_2^\times/\mathbb Q_2^{\times 2}$. Equivalently, $e\equiv\pm1\pmod8$. The residue restriction applies to every rational matching height and either of the certified middle signs.
+
+The unique even cosine is at edge $3$ or $5$ by the preceding frame and phase comparison. The outer cosines are therefore odd. For an outer Cayley control $t$, the signed moving-frame circle satisfies
+$$
+\frac{t-1}{t+1}=-\frac{C(t)}{1+S(t)},\qquad
+C(t)=\frac{1-t^2}{1+t^2},\quad S(t)=\frac{2t}{1+t^2}.
+$$
+With odd cosine, the primitive Cayley chart has numerator and denominator of opposite parity, and the sine is divisible by four. The displayed quotient is a $2$-adic unit, with squareclass determined by its residue modulo eight. Its squareclass is also that of the corresponding twist parameter, since their product is a square. Reversing the sign of the last half-angle inverts the quotient and gives the same squareclass.
+
+The exact half-word replay retains the two outer quotient residues along with the frame, phase, reset and signed comparison $2J$. With the even cosine at edge $3$, all sixteen pairs of unit squareclasses occur among the retained residue words. At edge $5$, both targets retain exactly the pairs in $\{1,3,5,7\}\times\{1,7\}$. These are necessary restrictions on the marked matches from the full invariants. The residue words alone provide the exclusions.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-dyadic-twist.py
+~~~
+
+#### Local squareclasses at three {#ou-waist-three-six-kummer-twist-three}
+
+On each of the four selected components, the smooth Kummer twist has a $\mathbb Q_3$-point exactly when at least one of the twist parameters $d,e$ has even $3$-adic valuation. Each squareclass has a representative in $\{1,2,3,6\}$. The only plane points with both valuations odd occur for target $6$ with negative middle sign and $d=e=3$ or $d=e=6$. They are isolated singular points with irrational first outer control.
+
+The replay reconstructs each selected outer factor and substitutes the two twist maps above. It covers each projective coordinate by its integral chart and its reciprocal chart with coordinate in $3\mathbb Z_3$. Within each chart it enumerates every pair of residues modulo $3$ of the primitive integral equation. For each retained pair $(r,s)$ it substitutes $(r+3x,s+3y)$, divides by the common coefficient content, and repeats the calculation. Every $3$-adic solution would survive at each step, since the substitutions exhaust the residue balls and division preserves the exact zero set.
+
+For the twelve pairs per component with at least one even valuation, the replay produces a residue zero with a nonzero partial derivative after at most four rescalings. Hensel's lemma gives a smooth point over $\mathbb Q_3$ for each. The two deepest witnesses use the finite charts for target $4$. In the negative middle sign, the pair $(1,3)$ uses $(x,y)\equiv(1,111)\bmod 3^5$ and has final gradient $(2,2)$. In the positive middle sign, the pair $(2,3)$ uses $(13,156)\bmod 3^5$ and has gradient $(1,2)$.
+
+For target $4$ with either sign and for target $6$ with positive middle sign, the successive counts are $7,0$ for each pair. For target $6$ with negative middle sign, the mixed pairs have counts $12,12,0$. For the equal-class pairs the first six counts are $12,12,36,36,36,36$. For $d=e=3$ the last balls are in the reciprocal first-coordinate chart and satisfy $(x,y)\equiv(\pm279,\pm25)\bmod(3^6,3^4)$. For $d=e=6$ they are in the reciprocal second-coordinate chart and satisfy $(x,y)\equiv(\pm17,\pm171)\bmod(3^4,3^6)$. The signs are independent. The plane polynomial is even in each variable.
+
+An exact coordinate certificate gives polynomials $A,B$ with $\deg A=20$ and $\deg B=19$. For the selected outer equation $F$, the replay verifies $F(a,B(a))=F_a(a,B(a))=F_b(a,B(a))=0$ in $\mathbb Q[a]/(A)$. It also checks that $A$ has no rational root. Strong Hensel lifting from $a=379322$ and $a=231359$ gives a root of $A$ in the respective charts. The companion value is $B(a)$. Applying strong Hensel to the two square-root equations places a lift in each displayed positive-sign ball, with the other lifts obtained by sign changes. These are exact singular points because the three identities survive the chart substitutions and denominator clearing.
+
+In each ball, rescale to integral coordinates and make the polynomial primitive. Its reduction modulo $3$ has exactly one zero. The homogeneous quadratic part is anisotropic over $\mathbb F_3$. Translate by the exact singular point. The constant and linear terms vanish. At any other point in its residue class, let $m>0$ be the smaller valuation of the two coordinate differences. The quadratic term has valuation $2m$, and every term of degree at least three has valuation at least $3m$. The equation cannot vanish there. A smooth $\mathbb Q_3$-point above an isolated plane point would have a one-dimensional local analytic neighborhood. The finite normalization map would send infinitely many points in that neighborhood to distinct nearby plane points. This excludes the two remaining pairs on the smooth curves.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-kummer-twist-three.py
+~~~
+
+#### Local squareclasses at five {#ou-waist-three-six-kummer-twist-five}
+
+On each of the four selected components, the smooth Kummer twist has a $\mathbb Q_5$-point exactly when at least one of the two twist valuations at $5$ is even. The replay gives smooth Hensel lifts for all twelve pairs of that form per component, with classes represented by $1,2,5,10$.
+
+For the pairs with both valuations odd, and outer controls $a,b$ away from $\pm1$, one must have $b\equiv21\pmod{25}$, second squareclass $10$, and $v_5(a-s)=1$ for $s\in\{-1,1\}$. The possible unit digits of $(a-s)/5$ are as follows.
+
+| Target | Middle sign | $s=-1$ | $s=1$ |
+| --- | --- | --- | --- |
+| 4 | − | $3$ | $4$ |
+| 4 | + | $4$ | $3$ |
+| 6 | − | $1$ | $2$ |
+| 6 | + | $2$ | none |
+
+Each of the seven nonempty entries contains exactly one isolated singular point of the plane curve $F(a,b)=0$. The first coordinate at each of these points is quadratic over $\mathbb Q$.
+
+For the leading-weight check, expand $F(s+x,t+y)$ at the four sign corners. Odd valuations of the squareclasses imply $m=v_5(x)$ and $n=v_5(y)$ are both positive odd integers. Each monomial of the expansion has weight $im+jn+v_5(A_{ij})$. The constant coefficient bounds the least weight. Once either order exceeds that bound, every term of positive degree in the corresponding variable is above the least weight. This makes the weight and unit-digit enumeration finite. It gives $n=1$, $y/5\equiv-1\pmod 5$, and $m\ge3$ in the negative second chart.
+
+For the negative second chart at each first sign, the boundary fibre has a double root $r\equiv-6\pmod {25}$ obtained from its quadratic factor by Hensel lifting. Expand at $(s,r)$ and put $z=b-r$. The terms of weight $2i+j<2$ vanish. The coefficients of $x$ and $z^2$ both have valuation $2$. The replay checks that all higher weighted terms have valuations above the smaller of the two leading valuations when $m\ge3$ and $v_5(z)\ge2$. The leading valuations cannot coincide for odd $m$.
+
+For the positive second chart and $m\ge5$, a residue calculation in $b$ places every possible solution in one of two verified balls about exact double or quadruple roots $r$ of the first boundary fibre. The enumeration allows every first-coordinate residue at each step. In each ball let $L$ be the boundary multiplicity and $c_i=v_5(A_{i,L-2i})$. All terms of weight $2i+j<L$ vanish by the boundary expansion. Write $D=(c_{L/2}-c_0)/(L/2)$. If the ball has precision $N$, the replay verifies for each higher-weight coefficient that
+$$
+v_5(A_{ij})-iD+(2i+j-L)\min((5+D)/2,N)>c_0.
+$$
+This puts every higher term above the smaller pure leading term. Among the remaining terms the relative weights are $i(m-2v_5(b-r))+c_i$. Their minimum is unique for odd $m$. The possible ties are checked by intersecting the finitely many affine weight functions. The same pure-term inequalities cover $b=r$ by setting its difference to zero in the polynomial. Thus the entire range $m\ge5$ is excluded. The finite residue refinement excludes $m=3$ and gives the displayed digits for $m=1$.
+
+In the $m=1$ charts, further residue refinement puts every remaining point within coordinate differences of valuation at least $44$ from an exact algebraic point $(\alpha,\beta)$. The coordinate certificate has a quadratic polynomial $A$ for $\alpha$ and a linear expression $B(\alpha)$ for $\beta$. Hensel locates the indicated root of $A$, which has no rational root. Write $a=\alpha+x$, $b=\beta+\lambda x+y$ with $\lambda=-F_{ab}(\alpha,\beta)/F_{bb}(\alpha,\beta)$. The identities in the quadratic field make all terms of weight $i+2j<4$ vanish. The weight-four part is $C y^2+E x^2y+G x^4$ with $v_5(C)=14$, $v_5(E)\ge14$ and $v_5(E^2-4CG)=35$. Both the shear and the further substitution $y=z-E x^2/(2C)$ have integral coefficients.
+
+The weight-four part in $x,z$ has pure coefficients of valuations $14$ and $21$ on $z^2$ and $x^4$. At a point distinct from the centre the least finite valuation of these two terms is unique, by parity. Put $\eta=\min(v_5(x),v_5(z)/2)\ge22$. The least valuation is at most $4\eta+21$, whereas every higher-weight term has valuation at least $5\eta$. This leaves only the isolated centre. A smooth $\mathbb Q_5$-point over an isolated plane point or over a boundary fibre would have nearby points away from those finitely many plane points, by the local analytic parameter and finiteness of the morphism to the plane curve. This excludes all sixteen double-odd pairs across the four smooth curves.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-kummer-twist-five.py
+~~~

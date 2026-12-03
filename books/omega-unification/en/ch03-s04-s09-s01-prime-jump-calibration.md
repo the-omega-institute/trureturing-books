@@ -188,7 +188,7 @@ $$
  <\frac{1195546}{2205}\frac{D_{22}}{T^{21}} .
 $$
 
-Here $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$ and $\log T<161$. Finiteness of the integral also gives absolute convergence. At half the height the same estimate applies with a $2^{21}$-fold increase in the inverse-power factor. Keeping the $2.113\times10^{-30}$ error budget for the signed tail at $T/2$ would require a further estimate, such as a bound on oscillatory cancellation. [Multiplicity-weighted count](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [Count bound](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
+Here $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$ and $\log T<161$. Finiteness of the integral also gives absolute convergence. At half the height the same estimate applies with a $2^{21}$-fold increase in the inverse-power factor. To lower the cutoff to $T/32$, estimate the signed tail directly as below. [Multiplicity-weighted count](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [Count bound](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
 
 <a id="jump-signed-prime-power-zero-replay"></a>
 
@@ -276,6 +276,35 @@ assert endpoints == (-9070745513978753948782663367803,
 print(prime_lo, prime_hi)
 print(*endpoints)
 ```
+
+<a id="jump-signed-prime-power-grouped-tail"></a>
+
+**Lowering the closed cutoff to one thirty-second of its original height.** Set $U=T/32=250(X+1)$ and keep the same test $g$. Write $S_U=\sum_{|\gamma|\le U}m_\gamma H(\gamma)$ and $R_U=\sum_{|\gamma|>U}m_\gamma H(\gamma)=S_\infty-S_U$. Both signs count with analytic multiplicity. Any zeros at $\pm U$ belong to $S_U$.
+
+$$
+\begin{aligned}
+R_U&\in (2.731879038729397618745629725382,\,
+          2.731879038729397618745629725389)\times10^{-30},\\
+S_U&\in (-9.070752,\,-9.070751)\times10^{-25}.
+\end{aligned}
+$$
+
+`CERT` The signed tail is positive and its interval has width $7\times10^{-60}$. Subtracting that tail from the full-spectrum sum leaves a negative closed-window sum. The rational replay checks the outward rounding of both intervals from the fixed test data. [Rational replay and fixed inputs](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-replay)
+
+`ARGUED` Lower powers have more room between integer logarithms. Their bumps can spread farther while still sampling only the original integer logarithm. This concentrates the averaging in a narrower range of heights, reducing the number of zeros that can cross the boundary when the window shifts. Applying Weil's formula to each group keeps the von Mangoldt weights of all $120$ terms, with a nearly common factor. The closed-window count controls crossings at $\pm U$, and kernel decay controls distant shifts. The error also includes the pole and archimedean integrals. [Bandwidth and closed-endpoint derivation](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-proof)
+
+`MODEL` Suppose a calibrated reading for each fixed ordinate in the closed window approximates $H(\gamma)$ with absolute error at most $e_\gamma$. Weight those readings by $m_\gamma$ and add the midpoint of the displayed tail interval. The full-spectrum estimate has absolute error at most $\sum_{|\gamma|\le U}m_\gamma e_\gamma+3.5\times10^{-60}$. An experiment with shared or independently redrawn heights needs a calibration from the recorded phases or endpoints to these readings, with multiplicities and the closed-window index set. [Paired-zero clock preparation](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+A two-gate example shows why the observable matters. Start with the pure unit quaternion $k$. Successive conjugations by $(1,1)$ or $(i,j)$ both end at $k$. The crossed pairs $(1,j)$ and $(i,1)$ both end at $-k$. If the two gates share a fair choice bit, the endpoint is always $k$. If each gate draws its own fair bit, the mean directed endpoint is zero. All four endpoints lie on the same line through zero and therefore represent one $\mathrm{RayEquiv}$ class. The Gaussian height protocol with positive-ordinate probabilities proportional to $m_\gamma e^{-\gamma^2/512}$ uses the angle scale $\log 2$ and targets a directed mean matrix difference for a particular positive-ordinate law under its prescribed synchronous conjugation gates. Applying the closed-window error bound to that preparation requires a map from its readout to $H(\gamma)$, a conversion from its positive, normalized law to the multiplicity-weighted sum over both signs, and a verified common closed index set $|\gamma|\le U$, including endpoint membership. The calibration must establish membership independently of the phase-error budget. The quaternion example uses abstract conjugations alone. Application to native gates or hardware requires a separate account of reachability and elapsed time. [Gaussian height experiment with synchronous gates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
+
+`CERT` The precision target is resolved for this same $g$ and closed cutoff. Every near translation with $|v|\le U/2$ that changes an indicator has $h|\gamma|\ge125/4$, including endpoint zeros. The local two-integration-by-parts factor $96/15625$, fourth-root scale $10^{58}$, group rounding scale $10^{72}$ and an exact rational replay with $1{,}200$ panels of $36$ nodes give
+
+$$
+R_U\in [2731879038729397618745629725385244796,
+          2731879038729397618745629725385253362]\times10^{-66},
+$$
+
+with width $8566\times10^{-66}=8.566\times10^{-63}<10^{-62}$. With this interval's midpoint the preceding calibration bound improves to $\sum_{|\gamma|\le U}m_\gamma e_\gamma+4.283\times10^{-63}$. The window remains closed at both endpoints. [Refined rational replay](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-replay)
 
 ### Does averaging the corner reading before the spectral measurement change the required zero height? {#jump-native-shutter-prime-bandwidth}
 
@@ -572,6 +601,20 @@ c_n=-\frac{\sin^2(\pi n w)}{\pi^2n^2wv}.
 $$
 
 The integer part drops out of the exponential. The two independent uniform integrals contribute sinc factors at $nw,nv$, and $v=1-w$ gives the displayed real multiplier. If $v=a/b$ were rational, then $3^b=2^{a+b}$ for positive integers $a,b$, contradicting unique factorization. Thus every $c_n$ is nonzero. Division recovers all Fourier coefficients of $\mu$, which determine any Borel probability measure by density of the trigonometric polynomials. For densities $1\pm\varepsilon\cos(2\pi nd)$, $0<\varepsilon\le1$, the input total variation is $2\varepsilon/\pi$ and the output distance is that number times $|c_n|$. As $n\to\infty$ both output laws tend to the uniform law in total variation while the input distance stays fixed. [Fourier inversion and its total-variation boundary](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356054654)
+
+### Can a second wrapped scan stabilize recovery of suppressed shift harmonics? {#jump-clock-paired-shared-shift}
+
+`MODEL / ARGUED` Use the calibrated [three-peak scan](#jump-clock-random-shift-law), with $w=2-\log_2 3$ and $v=1-w$. In each pair, draw one shift $D$ from the unknown circle law and use it for two scans. The two uniform phase noises in each scan are independent across both scans and independent of $D$. Each instrument reports only $Z_i=-D-vX_i-wY_i\pmod1$. Different pairs are independent. Write $m_n=\mathbb E e^{-2\pi i nD}$ and let $c_n=-\sin^2(\pi n w)/(\pi^2 n^2wv)$ for $n\ne0$, with $c_0=1$.
+
+The joint frequency $(k,l)$ returns $c_kc_l m_{k+l}$. For every $n\ge1$, the two frequencies $(n,0)$ and $(n-1,1)$ therefore give the same unknown coefficient with two known weights. At least one multiplier has magnitude $\ge A_w n^{-2}$ for some $A_w>0$, since $nw$ and $(n-1)w$ cannot both lie closer than half the distance of $w$ to the integers from their nearest integers. At the calibrated irrational weight, inverting the stronger mode amplifies error by at most $A_w^{-1}n^2$. At a rational weight $w=a/b$ in lowest terms with $0<w<1$, the single-scan multiplier vanishes at $n=b$. The pair still recovers every harmonic.
+
+For $N$ independent pairs the least worst expected circular $W_1$ error, over **all** shift laws, has order $N^{-1/5}$. At each frequency up to $L$, choose the mode whose multiplier has the larger absolute value and divide its empirical character mean by that signed multiplier. Its mean-square error at $n$ is $O_w(n^4/N)$. Fit a probability law using squared coefficient errors weighted by $1/n^2$. Smoothing with the normalized square of the Fejér kernel of degree $\lfloor L/2\rfloor$ moves each law by $O(1/L)$, and Parseval bounds the remaining transport error by $O_w(L^{3/2}/\sqrt N)$. Take $L$ of order $N^{1/5}$. For the converse, the squared joint multipliers sum to $\sum_k |c_kc_{n-k}|^2\asymp_w(1+|n|)^{-4}$. Independent signs on $L$ disjoint short arcs, with zero integral and first moment in each perturbation, give neighbouring pair densities with chi-squared divergence $O_w(L^{-5})$. Each undecoded sign costs order $L^{-2}$ in transport, and a fixed fraction of the signs remain unresolved at this sample size. [Upper and lower bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370028085)
+
+Each independent pair shares a shift with the same unknown probability $p$ and otherwise redraws its two shifts independently from the same law. Given a fixed known lower bound $p_*>0$, the same rate holds uniformly over all shift laws and $p\in[p_*,1]$, with constants that may depend on $w$ and $p_*$. This choice is independent of the shifts and phase noises. The instrument can discard the reuse label. The $(1,-1)$ joint reading, divided by $c_1^2$ and corrected by subtracting $|m_1|^2$, gives $p(1-|m_1|^2)$. Near a point mass this provides little information about $p$, but the corresponding unknown covariance also vanishes, with $|m_n-m_{n-1}m_1|\le(n-1)(1-|m_1|^2)$. At a point mass the first marginal moment already determines its location. With $p=0$ the pair only gives the product of its marginal laws. [Hidden reuse and population accuracy](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370028085)
+
+A finite version has four quarter phases. For each pair, draw four fair bits independently of one another and of the shared shift. Each read adds the sum of its own two bits to the shift modulo four. Uniform even and odd shifts give identical single-read distributions. For two reads with a shared shift, the $(0,0)$ event has probabilities $2/32$ and $4/32$, respectively. If $m_x$ is the natural input count and $J_{xy}$ counts ordered output pairs, $J_{xx}-J_{x,x+2}=4m_{x-1}$ recovers all four counts.
+
+The pinned `trureturing-experiments` experiment used Lean 4.35.0 with `trureturing` at commit `3c2b40898227cb21e1bb59aaa3060dec83c488d8` and the strict Omega library root `.lake/build/omega-strict/lib/lean`. The declaration module imports `OmegaInit.Data.Nat.Basic`. The library closure follows `OmegaInit.Prelude` → `OmegaInit.Core` → `OmegaInit.Data.Nat.Basic`, with a direct `Prelude` import in `Basic` as well. The experiment reports an empty-kernel replay of four finite roots in `Omega.SharedQuarterPhase`, with 96 declarations in the transitive closure and zero axioms. The roots were `singleParityCollision` (equal single-read counts for even and odd inputs at every phase), `sharedParitySeparation` (respective $(0,0)$ counts of $2$ and $4$), `recoverFour` (the count identity above for arbitrary natural input counts), and `sharedIdentifies` (pointwise uniqueness of the input histogram from the four diagonal and four opposite counts). [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/shared-quarter-phase.md) · [Lean declarations](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/OmegaSharedQuarterPhase.lean) · [Replay driver](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/ReplaySharedQuarterPhase.lean) · [Clean build and four-root replay](https://github.com/the-omega-institute/trureturing-books/pull/6705#issuecomment-7377140790)
 
 ### First-prime recovery of one clock-rate law {#jump-clock-single-law-first-prime}
 
