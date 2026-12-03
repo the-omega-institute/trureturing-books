@@ -32,6 +32,26 @@ Put $c=J(1)$, so $H(c)=1/2+O(E)$. Start with raw node zero. From any raw node $y
 
 For the lower bound, run any deterministic strategy on the identity calibration. Mark each query's two raw inputs and exact clipped output, along with the endpoints. At most $3T+2$ points are marked. In a longest gap add a tent perturbation of identity, with slopes chosen to keep the resulting calibration between the same Lipschitz bounds. Its height has order at least $T^{-1}$. All marked points remain fixed, so the adaptive sequence can give identical reports throughout. The common midpoint construction for full composition supplies the other $\Omega(\epsilon)$ term.
 
+## How accurate are finite two-leg queries under a smooth calibration prior? {#ou-observed-clock-finite-smooth-binary}
+
+`ARGUED`. Allow composition queries at any pair of raw inputs with error at most $\epsilon$ per report. Under the same $C^{1,\alpha}$ calibration prior and a budget of $T$, the worst uniform error for $H$ is $\Theta(T^{-1-\alpha}+\epsilon)$. For the local conversion rate $H'$ it is $\Theta(T^{-\alpha}+\epsilon^{\alpha/(1+\alpha)})$, with nonadaptive queries for the rate estimate.
+
+Use the earlier dyadic node construction. Choose a power of two $q$ with $2q\le T$ and $h=1/q$ comparable to $\max(T^{-1},K\epsilon)$, with a sufficiently large fixed $K$. Read doubling on $q+1$ uniform raw nodes. Keep through the last node $x_*$ whose report is at most $1-Bh$, where $B>1$ is fixed. A uniform positive lower bound on the unsaturated doubling slope gives $x_*<a=H^{-1}(1/2)$ and $a-x_*=O(h)$. Before $a$, true increments between grid nodes are at least $2mh/M$, and the noise is at most $h/K$, so the observed increments stay positive. Use the known report $0$ at the origin, interpolate the values through $x_*$ linearly, and extend the last segment to report value $1$.
+
+Compare the piecewise-linear map with unsaturated doubling on $[0,a]$. Between sampled nodes the error is $O(\epsilon+h^{1+\alpha})$. The final segment extrapolates over a distance $O(h)$, so the two report errors enter with bounded coefficients and the smooth remainder is still $O(h^{1+\alpha})$. The piecewise-linear map has slopes bounded below by a positive constant. Taking its inverse gives a halving operation $J$ satisfying
+$$
+|J(y)-H^{-1}(H(y)/2)|\le C(\epsilon+h^{1+\alpha})\qquad(0\le y\le1).
+$$
+Use $J$ and the raw reference $J(1)$ to build $q$ dyadic raw nodes. At each level the inherited time error is halved and the new error is $O(\epsilon+h^{1+\alpha})$. The same order bounds the time error at all resulting nodes. Adjoin the exact endpoint $1$, sort by raw position, and retain any one value at duplicates. The maximum gap is $O(h+\epsilon+h^{1+\alpha})$, so linear interpolation of the target times gives the claimed calibration error. The budget is $q+1$ doubling reads and $q-1$ two-leg reads.
+
+To estimate the rate directly, fix a short leg $s$ comparable to $\max(T^{-1},\epsilon^{1/(1+\alpha)})$. Choose $T$ uniformly spaced long-leg inputs $z$ in $[0,1-As]$, with $A>2M/m$. The exact composition output $w$ is unsaturated and $w-z$ is comparable to $s$. Expand $H(w)-H(z)=H(s)$ to first order around $z$ and $0$. Using the observed output $\widetilde w$ gives
+$$
+\frac{H'(z)}{H'(0)}=\frac{s}{\widetilde w-z}+O(s^\alpha+\epsilon/s).
+$$
+Use the Hölder bound to extend across the grid gaps and the final interval near $1$. Divide the resulting ratio estimate by its integral. Since $\int_0^1 H'=1$, this gives the claimed $H'$ error.
+
+For the budget lower bounds, record both inputs and the output of each query on the identity calibration. With the endpoints included, some gap has length at least $1/(3T+1)$. Place a smooth bump inside it with amplitude a small multiple of the gap length to the power $1+\alpha$. The bump preserves the prior and the full adaptive transcript, while the value and derivative separations attain the respective budget terms. For noise, take a bump of width $\epsilon^{1/(1+\alpha)}$ and amplitude $c\epsilon$. If $\|H-\mathrm{id}\|_\infty\le c\epsilon$, its inverse satisfies the same bound, and the clipped composition differs from the identity calibration's report by at most $3c\epsilon$. A sufficiently small $c$ allows common midpoint reports with value and derivative separations of orders $\epsilon$ and $\epsilon^{\alpha/(1+\alpha)}$.
+
 ## What changes when three equal legs are also recorded? {#ou-observed-clock-two-three-multiplicity}
 
 `ARGUED`. Use only the two maps $D_q(y)=H^{-1}(\min\{qH(y),1\})$ for $q=2,3$, with the bi-Lipschitz bounds $0<m<1<M$. Let $\omega=\log_2 3-1$ and let $q_j$ be its continued-fraction denominators. Exact data determine the calibration uniquely. For sufficiently small positive noise, take $q_j\le\epsilon^{-1/2}<q_{j+1}$. The worst uniform error has order
