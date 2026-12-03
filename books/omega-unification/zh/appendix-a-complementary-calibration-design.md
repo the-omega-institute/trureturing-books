@@ -350,6 +350,30 @@ $$
 
 `MODEL / ARGUED` 若坚持七格原点周期，可改问最少要容许几张方格的四边乘积为正。以正 $x$ 轴单位步校准商群的模七标号，用每张正坐标方格的起点标记位置。同一法向的七个边积相乘为正，其正方格数必为奇数。因此三个法向各至少有一张缺陷。 `CERT` 对每个法向恰取一处位置 $(d_x,d_y,d_z)$，逐一检验 $7^3$ 组方程，每个原点格均有十四组解得出边符号，因此三处可达。平移令 $d_x=0$。轴步长 $(1,2,4)$ 给出的 $(d_y,d_z)$ 恰为 $(2,6),(6,4)$，步长 $(1,4,2)$ 给出 $(6,2),(4,6)$。 `ARGUED` 只报一处缺陷时，平移可使其出现在任一点。若报 $y,z$ 两法向的相对位置 $d_z-d_y$，所得模七数在前一种格为 $4,5$，在后一种格为 $2,3$。因而在缺陷数最少、正 $x$ 向已校准的条件下，两处就可区分两个镜像格。[七格缺陷方程与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362117270)
 
+## 同一个素数幂在两道切面上留下什么关联？ {#ou-paired-prime-octant-characters}
+
+`MODEL` 从与 $105$ 互素且 $n=p^j\le X$ 的素数幂中按 $\log p$ 抽取一个输入，其中 $j\ge1$、$X\ge2$。总权 $A(X)$ 是这些 $\log p$ 之和。取勒让德符号 $x_i=(n/\ell_i)$，其中 $\ell_i=3,5,7$。从固定带向轴出发，沿八面体边的短弧作水平输运，每条边耗时一拍。在三个坐标大圆上各删一边。设置 $e\in\{\pm1\}^3$ 指定第 $i$ 轴两条入射删边使用同一端点（$e_ix_i=1$）或相反端点（$e_ix_i=-1$）。仪器报告最短负号返回的有向路线条数 $M_e$。[素数幂制备与删边设置](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363376739)
+
+`CERT` 对每个删边配置及带向起点，首次负号返回恰需六拍。若至多一轴使用相反端点，则 $M_e=2$，否则 $M_e=6$。因此 $b_e=(4-M_e)/2$ 是三个 $e_ix_i$ 的多数符号。[六拍路线的整数递推](#ou-paired-prime-octant-route-replay)
+
+`ARGUED` 取 $e^0=(+,+,+)$，令 $e^i$ 只翻转第 $i$ 轴。保持同一输入 $n$，在设置 $0,i$ 上分别读 $b_0,b_i$。若另外两轴同号，翻转 $i$ 后多数不变。若异号，多数翻转。因此 $b_0b_i=x_jx_k$，其中 $j,k$ 为另两轴。三种成对设置给出三个二次特征的均值。把 $2b_e=\sum_i e_ix_i-(\prod_i e_i)(\prod_i x_i)$ 用于四个边际均值，四行互相正交，因而可反演三个一次及一个三次乘积均值。七项经 Walsh 反演给出八种符号三元组的总体概率。中国剩余定理给出每组对应的六个模 $105$ 单位类。点质量张成输入分布所在的向量空间，因此在八种点质量上成立的反演恒等式，由线性推广到任意输入律。[成对读数与反演](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363455581)
+
+`CERT` 有限复算枚举模 $105$ 的 $48$ 个单位类，并对八种符号输入的点质量核对反演。[单位类枚举的 `replay()`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363376739) · [点质量反演的 `replay()`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363455581)
+
+`MODEL` 如果仪器只比较抽到的路线，在两种设置间保持同一个 $n$。给定 $n$ 和两个删边配置，各设置从自己的允许有向最短路线中均匀有放回抽两次，四次抽样相互独立。每个设置只报告两条路线是否相同。[匿名路线采样协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363510385)
+
+`ARGUED` 同一设置中的相同指示量 $I$ 满足 $\Pr(I=1\mid M)=1/M$，故 $6I-2$ 对 $b=(4-M)/2$ 无偏。给定输入及两个删边配置，两设置的指示量独立，所以两个估计量的乘积对 $b_0b_i$ 无偏。[碰撞率与符号关联](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363510385)
+
+`ARGUED` 令 $\Delta(X)$ 为八项总体概率到均匀律的总变差距离。第三章的狄利克雷 GRH 定理为模 $105$ 及其约数提供文献定理 3 所需的零点条件。定理 3 给出每个模 $105$ 单位类的素数幂权重为 $X/48+O(\sqrt X\log^2X)$。每个符号类合并六项，总权 $A(X)=X+O(\sqrt X\log^2X)$。归一化后得到 $\Delta(X)=O(X^{-1/2}\log^2X)$。[@thm-ou-ch03-imported-rh] · [既约剩余类估计，定理 3](https://arxiv.org/pdf/2003.01925v4#page=2)
+
+`ARGUED` 反向对每个非空轴集 $J$，其勒让德符号乘积的期望绝对值至多为 $2\Delta(X)$。若对每个 $\epsilon>0$ 在所有充分大实截高上有 $\Delta(X)=O_\epsilon(X^{-1/2+\epsilon})$，乘回 $A(X)\le X\log X$ 并吸收对数，给出七个非主二次特征的未归一化 Mangoldt 和界 $O_\eta(X^{1/2+\eta})$，其中 $\eta>0$ 任意。换成本原特征时，每个需补回的底素数至多贡献 $\log X$。随后对本原和作 Mellin 积分，结合 Euler 乘积和函数方程，得导子 $3,5,7,15,21,35,105$ 的相应实本原 $L$ 函数的非平凡零点均在临界线上。归一化的主特征期望恒为一。[解析反推与七支特征](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363562790) · [Euler 乘积与函数方程](https://dlmf.nist.gov/25.15)
+
+### 六拍路线的整数递推 {#ou-paired-prime-octant-route-replay}
+
+`ARGUED` 相邻顶点 $u,v$ 是正交的单位纯虚四元数。沿短弧的水平提升绕 $u\times v$ 转四分之一圈，对应左乘 $(1+u\times v)/\sqrt2$。旋转轴垂直于弧上的点，故该提升没有绕当前轴的纤维分量。[八面体短弧与水平提升](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-octahedral-phase-readout)
+
+`CERT` 枚举各坐标大圆的四条边中删去哪一条，再取六个带向起点中的任一个，共 $4^3\cdot6$ 种输入。起点和四元数 $1$ 的状态计数置一。每一拍沿每条保留边 $u\to v$，把当前四元数分子 $Q$ 变为 $(1+u\times v)Q$，并将计数加到新状态 $(v,(1+u\times v)Q)$。第 $t$ 拍的公共分母是 $(\sqrt2)^t$，偶数拍用起点处的分子 $-2^{t/2}$ 读取负号返回次数，奇数拍的整数分子无法等于 $-(\sqrt2)^t$。依次迭代到第六拍。按使用相反端点的轴数 $0,1,2,3$ 分组，四组分别有 $48,144,144,48$ 种输入，各组在第六拍的返回次数依次为 $2,2,6,6$，之前均为零。此复算枚举的是每个大圆缺一边的八面体及其带向起点。[删边同异与路线数的对应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363376739)
+
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
 
 `ARGUED` 允许每条分辨率读数共用一个未知乘性增益 $a>0$。取两个严格测地线间隙 $0<t_1<t_2<t_*$，并在 $t_b$ 取一对互补平衡设置。令 $W=\max(Q_+,Q_-)-P$，测得 $g_j=2a\sin(t_j-P)\cos W$，其中 $j=1,2$，以及 $b_\pm=a\mathscr B(P,Q_\pm)$。比值 $g_1/g_2=\sin(t_1-P)/\sin(t_2-P)$ 随 $P$ 严格递减。其导数为 $-\sin(t_2-t_1)/\sin^2(t_2-P)$。

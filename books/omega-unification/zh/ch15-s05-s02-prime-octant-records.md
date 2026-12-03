@@ -8,6 +8,10 @@
 
 §30.9 的膨胀矩阵把 $(S,M)$ 变为 $(7S+6M,S+M)$，两类计数中 Mystic 的极限占比为 $4-\sqrt{15}$。若固定一个规则，每步从有限长八分体记录输出一个符号，该符号的频率必在 $\tfrac14\mathbb Z+\beta\mathbb Z$ 中，因为每个被选记录对应以上述分界点为端点的区间。由盖尔丰德–施奈德定理，$\beta$ 是超越数：若 $2\beta$ 为无理代数数，取 $\log(-1)=i\pi$，则 $(-1)^{2\beta}=z_0$ 应为超越数。这个频率群不含无理代数数，从而排除了用这种规则产生上述 Mystic 占比的途径。Chair44 的八个单位立方格中占七格，计量的是原型的空间体积；相邻原型怎样拼合还取决于接触规则。这些推导依赖指定的旋子与观测规则，独立于冻结的经典黎曼猜想。[§30.9](https://github.com/the-omega-institute/trureturing-books/blob/c9367175d4b4cd10c88fc143dae21d827b20540a/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [盖尔丰德原文](https://www.mathnet.ru/eng/im4924) · [整数复算](https://github.com/the-omega-institute/trureturing-books/blob/f8d665c4bb202da05e50fa71dd6ce9386a6ff90e/books/omega-unification/replay/prime-octant-itinerary.py)
 
+若观察者只登记出现过哪些有标号的连续瓦片，有限窗口能多早看出水平条带的周期？`MODEL` 取 §30.9.2 的九字母双侧替换行，方向固定，每个基础瓦片计作一格。用该行的第 $n$ 阶 $\Delta$ 像词作一块，在水平方向周期重复，比较同一窗宽下两边的完整词表。
+
+`CERT` 周期块长为 63、496、3905 格时，词表首次出现差异的窗宽分别是 4、25、190 格。每次恰多出两个只在原行出现的词。例如 496 格周期行和原行拥有完全相同的 240 个 24 格词，扩大一格后两边分别有 247 和 249 个词。要核验无限行，只需展开全部 21 个合法相邻父字对，选到最短父块至少为窗宽减一的层级，每个窗口便至多横跨两个父块。这组阈值针对保留顺序的标号词；若只记录旋量终值，同一终值还可能来自不同的词。[规则、完整枚举与复算程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363872006)
+
 **素数幂能为这些观测记录提供样本吗？** 取周期为 $T=\log(5)/\beta$ 的对数钟，在起始尺度 $X$ 把相位零点放在四分之一圆弧的边界上。尺度 $x$ 的相位为 $\log(x/X)/T$ 圈，故 $x\mapsto5x$ 恰好前进一个模方为五的旋子步。在完整一圈 $(X,Xe^T]$ 中，把边界归入以它为右端点的区间。每种长度为 $k$ 的记录选出一段长度为 $\ell$ 的起始相位区间，对应尺度区间 $(a,b]$。从素数幂中抽取的是起始样本，后续符号由已知旋转读出。
 
 给 $n=p^j$ 赋权 $\Lambda(n)/n=\log(p)/n$，再把区间总权重除以 $T$。用连续测度 $dx/x$ 作同一计算，结果是 $\ell$。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供[冻结的切比雪夫界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le) 所需的输入。令 $C=7/8$、$f(X)=\log^2(X)/\sqrt X$。对 $X\ge5000$，以 $E(x)=\psi(x)-x$ 作分部积分，得到

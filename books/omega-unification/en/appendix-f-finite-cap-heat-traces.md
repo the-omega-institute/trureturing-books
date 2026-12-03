@@ -318,6 +318,26 @@ Measure real error by its uniform norm or take the supremum of $\sqrt{(\operator
 
 For $a=1,b=2,L=\log4,H=\log2$, the optimal times are $-L,-x_*,H$, where $e^{x_*}=4(\sqrt2-1)$. They give $C=(77+14\sqrt2)/16$ and sharp noise radius $1/(2C)\approx0.0826455$. When only $(-L,0,H)$ are sampled, the sharp error threshold is $6/77$. The normalized difference trace with readings $(1,-1,1)$ at the three prescribed times takes the value $-289/240$ at the unsampled time $-\log(17/10)$. [Derivation of the optimal probe times](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7320601526)
 
+**Sharp error with a continuous positive tail (hand derivation, `ARGUED`).** Keep the same causal difference trace and left gap, with $h=L\ge1$, $a=\log2$, and $b=2a$. Use finite nonnegative real spectral weights, with no uniform cap on the central or old mass. Require $\mu((0,s])\le Ms^\alpha$ for $0<s\le H$, where $M,\alpha>0$. Assume adjustable old weights at two distinct heights with nonzero cosines. Both traces share the clock and phase reference. Set $E=e^{ah}$ and $z_*=\max\{1,E/(1+\sqrt2)\}$. The left probe is at $-x_*=-\log z_*/a$, and the factor above is $m=(2z_*-1)/z_*^2$. For closed uniform noise of radius $\eta$, choose
+$$
+r=\left(\frac{2(1+m)(\alpha+1)\eta}{a\alpha M}\right)^{1/(\alpha+1)}.
+$$
+As $\eta$ tends to zero with the other parameters fixed, the smallest worst-case absolute error for $J$ over the full window is $Mr^\alpha/2+O(\eta)$. Three readings attain the same leading term.
+
+Let $B(r)$ be the right tail's contribution at time $r$. On a short window, $K(r-x)\cos(\lambda x)$ is nonnegative and decreasing for $0\le x\le r$. Integration by parts against the cumulative weight bounds $B(r)$ between zero and $B_\alpha(r)=\alpha M\int_0^r K(r-x)\cos(\lambda x)x^{\alpha-1}\,\mathrm dx$. The empty tail and the saturating density attain the endpoints. The three-point formula now returns $J+B(r)/K(r)$. Subtracting $B_\alpha(r)/(2K(r))$ gives worst-case error at most
+$$
+\eta\left(c_L+\frac{1+me^{-ar}}{K(r)}\right)+\frac{B_\alpha(r)}{2K(r)}
+=\frac{Mr^\alpha}{2}+O(\eta).
+$$
+The exact gain of the left extrapolation is $m$. For $E\le1+\sqrt2$, the left polynomial with $m=1$ is $c_L z^2-(1+c_L)z$. It increases from $-1$ to $1$ on $[1,E]$. For $E>1+\sqrt2$, the left branch is $(z/z_*)^2-2z/z_*$. It reaches $-1$ at $z_*$ and $1$ at $E$, giving the same alternating extrema.
+
+Two spectra give the lower bound on the full window. Set $A=2\eta/(1+Cr)$ and $D=Mr^\alpha/(1+Cr)$, with $C$ a sufficiently large fixed constant. Solve the two moment equations at distinct old heights with nonzero cosines so that the differences of the slow and fast exponential moments are $-A(m+c_L),-Ac_L$. Split the signed weights by sign, add central weight $D$ to the first spectrum, and give the second spectrum right cumulative weight $D(s/r)^\alpha$ for $0\le s\le r$, constant thereafter. On the left, the difference divided by $A$ is exactly the polynomial above. For $0\le u\le r$, put $v=u/r$ and use $K(s)=as+O(s^2)$. The normalized difference is uniformly
+$$
+-m+\frac{(1+m)(\alpha+1)}{\alpha}
+\left(v-\frac{v^{\alpha+1}}{\alpha+1}\right)+O(r).
+$$
+Its leading term increases from $-m$ to $1$. For $u\ge r$, the mean tail location is $\alpha r/(\alpha+1)$. A first-order Taylor expansion of the kernel and the quadratic cosine remainder give $(1+q)z^2-qz+O(r)$, where $z=e^{-au}$ and $q=1+2m+c_L\le9/2$. This quadratic lies in $[-81/88,1]$ on $[0,1]$. Thus $C$ absorbs the uniform remainder and the two traces are at most $2\eta$ apart. Their common midpoint gives loss at least $D/2=Mr^\alpha/2-O(\eta)$. For example, with $\alpha=1$ and $h=2$, $x_*\simeq0.728447$ and the leading error coefficient is about $0.959904$ times its value at $h=1$. The real-weight construction allows adjustable old weights and a continuous tail. Application to actual zeros requires an independently checked left gap and right counting envelope. An upper bound below $1/2$ permits rounding integer multiplicities.
+
 **Seven samples with uncalibrated decay rates (model derivation, `ARGUED`).** The two empty windows let us test the two heat traces together. Fix the cutoff, phase and sampling step $h$, with $3h\le\min(L,H)$. The two decay rates are fixed within each record and may vary between preparations. Let $q=e^{-ah}$ and $r=e^{-bh}$, and suppose only that the discrete rate gap $g=q-r$ is at least $\delta>0$. Write $F_n=F(nh)$. For $n\le0$, $F_n$ contains only the two old exponentials. For $n>0$, it also contains $J(q^n-r^n)$. With known rates and forward shift $E$, $(E-q)(E-r)F$ at $n=-1$ equals $gJ$. If the errors of those three readings are at most $\eta$ each, the unrounded multiplicity error is at most $(1+q)(1+r)\eta/g$. Errors with the signs of the three coefficients attain this bound.
 
 Compare a second real record $\widetilde F$. Let $Q,R$ be its two discrete rates, $\widetilde g=Q-R$ and $I$ its central multiplicity. Set $s=q+r$, $S=Q+R$ and $P(t)=(t-q)(t-r)(t-Q)(t-R)$. Compute the three terms $C_0,C_1,C_2$ of $P(E)(F-\widetilde F)$ at $n=-3,-2,-1$. The four factors eliminate the old exponentials from both records. The two factors belonging to either record leave a single impulse at $n=-1$, so

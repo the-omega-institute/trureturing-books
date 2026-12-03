@@ -983,15 +983,10 @@ $$
 
 ## 极小圆弧体的全局有理射影反射 {#ou-revolved-projective-reflection}
 
-见[极小圆弧体的全局有理射影反射](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection)。
+下面两节均沿用[极小圆弧体的全局有理射影反射](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection)一节定义的边界注册。
 
-### 边界注册与原生平稳观测 {#ou-boundary-native-observation}
-
-见[边界注册与原生平稳观测](appendix-a-actual-body-transport.md#ou-boundary-native-observation)。
-
-### 几何反射与原生路径配对 {#ou-boundary-native-geometric-reflection}
-
-见[几何反射与原生路径配对](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection)。
+- <a id="ou-boundary-native-observation"></a>[边界注册与原生平稳观测](appendix-a-actual-body-transport.md#ou-boundary-native-observation)
+- <a id="ou-boundary-native-geometric-reflection"></a>[几何反射与原生路径配对](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection)
 
 ## 实际边界上的法线输运
 

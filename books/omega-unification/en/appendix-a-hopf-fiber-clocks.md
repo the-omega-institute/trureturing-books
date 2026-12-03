@@ -983,15 +983,10 @@ See also [four exposures over arbitrary height bands](appendix-g-native-phase-re
 
 ## The global rational projective reflection of the minimal arc body {#ou-revolved-projective-reflection}
 
-See [The global rational projective reflection of the minimal arc body](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection).
+Both sections below use the boundary registration defined in [The global rational projective reflection of the minimal arc body](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection).
 
-### Boundary registration and native stationary observations {#ou-boundary-native-observation}
-
-See [Boundary registration and native stationary observations](appendix-a-actual-body-transport.md#ou-boundary-native-observation).
-
-### Geometric reflection and native path pairings {#ou-boundary-native-geometric-reflection}
-
-See [Geometric reflection and native path pairings](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection).
+- <a id="ou-boundary-native-observation"></a>[Boundary registration and native stationary observations](appendix-a-actual-body-transport.md#ou-boundary-native-observation)
+- <a id="ou-boundary-native-geometric-reflection"></a>[Geometric reflection and native path pairings](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection)
 
 ## Normal transport on the actual boundary
 
