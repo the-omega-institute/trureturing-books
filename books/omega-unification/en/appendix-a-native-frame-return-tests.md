@@ -270,6 +270,36 @@ $$
 
 giving exact minimax error $\tfrac12[p_* /(1-A)-A/(1-p_*)]$. Holding $p-a$ fixed makes the overlap gap decrease with $a$. At $a=A$, a one-variable stationary point and the interval endpoints determine the largest gap. [Interchange ambiguity and midpoint witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288254371)
 
+## How do exact frame returns and angular-window returns compare? {#ou-app-norm17-random-frame-returns}
+
+`MODEL` Start at the identity frame. At each step choose independently and uniformly one of the two calibrated native right-corner loops and its traversal direction, giving spatial rotations $A,A^{-1},B,B^{-1}$. Every loop returns to its base point and costs the same logarithmic clock time $\tau=-4K\log(3/5)$. Let $\alpha_m\in[0,\pi]$ be the principal angle of the net frame after $m$ loops, at time $m\tau$. We measure the return of the frame. [Two native frame loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-corner-haar-gap)
+
+`ARGUED` By the norm-$17$ free-word criterion, an exact return $\alpha_m=0$ occurs precisely when the word reduces to the empty word. Its probability $p_m$ is therefore the probability that a walk on the four-regular tree is at its root at step $m$. Let $D(z)$ generate the time for a child to hit its parent for the first time, with zero contribution from paths that never hit. The first step goes to the parent with probability $1/4$. A step to a child requires two successive upward passages. Thus $D=z(1+3D^2)/4$. The first return from the root has generating function $zD$. Renewal at the root gives
+$$
+\sum_{m\ge0}p_m z^m=\frac1{1-zD(z)}
+=\frac3{1+2\sqrt{1-3z^2/4}},\qquad
+p_{2n}\sim\frac3{\sqrt\pi}(3/4)^n n^{-3/2},\qquad p_{2n+1}=0 .
+$$
+In $u=z^2$, the first nonanalytic term at $u=4/3$ is $-6\sqrt{1-3u/4}$. Its binomial coefficients give the stated asymptotic constant. The first two possible return times have $p_2=1/4$ and $p_4=7/64$. The probability of ever returning exactly after departure is $D(1)=1/3$. [Kesten, *Symmetric random walks on groups*, Theorem 3](https://doi.org/10.1090/S0002-9947-1959-0109367-6) [Norm-$17$ free-word criterion](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-corner-decoding)
+
+`ARGUED` With the clock and final frame both known, how much of the executed route remains undetermined? The clock gives the raw number $m$ of laps. The exact frame, or the calibrated $j$-ray, gives the reduced word $w$ of length $n$. Let $G(z)=\sum_{m\ge0}p_m z^m$ and use the neighboring-vertex hitting function $D(z)$ above. The number of raw histories giving this particular record is
+$$
+C_{m,n}=4^m[z^m]D(z)^nG(z).
+$$
+The walk must first visit the $n$ successive vertices on the tree geodesic to $w$. By tree symmetry and the strong Markov property, each successive first passage has generating function $D$. After reaching $w$ the generating function for being back there is $G$. Multiplying the probability by $4^m$ counts the equiprobable histories. For instance, $C_{n+2,n}=3n+4$ follows from $D(z)=z/4+3z^3/64+O(z^5)$ and $G(z)=1+z^2/4+O(z^4)$. A clock reading of three laps and a final one-letter word leave seven equally likely histories. [Decoding the calibrated ray](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-single-ray-decoder)
+
+`ARGUED` Let $N_m$ be the reduced length and $R_m$ the spatial frame after $m$ laps. Write $H$ for Shannon entropy in bits and $s_0=1$, $s_n=4\cdot3^{n-1}$ for $n>0$. Conditioned on its length, the reduced word is uniform among $s_n$ endpoints. Hence $H(R_m)=H(N_m)+\mathbb E\log_2 s_{N_m}$. At positive radius the mean radial increment is $1/2$, while at the root it is $1$. Thus $\mathbb E N_m=m/2+\tfrac12\sum_{j<m}p_j=m/2+3/4+o(1)$ since $G(1)=3/2$. The bound $H(N_m)\le\log_2(m+1)$ gives an endpoint entropy rate of $\tfrac12\log_2 3$ bits per lap, the usual free-group walk value. The raw route supplies two bits per lap, so the mean conditional entropy of the executed labels given the exact clock and frame tends, **per lap**, to $2-\tfrac12\log_2 3\simeq1.2075$ bits. [Gouëzel, Mathéus and Maucourant, *Sharp lower bounds for the asymptotic entropy of symmetric random walks*](https://doi.org/10.4171/GGD/325)
+
+`MODEL` Start from the same identity frame and register a hit when the principal angle lies in the closed window $\alpha_m\le\varepsilon$. Fix $0<\varepsilon<\pi$ as the lap count grows.
+
+`ARGUED` For this fixed window,
+$$
+\lim_{m\to\infty}\Pr(\alpha_m\le\varepsilon)=\frac{\varepsilon-\sin\varepsilon}{\pi}.
+$$
+To handle the point initial condition, take any nontrivial irreducible unitary representation $\rho$ of $SO(3)$. The average $T_\rho$ of the four matrices $\rho(A^{\pm1}),\rho(B^{\pm1})$ is self-adjoint. If a unit vector had eigenvalue $+1$ or $-1$, equality in the triangle inequality would force all four matrices to send it to the same signed copy of itself. Both $\rho(A^2)$ and $\rho(B^2)$ would then fix it. Each squared rotation still generates a dense subgroup of its axial circle, and the two perpendicular circles generate $SO(3)$, contradicting nontrivial irreducibility. Thus $T_\rho^m\to0$. From the identity, expected matrix coefficients are entries of this power. Peter–Weyl approximation gives weak convergence to Haar measure. The spherical volume element for a uniform unit quaternion gives the Haar angle density $(1-\cos\alpha)/\pi$, so the window boundary has zero mass.
+
+`ARGUED` At a known step $m\ge1$, a nonempty reduced word has length $r\le m$. The vector part of its integer quaternion numerator has norm at least one. Thus $\sin(\alpha_m/2)\ge17^{-r/2}\ge17^{-m/2}$. A closed window of radius $\varepsilon<2\arcsin(17^{-m/2})$ consequently has hit probability exactly $p_m$ at that step. This finite-step resolution guarantee and the fixed-window limit above describe two different choices of detector resolution as the clock advances.
+
 ## What can squared traces of bilateral gates recover? {#ou-native-bilateral-squared-trace}
 
 `MODEL / ARGUED` Two routes can share endpoints and clock duration while carrying different transports in the same oriented frame. Write the calibrated map as $T(x)=a x\bar b$ for unit quaternions $a,b$. Use the bilateral gates of *Quantum Geometry* `38.18, $G_{\sigma,\tau}(x)=u_\sigma x\bar u_\tau$, where $u_\sigma=(1,\sigma_1,\sigma_2,\sigma_3)/2$. Expansion on the quaternion basis shows that only the scalar term on each side contributes to the trace, so $\operatorname{tr}(G_{\sigma,\tau}T)=4\operatorname{Re}(u_\sigma a)\operatorname{Re}(u_\tau b)$.
@@ -684,7 +714,9 @@ $$
 
 At a maximum $f=M$ the first two terms vanish, leaving coefficient $M(M-1)$ in the last term, as large as desired. Even with all native gate symmetries, the same great-circle speeds, the same logarithmic clock and finitely many ideal frame comparisons, a deduction of global flatness therefore needs an additional constraint on spatial variation of the connection.
 
-- <a id="ou-return-real-spinor-ray-calibration"></a> [Calibration on real spinor rays](appendix-a-complementary-calibration-design.md#calibration-ou-return-real-spinor-ray-calibration)
+## Calibration on real spinor rays {#ou-return-real-spinor-ray-calibration}
+
+For each of four fixed loops, the detector identifies a spinor with its negative on the same ray. Comparing different input rays constrains the relative signs needed to identify the bilateral frame. [Choice of three input rays, error thresholds, and the optimal Gram bound](appendix-a-complementary-calibration-design.md#ou-complementary-real-ray-calibration)
 
 ## Calibrating the fixed-lag comparison with two native rays {#ou-fixed-lag-two-ray-calibration}
 
@@ -940,59 +972,12 @@ A parallel limiting pair is excluded by taking successively larger fixed transve
 
 ### Persistence for the two native axes at finite gaps {#ou-frame-quarter-turn-native-persistence}
 
-For every fixed $0<t_0<t_*$, the best box distance over laboratory frames for $j,k$ stays equal to $2\sin t\cos(\alpha-\pi/4)$ near $(\pi/4,t_0)$. Here $t_*$ is the root of $\sqrt2\cos t_*-(\sqrt2-1)\sin t_*=1$. Characterize the central equality pairs in the frame at azimuth $\pi/4$. For the lifts write $a_j,b_j$ for their real and axial parts and $S_j=1-a_j^2-b_j^2$. In this subsection put $\ell=\pi/4-t_0$, $A=\cos(\ell/2)$, $\beta=\sin^2((\pi/4+t_0)/2)$, $Y=b_2^2$, $K=\cos\ell$, $h=\sin\ell$, $m=\sqrt2\sin t_0$, and $\kappa=1+1/\sqrt2$. Thus $Y\ge\beta$. Write $S_Y(a)=1-Y-a^2$. The positive balance root $a_+(Y)$ satisfies $2\sqrt Y\,a_+(Y)-h=S_Y(a_+(Y))/\sqrt2$.
-
-The scaled balance value $m+\kappa S_\beta(a_+(\beta))$ exceeds $2m$. A pair attaining $2m$ satisfies $\kappa S_2+2(Y-\beta)\le m<\kappa S_\beta(a_+(\beta))$. Use the first-lift replacement of the finite-gap calculation with weak upper inequalities. After common conjugation by the half-turn about $j$ if needed, replace the first lift with the positive axial boundary lift at fixed $Y$ and signed difference $2a_2b_2-2a_1b_1$. This weakly decreases $s=|S_2-S_1|$ and strictly decreases $p=(a_1^2-b_1^2)-(a_2^2-b_2^2)$ unless the first lift is already axial at this endpoint. A strict decrease would contradict equality in the scaled planar objective $p+g(s,|2a_2b_2-2a_1b_1|)$. [Planar reduction and first-lift replacement](https://github.com/the-omega-institute/trureturing-books/pull/4873)
-
-With the first lift fixed, the balance points and the $a_2=0$ endpoint have value strictly above $2m$. At the other endpoint $a_2=\sqrt{1-Y}$ the concave value has endpoint values $2m$ at $\beta$ and $2K>2m$ at $A^2$. Thus $Y=\beta$ is required, and concavity on each branch excludes every non-endpoint minimizer. The only two central minimizing pairs are the positive and negative axial geodesic pairs, both also minimizing the full report.
-
-Continuity and compactness then force nearby minimizing pairs for azimuth $\pi/4$ to lie in those two neighborhoods. In the positive neighborhood, write the planar report with probes $j,k$ as its two columns. The lower-left entry minus the upper-right entry divided by two removes the anti-linear terms. In the difference of reports this gives $F_2-F_1$, where $F_j=F(a_j,b_j)$ and $F(a,b)=\sqrt2 ab-(a^2-b^2)/\sqrt2$. Here $\partial_b F>0$ and $\partial_a F<0$, since at both limiting lifts $a>b>0$. Removing the first transverse part at fixed $a_1$ increases $F_1$, and removing the second at fixed $b_2$ decreases $F_2$. The axial angle constraints then bound their difference below by $\sin(\alpha+t-\pi/4)-\sin(\alpha-t-\pi/4)$. Common conjugation handles the negative pair. The geodesic upper bound gives equality, uniformly for $t_0$ in any compact subinterval of $(0,t_*)$ by a finite cover. The same local derivative argument works as $(\alpha,t)\to(\pi/4,0)$ because nonparallel native probes localize the minimizing pair to a contact, proving the native joint limit.
+[Derivation and calculation](appendix-a-complementary-calibration-design.md#ou-frame-quarter-turn-native-persistence-derivation)
 
 ### The native transition curve near the branch tie {#ou-frame-quarter-turn-native-transition}
 
-Now take $(\alpha,t)$ close to $(\pi/4,t_*)$. Keep the natives $j,k$ and first fix the azimuth $\phi=\pi/4$. Use $B=\sin((\alpha+t)/2)$, $\beta=B^2$, $h=\sin(\alpha-t)$, $M=2\sin\alpha\sin t$, and $N=2\cos\alpha\sin t$. Let $S_+=1-\beta-a_+^2$ with $2Ba_+-h=S_+/\sqrt2$. The canonical frame distance is
-
-$$
-\frac{M+\min(N,\kappa S_+)}{\sqrt2}.
-$$
-
-At the central parameters the equality argument uses $m=\kappa S_+$. The lower bounds $a_+/B\ge h/(2\beta)$ and $\sqrt2-1$ are both strictly larger than $\tan((\alpha-t)/2)$ there, so the weak inequalities still justify the first-lift replacement. The endpoint comparisons in the planar minimization now retain both the axial and the balance witnesses, with $Y=\beta$ in each. At a balance witness the transverse squared amplitude lies entirely in the smaller planar component and can have either sign there. The axial entries have absolute differences at most one. Therefore compactness localizes any nearby minimizer to an axial or balanced neighborhood. The axial neighborhood gives the geodesic value $(M+N)/\sqrt2$ by the antisymmetric projection estimate above.
-
-In a balanced neighborhood the planar minimum remains $p+g(s,q)$ in the same scaled units, with $p>q>0$ and $q=2a_2b_2-2a_1b_1$. Replacing the first lift at fixed $Y$ and $q$ stays feasible, since the second lift has strictly positive transverse mass and $a_2/\sqrt Y>\tan((\alpha-t)/2)$ at the central witness. The replacement weakly decreases $p,s$. With the first lift axial, put $S=1-Y-a_2^2$. Below the balance point, $S+\sqrt{S^2-q^2}$ decreases with $a_2$ by $S'<0$ and $q'>0$. Above the point, $S+q$ increases locally because $a_2<\sqrt Y$. At the central root the latter inequality follows by testing the balance equation at $a_2=B$ and using $h<1/3$. The positive balance root decreases with $Y$, so $dS/dY\ge-1$ along it. Thus the full scaled balance value increases with $Y$ at rate at least $2-\kappa$ and is minimized at $\beta$. The axial entries of the balance witness remain below the planar value in this neighborhood.
-
-For arbitrary laboratory frames, the upper bound $(M+N)/\sqrt2$ is attainable there exactly when
-
-$$
-(\cos\alpha+\sin\alpha)\cos t-
-[\sin\alpha-(\sqrt2-1)\cos\alpha]\sin t\ge1 .
-$$
-
-For the canonical frame this follows by testing the balance equation at $a_2=\sqrt{1-\beta-\gamma N}$, where $\gamma=1/\kappa$. The balance value lies below the geodesic value exactly when $2B\sqrt{1-\beta-\gamma N}<\sin(\alpha+t)-\gamma N$. Both sides are positive near the tie. Squaring reduces the inequality to $4\beta-2\sin(\alpha+t)+\gamma N>0$, which reverses the displayed criterion.
-
-To see that the criterion also applies when the frame varies, put $\delta=|\alpha-\pi/4|$. Both geodesic pairs must saturate the frame bound. If they use the same laboratory line, the two witnessing tangent lines are $2\delta$ apart in the projective angle, and the laboratory line must be their transverse midpoint. If they use different laboratory lines, the two tangents are $\pi/2-2\delta$ apart. Equality in the triangle inequality for the orthogonal laboratory lines puts both on the transverse circle, extending the arc of the tangents by $\delta$ at each end. These positions give the canonical transverse axes. If only the midpoint line is transverse and the complementary frame is tilted, then only one entry saturates at the positive contact. Vary the second lift at fixed axial part. The quadratic coefficient of the saturated entry can be made $\sin\phi-\cos\phi\tan((\alpha+t)/2)-1<0$ by the transverse phase. The other entries have strict slack, so the norm decreases. The same single-entry perturbation applies at $\delta=0$. Hence a frame attaining the upper bound must be canonical up to signs and coordinate permutations. Compactness of the frame space gives strict loss when the canonical balance branch is smaller.
-
-The equality boundary is a smooth graph $t_c(\alpha)$ through $t_c(\pi/4)=t_*$, since the $t$-derivative of its left side is negative there. Its slope is
-
-$$
-t_c'(\pi/4)=-\frac{\sin t_*}{\sqrt2\sin t_*+(\sqrt2-1)\cos t_*}
-=-0.4750152029\ldots .
-$$
+[Derivation and calculation](appendix-a-complementary-calibration-design.md#ou-frame-quarter-turn-native-transition-derivation)
 
 ### Optimality of the planar frame on the balance branch {#ou-frame-quarter-turn-native-frame-optimum}
 
-The same two-branch formula gives the best distance over all frames near the tie. At the positive balance witness, write $F=(M+\kappa S_+)/\sqrt2$, $S=S_+$, and choose a positive real transverse square in laboratory coordinates. The difference of planar reports is then $\left(\begin{smallmatrix}2S-F&-F\\ F&-F\end{smallmatrix}\right)$. Its axial row is $(z_p,z_q)$ with Euclidean norm $2\sqrt{S(1-S)}>0$. The axial row and the upper-left entry are strictly slack.
-
-At fixed $b_2=B$, the derivatives of the two active off-diagonal absolute entries in $a_2$ are $L'=\sqrt2(B-a_+)>0$. The derivative of the active diagonal absolute entry is $H'=-\sqrt2(B+a_+)-2a_+<0$. Varying the squared transverse phase changes the two off-diagonal absolute entries oppositely, with speed $S$, and leaves the active diagonal unchanged to first order. Thus the two equations equalizing the three active entries have invertible derivative in $a_2$ and the phase. The implicit function theorem supplies feasible equalized witnesses in a neighborhood of the frame, with all other entries still slack.
-
-For an infinitesimal laboratory rotation vector $\omega$ in the oriented canonical frame, the report rows change by $-[\omega]_\times$ acting on the report. The mean signed change of the two off-diagonal absolute entries and the signed change of the active diagonal are
-
-$$
-L_{\rm fr}=(F-S)\omega_3+(z_p\omega_1+z_q\omega_2)/2,\qquad
-H_{\rm fr}=-F\omega_3-z_q\omega_1 .
-$$
-
-The equalized witness changes by $\ell(\omega)=(-H'L_{\rm fr}+L'H_{\rm fr})/(L'-H')$. Its transverse part is nonzero since $(z_p,z_q)\ne0$. At the tie $F=(1+\sqrt2)S$, its axial coefficient has numerator $S[(4+3\sqrt2)a_+-\sqrt2 B]>0$. Indeed, $a_+/B\ge\sqrt3-\sqrt2$ from the balance equation with $h\ge0$ and $\beta\le1/2$. Both nonzero components persist near the tie.
-
-Conjugating the witness by quarter turns about $i$ preserves the candidate balls and permutes and signs the probe and laboratory coordinates. Its four copies rotate the transverse part of $\ell$ and preserve its axial part. Conjugating by the half-turn about $j$ reverses the axial part. For $\omega_3\ne0$, the average of the four copies with axial sign opposite $\omega_3$ is negative. For $\omega_3=0$, one of the four rotated transverse parts is negative on $\omega$. On the unit sphere the smallest orbit functional is therefore bounded above by a negative constant. The resulting smooth test pairs give distance at most $F-c\|\omega\|+O(\|\omega\|^2)$ with $c>0$ uniform near the tie.
-
-By continuity and the central equality-frame characterization, every maximizing frame is near the canonical frame up to signed permutations when the parameters approach the tie. The geodesic upper bound gives optimality when its branch is smaller. When the balanced branch is smaller, the strict local descent of its witness bound gives optimality as well. The exact maximum over frames is therefore $(M+\min(N,\kappa S_+))/\sqrt2$ throughout this neighborhood.
+[Derivation of optimality under laboratory frame rotations](appendix-a-complementary-calibration-design.md#calibration-frame-balance-local-optimum)
