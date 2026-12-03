@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5248a0acf8a75fe41db19b14917971dac22f1322",
-  "pinned_at": "2026-12-03T03:42:40Z",
+  "commit": "e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c",
+  "pinned_at": "2026-12-03T05:19:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1767,7 +1767,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridAsymptotic.kernel_even_unique_root",
       "kind": "theorem",
-      "statement_id": "sha256:101a57521c64edfa3cd1252eb9a6930d18575598113ffb0a498ff99f42fab094",
+      "statement_id": "sha256:590f29dd927221b734e02aa0d5a7537bbaf30f79dc0526e954b63b855c6cfceb",
       "line": 847,
       "signature": "theorem kernel_even_unique_root (n : ℕ) (hn : Even n) (hnPos : 0 < n) : ∃! b : ℝ, b ∈ Ioo 0 1 ∧ iteratedDeriv n D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.kernel b = 0",
       "axioms": [
@@ -1780,7 +1780,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridAsymptotic.threshold_asymptotic",
       "kind": "theorem",
-      "statement_id": "sha256:101a57521c64edfa3cd1252eb9a6930d18575598113ffb0a498ff99f42fab094",
+      "statement_id": "sha256:590f29dd927221b734e02aa0d5a7537bbaf30f79dc0526e954b63b855c6cfceb",
       "line": 886,
       "signature": "theorem threshold_asymptotic : Tendsto (fun n : ℕ => (n : ℝ) * (threshold n - 1 / 2) - (5 / 8 : ℝ) * Real.log n) (atTop ⊓ 𝓟 {n : ℕ | Even n}) (𝓝 (Real.log (16 * Real.sqrt (2 * Real.pi)) / 4))",
       "axioms": [
@@ -14786,6 +14786,19 @@
       "statement_id": "sha256:6fce0ca4546a1283b59987a919408596d4287557838aff1d7c61d73490201505",
       "line": 582,
       "signature": "theorem three_clock_uniform_stability : ∃ C : ℝ, 0 < C ∧ ∀ (p q : Fin 64 → ℝ) (x y η : ℝ), (∑ i, p i) = 1 → |x| ≤ offsetBound → |y| ≤ offsetBound → (∀ i, |mean p x (threeClockCommand i) - mean q y (threeClockCommand i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.exists_late_uniform_stable_schedule": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.LateRateDelayStability.exists_late_uniform_stable_schedule",
+      "kind": "theorem",
+      "statement_id": "sha256:bc404d0c6540e07d698495434bb63145cb61fff3542bc622203518c11ff046fc",
+      "line": 301,
+      "signature": "theorem exists_late_uniform_stable_schedule (rate : Fin n → ℝ) (hpos : ∀ i, 0 < rate i) (hr : Function.Injective rate) (b : ℝ) : ∃ T C : ℝ, 0 < C ∧ ∀ (p q : Fin n → ℝ) (x y η : ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 → (∑ i, q i) = 1 → |x| ≤ b → |y| ≤ b → (∀ i : Fin n, |finiteMean rate p x (lateCommand T i) - finiteMean rate q y (lateCommand T i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
