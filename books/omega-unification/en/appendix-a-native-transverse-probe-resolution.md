@@ -73,6 +73,33 @@ When $\varepsilon=0$, the union coincides with the enlarged ball.
 
 On the geodesic branch, including the branch tie, both second axial endpoints are at offsets $\pm(r_2+\varepsilon)$ from the half-turn. They lie at distance $r_2$ from the corresponding shifted centers at offsets $\pm\varepsilon$. They therefore give the same upper bound for all frames, and the enlarged-ball optimal frame gives the matching lower bound. When $\varepsilon>0$ and the enlarged balanced branch is strictly smaller, its second minimizing lifts are nonaxial and lie on the enlarged sphere. A point of the true union on that sphere would force equality in the rotation-angle triangle inequality through an extremal shifted center. The minimizing rotation geodesic is unique at distance $r_2+\varepsilon<\pi$ and then stays axial. Thus the union excludes the enlarged balancing minimizers, and compactness makes its clean distance in that frame strictly larger.
 
+## Hopf preparation of the rational isochrones {#ou-octant-ordered-trace-experiment}
+
+::: {.theorem #thm-ou-octant-ordered-trace title="Bloch formula for the ordered three-projector trace" lean="D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch"}
+For any $u,v,w\in\mathbb R^3$, put $P_u=(I+u\cdot\sigma)/2$, where $\sigma$ denotes the three Pauli matrices. Then
+$$
+\operatorname{tr}(P_uP_vP_w)=\frac{1+u\cdot v+v\cdot w+w\cdot u+i\,u\cdot(v\times w)}{4}.
+$$
+:::
+
+::: proof
+Expand the three matrices in the ordered product and take its trace. The real part contains the three pairwise dot products, and the imaginary part contains their oriented scalar triple product, all with the common factor $1/4$. The full proof is checked by the Lean kernel.
+:::
+
+`ARGUED` If $u$ is a unit vector, the Pauli relations give $(u\cdot\sigma)^2=I$. Thus $P_u$ is Hermitian, $P_u^2=P_u$ and $\operatorname{tr}(P_u)=1$. Its eigenvalues belong to $\{0,1\}$ and sum to one, so it is a rank-one projector.
+
+`MODEL` Recombine the forward and reverse loop amplitudes coherently at $e_1$, with equal amplitude gains and matched dynamical phases. Let $a=c\operatorname{tr}(P_{e_1}P_wP_{e_2})$ and $b=c\operatorname{tr}(P_{e_1}P_{e_2}P_w)$, with the same nonzero complex gain $c$ in both arms. The balanced difference port records the power fraction $D=|a-b|^2/[2(|a|^2+|b|^2)]$. In the spin-half model with geometric phases $\pm\Omega/2$, this is $\sin^2(\Omega/2)=t^2/(1+t^2)$.
+
+`ARGUED` Write $w=(x,y,z)$. The ordered trace formula gives forward and reverse values $(1+x+y-iz)/4$ and $(1+x+y+iz)/4$. Cancelling the common factor $|c|^2$ gives $D=z^2/[(1+x+y)^2+z^2]$. Take $w_0=(4/5,0,3/5)$ and $w_1=(12/25,16/25,3/5)$. Both give $1-\det G=1-z^2=16/25$. Their phase slopes $t$ are $1/3$ and $15/53$, and their dark-port probabilities are $1/10$ and $225/3034$. This coherent preparation therefore gives two distinct transport readings at the same clock share.
+
+<a id="mirror-arc-octant-rational-hopf-preparation"></a>
+
+**Can a rational Hopf apparatus switch between the pivot directions of the two isochrones?** `MODEL` Represent the unit pivots $p=(2,2,1)/3$ and $w=(22,142,31)/147$ of the [first equal-time coincidence](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair) as pure quaternions. Allow a rational unit quaternion $g$ to act by conjugation $v\mapsto gv\bar g$ on the pivot preparation. Independent laboratory references specify the endpoints $e_1,e_2$.
+
+`ARGUED` The least possible spinor denominator is $7$. Take $g=(3i+6j+2k)/7$. Its conjugation is a half-turn about the unit axis $(3,6,2)/7$, parallel to $p+w$, and sends $p$ exactly to $w$. Conversely, the entries of the conjugation matrix of a rational unit spinor of denominator $d$ have denominators dividing $d^2$. Applied to $p$, it can produce only directions with denominator dividing $3d^2$. The least common denominator of $w$ is $147=3\cdot7^2$, forcing $7\mid d$.
+
+An apparatus initialized solely on the standard axis $i$ cannot prepare either pivot using rational unit spinors. For $g=a+bi+cj+dk$, the first coordinate $x$ of $g i\bar g$ satisfies $(1+x)/2=a^2+b^2$. The two pivots give $5/6$ and $169/294$, each of valuation $-1$ at three. A nonzero sum of two rational squares has even valuation there. After removing common factors of three from the two integer numerators, their squared sum is nonzero modulo three, and the common denominator is squared. Once $p$ is supplied, one denominator-seven half-turn suffices to switch the pivot. This acts on the intermediate preparation. A proper rotation of the entire setup fixing the ordered orthogonal endpoints would also fix their cross product and must be the identity. [Rational Hopf orbit criterion](ch03-s04-s08-s03-component-readouts-and-zero-clocks.md#mirror-quarter-hopf-rational-orbits)
+
 ## From octant clock shares to three-turn interval reconstruction
 
 <a id="mirror-arc-eight-octant-clock-metric"></a>
@@ -177,12 +204,51 @@ Every admissible route stays on the same axis throughout any one interval outsid
 
 Taking the bins as vertices, the $2N-1$ measured differences form a tree. Every second-half vertex is adjacent to $r$, including the last bin via the last sliding exchange. Every other first-half vertex is adjacent to its second-half partner. At most two edges from $r$ therefore recover each $D_i-D_r$, with absolute error at most $4\eta/(\sqrt2s\Delta)$ per bin. For this phase-difference instrument, $K$ settings give at most $K-1$ independent real contrasts. All bin differences have dimension $2N-1$, so at least $2N$ settings are needed on any open set where phases unwrap locally. Taking $N=32$ gives an explicit 64-bin design. The waveform inside each bin enters only through its average.
 
-## Hopf preparation of the rational isochrones
+## Reduced denominators and counting density for rational octant clocks
 
-<a id="mirror-arc-octant-rational-hopf-preparation"></a>
+<a id="mirror-arc-octant-fixed-clock-elliptic-density"></a>
 
-**Can a rational Hopf apparatus switch between the pivot directions of the two isochrones?** `MODEL` Represent the unit pivots $p=(2,2,1)/3$ and $w=(22,142,31)/147$ of the [first equal-time coincidence](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair) as pure quaternions. Allow a rational unit quaternion $g$ to act by conjugation $v\mapsto gv\bar g$ on the pivot preparation. Independent laboratory references specify the endpoints $e_1,e_2$.
+**At the first rational clock coincidence, are there only two fringe probabilities?** `MODEL` Keep the speed, endpoints and recombination rule of the [rational equal-time experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair), fixing $H=-\cos\ell=1/9$. Represent each unordered pivot with $0\le x\le y$ and write $u=x+y,\ v=y-x$.
 
-`ARGUED` The least possible spinor denominator is $7$. Take $g=(3i+6j+2k)/7$. Its conjugation is a half-turn about the unit axis $(3,6,2)/7$, parallel to $p+w$, and sends $p$ exactly to $w$. Conversely, the entries of the conjugation matrix of a rational unit spinor of denominator $d$ have denominators dividing $d^2$. Applied to $p$, it can produce only directions with denominator dividing $3d^2$. The least common denominator of $w$ is $147=3\cdot7^2$, forcing $7\mid d$.
+`ARGUED` The dark-port probabilities of rational pivots are dense in the following closed interval. Its upper endpoint is attained exactly and its lower endpoint can be approached arbitrarily closely:
 
-An apparatus initialized solely on the standard axis $i$ cannot prepare either pivot using rational unit spinors. For $g=a+bi+cj+dk$, the first coordinate $x$ of $g i\bar g$ satisfies $(1+x)/2=a^2+b^2$. The two pivots give $5/6$ and $169/294$, each of valuation $-1$ at three. A nonzero sum of two rational squares has even valuation there. After removing common factors of three from the two integer numerators, their squared sum is nonzero modulo three, and the common denominator is squared. Once $p$ is supplied, one denominator-seven half-turn suffices to switch the pivot. This acts on the intermediate preparation. A proper rotation of the entire setup fixing the ordered orthogonal endpoints would also fix their cross product and must be the identity. [Rational Hopf orbit criterion](ch03-s04-s08-s03-component-readouts-and-zero-clocks.md#mirror-quarter-hopf-rational-orbits)
+$$
+\left[\frac{9-4\sqrt5}{18},\ \frac1{50}\right].
+$$
+
+The unit-sphere constraint and $z^2=H^2+2Hxy$ give $45u^2+36v^2=80$ and $z^2=u^2/8-1/9$. Parameterize the real arc from the median $v=0$ to the boundary $x=0$ by
+
+$$
+u=\frac{4(1-5t^2)}{3(1+5t^2)},\quad
+v=\frac{20t}{3(1+5t^2)},\quad
+Z=3z(1+5t^2),\qquad
+Z^2=25t^4-30t^2+1 .
+$$
+
+Here $0\le t\le(\sqrt{45}-5)/10$ and $Z>0$. For $t>0$, put $b=2(Z+1)/t^2,\ X=b-10,\ Y=t(b^2-100)/2$. Substitution gives the elliptic curve $Y^2=X^3-400X$. Conversely, $b=X+10,\ t=2Y/(b^2-100),\ Z=bt^2/2-1$. The pivot with denominator $147$ maps to $S=(180,2400)$. The tangent slope is $121/6$, so $2S$ has abscissa $1681/36$. By the Nagell–Lutz theorem every rational torsion point with finite coordinates on this nonsingular integral short Weierstrass equation has integer coordinates. Hence $S$ has infinite order. [Integrality theorem](https://math.mit.edu/classes/18.783/2025/ProblemSet3.pdf)
+
+The real component containing the point at infinity is a circle group and contains the branch $X>20$. The entire octant arc at $t>0$ lies there since $t<1/5$ and $Z>0$. The integer multiples of the infinite-order point $S$ are dense in this component. Near each interior point of the parameter interval, the inverse map is continuous and preserves $0<x<y,\ z>0$, so rational multiples give a dense set of rational pivots along the real arc. [Real elliptic curve groups](https://abel.math.harvard.edu/~elkies/M223.24/index.html)
+
+Finally, $\tan^2(|\Omega|/2)=(u^2/8-1/9)/(1+u)^2$ increases strictly with $u$, as does $P$ with $\tan^2(|\Omega|/2)$. The median pivot $(2,2,1)/3$ attains $1/50$. The other endpoint $(0,4\sqrt5/9,1/9)$ has probability $(9-4\sqrt5)/18$ and an irrational coordinate. Thus rational preparation can approximate every transport reading in the interval at one fixed elapsed time.
+
+<a id="mirror-arc-octant-clock-inert-height"></a>
+
+**Which rational preparations can the total angular length alone exclude?** `MODEL` In the [constant-speed octant experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair) let $H=-\cos\ell\in\mathbb Q$, with $0<H<1$, and write $w=(x,y,z)$ for the pivot. Let $\nu_p$ denote the valuation at the prime $p$ and $d$ the pivot's least common denominator.
+
+`ARGUED` Suppose $p\equiv3\pmod4$ occurs in the reduced denominator of $H$. The existence of a rational pivot then forces
+
+$$
+-\nu_p(H)=2\nu_p(d).
+$$
+
+Write $k=-\nu_p(H)>0$. If $p\nmid d$, the leading term in $H^2+2xyH-z^2=0$ has strictly lower valuation than every other nonzero term and cannot cancel. Thus $m=\nu_p(d)>0$. Clear the least denominator in the sphere equation to obtain $i^2+j^2+l^2=d^2$. All three numerators must be units modulo $p$. If one vanished, the remaining two squares would sum to zero modulo $p$. Since $-1$ is a quadratic nonresidue, both would vanish, contradicting primitivity. Each coordinate therefore has valuation $-m$. The three clock-equation terms have valuations $-2k,-k-2m,-2m$ respectively. The middle valuation is below the last. The minimum must occur twice, forcing $k=2m$.
+
+For example, $H=1/3$ occurs in the real octant at $x=y=z=1/\sqrt3$, while this clock reading excludes every rational pivot. At $H=1/9$, every coordinate of every rational pivot has valuation $-1$ at three. Starting from any positive coordinate axis, conjugation by a rational unit spinor gives a component $w_j$ along that input axis for which $(1+w_j)/2$ is the sum of two rational squares. Every nonzero such sum has even valuation at three. All rational pivots at this clock reading therefore require an additional initial-direction preparation. The [dense phase experiment](#mirror-arc-octant-fixed-clock-elliptic-density) allows externally supplied rational pivots, giving an operational distinction between preparation rules.
+
+<a id="mirror-arc-octant-rational-clock-farey-density"></a>
+
+**Rational octant preparation can approximate every clock setting. How frequent are exact hits when denominators are counted?** `MODEL` Take $H=-\cos\ell\in(0,1)$ as the clock readout. At each integer cutoff $Q$, give equal weight to every reduced fraction $H=h/q$ with $0<h<q\le Q$. Count a hit whenever some rational unit pivot gives that exact value in the constant-speed experiment without waiting.
+
+`ARGUED` The attainable rational readings are dense in $(0,1)$. For a median pivot take rational $0<t<1/\sqrt2$ and set $x=y=2t/(1+2t^2)$, $z=(1-2t^2)/(1+2t^2)$. The pivot has unit norm, the legs have equal length and $H=1-2x^2=z^2$. As the real parameter increases across this interval, $z^2$ decreases continuously from one to zero, so rational parameters approximate every target.
+
+The proportion of exact hits under the stated count tends to zero. The [clock valuation constraint](#mirror-arc-octant-clock-inert-height) forces every prime $p\equiv3\pmod4$ in $q$ to have even exponent. For a finite set of such primes the natural density of qualifying integer denominators is $\prod_p p/(p+1)$. Each factor is the geometric series $\sum_{j\ge0}(1-1/p)p^{-2j}$. Truncating the exponents, applying the Chinese remainder theorem and then removing the truncation gives the finite product. The reciprocal sum of primes in this progression diverges. Indeed, as $\sigma\downarrow1$, the logarithms of the Euler products satisfy $\log\zeta(\sigma)-\log L(\sigma,\chi_4)=2\sum_{p\equiv3(4)}p^{-\sigma}+O(1)$, where $\chi_4$ is the nonprincipal character modulo four and $L(1,\chi_4)=\pi/4$. Thus the product can be made arbitrarily small and at most $o(Q)$ integer denominators can contribute hits. Each contributes at most $Q$ fractions, whereas there are $\sum_{2\le q\le Q}\varphi(q)\sim3Q^2/\pi^2$ candidates. The proportion therefore tends to zero. Every open tolerance window contains a hit, while the fraction of exactly attainable rational targets in the denominator-ordered sample vanishes.

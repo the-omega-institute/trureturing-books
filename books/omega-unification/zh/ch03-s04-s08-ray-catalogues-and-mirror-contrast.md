@@ -171,6 +171,7 @@ $$
 将 $L$ 以外的射线按它们与 $L$ 张成的平面分组。不同组之间的射线必正交，否则它们的边平面必须包含 $L$，两组便重合。由满秩可知至少有两个组，连通性遂要求 $L$ 本身是目录中的射线。若某组有两条不同射线，它们就张成包含 $L$ 的整个平面，其他组都将垂直于 $L$，与连通性矛盾。因此每组只含一条叶射线，且都与 $L$ 非正交。四维满秩要求有三条或四条这样的叶射线。把任三条叶射线用保定向变换送到 $1,i,j$，中心在这三个方向上的分量非零，其第四分量由满秩或第四条叶射线的非零重叠保证。上文的两次共轭合成遂给出严格正的分离量。保定向的四维坐标变换均可写成左右单位旋子作用，因而保三元运算和射影读数。
 
 `CERT` 作为有限复算，取全部 $12$ 条 Hurwitz 单位射线，四条来自坐标轴，八条来自模整体符号的半整数单位。逐一检查所有子集，满秩子集中有 $3410$ 个只需一次，$120$ 个恰需两次，另有 $3$ 个与其镜像保定向等价。
+
 ## D.5.13 成对零点的算术投影能否读出镜像符号？ {#mirror-ou-ray-rh-biased-comparison}
 
 `MODEL` 由 [@thm-ou-ch03-imported-rh]，使用本章全带宽、以零为中心的带符号零点泊松谱 $F_\eta(t)=\mathbb E\cos(t\Gamma)$。在星形目录上，设接口能把有序射影读数相对两种预测平均值的偏差直接转成带符号滞后。增益为 $g>0$，两个镜像给出相反的滞后 $\pm\lambda$，其中 $\lambda=8g|wxyz|$。零点配对使 $F_\eta$ 为偶函数，因此从零开始的这一个谱读数对两个符号完全相同。
@@ -222,22 +223,7 @@ $$
 
 因为 $x^2+y^2=r^2$，$x+y$ 在四分之一圆上连续取遍 $[r,\sqrt2\,r]$。中线 $x=y$ 取得最小相位幅度，边界 $xy=0$ 取得最大相位幅度。反过来，由 $z,t$ 可求和 $s=x+y=z/t-1$ 及积 $xy=(s^2-r^2)/2$，所以这两个读数把中转点确定到交换 $x,y$ 为止。
 
-::: {.theorem #thm-ou-octant-ordered-trace title="有序三投影迹的 Bloch 公式" lean="D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch"}
-对任意 $u,v,w\in\mathbb R^3$，令 $P_u=(I+u\cdot\sigma)/2$，其中 $\sigma$ 为三个泡利矩阵。则
-$$
-\operatorname{tr}(P_uP_vP_w)=\frac{1+u\cdot v+v\cdot w+w\cdot u+i\,u\cdot(v\times w)}{4}.
-$$
-:::
-
-::: proof
-将三个矩阵代入乘积并取迹。实部含三个两两内积，虚部是依赖次序的标量三重积，各项共用因子 $1/4$。完整证明由 Lean 内核检查。
-:::
-
-`ARGUED` 对于单位向量 $u$，泡利矩阵关系给出 $(u\cdot\sigma)^2=I$。因此 $P_u$ 是厄米矩阵，满足 $P_u^2=P_u$ 且 $\operatorname{tr}(P_u)=1$。它的特征值属于 $\{0,1\}$ 且总和为一，所以它是秩一投影。
-
-`MODEL` 在 $e_1$ 处相干复合同一闭路的正、反向振幅，取相同振幅增益并匹配动力学相位。设 $a=c\operatorname{tr}(P_{e_1}P_wP_{e_2})$、$b=c\operatorname{tr}(P_{e_1}P_{e_2}P_w)$，其中 $c\ne0$ 是两臂共同的复增益。平衡差端口记录功率份额 $D=|a-b|^2/[2(|a|^2+|b|^2)]$。在自旋半几何相位为 $\pm\Omega/2$ 的模型中，它等于 $\sin^2(\Omega/2)=t^2/(1+t^2)$。
-
-`ARGUED` 令 $w=(x,y,z)$。上述有序迹的正、反向值分别为 $(1+x+y-iz)/4$ 与 $(1+x+y+iz)/4$。共同因子 $|c|^2$ 消去，得到 $D=z^2/[(1+x+y)^2+z^2]$。取 $w_0=(4/5,0,3/5)$ 与 $w_1=(12/25,16/25,3/5)$。两处 $1-\det G=1-z^2=16/25$，但相位斜率 $t$ 分别为 $1/3$ 和 $15/53$，暗端口概率分别为 $1/10$ 和 $225/3034$。因此在这一相干制备下，相同钟份额容许两种输运读数。
+用[有序三投影迹](appendix-a-native-transverse-probe-resolution.md#ou-octant-ordered-trace-experiment)可计算这两条等钟路线的暗端口概率。
 
 <a id="mirror-arc-octant-recover-two-leg-lengths"></a>
 
@@ -276,6 +262,10 @@ D^2=2(r^2+s^2)-2\left|r^2+s^2 z_1\overline{z_2}\right|.
 $$
 
 因为平方距离的交叉项是两向量内积乘一个自由相位后的实部，可把它调到该内积的绝对值。在 $r^2+s^2$ 固定时，绝对值的平方为 $(r^2+s^2)^2-r^2s^2|z_1-z_2|^2$，故 $r=s$ 唯一使最短距离最大。以 $r^2+s^2=2$ 为单位时，最优 $D=2/\sqrt{1105}$。于是对所有允许偏置和测量误差都保证辨认路线的条件，在最优分配下恰为 $\eta<1/\sqrt{1105}$。达到等号时，一对最近数据的中点可由两路同时解释。如果没有参考分量，即 $r=0$，两路扫出的圆完全重合。
+
+- <a id="mirror-arc-octant-fixed-clock-elliptic-density"></a> [在第一次有理重合的总用时上，干涉概率只有两种吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-fixed-clock-elliptic-density)
+- <a id="mirror-arc-octant-clock-inert-height"></a> [仅凭总角长，能排除哪些有理制备？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-clock-inert-height)
+- <a id="mirror-arc-octant-rational-clock-farey-density"></a> [有理八分球制备能把钟调得任意近，若要求精确命中，按分母统计又有多少？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-rational-clock-farey-density)
 
 <a id="mirror-s-arc-rational-clock-split"></a>
 
@@ -605,6 +595,7 @@ $$
 其中 $B$ 是折线的平均钟率，$D_{\max}$ 是直达路线的最大平均钟率。
 
 `CERT` 此例 $m\simeq0.18219494$、$S-h\simeq0.73000393$，折线的峰值动量大于 $0.45$。取 $w=1/10$ 得 $B\simeq0.99834079$，$D_{\max}\simeq0.98237534$。在这两种候选中，平均钟率读数的绝对误差严格小于 $(B-D_{\max})/2\simeq0.00798273$ 即能保证判别，等于此界时中间读数与两者均相容。如果只给两端固有时时戳的误差界 $\varepsilon$，而实验室定时准确，则平均钟率误差至多为 $\varepsilon/\Delta t$。此精度针对规定初态与严格终点同读的临界实验。
+
 ### D.5.13.1 四面体路径记录及其判别 {#mirror-tetrahedral-path-discrimination}
 
 从[四路见证](#mirror-native-four-path-phase-witness)出发，[三相位可见度阈值](#mirror-tetra-three-phase-threshold)和[可行混合](#mirror-tetra-native-mask-weights)刻画哪些标量相位制备可以重现这些记录。要在实验中区分制备，可把[单次通过](#mirror-tetra-single-use-distance)与[重复二元读出](#mirror-tetra-repeated-binary-readout)相比较。
@@ -636,6 +627,7 @@ $$
 <a id="mirror-tetra-repeated-binary-readout"></a>
 
 [一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
+
 
 ### D.5.13.2 观察窗与六拍输运 {#mirror-observer-window-and-six-beat-transport}
 
@@ -930,7 +922,9 @@ $$
 严格优势恰在 $0<k<32/49$ 出现，此时最优 $x$ 位于区间内部。例如取 $k=2/7$，两种经典分组都给 $110h$。量子比特给 $(20+135/\sqrt2)h$，同先验单次辨认率等于迹距离加一再除以二。窗外送达率改变的是终点还能利用哪一部分中途记录。
 
 - <a id="mirror-arc-clifford-path-sum-depends-on-route-measure"></a> [同一紧致环面上，等预算、共端点的弧是否唯一确定归一化路径和？](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#four-turn-phase-clifford-path-sum-depends-on-route-measure)
+
 - <a id="mirror-arc-all-diagonal-trigram-right-turn-reunions"></a> [四拍直角重逢在整个连续起点球上还允许哪些三爻？](appendix-g-native-population-clock-calibration.md#four-turn-gates-all-diagonal-trigram-right-turn-reunions)
+
 - <a id="mirror-arc-native-four-tick-fractran-address-trace"></a> [一次与两次转向的四拍重逢能否由一个整数 FRACTRAN 程序实际读出？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-four-tick-fractran-address-trace)
 
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [两条原生弧都保持相干，为什么合并记录后仍可能看不见条纹？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
@@ -970,23 +964,29 @@ $$
 **八分体闭路的水平输运端点，需要几条原生门指令才能复现？** 从旋量 $1$ 出发，按给定方向绕[八分体三角形](#mirror-octahedral-phase-readout) $m$ 圈。记该方向的返回旋量为 $\exp(im\pi/4)$，反向则取共轭。比较整条指令对这个输入的有符号旋量输出。由 §38.18 的六十四门轨道，在基点 $i$ 上方可达的旋量恰为 $\{1,i,-1,-i\}$。因此 $m$ 为奇数时无法用任意原生门字精确得到目标。$m$ 模八为零时最少需要零条，为二或六时需要一条，为四时需要两条。一条指令从 $1$ 可达的 23 个有符号单位包含 $\pm i$ 且缺少 $-1$；用两条则可到达 $-1$。
 
 `ARGUED` 即使整圈端点可以复现，单条边上的提升也受到距离限制。取正向短弧 $i\to j$，其从 $1$ 出发的水平终点为 $r=(1+k)/\sqrt2$。路径 $\exp(k\theta/2)$ 将 $i$ 共轭转到 $\cos\theta\,i+\sin\theta\,j$，且生成方向与霍普夫纤维垂直。对 24 个可达单位 $p$，其实四维内积为 $\langle p,r\rangle=(p_0+p_3)/\sqrt2\le1/\sqrt2$。坐标单位与半整数单位均满足此界，$p=(1+i+j+k)/2$ 取等且确实投影到 $j$。于是任何原生门字在这一个指定顶点处逼近规定水平旋量，最小球面角误差均为 $\pi/4$，最小弦距为 $\sqrt{2-\sqrt2}$。只记录基底方向 $j$ 时，这项误差完全消失。
+
 ## D.5.14 有符号旋量比较的原生参照 {#mirror-ou-native-signed-spinor-reference}
 
 [有符号旋量比较的原生参照](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-native-signed-reference)
+
 ### D.5.14.1 带标签卦门的旋子读出 {#mirror-labeled-gate-spinor-readout}
 
 [带标签卦门的旋子读出](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-labeled-gate-spinor)
+
 ## D.5.15 用三个标定标架恢复平方读数中的旋转 {#mirror-three-common-calibrations}
 
 [用三个标定标架恢复平方读数中的旋转](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-three-frame-calibration)
+
 ### D.5.15.1 恒等旋转附近的误差放大 {#mirror-common-frames-near-identity}
 
 [恒等旋转附近的误差放大](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-calibration-near-identity)
+
 ## D.5.16 用四项标量读数辨认门作用 {#mirror-four-projective-continuation-readings}
 
 [用四项标量读数辨认门作用](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-four-scalar-gate)
 
 [带时钟的矩形与观察者读数](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)。
+
 ## 本节实验所用的圆弧与门
 
 - <a id="mirror-arc-eight-octant-clock-metric"></a> [静止钟和八组符号方向的钟率，能否确定任意分段匀速路线的固有时？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric)
