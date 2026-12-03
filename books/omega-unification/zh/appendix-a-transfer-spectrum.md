@@ -187,7 +187,11 @@ $$
 
 `ARGUED` 在上述五站上取任意严格正权，独立双抽整拍律 $\eta$ 的支撑就是 $S$。若两个独立半拍共用圆周概率律 $\nu$，其支撑 $B$ 满足 $\operatorname{supp}(\nu*\nu)=BB$。当 $BB\subseteq S$ 时，任取不同的 $b,c\in B$，三点 $b^2,bc,c^2$ 由证书中的中点分类得 $bc=1$。固定 $b$ 可知 $B$ 至多有两点，$BB$ 至多有三点，故不可能等于 $S$。令 $m=\min_{s\in S}\eta(\{s\})$。用上面证书的两个角距下界，考察半径 $1/2000$ 的支撑窗口。若 $\rho=\nu*\nu$ 的窗外质量小于 $(m/128)^2$，用证书的中点间隙可将质量至少为 $m/128$ 的半拍弧的中心校到集合 $B$，使 $BB\subseteq S$。至多三个窗能收到两条这些半拍弧的乘积。其余至少一窗的 $\rho$ 质量至多为 $m/2$。窗外质量至少为 $(m/128)^2$ 时，这部分质量须从 $S$ 搬运至少 $1/2000$ 弧度。一窗质量至多为 $m/2$ 时，至少 $m/2$ 的质量须从该窗中心搬运至窗外。以短弧距离为搬运代价，因此 $W_1(\eta,\nu*\nu)\ge m^2/32768000$，适用于圆周上的任意半拍概率律。[支撑证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337781438) · [窗内外质量与搬运证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338096329)
 
-带等待的指针在整拍满足链路反射正性。采用同一组标定权重和 $h=1/2$ 时，一个十次非负三角多项式在谱半拍下取负值。第三谐波的两拍相关区分指定的隐藏站点重抽模型与独立整拍。若同一个固定 Haar 指针在前十个正谐波上同时复现 $K$ 的一拍自相关与 $K^2$ 的两拍自相关，则可排除平稳、强连续、可逆的隐藏马尔可夫半群实现。[转移、证书与隐藏站点](appendix-g-native-population-clock-calibration.md#ou-calibrated-station-clock-waiting)
+`MODEL / ARGUED` 以概率 $0<h<1$ 等待，其余时候独立双抽，整拍转移 $K$ 的谐波乘子 $\kappa_n=h+(1-h)|M_n|^2$ 均为正，故带等待的指针在整拍满足链路反射正性。`CERT / ARGUED` 采用同一组标定权重和 $h=1/2$ 时，一个十次非负三角多项式 $f$ 在谱半拍下取负值 $(K^{1/2}f)(1)<-0.51$。次数至多九的非负三角多项式在谱半拍下处处非负，故十次为最低次数。[谱半拍矩阵与十次见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
+
+`MODEL / ARGUED` 指定的隐藏站点重抽模型与独立整拍有相同的一拍可见转移。`CERT` 第三谐波的两拍相关区分这两种制备，分别约为 $0.611488$ 和 $0.549069$。[两种制备和第三谐波区间](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333760562)
+
+`ARGUED` 若同一个固定 Haar 指针在前十个正谐波上同时复现独立整拍的一拍自相关 $\kappa_n$ 与两拍自相关 $\kappa_n^2$，则可排除平稳、强连续、可逆的隐藏马尔可夫半群实现。[转移、证书与隐藏站点](appendix-g-native-population-clock-calibration.md#ou-calibrated-station-clock-waiting)
 
 `MODEL` 每段真实用时内只串接完整闭路。固定太极上臂的一个端点作为共同基点。每圈由此出发，沿余纬 $\pi/4$ 的小圆子弧去程，沿较短大圆返回同一端点，也可反走或等待。圆底半径为 $r>0$，采用标准 Hopf 联络，圆底速率至多为 $v>0$。记经度半跨度 $d$ 的一圈往返总长为 $L(d)$、相位大小为 $\Phi(d)$。[子弧与较短大圆回程的几何](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess-details)
 
