@@ -197,6 +197,33 @@ For a positive exponent and an integer count cap $Q$, even adaptive choices amon
 
 If an instrument accepts only prime counts, choose a target $Q$ at least as large as a fixed positive power of $1/\epsilon$ to keep the absolute-noise logarithmic ratio bounded. Conditional on the classical Riemann hypothesis, the [prime-interval estimate](#ou-observed-clock-adapted-repeat-counts) gives a prime in $[Q,Q+C\sqrt Q\log^2 Q]$, a relative excess of order at most $Q^{-1/2}\log^2 Q$. The condition supplies the prime selection. The rate estimate holds for every integer count.
 
+## How does the same count affect the total calibration error? {#ou-observed-clock-single-count-calibration}
+
+`ARGUED`. Keep the single repeat count $q$ and put $\delta=\epsilon q^{-b}$. The worst uniform error for $H$ is $\Theta(T^{-1-\alpha}+S)$, where
+$$
+S=\sum_{j\ge0}\min\{\delta q^{j(1-b)},q^{-j\alpha}\}.
+$$
+The constants are uniform in $q\ge2$. Complete data have no budget term. The sum compares report error at each scale with the regularity bound at the origin. For $b>1$, $S$ is comparable to $\delta$. At $b=1$, it is comparable to $\delta(1+\log(1/\delta)/\log q)$, with value zero at zero noise. For $b<1$, it is comparable to
+$$
+\inf_{k\ge1}\bigl(\delta q^{(k-1)(1-b)}+q^{-k\alpha}\bigr).
+$$
+The terms grow geometrically before the crossover and decay geometrically after it. Splitting at any candidate scale bounds each part of the sum by a multiple of its largest term. Splitting at the crossover gives the matching order.
+
+For the upper bound, use the single-count grid in the scaled raw coordinate with bottom time $\tau=T^{-(1+\alpha)/\alpha}$. Since $E_q(0)=E_q'(0)=0$ and the derivative has a uniform Hölder bound, $|E_q(t)|\le Ct^{1+\alpha}$. With the grid estimate, for $\tau\le t\le d=1-C(\delta+T^{-1})$ this yields
+$$
+|E_q(t)|\le C\!\left[\min\{\delta t^b,t^{1+\alpha}\}
+                     +T^{-1-\alpha}t^{1+\alpha/2}\right].
+$$
+Put $B=G'(0)$. Expand $G(t)-Bt$ along $t/q^j$, with weight $q^j$ at level $j$. The noise and regularity terms sum to at most $CS$, and the grid errors form a geometric series. Below the cutoff the final rescaled Taylor remainder is at most $Ct\tau^\alpha=O(T^{-1-\alpha})$. Complete data allow the expansion all the way to zero. Set $\ell=1-d$. A second difference at $1,1-\ell,1-2\ell$ controls $1-B$, and interpolation covers the saturation end. The extra remainder $O(\ell^{1+\alpha})$ fits within $\delta+T^{-1-\alpha}$. Bounded budgets use the uniform range of the calibration.
+
+For the lower bound, place defects around $t_j=(3/4)q^{-j}$. Take fixed $0<\eta<1/16$ and smooth nonnegative $\psi$ supported in $(-1,1)$ with central value one. Write $a_j=\min(\delta t_j^b,t_j^{1+\alpha})$. Choose $N$ so the first $N+1$ terms of $S$ contribute at least half its mass. Define
+$$
+E_0(t)=c\sum_{j=0}^N a_j\psi\!\left(\frac{t-t_j}{\eta t_j}\right),
+\qquad
+g(t)=\sum_{\ell\ge0}q^\ell E_0(t/q^\ell).
+$$
+The supports are disjoint and avoid all $q^{-\ell}$. Since $E_0$ vanishes near zero, the second sum is uniformly finite. Differentiating the bumps gives $|E_0'|\le Cct^\alpha$ and $|E_0''|\le Cct^{\alpha-1}$ for positive $t$. Use the second derivative for nearby points and the first derivative for distant points to get $[E_0']_\alpha\le Cc$. Scaling multiplies the derivative seminorm by $q^{-\ell\alpha}$, so $y+g(y)$ satisfies the prior. Saturation thresholds agree, and the uncut defect $E_0(qy)$ is at most $Cc\epsilon y^b$. Small fixed $c$ permits midpoint data. At $3/4$ the separation is $c\sum_{j=0}^N q^j a_j$, of order $S$. For finite queries the gap perturbation fixing every queried input and output supplies the other lower bound.
+
 ## How does a larger library of repeat counts affect calibration error? {#ou-observed-clock-repeat-library}
 
 `ARGUED`. In addition to doubling, observe fixed maps $D_{m_i}$ with $i=1,\ldots,d$ and $m_i\ge2$. Keep the normalization and strict bi-Lipschitz bounds. Write $\omega_i=\log_2 m_i\bmod1$ and $\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$. For small positive noise $\epsilon$ put

@@ -197,6 +197,33 @@ $$
 
 若仪器只接收素数段数，在绝对误差下，令目标段数 $Q$ 至少为 $1/\epsilon$ 的某个固定正幂，就能使对数比值有界。以经典黎曼猜想给出的[素数区间估计](#ou-observed-clock-adapted-repeat-counts)为条件，可在 $[Q,Q+C\sqrt Q\log^2 Q]$ 选取素数段数，超出目标的相对量为 $O(Q^{-1/2}\log^2 Q)$。该条件用于选素数段数，时率误差界对所有整数段数成立。
 
+## 同一个段数怎样改变总时标定的误差？ {#ou-observed-clock-single-count-calibration}
+
+`ARGUED`。保持单一复合段数 $q$，仍记 $\delta=\epsilon q^{-b}$。对 $H$ 本身的最坏均匀误差为 $\Theta(T^{-1-\alpha}+S)$，其中
+$$
+S=\sum_{j\ge0}\min\{\delta q^{j(1-b)},q^{-j\alpha}\}.
+$$
+常数对 $q\ge2$ 一致，完整读数不含预算项。和式比较每个尺度的读数误差与原点处的正则性界。$b>1$ 时 $S$ 与 $\delta$ 同阶。$b=1$ 时 $S$ 与 $\delta(1+\log(1/\delta)/\log q)$ 同阶，零噪声取零。$b<1$ 时 $S$ 与
+$$
+\inf_{k\ge1}\bigl(\delta q^{(k-1)(1-b)}+q^{-k\alpha}\bigr)
+$$
+同阶。交界前一列几何增长，交界后另一列几何衰减。任选切分点可用两边的最大项控制整段和式，在实际交界切分即得匹配量级。
+
+上界在缩放原始坐标中沿用单段数的分带估计，底部改取 $\tau=T^{-(1+\alpha)/\alpha}$。由 $E_q(0)=E_q'(0)=0$ 与统一的 Hölder 界，始终有 $|E_q(t)|\le Ct^{1+\alpha}$。将它与网格界合并，在 $\tau\le t\le d=1-C(\delta+T^{-1})$ 得
+$$
+|E_q(t)|\le C\!\left[\min\{\delta t^b,t^{1+\alpha}\}
+                     +T^{-1-\alpha}t^{1+\alpha/2}\right].
+$$
+令 $B=G'(0)$。把 $G(t)-Bt$ 沿 $t/q^j$ 逐级展开，每级放大 $q^j$。噪声与正则性项相加至多为 $CS$，网格项作几何求和。越过底部后，最后的放大 Taylor 余项至多为 $Ct\tau^\alpha=O(T^{-1-\alpha})$。完整读数可直接追溯到零。用 $1,1-\ell,1-2\ell$ 处的二阶差分控制 $1-B$，其中 $\ell=1-d$，再用插值补上饱和端。额外余项为 $O(\ell^{1+\alpha})$，可计入 $\delta+T^{-1-\alpha}$。预算有界时直接用标定的统一范围。
+
+下界把尺度缺差布置在 $t_j=(3/4)q^{-j}$ 处。取固定 $0<\eta<1/16$ 和支撑在 $(-1,1)$、中心值为一的非负光滑函数 $\psi$。记 $a_j=\min(\delta t_j^b,t_j^{1+\alpha})$。取 $N$ 使 $S$ 的前 $N+1$ 项至少贡献一半，设
+$$
+E_0(t)=c\sum_{j=0}^N a_j\psi\!\left(\frac{t-t_j}{\eta t_j}\right),
+\qquad
+g(t)=\sum_{\ell\ge0}q^\ell E_0(t/q^\ell).
+$$
+各支撑互离且避开所有 $q^{-\ell}$。$E_0$ 在零的邻域为零，故后一和式在整个区间上一致有限。逐支撑微分得 $|E_0'|\le Cct^\alpha$ 和 $|E_0''|\le Cct^{\alpha-1}$。近点对用二阶导数界，远点对用一阶导数界，即得 $[E_0']_\alpha\le Cc$。缩放后导数半范数乘以 $q^{-\ell\alpha}$，故 $y+g(y)$ 满足先验。两个饱和阈值重合，未截断缺差 $E_0(qy)$ 至多为 $Cc\epsilon y^b$，所以小的固定 $c$ 允许中点读数。$g(3/4)$ 等于 $c\sum_{j=0}^N q^j a_j$，达到 $S$ 的量级。有限查询的另一项来自固定所有查询输入和输出的间隙凸起。
+
 ## 增加若干复合段数后，怎样估计标定误差？ {#ou-observed-clock-repeat-library}
 
 `ARGUED`。除倍增外，固定观测 $D_{m_i}$，$i=1,\ldots,d$，其中各 $m_i\ge2$。保留归一化和严格的双 Lipschitz 上下界。写 $\omega_i=\log_2 m_i\bmod1$、$\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$。对小的正噪声 $\epsilon$，定义
