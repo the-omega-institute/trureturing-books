@@ -238,4 +238,102 @@ $$
  =-\frac{5955223737}{2000000000}>-\frac{149}{50}>-\frac{121}{40}.
 $$
 
-This gives the stated mixed floor on precisely this five-sector subspace. The other $1019$ phase sectors and all their couplings remain uncontrolled; a basis vector with $s=3$ is orthogonal to $\mathcal S_5$. The original continuous tail floor, complete residual Gram acceptance, and the $17/2$ Schur gap with its finite-rank correction remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged: general Dedekind, Hecke, and Artin GRH and zero simplicity retain their separate outstanding proof obligations. An independent complete human-readable proof remains a separate objective.
+This establishes the complete mixed floor on precisely this five-sector subspace. A basis vector with $s=3$, however, is still orthogonal to $\mathcal S_5$. We next add the two adjacent sectors and control these new directions first at carriers where Gamma growth can pay the complete arithmetic cost.
+
+## A high-carrier lower bound for seven sectors
+
+Keep the same $N,M,h,T$, original interval and zero extension at both endpoints, and take $S_7=\{-3,-2,-1,0,1,2,3\}$. Every nonzero signed carrier still has an independent seven-sector envelope. Use the same $W,D_0,C_b,K_b,H_b$, now indexed by the larger sector set. Every cross-sector entry remains, and $0\preceq C_b\preceq I$ gives
+
+$$
+\|K_b\|\le\frac7M+2\sin\frac{3\pi}M
+ <\frac{181}{7168}.
+$$
+
+**Quadratic angular covering error.** For arbitrary finite matrices $A,K$ and a positive integer $J$, put $H(\theta)=A-e^{i\theta}K$ and $\theta_j=2\pi j/J$. Then
+
+$$
+\max_\theta\|H(\theta)\|
+ \le\max_{0\le j<J}\|H(\theta_j)\|
+   +\|K\|\left(1-\cos\frac\pi J\right)
+ \le\max_{0\le j<J}\|H(\theta_j)\|
+   +\frac{\|K\|\pi^2}{2J^2}.
+$$
+
+To prove this, take a global maximizing angle $\theta_*$ and denote the maximum by $F$. If $F=0$ the claim holds; otherwise choose a unit vector $x$ with $\|H(\theta_*)x\|=F$ and set $y=H(\theta_*)x/F$. The scalar function $f(\theta)=\operatorname{Re}\langle y,H(\theta)x\rangle$ is everywhere at most $F$ and equals $F$ at $\theta_*$. With $a=\langle y,Ax\rangle$ and $b=\langle y,Kx\rangle$, it is $f(\theta)=\operatorname{Re}(a-e^{i\theta}b)$. If $b=0$ it is constant; otherwise its maximum satisfies $e^{i\theta_*}b=-|b|$, giving
+
+$$
+f(\theta_*+\delta)=F-|b|(1-\cos\delta).
+$$
+
+Choose a nearest grid point at circular distance at most $\pi/J$. The inequalities $|b|\le\|K\|$, $f(\theta_j)\le\|H(\theta_j)\|$ and $1-\cos\delta\le\delta^2/2$ prove both bounds. No differentiability of the spectral norm or simplicity of its largest singular value is required.
+
+The [complete seven-sector sources and exact receipts](https://gist.github.com/AlyciaBHZ/2e4fbed72b73b8e355523d6635d0e72e/5acc10ea7f064f741eb548dace578dcfef3fbc9f) verify all seven strictly positive LDL pivots of
+
+$$
+\left(\frac{23}{1000}\right)^2I
+ -H_b(e^{2\pi ij/8})^*H_b(e^{2\pi ij/8})
+$$
+
+for every $b=0,\ldots,1023$ and $j=0,\ldots,7$. There are $8192$ matrices and $57344$ strict pivots; elimination retains all $21$ cross-sector pairs. The interval scale is $10^{40}$, using the same Machin formula, cosine enclosures and interval reciprocals with positive denominators as above. No numerical eigenvalue enters acceptance. Apply the quadratic covering bound with $A=D_0+K_b$, $K=K_b$ and $J=8$ to obtain
+
+$$
+\kappa_7:=\sup_d\|B_d-B_{d+1}\|
+ <\frac{23}{1000}+\frac{181}{7168}\frac{(22/(7\cdot8))^2}{2}
+ =\frac{35050969}{1404928000}<\frac1{40}.
+$$
+
+The full bilateral symbol is again compressed orthogonally to the original $N$ envelope cells, retaining both outer endpoints and the carry at $b=M-1$. Independent exact arithmetic in $\mathbb Q(\sqrt2,i)$ checks $11025$ direct finite-overlap entries, including $9800$ endpoint entries and $1323$ carry entries. These finite checks support the programs; the derivation above supplies the general compression identity.
+
+The signed Cauchy-kernel estimate is independent of the envelope-factor dimension. The finite resolvent, reflection factorization and Hilbert-matrix bound above therefore apply to seven sectors and give
+
+$$
+\begin{aligned}
+\|G_J-D_J\|&<\varepsilon_7
+ :=\frac1{40}\left(\frac{44}7+\frac3{1024000}\right)
+ =\frac{45056021}{286720000}<\frac4{25},\\
+\|V_{\mathrm{off}\ p}\|&<\eta_7:=\frac{97}{40},\\
+\varepsilon_7/2+\eta_7&=\frac{1435648021}{573440000}.
+\end{aligned}
+$$
+
+The first line holds for every Gamma prefix and every finite subset of Gamma indices; $D_J$ must use the same indices as $G_J$. It is uniform over finite signed carrier sets, retaining both carrier signs, all cross-sector terms and the complete Gamma tail. The arithmetic bound still includes all $322$ signed terms and the three primitive corrections. Independent exact checks also cover $2205$ finite resolvent entries, $441$ twisted-symbol entries and three signed quadratic factorizations.
+
+Let $\mathcal S_{7,H}$ be the closed span of seven-sector basis vectors using only $|p|\ge27000$. The positive partial Gamma forms increase to their limit, with a uniformly bounded error against their corresponding partial diagonals. Hence the exact restricted domain is
+
+$$
+\mathcal S_{7,H}\cap\operatorname{Dom}\mathfrak g
+ =\left\{\sum_{|p|\ge27000}c_p:
+   \sum_{|p|\ge27000}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
+$$
+
+Finite carrier sums are a form core: both the weighted diagonal tail and the bounded error tail tend to zero. Mere $L^2$ convergence is not substituted for form convergence. The same $L_p$ defined by the positive logarithmic series above gives
+
+$$
+\begin{aligned}
+L_{27000}&=\frac{6214780751}{125000000},\\
+\tau_0(|p|T)/2-\|V^{pp}\|
+ &>\frac{L_{27000}}2-\frac{1269}{50}
+ =-\frac{130219249}{250000000},\qquad |p|\ge27000.
+\end{aligned}
+$$
+
+Thus, for every nonzero $f\in\mathcal S_{7,H}\cap\operatorname{Dom}\mathfrak g$, the complete mixed form satisfies
+
+$$
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+ >-\frac{130219249}{250000000}
+   -\frac{1435648021}{573440000}
+ =-\frac{5419811642457}{1792000000000}
+ >-\frac{121}{40}.
+$$
+
+The final strict margin is $988357543/1792000000000$. This proves the complete high-carrier subspace bound for seven sectors. To cover every nonzero seven-sector carrier, it would additionally suffice to certify, individually,
+
+$$
+L_p/2-\|V^{pp}\|>-\frac{130219249}{250000000},
+\qquad 1\le p\le26999.
+$$
+
+These $3584$-dimensional matching-block lower bounds remain uncertified; the smaller five-sector compression receipts cannot certify them. Conjugation symmetry of the balanced sectors still reduces negative carriers to positive ones. The other $1017$ phase sectors, original continuous tail floor, complete residual Gram acceptance, and the $17/2$ Schur gap with its finite-rank correction also remain unresolved.
+
+All results above are manual derivations (`ARGUED`). The reference baseline remains the $76{,}149$-line compact Dirichlet GRH proof (November 25, 2026) and the [Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). Classical RH and Dirichlet GRH have existing frozen Lean proofs; general Dedekind, Hecke and Artin GRH, zero simplicity and an independent complete human-readable proof retain their separate outstanding obligations.
