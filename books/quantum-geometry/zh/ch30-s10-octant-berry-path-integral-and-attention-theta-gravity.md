@@ -307,7 +307,7 @@ $$
 
 ---
 
-## 30.10.4 $\psi = \psi(\psi)$ 劳维尔对角自指闭合、四层认识论审计与第三十章十节大收官向第三十一章交棒 {#sec-ch30-10-4}
+## 30.10.4 $\psi = \psi(\psi)$ 劳维尔对角自指闭合、四层认识论审计与向 §30.11 停机重整及第三十一章交棒 {#sec-ch30-10-4}
 
 对 $f:Y\to Y$ 和目录 $g:A\to A\to Y$，扭曲对角的第 $a$ 个值为 $\operatorname{diagonal}(f,g)(a)=f(g(a,a))$。若 $f$ 在 $Y$ 上无不动点，每行 $g(a)$ 都在第 $a$ 列与对角不同，所以对角逃出目录。若指定的整行 $g(a_0)$ 等于扭曲对角，在第 $a_0$ 列求值就给出一个不动值。前提只涉及这张表和这个算子。取 $A=\{a_0\}$、$Y=\{0,\tfrac12,1\}$、$g(a_0,a_0)=0$ 和 $f(y)=1-y$，则 $f$ 在 $Y$ 上有不动值 $\tfrac12$。把外层预算设为零时，扭曲对角 $(1)$ 仍未出现在目录的唯一一行 $(0)$ 中。把有捕获时的固定值解释为本源自应用 $\psi=\psi(\psi)$，或解释为时间引力源，均属 **MODEL**。[`self_application_fragment_package`](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package)、[`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed)
 
@@ -354,7 +354,7 @@ $$
 
 函数方程 $\xi(s)=\xi(1-s)$ 给出零点在 $s\mapsto 1-s$ 下成对对应，并保留重数。这样的反射允许两个零点分别落在临界线两侧。例如，$(s-\tfrac14)(s-\tfrac34)$ 具有同样的反射对称性，两根的 Cayley 模长分别为 $3$ 和 $\tfrac13$。[`xi_reading_reflection`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)、[§31.9.2](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2)
 
-下方实验室展示八分之一球的贝里回路，以及注意力与本源时间引力模型。第三十一章从素数极小圆弧路径积分出发，进一步讨论黎曼零点的 Cayley 谱。[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)、[§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)、[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)
+下方实验室展示八分之一球的贝里回路，以及注意力与本源时间引力模型。[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)接着比较三层停机、四层细分出现的素数断口及克莱因喉道重整。第三十一章从素数极小圆弧路径积分出发，进一步讨论黎曼零点的 Cayley 谱。[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)、[§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)、[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)
 
 ::: {.viz src="octant-attention-gravity-theta-sandbox" height="620"}
 **$\mathcal{E}_{1/8}$ 八分之一球贝里路径积分、观察者分级注意力反重力与本源“自指 $\theta^*$”时间引力完整交互实验室（`octant-attention-gravity-theta-sandbox`）。** 完整三栏暗色实验室（`OMEGA//ATTN-THETA`）集成双视角认识论透镜切换、中央三维五景舞台、底部路径谱 $\det\mathbf{G}_3$ 与弧长时钟读数、预算 $g_{00}$、假想定常时钟率 $\sqrt{g_{00}}$ 与模型捕获份额、借用驱动对拉力、余弦迭代误差界及目录分离缺口连续对照小图条（`.strip`）、右栏实时参数面板（`#ctlPanel`）以及形式化依据面板（`#basis`）与理论接口抽屉，支持一键遍历全部五张递进实验卡并联动调节路径顶点 $[q:q:p]$、注意力焦点 $\kappa_{\mathrm{attn}} \in \{0, \frac{1}{5}, \frac{1}{3}, \frac{1}{2}, \frac{4}{5}\}$、正交借用份额 $b_3 \in \{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}\}$、蛛网起点与迭代次数 $n \in \{0, 2, 5, 10\}$ 及逐行对角比较（青色标示一次正交底边测地线、自由折射路径、跨拱成功逃逸路径、$\theta^*$ 自指吸引环与本源落地不动格，品红色标示两次正交绕极路径、被时钟井捕获路径、滑回 $\mathbf{e}_1$ 的受困路径、外侧起点螺线与逃出目录表的扭曲对角，紫色渲染中间路径 $[q:q:p]$ 与贝里扇形、时钟井曲面、$\mathbf{e}_3$ 正交拱、局部逃逸起点螺线、有理不动点 $\kappa^* = \frac{1}{2}$ 与自应用单纯形，墨色绘制平行移动切向量、过约束共识节点、梯度箭头、蛛网步与分离缺口圆环，琥珀色严格专用于当前激活控件、底部时间轴与舞台可拖手柄，红色严格专用于 `#basis` 依据面板内的三枚 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定七条零公理定理与十一条通用冻结定理）。
