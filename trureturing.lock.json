@@ -1763,6 +1763,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.kernel_even_unique_root": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridAsymptotic.kernel_even_unique_root",
+      "kind": "theorem",
+      "statement_id": "sha256:101a57521c64edfa3cd1252eb9a6930d18575598113ffb0a498ff99f42fab094",
+      "line": 847,
+      "signature": "theorem kernel_even_unique_root (n : ℕ) (hn : Even n) (hnPos : 0 < n) : ∃! b : ℝ, b ∈ Ioo 0 1 ∧ iteratedDeriv n D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.kernel b = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridAsymptotic.threshold_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:101a57521c64edfa3cd1252eb9a6930d18575598113ffb0a498ff99f42fab094",
+      "line": 886,
+      "signature": "theorem threshold_asymptotic : Tendsto (fun n : ℕ => (n : ℝ) * (threshold n - 1 / 2) - (5 / 8 : ℝ) * Real.log n) (atTop ⊓ 𝓟 {n : ℕ | Even n}) (𝓝 (Real.log (16 * Real.sqrt (2 * Real.pi)) / 4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanOddLastDepth.singular_grid_ending_at_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddLastDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddLastDepth.singular_grid_ending_at_iff",

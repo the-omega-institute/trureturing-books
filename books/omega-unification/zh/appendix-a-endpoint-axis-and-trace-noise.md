@@ -174,6 +174,128 @@ $$
 
 故在这里指定的无噪自旋信道实验中，每对独立刷新共同标架时，固定错误率的最优预算为 $\Theta(\gamma^8)$ 对，每对两次普通调用。源段落可执行相对闭环时读到的同一个 $\sin^2\delta$，现在由两次前向调用的单态比较读出。几何与 RH 提供路线及标定；提供相干量子比特、辅助系统和单态测量属于这里另列的读出模型，不由几何提升或 RH 自动构成，也不据此断言 TFT 或 $\Omega$-FRACTRAN 控制器可原生实现任意连续输运。
 
+## 共同标架寿命与普通调用预算 {#ou-body-shared-frame-lifetime}
+
+`MODEL / ARGUED` 同一个隐藏标架若能保持多对调用，可以把每条路线的小旋转先累积，再比较两个输运。对上节同标量、同共轭类的 $U,V$，下面给出这种收益的匹配上下界。它沿用[标架保持时间](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-frame-memory)中的分块思路，但信息来自两条路线的相对方向，适用于此处各自 Haar 平均完全相同的路线。以下是模型内的手工证明。
+
+固定 $0<c_0\le2$，设 $-1\le\kappa\le1-c_0$，$a>0$ 充分小，并置 $\theta=\arcsin a$，故 $U=\exp(\mathrm i\theta\sigma_u)$、$V=\exp(\mathrm i\theta\sigma_v)$。沿用上节等先验假设：参照总为 $U$，待测在 $h=0$ 时为 $U$，在 $h=1$ 时为 $V$。几何数据已知至一个共同隐藏标架。
+
+给定整数 $m\ge1$，实验者在首次调用前选定一个确定性日程，将 $N$ 次普通调用分为相邻的块，长度满足
+
+$$
+1\le L_j\le2m,\qquad \sum_jL_j=N.
+$$
+
+每块开始时独立抽取一个均匀 Haar 标架 $G_j\in SU(2)$，独立于假设及全部入块存储；该块所有调用都用同一个共轭，且没有与标架相关的旁信息。时间顺序固定，每个调用槽的参照或待测标签可由此前经典记录选择。允许任意辅助系统、跨块量子存储和与假设无关的完全正保迹处理，包括保存全部结果的仪器与反馈；不提供逆路线、受控路线、相干路线选择或相干调用顺序。每次参照或待测调用都计一，提前停止的策略可在余下槽中用不再读取的辅助比特补齐。
+
+这里 $m$ 是一个共同标架最多容纳的调用对数，即最多 $2m$ 次调用；它不是量子存储容量或物理时间。块长由实验者预先选择，不随观测结果调整。这是可选择块长的寿命上限模型；若实际重置由外界任意安排，单凭同一个上限不能保证下述上界。
+
+令 $N_\epsilon^*(a,m,\kappa)$ 为在这些日程与策略中，达到等先验平均错误率至多固定 $0<\epsilon<1/2$ 的最小最坏情况总调用数。则一致于所有整数 $m\ge1$ 及上述 $\kappa$，有
+
+$$
+N_\epsilon^*(a,m,\kappa)
+=\Theta_{\epsilon,c_0}\!\left(\max\left\{a^{-1},\frac1{ma^2}\right\}\right)
+\qquad(a\downarrow0).
+$$
+
+::: proof
+先证明对任意允许策略的下界。固定实际的 $a,u,v$ 和全部处理规则，包括依赖已知 $a$ 的规则，再把每次调用的角度替换为变量 $t$。对单位向量 $n$，记
+
+$$
+\mathcal C_n(t)(X)=e^{\mathrm i t\sigma_n}Xe^{-\mathrm i t\sigma_n},\qquad
+\mathcal L_n(X)=\mathrm i[\sigma_n,X].
+$$
+
+由于 $\|\sigma_n\|=1$，稳定迹范数满足 $\|\mathcal L_n\|_\diamond\le2$，从而 $\|\mathcal C_n'(t)\|_\diamond\le2$、$\|\mathcal C_n''(t)\|_\diamond\le4$；每个实数 $t$ 处的 $\mathcal C_n(t)$ 都是完全正保迹映射。经典标签选择在已退相干的记录寄存器上逐块作用，并保留该记录。块对角矩阵的迹范数相加，故这些导数界对标签条件调用仍成立，包括任意辅助寄存器；必要的经典退相干本身范数为一。这没有提供对路线的相干控制。
+
+先固定完整的隐藏标架序列。每次待测调用的两个假设信道各距恒等信道至多 $2\theta$，故彼此菱形范数距离至多 $4\theta$；参照调用相同。将整个过程逐调用替换，前缀存储任意，后续处理收缩迹距，得到最终两态的半迹距 $D=\|\rho_1-\rho_0\|_1/2\le2N\theta$。对标架平均仍保留此界，故即使标架保持整个日程，也需要 $\Omega_\epsilon(a^{-1})$ 次调用。
+
+再看一个长度为 $L$ 的新块。记 $T_{h,G}(t)$ 为含全部中间处理和经典记录的块信道，$\chi\in SO(3)$ 为 $G$ 的像。在 $t=0$ 处所有调用均为恒等，所以 $T_{h,G}(0)$ 是一个共同的、不依赖 $G$ 的信道。乘积的一阶导数每项只含一个生成元，其余调用为恒等。Haar 均匀性给出
+
+$$
+\mathbb E_G\sigma_{\chi u}=\mathbb E_G\sigma_{\chi v}=0,
+\qquad \mathbb E_G T_{h,G}'(0)=0.
+$$
+
+第一式对每个经典标签分别成立；夹在生成元两侧的固定处理不依赖 $G$，故第二式成立。块内早先结果对以后标签的影响已经包含在这些完全正保迹映射中，不能另对某个块内结果条件化后再假定标架均匀。二阶乘积导数包含 $L$ 个二阶项和 $L(L-1)$ 个有序的一阶配对项，因而对任意辅助输入一致有
+
+$$
+\|T_{h,G}''(t)\|_\diamond
+\le4L+4L(L-1)=4L^2.
+$$
+
+此界也允许在 Haar 平均下逐项求导。令 $\overline T_h(t)=\mathbb E_GT_{h,G}(t)$。在零点展开的积分余项给出
+
+$$
+\begin{aligned}
+\|\overline T_h(\theta)-\overline T_h(0)\|_\diamond
+&\le\int_0^\theta4L^2(\theta-t)\,dt=2L^2\theta^2,\\
+\|\overline T_1(\theta)-\overline T_0(\theta)\|_\diamond
+&\le4L^2\theta^2.
+\end{aligned}
+$$
+
+块长和边界预先固定，新标架独立于入块存储，故可把整个策略写成这些平均块信道的复合，存储与反馈全部保留。逐块替换并用后续信道的收缩性，得到
+
+$$
+D\le2\theta^2\sum_jL_j^2\le4mN\theta^2.
+$$
+
+这一步不要求各块的输入态或输出记录独立。充分小的 $a$ 满足 $a\le\theta\le2a$。两种下界合起来给出 $D\le\min\{1,4Na,16mNa^2\}$；风险至多 $\epsilon$ 必须有 $D\ge1-2\epsilon$，于是得到所需的最大值下界。二阶估计对所有块长都成立，不需要额外假设 $ma\le1$。
+
+为达到同阶上界，固定 $c=\pi/8$，取
+
+$$
+k=\min\{m,\lfloor c/a\rfloor\}.
+$$
+
+充分小的 $a$ 使 $k\ge1$ 且 $k\theta\le\pi/4$。每个长 $2k$ 的块制备一对单态，先让一半连续经过 $k$ 次参照，再让另一半连续经过 $k$ 次待测，最后测量是否仍为单态。整个日程只有定序的前向调用。在 $h=0$ 时，$U_G^k\otimes U_G^k$ 保持单态，其中 $U_G=GUG^\dagger$。在 $h=1$ 时，单态振幅为
+
+$$
+s_k=\tfrac12\operatorname{tr}((U^k)^\dagger V^k)
+=\cos^2(k\theta)+\kappa\sin^2(k\theta).
+$$
+
+因此非单态概率在两个假设下分别为零和
+
+$$
+\begin{aligned}
+p_k&=1-s_k^2\\
+&=(1-\kappa)\sin^2(k\theta)
+\left[2-(1-\kappa)\sin^2(k\theta)\right]
+\asymp_{c_0}(ka)^2.
+\end{aligned}
+$$
+
+确切地，$\sin^2(k\theta)\le1/2$，故方括号位于 $[1,2]$；再用 $c_0\le1-\kappa\le2$ 及 $2x/\pi\le\sin x\le x$（$0\le x\le\pi/4$）得到一致可比性，包括 $\kappa=-1$。概率不依赖隐藏标架。独立块重复 $J=\lceil\log(1/(2\epsilon))/p_k\rceil$ 次，只要出现非单态就判 $h=1$，否则判 $h=0$，风险为 $(1-p_k)^J/2\le\epsilon$。由于 $p_k\le1$，总调用数满足
+
+$$
+2kJ=O_{\epsilon,c_0}\!\left(\frac1{ka^2}\right)
+=O_{\epsilon,c_0}\!\left(\max\left\{a^{-1},\frac1{ma^2}\right\}\right),
+$$
+
+其中 $k\asymp\min\{m,a^{-1}\}$ 的常数独立于 $m$。这完成上下界证明。
+:::
+
+在[实际腰部同报分支](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)，经典 RH 输入及源段落的 Cayley 标定仍是前提；它们给出
+
+$$
+a(\gamma)=\frac{\sqrt2}{384}\gamma^{-4}+O(\gamma^{-6}),\qquad
+\kappa(\gamma)\longrightarrow0.
+$$
+
+因此对充分大的正零点纵坐标，一致于所有整数 $m\ge1$，普通调用预算为
+
+$$
+N_\epsilon^*(\gamma,m)=\Theta_\epsilon\!\left(\max\left\{\gamma^4,\frac{\gamma^8}{m}\right\}\right).
+$$
+
+$m=1$ 时，上界用 $k=1$，即上节的单对实验，恢复 $\Theta(\gamma^8)$ 总调用阶。在 $m\ll\gamma^4$ 区间，预算为 $\gamma^8/m$ 阶；交叉尺度为 $m\asymp a^{-1}\asymp\gamma^4$，此后预算饱和在 $\Theta(\gamma^4)$。实现该饱和预算只需每块 $k\asymp\gamma^4$ 次参照及同样次数待测，不必用满更长的寿命。若同一个 Haar 隐藏标架保持整个日程，逐调用下界仍成立，且重复上述单态实验的概率不依赖标架，同样达到 $\Theta(\gamma^4)$。
+
+此前[主角不同路线的标架寿命比较](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-frame-memory)给出 $\Theta(\max\{\gamma^2,\gamma^4/B\})$，其中 $B$ 按单次调用计寿命。此处寿命上限为 $2m$，路线各自的共轭类相同，而小旋转振幅降为 $\gamma^{-4}$ 阶；参照与待测的共同标架关系使预算变为上式。这个比较给出固定错误率的阶数，不给出一般有限预算的精确最优风险或首项常数。
+
+零调用的风险为 $1/2$；$a=0$ 或 $\kappa=1$ 时两普通信道相同，任何预算仍为 $1/2$。即使 $m\ge1$，若外界强制所有块均为单次调用，两标签的 Haar 平均信道相同，任意跨块策略也无信息。这说明可预选块长与独立新标架是结论的有效假设。这里的读出和存储能力仍采用上节无噪信道模型；调用数不等同于物理门数或经过时间，也不据此推广到任意标架分布或实际硬件。
+
 ## 弱支轴向零点的长墙过渡 {#ou-body-intrinsic-tip-unequal-wall}
 
 `ARGUED` 在弱支构造中取正的法向腿角比例 $X,M,Y$，沿用三分量输运计算的有向登记。记 $L=\log(1/\epsilon)$，以 $V$ 表示精确相对输运的反对称向量。近恒等的单位旋子提升为 $q=w+\mathbf v$，满足 $V=2w\mathbf v$。记 $\chi$ 为使用公共返回腿的两条端点轴读数之差。因各闭路输运均为 $I+O(\epsilon^2)$，它与 $e\cdot V$ 相差 $O(\epsilon^4)$。[不等法向腿角](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-tip-unequal-angles)
