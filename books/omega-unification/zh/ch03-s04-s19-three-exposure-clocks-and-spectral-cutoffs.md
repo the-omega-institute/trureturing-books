@@ -638,6 +638,53 @@ $$
 $$
 这一有限素数幂偏差矩的估计仍待证明。在任意一根素数轴上证明它，即足以推出收缩邻域的三钟同时命中率趋于零。
 
+### 缩窄观测窗可降低充分矩阶 {#ou-three-clock-narrow-window-moment}
+
+保留含右端点的截断 $(0,T]$ 和同一组剩余素数幂 $X_k=p^k$。取 $w=T^{-\alpha}$、$b=T^{-\sigma}$，其中 $0<\alpha,\sigma<1$。[三读数估计](#ou-three-clock-montgomery-three-point)在 $[-w/2,w/2]$ 上使用的核下界适用于每个 $0<w\le1$。对固定的 $J\ge2$，再生公式的尾项 $\sqrt D(1+Tw)^{(1-J)/2}$ 在所选窗宽下趋于零，故仍可用 $c_w=o(wL/D)$ 作为充分条件。[尖锐 Weil 转移](#ou-three-clock-sharp-prime-window-moment)可扩展到 $T^{-1}\le b\le1$。端点尾和为 $O(b^{-1}[\log(3+T)+\log(2+1/b)])$，伽马项变差为 $O(\log(2+T+b^{-1}))$。导数积分的远端部分为 $O(Tb^{-3}/(T+b^{-1})^4)=O(1)$。转移误差的平方除以 $wL/D$ 得 $O(DT^{2\sigma-1-\alpha})$。
+
+记 $E_s(x)=\psi(xe^{s/T})-\psi(x)-x(e^{s/T}-1)$ 及 $B=Tb$。对 $r>2$，假设下列归一化全局矩在剩余 $k$ 上的平均一致满足 $O(T^\eta [(1+|s|)/T]^{r/2}L^C)$，其中 $|s|\le B$，$\eta\ge0$ 和 $C$ 固定。
+
+$$
+M_k(s)=X_k^{-1-r/2}\int_{X_k/2}^{2X_k}|E_s(x)|^r\,dx.
+$$
+
+取 $u=k\log p+wz$，记 $Q_u(s)=e^{-u/2}E_s(e^u)$。作代换 $x=X_k e^{wz}$ 后，$|Q_u(s)|^2$ 的三角权平均被 $O((wX_k^2)^{-1}\int_{X_ke^{-w}}^{X_ke^w}|E_s(x)|^2\,dx)$ 控制。Hölder 不等式将其界为 $O(w^{-2/r}M_k(s)^{2/r})$。幂函数 $t^{2/r}$ 的凹性允许对全局矩仅假设 $k$ 平均界。
+
+在 $P_{T,b}(u)$ 的 Stieltjes 公式中，$dQ_u(s)$ 的权为 $T e^{-s/(2T)}F(s/B)g(s)$，其中 $g(s)=\int_0^1e^{-isy}\,dy$。权在两端点为零。除去因子 $T$ 后，对 $g$ 和 $g'$ 分部积分，得到权的导数为 $O((1+|s|)^{-1})$。再用 Cauchy–Schwarz 不等式控制平方。
+
+$$
+|P_{T,b}(u)|^2
+\ll T^2\log(2+B)\int_{-B}^{B}\frac{|Q_u(s)|^2}{1+|s|}\,ds.
+$$
+
+因此在 $k,z$ 上取三角权平均后得 $O(T^{2-\sigma+(2\alpha+2\eta)/r}L^{C+1})$。由 $K_w(wz)\asymp w(1-|z|)$，所需平均界为 $o(NL/(wD))$。以下条件使素数矩和转移误差都得到幂次节省。
+
+$$
+1-\alpha+\frac{2\alpha+2\eta}{r}<\sigma<\frac{1+\alpha}{2}.
+$$
+
+取 $r=4$、$w=T^{-3/4}$、$b=T^{-4/5}$ 时，任意 $\eta<7/20$ 均充分。素数变换获得 $T^{-7/40+\eta/2}$ 的节省，转移误差平方的幂次为 $-3/20$。在 $\eta=0$ 时，每个固定的 $r>2$ 都允许在 $(r/(3r-4),1)$ 中选取 $\alpha$，再选取相应 $\sigma$。所需全局矩仍须覆盖实际素数幂数列上的全比例步长范围。接近最大的 $k$ 时，步长 $X_k/T$ 超过每个固定上界 $X_k^{1-\delta}$。Montgomery 与 Soundararajan 的加法区间定理需要一致的素数元组估计，对偶数 $r$ 阶矩其范围为 $H\le N^{1/r}$。Chan 在固定幂次范围之间转移已假设的渐近式。这里实际素数矩的估计仍开放。[Montgomery 与 Soundararajan，定理 3](https://arxiv.org/abs/math/0409258) · [Chan，定理 1.1](https://arxiv.org/abs/math/0409530)
+
+[下文由互异单位质量点构成的谱](#ou-three-clock-infinite-small-alpha-obstruction)在这些窄窗上也给出障碍。于其二进截断取 $\lambda=(L/D)^{1/4}$。每条轴上至少有 $\gg n/L$ 个好谐波在距离 $c\lambda/T$ 内保持 $\gg\lambda N$ 的振幅。由中央半窗的下界 $K_w\ge2w$，得到 $c_w\gg w\lambda^2\min(Tw,\lambda)$。对每个固定的 $\alpha<1$，取 $w=T^{-\alpha}$ 时此下界为 $\gg w(L/D)^{3/4}$。
+
+**实际零点差的有限判据。** 取 $w=T^{-3/4}$、$b=T^{-4/5}$、$B=T^{1/5}$。记 $a_s(\gamma)=(e^{(1/2+i\gamma)s/T}-1)/(1/2+i\gamma)$ 和 $S_{Y,s}(u)=\sum_{|\gamma|\le Y}a_s(\gamma)e^{i\gamma u}$。这个辅助和包括正负两侧及重数。选取 $H(v)=C\operatorname{sinc}^2(dv/2)$，使 $|v|\le1$ 时 $H(v)\ge e^{3v}$，其中 $0<d<\min(1,\pi/\log p)$。定义
+
+$$
+F_Y(s)=\frac{1}{|R|}\sum_{k\in R}\int_{\mathbb R}H(v)|S_{Y,s}(k\log p+v)|^4\,dv,\qquad
+I_{T,Y}=\frac{T^2}{B}\int_0^B\frac{F_Y(s)}{(1+s)^2}\,ds.
+$$
+
+von Mangoldt 公式在连续点给出 $Q_u(s)=-S_{\infty,s}(u)+O((|s|/T)e^{-5u/2})$。反向步长满足 $Q_u(-s)=-e^{-s/(2T)}Q_{u-s/T}(s)$。$[-1,1]$ 上的上界函数在每个对数积分区间纳入了这个位移。对壳层 $Y_0<|\gamma|\le2Y_0$，由 $H$ 的傅里叶支集可知，参与求和的四元组至多有 $O((Y_0\log(2Y_0))^3\log(2Y_0))$ 个。前三个纵坐标决定第四个纵坐标所在的长度 $2d$ 区间。利用 $|a_s(\gamma)|\ll|\gamma|^{-1}$，该壳层的四次方积分为 $O((\log(2Y_0))^4/Y_0)$。沿二进壳层对四次根求和，得到 $Y$ 以上整段尾和的同阶四次方积分界。
+
+在上述转移中，对 $s$ 用 Cauchy–Schwarz 不等式，将 $\int_{-B}^B(\operatorname{mean}_k M_k(s))^{1/2}/(1+|s|)\,ds$ 控制为 $O((B/T)\sqrt{I_{T,Y}+T^{9/5}(\log(2Y))^4/Y+1})$。Weil 转移后，观测量相对界为
+
+$$
+\frac{c_w}{wL/D}\ll \frac DL T^{-7/40}
+\sqrt{I_{T,Y}+T^{9/5}(\log(2Y))^4/Y+1}+D T^{-3/20}.
+$$
+
+因此 $\eta<7/20$ 时，$I_{T,T^{3/2}}=O(T^\eta L^C)$ 即充分。此时除对数因子外，辅助尾项节省 $T^{-1/40}$，观测截断仍为 $(0,T]$。展开 $F_Y$ 会引入 $\widehat H(\Delta)|R|^{-1}\sum_{k\in R}e^{ik\log p\,\Delta}$，其中 $\Delta=\gamma_1+\gamma_2-\gamma_3-\gamma_4$。在 $1\le s\le B$ 时取 $U=T/s$。由于 $T^{4/5}\le U\le T$，$\gamma_j\in[U/4,U/2]$ 的有序对和一致有 $\asymp U^2L^2$ 个。它们落在 $O(U|R|)$ 个宽度 $c/|R|$ 的分箱。处于同箱的两个对和使两个傅里叶因子的模均有正下界，权至少为常数倍的 $U^{-4}$。对箱计数用 Cauchy–Schwarz，得到逐项绝对值之和 $\gg L^4/(U|R|)$。当 $Y\ge T$，按 $I_{T,Y}$ 的权积分后贡献至少为常数倍的 $T^{4/5}L^5/|R|$。充分估计须保留带符号权和数列相位。[von Mangoldt 公式](appendix-c.md)
+
 ### Montgomery 低频带仍允许三个素数轴的高频聚集 {#ou-three-clock-infinite-small-alpha-obstruction}
 
 输入临界线定理和经典 Montgomery 定理，可以构造同一条由互异单位质量纵标组成的递增序列。它保留尖计数、带符号的全低向量频带和 $|v|/L<1$ 内任一固定紧带上的 Montgomery 渐近式。在每个充分大的二进截高，三根素数轴都满足 $c_w\gg w(L/D)^{3/4}$，对 $T^{-1/2}\le w\le1$ 一致。它与所需尺度 $wL/D$ 的比值趋于无穷。实际 ζ 零点的高频三点判据仍待估计。
