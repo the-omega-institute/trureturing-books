@@ -752,6 +752,30 @@ $$
 
 ## 离开子胞与角向读数的精度
 
+<a id="mirror-arc-central-frame-observation"></a>
+
+**同一中心地址的两条顶点射线能分辨到第几帧？** `ARGUED` 先辨认子胞的帧号，再看固定方向何时离开子胞。沿标准基出发、每帧连取三次中心子胞（地址 $333$）并继承根球面度量。令 $t=64^k$，两条不同编号的单位顶点射线 $u_k,v_k$ 的平方内积为 $F_k=((t-1)/(t+2))^2$。令 $A_k=\|\operatorname{proj}_{v_k^\perp}u_k\|=\sqrt{1-F_k}$。相邻帧的平方内积读数也见《量子计算的几何直觉》§30.10 的并行稿。 [标架重置](#mirror-arc-octant-throat-address-reset) · [中心路径的读数与精度](https://github.com/the-omega-institute/trureturing-books/blob/de6711abf94c1bbe504a6004274c4333734dea7a/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#L132-L134)
+
+`MODEL` 已知候选是真帧 $k$ 或 $k+1$，其中 $k\ge1$。前两行各取一次实数读数，绝对误差上限 $2^{-b}$ 分别施加于所选仪器的输出，$b$ 为非负整数。若要辨认连续前缀，则已知真帧在第 $1$ 至 $H$ 帧之间，仍只取一次同样的读数。第三行每次独立制备真帧的 $u,v$，对 $u$ 作由 $v$ 张成的直线及其正交补的二元投影测量，正交补一侧算作点击，其概率为 $1-F$。试验次数预先固定，判决可以使用独立随机数。[绝对误差模型](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376604699) · [二元投影模型](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376688402)
+
+| 读数与正确率要求 | 最小精度或固定试验次数 |
+| --- | --- |
+| 直接测 $F_k$，对任意允许误差都判对 | $b=6k-1$ |
+| 直接测 $A_k$，对任意允许误差都判对 | $b=3k$ |
+| 记录二元投影的点击结果，两种真帧各自的正确率均至少为 $19/20$ | $n_k=\lceil\log(19)/\log(F_{k+1}/F_k)\rceil$ |
+
+`ARGUED` 前两行能保证判对当且仅当真值间距严格大于 $2^{1-b}$。两个闭误差区间即使只在端点相切也会给出同一合法读数。写 $q(t)=t(1-F_k)=(6+3/t)/(1+2/t)^2$，则 $6(32/33)^2<q(t)<6$。将该界用于 $\sqrt{q(t)}-\sqrt{q(64t)}/8$，得到 $2<\sqrt t(A_k-A_{k+1})<4$，故 $A$ 读数的最小精度为 $3k$ 位。同一个 $q$ 界给出 $4<t(F_{k+1}-F_k)=q(t)-q(64t)/64<6$，故 $F$ 读数的最小精度为 $6k-1$ 位。两个序列各自单调，所以一次读数可逐一辨认的最长连续前缀分别为 $1+\lfloor(b+1)/6\rfloor$ 帧和 $1+\lfloor b/3\rfloor$ 帧。对带噪的 $F$ 做后处理时，重合区间内的同一读数仍会给出同样的输出分布。[误差区间与尖锐界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376604699)
+
+`ARGUED` 第三行记早、晚帧的无点击概率为 $a=F_k$ 和 $c=F_{k+1}$。有 $n$ 次试验时，任一串结果在晚帧与早帧下的概率比至多为 $(c/a)^n$，全程无点击时取等。对每串结果乘以判晚帧的条件概率再求和，得到晚帧正确率至多为 $(c/a)^n$ 乘以早帧误判率。由 $19/20\le(c/a)^n/20$ 得 $n\ge n_k$。
+
+`ARGUED` 令 $z=\sqrt{c/a}-1=189t/((64t+2)(t-1))$。由 $\log(1+z)>z/(1+z)$ 得 $(t+2)\log(1+z)>189t/(64t-1)>\log19$，最后一步用到下段复算给出的 $\exp(189/64)>19$。因此 $n_k\le t/2+1$。又 $1-c<6/(64t)$，故 $1-c^{n_k}\le n_k(1-c)<(t/2+1)6/(64t)\le99/2048<1/20$。有点击就判早帧，全程无点击就以概率 $19/(20c^{n_k})$ 判晚帧。晚帧正确率恰为 $19/20$，早帧误判率为 $(19/20)(a/c)^{n_k}\le1/20$。因为 $t\log(c/a)=2t\log(1+z)\to189/32$，所以 $n_k/64^k\to32\log(19)/189$。[似然比界与达到下界的判别器](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376688402)
+
+`CERT` 取 $x=189/64$，指数级数的前九项 $\sum_{j=0}^{8}x^j/j!$ 的有理和大于 $19$。余项为正，所以这个固定输入的证书给出 $\log 19<189/64$。上段对每个 $k\ge1$ 都使用这一常数界。[指数级数前九项的有理和](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376688402)
+
+`CERT` 取 $b=32$，公开复算用有理数检验第 1 至 400 对相邻帧的间距，覆盖此前缀判定所需的全部边界。直接测 $F$ 和 $A$ 的连续前缀分别为六帧和十一帧。[间距与前缀复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376604699) · [根式间距的严格上界复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376943329)
+
+`CERT` 对 $(k,n)=(1,33),(2,2043)$，用整数幂交叉相乘可核对 $(c/a)^{n-1}<19\le(c/a)^n$ 和 $c^n\ge19/20$。这两个二元投影算例的最少固定次数分别为 33 和 2043。[相邻整数幂与零点击概率的复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376688402)
+
 <a id="mirror-arc-octant-linear-readout-exit"></a>
 
 **同一个线性读数可以对应相差一帧的两条门历史吗？** `ARGUED` 沿用[固定门历史的切平面](#mirror-arc-octant-frame-origin-area-residual)，把球面方向的中心投影写成 $y=\xi v_b+\eta v_d$。考虑 $312$ 子胞内部的方向，取 $\xi,\eta>0$，并避开各帧边界。第 $n$ 帧仍在 $312$ 后接 $n-1$ 个 $000$ 所指定的子胞中，当且仅当

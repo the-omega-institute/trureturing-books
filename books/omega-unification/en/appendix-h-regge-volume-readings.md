@@ -1,6 +1,61 @@
 # H.1.1 Rate Moments and Curvature Signs from Finite Volume Readings
 
-Which rate moments and curvature signs can a finite set of volume means determine? Starting from the [conformal model in Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), we first bound rate moments at six fixed readings, then compare sign identification with a shared rate marginal, separate marginals, and fixed endpoints.
+Which rate moments and curvature signs can volume means determine? Starting from the [conformal model in Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), we compare means and variances for a common two-point preparation, then examine rate-moment extrema at six fixed readings and the effects of calibrating the rate marginals.
+
+## Mean crossing and variance gap for a common two-point preparation {#sec-ou-apph-two-rate-crossing}
+
+**Hand derivation (`ARGUED`).** Fix radial power $k>0$ and $h>0$. Before tilting, both branches give $(X,T)=(x_1,-1),(x_2,2)$ weights $2/3,1/3$. The unnormalized volume densities are
+
+$$
+f_\pm(v)=\frac{v^{k-1}e^{-(b+x_1+h^2)v}}3\bigl(2e^{\mp u}+e^{-du^2\pm2u}\bigr),\qquad u=h\sqrt v,\quad d=(x_2-x_1)/h^2 .
+
+$$
+
+On each compact subinterval of $b>-\min(x_1,x_2)-h^2$, exponential decay controls every volume moment, and $k>0$ ensures integrability near zero. Write $Z_\pm=\int f_\pm$, $p_\pm=f_\pm/Z_\pm$, $L=\log(Z_+/Z_-)$, and $D=L'=m_--m_+$. Then
+
+$$
+m_\pm'=-\operatorname{Var}_\pm(V),\qquad D'=\operatorname{Var}_+(V)-\operatorname{Var}_-(V).
+
+$$
+
+Set $r=f_+/f_-$ and $E=e^{du^2}$. After canceling the common radial weight, the derivative of $\log r$ in $u$ has the sign of $G(u)=\cosh(3u)-2du\sinh(3u)-2E+E^{-1}$. If $d\le0$, then $G>0$. For $d>0$, write $G(u)=\sum_{n\ge1}9^na_nu^{2n}/(2n)!$, where
+
+$$
+a_n=1-\frac{4dn}{3}-(2-(-1)^n)c_n,\qquad c_n=\frac{(2n)!d^n}{9^n n!}.
+
+$$
+
+For $d\ge1/2$, $a_1=1-2d\le0$ and all later coefficients are negative. When the density ratio is monotone, $D$ has the opposite sign to its direction of change, since $(Z_+/Z_-)'=-\operatorname{Cov}_{p_-}(V,r)$. The covariance sign follows by taking the product of differences of two independent samples.
+
+For $0<d<1/2$, $a_1>0$ and $a_2-a_1=-2d/3-4d^2/27<0$. For $2\le n<3/(4d)$, the ratios $c_{j+1}/c_j=(4j+2)d/9<1$ for $2\le j<n$ give $c_n\le c_2=4d^2/27$, hence $a_{n+1}-a_n\le-4d/3+3c_n<0$. For $n\ge3/(4d)$, $a_n<0$. Let $N$ be the last positive coefficient index. Then $G(u)/u^{2N}$ decreases strictly. The lower positive terms are nonincreasing, and the higher negative terms decrease strictly and eventually dominate. The series converges absolutely at every real argument, so $r$ has one peak.
+
+If $D(b)=0$, the zeroth and first moments of $q=p_+-p_-$ both vanish. Its sign follows that of $r-Z_+/Z_-$, with at most two sign changes. With zero or one sign change, multiplying by a constant or a linear factor rooted at the sign change would give a nonzero integral, contradicting the two vanishing moments. Thus $q$ changes sign from negative to positive to negative at $v_1<v_2$. Consequently
+
+$$
+D'(b)=\int (v-v_1)(v-v_2)q(v)\,dv<0 .
+
+$$
+
+As $b\downarrow-x_1-h^2$, the positive branch has finite limiting moments. The negative partition function diverges because its slow component contains $e^{h\sqrt v}$, and its normalized mass escapes every bounded volume interval. Thus $D>0$ near the left endpoint. The cubic term below gives $D<0$ at large $b$. Continuity gives a crossing, and every zero is strictly downward, so there is exactly one.
+
+Write $\tau=(b+x_1+h^2)/h^2$, $z=\tau^{-1/2}$, and $e=1/2-d$. Let $Q_\pm$ be the radial factors integrated against the Gamma weight $y^{k-1}e^{-y}/\Gamma(k)$ with $u=z\sqrt y$. At $z=0$ both equal one, and $z\mapsto-z$ interchanges them. In a small complex neighborhood of $d=1/2$, for sufficiently small $|z|$ the bound $Cy^{k-1}e^{-y/2+C\sqrt y}$ permits termwise integration and analytic logarithms near zero. The difference of the radial factors is $(4/3)\sinh u(e^{-du^2}\cosh u-1)$. Its cubic term is $(4/3)e u^3$, and its quintic term at $e=0$ is $-u^5/9$. The linear terms vanish in both branches and the cubic difference vanishes at the threshold, so the quintic coefficient of the log ratio there is obtained by multiplying by the Gamma moment. The same expansion at any fixed $0<d<1/2$ gives the cubic leading term. Differentiating in $\tau$ yields
+
+$$
+h^2D=\tau^{-5/2}F(e,t),\quad t=\tau^{-1},\qquad F(e,t)=-A e+B t+O(e t+t^2),\qquad
+A=\frac{2\Gamma(k+3/2)}{\Gamma(k)},\quad B=\frac{5\Gamma(k+5/2)}{18\Gamma(k)} .
+
+$$
+
+Here $F$ is analytic and $\partial_tF=B+O(e+t)$. The implicit function theorem gives $t_*=(A/B)e+O(e^2)>0$. By uniqueness it corresponds to $b_*$, where the product-rule term proportional to $F$ vanishes. Therefore
+
+$$
+e\tau_*=\frac{5(k+3/2)}{36}+O(e),\qquad h^4\bigl(\operatorname{Var}_--\operatorname{Var}_+\bigr)(b_*)=B\,\tau_*^{-9/2}(1+O(e)).
+
+$$
+
+If each reported mean has error at most $\epsilon$, subtraction has operator norm $2$ in the maximum norm. Put $\delta=(\operatorname{Var}_--\operatorname{Var}_+)(b_*)$. The inverse map has local gain $1/\delta$ at the root. In a neighborhood where $D'<-\delta/2$, reported equality locates the root to within $4\epsilon/\delta$. At the exact root, separate variance reports determine the branch if each absolute error is smaller than $\delta/2$. At $\delta/2$ the two report intervals share their midpoint.
+
+For $k=1,h=10^{-3},x_1=2$, the first fixed shift $b_1=-7/4$ gives $\tau=250001$. At $e=1.38\cdot10^{-6},1.40\cdot10^{-6}$ the respective ranges for $h^2D$ are $(7.5530,7.5532)\cdot10^{-22}$ and $(-9.4624,-9.4621)\cdot10^{-22}$. Continuity gives an exact first-reading match in a bracket found by bisection, with $\delta$ in $(4.72640,4.72642)\cdot10^{-13}$. To reproduce the calculation, expand $e^{c\sqrt W}$ in each raw moment of $W=h^2V$ of order $j=0,1,2$. The integrated term is $c^n\Gamma(1+j+n/2)/(n!a^{1+j+n/2})$, with $a=\tau,\tau+d$ and $c=\mp1,\pm2$. After 48 terms, successive terms of each parity have absolute ratio below $1/4$. Bounding each raw integral at the two rate endpoints before normalization gives the variance bound throughout the smaller bisection bracket $1.38887798774554\cdot10^{-6}<e<1.38887798774556\cdot10^{-6}$. The result uses a common two-point preparation. Whether the periodic lattice supplies these shapes and conditional rates remains open.
 
 ## Bare-rate mean and variance at fixed volume readings {#sec-ou-regge-rate-mean-variance}
 
