@@ -27,6 +27,68 @@ $$
 
 若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+## 用两个原生参考定向折叠的 Hopf 直线 {#ou-fold-two-native-derivation}
+
+下述两次参考读数沿用有理三角形中正交折叠的两种定向，以及由两次算术时滞取得的直达参考标架。 [路线、折角与时滞](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+<a id="ou-fold-two-native-orientation"></a>
+
+**只用两个原生参照给霍普夫线定向（手工推导）。** 在共同的直达标架中，记横向霍普夫向量为 $v=(\cos\psi,\sin\psi)$。取直达参照 $q_D$ 和三地址门字 $1\to1001\to1$ 给出的 $q_D(1+i+j+k)/2$，两次比较的点击概率分别为 $(1+\cos\psi)/2$ 和 $(1+\sin\psi)/4$。因此中心化后的两种均值得分增益是 $D_Q a,D_Q b$，其中 $a=1/2,b=1/4$，$D_Q=R_Q(2)-R_Q(-2)$。沿用直达相位带 $[-\eta,\eta]$ 与折线相位带 $\pm[u,D]$，取 $u=m-\eta$、$D=M+\eta$、$G=m-2\eta$，其中 $0<m\le M<\pi/2$、$0\le\eta<m/2$。取补位时改变相应基线并翻转增益符号。
+
+若线报告的角度误差至多为 $\epsilon<\pi/4$，先投影到已知的横向平面，再归一化。绝对内积只增不减。设投影后线代表在折入第一象限的角度为 $\alpha$。只选一个参照时，中心化得分的最小符号裕量由 $a\cos(\alpha+\epsilon)$ 与 $b\sin(\alpha-\epsilon)$ 中较大者给出，单位是 $D_Q$。对 $\alpha$ 取最坏值，两个表达式在内部配平。保证给实圆上任意候选定向的得分绝对误差阈值为
+$$
+\delta<D_Q\,\frac{\cos(2\epsilon)}{2\sqrt{5+4\sin(2\epsilon)}}.
+$$
+
+也可对每个比较位随机选择参照，最后只报告一个汇总均值。记线代表为 $w=(w_x,w_y)$，按 $|w_x|/a$ 与 $|w_y|/b$ 的比例混合，并按分量符号取补位。减去基线后，均值是 $D_Q(w\cdot v)/(|w_x|/a+|w_y|/b)$。这时实圆上的精确统一阈值为 $\delta<D_Q\cos\epsilon/(2\sqrt5)$。任一这种混合的中心化斜率 $(d_x,d_y)$ 都满足 $|d_x|/a+|d_y|/b\le1$。取 $w=(b,a)/\sqrt{a^2+b^2}$，两个角误差端点的平均为 $\cos\epsilon\,w$，得到同一个上界。两种协议达到各自阈值时，均可使一对反向候选共报。若再有 $\epsilon<G/2$，其中 $G=m-2\eta$ 是两个角度带的最小角距，正确取向后的报告足以区分直达与两种折线。折线子集上达到同样阈值需要相应的反向见证属于不同标签。 [线报告的角度带](appendix-c.md#ou-fold-native-line-signed-score) · [有限参照、混合权重及取等条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300465178)
+
+<a id="ou-fold-clipped-native-margin"></a>
+
+**已知折线角度带时的最优混合（手工推导）。** 当 $0\le\epsilon<G/2$ 且 $D\ge\pi/2$ 时，直达与任一折线在线读数上的最小射影角距至少为 $G$，因为最短正向间距是 $G$，而 $\pi-(D+\eta)>G$。若投影到横向平面后的报告线同时容许两类折线，记其角度为 $\theta\in[0,\pi]$。正折线相位和负折线的反向代表分别落在
+$$
+J_+=[u,D]\cap[\theta-\epsilon,\theta+\epsilon],\qquad
+J_-=[\pi-D,\pi-u]\cap[\theta-\epsilon,\theta+\epsilon].
+$$
+两区间都非空的报告角正好组成 $T=[A-\epsilon,\pi-A+\epsilon]$，其中 $A=\max(u,\pi-D)$。用两区间的端点 $p,q$ 组成至多四个点 $(v(p)+v(q))/2$，令 $C_\theta$ 为这些点的凸包。归一化最优得分半间距为
+$$
+h(\theta)=\min_{x\in C_\theta}\max\{a|x_x|,b|x_y|\}.
+$$
+以 $v(\theta)$ 的正倍数为斜率可得正间距。若一条使四点间距最大的斜率的反向落在任一区间内，所有端点与它的反向夹角至多为 $2\epsilon<\pi/2$，四个得分差便都为负。因此实际最小值都由区间端点给出。对允许的斜率和四点凸包交换最大最小值，再用 $|d_x|/a+|d_y|/b\le1$，即得上式。对每条报告线按此选择混合比例并报告一个均值时，准确误差条件为 $\delta<D_Q\min_{\theta\in T}h(\theta)$。等号时，取到最小值的报告线允许两条折线共报。例若 $\epsilon=0$ 且 $D=\pi/2$，归一化阈值为 $1/4$。 [端点最小化、最优性及等号判别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300576506)
+
+<a id="ou-fold-clipped-margin-equality"></a>
+
+**折线角度带何时提高阈值（手工推导）。** 记 $H=\min_T h$、$H_0=\cos\epsilon/(2\sqrt5)$ 和 $\alpha_0=\arctan 2$。在上述角度域中，$H\ge H_0$，且
+$$
+H=H_0
+\quad\Longleftrightarrow\quad
+u\le\alpha_0-\epsilon,\qquad D\ge\pi-\alpha_0-\epsilon.
+$$
+对报告方向 $w=v(\theta)$，沿 $w$ 取允许的最大斜率即可得到 $h(\theta)\ge\cos\epsilon/(|w_x|/a+|w_y|/b)\ge H_0$。柯西不等式取等时，$\theta$ 为 $\alpha_0$ 或其关于 $\pi/2$ 的镜像。以 $\theta=\alpha_0$ 为例，两项界同时取等要求凸包包含 $\cos\epsilon\,v(\alpha_0)$。两个裁剪区间须各贡献一个相反端点，平均后才得到该点。由于正带的两个边界都早于负带的反向代表，可把左端点放在正带、右端点放在反向负带。这恰好给出上面的两个条件。若条件失败，$h$ 在紧区间 $T$ 上取到严格较大的最小值。
+
+对固定报告角，$C_\theta$ 是两个端点线段的平均和，可退化为线段或点。它在上半平面内，赋权范数的最小值出现在边界上。逐边只需比较端点和与 $ax_x=\pm bx_y$ 的交点。若给定角度数据的正弦和余弦均为实代数数，则按裁剪端点切换分段，代入 $t=\tan(\theta/2)$。每一候选值都是分子与分母次数至多为四的有理函数。由可行分段的边界和驻点即可得到全局最小值，驻点方程次数至多为六。 [取等条件、分段与退化情形的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300913807)
+
+<a id="ou-fold-touching-bands-margin"></a>
+
+**两条线带相接或分离时的闭式阈值（手工推导）。** 令 $\ell=\pi/2-u$、$\beta=\arctan(b/a)$。当 $D\le\pi/2$ 时，取 $g=\pi/2-D$。两条折线带沿无向角在 $\pi/2$ 两侧相隔 $2g$。在 $\epsilon<G/2$ 下，若 $\epsilon<g$，仅凭无向读数便可区分直达与两类折线。若 $\epsilon\ge g$，则精确得分阈值为 $\delta<D_QH$，其中
+$$
+H=\begin{cases}
+b\cos\ell,&\ell\le\epsilon,\\
+b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon-g,\ell-\epsilon\}\bigr),&g\le\epsilon<\ell.
+\end{cases}
+$$
+共报角可取 $\pi/2+r$，$0\le r\le\epsilon-g$。两侧最远的可行偏差为 $-h,k$，其中 $h=\min(\ell,\epsilon-r)$、$k=\min(\ell,\epsilon+r)$，端点平均的纵坐标给出下界。若 $\ell\le\epsilon$，中心报告恰好取到这个界。否则，最不利报告可取 $r=\min(\epsilon-g,\ell-\epsilon)$。在此之前纵坐标随 $r$ 下降，且 $2\epsilon+\ell<\pi/2$ 保证该段的 $r<\pi/8<\beta$，因此它也决定端点平均的赋权范数。若还能继续偏转，右弧保持而左弧收缩，最小范数不降。$\epsilon=g$ 时首次共报，阈值为 $D_Q b\cos g$。 [分离线带、共报边界与匹配见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302225135)
+
+<a id="ou-fold-overlap-vertical-margin"></a>
+
+**两条线带重叠时，纵向读数何时决定阈值？（手工推导）** 当 $D\ge\pi/2$，令 $w=D-\pi/2$。两条线带相对于 $\pi/2$ 的偏差分别在 $[-\ell,w]$ 与 $[-w,\ell]$ 内。设 $B=\min(\ell,w+2\epsilon)$、$L=\min(\ell,2\epsilon)$、$K=\min(\ell,\max(0,2\epsilon-\ell))$。同一报告容许的两偏差相差至多 $2\epsilon$。余弦在偏差域内严格凹，所以两种最小纵坐标分别由同侧的一对 $(-B,-w)$ 和异侧的一对 $(-L,K)$ 给出，也可同时反射两对。
+$$
+Y_s=\frac{\cos B+\cos w}{2},\qquad Y_o=\frac{\cos L+\cos K}{2},\qquad
+H\ge b\min(Y_s,Y_o).
+$$
+当 $Y_s\le Y_o$ 且 $(B+w)/2\le\beta$，或 $Y_o\le Y_s$ 且 $(L-K)/2\le\beta$，下界取等。前一条件检验同侧点对，后一条件检验异侧点对。两种纵坐标打平时，共用同一报告的混合仍无法把横坐标的绝对值降到异侧点对以下。特别地，$\ell\le\beta$ 时，$\delta<D_Q b\min(Y_s,Y_o)$ 是精确判别阈值。这里的 $D_Q$ 沿用同一素数平滑窗。 [端点最小值、取等及混合情形](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301672995)
+
+**裁剪决定的剩余情形（手工推导）。** 整圆阈值 $H=H_0$ 与纵向下界的取等条件同时失效，当且仅当 $\ell<\beta+\epsilon$、$2\epsilon<\ell+w$、$B+w>2\beta$。最不利的报告可取在距 $\pi/2$ 为 $r_*=\ell-\epsilon$ 的位置，此时外端点刚进入报告角域。令 $\phi_*=(\ell+w)/2-\epsilon$，则 $H=\cos\epsilon\cos((\ell-w)/2)/(\sin\phi_*/a+\cos\phi_*/b)$。在此之前，最优混合得分随报告偏离而不增。越过此点，两段可行弧都收缩，最小赋权范数不降。合并三个情形，可直接用 $\delta<D_QH$ 判别这两条线带。 [闭式阈值、匹配见证与边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301919189) 若角误差已达 $G/2$，但仍有 $\epsilon<\min\{u,(\pi-D-\eta)/2\}$，则每份报告至多容许两类路径。直达与正折线的任何共报都容许最近相位 $\eta,u$。在同一素数平滑窗下，较优的原生余弦或正弦比较器达到精确得分阈值 $\delta<D_Q\sin(G/2)\max\{a\sin(m/2),b\cos(m/2)\}$。两条折线共报时，正弦比较的半间距至少为 $D_Qb\sin u$，严格大于该阈值。等号处，报告角 $m/2$ 与最近相位对给出歧义。 [直达与折线首次共报的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302370362) 当 $\epsilon\ge u$，角度零的报告同时容许三类路径，精确得分界变为 $\delta<D_Q b(\sin u-\sin\eta)/2$。正弦比较在所有报告上达到该界。反向利用共报的两条折线和直达相位的连续区间，限制任一混合比较的最小类间隔。 [三类共报与最优正弦比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302616889) 三类路径首次共报的角误差是 $\min\{u,(\pi-D-\eta)/2\}$。后一项对应跨过射影角接缝的报告，其角域包含实际相位 $\eta,u,-D$，其中 $-D$ 只在检验角域时换成 $\pi-D$。若 $(\pi-D-\eta)/2\le\epsilon<u$ 且 $D\le\pi/2$，同一报告还容许 $+D$。在此范围内，若余弦分量严格决定直达与折线的阈值，三类共报会降低可容许的得分误差。等角折线 $m=M=2\pi/5$、$\eta=0$ 在首次共报时的精确阈值为 $D_Qb\sin(2\pi/5)/2$。 [跨接缝的首次共报、得分界与算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302886153) · [跨接缝区间的精确计算](appendix-a-native-gate-calibration-and-clocks.md#ou-wrapped-fold-algebraic-score)
+
 ## 两条霍普夫方向如何共用制备误差？ {#ou-fiber-shared-rotor-two-directions}
 
 ### 共同旋子与联合盒距 {#ou-fiber-shared-rotor-box}
@@ -280,9 +342,118 @@ $$
 
 它可能无可行律，或最小值大于圆周下界。若允许使用全群 $S$、任意有限支撑及自由的关联权重，当 $0<\Delta<\pi$ 时原生下确界等于圆周最小值。先给圆周有限支撑最优律混入任意少的零相位质量，使前 $m$ 个矩严格为正。再利用 $\phi+S$ 的稠密性，从各自的近侧、远侧内逼近每个前向代表（边界点从远侧逼近），保留各点质量及严格矩符号，按交换规则对称化。令混入的质量趋于零即可。三模算例的 $1/7$ 不能在全群中精确取到。唯一最优律要求零相位，故须有 $\phi\in S$，同时需要 $\pm\pi/3$。但 $S$ 的有限阶元素只有四分之一转，故 $\pi/3\notin S$。若 $\Delta=\pi$，远侧只含 $\pi$，其可用性等价于 $\phi\in S$。此时零相位也可用，等权的零与半转相位取到 $p_{\min}=1/2$。否则所有可选相位均在近侧，$p=1$。指定制备律的质量与各矩仍须逐一核定。
 
-对 Q4 的反射正性问题，严格间隙给出首个负模的上界，近匹配质量不足也会在所检验的模内留下严格负号，并按 G.8 转为端点球中的负体积检验。有限个模通过检验后，其他模仍须判定。
-应用到实际零点纵标仍须核定增益、指定相位律、近匹配质量或间隙，以及检验的误差界。混合背景须用实际权重逐模积分。经典 RH 的冻结定理在这里给出实部 $1/2$。
-从抽象相位与权重到 64 地址上的制备和读出，还需给出相应的门字与取样实现。[Q4 的反射正性问题](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+三模算例在 $\Delta=\pi/3$ 时给出 $1/7$，再多检验一个模就得到更强的界。一般地，取整数 $n\ge3$ 和 $\Delta=2\pi/n$，令正 $n$ 边形的一个顶点在零相位，则它的两个相邻顶点恰为开近弧的边界。
+
+`ARGUED` 前 $n-2$ 模非负即迫使圆周上的对称概率律满足 $p\ge1/n$，唯一取等律是 $G_n=\{j\Delta:0\le j<n\}$ 上的等权律。即使任意选取正频率，少于 $n-2$ 个检验也不足以保证此界。用前面多项式下界的思路，仍记 $q=\cos\Delta$，构造
+
+$$
+\begin{aligned}
+b_k&=\frac{n-k+\sin(k\Delta)/\sin\Delta}{n^2},
+     \qquad 0\le k\le n-2,\\
+F_n(t)&=\left|\sum_{j=0}^{n-1}e^{ijt}\right|^2,\\
+P_n(t)&=b_0+2\sum_{k=1}^{n-2}b_k\cos(kt)\\
+      &=\frac{1-q}{n^2}\frac{F_n(t)}{\cos t-q}.
+\end{aligned}
+$$
+
+最后一式在 $t=\pm\Delta$ 处按连续性取值。把 $b_k$ 偶延拓，并令 $|k|\ge n-1$ 时 $b_k=0$，正弦递推给出
+
+$$
+\frac{b_{k-1}+b_{k+1}}2-qb_k
+ =\frac{1-q}{n^2}(n-k),\qquad 0\le k\le n-1.
+$$
+
+这正是乘积 $(\cos t-q)P_n(t)$ 的傅里叶系数，验证了因式表达。对 $h=n-k\ge2$，分子为 $h-\sin(h\Delta)/\sin\Delta>0$，因为该正弦比是 $h$ 个公比为 $e^{2i\Delta}\ne1$ 的单位复数之和，模严格小于 $h$。由 $P_n(0)=1$ 及各系数严格为正，除零相位外 $P_n<1$。远侧有 $P_n\le0$，零点恰为 $G_n\setminus\{0\}$。边界上 $F_n$ 的二重零点除以分母的一重零点后仍为零。因此
+
+$$
+\begin{aligned}
+\mathbf{1}_{\{d(t)<\Delta\}}&\ge P_n(t),\\
+p&\ge\frac1n+2\sum_{k=1}^{n-2}b_k a_k.
+\end{aligned}
+$$
+
+若 $p=1/n$ 且前 $n-2$ 模非负，积分取等迫使全部质量集中在 $G_n$，且 $a_1=\cdots=a_{n-2}=0$。在此格点上 $a_{n-1}=a_1$，对称性使复傅里叶矩为实数，离散傅里叶反演遂给出每点质量 $1/n$。此律的矩为 $a_k=\mathbf{1}_{n\mid k}$，所以更长前缀及全模检验仍有同一个最小值与唯一取等律。特别地，$p_{\min}(4,\pi/3)=1/6$。
+
+为证明检验数量的最小性，设非空有限正频率集合 $I$ 足以迫使 $p\ge1/n$。上面的紧凸包极小极大论证同样适用于 $I$，且等权多边形律已取到 $1/n$，故最优多项式下界必可写成 $P(t)=1/n+\sum_{k\in I}\beta_k\cos(kt)$，其中 $\beta_k\ge0$。空集合显然允许远侧点质量经对称化后给出 $p=0$。对非空集合，在等权多边形律上积分取等，得到 $P(j\Delta)=\mathbf{1}_{j=0}$，且所有 $n$ 的倍数频率的系数为零。将非零系数的频率按 $k\equiv\pm j\pmod n$ 分组，$1\le j<n/2$。离散傅里叶反演表明每组系数和为 $2/n$。偶数 $n$ 还有自反剩余类 $n/2$，系数和为 $1/n$。
+
+这些格点上的导数仅可能在 $\pm\Delta$ 非零，因为远侧内部格点是多项式的局部极大点，且 $P$ 为偶函数。令 $L=-2P'(\Delta)\ge0$，符号来自边界远侧的 $P\le0$。在第 $j$ 组把每个频率记为带符号整数 $\ell_k=k$ 或 $\ell_k=-k$，使 $\ell_k\equiv j\pmod n$。对导数样本作离散正弦变换，得到
+
+$$
+\sum_{k\equiv\pm j\bmod n}\beta_k\ell_k
+ =\frac{2L}{n}\sin(j\Delta).
+$$
+
+这是因为该组的导数样本为 $-(\sum_k\beta_k\ell_k)\sin(jv\Delta)$，其中 $v$ 为格点编号，而两个边界样本互为相反数。若一组仅有一个频率，把该频率的带符号整数记为 $\ell^{(j)}$，则 $\ell^{(j)}=L\sin(j\Delta)>0$。$L=0$ 时这样的组不可能存在。
+
+若有两个不同的组 $j,j'$ 各仅一个频率，则正弦比 $\sin(j\Delta)/\sin(j'\Delta)=\ell^{(j)}/\ell^{(j')}=A/B$，其中 $A,B$ 为互素正整数。令 $\zeta=e^{i\Delta}$、$X_j=\zeta^j-\zeta^{-j}$。由 Bézout 恒等式，共同值 $X_j/A=X_{j'}/B$ 是非零代数整数。若 $A$ 或 $B$ 大于 $2$，其每个共轭的模都小于 $1$，范数便不可能为非零整数。若 $A=B=1$，两带符号整数相同，违背组别互异。交换两组后只剩 $A=2,B=1$。此时 $X_j/2$ 的共轭模都不超过 $1$，范数的整性迫使当前嵌入下的模也为 $1$，于是 $j\Delta=\pi/2$，而 $j'\Delta\in\{\pi/6,5\pi/6\}$。这些角度与 $\ell^{(j)}=2\ell^{(j')}$ 所要求的 $j\equiv2j'\pmod n$ 矛盾。
+
+故至多一个成对剩余类可以只用一个频率，其余各组至少两个。奇数 $n$ 至少需 $2((n-1)/2)-1=n-2$ 个频率。偶数 $n$ 加上自反类，至少需 $2(n/2-1)-1+1=n-2$ 个。这就证明了任意更少频率的检验都容许 $p<1/n$ 的对称律。
+
+由 $P_n(0)=1$ 得 $2\sum_{k=1}^{n-2}b_k=1-1/n$，故在共同归一化矩容差 $a_k\ge-\epsilon$（$\epsilon\ge0$）下，前 $n-2$ 模的精确圆周最小值为
+
+$$
+p_{\min,\epsilon}=\max\left\{0,\frac{1-(n-1)\epsilon}{n}\right\}.
+$$
+
+在零相位放此质量，其余质量均分给另外 $n-1$ 个顶点，即取到该界。该律对 $n$ 的倍数频率有 $a_k=1$，其余有 $a_k=(np_{\min,\epsilon}-1)/(n-1)$，故全模也取到同一最小值。环系数的误差仍按上式的 $J_k(u)$ 逐模换算。
+
+在本节固定增益 $K=se^{i\phi}$、$D>s>0$、共同标架等权交换的模型下，对全抽象群 $S$ 和自由的同一关联制备律，前 $n-2$ 模零容差时的下确界仍为 $1/n$，由上述有限模的稠密逼近得到。恰取此值要求 $G_n$ 上等权，尤其零相位可用，故 $\phi\in S$。这时 $G_n\subset S$ 当且仅当 $n\mid4$，所以 $n\ge3$ 时精确取等只发生在 $n=4$ 且 $\phi\in S$。有限预算与原 64 地址的实际制备须使用各自可用的相位和权重。
+
+在 Q4 的反射正性问题中，严格相位间隙给出首个负模的上界。近匹配质量不足也会在所检验的模内产生负系数。这两种情形都可按 G.8 转为端点球内的负体积检验。 [Q4 的反射正性问题](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy)
+
+### 128 个实际零点的混合环检验 {#ou-fiber-mixed-zero-ring-tests}
+
+`MODEL` 等权抽取前 128 个正纵标零点（按重数计），原始权重为 $w_i=1/128$，编号从 1 起。临界线定理给出 $\rho_i=1/2+\mathrm i\gamma_i$。Arb 包围逐个编号的纵标并核对 $N(284)=128$，其中 $N(T)$ 计入高度不超过 $T$ 的正纵标零点。用公开的十九站矩阵在能量移位为零时计算 $M_i=\operatorname{matrix}(0,\operatorname{phases}(\gamma_i))$。先消去编号 $6,7,8$（从 0 起）以外的十六站，再以主元 $d_i$ 消去第 $8$ 站。所得两端点 Schur 补的对角元为 $D_{Li},D_{Ri}$，原共同标架中的复耦合 $K_i$ 为其非对角元 $S_{i,01}$ 的负值，令 $s_i=|K_i|$。 [@thm-ou-ch03-imported-rh] · [公开矩阵源码中的矩阵与相位函数](https://github.com/the-omega-institute/trureturing-experiments/blob/d5403d62c7ad07fc0bf1b984099403b6155a2730/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+
+给定同一个背景 $i$，可选择一份联合端点角律 $(\alpha,\beta)$ 供两项检验共用。等权配对原向与交换方向，交换时取 $(K_i,\alpha,\beta,D_{Li},D_{Ri})\mapsto(\bar K_i,\beta,\alpha,D_{Ri},D_{Li})$，使 $t=\arg K_i+\beta-\alpha$ 的配对分布 $\mu_i$ 关于 $t=0$ 对称，角度按整周取模。连续制备可取 $\alpha=0$、$\beta=t-\arg K_i$，再等权交换，因而允许任意这样的条件律。G.8 给出的泊松制备则指定了其中一份。 [G.8 的成对高斯核](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)
+
+在平方半径 $u=1/8$ 的环 $\sqrt u(e^{\mathrm i\eta},0)$ 上，两种方向的高斯对角因子均为 $e^{-u(D_{Li}+D_{Ri})}$。取 $F_i=1$ 对应 G.8 在原点取值为一的核。取 $F_i=d_i^{-2}$ 则在每站有两个复分量时保留高斯积分的相对因子，十六站消元的公共常数约去。每种 $F_i$ 都在混合前乘入环系数。令 $X=\cos t$，用 $\mathbb E_i$ 表示按 $\mu_i$ 取期望。
+
+$$
+\begin{aligned}
+J_{ik}&=F_i e^{-u(D_{Li}+D_{Ri})}I_k(2s_i u),\qquad
+Z_k=\sum_i w_iJ_{ik},\\
+q_i&=\frac{w_iJ_{i1}}{Z_1},\qquad
+r_i=\frac{J_{i2}}{J_{i1}},\qquad \bar r=\sum_i q_i r_i,\\
+m_1&=\sum_i q_i\mathbb E_i X,\qquad
+m_2=\sum_i q_i r_i\mathbb E_i(2X^2-1).
+\end{aligned}
+$$
+
+`ARGUED` 修正贝塞尔函数 $I_k$ 来自交叉指数项的傅里叶展开。混合环的第 $1,2$ 模系数分别为 $Z_1m_1,Z_1m_2$。第二模若按自己的总增益 $Z_2$ 归一，则为 $m_2/\bar r$。这两项通过恰指 $m_1,m_2\ge0$。开半圆的近匹配事件为 $X>0$，边界 $X=0$ 归远侧。目标 $p=\sum_i q_i\mu_i(X>0)$ 按第一模重加权。原始等权概率 $p_w=\sum_i w_i\mu_i(X>0)$ 是另一个目标。
+
+连续制备时，把近侧质量移到 $X=1$，把远侧的 $X$ 按 $-X,1+X$ 分到 $-1,0$。这样保留 $p$，且两个矩均不减。若第 $i$ 行在 $\pm1$ 的总质量为 $y_i$，第一项要求 $2p\ge\sum_i q_i y_i$，第二项要求 $\sum_i q_i r_i y_i\ge\bar r/2$。将 $y_i$ 平分给 $\pm1$ 即取到第一项的等号，余量平分给相位 $\pm\pi/2$。每单位占用质量 $q_i y_i$ 给第二项带来 $r_i$ 的占用权重，所以按 $r_i$ 递减填满各行，到 $\bar r/2$ 时只取临界行所需的剩余份额。所得最小值为 $E=\frac12\sum_i q_i y_i$，两个矩均为零。两种因子的 $r_i$ 相同，临界行都是第 83 个零点，改变的是 $q_i$ 及临界行的占用份额。单一背景的同一计算给出 $1/4$。
+
+令 $r_*$ 为临界比值，$c_i=r_i/(4r_*)$。可逐行验证精确下界
+
+$$
+P_i(X)=\min\{c_i,\tfrac12-c_i\}+\tfrac12 X+c_i(2X^2-1)
+\le \mathbf{1}_{\{X>0\}} .
+$$
+
+在 $[-1,0]$ 上，$P_i$ 严格凸且两个端点值均不大于零。在 $0<X\le1$ 上，$P_i(X)\le P_i(1)\le1$，第一个不等式在 $X<1$ 时严格。按 $q_i$ 积分后，常数项之和即为 $E$，因为上述分配只用取等点且两个矩为零。
+
+若端点只用四分之一转，正向角差为 $j\pi/2$，$j=0,1,2,3$。令 $z_i=K_i/s_i$，四个余弦 $x_{ij}$ 依次为 $(\Re z_i,-\Im z_i,-\Re z_i,\Im z_i)$。交换方向给出相反相位，两个矩和近侧指标保持相同。用每行四个非负概率 $v_{ij}$（总和为一）对这些余弦取期望，就得到一个有限线性规划。约束仍为 $m_1,m_2\ge0$，目标仍为 $p$，每行等权时两矩为零。这里全部 512 个余弦均满足 $0<|x_{ij}|<1$，所以每个可选点都在 $P_i$ 的严格不等式处。逐行取四点的最小正差再按 $q_i$ 求和，即给出四分之一转最小值 $E_{\rm QT}$ 相对 $E$ 的严格正下界。
+
+`ARGUED` 四分之一转最优值可用如下对偶条件复核。记各行正余弦为 $0<B_i<A_i<1$，对任意 $\lambda,\nu\ge0$ 计算四个分数
+$L_{ij}=\mathbf{1}_{\{x_{ij}>0\}}-\lambda x_{ij}-\nu r_i(2x_{ij}^2-1)$。
+则 $p\ge\sum_i q_i\min_j L_{ij}$。取行 $h$ 的 $+A_h,-A_h$ 并列、行 $\ell$ 的 $+A_\ell,-B_\ell$ 并列，解得
+
+$$
+\lambda=\frac{1}{2A_h},\qquad
+\nu=\frac{1-\lambda(A_\ell+B_\ell)}{2r_\ell(A_\ell^2-B_\ell^2)} .
+$$
+
+用 Arb 核对乘子为正、指定并列点是行最小值，其余各行取唯一最小点。在两条并列行先取负余弦，再解 $m_2=0$ 求第 $\ell$ 行移向正余弦的份额，继而解 $m_1=0$ 求第 $h$ 行的份额。第 $h$ 行的转移不改变 $m_2$。两个份额都在 $(0,1)$ 时，这份分配取到对偶下界。对下表每种因子，按此计算并对结果作区间包围。
+
+| 因子 | 连续 $E$ | 四分之一转 $E_{\rm QT}$ | 增量 |
+| --- | ---: | ---: | ---: |
+| $1$ | $0.207530329568$ | $0.227002674344$ | $0.019472344776$ |
+| $d_i^{-2}$ | $0.206854934076$ | $0.227028383229$ | $0.020173449153$ |
+
+表中为原共同标架下四舍五入到小数点后 12 位的值。两种因子的并列行 $(h,\ell)$ 依次为 $(50,123)$ 和 $(23,118)$。连续最优分配的原始等权读数 $p_w$ 约为 $0.140091484798$ 和 $0.139859976639$，是该分配下的概率。从零钟相位的耦合 $C_0$ 得到的固定旋转 $\bar C_0/|C_0|$ 可被连续角差吸收，故 $E$ 相同。若旋转耦合而保持四个端点角差不动，就改变了四个余弦，以上两种因子的四分之一转最小值分别变为约 $0.226874733622$ 和 $0.226966881272$。
+
+这些下界只针对所给半径的第 $1,2$ 模和可选的条件权重。低于相应下界必有一项严格为负。反射正性仍需其余检验，指定制备和带误差的读数须核对各自的矩和误差界。门字 $1\to330$ 及其重复给出了四分之一转的代数支持。原始 64 地址上的零点索引取样、逐背景的配对权重、等权端点交换和与高斯环矩相联系的读出还待实现。 [四分之一转的原生门字](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-native-word-readouts)
 
 ## 五个一次作用概率确定三对射线的容差曲线 {#ou-five-threshold-joint-orthogonality}
 
