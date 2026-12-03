@@ -728,3 +728,62 @@ $$
 确实，所有非零自变量都满足 $0<g_n|S_n|\le b/\log n$，因而可以一致使用尖点式 $1-F(x)\sim c|x|\log(1/|x|)$。中心极限定理与有界二阶矩给出 $\mathbb E|S_n|/\sqrt n\to1/\sqrt\pi$。把对数拆成 $\log[1/(g_n\sqrt n)]+\log(\sqrt n/|S_n|)$；后一项乘以 $|S_n|/\sqrt n$ 的绝对平均有界，前一项与 $(\log n)/2$ 等价。由此得到第一式，再用总期望得到第二式。
 
 若每个小拍重新独立抽零点，$N_n$ 反而趋于均值 $cb/2$ 的泊松分布。共用同一零点时，总触发均值由越来越少、每次触发越来越密的行程承担。对任一介于零与一的末端计数，共用零点的策略与完全不标记的策略只会在 $N_n>0$ 的行程上产生差别，故总体概率差至多为上述趋零的概率。
+
+## 共享零点钟与有限记忆
+
+<a id="mirror-arc-zero-clock-finite-memory-blocks"></a>
+
+**每次都重新取零点与[整趟共用一个零点](#mirror-arc-shared-zero-clock-clustered-cuts)之间，可以直接按记忆长度标定吗？** `MODEL` 把 $n$ 个小拍分成长度相同的区块，每块有固定的 $m$ 个小拍，$m\mid n$。每块独立抽一次完整谱的零点纵坐标，块内给定它之后，各触发独立。取 $g_n=b/(n\log n)$，每次触发都在同一陪集基底上作正交标记，并忽略记录。观察三陪集空间中全部地址投影成功的分支。
+
+`ARGUED` 若 $S_m$ 是 $2m$ 个公平 $\pm1/2$ 变量之和，则一块至少触发一次的概率是 $p_m=\mathbb E[1-F(g_nS_m)]$。固定 $m$，用完整谱尖点和二项式给出
+
+$$
+n p_m\longrightarrow cb\,\mathbb E|S_m|,\qquad
+\mathbb E|S_m|=m\binom{2m}{m}4^{-m}.
+$$
+
+后一式可将二项和按 $S_m$ 正负对称后，把 $j\binom{2m}{m+j}$ 写成两个相邻二项系数之差再求和。整拍中，有触发的区块数趋于均值为 $\kappa_m=cb\binom{2m}{m}4^{-m}$ 的泊松分布，尽管所有触发信号的总均值仍趋于 $cb/2$。
+
+区块内只要存在一次标记，忽略各步 $O(m/n)$ 的门演化后，所有标记合起来都等于一次对角投影 $\mathcal D$，因为 $\mathcal D^2=\mathcal D$。有标记区块的概率是 $O(1/n)$，因此这一近似对单块平均演化的误差为 $O(n^{-2})$，常数可依赖固定的 $m$。未标记区块按长度 $m/n$ 的相干门演化，从而连续观察方程中的强度正好是 $\kappa_m$。先对每个固定 $m$ 作细分极限，再令 $m$ 增加，有 $\kappa_m\sim cb/\sqrt{\pi m}$。同一零点留在观察者时钟中越久，独立起作用的记忆标记就越稀疏。
+
+## 素数喉道的分母间隔与端点观测
+
+<a id="mirror-arc-klein-throat-prime-denominator-gap"></a>
+
+**允许任意插入[咽喉翻转](#mirror-arc-prime-throat-signed-octant-word)，能否替代可生成性沙盘里缺少的素数弧？** `MODEL` 从整数四元数 $q=1$ 出发。每个素数步用 §30.6 的六个范数五旋子之一左乘，其他步骤可任选 $J(q)=\bar q i$ 或整数坐标的带符号置换。以霍普夫方向 $H(q)=qi\bar q/\|q\|^2$ 读终点。目标是沙盘中的 $T=(3,4,12)/13$。[§30.6 正文](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md) · [素数旋子与目标的沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js)
+
+`ARGUED` 用过 $d$ 个素数步后，$q=(w,x,y,z)$ 仍为整数，模方为 $n=5^d$，独立于其间的翻转与拼接次序。故 $H(q)=(A,B,C)/n$，其中
+
+$$
+A=w^2+x^2-y^2-z^2,\qquad B=2(xy+wz),\qquad C=2(xz-wy).
+$$
+
+因 $13\nmid n$，无法精确达到 $T$。还可给出定量检验：$A$ 为奇数，$B,C$ 为偶数，故正整数 $13n-3A-4B-12C$ 至少为二。两个方向都是单位矢量，因此
+
+$$
+\|H(q)-T\|\ge\frac{2}{\sqrt{13\cdot5^d}} .
+$$
+
+这是固定素数步数的弦距下界，随深度增加趋于零。若两个候选读数的欧氏误差都至多为 $\varepsilon<1/\sqrt{13\cdot5^d}$，两个误差球便分离。开放范数十三的旋子 $(2,2,-1,2)$ 后，从起点一步就有 $H=T$。改变中途观察的符号和开放一种新的素数生成元，对精确可达性产生的效应可以由这个目标直接区分。
+
+<a id="mirror-arc-norm-five-dense-two-axis-approximation"></a>
+
+**没有范数十三的弧，探测器能分辨多小的空缺？** `MODEL` 沿用[分母为十三的靶方向](#mirror-arc-klein-throat-prime-denominator-gap) $T=(3,4,12)/13$。把 §30.6 的范数五旋子 $1+2i$ 与 $1+2k$ 作用在 Hopf 方向上，所得分别是绕 $x$ 轴和 $z$ 轴的旋转 $R_x(\alpha),R_z(\alpha)$，其中 $\cos\alpha=-3/5,\ \sin\alpha=4/5$。沙盘也给出两者的逆。取初始方向 $e_x$。[§30.6 沙盘的六个旋子](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L188)
+
+`ARGUED` 若 $\alpha/(2\pi)$ 为有理数，则 $2\cos\alpha=-6/5$ 是有理代数整数，矛盾。因此整数倍的 $\alpha$ 在圆周上稠密。只需允许两段旋转 $R_x(m\alpha)R_z(n\alpha)e_x$，两个角便各自可逼近任意角。连续映射 $(a,b)\mapsto(\cos b,\sin b\cos a,\sin b\sin a)$ 覆盖整个单位球面，故这些两段指令的终点也在球面上稠密。对本例可取 $\cos b=3/13,\ \sin b>0$ 及 $\tan a=3,\ 0<a<\pi/2$。
+
+有限步实验同时保留精确分母障碍。例如依次左乘 $1+2j,1+2j,1-2k$ 得 $q=(-3,8,4,6)$，其 Hopf 方向为 $(21,28,120)/125$，到靶的弦长平方为 $4/325$。任给正的测量容差，总有一个有限的范数五指令使距离小于该容差；每一个这样的指令又都留下严格正的距离。加入范数十三的旋子可将距离一次降到零。稠密性论证给出存在性，达到给定容差所需的最短指令长度仍是单独的定量问题。
+
+<a id="mirror-arc-identical-endpoint-midpoint-window"></a>
+
+**两条路线对每个终点窗口都等价，赤道上的同一扇窗还能看出先后吗？** `MODEL` 沿用[子午面指令](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-prime-eight-meridian-words)，令初值 $z=1$，$A(z)=(1+2i)z/\sqrt5$，$J(z)=i\bar z$。每条指令各占四分之一全局比较预算。比较两张按执行顺序书写的表 $J,J,A,A$ 与 $A,A,J,J$，只在全局预算 $1/2$ 处额外读取一次 $I(z)=(\operatorname{Re}z)^2/|z|^2$。该模型的预算按门数校准。
+
+`ARGUED` 在这个子午面上 $J^2=1$，故两条路线的终点是同一个带符号单位旋子 $A^2(1)=(-3+4i)/5$，总预算都是 $1$。因此任取依赖终点的仪器，两条路线的读数相同。半拍时，第一条回到 $1$，第二条已经到达 $(-3+4i)/5$。同一窗口给出 $1$ 与 $9/25$，相差 $16/25$。若每次读数的绝对误差都严格小于 $8/25$，两种半拍读数的允许区间仍然互不相交。两条路线在全局预算和带符号终点上均等价。记录中途切割后，观察者能区分两条路线。将预算与物理固有时对应还需要另外指定沿路径计时的规律。
+
+<a id="mirror-arc-seven-rational-endpoint-windows"></a>
+
+**保留四个坐标平方以后，还要从几个固定方向观察，才能区分所有实四元数端点射线？** `MODEL` 对[素数旋子与咽喉的顺序实验](#mirror-arc-prime-throat-signed-octant-word)，给每个非零四元数 $q$ 和每个非零窗口 $v$ 定义读数 $I_v(q)=(v\cdot q)^2/(\|v\|^2\|q\|^2)$。保留四个坐标窗口，再增加三个整数窗口 $v_t=(1,t,t^2,t^3)$，其中 $t=1,2,3$。这三个方向是给寄存器额外校准的终点投影。目标是覆盖实四元数端点射线构成的整个三维实射影空间 $\mathbb{RP}^3$，包括有零坐标的端点。原顺序实验中的那一对终点只用一扇斜窗就可分辨。
+
+`ARGUED` 七个窗口中任取四个都张成 $\mathbb R^4$。若其中有 $k$ 个斜向窗口，垂直于其余 $4-k$ 个坐标窗口的向量至多有 $k$ 个非零坐标。将这些坐标当作次数至多为三的多项式的系数，垂直于所选的 $k$ 个斜向窗口便要求它在 $k$ 个不同正数处为零。当 $k>0$ 时，至多 $k$ 项的非零多项式最多有 $k-1$ 次符号变化。由笛卡尔符号法则，它无法有 $k$ 个不同正根。$k=0$ 时直接由坐标窗口得证。若两个单位端点的七次读数完全相同，每个窗口必垂直于两端点之差或之和。其中至少四个垂直于同一向量，故两端点相等或互为负号。
+
+增加任意两个固定窗口仍会遗漏一对射线。将四个坐标窗口和这两个窗口分成每组三个，各取一个垂直于该组的非零向量 $u,v$。四个坐标窗口分属这两组，故 $u,v$ 的坐标支撑不相交。$u+v$ 与 $u-v$ 因此等长且代表不同射线，每个窗口却给它们同一个读数。这个界针对保留四轴的固定平方投影仪。新窗口能完整区分终点射线。落在同一射线的历史需要路径相关的额外记录才能分辨。例如，[半拍窗口](#mirror-arc-identical-endpoint-midpoint-window)能区分在该窗口给出不同读数的路线。每个终点投影均满足 $I_v(q)=I_v(-q)$。若要在终点比较自旋符号，可以与校准的参照臂相干干涉。若已知初始自旋子并连续追踪整条射影路径，也可由路径提升的唯一性恢复末端符号。[Balan、Casazza 与 Edidin，命题 2.5、推论 2.6](https://math.umd.edu/~rvbalan/PAPERS/MyPapers/AbsValFrame_ACHAarticle.pdf#page=7)

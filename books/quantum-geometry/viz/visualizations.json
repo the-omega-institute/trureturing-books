@@ -12505,6 +12505,134 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "observer-entropy-ledger-energy-voucher-sandbox",
+      "code": "OMEGA//ENTROPY-LEDGER",
+      "title": "观察者相对时间、有理纯度亏损熵账与高层能量券沙盘",
+      "title_en": "Observer-Relative Time, the Rational Purity-Deficit Entropy Ledger & Higher-Tier Energy Vouchers",
+      "summary": "在六十四格记忆窗里核对清除的相干怎样记入熵账。逐笔结算高层能量券与喉道税，比较维格纳之友的内外账本与整数沃尔什切面，再沿账树回到根。",
+      "summary_en": "Track how coherence removed from 64 cells is booked as entropy. Settle higher-tier energy vouchers and throat taxes, compare the inner and outer ledgers of Wigner's friend and the integer Walsh slices, then follow the ledger tree to its root.",
+      "path": "observer-entropy-ledger-energy-voucher-sandbox/",
+      "thumbnail": "observer-entropy-ledger-energy-voucher-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "chapter": 38,
+      "section": "38.19",
+      "presets": [
+        "decoherence-double-entry-entropy-ledger",
+        "theta-energy-voucher-redemption-and-throat-tax",
+        "wigner-friend-envelope-relativity",
+        "walsh-hadamard-dual-slice-relativity",
+        "root-theta-ledger-and-thermodynamic-dictionary"
+      ],
+      "preset_titles": {
+        "decoherence-double-entry-entropy-ledger": {
+          "zh": "退相干生出时间：56/64 = 7/8 复式熵账",
+          "en": "Decoherence births time: the 56/64 = 7/8 double-entry entropy ledger"
+        },
+        "theta-energy-voucher-redemption-and-throat-tax": {
+          "zh": "兑付高层 θ* 能量券与克莱因喉道税",
+          "en": "Redeeming a higher-tier θ* energy voucher, with the Klein throat tax"
+        },
+        "wigner-friend-envelope-relativity": {
+          "zh": "层级包络相对性：维格纳之友的嵌套气泡",
+          "en": "Tier-envelope relativity: Wigner's friend in nested bubbles"
+        },
+        "walsh-hadamard-dual-slice-relativity": {
+          "zh": "正交基相对性：整数沃尔什—阿达马 H₈，没有 √2",
+          "en": "Orthogonal-basis relativity: the integer Walsh–Hadamard H₈, no √2"
+        },
+        "root-theta-ledger-and-thermodynamic-dictionary": {
+          "zh": "根自指注意力 θ* 与四柱图谱",
+          "en": "The root self-referential attention θ* and the four-pillar atlas"
+        }
+      },
+      "tags": [
+        "有理纯度亏损",
+        "退相干",
+        "能量券",
+        "维格纳之友",
+        "整数沃尔什"
+      ],
+      "tags_en": [
+        "Rational purity deficit",
+        "Decoherence",
+        "Energy vouchers",
+        "Wigner's friend",
+        "Integer Walsh transform"
+      ],
+      "theory": [
+        {
+          "label": "§38.19 · 观察者相对时间、有理纯度亏损熵账本、高阶注意力能量凭证与双重相对性",
+          "label_en": "38.19 - Observer-Relative Time, the Rational Purity-Deficit Entropy Ledger, Higher-Tier Attention Energy Vouchers, and Dual Relativity",
+          "href": "../zh/ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.html#sec-ch38-observer-relative-time-rational-entropy-and-dual-relativity",
+          "href_en": "../en/ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.html#sec-ch38-observer-relative-time-rational-entropy-and-dual-relativity"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity"
+        },
+        {
+          "gid": "D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances"
+        },
+        {
+          "gid": "D5/S3/Quantum/Information/CorrelatedGibbsEnergyIdentity.gibbs_relative_entropy_energy_difference"
+        },
+        {
+          "gid": "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor"
+        },
+        {
+          "gid": "D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff"
+        },
+        {
+          "gid": "D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.trace_mul_comm"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
