@@ -535,6 +535,36 @@ Let $\sigma$ be the unique real root of $X(\sigma)=1$. For $\operatorname{Re}s>\
 
 Both the unweighted count and the nonnegative square have a simple pole at $\sigma$, with residues $1/g$ and $1/(2g)$ respectively, where $g=2^{-\sigma}\log2+3^{-\sigma}\log3$. Numerically $\sigma\approx0.7878849110$ and the residues are approximately $1.157715735$ and $0.578857867$. With the same geometric transport, selecting its signed trace or its nonnegative square can thus remove or retain the positive count's real pole. This tests positivity in the two-letter divisibility model. The classical zeta zero location is the book's separate frozen input.
 
+### How many centers does a two-point clock require? {#sec-ou-appc-adaptive-prime-centers}
+
+**Hand derivation (ARGUED).** Use the smoothed prime-power window $M$ with $e=1/10,\ d=1/25$. The elapsed shift $U$ lies in a known positive interval $I=[b-H,b]$, where $0<H<d/3$, and its unknown law has at most two atoms. At every chosen center $s$, the instrument returns the exact population mean $Y(s)=\mathbb E M(s-U)$ for the same law. This recovers a distribution of elapsed shifts. Assigning those shifts to individual paths requires a path preparation model.
+
+Start at the leading edge of the window for the first prime. Write $s(t)=\log2-e-d+t$ and normalize the reading as $Q(t)=(1-\cos(2d))Y(s(t))/(\log(2)/\sqrt2)$. For all three settings below, only the prime 2 can enter the window, and every active term lies on its first taper. Thus $Q(t)=\mathbb E\sin^2((t-U)_+)$. At the first two settings $t_1=b+d/3$ and $t_2=b+2d/3$, the whole support is on that taper. Write $m=\mathbb E e^{2iU}$. Then $1-2Q(t_j)=\cos(2t_j)\Re m+\sin(2t_j)\Im m$. The determinant $\sin(2d/3)>0$, so these readings determine $m$.
+
+Choose the third setting from the data. The short arc gives $|m|\ge\cos H>0$, so $e^{2it}=m/|m|$ has a unique solution $t$ in $I$. If $|m|=1$, the law is concentrated at $t$. Otherwise write the law as $p\delta_u+(1-p)\delta_v$ with $u<t<v$. Put $K=Q(t)$, $S=(1-|m|)/2$ and $L=S-K$. Only the left atom enters the window, giving $K=p\sin^2(t-u)$ and leaving $L=(1-p)\sin^2(v-t)$. The vanishing imaginary part of $e^{-2it}m$ gives $p\sin(2(t-u))=(1-p)\sin(2(v-t))$. Squaring yields $K(p-K)=L(1-p-L)$, hence
+
+$$
+p=L/S+K-L,\qquad u=t-\arcsin\sqrt{K/p},\qquad v=t+\arcsin\sqrt{L/(1-p)}.
+$$
+
+The short arc fixes both inverse-sine branches. With the first two readings held exact, the recovered weight $p$ has slope $2-1/S$ in $K$. For fixed $0<p<1$, the identity $S=p(1-p)\sin^2(v-u)\,2/(1+|m|)$ shows that $S$ decreases quadratically as the atoms approach each other, amplifying error in the third reading.
+
+Why are three readings necessary in the worst case? Fix the first setting, with continuous single-atom response $f$. If two interior points give distinct values, any ordered pair $(u,v)$ near them admits a positive weight $p$ that keeps the first mean at the midpoint of those original values. If $f$ is constant, fix $p=1/2$ and vary the two atom positions. In either case a two-dimensional open set gives the same first reading, fixing the choice of second setting throughout. On a small circle inside this set, the difference in second readings at antipodal points is continuous and changes sign after a half turn. Two distinct atom pairs therefore agree on both readings.
+
+Any finite list of centers fixed in advance also admits an exact counterexample. Inside $I$, exclude shifts at which a relevant prime power crosses a window breakpoint for one of the centers. Only finitely many shifts are excluded. On each remaining open interval every preset single-atom response is a linear combination of $1,\cos(2U),\sin(2U)$. Choose four points $a,a+h,a+2h,a+3h$ in one such interval with $0<h<d$, and put $A=1+2\cos(2h)$. Give the first and third points relative weights $(1,A)$ in one law and the second and fourth relative weights $(A,1)$ in the other. Both normalizations are $1+A$. The signed weights have generating polynomial $(1-z)(1-2\cos(2h)z+z^2)$, which vanishes at $1,e^{\pm2ih}$. Every preset reading therefore agrees. At the new center take $t=a+h/2$. For all four support points the upper edge is $\log2+t-U\le\log2+H<\log3$, so every larger prime power contributes zero. Only the first point satisfies $U<t$, and the two normalized readings are $\sin^2(h/2)/(1+A)$ and zero. [Preset-center counterexample and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7277658743) · [Adaptive inversion and the minimum number of readings](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7277659524)
+
+**How does a spectral tail affect the gap estimate?** Use one law for all three readings. Let $\Delta$ be its support gap and let each branch have mass at least $p_0$, where $0<p_0\le1/2$. The first two readings give $S=(1-|m|)/2$, with $\sin^2\Delta=S(1-S)/[p(1-p)]$. Clip the estimate of $S$ to $[0,S_m]$, where $S_m=(1-\cos H)/2$, and call it $s$. Write $\widehat K$ for the third measured reading. When $s>0$, clip $1+2\widehat K-s-\widehat K/s$ to $[p_0,1-p_0]$ to get $q$. Clip $s(1-s)/[q(1-q)]$ to $[0,\sin^2H]$. Return gap zero when $s=0$.
+
+Write $\sigma\ge|s-S|$, $k\ge|\widehat K-K|$ and $d_0=p_0(1-p_0)$. Clipping contracts distances and $0\le K\le S$, so $s|q-p|\le s(2k+\sigma)+k+\sigma$. Compare the numerators of the two squared sines, then compare their denominators using the Lipschitz constant $1-2p_0$ of $p(1-p)$ on the mass interval. The absolute error is at most
+
+$$
+B=\sigma/d_0+(1-2p_0)\{S_m(2k+\sigma)+k+\sigma\}/d_0^2 .
+$$
+
+When either $s$ or $S$ is zero, the other squared sine is bounded directly by $\sigma/d_0$. Since $|\sin^2a-\sin^2b|\ge\sin^2|a-b|$ for $0\le a,b\le H$, the gap error, including coincident support points, is at most $\arcsin\sqrt{\min(B,\sin^2H)}$.
+
+For the taper in the chapter, let $\eta$ bound the normalized single-reading tail. The inverse of the first two linear measurements gives $E=2\eta/\sin(d/3)$ as a bound on complex-moment error. If $E<\cos H$, the error disk displaces the half-argument by at most $V=\tfrac12\arcsin(E/\cos H)$. Projection onto the support interval contracts this error, giving $k=\eta+\sin(2H)V$. The first-order radial error is at most $R\eta$, where $R=2[\sin(2H+4d/3)+\sin(2H+2d/3)]/\sin(2d/3)$. The quadratic norm remainder is at most $E^2/[2(\cos H-E)]$. Thus one can take $\sigma=[R\eta+E^2/(2(\cos H-E))]/2$. For $H=0.012$, $p_0=1/4$ and $A=0.01$, 192-bit interval arithmetic puts the error bound at $T=44\,398\,609\,235$ within $4\times10^{-25}$ of $7.365824537960434\times10^{-9}$. The exact critical-drift tolerance $[\sqrt2 A-2\arcsin(\sin A/\sqrt2)]/16$ lies within $4\times10^{-25}$ of $7.365824538107666\times10^{-9}$. [Uniform error derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278061574) · [Interval evaluation of the cutoff](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7284878225)
+
 ## Rational frame averages and angular readings of the Riemann zeros
 
 <a id="mirror-arc-octant-angular-clock-common-slope"></a>
