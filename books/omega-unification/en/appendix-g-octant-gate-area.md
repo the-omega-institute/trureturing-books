@@ -207,9 +207,9 @@ At one frame $000$ the chord length is approximately $0.05264983$. The negative 
 
 <a id="mirror-arc-octant-reset-gram-phase"></a>
 
-**When a level-three output becomes a fresh level-zero input, can one scale recover every next-level Berry phase?** From the standard positive octant take three corner steps $000$ under the primitive integer edge-sum rule of §30.7. The parent columns are $B=[a,b,d]$ with $a=(1,0,0),\ b=(3,1,0),\ d=(3,0,1)$. Use the oriented spin-half Bargmann phase equal to the positive half solid angle of the small spherical triangle. One testable reset convention sends the parent rays to the coordinate axes by $B^{-1}$ and uses the standard spherical inner product in the new coordinates. [Ordered four-child construction in the §30.7 lab](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L548-L561)
+**When a level-three output becomes a fresh level-zero input, can one scale recover every next-level Berry phase?** `MODEL` From the standard positive octant take three corner steps $000$ under the primitive integer edge-sum rule of §30.7. The parent columns are $B=[a,b,d]$ with $a=(1,0,0),\ b=(3,1,0),\ d=(3,0,1)$. Use the oriented spin-half Bargmann phase equal to the positive half solid angle of the small spherical triangle. One testable reset convention sends the parent rays to the coordinate axes by $B^{-1}$ and uses the standard spherical inner product in the new coordinates. [Ordered four-child construction in the §30.7 lab](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L548-L561)
 
-On the original sphere the next corner children $0,1$ have columns $(a,a+b,d+a)$ and $(a+b,b,b+d)$. Both determinants are one and every column is primitive. The positive half-solid-angle formula gives
+`ARGUED` On the original sphere the next corner children $0,1$ have columns $(a,a+b,d+a)$ and $(a+b,b,b+d)$. Both determinants are one and every column is primitive. The positive half-solid-angle formula gives
 
 $$
  \begin{aligned}
@@ -234,9 +234,9 @@ Here $\det B=+1$. For any full-rank parent, $G$ determines $|\det B|$ and the si
 
 <a id="mirror-arc-octant-reset-prime-poles"></a>
 
-**How does retaining the parent metric at a level-three reset affect the prime-power reading?** Start at integer seed $1$ and request three corner steps $000$ in every frame. This gate acts by conjugation and fixes the seed at every frame. Compare two sampling conventions. One samples a root direction uniformly once and uses inherited areas thereafter. The other equips each chosen cell with a fresh standard-octant uniform measure and multiplies the successive conditional probabilities. The two conventions have identical integer gate histories. [Parent Gram matrix at reset](#mirror-arc-octant-reset-gram-phase)
+**How does retaining the parent metric at a level-three reset affect the prime-power reading?** `MODEL` Start at integer seed $1$ and request three corner steps $000$ in every frame. This gate acts by conjugation and fixes the seed at every frame. Compare two sampling conventions. One samples a root direction uniformly once and uses inherited areas thereafter. The other equips each chosen cell with a fresh standard-octant uniform measure and multiplies the successive conditional probabilities. The two conventions have identical integer gate histories. [Parent Gram matrix at reset](#mirror-arc-octant-reset-gram-phase)
 
-After $r$ frames the original columns are $e_1,(3r,1,0),(3r,0,1)$, with determinant one. Dividing the solid angle by the root area $\pi/2$ gives the inherited weight $w_r$. The fresh local sampling gives weight $q^r$ with $q=w_1$. In detail,
+`ARGUED` After $r$ frames the original columns are $e_1,(3r,1,0),(3r,0,1)$, with determinant one. Dividing the solid angle by the root area $\pi/2$ gives the inherited weight $w_r$. The fresh local sampling gives weight $q^r$ with $q=w_1$. In detail,
 
 $$
  \begin{aligned}
@@ -260,14 +260,14 @@ The two rightmost real poles in this continuation are $-1$ and $-3$. A third rea
 
 <a id="mirror-arc-octant-reset-segment-extrema"></a>
 
-**For a fixed frame budget and reset count, which segment lengths give the largest probability of retaining the address?** On the [all-$000$ path](#mirror-arc-octant-reset-prime-poles), let $N\ge m\ge1$ and divide $N$ frames into $m$ positive lengths $r_1,\ldots,r_m$. Each segment starts with fresh uniform standard-octant sampling and retains its inherited area internally. The probability of the specified address is $\prod_i w_{r_i}$. Write $N=mq+h$ with $0\le h<m$. Then
+**For a fixed frame budget and reset count, which segment lengths give the largest probability of retaining the address?** `MODEL` On the [all-$000$ path](#mirror-arc-octant-reset-prime-poles), let $N\ge m\ge1$ and divide $N$ frames into $m$ positive lengths $r_1,\ldots,r_m$. Each segment starts with fresh uniform standard-octant sampling and retains its inherited area internally. The probability of the specified address is $\prod_i w_{r_i}$. Write $N=mq+h$ with $0\le h<m$. Then
 
 $$
  w_q^{m-h}w_{q+1}^{h}\ \le\ \prod_i w_{r_i}\
  \le\ w_1^{m-1}w_{N-m+1}.
 $$
 
-Segment lengths differing by at most one attain the lower bound. Permutations of $1,\ldots,1,N-m+1$ attain the upper bound. The respective conditions are also necessary for equality. For $N=12,m=3$, the probability for $(4,4,4)$ is about $1.06893\cdot10^{-8}$, while $(1,1,10)$ gives about $3.97211\cdot10^{-7}$.
+`ARGUED` Segment lengths differing by at most one attain the lower bound. Permutations of $1,\ldots,1,N-m+1$ attain the upper bound. The respective conditions are also necessary for equality. For $N=12,m=3$, the probability for $(4,4,4)$ is about $1.06893\cdot10^{-8}$, while $(1,1,10)$ gives about $3.97211\cdot10^{-7}$.
 
 Taking the positive principal half solid angle and using $\sin(2\arctan z)=2z/(1+z^2)$ gives $w_x=(2/\pi)\arcsin((1+18x^2)^{-1})$ for $x\ge0$, with $w_0=1$. For $x\ge1$ the second derivative of the logarithm of $y=(1+18x^2)^{-1}$ is $36(18x^2-1)/(1+18x^2)^2>0$. The power series of $\arcsin y$ is a positive sum of odd powers. Each term is strictly log-convex, and Hölder's inequality for the summation index gives strict log-convexity of the sum. At the first join, $w_1^2\le 1/19^2<2/(73\pi)\le w_2$ by $y\le\arcsin y\le\pi y/2$. Thus $w_{n+1}/w_n$ increases strictly from $n=0$ onward.
 
@@ -275,14 +275,14 @@ When $a+1<b$, replacing $(a,b)$ by $(a+1,b-1)$ strictly decreases the product. T
 
 <a id="mirror-arc-octant-sparse-reset-landau"></a>
 
-**Can a prime-power series have a real singularity when the integer state stays fixed and resets occur only at sparse frames?** Take the [inherited all-$000$ area](#mirror-arc-octant-reset-prime-poles) $w_j=cj^{-2}+O(j^{-4})$ with $c=1/(9\pi)$, and put $w_0=1$. Fix an integer $d\ge2$. Reset to a uniform standard octant only after completing frames $R_k=2^{d^k}$, retaining the parent metric between resets. Let $P_n$ be the probability of retaining the specified address through frame $n$ under this rule. With $A_0=w_2$ and $A_k=P_{R_k}$ we have
+**Can a prime-power series have a real singularity when the integer state stays fixed and resets occur only at sparse frames?** `MODEL` Take the [inherited all-$000$ area](#mirror-arc-octant-reset-prime-poles) $w_j=cj^{-2}+O(j^{-4})$ with $c=1/(9\pi)$, and put $w_0=1$. Fix an integer $d\ge2$. Reset to a uniform standard octant only after completing frames $R_k=2^{d^k}$, retaining the parent metric between resets. Let $P_n$ be the probability of retaining the specified address through frame $n$ under this rule. With $A_0=w_2$ and $A_k=P_{R_k}$ we have
 
 $$
  A_k=A_0\prod_{j=1}^k w_{R_j-R_{j-1}},\qquad
  P_n=A_k w_{n-R_k}\quad(R_k\le n<R_{k+1}).
 $$
 
-Set $t_*=1+2/(d-1)$. The real convergence boundary of $H(s)=\sum_n\Lambda(n)P_n n^{-s}$ is $s=-t_*$. The series has finite value there, and Landau's theorem for nonnegative coefficients makes this point singular. More precisely, for any integer $m\ge0$ the boundary series with extra factor $(\log n)^m$ converges exactly when $cd^m<1$. For example, at $d=2$ the boundary is $-3$. The function and its first four derivatives have finite limits from the right, and its fifth derivative tends to minus infinity.
+`ARGUED` Set $t_*=1+2/(d-1)$. The real convergence boundary of $H(s)=\sum_n\Lambda(n)P_n n^{-s}$ is $s=-t_*$. The series has finite value there, and Landau's theorem for nonnegative coefficients makes this point singular. More precisely, for any integer $m\ge0$ the boundary series with extra factor $(\log n)^m$ converges exactly when $cd^m<1$. For example, at $d=2$ the boundary is $-3$. The function and its first four derivatives have finite limits from the right, and its fifth derivative tends to minus infinity.
 
 Put $p=2d/(d-1)=1+t_*$. Each block factor is $cR_j^{-2}(1+O(R_{j-1}/R_j+R_j^{-2}))$. These relative errors are summable, and $\log R_j=d^j\log2$. Thus $A_k\sim C_d c^kR_k^{-p}$ for some $C_d>0$. At $s=-t$ it suffices to consider $t>1$ near $t_*>1$. On $[R_k,2R_k)$ the sum $\sum_{h\ge0}w_h$ is finite, so the contribution including the logarithmic factor is at most a constant times $A_k R_k^t(\log R_k)^{m+1}$.
 
@@ -290,9 +290,9 @@ On $[2R_k,R_{k+1})$ the ratio of $w_{n-R_k}$ to $n^{-2}$ has uniform positive lo
 
 <a id="mirror-arc-octant-spin-center-prime-powers"></a>
 
-**Can a single prime-power readout see the positive spin return?** Use the [all-$000$ gate with inherited area $w_n$](#mirror-arc-octant-reset-prime-poles) and fix the signed left lift $u=(1-i-j-k)/2$ from the §38.18 gate table. In addition to the final integer state, the observation model retains the signed left product $u^n$. Hamilton multiplication gives $u^2=(-1-i-j-k)/2,\ u^3=-1$, so $u$ has order six. The central value $-1$ occurs at $n\equiv3\bmod6$ and $+1$ at $n\equiv0\bmod6$. This gives a discrete instance of the spin sign after one full turn and its restoration after two turns. The conjugation gate $q\mapsto u q\bar u$ alone leaves the sign of the lift undetermined. Replacing $u$ by $-u$ gives order three, so the signed reference must be specified. [Bilateral gate encoding](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+**Can a single prime-power readout see the positive spin return?** `MODEL` Use the [all-$000$ gate with inherited area $w_n$](#mirror-arc-octant-reset-prime-poles) and fix the signed left lift $u=(1-i-j-k)/2$ from the §38.18 gate table. In addition to the final integer state, the observation model retains the signed left product $u^n$. Hamilton multiplication gives $u^2=(-1-i-j-k)/2,\ u^3=-1$, so $u$ has order six. The central value $-1$ occurs at $n\equiv3\bmod6$ and $+1$ at $n\equiv0\bmod6$. This gives a discrete instance of the spin sign after one full turn and its restoration after two turns. The conjugation gate $q\mapsto u q\bar u$ alone leaves the sign of the lift undetermined. Replacing $u$ by $-u$ gives order three, so the signed reference must be specified. [Bilateral gate encoding](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
 
-With $\Lambda(n)$ sampling on positive frames, the positive central reading vanishes because every positive multiple of six has both prime factors $2$ and $3$. The negative center receives only $n=3^j,\ j\ge1$. By $w_n=c n^{-2}+O(n^{-4})$, $c=1/(9\pi)$, its series equals $c\log3/(3^{s+2}-1)$ plus an error holomorphic on $\Re s>-4$. It has a simple pole of residue $c$ at $s=-2$.
+`ARGUED` With $\Lambda(n)$ sampling on positive frames, the positive central reading vanishes because every positive multiple of six has both prime factors $2$ and $3$. The negative center receives only $n=3^j,\ j\ge1$. By $w_n=c n^{-2}+O(n^{-4})$, $c=1/(9\pi)$, its series equals $c\log3/(3^{s+2}-1)$ plus an error holomorphic on $\Re s>-4$. It has a simple pole of residue $c$ at $s=-2$.
 
 With the two-factor Dirichlet convolution $(\Lambda*\Lambda)(n)=\sum_{h\mid n}\Lambda(h)\Lambda(n/h)$, the positive center first appears at $n=6$. Among $6\mid n$ the nonzero terms occur exactly at $n=2^a3^b$, $a,b\ge1$. The two ordered factorizations give weight $2\log2\log3$. The corresponding positive central series on $\Re s>-2$ is
 
@@ -304,9 +304,9 @@ The area remainder is bounded using a product of two convergent geometric series
 
 <a id="mirror-arc-octant-sparse-natural-boundary"></a>
 
-**Are the singularities from sparse resets confined to the real axis?** Use the [sparse reset model](#mirror-arc-octant-sparse-reset-landau). The integer seed stays at $1$, frames $R_k=2^{d^k}$ with integer $d\ge2$ are the resets, $H(s)=\sum_{n\ge1}\Lambda(n)P_n n^{-s}$, and $t_*=1+2/(d-1)$. The original series converges absolutely on the whole line $\Re s=-t_*$, yet this line is a natural boundary: there is no holomorphic continuation across any of its points.
+**Are the singularities from sparse resets confined to the real axis?** `MODEL` Use the [sparse reset model](#mirror-arc-octant-sparse-reset-landau). The integer seed stays at $1$, frames $R_k=2^{d^k}$ with integer $d\ge2$ are the resets, $H(s)=\sum_{n\ge1}\Lambda(n)P_n n^{-s}$, and $t_*=1+2/(d-1)$. The original series converges absolutely on the whole line $\Re s=-t_*$, yet this line is a natural boundary: there is no holomorphic continuation across any of its points.
 
-Choose an integer $m$ with $cd^m\ge1$, where $c=1/(9\pi)$. At $s=-t+i\tau$ let $D_k(t,\tau)$ be the finite contribution of block $k$ to $(-1)^mH^{(m)}(s)$, with factor $(\log n)^m$. Fix $\tau$ and let $t$ approach $t_*$ from below. Writing $R=R_k,\ X=R^d,\ A_k=P_R$, one obtains
+`ARGUED` Choose an integer $m$ with $cd^m\ge1$, where $c=1/(9\pi)$. At $s=-t+i\tau$ let $D_k(t,\tau)$ be the finite contribution of block $k$ to $(-1)^mH^{(m)}(s)$, with factor $(\log n)^m$. Fix $\tau$ and let $t$ approach $t_*$ from below. Writing $R=R_k,\ X=R^d,\ A_k=P_R$, one obtains
 
 $$
  D_k(t,\tau)=
