@@ -269,7 +269,15 @@ $$ G_N=\frac4{5N^2}\operatorname{dist}(T_N,2\mathbb Z)\,[1+O(N^{-1})]. $$
 
 ## 只保留无向直线读数，还能恢复多少信息？ {#ou-waist-unoriented-winding}
 
-相对旋子 $s=(180-19i)/181$ 所给的转角 $\theta\in[0,\pi]$ 满足 $h=\sin^2(\theta/2)=361/32761$。若仪器看不出指针的正反，可用无向直线 $[n]$，记录损失 $1-\langle Rgn,Sgn\rangle^2$。这里 $R,S$ 是两路在共同坐标中的运输，$g$ 遍历十二个正四面体安装。先问只存均值能否恢复两路的相对角。[实际路线与相对角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327938251)
+`MODEL` 取《量子几何》§30.8.3 中等速同时出发的一转与两转短弧路线。两路同时抵达，平行输运所得的终线互相正交。以第一条终线为零角。经典 RH 给出 $13^{\rho-1/2}=e^{i\gamma\log 13}$。对首两个正零点纵坐标 $\gamma_j$，仪器先施加转角 $a_j=\gamma_j\log 13$，再施加带标签的恒等操作或关于零角线的反射，最后由探测器读出。每种拟合在全部读数中共用一个安装角，两种拟合可选不同安装角。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [首两个正纵坐标的包络](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
+
+在探测坐标中，$Z=e^{2i\phi}$ 的实部和虚部分别是分析器在 $0,\pi/4$ 时的有序平方份额之差。折叠读数 $W=Z^2$ 在两条正交线上相同。每种带标签操作均保留 $W^3e^{12ia_j}$ 与 $W^5e^{-20ia_j}$ 各自对两次曝光的等权均值，误差半径均为 $27/50$。在未经时钟转动的已知零角参考线上保留 $W^3,W^5,Z$，误差半径分别为 $1/2,1/2,r$。另在恒等操作下保留两次时钟曝光的 $Z$ 的等权均值，误差半径取 $0.10$。各项误差可在各自的闭复圆盘内任意取值。
+
+两拟合的安装差以倍角圈数计，记其最短距离为 $x\in[0,1/2]$。两份折叠参考能够共报，当且仅当 $6x$ 与 $10x$ 到最近整数的距离都不超过 $1/6$。折叠目标均值的模至多为一，故这两个限制也足以让各项折叠目标共报。新增参考还要求 $\sin(\pi x)\le r$。时钟曝光使新增目标均值的模变为 $A=|\cos(a_2-a_1)|$。两种拟合的新增目标中心相距 $2A\cos(\pi x)$，所以最大的可行 $x$ 给出最小半间距。
+
+`ARGUED / CERT` 当 $r=0.99$，最大的可行安装差是 $19/60$ 圈，新增目标的最小半间距约为 $0.20548$，超过误差半径 $0.10$。当 $r$ 达到 $\cos(\pi/60)\approx0.99863$ 时，$29/60$ 圈首次可行，最小半间距骤降到约 $0.01975$。因此在 $r=0.999$ 时，两拟合可取相差 $29/60$ 圈的安装角，再对每项预测取两中心的中点，得到同一份报告。[锐阈值推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371310417)
+
+在另一组四面体安装比较中，相对旋子 $s=(180-19i)/181$ 所给的转角 $\theta\in[0,\pi]$ 满足 $h=\sin^2(\theta/2)=361/32761$。若仪器看不出指针的正反，可用无向直线 $[n]$，记录损失 $1-\langle Rgn,Sgn\rangle^2$。这里 $R,S$ 是两路在共同坐标中的运输，$g$ 遍历十二个正四面体安装。先问只存均值能否恢复两路的相对角。[实际路线与相对角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327938251)
 
 ::: {.theorem #thm-ou-waist-mixed-lines title="坐标线与体对角线的混合均值" lean="D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration.line_calibration_law"}
 以 $2/5$ 的概率选择坐标线、$3/5$ 的概率选择体对角线，再对每类直线在十二种安装上均匀平均。对任意相对转轴，混合损失为 $M(h)=(32/15)h(5/4-h)$。它至少是 $(8/15)h$，半转时取等号。
@@ -395,9 +403,21 @@ $\sum_j\lambda_j[p_j^s q_j^{1-s}+(1-p_j)^s(1-q_j)^{1-s}]$
 
 此算例的锐同读预算在 $0.1088928$ 与 $0.1088931$ 之间。临界时匹配矩的制备恰取第一、第二、第三和第九个不同的正零点纵坐标，两路均匀地址表使每个安装的平均点击概率完全相同。在这四个节点作三次插值，在全部零点谱上给出 $v_2(x-\delta)-v_1(x+\delta)$ 的下界，其中函数在端点外作常值延拓。插值多项式的参考平均值在临界时为零。证书假定表中前 35 个纵坐标均为单零点、穷尽 $113$ 以下的正纵坐标，且误差至多 $3\times10^{-9}$。遗漏质量用[完整一阶 Li 和](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum)及其[上界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one)控制。若还保留终点标定，就能区分这两条路线。[推导与全谱区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7355142208)
 
+**从终端的标准频率读出随机时长。** 同一等时腰球构造的两条正交路线，终端旋量分别是 $(745,144n)/\sqrt{575761}$ 与 $(756,65n)/\sqrt{575761}$，其中 $n$ 为任意单位轴。取十二条射影 Hurwitz 标准 $[1],[i],[j],[k],[(1\pm i\pm j\pm k)/2]$，三符号独立。射影角距为 $\arccos|\langle q,q'\rangle|$。不同标准的绝对内积至多为 $1/2$。两个终端到 $[1]$ 的角距分别为 $\arctan(144/745)$、$\arctan(65/756)$，均小于 $\pi/6$。每次曝光施加六钟地址所选的双侧门，再读最近标准。左右因子均为 Hurwitz 单位，故该门等距地置换全部标准。因此无论路线、轴或旋量正负页如何选择，同一地址总给出同一标准。 [正交路线与终端旋量](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369894219)
+
+`MODEL / ARGUED` 设总时长 $X$ 的分布任意，支撑在 $[0,\pi/\log13]$。给定 $X$，六只钟的起相位独立均匀，同一次试验的所有曝光都沿各钟原有轨迹读取。固定曝光在总时长中的比例，令 $M_j=\mathbb E[X^j]$、$r_i=\log(p_i)/\pi$，其中 $p_i=2,3,5,7,11,13$。为复算下述门表，从零起按上述素数次序编号，正号记 $b_i=0$，负号记 $b_i=1$，地址为 $w=\sum_{i=0}^5 2^i b_i$。写 $\sigma_i=(-1)^{b_i}$、$H(a,b,c)=(1+ai+bj+ck)/2$。门作用为 $q\mapsto Lq\bar R$，其中 $L=H(\sigma_0,\sigma_1,\sigma_2)$、$R=H(\sigma_3,\sigma_4,\sigma_5)$。地址 $w$ 的标准因此为 $[L\bar R]$。条件于实际跨度 $x$，第 $i$ 位以 $r_ix$ 的概率翻转。故两个标准原像的指示函数 $f,g$ 给出的格概率是其 Walsh 系数乘积 $\widehat f(S)\widehat g(S)$ 对 $\prod_{i\in S}(1-2r_ix)$ 的加权和。令 $C$ 遍历由上述标准划分的各个原像，对每个掩码 $m$ 计算 $\sum_{w\in C}(-1)^{|m\cap w|}$，其中 $|m\cap w|$ 为两者共同置位的个数。只要某个原像的和非零，就保留这个掩码。按位数枚举全部 64 个掩码，各阶可见的支集数依次为 $1,0,9,20,9,0,1$。于是五次与六次幂只由满支集贡献，在首末表中只给出 $M_6-\kappa M_5$，其中 $\kappa=\tfrac12\sum_i1/r_i$。以最小地址标记标准，取 $(0,0),(0,1),(0,3),(0,5),(0,6),(1,1)$ 六格，各乘 $64$ 后零至五次系数的行列式落在 $-32.39694048087280\pm 2\times10^{-15}$ 内。故上述组合和前四阶矩均可从表中读出。 [门表、Walsh 支集与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371699658)
+
+以下问的是在同一固定排程下，从仪器标签的精确联合律能恢复哪些矩。加入一个固定进度 $0<t<1$ 的中间拍，按最后一个标准求和，得到首拍到中间拍的有序表。把两拍公式中的 $x$ 换为 $tX$ 再对 $X$ 取均值，该表给出 $t^6 M_6-\kappa t^5 M_5$，两式分开第五与第六阶矩。三拍也是完整十二标准读头在单一固定排程下的最低拍数。任意两拍的进度差 $s>0$ 只给出高阶组合 $s^6M_6-\kappa s^5 M_5$。在容许区间内任选七个不同的时长，解 Vandermonde 方程，令零至六阶的有符号矩分别为 $(0,0,0,0,0,s,\kappa)$。正负部分的质量相等，各自归一化后，两种时长分布的两拍联合表相同，第六阶矩却不同。
+
+再把每拍压成一位。每个标准的原像都具有同一地址奇偶性，故可直接保存总奇偶符号。间隔为 $s$ 的两拍符号乘积的均值是 $F(s)=\mathbb E\prod_i(1-2r_isX)$。取进度 $0,1/7,3/7,1$，六对间隔恰给出 $1,2,3,4,6,7$ 各除以 $7$。连同 $F(0)=1$ 可插出整个六次多项式，每阶系数都是相应矩乘一个已知非零常数。三拍的所有奇数阶符号均值均为零，因为把一只钟的初相平移 $\pi$ 会将每拍符号同时反号。其联合律因此只有至多三个不同正间隔的成对读数。若有 $d\le3$ 个这样的位置，次数 $1,\ldots,d$ 的系数矩阵是乘以非零行列因子的 Vandermonde 矩阵。故成对读数的线性组合无法在消去低阶项的同时保留 $M_6$。同样在七个时长上取有符号权并分别归一化，即得同读而六阶矩不同的分布。对于这个一位读头，单一排程的最低拍数为四。 [时长矩与奇偶读出的推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371699658)
+
 ## 同一零点相位上的两次曝光 {#ou-waist-correlated-exposures}
 
-同轴旋转还有一种保留方向的读法。取 $f(t)=\cos t+\cos 2t$，两次曝光共用实际零点相位 $t_i=\gamma_i\log x+\alpha$，其中安装偏角 $\alpha$ 未知。已知腰球参考角满足 $e^{i\eta}=(32039+6840i)/32761$。将参考曝光绕 $k$ 圈，读取 $f(t_i+k\eta)f(t_i+\theta)$。若权重之和为一并消去前四阶复相位矩，积化和差给出带标签的相关均值 $C_k(\theta)=[\cos(\theta-k\eta)+\cos(2\theta-2k\eta)]/2$，安装偏角在平均后消失。[配对曝光与有限相位校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330558984)
+`MODEL / ARGUED` 比较腰球上等长的一转与两转路线时，可以沿用同一纵标分布做两次曝光。沿最短大圆腿输运同一初始指针，在同一个终点切标架中得到单位指针 $u,v$，其中 $u\cdot v=47959/48841$。取单位分析轴 $n=(v-u)/\|v-u\|$，两路投影为 $-21/221$ 与 $+21/221$，平方相同。加入与切平面正交的单位参照 $e$。由 [@thm-ou-ch03-imported-rh] 取临界线上的零点 $\rho=1/2+i\gamma$。对随路线固定的指针 $w\in\{u,v\}$，用相位 $U=e^{i\pi/4}(\gamma+iqs)/(\gamma-iqs)$ 制备 $\Re(U)e+\Im(U)w$。测量交换 $e,n$ 并在其正交补上取零的算子 $H$，两个有标签端口对应 $(I\pm H)/2$。若同次曝光的两端口共用一个正增益，由平均功率得到的归一化端口差为 $D(q)=(n\cdot w)\,\mathbb E R(qs/|\gamma|)$，其中 $R(x)=1-8x^2/(1+x^2)^2$。[等长腰球路线的输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+取 $q_-=0.2546$、$q_+=0.3628$，每条候选路线在两次曝光中共用一个 $s\in[23,24]$，并沿用 $|\gamma|=\gamma_1,\gamma_2$ 的概率，增益可以变动。对每个 $q$，首两枚正纵标的标定区间给出 $R(qs/\gamma_1)<0<R(qs/\gamma_2)$，所以单次曝光总有一种混合能使两端口同读。保留 $Z=D(q_-)-D(q_+)$。在 $0<x<1$ 上 $R$ 递减，共用权重使两个纵标的差都为正。区间核算给出最小系数大于 $0.40611833$，所以两路分别给出负、正的 $Z$。每次归一化读数的绝对误差小于 $0.01929521$ 时，$Z$ 仍保号。若两次曝光可分别调整纵标权重，则可分别配平两个端口，使 $Z=0$。[首两枚正纵标的标定](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [差值下界和误差半径的复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371305853)
+
+两次曝光共用同一个相位时，也可以用读数的乘积辨认方向。取 $f(t)=\cos t+\cos 2t$，两次曝光共用实际零点相位 $t_i=\gamma_i\log x+\alpha$，其中安装偏角 $\alpha$ 未知。已知腰球参考角满足 $e^{i\eta}=(32039+6840i)/32761$。将参考曝光绕 $k$ 圈，读取 $f(t_i+k\eta)f(t_i+\theta)$。若权重之和为一并消去前四阶复相位矩，积化和差给出带标签的相关均值 $C_k(\theta)=[\cos(\theta-k\eta)+\cos(2\theta-2k\eta)]/2$，安装偏角在平均后消失。[配对曝光与有限相位校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330558984)
 
 两个参考设置总有一对有向角同读。取三个不同圈数，若它们不成等差数列，就能区分所有有向角。若成等差数列，公差为 $\ell$，可区分的条件恰为 $|\cos(\ell\eta)|\le1/4$。例如取 $(-2,-1,2)$，三维读数向量间的欧氏距离至少为相位弦长的 $0.0069245$ 倍。允许七圈后，$(-7,0,7)$ 把该系数提高到至少 $0.4269463$。这些证书来自两候选角 $m\pm h$ 的差分式，其在每个设置上的零点满足 $\sin(m-k\eta)[1+4\cos h\cos(m-k\eta)]=0$。[三次设置的分类与连续角度界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331328244)
 
@@ -647,7 +667,51 @@ $$
 
 `ARGUED / CERT` 若各处的钟可以按不同速率行进，能否补上欠缺的曲率？将乘积的静态时间分量取成 $-N(x,y)^2dt^2$，其中 $x,y$ 是两条子午坐标。两套动能使用同一个系数 $w$ 时，磁规范方程约束的是 $Nw$。在双腰点，两个角向类光方向对 $N$ 的泰勒系数给出线性条件。由于方程在子午反射和两因子交换下均保持，把候选解按这些对称取平均，中心的正钟速仍被保留。至六阶的平均钟速系数与共同归一化常数满足七个条件，其行列式为 $50\bmod 97$。这些条件迫使 $N(0,0)=0$。故在这些假设下，即使采用依赖两条子午坐标的光滑钟速，也无法补上欠缺的角向曲率。若两个动能系数可独立选取，规范通量各多留一个未知横向函数。十阶展开给出的十八阶方阵在模 $97$ 下的行列式为 $83$，同样迫使中心钟速消失。 [两条角向方程与行列式复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7355619074)
 
-`MODEL / ARGUED` 静态方程的障碍仍容许时变初值。取宇宙学常数 $\Lambda=0$，以上述乘积为空间度量，令外曲率和两侧的初始电场为零，磁势仍取各侧的标架联络。空间标量曲率为 $S_h=\sum_{i=1}^2(4q_i+q_i^2)$。取足够小的正常数规范系数，使 $S_h/\kappa_{\mathrm E}-2\rho_{\mathrm{YM}}>0$，其中 $\kappa_{\mathrm E}$ 是爱因斯坦方程的引力耦合，$\rho_{\mathrm{YM}}$ 是初始磁能密度。令一个中性无质量标量的空间初值为常数，法向动量为 $\pi=(S_h/\kappa_{\mathrm E}-2\rho_{\mathrm{YM}})^{1/2}$。哈密顿约束此时是 $S_h=2\kappa_{\mathrm E}(\rho_{\mathrm{YM}}+\pi^2/2)$。常数标量的空间梯度与零电场使总动量密度为零，零电场也满足规范高斯约束。初值在双腰邻域成立。`OPEN` 此后两条弧的钟读数和标架输运须由实际演化确定。[静态障碍与初始约束](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7355619074)
+`MODEL / ARGUED` 静态方程的障碍仍容许时变初值。取宇宙学常数 $\Lambda=0$，以上述乘积为空间度量，令外曲率和两侧的初始电场为零，磁势仍取各侧的标架联络。空间标量曲率为 $S_h=\sum_{i=1}^2(4q_i+q_i^2)$。取足够小的正常数规范系数，使 $S_h/\kappa_{\mathrm E}-2\rho_{\mathrm{YM}}>0$，其中 $\kappa_{\mathrm E}$ 是爱因斯坦方程的引力耦合，$\rho_{\mathrm{YM}}$ 是初始磁能密度。令一个中性无质量标量的空间初值为常数，法向动量为 $\pi=(S_h/\kappa_{\mathrm E}-2\rho_{\mathrm{YM}})^{1/2}$。哈密顿约束此时是 $S_h=2\kappa_{\mathrm E}(\rho_{\mathrm{YM}}+\pi^2/2)$。常数标量的空间梯度与零电场使总动量密度为零，零电场也满足规范高斯约束。初值在双腰邻域成立。[静态障碍与初始约束](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7355619074)
+
+`MODEL` 在这个 $1+6$ 维爱因斯坦–杨–米尔斯–标量模型中，先取两套规范场的共同常数 $\kappa_{\mathrm E}w=1/256$。取上述初值的同一个光滑局部演化，用 $\tau$ 表示从初始片出发的法向测地线固有时。在初始子午位置 $(s,0)$，把两侧各自的单位角向量随这族测地线拖曳。$L_i$ 是第 $i$ 侧拖曳向量的当前长度除以其初始长度，可由邻近测地线的角向分离读出。若用这些测地线扫出无穷窄的类时条带，$L_i$ 也是单位初始宽度、单位固有时的固有面积。
+
+`ARGUED` 记 $D=L_2-L_1$。等耦合下的两因子交换使 $D(\tau,0)=0$，第一侧的子午反射使 $D$ 对 $s$ 为偶。两侧的标架联络随这些空间等距自然变换。时间反演与标量绕初值反射的组合保持所选的正法向动量，使长度对 $\tau$ 为偶。初始长度归一化与零外曲率给出 $D(0,s)=\partial_\tau D(0,s)=0$。于是 $D(\tau,s)=\tau^2s^2H(\tau,s)$，其中 $H$ 光滑。取 $\gamma$ 为实际正零点的纵标。冻结的经典 RH 给出临界线上的 Cayley 标尺，这里用它制备 $s_\gamma=r_0\arctan(1/(2\gamma))$，其中 $r_0=f(0)$。[初始角向加速度差](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366025853)
+
+`ARGUED / CERT` 取 $q_0=4+2\sqrt2$ 及 $B_0=1+q_0-(2q_0/256)(1+q_0^2/2)$。初始爱因斯坦方程给出 $H(0,0)=B_0/(2\sqrt2\,r_0^2)>0$。因此存在同一个短区间 $0<\tau<\tau_*$，使所有充分高的零点处的 $D(\tau,s_\gamma)$ 都夹在 $\tau^2/\gamma^2$ 的两个正常数倍之间。条带单位初始宽度的累计固有面积差须沿固有时积分该读数。两重极限及固定时刻的首项分别为
+
+$$
+\begin{gathered}
+\lim_{\substack{\tau\to0^+\\\gamma\to\infty}}
+\frac{\gamma^2 D(\tau,s_\gamma)}{\tau^2}
+=\frac{B_0}{8\sqrt2}=0.57729626009738\ldots,\\
+D(\tau,s_\gamma)=\frac{C_\tau}{\gamma^2}+O_\tau(\gamma^{-4}),
+\qquad C_\tau=\frac{r_0^2}{8}\partial_s^2D(\tau,0)=\frac{\tau^2r_0^2}{4}H(\tau,0).
+\end{gathered}
+$$
+
+`MODEL / ARGUED` 保持空间度量、初始磁联络和零点制备不变，允许同一个正常数耦合 $c=\kappa_{\mathrm E}w$ 随初值的选择而变。取正交标架的曲率生成元为单位，磁能密度按 $w\sum_{i<j}|F_{ij}|^2/2$ 归一。记 $x=2+1/f(s_\gamma)$、$A(y)=4y+y^2$、$P(y)=2y^2+y^4/4$、$M(x)=(x+q_0)(1+(x^2+q_0^2)/4)$。中心哈密顿约束给出 $\kappa_{\mathrm E}\pi_0^2=2[A(q_0)-cP(q_0)]$，所以 $0<c<c_{\max}=A(q_0)/P(q_0)$ 时，在中心邻域可取光滑的正法向动量。初始角向加速度差为 $\partial_\tau^2D(0,s_\gamma)=(x-q_0)[1+(x+q_0)/2-cM(x)]$。高零点的 $\gamma^{-2}$ 首项系数在 $c_*=(1+q_0)/M(q_0)$ 处从正变负。`CERT` $c_*\approx0.02357614$、$c_{\max}\approx0.11611652$。准许的 $c=1/256$ 与 $c=1/32$ 在第一及第 6709 个正零点分别给出正、负初始差。对每个非临界耦合，光滑性把高零点的符号延续到该耦合对应的充分短正固有时。[临界耦合、初值约束与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367373662)
+
+`ARGUED / CERT` 在 $c=c_*$ 时，令 $d=x-q_0$、$b_*=1/2-c_*(1+3q_0^2/2)$，则初始差恰为 $d^2(b_*-c_*q_0d-c_*d^2/4)$。由于 $\gamma^2d\to\sqrt2/8$，得到 $\gamma^4\partial_\tau^2D(0,s_\gamma)\to b_*/32\approx-0.03664118$。
+
+`MODEL / CERT` 在上述双腰初值的光滑局部爱因斯坦–杨–米尔斯–标量演化中，取 $c=c_*$。规范场随场方程演化，须计入磁场及其度量收缩的变化，也须计入初始曲率的协变散度激发的电场。ADM 演化与独立的坐标展开在 $\mathbb Q(\sqrt2)$ 上给出相同系数，另一个 Arb 区间计算复核了它们。 [场方程推导、精确证书与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367674938)
+
+$$
+\begin{aligned}
+J&=[\tau^4s^2]D=-\frac{1385246}{8405}-\frac{5884243}{50430}\sqrt2<0,\\
+B&=[\tau^2s^4]D=-\frac{3269}{41}-\frac{4615}{82}\sqrt2<0.
+\end{aligned}
+$$
+
+`ARGUED` 由上述反射与交换对称性以及 Taylor 公式，得 $D(\tau,s)=\tau^2s^2[J\tau^2+Bs^2+O((\tau^2+s^2)^2)]$。两个系数都为负，因此在同一个充分短的正固有时区间内，对所有充分小的非零 $s$ 都有 $D<0$。代入 RH 给出的 Cayley 标记 $s_\gamma$，每个固定且充分短的正固有时都有
+
+$$
+\begin{aligned}
+D(\tau,s_\gamma)&=\frac{C_\tau}{\gamma^2}+O_\tau(\gamma^{-4}),\\
+C_\tau&=\frac{r_0^2J}{4}\tau^4+O(\tau^6)<0.
+\end{aligned}
+$$
+
+因此高零点处，初始加速度差按 $\gamma^{-4}$ 衰减，固定正固有时的长度差按 $\gamma^{-2}$ 衰减。
+
+`ARGUED` 给定引力耦合与上述归一，独立测得中心标量法向动量 $\pi_0$，即可用 $c=[A(q_0)-\kappa_{\mathrm E}\pi_0^2/2]/P(q_0)$ 预测响应，无须先量待预测的角向差。同一几何与 RH 标尺容许上述两种反号响应。`OPEN` 从同一作用量决定耦合或物质初值，仍是统一问题的一步。
+
+`OPEN` 要为这些短时区间给出以秒计的时长，或检验指定正固有时与零点纵标处的符号，仍需对局部演化的高阶导数给出定量界，以控制 Taylor 余项。在实际演化中，两条标记路线能否保持等用时，以及等用时的路线在共用标架中的相对完整变换，仍待确定。从单一主联络决定耦合、标量初值和零点制备也仍开放。[光滑演化的论证、系数复算与实际零点抽样](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367244300)
 
 同一副原生标架还能检验两位观察者怎样看自由落体。给七维母空间到四维时空的一台半黎曼下沉 $\pi$ 安装两种表头。左半元的三个符号 $s$ 在水平时空里选择四速度 $X_s=\Gamma(e_0+\beta s/\sqrt3)$，其中 $0<\beta<1$、$\Gamma=(1-\beta^2)^{-1/2}$。右半元的三个符号 $t$ 指定三维竖直空间的单位方向 $n_t=t/\sqrt3$。沿 $X_s+n_t$ 发出零测地线，测量其投影在起始事件垂直于 $d\pi X_s$ 的加速度。这种方向制备与加速度测量是额外的仪器条件。若 $B=\nabla d\pi$，每次测量给出 $B(X_s+n_t,X_s+n_t)$ 的横向分量。
 

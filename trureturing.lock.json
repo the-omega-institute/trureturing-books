@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "64592e98803f0b5f02132d0342ff2a54d3bfc7b0",
-  "pinned_at": "2026-12-03T09:25:21Z",
+  "pinned_at": "2026-12-03T10:22:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15938,6 +15938,19 @@
       "statement_id": "sha256:aa98f3d97aefae1bd76833f5e8f63d71879209a9a35f8af5d9afd5f31ebb96f7",
       "line": 30,
       "signature": "theorem finite_record_pinching_idempotent {n kappa : Type*} [Fintype n] [DecidableEq n] [Fintype kappa] (P : kappa -> Matrix n n ℂ) (hP : IsRecordMeasurement P) : Function.comp (unreadState P) (unreadState P) = unreadState P"
+    },
+    "D5/S3/Observer/Conditioning/FourLabelledThroatInverse.sharp_four_output_floor": {
+      "module": "D5/S3/Observer/Conditioning/FourLabelledThroatInverse",
+      "name": "D5.S3.Observer.Conditioning.FourLabelledThroatInverse.sharp_four_output_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:3f13373d188012f9a2eedb9c886e1dede5cc35d7883593b920b8c7a7c62a04a0",
+      "line": 87,
+      "signature": "theorem sharp_four_output_floor (z : (ℝ × ℝ) × (ℝ × ℝ)) (hm : z.1.1^2+z.1.2^2=1) (hh : z.2.1^2+z.2.2^2=1) (hx : 0≤z.2.1) (hs : 0<z.2.2) : 70/Real.sqrt 4581161 ≤ fourSecant z ∧ ∃ p : ℝ × ℝ, p.1^2+p.2^2=1 ∧ fourSecant (p,(0,1))=70/Real.sqrt 4581161",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Conditioning/LaggedRetentionInverse.lagged_inverse": {
       "module": "D5/S3/Observer/Conditioning/LaggedRetentionInverse",
@@ -33918,6 +33931,19 @@
       "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
       "line": 24,
       "signature": "theorem LFunction_eq_zero_re : DirichletLZerosOnLine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.LFunction_eq_zero_re_of_isPrimitive": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "LFunction_eq_zero_re_of_isPrimitive",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 26,
+      "signature": "theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
