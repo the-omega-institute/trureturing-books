@@ -93,6 +93,78 @@ In particular, the ideal value $2/N$ is attained exactly when every prime congru
 
 The primes three and seven alone exclude attainment at a set of depths of natural density exactly $25/48$. For $p=3,7$ the order of $5$ modulo $p$ is $p-1$ and its power $5^{p-1}$ modulo $p^2$ is respectively $7,43$. Applying the binomial theorem to successive $p$th powers gives order $(p-1)p^{j-1}$ modulo $p^j$. The congruence $2\cdot5^d=1\bmod p^j$ thus has one solution per period of that length. The density of depths with exponent exactly $j\ge1$ is $p^{-j}$. Summing over odd $j$ gives $p/(p^2-1)$. Truncating to $j<J$ omits a set of upper density at most $1/((p-1)p^{J-1})$, establishing natural density for the sum. The solutions modulo three have odd depth and the solutions modulo seven have $d=2\bmod6$, so these sets are disjoint. Their densities add to $3/8+7/48=25/48$. Other primes congruent to three modulo four can also obstruct attainment.
 
+## Angular precision of native Hurwitz gates
+
+<a id="angular-octant-hurwitz-angular-leakage-law-detail"></a>
+
+**What fraction of a primitive boundary signal remains outside the scalar port on average?** `MODEL / ARGUED` Sample the coprime pairs $p,q\ge1,\ p^2+q^2\le R^2$ uniformly. Let $\ell$ denote the complementary intensity after choosing the [best native gate](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor). For $0\le a\le1/2$, as $R\to\infty$ one has
+$$
+\Pr(\ell\ge a)\longrightarrow\frac{2}{\pi}\arcsin(1-2a),\qquad
+\mathbb E\,\ell\longrightarrow\frac12-\frac1\pi.
+$$
+Writing $\theta=\arg(p+iq)$ gives $\ell=(1-|\cos4\theta|)/2$. In a fixed sector of width $\Delta$ the number of all lattice points is $\Delta R^2/2+O(R+1)$ since only boundary unit cells affect the area estimate. Möbius inversion over common divisors gives $\Delta R^2/(2\zeta(2))+O(R\log(2R))$ primitive points. Thus $\theta$ is asymptotically uniform, $4\theta$ ranges over a full circle, and integration gives the stated formulas. In particular, the limiting fraction is $1/3$ at $a=1/4$.
+
+`CERT` The finite closed-disk certificate uses $p,q\in\mathbb Z_{\ge1}$, $\gcd(p,q)=1$, and $p^2+q^2\le1000^2$. Enumerate $p=1,\dots,999$ in increasing order and, for each $p$, enumerate $q=1,\dots,\lfloor\sqrt{1000^2-p^2}\rfloor$ in increasing order. Keep the coprime pairs. Put $N=(p^2+q^2)^2$ and apply the exact integer test
+
+$$
+2\left|N-8p^2q^2\right|\le N.
+$$
+
+Equivalently, compare $2\left|p^4-6p^2q^2+q^4\right|$ with $(p^2+q^2)^2$. The enumeration gives $477443$ primitive addresses, of which $159148$ pass the $\ell\ge1/4$ threshold.
+
+`NUM` On the same enumeration, compute $\ell=(N-\left|p^4-6p^2q^2+q^4\right|)/(2N)$ by forming each numerator and denominator as integers and dividing in IEEE 754 binary64. Starting at zero, add the results one at a time in the order above, then divide by the number of addresses. This gives $0.18168106987945665$, which rounds to $0.1816811$ at seven decimal places.
+
+`ARGUED` The limiting mean intensities of the bright and complementary ports give the residue shares at the [real pole of the unnormalized rim moment](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-zeta-collision). The sector remainder is uniform in the angles since the total length of the arc and both radii is uniformly bounded at each $R$. Each superlevel set of $\ell$ consists of a bounded number of sectors. Integrating over levels therefore gives the same $O(R\log(2R))$ counting remainder for the weighted sum. Partial summation in $u=3s/2$ gives a holomorphic remainder on $\Re u>1/2$. Consequently the optimal bright port carries the fraction $1/2+1/\pi$ of the total residue at $s=2/3$ and the complementary port carries $1/2-1/\pi$. The finite root corners and the common analytic factors on the three edges preserve these residue ratios. These statements concern the real pole.
+
+<a id="angular-octant-hurwitz-pell-envelope-detail"></a>
+
+**Which rational addresses approach the native half-intensity limit most closely?** `MODEL / ARGUED` For the [fixed scalar port](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor) let $\ell(p,q)$ be the complementary intensity after choosing the best native gate. By reflecting the edge take $p\ge q\ge1$, and write $N=p^2+q^2$. Its gap from $1/2$ satisfies
+$$
+\frac12-\ell(p,q)\ \ge\ \frac{\sqrt{2N^2-1}}{2N^2}.
+$$
+Equality holds precisely when $|(p-q)^2-2q^2|=1$. Put $x=(p^2-q^2)/N,\ y=2pq/N$, both nonnegative. Irrationality of $1+\sqrt2$ makes the integer $p^2-2pq-q^2$ nonzero, so $d=|x-y|\ge1/N$. The identity $x^2+y^2=1$ gives $2(1/2-\ell)=|x^2-y^2|=d\sqrt{2-d^2}$. The right side increases strictly for $0\le d\le1$. Substitution of $1/N$ gives the bound and equality condition.
+
+Start from $(2,1)$ and iterate $(p,q)\mapsto(2p+q,p)$. The quadratic form $p^2-2pq-q^2$ changes sign at each step and coprimality is preserved. This yields infinitely many addresses attaining equality. The first four norms $N=5,29,169,985$ give twice the gap as $7/25,41/841,239/28561,1393/970225$. Along this path $1/2-\ell\sim1/(\sqrt2\,N)$, specifying the arithmetic rate at which the hardest two-port balance is approached.
+
+<a id="angular-octant-native-parity-priority-detail"></a>
+
+**Can a fixed first-divisible gate choose the brightest output at every boundary address?** `MODEL / ARGUED` Encode the input in four integer registers and declare a §38.18 bilateral gate eligible when its output lies in $\mathbb Z^4$. For the address in the [optimal scalar readout](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor), put $A=p^2-q^2,\ C=2pq,\ d=\gcd(A,C)$ and use the reduced integer payload $V=(A,C,0,0)/d$. Read the direction after normalization and test divisibility on the integer payload.
+
+For any integer quaternion $V$, split the gates by the Hamming distance of their two trigrams. The $8+24=32$ even-distance gates are always eligible. The remaining 32 odd-distance gates are eligible precisely when the sum of the four input coordinates is even. Indeed $H(V)=(u_\alpha V\bar u_\alpha)(u_\alpha\bar u_\beta)$. Conjugation first permutes the three imaginary coordinates with signs. At even distance the last factor is a signed coordinate unit, so the entire gate is a signed permutation. At odd distance all four coordinates of the last factor are $\pm1/2$. Each output is then half a signed sum of all four input coordinates, giving the same parity test. An integral output preserves the squared norm and therefore also the parity of the coordinate sum in later frames. Induction gives an exact criterion for a word to be legal step by step. From an even coordinate sum every prefix of every word runs on integer registers. From an odd sum every prefix is legal if and only if every gate in the word has even distance. For an odd-distance gate $H$, the product $H^{-1}H$ always returns the input, although its first step already fails at an input of odd coordinate sum. [Endpoints and prefixes of integer gates](ch03-s04-s11-composable-smoothing-windows.md#ou-window-integer-gate-fusion) The criterion can be checked on 64 gates and all 16 input parity classes.
+
+The reduced edge payload always has odd coordinate sum. Opposite parities of $p,q$ give $d=1$. When both are odd, $d=2$, with $A/2$ even and $C/2$ odd. No odd prime can divide both $A,C$ since $p,q$ are coprime. Thus precisely the 32 even-distance gates pass, including choices that bring either the real or the $\mathbf i$ axis into the scalar port. Address-dependent priority needs just the comparison bit between $A^2$ and $C^2$ to attain the optimal brightness. With one fixed list and its first eligible gate, every reduced edge address selects the same gate. Even when the lists may vary with the frame number, an address-independent priority schedule and stopping time force the same word of signed permutations at every input by induction. A fixed terminal scalar readout then always pulls back to the same axis. The addresses $(2,1)$ and $(4,1)$ have reduced payloads starting with $(3,4)$ and $(15,8)$, even agreeing coordinate by coordinate modulo two. The first has a strict optimum on the $\mathbf i$ axis, the second on the real axis. At least two distinguishable priority choices are therefore necessary in this model. The comparison bit attains the bound in a single frame. Doubling the payload opens the other 32 gates, so an integer divisibility model must specify the register normalization along with the ray.
+
+<a id="angular-octant-priority-bit-angular-precision-detail"></a>
+
+**How much angular precision does it take to read a single priority bit?** `MODEL / ARGUED` Take $p\ge q\ge1$ and measure the angle $\phi$ of the boundary direction $g=(x,y)$ in the fixed real and $\mathbf i$ axes. Route the closer axis to the scalar port. Allow arbitrary angular error up to $\eta$ and let the instrument compare using only the reported angle. The angular margin of a given address from the decision boundary is
+$$
+d(p,q)=\arcsin\frac{|p^2-2pq-q^2|}{\sqrt2\,N}
+\ \ge\ \arcsin\frac{1}{\sqrt2\,N}.
+$$
+Indeed $\sin|\phi-\pi/4|=|x-y|/\sqrt2$. The optimal axis is robust when $\eta<d(p,q)$, and at $\eta=d$ a tied report is possible. The [Pell equality addresses](#angular-octant-hurwitz-pell-envelope-detail) approach from alternating sides. At sufficient depth any fixed positive error accommodates two addresses with opposite strict optimal axes. If $N\le X$ is known, $\eta<\arcsin(1/(\sqrt2 X))$ suffices uniformly.
+
+The scale is also necessary for an instrument required to recover every strict winner from the angle report alone. Take two successive Pell equality rays. Their norm ratio tends to $(1+\sqrt2)^2$. They lie on opposite sides, separated by the sum of their margins. Taking the larger norm to be the last one at most $X$ makes both norms comparable to $X$. An angular error of order $1/X$ can therefore merge the two reports at their midpoint. For a uniform angular precision measured as $2^{-b}$ and assessed using the corresponding worst-case angular error, this takes $b=\log_2X+O(1)$ precision bits. The terminal control remains a binary choice. Storing rational coordinates and comparing integers gives a different input model.
+
+## Oriented one-turn and two-turn spinor readings
+
+<a id="angular-octant-one-two-cyclic-frame-orientation-detail"></a>
+
+**How much path information can a change of viewing frame align after one native gate versus two?** `MODEL / ARGUED` Take the §38.18 equal-trigram gate $C(h)=u h\bar u$, with $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$. In the fixed basis $C$ cycles $\mathbf i,\mathbf j,\mathbf k$ and fixes scalars. For a [root-edge input](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor) $g=x+y\mathbf i$, the one- and two-gate endpoints are $x+y\mathbf j$ and $x+y\mathbf k$. Both have scalar intensity $x^2$, and their Euclidean inner product in the common frame is $x^2$, so their projective overlap (the squared Euclidean inner product) is $x^4$. At $(x,y)=(3/5,4/5)$ it is $81/625$. Assigning one external tick to the single gate and half a tick to each of the two gates gives equal external durations. This schedule is an additional input. [Bilateral gate definition in Quantum Geometry §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/e0fa824cf815d4315a0159c20b2ba1c3524b0fe2/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L247)
+
+An orientation-preserving rational orthogonal frame $T$ can fix the scalar axis and $\mathbf i$ pointwise and send $\mathbf j\mapsto\mathbf k,\ \mathbf k\mapsto-\mathbf j$. Then $Tg=g$ and $T(Cg)=C^2g$ on the entire root edge. At the next concatenation $T(C^2g)=x-y\mathbf j$, whereas $(C^2)^2Tg=x+y\mathbf j$. At the rational input above these endpoints even have distinct projective directions. Any word of native bilateral gates fixing scalars and $\mathbf i$ pointwise must act by conjugation with a Hurwitz unit commuting with $\mathbf i$. The choices are $\pm1,\pm\mathbf i$. They all preserve the line of $\mathbf j$, so the native words cannot realize even this one-step endpoint calibration.
+
+If a single linear orthogonal frame $J$ must fix the input plane pointwise, with $J(1)=1$ and $J(\mathbf i)=\mathbf i$, and satisfy $JC=C^2J$ for arbitrary concatenation, the basis relations force $J\mathbf j=\mathbf k,\ J\mathbf k=\mathbf j$. This swap is norm preserving, has determinant $-1$, and works for every concatenation. Permitting an orientation reversal of the viewing frame thus gives a testable difference. The common scalar slice, external schedule, one-endpoint calibration, and simultaneous calibration of all words have explicit conditions in this model.
+
+<a id="angular-octant-one-two-signed-spinor-witness-detail"></a>
+
+**Does the one-gate versus two-gate alignment retain its sign in the spinor lift?** `MODEL / ARGUED` Use the [frame fixing the input plane and swapping $\mathbf j,\mathbf k$](#angular-octant-one-two-cyclic-frame-orientation-detail) $J$, and the elementary spinor $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$. On imaginary three-space, $J$ and $-J$ induce the same conjugation on rotations. The latter is a half-turn about $\mathbf j-\mathbf k$, implemented with the rational quaternion $n=\mathbf j-\mathbf k$ by $S(h)=nhn^{-1}$, where $n^{-1}=(-\mathbf j+\mathbf k)/2$. The map $S$ supplies an identity-preserving spinor realization of the change of rotation frame.
+
+Since $S$ negates $\mathbf i+\mathbf j+\mathbf k$, it sends $u$ to $\bar u$. Direct multiplication gives $u^3=-1,\ u^6=1$. Fix the same signed rotor $u$ for each elementary $C$. Then for every $m\ge0$, $S(u^m)=u^{-m}=(-1)^m\,u^{2m}$.
+
+The rotation endpoints match for all $m$, while the signed words differ by a minus sign for odd $m$. At the shortest positive common projective closure, $m=3$, their signed endpoints are $-1,+1$. This gives the spinor closure in §30.8 a concrete pair of rational words.
+
+A squared overlap erases this sign. Supply an equal-amplitude, phase-locked reference arm in the identity state and prescribe bright intensity $\|(1+h)/2\|^2=(1+\Re h)/2$. The two readings are $3/4,1/4$ at $m=1$ and $0,1$ at $m=3$. This measurement requires the relative sign and reference arm. Observing conjugation alone or observing a projective direction gives the endpoints aligned in the $J$ frame.
+
 ## Finite calibration and stability of native path clocks
 
 <a id="native-clock-hurwitz-finite-path-clock-condition"></a>
@@ -162,7 +234,7 @@ A different instrument assigns a time $w_g$ to each address independently of the
 
 **If each of the sixty-four addresses supplies a register-independent unit phase, does equality along common-endpoint routes of equal depth force a common phase on every address?** `MODEL` On the signed Hurwitz group $G$ use the same $z_{lr}$ at all inputs $x$ for the address taking $x$ to $l x r^{-1}$. Compare phases with a calibrated reference. Apply the [two-step transport criterion](#native-clock-native-unitary-flat-transport) in one dimension after comparing parallel gate addresses. It gives $z_{lr}=C f(l x r^{-1})/f(x)$ for a unit constant $C$ and a circle-valued function normalized by $f(1)=1$.
 
-`ARGUED` Fix the right trigram and compose the permutation for one left trigram with the inverse for another. This produces pure left multiplication by $l_1 l_2^{-1}$. Since every address has a register-independent multiplier, the ratio of the two $f$ readings under each such left translation is independent of $x$. Trigram quotients cover every group element except $-1$, and hence generate $G$. Thus $f(hx)=f(h)f(x)$ for all $h,x$, so $f$ is a character $\chi$. Conversely every character gives equal phase at fixed depth and endpoints, with
+`ARGUED` Fix the right trigram and compose the permutation for one left trigram with the inverse for another. This produces pure left multiplication by $l_1 l_2^{-1}$. Since every address has a register-independent multiplier, the ratio of the two $f$ readings under each such left translation is independent of $x$. Trigram quotients cover every group element except $-1$, and hence generate $G$. Thus $f(hx)=f(h)f(x)$ for all $h,x$, so $f$ is a character $\chi$. Conversely, every character gives the same phase to routes with the same start, end and depth, with
 
 $$
 z_{lr}=C\,\chi(lr^{-1}).

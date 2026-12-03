@@ -93,6 +93,78 @@ $$
 
 只看素数三与七，就已经有自然密度恰为 $25/48$ 的深度被其中至少一个素数排除。对 $p=3,7$，数 $5$ 在模 $p$ 的乘法群中阶为 $p-1$，并且 $5^{p-1}$ 模 $p^2$ 分别为 $7,43$。逐次作 $p$ 次幂的二项展开使 $5$ 在模 $p^j$ 的阶为 $(p-1)p^{j-1}$。因而 $2\cdot5^d=1\bmod p^j$ 在每个这样的周期中恰有一个解。$p$ 的指数恰为 $j\ge1$ 的深度密度于是为 $p^{-j}$；对奇数 $j$ 求和得 $p/(p^2-1)$。截到 $j<J$ 时漏掉的深度总密度至多为 $1/((p-1)p^{J-1})$，所以此求和也给出了自然密度。模三的解为奇深度，模七的解为 $d=2\bmod6$，两类互不相交。相加得 $3/8+7/48=25/48$。其余模四余三的素数还可能另行阻止取等。
 
+## 原生 Hurwitz 门的角度精度
+
+<a id="angular-octant-hurwitz-angular-leakage-law-detail"></a>
+
+**在全部可见的互素边地址上，原生门平均有多少强度留在标量端口外？** `MODEL / ARGUED` 在第一象限 $p,q\ge1,\ p^2+q^2\le R^2$ 内等权采样所有互素对。用[最优原生门](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor)后，令 $\ell$ 为互补端口强度。随 $R\to\infty$，对 $0\le a\le1/2$，有
+$$
+\Pr(\ell\ge a)\longrightarrow\frac{2}{\pi}\arcsin(1-2a),\qquad
+\mathbb E\,\ell\longrightarrow\frac12-\frac1\pi.
+$$
+从空间角 $\theta=\arg(p+iq)$ 来看，$\ell=(1-|\cos4\theta|)/2$。角宽 $\Delta$ 的一个固定扇区内，全格点数量为 $\Delta R^2/2+O(R+1)$，因只有边界带中的单位格会影响面积计数。按公因数作 Möbius 反演，互素格点数为 $\Delta R^2/(2\zeta(2))+O(R\log(2R))$。故 $\theta$ 渐近均匀，$4\theta$ 走遍整周，积分即得两式。特别地，$a=1/4$ 时极限比例为 $1/3$。
+
+`CERT` 固定闭圆盘的有限证书取 $p,q\in\mathbb Z_{\ge1}$、$\gcd(p,q)=1$ 且 $p^2+q^2\le1000^2$。按 $p=1,\dots,999$ 增序枚举，对每个 $p$ 再按 $q=1,\dots,\lfloor\sqrt{1000^2-p^2}\rfloor$ 增序枚举，只保留互素对。写 $N=(p^2+q^2)^2$，用整数判据
+
+$$
+2\left|N-8p^2q^2\right|\le N
+$$
+
+筛选 $\ell\ge1/4$ 的地址，等价地比较 $2\left|p^4-6p^2q^2+q^4\right|$ 与 $(p^2+q^2)^2$。该枚举给出 $477443$ 个互素地址，其中 $159148$ 个通过阈值。
+
+`NUM` 在同一枚举中计算 $\ell=(N-\left|p^4-6p^2q^2+q^4\right|)/(2N)$。先以整数得到每项的分子和分母，再作 IEEE 754 双精度（binary64）除法，从零起按上述顺序逐项累加，最后除以样本数。所得浮点均值为 $0.18168106987945665$，舍入到小数点后七位为 $0.1816811$。
+
+`ARGUED` 亮端口与互补端口的极限平均强度给出[未归一边界矩的实极点](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-zeta-collision)的留数比例。对扇区的误差估计在扇区角上一致，因圆弧和两条半径的总长度有统一上界。对 $\ell$ 的超水平集作层积分时，每个超水平集由有界个扇区组成，故加权和也有 $O(R\log(2R))$ 误差。以 $u=3s/2$ 作分部求和，误差项对应的函数在 $\Re u>1/2$ 全纯。于是 $s=2/3$ 的总留数中，最优亮端口占 $1/2+1/\pi$，互补端口占 $1/2-1/\pi$。有限根角和三处边上共同的解析因子均与此留数比例相容。这两项是实极点上的比例。
+
+<a id="angular-octant-hurwitz-pell-envelope-detail"></a>
+
+**哪些有理地址最接近原生门的半强度极限？** `MODEL / ARGUED` 在[固定标量端口](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor)上令 $\ell(p,q)$ 为选出最优原生门后落在互补端口的强度。利用根边反射取 $p\ge q\ge 1$，记 $N=p^2+q^2$。该地址与极限 $1/2$ 间的差满足
+$$
+\frac12-\ell(p,q)\ \ge\ \frac{\sqrt{2N^2-1}}{2N^2}.
+$$
+等号恰在 $|(p-q)^2-2q^2|=1$ 时成立。写 $x=(p^2-q^2)/N,\ y=2pq/N$，则 $x,y\ge0$。因 $1+\sqrt2$ 无理，整数 $p^2-2pq-q^2$ 非零，故 $d=|x-y|\ge1/N$。由 $x^2+y^2=1$ 得 $2(1/2-\ell)=|x^2-y^2|=d\sqrt{2-d^2}$。右边在 $0\le d\le1$ 严格递增，代入 $1/N$ 即得结论。
+
+从 $(2,1)$ 起反复取 $(p,q)\mapsto(2p+q,p)$，二次式 $p^2-2pq-q^2$ 每次变号，互素性保持。这给出无穷多个取等地址。前四个范数 $N=5,29,169,985$ 对应的二倍差恰为 $7/25,41/841,239/28561,1393/970225$。因此沿这一路径 $1/2-\ell\sim1/(\sqrt2\,N)$。观测最难分辨的两端口平衡点具有明确的算术逼近速率。
+
+<a id="angular-octant-native-parity-priority-detail"></a>
+
+**固定的“首条可整除门”能否选出每个边地址的最亮结果？** `MODEL / ARGUED` 用四个整数寄存器编码输入，以输出仍在 $\mathbb Z^4$ 作为 §38.18 双侧门的可用条件。取[最优标量读出](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor)中的地址，令 $A=p^2-q^2,\ C=2pq,\ d=\gcd(A,C)$，用最简整数载荷 $V=(A,C,0,0)/d$。此处方向用归一化后的载荷读出，整除性在整数载荷上检查。
+
+对任一整数四元数 $V$，按两组三爻符号的 Hamming 距离分类。距离偶数的 $8+24=32$ 个门始终可用。距离奇数的其余 32 个门恰在四个输入坐标之和为偶数时可用。事实上写 $H(V)=(u_\alpha V\bar u_\alpha)(u_\alpha\bar u_\beta)$。共轭先对三个虚坐标作带符号排列。后一因子在偶距时为带符号的坐标轴单位，故整个门是带符号排列。奇距时后一因子四个坐标均为 $\pm1/2$，四个输出都是输入四坐标某种带符号和的一半。这给出同一个模二条件。只要输出为整数，平方范数不变，坐标和的奇偶性也在以后的各帧保持。归纳可得整条门字逐步合法的判别。初始坐标和为偶数时，每一字的每个前缀都能在整数寄存器上运行；初始坐标和为奇数时，当且仅当字中的每一个门都属偶距离类，每个前缀才合法。对含奇距门 $H$ 的 $H^{-1}H$，合成端点总是初始输入，但奇坐标和输入的第一步已不合法。[整数门的端点与前缀](ch03-s04-s11-composable-smoothing-windows.md#ou-window-integer-gate-fusion) 逐个检查 64 个门和 16 种模二输入可复算此判别。
+
+最简边载荷的坐标和总是奇数。若 $p,q$ 异奇偶，则 $d=1$；若均为奇数，则 $d=2$ 且 $A/2$ 偶、$C/2$ 奇。没有奇素数能同时整除 $A,C$，因为 $p,q$ 互素。故恰有上述 32 个门通过整除检查，其中包含把实轴或 $\mathbf i$ 轴送入标量端口的两种选择。允许按地址重排优先级时，只需比较 $A^2$ 与 $C^2$ 的一位结果即可取到最优亮度。若预先固定一份门表，只执行首个可用门，则所有最简边地址都会选择同一个门。若门表可随预定帧数变动，但列表及停机步数均与地址无关，同样的归纳使每个输入执行同一串带符号排列。固定终端标量读头于是总拉回同一条轴。取地址 $(2,1)$ 与 $(4,1)$，最简整数载荷的前两项分别为 $(3,4)$、$(15,8)$，甚至有相同的逐坐标模二余数；前者的严格最优轴是 $\mathbf i$，后者的严格最优轴是实轴。所以本模型至少需要两种可区分的优先选择，上述比较位在单帧中即达到下界。把载荷整体乘二会开放另外 32 个门，因此整除模型要同时指定射线与整数寄存器的归一方式。
+
+<a id="angular-octant-priority-bit-angular-precision-detail"></a>
+
+**输出只有一位优先选择，读出这一位需要多少角精度？** `MODEL / ARGUED` 取 $p\ge q\ge1$，在固定实轴与 $\mathbf i$ 轴上测量边方向 $g=(x,y)$ 的角度 $\phi$，然后把更靠近的轴送入标量端口。噪声模型允许任意不超过 $\eta$ 的角误差，且仪器只由报告的角度作比较。对一个给定地址，其到两种选择边界的角距离为
+$$
+d(p,q)=\arcsin\frac{|p^2-2pq-q^2|}{\sqrt2\,N}
+\ \ge\ \arcsin\frac{1}{\sqrt2\,N}.
+$$
+这是因为 $\sin|\phi-\pi/4|=|x-y|/\sqrt2$。$\eta<d(p,q)$ 时最优轴可稳健判定；误差达到 $d$ 时允许刚好报告平局。[Pell 等号地址](#angular-octant-hurwitz-pell-envelope-detail)交替位于边界两侧，因此任意固定正精度都能在足够深处容纳两个严格最优轴相反的地址。若已知 $N\le X$，则 $\eta<\arcsin(1/(\sqrt2 X))$ 对所有这些地址都够用。
+
+此量级对于只凭角报告、要求每个地址严格判对的仪器也是必要的。取连续的两条 Pell 等号射线，其范数之比趋于 $(1+\sqrt2)^2$，二者隔着边界，角间距为各自 $d$ 之和。对较大的范数 $N\le X$ 取不超过 $X$ 的最后一项，两个范数均与 $X$ 同阶。于是用 $O(1/X)$ 的角误差就能把两个报告合到同一点。若均匀角度量化的分辨率按 $2^{-b}$ 计，并用相应的最坏角误差检验，所需精度为 $b=\log_2 X+O(1)$ 位。最终控制输出始终只有二选一；保存有理坐标并做整数比较则使用另一种输入模型。
+
+## 一次与两次正交的有向旋量读数
+
+<a id="angular-octant-one-two-cyclic-frame-orientation-detail"></a>
+
+**同一原生门走一次与走两次，换观测角能对齐多少路径信息？** `MODEL / ARGUED` 取 §38.18 的等卦门 $C(h)=u h\bar u$，$u=(1+\mathbf i+\mathbf j+\mathbf k)/2$。在固定基上 $C$ 顺次把 $\mathbf i,\mathbf j,\mathbf k$ 循环置换，固定标量。对[根边输入](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor) $g=x+y\mathbf i$，一次与两次分别到达 $x+y\mathbf j$ 和 $x+y\mathbf k$。两者的标量强度同为 $x^2$，共同坐标系内的欧氏内积为 $x^2$，故射影重叠（欧氏内积的平方）为 $x^4$。例如 $(x,y)=(3/5,4/5)$ 给出 $81/625$。若外钟为单门分配一拍、为两门各分配半拍，则外部经过时间相等。这一时间表需单独给定。[《量子几何》§38.18.3 双侧门原定义](https://github.com/the-omega-institute/trureturing-books/blob/e0fa824cf815d4315a0159c20b2ba1c3524b0fe2/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L247)
+
+允许保持定向的有理正交标尺 $T$ 固定实轴与 $\mathbf i$，并把 $\mathbf j\mapsto\mathbf k,\ \mathbf k\mapsto-\mathbf j$，便能在整条根边上满足 $Tg=g$ 和 $T(Cg)=C^2g$。加入下一次拼接时，$T(C^2g)=x-y\mathbf j$，而 $(C^2)^2Tg=x+y\mathbf j$。对上面的有理输入，这两个端点的射影方向也不同。原生双侧门的任何字若逐点固定实轴与 $\mathbf i$，则它由一个与 $\mathbf i$ 交换的 Hurwitz 单位作共轭，只有 $\pm1,\pm\mathbf i$ 可选。这些操作都把 $\mathbf j$ 保持在同一直线上，达不到 $T$ 的单次端点校准。
+
+若要求同一线性正交标尺 $J$ 逐点固定输入面，即 $J(1)=1$ 且 $J(\mathbf i)=\mathbf i$，并对任意拼接满足 $JC=C^2J$，取实基逐项计算迫使 $J\mathbf j=\mathbf k,\ J\mathbf k=\mathbf j$。这个交换保持范数，行列式为 $-1$，并且确实对任意拼接成立。因此允许观测标尺翻转定向与否，给出了可检验的差别。同一标量切片、同一外部计时、单个端点的重新校准、对全部路径字的统一校准在这个模型中各有明确条件。
+
+<a id="angular-octant-one-two-signed-spinor-witness-detail"></a>
+
+**把翻向标尺带到旋量层后，一次门与两次门的符号还相同吗？** `MODEL / ARGUED` 沿用[固定输入面、交换 $\mathbf j,\mathbf k$ 的标尺](#angular-octant-one-two-cyclic-frame-orientation-detail) $J$ 和基本旋子 $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$。在三维虚部上，$J$ 与 $-J$ 对旋转群给出相同的共轭作用。后者是绕 $\mathbf j-\mathbf k$ 轴的半转，可用有理四元数 $n=\mathbf j-\mathbf k$ 实现 $S(h)=nhn^{-1}$，其中 $n^{-1}=(-\mathbf j+\mathbf k)/2$。这里的 $S$ 给旋转标尺间的变换提供了保持单位元的旋量表示。
+
+$S$ 把虚向量 $\mathbf i+\mathbf j+\mathbf k$ 变为其负，因而 $S(u)=\bar u$。由直接相乘可得 $u^3=-1,\ u^6=1$。若每步固定用同一带符号旋子 $u$ 实现 $C$，则对任意 $m\ge0$， $S(u^m)=u^{-m}=(-1)^m\,u^{2m}$。
+
+旋转端点的比较对所有 $m$ 都通过；带符号路径在奇数次拼接时相差负号。最短的共同投影闭环取 $m=3$，两路带符号端点为 $-1,+1$。这给 §30.8 的旋量闭环讨论一对具体的有理旋子字。
+
+普通的重叠平方会消去这个符号。若另设一个相位锁定、已知为单位元的等幅参考臂，并规定亮端口为 $\|(1+h)/2\|^2=(1+\Re h)/2$，则 $m=1$ 时两路读数为 $3/4,1/4$，$m=3$ 时为 $0,1$。此读数要求保留相对符号与参考臂。若只观测共轭作用或射影方向，则两路已在 $J$ 标定下对齐。
+
 ## 原生路径钟的有限校准与稳定性
 
 <a id="native-clock-hurwitz-finite-path-clock-condition"></a>

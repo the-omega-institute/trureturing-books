@@ -77,75 +77,15 @@ For a rational **unit** lift at a nonpolar height, put $m=(1+z)/2$. The necessar
 
 ## Angular precision of native Hurwitz gates
 
-<a id="mirror-arc-octant-hurwitz-angular-leakage-law-detail"></a>
-
-**What fraction of a primitive boundary signal remains outside the scalar port on average?** `MODEL / ARGUED` Sample the coprime pairs $p,q\ge1,\ p^2+q^2\le R^2$ uniformly. Let $\ell$ denote the complementary intensity after choosing the [best native gate](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor). For $0\le a\le1/2$, as $R\to\infty$ one has
-$$
-\Pr(\ell\ge a)\longrightarrow\frac{2}{\pi}\arcsin(1-2a),\qquad
-\mathbb E\,\ell\longrightarrow\frac12-\frac1\pi.
-$$
-Writing $\theta=\arg(p+iq)$ gives $\ell=(1-|\cos4\theta|)/2$. In a fixed sector of width $\Delta$ the number of all lattice points is $\Delta R^2/2+O(R+1)$ since only boundary unit cells affect the area estimate. Möbius inversion over common divisors gives $\Delta R^2/(2\zeta(2))+O(R\log(2R))$ primitive points. Thus $\theta$ is asymptotically uniform, $4\theta$ ranges over a full circle, and integration gives the stated formulas. In particular, the limiting fraction is $1/3$ at $a=1/4$.
-
-`CERT` The finite closed-disk certificate uses $p,q\in\mathbb Z_{\ge1}$, $\gcd(p,q)=1$, and $p^2+q^2\le1000^2$. Enumerate $p=1,\dots,999$ in increasing order and, for each $p$, enumerate $q=1,\dots,\lfloor\sqrt{1000^2-p^2}\rfloor$ in increasing order. Keep the coprime pairs. Put $N=(p^2+q^2)^2$ and apply the exact integer test
-
-$$
-2\left|N-8p^2q^2\right|\le N.
-$$
-
-Equivalently, compare $2\left|p^4-6p^2q^2+q^4\right|$ with $(p^2+q^2)^2$. The enumeration gives $477443$ primitive addresses, of which $159148$ pass the $\ell\ge1/4$ threshold.
-
-`NUM` On the same enumeration, compute $\ell=(N-\left|p^4-6p^2q^2+q^4\right|)/(2N)$ by forming each numerator and denominator as integers and dividing in IEEE 754 binary64. Starting at zero, add the results one at a time in the order above, then divide by the number of addresses. This gives $0.18168106987945665$, which rounds to $0.1816811$ at seven decimal places.
-
-`ARGUED` The limiting mean intensities of the bright and complementary ports give the residue shares at the [real pole of the unnormalized rim moment](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-zeta-collision). The sector remainder is uniform in the angles since the total length of the arc and both radii is uniformly bounded at each $R$. Each superlevel set of $\ell$ consists of a bounded number of sectors. Integrating over levels therefore gives the same $O(R\log(2R))$ counting remainder for the weighted sum. Partial summation in $u=3s/2$ gives a holomorphic remainder on $\Re u>1/2$. Consequently the optimal bright port carries the fraction $1/2+1/\pi$ of the total residue at $s=2/3$ and the complementary port carries $1/2-1/\pi$. The finite root corners and the common analytic factors on the three edges preserve these residue ratios. These statements concern the real pole.
-
-<a id="mirror-arc-octant-hurwitz-pell-envelope-detail"></a>
-
-**Which rational addresses approach the native half-intensity limit most closely?** `MODEL / ARGUED` For the [fixed scalar port](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor) let $\ell(p,q)$ be the complementary intensity after choosing the best native gate. By reflecting the edge take $p\ge q\ge1$, and write $N=p^2+q^2$. Its gap from $1/2$ satisfies
-$$
-\frac12-\ell(p,q)\ \ge\ \frac{\sqrt{2N^2-1}}{2N^2}.
-$$
-Equality holds precisely when $|(p-q)^2-2q^2|=1$. Put $x=(p^2-q^2)/N,\ y=2pq/N$, both nonnegative. Irrationality of $1+\sqrt2$ makes the integer $p^2-2pq-q^2$ nonzero, so $d=|x-y|\ge1/N$. The identity $x^2+y^2=1$ gives $2(1/2-\ell)=|x^2-y^2|=d\sqrt{2-d^2}$. The right side increases strictly for $0\le d\le1$. Substitution of $1/N$ gives the bound and equality condition.
-
-Start from $(2,1)$ and iterate $(p,q)\mapsto(2p+q,p)$. The quadratic form $p^2-2pq-q^2$ changes sign at each step and coprimality is preserved. This yields infinitely many addresses attaining equality. The first four norms $N=5,29,169,985$ give twice the gap as $7/25,41/841,239/28561,1393/970225$. Along this path $1/2-\ell\sim1/(\sqrt2\,N)$, specifying the arithmetic rate at which the hardest two-port balance is approached.
-
-<a id="mirror-arc-octant-native-parity-priority-detail"></a>
-
-**Can a fixed first-divisible gate choose the brightest output at every boundary address?** `MODEL / ARGUED` Encode the input in four integer registers and declare a §38.18 bilateral gate eligible when its output lies in $\mathbb Z^4$. For the address in the [optimal scalar readout](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor), put $A=p^2-q^2,\ C=2pq,\ d=\gcd(A,C)$ and use the reduced integer payload $V=(A,C,0,0)/d$. Read the direction after normalization and test divisibility on the integer payload.
-
-For any integer quaternion $V$, split the gates by the Hamming distance of their two trigrams. The $8+24=32$ even-distance gates are always eligible. The remaining 32 odd-distance gates are eligible precisely when the sum of the four input coordinates is even. Indeed $H(V)=(u_\alpha V\bar u_\alpha)(u_\alpha\bar u_\beta)$. Conjugation first permutes the three imaginary coordinates with signs. At even distance the last factor is a signed coordinate unit, so the entire gate is a signed permutation. At odd distance all four coordinates of the last factor are $\pm1/2$. Each output is then half a signed sum of all four input coordinates, giving the same parity test. An integral output preserves the squared norm and therefore also the parity of the coordinate sum in later frames. Induction gives an exact criterion for a word to be legal step by step. From an even coordinate sum every prefix of every word runs on integer registers. From an odd sum every prefix is legal if and only if every gate in the word has even distance. For an odd-distance gate $H$, the product $H^{-1}H$ always returns the input, although its first step already fails at an input of odd coordinate sum. [Endpoints and prefixes of integer gates](ch03-s04-s11-composable-smoothing-windows.md#ou-window-integer-gate-fusion) The criterion can be checked on 64 gates and all 16 input parity classes.
-
-The reduced edge payload always has odd coordinate sum. Opposite parities of $p,q$ give $d=1$. When both are odd, $d=2$, with $A/2$ even and $C/2$ odd. No odd prime can divide both $A,C$ since $p,q$ are coprime. Thus precisely the 32 even-distance gates pass, including choices that bring either the real or the $\mathbf i$ axis into the scalar port. Address-dependent priority needs just the comparison bit between $A^2$ and $C^2$ to attain the optimal brightness. With one fixed list and its first eligible gate, every reduced edge address selects the same gate. Even when the lists may vary with the frame number, an address-independent priority schedule and stopping time force the same word of signed permutations at every input by induction. A fixed terminal scalar readout then always pulls back to the same axis. The addresses $(2,1)$ and $(4,1)$ have reduced payloads starting with $(3,4)$ and $(15,8)$, even agreeing coordinate by coordinate modulo two. The first has a strict optimum on the $\mathbf i$ axis, the second on the real axis. At least two distinguishable priority choices are therefore necessary in this model. The comparison bit attains the bound in a single frame. Doubling the payload opens the other 32 gates, so an integer divisibility model must specify the register normalization along with the ray.
-
-<a id="mirror-arc-octant-priority-bit-angular-precision-detail"></a>
-
-**How much angular precision does it take to read a single priority bit?** `MODEL / ARGUED` Take $p\ge q\ge1$ and measure the angle $\phi$ of the boundary direction $g=(x,y)$ in the fixed real and $\mathbf i$ axes. Route the closer axis to the scalar port. Allow arbitrary angular error up to $\eta$ and let the instrument compare using only the reported angle. The angular margin of a given address from the decision boundary is
-$$
-d(p,q)=\arcsin\frac{|p^2-2pq-q^2|}{\sqrt2\,N}
-\ \ge\ \arcsin\frac{1}{\sqrt2\,N}.
-$$
-Indeed $\sin|\phi-\pi/4|=|x-y|/\sqrt2$. The optimal axis is robust when $\eta<d(p,q)$, and at $\eta=d$ a tied report is possible. The [Pell equality addresses](#mirror-arc-octant-hurwitz-pell-envelope-detail) approach from alternating sides. At sufficient depth any fixed positive error accommodates two addresses with opposite strict optimal axes. If $N\le X$ is known, $\eta<\arcsin(1/(\sqrt2 X))$ suffices uniformly.
-
-The scale is also necessary for an instrument required to recover every strict winner from the angle report alone. Take two successive Pell equality rays. Their norm ratio tends to $(1+\sqrt2)^2$. They lie on opposite sides, separated by the sum of their margins. Taking the larger norm to be the last one at most $X$ makes both norms comparable to $X$. An angular error of order $1/X$ can therefore merge the two reports at their midpoint. For a uniform angular precision measured as $2^{-b}$ and assessed using the corresponding worst-case angular error, this takes $b=\log_2X+O(1)$ precision bits. The terminal control remains a binary choice. Storing rational coordinates and comparing integers gives a different input model.
+- <a id="mirror-arc-octant-hurwitz-angular-leakage-law-detail"></a>[Average intensity outside the scalar port](appendix-g-native-clock-angles.md#angular-octant-hurwitz-angular-leakage-law-detail)
+- <a id="mirror-arc-octant-hurwitz-pell-envelope-detail"></a>[Rational addresses nearest half intensity](appendix-g-native-clock-angles.md#angular-octant-hurwitz-pell-envelope-detail)
+- <a id="mirror-arc-octant-native-parity-priority-detail"></a>[Parity and the first divisible gate](appendix-g-native-clock-angles.md#angular-octant-native-parity-priority-detail)
+- <a id="mirror-arc-octant-priority-bit-angular-precision-detail"></a>[Angular precision for the priority bit](appendix-g-native-clock-angles.md#angular-octant-priority-bit-angular-precision-detail)
 
 ## Oriented one-turn and two-turn spinor readings
 
-<a id="mirror-arc-octant-one-two-cyclic-frame-orientation-detail"></a>
-
-**How much path information can a change of viewing frame align after one native gate versus two?** `MODEL / ARGUED` Take the §38.18 equal-trigram gate $C(h)=u h\bar u$, with $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$. In the fixed basis $C$ cycles $\mathbf i,\mathbf j,\mathbf k$ and fixes scalars. For a [root-edge input](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor) $g=x+y\mathbf i$, the one- and two-gate endpoints are $x+y\mathbf j$ and $x+y\mathbf k$. Both have scalar intensity $x^2$, and their Euclidean inner product in the common frame is $x^2$, so their projective overlap (the squared Euclidean inner product) is $x^4$. At $(x,y)=(3/5,4/5)$ it is $81/625$. Assigning one external tick to the single gate and half a tick to each of the two gates gives equal external durations. This schedule is an additional input. [Bilateral gate definition in Quantum Geometry §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/e0fa824cf815d4315a0159c20b2ba1c3524b0fe2/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L247)
-
-An orientation-preserving rational orthogonal frame $T$ can fix the scalar axis and $\mathbf i$ pointwise and send $\mathbf j\mapsto\mathbf k,\ \mathbf k\mapsto-\mathbf j$. Then $Tg=g$ and $T(Cg)=C^2g$ on the entire root edge. At the next concatenation $T(C^2g)=x-y\mathbf j$, whereas $(C^2)^2Tg=x+y\mathbf j$. At the rational input above these endpoints even have distinct projective directions. Any word of native bilateral gates fixing scalars and $\mathbf i$ pointwise must act by conjugation with a Hurwitz unit commuting with $\mathbf i$. The choices are $\pm1,\pm\mathbf i$. They all preserve the line of $\mathbf j$, so the native words cannot realize even this one-step endpoint calibration.
-
-If a single linear orthogonal frame $J$ must fix the input plane pointwise, with $J(1)=1$ and $J(\mathbf i)=\mathbf i$, and satisfy $JC=C^2J$ for arbitrary concatenation, the basis relations force $J\mathbf j=\mathbf k,\ J\mathbf k=\mathbf j$. This swap is norm preserving, has determinant $-1$, and works for every concatenation. Permitting an orientation reversal of the viewing frame thus gives a testable difference. The common scalar slice, external schedule, one-endpoint calibration, and simultaneous calibration of all words have explicit conditions in this model.
-
-<a id="mirror-arc-octant-one-two-signed-spinor-witness-detail"></a>
-
-**Does the one-gate versus two-gate alignment retain its sign in the spinor lift?** `MODEL / ARGUED` Use the [frame fixing the input plane and swapping $\mathbf j,\mathbf k$](#mirror-arc-octant-one-two-cyclic-frame-orientation-detail) $J$, and the elementary spinor $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$. On imaginary three-space, $J$ and $-J$ induce the same conjugation on rotations. The latter is a half-turn about $\mathbf j-\mathbf k$, implemented with the rational quaternion $n=\mathbf j-\mathbf k$ by $S(h)=nhn^{-1}$, where $n^{-1}=(-\mathbf j+\mathbf k)/2$. The map $S$ supplies an identity-preserving spinor realization of the change of rotation frame.
-
-Since $S$ negates $\mathbf i+\mathbf j+\mathbf k$, it sends $u$ to $\bar u$. Direct multiplication gives $u^3=-1,\ u^6=1$. Fix the same signed rotor $u$ for each elementary $C$. Then for every $m\ge0$, $S(u^m)=u^{-m}=(-1)^m\,u^{2m}$.
-
-The rotation endpoints match for all $m$, while the signed words differ by a minus sign for odd $m$. At the shortest positive common projective closure, $m=3$, their signed endpoints are $-1,+1$. This gives the spinor closure in §30.8 a concrete pair of rational words.
-
-A squared overlap erases this sign. Supply an equal-amplitude, phase-locked reference arm in the identity state and prescribe bright intensity $\|(1+h)/2\|^2=(1+\Re h)/2$. The two readings are $3/4,1/4$ at $m=1$ and $0,1$ at $m=3$. This measurement requires the relative sign and reference arm. Observing conjugation alone or observing a projective direction gives the endpoints aligned in the $J$ frame.
+- <a id="mirror-arc-octant-one-two-cyclic-frame-orientation-detail"></a>[Reference frames after one and two turns](appendix-g-native-clock-angles.md#angular-octant-one-two-cyclic-frame-orientation-detail)
+- <a id="mirror-arc-octant-one-two-signed-spinor-witness-detail"></a>[The sign of the spinor lift](appendix-g-native-clock-angles.md#angular-octant-one-two-signed-spinor-witness-detail)
 
 ## Recovering winding and spin from clock measurements
 
@@ -992,3 +932,49 @@ $$
 Indeed the two matched outcome amplitudes are $(P+Q)x/2$ and $(2I-P-Q)x/2$, up to a common terminal orthogonal map. Thus every input retains unit brightness exactly when $PT=TP$, or equivalently when the window is a $T$-invariant real subspace. Treating $T$ as multiplication by the imaginary unit shows that such a window has even real dimension. Since $T$ is a signed permutation here, choosing coordinate vectors in pairs with their $T$ images gives rational invariant windows of every allowed even dimension.
 
 If $P$ has odd rank, its compression $PTP$ acts on the window by a real skew-symmetric matrix of odd size. It has a unit kernel vector $x$ in the window. The first route then returns inside with certainty, while $PTx=0$ makes the second return outside with certainty. Every odd-rank real window therefore attains $P_+=1/2$ on some input. This is a lower bound for all inputs since $-I\le P-Q\le I$. Some even-rank windows conceal the difference on every probe, and every odd-rank window admits perfect route discrimination on a suitable probe. The rank criterion uses the specified real orthogonal structure and the particular relative midpoint transport.
+
+## Path cancellation and orientation readings on prime clocks
+
+<a id="mirror-arc-klein-three-history-phase-port"></a>
+
+**Can an endpoint go dark at one port when every history takes the same time?** `MODEL` On the [prime-rotor and throat meridian](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-word-growth-and-octree), use one rotation $A$ and two throats $J$, with one laboratory tick assigned to each instruction. The three operator products $AJJ,JAJ,JJA$ act on $1$ from right to left. From $J^2=1$ and $JAJ=A^{-1}$ their endpoint exponents are $+1,-1,+1$ in that order. Add an output register with two orthogonal labels for the exponents, computed from the known word. The actual meridian rays may have nonzero overlap.
+
+Encode the three known words as orthogonal control states $|1\rangle,|2\rangle,|3\rangle$. Prepare their equal superposition, write the exponent label by a reversible lookup, and uncompute scratch records to a common state. This implements the finite label operation. Calibrate the fixed phases of the three arms and use the dial to prepare the joint state
+
+$$
+|\Psi_\phi\rangle=(|1,+\rangle+e^{i\phi}|2,-\rangle+e^{2i\phi}|3,+\rangle)/\sqrt3 .
+$$
+
+ On the history register read the equal-amplitude port $|u\rangle=(|1\rangle+|2\rangle+|3\rangle)/\sqrt3$ and record the exponent label. `ARGUED` The two projected amplitudes are $(1+e^{2i\phi})/3$ and $e^{i\phi}/3$. The joint port and label probabilities are
+
+$$
+P(u,+)=\tfrac49\cos^2\phi,\qquad P(u,-)=\tfrac19 .
+$$
+
+At $\phi=\pi/2$ the positive label, reached by two histories, goes completely dark at this port. With complete dephasing of the history register before recombination, the same joint probabilities are $2/9,1/9$ for every dial setting. Both preparations encode the same three-tick words and endpoint multiplicities. Preparation and detection take additional laboratory time. The phase scan at the specified port distinguishes them.
+
+<a id="mirror-klein-two-primes-detect-every-nonreal-zero"></a>
+
+**Can two fixed prime clocks guarantee a directional reading on every nonreal zero pair?** `MODEL` Sample $AJJ,JAJ,JJA$ with equal probabilities in the [meridian gate experiment](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-word-growth-and-octree). With one rotation and one throat the two orders have opposite exponents. Three instructions suffice for a bias. Starting at $1$, their signed endpoint exponents are $+1,-1,+1$, respectively. For each recorded exponent $e$, the clock for prime $\ell$ assigns the phase $\exp(ie\gamma\log\ell)$, where $\gamma>0$ is a nontrivial zero ordinate. By [the book's frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), $\ell^{\rho-1/2}$ itself is a unit phase.
+
+`ARGUED` The equal-weight phase average is $F(t)=\cos t+i\sin(t)/3$, where $t=\gamma\log\ell$. If the imaginary parts vanished for both $\ell=2$ and $\ell=3$, there would be positive integers $m,n$ with $\gamma\log 2=m\pi$ and $\gamma\log 3=n\pi$. Eliminating $\gamma$ would give $2^n=3^m$, contradicting unique factorization. Thus at least one imaginary part is nonzero at every positive ordinate. Keeping the positive and negative ordinate labels gives opposite imaginary parts on that clock. For either fixed prime clock, averaging its readings at the two conjugate ordinates gives $[F(t)+F(-t)]/2=\cos t$.
+
+Nonresonance uses only the signed weights and a real $\gamma>0$. At $\gamma=0$ both imaginary parts vanish. On a prescribed compact window $0<a\le\gamma\le b<\infty$, the larger absolute imaginary part is a continuous positive function and has a positive window-dependent minimum. The fraction of actual zeros where both clocks approach the real axis can also be quantified. Fix $0<\epsilon<1/3$ and count $0<\gamma\le T$ with analytic multiplicity. For a nonzero integer pair $(r,s)$, unique factorization gives $\lambda=r\log2+s\log3\ne0$. Apply the [Landau formula in Appendix C.1](appendix-c.md) at $x=\exp|\lambda|$ and normalize using critical-line location. Each resulting phase sum is $O_\lambda(T)$. Division by $N(T)\sim T\log T/(2\pi)$ gives zero in the limit. Weyl's criterion yields equidistribution on the two-dimensional phase torus. A uniform phase satisfies $|\sin t|\le3\epsilon$ on a fraction $2\arcsin(3\epsilon)/\pi$ of its circle, with boundary of measure zero. The limiting fraction for which both absolute imaginary parts are at most $\epsilon$ is therefore $[2\arcsin(3\epsilon)/\pi]^2$. Every positive threshold in this range has positive limiting frequency. Hence there is an unbounded sequence of actual zero ordinates along which the larger absolute imaginary part tends to zero.
+
+<a id="mirror-prime-two-offsets-gate-hand-zero-sign"></a>
+
+**Can the same observations distinguish reversing the gate handedness from conjugating the zero?** `MODEL` In the [meridian gate-word phase average](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-prime-zero-pair-quadrature), sample $AJJ,JAJ,JJA$ with equal probabilities. Their endpoint exponents are $+1,-1,+1$. Reverse all three exponents to obtain the second gate preparation, and label the preparations by $\alpha=\pm1$. Fix a calibrated positive zero ordinate $\gamma>0$ and a prime $\ell$. Put $t=\gamma\log\ell$ and use $\sigma=\pm1$ for the conjugate-zero label. On each history with exponent $e$ the observer applies the factor $\exp(ie\delta)$. At each setting $\delta=0,\pi/2$, record the real and imaginary parts of the average phase. The sign of the offset thus depends on the exponent of each history.
+
+`ARGUED` Write $b=1/3$ and $u=\sigma t+\delta$. Averaging over the signed exponents $(\alpha,-\alpha,\alpha)$ gives $(2e^{i\alpha u}+e^{-i\alpha u})/3$. The ordered pair of complex readings is
+
+$$
+Y_{\alpha,\sigma}=(\cos t+i\alpha b\sigma\sin t,\;-\sigma\sin t+i\alpha b\cos t).
+$$
+
+Use the Euclidean distance on $\mathbb C^2$. Flipping only $\alpha$, only $\sigma$, or both labels gives the following half-distances in that order,
+
+$$
+b,\qquad \sqrt{1+b^2}\,|\sin t|,\qquad \sqrt{\sin^2 t+b^2\cos^2 t}.
+$$
+
+The third is at least $b$. Thus the minimum half-distance among the four label combinations is $\min(1,\sqrt{10}|\sin t|)/3$. An error ball of strictly smaller Euclidean radius permits recovery of both labels. At equality the midpoint of a closest pair can arise from either member. Gate handedness alone has a constant half-distance of $1/3$ even with the zero label unknown. At $\sin t=0$ the two zero labels of a given gate preparation give identical readings. At this resonance an error of Euclidean norm strictly below $1/3$ still permits recovery of gate handedness.
