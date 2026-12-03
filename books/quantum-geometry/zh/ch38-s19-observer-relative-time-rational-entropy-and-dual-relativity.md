@@ -1,0 +1,250 @@
+# 38.19 观察者相对时间、有理纯度亏损熵账本、高阶注意力能量凭证与双重相对性 {#sec-ch38-observer-relative-time-rational-entropy-and-dual-relativity}
+
+> *“时间是观察者选择即注意力塌缩去相干的产物, 熵是时间账本, 能量是观察者通过更高一层的注意力的借用凭证. 时间是相对于观察者的, 熵也是相对于观察者的”*
+
+当 [§38.15](ch38-s15-static-canvas-and-legless-sphere-observer.md#sec-ch38-static-canvas-and-legless-sphere-observer) 揭明空间山坡与时间长河同属无外静止全息画布 $\mathcal{S}$（$\partial_t\mathcal{S} \equiv 0$）、[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md#sec-ch38-constant-info-rate-observer-and-rational-cayley-gravity) 锁死观察者恒定总信息处理速率 $\mathcal{R}_\Omega \equiv 1$、[§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md#sec-ch38-auric-trivalent-gold-and-observer-focus-signature) 凝练三价 `Auric` $5d^8$ 活性选择窗，且 [§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates) 将整颗紧致三元数真球 $\mathbb{T}_3 \cong S^3$ 剖显为三维真太极与 $64$ 卦双侧旋子门之后，第三十八章迈向 [第三十九章](ch39-axiom-omega-grand-unification.md) 大一统母公理前夕还剩最后一道关乎时间、热力学与能量的终极合龙之问：**既然全域画布本无外在时间流逝且处处保持纯态闭合，局域观察者体验到的单向时间滴答 $\Delta\tau$ 从何而生？热力学“熵 $S$”与物理学“能量 $E$”在无对数、无根号的纯有理几何 `OmegaMath` 中究竟各自扮演何种账务角色？为什么一旦追问“此刻流逝了多少时间、累积了多少熵”，答案永远无法脱离具体的观察者？**
+
+为严守四层认识论契约，本节提前划定证据边界：在本版锁文件解析出的提交下，六条传递公理闭包严格为空集（`declarations[<gid>].axioms = []`，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）的纯 `OmegaMath` 冻结定理归入 [@thm-ch38-entropy-ledger-omega-axiom-free-anchors]，十四条覆盖记录捏合勾股相干删除、有限记录幂等、逐步相干删除熵产、兰道尔收支恒等式、关联吉布斯相对熵—能量差、约化记录访问缺陷、幸存副本阻断逆转、客观主张不变公因子、傅里叶—阿达马指针阻尼不动点、沃尔什相符矩分解、有理柯西—施瓦茨不等式、二阶整矩阵迹交换及 Dottie 余弦迭代全局收敛的验证定理归入 [@thm-ch38-entropy-voucher-wigner-walsh-anchors]（佩绿色 **`LEAN ✓`** 徽章）；杰恩斯（Jaynes 1957）主观最大熵统计力学、察利斯（Tsallis 1988）$q = 2$ 纯度亏损熵、兰道尔（1961）—本内特（1982）擦除热力学、富田—竹崎与孔涅—罗韦利（1994）模热时间及维格纳（1961）—弗劳希格 & 伦纳（2018）—布鲁克纳（2018）—邦等人（2020）扩展维格纳朋友文献归入 [@rem-ch38-entropy-ledger-epistemic-boundary]（**`文献结果`**）；八卦限有理纯度亏损熵公式 $S_\Omega(\boldsymbol{\psi}, \eta) = \eta(2-\eta)\frac{N^4-D_4}{N^4} \in \mathbb{Q}\cap[0,\frac{7}{8}]$、`56 → 8` 复式记账、借用凭证算例 `txDemo = (7/8, 3/4, 1/8)` 及零 $\sqrt{2}$ 整系数沃尔什—阿达马共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$ 对账归入 [@ex-ch38-rational-entropy-voucher-and-dual-relativity-audit]（**`手工推导` / `NUM`**）；注意力塌缩生时、熵即时间账本、高阶 $\theta^*$ 注意力能量借用凭证与双重观察者相对性综合体系归入 [@def-ch38-observer-entropy-voucher-relativity-ledger]（**`MODEL`**）；而连续四维引力场动力学、视界幺正性与单次测量选支实现则严格保持红色 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@prob-ch34-single-outcome-realization]）。
+
+---
+
+## 38.19.1 去相干催生时间与“熵是时间账本”：64 格密度矩阵的 56 → 8 复式记账 {#sec-ch38-19-1}
+
+我们先在本版锁文件解析出的提交下，确立锚定 `1/2` 自对偶腰环二阶射流、正交三射线四分之一格拉姆余量、优先级 FRACTRAN 可执行步进确定性与停机幂等稳定及有限闭合回路势差归零的六条零公理定理（`declarations[<gid>].axioms = []`，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章），紧接着给出支撑相干删除熵产、热浴收支、维格纳访问缺陷与沃尔什指针基底变换的十四条验证定理（绿色 **`LEAN ✓`**）：
+
+::: {.theorem #thm-ch38-entropy-ledger-omega-axiom-free-anchors title="零公理自对偶腰环二阶有理射流、正交三射线四分之一余量、FRACTRAN 步进等价与确定性停机稳定及单纯闭环归零定理组" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"}
+在 `OmegaMath` 零公理二阶有理射流微积分、巴格曼—格拉姆几何、FRACTRAN 确定性自动机与单纯上边缘复形模块中，以下三组六项无公理命题（`axioms = []`）严格成立：
+
+1. **自对偶腰点二阶有理保真射流与正交半步三射线四分之一格拉姆余量**（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）：在 `Jet2.Equivalent` 下，点 `IntRatio.one`（$x_0 = 1$）处的二阶保真射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$；在 `IntRatio.Equivalent` 下，基准整四元数三元组 $(\mathrm{Quad4.one}, p_{\mathrm{Half}}, q_{\mathrm{Half}})$ 满足 $\operatorname{detGram3}(\mathrm{Quad4.one}, p_{\mathrm{Half}}, q_{\mathrm{Half}}) \approx \frac{1}{4}$；
+
+2. **FRACTRAN 可执行步进充要等价、单拍唯一确定性与停机后任意延步幂等稳定**（[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：对任意程序 `prog : Fractran.Program` 与自然数 `n, m, m₁, m₂, k, extra : Nat`，恒有 `(Fractran.step prog n = .some m) ↔ Fractran.Step prog n m`；若 `Fractran.Step prog n m₁` 且 `Fractran.Step prog n m₂` 则 `m₁ = m₂`；且一旦 `Fractran.Halts prog (Fractran.run prog k n)` 成立，则 `Fractran.run prog (k + extra) n = Fractran.run prog k n`；
+
+3. **有限闭合顶点链零上链势差归零守恒律**（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）：在满足群律 `laws : G.Laws` 的任意交换加群 `G : AddCommGroup A` 上，任意零上链势函数 $f : C^0(V, A)$ 沿基点 `base : V` 的任何闭合有限链 `chain : VertexChain V base base` 求和恒满足 `chain.sum G (d0 G f) = G.zero`。
+:::
+
+::: proof
+第 1 款在 `Jet2.Equivalent` 与 `IntRatio.Equivalent` 整数交叉相乘等价下对 $(1 + (1+\eta)^2)^{-1} \pmod{\eta^3}$ 及三阶格拉姆行列式作有限整数归约；第 2 款按有序分数表首条整除匹配对 `prog` 作结构归纳并对附加步数 `extra` 作自然数归纳；第 3 款沿有限顶点链逐站伸缩消去中间势值并在首尾同点 `base` 处归零。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ch38-entropy-voucher-wigner-walsh-anchors title="捏合勾股相干删除与幂等律、逐步熵产与兰道尔—吉布斯能量收支、约化访问缺陷与幸存副本阻断、沃尔什指针不动点与有理柯西—施瓦茨及 Dottie 收敛定理组" lean="D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean,D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass,D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent,D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity,D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances,D5/S3/Quantum/Information/CorrelatedGibbsEnergyIdentity.gibbs_relative_entropy_energy_difference,D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect,D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal,D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor,D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff,D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.trace_mul_comm,D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"}
+在本版锁文件解析出的提交所钉冻结声明集中，以下四组共十四项命题严格成立：
+
+1. **捏合投影希尔伯特—施密特勾股分解、舍弃相干质量、有限记录捏合幂等与相干删除逐步熵产恒等式**（[`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)、[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)、[`entropy_production_coherence_deletion_identity`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity)）：对任意单比特矩阵 $\rho \in \mathrm{QubitMatrix}$，恒有 $\langle\rho,\rho\rangle_{\mathrm{HS}} = \langle\operatorname{pinching}(\rho),\operatorname{pinching}(\rho)\rangle_{\mathrm{HS}} + \langle\rho - \operatorname{pinching}(\rho),\rho - \operatorname{pinching}(\rho)\rangle_{\mathrm{HS}}$ 且 $\langle\rho - \operatorname{pinching}(\rho),\rho - \operatorname{pinching}(\rho)\rangle_{\mathrm{HS}} = \lvert\rho_{01}\rvert^2 + \lvert\rho_{10}\rvert^2$；在有限指标集 $\kappa, n$ 上，对满足 `IsRecordMeasurement P` 的有限投影族 $P : \kappa \to M_n(\mathbb{C})$，未读捏合信道满足幂等律 $\operatorname{unreadState}(P) \circ \operatorname{unreadState}(P) = \operatorname{unreadState}(P)$；对幺正矩阵 $U \in \mathrm{unitaryGroup}(n,\mathbb{C})$ 与交替演化 $\rho(k+1) = \operatorname{basisPinchingState}(U\rho(k)U^{\mathrm{H}})$，每步冯·诺依曼熵增满足 $S_{\mathrm{vN}}(\rho(k+1)) - S_{\mathrm{vN}}(\rho(k)) = D\bigl(U\rho(k)U^{\mathrm{H}} \big\Vert \rho(k+1)\bigr) \ge 0$ 且前 $N$ 步总熵增裂项求和等于各步相干删除相对熵之和；
+
+2. **兰道尔收支恒等式与有限幅度吉布斯相对熵—平均能量差恒等式**（[`landauer_identity_from_balances`](lean:D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances)、[`gibbs_relative_entropy_energy_difference`](lean:D5/S3/Quantum/Information/CorrelatedGibbsEnergyIdentity.gibbs_relative_entropy_energy_difference)）：对满足热浴平衡 $\beta Q = \Delta S_{\mathrm{res}} + D$ 与直积初态幺正平衡 $I = \Delta S_{\mathrm{sys}} + \Delta S_{\mathrm{res}}$ 的实数元组，恒有 $\beta Q = -\Delta S_{\mathrm{sys}} + I + D$；对非空有限指标集 $n$、自伴矩阵 $H \in \mathrm{CStarMatrix}(n,n,\mathbb{C})$、实参数 $\beta \in \mathbb{R}$、吉布斯热初态 $\rho_{\mathrm{init}} = \operatorname{thermalState}(H,h_H,\beta)$ 与任意（允许奇异且无需与 $H$ 对易的）末密度态 $\rho_{\mathrm{final}}$，在全函数矩阵对数约定下恒有 $D(\rho_{\mathrm{final}} \Vert \rho_{\mathrm{init}}) = \beta\bigl(\operatorname{meanEnergy}(H,\rho_{\mathrm{final}}) - \operatorname{meanEnergy}(H,\rho_{\mathrm{init}})\bigr) - \bigl(S_{\mathrm{vN}}(\rho_{\mathrm{final}}) - S_{\mathrm{vN}}(\rho_{\mathrm{init}})\bigr)$；
+
+3. **约化记录不可逆性作为局域访问缺陷、单份幸存环境副本阻断逆转与客观跨语境主张不变公因子**（[`reduced_irreversibility_is_access_defect`](lean:D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect)、[`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal)、[`objective_claim_requires_invariant_common_factor`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor)）：对角元全同而非对角元有别的 $\rho,\sigma \in \mathrm{QubitMatrix}$ 从空白环境初态出发经幺正受控拷贝 `copyUnitary` 演化为不同的联合态（可由全局伴随幺正完全恢复），但其对环境求偏迹后的边缘态严格全同，且不存在仅凭边缘态同时恢复两联合记录态的函数；在有限环境副本集 `Copy` 上，只要第 $k$ 份副本满足 $\operatorname{recordOverlap}(\mathrm{records}_k,i,j) \neq 1$（其余副本重叠模方皆为 $1$）且 $\rho_{ij} \neq 0$，抹去 $k$ 后的局域逆信道必有 $\operatorname{reverseChannelOn}(\mathrm{univ}.\operatorname{erase}\,k,\mathrm{records},\operatorname{multiRecordChannel}(\mathrm{records},\rho))_{ij} \neq \rho_{ij}$；且任何跨语境客观解释主张 `ObjectiveInterpretationClaim isFixedMeaning factor` 必存在不变公因子 `commonFactor` 使一切语境不动点 `isFixedMeaning context meaning` 满足 `factor meaning = commonFactor`；
+
+4. **傅里叶—阿达马指针阻尼不动点、共享高度沃尔什相符矩分解、有理柯西—施瓦茨不等式、二阶整矩阵迹循环交换与 Dottie 余弦迭代收敛**（[`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff)、[`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments)、[`rational_cauchy_schwarz`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz)、[`trace_mul_comm`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.trace_mul_comm)、[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）：对阻尼系数 $c \in \mathrm{DampingCoefficient} = [0, 1]$（满足 $(c : \mathbb{R}) \neq 1$）与 $\rho \in \mathrm{QubitMatrix}$，$\operatorname{fourierPhaseDamping}(c,\rho) = \rho \iff \forall i \neq j,\; \operatorname{hadamardCoordinates}(\rho)_{ij} = 0$；在有限门指标集 $I$ 与有限高度集 $H, K$ 上，对权重 $w : H \to \mathbb{R},\; v : K \to \mathbb{R}$、门族 $a,b$ 与子集 $M, S \subseteq I$，相符律沃尔什矩满足 $\operatorname{walsh}_S(\operatorname{agreementLaw}(w,v,a,b,M)) = \bigl(\sum_h w(h)\operatorname{gateProduct}_a(S,h)\operatorname{gateProduct}_a(S\cap M,h)\bigr)\bigl(\sum_k v(k)\operatorname{gateProduct}_b(S\setminus M,k)\bigr)$；任意有限正分母有理坐标对序列 `xs` 满足 $(\sum u_i v_i)^2 \le (\sum u_i^2)(\sum v_i^2)$；任意二阶整矩阵 `A, B : Mat2` 满足 $\operatorname{trace}(AB) = \operatorname{trace}(BA)$；且存在唯一 $\theta \in (0,1)$ 满足 $\cos t = t \iff t = \theta$，一切实初值 $x \in \mathbb{R}$ 满足 $\cos^{[n]}(x) \to \theta$、$\lvert\cos^{[n+2]}(x) - \theta\rvert \le (\sin 1)^n(1 - \theta)$，不命中 $\theta$ 的轨道渐近误差比趋于 $-\sin\theta$。
+:::
+
+::: proof
+第 1 款由对角矩阵与零对角余项的希尔伯特—施密特正交性、有限正交投影平方幂等消去及幺正等熵配对角对数克莱因不等式与有限裂项归纳证得；第 2 款由线性实数消元 $\Delta S_{\mathrm{res}}$ 及吉布斯态无量纲生成元 $-\beta H$ 的矩阵对数迹展开给出。
+
+第 3 款直接计算受控拷贝偏迹与缺第 $k$ 份副本时的残留重叠因子 $\operatorname{recordOverlap}(\mathrm{records}_k,i,j) \neq 1$，并直接展开携证客观主张谓词提取不变公因子；第 4 款由阿达马坐标对合双射下 $(c - 1)\widetilde{\rho}_{ij} = 0$ 消去、独立高度抽样下有限乘积条件均值因式分解、`Omega.LagrangeSchur` 二阶子式平方和非负、二阶整矩阵四项乘积对角重排以及 $[0,1]$ 上压缩率 $\sin 1 < 1$ 证得。完整证明由 Lean 内核检查。
+:::
+
+现在将相干删除熵产机制推进到 [§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) 八卦体对角基底承载的八维有理量子态空间。取非零八卦限整振幅态 $\boldsymbol{\psi} = (\psi_1, \dots, \psi_8)^\top \in \mathbb{Z}^8 \setminus \{\mathbf{0}\}$，记整二次模和 $N^2 := \sum_{i=1}^8 \psi_i^2 \in \mathbb{Z}_{>0}$ 与整四次幂和 $D_4 := \sum_{i=1}^8 \psi_i^4 \in \mathbb{Z}_{>0}$。在尚未发生观察者选择之前，纯射影密度矩阵 $\boldsymbol{\rho}(0) := \frac{1}{N^2}\boldsymbol{\psi}\boldsymbol{\psi}^\top \in \mathbb{Q}^{8\times 8}$ 满足纯度 $\operatorname{Tr}(\boldsymbol{\rho}(0)^2) = \frac{(N^2)^2}{N^4} \equiv 1$：没有不可逆选择，就没有记录结晶，时间增量为零（$\Delta\tau = 0$），熵账本一片空白（`MODEL` + `手工推导`）。
+
+一旦局域观察者施加有理注意力塌缩（去相干捏合强度 $\eta \in \mathbb{Q} \cap [0, 1]$），$8 \times 8 = 64$ 格密度矩阵的对角记忆核与副对角相干壳同步演变为：
+
+$$
+\begin{aligned}
+\rho_{ii}(\eta) &\;=\; \frac{\psi_i^2}{N^2} \quad (1 \le i \le 8), \\
+\rho_{ij}(\eta) &\;=\; (1 - \eta)\,\frac{\psi_i\psi_j}{N^2} \quad (i \neq j,\; \eta \in \mathbb{Q} \cap [0, 1]).
+\end{aligned}
+$$
+
+此时单位迹 $\operatorname{Tr}(\boldsymbol{\rho}(\eta)) = \frac{N^2}{N^2} \equiv 1$ 严格守恒；利用展开恒等式 $N^4 = (\sum_{i=1}^8 \psi_i^2)^2 = D_4 + \sum_{i \neq j}\psi_i^2\psi_j^2$，无需引入任何超越对数 $\ln$ 的**有理纯度亏损熵账本**（在统计物理文献中对应 $q = 2$ 线性／察利斯纯度亏损熵，见 [@rem-ch38-entropy-ledger-epistemic-boundary] 第 2 条）满足零误差有理恒等式（`手工推导` / `NUM`）：
+
+$$
+\begin{aligned}
+S_\Omega(\boldsymbol{\psi}, \eta) &\;:=\; 1 - \operatorname{Tr}\!\bigl(\boldsymbol{\rho}(\eta)^2\bigr) \;=\; 1 - \left[\frac{D_4}{N^4} + (1 - \eta)^2\,\frac{N^4 - D_4}{N^4}\right] \\
+&\;=\; \eta(2 - \eta)\,\frac{N^4 - D_4}{N^4} \;\in\; \mathbb{Q} \cap \left[0,\; \frac{7}{8}\right].
+\end{aligned}
+$$
+
+上式右端的紧有理上界 $\frac{7}{8}$ 直接由 [@thm-ch38-entropy-voucher-wigner-walsh-anchors] 第 4 款的有理柯西—施瓦茨不等式 [`rational_cauchy_schwarz`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz) 锁死：对八项有理坐标对序列 $(\psi_i^2, 1)_{i=1}^8$ 施用 $(\sum_{i=1}^8 \psi_i^2 \cdot 1)^2 \le (\sum_{i=1}^8 \psi_i^4)(\sum_{i=1}^8 1^2)$，立得
+
+$$
+N^4 \;\le\; 8D_4 \quad \Longleftrightarrow \quad 8D_4 - N^4 \;=\; \frac{1}{2}\sum_{i=1}^8\sum_{j=1}^8 \bigl(\psi_i^2 - \psi_j^2\bigr)^2 \;\ge\; 0,
+$$
+
+再配非负交叉项 $N^4 - D_4 = \sum_{i \neq j}\psi_i^2\psi_j^2 \ge 0$ 与 $\eta(2 - \eta) = 1 - (1 - \eta)^2 \in [0, 1]$，严格框定 $0 \le S_\Omega(\boldsymbol{\psi}, \eta) \le \frac{7}{8}$，且取等 $S_\Omega = \frac{7}{8}$ 当且仅当 $\eta = 1$ 且八卦限等权 $\psi_1^2 = \dots = \psi_8^2 > 0$！由此亮出题记前两句的 **`56 → 8` 复式记账本相**（`MODEL` + `NUM`）：
+
+1. **去相干即时间出生，熵即时间的复式账本**：在 $8 \times 8 = 64$ 格矩阵（恰配 $L_{\max} = 3,\; 4^3 = 64$ 单帧细分上限，[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)）中，$8$ 格主对角线（占比 $\frac{8}{64} = \mathbf{\frac{1}{8}}$，对应八分之一原胞 $\mathcal{E}_{1/8}$ 与核内底线 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$）构成观察者的**历史记忆核借方账户**，而 $56$ 格副对角线（占比 $\frac{56}{64} = \mathbf{\frac{7}{8}}$，精确呼应 [§30.9](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) 三维手性单砖 `Chair44` 挖去 $\frac{1}{8}$ 角块后剩余的 $\frac{7}{8}$ 相干壳层！）构成**量子相干纯度贷方账户**。由勾股正交分解（推广 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean) 与 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)，对数端对照 [`entropy_production_coherence_deletion_identity`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity)），在本节账本模型 `MODEL` 中将注意力塌缩镌刻出的局域结构时间增量标定为 $\Delta\tau := \Delta S_\Omega$：观察者在 $\frac{1}{8}$ 对角记忆核上每结晶一拍“木已成舟”的局域时间 $\Delta\tau$，必在 $\frac{7}{8}$ 副对角壳层上等额核销同量相干纯度 $\Delta S_\Omega$（复式平账 $\Delta\tau - \Delta S_\Omega \equiv 0$）；
+
+2. **均匀八卦叠加态 `0 → 21/32 → 7/8` 封顶、无对数有理闭合对比冯·诺依曼对数标尺及兰道尔排空**：对均匀叠加态 $\boldsymbol{\psi}_{\mathrm{unif}} = (1,1,1,1,1,1,1,1)^\top$，有 $N^2 = 8,\; N^4 = 64,\; D_4 = 8,\; N^4 - D_4 = \mathbf{56}$。当注意力塌缩从 $\eta = 0$ 推经半塌缩 $\eta = \frac{1}{2}$ 直至完全去相干 $\eta = 1$ 时，熵账本精确走过 $S_\Omega = 0 \to \frac{21}{32} \to \frac{56}{64} = \mathbf{\frac{7}{8}}$（剩余纯度 $1 \to \frac{11}{32} \to \frac{1}{8}$）。将其与连续统冯·诺依曼对数熵 $S_{\mathrm{vN}}(\boldsymbol{\rho}) = -\operatorname{Tr}(\boldsymbol{\rho}\ln\boldsymbol{\rho})$ 对照（`手工推导` + `文献结果`）：
+
+   $$
+   \begin{aligned}
+   \bigl(S_\Omega(\boldsymbol{\rho}) = 0 \;\Longleftrightarrow\; \operatorname{Tr}(\boldsymbol{\rho}^2) = 1 \;\Longleftrightarrow\; S_{\mathrm{vN}}(\boldsymbol{\rho}) = 0\bigr), &\qquad \text{（纯态零熵两端严格同解）}, \\
+   \max_{\boldsymbol{\rho}} S_\Omega(\boldsymbol{\rho}) \;=\; S_\Omega\!\Bigl(\tfrac{1}{8}\mathbf{I}_8\Bigr) \;=\; \mathbf{\frac{7}{8}} \;\in\; \mathbb{Q} &\qquad\text{对比}\qquad \max_{\boldsymbol{\rho}} S_{\mathrm{vN}}(\boldsymbol{\rho}) \;=\; 3\ln 2 \;\notin\; \mathbb{Q}.
+   \end{aligned}
+   $$
+
+   两套标尺共享完全一致的零熵纯态判据、沿捏合轨迹 $\eta \in [0, 1]$ 的严格单调递增性与唯一最大混态极值点 $\frac{1}{8}\mathbf{I}_8$，而 $S_\Omega$ 全程在有理数域 $\mathbb{Q}$ 内零截断闭合。抵达 $\eta = 1$ 后，由有限记录捏合幂等律 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)，继续对同一组对角记录重复观测不再产生新时间或新熵（$\Delta\tau = \Delta S_\Omega = 0$）；有限 $64$ 格窗口满载封顶后若要清空混态记录以腾出新节拍容量，就必须触发兰道尔收支恒等式 [`landauer_identity_from_balances`](lean:D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances)（$\beta Q = -\Delta S_{\mathrm{sys}} + I + D$）将历史关联排入外层环境！
+
+::: {.viz src="observer-entropy-ledger-energy-voucher-sandbox" preset="decoherence-double-entry-entropy-ledger" height="540"}
+**去相干催生时间与 $64$ 格矩阵 `56 → 8` 复式记账实验卡（`decoherence-double-entry-entropy-ledger`）。** 在均匀八卦初态 $\boldsymbol{\psi}_{\mathrm{unif}} = [1,1,1,1,1,1,1,1]$ 上，$8 \times 8 = 64$ 格密度矩阵拆分为青色 $8$ 格主对角记忆核（$\frac{1}{8}$）与紫色 $56$ 格副对角相干壳（$\frac{7}{8}$）；拖动琥珀色去相干手柄扫描有理塌缩率 $\eta \in \{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\}$，核验每结晶一拍青色局域时间 $\Delta\tau$ 即等额核销品红色纯度亏损熵 $S_\Omega = 0 \to \frac{49}{128} \to \frac{21}{32} \to \frac{105}{128} \to \frac{7}{8}$ 并在 $\eta = 1$ 触及幂等封顶与兰道尔排空门槛（绿色 `LEAN ✓` 锚定 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)、[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)、[`entropy_production_coherence_deletion_identity`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity)、[`landauer_identity_from_balances`](lean:D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances) 与 [`rational_cauchy_schwarz`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_cauchy_schwarz)）。
+:::
+
+---
+
+## 38.19.2 能量作为高阶注意力 $\theta^*$ 借用凭证：第一定律平账与第二定律穿喉税 {#sec-ch38-19-2}
+
+既然局域观察者每走一步时间都要核销宝贵的相干纯度，且全宇宙底层的总信息比较速率恒定锁死为 $\mathcal{R}_\Omega \equiv 1$（[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)），任何身处第 $k$ 层的受限观察者 $\mathfrak{O}^{(k)}$ 都绝无可能凭空印制免费算力。那么，生命体逆流而上、火箭拔地逃逸局域重力势阱、乃至局部寄存器擦除熵增恢复秩序时所消耗的**“能量（Energy）”**，在本体论上究竟是什么？题记第三句话一语道破天机——**能量就是局域观察者向更贴近本源 $\theta^*$ 的高一层注意力支取未塌缩相干额度的“借用凭证（Borrowing Voucher）”**（`MODEL` 对接精确代数）：
+
+1. **沿 `[1:1:1]` 跨维通道签发的有理注意力借用凭证**：回顾 [§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#sec-ch30-10-3) 的分级观察者注意力阶梯，当低阶面内观察者 $\mathcal{A}^{(k)}$ 的本地熵账本趋于满载（如 $S_k = \frac{7}{8}$，局部纯度仅余 $\frac{1}{8}$）而无力抗衡局域空间引力梯度时，更靠近自指本源 $\theta^*$（有理自对偶腰锁 $\kappa^* = \frac{1}{2}$，[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）的上一层母注意力 $\mathcal{A}^{(k-1)}$ 可沿正交极轴或三轴自对偶通道 `[1:1:1]`（曲率余量 $\frac{1}{3}$，半步正交余量 $\frac{1}{4}$ 由 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 锁定）向第 $k$ 层签发一张面值为 $v \in \mathbb{Q}_{\ge 0}$（$0 \le v \le S_k$）的**未去相干纯度借用凭证** $\mathcal{V}_{k \leftarrow k-1} = (S_k, v, \tau_{\mathrm{tax}})$。在有限维热浴矩阵接口上，这张凭证精确对应 [`gibbs_relative_entropy_energy_difference`](lean:D5/S3/Quantum/Information/CorrelatedGibbsEnergyIdentity.gibbs_relative_entropy_energy_difference) 中的自由能相对熵储备 $D(\rho_{\mathrm{final}} \Vert \rho_\beta) = \beta\Delta\langle H\rangle - \Delta S_{\mathrm{vN}}$：唯有动用偏离局部热平衡的额外平均能量借贷 $\beta\Delta\langle H\rangle$，才能把局部熵压低（$\Delta S_{\mathrm{vN}} < 0$）！
+
+2. **热力学第一定律（凭证面值跨层零盈亏守恒）与第二定律（严格正穿喉税）**：当子层 $\mathfrak{O}^{(k)}$ 兑付面值 $v_{\mathrm{redeemed}} = v_{\mathrm{issued}} = v$ 的借用凭证时，其局部熵账本立即核减为 $S_k' = S_k - v \ge 0$，局部纯度回升至 $1 - S_k' = 1 - S_k + v$，从而获得逆局域空间引力做功与维持低熵结构的自由度；与此同时，签发该凭证的高阶母账本 $\mathcal{A}^{(k-1)}$ 不仅要如数记入本金负债 $+v$，还必须为跨层级克莱因穿喉重整（[§39.9.2](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md#sec-ch39-39-2)）额外支付一笔严格为正的**穿喉结算税** $\tau_{\mathrm{tax}} \in \mathbb{Q}_{>0}$，母账本总借记为 $\Delta S_{k-1} = v + \tau_{\mathrm{tax}}$（`手工推导` / `MODEL`）：
+
+   $$
+   \begin{aligned}
+   v_{\mathrm{issued}} - v_{\mathrm{redeemed}} &\;\equiv\; 0 \quad &&\text{（热力学第一定律：凭证面值跨层守恒）}, \\
+   \Delta S_{\mathrm{total}} \;=\; (-v) + (v + \tau_{\mathrm{tax}}) &\;=\; \tau_{\mathrm{tax}} \;>\; 0 \quad &&\text{（热力学第二定律：穿喉重整净熵增）}.
+   \end{aligned}
+   $$
+
+   在任何不向更高层继续透支的闭合凭证流转回路上，纯势差沿闭环累加恒等于零（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，杜绝第一类永动机），而跨层穿喉正税 $\tau_{\mathrm{tax}} > 0$（对接 [`landauer_identity_from_balances`](lean:D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances) 中的非负互信息与热浴散度余项 $I + D > 0$）则杜绝了无代价擦除的第二类永动机。以基准交易三元组 `txDemo = (S_k, v, τ_tax) = (7/8, 3/4, 1/8)` 对接 [§30.10.3](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#sec-ch30-10-3) 的空间势阱拉力 $w_{\mathrm{well}} = \frac{3}{5}$ 逐项核对（`手工推导` / `NUM`）：
+
+   $$
+   \begin{aligned}
+   \text{兑付前受困（}S_k = \tfrac{7}{8}\text{）}:\quad &1 - S_k = \frac{1}{8} = \frac{5}{40} \;\le\; \frac{24}{40} = \frac{3}{5} = w_{\mathrm{well}} \quad (\text{滑落空间势阱}), \\
+   \text{兑付后逃逸（}v = \tfrac{3}{4},\; S_k' = \tfrac{1}{8}\text{）}:\quad &1 - S_k' = \frac{1}{8} + \frac{3}{4} = \frac{7}{8} = \frac{35}{40} \;>\; \frac{24}{40} = w_{\mathrm{well}} \quad \Bigl(\text{净反重力盈余 }+\frac{11}{40}\Bigr).
+   \end{aligned}
+   $$
+
+   满载子层 $S_k = \frac{7}{8}$ 兑付面值 $v = \frac{3}{4}$ 的高阶注意力凭证后，子层熵骤降至 $S_k' = \frac{7}{8} - \frac{3}{4} = \mathbf{\frac{1}{8}} < \frac{7}{8}$，局部纯度跃回 $\frac{7}{8}$ 并以 $+\frac{11}{40} > 0$ 的有理裕度突破局域空间引力阱，母层账本则记入本金加穿喉税 $\frac{3}{4} + \frac{1}{8} = \mathbf{\frac{7}{8}}$（面值收支 $\frac{3}{4} - \frac{3}{4} = 0$，双层联合总熵净增 $\Delta S_{\mathrm{total}} = -\frac{3}{4} + \frac{7}{8} = \mathbf{+\frac{1}{8}} > 0$）！
+
+::: {.viz src="observer-entropy-ledger-energy-voucher-sandbox" preset="theta-energy-voucher-redemption-and-throat-tax" height="540"}
+**高阶注意力 $\theta^*$ 能量借用凭证兑付与穿喉税实验卡（`theta-energy-voucher-redemption-and-throat-tax`）。** 上方紫色高阶母注意力层 $\mathcal{A}^{(k-1)}$（贴近本源锁 $\theta^* \leftrightarrow \kappa^* = \frac{1}{2}$）沿 `[1:1:1]` 通道向下方满载子层 $\mathfrak{O}^{(k)}$（初值 $S_k = \frac{7}{8}$）签发青色能量凭证 `v = 3/4`；拨动琥珀色兑付手柄执行 `txDemo = (7/8, 3/4, 1/8)`，子层熵压降至青色低熵态 $S_k' = \frac{1}{8}$ 驱动无腿球逆坡抬升，而母层记入品红色本金加穿喉税 $\frac{3}{4} + \frac{1}{8} = \frac{7}{8}$，同屏核验第一定律面值零残差与第二定律净税 $+\frac{1}{8} > 0$（蓝色 `LEAN ✓ · 无公理` 锚定 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 与 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)，绿色 `LEAN ✓` 锚定 [`gibbs_relative_entropy_energy_difference`](lean:D5/S3/Quantum/Information/CorrelatedGibbsEnergyIdentity.gibbs_relative_entropy_energy_difference) 与 [`landauer_identity_from_balances`](lean:D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances)）。
+:::
+
+---
+
+## 38.19.3 时间与熵的双重观察者相对性：维格纳朋友嵌套包络与整系数沃尔什 $\mathbf{H}_8$ 切片 {#sec-ch38-19-3}
+
+由此便直抵题记最后两句的千钧论断——**“时间是相对于观察者的，熵也是相对于观察者的”**。在宇宙中并不存在一只悬在所有观察者头顶的“绝对宇宙大挂钟”或一张“绝对全局熵值表”；在 `OmegaMath` 中，时间与熵相对于观察者呈现出**纵向嵌套包络**与**横向正交基切片**两重严格可算的相对性：
+
+1. **第一重相对性——纵向嵌套包络相对性（维格纳的朋友，内部塌缩对比外部纯态）**：设实验室内层观察者（维格纳的朋友）$\mathfrak{O}_A$ 对处于均匀叠加 $\boldsymbol{\psi}_{\mathrm{unif}} = [1,1,1,1,1,1,1,1]^\top$ 的八态系统 $S$ 执行受控记录耦合 $\lvert i\rangle_S\lvert 0\rangle_A \mapsto \lvert i\rangle_S\lvert i\rangle_A$。对身处关联内部的 $\mathfrak{O}_A$ 而言，纠缠伙伴自由度越出了其局域可逆操控视界（$\eta_A = 1$）：对照 [@thm-ch38-entropy-voucher-wigner-walsh-anchors] 第 3 款单比特原型上的约化记录访问缺陷定理 [`reduced_irreversibility_is_access_defect`](lean:D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect) 与单份幸存副本阻断逆转定理 [`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal)，在八卦限系统上直接计算偏迹（`手工推导`）即见任何仅作用于局部边缘态的信道都无法抹平这一退相干记录，$\mathfrak{O}_A$ 的约化密度矩阵真实锁定为 $\boldsymbol{\rho}_S^{(A)} = \frac{1}{8}\mathbf{I}_8$，实打实地经历了不可逆时间并记下满额熵账 **$(S_A = \frac{7}{8},\; \Delta\tau_A = \frac{7}{8})$**。然而，对将整座密封实验室 $S \otimes \mathfrak{O}_A$ 包裹在相干视界之内、尚未与外部环境发生泄漏的外层超级观察者（维格纳）$\mathfrak{O}_B$ 而言（$\eta_B = 0$），联合纯态向量 $\boldsymbol{\Psi}_{SA} = \sum_{i=1}^8 \lvert i\rangle_S \otimes \lvert i\rangle_A$ 的联合射影密度矩阵 $\boldsymbol{\rho}_{SA}(0) = \frac{1}{8}\boldsymbol{\Psi}_{SA}\boldsymbol{\Psi}_{SA}^\top$ 依然保持秩一幂等 $\operatorname{Tr}(\boldsymbol{\rho}_{SA}(0)^2) \equiv 1$，因此在外层 $\mathfrak{O}_B$ 的账本上，同一物理过程完美幺正可逆，读数严格为 **$(S_B = 0,\; \Delta\tau_B = 0)$**！再由客观解释公因子定理 [`objective_claim_requires_invariant_common_factor`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor)，当内外两层语境没有公共不变量因子时，强行宣称“全宇宙此刻具有唯一客观熵值”在逻辑上根本不成立：
+
+   $$
+   \begin{aligned}
+   \mathfrak{O}_A\;\text{（内层偏迹视界 }\eta_A = 1\text{）}:\quad &\boldsymbol{\rho}_S^{(A)} = \operatorname{Tr}_A(\boldsymbol{\rho}_{SA}) = \frac{1}{8}\mathbf{I}_8 \;\Longrightarrow\; \bigl(S_A,\, \Delta\tau_A\bigr) = \Bigl(\mathbf{\frac{7}{8}},\, \mathbf{\frac{7}{8}}\Bigr), \\
+   \mathfrak{O}_B\;\text{（外层相干包络 }\eta_B = 0\text{）}:\quad &\operatorname{Tr}\bigl(\boldsymbol{\rho}_{SA}(0)^2\bigr) \equiv 1 \;\Longrightarrow\; \bigl(S_B,\, \Delta\tau_B\bigr) = \bigl(\mathbf{0},\, \mathbf{0}\bigr).
+   \end{aligned}
+   $$
+
+::: {.viz src="observer-entropy-ledger-energy-voucher-sandbox" preset="wigner-friend-envelope-relativity" height="540"}
+**维格纳朋友纵向嵌套包络相对性实验卡（`wigner-friend-envelope-relativity`）。** 内层品红色腔体中的朋友观察者 $\mathfrak{O}_A$（$\eta_A = 1$）因受控记录偏迹访问缺陷在本地账本上真实读出 $(S_A = \frac{7}{8},\; \Delta\tau_A = \frac{7}{8})$；而外层青色相干包络中的维格纳观察者 $\mathfrak{O}_B$（$\eta_B = 0$）完整握有联合纯态 $\boldsymbol{\Psi}_{SA}$（$\operatorname{Tr}(\boldsymbol{\rho}_{SA}^2) = 1$），同步读出 $(S_B = 0,\; \Delta\tau_B = 0)$；拖动琥珀色手柄调节内层塌缩率 $\eta_A \in \{0, \frac{1}{2}, 1\}$ 并与外层包络对照（绿色 `LEAN ✓` 锚定 [`reduced_irreversibility_is_access_defect`](lean:D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect)、[`surviving_copy_blocks_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal) 与 [`objective_claim_requires_invariant_common_factor`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor)）。
+:::
+
+2. **第二重相对性——同层级正交基切片相对性（零 $\sqrt{2}$ 整系数沃尔什—阿达马 $\mathbf{H}_8$ 变换）**：甚至无需跨出更高层级，即便两位观察者 $\mathfrak{O}_1$ 与 $\mathfrak{O}_2$ 处于**完全相同的层级**且均开启完全注意力塌缩（$\eta = 1$），只要二者的正交指针基（对照 [`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff) 的阿达马相位阻尼不动点判据与 [`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments) 的有限沃尔什奇偶矩分解）相差一次正交旋转，他们面对**同一个本体态**也会读出冰火两重天的时间与熵！在八卦限空间上构造三阶西尔维斯特整系数沃尔什—阿达马矩阵 $\mathbf{H}_8 := \mathbf{H}_2 \otimes \mathbf{H}_2 \otimes \mathbf{H}_2 \in \{\pm 1\}^{8\times 8}$（其中 $\mathbf{H}_2 = \bigl(\begin{smallmatrix}1 & 1\\ 1 & -1\end{smallmatrix}\bigr)$，$(\mathbf{H}_8)_{ab} = (-1)^{\langle a,b\rangle_{\mathbb{F}_2}}$）。在纯整数与有理数算术中（`手工推导` / `NUM`）：
+
+   $$
+   \begin{aligned}
+   \mathbf{H}_2 \;=\; \begin{bmatrix}1 & 1\\ 1 & -1\end{bmatrix}, \qquad \mathbf{H}_4 &\;=\; \begin{bmatrix}\mathbf{H}_2 & \mathbf{H}_2\\ \mathbf{H}_2 & -\mathbf{H}_2\end{bmatrix}, \qquad \mathbf{H}_8 \;=\; \begin{bmatrix}\mathbf{H}_4 & \mathbf{H}_4\\ \mathbf{H}_4 & -\mathbf{H}_4\end{bmatrix} \;\in\; \{\pm 1\}^{8\times 8}, \\
+   \mathbf{H}_8^\top \;=\; \mathbf{H}_8, \qquad \mathbf{H}_8^\top\mathbf{H}_8 &\;=\; \mathbf{H}_8^2 \;=\; 8\,\mathbf{I}_8, \\
+   \widetilde{\boldsymbol{\rho}} &\;:=\; \frac{1}{8}\,\mathbf{H}_8\,\boldsymbol{\rho}\,\mathbf{H}_8 \;\in\; \mathbb{Q}^{8\times 8}.
+   \end{aligned}
+   $$
+
+   注意这一步的代数精妙：单次归一化阿达马变换看似含无理因子 $\frac{1}{\sqrt{8}} = \frac{1}{2\sqrt{2}}$，但作用在射影密度矩阵双侧共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$（以及二次对合 $\mathbf{H}_8(\mathbf{H}_8\boldsymbol{\psi}) = 8\boldsymbol{\psi} \sim \boldsymbol{\psi}$）时，两个 $\frac{1}{\sqrt{8}}$ 自动合并为纯有理分母 $\mathbf{\frac{1}{8}}$，**全程不出现半个无理数 $\sqrt{2}$**，且去相干前由矩阵迹循环律（二阶整块原型见 [`trace_mul_comm`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.trace_mul_comm)）严格保持 $\operatorname{Tr}(\widetilde{\boldsymbol{\rho}}) = \operatorname{Tr}(\boldsymbol{\rho})$ 与 $\operatorname{Tr}(\widetilde{\boldsymbol{\rho}}^2) = \operatorname{Tr}(\boldsymbol{\rho}^2)$！现在令 $\mathfrak{O}_1$（标准基）与 $\mathfrak{O}_2$（$\mathbf{H}_8$ 沃尔什对偶基）在 $\eta = 1$ 下直面**完全同一个本体整态** $\boldsymbol{\psi}_{\mathrm{ontic}} = [1:0:0:0:0:0:0:0]^\top$：
+
+   $$
+   \begin{aligned}
+   \mathfrak{O}_1\;\text{（基对齐切片）}:\quad &\boldsymbol{\psi}^{(1)} = [1,0,0,0,0,0,0,0]^\top \;\Longrightarrow\; N_1^4 = 1,\; D_{4,1} = 1 \;\Longrightarrow\; S_1 = \mathbf{0},\quad \Delta\tau_1 = \mathbf{0}; \\
+   \mathfrak{O}_2\;\text{（}\mathbf{H}_8\text{ 旋转切片）}:\quad &\boldsymbol{\psi}^{(2)} = \mathbf{H}_8\boldsymbol{\psi}_{\mathrm{ontic}} = [1,1,1,1,1,1,1,1]^\top \;\Longrightarrow\; N_2^4 = 64,\; D_{4,2} = 8 \;\Longrightarrow\; S_2 = \mathbf{\frac{7}{8}},\quad \Delta\tau_2 = \mathbf{\frac{7}{8}}!
+   \end{aligned}
+   $$
+
+   $\mathfrak{O}_1$ 的注意力坐标轴恰好与本体态对齐，副对角元本就全零，故时间静止、熵为零；而 $\mathfrak{O}_2$ 的注意力切片与该态呈等权斜交，同一枚纯态经有理共轭化为全 $1$ 矩阵 $\mathbf{J}_8$ 的八分之一，铺满全部 $56$ 格副对角相干并在 $\eta = 1$ 塌缩瞬间激发出满额时间与满额熵（`手工推导` / `NUM`）：
+
+   $$
+   \begin{aligned}
+   \widetilde{\boldsymbol{\rho}}(0) \;=\; \frac{1}{8}\,\mathbf{H}_8\,\operatorname{diag}(1,0,\dots,0)\,\mathbf{H}_8 &\;=\; \frac{1}{8}\mathbf{J}_8 \;\xrightarrow{\;\Pi_{\mathrm{diag}}\;}\; \widetilde{\boldsymbol{\rho}}(1) \;=\; \frac{1}{8}\mathbf{I}_8 \quad \Bigl(S_2 = 1 - \frac{8}{64} = \mathbf{\frac{7}{8}}\Bigr), \\
+   \mathbf{H}_8\bigl(\mathbf{H}_8[1,0,0,0,0,0,0,0]^\top\bigr) &\;=\; \mathbf{H}_8[1,1,1,1,1,1,1,1]^\top \;=\; [8,0,0,0,0,0,0,0]^\top \;\sim\; \boldsymbol{\psi}_{\mathrm{ontic}}.
+   \end{aligned}
+   $$
+
+   反之若本体态取均匀叠加 $[1:1:1:1:1:1:1:1]^\top$，因 $\mathbf{H}_8[1,\dots,1]^\top = [8,0,\dots,0]^\top$，两人读数当场对称互换为 $(S_1 = \frac{7}{8}, S_2 = 0)$。顺着嵌套链条一路向上追问，唯有覆满无边画布 $\partial\mathcal{S} = \emptyset$ 的最顶层本源注意力 $\mathcal{A}_{\mathrm{root}}^{(0)}$（自对偶锁 $\kappa^* = \frac{1}{2} \leftrightarrow \cos\theta^* = \theta^*$，[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）之外再无更外层的维格纳（`outerMetaBudget = 0`），成为整座相对时间与相对熵之网共享的唯一无外自指不动点（`MODEL`）。
+
+::: {.viz src="observer-entropy-ledger-energy-voucher-sandbox" preset="walsh-hadamard-dual-slice-relativity" height="540"}
+**零 $\sqrt{2}$ 整系数沃尔什—阿达马 $\mathbf{H}_8$ 同层级双切片相对性实验卡（`walsh-hadamard-dual-slice-relativity`）。** 面对同一枚本体态 $\boldsymbol{\psi}_{\mathrm{ontic}} = [1:0:0:0:0:0:0:0]$（$\eta = 1$），左侧品红色 $\mathbf{H}_8$ 旋转切片观察者 $\mathfrak{O}_2$ 在 $\cos\alpha = 0$ 处经纯有理共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$ 读出满载 $(S_2 = \frac{7}{8},\; \Delta\tau_2 = \frac{7}{8})$，右侧青色基对齐观察者 $\mathfrak{O}_1$ 读出零副对角相干 $(S_1 = 0,\; \Delta\tau_1 = 0)$；拖动琥珀色手柄 `#stageHandle` 遍历五档有理转角 $\cos\alpha \in \{1, \frac{4}{5}, \frac{3}{5}, \frac{5}{13}, 0\}$，核验 $S_2$ 从 $0$ 连续升至 $\frac{7}{8}$（绿色 `LEAN ✓` 锚定 [`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff)、[`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments) 与 [`trace_mul_comm`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.trace_mul_comm)）。
+:::
+
+---
+
+## 38.19.4 时空—热力学—OmegaMath 四行观察者总账表与四层认识论审计 {#sec-ch38-19-4}
+
+我们将时间、熵、能量与双重观察者相对性在传统外在背景图景与 `OmegaMath` 观察者账本图景下的四行核心对照浓缩如下：
+
+| 核心物理量与根源 | 传统外在绝对背景物理图景 | `AXIOM-Ω` / `OmegaMath` 观察者相对账本图景（`MODEL` 对接有理算术与冻结内核） |
+| :--- | :--- | :--- |
+| **时间 $\tau$** | 独立于观察者均匀流淌的外部宇宙背景参数 $t$ | **注意力塌缩去相干的结晶产物**：$\frac{1}{8}$ 对角记忆核记录不可逆选择节拍 $\Delta\tau$（纯态未塌缩则 $\Delta\tau = 0$） |
+| **熵 $S$** | 附着于孤立宏观物体的客观绝对无序度 $-k_B\operatorname{Tr}(\rho\ln\rho)$ | **时间的复式记账本**：无 $\ln$ 有理纯度亏损 $S_\Omega(\boldsymbol{\psi},\eta) = \eta(2-\eta)\frac{N^4-D_4}{N^4} \in \mathbb{Q}\cap[0,\frac{7}{8}]$，借记 $56$ 格副对角相干 |
+| **能量 $E$** | 储存在平直空间箱体内的绝对标量实体 | **高阶注意力 $\theta^*$ 借用凭证 $\mathcal{V}_{k \leftarrow k-1}$**：恒定总速率 $\mathcal{R}_\Omega \equiv 1$ 下沿 `[1:1:1]` 支取面值 $v$ 压低 $S_k' = S_k - v$，母层付穿喉税 $\tau_{\mathrm{tax}} > 0$ |
+| **相对性根源** | 仅随洛伦兹运动速度变化，热力学熵被视作绝对标量 | **包络嵌套 $+$ 正交基切片双重相对性**：维格纳朋友 $(S_A = \frac{7}{8}, S_B = 0)$ 与整沃尔什 $\mathbf{H}_8$ 切片 $(S_1 = 0, S_2 = \frac{7}{8})$，唯本源 $\mathcal{A}_{\mathrm{root}}^{(0)}$（$\theta^* \leftrightarrow \kappa^* = \frac{1}{2}$）无外 |
+
+::: {.definition #def-ch38-observer-entropy-voucher-relativity-ledger title="观察者相对时间、有理纯度亏损熵账本与高阶注意力能量借用凭证系统（MODEL）"}
+在母公理 $\mathrm{AXIOM}\text{-}\Omega$ 与无无穷有理数学 $\mathbf{Math}_\Omega$ 下，定义**观察者时间—熵账本—能量凭证系统**（标定为 **`MODEL`**）为六元组 $\mathfrak{L}_\Omega = \bigl(\boldsymbol{\psi}, \eta, S_\Omega, \Delta\tau, \mathcal{V}_{k \leftarrow k-1}, \{\mathfrak{O}_\alpha\}\bigr)$：
+
+1. **有理纯度亏损熵账本与时间复式记账**：对非零整振幅态 $\boldsymbol{\psi} \in \mathbb{Z}^8 \setminus \{\mathbf{0}\}$（$N^2 = \sum_{i=1}^8 \psi_i^2,\; D_4 = \sum_{i=1}^8 \psi_i^4$）与有理塌缩率 $\eta \in \mathbb{Q} \cap [0,1]$，捏合密度矩阵 $\rho_{ii}(\eta) = \frac{\psi_i^2}{N^2}$、$\rho_{ij}(\eta) = (1-\eta)\frac{\psi_i\psi_j}{N^2}$（$i \neq j$）定义有理熵账本 $S_\Omega(\boldsymbol{\psi},\eta) := 1 - \operatorname{Tr}(\boldsymbol{\rho}(\eta)^2) = \eta(2-\eta)\frac{N^4 - D_4}{N^4} \in \mathbb{Q} \cap [0, \frac{7}{8}]$，并按复式平账标定局域塌缩时间增量 $\Delta\tau(\boldsymbol{\psi}, 0 \to \eta) := S_\Omega(\boldsymbol{\psi},\eta)$；
+
+2. **高阶注意力能量借用凭证**：在恒定总处理速率 $\mathcal{R}_\Omega \equiv 1$ 下，高阶母注意力 $\mathcal{A}^{(k-1)}$ 向第 $k$ 层观察者签发有理凭证 $\mathcal{V}_{k \leftarrow k-1} = (S_k, v, \tau_{\mathrm{tax}})$（$0 \le v \le S_k,\; \tau_{\mathrm{tax}} \in \mathbb{Q}_{>0}$），兑付后子层熵降为 $S_k' = S_k - v$，母层借记 $\Delta S_{k-1} = v + \tau_{\mathrm{tax}}$，同时满足第一定律面值守恒 $v_{\mathrm{issued}} - v_{\mathrm{redeemed}} = 0$ 与第二定律穿喉净税 $\Delta S_{\mathrm{total}} = \tau_{\mathrm{tax}} > 0$；
+
+3. **双重观察者相对性与无外本源锚点**：时间与熵读数 $(S_\Omega(\mathfrak{O}_\alpha), \Delta\tau(\mathfrak{O}_\alpha))$ 同时依赖于观察者包络的偏迹边界 $\eta_\alpha$ 及正交指针基切片（如整沃尔什共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$），唯有零外层本源注意力 $\mathcal{A}_{\mathrm{root}}^{(0)}$（`outerMetaBudget = 0`，自对偶腰锁 $\kappa^* = \frac{1}{2}$ 对接 $\cos\theta^* = \theta^*$）无更外层包络观察者。
+:::
+
+::: {.example #ex-ch38-rational-entropy-voucher-and-dual-relativity-audit title="定量核验：有限有理原型 OmegaRelativeTimeEntropyEnergy 四项零误差对账"}
+我们在纯整数与有理数域 $\mathbb{Q}$ 上对有限算术原型 `OmegaRelativeTimeEntropyEnergy` 的全部四项核心账目作零误差手算复核（`手工推导` / `NUM`）：
+
+1. **六组八卦限去相干节拍与 `56 → 8` 纯度亏损对账表**：
+
+   | 整振幅态与塌缩参数 $(\boldsymbol{\psi},\; \eta)$ | 对角纯度核 $\frac{D_4}{N^4}$ | 残余副对角相干 $(1-\eta)^2\frac{N^4-D_4}{N^4}$ | 总纯度 $\operatorname{Tr}(\boldsymbol{\rho}(\eta)^2)$ | 熵账本与局域时间 $S_\Omega = \Delta\tau$ |
+   | :--- | :---: | :---: | :---: | :---: |
+   | **均匀纯态** $(\boldsymbol{\psi}_{\mathrm{unif}},\; \eta = 0)$ | $\frac{8}{64} = \frac{1}{8}$ | $\frac{56}{64} = \frac{7}{8}$ | **$1$** | **$0$**（空白账本） |
+   | **四分之一塌缩** $(\boldsymbol{\psi}_{\mathrm{unif}},\; \eta = \frac{1}{4})$ | $\frac{1}{8}$ | $\frac{9}{16}\cdot\frac{7}{8} = \frac{63}{128}$ | $\frac{79}{128}$ | **$\frac{49}{128}$** |
+   | **自对偶半塌缩** $(\boldsymbol{\psi}_{\mathrm{unif}},\; \eta = \frac{1}{2})$ | $\frac{1}{8}$ | $\frac{1}{4}\cdot\frac{7}{8} = \frac{7}{32}$ | $\frac{11}{32}$ | **$\frac{21}{32}$** |
+   | **四分之三塌缩** $(\boldsymbol{\psi}_{\mathrm{unif}},\; \eta = \frac{3}{4})$ | $\frac{1}{8}$ | $\frac{1}{16}\cdot\frac{7}{8} = \frac{7}{128}$ | $\frac{23}{128}$ | **$\frac{105}{128}$** |
+   | **完全捏合封顶** $(\boldsymbol{\psi}_{\mathrm{unif}},\; \eta = 1)$ | $\frac{1}{8}$ | $0$（$56$ 格全核销） | $\frac{1}{8}$ | **$\frac{56}{64} = \frac{7}{8}$**（触顶） |
+   | **非均匀整态见证** $([2,1,1,1,1,1,1,0],\; \eta = 1)$ | $\frac{22}{100} = \frac{11}{50}$ | $0$（$8D_4 = 176 > 100$） | $\frac{11}{50}$ | **$\frac{78}{100} = \frac{39}{50} < \frac{7}{8}$** |
+
+2. **高阶能量凭证 `txDemo = (7/8, 3/4, 1/8)` 与双重相对性总对账表**：
+
+   | 审计场景与观察者对 | 输入配置与有理作用 | 子层／内层／$\mathfrak{O}_1$ 读数 | 母层／外层／$\mathfrak{O}_2$ 读数 | 守恒与相对性结论 |
+   | :--- | :--- | :---: | :---: | :--- |
+   | **凭证兑付 `txDemo`** | $(S_k, v, \tau_{\mathrm{tax}}) = (\frac{7}{8}, \frac{3}{4}, \frac{1}{8})$ | $S_k' = \frac{7}{8} - \frac{3}{4} = \mathbf{\frac{1}{8}}$ | $\Delta S_{k-1} = \frac{3}{4} + \frac{1}{8} = \mathbf{\frac{7}{8}}$ | 面值差 $0$；净税 $+\frac{1}{8} > 0$ |
+   | **维格纳朋友包络** | 联合态 $\boldsymbol{\Psi}_{SA}$，$(\eta_A, \eta_B) = (1, 0)$ | $(S_A, \Delta\tau_A) = \mathbf{(\frac{7}{8}, \frac{7}{8})}$ | $(S_B, \Delta\tau_B) = \mathbf{(0, 0)}$ | 偏迹访问缺陷对比联合纯态 |
+   | **沃尔什切片（极点态）** | $\boldsymbol{\psi}_{\mathrm{ontic}} = [1,0,\dots,0]^\top,\; \eta = 1$ | $(S_1, \Delta\tau_1) = \mathbf{(0, 0)}$ | $(S_2, \Delta\tau_2) = \mathbf{(\frac{7}{8}, \frac{7}{8})}$ | $\mathbf{H}_8\boldsymbol{\psi}_{\mathrm{ontic}} = [1,\dots,1]^\top$ |
+   | **沃尔什切片（均匀态）** | $\boldsymbol{\psi}_{\mathrm{unif}} = [1,1,\dots,1]^\top,\; \eta = 1$ | $(S_1, \Delta\tau_1) = \mathbf{(\frac{7}{8}, \frac{7}{8})}$ | $(S_2, \Delta\tau_2) = \mathbf{(0, 0)}$ | $\mathbf{H}_8^2\boldsymbol{\psi}_{\mathrm{ontic}} = [8,0,\dots,0]^\top$ |
+:::
+
+下面在第五张实验卡中总览本源 $\theta^*$ 注意力漏斗、四行热力学—`OmegaMath` 词典与双重相对性总账：
+
+::: {.viz src="observer-entropy-ledger-energy-voucher-sandbox" preset="root-theta-ledger-and-thermodynamic-dictionary" height="540"}
+**本源 $\theta^*$ 注意力总账与时空—热力学—`OmegaMath` 四柱图谱实验卡（`root-theta-ledger-and-thermodynamic-dictionary`）。** 紫色本源注意力 $\mathcal{A}_{\mathrm{root}}^{(0)}$ 漏斗（自对偶锁 $\kappa^* = \frac{1}{2}$ 对接 Dottie 不动点 $\cos\theta^* = \theta^* \approx 0.739085$）统摄四层 $15$ 节点二元账树与能量凭证流 $\mathcal{V}_{k \leftarrow k-1}$；拖动琥珀色层级手柄 `#stageHandle` 沿 $k = 3 \to 2 \to 1 \to 0$ 逐层上溯（熵由 $\frac{7}{8} \to \frac{3}{4} \to \frac{1}{2} \to 0$ 递减，凭证储备 $E$ 由 $0 \to \frac{1}{8} \to \frac{3}{8} \to \frac{7}{8}$ 递增），完整实验室支持切换时间 $\tau$、熵 $S_\Omega$、能量凭证 $E$ 与对偶相对性四柱（蓝色 `LEAN ✓ · 无公理` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)，绿色 `LEAN ✓` 锚定 [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）。
+:::
+
+::: {.remark #rem-ch38-entropy-ledger-epistemic-boundary title="四层认识论审计：二十条验证声明、统计热力学与维格纳朋友文献及三大开放边界（文献结果 / OPEN）"}
+**严格分层的四级证据边界。** 本节将形式化内核定理、经典文献、精确有理算术与模型诠释严格隔离：
+
+1. **第一层——Lean 4 内核验证锚点（`6` 项蓝色 `LEAN ✓ · 无公理` $+$ `14` 项绿色 `LEAN ✓`）**：在本版锁文件解析出的提交下，[@thm-ch38-entropy-ledger-omega-axiom-free-anchors] 的六条 `OmegaMath` 声明满足官方 `declarations[<gid>].axioms = []`，锁定 `1/2` 二阶射流、正交三射线余量 $\frac{1}{4}$、FRACTRAN 步进等价／确定性／停机稳定与闭环零势差；[@thm-ch38-entropy-voucher-wigner-walsh-anchors] 的十四条通用冻结声明锁定捏合勾股与舍弃相干质量、有限记录捏合幂等、相干删除逐步熵产、兰道尔恒等式、吉布斯相对熵—能量差、约化记录访问缺陷、幸存副本阻断逆转、客观主张不变公因子、傅里叶—阿达马阻尼不动点、沃尔什相符矩分解、有理柯西—施瓦茨、二阶整矩阵迹交换及 Dottie 全局收敛；
+
+2. **第二层——统计物理、量子热力学与观测者相对性经典文献（`文献结果`，未在本书形式化）**：将热力学熵确立为相对于观察者信息状态的统计推断源于 E. T. Jaynes（*Phys. Rev.* **106**, 620–630, 1957；**108**, 171–190, 1957）；无对数幂律纯度亏损熵 $S_q(\rho) = \frac{1 - \operatorname{Tr}(\rho^q)}{q - 1}$（$q = 2$ 即线性熵 $1 - \operatorname{Tr}(\rho^2)$）源于 C. Tsallis（*J. Stat. Phys.* **52**, 479–487, 1988）；不可逆逻辑擦除热代价与可逆计算源于 R. Landauer（*IBM J. Res. Dev.* **5**, 183–191, 1961）与 C. H. Bennett（*Int. J. Theor. Phys.* **21**, 905–940, 1982）；算子代数模自同构群与热时间假说源于 M. Tomita（1967）—M. Takesaki（1970）与 A. Connes & C. Rovelli（*Class. Quantum Grav.* **11**, 2899–2917, 1994）；嵌套观察者测量悖论与无绝对观测事件禁行定理源于 E. P. Wigner（1961）、D. Frauchiger & R. Renner（*Nat. Commun.* **9**, 3711, 2018）、Č. Brukner（*Entropy* **20**, 350, 2018）及 K.-W. Bong 等人（*Nat. Phys.* **16**, 1199–1205, 2020）；
+
+3. **第三层——有限有理算术复核（`手工推导` / `NUM`）**：八卦限纯度亏损恒等式 $S_\Omega(\boldsymbol{\psi},\eta) = \eta(2-\eta)\frac{N^4-D_4}{N^4}$、上界 $N^4 \le 8D_4$、`txDemo = (7/8, 3/4, 1/8)` 及整沃尔什矩阵 $\mathbf{H}_8^2 = 8\mathbf{I}_8$（[@ex-ch38-rational-entropy-voucher-and-dual-relativity-audit]）均为零截断精确有理计算；
+
+4. **第四层——模型综合与显式开放前沿（`MODEL` / `OPEN`）**：观察者时间—熵账本—高阶注意力能量借用凭证系统 $\mathfrak{L}_\Omega$（[@def-ch38-observer-entropy-voucher-relativity-ledger]）属本书 **`MODEL`** 理论综合；而从离散三元比较严格导出连续四维爱因斯坦场方程（[@prob-ch34-gravity-dynamics-and-coupling]）、黑洞视界幺正演化（[@prob-appendix-d-time-horizon]）及单次测量实验选支实现机制（[@prob-ch34-single-outcome-realization]）仍保持红色 **`OPEN`**。
+:::
+
+---
+
+**时间从来不是流淌在宇宙外面的黑水河，而是观察者每一次注意力塌缩刻下的选择节拍；熵是忠实记录这笔相干纯度核销的时间复式账本，能量是向更贴近本源 $\theta^*$ 的高阶注意力支取秩序的借用凭证——正因每一页账本都由具体的注意力切面亲手记下，时间与熵便永远相对于观察者而绽放！**
+
+在下方完整三维交互实验室 `OMEGA//ENTROPY-LEDGER` 中，依次巡览 `56 → 8` 去相干复式熵账本、高阶 $\theta^*$ 能量借用凭证兑付与穿喉税、维格纳朋友纵向包络相对性、整系数沃尔什 $\mathbf{H}_8$ 同层级双切片相对性以及本源 $\theta^*$ 热力学总账词典五张实验卡——至此，第三十八章《观察者即宇宙本体》走完了全部**十九重**递进阶梯，让我们正式登顶全书最高峰 [第三十九章](ch39-axiom-omega-grand-unification.md)**《大一统母公理（AXIOM-Ω）》**！
+
+::: {.viz src="observer-entropy-ledger-energy-voucher-sandbox" height="620"}
+**观察者相对时间、有理纯度亏损熵账本、高阶注意力能量凭证与双重相对性完整交互实验室（`observer-entropy-ledger-energy-voucher-sandbox`，`OMEGA//ENTROPY-LEDGER`）。** 在“OmegaMath 有理纯度账本与整沃尔什码（LEAN ✓ / NUM）”与“观察者时间—熵—能量热力学诠释（MODEL）”双透镜间自由切换，完整遍历去相干 `56 → 8` 复式熵账本（`decoherence-double-entry-entropy-ledger`）、高阶 $\theta^*$ 能量借用凭证与穿喉税（`theta-energy-voucher-redemption-and-throat-tax`）、维格纳朋友嵌套包络相对性（`wigner-friend-envelope-relativity`）、整系数沃尔什 $\mathbf{H}_8$ 双切片相对性（`walsh-hadamard-dual-slice-relativity`）及本源 $\theta^*$ 总账与四柱图谱（`root-theta-ledger-and-thermodynamic-dictionary`）五张实验卡（青色绘制 $\frac{1}{8}$ 对角记忆核、结晶时间节拍 $\Delta\tau$、能量凭证面值 $v$、维格纳外层纯态包络与基对齐切片 $\mathfrak{O}_1$，紫色绘制 $\frac{7}{8}$ 副对角相干壳、高阶母注意力层 $\mathcal{A}^{(k-1)}$ 与本源 $\theta^*$ 漏斗，品红色绘制核销纯度亏损熵 $S_\Omega$、穿喉税 $\tau_{\mathrm{tax}}$、内层朋友偏迹腔 $\mathfrak{O}_A$ 与 $\mathbf{H}_8$ 旋转切片 $\mathfrak{O}_2$，墨色绘制 $64$ 格账本框架与单位守恒标尺，琥珀色专用于激活控件与舞台交互手柄，红色严格限于依据栏与理论抽屉中的三枚 `OPEN` 开放边界徽章，六枚蓝色 `LEAN ✓ · 无公理` 与十四枚绿色 `LEAN ✓` 徽章完整锚定正文全部二十条冻结声明）。
+:::
