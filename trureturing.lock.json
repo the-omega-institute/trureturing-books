@@ -1646,6 +1646,14 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:263c3c7d71ce57ce82a1e3ed749503ec564f2ab8763a32af244c3299fd0d1e01",
+      "line": 154,
+      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.HalfPlanePoissonEnergy.cauchy_poisson_energy",
@@ -33406,6 +33414,19 @@
       "statement_id": "sha256:0a1daefb61e99b32d86497147e861a8f8027f7d9404b1330053923f8dfa45eb5",
       "line": 32,
       "signature": "theorem MediumPNT : ∃ c > 0, (ψ - id) =O[atTop] fun (x : ℝ) ↦ x * Real.exp (-c * (Real.log x) ^ ((1 : ℝ) / 10))"
+    },
+    "D5/S3/Weil/Probability/ActualCanonicalLiForwardPairedResolvent.canonicalLiCoefficient_eq_actual_pairSum": {
+      "module": "D5/S3/Weil/Probability/ActualCanonicalLiForwardPairedResolvent",
+      "name": "D5.S3.Weil.Probability.ActualCanonicalLiForwardPairedResolvent.canonicalLiCoefficient_eq_actual_pairSum",
+      "kind": "theorem",
+      "statement_id": "sha256:e08d6f426e89809ae6f70b35508ae32e632e63b0126dda53dc65039545f0a764",
+      "line": 418,
+      "signature": "theorem canonicalLiCoefficient_eq_actual_pairSum (n : ℕ) (h : n = 0 ∨ ∀ s : ℂ, (1 : ℝ) / 2 < s.re → xiReading s ≠ 0) : canonicalLiCoefficient n = pairSum n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/Probability/CanonicalLiCurvatureZeroFree.canonical_curvature_posSemidef_implies_rh": {
       "module": "D5/S3/Weil/Probability/CanonicalLiCurvatureZeroFree",
