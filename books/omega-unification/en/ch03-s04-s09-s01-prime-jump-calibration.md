@@ -106,6 +106,206 @@ For $0<\xi^2\le15M_4/M_6$, the inequality $e^u-1\ge u$ gives a forward readout g
 
 [Can a finite zero catalogue reject one location in the 31/32 cell?](ch03-s04-s09-prime-power-local-recovery.md#prime-local-native-lap-finite-zero-certificate)
 
+### Can prime powers determine the sign of a finite sum over zeros? {#jump-signed-prime-power-closed-zero-sum}
+
+Center a smooth bump of height $1$ at $\log n$. Choose its half-width smaller than the distance to either neighboring integer logarithm. Sampling at integer logarithms then picks out $n$ alone. For $n=150001$, the right neighbor is $\log(150002/150001)>1/150002$ away, and the left neighbor is farther. Reflect the bump across zero to get an even test. The construction below takes the first twelve powers of ten primes and gives the bumps a sign for each prime. There are only $120$ terms on the prime side. Can they determine the sign of the reading over an entire finite range of zero heights?
+
+`ARGUED` Use classical RH to write each actual nontrivial zero as $\rho=1/2+i\gamma$, and write $m_\gamma$ for its analytic multiplicity. Set $X=300000^{12}$, $h=1/[4(X+1)]$, and $T=8000(X+1)$. For the real even test $g$ specified below, put $H(t)=\int_{\mathbb R}g(u)e^{-itu}\,du$ for $t\in\mathbb C$. The reading is $S_T=\sum_{|\gamma|\le T}m_\gamma H(\gamma)$. Both signs of the ordinate count. If $T$ is an ordinate, the corresponding terms belong to the finite sum. This cutoff includes the upper endpoint as in the Landau sum of C.1. Here the weights are given by $H$. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Height cutoff in C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+`CERT` For the test data below, using the cited explicit formula and multiplicity-weighted count bound, the finite sum lies strictly between the following endpoints.
+
+$$
+S_T\in\frac{1}{10^{55}}
+ \bigl[-9070745513978753948782663367803,\,
+       -9070703273478554604049064264525\bigr].
+$$
+
+Thus $S_T<0$. The sum of absolute values in the tail is less than $2.113\times10^{-30}$, too small to change the sign. The support cuts off the prime side exactly, and the tail estimate controls the cutoff on the zero side. The smoothed remainder of C.9.5 uses a positive probability window. [Exact test data](#jump-signed-prime-power-test-data) · [Rational replay program](#jump-signed-prime-power-zero-replay) · [Positive probability window in C.9.5](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-rh-prime-smoothing-window)
+
+`MODEL` To use $S_T$ as a native gate-clock reading, the calibration must show that the apparatus realizes this signed linear functional, including both signs with analytic multiplicity and the closed endpoint. If the calibrated output differs from $S_T$ by at most $\delta$ and $\delta<9070703273478554604049064264525/10^{55}$, the output remains negative. A measurement protocol must establish the shared-ordinate preparation, the conversion of gate angles to times, and the stated error bound. The corner averaging below uses its own observation kernel. [Paired-zero clock preparation](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+<a id="jump-signed-prime-power-test-data"></a>
+
+**Test data and derivation (`ARGUED`).** Assign the sign $\epsilon_p$ to each prime $p$ in the listed order.
+
+$$
+\begin{aligned}
+p&=(150001,150011,160001,160009,194483,194507,234259,234271,279847,279857),\\
+\epsilon&=(1,-1,-1,1,1,-1,-1,1,1,-1).
+\end{aligned}
+$$
+
+Set $c_4=1$ and solve the four equations $\sum_{j=0}^4c_jW_j(k)=0$, with $W_j(k)=\sum_{m\in\{8+j,12+j\}}m/(k^m-1)$ and $k=20,21,22,23$. Rational elimination verifies four nonzero pivots. For $n=p^r$ with $1\le r\le12$, put
+
+$$
+E_n=\sum_{j=0}^4c_j\bigl(n^{-(8+j)/4}+n^{-(12+j)/4}\bigr),\qquad
+a_n=\frac{\epsilon_p\sqrt n}{2\log n}E_n .
+$$
+
+Let $\phi(y)=\exp(1-1/(1-y^2))$ for $|y|<1$, with value zero at and beyond the endpoints. Define
+
+$$
+g(u)=\sum_{n=p^r}a_n
+ \left[\phi\!\left(\frac{u-\log n}{h}\right)
+       +\phi\!\left(\frac{u+\log n}{h}\right)\right].
+$$
+
+Every $n<X$ and $\log(n+1)-\log n=\int_n^{n+1}dx/x>1/(n+1)\ge4h$. The left neighbor is farther away. Thus the positive support intervals are disjoint, and each contains just one integer logarithm. The reflected intervals are disjoint as well. All lie in $|u|>1$, so $g(0)=0$. The derivative estimate below shows that $\phi$ is flat at the endpoints. Hence $g$ is a real even smooth compactly supported test, and $H$ is real and even on the real axis. [Test function and Fourier convention](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/TestFunctions.lean#L18-L27) · [Integral for the transform](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/FourierLaplace.lean#L17-L23)
+
+Apply the Weil explicit formula with the canonical zero data and with its convergence hypotheses discharged. Write $S_\infty=\lim_{U\to\infty}S_U$. Substituting $g(\pm\log n)=a_n$ and $\Lambda(p^r)=\log p$ gives
+
+$$
+S_\infty=P-C+I,\qquad
+C=2\sum_{n=p^r}\frac{\Lambda(n)a_n}{\sqrt n}
+ =\sum_{p}\sum_{r=1}^{12}\frac{\epsilon_p E_{p^r}}{r}.
+$$
+
+Here $P$ is the pole term and $I$ the archimedean term. The pole term is $H(-i/2)+H(i/2)=\int_{\mathbb R}2\cosh(u/2)g(u)\,du$. [Canonical zero data](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.lean#L52-L76) · [Weil formula](lean:D5/S3/Weil/Separator/UnconditionalExplicitFormula.explicitFormula_unconditional) · [Prime term](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/PrimePoleTerms.lean#L18-L22) · [Pole and archimedean terms](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/PrimePoleTerms.lean#L70-L86)
+
+Put $\psi=\Gamma'/\Gamma$ in the archimedean term. For $t\in\mathbb R$, integrating the summands of the digamma series gives
+
+$$
+\Re\psi(1/4+it/2)-\psi(1/4)
+ =\int_0^\infty \frac{e^{-v/4}}{1-e^{-v}}\bigl(1-\cos(tv/2)\bigr)\,dv.
+$$
+
+Use $1-\cos z\le \min(2,z^2/2)$ and split at $v=\min(1,1/|t|)$ and $v=1$. The integral is $O(\log(2+|t|))$ and vanishes at $t=0$. Interchange of integrals follows from the rapid decay of $H$. Fourier inversion gives $(2\pi)^{-1}\int H(t)\,dt=g(0)=0$, and the cosine gives $g(v/2)$. Set $v=2u$ on the positive half-line and use evenness to obtain
+
+$$
+I=-\int_{\mathbb R}g(u)\frac{e^{-|u|/2}}{1-e^{-2|u|}}\,du.
+$$
+
+On the pair of intervals for $n$, $\bigl||u|-\log n\bigr|\le h<1$, so the pole kernel is at most $e^{h/2}(\sqrt n+1/\sqrt n)<4\sqrt n$. Since $|u|>1$, the archimedean kernel has absolute value less than $1/(1-e^{-2})<2$. Each pair has total length $4h$ and $0\le\phi\le1$. With $A=\sum_{n=p^r}|a_n|$ and $B=\sum_{n=p^r}\sqrt n|a_n|$, this gives $|P|\le16hB$ and $|I|\le8hA$. [Digamma series](lean:D5/S3/Weil/ZetaGamma/GammaSeries.hasSum_digamma_series)
+
+**Absolute tail at the closed cutoff (`ARGUED`).** For $|y|<1$ let $d=1-|y|$. In the complex disk $|z-y|<d$, the nearer endpoint gives $w=1\pm z$ with $|w-d|<d$, so $\Re(1/w)>1/(2d)$. The other reciprocal has positive real part. Since $1/(1-z^2)=\tfrac12[(1-z)^{-1}+(1+z)^{-1}]$, the Cauchy estimate with radius tending to $d$ yields $|\phi^{(k)}(y)|\le e\,k!\,d^{-k}e^{-1/(4d)}$. The right side vanishes faster than every positive power of $d$, so all derivatives extend by zero. Integrating with $v=1/(4d)$ gives $\|\phi^{(22)}\|_1\le 2e\,22!\,4^{21}\,20!$. For the lower bound, use $\int y^{22}\phi^{(22)}(y)\,dy=22!\int\phi(y)\,dy$ and $\phi(y)\ge e^{-1/3}\ge2/3$ on $|y|\le1/2$. This gives $\|\phi^{(22)}\|_1\ge (2/3)22!$.
+
+Disjoint support gives $D_{22}=\|g^{(22)}\|_1=2Ah^{-21}\|\phi^{(22)}\|_1$. Integrating by parts $22$ times gives $|H(t)|\le D_{22}|t|^{-22}$ for $t\in\mathbb R\setminus\{0\}$. With classical RH, the closed count of both signs with analytic multiplicity satisfies $N(v)=\sum_{|\gamma|\le v}m_\gamma\le v[(16/5)\log v+11/5]$ for $v\ge6$. Write $|\gamma|^{-22}=22\int_{|\gamma|}^{\infty}v^{-23}\,dv$ and sum over $|\gamma|>T$. Bounding the omitted count by $N(v)$ yields
+
+$$
+\sum_{|\gamma|>T}m_\gamma|H(\gamma)|
+ \le 22D_{22}\int_T^\infty
+       \bigl[(16/5)\log v+11/5\bigr]v^{-22}\,dv
+ <\frac{1195546}{2205}\frac{D_{22}}{T^{21}} .
+$$
+
+Here $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$ and $\log T<161$. Finiteness of the integral also gives absolute convergence. At half the height the same estimate applies with a $2^{21}$-fold increase in the inverse-power factor. To lower the cutoff to $T/32$, estimate the signed tail directly as below. [Multiplicity-weighted count](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [Count bound](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
+
+<a id="jump-signed-prime-power-zero-replay"></a>
+
+**Rational replay (`CERT`).** Use the exact data above. Each fourth-root bracket is checked by $b^4\le pJ^4<(b+1)^4$, with $J=10^{45}$. Bound $p^{-1/4}$ by $[J/(b+1),J/b]$ and choose endpoints according to the signs of the coefficients. The program checks primality by trial division and verifies a positive lower endpoint for each $E_n$. The inequalities $11r<\log(p^r)<13r$ and the integer square-root bounds give rational estimates for $A,B$. The bounds on $e$ come from its series, whose remainder after $1/4!$ is less than $1/100$. Using $hT=2000$ and $e<11/4$ gives $3\times10^{-65}<D_{22}/T^{21}<3.896\times10^{-33}$. Widen the interval for $-C$ at each end by the upper bounds for $16hB+8hA$ and the tail, then round outward. The program checks the rational inequalities. The analytic argument above identifies the enclosed quantity with the sum over zeros. [Exact test data](#jump-signed-prime-power-test-data)
+
+```python
+from fractions import Fraction as F
+from math import factorial, isqrt
+
+primes = (150001, 150011, 160001, 160009, 194483,
+          194507, 234259, 234271, 279847, 279857)
+signs = (1, -1, -1, 1, 1, -1, -1, 1, 1, -1)
+X = 300000**12
+h = F(1, 4 * (X + 1))
+T = 8000 * (X + 1)
+J, Q = 10**45, 10**55
+
+def W(k, j):
+    return sum(F(m, k**m - 1) for m in (8 + j, 12 + j))
+
+def floor(x):
+    return x.numerator // x.denominator
+
+def ceil(x):
+    return -floor(-x)
+
+rows = [[W(k, j) for j in range(4)] + [-W(k, 4)]
+        for k in (20, 21, 22, 23)]
+for j in range(4):
+    pivot = next(i for i in range(j, 4) if rows[i][j] != 0)
+    rows[j], rows[pivot] = rows[pivot], rows[j]
+    rows[j] = [x / rows[j][j] for x in rows[j]]
+    for i in range(4):
+        if i != j:
+            factor = rows[i][j]
+            rows[i] = [x - factor * y for x, y in zip(rows[i], rows[j])]
+c = [row[-1] for row in rows] + [F(1)]
+assert all(sum(c[j] * W(k, j) for j in range(5)) == 0
+           for k in (20, 21, 22, 23))
+
+e_lo = F(1359, 500)
+e_hi = F(11, 4)
+assert e_lo < sum(F(1, factorial(k)) for k in range(7))
+assert sum(F(1, factorial(k)) for k in range(5)) + F(1, 100) < e_hi
+assert e_hi**11 < min(primes) and max(primes) < e_lo**13
+assert T < e_lo**161 and h * T == 2000
+
+prime_lo = prime_hi = a_lo = a_hi = b_hi = 0
+for p, sign in zip(primes, signs):
+    s = isqrt(p)
+    assert p > 1 and all(p % d != 0 for d in range(2, s + 1))
+    b = isqrt(isqrt(p * J**4))
+    assert b**4 <= p * J**4 < (b + 1)**4
+    x_lo, x_hi = F(J, b + 1), F(J, b)
+    for r in range(1, 13):
+        lo = hi = F(0)
+        for j, weight in enumerate(c):
+            for m in (8 + j, 12 + j):
+                v = weight * x_lo**(r * m)
+                w = weight * x_hi**(r * m)
+                lo += min(v, w)
+                hi += max(v, w)
+        assert 0 < lo <= hi
+        v, w = sign * lo / r, sign * hi / r
+        prime_lo += floor(Q * min(v, w))
+        prime_hi += ceil(Q * max(v, w))
+        a_lo += floor(Q * lo * s**r / (26 * r))
+        a_hi += ceil(Q * hi * (s + 1)**r / (22 * r))
+        b_hi += ceil(Q * hi * (s + 1)**(2 * r) / (22 * r))
+
+A_lo, A_hi, B_hi = F(a_lo, Q), F(a_hi, Q), F(b_hi, Q)
+derivative_lo = F(4, 3) * A_lo * factorial(22) / 2000**21
+derivative_hi = 11 * A_hi * factorial(22) * 4**21 * factorial(20) / 2000**21
+assert F(3, 10**65) < derivative_lo <= derivative_hi < F(3896, 10**36)
+count_factor = 22 * (F(16, 5) * (F(161, 21) + F(1, 21**2)) + F(11, 105))
+assert count_factor == F(1195546, 2205)
+tail = count_factor * derivative_hi
+assert tail < F(2113, 10**33)
+correction = 16 * h * B_hi + 8 * h * A_hi
+assert correction < F(2122, 10**82)
+error = correction + tail
+endpoints = (floor(-prime_hi - Q * error), ceil(-prime_lo + Q * error))
+assert endpoints == (-9070745513978753948782663367803,
+                     -9070703273478554604049064264525)
+print(prime_lo, prime_hi)
+print(*endpoints)
+```
+
+<a id="jump-signed-prime-power-grouped-tail"></a>
+
+**Lowering the closed cutoff to one thirty-second of its original height.** Set $U=T/32=250(X+1)$ and keep the same test $g$. Write $S_U=\sum_{|\gamma|\le U}m_\gamma H(\gamma)$ and $R_U=\sum_{|\gamma|>U}m_\gamma H(\gamma)=S_\infty-S_U$. Both signs count with analytic multiplicity. Any zeros at $\pm U$ belong to $S_U$.
+
+$$
+\begin{aligned}
+R_U&\in (2.731879038729397618745629725382,\,
+          2.731879038729397618745629725389)\times10^{-30},\\
+S_U&\in (-9.070752,\,-9.070751)\times10^{-25}.
+\end{aligned}
+$$
+
+`CERT` The signed tail is positive and its interval has width $7\times10^{-60}$. Subtracting that tail from the full-spectrum sum leaves a negative closed-window sum. The rational replay checks the outward rounding of both intervals from the fixed test data. [Rational replay and fixed inputs](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-replay)
+
+`ARGUED` Lower powers have more room between integer logarithms. Their bumps can spread farther while still sampling only the original integer logarithm. This concentrates the averaging in a narrower range of heights, reducing the number of zeros that can cross the boundary when the window shifts. Applying Weil's formula to each group keeps the von Mangoldt weights of all $120$ terms, with a nearly common factor. The closed-window count controls crossings at $\pm U$, and kernel decay controls distant shifts. The error also includes the pole and archimedean integrals. [Bandwidth and closed-endpoint derivation](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-proof)
+
+`MODEL` Suppose a calibrated reading for each fixed ordinate in the closed window approximates $H(\gamma)$ with absolute error at most $e_\gamma$. Weight those readings by $m_\gamma$ and add the midpoint of the displayed tail interval. The full-spectrum estimate has absolute error at most $\sum_{|\gamma|\le U}m_\gamma e_\gamma+3.5\times10^{-60}$. An experiment with shared or independently redrawn heights needs a calibration from the recorded phases or endpoints to these readings, with multiplicities and the closed-window index set. [Paired-zero clock preparation](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+A two-gate example shows why the observable matters. Start with the pure unit quaternion $k$. Successive conjugations by $(1,1)$ or $(i,j)$ both end at $k$. The crossed pairs $(1,j)$ and $(i,1)$ both end at $-k$. If the two gates share a fair choice bit, the endpoint is always $k$. If each gate draws its own fair bit, the mean directed endpoint is zero. All four endpoints lie on the same line through zero and therefore represent one $\mathrm{RayEquiv}$ class. The Gaussian height protocol with positive-ordinate probabilities proportional to $m_\gamma e^{-\gamma^2/512}$ uses the angle scale $\log 2$ and targets a directed mean matrix difference for a particular positive-ordinate law under its prescribed synchronous conjugation gates. Applying the closed-window error bound to that preparation requires a map from its readout to $H(\gamma)$, a conversion from its positive, normalized law to the multiplicity-weighted sum over both signs, and a verified common closed index set $|\gamma|\le U$, including endpoint membership. The calibration must establish membership independently of the phase-error budget. The quaternion example uses abstract conjugations alone. Application to native gates or hardware requires a separate account of reachability and elapsed time. [Gaussian height experiment with synchronous gates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
+
+`CERT` The precision target is resolved for this same $g$ and closed cutoff. Every near translation with $|v|\le U/2$ that changes an indicator has $h|\gamma|\ge125/4$, including endpoint zeros. The local two-integration-by-parts factor $96/15625$, fourth-root scale $10^{58}$, group rounding scale $10^{72}$ and an exact rational replay with $1{,}200$ panels of $36$ nodes give
+
+$$
+R_U\in [2731879038729397618745629725385244796,
+          2731879038729397618745629725385253362]\times10^{-66},
+$$
+
+with width $8566\times10^{-66}=8.566\times10^{-63}<10^{-62}$. With this interval's midpoint the preceding calibration bound improves to $\sum_{|\gamma|\le U}m_\gamma e_\gamma+4.283\times10^{-63}$. The window remains closed at both endpoints. [Refined rational replay](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-replay)
+
 ### Does averaging the corner reading before the spectral measurement change the required zero height? {#jump-native-shutter-prime-bandwidth}
 
 [Does averaging the corner reading before the spectral measurement change the required zero height?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-shutter-prime-bandwidth)
@@ -359,6 +559,63 @@ a=(m_2-m_1+1/6)/\Delta,\qquad d=6(m_1-1/2-Aa),\qquad h=1-a-d.
 $$
 With just one retained sign per independent path, the pure uniform-parameter preparation gives the same record law as a mixture drawing by disk area with probability $3(\pi-3)$ and by hemisphere area otherwise. Their means agree, and the former has a second moment larger by $\Delta$. With two copies sharing a path, its probability of equal signs is therefore larger by $\Delta/2\simeq0.01254$. Redrawing an independent path before the second copy makes the probability of equal signs $(1+m_1^2)/2$ in both cases.
 
+### Can one recorded reference and one bit recover an arbitrary shift distribution? {#jump-clock-recorded-reference-tail}
+
+`MODEL / ARGUED` Fix unequal positive weights $w<v$ with $w+v=1$. On each scan, draw $X,Y,D$ mutually independently and independently of all earlier draws. The variables $X,Y$ are uniform on $[0,1)$ and the circular shift $D$ has unknown law $\mu$. Start with the calibrated real residual $S=wX+vY-\{X+Y+D\}$. At the native $w=2-\log_2 3$, two distinct strictly positive continuous densities of $D$ give the same exact readings on $S\ge v$ and the same probability of the censoring symbol below $v$. They can also agree on any prescribed finite set of bounded linear measurements of the shift density. The [fixed-reference regularity threshold](#ou-prime-clock-tail-holder) gives the dilation equation and its invisible perturbations. Their infinite-dimensional span leaves a nonzero direction after any prescribed finite set of linear constraints. [Upper-tail kernel and native weight](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662)
+
+In the recorded-reference experiment, start each scan by choosing the width $0<t\le w$ using only earlier records and private randomness independent of the experiment's draws. Then draw $X,Y,D$ as above and draw a fresh uniform phase $\Theta$ independently of those variables, all earlier draws, and the private randomness. Add $\Theta$ to $D$ before forming $S$, then record $\Theta$ and the bit $I=\mathbf 1_{S\ge1-t}$. With $N$ scans, the minimax expected circular $W_1$ error for estimating an arbitrary Borel law $\mu$ is of order $N^{-1/4}$. The infimum ranges over admissible width policies and estimators, and the supremum over shift laws. A deterministic schedule attains the rate. The same rate holds on recording the exact upper tail above $v$, and on recording the complete real residual. All three comparisons use the applied and recorded phase. Constants depend on the fixed unequal weights. [One-bit design and lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361807829) · [Complete real observation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361997986)
+
+For the one-bit design put $A=1-X$, $B=1-Y$ and $C=\{X+Y+D+\Theta\}$. These are independent uniforms independent of $D$. A hit occurs on the simplex $wA+vB+C\le t$ with probability $t^3/(6wv)$. On a hit, $D+\Theta$ modulo one has a representative $A+B+C\le t/w$, independent of $D$. For a dyadic block $K/2<n\le K$, choose $t=w/(6K)$. The corresponding known Fourier multiplier for the conditional perturbation has real part at least $1/2$. Allocating samples in proportion to $K$ up to $L\asymp N^{1/4}$ gives weighted Fourier estimation error $O_w(L/\sqrt N)$ and truncation error $O(1/L)$.
+
+For the complete-data lower bound at real reading $s$, the square is clipped to $P_s=\{(x,y)\in[0,1]^2:0\le wx+vy-s\le1\}$. The phase oscillates in direction $(v,w)$ along every edge because $v\ne w$. Two integrations give a bound $C_w/n^2$ on the $n$-th coefficient of the unnormalized slice. Its area is comparable to $(1-|s|)^2$. After integration in $s$, the one-scan relative entropy between two nearby densities with Fourier difference $\Delta_n$ is bounded by $C_w\sum_{n\ne0}|\Delta_n|^2/|n|^3$ for densities between $1/2$ and $3/2$. Neighboring perturbations on intervals of width $h$, with two vanishing moments, have relative entropy $O_w(Nh^4)$ after $N$ scans. Place perturbations with independent, equally likely signs on disjoint cells, with the number of cells proportional to $1/h$. Each differing sign contributes order $h^2$ to the circular $W_1$ distance between two candidate laws. For $h$ a sufficiently small constant times $N^{-1/4}$, the neighboring relative entropy bound forces any decoder to misclassify at least a constant fraction of the signs on average. Decoding to the nearest candidate at most doubles the transport error, giving the matching lower bound.
+
+The next experiment selects reference angles from a prescribed set and records exact readings in the upper tail.
+
+### How many observation angles does a three-peak clock need? {#jump-clock-finite-observation-angles}
+
+`MODEL / ARGUED` On each independent preparation, choose, apply and record a reference angle $\theta$ on the circle of length one. Take independent uniform $X,Y$ on $[0,1)$ and an independent shift $D\sim\mu$ on $\mathbb R/\mathbb Z$, with unknown law $\mu$. For known $0<w<v=1-w$, measure $S=wX+vY-\{X+Y+D+\theta\}$. Keep $t=1-S$ exactly on $0<t<w$ and retain one censoring symbol on every other trial. The target is the entire Borel probability law $\mu$, including possible atoms.
+
+With exact population laws, $L>2/w$ equally spaced angles suffice. The full-spectrum peaks at $\log 2,\log 3,\log 4$ give the native weight $w=(\log 4-\log 3)/(\log 4-\log 2)=2-\log_2 3$, the last gap divided by the full span. This permits five angles, since $3^5<2^8$. For two laws giving the same data, project their signed difference onto each grid character. The periodic distribution $G$ in that character satisfies $G(x)-G(wx/v)+(v-w)G(wx)=0$ on $(0,1)$. The three summands obey the same character under translations by $1/L$, $v/(wL)$ and $1/(wL)$ respectively. Their sum of translation lengths is $2/(wL)<1$. Applying the three translation differences extends the zero identity across the line. A nonzero input frequency of smallest absolute value would yield an uncancelled frequency in $G(wx)$. This identifies every shift law. The minimum number of angles at these weights is open. [Three-peak calibration](ch03-s04-s09-prime-power-local-recovery.md#prime-local-smooth-three-peak-cutoff) · [Finite-angle identification](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364135377)
+
+For $N$ samples, take the loss to be expected shortest-arc $W_1$ distance to the true law. If $\operatorname{dist}(nw,\mathbb Z)\ge c n^{-\tau}$ for every positive integer $n$, the same fixed grid with uniform recorded labels admits worst-case loss $O(N^{-1/(4\tau+4)})$. Applying two of the translation differences to the upper-tail density isolates a Fourier coefficient. Moving the derivatives onto a smooth test gives a sample statistic, and the arithmetic bound controls its variance. The optimal rate for five fixed native angles remains open. [Finite-grid sampling bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364315179)
+
+When all choices are restricted to a deterministic set of angles fixed in advance, attaining the optimal continuous-angle loss of order $N^{-1/4}$ requires at least on the order of $N^{1/4}$ available angles. For a set of $M$ such angles, even a randomized choice based on earlier observations has worst-case loss at least
+$$
+c_w\max\{N^{-1/4},(NM)^{-1/5}\}.
+$$
+Perturb a positive density on disjoint short arcs by signs that the estimator must distinguish. Removing a neighborhood of each reference leaves enough perturbations away from all $M$ cuts to give the second term. The first term also holds with unrestricted adaptive angles. Conversely, an equally spaced grid with $M\ge cN^{1/4}$ achieves $O_{w,c}(N^{-1/4})$ with uniform labels. A smooth weight on the retained tail localizes each scale. Its Fourier transform decays rapidly, and the 1-Lipschitz transport tests control the frequencies mixed together by the finite grid. This angle requirement holds for every fixed pair of unequal positive weights. [Adaptive lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364424138) · [Matching grid estimator](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364551654)
+
+### Which readings determine a random grid shift? {#jump-clock-random-shift-law}
+
+`MODEL / ARGUED` Consider the calibrated three-peak scan. In each scan draw independent uniform $X,Y$ on $[0,1)$ and independently draw a shift $D$ with circle law $\mu$. The three phase errors are $X-1/2$, $Y-1/2$ and $\{X+Y+D\}-1/2$. Every pair is independent even after mixing over $D$. Write $v=\log_2(3/2)$, $w=1-v$ and $z=wv$. With the true gain and spectral center known, the normalized residual is $S=\lfloor X+Y+D\rfloor-D-vX-wY$. A fixed shift can be recovered from the third and fourth moments. Here the shift is drawn afresh for each scan. [Three-peak residual](ch03-s04-s09-prime-power-local-recovery.md#prime-local-independent-phase-clock) · [Fixed-shift moment recovery](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7354644064)
+
+**Four matching moments allow opposite majorities.** Put masses $8/15,7/15$ at $d=1/8,3/4$, respectively, and compare with the reflected law of $1-D$ modulo one. Reflection of the shift and both uniform inputs negates $S$ almost surely. Its even moments agree under the two laws and its mean vanishes. Its third moment is $-z\mathbb E B_3(D)$ with $B_3(x)=x(x-1/2)(x-1)$. The values $21/512,-24/512$ have weighted mean zero. At full spectral height the conditional sign probability is $P(d)=\Pr(S<0\mid D=d)=1/2-d+F_{vX+wY}(d)$. The trapezoidal density of $vX+wY$ gives the two negative-reading probabilities $1/2\pm[1/20-1/(96z)]$, with bracket approximately $0.00709446$. [Matching moments and the finite-height sign bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355620578)
+
+For each fixed $K\ge1$ the first $K$ moments still permit opposite majority signs at full spectral height. On $0<d<1$ the conditional $j$th moment is a polynomial of degree at most $j+2$. The lines $X+Y=1-d,2-d$ split the square into polygons with vertices affine in $d$. After triangulation, the residual values at the vertices using each region's affine formula are affine in $d$ and the areas are quadratic at most. Integrating the $j$th power over a fixed reference triangle gives the degree bound. Set $r=K+3$, $g=(v-w)/(2r)$ and $d_i=w+(i-1)g$ for $0\le i\le r$. Give the even and odd indices their respective normalized binomial weights $\binom ri/2^{r-1}$. The $r$th finite difference annihilates all the conditional moments through order $K$. The function $P$ is affine on $[w,v]$ and only $d_0$ falls to its left, where $P(d_0)$ exceeds the affine extension by $g^2/(2z)$. Thus the two sign probabilities differ by $g^2/(2^r z)$. Mix one law with the other law's reflection in equal weights, then reflect this mixture to get a second instrument. The two resulting instruments have matching moments through order $K$ and sign probabilities on opposite sides of $1/2$. The conditional residual has no atoms, since its restriction to each polygon has nonzero gradient. [Finite-difference construction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355620578)
+
+**The full wrapped distribution identifies the shift law.** Record only $S$ modulo one. For every nonzero integer $n$,
+
+$$
+\mathbb E e^{2\pi i n S}=c_n\int e^{-2\pi i n d}\,d\mu(d),\qquad
+c_n=-\frac{\sin^2(\pi n w)}{\pi^2n^2wv}.
+$$
+
+The integer part drops out of the exponential. The two independent uniform integrals contribute sinc factors at $nw,nv$, and $v=1-w$ gives the displayed real multiplier. If $v=a/b$ were rational, then $3^b=2^{a+b}$ for positive integers $a,b$, contradicting unique factorization. Thus every $c_n$ is nonzero. Division recovers all Fourier coefficients of $\mu$, which determine any Borel probability measure by density of the trigonometric polynomials. For densities $1\pm\varepsilon\cos(2\pi nd)$, $0<\varepsilon\le1$, the input total variation is $2\varepsilon/\pi$ and the output distance is that number times $|c_n|$. As $n\to\infty$ both output laws tend to the uniform law in total variation while the input distance stays fixed. [Fourier inversion and its total-variation boundary](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356054654)
+
+### Can a second wrapped scan stabilize recovery of suppressed shift harmonics? {#jump-clock-paired-shared-shift}
+
+`MODEL / ARGUED` Use the calibrated [three-peak scan](#jump-clock-random-shift-law), with $w=2-\log_2 3$ and $v=1-w$. In each pair, draw one shift $D$ from the unknown circle law and use it for two scans. The two uniform phase noises in each scan are independent across both scans and independent of $D$. Each instrument reports only $Z_i=-D-vX_i-wY_i\pmod1$. Different pairs are independent. Write $m_n=\mathbb E e^{-2\pi i nD}$ and let $c_n=-\sin^2(\pi n w)/(\pi^2 n^2wv)$ for $n\ne0$, with $c_0=1$.
+
+The joint frequency $(k,l)$ returns $c_kc_l m_{k+l}$. For every $n\ge1$, the two frequencies $(n,0)$ and $(n-1,1)$ therefore give the same unknown coefficient with two known weights. At least one multiplier has magnitude $\ge A_w n^{-2}$ for some $A_w>0$, since $nw$ and $(n-1)w$ cannot both lie closer than half the distance of $w$ to the integers from their nearest integers. At the calibrated irrational weight, inverting the stronger mode amplifies error by at most $A_w^{-1}n^2$. At a rational weight $w=a/b$ in lowest terms with $0<w<1$, the single-scan multiplier vanishes at $n=b$. The pair still recovers every harmonic.
+
+For $N$ independent pairs the least worst expected circular $W_1$ error, over **all** shift laws, has order $N^{-1/5}$. At each frequency up to $L$, choose the mode whose multiplier has the larger absolute value and divide its empirical character mean by that signed multiplier. Its mean-square error at $n$ is $O_w(n^4/N)$. Fit a probability law using squared coefficient errors weighted by $1/n^2$. Smoothing with the normalized square of the Fejér kernel of degree $\lfloor L/2\rfloor$ moves each law by $O(1/L)$, and Parseval bounds the remaining transport error by $O_w(L^{3/2}/\sqrt N)$. Take $L$ of order $N^{1/5}$. For the converse, the squared joint multipliers sum to $\sum_k |c_kc_{n-k}|^2\asymp_w(1+|n|)^{-4}$. Independent signs on $L$ disjoint short arcs, with zero integral and first moment in each perturbation, give neighbouring pair densities with chi-squared divergence $O_w(L^{-5})$. Each undecoded sign costs order $L^{-2}$ in transport, and a fixed fraction of the signs remain unresolved at this sample size. [Upper and lower bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370028085)
+
+Each independent pair shares a shift with the same unknown probability $p$ and otherwise redraws its two shifts independently from the same law. Given a fixed known lower bound $p_*>0$, the same rate holds uniformly over all shift laws and $p\in[p_*,1]$, with constants that may depend on $w$ and $p_*$. This choice is independent of the shifts and phase noises. The instrument can discard the reuse label. The $(1,-1)$ joint reading, divided by $c_1^2$ and corrected by subtracting $|m_1|^2$, gives $p(1-|m_1|^2)$. Near a point mass this provides little information about $p$, but the corresponding unknown covariance also vanishes, with $|m_n-m_{n-1}m_1|\le(n-1)(1-|m_1|^2)$. At a point mass the first marginal moment already determines its location. With $p=0$ the pair only gives the product of its marginal laws. [Hidden reuse and population accuracy](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370028085)
+
+A finite version has four quarter phases. For each pair, draw four fair bits independently of one another and of the shared shift. Each read adds the sum of its own two bits to the shift modulo four. Uniform even and odd shifts give identical single-read distributions. For two reads with a shared shift, the $(0,0)$ event has probabilities $2/32$ and $4/32$, respectively. If $m_x$ is the natural input count and $J_{xy}$ counts ordered output pairs, $J_{xx}-J_{x,x+2}=4m_{x-1}$ recovers all four counts.
+
+The pinned `trureturing-experiments` experiment used Lean 4.35.0 with `trureturing` at commit `3c2b40898227cb21e1bb59aaa3060dec83c488d8` and the strict Omega library root `.lake/build/omega-strict/lib/lean`. The declaration module imports `OmegaInit.Data.Nat.Basic`. The library closure follows `OmegaInit.Prelude` → `OmegaInit.Core` → `OmegaInit.Data.Nat.Basic`, with a direct `Prelude` import in `Basic` as well. The experiment reports an empty-kernel replay of four finite roots in `Omega.SharedQuarterPhase`, with 96 declarations in the transitive closure and zero axioms. The roots were `singleParityCollision` (equal single-read counts for even and odd inputs at every phase), `sharedParitySeparation` (respective $(0,0)$ counts of $2$ and $4$), `recoverFour` (the count identity above for arbitrary natural input counts), and `sharedIdentifies` (pointwise uniqueness of the input histogram from the four diagonal and four opposite counts). [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/shared-quarter-phase.md) · [Lean declarations](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/OmegaSharedQuarterPhase.lean) · [Replay driver](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/ReplaySharedQuarterPhase.lean) · [Clean build and four-root replay](https://github.com/the-omega-institute/trureturing-books/pull/6705#issuecomment-7377140790)
+
 ### First-prime recovery of one clock-rate law {#jump-clock-single-law-first-prime}
 
 A fixed law for the rate gives three related questions about the first prime kink: the size of its tail, recovery of the law, and sensitivity to error.
@@ -404,6 +661,28 @@ For $T=L/(1-Y)$ the kernel is bounded by $B=T\sinh(TY)$. The integral inequality
 
 The square-root order is attained. Take the $2m+1$ points $jY/(2m)$. One population puts mass $1/(2m)$ at each endpoint and $1/m$ at each interior even index. The other puts mass $1/m$ at every odd index. On successive intervals the cumulative difference alternates between $\pm1/(2m)$. The transport distance is $Y/(2m)$ and $\|H_1-H_2\|_\infty=Y/(4m^2)$. The integral equation bounds the mean-curve difference by $(1+BY)Y/(4m^2)$. A uniform bound over the clock populations therefore cannot improve the exponent beyond $1/2$.
 
+### What changes when the two clock weights coincide? {#jump-clock-equal-fixed-reference}
+
+`MODEL / ARGUED` Use one known reference on the unit circle. Take independent uniform $X,Y$ on $[0,1)$ and an independent circular shift $D$ with arbitrary Borel law $\mu$. For $v=1-w$ measure $S=wX+vY-\{X+Y+D\}$. Record the exact value of $t=1-S$ when $0<t<w$ and a single censoring symbol otherwise. With equal weights, the minimax expected shortest-arc $W_1$ error has order $N^{-1/3}$ for $N$ independent preparations. One angle attains this order. An adaptive observer may choose each reference angle $\theta$ from the full circle based on earlier results. Each fresh preparation uses the effective shift $\{D+\theta\}$ and the same recording rule. The same lower bound holds for these adaptive choices.
+
+At $w=1/2$, conditional on $D=d>0$, the exact retained readings have subprobability density $4(d-t)$ on $d/2<t<\min(d,1/2)$ and zero elsewhere. The censoring symbol carries the remaining probability, which is one at $d=0$. To recover frequency $n$, let $f(x)=e^{2\pi i n x}-1$ and solve
+$$
+v_f(x)=f(x)+\int_x^{\min(2x,1)}v_f(y)\,\frac{dy}{y}.
+$$
+The integral operator has supremum norm at most $\log 2$. For $q_f(x)=v_f(x)/x$, the statistic $-q_f'(2t)$ on retained observations, zero on censorship, has conditional expectation $f(d)$ and second moment $O(n^2)$ uniformly in $d$. Fit a probability law to the first $L$ empirical Fourier coefficients using the squared residual norm $\sum_{n=1}^L|\Delta_n|^2/n^2$, where $\Delta_n$ is the $n$th coefficient residual. The sampling contribution to the transport error is $O(\sqrt{L/N})$. Smoothing the Lipschitz tests costs $O(1/L)$. Take $L$ of order $N^{1/3}$. The lower bound uses positive densities differing on disjoint short arcs. [One-angle equal-weight theorem](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364679752)
+
+When the weights are close, write $\delta=1-2w$. Uniformly over $1/4\le w\le1/2$, the fixed-angle risk lies between $cN^{-1/3}$ and $C(N^{-1/3}+\delta)$. The upper bound compares the unequal triangular slices to the equal-weight statistic on every 1-Lipschitz test. Two laws with the same unequal-weight population observations can differ by at most $C\delta$ in $W_1$. For odd $m\ge3$, let $q$ solve $q^m+q^{m-2}=1$ in $(0,1)$ and take $w=q^m$. For every sufficiently large odd $m$, two strictly positive continuous densities have identical fixed-angle observations and differ by at least $c\delta$. Along this sequence the sampling risk has order $N^{-1/3}+\delta$. [Population ambiguity](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364740476) · [Uniform sampling bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364797389)
+
+### How smooth must a shift density be for its upper tail to identify it? {#ou-prime-clock-tail-holder}
+
+**MODEL / ARGUED.** Use the [cyclic phase model of the three-peak clock calibration](ch03-s04-s09-prime-power-local-recovery.md#prime-local-cyclic-phase-moments). Fix $0<w<v=1-w$. Draw independent uniform $X,Y$ on $[0,1)$ and an independent circular shift $D$ with unknown law. The idealized fixed-reference residual is $S=wX+vY-\{X+Y+D\}$, where $\{z\}=z-\lfloor z\rfloor$ is the fractional part, representing $z$ on the circle of length one. Observe its exact value on $S\ge v$ and record a common symbol below that threshold. Suppose $\log w/\log v$ is irrational. Write $\delta=v-w$ and let $\kappa\in(0,1)$ solve $w^{-\kappa}-v^{-\kappa}=\delta$. Among circle densities of Hölder class $C^\alpha$, $0<\alpha\le1$, the observation law determines every shift law if and only if $\alpha\ge\kappa$. For the native $w=2-\log_2 3$ this gives $\kappa\simeq0.37851208$. Unique factorization makes $\log_2 3$ irrational, and the Gelfond–Schneider theorem applied to $2^{\log_2 3}=3$ makes it transcendental. Thus $v=\log_2 3-1$ is transcendental. A rational ratio $\log w/\log v=m/n$ with positive integers $m,n$ would give $(1-v)^n=v^m$, making $v$ algebraic, a contradiction. The claim uses the exact censored distribution. [Sharp regularity threshold](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982) · [Native weight](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662)
+
+For densities with the same observation let $g$ be their difference, $r=w/v$ and $H''=g$. At $0<t<w$ the upper-tail density difference at $1-t$ equals $H(t)/(wv)-vH(t/v)/(w\delta)+wH(t/w)/(v\delta)$. Set $t=wx$ and differentiate twice to obtain $g(x)=g(rx)-\delta g(wx)$ and $g(0)=0$. If $\alpha>\kappa$, the supremum of $|g(x)|/x^\alpha$ contracts by the factor $r^\alpha+\delta w^\alpha<1$, forcing $g=0$. If $\alpha<\kappa$, infinitely many complex roots of $v^q-w^q=\delta$ satisfy $\Re q<-\alpha$. The real parts of the modes $(x^{2-q})''$ are $C^\alpha$ and have zero upper-tail output. Two linear constraints give a nonzero combination whose integral and seam value both vanish. Small opposite perturbations of the uniform density then give strictly positive, indistinguishable shift laws. [Upper-tail triangle and complex roots](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662) · [Construction at each subcritical exponent](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+At the endpoint $p=r^\kappa$ satisfies $p+\delta w^\kappa=1$. Set $A=-\log r$, $B=-\log w$ and $h(u)=e^{\kappa u}g(e^{-u})$ for $u\ge0$. The bounded continuous function $(-1)^jh(u)$ is harmonic for the two steps $(A,0),(B,1)$ with probabilities $p,1-p$, using addition modulo two in the second coordinate. After $n$ further steps, the averages obtained from the two initial steps differ by at most $2\|h\|_\infty$ times the largest binomial point mass, which tends to zero. Thus $A$ is a period of $h$ and $B$ is an antiperiod. After periodic extension, $A$ and $2B$ generate a dense subgroup. Continuity makes $h$ constant and the antiperiod forces zero. [Endpoint proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+At $\alpha=\kappa$ exact recovery coexists with instability in the critical Hölder norm. For an input density $f$, let $K_f(t)$ be the retained subprobability density at $S=1-t$ for $0<t<w$. Then $vw\delta\,K_f''(wx)=Lf(x)=f(x)-f(rx)+\delta f(wx)$ for $0<x<1$, with endpoint values given by the one-sided limits of the formula. On this differentiated observation, the inverse on its range is unbounded from interval $C^\kappa$ to circular $C^\kappa$, using shortest-arc distance for the input Hölder seminorm. There are strictly positive densities in every fixed norm ball of radius greater than $\|1\|_{C^\kappa}$ whose separations stay bounded below while their differentiated observations approach each other. Indeed, for $\phi_T(x)=x^{\kappa+iT}$ one has $L\phi_T=m(T)\phi_T$ with $m(T)=1-pr^{iT}+(1-p)w^{iT}$. A sequence $T\to\infty$ with $r^{iT}\to1$ and $w^{iT}\to-1$ makes $m(T)$ and $m(3T)$ tend to zero. Put $a=1+\kappa$, $c_T=(a^2+9T^2)/(3(a^2+T^2))$ and $g_T=\Im(\phi_T-c_T\phi_{3T})$. Since $\int_0^1\phi_T(x)\,dx=1/(a+iT)$, the combination has zero integral, and both endpoint values are zero. The amplitude and derivative bounds give $\|\phi_T\|_{C^\kappa([0,1])}=O_\kappa(T^\kappa)$. The matching endpoint values give the circular upper bound for $g_T$, and comparing $x=e^{-\pi/(2T)}$ with $1$ gives the lower bound, so $\|g_T\|_{C^\kappa(\mathrm{circle})}\asymp T^\kappa$. The normalized perturbations $1\pm\lambda T^{-\kappa}g_T$ for a fixed sufficiently small $\lambda>0$ therefore satisfy the positivity, norm-ball and separation claims. Their differentiated observations differ by $O_\kappa(\lambda(|m(T)|+|m(3T)|))$, which tends to zero. Above the threshold the factor $r^\alpha+\delta w^\alpha<1$ gives a bounded inverse estimate in the corresponding Hölder norms. [Critical instability and normalization](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362697028)
+
 ### Sharing and switching rates on two gate legs {#jump-clock-switch-two-legs}
 
 [Two-leg clock experiments and derivations](ch03-s04-s09-two-leg-clock-sharing.md)
@@ -423,20 +702,165 @@ The square-root order is attained. Take the $2m+1$ points $jY/(2m)$. One populat
 - <a id="jump-clock-reference-marginal-error"></a>[How much can a change in reference preparation affect the test for equal leg rates?](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-reference-marginal-error)
 - <a id="jump-clock-switch-absolute-calibration"></a>[For arcs at parameters $1/3$ and $1/2$, can one short-delay comparison estimate the fraction that switched layers?](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-switch-absolute-calibration)
 
+### How does sample size affect recovery of the shift distribution from fixed-reference scans? {#ou-prime-clock-fixed-tail-sample}
+
+**MODEL / ARGUED.** In each independent scan draw mutually independent $X,Y,D$, with $X,Y$ uniform on $[0,1)$ and $D$ drawn from the unknown circle density $f$. For the native $w=2-\log_2 3$, $v=1-w$, retain the real value $S=wX+vY-\{X+Y+D\}$ when $S\ge v$ and a common censor symbol otherwise. Fix $M>1$ and $0<\alpha\le1$. On the class $f\ge1/2$, $\int f=1$, $\|f\|_\infty+[f]_{C^\alpha(\mathbb T)}\le M$, let $R_N$ be the minimax expected circular $W_1$ error after $N$ scans. Write $w^{-\kappa}-v^{-\kappa}=v-w$, so $\kappa\simeq0.37851208$. [Statistical recovery theorem](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
+
+| Smoothness of the shift density | Minimax error as sample size increases |
+| --- | --- |
+| $0<\alpha<\kappa$ | $R_N$ has a positive lower bound for all $N$. |
+| $\alpha=\kappa$ | $R_N\to0$, and $N^sR_N\to\infty$ for every $s>0$. |
+| $\kappa<\alpha\le1$ | $\lim_{N\to\infty}\log R_N/\log N=-(\alpha-\kappa)/(2\alpha+3)$. |
+
+For Lipschitz densities the exponent is approximately $0.12430$. To see why the endpoint is slow, fix $0<\gamma<\kappa$ and take a zero-mean signed perturbation $b$ invisible to the upper-tail triangle, with $b(0)=b(1)=0$, $|b(x)|\le Cx^\gamma$ and $|b'(x)|\le Cx^{\gamma-1}$ for $0<x<1$. For $0<h<w$, cut it off smoothly on $[0,h]$ and restore its zero mean with a smooth bump on the same interval. These bounds and the matching zero seam values give the modified function a periodic $C^\alpha$ seminorm of at most $Ch^{\gamma-\alpha}$ for $\alpha\ge\kappa$. Multiplication by $h^{\alpha-\gamma}$ bounds its $C^\alpha$ norm, while a fixed Lipschitz test still separates small opposite perturbations of $1$ by order $h^{\alpha-\gamma}$. For $t=1-S$ with $0<t<w$, the triangle samples $[t,t/w]$ and has area $t^2/(2wv)$. The two subprobability densities of retained observations agree for $h\le t<w$. For $0<t<h$ their difference is $O(h^\alpha t^2)$ and each is bounded below by a constant times $t^2$. The masses at the censor symbol may differ, with absolute difference $O(h^{\alpha+3})$, and both are bounded away from zero. The one-scan relative entropy is $O(h^{2\alpha+3})$, including the censored mass. Taking $h$ of order $N^{-1/(2\alpha+3)}$ gives the lower bound as $\gamma\uparrow\kappa$. At the endpoint, exact identification and compactness of the density class still give uniform consistency. [Invisible perturbations and exact identification](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982) · [Two-point lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
+
+Above the threshold, a one-sided kernel estimates the second derivative of the observed tail density. At a scale $d\ge h$ use bandwidth proportional to $h(d/h)^{\beta/\alpha}$, where $\kappa<\beta<\alpha$ and $h=(\log N/N)^{1/(2\alpha+3)}$. The local variance uses the same $t^2$ bound. The dilation equation contracts the weighted error by $(w/v)^\beta+(v-w)w^\beta<1$. Together these bounds give $R_N\le C_\beta h^{\alpha-\beta}$, and letting $\beta\downarrow\kappa$ gives the logarithmic limit in the table. [Upper bound and dependence on the observation protocol](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
+
 ### Open arcs, sliding time windows and marked cuts {#jump-clock-open-arcs-and-windows}
 
-- <a id="jump-clock-open-arc-random-cut"></a> [How can one test accumulated timing error on an open arc from the past pole to the future pole?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-open-arc-random-cut)
-- <a id="jump-clock-moving-window-blindness"></a> [Does sliding the start of a memory window reveal every variation missed by a fixed cut?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-moving-window-blindness)
-- <a id="ou-rational-clock-window-powers"></a> [How many rational window widths reveal the powers of a periodic clock when the start is unlabelled?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-ou-rational-clock-window-powers)
-- <a id="ou-clock-bispectrum-reconstruction"></a> [How can three readings recover a periodic clock rate when the starting time is unlabelled?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-ou-clock-bispectrum-reconstruction)
-- <a id="jump-clock-random-width-excursion"></a> [Can randomized widths expose drift anywhere along a repeated path?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-random-width-excursion)
-- <a id="jump-clock-full-spectrum-peak-exposure"></a> [Does the zero catalogue change the number of random cuts needed to detect a small timing excursion?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-full-spectrum-peak-exposure)
-- <a id="jump-clock-cut-ordinate-maximal-drift"></a> [Two clocks agree on arrival but once differed by $A$. What is the least chance a random inspection detects it?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-cut-ordinate-maximal-drift)
+<a id="jump-clock-open-arc-random-cut"></a>
 
-- <a id="jump-clock-minimum-phase-exposure"></a> [If the observer can change the phase gain on every trial, what is the least total cost of detecting peak timing drift?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-minimum-phase-exposure)
-- <a id="jump-clock-fraction-of-full-peak-signal"></a> [How high must the catalogue reach to retain a fixed fraction of the signal from peak drift $A$?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-fraction-of-full-peak-signal)
-- <a id="jump-clock-optimal-fixed-cuts"></a> [Once the initial and final poles are marked, how many more marks guarantee sensitivity to a peak drift $A$?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-optimal-fixed-cuts)
-- <a id="jump-clock-unlabelled-cut-time-origin"></a> [Do identical cut histograms at every gain imply that two clocks agree at the same marked time?](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-unlabelled-cut-time-origin)
+**How can one test accumulated timing error on an open arc from the past pole to the future pole?** `MODEL` On a path let $v(u)\in[0,1]$ be the rate at normalized master time $0\le u\le1$. Write $Q(a)=\int_0^a v(u)\,du$ and $S=Q(1)$. A clock holding the path's mean rate and the clock following the path both read $S$ on arrival. Their discrepancy en route is $F(a)=Q(a)-aS$. Independently of the path, draw one cut with density $6a(1-a)$. With probability $a$ read the first leg's average $Q(a)/a$, otherwise read the second leg's average $[S-Q(a)]/(1-a)$. Denote the selected rate by $R$. The experimenter randomizes the choice. Subtracting cumulative readings at segment endpoints gives the segment means after division by their durations.
+
+`ARGUED` Conditional on the path and cut, $R$ has mean $S$. Its possible deviations are $F(a)/a$ and $-F(a)/(1-a)$, with conditional variance $F(a)^2/[a(1-a)]$. Integration against the cut density gives the exact identity
+$$
+\mathbb E(R-S)^2=6\,\mathbb E\int_0^1 |Q(a)-aS|^2\,da .
+$$
+Hold the selected rate throughout a probe or probe the whole-path mean rate for the same delay. Each record independently samples a signed ordinate from the complete width-one spectral law. At $t=1/10$ the difference of unnormalized population readings $D=\mathbb E[Y(tR)-Y(tS)]$ satisfies $D\ge3mt^2\,\mathbb E\int_0^1|F(a)|^2da$, where $m=2.942$ bounds $Y''$ below. Thus $D=0$ precisely when almost every path keeps its own constant rate almost everywhere. Indeed $F$ is absolutely continuous and $F'=v-S$ almost everywhere. [Spectral curvature and clock preparation](ch03-s04-s09-two-leg-clock-sharing.md#jump-native-single-delay-clock-sharing)
+
+For instance, take arc parameter $\nu=1/3$ in the first half and $\nu=1/2$ in the second. The rates are $4/5,3/5$, giving $S=7/10$ and $F(a)=\min(a,1-a)/10$. Then $\int F^2=1/1200$ and the selected segment rate has mean-square discrepancy $1/200$. In this model the accumulated clocks differ by $1/20$ at the equator and agree at the endpoint.
+
+<a id="jump-clock-moving-window-blindness"></a>
+
+**Does sliding the start of a memory window reveal every variation missed by a fixed cut?** `MODEL` Suppose the same path repeats exactly with master period one and rate $v(u)\in[0,1]$. Repetition is a separate preparation assumption. The whole-period average is $S=\int_0^1 v$. Starting at a time $U$ chosen uniformly and independently of the path, read the mean $R_h=h^{-1}\int_U^{U+h}v(u)\,du$ over width $h\in(0,1)$, continuing into the next period if necessary. The reference holds that measured rate throughout its run. The moving clock accumulates a full period. Each preparation independently samples a signed ordinate from the centered width-one full spectrum and keeps it throughout the record. Compare the unnormalized population means by $D_h=\mathbb E[Y(tR_h)-Y(tS)]$ at $t=1/10$. [One-delay readout](ch03-s04-s09-two-leg-clock-sharing.md#jump-native-single-delay-clock-sharing)
+
+`ARGUED` On each path $\mathbb E_U R_h=S$. Write $\widehat v_k=\int_0^1 v(u)e^{-2\pi iku}\,du$ and $\operatorname{sinc}(z)=\sin(z)/z$. Integrating each Fourier mode over the window, then using Parseval's identity and the curvature bound $m=2.942$, gives
+$$
+D_h\ge\frac{mt^2}{2}\,\mathbb E\sum_{k\ne0}|\widehat v_k|^2\operatorname{sinc}^2(\pi kh).
+$$
+The exact gap vanishes precisely when almost every path has all its nonconstant Fourier modes supported on $kh\in\mathbb Z$, since then its window average equals $S$ almost everywhere. Width $h=p/q$ in lowest terms misses all multiples of $q$. For any finite family of rational widths the least common multiple of the denominators still gives an invisible harmonic. An exact reading at one irrational width determines whether the rate is constant along almost every path.
+
+For example, $v(u)=[1+\cos(12\pi u)]/2$ evades every translated window of widths $1/2$ and $1/3$. Precision matters even at an irrational width. The rates $v_k(u)=[1+\cos(2\pi ku)]/2$ all have variance $1/8$, but their means over every fixed positive width converge uniformly to $1/2$ as $k\to\infty$, so $D_h\to0$. Both the width and the measurement error enter a quantitative test for rate variation.
+
+<a id="ou-rational-clock-window-powers"></a>
+
+**How many rational window widths reveal the powers of a periodic clock when the start is unlabelled?** `MODEL` Repeat the same real rate $v(u)$ along each prepared path, with period one. Write $S$ for that path’s full-period mean. For a fixed width $h$, draw an independent uniform starting point $U$ on the period and read $R_h=h^{-1}\int_U^{U+h}v(u)\,du$, extending the path periodically. Assume the centred second moment can be measured on each path and averaged over the same path preparation, giving $V(h)=\mathbb E(R_h-S)^2$. Suppose every path has nonzero Fourier frequencies only at $1\le |k|\le N$. Write $P_k=2\mathbb E|\widehat v(k)|^2$ for $k=1,\ldots,N$.
+
+`ARGUED` Exactly $N$ widths suffice. Put $q=2N+1$ and take $h_m=m/q$ for $1\le m\le N$. Set $D_m=h_m^2V(h_m)$ and complete the table with $D_0=0$ and $D_{q-m}=D_m$. Averaging over the start cancels cross terms between distinct frequencies. The magnitude of the window multiplier at $k$ is $|\sin(\pi k h)/(\pi k h)|$. Hence
+$$
+D_m=\sum_{k=1}^N\frac{P_k}{2\pi^2k^2}\big(1-\cos(2\pi km/q)\big),\qquad
+P_k=-\frac{8\pi^2k^2}{q}\sum_{m=1}^N D_m\cos(2\pi km/q).
+$$
+The inverse follows from orthogonality on the $q$-point Fourier grid. With fewer than $N$ preset widths, the linear map from the $N$ powers to these moments has a nonzero kernel. A sufficiently small perturbation of a small, strictly positive power vector along the kernel gives two distinct power tables with identical readings. Both are realized by low-amplitude cosine sums with mean $1/2$ and values in $[0,1]$. This proves minimality for observations of these second moments alone.
+
+If each estimate of $V(h_m)$ has absolute error at most $\epsilon$, the inverse and $\sum_{m=1}^N m^2=N(N+1)q/6$ give
+$$
+|\widehat P_k-P_k|\le\frac{4\pi^2 k^2 N(N+1)}{3q^2}\,\epsilon.
+$$
+This propagates errors in the estimated second moments. For frequencies known to lie in a finite set $K$ of positive integers, choose an odd $q$ for which all $k\in K$ are nonzero and distinct modulo $q$ up to sign. Fourier orthogonality separates their powers, so the half-grid measurement matrix has full column rank. Any $|K|$ linearly independent rows suffice, and the smallest singular value of that submatrix certifies the error amplification. If two frequencies fall in the same nonzero residue pair $\{r,-r\}$ modulo $q$, every width $m/q$ reads only their combined contributions $P_k/k^2$ in that residue class. Even full recovery of the powers leaves the harmonic phases undetermined by these uniform-start second moments.
+
+<a id="ou-clock-bispectrum-reconstruction"></a>
+
+**How can three readings recover a periodic clock rate when the starting time is unlabelled?** `MODEL` Repeat a single deterministic real rate $v(u)$ of period one and known mean $S$. Suppose the positive frequencies of $v-S$ are $1,\ldots,N$, with all coefficients $c_k$ nonzero. Their magnitudes come from the [rational-window power measurements](#ou-rational-clock-window-powers). Use a finite window $h=1/(2N)$ and write $w(u)=h^{-1}\int_u^{u+h}v(x)\,dx-S$. Its Fourier coefficients are $b_k=c_ke^{\pi ikh}\operatorname{sinc}(\pi kh)$, where $\operatorname{sinc}x=\sin(x)/x$. The amplitude factor is at least $2/\pi$ throughout the band. Each joint record reads three windows at directed delays $0,s,t$ from the same uniformly drawn start $U$. The absolute starting time may be discarded.
+
+`ARGUED` Set $q=3N+1$. Measure $C(s,t)=\mathbb E_U[w(U)w(U+s)w(U+t)]$ at $s=m/q,\ t=n/q$ for $0\le m,n<q$. Even the start average has an exact grid implementation. Sample $U$ uniformly on the $q$ grid points relative to any unknown origin. The product has harmonics of order at most $3N$ in $U$, so this average equals the integral over a period. Let $B_{kl}$ be the normalized two-dimensional discrete Fourier coefficient of $C$ on the lag grid, using a negative exponential. Expanding the three factors and averaging gives $B_{kl}=b_kb_l\overline{b_{k+l}}$ for $k,l>0$ and $k+l\le N$. This bispectrum retains the three-time phase information.
+
+Translate the origin so that $b_1$ is positive real. For $\theta_k=\arg b_k$, the entries $B_{1,k}$ alone give $\theta_{k+1}=\theta_k-\arg B_{1,k}\pmod{2\pi}$. The known magnitudes and window factors then recover $c_k$, determining $v$ up to a single translation. If every estimated grid moment has absolute error at most $\delta$, normalization bounds the error of every $B_{1,k}$ by $\delta$ as well. For $N\ge2$ let $\rho=\min_{1\le k<N}|b_1b_kb_{k+1}|>\delta$. A disk of radius $\delta$ around a true entry subtends a half-angle of at most $\arcsin(\delta/\rho)$ at the origin. In the same choice of origin the circular error in phase $j$ is at most $(j-1)\arcsin(\delta/\rho)$ radians. This error budget applies to estimated third moments. [Bendory et al., bispectrum inversion by frequency marching](https://doi.org/10.1109/TSP.2017.2775591)
+
+A missing coefficient can remove every triple linking the phases on either side. Take $v_\phi(u)=1/2+a\cos(2\pi u)+a\cos(6\pi u+\phi)$ with $0<a\le1/4$. Its centred frequencies are odd, so no three signed frequencies sum to zero. All centred third correlations vanish, and the powers are independent of $\phi$. The fundamental phase is fixed, so distinct $\phi$ modulo $2\pi$ give different translation classes. A mixture of curves yields their average bispectrum. Recovering an individual curve requires repeated measurements of that curve.
+
+<a id="jump-clock-random-width-excursion"></a>
+
+**Can randomized widths expose drift anywhere along a repeated path?** `MODEL` Fix a path repeating every unit of master time, with rate $v\in[0,1]$ and mean $S$. Put $F(u)=\int_0^u(v-S)$ and extend it periodically. Choose a uniform start $U$ independently of the path and independently draw width $H\in(0,1)$ with density $3h^2$. Let $R$ be the mean rate in that window. Each path gives $\mathbb E(R\mid v)=S$ and
+$$
+\mathbb E[(R-S)^2\mid v]
+=3\int_0^1\!\int_0^1 |F(u+h)-F(u)|^2\,du\,dh
+=6V,\qquad V=\int_0^1(F-\bar F)^2\,du,\quad\bar F=\int_0^1F\,du .
+$$
+The width density cancels the squared denominator from averaging over the window. Integration over a full period gives the second equality. The period and held-window experiments use the same population of profiles and probe duration. Each record independently samples a signed ordinate from the centered width-one full spectrum and holds it fixed. At $t=1/10$ the gap in the unnormalized readings satisfies $D=\mathbb E[Y(tR)-Y(tS)]\ge3mt^2\,\mathbb E V$ with $m=2.942$. It vanishes precisely when almost every path keeps a constant rate almost everywhere. [One-delay strong convexity bound](ch03-s04-s09-two-leg-clock-sharing.md#jump-native-single-delay-clock-sharing)
+
+`ARGUED` Write $B=\max F-\min F$. For $0<S<1$, the derivative of $F$ lies between $-S$ and $1-S$. On the way from the minimum to the maximum, the time spent crossing a height interval is at least its width divided by $1-S$. The return journey adds at least its width divided by $S$. Backtracking is allowed. Integrate a nonnegative continuous weight $w(F)$ against $F'\le1-S$ on the outward arc and against $-F'\le S$ on the return. Taking $w(y)=(y-\bar F)^2$ gives
+$$
+V\ge\frac{1}{S(1-S)}\int_{\min F}^{\max F}(y-\bar F)^2\,dy
+\ge\frac{B^3}{12S(1-S)} .
+$$
+The weight $w=1$ gives the feasible range $B\le S(1-S)$. Throughout this range the variance bound is attained by climbing and descending at the maximal slopes and spending the remaining time at the midpoint height. For $S=0$ or $1$ the rate is constant. Combining the bounds gives $\mathbb E B^3\le D/(mt^2)$. The excursion $B$ is the largest relative drift between any two points on the path and is independent of the observer's clock origin.
+
+<a id="jump-clock-full-spectrum-peak-exposure"></a>
+
+**Does the zero catalogue change the number of random cuts needed to detect a small timing excursion?** `MODEL` A repeatable path has whole-path mean rate $0<S<1$, $F(u)=\int_0^u(v-S)$, $0\le v\le1$, and peak $\max |F|\ge A>0$. Independently choose a uniform cut on each trial. Two arms use the same signed ordinate to compare the accumulated clock with its mean-rate reference. Assume coherent arms, unit visibility and a calibrated zero phase. Draw each signed ordinate with probability $[(1+\gamma^2)Y(0)]^{-1}$ from the full catalogue, counting multiplicity. Fix the exposure at $t=1/10$. The relative phase is $t\gamma F(u)$. Averaging over this preparation gives dark-port probability $[Y(0)-Y(tF(u))]/[2Y(0)]$.
+
+`ARGUED` Write $c=S(1-S)$. Reaching a peak and returning to zero takes at least $1/c$ units of time per unit of height traversed in both directions together. Weight this passage by the nonnegative even port probability. For $0<A\le c$ the minimum single-record detection probability is
+$$
+p_\infty(A)=\frac{1}{2Y(0)c}\int_0^A [Y(0)-Y(tx)]\,dx
+=\frac{t}{8Y(0)c} A^2\log(1/A)+O_{t,S}(A^2).
+$$
+Using rate $1$ and then $0$ to reach height $A$ and return as fast as possible, and spending the remaining time at $F=0$, attains the bound. The asymptotic uses $Y(s)=H(s)+\frac12\sinh(s)\log s$ with $H$ analytic at zero. [Local expansion of the full spectral trace](#jump-clock-law-local-logarithm)
+
+For a fixed finite catalogue, normalize by the retained mass and denote its second moment by $M_2=\mathbb E\gamma^2>0$. The same cut and path optimization give $p_{\rm fin}(A)=t^2 M_2 A^3/(12c)+O(A^5)$. To detect at least one event on the worst admissible path with miss probability at most $\alpha\in(0,1)$ requires $\lceil\log\alpha/\log(1-p)\rceil$ independent records. With $S,t,\alpha$ fixed, the full spectrum takes $\Theta(A^{-2}/\log(1/A))$ records, and a fixed finite catalogue takes $\Theta(A^{-3})$. These counts refer to ideal detections. The instrument cost of preparing unbounded ordinates requires a separate specification.
+
+<a id="jump-clock-cut-ordinate-maximal-drift"></a>
+
+**Two clocks agree on arrival but once differed by $A$. What is the least chance a random inspection detects it?** `MODEL` Fix a path with rate $v\in[0,1]$ and whole-path mean $0<S=\int_0^1v<1$. At an independent uniform cut $u$, compare the accumulated clock with a reference calibrated to the same path's mean. Put $F(u)=\int_0^u(v-S)$ and $A=\max|F|$. Both arms use the same signed ordinate. After subtracting the common phase, an ideal balanced interferometer gives conditional dark-port probability $\sin^2(\theta F(u)/2)$, where $\theta$ is the selected absolute ordinate times the calibrated gain and exposure. This requires coherent arms, known $S$ and unit visibility. Reading the output at the endpoint requires preserving the relative phase after the cut. [Accumulated timing on the path](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)
+
+`ARGUED` Write $c=S(1-S)$. Then $A\le c$. For a positive peak $A$, the slope bounds $F'\le1-S$ and $-F'\le S$ require at least $A/(1-S)$ to reach it and $A/S$ to return to zero. A negative peak exchanges the two durations. Integrating a nonnegative continuous weight $w(F)$ against these slope bounds shows that its time integral on the two sides of a positive peak is at least $\int_0^A w(z)\,dz/c$, even with backtracking. At a negative peak the corresponding weight is $w(-z)$. The even weight $w(z)=\sin^2(\theta z/2)$ therefore gives the exact least dark-port probability
+$$
+p_{\min}(\theta,A,S)=\frac{A-\sin(\theta A)/\theta}{2S(1-S)} .
+$$
+This holds for every positive $\theta$. It is attained by using rate $1$ for duration $A/(1-S)$, rate $0$ for $A/S$, and rate $S$ for the remaining time. The rates are model parameters. A timelike relativistic clock approximates rate zero in the light-speed limit.
+
+At $\theta=4\pi$, the conditional port probability increases from zero to one over $0\le |F|\le1/4$. Opposite signs of the drift have the same reading. Suppose the same path is reproducible and has peak drift at least $A$. With independent cuts and detections, the probability of zero counts in $N$ records is at most $[1-p_{\min}(\theta,A,S)]^N$. Intermediate readings thus give a quantitative comparison between clocks that agree at the endpoints.
+
+<a id="jump-clock-minimum-phase-exposure"></a>
+
+**If the observer can change the phase gain on every trial, what is the least total cost of detecting peak timing drift?** `MODEL` On a reproducible path fix the whole-path mean rate $0<S<1$, write $c=S(1-S)$, and suppose the maximum accumulated timing discrepancy is at least $0<A\le c$. Each record selects a gain $\theta>0$ before drawing its independent uniform cut $u$. The dark-port probability is $\sin^2(\theta F(u)/2)$, where $F(u)=\int_0^u(v-S)$. Assign cost $\theta$ to that record and accumulate cost until the first dark count. This resource model describes an ideal apparatus with adjustable exposure or reference gain.
+
+`ARGUED` A triangular discrepancy of height $A$ climbs and returns at the maximal allowed speeds, then stays at zero. The same path minimizes the click probability for every $\theta$, giving $p_{\min}=A[1-\sin(\theta A)/(\theta A)]/(2c)$. With $z=\theta A$,
+$$
+\frac{p_{\min}}{\theta}=\frac{A^2}{2c}\frac{z-\sin z}{z^2}\le\frac{A^2}{2\pi c}.
+$$
+The last fraction has its unique global maximum at $z=\pi$. The derivative has numerator $2\sin z-z(1+\cos z)$, positive on $(0,\pi)$ by $\tan(z/2)>z/2$, and negative on $(\pi,2\pi)$. For $z\ge2\pi$, use $(z+1)/z^2<1/\pi$. The fixed setting $\theta=\pi/A$ therefore needs at most $2c/A$ independent trials on average for the first click, and its worst-case expected total cost is $2\pi c/A^2$.
+
+The same triangular path gives a lower bound for adaptive choices. Conditional on the history before trial $j$, its success probability satisfies $p_j\le\theta_j A^2/(2\pi c)$. For a strategy whose first click time $T$ is almost surely finite, $\mathbb E\sum_{j=1}^T p_j=1$, since the expectations sum the probabilities of first success on each trial. Hence $\mathbb E\sum_{j=1}^T\theta_j\ge2\pi c/A^2$. For example, at $S=1/2,A=1/20$ the optimum gain is $20\pi$, the worst single-record success probability is $1/10$, and the expected total cost is $200\pi$. These figures count gain selected before the cut. Fixed overheads per detection depend on the instrument.
+
+<a id="jump-clock-fraction-of-full-peak-signal"></a>
+
+**How high must the catalogue reach to retain a fixed fraction of the signal from peak drift $A$?** `MODEL` Fix the exposure $t=1/10$ and put $w=tA$, $c=S(1-S)>0$. In the uniform-cut coherent dark-port experiment draw only ordinates $0<|\gamma|\le H$, normalizing by the retained mass $Z_H=2\sum_{0<\gamma\le H}(1+\gamma^2)^{-1}$ and counting multiplicities. The two arms share the draw. Among paths with peak at least $A$, the fastest possible climb and return gives the weakest signal. Integrating each frequency's port probability over that triangular discrepancy yields
+$$
+p_H(A)=\frac{A}{2cZ_H}\sum_{0<\gamma\le H}\frac{2[1-\operatorname{sinc}(w\gamma)]}{1+\gamma^2},
+\qquad \operatorname{sinc}(x)=\sin(x)/x .
+$$
+
+`ARGUED` As $A\downarrow0$, choose $H=L/w$ with fixed $L>0$, and denote the full catalogue's weakest signal by $p_\infty(A)$. The retained fraction tends to
+$$
+\frac{p_H(A)}{p_\infty(A)}\longrightarrow
+\Phi(L)=\frac4\pi\int_0^L\frac{1-\operatorname{sinc}u}{u^2}\,du .
+$$
+Indeed the positive-ordinate count $N(T)=T[\log(T/(2\pi))-1]/(2\pi)+O(\log T)$ gives weak convergence of $w\,dN(u/w)/\log(1/w)$ to $du/(2\pi)$ on fixed positive intervals. Near zero the factor $[1-\operatorname{sinc}u]/(u^2+w^2)$ is uniformly bounded and the limiting upper mass of $[0,\delta]$ is $O(\delta)$. Also $Z_H\to Y(0)$. This gives the integral with finite upper limit. For the full coefficient one can use $\operatorname{sinc}u=\int_0^1\cos(ru)\,dr$ and $\int_0^\infty(1-\cos v)v^{-2}dv=\pi/2$ to check that the full integral is $\pi/4$. The fraction increases strictly from zero to one as $L$ increases, with $\Phi(L)=2L/(3\pi)+O(L^3)$ near zero. For example $0.5523<\Phi(3)<0.5525$ and $0.9025<\Phi(13)<0.9027$. These are limiting fractions. To reproduce them, integrate the power series for $1-\operatorname{sinc}u$ after division by $u^2$. Sum $(-1)^{j+1}L^{2j-1}/[(2j-1)(2j+1)!]$ from $j=1$ to $50$, bound the remainder by the first omitted term and multiply by $4/\pi$. [Frozen critical-line input and zero spectrum](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+Under an instrument cost of $t|\gamma|$ per record, partial summation against the zero count gives $\mathbb E_H[t|\gamma|]\sim t(\log H)^2/[2\pi Y(0)]$. Each record independently redraws its ordinate and cut. The next cost is incurred when earlier records have produced no click, giving worst expected total cost $\mathbb E_H[t|\gamma|]/p_H(A)$ until the first click. This is asymptotic to $[4c/(\pi\Phi(L))]A^{-2}\log(1/A)$. Under this cost model the untruncated width-one law already has infinite expected cost for a single record. Both the signal fraction and the cost refer to the specified spectral preparation.
+
+<a id="jump-clock-optimal-fixed-cuts"></a>
+
+**Once the initial and final poles are marked, how many more marks guarantee sensitivity to a peak drift $A$?** `MODEL` Fix a repeatable open arc with mean rate $0<S<1$. Set $c=S(1-S)$ and $F(u)=\int_0^u(v-S)$, with $0\le v\le1$. Both endpoints have $F=0$. Read the accumulated clock discrepancy at $n$ marked interior times. First consider exact readings, then finite sampling at a phase port.
+
+`ARGUED` Suppose $|F|\le\delta$ at every mark and endpoint. On a gap of width $b$, the upper discrepancy at distance $x$ from the left endpoint is at most $\delta+\min((1-S)x,S(b-x))$. For negative drift exchange $S$ and $1-S$. Thus $|F|\le\delta+cb$ throughout the gap. In particular, when every mark reads zero and the longest gap has width $b_{\max}$, a peak of height $cb_{\max}$ can still occur. On that gap alone take rate $1$ for time $Sb_{\max}$ and rate $0$ for time $(1-S)b_{\max}$, using rate $S$ elsewhere. A timelike worldline approximates the model's zero rate in the light-speed limit.
+
+Equal spacing minimizes $b_{\max}$ at $1/(n+1)$. For $0<A\le c$, the least number of marks guaranteeing a nonzero exact reading on every path with peak at least $A$ is therefore $\lfloor c/A\rfloor$. When $c/A$ is an integer, one fewer mark leaves just enough room to hide a peak of height $A$. Even if the observer chooses the next mark from earlier exact readings, the partition generated by an all-zero history admits the same counterexample. [Accumulated timing within a memory window](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)
+
+For example, at $S=1/2,A=1/20$ four equally spaced interior marks can miss the excursion. Five equally spaced interior marks guarantee $|F|\ge1/120$ at some mark. At each mark make $N$ independent coherent probes with phase gain $\theta=4\pi$, giving conditional dark-port probability $\sin^2(2\pi F)$. Since $|F|\le1/4$, the probability of zero counts at all marks is at most $[1-\sin^2(\pi/60)]^N$. This bound assumes a calibrated phase reference and known mean rate.
+
+<a id="jump-clock-unlabelled-cut-time-origin"></a>
+
+**Do identical cut histograms at every gain imply that two clocks agree at the same marked time?** `MODEL` Use only the rates $4/5,3/5$ from arc parameters $\nu=1/3,1/2$. Split the run into two blocks, using the faster rate in the first half of each block and the slower rate in the second. The first path takes block lengths $1/3,2/3$ in that order. The second takes $2/3,1/3$. Both have mean rate $S=7/10$. Within each block the clock discrepancy $F(u)=\int_0^u(v-S)$ traces a triangle with slopes $\pm1/10$ and returns to zero at the block endpoints.
+
+`ARGUED` A block of length $b$ has peak $b/20$. At a uniform time in the block the ascending and descending branches each distribute the reading uniformly on $[0,b/20]$. Discarding the time label of a uniform cut thus gives the same law on both paths,
+$$
+\tfrac13\,{\rm Unif}[0,1/60]+\tfrac23\,{\rm Unif}[0,1/30].
+$$
+This includes any observation depending only on the current discrepancy, at any gain and under any independent zero preparation. If the two-block profile repeats periodically, an observer can make several readings at fixed offsets from one anonymous uniform start. The second periodic profile is a translate of the first by $1/3$, so even the joint law of all the ordered readings agrees. This multiple-time statement uses the repeated preparation.
+
+Retaining the initial pole as a time mark gives a decisive test. At $u=1/3$ the first path has $F=0$ and the second $F=1/30$. Drive the mean-rate reference and moving clock with the same selected ordinate and use phase gain $\theta=30\pi$. The ideal balanced recombiner gives respective dark-port probabilities $\sin^2(\theta F/2)$ of $0$ and $1$. The pole mark specifies which pair of events the observer compares. [Accumulated timing discrepancy](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)
 
 <a id="jump-clock-four-pulse-paired-cuts"></a>
 

@@ -49,7 +49,13 @@ $$
 
 沿用带宽为一、积分为一的偶核 $K(u)=\frac{3}{8\pi}(\sin(u/4)/(u/4))^4$。设 $q(u)=\mathbf1_{u>0}-\int_{-\infty}^uK(v)\,dv$。高度窗与其平滑版之差为 $q(x)-q(x-T)$。Guinand–Weil 公式的素幂侧只保留 $|\pm\log n-\lambda|\le1$ 的项，各项的时间积分至多为 $2/|\lambda\mp\log n|$。因 $\Lambda(X)=0$，素幂侧与极点项合计为 $O_X(1)$。恢复硬窗时，对计数公式分部积分，移动端点贡献 $S(T+)$，其余移动项是辐角奇延拓与 $L(u)=e^{i\lambda u}(i\lambda q(u)-K(u))$ 的积分。再分部积分，便由 $S_1(T+u)$ 在正轴上的值及其偶延拓对有限测度 $-dL(u)$ 积分。该测度在原点有原子 $-i\lambda\delta_0$，连续部分按 $(1+|u|)^{-3}$ 衰减。对 $|u|\le T/2$ 应用由经典临界线定理导出的 $S_1$ 点态界，外侧积分只贡献 $O_X(T^{-2}\log T)$。在每个零点高度，旋回后的硬和与 $S(T+)$ 同时跳过该高度的全部重数。[第 3.1 节的 RH 输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Carneiro、Chandee 与 Milinovich，定理 1](https://arxiv.org/pdf/1309.1526#page=2)
 
-因此用同一个截止高度读取两条固定非共振频率，再各自旋回并相减，辐角项会消去。两路各有绝对误差至多 $\eta$ 时，差值的额外误差至多为 $2\eta$。这个比较需要共同的截止和重数记账。
+将两条固定非共振频率在同一截止高度的读数分别旋回再相减，可消去共同的辐角项。两路须采用相同的重数记账。若各有绝对误差至多 $\eta$，差值的额外误差至多为 $2\eta$。
+
+**相邻秩窗的比较（手工推导，`ARGUED / CERT`）。** 取按解析重数排序的正零点纵坐标 $\gamma_r$。给起点 $a$ 的三个秩差为 $2$ 的间距 $\gamma_{a+j+2}-\gamma_{a+j}$（$j=1,2,3$）分别加权 $1/4,1/2,1/4$，再将起点移至 $a+1$。取 $a=1$，前窗减后窗得 $[2(\gamma_4+\gamma_5)-\gamma_2-\gamma_3-\gamma_6-\gamma_7]/4$。差值落在 $[0.54551825,0.54552225]$ 内。每个秩位复用同一份高度误差时，差值的最大误差为逐秩误差上界的两倍。[正零点区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+取两个带标签相位 $e^{4i\gamma_r\log 17}$ 与 $e^{4i\gamma_r\log 2}$ 的比可消去每次曝光的共同相位。所得相位的高度周期为 $P=2\pi/(4\log(17/2))$。用区间中心预测各间距的相位差。取零线性漂移，若相位比的逐秩误差至多 $1/5$ 圈，预测误差 $2\cdot10^{-6}/P$ 圈与两端合计至多 $2/5$ 圈的误差相加仍小于半圈，可取最近预测值的相位分支。此时窗间高度差的误差至多 $2P/5<0.32$，读数顺序仍可辨认。[秩块推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367869653)
+
+在腰面模型中，实验装置可给两条同长路线分别分配这两扇窗。若终点指针互为关于记忆轴的镜像且共用一扇窗，则两项平方投影与谱读数都相同。[同长腰面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
 **整数端点读数的最优窗长（手工推导，`ARGUED`）。** 也可保留单路在截止处的跳量。由 [@thm-ou-ch03-imported-rh]，零点的实部权重为一。把右闭硬和在 $T$ 处的跳量乘以 $e^{-i\lambda T}$，得到该高度的解析重数 $J$。考虑以 $T$ 为共同相位原点的局部读头，已校准并扣去 $T$ 左侧的响应。写 $x=\gamma-T$，取因果差核 $k(s)=e^{-as}-e^{-bs}$（$s\ge0$，$s<0$ 时取零），其中 $0<a<b$。在延迟 $u$ 的实读数为 $Jk(u)+\int k(u-x)\cos(\lambda x)\,\mathrm d\mu_+(x)$，$\mu_+$ 是 $x>0$ 上按整数计重的模型谱。两个指数权的比较与[第五章的正热迹](ch05-kinetic-trace-and-uv-ceilings.md#def-ou-ch05-kinetic-trace)同样需要固定谱权。此处指数的自变量是相对高度产生的延迟，第五章的指数权使用平方质量。
 

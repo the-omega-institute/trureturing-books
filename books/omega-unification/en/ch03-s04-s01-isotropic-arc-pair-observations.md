@@ -173,6 +173,16 @@ When the two octant routes reach their common endpoint, every axis gives the sam
 
 **Hand derivation (ARGUED).** Suppose both routes use the same calibrated axis $n$. At any two shutter times the two position differences have a common unit normal. An observer on that axis sees identical readings. Now take $t=1/4,1/2,3/4$ and form a matrix $M$ whose rows are the direct positions minus the broken positions. Write $c=\cos(\pi/8)$, $s=\sin(\pi/8)$ and $q=1/\sqrt2$. Its rows are $(c-q,-q,s)$, $(q,-1,q)$ and $(s,-q,c-q)$. Its determinant is approximately $-0.066455$, so every common axis distinguishes the routes in at least one reading. The least possible maximum discrepancy over unit axes is $1/\max_{v\in\{-1,1\}^3}\|M^{-1}v\|_2$, since the convex function $\|M^{-1}v\|_2$ attains its maximum on the cube at a vertex. With independent absolute errors on each reading, the closest records can meet at their midpoint. The sharp error radius for guaranteed separation is therefore half this discrepancy, approximately $0.05551085$, with a strict inequality.
 
+**Whole-trajectory separation at a fixed clock.** Keep the fractional clock and the shared calibrated axis. Let $\Delta(t)$ be the direct position minus the broken position. The worst-axis uniform separation over the whole record is
+
+$$
+\Gamma=\min_{\|n\|_2=1}\max_{t\in[0,1]}|n\cdot\Delta(t)|,\qquad 0.11858258\le\Gamma\le0.11858260.
+$$
+
+On the first half set $u=\tan(\pi t/4)$. Then $\Delta(t)=(6u^2-2u^4,-4u+4u^3,2u+2u^3)/(1+u^2)^2$. The second half exchanges the first and third coordinates at reflected times. Take 18 rational parameters and their reflected times, and enumerate the vertices of the polar polytope given by $|\Delta(t_i)\cdot n|\le1$. The reciprocal of its largest norm gives the lower certificate. For the upper bound use the unit axis in a rational direction and clear denominators in the squared comparison over the whole record. Rational Bernstein subdivision certifies both degree-eight polynomials as nonnegative. The certificate gives the exact inputs for the shutters and direction.
+
+Guaranteed separation under bounded absolute error at each time requires a radius strictly below $\Gamma/2$, which lies in $[0.05929129,0.05929130]$. At the sharp radius, the midpoint of the two worst-axis trajectories is a feasible report for both. If the axis is known before selecting a shutter time, one shutter at its maximum discrepancy attains the same uniform separation. For a fixed grid containing the turn with spacing $h$, the second derivative bound $5\pi^2/4$ on each half and the linear interpolation remainder put the grid separation within $5\pi^2h^2/32$ of $\Gamma$. [Rational certificate for whole-trajectory separation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294574919)
+
 On the unit sphere let a right triangle have legs $0<a,b\le\pi/2$. Each route runs at constant speed. With one common signed axis and a shared travel fraction, any four distinct interior shutters distinguish the routes in at least one reading. The three fractions $1/8,3/8,5/8$ can give identical readings for some triangle shapes and axes. With four fixed shutters and shrinking legs, the tolerance for relative shifts of the normalized shutter times is of order $ab$. [Four-shutter rank and timing estimate](appendix-a-native-gate-calibration-and-clocks.md#ou-clock-four-shutter-rank)
 
 Return to the octant paths from $e_1$ to $e_3$, directly or through $e_2$. If each route hypothesis may fit its own unknown unit axis, any three shutter times admit identical records. Form the three-row matrices $D$ from the $(e_1,e_3)$ components of the direct positions and $B$ from the broken positions. We seek $Du=Bv$, where the planar projection of the direct detector satisfies $\|u\|_2\le1$ and the broken detector has $\|v\|_2=1$. If $B$ is singular, use $u=0$ and a unit null vector of $B$. Otherwise $T=B^{-1}D$ satisfies $\|T\|_2\ge1$ because each row of both $D$ and $B$ has norm one. Scale a direction of maximal gain until $\|Tu\|_2=1$. Four shutters at $t=3/8,1/2,5/8,3/4$ do distinguish the routes. For these times the kernel of $[D,-B]$ is a line, and every nonzero vector $(u,v)$ on it has $\|u\|_2/\|v\|_2\approx1.361151>1$. The two compact sets of admissible records are disjoint and hence have positive distance. [Reading matrices and error calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290617266)
@@ -757,9 +767,7 @@ For $0<\gamma<1$, the power bound $M_s(\eta)=O(\eta^\gamma)$ as $\eta\downarrow0
 `ARGUED` For the rational loop pair let $z=e^{i\alpha}$ be the relative phase, with $0<\alpha<\pi$. The primitive polynomial of $z$ is $390625Z^2-482126Z+390625$. Both roots have modulus $1$, so its absolute logarithmic Weil height is $\log625$. For an integer $k\ge1$, take $m$ nearest to $k\alpha/(2\pi)$ and fix $\log z=i\alpha$ and $\log(-1)=i\pi$. The nonzero logarithmic form $\Lambda=k\log z-2m\log(-1)$ satisfies $|\Lambda|\le\pi$. With the Baker–Wüstholz normalization the modified heights of the two bases are $\log625$ and $\pi/2$, and the modified height of the integer coefficients is at most $\log(2k)$. Thus one can take
 
 $$
-\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2},
-\qquad
-|1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
+\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2}, \qquad |1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
 $$
 
 [Original theorem, pp. 19–22](https://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002210908) · [Frequency separation in Appendix C](appendix-c.md)
@@ -974,14 +982,4 @@ With an unknown preparation phase, whether a known gate preserves the clock equi
 
 ## Timing Correlated Turns {#ou-isotropic-correlated-turns}
 
-`ARGUED` Correlating turns from one pair to the next cannot cancel the **mean** excess of the direct-arc logarithmic clock if the average turn cosine is zero. Here $s=\cos^2 a>1/2$ with $a>0$, $k=(1-s)/s$, and $f(z)=-\log(1+kz)$. Choose a pair uniformly from the record and call its turn cosine $Z$. If $\mathbb E Z=0$ and $v=\mathbb E Z^2$, the mean clock excess per pair satisfies the sharp bounds
-
-$$
-\frac{v f(1)+f(-v)}{1+v}\ \le\ \frac{\mathbb E\delta_N}{N}\ \le\ \frac{v f(-1)+f(v)}{1+v}.
-$$
-
-The two bounds are attained by turn laws supported on $\{-v,1\}$ and $\{-1,v\}$, respectively, with the probabilities fixed by the zero mean. To obtain the lower bound, match a quadratic to $f$ and its derivative at $-v$ and to $f$ at $1$. The interpolation error has the sign of $f'''(z)(z+v)^2(z-1)$ with the third derivative evaluated at an intermediate point. It is nonnegative. Contact at $v$ and $-1$ gives the upper bound. Strict convexity of $f$ makes zero mean excess possible only if every pair turns exactly at a right angle almost surely. No independence between pairs is required here.
-
-`MODEL` Correlations do change the spectral signal. Take sufficiently large even $N$ at fixed $t>0$ and put $s=e^{-t/N}$, and prescribe opposite turn cosines $+z,-z$ in each consecutive pair of pairs, with $0<z\le1$. Their order may be chosen by a fair coin. Then $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$ on every record. The short-delay expansion for the same shared four-center clock gives mean phase deficit asymptotic to $(At^2z^2/4)(\log N)/N$. The preceding independent-turn experiment can have exactly the same single-turn distribution and a different rate of decay.
-
-[Return to the constant-speed clock and parallel transport experiment.](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+On the short-arc branch $0<a<\pi/4$, a zero-mean turn cosine with positive variance forces strictly positive mean excess per pair. Its second moment gives sharp lower and upper bounds. [Read the correlated-turn timing derivation](appendix-a-two-shape-tangent-clocks.md#ou-isotropic-correlated-turns-details).
