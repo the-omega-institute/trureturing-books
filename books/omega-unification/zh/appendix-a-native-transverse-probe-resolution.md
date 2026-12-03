@@ -83,6 +83,12 @@ $$
 
 `ARGUED` 若每条线在每个端点的角误差至多 $\epsilon$，且匹配仍唯一，则每项的半角正弦误差至多 $\epsilon$。两份记录的和差误差至多 $6(\sqrt{t_1}+\sqrt{t_2})\epsilon+6\epsilon^2$。`CERT` 对这对实际零点，最小差大于 $9.312\times10^{-22}$。取 $\epsilon=10^{-14}$ 弧度，匹配仍唯一，误差界小于 $6.114\times10^{-22}$。因此同架配对中，三线和较大的记录对应较低的零点。单份装架未知的三线读数仍有上述歧义。[同架配对与换装重合的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367075895)
 
+`MODEL` 若仪器只报三线总和 $S$，则固定同一副未知装架，先量已知纵标的参考零点，再量一个纵标未知的目标。每次都沿用上述两路输运协议。上面的同架配对比较两个已制备的高度。这里要由已知参考与一份未知目标报告读回绝对高度。
+
+`ARGUED` 沿用 $t=(1+n^4)^{-1}$ 和 $b=(0,-\sin a,\cos a)$，其中 $a=2\arctan(1/n)$。归一化总和 $F=S/t$ 满足 $F-5/3=(b\cdot h)^2$，它是 $1,\cos(2a),\sin(2a)$ 的线性组合。前三个正零点的已知纵标给出圆上三个不同的点，任一条直线至多经过其中两点，所以三份参考总和唯一确定三个系数。由于 $F\ge5/3$、$|\partial_a F|\le1$，且 $|a'|\le1/n$、$-t'/t\ge2/n$，对 $n\ge1$ 有 $-S'(n)\ge7t/(3n)>0$。精确标定后的总和在参考区间之外也能唯一读回目标高度。[三参考标定与单调性](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367140558)
+
+`ARGUED / CERT` 只用前两个参考时，取 $u,v$ 为对应两根参考轴在 $yz$ 平面内同向旋转四分之一圈所得的单位向量。两种可行装架的遗漏线分别取平面投影 $c(u-v)$、$c(u+v)$。每种装架从参考到目标始终固定。与任一参考轴的内积平方相同。令第 6709、6710 个正零点的目标总和相等，所得关于 $c^2$ 的线性方程有正解，所以两份目标报告也精确相同。Arb 区间复算给出 $0.00268346<c^2<0.00268348$，两投影的平方长度均小于 $0.011$，可补足为单位向量。第三参考的总和相差约 $4.0\times10^{-13}$，能区分这两种装架。`OPEN` 由同一物理联络推出这种标定和素数测量窗口还需动力学依据。[两参考歧义与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367140558)
+
 ### 两条同钟路径的 Cayley 半径校准 {#ou-fiber-native-cayley-angle-calibration}
 
 同钟 S 弧与外半圆的比较中，所选霍普夫联络给出的端点相对相位是 $e^{-\mathrm{i}\pi R^2/(1+R^2)}$。对 Cayley 校准 $R=|(\rho-1)/\rho|$，经典 RH 输入给出 $R=1$，横向报告因而看到半转。若校准半径可取遍整个区间 $|\log R|\le\eta$，则球心可沿旋转轴移动，带符号角移取遍 $[-\varepsilon,\varepsilon]$，其中 $\varepsilon=\pi\tanh\eta$。报告转角是旋量相位的两倍，且 $(R^2-1)/(1+R^2)=\tanh(\log R)$，因此互反半径给出等幅反向角移。[同钟路径及端点相位](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
