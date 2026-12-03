@@ -84,9 +84,19 @@ $$
 \Pr(\ell\ge a)\longrightarrow\frac{2}{\pi}\arcsin(1-2a),\qquad
 \mathbb E\,\ell\longrightarrow\frac12-\frac1\pi.
 $$
-Writing $\theta=\arg(p+iq)$ gives $\ell=(1-|\cos4\theta|)/2$. In a fixed sector of width $\Delta$ the number of all lattice points is $\Delta R^2/2+O(R+1)$ since only boundary unit cells affect the area estimate. Möbius inversion over common divisors gives $\Delta R^2/(2\zeta(2))+O(R\log(2R))$ primitive points. Thus $\theta$ is asymptotically uniform, $4\theta$ ranges over a full circle, and integration gives the stated formulas. Inside radius $1000$ there are $477443$ primitive addresses, of which $159148$ have $\ell\ge1/4$, compared with a limiting fraction of $1/3$. The sample mean intensity is $0.1816811$.
+Writing $\theta=\arg(p+iq)$ gives $\ell=(1-|\cos4\theta|)/2$. In a fixed sector of width $\Delta$ the number of all lattice points is $\Delta R^2/2+O(R+1)$ since only boundary unit cells affect the area estimate. Möbius inversion over common divisors gives $\Delta R^2/(2\zeta(2))+O(R\log(2R))$ primitive points. Thus $\theta$ is asymptotically uniform, $4\theta$ ranges over a full circle, and integration gives the stated formulas. In particular, the limiting fraction is $1/3$ at $a=1/4$.
 
-The same proportions enter the [real pole of the unnormalized rim moment](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-zeta-collision). The sector remainder is uniform in the angles since the total length of the arc and both radii is uniformly bounded at each $R$. Each superlevel set of $\ell$ consists of a bounded number of sectors. Integrating over levels therefore gives the same $O(R\log(2R))$ counting remainder for the weighted sum. Partial summation in $u=3s/2$ gives a holomorphic remainder on $\Re u>1/2$. Consequently the optimal bright port carries the fraction $1/2+1/\pi$ of the total residue at $s=2/3$ and the complementary port carries $1/2-1/\pi$. The finite root corners and the common analytic factors on the three edges preserve these residue ratios. These statements concern the real pole.
+`CERT` The finite closed-disk certificate uses $p,q\in\mathbb Z_{\ge1}$, $\gcd(p,q)=1$, and $p^2+q^2\le1000^2$. Enumerate $p=1,\dots,999$ in increasing order and, for each $p$, enumerate $q=1,\dots,\lfloor\sqrt{1000^2-p^2}\rfloor$ in increasing order. Keep the coprime pairs. Put $N=(p^2+q^2)^2$ and apply the exact integer test
+
+$$
+2\left|N-8p^2q^2\right|\le N.
+$$
+
+Equivalently, compare $2\left|p^4-6p^2q^2+q^4\right|$ with $(p^2+q^2)^2$. The enumeration gives $477443$ primitive addresses, of which $159148$ pass the $\ell\ge1/4$ threshold.
+
+`NUM` On the same enumeration, compute $\ell=(N-\left|p^4-6p^2q^2+q^4\right|)/(2N)$ by forming each numerator and denominator as integers and dividing in IEEE 754 binary64. Starting at zero, add the results one at a time in the order above, then divide by the number of addresses. This gives $0.18168106987945665$, which rounds to $0.1816811$ at seven decimal places.
+
+`ARGUED` The limiting mean intensities of the bright and complementary ports give the residue shares at the [real pole of the unnormalized rim moment](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-zeta-collision). The sector remainder is uniform in the angles since the total length of the arc and both radii is uniformly bounded at each $R$. Each superlevel set of $\ell$ consists of a bounded number of sectors. Integrating over levels therefore gives the same $O(R\log(2R))$ counting remainder for the weighted sum. Partial summation in $u=3s/2$ gives a holomorphic remainder on $\Re u>1/2$. Consequently the optimal bright port carries the fraction $1/2+1/\pi$ of the total residue at $s=2/3$ and the complementary port carries $1/2-1/\pi$. The finite root corners and the common analytic factors on the three edges preserve these residue ratios. These statements concern the real pole.
 
 <a id="mirror-arc-octant-hurwitz-pell-envelope-detail"></a>
 

@@ -493,7 +493,7 @@ It suffices to prove $c_w=o(wL/D)$ on one prime axis at one width $T^{-1/2}\le w
 
 ### Fixed Montgomery control with small low-strip moments {#ou-three-clock-montgomery-low-mixed-counterexample}
 
-Fix distinct primes $p,q$, $0<\epsilon<1/2$, $L=\log T$, $D=L^{1/(1-2\epsilon)}$, $n=\lceil D^{1+\epsilon}\rceil-1$, and write $v_{k,l}=k\log p+l\log q$, $\lambda_0=\log p+\log q$. Let $R_A$ be the box $1\le |k|,|l|\le n$ restricted to $|v_{k,l}|>2L-A\log L$. For each sufficiently large $T$ there is a positive unit-mass sample of distinct ordinates with the smooth Riemann–von Mangoldt count to error $O(\log(2+t))$ uniformly for $t\le T$, and $O(\log(2+t))$ nodes per unit interval. It has the following additional properties simultaneously:
+`MODEL` Fix distinct primes $p,q$, $0<\epsilon<1/2$ and a real $A$. Put $L=\log T$, $D=L^{1/(1-2\epsilon)}$, $n=\lceil D^{1+\epsilon}\rceil-1$, and write $v_{k,l}=k\log p+l\log q$, $\lambda_0=\log p+\log q$. Let $R_A$ be the box $1\le |k|,|l|\le n$ restricted to $|v_{k,l}|>2L-A\log L$. For every sufficiently large real cutoff $T$, there is a finite sample of $N$ distinct ordinates in $(0,T]$, each of unit mass. For $0\le t\le T$, the count agrees with the smooth Riemann–von Mangoldt term to error $O(\log(2+t))$ uniformly, and unit intervals near $t$ contain $O(\log(2+t))$ nodes. The sample has three additional properties.
 
 1. The fixed Montgomery pair form $G_T(v)=N^{-1}\sum_{i,j}e^{iv(t_i-t_j)}4/(4+(t_i-t_j)^2)$ is $O(1)$ at every mixed mode in the box with $|v|\ge L$.
 2. The sum of $|\mu_T(k,l)|$, where $\mu_T(k,l)=N^{-1}\sum_j e^{iv_{k,l}t_j}$, is $O_M(L^{-M})$ for every fixed $M$ on the genuinely mixed modes with $|v_{k,l}|\le2L$ in that box. This includes the low-stripe summed estimate used for the lower event.
@@ -527,11 +527,20 @@ On the actual mixed grid, $v_{k,l}\ne0$ and $|v_{k,l}|^{-1}\le L^{C'}$ by the tw
 
 For the diagonal modes $v=m\lambda_0$ with $K<m\le n$, the nearest term is $c_T w_{-m}H(0)$, and every other term together contributes $O(L)$. Divide by $N$. The vector of means on these modes has Euclidean norm $\gg\sqrt{n/J}$, by the lower bound for the coefficients and $H(0)/N\asymp1$. The Euclidean norm of the empirical error plus the nonnearest terms is $O(\sqrt n(N^{-1/3}+L/N))=o(\sqrt{n/J})$. These modes all have $v>3L$, hence lie in $R_A$ for all sufficiently large $T$. Their energy is $\gg n/J\asymp n/(L\log L)$. Because $n/L\asymp D^{3\epsilon}$, this lower bound exceeds $D^{2\epsilon}$ by a factor tending to infinity. A realization simultaneously satisfying the required bounds exists by the preceding probability estimates.
 
-To track the growing-scale premise, put $E_h(i,j)=e^{-|t_i-t_j|/h}$, including its unit diagonal, and $z_v(j)=e^{iv t_j}$. Define
-$$ B_h=\frac1{N|R_A|}\sum_{(k,l)\in R_A}z_{v_{k,l}}^*E_hz_{v_{k,l}}. $$
-For the increasing list of distinct nodes, write $r_j=e^{-(t_{j+1}-t_j)/h}$. The Markov factorization of $E_h$ gives $y^*E_h^{-1}y=|y_1|^2+\sum_{j<N}|y_{j+1}-r_jy_j|^2/(1-r_j^2)$. Taking $y=\mathbf1$ gives $\mathbf1^*E_h^{-1}\mathbf1=1+\sum_{j<N}(1-r_j)/(1+r_j)\le 1+T/(2h)$. This matrix is positive definite since each $0<r_j<1$. Consequently $|\mathbf1^*z_v|^2\le (1+T/(2h))z_v^*E_hz_v$. Dividing by $N^2$ and summing gives
-$$ \sum_{R_A}|\mu_T|^2\le (1+T/(2h))\frac{|R_A|B_h}{N}\ll \frac{n^2 B_h}{hL}\qquad(0<h\le T). $$
-Comparing with $\sum_{R_A}|\mu_T|^2\gg n/(L\log L)$ yields $B_h D^2/(hL)\gg D^2/(nL\log L)\asymp D^\epsilon/\log L$, uniformly over this full range of $h$. The abstract construction isolates a limitation of the particular mixed-energy route even after its validated low-strip input is added.
+`ARGUED` On this fixed-cutoff sample, put $E_h(i,j)=e^{-|t_i-t_j|/h}$, including its unit diagonal, and $z_v(j)=e^{iv t_j}$. Define
+
+$$
+B_h=\frac1{N|R_A|}\sum_{(k,l)\in R_A}z_{v_{k,l}}^*E_h z_{v_{k,l}}.
+$$
+
+Apply the earlier inverse quadratic form to $E_h$ on these distinct ordinates to get $\mathbf1^*E_h^{-1}\mathbf1\le1+T/(2h)$. Use Cauchy–Schwarz to bound $|\mathbf1^*z_v|^2$, divide by $N^2$ and sum. Since $N\asymp TL$ and $|R_A|\le4n^2$, this gives the following bound. [Exponential covariance bound](#ou-three-clock-residual-mixed-energy)
+
+$$
+\sum_{R_A}|\mu_T|^2\le \left(1+\frac{T}{2h}\right)\frac{|R_A|B_h}{N}
+\ll \frac{n^2 B_h}{hL}\qquad(0<h\le T).
+$$
+
+The diagonal modes above belong to $R_A$ and give $\sum_{R_A}|\mu_T|^2\gg n/(L\log L)$. Comparing the bounds gives $B_hD^2/(hL)\gg D^2/(nL\log L)\asymp D^\epsilon/\log L$ on the same sample for all $0<h\le T$. The fixed Montgomery bound and the low mixed-mode bound therefore do not imply the growing-scale control required by this mixed-energy route.
 
 ### One infinite spectrum with the low mixed-mode bounds
 
@@ -543,7 +552,9 @@ Sum these norms by the triangle inequality in weighted $L^2$. The last two sums 
 
 For $|v|\le2L$, slabs with $L_j<3L/4$ contribute at most their combined absolute mass $O(T^{3/4}L)$. In every later slab $K_j\lambda_0>2L+\lambda_0/2$ for large $T$, so the only potentially nonzero closest coefficient is the constant term. The remaining mean bound after summing slabs is $O(L^2(1+|v|^{-1}))$. The two-logarithm bound, concentration and division by $N$ give the same superpolylogarithmic bound for the summed low mixed coefficients. At real cutoffs one can also apply this mean estimate directly and use the empirical-mean extension from the integer boxes.
 
-To check that the diagonal energy survives the varying slab densities, let $j$ be such that $T\in I_j$, and use the modes $K_j<m\le\lfloor L_j^B/2\rfloor$. Let $s=\lceil10\log_2 L\rceil$. The integral of $g$ in slabs before $j-s$ is $O(TL\,2^{-s})$. For $j-s\le i\le j$ and the listed $m$, the low projection has no effect because $K_i\le K_j<m$, and $m$ lies in both Fejér supports for large $T$. The shared phase sequence gives $|c_{-m,i}-c_{-m,j}|\le 2(J_j-J_i)/J_j=O(s/L)$, and the Fejér coefficients on those modes also differ by $O(s/L)$, since $Q_i/Q_j=1+O(s/L)$. Thus $|w_{-m}^{(i)}-w_{-m}^{(j)}|=O(s/L)$ uniformly. Nonnearest terms over all slabs total $O(L^2)$ in the unnormalized Fourier mean, and the coefficients at the nearest harmonic multiply the nonnegative integrals $H_i(0)$. Because $\int^{\tau} g(t)\,dt\asymp TL$, after normalization the vector at the listed diagonal modes differs from $w^{(j)}_{-m}\int^{\tau} g/N$ by per-mode error $O(s/L+2^{-s}+L^2/N+N^{-1/3})=o((L\log L)^{-1/2})$, including empirical error. The coefficient energy bound on this set is $\gg L_j^B/J_j\asymp n/(L\log L)$. The error vector is negligible in Euclidean norm, so this lower bound persists for the actual empirical Fourier coefficients at every sufficiently large real $T$ on the same realization. All these modes are above $3L_j>2L$ eventually and hence in $R_A$ for any fixed $A$. The exponential-form obstruction follows for each cutoff as before.
+To check that the diagonal energy survives the varying slab densities, let $j$ be such that $T\in I_j$, and use the modes $K_j<m\le\lfloor L_j^B/2\rfloor$. Let $s=\lceil10\log_2 L\rceil$. The integral of $g$ in slabs before $j-s$ is $O(TL\,2^{-s})$. For $j-s\le i\le j$ and the listed $m$, the low projection has no effect because $K_i\le K_j<m$, and $m$ lies in both Fejér supports for large $T$. The shared phase sequence gives $|c_{-m,i}-c_{-m,j}|\le 2(J_j-J_i)/J_j=O(s/L)$, and the Fejér coefficients on those modes also differ by $O(s/L)$, since $Q_i/Q_j=1+O(s/L)$. Thus $|w_{-m}^{(i)}-w_{-m}^{(j)}|=O(s/L)$ uniformly. Nonnearest terms over all slabs total $O(L^2)$ in the unnormalized Fourier mean, and the coefficients at the nearest harmonic multiply the nonnegative integrals $H_i(0)$. Because $\int^{\tau} g(t)\,dt\asymp TL$, after normalization the vector at the listed diagonal modes differs from $w^{(j)}_{-m}\int^{\tau} g/N$ by per-mode error $O(s/L+2^{-s}+L^2/N+N^{-1/3})=o((L\log L)^{-1/2})$, including empirical error. The coefficient energy bound on this set is $\gg L_j^B/J_j\asymp n/(L\log L)$. The error vector is negligible in Euclidean norm, so this lower bound persists for the actual empirical Fourier coefficients at every sufficiently large real $T$ on the same realization. These modes satisfy $m\lambda_0>3L_j$. Since $0\le L-L_j<\log 2$, for any fixed $A$ we have $3L_j>2L-A\log L$ once $T$ is large enough. Hence they all lie in $R_A$.
+
+At each sufficiently large real cutoff of this one spectrum, define $B_h$ as in the fixed-cutoff argument using the ordinates below or at that cutoff. The covariance bound and the energy lower bound at that cutoff again give $B_hD^2/(hL)\gg D^\epsilon/\log L$ uniformly for $0<h\le T$. The growing-scale average for actual $\zeta$ zeros remains to be estimated.
 
 ### Sharp counting and the full low directional strip allow persistent rational matches {#ou-three-clock-infinite-directional-obstruction}
 

@@ -442,7 +442,7 @@ $$
 
 ## 下偏差事件与剩余混合能量估计 {#ou-three-clock-residual-mixed-energy}
 
-对三钟下偏差事件，取两个固定的不同钟素数 $p,q$。置 $L=\log T$、$n=\lceil D^{1+\epsilon}\rceil-1$ 与 $\lambda=k\log p+\ell\log q$，记 $\mu_T(k,\ell)$ 为同一零点纵坐标在该频率的经验 Fourier 系数。临界尺度为 $D^{1-2\epsilon}\asymp L$，其中 $0<\epsilon<1/2$。令 $S$ 为 $1\le |k|,|\ell|\le n$ 且 $|\lambda|>L$ 时 $|\mu_T|^2$ 的总和。半径 $D^{-1-\epsilon}$ 的有理相位邻域有一个有界 Fejér 上方多项式，其均值与 Fourier 系数平方和均为 $O(D^{-\epsilon})$。对两钟取乘积，在高频部分用 Cauchy–Schwarz，得贡献为 $O(D^{-\epsilon}\sqrt S)$。低条带混合频率由方向 Landau 估计给出可忽略贡献。因此 $S=o(D^{2\epsilon})$ 足以使下偏差事件比例趋于零。[精确高度截断的 Landau 公式](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+对三钟下偏差事件，取两个固定的不同钟素数 $p,q$。置 $L=\log T$、$n=\lceil D^{1+\epsilon}\rceil-1$ 与 $\lambda=k\log p+\ell\log q$，记 $\mu_T(k,\ell)$ 为同一零点纵坐标在该频率的经验 Fourier 系数。临界尺度为 $D^{1-2\epsilon}\asymp L$，其中 $0<\epsilon<1/2$。令 $S$ 为 $1\le |k|,|\ell|\le n$ 且 $|\lambda|>L$ 时 $|\mu_T|^2$ 的总和。半径 $D^{-1-\epsilon}$ 的有理相位邻域有一个有界 Fejér 上方多项式，其均值与 Fourier 系数平方和均为 $O(D^{-\epsilon})$。对两钟取乘积，在高频部分用 Cauchy–Schwarz，得贡献为 $O(D^{-\epsilon}\sqrt S)$。低条带混合频率由方向 Landau 估计给出可忽略贡献。因此 $S=o(D^{2\epsilon})$ 足以使下偏差事件比例趋于零。[精确高度截断的 Landau 公式](appendix-c.md#尖截断的陆道和)
 
 同一个精确高度的 Landau 公式还控制所需能量中较宽的一段。对 $L<|\lambda|\le W_A=2L-A\log L$，有
 $$
@@ -493,13 +493,13 @@ $$
 
 ### 同时控制低条带混合矩与固定核的反例 {#ou-three-clock-montgomery-low-mixed-counterexample}
 
-固定互异素数 $p,q$。沿用 $L=\log T$、$D=L^{1/(1-2\epsilon)}$ 与 $n=\lceil D^{1+\epsilon}\rceil-1$，其中 $0<\epsilon<1/2$。记 $v_{k,l}=k\log p+l\log q$、$\lambda_0=\log p+\log q$，并令 $R_A$ 为 $1\le|k|,|l|\le n$ 中满足 $|v_{k,l}|>2L-A\log L$ 的指标集。可以构造一个固定的无限由互异正纵坐标组成的单位质量谱，对所有充分大的实数截断 $T$ 同时满足下列结论。累计计数是黎曼–冯·曼戈尔特主项加 $O(\log(2+t))$。单位区间节点数为 $O(\log(2+t))$。固定 Montgomery 二次型 $G_T(v)=N^{-1}\sum_{i,j}e^{iv(t_i-t_j)}4/(4+(t_i-t_j)^2)$ 在 $|v|\ge L$ 的全部混合模式上一致为 $O(1)$。在 $|v|\le2L$ 的混合模式上，$\sum |\mu_T(k,l)|=O_M(L^{-M})$ 对每个固定 $M$ 成立。剩余能量仍满足 $\sum_{R_A}|\mu_T(k,l)|^2\gg n/(L\log L)\gg D^{2\epsilon}$。这个谱实现低条带混合矩界，实际 ζ 谱还有素数轴主项与其他算术结构。
+`MODEL` 固定互异素数 $p,q$、$0<\epsilon<1/2$ 及实数 $A$。沿用 $L=\log T$、$D=L^{1/(1-2\epsilon)}$ 与 $n=\lceil D^{1+\epsilon}\rceil-1$。记 $v_{k,l}=k\log p+l\log q$、$\lambda_0=\log p+\log q$，并令 $R_A$ 为 $1\le|k|,|l|\le n$ 中满足 $|v_{k,l}|>2L-A\log L$ 的指标集。对每个充分大的实数截断 $T$，存在由 $(0,T]$ 内 $N$ 个互异纵坐标组成的有限样本，每个点的质量为一。累计计数在 $0\le t\le T$ 一致为黎曼–冯·曼戈尔特光滑主项加 $O(\log(2+t))$。单位区间节点数为 $O(\log(2+t))$。固定 Montgomery 二次型 $G_T(v)=N^{-1}\sum_{i,j}e^{iv(t_i-t_j)}4/(4+(t_i-t_j)^2)$ 在盒中 $|v|\ge L$ 的全部混合模式上一致为 $O(1)$。记 $\mu_T(k,l)=N^{-1}\sum_j e^{iv_{k,l}t_j}$。在盒中 $|v|\le2L$ 的混合模式上，$\sum |\mu_T(k,l)|=O_M(L^{-M})$ 对每个固定 $M$ 成立。剩余能量满足 $\sum_{R_A}|\mu_T(k,l)|^2\gg n/(L\log L)\gg D^{2\epsilon}$。下文还构造一个无限谱，使其在每个充分大的实截断都满足这些界。实际 $\zeta$ 谱还有素数轴主项。
 
 ### 带精确低频空档的正密度
 
 先处理固定 $T$。取 $K=\lceil3L/\lambda_0\rceil$、$Q=2n$ 与 $J=\lceil C K\log K\rceil$，其中 $C$ 足够大。独立均匀抽 $J$ 个角相位 $\theta_i$，记 $c_m=J^{-1}\sum_i e^{-im\theta_i}$。经验相位律与 $Q$ 次 Fejér 核卷积得到非负多项式 $Z$，其系数为 $f_mc_m$，这里 $f_m=1-|m|/(Q+1)$。令 $P$ 为 $Z$ 的 $0<|m|\le K$ 部分。
 
-对固定相位，$P$ 是独立零均值实变量的平均，每项绝对值至多 $2K$、方差至多 $2K$。以 Bernstein 概率不等式和并集界，在间隔至多 $1/(2K)$ 弧度的圆周网格上可同时得 $|P|\le1/4$，失败概率为 $o(1)$。再用 $\|P'\|_\infty\le K\|P\|_\infty$ 得 $\|P\|_\infty\le1/2$。Hoeffding 与对 $Q$ 个模式的并集界给出 $\max_{m\ne0}|c_m|\ll\sqrt{\log Q/J}\ll L^{-1/2}$。同时，$|c_m|^2$ 的期望为 $1/J$，方差至多 $J^{-2}$，不同正模式的平方互不相关。将中心化的平方写作 $J^{-2}\sum_{i\ne j}e^{-im(\theta_i-\theta_j)}$ 即可核对。两对指标不同就出现一个仅一次的随机相位。两对指标相同时，两处指数都消失要求同频率、反次序。故 Chebyshev 给出 $\sum_{K<m\le n}|c_m|^2\gg n/J$，失败概率为 $O(1/n)$。可同时选到三个性质。
+对固定相位，$P$ 是独立零均值实变量的平均，每项绝对值至多 $2K$、方差至多 $2K$。以 Bernstein 概率不等式和并集界，在间隔至多 $1/(2K)$ 弧度的圆周网格上可同时得 $|P|\le1/4$，失败概率为 $o(1)$。再用 $\|P'\|_\infty\le K\|P\|_\infty$ 得 $\|P\|_\infty\le1/2$。Hoeffding 与对 $Q$ 个模式的并集界给出 $\max_{1\le |m|\le Q}|c_m|\ll\sqrt{\log Q/J}\ll L^{-1/2}$。同时，$|c_m|^2$ 的期望为 $1/J$，方差至多 $J^{-2}$，不同正模式的平方互不相关。将中心化的平方写作 $J^{-2}\sum_{i\ne j}e^{-im(\theta_i-\theta_j)}$ 即可核对。两对指标不同就出现一个仅一次的随机相位。两对指标相同时，两处指数都消失要求同频率、反次序。故 Chebyshev 给出 $\sum_{K<m\le n}|c_m|^2\gg n/J$，失败概率为 $O(1/n)$。可同时选到三个性质。
 
 令 $w=(Z+1-P)/2$。此密度均值为一、处处至少为 $1/4$，低系数 $w_m$ 在 $0<|m|\le K$ 精确为零，其他非零系数模长至多 $O(L^{-1/2})$，并因 $f_m\ge1/2$ 而有 $\sum_{K<m\le n}|w_m|^2\gg n/J$。
 
@@ -513,9 +513,23 @@ $$
 
 在最近整数 $m$ 对应的区间 $|u+m\lambda_0|\le\lambda_0/2$，积分权重 $e^{-2|u-v|}\ll_{p,q} e^{-2|v+m\lambda_0|}$，而截断积分 $\int |H(u+m\lambda_0)|^2du\ll TL^2$，在 $1/T$ 处分割即可。归一化均值平方积分由此界为
 $$\frac1N\int e^{-2|u-v|}|M(u)|^2du\ll L/T+Le^{-2|v|}+\sum_{m\in\mathbb Z}e^{-2|v+m\lambda_0|}=O(1)\quad(|v|\ge L).$$
-### 固定核的一致界、低频小矩与对角能量
 
 独立性使抽样平方和的期望至多 $N+|M(u)|^2$。以每行核权重和 $O(L)$ 得到有界差分 $O(L/N)$。对所有混合模式取并集界，得固定核同时有界。Hoeffding 同时给出原 Fourier 和离均值至多 $O(N^{2/3})$。由两个固定对数的线性形式下界，混合网格上 $|v|^{-1}\le L^{O(1)}$，故低模式的归一化绝对值总和小于任意 $L^{-M}$。在 $K<m\le n$ 的对角模式，$M(m\lambda_0)$ 的主项为 $w_{-m}H(0)$ 乘强度缩放因子。归一化后，其余项和抽样误差的向量范数为 $O(\sqrt n(L/N+N^{-1/3}))=o(\sqrt{n/J})$。故这些高于 $3L$ 的模式能量为 $\gg n/J$。
+
+`ARGUED` 在这个固定截高样本上，取 $E_h(i,j)=e^{-|t_i-t_j|/h}$（含对角元 $1$）及 $z_v(j)=e^{iv t_j}$，并定义
+
+$$
+B_h=\frac1{N|R_A|}\sum_{(k,l)\in R_A}z_{v_{k,l}}^*E_h z_{v_{k,l}}.
+$$
+
+将前文的逆二次型用于这些互异节点的 $E_h$，得 $\mathbf1^*E_h^{-1}\mathbf1\le1+T/(2h)$。用 Cauchy–Schwarz 界住 $|\mathbf1^*z_v|^2$，除以 $N^2$ 再求和。因为 $N\asymp TL$、$|R_A|\le4n^2$，得到下式。[指数协方差界](#ou-three-clock-residual-mixed-energy)
+
+$$
+\sum_{R_A}|\mu_T|^2\le \left(1+\frac{T}{2h}\right)\frac{|R_A|B_h}{N}
+\ll \frac{n^2 B_h}{hL}\qquad(0<h\le T).
+$$
+
+上面的对角模式都在 $R_A$ 内，给出 $\sum_{R_A}|\mu_T|^2\gg n/(L\log L)$。比较两式，同一个样本对所有 $0<h\le T$ 都满足 $B_hD^2/(hL)\gg D^2/(nL\log L)\asymp D^\epsilon/\log L$。因此，固定 Montgomery 核界加上这里的低混合矩界，仍不足以推出这条混合能量路线所需的增长尺度控制。
 
 ### 具有低混合矩界的同一无限谱
 
@@ -527,9 +541,9 @@ $$\left(\int e^{-2|u-v|}|M_j(u)|^2du\right)^{1/2}\ll L_j+\sqrt{2^j L_j}+2^{j/2}L
 
 对 $0<|v|\le2L$，起点满足 $L_j<3L/4$ 的段总质量为 $O(T^{3/4}L)$。在其余段 $K_j\lambda_0>2L+\lambda_0/2$，故最近项始终只有常数系数可能非零。后段均值合计至多 $O(L^2(1+|v|^{-1}))$。两对数下界、抽样误差及前段质量界在除以 $N$ 后使低条带绝对值和小于任意 $L^{-M}$。
 
-若 $T\in I_j$，在 $K_j<m\le\lfloor L_j^B/2\rfloor$ 上检验对角模式。设 $s=\lceil10\log_2 L\rceil$，在 $j-s$ 以前的各段总贡献至多 $O(TL2^{-s})$。对 $j-s\le i\le j$ 的各段，共用相位流使 $|c_{-m,i}-c_{-m,j}|\le2(J_j-J_i)/J_j=O(s/L)$，Fejér 系数也只差 $O(s/L)$。这里 $m>K_j\ge K_i$，故各段的低频删项均不影响这些系数。故最近项的归一化均值是 $w^{(j)}_{-m}\int^\tau g/N$ 加逐模式误差 $O(s/L+2^{-s})$，$\tau$ 为最后完整层端点。非最近项归一化误差为 $O(L^2/N)$，再加 $O(N^{-1/3})$ 的抽样误差。它们合计为 $o((L\log L)^{-1/2})$，故向量能量仍为 $\gg n/(L\log L)$。这些模式高度大于 $3L_j>2L$，因此都属于 $R_A$。
+若 $T\in I_j$，在 $K_j<m\le\lfloor L_j^B/2\rfloor$ 上检验对角模式。设 $s=\lceil10\log_2 L\rceil$，在 $j-s$ 以前的各段总贡献至多 $O(TL2^{-s})$。对 $j-s\le i\le j$ 的各段，共用相位流使 $|c_{-m,i}-c_{-m,j}|\le2(J_j-J_i)/J_j=O(s/L)$，Fejér 系数也只差 $O(s/L)$。这里 $m>K_j\ge K_i$，故各段的低频删项均不影响这些系数。故最近项的归一化均值是 $w^{(j)}_{-m}\int^\tau g/N$ 加逐模式误差 $O(s/L+2^{-s})$，$\tau$ 为最后完整层端点。非最近项归一化误差为 $O(L^2/N)$，再加 $O(N^{-1/3})$ 的抽样误差。它们合计为 $o((L\log L)^{-1/2})$，故向量能量仍为 $\gg n/(L\log L)$。这些模式满足 $m\lambda_0>3L_j$。因为 $0\le L-L_j<\log 2$，对任意固定 $A$，充分大时有 $3L_j>2L-A\log L$，故它们都属于 $R_A$。
 
-沿用上文分母为 $N|R_A|$ 的 $B_h$。指数协方差界给出 $\sum_{R_A}|\mu_T|^2\ll n^2B_h/(hL)$，一致适用于 $0<h\le T$。结合能量下界，可得 $B_h D^2/(hL)\gg D^\epsilon/\log L$。真实零点的算术谱仍是要控制的对象。
+对这一个无限谱的每个充分大的实截断，用该截断内的节点定义与固定截高段相同的 $B_h$。上述协方差界与该截断的能量下界再次给出 $B_hD^2/(hL)\gg D^\epsilon/\log L$，对 $0<h\le T$ 一致成立。实际 $\zeta$ 零点的增长尺度均值仍待估计。
 
 ### 锐计数与完整低方向条带容许持续的有理匹配 {#ou-three-clock-infinite-directional-obstruction}
 
