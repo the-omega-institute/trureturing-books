@@ -1,6 +1,8 @@
 # G.8.2 原生总体校准的稳定性
 
-`ARGUED` [有限总体识别论证](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration)已经说明，最短时长的前 $2m-2$ 个前缀概率能同时确定正增益和轨道内的相对权重。这些概率有小误差时，参数会偏离多少？在任一预先声明的正参数紧盒上，逆映射满足统一 Lipschitz 界。下面证明全正域上的光滑性和处处满列秩，再用近、远两类割线建立紧盒逆界，并将它传到原路径的有限时域概率预测。逆常数的存在性有完整证明；其数值尚未确定。
+`ARGUED` 制备已知时，[有限总体识别论证](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration)已经说明，最短时长的前 $2m-2$ 个前缀概率能同时确定正增益和轨道内的相对权重。这些概率有小误差时，参数会偏离多少？在任一预先声明的正参数紧盒上，逆映射满足统一 Lipschitz 界。下面证明全正域上的光滑性和处处满列秩，再用近、远两类割线建立紧盒逆界，并将它传到原路径的有限时域概率预测。逆常数的存在性有完整证明；其数值尚未确定。
+
+当原 Poisson 制备的宽度和中心也未知，[扩大参数盒的结论](#ou-native-unknown-preparation-stability)证明：有限、依盒而定的原前缀足以识别增益、相对权重、宽度平方与中心平方，并在这些坐标中满足 Lipschitz 逆界。证明先分离全部无限矩的切向量，再抽取有限满秩块，最后分别控制近、远参数对。中心零点包含在内；中心绝对值在此处只能获得平方根界。
 
 增益趋零时，若比较方可重新标定同一组未知相对权重，还剩多少可见差异？[零增益边界的完整记录展开](#ou-native-zero-record-law)给出两个尺度：单次完成的 $\kappa\log^2(1/\kappa)$ 漂移被零增益权重精确吸收；每个固定长度至少为二的联合记录留下 $\kappa\log(1/\kappa)$ 的依赖信号。因此[固定记录的独立路径检测尺度](#ou-native-zero-detection)是 $n\kappa^2\log^2(1/\kappa)$。若可预先选择增长的共同记录长度，[完成预算结论](#ou-native-growing-record-budget)则证明：预算上限 $B_0(k)$ 支持一致检测，当且仅当 $kB_0(k)\to\infty$；实现它的分配与检验无需知道真实权重。其机制是用较长记录分辨不同独立制备所保留的条件行；一条路径或固定条数的路径仍有精确的碰撞障碍。正参数紧盒的联合逆界也不能对趋零的增益下界保持一致。以下均为既定 `MODEL` 内的 `ARGUED` 书面推导。
 
@@ -252,6 +254,137 @@ $$
 更一般地，若读出合同给出前 $h$ 次完成中任一标签错误的概率至多 $\beta_h$，将真实和报告记录耦合即得 $|M_h^{\rm report}-M_h|\le\beta_h$。先把这一偏差与频率估计误差合并，再形成矩向量的误差预算；无需假定标签错误彼此独立。这里没有给出实际仪器的此类预算。带噪射线同样需要已声明的度量、误差和解码间隔。
 
 未知外部时钟比例也须另行处理。若标签独立于该钟而正确解码，$F$ 仍以固有 $d_j$ 识别固有增益；若把报告间隔 $s d_j$ 代入同一指数族，匹配参数就是 $\kappa/s$。概率稳定性不能代替单位换算或物理时钟标定。
+
+## 未知 Poisson 制备的有限前缀与紧盒逆界 {#ou-native-unknown-preparation-stability}
+
+沿用[同一制备族的总体等价分类](appendix-g-native-population-clock-calibration.md#ou-population-unknown-preparation)中的 $A=a^2$、$V=u^2$、$s=A+V$、$c=A-V$、$R_{A,V}$、$\mathcal S$ 和完整质量 $p_{A,V}$。轨道、严格守卫、全部地址、实际时长与重数、原始单位及每路径的持久标记保持不变。令
+
+$$
+\xi=(\kappa,\eta_2,\ldots,\eta_m,A,V),\qquad
+M_h(\xi)=\sum_\lambda p_{A,V}(\lambda)x_\theta(\lambda)^h,\qquad
+\Phi_H(\xi)=(M_1(\xi),\ldots,M_H(\xi)).
+$$
+
+**结论（`ARGUED`）。** 对每个预声明非空紧盒
+
+$$
+\mathcal B=[\kappa_-,\kappa_+]\times\prod_{j=2}^m[\eta_j^-,\eta_j^+]
+\times[A_-,A_+]\times[V_-,V_+],\qquad
+\kappa_->0,\quad A_->0,\quad 0\le V_-\le V_+,
+$$
+
+所有端点有限、各下端点不超过上端点，存在整数 $H_{\mathcal B}<\infty$ 和常数 $L_{\mathcal B}<\infty$，使
+
+$$
+\|\xi-\xi'\|_2\le L_{\mathcal B}
+\|\Phi_{H_{\mathcal B}}(\xi)-\Phi_{H_{\mathcal B}}(\xi')\|_2
+\qquad(\xi,\xi'\in\mathcal B).
+$$
+
+因此前 $H_{\mathcal B}$ 次原完成的精确总体律在盒内识别该参数商。区间允许退化，包括 $V_-=V_+=0$。长度和常数依赖轨道、完整零点集合与重数、单位及盒；这里证明存在性，没有求值或最优性。全域共同有限长度是否存在、已知制备的 $2m-2$ 是否仍足够，均未由此建立或否定；盒外比较参数也未被这一有限结论排除。
+
+### 全谱光滑性与无限切向分离 {#ou-native-unknown-preparation-tangents}
+
+先证明可求导。原[零点计数与全谱尾估计](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)给出计重数的正零点计数 $N_+(T)=O(T\log T)$，所以按倍增区间求和有 $\sum_\lambda m_\lambda/\lambda^2<\infty$：第 $k$ 个区间 $[2^k,2^{k+1})$ 的和为 $O(k2^{-k})$，有限低标记不影响收敛。在盒的稍大邻域内，$A>0$、$s>0$；允许 $V$ 稍为负数以覆盖中心边界。这只用于求导的数学延拓，实验及比较参数仍满足 $V\ge0$。分母
+
+$$
+D(y)=y^2+2cy+s^2=(y+s)^2-4Vy
+$$
+
+在全部实际 $y=\lambda^2$ 上严格正：$V<0$ 时显然；$V\ge0$ 时它等于 $[A+(\lambda-u)^2][A+(\lambda+u)^2]$，其中取 $u=\sqrt V$。有界参数下，大 $y$ 的首项 $y^2$ 给出一致下界，有限低标记则由连续性给出一致正下界。写成 $R=y^{-1}(1+s/y)/(1+2c/y+s^2/y^2)$，在充分大 $y$ 时括号分母一致至少为 $1/2$，且任意固定阶参数导数都一致有界。因此 $|\partial^\alpha R_{A,V}(y)|\le C_\alpha/y$，低标记可并入常数。归一量 $\mathcal S$ 在紧邻域有正下界，故
+
+$$
+|\partial^\alpha p_{A,V}(\lambda)|\le C_\alpha\frac{m_\lambda}{\lambda^2}.
+$$
+
+结合[正增益的指数衰减导数界](#ou-native-stability-smoothness)，乘积求导后的每一项都有可求和的一致控制。差商先用稍大邻域内的均值定理，再用支配收敛，证明每个 $M_h$ 光滑，且在 $V=0$ 附近有开邻域的光滑延拓。特别对任意参数方向，$\sum_n|\dot p_n|<\infty$ 及 $\sum_np_n|\dot x_n|<\infty$；这里 $p_n=p_{A,V}(\lambda_n)$、$x_n=x_\theta(\lambda_n)$，点表示该方向导数。没有假定发散的一阶谱矩有限。
+
+现在假设 $D M_h(\xi)v=0$ 对所有 $h\ge1$ 成立。归一化也给出 $D M_0v=0$。泛函
+
+$$
+\mathcal L(\varphi)=\sum_{n\ge1}
+[\dot p_n\varphi(x_n)+p_n\dot x_n\varphi'(x_n)]
+$$
+
+在 $C^1[0,1]$ 范数下有界，且在所有多项式上为零。为将此结论延到 $C^1$，先用[矩唯一性证明中的多项式逼近](appendix-g-native-population-clock-calibration.md#ou-population-unknown-preparation)一致逼近连续的 $\varphi'$，记逼近多项式为 $q_k$。取 $P_k(z)=\varphi(0)+\int_0^zq_k(t)\,dt$，则 $P_k\to\varphi$ 在 $C^1$ 范数中成立，所以 $\mathcal L(\varphi)=0$。
+
+每个 $x_n$ 都孤立。在只含该原子的开区间内取光滑支撑函数，先使其在 $x_n$ 的值为零、导数为一，得到 $p_n\dot x_n=0$；再使值为一、导数为零，得到 $\dot p_n=0$。例如将 $(z-x_n)$ 或一乘以在 $x_n$ 附近恒为一的光滑截断即可。于是所有 $\dot x_n=\dot p_n=0$。
+
+由原核直接求导，
+
+$$
+\dot x(\lambda)=-x(\lambda)^2
+\sum_{j=2}^m r_j(\dot\eta_j-\dot\kappa d_j\lambda)e^{-\kappa d_j\lambda}.
+$$
+
+[一次多项式乘指数的零点界](#ou-native-stability-rank)使括号中的和在无限多个 $\lambda_n$ 为零时必恒为零。指数块线性无关，$r_j,d_j>0$，故 $\dot\kappa=\dot\eta_j=0$。另一方面，$\dot p_n=0$ 给出 $\dot R/R=\dot{\mathcal S}/\mathcal S$ 在全部 $y_n=\lambda_n^2$ 成立。这是有理恒等式，左侧在无穷远趋零，故 $\dot{\mathcal S}=0$、$\dot R=0$。后一个导数的分子为
+
+$$
+\dot sD(y)-(y+s)(2\dot c\,y+2s\dot s).
+$$
+
+常数系数是 $-s^2\dot s$，故 $\dot s=0$；再比 $y^2$ 系数得 $\dot c=0$。因此 $\dot A=\dot V=0$，无限矩导数的核在全部 $m+2$ 个环境方向中为零，包含 $V=0$。使用平方中心坐标正是保留这个边界秩的关键。
+
+### 有限秩抽取与近、远割线 {#ou-native-unknown-preparation-secants}
+
+固定一点 $\xi$。有限维空间中的递减子空间 $\ker D\Phi_H(\xi)$ 的交为零，故某个有限 $H$ 时核已为零：维数只能下降有限次，最后一次下降之后，等维的递减子空间彼此相等，遂等于零交集。满列秩在邻域保持。对 $\mathcal B$ 取有限覆盖并取其中长度的最大值，得到同一个 $h_0$，使 $D\Phi_{h_0}$ 在全盒满列秩。因此
+
+$$
+\sigma=\min_{\xi\in\mathcal B}\sigma_{\min}(D\Phi_{h_0}(\xi))>0.
+$$
+
+若盒是单点，结论显然。否则由导数一致连续性选 $0<\rho\le\operatorname{diam}\mathcal B$，使盒内距离至多 $\rho$ 的点之导数相差至多 $\sigma/2$。凸盒中的线段 Taylor 余项遂给出
+
+$$
+\|\Phi_{h_0}(\xi')-\Phi_{h_0}(\xi)\|_2
+\ge(\sigma/2)\|\xi'-\xi\|_2\qquad(\|\xi'-\xi\|_2\le\rho).
+$$
+
+这里使用余项控制，不能直接把奇异值下界沿线段积分并忽略向量抵消。远点对集合 $\mathcal C=\{(\xi,\xi')\in\mathcal B^2:\|\xi-\xi'\|_2\ge\rho\}$ 紧且不含对角线。[全部矩的全域单射性](appendix-g-native-population-clock-calibration.md#ou-population-unknown-preparation)使每个远点对至少有一个不同的 $M_h$。该差非零在点对的开邻域保持；有限子覆盖遂选出有限多个这样的 $h$。令 $H_{\mathcal B}$ 为它们与 $h_0$ 的最大值，就有
+
+$$
+\delta=\min_{(\xi,\xi')\in\mathcal C}
+\|\Phi_{H_{\mathcal B}}(\xi)-\Phi_{H_{\mathcal B}}(\xi')\|_2>0,
+\qquad
+L_{\mathcal B}=\max\{2/\sigma,\operatorname{diam}(\mathcal B)/\delta\}.
+$$
+
+若没有远点对，省略后一项。增加坐标不会减小近点对的输出范数，所以同一个长度同时控制两类割线。这完成有限长度和全盒逆界的证明，覆盖退化区间及中心面；它没有把紧性本身当作有限单射性的证明，也没有给出数值认证的 $\sigma,\delta$。
+
+### 独立制备拟合与中心的度量 {#ou-native-unknown-preparation-fit}
+
+简记 $H=H_{\mathcal B}$、$L=L_{\mathcal B}$。若 $\|y-\Phi_H(\xi)\|_2\le\epsilon$，任一盒内拟合的实际残差为 $\zeta=\|\Phi_H(\widehat\xi)-y\|_2$，则 $\|\widehat\xi-\xi\|_2\le L(\epsilon+\zeta)$。紧性保证最小残差拟合存在，其误差至多 $2L\epsilon$。对 $n$ 条独立制备路径，每条保留 $H$ 次完成，用最短前缀频率 $\widehat M_h$ 拟合。[既有独立 Bernoulli 频率证明](#ou-native-stability-errors)原样给出
+
+$$
+\Pr\!\left(\max_{1\le h\le H}|\widehat M_h-M_h|>\varepsilon\right)
+\le2H e^{-2n\varepsilon^2},\qquad
+\|\widehat\xi-\xi\|_2\le
+2L\sqrt{\frac{H\log(2H/\alpha)}{2n}}
+$$
+
+其中后一个界对最小残差拟合以至少 $1-\alpha$ 的概率成立，$0<\alpha<1$。同一路径内各前缀无需独立。$H,L$ 未求值，故这不是数值样本量认证，也未指定拟合算法；任意有限实际记录的共同正支撑仍排除普遍零错误证书。
+
+若平方坐标误差界记为 $E$，则增益和各 $\eta_j$ 误差至多 $E$，原相对权重误差满足 $e^{-E}\le\widehat r_j/r_j\le e^E$，且
+
+$$
+|\widehat a-a|\le\frac{E}{2\sqrt{A_-}},\qquad
+\big||\widehat u|-|u|\big|\le\sqrt{|\widehat V-V|}\le\sqrt E.
+$$
+
+若 $|u|,|\widehat u|\ge v_->0$，后一界可改为 $E/(2v_-)$。穿过中心时一般没有中心绝对值的 Lipschitz 逆：在原完整 Pell 轨道取 $\kappa=a=1$、所有被取权重为一，比较 $u=h$ 与 $u=0$。前述 $\ell^1$ 光滑性给出 $\operatorname{TV}(p_{1,h^2},p_{1,0})=O(h^2)$，下标仍为 $(A,V)$。相同条件核的混合是概率核，故任意有限长度的完整原记录总变差也至多为 $O(h^2)$，而中心绝对值相差 $|h|$。任意固定有限组有界总体读数的差都为 $O(h^2)$，从而否定该 Lipschitz 断言。对包含这条参数线的所选有限满秩前缀，逆界又给出输出差至少 $h^2/L$，所以输出差为 $\Theta(h^2)$；平方根指数在这里达到。
+
+### 宽度塌缩及边界范围 {#ou-native-unknown-preparation-boundaries}
+
+宽度正下界也有实际族内的原因。仍取原完整 Pell 轨道，选择一个实际纵坐标 $\lambda_*$，设 $u=\lambda_*$、$a\downarrow0$。在原成对核中去掉共有因子 $a/Z_a(u)$ 后，中心项至少为 $m_{\lambda_*}/a^2$。其余成对核之和一致有界：有限低纵坐标与 $\lambda_*$ 隔离，大纵坐标由 $C m_\lambda/\lambda^2$ 控制。因此 $1-p_{a^2,\lambda_*^2}(\lambda_*)=O(a^2)$。取固定 $\Delta>0$，比较
+
+$$
+\kappa'=\kappa+\Delta,\qquad
+r_j'=r_j e^{\Delta d_j\lambda_*}.
+$$
+
+这些是固定正有限权重，且两原条件地址核在 $\lambda_*$ 恰好相同。两混合记录律共享质量 $p_{a^2,\lambda_*^2}(\lambda_*)$ 的同一分量，故每个有限长度的总变差均至多 $O(a^2)$，同时增益距离恒为 $\Delta$。每个 $a>0$ 仍保留全部实际标记和地址。这排除去掉宽度下界后的、以记录总变差或固定有限组有界读数衡量的统一 Lipschitz 逆；它是条件数退化，不是某个有限正宽度的精确碰撞。
+
+在 $\kappa=0$，制备完全不可见，完整时长行仍识别所有权重比；$m=1$ 时增益和制备始终不可见。[固定制备的非紧饱和与零增益障碍](#ou-native-stability-boundaries)也通过固定 $a,u$ 成为扩大族内的障碍。以下零增益展开与增长预算结果继续使用各自固定的完整先验，不是在未知制备间作最坏情形优化。未知制备结论只扩大同一个全谱 Poisson 族的参数，没有刷新标记、增加有符号传感器或改变原观察合同。参数商的统计识别与物理制备、钟单位和完整统一的选择仍有明确区别。
 
 ## 非紧饱和与零增益边界 {#ou-native-stability-boundaries}
 
