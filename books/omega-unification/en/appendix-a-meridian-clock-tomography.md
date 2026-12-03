@@ -166,6 +166,33 @@ The kernel has zero first moment, so dropping $K(z)$ leaves the average unchange
 
 For the lower bound choose an interior point $z_0$ of $W$. Perturb the constant clock $2\,dx$ by $cLr^2\phi((z-z_0)/r)\,dx$, with $\phi$ smooth, supported in the unit disk, and $\partial_s\phi-\partial_t\phi$ bounded below by a positive constant on a small interior square. Small fixed $c$ makes the new curvature Lipschitz with constant at most $L$. Any forward route accumulates at most $Cr$ of $x$ displacement inside the support, so each comparison changes by $O(Lr^3)$. The rescaled interior square has flux at least $c' Lr^3$. An endpoint potential has zero integral around a closed loop. Dividing the flux by the square's perimeter shows that the perturbed clock is at distance at least $c''Lr^2$ from every endpoint form. Taking $r$ of order $(\delta/L)^{1/3}$ gives the matching lower bound. For comparison error $\epsilon$, the two clocks can share midpoint reports on every query, giving the same lower order even for adaptive or randomized routes, with expected uniform loss in the randomized case.
 
+### Is endpoint-potential distance exactly the normalized circulation of closed routes? {#ou-forward-clock-loop-duality}
+
+`ARGUED`. On a fixed coordinate rectangle $W$, let
+$$
+Q(\omega)=\inf_F\|\omega-dF\|_{\infty,W},
+$$
+with the dual norm from the same positive definite metric and $F$ smooth on a neighborhood of $W$. Then
+$$
+Q(\omega)=\sup_{\gamma}
+ \frac{\left|\oint_\gamma\omega\right|}{\operatorname{length}(\gamma)},
+$$
+where the supremum runs over all nonconstant piecewise smooth closed curves. Normalized circulation therefore exactly measures the local-rate distance from endpoint potentials.
+
+Every gradient integrates to zero around a closed curve. Integrating the pointwise dual-norm bound for the residual gives the right side at most $Q(\omega)$. For the reverse inequality, fix an interior base point $z_0$ and let $F(z)$ be the infimum of the path cost $\int\omega+\lambda\,ds$ from $z_0$ to $z$, where $\lambda$ is the displayed supremum. Closed-loop control prevents negative cycles. Appending a short segment from $x$ to $y$ to nearly optimal paths and using the reverse segment gives
+$$
+|F(y)-F(x)-\int_{[x,y]}\omega|\le\lambda\,\operatorname{length}([x,y]).
+$$
+Thus $F$ is Lipschitz, and the short-segment limit at almost every differentiability point gives $\|dF-\omega\|_*\le\lambda$. Interior contraction and convolution approximate this Lipschitz potential by smooth potentials with residual tending to the same bound. The same metric supplies the local dual norm and length, with metric continuity making the approximation error vanish.
+
+For a $C^1$ form, loops reduce to simple polygons. Inscribed polygons converge in length and circulation. A small general-position perturbation and splitting at crossings decomposes a directed loop into simple cycles without increasing the largest normalized circulation. Green's theorem gives
+$$
+\sup_P\frac{\left|\int_P K\,ds\,dt\right|}
+                 {\operatorname{perimeter}(\partial P)},
+\qquad d\omega=K\,ds\wedge dt,
+$$
+with $P$ ranging over simple polygonal regions inside $W$. Exact equality of all route readings makes every closed circulation zero, so route time depends only on endpoints. The local rate can still vary with position and direction because $dF$ acts on the route velocity. For example, $F_a(s,t)=s+a t$ gives reading $1$ on every route from $(0,0)$ to $(1,0)$ while $dF_a=ds+a\,dt$ varies with $a$.
+
 ### How well can finitely many route comparisons recover the local rate? {#ou-forward-clock-finite-endpoint}
 
 `MODEL / ARGUED`. Keep $V$ and its interior rectangle $W$. Let the Lipschitz constant of $K$ be at most a fixed $L>0$. Each comparison has absolute error at most $\epsilon$. Measure recovery by $\inf_F\|\widehat\omega-\omega-dF\|_{\infty,W}$. For large $T$ and small $\epsilon$, the optimal worst error with $T$ deterministic queries is of order
