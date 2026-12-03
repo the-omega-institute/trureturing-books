@@ -393,7 +393,7 @@ $$
 
 若沿全中心分支中同一胞的边界反复走，旋量本身能否回到初态？在深度 $L$，取 $C^L$ 的有序列 $a,b,c$，其中中心步矩阵 $C=J-I$，$J$ 的元素全为 $1$。矩阵 $C$ 沿 $(1,1,1)$ 乘以 $2$，在其正交平面上乘以 $-1$。令 $t=2^L$，得 $\det C^L=t>0$，列格拉姆矩阵为 $I+DJ$，其中 $D=(t^2-1)/3$，对角元 $A=(t^2+2)/3$。沿短大圆弧按 $a,b,c$ 的射线顺序走一圈，围出正立体角 $E$。置 $M=A+3D$，代入球面三角形的面积公式，得 $\tan(E/2)=t/(M\sqrt A)$（手工推导）。[§30.7 的立体角公式](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-octant-area-inverse)
 
-沿同一路径依次左乘三个最短门。乘积在共同归一化前的标量和轴向系数分别为 $M/A$ 和 $t/A^{3/2}$，轴为 $a/\sqrt A$。按泡利矩阵约定 $q_0I-\mathrm i\,\mathbf q\cdot\boldsymbol{\sigma}$，乘积的四元数射影坐标为 $[AM:t a_1:t a_2:t a_3]$，是有理的。最短门乘积取标量为正的单位提升，首顶点方向的 $+1$ 本征旋量获得相位 $z=e^{-\mathrm i E/2}$。[§30.10.1 的最短门乘积](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#sec-ch30-10-1)
+沿同一路径依次左乘三个最短门。乘积在共同归一化前的标量和轴向系数分别为 $M/A$ 和 $t/A^{3/2}$，轴为 $a/\sqrt A$。按泡利矩阵约定 $q_0I-\mathrm i\,\mathbf q\cdot\boldsymbol{\sigma}$，乘积的四元数射影坐标为 $[AM:t a_1:t a_2:t a_3]$，是有理的。最短门乘积取标量为正的单位提升，首顶点方向的 $+1$ 本征旋量获得相位 $z=e^{-\mathrm i E/2}$。[§30.10.2 定理第 2 项的最短门乘积](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#thm-ch30-attention-theta-berry-gravity-dottie-anchors)
 
 根胞的 $E=\pi/2$，故 $z=e^{-\mathrm i\pi/4}$ 的阶为八，走四圈得到 $-1$。在每个正深度，球面胞的嵌套给出 $0<E\le 2\arctan(\sqrt2/5)<\pi/3$，上界是首层中心胞的面积。由半角公式可得
 
