@@ -458,11 +458,23 @@ $$
 
 每个正深度点的唯一下降门确定了前驱及其逆门，所以去掉极点自环后，字母表给出以六个极点为根的树。每根有 $p-\chi$ 条升层边，此后每点有 $p$ 条。Clifford 共轭保持字母表，因此可将词中的 Clifford 转动移到起点，选取任一极点。反转逐层下降的路径即给出 $L$ 门合成，而每门至多将分母乘以 $p$，所以 $L$ 门也是下界。
 
-**实验卡上的模方 $13$ 旋子。** $p=5$ 的六个字母可由一个字母经 Clifford 共轭得到。$p=13$ 的完整字母表则有两组。六个轴向字母是 $3\pm2i,3\pm2j,3\pm2k$，八个体对角线字母是 $1\pm2i\pm2j\pm2k$，各符号独立。对实验门 $q=2+2i-j+2k$ 免费左乘 $j$，得到 $jq=1+2i+2j-2k$。其 Clifford 共轭遍历八个体对角线字母，因此只用 $q$ 加 Clifford，恰好等同于从六个极点使用这八个字母。
+**实验卡上的模方 $13$ 旋子。** $p=5$ 的六个字母可由一个字母经 Clifford 共轭得到。$p=13$ 的完整字母表有六个轴向字母 $3\pm2i,3\pm2j,3\pm2k$ 和八个体对角线字母 $1\pm2i\pm2j\pm2k$，各符号独立。对实验门 $q=2+2i-j+2k$ 免费左乘 $j$，得到 $jq=1+2i+2j-2k$。对 $jq$ 作 Clifford 共轭可得到任一体对角线字母，每次只用一个 $q$。反过来，把每个 $q$ 写成 $j^{-1}(jq)$，再利用 Clifford 共轭置换这八个字母的性质，将所有免费转动移到起点。因此，至多使用 $L$ 个实验门所到达的点，恰好是从六个极点出发使用至多 $L$ 个体对角线字母所到达的点。
 
-每个极点的两个自环都来自绕该轴的字母，八个体对角线字母全都升层。到达正深度点所用的门，其逆门也是这八个字母之一，所以每个已到达的点仍有唯一下降门和七个升层门。从根到任一点的路径唯一，删掉的边无法靠绕行补回。因此在最简分母为 $13^L$ 的一层（$L\ge1$），单一实验门与免费 Clifford 恰能到达 $48\cdot7^{L-1}$ 个点，完整字母表能到达 $72\cdot13^{L-1}$ 个点。
+每个极点的两个自环都来自绕该轴的字母，八个体对角线字母全都升层。到达正深度点所用的门，其逆门也是这八个字母之一，所以每个已到达的点仍有唯一下降门和七个升层门。从根到任一点的路径唯一，删掉的边无法靠绕行补回。因此在最简分母为 $13^L$ 的一层（$L\ge1$），实验门加免费 Clifford 恰能到达 $48\cdot7^{L-1}$ 个点，完整字母表能到达 $72\cdot13^{L-1}$ 个点。例如，$R_{3+2j}(i)=(5i-12k)/13$ 的唯一入边使用轴向字母，所以 $(5,0,-12)/13$ 用实验门加 Clifford 无论多少步都无法精确到达。最简分母含 $5$ 的点在这个门系中也无法精确到达。
 
-例如，$R_{3+2j}(i)=(5i-12k)/13$ 的唯一升层入口是一个轴向字母，所以 $(5,0,-12)/13$ 用实验门加 Clifford 无论多少步都无法精确到达。在这个门系中，最简分母含 $5$ 的点也无法精确到达。前面的论证表明，有限门词仍在 $\mathrm{SO}(3)$ 中稠密，故这些点都能被任意逼近。随着门数上限增加，球面上各点到可达集的最大角距离会缩小，其精确速率仍待分析。
+**覆盖半径的指数衰减**（手工推导）。令 $\rho_L$ 为这套实验门加免费 Clifford 在预算 $L$ 下的球面覆盖半径。对每个整数 $L\ge0$，端点总数是 $N_L=6+\sum_{j=1}^{L}48\cdot7^{j-1}=8\cdot7^L-2$，零预算时恰为六个极点。以这些端点为中心、半径为 $\rho_L$ 的球冠覆盖整个单位球面，每个球冠占球面面积的 $\sin^2(\rho_L/2)$。因此 $N_L\sin^2(\rho_L/2)\ge1$。结合下述谱估计，存在只依赖这八个字母的常数 $0<\eta<1$，使得
+
+$$
+2\arcsin(1/\sqrt{N_L})\le \rho_L\le 4\arctan(\eta^{L/2})\qquad(L\ge0).
+$$
+
+将每个字母 $1+bi+cj+dk$ 除以 $\sqrt{13}$，其中 $b,c,d\in\{-2,2\}$。它在 $\mathrm{SU}(2)$ 中的矩阵是 $\frac{1}{\sqrt{13}}\begin{pmatrix}1+b\mathrm{i}&c+d\mathrm{i}\\-c+d\mathrm{i}&1-b\mathrm{i}\end{pmatrix}$，矩阵元都是代数数。共轭同时反转三个符号，给出四对互逆字母。每个字母的特征值为 $e^{\pm\mathrm{i}\theta}$，其中 $2\cos\theta=2/\sqrt{13}$。若 $\theta/\pi$ 有理，两特征值都是单位根，故其和及和的平方 $4/13$ 都是代数整数。但有理代数整数必为整数，矛盾。因此每个字母的幂在绕自身旋转轴的圆群中稠密。生成群的闭包包含绕两条不平行轴的圆群。它们的无穷小方向及李括号张成全部纯虚四元数，故闭包是 $\mathrm{SU}(2)$。
+
+在取归一化 Haar 测度的群上，令 $(Af)(h)=\frac18\sum_g f(g^{-1}h)$，求和遍历这八个字母。按 Bourgain–Gamburd 第 1 定理及其脚注 1，代数矩阵元与上述拓扑稠密性保证 $A$ 在零均值子空间的谱上端严格小于 $1$。因为 $A$ 自伴且范数不超过 $1$，$P=(I+A)/2$ 为正算子，在零均值子空间上的范数可由某个 $0<\eta<1$ 控制。对任意球面种子 $x$，轨道映射 $h\mapsto h\cdot x$ 将 Haar 测度推为归一化球面面积，函数拉回保持均值与 $L^2$ 范数，并与字母的作用相容。因此同一个范数界也适用于球面上的 $P$。[Bourgain–Gamburd, *A Spectral Gap Theorem in SU(d)*，第 1 定理及脚注 1](https://arxiv.org/pdf/1108.6264v1#page=2)
+
+沿用上文的两个开球冠。对任意单个种子，记八字母端点集的覆盖半径为 $r$，并取分别以种子和最远方向为中心、半径为 $r/2$ 的开球冠 $B,C$。$P^L$ 中每一项至多使用 $L$ 个字母，任何这样的词 $g$ 都使 $gB$ 与 $C$ 不交，故 $\langle P^L1_B,1_C\rangle=0$。两个球冠的归一化面积都是 $a=\sin^2(r/4)$。指标函数去均值后，由柯西–施瓦茨不等式得 $a^2\le\eta^L a(1-a)$，即 $\tan^2(r/4)\le\eta^L$。这个上界对任意单个种子都成立。六极端点集包含从 $\mathbf e_1$ 出发的全部端点，因此也满足此上界。
+
+随 $L\to\infty$，上下界给出 $-\log\rho_L=\Theta(L)$。这八个字母的最优衰减指数仍待确定。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-odd-prime-clifford-24-cage" height="540"}
 **仅用 $p=2$ 的二十四态 Clifford 牢笼（`missing-odd-prime-clifford-24-cage`）。** 这张卡舍去全部六个 $p=5$ 旋子，只用三轴 $p=2$ 四分之一圈旋子。词长不限时共有 `24` 个射影转动，从 $\mathbf e_1$ 出发只有 `6` 个轴极点。最近的极点与墨色目标环 `[0:3:4:12]` 仍相隔 $22.6199^\circ$，夹角余弦为 `12/13`（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 及 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)）。
@@ -482,6 +494,19 @@ $$
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-transverse-and-conjugate-collapse" height="540"}
 **缺失横向正交弧引发的同轴大圆塌缩实验卡（`missing-transverse-and-conjugate-collapse`）。** 在按 $|x|$ 着色的单位球舞台上，一旦抽走横向正交旋子而只保留绕 $x$ 轴的同轴 $p = 5$ 旋子，无论词长 $L$ 如何增长，全体可达节点都被永久困死在青色阿贝尔大圆环 $x = 0$ 上（任三点 $\operatorname{detGram3} = 0$、词序混同，两侧半球及目标 `[0:3:4:12]` 四周永久留下 $\ge \arcsin(3/13) \approx 13.34^\circ$ 的品红饥饿盲区；完整工作台下亦可检视缺共轭半弧时纺锤开口 $\nu \to 0$ 的零体积瘪缩，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 及 [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
 :::
+
+第四张卡切到共轭弧模式时，纺锤越缩越细，轴上的弦长始终为 $2$（按渲染缩放前的坐标）。弧高为 $S=S_0R$，其中 $S_0=\sqrt{2}-1$，$R=2\nu/(1+\nu^2)$，$0\le\nu\le1$。各站显示的 $\widetilde V=R^3$ 是无量纲的腰半径比的立方。舞台用有限网格画出旋转体，$S\le 0.004$ 时隐去体网格，$S<10^{-4}$ 时以抛物线剖面近似弧线。[实验源码](https://github.com/the-omega-institute/trureturing-books/blob/ecbd7543947cd329536fe7a99ba794e857ce251b/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L886-L932)
+
+**理想圆弧旋转体的体积**（手工推导）。 在 $0<S\le S_0$ 时，令 $a=(1+S^2)/(2S)$、$b=(1-S^2)/(2S)=a-S$。理想圆弧绕弦旋转，在 $|x|\le1$ 处切出的圆盘半径为 $h(x)=\sqrt{a^2-x^2}-b$。展开 $h^2$，用 $\int_{-1}^1\sqrt{a^2-x^2}\,dx=b+a^2\arcsin(1/a)$，得到体积
+
+$$
+V(S)=\pi\int_{-1}^1 h(x)^2\,dx
+=\pi\left[2a^2\bigl(1-b\arcsin(1/a)\bigr)-\frac{2}{3}\right].
+$$
+
+由 $h^2+2bh=1-x^2$ 和 $S\,db/dS=-a$，在弦内点有 $S(\partial h/\partial S)/h=a/(h+b)$。因 $0<h\le S$，该比值至少为 $1$（仅在中点取等），且严格小于 $a/b=(1+S^2)/(1-S^2)\le\sqrt{2}$。对体积积分求导，$d\log V/d\log S$ 恰为这个比值按 $h^2\,dx$ 加权平均后的两倍，故严格介于 $2$ 与 $2\sqrt{2}$ 之间。从 $S$ 积到 $S_0$，对每个 $0<R<1$ 均有 $R^3<R^{2\sqrt{2}}<V(S_0R)/V(S_0)<R^2$。
+
+将半径式有理化得 $h/S=(1-x^2)/[S(\sqrt{a^2-x^2}+b)]$。当 $S\to0^+$，分母在整条弦上一致趋于 $1$，所以 $V(S)/S^2\to\pi\int_{-1}^1(1-x^2)^2\,dx=16\pi/15$，并可连续延拓为 $V(0)=0$。例如 $\nu=1/3$ 时，$R=3/5$，站点读数为 $0.216$，圆弧旋转体的归一化体积约为 $0.349613$。
 
 最后审视多胞拼接网上的**第 IV 类缺口（缺失局部跨胞桥接圆弧 $e_{ij}$）——非零环路和乐涡旋与 `Atlas DAG` 可达性断连**：在单纯复形与十二晶核概念图谱（[§39.8.2](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2)）中，完备网格之所以满足闭合回路零势差 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 与二上链整体正合 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)（$d_2 F = 0 \iff F = d_1 e$），全赖内部共享桥接圆弧成对正反相消且存在连通全图的显式基点锥路径 `base → x → y`。一旦抽掉某条跨扇区桥接圆弧 $e_{ij}$，穿孔面片 $\Sigma_{\mathrm{gap}}$ 立刻困住不可消去的非零环路和乐并阻断下游可达性：
 

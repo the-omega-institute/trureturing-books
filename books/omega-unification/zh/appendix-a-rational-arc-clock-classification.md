@@ -26,11 +26,11 @@ $$
 
 ### 接近上界的净转角能把每圈钟时和两腿之差约束到什么范围？ {#ou-arc-clock-near-equal-loop-costs}
 
-`MODEL` 在[有限次三角回路扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)中，记两腿的无量纲钟时为 $r_i=-\log\cos a_i$、$s_i=-\log\cos b_i$。一圈耗时 $L_i=2K(r_i+s_i)$。对 $N\ge2$，令 $X=T/(4K)$、$x_i=L_i/(4K)$、$v_i=(r_i-s_i)/2$、$\mu=X/N$，于是 $\sum_i x_i=X$、$|v_i|\le x_i$。置 $\psi(x)=f(4Kx)=\arctan(\sinh x)$，设 $S=N\psi(\mu)\le\pi$。若测得的主转角保证 $A\ge S-\epsilon$，则任意一圈的耗时与两腿失衡量 $(x,v)$ 满足
+`MODEL` 在[有限次三角回路扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)中，取实数腿角并允许独立定向各圈法向。若另要求有理余弦，给定总钟时须满足 $e^{-T/(2K)}\in\mathbb Q$。记两腿的无量纲钟时为 $r_i=-\log\cos a_i$、$s_i=-\log\cos b_i$。一圈耗时 $L_i=2K(r_i+s_i)$。对 $N\ge2$，令 $X=T/(4K)$、$x_i=L_i/(4K)$、$v_i=(r_i-s_i)/2$、$\mu=X/N$，于是 $\sum_i x_i=X$、$|v_i|\le x_i$。置 $\psi(x)=f(4Kx)=\arctan(\sinh x)$，设 $S=N\psi(\mu)\le\pi$。若测得的主转角保证 $A\ge S-\epsilon$，则任意一圈的耗时与两腿失衡量 $(x,v)$ 满足
 $$
  \arccos\frac{\cosh v}{\cosh x}+(N-1)\psi\!\left(\frac{X-x}{N-1}\right)\ge S-\epsilon .
 $$
-第一项是这一圈的球面盈角。由凹性，第二项是其余回路的转角之和所能达到的上界。给定该圈两腿后，令其余各圈均分总剩余钟时，每圈内两腿等长，再让各圈法向对齐。这一构造同时达到两项，其和不超过 $S\le\pi$。因此，对实测角的下界，上式给出的区域是精确的，含零长度腿的边界取作极限。[两腿钟时与球面盈角](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-rational-lag-rank)
+第一项是这一圈的球面盈角。由凹性，第二项是其余回路的转角之和所能达到的上界。给定该圈两腿后，令其余各圈均分总剩余钟时，每圈内两腿等长，再让各圈法向对齐。这一构造同时达到两项，其和不超过 $S\le\pi$。因此，对实测角的下界，上式给出的区域是精确的，含零长度腿的边界取作极限。[两腿钟时与球面盈角](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
 
 `ARGUED` 同一读数还能给出全部偏差的联合界
 $$
@@ -44,6 +44,24 @@ $$
 `CERT` 取 $K=1$、$N=3$、$T=12$、$\epsilon=0.001$ 弧度，各圈耗时的精确可行区间两端近似为 $3.79225810$ 和 $4.20811941$。在第一个不等式中取 $v=0$，分别在 $x=1$ 的两侧二分求根即可复算。若所选一圈恰好耗时 $4$，则两腿耗时差的绝对值至多为 $2\operatorname{arcosh}[\cosh(1)\cos(\psi(1)-0.001)]$，约为 $0.09693177$。
 
 [朝向损失界](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-finite-loop-orientation-loss)控制各回路法向不同所造成的其余角度亏损。
+
+### 三坐标圆的观测等价可以保留哪些符号？ {#ou-rational-coordinate-circle-normal-core}
+
+`ARGUED` 令 $G$ 为有理单位四元数群，$K$ 为三条有理坐标圆生成的子群，观测类为 $gK$。如果只保留那些能逐槽替换的原有等价，最终还能把哪些有理状态视作同一个？单位元的等价类须是包含于 $K$ 的正规子群，最大的一个是所有共轭的交 $\bigcap_{g\in G}gKg^{-1}$。这里它恰为 $\{1,-1\}$。取其中元素 $x$，设最小公分母为 $D$。分别用 $r=(1+2i+2j)/3$ 和 $s=(1+2i+2k)/3$ 反复共轭。取任一 $t=r,s$，则 $t^{-n}xt^n$ 的坐标分母整除 $D3^{2n}$，而每项属于 $K$，分母与 3 互素。因此分母都整除 $D$。单位球上这样的格点有限，某两个共轭相等，于是 $x$ 与 $t$ 的某个正幂交换。为查这个幂的轴，置 $U_n=3^n(t^n+t^{-n})$。由 $t+t^{-1}=2/3$，有 $U_0=U_1=2$、$U_{n+2}=2U_{n+1}-9U_n$，故 $n\ge1$ 时 $U_n\equiv2^n\pmod3$。正幂若为实数就只能是 $\pm1$，这将使 $3\mid U_n$。所以两个幂分别保有 $i+j$ 和 $i+k$ 方向的非零虚部。与两者都交换的 $x$ 只能是实数，因为四元数交换要求虚部叉积为零。反过来，中心符号确实属于 $K$。保留这两个符号的商 $G/\{\pm1\}$ 因而给出原观测等价中最粗的可替换细化。 [核的计算与有理数例子](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366483900)
+
+### 两个有理旋转能到达多少个观测类？ {#ou-rational-coordinate-circle-free-orbits}
+
+`ARGUED` 以三条有理坐标圆生成的子群 $K$ 为单位类的稳定子，在有理单位四元数群 $G$ 的类 $gK$ 上逐次左乘。从任一个观测类起步，只给两种旋转及其逆，走 $n$ 步以内能到几个不同的类？选择 $a=(1+2i+2j)/3$、$b=(1+2i-2j)/3$，答案在每个起点都是 $2\cdot3^n-1$。把两个相邻的互逆旋转删去后，每条剩下的路径都有不同的终点。可从分母看出这一点。将 $a,a^{-1},b,b^{-1}$ 的四元数分子模 $3$，用满足四元数关系的矩阵 $i\mapsto\left(\begin{smallmatrix}0&1\\2&0\end{smallmatrix}\right)$、$j\mapsto\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ 表示。四个分子的像直线分别由 $(1,2),(1,0),(1,1),(0,1)$ 张成，每个的核是其逆字母的像。相邻字母不互逆时，秩一矩阵的乘积一直保有首字母的像和末字母的核。故每个长度 $m$ 的约化字至少有一个分子不被 $3$ 整除，最小公分母恰为 $3^m$。
+
+换到起点 $gK$，稳定子变为 $gKg^{-1}$。设 $g$ 的最小公分母中 $3$ 的指数为 $d$。由于 $K$ 的分母与 $3$ 互素，稳定子全体的分母指数至多为 $2d$。一个非空约化字可写为 $vuv^{-1}$，其中 $u$ 非空且循环约化。其 $t$ 次幂的分母指数为 $2|v|+t|u|$，随 $t$ 无界，故这个字不可能固定 $gK$。从任一起点出发，长度 $m\ge1$ 的一层遂有 $4\cdot3^{m-1}$ 个类。把各层与起点相加即得计数。 [模三矩阵与路径计数](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366873194)
+
+`ARGUED` 从一个起点只能走遍其中一棵四正则树。以 $p=7$ 为例，三条坐标圆的分母都与 $7$ 互素，因为 $A^2+B^2\equiv0\bmod7$ 迫使两项均为零。四个字母也都在 $7$ 处整。由左右乘及再乘逆元，$d_7(g)=v_7(\operatorname{den}(g))$ 在每个双陪集 $\langle a,b\rangle gK$ 上恒定。令 $P=2+3i+6j$。它的范数为 $49$、迹为 $4$，故 $P^m\equiv4^{m-1}P\bmod7$ 对 $m\ge1$ 非零。于是 $(P/7)^m$ 的标号恰为 $m$，全图有可数无穷个树分支。对每个 $p\equiv3\bmod4,\ p\ne3$ 都有同样的分支不变量。四平方定理给出范数为 $p$、实部 $h\ne0$ 的整数四元数 $\alpha$。此时 $0<h^2<p$，$\alpha^2$ 的实部 $2h^2-p$ 是模 $p$ 的单位。把同一幂递推用于 $\alpha^2/p$，即可沿这个素数取任意标号，而在其他素数处保持整性。选有限个不同素数并将对应旋子幂相乘，就能同时指定完整的一组有限支撑标号。 [分支标号及整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367983953)
+
+`ARGUED` 现在用这些旋转共轭一个非中心状态，几步能让坐标分母首次出现因子 $3$？设 $x=(A+Bi+Cj+Ek)/D$ 已取最小正分母且 $3\nmid D$，令 $s=\min(v_3(B),v_3(C),v_3(E))$，其中 $v_3(0)=+\infty$。沿至多 $n$ 个字母，有
+$$
+\max_{|w|\le n}v_3\!\left(\operatorname{den}(w^{-1}xw)\right)=\max(0,2n-s).
+$$
+共轭保留标量部，每个字母与其逆的分母均为 $3$，给出右侧上界。为使它取等，先从虚部分子中除掉共同的 $3^s$。余下的纯虚四元数模 $3$ 为非零迹零矩阵 $Y$，因为上述表示把 $1,i,j,k$ 映为四个线性无关的矩阵。在四条像直线中选一条不受 $Y$ 保持的 $L$，这总能做到，因为非标量二阶矩阵至多保持两条直线。令 $P$ 为对应字母的分子矩阵，$Q$ 为其逆字母的分子矩阵。两者秩一、迹为 $2$，故 $P^n=2^{n-1}P$、$Q^n=2^{n-1}Q$，且 $\ker Q=L=\operatorname{im}P$。于是 $Q^n Y P^n\ne0$ 对每一 $n\ge1$ 都成立。同一字母反复使用便达到上界，首次出现分母因子 $3$ 恰需 $\lfloor s/2\rfloor+1$ 步。这提供离开 $K$ 的证据。取 $h=3^s$，第一条坐标圆上的状态 $((1-h^2)+2h\,i)/(1+h^2)$ 说明这项等待可以任意长。 [最短检出深度与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367620290)
 
 ## 哪些正整数标量输入能按两种次序执行四分之一转？ {#ou-registered-quarter-turn-integer-words}
 
