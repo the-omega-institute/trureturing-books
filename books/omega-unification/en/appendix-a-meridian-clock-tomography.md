@@ -165,6 +165,8 @@ Both rates have matching lower bounds even with the same seminorm bound on every
 
 The derivations for metric inversion, route controls, and varying axis ratios are in [Lorentzian clock recovery from meridian paths](appendix-a-lorentz-clock-recovery.md).
 
+- [Which same-endpoint paths have equal time across a family of metrics?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-path-equivalence)
+- [How accurately do finite noisy clock readings recover the velocity distribution?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-velocity-stability)
 - <a id="ou-forward-clock-lorentz-defect-inversion"></a> [Can three directional clock differences recover the meridian Lorentzian form?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-defect-inversion)
 - <a id="ou-forward-clock-lorentz-minimal-directions"></a> [How many directions recover a higher-dimensional proper-time quadratic?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-minimal-directions)
 - <a id="ou-forward-clock-lorentz-slab-inversion"></a> [How accurately can finite routes separate the common rate from the mixed term?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion)
@@ -481,7 +483,7 @@ For the lower bound, pack the feasible curvature ball in the centered prior with
 
 ### How many critical-line binary shots recover both rates? {#ou-forward-clock-lorentz-critical-line-budget}
 
-`MODEL / ARGUED` For the [Lorentzian rates recovered from meridian paths](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion), use the critical-line binary model above with known contrast $\kappa$, ordinate cap $\Gamma$, and failure probability $\rho\le1/4$. Take the classical Riemann hypothesis as input for registering positive critical-line ordinates. Require accuracies $\epsilon_z,\epsilon_w$ for the common rate $z$ and the relative mixed rate $w$. Write $\beta=k+\alpha$, $h(e)=(e/L)^{1/\beta}$, $t_z=d^2\epsilon_z h(\epsilon_z)$ and $t_w=d\epsilon_w h(\epsilon_w)$. In the small-error regime where the required widths fit in the regular chart, the optimal fixed shot count is
+`MODEL / ARGUED` For the [Lorentzian rates recovered from meridian paths](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion), use the critical-line binary model above with known contrast $\kappa$, ordinate cap $\Gamma$, and failure probability $\rho\le1/4$. The [classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) places the nontrivial zeros on the critical line, so their positive ordinates register the corresponding zeros. Require accuracies $\epsilon_z,\epsilon_w$ for the common rate $z$ and the relative mixed rate $w$. Write $\beta=k+\alpha$, $h(e)=(e/L)^{1/\beta}$, $t_z=d^2\epsilon_z h(\epsilon_z)$ and $t_w=d\epsilon_w h(\epsilon_w)$. In the small-error regime where the required widths fit in the regular chart, the optimal fixed shot count is
 $$
 \Theta\!\left(\kappa^{-2}\left[
 \log\!\left(2+\frac{1}{\min(\epsilon_z,\epsilon_w)}\right)

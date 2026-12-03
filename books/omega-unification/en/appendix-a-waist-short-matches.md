@@ -485,3 +485,159 @@ For each triple at seven all three valuations are one. The replay enumerates the
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-prime7-11-placements.py
 ~~~
+
+#### The length phase removes the first-edge dyadic placement {#ou-waist-three-six-dyadic-phase-positions}
+
+For both fixed long-first targets, the unique even cosine of a matching rational six-edge reply can occur only at edge $3$ or $5$. In the alternating frame convention used for the odd-prime computations, the ordinary frame, actual length phase and reset already exclude edge $1$ modulo $16$. The comparison of the signed invariant $2J$ modulo $8$ retains both positions.
+
+The replay enumerates the two primitive Cayley charts modulo $32$. Their sum of squares has valuation at most one, so after cancellation the resulting circles give every reduction modulo $16$. Keep odd cosines and even cosines of valuation two, allowing exactly one of the latter and using the preceding parity restriction to place it at $1$, $3$ or $5$. For every half word, compute its full matrix, reset and complex phase modulo $16$. Use the target matrix and phase to obtain the complementary readings and require the product of half resets to match the target. This excludes position $1$ for both targets.
+
+For the signed comparison, the edge factor $J_j$ in the preceding construction is integral at two when $C_j$ is odd. Indeed its four displayed numerator terms are even, including both terms with $S_j$. At the one even cosine, store $2J_j$. The ordered product of these choices gives $2J$ and uses only the cosines, sines and frames modulo $16$ to determine it modulo $8$. Both targets also have one even cosine. Equating these scaled products modulo $8$ confirms that positions $3$ and $5$ survive that signed residue test.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-dyadic-phase-positions.py
+~~~
+
+Both remaining positions lift at both targets. Fix the sixth circle coordinate and use Cayley offsets at the other five. With the notation of the three-adic certificates, solve the three off-diagonal matrix equations, the phase's imaginary residual and the reset difference. The following exact tests use arithmetic modulo $2^{40}$.
+
+| Target | Position | Jacobian determinant valuation | Minimum residual valuation |
+| --- | ---: | ---: | ---: |
+| $4$ | $3$ | $7$ | $17$ |
+| $4$ | $5$ | $14$ | $32$ |
+| $6$ | $3$ | $6$ | $21$ |
+| $6$ | $5$ | $12$ | $34$ |
+
+Every residual valuation exceeds twice the determinant valuation. Hensel lifting gives a correction of valuation at least their difference, which preserves the original frame and phase residues modulo $16$, the even cosine position and every nonzero sine. The full frame and phase are recovered from the five equations because the frame and phase initially lie in the identity class modulo $16$. The scaled product $2J$ stays in its prescribed residue modulo $8$. The target has an odd coordinate in that scaled product, so the two possible signs are distinct modulo $8$. This gives the stated local lifts of the signed matching equations.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-dyadic-hensel.py
+~~~
+
+#### Every position is locally possible at 227 {#ou-waist-three-six-prime227-witnesses}
+
+The target reset has valuation one at the inert prime $227$. There is one nonunit cosine in any matching six-edge residue word. For both targets and each of the six positions, the replay finds a word with all six sines nonzero modulo $227$ and matching ordinary transport, length phase and signed joint invariant. The five frame and phase columns off the exceptional edge have rank four. As at eleven, the exceptional edge fixes the reset digit while those columns correct the frame and phase. Thus every position has an exact local lift with the requisite valuation and signed joint invariant.
+
+For the finite search, put the exceptional edge in one of the two three-edge halves, try both of its sine residues, and enumerate the other two circle points in that half. The target frame determines the complementary half's matrix. Its three rotations with two joins can be written $A_z(\alpha)A_{-y}(\beta)A_z(-\gamma)B^2$, using that $B$ sends $e_3$ to $-e_2$. Strip $B^2$. The bottom-right entry is $\cos\beta$. If the sine of $\beta$ is nonzero, the remaining entries of the third column and row recover the two circle pairs of $\alpha,\gamma$. The zero-sine case can enumerate the first circle pair and recover the last rotation by multiplication with the inverse prefix. The replay checks the full product and then the phase signs and rank. It needs only one witness per position.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-prime227-witnesses.py
+~~~
+
+#### First-control denominators through 65536 on the four certified components {#ou-waist-three-six-projective-fibre-bound}
+
+For the four bidegree-$(20,20)$ outer components selected by the real six-edge branches at targets $4$ and $6$, the first signed half-angle parameter $a=n/d$ of a rational point has reduced denominator $d>65536$ whenever $0<|n|<d$. This conclusion imposes no height bound on the second outer parameter or the middle control.
+
+For each integral primitive component equation $F(a,b)$, homogenize both coordinates to degree twenty. In each of 32 prime fields from $19$ through $311$, compute the first-coordinate support by finding all $a\in\mathbb P^1(\mathbb F_p)$ at which the polynomial in the second coordinate has a projective root. At a finite first coordinate the coefficient of $b^{20}$ tests the second point at infinity. At the first point at infinity evaluate the leading first-coordinate coefficient in each second-coordinate coefficient. Both reductions apply to a primitive integral representative of any rational point, including when either rational denominator is divisible by the test prime.
+
+For each $2\le d\le65536$, mark the integers $1-d,\ldots,d-1$. Each support restricts the marked integers periodically modulo its prime. When $p\nmid d$, a numerator survives if $nd^{-1}$ is in the finite support. When $p\mid d$, it survives only if infinity is in the support and $p\nmid n$. Intersect these masks and retain the nonzero numerators coprime to $d$. For the components in order $(4,-),(4,+),(6,-),(6,+)$, with the signs denoting the middle branch, the survivor counts are $78,92,135,143$.
+
+For each of the $448$ survivors a prime between $313$ and $389$ makes its entire second-coordinate fibre empty in $\mathbb P^1(\mathbb F_p)$. The replay recomputes the four selected factors from the exact projection, tests every finite second-coordinate residue in each excluding fibre and checks the point at infinity. Thus the four certified components have no such rational point in the stated range. The other sign components and the range above this bound remain part of the global problem.
+
+The same components have more specific restrictions at arbitrary height. Modulo $17$ the affine reduction is a nonzero multiple of $a^2b^2(a^2-1)^8(b^2-1)^8$. Its bidegree-twenty homogenization adds the points at infinity. Thus one of the two outer controls reduces to $0,\infty,1$ or $-1$. Suppose it reduces to $0$ or $\infty$ and the other control has residue $t\notin\{0,\infty,1,-1\}$. Take the local coordinate $x$ or $1/x$ that vanishes at the first of these two points. In each of the four choices of outer control and local coordinate, write that vanishing coordinate as $17X$. After division by $17^2$, the equation modulo $17$ is a nonzero multiple of $X^2$. Upon writing the vanishing coordinate as $17^2Y$ and dividing by $17^4$, the residual is a quadratic with two simple roots for every such $t$. The replay checks the coefficient divisibilities and both simple roots. Each root gives a unique $17$-adic solution in its digit class at every fixed lift of the other control.
+
+At $29$ all projective residue zeros are singular and survive modulo $29^2$. In each affine chart substitute two new digits, divide the residual by $29^2$ and reduce modulo $29$. The replay recovers this quadratic in the two digits by finite differences. It has no root in $16$ projective residue pairs at either component for target $4$, and in $18$ at either component for target $6$. These residue pairs are excluded for rational controls of every height.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-projective-fibre-bound.py
+~~~
+
+#### Local evaluations of the six cosine Brauer classes {#ou-waist-three-six-outer-brauer}
+
+Let $X$ be the smooth projective normalization of one of the four certified outer factors. The quaternion algebras $(-1,C(a))$ and $(-1,C(b))$, where $C(t)=(1-t^2)/(1+t^2)$, extend to $\operatorname{Br}(X)$. If $X$ has an adelic point, it also has one orthogonal to the subgroup generated by these two classes.
+
+On a dense open of each curve the outer pair determines the complete algebraic marking rationally. Over the function field of the outer factor $F$, the leading coefficients in $c$ of the two projection equations remain nonzero, since their degrees in $b$ are below twenty. The Sylvester determinant has valuation one in the discrete valuation ring at $F$, by the simple-factor calculation above. Its reduction can have nullity at most one, since row and column operations lifting a full-rank minor would otherwise leave a block of size at least two divisible by $F$. The determinant vanishes in the residue field, so the nullity is exactly one. The polynomial gcd in $c$ is therefore linear and gives $c$ in the outer function field.
+
+For the recovered marking write $P=OH$ with the fixed phase signs of this component. The phase equation is $\operatorname{Re}(\Phi\bar P)=EQ$, while $P\bar P=D_0^2Q^2$ and $D_0^2-E^2=Q$. Set $q=\operatorname{Im}(\Phi\bar P)/Q$ away from $Q=0$. These identities give $q^2=Q$ and $\Phi=P(E+iq)/(D_0^2Q)$. Thus the signed square root in the middle frame is also rational in the outer functions. The certified real branch selects the required sign. This proves birational reconstruction of the two polynomial equations with the signed middle root on the open chart. The strict real clock and acuteness conditions apply at the reconstruction stage.
+
+In fact all six reconstructed edge cosines $C_j$ give classes $(-1,C_j)$ in $\operatorname{Br}(X)$. Each has a rational sine $S_j$ with $C_j^2+S_j^2=1$. The controlled pairs use their Cayley coordinates, the third and fifth pairs use $G,T$ and $M,N$ divided by $q$, and the fourth pair uses $E,q$ divided by $D_0$. At a place of the function field whose residue field lacks $i$, a rational circle pair cannot have a pole. The poles would have the same order and their leading coefficients would give a square root of $-1$ in the residue field. Thus all six cosines have nonnegative valuation. Their product is the nonzero constant $\rho_3$, so each valuation is zero. At the other places $-1$ is already a residue square. The tame residue consequently vanishes everywhere. The six classes sum to the constant algebra $(-1,\rho_3)$.
+
+The only zeros or poles of $C(a)$ lie over $a=\pm1$ and $a=\pm i$. At a pole the residue field contains $i$. At either zero the exact specialized polynomial in $b$ still has degree twenty. In each case it factors over $\mathbb Q$ into three quadratics with respective multiplicities $2,4,4$. Every discriminant is minus a nonzero rational square. Thus the residue field at each projective point of the fibre contains $i$. Normalization may extend these residue fields and retains $i$. The tame residue of the algebra is represented by $(-1)^{\operatorname{ord}_P C(a)}$, hence trivial at every point. Purity for the smooth curve gives the extension. Interchanging the two coordinates gives the same argument for $C(b)$.
+
+For an odd inert prime, twice the local invariant modulo two is the valuation parity of the cosine. At $7$, fix an integer $a$ and specialize the degree-twenty polynomial in $b$. Divide out the largest common power of $7$ and check a simple residue root $b$ off $\pm1$. This yields an exact local point by Hensel lifting with the $b$-invariant zero. The replay supplies such points with both parities for $C(a)$. At $227$ the transposed computation fixes $b$ and supplies both parities for $C(b)$ with the $a$-invariant zero.
+
+Given an adelic point on $X$, keep all local points other than at $7$ and $227$. These two local choices can cancel the two sums of invariants separately. Their separate variation also proves independence of the two classes modulo constant algebras. Each witness is smooth on its specialized slice. Its evaluation persists on a local neighborhood, so the two adjustable places may be chosen away from the finite exceptional set of the rational reconstruction.
+
+At $227$, all six single-coordinate vectors occur as the joint evaluation of the six classes on each of the four curves. Here $e_j$ means twice the local invariant is one at edge $j$ and zero at all other edges, with entries read in $\mathbb F_2$. Use the 24 signed residue words in the replay. For each word the exact frame and length phase agree with their targets modulo $227$. The signed joint product also agrees, and the only vanishing residue cosine is at the specified edge. In integral Cayley coordinates hold one coordinate fixed and use the other five to solve the three cyclic off-diagonal frame equations, imaginary phase equation and reset. The verified Jacobian minor is a unit. Hensel lifting produces an exact local word. The identity residues select the full frame and phase, and the residue of the signed joint product fixes its sign. The reset has valuation one, so the exceptional cosine has valuation exactly one.
+
+The two outer controls of the lifted word are $a=t_1$ and $b=-t_6$, and the inner control is $c=t_2$, with $t_j=S_j/(1+C_j)$. The exact middle-frame formulas identify the fixed phase signs by their residues, using the unit fourth sine and unit third and fifth sines. The lifted word therefore solves the two projection equations of that sign system. Select the irreducible factor by the certified real box, and evaluate every competing factor on the lifted outer pair modulo $227^{10}$ after primitive integral normalization. Every competing factor is nonzero, as are the removed factors. The resultant identity forces the selected factor to vanish at the exact lift. A nonzero partial derivative of the selected factor and nonzero leading coefficients of both equations in $c$ are also detected at that precision. The lift lands at a smooth point of the outer curve, and the simple-factor resultant then supplies the unique reconstructed $c$ there. Thus these evaluations are on the same smooth projective normalization that contains the certified real branch.
+
+For $\lambda\in\mathbb F_2^6$, the invariant of $\sum_j\lambda_j(-1,C_j)$ runs through the entries $\lambda_j/2$ at these six points. A constant algebra has the same invariant at all six. Together with the reset relation, this proves that the six classes span dimension five modulo constant algebras. For every single nonconstant combination, the two values at $227$ also let one cancel its Brauer–Manin sum whenever the curve has an adelic point.
+
+The full five-dimensional subgroup also admits simultaneous cancellation. On each of the four curves the joint evaluation at $7$ realizes all six singletons and the two complementary triples $\{1,2,3\}$ and $\{4,5,6\}$. At $11$ it realizes at least the first five singletons. The replay matches the full signed frame and phase in the residue field. It uses the finite or reciprocal Cayley chart at each edge. With $k$ nonunit cosines, write each chart coordinate as $t_j=t_{j,0}+p x_j$. Divide the frame and phase defects by $p$ and the reset defect by $p^k$. These functions are integral and analytic on the residue ball. Choose the first digits of $x$ to make the five scaled defects vanish modulo $p$, then lift with a unit five-column minor. For each certified word the reset valuation is odd in the indicated coordinates and zero elsewhere. The replay identifies the signed chart, excludes each competing factor and certifies smoothness and the two leading coefficients in homogenized coordinates modulo $p^{16}$.
+
+The sum of the three evaluation sets at $7,11,227$ contains every odd vector of length six. For a vector of weight one, take that singleton at $7$ and repeat any of the first five singletons at $11$ and $227$. For weight three, use its three distinct indices, placing one of the first five at $11$. For weight five, its support contains one of the two complementary triples. Use that triple at $7$, and put the remaining indices at $11$ and $227$, choosing an index at most five for $11$. All evaluations at these primes have odd total parity by the reset relation, so the sumset consists of exactly the 32 odd vectors.
+
+Take any adelic point on $X$. On each of these three places the constant $(-1,\rho_3)$ has invariant $1/2$ because $v_7(\rho_3)=3$ and $v_{11}(\rho_3)=v_{227}(\rho_3)=1$. Global reciprocity for this constant and the relation $\sum_j(-1,C_j)=(-1,\rho_3)$ imply that the vector of evaluation sums over all other places is odd. Choose the three local points to match it. The resulting adelic point pairs trivially with all six classes and retains the original real point. This gives $X(\mathbb{A}_{\mathbb{Q}})^{\langle(-1,C_j)\rangle}\ne\varnothing$ whenever $X(\mathbb{A}_{\mathbb{Q}})\ne\varnothing$. Rational points and obstructions from other Brauer classes remain open.
+
+This exhausts the unramified classes of the form $(-1,f(a)g(b))$ with the divisors of $f,g$ supported on $0,\infty,\pm1,\pm i$. For each outer coordinate its zero and infinity fibres are irreducible degree-twenty polynomials in the other coordinate. Each fibre has a squarefree degree-preserving reduction at an inert prime with an odd-degree factor. Hensel lifting in the corresponding odd-degree unramified local extension gives a fibre point over a field without $i$. The zero or infinity coordinate has order one at that smooth point, and the other coordinate misses all six boundary values by irreducibility of its fibre. Consequently extension of the algebra requires even orders of each of $f$ and $g$ at zero and infinity. Up to squares and Gaussian norms, the only remaining nonconstant factors are products $(t-1)(t+1)$, equal to $C(t)$ up to a constant and a norm. Hence the two cosine classes and constants account for the stated family.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-outer-brauer.py
+python3 books/omega-unification/replay/waist-three-six-projective-letter-lifts.py
+python3 books/omega-unification/replay/waist-three-six-joint-evaluation.py
+~~~
+
+#### Local points on the selected outer curves {#ou-waist-three-six-adelic-points}
+
+For each of the four selected outer curves there is a smooth local point at every prime $p\le 530\,000$. The replay reconstructs the selected $(20,20)$ factor and verifies roots at all 43,825 primes in this range. In the ordinary case it fixes $a$ at a residue and finds a simple root in $b$. At the exceptional primes the replay fixes an integer $a$, uses $b$ or $1/b$, substitutes an affine residue ball and divides out the common coefficient content. The resulting univariate polynomial has a simple root modulo $p$. Hensel lifting gives a root in the specified ball. Its nonzero derivative before translation and scaling certifies a smooth point on the outer curve and hence a point on its normalization.
+
+A larger prime $p>530\,000$ has a local point whenever the reduced affine polynomial is geometrically integral. Its closure in $\mathbb P^1\times\mathbb P^1$ has both degrees at most 20, so its arithmetic genus is at most $361$. Let $g$ denote the genus of the smooth normalization. The sum of geometric delta invariants at singular points is at most $361-g$. At a point with $r$ branches, the delta invariant is at least $r-1$, and at a singular point with one branch it is at least one. Thus at most $2(361-g)$ points of the normalization lie over singular points. Each of the two infinity fibres contains at most 20 normalized points. Hasse–Weil supplies at least $p+1-2g\sqrt p>762$ rational points of the normalization, so one lies over a smooth affine point and lifts to $\mathbb Q_p$. The remaining local question is at the larger primes with geometrically nonintegral reduction.
+
+For the large primes, use the linear system of logarithmic differentials. Write $F$ for a primitive affine equation of a selected outer curve. For polynomial numerators $G,H$ of bidegrees at most $(19,20)$ and $(20,19)$, respectively, impose
+$$
+ F(G_b-H_a)-GF_b+HF_a=0.
+$$
+This is the closedness equation for $(G\,da+H\,db)/F$. It has $840$ unknown coefficients. Over any algebraically closed field of characteristic greater than $530\,000$, distinct irreducible factors $f_i$ of a nonconstant $F$ give independent solutions $df_i/f_i$. Indeed, after clearing the product of the distinct factors, reducing modulo $f_i$ isolates its coefficient because some partial derivative of $f_i$ is nonzero. For a repeated factor $f_i^2\mid F$, the closed form $df_i/f_i^2$ has the same numerator degree bounds. If there is only one distinct factor, this form and $df_i/f_i$ are independent. If $F$ is constant the two constant coordinate forms already give two independent solutions. Consequently a nonzero $839$-row and $839$-column minor forces $F$ to be geometrically integral. Rank persists under extension from the prime field to its algebraic closure.
+
+For target $4$, use two integral maximal minors chosen by pivoting modulo $1\,000\,003$. After removing all prime factors at most $530\,000$, the gcd of their absolute values is
+$$
+ 29442554411\cdot1480337664263\cdot1252424387275380857763959 .
+$$
+These are primes. The three exceptional reductions have simple affine fibre roots at the respective pairs
+$$
+ (0,27940509267),\quad (3,195779151240),\quad
+ (4,292929080665202665970114).
+$$
+Thus every larger prime also has a local point for the negative middle sign at target $4$. The integral projective transform $a\mapsto-1/a$ carries that primitive factor to the target $4$ positive-middle factor, up to sign, and supplies its remaining local points as well. The real points come from the two certified real boxes. Since the normalized curves are proper, the local points give adelic points on both curves.
+
+For target $6$, the gcds of the two maximal minors after stripping small primes are the products of the two and three primes listed for the respective middle signs. Each has the simple affine root shown below. Both curves therefore have adelic points, using the certified real boxes at infinity. The three-prime evaluation sumset gives points orthogonal to all six cosine classes on each of the four curves.
+
+| Middle sign | Prime | First control $a$ | Second control $b$ |
+| --- | ---: | ---: | ---: |
+| -1 | 145420724748411018683253436153451 | 0 | 127825529368255480092823178139328 |
+| -1 | 406781000132505459039465236610367 | 2 | 34594775797560221013987596819449 |
+| +1 | 37383323944179373 | 3 | 27389421592150806 |
+| +1 | 95632068126181597429453903481970439 | 0 | 24884058642982894492954735792671374 |
+| +1 | 119107997012416685987236890909592953996263 | 2 | 42294748062125954171250205897008837013596 |
+
+The signed edge equations are available on the same nonempty open set of each normalized curve. The rational reconstruction gives the edge rotations, length phase and reset there. The ordinary transport identities on the certified real arc extend as rational identities, because a nonempty arc on the irreducible curve is Zariski dense. In the quaternion algebra over the function field with central $i$ adjoined, the factor at an oriented normal $N_j$ is
+$$
+J_j=\frac{1+C_j+S_jN_j}{1+C_j+i\epsilon_jS_j}.
+$$
+Its conjugation gives the edge rotation and its quaternion norm is $C_j-i\epsilon_jS_j$. Hence the product $J$ and the target $J_*$ have the same conjugation and norm. Their ratio is a central scalar with square one, so it is constant on the component. A smooth marked point from the exact $227$-adic replay evaluates this ratio to $+1$. Thus the reconstructed signed joint invariant agrees with the target on the open set. At each local field, a smooth curve point has arbitrarily close points outside any finite exceptional set. The local existence results can therefore be realized in the full signed reconstruction chart.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-local-slices.py
+python3 books/omega-unification/replay/waist-three-six-geometric-reduction.py
+~~~
+
+#### Ramification of sums and differences of the outer circle coordinates {#ou-waist-three-six-mixed-letter-ramification}
+
+Write $C(t)=(1-t^2)/(1+t^2)$, $S(t)=2t/(1+t^2)$, and take $X$ to be the smooth projective normalization of any of the four selected outer curves. For $\phi,\psi\in\{C,S\}$, consider the symbols $(-1,\phi(a)\pm\psi(b))$. Each ramifies on $X$. Any sum of these symbols that extends to $\operatorname{Br}(X)$ is constant.
+
+To check all combinations, use these eight graph equations:
+$$
+\begin{aligned}
+(r_1,r_2,r_3,r_4)&=(b-a,b+a,1-ab,1+ab),\\
+(s_1,s_2,s_3,s_4)&=(1-a-b-ab,1+a-b+ab,1-a+b+ab,1+a+b-ab).
+\end{aligned}
+$$
+The common denominator $(1+a^2)(1+b^2)$ and the factor $2$ are Gaussian norms. Up to a rational constant, the numerators for $C(a)-C(b), C(a)+C(b), S(a)-S(b), S(a)+S(b)$ are $r_1r_2,r_3r_4,r_1r_3,r_2r_4$. The analogous numerators for $C(a)-S(b), C(a)+S(b),S(a)-C(b),S(a)+C(b)$ are $s_1s_2,s_3s_4,s_1s_3,s_2s_4$. The replay verifies these identities.
+
+For each graph on each selected curve the replay finds an odd inert prime and a finite intersection where the other seven graph functions are nonzero and $a,b$ avoid $0,\pm1$. The two-variable Jacobian determinant for the graph and curve equations is a unit. Hensel lifting gives a transverse characteristic-zero intersection, isolated over $\mathbb Q$, whose residue field embeds into the inert local field. This is a smooth point of the curve. There the chosen graph has order one and the others have order zero, with $-1$ nonsquare in the residue field. An odd exponent of that graph therefore gives a nontrivial tame residue. Extension to $\operatorname{Br}(X)$ forces all eight exponents to be even. Up to constants and Gaussian norms the product is then a square.
+
+The witnesses also avoid $a,b=\pm i$ since the witness primes are inert. Thus multiplying by $f(a)g(b)$ with divisors supported in $0,\infty,\pm1,\pm i$ cannot cancel these eight residue tests. In the combined family the unramified subgroup modulo constants is still generated by the two outer cosine classes.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-mixed-letter-ramification.py
+~~~
