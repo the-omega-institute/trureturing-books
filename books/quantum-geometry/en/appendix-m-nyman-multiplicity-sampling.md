@@ -112,6 +112,24 @@ $$
 
 On $2/3<x<1$, the sum $R=\sqrt{1-sx}+\sqrt{1-tx}$ satisfies $0<R\le2$ and $R'\le0$. The derivative of the expression in parentheses is positive because $4(2x-1)>(1-x)^2R$. The cost difference therefore strictly decreases on the interval containing both minimizers. The minimizing inequalities rule out $x_s>x_t$. Equal ratios would make both cost derivatives vanish there, although their difference has negative derivative. This orders the optimal designs for the same common absolute error bound on the three original readings, including at $t=1$. An exact formula for $x_t$ remains open. [Strict ordering by scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
 
+The same three readings can have different accuracies. Let $\alpha,\beta,\gamma$ bound the absolute errors of the original readings at depths $0,tx,ty$, respectively. Allow the error vector to range over the Cartesian product of these three intervals and measure the absolute error in each weight after linear inversion. The following expression gives the largest such error multiplied by the normalization factor $\pi t^3$.
+
+$$
+\pi t^3\bigl\|L_{x,y}(t)^{-1}\operatorname{diag}(\alpha,\beta,\gamma)\bigr\|_{\infty\to\infty}.
+$$
+
+This is a deterministic model of reading errors. For optimal recovery with bounded observation errors, see the work of Ettehad and Foucart. [Source](https://arxiv.org/abs/2004.00192)
+
+::: {.theorem #thm-app-m-nyman-weighted-outer-endpoint title="The optimal outer depth with unequal tolerances" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion"}
+Let the multiplicity cap be three, with $\alpha,\gamma\ge0$ and $\beta>0$. For each $0<t\le1$, the displayed cost attains a minimum over $0<x<y\le1$. Every minimizing design at every scale has $y=1$ if and only if $\alpha\le\gamma$. If $\gamma<\alpha$, every minimizing design at $t=1$ has $y<1$.
+:::
+
+::: proof
+After multiplication by the diagonal matrix, the row for the weight of multiplicity two still has the largest absolute entry in each column. Its inner-reading term gives a lower bound of $3\beta/[x^2(y-x)]$. This confines the search for a minimum to a closed set on which both $x$ and $y-x$ stay away from zero. The cost is continuous there and attains its minimum.
+
+If $\alpha\le\gamma$, fix $x/y$ and increase $y$. Rationalizing the differences of square roots shows that the absolute row sum multiplied by $y^3$ strictly decreases. Multiplying back by $y^{-3}$ preserves the strict decrease. If $\gamma<\alpha$, fix $x$ at $t=1$ and move the endpoint $y=1$ to $1-s^2$. The term linear in $s$ in the cost change has a negative coefficient, so it dominates the quadratic remainder for sufficiently small $s>0$. The full proof is checked by the Lean kernel.
+:::
+
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 Order the sample locations and keep their readings in the same order. Set $r=4k/(1+k)^2$. Using $1+k=2/(1+\sqrt{1-r})$, the rescaled positive reading is
