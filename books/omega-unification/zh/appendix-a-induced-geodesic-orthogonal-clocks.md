@@ -260,6 +260,10 @@ $$
 
 其中 $\theta$ 是 $u,w$ 的夹角，弧时相等对应 $\cos\theta=0$。固定三段角长后，中间两点的正交补为二维，故可任取 $\theta$ 并实现相应读数。若 $\eta<1$，时差的精确范围是 $[K\log(1-\eta),K\log(1+\eta)]$。若 $\eta\ge1$，端点内积仍为正时，时差的精确范围是 $(-\infty,K\log(1+\eta)]$。[原生旋子相位见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
 
+### 两种单角粗化及其输运标架 {#ou-two-coarsenings-clock-and-frame}
+
+[两种单直角粗化与标架输运](appendix-a-two-coarsenings-clock-and-frame.md)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
