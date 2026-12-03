@@ -550,7 +550,7 @@ $$
 
 ### 固定阈下热权时的整数暴露阶梯（手工推导，`ARGUED`） {#ou-finite-cap-integer-exposure-staircase}
 
-也可以反过来，把 $W=n+c+x$ 给定而求最少暴露。取[平滑预算的临界指数](appendix-f-smooth-exposure-and-mixed-readings.md#sec-ou-appf-integer-smooth-budget) $u$，令 $a=c+x$、$r=c-x$、$J_0=2h(c)-h(a)$。对每个固定 $A>1$ 和正整数 $n$，以下判据适用于充分小的 $x>0$。对实数 $j\ge1$ 求唯一的 $b_j\in(r/2,r)$，置
+把三条读数固定为 $S_R(1)=n+2c$、$S_R(u)=n+2c^u$ 和 $W=n+c+x$，求最少暴露。取[平滑预算的临界指数](appendix-f-smooth-exposure-and-mixed-readings.md#sec-ou-appf-integer-smooth-budget) $u$，它由 $F'(1)=F'(c)$ 唯一确定。令 $a=c+x$、$r=c-x$、$J_0=2h(c)-h(a)$。对每个固定 $A>1$ 和正整数 $n$，以下判据适用于充分小的 $x>0$。对实数 $j\ge1$ 求唯一的 $b_j\in(r/2,r)$，置
 
 $$
 h(b_j)+j h(t_j)=J_0,\qquad t_j=(r-b_j)/j,\qquad

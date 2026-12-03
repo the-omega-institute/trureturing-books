@@ -550,7 +550,7 @@ A taper also approximates the hard count. Take $g(s)=\min(s/r,1)$ with $0<r<T$. 
 
 ### The integer exposure staircase at fixed below-threshold thermal weight (hand derivation, `ARGUED`) {#ou-finite-cap-integer-exposure-staircase}
 
-Reverse the budget problem by prescribing $W=n+c+x$ and minimizing the exposure. Use the [smooth-budget critical exponent](appendix-f-smooth-exposure-and-mixed-readings.md#sec-ou-appf-integer-smooth-budget) $u$ and put $a=c+x$, $r=c-x$, and $J_0=2h(c)-h(a)$. For each fixed $A>1$ and positive integer $n$, the following criterion holds for sufficiently small $x>0$. For each real $j\ge1$, solve for the unique $b_j\in(r/2,r)$ and define
+To minimize the exposure, prescribe all three readings $S_R(1)=n+2c$, $S_R(u)=n+2c^u$ and $W=n+c+x$. Use the [smooth-budget critical exponent](appendix-f-smooth-exposure-and-mixed-readings.md#sec-ou-appf-integer-smooth-budget) $u$ determined by $F'(1)=F'(c)$ and put $a=c+x$, $r=c-x$, and $J_0=2h(c)-h(a)$. For each fixed $A>1$ and positive integer $n$, the following criterion holds for sufficiently small $x>0$. For each real $j\ge1$, solve for the unique $b_j\in(r/2,r)$ and define
 
 $$
 h(b_j)+j h(t_j)=J_0,\qquad t_j=(r-b_j)/j,\qquad
