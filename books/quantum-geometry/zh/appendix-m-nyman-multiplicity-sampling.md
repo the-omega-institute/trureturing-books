@@ -229,6 +229,19 @@ x^{k+2}P_\varepsilon(x)
 $$
 它在 $(\varepsilon,x)\to(0,0)$ 时趋于 $4(k+1)$，在每个固定正深度 $x<1/2$ 处有界。导数在 $x=\varepsilon^2$ 处最终为正，因为此时 $x^{k+2}I_\varepsilon(x)$ 是 $\varepsilon^{2k+1}$ 乘一个有界量。在每个固定的 $x\in(0,1/2)$ 处，$I_\varepsilon(x)$ 发散至正无穷，导数最终为负。连续性和固定上部节点导数界给出的严格递减性保证零点唯一，并迫使它趋于零。在零点处 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$，取两个归一化极限之比即得常数。 [差商的预解核恒等式](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18)
 
+**零深度积分的下一阶系数。** 取三个上部深度 $1,1-p^2,1-q^2$，令 $q\to0$ 且最终 $0<p<q$。固定自然阶 $k$，写 $n=k+3$、$N=pq(p+q)$。在求值深度 $x=0$，设 $A(u)=[(u^2+p^2)(u^2+q^2)]^{-1}$、$r(u)=(1+u^2)^{-1}$。实际预解核积分是 $I(0)=(4/\pi)\int_0^\infty A(u)r(u)^n\,du$。
+
+半轴上 $A$ 的质量为 $\pi/(2N)$。代换 $u=pq/v$ 给出 $u^2A(u)$ 的质量为 $\pi/[2(p+q)]$。令 $H_n(u)=\sum_{j=1}^n(n+1-j)r(u)^j$。恒等式 $r(u)^n=1-nu^2+u^4H_n(u)$ 把前两项精确分离。于是
+
+$$
+\frac{NI(0)-2+2npq}{N}
+=\frac4\pi\int_0^\infty u^4A(u)H_n(u)\,du
+\longrightarrow
+2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
+$$
+
+对每个 $u>0$，因子 $u^4A(u)$ 从 $[0,1]$ 内趋于一。余项 $H_n$ 被可积函数 $n(n+1)r/2$ 控制，因此间距比 $p/q$ 不必收敛。用 $u^2$ 作变量代换后，$r^{j+1}$ 的积分等于 $\tfrac12 B(\tfrac12,j+\tfrac12)$，即 $(\pi/2)\binom{2j}{j}/4^j$。例如 $k=0$ 时，系数为 $2(3+2/2+3/8)=35/4$。若要把这个系数用到移动零点，仍须在 $N$ 的尺度上控制求值深度变化带来的差。 [Beta 积分](https://dlmf.nist.gov/5.12.E3) · [三节点推导](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305)
+
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 
 上面的合流公式此时只有一个其余节点。令 $s=\sqrt{1-a}$，合流极限等于 $(3s-1-s^2)/(s^3(1-s)^3)$。分母为正，分子在 $0<s<1$ 的唯一零点是 $(3-\sqrt5)/2$。在阈值处，重合极限为零，互异节点的系数仍由固定尾部判据保持严格为正。这个阈值适用于恰好三个取样深度且最深处为一的设计。 [三节点精确阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)
