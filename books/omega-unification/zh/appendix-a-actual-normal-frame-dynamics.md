@@ -463,7 +463,7 @@ $$
 d\log r_+=\left(-\frac b{r_+}-\frac{s^2}{2r_+^2}\right)dt-\frac s{r_+}dB.
 $$
 
-停在 $r_+=\epsilon$ 或时间 $T$：漂移绝对值至多 $CT$，鞅括号至多 $CT$。鞅最大值不等式使到达 $\epsilon$ 的概率至多 $CT/(|\log(\epsilon/r_+(0))|-CT)^2$，当分母为正时成立，并随 $\epsilon\downarrow0$ 趋零。对 $r_-=u_*+U$ 同样计算，故两尖端均不能在有限时间内到达。与常值端点解同步耦合，又有 $\mathbb E\sup_{t\le T}|U_t\mp u_*|^2\le C_T|U_0\mp u_*|^2$。嵌入满足 $|q(u,v)-p_\pm|\le C|u\mp u_*|$，一致于 $v$，所以任意内部点趋于尖端时，整条路径律趋于该常值路径。
+停在 $r_+=\epsilon$ 或时间 $T$：漂移绝对值至多 $CT$，鞅括号至多 $CT$。鞅最大值不等式使到达 $\epsilon$ 的概率至多 $CT/(|\log(\epsilon/r_+(0))|-CT)^2$，当 $|\log(\epsilon/r_+(0))|>CT$ 时成立；固定 $T$ 时，对足够小的 $\epsilon$ 该条件成立，且此界随 $\epsilon\downarrow0$ 趋零。对 $r_-=u_*+U$ 同样计算，在 $|\log(\epsilon/r_-(0))|>CT$ 时得到相应的界；固定 $T$ 时，该条件也对足够小的 $\epsilon$ 成立，且界趋零，故两尖端均不能在有限时间内到达。与常值端点解同步耦合，又有 $\mathbb E\sup_{t\le T}|U_t\mp u_*|^2\le C_T|U_0\mp u_*|^2$。嵌入满足 $|q(u,v)-p_\pm|\le C|u\mp u_*|$，一致于 $v$，所以任意内部点趋于尖端时，整条路径律趋于该常值路径。
 
 内部的逆坐标连续，SDE 稳定性及刚才一致于角向的尖端估计证明 $x\mapsto Q_x$ 在每个上述路径空间上弱连续。另由有界系数与 Lipschitz 的 $q$，有 $\sup_x\mathbb E_x\sup_{s\le t}|X_s-x|^2\le C(t+t^2)$。对 $C(K)$ 上的一致连续函数，这给出半群强连续；路径保守且连续，故得到 Feller 族。在其自然滤过的通常右连续增广下，将停时从上用二进网格逼近，利用路径和 $P_th$ 的连续性传递离散 Markov 等式，即得强 Markov 性；亦见 [Shalizi 定理 194，页 105–106](https://www.stat.cmu.edu/~cshalizi/754/notes/lecture-14.pdf)。
 
