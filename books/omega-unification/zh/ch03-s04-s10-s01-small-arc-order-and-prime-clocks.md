@@ -1,4 +1,5 @@
 # 小弧次序与素数时钟读数
+
 ## 单弧与两段正交路线的哪些读数相同？ {#ou-small-arc-order-comparison}
 
 `MODEL / ARGUED` 从单位四元数的恒等元出发。固定一个正零点纵标 $\gamma$，用速率同为 $A>0$ 的三个独立指数时延构造角度 $\Theta=\gamma H$ 和 $\Theta'=\gamma(H_2-H_1)$，角度按 $2\pi$ 取模。两个时延之差的密度为 $Ae^{-A|h|}/2$，故 $\Theta'$ 与乘上独立均匀正负号的 $\Theta$ 同分布。把每个角折叠到它在圆上距零的角距离 $s\in[0,\pi]$，两种制备所得的距离同分布。在成对制备中，给定 $s$ 后主值角的正负号各占一半。[角时钟与频率归一化](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-angular-sector-frequency-source)
@@ -36,6 +37,7 @@ $$
 在标尺上另装连续调制器，用素数 $p$ 把方向预置为 $\gamma\log p/2\pmod\pi$。取单位尺度的霍普夫位置图 $z=2u-1+2iw$，用这个图册的联络相位标定标尺方向。沿 S 弧择取两个有序站点，标准 Hopf 水平搬运能再改变的角度遍及 $[-\alpha,\alpha]$，其中 $\alpha=\pi(1-1/\sqrt2)/2$。记上段两个目标在第一象限内的角为 $r,f$，且 $r>f$。预置角落入以 $\pm r$ 为中心、半宽 $\alpha$ 的两弧之一，就可择站达到射线目标。旗标目标同理。由冻结的经典 RH 和 Landau 显式公式，正零点的这些素数相位按重数等分布。两类实验可在同一零点预置下各择站点的极限比例是 $(4\alpha-2(r-f))/\pi\approx0.431431$。前 $1024$ 个正零点中，素数 $2$ 有 $495$ 个可供两类实验使用，素数 $3$ 有 $485$ 个，两根接线共用的有 $219$ 个。[相位弧长、联合密度与逐零点复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7326578741)
 
 若要求同一物理站点同时读两根接线，可把第一台固定在出去半臂的过去极。给素数 $2$ 接线指定射线目标 $\pm r$，给素数 $3$ 接线指定旗标目标 $\pm f$。沿途两根接线的预置角都减去同一个水平相位 $s\in[0,\alpha]$。在预置角对构成的环面上，精确达标的集合是四条斜线段，因而在正零点中的密度为零。两根接线各允许 $\varepsilon$ 弧度的角偏差时，每条线段沿两个坐标分别加宽，扫出的面积为 $4\varepsilon(\alpha+\varepsilon)$。四个区域首次相触前，共站达标的密度是 $16\varepsilon(\alpha+\varepsilon)/\pi^2$，公式在首触点 $\varepsilon=(\pi-2r-\alpha)/2$ 也成立。取 $1^\circ$ 容差，极限比例约为 $1.351\%$。前 $1024$ 个正零点中有 $16$ 个达标，其中第 $898$ 个所需的角容差最小，约为 $0.00978^\circ$。[共同站点的面积与逐零点核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7327439809)
+
 ### 同一零点的两个素数相位怎样读出外槽次序？ {#ou-ou-prime-heap-order-density}
 
 `MODEL / ARGUED` 给定实际输入旋子 $y$ 和两条登记的正交虚轴。用同一枚零点的纵坐标 $\gamma$ 设定角度 $u=\gamma\log2$、$v=\gamma\log3$，制备 $X=e^{iu}y$、$Z=e^{jv}y$。按三元比较 $[X,y,Z]=Xy^{-1}Z$ 正向和逆向执行，在共同标架 $(y,iy,jy,ky)$ 下得到两个输出。前三项相同，第四项分别为 $\pm\sin u\sin v$。取 $W=\sin^2u\sin^2v$，两个次序的内积为 $D=1-2W$。用已标记的正向射线作参考，逆向执行的保真度损失是 $R=1-D^2=4W(1-W)$。读出次序需要这样的参考或等价的有符号分析轴。
@@ -47,6 +49,7 @@ $$
 若两条制备轴的夹角 $\alpha$ 也需校准，同一枚零点还能提供多少信息？令 $\beta=\sin^2\alpha$，两旋量乘积在两轴法向上的分量彼此反号，其平方为 $\beta W$。于是损失为 $R=4\beta W(1-\beta W)$。只保留上述极限分布的一阶矩，会把 $\beta=7/9$ 与 $\beta=1$ 都读成 $7/16$。二阶矩在极限中区分二者。在有限窗口内，两矩甚至可以同时重合。第 19、20、21 枚正零点给 $\beta\approx0.7598070904$ 与 $\beta\approx0.9470298132$ 相同的一阶与二阶经验矩。两个精确参数可由这三枚零点的前四个 $W$ 矩解一个二次方程得到。
 
 保留零点编号时，每个 $W$ 都已知。若仪器报告 $Y=B_0+gR$，其中背景 $B_0$ 和增益 $g>0$ 固定而未知，在三个不同的 $W$ 上插值 $Y=B_0+B_1W+B_2W^2$ 即可。只要 $B_1>0$，便有 $\beta=-B_2/B_1$。在首 64 枚正零点中，按 $W$ 递增选第 60、4、52 枚，使三点差商的最坏二次系数噪声最小。若 $g=1,\beta=1/2$，各报告的绝对误差至多 $0.001$，恢复的 $\beta$ 误差小于 $0.004323$。共同换标架保留这个读数，夹角 $\alpha$ 与 $\pi-\alpha$ 也给出同一结果。[有限窗口的同矩解与三点标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350551660)
+
 ### 素数范数壳上的两次直角转向 {#ou-prime-half-shell-two-right-turns}
 
 `ARGUED` 取平方范数同为 $N=2p$ 的整数四元数 $Q_0,Q_1,Q_2,Q_3$，其中 $p$ 为奇素数。选提升使三条短腿的重叠分子 $m=Q_0\cdot Q_1$、$n=Q_1\cdot Q_2$、$r=Q_2\cdot Q_3$ 均在 $(0,N)$。若路线在两个内部顶点都作直角转向，其对数时之和无法等于同端点射影直弧的对数时。命题覆盖壳上任意选定的整数端点弧，包括由《量子几何》§38.18 原生门得到的路线。
@@ -75,12 +78,15 @@ Q_2=(-6,10,5,17),\quad Q_3=(-2,-2,-9,19).
 $$
 
 三条腿的重叠分子为 $270,400,270$，两个隔点分子均为 $240$，直达分子为 $-144$。两处转向均为直角，三条腿归一化重叠的乘积等于直弧绝对重叠 $8/25$。若用实际零点目录选壳或制备，[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出目录中非平凡零点的位置。
+
 ## 哪些对称性恰在直角处出现？ {#ou-native-projective-orthogonal-jump}
 
 `ARGUED` 对两条有次序的无向输入直线，夹角恰好变为直角时，观测能识别的有理旋转可以改变。取 $A=(1,-1,1)$、$B_t=(1,-1,-2)+tA$，其中 $t$ 为有理数。每个 $t\ne0$ 时，两直线唯一的非恒等稳定子是绕 $(1,1,0)$ 的原生半转，故读数能判定未知有理旋转是否原生。到 $t=0$ 两线垂直，绕两条输入轴的半转都保持原读数，其原始旋子平方范数分别为三和六。同一个恒等读数此时也能由非原生旋转产生。另取 $A=(1,-1,0)$、$B_t=(1,1,-2)+tA$，公共法线的平方范数为三，属于禁止情形。每个 $t\ne0$ 都能区分原生群中的全部旋转，而在直角处，绕 $A$ 的原生半转造成精确重合。 [无向直线的稳定子计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
+
 ## 一个旋转可以多接近只改变一个输入的符号？ {#ou-native-projective-mixed-sign-tolerance}
 
 `ARGUED` 符号歧义出现时的最小角容差也能求出。选有向单位代表 $a,b$，使 $0<\theta=\angle(a,b)<\pi/2$，并给其平面定向，使从 $a$ 到 $b$ 的短转动是逆时针的。在 $SO(3,\mathbb R)$ 上极小化 $Ra$ 与 $a$ 的夹角和 $Rb$ 与 $-b$ 的夹角中的较大者。两条读数的最大角误差最小值为 $\pi/2-\theta$。两个输入之间的角距离和两个带符号目标之间的角距离相差该值的两倍。在输入平面中，取 $a$ 与 $b$ 顺时针垂线的角平分线作轴，绕它半转即可达到此界。对有理输入轴，有理旋转达到此实数最小值的充要条件是 $\sin\theta$ 为有理数。其余情形下，有理旋转的稠密性给出相同的下确界，唯一的实最优旋转为无理旋转。[稳定子与混合符号的最小误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
+
 ## 两个有向输入的夹角收拢时，精度怎样变化？ {#ou-native-coalescing-input-power}
 
 `ARGUED` 本节及接下来的三节使用同一坐标标架，取 $a=e_1$、$b=(\cos\beta)e_1+(\sin\beta)e_2$。候选旋转 $Q$ 的高度 $h$ 是其本原整数四元数代表的欧氏范数，代表元相差整体符号。给定目标旋转 $R$，两轴的误差取 $\max(\|Qa-Ra\|_2,\|Qb-Rb\|_2)$。固定 $R$，令夹角 $\beta$ 随原生高度预算 $H$ 改变。固定 $\sigma\ge0$，若夹角为 $H^{-\sigma}$ 弧度，则对 Haar 测度下几乎所有目标，在每个充分大的预算上，两条读数的最佳共同弦误差都满足
@@ -88,6 +94,7 @@ $$
              H^{-\min(2,(4+\sigma)/3)+o(1)}.
 $$
 固定正交输入保留完整标架的精度，误差幂次为 $4/3$。夹角取 $H^{-1}$ 时幂次为 $5/3$，夹角减至 $H^{-2}$ 或更小时，幂次达到单轴的 $2$。固定 $0<\beta\le\pi/2$ 时，双轴最大弦误差与完整标架算子弦误差之比的精确下界为 $\sin(\beta/2)$。处理变化的夹角时，证明用一个复行列式和一个实行列式控制成对近邻整旋子的数目，再用素数范数的旋转控制未覆盖的 Haar 测度。[误差幂次](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332411438) · [角度体积与畸变](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332247965)
+
 ## 黎曼猜想给出的斜率包络需要多精确的角向读数？ {#ou-native-rh-gram-precision}
 
 `MODEL / ARGUED` 沿用[第 15.5.1 节的算术射线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)。应用[经典 RH 的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，切比雪夫估计和有理近似误差给出 $|u_n-n|\le E_n=(7/8)\sqrt n\log^2 n+2$。该界用于 $n\ge5000$，而充分大的 $n$ 满足 $E_n\le n/2$。先考察独立的测量模型，其中 $n\ge2$ 已知，未知斜率 $u$ 满足 $|u-n|\le E$、$0<E\le n/2$。两条射线的有符号正弦与平方 Gram 读数为
@@ -100,6 +107,7 @@ $$
 若只测得误差至多为 $\delta$ 的 $D_n$，并保留一个无误的符号位，则裁剪、开方再求逆，最坏误差与 $\min(E,n^2\sqrt\delta)$ 同阶。下界取同为正号的 $u=n+d,n+2d$，其中 $d$ 为该量的足够小常数倍。二者的平方读数差至多为 $O(d^2/n^4)$，可落到同一测量值。若擦去符号位，区间内可以选出 $S_n$ 读数互为相反数的两个斜率，间隔与 $E$ 同阶，且精确平方读数相同。
 
 代入 $E_n$，使最坏反演误差比黎曼猜想给出的斜率包络低一个渐近阶，平方读数绝对误差须为 $o(n^{-3}\log^4 n)$，有符号正弦误差须为 $o(n^{-3/2}\log^2 n)$。这里的误差下界适用于包络内的未知斜率测量。算术序列 $u_n$ 由最小公倍数的有理近似定义。[Gram 投影精度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7352077149)
+
 ### 固定有理参考 $(1,1)$ 能保留多少精度？ {#ou-native-rh-separated-gram}
 
 `ARGUED`。沿用上文由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)导出的算术斜率包络。记 $L=n-E_n$、$U=n+E_n$。当 $n$ 充分大时，$L\ge n/2\ge\sqrt3$。相对固定有理射线 $(1,1)$，平方 Gram 读数为
@@ -114,6 +122,7 @@ $$
 D(U)-D(V)=G(h)\cos(\arctan(1/V)+\arctan(1/U)).
 $$
 由于 $U,V\ge n/2$，余弦因子至少为 $\cos(4/n)$。对不受限参考和有限参考分别应用精确的端点差判据，再用 $G$ 的凸性与 $G(0)=0$，可知固定射线的极小极大误差介于不受限误差与其 $\sec(4/n)=1+O(n^{-2})$ 倍之间。此界包括误差达到包络半径的情况。要把斜率恢复到 $o(E_n)$，需要 $\delta=o(n^{-3/2}\log^2 n)$。 [《OMEGA MATH》的精确散度界](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#ou-projective-spread-finite-reference-library)
+
 ### 有理参考能否校准共同的未知增益与偏置？ {#ou-native-rh-gram-gain-offset}
 
 `MODEL / ARGUED`。沿用 $n\ge2$ 及 $0<E\le n/2$ 时的斜率包络 $[n-E,n+E]$，令 $A=\arctan u$。方位为 $\theta$ 的参考给出 $y_\theta=B+g\sin^2(A-\theta)$，其中固定的 $B\in\mathbb R$ 和 $g\ge g_*>0$ 均未知。每个读数的绝对误差至多为 $\delta$。三个固定有理参考给出斜率极小极大误差，其量级为
@@ -136,6 +145,7 @@ $$
 $2\arctan u$ 的角区间长度小于 $\pi$，所以该差至多有一个零点。斜率区间有一个长度至少为 $E$ 的子区间，其内部差值非零且同号。在该内部取相距至少为 $E/2$ 的两个斜率。取同号的共用第二读数，模至少为二者差值模的较大者乘 $g_*$。各斜率的增益取该第二读数除以 $d_2(u)-d_1(u)$，再设 $B=-g d_1(u)$。所得两组读数完全相同，且两增益都满足先验。
 
 对临界线输入所给的算术包络 $E=E_n$，若 $\delta/g_*=o(n^{-3/2}\log^2 n)$，三个经此校准的有理参考可将斜率恢复到 $o(E_n)$。这里使用射影射线的平方 Gram 读数。
+
 ### 三个聚拢的有理参考能否达到全角度的精度？ {#ou-native-rh-gram-clustered-references}
 
 `MODEL / ARGUED`。沿用共同未知增益与偏置的模型，其中正整数 $n\ge5$，$0<E\le n/2$，$g_*>0$，每次读数的绝对误差至多为 $\delta\ge0$。考察两条斜率 $u,v$，写 $t(u)=\arctan(1/u)$，$p(t)=(-\cos2t,\sin2t)$ 和 $q_\theta=(\cos2\theta,\sin2\theta)$。两组理想读数之差为 $C-\mathbf d\cdot q_\theta/2$，其中 $\mathbf d=g p(t(u))-g' p(t(v))$，而两个偏置之差可令 $C$ 任取实数。在全角度上，对 $C$ 取最小后的最大差是 $\|\mathbf d\|_2/2$。再在 $g,g'\ge g_*$ 上取最小，得到 $g_*|\sin(t(u)-t(v))|$，因为
@@ -149,9 +159,11 @@ $$
 写 $r=q_{\theta_0}$。两个靠近 $r$ 的双角方向与 $-r$ 相减，分别给出 $2\cos\omega$ 倍的两个单位向量，其方向相对 $r$ 为 $\pm\omega$。对 $t=t(u)>t'=t(v)$，令 $m=(t+t')/2$、$\Delta=t-t'$。单位向量 $p'(m)/2$ 相对 $r$ 偏转 $-2(m-t_0)$，因此夹在这两个单位向量之间。沿 $r$ 的坐标给出一个非负线性组合，其两个系数之和至多为 $\sec\omega$。于是三参考的双角读数极差至少为 $2\cos^2\omega$ 倍的 $\mathbf d\cdot p'(m)/2$。这个投影恰为 $(g+g')\sin\Delta$，与增益之差无关。优化共同常数 $C$ 后，最大读数差为双角读数极差的四分之一。因此两斜率的三参考最小差至少为 $g_*\cos^2\omega\sin\Delta$。
 
 设 $U=n+E$，$G(h)=g_*\sin(\arctan U-\arctan(U-h))$。在斜率差固定为 $h$ 的所有候选配对中，全角度读数差的最小值为 $G(h)$，对应包络上端。令 $h_*$ 为满足 $G(h)\le2\delta$ 的最大 $h\in[0,2E]$。这对斜率可以在每个参考上给出相同的中点读数，因而任意自适应策略的最坏误差至少为 $h_*/2$。反过来，与任一组三参考含噪读数相容的斜率，其直径至多 $h_*\sec^2\omega$。这是因为 $G$ 在包络内递增且凸，$G(0)=0$，未饱和时 $G(h_*)=2\delta$。凸性可由 $V=U-h$ 及 $\Delta=\arctan U-\arctan V$ 时 $G''(h)=g_*(2V\cos\Delta-\sin\Delta)/(1+V^2)^2>0$ 直接检验。取相容斜率上下确界的中点，最坏误差至多为 $\min\{E,h_*\sec^2\omega/2\}$。由于 $\omega\le3a=O(E/n^2)$，相对因子至多为 $1+O(E^2/n^4)$。若 $2\delta\ge G(2E)$，两端斜率给出共同读数，最坏误差恰为 $E$。
+
 ## 可以异常精确逼近的旋转目标集有多大？ {#ou-native-coalescing-input-dimension}
 
 `ARGUED` 在上面的固定坐标标架中取 $\sigma\ge0$，按通常的旋转角度量计算 Hausdorff 维数。对每个候选旋转按它自己的高度 $h$ 取夹角 $h^{-\sigma}$，要求两输入的最大弦误差无穷多次小于 $h^{-\tau}$，其中 $\tau>0$。令 $v=\max(0,\tau-\sigma)$，则目标集的 Hausdorff 维数为 $\min(3,4/v,1+(4-v)/\tau)$，约定 $4/0=+\infty$。原生旋转与全部有理旋转给出相同的维数。局部看，第一条轴的读数提供两个宽度为 $h^{-\tau}$ 量级的坐标，剩余旋转相位给出第三个坐标，其宽度的幂次为 $h^{-v}$。[维数与矩形质量转移](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
+
 ## 在反平方临界开角处，两种精度怎样区分？ {#ou-native-critical-opening-log-laws}
 
 `ARGUED` 当夹角按高度的平方反比收拢时，同一预算内的典型误差与目标在无穷多个高度能达到的误差有各自的对数阈值。取 $\beta(h)=h^{-2}(\log h)^b$，原生群记 $\delta=1/2$，全部有理旋转记 $\delta=0$。若对每个候选按它自己的高度 $h$ 选择夹角，则对 Haar 测度下几乎所有目标，两条有向读数无穷多次达到最大弦误差 $<h^{-2}(\log h)^{-a}$ 的充要条件是
@@ -159,18 +171,23 @@ $$
  a\le\min\left(\frac{1-\delta}{2},\frac{1-\delta-b}{3}\right).
 $$
 若两条轴按最终预算 $H$ 固定，再选取高度不超过 $H$ 的全部候选，则最佳误差的任一固定分位数（分位概率介于零与一之间）都与 $H^{-2}(\log H)^g$ 同阶，其中 $g=\max(\delta/2,(\delta+b)/3)$。特别地，在夹角 $h^{-2}$ 下，无穷次命中的端点对原生旋转是 $a=1/6$，对全部有理旋转是 $a=1/3$。在同一给定预算内，两者的分位数中 $\log H$ 的幂次分别为 $1/4$ 和零。[临界夹角的对数阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332523828)
+
 ## 达到临界开角前，怎样用对数幂区分两类门？ {#ou-native-slow-opening-log-law}
 
 `ARGUED` 固定 $0\le\sigma<2$，在每个候选自身的原始旋子高度 $h$ 取开角 $h^{-\sigma}$。对 Haar 几乎处处的目标旋转，双轴最大弦误差小于 $h^{-(4+\sigma)/3}(\log h)^{-a}$ 的候选有无穷多个，原生门恰需 $a\le1/6$，全部有理旋转恰需 $a\le1/3$。在同一预算 $H$ 和同一目标下，两组候选统一采用开角 $H^{-\sigma}$，则原生与全有理最佳误差比的对数除以 $\log\log H$ 依概率趋于 $1/6$。 [收拢双轴的对数律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332564496)
+
 ## Dirichlet 零点定位怎样选出指定同余类中的原生素数壳？ {#ou-native-grh-progression-shell}
 
 `ARGUED` 仓库中已验证的 Dirichlet 零点位置结论可用于在指定算术级数中选取旋子素数壳。令 $X=3H^2/4,\ Y=H^2/4$。取四的倍数 $q$ 和其中满足 $a\equiv1\bmod4$ 的既约剩余类。若 $X\ge(23\varphi(q)\log q)^2,\ Y\ge\varphi(q)(\log X+8)\sqrt X$，则由 Dudek、Grenié 和 Molteni 的短区间定理，该类中存在 $H^2/2<p<H^2$ 的素数。该壳由欧氏高度为 $\sqrt p$ 的本原整数旋子构成。其 $4(p+1)$ 个原生旋转将第一坐标向量 $e_1$ 映到恰好 $2p$ 个不同的有向读数。例如 $H=1000,q=20,a=1$ 可取 $p=500041$，得到 $2000168$ 个旋转、$1000082$ 个方向。 钉版官方 Mathlib 后端对 `LFunction_eq_zero_re_of_isPrimitive` 记录的公理为 `Classical.choice`、`Quot.sound` 和 `propext`。该声明覆盖每个正导子的本原特征，断定实部严格介于零与一的零点位于临界线上。 [钉版 Lean 定理](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L26) · [公理记录](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [短区间定理](https://arxiv.org/abs/1606.08616)
+
 ## 选定的素数壳可以达到怎样的双轴精度？ {#ou-native-prime-shell-two-readings}
 
 `ARGUED` 若两条有向输入轴的夹角为 $\beta\in[0,\pi/2]$，则按 $SO(3)$ 上的 Haar 概率抽取目标，只在这一个壳上选取最佳旋转。对每个固定分位概率 $u\in(0,1)$，两条读数的最大弦误差的 $u$ 分位数都与 $\max(p^{-1/2},(\sin\beta/p)^{1/3})$ 同阶。短区间定理给出可用的素数壳，对归一化的壳 Hecke 算子使用 Parzanchevski–Sarnak 的 Ramanujan 估计，结合双读数球的体积即可控制角覆盖。[Hecke 算子的归一化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331965057)所引用的 Lean 结果给出所有导子下本原 Dirichlet 特征在临界带中的零点位置；选壳与角精度估计使用已发表的解析定理。[同余类条件、壳与误差分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
+
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
 两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
+
 ## 隐藏原生标架后，还能分辨哪些换序效应？ {#ou-native-orbit-circle}
 
 `MODEL / ARGUED` 取两腿总长 $L=\pi/2$。在此标定下，两种次序的单位端点为 $Q_\epsilon(s)=(\sin s,1-\cos s,1+\cos s,\epsilon\sin s)/2$，其中 $0\le s\le\pi$，$\epsilon=\pm1$。 允许观察者使用原生门生成的 288 个标架变换。对于两条标定端点弧 $Q_\epsilon(s)$，其中次序 $\epsilon=\pm1$、$0\le s\le\pi$，取 $y=\epsilon\cos(2s)$，并将坐标区间的 $-1$ 与 $1$ 认同，就能给每条原生轨道唯一编号。按时间次序施加门址 $1,55$，可在正序路线上把 $s$ 与 $\pi-s$ 认同。对 $0\le s\le\pi/2$，门址 $5$ 把正序的 $s$ 送到反序的 $\pi/2-s$。这个四分之一周区间的两个端点都是 Hurwitz 单位，属于同一轨道。在区间内部，Hurwitz 不变六次矩确定 $|y|$，短根线性形式之积 $D$ 确定非零 $y$ 的符号。所得拓扑圆上的每个点恰代表一条原生轨道。[轨道分类与门字恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321234357)
@@ -182,6 +199,7 @@ $$
 给定单位参考 $p$，一次射线测量命中的概率是 $\langle p,q\rangle^2$。重复测量使用同一单位端点 $q$ 的独立副本，始终保留同一个独立均匀抽取的原生标架。给定端点与标架，每次所选参考确定当前读数的命中概率，试验使用独立随机数。 最少需要联合使用六次观测的结果，才能区分两种制备的读数分布。短根乘积的坐标次数为十二。次数低于十二的标量原生不变多项式，在二十四胞体的全部对称下均保持不变，其中有一个标架变换可在相同角度把正序端点送到反序。因此，前五次观测的所有二元序列在两种制备下均同分布。即使允许根据先前读数改变单位参考，最优六次试验仍可重复使用同一个校准种子，仅保留命中次数的奇偶位。对于同一零点律，其总变差在 $(0.00001850088309121661189897464,0.00001850088309121661189897465)$。取 $0$ 与 $z^3-12z^2+36z-24$ 的三个根，各自除以十二后取带符号平方根，再撤销把 $D$ 化为范德蒙德乘积的正交坐标变换，即得最优种子。[六次观测的阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320973759) · [最优校准与命中奇偶位](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321197177) · [六测最优值复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b8bff4bbc57952c8edc73dfb745ca44b12835772/experiments/ch39-omega-research/replay/native-axis-order/native-optimal-parity.py)
 
 观测剩余次序差异所需的精度来自弧的接触方式。在轨道坐标区间认同的端点，依时间次序施加门址 $1,65$，两条符号分支的切向会对齐。同一相位 $s$ 下，两旋子的距离变为 $1-\cos s$。即使另外优化对侧分支的相位，距离仍按 $s^2$ 缩小。在完整正零点钟下，最优 $n$ 次观测总变差距离轨道总变差的差额因而是 $n^{-1/4}$ 量级。下界允许依据前次读数选择任意单位参考，上界仅用原生 Hurwitz 射线作层析重构。[二阶接触、统计界与门字核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321434780) · [切向对齐复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b8bff4bbc57952c8edc73dfb745ca44b12835772/experiments/ch39-omega-research/replay/native-axis-order/native-orbit-contact.py)
+
 ## 投影到原生轨道圆以后，还能读出哪些谱信息？ {#ou-native-orbit-spectrum}
 
 `ARGUED / CERT` 令 $x=A/\gamma$ 为钟速率与正频率之比。圆上一点的坐标是 $y=\epsilon\cos(2s)$，区间两端认同。对每个有限正速率，折叠角均有密度，故粘合点的概率为零，混合后亦然。在此点给奇数阶切比雪夫多项式指定任意值，都得到同一总体均值。它的偶数阶切比雪夫矩满足 $\mathbb E T_{2k}(y)=\mathbb E[x^2/(x^2+16k^2)]$，可确定 $x$ 在 $(0,\infty)$ 上的完整分布。即使根据已实现的折叠角度选择次序 $\epsilon$，这一恢复仍然成立。对于按逆平方加权的正零点律，取 $A=(\sum_i\gamma_i^{-2})^{-1/2}$，以 $m_\gamma$ 表示解析重数。原子 $x$ 的质量等于 $m_\gamma x^2$，因此精确总体观测给出归一化零点高度及其整数重数。另给一个独立尺度就能确定绝对高度。若给定频率后角度与次序独立，记 $b(x)=2\Pr(\text{正序}\mid x)-1$，以 $\mu$ 表示速率比的分布。对奇数 $n$，$T_n$ 的矩等于 $x^2/(x^2+4n^2)$ 对 $b(x)\,d\mu(x)$ 的积分。全体奇数阶矩合起来确定几乎每个频率上的正序概率。[变换唯一性、尺度与 xi 核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321670163) · [谱矩与有限反例复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b8bff4bbc57952c8edc73dfb745ca44b12835772/experiments/ch39-omega-research/replay/native-axis-order/orbit-spectrum-identification.py)
@@ -189,20 +207,25 @@ $$
 给定全体正偶数阶或全体正奇数阶的子列，可在右半平面作变换 $H_\lambda(z)=\int x^2z/(x^2+z^2)\,d\lambda(x)$ 来证明唯一性。对有限正测度有 $\operatorname{Re}H_\lambda\ge0$。若两个这样的测度在相应子列上的读数相同，则两者的有界 Cayley 变换在该子列的 $z=2n$ 处相同。映到单位圆盘后，因 $\sum_n 2/(2n+1)$ 发散，这些采样点违反 Blaschke 条件。因此变换在整个右半平面相同，再由 Stieltjes 变换的唯一性恢复测度。对奇数阶数据，将同一论证用于带符号差测度的正部和负部。逆平方零点律的二阶和四阶谐波分别为 $0.00430692514294113707\ldots$ 和 $0.00108516108685975824\ldots$。有限多个读数可以在支撑不交的两种速率律上精确相同。第一种在 $x=2,4$ 处取概率 $119/151,32/151$，第二种在 $x=1,3$ 处取概率 $1547/4832,3285/4832$。二阶、四阶谐波逐项相同，而六阶谐波相差的绝对值为 $4032/13771955$。
 
 允许次序依赖角度时，同一轨道律可以对应相距很远的正序概率。令 $f$ 为直达制备在坐标 $t=\arccos y$ 上的密度，记 $f^R(t)=f(\pi-t)$，以 $g$ 表示观测密度。若 $g+g^R=f+f^R$，可实现的正序先验恰是 $[\operatorname{TV}(g,f^R),\,1-\operatorname{TV}(g,f)]$。写出分给正序的质量密度 $h$，就可将其夹在 $(g-f^R)_+$ 与 $\min(f,g)$ 之间，两个端值都满足 $g=h+f^R-h^R$。在实际正零点律上，独立公平选序产生的精确报告也可由约 $0.01029687$ 到 $0.98970313$ 之间的任一正序先验实现。[正序先验的精确可辨区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321677558)
+
 ## 单个素数壳会错过哪些目标旋转？ {#ou-native-prime-shell-radial-gap}
 
 `MODEL / ARGUED` 固定模四余一的素数 $p$，取所有平方范数为 $p$ 的整数四元数代表的旋转，相差整体符号的计作同一旋转。对目标旋转 $T$ 和夹角为 $\beta$ 的两根有向单位输入轴，用一个壳上旋转同时逼近两个目标像，记两根轴上较大弦误差的最小值为 $D$。令 $m=\lfloor\sqrt p\rfloor$，取 $a_j=2\arccos((m-j)/\sqrt p)$，其中 $j=0,1$。整数旋子的标量坐标只能取整数，所以壳上的旋转角避开整个区间 $(a_0,a_1)$。取这个区间的中间一半，按 Haar 测度均匀抽取的目标落入该环带的概率与 $p^{-3/4}$ 同阶。用夹角 $0<\beta\le\pi/2$ 的两根有向轴观测，每个这样的目标都有至少 $2\sin((a_1-a_0)/8)\sin(\beta/2)$ 的最大弦长误差。固定开角时，这个下界与 $p^{-1/4}$ 同阶，误差中位数则与 $p^{-1/3}$ 同阶。取 $p=500041$ 和两根正交轴，环带的概率为 $0.0000350055\ldots$，显式误差下界为 $0.01311258\ldots$。[径向空隙与 Haar 测度](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332930104)
+
 ## 哪些误差矩能测出径向空隙？ {#ou-native-prime-shell-error-moments}
 
 `MODEL / ARGUED` 固定 $0<\beta\le\pi/2$，按 Haar 测度均匀抽取目标旋转。单壳方差和双轴误差球体积给出 $\Pr(D>r)\ll_\beta\min(1,1/(pr^3))$，其中 $0<r\le1/4$。积分 $kr^{k-1}\Pr(D>r)$，再用中位数下界，可得 $0<k<3$ 时 $\mathbf E D^k\asymp_{\beta,k}p^{-k/3}$。当 $k>9$ 时，仅用径向空隙就有 $\mathbf E(p^{1/3}D)^k\gg_{\beta,k}p^{(k-9)/12}$。缩放误差的中位数有界，其高阶矩却发散。这些估计仍给不出 $3\le k\le9$ 时各阶矩的准确量级。 [径向空隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332930104) · [单壳方差与分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
+
 ## 两个素数门依次作用后，能从终点读出顺序吗？ {#ou-native-prime-step-endpoint-law}
 
 `MODEL / ARGUED` 对本实验用到的正整数 $n$，令 $\mu_n$ 是平方范数为 $n$ 的原始整数四元数所代表的旋转上的均匀分布，相反符号计作同一旋转。每一步独立抽取。取两个不同的模四余一素数 $p,\ell$，两种顺序的终点分布都是 $\mu_{p\ell}$。若在同一素数壳上抽两次，则 $\mu_p*\mu_p=(\mu_1+p\mu_{p^2})/(p+1)$。平方范数为 $p\ell$ 或 $p^2$ 的原始乘积模 $p$ 后秩为一，其核线决定四个可能的范数 $p$ 的右旋转因子，每个右因子唯一确定左因子。两枚范数 $p$ 的旋子若相乘得到非原始乘积，它等于 $p$ 乘一个单位。四个单位旋转各有 $4(p+1)$ 种有序分解。固定具体的一对门，交换顺序可以改变第一轴读数。将旋子 $(1,2,0,0)$ 与 $(2,0,3,0)$ 依次相乘，两种顺序所得第一轴的既约分母分别为 $65$ 和 $13$。 [右因子与卷积分布](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881)
+
 ## 一根有向轴可以区分一步和两步吗？ {#ou-native-prime-step-hopf-decision}
 
 `MODEL / ARGUED` 取相等先验概率，比较从 $\mu_p$ 抽一步与独立抽两步。完整终点确定其原始旋子高度，因此可以零误判地区分两种实验。两根不平行的精确有向输入轴就足以还原完整终点。若只观测精确方向 $Re_1$，取其三个坐标的最小公共正分母。一步后分母 $1,p,p^2$ 处的概率依次为 $(2,p-1,0)/(p+1)$，两步后为 $(p+3,2(p-1),p(p-1))/(p+1)^2$。固定一个有正概率的分母，各可达方向等概率。最优判别在分母为 $p^2$ 时判两步，其余判一步，误判率为 $(3p+1)/(2(p+1)^2)$。 [高斯提升与分母计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331753427)
 
 `CERT` 在 $p=5$ 时，误判率为 $2/9$。遍历全部 $24^2$ 个有序旋转对，得到四个单位终点各 24 次，120 个原始范数 25 终点各四次。取素数 5 与 13，两种顺序均得到 336 个范数 65 终点各四次，并给出 130 个有向第一轴读数。 [精确端点计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881)
+
 ### 只看次序能分辨一次正交和两次正交吗？ {#ou-marked-ray-rank-depth}
 
 `ARGUED` 另作一个平面模型的比较。取六个素数 $p=2,3,5,7,11,13$ 的 $\cos(\gamma\log p)$ 符号所选的高斯极小射线，并标记这条射线。在高度 $n$ 以内的正零点中按重数等权、独立、有放回抽取 $k$ 次。以相等的先验概率选择一个共同步数，对每条标记射线施行一次或两次 $J(x,y)=(-y,x)$。对每次抽到的纵坐标 $\gamma$，在两个可能的步数下均相对于该次抽样的同一条射线 $(1,2\gamma)$ 测量展开度。两步后的标量展开度为 $S$，一步后为 $1-S$。保留抽样编号和读数的完整次序，包含并列。若比较精确读数，两种步数的次序分布的总变差距离是 $O(k^2/n)$。高度 125 以上的展开度决定纵坐标。到高度 $n$，每个这样高度附近的单位区间含 $O(\log(2+n))$ 个零点，低处的目录只增加固定个数。除以 $N(n)\sim n\log n/(2\pi)$，每个原子的质量至多 $O(1/n)$。对成对并列取并界即可，因为给定所有读数互异，两种步数下的每个排列都等可能。[标记射线与纵坐标反演](ch03-s04-s16-individual-gate-word-frequencies.md#ou-gate-selected-projective-spread)
@@ -214,6 +237,7 @@ $$
 另一种仪器只报告带抽样编号的精确展开度完整弱序（含并列），并逐次附上二值标签 $f(W)$，由**同一次零点取样**的六位门字计算。固定 $k\ge1$，在所有确定性二值标签中，最优极限成功率是 $1-2^{-k}$。设标为一的极限比例为 $p$，则所有标签相同的极限概率为 $p^k+(1-p)^k$。给定它们都等于某个极限概率为正的标签，抽样仍然独立同分布，最大原子质量趋零，次序在两种步数下的总变差随之趋零。仅这类事件就使极限误判率至少为 $[p^k+(1-p)^k]/2\ge2^{-k}$。门字的汉明重量奇偶达到等号。在高零点段，取补前每个偶数组展开度都小于每个奇数组展开度。样本中各有一例，比较它们的方向便能确定步数。两类奇偶的极限质量各占一半。
 
 抽取两次，奇偶标签的成功率趋于 $3/4$。选择某一个指定素数的符号作为标签时，成功率趋于 $33/64$。枚举其余五位，给定正、负标签时，三组依次占 $u=(16,15,1)/32$、$v=(16,11,5)/32$。若同组，两次抽样的高度除以 $n$ 后趋于两个独立均匀变量，且该组展开度在高零点段随高度严格单调。因此在两步且两标签相异的条件下，正标签读数小于负标签读数的极限概率，比正标签读数大于负标签读数的极限概率高 $\sum_{i<j}(u_i v_j-u_j v_i)=1/16$。异标签的概率趋于 $1/2$，得到总变差 $1/32$。若用仪器实现任一标签，须建立被测射线与其自身六符号门字之间的对应。[同次零点标签与最优奇偶界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7346427583)
+
 ### 一位带噪标签怎样区分两种正交深度？ {#ou-marked-ray-noisy-parity}
 
 `MODEL / ARGUED` 在[标记射线的秩实验](#ou-marked-ray-rank-depth)中，保留带样本编号的完整次序，再保留每次抽样自身六个素数符号的一位标签。每位按已知概率 $0\le\eta\le1/2$ 独立翻转，翻转与抽样和共同深度独立。先固定样本数 $k$，令零点截高趋于无穷。深度二下，按散布从小到大排列的三组分别包含 32、26、6 个等概率符号词。在高零点段，每组的散布只由高度决定，且严格单调。散布从小到大排序时，含 32 个词的偶数组按高度降序排列，两个奇数组按高度升序排列。在极限中，给定组别后，归一化高度服从连续分布且与符号词独立。因此给定排序后的组别序列，各秩上的标签相互独立。以奇偶为标签时，深度二的有序干净位形如 $0^m1^{k-m}$，其中 $m\sim\mathrm{Bin}(k,1/2)$。深度一将次序反转。[带噪秩模型与奇偶误差界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360273518)
@@ -233,6 +257,7 @@ $$
 存在同一个整数 $K$，使每个 $k\ge K$、每个 $0\le\eta<1/2$ 都只有奇偶及其补码使误判率最小。接近零噪声时，各备选在干净数据上的误判率有统一下界。接近半噪声时写 $\lambda=1-2\eta$，按 $\lambda\sqrt k$ 趋于零、有限正数或无穷分类。三种情形中，只有奇偶及其补码使正序与倒序标记概率之差的平方积分最大。内部噪声率的指数间隙覆盖其余子列。[统一样本数阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363489411)
 
 `OPEN` 明确给出一个可用的 $K$、确定最小的 $K$，以及完成 $13\le k<K$ 的全范围比较，仍是开放问题。
+
 ## 长程素数游走的终点还可以区分哪些步数？ {#ou-native-prime-walk-parity}
 
 `MODEL / ARGUED` 从恒等旋转出发，每一步独立地按素数壳上的均匀分布 $\mu_p$ 抽门。观测者知道 $p$、抽门分布、$k\ge1$ 和固定的步数差 $h\ge1$，以相等先验比较走了 $k$ 步和走了 $k+h$ 步两种假设。完整旋转确定步数的奇偶性。若 $h$ 为奇数，精确完整终点对每个 $k$ 都可零误判地区分两种假设。只观察精确的有向坐标轴 $Re_1$ 时，最优误判率在 $k\to\infty$ 时趋于 $2p/(p+1)^2$。若 $h$ 为偶数，任一观测的最优误判率均趋于 $1/2$。原始旋子平方高度的素数指数在零处必上升，其他位置以上升概率 $p/(p+1)$ 和下降概率 $1/(p+1)$ 移动。只读坐标轴时，提升到旋子所含的一部分 $p$ 因子会从分母中消失。在高壳上，分母丢失奇数个 $p$ 因子的概率趋于 $2p/(p+1)^2$。取 $p=5,h=1$，单轴误判率从 $k=1$ 时的 $2/9$ 趋于 $5/18$。 [径向游走与终点判别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333249433)
@@ -962,39 +987,3 @@ S(X)=\sum_{n\ge1}a(n)e^{-n/X}
 $$
 
 要在不知道 $C_5$ 时读出较小的一项，可取 $E(X)=S(2X)-2S(X)$。此时 $E(X)/X^{1/3}$ 趋于正常数 $(2^{1/3}-2)B_5$，而 $E(2X)/E(X)$ 趋于 $2^{1/3}$。减去所列两项后，误差不能是 $O(X^{1/4})$。每个非实 zeta 零点 $\rho$ 都使 Mellin 变换在 $\rho/2$ 处具有至少二阶的极点。这些结论适用于指数加权的高度计数。最优首败辨别距离的相应修正项仍待解决。[硬截断的高度计数](#ou-hurwitz-height-cap) · [Euler 因子、留数与四次根误差的障碍](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-heat-proof)
-
-## 两条轴都藏起来，怎样标定交换次序的差异？ {#short-arc-hidden-axis-reference}
-
-<a id="short-order-inverse-leg-calibrates-order"></a>
-
-`MODEL` 给两段固定旋子 $A,B$ 各标上已知的空间转角 $t_1,t_2\in[0,\pi]$。观察者看不到轴 $n,m$，但能重复实现 $AB$ 和把第二段反走的 $AB^{-1}$。记 $p_+,p_-$ 为这两个操作作用于最大纠缠比特对的一半后，投回原 Bell 态的概率。每种操作都须在各次试验中保持同一对轴。两项读数能标定正走时两种拼接次序的有符号重叠
-
-$$
- r=\tfrac12\operatorname{tr}((AB)^\dagger BA)
-   =p_++p_--\cos t_1\cos t_2 .
-$$
-
-$r$ 对给任一基本旋子换升举符号保持不变。作为通常的量子通道，两种拼接的相对半角是 $\theta=\arccos |r|$。这项标定预测它们能分开多远。要判断一次未知拼接实际取了哪种次序，还需与带次序标签的参照比较。
-
-`ARGUED` 写 $C=\cos(t_1/2)\cos(t_2/2)$，$S=\sin(t_1/2)\sin(t_2/2)$，$d=n\cdot m$。正走与反走的标量部为 $C-Sd,C+Sd$，各自平方即 $p_+,p_-$。交换两段时，两四元数仅在叉积分量上相差 $2S(n\times m)$。两个单位四元数的内积因此为 $1-2S^2(1-d^2)$。消去 $d^2$，再用 $2(C^2+S^2)=1+\cos t_1\cos t_2$，即得上式。
-
-若 $t_1+t_2\le\pi$，正走的标量部 $x$ 落在 $[l,u]=[\cos((t_1+t_2)/2),\cos((t_1-t_2)/2)]\subset[0,1]$，只测正走即可取 $x=\sqrt{p_+}$，从而 $r=1-2(u-x)(x-l)$。跨过这个符号边界，一次读数可能对应两种不同的通道间距。例如 $t_1=t_2=2\pi/3$ 时，$x=1/4$ 与 $x=-1/4$ 都给 $p_+=1/16$，相应 $r$ 却为 $-1/8$ 与 $3/8$。这个例子允许轴在单位球上连续变化。
-
-## 两段越来越短时，至少观察多少次才能分辨次序？ {#short-arc-order-observation-budget}
-
-<a id="short-order-unknown-axis-short-order-budget"></a>
-
-`MODEL` 每段的空间转角均为 $0<t\le\pi/3$，两轴夹角为 $\beta$。在整个实验中，两段门与轴均固定。观察者持有带标签的 $AB$ 参照，另有重复调用的样本，承诺为 $AB$ 或 $BA$。目标是在相同次序时从不误报，在交换次序时漏报概率至多为固定的 $0<\delta<1$。若已知 $|\sin\beta|\ge b>0$，记 $\theta_L=2\arcsin(b\sin^2(t/2))$。设 $k$ 为使用未知样本的次数，则
-
-$$
- k\ge\frac{\arccos\sqrt{\delta}}{\theta_L},
- \qquad
- (k+1)\sin\theta_L\ge\delta^{-1/2}
- \ \Longrightarrow\ \text{存在使用各 }k\text{ 次样本与参照的检验。}
-$$
-
-对固定的 $b,\delta$，两界给出相同的 $t^{-2}$ 次数尺度。若只知道两轴不平行也不反平行，却允许 $|\sin\beta|$ 任意接近零，任何有限次数的无误报检验，其最坏漏报概率的上确界都是 $1$。
-
-`ARGUED` 两种次序的内积为 $1-2\sin^4(t/2)\sin^2\beta$，相对半角 $\theta=2\arcsin(\sin^2(t/2)|\sin\beta|)$ 在所取短弧范围内小于 $\pi/2$。相对门的两个特征值为 $e^{\pm i\theta}$。在任意输入及辅助系统上，将一次 $AB$ 换成 $BA$ 所产生的纯态射线距离 $\arccos|\langle\psi|\phi\rangle|$ 至多为 $\theta$，因为相对门的期望值位于连接两特征值的线段上。把中途读数连同记录一起纯化，从头到尾逐次替换，三角不等式给出最终距离至多 $k\theta$。无误报要求“相同”效应在零假设输出上取值一，故要使另一输出以至多 $\delta$ 通过，距离至少须为 $\arccos\sqrt\delta$。取允许的最小夹角读数 $\theta_L$ 即得下界。给观察者额外提供任何与所选次序无关的标定操作，此论证仍成立。
-
-上界用两个自旋 $k/2$ 系统组成单态，一侧并行送入 $k$ 次参照，另一侧并行送入 $k$ 次样本。相同次序必回返。交换次序时的回返概率等于归一化特征标的平方 $[\sin((k+1)\theta)/((k+1)\sin\theta)]^2$，至多为 $[(k+1)\sin\theta_L]^{-2}$。这里计量的是辨认未知输运次序所需的门调用次数。将观测次数换算成物理钟时，还需给定每次调用的持续时间及并行条件。

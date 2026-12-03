@@ -1,6 +1,7 @@
 # Equal-Time Waist Designs
 
 The two designs refine the intrinsic equal-length construction in the parent chapter. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
+
 ## Meridian and tilted middle-leg comparisons
 
 ### Can the route’s own tangents distinguish the two joins? {#ou-waist-developed-triple-handedness}
