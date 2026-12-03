@@ -54,3 +54,167 @@ $$
 $$
 
 在此加权模型中，实收敛边界 $s_0=-\log u/\log 8$ 为简单极点，留数为 $1/(2\log 8)$。若改读有符号的双端差 $2P_j-1$，其加权级数为 $C/(1+v)$，在 $s_0$ 正则。由显式求和可见，单侧非负的读数如何保住实边界奇点。注意力预算是 §30.10 指定可走路线的模型规则。将这台干涉计数器解释为时间引力或反重力的测量，是另一个实验假设，需要独立的动力学模型和时钟观测。[上游兰道单侧引理](https://github.com/the-omega-institute/trureturing/blob/6563940e9adc0991feeeb939d0c30be88ad67ca5/D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.lean)
+
+## 哪些成对的 Hopf 读数具有共同的有理提升？ {#ou-klein-hopf-octant-lift}
+
+§30.8 已指出，同一 Hopf 方向的两个四元数代表经过克莱因变换，可以得到不同方向。若观察者已知整个原始三角形和八分球时钟份额，能否预知变换后的输运相位？取 §30.8 的克莱因映射和 §30.10 的自旋二分之一回路，约定右手坐标轴 $(e_1,e_2,e_3)=(j,k,i)$。[克莱因变换](https://github.com/the-omega-institute/trureturing-books/blob/9b550f0da68fe89fb7ab467451dfb9ffab09ea6f/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md?plain=1#L323-L337) · [八分球贝里阶梯](https://github.com/the-omega-institute/trureturing-books/blob/9b550f0da68fe89fb7ab467451dfb9ffab09ea6f/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L31-L57)
+
+`ARGUED` 对非零有理四元数 $Q$，令 $H(Q)=QiQ^{-1}$、$J(Q)=\bar Q i$。两项读数为 $u=H(Q)$ 和 $v=H(JQ)=Q^{-1}iQ$。将 $Q$ 乘任意非零有理标量保持两项读数。这样的射影有理升元恰好实现所有满足 $u_z=v_z$ 的有理单位向量对。事实上，给定 $Q=w+ai+bj+ck$，两项的共同高度为 $(w^2+a^2-b^2-c^2)/N(Q)$，其中 $N(Q)=Q\bar Q$。反过来，在非极点的共同高度 $z$ 处，将 $u$ 视为纯四元数，取 $Q_0=i+u$。由 $Q_0i=uQ_0$ 及 $Q_0$ 为纯四元数，两个读数均为 $u$。写 $U=u_x+iu_y$、$V=v_x+iv_y$、$h=V/U$。右乘 $R\in\mathbb Q(i)^\times$ 保持 $H(Q_0)$，并将第二读数的横向分量乘以 $\bar R/R$。当 $h\ne-1$ 时取 $R=1+\bar h$，当 $h=-1$ 时取 $R=i$，即得 $v$。在两极，升元 $1$ 和 $j$ 分别给出北极和南极读数。
+
+若要求**单位有理升元**，在非极点处令 $m=(1+z)/2$。充要条件是 $m(1+\Re h)/2$ 和 $m(1-\Re h)/2$ 同为有理平方，允许零。展开有 $U=2(a-iw)(b+ic)$、$V=2(a+iw)(b+ic)$，且 $a^2+w^2=m$。待检两量分别是 $a^2$ 和 $w^2$。反之，选择有理平方根的符号使 $2aw=m\Im h$，再取 $b+ic=U/[2(a-iw)]$。由此 $b^2+c^2=(1-z)/2$，所得四元数的范数为一。两个平方和带符号的乘积确定 $(a,w)$，只差整体符号。由重构公式，非极点处的单位升元也只差整体符号。[联合提升判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370003049)
+
+`ARGUED` 固定变换后的两个顶点 $e_1,e_2$，将所得枢轴记作正八分球中的 $(x,y,z)$，允许边界。对 $0<z<1$，Gram 行列式为 $\det G=z^2$。将 §30.10.1 对称枢轴的时钟份额 $\kappa_{\rm self}=1-\det G$ 延用到这里的任意单位枢轴。固定高度时，份额均为 $1-z^2$，经过枢轴的弧长仍可变化。由 [@thm-ou-octant-ordered-trace]，正向振幅为 $B=\operatorname{tr}(P_{e_1}P_{(x,y,z)}P_{e_2})=(1+x+y-iz)/4$。从 $P_{e_1}$ 的像中取单位旋量，沿闭路依次作归一化投影。三个八分球方向均为单位向量且两两不反极，由[最短门返回相位公式](lean:D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy) 得单位和乐 $B/|B|$。取其辐角，得到回路 $e_1\to e_2\to(x,y,z)\to e_1$ 的相位为 $-\arctan t$，其中 $t=z/(1+x+y)$。因此，在含有有理起点的固定有理高度上，正有理数 $t$ 能在同一射影 Hopf 纤维施加 $J$ 后实现，当且仅当 $s=z/t-1$ 满足 $2(1-z^2)-s^2=d^2$，其中 $d$ 为有理数且 $s\ge |d|$。解 $x+y=s$、$x^2+y^2=1-z^2$ 即得两个坐标 $(s+d)/2,(s-d)/2$。交换两坐标保持相位。要求单位有理升元时，对每个有序枢轴另用上段判据。
+
+`CERT` 按四元数顺序 $(w,a,b,c)$，固定两端升元 $A=(0,1,1,0)$、$B=(0,1,0,1)$，枢轴取 $Q=(0,2,1,1)$ 与 $Q'=Q(3-i)/2=(1,3,1,2)$。施加 $J$ 前，两次实验的有序 Hopf 方向逐点相同。施加 $J$ 后，两端为 $e_1,e_2$，两枢轴分别为 $(2,2,1)/3$ 与 $(2,14,5)/15$。两者均有 $\det G=1/9$ 和 $\kappa_{\rm self}=8/9$。有序迹分别为 $(7-i)/12$ 与 $(31-5i)/60$。将第二个单位和乐 $B/|B|$ 除以第一个得 $(111-2i)/\sqrt{12325}$。
+
+`ARGUED` 其平方 $(12317-444i)/12325$ 属于 $\mathbb Q(i)$，且异于该域的四个单位根 $\pm1,\pm i$。故相对相位具无限阶，两组实验将各自闭回路重复同样次数，所得相对相位在单位圆上稠密。
+
+`CERT` 重复 174 次时实部小于 $-9999/10000$。[四元数与整数乘方的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7369993029)
+
+`ARGUED` 高度 $1/3$ 的枢轴若有单位升元，则 $w^2+a^2=2/3$。非零有理两平方和在素数 3 处的赋值为偶数，因为清去分母后，$3\mid n^2+k^2$ 必有 $3\mid n,k$。故此枢轴有射影有理升元，而单位归一化需要无理坐标。
+
+`CERT` 另一个例子的**全部升元均有理且范数为一**。取 $A=(-1,1,1,1)/2$、$B=(1,1,1,1)/2$、$Q=(0,7,4,4)/9$ 以及 $Q'=Q(24-7i)/25=(49,168,68,124)/225$。两次实验的原始有序三角形都是 $e_2,e_1,(56,56,17)/81$。施加 $J$ 后，端点为 $e_1,e_2$，两枢轴分别为 $(56,56,17)/81$ 与 $(10696,48328,10625)/50625$。两行列式皆为 $289/6561$，故两次的时钟份额均为 $6272/6561$。相位斜率分别为 $17/193$ 和 $10625/109649$。即使全部升元均为有理单位四元数，原始有序三角形和这个时钟份额仍不足以确定输运相位。[单位升元复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7369993029)
+
+## 从钟读数恢复绕数与旋量符号
+
+<a id="mirror-arc-octant-three-clock-spectral-signs"></a>
+
+**配对零点留下钟差的余弦后，恢复先后顺序最少要读几次正弦？** `MODEL / ARGUED` 取[三轴轮换比钟](appendix-g-octant-gate-area.md#mirror-arc-octant-chair-orbit-clock-offsets)中的一条三点轨道。设三处实值钟的均值 $m$ 已经独立校准。固定一个正零点高度 $\gamma$，每条边的钟差都满足 $|\Delta t|<\pi/\gamma$。读出三个带地址的 $\cos(\gamma(t_j-t_i))$ 后，取反余弦除以 $\gamma$ 就得到三个无向距离 $d_{ij}=|t_j-t_i|$。令 $D_{ij}=d_{ij}^2$，$H=I-\mathbf1\mathbf1^\mathsf T/3$，$x=t-m\mathbf1$。展开 $D_{ij}=x_i^2+x_j^2-2x_ix_j$ 得 $-HDH/2=xx^\mathsf T$。对一条非常值轨道，余弦读数恰好留下 $m\mathbf1+x$ 与 $m\mathbf1-x$ 两组可能的读数。即使补录每个正零点的全部余弦，这两组仍给出相同数据。
+
+选取 $d_{ij}$ 最大的一条边，按预定端点顺序读一次 $\sin(\gamma(t_j-t_i))$。在上述区间内该正弦与钟差同号，两组候选给出相反的非零符号。若所有距离为零，三个钟已经由均值确定。于是有 $K$ 条非常值轨道且各轨道均值已知时，允许看过余弦再指定地址的仪器，在最坏情形恰需 $K$ 次单边符号。每条未查询轨道都能独立反射，给出下界。
+
+若正弦读数的地址必须在测量前固定，要覆盖任意钟场，每条三点轨道就需预留两条不同的边。若该轨道只预留一条边，令它的两端都读 $m-a$、第三点读 $m+2a$，取 $0<3\gamma a<\pi$。反射前后预留边的正弦同为零，全部余弦也相同。任意两条预留边连接三个点，其余弦和正弦符号可恢复两条有向钟差，加上均值即可恢复三个钟。对一帧球面和 Chair44，这给出最坏情形自选地址分别 21、20 次，预定地址分别 42、40 次。这里假定各轨道均值已知，计数只涉及有向相位读数。
+
+<a id="mirror-arc-octant-triplet-clock-wrap-gap"></a>
+
+**比较一条直达边与两段接续边，三个余弦能否检出一次整周回绕？** `MODEL / ARGUED` 在[三点轨道的零点相位实验](#mirror-arc-octant-three-clock-spectral-signs)中，先允许三个钟相位只在圆上给出。沿三角形的三个有向短边取主辐角，令 $d_1,d_2,d_3$ 为三个角的绝对值，均小于 $\pi$。这些数可由三个边余弦取主反余弦读出。相位在圆上闭合，故有向主辐角之和是 $2\pi n$，其中 $n\in\{-1,0,1\}$。记 $L=\max_i d_i$，$T$ 为其余两数之和。若 $n=0$，正负角互抵，$T=L$，包括全零的情形。若 $|n|=1$，三角必须同号，故 $T=2\pi-L$。相应地，$T<\pi$ 表示实值钟差按短边可加，$T>\pi$ 表示短边接续积累了一次整周。每条边取反号会保留余弦并将 $n$ 变号。举例来说，三个角长都为 $2\pi/3$ 时，每条边的余弦都是 $-1/2$，有向主辐角绕行一周后回到初始相位。
+
+若仪器已知每条边都有裕量 $d_i\le\pi-\delta$，其中 $0<\delta\le\pi/3$，则零绕数的 $T\le\pi-\delta$，一次回绕的 $T\ge\pi+\delta$。给每个角长加入绝对值至多 $\epsilon$ 的误差后，取三个实测值中最小两项之和。这个量是三个两两和的最小值，各分量误差至多 $\epsilon$ 时它的变化至多 $2\epsilon$，即使误差改变了大小次序也成立。只要 $\epsilon<\delta/2$，以 $\pi$ 为分界即可判对。
+
+误差半径 $\delta/2$ 可精确达到。分别取三边角长 $(\pi-\delta,(\pi-\delta)/2,(\pi-\delta)/2)$ 与 $(\pi-\delta,(\pi+\delta)/2,(\pi+\delta)/2)$。两组由相应的带符号边依次拼接即可在圆上实现。前一组三边的带符号和为零，后一组同向之和为 $2\pi$，两组都满足裕量条件。逐项取中点给出同一份可观测记录，其对各组的最大误差都是 $\delta/2$。因而在这个误差半径上，任何只读三项角长的规则都可能把两种情形混淆。这里的误差以弧度计，作用在取反余弦之后。
+
+<a id="mirror-arc-octant-three-clock-raw-cosine-gap"></a>
+
+**如果误差加在探测器的原始余弦读数上，多大误差会掩盖一次整周回绕？** `MODEL / ARGUED` 沿用[三条短边的绕数实验](#mirror-arc-octant-triplet-clock-wrap-gap)。每条相位边长至多为 $\pi-\delta$，其中 $0<\delta\le\pi/3$。对三个有地址的余弦分别加入绝对值至多 $\eta$ 的实数误差。在最大分量距离下，零绕数与一次回绕的真实余弦记录之间的最短距离为 $D=\cos\delta-\cos(2\delta)$。每边的误差严格小于 $D/2$ 时，可以保证判对。到达 $D/2$ 时，两个不同绕数可以给出相同读数。
+
+将零绕数的角长排为 $a\le b\le c$，一次回绕的排为 $A\le B\le C$。排序不会增大两个余弦三元组的最大分量距离，因此对排序后数组成立的下界也适用于任何原标签配对。两种角长分别满足 $a+b=c\le\pi-\delta$ 以及 $A+B=2\pi-C\ge\pi+\delta$。于是 $A-a$ 和 $B-b$ 至少一项大于或等于 $\delta$。一次回绕的每个角长 $x$ 均落在 $[2\delta,\pi-\delta]$，因为其余两角之和至多为 $2(\pi-\delta)$。对应项的余弦差至少为
+$$
+\cos(x-\delta)-\cos x
+=2\sin(\delta/2)\sin(x-\delta/2)
+\ \ge\ 2\sin(\delta/2)\sin(3\delta/2)=D.
+$$
+取零绕数组 $(\delta,\pi-2\delta,\pi-\delta)$，一次回绕组 $(2\delta,\pi-\delta,\pi-\delta)$。两组都可由短边在圆上拼接得到。前两个对应余弦的差都恰为 $D$，第三个相同。两份余弦记录逐项取中点，实现半距离处的混淆。
+
+可直接用仪器误差上界判别。将三个实测余弦各加 $\eta$，截入 $[-1,1]$ 后取反余弦，得到每条真实角长的下界。若两个最小下界之和超过 $\pi-\delta$，判为一次回绕。零绕数样本的这项和至多为 $\pi-\delta$。若 $2\eta<D$，一次回绕样本的每个角长下界都严格大于其真值减 $\delta$，故两项之和严格超过 $\pi-\delta$。例如 $\delta=\pi/6$ 时，原始余弦的临界误差为 $(\sqrt3-1)/4$。窄裕量下 $D/2=3\delta^2/4+O(\delta^4)$，同一实验用角度记录时的临界误差则是 $\delta/2$。误差施加在哪个测量量上会改变可辨尺度。
+
+<a id="mirror-arc-octant-lift-error-checkpoints"></a>
+
+**同一空间旋转闭合后，要以多高的精度保存每条边的旋量，才能读出一次绕行？** `MODEL / ARGUED` 将[三个主相位边](#mirror-arc-octant-triplet-clock-wrap-gap)作为绕同一轴 $I$ 的转角，$I^2=-1$。从恒等元沿短边连续提升，转过 $\alpha$ 的单位四元数为 $q(\alpha)=\cos(\alpha/2)+I\sin(\alpha/2)$。若有向主转角之和为 $2\pi n$，则乘积是中心符号 $(-1)^n$。两段提升的乘积与直达短边提升相差的正是这一符号。对空间向量作四元数共轭时两符号给出同一旋转，保留有符号旋量的仪器能读出差别。这里选用共同的连续旋量坐标，并将谱相位解释为绕固定轴的空间转角。 [§30.8 的旋量闭环](https://github.com/the-omega-institute/trureturing-books/blob/971209d083bfbacec979abf4887688076eaea8d2/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [§38.18 的双侧旋子](https://github.com/the-omega-institute/trureturing-books/blob/971209d083bfbacec979abf4887688076eaea8d2/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+现允许各边绕不同轴。设 $k\ge3$ 条有序提升的乘积已知为 $+1$ 或 $-1$，仪器对每条边记录一个单位四元数，误差按单位三球上的弧距 $d(p,q)=\arccos\operatorname{Re}(\bar p q)$ 计。该弧距在左右乘同一个单位四元数时均保持。逐项替换因子并用三角不等式，乘积误差至多为各边误差之和，即使因子互不交换也成立。若每边误差严格小于 $\pi/(2k)$，实测乘积落在真实中心符号的开半球内，取其实部的正负号即可恢复真实符号。
+
+临界值可在同轴子群内达到。第一组把每条边都取为 $1$，第二组把每条边都取为 $\exp(I\pi/k)$，两组乘积为 $+1,-1$。第二组对应的空间转角均为 $2\pi/k<\pi$。若仪器对每条边都返回 $\exp(I\pi/(2k))$，两组均符合每边 $\pi/(2k)$ 的误差上界，任何判别器都可能误判。三边的临界误差因此为旋量弧距 $\pi/6$。若 $r$ 帧中每三条边的空间旋转都独立闭合，逐帧恢复中心符号再相乘，在任意帧数仍只需每边误差严格小于 $\pi/6$。若只知道全部 $3r$ 条边的空间旋转最终闭合，对该较大模型类的统一保证则要求每边误差小于 $\pi/(6r)$。
+
+## 黎曼零点上的绕数与素数钟
+
+<a id="mirror-arc-octant-zero-winding-prime-clock-density"></a>
+
+**在正黎曼零点上逐个比钟，复用同一素数步长会改变整周回绕的频率吗？** `MODEL / ARGUED` 依次使用三个钟位置 $0,a,a+b$，在每个正零点纵坐标 $\gamma$ 记录三条主相位边 $u=\operatorname{Arg}e^{i\gamma a}$、$v=\operatorname{Arg}e^{i\gamma b}$ 与 $\operatorname{Arg}e^{-i\gamma(a+b)}$。每条边长都不超过 $L=\pi-\delta$ 时纳入[短边绕数实验](#mirror-arc-octant-triplet-clock-wrap-gap)，其中 $0<\delta\le\pi/3$。下述密度均以全部正零点为分母，按重数及高度计数。
+
+书中冻结的经典 RH 给出 $\rho=1/2+i\gamma$。对固定的非零整数组合 $\lambda$，取 $X=e^{|\lambda|}>1$，兰道显式公式给出 $\sum_{0<\gamma\le H}X^\rho=O_X(H)$，包括 $X$ 为素数幂时的线性主项。除以 $\sqrt X$ 并在需要时取共轭，得到 $\sum e^{i\lambda\gamma}=O_\lambda(H)$。零点计数满足 $N(H)\sim H\log H/(2\pi)$，故每个非平凡字符的平均趋于零。若 $a=b=\log2$，相位沿对角圆均匀分布。若 $a=\log2,b=\log3$，唯一分解保证 $ka+\ell b\ne0$ 对每个非零整数对成立，Weyl 判据给出整张二维环面上的均匀分布。以下区域的边界测度均为零。 [本书引用的 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [兰道公式及其素数幂项](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+当两步相同，$u=v$，通过裕量检查且绕数为零的条件为 $|u|\le L/2$。通过检查且绕行一周的条件为 $(\pi+\delta)/2\le |u|\le L$。两类在全部零点中的极限频率分别为 $L/(2\pi)$ 和 $(\pi-3\delta)/(2\pi)$。当两步取 $\log2,\log3$，平面上通过检查且绕数为零的区域为 $|u|,|v|,|u+v|\le L$，面积 $3L^2$。一次回绕对应 $[-L,L]^2$ 内 $|u+v|\ge\pi+\delta$ 的两块角三角形，每块直角边长为 $\pi-3\delta$。除以环面面积 $4\pi^2$，得到极限频率 $3L^2/(4\pi^2)$ 和 $(\pi-3\delta)^2/(4\pi^2)$。
+
+取 $\delta=\pi/6$，两步都取 $\log2$ 时一次回绕的极限频率为 $1/4$，改取 $\log2,\log3$ 后为 $1/16$。在 Odlyzko 表的前十万个正零点上，按“零绕数、一次回绕、超出裕量”的顺序，实际计数分别为 $(37997,26501,35502)$ 与 $(48181,7086,44733)$。可将 $\gamma a,\gamma b,-\gamma(a+b)$ 各自折回主区间，先检查 $5\pi/6$ 门限，再将通过的三个角相加除以 $2\pi$ 并取绝对值。表中最近的一条边距离门限超过 $1.3\times10^{-6}$ 弧度，大于表列纵坐标误差乘以最大频率 $\log6$。这个实验比较同一零点取样下两种观察时刻的算术关系。 [零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-zero-winding-fejer-prime-bias"></a>
+
+**把探测窗平滑后，哪两个素数决定绕行读数的首项偏差？** `MODEL / ARGUED` 取[双素数绕行实验](#mirror-arc-octant-zero-winding-prime-clock-density)的 $(a,b)=(\log2,\log3)$ 与 $\delta=\pi/6$。在两个相位增量上独立加入圆周扰动，每项相对归一化圆周测度的密度为 $1+\cos t$。用扰动后的两步重算第三条闭合边。令 $P(u,v)$ 为通过裕量并绕行一周的概率。这里的卷积使用非负且积分为一的一阶 Fejér 核，保留的正负频率只有 $0,\pm1$，其中 $\pm1$ 的乘子均为 $1/2$。环面均值保持为 $1/16$。
+
+令 $L=5\pi/6,h=\pi/2$。正向回绕三角形可以写为 $u=L-x,v=L-y$，其中 $x,y\ge0,\ x+y\le h$。负向三角形是其关于原点的反射。对两三角形上的轴向、同向对角和反向对角余弦积分，分别得到系数
+$$
+c_{10}=c_{01}=c_{11}=c=\frac{\pi/4-(\sqrt3+1)/2}{2\pi^2},
+\qquad c_{1,-1}=d=\frac{1}{2\pi^2}.
+$$
+例如计算 $c_{10}$ 时，取 $\int_{2\delta}^L(u-2\delta)\cos u\,du/(2\pi^2)$。另外两项取 $\int_0^h s\cos(2L-s)\,ds/(2\pi^2)$ 及 $\int_0^h\sin s\,ds/(2\pi^2)$。乘上 Fejér 权重并配对正负频率后，
+$$
+P(u,v)=1/16+c(\cos u+\cos v)+(c/2)\cos(u+v)+(d/2)\cos(u-v).
+$$
+
+设 $E(H)=\sum_{0<\gamma\le H}(P(\gamma a,\gamma b)-1/16)$，按重数计。在本书采用的经典 RH 下，对每个固定 $X>1$，兰道公式给出的 $\sum\cos(\gamma\log X)$ 为 $-H\Lambda(X)/(2\pi\sqrt X)+O_X(\log H)$，其中 $\Lambda(X)$ 仅在整数素数幂上非零。这里四个基数为 $2,3,6,3/2$。后两项没有线性主项，故
+$$
+\frac{2\pi E(H)}H=-c\left(\frac{\log2}{\sqrt2}+\frac{\log3}{\sqrt3}\right)+O\!\left(\frac{\log H}{H}\right).
+$$
+右边常数约 $0.03307452$，为正。用前一实验的同一零点表，将截止高度分别取为第 10000 和第 100000 个纵坐标，直接代入四个余弦得到 $2\pi E(H)/H$ 约 $0.03308021$ 和 $0.03305788$，平滑读数的样本均值约 $0.06770053$ 和 $0.06644183$。这个首项针对上述非负核，与硬门限计数使用的观测量不同。 [兰道显式公式](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf) · [零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-growing-winding-window"></a>
+
+**能否随零点高度不断收窄探测窗，同时保留可计算的素数偏差？** `MODEL / ARGUED` 对[双素数绕行窗](#mirror-arc-octant-zero-winding-fejer-prime-bias)在两个相位坐标上分别作 $K$ 阶 Fejér 卷积。记所得概率为 $P_K$，其平均仍为 $1/16$。取 $L=5\pi/6,h=\pi/2$。由三角形垂直切片积分，硬窗在 $(k,0)$ 及 $(0,k)$ 上的傅里叶系数为
+$$
+c_k=\frac{h\sin(kL)/k+(\cos(kL)-\cos(k\pi/3))/k^2}{2\pi^2},\qquad k\ge1.
+$$
+令 $t_k=-2c_k[(\log2)2^{-k/2}+(\log3)3^{-k/2}]$。任一混合模态的基数取大于一的方向后仍同时含有两个素数的非零指数，因此它的素数幂主项为零。轴上模态的 Fejér 乘子为 $1-k/(K+1)$。故固定 $K$ 时，高度 $H$ 以下的中心化和乘以 $2\pi/H$ 后趋于 $B_K=\sum_{k=1}^K(1-k/(K+1))t_k$。由 $|c_k|\le(h/k+2/k^2)/(2\pi^2)$，令 $K$ 增大得到绝对收敛的 $B=\sum_{k\ge1}t_k\approx0.07569115$。例如 $B_2\approx0.05445503$，$B_8\approx0.06788261$。
+
+高度和阶数可以同时增大。令 $Q=6^K$。每个非平凡模态的基数或其倒数可写成最简正分数 $X=A/J>1$，其中 $A,J\le Q$。它距任一异于自身的整数素数幂至少为 $1/J$，而 $1/\log X\le A/(A-J)\le Q$。Gonek 的一致显式公式将本书 RH 下单个余弦和去除主项后的误差控制为
+$$
+O\!\left(Q\log(2HQ)\log(3Q)\right).
+$$
+具体地，公式中的三个因子 $X$、$X/\langle X\rangle$ 和 $1/\log X$ 均至多为 $Q$，其中 $\langle X\rangle$ 是距最近的异于自身的素数幂的距离。转为余弦读数还要除以 $\sqrt X$。共有 $O(K^2)$ 个模态，每个平滑系数的绝对值至多为一。于是对任意固定 $0<\epsilon<1$，只要 $K=K(H)\to\infty$ 且 $K\le(1-\epsilon)\log H/\log6$，误差总和除以 $H$ 后趋于零，并有
+$$
+\frac{2\pi}{H}\sum_{0<\gamma\le H}\left[P_{K(H)}(\gamma\log2,\gamma\log3)-1/16\right]\ \longrightarrow\ B .
+$$
+这个极限适用于按上述速率收窄的正卷积核。若直接读取不连续的硬门限，还需要将边界附近零点造成的总差控制到 $o(H)$，普通等分布只给出相对于 $N(H)$ 的控制。 [Gonek 的一致公式，定理 1](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+<a id="mirror-arc-octant-fixed-total-clock-winding"></a>
+
+**逐个零点保持相同的终点相位与总钟差，能否只靠中途切分改变回绕读数？** `MODEL / ARGUED` 固定起点 $0$、终点 $s=\log6$，比较内部读点 $s/2$ 与 $\log2$。每个正零点 $\gamma$ 在两条记录上的有向总钟差都等于 $s$，直达相位都等于 $e^{i\gamma s}$。两种切分在[绕行实验](#mirror-arc-octant-zero-winding-prime-clock-density)中分别取 $a=b=s/2$ 和 $(a,b)=(\log2,\log3)$。同一个 $5\pi/6$ 裕量下，闭合短边绕行一周的极限频率分别为 $1/4$ 和 $1/16$。Odlyzko 前十万个正零点上，等分的实际计数为 25014，按两个不同素数切分的计数为 7086。
+
+沿等分对角线写 $t=\gamma s/2$。前节[一阶 Fejér 读数](#mirror-arc-octant-zero-winding-fejer-prime-bias)在此化为 $P(t,t)=1/16+d/2+2c\cos t+(c/2)\cos(2t)$。均值为 $1/16+1/(4\pi^2)$。两个非恒定项的基数是 $\sqrt6$ 与 $6$，其素数幂系数均为零。因此等分读数扣去自身均值后，对高度 $H$ 以下零点求和为 $O(\log H)$。按 $\log2,\log3$ 切分并扣去该读数自己的均值，则有前节的非零 $H$ 阶首项。前十万个零点上等分的平滑均值约 $0.08783024$。若两实验共用同一次双增量扰动，扰动后的总相位也逐次相同。
+
+更一般地，以互素整数 $0<p<q$ 在 $ps/q$ 处切分同一总钟差。任一固定的双变量三角多项式限制到这条圆上，所有非恒定频率的基数都是 $6^{|j p+k(q-p)|/q}$。一个这样的基数若是整数素数幂，对等式两边取 $q$ 次幂，就会要求一个素数的幂等于同时含有 $2$、$3$ 的正整数，产生矛盾。故扣去圆周均值后，任何这种固定有限傅里叶读数都给出 $O_{p,q,P}(\log H)$ 的和。这里比较的是对同一总量进行中途观测时，相位路径是否闭合成整周及其算术偏差。 [零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+
+<a id="mirror-arc-octant-zero-lift-berry-visibility"></a>
+
+**同一条八分球贝里回路怎样区分几何相位与谱钟的绕行符号？** `MODEL / ARGUED` 使一臂由 $e_1$ 直达 $e_2$，另一臂经 $e_3$ 到达 $e_2$。在单位 Bloch 球上沿短大圆弧作 Hopf 水平输运，取直达臂前进、折线臂返回的定向。相对几何相位为 $e^{-i\Omega/2}$，其中根八分球的立体角为 $\Omega=\pi/2$。另设一个共同轴的谱钟寄存器，直达臂连续提升一条主相位边，折线臂依次提升两条主相位边。两臂使用同一正零点 $\gamma$ 和[相同总钟差](#mirror-arc-octant-fixed-total-clock-winding)。每条钟边提升半角，故两钟臂的相对因子为中心符号 $(-1)^{n_\gamma}$。规定干涉器相乘读取两个寄存器，补偿其余相位，单次的相对幅因此为 $(-1)^{n_\gamma}e^{-i\Omega/2}$。这是两个独立校准寄存器的仪器模型。 [八分球水平输运](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-octahedral-phase-readout)
+
+各次试验以相等权重取高度截止以内的正零点。只保留钟相位三条边均通过 $5\pi/6$ 门限的试验，然后合并它们的端口计数。设通过且零绕数、通过且一次回绕的无条件频率为 $p_0,p_1$。扫描参考相位 $\chi$ 时，平衡端口的点击概率为 $[1+\operatorname{Re}(e^{i\chi}V)]/2$，其中
+$$
+V=e^{-i\Omega/2}\frac{p_0-p_1}{p_0+p_1}.
+$$
+总钟差为 $\log6$。在中点等分时，极限频率为 $5/12,1/4$，因而可见度为 $1/4$。在 $\log2$ 处分割时，极限频率为 $25/48,1/16$，可见度为 $11/14$。两种切分得到相同的条纹相位 $-\pi/4$。前十万个零点上，对应的可见度为 $16649/66677$ 和 $41095/55267$，分母只计通过门限的试验。若保存每次的绕数奇偶并依此给一臂补偿一个符号，每次的相对幅都变成 $e^{-i\Omega/2}$，理想可见度恢复到一。预测的条纹计数来自模型，有限样本中的绕数来自零点表。
+
+<a id="mirror-arc-octant-fixed-clock-prime-resonances"></a>
+
+**固定总钟差 $\log6$，哪些中途切分留下素数偏差，移动多少会使它变号？** `MODEL / ARGUED` 在[同端点的两步实验](#mirror-arc-octant-fixed-total-clock-winding)中令 $a=\log R,\ b=\log(6/R)$，其中 $1<R<6$。对一阶 Fejér 概率 $P$ 扣去该切分自己的零点极限均值，求高度 $H$ 以下的和 $E_R(H)$。交换两步给出相同读数。记 $c<0,d>0$ 为[绕行三角形的傅里叶系数](#mirror-arc-octant-zero-winding-fejer-prime-bias)。当 $R\ne\sqrt6$，四个余弦频率均非零，均值为 $1/16$。其基数取大于一的方向后分别为 $R,6/R,6$ 和 $D=\max(R^2/6,6/R^2)$。除了恒定的 $6$，这些数都在 $(1,6)$，其中仅 $2,3,4,5$ 携带素数幂权。
+
+因此交换两步视为同一切分时，恰有七种切分使 $2\pi E_R(H)/H$ 的极限非零。三种正极限来自无序对 $\{R,6/R\}=\{2,3\},\{4,3/2\},\{5,6/5\}$，轴向系数为 $c$。四种负极限分别满足 $D\in\{2,3,4,5\}$，每种对应无序对 $\{\sqrt{6D},\sqrt{6/D}\}$，系数为 $d/2$。四组都有无理数端点基数，故与前三组不同。在等分点，差频为零，其常数已计入均值。其余切分的中心化和均为 $O_R(\log H)$。
+
+固定 $x\in\mathbb R$，将第一步改为 $a_H=\log2+x/H$，第二步相应取 $\log6-a_H$。记 $C=-c[(\log2)/\sqrt2+(\log3)/\sqrt3]$。以 $1/16$ 居中的和满足
+$$
+\frac{2\pi}{H}\sum_{0<\gamma\le H}(P(\gamma a_H,\gamma(\log6-a_H))-1/16)
+=C\,\frac{\sin x}{x}+O_x(\log H/H),
+$$
+在 $x=0$ 取连续值。对任一固定非零基频 $\lambda$，兰道公式给出复相位和 $S_\lambda(u)=A_\lambda u+O_\lambda(\log(2+u))$，主系数为实数。以 $e^{iyu/H}$ 分部求和，除以 $H$ 后主项为 $A_\lambda\int_0^1 e^{iyt}dt$，余项为 $O_{\lambda,y}(\log H/H)$。两个轴向素数分别取 $y=x,-x$，实部的因子相同。总频与差频在原切分处均无素数幂主项。故当 $x=\pi$ 时偏差首项消失，在 $x=3\pi/2$ 处变为负值。用前十万个零点复算，$x=0,\pi,3\pi/2$ 的归一化读数约为 $0.03305788,-0.00000915,-0.00701539$。此处变号的是扣去均值后的偏差，卷积所得的概率始终非负。 [零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## 带符号旋量的替换计数与素数钟
+
+<a id="mirror-arc-octant-spectre-chair-signed-leaf-count"></a>
+
+**在 §30.9 的两种层级上，叶胞的拼接数能否保留旋量负号？** `MODEL / ARGUED` 给叶胞赋予同轴的基本旋子字，然后顺序拼接整层所有叶胞。由[一次与两次门的符号比较](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness)，若总共计 $m$ 个基本步，两路标定后的差异是中心符号 $(-1)^m$，带符号的总旋子由 $m\bmod6$ 决定。这是一种额外给定的观察读数。
+
+在 §30.9 的 Spectre 二类替换中，以列向量 $(s_r,b_r)$ 记录 $S$ 与双砖 Mystic 复合元的数目，按 $\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)$ 更新。每个 $S$ 计一步，每个 Mystic 计两步，故 $m_r=s_r+2b_r$。替换矩阵模六等于 $\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$，其 $r$ 次幂的左下项为 $r\bmod6$。从一个 $S$ 根出发，$m_r\equiv1+2r\pmod6$，旋子依次取 $u,u^3,u^5$，每级都有负号差异。从一个 Mystic 根出发，$m_r\equiv2\pmod6$，两路带符号端点每级都一致。对 §30.9 的八子椅载体，若每个叶椅计一步，$m_r=8^r$。当 $r\ge1$，其模六值按 $2,4$ 交替，带符号的两路也一致。
+
+这里使用的是替换计数和特定的同轴步数赋值；居中子椅的实际朝向、界面接触以及平铺的空间非周期性需要保留其他数据。特别地，带符号读数有周期只能说明这个有限观测忘掉了一部分层级信息。
+
+<a id="mirror-arc-octant-cyclic-spin-prime-landau"></a>
+
+**黎曼零点上的素数钟怎样读出一次门与两次门的带符号差别？** `MODEL / ARGUED` 在[旋量符号见证](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness)的参考臂设定中，给信号臂加一个外部复相位 $e^{im\gamma\log P}$，$P$ 为固定素数，$\gamma$ 为黎曼零点的正纵坐标。这里将实四维振幅复化，参考臂在实标量坐标。对实单位四元数 $h$，此时归一化亮强度为 $(1+\Re(h)\cos(m\gamma\log P))/2$。定义 $D_m$ 为 $S(u^m)$ 的亮度减去 $u^{2m}$ 的亮度，$\overline D_m(Y)$ 为 $0<\gamma\le Y$ 上按重数等权的平均。则
+$$
+D_1(\gamma)=\tfrac12\cos(\gamma\log P),\qquad
+D_3(\gamma)=-\cos(3\gamma\log P),\qquad
+\frac{\overline D_3(Y)}{\overline D_1(Y)}\longrightarrow-\frac2P .
+$$
+前两式只用四元数实部与固定的相位表。调用书中[冻结的经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)与兰道显式公式，对固定 $X=P^m$ 有 $\sum_{0<\gamma\le Y}\cos(\gamma\log X)=-Y\log(P)/(2\pi\sqrt{P^m})+o_P(Y)$，这里 $m=1,3$。两个平均共用的计数 $N(Y)$ 消去，便得比值。若把素数钟换为底 $6$，底与三次幂均无 von Mangoldt 项，两路按高度 $Y$ 归一的和均趋零。
+
+用前十万个已列出的正纵坐标重算，$P=2$ 时两路平均约为 $-0.02920885,+0.02922620$，比值 $-1.00059$。$P=5$ 时分别为 $-0.04290343,+0.01716039$，比值 $-0.39998$。零点表误差至多 $3\cdot10^{-9}$，每个余弦项的改变量至多 $m\log(P)$ 乘该误差。该比较需要固定的相干参考、素数钟与明确的观测权重。[零点表及其精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)

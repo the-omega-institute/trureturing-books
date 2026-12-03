@@ -40,8 +40,8 @@ $$
 `ARGUED` 绕极轴旋转 $\alpha$ 在旋子上可取为 $(z_1,z_2)\mapsto(z_1,e^{i\alpha}z_2)$。它固定初值、保持联络和桥的分布，同时把 $(\phi,U)$ 送到 $(\phi+\alpha,e^{i\alpha}U)$。因此 $U$ 在单位圆上均匀。写 $D=Ue^{-i\phi}$，则 $(D,\theta)$ 在这族旋转下不变。对旋转角作均匀平均，$\phi$ 与 $(D,\theta)$ 独立。任取纬度窗 $B$、方位窗 $W$ 及整数 $m$，便得到精确的观测式
 
 $$
-\mathbb E[U^m{\bf1}_{\theta\in B}{\bf1}_{\phi\in W}]
-=\mathbb E[D^m{\bf1}_{\theta\in B}]\,\frac{1}{2\pi}\int_W e^{imv}\,dv .
+\mathbb E[U^m\mathbf{1}_{\theta\in B}\mathbf{1}_{\phi\in W}]
+=\mathbb E[D^m\mathbf{1}_{\theta\in B}]\,\frac{1}{2\pi}\int_W e^{imv}\,dv .
 $$
 
 全方位观测消去每个 $m\ne0$ 的平均值。接受概率为正时，改取关于零对称的半圆窗，条件一阶矩等于 $(2/\pi)\mathbb E[D\mid\theta\in B]$；对四分之一圈旋转不变的方位窗只保留 $4\mid m$ 的谐波。用光滑经线校准时，水平提升是 $(\cos(s/2),e^{i\phi}\sin(s/2))$，其中 $s$ 是距北极的弧长。同一条经线在赤道分为两段，读数仍为 $D=1$。随机桥的 $\mathbb E[D^m\mid\theta\in B]$ 还取决于两段路上的输运。这个模型给出可复算的几何相位窗因子，物理探测器若要读出它还需约定相位基准。
@@ -194,6 +194,12 @@ $$
 
 在 $t\downarrow0$ 时，每一段的端点避开割迹，按 $u=s/t$ 缩放的桥集中到唯一匀速短弧 $r_j(tu)=\pi u/2+o_{\mathbb P}(1)$，误差在 $[0,1]$ 上一致。故 $2Q/t$ 依概率趋于 $\int_0^1\tan^2(\pi u/4)\,du=4/\pi-1$。用上述同分布表达式，$D$ 的主幅角除以 $\sqrt{t}$ 依分布趋于方差 $4/\pi-1$ 的中心正态。这个缩放给出了同一端点、时长和观察切片下的输运相位精度。[割迹以外的条件扩散路径集中](https://arxiv.org/abs/1505.03464)
 
+## 半周期曝光如何保留零点标记与相位的相关？ {#ou-half-aperture-signed-zero-tags}
+
+半周期窗则能在有限高度上精确消去非零偶次谐波（`MODEL / ARGUED`，数值界 `CERT`）。在圆腰球面上取一次直角转弯的路线 $(3\pi/8,3\pi/8)$，以及两次同向直角转弯的路线 $(\pi/8,\pi/2,\pi/8)$，用保定向旋转使有序端点重合。取 $s=\sin(\pi/8)$，沿共同的较短测地线闭合后，相对于读出轴的有向球面超额分别为 $E_1=2\arctan((1-s)/(1+s))$、$E_2=2\arctan s$，均为正。在超静态模型中同步出发，以相同的恒定亚光速行进，转弯不驻留。两路的历时相同，沿途平行传输同一初始指针后，其子午线法向与正交补的平方份额也相同。令 $H=2^{64}$、$c=3H/2$，在 $(H,2H]$ 上按解析重数乘以 $2-4|\gamma-c|/H$ 抽取经典 RH 的正零点纵坐标。$\gamma\le c$ 时标记 $B=-1$，其余标记 $B=1$。置 $\lambda=\log2+4\pi/H$、$v=\lambda\gamma-4\pi c/H-\arccos(1/3)$、$\alpha=12\Delta-1.305574$，其中 $\Delta=E_1-E_2$。[分倍频程的快门计算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-height-dependent-fejer-shutters) · [腰部路线的平行传输](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [经典 RH 定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+令一次与两次转弯分别对应 $r=1,-1$。在统一标定的读出轴上，单位相位为 $e^{i(v+r\alpha)}U$，独立因子 $U$ 以 $19/20$ 的概率取 $1$，否则在圆上均匀抽取。高度网格间隔为 $\pi/\lambda$，独立均匀的网格原点使中点相位误差 $J$ 在 $[-\pi/2,\pi/2]$ 上均匀。标签编辑器读取 $B$ 与 $v+r\alpha+\delta_r+J+G$ 模 $2\pi$ 的值，其中 $G$ 是独立的中心高斯噪声，标准差 $\sigma\ge0.04$ 弧度，且 $|\delta_+-\delta_-|\le0.02$ 弧度。网格误差与高斯噪声只进入编辑器用来决定是否翻标的输入。标记加权的实部来自分析器实际读取的 $e^{i(v+r\alpha)}U$。两路共用任意可测的翻标概率规则，给定编辑器输入时翻标随机性独立于 $U$。每路翻标概率至多 $2\times10^{-6}$，随后反转相位的概率至多 $10^{-8}$，标量报告误差的绝对值至多 $5\times10^{-7}$。在每个标签内，编辑器输入密度偏离均匀密度的部分只用奇次谱矩。乘以余弦后，两路核差的非常数模只用偶次谱矩，常数模由一次谱矩控制。书面陆道界的常数 $400$ 给出前 $78$ 阶的矩界。对相隔两阶的 $40$ 个频率，Gram 矩阵只需这些界中的偶次项。由此算得，编辑后的标签与相位实部之积的总体均值，计入报告误差后，一次转弯比两次转弯至少高 $2.33\times10^{-10}$。实际抽样还需另计估计误差。[核差、截断界与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7377407282)
+
 ## 周期克莱因条纹上的定向
 
 <a id="mirror-arc-klein-spin-periodic-unfolding-control"></a>
@@ -253,7 +259,7 @@ $$
 **把零点写入赤道中点的方位，四个相隔直角的观察方向还能留下哪一个素数信号？** `MODEL` 仍从北极走到南极，两段各用扩散时间 $t>0$。[赤道输运](#mirror-arc-heat-bridge-hopf-equator-charge)给出 $F_m=F_m(t,\pi/2)$。固定整数 $n\ge2$ 与谐波 $m\ge1$。对每个正零点纵坐标 $\gamma$，把中点方位制备为 $\phi_\gamma=\gamma\log n\bmod 2\pi$，用热核条件桥读取终端相位的实部 $\operatorname{Re}(U^m)$。与负纵坐标配对取平均给出同一实读数，每对按正纵坐标及其解析重数记一次。若同时使用 $j=0,1,2,3$ 四个正交方位 $\phi_\gamma+j\pi/2$ 做等权制备，则每一行的期望读数是
 
 $$
-{\bf1}_{4\mid m}\,F_m\cos(m\gamma\log n).
+\mathbf{1}_{4\mid m}\,F_m\cos(m\gamma\log n).
 $$
 
 这是四个单位根之和，单一方位只需把指示因子换成一。
@@ -261,7 +267,7 @@ $$
 `ARGUED` 取书中的[冻结经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，并在[附录 C.1 的固定频率显式公式](appendix-c.md)中置 $x=n^m$。把上述期望读数对 $0<\gamma\le T$ 求和再除以 $T$，所得四方位极限为
 
 $$
--{\bf1}_{4\mid m}\, F_m\,\frac{\Lambda(n^m)}{2\pi n^{m/2}} .
+-\mathbf{1}_{4\mid m}\, F_m\,\frac{\Lambda(n^m)}{2\pi n^{m/2}} .
 $$
 
 例如 $t=1/16,\ n=2$，单方位一阶极限约为 $-0.07729760$，四方位一阶读数逐行消失，四阶极限则约为 $-0.02383766$。后一项用 $\Lambda(16)=\log 2$。当 $n=6$，每个固定正阶的素幂系数都为零。在这个制备实验中，素幂由显式公式决定，桥的两段输运给出 $F_m$，取哪些方位则决定哪些谐波可以观测。
@@ -328,7 +334,7 @@ $$
 
 <a id="mirror-arc-prime-aperture-connected-maximum"></a>
 
-**在能放行相同方位份额的窗口中，哪一种最容易看出素幂信号？** `MODEL` 在[零点扫描](#mirror-arc-prime-zero-scan-window-overlap)的光滑经线制备中，让两道窗都使用方位集合 $E$，它是圆周上有限条圆弧之并。圆周测度 $\sigma$ 归一化为一，固定透过份额 $\sigma(E)=\eta\in(0,1)$。其重叠函数仍是 Lipschitz 的，故在 $n=p^a$ 处仍可使用整条扫描的高度极限。置 $y=n^{-1/2}$，记 $f={\bf1}_E$。将该余量乘以 $-\pi/\log p$，得到
+**在能放行相同方位份额的窗口中，哪一种最容易看出素幂信号？** `MODEL` 在[零点扫描](#mirror-arc-prime-zero-scan-window-overlap)的光滑经线制备中，让两道窗都使用方位集合 $E$，它是圆周上有限条圆弧之并。圆周测度 $\sigma$ 归一化为一，固定透过份额 $\sigma(E)=\eta\in(0,1)$。其重叠函数仍是 Lipschitz 的，故在 $n=p^a$ 处仍可使用整条扫描的高度极限。置 $y=n^{-1/2}$，记 $f=\mathbf{1}_E$。将该余量乘以 $-\pi/\log p$，得到
 
 $$
 S_y(E)=\sum_{m\ge1}|\widehat f(m)|^2y^m

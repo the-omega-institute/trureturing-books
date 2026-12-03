@@ -95,7 +95,14 @@ $$
 $$
 The absolute row sum for the weight of multiplicity two gives this norm. The quadratic interpolation of the normalized readings gives the three reconstruction rows after inserting $I_2=\pi/2$ and $I_3=3\pi/8$. These moments follow from $2jI_{j+1}=(2j-1)I_j$ for $j\ge1$. [Exact three-point inverse norm](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.three_anchored_inverse_norm) · [Cauchy moment recurrence](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.moment_succ_recurrence)
 
-At fixed $x/y$, increasing $y$ decreases the displayed cost strictly. At $y=1$, the cost is bounded below by $4/[x^2(1-x)]$. The lower bound lets us restrict the search to a closed interval inside $(0,1)$, where continuity gives a minimum. It decreases up to $x=2/3$ and has negative derivative there. Every minimizing design therefore uses $y=1$ and $x>2/3$ at every positive scale in the stated range. This leaves the value and uniqueness of the minimizing first ratio open. [Three-point optimum at positive scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
+At fixed $x/y$, increasing $y$ decreases the displayed cost strictly. At $y=1$, the cost is bounded below by $4/[x^2(1-x)]$. The lower bound lets us restrict the search to a closed interval inside $(0,1)$, where continuity gives a minimum. The cost strictly decreases up to $x=2/3$ and has negative derivative there. Every minimizing design therefore uses $y=1$ and $x>2/3$ at every positive scale in the stated range. [Three-point optimum at positive scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
+
+**Uniqueness of the optimal design.** Set $y=1$ and write $s=\sqrt{1-tx}$. Subtract $t^2/2$ from the scaled amplification above and divide by the positive factor $8-2t$ to obtain
+$$
+\frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
++ \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
+$$
+On $0<x<1$, the affine factors $x$, $1-x$, and $1-tx$ are all positive. Their negative logarithms are convex. Each reciprocal product is the exponential of a nonnegative weighted sum of these negative logarithms. The exponential is increasing and convex, and the coefficients are nonnegative, so every displayed term is convex. The second derivative of $1/x^2$ is $6/x^4>0$, giving strict convexity of the sum even at $t=1$, where the last term vanishes. A minimum is attained, and every minimizer has $y=1$, so there is exactly one minimizing ordered pair. The exact dependence of the inner ratio on the scale remains open. [Strict convexity and the unique optimal design](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
 
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -158,6 +165,27 @@ The infimum of $D(T)$ is $C$. Every admissible grid satisfies $D(T)>C$, and for 
 Let $R_T$ interpolate $g_B$ on $\{a\}\cup T$. By uniqueness the full interpolant is $P_B+Q_B R_T$. Monicity of $Q_B$ identifies $D(T)$ with the degree-$k$ coefficient of $R_T$. Apply the same factorization with one more local node and let the local nodes coalesce. The odd divided-difference bound yields $g_B^{(k+1)}(x)/(k+1)!\le-2$ for $0<x\le a$. The divided-difference mean-value theorem then gives $D(T)\ge C$. Moving only the shallowest node slightly to the right strictly lowers the coefficient, so the original coefficient is strictly above $C$. When $C<0$, a grid with all free nodes close to $a$ has a negative coefficient. Keeping the other nodes fixed, the fixed-tail criterion supplies a first node at which the coefficient vanishes. [Integral representation of divided differences](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf)
 
 The derivatives are evaluated only at interior points at or below $a$, so $B$ may contain depth one. When $B=\varnothing$, $g_B=H$ and the criterion reduces to the interior last-depth test. When $k=1$, $g_B'(a)$ is the fixed-tail limit $L$ written in quotient form. The secant estimate still gives uniqueness for each fixed tail.
+
+**How singular grids coalesce at the threshold.** Keep the finite upper set $B$ and the free-node count $k\ge1$ as above, with $|B|+k$ even. Suppose $z\in(0,1)$ lies below every upper node and satisfies $g_B^{(k)}(z)=0$. Let $a$ approach $z$ from above and put $h=a-z$. Every admissible singular grid sufficiently close to the threshold satisfies
+$$
+\left|\sum_{t\in T}(a-t)-(k+1)h\right|\le K h^2,
+$$
+where $K$ and the allowed range of $h$ depend only on $B,k,z$. Sort the normalized deficits $(a-t)/h$ in decreasing order. Their possible limit vectors are exactly those with $y_1\ge\cdots\ge y_k\ge0$ and $\sum_i y_i=k+1$. Each such vector is realized as a limit along singular grids whose anchor depths decrease strictly to $z$. Every finite grid has distinct free nodes. Ties and zero coordinates can occur in the limit. The fixed set $B$ may include depth one. [Coalescence rate and limiting shapes for singular grids](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence)
+
+On the local knots $U=\{a\}\cup T$, the interpolant of $x^{k+1}$ is $x^{k+1}-\prod_{u\in U}(x-u)$. Its degree-$k$ coefficient is $\sum_{u\in U}u$. Comparing the residual quotient to a polynomial with this identity and the derivative bound gives $D(T)\ge C+2\sum_{t\in T}(a-t)$. Every free node of a singular grid therefore lies within $O(h)$ of $z$. Expanding the coefficient on this neighborhood gives a first-order term proportional to the sum of the local knot offsets from $z$ and gives a uniform $O(h^2)$ remainder. To approach a prescribed shape, blend it with a strictly decreasing positive vector of the same sum and scale all the deficits together. The coefficient is continuous in the scale and takes opposite signs at $1/2$ and $3/2$, so some intermediate grid has coefficient exactly zero.
+
+The total deficit also has a second-order term. With the same fixed upper nodes and threshold, write
+$$
+S=\sum_{t\in T}(a-t),\quad q_t=\frac{a-t}{h},\quad
+c=\frac{g_B^{(k+1)}(z)}{(k+1)!},\quad d=\frac{g_B^{(k+2)}(z)}{(k+2)!}.
+$$
+The odd divided-difference bound gives $c\le-2$. For sufficiently small $h>0$, every admissible singular grid satisfies
+$$
+\left|S-(k+1)h-\frac{d}{2c}\left(1+\sum_{t\in T}(1-q_t)^2\right)h^2\right|\le K_3 h^3,
+$$
+with a single constant $K_3$ for all admissible grids. Along singular grids approaching $z$, if the decreasingly sorted $q_t$ converge to $y$, then $(S-(k+1)h)/h^2$ tends to $\frac{d}{2c}(1+\sum_i(1-y_i)^2)$. The upper set can include depth one. The limiting profile can have ties or zero coordinates. When $d=0$, the second-order term vanishes for every profile. [Quadratic correction for singular grids](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanQuadraticCorrection.singular_grid_quadratic_correction)
+
+Let $A=\sum_{u\in U}(u-z)=(k+1)h-S$ and $Q=\sum_{u\in U}(u-z)^2$. On the centered nodes, subtracting $(X+A)$ times the monic nodal polynomial from $X^{k+2}$ yields an interpolant with degree-$k$ coefficient $(A^2+Q)/2$. Apply the divided-difference mean-value theorem to the residual quotient minus its Taylor polynomial. This gives $D(T)=cA+d(A^2+Q)/2+O(h^3)$. The bound uses the Taylor remainder of the normalized $k$th derivative, so its constant is independent of knot spacing. The estimate follows from $D(T)=0$ and $A=O(h^2)$.
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 

@@ -89,3 +89,261 @@ $$
 
 
 返回[截断谱的实验](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)。
+
+<a id="grouped-prime-power-tail-proof"></a>
+
+**分组带宽与闭端点（`ARGUED`）。** 这里沿用 C.9.7 的 $g, H, X, h, T$ 和全谱公式 $S_\infty=P-C+I$，取 $U=T/32$。 [固定版测试数据](https://github.com/the-omega-institute/trureturing-books/blob/ec641113b65f8428f8901395dd8f69f5c6fd8fb5/books/omega-unification/zh/ch03-s04-s09-s01-prime-jump-calibration.md#jump-signed-prime-power-test-data)
+
+按素数幂的指数拆成 $g=\sum_{r=1}^{12}g_r$。记 $H_r=\widehat g_r$、$A_r=\sum_p|a_{p^r}|$、$P_r=\sum_p\epsilon_p E_{p^r}/r$，所以全谱公式中有 $\sum_r P_r=C$。取 $n_r=279857^r$ 和 $b_r=1/[2(n_r+1)]$。较低的幂次有较宽的对数间隔，可以选较大的 $b_r$。这样高度端的平均核更窄，扩张后的凸起仍避开相邻整数对数。取偶的单位质量核 $K_b(v)=(3b/8\pi)\operatorname{sinc}^4(bv/4)$，其中 $\operatorname{sinc}x=\sin x/x$，在零处取 $1$。其傅里叶变换 $Q_b=\widehat K_b$ 支撑于 $[-b,b]$。$\operatorname{sinc}(bv/4)$ 的变换与 $[-b/4,b/4]$ 的示性函数成正比，其四重卷积的支撑为 $[-b,b]$。对 $\operatorname{sinc}^2 x$ 的三角形变换用 Parseval 等式，得 $\int_{\mathbb R}\operatorname{sinc}^4 x\,dx=2\pi/3$，故 $K_b$ 的质量为 $1$。积分 $\operatorname{sinc}^4 x\le\min(1,|x|^{-4})$ 得
+
+$$
+\int |v|K_b(v)\,dv<6/b,\qquad
+\int_{|v|\ge w}K_b(v)\,dv\le \frac{64}{\pi(bw)^3}\quad(w>0).
+$$
+
+令 $\chi=1_{[-U,U]}$，$M_r=1-\chi*K_{b_r}$。用 $d=1-|x|$ 积分 C.9.7 的 Cauchy 估计中的 $2e\,d^{-2}e^{-1/(4d)}$，得 $\|\phi''\|_1<96$。因此 $t\ne0$ 时有 $|H_r(t)|\le\min(4hA_r,192A_r/(ht^2))$，第一项在零处也适用。以 $V=1/h$ 分拆，$|\gamma|\le V$ 的部分用 $4hA_r N(V)$，$|\gamma|>V$ 时用 $(384A_r/h)\int_V^\infty N(v)v^{-3}\,dv$。由 C.9.7 的全局计数和 $\log V<\log(2U)<161$，得 $\sum_\gamma m_\gamma |H_r(\gamma)|<10^6 A_r$。
+
+为细化近区界，在 $0<x<1$ 上，$|\phi'|$ 的对数导数分子为 $1-3x^4$，分母为 $x(1-x^2)^2$。所以 $|\phi'|$ 是单峰的，且 $\|\phi''\|_1=4\max_{0<x<1}|\phi'(x)|\le32/e<12$。最后一个不等式由 $z=(1-x^2)^{-1}$ 代入 $|\phi'(x)|\le2e z^2e^{-z}$ 得到。若 $|v|\le U/2$ 时某个示性函数发生变化，相应零点必满足 $h|\gamma|\ge125/4$，包括闭端点上的零点。令
+
+$$
+H_r(t)=2h\,\widehat{\phi}(ht)\sum_p a_{p^r}\cos\bigl(t\log(p^r)\bigr),
+$$
+
+作两次分部积分，得 $|\widehat{\phi}(h\gamma)|\le12/(125/4)^2=192/15625$。与 $\|\phi\|_1\le2$ 相比，近区平移界可乘以 $96/15625$。
+
+以 $M_r$ 替换 $1-\chi$ 的误差，是平移窗误差对核的平均。若 $|v|\le U/2$，$\chi(\gamma)$ 与 $\chi(\gamma-v)$ 只可能在距 $U$ 或 $-U$ 不超过 $|v|$ 的位置不同。这两个闭区间合计至多用 $|v|+2$ 个长度为 $4$ 的闭窗覆盖。从每个长 $2|v|$ 区间的左端开始逐窗覆盖，$v=0$ 时各用一窗。窗中心 $y$ 满足 $U-|v|-2\le |y|\le U+|v|+2$，故 $|y|\ge8$ 且 $|y|+4<2U$。每窗解析重数之和至多为 $(256/41)\log(|y|+4)<1100$。例如 $v>0$ 时，$-U$ 原属闭窗，但 $-U-v$ 已出窗。$v<0$ 时，$U$ 有对称情形。两个闭区间都计入各自端点的全部解析重数。若 $|v|>U/2$，则用全谱绝对和的界。对 $K_{b_r}$ 积分，得两部分误差的上界。 [闭窗重数界](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis)
+
+$$
+4hA_r\,1100(6/b_r+2)\frac{96}{15625},\qquad
+\frac{64\cdot10^6 A_r}{3(b_r U/2)^3}.
+$$
+
+傅里叶反演给出 $f_r=g_r-g_r*L_r$，其中 $L_r(u)=Q_{b_r}(u)\sin(Uu)/(\pi u)$，在零处取连续延拓值，且 $\widehat f_r=H_r M_r$。$f_r$ 是实偶光滑紧支测试函数。由 $h+b_r<1/(n_r+1)$，扩张后的凸起仍只在原来的整数对数处被取样，并且 $f_r(0)=0$。在各凸起的中心计算卷积，同一个 Weil 公式给出素数项 $D_rP_r$，其中
+
+$$
+D_r=1-\frac{2}{\pi}\int_0^1\phi(x)Q_{b_r}(hx)\frac{\sin(125x/2)}{x}\,dx .
+$$
+
+这里 $hU=125/2$。在积分中令 $Q_{b_r}(hx)=1$ 所得的系数记为 $D$。由 $K_{b_r}$ 的一阶绝对矩得 $|Q_{b_r}(u)-1|\le6|u|/b_r$，故素数项的替换误差至多为 $4h|P_r|/b_r$。在支撑 $1<|u|\le\log(n_r+1)$ 上，C.9.7 的极点与无穷处两核的绝对值之和小于 $4\sqrt{n_r+1}$。由 $|Q_{b_r}|\le1$ 和 $b_rU>1$，在 $[-b_r,b_r]$ 上积分 $\min(U,1/|u|)/\pi$，得 $\|L_r\|_1\le(2/\pi)(1+\log(b_rU))<108$。所以第 $r$ 组连续项的绝对值至多为 $4\sqrt{n_r+1}\cdot4hA_r\cdot109$。对每组的 $f_r$ 应用 C.9.7 的冻结 Weil 公式。其傅里叶变换快速衰减，因此零点和与无穷处积分都绝对收敛。合并四类误差，就得到以 $-DC$ 为中心的 $R_U$ 区间。
+
+`CERT` 对同一个测试函数和闭截止，细化后的有理区间为
+
+$$
+R_U\in [2731879038729397618745629725385244796,
+          2731879038729397618745629725385253362]\times10^{-66}.
+$$
+
+区间宽为 $8566\times10^{-66}=8.566\times10^{-63}<10^{-62}$。复算使用 $10^{58}$ 的四次根夹逼尺度、$10^{72}$ 的组权重外舍入尺度，以及 $1{,}200$ 个每板 $36$ 节点的面板。闭窗端点仍计入。
+
+<a id="grouped-prime-power-tail-replay"></a>
+
+**闭窗带符号尾和的有理复算（`CERT`）。** 用 Python 3 运行下列代码。它由固定素数、符号与系数方程重建十二组权重，并验证尾和与闭窗和的外舍入。
+
+复算程序汇总十二组的四类上界，核对总和小于 $6\times10^{-61}$。程序以 $10^{58}$ 的尺度用整数四次幂夹住 $p^{-1/4}$，再用 $1{,}200$ 个面板、每板 $36$ 个对称节点的有理插值计算 $D$ 所需积分。近区平移项带有 $96/15625$ 因子，组权重以 $10^{72}$ 的尺度向外舍入。对 $F(x)=\phi(x)\sin(125x/2)/x$，取 Cauchy 半径 $\min(1-x,48/125)$。由 $\sin(125z/2)/z=\int_0^{125/2}\cos(tz)\,dt$，圆盘中正弦因子的界为 $(125/2)e^{24}$。令 $d=1-x$。当 $d\le48/125$ 时，用凸起的界 $e\,e^{-1/(4d)}$，并在 $1/(4d)=36$ 处得到 $d^{-36}e^{-1/(4d)}$ 的最大值 $(144/e)^{36}$。当 $d>48/125$ 时，Cauchy 界至多为 $(125/2)e^{25}(125/48)^{36}$。两种情形均给出 $|F^{(36)}(x)|/36!<(375/2)144^{36}$。正弦因子的积分式在 $x=0$ 仍成立，凸起在 $x=1$ 平坦延拓。在归一化面板 $[-1,1]$ 上把相反节点成对相乘，$36$ 个节点因子乘积的绝对值至多为 $1$。于是积分插值余项至多为 $(375/2)(144/2400)^{36}$。程序把这一余项加入向外舍入的 Taylor 求值区间。对 $z=x^2/(1-x^2)$，先把指数 $-z$ 缩小 $256$ 倍，再平方八次。若 $z\ge200$，直接用 $0\le e^{-z}<10^{-70}$。正弦与余弦的角先缩小 $64$ 倍，再倍角六次。缩小后的自变量绝对值小于 $1$，交错级数的余项由首个略去的项控制。用 Machin 公式给出 $\pi$ 的有理区间。最后沿用同一素数权和上文 $P,I$ 的界，从全谱区间减去尾和区间。 [固定版测试数据](https://github.com/the-omega-institute/trureturing-books/blob/ec641113b65f8428f8901395dd8f69f5c6fd8fb5/books/omega-unification/zh/ch03-s04-s09-s01-prime-jump-calibration.md#jump-signed-prime-power-test-data)
+
+```python
+"""Replay the grouped prime-power certificate at U = T/32 using Python 3."""
+
+from fractions import Fraction as F
+from math import factorial, isqrt
+
+PRIMES = (150001, 150011, 160001, 160009, 194483,
+          194507, 234259, 234271, 279847, 279857)
+SIGNS = (1, -1, -1, 1, 1, -1, -1, 1, 1, -1)
+X = 300000**12
+H = F(1, 4 * (X + 1))
+U = 250 * (X + 1)
+SCALE = 10**70
+
+
+def bracket(value):
+    lower = value.numerator // value.denominator
+    upper = -(-value.numerator // value.denominator)
+    return lower, upper
+
+
+def coefficients():
+    def weight(k, j):
+        return sum(F(m, k**m - 1) for m in (8 + j, 12 + j))
+
+    original = [[weight(k, j) for j in range(5)] for k in range(20, 24)]
+    rows = [row[:4] + [-row[4]] for row in original]
+    for j in range(4):
+        pivot = next(i for i in range(j, 4) if rows[i][j])
+        rows[j], rows[pivot] = rows[pivot], rows[j]
+        rows[j] = [entry / rows[j][j] for entry in rows[j]]
+        for i, row in enumerate(rows):
+            if i != j:
+                rows[i] = [entry - row[j] * value
+                           for entry, value in zip(row, rows[j])]
+    result = [row[-1] for row in rows] + [F(1)]
+    assert all(sum(a * b for a, b in zip(row, result)) == 0 for row in original)
+    return result
+
+
+def prime_groups():
+    weights = coefficients()
+    root_scale, output_scale = 10**58, 10**72
+    lo, hi, absolute, pole = ([0] * 12 for _ in range(4))
+    for p, sign in zip(PRIMES, SIGNS):
+        s = isqrt(p)
+        assert p > 1 and all(p % d for d in range(2, s + 1))
+        radicand = p * root_scale**4
+        root = isqrt(isqrt(radicand))
+        assert root**4 <= radicand < (root + 1)**4
+        x_lo, x_hi = F(root_scale, root + 1), F(root_scale, root)
+        for i in range(12):
+            r = i + 1
+            terms = [sorted((c * x_lo**(r * m), c * x_hi**(r * m)))
+                     for j, c in enumerate(weights) for m in (8 + j, 12 + j)]
+            lower, upper = map(sum, zip(*terms))
+            assert 0 < lower <= upper
+            p_lo, p_hi = sorted((sign * lower / r, sign * upper / r))
+            lo_i, _ = bracket(output_scale * p_lo)
+            _, hi_i = bracket(output_scale * p_hi)
+            lo[i] += lo_i
+            hi[i] += hi_i
+            absolute[i] += bracket(output_scale * upper * (s + 1)**r / (22 * r))[1]
+            pole[i] += bracket(output_scale * upper * p**r / (22 * r))[1]
+    return tuple([F(entry, output_scale) for entry in row]
+                 for row in (lo, hi, absolute, pole))
+
+
+def add(x, y):
+    return x[0] + y[0], x[1] + y[1]
+
+
+def negate(x):
+    return -x[1], -x[0]
+
+
+def multiply(x, y):
+    products = [a * b for a in x for b in y]
+    return min(products) // SCALE, -(-max(products) // SCALE)
+
+
+def scale(x, factor):
+    a, b = sorted(factor * entry for entry in x)
+    return bracket(a)[0], bracket(b)[1]
+
+
+def fixed(value):
+    return bracket(SCALE * value)
+
+
+def series(x, start, terms, stride):
+    # Evaluate the alternating Taylor series on the input interval.
+    term = (SCALE, SCALE) if start == 0 else x
+    total = term
+    power = x if stride == 1 else multiply(x, x)
+    for degree in range(start + stride, start + stride * terms, stride):
+        divisor = degree if stride == 1 else degree * (degree - 1)
+        term = scale(multiply(power, term), F(-1, divisor))
+        total = add(total, term)
+    # The first omitted term has magnitude below one fixed-point unit.
+    return total[0] - 1, total[1] + 1
+
+
+def integrand(x):
+    z = x*x / (1 - x*x)
+    if z >= 200:
+        return scale((-1, 1), 1 / x)
+    exponential = series(fixed(z / 256), 0, 65, 1)
+    for _ in range(8):
+        exponential = multiply(exponential, exponential)
+    angle = fixed(F(125, 128) * x)
+    sine = series(angle, 1, 33, 2)
+    cosine = series(angle, 0, 33, 2)
+    for _ in range(6):
+        sine, cosine = (scale(multiply(sine, cosine), 2),
+                        add(multiply(cosine, cosine), negate(multiply(sine, sine))))
+    return scale(multiply(exponential, sine), 1 / x)
+
+
+def quadrature():
+    order, panels = 36, 1200
+    nodes = [F(2*j + 1 - order, order) for j in range(order)]
+    weights = []
+    for node in nodes:
+        # Integrate the Lagrange basis polynomial exactly.
+        basis = [F(1)]
+        for other in nodes:
+            if node != other:
+                basis = [-other * a + b
+                         for a, b in zip(basis + [F(0)], [F(0)] + basis)]
+        integral = sum(2 * basis[i] / (i + 1) for i in range(0, order, 2))
+        denominator = sum(a * node**i for i, a in enumerate(basis))
+        weights.append(integral / denominator)
+    for i in range(order):
+        moment = F(2, i + 1) if i % 2 == 0 else F(0)
+        assert sum(w * x**i for w, x in zip(weights, nodes)) == moment
+    result = (0, 0)
+    for i in range(panels):
+        for node, weight in zip(nodes, weights):
+            x = (2*i + 1 + node) / (2 * panels)
+            result = add(result, scale(integrand(x), weight / (2 * panels)))
+    remainder = F(375, 2) * F(144, 2 * panels)**order
+    return F(result[0], SCALE) - remainder, F(result[1], SCALE) + remainder
+
+
+def pi_interval():
+    def arctangent(k):
+        terms = 64
+        lower = sum(F((-1)**j, (2*j + 1) * k**(2*j + 1)) for j in range(terms))
+        return lower, lower + F(1, (2*terms + 1) * k**(2*terms + 1))
+
+    a, b = arctangent(5), arctangent(239)
+    return 16*a[0] - 4*b[1], 16*a[1] - 4*b[0]
+
+
+def main():
+    e_lo = F(1359, 500)
+    assert e_lo < sum(F(1, factorial(k)) for k in range(7))
+    assert sum(F(1, factorial(k)) for k in range(5)) + F(1, 100) < F(11, 4)
+    assert F(11, 4)**11 < min(PRIMES)
+    assert 2*U < e_lo**161 and e_lo**200 > SCALE and H*U == F(125, 2)
+    assert all(factorial(n) > SCALE for n in (65, 66, 67))
+
+    p_lo, p_hi, absolute, pole = prime_groups()
+    # Translation on the near and far regions, prime coefficient, continuous terms.
+    errors = [F(0)] * 4
+    for r, (lower, upper, mass) in enumerate(zip(p_lo, p_hi, absolute), 1):
+        largest = max(PRIMES)**r
+        band = F(1, 2 * (largest + 1))
+        assert H + band < F(1, largest + 1)
+        assert band*U > 1 and U - 4 >= 16 and 3*U + 12 < 4*U
+        errors[0] += F(96, 15625) * 4 * H * mass * 1100 * (6 / band + 2)
+        errors[1] += F(64, 3) * 10**6 * mass / (band*U/2)**3
+        errors[2] += 4 * H * max(abs(lower), abs(upper)) / band
+        errors[3] += 4 * (isqrt(largest + 1) + 1) * 4 * H * mass * 109
+    limits = (F(5733, 10**64), F(7158, 10**67), F(4343, 10**68), F(2690, 10**80))
+    assert all(error < limit for error, limit in zip(errors, limits))
+    assert sum(errors) < F(6, 10**61)
+
+    q_lo, q_hi = quadrature()
+    pi_lo, pi_hi = pi_interval()
+    assert q_lo > 0 and pi_lo > 3
+    factor_lo, factor_hi = 1 - 2*q_hi/pi_lo, 1 - 2*q_lo/pi_hi
+    assert factor_hi < 0 and sum(p_lo) > 0
+    lower = -factor_hi * sum(p_lo) - sum(errors)
+    upper = -factor_lo * sum(p_hi) + sum(errors)
+    refined_lo = F(2731879038729397618745629725385244796, 10**66)
+    refined_hi = F(2731879038729397618745629725385253362, 10**66)
+    assert refined_hi - refined_lo == F(8566, 10**66)
+    assert refined_lo < lower <= upper < refined_hi
+    tail_lo = F(2731879038729397618745629725382, 10**60)
+    tail_hi = F(2731879038729397618745629725389, 10**60)
+    assert tail_lo < lower <= upper < tail_hi
+    continuous = 16 * H * sum(pole) + 8 * H * sum(absolute)
+    closed_lo = -sum(p_hi) - continuous - tail_hi
+    closed_hi = -sum(p_lo) + continuous - tail_lo
+    assert F(-9070752, 10**31) < closed_lo <= closed_hi < F(-9070751, 10**31)
+    print("Tail endpoints at scale 10^66:", bracket(lower * 10**66)[0],
+          bracket(upper * 10**66)[1])
+    print("Closed-window endpoints at scale 10^37:", bracket(closed_lo * 10**37)[0],
+          bracket(closed_hi * 10**37)[1])
+
+
+if __name__ == "__main__":
+    main()
+```

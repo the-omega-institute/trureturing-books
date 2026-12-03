@@ -517,7 +517,7 @@
     for (let i = 0; i < 5; i++) g.push(g[i] + e[i]);
     const back = g[5] + e[5],
       loop = e.reduce((s, x) => s + x, 0);
-    return { e, g, back, loop, face: (lam - 1) * D_BRIDGE, locked: g.map((x, i) => abs(x - F_RING[i]) < TINY) };
+    return { e, g, back, loop, face: (lam - 1) * D_BRIDGE, locked: F_RING.map((_, i) => i <= BRIDGE || lam === 1) };
   }
   /* exact at the stations, on the full simplex of the hub 0 and the ring 1…6 (values scaled by 4, so integers) */
   const BR = LAM.map((lam, k) => {
@@ -998,7 +998,7 @@
     fill: [['素旋子 p = 5 · 铺满球面', 'PRIME ROTORS p = 5 · FILLING'], ['通用门集 · 逼近目标', 'UNIVERSAL GATES · APPROACH']],
     cage: [['缺奇素数 · 24 元笼', 'NO ODD PRIME · 24-CAGE'], ['克利福德群 · 不通用', 'CLIFFORD GROUP · NOT UNIVERSAL']],
     collapse: [['缺横向弧 · 缺共轭弧', 'NO TRANSVERSE · NO CONJUGATE'], ['单轴门 · 无干涉', 'ONE-AXIS GATES · NO INTERFERENCE']],
-    bridge: [['缺桥弧 · 闭链和', 'NO BRIDGE · LOOP SUM'], ['拓扑盲洞 · 和乐', 'TOPOLOGICAL GAP · HOLONOMY']]
+    bridge: [['桥边权重 · 闭链和', 'BRIDGE WEIGHT · LOOP SUM'], ['沿环输运 · 累积差', 'RIM TRANSPORT · DISCREPANCY']]
   };
   const seedName = (seed) => (seed === 'e1' ? 'e₁' : '(2, 3, 6)/7');
   const pct = (f) => `${Math.round(f * 100)}%`;
@@ -1029,7 +1029,7 @@
       }
       default: {
         const g = m.bridge;
-        return g.st ? `Σ d₀f = ${fstr(g.st.loop)}` : `Σ d₀f ${approx(g.loop, 3)}`;
+        return g.st ? `Σe = ${fstr(g.st.loop)}` : `Σe ${approx(g.loop, 3)}`;
       }
     }
   }
@@ -1107,16 +1107,16 @@
     }
     const g = m.bridge,
       st = g.st;
-    if (!st) return L(`λ ${approx(g.lam, 3)}：Σ d₀f ${approx(g.loop, 3)}，锁住 ${g.locked.filter(Boolean).length}/6。`, `λ ${approx(g.lam, 3)}: Σ d₀f ${approx(g.loop, 3)}, ${g.locked.filter(Boolean).length}/6 locked.`);
-    if (tiny) return `λ = ${fstr(st.lam)} · Σ d₀f = ${fstr(st.loop)} · ${st.locked}/6`;
+    if (!st) return L(`λ ${approx(g.lam, 3)}：Σe ${approx(g.loop, 3)}，锁住 ${g.locked.filter(Boolean).length}/6。`, `λ ${approx(g.lam, 3)}: Σe ${approx(g.loop, 3)}, ${g.locked.filter(Boolean).length}/6 locked.`);
+    if (tiny) return `λ = ${fstr(st.lam)} · Σe = ${fstr(st.loop)} · ${st.locked}/6`;
     if (lens)
       return L(
-        '和乐（MODEL）：沿闭环搬运一圈回不到原值，差额就是缺口包住的“曲率”；编译图里少一条桥，下游的复合门就失去校验。',
-        'Holonomy (MODEL): transport round the loop does not come back to its start, and the difference is the curvature the gap encloses; a compiler graph missing one bridge leaves its downstream composite gates unchecked.'
+        '输运模型中，环和 Σe 是绕环一周返回起点时的累积差。品红节点表示沿环重建的值与该顶点的原势值不同。',
+        'In this transport model, the loop sum Σe is the accumulated difference on returning to the starting vertex. Magenta vertices have a rim-reconstructed value different from their original potential.'
       );
     return st.locked === 6
-      ? L('λ = 1：桥弧完整，Σ d₀f = 0，伞面闭合，六个节点全部锁住；[y, x, x] = ‖x‖² y。', 'λ = 1: the bridge arc is whole, Σ d₀f = 0, the umbrella closes and all six nodes are locked; [y, x, x] = ‖x‖² y.')
-      : L(`λ = ${fstr(st.lam)}：Σ d₀f = ${fstr(st.loop)}，桥面 d₁e = ${fstr(st.face)}，下游三个节点失锁。`, `λ = ${fstr(st.lam)}: Σ d₀f = ${fstr(st.loop)}, d₁e = ${fstr(st.face)} on the bridge face, three downstream nodes unlocked.`);
+      ? L('λ = 1：桥弧完整，Σe = 0，伞面闭合，六个节点全部锁住；[y, x, x] = ‖x‖² y。', 'λ = 1: the bridge arc is whole, Σe = 0, the umbrella closes and all six nodes are locked; [y, x, x] = ‖x‖² y.')
+      : L(`λ = ${fstr(st.lam)}：Σe = ${fstr(st.loop)}，桥面 d₁e = ${fstr(st.face)}，下游三个节点失锁。`, `λ = ${fstr(st.lam)}: Σe = ${fstr(st.loop)}, d₁e = ${fstr(st.face)} on the bridge face, three downstream nodes unlocked.`);
   }
   /** The legend entry of the current point: the amber handle on a live stage, the ink ring that replaces it on a still. */
   const HANDLE_ITEM = () => (TRV.still ? ['ik', L('墨色圆环 · 当前', 'ink ring · current')] : ['am', L('琥珀手柄 · 当前', 'amber handle · current')]);
@@ -1254,11 +1254,11 @@
         };
       if (isZero(st.R))
         return {
-          long: two('缺共轭弧：品红伙伴 γ* 已并进青色的 γ，紫色纺锤瘪成墨色弦上的一条曲线：R = 0，体积 Ṽ = 0，月牙 detGram3 = 0；只剩一条路径，没有第二条可比，相位差 ΔΦ 无定义。', 'Missing conjugate arc: the magenta partner γ* has merged into the cyan γ and the violet spindle has flattened to one curve on the ink chord: R = 0, volume Ṽ = 0, lune detGram3 = 0; only one path is left, with no second one to compare, so the phase difference ΔΦ is undefined.'),
+          long: two('缺共轭弧：品红伙伴 γ* 已并进青色的 γ，紫色纺锤瘪成墨色弦上的一条曲线：R = 0，腰半径立方 Ṽ = 0，月牙 detGram3 = 0；只剩一条路径，没有第二条可比，相位差 ΔΦ 无定义。', 'Missing conjugate arc: the magenta partner γ* has merged into the cyan γ and the violet spindle has flattened to one curve on the ink chord: R = 0, cubed waist radius Ṽ = 0, lune detGram3 = 0; only one path is left, with no second one to compare, so the phase difference ΔΦ is undefined.'),
           fig: two('ν = 0：只剩一条曲线，体积 0，detGram3 = 0，ΔΦ 无定义。', 'ν = 0: one curve left, volume 0, detGram3 = 0, ΔΦ undefined.')
         };
       return {
-        long: two(`紫色纺锤 ℬ<sub>Ω</sub>(ν) 由青色的弧 γ 与它的品红共轭伙伴 γ* 撑开：ν = ${fstr(st.nu)} 时腰半径 R = ${fstr(st.R)}，体积 Ṽ = R³ = ${fstr(st.V)}，月牙 detGram3 = R²/4 = ${fstr(st.gram)}，相位差 ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}。伙伴越靠近 γ，纺锤越瘪。`, `The violet spindle ℬ<sub>Ω</sub>(ν) is held open by the cyan arc γ and its magenta conjugate partner γ*: at ν = ${fstr(st.nu)} the waist radius is R = ${fstr(st.R)}, the volume Ṽ = R³ = ${fstr(st.V)}, the lune detGram3 = R²/4 = ${fstr(st.gram)} and the phase difference ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}. The closer the partner comes to γ, the flatter the spindle.`),
+        long: two(`紫色纺锤 ℬ<sub>Ω</sub>(ν) 由青色的弧 γ 与它的品红共轭伙伴 γ* 撑开：ν = ${fstr(st.nu)} 时腰半径 R = ${fstr(st.R)}，腰半径立方 Ṽ = R³ = ${fstr(st.V)}，月牙 detGram3 = R²/4 = ${fstr(st.gram)}，相位差 ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}。伙伴越靠近 γ，纺锤越瘪。`, `The violet spindle ℬ<sub>Ω</sub>(ν) is held open by the cyan arc γ and its magenta conjugate partner γ*: at ν = ${fstr(st.nu)} the waist radius is R = ${fstr(st.R)}, the cubed waist radius Ṽ = R³ = ${fstr(st.V)}, the lune detGram3 = R²/4 = ${fstr(st.gram)} and the phase difference ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}. The closer the partner comes to γ, the flatter the spindle.`),
         fig: two(`ν = ${fstr(st.nu)}：R = ${fstr(st.R)}，Ṽ = ${fstr(st.V)}，detGram3 = ${fstr(st.gram)}。`, `ν = ${fstr(st.nu)}: R = ${fstr(st.R)}, Ṽ = ${fstr(st.V)}, detGram3 = ${fstr(st.gram)}.`)
       };
     }
@@ -1267,16 +1267,16 @@
     if (!st)
       return {
         long: two(`桥弧正在变弱：λ ${approx(g.lam, 3)}，闭链和 ${approx(g.loop, 3)}，接缝处的品红缺口跟着张开。`, `The bridge arc is weakening: λ ${approx(g.lam, 3)}, loop sum ${approx(g.loop, 3)}, and the magenta gap at the seam opens with it.`),
-        fig: two(`λ ${approx(g.lam, 3)}：Σ d₀f ${approx(g.loop, 3)}。`, `λ ${approx(g.lam, 3)}: Σ d₀f ${approx(g.loop, 3)}.`)
+        fig: two(`λ ${approx(g.lam, 3)}：Σe ${approx(g.loop, 3)}。`, `λ ${approx(g.lam, 3)}: Σe ${approx(g.loop, 3)}.`)
       };
     if (st.locked === 6)
       return {
-        long: two('桥弧 v₃ → v₄ 完整（λ = 1）：沿环一圈的边差之和 Σ d₀f = 0，紫色伞面在 v₁ 处闭合；六个节点经环重建的值与墨色辐条读数一致，全部青色锁住。桥弧走去再走回，回到原射线：[y, x, x] = ‖x‖² y。', 'The bridge arc v₃ → v₄ is whole (λ = 1): the edge differences round the ring add up to Σ d₀f = 0 and the violet umbrella closes at v₁; the six nodes rebuilt along the ring agree with the ink spoke readings and are all locked in cyan. Out along the bridge and back returns to the same ray: [y, x, x] = ‖x‖² y.'),
-        fig: two('λ = 1：Σ d₀f = 0，伞面闭合，六个节点锁住。', 'λ = 1: Σ d₀f = 0, the umbrella closes, six nodes locked.')
+        long: two('桥弧 v₃ → v₄ 完整（λ = 1）：沿环一圈的边差之和 Σe = 0，紫色伞面在 v₁ 处闭合；六个节点经环重建的值与墨色辐条读数一致，全部青色锁住。桥弧走去再走回，回到原射线：[y, x, x] = ‖x‖² y。', 'The bridge arc v₃ → v₄ is whole (λ = 1): the edge differences round the ring add up to Σe = 0 and the violet umbrella closes at v₁; the six nodes rebuilt along the ring agree with the ink spoke readings and are all locked in cyan. Out along the bridge and back returns to the same ray: [y, x, x] = ‖x‖² y.'),
+        fig: two('λ = 1：Σe = 0，伞面闭合，六个节点锁住。', 'λ = 1: Σe = 0, the umbrella closes, six nodes locked.')
       };
     return {
-      long: two(`桥弧只剩 λ = ${fstr(st.lam)}：闭链和 Σ d₀f = ${fstr(st.loop)}，伞面在 v₁ 处撕开一道品红接缝；桥面上 d₁e = ${fstr(st.face)} ≠ 0（品红穿孔环）。桥下游的 v₄、v₅、v₆ 经环重建的值比墨色辐条读数高 ${fstr(st.shift)}，变成品红、失锁；v₁、v₂、v₃ 仍锁住。`, `The bridge arc keeps only λ = ${fstr(st.lam)}: the loop sum is Σ d₀f = ${fstr(st.loop)} and the umbrella tears open at v₁ in a magenta seam; on the bridge face d₁e = ${fstr(st.face)} ≠ 0 (the magenta puncture ring). Downstream of the bridge, v₄, v₅ and v₆ rebuilt along the ring sit ${fstr(st.shift)} above their ink spoke readings and turn magenta, unlocked; v₁, v₂ and v₃ stay locked.`),
-      fig: two(`λ = ${fstr(st.lam)}：Σ d₀f = ${fstr(st.loop)}，锁住 ${st.locked}/6。`, `λ = ${fstr(st.lam)}: Σ d₀f = ${fstr(st.loop)}, ${st.locked}/6 locked.`)
+      long: two(`桥弧只剩 λ = ${fstr(st.lam)}：闭链和 Σe = ${fstr(st.loop)}，伞面在 v₁ 处撕开一道品红接缝；桥面上 d₁e = ${fstr(st.face)} ≠ 0（品红穿孔环）。桥下游的 v₄、v₅、v₆ 经环重建的值比墨色辐条读数高 ${fstr(st.shift)}，变成品红、失锁；v₁、v₂、v₃ 仍锁住。`, `The bridge arc keeps only λ = ${fstr(st.lam)}: the loop sum is Σe = ${fstr(st.loop)} and the umbrella tears open at v₁ in a magenta seam; on the bridge face d₁e = ${fstr(st.face)} ≠ 0 (the magenta puncture ring). Downstream of the bridge, v₄, v₅ and v₆ rebuilt along the ring sit ${fstr(st.shift)} above their ink spoke readings and turn magenta, unlocked; v₁, v₂ and v₃ stay locked.`),
+      fig: two(`λ = ${fstr(st.lam)}：Σe = ${fstr(st.loop)}，锁住 ${st.locked}/6。`, `λ = ${fstr(st.lam)}: Σe = ${fstr(st.loop)}, ${st.locked}/6 locked.`)
     };
   }
 
@@ -1331,8 +1331,8 @@
         N('gamma', off([-0.5 * SB4, 0, apR(S)(0.25) * SB4], 0, 16), 'γ', 'c-cy');
         N('partner', off([0.5 * SB4, 0, -apR(S)(0.75) * SB4], 0, -16), 'γ*', 'c-mg');
         N('R', off([0, 0, S * SB4], 30, 12), sp.st ? `R = ${fstr(sp.st.R)}` : `R ${approx(sp.R, 3)}`, 'c-cy');
-        N('body', off([-0.7 * SB4, 0, -0.3], 0, -18), sp.R > 0.001 ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : `ℬ<sub>Ω</sub>(ν ${approx(sp.nu, 2)})`) : L('一条曲线 · 体积 0', 'one curve · volume 0'), 'c-vi');
-        if (!tiny) N('phase', off([0.62 * SB4, 0, 0.3], 0, 16), sp.R > 0.001 ? `ΔΦ ${approx(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik');
+        N('body', off([-0.7 * SB4, 0, -0.3], 0, -18), sp.R > 0 ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : `ℬ<sub>Ω</sub>(ν ${approx(sp.nu, 2)})`) : L('一条曲线 · 体积 0', 'one curve · volume 0'), 'c-vi');
+        if (!tiny) N('phase', off([0.62 * SB4, 0, 0.3], 0, 16), sp.R > 0 ? `ΔΦ ${approx(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik');
       }
     }
     if (s === 'bridge') {
@@ -1341,9 +1341,14 @@
       for (let i = 0; i < 6; i++) N('v' + i, offOut(nodeAt(i, g.g[i]), HUB, 20, [0, 6]), `v${'₁₂₃₄₅₆'[i]}`, g.locked[i] ? 'c-cy' : 'c-mg');
       N('hub', off(HUB, 0, -16), 'H', 'c-vi');
       const mid = [RR * 1.02 * cs(betaAt(BRIDGE + 0.5)), RR * 1.02 * sn(betaAt(BRIDGE + 0.5)), ZB + HS * heightAt(hs, BRIDGE + 0.5)];
-      N('bridge', offOut(mid, HUB, 26, [0, -10]), g.lam > 1 - TINY ? '[y, x, x] = y' : g.st ? `λ = ${fstr(g.st.lam)}` : `λ ${approx(g.lam, 2)}`, g.lam > 1 - TINY ? 'c-cy' : 'c-mg');
-      if (abs(g.back - g.g[0]) > 0.002) N('seam', offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30), g.st ? `Σ = ${fstr(g.st.loop)}` : `Σ ${approx(g.loop, 2)}`, 'c-mg');
-      else if (!tiny) N('seam', offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]), 'Σ d₀f = 0', 'c-cy');
+      const whole = g.lam === 1;
+      N('bridge', offOut(mid, HUB, 26, [0, -10]), whole ? '[y, x, x] = y' : g.st ? `λ = ${fstr(g.st.lam)}` : `λ ${approx(g.lam, 2)}`, whole ? 'c-cy' : 'c-mg');
+      const visibleGap = abs(g.back - g.g[0]) > 0.002;
+      if (visibleGap || !tiny) {
+        const anchor = visibleGap ? offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30) : offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]);
+        const label = whole ? 'Σe = 0' : g.st ? `Σe = ${fstr(g.st.loop)}` : g.loop < 0.005 ? 'Σe > 0' : `Σe ${approx(g.loop, 2)}`;
+        N('seam', anchor, label, whole ? 'c-cy' : 'c-mg');
+      }
     }
   }
   /** A relation and its digits stay on one line; ‖ in the data face. */
@@ -1672,7 +1677,7 @@
         });
       } else {
         const sp = g0.spin;
-        $('plotTitle').innerHTML = kept(L('开口 ν 上：腰半径 R、体积 Ṽ = R³ 与月牙 detGram3 = R²/4，伙伴并进 γ（ν = 0）时一起归零', 'Over the aperture ν: the waist radius R, the volume Ṽ = R³ and the lune detGram3 = R²/4 all vanish when the partner merges into γ (ν = 0)'));
+        $('plotTitle').innerHTML = kept(L('开口 ν 上：腰半径 R、腰半径立方 Ṽ = R³ 与月牙 detGram3 = R²/4，伙伴并进 γ（ν = 0）时一起归零', 'Over the aperture ν: the waist radius R, the cubed waist radius Ṽ = R³ and the lune detGram3 = R²/4 all vanish when the partner merges into γ (ν = 0)'));
         $('plotMeta').innerHTML = kept(sp.st ? `R = ${fstr(sp.st.R)}` : `R ${approx(sp.R, 3)}`);
         strip(cv, [[P.cyan, 'R'], [P.violet, 'Ṽ = R³'], [P.magenta, 'detGram3'], NOW], [0, 1], 0, 1.04, { xTicks: narrow ? [[0, '0'], [0.5, '1/2'], [1, '1']] : SPINDLE.map((st) => [fval(st.nu), fstr(st.nu)]), yTicks: [[0, '0'], [0.25, '1/4'], [1, '1']] }, (g) => {
           g.line(sample(100, (t) => [t, RF(t)]), P.cyan, { width: 2 });
@@ -1684,8 +1689,8 @@
       }
     } else {
       const g0 = m.bridge;
-      $('plotTitle').innerHTML = kept(L('闭链和 Σ d₀f = 3(1 − λ)：只有桥弧完整（λ = 1）时为 0', 'The loop sum Σ d₀f = 3(1 − λ): zero only with the bridge arc whole (λ = 1)'));
-      $('plotMeta').innerHTML = kept(g0.st ? `Σ d₀f = ${fstr(g0.st.loop)}` : `Σ d₀f ${approx(g0.loop, 3)}`);
+      $('plotTitle').innerHTML = kept(L('闭链和 Σe = 3(1 − λ)：只有桥弧完整（λ = 1）时为 0', 'The loop sum Σe = 3(1 − λ): zero only with the bridge arc whole (λ = 1)'));
+      $('plotMeta').innerHTML = kept(g0.st ? `Σe = ${fstr(g0.st.loop)}` : `Σe ${approx(g0.loop, 3)}`);
       strip(cv, [[P.magenta, L('闭链和', 'loop sum')], [P.cyan, L('完整 λ = 1', 'whole λ = 1'), 'dot'], NOW], [-0.05, 1.05], 0, 3.2, { xTicks: LAM.map((l) => [fval(l), fstr(l)]), yTicks: [[0, '0'], [1.5, '3/2'], [3, '3']] }, (g) => {
         g.hline(0, P.ink, { width: 1.1, alpha: 0.7 });
         g.line(sample(40, (t) => [t, 3 * (1 - t)]), P.magenta, { width: 2 });
@@ -1709,7 +1714,7 @@
           ? L('同一根轴上的旋子彼此对易，它们的词只是绕 x 轴的转动 kα（cos α = −3/5）；所以节点留在 x = 0 上，三个节点的行列式为 0，detGram3 = 0。', 'Rotors about one axis commute, and their words are only the turns kα about x (cos α = −3/5); so the nodes stay on x = 0, any three have determinant 0 and detGram3 = 0.')
           : L('ν = p/q 时 R = 2pq/(p² + q²)，月牙 detGram3 = κ · spread = R²/4；ν = 1 时为 1/4，正是正交三元组的格拉姆超额。', 'For ν = p/q, R = 2pq/(p² + q²) and the lune has detGram3 = κ · spread = R²/4; at ν = 1 it is 1/4, the Gram excess of the orthogonal triad.');
       default:
-        return L('d₀f 沿任何闭链求和为 0；桥弧只剩 λ·d₀f 时，边函数 e 不再是任何势的 d₀，闭链和等于桥面上的 d₁e 之和 (λ − 1)·d。d₂(d₁e) 仍处处为 0，所以 e 能从中心 H 的锥重建出面值，却重建不出节点的势。', 'd₀f adds up to 0 along any closed chain; when the bridge keeps only λ·d₀f, the edge function e is no longer d₀ of any potential, and the loop sum equals the d₁e on the bridge face, (λ − 1)·d. d₂(d₁e) still vanishes everywhere, so the cone from the hub H rebuilds the face values but not the potential of the nodes.');
+        return L('当 λ = 1，边函数 e = d₀f，沿环重建出全部六个顶点的势值。当 0 ≤ λ < 1，改权环和 Σe = 3(1 − λ) 等于桥面的 d₁e。因此 e 不可能是环上任何势的边差。经中心 H 的锥仍能重建面值，三个下游顶点的沿环读数与原势值相差 3(1 − λ)。', 'At λ = 1 the edge function e = d₀f reconstructs the potential at all six rim vertices. For 0 ≤ λ < 1 the weighted rim sum Σe = 3(1 − λ) equals d₁e on the bridge face. Its positive value rules out a rim potential with these edge differences. The cone from H still reconstructs the face values, and three downstream readings differ from the original potentials by 3(1 − λ).');
     }
   }
   function readings(m) {
@@ -1725,7 +1730,7 @@
       fill: gf.st != null ? L(`${gf.rots} 个转动 · 余弦 ${fstr(gf.best.cos)}`, `${gf.rots} rotations · cosine ${fstr(gf.best.cos)}`) : `L ${approx(gf.v, 2)}`,
       cage: gc.st != null ? L(`${gc.rots} 个转动 ≤ 24`, `${gc.rots} rotations ≤ 24`) : `L ${approx(gc.v, 2)}`,
       collapse: go.mode === 'transverse' ? (go.st != null ? `detGram3 = 0 · ${nodeCount(go.ring.nodes)}` : `L ${approx(go.v, 2)}`) : go.spin.st ? `detGram3 = R²/4 = ${fstr(go.spin.st.gram)}` : `detGram3 ${approx(go.spin.gram, 4)}`,
-      bridge: gb.st ? `Σ d₀f = ${fstr(gb.st.loop)}` : `Σ d₀f ${approx(gb.loop, 3)}`
+      bridge: gb.st ? `Σe = ${fstr(gb.st.loop)}` : `Σe ${approx(gb.loop, 3)}`
     }[s];
     put('roKey', key);
     put('roKeySub', ` · ${L(...SCENE_NAME[s][state.lens])}`);
@@ -1738,7 +1743,7 @@
         ? `${L('缺横向', 'no transverse')} · ${go.st != null ? `L = ${go.k}` : `L ${approx(go.v, 2)}`} · ${nodeCount(go.ring.nodes)} · detGram3 = 0`
         : `${L('缺共轭', 'no conjugate')} · ${go.spin.st ? `ν = ${fstr(go.spin.st.nu)} · R = ${fstr(go.spin.st.R)} · ${fstr(go.spin.st.gram)}` : `ν ${approx(go.spin.nu, 3)} · R ${approx(go.spin.R, 4)} · ${fix(go.spin.gram, 4)}`}`
     );
-    put('roBridge', gb.st ? `λ = ${fstr(gb.st.lam)} · Σ = ${fstr(gb.st.loop)} · ${gb.st.locked}/6 · d₁e = ${fstr(gb.st.face)}` : `λ ${approx(gb.lam, 3)} · Σ ${approx(gb.loop, 3)} · ${gb.locked.filter(Boolean).length}/6 · d₁e ${approx(gb.face, 3)}`);
+    put('roBridge', gb.st ? `λ = ${fstr(gb.st.lam)} · Σe = ${fstr(gb.st.loop)} · ${gb.st.locked}/6 · d₁e = ${fstr(gb.st.face)}` : `λ ${approx(gb.lam, 3)} · Σe ${approx(gb.loop, 3)} · ${gb.locked.filter(Boolean).length}/6 · d₁e ${approx(gb.face, 3)}`);
     put('roNote', readNote());
     put('scenePill', `${L(...LENS_NAME[state.lens])} <strong>${L(...SCENE_NAME[s][state.lens])}</strong>`);
     const pillKey = {
@@ -1746,7 +1751,7 @@
       fill: ['cos', fstr(gf.best.cos)],
       cage: [L('转动', 'turns'), String(gc.rots)],
       collapse: go.mode === 'transverse' ? ['detGram3', '0'] : ['R', go.spin.st ? fstr(go.spin.st.R) : fix(go.spin.R, 3)],
-      bridge: ['Σ d₀f', gb.st ? fstr(gb.st.loop) : fix(gb.loop, 3)]
+      bridge: ['Σe', gb.st ? fstr(gb.st.loop) : fix(gb.loop, 3)]
     }[s];
     const exactPill = { gram: !!gg.st, fill: true, cage: true, collapse: go.mode === 'transverse' || !!go.spin.st, bridge: !!gb.st }[s];
     put('keyPill', `${pillKey[0]} <strong>${(exactPill ? '' : '≈ ') + pillKey[1]}</strong>`);
@@ -1756,7 +1761,7 @@
       fill: 'κ(g) = 1/5 · #words(≤ L) = (3·5^L − 1)/2 · nodes = 5^L',
       cage: '24 = 1 + 3 + 6 + 6 + 8 · ‖u.doubled‖² = 4',
       collapse: state.mode === 'transverse' ? 'u × u = 0 ⇒ detGram3 = 0 · gap ≥ arcsin(3/13)' : 'R = 2ν/(1 + ν²) · detGram3 = κ · spread = R²/4',
-      bridge: 'Σ d₀f = 0 · [y, x, x] = ‖x‖² y · d₂F = 0 ⇔ F = d₁e'
+      bridge: 'Σe = 3(1 − λ), Σ d₀f = 0, [y, x, x] = ‖x‖² y'
     }[s]);
     for (const id of ['lens', 'lensMirror']) $(id).setAttribute('aria-pressed', String(state.lens === 1));
     sChips.set(gg.st ? String(gg.k) : null, true);
@@ -2292,7 +2297,7 @@
         moving: o.f > 0,
         mode: o.mode,
         transverse: { L: o.v, nodes: o.ring.nodes, best: { node: ptStr(o.ring.best.node.pt), cos: fstr(o.ring.best.cos), gapDeg: o.ring.best.gap / DEG }, nodePoints: RING.nodes.filter((n) => n.depth <= o.k).map((n) => ptStr(n.pt)) },
-        conjugate: { nu: o.spin.nu, R: o.spin.R, V: o.spin.V, gram: o.spin.gram, dphi: o.spin.R > 1e-12 ? o.spin.dphi : null, exact: o.spin.st ? { nu: fstr(o.spin.st.nu), R: fstr(o.spin.st.R), V: fstr(o.spin.st.V), gram: fstr(o.spin.st.gram) } : null }
+        conjugate: { nu: o.spin.nu, R: o.spin.R, V: o.spin.V, gram: o.spin.gram, dphi: o.spin.R > 0 ? o.spin.dphi : null, exact: o.spin.st ? { nu: fstr(o.spin.st.nu), R: fstr(o.spin.st.R), V: fstr(o.spin.st.V), gram: fstr(o.spin.st.gram) } : null }
       },
       bridge: { k: b.k, moving: b.f > 0, lam: b.lam, loop: b.loop, g: b.g, back: b.back, locked: b.locked, lockedCount: b.locked.filter(Boolean).length, face: b.face, exact: b.st ? { lam: fstr(b.st.lam), loop: fstr(b.st.loop), face: fstr(b.st.face), locked: b.st.locked } : null, f: F_RING, bridge: [BRIDGE + 1, BRIDGE + 2] },
       layers: layers(),

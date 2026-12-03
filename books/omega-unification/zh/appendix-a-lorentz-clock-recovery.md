@@ -345,3 +345,35 @@ $$
 两条方程中，后一条的 $\lambda$ 系数减前一条恰为 $(3U_1-U_3)/(2(1+\lambda))$。若 $\lambda\ge0$，则 $U_3\le U_1$。若 $\lambda<0$，则 $U_3/U_1\le(1-\lambda/2)/(1+\lambda/2)<3$，且在固定的轴比范围内与 $3$ 保持正距离。故两方程可稳定反演。$A_1$ 的误差经 $C_t$ 传递时乘上 $O(d)$，所以 $\lambda,w_*$ 的误差均保持 $O(R_w)$。
 
 令 $m=n(n-1)/2$。除校准参考面外，需要 $2(n-2)$ 次相邻面短比较和 $m-(n-1)$ 次其他面的短比较，共 $m+n-3$ 次。这些短比较可和参考面的第一批探测同时预定，参考轴估计只在解方程时使用。
+
+## 等钟读数与沿路平行移动
+
+<a id="mirror-arc-axis-conformal-clock-holonomy"></a>
+
+**一次与两次坐标直角转弯读出同一钟时，平行输运也一定相同吗？** `MODEL` 在开矩形内沿用上文的二维计时模型，取 $g=\Omega^2g_0$，其中 $\Omega(x,y)>0$ 为 $C^2$ 函数，$g_0=dx^2+6\,dx\,dy+4\,dy^2$。选择横、纵正方向均为未来类时的时间定向。这里的直角按坐标平面的欧氏角度计。在沿坐标正方向行进的折线上，固有时为一形式 $\alpha=\Omega(dx+2\,dy)$ 的积分。[上文的同端点计时模型](#ou-forward-clock-lorentz-path-equivalence)
+
+`ARGUED` 让两条路先共走一小段水平线。随后 A 沿子矩形的底边和右边，B 沿其左边和顶边。A 转一次，B 转两次。A 减 B 的钟差是逆时针边界积分，等于 $\iint(2\Omega_x-\Omega_y)\,dx\,dy$。要求每个这样的子矩形都等时，连续性给出 $2\Omega_x=\Omega_y$。矩形与直线 $s=x+2y$ 的水平集相交于连通线段，故这恰好要求 $\Omega=F(s)$。反过来，若 $G'=F$，任意同端点的正向坐标折线都累计 $G(s_{\rm end})-G(s_{\rm start})$。
+
+在这族等时模型中，改用 $t=x+3y,\ z=\sqrt5\,y$，则 $g_0=dt^2-dz^2$，$s=t-z/\sqrt5$。令 $\sigma=\log F(s)$。在正交余标架 $e^\sigma dt,e^\sigma dz$ 中取换位矩阵 $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$。无挠结构方程给出 Levi–Civita 联络矩阵 $J\omega$，其中 $\omega=\sigma_z\,dt+\sigma_t\,dz$。沿逆时针环路的向量平行输运为 $\exp(-J\oint\omega)$。由 Stokes 公式，
+
+$$
+ d\omega=(\sigma_{tt}-\sigma_{zz})\,dt\wedge dz
+ =\frac{4}{\sqrt5}(\log F)''(s)\,dx\wedge dy .
+$$
+
+例如取 $F(s)=\exp(\lambda s^2/2)$，从 $(0,0)$ 到 $(1,1)$ 的两路先共走横向半单位。钟时完全相等，包围的面积为 $1/2$，相对输运的快度绝对值为 $2|\lambda|/\sqrt5$。要求在每个子矩形上既等时又等输运，因实 Lorentz 推进的快度没有周期，充要条件是 $\Omega=\exp(A(x+2y)+B)$，其中 $A,B$ 为实常数。此判据给出了指定计时律和指定路径族中的可检验不变量。
+
+旋量提升也可在相同标架中确定。取 Clifford 生成元 $\gamma_0^2=1,\ \gamma_1^2=-1,\ \gamma_0\gamma_1=-\gamma_1\gamma_0$，令 $K=\gamma_1\gamma_0/2$。交换子 $[K,\gamma_0]=\gamma_1$、$[K,\gamma_1]=\gamma_0$ 给出推进生成元 $J$ 的作用。旋量的平行输运满足 $d\psi=-K\omega\,\psi$。在上述二次指数例中，先沿 A、再反沿 B，所得旋量输运为 $\exp[-(\lambda/\sqrt5)\gamma_1\gamma_0]$。
+
+<a id="mirror-arc-axis-four-scale-holonomy"></a>
+
+**在四个尺度上把观察窗平移到每个位置都读到相同的钟和输运，下一层会怎样？** `MODEL` 使用[等钟的折线路径](#mirror-arc-axis-conformal-clock-holonomy)。取 $\Omega=\exp(f(s))$，$s=x+2y$，$f$ 为二次连续可微函数。从矩形左下角 $(x_0,y_0)$ 计，令 $s_0=x_0+2y_0$，矩形水平宽 $a$、竖直高 $b$。定义有向快度 $\eta$ 使逆时针环的向量输运写成 $\exp(J\eta)$。沿两坐标各积分一次给出
+
+$$
+ \eta=-\frac{2}{\sqrt5}
+ \bigl[f(s_0+a+2b)-f(s_0+a)-f(s_0+2b)+f(s_0)\bigr].
+$$
+
+`ARGUED` 取 $a=2b=h$，括号成为二阶前向差分 $\Delta_h^2 f(s_0)$。在矩形坐标模型内设四档宽度 $h_L=H/2^L$，$L=0,1,2,3$，$H>0$；这是一个可明确指定仪器宽度的比较实验。令 $T=H/8$，$f(s)=\varepsilon\cos(2\pi s/T)$，其中 $\varepsilon\ne0$。前四档的 $h_L$ 都是周期 $T$ 的整数倍，因此四档在任何容许平移处都精确读出 $\eta=0$。到 $L=4$ 时，$h=T/2$，有 $\Delta_h^2 f(s_0)=4\varepsilon\cos(2\pi s_0/T)$。在 $s_0=0$ 的相位上，快度绝对值为 $8|\varepsilon|/\sqrt5$。所有这些路径的累计钟时仍只依赖端点。
+
+若每个位置都允许取一列趋于零的宽度 $h$，则 $\Delta_h^2 f(s)/h^2\to f''(s)$。若每一个受测矩形的两支折线给出相同的向量平行输运，即它们的相对输运为恒等，则相应的 $\Delta_h^2 f(s)=0$，故 $f''(s)=0$ 处处成立，$f$ 为仿射函数。更一般地，同一标架和定向下的细尺度相对快度给出 $f''(s)=-(\sqrt5/2)\lim_{h\to0}\eta(s,h)/h^2$。所以这些数据把 $f$ 决定到一个加性仿射函数。对球面子胞，读头测量指定有向测地三角形的贝里相位。可用整数顶点及父胞格拉姆矩阵逐层计算。[球面子胞与相位约定](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-gram-phase)
