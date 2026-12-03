@@ -4,6 +4,8 @@
 
 若同一完整 Poisson 制备的宽度和中心也未知，[总体律的等价分类](#ou-population-unknown-preparation)仍能确定增益、宽度、中心的平方及相对权重。中心反号和共同权重尺度不可见；在预声明紧盒内，有限但尚未求值的前缀长度足够。先证明已知制备的显式长度结论，再处理未知制备，保留两者不同的前提。
 
+若连起始原生轨道也未知，[共轭种子对](#ou-population-unknown-native-orbit)给出两个不同有理单位轨道，其所有有限长度的原始时长律完全相同，甚至可以共用已标定权重及同一增益和制备。非例外时仍可标定增益与制备，但轨道与权重只通过时长支撑及聚合系数的比例进入观测，不能把地址重数当作另一个已观测量。
+
 ## 从钟历史辨认持续标记 {#ou-population-mark-clock-histories}
 
 **有限合法记录永不确定标记。** 每个有限支持标记下，每条原合法边的概率严格正。因此任一有限合法记录在每个支持标记下都有正似然，后验 $\pi_n(\lambda)>0$。至少两个支持标记时，这否定“每条有限精确射线／原始钟记录唯一确定其持久纵坐标”这一断言。即使观察者按已经读到的历史选择停止，只要停在有限前缀，同一前缀在其他标记下也有正概率且触发相同停止决定。给定初始射线的可数个有限停止前缀遂不能给出零错误的标记证书。这个结论允许单步条件分布彼此不同；分布可辨识不等于有限随机实现已辨认。
@@ -221,6 +223,64 @@ $$
 每个类词恰有 $\prod_hc_{j_h}$ 个兼容地址词。给定类词，在实际当前状态的该类地址中逐步均匀选择，便是与全部未知参数无关的重建核；反向擦去地址标签得到类词。因此精确等价及总变差距离都保留。[完整射线及精确跳跃时刻合同](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)也恢复类词，并是地址记录的确定读出，故有同一参数商。
 
 在 $\kappa=0$，完整行 $b_j/\sum_i b_i$ 仍识别权重比，任意 $a,u$ 则完全不可见。$m\ge2$ 时 $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ 在正增益严格正、零增益为零，故两者被精确总体律区分。$m=1$ 时每步在唯一时长类中均匀选择，任何增益和制备都不可见。任意有限组实际合法记录在每组允许参数下仍有正似然，故全域分类或紧盒有限总体识别都不给出普遍零错误的有限随机数据证书。物理制备、增益及钟单位的选择仍是独立问题；这里的新分类是既定 `MODEL` 中的 `ARGUED` 数学，不是新的 Lean 验证或完整统一。
+
+## 起始原生轨道未知时，原始时长能分辨什么？ {#ou-population-unknown-native-orbit}
+
+`MODEL` 每条独立路径在普通指令历元从同一个未知但确定的有理单位种子 $q$ 开始，沿完整原生轨道 $O_q=Gq$ 运行，其中 $G=(H\times H)/\{(1,1),(-1,-1)\}$，$H$ 是 24 元 Hurwitz 单位群。只观察每次完成的原始时长，擦去地址与射线。保留全部 64 个双侧地址、严格有符号守卫 $0<u_\alpha<1$、时长 $-\log u_\alpha$、全部重数及正有限权重；每条路径从上一节的同一有符号、计重数的单中心完整 Poisson 族抽一次绝对纵坐标标记，并一直保留。增益、宽度、有限中心与权重在路径间共用，没有种子或轨道的随机混合。
+
+**不同轨道的全长度碰撞（`ARGUED`）。** 取已有[有理霍普夫制备](appendix-a-arc-body-taiji-subarc-clocks.md#ou-fiber-fixed-axis-gate-depth)及其四元数共轭
+
+$$
+q=\frac{1+2i+2j+4k}{5},\qquad q'=\bar q=\frac{1-2i-2j-4k}{5}.
+$$
+
+两者属于不同的内禀原生 $G$ 轨道，却对任意共同的 $\kappa>0,a>0,u\in\mathbb R$ 及任意共同的正有限重叠权重 $w$，给出相同的每个有限长度时长总体律。这里的共轭是已有字母表对称；下面证明它在原守卫与持久核中保留什么。
+
+**有理单位与轨道分离。** 两个种子的范数平方均为 $(1+4+4+16)/25=1$。由[Hurwitz 原生作用的坐标描述](appendix-a-rational-orthogonal-gates.md#ou-native-integral-clock-gap)，每个 $G$ 作用的矩阵或者是底层置换为偶置换的带符号坐标置换，或者全部矩阵元为 $\pm1/2$；这些作用的行列式均为一。令 $X=(1,2,2,4)$、$X'=(1,-2,-2,-4)$。半整数矩阵的每个输出坐标都是一个奇整数的一半，因为 $X$ 的坐标和为奇数，故不能得到整数向量 $X'$。在坐标置换情形，匹配绝对值只允许恒等或交换两个值为二的坐标；后者是奇置换，故只能取恒等。此时需要三个坐标变号，与行列式一矛盾。所以 $q'\notin Gq$。又因 $-I\in G$，两者的射线轨道也不同。
+
+**守卫、重数与整条路径。** 写 $Jx=\bar x$、$g_{\ell,r}x=L_\ell x\overline{R_r}$，其中两侧因子各取遍 $(1\pm i\pm j\pm k)/2$ 的八个值。反自同构直接给出
+
+$$
+Jg_{\ell,r}J=g_{r,\ell},\qquad
+u_{r,\ell}(Jx)=(Jx)\cdot g_{r,\ell}(Jx)=x\cdot g_{\ell,r}x=u_{\ell,r}(x).
+$$
+
+因此交换两侧地址是全部 64 个字母的双射，$J$ 将 $O_q$ 送到 $O_{q'}$。它保持带符号重叠本身：负值仍被排除，重叠零与一仍被排除，没有改为绝对重叠。合法地址的原始时长与重数逐项相同，故 $T_{O_q}=T_{O_{q'}}$ 且 $c_{O_q}(t)=c_{O_{q'}}(t)$。这两个轨道不是常时长例外：用[原地址重叠公式](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state) $u_{\ell,r}(q)=(1+\ell^{\mathsf T}\operatorname{Ad}_q r)/4$，取 $\ell=(1,1,1)$、$r=(1,1,1)$ 或 $(1,1,-1)$，上述已给共轭旋转分别给出 $21/25$ 与 $1/50$，均严格合法且不同。
+
+对每个有限标记 $\lambda$，上述双射保持原核的分子及完整归一量 $D_O(\kappa\lambda)$。从对应起点逐步交换地址，将每条合法路径双射到其共轭路径，保持每一步时长及条件路径概率。按同一个完整 $p_{a,u}(\lambda)$ 求和便保持混合路径律；混合质量非负且和为一，条件路径概率至多为一，故无需谱矩或截断。于是擦去地址和射线后，每个有限长度的时长律都相同，原始总时长也相同。这是同一持久标记的路径论证，不是从一步边缘相同推断联合律相同；两边没有重标度时长或重新抽取标记。
+
+**未知轨道下的参数商。** 更一般地，比较任意两个上述候选轨道及各自在路径间共用的允许参数组。先由一次完成的精确总体律读取支撑 $T_O$：每个合法地址与每个谱质量都严格为正，因此每个 $t\in T_O$ 都有正概率，支撑外概率为零。全长度等价必先有相同的实际支撑 $T=T_O=T_{O'}$。此后置
+
+$$
+\begin{aligned}
+b_O(t)&=c_O(t)w(e^{-t}),\quad b_{O'}(t)=c_{O'}(t)w'(e^{-t}),\\
+f_{O,\kappa\lambda}(t)&=\frac{b_O(t)e^{-\kappa\lambda t}}
+{\sum_{s\in T}b_O(s)e^{-\kappa\lambda s}}.
+\end{aligned}
+$$
+
+[原持久核的直方图证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)保证在给定标记后，相继时长条件独立同分布。以 $Q_\ell^O$ 表示前 $\ell$ 次完成的时长联合律。若 $|T|\ge2$，上一节的有序原子、指数和与 Poisson 质量恢复证明只用相同的实际 $T$、正系数 $b$、正增益及该完整制备族。因此逐项适用，给出精确的充要条件
+
+$$
+Q_\ell^{O}=Q_\ell^{O'}\ (\ell\ge1)
+\quad\Longleftrightarrow\quad
+\begin{cases}
+\kappa'=\kappa,\quad a'=a,\quad (u')^2=u^2,\\
+\exists C>0:\ b_{O'}(t)=C b_O(t)\quad(t\in T).
+\end{cases}
+$$
+
+其中支撑相同是已先核对的前提。反向由相同条件时长行与混合质量直接成立。总体律确定的是 $b$ 的比例类，不分别观测 $c_O$ 与 $w$。若两边共用同一已标定 $w$，最后一个条件化为 $c_{O'}(t)=C c_O(t)$；上面的共轭对有 $C=1$。若权重可作为干扰参数分别自由拟合，相同支撑上的任意两个候选都可取
+
+$$
+w'(e^{-t})=C\frac{c_O(t)}{c_{O'}(t)}w(e^{-t})\qquad(t\in T)
+$$
+
+使全部时长律相同；这些权重仍正、有限且各自在所有路径间固定。轨道外的权重不可见。已知制备的 $2|T|-2$ 结论及紧盒逆界仍须满足各自前提，这里没有给未知种子一个统一前缀或统一逆界。
+
+**例外与仍待分类的几何。** [常时长行的完整分类](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)表明，有理单位种子中 $|T_O|=1$ 恰是单个 Hurwitz 轨道：$T_O=\{\log2\}$，每行有 24 个合法地址，重叠全为 $1/2$；重叠零与一均不进入守卫。此时时长记录恒为 $\log2$ 的重复，增益、制备与该唯一权重都不可见。其余有理单位轨道均适用上面的非例外参数商。共轭对已证明这个时长投影不能确定内禀轨道；尚未分类的是全部有理单位种子中 $T_{O_q}$ 的等值纤维，尤其已验证字母表对称之外是否还有相同支撑，以及共享已标定权重时何时另有成比例直方图。已有[匿名转角多重集分类](appendix-a-hopf-fiber-clocks.md#ou-anonymous-gate-turn-spectrum)在指定角域保留全部 64 个转角及重数，观测不同，不能代替这里经守卫与随机抽样后的时长记录。上一节按已知轨道重建地址的核也依赖该轨道；它不把未知轨道上的擦除时长自动提升为固定标签或射线观测。
+
+**有限数据的支撑边界。** 对任意固定候选，有限条独立路径的已实现时长记录有严格正似然，当且仅当每个已见时长都属于其 $T_O$：支撑内每个有限词的条件概率乘积严格正，再对正谱质量混合；支撑外则为零。因此一个支撑外时长可排除候选，有限次未见某时长则不能证明其概率为零。同支撑候选的每个有限数据律互相绝对连续，给不出普遍零错误的精确参数证书；不同支撑不能沿用这个共同似然断言。上面的共轭对更强，所有有限总体律本来就完全相同。这些结论是原 `MODEL` 内的 `ARGUED` 数学，未选择物理制备或建立完整统一。
 
 ## 一位参考读数怎样改变恢复时钟分组律的采样代价？ {#ou-reference-partition-sampling-cost}
 
@@ -537,13 +597,19 @@ $$
 
 已有奇偶性下界 $|F|\ge1/H^2$。当分子绝对值为一时，模三余数为 $2(b+c+d)^2$，故只能取 $-1$。
 
-下面构造无穷多种取等的分母。从 $(s,H)=(1,1)$ 出发，迭代 $(s,H)\mapsto(5s+6H,4s+5H)$。直接展开可见 $2s^2-3H^2=-1$ 保持不变，$H$ 为严格递增的奇数。取 $S=\pm s$ 使 $S\equiv1\pmod3$，并令
-
+::: {.theorem #thm-ou-pell-sharp-diagonal-rotors title="任意大最小公分母上的 Pell 旋子" lean="D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal.unbounded_pell_rotors"}
+对每个自然数 $N$，存在整数 $H,x,y,z$，其中 $H>N$。纯有理四元数 $q=(xi+yj+zk)/H$ 的范数平方为 $1$。对 $\ell=i+j+k$，令 $F$ 为 $q\ell\bar q$ 的三个虚部坐标之和，则
 $$
-z=(S-1)/3,\qquad x+y=(2S+1)/3,\qquad x-y=H .
+2(x+y+z)^2-3H^2=-1,\qquad H^2F=-1 .
 $$
+$Hq$ 的各坐标都是整数。对任意整数 $k$，若 $kq$ 的各坐标都是整数，则 $H\mid k$。因此 $H$ 是 $q$ 的最小正公分母。
+:::
 
-右侧给出的和与差均为奇数，所以 $x,y,z$ 为整数。它们的和为 $S$，平方和为 $H^2/2+(2S^2+1)/6=H^2$。若有公共素因子同时整除 $H,x,y,z$，它也整除 $H,S$，这与 Pell 恒等式矛盾。因此纯单位旋子 $q=(xi+yj+zk)/H$ 的最小分母就是 $H$，代入首式精确给出 $F=-1/H^2$。开头的两个非平凡起点是 $(i-8j-4k)/9$ 与 $(81i-8j+36k)/89$。沿这族制备 $H^2|F|$ 恒等于一，固定坐标轴制备则有[一阶精度下限](#mirror-arc-axial-rational-height-sharp-law)。共同拍长取 $D>2\pi/3$ 时，两条四拍路线在每个起点都有同一端点和同一总固有时。
+::: proof
+从 $(s,H)=(1,1)$ 出发，沿 Pell 递推 $(s,H)\mapsto(5s+6H,4s+5H)$ 每次取两步。所得 $H$ 趋于无穷，$s\equiv 1\pmod 3$ 且 $2s^2-3H^2=-1$。取 $z=(s-1)/3$、$x+y=(2s+1)/3$、$x-y=H$，则 $x+y+z=s$ 且 $x^2+y^2+z^2=H^2$。代入共轭读数公式得到 $H^2F=-1$。若整数 $k$ 消去 $q$ 的所有分母，则 $H\mid ks$。由 $k=3kH^2-2s(ks)$ 得 $H\mid k$。完整证明由 Lean 内核检查。
+:::
+
+这族每次迭代两步的构造给出的前两个非平凡起点是 $(81i-8j+36k)/89$ 与 $(7921i-800j+3560k)/8721$。沿这族制备 $H^2|F|$ 恒等于一，固定坐标轴制备则有[一阶精度下限](#mirror-arc-axial-rational-height-sharp-law)。共同拍长取 $D>2\pi/3$ 时，两条四拍路线在每个起点都有同一端点和同一总固有时。
 
 <a id="measurement-arc-rational-height-prime-obstruction"></a>
 
@@ -711,7 +777,7 @@ $$
 
 <a id="mirror-arc-octant-angular-clock-common-slope"></a>
 
-**遮住前两对零点以后，钟计数的平均斜率和波动怎样变化？** `ARGUED` 对[两对零点的八次角权](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L724)，线性基准仍为 $X/\pi$。事实上，取任意固定、均值为一、有界变差的偶周期角权 $w$（周期 $2\pi$）。记 $C_w(X)$ 为既约分母不超过 $X$ 的正边界钟之加权和。则
+**遮住前两对零点以后，钟计数的平均斜率和波动怎样变化？** `ARGUED` 对[两对零点的八次角权](appendix-a-complementary-calibration-design.md#mirror-arc-octant-positive-angular-two-nulls)，线性基准仍为 $X/\pi$。事实上，取任意固定、均值为一、有界变差的偶周期角权 $w$（周期 $2\pi$）。记 $C_w(X)$ 为既约分母不超过 $X$ 的正边界钟之加权和。则
 
 $$
 C_w(X)=X/\pi+O\!\left((\|w\|_\infty+\operatorname{Var}(w))\sqrt X\log(2X)\right),\qquad X\ge2 .
@@ -719,7 +785,7 @@ $$
 
 为看清角度，把勾股参数写为 $m>n>0$，$\vartheta=\arg(m+in)\in(0,\pi/4)$。两条有序直角边对应的角权都是 $w(8\vartheta)$，因为交换把四倍角变为它的负值模 $2\pi$。给定任意前缀扇区 $0<\vartheta\le u\le\pi/4$，先数 $m^2+n^2\le Y$ 且 $m,n$ 奇偶不同的格点。两种模二格类合占面积的一半，所得为 $uY/4+O(\sqrt Y+1)$，误差对 $u$ 一致：每个格类用边长二的方格覆盖，只有沿两条直边及圆弧的 $O(\sqrt Y+1)$ 个边界格可能影响计数。再按奇公因子作莫比乌斯反演并乘二，扇区原始有序读数为 $4uX/\pi^2+O(\sqrt X\log(2X))$。这里用了 $\prod_{p>2}(1-p^{-2})=8/\pi^2$。对这个一致的前缀估计按角权作分部求和，主项系数为 $(4/\pi^2)\int_0^{\pi/4}w(8u)\,du=1/\pi$，误差按总变差控制；取扇区端点的单侧极限也服从同一界。
 
-对于上述八次权，令 $E_w(X)=C_w(X)-X/\pi$。第三对零点处的累计计数留数模大于 $0.15217869067$。沿用[非负 Mellin 积分的双侧论证](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-two-sided-first-zero-bound)，得到
+对于上述八次权，令 $E_w(X)=C_w(X)-X/\pi$。第三对零点处的累计计数留数模大于 $0.15217869067$。沿用[非负 Mellin 积分的双侧论证](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-two-sided-first-zero-bound)，得到
 
 $$
 \limsup_{X\to\infty}E_w(X)/X^{1/4}\ge0.15217869067,\qquad
@@ -730,7 +796,7 @@ $$
 
 <a id="mirror-arc-rational-angular-frame-averages"></a>
 
-**把观察标架转几次再作正权平均，能保证读回等权钟计数吗？** `MODEL` 保持有理边界点不动，将角响应 $w(4\alpha)$ 的探测器转过物理角 $\delta_j$，记录 $w(4\alpha-4\delta_j)$。容许权函数整体的标定初相未知。要求对每个均值为一、次数至多为 $d$ 的角响应，以及每个方向，都以同一组非负读数权恢复常数一。于是逐点恢复的等权计数也恢复了[被角向选择消去的零点信号](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L724)。
+**把观察标架转几次再作正权平均，能保证读回等权钟计数吗？** `MODEL` 保持有理边界点不动，将角响应 $w(4\alpha)$ 的探测器转过物理角 $\delta_j$，记录 $w(4\alpha-4\delta_j)$。容许权函数整体的标定初相未知。要求对每个均值为一、次数至多为 $d$ 的角响应，以及每个方向，都以同一组非负读数权恢复常数一。于是逐点恢复的等权计数也恢复了[被角向选择消去的零点信号](appendix-a-complementary-calibration-design.md#mirror-arc-octant-positive-angular-two-nulls)。
 
 `ARGUED` 记不同的有效节点为 $z_j=e^{4i\delta_j}$，正权为 $b_j$。判据是 $\sum b_j=1$ 且 $\sum b_jz_j^k=0$ 对 $1\le k\le d$ 成立。充分性来自有限傅里叶展开；必要性只需用带任意初相的非负测试权 $1+\cos(k\theta+\beta)$。负频率由共轭恢复。对任意实旋转角，最少需要 $d+1$ 次。事实上，函数 $1,z,\ldots,z^d$ 在该离散测度中有单位 Gram 矩阵，所以至少要有 $d+1$ 个节点；均匀正多边形达到此数。
 
@@ -742,7 +808,7 @@ $$
 
 <a id="mirror-arc-rational-angular-all-degrees"></a>
 
-**上一实验所需的七次和十七次，是否来自同一条计数律？** `ARGUED` 对每个整数 $d\ge1$，在[有理物理旋转的四倍角读出](#mirror-arc-rational-angular-frame-averages)中，精确恢复所有次数至多为 $d$ 的均值所需的最少标架数恰为 $2d+1$。
+**上一实验所需的七次和十七次，是否来自同一条计数律？** `ARGUED` 对每个整数 $d\ge1$，在[有理物理旋转的四倍角读出](appendix-g-native-population-clock-calibration.md#mirror-arc-rational-angular-frame-averages)中，精确恢复所有次数至多为 $d$ 的均值所需的最少标架数恰为 $2d+1$。
 
 ::: {.theorem #thm-ou-dyadic-central-elementary title="中央基本对称和非零" lean="D5/S3/Analytic/Interpolation/DyadicCentralElementary.central_elementary_ne_zero"}
 设 $R$ 为特征零交换整环，$2$ 在 $R$ 中不可逆。对任意非负整数 $d$ 以及任意 $u_1,\ldots,u_{2d}\in R$，令 $z_j=1+4u_j$。则
@@ -753,7 +819,7 @@ $$
 :::
 
 ::: proof
-令 $V$ 为 $\binom{2d}{d}$ 中因子 $2$ 的指数。展开乘积后，常数项为该二项式系数，每个含 $h\ge1$ 项扰动的单项式有系数 $4^h\binom{2d-h}{d-h}$，可被 $2^{V+1}$ 整除。若总和为零，约去 $2^V$ 就得到一个奇整数在 $R$ 中是 $2$ 的倍数，从而 $2$ 可逆。应用时取奇分母高斯有理数环，其中 $2$ 不可逆，且本文的四倍角节点满足 $z_j-1\in8R\subseteq4R$。这给出下界论证所需的非零系数。正权标架的构造见下文。
+令 $V$ 为 $\binom{2d}{d}$ 中因子 $2$ 的指数。展开乘积后，常数项为该二项式系数，每个含 $h\ge1$ 项扰动的单项式有系数 $4^h\binom{2d-h}{d-h}$，可被 $2^{V+1}$ 整除。若总和为零，约去 $2^V$ 就得到一个奇整数在 $R$ 中是 $2$ 的倍数，从而 $2$ 可逆。应用时取奇分母高斯有理数环，其中 $2$ 不可逆，且本文的四倍角节点满足 $z_j-1\in8R\subseteq4R$。这给出下界论证所需的非零系数。完整证明由 Lean 内核检查。
 :::
 
 假设至多 $2d$ 个节点可行，把节点列表用 $1$ 补至 $2d$ 项以构造首一多项式 $P(z)=\prod_{j=1}^{2d}(z-z_j)$。补项只是加在多项式中。原来每个实测节点仍是根，故对原数据取平均有 $\sum b_j z_j^{-d}P(z_j)=0$。从 $-d$ 到 $d$ 的矩条件迫使 $P$ 的中心系数为零。这一系数等于 $(-1)^d e_d(z_1,\ldots,z_{2d})$，其中 $e_k$ 是基本对称多项式。
@@ -773,23 +839,23 @@ $$
 
 <a id="mirror-arc-hexagram-prime-lapse-calibration"></a>
 
-**若 §38.18 的六十四卦门能到达的每只静止钟都同速，还能漏掉哪一片空间？** `MODEL` 在[正交光程无法测出共形钟速的模型](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L868)中，取
+**若 [§38.18 的六十四卦门](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours)能到达的每只静止钟都同速，还能漏掉哪一片空间？** `MODEL` 在[正交光程无法测出共形钟速的模型](appendix-a-complementary-calibration-design.md#mirror-arc-orthogonal-light-conformal-clock-rates)中，取
 
 $$
 V(n)=1+\eta n_1n_2n_3,\qquad |\eta|\le1 .
 $$
 
-由 $|n_1n_2n_3|\le1/(3\sqrt3)$，这是正钟速。由带符号旋子 $q=1$ 开始，卦门作 $q\mapsto lq\bar r$，把 $H(q)=qi\bar q/\|q\|^2$ 选为接收钟的位置。读同一路线上的两个相继脉冲，按两地静止钟的接收周期与发射周期之比记录 $V(H(q))/V(e_1)$。[原生卦门的六个有向轴](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-g-native-population-clock-calibration.md?plain=1#L951)
+由 $|n_1n_2n_3|\le1/(3\sqrt3)$，这是正钟速。由带符号旋子 $q=1$ 开始，卦门作 $q\mapsto lq\bar r$，把 $H(q)=qi\bar q/\|q\|^2$ 选为接收钟的位置。读同一路线上的两个相继脉冲，按两地静止钟的接收周期与发射周期之比记录 $V(H(q))/V(e_1)$。[原生卦门的六个有向轴](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours)
 
 `ARGUED` 任意多次卦门只产生赫维茨单位，它们的共轭作用由坐标循环置换与偶数次变号生成。因而从单位初值选出的接收钟只能在六个坐标轴端，全部给出周期比一。上述 $V$ 在整个四面体旋转群下也不变。对这种对称性的球面多项式，没有次数一或二的非恒定例子：偶数次变号消去一次项和全部混合二次项，循环置换给三个平方项相同系数，而球面上平方和为一。因此三次是可以隐藏此种对称钟差的最低次数。
 
-再允许[§30.6 的范数五素旋子](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-g-native-population-clock-calibration.md?plain=1#L959)左乘，其六个轴向选项为 $1\pm2i,1\pm2j,1\pm2k$。即使前后免费插入任意卦门，单枚素旋子 $p$ 只能使末态成为 $h_1 p h_2$，其中 $h_1,h_2$ 是赫维茨单位。$h_2$ 先把被共轭的 $i$ 送到某个带符号坐标轴；$p$ 绕一个坐标轴旋转，所得向量至少有一个零坐标，$h_1$ 仍保留这项性质。这些钟依旧读一。
+再允许[§30.6 的范数五素旋子](appendix-a-complementary-calibration-design.md#mirror-arc-prime-throat-signed-octant-word)左乘，其六个轴向选项为 $1\pm2i,1\pm2j,1\pm2k$。即使前后免费插入任意卦门，单枚素旋子 $p$ 只能使末态成为 $h_1 p h_2$，其中 $h_1,h_2$ 是赫维茨单位。$h_2$ 先把被共轭的 $i$ 送到某个带符号坐标轴；$p$ 绕一个坐标轴旋转，所得向量至少有一个零坐标，$h_1$ 仍保留这项性质。这些钟依旧读一。
 
 两枚素旋子就足够。依次左乘 $1+2k$ 与 $1+2i$，得 $q=1+2i-4j+2k$，霍普夫位置为 $(-15,-12,16)/25$。那里相对于 $e_1$ 的脉冲周期比为 $1+(2880/15625)\eta$。只要 $\eta\ne0$，两步就使隐藏钟差显现，一步的下界说明它已最短。这里的门数计算的是把接收器指向指定位置的代价，脉冲时间在制备完成后测量。
 
 <a id="mirror-arc-two-prime-gate-lapse-tomography"></a>
 
-**把[两素数门的钟差检验](#mirror-arc-hexagram-prime-lapse-calibration)用于任意球面多项式钟场，可完整恢复到几次？** `MODEL` 固定发射钟 $e_1$，以 $V(e_1)$ 为单位，逐点记录正的周期比 $V(x)/V(e_1)$。原生卦门免费，额外允许至多两枚范数五旋子。每一类原生共轭都把六枚素旋子置换为同一集合；把其间的原生因子移到字的两端，只须从六个有向轴逐次作轴向旋转。由此可达点数在零、一步、两步时分别为 $6,30,150$。两步清单可由下列五种坐标取全部排列和符号形成：
+**把[两素数门的钟差检验](appendix-g-native-population-clock-calibration.md#mirror-arc-hexagram-prime-lapse-calibration)用于任意球面多项式钟场，可完整恢复到几次？** `MODEL` 固定发射钟 $e_1$，以 $V(e_1)$ 为单位，逐点记录正的周期比 $V(x)/V(e_1)$。原生卦门免费，额外允许至多两枚范数五旋子。每一类原生共轭都把六枚素旋子置换为同一集合；把其间的原生因子移到字的两端，只须从六个有向轴逐次作轴向旋转。由此可达点数在零、一步、两步时分别为 $6,30,150$。两步清单可由下列五种坐标取全部排列和符号形成：
 
 $$
 (25,0,0),\ (15,20,0),\ (7,24,0),\ (12,15,16),\ (9,12,20)
@@ -818,7 +884,7 @@ $$
 
 <a id="mirror-arc-prime-gate-exact-denominator-depth"></a>
 
-**若接收钟的位置已经给出，有办法读出它到六个原生轴端的最短素旋子路线吗？** `MODEL` 沿用[两门取样](#mirror-arc-two-prime-gate-lapse-tomography)的六个范数五转动，原生门可免费把起点选在任一有向轴端。所有原生标架变换均可移到素数门字的两端，并相应置换轴向门。先固定外部标架，把路线记录为对空间方向逐次施行的轴向转动。
+**若接收钟的位置已经给出，有办法读出它到六个原生轴端的最短素旋子路线吗？** `MODEL` 沿用[两门取样](appendix-g-native-population-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography)的六个范数五转动，原生门可免费把起点选在任一有向轴端。所有原生标架变换均可移到素数门字的两端，并相应置换轴向门。先固定外部标架，把路线记录为对空间方向逐次施行的轴向转动。
 
 `ARGUED` 能恰好到达的有理单位方向，恰为最小公分母是五的幂的那些方向。若最小分母为 $5^d$，最短素数门数就是 $d$。每一步的转动矩阵分母为五，给出门数下界。为构造最短路线，写 $n=(A,B,C)/5^d$，其中 $d>0$ 且三个分子不都被五整除。因三平方和为 $5^{2d}$，平方模五只能取 $0,1,4$，必有恰一个坐标被五整除；循环置换坐标，设它为 $A$。于是 $B,C$ 都是模 $25$ 的单位，且 $B^2+C^2=0\bmod25$。故 $C/B$ 只能为 $7$ 或 $-7\bmod25$：$(v-7)(v+7)$ 被 $25$ 整除，两个因子不可能同时被五整除。
 
@@ -828,11 +894,11 @@ $$
 
 <a id="mirror-arc-two-prime-gate-positive-cubature"></a>
 
-**若观察者只要整个球面的平均钟速，同样的两枚素数门能测到多高的次数？** `MODEL` 对[两步可达的 150 个钟点](#mirror-arc-two-prime-gate-lapse-tomography)，在每一类带符号排列中均匀选点，用一组固定正权在类间选取。目标是单位圆球上归一化面积测度的积分。采用发射钟作单位，所积函数为各接收钟的周期比。
+**若观察者只要整个球面的平均钟速，同样的两枚素数门能测到多高的次数？** `MODEL` 对[两步可达的 150 个钟点](appendix-g-native-population-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography)，在每一类带符号排列中均匀选点，用一组固定正权在类间选取。目标是单位圆球上归一化面积测度的积分。采用发射钟作单位，所积函数为各接收钟的周期比。
 
 `ARGUED` 零步、至多一步、至多两步的最高精确积分次数分别为三、五、十一。对任意候选权重，可先在所有带符号坐标置换下取平均。面积测度有相同对称性，精确次数予以保留。只须在对称多项式上检验，因为其他多项式的积分与实验都等于其对称化后的值。写 $X=x^2,Y=y^2,Z=z^2$，有 $X+Y+Z=1$；因此对称化后只余 $p=XY+YZ+ZX,\ q=XYZ$ 两个生成元，球面次数分别为四、六。轴端有 $p=0$，故零步精确到三次。一步目录增加 $(3,4,0)/5$ 一类，在此类上的 $p=144/625$；给它总质量 $125/144$，其余给轴端，即使 $p$ 的均值为 $1/5$。所有一步点的 $q$ 均为零，而面积平均为 $1/105$，故五次已最优。
 
-两步依上节的五种坐标型顺序取列。以 $1,p,q,p^2,pq$ 取行得到 $5\times5$ 矩阵 $A$。求解
+两步依[五种坐标型的顺序](#mirror-arc-two-prime-gate-lapse-tomography)取列。以 $1,p,q,p^2,pq$ 取行得到 $5\times5$ 矩阵 $A$。求解
 
 $$
 A w=(1,\ 1/5,\ 1/105,\ 1/21,\ 1/385)^{\mathsf T}.
@@ -840,11 +906,11 @@ $$
 
 右列可由球面对称的高斯积分求出：$\mathbb E[X^aY^bZ^c]=(2a-1)!!(2b-1)!!(2c-1)!!/(2a+2b+2c+1)!!$，其中 $(-1)!!=1$。把每个有理元映到模 $65537$ 的域，行列式为 $37004$。有理解的五个分量分别落在 $(.011,.012),(.248,.249),(.284,.285),(.054,.055),(.402,.403)$。所取权重是方程的精确解，每个有向钟点都保留正权。以上各行已穷尽次数十一以内的对称单项式。
 
-若想精确到十二次，先前五行仍迫使这一组质量。但对 $q^2$，这组权给出的均值减去面积平均 $1/5005$ 恰为 $11681279/1221923828125$。即使允许各钟点另取有符号权重，对称化后也会遇到同一差额。于是两步可以精确积分任意十一次钟场；前节的九次不可见方向依然存在，它含 $xyz$ 因子且面积平均为零。这两项结论分别由测量平均和恢复全场的需求决定。
+若想精确到十二次，先前五行仍迫使这一组质量。但对 $q^2$，这组权给出的均值减去面积平均 $1/5005$ 恰为 $11681279/1221923828125$。即使允许各钟点另取有符号权重，对称化后也会遇到同一差额。于是两步可以精确积分任意十一次钟场；[九次不可见方向](#mirror-arc-two-prime-gate-lapse-tomography)依然存在，它含 $xyz$ 因子且面积平均为零。这两项结论分别由测量平均和恢复全场的需求决定。
 
 <a id="mirror-arc-two-prime-gate-landau-residual"></a>
 
-**对十一次球面多项式都准确的素旋子制备，在黎曼零点驱动的振荡实验里仍会留下什么？** `MODEL` 取[两门的 150 点正权](#mirror-arc-two-prime-gate-positive-cubature)。固定极轴 $e_1$，读数端在一个标记为 $n$ 的制备和一个正纵坐标 $\gamma$ 上输出 $\cos(t\gamma\, n\cdot e_1)$。这样共轭的两枚零点给相同的实读数。使用书中[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)及[附录 C 的定频 Landau 公式](appendix-c.md)，按解析重数累加正纵坐标。输入频率和角度耦合由这个实验指定。
+**对十一次球面多项式都准确的素旋子制备，在黎曼零点驱动的振荡实验里仍会留下什么？** `MODEL` 取[两门的 150 点正权](appendix-g-native-population-clock-calibration.md#mirror-arc-two-prime-gate-positive-cubature)。固定极轴 $e_1$，读数端在一个标记为 $n$ 的制备和一个正纵坐标 $\gamma$ 上输出 $\cos(t\gamma\, n\cdot e_1)$。这样共轭的两枚零点给相同的实读数。使用书中[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)及[附录 C 的定频 Landau 公式](appendix-c.md)，按解析重数累加正纵坐标。输入频率和角度耦合由这个实验指定。
 
 `ARGUED` 连续均匀球面的单行读数为 $\sin(t\gamma)/(t\gamma)$，因为 $n\cdot e_1$ 在 $[-1,1]$ 上均匀。离散角权的单行读数在 $t\gamma=0$ 附近与它的差至多为 $2|t\gamma|^{12}/12!$：至十一次的泰勒多项式被精确积分，两端的余项分别按导数界估计。然而在 $t\gamma=50\pi$ 时，150 个端点全报一而面积平均为零。这可用第一枚零点和一次已知延迟 $50\pi/\gamma_1$ 检查。
 
@@ -861,7 +927,7 @@ $$
 
 <a id="mirror-arc-conformal-wave-propagation-and-cut"></a>
 
-**若传播在观察者的中间切面上拼接，共形钟速会被计算两次吗？** `MODEL` 在[正交光程实验](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/zh/appendix-a-native-transverse-probe-resolution.md?plain=1#L868)的三维时空 $g=V^2\bar g$ 上另设一台波动仪器。这次选无质量、共形耦合的标量场，$P_g=\Box_g-R_g/8$，$R_g$ 表示标量曲率。用推迟基本解表示脉冲响应，核按源处的时空体积元归一化。背景是无边界的全局双曲圆球柱，$V$ 为与时间无关的光滑正函数。该方程指定了相干传播的动力学。[共形标量场与推迟解的方法](https://arxiv.org/abs/0806.0803)
+**若传播在观察者的中间切面上拼接，共形钟速会被计算两次吗？** `MODEL` 在[正交光程实验](appendix-a-complementary-calibration-design.md#mirror-arc-orthogonal-light-conformal-clock-rates)的三维时空 $g=V^2\bar g$ 上另设一台波动仪器。这次选无质量、共形耦合的标量场，$P_g=\Box_g-R_g/8$，$R_g$ 表示标量曲率。用推迟基本解表示脉冲响应，核按源处的时空体积元归一化。背景是无边界的全局双曲圆球柱，$V$ 为与时间无关的光滑正函数。该方程指定了相干传播的动力学。[共形标量场与推迟解的方法](https://arxiv.org/abs/0806.0803)
 
 `ARGUED` 写 $f=\log V$，以下内积和微分先按 $\bar g$ 取。由三维变换式 $\Box_g\phi=V^{-2}(\bar\Box\phi+\langle df,d\phi\rangle)$ 及 $R_g=V^{-2}(\bar R-4\bar\Box f-2\langle df,df\rangle)$，对乘积微分可得 $P_g(V^{-1/2}\psi)=V^{-5/2}P_{\bar g}\psi$。两度规有同样的因果支撑，体积元则乘 $V^3$，所以推迟核满足分布恒等式
 

@@ -4,6 +4,8 @@ Consider the [raw-clock histories of a complete native orbit](appendix-a-hopf-fi
 
 If the width and center of the same full Poisson preparation are also unknown, the [population-law classification](#ou-population-unknown-preparation) still determines gain, width, squared center and relative weights. Center reflection and a common weight scale are invisible; on a predeclared compact box, a finite but unevaluated prefix length suffices. We first prove the explicit length bound for a known preparation, then treat the unknown preparation with its distinct premises.
 
+If the initial native orbit is also unknown, the [conjugate seed pair](#ou-population-unknown-native-orbit) gives distinct rational unit orbits with equal raw-duration laws at every finite length, even under shared calibrated weights and identical gain and preparation. Away from the exception, gain and preparation remain identifiable, while orbit and weights enter the observation through the duration support and proportional aggregate coefficients. Address counts are not an additional observed quantity.
+
 ## Identifying a retained mark from clock histories {#ou-population-mark-clock-histories}
 
 **A finite legal record never determines the mark.** At every finite supported mark, every original legal edge has strictly positive probability. Each finite legal record therefore has positive likelihood at every supported mark, giving $\pi_n(\lambda)>0$. With at least two marks, this refutes the assertion that every finite exact ray/raw-clock record uniquely determines its persistent ordinate. Even if an observer chooses when to stop from the observed history, a finite stopping prefix has positive probability under other marks and triggers the same stopping decision. Conditional on the initial ray, the countably many finite stopping prefixes thus cannot give a zero-error mark certificate. Single-step conditional distributions may nevertheless differ: statistical identifiability does not identify a parameter from a finite random realization.
@@ -221,6 +223,64 @@ $$
 Each class word has exactly $\prod_hc_{j_h}$ compatible address words. Given the class word, choose uniformly at each step among that class's addresses at the actual current state. This reconstruction kernel is independent of every unknown parameter; erasing address labels gives the reverse map. Exact equivalence and total variation distances are therefore preserved. The [full-ray and exact-jump-time contract](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction) also recovers the class word and is a deterministic readout of the address record, so it has the same parameter quotient.
 
 At $\kappa=0$, the full row $b_j/\sum_i b_i$ still identifies weight ratios, while every $a,u$ is invisible. For $m\ge2$, $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ is strictly positive at positive gain and zero at zero gain, so exact population laws distinguish them. For $m=1$, each step is uniform within the sole duration class, and every gain and preparation is invisible. Every finite collection of realized legal records still has positive likelihood at every admissible tuple. Neither the global classification nor compact-box finite population identification therefore gives a universally error-free certificate from finite random data. Selecting a physical preparation, gain and clock unit remains separate. This classification is `ARGUED` mathematics within the stated `MODEL`, not new Lean verification or complete unification.
+
+## What can raw durations distinguish when the initial native orbit is unknown? {#ou-population-unknown-native-orbit}
+
+`MODEL` Each independent path begins at an ordinary instruction epoch from the same unknown deterministic rational unit seed $q$ and evolves on the complete native orbit $O_q=Gq$, where $G=(H\times H)/\{(1,1),(-1,-1)\}$ and $H$ is the 24-element Hurwitz unit group. Observe each completed raw duration, erasing addresses and rays. Retain all 64 bilateral addresses, the strict signed guard $0<u_\alpha<1$, durations $-\log u_\alpha$, every multiplicity and positive finite weights. Each path draws one absolute-ordinate mark from the preceding section's same signed, multiplicity-counted, single-center full Poisson family and retains it throughout. Gain, width, finite center and weights are common across paths; there is no random mixture of seeds or orbits.
+
+**An all-length collision between distinct orbits (`ARGUED`).** Take the existing [rational Hopf preparation](appendix-a-arc-body-taiji-subarc-clocks.md#ou-fiber-fixed-axis-gate-depth) and its quaternion conjugate
+
+$$
+q=\frac{1+2i+2j+4k}{5},\qquad q'=\bar q=\frac{1-2i-2j-4k}{5}.
+$$
+
+They belong to distinct intrinsic native $G$-orbits, yet give the same duration population law at every finite length for any common $\kappa>0,a>0,u\in\mathbb R$ and any common positive finite overlap weight law $w$. Conjugation is an existing alphabet symmetry; we prove what it preserves under the original guard and persistent kernel.
+
+**Rational units and orbit separation.** Both seeds have squared norm $(1+4+4+16)/25=1$. By the [coordinate description of native Hurwitz actions](appendix-a-rational-orthogonal-gates.md#ou-native-integral-clock-gap), every $G$-action matrix is either a signed coordinate permutation with even underlying permutation, or has every entry equal to $\pm1/2$; all these actions have determinant one. Put $X=(1,2,2,4)$ and $X'=(1,-2,-2,-4)$. In the half-integral case each output coordinate is half an odd integer, since the coordinate sum of $X$ is odd, so the output cannot be the integral vector $X'$. In the coordinate-permutation case, matching absolute values permits only the identity or the transposition of the two coordinates equal to two. The latter is odd, leaving the identity. It would require three sign changes, contradicting determinant one. Thus $q'\notin Gq$. Since $-I\in G$, their ray orbits are distinct as well.
+
+**The guard, multiplicities and entire paths.** Write $Jx=\bar x$ and $g_{\ell,r}x=L_\ell x\overline{R_r}$, with each factor ranging over the eight values $(1\pm i\pm j\pm k)/2$. The anti-automorphism gives directly
+
+$$
+Jg_{\ell,r}J=g_{r,\ell},\qquad
+u_{r,\ell}(Jx)=(Jx)\cdot g_{r,\ell}(Jx)=x\cdot g_{\ell,r}x=u_{\ell,r}(x).
+$$
+
+Swapping the two address factors is therefore a bijection of all 64 letters, and $J$ maps $O_q$ onto $O_{q'}$. It preserves the signed overlap itself: negative values remain excluded, as do overlaps zero and one. Admission has not changed to absolute overlap. Legal addresses retain their raw durations and multiplicities term by term, so $T_{O_q}=T_{O_{q'}}$ and $c_{O_q}(t)=c_{O_{q'}}(t)$. These orbits are not constant-duration exceptions. In the [original addressed overlap formula](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state) $u_{\ell,r}(q)=(1+\ell^{\mathsf T}\operatorname{Ad}_q r)/4$, take $\ell=(1,1,1)$ and $r=(1,1,1)$ or $(1,1,-1)$. The conjugation rotation already given for this seed yields $21/25$ and $1/50$, respectively, both strictly legal and distinct.
+
+For each finite mark $\lambda$, this bijection preserves the original kernel numerator and full normalizer $D_O(\kappa\lambda)$. Starting at corresponding points and swapping each address maps every legal path bijectively to its conjugate path, preserving every duration and its conditional path probability. Summing against the same full $p_{a,u}(\lambda)$ preserves the mixed path law: the mixing masses are nonnegative and sum to one, and each conditional path probability is at most one, requiring neither spectral moments nor truncation. Erasing addresses and rays therefore gives equal duration laws at every finite length, with equal raw total elapsed times. This is a path argument with one persistent mark, rather than an inference from equal one-step marginals. Neither durations nor marks have been rescaled or refreshed.
+
+**The parameter quotient with an unknown orbit.** More generally, compare any two candidate orbits in this model, each with its admissible parameters held common across paths. First read the support $T_O$ from the exact one-completion population law: every legal address and every spectral mass is strictly positive, so every $t\in T_O$ has positive probability and every value outside it has probability zero. All-length equivalence first requires the same actual support $T=T_O=T_{O'}$. Only then put
+
+$$
+\begin{aligned}
+b_O(t)&=c_O(t)w(e^{-t}),\quad b_{O'}(t)=c_{O'}(t)w'(e^{-t}),\\
+f_{O,\kappa\lambda}(t)&=\frac{b_O(t)e^{-\kappa\lambda t}}
+{\sum_{s\in T}b_O(s)e^{-\kappa\lambda s}}.
+\end{aligned}
+$$
+
+The [histogram proof for the original persistent kernel](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail) makes successive durations conditionally independent and identically distributed given the mark. Write $Q_\ell^O$ for the joint duration law of the first $\ell$ completions. If $|T|\ge2$, the preceding section's ordered-atom, exponential-sum and Poisson-mass recovery proofs use precisely the same actual $T$, positive coefficients $b$, positive gains and this full preparation family. They therefore apply term by term and give the exact equivalence
+
+$$
+Q_\ell^{O}=Q_\ell^{O'}\ (\ell\ge1)
+\quad\Longleftrightarrow\quad
+\begin{cases}
+\kappa'=\kappa,\quad a'=a,\quad (u')^2=u^2,\\
+\exists C>0:\ b_{O'}(t)=C b_O(t)\quad(t\in T).
+\end{cases}
+$$
+
+with equal supports already checked as a premise. Conversely, the displayed relations preserve each conditional duration row and the mixing masses. Population laws identify the proportionality class of $b$, without observing $c_O$ and $w$ separately. With one shared calibrated $w$, the last condition becomes $c_{O'}(t)=C c_O(t)$; the conjugate pair above has $C=1$. With weights freely fitted as nuisance parameters, any two candidates with the same support can instead be made duration-equivalent by setting
+
+$$
+w'(e^{-t})=C\frac{c_O(t)}{c_{O'}(t)}w(e^{-t})\qquad(t\in T).
+$$
+
+These weights remain positive, finite and fixed across all paths of their respective candidate. Off-orbit weights are invisible. The known-preparation bound $2|T|-2$ and compact-box inverse bounds retain their respective premises; no uniform prefix or inverse bound over unknown seeds is supplied here.
+
+**The exception and the remaining geometry.** The [complete constant-duration classification](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) shows that among rational unit seeds, $|T_O|=1$ holds exactly on the single Hurwitz orbit: $T_O=\{\log2\}$, with 24 legal addresses per row, all of overlap $1/2$. Overlaps zero and one fail the guard. Duration records are then deterministic repetitions of $\log2$; gain, preparation and the sole attained weight are invisible. Every other rational unit orbit satisfies the nonexceptional parameter quotient above. The conjugate pair proves that this duration projection does not determine the intrinsic orbit. What remains unclassified is the full collection of fibers of $q\mapsto T_{O_q}$ on rational units: in particular, whether equal supports occur beyond the verified alphabet symmetries, and when further proportional histograms occur under shared calibrated weights. The existing [anonymous angular multiset classification](appendix-a-hopf-fiber-clocks.md#ou-anonymous-gate-turn-spectrum) retains all 64 angles and multiplicities within its specified angular band. Its observation differs from guarded, randomly sampled durations. Likewise, the preceding section's address reconstruction kernel depends on the known orbit; it cannot automatically turn erased durations on unknown orbits into fixed-label or ray observations.
+
+**The support boundary for finite data.** For any fixed candidate, a finite collection of realized duration records from independent paths has strictly positive likelihood if and only if every observed duration belongs to its $T_O$. Within the support, each finite word has a strictly positive conditional probability product, followed by a mixture with positive spectral masses; outside it, the probability is zero. An observed duration outside the support can therefore exclude a candidate, while finite nonobservation cannot certify zero probability. Candidates with the same support have mutually absolutely continuous finite data laws and supply no universally error-free exact parameter certificate. That common-likelihood statement does not extend to different supports. The conjugate pair is stronger: all its finite population laws already agree exactly. These conclusions are `ARGUED` mathematics within the original `MODEL`; they select no physical preparation and establish no complete unification.
 
 ## How a reference bit changes the cost of recovering a clock partition law {#ou-reference-partition-sampling-cost}
 
@@ -537,13 +597,19 @@ $$
 
 The parity bound gives $|F|\ge1/H^2$. If the numerator has magnitude one, its residue modulo three is $2(b+c+d)^2$. Hence it can only be $-1$.
 
-Infinitely many heights attain equality. Start at $(s,H)=(1,1)$ and iterate $(s,H)\mapsto(5s+6H,4s+5H)$. Expansion preserves $2s^2-3H^2=-1$, and the heights are strictly increasing odd integers. Choose $S=\pm s$ with $S\equiv1\pmod3$, and set
-
+::: {.theorem #thm-ou-pell-sharp-diagonal-rotors title="Pell rotors at arbitrarily large least denominators" lean="D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal.unbounded_pell_rotors"}
+For every natural number $N$, there are integers $H,x,y,z$ with $H>N$ such that the pure rational quaternion $q=(xi+yj+zk)/H$ has squared norm one. Let $F$ be the sum of the three imaginary coordinates of $q\ell\bar q$ for $\ell=i+j+k$. Then
 $$
-z=(S-1)/3,\qquad x+y=(2S+1)/3,\qquad x-y=H .
+2(x+y+z)^2-3H^2=-1,\qquad H^2F=-1 .
 $$
+The coordinates of $Hq$ are integers. For every integer $k$ such that $kq$ has integer coordinates, $H$ divides $k$. Thus $H$ is the least positive common denominator of $q$.
+:::
 
-The sum and difference on the right are odd, so $x,y,z$ are integers. Their sum is $S$, and their squared norm is $H^2/2+(2S^2+1)/6=H^2$. A prime dividing $H,x,y,z$ would divide both $H$ and $S$, in contradiction with the Pell identity. The pure unit spinor $q=(xi+yj+zk)/H$ thus has least denominator $H$, and the first formula gives exactly $F=-1/H^2$. The first two nontrivial starts are $(i-8j-4k)/9$ and $(81i-8j+36k)/89$. This family has $H^2|F|=1$ throughout. Fixed coordinate-axis preparations have the [first-order resolution floor](#mirror-arc-axial-rational-height-sharp-law). With common tick duration $D>2\pi/3$, the two four-tick routes have the same endpoint and the same total proper time for every start in the family.
+::: proof
+Starting at $(s,H)=(1,1)$, take two steps at a time in the Pell recursion $(s,H)\mapsto(5s+6H,4s+5H)$. The resulting heights grow without bound, $s\equiv 1\pmod3$, and $2s^2-3H^2=-1$. Set $z=(s-1)/3$, $x+y=(2s+1)/3$, and $x-y=H$. Then $x+y+z=s$ and $x^2+y^2+z^2=H^2$. Substitution into the conjugation formula gives $H^2F=-1$. If an integer $k$ clears every coordinate denominator of $q$, then $H$ divides $ks$. The identity $k=3kH^2-2s(ks)$ shows that $H$ divides $k$. The full proof is checked by the Lean kernel.
+:::
+
+The first two nontrivial starts in this two-step family are $(81i-8j+36k)/89$ and $(7921i-800j+3560k)/8721$. This family has $H^2|F|=1$ throughout. Fixed coordinate-axis preparations have the [first-order resolution floor](#mirror-arc-axial-rational-height-sharp-law). With common tick duration $D>2\pi/3$, the two four-tick routes have the same endpoint and the same total proper time for every start in the family.
 
 <a id="measurement-arc-rational-height-prime-obstruction"></a>
 
@@ -711,7 +777,7 @@ Even an adaptive choice of the second setting requires three readings in the wor
 
 <a id="mirror-arc-octant-angular-clock-common-slope"></a>
 
-**What happens to the mean slope and the oscillation after two pairs of poles have been hidden?** `ARGUED` For the [degree-eight weight cancelling two pairs](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/en/appendix-a-native-transverse-probe-resolution.md?plain=1#L724), the linear baseline remains $X/\pi$. More generally, take any fixed even $2\pi$-periodic weight $w$ of mean one and bounded variation. Let $C_w(X)$ count the positive boundary clocks up to reduced denominator $X$, weighted by direction. Then
+**What happens to the mean slope and the oscillation after two pairs of poles have been hidden?** `ARGUED` For the [degree-eight weight cancelling two pairs](appendix-a-complementary-calibration-design.md#mirror-arc-octant-positive-angular-two-nulls), the linear baseline remains $X/\pi$. More generally, take any fixed even $2\pi$-periodic weight $w$ of mean one and bounded variation. Let $C_w(X)$ count the positive boundary clocks up to reduced denominator $X$, weighted by direction. Then
 
 $$
 C_w(X)=X/\pi+O\!\left((\|w\|_\infty+\operatorname{Var}(w))\sqrt X\log(2X)\right),\qquad X\ge2 .
@@ -719,7 +785,7 @@ $$
 
 To track the angles, write the Pythagorean parameters as $m>n>0$ and set $\vartheta=\arg(m+in)\in(0,\pi/4)$. Both orders of the legs have weight $w(8\vartheta)$, since exchanging them negates the fourth angle modulo $2\pi$. For a prefix sector $0<\vartheta\le u\le\pi/4$, first count pairs of opposite parity with $m^2+n^2\le Y$. The two parity classes have combined density one half, giving $uY/4+O(\sqrt Y+1)$ uniformly in $u$. Tile each parity lattice by squares of side two. Only the $O(\sqrt Y+1)$ boundary squares along the two radii and the circular arc can affect the estimate. Apply Möbius inversion over the odd common divisors and multiply by two for the two leg orders. The number of primitive ordered readings in this parameter sector is $4uX/\pi^2+O(\sqrt X\log(2X))$, using $\prod_{p>2}(1-p^{-2})=8/\pi^2$. Angular partial summation of the uniform prefix estimate gives main coefficient $(4/\pi^2)\int_0^{\pi/4}w(8u)\,du=1/\pi$. Total variation controls the error, with the same prefix bound for one-sided endpoint limits.
 
-For the degree-eight weight set $E_w(X)=C_w(X)-X/\pi$. The cumulative-count residue at the third pair has magnitude greater than $0.15217869067$. The [two-sided nonnegative Mellin argument](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-two-sided-first-zero-bound) gives
+For the degree-eight weight set $E_w(X)=C_w(X)-X/\pi$. The cumulative-count residue at the third pair has magnitude greater than $0.15217869067$. The [two-sided nonnegative Mellin argument](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-two-sided-first-zero-bound) gives
 
 $$
 \limsup_{X\to\infty}E_w(X)/X^{1/4}\ge0.15217869067,\qquad
@@ -730,7 +796,7 @@ The argument uses continuation along the real half-line $s>1/4$. The pole at $s=
 
 <a id="mirror-arc-rational-angular-frame-averages"></a>
 
-**How many positive-weight frame settings guarantee recovery of the unweighted clock count?** `MODEL` Keep the rational boundary points fixed and rotate the detector through physical angles $\delta_j$ so that it reads $w(4\alpha-4\delta_j)$. Allow an unknown common initial alignment. Require one nonnegative average to recover the constant one for every mean-one angular response of degree at most $d$, at every direction. Recovering the unweighted count point by point also restores the [spectral signal hidden by angular selection](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/en/appendix-a-native-transverse-probe-resolution.md?plain=1#L724).
+**How many positive-weight frame settings guarantee recovery of the unweighted clock count?** `MODEL` Keep the rational boundary points fixed and rotate the detector through physical angles $\delta_j$ so that it reads $w(4\alpha-4\delta_j)$. Allow an unknown common initial alignment. Require one nonnegative average to recover the constant one for every mean-one angular response of degree at most $d$, at every direction. Recovering the unweighted count point by point also restores the [spectral signal hidden by angular selection](appendix-a-complementary-calibration-design.md#mirror-arc-octant-positive-angular-two-nulls).
 
 `ARGUED` Write $z_j=e^{4i\delta_j}$ for the distinct effective nodes and $b_j$ for their positive weights. The criterion is $\sum b_j=1$ and $\sum b_jz_j^k=0$ for $1\le k\le d$. A finite Fourier expansion proves sufficiency. For necessity use the nonnegative tests $1+\cos(k\theta+\beta)$ at arbitrary phase. Conjugation gives the negative moments. With unrestricted real rotation angles, $d+1$ settings are necessary and sufficient. The functions $1,z,\ldots,z^d$ have identity Gram matrix for the discrete measure, hence need at least $d+1$ nodes. A uniform regular polygon attains the bound.
 
@@ -742,7 +808,7 @@ Both bounds are attained with positive rational weights. Put $e^{i\delta}=(64+im
 
 <a id="mirror-arc-rational-angular-all-degrees"></a>
 
-**Do the seven and seventeen settings follow one counting rule?** `ARGUED` For every integer $d\ge1$, the [four-angle experiment with rational physical rotations](#mirror-arc-rational-angular-frame-averages) requires exactly $2d+1$ frame settings to recover the mean of every response of degree at most $d$.
+**Do the seven and seventeen settings follow one counting rule?** `ARGUED` For every integer $d\ge1$, the [four-angle experiment with rational physical rotations](appendix-g-native-population-clock-calibration.md#mirror-arc-rational-angular-frame-averages) requires exactly $2d+1$ frame settings to recover the mean of every response of degree at most $d$.
 
 ::: {.theorem #thm-ou-dyadic-central-elementary title="Nonvanishing of the middle elementary symmetric sum" lean="D5/S3/Analytic/Interpolation/DyadicCentralElementary.central_elementary_ne_zero"}
 Let $R$ be a commutative integral domain of characteristic zero in which $2$ is a nonunit. For every nonnegative integer $d$ and every $u_1,\ldots,u_{2d}\in R$, put $z_j=1+4u_j$. Then
@@ -753,7 +819,7 @@ The sum runs over subsets of indices, so the node values may repeat.
 :::
 
 ::: proof
-Let $V$ be the exponent of $2$ in $\binom{2d}{d}$. In the product expansion, the constant term is this binomial coefficient. Each monomial in $h\ge1$ perturbations has coefficient $4^h\binom{2d-h}{d-h}$, divisible by $2^{V+1}$. If the whole sum vanished, cancelling $2^V$ would make an odd integer a multiple of $2$ in $R$, forcing $2$ to be a unit. For the application, take the ring of Gaussian rationals of odd denominator. Here $2$ is a nonunit and the quadruple-angle nodes satisfy $z_j-1\in8R\subseteq4R$. This supplies the nonzero coefficient in the lower bound. The positive-weight construction follows below.
+Let $V$ be the exponent of $2$ in $\binom{2d}{d}$. In the product expansion, the constant term is this binomial coefficient. Each monomial in $h\ge1$ perturbations has coefficient $4^h\binom{2d-h}{d-h}$, divisible by $2^{V+1}$. If the whole sum vanished, cancelling $2^V$ would make an odd integer a multiple of $2$ in $R$, forcing $2$ to be a unit. For the application, take the ring of Gaussian rationals of odd denominator. Here $2$ is a nonunit and the quadruple-angle nodes satisfy $z_j-1\in8R\subseteq4R$. This supplies the nonzero coefficient in the lower bound. The full proof is checked by the Lean kernel.
 :::
 
 Suppose at most $2d$ nodes suffice. Pad the list with copies of $1$ to form the monic polynomial $P(z)=\prod_{j=1}^{2d}(z-z_j)$. The padding affects only the polynomial. Every original measurement node is a root, so its original quadrature rule gives $\sum b_j z_j^{-d}P(z_j)=0$. The moment conditions from $-d$ to $d$ force the middle coefficient of $P$ to vanish. This coefficient is $(-1)^d e_d(z_1,\ldots,z_{2d})$, where $e_k$ is the elementary symmetric polynomial.
@@ -773,23 +839,23 @@ For the upper bound, place $2d+1$ equally spaced effective nodes on the unit cir
 
 <a id="mirror-arc-hexagram-prime-lapse-calibration"></a>
 
-**If all stationary clocks reached by the 64 hexagram gates of §38.18 run at the same rate, which spatial variation can the experiment miss?** `MODEL` In the [spacetime with conformal clock freedom](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/en/appendix-a-native-transverse-probe-resolution.md?plain=1#L870), take
+**If all stationary clocks reached by the [64 hexagram gates of §38.18](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours) run at the same rate, which spatial variation can the experiment miss?** `MODEL` In the [spacetime with conformal clock freedom](appendix-a-complementary-calibration-design.md#mirror-arc-orthogonal-light-conformal-clock-rates), take
 
 $$
 V(n)=1+\eta n_1n_2n_3,\qquad |\eta|\le1 .
 $$
 
-The bound $|n_1n_2n_3|\le1/(3\sqrt3)$ gives a positive rate. Starting from the signed rotor $q=1$, apply hexagram gates $q\mapsto lq\bar r$ and use $H(q)=qi\bar q/\|q\|^2$ as the position of the receiving clock. Two successive pulses along the same route give the received-to-emitted proper-period ratio $V(H(q))/V(e_1)$. [The six signed axes reachable by native gates](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/en/appendix-g-native-population-clock-calibration.md?plain=1#L951)
+The bound $|n_1n_2n_3|\le1/(3\sqrt3)$ gives a positive rate. Starting from the signed rotor $q=1$, apply hexagram gates $q\mapsto lq\bar r$ and use $H(q)=qi\bar q/\|q\|^2$ as the position of the receiving clock. Two successive pulses along the same route give the received-to-emitted proper-period ratio $V(H(q))/V(e_1)$. [The six signed axes reachable by native gates](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours)
 
 `ARGUED` Any number of hexagram gates produces a Hurwitz unit. Their conjugation actions are generated by cycling the coordinates and flipping an even number of signs. Starting at the identity therefore selects only the six signed coordinate axes, each with period ratio one. The lapse $V$ itself is invariant under the full tetrahedral rotation group. Every invariant spherical polynomial of degree at most two is constant. The even sign flips eliminate the linear and mixed quadratic terms, and cycling gives all three squares the same coefficient. Their sum is one on the sphere. Thus degree three is minimal for a hidden variation with this symmetry.
 
-Now also allow left multiplication by the six [norm-five prime rotors of §30.6](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/en/appendix-g-native-population-clock-calibration.md?plain=1#L959), namely $1\pm2i,1\pm2j,1\pm2k$. Inserting arbitrarily many free native gates on either side of a single prime rotor $p$ gives an endpoint $h_1 p h_2$ for Hurwitz units $h_1,h_2$. Conjugation by $h_2$ first sends $i$ to a signed axis. The rotor $p$ turns it about a coordinate axis, leaving at least one component zero, a property preserved by $h_1$. These clocks still give ratio one.
+Now also allow left multiplication by the six [norm-five prime rotors of §30.6](appendix-a-complementary-calibration-design.md#mirror-arc-prime-throat-signed-octant-word), namely $1\pm2i,1\pm2j,1\pm2k$. Inserting arbitrarily many free native gates on either side of a single prime rotor $p$ gives an endpoint $h_1 p h_2$ for Hurwitz units $h_1,h_2$. Conjugation by $h_2$ first sends $i$ to a signed axis. The rotor $p$ turns it about a coordinate axis, leaving at least one component zero, a property preserved by $h_1$. These clocks still give ratio one.
 
 Two prime rotors suffice. Left multiplication first by $1+2k$ and then by $1+2i$ gives $q=1+2i-4j+2k$, with Hopf position $(-15,-12,16)/25$. There the pulse-period ratio relative to $e_1$ is $1+(2880/15625)\eta$. For $\eta\ne0$ this detects the hidden variation, and the one-gate bound makes the two-gate word shortest. The gate count measures the cost of selecting the receiver site. Pulse timing begins after preparation.
 
 <a id="mirror-arc-two-prime-gate-lapse-tomography"></a>
 
-**For a general polynomial clock field on the sphere, which degrees can the [two-prime-gate pulse test](#mirror-arc-hexagram-prime-lapse-calibration) recover?** `MODEL` Fix the transmitting clock at $e_1$ and use $V(e_1)$ as the unit, recording the positive period ratio $V(x)/V(e_1)$ at each site. Native gates are free and up to two norm-five rotors are available. Native conjugations permute the same six prime rotors, so moving native factors past the prime gates reduces the search to repeated axial turns from six signed axes. The numbers of reachable sites at depths zero, one and two are $6,30,150$. The complete two-step list consists of all signed permutations of the following triples, each divided by $25$:
+**For a general polynomial clock field on the sphere, which degrees can the [two-prime-gate pulse test](appendix-g-native-population-clock-calibration.md#mirror-arc-hexagram-prime-lapse-calibration) recover?** `MODEL` Fix the transmitting clock at $e_1$ and use $V(e_1)$ as the unit, recording the positive period ratio $V(x)/V(e_1)$ at each site. Native gates are free and up to two norm-five rotors are available. Native conjugations permute the same six prime rotors, so moving native factors past the prime gates reduces the search to repeated axial turns from six signed axes. The numbers of reachable sites at depths zero, one and two are $6,30,150$. The complete two-step list consists of all signed permutations of the following triples, each divided by $25$:
 
 $$
 (25,0,0),\ (15,20,0),\ (7,24,0),\ (12,15,16),\ (9,12,20).
@@ -818,7 +884,7 @@ The prefactor vanishes on the three coordinate-plane types. Substituting either 
 
 <a id="mirror-arc-prime-gate-exact-denominator-depth"></a>
 
-**Given the receiving clock's rational direction, can one read off a shortest prime-rotor route from the six native axes?** `MODEL` Use the six norm-five rotations of the [two-gate sampling experiment](#mirror-arc-two-prime-gate-lapse-tomography) and permit native gates to choose any signed axis as the starting point for free. Native frame changes can be moved to the ends of the prime word by relabeling the axial gates. Fix the external frame and record the successive spatial rotations.
+**Given the receiving clock's rational direction, can one read off a shortest prime-rotor route from the six native axes?** `MODEL` Use the six norm-five rotations of the [two-gate sampling experiment](appendix-g-native-population-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography) and permit native gates to choose any signed axis as the starting point for free. Native frame changes can be moved to the ends of the prime word by relabeling the axial gates. Fix the external frame and record the successive spatial rotations.
 
 `ARGUED` The exactly reachable rational unit directions are those whose least common denominator is a power of five. If the denominator is $5^d$, the minimum number of prime gates is $d$. Every step has matrix denominator five, giving the lower bound. To construct a shortest route write $n=(A,B,C)/5^d$ with $d>0$ and at least one numerator prime to five. The squares modulo five are $0,1,4$ and their sum here is $5^{2d}$, so exactly one coordinate is divisible by five. Cycle the coordinates so that this is $A$. Then $B,C$ are units modulo $25$ and $B^2+C^2=0\bmod25$. Consequently $C/B$ is $7$ or $-7\bmod25$: the product $(v-7)(v+7)$ is divisible by $25$ and the two factors cannot both be divisible by five.
 
@@ -828,11 +894,11 @@ Of the six gates at each signed axis, two fix the site and four give different f
 
 <a id="mirror-arc-two-prime-gate-positive-cubature"></a>
 
-**If the observer wants only the mean clock rate over the sphere, which degrees can the same two prime gates measure?** `MODEL` On the [150 clock sites reachable in two steps](#mirror-arc-two-prime-gate-lapse-tomography), sample uniformly within each signed-permutation class and assign fixed positive probabilities to the classes. The target is integration against normalized area on the unit sphere. Using the transmitter clock as unit makes the integrand the receiver period ratio.
+**If the observer wants only the mean clock rate over the sphere, which degrees can the same two prime gates measure?** `MODEL` On the [150 clock sites reachable in two steps](appendix-g-native-population-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography), sample uniformly within each signed-permutation class and assign fixed positive probabilities to the classes. The target is integration against normalized area on the unit sphere. Using the transmitter clock as unit makes the integrand the receiver period ratio.
 
 `ARGUED` The highest exact integration degrees at depths zero, at most one and at most two are three, five and eleven respectively. Any proposed rule can be averaged over all signed coordinate permutations. The area measure has the same symmetry, so exactness is preserved. It suffices to test symmetric polynomials, since both readings then agree with readings on the symmetrized polynomial. With $X=x^2,Y=y^2,Z=z^2$ we have $X+Y+Z=1$. The two remaining generators are $p=XY+YZ+ZX,\ q=XYZ$, of spherical degrees four and six. The axes have $p=0$, giving exactness through degree three. One step adds the orbit of $(3,4,0)/5$ with $p=144/625$. Assign mass $125/144$ to this orbit and the remainder to the axes, giving mean $p=1/5$. Every one-step site has $q=0$ while its area average is $1/105$, proving optimality at degree five.
 
-For two steps take the five coordinate types in the order of the previous section as columns and take $1,p,q,p^2,pq$ as rows of a matrix $A$. Solve
+For two steps take the [five ordered coordinate types](#mirror-arc-two-prime-gate-lapse-tomography) as columns and take $1,p,q,p^2,pq$ as rows of a matrix $A$. Solve
 
 $$
 A w=(1,\ 1/5,\ 1/105,\ 1/21,\ 1/385)^{\mathsf T}.
@@ -840,11 +906,11 @@ $$
 
 The right side follows from the rotationally symmetric Gaussian integral, giving $\mathbb E[X^aY^bZ^c]=(2a-1)!!(2b-1)!!(2c-1)!!/(2a+2b+2c+1)!!$ with $(-1)!!=1$. Reduction of the rational entries modulo $65537$ gives determinant $37004$. The five entries of the rational solution lie in $(.011,.012),(.248,.249),(.284,.285),(.054,.055),(.402,.403)$, respectively. The exact solution supplies the weights, with positive mass at every signed site. These rows exhaust the symmetric monomials through degree eleven.
 
-Degree twelve would still force the same five masses. For $q^2$ their weighted mean exceeds its area average $1/5005$ by exactly $11681279/1221923828125$. Even signed weights on the individual sites must pass the same test after symmetrization. Thus two steps can integrate every clock polynomial through degree eleven. The invisible degree-nine direction from the previous section contains a factor $xyz$ and has area average zero. Computing a mean and recovering the full field impose different measurement requirements.
+Degree twelve would still force the same five masses. For $q^2$ their weighted mean exceeds its area average $1/5005$ by exactly $11681279/1221923828125$. Even signed weights on the individual sites must pass the same test after symmetrization. Thus two steps can integrate every clock polynomial through degree eleven. The [invisible degree-nine direction](#mirror-arc-two-prime-gate-lapse-tomography) contains a factor $xyz$ and has area average zero. Computing a mean and recovering the full field impose different measurement requirements.
 
 <a id="mirror-arc-two-prime-gate-landau-residual"></a>
 
-**What survives in a Riemann-zero-driven oscillation experiment when the prime-rotor preparations integrate every spherical polynomial through degree eleven?** `MODEL` Use the [positive 150-site two-gate rule](#mirror-arc-two-prime-gate-positive-cubature). Fix the axis $e_1$ and read $\cos(t\gamma\, n\cdot e_1)$ at each prepared site $n$ and positive ordinate $\gamma$. A conjugate zero pair gives the same real reading. Use the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [fixed-frequency Landau formula in appendix C](appendix-c.md), summing positive ordinates with analytic multiplicity. The experiment specifies the coupling between input frequency and angle.
+**What survives in a Riemann-zero-driven oscillation experiment when the prime-rotor preparations integrate every spherical polynomial through degree eleven?** `MODEL` Use the [positive 150-site two-gate rule](appendix-g-native-population-clock-calibration.md#mirror-arc-two-prime-gate-positive-cubature). Fix the axis $e_1$ and read $\cos(t\gamma\, n\cdot e_1)$ at each prepared site $n$ and positive ordinate $\gamma$. A conjugate zero pair gives the same real reading. Use the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [fixed-frequency Landau formula in appendix C](appendix-c.md), summing positive ordinates with analytic multiplicity. The experiment specifies the coupling between input frequency and angle.
 
 `ARGUED` The single-row mean over uniform spherical area is $\sin(t\gamma)/(t\gamma)$ because $n\cdot e_1$ is uniform on $[-1,1]$. Near $t\gamma=0$ the discrete rule differs by at most $2|t\gamma|^{12}/12!$. It integrates the Taylor polynomial through degree eleven exactly, and the derivative bound applies to each remainder. At $t\gamma=50\pi$, however, all 150 sites read one and the area mean is zero. The first zero and the calibrated delay $50\pi/\gamma_1$ give a direct check.
 
@@ -861,7 +927,7 @@ From the repository root, run `python3 books/omega-unification/replay/two-gate-c
 
 <a id="mirror-arc-conformal-wave-propagation-and-cut"></a>
 
-**Does composing propagation across an observer's intermediate slice count the conformal clock rate twice?** `MODEL` Add a wave probe to the three-dimensional spacetime $g=V^2\bar g$ of the [orthogonal light experiment](https://github.com/the-omega-institute/trureturing-books/blob/63c6cd0ac2ea21b4a848bf0aa5b6d673637ae3e9/books/omega-unification/en/appendix-a-native-transverse-probe-resolution.md?plain=1#L870). Use a massless conformally coupled scalar with $P_g=\Box_g-R_g/8$, where $R_g$ is scalar curvature. The pulse response is the retarded fundamental solution with kernel normalized against spacetime volume at the source. The background is the globally hyperbolic spherical cylinder without boundary, and $V$ is smooth, positive and stationary. This equation specifies the coherent propagation dynamics. [Conformal scalar fields and retarded solutions](https://arxiv.org/abs/0806.0803)
+**Does composing propagation across an observer's intermediate slice count the conformal clock rate twice?** `MODEL` Add a wave probe to the three-dimensional spacetime $g=V^2\bar g$ of the [orthogonal light experiment](appendix-a-complementary-calibration-design.md#mirror-arc-orthogonal-light-conformal-clock-rates). Use a massless conformally coupled scalar with $P_g=\Box_g-R_g/8$, where $R_g$ is scalar curvature. The pulse response is the retarded fundamental solution with kernel normalized against spacetime volume at the source. The background is the globally hyperbolic spherical cylinder without boundary, and $V$ is smooth, positive and stationary. This equation specifies the coherent propagation dynamics. [Conformal scalar fields and retarded solutions](https://arxiv.org/abs/0806.0803)
 
 `ARGUED` Write $f=\log V$ and initially take inner products and derivatives with $\bar g$. The three-dimensional transformation laws are $\Box_g\phi=V^{-2}(\bar\Box\phi+\langle df,d\phi\rangle)$ and $R_g=V^{-2}(\bar R-4\bar\Box f-2\langle df,df\rangle)$. Differentiating the product gives $P_g(V^{-1/2}\psi)=V^{-5/2}P_{\bar g}\psi$. The metrics have the same causal support and their volumes differ by $V^3$, giving the distributional identity for retarded kernels
 

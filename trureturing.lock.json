@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c",
-  "pinned_at": "2026-12-03T06:18:10Z",
+  "pinned_at": "2026-12-03T06:50:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1796,6 +1796,19 @@
       "statement_id": "sha256:590f29dd927221b734e02aa0d5a7537bbaf30f79dc0526e954b63b855c6cfceb",
       "line": 886,
       "signature": "theorem threshold_asymptotic : Tendsto (fun n : ℕ => (n : ℝ) * (threshold n - 1 / 2) - (5 / 8 : ℝ) * Real.log n) (atTop ⊓ 𝓟 {n : ℕ | Even n}) (𝓝 (Real.log (16 * Real.sqrt (2 * Real.pi)) / 4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridMonotone.threshold_successor_order",
+      "kind": "theorem",
+      "statement_id": "sha256:de62bc9e779aa070ffea6e2c1069ddc7e8489d2233809110f24df35dec4e71a5",
+      "line": 152,
+      "signature": "theorem threshold_successor_order {n : ℕ} (hn : Even n) (hnPos : 0 < n) : (1 / 2 : ℝ) < threshold (n + 2) ∧ threshold (n + 2) < threshold n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15139,6 +15152,19 @@
       "statement_id": "sha256:95df0b2e9cd6a9166d9e03a64e1ed098561d0595df17c3761f454a4958ae1450",
       "line": 236,
       "signature": "theorem paired_range : (∀ (g : Gate) (d : ℝ), (∀ x : Spin, paired g x = -2*dot (normal g) (pointer g x : Q)) ∧ ((∃ x : Spin, paired g x = d) ↔ d^2 ≤ (76/181)^2*((widthCode g:ℝ)/16))) ∧ (∀ g : Gate, widthCode g=0 ∨ widthCode g=8 ∨ widthCode g=16) ∧ (Finset.univ.filter (fun g : Gate => widthCode g=0)).card=16 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=8)).card=32 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=16)).card=16",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal.unbounded_pell_rotors": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal",
+      "name": "D5.S3.Geometry.UnitQuaternions.PellSharpDiagonal.unbounded_pell_rotors",
+      "kind": "theorem",
+      "statement_id": "sha256:9b845f2cb2158ee911cbd228fdd59f1f8663967ae5d88171581d2a289e12349e",
+      "line": 74,
+      "signature": "theorem unbounded_pell_rotors (bound : ℕ) : ∃ H x y z : ℤ, (bound:ℤ) < H ∧ 2*(x+y+z)^2-3*H^2 = -1 ∧ Quaternion.normSq (pureRotor H x y z) = 1 ∧ (H:ℚ)^2 * diagonalReading (pureRotor H x y z) = -1 ∧ Clears H (pureRotor H x y z) ∧ ∀ k : ℤ, Clears k (pureRotor H x y z) → H ∣ k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

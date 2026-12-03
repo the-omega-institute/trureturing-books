@@ -234,3 +234,155 @@ The same lower bound holds with any fixed number of positive geodesic settings. 
 The bound is attained in the limit with geodesic gaps approaching $0,s,t_*$. The two endpoint weights have sum $(1/c_b-X)/(1-C)$ and difference $Y/S_s$, with the right endpoint weight taken first in the difference. The middle weight is $(X-C/c_b)/(1-C)$. The same rational cells give two positive endpoint weights and a negative middle weight, matching the signs of the test function. At these limiting geodesic nodes the equal $u,v$ coefficients multiplied by $a_0$ are $C/[2(1-C)]+1/(2c_b)$, below the $e$ coefficient. The derivative of the bound in $h$ is strictly negative on the 996 cells. After optimizing the balanced gap too, the infimum lies in $(46.15693,46.15694)/a_0$.
 
 For each fixed positive geodesic gap the indicated $P$ derivative tends to $-2a_0$ as the gap tends to zero. The true zero-gap setting has derivative zero in all three budgets, since its feasible sets already intersect. This accounts for the different limiting gains.
+
+## Prerequisites for the observation axes and gate readings
+
+<a id="mirror-pole-marking-hexagram-hours"></a>
+
+**When the 64 hexagram gates choose the midpoint spin analyzer, do one and two updates supply the same route information?** `MODEL` Set $w=i,\ q_0=1$. At each step independently draw left and right trigrams $l,r$ uniformly from $\{(1\pm i\pm j\pm k)/2\}$. Update $q\mapsto l q r^{-1}$ and use $n=q i q^{-1}$ as the signed marking axis. The decoder retains the axis label and learns $h=h_jj+h_kk$ after marking. [Bilateral gates in *Quantum Geometry*, §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+`ARGUED` Of the 64 first-step choices, 16 give each of $+i,-i$ and eight give each of $+j,-j,+k,-k$. On unoriented coordinate lines every trigram shifts cyclically by one, with four choices for each direction. The difference of left and right exponents has expectation $1/4$ under either nontrivial character of the cyclic group of order three. After $m$ independent updates the line probabilities are $P_i=(1+2\cdot4^{-m})/3$ and $P_j=P_k=(1-4^{-m})/3$. For $m\ge1$ both signs on each line are equiprobable. Within either cyclic class the four rotations cover all four orientation-preserving diagonal sign changes, and multiplication by independent rotations preserves uniformity within the resulting class.
+
+<a id="mirror-arc-octant-positive-angular-two-nulls"></a>
+
+**How much angular resolution removes the first two pairs of poles while keeping every direction positive?** `ARGUED` For the [mean-one angular weights](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-first-null), the minimum degree increases from three to eight. Put $\theta=4\alpha$ and collect the complex residues of harmonic $k$ at $s_j=\rho_j/2$ for the first two zeta zeros ordered by positive imaginary part into a real column
+
+$$
+M_k=(\Re R_{1,k},\Im R_{1,k},\Re R_{2,k},\Im R_{2,k})^{\mathsf T}.
+$$
+
+Set $c_0=1$. Cancellation of the two conjugate pairs amounts to $\sum_{k=0}^d c_k M_k=0$. Extend the [lattice-shell calculation](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-angular-first-zero) to $1\le k\le8,\ 1\le j\le3$, retaining the unweighted numerator for $k=0$. For each $k$ truncate at integer norm $N=30+8k$, with the [first-pair tail bound](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-first-null) and the two upper incomplete gamma terms of orders $s_j+4k,1-s_j+4k$. At 200 bits FLINT's `acb.zeta_zero(j)` encloses the zero and the linear Taylor coefficient of $\zeta(\rho_j+t)$ encloses its derivative. In particular $25.01085758<\operatorname{Im}\rho_3<25.01085759$ and $1.37172<|\zeta'(\rho_3)|<1.37173$.
+
+First consider degree at most seven. Take four rational nodes $x=(1/2,3/5,-1,-9/10)$ and write $T_k(\cos\theta)=\cos(k\theta)$. Determine four weights $b_i$ and a real four-vector $y$ from eight linear equations,
+
+$$
+\sum_i b_i=1,\qquad \sum_i b_iT_k(x_i)=y^{\mathsf T}M_k\quad(1\le k\le7).
+$$
+
+Use $T_0=1$, $T_1=x$ and $T_{k+1}=2xT_k-T_{k-1}$ to fill the matrix. Interval elimination places the four weights in $(.639,.641),(.179,.181),(.105,.107),(.073,.075)$, respectively. If both pairs vanish, the weighted mean at these four directions must be
+
+$$
+\sum_i b_i w(\arccos x_i)=1-y^{\mathsf T}M_0\in(-.155,-.154).
+$$
+
+A negative mean with positive coefficients rules out every nonnegative degree-seven weight. Padding the coefficient list with zeros covers all lower degrees.
+
+With the normalization row first and harmonic rows in increasing order, put the four node weights before the four coordinates of $y$ and move the right side of the harmonic equations to the left. The resulting eight-by-eight determinant lies in $(0.0000499028,0.0000499029)$. The matrix with columns $M_1,\ldots,M_4$ in order has determinant in $(-0.0000120205,-0.0000120204)$.
+
+For degree eight, take $(c_5,c_6,c_7,c_8)=(-1/4,-1/16,1/3,1/3)$. Solve $\begin{pmatrix}M_1&M_2&M_3&M_4\end{pmatrix}\,(c_1,c_2,c_3,c_4)^{\mathsf T}=-M_0-\sum_{k=5}^8c_kM_k$ for the unique initial coefficients, approximately $(.534854,.032539,-.378016,-.670774)$. The exact solution enforces cancellation. Evaluate with interval coefficients at every node $\theta=j\pi/512$, $0\le j\le512$. The minimum exceeds $0.2884$. Also $|w'|\le\sum k|c_k|<11.043$. By evenness and periodicity every angle reduces to $[0,\pi]$, within $\pi/1024$ of a grid point. The weight therefore exceeds $0.254$ everywhere. The third pair played no role in the design. Interval computation certifies a surviving pole at $s_3=\rho_3/2$, with residue magnitude in $(0.15217869067,0.15217869070)$.
+
+<a id="mirror-arc-directional-quarter-clock-blindness"></a>
+
+**If a clock responds to its direction of travel, which variations survive every orthogonal-frame test?** `MODEL` In the [orthogonal comparison for a scalar clock](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-orthogonal-clock-triads), attach a unit tangent $u$ to a point $x$ on the sphere. Let the reading per unit of angular length be a continuous positive function $W(x,u)$. Assume reversal preserves the reading on an infinitesimal segment, so $W(x,u)=W(x,-u)$. After an angle $t$ along a great circle, the position and tangent are $G_t(x,u)=(x\cos t+u\sin t,-x\sin t+u\cos t)$. The instrument integrates with respect to angular length and compares the direct arc with half the total along the two legs of the detour.
+
+`ARGUED` Every signed orthogonal frame and every choice of direct edge report equality exactly when there is a single constant $c$ such that, along each great-circle trajectory, $W-c$ has period $\pi/2$ and mean zero over that period. To see necessity, cycle the choice of direct edge around an orthogonal triangle. Its three readings agree. Reversibility allows either orientation of an edge. Two adjacent quadrants can each be completed to a triangle using the same perpendicular axis. The shared edge gives equal readings on those quadrants. Starting anywhere on a great circle, each successive quarter therefore accounts for one fourth of the full-circle reading. Differentiating the moving integral gives $W(G_{\pi/2}(x,u))=W(x,u)$. The quarter reading now depends only on the unoriented normal axis of the circle. Two circles with perpendicular normals supply two edge planes of one orthogonal triangle and hence have the same reading. Any two normal axes have a common perpendicular, so every quarter reading equals a single value $c\pi/2$. Conversely, the stated period and mean give equality in every comparison.
+
+For a unit vector $a$ and $0<|\eta|<1$, set $W(x,u)=1+\eta\,\operatorname{Re}[(a\cdot x+i\,a\cdot u)^4]$. The complex number in brackets has modulus at most one, and reversing travel conjugates it. Travel through angle $t$ multiplies it by $e^{-it}$, so the perturbation integrates to zero on every quarter. Set $a=x=e_1,u=e_2$ and stop early at the rational endpoint $(3/5,4/5,0)$. Writing $\alpha$ for this angle, the signed difference from the uniform clock is $\eta\sin(4\alpha)/4=-84\eta/625$.
+
+The same short arc tests the entire invisible family. Retain the quarter measurements and add one fixed angle $\alpha=\arccos(3/5)$ at every starting point and tangent. If every added measurement reads $c\alpha$, differentiating the moving integral shows that $\alpha$ is also a period along each trajectory. If $\alpha/\pi$ were rational, $e^{i\alpha}$ would be a root of unity and $2\cos\alpha$ an algebraic integer. Its value $6/5$ is a nonintegral rational. The angles generated by $\alpha$ and $\pi/2$ are therefore dense modulo a full turn. Continuity makes the reading along each trajectory constant at its common mean $c$. Applying this test to a physical clock requires a law for its motion and readout.
+
+<a id="mirror-arc-directional-clock-minimum-angular-degree"></a>
+
+**Can a reversible clock with only quadratic directional anisotropy evade all the orthogonal arcs?** `MODEL` In the [reversible directional-clock experiment](appendix-a-complementary-calibration-design.md#mirror-arc-directional-quarter-clock-blindness), fix the position $x$ and rotate the unit tangent $u$ within its tangent plane. Measure directional dependence by the largest Fourier degree in that angle, allowing the coefficients to vary continuously with position. Reversibility leaves only even degrees.
+
+`ARGUED` Four is the minimum directional degree of a nonuniform positive clock passing all orthogonal comparisons. The earlier quartic clock gives the upper bound. At $x\perp a$ its angle-dependent term is proportional to $(a\cdot u)^4$ and has a fourth harmonic. For the lower bound subtract the common mean from the clock, writing $F$ for the difference. The oriented frame $(x,u,x\times u)$ identifies $F$ with a continuous function on $SO(3)$. Rotation about the first body axis changes the tangent. Rotation about the third advances along a great circle. At directional degree at most two the first axis allows only weights $-2,0,2$. Quarter periodicity and zero mean along each great-circle trajectory allow only nonzero multiples of four for the third axis.
+
+Use the Peter–Weyl decomposition and consider each integer-spin $\ell$ component for right rotations. A quarter turn about the third axis fixes this component and takes the first axis to the second, so the angular momentum operators obey $\|J_xv\|,\|J_yv\|\le2\|v\|$. Also $\|J_zv\|\le\ell\|v\|$. The sum of the three squared operators is $\ell(\ell+1)$ times the identity. A nonzero component must therefore satisfy $\ell(\ell+1)\le8+\ell^2$. A nonzero weight divisible by four requires $\ell\ge4$, leaving five finite calculations. [Peter–Weyl decomposition](https://www.math.columbia.edu/~woit/notes14.pdf) · [Homogeneous polynomial representations of rotations, chapter 8](https://www.math.columbia.edu/~woit/QMbook/qmbook.pdf)
+
+Index the degree-$2\ell$ monomials in two variables by $j=0,\ldots,2\ell$, with third-axis weight $j-\ell$. For $M=2J_x$ the only possible nonzero entries are $M_{j+1,j}=2\ell-j,\ M_{j-1,j}=j$, omitting indices outside the range. The first-axis condition gives $Tv=0$ for $T=M(M^2-16I)$. Retain all columns allowed by the third axis. The following minors use weights to index their rows and columns.
+
+| $\ell$ | Columns | Rows | Minor |
+| --- | --- | --- | ---: |
+| 4 | $-4,4$ | $-3,1$ | 16128 |
+| 5 | $-4,4$ | $-5,1$ | 6048 |
+| 6 | $-4,4$ | $-5,1$ | 69120 |
+| 7 | $-4,4$ | $-7,1$ | 5940 |
+| 8 | $-8,-4,4,8$ | $-7,-5,1,5$ | 817496064000 |
+
+The nonzero minors give independence of every retained set of columns. Thus all components vanish, and continuity gives $F=0$ everywhere. In particular the orthogonal budgets determine uniformity when the reading per unit angle is itself a quadratic form in the tangent. Taking the square root of a quadratic form changes its directional Fourier content and calls for a separate test.
+
+<a id="mirror-arc-riemannian-quarter-clock-rigidity"></a>
+
+**If a clock measures the length of fixed tracks in an unknown positive metric, do all orthogonal comparisons determine the metric?** `MODEL` Fix the tracks to be great circles of the unit round sphere. For a round-unit tangent $u$, the reading per unit of round angular length is $W(x,u)=\sqrt{g_x(u,u)}$, where $g$ is a continuous positive Riemannian metric. Compare each quarter arc with the average length of two quarter arcs. The tracks in this experiment are specified using the round metric.
+
+`ARGUED` Equality in all comparisons forces $g=c^2g_{\rm round}$, where $c>0$ is the common mean reading. The [directional-clock criterion](appendix-a-complementary-calibration-design.md#mirror-arc-directional-quarter-clock-blindness) gives quarter periodicity and mean $c$ along every great-circle trajectory. Consider $h=W^2$. Its first-body-axis weights lie in $-2,0,2$. Its third-axis weights are multiples of four, now including zero. The angular momentum bound in the [directional degree calculation](appendix-a-complementary-calibration-design.md#mirror-arc-directional-clock-minimum-angular-degree) again gives $\ell\le8$. Only $\ell=8$ could contribute weights $\pm8$. For the matrix $T=M(M^2-16I)$ there, the minor with columns $-8,-4,0,4,8$ and rows $-7,-5,-3,1,5$ is $274678677504000$, eliminating that entire degree. Along the great circle from each initial frame $b$ we thus have
+
+$$
+h_b(t)=A+P\cos(4t)+Q\sin(4t).
+$$
+
+The coefficients $A,P,Q$ are restrictions of polynomials in the rotation matrix entries. The finitely many surviving integer-spin matrix coefficients occur in tensor powers of the standard three-dimensional representation, and extracting the three harmonics is linear. Positivity gives $A>\sqrt{P^2+Q^2}$.
+
+Put $v=(P^2+Q^2)/A^2$. The common orbit mean gives $\sqrt A\,F(v)=c$, where
+
+$$
+F(v)=\frac1{2\pi}\int_0^{2\pi}\sqrt{1+\sqrt v\cos t}\,dt,\qquad 0\le v<1.
+$$
+
+This function is analytic on $0<v<1$ and satisfies no nonzero polynomial relation $H(v,F(v))=0$. Indeed, as $v\uparrow1$, the size of $-F'(v)$ grows on the order of $\log(1/(1-v))$. After differentiation, near $t=\pi$ the integrand for the negative derivative is bounded above and below by positive constants times $1/\sqrt{1-v+(t-\pi)^2}$, and the contribution away from this neighborhood stays bounded. The derivative of an algebraic function is algebraic by implicit differentiation of its minimal polynomial. A function $Y$ diverging more slowly than every negative power of $1-v$ cannot satisfy a polynomial relation. In $\sum a_j(v)Y^j=0$, factor out the smallest order of vanishing of the coefficients at $v=1$, then divide by the largest power of $Y$ among terms of that order. Exactly one term has a nonzero limit as $v\uparrow1$.
+
+If $v$ varies, take a line in the dense rational Cayley chart of the rotation group on which $v=v(s)$ is a nonconstant rational function. The coefficient $A$ is rational in $s$ as well. The parameter $s$ is algebraic over $\mathbb C(v)$, so $F(v(s))=c/\sqrt{A(s)}$ is algebraic over that field. Such a relation on an open interval extends by analyticity throughout $0<v<1$, contradicting the preceding argument. Thus $v$ is constant, and so is $A$.
+
+If the constant $v$ were positive, $(P+iQ)/|P+iQ|$ would define a continuous map from $SO(3)$ to the unit circle. One full turn about the third axis shifts the initial phase of the trajectory, so its image winds four times, with sign set by orientation. Two full turns give a contractible loop in $SO(3)$ whose image would have winding number $\pm8$, an impossibility. This is where the $720^\circ$ closure of §30.8 enters the measurement. It follows that $P=Q=0$ and $h=c^2$. Polarization in each tangent plane gives the claimed metric. The measurement calibrates lengths along specified tracks on a two-dimensional space. Proper times of moving clocks require a spacetime model.
+
+<a id="mirror-arc-octant-all-frame-holonomy"></a>
+
+**If one and two orthogonal steps have identical phase transport in every frame, what curvature can remain?** `MODEL` Independently of the [local clock weight](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-orthogonal-clock-triads), put a smooth $U(1)$ connection on the oriented unit sphere. Write its curvature in real units as $B\,dS$, with loop phase $\exp(i\int B\,dS)$. Compare direct transport from $x$ to $y$ with transport via $z$. The three endpoints are orthogonal, and the short great-circle edges bound an octant of area $\pi/2$. Reversing the orientation conjugates the phase. The comparison allows every continuous rotation of the test triangle. The readout is the relative geometric phase of parallel transport along the two spatial routes. The scalar clock experiment above synchronizes arrival using two constant angular speeds and no stops. If another timing protocol inserts a stationary wait, the spatial tangent vanishes during the wait and transport on that segment is the identity. A physical measurement of this geometric phase must cancel any dynamical phase accumulated while moving or waiting.
+
+`ARGUED` Real-valued flux readings on all rotated octants determine $B$ uniquely. To see this, suppose a continuous difference field integrates to zero on every octant. Linear combinations of the eight signed octant indicators give the constant function, $\operatorname{sgn}z$ and $\operatorname{sgn}x\,\operatorname{sgn}y$, up to sets of area zero. The field is orthogonal to all their rotations. The constant tests degree zero. In every odd degree $\ell$, the pairing of $\operatorname{sgn}z$ with the zonal harmonic $P_\ell(z)$ is nonzero because
+
+$$
+\int_0^1 P_\ell(t)\,dt=\frac{P_{\ell-1}(0)-P_{\ell+1}(0)}{2\ell+1}\ne0
+$$
+
+by the alternating signs of consecutive even Legendre values at zero. For each even $\ell\ge2$, $\operatorname{sgn}x\,\operatorname{sgn}y=\operatorname{sgn}(\sin2\phi)$ pairs nontrivially with the real harmonic $P_\ell^2(z)\sin2\phi$. The azimuthal integral is four, and
+
+$$
+\int_{-1}^1P_\ell^2(t)\,dt=\int_{-1}^1(1-t^2)P_\ell''(t)\,dt=4
+$$
+
+by integration by parts, $P_\ell(\pm1)=1$ and $\int_{-1}^1P_\ell=0$. The superscript denotes associated Legendre order two. Each harmonic degree is irreducible under rotations and occurs once on the sphere. The closed linear span of the rotations therefore contains every degree, forcing the difference field to vanish. [Spherical harmonics and rotation representations, §8.3](https://www.math.columbia.edu/~woit/QMbook/qmbook.pdf)
+
+If the instrument records just the unit complex phase, every octant loop reads one exactly when $B$ is a constant $4m$ for some $m\in\mathbb Z$. The real flux varies continuously with rotation but takes values in $2\pi\mathbb Z$, hence is constant at $2\pi m$ on the connected rotation group. Subtracting the field $4m$ makes all real octant integrals zero, so uniqueness gives the claim. Substitution proves the converse. The total flux divided by $2\pi$ gives first Chern number $8m$. For a globally defined potential one-form, Stokes' formula gives zero total flux, leaving only $m=0$.
+
+One additional rational preparation excludes all $m\ne0$ with exact phase readings. Take the endpoints $e_1,e_2$ and pivot $(2,2,1)/3$. The short-arc triangle has area $\Omega$ with $\tan(\Omega/2)=1/7$, so $\cos\Omega=24/25$. If $\Omega/\pi$ were rational, $e^{i\Omega}$ would be a root of unity and the rational algebraic integer $2\cos\Omega=48/25$ would have to be an integer. Thus the extra phase $\exp(4im\Omega)$ equals one exactly at $m=0$. A uniform threshold for noisy phase readings additionally needs a bound on the candidate Chern numbers.
+
+<a id="mirror-arc-orthogonal-clock-synchronization-drift"></a>
+
+**If reversing travel can change the clock rate, how can one distinguish a drift from the synchronization assigned to the endpoints?** `MODEL` On the unit sphere take a continuous scalar $L(x)$ and a smooth real one-form $\alpha$. Per unit of angular length the clock reads $W(x,u)=L(x)+\alpha_x(u)>0$ in the unit tangent direction $u$. It accumulates only while moving. Write $J(x,y)=\int_x^y\alpha$ for the drift on the directed edge, which changes sign on reversal. Use the [all-frame comparison with half the detour total](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-orthogonal-clock-triads), recording all choices of direct edge in both travel directions.
+
+`ARGUED` If each direct reading equals half the total on its two-leg detour, then $L$ is constant and $\alpha=0$. Adding a comparison to the one with both routes reversed gives the original all-frame scalar criterion, forcing $L$ to be constant. Subtracting isolates the drift. Write $a,b,c$ for its three readings oriented cyclically around one triangle. Cycling the direct edge gives $2a=-b-c,\ 2b=-c-a,\ 2c=-a-b$, so all three vanish. Every rotated octant therefore has zero real circulation around its boundary. Stokes' formula and [uniqueness from real flux on all rotated octants](appendix-a-complementary-calibration-design.md#mirror-arc-octant-all-frame-holonomy) imply $d\alpha=0$. The sphere is simply connected, so $\alpha=df$. For any perpendicular $x,y$, we have $0=J(x,y)=f(y)-f(x)$. A common perpendicular compares any two points, forcing $f$ to be constant.
+
+The same instrument can retain the cumulative readings on both routes, isolate the drift by reversing travel, and subtract the full detour total from the full direct total. Under this convention all frame differences vanish exactly when $\alpha=df$. The loop integral measures the octant flux of $d\alpha$, and every endpoint synchronization offset $f(y)-f(x)$ cancels from that difference. Returning to half the detour total leaves $(f(y)-f(x))/2$ from a pure synchronization offset in each comparison. For example, $f(x)=h x_1$ contributes $-h/2$ from $e_1$ to $e_2$. If the magnitude of every half-weight comparison of this pure drift is at most $\epsilon$, perpendicular endpoints have $f$ values within $2\epsilon$, so globally $\sup f-\inf f\le4\epsilon$. The choice of comparison determines whether the synchronization offset itself is observable.
+
+<a id="mirror-arc-orthogonal-light-conformal-clock-rates"></a>
+
+**Can clocks at different places run at different rates in a spacetime where the normalized orthogonal light budgets agree in every frame?** `MODEL` On $\mathbb R\times S^2$ take the stationary spacetime metric
+
+$$
+ds^2=-V(x)^2(dt-\omega_x(dx))^2+h_x(dx,dx).
+$$
+
+Here $V$ is smooth and positive, $h$ is a positive spatial quadratic form, and $\omega$ is a smooth real one-form. Fix the synchronization coordinate $t$ and assume $\|\omega\|_{h/V^2}<1$, giving positive coordinate travel time for future-directed light in every spatial direction. Guide light pulses along the designated round great-circle edges and take zero delay at a turn. Light traverses both the single direct edge and the two-leg detour at its physical speed. Divide the recorded detour time by two in the data analysis to obtain its per-leg budget. [Optical geometry of stationary spacetimes](https://arxiv.org/abs/0811.2877)
+
+`ARGUED` Every directed orthogonal comparison agrees exactly when, in the specified synchronization, the metric has the form
+
+$$
+ds^2=V(x)^2\bigl(-dt^2+c^2\,d\Omega^2\bigr),\qquad c>0 .
+$$
+
+Setting $ds^2=0$ and taking the future branch gives $dt=\sqrt{h(dx,dx)}/V+\omega(dx)$. Adding a comparison and the one obtained by reversing both routes tests the positive optical metric $h/V^2$ in all frames. The [metric result for fixed round tracks](appendix-a-complementary-calibration-design.md#mirror-arc-riemannian-quarter-clock-rigidity) gives $h/V^2=c^2g_{\rm round}$. Subtraction isolates the directed drift. The [orthogonal comparison for a one-form](appendix-a-complementary-calibration-design.md#mirror-arc-orthogonal-clock-synchronization-drift) gives $\omega=0$. Conversely, substitution gives coordinate travel times $c\pi/2$ and $c\pi$ and identical normalized budgets. Every smooth positive $V$ gives the same readings. The actual arrival times for a common departure differ by $c\pi/2$.
+
+An ideal clock at rest at $x$ satisfies $d\tau_x=V(x)\,dt$. For example take $V(x)=(5+x_3)/5$. Send two successive pulses from the south pole to the north pole along the same fixed route. Stationarity makes the coordinate intervals at emission and reception equal. On the local clocks the received period divided by the emitted period is $(6/5)/(4/5)=3/2$, and the frequency ratio is $2/3$. Choosing $V\equiv1$ gives identical orthogonal light budgets and a polar period ratio of one. Orthogonal light propagation calibrates the optical geometry. A comparison of clocks or pulse periods supplies the additional observable for local proper rates. The example specifies a measurable freedom without prescribing matter or gravitational field equations.
+
+<a id="mirror-arc-prime-throat-signed-octant-word"></a>
+
+**If the same generators are each used once, which observation can reveal their order?** `MODEL` Take the norm-five prime rotor $1+2i$ from the information-generability lab. Here it acts by left multiplication $A(q)=(1+2i)q$ on a quaternion register. The source lab acts on spatial directions by rotor conjugation. Use the signs from three orthogonal cuts to label the spatial octant and also record the four normalized coordinate squares. Choose the output representative with $w>0$ to fix its overall sign. [§30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s06-information-generability-and-missing-arc-gaps.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js) · [§30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js)
+
+Use the throat operation $J(q)=\bar q i$, namely $J(w,x,y,z)=(x,w,-z,y)$. Starting at $q=(0,1,1,1)$, integer arithmetic gives
+$$
+A(Jq)=(1,2,-3,-1),\qquad J(Aq)=(1,-2,-3,-1).
+$$
+`ARGUED` Both outputs have squared norm $15$ and all four squared coordinate shares agree at $(1,4,9,1)/15$. Their spatial octants are $(+,-,-)$ and $(-,-,-)$. The squared projection $(w+x)^2/(2\|q\|^2)$ onto the common waist ray $(1,1,0,0)$ gives $3/10$ and $1/30$. Adding this one rational reading reveals an order contrast of $4/15$. [§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-klein-mobius-reflux-sandbox/main.js)
+
+Append six identical $A$ steps to each instruction sequence. Both now use seven $A$ operations and one $J$. Inverting their known common rotation for calibration recovers the same contrast. This borrows the seven-to-one counts of the first Spectre/Mystic substitution column as a controlled word inventory. The seven outer chairs and central chair of Chair44 specify a spatial assembly. Its legality and the aperiodicity question require the respective tile matching rules. The experiment here measures how much order information survives in counts. [§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js)
