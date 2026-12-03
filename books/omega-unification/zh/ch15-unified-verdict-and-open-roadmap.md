@@ -136,7 +136,7 @@
 3. 推导在完整计入重壳阈值和电弱破缺树势后仍辐射稳定的微正暗能量 $\Lambda\ell_P^2\sim10^{-122}$。动力学还须控制第 15.2.5 节所示的独立截止扰动。
 :::
 
-第一问的规范交点也给第四问提供了一次半径检验。固定原两档物质谱、恢复背景和温比，在第 $11\,896\,671\,922$ 枚正零点处，给素数标签加入足够大的相对成本，可以让系统选中素数 $2$。此时短线角是全圆最低点，原顶输入带中有一个初值使三支规范耦合相等。现在固定这个角和标签，只改变紧化半径。成本中的 $\log(p/2)$ 在选中的通道上恒为零，半径怎样改变它的系数都不会产生恢复力。在原四维 Einstein 势及三项局部作用、非负 Yang–Mills 系数的条件下，若非负真空能处的一阶径向力也达到平衡，径向二阶导数严格为负。要把同一个交点变成这样的稳定真空，还需要能量随半径变化的其他物理来源。 [选择成本与径向曲率](https://github.com/the-omega-institute/trureturing-experiments/blob/2334fe09d6842555712a55617331577148d9b603/experiments/ch39-omega-research/replay/ch39-prime-cost-radius.md)
+第一问的角真空能否同时稳定第四问的紧化半径？在十九态联合热迹、原恢复背景和温比 $T\ge29/21$ 下，对任何有限素数份额，角的绝对值都小于 $6.791$ 纳周。只用素数 $2$ 时，第 $412$ 枚正零点在 $T=29/21$ 已超过 $6.789$ 纳周。在原两档物质谱和 $aM^4+bM^8+cM^{12}$（$b\ge0$）的 Einstein 势中，把这个角上界代入径向二阶导数，所有这类角基态在非负能量的半径驻点都有负曲率。因此要在同一真空中稳定半径，还需能改变径向曲率的物理项。 [全角界与径向曲率](https://github.com/the-omega-institute/trureturing-experiments/blob/927dca80fbb974565be0fd5d07249a8d5fbe52f7/experiments/ch39-omega-research/replay/ch39-universal-prime-angle-radial-gap.md) · [素数选择成本的半径检验](https://github.com/the-omega-institute/trureturing-experiments/blob/2334fe09d6842555712a55617331577148d9b603/experiments/ch39-omega-research/replay/ch39-prime-cost-radius.md)
 
 第一问选定的背景给出第二问的壳算子。第三问的 CKM 读数取决于共同左手双重态轻模空间中 $M_uM_u^\dagger$ 与 $M_dM_d^\dagger$ 的相对本征基。两种右手荷各有自己的轻模空间，相互作用理论还须给出四维格点手征测度。
 
