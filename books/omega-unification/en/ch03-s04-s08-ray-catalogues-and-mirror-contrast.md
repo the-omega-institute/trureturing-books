@@ -921,6 +921,14 @@ $$
 
 In the plane $\mathbb Z[k]$, the numerator and denominator of $z=(1+2k)/(1-2k)$ are nonassociate Gaussian primes. No positive power of $z$ is one. For every nonzero integer $h$, the sum of $z^{2hm}$ from $m=1$ to $N$ is a geometric sum with ratio different from one, so its average tends to zero. The circle equidistribution criterion gives the uniform limiting distribution of $2m\alpha$. The threshold selects the interval $(-1-e)/2\le\cos(2m\alpha)\le(-1+e)/2$. Dividing the lengths of its two arcs by the circumference gives the displayed density. As $e$ decreases to zero the density is asymptotic to $2e/(\pi\sqrt3)$. Every positive threshold is reached infinitely often. The rational parity obstruction excludes exact equality. This frequency counts run indices along the fixed-axis orbit.
 
+<a id="mirror-arc-native-suffix-trace-error-distance"></a>
+
+**How many wrong or missing readings can the observer tolerate and still recover the transport?** `ARGUED` In the [fixed-suffix experiment](#mirror-arc-eight-suffixes-distinguish-native-operators), prepare the same unknown operator independently and read all 64 suffixes. Treat its 288 possible integer rows as codewords. The Hamming distance between two rows counts settings with distinct readings. Generate the rows by the preceding formula and, for each unordered pair $(a,b)$, sum $\sum_{j=0}^{63}\mathbf1_{a_j\ne b_j}$. Among $41\,328$ pairs the minimum distance is $20$, attained by $1\,152$ pairs. An explicit nearest pair is $T(1,-t),T(i,-t)$, where $t=(1+i+j+k)/2$. The left factors differ on four left trigrams and the common right factor is nonzero on five right trigrams, giving $4\cdot5=20$ differing positions.
+
+Allow up to $s$ erasures in known positions and up to $e$ arbitrary errors among the other readings, where the two budgets are nonnegative integers. Every operator is uniquely recoverable precisely when $2e+s<20$. Deleting coordinates reduces distance by at most $s$, and the remaining errors move the received row by at most $e$ steps from its true row. Conversely, erase up to $s$ positions of disagreement in a nearest pair. If at most $2e$ remain, splitting them between the pair yields a single record compatible with both rows. The full instrument can therefore correct nine arbitrary substitutions or nineteen marked erasures.
+
+For the particular eight settings listed in the fixed design, the minimum Hamming distance falls to one, with $160$ pairs differing in a single position. For example, $T(i,-t)$ and $T(1,t)$ differ only at suffix index $12$. Eight exact readings identify all operators. Losing one reading from this particular design can make two operators indistinguishable.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
