@@ -97,6 +97,33 @@ Use the same [banded doubling grid](#ou-observed-clock-finite-doubling). Set the
 
 During repeated halving, the amplified interpolation errors again sum to $O(T^{-1-\alpha})$. The noise multipliers grow as $2^{j(1-b)}$ across levels. The total noise is $O(\epsilon\tau^{-(1-b)})$, $O(\epsilon\log(1/\tau))$, or $O(\epsilon)$ according as $b<1$, $b=1$, or $b>1$. The final Taylor remainder is $O(\tau^\alpha)$, and the same second-difference extrapolation handles saturation. Together these give the upper bound. The continuum midpoint examples give the $r_b(\epsilon)$ lower bound, and a smooth bump fixing every queried input and output gives the $T^{-1-\alpha}$ lower bound.
 
+## Can equal-leg readings recover the local conversion rate? {#ou-observed-clock-local-rate}
+
+`ARGUED`. In the calibration coordinate, $H'(y)$ gives the local additive time per raw unit. Normalization fixes $\int_0^1 H'(y)\,dy=1$ while allowing the conversion rate to vary across the band. Write $\beta=\alpha/(1+\alpha)$. To recover $H'$ from doubling data with per-report error at most $\epsilon y^b$, the worst uniform error from complete data is $\Theta(\epsilon^\beta)$ for $b>0$ and $\Theta(\epsilon^\beta\log(1/\epsilon))$ for $b=0$. With $T$ queries, add $T^{-\alpha}$ to each rate. The positive-exponent result also holds for any fixed finite menu containing doubling. At exponent zero, the result allows a fixed menu of powers of two containing doubling.
+
+For two compatible calibrations put $G=H_2\circ H_1^{-1}$ and $E(t)=G(t)-2G(t/2)$. The [banded grid](#ou-observed-clock-finite-scale-dependent-doubling) gives, for $\tau\le v\le d$,
+$$
+|E(v)|\le C\bigl(\epsilon v^b+T^{-1-\alpha}v^p\bigr),
+\qquad p=1+\alpha/2,
+$$
+where $\tau$ is the bottom time used above and $d=1-O(\epsilon+T^{-1})$. For complete data omit the budget terms. Both $G'$ and $E'$ have uniform $\alpha$-Hölder bounds. For $2\tau\le t\le d$, put $h=(\epsilon t^b+T^{-1-\alpha}t^p)^{1/(1+\alpha)}$. If $h\le t/2$, a backward difference on $[t-h,t]$ with a first-order Taylor estimate bounds the derivative. If $h>t/2$, use $|E'(t)|=|G'(t)-G'(t/2)|\le C t^\alpha$. Either way,
+$$
+|E'(t)|\le C\bigl(\epsilon^\beta t^{b\beta}+T^{-\alpha}t^{p\beta}\bigr).
+$$
+Sum along the halving orbit down to $[\tau,2\tau)$ and use the Hölder bound to compare the last derivative with $G'(0)$ at cost $O(\tau^\alpha)$. The grid terms sum geometrically. So do the noise terms when $b>0$. For $b=0$ there are $O(\log(1/\epsilon))$ noise terms. At zero noise omit those terms. With complete exact data, $E'=0$ and halving to zero gives $G'\equiv1$. The saturation end costs another $O((1-d)^\alpha)$ by Hölder continuity, and both endpoint costs fit the claimed bounds. Since $\int_0^1G'(t)\,dt=1$, the same order bounds the difference from $1$ uniformly. The chain rule transfers it to the difference between the calibration derivatives.
+
+For $b>0$, let $h=\epsilon^{1/(1+\alpha)}$ and perturb the identity by a smooth bump of width $2h$ and amplitude $c\epsilon$ around $3/8$. The derivatives differ by $\Omega(\epsilon^\beta)$. For a fixed finite menu, every affected input stays a fixed distance from zero. The clipped defects are $O(c\epsilon)$, so a small fixed $c$ allows common midpoint reports.
+
+For $b=0$, the logarithm appears when many scales contribute to the same local rate. Keep $h=\epsilon^{1/(1+\alpha)}$, put $t_*=3/4$, and place smooth perturbations of width $2h$ around $t_j=t_*/2^j$, ending at $t_J\in[16h,32h)$. Define
+$$
+E_0(t)=c\epsilon\sum_{j=0}^{J}\psi((t-t_j)/h),
+\qquad
+g(t)=\sum_{\ell\ge0}2^\ell E_0(t/2^\ell),
+$$
+where $\psi$ is smooth, supported in $(-1,1)$ and satisfies $\psi'(0)=1$. The latter sum is uniformly finite on the band. Disjoint supports give $\|E_0\|_\infty\le Cc\epsilon$ and $[E_0']_\alpha\le Cc$, using first- and second-derivative bounds on either side of separation $h$. The chain rule gives $[g']_\alpha\le Cc\sum_{\ell\ge0}2^{-\ell\alpha}$, and $\|g'\|_\infty=O(c\epsilon^\beta\log(1/\epsilon))$. For small fixed $c$, $H(y)=y+g(y)$ satisfies the prior. Each support stays a distance at least $t_j/3-h$ from every $2^{-\ell}$, so $g$ fixes the endpoints and the reciprocal powers of two. The doubling defect is exactly $E_0$, and the unsaturated $2^n$-leg defect is an $n$-term weighted sum of the same function with size $O_n(c\epsilon)$. Saturation thresholds agree. The two calibrations thus allow common midpoint reports, while $g'(t_*)=c\epsilon^\beta(J+1)$ because every halving lands at a support center.
+
+For the budget lower bound, use the same gap construction that fixes every queried input and output. A smooth bump of amplitude a small constant times $h_0^{1+\alpha}$ in a gap of width $h_0\ge1/(2T+1)$ preserves the entire transcript and separates the derivatives by $\Omega(T^{-\alpha})$.
+
 ## How does a larger library of repeat counts affect calibration error? {#ou-observed-clock-repeat-library}
 
 `ARGUED`. In addition to doubling, observe fixed maps $D_{m_i}$ with $i=1,\ldots,d$ and $m_i\ge2$. Keep the normalization and strict bi-Lipschitz bounds. Write $\omega_i=\log_2 m_i\bmod1$ and $\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$. For small positive noise $\epsilon$ put

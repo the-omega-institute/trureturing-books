@@ -97,6 +97,33 @@ $$
 
 按倍增关系折半，放大后的内插误差仍和为 $O(T^{-1-\alpha})$。噪声项的倍率随折半层数为 $2^{j(1-b)}$。于是在 $b<1$、$b=1$、$b>1$ 时，总噪声分别为 $O(\epsilon\tau^{-(1-b)})$、$O(\epsilon\log(1/\tau))$、$O(\epsilon)$。末时刻的泰勒余项为 $O(\tau^\alpha)$，而饱和端用二阶外推。合并得到所称上界。连续报告的共同中点扰动给出 $r_b(\epsilon)$ 的下界，保持全部已测输入与输出不动的光滑凸起给出 $T^{-1-\alpha}$ 的下界。
 
+## 能从等长复合读数恢复局部时率吗？ {#ou-observed-clock-local-rate}
+
+`ARGUED`。在标定坐标中，$H'(y)$ 是每单位原始读数对应的局部可加时间。归一化只给出 $\int_0^1 H'(y)\,dy=1$，容许各处的换算速率不同。记 $\beta=\alpha/(1+\alpha)$。从倍增映射恢复 $H'$，若每次误差至多为 $\epsilon y^b$，则完整读数的最坏均匀误差在 $b>0$ 时为 $\Theta(\epsilon^\beta)$，在 $b=0$ 时为 $\Theta(\epsilon^\beta\log(1/\epsilon))$。用 $T$ 次查询时，各加 $T^{-\alpha}$。正指数的结论也允许含两段的任意固定有限段数表。零指数的结论允许含两段、段数均为二的幂的固定有限表。
+
+对两个相容标定设 $G=H_2\circ H_1^{-1}$、$E(t)=G(t)-2G(t/2)$。[分带网格](#ou-observed-clock-finite-scale-dependent-doubling)给出 $\tau\le v\le d$ 上
+$$
+|E(v)|\le C\bigl(\epsilon v^b+T^{-1-\alpha}v^p\bigr),
+\qquad p=1+\alpha/2,
+$$
+其中 $\tau$ 是前述底部时刻，$d=1-O(\epsilon+T^{-1})$。完整读数时去掉预算项。两函数 $G'$ 与 $E'$ 都有统一的 $\alpha$-Hölder 界。对 $2\tau\le t\le d$，取 $h=(\epsilon t^b+T^{-1-\alpha}t^p)^{1/(1+\alpha)}$。若 $h\le t/2$，在 $[t-h,t]$ 作向后差分和一阶 Taylor 估计。若 $h>t/2$，直接用 $|E'(t)|=|G'(t)-G'(t/2)|\le C t^\alpha$。两者均给出
+$$
+|E'(t)|\le C\bigl(\epsilon^\beta t^{b\beta}+T^{-\alpha}t^{p\beta}\bigr).
+$$
+沿折半轨道累加到 $[\tau,2\tau)$，再以 $O(\tau^\alpha)$ 的误差换成 $G'(0)$。网格项作几何求和。$b>0$ 时噪声项也作几何求和，$b=0$ 时有 $O(\log(1/\epsilon))$ 个噪声项。若噪声为零，直接去掉噪声项。完整读数且噪声为零时，由 $E'=0$ 及折半到零可知 $G'\equiv 1$。饱和端外推另耗 $O((1-d)^\alpha)$，与底部误差一样落在所给界内。因 $\int_0^1G'(t)\,dt=1$，可将比较基准从 $G'(0)$ 换成 $1$，再用链式法则得到两标定导数的差。
+
+当 $b>0$，取 $h=\epsilon^{1/(1+\alpha)}$，在恒等标定的 $3/8$ 附近放一个宽度 $2h$、幅度 $c\epsilon$ 的光滑凸起。其导数相差 $\Omega(\epsilon^\beta)$。对于固定有限段数表，任何受影响的输入均离零有固定距离。所有截断后的缺差至多为 $O(c\epsilon)$，故取足够小的固定 $c$ 即可让两标定共享中点读数。
+
+当 $b=0$，对数项来自同一折半轨道累积的导数缺差。仍取 $h=\epsilon^{1/(1+\alpha)}$。取 $t_*=3/4$，并在 $t_j=t_*/2^j$ 周围各放一个宽度 $2h$ 的光滑扰动，直到最后一个中心 $t_J\in[16h,32h)$。具体令
+$$
+E_0(t)=c\epsilon\sum_{j=0}^{J}\psi((t-t_j)/h),
+\qquad
+g(t)=\sum_{\ell\ge0}2^\ell E_0(t/2^\ell),
+$$
+其中 $\psi$ 光滑、支撑在 $(-1,1)$ 且 $\psi'(0)=1$。和式在整个区间上一致有限。各支撑互离，因此 $\|E_0\|_\infty\le Cc\epsilon$、$[E_0']_\alpha\le Cc$，后者可用距离 $h$ 处的一阶、二阶导数估计拼接。链式法则给出 $[g']_\alpha\le Cc\sum_{\ell\ge0}2^{-\ell\alpha}$，而 $\|g'\|_\infty=O(c\epsilon^\beta\log(1/\epsilon))$。小常数 $c$ 使 $H(y)=y+g(y)$ 满足先验。每段支撑与所有 $2^{-\ell}$ 至少相隔 $t_j/3-h$，故 $g$ 固定端点与所有二的负幂。倍增缺差恰为 $E_0$，而 $2^n$ 段的未截断缺差是 $n$ 项加权和，量级仍为 $O_n(c\epsilon)$。两标定的饱和阈值重合。取共同中点读数，仍有 $g'(t_*)=c\epsilon^\beta(J+1)$，因为每次折半都落在一个支撑的中心。
+
+预算下界沿用固定查询输入和输出的间隙构造。宽度为 $h_0\ge1/(2T+1)$ 的间隙内，幅度为小常数乘以 $h_0^{1+\alpha}$ 的光滑凸起保留完整记录，并使导数相差 $\Omega(T^{-\alpha})$。
+
 ## 增加若干复合段数后，怎样估计标定误差？ {#ou-observed-clock-repeat-library}
 
 `ARGUED`。除倍增外，固定观测 $D_{m_i}$，$i=1,\ldots,d$，其中各 $m_i\ge2$。保留归一化和严格的双 Lipschitz 上下界。写 $\omega_i=\log_2 m_i\bmod1$、$\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$。对小的正噪声 $\epsilon$，定义
