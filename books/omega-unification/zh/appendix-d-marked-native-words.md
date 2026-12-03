@@ -46,3 +46,21 @@ $$
 在此高度尺度把上文单词盒子的论证用于未标记和带标记分布。记 $L=\log T$，条件余弦的绝对值为 $O(\min\{1,,2^d/H+1/L+\sqrt m\,30030^{H/2}/(TL)\})$。对每个固定 $\eta>0$，当 $m\le T^2L^{2-\eta}$ 时，取 $H$ 为 $\log\log T$ 乘以依赖 $\eta$ 的充分小常数，上界化为 $O_\eta(\min\{1,2^d/\log\log T\})$。
 
 截断也有逐词估计。当 $2^d\le c\log T$ 时，每个门词在所有尺度 $S\ge T$ 的质量都与 $64^{-d}$ 同阶。在 $S<|t|\le2S$ 上，$w_S$ 下有正常数界，$w_T$ 则为 $O((S/T)^{-6})$。对二进高度壳求和，并用 $Z_S/Z_T\asymp S\log S/(T\log T)$，可知截去 $|t|>UT$ 后每个门词的条件尾量为 $O(U^{-5}(1+\log U/\log T))$。保留部分重新归一化，条件均值的变化至多是该尾量的两倍。在最大保留高度 $Q$ 下，取 $U=(\log\log Q)^{1/5}$ 和 $T=Q/U$。于是对 $m\le Q^2(\log Q)^{2-\eta}$，有限加权样本上保持一致界 $O_\eta(\min\{1,2^d/\log\log Q\})$。相对恒零预测的均方损失改善至多是该上界的平方。
+
+## 对两个翻转位重新做一次校准，能恢复什么？ {#native-two-rank-calibration-budget}
+
+`MODEL / ARGUED` 在带标记射线实验中，按高度作尖截断，再从保留的正零点纵坐标中独立、有放回地均匀抽取两次，每个零点按解析重数计入。固定抽样次数，令截高趋于无穷。极限中有 64 个等概率的六位符号词。深度二按带标记散布从小到大排序，三组依次含 $32,26,6$ 个词。给定词组，符号词与连续的归一化高度独立。深度一反转组序。两种深度下，奇偶标签都标记汉明重量为奇数的 32 个词，恰好是含 26 个词和 6 个词的两组。这两组在深度二排在最后，在深度一排在最前。一个独立于信号的两位掩码翻转秩上的标签位。两位的边缘翻转率都等于已知的 $\eta\in[0,1/2]$，耦合未知。观察者收到带噪声的奇偶标签对，可再查询一次来自同一掩码律的独立校准。它在看见校准结果之前决定是否查询，每种深度下的查询概率至多为 $u\in[0,1]$。同一个随机规则要在全部深度与耦合下模拟另一种标签的完整带噪秩对，误差取这些情形下总变差距离的最大值。[带标记射线实验的极限模型](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-marked-ray-noisy-parity)
+
+令 $n$ 为目标标签标记的词数，记 $t=2\eta$、$g=(n-32)/32$、$\alpha=g^2$、$M=(1-\alpha)/2$、$h=(1-t)g$，并令 $x_+=\max(x,0)$。校准可以读出两个掩码位时，最小误差是 $E_{\rm full}=t(\alpha-u)_+/2$。校准只报告两位是否相异时，最小误差是
+$$
+E_{\rm xor}=\max\left\{E_{\rm full},\frac{t(|h|-M)_+}{2(2-t)}\right\}.
+$$
+目标标签恰好标记半数词时，两种仪器在零预算下都能精确模拟。取常量标签及 $\eta=1/3$，这时 $E_{\rm xor}=\max\{(1-u)/3,1/12\}$，而完整掩码仪器可在 $u=1$ 时实现零误差。[完整掩码的构造与下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7367569927) · [相异位校准的构造与下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7367845626)
+
+令 $\theta$ 表示掩码两位相异的概率。在任一固定深度下，来源奇偶标签的分布与 $\theta$ 无关。目标的混合读数 $01,10$ 总质量是 $M+\alpha\theta$，而同位读数的概率差 $P(11)-P(00)=h$ 保持不变。从 $\theta=0$ 到 $t$，目标分布的总变差为 $t\alpha$。在预算约束下，一次校准能让模拟分布改变的总变差至多为 $tu$。若校准只报告是否相异，分别把校准位固定为相同或相异会得到两个概率律，输出对 $\theta$ 是两者的仿射组合。在 $\theta=1$ 处，目标的仿射延拓给予较稀少同位读数的质量是 $(M-|h|)/2$，而模拟器在该处的概率仍须非负。若在 $[0,t]$ 上误差至多为 $E$ 且 $t>0$，延拓后的误差至多为 $(2-t)E/t$。所引构造用同一个适用于两种深度的随机核，达到两个下界中的较大者。
+
+`EXT-LEAN` 对常零标签取翻转率 $1/3$，按 $00,01,10,11$ 排列，两个端点的目标计数分别为 $(48,0,0,24)$ 与 $(24,24,24,0)$，分母均为 72。以 $3/4$ 的概率查询两位是否相异，可产生计数 $(48,3,3,18)$ 与 $(24,21,21,6)$。两端点各有 66 份票可逐项配对。六个受检声明核验分支票数、输出端点票数及其与目标的偏差，以及任意自然数混合权重下共同票数的总数和逐项界。核验还包括一个自然数二择式，用于条件概率采用同一正分母时的 $11$ 事件下界。
+
+重放使用 Lean 4.35.0 和 trureturing 提交 `3c2b40898227cb21e1bb59aaa3060dec83c488d8` 的严格库。选定的根为 `branchMasses`、`endpointMasses`、`endpointDeviation`、`commonInBoth`、`commonTicketCount`、`rationalEventObstruction`。重放载入 `OmegaDisagreementCalibration` 及其传递导入 `OmegaInit.Prelude`、`OmegaInit.Core` 和 `OmegaInit.Data.Nat.Basic`。这六个根在空内核中可达 136 个声明，公理数为零。[Lean 声明](https://github.com/the-omega-institute/trureturing-experiments/blob/a99eb0c6051dcb93f6694a027b17afc6b0eab025/experiments/ch39-omega-research/replay/native-axis-order/OmegaDisagreementCalibration.lean#L51-L112) · [重放根](https://github.com/the-omega-institute/trureturing-experiments/blob/a99eb0c6051dcb93f6694a027b17afc6b0eab025/experiments/ch39-omega-research/replay/native-axis-order/ReplayDisagreementCalibration.lean#L9-L12) · [重放记录](https://github.com/the-omega-institute/trureturing-experiments/blob/a99eb0c6051dcb93f6694a027b17afc6b0eab025/experiments/ch39-omega-research/replay/native-axis-order/constant-tag-disagreement-calibration.md)
+
+`ARGUED` 目标律与该构造的输出律都随实参数 $\theta\in[0,2/3]$ 仿射变化。以相同的实权重混合两端点的耦合，整个区间内都能配对至少 $66/72$ 的质量。为证下界，在固定深度下令 $x,y$ 分别为新校准掩码两位相同和相异时模拟器输出 $11$ 的条件概率。未查询时也可独立预抽该校准位。模拟器输出 $11$ 的两端点概率为 $x$ 和 $(x+2y)/3$，目标概率则为 $1/3$ 和 $0$。若 $x\le1/4$，第一端点给出至少 $1/12$ 的误差。若 $x>1/4$，则 $y\ge0$ 保证第二端点给出同一下界。
