@@ -44,8 +44,8 @@ def certify(duration):
     C = arb_mat([[inv[i,j].mid() for j in range(2)] for i in range(2)])
     _,jbox = differentiate(*box, duration)
     bound = arb_mat([[1,0],[0,1]])-C*jbox
-    assert max(sum(abs(bound[i,j]) for j in range(2)) for i in range(2)) < arb(1)/4
-    assert max(abs(v) for v in C*grad) < rad/4
+    assert all(sum(abs(bound[i, j]) for j in range(2)) < arb(1) / 4 for i in range(2))
+    assert all(abs(v) < rad / 4 for v in C * grad)
     x,z = box
     assert 0 < x < 1 < z
     total = 1+x+z

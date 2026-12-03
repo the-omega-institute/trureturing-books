@@ -24,8 +24,8 @@ grad,J=derivatives(*point);inverse=J.inv()
 C=arb_mat([[inverse[i,j].mid() for j in range(2)] for i in range(2)])
 _,boxJac=derivatives(*box)
 E=arb_mat([[1,0],[0,1]])-C*boxJac
-assert max(sum(abs(E[i,j]) for j in range(2))for i in range(2))<arb(1)/4
-assert max(abs(y)for y in C*grad)<radius/4
+assert all(sum(abs(E[i, j]) for j in range(2)) < arb(1) / 4 for i in range(2))
+assert all(abs(y) < radius / 4 for y in C * grad)
 x,z=box
 assert 0<x<1<z and x*z<1
 B=awards(x,z);assert B[2]>B[0]>0>B[1];width=B[2]-B[1]
