@@ -140,6 +140,18 @@ $$
 
 `ARGUED` 雅可比四平方公式给出每壳 $8(p+1)$ 个带号输入。用冻结的经典 RH 和狄利克雷 GRH 作解析输入，模 $3$ 和模 $4$ 的固定既约同余类各贡献 $X/2+O(\sqrt X\log^2 X)$ 的素数对数权重。乘以相应的 $64$ 和 $48$ 并相加，得到碰撞输入总权 $56X+O(\sqrt X\log^2 X)$。对素数对数权重之和分部求和，得到全部输入总权 $4X^2+O(X^{3/2}\log^2 X)$。两者相除，碰撞份额为 $14/X+O(X^{-3/2}\log^2 X)$。[雅可比四平方公式](https://dlmf.nist.gov/27.13.iv) · [冻结的经典 RH 与狄利克雷 GRH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Ethan Simpson Lee，*The prime number theorem for primes in arithmetic progressions at large values*（2023），推论 1.2](https://doi.org/10.1093/qmath/haad031)
 
+`MODEL` **同一条射线上的地址还能分开吗？** 取已知的带号整数种子 $q$，其平方范数 $N(q)=p>3$ 为素数。先读门 $A$ 的精确输出射线，再用相对极性已校准的通道读单位参照 $(1,1,1,1)/2$ 与归一化输出 $v/\sqrt p$ 的内积符号。 [符号读数模型，评论第 3 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368217973)
+
+`ARGUED` 对 $v=Aq\in\mathbb Z^4$，每个坐标与其平方同奇偶，所以 $\sum_i v_i\equiv N(v)=p\equiv1\pmod2$。内积 $\sum_i v_i/(2\sqrt p)$ 非零，两个提升的符号相反，故一次符号读数就能选定带号端点。
+
+`CERT` 对上述 $32$ 个带符号置换门，穷举不同门对的 $Aq=Bq$ 与 $Aq=-Bq$，共 $992$ 个整数方程组。$x^2+y^2$ 型碰撞平面的十六对地址中，八对同向、八对反向，保留符号后得到 $24$ 个不同端点。$x^2+3y^2$ 型平面的十六对中，十对同向、六对反向，得到 $22$ 个不同端点。这里用的是成对方程在各平面上的计数，适用于落在这两类平面上的任意 $p>3$ 素数壳种子。 [带号配对的整数复算，评论第 65–76 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368217973)
+
+`MODEL` 也可以分两次制备，只读精确射线。让同一未知门 $A$ 分别作用于已知种子 $q=(w,x,y,z)$ 和用已知门 $K$ 制备的 $Kq$，记录有序对 $([Aq],[AKq])$。若 $x,y,z$ 不全相等，取 $K=K_0$，使 $K_0q=(w,z,x,y)$。若 $x=y=z$，取 $K=K_1$，使 $K_1q=(-y,x,-z,w)$。 [两次制备和校准选择，评论第 3、9 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368577300)
+
+`CERT` $K_0$ 和 $K_1$ 都在上述 $32$ 个门中，保持素数壳，并把能与 $p>3$ 素数壳相交的两类碰撞平面映到同类平面。对这两类平面的地址配对逐一取交集。$K_0$ 只有在 $(r,s,s,s)$ 平面保留原来的十六对，$K_1$ 只有在 $(r,s,-r,r)$ 平面保留原来的十六对，其余交集均为空。 [配对交集的整数复算，评论第 82–98 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368577300)
+
+`ARGUED` 若种子在碰撞平面 $P$ 上，两次读数都无法分开的地址对恰是 $P$ 与 $KP$ 的共有配对。$x=y=z$ 选中的正是第一种校准留下歧义的平面，它与第二种校准留下歧义的平面仅交于零。种子非零，所以按已知坐标选择 $K$ 总能清空共有配对。平面外的种子第一次读数已无歧义，因此在每个 $p>3$ 的素数壳上，这两次精确读数能辨认全部 $32$ 个可执行地址。
+
 `MODEL` **四维射线保真度能辨认哪个门？** 在每次试验中，把同一个未知卦门施于同一个非零整数四元数 $q\in\mathbb Z^4$。地址 $g=(a,b)$ 是有序的，左右符号三元组 $a,b\in\{\pm1\}^3$ 给出 $u_a=(1,a)/2$、$u_b=(1,b)/2$ 及 $G_gq=u_aq\overline{u_b}$。要求六十四个候选地址的 $4G_gq$ 各坐标都能被 $4$ 整除，检验使用实际制备的整数代表。对已知且非零的固定参考 $w$，仪器报告 $F_w(g)=(w\cdot G_gq)^2/[N(w)N(q)]$，其中 $N(v)=v\cdot v$。读数把 $v$ 与 $-v$ 视为同一条射线。[四维读数模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7367473048) · [从霍普夫投影辨认门作用](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-gate-identification)
 
 `ARGUED` 因为 $u_a,u_b$ 是单位四元数，$G_g$ 正交，而 $u_{-a}=\overline{u_a}$，所以 $G_{(-a,-b)}=G_g^{-1}=G_g^{\mathsf T}$。以输入本身为参考时，$q\cdot G_gq=q\cdot G_g^{-1}q$。因此即使更换输入，任意多次这样的自参考试验也至多辨认三十二对互逆地址。
