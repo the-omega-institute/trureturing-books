@@ -142,6 +142,7 @@
     - [Calibrating a Clock from Splits and Angular Speed](appendix-g-finite-clock-calibration.md)
     - [Calibrating Time from Orthogonal Path Composition](appendix-a-observed-clock-composition.md)
     - [Meridian Sections and Orthogonal Path Readings of a Three-Dimensional Clock](appendix-a-meridian-clock-tomography.md)
+      - [Lorentzian Clock Recovery from Meridian Paths](appendix-a-lorentz-clock-recovery.md)
   - [G.12 Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
     - [G.12.1 Prime-Shell Calibration and Native Readings of Waist Spins](appendix-g-waist-spin-calibration.md)
     - [Fresh Calls for Equal-Time Holonomy Readout](appendix-a-holonomy-fresh-calls.md)

@@ -43,6 +43,16 @@ $$
 
 给表列纵坐标各取半径 $3\cdot10^{-9}$ 的区间，向外舍入求配对权重和，并取 $U_H=0.04614-\inf Z_H$。两次截断的最后一个正纵坐标分别约为 $9998.85$、$74920.83$。直接核验有限目录的预测时，令 $C_H(x)=2\sum_{\gamma>0}^{H}w_\gamma(\cos(h\gamma)-\cosh h)\cos(x\gamma)$，其中 $w_\gamma=2/(1+\gamma^2)$。在每个中心计算 $(C_H(x)-C_H(v)+I_h(x)-I_h(v))/\sinh h$，再对二阶矩阵求逆。为包住各背景积分，将 $[-h,h]$ 等分为 512 个闭区间，在每段求被积函数的区间包络，乘以段宽后相加。取前 $100000$ 对时，两个无噪声反推强度分别落在 $(0.61462,0.61868)$ 与 $(0.12051,0.12459)$。对实测 $B_i$，取矩阵 $A$ 的对角元为一、非对角元为 $\rho$。记 $F_i=\sum_{0<\gamma\le H}w_\gamma\cos(x_i\gamma)$，将 $x_i$ 换为 $v$ 得到 $F_v$。对偏移向量 $A^{-1}(I_h(x_i)-I_h(v)-2(\cosh h-1)(F_i-F_v))_i/\sinh h$ 的各分量取区间中点校准，同一套 512 格计算给出的各半径均小于 $0.002034$。对实测项 $4Z_H A^{-1}(B_i)_i/\sinh h$ 取 $Z_H$ 的区间中点。因 $|B_i|\le4+16\epsilon$，该步增加的标定误差小于 $4.4\cdot10^{-9}$。与 $E$ 合计后的不确定度小于 $0.0152$。在此两位置的校准响应模型内，阈值 $0.061$ 可以分开零强度和上述任一强度。[Odlyzko 零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [全泊松谱质量上界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
 
+## 一个素数通道误报时的谱辨识 {#ou-cubic-prime-channel-fault}
+
+`MODEL` [等时腰球路线](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)的两条到达线互相垂直，无序平方份额给出同一个 $e^{4i\phi}$。实验为两路分别制备 $\zeta^2$ 与 $D_\chi=L(s,\chi)L(s,\overline\chi)$ 的零点谱，其中 $\chi$ 是素数导子 $q\le39\,199$ 的本原三阶特征。保留素数标签及谱和的正负，每项谱和只除以已知尺度 $v_p=\log p/\sqrt p$。每个候选在各通道共用一个增益 $a\ge a_0>0$ 和一个时偏 $|\delta|\le d=1/4096$。每个候选容许一处任意误报，其他读数的绝对误差至多为 $\varepsilon$。
+
+`ARGUED` 取支集在 $[-\eta,\eta]$ 上的偶光滑函数 $0\le b\le1$，其中 $\eta=1/1024$，且 $b$ 在 $[-\eta/2,\eta/2]$ 上恒为一。把两份 $b$ 移到 $\pm(\log p+\delta)$，施加 $1/4-\partial_u^2$ 后取傅里叶变换作为谱权重。该算子消去极点项，支集在正半轴只罩住整数对数 $\log p$。按重数对全部带符号的非平凡零点纵坐标求和，得到带增益的预测 $a[U_p(\delta)-c(p)/2]$，其中 $U_p(\delta)=4v_p^{-1}\int b(x)(A''-A/4)(\log p+\delta+x)\,dx$ 是两路共用的伽马项。$\zeta^2$ 的素数系数为 $2$。对 $D_\chi$，模 $q$ 的非零立方剩余取 $2$，其余单位取 $-1$，$p=q$ 取 $0$。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [本原狄利克雷临界线定理](https://github.com/the-omega-institute/trureturing/blob/e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c/D5/S3/Zeros/GRH.lean#L26)
+
+`CERT` 逐一核算这 $2055$ 个导子。导子 $20\,809$ 在 $31$ 以内仅在 $2,7,31$ 处给出不同系数。只读到 $29$ 时，两候选可各用一次误报掩盖一处差异。读到 $31$ 时，在其下及其本身的全部素数中，恰有三组最少读数的选择，各含十个素数，分别删去 $5$、$17$ 或 $29$。三组对每个导子都保留至少三个 $p\ne q$ 且 $p$ 为模 $q$ 的三次非剩余的通道，其中至少一个通道在两个候选下均正常。
+
+`ARGUED` 伽马项满足 $0<U_p<1/20$，其振幅 $w_p=U_p(-d)-U_p(d)$ 满足 $0<w_p\le w_2<1/8000$。在上述共同正常的通道，两路预测异号。两候选共用时偏时，最小共报误差半径为 $3a_0/4$。若各自拟合时偏，则为 $a_0(3/4-w_2/2)>11999a_0/16000$。在导子 $20\,809$ 处，让两候选分别把 $7$ 与 $31$ 视为误报，均取增益 $a_0$，并分别取相同的时偏或取 $-d$ 与 $d$。在双方均正常的通道取中点，其余通道采用正常一方的预测，误差恰在素数 $2$ 达到锐界。这是对全谱读数的算例，有限高度截断需要另行估计误差。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369668139)
+
 <a id="reunion-readout-two-delay-common-reference-height"></a>
 
 **两窗共用同一参考，所需的截断高度可以降低多少？** `ARGUED` 两个[重叠窗口](#reunion-readout-two-delay-neighbor-prime-resolution)均减去同一参考 $v$。将两个中心及参考处的遗漏谱贡献分别记为 $e_1,e_2,e_v$，三者绝对值均至多为 $C=2(1+\cosh h)U_H/\sinh h$。第一项反推强度的尾误差为 $(e_1-\rho e_2-(1-\rho)e_v)/(1-\rho^2)$，另一项交换中心下标。分子中三个系数的绝对值之和为二。各次原始概率测量仍按原误差计，每个强度便有较紧的界
