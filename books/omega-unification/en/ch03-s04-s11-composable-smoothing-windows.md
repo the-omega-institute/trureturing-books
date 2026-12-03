@@ -565,6 +565,39 @@ The coefficients satisfy $\sum b_k=0$ and $\sum kb_k=0$. Substituting the chapte
 
 `ARGUED` At phase step $t=\pi h/3$, accept only zero labels $|\gamma|\le H$ and renormalize their mass. Put $L=\log(1/t)$. When $tH/L\to c>0$, the threshold for a positive small-gain three-gate reversal contrast is $c_*=2/[\pi\log(65536/28125)]$. The contrast is eventually negative for fixed $c<c_*$ and positive for fixed $c>c_*$. It remains negative at $tH=c_*L$. Adding $c_*\eta\log L$ makes the contrast positive for $\eta>1$. At $\eta=1$, the remaining constant offset and the phase at the band edge can decide the sign. [Derivation of the rejected tail and its edge phase](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)
 
+### How many Fejér apertures distinguish a two-pair replacement? {#ou-fejer-two-pair-tail-mass}
+
+`ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh] and take the squared Cayley phases $e^{\pm i\theta_\gamma}$ of each actual conjugate pair, where $\theta_\gamma=4\arctan(1/(2\gamma))$. Give the pair total first-Li weight $p_\gamma=m_\gamma/[\lambda_1(\gamma^2+1/4)]$, with analytic multiplicity $m_\gamma$. Keep every term at $\gamma\le T$ and replace the tail by at most two arbitrary conjugate phase pairs with nonnegative weights. Every reading is a weighted sum of $F_{jN}$ on the same replacement, where $F_n(\theta)=|n^{-1}\sum_{l=0}^{n-1}e^{il\theta}|^2$. Let $E_k$ be the infimum, over replacements, of the largest absolute discrepancy among the first $k$ readings. One instrument supplies the exact tail mass $B=\sum_{\gamma>T}p_\gamma$ before windowing. The other allows this mass to vary. [First-Li weights](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations) · [Comparison with two height windows](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+Put $x=\sin^2(N\theta/2)$ and place mass $p_\gamma F_N(\theta_\gamma)$ at each tail coordinate $x_\gamma=\sin^2(N\theta_\gamma/2)$ to obtain $\mu$. The geometric sum gives $F_{jN}=F_N P_j(x)$, with $P_j(x)=F_j(2\arcsin\sqrt{x})$ a polynomial of degree $j-1$. Four apertures thus determine the moments of degrees zero through three, which two-node Gaussian quadrature matches exactly. The fourth moment it misses is the minimum squared norm of a monic quadratic,
+
+$$
+D_{\rm tail}=\min_{a,b\in\mathbb R}\int (x^2-ax+b)^2\,d\mu(x).
+$$
+
+Put $q=\sin^2(N\theta_T/2)$, where $\theta_T=4\arctan(1/(2T))$. As $N\to\infty$ and $T/N\to\infty$, we have $q\sim N^2/T^2$. Partial summation with the Riemann–von Mangoldt count in §3.2 gives a limit of $1/(2j+1)$ for the $j$th moment of $\mu$ divided by $Bq^j$. These are the moments of the square of a uniform variable on $[0,1]$. The limiting monic orthogonal quadratic is $y^2-6y/7+3/35$, so $D_{\rm tail}\sim (64/11025)Bq^4$.
+
+A two-node replacement with maximum error $O(D_{\rm tail})$ must reproduce the limiting mass and moments through degree three. If one scaled node $x/q$ escaped to infinity, the bounded third moment would force that node's contribution through degree two to vanish. A single remaining node cannot give the positive limiting variance. Both scaled nodes are therefore bounded and both carry a positive fraction of the mass in the limit. With fixed raw mass, $\sum_i u_i(1-F_N(\phi_i))=O(Bq)$ also forces both phases onto the near-zero inverse branch of $x$, where $u_i,\phi_i$ are the replacement pair masses and phases. Indeed, each $F_N(\phi_i)$ must approach one. For $|\phi_i|\le\pi$, the sine quotient first bounds $N|\phi_i|$, and its rescaled limit then forces $N\phi_i\to0$. On this branch the factor
+
+$$
+R_N(x)=\frac{N^2\sin^2(\arcsin(\sqrt{x})/N)}{x}
+$$
+
+recovers raw from windowed weights, with the continuous value at zero. The fourth-moment discrepancy is asymptotic to $D_{\rm tail}$. The mass equation requires it to cancel against the discrepancies of lower degree in the Taylor expansion of $R_N$.
+
+Let $e$ be the vector of original readings minus replacement readings and write $D=D_{\rm tail}$. With four apertures, the mass constraint yields $a\cdot e=-(128/1575)D+o(D)$, where $a=(8/5,-4/5,8/35,-1/35)$. With five, set $w=(105/128,-15/8,405/256,-5/8,25/256)$ and $g=(5/3,-20/21,5/14,-5/63,1/126)$. Then $w\cdot e=D+o(D)$, and fixed mass also gives $g\cdot e=o(D)$. Since $\|w\|_1=5$ and $\|w-(63/128)g\|_1=447/128$, the sharp limits are
+
+$$
+\begin{aligned}
+&E_4/D\longrightarrow 128/4185,\qquad E_5/D\longrightarrow 128/447 &&\text{(fixed mass)},\\
+&E_4=0,\qquad E_5/D\longrightarrow 1/5 &&\text{(free mass)}.
+\end{aligned}
+$$
+
+The attaining limits of $e/D$ are $(128/4185)(-1,1,-1,1)$ for four apertures with fixed mass, $(128/447)(-88/105,-1,1,-1,1)$ for five with fixed mass, and $(1,-1,1,-1,1)/5$ for five with free mass. For attainability, adjust the moments of degrees zero through three using an error vector that saturates the dual bound and apply two-node Gaussian quadrature. Its scaled nodes and weights converge to the two interior nodes and positive weights of the limiting quadrature. For fixed mass, rescale the raw weights to correct the remaining $o(D)$ mass discrepancy, which changes each reading by only $o(D)$. With free mass, exact agreement on the first four apertures holds for sufficiently large $N,T/N$. [Asymptotic argument and exact rational calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268330082)
+
+If each spectrum's report on each reading can incur an independently chosen additive error of absolute value at most $0.12D$, the error intervals overlap in every coordinate precisely when the largest clean discrepancy is at most $0.24D$. For sufficiently large $N,T/N$, five apertures separate the spectra with exact tail mass and permit a common report with free mass. An exact finite example shows how apertures alone can conceal a difference in mass. Take $N=2$ and the conjugate pairs generated by $(3+4i)/5$ and $(-3+4i)/5$, with respective total masses $1/4$ and $1$. Both phases give $x=\sin^2\theta=16/25$ and both windowed masses $u F_2$ are $1/5$. Hence every $F_{2j}$ reading agrees exactly. [Exact calculation for the synthetic phases](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268330082)
+
 ## C.10.9 Retention and transport of zero labels {#ou-window-label-transport}
 
 `ARGUED` A cancellation at $u_*$ still permits a detectable reading if the same label can be retained across two comparisons. In each comparison independently prepare the two conditional windows $B,F$ and subtract their binary phase readings. At a given label $\gamma$ this difference has conditional mean $D(h\gamma)$. Make the two comparisons independent conditional on the same label. The mean product is then $J_u(h)=\mathbb E[D(h\gamma)^2]$. With independently redrawn labels its mean is $\Delta_u(h)^2$. The shared-label experiment can redraw the gate words for each comparison.
