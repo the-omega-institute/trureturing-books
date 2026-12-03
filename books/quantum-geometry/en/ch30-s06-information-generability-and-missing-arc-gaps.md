@@ -292,7 +292,39 @@ Continuing the same alphabet beyond the displayed depths, the six-pole bound is 
 
 To exclude the smaller candidates $2$ and $10$, take the numerator's dot products with $(-12,-3,4)$ and $(4,-12,3)$, which are orthogonal to each other and to $(3,4,12)$. Their squares sum to $h_t(26D-h_t)$. At $D=625$ this integer has odd valuation at $3$ when $h_t=2$ and at $7$ when $h_t=10$. A sum of two integer squares has even valuation at either prime if divisible by it.
 
-**Asymptotic question (OPEN).** Continuing the same rules to arbitrary depth, both models cover the sphere to within any prescribed positive angle. The $p=5$ turns about two coordinate axes have $2\cos\theta=-6/5$, so each angle is an irrational fraction of a full turn. The closure includes both full rotation circles, which generate $\mathrm{SO}(3)$. The endpoint union is therefore dense, and compactness of the sphere gives $\rho_L\to0$. The finite certificate gives the global radii and farthest directions through $L=6$. An all-depth formula for the single-seed covering radius and its maximizing directions remains open here, as do the sharp asymptotic decay rates in both models.
+**A covering bound for every budget** (manual derivation). Start from any single seed and use words of length at most $L$ in the six $p=5$ letters. For each integer $L\ge0$, the covering radius of the resulting endpoints satisfies
+
+$$
+\rho_L\le 4\arctan\sqrt{\frac{2}{5^{L/2}+5^{-L/2}}}
+=O(5^{-L/4}).
+$$
+
+The single-seed radius attains the bound at $L=0$ and lies strictly below it for positive budgets. The six-pole set contains every endpoint reached from $\mathbf e_1$, so its covering radius is at most the single-seed radius.
+
+On $L^2(S^2)$ with normalized area measure, define $(Uf)(x)=\sum_g f(g^{-1}x)$, summing over the six rotations. The rotations come in inverse pairs, so $U$ is self-adjoint, and $U1=6$. The LPS spectral estimate gives operator norm at most $2\sqrt5$ on the mean-zero subspace. The frozen trace table and positivity margin cited above concern finite arithmetic data. [A. Lubotzky, R. Phillips, and P. Sarnak, *Hecke Operators and Distributing Points on $S^2$. II* (1987), equations (1.1)–(1.2) and §2, Theorem 2.1](https://doi.org/10.1002/cpa.3160400402)
+
+Using the Chebyshev polynomial $T_L$ of the first kind, define
+
+$$
+P=\frac{T_L(U/(2\sqrt5))}{T_L(3/\sqrt5)},\qquad
+\varepsilon_L=\frac{1}{T_L(3/\sqrt5)}
+=\frac{2}{5^{L/2}+5^{-L/2}}.
+$$
+
+The formula for the denominator follows from $T_L((z+z^{-1})/2)=(z^L+z^{-L})/2$ with $z=\sqrt5$. Then $P1=1$, and $P$ has norm at most $\varepsilon_L$ on the mean-zero subspace because $|T_L|\le1$ on $[-1,1]$. This is the smallest uniform bound that the spectral interval alone guarantees. If another real polynomial of degree at most $L$, also equal to $1$ at $3/\sqrt5$, had a smaller uniform norm on $[-1,1]$, their difference would have at least $L$ zeros between the $L+1$ alternating extrema of $T_L$ and one more at $3/\sqrt5$. At $L=0$ the normalization forces the constant $1$.
+
+The endpoint set is finite, so $\rho_L>0$ and a farthest direction exists. Take open caps $A,B$ of radius $\rho_L/2$ centered at the seed and at a farthest direction. For every word $g$ of length at most $L$, the caps $gA$ and $B$ are disjoint. Otherwise their centers would be strictly closer than $\rho_L$. The operator $P$ is a linear combination of the operators for these words because $U^j$ uses words of length $j$ and $U^0$ is the identity. Whatever the signs of the coefficients, $\langle P1_A,1_B\rangle=0$. Each cap has normalized area $a=\sin^2(\rho_L/4)$. Subtracting the means of the indicators and applying Cauchy–Schwarz gives
+
+$$
+a^2=|\langle P(1_A-a),1_B-a\rangle|
+\le \varepsilon_L a(1-a).
+$$
+
+Thus $\tan^2(\rho_L/4)=a/(1-a)\le\varepsilon_L$, giving the stated bound. At zero budget the antipode is at distance $\pi$ and $\varepsilon_0=1$. At positive budgets the bound is below $\pi$. If the radius attained the bound, equality in Cauchy–Schwarz and the centered inner product $-a^2$ would give $P(1_A-a)=-\varepsilon_L(1_B-a)$ almost everywhere. The caps have radii below $\pi/2$. Since each $gA$ has a different center from $B$, their boundaries meet in at most two points. Choose a point on the boundary of $B$ outside every boundary of $gA$. The left side is constant near that point, while the right side takes different values on the two sides of the circle.
+
+The bound is asymptotic to $4\sqrt2\,5^{-L/4}$ radians. At $L=5$ it is about $42.84^\circ$, guaranteeing an improvement on the pure Clifford cage radius of $54.74^\circ$. The finite certificate shows that FILL already improves on that radius at $L=2$.
+
+**Asymptotic question (OPEN).** The distances to the displayed target above give lower bounds of order $5^{-L/2}$ for both covering radii. An all-depth formula for the single-seed radius and its farthest directions remains open here, as do the sharp decay exponents for both sets.
 :::
 
 The dashed ink arc reaches $t=(3,4,12)/13$ in one turn of the squared-norm-$13$ rotor above. With free Clifford rotations, can that one gate reach every point of least denominator $13$? First consider what the full alphabet for a given prime can reach.

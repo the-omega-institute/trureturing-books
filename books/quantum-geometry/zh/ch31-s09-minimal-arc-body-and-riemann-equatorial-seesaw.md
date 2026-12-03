@@ -65,6 +65,14 @@ $$
 
 $q(t)$ 在单位圆上遍历除 $1$ 外的各点。从 $E(u,t)=(u,w)$ 先取 $q=w/h(u)$，再由 $t=\operatorname{Im}(1/(1-q))$ 恢复谱高。在这个坐标图上搬运零点时，每个点保留原来的重数。反射 $u+it\mapsto 1-u+it$ 保持 $q$，只把轴向位置换成 $1-u$。因此经典 RH 将这些点放到赤道 $u=1/2$，并使归一化方位 $q$ 等于零点的凯莱像。一般的离轴点仍可从 $(u,w)$ 恢复 $u+it$，只保留 $q$ 则会丢失 $u$。
 
+**相位归一后的高度歧义（手工推导）。** 对条带输入 $s=1/2+\delta+i\gamma$，其中 $|\delta|\le1/2$、$\gamma>1$，$z=(s-1)/s$ 的归一值具有 $\gamma^2-1/4+\delta^2+i\gamma$ 的相位。令 $\gamma'>0$ 为下式的唯一解。
+
+$$
+\gamma'-\frac1{4\gamma'}=\gamma-\frac1{4\gamma}+\frac{\delta^2}{\gamma}.
+$$
+
+左端严格递增并取遍实数。比较相位斜率的倒数，得到 $z/|z|=q(\gamma')$，且 $\gamma'-\gamma=\delta^2/(\gamma+1/(4\gamma'))$。因此这个归一读数在移高后的连续赤道坐标上有精确对应，也会把每个固定高度的 $\delta$ 两种符号合并。若独立知道 $\gamma$，记 $\theta_\delta(\gamma)=\arctan\!\bigl(\gamma/(\gamma^2-1/4+\delta^2)\bigr)$。由反正切差角公式，相位降幅为 $\theta_0(\gamma)-\theta_\delta(\gamma)=\delta^2/\gamma^3+O(\delta^2/\gamma^5)$。上面的原始凯莱平方模则在 $\delta$ 的一阶就有变化。对以归一相位驱动的半角旋子，相位相同会在任意门深下给出相同的末端角分布。若采用零点目录，容许高度还须满足该目录的约束。 [精确相位纤维与门角标定](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287810793)
+
 **四阶凯莱矩与两点判据（手工推导）。** 谱高相位 $q(t)$ 按定义落在单位圆上。若要检验径向偏差，必须保留实际零点的凯莱值 $z_\rho=1-1/\rho$。对所有非平凡零点按重数求和，取四阶权得到
 $$
 m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.

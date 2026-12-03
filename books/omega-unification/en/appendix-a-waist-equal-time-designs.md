@@ -426,6 +426,20 @@ $$
 $$
 The bound uses the maximum reported norm on the grid. Both orders are attained if the profile class contains a nonzero constant line profile with a strict timelike margin and slack in the norm and Hölder bounds. Place sufficiently many even perturbations in the common kernel of the finite constraints at the sampled radii for the radius lower bound. Localize the folded output in a narrow interval for the noise lower bound. Both constructions give common reports along the constant profile's deterministic adaptive sequence.
 
+### Can one reference align radial vectors pointing in different directions? {#ou-clairaut-first-harmonic-grid-phase-alignment}
+
+`ARGUED`. Keep oriented quadrature readings and a fixed unknown angular origin on each circle. The two families may point in different directions across the grid. Scan first on two nonparallel fixed normals as in [finite-grid reference selection](#ou-clairaut-first-harmonic-grid-reference). At the label with largest four-report norm, write $B$ for that norm and $v$ for the true vector. If $B$ is at most a fixed multiple of the error $\eta$, every grid vector is $O(\eta)$ and can be estimated by zero. Otherwise $\|v\|$ is comparable to $B$ and all grid vectors have norm $O(B)$, because the sum of the first two projections is positive definite.
+
+At the reference alone, take the third fixed and the fourth adaptive plane readings. The total-energy normalization gives $\widehat v=\sigma v+O(\eta)$ with $\sigma\in\{-1,1\}$. Of the three fixed normals keep the two largest quadrature norms at the reference. Both projected anchor lengths are comparable to $B$, since the sum of any two of the three fixed projections has a positive minimum eigenvalue. The $O(\eta)$ reading errors preserve the lower bounds on the active branch. In each selected plane, matching the observed direction to the physical projection of $\widehat v$ gives a unique proper rotation. Both use the same sign $\sigma$, with phase error $O(\eta/B)$. Applied to any grid vector this contributes $O(\eta)$ error.
+
+At least one selected normal $n$ belongs to the original scan. Its stored reports give $p=\sigma P_n\mathbf V+O(\eta)$. Write $m$ for the other normal and set $u=P_m n/\|P_m n\|$. If that circle was scanned, its calibrated two-component reading gives $b=\sigma u\cdot\mathbf V+O(\eta)$. Otherwise mount a single probe for $u$ on that circle at each grid label using the estimated phase. Its physical direction differs from $\sigma u$ by $O(\eta/B)$, giving the same bound for $b$. Since $u\cdot n=\|P_m n\|$ has a positive lower bound,
+$$
+p+\frac{b-u\cdot p}{u\cdot n}\,n
+$$
+recovers all grid vectors with $O(\eta)$ error and one overall sign. This takes at most $10N+4$ signed readings on four circles, or at most $8N+4$ when both calibrated circles were scanned.
+
+With the same uniform grid and the reflected inverse on the short belt, the error is bounded by the larger of the finite-radius term $L(R/N)^\beta$ and the noise term $L^{2/(\beta+2)}\eta^{\beta/(\beta+2)}$. The preceding lower bounds apply to a bounded class containing a strictly timelike constant line profile with slack.
+
 ### Can three adaptive reference circles determine every line profile? {#ou-clairaut-first-harmonic-three-adaptive-references}
 
 `ARGUED`. Consider exact projection energies at a single reference radius. The first normal is fixed. The second may depend on the first energy, and the third may depend on both earlier energies. Even with these choices, three references leave distinct nonzero reference vectors modulo sign with the same transcript. The four-reference adaptive design therefore has the minimum worst-case count for these projection readings.

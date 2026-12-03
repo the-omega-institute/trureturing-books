@@ -65,6 +65,14 @@ $$
 
 The phase $q(t)$ runs through the unit circle with $1$ removed. Given $E(u,t)=(u,w)$, take $q=w/h(u)$ and recover the height from $t=\operatorname{Im}(1/(1-q))$. Transporting each zero through this chart preserves its multiplicity. The reflection $u+it\mapsto1-u+it$ keeps $q$ and takes the axial position to $1-u$. Classical RH thus places the transported points on the equator $u=1/2$, where the normalized azimuth $q$ equals the Cayley image of the zero. An off-axis point can also be recovered from $(u,w)$. Retaining only $q$ discards $u$.
 
+**Height ambiguity after phase normalization (hand derivation).** For a strip input $s=1/2+\delta+i\gamma$, where $|\delta|\le1/2$ and $\gamma>1$, the normalized value of $z=(s-1)/s$ has the phase of $\gamma^2-1/4+\delta^2+i\gamma$. Let $\gamma'>0$ be the unique solution of
+
+$$
+\gamma'-\frac1{4\gamma'}=\gamma-\frac1{4\gamma}+\frac{\delta^2}{\gamma}.
+$$
+
+The left side is strictly increasing from minus infinity to infinity. The equality of reciprocal phase slopes shows that $z/|z|=q(\gamma')$ exactly, with $\gamma'-\gamma=\delta^2/(\gamma+1/(4\gamma'))$. Thus the normalized reading admits an equatorial explanation at a shifted continuous height. The two signs of $\delta$ give the same normalized reading at each fixed height. If $\gamma$ is known independently, write $\theta_\delta(\gamma)=\arctan\!\bigl(\gamma/(\gamma^2-1/4+\delta^2)\bigr)$. The arctangent subtraction formula gives the phase decrease $\theta_0(\gamma)-\theta_\delta(\gamma)=\delta^2/\gamma^3+O(\delta^2/\gamma^5)$. The unnormalized squared modulus above changes at first order in $\delta$. For a half-angle rotor driven by the normalized phase, equality of phase gives equality of the entire terminal angular distribution for every gate depth. Using a zero catalogue constrains the admissible heights in addition to the phase equation. [Exact phase fibers and gate calibration](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287810793)
+
 **Fourth-weighted Cayley moments and the two-point criterion (hand derivation).** The height phase $q(t)$ lies on the unit circle by construction. To test radial deviation, retain the Cayley value $z_\rho=1-1/\rho$ of each actual zero. Sum all nontrivial zeros with multiplicity to form the fourth-weighted moments
 $$
 m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.
