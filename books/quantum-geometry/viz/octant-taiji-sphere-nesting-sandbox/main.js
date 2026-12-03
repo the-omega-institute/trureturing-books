@@ -12,8 +12,8 @@
                walls and the 3 + 3 inner edges of each class fade, the six seam arcs glow violet;
      eye       a glass ball sliced by the ink plane z = 0: the eye balls 𝒪± of radius ρ (lower halves opaque), the Yang
                and Yin halves of the slice, the violet dividing curve and the ink core ring Γ_eye;
-     nest      the depth L of three nestings: the midpoint quadtree of the octant cap (cyan corner cells, magenta
-               inverted cells), a chain of 2^L spindles along the diagonal, or the octree of 8^L Taiji sub-balls.
+     nest      the depth L of three nestings: the integer-ray quadtree of the octant cap (cyan for odd central-child
+               parity, violet for even), a chain of 2^L spindles along the diagonal, or the octree of 8^L Taiji sub-balls.
    Fractions are pairs of big integers [p, q], q > 0; a number is printed after “=” only when the printed digits are the
    value and after “≈” when they round it. A rail value between two stations is a real state of its own: its numbers are
    computed in floating point and printed after “≈”. Colours are read from the CSS tokens at every frame, so a change of
@@ -1542,11 +1542,11 @@
         k = g.k;
       if (g.mode === 'quad') {
         if (k === 0) N('atom', offOut(scale(BH, 1.0), C0, 20), 'ℰ<sub>1/8</sub> · detGram3 = 1', 'c-vi');
-        if (k >= 1) {
+        if (k === 1) {
           const cen = QUAD[1][3];
-          N('cen', offOut(scale(unit(add(add(unit(cen.v[0]), unit(cen.v[1])), unit(cen.v[2]))), 1.0), C0, 30, [0, 10]), k === 1 ? 'detGram3 = 1/2' : L('倒置', 'inverted'), 'c-cy');
-          if (!tiny) N('cor', offOut(scale(unit([3, 1, 1]), 1.0), C0, 22), k === 1 ? 'detGram3 = 1/4' : L('角胞', 'corner'), 'c-vi');
-          if (k === 1 && !tiny) N('m12', offOut(scale(unit([1, 1, 0]), 1.0), C0, 14), 'm₁₂', 'c-ik');
+          N('cen', offOut(scale(unit(add(add(unit(cen.v[0]), unit(cen.v[1])), unit(cen.v[2]))), 1.0), C0, 30, [0, 10]), 'detGram3 = 1/2', 'c-cy');
+          if (!tiny) N('cor', offOut(scale(unit([3, 1, 1]), 1.0), C0, 22), 'detGram3 = 1/4', 'c-vi');
+          if (!tiny) N('m12', offOut(scale(unit([1, 1, 0]), 1.0), C0, 14), 'm₁₂', 'c-ik');
         }
         if (k >= 2) N('count', offOut(scale(E[2], 1.0), C0, 18), `${4 ** k} ${L('块', 'cells')}`, 'c-ik');
       } else if (g.mode === 'spindle') {
@@ -1879,8 +1879,8 @@
         mode = g0.mode;
       $('plotMeta').innerHTML = marks(g0.f ? `L ${approx(g0.v, 2)}` : `L = ${g0.k}`);
       if (mode === 'quad') {
-        $('plotTitle').innerHTML = marks(L('整数射线四分的超额之和始终是 1/4 圈；块越来越小，detGram3 的范围越来越窄', 'In the integer-ray quadtree, the excesses always add up to 1/4 turn. The cells shrink and the range of detGram3 narrows'));
-        strip(cv, [[P.cyan, L('超额之和 ÷ 1/4', 'sum of excesses ÷ 1/4')], [P.magenta, L('最大块 ÷ 1/4', 'largest cell ÷ 1/4'), 'dot'], [P.violet, L('最大 detGram3', 'largest detGram3'), 'dot'], [P.ink, L('最小 detGram3', 'smallest detGram3'), 'dot'], NOW], [-0.1, 3.1], 0, 1.04, { xTicks: range(4).map((l) => [l, 'L = ' + l]), yTicks: [[0, '0'], [0.5, '1/2'], [1, '1']] }, (g) => {
+        $('plotTitle').innerHTML = marks(L('超额之和恒为 1/4 圈。各胞 detGram3 的最大值与最小值之差在 L = 0 → 1 时增大，在 L = 1 → 2 → 3 时逐步减小', 'Total excess stays at 1/4 turn. The min–max span of cell detGram3 widens at L = 0 → 1 and narrows at L = 1 → 2 → 3'));
+        strip(cv, [[P.cyan, L('超额之和 ÷ 1/4', 'sum of excesses ÷ 1/4')], [P.magenta, L('最大胞超额 ÷ 1/4', 'largest cell excess ÷ 1/4'), 'dot'], [P.violet, L('最大 detGram3', 'largest detGram3'), 'dot'], [P.ink, L('最小 detGram3', 'smallest detGram3'), 'dot'], NOW], [-0.1, 3.1], 0, 1.04, { xTicks: range(4).map((l) => [l, 'L = ' + l]), yTicks: [[0, '0'], [0.5, '1/2'], [1, '1']] }, (g) => {
           g.line(QUAD_STATS.map((q) => [q.l, q.total / 0.25]), P.cyan, { width: 2 });
           QUAD_STATS.forEach((q) => {
             g.dot(q.l, q.biggest, P.magenta, 3.6);
