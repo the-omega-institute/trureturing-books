@@ -28,7 +28,13 @@ $$
 -\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}\,\delta_{\log m}(s)\right].
 $$
 
-取支撑紧含于正半轴的光滑测试函数 $\varphi$，代入 $h(z)=\int\varphi(s)e^{izs}\,ds$。微分算子先消去泊松权的分母。显式公式的极点给出 $2\cosh(s/2)$，Gamma 因子的对数导数积分给出 $-e^{-s/2}/(1-e^{-2s})$，角频率约定使每个正素数幂对应一个位于 $\log m$ 的原子。原点的分布项在此测试范围内消失。[Carneiro & Milinovich, Lemma 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf)
+取支撑紧含于正半轴的光滑测试函数 $\varphi$，代入 $h(z)=\int\varphi(s)e^{izs}\,ds$。微分算子消去泊松分母。显式公式给出极点项 $2\cosh(s/2)$、伽马因子项 $-e^{-s/2}/(1-e^{-2s})$，以及每个正素数幂在 $\log m$ 处的原子。原点的分布项在此测试范围内消失。原子之间的同一密度也决定了腰面高斯钟的窄窗读数。[Carneiro & Milinovich, Lemma 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf)
+
+**用高斯钟辨认腰面转弯。** `MODEL` 让两条等长、同端点的腰面路线从同一指针出发，取末端内积为 $47959/48841$ 的镜像。两个末端指针在角平分线上的投影份额都是 $48400/48841$。对照在两端重复一次转弯路线的末端方向。对每个有序素数对 $(263,257),(239,233),(271,269)$，两端共用同一个带符号纵标 $\Gamma$。由 [@thm-ou-ch03-imported-rh] 知非平凡零点都在临界线上。按解析重数和高斯权 $e^{-\tau\gamma^2}$ 从带符号的纵标中抽样。素数 $p$ 端给指针加角 $\Gamma\log p$，$q$ 端加角 $\Gamma\log q$。相隔 $\pi/8$ 的两个分析器各给出一对无序平方投影，合起来恢复 $z=e^{4i\theta}$。两端取比消去共同的安装角，得到 $W=e^{4i(\delta+\Gamma\log(p/q))}$，其中 $\delta=2\arctan(21/220)$，对照取 $\delta=0$。[有理腰面路线与指针输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+`ARGUED / CERT` 只保留各对的复数总体均值。令 $s=4k\log(p/q)$，$k=1,2$。这六个频率都低于 $\log 2$。用方差 $2\tau$ 的高斯窗代入上面的显式公式，余弦和趋于该频率处的平滑值 $C(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$。当 $0<\tau\le 10^{-10}$ 时，六项余弦和距各自的 $C(s)$ 都小于 $0.000200008$。在每个素数对上，两种制备的 $\mathbb E W$ 间距都大于 $\mathbb E W^2$ 的间距。零点计数给出热权总和的主项 $\log(1/\tau)/(4\sqrt{\pi\tau})$。
+
+固定截止，每种制备允许一个素数通道失效，每项诚实均值的误差限制在同半径的闭圆盘内。至少有一对通道在两种解释下都诚实。两阶中最弱的都是 $239/233$，在该对取均值中点并让两种解释各有一个素数在不同的其余对中失效，即达到首次重合。两阶锐误差半径都按 $\sqrt{\tau}/\log(1/\tau)$ 衰减，首项系数分别约为 $8.3274852$ 和 $3.3862896$。同时保留两阶均值，锐半径仍由第一阶给出。[推导与独立有理复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359970405)
 
 由于泊松权可求和，$F_\eta$ 连续。在任一正素数幂位置 $s_0=\log m$ 将恒等式局部积分，得到 $F_\eta'(s_0+)-F_\eta'(s_0-)=(\eta/Z)\Lambda(m)/\sqrt m$；相邻原子之间读数光滑。对矩形比例的理想连续扫描，可达的内部跳跃恰为 $0<\log m<L$ 的素数幂，每个跳跃对 $r$ 的导数还要乘以 $2L(1-r^2)/(1+r^2)^2$。若 $L\leq\log2$，内部没有素数幂跳跃。连续扫描的分辨率与重复实验的噪声属于另行给定的观测条件。
 
