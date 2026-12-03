@@ -2881,6 +2881,7 @@ def verify_native_prime_brackets(cells, children, gain, target):
     verify_clock_splices(cells, gain)
     verify_inherited_turns(cells, gain)
     verify_exact_prime_path(cells, children, gain)
+    verify_quantum_prototile()
     verify_native_address_tapes(tapes)
     worst_derivative = max(derivatives.values())
     assert worst_derivative == 1
@@ -2952,6 +2953,234 @@ def summarize_edge_returns(orbits):
         assert height*error < arb.pi() < (height+1)*error
         print("111 upper endpoint, periods",cycle,"integer observing height",height,
               "scaled error", (height*error).str(14))
+
+
+def verify_quantum_prototile():
+    """Check the minimum exact route, its addresses and eight-slot observations."""
+    from fractions import Fraction as Q
+    from functools import cache
+    from math import gcd, isqrt, lcm
+    from flint import fmpz
+    A,B,C=(67,14,7),(19,4,2),(73,15,8)
+    def dot(x,y):return sum(a*b for a,b in zip(x,y))
+    def cross(x,y):return tuple(x[(i+1)%3]*y[(i+2)%3]-x[(i+2)%3]*y[(i+1)%3] for i in range(3))
+    def pair(x,y):
+        a,b=x;c,d=y
+        return (a*c-2*b*d,a*d+b*c)
+    @cache
+    def prime_rep(p):
+        if p==2:return 0,1
+        assert p%8 in (1,3)
+        t=int(fmpz(-2).sqrtmod(p))
+        a,b=p,min(t,p-t)
+        while b*b>p:a,b=b,a%b
+        v=isqrt((p-b*b)//2)
+        assert b*b+2*v*v==p
+        return b,v
+    @cache
+    def norm_rep(n):
+        out=(1,0)
+        for p,e in fmpz(n).factor():
+            p,e=int(p),int(e)
+            if p%8 in (5,7):
+                if e%2:return None
+                out=pair(out,(p**(e//2),0))
+            else:
+                for _ in range(e):out=pair(out,prime_rep(p))
+        assert out[0]**2+2*out[1]**2==n
+        return out
+    def residue_chain():
+        M=53*1001**2
+        first,last=1696*M,1719*M
+        sites=[first]
+        # A cubic rational estimate proposes the next site. Integer tests certify it.
+        for i in range(1,324):
+            t = Q(i, 324)
+            h = Q(23, 1696)
+            center = round(first*(1 + t*h + t*(t-1)*h*h/2 + t*(t-1)*(t-2)*h**3/6))
+            for offset in range(1001):
+                for v in ((center,) if offset==0 else (center-offset,center+offset)):
+                    if norm_rep(v) is None or norm_rep(v-sites[-1]) is None:continue
+                    if i==323 and norm_rep(last-v) is None:continue
+                    sites.append(v)
+                    break
+                else:continue
+                break
+            else:raise ArithmeticError(('center',i))
+        sites.append(last)
+        assert len(sites)==325 and all(0<(v-u)*2140369<89*u for u,v in zip(sites,sites[1:]))
+        return sites
+    def reflected(x):
+        u=(20,-38,8)  # C-(53,53,0)
+        return tuple(Q(v)-Q(2*dot(x,u)*w,dot(u,u)) for v,w in zip(x,u))
+    def primitive(x):
+        d=lcm(*(v.denominator for v in x))
+        ns=[int(d*v) for v in x]
+        return tuple(v//gcd(*ns) for v in ns)
+    def rays(sites):
+        U,V=reflected((53,-53,0)),reflected((0,0,106))
+        n=dot(C,C)
+        assert reflected((53,53,0))==C and dot(U,U)==n and dot(V,V)==2*n
+        J=tuple(b*10**6+a for a,b in zip(A,B))
+        dx=dot(J,U)/dot(J,C);dy=dot(J,V)/(2*dot(J,C))
+        for u,v in zip(sites,sites[1:]):
+            a,b=norm_rep(v-u);c,d=norm_rep(u)
+            x,y=map(lambda r:Q(r,u),pair((a,b),(c,-d)))
+            if dx*x+2*dy*y<0:
+                x,y=-x,-y
+            radicand=(dx*dx+2*dy*dy)*(x*x+2*y*y)
+            h=Q(isqrt((radicand.numerator << 192)//radicand.denominator),1<<96)
+            t=((x*dy-y*dx)/(h+x*dx+2*y*dy)).limit_denominator(10**8)
+            r=1+2*t*t
+            x,y=pair((x,y),((1-2*t*t)/r,2*t/r))
+            ray=primitive(tuple(c0+x*u0+y*v0 for c0,u0,v0 in zip(C,U,V)))
+            assert all(dot(ray,cross(S,T))>0 for S,T in ((B,C),(C,A),(A,B)))
+            assert dot(C,ray)>0 and dot(C,ray)**2*v==n*dot(ray,ray)*u
+            yield ray
+    def exact_trajectory():
+        sites=residue_chain()
+        legs=list(rays(sites))
+        assert len(legs)==len(set(legs))==324
+        product=Q(dot(A,C))
+        for ray in legs:product*=Q(dot(C,ray)**2,dot(C,C)*dot(ray,ray))
+        assert product==5088 and dot(A,A)*dot(C,C)==263*318**2
+        from hashlib import sha256
+        print('649 exact rational legs, 324 positive interior return rays; Q =',product)
+        print('rational chain',sites[:4],sites[-4:],'unique waypoints',len(set(legs)))
+        print('maximum coordinate digits',max(len(str(t)) for xyz in legs for t in xyz))
+        print('sha256 ordered primitive rays',sha256(repr(legs).encode()).hexdigest())
+        return sites,legs
+
+    from collections import Counter
+    def primitive_int(v):
+        divisor=gcd(*v)
+        return tuple(x//divisor for x in v)
+
+    def encode(v):
+        runs=[]
+        while sum(x>0 for x in v)>1 and v!=(1,1,1):
+            s=sum(v)
+            i=next((i for i,x in enumerate(v) if x*2>=s),None)
+            if i is None:
+                v=primitive_int(tuple(s-2*x for x in v))
+                runs.append((3,1))
+            else:
+                t=s-v[i];q=v[i]//t
+                v=tuple(x-q*t if j==i else x for j,x in enumerate(v))
+                runs.append((i,q))
+        return runs,v
+    def decode(runs,terminal):
+        v=terminal
+        for i,q in reversed(runs):
+            if i==3:v=primitive_int(tuple(sum(v)-x for x in v))
+            else:v=tuple(x+q*(sum(v)-x) if j==i else x for j,x in enumerate(v))
+        return v
+    def check_addresses(rays):
+        results=[]
+        for p in rays:
+            local=primitive_int(tuple(dot(p,cross(u,v)) for u,v in ((B,C),(C,A),(A,B))))
+            assert min(local)>0
+            runs,term=encode(local)
+            depth=sum(q for i,q in runs)
+            padding=(-depth)%3
+            # The central split retains the marker; a corner split retains its vertex.
+            pad=3 if term==(1,1,1) else term.index(1)
+            runs.extend([(pad,1)]*padding)
+            assert decode(runs,term)==local
+            native=primitive_int(tuple(sum(b[i]*v for b,v in zip((A,B,C),local)) for i in range(3)))
+            assert native==p
+            results.append((term,depth,(depth+padding)//3,len(runs)))
+        print('Terminal counts',dict(Counter(r[0] for r in results)))
+        print('Complete-frame min/max/total',min(r[2] for r in results),max(r[2] for r in results),sum(r[2] for r in results))
+        print('Compressed inverse-run min/max',min(r[3] for r in results),max(r[3] for r in results))
+        assert all(row[0]==(1,1,1) for row in results)
+        assert (min(r[2] for r in results),max(r[2] for r in results),sum(r[2] for r in results))==(13439,21386,5437050)
+
+    def threshold(first, last, vertices, target):
+        # A path with k internal vertices has denominator H^k in this representation.
+        norms = [dot(v, v) for v in vertices]
+        multiple = lcm(*norms)
+        factors = [multiple // n for n in norms]
+        matrix = [[dot(v, w) * f for w in vertices] for v, f in zip(vertices, factors)]
+        finish = [dot(v, last) * f for v, f in zip(vertices, factors)]
+        state = [dot(first, v) for v in vertices]
+        scale = 1
+        assert dot(first, last) > target
+        for legs in range(2, 10001):
+            denominator = scale * multiple
+            numerator = min(s * e for s, e in zip(state, finish))
+            if numerator <= target * denominator:
+                return legs, numerator < target * denominator
+            state = [min(s * row[j] for s, row in zip(state, matrix)) for j in range(3)]
+            scale = denominator
+            divisor = gcd(scale, *state)
+            scale //= divisor
+            state = [s // divisor for s in state]
+        raise ArithmeticError('no crossing in search range')
+
+    signs=tuple(product((-1,1),repeat=3))
+    rows=tuple((1,)+s for s in signs)
+    def projector(q):
+        v=[dot(row,q) for row in rows]
+        return [[Q(t*u,8*dot(q,q)) for u in v] for t in v]
+    def trace_product(P,Q):return sum(dot(row,col) for row,col in zip(P,zip(*Q)))
+    def overlap(q,r):return Q(dot(q,r)**2,dot(q,q)*dot(r,r))
+    def multiply(P,Q):return [[dot(row,col) for col in zip(*Q)] for row in P]
+    def combine(P,Q,a,b):return [[a*x+b*y for x,y in zip(u,v)] for u,v in zip(P,Q)]
+    def check_observations():
+        assert all(sum(row[i]*row[j] for row in rows)==8*int(i==j) for i in range(4) for j in range(4))
+        q0,q1,q2=(1,0,0,0),(1,1,0,0),(0,1,0,0)
+        P0,P1,P2=map(projector,(q0,q1,q2))
+        direct=trace_product(P0,P2)
+        yes=multiply(multiply(P1,P0),P1)
+        identity=[[int(i==j) for j in range(8)] for i in range(8)]
+        complement=combine(identity,P1,1,-1)
+        no=multiply(multiply(complement,P0),complement)
+        block=combine(yes,no,1,1)
+        address_diagonal=[[P0[i][j]*int(i==j) for j in range(8)] for i in range(8)]
+        assert all(P0[i][i]==P2[i][i]==Q(1,8) for i in range(8))
+        assert sorted(P1[i][i] for i in range(8))==[0]*4+[Q(1,4)]*4
+        assert (direct,trace_product(yes,P2),trace_product(no,P2),trace_product(block,P2),
+                trace_product(address_diagonal,P2))==(0,Q(1,4),Q(1,4),Q(1,2),Q(1,8))
+        visibility=Q(256,263)
+        print('Intermediate treatment: direct / yes and final / unread block / unread address basis:',
+              direct,trace_product(yes,P2),trace_product(block,P2),trace_product(address_diagonal,P2))
+        print('Partial cuts at prime visibility:',trace_product(P2,combine(P0,block,visibility,1-visibility)),
+              trace_product(P2,combine(P0,address_diagonal,visibility,1-visibility)))
+        c=(73,15,8)
+        P=projector((0,)+c)
+        for i,j in ((0,1),(0,2),(0,3),(1,2),(1,3),(2,3)):
+            moment=sum(row[i]*row[j]*P[k][k] for k,row in enumerate(rows))/2
+            q=(0,)+c
+            assert moment==Q(q[i]*q[j],dot(q,q))
+        for q in (q0,q1,q2,(0,67,14,7),(1,1,1,1)):
+            for r in (q0,q1,q2,(0,73,15,8),(1,-1,1,-1)):
+                assert trace_product(projector(q),projector(r))==overlap(q,r)
+
+    assert threshold(A,C,(A,B,C),5088)==(649,True)
+    _,waypoints=exact_trajectory()
+    check_addresses(waypoints)
+    check_observations()
+
+    def compare(q):
+        n=sum(x*x for x in q)
+        walsh=sum(Q(x*x,n)**2 for x in q)
+        octant=0
+        for signs in product((-1,1),repeat=3):
+            amplitude=q[0]+sum(x*s for x,s in zip(q[1:],signs))
+            octant+=Q(amplitude**2,8*n)**2
+        assert 8*octant+2*walsh==3
+        for eta in (Q(0),Q(7,263),Q(1,2),Q(1)):
+            mixing=eta*(2-eta)
+            p_o=1-mixing*(1-octant)
+            p_w=1-mixing*(1-walsh)
+            assert 8*(1-p_o)+2*(1-p_w)==7*mixing
+        return octant,walsh
+
+    for q in product(range(-2,3),repeat=4):
+        if any(q):
+            compare(q)
+    print('Octant/Walsh relation 8 Po + 2 Pw = 3 on 624 signed inputs')
 
 
 def verify_exact_prime_path(cells, children, gain):
