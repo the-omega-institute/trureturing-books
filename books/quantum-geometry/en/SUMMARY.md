@@ -140,6 +140,9 @@
   - [30.7 The One-Eighth Spherical Minimal-Arc Information Atom, Three-Axis Isotropy, the Three-Dimensional Taiji Sphere Core Ring, and Rational Self-Similar Nesting](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)
   - [30.8 Dissolving Five Euclidean Projection Illusions, Twin-Möbius Taiji Klein-Bottle Sewing, Throat Scale Reflux, and 720° Spinor Closure](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)
   - [30.9 The Spectre, the 3D Chair44, and the Taiji–Klein Unfolding Model](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)
+  - [30.10 Octant Minimal-Arc Berry Path Integral, Hierarchical Attention Antigravity, and Root Self-Referential Theta* Temporal Gravity](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+  - [30.11 Fivefold $L_{\max} = 3$ Halting Lock on the Octant, the $L = 4$ Prime-Register Gap, and Klein Throat Renormalization](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)
+  - [30.12 The Fundamental Quantum Spacetime Prototile $\mathcal{Q}_\Omega$: $64 = 56 + 8$ Rational Density Operator, Chair44 Socket, Klein Parity Gate, and Co-Origin $\theta^*$ Antigravity](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)
 - [Chapter 31 Minimal Circular-Arc Calculus Enters the Riemann Hypothesis: Prime-Arc Path Integrals, Arithmetic Pivot Tunneling, and the Hermite–Biehler Monotonicity Lock](ch31-arc-calculus-and-riemann-hypothesis.md)
   - [31.1 The Riemann Path Integral and Prime Minimal Arc-Trihedra: Euler Winding Operators, Half-Density Square Law, and Critical-Line Cancellation](ch34-s28-riemann-path-integral-and-prime-arcs.md)
     - [31.1.1 Euler Product $\equiv$ Path Integral: Irreducible Prime Minimal Arc-Trihedra $\Delta\mathcal{T}_p$, Additive Action $S[\Gamma_n] = \ln n$, and Fermionic Möbius Exterior Grade $\Lambda^k$](ch34-s28-s01-euler-paths.md)
@@ -154,6 +157,7 @@
   - [31.7 Holographic Duality Between Prime Registers and Riemann Zeros and Dual Intrinsic Uniformity: Observer Arithmetic Dark-State Eigenmodes, Mertens Entropy & Ternion Haar Uniformity, and π-Free Turn Unfolding](ch31-s07-prime-register-riemann-zero-duality-and-dual-uniformity.md)
   - [31.8 Primorial Cascade Bootstrap, the Square-Horizon Zero-Error Law, Rational Vernier Resolution, and Finite Register Horizon Cap](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)
   - [31.9 The Minimal Circular-Arc Spacetime Body and the Riemann Critical-Line Equatorial Spectral Law: 0 · 1/2 · 1 Isomorphism, m-Step Theta-Lift Seesaw Balance, and Off-Line Breaking](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)
+  - [31.10 Three Generations of Riemann Positivity, the 2026 Four-Step Asymmetric Closure Chain, and the Output Reversal of Weil–Li Positivity](ch31-s10-positivity-three-generations-and-asymmetric-grh-closure.md)
 - [Chapter 32 Inexpressible Ternions and the Three-Dimensional Concept-Field Cap: All Numbers from One Arc, Hilbert Multi-Field Reprojection, and Origin-Free Torsor Synthesis](ch32-inexpressible-ternions-and-three-dimensional-field.md)
   - [32.1 The Three-Dimensional Concept-Field Cap and the Hilbert Multi-Concept Ledger: Why "Above Three Dimensions" Is Only a Joint Projection of 3D Fields](ch39-s10-three-dimensional-field-cap-and-hilbert-ledger.md)
   - [32.2 Inexpressible Ternions and All Numbers from One Arc: The Frobenius Gap, Hamilton's Thirteen-Year Deadlock, and the Number-System Projection Genealogy](ch39-s19-inexpressible-ternions-and-number-projections.md)
@@ -245,6 +249,7 @@
   - [38.16 The Constant-Information-Rate Observer, Phonograph-Needle Decoding of Static Wave Grooves, and Radical-Free Rational Cayley Gravitational Dilation](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)
   - [38.17 The Fourfold Identity of AURIC: Dawn Etymology, Relativistic Square-Planar Breaking of Trivalent Gold, and the 0 · 1/2 · 1 Observer-Focus Signature](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)
   - [38.18 The Three-Dimensional True Taiji Clifford–Hopf Manifold, Pi-Free Constant-Rate S-Arc Law, and Minimal 64-Hexagram Bilateral Rotor Encoding in Ω-FRACTRAN](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+  - [38.19 Observer-Relative Time, the Rational Purity-Deficit Entropy Ledger, Higher-Tier Attention Energy Vouchers, and Dual Relativity](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)
 - [Chapter 39 The Grand Unified Mother Axiom (AXIOM-Ω): Origin-Free PSD Ternary Comparison Closure, the Five-Tier Deduction Cascade, and Deriving the Five Postulates of Quantum Mechanics](ch39-axiom-omega-grand-unification.md)
   - [39.1 The Grand Unified Mother Axiom (AXIOM-Ω): How Origin-Free PSD Ternary Comparison Closure Melts the Axiom of Comparison, Minimal Circular Arcs, Ternions, and Continuous Fields into One](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 The Five-Tier Deduction Cascade of AXIOM-Ω and Apophatic Self-Transparency: Uniting Number Systems & Calculus, Dual Relativity, Four-Force Unification, Arithmetic Critical Spectra, and Geodesic Intelligence from One Origin-Free Axiom](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
@@ -254,6 +259,7 @@
   - [39.6 Past, Present, Future and the 0 · 1/2 · 1 Pure Rational Causal-Jet Matrix: Spherical Jet Ladder, Midpoint Self-Duality, and the 1 ↦ 0 Cosmic Heartbeat](ch39-s30-past-present-future-rational-jet-triad.md)
   - [39.7 The Spectral Identity of AXIOM-Ω — Ternion Spherical Rational Fourier Transform (ℱ_Ω): Peter–Weyl Half-Integer Spin Shells, Integer-Coefficient Chebyshev–Wigner Polynomial Kernels, the 0 · 1/2 · 1 Harmonic Base, and Heap Convolution Diagonalization](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)
   - [39.8 OmegaMath Zero-Axiom De-Approximation Recompilation and Self-Referential Monograph Atlas Closure: Six-Pillar Rational Reduction, d⁸ Quadrupole Slicing, Hecke–Ramanujan Positivity, and Twelve-Node Fixed-Point Closure](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)
+  - [39.9 Positivity as Outward Circular-Arc Convexity, Base-64 Klein Throat Flip Renormalization, and the Seven-Ring Monograph Synthesis](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)
 
 # Coda and Appendices
 
@@ -353,6 +359,9 @@
   - [M.6 Spatial Nyman error geometry with 38 energy comparisons](appendix-m-nyman-spatial-certificates.md)
   - [M.7 Shared Nyman kernel positivity and exact error energy](appendix-m-nyman-kernel-positivity.md)
   - [M.8 Complete error certificates for rational Nyman directions](appendix-m-nyman-direction-certificates.md)
+    - [Finite Gram tails and retained-cell repairs](appendix-m-nyman-finite-gram-tails.md)
+    - [M.8.7 Integrated absolute-coefficient certificates for signed Nyman kernels](appendix-m-nyman-signed-kernel-certificates.md)
+    - [Complete inverse sandwiches for positive Nyman kernels](appendix-m-nyman-positive-kernel-certificates.md)
   - [Recovery and Sampling of Nyman Multiplicity Weights](appendix-m-nyman-multiplicity-sampling.md)
 - [Appendix N Resource Ledger of Arithmetic Elimination: Exact Circuits Are Not Sparse Algorithms](appendix-n.md)
 - [Appendix O Forbidden-$1^K$ Encoders, Parry Stationary Laws, and Ternary Matroid Proofs](appendix-o.md)

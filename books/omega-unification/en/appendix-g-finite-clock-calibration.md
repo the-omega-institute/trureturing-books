@@ -1,0 +1,678 @@
+# Calibrating a Clock from Splits and Angular Speed
+
+[Additivity of the orthogonal clock](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+
+## Calibration from finitely many splits {#ou-clock-discrete-splits}
+
+`ARGUED` Fix $L>0$ and an integer $M\ge2$, and put $d=L/M$. Let $F_k$ be the clock readings on the grid $kd$, $0\le k\le M$, with $F_0=0$. If all splits with $i+j\le M$ have error at most $\varepsilon$, the sharp guarantee for the best uniform grid fit is $\varepsilon(1-2/(2M-1))$. The pairwise bound uses $\gcd(i,j)$ in units of $d$. Distinct positive indices have $i+j\le2M-1$, so the largest admissible bound is at $(M-1,M)$. It is attained by $F_0=0$, $F_k=\varepsilon$ for $0<k<M$ and $F_M=3\varepsilon$.
+
+For tests using one unit leg, suppose $|F_{k+1}-F_k-F_1|\le\varepsilon$ for every $1\le k<M$, and write $e_k=F_{k+1}-F_k-F_1$. Then $jF_i-iF_j=(j-i)\sum_{k<i}e_k-i\sum_{i\le k<j}e_k$. Choosing opposite extremal signs on the two blocks attains the bound for each pair, with $F_1=\varepsilon$ giving nondecreasing readings. The resulting worst possible best grid fit has error
+
+$$
+\varepsilon\max_{1\le i<M}\frac{(M-i)(2i-1)}{M+i}.
+$$
+
+The maximum in the larger index occurs at $j=M$. The remaining index lies on either side of $\sqrt{2M^2+M}-M$, subject to the grid bounds. For $\varepsilon>0$, the error divided by $\varepsilon M$ tends to $6-4\sqrt2$. [Sharp grid fits and interpolation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291363765)
+
+## Calibrating the additive clock with three fixed gate addresses {#ou-native-prescribed-orthogonal-legs}
+
+§38.18 of *Geometric Intuition of Quantum Computing* assigns the address $30030$ to conjugation by $r=(1+i+j+k)/2$, $14$ to conjugation by $s=(1+i-j-k)/2$, and $910$ to conjugation by $sr=(1+i-j+k)/2$. The direct action therefore reaches the signed endpoint of the two-step action. `ARGUED` Every ordered pair $0<a,b<\pi/2$ occurs as the leg angles of an exact right corner for these addresses when the real unit preparation may vary.
+
+To see the full range, write the preparation as $Q=w+X$ and use coordinates $(k,i,j)$ for $X$. Set $D_1=1-\cos a$, $D_2=1-\cos b$. The conjugation axes for the three overlaps in the initial frame are $(1,1,1)/\sqrt3$, $(1,-1,-1)/\sqrt3$, and $(1,1,-1)/\sqrt3$. The second one is the axis of $r^{-1}sr$. Each overlap deficit is $3/2$ times the squared distance of $X$ from its axis. Put $X=(\ell,(m+z)/\sqrt2,(m-z)/\sqrt2)$ and set $p=-\sqrt{2/3}\ell+m/\sqrt3$, $q=\sqrt{2/3}\ell+m/\sqrt3$. The first two deficits are $3(p^2+z^2)/2$ and $3(q^2+z^2)/2$. Write $N=\|X\|^2$ and $D_3$ for the direct deficit. Then
+$$
+N=\frac98(p^2+q^2)+\frac34pq+z^2,\qquad
+D_3=\frac32\left[N-\left(\frac{\ell}{\sqrt3}+\sqrt{\frac23}z\right)^2\right].
+$$
+The right-angle condition is $E=D_1+D_2-D_3=D_1D_2$. At $z=0$ we have $E=-3pq/2$. Hold $p^2+z^2=2D_1/3$ and $q^2+z^2=2D_2/3$. Start with $p<0<q$ at $z=0$. Move $z$ down to $-\sqrt{2\min(D_1,D_2)/3}$, switch the smaller square root through zero, and return $z$ to zero. Keep the other square root on its initial branch, including in the equal-deficit case. Then $q-p\ge0$ throughout and $\ell z\le0$.
+
+Initially $E=\sqrt{D_1D_2}>D_1D_2$. The initial norm $N=3(D_1+D_2)/4-\sqrt{D_1D_2}/2$ is at most $\max(D_1,D_2)<1$. In fact, on dividing by the maximum, the bound follows from $3(1+h^2)/4-h/2\le1$ for $h=\sqrt{\min(D_1,D_2)/\max(D_1,D_2)}\in[0,1]$. If the path continues inside the unit ball, its final value is $E=-\sqrt{D_1D_2}$. If it first reaches $N=1$, the norm formula gives $1\le D_1+D_2-2z^2$, so $z^2<1/2$ and $\ell^2\le1$. Since $\ell z\le0$, the direct squared axial component is at most $1/3$. Then $D_3\ge1$ and $E\le D_1+D_2-1<D_1D_2$. Continuity gives the required corner at $N<1$. Use $w=\sqrt{1-N}$ to complete the preparation.
+
+Consequently, if one nonnegative scalar reading depends only on the arc angle across preparations and is exactly additive at every such corner, this fixed gate comparison supplies every pair of positive logarithmic lengths. Writing $x=-\log\cos a$ turns the relation into ordinary addition. The resulting scalar clock is $Kx$, where $K\ge0$. This follows because a nonnegative additive function on positive arguments is monotone and its rational multiples determine all real arguments. For zero-ordinate calibration, the imported critical-line theorem [@thm-ou-ch03-imported-rh] gives the nontrivial zeros as $1/2+i\gamma$. Take $a,b$ to be the Cayley angles of the corresponding zeros. The full-range rigidity uses the real preparation family just constructed. Proper time and frame transport retain their own observables.
+
+## The constant-speed clock on a finite band {#ou-clock-constant-speed-band}
+
+`ARGUED` At constant angular speed $v>0$, the elapsed time in logarithmic coordinate is $f(x)=\arccos(e^{-x})/v$. Its uniform composition defect on $x+y\le L$ is exactly $\varepsilon_L=2f(L/2)-f(L)$ by strict concavity. For this concave reading the pairwise fitting objective increases with the larger coordinate $y$, so its largest value uses $y=L$. The optimal slope is $K=f'(x_*)$, where $x_*$ uniquely solves $(L+x_*)f'(x_*)=f(x_*)+f(L)$. The residual takes opposite extremal values at $x_*$ and $L$.
+
+Set $s=\sqrt2-1$. As $L\downarrow0$, the optimum satisfies $x_*/L\to s^2$, and its uniform error is
+
+$$
+E_L=\frac{\sqrt{2L}}v\left[\frac{s}{2}+\frac{s^2}{12}L+O(L^2)\right].
+$$
+
+Substituting $x=tL$ and expanding $\arccos(e^{-x})$ gives the leading objective $(\sqrt t-t)/(1+t)$, whose maximum at $t=s^2$ stays nondegenerate. The first correction there is $s^2/12$. Since $\varepsilon_L\sim s\sqrt{2L}/v$, the ratio $E_L/\varepsilon_L$ tends to one half. [Attaining slope and asymptotic coefficients](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291074910)
+
+## Reference readings with an unknown noise law {#ou-orthogonal-unknown-noise-reference}
+
+Zero-increment references extend the signed-arc comparison to an instrument with an unknown noise law. [Reference readings with a Gaussian instrument](appendix-a-two-shape-tangent-clocks.md#ou-orthogonal-variance-reference-clock)
+
+`ARGUED` Keep the signed one-arc and two-orthogonal-leg preparations, with lengths $\ell_1,\ell_2>0$ and sign-disagreement probability $0<q\le1$. The one-arc signal $X_1$ has equal masses at $\pm\epsilon(\ell_1+\ell_2)$. The two-leg signal $X_2$ splits total mass $1-q$ on those points and total mass $q$ on $\pm\epsilon(\ell_1-\ell_2)$. Coincident atoms are added. Within each experiment the same unknown symmetric noise law $\nu$ with second moment at most $V>0$ supplies independent noise to $n$ signal readings and supplies $m$ independent zero-increment references. The two worst error probabilities each range over the allowed instrument laws. Write $R_{n,m}(\epsilon)$ for the smallest achievable maximum of those errors, allowing randomized tests.
+
+For sufficiently small $\epsilon$ and positive $n,m$, constants $c,C>0$ depending on the fixed preparation and $V$ give
+$$
+\frac14e^{-C\epsilon^4\min(n,m)}
+\le R_{n,m}(\epsilon)
+\le \min\left(\frac12,\exp\left[-\frac{c\epsilon^4}{1/n+1/m}\right]\right).
+$$
+
+Set $t=1/\sqrt V$. For $Z$ drawn from $\nu$, the cosine mean $\phi_\nu(t)$ is at least $1-t^2\mathbb E Z^2/2\ge1/2$. Put $f_j=\mathbb E\cos(tX_j)$. The gap is $f_2-f_1=2q\ell_1\ell_2t^2\epsilon^2+O(\epsilon^4)$, and the signal cosine mean is $\phi_\nu(t)f_j$. Subtract $(f_1+f_2)/2$ times the reference cosine mean from the signal cosine mean, using sample means for both. The expectation on either hypothesis has the appropriate sign and absolute value at least $(f_2-f_1)/4$. Hoeffding's inequality for the independent bounded readings gives the upper bound.
+
+For the lower bound, let $G$ be Gaussian with variance $V/2$ and let $p_j$ be the density of $G+X_j$. A common instrument law $G$ makes only the $n$ signal readings informative. Another pair of experiments uses instrument laws $G+X_2'$ and $G+X_1'$ respectively, with independent copies. Both are allowed at small $\epsilon$. The signal law is then the same convolution in both experiments. Only the $m$ reference readings are informative. To estimate the separation, let $g$ be the density of $G$, $\sigma^2=V/2$, and $W_j=X_j/\epsilon$ for $\epsilon>0$. An independent copy $W_j'$ gives
+$$
+\int (p_j/g-1)^2g
+=\mathbb E\exp(\epsilon^2W_jW_j'/\sigma^2)-1
+=O(\epsilon^4).
+$$
+The linear term vanishes by centering, and Jensen's inequality bounds $p_j/g$ below by $\exp(-\epsilon^2\mathbb E W_j^2/(2\sigma^2))$. Thus $D_{\mathrm{KL}}(p_1\Vert p_2)\le\int(p_1-p_2)^2/p_2=O(\epsilon^4)$. Additivity and the testing bound $\max(\text{two errors})\ge e^{-D_{\mathrm{KL}}}/4$ give the lower bound using the smaller informative batch.
+
+If either batch is absent, these constructions make the observed laws equal for sufficiently small $\epsilon$, and the risk is $1/2$. Uniform consistency as $\epsilon\to0$ is equivalent to $\epsilon^4\min(n,m)\to\infty$. With the frozen RH input in [@thm-ou-ch03-imported-rh], the actual zero height $\gamma$ gives $\epsilon=2\arctan(1/(2\gamma))\asymp\gamma^{-1}$. For this preparation a fixed sufficiently small target error requires order $\gamma^4$ readings in each batch.
+
+## Clock gaps, single gain and reconstruction thresholds on orthogonal detours
+
+<a id="mirror-arc-orthogonal-octant-clock-matching"></a>
+<a id="schedule-orthogonal-octant-clock-matching"></a>
+
+**When can one orthogonal great-circle step and a detour of two orthogonal steps on $S^3$ finish with matching clocks?** `MODEL` Take the ultrastatic metric $ds^2=-dt^2+R^2d\Omega_3^2$ with unit light speed. In unit rotor coordinates put $p=1$, $q=i$ and $m=j$. Compare $p\to q$ with $p\to m\to q$ along minor great-circle arcs. Each leg joins orthogonal endpoints and has length $L=\pi R/2$. The two detour tangents at $m$ are also perpendicular. The common endpoints here are orthogonal to one another. The clocks leave the same event and arrive at $q$ at coordinate time $T$. Allow waiting and ideal speed changes, with forward travel along the guides and speed cap $0<w\le1$.
+
+`ARGUED` Set $f(v)=v/(1+\sqrt{1-v^2})$, with $f(0)=0$. For a route of length $\ell$ and $T\ge\ell/w$, concavity gives the largest proper time $T\sqrt{1-(\ell/T)^2}$, attained at constant speed. The clock loss is $\int f(v)\,ds$, so the smallest proper time is $T-\ell f(w)$, attained at the cap with a wait for the remaining time. Varying the cruising speed continuously from the mean speed to the cap and filling the remaining time with a wait realizes every intermediate reading. Thus, provided the detour is feasible, $T\ge2L/w$, the clocks can match exactly when
+$$
+2 f(2L/T)\le f(w).
+$$
+The greatest possible direct-route loss must cover the least detour loss. With lightlike segments allowed and $w=1$, the threshold is $T\ge5L/2$. At equality the direct route requires a lightlike segment with zero proper time.
+
+For a strictly timelike example take $T=10L/3$ and $w=12/13$. The detour cruises at $3/5$, while the direct route waits $9L/4$ and then travels at $12/13$. Both clocks read $8L/3$. Separately parallel transport a spatial unit vector for the round metric. Starting along $i$, it finishes along $-1$ on the direct leg and along $-j$ after traveling via $j$. These final pointers have Euclidean separation $\sqrt2$. A pointer starting along $k$ stays along $k$ on both paths. Thus a choice of measured direction decides whether the routes are distinguishable even with the same endpoint events and proper time.
+
+<a id="mirror-arc-orthogonal-area-uniform-detour"></a>
+
+**Can a single fixed area reading identify the two-arc detour when its midpoint direction is unknown?** `MODEL` Use the [clock-matched orthogonal routes](#mirror-arc-orthogonal-octant-clock-matching). On the round three-sphere of radius $R$, choose orthogonal unit directions $p,q$. The direct route runs from $Rp$ to $Rq$. The detour passes through $Rm$, where $m$ is any unit vector in $\operatorname{span}(p,q)^\perp$. Each leg follows the short great-circle arc, with waits allowed. Choose a unit two-form $B$ and use the Euclidean inner product on bivectors to record
+
+$$
+I_B(\Gamma)=\frac12\int_\Gamma\langle B,x\wedge dx\rangle .
+$$
+
+For the unit area form of an oriented plane this measures the signed area integral of the projection onto that plane. Both open paths use the same origin and endpoints, so the difference of their readings is independent of the origin. Waiting and orientation-preserving reparameterization preserve the reading.
+
+`ARGUED` For orthogonal unit vectors $u,v$, set $x=R(u\cos\theta+v\sin\theta)$ and integrate from $0$ to $\pi/2$. This gives $\tfrac12\int x\wedge dx=(\pi R^2/4)u\wedge v$. Add the readings on the two detour legs and subtract from the direct reading to obtain
+
+$$
+\Delta_B(m)=\frac{\pi R^2}{4}\langle B,p\wedge q-(p-q)\wedge m\rangle .
+$$
+
+With $B=p\wedge q$ the gap is $\pi R^2/4$ for every $m$. This setting also maximizes the worst-case absolute gap. Write $a=\langle B,p\wedge q\rangle$ and represent the linear functional $m\mapsto\langle B,(p-q)\wedge m\rangle$ by $b\in\operatorname{span}(p,q)^\perp$. As $m$ ranges over its circle the functional covers $[-\|b\|,\|b\|]$. The normalized minimum absolute gap is $\max(0,|a|-\|b\|)\le1$, with equality only for $B=\pm p\wedge q$. Thus in the endpoint plane a single reading with absolute error at most $\epsilon$ always distinguishes the two routes for $\epsilon<\pi R^2/8$. At equality their error intervals first meet. Recording the projected path supplies an additional test for routes already matched by endpoints and clocks.
+
+<a id="mirror-arc-area-midpoint-tolerance"></a>
+
+**How far may the intermediate direction depart from orthogonality while the endpoint-plane area still separates the routes?** `MODEL` In the [signed area experiment in the endpoint plane](#mirror-arc-orthogonal-area-uniform-detour), keep the orthogonal unit vectors $p,q$ and allow a general unit waypoint direction $m$. Require $|\langle p,m\rangle|,|\langle q,m\rangle|\le d$, retaining the short great-circle arc on each leg. The tolerance $d$ is measured in dot products. Subtracting the detour reading from the direct reading gives the signed projected area of the closed route $Rp\to Rq\to Rm\to Rp$.
+
+`ARGUED` If $m$ lies outside the endpoint plane, the three directions determine a spherical triangle with interior on the round sphere in $\operatorname{span}(p,q,m)$. Let $h$ be the unit direction of the component of $m$ perpendicular to the endpoint plane. Orient this three-space by $(p,q,h)$, so $\langle m,h\rangle>0$. The convex triangle bounded by the three short arcs consists of normalized nonnegative combinations of $p,q,m$ on that sphere. The order $p,q,m$ gives the outward orientation since $\det(p,q,m)>0$. Throughout the interior the outward unit normal $n=x/R$ has $\langle n,h\rangle>0$. Stokes' formula gives the signed projected area as $\int\langle n,h\rangle\,dA$ over the triangle, which is strictly positive.
+
+For $0\le d<1/\sqrt2$, the inequality $|\langle p,m\rangle|^2+|\langle q,m\rangle|^2\le2d^2<1$ puts every admitted waypoint outside the endpoint plane. The short arcs depend continuously on their endpoints, and the admitted set is compact. The gap therefore has a strictly positive minimum depending on $d$. At $d=1/\sqrt2$, choose $m=(p+q)/\sqrt2$. The two short legs then divide the direct arc in half, giving zero gap. Thus $1/\sqrt2$ is the exact threshold for loss of worst-case distinguishability under this dot-product tolerance. The spatial curves coincide in the boundary example. A further measurement of dwell time would require a clock protocol at the midpoint.
+
+<a id="mirror-detour-area-sharp-midpoint-gap"></a>
+
+**How accurate must the area instrument be when both midpoint dot products have tolerance $d$?** `MODEL` In the [near-orthogonal midpoint experiment](#mirror-arc-area-midpoint-tolerance), take $0\le d<1/\sqrt2$ and write $a=\langle p,m\rangle,\ b=\langle q,m\rangle$. The minimum gap between the endpoint-plane area readings of the two routes is
+
+$$
+G(d)=R^2\left(\frac{\pi}{4}-\frac{d\arccos d}{\sqrt{1-d^2}}\right).
+$$
+
+`ARGUED` Use nonnegative weights $s=1-u-v,u,v$ and set $z=sp+uq+vm$. The map $Rz/\|z\|$ parameterizes the spherical triangle from the planar domain $D=\{u,v\ge0,\ u+v\le1\}$. Let $h$ point along the component of $m$ outside the endpoint plane and put $c=\sqrt{1-a^2-b^2}>0$. In the basis $(p,q,h)$ with $h$ unit, $\det(z,q-p,m-p)=c$. Radial projection gives the area element $R^2 c\,du\,dv/\|z\|^3$. Multiply by the component $vc/\|z\|$ of the outward unit normal along $h$ to obtain the signed projected area
+
+$$
+R^2(1-a^2-b^2)\int_D\frac{v\,du\,dv}{(s^2+u^2+v^2+2v(sa+ub))^2}.
+$$
+
+For $|a|,|b|\le d$ the prefactor is smallest at $1-2d^2$ after removing $R^2$, and the denominator in the integral is pointwise largest at $a=b=d$. Hence the minimum area occurs when both dot products equal $d$. For $d>0$, lowering either dot product strictly reduces the denominator throughout the interior.
+
+At this worst midpoint the central angle of each leg is $\arccos d$. For a short arc from unit direction $x$ to $y$, its signed endpoint-plane reading is $R^2\theta\langle p\wedge q,x\wedge y\rangle/(2\sin\theta)$ with $\theta=\arccos\langle x,y\rangle$. The two bivector inner products both equal $d$. Subtracting the sum from the direct reading $\pi R^2/4$ gives $G(d)$. A single area reading with absolute error strictly below $G(d)/2$ therefore guarantees discrimination. At equality the error intervals for the direct route and a worst-case detour touch.
+
+<a id="mirror-arc-area-phase-optimal-coupling"></a>
+
+**If area is observed through a periodic phase, which coupling best distinguishes the routes?** `MODEL` Use the [area experiment with near-orthogonal waypoint directions](#mirror-detour-area-sharp-midpoint-gap). Take $0<d<1/\sqrt2$. Fix the area origin and phase reference and let the instrument return the unit complex number $\exp(i\kappa I(\Gamma))$ for route $\Gamma$, with adjustable $\kappa>0$. Here $I$ is the signed spatial area integral in the oriented endpoint plane. On every wait, including at the endpoints, $dx=0$, so the assumed area-only detector acquires no phase during that wait.
+
+`ARGUED` Let $L=G(d)$ be the minimum area gap found above. Write $a,b$ for the waypoint dot products with the endpoint directions and $f(x)=\arccos(x)/\sqrt{1-x^2}$. The direct area minus the detour area is $R^2[\pi/4-(b f(a)+a f(b))/2]$. The function $f$ is positive and decreasing on $(-1,1)$. Substitution $x=\cos\theta$ gives $\theta/\sin\theta$, whose derivative has the sign of $\sin\theta-\theta\cos\theta>0$. Hence $b f(a)$ and $a f(b)$ are each bounded below by $-d f(-d)$ and both attain it at $a=b=-d$. Every point of $[-d,d]^2$ gives an admissible unit waypoint direction. By continuity the area gaps fill $[L,U]$ with $U=R^2[\pi/4+d f(-d)]$.
+
+For gap $\Delta$ the phase chord has length $2|\sin(\kappa\Delta/2)|$. A positive worst-case chord requires the entire interval $[\kappa L,\kappa U]$ to lie between consecutive multiples $2k\pi,2(k+1)\pi$. For a fixed feasible $k\ge0$, the smallest angular distance to either multiple is the lesser of $\kappa L-2k\pi$ and $2(k+1)\pi-\kappa U$. Equalizing them gives its maximum $\pi[1-(2k+1)(U-L)/(U+L)]$. This decreases with $k$, so the global optimum is
+
+$$
+\begin{aligned}
+\kappa_* &= \frac{2\pi}{L+U}, \\
+\min_{\Delta\in[L,U]}|1-e^{i\kappa_*\Delta}| &= 2\sin\!\left(\frac{\pi L}{L+U}\right).
+\end{aligned}
+$$
+
+With error measured by absolute distance in the complex plane, an error strictly below half this worst-case chord guarantees separation of the direct route and every admitted detour.
+
+<a id="mirror-arc-orthogonal-projected-maurer-cartan-phase"></a>
+
+**On the [clock-matched orthogonal arcs](#mirror-arc-orthogonal-octant-clock-matching), can one transport agree perfectly while a phase readout distinguishes the azimuth?** `MODEL` Fix a left-invariant frame on $S^3=SU(2)$ and put $\omega=x^{-1}dx$. Transport a matrix pointer by $dU=-\omega U$. A separately calibrated scalar phase probe integrates the real one-form $\alpha_a=\langle a,\omega\rangle$ along a chosen frame direction $a$. Every route from $p=1$ to $q=i$ gives the same first transport $q^{-1}p=-i$, by direct differentiation of $x^{-1}p$.
+
+`ARGUED` On a great circle $x=x_0\exp(un)$ one has $\omega=n\,du$. The direct leg has generator $i$, while the two legs via $m=j\cos\phi+k\sin\phi$ have generators $m$ and $-mi$. Each leg has parameter length $\pi/2$. Going forward along the detour and back along the direct leg gives the vector of component integrals
+
+$$
+V=\oint\omega=\frac{\pi}{2}\bigl[-i+(\cos\phi-\sin\phi)j+(\sin\phi+\cos\phi)k\bigr].
+$$
+
+The $i$ component is always $-\pi/2$. Read the scalar phases $e^{i\lambda V_j}$ and $e^{i\lambda V_k}$ in the $j,k$ directions. For $0<\lambda<\sqrt2$ both can be unwrapped using the principal arguments. The midpoint follows from $\cos\phi=(V_j+V_k)/\pi$ and $\sin\phi=(V_k-V_j)/\pi$.
+
+The full connection satisfies $d\omega+\omega\wedge\omega=0$. For left-invariant vector fields $X,Y$ its scalar component has $d\alpha_a(X,Y)=-\langle a,[X,Y]\rangle$, using the bracket in the chosen frame. Selecting this frame and measuring the scalar connection is an independently specified operation. Its predicted phase and the final matrix transport are separately testable.
+
+<a id="mirror-arc-octant-spin-connection-strength"></a>
+
+**On the same [orthogonal arcs](#mirror-arc-orthogonal-projected-maurer-cartan-phase), how does a closed pointer reading change with the connection it follows?** `MODEL` Put $\omega=x^{-1}dx$ in a fixed left-invariant frame and take spin connection $A_t=t\omega$ for a calibrated real parameter $t$. Its curvature is $t(t-1)\omega\wedge\omega$. In the adjoint representation on tangent vectors, left-invariant fields obey $\nabla_XY=t[X,Y]$. Thus $t=1/2$ gives the Levi–Civita connection of the bi-invariant round metric.
+
+`ARGUED` Compare $1\to i$ with $1\to j\to i$, calibrating the latter by the inverse direct transport. The three forward leg generators are $i,j,k$, each with arc parameter length $\pi/2$. Write $c=\cos(\pi t/2)$ and $s=\sin(\pi t/2)$. The spin loop and its half-trace are
+
+$$
+W_t=(c+si)(c-sk)(c-sj),\qquad \tfrac12\operatorname{tr}W_t=c^3+s^3.
+$$
+
+Rotating the intermediate direction about the $i$ axis conjugates the loop and preserves this trace. On $0\le t\le1$ the values at $t$ and $1-t$ agree. The unique minimum $1/\sqrt2$ occurs at $t=1/2$, giving a $\pi/2$ turn of the vector pointer.
+
+The vector transport returns every pointer direction exactly when $|c^3+s^3|=1$. A pointer along the rotation axis returns for any $t$. Since $|c|^3+|s|^3\le1$ with equality only for $cs=0$, this occurs exactly at integer $t$. The spin loop is $W_t=+1$ for $t\equiv0,1\pmod4$ and $W_t=-1$ for $t\equiv2,3\pmod4$. At $t=4$, for example, the spin loop returns to $+1$ for every rotated octant, yet the curvature is nonzero. The shapes of the loops available to the measurement matter when inferring the geometry.
+
+<a id="mirror-arc-orthogonal-four-native-detour-azimuths"></a>
+
+**When all [two-step orthogonal detours](#mirror-arc-orthogonal-octant-clock-matching) have matched clocks, can endpoint pointers tell how many intermediate directions were available?** `MODEL` Fix $p=1,q=i$ and take $m(\phi)=j\cos\phi+k\sin\phi$ on their common orthogonal circle. Among the twenty-four signed Hurwitz labels this circle contains exactly $\pm j,\pm k$. Compare a uniform choice of these four midpoints with a uniform choice on the circle. Choose the midpoint once per run and transport several spin pointers along that same detour, each initially polarized along $i$. Calibrate the endpoint by the inverse direct transport. The resulting Bloch vector is $-m(\phi)$, an equatorial pure state of azimuth $\phi+\pi$ in a basis with polar axis $i$.
+
+`ARGUED` For $h$ such pointers the density matrix element indexed by bit strings $a,b$ contains a phase $e^{i(|a|-|b|)(\phi+\pi)}$, where $|a|$ counts the ones. Both preparations have vanishing Fourier harmonics of orders one through three. Every joint endpoint measurement therefore has identical outcome laws for $h\le3$. For $h=4$ the difference of the averaged states is
+
+$$
+\rho_{\rm native}-\rho_{\rm circle}
+=\frac{|0000\rangle\langle1111|+|1111\rangle\langle0000|}{16}.
+$$
+
+Their trace distance is $1/16$. The optimal success probability for a single equal-prior decision is $17/32$, attained by resolving the symmetric and antisymmetric superpositions of these two strings. If the directions are redrawn independently for the pointers, both preparations yield tensor powers of the same one-pointer average at any copy count. The four-pointer threshold refers to the shared direction and fixed initial polarization specified here.
+
+<a id="mirror-arc-orthogonal-two-entangled-detour-probes"></a>
+
+**How strongly can a joint spin preparation distinguish the four native detours from the continuous circle, given the same intermediate direction on both probes?** `MODEL` Keep the inverse direct transport for calibration as in the [fixed-polarization experiment](#mirror-arc-orthogonal-four-native-detour-azimuths). Relative transport makes a quarter turn of the Bloch sphere about an equatorial axis. Its azimuth $\theta$ differs by a fixed quarter turn from that of the midpoint. Choose the basis so $e^{4i\theta}=1$ at the four native axes. A spin lift is
+
+$$
+U_\theta=\frac{I-i(e^{-i\theta}|0\rangle\langle1|+e^{i\theta}|1\rangle\langle0|)}{\sqrt2}.
+$$
+
+Both probes undergo this transport in parallel with the same unknown midpoint. An external reference is allowed. An overall sign on the lift leaves each unitary conjugation unchanged.
+
+`ARGUED` A single use on any input has conjugation harmonics of order at most two, so the two averages agree. With two uses only the positive and negative fourth harmonics contribute to their difference. Write $A=|00\rangle\langle11|$. Native minus circular averaging gives the channel difference $\Delta(X)=(AXA+A^\dagger X A^\dagger)/4$, with identities on the reference if present. In input blocks labeled by the two spins, the trace norm of the output difference is $\|X_{11,00}\|_1/2$. Input positivity bounds $\|X_{11,00}\|_1\le\sqrt{p_{11}p_{00}}\le1/2$, where $p_{aa}=\operatorname{tr}X_{aa,aa}$. Thus the greatest trace distance is $1/8$, giving optimal equal-prior success $9/16$. The probe input $(|00\rangle+|11\rangle)/\sqrt2$ attains it. This threshold concerns two parallel transports with a freely chosen input and a joint endpoint measurement.
+
+<a id="mirror-arc-orthogonal-repeated-turn-query-limit"></a>
+
+**With controls between repeated transports of one pointer, how soon can discrete detour azimuths be distinguished?** `MODEL` Use the [spin operator of the orthogonal detours](#mirror-arc-orthogonal-two-entangled-detour-probes) with the same $\theta$ throughout a run. Compare a reference-aligned uniform grid of $2r$ azimuths with a uniform circle, for $r\ge1$. The four native directions have $r=2$. Each use applies the ordinary forward transport. Ancillas, intermediate measurements and controls conditioned on recorded outcomes are allowed, with no independent access to the unknown angle.
+
+`ARGUED` Preserve intermediate measurements coherently in auxiliary registers until the end. After $k$ uses the amplitude has Fourier degree at most $k$ in the azimuth, and the output density matrix has degree at most $2k$. For $k<r$ the two averages agree on every accessible harmonic. At $k=r$ only orders $\pm2r$ distinguish the laws. They pair the two extreme amplitude histories that select the raising term at every use or the lowering term at every use. Factor their common amplitude $(-i)^r2^{-r/2}$ out of the resulting vectors and call the remaining vectors $u_+,u_-$. Their squared norms are bounded by the opposite initial polarization probabilities at the first use, since later operations are contractions. The difference of the averaged outputs is $2^{-r}(|u_+\rangle\langle u_-|+|u_-\rangle\langle u_+|)$, giving trace distance at most $2^{-r-1}$.
+
+Start with $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ and flip the bit between successive uses. The extreme histories each have norm $1/\sqrt2$ after factoring and end in orthogonal states. This attains the bound, giving optimal equal-prior success $1/2+2^{-r-2}$. With the four Hurwitz midpoints, two transports and one intervening flip attain $9/16$, matching the parallel two-pointer experiment.
+
+<a id="mirror-arc-shared-unknown-reference-two-detours"></a>
+
+**If the four native azimuths are misaligned with the laboratory, can [repeated spin transport](#mirror-arc-orthogonal-repeated-turn-query-limit) still reveal the grid?** `MODEL` In each run the entire grid has a uniform offset $\theta_0$. Each route chooses uniformly among the four grid points. The two choices are independent of each other and of the shared offset $\theta_0$. The alternative assigns independent uniform continuous azimuths to the two routes. Repeated uses of one route apply its fixed transport. The sequence of routes to be queried is specified in advance. Either individual route has a uniform circular marginal under both preparations.
+
+`ARGUED` For a harmonic $e^{i(k\theta_1+l\theta_2)}$, grid averaging requires each of $k,l$ to be a multiple of four, while averaging the common offset requires $k+l=0$. The first distinguishing modes are $(4,-4)$ and $(-4,4)$. With initially aligned pointers polarized along $i$, at least four copies on each route are needed. At exactly four each, the difference of the joint states is $(|1111,0000\rangle\langle0000,1111|+\text{its Hermitian conjugate})/256$, with trace distance $1/256$.
+
+With freely chosen inputs and intermediate controls, each forward use adds at most two to the density-matrix degree for that route. At least two uses per route are necessary. With exactly two each, the distinguishing harmonic comes only from pairing the two amplitude histories that raise on every use of one route and lower on every use of the other. The common coefficient on the cross terms is $1/16$. The two vectors remaining after extracting the amplitude factors have norm product at most $1/2$, bounded by the polarization probabilities at the first use. The final trace distance is therefore at most $1/32$. Start one spin in $|+\rangle$ and use the first route twice, then the second twice. Flip the spin between the two uses within each route and carry it straight across the change of route. The extreme histories have equal norm and orthogonal outputs, attaining optimal equal-prior success $33/64$. The two routes supply a common angular frame without having to calibrate its origin.
+
+<a id="schedule-arc-relative-detour-finite-order-trigram"></a>
+
+**If two detours have identical speed histories, which rational midpoint alignments make their relative parallel transport return after finitely many repeats?** `MODEL` In the [round orthogonal-arc experiment](#schedule-orthogonal-octant-clock-matching), fix $p=1,q=i$ and choose unit intermediate points $m,n$ in $\operatorname{span}(j,k)$. Traverse each two-leg detour along its short great-circle arcs with the same speed schedule. Distance, laboratory time, proper time and every integrated speed-only reading agree. Denote spatial Levi–Civita transport via $m$ by $P_m$ and transport on the direct short arc by $D$, both from $T_pS^3$ to $T_qS^3$. Compare $P_n^{-1}P_m$ in the oriented basis $(i,j,k)$.
+
+`ARGUED` The tangent to a great circle is transported along the arc, while constant vectors orthogonal to its plane stay fixed. Thus $D^{-1}P_m$ sends $i$ to $-m$, sends $m$ to $i$, and fixes their common perpendicular. This is a positive quarter turn about $a_m=m\times i$. Choose its spin lift $h_m=(1+a_m)/\sqrt2$. The scalar part of the relative lift $\bar h_n h_m$ is $(1+m\cdot n)/2$. If $m\cdot n$ is rational and the relative transport has finite order, $1+m\cdot n$ is the sum of a root of unity and its inverse. It is then a rational algebraic integer in $[0,2]$, hence one of $0,1,2$. Conversely, all three possibilities occur. For $m\cdot n=-1,0,1$ the vector transport has order $2,3,1$ respectively, and the chosen lift has order $4,6,1$. Every other rational dot product gives infinite order.
+
+For $m=j,n=k$ the lift is $\bar h_k h_j=(1-j)(1-k)/2=(1+i-j-k)/2$, a trigram rotor of §38.18. Its conjugation action is the native bilateral gate with identical left and right factors. The vector frame returns after three repeats. The cube of this signed lift is $-1$ and its sixth power is $1$. The calculation uses the round spatial connection. Repeats use the same reference frame and loop orientation. [Native gates of §38.18](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+<a id="schedule-arc-one-clock-complete-range-threshold"></a>
+
+**When does a single adjustable rate detector suffice to identify the detour at fixed duration and speed cap?** `MODEL` Keep the [orthogonal-arc routes](#schedule-orthogonal-octant-clock-matching) of lengths $L,2L$ and their common laboratory duration $T$. Let $0<w<1$ be the speed cap and $r=L/(Tw)\in(0,1/2]$. Fix one gain $0<\lambda\le1$ and measure the time average $A=\langle\sqrt{1-\lambda v^2}\rangle$. At $\lambda=1$ this gives the ratio of proper time to laboratory duration.
+
+`ARGUED` Write $F(v)=1-\sqrt{1-\lambda v^2}$. This function is strictly convex on $[0,w]$ with $F(0)=0$. For a route with mean speed $b$, the full range of the loss $1-A$ is $[F(b),(b/w)F(w)]$. Constant speed attains the lower endpoint, while waiting and traveling at the cap attain the upper one. Mixing the two speed distributions preserves mean speed $b$. Hence the two sets of readings are disjoint exactly when $F(2rw)>rF(w)$. Put $u=1-\sqrt{1-\lambda w^2}$. Squaring with $1-ru>0$ and simplifying gives
+$$
+r>\frac{2}{5+3\sqrt{1-\lambda w^2}}.
+$$
+The strict inequality gives a positive gap $F(2rw)-rF(w)$ between the nearest readings. At equality the two closed intervals touch.
+
+The threshold increases strictly with $\lambda$ and tends to $1/4$ as $\lambda\downarrow0$. Thus a single preselected gain can distinguish all admissible schedules exactly when $L/(Tw)>1/4$. For example, at $w=12/13,\ T=10L/3$ we have $r=13/40$, and the proper-time intervals meet at one endpoint. Every $0<\lambda<1$ gives disjoint intervals. This conclusion covers the entire class of speed schedules on the guides with the specified common spatial endpoints.
+
+<a id="mirror-arc-clock-optimal-single-gain-gap"></a>
+
+**Which gain gives a single rate detector the largest margin against readout error?** `MODEL` In the [one-detector experiment](#schedule-arc-one-clock-complete-range-threshold), put $r=L/(Tw)$ for single-arc length $L$, common duration $T$, and speed cap $0<w<1$. Assume $1/4<r\le1/2$ so some setting separates the complete classes of schedules. Read $T^{-1}\int_0^T\sqrt{1-\lambda v^2}\,dt$ and put $x=\lambda w^2$. The signed gap between the two loss intervals is
+$$
+G(x)=1-\sqrt{1-4r^2x}-r(1-\sqrt{1-x}).
+$$
+
+`ARGUED` The derivative has the sign of $4r\sqrt{1-x}-\sqrt{1-4r^2x}$. Both quantities being compared are nonnegative. Squaring leaves one possible turning point $x_0=(16r^2-1)/(12r^2)$, with $G$ increasing to its left and decreasing to its right in the admissible range. The gain maximizing the worst-case gap is therefore $\lambda_*=\min(1,x_0/w^2)$. For $x_0\le w^2$ the maximum simplifies to $1-r-(\sqrt3/2)\sqrt{1-4r^2}$. For $x_0>w^2$ the proper-time setting $\lambda_*=1$ gives the maximum $G(w^2)$.
+
+At $w=12/13,\ T=10L/3$ the proper-time intervals touch. The optimum auxiliary setting is $\lambda_*=23/36$, giving the exact gap $(27-3\sqrt{77})/40$. Admissible routes attain both nearest readings. Absolute error strictly below half the gap allows reliable classification, while errors equal to half the gap permit identical observations for the two classes.
+
+<a id="schedule-arc-finite-gain-speed-reconstruction-bound"></a>
+
+**At fixed duration, how can one choose finitely many gains and convert their reading errors into an arc-length error?** `MODEL` Let $\mu$ be the laboratory speed distribution with $0\le v\le w<1$ and $w>0$. At rational settings $\lambda=jh,\ j=1,\ldots,N$, read the normalized loss $D(\lambda)=1-\int\sqrt{1-\lambda v^2}\,d\mu(v)$. The value $D(0)=0$ is known. Take $h>0$ and $Nh\le1$. Write $1-\sqrt{1-x}=\sum_{k\ge1}b_kx^k$, where $b_k>0$ and $\sum b_k=1$. Estimate $\int v^{2i}d\mu$ by the forward difference $\Delta_h^iD(0)/(i!\,b_i h^i)$ for $1\le i\le N$.
+
+`ARGUED` Define $T_k(\cos\theta)=\cos(k\theta)$ and truncate the Chebyshev expansion of $|y|$ at
+$$
+P_N(y)=\frac2\pi+\frac4\pi\sum_{k=1}^N\frac{(-1)^{k+1}T_{2k}(y)}{4k^2-1}=\sum_{i=0}^N a_i y^{2i}.
+$$
+The coefficients are the cosine series of $|\cos\theta|$. Using $|T_{2k}|\le1$ and summing the telescoping tail gives $||y|-P_N(y)|\le 2/[\pi(2N+1)]$ for $|y|\le1$. Substitute the estimated moments into $w\int P_N(v/w)d\mu(v)$ to obtain a mean speed estimate $\widehat m$. If each measured loss has absolute error at most $\epsilon$, then
+$$
+|\widehat m-\textstyle\int v\,d\mu|\le
+\frac{2w}{\pi(2N+1)}+
+\sum_{i=1}^N \frac{|a_i|\,w^{1-2i}2^i}{i!b_i h^i}
+\left[(ihw^2)^{i+1}+\epsilon\right].
+$$
+At nodes $jh$ with $j\le i$ the tail of the degree-$i$ Taylor polynomial for the loss is bounded by $(ihw^2)^{i+1}$. The difference coefficients have absolute sum $2^i$, annihilate powers below $i$, and send $\lambda^i$ to $i!h^i$.
+
+At known duration $T$, the arc-length estimate $T\widehat m$ has absolute error bounded by $T$ times the displayed right-hand side. For lengths $L$ and $2L$, choose $N$, a sufficiently small rational $h$, and a readout tolerance $\epsilon$ in that order so the mean-speed error bound is below $L/(2T)$, equivalently the arc-length error bound is below $L/2$. The mean speed threshold $3L/(2T)$ then classifies the routes. Increasing $N$ reduces the first term. At fixed $N$, the difference truncation error tends to zero linearly in $h$, while high-order noise factors grow as $h^{-i}$. These parameters determine the required measurement precision.
+
+<a id="mirror-arc-four-segment-orthogonal-tangent-report"></a>
+
+A shared endpoint and matching clocks still leave a measurable question about the direction of arrival. Following the terminal tangent and its spin lift gives successive tests for a splice between the two routes.
+
+**Can a single pointer at the common endpoint distinguish one orthogonal turn from two?** `MODEL / ARGUED` Give $S^3$ its unit round metric. Two sequences of native bilateral gates traverse four shortest great-circle arcs at the same constant speed. Divide all table entries by six. Adjacent integer vertices have dot product $24$, giving length $\arccos(2/3)$ and the same travel time on each leg. The three second-neighbor dot products are $(0,24,16)$ and $(16,16,24)$. An orthogonal tangent turn requires second-neighbor dot product $16$, giving one and two right angles respectively. [Native gates, seed and enumeration](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+| Tick | One orthogonal turn $A$ | Two orthogonal turns $B$ |
+| --- | --- | --- |
+| $0$ | $(-2,4,4,0)$ | $(-2,4,4,0)$ |
+| $1$ | $(-4,0,4,-2)$ | $(-4,0,4,-2)$ |
+| $2$ | $(-4,-4,2,0)$ | $(-4,2,0,-4)$ |
+| $3$ | $(-4,-2,0,-4)$ | $(0,4,2,-4)$ |
+| $4$ | $(-2,0,4,-4)$ | $(-2,0,4,-4)$ |
+
+Initialize the same unit tangent $e_4=(0,0,0,1)$ and use Levi–Civita parallel transport for the round metric. A step from integer vertex $X$ to $Y$ updates the tangent by
+
+$$
+v'=v-\frac{\langle v,Y\rangle}{36+\langle X,Y\rangle}(X+Y).
+$$
+
+Within the great-circle plane this takes the departure tangent to the arrival tangent. The component perpendicular to that plane is constant along the arc. Both components have zero covariant derivative. Substitution gives terminal vectors $v_A=(-144,-47,76,148)/225$ and $v_B=(-394,168,257,454)/675$. The second coordinate of the common endpoint vanishes, so $e_2$ is a shared unit tangent probe in the same frame. A single terminal reading gives $-47/225$ or $56/225$. Their midpoint is $1/50$. A closed absolute error bound strictly below $103/450$ guarantees separation, and at equality the two report intervals touch. The endpoints and clock lengths agree on these routes. A carried direction with a specified transport law makes part of the intervening path observable at reunion. [Exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388424664)
+
+<a id="mirror-arc-four-segment-spin-lift"></a>
+
+**Which sign of the $720^\circ$ double cover is selected around the equal-time route pair?** `MODEL / ARGUED` For the [four-segment routes with one or two orthogonal turns](#mirror-arc-four-segment-orthogonal-tangent-report), identify the round sphere $S^3=SU(2)$ with unit quaternions and choose the left-translated frame at departure. Along a shortest great-circle arc write $g(t)=x\exp(tA)$ and express a tangent as $g(t)V(t)$, where $A,V(t)$ are imaginary quaternions. For the bi-invariant round metric, $\nabla_A B=[A,B]/2$ on left-invariant fields. Thus $V'=-[A,V]/2$ and $V(t)=\exp(-tA/2)V(0)\exp(tA/2)$. Each half-angle factor is lifted continuously from the identity, fixing its sign. [Bi-invariant metric and connection, §8.3](https://math.uchicago.edu/~dannyc/courses/riem_geo_2019/differential_geometry.pdf)
+
+Write the vertices as $x=X/6,y=Y/6$ so that $\operatorname{Re}(\bar xy)=2/3$. In the left-translated frame a single arc acts by the rotor $h=(1+\bar yx)/\sqrt{2(1+2/3)}=(36+\bar YX)/(12\sqrt{30})$, where $36$ is a real quaternion. Later factors multiply on the left. Every numerator has squared norm $4320$, so four successive factors have a rational product. The two routes give
+
+$$
+h_A=(27,-13,-1,-1)/30,\qquad h_B=(29,-7,3,1)/30.
+$$
+
+Traversing $A$ and returning along $B$ gives $h_B^{-1}h_A=(145,-31,-15,-17)/150$, with real part $29/30$. Conjugation on the initial three-dimensional tangent space has rotation cosine $2(29/30)^2-1=391/450$ and trace $616/225$. A tangent rotation alone admits the two opposite lifts. Continuous lifting from the identity on the specified shortest arcs gives the positive real part here. The fixed-axis rotation in Quantum Geometry §30.8.3 closes in $SO(3)$. Here the vertex path closes in $S^3$ and its tangent transport is the nonidentity rotation just computed. Both constructions fix the sign by continuously lifting the path from the identity. Section 30.10.1 treats Berry transport of state rays on the Bloch sphere. Predicting an optical phase from this rotor would require a state, projection, connection and interferometric readout. [Quantum Geometry §30.8.3, pinned edition](https://github.com/the-omega-institute/trureturing-books/blob/4155d111b6f512e21b9d587591df4a063f35df11/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md?plain=1#L387-L396) · [§30.10.1 in the same edition](https://github.com/the-omega-institute/trureturing-books/blob/4155d111b6f512e21b9d587591df4a063f35df11/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L31)
+
+<a id="mirror-arc-five-segment-full-spin-orthogonal-equivalence"></a>
+
+**Can one and two orthogonal turns agree when the observer keeps the clock, endpoint and full parallel transport?** `MODEL / ARGUED` Use the [seed, round metric and 64 native gates of the four-segment experiment](#mirror-arc-four-segment-spin-lift). Keep shortest great-circle arcs of signed adjacent overlap $2/3$, equal speed, and pairwise projectively distinct vertices on each route. Under these constraints five segments are first to give routes with the two different turn counts, a common signed endpoint and identical continuously lifted spin transport. Divide each table entry by six.
+
+| Tick | One orthogonal turn | Two orthogonal turns |
+| --- | --- | --- |
+| $0$ | $(-2,4,4,0)$ | $(-2,4,4,0)$ |
+| $1$ | $(-4,4,0,2)$ | $(-4,4,0,-2)$ |
+| $2$ | $(-4,0,-2,4)$ | $(0,4,2,-4)$ |
+| $3$ | $(0,2,-4,4)$ | $(-2,0,4,-4)$ |
+| $4$ | $(-2,4,0,4)$ | $(-4,2,0,-4)$ |
+| $5$ | $(-4,4,2,0)$ | $(-4,4,2,0)$ |
+
+The second-neighbor integer dot products are $(0,16,24,0)$ and $(24,16,24,16)$. Each $16$ marks an orthogonal turn. The short-arc lifting formula gives exactly $(16,-1,-3,2)/\sqrt{270}$ for both transport rotors in the same left-translated frame. Every initial tangent therefore has the same transported value at reunion. Appending the same framed continuation also preserves equality of the products. An observer recording the fourth vertex coordinate at the first intermediate tick obtains $+1/3$ on the one-turn route and $-1/3$ on the two-turn route. Retaining that intermediate reading determines whether these routes remain observationally equivalent.
+
+`CERT / NUM` Count geometric vertex sequences, deduplicating gate labels that give the same successor. Start at $H=1$ and update $H\leftarrow(36+\bar YX)H$ on every integer edge $X,Y$. At depth $d$ the common normalization is $4320^{d/2}$. Group by $(Y,H)$ for continuous spin transport or by $(Y,\min(H,-H))$ for tangent transport, taking the lexicographic minimum. At depths one through three the two exact turn counts share no signed endpoint. At depth four the $2600$ routes have $42$ common endpoints and zero common classes after requiring equal tangent transport. At depth five the $17264$ routes have $89$ common endpoints. Requiring equal continuous spin transport leaves $56$ common classes containing $64$ pairs, counting one route of each turn count per pair. These counts come from direct enumeration. The equivalence is specific to this finite gate set, seed, no-revisit condition and choice of connection. [Integer enumeration and five-segment witness](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388519906)
+
+<a id="mirror-arc-six-segment-orthogonal-splice-equivalence"></a>
+
+**How many segments are needed if other paths must join with the same departure and arrival velocities?** `MODEL / ARGUED` Use the [native gates and fixed overlap of the five-segment witness](#mirror-arc-five-segment-full-spin-orthogonal-equivalence). An observer can read the parallel-transported pointer and the route's instantaneous terminal velocity separately. With adjacent overlap $c=2/3$ and common speed, the initial unit tangent $t$ at $x$ determines the next vertex $cx+\sqrt{1-c^2}\,t$. At the endpoint $y$, the arriving unit tangent $u$ similarly determines the preceding vertex $cy-\sqrt{1-c^2}\,u$. To require equal velocities at both boundaries, add the first successor and penultimate vertex to the endpoint and lifted-rotor grouping key.
+
+`CERT / NUM` At depth five, fixing the signed endpoint, lifted rotor and arrival direction leaves 24 common classes. Fixing the departure direction instead also leaves 24. Requiring both gives zero common classes. At depth six, $112592$ geometric routes form $111988$ classes under the first successor, penultimate vertex, endpoint and lifted rotor. Exactly 152 classes admit both one and two orthogonal turns, with one cross-count pair in each. Together with the exclusions through depth four, this makes six segments the first such depth. Divide all entries in the witness below by six. Ticks zero, one, five and six are shared.
+
+| Tick | One orthogonal turn | Two orthogonal turns |
+| --- | --- | --- |
+| $0$ | $(-2,4,4,0)$ | $(-2,4,4,0)$ |
+| $1$ | $(-4,4,0,-2)$ | $(-4,4,0,-2)$ |
+| $2$ | $(0,4,2,-4)$ | $(-4,2,-4,0)$ |
+| $3$ | $(2,0,4,-4)$ | $(-4,0,-2,-4)$ |
+| $4$ | $(4,2,4,0)$ | $(-2,4,0,-4)$ |
+| $5$ | $(0,4,4,-2)$ | $(0,4,4,-2)$ |
+| $6$ | $(-4,2,4,0)$ | $(-4,2,4,0)$ |
+
+Second-neighbor dot products are $(24,0,16,24,4)$ and $(0,24,16,0,16)$ in integer coordinates, with orthogonality at $16$. Both continuous lifts equal $(44,6,-2,-7)/45$. Prepend and append the same path segments to both routes, subject to the extended routes satisfying the chosen path constraints. The two junction angles agree in each comparison because the boundary velocities agree. The lifted products acquire the same left and right factors. The extended routes therefore still differ by exactly one right turn and have equal clock length and transport. At the second tick, however, the first coordinate reads $0$ or $-2/3$. This interior observable specifies the scope of the equivalence retained by the boundary data.
+
+## Rational frame averages and angular readings of the Riemann zeros
+
+<a id="mirror-arc-octant-angular-clock-common-slope"></a>
+
+**What happens to the mean slope and the oscillation after two pairs of poles have been hidden?** `ARGUED` For the [degree-eight weight cancelling two pairs](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-two-nulls), the linear baseline remains $X/\pi$. More generally, take any fixed even $2\pi$-periodic weight $w$ of mean one and bounded variation. Let $C_w(X)$ count the positive boundary clocks up to reduced denominator $X$, weighted by direction. Then
+
+$$
+C_w(X)=X/\pi+O\!\left((\|w\|_\infty+\operatorname{Var}(w))\sqrt X\log(2X)\right),\qquad X\ge2 .
+$$
+
+To track the angles, write the Pythagorean parameters as $m>n>0$ and set $\vartheta=\arg(m+in)\in(0,\pi/4)$. Both orders of the legs have weight $w(8\vartheta)$, since exchanging them negates the fourth angle modulo $2\pi$. For a prefix sector $0<\vartheta\le u\le\pi/4$, first count pairs of opposite parity with $m^2+n^2\le Y$. The two parity classes have combined density one half, giving $uY/4+O(\sqrt Y+1)$ uniformly in $u$. Tile each parity lattice by squares of side two. Only the $O(\sqrt Y+1)$ boundary squares along the two radii and the circular arc can affect the estimate. Apply Möbius inversion over the odd common divisors and multiply by two for the two leg orders. The number of primitive ordered readings in this parameter sector is $4uX/\pi^2+O(\sqrt X\log(2X))$, using $\prod_{p>2}(1-p^{-2})=8/\pi^2$. Angular partial summation of the uniform prefix estimate gives main coefficient $(4/\pi^2)\int_0^{\pi/4}w(8u)\,du=1/\pi$. Total variation controls the error, with the same prefix bound for one-sided endpoint limits.
+
+For the degree-eight weight set $E_w(X)=C_w(X)-X/\pi$. The cumulative-count residue at the third pair has magnitude greater than $0.15217869067$. The [two-sided nonnegative Mellin argument](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-two-sided-first-zero-bound) gives
+
+$$
+\limsup_{X\to\infty}E_w(X)/X^{1/4}\ge0.15217869067,\qquad
+\liminf_{X\to\infty}E_w(X)/X^{1/4}\le-0.15217869067 .
+$$
+
+The argument uses continuation along the real half-line $s>1/4$. The pole at $s=1$ has been subtracted and $s=1/4$ itself is regular. The positive-order angular Hecke numerators are entire, and the book's classical RH locates the nontrivial zeros of the denominator. At the same third zero the unweighted residue has magnitude between $0.06565043827$ and $0.06565043829$. The two counts have the same linear main term while this individual spectral component is amplified by a factor greater than $2.318$. Other frequencies also contribute to the full error.
+
+<a id="mirror-arc-rational-angular-frame-averages"></a>
+
+**How many positive-weight frame settings guarantee recovery of the unweighted clock count?** `MODEL` Keep the rational boundary points fixed and rotate the detector through physical angles $\delta_j$ so that it reads $w(4\alpha-4\delta_j)$. Allow an unknown common initial alignment. Require one nonnegative average to recover the constant one for every mean-one angular response of degree at most $d$, at every direction. Recovering the unweighted count point by point also restores the [spectral signal hidden by angular selection](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-two-nulls).
+
+`ARGUED` Write $z_j=e^{4i\delta_j}$ for the distinct effective nodes and $b_j$ for their positive weights. The criterion is $\sum b_j=1$ and $\sum b_jz_j^k=0$ for $1\le k\le d$. A finite Fourier expansion proves sufficiency. For necessity use the nonnegative tests $1+\cos(k\theta+\beta)$ at arbitrary phase. Conjugation gives the negative moments. With unrestricted real rotation angles, $d+1$ settings are necessary and sufficient. The functions $1,z,\ldots,z^d$ have identity Gram matrix for the discrete measure, hence need at least $d+1$ nodes. A uniform regular polygon attains the bound.
+
+If the physical frames must have rational coordinates, $\cos\delta_j,\sin\delta_j\in\mathbb Q$, the minima for degree three and degree eight increase to **seven and seventeen**, respectively. The fourth-angle nodes are essential here. The identities $\cos4\delta=1-8\cos^2\delta\sin^2\delta$ and $\sin4\delta=4\cos\delta\sin\delta(\cos^2\delta-\sin^2\delta)$ imply $z_j\equiv1\bmod8$ in the Gaussian rationals with odd denominators. A primitive Pythagorean denominator is odd and at least one coordinate numerator is even.
+
+Suppose there are $d<n\le2d$ nodes. Their monic polynomial $P(z)=\prod_{j=1}^n(z-z_j)$ vanishes at all nodes, so the discrete average of $z^{-d}P(z)$ is zero. Every exponent is in $[-d,d]$, making this average exactly the coefficient of $z^d$ in $P$. Yet $P(z)\equiv(z-1)^n\bmod8$. As $n$ runs from $d+1$ to $2d$, the values of $\binom nd$ modulo eight are $4,2,4$ for $d=3$ and $1,5,5,7,7,3,3,6$ for $d=8$. None vanishes.
+
+Both bounds are attained with positive rational weights. Put $e^{i\delta}=(64+im)/(64-im)$. For degree three take $m=0,7,15,22,31,40,51$. For degree eight take $m=0,3,6,9,12,15,18,21,25,28,32,36,40,44,48,53,58$. Solve the rational system with moment rows $1,\Re z,\Im z,\ldots,\Re z^d,\Im z^d$ and right side $(1,0,\ldots,0)^{\mathsf T}$. The smallest weights lie in $(.1284,.1285)$ and $(.0456,.0457)$, respectively, and the moment equalities can be checked with rational arithmetic. This control assumes the listed rational frames can be set independently. Realizing them with a specified gate library is a separate apparatus condition.
+
+<a id="mirror-arc-rational-angular-all-degrees"></a>
+
+**Do the seven and seventeen settings follow one counting rule?** `ARGUED` For every integer $d\ge1$, the [four-angle experiment with rational physical rotations](appendix-g-finite-clock-calibration.md#mirror-arc-rational-angular-frame-averages) requires exactly $2d+1$ frame settings to recover the mean of every response of degree at most $d$.
+
+::: {.theorem #thm-ou-dyadic-central-elementary title="Nonvanishing of the middle elementary symmetric sum" lean="D5/S3/Analytic/Interpolation/DyadicCentralElementary.central_elementary_ne_zero"}
+Let $R$ be a commutative integral domain of characteristic zero in which $2$ is a nonunit. For every nonnegative integer $d$ and every $u_1,\ldots,u_{2d}\in R$, put $z_j=1+4u_j$. Then
+$$
+\sum_{\substack{S\subseteq\{1,\ldots,2d\}\\ |S|=d}}\prod_{j\in S} z_j\ne0.
+$$
+The sum runs over subsets of indices, so the node values may repeat.
+:::
+
+::: proof
+Let $V$ be the exponent of $2$ in $\binom{2d}{d}$. In the product expansion, the constant term is this binomial coefficient. Each monomial in $h\ge1$ perturbations has coefficient $4^h\binom{2d-h}{d-h}$, divisible by $2^{V+1}$. If the whole sum vanished, cancelling $2^V$ would make an odd integer a multiple of $2$ in $R$, forcing $2$ to be a unit. For the application, take the ring of Gaussian rationals of odd denominator. Here $2$ is a nonunit and the quadruple-angle nodes satisfy $z_j-1\in8R\subseteq4R$. This supplies the nonzero coefficient in the lower bound. The full proof is checked by the Lean kernel.
+:::
+
+Suppose at most $2d$ nodes suffice. Pad the list with copies of $1$ to form the monic polynomial $P(z)=\prod_{j=1}^{2d}(z-z_j)$. The padding affects only the polynomial. Every original measurement node is a root, so its original quadrature rule gives $\sum b_j z_j^{-d}P(z_j)=0$. The moment conditions from $-d$ to $d$ force the middle coefficient of $P$ to vanish. This coefficient is $(-1)^d e_d(z_1,\ldots,z_{2d})$, where $e_k$ is the elementary symmetric polynomial.
+
+Set $t_j=z_j-1$. In the Gaussian rationals with odd denominators, $t_j\in8\mathbb Z_{(2)}[i]$. Choosing the remaining unit factors after selecting $h$ perturbations gives
+
+$$
+\frac{e_d(1+t_1,\ldots,1+t_{2d})}{\binom{2d}{d}}
+=1+\sum_{h=1}^d \frac{(d)_h}{(2d)_h}\,e_h(t_1,\ldots,t_{2d}),
+$$
+
+where $(a)_h=a(a-1)\cdots(a-h+1)$. The denominator $(2d)_h$ has $\lceil h/2\rceil$ even factors. Removing a factor of two from each gives exactly the first $\lceil h/2\rceil$ factors of $(d)_h$. All other denominator factors are odd. The ratio thus has at most $2^{\lceil h/2\rceil}$ as its power-of-two denominator. Since $e_h(t)$ is divisible by $8^h$, each correction on the right is divisible by two. After division by the binomial coefficient and the sign, the middle coefficient is one modulo two and cannot vanish.
+
+For the upper bound, place $2d+1$ equally spaced effective nodes on the unit circle. The real moment rows $1,\Re z,\Im z,\ldots,\Re z^d,\Im z^d$ form an invertible square matrix. Multiplying a nonzero trigonometric polynomial of degree $d$ by $z^d$ gives a polynomial of degree at most $2d$, which cannot vanish at all the nodes. The quadrature weights are all $1/(2d+1)$. The inverse matrix depends continuously on its nodes, so sufficiently small perturbations keep the weights positive. The rational physical rotations $(1+iu)/(1-iu)$ with $u\in\mathbb Q$ are dense on the circle, and so are their fourth powers. Each effective node can therefore be replaced by a sufficiently close fourth power of a rational frame. The matrix and right side are then rational, so the positive weights are rational too.
+
+## Finite gate preparations and spherical clock fields
+
+<a id="mirror-arc-hexagram-prime-lapse-calibration"></a>
+
+**If all stationary clocks reached by the [64 hexagram gates of §38.18](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours) run at the same rate, which spatial variation can the experiment miss?** `MODEL` In the [spacetime with conformal clock freedom](appendix-a-native-transverse-probe-resolution.md#mirror-arc-orthogonal-light-conformal-clock-rates), take
+
+$$
+V(n)=1+\eta n_1n_2n_3,\qquad |\eta|\le1 .
+$$
+
+The bound $|n_1n_2n_3|\le1/(3\sqrt3)$ gives a positive rate. Starting from the signed rotor $q=1$, apply hexagram gates $q\mapsto lq\bar r$ and use $H(q)=qi\bar q/\|q\|^2$ as the position of the receiving clock. Two successive pulses along the same route give the received-to-emitted proper-period ratio $V(H(q))/V(e_1)$. [The six signed axes reachable by native gates](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours)
+
+`ARGUED` Any number of hexagram gates produces a Hurwitz unit. Their conjugation actions are generated by cycling the coordinates and flipping an even number of signs. Starting at the identity therefore selects only the six signed coordinate axes, each with period ratio one. The lapse $V$ itself is invariant under the full tetrahedral rotation group. Every invariant spherical polynomial of degree at most two is constant. The even sign flips eliminate the linear and mixed quadratic terms, and cycling gives all three squares the same coefficient. Their sum is one on the sphere. Thus degree three is minimal for a hidden variation with this symmetry.
+
+Now also allow left multiplication by the six [norm-five prime rotors of §30.6](appendix-a-complementary-calibration-design.md#mirror-arc-prime-throat-signed-octant-word), namely $1\pm2i,1\pm2j,1\pm2k$. Inserting arbitrarily many free native gates on either side of a single prime rotor $p$ gives an endpoint $h_1 p h_2$ for Hurwitz units $h_1,h_2$. Conjugation by $h_2$ first sends $i$ to a signed axis. The rotor $p$ turns it about a coordinate axis, leaving at least one component zero, a property preserved by $h_1$. These clocks still give ratio one.
+
+Two prime rotors suffice. Left multiplication first by $1+2k$ and then by $1+2i$ gives $q=1+2i-4j+2k$, with Hopf position $(-15,-12,16)/25$. There the pulse-period ratio relative to $e_1$ is $1+(2880/15625)\eta$. For $\eta\ne0$ this detects the hidden variation, and the one-gate bound makes the two-gate word shortest. The gate count measures the cost of selecting the receiver site. Pulse timing begins after preparation.
+
+<a id="mirror-arc-two-prime-gate-lapse-tomography"></a>
+
+**For a general polynomial clock field on the sphere, which degrees can the [two-prime-gate pulse test](appendix-g-finite-clock-calibration.md#mirror-arc-hexagram-prime-lapse-calibration) recover?** `MODEL` Fix the transmitting clock at $e_1$ and use $V(e_1)$ as the unit, recording the positive period ratio $V(x)/V(e_1)$ at each site. Native gates are free and up to two norm-five rotors are available. Native conjugations permute the same six prime rotors, so moving native factors past the prime gates reduces the search to repeated axial turns from six signed axes. The numbers of reachable sites at depths zero, one and two are $6,30,150$. The complete two-step list consists of all signed permutations of the following triples, each divided by $25$:
+
+$$
+(25,0,0),\ (15,20,0),\ (7,24,0),\ (12,15,16),\ (9,12,20).
+$$
+
+For example, apply the first-axis turns $(y,z)\mapsto((-3y\mp4z)/5,(\pm4y-3z)/5)$ and their coordinate cycles successively to the six starting sites. The list includes shorter preparations.
+
+`ARGUED` The highest total spherical polynomial degrees recovered uniquely at depths zero, one and two are **one, two and eight**, respectively. The differences at opposite axes recover linear terms at depth zero, while $xy$ vanishes on the axes. At depth one, sign changes within each coordinate plane isolate the mixed quadratic terms. The axes determine the combination of the pure squares and the constant on the sphere. The cubic $xyz$ still vanishes everywhere in the one-step list.
+
+For two gates split the polynomial by parity in each coordinate. A component odd in $k$ coordinates is their product times a polynomial in $X=x^2,Y=y^2$ of degree at most $\lfloor(d-k)/2\rfloor$, since $z^2=1-X-Y$. All signs are sampled and the components can be recovered separately. For an integer rank certificate take the distinct nonnegative permutations of the five integer triples, sort lexicographically and keep rows with their first $k$ coordinates nonzero. Use columns $X^iY^{s-i}$ ordered by increasing $s$, then by increasing $i$. Evaluating on squared integer coordinates merely scales the columns. Working modulo the prime $65537$, scan the rows in order and retain a row whenever the rank increases. At $d=8$ the results are as follows, with coordinate permutations covering all parity types of each size.
+
+| $k$ | Columns | Selected determinant modulo $65537$ |
+| ---: | ---: | ---: |
+| 0 | 15 | 28400 |
+| 1 | 10 | 40747 |
+| 2 | 10 | 51354 |
+| 3 | 6 | 57365 |
+
+At $d=9$ the entries for $k=0,2$ are unchanged. For $k=1$ the 15-column minor is $7240$. For the ten columns at $k=3$, retain the rank-increasing rows as above and drop column 8 in zero-based numbering. The order-nine minor is $14782$. Exactly one spherical polynomial direction is invisible. Put $p=x^2y^2+y^2z^2+z^2x^2,\ q=x^2y^2z^2$. The null direction is spanned by
+
+$$
+xyz\,(9974016-56250000p+244140625q).
+$$
+
+The prefactor vanishes on the three coordinate-plane types. Substituting either remaining type makes the bracket vanish. This function is nonzero at generic points of the sphere, so the minors give the exact degree-nine nullity. Adding a sufficiently small nonzero multiple to a constant positive clock keeps every one of the 150 period ratios equal to one.
+
+<a id="mirror-arc-prime-gate-exact-denominator-depth"></a>
+
+**Given the receiving clock's rational direction, can one read off a shortest prime-rotor route from the six native axes?** `MODEL` Use the six norm-five rotations of the [two-gate sampling experiment](appendix-g-finite-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography) and permit native gates to choose any signed axis as the starting point for free. Native frame changes can be moved to the ends of the prime word by relabeling the axial gates. Fix the external frame and record the successive spatial rotations.
+
+`ARGUED` The exactly reachable rational unit directions are those whose least common denominator is a power of five. If the denominator is $5^d$, the minimum number of prime gates is $d$. Every step has matrix denominator five, giving the lower bound. To construct a shortest route write $n=(A,B,C)/5^d$ with $d>0$ and at least one numerator prime to five. The squares modulo five are $0,1,4$ and their sum here is $5^{2d}$, so exactly one coordinate is divisible by five. Cycle the coordinates so that this is $A$. Then $B,C$ are units modulo $25$ and $B^2+C^2=0\bmod25$. Consequently $C/B$ is $7$ or $-7\bmod25$: the product $(v-7)(v+7)$ is divisible by $25$ and the two factors cannot both be divisible by five.
+
+A first-axis turn gives numerators $(5A,-3B\mp4C,\pm4B-3C)$ over $5^{d+1}$. If $C/B=7\bmod25$, choose $(-3B+4C,-4B-3C)$, both divisible by $25$. The opposite root selects the opposite gate. Cancelling $25$ leaves denominator at most $5^{d-1}$, and reversing a single step shows the denominator is exactly $5^{d-1}$. The other gate about this axis leaves a transverse entry nonzero modulo five. A gate about either remaining axis mixes a multiple of five with a unit and again leaves a nonzero entry modulo five. These five choices all raise the denominator to $5^{d+1}$, giving a unique descending gate. Repeat to denominator one, then reverse and invert the recorded gates to obtain the route.
+
+Of the six gates at each signed axis, two fix the site and four give different first-layer sites. Each deeper site has one descending and five ascending edges. If two ascending steps arrive at the same site, its unique descending gate identifies both the gate and the parent. Hence exactly $24\cdot5^{d-1}$ sites have minimum depth $d\ge1$, and $6\cdot5^d$ sites are reachable in at most $d$ steps. Uniqueness refers to the prime-rotation path in the fixed frame. Free native gates and multiple addresses implementing a rotation can still give different control records.
+
+<a id="mirror-arc-two-prime-gate-positive-cubature"></a>
+
+**If the observer wants only the mean clock rate over the sphere, which degrees can the same two prime gates measure?** `MODEL` On the [150 clock sites reachable in two steps](appendix-g-finite-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography), sample uniformly within each signed-permutation class and assign fixed positive probabilities to the classes. The target is integration against normalized area on the unit sphere. Using the transmitter clock as unit makes the integrand the receiver period ratio.
+
+`ARGUED` The highest exact integration degrees at depths zero, at most one and at most two are three, five and eleven respectively. Any proposed rule can be averaged over all signed coordinate permutations. The area measure has the same symmetry, so exactness is preserved. It suffices to test symmetric polynomials, since both readings then agree with readings on the symmetrized polynomial. With $X=x^2,Y=y^2,Z=z^2$ we have $X+Y+Z=1$. The two remaining generators are $p=XY+YZ+ZX,\ q=XYZ$, of spherical degrees four and six. The axes have $p=0$, giving exactness through degree three. One step adds the orbit of $(3,4,0)/5$ with $p=144/625$. Assign mass $125/144$ to this orbit and the remainder to the axes, giving mean $p=1/5$. Every one-step site has $q=0$ while its area average is $1/105$, proving optimality at degree five.
+
+For two steps take the [five ordered coordinate types](#mirror-arc-two-prime-gate-lapse-tomography) as columns and take $1,p,q,p^2,pq$ as rows of a matrix $A$. Solve
+
+$$
+A w=(1,\ 1/5,\ 1/105,\ 1/21,\ 1/385)^{\mathsf T}.
+$$
+
+The right side follows from the rotationally symmetric Gaussian integral, giving $\mathbb E[X^aY^bZ^c]=(2a-1)!!(2b-1)!!(2c-1)!!/(2a+2b+2c+1)!!$ with $(-1)!!=1$. Reduction of the rational entries modulo $65537$ gives determinant $37004$. The five entries of the rational solution lie in $(.011,.012),(.248,.249),(.284,.285),(.054,.055),(.402,.403)$, respectively. The exact solution supplies the weights, with positive mass at every signed site. These rows exhaust the symmetric monomials through degree eleven.
+
+Degree twelve would still force the same five masses. For $q^2$ their weighted mean exceeds its area average $1/5005$ by exactly $11681279/1221923828125$. Even signed weights on the individual sites must pass the same test after symmetrization. Thus two steps can integrate every clock polynomial through degree eleven. The [invisible degree-nine direction](#mirror-arc-two-prime-gate-lapse-tomography) contains a factor $xyz$ and has area average zero. Computing a mean and recovering the full field impose different measurement requirements.
+
+<a id="mirror-arc-two-prime-gate-landau-residual"></a>
+
+**What survives in a Riemann-zero-driven oscillation experiment when the prime-rotor preparations integrate every spherical polynomial through degree eleven?** `MODEL` Use the [positive 150-site two-gate rule](appendix-g-finite-clock-calibration.md#mirror-arc-two-prime-gate-positive-cubature). Fix the axis $e_1$ and read $\cos(t\gamma\, n\cdot e_1)$ at each prepared site $n$ and positive ordinate $\gamma$. A conjugate zero pair gives the same real reading. Use the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [fixed-frequency Landau formula in appendix C](appendix-c.md), summing positive ordinates with analytic multiplicity. The experiment specifies the coupling between input frequency and angle.
+
+`ARGUED` The single-row mean over uniform spherical area is $\sin(t\gamma)/(t\gamma)$ because $n\cdot e_1$ is uniform on $[-1,1]$. Near $t\gamma=0$ the discrete rule differs by at most $2|t\gamma|^{12}/12!$. It integrates the Taylor polynomial through degree eleven exactly, and the derivative bound applies to each remainder. At $t\gamma=50\pi$, however, all 150 sites read one and the area mean is zero. The first zero and the calibrated delay $50\pi/\gamma_1$ give a direct check.
+
+For a comparison on the full zero spectrum take an integer $m\ge2$ and set $t=25\log m$. Write $b_k$ for the mass at $k=25|n\cdot e_1|$. Give each of the three absolute coordinate entries of orbit $s$ mass $w_s/3$ using the previous section's orbit weights and the integer numerators of the sites. The values of $k$ are $0,7,9,12,15,16,20,24,25$, with $b_0=128635798163/695280402432$. Let $A_m(T)$ sum the gate averages over $0<\gamma\le T$ and divide by $T$, and let $N(T)$ count the contributing zeros. Removing the preparations lying exactly on the equator gives
+
+$$
+\lim_{T\to\infty}\left(A_m(T)-b_0\frac{N(T)}{T}\right)
+ =-\frac1{2\pi}\sum_{k>0} b_k\frac{\Lambda(m^k)}{m^{k/2}}.
+$$
+
+Apply the fixed-frequency formula at $m^k>1$ for each of the eight nonzero bins. For continuous spherical area the entire normalized reading tends to zero: partial summation from $N(T)=O(T\log(2+T))$ gives $\sum_{0<\gamma\le T}1/\gamma=O(\log^2(2+T))$. The discrete residual is strictly negative when $m$ is a prime power and zero when $m$ has two distinct prime factors. Taking $A_2(T)-A_6(T)$ cancels the common equatorial term and gives a limit in $(-0.001934025,-0.001934024)$. Continuous angular averaging gives a zero limit at both settings. The prime-power response here depends on coupling the fixed rational observation directions to the zero spectrum.
+
+From the repository root, run `python3 books/omega-unification/replay/two-gate-clock-sampling.py` to reproduce the three experiments with the Python standard library. The program enumerates all 150 preparations and reports the degree-eight and degree-nine evaluation ranks, five rational orbit masses, and the fixed-frequency limits at $m=2$ and $m=6$ after subtracting the equatorial contribution.
+
+<a id="mirror-arc-conformal-wave-propagation-and-cut"></a>
+
+**Does composing propagation across an observer's intermediate slice count the conformal clock rate twice?** `MODEL` Add a wave probe to the three-dimensional spacetime $g=V^2\bar g$ of the [orthogonal light experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-orthogonal-light-conformal-clock-rates). Use a massless conformally coupled scalar with $P_g=\Box_g-R_g/8$, where $R_g$ is scalar curvature. The pulse response is the retarded fundamental solution with kernel normalized against spacetime volume at the source. The background is the globally hyperbolic spherical cylinder without boundary, and $V$ is smooth, positive and stationary. This equation specifies the coherent propagation dynamics. [Conformal scalar fields and retarded solutions](https://arxiv.org/abs/0806.0803)
+
+`ARGUED` Write $f=\log V$ and initially take inner products and derivatives with $\bar g$. The three-dimensional transformation laws are $\Box_g\phi=V^{-2}(\bar\Box\phi+\langle df,d\phi\rangle)$ and $R_g=V^{-2}(\bar R-4\bar\Box f-2\langle df,df\rangle)$. Differentiating the product gives $P_g(V^{-1/2}\psi)=V^{-5/2}P_{\bar g}\psi$. The metrics have the same causal support and their volumes differ by $V^3$, giving the distributional identity for retarded kernels
+
+$$
+G_g(b,a)=V(b)^{-1/2}G_{\bar g}(b,a)V(a)^{-1/2}.
+$$
+
+For a reading at two fixed spatial sites, smear in time with a smooth source pulse and detector window having nonzero reference response. The stationary endpoint factors pass through the time integrals. If source strength, detector gain and coordinate-time windows are calibrated to this kernel convention, the amplitude ratio is $H=(V(a)V(b))^{-1/2}$. Send two successive pulses from $a$ to $b$. Stationarity gives equal coordinate-time separations at transmission and reception. Comparing the respective local-clock periods gives $r=V(b)/V(a)$. The two observables recover $V(a)=1/(H\sqrt r)$ and $V(b)=\sqrt r/H$. Absolute gain calibration supplies the common scale missing from the period ratio.
+
+Composition on an intermediate slice uses the field and its normal derivative. For two smooth wave packets put $J^a=\phi\nabla^a\psi-\psi\nabla^a\phi$. Scaling each field by $V^{-1/2}$ and the inverse metric by $V^{-2}$ gives $J_g^a=V^{-3}J_{\bar g}^a$, since the two derivatives of the common factor cancel. The unit conormal scales by $V$ and the two-dimensional area element by $V^2$. Pointwise on the slice this gives
+
+$$
+J_g^a(n_g)_a\,d\Sigma_g=J_{\bar g}^a(n_{\bar g})_a\,d\Sigma_{\bar g}.
+$$
+
+Take a spacelike Cauchy slice after the source support and before the detector window. Let $\phi$ be the retarded source field and $\psi$ the advanced field of the adjoint detector source $h$. After the slice, $P_g\phi=0$ and $P_g\psi=h$. Integrate $\nabla_aJ^a=\phi P_g\psi-\psi P_g\phi$ over this future region. The advanced field vanishes after the detector window. With the future unit conormal the result is $\int_\Sigma J^a(n_g)_a\,d\Sigma_g=\int\phi h\,d{\rm vol}_g$, the full detector response. One can apply the identity first to smooth packets and then take the time-smeared fixed-site limit in the kernel convention. At a slice point $z$ the forward field in that convention acquires $V(a)^{-1/2}V(z)^{-1/2}$ and the backward field acquires $V(b)^{-1/2}V(z)^{-1/2}$ relative to the reference. The pointwise current identity therefore leaves the same external factor $(V(a)V(b))^{-1/2}$ on any common window. The window reading equals the full response exactly when the complement contributes zero net flux. The wave dynamics, source and measure specify the comparison between an end-to-end reading and one cut at an intermediate slice.
+
+## Curvature tests with rational paths and complete transport
+
+<a id="mirror-arc-all-hurwitz-holonomy-alias-classes"></a>
+
+**Can all native spin loops certify continuum flatness for the [same connection family](#mirror-arc-octant-spin-connection-strength)?** `MODEL` Use the group $G$ of twenty-four signed Hurwitz rotors. Each step follows a minor great-circle arc from $x$ to any $y\ne-x$. With $h=x^{-1}y$ the edge transport is $h^{-t}$, taking the power along that arc. Use a calibrated reference distinguishing the spin returns $+1$ and $-1$.
+
+`ARGUED` Every native loop returns to $+1$ exactly when
+
+$$
+t\equiv0\quad\text{or}\quad t\equiv1\pmod{12}.
+$$
+
+The octant loop first forces integer $t$ congruent to zero or one modulo four. Invert the transports and multiply them in path order, giving ordinary integer powers $h^t$ of the successive increments. If every loop is trivial, products along paths from the identity define a homomorphism. Left translation preserves the increments, so concatenation of translated paths gives the group law. For the excluded single increment $-1$, a path using $i^2$ gives the image $(-1)^t$ as well.
+
+For $t\equiv0\pmod4$ the quaternion subgroup $Q_8$ maps to the identity. Then $h$ and $uhu^{-1}$ have the same image for each $u\in Q_8$, while $(uhu^{-1})^t=uh^tu^{-1}$. Thus $h^t$ commutes with $Q_8$ and lies in $\{\pm1\}$. Taking the order-six element $h=(1+i+j+k)/2$ gives $3\mid t$. For $t\equiv1\pmod4$ the homomorphism fixes $Q_8$. Now $h^t$ and $h$ induce the same conjugation on $Q_8$, so $h^{t-1}\in\{\pm1\}$ and $3\mid(t-1)$. Conversely every element order in $G$ divides twelve. The two displayed classes reproduce the transports at $t=0$ or $t=1$ on every native edge. Thus at $t=12$ all native spin loops close trivially even though the continuum connection has nonzero curvature.
+
+<a id="mirror-arc-two-rational-triangles-exact-flatness"></a>
+
+**Can one extra rational waypoint remove the [flatness aliases of the native loops](#mirror-arc-all-hurwitz-holonomy-alias-classes)?** `MODEL` Keep the specified family $A_t=t\omega$. First compare the spin transport along $1\to j\to i$ with the direct arc $1\to i$. Add the rational midpoint $m=(3+4j)/5=\exp(j\alpha)$ outside the native catalog, and compare $1\to m\to i$ to the same reference. Here $\cos\alpha=3/5$ and $\alpha/\pi$ is irrational. Otherwise $e^{i\alpha}$ would be a root of unity and its sum with its inverse, $2\cos\alpha=6/5$, would be a rational algebraic integer.
+
+`ARGUED` An exact $+1$ on the first loop forces integer $t$ congruent to zero or one modulo four. The last leg of the second detour has length $\pi/2$ and generator $m^{-1}i=i\cos\alpha+k\sin\alpha$. For $t\equiv0\pmod4$ both the direct and last-leg transports are the identity, giving loop $\exp(-jt\alpha)$. For $t\equiv1\pmod4$ the inverse direct transport times the last-leg transport equals $m$, giving $\exp[-j(t-1)\alpha]$. Irrationality of $\alpha/\pi$ makes simultaneous exact $+1$ returns equivalent to $t=0$ or $t=1$. These are precisely the zero-curvature members of this family.
+
+Finite precision gives a different inference. For convergent denominators $q$ of $6\alpha/\pi$ take $t=12q$. Every native path reading agrees with $t=0$, and the quaternion distance from the second loop to the identity can be at most $2\pi/q$, since $12q\alpha$ lies within $2\pi/q$ of a multiple of $2\pi$. The curvature coefficient $t(t-1)$ grows without bound along these denominators. The two rational triangles give exact identification. Turning instrumental tolerance into a curvature bound requires control of the parameter range or further measurements.
+
+<a id="mirror-arc-rational-waypoint-random-spin-test"></a>
+
+**If the observer draws a [test waypoint](#mirror-arc-two-rational-triangles-exact-flatness) at random, can finite precision detect every native-flat alias uniformly?** `MODEL` Assume all native spin returns are exactly trivial, so $t=12k$ or $t=1+12k$ with integer $k$. Relative to the direct route, the detour via $m=\exp(j\alpha)$ has loop $\exp(-12kj\alpha)$ in either class. Coherent comparison against its calibrated reference gives dark-port probability $p(\alpha)=[1-\cos(12k\alpha)]/2$.
+
+`ARGUED` Uniform continuous sampling on $(0,\pi/6)$ gives a permanently dark port for $k=0$ and mean dark probability $1/2$ for every nonzero $k$, since the integral covers an integer number of cosine periods. For any fixed countably supported law, including one supported on rational-coordinate waypoints, arbitrarily large $k$ make the mean dark probability arbitrarily small. Retain finitely many waypoints with omitted mass less than $\delta$. Simultaneous approximation on their finite-dimensional torus makes all retained phases $12k\alpha$ approach multiples of $2\pi$ for arbitrarily large $k$. If they have an exact common period, its multiples suffice. The omitted points add at most $\delta$ to the mean.
+
+With a known bound $|k|\le K$ for an integer $K\ge1$, finite rational calibration is possible. Take $M=K+1$ target angles $\alpha_r=(r+1/2)\pi/(6M)$ for $0\le r<M$, with equal weights. Summing roots of unity gives mean dark probability $1/2$ for every $1\le|k|\le K$. Replace each target by a rational-coordinate waypoint on the same arc within angular error $\varepsilon$. The mean probability changes by at most $6K\varepsilon$. Thus $\varepsilon\le1/(24K)$ guarantees dark probability at least $1/4$ for all these nonzero parameters.
+
+<a id="mirror-arc-logarithmic-rational-waypoint-bank"></a>
+
+**With $1\le|k|\le K$ known in the [random waypoint test](#mirror-arc-rational-waypoint-random-spin-test), how many fixed waypoints guarantee a mean dark probability of at least $1/4$?** `MODEL` Choose fixed angles $\alpha_l$ and nonnegative normalized weights. The readings are $p_k(\alpha_l)=[1-\cos(12k\alpha_l)]/2$ for an integer bound $K\ge1$.
+
+`ARGUED` For $m$ waypoints divide each phase circle into six equal half-open intervals. The $K+1$ vectors $(12j\alpha_l\bmod 2\pi)_l$, $j=0,\ldots,K$, then occupy $6^m$ boxes. If $K+1>6^m$, two share a box. Their index difference gives some $1\le k\le K$ for which every phase has distance less than $\pi/3$ from zero. Every port probability for this $k$ is below $1/4$. Thus at least $\log_6(K+1)$ settings are needed.
+
+Conversely take $m=\lceil32\log(2K)\rceil$ independent uniform angles in $(0,\pi/6)$ with equal weights. For each positive $k\le K$ the mean is $1/2$. Hoeffding's inequality bounds the probability of an empirical mean below $3/8$ by $e^{-m/32}$. The union bound for all $K$ positive indices gives failure probability at most $1/2$. Choose a successful sample and approximate each angle by a rational circle point within $1/(48K)$, changing the mean readings by at most $1/8$. The optimal order of the number of fixed rational settings is therefore $\log(K+1)$. Each certificate for rational circle points can be checked from the real parts of rational complex powers.
+
+<a id="mirror-arc-three-rational-waypoints-thirty-six"></a>
+
+**Can the [minimum number of fixed waypoints](#mirror-arc-logarithmic-rational-waypoint-bank) be determined exactly for $1\le |k|\le36$?** `CERT` Use the arguments of the three equally weighted rational circle points
+
+$$
+z_1=(35+12i)/37,\qquad z_2=(40+9i)/41,\qquad z_3=(285+68i)/293 .
+$$
+
+The mean dark-port probability is $p_k=(3-\sum_l\operatorname{Re}z_l^{12k})/6$. The certificate can be reproduced entirely in rational arithmetic. For each $z_l$ initialize $C_0=1$, $C_1=\operatorname{Re}z_l^{12}$ and iterate $C_{j+1}=2C_1C_j-C_{j-1}$ through index $36$. Combine the three entries at each index to obtain $p_j$. The unique minimum among positive indices occurs at $j=16$ and satisfies $255/1000<p_{16}<256/1000$, putting every tested index above $1/4$.
+
+`ARGUED` For two waypoints, $37>6^2$ guarantees some positive index at which both readings fall below $1/4$. Thus this weighted-port experiment requires exactly three settings.
+
+## Rate moments and finite separation at fixed observation time
+
+<a id="mirror-arc-rational-clock-and-speed-square-match"></a>
+
+**Can a route twice as long match both the proper time and the first clock response at weak gain?** `MODEL` Use the [spherical guides with common endpoint events](#mirror-arc-orthogonal-octant-clock-matching) with light speed one. Choose length units so that each orthogonal short arc has length $60$. Both schedules have laboratory duration $T=559$. The entries below give the laboratory time spent at each nonnegative speed. At the intermediate orthogonal vertex the detour continues along its second leg, allowing an ideal turn.
+
+| Laboratory speed $v$ | $0$ | $13/85$ | $4/5$ | $15/17$ |
+| --- | ---: | ---: | ---: | ---: |
+| Direct, one arc | $484$ | $0$ | $75$ | $0$ |
+| Detour, two arcs | $0$ | $510$ | $15$ | $34$ |
+
+`ARGUED` The proper-time rates $\sqrt{1-v^2}$ in these columns are $1,84/85,3/5,8/17$. Weighting by laboratory duration gives proper time $529$ on both routes, while their travel distances $\int v\,dt$ are $60$ and $120$. They also share $\int v^2dt=48$. For the auxiliary reading $C(\lambda)=\int\sqrt{1-\lambda v^2}\,dt$ this gives the exact matches $C(0)=559,\ C'(0)=-24,\ C(1)=529$. The fourth speed moments $\int v^4dt$ for the direct and detour routes are $768/25$ and $664032/24565$, respectively. Since $C''(0)=-\int v^4dt/4$, their difference has a nonzero second-order term near zero. A common sufficiently small positive gain therefore separates these particular routes. All segments are strictly timelike and the table is verified by finite rational arithmetic.
+
+<a id="mirror-arc-length-double-evades-finite-clock-gains"></a>
+
+**Can a predetermined finite collection of rate readings always distinguish the lengths of one and two orthogonal arcs?** `MODEL` Use the [spherical orthogonal-arc experiment](#mirror-arc-orthogonal-octant-clock-matching) with common laboratory start and end times. The direct route has length $L$ and the detour has two legs of length $L$ each. Allow waits and piecewise constant forward speeds under the cap $0<w<1$. Choose finitely many distinct settings $0<\lambda_1,\ldots,\lambda_m\le1$, $m\ge1$. Each instrument integrates $C_\lambda=\int_0^T\sqrt{1-\lambda v(t)^2}\,dt$ over the route. The setting $\lambda=1$ measures proper time in this metric. The other settings define auxiliary speed-sensitive readings.
+
+`ARGUED` For any such settings there exist a common duration $T$ and two speed schedules that match all the readings. Put $F_i(v)=1-\sqrt{1-\lambda_i v^2}$. These functions are linearly independent on $(0,w)$. Comparing the Taylor coefficients of $v^2,\ldots,v^{2m}$ gives a Vandermonde system with nonzero diagonal factors. Thus there are $m$ fixed speeds $r_j$ in $(0,w)$ making $M_{ij}=F_i(r_j)$ invertible. Take a small $\varepsilon>0$ below all the $r_j$ and solve $Mc=-F(\varepsilon)$. Every $c_j=O(\varepsilon^2)$. Form the signed distribution of laboratory time
+
+$$
+\sigma=\delta_\varepsilon-\delta_0+\sum_{j=1}^m c_j(\delta_{r_j}-\delta_0).
+$$
+
+It has total mass zero and $\int F_i\,d\sigma=0$ for every setting. Its positive and negative parts have the same mass $s$. Denote their unnormalized first speed moments by $P,N$, respectively. The full unit atom at $\varepsilon$ gives $P\ge\varepsilon$. All negative-part masses away from zero are $O(\varepsilon^2)$, so $N=O(\varepsilon^2)$. Take $\varepsilon$ small enough that $P>2N$.
+
+Add the same atom $z\delta_{r_1}$ to each part with $z=(P-2N)/r_1$ and divide each by $s+z$. The two probability distributions still agree on every rate reading, and their mean speeds satisfy $\bar v_+=2\bar v_->0$. Set $T=L/\bar v_-$ and spend the indicated fraction of $T$ at each speed. This realizes the direct and detour schedules. A constant-speed segment can be split where the detour passes its intermediate vertex. The construction allows the laboratory duration to depend on the chosen instruments.
+
+<a id="mirror-arc-fixed-duration-finite-separator"></a>
+
+**If the duration is fixed before the instruments are chosen, can finitely many readings distinguish one arc from two?** `MODEL` Fix the [orthogonal-arc experiment](#mirror-arc-orthogonal-octant-clock-matching) with $L>0$, common laboratory duration $T$ and cap $0<w<1$, assuming $2L/T\le w$. Put $m=L/T$. Let $\mu$ be the probability distribution of laboratory time over nonnegative speeds, with waiting represented by speed zero. At $0<\lambda\le1$ the instrument returns the normalized reading $A_\mu(\lambda)=\int_0^w\sqrt{1-\lambda v^2}\,d\mu(v)$. The direct route requires mean speed $m$, while the two-leg detour requires $2m$.
+
+`ARGUED` If two curves agree on a sequence of positive settings accumulating at zero, analyticity makes them identical near zero. Successive derivatives give all even speed moments because every positive-order Taylor coefficient of $\sqrt{1-x}$ is nonzero. The law of $v^2$ is supported on the compact interval $[0,w^2]$, where polynomials approximate continuous functions uniformly. Thus the two laws give the same integral of $\sqrt{x}$ and the same mean speed.
+
+The classes of probability measures with means $m$ and $2m$ are each compact for weak convergence. For every pair from the two classes the preceding argument gives a rational setting $\lambda\in(0,1]$ with different readings. Each integrand is bounded and continuous, so the same setting distinguishes the pair throughout an open neighborhood. A finite subcover of the product supplies finitely many rational settings $\lambda_j$ that can be chosen in advance. The continuous function $\max_j|A_\mu(\lambda_j)-A_\nu(\lambda_j)|$ has a positive minimum $\delta$ on that compact product. Absolute errors strictly below $\delta/2$ per reading leave the two possible sets of readings disjoint.
+
+Here $L/T$ is specified before the instruments. In the [experiment prescribing the instruments first](#mirror-arc-length-double-evades-finite-clock-gains), the duration may grow with that choice and the length difference per unit laboratory time may shrink. Compactness gives existence at fixed duration. The settings and noise margin depend on the experimental parameters.
+
+## Scheduled snapshots, matched proper time and prime-clock hit rates
+
+Start from the [clock-matched orthogonal routes](#mirror-arc-orthogonal-octant-clock-matching), vary the sampling intervals and then check a finite zero table.
+
+<a id="mirror-orthogonal-snapshot-count-by-wait"></a>
+
+**How many intermediate observations ensure that an orthogonal detour cannot hide its entire transit between snapshots?** `MODEL` Use the short great-circle guides of the [one-arc and two-arc experiment](#mirror-arc-orthogonal-octant-clock-matching). On the sphere of radius $R$ take orthonormal unit directions $p,q,m$. The direct guide runs from $Rp$ to $Rq$ and the detour goes through $Rm$. Allow every forward schedule of speed at most $w>0$ that satisfies $x(0)=Rp$ and $x(T)=Rq$. Waiting at any point, including either endpoint, may take zero or positive time and counts toward $T$. Assume $T\ge t_*=\pi R/w$. The fixed laboratory snapshot times are $0=t_0<t_1<\cdots<t_k<t_{k+1}=T$. Record the orthogonal projection onto $\operatorname{span}(p,q)$ at every one of those times. Let $H=\max_j(t_{j+1}-t_j)$. Each route chooses its own admissible schedule.
+
+`ARGUED` The direct projection has radius $R$ throughout. Every interior point of either detour leg has projected radius strictly below $R$, and the common waypoint projects to zero. A pair of admissible schedules can therefore agree at all observations exactly when an observation gap can hide the entire detour. Indeed, agreement requires the detour to be at an endpoint at every observation. The interval from the last recorded start to the first recorded finish must last at least $t_*$. Conversely, a gap of length at least $t_*$ lets both routes complete their respective transits within that gap and wait at the endpoints for the remaining time. Thus $H<t_*$ is necessary and sufficient for every pair of routes to differ in at least one snapshot. Since $H\ge T/(k+1)$, uniform spacing attains the minimum number of intermediate snapshots,
+
+$$
+k_{\min}=\lfloor T/t_*\rfloor .
+$$
+
+A quantitative bound gives an instrument tolerance. Suppose $H<t_*$. At a time when the detour visits the waypoint, the nearest sampling time is at most $H/2$ away. The waypoint requires at least $t_*/2$ of travel time from either endpoint, so this observation is intermediate. By the speed cap the detour is at most $wH/(2R)<\pi/2$ radians of arc from the waypoint at that observation. Its projected radius is at most $R\sin(wH/(2R))$. Therefore the two projected positions in that snapshot are separated by at least $R[1-\sin(wH/(2R))]$. A per-snapshot Euclidean error strictly below half this quantity guarantees separation of the full records. This bound uses only the largest observation gap.
+
+<a id="mirror-orthogonal-single-scheduled-position-sample"></a>
+
+**If a single snapshot in the endpoint plane is allowed, when should it be taken to identify the detour?** `MODEL` In the [orthogonal-arc experiment](#mirror-arc-orthogonal-octant-clock-matching), use radius $R$. The direct route runs from $Rp$ to $Rq$, while the detour visits $Rm$ orthogonal to both endpoints. Both routes move forward on their short arcs, may wait, and have speed cap $w>0$. Require both routes to be at $Rp$ at laboratory time $0$ and at $Rq$ at $T$, allowing waiting at either endpoint within the run. Assume $wT/R\ge\pi$ so the detour is feasible. At the minimum duration $wT/R=\pi$ the detour moves at the cap throughout. Positive detour waits require a longer run. At a predetermined time $0\le t\le T$ record the two coordinates of the position in the endpoint plane. Each path uses its own admissible speed schedule.
+
+`ARGUED` The direct projection lies on the quarter-circle of radius $R$. If the detour has traversed a total angle $\theta$, its projected radius is $R|\cos\theta|$. Its projection is on the $p$-axis during the first leg and on the $q$-axis during the second. Put $a=wt/R,\ b=w(T-t)/R$. The reachable interval for the traversed angle is precisely $[\max(0,\pi-b),\min(\pi,a)]$, since motion within the cap and waiting realize every value. Put $M=\min(\pi,\max(a,b))$, with $\pi/2\le M\le\pi$. The largest projected radius on the interval is $-R\cos M$. When $b\ge a$ the left endpoint attains it, and the direct route can still be at $Rp$ since the remaining time suffices to finish. When $a\ge b$ the right endpoint and $Rq$ give the symmetric construction. Thus the exact minimum Euclidean distance between the two sets of possible projections is
+
+$$
+D(t)=R(1+\cos M).
+$$
+
+For $\pi R/w\le T<2\pi R/w$ the unique optimal sampling time is $T/2$. A combined two-coordinate Euclidean error strictly below $R[1+\cos(wT/(2R))]/2$ permits discrimination. At equality the error disks for a closest pair touch. For $T\ge2\pi R/w$, every fixed sampling time admits a pair of schedules with identical projected positions at an endpoint. The amount of time available for waiting sets the limit of the single snapshot.
+
+<a id="mirror-orthogonal-equal-proper-time-hidden-gap"></a>
+
+**How long must an observation gap be to hide one and two orthogonal arcs when the clocks must also accumulate equal proper time?** `MODEL` Use the [clock-matched orthogonal arcs](#mirror-arc-orthogonal-octant-clock-matching) and their ultrastatic metric, with light speed one. The direct arc has length $L=\pi R/2$ and the detour length $2L$. Each follows a forward schedule with $0\le v\le w<1$ and $w>0$. Require positions $Rp,Rq$ at laboratory times $0,T$. Waiting at either endpoint or along the way may take zero or positive time and counts toward $T$. Choose $k$ intermediate observation times in advance and include fixed snapshots at $0,T$. Each snapshot records orthogonal projection onto the endpoint plane. Let $H$ be the longest gap.
+
+`ARGUED` The direct projection stays on the circle of radius $R$. The detour reaches that projected radius exactly at its two endpoints. If all snapshots agree, the routes must complete their respective transits between the same pair of successive snapshots and remain stationary at the endpoints outside that gap. Those common stationary periods add equal proper time to the two clocks. Hiding the routes with equal total proper time is thus equivalent to matching their clocks within one gap.
+
+Put $a=(1-\sqrt{1-w^2})/w$. In a gap of duration $h$ write $u=L/h$. At any mean speed $v_0\le w$, concavity of $\sqrt{1-v^2}$ and its chord between $0,w$ give the full interval $[1-av_0,\sqrt{1-v_0^2}]$ of proper time per unit laboratory time. Cruising at the cap with waits attains the lower endpoint, constant speed attains the upper one, and time sharing between those two schedules of the same mean realizes intermediate values. Hence matching is possible exactly when $2u\le w$ and $1-au\le\sqrt{1-4u^2}$. Using $w=2a/(1+a^2)$ gives the shortest sufficient gap
+
+$$
+H_*=\frac{L(4+a^2)}{2a}.
+$$
+
+Assume $T\ge H_*$, so that clock-matched pairs exist. Such a pair can agree at every snapshot exactly when $H\ge H_*$, including equality. Uniform sampling therefore attains the minimum $\lfloor T/H_*\rfloor$ intermediate snapshots needed to distinguish every clock-matched pair. For example, $w=12/13$ and $T=6L$ give $H_*=10L/3$. One snapshot at $3L$ distinguishes all clock-matched pairs. If only laboratory time is prescribed, the detour can finish in $2L/w=13L/6$, so both transits can be hidden in the first half.
+
+<a id="mirror-arc-proper-time-prime-snapshot-probability"></a>
+
+**For fixed routes with equal proper time, how often does one zero schedule a snapshot that reveals the detour?** `MODEL` Keep $T,L,w,H_*$ from the [clock-matched observation-gap experiment](#mirror-orthogonal-equal-proper-time-hidden-gap). Fix the speed schedules before sampling, allow endpoint waits, and read the projected positions exactly. Choose distinct primes $\ell_1,\ldots,\ell_k$. Sample one actual positive zero ordinate $0<\gamma\le X$ uniformly with analytic multiplicity. Take snapshots at $t_j=T\{\gamma\log\ell_j/(2\pi)\}$, where braces denote fractional part. The times can be sorted for acquisition.
+
+`ARGUED` The direct route always has projected radius $R$. The times at which the detour has projected radius below $R$ form an interval of length $h$. This includes all travel on the two arcs and any intermediate waits. The total clock loss $T-\tau$ on the direct route is at most $aL$, where $a=(1-\sqrt{1-w^2})/w$. Concavity bounds the detour loss from below by $h-\sqrt{h^2-4L^2}$ for distance $2L$. Equal proper times therefore imply $h\ge H_*$. The bound is attained by cruising uniformly on the detour over that interval, traveling at the cap and waiting on the direct route, and resting at endpoints outside it.
+
+Use [the book's frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). Every nonzero integer vector gives a nonzero frequency $\lambda=\sum_j n_j\log\ell_j$ by unique factorization. Apply the [fixed-frequency Landau formula in Appendix C.1](appendix-c.md) at $x=\exp|\lambda|$ and normalize by critical-line location to bound the phase sum by $O_\lambda(X)$. Division by $N(X)\sim X\log X/(2\pi)$ gives a vanishing limit. By Weyl's criterion the $k$ fractional parts converge jointly in distribution to the uniform law on the unit cube. The interior transit interval has only two boundary points in each sampling coordinate. The limiting probability that at least one snapshot gives a radius below $R$ is exactly $1-(1-h/T)^k$. Its sharp lower bound over fixed clock-matched schedules is
+
+$$
+1-(1-H_*/T)^k .
+$$
+
+For $w=12/13,\ T=6L$, the two prime clocks $2,3$ give the lower bound $65/81$. This is a limiting zero-sampling frequency. Schedules chosen after seeing the sampling times are governed by the longest-gap criterion for fixed snapshots.
+
+<a id="mirror-arc-finite-prime-catalogue-worst-start"></a>
+
+**How many rows in an existing finite ordinate table detect the hardest-to-observe detour?** `MODEL` Use $w=12/13,\ T=6L$ from the [two-prime snapshot experiment](#mirror-arc-proper-time-prime-snapshot-probability). The shortest clock-matched transit interior occupies a fraction $b=5/9$ of the run. Optional endpoint waits realize any start $0\le s\le1-b$, and every longer interior contains an open interval of this length. Treat the film's 128 stored decimal ordinates as exact inputs and give each row equal weight. For row $g$ and prime $\ell$, put $u=\{g\log\ell/(2\pi)\}$. Count the row once if any of its selected phases lies in $(s,s+b)$. [Film ordinate data](https://github.com/the-omega-institute/trureturing-books/blob/04de747acc1348ccb08aad4183f7eea3c39d6960/books/omega-unification/films/two-quaternion-clocks/data/zeros.json)
+
+`ARGUED` Over all starts, prime $2$ alone hits at least $71$ rows, prime $3$ alone hits at least $70$, and using both hits at least $101$. All three bounds are attained. For prime $3$ choose $s=0$, and for the two other experiments choose $s=887/2000$. The worst-case two-clock frequency on this finite table is $101/128$. For actual zeros, the two-prime large-height worst-start frequency is $1-(4/9)^2=65/81$. Joint equidistribution gives convergence uniformly in the start by bounding each shifted window union from above and below on a finite grid and letting the mesh shrink.
+
+The integers can be reproduced by rational interval arithmetic. Enclose each $u$ outward on a $10^{-8}$ grid as $[l,r]$. In each row take the union of the open intervals $(r-b,l)$ for its selected primes. This is a set of starts guaranteed to hit. Count how many row sets cover each of $0,1-b$ and each interval endpoint between them, and take the minimum. Counts are constant between successive endpoints, and at an open-interval boundary the count is at most its value immediately to either side. At the given rational witness starts, count rows that could hit using the enlarged intervals $(l-b,r)$. The upper counts are also $71,70,101$.
+
+To enclose a phase, use $\log\ell=2\operatorname{atanh}z$ for $z=(\ell-1)/(\ell+1)$. Sum the first $36$ series terms with remainder bounded by $2z^{73}/[73(1-z^2)]$. For $\pi=16\arctan(1/5)-4\arctan(1/239)$, take the first $18$ alternating terms for each arctangent and bracket the remainder by the next term. Both endpoints of each phase quotient have the same integer part. Subtract it and round outward onto the grid. This computation certifies the stored decimals. A finite-height certificate for actual zeros additionally requires certified ordinate enclosures and a zero count.
+
+<a id="mirror-orthogonal-clock-matched-band-dwell"></a>
+
+**If snapshots only resolve positions well inside the endpoint circle, how long must a clock-matched detour be visible?** `MODEL` In the [clock-matched orthogonal-arc experiment](#mirror-orthogonal-equal-proper-time-hidden-gap) put $D=2L=\pi R$ and take laboratory duration $T\ge H_*$. Require $x(0)=Rp$ and $x(T)=Rq$. Each endpoint hold is optional and may have zero duration. All waiting counts toward $T$. Select the central band extending a distance $R\eta$ on either side of the detour waypoint, with $0<\eta<\pi/2$. Its length is $d=2R\eta$. The projected radius in the band is at most $R\sin\eta$, while the direct guide has projected radius $R$. A per-snapshot position error strictly below $R(1-\sin\eta)/2$ separates every in-band reading from a direct reading.
+
+`ARGUED` Let $h$ be the detour time in the band. Its minimum lies in $d/w\le h\le Td/D$. On this interval the remaining distance $D-d$ can be covered in the remaining time. At fixed $h$, concavity gives the largest possible detour proper time as
+
+$$
+P(h)=\sqrt{h^2-d^2}+\sqrt{(T-h)^2-(D-d)^2}.
+$$
+
+Cruise at $d/h$ in the band and at $(D-d)/(T-h)$ on both exterior legs to attain this value with zero detour waiting time. The direct route may choose its own waits. The direct route has minimum proper time $Q=T-aL$, with $a=(1-\sqrt{1-w^2})/w$. The detour maximum is at most $\sqrt{T^2-D^2}$, strictly below the direct maximum. Since the direct route can attain every intermediate proper time, a match at this $h$ exists exactly when $P(h)\ge Q$. As $h$ increases from $d/w$ to $Td/D$, the in-band speed falls and the exterior speed rises to the same overall mean. Differentiating $P$ gives strict increase up to the upper endpoint, where the derivative vanishes. Thus the minimum is $d/w$ if $P(d/w)\ge Q$. Otherwise it is the unique root of $P(h)=Q$ on this interval.
+
+For example, take $w=12/13,\ T=6L,\ \eta=\pi/4$. The two distances are both $L$ and $Q=16L/3$. Write $h=3L+x$. The squares of the two radicals in $P(h)=Q$ differ by $12Lx$. Using their sum and difference to eliminate them gives the smaller root
+
+$$
+h_{\min}=L\left(3-\frac83\sqrt{\frac8{17}}\right).
+$$
+
+It strictly exceeds the speed-cap bound $13L/12$. The extra dwell time is enforced by the equality of the two proper times.
