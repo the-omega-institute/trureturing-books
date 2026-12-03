@@ -122,9 +122,16 @@ Consequently, the single base count **$64$** simultaneously supports three compl
 | **Bilateral rotor gate split** | $64 = 32 + 32$ ($\frac{1}{2} + \frac{1}{2}$) | $\mathbf{L}_\alpha\overline{\mathbf{R}}_\beta \bmod 4$ & $\Psi + (-1)^m\Psi$ | $32$ bosonic lattice gates (even pass) $+$ $32$ fermionic spinor gates |
 | **Six-prime Pauli occupation** | $64 = 2^6 = \lvert\operatorname{SqFree}(30{,}030)\rvert$ | $\{c_p, c_p^\dagger\} = \mathbf{1},\; c_p^2 = 0$ ($p \in \mathcal{P}_3$) | Bars $p^2$ double occupancy across six gap-free prime slots |
 
-**Reading a Robin margin from the prototile (manual derivation).** Set all eight integer amplitudes to $1$, so that $\rho_{ij}(0)=1/8$. In the experiment's indexing convention, the address $d$ submitted by a frame selects row $1+\lfloor d/8\rfloor$ and column $1+(d\bmod8)$. Every selected population or coherence entry reads $1/8$. To read the [Robin margin of §22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold), retain the address history as in §30.8, starting at $h=1$ and writing $h\gets64h+d$ at each frame.
+**Which prototile reading retains the Robin margin? (Manual derivation.)** In the experiment, a frame submits a digit $d$ selecting row $1+\lfloor d/8\rfloor$ and column $1+(d\bmod8)$ of the density matrix. Start at the standard octant. Take the base-four word `111` on one path and `222` on the other, then take `000` on both. Interchanging the second and third coordinate axes carries one unoriented spherical triangle onto the other. The first digits $21=(010101)_2$ and $42=(101010)_2$ exchange the row and column indices, selecting $\rho_{36}(\eta)$ and $\rho_{63}(\eta)$. Integer-amplitude preparation and dephasing in this model give a real symmetric matrix. For any common preparation and any common $\eta$, the first-frame values therefore agree. Both second frames select $\rho_{11}(\eta)$.
 
-Consider two paths of two frames each. The first frame selects the base-four word `100` on one path and `200` on the other. Both then select `000`. Interchanging the second and third axes of the standard root cell carries one unoriented spherical triangle onto the other. Both final frames read $\rho_{11}(0)=1/8$. The first digits written were $16$ and $32$, however, so the final history integers are $64(64+16)=5120$ and $64(64+32)=6144$. From $5120=2^{10}\cdot5$ and $6144=2^{11}\cdot3$, the divisor ratio $D(n)=\sigma(n)/n$ increases by $D(6144)-D(5120)=171/640$. The Robin ruler increases by only $e^\gamma\ln(1+\ln(6/5)/\ln5120)<1/10$, since $e^\gamma<3$, $\ln(6/5)<1/5$, and $\ln5120>6$. Hence $R(6144)<R(5120)$. The two cells have the same unoriented shape and final quantum readout, while the Robin margin distinguishes their earlier corner labels.
+Now retain the history register of §30.8, starting at $h=1$ and writing $h\gets64h+d$ at each frame. The two paths give $5440=64(64+21)=2^6\cdot5\cdot17$ and $6784=64(64+42)=2^7\cdot53$. The divisor ratios of [§22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold) satisfy
+
+$$
+D(5440)=\frac{127}{64}\frac65\frac{18}{17}>\frac52,
+\qquad D(6784)=\frac{255}{128}\frac{54}{53}<\frac94.
+$$
+
+The Robin ruler $e^\gamma\ln\ln n$ also increases strictly with $n$, so $R(6784)-R(5440)>1/4$. The matrix-entry values agree at both frames, and the final cells have the same unoriented shape. The ordered corner labels retain the address information that distinguishes the two margins.
 
 Compare $720^\circ$ uninhibited bosonic fusion against $360^\circ$ fermionic Pauli exclusion across the Klein throat parity gate in the third preset card below:
 
