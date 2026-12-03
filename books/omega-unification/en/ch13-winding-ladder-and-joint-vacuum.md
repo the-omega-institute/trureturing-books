@@ -457,6 +457,16 @@ $$
 
 The unique minimizing multiplier is $k=\sqrt{B_2 A_4/(A_2 B_4)}\simeq2.10215$, below the lower endpoint required by the two windows. Restoring dimensions gives the positive fourth moment $\Lambda^4 J=s^4(A_4+k^4B_4)$, whose derivative in $d$ is nonzero everywhere. Taking an absolute value separately in each sector is a choice of model. [Field weights, second and fourth moments, and interval certificate for the multiplier](https://github.com/the-omega-institute/trureturing-experiments/blob/1922a9c010424eadf6b1ec7233be9fcb00911247/experiments/ch39-omega-research/replay/ch39-mass-scale-mixed-supertrace-stationarity.py#L31-L81)
 
+**A stationary point from competing second and fourth moments (hand derivation).** Use the same field table to set $P=\Lambda^2$ and $Q=\Lambda^4J$, and supply an external constant $\lambda>0$ with units of mass squared. At fixed $k$, completing the square gives
+
+$$
+Q-\lambda P=J(k^2)\left(P-\frac{\lambda}{2J(k^2)}\right)^2-\frac{\lambda^2}{4J(k^2)}.
+$$
+
+The minimum occurs at $P=\lambda/[2J(k^2)]$, so minimizing the resulting energy over $k$ amounts to minimizing $J$. In the independent squared scales $u=s^2$ and $v=k^2s^2$, the two terms are $A_4u^2-\lambda A_2u$ and $B_4v^2-\lambda B_2v$. Hence the unique global minimizer is $(u_*,v_*)=(\lambda A_2/(2A_4),\lambda B_2/(2B_4))$, with exact excess energy $A_4(u-u_*)^2+B_4(v-v_*)^2$. For example, use squared shapes $(1,2)$ in the odd sector and $(1,3)$ in the even sector, with unit weights. In dimensionless units, raising $\lambda$ from $5$ to $10$ changes the optimal squared scales from $(3/2,1)$ to $(3,2)$. Both have $k^2=2/3$. On the flagship field table, every common $\lambda$ likewise gives $k\simeq2.10215$, below the lower end of the two-window range. The external coefficient can select $d=(\bar M^2/u_*)^{1/4}$. If the same spectral anchor supplies $\lambda=c\Lambda^2$, the potential becomes $s^4(A_2+k^2B_2)^2[J(k^2)-c]$, returning to the stationarity conditions for a single homogeneous degree.
+
+With separate positive coefficients $\lambda_o,\lambda_e$ for the odd and even sectors, the same squares give $k_*/k_0=\sqrt{\lambda_e/\lambda_o}$, where $k_0$ is the multiplier for a common coefficient. If both logarithmic deviations from a common calibration $\lambda_0$ have magnitude at most $\eta$, the smallest budget that permits a specified multiplier $K$ is $|\log(K/k_0)|$. The deviations differ by at most $2\eta$, and $\lambda_o=\lambda_0k_0/K$, $\lambda_e=\lambda_0K/k_0$ attains the bound. Reaching even the necessary multiplier range for the flagship's two windows requires $\lambda_e/\lambda_o>203.34$. Specifying $d$ as well fixes the odd-sector coefficient.
+
 Even with a fixed external scale, an action that depends on the masses through these two moments faces a restriction on joint stationarity. Set $u=s^2,\ v=k^2u$. The readings are $P=A_2u+B_2v$ and $Q=A_4u^2+B_4v^2$. Let $t=B_2v/P$ be the even sector's share of the second moment, and set $a=A_4/A_2^2,\ b=B_4/B_2^2,\ t_0=a/(a+b)$. At fixed $P>0$, completing the square gives
 
 $$

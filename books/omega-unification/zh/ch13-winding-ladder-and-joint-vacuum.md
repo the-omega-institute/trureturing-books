@@ -457,6 +457,16 @@ $$
 
 唯一极小倍率为 $k=\sqrt{B_2 A_4/(A_2 B_4)}\simeq2.10215$，低于两窗要求的下端。若改取有量纲的四阶矩 $\Lambda^4J=s^4(A_4+k^4 B_4)>0$，则 $d$ 方向处处有斜率。这里分别对两组取绝对值是一项明确的模型选择。[场表、二阶与四阶矩及倍率的区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/1922a9c010424eadf6b1ec7233be9fcb00911247/experiments/ch39-omega-research/replay/ch39-mass-scale-mixed-supertrace-stationarity.py#L31-L81)
 
+**二阶与四阶矩竞争时的驻点（手工推导）。** 用同一场表取 $P=\Lambda^2$、$Q=\Lambda^4J$，并给定一个外部常量 $\lambda>0$，其量纲为质量平方。在势 $Q-\lambda P$ 中，固定 $k$ 并完成平方，得到
+
+$$
+Q-\lambda P=J(k^2)\left(P-\frac{\lambda}{2J(k^2)}\right)^2-\frac{\lambda^2}{4J(k^2)}.
+$$
+
+极小值出现在 $P=\lambda/[2J(k^2)]$，此时再最小化能量就等价于最小化 $J$。在独立的平方标尺 $u=s^2$ 和 $v=k^2s^2$ 上，两项分别为 $A_4u^2-\lambda A_2u$ 和 $B_4v^2-\lambda B_2v$。因此唯一全局极小点为 $(u_*,v_*)=(\lambda A_2/(2A_4),\lambda B_2/(2B_4))$，离开它的能差恰为 $A_4(u-u_*)^2+B_4(v-v_*)^2$。例如奇荷单位形状的平方取 $(1,2)$，偶荷取 $(1,3)$，权重全为一。无量纲单位下从 $\lambda=5$ 改到 $10$，最优平方标尺从 $(3/2,1)$ 变到 $(3,2)$。两次都有 $k^2=2/3$。同理，旗舰场表的任意共同 $\lambda$ 都给 $k\simeq2.10215$，仍低于两窗下端。这个外部系数可选定 $d=(\bar M^2/u_*)^{1/4}$。若系数由同一谱锚给成 $\lambda=c\Lambda^2$，全势变为 $s^4(A_2+k^2B_2)^2[J(k^2)-c]$，又回到单一齐次次数的驻定条件。
+
+若奇荷和偶荷各用正系数 $\lambda_o,\lambda_e$，同一配方给出 $k_*/k_0=\sqrt{\lambda_e/\lambda_o}$，其中 $k_0$ 为共同系数时的倍率。两系数相对同一标定值 $\lambda_0$ 的绝对对数偏差都至多为 $\eta$ 时，可达到指定倍率 $K$ 的最小 $\eta$ 恰为 $|\log(K/k_0)|$。两项偏差之差至多为 $2\eta$，取 $\lambda_o=\lambda_0k_0/K$、$\lambda_e=\lambda_0 K/k_0$ 达界。仅要达到旗舰两窗的必要倍率带，便须有 $\lambda_e/\lambda_o>203.34$。若还另行指定 $d$，奇荷系数也随之固定。
+
 即使引入固定外部标尺，只要作用通过这两个矩依赖于质量，联合驻定仍有一个可检验的限制。令 $u=s^2,\ v=k^2u$，两个读数为 $P=A_2u+B_2v$ 与 $Q=A_4u^2+B_4v^2$。设 $t=B_2v/P$ 为偶荷扇区在二阶矩中的份额，$a=A_4/A_2^2,\ b=B_4/B_2^2,\ t_0=a/(a+b)$。固定 $P>0$ 时配方得
 
 $$
