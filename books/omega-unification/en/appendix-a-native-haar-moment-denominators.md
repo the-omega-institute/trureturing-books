@@ -79,6 +79,20 @@ All $84$ differences are zero. For the original addresses, summing the squares o
 Start at $1$ and keep the original eight labels. Add the same rational unit spinors on both sides and require $p(a,b)=p(b,a)$. Can exactly two new labels reproduce the full sixth Haar moment tensor? If two are impossible, do three suffice?
 :::
 
+### A cubic pointer reading from native preparations {#ou-native-cubic-pointer-preparations}
+
+`MODEL / ARGUED` Mount a unit pointer on a Hurwitz frame. A cubic reading on its sphere of directions gives another measurement that can be prepared with the native gates. Observe the two three-dimensional frames. Native words can apply any of the twelve rotations in the tetrahedral group $T$ independently on each side. For a positive zero ordinate $\gamma$, put $\theta=2\arctan(1/(2\gamma))$. Repeat a single additional circuit that rotates each frame about its own calibrated axis. If both angles belong to $(0,2\theta]$, the reachable frame pairs have closure $SO(3)\times SO(3)$. On a side where the angle vanishes, the closure is exactly $T$. A tetrahedral rotation can take the axis of any small turn to a different line. Two such small turns about distinct axes generate a dense rotation group on that side, and a commutator with a one-sided native gate isolates its motion. [Small rotations, frame projections and the cubic sensor](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363209035)
+
+`MODEL / ARGUED / CERT` To measure the change, express a unit pointer $x$ in native coordinates and use the sensor $f(x)=x_1x_2x_3$. Every native gate preserves this reading. Distribute the input uniformly on the sphere and compare each reading before and after rotating that same input. Divide the root mean square of the difference by the root mean square of the initial reading. For an additional turn of angle $\theta$, the minimum change is $\tfrac43\sin(3\theta/2)$ about a body diagonal, and the maximum is $2\sin\theta$ about a coordinate axis. Expanding the three rotated coordinates in the inner product, sign symmetry cancels the terms having an odd power of any coordinate. The remaining six products of matrix entries give the two bounds. At the first positive zero the range is approximately $[0.14117142,0.14131867]$.
+
+`ARGUED / CERT` A finite set of initial directions can reproduce the spherical average exactly. Allow two independently mounted seed pointers and apply each of the twelve native rotations on one side with equal weight after each mounting. Let $a<b<c$ be the three roots of $t^3-t^2+t/5-1/105$. Give the seeds $(\sqrt a,\sqrt b,\sqrt c)$ and $(\sqrt b,\sqrt a,\sqrt c)$ equal weight. For a monomial of even total degree, the native sign changes give mean zero whenever a coordinate has odd exponent. Swapping the mountings supplies every permutation of the squared coordinates. Their sum is one, their pairwise products sum to $1/5$, and their product is $1/105$. The 24 directions therefore reproduce the even spherical moments of orders four and six exactly. A single seed allows only cyclic permutations of its squared coordinates. The signed product of their three pairwise differences stays fixed along its native orbit. Its spherical mean is zero, while the other two moment conditions force the squared coordinates to be distinct. Two seeds are necessary even for the normalized change in the cubic reading at a single actual zero angle when every rotation axis is tested. The preparation itself can be checked with fewer settings. First measure the initial mean square $M=\mathbb{E}[f(x)^2]$. If $M=0$, this moment already differs from the spherical sixth moment $1/105$. For a preparation invariant under native rotations with $M>0$, at the same zero angle use $e_1$, $(1,1,1)/\sqrt3$ and the opposite of the latter as directed axes. Agreement with the spherical mean in all three normalized squared responses certifies all even moments through degree six. The difference of the two diagonal readings detects the handedness of the coordinate ordering, and their sum gives an independent moment constraint. At the first positive zero, if each squared response has additive error at most $\varepsilon$, the error in the reconstructed reciprocal of the initial mean square can be as large as about $719832\varepsilon$. [Three calibration axes, error model and decoder](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363624243) · [Lower bound on native preparations and exact moment calculation](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363551993)
+
+<a id="ou-native-cubic-prime-averaging"></a>
+
+`ARGUED / CERT` Access to readings at higher zeros does not improve that local worst-case gain. At each positive zero, turn through the corresponding Cayley angle and allow absolute error at most $\varepsilon$ in each normalized squared response. Near the uniform preparation, estimating $1/M$ at the first zero with the three directed axes above attains the optimal gain $719831.8583\ldots$. The lower bound uses two different preparations that can produce the same noisy readings at every height and axis. For each height the unsigned axis coefficients are bounded by their coordinate-axis and body-diagonal values, and the ratios used in the lower bound increase with the Cayley angle. The first zero therefore controls the full labeled record.
+
+If each axis instead reports one mean across heights, give the zeros weights proportional to $(\gamma^2+1/4)^6/(\gamma^2+64)^7$, counting multiplicity and normalizing to total weight one. Positivity preserves the axis bounds, and the same three axes attain an error gain about $14.01458$ times larger. The frozen classical RH places the paired zeros at $1/2\pm i\gamma$. With $v_\gamma=(64+\gamma^2)^{-1}$, the weight cancels the Cayley denominators in the three axis coefficients. Both the averaged coefficients and the weight normalization then use only the seven sums $S_k=\sum_{\gamma>0}v_\gamma^k$ for $1\le k\le7$. The paired product for the completed function gives $S_k=-k[z^k]\log\xi(1/2+\sqrt{64-z})$. On $|z|=32$, the real part of $1/2+\sqrt{64-z}$ exceeds six, so the Euler series tail past prime powers $1024$ is bounded by $1/(5\cdot1024^5)$. Applying Cauchy's estimate to those seven coefficients and propagating their intervals gives the averaged gain $10088140.26\pm0.00544$. The prime-side calculation gives the error gain for estimating the reciprocal sixth moment $1/M$ of the preparation from the three pointer readings. [All-axis lower bound and finite prime-power calculation](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363987637)
+
 ## Haar moment denominators for equal-weight native gates
 
 The denominators of Haar moments constrain equal-weight preparations.
@@ -133,3 +147,206 @@ The reduced denominator has $2$-part $2^{r-1}$. Since this moment is a linear co
 Suppose an equal-weight list of $N$ entries integrates these polynomials exactly and its node matrices have entries in $\mathcal O_K[1/D]$ for a fixed number field $K$. Multiplying each Haar moment by $N$ gives an element of $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$, since clearing powers of $D$ leaves a rational algebraic integer, which is an integer. Hence $\prod_{p\nmid D}p^{v_p(H_B)}$ divides $N$. The count $N$ includes repetitions. For the unrounded rational native loops, take $D=5$.
 
 Return to the [native gate preparations](appendix-a-rational-orthogonal-gates.md#ou-s3-native-haar-moment-denominators).
+
+## Exact two-call risk with a coordinate reference axis {#ou-native-coordinate-reference-exact-risk}
+
+`MODEL / ARGUED` The tetrahedral and Haar laws have different full moments, yet the same discrimination experiment can have the same optimum. This section proves the exact identity in [two-call risk with a native coordinate reference axis](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-native-coordinate-reference-risk). Fix $u=-e_z$, a unit axis $v=(X,Y,Z)$, $\kappa=-Z$, and $w,a\ge0$ with $w^2+a^2=1$. The routes are $U=wI+\mathrm ia\sigma_u$ and $V=wI+\mathrm ia\sigma_v$. The hidden common frame is exactly uniform on the twelve tetrahedral rotations $T$, independent of the hypothesis and incoming memory, with no frame-correlated side information. Under each equal-prior hypothesis there is exactly one ordinary reference call and one ordinary test call, in a preselected order. Allow arbitrary ancillas, quantum memory and hypothesis-independent interposed CPTP processing retaining all outcomes; controlled routes, inverse routes and coherent call order are excluded.
+
+The subscript $H$ denotes the normalized Haar frame law in the same model. Write $D_T^*$ for the optimal output half trace distance, $R_T^*=(1-D_T^*)/2$ for the risk, and $p=1-(w^2+a^2\kappa)^2$. If
+
+$$
+\sqrt3\,a|XY|\le w(1-\kappa)=w(1+Z),
+$$
+
+then either preselected order satisfies
+
+$$
+D_T^*=D_H^*=p,\qquad R_T^*=R_H^*=\frac{(w^2-a^2Z)^2}{2}.
+$$
+
+This also holds when $wa=0$. The sufficient condition includes its equality boundary and holds for every unit $v$ throughout $0\le a\le1/2$. What follows is a finite-dimensional written argument: the route and readout resources are `MODEL`, and the mathematical conclusion is `ARGUED`.
+
+**The Choi difference and its four-dimensional blocks.** Order the output and input legs of the two calls as $(B_2,A_2,B_1,A_1)$. For a matrix $M$, use the unnormalized vector $\lvert M\rangle\!\rangle=\sum_{b,a}M_{ba}\lvert b,a\rangle$ and $J(M)=\lvert M\rangle\!\rangle\langle\!\langle M\rvert$. Put $\sigma_0=I$, $(\sigma_1,\sigma_2,\sigma_3)=(\sigma_x,\sigma_y,\sigma_z)$, and use the orthonormal basis
+
+$$
+\lvert ij\rangle=\frac{\lvert\sigma_i\rangle\!\rangle_{B_2A_2}\otimes
+\lvert\sigma_j\rangle\!\rangle_{B_1A_1}}2,
+\qquad 0\le i,j\le3.
+$$
+
+On a single Choi pair, abbreviate $\lvert i\rangle=\lvert\sigma_i\rangle\!\rangle/\sqrt2$. For reference-first order, put $r=Ru,t=Rv$, $U_r=wI+\mathrm ia\sigma_r$ and $V_t=wI+\mathrm ia\sigma_t$. The two process Choi matrices are $J_0=\mathbb E_T[J(U_r)\otimes J(U_r)]$ and $J_1=\mathbb E_T[J(V_t)\otimes J(U_r)]$. Define
+
+$$
+\begin{aligned}
+\lambda&=\frac{4w^2a^2(1-\kappa)}3,&
+\mu_x&=\frac{4a^4X^2}3,&\mu_y&=\frac{4a^4Y^2}3,\\
+\mu&=\mu_x+\mu_y,&\nu&=\frac{4wa^3XY}3,&
+p&=\frac{3\lambda}2+\frac{3\mu}4.
+\end{aligned}
+$$
+
+The last identity uses $X^2+Y^2=1-\kappa^2$ and $w^2+a^2=1$: namely, $p=2w^2a^2(1-\kappa)+a^4(1-\kappa^2)$. Every cyclic sum below runs over $(i,j,k)=(1,2,3),(2,3,1),(3,1,2)$. The complete list of potentially nonzero entries of $\Delta J=J_1-J_0$ is
+
+$$
+\begin{aligned}
+(\Delta J)_{00,ii}&=(\Delta J)_{ii,00}=\lambda,\\
+(\Delta J)_{i0,0i}&=(\Delta J)_{0i,i0}=-\lambda,\\
+(\Delta J)_{ii,ii}&=-\mu,\\
+(\Delta J)_{ji,ji}&=\mu_x,\qquad (\Delta J)_{ki,ki}=\mu_y,\\
+(\Delta J)_{i0,jk}&=(\Delta J)_{i0,kj}=\mathrm i\nu,\\
+(\Delta J)_{jk,i0}&=(\Delta J)_{kj,i0}=-\mathrm i\nu.
+\end{aligned}
+$$
+
+These entries can be recomputed directly from the source section's conditional moments: each $r=\epsilon e_i$ has weight $1/6$; conditional on it, $t_i=\kappa\epsilon$, both transverse means vanish, and $t_j^2=X^2,t_k^2=Y^2,t_jt_k=-\epsilon XY$. Substitute $\lvert U_r\rangle\!\rangle=\sqrt2(w\lvert0\rangle+\mathrm ia\sum_i r_i\lvert i\rangle)$ and the corresponding expression for $V_t$ into the two product Choi matrices and average to obtain the listed coefficients. The matrix splits into $\{00,11,22,33\}$ and three $\{i0,0i,jk,kj\}$ blocks, each four-dimensional.
+
+**Two positive semidefinite factorizations.** First assume $\lambda>0$. Define vectors and projectors by
+
+$$
+\begin{aligned}
+\lvert d\rangle&=\sum_i\lvert ii\rangle,&
+\lvert D_i\rangle&=\lvert jk\rangle+\lvert kj\rangle,&
+\lvert q_i^\pm\rangle&=\lvert i0\rangle\pm\lvert0i\rangle,\\
+P_d&=\sum_i\lvert ii\rangle\langle ii\rvert-\frac{\lvert d\rangle\langle d\rvert}3,&
+P_s&=\frac12\sum_i\lvert D_i\rangle\langle D_i\rvert,&
+h&=\frac{2\nu^2}{\lambda}.
+\end{aligned}
+$$
+
+Let $Z_0$ be diagonal, with the following complete list of potentially nonzero entries:
+
+$$
+\begin{aligned}
+(Z_0)_{00,00}&=3\lambda,&(Z_0)_{ii,ii}&=\lambda+\mu,\\
+(Z_0)_{i0,i0}&=(Z_0)_{0i,0i}=\lambda,\\
+(Z_0)_{ji,ji}&=\mu_x,&(Z_0)_{ki,ki}&=\mu_y.
+\end{aligned}
+$$
+
+Set
+
+$$
+\begin{aligned}
+Z_c&=-\mathrm i\nu\sum_i\lvert0i\rangle\langle D_i\rvert
++\mathrm i\nu\sum_i\lvert D_i\rangle\langle0i\rvert,\\
+Z_{\mathrm{dual}}&=Z_0-\lambda P_d+hP_s+Z_c.
+\end{aligned}
+$$
+
+The physical coordinate $Z=v_z$ is a real number; $Z_0,Z_c,Z_{\mathrm{dual}}$ are certificate operators. Writing $\lvert x\rangle\langle x\rvert$ for the outer product of a vector that need not be normalized, direct expansion gives
+
+$$
+\begin{aligned}
+Z_{\mathrm{dual}}-\Delta J
+={}&\frac\lambda3(3\lvert00\rangle-\lvert d\rangle)(3\langle00\rvert-\langle d\rvert)
++2\mu\sum_i\lvert ii\rangle\langle ii\rvert\\
+&+\lambda\sum_i\left(\lvert q_i^+\rangle+\frac{\mathrm i\nu}{\lambda}\lvert D_i\rangle\right)
+\left(\langle q_i^+\rvert-\frac{\mathrm i\nu}{\lambda}\langle D_i\rvert\right),\\
+Z_{\mathrm{dual}}+\Delta J
+={}&\frac\lambda3(3\lvert00\rangle+\lvert d\rangle)(3\langle00\rvert+\langle d\rvert)\\
+&+2\sum_{\mathrm{cyc}}\left(\mu_x\lvert ji\rangle\langle ji\rvert+\mu_y\lvert ki\rangle\langle ki\rvert\right)\\
+&+\lambda\sum_i\left(\lvert q_i^-\rangle-\frac{\mathrm i\nu}{\lambda}\lvert D_i\rangle\right)
+\left(\langle q_i^-\rvert+\frac{\mathrm i\nu}{\lambda}\langle D_i\rvert\right).
+\end{aligned}
+$$
+
+Every outer-product coefficient is nonnegative, so $Z_{\mathrm{dual}}\ge\pm\Delta J$. This step does not yet require the small-angle condition.
+
+**Checking the partial trace in groups.** Apply a Pauli-$y$ change of basis on both input legs: put $\mathsf Y=I_{B_2}\otimes(\sigma_y)_{A_2}\otimes I_{B_1}\otimes(\sigma_y)_{A_1}$, and use a tilde for conjugation by $\mathsf Y$. On the remaining factors $(A_2,B_1,A_1)$, define
+
+$$
+\begin{aligned}
+A&=\sum_i\sigma_i\otimes\sigma_i\otimes I,\\
+B&=\sum_i\sigma_i\otimes I\otimes\sigma_i,\\
+D&=\sum_i I\otimes\sigma_i\otimes\sigma_i.
+\end{aligned}
+$$
+
+Using $\sigma_y\sigma_i^{\mathsf T}\sigma_y=-\sigma_i$ for $i=1,2,3$, together with
+
+$$
+\operatorname{Tr}_{B}\!\left(\frac{\lvert\sigma_i\rangle\!\rangle
+\langle\!\langle\sigma_j\rvert}{2}\right)
+=\frac{(\sigma_j\sigma_i)^{\mathsf T}}2,
+$$
+
+one can check the table by multiplying Pauli matrices term by term. Each row gives its contribution to the coefficients of $\operatorname{Tr}_{B_2}\widetilde Z_{\mathrm{dual}}$; $I$ is the eight-dimensional identity.
+
+| Certificate part | $I$ | $A$ | $B$ | $D$ |
+| --- | ---: | ---: | ---: | ---: |
+| $Z_0$ | $p$ | $0$ | $0$ | $\mu/4-\lambda/2$ |
+| $-\lambda P_d$ | $-\lambda/4$ | $-\lambda/12$ | $-\lambda/12$ | $-\lambda/12$ |
+| $hP_s$ | $3h/8$ | $h/8$ | $h/8$ | $h/8$ |
+| $Z_c$ | $0$ | $0$ | $0$ | $0$ |
+
+For each outer product, first apply the identity to its first Choi pair and then make the Pauli-$y$ changes on both input legs to obtain the corresponding row. Let $S$ be the unitary swapping the two Choi pairs. Test-first order uses $S\Delta J S^\dagger$ and $SZ_{\mathrm{dual}}S^\dagger$. Applying the same operations separately to the four swapped parts gives exactly the same table. Thus both call orders have the exact partial trace
+
+$$
+\begin{aligned}
+N&=pI+\left(\frac\mu4-\frac\lambda2\right)D+e(3I+A+B+D),\\
+e&=-\frac\lambda{12}+\frac{\nu^2}{4\lambda}.
+\end{aligned}
+$$
+
+The operator $3I+A+B+D$ is positive. Explicitly, Pauli multiplication gives $A^2=3I-2A$, likewise for $B,D$, and $AB+BA=2D$, $AD+DA=2B$, $BD+DB=2A$. Hence $H=A+B+D$ satisfies $H^2=9I$, so $P=(3I+H)/6$ is self-adjoint and $P^2=P$. It is the fully symmetric total-spin-$3/2$ projector for three spin-$1/2$ systems: $\mathbf S_{\mathrm{tot}}^2=9I/4+H/2$ equals $15/4$ on its range and $3/4$ on its orthogonal complement. In particular, $3I+H=6P\ge0$.
+
+**Deriving normalization and the bound from a physical strategy.** Purify the preparation as $\psi_{a_1,m}$ and retain every output of an intermediate Stinespring isometry $V_{a_2,n;b_1,m}$. Here $m$ denotes memory before the first call, and $n$ includes the intermediate environment and every record. Define the linear map from the sixteen-dimensional Choi space to the final joint output by
+
+$$
+L\lvert b_2,a_2,b_1,a_1\rangle
+=\lvert b_2\rangle\otimes\sum_{m,n}
+V_{a_2,n;b_1,m}\psi_{a_1,m}\lvert n\rangle.
+$$
+
+For any product Choi vector $\lvert U_2\rangle\!\rangle\otimes\lvert U_1\rangle\!\rangle$, its image under $L$ is exactly the joint pure state obtained by applying $U_1,V,U_2$ in sequence. The averaged hypothesis difference is therefore $L\Delta J L^\dagger$. Put $W=L^\dagger L$. Orthogonality of the $b_2$ outputs and the isometry property of $V$ give
+
+$$
+\begin{aligned}
+W&=I_{B_2}\otimes\Xi,\qquad \Xi\ge0,\\
+\operatorname{Tr}_{A_2}\Xi&=I_{B_1}\otimes\rho_{A_1}^{\mathsf T},
+\qquad \operatorname{Tr}\rho_{A_1}=1.
+\end{aligned}
+$$
+
+Here $\rho_{a,a'}=\sum_m\psi_{a,m}\overline{\psi_{a',m}}$. For example, tracing the entries of $\Xi$ over $A_2$ uses $\sum_{a_2,n}\overline{V_{a_2,n;b_1,m}}V_{a_2,n;b'_1,m'}=\delta_{b_1b'_1}\delta_{mm'}$, giving precisely the displayed transpose. The Pauli-$y$ input change replaces $L$ by $L\mathsf Y^\dagger$ without changing the output. It conjugates the density matrix on the constraint's right-hand side to $\sigma_y\rho^{\mathsf T}\sigma_y$, preserving the normalization form. Use the transformed $L,W,\Xi$ below. It follows that
+
+$$
+\operatorname{Tr}\Xi=2,\qquad
+\operatorname{Tr}(\Xi D)=0.
+$$
+
+For the second identity, trace out $A_2$ and use the zero trace of each $\sigma_i$. If $\nu^2\le\lambda^2/3$, then $e\le0$, and $\Xi\ge0$ together with $3I+A+B+D\ge0$ yields
+
+$$
+\operatorname{Tr}(W\widetilde Z_{\mathrm{dual}})
+=\operatorname{Tr}(\Xi N)\le2p.
+$$
+
+The positive factorizations also give $L\widetilde Z_{\mathrm{dual}}L^\dagger\ge\pm L\widetilde{\Delta J}L^\dagger$. In general, if $K\ge\pm H$ with $H$ self-adjoint, tracing on the positive and negative spectral subspaces of $H$ gives $\|H\|_1\le\operatorname{Tr}K$; $K\ge0$ ensures that the remaining kernel cannot reduce the right-hand side. Thus
+
+$$
+\frac12\|L\widetilde{\Delta J}L^\dagger\|_1
+\le\frac12\operatorname{Tr}(W\widetilde Z_{\mathrm{dual}})\le p.
+$$
+
+Discarding intermediate environment or memory can only contract trace distance. Every interposed instrument and its feedback can be purified in this way while retaining its records, so the bound covers all allowed strategies. Swapping the Choi pairs and using the same partial-trace table covers the other order.
+
+**Attainment, boundaries and the source branch.** The [ordinary two-call singlet comparison](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-shared-frame-ordinary-pair) has $\langle\Psi^-\rvert(U_r\otimes V_t)\lvert\Psi^-\rangle=w^2+a^2\kappa$ at every frame. The nonsinglet probability is zero when both calls are $U_r$ and is $p$ when the test is $V_t$. This binary measurement already gives half trace distance at least $p$ and can be executed in either order. Combining it with the upper bound proves the native value; the cited ordinary two-call argument supplies the Haar value.
+
+For $\lambda>0$, $\nu/\lambda=aXY/[w(1-\kappa)]$, so canceling positive factors shows that $\nu^2\le\lambda^2/3$ is exactly the opening sufficient condition. On its equality boundary $e=0$, so the proof still applies. If $\lambda=0$, then $a=0$, $w=0$ or $\kappa=1$; the last case has $X=Y=0$. In each case the source section's interval $p\le D_T^*\le p+2wa^3|XY|$, which needs no dual condition, gives equality directly without using the certificate containing $1/\lambda$. Also,
+
+$$
+2|XY|\le X^2+Y^2=1-\kappa^2,
+\qquad 1+\kappa\le2,
+$$
+
+so $\sqrt3\,a\le w$, equivalently $a\le1/2$, implies $\sqrt3\,a|XY|\le w(1-\kappa)$; $\kappa=1$ was handled directly. This range allows a nonzero transverse cubic term. At general larger angles, the condition is sufficient and supplies no full classification of the optimum outside it.
+
+For the [actual matched waist branch calibrated by classical RH and Cayley](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative), use the [fixed source mounting calculation](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-native-equivalent-marginals): $u=-e_z$ holds exactly, $g=\gamma^{-2}$, $a=(\sqrt2/384)g^2+O(g^3)$, $X/g\to-\sqrt2/24$, $Y\to1$ and $Z=O(g)$. Thus $a\le1/2$ at every sufficiently large source zero height, giving
+
+$$
+R_T^*(\gamma)=R_H^*(\gamma)
+=\frac12-\frac{\gamma^{-8}}{73728}+O(\gamma^{-10}).
+$$
+
+The leading term follows from $p=2a^2(1-\kappa)+O(a^4)$ and $\kappa=O(g)$. The source section's $O(\gamma^{-14})$ risk interval remains available without the dual condition; at these sufficiently large heights, exact zero risk gap supersedes it. The available asymptotic remainders give no explicit numerical height threshold. The frozen classical-RH input and the physical route calibration retain their respective evidence status.

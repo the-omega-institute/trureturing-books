@@ -111,7 +111,31 @@ $$
 
 这一方案的偏移误差界必须依赖 $\mu$。把两个偏移固定在零和 $10^{-10}$。对每个 $0<\mu\le1/64$，都有两张严格正的概率表，三个边缘均匀且相同，最高率格的质量在两表中都等于 $\mu$。55 个模型均值差均至多为固定偏移差的 $128\mu$ 倍。最高率格质量为零时，两个早期均值均为零，其余条件可通过保持边缘的扰动来匹配。把两表分别与同一均匀表混合，最高率格质量升至 $\mu$，读数之差只来自共同的均匀分量。 [小质量反例](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.small_top_mass_delay_ambiguity) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/Blueprint/D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.md)
 
-这些界适用于给定命令下模型总体均值的确定性误差。有限试验的抽样分析和其他命令方案的保证仍待研究。
+**最高率格为空时的稳定恢复。** 把 64 个钟率 $s_i$ 从大到小排列，记 $t_i=\log 2/s_i$ 和 $b=10^{-10}$。在每个率的跃迁之后安排两个命令 $t_i+2b$ 和 $t_i+3b$。当 $|\Delta|\le b$，两个实际时刻都在 $t_i+b$ 与 $t_i+4b$ 之间。各率可写成分母为 19456、分子互异的分数，且钟率至多为一，所以相邻跃迁至少相隔 $\log 2/19456>4b$。这两个命令恰好激活截至第 $i$ 个率的各格。最低钟率大于 $0.74$，因此最晚的实际时刻也小于 $1<\log 3$。
+
+记 $A_j^\pm=p_j e^{\pm s_j\Delta}$。拆开双曲正弦后，第 $i$ 个率处的两个读数是这些振幅的线性组合。扣除前面各率的振幅后，留下的两个方程的行列式与 $e^{s_i b}-e^{-s_i b}>0$ 成正比。这个固定分块三角矩阵的逆控制所有振幅误差。任一概率表中总有一格满足 $p_j\ge1/64$。在这一格，利用指数函数在允许偏移区间内斜率有正的下界，由正负两项振幅得到统一的偏移误差界。控制偏移后，由正指数振幅约束每格的质量误差。
+
+对这 128 个命令，存在只依赖钟率和 $b$ 的有限常数 $C$。若两张候选概率表的偏移绝对值都不超过 $b$，且两者在每个命令下的均值都相差至多 $\eta$，则 $|\Delta-\Delta'|$ 和 $\max_j|p_j-p'_j|$ 都不超过 $C\eta$。两表的边缘可以不同，任意格都可以为零。数学上的估计还允许两表含负数，只需第一张表的各项之和为一。这里仍读取同一制备中扣除校准背景的总体均值，三段共用的零点纵标与完整的钟率三元组独立。下面的自适应策略减少了所需命令数。 [联合稳定性](lean:D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability.three_clock_uniform_stability) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/5248a0acf8a75fe41db19b14917971dac22f1322/Blueprint/D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability.md)
+
+**首素数窗口内最少需要 64 次精确读数。** 仍用已排序的 64 个率、激活时刻 $t_i=\log 2/s_i$ 和偏移上界 $b=10^{-10}$。联合表可以有零格，边缘可以未知。依次发出 $t_i+2b$，直到出现正读数。此时 $i$ 就是第一个质量为正的格，因为前面的格都已判为零，而后来各率还未激活。
+
+若第一个正格在末格之前，就在同一激活区补读一次 $t_i+3b$。展开双曲正弦，两次读数给出关于这一格正负指数振幅的两个线性方程。解出振幅后，取两者的比值即可确定共同偏移。之后每个激活区再读一次，扣除前面各格的贡献后求出当前质量，到倒数第二格为止。末格由总质量为一补齐，省下的一个命令正好用于首个正格的补读。若前 63 个读数全为零，末格的质量为一。末格的单次读数随偏移严格递增，直接确定偏移。
+
+每个有效时刻都严格晚于对应的激活，且至多为 $0.94+4b<\log 3$。由于各率至多为一，激活时刻不早于 $\log2$。因此所有命令在整个偏移区间内都落在首素数窗口。少于 64 次时，即使后续命令可依赖此前的精确读数，在每个严格正表和允许偏移所成的参数对附近，也有任意近的异解产生相同轨迹。表或偏移至少有一项改变。这一预算使用精确总体均值，分支依赖零与正的判别。带误差读数下的最少命令数，以及估计总体均值所需的试验次数，仍待确定。 [窗口内上界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.exists_three_clock_scan) · [自适应下界](lean:D5/S3/Geometry/ProbabilityTransport/AdaptiveOffsetBudget.adaptive_transcript_collision) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/64592e98803f0b5f02132d0342ff2a54d3bfc7b0/Blueprint/D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.md)
+
+**带误差读数也只需 64 次自适应命令。** 沿用激活时刻和窗口内的成对命令。把正读数测试改为逐级增大的正阈值。前 63 个层级中，首次跨过阈值时在该层级补读一次。随后每层读一次，读到倒数第二格。若前 63 个层级均未跨阈值，则每层读一次，包括末格。
+
+给定实际观测序列，后续命令由已经观测到的前缀决定。若两组候选的真均值在这些命令处都距观测值至多 $\eta$，它们的均值彼此相差至多 $2\eta$。记首阈值为 $c>0$。当 $4\eta<c$ 时，未跨阈值的单读数通过对角项的正下界控制前缀质量。前缀三角估计把误差界写成与 $\eta$ 及「前缀质量乘偏移差」成正比的两项。阈值按几何比例增大，保证跨过阈值的格足以通过双读行列式吸收第二项。若一直读到末格，前面的总质量至多四分之一。归一化控制两张表的末格质量差，末格单读的正斜率控制偏移。对于 $4\eta\ge c$，参数域的直径给出同形的误差界。
+
+因此，一个与 $\eta$ 无关的确定性策略和一个有限常数 $C$，使共用同一带误差轨迹的两组候选满足 $|\Delta-\Delta'|\le C\eta$ 及 $\max_j|p_j-p'_j|\le C\eta$。这涵盖零格、未知边缘和偏移端点。所有命令仍在首素数窗口内。取 $\eta=0$，前面的精确读数下界排除少于 64 次的策略。固定命令的最小预算、估计各均值的试验数和相应置信度仍待确定。 [稳定恢复定理](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.exists_noisy_scan) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/dca028d47383d2a6a22ad0d5be1d3c0a262dd6a2/Blueprint/D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.md)
+
+**抽象截断双曲正弦模型最少需要多少次读数？** 对任意有限组 $n$ 个互异的正钟率 $s_i$ 和给定的偏移上界 $b$，在抽象的 $F$ 公式中，取足够晚的 $T$，用 $0\le j<n$ 的 $n$ 个命令 $T+j$ 即可同时稳定恢复表和偏移。两张表的总和均为一，允许零格，比较表还可以含负数。若第一张表非负、两偏移的绝对值至多为 $b$，且最大的均值差为 $\eta$，则偏移差及每格的误差都至多为 $C\eta$，其中 $C$ 取决于所选命令和偏移上界。
+
+晚时刻的各钟率均已激活。记 $A_i^\pm=p_i e^{\pm s_i\Delta}$、$V^\pm_{ji}=e^{\pm j s_i}$、$D_T=\operatorname{diag}(e^{-Ts_i})$。用 $(4/J)D_T(V^+)^{-1}$ 乘均值向量，得到 $A^+-4D_T(V^+)^{-1}V^-D_T A^-$。各正钟率互异，保证 $V^+$ 可逆。对正指数振幅，在比较偏移处计算 $\sum_i A_i^+e^{-s_i\Delta'}-1$，各项同号，因而在允许区间内有一个与 $|\Delta-\Delta'|$ 成正比的下界。控制偏移后即可控制逐格误差。负指数振幅对偏移和单格质量满足 Lipschitz 界，乘矩阵后的贡献随 $e^{-2T\min_i s_i}$ 衰减。选取足够晚的 $T$，就能将这一项吸收到误差估计中。
+
+当 $b>0$ 且 $n\ge1$ 时，同时辨认严格正的归一化表和共同偏移，最少需要 $n$ 次精确总体均值。上面的固定命令给出上界。为证下界，从任意严格正表和任意允许的偏移出发，记录确定性策略实际选择的 $m<n$ 个命令。取这些命令的系数行，再加一行全为一来约束总质量，必要时补零行得到方阵。只要存在补入的零行，方阵必定奇异，证明不需用到系数关于偏移的连续性。如果方阵在起始偏移处奇异，沿非零核方向小幅改变质量。如果方阵可逆，在允许区间内取任意近的不同偏移，用该处的逆矩阵解出具有相同读数和总质量的表。系数对偏移连续，新的表可保持严格为正并任意逼近原表。两种构造都保持精确读数一致：只要前面的读数相同，策略就会选同一命令，矩阵对应的行便保证下一读数也相同。偏移区间端点可向区间内部移动。这里各格质量只受总和为一的约束。 [自适应下界](lean:D5/S3/Geometry/ProbabilityTransport/AdaptiveOffsetBudget.adaptive_transcript_collision) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/acd1d41ff97e6db4eadb2fb208529f07658eee83/Blueprint/D5/S3/Geometry/ProbabilityTransport/AdaptiveOffsetBudget.md)
+
+上界适用于这些命令下抽象公式的总体均值。当钟率至少有两个时，物理首素数窗口的长度为 $\log 3-\log 2<1$，容不下两个相距一个单位的命令。窗口内的最少精确读数由前述自适应策略达到。 [Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.exists_late_uniform_stable_schedule) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c/Blueprint/D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.md)
 
 <a id="jump-native-clock-crossing-bound"></a>
 
