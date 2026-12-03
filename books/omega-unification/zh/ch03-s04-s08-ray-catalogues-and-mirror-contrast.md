@@ -926,6 +926,25 @@ $$
 
 取两个底面方位 $(\cos h,\sin h)=(3,4)/5$ 和 $(5,12)/13$，分别调节高度至同一总用时。两路的暗端口概率依次为 $\varepsilon/6+O(\varepsilon^2)$ 和 $2\varepsilon/15+O(\varepsilon^2)$。它们之间的差为 $\varepsilon/30+O(\varepsilon^2)$。若总用时已知，每次概率读数的绝对误差至多为 $\eta$，两种预测区间互不相交当且仅当 $2\eta<|P_1-P_2|$。这两条路线的底面方位相隔一个固定角度，辨认它们所容许的概率误差却随多出的角长趋于零。
 
+<a id="mirror-arc-octant-clock-error-one-ninth"></a>
+
+**若时钟只报一个误差区间，干涉仪还能认出底面方位吗？** `MODEL` 在[两个固定底面方位的实验](#mirror-arc-octant-small-excess-fringe)中，读出的额外角长为 $e>0$，真实额外角长 $\varepsilon$ 可在 $[(1-\delta)e,(1+\delta)e]$ 内取值，其中 $0\le\delta<1$。这是相对于超出直达弧的角长的误差。对两个候选方位分别允许区间内的任意真实用时。先假定能精确读出暗端口概率。
+
+`ARGUED` 令 $H=\sin\varepsilon$、$v=\sin(2h)$、$s=\cos h+\sin h$。给定真实用时和底面方位，所需离面高度满足精确公式
+
+$$
+z^2=\frac{H(H+v)}{1+Hv}.
+$$
+
+事实上，$-\cos(a+b)=\sqrt{(1-x^2)(1-y^2)}-xy=H$，两边移项平方得 $z^2=H^2+2Hxy$，而 $2xy=(1-z^2)v$。于是 $z^2=v\varepsilon+(1-v^2)\varepsilon^2+O_h(\varepsilon^3)$。代入精确概率 $P=z^2/[(1+s\sqrt{1-z^2})^2+z^2]$ 可得
+
+$$
+P_h(\varepsilon)=\frac{s-1}{s+1}\varepsilon+
+\frac{-s^3+3s-1}{(s+1)^2}\varepsilon^2+O_h(\varepsilon^3).
+$$
+
+两方位 $(3,4)/5$ 和 $(5,12)/13$ 的一阶系数依次为 $1/6,2/15$，二阶系数为 $19/240,503/3900$。两条概率曲线在零附近都严格递增。故当 $e$ 充分小时，两预测区间之间的有符号间隔是 $P_1((1-\delta)e)-P_2((1+\delta)e)=(1-9\delta)e/30+O(e^2)$；正值表示可分，负值表示有重叠。在 $\delta=1/9$ 时一阶项消失，二阶项为 $-509e^2/5265$，仍有重叠。因此对固定的 $\delta$，在所有充分小的正 $e$ 上，精确概率读数能保证辨认方位的充要条件是 $\delta<1/9$。若概率本身还有绝对误差 $\eta$，应从该有符号间隔再减去 $2\eta$，才得到实测区间之间的间隔。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

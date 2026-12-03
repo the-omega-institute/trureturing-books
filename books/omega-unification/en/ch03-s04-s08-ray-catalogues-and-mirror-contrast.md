@@ -924,6 +924,25 @@ $$
 
 Use the two floor directions $(\cos h,\sin h)=(3,4)/5$ and $(5,12)/13$, adjusting their heights to match the elapsed time. The dark-port probabilities are $\varepsilon/6+O(\varepsilon^2)$ and $2\varepsilon/15+O(\varepsilon^2)$ respectively. Their difference is $\varepsilon/30+O(\varepsilon^2)$. If time is known and the absolute error of a probability reading is at most $\eta$, the two prediction intervals are disjoint exactly when $2\eta<|P_1-P_2|$. The floor directions stay a fixed angle apart while the admissible readout error tends to zero with the excess length.
 
+<a id="mirror-arc-octant-clock-error-one-ninth"></a>
+
+**Can an interferometer identify the floor direction if the clock reports an interval?** `MODEL` In the [two-direction experiment](#mirror-arc-octant-small-excess-fringe), the indicated excess angle is $e>0$, while the true excess $\varepsilon$ can lie in $[(1-\delta)e,(1+\delta)e]$ with $0\le\delta<1$. The relative timing tolerance refers to the excess above the direct arc. Each candidate may fit any true elapsed time in the reported interval. First suppose the dark-port probability can be read exactly.
+
+`ARGUED` Write $H=\sin\varepsilon$, $v=\sin(2h)$ and $s=\cos h+\sin h$. Given the true duration and floor direction, the required height satisfies the exact formula
+
+$$
+z^2=\frac{H(H+v)}{1+Hv}.
+$$
+
+Indeed, $-\cos(a+b)=\sqrt{(1-x^2)(1-y^2)}-xy=H$. Rearranging and squaring gives $z^2=H^2+2Hxy$, while $2xy=(1-z^2)v$. Hence $z^2=v\varepsilon+(1-v^2)\varepsilon^2+O_h(\varepsilon^3)$. Substituting into the exact probability $P=z^2/[(1+s\sqrt{1-z^2})^2+z^2]$ gives
+
+$$
+P_h(\varepsilon)=\frac{s-1}{s+1}\varepsilon+
+\frac{-s^3+3s-1}{(s+1)^2}\varepsilon^2+O_h(\varepsilon^3).
+$$
+
+The two directions $(3,4)/5$ and $(5,12)/13$ have first coefficients $1/6,2/15$ and second coefficients $19/240,503/3900$ respectively. Both probability curves are strictly increasing near zero. For sufficiently small $e$, the signed gap between prediction intervals is $P_1((1-\delta)e)-P_2((1+\delta)e)=(1-9\delta)e/30+O(e^2)$. Positive values give separation and negative values give overlap. At $\delta=1/9$ the first-order term vanishes and the second-order term is $-509e^2/5265$, giving overlap. Thus for fixed $\delta$, an exact probability measurement guarantees identification for all sufficiently small positive $e$ precisely when $\delta<1/9$. If the probability measurement has absolute error at most $\eta$, subtract a further $2\eta$ from the signed gap to obtain the gap between measured intervals.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
