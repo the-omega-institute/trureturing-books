@@ -751,3 +751,20 @@ python3 books/omega-unification/replay/waist-three-six-cover-prime-sweep.py <cer
 python3 books/omega-unification/replay/waist-three-six-cover-geometric-reduction.py --target 4 --sign -1 --checkpoint-dir <minor-directory>
 python3 books/omega-unification/replay/waist-three-six-cover-large-primes.py <minor-directory> <result.json> --target 4 --sign -1 --require-all
 ~~~
+
+#### 外侧 Kummer 控制的二进平方类 {#ou-waist-three-six-dyadic-twist}
+
+对于两个固定长边在前的目标，任何有理六边匹配的外侧扭曲参数 $d,e$ 的无平方因子代表均为奇数。如果唯一的偶余弦在第 $5$ 边，则 $e$ 的二进平方类属于 $\{1,7\}$，也就是 $e\equiv\pm1\pmod8$。此约束适用于任意有理高度以及已经认证的两种中间符号。
+
+前面的标架和相位比较将唯一的偶余弦放在第 $3$ 或第 $5$ 边，因此外侧余弦均为奇数。外侧 Cayley 控制 $t$ 的有向随动标架圆满足
+$$
+\frac{t-1}{t+1}=-\frac{C(t)}{1+S(t)},\qquad
+C(t)=\frac{1-t^2}{1+t^2},\quad S(t)=\frac{2t}{1+t^2}.
+$$
+余弦为奇数时，本原 Cayley 坐标的分子与分母奇偶相反，正弦被四整除。因此该商是二进单位，其平方类由模八读数决定。该商与相应扭曲参数的乘积为平方，所以两者属于同一平方类。末端半角变号会将商取逆，其平方类相同。
+
+精确复算在两个半词中同时保留外侧商的模八读数、标架、相位、复位量和有符号比较量 $2J$。偶余弦在第 $3$ 边时，留下的剩余类词包含全部十六种单位平方类配对。在第 $5$ 边时，两项目标留下的配对恰为 $\{1,3,5,7\}\times\{1,7\}$。这些排除由完整不变量的有限剩余类比较给出。
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-dyadic-twist.py
+~~~
