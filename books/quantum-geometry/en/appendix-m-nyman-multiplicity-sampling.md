@@ -278,7 +278,26 @@ $$
 2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
 $$
 
-For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. Using this coefficient at a moving zero requires an additional estimate for the changing evaluation depth at scale $N$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+
+**Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
+$$
+G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
+D_a=2a^{-m}+ma^{-m-1},\qquad
+H_a(s)=\frac{G_a(s)-G_a(0)+sD_a}{s^2}\quad(s>0).
+$$
+Here $D_a=-G'_a(0)$. Substituting $G_a(u^2)=G_a(0)-u^2D_a+u^4H_a(u^2)$ into $I_\varepsilon(x)$, the half-line integrals of $A$ and $u^2A$ remove the first two terms exactly. This gives
+$$
+\frac{NI_\varepsilon(x)-2(1-x)^{-m}+2pqD_{1-x}}{N}
+=\frac4\pi\int_0^\infty u^4 A(u)H_{1-x}(u^2)\,du
+\longrightarrow \frac4\pi\int_0^\infty H_{1-x_0}(u^2)\,du.
+$$
+
+For a bound uniform in the moving depth, take $B_m=2^m[6+8m+4m(m+1)]$ for $a\ge1/2$. When $0<s\le1$, Taylor's theorem gives $0\le H_a(s)\le B_m/2$ from $0\le G_a''(s)\le B_m$. When $s\ge1$, the inequality $G_a(s)\le G_a(0)$ gives $H_a(s)\le D_a/s$, with $2D_a\le B_m$. Thus $0\le H_a(u^2)\le B_m/(1+u^2)$. For each $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. Dominated convergence applies for any admissible gap ratio.
+
+For actual zeros $z_\varepsilon$ at odd order $k$, the leading scale gives $z_\varepsilon\to0$, and the exact balance gives $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. Set $x=z_\varepsilon$ and replace the integral by the pole term, keeping both subtractions at the actual depth. The limiting integral then gives the finite binomial sum above. This is the second coefficient of the balance evaluated at the zero. A second correction for the position itself requires comparing the actual zero with a root of the truncated balance.
+
+Replacing just $D_{1-x}$ by $D_{1-x_0}$ adds $2(D_{1-x_0}-D_{1-x})/(p+q)$ to the quotient. At $x_0$, the derivative of $x\mapsto D_{1-x}$ is $2m(1-x_0)^{-m-1}+m(m+1)(1-x_0)^{-m-2}>0$. The replacement preserves the limit exactly when $x-x_0=o(p+q)$. For example, at $x_0=0$ with $x=\sqrt q$ and $p=q^2$, using the fixed first coefficient makes the quotient tend to negative infinity.
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 

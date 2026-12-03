@@ -276,7 +276,26 @@ $$
 2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
 $$
 
-对每个 $u>0$，因子 $u^4A(u)$ 从 $[0,1]$ 内趋于一。余项 $H_n$ 被可积函数 $n(n+1)r/2$ 控制，因此间距比 $p/q$ 不必收敛。用 $u^2$ 作变量代换后，$r^{j+1}$ 的积分等于 $\tfrac12 B(\tfrac12,j+\tfrac12)$，即 $(\pi/2)\binom{2j}{j}/4^j$。例如 $k=0$ 时，系数为 $2(3+2/2+3/8)=35/4$。若要把这个系数用到移动零点，仍须在 $N$ 的尺度上控制求值深度变化带来的差。 [Beta 积分](https://dlmf.nist.gov/5.12.E3) · [三节点推导](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [零深度积分的冻结定理](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+对每个 $u>0$，因子 $u^4A(u)$ 从 $[0,1]$ 内趋于一。余项 $H_n$ 被可积函数 $n(n+1)r/2$ 控制，因此间距比 $p/q$ 不必收敛。用 $u^2$ 作变量代换后，$r^{j+1}$ 的积分等于 $\tfrac12 B(\tfrac12,j+\tfrac12)$，即 $(\pi/2)\binom{2j}{j}/4^j$。例如 $k=0$ 时，系数为 $2(3+2/2+3/8)=35/4$。[Beta 积分](https://dlmf.nist.gov/5.12.E3) · [三节点推导](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [零深度积分的冻结定理](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+
+**在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
+$$
+G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
+D_a=2a^{-m}+ma^{-m-1},\qquad
+H_a(s)=\frac{G_a(s)-G_a(0)+sD_a}{s^2}\quad(s>0).
+$$
+$D_a=-G'_a(0)$。把 $G_a(u^2)=G_a(0)-u^2D_a+u^4H_a(u^2)$ 代入实际积分 $I_\varepsilon(x)$，前两项分别用 $A$ 和 $u^2A$ 的半轴积分消去，得到
+$$
+\frac{NI_\varepsilon(x)-2(1-x)^{-m}+2pqD_{1-x}}{N}
+=\frac4\pi\int_0^\infty u^4 A(u)H_{1-x}(u^2)\,du
+\longrightarrow \frac4\pi\int_0^\infty H_{1-x_0}(u^2)\,du.
+$$
+
+为使估计对变化的 $x$ 一致，在 $a\ge1/2$ 上取 $B_m=2^m[6+8m+4m(m+1)]$。当 $0<s\le1$，Taylor 定理给出 $0\le H_a(s)\le B_m/2$，因为 $0\le G_a''(s)\le B_m$。当 $s\ge1$，由 $G_a(s)\le G_a(0)$ 得 $H_a(s)\le D_a/s$，且 $2D_a\le B_m$。两段合成 $0\le H_a(u^2)\le B_m/(1+u^2)$。对每个 $u>0$，$u^4A(u)$ 从 $[0,1]$ 内趋于一，支配收敛便可用于任意允许的间距比。
+
+对奇数阶 $k$ 的实际零点 $z_\varepsilon$，已有首项尺度给出 $z_\varepsilon\to0$，精确平衡给出 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$。把上式中的 $x$ 取为 $z_\varepsilon$，积分换成极点项，两个扣除项仍取实际深度。此时极限积分化为上一段的有限二项和。这给出在零点处读出的二阶系数。要得到零点位置本身的二阶修正，还须比较实际零点与截断平衡方程的根。
+
+若只把首项系数 $D_{1-x}$ 换成 $D_{1-x_0}$，商式增加 $2(D_{1-x_0}-D_{1-x})/(p+q)$。$x\mapsto D_{1-x}$ 在 $x_0$ 的导数为 $2m(1-x_0)^{-m-1}+m(m+1)(1-x_0)^{-m-2}>0$，故保持相同极限恰要求 $x-x_0=o(p+q)$。例如 $x_0=0$、$x=\sqrt q$、$p=q^2$，则改用固定首项系数会使商式趋于负无穷。
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 
