@@ -928,7 +928,7 @@ D\ \ge\ \frac{2\,\mathrm{TV}(P,Q)}{M},\qquad
 M=\max_r [t^r]\prod_i\left(1+2\sum_{a=1}^{m_i}t^a\right).
 $$
 
-支撑不交的两总体可以达到 $2/M$。五个素数的指数上限都为 $2$ 或都为 $3$ 时，最大系数分别为 $720$ 和 $2800$，对应的距离为 $1/360$ 和 $1/1400$。取等时，通过概率之差只出现在一个指数总和层。每条饱和链恰经过该层一次，于是这点差异只在相邻两个停止结果之间转移概率质量。[指数下集证明与可复算的制备](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-power-proof)
+支撑不交的两总体可以达到 $2/M$。五个素数的指数上限都为 $2$ 或都为 $3$ 时，最大系数分别为 $720$ 和 $2800$，对应的距离为 $1/360$ 和 $1/1400$。沿从原点到完整盒顶点的极大链执行标量指令，取等构造的累计通过概率只在第 $r$ 步后有差异，此时到达最重秩层。因此概率质量只在第 $r$ 步与第 $r+1$ 步的首败记录之间转移。[指数下集证明与可复算的制备](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-power-proof)
 
 ## 反复复位同一向量，能多准确地区分所选素数个数的奇偶？ {#ou-hurwitz-reset-budget}
 

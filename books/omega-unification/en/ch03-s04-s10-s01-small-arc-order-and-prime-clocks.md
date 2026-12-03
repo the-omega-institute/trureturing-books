@@ -928,7 +928,7 @@ D\ \ge\ \frac{2\,\mathrm{TV}(P,Q)}{M},\qquad
 M=\max_r [t^r]\prod_i\left(1+2\sum_{a=1}^{m_i}t^a\right).
 $$
 
-Disjoint populations can attain $2/M$. With five primes capped at exponent $2$ or $3$, the largest coefficients are $720$ and $2800$, giving distances $1/360$ and $1/1400$. In the attaining pair, the survival probabilities differ at just one total exponent. Every saturated chain visits that rank once, so the difference transfers probability mass between two adjacent stopping outcomes. [Proof for exponent downsets and explicit preparations](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-power-proof)
+Disjoint populations can attain $2/M$. With five primes capped at exponent $2$ or $3$, the largest coefficients are $720$ and $2800$, giving distances $1/360$ and $1/1400$. When the scalar instructions follow a maximal chain from the origin to the top of the full box, the attaining pair differs in survival probability only after step $r$, when the chain reaches the heaviest rank. The difference transfers probability mass between the first-failure records at steps $r$ and $r+1$. [Proof for exponent downsets and explicit preparations](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-power-proof)
 
 ## How well can repeated runs on one vector distinguish an even count of selected primes from an odd count? {#ou-hurwitz-reset-budget}
 
