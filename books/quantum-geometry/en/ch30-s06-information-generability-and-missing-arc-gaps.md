@@ -223,28 +223,205 @@ Compare two independent generator sets. The first uses only the axial $p = 2$ qu
 
 **How well do the endpoints cover the sphere?** Let $P_L$ be the set of endpoints reached from the single seed $\mathbf e_1$ in the filling card with at most $L$ of the six $p=5$ letters. The covering radius $\rho_L$ at depth $L$ is the smallest angle such that every sphere direction lies within $\rho_L$ of a reachable endpoint. At depth $3$, the displayed target is about $6.3597^\circ$ from its nearest endpoint. Over the whole sphere, the farthest direction is $-\mathbf e_1$, about $31.13^\circ$ from its nearest endpoint.
 
-For comparison, with Clifford rotations free, start at any of the six signed coordinate poles and use at most $L$ of the $p=5$ letters. Clifford conjugation permutes these letters, so every free turn between letters can be moved to the seed without changing the endpoint set. The table gives both exact radii. The table lists every farthest direction for FILL, with the two $\pm$ signs independent. For six poles, all farthest directions are the signed coordinate permutations of $n/\|n\|$.
+For comparison, with Clifford rotations free, start at any of the six signed coordinate poles and use at most $L$ of the $p=5$ letters. Clifford conjugation permutes these letters, so every free turn between letters can be moved to the seed without changing the endpoint set. The table gives the exact covering cosines under both cost rules. Taking the arccosine gives the radius $\rho_L$. The filling card shows $L=0$ through $3$, and the rows for $L=4$ through $6$ continue the same rotor rules mathematically. The FILL column lists every farthest direction, with the two $\pm$ signs independent. For six poles, the farthest directions are all signed coordinate permutations of $n/\|n\|$.
 
-| $L$ | FILL radius | Farthest FILL direction | Six-pole radius | Six-pole $n$ |
-| --- | --- | --- | --- | --- |
-| $0$ | $\pi$ | $-\mathbf e_1$ | $\arccos(1/\sqrt{3})$ | $(1,1,1)$ |
-| $1$ | $\arccos(1/3)$ | $(1,\pm2,\pm2)/3$ | $\arccos(7/(5\sqrt{3}))$ | $(1,1,1)$ |
-| $2$ | $\arccos(3/5)$ | $-\mathbf e_1$ | $\arccos(21/(5\sqrt{19}))$ | $(3,3,1)$ |
-| $3$ | $\arccos(107/125)$ | $-\mathbf e_1$ | $\arccos(931/(25\sqrt{1419}))$ | $(25,25,13)$ |
+| $L$ | FILL $\cos\rho_L$ | Farthest FILL direction | Six-pole $\cos\rho_L$ | Six-pole $n$ |
+| :--- | :------------- | :------------------ | :----------------- | :------------ |
+| $0$ | $-1$ | $-\mathbf e_1$ | $1/\sqrt{3}$ | $(1,1,1)$ |
+| $1$ | $1/3$ | $(1,\pm2,\pm2)/3$ | $\frac{7}{5\sqrt{3}}$ | $(1,1,1)$ |
+| $2$ | $3/5$ | $-\mathbf e_1$ | $\frac{21}{5\sqrt{19}}$ | $(3,3,1)$ |
+| $3$ | $107/125$ | $-\mathbf e_1$ | $\frac{931}{25\sqrt{1419}}$ | $(25,25,13)$ |
+| $4$ | $599/625$ | $-\mathbf e_1$ | $\frac{19434}{625\sqrt{977}}$ | $(22,22,3)$ |
+| $5$ | $3099/3125$ | $-\mathbf e_1$ | $\frac{1081}{625\sqrt{3}}$ | $(1,1,1)$ |
+| $6$ | $46775/46875$ | $(-1,\pm2,\pm2)/3$ | $\frac{27043}{15625\sqrt{3}}$ | $(1,1,1)$ |
 
-The pure Clifford cage has the covering radius in the six-pole row for $L=0$. FILL first improves on that radius at $L=2$.
+The six-pole row at $L=0$ gives the pure Clifford cage radius. FILL first improves on that radius at $L=2$. The south pole remains the unique farthest direction from $L=2$ through $L=5$. At $L=6$, four symmetric off-axis directions become the centers of the largest empty caps.
 
 **Finite certificate** (manual derivation). For either point set $P$ at depth $L$, put $D=5^L$ and $A=DP$, and define $h(u)=\max_{p\in A}u\cdot p$. Since $\arccos$ decreases, $\cos\rho_L=\min_{\|u\|=1}h(u)/D$. With one seed at $L=0$, $h(u)=u_x$ has minimum $-1$ only at $-\mathbf e_1$. The six-pole hull contains the coordinate octahedron. With one seed and $L\ge1$, the hull contains the square pyramid at depth $1$, with apex $\mathbf e_1$ and base vertices $(-3,\pm4,0)/5$ and $(-3,0,\pm4)/5$. Both hulls contain the origin in their interiors, so their support is positive in every direction.
 
-Generate $A$ layer by layer with the integer turn formula above, multiplying the previous numerators by $5$ to carry forward shorter words. Conjugation by any signed coordinate permutation permutes the six turns. The single-seed set is invariant under swapping $y,z$ or flipping either sign, so it suffices to use $y\ge z\ge0$. The six-pole set is invariant under all signed coordinate permutations, leaving $x\ge y\ge z\ge0$. In each region, rearranging the dot product lets us keep just the endpoint representative ordered in that region from each orbit (keeping the first coordinate fixed for one seed). Along a unit direction $u$, the farthest point of the polar polytope $\{v:p\cdot v\le1\text{ for all }p\in A\}$ is $u/h(u)$. Maximizing its squared norm finds the minimum support. The polar is bounded because the hull contains the origin in its interior. Include the region walls as constraints, solve every triple of independent equalities, and keep the intersections satisfying all inequalities. Every vertex has such a triple, and the strictly convex squared norm can attain a maximum only at a vertex. Integer determinants and rational comparisons give one maximizing vertex in each region at every depth with positive support. The maximum squared norms for FILL at $L=1,2,3$ are $9/25,1/225,1/11449$. For six poles at $L=0,1,2,3$ they are $3,3/49,19/11025,1419/21669025$. Restoring the symmetries gives all the equality directions in the table.
+Generate $A$ layer by layer with the integer turn formula above, multiplying the previous numerators by $5$ to carry forward shorter words. Conjugation by any signed coordinate permutation permutes the six turns. The single-seed set is invariant under swapping $y,z$ or flipping either sign, so it suffices to use $y\ge z\ge0$. The six-pole set is invariant under all signed coordinate permutations, leaving $x\ge y\ge z\ge0$. In each region, rearranging the dot product lets us keep just the endpoint representative ordered in that region from each orbit (keeping the first coordinate fixed for one seed). Along a unit direction $u$, the farthest point of the polar polytope $\{v:p\cdot v\le1\text{ for all }p\in A\}$ is $u/h(u)$. Maximizing its squared norm finds the minimum support. The polar is bounded because the hull contains the origin in its interior. The squared norm is strictly convex, so every maximizer is a vertex. Exact clipping finds all these vertices. The depth-one pyramid gives $-5/(3D)\le x\le1/D$ and $|y|,|z|\le2/D$. The six-pole octahedron gives $|x|,|y|,|z|\le1/D$. Start with the box $|x|,|y|,|z|\le3/D$ and intersect it successively with the half-spaces of the region walls and the representative endpoints. Each cut retains inside vertices, intersects the crossing edges with the plane, clips the old faces, and closes the cut with the convex hull of the intersection points and retained vertices on the plane. These faces bound exactly the new intersection, so the final vertices exhaust the polar within the region.
 
-**How sharp is the bound for the displayed target?** For $t=(3,4,12)/13$ and an endpoint $p=(a,b,c)/D$, the deficit $h_t=13D-3a-4b-12c$ is a positive integer, as $t$ has least denominator $13$. Since $p\cdot t=1-h_t/(13D)$, the six-pole minimum angle is at least $\arccos(1-1/(13D))$. In FILL, the integer turn matrices and the padding factor $5$ preserve the numerator modulo $4$, so $(a,b,c)\equiv(1,0,0)\pmod4$. From $a^2+b^2+c^2=D^2$ we get $a^2\equiv D^2\pmod{16}$, which with $a\equiv D\pmod4$ gives $a\equiv D\pmod8$. Thus $h_t\equiv2\pmod8$, and the minimum angle is at least $\arccos(1-2/(13D))$.
+For FILL at $L=4,5,6$, the region has $156,770,3842$ vertices, respectively. Comparing their squared norms as rational numbers gives exactly one maximizing vertex per region for each of the two sets at every tabulated depth with positive support. Restoring the signed symmetries gives all the farthest directions in the table. The calculation can be reproduced with the [fixed replay program](https://github.com/the-omega-institute/trureturing-books/blob/9e98e6e890086cce5aaad5daed1929aba4fc4d3a/books/quantum-geometry/replay/prime-rotor-depth-transition.py).
 
-Each step of the denominator descent above divides the numerator by $25$, preserving its residues modulo $4$. Together, a least denominator that is a power of $5$ and the numerator class $(1,0,0)$ characterize exact reachability from one seed. Continuing the same alphabet beyond the displayed depths, the six-pole bound is attained at $L=4$ by numerator $(144,183,580)$, and the single-seed bound at $L=9$ by $(450069,601380,1802908)$. Both endpoints have least denominator $D$. At $L=4$, the six-pole and single-seed minimum angles are $\arccos(1-1/8125)$ and $\arccos(1-18/8125)$, respectively. The single-seed deficit $18$ is attained by numerator $(105,184,588)$.
+**Latitude rings about the south pole** (manual derivation). Put $D=5^L$. The numerators of the single-seed set $P_L$ are exactly the integer triples satisfying $a^2+b^2+c^2=D^2$ and $(a,b,c)\equiv(1,0,0)\pmod4$. The integer turn matrices above are the identity modulo $4$, and padding a numerator by a factor of $5$ also preserves its residue. Conversely, cancel common factors of $5$ to reach the least denominator. The unique descending turn at each step divides the transformed numerator by $25$, again preserving its residue modulo $4$. The six signed coordinate poles have distinct residues, so the descent must end at $\mathbf e_1$. Reversing the path reaches the given point in at most $L$ turns.
+
+Write the numerator as $a=-D+2m$, $b=4u$, $c=4v$. The sphere equation gives $a^2\equiv D^2\pmod{16}$, and $a+D\equiv2\pmod4$ forces $a\equiv D\pmod8$. Thus the candidate rings and their angular distance $\theta$ from the south pole $-\mathbf e_1$ satisfy
+
+$$
+\begin{aligned}
+1\le m\le D,\qquad &m\equiv1\pmod4,\\
+u^2+v^2&=\frac{m(D-m)}4,\qquad
+\cos\theta=1-\frac{2m}{D}.
+\end{aligned}
+$$
+
+Conversely, each ordered integer pair $(u,v)$ satisfying the equation gives a distinct endpoint on that ring. Put $n=m(D-m)/4$. The number of endpoints is the signed, ordered representation count $r_2(n)$ from the classical sum-of-two-squares formula. For $n>0$, the ring is empty if any prime $\ell\equiv3\pmod4$ occurs in $n$ to an odd exponent. Otherwise the count is $4\prod_{\ell\equiv1\pmod4,\ \ell\mid n}(1+v_\ell(n))$, where $v_\ell(n)$ is the exponent of $\ell$. At $m=D$ the ring is the north pole and $r_2(0)=1$.
+
+If $m_{\min}$ is the first occupied index, the distance from the south pole to the nearest endpoint is exactly $2\arcsin\sqrt{m_{\min}/D}$.
+
+Ruling out small indices among $m=1,5,9$ bounds the distance at the south pole. Because $\gcd(m,D-m)$ is a power of $5$, any prime $\ell\equiv3\pmod4$ with odd exponent in one factor retains that exponent in the product. For any positive even $h=2^s j$ with $j$ odd, factor $5^h-1$ by repeated differences of squares. The factor $(5^j+1)/2$ is $3$ modulo $4$, so it has a prime $\ell\equiv3\pmod4$ to an odd exponent. Since $5^j\equiv-1\pmod\ell$, this prime divides neither $5^j-1$ nor any later factor $5^{2^k j}+1$ for $k\ge1$. Hence $5^h-1$ is never a sum of two integer squares for positive even $h$.
+
+Positive even $L$ therefore excludes $m=1$. When $L\equiv3\pmod4$, $D-1\equiv12\pmod{16}$ excludes $m=1$, and the exponent $L-1$ in $D-5=5(5^{L-1}-1)$ is positive and even, which also excludes $m=5$. For positive $L\equiv0\pmod4$, $D-5\equiv12\pmod{16}$ excludes $m=5$. Now set $M=5^{L/2}\equiv1\pmod8$. Then $(D-9)/4=((M-3)/2)((M+3)/2)$. The factors are coprime since any common divisor divides their difference $3$, and $3$ does not divide $M$. The first factor is $3$ modulo $4$, which also excludes $m=9$.
+
+At $L=0,1,2,3,4$, the smallest remaining candidates for $m$ are $1,1,5,9,13$, respectively. They give $n=0,1,25,261,1989$, so the formula gives $1,4,12,8,16$ endpoints on the nearest rings. The south pole realizes the global radii in the table from $L=2$ through $L=5$. At $L=1$ its distance to the nearest endpoint is $\arccos(3/5)$ and the farthest directions lie elsewhere.
+
+At $L=6$, $D=15625$. For the south pole, even depth already rules out $m=1$. The index $m=5$ gives $n=25\cdot11\cdot71$, so that ring is also empty. The numerator $(-15607,-576,-480)$ satisfies the sphere equation and the FILL congruences, so the first occupied ring is $m=9$ and the cosine of the nearest-endpoint angle is $15607/15625$.
+
+For the off-axis direction $(-1,2,2)/3$, put $W=-a+2b+2c$. The vectors $(-1,2,2),(2,-1,2),(2,2,-1)$ are pairwise orthogonal and have length $3$, so $9D^2-W^2$ is the sum of the squares of the last two dot products with $(a,b,c)$. Since $a\equiv D\pmod8$ and $b,c\equiv0\pmod4$, the deficit $\delta=3D-W$ is nonnegative and is $4$ modulo $8$. For the twelve candidates $4,12,\ldots,92$, one prime with odd valuation in $\delta(6D-\delta)$ for each candidate is listed in the same order
+
+$$
+19,\ 919,\ 7,\ 7,\ 3,\ 11,\ 11,\ 347,\ 31,\ 7,\ 7,\ 23.
+$$
+
+All these primes are $3$ modulo $4$, which rules out the twelve deficits. The numerator $(-6135,10000,10320)$ satisfies the same sphere equation and congruences and gives $W=46775=3D-100$. The cosine of the nearest-endpoint angle is thus $46775/46875$ in the off-axis direction, strictly below the south pole's $46821/46875$. The polar vertex comparison establishes that this angle is the global maximum.
+
+Write $F_\delta(L)=\delta(6\cdot5^L-\delta)$ and let $\ell_\delta$ denote the prime listed above for each deficit $\delta$. The valuations for $\delta=28,36,44,84,92$ are constantly $1,3,1,1,1$, respectively, at every depth. The other seven valuations are all $1$ at $L=6$. Define the set of depths preserving all twelve original valuations by
+
+$$
+S=\{L\in\mathbb Z_{\ge0}: v_{\ell_\delta}(F_\delta(L))=v_{\ell_\delta}(F_\delta(6))\ \text{for every }\delta\in\{4,12,\ldots,92\}\}.
+$$
+
+For the other seven deficits, $\ell_\delta\nmid6\delta$, so these equalities require $5^L\equiv5^6\pmod{\ell_\delta}$. The orders of $5$ modulo the primes $\ell=7,11,19,31,347,919$ are $6,5,9,3,346,459$, respectively, with least common multiple $B=794070$. Thus every depth in $S$ has the form $L=6+kB$ ($k\in\mathbb Z_{\ge0}$). Each order is multiplied by $\ell$ modulo $\ell^2$. Since $\ell\nmid B$, $5^B\equiv1+c_\ell\ell\pmod{\ell^2}$ with $\ell\nmid c_\ell$. Consequently $F_\delta(6+kB)/\ell_\delta$ modulo $\ell_\delta$ is affine in $k$ with nonzero slope. Each varying valuation exceeds $1$ in exactly one residue class of $k$ modulo its prime and equals $1$ in the remaining classes. For deficits $20$ and $76$ the excluded classes are $k\equiv5,3\pmod7$, respectively.
+
+Set $M=B\cdot7\cdot11\cdot19\cdot31\cdot347\cdot919$. By the Chinese remainder theorem, $S$ consists of exactly $5\cdot10\cdot18\cdot30\cdot346\cdot918$ residue classes modulo $M$ (including $L\equiv6\pmod M$). Its natural density among all positive integer depths is $10800/14462754229$. All twelve valuations on $S$ are odd, excluding all twelve deficits. Thus the set of depths at which every single-seed endpoint satisfies $\delta\ge100$ has lower natural density at least this value. Along $S$, the fixed cap centered at $(-1,2,2)/3$ gives $\rho_L\ge2\arcsin\sqrt{50/(3D)}$.
+
+When $L\equiv1\pmod4$, use the rational cap center $t_0=R_r(\mathbf e_1)=(1,2,-2)/3$ with $r=1+i+j$. Pad each sequence to length $L$ by first applying axial turns that fix the seed. Its integer quaternion product $q$ then has squared norm $D$ and $q\equiv1\pmod2$. Write $\bar r q=s_0+s_1i+s_2j+s_3k$, of squared norm $3D$ and with coordinates of parity odd, odd, odd, even. Since $L$ is odd, $3D\equiv7\pmod8$, so $s_2^2+s_3^2\equiv5\pmod8$. The identity $t_0\cdot R_q(\mathbf e_1)=\mathbf e_1\cdot R_{\bar r q}(\mathbf e_1)$ gives a dot-product deficit of $2(s_2^2+s_3^2)/(3D)$, at least $10/(3D)$.
+
+These open caps contain no endpoints and give the single-seed covering bound for every $L\ge1$.
+
+$$
+\rho_L\ge 2\arcsin\sqrt{k_{L\bmod 4}/D},\qquad
+(k_0,k_1,k_2,k_3)=(13,\,5/3,\,5,\,9).
+$$
+
+The bound uses $t_0$ in residue class $1$ and the south pole in the other three classes. Among the positive depths in the table, equality holds at $L=1,2,3,4$.
+
+**How sharp is the bound for the displayed target?** For $t=(3,4,12)/13$ and an endpoint $p=(a,b,c)/D$, the deficit $h_t=13D-3a-4b-12c$ is a positive integer, as $t$ has least denominator $13$. Since $p\cdot t=1-h_t/(13D)$, the six-pole minimum angle is at least $\arccos(1-1/(13D))$. For FILL, the congruences above give $a\equiv D\pmod8$ and $b\equiv c\equiv0\pmod4$. Thus $h_t\equiv2\pmod8$, and the minimum angle is at least $\arccos(1-2/(13D))$.
+
+Continuing the same alphabet beyond the displayed depths, the six-pole bound is attained at $L=4$ by numerator $(144,183,580)$, and the single-seed bound at $L=9$ by $(450069,601380,1802908)$. Both endpoints have least denominator $D$. At $L=4$, the six-pole and single-seed minimum angles are $\arccos(1-1/8125)$ and $\arccos(1-18/8125)$, respectively. The single-seed deficit $18$ is attained by numerator $(105,184,588)$.
 
 To exclude the smaller candidates $2$ and $10$, take the numerator's dot products with $(-12,-3,4)$ and $(4,-12,3)$, which are orthogonal to each other and to $(3,4,12)$. Their squares sum to $h_t(26D-h_t)$. At $D=625$ this integer has odd valuation at $3$ when $h_t=2$ and at $7$ when $h_t=10$. A sum of two integer squares has even valuation at either prime if divisible by it.
 
-**Asymptotic question (OPEN).** Continuing the same rules to arbitrary depth, both models cover the sphere to within any prescribed positive angle. The $p=5$ turns about two coordinate axes have $2\cos\theta=-6/5$, so each angle is an irrational fraction of a full turn. The closure includes both full rotation circles, which generate $\mathrm{SO}(3)$. The endpoint union is therefore dense, and compactness of the sphere gives $\rho_L\to0$. The sharp asymptotic decay rates of the two radii are left open here.
+**A covering bound for every budget** (manual derivation). Start from any single seed and use words of length at most $L$ in the six $p=5$ letters. For each integer $L\ge0$, the covering radius of the resulting endpoints satisfies
+
+$$
+\rho_L\le 4\arctan\sqrt{\frac{2}{5^{L/2}+5^{-L/2}}}
+=O(5^{-L/4}).
+$$
+
+The single-seed radius attains the bound at $L=0$ and lies strictly below it for positive budgets. The six-pole set contains every endpoint reached from $\mathbf e_1$, so its covering radius is at most the single-seed radius.
+
+On $L^2(S^2)$ with normalized area measure, define $(Uf)(x)=\sum_g f(g^{-1}x)$, summing over the six rotations. The rotations come in inverse pairs, so $U$ is self-adjoint, and $U1=6$. The LPS spectral estimate gives operator norm at most $2\sqrt5$ on the mean-zero subspace. The frozen trace table and positivity margin cited above concern finite arithmetic data. [A. Lubotzky, R. Phillips, and P. Sarnak, *Hecke Operators and Distributing Points on $S^2$. II* (1987), equations (1.1)–(1.2) and §2, Theorem 2.1](https://doi.org/10.1002/cpa.3160400402)
+
+Using the Chebyshev polynomial $T_L$ of the first kind, define
+
+$$
+P=\frac{T_L(U/(2\sqrt5))}{T_L(3/\sqrt5)},\qquad
+\varepsilon_L=\frac{1}{T_L(3/\sqrt5)}
+=\frac{2}{5^{L/2}+5^{-L/2}}.
+$$
+
+The formula for the denominator follows from $T_L((z+z^{-1})/2)=(z^L+z^{-L})/2$ with $z=\sqrt5$. Then $P1=1$, and $P$ has norm at most $\varepsilon_L$ on the mean-zero subspace because $|T_L|\le1$ on $[-1,1]$. This is the smallest uniform bound that the spectral interval alone guarantees. If another real polynomial of degree at most $L$, also equal to $1$ at $3/\sqrt5$, had a smaller uniform norm on $[-1,1]$, their difference would have at least $L$ zeros between the $L+1$ alternating extrema of $T_L$ and one more at $3/\sqrt5$. At $L=0$ the normalization forces the constant $1$.
+
+The endpoint set is finite, so $\rho_L>0$ and a farthest direction exists. Take open caps $A,B$ of radius $\rho_L/2$ centered at the seed and at a farthest direction. For every word $g$ of length at most $L$, the caps $gA$ and $B$ are disjoint. Otherwise their centers would be strictly closer than $\rho_L$. The operator $P$ is a linear combination of the operators for these words because $U^j$ uses words of length $j$ and $U^0$ is the identity. Whatever the signs of the coefficients, $\langle P1_A,1_B\rangle=0$. Each cap has normalized area $a=\sin^2(\rho_L/4)$. Subtracting the means of the indicators and applying Cauchy–Schwarz gives
+
+$$
+a^2=|\langle P(1_A-a),1_B-a\rangle|
+\le \varepsilon_L a(1-a).
+$$
+
+Thus $\tan^2(\rho_L/4)=a/(1-a)\le\varepsilon_L$, giving the stated bound. At zero budget the antipode is at distance $\pi$ and $\varepsilon_0=1$. At positive budgets the bound is below $\pi$. If the radius attained the bound, equality in Cauchy–Schwarz and the centered inner product $-a^2$ would give $P(1_A-a)=-\varepsilon_L(1_B-a)$ almost everywhere. The caps have radii below $\pi/2$. Since each $gA$ has a different center from $B$, their boundaries meet in at most two points. Choose a point on the boundary of $B$ outside every boundary of $gA$. The left side is constant near that point, while the right side takes different values on the two sides of the circle.
+
+The bound is asymptotic to $4\sqrt2\,5^{-L/4}$ radians. At $L=5$ it is about $42.84^\circ$, guaranteeing an improvement on the pure Clifford cage radius of $54.74^\circ$. The finite certificate shows that FILL already improves on that radius at $L=2$.
+
+**A fixed seed and a uniform target** (manual derivation). Fix a seed $x$. Let $C_L(x)$ be the endpoints reached in at most $L$ turns of the six $p=5$ rotors and let $\Delta_L(x,y)$ be the least angular distance from the target $y$ to this set. Write $\mu$ for normalized sphere area, $H_L(r)=\{y:\Delta_L(x,y)<r\}$, and $A=B(x,r)$ for the open cap of radius $0<r<\pi$ and area $m=\sin^2(r/2)$. Put $F=P1_A$. Each rotation word $g$ contributes a term with $1_A(g^{-1}y)=1_{gA}(y)$, so $F$ vanishes off $H_L(r)$. The coefficients can have either sign and caps can coincide. The mean of $F$ is $m$ and $\|F-m\|_2^2\le\varepsilon_L^2m(1-m)$. Apply Cauchy–Schwarz to $m=\int F\,d\mu$ over $H_L(r)$ and use $\|F\|_2^2=m^2+\|F-m\|_2^2$ for the lower bound. For the upper bound, sum the cap areas over at most $(3\cdot5^L-1)/2$ endpoints, the number of reduced words of length at most $L$.
+
+$$
+\frac{m}{m+\varepsilon_L^2(1-m)}
+\le \mu(H_L(r))
+\le \frac{3\cdot5^L-1}{2}\,m .
+$$
+
+On the missed set $F-m=-m$, so $\mu(S^2\setminus H_L(r))\le\varepsilon_L^2(1-m)/m$. For example, at the filling card's $L=3$ and angular tolerance $r=30^\circ$, the missed area is at most $125(7+4\sqrt3)/3969<44\%$. For any $\eta>0$, put $w_L=\sqrt{L(\log L)^{1+\eta}}$ for $L\ge2$. Since $m\sim r^2/4$, both the missed area at radius $5^{-L/2}w_L$ and the hit area at radius $5^{-L/2}/w_L$ are $O(w_L^{-2})$. By the Borel–Cantelli lemma, almost every target eventually lies between these distance thresholds. The exactly reachable targets form a countable set, so $-\log\Delta_L(x,y)/(L\log5)$ tends to $1/2$ for almost every $y$.
+
+**A zero–full criterion for arbitrary radii** (manual derivation). Fix any seed $x\in S^2$, and prescribe any sequence of positive radii $(r_L)_{L\ge0}$, allowing increases and decreases. Let $E(x;r)=\limsup_{L\to\infty}H_L(r_L)$ be the set of targets in the open cap unions at infinitely many levels. Then
+
+$$
+\mu(E(x;r))=
+\begin{cases}
+0,&\displaystyle\sum_{L\ge0}5^L r_L^2<\infty,\\
+1,&\displaystyle\sum_{L\ge0}5^L r_L^2=\infty.
+\end{cases}
+$$
+
+If the sum converges, eventually $r_L<\pi$. Sum the areas of the at most $(3\cdot5^L-1)/2$ caps per level and apply the Borel–Cantelli lemma. In the divergent case, put $q_L=5^{-L/2}$, $t_L=\min\{1,5^L r_L^2\}$ and $s_L=q_L\sqrt{t_L}\le r_L$. If infinitely many terms are clipped to $1$, then $\sum_L t_L$ diverges. Otherwise the two series have identical tails, so again $\sum_L t_L=\infty$.
+
+Take any open ball $B=B(b,R)$ with $0<R\le1$, and set $B'=B(b,R/2)$. A cap of radius $0<u\le\pi$ has area between $u^2/\pi^2$ and $u^2/4$, and $\mu(B')\ge\mu(B)/4$. Choose $A\ge4$ with $4\pi^2/A^2\le\mu(B')/2$ and consider levels large enough that $d_L=Aq_L\le R/8$. The miss bound above and $\varepsilon_L\le2q_L$ give coverage of at least half of $B'$ by $H_L(d_L)$.
+
+Select a maximal set of centers in $C_L(x)\cap B(b,R/2+d_L)$ with pairwise distances at least $d_L$. Their open $2d_L$ caps cover $B'\cap H_L(d_L)$ by maximality. Their open $d_L/2$ caps are disjoint and lie in $B$. Comparing areas gives a center count comparable to $\mu(B)/d_L^2$ with absolute constants. The open caps of radius $s_L\le d_L/4$ on these centers form a disjoint union $F_L\subset B\cap H_L(r_L)$ with $\mu(F_L)\asymp\mu(B)t_L/A^2$.
+
+For $j<k$, a coarse $s_j$ cap meets only fine $s_k$ caps whose centers lie within $s_j+s_k$. The disjoint open $d_k/2$ caps around those fine centers fit inside a ball of radius $s_j+s_k+d_k/2$ about the coarse center. The area comparison bounds their number by $C(1+s_j/d_k)^2$. Multiplying by the number of coarse centers and the area of one fine cap gives
+
+$$
+\mu(F_j\cap F_k)\le C\mu(B)
+\left(\frac{t_jt_k}{A^4}+\frac{t_k\,5^{j-k}}{A^2}\right).
+$$
+
+The constant $C$ is absolute. For any finite tail segment $N\le L\le M$ at these levels, write $S=\sum_{L=N}^M t_L$. Summing the intersections and the diagonal terms gives $\sum_{j,k=N}^M\mu(F_j\cap F_k)\le C\mu(B)(S^2/A^4+S/A^2)$, since $\sum_{j<k}5^{j-k}\le1/4$ for each $k$. Cauchy–Schwarz applied to $\sum_{L=N}^M 1_{F_L}$ gives the tail union area at least $c_0\mu(B)S/(S+A^2)$ with an absolute $c_0>0$. For fixed $B,A,N$, let $M\to\infty$ and then let $N\to\infty$. This gives $\mu(B\cap E(x;r))\ge c_0\mu(B)$ for every such ball. If the complement had positive area, the relative area of $E(x;r)$ near a density point of the complement would tend to zero. Thus $E(x;r)$ has full area.
+
+For $L\ge2$, take radii $q_LL^{-1/2}$ and, for each positive integer $n$, $q_LL^{-1/2-1/n}$. The first series diverges and the others converge. Intersect these countably many full-area conclusions and discard the countable exact orbit, where $\Delta_L$ is eventually zero. The fixed-seed logarithm law is
+
+$$
+\limsup_{L\to\infty}
+\frac{-\log(5^{L/2}\Delta_L(x,y))}{\log L}=\frac12
+\quad\text{for almost every }y.
+$$
+
+In particular, $\liminf_{L\to\infty}5^{L/2}\Delta_L(x,y)=0$ for almost every target. The target $t=(3,4,12)/13$ above is an exception from $\mathbf e_1$, since its cosine deficit gives $5^{L/2}\Delta_L(\mathbf e_1,t)\ge2/\sqrt{13}$.
+
+**The critical scale and Hausdorff dimension** (manual derivation). For $\tau,c>0$, write $E_{\tau,c}(x)=\limsup_{L\to\infty}H_L(c5^{-\tau L})$. The criterion gives full area for $\tau\le1/2$ and zero area for $\tau>1/2$. In the latter case, there are at most $(3/2)5^L$ caps at each level. For $s>1/\tau$, summing the $s$-th powers of their diameters over levels $L\ge N$ gives a bound tending to zero as $N\to\infty$. Thus the dimension is at most $1/\tau$. For the lower bound, set $s=1/\tau$ and take closed caps of radius $(c/2)5^{-\tau L}$ about the same centers. Listing the finitely many caps at each level in order makes their radii tend to zero and preserves the limsup over levels, even when centers recur. The sphere is compact, its area is proportional to two-dimensional Hausdorff measure, and small balls have area comparable to their radius squared. In the mass transference principle, take $g(r)=r^2$ and $f(r)=r^s$, with monotone ratio $r^{s-2}$. The enlarged caps have radii $(c/2)^{s/2}5^{-L/2}$ and their limsup has full area in every ball. The principle gives infinite $s$-dimensional Hausdorff measure in every nonempty open ball for the limsup of the original closed caps. This limsup lies in $E_{\tau,c}(x)$ by the strict radius inequality. [Beresnevich and Velani, Annals of Mathematics 164 (2006), 971–992, §6.1, Theorem 3](https://arxiv.org/pdf/math/0412141v3#page=21)
+
+$$
+\dim_{\mathrm H} E_{\tau,c}(x)=\min\{2,1/\tau\}
+\qquad (\tau,c>0).
+$$
+
+**Logarithmic lower bounds at fixed directions** (manual derivation). Write $\Delta_L^{(s)}(y)$ for the least angular distance in radians from $y$ to the endpoints with $s$ seeds, where $s=1$ uses $\mathbf e_1$ and $s=6$ uses all six signed poles. Put $y_*=(-1,2,2)/3$ and $D=5^L$.
+
+A nonzero sum of two rational squares has even valuation at each prime $p\equiv3\pmod4$. After removing the common power of $p$ from two integer summands before squaring, the reduced sum is nonzero modulo $p$ because $-1$ is not a square there. At $2$, the odd part is $1$ modulo $4$. After removing the common power of $2$, either one summand is odd and the sum of squares is $1$ modulo $4$, or both are odd and the sum is $2$ modulo $8$. Clearing rational denominators multiplies by a square, preserving both tests. Every negative rational has a finite-place obstruction. If all its $p\equiv3\pmod4$ valuations are even, its signed odd part, obtained by dividing by $2^{v_2}$, is $3$ modulo $4$ by prime factorization.
+
+For an integer $N\ge1$, set $\lambda_N=4\operatorname{lcm}(1,\ldots,N)$. For a prime $p\equiv3\pmod4$ and an integer $e\ge0$ with $p\le N$ and $p^e\le N$, then $p^e$ and $p-1$ are coprime divisors of the least common multiple. Euler's theorem gives $5^{\lambda_N}\equiv1\pmod{p^{e+1}}$. If $2^e\le N$, then $v_2(\lambda_N)\ge e+2$. The identity $v_2(5^{\lambda_N}-1)=2+v_2(\lambda_N)$ follows by starting with an odd exponent, for which $5$ to that power is $5$ modulo $8$, and doubling the exponent, which adds one to the valuation at each step. In particular, $(5^{\lambda_N}-1)/4$ is divisible by $2^{e+2}$.
+
+For the off-axis cap, both endpoint sets have integer numerators at denominator $D$. The deficit $\delta=3D-W$ is strictly positive, since a dot product of $1$ with $y_*$ would give the point $y_*$, whose least denominator $3$ does not divide $D$. The orthogonal rows used for the depth-$6$ certificate require $\delta(6D-\delta)$ to be a sum of two integer squares. Fix $K\ge1$ and take $L=\lambda_{25K}-2$. For every $1\le\delta\le K$, set $n=25\delta-6$. Then $1\le n<25K$ and
+
+$$
+25(6D-\delta)=-n+6(5^{\lambda_{25K}}-1).
+$$
+
+Choose a finite-place obstruction for $-\delta n$. If it is an odd prime $p$, then $p\mid\delta n$, so $p\le25K$. With $e=v_p(n)$, we have $p^e\le25K$ even when $e=0$. The displayed right side is $-n$ modulo $p^{e+1}$, so multiplying by $\delta$ gives the same valuation as $-\delta n$. This also covers $p=3$ when it divides both factors. For a dyadic obstruction take $e=v_2(n)$. The right side is $-n$ modulo $2^{e+2}$, so multiplying by $\delta$ preserves the signed odd part modulo $4$. Thus $25\delta(6D-\delta)$ has the chosen obstruction. A sum of two integer squares would remain such after multiplication by $25$, so every deficit up to $K$ is excluded. The chord length to a point with deficit $\delta$ is $\sqrt{2\delta/(3D)}$, which is at most its angular distance. Consequently
+
+$$
+\Delta_L^{(s)}(y_*)\ge\sqrt{\frac{2(K+1)}{3D}}
+\qquad (L=\lambda_{25K}-2,\ s\in\{1,6\}).
+$$
+
+At the south pole for one seed, put $m=4j+1$ and $w=(5^L-1)/4$ in the latitude equation. The required sum of two squares is $m(w-j)$. For $J\ge1$ take $L=\lambda_J$, which excludes $j=0$ by the positive even depth argument above. For every $1\le j\le J$, choose an obstruction for $-j$. At an odd witness prime $p$ put $e=v_p(j)$. The congruence for $5^{\lambda_J}$ gives $w-j\equiv-j\pmod{p^{e+1}}$, and $p\nmid m$ since $m=4j+1$. At a dyadic witness take $e=v_2(j)$. Then $w-j\equiv-j\pmod{2^{e+2}}$, and multiplication by $m\equiv1\pmod4$ preserves the signed odd part. All these latitude rings are empty. The first occupied index satisfies $m_{\min}\ge4J+5$, so
+
+$$
+\Delta_L^{(1)}(-\mathbf e_1)\ge 2\sqrt{\frac{4J+5}{D}}
+\qquad (L=\lambda_J).
+$$
+
+These bounds alone give an unbounded limsup for $5^{L/2}$ times each indicated distance. For the logarithmic constants, the prime number theorem gives $\log\operatorname{lcm}(1,\ldots,N)=\sum_{p^k\le N}\log p\sim N$, with natural logarithms. Hence $\log L\sim25K$ along the off-axis budgets and $\log L\sim J$ along the south-pole budgets. It follows that
+
+$$
+\limsup_{L\to\infty}\frac{5^{L/2}\Delta_L^{(s)}(y_*)}{\sqrt{\log L}}
+\ge \sqrt{\frac{2}{75}}\quad (s\in\{1,6\}),\qquad
+\limsup_{L\to\infty}\frac{5^{L/2}\Delta_L^{(1)}(-\mathbf e_1)}{\sqrt{\log L}}
+\ge4.
+$$
+
+**Worst-direction asymptotic question (OPEN).** Each covering radius is at least the distance at any fixed target, so neither radius is $O(5^{-L/2})$. The sharp decay exponents for both covering radii and an all-budget formula for the single-seed radius and its farthest directions remain open here.
 :::
 
 The dashed ink arc reaches $t=(3,4,12)/13$ in one turn of the squared-norm-$13$ rotor above. With free Clifford rotations, can that one gate reach every point of least denominator $13$? First consider what the full alphabet for a given prime can reach.
