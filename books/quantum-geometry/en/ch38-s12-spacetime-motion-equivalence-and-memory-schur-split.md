@@ -193,6 +193,16 @@ The five derivatives have rank four modulo the same prime on the tangent basis $
 
 For another native letter, transport the two factors independently. Let $n_0=i+j+k$ and write a target factor as $(1+n)/2$. The rational quaternion $p=n+n_0$ satisfies $p n_0=n p$ when $n\ne -n_0$. If $n=-n_0$, use $p=i-j$. Doing this on both sides gives the rational similarity $x\mapsto p x\bar q$ that intertwines the reference and target letters. Its common length scale cancels in every quotient.
 
+### Retained-energy error with a fixed auxiliary dimension {#sec-ch38-12-memory-window-budget}
+
+`ARGUED` Let $A=P_KPQP|_K$ be the two-window retained-energy observable on the real input space $K$. Sort the distances of its eigenvalues from $\{0,1\}$ as $d_1\ge\cdots\ge d_n$, counting multiplicity and appending zeros. Among single-window projections on $K\oplus\mathbb R^k$, the best uniform error on unit inputs in $K$ is $d_{k+1}$.
+
+To see this, a positive contraction $C$ is a compression of one such projection exactly when $\operatorname{rank}(C(I-C))\le k$. The upper-left block identity gives the lower bound on auxiliary dimension, and a spectral Gram factor attains it. If $\|A-C\|\le e$, pair the ordered eigenvalues of $A$ and $C$. Weyl's inequality puts them within $e$. Every eigenvalue of $A$ farther than $e$ from both endpoints must be paired with an interior eigenvalue of $C$, and there are at most $k$ of these. To attain $d_{k+1}$, keep the $k$ most distant eigenvalues in the eigenbasis of $A$ and round the others to the closer endpoint. For the full two-window input, $A=PQP$. If $s_j$ are the decreasing singular values of $PQ(I-P)$, then $d_j=(1-\sqrt{1-4s_j^2})/2$ by the defect identity.
+
+In standard rational coordinates the infimum remains $d_{k+1}$. A rational matrix $V$ with independent columns can approximate any chosen real basis of a projection's range. Its projection matrix $V(V^\top V)^{-1}V^\top$ varies continuously with $V$. For $A=1/8$ and $1\le k\le3$, the lower bound is zero and is unattained over the rationals by the three-square obstruction for $7/64$.
+
+For that scalar example restrict the single window to a primitive integer ray $(q,p_1,\ldots,p_k)$ of height at most $H$. The discrepancy is $|7q^2-\sum_i p_i^2|/[8(q^2+\sum_i p_i^2)]$, at least $1/[8(k+1)H^2]$ when $1\le k\le3$. For the matching upper bound use $p_j+q_j\sqrt7=(8+3\sqrt7)^j$ with all other auxiliary coordinates zero. The rays have heights $p_j$ and consecutive heights satisfy $p_{j+1}<16p_j$. Their discrepancies are $1/[8(p_j^2+q_j^2)]$. The optimum is therefore of order $H^{-2}$ for $1\le k\le3$, while $k=4$ gives exact energy at height two via the ray $(1,2,1,1,1)$.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
