@@ -137,6 +137,7 @@
     - [Matched Clocks for Physical Geodesic Right Joins](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [Genus-one families of rational waist paths](appendix-a-waist-genus-one.md)
   - [G.11 Tangent-Plane Clocks from Two Right Triangles](appendix-a-two-shape-tangent-clocks.md)
+    - [Calibrating Time from Orthogonal Path Composition](appendix-a-observed-clock-composition.md)
     - [Meridian Sections and Orthogonal Path Readings of a Three-Dimensional Clock](appendix-a-meridian-clock-tomography.md)
   - [G.12 Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
     - [G.12.1 Prime-Shell Calibration and Native Readings of Waist Spins](appendix-g-waist-spin-calibration.md)
