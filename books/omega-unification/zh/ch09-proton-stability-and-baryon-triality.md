@@ -868,7 +868,7 @@ $$
 
 只让 $\Phi$ 凝聚，剩余群间的映射是 $G_6\times\mu_9\to G_6\times\mu_3$，其中 $\mu_j$ 为 $j$ 次单位根。给定闭连通自旋四流形 $M$ 上的 $G_6$ 丛及平坦三元特征标 $a$，两者能同时提升，当且仅当 $a$ 是某个 $\mu_9$ 特征标的逆立方。事实上，若提升的过渡函数为 $z_{ij}$，只须把原 $G_6$ 过渡函数乘上中心因子 $\lambda(z_{ij})^{-1}$，反向则取第二投影。写 $A=H_1(M;\mathbb Z)$，判据等价于 $a$ 在 $A[3]=\ker(3:A\to A)$ 上平凡。按循环因子分解，阶为三的倍数而非九的倍数的因子上，该因子在 $\mathbb Z/9$ 中的像只能落在 $3(\mathbb Z/9)$，故 $a$ 在整个因子上须平凡。其余因子上的每个三元特征标都有提升。[丛提升判据与逐特征标复算](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7247686974)
 
-这一提升条件也限制五维背景可读到的相位（手工推导）。取闭自旋五流形 $Y$ 上的普通 $G_6\times\mu_3$ 背景，平坦角色 $a\in H^1(Y;\mathbb F_3)$ 的关联线为 $L_a$。记 $u=c_1(L_a)$、$D=\det W$，上横线表示模三约化。比较两个杯积指数 $P=\langle a\smile\bar u^2,[Y]\rangle$ 和 $M=\langle a\smile\bar u\smile\overline{c_1(D)},[Y]\rangle$。若有平坦荷 $9$ 提升，则 $\bar u=0$，两个指数都为零。
+这一提升条件也限制五维背景可读到的相位（手工推导）。取闭自旋五流形 $Y$ 上的普通 $G_6\times\mu_3$ 背景，平坦角色 $a\in H^1(Y;\mathbb F_3)$ 的关联线为 $L_a$。记 $u=c_1(L_a)$、$D=\det W$，上横线表示模三约化。比较两个杯积指数 $P=\langle a\smile\bar u^2,[Y]\rangle$ 和 $M=\langle a\smile\bar u\smile\overline{c_1(D)},[Y]\rangle$。若有平坦荷 $9$ 提升，则 $\bar u=0$，两个指数都为零。 固定同一五维靶丛与联络，允许荷 $9$ 提升逐次扭转源丛时，归一化的相对配边类对可提升角色是线性的（手工推导）。若其像的秩为 $r$，这些角色恰能区分 $3^r$ 种相位。每个阶被九整除的挠循环因子也能提供一个方向。四支九阶透镜空间的连通和上，一副平坦靶丛在第一贝蒂数为零时已能区分全部 $81$ 种限制。若要求每次源靶连续丛同构，这个靶上只剩平凡角色。[相位叠加与四件读数](appendix-a.md#sec-ou-appa-ch09-electron-bordism)
 
 若电弱 Higgs 处处非零，$W\otimes L_a$ 分出一条平凡线，故 $W\simeq L_a^{-1}\oplus(D\otimes L_a)$。带剩余荷 $2$ 的 $e^c$ 所在线为 $\mathcal E=D\otimes L_a^2$。由于 $3u=0$，有
 
