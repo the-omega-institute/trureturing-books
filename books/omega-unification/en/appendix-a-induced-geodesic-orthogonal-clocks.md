@@ -343,6 +343,29 @@ $$
 
 The nominal height can be an actual zero ordinate under the frozen RH input. The real calibration interval permits intermediate model heights. [@thm-ou-ch03-imported-rh] · [Calibrated transport replay](../replay/two-coarsenings-clock-and-frame.py)
 
+### Acute pair switch and the signed linear tolerance error {#ou-native-two-corner-transport-transition}
+
+The two gaps in the acute accuracy test are equal at the unique zero $\tau_\times$ of $B(\tau)=F_4(u_-)-F_5(u_+)-F_5(u_-)$. At $\tau=0$ the fixed-height gap bound gives $B>0$. At $\tau_{\rm acute}$ the first two terms cancel, so $B<0$. Since $u_-\le1/28$, $F_4'(u_-)>4/(3\sqrt3)>F_5'(u_-)$, with the last derivative bounded by $16u_-/\sqrt3$. Thus $B$ strictly decreases as $u_-$ falls and $u_+$ rises. At the switch, $F_5(u_-)=O(z^2)$ and $F_4(u_-)\asymp z$ force $F_5(u_+)\asymp z$. Substitution into $B=0$ gives $1-\tau_\times\sim\sqrt{6z}$, the same leading scale as $1-\tau_{\rm acute}$.
+
+Between these two points, $F_4(u_-)-F_5(u_+)$ has derivative asymptotic to $-8z^2/(\sqrt3(1-\tau)^3)\sim-4\sqrt z/(9\sqrt2)$. It decreases from $F_5(u_-)\sim z^2/\sqrt3$ to zero. The transition width and its limiting additive angle radius at fixed fraction $\lambda\in(0,1]$ are
+
+$$
+\tau_{\rm acute}-\tau_\times\sim\frac{3\sqrt3}{8\gamma^{3/2}},
+\qquad
+\left.\epsilon_{\max}\right|_{\tau=\tau_{\rm acute}-\lambda(\tau_{\rm acute}-\tau_\times)}
+\sim\frac{\lambda z^2}{2\sqrt3}.
+$$
+
+For signed reports set $D(\tau)=F_1(u_-)-F_2(u_+)$ and $p=\tau/\tau_{\rm signed}$. The normalized angular radius has the expansion
+
+$$
+\frac{D(p\tau_{\rm signed})}{D(0)}
+=1-p-\frac{p(1-p)(5-p)}{16}\,z^4+O\!\left(p(1-p)z^6\right),
+\qquad 0\le p\le1.
+$$
+
+Indeed $F_1(u)=4\arctan(u/\sqrt3)$ and $F_1(u)-F_2(u)=2u^3/\sqrt3+O(u^5)$. The two shifted arguments give $D''(\tau)=(24z^3-48z\tau)/\sqrt3+O(z^5)$ uniformly on $\tau=O(z^2)$. Using $\tau_{\rm signed}\sim z^2/4$ with relative error $O(z^2)$ and $D(0)\sim2z^3/\sqrt3$ with the same error order, the normalized second derivative in $p$ is $(12-6p)z^4/16+O(z^6)$. Integrating against the zero-endpoint Green function gives the displayed correction and the factor $p(1-p)$ in the remainder. For sufficiently high calibration, the straight-line tolerance overestimates the true interior radius. [Transition and curvature replay](../replay/two-coarsenings-clock-and-frame.py)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

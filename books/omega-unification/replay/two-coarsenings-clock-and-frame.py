@@ -149,13 +149,13 @@ def calibration_angle_gaps(z, tolerance):
     return [4 * (left.asin() - right.asin()) for left, right in zip(low[:-1], high[1:], strict=True)]
 
 
-def enclose_transport_touch(z, pair, high):
+def enclose_transport_touch(high, gap_at):
     low = arb(0)
-    assert calibration_angle_gaps(z, low)[pair] > 0
-    assert calibration_angle_gaps(z, high)[pair] < 0
+    assert gap_at(low) > 0
+    assert gap_at(high) < 0
     for _ in range(150):
         midpoint = ((low + high) / 2).mid()
-        sign = calibration_angle_gaps(z, midpoint)[pair]
+        sign = gap_at(midpoint)
         if sign > 0:
             low = midpoint
         else:
@@ -166,8 +166,8 @@ def enclose_transport_touch(z, pair, high):
 
 def verify_transport_thresholds(gamma):
     z = 1 / (2 * gamma)
-    signed = enclose_transport_touch(z, 0, (z * z / 2).mid())
-    acute = enclose_transport_touch(z, 3, (1 - 7 * z).mid())
+    signed = enclose_transport_touch((z * z / 2).mid(), lambda tau: calibration_angle_gaps(z, tau)[0])
+    acute = enclose_transport_touch((1 - 7 * z).mid(), lambda tau: calibration_angle_gaps(z, tau)[3])
     assert (12 * signed - 3 * z * z - z**4 / (1 - signed)**2).contains(0)
     assert z / (1 - acute) < arb(1) / 7
     assert all(gap > 2 * z * z for gap in calibration_angle_gaps(z, signed)[1:])
@@ -175,18 +175,59 @@ def verify_transport_thresholds(gamma):
     return signed, acute
 
 
+def verify_transport_transition(gamma, signed, acute):
+    z = 1 / (2 * gamma)
+
+    def changeover_gap(tolerance):
+        gaps = calibration_angle_gaps(z, tolerance)
+        return gaps[3] - gaps[4]
+
+    crossing = enclose_transport_touch(acute.mid(), changeover_gap)
+    width = acute - crossing
+    assert width > 0
+    assert changeover_gap(crossing).contains(0)
+
+    for numerator in (1, 2, 3):
+        fraction = arb(numerator) / 4
+        tolerance = acute - width * fraction
+        gaps = calibration_angle_gaps(z, tolerance)
+        assert 0 < gaps[3] < gaps[4]
+        expected = fraction * z**2 / arb(3).sqrt()
+        assert abs(gaps[3] / expected - 1) < 4 * z.sqrt()
+
+    coefficient = 3 * arb(3).sqrt() / 8
+    if gamma >= 100:
+        assert abs(width * gamma.sqrt()**3 - coefficient) < 1 / gamma.sqrt()
+
+    base_gap = calibration_angle_gaps(z, arb(0))[0]
+    for numerator, denominator in ((1, 100), (1, 4), (1, 2), (3, 4), (99, 100)):
+        fraction = arb(numerator) / denominator
+        exact = calibration_angle_gaps(z, fraction * signed)[0] / base_gap
+        excess = 1 - fraction - exact
+        expected = fraction * (1 - fraction) * (5 - fraction) * z**4 / 16
+        assert excess > 0
+        assert abs(excess / expected - 1) < 2 * z * z
+    return width
+
+
+
 def verify_transport_calibration():
     assert arb(14).zeta_nzeros() == 0
     for index in (1, 16, 128):
-        signed, acute = verify_transport_thresholds(acb.zeta_zero(index).imag)
+        gamma = acb.zeta_zero(index).imag
+        signed, acute = verify_transport_thresholds(gamma)
+        transition = verify_transport_transition(gamma, signed, acute)
+        print(f"zero {index}: acute pair transition width {transition.str(15)}")
         print(f"zero {index}: signed {signed.str(15)}, acute {acute.str(15)}")
     for gamma in (arb(100), arb(1000), arb(10000)):
         signed, acute = verify_transport_thresholds(gamma)
+        verify_transport_transition(gamma, signed, acute)
         signed_next = (signed - 1 / (16 * gamma**2)) * gamma**4
         acute_next = (acute - 1 + (3 / gamma).sqrt() - 3 / (4 * gamma)) * gamma.sqrt()**3
         assert abs(signed_next - arb(1) / 192) < 1 / gamma**2
         assert abs(acute_next + 19 / (96 * arb(3).sqrt())) < 1 / gamma.sqrt()
     print("Arb enclosed the sharp pure-calibration boundaries and next coefficients.")
+    print("Arb enclosed the acute changeover and the signed interpolation excess.")
 
 
 

@@ -343,6 +343,29 @@ $$
 
 名义高度可由冻结 RH 输入给出实际零点纵坐标。实标定区间包括其间的模型高度。 [@thm-ou-ch03-imported-rh] · [输运标定复算](../replay/two-coarsenings-clock-and-frame.py)
 
+### 锐角限制分支切换与带符号线性容差误差 {#ou-native-two-corner-transport-transition}
+
+锐角判别式中的两个间隔在 $B(\tau)=F_4(u_-)-F_5(u_+)-F_5(u_-)$ 的唯一零点 $\tau_\times$ 相等。固定高度的间隔界给出 $\tau=0$ 时 $B>0$。在 $\tau_{\rm acute}$，首两项相消而 $B<0$。因 $u_-\le1/28$，有 $F_4'(u_-)>4/(3\sqrt3)>F_5'(u_-)$，最后一项导数以 $16u_-/\sqrt3$ 为上界。因此 $u_-$ 下降、$u_+$ 上升时 $B$ 严格递减。切换点上，$F_5(u_-)=O(z^2)$ 与 $F_4(u_-)\asymp z$ 迫使 $F_5(u_+)\asymp z$。代入 $B=0$ 得 $1-\tau_\times\sim\sqrt{6z}$，与 $1-\tau_{\rm acute}$ 有相同首阶。
+
+在这两点之间，$F_4(u_-)-F_5(u_+)$ 的导数渐近于 $-8z^2/(\sqrt3(1-\tau)^3)\sim-4\sqrt z/(9\sqrt2)$。它由 $F_5(u_-)\sim z^2/\sqrt3$ 降至零。切换区间宽度及固定分数 $\lambda\in(0,1]$ 处的加性角度容差满足
+
+$$
+\tau_{\rm acute}-\tau_\times\sim\frac{3\sqrt3}{8\gamma^{3/2}},
+\qquad
+\left.\epsilon_{\max}\right|_{\tau=\tau_{\rm acute}-\lambda(\tau_{\rm acute}-\tau_\times)}
+\sim\frac{\lambda z^2}{2\sqrt3}.
+$$
+
+对于带符号报告，记 $D(\tau)=F_1(u_-)-F_2(u_+)$ 与 $p=\tau/\tau_{\rm signed}$。归一化角度容差有展开
+
+$$
+\frac{D(p\tau_{\rm signed})}{D(0)}
+=1-p-\frac{p(1-p)(5-p)}{16}\,z^4+O\!\left(p(1-p)z^6\right),
+\qquad 0\le p\le1.
+$$
+
+由 $F_1(u)=4\arctan(u/\sqrt3)$ 与 $F_1(u)-F_2(u)=2u^3/\sqrt3+O(u^5)$，两端移位给出 $D''(\tau)=(24z^3-48z\tau)/\sqrt3+O(z^5)$，在 $\tau=O(z^2)$ 一致成立。用相对误差 $O(z^2)$ 的 $\tau_{\rm signed}\sim z^2/4$ 与同阶相对误差的 $D(0)\sim2z^3/\sqrt3$，得到关于 $p$ 的归一化二阶导数 $(12-6p)z^4/16+O(z^6)$。按零端值的格林函数积分即得所示修正及余项中的因子 $p(1-p)$。在充分高的标定下，直线插值高估了内部真实容差。 [切换与曲率复算](../replay/two-coarsenings-clock-and-frame.py)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
