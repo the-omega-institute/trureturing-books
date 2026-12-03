@@ -51,13 +51,13 @@ $$
 
 <a id="mirror-arc-qomega-rh-central-filter"></a>
 
-**用临界线上的零点给三个轴定标，穿喉还能留下一项与零点窗口无关的读数吗？** `MODEL / ARGUED` 在[中央子三角形](#mirror-arc-qomega-central-throat-berry)的同一组有向整代表上，取书中引用的经典 RH 为输入。在有限个非实非平凡零点上选取共轭对称的正权，总和归一为 $1$。令 $z_\rho=(\rho-1)/\rho$，由 $\operatorname{Re}\rho=1/2$ 有 $|z_\rho|=1$。沿三轴循环置换 $P$，我们选定一种测量：把 $v$ 与其带零点相位的循环副本相加，测量各窗口能量的平均值。于是
+**用临界线上的零点给三个轴定标，穿喉还能留下一项与零点窗口无关的读数吗？** `MODEL / ARGUED` 在[中央子三角形](#mirror-arc-qomega-central-throat-berry)的同一组有向整代表上，应用[本书引入的临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)。在有限个非实非平凡零点上选取共轭对称的正权，总和归一为 $1$。令 $z_\rho=(\rho-1)/\rho$，由 $\operatorname{Re}\rho=1/2$ 有 $|z_\rho|=1$。沿三轴循环置换 $P$，我们选定一种测量：把 $v$ 与其带零点相位的循环副本相加，测量各窗口能量的平均值。于是
 
 $$
 F_\rho=I+z_\rho P,\qquad K=\sum_\rho w_\rho F_\rho^*F_\rho=(2-t)I+tJ,\qquad t=\sum_\rho w_\rho\operatorname{Re} z_\rho .
 $$
 
-共轭配对消去虚部，$P+P^\top=J-I$。轴线 $(1,1,1)$ 上的特征值为 $k_\parallel=2+2t$，其正交平面上的特征值为 $k_\perp=2-t$。所选零点非实，故 $-1<t<1$，两值都严格为正。权重和相位的接法是本测量的额外选择。
+共轭配对消去虚部，$P+P^\top=J-I$。轴线 $(1,1,1)$ 上的特征值为 $k_\parallel=2+2t$，其正交平面上的特征值为 $k_\perp=2-t$。写 $\rho=1/2+i\gamma$，则 $\operatorname{Re}z_\rho=(\gamma^2-1/4)/(\gamma^2+1/4)$。首个正纵标满足 $14<\gamma_1<15$，故所选窗口内每个零点都有 $|\gamma|>1/2$。于是 $0<t<1$ 且 $k_\parallel>k_\perp>0$。[首个零点的严格区间](https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html)权重和相位的接法是本测量的额外选择。
 
 用 $C^n=(I+P)^n$ 连走 $n$ 个中央分支。在轴线上每步长度加倍，在正交平面上每步保长，且 $K$ 在各空间均为标量。故拉回的两项特征值变为 $4^n k_\parallel,k_\perp$。以 $c_n$ 表示新三个角方向中任意一对在该度规下的归一化**有符号**内积，则
 
@@ -66,7 +66,7 @@ c_n=\frac{4^n k_\parallel-k_\perp}{4^n k_\parallel+2k_\perp},\qquad
 \frac{1+2c_n}{1-c_n}=4^n\,\frac{1+2c_0}{1-c_0}.
 $$
 
-同一个零点窗口、同一组正向射线代表，在单帧三个中央分支前后各测一次，上式的两个比值相除精确得到 $64$。这是由转移矩阵和选定的正定谱核共同给出的跨层校准；只读平方保真度的仪器还需确定内积符号。零点谱在此提供内积，两种几何能否产生同一时钟或场方程仍需相应动力学。
+同一个零点窗口、同一组正向射线代表，在单帧三个中央分支前后各测一次，上式的两个比值相除精确得到 $64$。转移矩阵与选定的正定谱核给出这项跨层校准。对这些有向代表，每个整数 $n\ge0$ 都有 $4^n k_\parallel>k_\perp$，故 $c_n>0$。若仪器只测平方保真度 $f_n=c_n^2$，可取正根 $c_n=\sqrt{f_n}$ 恢复内积。零点谱在此提供内积，两种几何能否产生同一时钟或场方程仍需相应动力学。
 
 ## 有理自旋和乐与输运数域
 
