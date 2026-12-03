@@ -283,6 +283,63 @@ $$
 
 前者的最优风险最终严格大于 $\delta$，后者由重复制备最终达到严格小于 $\delta$ 的风险。风险随预算不增，夹逼最小整数预算，再令 $\varepsilon\downarrow0$，得到所述 $B_\delta(T)$ 渐近式。$\delta\ge1/2$ 时零预算足够。最终 $q_T<1$ 时，任意固定有限预算的所有策略都具有严格正风险：至多 $\lfloor B_T\rfloor$ 枚符号的两个密度均不小于 $(1-q_T)^{\lfloor B_T\rfloor}$，共同随机化不会降低这个重叠下界。因此 $\delta=0$ 不能由有限预算达到。
 
+## 固定偏转几何的尖锐相位预算 {#ou-tft-phase-budget-detuned}
+
+`MODEL / ARGUED` 固定[单角偏转通道](appendix-g-tft-rotation-parity.md#ou-tft-rotation-detuned-right-joins)的已知轴、$|s|<1$ 与 $0<\alpha<\pi$，记 $B=s\cos\alpha$、$D^2=1-B^2$。保留本页逐点有界、Haar 平衡的傅里叶制备类、每次隐藏零点前的经典标定选择，以及确定的逐路径相位预算；允许任意量子记忆、并行输入纠缠、自适应操作与停止。令 $R_T^{\rm q}(B_T;\alpha,s)$ 为该类的最优等先验风险。若 $B_T/L^2\to\beta\in[0,\infty)$，则
+
+$$
+\begin{aligned}
+E_*&=e_*\frac{\sin^2\alpha}{1-B^2},\\
+R_T^{\rm q}(B_T;\alpha,s)&\longrightarrow\Phi(-\sqrt{\beta E_*}),\\
+B_\delta^{\rm q}(T;\alpha,s)&\sim
+\frac{z_\delta^2(1-B^2)}{e_*\sin^2\alpha}L^2
+\qquad(0<\delta<1/2).
+\end{aligned}
+$$
+
+这里只替换完整调用的几何，制备合同与成本保持本页定义。算术输入仍是冻结经典 RH [@thm-ou-ch03-imported-rh]，以及前述有书面推导的[一致 Landau 标定](#ou-tft-phase-uniform-calibration)与零点计数归一化；新的风险与预算式是模型内的书面证明。
+
+**全量子自适应下界。** 给定过去与所选 $f_i$，带符号的通道系数为 $A_i=\sin\alpha\,\mu_T(f_i)$。局部风险节的[精确凸混合模拟](appendix-g-tft-rotation-parity.md#ou-tft-rotation-detuned-local-risk)仍成立：符号 $\ell_i$ 的条件均值为 $hA_i/D$，所选边界通道固定且与 $h$ 无关。已知负号可重标记；零偏置取公平符号。逐次模拟保留所有辅助系统。给定模拟符号的历史，后续量子操作、经典设置选择与停止都由与 $h$ 无关的条件处理产生。因此让判别者看到全部模拟符号，得到更有信息的自适应符号实验，且
+
+$$
+\begin{aligned}
+\max_i\frac{|A_i|}{D}&\le\frac{\sin\alpha}{D}q_T\to0,\\
+\sum_i\frac{A_i^2}{D^2}
+&\le\frac{e_T\sin^2\alpha}{D^2L^2}\sum_i|P_i|
+\le V_T^{\rm q}:=\frac{e_T\sin^2\alpha}{D^2}\frac{B_T}{L^2}.
+\end{aligned}
+$$
+
+把[自适应停止下界](#ou-tft-phase-adaptive-converse)中的最大偏置改为 $q_T\sin\alpha/D$，确定平方预算改为 $V_T^{\rm q}$。该证明的人工补全、共同参考律、特征函数误差与重叠积分逐项适用。由于 $e_T\to e_*$，得一致下界 $\liminf R_T^{\rm q}\ge\Phi(-\sqrt{\beta E_*})$。
+
+**达到性。** 固定前述有限最优集 $P_*$，重复其费耶尔制备 $f_T$，并以已知方向校准信号。取 $n_T=\lfloor B_T/|P_*|\rfloor$，则对 $\beta>0$，
+
+$$
+A_{T,*}=\sin\alpha\,|\mu_T(f_T)|\to0,\qquad
+n_TA_{T,*}^2\to\beta e_*\sin^2\alpha.
+$$
+
+在这 $n_T$ 次新鲜调用上使用局部风险节的并行 Dicke 态；$B=0$ 时改用精确的 $+X$ 符号读取。其风险达到所示极限。$\beta=0$ 由下界与随机猜测处理；预算比趋于无穷时用固定倍数 $L^2$ 的子预算再取极限，风险趋零。以 $\beta=(z_\delta\pm\varepsilon)^2/E_*$ 夹逼并令 $\varepsilon\downarrow0$，得到最小整数预算渐近式。
+
+**经典反馈与一次／两次直角的精确因子。** 若限制为每次独立制备不与辅助系统纠缠的单比特、不保留量子系统，仅用经典反馈与停止，则局部风险节的得分鞅下界适用，因为逐路径
+
+$$
+\sum_iA_i^2\le
+e_T\sin^2\alpha\,\frac{B_T}{L^2}.
+$$
+
+其最大单次系数不超过 $q_T\sin\alpha\to0$，调用数不超过 $\lfloor B_T\rfloor$。重复 $P_*,f_T$ 并恒取 $+X$ 达到下界，故此类的尖锐效率为 $E_*^{\rm cl}=e_*\sin^2\alpha$，风险极限为 $\Phi(-\sqrt{\beta E_*^{\rm cl}})$。旋转页的两次经典反馈改进与这里相容；它没有提高此类的局部渐近效率。
+
+在同一固定 $\alpha$、同一制备与成本下，把 $s\ne0$ 的一次直角系统和 $s=0$ 的两次直角基准比较，得到全量子固定错误率预算的精确渐近比
+
+$$
+\frac{B_{\delta,\mathrm{one\ right}}^{\rm q}(T)}
+{B_{\delta,\mathrm{two\ right}}^{\rm q}(T)}
+\longrightarrow1-s^2\cos^2\alpha.
+$$
+
+当 $s\cos\alpha\ne0$ 时该比严格小于一；在 $\alpha=\pi/2$ 处两者都是原效率 $e_*$。相对这个四分之一转角基准，一般有 $\sin^2\alpha/(1-s^2\cos^2\alpha)\le1$，因为分母减去分子为 $(1-s^2)\cos^2\alpha\ge0$，等号恰在 $\alpha=\pi/2$。一次直角的优势比较的是相同偏转角下的两个器件。直角数仍指旋转页展示的标定路径，纠缠判别探针不必沿该路径；轴或角度随 $T$ 变化、实际诱导圆弧度量以及输入纠缠制备成本均需各自的分析。
+
 ## 完整调用数与相位成本的差别 {#ou-tft-phase-cost-comparison}
 
 此前的显式增长素数制备使用完整集 $\mathcal P_Y$，每次支付 $d=\pi(Y)$ 个相位；这里 $\pi(Y)$ 是素数计数函数，常数 $\pi$ 仍为圆周率。素数定理和 $H\sim\log\log T$、$\log Y\sim\log\log T$ 给出
