@@ -352,7 +352,7 @@ $$
 
 记 $P(x)=\prod_j(x-x_j)$。端点预解式的余子式表明，谱函数 $F$ 的复交叉端口振幅为 $e^{-i\phi}\sum_j(1+88^2x_j^2)F(x_j)/P'(x_j)$ 的一个正倍数。记 $|F(x_j)|\le1$ 时振幅模长的最优值为 $G_*$，取 $P'(x_j)$ 的交替符号即可达到最优。依次相干施加四个移位凯莱因子 $C_{a,b}(x)=(x-a+ib)/(x-a-ib)$ 后再压缩到端口。中心与宽度的四组设置取 $(0.479723,0.050292)$、$(0.634369,0.126901)$、$(0.742948,0.031437)$、$(0.931137,0.011379)$。即使每组的中心与宽度各有至多 $10^{-5}$ 的独立绝对误差，所得增益仍大于 $0.99998G_*$。三个因子的乘积即使允许逆因子与共同相位，增益也不能超过 $0.9997663G_*$。其相位对齐后的实部分子至多为六次多项式，而八个贡献若都按交替符号同向加强，便需要七次变号。
 
-在归一化端口 Gram 模型的一条非极点纬线上，绕轴转四分之一圈，带标记的轴向布居保持不变。共用相位参考与实际因子设置时，两个正交分量合成的复振幅从 $g$ 变为 $-ig$，相距 $\sqrt2|g|$。上述增益界要求有限生成元已标定，并能读取这两个分量。[因子数推导、区间界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270441655) 若只读跨端口功率，已知逐点对角权与五个零混合矩时，可以用三道恢复八点制备的相对相位。[八点功率反演](appendix-g-native-phase-readouts.md#ou-eight-ordinate-cross-port-powers)
+在归一化端口 Gram 模型的一条非极点纬线上，绕轴转四分之一圈，带标记的轴向布居保持不变。共用相位参考与实际因子设置时，两个正交分量合成的复振幅从 $g$ 变为 $-ig$，相距 $\sqrt2|g|$。上述增益界要求有限生成元已标定，并能读取这两个分量。[因子数推导、区间界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270441655) 若八个频点的正半定端口谱原子各自秩至多为一，已知逐点对角权与五个零混合矩时，三个跨端口功率读数就可恢复有效频点间的相对相位。[八点功率反演](appendix-g-native-phase-readouts.md#ou-eight-ordinate-cross-port-powers)
 
 **调整两档抖动耦合（算例，`MODEL / ARGUED / CERT`）。** 给同端点等长的一次与两次直角路线分别指定投影 $WW^*/10$ 与它的复共轭，其中 $W$ 的四行是 $(2,1),(2,-1),(1,-2i),(1,2i)$。记忆标签选择该投影或其正交补，再除以二得到密度。用 [@thm-ou-ch03-imported-rh] 提供临界线输入，取首两个正零点纵坐标 $\alpha,\beta$，置 $k=\beta-\alpha$，四级生成元为 $A=\operatorname{diag}(\alpha,-\alpha,\beta,-\beta)$。[纵坐标证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time) · [等长直角路线](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)
 
@@ -690,7 +690,7 @@ $$
 
 令 $J$ 在 $0.01,0.21,-0.19$ 上均匀取值。两路的绝对中点依次为 $(0.11,0.31,0.09)$ 与 $(0.09,0.11,0.29)$。比较边缘读数分布时，$0.09$ 与 $0.11$ 对应的质量相消，只剩各占 $1/3$ 的一个不同读数。抖动律与其反射的全变差为 $1$，两路读数分布的全变差为 $1/3$。若每个报告值可分别施加绝对误差，使两分布相同的最小误差半径为 $[R(0.31)-R(0.29)]/2\approx0.0004349$。此时把两个不同读数移到共同中点即可。更小的半径下，最大读数仍超出另一条路线的可报告范围。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7343606165)
 
-在实轴上，沿用 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的边界核。记 $C(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}$，原始平方读数为 $Q(x,y)=C(x,y)^2$。若能精确保留一条起点射线，一道角度比较就能在独立安装误差下辨认两条等时路线。[零失谐参考](appendix-g-native-relative-rotation.md#ou-waist-stored-boundary-ray)
+在实轴上，沿用 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的边界核。记 $C(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}$，原始平方读数为 $Q(x,y)=C(x,y)^2$。附录中两条等时腰面路线具有不同的标定失谐幅值。精确保留零失谐起点射线后，当两路在失谐漂移及装架、报告角误差下的报告区间分离时，一道角度比较就能辨路。[零失谐参考](appendix-g-native-relative-rotation.md#ou-waist-stored-boundary-ray)
 
 **固定噪声下的六道腰球面读数（模型算例，手工推导与区间复算）。** 取同端点、等长的一转与二转路线，在静态乘积时空中以相同的恒定亚光速行进，固有时间相同。用 Levi–Civita 联络输运同一根腰面单位指针，得到不同的方向 $w_1,w_2$。取共同的平行单位法向 $e_3$，则抵达指针 $v_i=(3w_i+4e_3)/5$ 在这根法线上的投影均为 $4e_3/5$。令 $\Delta=\|w_2-w_1\|$，有符号读头 $(w_2-w_1)\cdot v/(3\Delta^2)$ 依次读出 $-1/10,1/10$。[腰球面上的等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
