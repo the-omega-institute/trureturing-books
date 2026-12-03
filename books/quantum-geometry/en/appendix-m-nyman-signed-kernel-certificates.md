@@ -1,6 +1,6 @@
 # M.8.7 Integrated absolute-coefficient certificates for signed Nyman kernels {#sec-appm-nyman-k14-signed-kernel}
 
-[The thirteen-function precision repair](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction) controls complete direction error by tightening the reciprocal enclosure. Adding the fourteenth function makes the shared kernel genuinely change sign at the first invertible cutoff. Geometrically, two local error directions can form an obtuse angle in the inverse Gram metric; a constant error sign need not maximize the energy. Integrating the mass of each nonnegative Bernstein basis function before taking absolute coefficient values retains the full cost of this sign change. The resulting certificate bounds squared direction error below $9991/10000<1$ for every integer $M\ge14$. Everything below is a **manual derivation, not formalized in Lean**. The fifteen-function extension recomputes the midpoint and explains why budgets beyond the first cutoff must also be checked. The sixteen-function continuation then retains mixed terms in a complete inverse sandwich to reduce the sufficient budget for one midpoint.
+[The thirteen-function precision repair](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction) controls complete direction error by tightening the reciprocal enclosure. Adding the fourteenth function makes the shared kernel genuinely change sign at the first invertible cutoff. Geometrically, two local error directions can form an obtuse angle in the inverse Gram metric; a constant error sign need not maximize the energy. Integrating the mass of each nonnegative Bernstein basis function before taking absolute coefficient values retains the full cost of this sign change. The resulting certificate bounds squared direction error below $9991/10000<1$ for every integer $M\ge14$. Everything below is a **manual derivation, not formalized in Lean**. The fifteen-function extension recomputes the midpoint and explains why budgets beyond the first cutoff must also be checked. The sixteen-function continuation then retains mixed terms in a complete inverse sandwich to reduce the sufficient budget for one midpoint. The seventeen-function seventh-order enclosure then exposes a precision obstruction: even a positive whole shared kernel can admit errors whose complete quadratic exceeds one.
 
 ## M.8.7.1 The actual Gram form and complete error
 
@@ -591,3 +591,128 @@ Here $e^{\top}\mathsf J_Me\le e^{\top}\mathsf J_{512}e\le b^{\top}\mathsf J_{512
 Two exact algorithms cross-checked all thirty moments, seventy-nine positive masses, the entire kernels at three selected cutoffs, all $496$ finite budgets and the infinite-tail sandwich. The first integrates in the power basis and uses Gaussian inversion and rank-one updates. The second reconstructs kernel factors at sixteen rational nodes, integrates degree-at-most-$328$ polynomials in $x$ at three hundred and twenty-nine rational Newton nodes with shifted moments $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$, and reconstructs $Q_k$ and the Bernstein basis at seventy-nine nodes. Separate positive LDL solves have exactly zero residuals; expanded and unexpanded expressions agree exactly at $M=16,18,511$. These are two algorithms by the same worker, neither independent review nor Lean verification. Integrability, actual-error membership and the matrix-order arguments remain the responsibility of the manual proof.
 
 This fixed sixteen-function certificate improves the sufficient guarantee for one midpoint. It does not compare actual errors between fifteen and sixteen functions or prove vanishing error with dimension, Nyman density, zero simplicity or an independent RH proof; the derivation does not use the separate frozen classical RH theorem.
+
+## M.8.7.7 Seventeen functions: a positive kernel still admits a seventh-order obstruction {#sec-appm-nyman-k17-seventh-order-obstruction}
+
+The sixteen-function certificate does not automatically extend to the next dimension. The entire first-cutoff kernel remains positive with seventeen functions, but the new factor's seventh-order reciprocal enclosure admits two constant-sign errors whose complete direction quadratics both exceed one. This is a **manual derivation, not formalized in Lean**. The obstruction concerns the specified midpoint and its allowed error set; it does not lower-bound the error at the actual anchor.
+
+### M.8.7.7.1 The new period, seventh-order reciprocal and all thirty-two moments
+
+Now take $Tc=\sum_{k=1}^{17}c_k\rho_k$, $a_k=1/k$, and columns $e_k-e_1/k$ of $Z_0$ for $2\le k\le17$. Redefine the objects in this new space by
+
+$$
+\begin{aligned}
+v_j&=\left(\frac{j\bmod k}{k}\right)_{k=2}^{17},&
+A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&
+A&=\lim_{M\to\infty}A_M,\\
+\mathsf J_M&=A_M^{-1},&
+q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),\\
+B&=\sum_{k=2}^{17}\left(\frac{k-1}{k}\right)^2,&
+0&\preceq A-A_N\preceq\frac BN I.
+\end{aligned}
+$$
+
+Integration over the open cells and telescoping again give these identities and the tail bound. Bounded residue vectors ensure convergence of the series and integrals. The first sixteen vectors are independent: coordinate seventeen first gives $\sum_jjc_j=0$, and the other coordinates give $\sum_j\lfloor j/k\rfloor c_j=0$. Descending from coordinate sixteen to two eliminates the coefficients, ending with $c_1=0$. Thus $A_M$ is positive definite exactly when $M\ge17$.
+
+Retain the fully specified $S_{16}$, $H_{16}^{\pm}$, $P_k$, $R_k$ and $G^{\pm}$ above, adding only the following factor and its seventh-order bounds:
+
+$$
+\begin{aligned}
+S_{17}&=S_{16}P_{17}=\prod_{d=2}^{17}\Phi_d,&
+Q_k&=R_kS_{17}/P_k\quad(2\le k\le17),\\
+z_{17}&=1-P_{17}/17\in[0,16/17],&
+h_{17}^-&=\frac1{17}\sum_{j=0}^{7}z_{17}^j,&
+h_{17}^+&=h_{17}^-+z_{17}^8,\\
+P_{17}h_{17}^-&=1-z_{17}^8,&
+P_{17}h_{17}^+-1&=(P_{17}-1)z_{17}^8\ge0,\\
+H_{17}^{\pm}&=H_{16}^{\pm}h_{17}^{\pm},&
+H_{17}^-&\le1/S_{17}\le H_{17}^+.
+\end{aligned}
+$$
+
+The retained choices are therefore $\ell_{13}=7$, $\ell_{11}=3$ and $\ell_3=\ell_4=\ell_5=\ell_7=1$, with the new choice $\ell_{17}=7$. Every $P_k$ divides $S_{17}$, which divides $P_{12252240}$; the period is $12252240=\operatorname{lcm}(1,\ldots,17)$. The degree of $S_{17}$ is $95$, every $Q_k$ has degree $94$, and $S_{17}(0)=1$, $S_{17}(1)=12252240$. The quotient factors are positive on $[0,1]$, so each $Q_k\ge0$. The lower and upper reciprocal products have degrees $283$ and $378$.
+
+The anchor integral again follows from the nonnegative residue generating series. Use the established composite quadrature bounds and their continuous endpoints to redefine the entire midpoint and width:
+
+$$
+\begin{aligned}
+q&=\int_0^1\frac{Q(x)K(x)}{S_{17}(x)}\,dx,\\
+L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{17}^-(t^4),\\
+U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{17}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,\\
+\mathcal C&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ real measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+Here $L\le K(t^4)/S_{17}(t^4)\le U$, with the full Jacobian $4t^3$. Both $D,m$ have degree $1527$, and the thirty-two moment integrands have degree at most $1906$. Termwise monomial integration respecifies all sixteen width moments and sixteen midpoint moments; no numerical midpoint is inherited from sixteen functions. Taking $\xi=(K(t^4)/S_{17}(t^4)-m)/D$ where $D>0$, and zero elsewhere, proves $q-\widehat q\in\mathcal C$. The constant choices $\xi=-1,+1$ also prove $-b,+b\in\mathcal C$.
+
+### M.8.7.7.2 Positivity controls only the anchor energy
+
+Expand in the degree-ninety-four Bernstein basis and integrate each basis mass:
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{94}{i}x^i(1-x)^{94-i},&Q&=Z\beta,\\
+Z_{ki}&=\sum_{r\le i}[x^r]Q_k\frac{\binom{i}{r}}{\binom{94}{r}},&
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt
+ \quad(0\le i\le94),\\
+b&=Z\omega,&e&=Z\eta,&|\eta_i|&\le\omega_i\quad(e\in\mathcal C).
+\end{aligned}
+$$
+
+The continuous function $D\ge0$ satisfies $D(0)>0$, and every basis function is positive in the open interval, so all ninety-five masses are strictly positive. Exact rational computation bounds the entire coefficient matrix:
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{17}Z)_{ij}&=2,\\
+1.45490446&<b^{\top}\mathsf J_{17}b<1.45490447,\\
+e^{\top}\mathsf J_{17}e&\le b^{\top}\mathsf J_{17}b
+ \qquad(e\in\mathcal C).
+\end{aligned}
+$$
+
+The last line follows from the nonnegative Bernstein basis, Fubini and $|\xi|\le1$; both constant-sign endpoints attain equality. This anchor energy already exceeds one, but alone it cannot lower-bound complete direction error: the mixed terms can still cancel. The complete quadratic must be checked directly.
+
+### M.8.7.7.3 Two endpoint obstructions for the infinite-Gram quadratic
+
+The constraint $a^{\top}c=1$ remains an affine normalization. Completing the square gives the actual minimum direction and defines, for every real error vector,
+
+$$
+\begin{aligned}
+w_*&=T(e_1-Z_0A^{-1}q),&y_M&=\mathsf J_M\widehat q,&r_M&=e_1-Z_0y_M,\\
+\mathcal F_M(e)&=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),\\
+\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q).
+\end{aligned}
+$$
+
+Only the actual-anchor error identifies $w_*$ in the last line. A general allowed error $e$ corresponds to the synthetic comparison direction $T(e_1-Z_0A^{-1}(\widehat q+e))$; the endpoint obstructions below concern these comparison directions.
+
+Take $N=4096$, expand completely, then sandwich the Gram matrix and its inverse separately:
+
+$$
+\begin{aligned}
+A_N^+&=A_N+(B/N)I,&L_N&=(A_N^+)^{-1},&
+L_N&\preceq A^{-1}\preceq\mathsf J_N,\\
+y&=\mathsf J_{17}\widehat q,&u&=\widehat q+e,\\
+\mathcal F_{17}(e)&=y^{\top}Ay-2y^{\top}u+u^{\top}A^{-1}u,\\
+y^{\top}A_Ny-2y^{\top}u+u^{\top}L_Nu
+ &\le\mathcal F_{17}(e)\le
+ y^{\top}A_N^+y-2y^{\top}u+u^{\top}\mathsf J_Nu.
+\end{aligned}
+$$
+
+This retains every mixed term, requires no commutation, and does not assume constant-sign endpoints maximize complete error. Exact calculation gives strict rational intervals for the sandwich quantities; every finite decimal denotes an exact rational:
+
+| Allowed error | Interval for the lower sandwich quantity | Interval for the upper sandwich quantity |
+| --- | --- | --- |
+| $e=-b$ | $(1.63469908,1.63469909)$ | $(1.65630930,1.65630931)$ |
+| $e=+b$ | $(1.09597669,1.09597670)$ | $(1.16144194,1.16144195)$ |
+
+Thus $\mathcal F_{17}(-b)>1.63469908>1$ and $\mathcal F_{17}(+b)>1.09597669>1$. Either endpoint refutes the assertion that this midpoint and enclosure satisfy $\mathcal F_M(e)<1$ for every $M\ge17$ and every $e\in\mathcal C$. The sandwich bounds the complete quadratic involving the infinite Gram matrix itself. Refining the tail bound alone or changing the inverse-sandwich cutoff cannot repair this false universal assertion. Improving reciprocal or quadrature precision changes the midpoint and allowed error set, requiring fresh moments and a new complete quadratic calculation.
+
+Two exact algorithms checked all thirty-two moments, ninety-five positive masses, all $9025$ kernel coefficients and the lower and upper sandwiches at both endpoints. The first integrates in the power basis and directly inverts rational matrices. The second reconstructs reciprocal products at three hundred and seventy-nine rational Newton nodes and quadrature kernel factors at sixteen nodes, then integrates with shifted moments $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$. It reconstructs $Q_k$ and the Bernstein basis at ninety-five nodes and uses positive LDL solves with exactly zero residuals. These are two algorithms by the same worker, neither independent review nor Lean verification; the analytic integrals, measurable error set and matrix-order arguments are supplied by the manual proof above.
+
+This obstruction does not lower-bound actual-anchor direction error or prove seventh-order optimality, monotonicity of actual errors in the cutoff, density with growing dimension, zero simplicity or an independent RH proof; the derivation does not use the separate frozen classical RH theorem. The eight- through sixteen-function certificates and the thirteen-function precision obstructions retain their original midpoints and allowed error sets.
