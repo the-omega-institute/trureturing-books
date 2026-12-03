@@ -17,15 +17,87 @@ On the native rectangle put $h=\sin^2a\sin^2b$. The absolute difference of the c
 
 ## D.5.2 Which signs are missing from a catalogue of rays? {#mirror-ou-ray-gram-cycle-signs}
 
-[Which signs are missing from a catalogue of rays?](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-ray-gram-cycle-signs)
+For two labeled mirror catalogues in distinct oriented classes, the [one- and two-operation criterion](#mirror-ou-ray-ternary-depth-classification) gives the minimum operation count for a nonzero separation. The [finite congruence obstruction](#mirror-ou-ray-congruence-obstruction) addresses whether the separation can reach one.
+
+`ARGUED` With only projective overlaps $P_{ab}=G_{ab}^2$, the signed Gram matrix used above needs additional information. Join labels whose overlap is nonzero. Changing a spinor representative's sign switches all adjacent edge signs, while the product around any cycle stays fixed. Choose a spanning forest and choose representatives along its trees to make all tree inner products positive. Each remaining edge sign then equals the sign of its fundamental cycle with the tree. Thus the pairwise magnitudes and these cycle signs determine the catalogue up to an overall orthogonal map and individual representative signs. For an actual catalogue of rank at most four this supplies a sufficient set of additional readings. [Chien & Waldron](https://arxiv.org/abs/1312.5393)
+
+Pairwise projective data can genuinely miss a sign. Take three spinors with all three pairwise inner product magnitudes equal to $1/4$. The positive and negative cycle choices give Gram determinants $1-3/16+2/64$ and $1-3/16-2/64$. Both Gram matrices are positive definite and realizable in a real three-dimensional subspace, with identical projective overlaps.
+
+If the recovered catalogue spans real four-space, one can also decide whether an orientation-preserving map identifies it with its mirror. An orthogonal map fixing each labeled ray must multiply each representative by a sign. Preservation of inner products makes that sign constant on each connected component of the nonzero-overlap graph. The component spans are mutually orthogonal. Negating a component of rank $r$ multiplies the ambient orientation by $(-1)^{r}$. Thus a component of odd rank lets an orientation-preserving map identify the mirror. If all ranks are even, one orthogonal equivalence class splits into two oriented classes. Below full rank, reflection in a direction perpendicular to the total span adjusts the orientation.
+
+`ARGUED` On four linearly independent inputs, permuting the labeled operands sometimes suffices to detect orientation. Put $x=G_{12}G_{34},y=G_{13}G_{24},z=G_{14}G_{23}$. Under permutations the scalar $S$ in the preceding formula can take the values $x+y-z,x+z-y,y+z-x$. These three vanish together exactly when $x=y=z=0$. Thus two specified mirror catalogues admit a distinguishing test with one ternary operation and projective comparison to a catalogue ray exactly when four linearly independent inputs can be partitioned into two pairs, each with nonzero inner product. A repeated label gives $D=0$ and cannot witness the distinction in this test.
+
+Take five native rays from §38.18, represented by $1,i,j,k,H$, where $H=(1+i+j+k)/2$. The nonzero-overlap graph joins the center $H$ to four mutually orthogonal rays. It is connected and the span has dimension four, so quaternion conjugation gives a labeled mirror in a different oriented class. No four labels can supply the two nonorthogonal pairs. Every one-operation test against a catalogue ray therefore agrees on the mirrors.
+
+With two ternary operations form $U=[H,1,i]$ and then $V=[U,H,1]=Hi\bar H$. Compare the result projectively with $j$. Conjugation by $H$ cycles $i,j,k$, giving $V=j$ and reading one on the original catalogue. On the mirror, the same labeled program gives $\bar H(-i)H=-k$ and reads zero against the mirrored $-j$. Independent sign changes of the inputs preserve the ray at every step. Thus for this catalogue exactly two ternary operations suffice in a model that starts with catalogue preparations, uses the given heap operation, and compares the synthesized output with an original ray.
+
+`ARGUED` Replace the central ray by any unit spinor $h=w+xi+yj+zk$, retaining the labeled rays $1,i,j,k$. The pairwise projective readings now give $w^2,x^2,y^2,z^2$. If all four are nonzero, any realization of the same data can only choose coordinate signs once the four coordinate rays are fixed. The product of the four sign changes determines the orientation of that transformation and is invariant under an overall sign change of $h$. The two oriented classes thus differ by the sign of $wxyz$. If a coordinate vanishes, its axis can be reflected while fixing the entire catalogue, placing the mirror in the same oriented class.
+
+The same two-operation conjugation $hi\bar h$ compared projectively to $j$ gives the following readings on the original catalogue and its conjugate mirror,
+
+$$
+P_+=4(xy+wz)^2,\quad P_-=4(xy-wz)^2,\quad
+P_+-P_-=16wxyz .
+$$
+
+since the $j$ component of $hi\bar h$ is $2(xy+wz)$, while for the inverse rotation it is $2(xy-wz)$. The known squared coordinates give the average prediction $4(x^2y^2+w^2z^2)$. The sign of a terminal reading's displacement from this average therefore determines the orientation. With all four coordinates nonzero, two ternary operations are necessary and sufficient. When any coordinate vanishes this catalogue has no distinct mirror class to resolve. By the arithmetic–geometric mean inequality, the full gap $|16wxyz|=1$ is attained exactly when all four coordinate magnitudes are $1/2$.
+
+Using the orthogonal-rectangle input $h=q_\pm$ as the central ray gives gap magnitude $\sin^2a\sin^2b$, with leading term $a^2b^2$ for two short edges. With the other calibrations exact, absolute error strictly below $8|wxyz|$ suffices to separate the two specified mirrors using this single reading. At that value the midpoint becomes consistent with both.
+
+`ARGUED` The star catalogue's labels are part of the observation. Let the four orthogonal leaf rays be $e_i$ and the nonzero hub coordinates be $h_i$. Their weights $h_i^2$ are available from projective overlap. Given a pair of mirror preparations, erasing some leaf labels permits exchanges only when the weights and all retained labels agree. An orthogonal map $T$ preserving the resulting catalogue and the hub ray is a signed permutation satisfying
+
+$$
+Te_i=\epsilon_i e_{\sigma(i)},\qquad
+\epsilon_i=\delta\,h_{\sigma(i)}/h_i,\qquad
+\det T=\operatorname{sgn}(\sigma).
+$$
+
+Here $Th=\delta h$ with $\delta=\pm1$. The product of the $\epsilon_i$ is one because the four coordinate ratios have product one. Conversely the formula realizes every allowed permutation by a choice of signs. The mirror catalogues therefore remain in distinct oriented classes precisely when every interchangeable equal-weight class is a singleton. For a three-leaf star, use the orthogonal complement as a fixed fourth coordinate line and the same argument applies.
+
+For a class of $m$ previously indistinguishable equal-weight leaves, giving individual names to $m-1$ of them is both necessary and sufficient. Two unnamed equal-weight leaves still admit a transposition, which reverses orientation. At $H=(1+i+j+k)/2$ all four leaf weights equal $1/4$. At least three leaves must be identifiable to retain the mirror distinction tested by the two ternary operations. If all four weights are different, they already identify the leaves.
+
+`MODEL` The two ternary operations above use the actually prepared hub as an operand. With externally oriented gate addresses from §38.18 one can specify a different experiment explicitly. Fix a laboratory frame and take the candidate inputs to be $h=w+xi+yj+zk$ and $\bar h$. Apply the same gate $p\mapsto Lp\bar R$ to both and compare with the laboratory scalar ray. Its projective reading is $\langle v,p\rangle^2$ with $v=\bar L R$. A coordinate ray $v$ gives identical readings. For $v=(1,\epsilon_x,\epsilon_y,\epsilon_z)/2$ the difference is $w(\epsilon_x x+\epsilon_y y+\epsilon_z z)$.
+
+`CERT` Among the $64$ gates each of the eight half-integral rays appears as a reference $4$ times, and each of the four coordinate rays $8$ times. Thus the largest absolute gap for this calibrated scalar readout is $|w|(|x|+|y|+|z|)$. For the hub $H$ above, address $30$ implements $p\mapsto HpH$. The original candidate gives $H^3=-1$ and the mirror candidate gives $H\bar H H=H$. The projective readings are one and $1/4$, separated by $3/4$. This single-address experiment uses the same external rotors and scalar reference on both preparations. The intrinsic experiment assembles $hi\bar h$ from the actual input.
+
+`ARGUED` The classification by a single sufficient operation is sensitive to exact orthogonality, and its precision requirement can be tracked continuously. Keep $1,i,k,H$ fixed in the five-ray example and replace the comparison leaf $j$ by $j_\theta=j\cos\theta+i\sin\theta$, with $0<\theta<\pi/4$. The only new edge between leaves is $i,j_\theta$. A matching for a one-operation mirror test must consist of this edge and an edge from $H$ to $1$ or $k$. On these quadruples $|S|=\sin\theta/2$ and $|D|=\cos\theta/2$, since the other two matching products vanish and only the $j$ component contributes to the determinant. The largest projective gap over all one-operation tests is therefore $\sin\theta\cos\theta$.
+
+The two-operation conjugation $Hi\bar H$ compared with $j_\theta$ reads $\cos^2\theta$ on the original catalogue and zero on its conjugate mirror. Suppose each probability reading has absolute error bounded by $\delta$ with arbitrary sign. In the range
+
+$$
+\tfrac12\sin\theta\cos\theta\leq\delta<\tfrac12\cos^2\theta
+$$
+
+this nested test separates the two specified mirrors, while every one-operation catalogue comparison has overlapping error intervals. As $\theta$ decreases to zero the ratio of the optimum one-operation gap to this two-operation gap is $\tan\theta$. The allowed synthesis depth and the instrument's absolute resolution must therefore be specified together when testing observational equivalence near native orthogonality.
 
 ## D.5.3 How much separation can one extra ternary operation give? {#mirror-ou-ray-three-step-optimum}
 
-[How much separation can one extra ternary operation give?](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-ray-three-step-optimum)
+`MODEL` Take the star catalogue with rational ray representative $h=(1+2i+3j+4k)/\sqrt{30}$ and the four coordinate rays. Each operation may take any three reproducible preparations already available, including repeated selections. Compare the final ray with an original catalogue ray. The two inputs are the catalogue and its quaternion conjugate. Count the total number of ternary operations, allowing a prepared intermediate ray to be reused in subsequent steps.
+
+`CERT` At most two operations give a largest absolute projective gap of $32/75$. At most three raise it to $27008/28125$. One attaining program is
+
+$$
+U=[1,h,j],\qquad V=[k,h,U],\qquad W=[V,h,V],
+$$
+
+followed by comparison with $h$. Although two operations already distinguish the mirrors, the third raises the gap from about $0.427$ to about $0.960$ in this example.
+
+To check optimality, record each available state as a pair of rays, one output of the same program on each mirror. A nonzero integer quaternion represents a ray, with common coordinate factors and the overall sign removed for exact deduplication. One operation produces $26$ new state pairs beyond the original five. Enumerating pairs of new states that can coexist after two operations gives $1051$ possibilities up to storage order. For each possibility use both states with the original catalogue and scan every triple of operands for the third operation and every terminal comparator. The numbers of distinct reachable output pairs within two and three operations are $200$ and $3364$. This enumeration retains whether two intermediates can be prepared jointly within the program budget.
 
 ## D.5.4 Joint closure of the two mirror outputs {#mirror-ou-mirror-joint-reachability}
 
-[Joint closure of the two mirror outputs](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-mirror-joint-reachability)
+`ARGUED` Allow reproducible exact inputs and any finite number of ternary operations. The joint closure of the outputs on both mirrors can then be determined. Based at the scalar ray, spinor rays form the rotation group $SO(3)$ with product and inverse realized by $[X,1,Y]$ and $[1,X,1]$. Regard the hub $h=\cos\theta+n\sin\theta$ as a spatial rotation $R$ of angle $2\theta$ about unit axis $n$. Suppose all three coordinates of $n$ are nonzero and $\theta/\pi$ is irrational. The group of output pairs attainable by the same program on the two mirrors has closure equal to the whole of $SO(3)\times SO(3)$.
+
+Indeed, the seeds include pairs of identical coordinate half-turns and the hub pair $(R,R^{-1})$. Integer powers of the latter are dense in a one-parameter subgroup, so the Lie algebra of the closure contains an anti-diagonal direction. Under the usual identification of infinitesimal rotations with vectors one has
+
+$$
+(n,-n),\qquad
+[(u,-u),(v,-v)]=(u\times v,u\times v)
+$$
+
+where the second expression gives diagonal directions from anti-diagonal brackets. Conjugating the first pair simultaneously by the coordinate half-turns negates any two coordinates of $n$. Since its three coordinates are nonzero, these vectors span three-space. This gives the full anti-diagonal subspace, and its brackets give the full diagonal algebra. Together they span the six-dimensional Lie algebra of the product. Connectedness of the product gives the claimed closure by the closed subgroup theorem. [MIT 18.755](https://live.ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
+
+For $h=(1+2i+3j+4k)/\sqrt{30}$ one has $2\cos(2\theta)=-28/15$. If $\theta/\pi$ were rational, this rational algebraic integer would have to be an integer, proving irrationality in this example. For each positive tolerance there is a finite program with outputs close to the scalar ray and to the $i$ ray, respectively. Its projective gap against the scalar reference approaches one. The required operation count and the existence of exact unit contrast require further analysis.
 
 ## D.5.5 A rational ray with unattained unit contrast {#mirror-ou-ray-congruence-obstruction}
 
@@ -91,11 +163,27 @@ If the powered test above is run first, using $O(\log p)$ ternary operations wit
 
 ## D.5.11 Exact unit contrast at the native tetrahedral hub {#mirror-ou-ray-native-joint-subgroup}
 
-[Exact unit contrast at the native tetrahedral hub](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-ray-native-joint-subgroup)
+`ARGUED` The native hub $H=(1+i+j+k)/2$ permits an exact description of every output pair. In the ray group write $K=\{1,i,j,k\}$, identifying overall signs. This is the Klein four-group. The tetrahedral rotation group is $G=K\rtimes\langle H\rangle$, with cyclic quotient $G/K$ of order three. Each seed pair has inverse components in this quotient, so all output pairs lie in
+
+$$
+\{(g_1,g_2)\in G^2:\ g_1K=(g_2K)^{-1}\}.
+$$
+
+Conversely the seeds contain the diagonal pairs $(v,v)$ for $v\in K$. Conjugation by $(H,H^{-1})$ gives $(\sigma v,\sigma^{-1}v)$, where $\sigma$ cycles the three nonidentity elements. The latter subgroup meets the diagonal only at the identity since $\sigma v=\sigma^{-1}v$ requires $\sigma^2v=v$. Both lie in the abelian group $K\times K$, so they generate all $16$ pairs. Multiplying by the three powers of the hub pair gives all $48$ pairs in the displayed set. Each mirror separately has $12$ reachable outputs. The quotient condition specifies exactly which can be reached together by the same program.
+
+`CERT` Starting at the same input $1$, the §38.18 addresses $(1,6,15,10,42)$ applied individually prepare the rays $1,i,j,k,H$, respectively. Exact quaternion traversal from these labeled rays and their mirrors gives the stated $48$ pairs. In particular every pair in $K\times K$ is exactly reachable and a scalar reference can separate outcomes one and zero.
 
 ## D.5.12 Which four-dimensional ray catalogues require the second operation? {#mirror-ou-ray-ternary-depth-classification}
 
-[Which four-dimensional ray catalogues require the second operation?](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-ray-ternary-depth-classification)
+`ARGUED` Fix a finite labeled set of rays and collapse repeated rays to single vertices. Compare this catalogue with its specified mirror by applying ternary operations to available preparations and testing the output against an original ray. If the span is four-dimensional and the mirrors belong to different oriented classes, one operation suffices except for **one hub incident to three or four mutually orthogonal leaves**. This exceptional shape requires exactly two operations. Incidence here means nonzero real inner product.
+
+First suppose the graph is disconnected. Distinct mirror classes require every component to have even rank, so there must be two rank-two components. Choose two distinct adjacent rays from each. The pairs lie in orthogonal subspaces and together form a basis with the required matching, giving a one-operation test. Now consider a connected spanning graph. Take the two-plane spanned by the endpoints of each edge. Two planes with zero intersection again provide a basis with the required matching. Otherwise every two edge planes meet nontrivially.
+
+Choose distinct edge planes. They meet in a line $L$ and span a three-space $E$. Since the edge planes together span four-space, some edge plane lies outside $E$. Its intersections with the two chosen planes must be the same line, since otherwise they would span it inside $E$. Its intersection with $E$ is thus exactly $L$. The same argument puts $L$ in every edge plane outside $E$. Each edge plane inside $E$ must intersect the one outside and therefore also contains $L$.
+
+Group rays other than $L$ by the plane they span with $L$. Rays in different groups must be orthogonal, since an edge between them would span a plane containing $L$ and the groups would coincide. Full rank gives at least two groups, so connectedness requires $L$ itself to be a catalogue ray. If a group contained two distinct rays, they would span its entire plane including $L$. All other groups would then be orthogonal to $L$, contradicting connectedness. Thus every group is a single leaf nonorthogonal to $L$. Full rank requires three or four such leaves. Send any three to $1,i,j$ by an orientation-preserving map. The hub has nonzero components along these three directions. Full rank or its nonzero overlap with a fourth leaf gives a nonzero fourth component. The preceding two-operation conjugation test therefore has a positive separation. An oriented orthogonal change of four-dimensional coordinates acts by left and right unit rotors, preserving the heap and the projective readings.
+
+`CERT` For a finite replay take all $12$ Hurwitz unit rays, four coordinate axes and eight half-integral units modulo overall sign. Among all their spanning subsets, $3410$ admit a one-operation test, $120$ require two operations, and $3$ are properly congruent to their mirrors.
 
 ## D.5.13 Can a paired-zero projection read a mirror sign? {#mirror-ou-ray-rh-biased-comparison}
 
@@ -136,715 +224,31 @@ N^2|m/N-p_*|=\frac{|N^2-7j^2|}{2\sqrt7\,|1+\sqrt7 j/N|},\qquad |\Phi'_1(p_*)|=\f
 $$
 On any subsequence with bounded $N^2e_N$ the optimizing fractions must tend to $p_*$. The numerator is at least two, giving the lower bound. For $N+j\sqrt7=(3+\sqrt7)(8+3\sqrt7)^k$ the norm stays two, both coefficients are odd, and $j/N\to1/\sqrt7$. These switches attain the limiting bound. `CERT` Switching after $31$ of $45$ ticks gives an error of approximately $0.000339485$ radians. The quadratic rate describes an optimal subsequence of tick counts.
 
-- <a id="mirror-s-arc-rational-clock-split"></a>[Which travelling-clock readings are possible at the same arc spread, endpoints and total laboratory time?](ch03-s04-mirror-clock-resolution.md#clock-field-rational-clock-split)
-- <a id="mirror-s-arc-fixed-clock-field"></a>[Which clock fields can S-arcs between one pair of endpoints measure?](ch03-s04-mirror-clock-resolution.md#clock-field-fixed-clock-field)
-- <a id="mirror-s-arc-translated-clock-field"></a>[Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
-- <a id="mirror-s-arc-translated-orthogonal-response"></a>[Which clock-field readings improve when the translated apparatus is also turned through a right angle?](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
-- <a id="mirror-s-arc-reunion-gyroscope"></a>[Can two clocks on different Taiji arcs reunite with the same velocity and elapsed time, carrying gyroscopes a quarter-turn apart?](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
-- <a id="mirror-s-arc-proper-speed-budget"></a>[How tightly does speed variance determine the proper-time deficit on a Taiji loop?](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
-- <a id="mirror-s-arc-reunion-clock-field"></a>[Which regional rate difference disappears when only the clock at reunion is read?](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-clock-field)
-- <a id="mirror-s-arc-rindler-reunion"></a>[When do the two clocks disagree in an accelerated laboratory?](ch03-s04-mirror-clock-resolution.md#clock-field-rindler-reunion)
-- <a id="mirror-s-arc-local-speed-reunion"></a>[How can clocks regulated at constant local speed meet at one event?](ch03-s04-mirror-clock-resolution.md#clock-field-local-speed-reunion)
-- <a id="mirror-s-arc-two-speed-curvature"></a>[Can two speed settings on the same arc guides distinguish laboratory acceleration from tidal curvature?](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-curvature)
-- <a id="mirror-s-arc-planar-tidal-clock"></a>[With only one speed setting, can rotated guides and an intermediate clock reading recover tidal curvature?](ch03-s04-mirror-clock-resolution.md#clock-field-planar-tidal-clock)
-- <a id="mirror-s-arc-two-speed-all-radii"></a>[If both paths keep reporting equal times as the apparatus shrinks, when does this force a uniform rate throughout the section?](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-all-radii)
-- <a id="mirror-s-arc-finite-radii-rms"></a>[Can a finite set of shrinking arcs constrain the regional rate when every clock reading has an error allowance?](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-rms)
-- <a id="mirror-s-arc-finite-radii-hidden-lapse"></a>[Can exact two-speed agreement on an arbitrary finite list of radii exclude a smooth, nonuniform lapse?](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-hidden-lapse)
-- <a id="mirror-s-arc-absolute-ring-lapse"></a>[If two absolute clock readings are retained, is a whole sequence of radii needed?](ch03-s04-mirror-clock-resolution.md#clock-field-absolute-ring-lapse)
-- <a id="mirror-s-arc-null-speed"></a>[Can one find the speed that makes the clocks agree using a single guide radius?](ch03-s04-mirror-clock-resolution.md#clock-field-null-speed)
-- <a id="mirror-s-arc-rational-equatorial-budget"></a>[When does a travelling clock realize the rational time–space allocation of the minimal arc body?](ch03-s04-mirror-clock-resolution.md#clock-field-rational-equatorial-budget)
-- <a id="mirror-s-arc-unmatched-clock-laws"></a>[Can unpaired arc spreads and clock rates test whether they describe the same routes?](ch03-s04-mirror-clock-resolution.md#clock-field-unmatched-clock-laws)
-- <a id="mirror-s-arc-sharp-velocity-dispersion"></a>[How much velocity variation does a paired clock record require?](ch03-s04-mirror-clock-resolution.md#clock-field-sharp-velocity-dispersion)
-- <a id="mirror-s-arc-unpaired-clock-confidence"></a>[How reliably do unequal samples detect incompatibility when the clocks have measurement error?](ch03-s04-mirror-clock-resolution.md#clock-field-unpaired-clock-confidence)
-- <a id="mirror-s-arc-three-preparation-measures"></a>[Does a common arrival time determine the clock-rate distribution an observer reads?](ch03-s04-mirror-clock-resolution.md#clock-field-three-preparation-measures)
-- <a id="mirror-s-arc-preparation-threshold-spacing"></a>[Do any two distinct clock thresholds distinguish the three preparations, and which errors depend on their spacing?](ch03-s04-mirror-clock-resolution.md#clock-field-preparation-threshold-spacing)
-- <a id="mirror-s-arc-observer-window-lune"></a>[Which reading changes when the memory window rotates, the spherical lune reverses or the path is marked?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-observer-window-lune)
-- <a id="mirror-s-arc-lune-gram-width"></a>[Can the real Gram determinant and handedness still leave the width of a lune ambiguous?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-lune-gram-width)
-- <a id="ou-memory-lune-assisted-fringes"></a>[Can the lune phase be read using only the markers inside the memory window?](ch03-s04-mirror-clock-resolution.md#clock-cut-memory-lune-assisted-fringes)
-- <a id="mirror-s-arc-stationary-meridian-pin"></a>[Do a common arrival time and stationary action select a unique meridian?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-stationary-meridian-pin)
-- <a id="mirror-s-arc-unread-cut"></a>[When does an extra orthogonal path record preserve an endpoint reading?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-unread-cut)
-- <a id="mirror-s-arc-ordered-luders-cuts"></a>[Can an endpoint detector tell the order of two cuts along different axes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-ordered-luders-cuts)
-- <a id="mirror-s-arc-retained-clock-angle"></a>[Can an observer calibrate the arc parameter by retaining both outcomes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-retained-clock-angle)
-- <a id="mirror-s-arc-two-cut-transport"></a>[Which records distinguish the direction of an unknown transport between cuts?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-transport)
-- <a id="mirror-s-arc-two-cut-affine-transport"></a>[How can two cuts distinguish transported information from a device that resets the state?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-affine-transport)
-- <a id="mirror-s-arc-fractran-click-memory"></a>[A divisibility rule can reproduce a click rate. What correlations would two clicks reveal?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-fractran-click-memory)
-- <a id="mirror-s-arc-hexagram-click-memory"></a>[How much memory do the 64 hexagram gates need to generate nine clicks in a 25-tick cycle?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-hexagram-click-memory)
-- <a id="mirror-s-arc-rotor-finite-click-test"></a>[How many ticks rule out a rotor that generates the record from its current state alone?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-rotor-finite-click-test)
-- <a id="mirror-s-arc-click-bit-errors"></a>[How long must the observer read if one recorded bit can be wrong?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-click-bit-errors)
-- <a id="mirror-s-arc-reunion-spin-fringe"></a>[How much interference can two routes with the same proper time produce?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-reunion-spin-fringe)
-- <a id="mirror-s-arc-speed-permutation-spin"></a>[Can two speed assignments on the same S guide agree on both clocks and vector gyroscopes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-speed-permutation-spin)
-- <a id="mirror-native-cyclic-spin-clock"></a>[Does the choice of starting tick affect what an interferometer can read about transport order?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-spin-clock)
-- <a id="mirror-native-three-axis-clock-semigroup"></a>[Which continuous three-axis readings compose when one arc and two arcs have different lengths?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-three-axis-clock-semigroup)
-- <a id="mirror-native-cyclic-corner-time"></a>[If two words give the same endpoint map on every input, can the intermediate point on the longer route also be a finite-clock right corner?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-corner-time)
-- <a id="mirror-native-correlated-step-directions"></a>[When can two gates with correlated directions give the one-gate reading in the same frame?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-correlated-step-directions)
-- <a id="mirror-native-one-two-random-frames"></a>[Can one transported axis distinguish one gate from two when a recorded endpoint agrees?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-random-frames)
-- <a id="mirror-native-one-two-chiral-readout"></a>[Which phase measurement distinguishes one gate from a two-gate realization of the same bilateral transport?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-chiral-readout)
-- <a id="mirror-native-three-axis-coherent-cut"></a>[If two orthogonal arcs have the clock time of the direct arc, can reading the path label at the junction change the final probability?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-coherent-cut)
-- <a id="mirror-native-three-mode-prime-visibility"></a>[Can a prime echo separate spectral phase averaging from a midpoint record?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-prime-visibility)
-- <a id="mirror-native-three-mode-joint-phase"></a>[Can two probes in the same trial determine the remaining three-way sharing fraction?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-joint-phase)
-- <a id="mirror-native-three-mode-partition-visibility"></a>[How many probes identify sharing fractions if each partition has its own unknown visibility?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-partition-visibility)
-- <a id="mirror-native-three-mode-dictionary-tags"></a>[If different draws can be correlated, can an observed coincidence establish shared sampling?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-dictionary-tags)
-- <a id="mirror-native-paired-heights-at-log-four"></a>[How many zero pairs keep the sharing measurement identifiable at a prime-power delay?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-paired-heights-at-log-four)
-- <a id="mirror-native-prime-four-independent-drift"></a>[Can the two laboratories use different cutoffs and still apply a single probability threshold?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-prime-four-independent-drift)
-- <a id="mirror-native-two-delay-prime-four"></a>[Does a change of observation slice separate two prime-power echoes at the same setting?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-two-delay-prime-four)
-- <a id="mirror-native-prime-four-square-readout"></a>[Can finite delay settings detect the isolated echo?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-prime-four-square-readout)
-- <a id="mirror-native-fixed-budget-sharing"></a>[Which shared labels can be read at a fixed total delay?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-fixed-budget-sharing)
-- <a id="mirror-native-fixed-budget-visibility"></a>[Can the same total delay calibrate an unknown visibility?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-fixed-budget-visibility)
-- <a id="mirror-native-unordered-delay-splits"></a>[How often must the clock split change if the source labels can be addressed in any order?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-unordered-delay-splits)
-- <a id="mirror-native-cutoff-mixture-collision"></a>[Can the four fixed-budget probabilities distinguish a change in spectral cutoff from a change in sharing?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-cutoff-mixture-collision)
-- <a id="mirror-native-cutoff-swap-calibration"></a>[Which asymmetry survives an unknown cutoff and unknown visibility?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-cutoff-swap-calibration)
-- <a id="mirror-native-adjacent-cutoff-resolution"></a>[How expensive is it to resolve two adjacent high cutoffs?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-adjacent-cutoff-resolution)
-- <a id="mirror-native-randomized-cutoff-drift"></a>[Can a drifting detector distinguish the seven- and eight-pair cutoffs?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-randomized-cutoff-drift)
-- <a id="mirror-native-sequential-cutoff-stopping"></a>[When can the randomized cutoff test stop early?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-sequential-cutoff-stopping)
-- <a id="mirror-native-three-record-phase-mixtures"></a>[If all overlaps of three path records are known, can a single use of the junction identify the mechanism that produced them?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-record-phase-mixtures)
-- <a id="mirror-native-three-axis-record-tomography"></a>[Does a probability of $11/27$ for returning to the original port after two intervals establish that the observer stored a path label at the midpoint?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-record-tomography)
-- <a id="mirror-equator-acceleration-limited-clock"></a>[If the clock must stop at the equator before returning, how far can it travel and how much proper time can it accumulate?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-equator-acceleration-limited-clock)
-- <a id="mirror-equator-bounded-clock-range"></a>[Which proper times can a traveling clock attain under the same acceleration cap and equatorial budget?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-equator-bounded-clock-range)
-- <a id="mirror-right-rail-equal-clock-threshold"></a>[How soon can a clock on a diagonal rail and one on a right-angle rail arrive together with equal readings?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-right-rail-equal-clock-threshold)
-- <a id="mirror-right-rail-midtime-clock-rate"></a>[When the diagonal and bent rails first allow equal endpoint readings, can a further clock reading distinguish the paths?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-right-rail-midtime-clock-rate)
-### D.5.13.1 Tetrahedral path records and their discrimination {#mirror-tetrahedral-path-discrimination}
+<a id="mirror-arc-octant-equal-clock-phase-interval"></a>
 
-Start with the [four-path witness](#mirror-native-four-path-phase-witness). Its [three-phase visibility threshold](#mirror-tetra-three-phase-threshold) and [admissible mixtures](#mirror-tetra-native-mask-weights) describe which scalar phase preparations can reproduce the records. To distinguish preparations experimentally, compare the [single passage](#mirror-tetra-single-use-distance) with the [repeated binary reading](#mirror-tetra-repeated-binary-readout).
+**How much geometric phase can vary at fixed clock share in the spherical octant?** `MODEL` Fix endpoints $e_1,e_2$ in the closed spherical octant of *Quantum Geometry* §30.7. Extend the median pivot of §30.10 to any unit vector $w=(x,y,z)$ with nonnegative components. Follow the short great-circle arcs $e_1\to w\to e_2$ and return along the direct arc. The comparator records $\det G(e_1,w,e_2)=z^2$ and the model's floor clock share $1-z^2$. Converting that share to seconds on a carried clock requires a spacetime metric and a traversal schedule. [Octant definition](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [Median-pivot experiment](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
 
-- <a id="mirror-native-tetra-record-phase-threshold"></a>[How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
-- <a id="mirror-native-four-path-phase-witness"></a>[Can a fourth coherent reference path rule out all random scalar phases with a finite error margin?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
-- <a id="mirror-tetra-three-phase-threshold"></a>[At what visibility can three equally spaced phase settings reproduce four tetrahedral path records?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
-- <a id="mirror-native-fiber-slice-phase-threshold"></a>[Which phase circle cut from the same rotor orbit can reproduce higher four-path visibility?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
-- <a id="mirror-tetra-native-mask-weights"></a>[When four matched paths attain the scalar phase bound, which mixtures remain possible?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
-- <a id="mirror-tetra-single-use-distance"></a>[How reliably can one identify tetrahedral records after one passage through the junction?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
-- <a id="mirror-tetra-repeated-binary-readout"></a>[If one passage gives only a small discrimination advantage, how many are needed for a mean error below one percent?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
+`ARGUED` Let $\Omega$ be the oriented solid angle of the loop, $t=\tan(|\Omega|/2)$ and $r=\sqrt{1-z^2}$. The spherical triangle formula gives $t=z/(1+x+y)$. The numerator is the absolute determinant of the three vertices, and the denominator is one plus the sum of their pairwise dot products. At fixed $0<z<1$ the attainable interval is
 
-### D.5.13.2 Observer windows and six-beat transport {#mirror-observer-window-and-six-beat-transport}
-
-The [first overlap of two native directions](#mirror-native-first-overlapping-slices) concerns the width of the observer’s window. Once that window is fixed, compare [applying a cut on each beat](#mirror-native-sixfold-projection-transport) with [retaining every trial and discarding the intermediate record](#mirror-native-sixbeat-unread-all-trials).
-
-- <a id="mirror-native-first-overlapping-slices"></a>[What perpendicular tolerance first lets two native directions enter the same memory window?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-first-overlapping-slices)
-- <a id="mirror-native-sixfold-projection-transport"></a>[When a native gate sequence returns to the identity, does cutting with the memory window on every beat return the same direction?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-native-sixfold-projection-transport)
-- <a id="mirror-native-sixbeat-unread-all-trials"></a>[If the intermediate cuts are measured but all trials are kept and their records are ignored, can the final port still distinguish the schedules?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-native-sixbeat-unread-all-trials)
-- <a id="mirror-native-one-two-cut-transport"></a>[How can one decide whether one or two intermediate orthogonal cuts of a closed gate word are equivalent?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-native-one-two-cut-transport)
-- <a id="mirror-sixbeat-one-bit-memory"></a>[If the observer may retain only one bit before the final segment starts, what should it record?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-sixbeat-one-bit-memory)
-- <a id="mirror-native-luders-gate-process-test"></a>[Can random native words reproduce an unread memory cut?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-native-luders-gate-process-test)
-- <a id="mirror-sixbeat-infer-hidden-cuts"></a>[If either intermediate measurement can be disabled, do the terminal counts recover the joint switching law?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-sixbeat-infer-hidden-cuts)
-- <a id="mirror-native-cut-most-sensitive-axis"></a>[Which memory axis makes an unread cut easiest to distinguish from random native words in the three-port experiment?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-native-cut-most-sensitive-axis)
-- <a id="mirror-sixbeat-optimal-final-port"></a>[Could a more elaborate final detector distinguish the two six-beat schedules more reliably?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-sixbeat-optimal-final-port)
-- <a id="mirror-minimal-arc-clock-transverse-excursion"></a>[How far off the direct line could the outward clock have travelled if only its reunion reading is known?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-minimal-arc-clock-transverse-excursion)
-- <a id="mirror-sixbeat-minimal-quantum-memory"></a>[Can a qubit in arbitrary orientations carry more six-beat schedule information than one intermediate classical bit?](ch03-s04-norm-thirty-ray-contrast.md#hub-sequence-sixbeat-minimal-quantum-memory)
-- <a id="mirror-sixbeat-loss-reveals-qubit-advantage"></a>[If the terminal device frequently misses outside signals, do one classical bit and a qubit still perform equally well?](ch03-s04-norm-thirty-ray-contrast.md#hub-sequence-sixbeat-loss-reveals-qubit-advantage)
-- <a id="mirror-minimal-arc-composable-camera-slices"></a>[Can two photographs, each compatible with an endpoint clock, come from one route?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-composable-camera-slices)
-- <a id="mirror-minimal-arc-simultaneous-peak-radii"></a>[Can one route attain the largest possible excursion at each of two observation times?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-simultaneous-peak-radii)
-- <a id="mirror-minimal-arc-camera-quarter-power"></a>[How far can a small camera-position error move the inferred clock ceiling?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-camera-quarter-power)
-- <a id="mirror-minimal-arc-clock-compatibility-overlap"></a>[If two directions are compatible with a common clock budget, can their coherent overlap be assigned the value one?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-clock-compatibility-overlap)
-- <a id="mirror-minimal-arc-sampled-right-turn-defect"></a>[How does replacing two orthogonal displacements by one direct link change the range of possible reunion clocks?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-sampled-right-turn-defect)
-- <a id="mirror-minimal-arc-camera-radius-exclusion"></a>[How precise must localization be to establish a conflict between two photographs and the reunion clock?](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-camera-radius-exclusion)
-- <a id="mirror-minimal-arc-four-marker-loop-phase"></a>[Can four adjacent fringe measurements put a lower bound on a loop phase?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-four-marker-loop-phase)
-- <a id="mirror-minimal-arc-rh-spectral-marker-loop"></a>[Can changing the observation delays reverse a loop phase when all four directions carry the same zero spectrum?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop)
-- <a id="mirror-minimal-arc-rh-spectral-loop-errors"></a>[Can the two loops be distinguished when each delay drifts and a small part of the spectrum has asymmetric frequencies?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-rh-spectral-loop-errors)
-- <a id="mirror-minimal-arc-sharp-spectral-staircase"></a>[How large a positive loop reading can an arbitrary common frequency spectrum produce with the four direction markers calibrated?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-sharp-spectral-staircase)
-- <a id="mirror-minimal-arc-closed-lag-moment-disk"></a>[Can an additional triangular loop determine whether several lag readings fit one spectrum?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-closed-lag-moment-disk)
-- <a id="mirror-minimal-arc-rh-clock-rank-resolution"></a>[Can one sampling interval show the loop sign reversal and resolve four linearly independent clock states?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-rh-clock-rank-resolution)
-- <a id="mirror-native-one-two-random-channel"></a>[Which observations can tell one random hexagram gate from two independent ones?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-one-two-random-channel)
-- <a id="mirror-native-one-two-fixed-word-two-probes"></a>[Can two uses of the same hidden word reveal how many instructions it contains?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-one-two-fixed-word-two-probes)
-- <a id="mirror-native-optimal-two-query-word-length"></a>[Can a joint choice of the two inputs extract all the information about the hidden word length?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-optimal-two-query-word-length)
-- <a id="mirror-native-three-uses-projective-rotation"></a>[How many uses are needed to identify the entire projective rotation implemented by a hidden word?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-three-uses-projective-rotation)
-- <a id="mirror-native-estimate-word-reuse"></a>[If the device sometimes redraws its word, can one measure reuse frequency separately from the word-length mixture?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-estimate-word-reuse)
-- <a id="mirror-native-singlet-redraw-comparison"></a>[How reliably can a change of rotation be detected when two gate draws may be arbitrarily correlated?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-singlet-redraw-comparison)
-- <a id="mirror-native-indistinguishable-redraw-populations"></a>[If every single-use readout is available, how much narrower can the interval for the change probability become?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-indistinguishable-redraw-populations)
-- <a id="mirror-native-unbiased-equal-rotation-rate"></a>[Can the fraction of equal rotations be measured without a prior model for the gate draws?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-unbiased-equal-rotation-rate)
-- <a id="mirror-native-six-uses-certain-equality"></a>[How many calls certify that two fixed words implement the same rotation on this trial?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-six-uses-certain-equality)
-- <a id="mirror-native-rh-spectral-gate-score"></a>[Can two harmonic readouts of a paired-zero clock test whether a phase path fits the native rotation overlaps?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-rh-spectral-gate-score)
-- <a id="mirror-native-four-uses-overlap-alphabet"></a>[How can one decide whether an unknown population of phase paths uses only the three native overlap values?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-four-uses-overlap-alphabet)
-- <a id="mirror-native-body-axis-shared-frame"></a>[When can several third-turn paths seen from different directions all belong to one native gate frame?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-body-axis-shared-frame)
-- <a id="mirror-native-three-uses-hurwitz-membership"></a>[In a calibrated rotor frame, how can one test whether an unknown transport belongs to the native set?](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-three-uses-hurwitz-membership)
-- <a id="mirror-native-choi-prime-harmonics"></a>[Where do the prime powers enter a three-use rotor flag?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-choi-prime-harmonics)
-- <a id="mirror-native-choi-selecting-harmonics"></a>[Which harmonics can an axis suppress, and how can one read the fundamental?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-choi-selecting-harmonics)
-- <a id="mirror-native-choi-fixed-delay-optimum"></a>[What is the smallest worst-case error for a linear recovery at the same delay?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-choi-fixed-delay-optimum)
-- <a id="mirror-native-complete-common-frame"></a>[Can both hands use one observation frame when a record contains half-turns and third-turns?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-complete-common-frame)
-- <a id="mirror-native-acute-triple-frame-distance"></a>[How far must the three pairwise compatible axes move to fit one native frame?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-acute-triple-frame-distance)
-- <a id="mirror-native-cyclic-test-three-path-frames"></a>[Can an observer read the obstruction to a shared frame without an absolute direction reference?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-cyclic-test-three-path-frames)
-- <a id="mirror-three-axis-helstrom"></a>[With the three probes fixed, which joint readout best distinguishes the signs of the axis cycle in three calls?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-three-axis-helstrom)
-- <a id="mirror-native-redrawn-frame-three-path-law"></a>[Can a three-path readout identify the intrinsic axis cycle if the paths sometimes use different observation frames?](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-redrawn-frame-three-path-law)
-- <a id="mirror-three-axis-serial-bell-return"></a>[Can an observer read the common-frame relation at the endpoint of a spin transported along all three paths?](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-serial-bell-return)
-- <a id="mirror-three-axis-adaptive-success"></a>[How much can controls between the three gates improve the serial spin measurement?](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-adaptive-success)
-- <a id="mirror-three-axis-parallel-success"></a>[Can entangling the three parallel inputs reproduce the serial advantage?](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-parallel-success)
-- <a id="mirror-three-axis-two-stages"></a>[With one opportunity to act between calls, should the parallel pair go first or last?](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-two-stages)
-- <a id="mirror-serial-bell-prime-aliases"></a>[Can overlapping prime powers erase or reverse the slope of the serial Bell contrast?](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-serial-bell-prime-aliases)
-- <a id="mirror-serial-bell-spectrum-inversion"></a>[Does the serial Bell contrast determine the original zero cosine mean?](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-serial-bell-spectrum-inversion)
-- <a id="mirror-serial-bell-three-prime-readings"></a>[Can finite-delay measurements separate an upward, downward and absent jump?](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-serial-bell-three-prime-readings)
-- <a id="mirror-three-axis-four-call-frame-calibration"></a>[Can the sample itself reveal how often three paths share an observation frame?](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-four-call-frame-calibration)
-- <a id="mirror-three-axis-rare-frame-sample-cost"></a>[How many trials distinguish the intrinsic three-axis cycles when a shared frame is rare?](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-rare-frame-sample-cost)
-- <a id="mirror-three-axis-fixed-trial-frame-sign"></a>[How should a fixed trial budget be divided among the three settings for the frame-sign decision?](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-fixed-trial-frame-sign)
-- <a id="mirror-native-parallel-angle-comparator"></a>[Can an observer identify a change in the order of two short arcs when their relative rotation is small?](ch03-s04-norm-thirty-ray-contrast.md#hub-sequence-native-parallel-angle-comparator)
-- <a id="mirror-singlet-fejer-harmonic-difference"></a>[Which single spectral harmonic can adjacent singlet spin orders recover at the same delay?](ch03-s04-norm-thirty-ray-contrast.md#hub-test-singlet-fejer-harmonic-difference)
-- <a id="mirror-singlet-positive-law-minimax"></a>[Can positivity of an unknown phase law or nonlinear processing improve the same-delay error bound?](ch03-s04-norm-thirty-ray-contrast.md#hub-test-singlet-positive-law-minimax)
-- <a id="mirror-singlet-fejer-prime-scaling"></a>[What happens to the prime-power corners when the per-call delay shrinks as the spin order grows?](ch03-s04-norm-thirty-ray-contrast.md#hub-test-singlet-fejer-prime-scaling)
-
-<a id="mirror-singlet-first-zero-resonance"></a>
-
-**Can a high-order singlet resolve a zero resonance without assumptions on ratios of ordinates?** `ARGUED` Put $d=N+1$. For a fixed nonzero delay $s_*$, center a scan at $s=s_*+x/d$. The single-ordinate return is $\{\sin(d s\gamma/2)/(d\sin(s\gamma/2))\}^2$, with continuous values at removable zeros. If $s_*\gamma\notin2\pi\mathbb Z$ it tends to zero. If $s_*\gamma\in2\pi\mathbb Z$ it tends to $\operatorname{sinc}^2(x\gamma/2)$, where $\operatorname{sinc}(t)=\sin(t)/t$ and $\operatorname{sinc}(0)=1$. The probability is bounded by one, so its population limit is the integral of this latter profile over all resonant ordinates. At $s_*=2\pi/\gamma_1$, the center $x=0$ captures at least the mass of the first signed pair. At $x=s_*$ every resonant ordinate has zero limiting return because all are nonzero integer multiples of $\gamma_1$. This comparison allows further resonant heights in the tail. [Singlet return and weights](#mirror-singlet-fejer-harmonic-difference)
-
-`CERT` A finite pair of settings can use the table value $\widehat\gamma_1=14.134725142$. Take $N=4095$, $s_0=2\pi/\widehat\gamma_1$ and $s_1=(1+1/4096)s_0$. For the complete Poisson law the center return exceeds $0.21587$ and the second return is below $0.00592$. These population bounds assume the indicated delays. To reproduce them, enclose each of the first $10142$ positive heights to $3\cdot10^{-9}$ and use $\inf Z_{10142}\le Z<0.04614$. At the center use only the first pair with $y=\pi(\gamma_1/\widehat\gamma_1-1)$. Its conditional return is at least $(1-(dy)^2/6)^2$ by the small-argument sine bound. At the shifted setting its return is exactly $\{\sin((d+1)y)/(d\sin(\pi/d+(1+1/d)y))\}^2$. For each other tabulated pair use the upper bound $\min\{1,1/(d^2\sin^2(s_1\gamma/2))\}$, taking one if the denominator interval meets zero. Weight and sum, add $0.04614-\inf Z_{10142}$ for the omitted numerator, and divide by $\inf Z_{10142}$. No asymptotic tuning beyond the tabulated calibration is needed for this finite comparison. [Height table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Complete mass bound](#mirror-native-paired-heights-at-log-four)
-
-- <a id="mirror-native-third-turn-order-reference"></a> [When does the endpoint reveal that two native gates were concatenated in reverse order?](ch03-s04-norm-thirty-ray-contrast.md#hub-test-native-third-turn-order-reference)
-- <a id="mirror-native-order-class-bit-reference"></a> [How much can one extra bit of observer memory improve detection of a reversed word?](ch03-s04-norm-thirty-ray-contrast.md#hub-test-native-order-class-bit-reference)
-
-<a id="mirror-inverse-leg-calibrates-order"></a>
-
-### Calibrating the effect of order with both axes hidden
-
-[Derivation and measurement procedure](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-inverse-leg-calibrates-order)
-
-- <a id="mirror-inverse-leg-prime-diagonals"></a> [Which prime powers are visible when two arc delays share one signed zero?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-inverse-leg-prime-diagonals)
-- <a id="mirror-two-delay-shifted-prime-crossing"></a> [Can the two diagonal contributions be measured separately at their crossing?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-two-delay-shifted-prime-crossing)
-- <a id="mirror-two-delay-prime-noncancellation"></a> [Can the unshifted response cancel exactly at an interior prime-power crossing?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-two-delay-prime-noncancellation)
-- <a id="mirror-two-delay-neighbor-prime-resolution"></a> [How close can two known prime-power locations be when only a finite zero catalogue is measured?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-two-delay-neighbor-prime-resolution)
-- <a id="mirror-two-delay-primes-thirty-one-thirty-two"></a> [Can the finite catalogue distinguish the adjacent signals from $31$ and $32=2^5$?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-two-delay-primes-thirty-one-thirty-two)
-- <a id="mirror-two-delay-common-reference-height"></a> [Can a shared reference lower the required cutoff?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-two-delay-common-reference-height)
-- <a id="mirror-two-delay-unknown-prime-brackets"></a> [Where should two additional windows be centered when the prime-power locations are uncertain?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-locate-two-delay-unknown-prime-brackets)
-- <a id="mirror-two-delay-unknown-prime-grid"></a> [How can a row of windows locate both responses without knowing where the gap is?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-locate-two-delay-unknown-prime-grid)
-
-<a id="mirror-two-delay-single-arithmetic-window"></a>
-
-**Can one window identify the active subset when the arithmetic strengths are calibrated?** `ARGUED` Take a finite dictionary with at most one copy of each $n=p^k$. When present, its strength is $\log p/\sqrt n$. Subtract other known terms from the net signal. For this dictionary, assume the available scan range admits a center $c<\min\log n$, a half-width $h>0$, and an integer $L>\max n^2$ with $e^{2(c+h)}=L+\sqrt[3]{2}=:D$. The full signal window and every required empty reference band must be accessible and satisfy the [timing conditions](#mirror-two-delay-neighbor-prime-resolution). Then $c<\log n<c+h$ for every candidate. Multiplying one corrected reading by the known factor $2e^{c+h}\sinh h$ gives
 $$
- \sum_{n=p^k\ {\rm on}} \log p\, (D n^{-3/2}-n^{1/2}).
+\frac{z}{1+\sqrt2\,r}\ \le\ t\ \le\ \frac{z}{1+r}.
 $$
-The real logarithms of distinct primes are rationally independent. Baker's theorem gives their linear independence over the algebraic numbers. If two active sets give the same reading, each prime therefore satisfies $D\sum_k s_k p^{-3k/2}=\sum_k s_k p^{k/2}$ with difference coefficients $s_k\in\{-1,0,1\}$. Both sums before multiplication by $D$ belong to $\mathbb Q(\sqrt p)$. The cubic number $D$ lies outside that field, forcing both sums to vanish. Separate even and odd indices on the right using the rational independence of $1,\sqrt p$. In each group the largest power of $p$ with a nonzero coefficient exceeds the sum of all lower powers, so every $s_k$ vanishes. This gives exact identification for the finite dictionary with one window setting. The setting requires all raw probabilities used in its corrected reading. [Baker, *Linear forms in the logarithms of algebraic numbers II*](https://www.cambridge.org/core/journals/mathematika/article/abs/linear-forms-in-the-logarithms-of-algebraic-numbers-ii/123780AC339E1DAD5460D936F2C863CE)
 
-`CERT` Take $c=\log28$, $D=1400+\sqrt[3]2$, $h=\tfrac12\log D-c$ and reference $v=0.36$. Suppose exactly two of $29,31,32,37$ are active. Sort the six predicted net readings, using the individual contributions $\log p\,(D/n-n)/(\sqrt n\,(D/28-28))$. The minimum spacing lies in $(0.04205024,0.04205026)$. An absolute error below $0.02102512$ in the corrected reading suffices for nearest-value decoding. This margin applies to this dictionary and setting. Unknown individual gains introduce the [exterior-scan ambiguity](#mirror-two-delay-unknown-prime-brackets).
+Since $x^2+y^2=r^2$, the sum $x+y$ runs continuously through $[r,\sqrt2\,r]$ on the quarter-circle. The median $x=y$ minimizes the phase magnitude and the boundary $xy=0$ maximizes it. Conversely, $z,t$ determine the sum $s=x+y=z/t-1$ and the product $xy=(s^2-r^2)/2$. Thus these two readings recover the pivot up to exchanging $x$ and $y$.
 
-<a id="mirror-unknown-axis-short-order-budget"></a>
+`MODEL` Superpose equal coherent amplitudes for a loop and its reverse, both based at $e_1$, with matched dynamical phases. The two spin-half geometric phases are $\pm\Omega/2$, so the dark-port probability is $\sin^2(\Omega/2)=t^2/(1+t^2)$. For $w=(4/5,0,3/5)$ and $w'=(12/25,16/25,3/5)$ the paths via the pivots share endpoints and clock share $16/25$. Their values of $t$ are $1/3$ and $15/53$, giving dark-port probabilities $1/10$ and $225/3034$. Under the stated preparation and recombination, these two rational predictions test whether equal clock share suffices for equal transport readings.
 
-### How many observations resolve the order of two short arcs?
+<a id="mirror-arc-octant-recover-two-leg-lengths"></a>
 
-[Derivation and measurement procedure](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-unknown-axis-short-order-budget)
+**Which route can a clock and an interferometer identify together?** `MODEL` In the [octant pivot experiment](#mirror-arc-octant-equal-clock-phase-interval), travel from $e_1$ via $w=(x,y,z)$ to $e_2$. The two angular leg lengths are $a=\arccos x$ and $b=\arccos y$. Prescribe a known constant angular speed $\omega>0$ on both legs, with no holds en route or at either endpoint. The laboratory clock yields the total angle $\ell=\omega T=a+b$. A separate calibrated experiment with the loop and its reverse gives dark-port probability $P=\sin^2(\Omega/2)$.
 
-- <a id="mirror-short-order-calibration-noise"></a> [How precisely can endpoint counts predict a small order defect?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-short-order-calibration-noise)
-- <a id="mirror-native-unknown-angle-minimax"></a> [How should an observer allocate spin weights if only a range of relative rotation angles is calibrated?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-unknown-angle-minimax)
-- <a id="mirror-native-angle-band-chebyshev-threshold"></a> [When can a spin preparation attain the best polynomial error bound over a continuous band of rotation angles?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-angle-band-chebyshev-threshold)
-- <a id="mirror-native-narrow-angle-confidence"></a> [How many parallel calls resolve short arcs when both the smallest angle and the tolerated miss probability shrink?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-narrow-angle-confidence)
-- <a id="mirror-three-rational-clock-fringes"></a> [Can a full fringe scan tell the observer how much weight each equal-budget path carries?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-three-rational-clock-fringes)
-- <a id="mirror-three-rational-clock-phase-inversion"></a> [Which single phase setting resolves all three path weights best?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-three-rational-clock-phase-inversion)
-- <a id="mirror-three-clock-intensity-inverse"></a> [Which populations survive a return-intensity measurement?](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-intensity-inverse)
-- <a id="mirror-three-clock-mean-and-fringe"></a> [Does the reunion fringe reveal the mean elapsed time?](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-mean-and-fringe)
-- <a id="mirror-three-clock-cycle-inverse"></a> [Can the observer recover the three weights from evolved states at the endpoint?](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-cycle-inverse)
-- <a id="mirror-three-clock-spectral-cycle"></a> [What can three arc states reveal at reunion when they share one zero clock?](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-spectral-cycle)
-- <a id="mirror-orthogonal-boost-clock-and-frame"></a> [Do two perpendicular transformations agree with one direct transformation at a common final velocity?](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-reunion-orthogonal-boost-clock-and-frame)
-- <a id="mirror-reunion-ordered-velocity-triangle"></a> [Can order leave a trace when both clocks actually reunite and their entire elapsed proper times are counted?](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-reunion-reunion-ordered-velocity-triangle)
-- <a id="mirror-orthogonal-boost-inverse"></a> [Can the endpoint clock and a marked axis recover the rates of the two perpendicular boosts?](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-reunion-orthogonal-boost-inverse)
-- <a id="mirror-two-boost-angle-from-reversal"></a> [If the axes may be oblique, can the observer separate their angle from the two elementary clock rates?](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-reunion-two-boost-angle-from-reversal)
-- <a id="mirror-three-clock-two-cycle-settings"></a> [How many age configurations suffice when the observer can only swap two states and cycle three?](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-two-cycle-settings)
+`ARGUED` For a pivot off the floor, $z>0$, these two numbers recover the unordered pair $\{a,b\}$. Set
 
-- <a id="mirror-smooth-reunion-velocity-triangle"></a> [Can two clocks still reunite with equal readings and different gyroscope directions under bounded acceleration?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-smooth-reunion-velocity-triangle)
-- <a id="mirror-reunion-steering-time-infimum"></a> [With a thrust bound on every turn, how much proper time does the equal-clock reunion require?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-reunion-steering-time-infimum)
-- <a id="mirror-reunion-path-field-gradient"></a> [If two clocks reunite with matching clock faces and gyroscopes, which local reading can still distinguish their routes?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-path-field-gradient)
-- <a id="mirror-reunion-gradient-finite-resolution"></a> [With the endpoints fixed, how much contrast survives when the two routes are cut into finer legs?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-gradient-finite-resolution)
-- <a id="mirror-monotone-path-moment-completeness"></a> [Given the endpoint and the move count in each direction, which fields identify the whole route?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-monotone-path-moment-completeness)
-- <a id="mirror-reunion-zero-spectrum-field"></a> [Can equal-clock routes distinguish a full zero spectrum from a finite cutoff when the probe's spatial profile is calibrated by the zero clock?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-zero-spectrum-field)
-- <a id="mirror-hexagram-path-concatenation-census"></a> [Do repeated exchanges of two perpendicular legs eventually give identical transport for the 64 hexagram gates?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hexagram-path-concatenation-census)
-- <a id="mirror-hexagram-executable-prefixes"></a> [When every step must pass an integer divisibility check, can the halt time reveal the order?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hexagram-executable-prefixes)
-- <a id="mirror-reunion-column-fourier-noise"></a> [With measurement error, when is the recovered path still unique?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-column-fourier-noise)
-- <a id="mirror-reunion-four-strip-zero-sign-test"></a> [Is the sign difference resolvable at a specific delay and finite reading precision?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-four-strip-zero-sign-test)
-- <a id="mirror-reunion-raw-frequency-radius"></a> [How far apart are the closest routes when the noise bound is on the raw instrument readings?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-raw-frequency-radius)
-- <a id="mirror-four-leg-linear-lapse-clock"></a> [If the laboratory's stationary clocks run at different rates, do the four exchanged legs still give equal proper times?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-leg-linear-lapse-clock)
-- <a id="mirror-three-station-first-prime-inverse"></a> [Which unknown clock rate does the first prime corner identify at three stations?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-first-prime-inverse)
-- <a id="mirror-three-station-origin-and-anchor"></a> [Can an origin reading replace a corner scan, and which station needs a label?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-origin-and-anchor)
-- <a id="mirror-three-station-common-drift-resolution"></a> [How can two or three dwell clocks remove instrument drift at three finite delays?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-common-drift-resolution)
-- <a id="mirror-three-station-prime-drift-margin"></a> [Can three finite delays reliably label a fast and a slow clock channel?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-prime-drift-margin)
-- <a id="mirror-three-station-drift-channel-bounds"></a> [How can a candidate rate assignment be tested when exposure errors and drift curvature vary by channel?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-drift-channel-bounds)
-- <a id="mirror-resonant-clock-inverse-pair-trace"></a> [Which equal-clock continuations of the zero detector preserve the conjugacy class of the input?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-phase-resonant-clock-inverse-pair-trace)
-- <a id="mirror-resonant-clock-order-k-sign"></a> [How can equal-clock controls read opposite spinor components of two actual paths with identical trace?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-phase-resonant-clock-order-k-sign)
-- <a id="mirror-resonant-clock-shortest-positive-control"></a> [How many forward triangles are necessary for the specified raw-noise margin?](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-phase-resonant-clock-shortest-positive-control)
-
-<a id="mirror-resonant-clock-one-calibrated-control"></a>
-
-**Can 32 triangles still attain the target margin when the two continuations are charged in total?** `CERT` Keep the decision between $a=LR$ and $b=RL$. With calibrated detector offset and gain, one raw real report using $C=L^{16}R^{16}$ suffices. Exact quaternion products give $\operatorname{Re}(Ca)\in(-0.199953115,-0.199953114)$ and $\operatorname{Re}(Cb)\in(-0.181028980,-0.181028978)$. To obtain a fixed decision threshold, use the certified normalized crossed response on meshes $35,70$, $B\in(0.13284409178549,0.13284409178551)$. The raw gain is $\beta=B\log(35)/\sqrt{35}$. Multiplying by this gain interval places the raw reports in $(-0.015963148,-0.015963146)$ and $(-0.014452351,-0.014452348)$, respectively. For absolute raw error below $0.00075539$, the fixed threshold $-0.015207748$ separates the two inputs. [Mesh and normalization certificate](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/en/appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-rh-resonance-crossed)
-
-Thus 32 is also the minimum **total number of continuation triangles** for the $0.00075507$ margin under these calibrations. With any smaller total, every continuation lies within the [bound for at most 31 triangles](#mirror-resonant-clock-shortest-positive-control). This cost counts continuation triangles per setting and assumes that a calibrated raw report is available at the stated precision. Input preparation, statistical repetitions and gain calibration are separate resources. With an arbitrary unknown common additive offset in the real report, a single reading fits either input by adjusting that offset. The earlier pair of opposite-order readings cancels it by subtraction and uses 64 continuation triangles in total.
-
-If the same unknown constant is added to every report and only these continuation reports are available, 64 is also the minimum total cost for the target. Let $k_i$ denote control $i$’s $k$ coordinate. The two templates differ by $\pm2\beta d k_i$ with one consistent sign. After fitting a common offset, their maximum-norm distance is $\beta d(\max k_i-\min k_i)$, half the range of the template difference. The two error vectors can share that distance, giving raw margin $\beta d(\max k_i-\min k_i)/2$. For adaptively chosen controls, return the midpoint of the two unshifted predictions at each query. Once the sequence is known, opposite constant offsets can center the extreme errors and realize that transcript under both candidates whenever their error boxes overlap.
-
-With total length at most 63, two distinct controls attaining the extreme $k_i$ values have combined length at most 63. Extend the preceding exact integer search through length 34. If one word has length at least 35, the other has length at most 28 and the range is bounded by $1+0.94917$. If both lengths are at most 34, comparing all pairs of lengths with sum at most 63 gives a maximum attainable range in $(1.95671784,1.95671785)$. Lengths $31,32$ with opposite $k$ signs attain it. Multiplication by $\beta d/2$ and $\beta<0.0799$ give a margin below $0.00075491$ in both cases. The pair of reflected orderings with total length 64 attains the target. This lower bound allows empty controls, shorter references and unequal route lengths, so it applies also to pairs with matching leg clocks.
-
-- <a id="mirror-reunion-redshift-acceleration-curvature"></a> [A four-leg reunion can show a clock difference in a flat accelerated laboratory. Which additional reading tests tidal curvature?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-redshift-acceleration-curvature)
-- <a id="mirror-static-hidden-rate-bound"></a> [If both endpoint clocks and accelerometers agree with an accelerated flat laboratory, how far can an interior clock depart from the prediction?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-static-hidden-rate-bound)
-- <a id="mirror-three-column-finite-clock-inverse"></a> [What can two reunion readings tell us about the clocks at the outer stations?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-column-finite-clock-inverse)
-
-- <a id="mirror-octant-route-accelerometers"></a> [What agrees between one quarter-circle and a pair of perpendicular quarter-circles when the stations carry clocks and accelerometers?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-octant-route-accelerometers)
-- <a id="mirror-two-orthogonal-clock-tidal-vector"></a> [Which readings agree for a direct comparison and for two comparisons along perpendicular legs?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-two-orthogonal-clock-tidal-vector)
-- <a id="mirror-quarter-hop-finite-aperture"></a> [What fraction of two orthogonal hops enters a finite window about the one-hop equator?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-quarter-hop-finite-aperture)
-- <a id="mirror-three-clock-affine-spectral-sign"></a> [Three equally spaced stationary clocks have rates in arithmetic progression. Do their readings from a probe tuned to zeta-zero ordinates also form an arithmetic progression?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-clock-affine-spectral-sign)
-- <a id="mirror-four-ray-random-hop-test"></a> [Can a return measurement against the starting ray distinguish four native rays from the full quaternion sphere?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-ray-random-hop-test)
-- <a id="mirror-right-turn-midpoint-vector"></a> [Can one direction marker reveal which midpoint a path visited?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-right-turn-midpoint-vector)
-- <a id="mirror-coherent-midpoint-fourier-modes"></a> [Which phases can be read when paths through different midpoints recombine coherently?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-coherent-midpoint-fourier-modes)
-- <a id="mirror-midpoint-winding-one-shot"></a> [How many trials does it take to read the winding of a coherent midpoint preparation?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-winding-one-shot)
-- <a id="mirror-midpoint-rh-parity-clock"></a> [How can a binary measurement couple a zero clock to the coherent right-turn experiment?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-rh-parity-clock)
-- <a id="mirror-midpoint-aperture-winding-overlap"></a> [How much winding information survives if the observer accepts a fixed fraction of midpoint paths?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-aperture-winding-overlap)
-- <a id="mirror-rh-midpoint-mode-tail"></a> [What fraction of a full-spectrum zero-clock preparation escapes a finite window of angular modes?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rh-midpoint-mode-tail)
-- <a id="mirror-midpoint-parity-prime-abel"></a> [What becomes of a prime-power signal after averaging over the midpoint circle, and what does a scan recover?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-parity-prime-abel)
-- <a id="mirror-finite-aperture-right-turn-continuation"></a> [Can one more turn distinguish paths that display the same projected direction inside the observer's window?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-finite-aperture-right-turn-continuation)
-- <a id="mirror-rh-midpoint-fifty-two-trials"></a> [How many independent trials suffice to distinguish the first zero pair from the full spectrum by mode parity?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rh-midpoint-fifty-two-trials)
-- <a id="mirror-midpoint-prime-three-sample-noise"></a> [Can three measurements at finite precision detect a prescribed prime-power response?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-prime-three-sample-noise)
-- <a id="mirror-four-midpoint-prime-corners"></a> [How do prime corners appear when the midpoint circle is replaced by four directions?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-midpoint-prime-corners)
-- <a id="mirror-four-angle-clock-inverse"></a> [Can a continuous scan at one fixed four-direction orientation untangle the two delays?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-angle-clock-inverse)
-- <a id="mirror-midpoint-rotated-grid-mode-error"></a> [How closely does a finite grid with a fresh random orientation reproduce the continuous midpoint circle?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-rotated-grid-mode-error)
-- <a id="mirror-native-fixed-endpoint-midpoint-circle"></a> [Which orientations of the midpoint window can the 64 addresses of §38.18 reach while keeping both endpoints fixed?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-native-fixed-endpoint-midpoint-circle)
-- <a id="mirror-hurwitz-hub-midpoint-rationality"></a> [If both stations are rational unit spinors, can two great-circle quadrants always meet at a rational unit midpoint?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-hub-midpoint-rationality)
-- <a id="mirror-midpoint-exchanging-endpoints"></a> [If the instrument permits the endpoints to exchange places, can native gates carry the midpoint $j$ to $k$?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-exchanging-endpoints)
-- <a id="mirror-hurwitz-hub-midpoint-height"></a> [How large a denominator is needed to approach a second quadrant with a rational unit midpoint?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-hub-midpoint-height)
-- <a id="mirror-hurwitz-pell-zero-dark-samples"></a> [How does denominator growth change the number of zero-clock records needed for a Pell midpoint?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-pell-zero-dark-samples)
-- <a id="mirror-hurwitz-pell-neighbor-counts"></a> [How many dark-port records distinguish two preparable rational midpoints?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-pell-neighbor-counts)
-- <a id="mirror-hurwitz-pell-full-spectrum-sample-bracket"></a> [How can the full-spectrum sample requirement be certified at a small squared delay?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-pell-full-spectrum-sample-bracket)
-- <a id="mirror-native-register-axis-ambiguity"></a> [Does adding the exponents of each of the six address primes determine whether its axis returns after three steps?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-register-axis-ambiguity)
-- <a id="mirror-rational-quarter-midpoint-criterion"></a> [For two arbitrary rational unit endpoints, when is an exact rational two-quadrant path possible?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-midpoint-criterion)
-- <a id="mirror-native-quarter-midpoint-census"></a> [Which native endpoints of §38.18 can be joined by two rational great-circle quadrants?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-native-quarter-midpoint-census)
-- <a id="mirror-rational-quarter-path-denominator"></a> [If two rational endpoints have no exact rational two-quadrant path, can more quadrants always connect them?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-path-denominator)
-- <a id="mirror-hurwitz-hub-station-error"></a> [How accurately must the endpoint direction be calibrated to detect the rational quadrant obstruction?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-hub-station-error)
-- <a id="mirror-two-leg-joint-denominator-bound"></a> [Can sharing the orthogonality error between the two legs improve the bound at a fixed denominator height?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-two-leg-joint-denominator-bound)
-- <a id="mirror-rational-quarter-path-three-classes"></a> [Is there a label at every starting station that must survive every rational quadrant?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-path-three-classes)
-- <a id="mirror-hub-two-paths-same-transport"></a> [Can a traveling clock distinguish two routes when the endpoints and the entire directional transport already agree?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hub-two-paths-same-transport)
-- <a id="mirror-rational-quarter-components"></a> [Does a common label guarantee a finite path of rational quadrants between two stations?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-components)
-- <a id="mirror-hub-full-transport-mates"></a> [How many intermediate stations are compatible with the transport of the entire frame?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hub-full-transport-mates)
-- <a id="mirror-quarter-native-bridge-observation"></a> [During a fixed travel time, does recording the quadrant component halfway through change the reunion probability?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-native-bridge-observation)
-- <a id="mirror-quarter-native-zero-clock-three-returns"></a> [Can a single time setting distinguish an intermediate observation from an ordinate redraw?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-native-zero-clock-three-returns)
-- <a id="mirror-quarter-bridge-mixture-two-times"></a> [How can terminal-component returns estimate the fractions of all three preparations?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-bridge-mixture-two-times)
-- <a id="mirror-native-bridge-signed-revival"></a> [Can the endpoint distinguish two evolutions that agree on every sequence of component records?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-native-bridge-signed-revival)
-- <a id="mirror-quarter-zero-clock-frequent-observation"></a> [With increasingly frequent component readings at fixed duration, do both zero clocks return to the starting component?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-zero-clock-frequent-observation)
-- <a id="mirror-quarter-zero-clock-memory-scale"></a> [As readings become more frequent, for how many intervals must the clock retain one zero draw to leave a trace at reunion?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-zero-clock-memory-scale)
-- <a id="mirror-quarter-zero-clock-height-scale"></a> [Why can an independently redrawn finite zero table and the full spectrum give different return probabilities?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-zero-clock-height-scale)
-- <a id="mirror-quarter-class-finite-resolution"></a> [Can an angular reading of finite precision resolve the three rational quadrant components?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-class-finite-resolution)
-- <a id="mirror-quarter-class-two-station-distance"></a> [When both rational stations can move, how close can two different quadrant components come?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-class-two-station-distance)
-- <a id="mirror-quarter-zero-clock-joint-resolution"></a> [Both a narrower spectrum and reusing an ordinate across intervals can raise the return rate. How can frequent component observations distinguish them?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-zero-clock-joint-resolution)
-- <a id="mirror-quarter-zero-clock-calibration-corners"></a> [With unknown visibility, which prime-power readings distinguish what happened halfway?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-zero-clock-calibration-corners)
-- <a id="mirror-quarter-class-local-resolution"></a> [Can restricting the apparatus to a particular neighborhood of real directions improve its worst intercomponent separation?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-class-local-resolution)
-- <a id="mirror-quarter-class-coherent-query-count"></a> [How many spin-gate calls distinguish two calibrated candidate stations?](appendix-a-hopf-fiber-clocks.md#hopf-probe-quarter-class-coherent-query-count)
-- <a id="mirror-quarter-hopf-axis-parity"></a> [If the fiber phase is discarded and only the image of $i$ is read, does the quadrant component survive?](appendix-a-hopf-fiber-clocks.md#hopf-probe-quarter-hopf-axis-parity)
-- <a id="mirror-quarter-hopf-dark-zero-budget"></a> [How many dark-port trials resolve a small change in the Hopf axis?](appendix-a-hopf-fiber-clocks.md#hopf-probe-quarter-hopf-dark-zero-budget)
-- <a id="mirror-quarter-hopf-fixed-resolution"></a> [With the reference rotor fixed at $1$, what angular resolution does a single Hopf axis require?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-quarter-hopf-fixed-resolution)
-- <a id="mirror-quarter-hopf-two-station-resolution"></a> [With both stations free to move, how close can different components come in a single-axis reading?](appendix-a-hopf-fiber-clocks.md#hopf-probe-quarter-hopf-two-station-resolution)
-- <a id="mirror-quarter-three-label-universal-probe"></a> [How can a spin oracle report its quadrant component when only its height cap is known and no binary candidate list is supplied?](appendix-a-hopf-fiber-clocks.md#hopf-probe-quarter-three-label-universal-probe)
-- <a id="mirror-quarter-hopf-rational-orbits"></a> [When the initial direction of the apparatus changes, which rational slices can one rotor connect?](appendix-a-hopf-fiber-clocks.md#hopf-probe-quarter-hopf-rational-orbits)
-- <a id="mirror-quarter-hopf-two-input-risk"></a> [With independently prepared spin outputs, how many repetitions can a second perpendicular input save?](appendix-a-hopf-fiber-clocks.md#hopf-probe-quarter-hopf-two-input-risk)
-- <a id="mirror-quarter-hopf-spectrum-band"></a> [How much zero-clock bandwidth resolves a small Hopf-axis discrepancy encoded as a delay?](appendix-a-hopf-fiber-clocks.md#hopf-probe-quarter-hopf-spectrum-band)
-- <a id="mirror-quarter-hopf-fixed-copy-instrument"></a> [Can spin outputs alone simulate the zero-clock dark port without an additional delay input?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-quarter-hopf-fixed-copy-instrument)
-- <a id="mirror-quarter-equal-clock-onboard-turn"></a> [One quadrant and two quadrants can reunite at the same place and laboratory time with equal clock readings. Where does the same next instruction take them?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-quarter-equal-clock-onboard-turn)
-- <a id="mirror-quarter-rest-to-rest-gyro"></a> [When the travelers stop before changing direction, can torque-free gyroscopes still disagree at an equal-clock reunion?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-quarter-rest-to-rest-gyro)
-- <a id="mirror-quarter-equal-clock-thrust-threshold"></a> [How early can equal proper times be achieved if both routes obey the same thrust cap?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-quarter-equal-clock-thrust-threshold)
-- <a id="mirror-quarter-signed-midpoint-and-two-probes"></a> [Can the continuation locate an unknown waypoint on the two equal-clock routes?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-quarter-signed-midpoint-and-two-probes)
-- <a id="mirror-quarter-midpoint-three-first-arrivals"></a> [Can receivers locate the side of the equator visited by the broken route using a single flash?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-quarter-midpoint-three-first-arrivals)
-- <a id="mirror-quarter-receiver-first-prime"></a> [How can a measurable route difference after equal-clock reunion be coupled to the prime spectrum?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-quarter-receiver-first-prime)
-- <a id="mirror-arc-same-path-memory-different-clocks"></a> [Do the same equatorial displacement, path records and fringes fix the elapsed time on a moving clock?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-same-path-memory-different-clocks)
-- [If stationary clocks and radar echoes agree at three spherical stations, do the enclosed shells have equal proper volumes?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-regional-clocks-radar-and-volume)
-- [Can stations confined to the outer sphere measure the difference in shell volumes?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-volume-from-grazing-returns)
-- [How does the same timing error affect shell volume and the local radial ruler?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-volume-and-local-noise)
-- <a id="mirror-arc-shell-finite-ray-volume"></a> [Do any finitely many grazing rays added to the radial stations determine shell volume exactly?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-finite-ray-volume)
-- <a id="mirror-arc-shell-positive-energy"></a> [Which boundary data determine the interior of the equal-clock shell when gravitational field equations are imposed?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-positive-energy)
-- <a id="mirror-arc-shell-return-order-125"></a> [If stationary clocks and radial echoes agree at three stations, can one circuit of an interior equator distinguish the two geometries?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-return-order-125)
-- <a id="mirror-arc-shell-positive-density-equal-echoes"></a> [Can the shell volume still differ when three stationary clocks and radial echo times match flat space and the density must be positive?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-positive-density-equal-echoes)
-- <a id="mirror-arc-shell-rh-rotation-period"></a> [Can the paired-zero clock give an exact return signal for a nonzero equatorial turn?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-rh-rotation-period)
-- <a id="mirror-arc-shell-native-best-turn"></a> [How closely can native gates approximate the order-125 shell rotation if the controller can read the lap count?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-native-best-turn)
-- <a id="mirror-arc-free-gyro-two-equatorial-laps"></a> [What turn does a torque-free gyroscope register on one and two circuits of the same equator?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-free-gyro-two-equatorial-laps)
-- <a id="mirror-arc-free-spin-flat-calibration"></a> [How can a one-lap and a two-lap free gyroscope be calibrated to spin identity on a flat reference?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-free-spin-flat-calibration)
-- <a id="mirror-arc-free-spin-rational-two-speeds"></a> [Can two rational cruising speeds fix both the clock and spin readings for one versus two circuits?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-free-spin-rational-two-speeds)
-- <a id="mirror-arc-free-gyro-bounded-refocus"></a> [Can equal-clock arms finish with coincident vector frames and opposite spin signs using finite acceleration?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-free-gyro-bounded-refocus)
-- <a id="mirror-native-subdivide-one-law"></a> [If a turn and a pair of turns use the same sampling rule, which observed distributions agree?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-subdivide-one-law)
-- <a id="mirror-arc-equal-clock-spin-two-circuits"></a> [Can one and two circuits of the same equator give equal clock readings and different interference at reunion?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-equal-clock-spin-two-circuits)
-- <a id="mirror-native-subdivision-coherent-signed-register"></a> [When does cutting an evolution in two preserve its path amplitudes?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-subdivision-coherent-signed-register)
-- <a id="mirror-free-shell-pell-calibration"></a> [How closely can two individually uniform drives approach the ideal calibration using rational speed parameters?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-free-shell-pell-calibration)
-- <a id="mirror-free-shell-pell-paired-zero"></a> [How large is the same rational calibration error in a geometric pointer and in a paired-zero clock?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-free-shell-pell-paired-zero)
-- <a id="mirror-orthogonal-signed-endpoint-law"></a> [Can one quadrant and two successive quadrants from the same point have identical signed endpoint distributions?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-orthogonal-signed-endpoint-law)
-- <a id="mirror-native-signed-subdivision-recurrence"></a> [If spatial frames are uniform after every subdivision, how does the central sign evolve?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-native-signed-subdivision-recurrence)
-- <a id="mirror-orthogonal-spin-unknown-endpoint"></a> [When one and two quadrants have the same signed endpoint distribution, how well can a spin identify the route on a single trial?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-orthogonal-spin-unknown-endpoint)
-- <a id="mirror-orthogonal-literal-one-fixed-pointer"></a> [Can a single spatial pointer set before departure distinguish the one- and two-quadrant protocols at every endpoint?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-orthogonal-literal-one-fixed-pointer)
-- <a id="mirror-arc-native-best-sign-section"></a> [Can a different sign convention for each tetrahedral rotation make one draw and two draws equivalent at the signed endpoint?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-native-best-sign-section)
-- <a id="mirror-arc-literal-pointer-prime-gains"></a> [Can the one- and two-quadrant experiment feed a zero clock and recover the initial pointer direction?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-literal-pointer-prime-gains)
-- <a id="mirror-orthogonal-spin-repeated-clocks"></a> [How far do $k$ independent trips improve the single-spin reading?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-orthogonal-spin-repeated-clocks)
-- <a id="mirror-arc-native-unread-two-step-signs"></a> [How well can an observer recover the signed endpoint when some intermediate readings are missing?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-native-unread-two-step-signs)
-- <a id="mirror-minimal-arc-time-profile"></a> [How far apart can two clocks read if they start together, pass the midpoint of the same spatial arc together, and reunite at its endpoint?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-minimal-arc-time-profile)
-- <a id="mirror-arc-omitted-midpoints-prime-corner"></a> [Can the first prime-power corner measure the sign bias after intermediate observations are lost?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-omitted-midpoints-prime-corner)
-
-<a id="mirror-arc-literal-pointer-finite-scan"></a>
-
-[How far must the gain sweep to recover three squared pointer components using just the slope jumps of the [zero clock](#mirror-arc-literal-pointer-prime-gains)?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-zero-literal-pointer-finite-scan)
-
-- <a id="mirror-arc-rational-travelling-clock-range"></a> [Which clock readings occur in the two-clock experiment on a single spatial arc?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-rational-travelling-clock-range)
-- <a id="mirror-arc-clock-delay-and-memory-fringes"></a> [How can interference measure the clock difference for the two trips along the same arc?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-clock-delay-and-memory-fringes)
-- <a id="mirror-clock-stations-invisible-speed-orders"></a> [Can an observer recover travel order by cutting the same arc repeatedly and recording coordinate and proper time at each station?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-clock-stations-invisible-speed-orders)
-
-<a id="mirror-compact-round-shell-heat-resolution"></a>
-
-**Does restricting paths to a compact three-sphere remove contributions at arbitrarily fine resolution?** `MODEL` Choose the unit round sphere $S^3$ and weight paths by scalar diffusion at Euclidean time $s>0$. The heat trace $H(s)=\operatorname{Tr}e^{-s\Delta}$ integrates the return kernel over the starting point, with the nonnegative Laplacian convention. Homogeneous harmonic polynomials of degree $\ell$ in four variables restrict to spherical eigenfunctions of eigenvalue $\ell(\ell+2)$ and dimension $\binom{\ell+3}{3}-\binom{\ell+1}{3}=(\ell+1)^2$. These spherical harmonics exhaust the scalar spectrum. [Sphere heat kernels and scalar spectra, Table 4](https://doi.org/10.1140/epjc/s10052-020-7784-2)
-
-`ARGUED` Set $n=\ell+1$. Then
 $$
-H(s)=e^s\sum_{n\ge1}n^2 e^{-sn^2},\qquad
-\lim_{s\downarrow0}s^{3/2}H(s)=\int_0^\infty x^2e^{-x^2}dx=\frac{\sqrt\pi}{4}.
+A=\cos(\ell/2),\qquad B=\cos((a-b)/2),\qquad K=\sqrt{2(1-P)}.
 $$
-The series converges for each $s>0$. The limit follows from a Riemann sum of mesh $\sqrt s$. Keeping only fields with equal values at antipodes $u,-u$ selects even $\ell$, hence odd $n$, and halves the leading trace coefficient. The antipodal quotient $\mathbb{RP}^3$ also halves the original volume $2\pi^2$. Both spaces are homogeneous, so dividing the trace by volume gives the diagonal heat kernel. In both cases it is asymptotic to $(4\pi s)^{-3/2}$ as $s\downarrow0$. Finite volume thus permits arbitrarily small diffusion scales. Interpreting a finite sum over rational gates as a continuum path integral requires a choice of weights, refinements and sense of convergence.
 
-- <a id="mirror-arc-clock-reconstruct-speed-resolution"></a> [What limits local speed recovery from finitely many clock stations?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-clock-reconstruct-speed-resolution)
-- <a id="mirror-arc-clock-schedule-hexagram-parity"></a> [If both clocks agree at every station, how can the apparatus record the order of the two speeds?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-clock-schedule-hexagram-parity)
-- <a id="mirror-arc-clock-schedule-spin-lift"></a> [When the bilateral pointer reports the parity of the speed order, how well can one infer the sign of a spin lift?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-clock-schedule-spin-lift)
-
-- <a id="mirror-arc-shell-static-clocks-radar"></a> [If the rational clock law of the minimal arc body is prescribed as a gravitational redshift, how can its spatial geometry be tested?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-static-clocks-radar)
-
-<a id="mirror-arc-clock-cuts-first-prime-ratio"></a>
-
-[Can the book's verified RH zero clock locate an observer cut between [two trips with reversed speed orders](#mirror-clock-stations-invisible-speed-orders)?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-zero-clock-cuts-first-prime-ratio)
-
-- <a id="mirror-shell-finite-echo-volume-blindness"></a> [What spatial changes can remain between finitely many stations measuring stationary shell clocks and radial light echoes?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-shell-finite-echo-volume-blindness)
-- <a id="mirror-shell-radial-angular-sector-holonomy"></a> [Starting and ending at the same points, does going radially and then around an arc give the same pointer direction as taking the arc first?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-shell-radial-angular-sector-holonomy)
-- <a id="mirror-shell-echo-distance-volume-region"></a> [How tightly do a fixed echo duration and a measured radial thickness bound shell volume?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-shell-echo-distance-volume-region)
-- <a id="mirror-shell-quarter-and-rational-oblique-sector"></a> [Does enlarging the orthogonal sector from a quarter turn to two quarter turns read out the entire transport coefficient?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-shell-quarter-and-rational-oblique-sector)
-
-- <a id="mirror-round-shell-one-two-orthogonal-same-clocks"></a> [Can one and two right-angle joins on the same compact three-sphere give equal lengths, equal clock readings and identical terminal vector transport?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-round-shell-one-two-orthogonal-same-clocks)
-- <a id="mirror-round-shell-equal-route-aperture-cut"></a> [Can the latitude sweep in the equal-clock, one- and two-join example be reduced to half a turn?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-round-shell-equal-route-aperture-cut)
-- <a id="mirror-antipodes-great-arc-right-join-classification"></a> [If the past and future poles are antipodes on $S^3$, how does the choice of admissible arcs affect the one- versus two-turn comparison?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-antipodes-great-arc-right-join-classification)
-- <a id="mirror-antipodes-right-joins-bisector-spin"></a> [Which direct semicircle reproduces the terminal pointer transport for two orthogonal equatorial joins?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-antipodes-right-joins-bisector-spin)
-- <a id="mirror-pole-clock-spin-circle-of-routes"></a> [Do the terminal pole-to-pole transport and a zero clock recover both equatorial waypoints?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-clock-spin-circle-of-routes)
-- <a id="mirror-pole-circle-four-coherent-memory-copies"></a> [How many directional memories distinguish preparations on the unresolved circle of pole-to-pole paths?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-circle-four-coherent-memory-copies)
-- <a id="mirror-pole-circle-memory-error-exponent"></a> [How does the error change when the four records of one waypoint direction are extended to any number $n$?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-circle-memory-error-exponent)
-- <a id="mirror-round-one-two-join-detuning-first-prime"></a> [How sensitively can a zero phase clock detect a departure from the equal-clock one- and two-turn itineraries?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-round-one-two-join-detuning-first-prime)
-- <a id="mirror-poles-equal-clock-midpoint-transport"></a> [If two paths leave the same pole, meet at the equator and meet again at the antipode with equal proper-time phases at both events, what can still be measured in transit?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-poles-equal-clock-midpoint-transport)
-- <a id="mirror-pole-midpoint-clock-speed-threshold"></a> [With a speed cap, how large a detour can still match both clocks at the equator and the antipode?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-clock-speed-threshold)
-- <a id="mirror-pole-midpoint-pointer-reconstructs-waypoints"></a> [How much of the route can a single intermediate reading recover in the experiment with equal clocks at the equator and antipode?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-pointer-reconstructs-waypoints)
-- <a id="mirror-pole-midpoint-pointer-angular-resolution"></a> [How does finite precision of the midpoint pointer affect the recovered waypoints?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-pointer-angular-resolution)
-- <a id="mirror-pole-midpoint-spin-two-passes"></a> [If a spin replaces the oriented midpoint pointer, how well can one measurement identify opposite waypoint orders?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-spin-two-passes)
-- <a id="mirror-pole-tilted-spin-four-way-record"></a> [How does a four-direction memory perform when spatial transport itself prepares the spin records?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-tilted-spin-four-way-record)
-- <a id="mirror-pole-midpoint-whichway-visibility"></a> [If an observer marks the spin at the shared equatorial clock event and both arms continue coherently to the antipode, what appears at the terminal port?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-whichway-visibility)
-- <a id="mirror-pole-midpoint-detector-axis-knowledge"></a> [Can changing the direction of the memory measurement reveal more route information at the same terminal fringe visibility?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-detector-axis-knowledge)
-- <a id="mirror-pole-marked-clock-two-calibrations"></a> [When both the midpoint marker and a clock delay affect port brightness, how can they be measured separately?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-marked-clock-two-calibrations)
-- <a id="mirror-pole-marker-random-axis-disclosure"></a> [When a midpoint analyzer axis can be randomized and logged, when should it lie in the transverse plane?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-marker-random-axis-disclosure)
-- <a id="mirror-pole-complex-marker-phase-disk"></a> [Can a terminal fringe change when the midpoint marker states differ only by phase and their record alone cannot identify the route?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-complex-marker-phase-disk)
-- <a id="mirror-pole-marker-optimal-finite-axis-catalogue"></a> [If a random transverse axis must come from $K$ settings, how much worst-case resolution remains?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-marker-optimal-finite-axis-catalogue)
-- <a id="mirror-pole-marking-hexagram-hours"></a> [When the 64 hexagram gates choose the midpoint spin analyzer, do one and two updates supply the same route information?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-marking-hexagram-hours)
-- <a id="mirror-pole-hexagram-minimum-axis-labels"></a> [Can the six signed outcomes of the hexagram-generated analyzer be compressed into fewer log labels?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-hexagram-minimum-axis-labels)
-- <a id="mirror-hexagram-coherent-path-sum"></a> [What endpoints do one and two rounds of the 64 gates give when the gate labels remain coherent and are then erased?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-coherent-path-sum)
-- <a id="mirror-hexagram-one-two-same-program-ray"></a> [Can one and two updates in the finite 64-gate path sum give exactly the same program ray?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-one-two-same-program-ray)
-- <a id="mirror-hexagram-signed-lift-parity"></a> [What remains of the coincident one- and two-step rays if the observer can compare separate labels for $q$ and $-q$ coherently?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-signed-lift-parity)
-- <a id="mirror-hexagram-one-two-rh-swap-prime"></a> [How can a zeta-zero clock reveal a phase error when the one- and two-step program rays coincide?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-one-two-rh-swap-prime)
-- <a id="mirror-hexagram-all-equal-one-two-phase-masks"></a> [Which phase choices for the uniformly controlled 64 gates give the same program ray after one and two steps?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-all-equal-one-two-phase-masks)
-- <a id="mirror-hexagram-signed-phase-fidelity-bound"></a> [Can retuning the three gate phases erase the step-count difference in the twenty-four-label program?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-signed-phase-fidelity-bound)
-- <a id="mirror-hexagram-discrete-haar-endpoint-test"></a> [How can an endpoint measurement test whether the 64-gate path sum reproduces a continuous rotor average?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-discrete-haar-endpoint-test)
-- <a id="mirror-hexagram-input-odd-weight-optimum"></a> [Which preparation of the two signs at the starting rotor best distinguishes one successful step from two?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-input-odd-weight-optimum)
-- <a id="mirror-hexagram-two-rotor-cuts-seventh-moments"></a> [Can two readings of the same endpoints at different orientations remove the sixth-degree discrepancy from the continuous average?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-two-rotor-cuts-seventh-moments)
-- <a id="mirror-hexagram-uniform-two-step-source"></a> [The two-orientation endpoint average needs a uniform rotor input. How many native gate steps suffice?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-uniform-two-step-source)
-- <a id="mirror-hexagram-rational-cut-signed-error"></a> [If a rational unit rotor approximates the second reading orientation, how large does the angular error look to an observer?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-rational-cut-signed-error)
-- <a id="mirror-hexagram-rotor-readout-paired-zero-corners"></a> [If a zeta-zero clock turns the observer's cut, how do the axial and mixed moments locate the reference orientation?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-rotor-readout-paired-zero-corners)
-- <a id="mirror-hexagram-heat-endpoint-positive-time"></a> [Starting at the same unit rotor, how soon can an endpoint distinguish the finite gate paths from continuous diffusion?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-heat-endpoint-positive-time)
-- <a id="mirror-hexagram-first-equator-26"></a> [With both poles fixed, can a first equator crossing identify the 64-gate paths?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-first-equator-26)
-- <a id="mirror-hexagram-first-equator-least-degree"></a> [Does the first equator crossing really need an eighth-degree measurement?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-first-equator-least-degree)
-- <a id="mirror-hexagram-antipodal-bridge-first-hit-counts"></a> [How does the actual first-hit distribution for uniform addresses compare with the weights matching seven degrees of moments?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-antipodal-bridge-first-hit-counts)
-- <a id="mirror-hexagram-antipodal-two-right-count"></a> [How many three-step antipodal bridges actually make two right turns?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-antipodal-two-right-count)
-- <a id="mirror-hexagram-native-semicircle-pointer-gap"></a> [A smooth semicircle can reproduce the endpoint pointer of a twice-orthogonal gate path. Can native gates trace that semicircle?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-native-semicircle-pointer-gap)
-- <a id="mirror-hexagram-native-semicircle-mixture-gap"></a> [Can an observer reproduce the two right turns by randomly choosing an available smooth semicircle and reading the mean pointer?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-native-semicircle-mixture-gap)
-- <a id="mirror-hexagram-coherent-pointer-half"></a> [Can coherent erasure at the endpoint recover the two-turn transport despite the mean-pointer discrepancy?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-coherent-pointer-half)
-- <a id="mirror-hexagram-shared-control-spin-or-pointer"></a> [Can the same coherently erased paths serve either a pointer or a spin probe?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-shared-control-spin-or-pointer)
-- <a id="mirror-hexagram-shared-path-tensor-witness"></a> [If a pointer and a spinor travel together, does the simulation of either probe reproduce every joint reading?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-shared-path-tensor-witness)
-- <a id="mirror-hexagram-coherent-pointer-rh-delay"></a> [How can a clock mismatch be detected in the coherent smooth-path simulation?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-coherent-pointer-rh-delay)
-- <a id="mirror-hexagram-rational-second-catalog-tensor"></a> [The joint probe distinguishes the original smooth routes. What changes if the same gate set can be operated at one additional rational orientation?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-rational-second-catalog-tensor)
-- <a id="mirror-hexagram-rational-joint-success-supremum"></a> [With an additional rational orientation, how close can success get to one while the joint transport stays exact?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-rational-joint-success-supremum)
-- <a id="mirror-hexagram-joint-choi-one-sided"></a> [When the pointer and spinor travel together, can a single endpoint measurement identify the two-turn target with zero false alarms on native smooth paths?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-joint-choi-one-sided)
-- <a id="mirror-hexagram-uniform-address-joint-synthesis"></a> [What address resources does the exact synthesis with four rational directions require?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-uniform-address-joint-synthesis)
-- <a id="mirror-hexagram-double-catalog-joint-optimum"></a> [Can the body-diagonal semicircles improve joint success when all routes in the two settings with cosine $3/5$ and sine $4/5$ are available?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-double-catalog-joint-optimum)
-- <a id="mirror-hexagram-perfect-one-shot-shared-probe"></a> [Can changing the joint probe preparation raise the two-turn detection probability from one half to one?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-perfect-one-shot-shared-probe)
-- <a id="mirror-hexagram-unknown-bisector-universal-port"></a> [If the laboratory axes are known but the two-turn bisector is unknown, how often can a joint probe detect the bends in one traversal?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-unknown-bisector-universal-port)
-- <a id="mirror-hexagram-first-hit-pulse-reads-order"></a> [The routes through $i,j$ and $j,i$ share their bisector. Can one operation during travel reveal their order?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-first-hit-pulse-reads-order)
-- <a id="mirror-hexagram-first-hit-rh-order-clock"></a> [With both paths synchronized in total proper time, can a first-equator pulse driven by the zero clock distinguish the waypoint order?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-first-hit-rh-order-clock)
-- <a id="mirror-hexagram-first-hit-all-ordered-classes"></a> [How finely does a first-hit phase pulse resolve the twenty-four ordered waypoint pairs?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-first-hit-all-ordered-classes)
-- <a id="mirror-hexagram-two-hit-echo-clock-sharing"></a> [If the zero-clock pulse is applied on entering and leaving the equator, does the second pulse strengthen or erase the order reading?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-two-hit-echo-clock-sharing)
-- <a id="mirror-hexagram-six-bisector-rays"></a> [After the universal detector fires, can its remaining joint state identify the bisector line?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-six-bisector-rays)
-- <a id="mirror-hexagram-k-successful-bisector-memories"></a> [If the same face-diagonal bisector is held fixed across $k$ independent successful probes, how can the observer pool the memories?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-k-successful-bisector-memories)
-- <a id="mirror-hexagram-one-traversal-unambiguous-label-obstruction"></a> [Can a single joint traversal sometimes report a specific bisector with no false reports on any other bisector or smooth route?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-one-traversal-unambiguous-label-obstruction)
-- <a id="mirror-hexagram-first-hit-quarter-phase-catalogue"></a> [Which equator pulse best distinguishes the twelve ordered-route classes in one traversal?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-first-hit-quarter-phase-catalogue)
-- <a id="mirror-hexagram-all-inputs-first-hit-bound"></a> [The quarter-cycle pulse achieves $3/4$ correctness with a maximally entangled pointer. Can an arbitrary reference improve on this in one traversal?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-all-inputs-first-hit-bound)
-- <a id="mirror-hexagram-two-traversals-exact-order-class"></a> [If the same unknown route can be used twice, can all twelve classes be decoded exactly beyond the one-traversal bound of $3/4$?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-two-traversals-exact-order-class)
-- <a id="mirror-hexagram-two-quarter-pulse-rh-noise"></a> [When the two-traversal decoder sees two imperfect pulses driven by a common zero clock, which labels can be confused?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-two-quarter-pulse-rh-noise)
-- <a id="mirror-hexagram-two-cut-required-input-correlations"></a> [Are the correlated input weights in the exact two-traversal readout necessary?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-two-cut-required-input-correlations)
-- <a id="mirror-hexagram-neighbor-rejection-region"></a> [Which noise models can be checked from one gain setting in the two conjugate-pulse experiment?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-neighbor-rejection-region)
-- <a id="mirror-hexagram-controlled-spin-lifts-common-reversal"></a> [The two pointer traversals identify twelve classes. How can the observer distinguish the two histories obtained by reversing both waypoints?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-controlled-spin-lifts-common-reversal)
-- <a id="mirror-hexagram-only-rejection-recovers-zero-clock"></a> [Can the observer recover the zero clock using only the rejection flag of the two-traversal reader?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-only-rejection-recovers-zero-clock)
-- <a id="mirror-hexagram-rejected-fraction-small-gain"></a> [At small gain the two-traversal reader rarely errs. Among the erroneous trials, does a fixed zero table give the same rejection share as the full zero clock?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-rejected-fraction-small-gain)
-- <a id="mirror-arc-rational-clock-dispersion"></a> [The rational minimal-arc allocation has squared norm one at every instant. When do the two readings averaged over a whole route satisfy the same identity?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-rational-clock-dispersion)
-- <a id="mirror-arc-four-rates-endpoint-clock-match"></a> [Can two schedules with completely different rational speeds share a guide, laboratory duration and final proper time?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-four-rates-endpoint-clock-match)
-- <a id="mirror-arc-clock-spatial-signed-order-area"></a> [When endpoint time and distance agree, which recorded quantity can reveal the order of two segments?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-clock-spatial-signed-order-area)
-- <a id="mirror-arc-two-segment-shared-zero-covariance"></a> [The two speed orders agree in total proper time at every frequency. What survives when the observer cuts the record at half a beat and shares one zero between segments?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-two-segment-shared-zero-covariance)
-- <a id="mirror-arc-palindrome-clock-order-moment"></a> [If even the signed area in the time–distance plane agrees, what can a clock record during the trip?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-palindrome-clock-order-moment)
-- <a id="mirror-arc-hurwitz-finite-path-clock-condition"></a> [To make every equal-depth route with common endpoints in the 64-gate family take equal time, must the observer inspect arbitrarily long histories?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-hurwitz-finite-path-clock-condition)
-- <a id="mirror-arc-arbitrary-finite-clock-signature"></a> [Can the signed area and higher records determine every schedule up to some fixed order?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arbitrary-finite-clock-signature)
-- <a id="mirror-arc-hurwitz-finite-clock-stability"></a> [If two-step timing tests resolve a discrepancy only to $\epsilon$, how does it propagate to a longer route?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-hurwitz-finite-clock-stability)
-- <a id="mirror-arc-native-unitary-flat-transport"></a> [Replace the two-step clock comparison by a comparison of full pointer or spin transport. Can short routes certify all equal-depth routes?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-unitary-flat-transport)
-- <a id="mirror-arc-finite-gain-flat-clock-alias"></a> [Can near-dark readings at finitely many gains bound the magnitude of a two-step clock discrepancy $D$?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-finite-gain-flat-clock-alias)
-- <a id="mirror-arc-minimum-native-clock-comparison-bank"></a> [How many two-step clock differences certify the equal-depth timing law on all native routes?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-minimum-native-clock-comparison-bank)
-- <a id="mirror-hexagram-moving-zero-cutoff-crossover"></a> [Can the finite-table and full-spectrum rejection shares be joined by a computable limit as the zero table grows?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-moving-zero-cutoff-crossover)
-- <a id="mirror-arc-native-address-clock-ranks"></a> [The 528 endpoint-clock comparisons pool gate addresses that follow the same edge. What if each address carries its own clock?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-address-clock-ranks)
-- <a id="mirror-arc-bounded-switch-clock-moments"></a> [If a beat has at most $s$ speed changes, do finitely many clock moments identify the complete switching schedule?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-bounded-switch-clock-moments)
-- <a id="mirror-arc-static-lapse-radar-through-clocks"></a> [If guided clocks at every constant speed agree at the far endpoint, do they determine the rate of a stationary clock inside?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-static-lapse-radar-through-clocks)
-- <a id="mirror-arc-native-address-flat-phase-characters"></a> [If each of the sixty-four addresses supplies a register-independent unit phase, does equality along common-endpoint routes of equal depth force a common phase on every address?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-address-flat-phase-characters)
-- <a id="mirror-arc-random-gain-flat-clock-certificate"></a> [How can fixed-gain recurrence be removed so that dark-port counts bound a true time difference?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-random-gain-flat-clock-certificate)
-- <a id="mirror-arc-static-lapse-clock-cell-reconstruction"></a> [When clocks are read only at the far endpoint, how can the experiment locate the slower regions of the static strip?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-static-lapse-clock-cell-reconstruction)
-- <a id="mirror-arc-native-character-optimal-erased-endpoint"></a> [When all equal-depth paths to a given endpoint agree in phase, which measurement can still identify the address phase setting?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-character-optimal-erased-endpoint)
-- <a id="mirror-arc-antipodal-winding-dark-readout"></a> [When do opposite windings from a point on a circle to its antipode give a perfectly dark output?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-antipodal-winding-dark-readout)
-- <a id="mirror-arc-static-balanced-observer-clock-isometry"></a> [How does a linear readout change the size of regional clock contrasts?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-static-balanced-observer-clock-isometry)
-- <a id="mirror-arc-free-through-clock-lapse-histogram"></a> [If a clock crosses freely, can observers at the endpoints locate slower regions by varying its launch energy?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-free-through-clock-lapse-histogram)
-- <a id="mirror-arc-free-clock-histogram-precision"></a> [How accurately do two precise free-clock crossing curves determine the distribution of squared lapse values?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-free-clock-histogram-precision)
-- <a id="mirror-arc-return-clock-abel-location"></a> [The high-energy crossings measure a lapse distribution. Can free clocks that turn back locate those rates from the endpoints?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-return-clock-abel-location)
-- <a id="mirror-arc-hurwitz-minimum-interior-relabels"></a> [What is the fewest local changes needed to connect two $m$-step paths with the same endpoints on the twenty-four signed rotors?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-hurwitz-minimum-interior-relabels)
-- <a id="mirror-arc-rh-first-prime-regional-clock-distances"></a> [When two final clock readings drive a paired-zero probe, can the first prime corner identify the faster region?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-rh-first-prime-regional-clock-distances)
-- <a id="mirror-arc-two-barrier-free-clock-blind-region"></a> [The single-peak return experiment recovers the entire profile. Can free clocks at two endpoints locate the rates between two equally high peaks?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-two-barrier-free-clock-blind-region)
-- <a id="mirror-arc-rh-biased-window-signed-clock"></a> [The first prime corner measures an absolute delay. Can one phase scan also recover the sign of a clock difference?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-rh-biased-window-signed-clock)
-- <a id="mirror-arc-antipodal-winding-observer-memory"></a> [If the observer remembers only the winding number modulo $d$, how much of the antipodal half-flux dark port survives?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-antipodal-winding-observer-memory)
-- <a id="mirror-arc-high-energy-clock-transport-resolution"></a> [How much of the high-energy clock resolution limit persists if distribution error measures the cost of moving lapse values?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-high-energy-clock-transport-resolution)
-- <a id="mirror-arc-native-fractional-clock-gate-law"></a> [Can one uniform update of the sixty-four gates be divided into two half ticks with exactly the same endpoint readings?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-fractional-clock-gate-law)
-- <a id="mirror-arc-half-tick-native-address-information"></a> [In the native half-tick refinement, how much dependence between the left and right trigram draws is required if both stay uniformly distributed?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-half-tick-native-address-information)
-- <a id="mirror-arc-coherent-half-gates-memory-cut"></a> [When the two half ticks are implemented coherently, can a record made at their midpoint change the endpoint reading?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-coherent-half-gates-memory-cut)
-- <a id="mirror-arc-coherent-half-gate-clock-input-sign"></a> [Does distinguishing the intermediate cosets of the two coherent half ticks always lower the final success count?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-coherent-half-gate-clock-input-sign)
-- <a id="mirror-arc-frequent-marked-native-clock-paths"></a> [If one coherent tick is subdivided ever more finely and the coset is recorded after every part, how often do the retained paths move?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-frequent-marked-native-clock-paths)
-- <a id="mirror-arc-native-clock-continuous-monitor-strength"></a> [If every recording step leaves only a weak mark, how does record strength enter the total count?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-clock-continuous-monitor-strength)
-- <a id="mirror-arc-zero-clock-scale-for-weak-marks"></a> [How should a paired-zero clock triggering weak observations be calibrated as the tick is subdivided?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-zero-clock-scale-for-weak-marks)
-- <a id="mirror-arc-shared-zero-clock-clustered-cuts"></a> [If one zero ordinate is shared across a whole tick, do records occur on the same fraction of runs?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-shared-zero-clock-clustered-cuts)
-- <a id="mirror-arc-orthogonal-octant-clock-matching"></a> [When can one orthogonal great-circle step and a detour of two orthogonal steps on $S^3$ finish with matching clocks?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-octant-clock-matching)
-- <a id="mirror-arc-orthogonal-projected-maurer-cartan-phase"></a> [On the clock-matched orthogonal arcs, can one transport agree perfectly while a phase readout distinguishes the azimuth?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-projected-maurer-cartan-phase)
-- <a id="mirror-arc-orthogonal-four-native-detour-azimuths"></a> [When all two-step orthogonal detours have matched clocks, can endpoint pointers tell how many intermediate directions were available?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-four-native-detour-azimuths)
-- <a id="mirror-arc-orthogonal-two-entangled-detour-probes"></a> [How strongly can a joint spin preparation distinguish the four native detours from the continuous circle, given the same intermediate direction on both probes?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-two-entangled-detour-probes)
-- <a id="mirror-arc-octant-spin-connection-strength"></a> [On the same orthogonal arcs, how does a closed pointer reading change with the connection it follows?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-octant-spin-connection-strength)
-- <a id="mirror-arc-orthogonal-repeated-turn-query-limit"></a> [With controls between repeated transports of one pointer, how soon can discrete detour azimuths be distinguished?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-repeated-turn-query-limit)
-- <a id="mirror-arc-all-hurwitz-holonomy-alias-classes"></a> [Can all native spin loops certify continuum flatness for the same connection family?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-all-hurwitz-holonomy-alias-classes)
-- <a id="mirror-arc-zero-clock-finite-memory-blocks"></a> [Between a fresh zero at each cut and one zero shared for the entire run, can the effective observation strength be calibrated from the memory length?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-zero-clock-finite-memory-blocks)
-- <a id="mirror-arc-shared-unknown-reference-two-detours"></a> [If the four native azimuths are misaligned with the laboratory, can repeated spin transport still reveal the grid?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-shared-unknown-reference-two-detours)
-- <a id="mirror-arc-two-rational-triangles-exact-flatness"></a> [Can one extra rational waypoint remove the flatness aliases of the native loops?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-two-rational-triangles-exact-flatness)
-- <a id="mirror-arc-rational-waypoint-random-spin-test"></a> [If the observer draws a test waypoint at random, can finite precision detect every native-flat alias uniformly?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-rational-waypoint-random-spin-test)
-- <a id="mirror-arc-logarithmic-rational-waypoint-bank"></a> [With $1\le|k|\le K$ known in the random waypoint test, how many fixed waypoints guarantee a mean dark probability of at least $1/4$?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-logarithmic-rational-waypoint-bank)
-- <a id="mirror-arc-three-rational-waypoints-thirty-six"></a> [Can the minimum number of fixed waypoints be determined exactly for $1\le |k|\le36$?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-three-rational-waypoints-thirty-six)
-- <a id="mirror-arc-prime-throat-signed-octant-word"></a> [If the same generators are each used once, which observation can reveal their order?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-prime-throat-signed-octant-word)
-- <a id="mirror-arc-klein-throat-prime-denominator-gap"></a> [Can arbitrary throat reversals replace a missing prime arc in the generability lab?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-klein-throat-prime-denominator-gap)
-- <a id="mirror-arc-klein-spin-periodic-unfolding-control"></a> [Do a Klein seam and a $720^\circ$ spin return by themselves force a planar unfolding to lose its translational periods?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-klein-spin-periodic-unfolding-control)
-- <a id="mirror-arc-klein-prime-eight-meridian-words"></a> [Can every placement of a single throat operation among seven prime rotations be identified in the prime-rotor order experiment?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-klein-prime-eight-meridian-words)
-- <a id="mirror-arc-klein-word-growth-and-octree"></a> [Do two unfoldings that both count eight at the first level still count the same objects at the second?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-klein-word-growth-and-octree)
-- <a id="mirror-arc-norm-five-dense-two-axis-approximation"></a> [How small a gap can a detector resolve when the norm-thirteen arc is missing?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-norm-five-dense-two-axis-approximation)
-- <a id="mirror-arc-identical-endpoint-midpoint-window"></a> [If two routes agree in every endpoint window, can the same equatorial window still reveal their order?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-identical-endpoint-midpoint-window)
-- <a id="mirror-arc-seven-rational-endpoint-windows"></a> [With all four coordinate squares retained, how many additional fixed directions distinguish every real quaternion endpoint ray?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-seven-rational-endpoint-windows)
-- <a id="mirror-arc-reflected-block-sampling"></a> [If both the midpoint and the endpoint agree, which samples recover the order of a four-step route?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-reflected-block-sampling)
-- <a id="mirror-arc-paired-zero-quarter-shift"></a> [Can shifting the observation center forward by one sample interval distinguish a time reflection using the same Riemann zeros?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-paired-zero-quarter-shift)
-- <a id="mirror-arc-calibrated-prime-window-smoothing"></a> [At fixed bandwidth, can smoothing remove the first-order calibration error in the prime contribution to the route reading?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-calibrated-prime-window-smoothing)
-- <a id="mirror-arc-native-hexagram-reflected-orders"></a> [Can the sixty-four native gates of §38.18 realize a time reflection with identical midpoint and endpoint on integer registers?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-native-hexagram-reflected-orders)
-- <a id="mirror-arc-quarter-shift-one-prime-weil"></a> [Can the quarter-shifted contrast select a single prime from the prime-power term in the explicit formula?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-quarter-shift-one-prime-weil)
-
-<a id="mirror-arc-full-zero-trace-symmetric-error"></a>
-
-[Can a two-sided gain scan bound the error in the whole zero reading?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-zero-full-zero-trace-symmetric-error)
-
-- <a id="mirror-arc-native-prime-tag-controller"></a> [How can one deterministic integer machine display the same rotor at the midpoint and still follow two different gate orders?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-native-prime-tag-controller)
-
-- <a id="mirror-arc-rational-clock-and-speed-square-match"></a> [Can a route twice as long match both the proper time and the first clock response at weak gain?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-rational-clock-and-speed-square-match)
-- <a id="mirror-arc-length-double-evades-finite-clock-gains"></a> [Can a predetermined finite collection of rate readings always distinguish the lengths of one and two orthogonal arcs?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-length-double-evades-finite-clock-gains)
-- <a id="mirror-arc-fixed-duration-finite-separator"></a> [If the duration is fixed before the instruments are chosen, can finitely many readings distinguish one arc from two?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-fixed-duration-finite-separator)
-- <a id="mirror-arc-regional-clocks-radar-and-volume"></a> [Clocks, radar echoes, and volume at three shell stations](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
-- <a id="mirror-arc-shell-volume-from-grazing-returns"></a> [Measuring the whole shell volume from grazing returns](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
-- <a id="mirror-arc-shell-volume-and-local-noise"></a> [Timing errors in volume and local-ruler recovery](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
-- <a id="mirror-arc-relative-detour-finite-order-trigram"></a> [If two detours have identical speed histories, which rational midpoint alignments make their relative parallel transport return after finitely many repeats?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-relative-detour-finite-order-trigram)
-- <a id="mirror-arc-one-clock-complete-range-threshold"></a> [When does a single adjustable rate detector suffice to identify the detour at fixed duration and speed cap?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-one-clock-complete-range-threshold)
-- <a id="mirror-arc-finite-gain-speed-reconstruction-bound"></a> [At fixed duration, how can one choose finitely many gains and convert their reading errors into an arc-length error?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-finite-gain-speed-reconstruction-bound)
-
-<a id="mirror-arc-clock-optimal-single-gain-gap"></a>
-
-[Which gain gives a single rate detector the largest margin against readout error?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-zero-clock-optimal-single-gain-gap)
-
-- <a id="mirror-arc-klein-prime-endpoint-history-multiplicity"></a> [When every instruction history is equally likely, how many histories reach a given projective endpoint?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-klein-prime-endpoint-history-multiplicity)
-- <a id="mirror-arc-klein-prime-zero-pair-quadrature"></a> [Does a prime clock read at conjugate zeros retain the directional bias of the throat order?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-klein-prime-zero-pair-quadrature)
-- <a id="mirror-arc-klein-three-history-phase-port"></a> [Can an endpoint go dark at one port when every history takes the same time?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-klein-three-history-phase-port)
-- <a id="mirror-klein-two-primes-detect-every-nonreal-zero"></a> [Can two fixed prime clocks guarantee a directional reading on every nonreal zero pair?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-klein-two-primes-detect-every-nonreal-zero)
-- <a id="mirror-arc-orthogonal-area-uniform-detour"></a> [Can a single fixed area reading identify the two-arc detour when its midpoint direction is unknown?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-orthogonal-area-uniform-detour)
-- <a id="mirror-prime-two-offsets-gate-hand-zero-sign"></a> [Can the same observations distinguish reversing the gate handedness from conjugating the zero?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-prime-two-offsets-gate-hand-zero-sign)
-
-- <a id="mirror-arc-area-midpoint-tolerance"></a> [How far may the intermediate direction depart from orthogonality while the endpoint-plane area still separates the routes?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-area-midpoint-tolerance)
-- <a id="mirror-detour-area-sharp-midpoint-gap"></a> [How accurate must the area instrument be when both midpoint dot products have tolerance $d$?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-detour-area-sharp-midpoint-gap)
-- <a id="mirror-orthogonal-snapshot-count-by-wait"></a> [How many intermediate observations ensure that an orthogonal detour cannot hide its entire transit between snapshots?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-orthogonal-snapshot-count-by-wait)
-- <a id="mirror-orthogonal-equal-proper-time-hidden-gap"></a> [How long must an observation gap be to hide one and two orthogonal arcs when the clocks must also accumulate equal proper time?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-orthogonal-equal-proper-time-hidden-gap)
-- <a id="mirror-arc-proper-time-prime-snapshot-probability"></a> [For fixed routes with equal proper time, how often does one zero schedule a snapshot that reveals the detour?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-proper-time-prime-snapshot-probability)
-- <a id="mirror-arc-area-phase-optimal-coupling"></a> [If area is observed through a periodic phase, which coupling best distinguishes the routes?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-area-phase-optimal-coupling)
-- <a id="mirror-orthogonal-single-scheduled-position-sample"></a> [If a single snapshot in the endpoint plane is allowed, when should it be taken to identify the detour?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-orthogonal-single-scheduled-position-sample)
-- <a id="mirror-arc-finite-prime-catalogue-worst-start"></a> [How many rows in an existing finite ordinate table detect the hardest-to-observe detour?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-finite-prime-catalogue-worst-start)
-- <a id="mirror-orthogonal-clock-matched-band-dwell"></a> [If snapshots only resolve positions well inside the endpoint circle, how long must a clock-matched detour be visible?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-orthogonal-clock-matched-band-dwell)
-- <a id="mirror-arc-two-prime-shared-trigger"></a> [How much does sharing a shutter trigger help two prime clocks recognize the orthogonal detour?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-two-prime-shared-trigger)
-- <a id="mirror-arc-all-starts-even-readout"></a> [Which fixed endpoint readings have the same mean after one and two orthogonal arcs at every start?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-all-starts-even-readout)
-- <a id="mirror-arc-first-128-zero-shutter-jitter"></a> [How many of the first 128 zeros still reveal the detour with shutter timing error?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-first-128-zero-shutter-jitter)
-- <a id="mirror-arc-two-moments-all-starts"></a> [If the same instrument records both mean and variance, can one and two orthogonal steps agree everywhere?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-two-moments-all-starts)
-- <a id="mirror-arc-one-two-orthogonal-inverse-gain"></a> [When does orthogonal averaging suppress an error, and how much can reconstruction amplify it?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-one-two-orthogonal-inverse-gain)
-- <a id="mirror-arc-native-tick-readout-law-gap"></a> [Which labels must an instrument retain to tell one native gate tick from two?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-native-tick-readout-law-gap)
-- <a id="mirror-arc-two-blind-cuts-same-endpoint"></a> [Can two observers recover the tick count by matching readings from the same endpoint when neither can distinguish it alone?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-two-blind-cuts-same-endpoint)
-- <a id="mirror-arc-prime-clocks-reused-trigram-returns"></a> [When one zeta zero drives two native gate ticks, what returns to its starting value if the trigrams swap sides?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-clocks-reused-trigram-returns)
-- <a id="mirror-arc-swapped-gates-dark-port"></a> [When every path takes two ticks, can all 64 addresses cancel at one detection port?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-swapped-gates-dark-port)
-- <a id="mirror-arc-rotor-prime-power-height-contrast"></a> [Can two settings of the same bilateral gate read out the prime-power weight?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-rotor-prime-power-height-contrast)
-- <a id="mirror-arc-prime-gram-joined-leg-defect"></a> [Does multiplying the real readings of two prime-clock legs reproduce the reading of the whole path?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-gram-joined-leg-defect)
-- <a id="mirror-arc-zero-index-at-shutter-threshold"></a> [How accurate must the shutters be to guarantee at least 100 detour detections in the first 128 zeros?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-zero-index-at-shutter-threshold)
-- <a id="mirror-arc-two-native-address-negative-lift-bit-cost"></a> [If two native ticks close projectively with a negative spinor sign, how many address bits must the second tick change?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-two-native-address-negative-lift-bit-cost)
-- <a id="mirror-arc-depth-four-missing-prime-exact-gap"></a> [Without the norm-thirteen arc, how close can four norm-five rotors bring the Hopf direction to its target?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-depth-four-missing-prime-exact-gap)
-- <a id="mirror-arc-zero-catalogue-dephasing-invisible-total"></a> [Can a fully dephased finite zero catalogue give exactly the same total click rate as its coherent preparation?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-zero-catalogue-dephasing-invisible-total)
-- <a id="mirror-arc-smooth-gate-prime-square-bias"></a> [Can the explicit formula predict a bias in spinor returns when the trigram signs are sampled smoothly?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-smooth-gate-prime-square-bias)
-- <a id="mirror-arc-swapped-prime-conjugate-optimal-probe"></a> [After the two addresses swap sides, which probe best resolves the directional difference between conjugate zeros?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-swapped-prime-conjugate-optimal-probe)
-- <a id="mirror-arc-dark-port-best-memory-bit"></a> [Which one bit of path memory makes the dark port of the 64 gates brightest?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-dark-port-best-memory-bit)
-
-<a id="mirror-arc-eight-octant-clock-metric"></a>
-
-**Do a rest clock and eight octant rates determine proper time on every piecewise-constant-velocity route?** `MODEL` Fix laboratory coordinates and spatial rulers at one event. Use the signs of the three orthogonal cuts in Quantum Geometry §30.7 to calibrate eight velocities $v=s\epsilon$, with $\epsilon_i=\pm1$ and known $s>0$. Also read a clock at rest. Assume the local squared proper-time rate is given by a Lorentzian metric, $F(v)=(d\tau/dt)^2=A+2b\cdot v-v^\mathsf T C v$, with $A>0$ and $C$ symmetric positive definite. All probed velocities are timelike, so the positive clock rates determine their squares. This assumption gives the clock its physical interpretation. [§30.7 on the octant cuts](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)
-
-::: {.theorem #thm-ou-octant-clock-kernel title="Invisible perturbations of the eight squared clock rates" lean="D5/S3/Observer/Tomography/OctantClockKernel.octant_clock_kernel_and_two_axis_recovery"}
-In fixed coordinates, let $\Delta F(v)=a+2b\cdot v-v^{\mathsf T}Cv$ be the difference of two squared clock rates, where $a\in\mathbb R$, $b\in\mathbb R^3$, and $C$ is a real symmetric $3\times3$ matrix. Fix $s\ne0$. The readings at rest and at all eight velocities $v=s(\pm1,\pm1,\pm1)$ vanish if and only if $a=0$, $b=0$, and $C$ is diagonal with trace zero. Those nine readings together with $\Delta F(se_1)$ and $\Delta F(se_2)$ vanish if and only if all ten coefficients vanish.
-:::
-
-::: proof
-The rest reading gives $a$. Summing the eight corner readings against each single sign and each product of two signs isolates the three drift components and the three mixed entries of $C$. The unweighted sum determines the trace. Conversely, each squared coordinate at a corner equals $s^2$, so every traceless diagonal perturbation vanishes there. Its two axis readings are $-s^2 C_{11}$ and $-s^2 C_{22}$. Since $s\ne0$ and the trace vanishes, these readings both vanish precisely when every diagonal entry does. The full proof is checked by the Lean kernel.
-:::
-
-`ARGUED` Average the eight values $F(s\epsilon)$ with equal weights. The constant term is $A-s^2\operatorname{tr}C$. Weighting by $\epsilon_i$ gives $2s b_i$, and weighting by $\epsilon_i\epsilon_j$ ($i\ne j$) gives $-2s^2 C_{ij}$. Weighting by the product of all three signs gives zero, providing a consistency check. The rest clock gives $A$, leaving exactly the two-dimensional space of traceless diagonal perturbations invisible. Additional readings at $v=s e_1,s e_2$ give $C_{ii}=(A+2s b_i-F(s e_i))/s^2$ for $i=1,2$. The trace gives the third entry. Any single extra fixed velocity adds only one linear condition on the two missing degrees of freedom. A sufficiently small nonzero perturbation near a positive definite spatial matrix still preserves all measured values. Two extra velocity settings are therefore necessary and sufficient for recovery of the local metric components.
-
-Constant coefficients turn this distinction into a test on paths with common endpoint events. Take $A=1,b=0,C=\operatorname{diag}(1+\delta,1-\delta,1)$, with $|\delta|<1$ and $0<s<1/\sqrt3$. The rest clock and each of the eight directional rates agree across this family. For routes using only the measured velocities, these constant coefficients give elapsed proper time by summing the measured rates times the known durations. Now choose velocities outside the original eight. Over laboratory duration $T$, one route travels at $s e_1$ for $T/2$ and returns at $-s e_1$ for $T/2$. The other makes the corresponding round trip on the $e_2$ axis. Their proper times are $T\sqrt{1-(1+\delta)s^2}$ and $T\sqrt{1-(1-\delta)s^2}$. These agree at $\delta=0$ and differ at every $\delta\ne0$. The endpoint events and total laboratory time already match. Changing the observation directions detects spatial anisotropy that all eight original rates missed.
-
-- <a id="mirror-arc-common-endpoint-clock-reconstruction"></a> [Can terminal clocks recover when a direction slowed down along the way?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-common-endpoint-clock-reconstruction)
-
-- <a id="mirror-arc-octant-clock-optimal-diagonal-recovery"></a> [Which two extra clock directions minimize the error in the diagonal metric components?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-octant-clock-optimal-diagonal-recovery)
-- <a id="mirror-arc-prime-clock-octant-design-frequency"></a> [Do conjugate zeros and orthogonal directions supply the same information in a two-clock metric calibration?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-clock-octant-design-frequency)
-- <a id="mirror-arc-all-half-route-clock-equivalence"></a> [If the first-axis half of the run may be split into many pieces, what can all common-endpoint routes still miss?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-all-half-route-clock-equivalence)
-- <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a> [Can two-axis clock routes run on a Clifford torus and return to the same Hopf fibre?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-common-endpoint-clock-carrier)
-
-- <a id="mirror-arc-clifford-one-two-turns-clock-and-transport"></a> [Can equal clock readings and equal transport each occur separately for routes with one and two right-angle turns?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-one-two-turns-clock-and-transport)
-
-- <a id="mirror-arc-common-endpoint-phase-noise"></a> [With finite phase precision, how accurately can exchanging two short arcs recover a local metric history?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-common-endpoint-phase-noise)
-
-- <a id="mirror-arc-joint-clock-hopf-phase-history"></a> [Can a returning clock and horizontal transport on the same Hopf fibre together identify the full history?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-joint-clock-hopf-phase-history)
-
-- <a id="mirror-arc-clifford-two-turn-algebraic-witness"></a> [What are the calibrated clock and phase gaps for one and two right-angle turns?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-two-turn-algebraic-witness)
-
-- <a id="mirror-arc-finite-grid-three-turn-reconstruction"></a> [With finitely many time bins, which terminal phases recover the average metric differences between bins?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-finite-grid-three-turn-reconstruction)
-
-- <a id="mirror-arc-clifford-clock-quadratic-invisibility"></a> [Does exact identification from common-endpoint clocks and phases guarantee uniform accuracy with finite precision?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-clock-quadratic-invisibility)
-
-- <a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a> [How many right-angle turns must a common-endpoint experiment allow to identify every continuous nonconstant metric history?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-three-turn-clock-and-phase-sufficiency)
-
-- <a id="mirror-arc-prime-square-one-two-turn-holonomy"></a> [Can the horizontal phase difference between one and two right-angle turns identify prime-power frequencies in the height limit for each fixed integer frequency?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-square-one-two-turn-holonomy)
-
-- <a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a> [If the probe must dwell on each axis before it can turn, which times still allow reconstruction of metric differences?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-three-turn-minimum-dwell-invisible-intervals)
-
-- <a id="mirror-arc-three-turn-rational-band-calibration"></a> [Which even harmonics can three right-angle turns reveal when their timings are rational?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-three-turn-rational-band-calibration)
-
-- <a id="mirror-arc-complement-recovers-missing-phase-bin"></a> [When can a missing route record be recovered with its full terminal phase?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#spectral-complement-recovers-missing-phase-bin)
-
-- <a id="mirror-arc-complementary-visibility-prime-frequency"></a> [How can a prime-power signal survive after complementary routes erase the sign of each individual transport phase?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#spectral-complementary-visibility-prime-frequency)
-
-- <a id="mirror-arc-four-route-fourth-order-prime-harmonic"></a> [Can a change in route weights move the first angle-dependent prime-power signal from second to fourth order?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#spectral-four-route-fourth-order-prime-harmonic)
-
-- <a id="mirror-arc-native-gate-right-turn-clock-reunion"></a> [Can native bilateral gates make one and two right-angle turns reunite with equal clocks after four ticks?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-native-gate-right-turn-clock-reunion)
-
-- <a id="mirror-arc-four-native-ticks-horizontal-hopf-phase"></a> [What round Hopf-transport difference remains when the two four-tick native routes reunite?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-four-native-ticks-horizontal-hopf-phase)
-
-- <a id="mirror-arc-clifford-path-sum-depends-on-route-measure"></a> [Do equal-budget arcs on the same compact torus with the same endpoint determine a unique normalized path sum?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-clifford-path-sum-depends-on-route-measure)
-
-- <a id="mirror-arc-all-diagonal-trigram-right-turn-reunions"></a> [Which trigrams allow four-tick right-angle reunion anywhere on the continuous sphere of starting states?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-all-diagonal-trigram-right-turn-reunions)
-
-- <a id="mirror-arc-same-clock-one-two-turn-spin-readout"></a> [Under which spin observations do two right-angle routes with equal clocks remain equivalent?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-same-clock-one-two-turn-spin-readout)
-
-- <a id="mirror-arc-native-four-tick-fractran-address-trace"></a> [Can one integer FRACTRAN program actually emit both four-tick reunion routes?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-four-tick-fractran-address-trace)
-
-- <a id="mirror-arc-analytic-history-quarter-dwell-threshold"></a> [Do minimum-dwell blind intervals still destroy exact identification if the history has finite Fourier bandwidth?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-analytic-history-quarter-dwell-threshold)
-
-- <a id="mirror-arc-phase-grid-sharp-minimax-error"></a> [What is the exact worst-case error for each bin average relative to a reference?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#spectral-phase-grid-sharp-minimax-error)
-
-- <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [Why can two coherent native arcs show no fringe after their detection records are pooled?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#spectral-native-reunion-sign-tag-visibility)
-
-- <a id="mirror-arc-four-tick-single-shot-prime-tag"></a> [Can one random detection per zero ordinate retain the prime-power limit of a four-tick interferometer?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#spectral-four-tick-single-shot-prime-tag)
-
-- <a id="mirror-arc-all-bilateral-native-right-turn-reunions"></a> [Which of the 64 bilateral addresses can form a right-angle reunion on $S^3$ when the two trigrams may differ?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-all-bilateral-native-right-turn-reunions)
-
-- <a id="mirror-arc-native-suffix-traces-compose"></a> [How can two routes with the same endpoint and clock but different final frames be compared after attaching the same gate?](appendix-g-native-population-clock-calibration.md#population-clock-native-suffix-traces-compose)
-
-- <a id="mirror-arc-four-tick-reunion-resolution-law"></a> [How many reunions does an instrument report when two endpoints within distance $\epsilon$ count as equal?](appendix-g-native-population-clock-calibration.md#population-clock-four-tick-reunion-resolution-law)
-
-- <a id="mirror-arc-native-reunion-preparation-measure"></a> [How does the frequency of four-tick right-angle reunion change with the preparation of the starting state?](appendix-g-native-population-clock-calibration.md#population-clock-native-reunion-preparation-measure)
-
-- <a id="mirror-arc-rational-equal-speed-approach"></a> [When two routes already have identical clocks, can rational starts also equalize the speeds on their two axes?](appendix-g-native-population-clock-calibration.md#population-clock-rational-equal-speed-approach)
-
-- <a id="mirror-arc-native-eighth-chord-prime-frequency"></a> [When every pair in a row starts from the same chosen spinor, which even moment of the four-tick chord first records that choice?](appendix-g-native-population-clock-calibration.md#population-clock-native-eighth-chord-prime-frequency)
-
-- <a id="mirror-arc-eight-suffixes-distinguish-native-operators"></a> [If the unknown operator is generated by native gates, how many fixed scalar suffix-trace readings are necessary?](appendix-a-native-transverse-probe-resolution.md#suffix-observers-eight-suffixes-distinguish-native-operators)
-
-- <a id="mirror-arc-rational-seeds-preserve-prime-frequency"></a> [Does the four-tick prime-power limit survive if every prepared spinor must have rational coordinates?](appendix-g-native-population-clock-calibration.md#clock-sampling-rational-seeds-preserve-prime-frequency)
-
-- <a id="mirror-arc-axial-rational-height-sharp-law"></a> [How much denominator does an observer need to approach equal speeds about a fixed coordinate axis?](appendix-g-native-population-clock-calibration.md#clock-sampling-axial-rational-height-sharp-law)
-
-- <a id="mirror-arc-seven-observer-selected-native-suffixes"></a> [How many trials can an observer save in the worst case by choosing the next gate after reading the previous result?](appendix-a-native-transverse-probe-resolution.md#suffix-observers-seven-observer-selected-native-suffixes)
-
-- <a id="mirror-arc-one-prime-speed-resolution-frequency"></a> [How often does a single prime arc from §30.6 pass a local equal-speed test?](appendix-g-native-population-clock-calibration.md#clock-sampling-one-prime-speed-resolution-frequency)
-
-- <a id="mirror-arc-native-suffix-trace-error-distance"></a> [How many wrong or missing readings can the observer tolerate and still recover the transport?](appendix-a-native-transverse-probe-resolution.md#suffix-observers-native-suffix-trace-error-distance)
-
-- <a id="mirror-arc-pell-sharp-full-rational-speed-gap"></a> [Can a change of initial spin axis attain the lower speed-gap bound at arbitrarily large rational heights?](appendix-g-native-population-clock-calibration.md#clock-sampling-pell-sharp-full-rational-speed-gap)
-
-- <a id="mirror-arc-rational-height-prime-obstruction"></a> [Infinitely many denominators attain $1/H^2$. Which heights necessarily miss it?](appendix-g-native-population-clock-calibration.md#clock-sampling-rational-height-prime-obstruction)
-
-- <a id="mirror-arc-native-clock-spectrum-height-doubling"></a> [Does doubling an odd preparation height $h$ add local clock readings?](appendix-g-native-population-clock-calibration.md#clock-sampling-native-clock-spectrum-height-doubling)
-
-- <a id="mirror-arc-octant-prime-fourth-clock-measure"></a> [Do equal limiting frequencies in all eight octants determine the preparation law?](appendix-g-native-population-clock-calibration.md#clock-sampling-octant-prime-fourth-clock-measure)
-
-- <a id="mirror-arc-three-windows-test-hidden-prime-axis"></a> [If the common axis of the two latitudes is unknown, how many preset directions will always distinguish them from a uniform sphere?](appendix-a-native-transverse-probe-resolution.md#suffix-observers-three-windows-test-hidden-prime-axis)
-
-<a id="mirror-arc-two-tick-prime-direction-lift-signs"></a>
-
-**When all single-tick clock records agree, what can a two-tick memory distinguish?** `MODEL` Keep the four starts of the [latitude experiment](#mirror-arc-octant-prime-fourth-clock-measure) and distinguish two signs using the [spinor double cover discussed in §30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md). Choose a step $g=\sigma z^\delta$, where $\delta=\pm1$ gives the rotation direction and $\sigma=\pm1$ picks one of the two spinor lifts of that spatial step. Put $q_m=hg^m$ and $X_m=q_m\ell q_m^{-1}$.
-
-`ARGUED` Write $c+ks=z^{2m}$. In the forward direction the four single-tick readings form the multiset $\{|1+2c|,|1-2c|,|1+2s|,|1-2s|\}$. Reversal changes the sign of $s$, and the central sign cancels in conjugation. The unlabelled single-tick record therefore agrees exactly at every $m$ for all four steps.
-
-::: {.theorem #thm-ou-two-beat-prime-rotor title="Two-tick readings of the norm-five prime rotor" lean="D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings"}
-In the rational Hamilton quaternions, let $z=(-3+4k)/5$ and $\ell=i+j+k$. Fix $h\in\{1,i,j,k\}$ and $\sigma,\delta\in\{-1,1\}$, and put $g=\sigma z^\delta$. For any $m\in\mathbb N$, take the consecutive frames $q_r=hg^r$ and positions $X_r=q_r\ell\overline{q_r}$ at $r=m,m+1$. In the fixed oriented $(i,j,k)$ coordinates, the first squared horizontal radius, the first height times the signed horizontal determinant, and the scalar part of the relative spinor satisfy
-$$
-\begin{aligned}
- X_{m,x}^2+X_{m,y}^2 &= 2,\\
- J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x}) &= -48\delta/25,\\
- L_m=\operatorname{Re}(\overline{q_m}q_{m+1}) &= -3\sigma/5 .
-\end{aligned}
-$$
-:::
-
-::: proof
-Write $g^m=a+bk$ and $g=c+dk$, and put $w=a^2+b^2$. Products of unit spinors have unit norm, so induction from $g^0=1$ gives $w=1$. Quaternion multiplication gives the three readings $2w^2,4cdw^3,cw$. For each of the four choices of $h$, the planar orientation sign equals the height sign, so the two signs cancel in $J_m$. Substituting $c=-3\sigma/5$ and $d=4\sigma\delta/5$ gives the result. The full proof is checked by the Lean kernel.
-:::
-
-The sign of $J_m$ determines the rotation direction. When the two frames share a spinor sign reference, the sign of $L_m$ also determines the central sign of the relative step. Negating both frames preserves $L_m$. Negating either frame alone reverses it.
-
-- <a id="mirror-arc-rational-clock-phase-sign-decoder"></a> [Does the magnitude of the local speed gap identify the faster segment?](appendix-g-native-phase-readouts.md#prime-phase-rational-clock-phase-sign-decoder)
-
-- <a id="mirror-arc-zero-density-sharp-rational-heights"></a> [How often does the optimal local speed gap occur if preparation heights are sampled uniformly?](appendix-g-native-population-clock-calibration.md#prime-calibration-zero-density-sharp-rational-heights)
-
-- <a id="mirror-arc-fixed-quadratic-speed-precision-density"></a> [Does allowing a constant factor in the error give a positive proportion of heights with quadratic precision?](appendix-g-native-population-clock-calibration.md#prime-calibration-fixed-quadratic-speed-precision-density)
-
-- <a id="mirror-arc-two-tick-substitution-mixtures"></a> [At which level can a two-tick memory distinguish two seven-plus-one unfoldings?](appendix-g-native-phase-readouts.md#prime-phase-two-tick-substitution-mixtures)
-
-- <a id="mirror-arc-native-speed-cubic-prime-readout"></a> [Can local clock rates of the same two four-tick routes read a prime-power frequency?](appendix-g-native-population-clock-calibration.md#prime-calibration-native-speed-cubic-prime-readout)
-
-- <a id="mirror-arc-exact-sharp-height-factorization"></a> [For a given odd height, can integer arithmetic decide whether the lower bound on the local squared-speed gap is attainable and produce a preparation?](appendix-g-native-population-clock-calibration.md#prime-calibration-exact-sharp-height-factorization)
-
-- <a id="mirror-arc-cubic-clock-sharp-axial-trough"></a> [Can rational starts reach both the positive and negative peaks of the cubic clock waveform?](appendix-g-native-population-clock-calibration.md#prime-calibration-cubic-clock-sharp-axial-trough)
-
-- <a id="mirror-arc-two-unsigned-speed-reads-prime-signal"></a> [Which preparations suffice for an observer using unsigned clock rates to read the prime-power signal of an axial angle?](appendix-g-native-phase-readouts.md#prime-phase-two-unsigned-speed-reads-prime-signal)
-
-- <a id="mirror-arc-native-clock-divisor-multiplicity"></a> [Can prime factorization count all preparations giving a specified clock reading?](appendix-g-native-population-clock-calibration.md#prime-calibration-native-clock-divisor-multiplicity)
-
-- <a id="mirror-arc-unsigned-axial-phase-collision"></a> [Can unsigned clock readings recover the full axial angle?](appendix-g-native-phase-readouts.md#prime-phase-unsigned-axial-phase-collision)
-
-- <a id="mirror-arc-cubic-clock-rational-feedback"></a> [How can one rational axial seed per zero control the accumulated preparation error?](appendix-g-native-population-clock-calibration.md#octant-prime-cubic-clock-rational-feedback)
-
-- <a id="mirror-arc-octant-equal-clock-phase-interval"></a> [How much geometric phase can vary at fixed clock share in the spherical octant?](appendix-a-native-transverse-probe-resolution.md#octant-inversion-octant-equal-clock-phase-interval)
-
-- <a id="mirror-arc-octant-recover-two-leg-lengths"></a> [Which route can a clock and an interferometer identify together?](appendix-a-native-transverse-probe-resolution.md#octant-inversion-octant-recover-two-leg-lengths)
-
-- <a id="mirror-arc-exact-triad-prime-fourth-gap"></a> [Once three orthogonal windows are installed, which hidden axis is hardest to distinguish from a uniform sphere?](appendix-g-native-population-clock-calibration.md#octant-prime-exact-triad-prime-fourth-gap)
-
-- <a id="mirror-arc-quarter-turn-detector-resolution"></a> [When the one- and two-arc means nearly agree, how much directional structure can the observer's slice retain?](appendix-a-native-transverse-probe-resolution.md#octant-inversion-quarter-turn-detector-resolution)
-
-- <a id="mirror-arc-24-native-starts-miss-quartic"></a> [Can testing all twenty-four Hurwitz starts rule out a quartic error in the observer's orthogonal slice?](appendix-g-native-population-clock-calibration.md#octant-prime-24-native-starts-miss-quartic)
-
-- <a id="mirror-arc-octant-small-excess-fringe"></a> [At exactly matched elapsed times, how much fringe precision is needed near the direct arc?](appendix-a-native-transverse-probe-resolution.md#octant-inversion-octant-small-excess-fringe)
-
-- <a id="mirror-arc-octant-clock-error-one-ninth"></a> [Can an interferometer identify the floor direction if the clock reports an interval?](appendix-a-native-transverse-probe-resolution.md#octant-inversion-octant-clock-error-one-ninth)
+Since $z^2=1-x^2-y^2$ and $\tan(|\Omega|/2)=z/(1+x+y)$, we have $K=(1+x+y)/\sqrt{(1+x)(1+y)}=(1+2AB)/(A+B)$. For $z>0$ we have $\sin a\sin b>\cos a\cos b$, so $\ell>\pi/2$ and $K-2A=(1-2A^2)/(A+B)>0$. Thus $B=(1-KA)/(K-2A)$ and the lengths are $\ell/2\pm\arccos B$. Exchanging $x$ and $y$ gives the same clock and fringe readings. Recording the waypoint time $a/\omega$ also fixes the order. When $z=0$, every floor pivot gives $\ell=\pi/2$ and $P=0$. These two endpoint readings cannot locate a mark along the same direct arc traversed at constant speed.
 
 <a id="mirror-arc-first-rational-same-duration-pair"></a>
 
@@ -858,65 +262,6 @@ An integer enumeration certifies the lower bound. Loop over $1\le d\le147$, $0\l
 
 From the repository root, run `python3 books/omega-unification/replay/rational-octant-clock.py` to reproduce the enumeration. The program visits every pivot of least denominator at most 147, tests rationality of $H$ with integer squares and groups the results by reduced fractions. For each route in the sole matching pair it prints the half-solid-angle tangent and dark-port probability. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/rational-octant-clock.py)
 
-<a id="mirror-arc-two-rational-isochrones-read-primes"></a>
-
-**Which prime signal can port counts read by switching only between two exactly isochronous rational paths?** `MODEL` Use the [two routes in the first denominator coincidence](#mirror-arc-first-rational-same-duration-pair). Both have angular length $\arccos(-1/9)$. At the same angular speed, traversal via the pivot and return along the direct arc gives the same total duration for both preparations and for each reversed loop. The dark-port probabilities are $p_+=1/50$ and $p_-=961/97682$. Set $\Delta=p_+-p_->0$ and $\bar p=(p_++p_-)/2$.
-
-`ARGUED` Fix an integer $m\ge2$. Supply the positive zero ordinates $\gamma_j$ in increasing order with analytic multiplicity. Start at $A_0=K_0=0$, then set $A_j=A_{j-1}+(1+\cos(\gamma_j\log m))/2$ and $K_j=\lfloor A_j+1/2\rfloor$. The increment $b_j=K_j-K_{j-1}$ is zero or one. Select the $p_+$ route for one and the $p_-$ route for zero. On every prefix, $\sum_{j\le n}(2b_j-1)-\sum_{j\le n}\cos(\gamma_j\log m)=2(K_n-A_n)$ has absolute value at most one. Through $T=284$ there are $128$ rows. For $m=2,4,6$ the positive route is selected $54,56,64$ times respectively.
-
-Use one independent port trial per row, with $Y_j=1$ for a dark-port click and $Y_j=0$ otherwise. From $N=N(T)$ rows form
-
-$$
-S_T=\frac{2}{\Delta T}\left(\sum_{j=1}^{N}Y_j-N\bar p\right).
-$$
-
-Since $\mathbb E Y_j=p_-+\Delta b_j$, deterministic rounding places $\mathbb E S_T$ within $1/T$ of $T^{-1}\sum\cos(\gamma_j\log m)$. Independence and the Bernoulli variance bound give $\operatorname{Var}S_T\le N/(\Delta^2T^2)$. The [book's classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [fixed-frequency explicit formula in Appendix C.1](appendix-c.md) give the mean limit $-\Lambda(m)/(2\pi\sqrt m)$. Since $N(T)=O(T\log T)$, $S_T$ converges to this limit in mean square. The external zero ordinates and routing program supply the prime-power frequency. The clock reads the same duration on every row.
-
-<a id="mirror-arc-octant-fixed-clock-elliptic-density"></a>
-
-**At the first rational clock coincidence, are there only two fringe probabilities?** `MODEL` Keep the speed, endpoints and recombination rule of the [rational equal-time experiment](#mirror-arc-first-rational-same-duration-pair), fixing $H=-\cos\ell=1/9$. Represent each unordered pivot with $0\le x\le y$ and write $u=x+y,\ v=y-x$.
-
-`ARGUED` The dark-port probabilities of rational pivots are dense in the following closed interval. Its upper endpoint is attained exactly and its lower endpoint can be approached arbitrarily closely:
-
-$$
-\left[\frac{9-4\sqrt5}{18},\ \frac1{50}\right].
-$$
-
-The unit-sphere constraint and $z^2=H^2+2Hxy$ give $45u^2+36v^2=80$ and $z^2=u^2/8-1/9$. Parameterize the real arc from the median $v=0$ to the boundary $x=0$ by
-
-$$
-u=\frac{4(1-5t^2)}{3(1+5t^2)},\quad
-v=\frac{20t}{3(1+5t^2)},\quad
-Z=3z(1+5t^2),\qquad
-Z^2=25t^4-30t^2+1 .
-$$
-
-Here $0\le t\le(\sqrt{45}-5)/10$ and $Z>0$. For $t>0$, put $b=2(Z+1)/t^2,\ X=b-10,\ Y=t(b^2-100)/2$. Substitution gives the elliptic curve $Y^2=X^3-400X$. Conversely, $b=X+10,\ t=2Y/(b^2-100),\ Z=bt^2/2-1$. The pivot with denominator $147$ maps to $S=(180,2400)$. The tangent slope is $121/6$, so $2S$ has abscissa $1681/36$. By the Nagell–Lutz theorem every rational torsion point with finite coordinates on this nonsingular integral short Weierstrass equation has integer coordinates. Hence $S$ has infinite order. [Integrality theorem](https://math.mit.edu/classes/18.783/2025/ProblemSet3.pdf)
-
-The real component containing the point at infinity is a circle group and contains the branch $X>20$. The entire octant arc at $t>0$ lies there since $t<1/5$ and $Z>0$. The integer multiples of the infinite-order point $S$ are dense in this component. Near each interior point of the parameter interval, the inverse map is continuous and preserves $0<x<y,\ z>0$, so rational multiples give a dense set of rational pivots along the real arc. [Real elliptic curve groups](https://abel.math.harvard.edu/~elkies/M223.24/index.html)
-
-Finally, $\tan^2(|\Omega|/2)=(u^2/8-1/9)/(1+u)^2$ increases strictly with $u$, as does $P$ with $\tan^2(|\Omega|/2)$. The median pivot $(2,2,1)/3$ attains $1/50$. The other endpoint $(0,4\sqrt5/9,1/9)$ has probability $(9-4\sqrt5)/18$ and an irrational coordinate. Thus rational preparation can approximate every transport reading in the interval at one fixed elapsed time.
-
-<a id="mirror-arc-octant-swap-shutter-time"></a>
-
-**If the total clock and fringe leave the leg order ambiguous, when should a single position snapshot be taken?** `MODEL` In the [octant route-recovery experiment](#mirror-arc-octant-recover-two-leg-lengths), compare $w=(x,y,z)$ and $w'=(y,x,z)$ with $0<x<y$ and $z>0$. Assume these two candidate preparations are known and use a common fixed coordinate frame and constant speed without holds. Set $a=\arccos x>b=\arccos y$, $\ell=a+b$ and $H=-\cos\ell$. Compare positions at the same angular time $t=\omega T$, writing $D(t)$ for their Euclidean chord distance.
-
-`ARGUED` The two optimal observation times are precisely $b$ and $a$, when the respective candidates reach their pivots. With $C=\ell/2$ and $d=(a-b)/2$,
-
-$$
-D(C)=\frac{\sqrt2\,H\sin d}{\sin a},\qquad
-D(a)=D(b)=D(C)\sqrt{1+\frac{z^2}{H^2}}.
-$$
-
-For $0\le t\le b$, both great-circle legs start at $e_1$. The distance is the norm of the difference of their initial unit velocity directions times $\sin t$, so it increases strictly. Reversing time and exchanging the coordinates gives a strict decrease on the final segment. For $b\le t\le a$ the positions are
-
-$$
-\left(\cos t,\frac{y\sin t}{\sin a},\frac{z\sin t}{\sin a}\right),\qquad
-\left(\frac{y\sin(\ell-t)}{\sin a},\cos(\ell-t),\frac{z\sin(\ell-t)}{\sin a}\right).
-$$
-
-The identity $H\cos(a-b)=z^2$ follows by multiplying the sum- and difference-angle cosine formulas with the appropriate sign. Expanding the squared distance gives $D(t)^2=2[H^2\sin^2d+z^2\sin^2(t-C)]/\sin^2a$, strictly increasing with the distance from the center on the middle segment. For a synchronized snapshot with Euclidean position error at most $\eta$, the candidate error balls are disjoint exactly when $D(t)>2\eta$. Fix an off-median interior floor direction with $0<x/\sqrt{1-z^2}<y/\sqrt{1-z^2}$ and let $z\downarrow0$. Then $d$ has a nonzero limit and $H$ is of order $z^2$. The optimal snapshot has chord separation of order $z$, while the halfway snapshot has separation of order $z^2$.
-
 <a id="mirror-arc-rational-isochrone-phase-reference"></a>
 
 **How much readout amplitude should the reference receive when the phase origin is unknown?** `MODEL` Use the [isochronous pivots of denominators $3$ and $147$](#mirror-arc-first-rational-same-duration-pair). Choose the common loop orientation so that both fringe phases $\Omega_1,\Omega_2$ are positive. Take quadratures of a reference loop of known zero geometric phase and of the route to be identified, using the same phase origin. Subtract the DC terms and represent the cosine and sine readings in each pair by one complex number. For calibrated reference and target amplitudes $r,s>0$, the joint noiseless data are $e^{i\beta}(r,s e^{i\Omega_j})$. The unknown offset $\beta$ is shared within a reference–target observation. Bound the measurement error by $\eta$ in the Euclidean norm on $\mathbb C^2$.
@@ -929,11 +274,669 @@ $$
 
 In the squared distance, the cross term is the real part of the inner product times a free phase, so it can attain the magnitude of the inner product. For fixed $r^2+s^2$, the squared magnitude equals $(r^2+s^2)^2-r^2s^2|z_1-z_2|^2$. The unique optimal balance is therefore $r=s$. In units with $r^2+s^2=2$, this gives $D=2/\sqrt{1105}$. At the optimal balance, identification for every admissible offset and error is guaranteed exactly when $\eta<1/\sqrt{1105}$. At equality the midpoint of a closest pair fits both routes. With the reference turned off, $r=0$, the two data circles coincide.
 
+<a id="mirror-s-arc-rational-clock-split"></a>
+
+[Which travelling-clock readings are possible at the same arc spread, endpoints and total laboratory time?](ch03-s04-mirror-clock-resolution.md#clock-field-rational-clock-split)
+
+<a id="mirror-s-arc-fixed-clock-field"></a>
+
+[Which clock fields can S-arcs between one pair of endpoints measure?](ch03-s04-mirror-clock-resolution.md#clock-field-fixed-clock-field)
+
+<a id="mirror-s-arc-translated-clock-field"></a>
+
+[Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
+
+<a id="mirror-s-arc-translated-orthogonal-response"></a>
+
+[Which clock-field readings improve when the translated apparatus is also turned through a right angle?](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
+
+<a id="mirror-s-arc-reunion-gyroscope"></a>
+
+[Can two clocks on different Taiji arcs reunite with the same velocity and elapsed time, carrying gyroscopes a quarter-turn apart?](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
+
+<a id="mirror-s-arc-proper-speed-budget"></a>
+
+[How tightly does speed variance determine the proper-time deficit on a Taiji loop?](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
+
+<a id="mirror-s-arc-reunion-clock-field"></a>
+
+[Which regional rate difference disappears when only the clock at reunion is read?](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-clock-field)
+
+<a id="mirror-s-arc-rindler-reunion"></a>
+
+[When do the two clocks disagree in an accelerated laboratory?](ch03-s04-mirror-clock-resolution.md#clock-field-rindler-reunion)
+
+<a id="mirror-s-arc-local-speed-reunion"></a>
+
+[How can clocks regulated at constant local speed meet at one event?](ch03-s04-mirror-clock-resolution.md#clock-field-local-speed-reunion)
+
+<a id="mirror-s-arc-two-speed-curvature"></a>
+
+[Can two speed settings on the same arc guides distinguish laboratory acceleration from tidal curvature?](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-curvature)
+
+<a id="mirror-s-arc-planar-tidal-clock"></a>
+
+[With only one speed setting, can rotated guides and an intermediate clock reading recover tidal curvature?](ch03-s04-mirror-clock-resolution.md#clock-field-planar-tidal-clock)
+
+<a id="mirror-s-arc-two-speed-all-radii"></a>
+
+[If both paths keep reporting equal times as the apparatus shrinks, when does this force a uniform rate throughout the section?](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-all-radii)
+
+<a id="mirror-s-arc-finite-radii-rms"></a>
+
+[Can a finite set of shrinking arcs constrain the regional rate when every clock reading has an error allowance?](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-rms)
+
+<a id="mirror-s-arc-finite-radii-hidden-lapse"></a>
+
+[Can exact two-speed agreement on an arbitrary finite list of radii exclude a smooth, nonuniform lapse?](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-hidden-lapse)
+
+<a id="mirror-s-arc-absolute-ring-lapse"></a>
+
+[If two absolute clock readings are retained, is a whole sequence of radii needed?](ch03-s04-mirror-clock-resolution.md#clock-field-absolute-ring-lapse)
+
+<a id="mirror-s-arc-null-speed"></a>
+
+[Can one find the speed that makes the clocks agree using a single guide radius?](ch03-s04-mirror-clock-resolution.md#clock-field-null-speed)
+
+<a id="mirror-s-arc-rational-equatorial-budget"></a>
+
+[When does a travelling clock realize the rational time–space allocation of the minimal arc body?](ch03-s04-mirror-clock-resolution.md#clock-field-rational-equatorial-budget)
+
+<a id="mirror-s-arc-unmatched-clock-laws"></a>
+
+[Can unpaired arc spreads and clock rates test whether they describe the same routes?](ch03-s04-mirror-clock-resolution.md#clock-field-unmatched-clock-laws)
+
+<a id="mirror-s-arc-sharp-velocity-dispersion"></a>
+
+[How much velocity variation does a paired clock record require?](ch03-s04-mirror-clock-resolution.md#clock-field-sharp-velocity-dispersion)
+
+<a id="mirror-s-arc-unpaired-clock-confidence"></a>
+
+[How reliably do unequal samples detect incompatibility when the clocks have measurement error?](ch03-s04-mirror-clock-resolution.md#clock-field-unpaired-clock-confidence)
+
+<a id="mirror-s-arc-three-preparation-measures"></a>
+
+[Does a common arrival time determine the clock-rate distribution an observer reads?](ch03-s04-mirror-clock-resolution.md#clock-field-three-preparation-measures)
+
+<a id="mirror-s-arc-preparation-threshold-spacing"></a>
+
+[Do any two distinct clock thresholds distinguish the three preparations, and which errors depend on their spacing?](ch03-s04-mirror-clock-resolution.md#clock-field-preparation-threshold-spacing)
+
+<a id="mirror-s-arc-observer-window-lune"></a>
+
+[Which reading changes when the memory window rotates, the spherical lune reverses or the path is marked?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-observer-window-lune)
+
+<a id="mirror-s-arc-lune-gram-width"></a>
+
+[Can the real Gram determinant and handedness still leave the width of a lune ambiguous?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-lune-gram-width)
+
+<a id="ou-memory-lune-assisted-fringes"></a>
+
+[Can the lune phase be read using only the markers inside the memory window?](ch03-s04-mirror-clock-resolution.md#clock-cut-memory-lune-assisted-fringes)
+
+<a id="mirror-s-arc-stationary-meridian-pin"></a>
+
+[Do a common arrival time and stationary action select a unique meridian?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-stationary-meridian-pin)
+
+<a id="mirror-s-arc-unread-cut"></a>
+
+[When does an extra orthogonal path record preserve an endpoint reading?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-unread-cut)
+
+<a id="mirror-s-arc-ordered-luders-cuts"></a>
+
+[Can an endpoint detector tell the order of two cuts along different axes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-ordered-luders-cuts)
+
+<a id="mirror-s-arc-retained-clock-angle"></a>
+
+[Can an observer calibrate the arc parameter by retaining both outcomes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-retained-clock-angle)
+
+<a id="mirror-s-arc-two-cut-transport"></a>
+
+[Which records distinguish the direction of an unknown transport between cuts?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-transport)
+
+<a id="mirror-s-arc-two-cut-affine-transport"></a>
+
+[How can two cuts distinguish transported information from a device that resets the state?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-affine-transport)
+
+<a id="mirror-s-arc-fractran-click-memory"></a>
+
+[A divisibility rule can reproduce a click rate. What correlations would two clicks reveal?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-fractran-click-memory)
+
+<a id="mirror-s-arc-hexagram-click-memory"></a>
+
+[How much memory do the 64 hexagram gates need to generate nine clicks in a 25-tick cycle?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-hexagram-click-memory)
+
+<a id="mirror-s-arc-rotor-finite-click-test"></a>
+
+[How many ticks rule out a rotor that generates the record from its current state alone?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-rotor-finite-click-test)
+
+<a id="mirror-s-arc-click-bit-errors"></a>
+
+[How long must the observer read if one recorded bit can be wrong?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-click-bit-errors)
+
+<a id="mirror-s-arc-reunion-spin-fringe"></a>
+
+[How much interference can two routes with the same proper time produce?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-reunion-spin-fringe)
+
+<a id="mirror-s-arc-speed-permutation-spin"></a>
+
+[Can two speed assignments on the same S guide agree on both clocks and vector gyroscopes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-speed-permutation-spin)
+
+<a id="mirror-native-cyclic-spin-clock"></a>
+
+[Does the choice of starting tick affect what an interferometer can read about transport order?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-spin-clock)
+
+<a id="mirror-native-three-axis-clock-semigroup"></a>
+
+[Which continuous three-axis readings compose when one arc and two arcs have different lengths?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-three-axis-clock-semigroup)
+
+<a id="mirror-native-cyclic-corner-time"></a>
+
+[If two words give the same endpoint map on every input, can the intermediate point on the longer route also be a finite-clock right corner?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-corner-time)
+
+<a id="mirror-native-correlated-step-directions"></a>
+
+[When can two gates with correlated directions give the one-gate reading in the same frame?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-correlated-step-directions)
+
+<a id="mirror-native-one-two-random-frames"></a>
+
+[Can one transported axis distinguish one gate from two when a recorded endpoint agrees?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-random-frames)
+
+<a id="mirror-native-one-two-chiral-readout"></a>
+
+[Which phase measurement distinguishes one gate from a two-gate realization of the same bilateral transport?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-chiral-readout)
+
+<a id="mirror-native-three-axis-coherent-cut"></a>
+
+[If two orthogonal arcs have the clock time of the direct arc, can reading the path label at the junction change the final probability?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-coherent-cut)
+
+<a id="mirror-native-three-mode-prime-visibility"></a>
+
+[Can a prime echo separate spectral phase averaging from a midpoint record?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-prime-visibility)
+
+<a id="mirror-native-three-mode-joint-phase"></a>
+
+[Can two probes in the same trial determine the remaining three-way sharing fraction?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-joint-phase)
+
+<a id="mirror-native-three-mode-partition-visibility"></a>
+
+[How many probes identify sharing fractions if each partition has its own unknown visibility?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-partition-visibility)
+
+<a id="mirror-native-three-mode-dictionary-tags"></a>
+
+[If different draws can be correlated, can an observed coincidence establish shared sampling?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-dictionary-tags)
+
+<a id="mirror-native-paired-heights-at-log-four"></a>
+
+[How many zero pairs keep the sharing measurement identifiable at a prime-power delay?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-paired-heights-at-log-four)
+
+<a id="mirror-native-prime-four-independent-drift"></a>
+
+[Can the two laboratories use different cutoffs and still apply a single probability threshold?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-prime-four-independent-drift)
+
+<a id="mirror-native-two-delay-prime-four"></a>
+
+**Does a change of observation slice separate two prime-power echoes at the same setting?** `MODEL` In the equal superposition of the histories $|0,1\rangle$ and $|2,2\rangle$, use delay $s$ on the first probe and $t$ on the second. Their phase difference is $s\Gamma_0+t\Gamma_1-(s+t)\Gamma_2$. Use the two earlier unit-visibility preparations whose three pair rates are $1/4$ and whose all-shared fractions are respectively $1/4$ and zero. Let $P_+,P_0$ be their joint projection probabilities. Put $x=M(s)$, $y=M(t)$, $z=M(s+t)$ for the centered width-one signed Poisson law. Independent draws between partition blocks give
+$$
+ A(s,t)=8(P_+-P_0)=1-x^2-y^2-z^2+2xyz.
+$$
+Indeed the five partition contrasts are $1,z^2,y^2,x^2,xyz$ in the order (all, only $01$, only $02$, only $12$, independent). The same expression is the Gram determinant of $1,e^{is\Gamma},e^{i(s+t)\Gamma}$ in the spectral probability space. [Same-trial joint projection](#mirror-native-three-mode-joint-phase)
+
+`ARGUED` Take the complete spectrum and put $r=\log2$, $a=M(r)$, $b=M(2r)$, $J_2=\log2/(\sqrt2 Z)$ and $J_4=\log2/(2Z)$. Let $D_+$ and $D_-$ be the right-minus-left slope jumps at $u=0$ along $(s,t)=(r+u,r+u)$ and $(r+u,r-u)$. Reversing the direction of a scalar argument preserves its slope-jump sign. The two terms from lag $r$ therefore agree on the two slices. The sum $s+t$ crosses $\log4$ at speed two on the first slice and stays fixed on the second. This gives
+$$
+ D_-=-4a(1-b)J_2,\qquad D_+-D_-=4(a^2-b)J_4.
+$$
+Enclose the first $10142$ zero pairs at $r,2r$ and bound the omitted numerator at each delay by $0.04614-Z_{10142}$ as in the earlier prime-power calculation. This yields $-0.38255<a<-0.36856$, $-0.05208<b<-0.04003$ and $5.28<D_+-D_-<6.00$. The subtraction isolates the response of the combined delay even while both individual delays encounter the first prime. [Tabulated heights and tail enclosure](#mirror-native-paired-heights-at-log-four)
+
+<a id="mirror-native-prime-four-square-readout"></a>
+
+**Can finite delay settings detect the isolated echo?** `CERT` Use the [two-delay probability contrast](#mirror-native-two-delay-prime-four) at $r=\log2$. Put $r_\pm=r\pm h$ and measure
+$$
+ R_h=\frac{A(r_+,r_+)+A(r_-,r_-)-2A(r_+,r_-)}{h}.
+$$
+Symmetry combines two opposite corners into one setting. The resulting mixed difference cancels each term that depends on only one of the two delays. At $h=1/20000$, measure both preparations at all three settings with absolute error at most $10^{-6}$ in each of the six probabilities. The measured $R_h$ exceeds $3$ for the full Poisson spectrum and is below $3$ when only the first two conjugate pairs are retained and renormalized. This comparison assumes the indicated phase settings and unit visibility.
+
+To bound the finite-step error, use $a_\pm=M(r_\pm)$, $a=M(r)$, $b=M(2r)$ and $e_\pm=M(2r\pm2h)-b$. Direct expansion gives
+$$
+ hR_h=2(a^2-b)(e_++e_-)+2b(a_+-a_-)^2
+ -(e_+^2+e_-^2)+2\sum_{\sigma=\pm}(a_\sigma^2-a^2)e_\sigma.
+$$
+For the full spectrum on the relevant arcs on either side of $r,2r$, the explicit formula gives $|M''|<100$. Indeed, away from the atoms and within $[0.58,1.51]$, its bound is $(Z+2\cosh(1.51/2)+(1-e^{-1.16})^{-1})/Z$. A one-sided secant of length $0.1$ taken away from the nearby atom stays in the same smooth interval and gives $|M'|\le2/0.1+100(0.1)/2=25$. Thus $|a_\pm-a|\le25h$, $|e_\pm|\le50h$ and $|(e_++e_-)-2hJ_4|\le100(2h)^2$. With $|a^2-b|<0.21$ and $|b|<0.053$, substitution in the expansion gives $|R_h-4(a^2-b)J_4|<16000h$. Using $A=8(P_+-P_0)$, the raw probability errors add at most $64\times10^{-6}/h=1.28$. Hence the measured full-spectrum result exceeds $5.28-0.8-1.28=3.20$.
+
+For a cutoff at the second positive height $\gamma_2<22$, $|M'|\le22$ and $|M''|\le22^2$ everywhere. Differentiating the Gram polynomial gives $|\partial_s\partial_t A|\le12\cdot22^2$. Its integral over the square is $hR_h$, so the measured finite-spectrum result has magnitude at most $48\cdot22^2 h+1.28<2.45$. Higher cutoffs need their own finite-step bound. [First positive ordinates and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-native-three-record-phase-mixtures"></a>
+
+[If all overlaps of three path records are known, can a single use of the junction identify the mechanism that produced them?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-record-phase-mixtures)
+
+<a id="mirror-native-three-axis-record-tomography"></a>
+
+[Does a probability of $11/27$ for returning to the original port after two intervals establish that the observer stored a path label at the midpoint?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-record-tomography)
+
+<a id="mirror-quarter-equal-clock-onboard-turn"></a>
+
+**One quadrant and two quadrants can reunite at the same place and laboratory time with equal clock readings. Where does the same next instruction take them?** `MODEL` Use the static product spacetime $dt^2-R^2ds^2_{S^3}$ with $c=1$ and $R=2/\pi$, so each great-circle quadrant has length one. Use the [two-route clock calibration](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes) to travel from $1$ to $i$. On the direct route wait at rest for $9/4$, then traverse one leg at speed $12/13$. On the broken route traverse two legs via $j$ at speed $3/5$, allowing an instantaneous change of direction at the corner. Both arrive at laboratory time $10/3$. The direct clock records $9/4+(13/12)(5/13)=8/3$ and the broken clock records $(10/3)(4/5)=8/3$. This calibration specifies the speeds and the wait.
+
+`ARGUED` First use a directed pointer parallel transported by the spatial Levi-Civita connection. Along a quadrant $x\to y$, the initial tangent $y$ becomes $-x$, and directions perpendicular to both $x,y$ stay fixed. An initial pointer $j$ reaches $i$ as $j$ by the direct route. The first leg of the broken route sends it to $-1$, and the second keeps it there. From the reunion point $i$, direct each traveler along the carried pointer through the same central angle $\theta$. The endpoints are
+
+$$
+x_{\rm direct}=i\cos\theta+j\sin\theta,\qquad
+x_{\rm via}=i\cos\theta-1\sin\theta .
+$$
+
+One further quadrant takes the travelers to $j$ and $-1$, two positions represented by orthogonal unit vectors. An external frame instructing both travelers to reach the same target $j$ takes both there. The reference frame of the command is an experimental choice.
+
+More generally, an initial unit pointer $a i+b j+d k$ reaches $i$ as $-a+bj+dk$ and $-b-aj+dk$ on the two routes. Their dot product is $d^2$. After the common onboard command the terminal dot product is $\cos^2\theta+d^2\sin^2\theta$. For $\sin\theta=0$ every pointer gives the same position. At other angles exactly the two oriented pointers $+k,-k$ do so. The pointer $j$ gives the right angle above. This calculation uses round parallel transport. Whenever the two geometric endpoints differ, a deterministic controller that reproduces both must distinguish the two states at $i$, for example using the carried direction or a route bit. A fixed native gate word on $i$ gives one signed output. For the quadrant with initial pointer $j$, selecting native address $65$ on the direct branch and $10$ on the broken branch reproduces the signed endpoints $j$ and $-1$. From $i$, native words produce endpoints within the 24 signed Hurwitz units. The continuous arcs and their timing belong to the geometric model.
+
+<a id="mirror-quarter-midpoint-three-first-arrivals"></a>
+
+**Can receivers locate the side of the equator visited by the broken route using a single flash?** `MODEL` Use the static round product spacetime of radius $R$, with $c=1$. Let the waypoint be $m=bj+ck$. Start with pointer $+i$, continue from the reunion at $i$ through a known angle $0<\theta\le\pi/2$, and emit a flash at $x=i\cos\theta-m\sin\theta$. Receivers at $j,-j,k$ share a clock origin. The emission time is unknown. The earliest light signal follows a shortest great-circle arc. Write $s=\sin\theta$ and let $t_0$ be the emission time plus $R\pi/2$. The three first arrivals are
+
+$$
+t_j=t_0+R\arcsin(bs),\quad t_{-j}=t_0-R\arcsin(bs),\quad t_k=t_0+R\arcsin(cs).
+$$
+
+The first pair averages to $t_0$, giving $b=\sin((t_j-t_0)/R)/s$ and $c=\sin((t_k-t_0)/R)/s$. The single flash determines the oriented waypoint.
+
+`ARGUED` On the full real equatorial circle, an unknown common time shift leaves any two fixed receivers with one continuous time difference $D(m)$. The difference $D(m)-D(-m)$ changes sign after half a turn, so at least one antipodal pair gives the same data. The three receivers above attain the minimum. If each timestamp has absolute error at most $\eta$, the errors $u,v$ in the two baseline-corrected times satisfy $|u|\le\eta,\ |u|+|v|\le2\eta$. Indeed the sum of the absolute half-difference and absolute half-sum of the first two timestamp errors is at most $\eta$. Since sine is $1$-Lipschitz, the raw reconstruction has Euclidean error at most $2\eta/(R\sin\theta)$ in the $(b,c)$ plane. For a fixed timing resolution the directional uncertainty grows at small continuation angles.
+
+<a id="mirror-quarter-receiver-first-prime"></a>
+
+**How can a measurable route difference after equal-clock reunion be coupled to the prime spectrum?** `MODEL` Keep $R=2/\pi$. Follow the carried pointers $j,-1$ from $i$ through the same angle $\theta\in[0,\pi/2]$ and flash from both endpoints at the same laboratory time. A stationary receiver at $j$ lies at central angles $\pi/2-\theta$ and $\pi/2$ from the sources. Its first-arrival lag is $\delta=R\theta$. Store both timestamps, then use a shared phase reference to prepare two equal-amplitude coherent channels arriving together at a combiner. Convert the timestamp difference to a phase difference $\Gamma\delta$ with calibrated unit gain. The readout apparatus supplies this coupling.
+
+`ARGUED` Use the signed ordinates $\gamma$ in the book's [classical critical-line result](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh). Draw $\Gamma$ independently in each trial and use the same draw in both channels. Give each entry, counted with multiplicity, probability $1/[Z(1+\gamma^2)]$, where $Z=\sum_\gamma(1+\gamma^2)^{-1}$. With $F(u)=\mathbb E\cos(\Gamma u)$, the balanced combiner gives dark-port probability $P(\theta)=(1-F(R\theta))/2$. The [slope jump in the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) gives $F'(\log m+)-F'(\log m-)=\Lambda(m)/(Z\sqrt m)$. The scan covers $0\le R\theta\le1$ and $\log2<1<\log3$. Its unique interior prime-power corner satisfies
+
+$$
+\theta_0=\tfrac{\pi}{2}\log2,\qquad P'(\theta_0+)-P'(\theta_0-)=-\frac{R\log 2}{2Z\sqrt2}.
+$$
+
+Every finite zero table gives a smooth cosine sum. Inferring the corner from finite differences requires bounds on the omitted spectrum and the measurement errors.
+
+<a id="mirror-arc-same-path-memory-different-clocks"></a>
+
+**Do the same equatorial displacement, path records and fringes fix the elapsed time on a moving clock?** `MODEL` In a flat laboratory send two clocks from the same event along mirror-image routes. They must reach coordinates $\pm d$ at laboratory time $T/2$, with $d=(3/5)cT/2$, and return to the origin at $T$. Compare two speed schedules. In the first, travel out at $3c/5$ throughout the first half, then retrace the path. In the second, travel out at $4c/5$ for $7/8$ of the first half and back inward at that speed for the remaining $1/8$. Retrace this schedule in reverse order during the second half. Both reach the prescribed midpoints since $(7/8-1/8)(4/5)=3/5$. Allow ideal instantaneous turns. Within either schedule the two clocks agree. Compared with a stationary laboratory clock, their proper time is $4T/5$ in the first schedule and $3T/5$ in the second.
+
+`ARGUED` Use a separate coherent preparation to read the path memory. In both settings assign equal path amplitudes and the pure record states $d_0=(1,0)$ and $d_1=(3/5,4/5)$. Match all other degrees of freedom and scan a calibrated relative phase $\phi$. The balanced bright-port probability is $(1+(3/5)\cos\phi)/2$ in both settings. With equal path priors, optimal discrimination using only the record has success probability $(1+\sqrt{1-|\langle d_0,d_1\rangle|^2})/2=9/10$. Within each setting any common phase proportional to elapsed proper time cancels from the arm difference. The laboratory clock comparison resolves the change of $T/5$ between settings. The fringe and the two record states give identical statistics. Clock comparison, path marking and final recombination are independently specified parts of this experiment.
+
+<a id="mirror-arc-regional-clocks-radar-and-volume"></a>
+
+[Clocks, radar echoes, and volume at three shell stations](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
+
+<a id="mirror-arc-shell-volume-from-grazing-returns"></a>
+
+[Measuring the whole shell volume from grazing returns](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
+
+<a id="mirror-arc-shell-volume-and-local-noise"></a>
+
+[Timing errors in volume and local-ruler recovery](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
+
+- <a id="mirror-equator-acceleration-limited-clock"></a> [If the clock must stop at the equator before returning, how far can it travel and how much proper time can it accumulate?](ch03-s04-mirror-clock-resolution.md#clock-field-equator-acceleration-limited-clock)
+- <a id="mirror-equator-bounded-clock-range"></a> [Which proper times can a traveling clock attain under the same acceleration cap and equatorial budget?](ch03-s04-mirror-clock-resolution.md#clock-field-equator-bounded-clock-range)
+
+<a id="mirror-right-rail-equal-clock-threshold"></a>
+
+**How soon can a clock on a diagonal rail and one on a right-angle rail arrive together with equal readings?** `MODEL` In an inertial laboratory in flat spacetime the diagonal rail has length $\sqrt2\,\ell$, and the other rail consists of two perpendicular straight legs, each of length $\ell>0$. Both clocks depart at rest at the same event and reunite at rest at the same endpoint at laboratory time $T$. Their proper acceleration has magnitude at most $a$. Motion is monotone on each leg and time at rest is allowed. The clock on the bent rail must stop at the corner, with its corner arrival time free. [Attainable clock interval on one leg](#mirror-equator-bounded-clock-range)
+
+`ARGUED` For a leg of length $\ell$ and duration $H$, write $x=a\ell/(2c^2)$ and $S=aH/c$. Measure clock loss $H-\tau$ in units of $2c/a$. Its maximum is $F(x)=\sqrt{x(x+2)}-\operatorname{arsinh}\sqrt{x(x+2)}$. For the minimum let $z$ be the hyperbolic tangent of half the peak cruise rapidity. Expressing the acceleration, cruise and deceleration solution in this parameter gives
+$$
+S_x(z)=\frac{x}{z}+(x+2)z,\qquad J_x(z)=(x+2)z-2\operatorname{artanh}z,\qquad
+0<z\le z_0=\sqrt{\frac{x}{x+2}} .
+$$
+Here $J_x$ is the minimum loss. As the available duration $S$ grows, $z$ decreases and $dJ_x/dS=-z^2/(1-z^2)$ strictly increases. The loss is strictly convex in duration. Since the two legs have equal lengths, giving each $T/2$ uniquely maximizes the proper time on the bent rail.
+
+Put $S=aT/(2c)$ and take $S=S_x(z)$. Both routes are feasible for $S\ge S_{\min}=2\sqrt{x(x+2)}$. The diagonal needs only $2\sqrt{\sqrt2 x(\sqrt2 x+2)}<2S_{\min}$ units of $c/a$. The loss interval on the bent rail is $[2J_x(z),2F(x)]$, all of it attainable with the equal split. The largest loss on the diagonal is $F(\sqrt2 x)<2F(x)$, since $F'(x)=\sqrt{x/(2+x)}$ gives $F(kx)<k^{3/2}F(x)$ for $k>1$. The diagonal can attain its largest loss at every feasible duration by adding rest time. Once the lower end of the bent-rail interval falls to or below that loss, the bent rail can attain the very same value. Thus equal readings are possible exactly when $2J_x(z)\le F(\sqrt2 x)$. The equality defines a unique $z_*$ because $J_x$ increases from zero to $F(x)$. Throughout $S_{\min}\le S<S_x(z_*)$ both clocks can reach the reunion event, yet even the largest reading on the bent rail falls below the smallest one on the diagonal.
+
+`CERT` At $x=1/4$, $S_{\min}=1.5$ and $1.64220<S_x(z_*)<1.64221$. The critical equation brackets $z_*$ between $0.21638873$ and $0.21638875$.
+
+`ARGUED` Shortening the rails leaves a relative time gap. As $x\downarrow0$, expanding at $z=yz_0$ gives $2J_x(yz_0)/F(x)\to3y-y^3$ uniformly on $0\le y\le1$, while $F(\sqrt2 x)/F(x)\to2^{3/4}$. Let $y_*\in(0,1)$ be the unique solution to $3y_*-y_*^3=2^{3/4}$. The earliest possible equal reading $T_*$ divided by the earliest feasible arrival $T_{\min}$ on the bent rail tends to $(y_*+1/y_*)/2\simeq1.09171347$. This ratio applies to straight rails with a finite proper acceleration bound and mandatory rest at the corner.
+
+<a id="mirror-right-rail-midtime-clock-rate"></a>
+
+**When the diagonal and bent rails first allow equal endpoint readings, can a further clock reading distinguish the paths?** `MODEL` In the [first-equality experiment](#mirror-right-rail-equal-clock-threshold) take $x=a\ell/(2c^2)=1/4$ and require equal readings at the reunion time $T_*$. The two legs on the bent rail must then use the unique maximum-proper-time schedule and equal durations. The diagonal must minimize proper time. Its momentum parameter $u=\gamma |v|/c$ rises from zero to $h=\sqrt{\sqrt2 x(\sqrt2 x+2)}$ at the maximum slope and falls to zero at the opposite limit, allowing waits at either endpoint. This follows from the equality conditions for the lower clock bound. Attaining $F(\sqrt2 x)$ requires reaching $h$, and the two saturated crossings already exhaust the available displacement. If the diagonal clock splits its wait equally between the endpoints, both cumulative readings at $T_*/2$ are exactly half their common terminal reading.
+
+`ARGUED` Use synchronized laboratory time tags to mark $[T_*/2-\Delta t,T_*/2+\Delta t]$. Each clock reports its proper-time increment divided by $2\Delta t$, so their rates can be compared at different spatial locations. Write $S=aT_*/(2c)$, $s=a(t-T_*/2)/c$, $w=a\Delta t/c$ and $m=2h-S$. The clock on the bent rail stops at the corner and has $u=|s|$ within the window if $w$ is below its peak momentum parameter. On the diagonal the peak can shift to $s=b$ with $|b|\le S-h$, giving $u=(h-|s-b|)_+$. For $0<w<\min(m,S-h)$ every diagonal schedule is moving throughout the window. Its rate $1/\sqrt{1+u^2}$ increases with $|s-b|$, so its average over the symmetric window is largest at $|b|=S-h$. The resulting values are
+$$
+B=\frac{\operatorname{arsinh}w}{w},\qquad D_{\max}
+=\frac{\operatorname{arsinh}(m+w)-\operatorname{arsinh}(m-w)}{2w},
+$$
+where $B$ is the rate on the bent rail and $D_{\max}$ is the attainable maximum on the diagonal.
+
+`CERT` Here $m\simeq0.18219494$, $S-h\simeq0.73000393$, and the peak momentum parameter on the bent rail exceeds $0.45$. Taking $w=1/10$ gives $B\simeq0.99834079$ and $D_{\max}\simeq0.98237534$. An absolute error strictly below $(B-D_{\max})/2\simeq0.00798273$ in the reported mean rate guarantees discrimination between the two routes. At equality the midpoint report fits both. If the laboratory time tags are exact and each of the two proper-time stamps has absolute error at most $\varepsilon$, the rate error is at most $\varepsilon/\Delta t$. The threshold applies to the specified preparation and exact terminal equality at $T_*$.
+
+### D.5.13.1 Tetrahedral path records and their discrimination {#mirror-tetrahedral-path-discrimination}
+
+Start with the [four-path witness](#mirror-native-four-path-phase-witness). Its [three-phase visibility threshold](#mirror-tetra-three-phase-threshold) and [admissible mixtures](#mirror-tetra-native-mask-weights) describe which scalar phase preparations can reproduce the records. To distinguish preparations experimentally, compare the [single passage](#mirror-tetra-single-use-distance) with the [repeated binary reading](#mirror-tetra-repeated-binary-readout).
+
+<a id="mirror-native-tetra-record-phase-threshold"></a>
+
+[How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
+
+<a id="mirror-native-four-path-phase-witness"></a>
+
+[Can a fourth coherent reference path rule out all random scalar phases with a finite error margin?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
+
+<a id="mirror-tetra-three-phase-threshold"></a>
+
+[At what visibility can three equally spaced phase settings reproduce four tetrahedral path records?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
+
+<a id="mirror-native-fiber-slice-phase-threshold"></a>
+
+[Which phase circle cut from the same rotor orbit can reproduce higher four-path visibility?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
+
+<a id="mirror-tetra-native-mask-weights"></a>
+
+[When four matched paths attain the scalar phase bound, which mixtures remain possible?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
+
+<a id="mirror-tetra-single-use-distance"></a>
+
+[How reliably can one identify tetrahedral records after one passage through the junction?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
+
+<a id="mirror-tetra-repeated-binary-readout"></a>
+
+[If one passage gives only a small discrimination advantage, how many are needed for a mean error below one percent?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
+
+
+### D.5.13.2 Observer windows and six-beat transport {#mirror-observer-window-and-six-beat-transport}
+
+The [first overlap of two native directions](#mirror-native-first-overlapping-slices) concerns the width of the observer’s window. Once that window is fixed, compare [applying a cut on each beat](#mirror-native-sixfold-projection-transport) with [retaining every trial and discarding the intermediate record](#mirror-native-sixbeat-unread-all-trials).
+
+<a id="mirror-native-first-overlapping-slices"></a>
+
+[What perpendicular tolerance first lets two native directions enter the same memory window?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-first-overlapping-slices)
+
+<a id="mirror-native-sixfold-projection-transport"></a>
+
+**When a native gate sequence returns to the identity, does cutting with the memory window on every beat return the same direction?** `MODEL` Let $q=(1+i+j+k)/2$ in §38.18. Start at $1$ and multiply on the right by $q$ each beat. Address $7$ followed by $330$ implements this operation. Their left and right factors are $\bar q,(1+i-j-k)/2$ and $q,(1-i+j-k)/2$, respectively. In the composed action $x\mapsto Lx\bar R$, the left factors multiply to one and the right factors to $\bar q$. Allow a binary projective measurement on the real four-dimensional amplitudes embedded in a complex four-dimensional Hilbert space. Its retained real plane is $V=\operatorname{span}_{\mathbb R}(1,n)$, where $n=(3i+j+k)/\sqrt{11}$. Write $P$ for its orthogonal projection and use squared norms for probabilities. Assign equal gate times in both experiments and switch the projection on at the specified instants.
+
+`ARGUED` Left multiplication by an element of $V$ preserves both $V$ and $V^\perp$, so $P(xq)=xP(q)$ for $x\in V$. On each projected beat,
+
+$$
+P(q)=\frac12+\frac{5n}{2\sqrt{11}},\qquad
+s=\|P(q)\|^2=\frac9{11},\qquad z=\frac{P(q)}{\sqrt s}=\frac{\sqrt{11}+5n}{6}.
+$$
+
+Since $q^3=-1$, projection only at the end of six beats accepts with certainty and leaves the state $1$. With projection on every beat, all six accept with probability $(9/11)^6$ and the conditional output is $z^6=(679-80\sqrt{11}\,n)/729$. Even a final measurement of just the initial ray gives return probability $(679/729)^2$ among the fully retained runs. The six gate beats are identical. Their different observation schedules yield separate predictions for the number of retained runs and their endpoint counts.
+
+Conditioning on $m$ acceptances gives $z^m$. These conditional states are dense on the phase circle. If $z$ were a root of unity then $(z+\bar z)^2$ would be an algebraic integer. Its value here is the rational noninteger $11/9$, so the angle is an irrational multiple of a turn. The probability of obtaining the $m$th conditional state is $(9/11)^m$, giving the sample cost alongside phase reachability.
+
+<a id="mirror-native-sixbeat-unread-all-trials"></a>
+
+**If the intermediate cuts are measured but all trials are kept and their records are ignored, can the final port still distinguish the schedules?** `MODEL` Start at $1$, multiply on the right by $q=(1+i+j+k)/2$ in each of six beats, and compare the segment lengths $(1,1,4)$ and $(2,2,2)$. At each segment end perform an ideal projective measurement of the same plane $V=\operatorname{span}_{\mathbb R}(1,n)$ and its orthogonal complement, $n=(3i+j+k)/\sqrt{11}$. Include both outcomes in the total sample. Detect the fixed final ray $(1+n)/\sqrt2$, a refinement compatible with the last plane measurement.
+
+`ARGUED` Choose the pure unit $m$ along the imaginary component of $q$ perpendicular to $n$. Write $q=A+B m$, where $s=9/11$, $z=(\sqrt{11}+5n)/6$, $A=\sqrt s\,z$ and $B=\sqrt{1-s}$. For $a,b\in V$, right multiplication of $a+bm$ by $q$ sends the two components to $(aA-bB,\ aB+b\bar A)$. From either plane the probability of staying in it is $s$. A segment whose length is divisible by three multiplies by a real sign and stays with certainty. All other segments have stay probability $s$. For $R$ segments of length not divisible by three, the difference between in-plane and out-of-plane probabilities is multiplied by $2s-1$ each time, giving final in-plane probability $[1+(2s-1)^R]/2$. Both schedules here give $837/1331$.
+
+Since $q^4=-q$, the first schedule acts on density matrices like three applications of right multiplication by $q$, each followed by a measurement. The second acts like three applications of right multiplication by $q^{-1}$ since $q^2=-q^{-1}$. In the first schedule, staying inside for all three segments has weight $s^3$ and endpoint ray $z^3$. Three more histories leave the plane and return, each with weight $w=s(1-s)^2$. Switching planes after segments $1,2$ or $1,3$ or $2,3$ gives the rays $z,\bar z,z$, respectively. The inverse operations give the conjugate rays. The detector clicks with probability $(1+\sin2\theta)/2$ on a ray $e^{n\theta}$. Adding up all trials gives the two final click probabilities
+
+$$
+p_{(1,1,4)}=\frac{837-70\sqrt{11}}{2662},\qquad
+p_{(2,2,2)}=\frac{837+70\sqrt{11}}{2662}.
+$$
+
+Their difference is $70\sqrt{11}/1331$. Every history returning to the plane contributes to this port calculation. Trials ending outside give zero clicks at that port and count toward the total.
+
+<a id="mirror-native-one-two-cut-transport"></a>
+
+**How can one decide whether one or two intermediate orthogonal cuts of a closed gate word are equivalent?** `MODEL` Each beat implements right multiplication by $q=(1+i+j+k)/2$ with addresses $7,330$. Use the same memory plane $V=\operatorname{span}_{\mathbb R}(1,n)$, $n=(3i+j+k)/\sqrt{11}$. Divide $6N$ beats into positive integer segment lengths $\ell_1,\ldots,\ell_b$ and project at the end of every segment, including the final endpoint. The gate word, timing, starting state $1$ and final analyzer are common to all schedules. If readout takes time, reserve the same readout slots in both schedules. Six beats use twelve bilateral address instructions. The Lüders measurement preserves coherence within each of the two planes. Put $s=9/11$ and $z=(\sqrt{11}+5n)/6$.
+
+`ARGUED` Write each $\ell_j=3t_j+d_j$ with $d_j\in\{-1,0,1\}$. Let $R=\sum_j|d_j|$ and $D=\sum_jd_j$, so $3\mid D$. Since $q^3=-1$, projection at the end of a segment multiplies states in $V$ by $(-1)^{t_j}s^{|d_j|/2}z^{d_j}$. The probability of retaining every segment and the conditional endpoint are
+
+$$
+p_{\rm keep}=s^R,\qquad x_{\rm keep}=(-z^3)^{D/3}.
+$$
+
+Here $\sum_jt_j=2N-D/3$. The phase $z$ has irrational turn angle since $(z+\bar z)^2=11/9$ would have to be an integer if $z$ were a root of unity. Thus two schedules agree on both retention probability and the full conditional ray exactly when their pairs $(R,D)$ agree. With just one intermediate projection the centered residues of the two segments are opposites, giving $D=0$. The loss of samples still depends on $R$.
+
+In six beats cut after beats $1,2$, or after beats $2,4$. The segment lengths are $(1,1,4)$ and $(2,2,2)$. Both have two intermediate cuts and the same retention probability $(9/11)^3$. Their values of $D$ are $3$ and $-3$, giving conditional endpoints $(8\sqrt{11}-5n)/27$ and $(8\sqrt{11}+5n)/27$, respectively. Using the same final ray $(1+n)/\sqrt2$, the second schedule has a conditional click probability higher by $80\sqrt{11}/729$. Total beats, cut count and survival alone omit this measurable transport difference.
+
+Allowing a cut or no cut between adjacent beats gives $2^{6N-1}$ schedules. Counts $a,b$ of the $+1,-1$ residues determine $(R,D)$ bijectively. Their feasibility conditions are $a+2b\le6N$ and $3\mid(a+2b)$. The respective shortest segments have one and two beats, and a surplus multiple of three can be added to any segment. For $a=b=0$ use a single segment. With $a+2b=3j$, there are $\lfloor3j/2\rfloor+1$ possible values of $b$. Summing over $j=0,\ldots,2N$ gives exactly $3N^2+3N+1$ distinguishable endpoint readout pairs. The $32$ six-beat schedules give $7$ pairs, and the $2048$ twelve-beat schedules give $19$.
+
+<a id="mirror-sixbeat-one-bit-memory"></a>
+
+**If the observer may retain only one bit before the final segment starts, what should it record?** `MODEL` In the [six-beat all-trial experiment](#mirror-native-sixbeat-unread-all-trials) let intermediate outcomes $J_1,J_2$ be zero inside the plane and one outside. Encode them as one classical bit and condition the final measurement on it. Encoding is completed before the last operation, and the prescribed path evolution continues. Fix the input, equal priors and full four-mode final readout.
+
+`ARGUED` In units $h=\sqrt{11}/1331$, the terminal blocks of the difference $B-A$ at each intermediate label have zero diagonal. Their off-diagonal entries are listed below. Add rows assigned to the same bit within each column, take absolute values, then sum over both columns and both bit values. Multiplication by $h$ gives the joint trace distance.
+
+| $J_1J_2$ | Ends inside | Ends outside |
+| --- | --- | --- |
+| $00$ | $80$ | $35$ |
+| $01$ | $-10$ | $0$ |
+| $10$ | $-10$ | $0$ |
+| $11$ | $10$ | $-35$ |
+
+If $00,11$ share a group, the outside column cancels and the inside contributes at most $110$. If these rows are separated, the outside contributes $70$. One inside group contains $80$ and the other $10$. Assigning both negative entries to the latter maximizes the sum of absolute values at $90$. The best one-bit distance is thus $160h$, giving equal-prior success probability $(1+160h)/2$. Recording whether both cuts were inside achieves it. Randomized encoding is a mixture of deterministic encodings and cannot improve the bound by convexity of trace distance.
+
+With no intermediate bit, the column sums give $70h$. With both bits, summing absolute values separately by row and column gives $180h$. The best single-trial success probabilities with these three memory budgets are about $58.72\%,69.93\%,72.43\%$, respectively. These values use the record together with the final state. The intermediate labels by themselves have the same distribution for both schedules.
+
+<a id="mirror-native-luders-gate-process-test"></a>
+
+**Can random native words reproduce an unread memory cut?** `MODEL` Complexify the four real quaternion modes. A pure unit quaternion $n$ defines the memory plane $V=\operatorname{span}\{1,n\}$. The involution $J_n(x)=nx\bar n$ acts as $+1$ on $V$ and $-1$ on $V^\perp$. Apply an unread cut with probability $\lambda\in[0,1]$ and pass the input through otherwise. The resulting Lüders channel sends $\rho$ to $(1-\lambda/2)\rho+(\lambda/2)J_n\rho J_n^\dagger$. For comparison, draw a word in the gates of §38.18 independently of the input on each trial. Each word acts as a bilateral rotation $U_{L,R}(x)=Lx\bar R$, with $L,R$ ranging over the $24$ Hurwitz units. Simultaneous negation leaves the rotation unchanged. There are $288$ rotations and $144$ channels after identifying rotations differing by an overall sign. The word acts on the system alone. Joint preparation and measurement of the probe and reference belong to the test apparatus. The cross-plane coherence multiplier is $1-\lambda$.
+
+Prepare a maximally entangled input and reference of equal dimension. Write $|U\rangle\!\rangle$ for the normalized vector after applying $U$ to the input. Its inner product with $|W\rangle\!\rangle$ is $\operatorname{tr}(U^\dagger W)/4$. In a single measurement, read the probabilities $A,B$ on the orthogonal rays $|I\rangle\!\rangle,|J_n\rangle\!\rangle$, with a third outcome for their complement. Set $M=\max_i|n_i|$ and $S=\sum_i|n_i|$. `ARGUED` Every native mixture obeys the following inequality, with attainable slope.
+
+$$
+ B\le t_n(1-A),\qquad t_n=\max\{M^4,S^4/15\}.
+$$
+
+The real trace identity $\operatorname{tr}(U_{a,b})/4=\Re(a)\Re(b)$ gives $A=(\Re L\,\Re R)^2$ and $B=((n\cdot\Im L)(n\cdot\Im R))^2$. A real factor gives $B=0$. When both factors are imaginary coordinate units, the largest ratio $B/(1-A)$ is $M^4$. When both are half-integral units, $A=1/16$, and aligning signs with $n$ attains $S^4/15$. The mixed type gives at most $M^2S^2/4$, bounded by the geometric mean of the preceding two bounds. The linear inequality extends to random words.
+
+An unread cut gives $(1-\lambda/2,\lambda/2)$. Every noncoordinate axis has $M<1$ and $S^4\le9$, so a cut of any positive strength exceeds the native bound. On a coordinate axis, $J_n$ itself is native and the two-term mixture implements the cut exactly. For the six-beat axis $n=(3i+j+k)/\sqrt{11}$, we have $t_n=81/121$. Assigning scores $t_n,1,0$ to the three outcomes gives a mean score at least $20\lambda/121$ higher for the cut than for any random native word. This bound compares the statistics of the specified operations on a common probe. Admitting $J_n$ as an extra operation also implements the same channel by random phase flips. [Choi's map–matrix correspondence](https://doi.org/10.1016/0024-3795(75)90075-0)
+
+<a id="mirror-sixbeat-infer-hidden-cuts"></a>
+
+**If either intermediate measurement can be disabled, do the terminal counts recover the joint switching law?** `MODEL` Fix the [six-beat schedule](#mirror-native-sixbeat-unread-all-trials) $(1,1,4)$ and initial ray $1$. On each trial draw classical bits $a,b\in\{0,1\}$ controlling the first and second intermediate windows. An enabled window performs an ideal unread Lüders measurement. A disabled window passes the state coherently. Write $w_{ab}$ for the four joint probabilities. Switches are independent of the probe, and the preparation law is common to the trials. Always measure the same orthonormal final basis $(1\pm n)/\sqrt2,(m\pm nm)/\sqrt2$. Let $I$ be the total probability of the first two ports, $X$ their positive-minus-negative difference, $Y$ the corresponding difference on the last two ports, and $h=\sqrt{11}/1331$.
+
+`ARGUED` The four preparations give the table below. With only one cut enabled let $A+Bm$ be the right rotor accumulated before that cut, with $A\in V$ and $B$ real. The remaining beats invert this rotation by the end of the word. At the first cut $A$ is proportional to $z$, and at the second to $\bar z$, up to a real sign. The two unread branches both lie on ray $1$ when detected inside. Outside they lie on ray $Am$ with total probability $2s(1-s)=36/121$, where $s=9/11$. This gives opposite $Y$ values for the two single cuts. With both enabled the outside off-diagonals cancel across the eight histories.
+
+| $(a,b)$ | $I$ | $X/h$ | $Y/h$ |
+| --- | --- | --- | --- |
+| $(0,0)$ | $1$ | $0$ | $0$ |
+| $(1,0)$ | $85/121$ | $0$ | $110$ |
+| $(0,1)$ | $85/121$ | $0$ | $-110$ |
+| $(1,1)$ | $837/1331$ | $-70$ | $0$ |
+
+Thus $w_{11}=-X/(70h)$. Putting $u=w_{10}+w_{01}$ and $v=w_{10}-w_{01}$ gives
+
+$$
+u=\frac{1-I-(494/1331)w_{11}}{36/121},\qquad v=\frac{Y}{110h}.
+$$
+
+The two probabilities of just one enabled cut are $(u+v)/2,(u-v)/2$, and the probability of both disabled is $1-u-w_{11}$. All population weights must be nonnegative. Conversely, any nonnegative weights recovered this way give a switch preparation consistent with the four port probabilities. Within this model the two enable bits are independent exactly when $w_{00}w_{11}=w_{10}w_{01}$. The inversion uses a single measurement setting with three independent probabilities for the three degrees of freedom of the joint law.
+
+<a id="mirror-native-cut-most-sensitive-axis"></a>
+
+**Which memory axis makes an unread cut easiest to distinguish from random native words in the three-port experiment?** Use the [same three probe outcomes](#mirror-native-luders-gate-process-test). Let $p_\lambda=(1-\lambda/2,\lambda/2,0)$ denote the unread-cut distribution and $\mathcal C_n$ the set of distributions obtained by measuring random native words at axis $n$. `ARGUED` In total variation $d(p,q)=\tfrac12\sum_j|p_j-q_j|$, this experiment gives
+
+$$
+ \min_{p\in\mathcal C_n}d(p,p_\lambda)=\frac{\lambda}{2}(1-t_n).
+$$
+
+The three scores $(t_n,1,0)$ belong to $[0,1]$, so the difference in their means gives a lower bound on total variation. Choose a native word attaining slope $t_n$ with first-port probability $A_*$ equal to $0$ or $1/16$. Taking this word with probability $\lambda/[2(1-A_*)]$ and the identity otherwise matches the target at the first port. The entire deficit at the second port appears in the third and gives equality. This distance concerns the fixed three-outcome measurement.
+
+Put $c=15^{1/4}$ and $k=t_n^{1/4}$. The absolute components of $n$ are at most $k$ and sum to at most $ck$. Since $1<c<2$, the maximum sum of their squares under these constraints is $k^2[1+(c-1)^2]$. Transferring mass from a smaller positive component to a larger component below its cap strictly increases the sum of squares. A unit axis has squared norm one. Up to signs and permutations, the unique minimizing direction and slope are therefore
+
+$$
+ n_*=\frac{(1,c-1,0)}{\sqrt{1+(c-1)^2}},\qquad
+ t_{n_*}=\frac{1}{[1+(c-1)^2]^2}.
+$$
+
+For $\lambda>0$ the largest observable distance is about $0.36673719\,\lambda$. The optimal ratio of the nonzero coordinates is irrational. Rational projective axes can approach it. For example, the integer direction $(31,30,0)$ gives slope $923521/3463321$ and observable distance about $0.36667118\,\lambda$. Varying the axis of the cut and its matching readout compares these designs at the same cut strength with the same probe and native word set.
+
+<a id="mirror-sixbeat-optimal-final-port"></a>
+
+**Could a more elaborate final detector distinguish the two six-beat schedules more reliably?** `MODEL` Use the [all-trial port experiment](#mirror-native-sixbeat-unread-all-trials). Fix the input real ray to $1$ and assign equal priors to $A=(1,1,4)$ and $B=(2,2,2)$. Each segment ends with a Lüders measurement preserving coherence within each plane. Discard the labels and allow any final measurement on the four modes. Put $h=\sqrt{11}/1331$, $s=9/11$ and $z=e^{n\alpha}=(\sqrt{11}+5n)/6$.
+
+`ARGUED` Let $F$ be the set of segment ends at which the occupied plane switches. Each segment stays with probability $s$, so both schedules give each $F$ weight $s^{3-|F|}(1-s)^{|F|}$. Use the ordered real basis $(1,n)$ or $(m,nm)$ in the terminal plane. If the forward state has angle $j\alpha$, the inverse schedule gives angle $-j\alpha$, up to ray sign. Inside this pairs $z^j$ with $z^{-j}$, and outside it pairs $z^jm$ with $z^{-j}m$. The two ray projectors have identical diagonal entries. The last row below gives each unnormalized off-diagonal entry of $B-A$ in units of $h$, equal to the history weight times $-\sin(2j\alpha)/h$.
+
+| $F$ | $\varnothing$ | $12$ | $13$ | $23$ | $1$ | $2$ | $3$ | $123$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Terminal plane | $V$ | $V$ | $V$ | $V$ | $Vm$ | $Vm$ | $Vm$ | $Vm$ |
+| $j$ | $3$ | $1$ | $-1$ | $1$ | $-2$ | $0$ | $2$ | $0$ |
+| Off-diagonal entry divided by $h$ | $80$ | $-10$ | $10$ | $-10$ | $-35$ | $0$ | $35$ | $0$ |
+
+Adding within each plane leaves off-diagonal entry $70h$ in $V$ and zero in $Vm$. The eigenvalues of the output difference are $70h,-70h,0,0$, giving trace distance $70h$. At the fixed input the best single-trial success probability is $(1+70h)/2$. The positive eigenvector is the port $(1+n)/\sqrt2$ already used in the experiment. If the final receiver also gets both intermediate outcomes, the contributions can be distinguished by history and the joint trace distance is $180h$. If the final detector records only a click or no click at the original binary port, the full history gives classical total variation $110h$, since both directions in every outside history yield no click. The labels have the same probabilities under both schedules. They improve discrimination by conditioning the final readout. [Watrous, binary state discrimination](https://cs.uwaterloo.ca/~watrous/TQI/)
+
+<a id="mirror-minimal-arc-clock-transverse-excursion"></a>
+
+**How far off the direct line could the outward clock have travelled if only its reunion reading is known?** `MODEL` In the [three-event rational equatorial budget](#mirror-s-arc-rational-equatorial-budget), each leg lasts $D=T/2$ in the laboratory. The outward displacement along the axis is $rcD$, and the return leg ends at the origin. Take $0<r<1$, put $q=\sqrt{1-r^2}$, and let $BT$ be the reunion clock reading, with $0\le B\le q$. Allow piecewise causal motion, ideal turns and at least one transverse dimension. At outward time $uD$, $0<u<1$, let $ycD$ be the distance from the endpoint axis. The axial position at that instant is free.
+
+`ARGUED` Write $p=\max(2B-q,0)$, $a=\sqrt{r^2+p^2}$ and $v=\min(u,1-u)$. The greatest attainable transverse distance is given by
+
+$$
+ y_{\max}(u)=
+ \begin{cases}
+ v, & a^2\le |1-2u|,\\[2pt]
+ \dfrac{\sqrt{(1-a^2)\,[a^2-(1-2u)^2]}}{2a}, & a^2>|1-2u|.
+ \end{cases}
+$$
+
+The return leg can contribute at most $qD$ proper time, so the outward leg must contribute at least $pD$. For a sample at transverse distance $y$, put $s_1=\sqrt{u^2-y^2}$ and $s_2=\sqrt{(1-u)^2-y^2}$. Write the two axial displacements in units of $cD$ as $x_1,x_2$, with sum $r$. The largest proper time in each segment is achieved by uniform straight motion and equals $D\sqrt{s_i^2-x_i^2}$. The two vectors $(x_i,\sqrt{s_i^2-x_i^2})$ have lengths $s_i$. Their triangle inequality bounds the outward proper time by $D\sqrt{(s_1+s_2)^2-r^2}$. Choosing $x_i=rs_i/(s_1+s_2)$ aligns the vectors and attains the bound. Thus $y$ is feasible exactly when $0\le y\le v$ and $s_1+s_2\ge a$. Every smaller nonnegative clock reading down to zero is attainable with these events fixed. On each straight segment, add opposite velocity increments perpendicular to the segment on two equal subintervals. This preserves the mean velocity and raises the common speed continuously from the direct speed to the speed of light.
+
+The sum $s_1+s_2$ decreases with $y$ and equals $\sqrt{|1-2u|}$ at $y=v$. If this is below $a$, solving $s_1+s_2=a$ gives the second branch. Attaining the first branch requires lightlike motion in the shorter sampling interval. On the second branch with $p=0$, both outward segments are lightlike at the bound. For strictly timelike clocks at positive readings these boundary values are suprema. Zero proper time represents a piecewise lightlike limit. In particular, at laboratory time $T/4$ the bound reduces to $y_{\max}=\tfrac12\sqrt{q^2-p^2}$. For rational extent $\nu=1/3$ we have $r=3/5$ and $q=4/5$. A reunion reading of $3T/5$ allows at most $(\sqrt3/5)cD$ off axis at that instant, attained by an ideal polygonal route. At $4T/5$ the bound vanishes at every outward time. An endpoint clock and one time-stamped position reading can thus check one another.
+
+<a id="mirror-minimal-arc-composable-camera-slices"></a>
+
+**Can two photographs, each compatible with an endpoint clock, come from one route?** `MODEL` Use the [single-time excursion experiment](#mirror-minimal-arc-clock-transverse-excursion). Each leg takes $D=T/2$ and the outward axial displacement is $rcD$, with $0<r<1$ and $q=\sqrt{1-r^2}$. At times $u_iD$ on the outward leg, record transverse position vectors $z_i$ in units of $cD$, leaving the axial coordinates free. Take $0=u_0<\cdots<u_m=1$ and $z_0=z_m=0$. The elapsed proper time from departure to reunion is $BT$.
+
+`ARGUED` Write $\delta_i=u_i-u_{i-1}$ and $d_i=|z_i-z_{i-1}|$. Every $d_i$ must be at most $\delta_i$. Then put $s_i=\sqrt{\delta_i^2-d_i^2}$ and $C=\sum_i s_i$. The photographs and clock reading fit one piecewise causal route exactly when $0\le B\le q$ and
+
+$$
+ C\ge\sqrt{r^2+\max(2B-q,0)^2}.
+$$
+
+Given axial displacement $x_i$ in segment $i$, its proper time in units of $D$ is at most $\sqrt{s_i^2-x_i^2}$. The vector $(x_i,\sqrt{s_i^2-x_i^2})$ has length $s_i$, and $\sum_i x_i=r$. The triangle inequality requires $C\ge r$ and bounds outward proper time by $D\sqrt{C^2-r^2}$. Choosing $x_i=rs_i/C$ and travelling straight between successive events attains this bound. The return contributes at most $qD$. Keeping all sampled positions fixed, opposite perpendicular velocity increments on equal subintervals of each segment lower the clock continuously to the piecewise lightlike limit of zero. Strictly timelike motion also requires $d_i<\delta_i$ on every segment, $C>r$ and $B>0$.
+
+Take $r=3/5$ and $B=3/5$. At one third and two thirds of the outward leg the camera sees the clock $4cD/25$ from the axis. If the two transverse directions coincide, then $C=(2\sqrt{481}+25)/75$ and the largest possible $B$ is about $0.74751$. If they are opposite, $C=(2\sqrt{481}+7)/75$. The segments still permit causal travel, but their greatest $B$ is about $0.55806$, below the reunion reading. For angle $\theta\in[0,\pi]$ between the directions, the transverse displacement on the middle segment is $2(4/25)\sin(\theta/2)$. The criterion bounds $\theta$ by about $143.85^\circ$. A common rotation of the observing coordinates preserves that angle and the test.
+
+<a id="mirror-minimal-arc-simultaneous-peak-radii"></a>
+
+**Can one route attain the largest possible excursion at each of two observation times?** `MODEL` In the [multi-time composition test](#mirror-minimal-arc-composable-camera-slices), expose a camera at $uD$ and $(1-u)D$ on the outward leg, with $0<u<1/2$. Each exposure records only distance from the axis. Let $a=\sqrt{r^2+\max(2B-q,0)^2}$. We seek the greatest possible value of the smaller of the two normalized radii.
+
+`ARGUED` If both radii are at least $y$, the first and last segment each have $s_i\le\sqrt{u^2-y^2}$, and the middle one has $s_i\le1-2u$. Using the same transverse vector of length $y$ in both photographs attains all three bounds together. Hence the requested radius is
+
+$$
+ y_{\rm both}=
+ \begin{cases}
+ u,&a\le1-2u,\\
+ \sqrt{u^2-(a-1+2u)^2/4},&a>1-2u .
+ \end{cases}
+$$
+
+With a single exposure, reaching the light-cone radius $u$ requires $a^2\le1-2u$. Reaching that radius at both times requires $a\le1-2u$. Thus for $0<a<1$ and $(1-a)/2<u\le(1-a^2)/2$, either individual photograph can reach the cone bound, while the two exposures together have a strictly smaller common bound. Equality at the single-camera cone radius needs lightlike motion on the shortest sampling interval. Strictly timelike routes at positive clock readings can approach it.
+
+Take $r=B=3/5$, $q=4/5$ and $u=1/5$. Each exposure separately allows radius $cD/5$. With freely chosen azimuths, the largest radius one route can reach on both exposures is $cD\sqrt{(3\sqrt{13}-9)/50}\simeq0.190612\,cD$. Three timelike straight outward segments and a straight return attain the joint bound. Allowing the observing direction to vary still leaves the two exposures drawing on the same intervening travel time.
+
+<a id="mirror-minimal-arc-camera-quarter-power"></a>
+
+**How far can a small camera-position error move the inferred clock ceiling?** `MODEL` In the [single outward exposure](#mirror-minimal-arc-clock-transverse-excursion), fix $0<u<1$ and $0<r<1$. Compare two feasible transverse radii $y,y'$ in units of $cD$ with $|y-y'|\le e$. Put $C(y)=\sqrt{u^2-y^2}+\sqrt{(1-u)^2-y^2}$ and $q=\sqrt{1-r^2}$. The greatest possible reunion clock reading as a fraction of laboratory duration is
+
+$$
+ L(y)=\frac{q+\sqrt{C(y)^2-r^2}}{2},\qquad C(y)\ge r .
+$$
+
+`ARGUED` On a compact interval where the two inner roots and $\sqrt{C^2-r^2}$ are positive, $L$ has bounded derivative and a linear error bound applies. A bound uniform up to the light-cone boundary is $|L(y)-L(y')|\le e^{1/4}$. For $\delta=u$ or $1-u$ the two feasible radii are at most $\delta$, so each inner root changes by at most $\sqrt{2\delta e}$. Adding gives $|C-C'|\le2\sqrt e$. Since $C,C'\le1$, applying the square-root difference bound once more to the outer root gives the stated exponent.
+
+The order is attained at a rational geometry. Set $u=(1-r^2)/2$ and $y_0=u$, so that $C(y_0)=r$ and $L(y_0)=q/2$. Move the camera reading inward by $e$ and put $z=\sqrt{2ue-e^2}$. Then $C(y_0-e)=z+\sqrt{r^2+z^2}$, giving
+
+$$
+ L(y_0-e)-L(y_0)=\tfrac12\sqrt{2zC(y_0-e)},\qquad
+ \lim_{e\downarrow0}\frac{L(y_0-e)-L(y_0)}{e^{1/4}}
+ =\sqrt{r/2}\,(2u)^{1/4}.
+$$
+
+For $r=3/5$ and $u=8/25$ the limiting coefficient is $\sqrt6/5$. Every exponent above $1/4$ requires an unbounded error constant in this neighbourhood. Two constraints become tight together. The shorter sampling segment exhausts its transverse light travel distance, and the whole outward leg exhausts its available time for axial displacement. The limiting route has lightlike segments. This estimate concerns the maximum clock reading inferred from position. The precision of a direct clock measurement has its own calibration.
+
+<a id="mirror-minimal-arc-clock-compatibility-overlap"></a>
+
+**If two directions are compatible with a common clock budget, can their coherent overlap be assigned the value one?** In the [two transverse photographs](#mirror-minimal-arc-composable-camera-slices), $r=B=3/5$ and both radii are $4/25$. The clock admits angular separations $0\le d\le\theta_*$, with $\pi/2<\theta_*<\pi$. Take three directions $e_1,e_2,-e_1$ in the transverse plane. Scoring a compatible pair as one and an incompatible pair as zero gives
+
+$$
+ K=\begin{pmatrix}1&1&0\\1&1&1\\0&1&1\end{pmatrix}.
+$$
+
+`ARGUED` For $x=(1,-1,1)$ we have $x^{\mathsf T}Kx=-1$. A Gram matrix of normalized states must be positive semidefinite, so this clock criterion cannot directly supply the coherent overlaps of the three paths. It tests whether each pair of photographs can be joined by admissible motion.
+
+`MODEL` Suppose opposite directions are assigned orthogonal normalized marker states $\psi_1,\psi_3$ and the middle direction is assigned $\psi_2$. Then $|\langle\psi_1,\psi_2\rangle|^2+|\langle\psi_3,\psi_2\rangle|^2\le1$. The left side is the total probability of projecting the middle state onto the two orthogonal markers. If the two adjacent pairs have equal fringe visibility, each visibility is at most $1/\sqrt2$. With balanced two-path recombination and a reference-phase scan, each bright-port peak is therefore at most $(1+1/\sqrt2)/2\simeq0.85355$. Taking the middle state as $(\psi_1+\psi_3)/\sqrt2$ attains equality.
+
+One can also assign coherent markers to the full circle of directions. At each direction use the $L^2$-normalized indicator of an arc of angular length $\theta_*$ centered on that direction. The inner product is the length of the intersection divided by $\theta_*$. At shortest angular distance $d\in[0,\pi]$ it equals $\max(1-d/\theta_*,0)$. This gives positive overlaps in the interior of the admissible clock range and zero overlap at its tangent boundary, where motion is still feasible. The marker assignment makes an additional visibility prediction that a recombiner can test.
+
+<a id="mirror-minimal-arc-sampled-right-turn-defect"></a>
+
+**How does replacing two orthogonal displacements by one direct link change the range of possible reunion clocks?** In the [multi-time experiment](#mirror-minimal-arc-composable-camera-slices), let $\delta_i>0$ be the normalized durations of two adjacent intervals. Their mean transverse velocities in units of $c$ are $v_i=(z_i-z_{i-1})/\delta_i$. Append a nonnegative component to get the unit vector $U_i=(v_i,\sqrt{1-|v_i|^2})$. With the intermediate sample retained the segments contribute $s_i=\delta_i\sqrt{1-|v_i|^2}$. Write $s_{\rm coarse}$ for the contribution of the direct link when the intermediate position is omitted.
+
+`ARGUED` Expanding the squares and using $|U_i|=1$ gives
+
+$$
+ s_{\rm coarse}^2-(s_1+s_2)^2=\delta_1\delta_2\,|U_1-U_2|^2 .
+$$
+
+For any run of consecutive segments merged into one interval, the right side becomes $\sum_{i<j}\delta_i\delta_j|U_i-U_j|^2$. When $C_{\rm fine}\ge r$, adding back the intermediate samples preserves the greatest possible clock reading exactly when the fine segments have identical mean transverse velocity. This compares the ceilings consistent with two position records. A smaller clock reading can be compatible with both.
+
+Extend the [right-turn native clock example](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-right-turn-proper-time-witness) by a final transverse return to the axis. Use three outward intervals $\delta=(1/4,1/4,1/2)$ and mean transverse velocities $(3/5,0)$, $(0,3/5)$ and $(-3/10,-3/10)$. The outward leg ends with zero transverse displacement. Recording the transverse position at the halfway time of the outward leg and merging the first two intervals gives $C_{\rm coarse}=\sqrt{82}/10$. Add an exposure one quarter of the way through the outward leg. It resolves the two orthogonal displacements and gives $C_{\rm fine}=2/5+\sqrt{82}/20$. Take $r=3/5$. Substitution in $(4/5+\sqrt{C^2-r^2})/2$ gives respective clock ceilings of about $0.73912$ and $0.70299$. A reunion reading of $18T/25$ is compatible with the coarse record. The extra photograph excludes this route. Exchanging the equal-duration first two segments changes the quarter-time transverse position while leaving the defect and both clock ceilings invariant.
+
+<a id="mirror-minimal-arc-camera-radius-exclusion"></a>
+
+**How precise must localization be to establish a conflict between two photographs and the reunion clock?** `MODEL` Keep $r=B=3/5$ in the [opposite-direction photograph experiment](#mirror-minimal-arc-composable-camera-slices). At one third and two thirds of the outward leg the position readings are $h e$ and $-h e$, where $h=4/25$ and $e$ is a transverse unit vector. Each true position may lie anywhere in its own closed ball of radius $\epsilon$ around the reported center, in units of $cD$.
+
+`ARGUED` Put $k=\max(h-\epsilon,0)$. The first and last transverse displacements are at least $k$, and the middle one is at least $2k$. The positions $ke,-ke$ attain all three minima together. Thus the largest $C$ compatible with the photographs is $2\sqrt{1/9-k^2}+\sqrt{1/9-4k^2}$. Set this equal to the clock requirement $a=\sqrt{13}/5$. With $x=\sqrt{1/9-k^2}$ the equation is $2x+\sqrt{4x^2-1/3}=a$, giving $x=(a^2+1/3)/(4a)$ and $k^2=23/975$. The critical localization radius is
+
+$$
+ \epsilon_*=\frac4{25}-\sqrt{\frac{23}{975}}\simeq0.00641047 .
+$$
+
+When both localization errors are bounded by a radius below this threshold, the position records and elapsed proper time are incompatible. At $\epsilon_*$, moving both true positions toward the axis by exactly $\epsilon_*$ admits a timelike route with the specified reading.
+
+General convex localization regions also admit short certificates of exclusion. Let true intermediate positions belong to compact convex sets $K_j$, keep the endpoints zero, and write $h_{K_j}(w)=\max_{z\in K_j}w\cdot z$ for their support functions. For any transverse vectors $p_i$, every compatible $C$ obeys
+
+$$
+ C\le\sum_{i=1}^m\delta_i\sqrt{1+|p_i|^2}
+       +\sum_{j=1}^{m-1}h_{K_j}(p_{j+1}-p_j).
+$$
+
+Cauchy–Schwarz on $(p_i,1)$ and $(z_i-z_{i-1},s_i)$ gives the segment inequalities. Collecting the terms at each position yields its support function. Any choice making the right side smaller than the required $a$ excludes the entire set of positions. If the maximum is reached with $d_i<\delta_i$ on every segment, take $p_i=(z_i-z_{i-1})/s_i$. First-order optimality under displacements of each $z_j$ makes that position attain its support function, giving equality.
+
+<a id="mirror-sixbeat-minimal-quantum-memory"></a>
+
+**Can a qubit in arbitrary orientations carry more six-beat schedule information than one intermediate classical bit?** `MODEL` Use the [four rows of intermediate records](#mirror-sixbeat-one-bit-memory). Once the same ideal projections have produced two classical outcomes, prepare a memory state $\rho_j$ for $j=00,01,10,11$. The encoding rule is common to both schedules. During the final segment the memory and route system evolve independently. At the endpoint allow any joint measurement of the memory and the four route modes. The receiver obtains the encoded memory with no side record or preshared entanglement.
+
+`ARGUED` For $h=\sqrt{11}/1331$, the trace distance of the two outputs divided by $h$ is
+
+$$
+ \|80\rho_{00}-10\rho_{01}-10\rho_{10}+10\rho_{11}\|_1+35\|\rho_{00}-\rho_{11}\|_1 .
+$$
+
+In the angular basis of each terminal plane the difference has two identical off-diagonal blocks and zero diagonal blocks. Taking half the trace norm leaves the trace norm of one block. The objective is convex in the memory states, so some maximizing encoding uses pure states. For a two-dimensional memory, let $u,v$ be the unit Bloch vectors of $\rho_{00},\rho_{11}$ and set $x=|u-v|$. The trace norm of $(sI+w\cdot\sigma)/2$ is $\max(|s|,|w|)$. Taking both remaining vectors opposite to $80u+10v$ maximizes the first norm. The resulting sum is
+
+$$
+ 20+\sqrt{8100-800x^2}+35x,\qquad 0\le x\le2 .
+$$
+
+The derivative is at least $35-1600/70>0$, so the maximum is $160$ at $u=-v$. This optimum assigns a distinct state to $00$ and one orthogonal state to the other three labels. Even with a joint final measurement, a two-dimensional memory has optimal single-trial success probability $(1+160h)/2$. Three orthogonal memory states for $00$, $11$ and $\{01,10\}$ attain the full-history distance $180h$. In this record-then-encode experiment, the least Hilbert-space dimension preserving all schedule discrimination is precisely three.
+
+<a id="mirror-sixbeat-loss-reveals-qubit-advantage"></a>
+
+**If the terminal device frequently misses outside signals, do one classical bit and a qubit still perform equally well?** `MODEL` In the [six-beat record-then-encode experiment](#mirror-sixbeat-minimal-quantum-memory), transmit every inside signal and independently transmit an outside signal with probability $k$. Count every lost signal as a common erasure flag. Each intermediate history assigns the same outside probability under both schedules, so the flag cancels in the difference even when read together with the memory. Every trial enters the statistics. Put $h=\sqrt{11}/1331$.
+
+`ARGUED` The optimal binary classical trace distance in units of $h$ is $\max(110,90+70k)$. Putting $00,11$ in one group cancels the outside term. Grouping by the sign of the inside term attains $110$. Separating those labels yields outside contribution $70k$ and inside contribution at most $90$, attained by isolating $00$. For a qubit, let $x$ be the distance between the Bloch vectors for $00,11$. The outside contribution acquires a factor $k$, so the objective becomes $20+\sqrt{8100-800x^2}+35kx$. For $k\ge32/49$ the maximum remains at $x=2$. For $k<32/49$, substituting $z=\sqrt{800}\,x$ reduces the maximum to that of a linear functional on the circle of radius $90$, giving
+
+$$
+ \frac{D_{\rm qubit}(k)}{h}=
+ \begin{cases}
+ 20+90\sqrt{1+1225k^2/800},&0\le k<32/49,\\
+ 90+70k,&32/49\le k\le1.
+ \end{cases}
+$$
+
+The advantage is strict exactly for $0<k<32/49$, where the optimal $x$ lies in the interior. At $k=2/7$ the two optimal classical partitions tie at $110h$. A qubit gives $(20+135/\sqrt2)h$, with equal-prior success probability equal to one half of one plus the trace distance. Outside transmission therefore controls which parts of the intermediate record the final measurement can use.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
-[How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
+**How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
 
-**When can two candidate angles be distinguished if the scans have different phase drifts?** In the [spinor fringe model with two polarized scans and a control](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference), let $\eta$ be a lower bound on the modulus of the common contrast. Each polarized scan allows phase drift up to $b$ radians and additive complex error of modulus at most $\epsilon$. The corresponding bounds for the control scan are $b_0,\epsilon_0$. The drift can vary within its bound separately in each scan. Write
+`ARGUED` The ratio $C_-/C_+=e^{i\Delta}$ cancels the common factor and identifies the vector angle modulo $2\pi$. The transformation $(\Delta,A)\mapsto(\Delta+2\pi,-A)$ preserves every reading above, leaving two possible spinor signs even with all three preparations. Add a control run that gives both arms the same spin evolution while retaining the same apparatus factor $A$. It reads $C_0=A$. Then $C_-/C_0=e^{i\Delta/2}$ determines the angle modulo $4\pi$ and distinguishes the gate endpoints $+1$ and $-1$.
+
+If each polarized reading has absolute error at most $\epsilon<\eta$ in the complex plane, the phase estimate from $C_-/C_+$ has circle error at most $2\arcsin(\epsilon/\eta)$ modulo $2\pi$. The tangent from the origin to an error disk of radius $\epsilon$ centered at modulus $\eta$ subtends a half-angle $\arcsin(\epsilon/\eta)$. Deviations along opposite tangents attain the bound. If the control reading has an independent error allowance $\epsilon_0<\eta$, using $C_-/C_0$ recovers the angle with circle error at most $2[\arcsin(\epsilon/\eta)+\arcsin(\epsilon_0/\eta)]$ modulo $4\pi$. A bound strictly below $\pi$ guarantees a correct choice between two candidate lifts separated by $2\pi$. Phase drift between scans must be included in the errors or measured independently.
+
+**When can two candidate angles be distinguished if the scans have different phase drifts?** In the [spinor fringe model with two polarized scans and a control](#mirror-s-arc-reunion-spin-reference), let $\eta$ be a lower bound on the modulus of the common contrast. Each polarized scan allows phase drift up to $b$ radians and additive complex error of modulus at most $\epsilon$. The corresponding bounds for the control scan are $b_0,\epsilon_0$. The drift can vary within its bound separately in each scan. Write
 $$
 r=\min\{\pi,\,2b+2\arcsin\min(1,\epsilon/\eta)\},\qquad
 r_0=\min\{\pi,\,2b_0+2\arcsin\min(1,\epsilon_0/\eta)\}.

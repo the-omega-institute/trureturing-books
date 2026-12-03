@@ -337,9 +337,61 @@ The bound is attained by placing this mass at zero and dividing the remainder eq
 
 In this section's model with fixed gain $K=se^{i\phi}$, $D>s>0$ and equal exchange in the common frame, the infimum for the first $n-2$ tests at zero tolerance is still $1/n$ on the full abstract group $S$ with one freely chosen correlated preparation law, by the finite-mode density approximation above. Exact attainment requires the uniform law on $G_n$, in particular availability of phase zero, so $\phi\in S$. Then $G_n\subset S$ holds precisely when $n\mid4$, giving exact attainment for $n\ge3$ only when $n=4$ and $\phi\in S$. Finite budgets and actual preparations on the original 64 addresses must use their own available phases and weights.
 
-For reflection positivity in Q4, the strict gap gives a cutoff for the first negative mode, and insufficient near-match mass also forces a strictly negative mode among the tested modes. By G.8, either yields a negative volume test in an endpoint ball. Passing finitely many modes leaves the remaining modes to be determined.
-Applying these bounds at actual zero ordinates requires checking the gain, the prescribed phase law, the near-match mass or gap, and the test error bounds. For background mixtures the modes must be integrated with the actual weights. The frozen classical RH theorem supplies real part $1/2$.
-Implementing the abstract phases and weights on the 64 addresses still requires gate words for preparation and readout and a sampling rule. [Reflection positivity in Q4](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+For reflection positivity in Q4, a strict phase gap bounds the first negative mode from above. Insufficient near-match mass also gives a negative coefficient among the tested modes. In either case G.8 turns the negative mode into a negative volume test in an endpoint ball. [Reflection positivity in Q4](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy)
+
+### Mixed ring tests on 128 actual zeros {#ou-fiber-mixed-zero-ring-tests}
+
+`MODEL` Draw uniformly from the first 128 zeros with positive ordinates, counted with multiplicity. The original weights are $w_i=1/128$, with zero indices starting at 1. The critical-line theorem gives $\rho_i=1/2+\mathrm i\gamma_i$. Arb encloses the indexed ordinates and checks $N(284)=128$, where $N(T)$ counts positive ordinates at most $T$ with multiplicity. Evaluate the published nineteen-site matrix at zero energy shift as $M_i=\operatorname{matrix}(0,\operatorname{phases}(\gamma_i))$. Eliminate the sixteen sites outside the zero-based indices $6,7,8$, then eliminate site $8$ with pivot $d_i$. The resulting two-endpoint Schur complement has diagonals $D_{Li},D_{Ri}$. In the original common frame the complex coupling $K_i$ is minus its off-diagonal entry $S_{i,01}$, and $s_i=|K_i|$. [@thm-ou-ch03-imported-rh] · [Published matrix and phase functions](https://github.com/the-omega-institute/trureturing-experiments/blob/d5403d62c7ad07fc0bf1b984099403b6155a2730/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+
+Given background $i$, use one selectable joint law for the endpoint angles $(\alpha,\beta)$ in both tests. Give the forward and exchanged orientations equal weight. Exchange sends $(K_i,\alpha,\beta,D_{Li},D_{Ri})\mapsto(\bar K_i,\beta,\alpha,D_{Ri},D_{Li})$, so the paired law $\mu_i$ of $t=\arg K_i+\beta-\alpha$ modulo a full turn is symmetric about $t=0$. Continuous preparation can choose $\alpha=0$ and $\beta=t-\arg K_i$ before the fair exchange, allowing any such conditional law. The Poisson preparation in G.8 specifies one particular law. [Paired Gaussian kernel in G.8](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)
+
+On the ring $\sqrt u(e^{\mathrm i\eta},0)$ of squared radius $u=1/8$, both orientations have the diagonal Gaussian factor $e^{-u(D_{Li}+D_{Ri})}$. The choice $F_i=1$ uses the G.8 kernel with value one at the origin. The choice $F_i=d_i^{-2}$ retains the relative Gaussian integration factor for two complex components per site. The sixteen eliminated sites contribute a common constant that cancels. Multiply each row's ring coefficients by its $F_i$ before mixing. Let $X=\cos t$ and write $\mathbb E_i$ for expectation under $\mu_i$.
+
+$$
+\begin{aligned}
+J_{ik}&=F_i e^{-u(D_{Li}+D_{Ri})}I_k(2s_i u),\qquad
+Z_k=\sum_i w_iJ_{ik},\\
+q_i&=\frac{w_iJ_{i1}}{Z_1},\qquad
+r_i=\frac{J_{i2}}{J_{i1}},\qquad \bar r=\sum_i q_i r_i,\\
+m_1&=\sum_i q_i\mathbb E_i X,\qquad
+m_2=\sum_i q_i r_i\mathbb E_i(2X^2-1).
+\end{aligned}
+$$
+
+`ARGUED` The modified Bessel function $I_k$ comes from the Fourier expansion of the cross exponential. The mixed ring coefficients at modes $1,2$ are $Z_1m_1,Z_1m_2$. Normalizing the second by its own total gain $Z_2$ gives $m_2/\bar r$. The two tests pass exactly when $m_1,m_2\ge0$. The open semicircle is the near-match event $X>0$, with $X=0$ on the far side. The objective $p=\sum_i q_i\mu_i(X>0)$ uses the first-mode reweighting. The original uniform probability $p_w=\sum_i w_i\mu_i(X>0)$ is a separate objective.
+
+For continuous preparation, move the near mass to $X=1$ and split far mass at $X$ between $-1,0$ in proportions $-X,1+X$. This preserves $p$ and weakly increases both moments. If $y_i$ is row $i$'s total mass at $\pm1$, the first test requires $2p\ge\sum_i q_i y_i$ and the second requires $\sum_i q_i r_i y_i\ge\bar r/2$. Splitting $y_i$ equally between $\pm1$ attains equality in the first test. Split the remaining mass equally between phases $\pm\pi/2$. Each unit of occupied mass $q_i y_i$ contributes $r_i$ toward the second requirement, so fill rows in decreasing order of $r_i$ up to $\bar r/2$, taking only the needed fraction of the crossing row. The resulting minimum is $E=\frac12\sum_i q_i y_i$, with both moments zero. The two prefactors give the same $r_i$ and both cross at zero number 83. The $q_i$ and the fraction of the crossing row change. With a single background the same calculation gives $1/4$.
+
+Let $r_*$ be the crossing ratio and set $c_i=r_i/(4r_*)$. The exact lower bound follows from the rowwise inequality
+
+$$
+P_i(X)=\min\{c_i,\tfrac12-c_i\}+\tfrac12 X+c_i(2X^2-1)
+\le \mathbf{1}_{\{X>0\}} .
+$$
+
+On $[-1,0]$, $P_i$ is strictly convex and both endpoint values are at most zero. On $0<X\le1$, $P_i(X)\le P_i(1)\le1$, with the first inequality strict for $X<1$. Integrating with weights $q_i$ gives $E$ as the sum of the constant terms because the allocation above uses only equality points and both moments vanish.
+
+When the endpoints can use only quarter turns, the forward phase difference is $j\pi/2$ for $j=0,1,2,3$. With $z_i=K_i/s_i$, the four cosines $x_{ij}$ in order are $(\Re z_i,-\Im z_i,-\Re z_i,\Im z_i)$. Exchange reverses the phase, preserving both moments and the near indicator. Taking expectations on these four points with nonnegative row probabilities $v_{ij}$ summing to one gives a finite linear program. Minimize $p$ subject to $m_1,m_2\ge0$. Uniform turn weights make both moments zero. All 512 cosines here satisfy $0<|x_{ij}|<1$, so the inequality for $P_i$ is strict at every available point. Taking the smallest of the four positive gaps in each row and summing with weights $q_i$ gives a strict positive lower bound on the excess of the quarter-turn minimum $E_{\rm QT}$ over $E$.
+
+`ARGUED` To verify the quarter-turn optimum, label the two positive cosines in a row $0<B_i<A_i<1$. For $\lambda,\nu\ge0$ score each point by
+$L_{ij}=\mathbf{1}_{\{x_{ij}>0\}}-\lambda x_{ij}-\nu r_i(2x_{ij}^2-1)$.
+Then $p\ge\sum_i q_i\min_j L_{ij}$. Tie $+A_h,-A_h$ in row $h$ and $+A_\ell,-B_\ell$ in row $\ell$ to obtain
+
+$$
+\lambda=\frac{1}{2A_h},\qquad
+\nu=\frac{1-\lambda(A_\ell+B_\ell)}{2r_\ell(A_\ell^2-B_\ell^2)} .
+$$
+
+Use Arb to check that the multipliers are positive, that the specified ties minimize their row scores, and that every other row has a unique minimum. Start at the negative cosine in the two tied rows. Solve $m_2=0$ for the fraction moved to the positive cosine in row $\ell$, then solve $m_1=0$ for the fraction moved in row $h$. The move in row $h$ leaves $m_2$ unchanged. With both fractions in $(0,1)$, this law attains the dual bound. Apply these checks and enclose the value for each prefactor in the table.
+
+| Factor | Continuous $E$ | Quarter-turn $E_{\rm QT}$ | Increase |
+| --- | ---: | ---: | ---: |
+| $1$ | $0.207530329568$ | $0.227002674344$ | $0.019472344776$ |
+| $d_i^{-2}$ | $0.206854934076$ | $0.227028383229$ | $0.020173449153$ |
+
+The table gives values in the original common frame rounded to 12 decimal places. The tied rows $(h,\ell)$ are $(50,123)$ and $(23,118)$, respectively. The original uniform probabilities $p_w$ of the continuous minimizing laws are about $0.140091484798$ and $0.139859976639$. Continuous angle differences absorb the fixed rotation $\bar C_0/|C_0|$, where $C_0$ is the coupling at zero clock phases, leaving $E$ the same. Rotating the couplings while holding the four endpoint differences fixed changes the four cosines. The quarter-turn minima in that frame are about $0.226874733622$ and $0.226966881272$, respectively.
+
+These bounds apply to modes $1,2$ at the stated radius with selectable conditional weights. Below the corresponding bound, at least one of the two coefficients is strictly negative. Reflection positivity still requires the other tests, and a prescribed preparation with noisy readouts needs its own moments and error bounds. The word $1\to330$ and its repetitions supply algebraic support for the quarter turns. Sampling the zero index and background-dependent pair weights, exchanging the endpoints with equal probability, and obtaining a readout tied to the Gaussian ring moments remain open on the original 64 addresses. [Native quarter-turn word](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-native-word-readouts)
 
 ## Five one-step probabilities determine a three-pair tolerance curve {#ou-five-threshold-joint-orthogonality}
 
@@ -464,47 +516,3 @@ $$
 $$
 
 [Exterior scale, minimum counts, and worst-case error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291640183)
-
-## Clock decoding, sign ambiguity and rotor substitutions {#prime-phase-four-tick-measurements}
-
-<a id="prime-phase-rational-clock-phase-sign-decoder"></a>
-
-**Does the magnitude of the local speed gap identify the faster segment?** `ARGUED` In the [native reversal-gate experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-clock-spectrum-height-doubling), the signed difference is $v_B^2-v_A^2=4\mu^2F$. For any rational unit spinor, write the observed dimensionless gap as a positive reduced fraction $|F|=u/v$. Both integers are odd, and
-
-$$
-F=+u/v\quad\Longleftrightarrow\quad u\equiv-v\pmod4 .
-$$
-
-Every preparation has an odd-height representative giving the same vector. At such a height $h$, the signed numerator $N=h^2F$ satisfies $N\equiv3\bmod4$. If $F>0$ then $h^2u=Nv$, giving $u\equiv-v\bmod4$. For $F<0$ one obtains $u\equiv v\bmod4$. The reduced denominator divides the odd square $h^2$, and the numerator is odd, so the two tests are mutually exclusive. The exact unsigned reading suffices even when the preparation height is unknown.
-
-If the observer knows the odd height $h$, possible magnitudes are odd integers divided by $h^2$. Distinct values are separated by at least $2/h^2$, so absolute error strictly below $1/h^2$ permits nearest-value decoding. At $h=3$ both $N=-9$ and $N=11$ occur. An error radius of $1/9$ admits their common midpoint. If heights are unrestricted, the magnitudes of positive and negative readings are both dense in $(0,3)$. Indeed rational stereographic parameters give a dense set of unit spinors, and the continuous function $q\mapsto\ell\cdot R_q\ell$ ranges over $[-3,3]$. The ordering recovered from exact rational data therefore has no uniform positive error tolerance over unbounded heights.
-
-<a id="prime-phase-two-tick-substitution-mixtures"></a>
-
-**At which level can a two-tick memory distinguish two seven-plus-one unfoldings?** `MODEL` Use the [two inventories of §30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) to weight the [two-tick rotation experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-two-tick-prime-direction-lift-signs). In the Spectre inventory take a forward step for each single $S$ and a reverse step for each Mystic compound $M$, counting each compound once. At positive depth $d\ge1$ in the Chair44 address tree choose direction by the last child address, forward for the seven outer children and reverse for the central child. Run all four branches $h$ with equal weight for each object. These are experimental preparations weighted by the geometric inventories.
-
-`ARGUED` The four single-tick readings have exactly the same multiset in both directions. After normalizing each inventory by its own size, its single-tick clock record therefore agrees with the other at every positive depth. The adjacent-tick reading $J$ gives $-25\mathbb E[J]/48=p_+-p_-$. On the chair address tree this equals $3/4$ at every positive depth. Beginning at one $S$, the Spectre counts follow $(S,M)\mapsto(7S+6M,S+M)$. Level one gives $(7,1)$ and level two gives $(55,8)$. At level two the normalized directional readings are $47/63$ and $3/4$, giving the first separation in $\mathbb E[J]$, an absolute difference of $4/525$.
-
-The count matrix has eigenvalues $4\pm\sqrt{15}$. Its dominant eigenvector gives $S/M\to3+\sqrt{15}$. The Spectre normalized directional reading thus tends to $(2+\sqrt{15})/(4+\sqrt{15})=2\sqrt{15}-7$. Ordered two-tick coordinates can measure its difference from $3/4$. The matching rules of the respective tilings govern translation periods and legal assemblies.
-
-<a id="prime-phase-two-unsigned-speed-reads-prime-signal"></a>
-
-**Which preparations suffice for an observer using unsigned clock rates to read the prime-power signal of an axial angle?** `MODEL` Use an axial seed $q=a+bk$ in the [cubic-moment experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-speed-cubic-prime-readout), with $a=\cos(\theta/2)$, $b=\sin(\theta/2)$, $x=\cos\theta$ and $y=\sin\theta$. Moving either of the two designated coordinates to the scalar position gives signed segment-speed readings $1+2x$ and $1-2x$. Putting both in imaginary positions with either relative sign gives $-1+2y$ and $-1-2y$. Each of the four cases has weight one quarter when preparations are counted with multiplicity, including zero coordinates and coincident readings. Representatives are $a+bk$, $b+ak$, $ai+bj$ and $ai-bj$.
-
-`ARGUED` Suppose the instrument reports only the magnitude of the normalized local squared-speed gap. Retain the first two settings and write $E_1=|1+2x|$, $E_2=|1-2x|$. Then
-
-$$
-\cos(2\theta)=\frac{E_1^2+E_2^2-6}{4}.
-$$
-
-Even the unordered pair therefore determines each summand in the height average. If each reading has absolute error at most $\eta$, the error in this formula is at most $2\eta+\eta^2/2$ because $E_1+E_2\le4$. This holds for all real axial angles without supplying $\theta$ to the decoder.
-
-One setting does not suffice when the instrument must choose from these four in advance, sees only a magnitude, and the unknown angle can vary continuously. At setting $|1+2x|$, the values $x=0,-1$ both give one, while the targets $\cos(2\theta)$ are $-1,1$. For $|1-2x|$ take $x=0,1$. For $|-1\pm2y|$ take $y=0,\pm1$ with the corresponding sign. Two settings are therefore minimal for this instrument. With a known rational start and an exact reading, the [modulo-four test](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-rational-clock-phase-sign-decoder) recovers the signed $1+2x$ from $E_1$, so a single setting suffices in that domain.
-
-<a id="prime-phase-unsigned-axial-phase-collision"></a>
-
-**Can unsigned clock readings recover the full axial angle?** `MODEL` Use the [four unsigned settings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-two-unsigned-speed-reads-prime-signal). Write $x=\cos\theta,\ y=\sin\theta$ and retain the setting labels on $U=|1+2x|$ and $V=|1+2y|$. Angles are taken modulo $2\pi$.
-
-`ARGUED` The pair determines the point on the unit circle except for $(-1,0)$ and $(0,-1)$, which both give $(U,V)=(1,1)$. Equal readings require $x'=x$ or $x'=-1-x$, and $y'=y$ or $y'=-1-y$. Reflecting a single coordinate while preserving the circle forces that coordinate to stay fixed. Reflecting both and subtracting the two unit-circle equations gives $x+y=-1$. Substitution gives $xy=0$. Only the reading $(1,1)$ needs a third setting. At the two candidates $|1-2x|$ gives three and one respectively.
-
-Even an adaptive choice of the second setting requires three readings in the worst case over all real angles. Coordinate and sign symmetry allow the first setting to be $U$. After $U=1$, the candidates are $(-1,0),(0,-1),(0,1)$. Each remaining setting takes only two distinct values on these three points. If the axial unit spinor $a+bk$ has rational coefficients, $x=a^2-b^2$ cannot vanish, since this would give $a^2=1/2$. The pair of readings then determines every realized direction exactly. Finite precision changes this conclusion. Rational axial unit spinors are dense on the unit circle, so their doubled angles approach the missing direction $(0,-1)$. The corresponding readings approach those of the realized direction $(-1,0)$ while the distance between directions tends to $\sqrt2$. Consequently no uniform direction-recovery error bound over all rational seeds tends to zero with the error bound on the two readings.

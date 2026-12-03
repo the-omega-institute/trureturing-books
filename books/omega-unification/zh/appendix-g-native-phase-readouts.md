@@ -337,9 +337,61 @@ $$
 
 在本节固定增益 $K=se^{i\phi}$、$D>s>0$、共同标架等权交换的模型下，对全抽象群 $S$ 和自由的同一关联制备律，前 $n-2$ 模零容差时的下确界仍为 $1/n$，由上述有限模的稠密逼近得到。恰取此值要求 $G_n$ 上等权，尤其零相位可用，故 $\phi\in S$。这时 $G_n\subset S$ 当且仅当 $n\mid4$，所以 $n\ge3$ 时精确取等只发生在 $n=4$ 且 $\phi\in S$。有限预算与原 64 地址的实际制备须使用各自可用的相位和权重。
 
-对 Q4 的反射正性问题，严格间隙给出首个负模的上界，近匹配质量不足也会在所检验的模内留下严格负号，并按 G.8 转为端点球中的负体积检验。有限个模通过检验后，其他模仍须判定。
-应用到实际零点纵标仍须核定增益、指定相位律、近匹配质量或间隙，以及检验的误差界。混合背景须用实际权重逐模积分。经典 RH 的冻结定理在这里给出实部 $1/2$。
-从抽象相位与权重到 64 地址上的制备和读出，还需给出相应的门字与取样实现。[Q4 的反射正性问题](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+在 Q4 的反射正性问题中，严格相位间隙给出首个负模的上界。近匹配质量不足也会在所检验的模内产生负系数。这两种情形都可按 G.8 转为端点球内的负体积检验。 [Q4 的反射正性问题](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy)
+
+### 128 个实际零点的混合环检验 {#ou-fiber-mixed-zero-ring-tests}
+
+`MODEL` 等权抽取前 128 个正纵标零点（按重数计），原始权重为 $w_i=1/128$，编号从 1 起。临界线定理给出 $\rho_i=1/2+\mathrm i\gamma_i$。Arb 包围逐个编号的纵标并核对 $N(284)=128$，其中 $N(T)$ 计入高度不超过 $T$ 的正纵标零点。用公开的十九站矩阵在能量移位为零时计算 $M_i=\operatorname{matrix}(0,\operatorname{phases}(\gamma_i))$。先消去编号 $6,7,8$（从 0 起）以外的十六站，再以主元 $d_i$ 消去第 $8$ 站。所得两端点 Schur 补的对角元为 $D_{Li},D_{Ri}$，原共同标架中的复耦合 $K_i$ 为其非对角元 $S_{i,01}$ 的负值，令 $s_i=|K_i|$。 [@thm-ou-ch03-imported-rh] · [公开矩阵源码中的矩阵与相位函数](https://github.com/the-omega-institute/trureturing-experiments/blob/d5403d62c7ad07fc0bf1b984099403b6155a2730/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+
+给定同一个背景 $i$，可选择一份联合端点角律 $(\alpha,\beta)$ 供两项检验共用。等权配对原向与交换方向，交换时取 $(K_i,\alpha,\beta,D_{Li},D_{Ri})\mapsto(\bar K_i,\beta,\alpha,D_{Ri},D_{Li})$，使 $t=\arg K_i+\beta-\alpha$ 的配对分布 $\mu_i$ 关于 $t=0$ 对称，角度按整周取模。连续制备可取 $\alpha=0$、$\beta=t-\arg K_i$，再等权交换，因而允许任意这样的条件律。G.8 给出的泊松制备则指定了其中一份。 [G.8 的成对高斯核](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)
+
+在平方半径 $u=1/8$ 的环 $\sqrt u(e^{\mathrm i\eta},0)$ 上，两种方向的高斯对角因子均为 $e^{-u(D_{Li}+D_{Ri})}$。取 $F_i=1$ 对应 G.8 在原点取值为一的核。取 $F_i=d_i^{-2}$ 则在每站有两个复分量时保留高斯积分的相对因子，十六站消元的公共常数约去。每种 $F_i$ 都在混合前乘入环系数。令 $X=\cos t$，用 $\mathbb E_i$ 表示按 $\mu_i$ 取期望。
+
+$$
+\begin{aligned}
+J_{ik}&=F_i e^{-u(D_{Li}+D_{Ri})}I_k(2s_i u),\qquad
+Z_k=\sum_i w_iJ_{ik},\\
+q_i&=\frac{w_iJ_{i1}}{Z_1},\qquad
+r_i=\frac{J_{i2}}{J_{i1}},\qquad \bar r=\sum_i q_i r_i,\\
+m_1&=\sum_i q_i\mathbb E_i X,\qquad
+m_2=\sum_i q_i r_i\mathbb E_i(2X^2-1).
+\end{aligned}
+$$
+
+`ARGUED` 修正贝塞尔函数 $I_k$ 来自交叉指数项的傅里叶展开。混合环的第 $1,2$ 模系数分别为 $Z_1m_1,Z_1m_2$。第二模若按自己的总增益 $Z_2$ 归一，则为 $m_2/\bar r$。这两项通过恰指 $m_1,m_2\ge0$。开半圆的近匹配事件为 $X>0$，边界 $X=0$ 归远侧。目标 $p=\sum_i q_i\mu_i(X>0)$ 按第一模重加权。原始等权概率 $p_w=\sum_i w_i\mu_i(X>0)$ 是另一个目标。
+
+连续制备时，把近侧质量移到 $X=1$，把远侧的 $X$ 按 $-X,1+X$ 分到 $-1,0$。这样保留 $p$，且两个矩均不减。若第 $i$ 行在 $\pm1$ 的总质量为 $y_i$，第一项要求 $2p\ge\sum_i q_i y_i$，第二项要求 $\sum_i q_i r_i y_i\ge\bar r/2$。将 $y_i$ 平分给 $\pm1$ 即取到第一项的等号，余量平分给相位 $\pm\pi/2$。每单位占用质量 $q_i y_i$ 给第二项带来 $r_i$ 的占用权重，所以按 $r_i$ 递减填满各行，到 $\bar r/2$ 时只取临界行所需的剩余份额。所得最小值为 $E=\frac12\sum_i q_i y_i$，两个矩均为零。两种因子的 $r_i$ 相同，临界行都是第 83 个零点，改变的是 $q_i$ 及临界行的占用份额。单一背景的同一计算给出 $1/4$。
+
+令 $r_*$ 为临界比值，$c_i=r_i/(4r_*)$。可逐行验证精确下界
+
+$$
+P_i(X)=\min\{c_i,\tfrac12-c_i\}+\tfrac12 X+c_i(2X^2-1)
+\le \mathbf{1}_{\{X>0\}} .
+$$
+
+在 $[-1,0]$ 上，$P_i$ 严格凸且两个端点值均不大于零。在 $0<X\le1$ 上，$P_i(X)\le P_i(1)\le1$，第一个不等式在 $X<1$ 时严格。按 $q_i$ 积分后，常数项之和即为 $E$，因为上述分配只用取等点且两个矩为零。
+
+若端点只用四分之一转，正向角差为 $j\pi/2$，$j=0,1,2,3$。令 $z_i=K_i/s_i$，四个余弦 $x_{ij}$ 依次为 $(\Re z_i,-\Im z_i,-\Re z_i,\Im z_i)$。交换方向给出相反相位，两个矩和近侧指标保持相同。用每行四个非负概率 $v_{ij}$（总和为一）对这些余弦取期望，就得到一个有限线性规划。约束仍为 $m_1,m_2\ge0$，目标仍为 $p$，每行等权时两矩为零。这里全部 512 个余弦均满足 $0<|x_{ij}|<1$，所以每个可选点都在 $P_i$ 的严格不等式处。逐行取四点的最小正差再按 $q_i$ 求和，即给出四分之一转最小值 $E_{\rm QT}$ 相对 $E$ 的严格正下界。
+
+`ARGUED` 四分之一转最优值可用如下对偶条件复核。记各行正余弦为 $0<B_i<A_i<1$，对任意 $\lambda,\nu\ge0$ 计算四个分数
+$L_{ij}=\mathbf{1}_{\{x_{ij}>0\}}-\lambda x_{ij}-\nu r_i(2x_{ij}^2-1)$。
+则 $p\ge\sum_i q_i\min_j L_{ij}$。取行 $h$ 的 $+A_h,-A_h$ 并列、行 $\ell$ 的 $+A_\ell,-B_\ell$ 并列，解得
+
+$$
+\lambda=\frac{1}{2A_h},\qquad
+\nu=\frac{1-\lambda(A_\ell+B_\ell)}{2r_\ell(A_\ell^2-B_\ell^2)} .
+$$
+
+用 Arb 核对乘子为正、指定并列点是行最小值，其余各行取唯一最小点。在两条并列行先取负余弦，再解 $m_2=0$ 求第 $\ell$ 行移向正余弦的份额，继而解 $m_1=0$ 求第 $h$ 行的份额。第 $h$ 行的转移不改变 $m_2$。两个份额都在 $(0,1)$ 时，这份分配取到对偶下界。对下表每种因子，按此计算并对结果作区间包围。
+
+| 因子 | 连续 $E$ | 四分之一转 $E_{\rm QT}$ | 增量 |
+| --- | ---: | ---: | ---: |
+| $1$ | $0.207530329568$ | $0.227002674344$ | $0.019472344776$ |
+| $d_i^{-2}$ | $0.206854934076$ | $0.227028383229$ | $0.020173449153$ |
+
+表中为原共同标架下四舍五入到小数点后 12 位的值。两种因子的并列行 $(h,\ell)$ 依次为 $(50,123)$ 和 $(23,118)$。连续最优分配的原始等权读数 $p_w$ 约为 $0.140091484798$ 和 $0.139859976639$，是该分配下的概率。从零钟相位的耦合 $C_0$ 得到的固定旋转 $\bar C_0/|C_0|$ 可被连续角差吸收，故 $E$ 相同。若旋转耦合而保持四个端点角差不动，就改变了四个余弦，以上两种因子的四分之一转最小值分别变为约 $0.226874733622$ 和 $0.226966881272$。
+
+这些下界只针对所给半径的第 $1,2$ 模和可选的条件权重。低于相应下界必有一项严格为负。反射正性仍需其余检验，指定制备和带误差的读数须核对各自的矩和误差界。门字 $1\to330$ 及其重复给出了四分之一转的代数支持。原始 64 地址上的零点索引取样、逐背景的配对权重、等权端点交换和与高斯环矩相联系的读出还待实现。 [四分之一转的原生门字](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-native-word-readouts)
 
 ## 五个一次作用概率确定三对射线的容差曲线 {#ou-five-threshold-joint-orthogonality}
 
@@ -464,47 +516,3 @@ $$
 $$
 
 [带外尺度、最少次数及最坏误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291640183)
-
-## 时钟解码、符号歧义与旋子替换 {#prime-phase-four-tick-measurements}
-
-<a id="prime-phase-rational-clock-phase-sign-decoder"></a>
-
-**只看两个局部速度的差距大小，能知道哪一段更快吗？** `ARGUED` 在[原生反转门实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-clock-spectrum-height-doubling)中，带符号差为 $v_B^2-v_A^2=4\mu^2F$。对任意有理单位旋子，若把测得的无量纲绝对差写成最简正分数 $|F|=u/v$，则 $u,v$ 均为奇数，并有
-
-$$
-F=+u/v\quad\Longleftrightarrow\quad u\equiv-v\pmod4 .
-$$
-
-确实，每个制备都有产生相同向量的奇数高度表示。设该高度为 $h$，带符号分子 $N=h^2F$ 满足 $N\equiv3\bmod4$。当 $F>0$ 时，$h^2u=Nv$，故 $u\equiv-v\bmod4$；当 $F<0$ 时则 $u\equiv v\bmod4$。既约分母整除奇平方 $h^2$，分子也是奇数，两个判据不能同时成立。解码仅用精确绝对差，连制备分母也无需提供。
-
-若观察者知道奇高度 $h$，各可能绝对差为奇数除以 $h^2$，不同值间隔至少 $2/h^2$。误差绝对值严格小于 $1/h^2$ 即可按最近值解码。以 $h=3$ 为例，$N=-9$ 与 $N=11$ 都可实现，在误差半径 $1/9$ 时存在兼容两者的中点读数。若完全放开高度，则正负两种读数的绝对值都在 $(0,3)$ 中稠密。因为有理球极参数在单位旋子球面上稠密，而连续函数 $q\mapsto\ell\cdot R_q\ell$ 的值域为 $[-3,3]$。所以精确有理表现恢复的顺序，在分母无界时没有统一的正误差容限。
-
-<a id="prime-phase-two-tick-substitution-mixtures"></a>
-
-**同为七加一的展开，在第几层能用两拍记忆区分？** `MODEL` 从[§30.9 的两种清单](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)为[两拍旋转实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-two-tick-prime-direction-lift-signs)指定制备次数。在 Spectre 清单中，每个单体 $S$ 选正转，每个 Mystic 复合体 $M$ 选反转；每个复合体只计一次。取正深度 $d\ge1$，在 Chair44 地址树中按末一级地址选方向，七个外围子地址正转，一个中心子地址反转。每个对象都等权运行全部四支 $h$。这些是用几何清单指定的实验权重。
-
-`ARGUED` 每一拍的四读数多重集对正反转完全相同。因此将各自的对象总数归一化后，两种展开在任意正深度的单拍钟记录相同。相邻拍读数 $J$ 却满足 $-25\mathbb E[J]/48=p_+-p_-$。在 Chair44 地址树的任一正深度，此量都为 $3/4$。从一个 $S$ 开始，Spectre 计数递推为 $(S,M)\mapsto(7S+6M,S+M)$。第一层为 $(7,1)$，第二层为 $(55,8)$。第二层两种展开的方向差读数为 $47/63$ 和 $3/4$，均值 $\mathbb E[J]$ 首次分离，绝对差为 $4/525$。
-
-递推矩阵的特征值为 $4\pm\sqrt{15}$。占优向量给出 $S/M\to3+\sqrt{15}$，所以 Spectre 的归一化有向读数趋于 $(2+\sqrt{15})/(4+\sqrt{15})=2\sqrt{15}-7$。这个极限与 $3/4$ 的差可由带次序的两拍坐标测出。平移周期与拼接合法性仍由各铺砌的匹配规则决定。
-
-<a id="prime-phase-two-unsigned-speed-reads-prime-signal"></a>
-
-**取绝对值的观察者，最少需要哪些制备来读出同一轴角的素数幂信号？** `MODEL` 在[三次矩实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-speed-cubic-prime-readout)中取 $q=a+bk$，$a=\cos(\theta/2)$、$b=\sin(\theta/2)$。令 $x=\cos\theta$、$y=\sin\theta$。把两非零位置之一移到标量位置，得到带符号的分段平方速差 $1+2x$ 或 $1-2x$。把两者都放入虚部并选择相对符号，则得到 $-1+2y$ 或 $-1-2y$。即使有零坐标或取值重合，按制备重数计，这四种结果各占四分之一。可分别采用 $a+bk$、$b+ak$、$ai+bj$、$ai-bj$。
-
-`ARGUED` 若仪器只给无符号的归一化局部速差，保留前两个设置，记 $E_1=|1+2x|$、$E_2=|1-2x|$。则
-
-$$
-\cos(2\theta)=\frac{E_1^2+E_2^2-6}{4}.
-$$
-
-所以即使丢失两个数之间的次序，也可重建高度和中的每一项。若各读数受绝对值不超过 $\eta$ 的扰动，因 $E_1+E_2\le4$，上式的绝对误差至多 $2\eta+\eta^2/2$。这对所有实轴角成立，解码时无需输入 $\theta$。
-
-在只准从上述四个设置中预选一个、仪器只读大小、角度未知且可连续变化时，一次读数不足。对设置 $|1+2x|$，$x=0,-1$ 都给出一，而目标 $\cos(2\theta)$ 分别为 $-1,1$。对 $|1-2x|$ 取 $x=0,1$；对 $|-1\pm2y|$ 可类似取 $y=0,\pm1$。故在这个仪器范围内，两次是最少的。若已知起点有理且读数精确，则[模四判据](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-rational-clock-phase-sign-decoder)可从 $E_1$ 恢复带符号的 $1+2x$，一个设置即能算出目标。
-
-<a id="prime-phase-unsigned-axial-phase-collision"></a>
-
-**从钟速大小能否重建整个轴向角？** `MODEL` 沿用[四种无符号读数](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-two-unsigned-speed-reads-prime-signal)。令 $x=\cos\theta,\ y=\sin\theta$，先记录带有设置标签的一对数 $U=|1+2x|,\ V=|1+2y|$。相位按 $2\pi$ 取模。
-
-`ARGUED` 除了 $(-1,0)$ 和 $(0,-1)$ 同给 $(U,V)=(1,1)$，这对读数唯一决定圆上的点。事实上，同一 $U$ 要求 $x'=x$ 或 $x'=-1-x$，同一 $V$ 要求 $y'=y$ 或 $y'=-1-y$。只在一个坐标取第二种值且仍在单位圆上，必有该坐标不变。两个坐标都取第二种值时，两单位圆方程相减得 $x+y=-1$，再代回得到 $xy=0$。因此只在读到 $(1,1)$ 时补测 $|1-2x|$ 即可，它在两点分别为 $3$ 和 $1$。
-
-即使第二次设置允许根据第一次的数值选择，在连续角的全域上，最坏情形仍需三次。由坐标和符号对称性，第一次可取 $U$。若 $U=1$，候选有 $(-1,0),(0,-1),(0,1)$ 三点。余下三种设置在这三点上各只给出两个不同的值。若已知轴向单位旋子 $a+bk$ 的 $a,b$ 都有理，则 $x=a^2-b^2$ 不能等于零，因为这将给出 $a^2=1/2$。上述二读数在这一域上处处唯一。此精确辨认仍有精度限制。轴向有理单位旋子在单位圆上稠密，故其倍角能任意接近缺失方向 $(0,-1)$。所得读数任意接近可实现方向 $(-1,0)$ 的读数，而两方向的欧氏距离趋于 $\sqrt2$。即使两次局部读数都有同一对误差界，也没有随该误差界趋零而对整个有理域一致趋零的方向恢复误差保证。
