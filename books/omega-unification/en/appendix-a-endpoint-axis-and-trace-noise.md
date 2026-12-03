@@ -53,6 +53,127 @@ For the noise lower bound, perturb a unit lift in $E$ by a transverse direction 
 
 For a Lipschitz design, use $1,i$, the four half-units with $s_1=1$, and the two half-units with $s_1=-1$, $s_2=1$ and either sign of $s_3$. Write $p=(c,x)$, $w=(y,z)$, $a=c+x$ and $b=c-x$. The first six reports give $pp^\mathsf T$, $yz$, $ay$ and $az$ by the sign averages of the four half-unit traces. The two additional traces give $b(y+z)$ and $b(y-z)$ after removing $b^2$, $y^2+z^2$ and the known signed cross term. Hence the observations give all of $pw^\mathsf T$ as well. For two unit lifts with close reports, either both plane norms or both transverse norms are bounded away from zero, since the two plane norm squares differ by at most a constant times the report difference. In the first case $pp^\mathsf T$ recovers $p$ up to sign with Lipschitz error, and $\|pw^\mathsf T\|_{\mathrm F}/\|p\|$ recovers the transverse norm. In the second case the unit norm identity recovers the transverse norm with Lipschitz error. Then divide $pw^\mathsf T$ by that norm. The Frobenius distance of these normalized tensors bounds the projective distance of the plane coordinates, since the inner product of the unit transverse factors has absolute value at most one. These estimates give a uniform linear bound on the quotient chord. A smooth perturbation of a regular quotient point gives the matching linear lower order.
 
+## Two ordinary route calls in an unknown shared frame {#ou-body-shared-frame-ordinary-pair}
+
+Two loops can belong to the same separate conjugacy class and still retain a relation between their transports. The [matched waist routes](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative) give a geometric instance. With one ordinary call to each route, singlet comparison reads the projective scalar of their relative transport and attains the exact optimal risk in the random-frame model below.
+
+`MODEL` Fix two known based loops, each including the same return leg, with $SU(2)$ lifts
+
+$$
+U=wI+\mathrm i a\sigma_u,\qquad V=wI+\mathrm i a\sigma_v,
+\qquad w,a\ge0,\quad w^2+a^2=1,\quad u\cdot v=\kappa\in[-1,1].
+$$
+
+Here $u,v$ are unit three-vectors and $\sigma_n=n\cdot(\sigma_x,\sigma_y,\sigma_z)$ is a Pauli matrix combination. A route call supplies the ordinary spinor qubit channel $X\mapsto UXU^\dagger$ or $X\mapsto VXV^\dagger$. Before each paired exposure, draw an independent hidden Haar element $G\in SU(2)$; both calls use the same conjugation, $GUG^\dagger$ and $GVG^\dagger$. The frame $G$ is independent of the hypothesis and all quantum memory before the exposure, with no side register correlated with $G$ and no access to it. Under $h=0$ both reference and test routes are $U$; under $h=1$ the reference is $U$ and the test is $V$, with prior probability $1/2$ each.
+
+Allow arbitrary input and output ancillas and quantum memory, and any known, hypothesis-independent instrument between the calls. All preparation and processing rules are independent of the unknown hypothesis. Retaining all its classical outcomes makes the instrument a completely positive trace-preserving map $\mathcal M$. Each pair has one reference call and one test call, in either definite order chosen before the first call; permitted omissions or early stopping can be padded by calls on unused dummy qubits. There is no access inside a route, no inverse or controlled route, and no coherent superposition of call orders.
+
+`ARGUED` Put
+
+$$
+s=\tfrac12\operatorname{tr}(U^\dagger V)=w^2+a^2\kappa,
+\qquad \delta=\arccos s\in[0,\pi],\qquad p=1-s^2=\sin^2\delta.
+$$
+
+For every allowed strategy the output states $\rho_0,\rho_1$ satisfy $\|\rho_1-\rho_0\|_1/2\le p$, and the bound is attained. Thus the optimal equal-prior error probability for one pair is exactly
+
+$$
+R_1^*=\frac{1-p}{2}=\frac{s^2}{2}.
+$$
+
+The projective relative scalar $s^2$ is invariant under common conjugation and either lift sign; $U^\dagger V$ here computes the invariant and need not be executed as a route. Each separate one-call Haar-averaged channel carries no hypothesis information. If the two calls instead draw independent frames, the full two-call processes also carry no information.
+
+For $n$ successive pairs with independent fresh shared frames and the same hypothesis throughout, keep the calls of each pair contiguous and allow arbitrary quantum memory, entanglement and classical feedback across pairs. Their optimal equal-prior risk satisfies
+
+$$
+\max\{0,(1-np)/2\}\ \le\ R_n^*\ \le\ (1-p)^n/2.
+$$
+
+::: proof
+First consider the no-information statements. For a unit direction $n$, define
+
+$$
+\begin{aligned}
+\mathcal C_n&=w^2\operatorname{Id}+a^2\mathcal P_n+wa\mathcal L_n,\\
+\mathcal P_n(X)&=\sigma_nX\sigma_n,\qquad
+\mathcal L_n(X)=\mathrm i[\sigma_n,X].
+\end{aligned}
+$$
+
+The Haar first moment vanishes and the second moment is $\delta_{ij}/3$. Both routes therefore have the one-call average $\overline{\mathcal C}=w^2\operatorname{Id}+(a^2/3)\sum_{j=x,y,z}\mathcal P_{e_j}$. With independent frames, even an arbitrary $\mathcal M$ gives the same process $\overline{\mathcal C}\mathcal M\overline{\mathcal C}$ under both hypotheses, with identity maps on registers not queried. Independently refreshing this experiment for any number of pairs preserves equality of the processes.
+
+To attain the shared-frame bound, prepare $\lvert\Psi^-\rangle=(\lvert01\rangle-\lvert10\rangle)/\sqrt2$, send one qubit through the reference and the other through the test, and measure whether the result is still the singlet. For every $U\in SU(2)$, $(U\otimes U)\lvert\Psi^-\rangle=\lvert\Psi^-\rangle$, and
+
+$$
+\langle\Psi^-\rvert(U\otimes V)\lvert\Psi^-\rangle
+=\tfrac12\operatorname{tr}(U^\dagger V)=s.
+$$
+
+Thus for every hidden frame the nonsinglet outcome has probability zero under $h=0$ and probability $p$ under $h=1$. Decide $h=1$ on that outcome and $h=0$ otherwise, giving error $(1-p)/2$. This uses the two-qubit singlet comparison of Andersson, Jex and Barnett, *Comparison of unitary transforms* (2003), [DOI:10.1088/0305-4470/36/9/310](https://doi.org/10.1088/0305-4470/36/9/310); the checked [arXiv:quant-ph/0208153v1](https://arxiv.org/abs/quant-ph/0208153v1), Section II.2, equations (21)–(26), gives the singlet and its probability of detecting different transformations. The following bound covers arbitrary interposed instruments in the present model.
+
+Let $\chi\in SO(3)$ be the image of $G$, with $r=\chi u$ and $t=\chi v$. With the reference called first, the difference map is
+
+$$
+\Delta_{\mathcal M}
+=\mathbb E[(\mathcal C_t-\mathcal C_r)\mathcal M\mathcal C_r].
+$$
+
+The identity term from the first call on the right vanishes because the marginal averages agree. A rotation by $\pi$ about the normal to the plane spanned by $u,v$ negates both vectors; for collinear vectors choose any perpendicular axis. Haar invariance gives $(r,t)$ and $(-r,-t)$ the same law. Since $\mathcal P$ is even and $\mathcal L$ is odd, the mixed terms vanish too, leaving
+
+$$
+\begin{aligned}
+\Delta_{\mathcal M}
+={}&a^4\mathbb E[(\mathcal P_t-\mathcal P_r)\mathcal M\mathcal P_r]\\
+&+w^2a^2\mathbb E[(\mathcal L_t-\mathcal L_r)\mathcal M\mathcal L_r].
+\end{aligned}
+$$
+
+Conditional on $r$, the vector $t$ is uniform on the circle $r\cdot t=\kappa$. For any orthonormal pair $e,f$ in $r^\perp$, its conditional first and second moments give
+
+$$
+\begin{aligned}
+\mathbb E[\mathcal P_t-\mathcal P_r\mid r]
+&=(1-\kappa^2)[(\mathcal P_e+\mathcal P_f)/2-\mathcal P_r],\\
+\mathbb E[\mathcal L_t-\mathcal L_r\mid r]
+&=(\kappa-1)\mathcal L_r.
+\end{aligned}
+$$
+
+Indeed $t=\kappa r+\sqrt{1-\kappa^2}(e\cos\phi+f\sin\phi)$ with uniform $\phi$. At $\kappa=\pm1$ the circle collapses to a point and the same formulas hold. Write $\|\cdot\|_\diamond$ for the trace norm stabilized over arbitrary ancillas. Completely positive trace-preserving maps and Pauli conjugations have norm one; left and right multiplication by $\sigma_r$ each have norm one, so $\|\mathcal L_r\|_\diamond\le2$. Conditional averaging, the triangle inequality and submultiplicativity under composition yield
+
+$$
+\begin{aligned}
+\|\Delta_{\mathcal M}\|_\diamond
+&\le2a^4(1-\kappa^2)+4w^2a^2(1-\kappa)\\
+&=2(1-\kappa)a^2[2w^2+(1+\kappa)a^2]\\
+&=2[1-(w^2+a^2\kappa)^2]=2p.
+\end{aligned}
+$$
+
+With the test called first, the difference is $\mathbb E[\mathcal C_r\mathcal M(\mathcal C_t-\mathcal C_r)]$. The same marginal and parity cancellations leave $\mathcal P_r\mathcal M(\mathcal P_t-\mathcal P_r)$ and $\mathcal L_r\mathcal M(\mathcal L_t-\mathcal L_r)$; conditioning on the same $r$ gives the same bound. Known swaps can bring different queried qubits into a common query register. Conditional instrument feedback is part of the fixed $\mathcal M$ and its classical record, so the estimate covers arbitrary ancillary inputs and all unconditional strategies; selecting a measurement branch cannot improve the total discrimination probability. Initial preparation, final processing and measurement contract the trace norm, giving output half trace distance at most $p$. The equal-prior binary-state formula $R=(1-\|\rho_1-\rho_0\|_1/2)/2$, together with the singlet construction, proves the exact optimum.
+
+The calculation includes all boundaries. If $a=0$ both channels are identity; if $\kappa=1$ the lifts agree; if $w=0,\kappa=-1$ the lifts are opposite and still define the same channel. Since $s$ is the Euclidean inner product of two unit quaternion lifts, $p=0$ exactly when $V=\pm U$, that is, when the ordinary channels agree, and the risk is then $1/2$ for any number of pairs. At $p=1$, equivalently $s=0$, the singlet test distinguishes perfectly in one pair.
+
+For $n$ independently refreshed pairs, replace the all-$h=0$ process by the all-$h=1$ process one pair at a time. The arbitrary memory before each replacement is independent of that pair's fresh frame. The uniform ancillary bound just proved increases the output half trace distance by at most $p$ at each replacement. Subsequent processing contracts trace distance, so the telescoping hybrid gives half trace distance at most $\min\{1,np\}$ and hence the stated risk lower bound. Independent singlets, deciding $h=1$ if any nonsinglet result occurs, have error $(1-p)^n/2$, proving the upper bound. With zero pairs the risk is $1/2$. For fixed $0<\epsilon<1/2$ and $0<p<1$, the minimum pair count $N_\epsilon$ for risk at most $\epsilon$ satisfies
+
+$$
+\left\lceil\frac{1-2\epsilon}{p}\right\rceil
+\le N_\epsilon\le
+\left\lceil\frac{\log(2\epsilon)}{\log(1-p)}\right\rceil.
+$$
+
+Thus $N_\epsilon=\Theta(p^{-1})$ as $p\to0$. These are bounds and a sharp order, not an exact optimum for general $n$. If one hidden frame persists across pairs, earlier memory can correlate with the next pair's frame, removing the independence used in the hybrid argument.
+:::
+
+Apply this to the [equal-radius, equal-axis waist branch](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative), with reference $q_1$ and test $q_1$ or $q_3$. In a common physical frame the source construction supplies positive scalars, equal imaginary radii, the same endpoint, actual arc length and constant-speed duration. The classical RH input [@thm-ou-ch03-imported-rh] selects sufficiently large positive zero ordinates, and the source's Cayley calibration gives
+
+$$
+\delta=\frac{\gamma^{-4}}{192}+O(\gamma^{-6}),\qquad
+p=\frac{\gamma^{-8}}{36864}+O(\gamma^{-10}).
+$$
+
+Consequently, in the specified noiseless spinor channel experiment with independently fresh shared frames, the optimal fixed-error budget is $\Theta(\gamma^8)$ pairs, each using two ordinary calls. Singlet comparison with two forward calls reads the same $\sin^2\delta$ that the source reads when the relative loop can be executed. Geometry and RH supply the routes and calibration; coherent qubits, ancillas and singlet measurement are additional assumptions of this readout model. They are not constructed by the geometric lift or RH, and this result does not assert native implementation of arbitrary continuous transports by TFT or $\Omega$-FRACTRAN controllers.
+
 ## The long-wall transition along axial-zero weak routes {#ou-body-intrinsic-tip-unequal-wall}
 
 `ARGUED` Prescribe normal-angle proportions $X,M,Y>0$ in the weak-branch construction. Use the signed register of the three-component transport calculation. Put $L=\log(1/\epsilon)$, and let $V$ be the skew vector of the exact relative transport. Its unit spin lift near identity is $q=w+\mathbf v$, with $V=2w\mathbf v$. Let $\chi$ denote the difference of the two endpoint-axis reports with their common return. Its difference from $e\cdot V$ is $O(\epsilon^4)$, since the separate loop transports are $I+O(\epsilon^2)$. [Unequal normal leg angles](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-tip-unequal-angles)

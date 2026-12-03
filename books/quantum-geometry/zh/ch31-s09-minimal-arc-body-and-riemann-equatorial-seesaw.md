@@ -240,6 +240,30 @@ $$
 $$
 因此即使此前的滞后全都精确，误差预算的前两个对数项也相同。这里的误差加在最后的报告值上。
 
+### Cayley 滞后的精确加权容错预算 {#sec-ch31-9-cayley-weighted-lag-budget}
+
+`ARGUED` 沿用经典 RH 条件及四阶加权 Cayley 矩。每个节点 $z_\rho=(\rho-1)/\rho$ 都在开右半平面。事实上，对 $s=1/2+it$、$|t|\le1/2$，交错 Dirichlet eta 级数给出 $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$。到 $x=e^\pi$ 之前余弦非负，$[1,2]$ 内的实部贡献大于 $(7/4)(1-1/\sqrt2)>1/2$，尾部绝对值至多为 $2e^{-\pi/2}<1/2$。故临界线上 $|t|\le1/2$ 无零点。临界线上 $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$，在每个零点对应的节点上为正。
+
+令 $T_n=(m_{j-k})_{0\le j,k<n}$、$D=\operatorname{diag}(1,-1,\ldots,(-1)^{n-1})$、$S=DT_nD$。对正且共轭对称的节点测度，实首一正交多项式 $P_j=(z-a)Q$ 对 $Q$ 正交，给出 $a=\int z|Q|^2\,d\mu/\int|Q|^2\,d\mu$。根 $a$ 的实部为正。每个实根和每对共轭根都给出系数严格交错的因子。令 $C$ 按升幂排列归一正交多项式的系数，则 $CT_nC^\top=I$、$T_n^{-1}=C^\top C$。对矩阵元 $(i,k)$，每一非零乘积的符号都是 $(-1)^{i+k}$，且最后一行对每个位置均有贡献。故 $S^{-1}$ 逐项严格为正。
+
+给实滞后误差的约束 $|e_k|\le\eta w_k$，其中 $w_k\ge0$，令 $W_{ij}=w_{|i-j|}$ 且 $W\ne0$。首次失去严格正定性的精确预算为
+
+$$
+\eta_*=\rho(S^{-1}W)^{-1}
+=\lambda_{\max}(S^{-1/2}WS^{-1/2})^{-1}.
+$$
+
+由 $D$ 共轭后的误差矩阵 $F$ 满足逐项界 $|S^{-1}F|\le\eta S^{-1}W$。逐次取幂比较给出谱半径上界 $\eta\rho(S^{-1}W)$。低于 $\eta_*$ 时，$S+tF$ 在 $0\le t\le1$ 始终非奇异，因连续性仍正定。在 $\eta_*$ 处取 $e_k=-\eta_*(-1)^kw_k$，使 $F=-\eta_*W$。非负矩阵 $S^{-1}W$ 有正的 Perron 特征值，故 $S-\eta_*W$ 奇异且半正定。统一权重给出交错秩一误差和 $\eta_n=1/K_n(-1,-1)$，其中 $K_n$ 是次数小于 $n$ 的再生核。稀疏权重适用于任意指定的带误差滞后集。
+
+对离散 Cayley 测度，节点只在 $1$ 聚集，故 $L^2(\mu)$ 上乘以 $z-1$ 的算子紧。记 $\varphi_j$ 为首项系数为正的正交归一多项式，则实 Verblunsky 参数满足 $\sqrt{1-\alpha_j^2}=\langle(z-1)\varphi_j,\varphi_{j+1}\rangle\to0$，因为紧算子把此正交归一列送至范数趋零。系数交错给出 $\operatorname{sgn}\alpha_j=(-1)^j$。在 $-1$ 处，Szegő 递推给出
+
+$$
+\frac{|\varphi_{j+1}(-1)|^2}{|\varphi_j(-1)|^2}
+=\frac{1+|\alpha_j|}{1-|\alpha_j|}\longrightarrow\infty.
+$$
+
+故末项主导 $K_n(-1,-1)=\sum_{j<n}|\varphi_j(-1)|^2$。精确统一容错预算满足 $\eta_n\sim|\varphi_{n-1}(-1)|^{-2}$，且 $\eta_{n+1}/\eta_n\to0$。
+
 ### 反射 Cayley 四元组的两滞后分辨率 {#sec-ch31-9-two-lag-quartet-resolution}
 
 取由 $\rho=1/2+\alpha+i\gamma$ 生成并在共轭和反射下封闭的合成四元组，其中 $0<|\alpha|<1/2$、$\gamma>0$。写 $z=(\rho-1)/\rho=e^{u+i\theta}$，同高的反射点 Cayley 坐标为 $e^{-u+i\theta}$。取等权或四次权 $w=[\rho(1-\rho)]^{-2}=W+iZ$。反射点的权为 $\bar w$。对实际零点采用经典 RH 作为输入。每个对称有限截断的等权零点给出单位圆上的正矩测度。整个零点多重集用四次权时矩有限，因为权为 $O(\gamma^{-4})$，高度 $T$ 以内的零点计数为 $O(T\log T)$。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
