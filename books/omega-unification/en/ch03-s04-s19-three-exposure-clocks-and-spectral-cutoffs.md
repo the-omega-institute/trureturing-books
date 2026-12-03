@@ -613,3 +613,43 @@ On axis $j$, consider the complete groups in $[T/\sqrt{p_j},T]$. The unrounded v
 For the upper bound, majorize an interval of angular frequencies of radius $V\ge L$ by a Gaussian of the same width. Expansion of its integral against $S_T$ gives an upper bound of order $(V/N)\sum_{i,j}\exp(-V^2(t_i-t_j)^2/4)$, uniformly in the center of the interval. Around each ordinate, each gap bin of width $1/L$ contains a bounded number of neighbors. Summing the Gaussian over these bins bounds the double sum by $O(N)$. The disjoint prime-axis windows in $c_w$ occupy a broad interval of length $O(n)$, and their sinh kernels have supremum $O(w)$. Dividing their combined integral by the number of modes gives $c_w=O(w)$.
 
 The periodic pair tube also has repeated offsets. Group the grid blocks in $[T/\sqrt{p_j},T]$ into ranges of length comparable to $h$. In each range a positive proportion of ordered group pairs have the same $m$. Matching their within-group indices gives differences exactly in $P_j\mathbb Z$. With weight $\exp(-|d|/h)$ and normalization by $N$, these pairs already contribute $\gg h$ whenever $h\to\infty$ and $h=o(T)$, even at zero tube width. An estimate for actual ζ zeros in the signed high-frequency comb requires arithmetic input beyond the short-gap pair cap.
+
+### The high three-point criterion as a finite prime-window moment {#ou-three-clock-sharp-prime-window-moment}
+
+Use the same inclusive cutoff $(0,T]$ and fix a prime axis with $a=\log p$. Retain the indices $R=\{1\le k\le n:ka>2L-A\log L\}$ of the three-point test. Under the imported critical-line theorem, the test at width $w=T^{-1/2}$ is equivalent to a finite weighted second moment of the prime counting discrepancy.
+
+In the formulas below use angular frequency and put $J_T(s)=\int_0^T e^{ist}\,dt$. Let $F$ be the even cubic spline given for $r\ge0$ by $1-6r^2+6r^3$ on $[0,1/2]$, $2(1-r)^3$ on $[1/2,1]$, and zero for $r\ge1$. For $u>b>0$, define
+$$
+P_{T,b}(u)=
+\int_{e^{u-b}}^{e^{u+b}}
+\frac{F((\log x-u)/b)J_T(u-\log x)}{\sqrt{x}}\,d(\psi(x)-x),
+\qquad
+\psi(x)=\sum_{m\le x}\Lambda(m).
+$$
+The endpoint coefficients vanish. The atomic part is a finite sum over prime powers, and the continuous part is the same kernel integrated against $dx$.
+
+For $T^{-1/2}\le b\le1$ and $u\ge L$, the sharp zero sum obeys
+$$
+A_T(u)=-\frac{P_{T,b}(u)}{2\pi}+O(L/b).
+$$
+To see this, convolve $1_{(0,T]}$ with $\phi_b(t)=b\phi(bt)$, where $\phi(t)=3\operatorname{sinc}^4(t/4)/(8\pi)$. The angular transform of $\phi$ is $F$. Multiply the convolution by $e^{iut}$ to make the test function $h$. Its transform is $F((r-u)/b)J_T(u-r)$, a compactly supported $C^2$ function. The Weil formula therefore applies. The support is positive, so only the positive prime frequencies contribute. The pole at $-i/2$ gives exactly the $dx$ integral after $x=e^r$. The pole at $i/2$ is $O(e^{-(u-b)/2}L)$ by $|J_T(s)|\le\min(T,2/|s|)$.
+
+The archimedean integral is $O(L/u)$. Its slowly varying factor $\Re\psi_0(1/4+it/2)-\log\pi$, with $\psi_0$ the digamma function, is $O(\log(2+|t|))$ and its derivative is $O((1+|t|)^{-1})$. Multiplying it by the smoothed indicator gives total variation $O(L)$ by the decay of $\phi_b$ and the derivative formula $\phi_b(t)-\phi_b(t-T)$. Integration by parts gives the estimate. At each real ordinate the smoothing error is bounded by the sum of the two tails $O((1+b|t|)^{-3}+(1+b|t-T|)^{-3})$. The unit-interval zero count sums these tails to $O(L/b)$, including the full discrepancy at an ordinate equal to $T$. [Weil explicit formula](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) · [Sinc kernel and sharp counting](appendix-c.md)
+
+Define
+$$
+V_{w,b}=\frac{1}{4\pi^2 |R|N}
+\sum_{k\in R}\int_{-w}^w K_w(x)|P_{T,b}(ka+x)|^2\,dx,
+$$
+using the exact positive three-point kernel $K_w$. The weighted triangle inequality and $\int K_w=4\sinh^2w$ give
+$$
+\bigl|\sqrt{c_w}-\sqrt{V_{w,b}}\bigr|
+\ll \frac{wL}{b\sqrt N}.
+$$
+Its squared error divided by $wL/D$ is $O(wD/(b^2T))$. At $b=w=T^{-1/2}$ this tends to zero. Changing variables $x=z/\sqrt T$ in the positive kernel shows that $c_w=o(wL/D)$ at that width is equivalent to
+$$
+\sum_{k\in R}\int_{-1}^1(1-|z|)
+ |P_{T,T^{-1/2}}(ka+z/\sqrt T)|^2\,dz
+   =o(|R|N\sqrt T\,L/D).
+$$
+This inequality for the finite prime-power discrepancy remains open. Establishing it on one of the three axes suffices for the shrinking simultaneous-hit conclusion.
