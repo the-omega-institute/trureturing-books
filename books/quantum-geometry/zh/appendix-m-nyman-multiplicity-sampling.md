@@ -64,6 +64,24 @@ $$
 
 括号内第一项来自锚点的读数误差。$M=2$ 时，代入 $I_2=\pi/2$ 与 $\beta_1=1/z_1^2$，该常数等于 $8/(\pi z_1^2)$。这里固定重数上界 $M$ 与深度比例，并在原始系数读数上衡量误差。[误差放大的精确常数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto)
 
+**怎样选择深度比例。** 在一个锚点与 $M-1$ 个两两不同的正深度比例 $z_i\in(0,1]$ 所组成的取样方案中，放大率的最小首项常数是
+
+$$
+\frac{\binom{M}{\lfloor M/2\rfloor}}{I_M}\,2^{M-1}(1+\cos(\pi/M))^M.
+$$
+
+设 $a=\cos((M-1)\pi/M)$，唯一的最优正比例集合为
+
+$$
+\left\{\frac{\cos(j\pi/M)-a}{1-a}:0\le j\le M-2\right\}.
+$$
+
+例如 $M=3$ 时选 $2/3$ 与 $1$，取样正深度为 $2t/3$ 与 $t$。这里给定支撑上界 $M$，各原始读数使用同一个绝对误差上界，并在固定比例的方案中最小化 $t\downarrow0$ 的极限。有限 $t$ 的最优值以及比例随 $t$ 变化的情形需要另作估计。[最优锚定放大率](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification)
+
+取次数至多为 $M$ 且满足 $P'(0)=0$ 的多项式 $P$。在正节点插值 $(P(X)-P(0))/X^2$，读取 $X^{M-2}$ 的系数，得到 $[X^M]P=\sum_i\beta_i(P(z_i)-P(0))$。切比雪夫多项式 $P(X)=T_M(a+(1-a)X)$ 满足 $P'(0)=0$，在 $[0,1]$ 上取值于 $[-1,1]$，最高次系数为 $2^{M-1}(1-a)^M$。代入插值恒等式便给出放大因子的下界。取到等号要求每个正节点都满足 $|P(z_i)|=1$。这样的正节点恰有 $M-1$ 个，正是上面给出的集合。
+
+在该集合中按递增顺序编号，$P(z_i)$ 与 $\beta_i$ 的符号均为 $(-1)^{M-1-i}$。为核对锚点符号，取 $Q(X)=\prod_i(z_i-X)$。多项式 $Q(X)(Q(0)-Q'(0)X)$ 的一次项为零，在锚点取正值，在每个正节点都为零。由 $Q'(0)<0$，其最高次系数的符号为 $(-1)^{M-1}$。再用同一插值恒等式，得 $-\sum_i\beta_i$ 与 $P(0)$ 也同为此符号。因此所有项同时取到绝对值上界。[切比雪夫三角公式](https://dlmf.nist.gov/18.5.E1)
+
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 先按取样位置排序，读数随之同序排列。设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成

@@ -1513,6 +1513,19 @@
       "line": 308,
       "signature": "theorem fewer_samples_collision {M : ℕ} {S : Finset ℝ} (hS : S.card < M) : ∃ w v : Fin M → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_inverse_amplification",
+      "kind": "theorem",
+      "statement_id": "sha256:644f5bbf2b90e155470cf550f0a066e90d30c6d135776720da5ead60fc836838",
+      "line": 502,
+      "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.inverse_norm_tendsto",
