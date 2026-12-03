@@ -14,6 +14,21 @@ $$
 
 The maximum in the larger index occurs at $j=M$. The remaining index lies on either side of $\sqrt{2M^2+M}-M$, subject to the grid bounds. For $\varepsilon>0$, the error divided by $\varepsilon M$ tends to $6-4\sqrt2$. [Sharp grid fits and interpolation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291363765)
 
+## Calibrating the additive clock with three fixed gate addresses {#ou-native-prescribed-orthogonal-legs}
+
+§38.18 of *Geometric Intuition of Quantum Computing* assigns the address $30030$ to conjugation by $r=(1+i+j+k)/2$, $14$ to conjugation by $s=(1+i-j-k)/2$, and $910$ to conjugation by $sr=(1+i-j+k)/2$. The direct action therefore reaches the signed endpoint of the two-step action. `ARGUED` Every ordered pair $0<a,b<\pi/2$ occurs as the leg angles of an exact right corner for these addresses when the real unit preparation may vary.
+
+To see the full range, write the preparation as $Q=w+X$ and use coordinates $(k,i,j)$ for $X$. Set $D_1=1-\cos a$, $D_2=1-\cos b$. The conjugation axes for the three overlaps in the initial frame are $(1,1,1)/\sqrt3$, $(1,-1,-1)/\sqrt3$, and $(1,1,-1)/\sqrt3$. The second one is the axis of $r^{-1}sr$. Each overlap deficit is $3/2$ times the squared distance of $X$ from its axis. Put $X=(\ell,(m+z)/\sqrt2,(m-z)/\sqrt2)$ and set $p=-\sqrt{2/3}\ell+m/\sqrt3$, $q=\sqrt{2/3}\ell+m/\sqrt3$. The first two deficits are $3(p^2+z^2)/2$ and $3(q^2+z^2)/2$. Write $N=\|X\|^2$ and $D_3$ for the direct deficit. Then
+$$
+N=\frac98(p^2+q^2)+\frac34pq+z^2,\qquad
+D_3=\frac32\left[N-\left(\frac{\ell}{\sqrt3}+\sqrt{\frac23}z\right)^2\right].
+$$
+The right-angle condition is $E=D_1+D_2-D_3=D_1D_2$. At $z=0$ we have $E=-3pq/2$. Hold $p^2+z^2=2D_1/3$ and $q^2+z^2=2D_2/3$. Start with $p<0<q$ at $z=0$. Move $z$ down to $-\sqrt{2\min(D_1,D_2)/3}$, switch the smaller square root through zero, and return $z$ to zero. Keep the other square root on its initial branch, including in the equal-deficit case. Then $q-p\ge0$ throughout and $\ell z\le0$.
+
+Initially $E=\sqrt{D_1D_2}>D_1D_2$. The initial norm $N=3(D_1+D_2)/4-\sqrt{D_1D_2}/2$ is at most $\max(D_1,D_2)<1$. In fact, on dividing by the maximum, the bound follows from $3(1+h^2)/4-h/2\le1$ for $h=\sqrt{\min(D_1,D_2)/\max(D_1,D_2)}\in[0,1]$. If the path continues inside the unit ball, its final value is $E=-\sqrt{D_1D_2}$. If it first reaches $N=1$, the norm formula gives $1\le D_1+D_2-2z^2$, so $z^2<1/2$ and $\ell^2\le1$. Since $\ell z\le0$, the direct squared axial component is at most $1/3$. Then $D_3\ge1$ and $E\le D_1+D_2-1<D_1D_2$. Continuity gives the required corner at $N<1$. Use $w=\sqrt{1-N}$ to complete the preparation.
+
+Consequently, if one nonnegative scalar reading depends only on the arc angle across preparations and is exactly additive at every such corner, this fixed gate comparison supplies every pair of positive logarithmic lengths. Writing $x=-\log\cos a$ turns the relation into ordinary addition. The resulting scalar clock is $Kx$, where $K\ge0$. This follows because a nonnegative additive function on positive arguments is monotone and its rational multiples determine all real arguments. For zero-ordinate calibration one may take classical RH as an input and restrict $a,b$ to the actual Cayley angles. The full-range rigidity uses the real preparation family just constructed. Proper time and frame transport retain their own observables.
+
 ## The constant-speed clock on a finite band {#ou-clock-constant-speed-band}
 
 `ARGUED` At constant angular speed $v>0$, the elapsed time in logarithmic coordinate is $f(x)=\arccos(e^{-x})/v$. Its uniform composition defect on $x+y\le L$ is exactly $\varepsilon_L=2f(L/2)-f(L)$ by strict concavity. For this concave reading the pairwise fitting objective increases with the larger coordinate $y$, so its largest value uses $y=L$. The optimal slope is $K=f'(x_*)$, where $x_*$ uniquely solves $(L+x_*)f'(x_*)=f(x_*)+f(L)$. The residual takes opposite extremal values at $x_*$ and $L$.
