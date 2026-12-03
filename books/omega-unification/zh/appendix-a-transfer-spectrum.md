@@ -269,7 +269,7 @@ $$
 
 两端质量均为正时，下一档滞后给出 $x=w_0w_2$ 与 $y=w_1w_3$，即 $x+y=d_2$ 和 $4x+16y=Z^2e_2$。由 $r=y/d_3$、$s=x/d_3$ 得 $w_1=rw_0$、$w_2=sw_3$。再由 $(1+r)w_0+(1+s)w_3=1$ 和 $(1+2r)w_0+(8+4s)w_3=Z$ 解出两端权重。两组的平均重加权因子分别落在 $[1,2]$ 和 $[4,8]$，故两式独立。代入 $p$ 的读数可得 $r=2$、$s=1/2$、$w_0=1/9$、$w_3=4/9$，从而 $K_p(\pi)=-1/3$。[精确复算与有限谱恢复的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298974415)
 
-在同步的等长腰面路线中，若中点与到达时使用的滞后量在至少 $99\%$ 的试验中相同，即使容许指定的边缘漂移和读数误差，按先后次序取余弦差仍可辨别两路。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-waist-ordered-persistent-lag)
+在同步的等长腰面路线中，取两路在中点读数时的进度分别为 $5/12$ 与 $7/12$。若中点与到达时使用的滞后量在至少 $99\%$ 的试验中相同，即使容许指定的边缘漂移和读数误差，按先后次序取余弦差仍可辨别两路。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-waist-ordered-persistent-lag)
 
 在已知网格 $0,\ldots,n$ 上，设 $n\ge1$、$w_0w_n>0$，允许内点质量为零。取已知的 $\rho>1$，记 $Z=\sum_j\rho^jw_j$。对每个 $\ell>n/2$，分别从原分布 $w$ 与重加权分布 $\widetilde w_j=\rho^jw_j/Z$ 独立抽样两次，读取两种分布的精确滞后概率 $d_\ell,e_\ell$。最外层给出 $h=d_n=w_0w_n$ 和 $Z=\sqrt{\rho^nh/e_n}$。记 $a_i=w_i/w_0$、$b_i=w_{n-i}/w_n$，则 $a_0=b_0=1$。
 
