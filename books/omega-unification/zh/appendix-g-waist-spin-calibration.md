@@ -343,7 +343,7 @@ $$
 
 设原路线和镜像路线分别选正实钟值 $t>0$ 和 $v>0$，记 $S=t+v$、$D=t-v$。地址 $p$ 同读有两种方式，即 $4D\log p+\delta$ 或 $4S\log p+2a$ 是 $2\pi$ 的整数倍。取 $S=\pi/[2\log(3/2)]$、$a=-2S\log 2$、$D=-\delta/(4\log 5)$。地址 $2,3$ 满足和式，地址 $5$ 满足差式，故两个相差不到 $1$ 的正实钟值给出相同的三条记录。
 
-`CERT` 加入地址 $7$ 后，每种同读方式至多覆盖两个素数。和式有 $S>0$；差式若 $D=0$ 则因 $0<\delta<2\pi$ 无解。对非零对数系数，三处同读会给出三个素数对数的非零有理关系。若允许 $t=-v$ 且取 $a=0$，和式在全部地址同时成立。四处同读须由两处各满足一种方式。有理区间排除了 $|D|\le1000$ 时差式在任意两处同时成立。若以经典 RH 为输入，将钟值限于首两枚正零点的纵坐标，则地址 $2,3$ 已足够。纵坐标区间排除了两处各自的差式，也排除了两处同时满足和式。单个地址仍可通过选取共同原点造成同读。[首两枚正纵坐标](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [素数对数的有理线性无关性](lean:D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence) · [推导与独立区间核算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7363272291)
+`CERT` 加入地址 $7$ 后，每种同读方式至多覆盖两个素数。和式有 $S>0$；差式若 $D=0$ 则因 $0<\delta<2\pi$ 无解。对非零对数系数，三处同读会给出三个素数对数的非零有理关系。若允许 $t=-v$ 且取 $a=0$，和式在全部地址同时成立。四处同读须由两处各满足一种方式。有理区间排除了 $|D|\le1000$ 时差式在任意两处同时成立。临界线定理 [@thm-ou-ch03-imported-rh] 给出非平凡零点的实部为 $1/2$。若将钟值限于首两枚正零点的纵坐标，则地址 $2,3$ 已足够。纵坐标区间排除了两处各自的差式，也排除了两处同时满足和式。单个地址仍可通过选取共同原点造成同读。[首两枚正纵坐标](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [素数对数的有理线性无关性](lean:D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence) · [推导与独立区间核算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7363272291)
 
 ### 子午记忆份额相同时，边缘点击能否分辨路径？ {#ou-waist-marginal-click-gains}
 
@@ -485,7 +485,7 @@ $\sum_j\lambda_j[p_j^s q_j^{1-s}+(1-p_j)^s(1-q_j)^{1-s}]$
 
 两次曝光共用同一个相位时，也可以用读数的乘积辨认方向。取 $f(t)=\cos t+\cos 2t$，两次曝光共用实际零点相位 $t_i=\gamma_i\log x+\alpha$，其中安装偏角 $\alpha$ 未知。已知腰球参考角满足 $e^{i\eta}=(32039+6840i)/32761$。将参考曝光绕 $k$ 圈，读取 $f(t_i+k\eta)f(t_i+\theta)$。若权重之和为一并消去前四阶复相位矩，积化和差给出带标签的相关均值 $C_k(\theta)=[\cos(\theta-k\eta)+\cos(2\theta-2k\eta)]/2$，安装偏角在平均后消失。[配对曝光与有限相位校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330558984)
 
-ARGUED / CERT **素数通道擦除算例。** 把经典 RH 作为输入，写每个抽样零点为 $\rho=1/2+i\gamma$，按解析重数等权抽取正纵坐标。设共同相位原点 $U$ 在圆上服从哈尔分布，并与 $\gamma$ 独立。令 $P_p=\exp(4i\gamma\log p)$，令 $Z=\exp(4i\delta)$，其中 $\cos\delta=47959/48841$、$\sin\delta=9240/48841$。对路线 $j\in\{0,1\}$，保留带标签的六个通道
+ARGUED / CERT **素数通道擦除算例。** 由临界线定理 [@thm-ou-ch03-imported-rh]，每个抽样零点写作 $\rho=1/2+i\gamma$，按解析重数等权抽取正纵坐标。设共同相位原点 $U$ 在圆上服从哈尔分布，并与 $\gamma$ 独立。令 $P_p=\exp(4i\gamma\log p)$，令 $Z=\exp(4i\delta)$，其中 $\cos\delta=47959/48841$、$\sin\delta=9240/48841$。对路线 $j\in\{0,1\}$，保留带标签的六个通道
 
 $$
 UP_2Z^{-j},\quad UP_3Z^{-j},\quad UP_2^2,\quad UP_3^2,\quad UP_5,\quad UP_7。
