@@ -20,6 +20,18 @@ $$
 
 使用 Python 3.10 或更高版本，在书库根目录运行 `python3 books/omega-unification/replay/native-fixed-suffix-traces.py` 即可用整数重建 288 行读数。程序把含零号设置的其余六项分为两个三元组，对 39,711 个首组三元组逐一检验是否存在能区分全部算子的搭配。
 
+<a id="measurement-arc-seven-observer-selected-native-suffixes"></a>
+
+**观察者保留上一读数，再决定接上哪个卦门，最坏情况下能节省几次实验？** `MODEL` 采用[原生算子的后缀实迹表](#measurement-arc-eight-suffixes-distinguish-native-operators)。未知的 288 个算子之一在各次重制中保持固定。每次重新制备，接上一个选定后缀，读取一个精确整数。观察者只用已经读到的值来决定下一设置。设置数按完整的实迹实验计，每个实迹仍需要其基准输入。
+
+`ARGUED` 七次足够。第一步使用序号零。此后，对于每个后缀，把当前候选按其读数分组并将各组大小从大到小排列。只考虑能分出至少两组的后缀。选这列组大小字典序最小的后缀，平局取序号最小者。按实际读数保留对应组，直到候选唯一。
+
+`CERT` 运行[整数复算程序](https://github.com/the-omega-institute/trureturing-books/blob/fe7b0e3656d47d1b1798b0ed4b5d9af84d58e17b/books/omega-unification/replay/native-adaptive-suffix-traces.py)，可复核下列有限计数。 直接用前面的整数表执行，深度 $1,2,3,4,5,6,7$ 的叶子数依次为 $2,0,30,64,116,60,16$。这合计覆盖全部 288 个算子。在均匀先验下该策略的平均实验数是 $1400/288=175/36$。
+
+下界可用同一张表递推。以 $F(S,d)$ 表示在剩余 $d$ 次内能否区分候选集 $S$。单元素集为真，$d=0$ 且至少有两个候选时为假。其余情形，逐列检查是否存在某个后缀，使该列分成至少两个非空子集，且每个子集的 $F(\cdot,d-1)$ 都为真。每列至多七个整数值，可直接删去 $|S|>7^d$ 的状态。用候选行的位集记忆化即可复算。首列由符号翻转对称性可固定为零。
+
+`CERT` 运行[整数复算程序](https://github.com/the-omega-institute/trureturing-books/blob/fe7b0e3656d47d1b1798b0ed4b5d9af84d58e17b/books/omega-unification/replay/native-adaptive-suffix-traces.py)，可复核下列有限计数。 在此首列上，读数 $-4,-2,-1,0,1,2,4$ 的组大小为 $1,16,64,126,64,16,1$。给各组再用五次实验，其递推值依次为真、真、真、假、真、真、真。首读为零的分支已排除总深度六。因此观察者按读数选门的最优最坏成本为七次，比全部预设后缀少一次。
+
 <a id="measurement-arc-native-suffix-trace-error-distance"></a>
 
 **读错或漏掉几项，观察者还能唯一恢复输运算子？** `ARGUED` 在[固定后缀实验](#measurement-arc-eight-suffixes-distinguish-native-operators)中，对同一算子独立制备，依次读完全部 64 个后缀。把 288 行整数读数视作码字。两个码字的汉明距离是同一设置给出不同读数的项数。为复算，按前文分式生成所有行，对每个无序行对 $(a,b)$ 累加 $\sum_{j=0}^{63}\mathbf1_{a_j\ne b_j}$。在 $41\,328$ 个行对中最小距离为 $20$，有 $1\,152$ 对达到。一个可直接核查的最近对为 $T(1,-t),T(i,-t)$，其中 $t=(1+i+j+k)/2$。左侧因子在四种左三爻上不同，右侧因子在五种右三爻上非零，乘积有 $4\cdot5=20$ 项不同。
@@ -177,6 +189,14 @@ $$
 <a id="mirror-arc-eight-octant-clock-metric"></a>
 
 **静止钟和八组符号方向的钟率，能否确定任意分段匀速路线的固有时？** `MODEL` 在同一事件固定实验室坐标和空间轴的标尺。将《量子几何》§30.7 三个正交切割的八个符号用于速度标定：取 $v=s\epsilon$，其中 $\epsilon_i=\pm1$、$s>0$ 已知。另测静止钟。设局部固有时率平方来自洛伦兹度规，写为 $F(v)=(d\tau/dt)^2=A+2b\cdot v-v^\mathsf T C v$，其中 $A>0$、$C$ 对称正定。所有探测速率都取在类时域内，正的实测速率 $d\tau/dt$ 平方后给出 $F$。这个假设给出了钟的物理意义。[§30.7 八分球切割](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)
+
+::: {.theorem #thm-ou-octant-clock-kernel title="八方向平方钟率的不可见扰动" lean="D5/S3/Observer/Tomography/OctantClockKernel.octant_clock_kernel_and_two_axis_recovery"}
+在固定坐标中，设两个平方钟率之差为 $\Delta F(v)=a+2b\cdot v-v^{\mathsf T}Cv$，其中 $a\in\mathbb R$，$b\in\mathbb R^3$，$C$ 是实对称三阶矩阵。取 $s\ne0$。静止及八个速度 $v=s(\pm1,\pm1,\pm1)$ 处的读数全为零，当且仅当 $a=0$、$b=0$，且 $C$ 为迹零对角矩阵。在这九个读数之外再要求 $\Delta F(se_1)=\Delta F(se_2)=0$，当且仅当全部十个系数为零。
+:::
+
+::: proof
+静止读数给出 $a$。对八个角点的读数分别按单个符号及两个符号的乘积加权求和，可依次分离 $b$ 的三个分量和 $C$ 的三个非对角元。无权和确定迹。反过来，角点的三个坐标平方都等于 $s^2$，于是迹零对角扰动在每个角点都给出零。此时两条坐标轴的读数分别为 $-s^2 C_{11}$ 和 $-s^2 C_{22}$。由 $s\ne0$ 和迹零可知，两者同时为零恰好使整个对角线消失。完整证明由 Lean 内核检查。
+:::
 
 `ARGUED` 将八个 $F(s\epsilon)$ 作等权符号平均。常数项为 $A-s^2\operatorname{tr}C$；乘 $\epsilon_i$ 后的平均为 $2s b_i$；乘 $\epsilon_i\epsilon_j$（$i\ne j$）后的平均为 $-2s^2 C_{ij}$。乘三符号积后的平均为零，可作一致性检查。静止钟给出 $A$，故尚不可见的恰是对角、迹为零的二维扰动。再测 $v=s e_1,s e_2$ 便得到 $C_{ii}=(A+2s b_i-F(s e_i))/s^2$（$i=1,2$），第三项由迹确定。任一额外的固定速度只对这两个自由度给出一个线性条件；在空间矩阵 $C$ 正定的开集内仍可作小的非零扰动而保持全部已测读数。因此在两个额外选定的速度上测钟率，是恢复局部度规所需的最少补测。
 

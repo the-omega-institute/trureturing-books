@@ -142,6 +142,8 @@
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
     - [由正交路径复合读数标定时间](appendix-a-observed-clock-composition.md)
     - [三维钟的子午截面与正交路径读数](appendix-a-meridian-clock-tomography.md)
+      - [由子午路线恢复洛伦兹钟率](appendix-a-lorentz-clock-recovery.md)
+
       - [原生卦门生成的霍普夫轴能读出多少角曲率？](appendix-g-native-hopf-curvature.md)
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
     - [G.12.1 腰面自旋的素数壳标定与原生门读数](appendix-g-waist-spin-calibration.md)
