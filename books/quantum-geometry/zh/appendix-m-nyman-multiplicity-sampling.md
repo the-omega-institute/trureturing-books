@@ -95,7 +95,22 @@ $$
 $$
 重数二的权重所对应的绝对行和给出这个范数。对归一化读数作二次插值，代入 $I_2=\pi/2$ 与 $I_3=3\pi/8$，即可写出反演的三行。两个积分矩来自 $j\ge1$ 时的递推 $2jI_{j+1}=(2j-1)I_j$。[三点反演范数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.three_anchored_inverse_norm) · [柯西矩递推](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.moment_succ_recurrence)
 
-固定 $x/y$ 时，增大 $y$ 会严格降低上式。取 $y=1$ 后，上式以 $4/[x^2(1-x)]$ 为下界。这个下界把搜索范围缩到 $(0,1)$ 内的一个闭区间，连续性保证最小值能取得。放大率在 $x\le2/3$ 的可行区间严格下降，并在 $x=2/3$ 具有负导数。因此在给定范围的每个正尺度上，任何最优设计都满足 $y=1$ 与 $x>2/3$。最优首比例的具体值和唯一性仍待求解。[正尺度下的三点最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
+固定 $x/y$ 时，增大 $y$ 会严格降低上式。取 $y=1$ 后，上式以 $4/[x^2(1-x)]$ 为下界。这个下界把搜索范围缩到 $(0,1)$ 内的一个闭区间，连续性保证最小值能取得。放大率在 $x\le2/3$ 的可行区间严格下降，并在 $x=2/3$ 具有负导数。因此在给定范围的每个正尺度上，任何最优设计都满足 $y=1$ 与 $x>2/3$。[正尺度下的三点最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
+
+**最优设计的唯一性。** 取 $y=1$，记 $s=\sqrt{1-tx}$。从上式左侧的缩放放大率减去 $t^2/2$，再除以正数 $8-2t$，得到下式。
+$$
+\frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
++ \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
+$$
+在 $0<x<1$ 内，$x$、$1-x$ 和 $1-tx$ 都为正。这些仿射函数的负对数是凸的。式中的每个倒数乘积，都可写成这些负对数的非负加权和再取指数。指数函数单调递增且为凸函数，各项系数均非负，因此上式各项均为凸函数。$1/x^2$ 的二阶导数为 $6/x^4>0$，所以全式严格凸，哪怕在最后一项为零的 $t=1$ 也成立。既然最小值能取得，且每个最优设计都满足 $y=1$，就恰有一个最优有序比例对。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+
+**最优内比例怎样随尺度变化。** 记尺度 $t$ 下唯一最优设计的内比例为 $x_t$。若 $0<s<t\le1$，则 $x_s<x_t$。记 $y=1$ 时的归一化代价为 $F(t,x)=(1+\sqrt{1-tx})/[x^2(1-x)]-t/(4x)$。将根式差有理化，得到
+$$
+F(t,x)-F(s,x)
+=-(t-s)\left(\frac{1}{x(1-x)\bigl(\sqrt{1-sx}+\sqrt{1-tx}\bigr)}+\frac{1}{4x}\right).
+$$
+
+在 $2/3<x<1$ 内，令 $R=\sqrt{1-sx}+\sqrt{1-tx}$，则 $0<R\le2$ 且 $R'\le0$。由 $4(2x-1)>(1-x)^2R$ 可知括号内表达式的导数为正。因此代价差在包含两个最优内比例的区间严格递减。两组最优性不等式排除了 $x_s>x_t$。若两个比例相等，两条代价曲线的导数都须在该点为零，而代价差的导数严格为负。这个结论适用于三个原始读数共用绝对误差上界的设计问题，且包含端点 $t=1$。$x_t$ 的精确公式仍待确定。[最优内比例的严格单调性](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
 
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -144,6 +159,43 @@ L=\lim_{t\uparrow a}D_{\mathrm{tail}}(t)
 $$
 
 导数只在 $0<a<1$ 处取。其余固定节点可以包含深度一。若 $L<0$，则在 $0<t<a$ 有唯一奇异首点。若 $L\ge0$，则该区间上的系数严格为正。首点接近零时的正号来自 $t^2H(t)\to4$ 和首项分母中偶数个负节点差，而靠近 $a$ 时有 $D_{\mathrm{tail}}(t)\ge L+2(a-t)$。因此即使 $L=0$，也没有合法的奇异首点。两个节点重合只用于计算极限，奇异性判据适用于互异的取样点。 [固定尾部的符号判据](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth.confluent_fixed_tail) · [合流与 Newton 插值](https://dlmf.nist.gov/3.3.iv)
+
+**给定上部节点，允许多个下部节点变化。** 固定内点深度 $0<a<1$ 和有限节点集 $B\subset(a,1]$。令 $T$ 由 $k\ge1$ 个互异深度组成，均在 $(0,a)$ 内，并要求 $n=|B|+k$ 为偶数。记 $D(T)$ 为 $H$ 在 $B\cup\{a\}\cup T$ 上的插值多项式的 $n$ 次项系数。令 $P_B$ 为 $H$ 在 $B$ 上的插值多项式，$Q_B(x)=\prod_{b\in B}(x-b)$。局部商函数及其聚并值为
+
+$$
+g_B(x)=\frac{H(x)-P_B(x)}{Q_B(x)},\qquad C=\frac{g_B^{(k)}(a)}{k!}.
+$$
+
+$C$ 是 $D(T)$ 的下确界。每组合法节点都满足 $D(T)>C$，而对任意 $\varepsilon>0$ 都有合法节点使 $D(T)<C+\varepsilon$。因此存在奇异网格恰当且仅当 $C<0$。当 $C=0$ 时，可以使系数任意接近零，每组互异节点的系数仍严格为正。 [固定上部节点的判据](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanPrescribedUpperBlock.prescribed_upper_block)
+
+在 $\{a\}\cup T$ 上对 $g_B$ 插值，记所得多项式为 $R_T$。由插值唯一性，完整插值多项式为 $P_B+Q_B R_T$，而 $Q_B$ 首一，所以 $D(T)$ 是 $R_T$ 的 $k$ 次项系数。对多一个局部节点的网格使用同一分解并令节点聚并，奇阶差商上界给出 $g_B^{(k+1)}(x)/(k+1)!\le-2$，其中 $0<x\le a$。差商中值公式于是给出 $D(T)\ge C$。只把最浅节点向右挪动一小段会严格降低系数，因此原系数严格大于 $C$。若 $C<0$，把自由节点取在 $a$ 附近便得到负系数。保持其余节点固定，固定尾部判据给出一个使系数归零的首点。 [差商的积分表示](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf)
+
+导数仅在 $a$ 或更浅的内点计算，$B$ 可以包含深度一。$B=\varnothing$ 时 $g_B=H$，得到内部末深判据。$k=1$ 时，$g_B'(a)$ 是上面固定尾部极限 $L$ 的另一种写法，此时对固定尾部的唯一性仍由割线界给出。
+
+**奇异网格在阈值附近怎样聚拢。** 固定上部节点集 $B$ 和自由节点数 $k\ge1$，仍要求 $|B|+k$ 为偶数。设 $z\in(0,1)$ 在所有上部节点之下，且 $g_B^{(k)}(z)=0$。令 $a$ 从上方趋近 $z$，记 $h=a-z$。当 $h$ 足够小时，每个满足 $D(T)=0$ 的合法网格都有
+$$
+\left|\sum_{t\in T}(a-t)-(k+1)h\right|\le K h^2,
+$$
+其中 $K$ 和允许的 $h$ 范围只取决于 $B,k,z$。把 $(a-t)/h$ 降序排列，所有可能的极限向量恰好满足 $y_1\ge\cdots\ge y_k\ge0$ 且 $\sum_i y_i=k+1$。每个这样的向量都可由 $a$ 严格递减到 $z$ 的奇异网格实现为极限。每个有限网格的自由节点互异。并列与零坐标可在极限中出现。$B$ 仍可含深度一。 [奇异网格的聚拢速率与极限形状](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence)
+
+在局部节点集 $U=\{a\}\cup T$ 上，$x^{k+1}$ 的插值式是 $x^{k+1}-\prod_{u\in U}(x-u)$，其 $k$ 次项系数为 $\sum_{u\in U}u$。用这项恒等式比较局部商函数与多项式，导数界给出 $D(T)\ge C+2\sum_{t\in T}(a-t)$。于是奇异网格的每个自由节点都在 $z$ 的 $O(h)$ 邻域内。对该邻域的系数展开保留局部节点相对 $z$ 的偏移之和作为一阶项，余项统一为 $O(h^2)$。要逼近指定形状，先把它与总和同为 $k+1$ 的严格递减正向量混合，再同时缩放各距离。缩放因子从 $1/2$ 变到 $3/2$ 时，系数连续且两端异号，所以存在系数恰为零的网格。
+
+这也给出了距离总和的二阶项。沿用相同的固定上部节点和阈值，记
+$$
+S=\sum_{t\in T}(a-t),\quad q_t=\frac{a-t}{h},\quad
+c=\frac{g_B^{(k+1)}(z)}{(k+1)!},\quad d=\frac{g_B^{(k+2)}(z)}{(k+2)!}.
+$$
+奇阶差商界给出 $c\le-2$。当 $h>0$ 足够小，每个合法奇异网格满足
+$$
+\left|S-(k+1)h-\frac{d}{2c}\left(1+\sum_{t\in T}(1-q_t)^2\right)h^2\right|\le K_3 h^3,
+$$
+其中 $K_3$ 可对所有合法网格统一选取。沿奇异网格趋近 $z$，若降序排列的 $q_t$ 趋于 $y$，则 $(S-(k+1)h)/h^2$ 趋于 $\frac{d}{2c}(1+\sum_i(1-y_i)^2)$。上部节点仍可取深度一，极限形状仍可有并列或零坐标。若 $d=0$，所有形状的二阶项都为零。 [奇异网格的二阶修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanQuadraticCorrection.singular_grid_quadratic_correction)
+
+写 $A=\sum_{u\in U}(u-z)=(k+1)h-S$ 和 $Q=\sum_{u\in U}(u-z)^2$。在中心化节点上插值 $X^{k+2}$，从它减去 $(X+A)$ 乘首一节点多项式，得到 $k$ 次项系数 $(A^2+Q)/2$。对局部商与其 Taylor 多项式之差应用差商中值定理，得到 $D(T)=cA+d(A^2+Q)/2+O(h^3)$。此处界定的是归一化 $k$ 阶导数的 Taylor 余项，因而常数与节点间距无关。由 $D(T)=0$ 和 $A=O(h^2)$ 得到上式。
+
+**早阈值处的修正符号。** 沿用同一固定上部节点、$k\ge1$ 和合流阈值。若 $0<z\le 1/2$，则 $g_B^{(k+2)}(z)>0$。因此 $d/(2c)<0$，奇异网格的总距离 $S$ 在充分靠近阈值时小于 $(k+1)h$。对 $B=\{1,1-\varepsilon^2\}$，当 $0<\varepsilon\le1/2048$ 时，$g_B''$ 在 $(\varepsilon,1/2)$ 中有零点，所以上述区间确实能由含深度一的上部节点实现。 [早阈值符号](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.early_threshold_derivative_pos) · [含端点的上部节点族](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.endpoint_block_has_early_threshold)
+
+把核写成深度零处的有理极点项减去一个正积分，再把这两个部分分别作固定上部节点的插值。积分以 $1+u^2$ 为谱参数。若 $1\in B$，节点多项式产生的 $u^2$ 与积分密度中的同一因子约去。在 $g_B^{(k)}(z)=0$ 处，两部分除以 $k!$ 后正好相等。导数提高两阶并按新阶数归一时，积分的被积函数乘上 $(1+u^2-z)^{-2}\le z^{-2}$。极点部分在乘上 $z^{-2}$ 之外还增加严格正的一项。这个比较保留了同一个节点集与同一个阈值。取空上部节点集时，正偶阶阈值从右侧趋于 $1/2$，且下一偶阶导数在这些阈值处为负。因此任何更大的统一深度上界都包含二阶修正为正的例子。 [差商的预解核恒等式](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18) · [偶阶阈值的次序](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order) · [偶阶阈值的渐近式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 
