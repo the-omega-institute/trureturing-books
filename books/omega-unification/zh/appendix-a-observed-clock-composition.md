@@ -256,7 +256,7 @@ $$
 
 ## 能否按噪声水平选择复合段数？ {#ou-observed-clock-adapted-repeat-counts}
 
-`ARGUED`。保留倍增报告，并读取一个二幂基准段数 $m_0$ 与 $d$ 个额外整数段数 $m_i$。允许段数随误差上界 $\epsilon$ 选择。取段数与 $\epsilon^{-1}$ 同阶，可使最坏标定误差达到 $\Theta(\epsilon^{d/(d+1)})$，且界的常数不随段数增大。若要求额外段数均为素数，由[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)所得的切比雪夫误差界可知，段数与 $\epsilon^{-2}\log^4(1/\epsilon)$ 同阶也达到相同误差。
+`ARGUED`。保留倍增报告，并读取一个二幂基准段数 $m_0$ 与 $d$ 个额外整数段数 $m_i$。允许段数随误差上界 $\epsilon$ 选择。取段数与 $\epsilon^{-1}$ 同阶，可使最坏标定误差达到 $\Theta(\epsilon^{d/(d+1)})$，且界的常数不随段数增大。若要求额外段数均为素数，将[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)代入 [Schoenfeld 的切比雪夫误差估计](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)，可知段数与 $\epsilon^{-2}\log^4(1/\epsilon)$ 同阶也达到相同误差。
 
 令 $c_i=m_i/m_0\in(1,2)$。两个相容标定的过渡函数仍记为 $G$。对未到上界的时间 $t\le 1-3M\epsilon$，把两个段数的查询取在同一个原始点 $H_1^{-1}(t/m_i)$，可得
 $$
