@@ -94,9 +94,31 @@ K(v)=\int_0^1\frac{1-t^2}{1+v^2t^2}\,dt,\quad
 J(Y)=\frac{2(Y-1)}{(Y+p)(1+u^2)}.
 $$
 
-$J$ 从零增至二，且 $0<K<2/3$。$v$ 增加时 $K$ 递减。$v$ 递减时，从积分式得 $(\log K)'<-2v'/v\le1/(Y+p)$。在 $J\le2/3$ 的区段，$1/(1+u^2)\le(Y+p)/(3(Y-1))$，故 $(Y+p)(\log J)'=(p+1)/(Y-1)+2u^2/(1+u^2)\ge4/3+(p+1)/(3(Y-1))>1$。因此 $J/K$ 在 $J$ 达到 $2/3$ 之前严格递增并穿过一，此后始终大于一。对这两个标记端点，任何严格介于零和最大值之间的相位恰有两个尺度原像。输入经典 RH 时，指定尺度为 $R=1$。
+$J$ 从零增至二，且 $0<K<2/3$。$v$ 增加时 $K$ 递减。$v$ 递减时，从积分式得 $(\log K)'<-2v'/v\le1/(Y+p)$。在 $J\le2/3$ 的区段，$1/(1+u^2)\le(Y+p)/(3(Y-1))$，故 $(Y+p)(\log J)'=(p+1)/(Y-1)+2u^2/(1+u^2)\ge4/3+(p+1)/(3(Y-1))>1$。因此 $J/K$ 在 $J$ 达到 $2/3$ 之前严格递增并穿过一，此后始终大于一。对这两个标记端点，任何严格介于零和最大值之间的相位恰有两个尺度原像。对非平凡泽塔零点，[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出临界线位置，故尺度固定为 $R=1$。
 
 交点满足 $J'>K'$，且对应 $R_*>0$，因此 $\Phi_{RR}(R_*)<0$。若相位缺口为 $s=\Phi(R_*)-\Phi>0$，两支局部原像为 $R_* \pm \sqrt{2s/|\Phi_{RR}(R_*)|}+O(s)$。即使另有读数确定所在支，最大值附近的尺度反演也只有平方根分辨率。
+
+### 由 Cayley 角与霍普夫相位联合反演 {#ou-cayley-angle-anchored-phase-inverse}
+
+`ARGUED` 对 $\rho=\sigma+i\gamma$ 记 $z=(\rho-1)/\rho=Re^{i\alpha}$，其中 $0\le\sigma\le1$、$\gamma>0$。精确反演为 $\rho=1/(1-z)$。令 $D=1+R^2-2R\cos\alpha$，得 $\sigma=1/2+(1-R^2)/(2D)$、$\gamma=R\sin\alpha/D$。求导得 $\partial_R\rho=(\rho^2-\rho)/R$、$\partial_\alpha\rho=i(\rho^2-\rho)$。在 $R=1$ 处，$(R,\alpha)$ 的雅可比为对角阵，两项均为 $-(\gamma^2+1/4)$。固定单位尺度时，角变化精确保留实部。经典 RH 给出非平凡零点的单位尺度。
+
+在临界带扰动实验中令 $T\le\gamma\le2T$、$t=T/\gamma$、$a=1/2-\sigma$。在此带上一致有 $T^2(R-1)=at^2+O(T^{-2})$、$T\alpha=t+O(T^{-2})$。首式来自 $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$。第二式展开高处正支的 $\arctan(\gamma/(\sigma^2+\gamma^2-\sigma))$。固定接合点闭路的平面角后，校准相位 $T^2(\Phi_R-\Phi_1)/(\partial_R\Phi_1)$ 也有同一径向极限。故两个极限坐标为 $(at^2,t)$，其中 $a\in[-1/2,1/2]$、$t\in[1/2,1]$。
+
+设两项极限报告的绝对误差上限分别为 $\eta_x,\eta_t$，取 $\delta=2\eta_x$、$s_*=\min(1,1/2+2\eta_t)$。实部的锐最坏误差等于下列直径的一半。
+
+$$
+\mathcal D=
+\begin{cases}
+\dfrac12-\dfrac{1/8-\delta}{s_*^2},&0\le\delta\le1/8,\\[4pt]
+\min(1,4\delta),&\delta\ge1/8.
+\end{cases}
+$$
+
+取可行 $a$ 区间的中点便达到半直径。同一报告可由两组参数产生，当且仅当两个无噪声报告各分量之差至多为其误差上限的两倍。令角坐标满足 $t\le s$，由共同换号可设偏移 $a\ge b$。因 $t^2/s^2\le1$，最大间隔在 $a=1/2$、$b=\max(-1/2,((t^2/2)-\delta)/s^2)$ 达到。若 $\delta<1/8$，取 $s=\min(1,t+2\eta_t)$，再取 $t=1/2$，因为 $(t^2/2-\delta)/(t+2\eta_t)^2$ 单调不减，对 $s$ 截顶后仍然如此。若 $\delta\ge1/8$，分子 $\delta-t^2/2$ 为负时，间隔小于 $1/2$。其余取 $s=t$、$t=1/2$ 使间隔最大。两个坐标的一致收敛给出正归一化误差下同一极限半径。上界略增误差上限，下界使用严格较小的上限再取极限。
+
+若角误差为零，取共同的内部 $t$ 并固定角 $\alpha=t/T$。高度的正解为 $[1+\sqrt{1+4\tan^2\alpha\,\sigma(1-\sigma)}]/(2\tan\alpha)=T/t+O(T^{-1})$，从而得到精确同角的一对。若径向误差为零，解出一个实部偏移以精确匹配另一项的尺度。归一化尺度对偏移的正导数趋于 $t^2$，所以逼近极限最优值的内部点对只需 $O(T^{-2})$ 修正。两项都精确时由复反演确定参数。
+
+只知道精确径向读数时，有限高度的锐最坏误差为 $(\sqrt{16T^4+3T^2}-4T^2)/2$，趋于 $3/16$。对 $k=R^2-1>0$，等径纤维满足 $\sigma=(\sqrt{1+k-k^2\gamma^2}-1)/k$。完整高度带可行时，宽度随 $k$ 增大，因为被积函数 $k\gamma/\sqrt{1+k-k^2\gamma^2}$ 随 $k$ 增大。过边界 $k=1/(4T^2)$ 后，高端被 $\sigma=0$ 截断，宽度严格递减。边界处另一端满足 $\sigma^2+8T^2\sigma-3T^2=0$。临界带反射 $\sigma\mapsto1-\sigma$ 将 $R$ 变为 $1/R$，两支得到同一宽度。
 
 ### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock-details}
 
@@ -464,7 +486,7 @@ $s$ 的二阶项来自两对同轴腿，四阶项用到 $IJIJ=-1$。若相邻两
 
 对对数钟记 $R=t(2-3t)/(1-t)^2$。每个 $d$ 交替的路线都有五腿相对误差 $-R$。若 $d$ 出现连续 $++$，则有四腿相对误差小于 $-R$。因为 $0<R<1$，两种情况的钟差都大于 $\kappa\log(1+R)$。其余词含连续 $--$，对应相对误差 $+R$。取 $d=(-1,-1,-1,-1)$，归一化符号词为 $++--++$。三到六腿的差依次为 $at$、$t(2-3t)$、$at(2-5t)$ 和 $a^2t(2-5t)$。除以 $P$ 后都在 $[0,R]$ 内，达到第二个最小值。在余下的其他 $d$ 词里，总有三项 $+--$ 或 $--+$。该五腿子段的同轴二阶项合为 $2a^3t$，三项四阶乘积合为 $at^2$。相对误差 $t(2-t)/(1-t)^2$ 严格大于 $R$。故 $++--++$ 是对数钟唯一的归一化取等词。
 
-重叠误差最小值为 $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$。钟差最小值除以 $\kappa$ 为 $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$。以经典黎曼猜想为输入，对临界线正零点高度 $\gamma$ 取 $\alpha=2\arctan(1/(2\gamma))$，两种归一化误差的首项都是 $2/\gamma^2$。这里读的是水平升举在总空间中的重叠。太极 S 弧的恒速计时依照其指定的弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [太极 S 弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+重叠误差最小值为 $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$。钟差最小值除以 $\kappa$ 为 $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$。由经典 RH 确定零点的临界线位置，对正零点高度 $\gamma$ 取 $\alpha=2\arctan(1/(2\gamma))$，两种归一化误差的首项都是 $2/\gamma^2$。这里读的是水平升举在总空间中的重叠。太极 S 弧的恒速计时依照其指定的弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [太极 S 弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
 
 ### 登记坐标水平门能实现哪些急角直角连接？ {#ou-coordinate-native-horizontal-right-joins}
 
@@ -500,7 +522,7 @@ $$
 
 所列实数情形都可实现。记 $U_1=X_1R_1$、$U_2=X_1X_2R_2\bar X_1$。它们的标量是指定的有效标量，乘积标量把虚部内积确定为 $1/4$ 或 $-1/4$。具有所需标量的带号原生左旋子对可以取得这两个值。分别由两组虚部构造有向正交架，可用同一旋转对齐两对向量。取该旋转的单位四元数提升作为起点。等角时可取 $\tau=+1$、$\epsilon=\eta=-1$。
 
-各异角情形中的 $c$ 都是无理数，正号腿的重叠为 $c/(2-c)$。等角重叠为 $1/\sqrt2$。有理射影起点与有理正交门给出的重叠必为有理数，选择急角符号后也一样。以经典 RH 为条件，本书的第一个正零点高度大于 $14$，故每条实际 Cayley 腿的 $v_i<1/28$。这强制两个有效符号都为正，因而要求已被排除的 $\pi/4$。[素数窗口零点证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
+各异角情形中的 $c$ 都是无理数，正号腿的重叠为 $c/(2-c)$。等角重叠为 $1/\sqrt2$。有理射影起点与有理正交门给出的重叠必为有理数，选择急角符号后也一样。临界线定理 [@thm-ou-ch03-imported-rh] 给出实部 $1/2$，故正纵坐标对应的 Cayley 参数为 $v_i=1/(2\gamma_i)$。素数窗口证书应用同一定理标定前两个正纵坐标并确定其次序，给出 $\gamma_1>14$，故每条实际 Cayley 腿的 $v_i<1/28$。这强制两个有效符号都为正，因而要求已被排除的 $\pi/4$。[素数窗口零点证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
 ### 原生门词的短角障碍 {#ou-native-short-horizontal-affine}
 

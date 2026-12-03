@@ -22,6 +22,32 @@
 
 `ARGUED` 固定参考值 $\hat g=0$，按解析重数对截至 $T$ 的所有正零点纵标取平均。令 $x=\max(X,X^{-1})$，[钉版临界线声明](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $x^\rho/\sqrt x=e^{i\gamma\log x}$。由于分子、分母的素因子互不相同且各阶数为正，$x>1$ 且为非整数，故 $\Lambda(x)=0$。经典定频 Landau 公式给出 $\sum_{0<\gamma\le T}x^\rho=O_x(\log T)$。由 $N(T)\sim T\log T/(2\pi)$，除以 $\sqrt x N(T)$ 后取实部，得概率偏离 $75/512$ 的量为 $O_{x,F}(\epsilon/T)$。在补偿模型中，素数 $5$ 和 $13$ 的时钟仍参与门词，其在偏移密度中的阶数为零。改变这两个时钟的高度并平移各自独立均匀的偏移，可保持整个总相位分布。检验这两个时钟的同步性需要对它们的高度敏感的观测。 [K. Ford 与 A. Zaharescu，*On the distribution of imaginary parts of zeros of the Riemann zeta function*（2004 年预印本），式 (1.1) 和 (1.6)](https://arxiv.org/abs/math/0405459v2) · [高度平移论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7354520331)
 
+## 一跳正交与两跳正交何时一致？ {#ou-orbit-overlap-criterion}
+
+`MODEL` 固定单位四元数 $L,R$，从单位起始射线反复施加同一门 $F(x)=Lx\bar R$。设 $a=\operatorname{Re}L$、$b=\operatorname{Re}R$、$h_1=\langle x,Fx\rangle$、$h_2=\langle x,F^2x\rangle$。
+
+`ARGUED` 把观测整体向前平移一步，相邻内积保持不变，所以 $\langle Fx,F^2x\rangle=h_1$。起点与两跳端点的内积则为
+
+$$
+h_2=4ab\,h_1+1-2(a^2+b^2).
+$$
+
+`ARGUED` 用起始射线对左转子的虚部作共轭，得到 $h_1=ab+u\cdot v$，其中 $|u|=\sqrt{1-a^2}$、$|v|=\sqrt{1-b^2}$。改变起始射线便能取得点积的整个容许区间。冻结声明 `kappa_mul_mul` 保证两侧乘单位四元数时读数 $\kappa(p,q)=(1+\langle p,q\rangle)/2$ 不变，因而内积不变。冻结声明 `exists_unitary_mul_eq_mul` 保证实部相同的实单位四元数可由单位四元数共轭。[读数不变性](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul) · [读数定义](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel) · [单位共轭](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.exists_unitary_mul_eq_mul)
+
+`ARGUED` 存在首跳正交的射线当且仅当 $a^2+b^2\le1$。在首跳正交的射线上，两跳端点也正交当且仅当 $a^2+b^2=1/2$。对满足此式的门，内积绝对值的增益为 $4|ab|\le1$，且恰在 $|a|=|b|=1/2$ 时等于一。取 $x=1$ 为例，左转子 $i$ 与单位右转子的首跳内积为零，两跳端点内积却为 $-1$。若改用分别与 $(1,1,1,1)$、$(1,-1,1,-1)$ 成比例的单位转子，两个内积都为零。
+
+`CERT` 所引实验报告用 Lean 4.35.0 在新内核中重放四个整数四元数根及其传递闭包，共 236 个声明，公理数为零。四个根分别为 `adjacent` 与 `endpoint`（无除法恒等式）、`endpoint_zero_iff`（整数四元数 $x$ 非零且首跳内积为零）以及 `same_first_distinct_endpoints`（两个整数见证）。重放使用钉版 [`3c2b40898227cb21e1bb59aaa3060dec83c488d8`](https://github.com/the-omega-institute/trureturing/tree/3c2b40898227cb21e1bb59aaa3060dec83c488d8) 的 trureturing 严格库与宿主库。严格证明导入 `OmegaInit.Data.Int.Basic` 和 `OmegaMath.Algebra.Quaternion` 及其依赖，宿主运行器调用 `OmegaChecks.InitPort.StrictReplay`。[整数四元数证明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/OmegaOrbitOverlaps.lean) · [新内核重放程序](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/ReplayOrbitOverlaps.lean) · [重放结果与复现说明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/arbitrary-starting-ray-counts.md#when-does-a-second-orthogonality-test-add-information) · [重放结果报告](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
+
+`ARGUED` 已知具体的门后，能选出多接近正交的三元组？设 $m=ab$、$q=\sqrt{(1-a^2)(1-b^2)}$、$d=4ab$、$c=1-2(a^2+b^2)$。三对内积的绝对值取最大，再对起始射线取最小，所得为
+
+$$
+\delta=\max\left\{0,|m|-q,|dm+c|-|d|q,\frac{|c|}{1+|d|}\right\}.
+$$
+
+首跳内积的范围是 $[m-q,m+q]$。给定容差 $e$，首跳内积 $s$ 须在该区间内，同时满足 $|s|\le e$ 和 $|ds+c|\le e$。当 $d$ 非零时，这三个闭区间两两相交当且仅当它们有公共点；若 $d=0$，两跳端点内积为常数。
+
+`ARGUED` 对深度 $k$ 的 $64^k$ 个原生有序门址均匀抽样，等价于取六个服从乘积 Haar 测度的独立相位坐标的倍频余弦符号。记 $p_k=(1+2(-1/2)^k)/3$。单侧累积转子属于八个坐标单位或者 16 个半整数 Hurwitz 单位。从坐标单位出发，任何一个原生步都会到达半整数单位；从半整数单位出发，八个原生步中有四个给出坐标单位。于是坐标单位的概率满足 $p_{k+1}=(1-p_k)/2$，初值为 $p_0=1$。当两侧的半整数转子个数依次为二、一、零时，最优容差分别为 $0,1/2,1$。两侧独立，三类的概率便为 $(1-p_k)^2,2p_k(1-p_k),p_k^2$。深度为二时，4,096 个门址分别有 1,024、2,048、1,024 个属于这三类。容差为零的 1,024 个门址允许按每个门分别选取实起始射线。固定起始射线 $[1]$ 时，有 384 个门址给出两两正交。同一单侧概率也出现在[无向第一坐标轴回返计数](appendix-g-waist-spin-calibration.md#thm-ou-native-two-frame-order)中。深度趋于无穷时，三类的比例趋于 $4/9,4/9,1/9$。对每个固定深度，按解析重数均匀抽样 $0<\gamma\le T$ 的正 ζ 零点。临界线输入 [@thm-ou-ch03-imported-rh] 与[六素数门字定律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)给出高度极限 $T\to\infty$ 中相同的频率。[精确转移与容差证明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/arbitrary-starting-ray-counts.md#closest-achievable-orthogonal-triple-at-any-word-depth) · [原生转移证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/nearest-orthogonal-triple.py) · [六素数结果](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
+
 ## 从标量读数辨认首返拍 {#ou-finite-scalar-first-return}
 
 [有理单位探针的奇偶判据与 Pell 边界](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)说明怎样从一拍读数判断是否回整。若只读到前 $m$ 拍，能否提前辨认整个 $d$ 拍窗口的首返标签？从 $q_0=1$ 出发，允许半整中间态。第 $b$ 拍按 $p=2,3,5,7,11,13$ 的顺序读取 $\cos(2^{b-1}\gamma\log p)$ 的符号，零归正号，前三位和后三位分别选定左右三爻门。每条轨迹固定一个高度 $\gamma$。标签为窗口内首次到达整态的正拍号，若没有则记为 $>d$。
@@ -59,6 +85,48 @@ $$
 `ARGUED / CERT` 达到下界的制备是在载波上加偏移 $v$，相对于归一化 Haar 测度取密度 $1+\epsilon\cos(v_2+v_3-v_7-v_{11})$，其中 $0<\epsilon\le1$，下标为素数。各单坐标边缘均匀。将圆分成八段积分，单轴四个 Walsh 函数 $1,s_0,s_1,s_0s_1$ 对 $e^{i\theta}$ 的积分为 $0,a,0,b$，其中 $a=2/\pi$、$b=2(\sqrt2-1)/\pi$。对所选四轴，把能留下的乘积按其中 $s_0s_1$ 的个数分组，整数系数差 $W_k-W_1$ 的组内总和为 $0,0,256,0,0$。故固定载波 $\theta$ 时，以 $[k]$ 的事件概率减去 $[1]$ 的事件概率，得 $\epsilon D\cos(\theta_2+\theta_3-\theta_7-\theta_{11})$，其中 $D=256a^2b^2/4096=(\sqrt2-1)^2/\pi^4>0$。
 
 `MODEL / ARGUED` 令 $\theta_p=\gamma\log p$，一次试验内共用同一正零点纵标。取 $\omega=\log(77/6)$，在 $0<\gamma<T$ 上按解析重数和权重 $w_\gamma=(\gamma/T)^2(1-\gamma/T)^2$ 抽样，记 $\langle f\rangle=\sum w_\gamma f(\gamma)/Z_T$、$Z_T=\sum w_\gamma>0$。原始概率差为 $\epsilon D\langle\cos(\omega\gamma)\rangle$。另取随机符号，给定 $\gamma$ 时与门偏移独立，条件均值为 $\cos((\omega+\log2)\gamma)$。报告该符号与 $2Y_x-1$ 是否相同，所得一致概率差为 $\epsilon D\langle\cos(\gamma\log2)+\cos(\gamma\log(5929/18))\rangle/2$。应用所引的临界线定理，定频 Landau 公式与分部求和给出 $T\to\infty$ 时带标记的概率差 $-\epsilon D T\log2/(120\pi\sqrt2\,Z_T)+O(\epsilon D\log^2(3T)/Z_T)$。只有频率所对应的 $2$ 贡献素数幂主项，权函数在单位区间的积分为 $1/30$。`NUM` 取 $T=284,\epsilon=1$，目录内 128 个经舍入的纵标给出原始概率差 $0.00008357446$、带标记概率差 $-0.00016886290$。这些概率差对应于上述两种观察律。比较实际路线的用时，还需在路线上测量时钟。[冻结的 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Landau 和](appendix-c.md#尖截断的陆道和) · [纵标目录](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [推导与有限样本读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351701327)
+
+## 前 384 个零点纵标的时钟校准 {#ou-zero-clock-affine-calibration}
+
+`MODEL` 有限个零点能否给出**每条实起始射线**形成正交三元组的准确概率？在高度 $u$ 处读取 $\cos(ku\log p)$ 的符号，其中 $k=1,2$，$p=2,3,5,7,11,13$，余弦为零时取正号。把所得深度二的双侧门连续作用两次，检验起始射线及其两个像是否两两正交。参照概率取六个独立均匀相位，每个相位的两阶谐波一起读取。采样时从前 384 个正 ζ 零点纵标 $\gamma_i$ 中选出不同索引，赋予固定正权重，总和为一。共同钟差 $t$ 和相对钟速误差 $s$ 把输入改为 $(1+s)\gamma_i+t$。
+
+`CERT` 在有效门址上，两个累积旋子的实部绝对值均为 $1/2$。分别选择实部为 $+1/2$ 的提升。记两个旋子的虚部符号三元组为 $(S,T)$，并按 $(S,T)\sim(-S,-T)$ 识别，因为同时变号不改变任何立方顶点对的入射指标。所得 32 个有效旋子类各占 4,096 个参照门址中的 32 个。每类都有一条只检测该类的起始射线。第 384 个零点的门址为 3845，补齐最后一个缺类。只检测该类的射线 $[3,-2,-1,2]$ 在 384 次观察中恰命中一次，其参照概率为 $1/128$。因此能检出所有可行射线的最短连续前缀长度为 384。 `ARGUED` 精确采样必须给每个有效类 $1/128$ 的权重，其余 $3/4$ 分给无效索引。这至少需要 33 个正权节点，若所有权重相同，则至少需要 128 个不同节点。[支撑与整数见证](https://github.com/the-omega-institute/trureturing-experiments/blob/eee49e79efedeeece48f284d753d819db8a85c9b/experiments/ch39-omega-research/replay/native-axis-order/zero-clock-orthogonal-support.md)
+
+`ARGUED` 给定 $A,B\ge0$，要求所有 $|t|\le A$、$|s|\le B$ 都精确。可行域为闭多边形
+$$
+A+\gamma_{96}B\le \frac{749\pi}{4\log 13}-\gamma_{96},\qquad
+A+\gamma_{328}B\le \gamma_{328}-\frac{407\pi}{2\log 3}.
+$$
+仅有钟差时，截距为谱高度 $0.009502520866446398\ldots$。仅有钟速误差时，截距为百万分之 $30.58657748266\ldots$。一批固定的 33 个正权节点或 128 个等权节点能覆盖整个多边形，即使各节点的误差可以独立变化也能达到。
+
+为什么只需两条边界线？第 $i$ 个节点的最大高度位移为 $A+\gamma_iB$。 `CERT` 在各个顶点上，除第 96、328 个节点所代表的两类外，每个有效类均可选到同一个有严格余量的代表。正号平局约定使这两个特殊节点在临界切点上仍属原类。另有 273 个节点在整个多边形内始终保持无效，其中 227 个节点的十二个符号都保持严格余量，足以构造两种采样。 `ARGUED` 反过来，在名义设置下，只有第 96 个节点代表它所在的类。射线 $[1,2,2,-3]$ 只检测另一类，它只有第 328、359 个节点代表。若第二个不等式失效，因 359 的退出距离更短且纵标更高，两者的退出直线都穿过 $A,B>0$ 的共同误差矩形内部。各节点的纵标不同，因而切换直线的斜率不同。在一条退出直线上可取一点避开其余节点的有限个切点，两侧读数只差该节点的贡献，迫使它的权重为零。因此任一不等式失效，都将消去一个必需类在名义设置下的全部权重。在两条坐标轴上，区间算术可直接隔离相应的切换。[校准证明与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2b095dec9d782569cf0ce953fe44b5029989aeaa/experiments/ch39-omega-research/replay/native-axis-order/zero-clock-calibration.md) · [六个素数的零点门字频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+若允许从全部正纵标中选点，容许误差还能增大多少？当绝对钟差为零，各点相对钟速误差可独立变化时，容许半径构成半开区间
+$$
+0\le B<1-\frac{4461\pi}{4\gamma_{1036}\log11}
+=0.00007201492746583029\ldots .
+$$
+`CERT` 任一有效门址的十二个符号只要翻掉一个，都会转为无效门址。在任何高度，倍频 $\log13$ 时钟都有一个距离至多 $\pi/(4\log13)$ 的切点，因而超过 $4251.955$ 的所有纵标都无法在临界速率下保持有效类。Arb 核到第 3,800 个零点，已覆盖余下高度。整数射线 $[1,-3,2,-2]$ 只检测一个类，该类只有第 1,036 个零点达到临界余量。在它左侧的切点上，名义负位按约定取正。 `ARGUED` 因此在端点处，各节点独立的误差可以移走该类的全部名义代表，让其余节点保持名义设置。两种最小规模的采样都能从前 1,325 个零点中各选一批固定节点，适用于每个严格更小的半径。更短前缀若有名义精确采样，其上确界严格更小。[全部零点的区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9e89fdb82ed8fd388521c2cd2950547e809e8158/experiments/ch39-omega-research/replay/native-axis-order/unrestricted-zero-rate.py)
+
+`ARGUED` 允许各节点的加性钟差独立变化，并从全部正零点纵标中选点。误差半径的上确界为 $A_*=\pi/(4\log13)=0.3062041599818315\ldots$。对每个满足 $A<A_*$ 和 $A\ge0$ 的半径，都可选 33 个正权节点或 128 个等权节点。构造时让六个基频符号自由变化，倍频符号除素数二可任选外均取正。所得 128 个门址对每个有效类各取一次，另有 96 个无效门址。倍频符号为正时，相位可取零或 $\pi$ 为中心，角度裕量为 $\pi/4$。在素数二处，倍频符号为负时可取 $3\pi/8$ 或 $5\pi/8$ 为中心，裕量为 $\pi/8$。由 $\pi/(8\log2)>A_*$，每个中心都有一个开邻域，允许的高度位移在其中保持全部符号。定频 Landau 公式、临界线定理 [@thm-ou-ch03-imported-rh] 与 Weyl 判据保证各邻域内都有任意高的零点纵标。代表节点可随容许误差变化。
+
+素数 13 的倍频切点间距为 $2A_*$。单独移动某个正权有效节点时，它必须留在自己的有效类中。因此，在闭端点其纵标必须恰为 $k\pi/\log13$，且处于倍频正符号区间的中心。其余五个素数的两种谐波在整个位移区间内均不能有切点。32 个有效类各自都须有至少一个满足这些条件的 ζ 零点。这些条件也已足够。左侧基频符号取 $(-,+,+)$、倍频符号均取正时，仅靠左侧时钟就能在相位中心附近取得稳定的无效节点。
+
+::: {.problem #prob-ou-additive-endpoint-lattice-zeros title="加性端点的格点零点"}
+每个有效类是否都有满足所述格点高度与切点排除条件的正 ζ 零点，仍是开放问题。
+:::
+
+[证明与闭端点判据](https://github.com/the-omega-institute/trureturing-experiments/blob/46cdd607c97fb952e98416cdfd089d88c4b3f09c/experiments/ch39-omega-research/replay/native-axis-order/unrestricted-zero-offset.md) · [128 个相位盒的枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/46cdd607c97fb952e98416cdfd089d88c4b3f09c/experiments/ch39-omega-research/replay/native-axis-order/unrestricted-zero-offset.py)
+
+`CERT` 有限门址在切点处的变化有严格 OmegaMath 重放。单侧两拍的三元符号若有 $d$ 个坐标不同，其有序 Hamilton 乘积的实部分子为 $2d-2$。双侧门址的两个实部分子若绝对值均为二，翻转十二位中的任一位即使门址失效。三个整数射线 $[1,0,2,2]$、$[1,2,2,-3]$、$[1,-3,2,-2]$ 各自恰好检测一类允许同时反号的立方顶点对。对纯符号四元数 $S,T$，检测条件为 $\langle\bar x Sx,T\rangle+\langle x,x\rangle=0$。三类分别给出第 96 个、第 328 与 359 个、第 1,036 个零点所用的见证。钉定在 trureturing 提交 [`3c2b40898227cb21e1bb59aaa3060dec83c488d8`](https://github.com/the-omega-institute/trureturing/tree/3c2b40898227cb21e1bb59aaa3060dec83c488d8) 上，Lean 4.35.0 重放使用该提交的 strict 根 `$TRURETURING_DIR/.lake/build/omega-strict/lib/lean` 与 hosted 根 `$TRURETURING_DIR/.lake/build/lib/lean`。六个选定根为 `Omega.ActiveGateFlip.scalar_from_distance`、`Omega.ActiveGateFlip.flip_active_address`、`Omega.ActiveGateFlip.isolate_offset`、`Omega.ActiveGateFlip.isolate_prefix_rate`、`Omega.ActiveGateFlip.isolate_all_rate` 和 `Omega.ActiveGateFlip.count_first_signs`。严格内核导入 `OmegaActiveGateFlip` 及其经由 `OmegaInit.Data.Int.Basic`、`OmegaMath.Algebra.Quaternion` 的证明依赖。宿主驱动程序导入 `OmegaChecks.InitPort.StrictReplay` 执行检查。使用上述库运行钉定的驱动程序，在新内核中重放了全部六个根，共接受 153 个传递声明，公理数为零。输出列出了全部 14 个导入模块。[整数四元数证明](https://github.com/the-omega-institute/trureturing-experiments/blob/449f8d2bffb3d6bed674302293206ba0903c6f3e/experiments/ch39-omega-research/replay/native-axis-order/OmegaActiveGateFlip.lean) · [新内核重放](https://github.com/the-omega-institute/trureturing-experiments/blob/449f8d2bffb3d6bed674302293206ba0903c6f3e/experiments/ch39-omega-research/replay/native-axis-order/ReplayActiveGateFlip.lean)
+
+`ARGUED` 两条射线的正交频率相同，能否用小钟差将它们区分？取整数射线 $x_+=[1,0,2,2]$ 与 $x_-=[1,2,2,-3]$。若一个纵标的三元组在所有绝对值不超过 $A$ 的加性位移下均保持正交，就在该点记一次成功。设 $P_\pm(A)$ 为按解析重数计数的全部正零点中相应的极限频率。零误差时两者均为 $1/128$。对 $0\le A\le\pi/(8\log13)$，其精确差值为
+$$
+P_+(A)-P_-(A)=\frac{A^6}{\pi^6}\prod_{p\in\{2,3,5,7,11,13\}}\log p .
+$$
+两条曲线在零点的右导数直至五阶均相同。固定六个倍频符号后，六符号乘积相符的 16 个有效类恰好各出现一次。在素数 $p$ 处指定基频符号，把容许弧的两端按钟差内缩后，正、负倍频符号的质量分别为 $u_p=(1/4-A\log p/\pi)_+$ 与 $v_p=(1/4-2A\log p/\pi)_+$，其中 $(z)_+=\max(z,0)$。分别对两种符号乘积求和再相减，得到 $\prod_p(u_p-v_p)$。两条射线分别隔离 $x_+$ 的正六符号乘积类和 $x_-$ 的负六符号乘积类。区间内缩检验第一处符号切点，而这些盒子的有限并的边界具有哈尔测度零。均匀分布将相位盒体积之和转为零点纵标上的极限频率。Landau–Weyl 步骤使用钉定的 `D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope` 定理，并显式传入 RH 参数 `riemannHypothesis`，为每个固定非零频率提供所需的 $O_m(T)$ 截断估计。[冻结的截断估计](https://github.com/the-omega-institute/trureturing/blob/62fa73c32c7791f376b5f423df539f8b7d4fcae6/D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.lean#L572-L577) · [临界线输入](https://github.com/the-omega-institute/trureturing/blob/62fa73c32c7791f376b5f423df539f8b7d4fcae6/D5/S3/Zeros/GRH.lean#L18)。严格根 `count_first_signs` 验证了整数门的重数公式。[全部半径上的公式与证明](https://github.com/the-omega-institute/trureturing-experiments/blob/449f8d2bffb3d6bed674302293206ba0903c6f3e/experiments/ch39-omega-research/replay/native-axis-order/robust-parity-density.md)
+
+临界线输入 [@thm-ou-ch03-imported-rh] 控制真实零点上逐门字频率的渐近误差。在深度二，把这一致估计对接受给定起始射线的所有门址求和，便得到同样的正命中概率相对误差界。上面的有限前缀则可通过选择节点和权重给出精确的参照概率。[逐门字频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [零点采样与校准](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
 
 ## 偶数深度下，两个标架的四相位读数至少能相差多少？ {#ou-even-depth-matched-harmonic-bound}
 
