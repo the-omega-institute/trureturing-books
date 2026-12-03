@@ -105,7 +105,7 @@ $$
 
 The routes specify the order of the rotations. Comparing only stationary endpoint rates makes the itineraries equivalent. Calibrating a direction along each route gives a measurable difference at the same stations. This calculation uses a static metric and the specified spatial parallel transport. Timing a traveler also requires the speed history.
 
-## Recovering station clock rates from path-field gradients
+## Path-field probes and station clock-rate comparisons
 
 <a id="mirror-reunion-path-field-gradient"></a>
 
