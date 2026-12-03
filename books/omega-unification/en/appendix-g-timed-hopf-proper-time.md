@@ -10,7 +10,7 @@ $$
 d-uv=4(wy-xz)(wy+xz).
 $$
 
-On the chart $w=1$ before normalization, its zero branches are $y=xz$ and $y=-xz$, the respective products $(1+zk)(1+xi)$ and $(1+xi)(1+zk)$. They have the same scalar overlaps. The $i$-axis Hopf input of the first product depends only on $z$. In the left frame its chord from the report of the reverse product is $4|xz|/[\sqrt{1+x^2}(1+z^2)]$. The phase preparation at a positive zero under classical RH uses $z=-1/(2\gamma)$. The factor coordinates on the first torus are orthogonal with unit angular speeds.
+On the chart $w=1$ before normalization, its zero branches are $y=xz$ and $y=-xz$, the respective products $(1+zk)(1+xi)$ and $(1+xi)(1+zk)$. They have the same scalar overlaps. The $i$-axis Hopf input of the first product depends only on $z$. In the left frame its chord from the report of the reverse product is $4|xz|/[\sqrt{1+x^2}(1+z^2)]$. By [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), the phase preparation at a positive zero ordinate uses $z=-1/(2\gamma)$. The factor coordinates on the first torus are orthogonal with unit angular speeds.
 
 `ARGUED` The homogeneous zero branches are Clifford tori. Their two determinants are those of the unit Frobenius matrices with rows $(w,x),(z,y)$ and $(w,x),(-z,y)$. The nearest unit rank-one matrix has inner product equal to the top singular value. If $d_\pm$ are the angular distances to the two tori, then $|d-uv|=\sin(2d_+)\sin(2d_-)$. The distance to the union is at most $\frac12\arcsin\sqrt{|d-uv|}$, with equality at $wxyz=0$. For acute input legs the dominant singular vectors keep the nearer rank-one rectangle acute. A stationary projected leg is approached by nondegenerate acute rectangles on the same torus.
 
@@ -30,6 +30,20 @@ $$
 
 The speed is $v_0(1+\epsilon\eta')$. In the proper-time integral the first variation vanishes because $\int_0^1\eta'=0$. With the direct route's fractional clock fixed, the two reflected minimizers of the full position record can respond at first order. A bump equal to one near $t=0.2834364\ldots$ and supported away from the other contact times lowers one minimum by $0.6414260\ldots\,\epsilon+O(\epsilon^2)$ and leaves the other minimum at its original value. For a fixed perturbation shape with a nonzero first variation, the resulting difference between the minima therefore scales as the square root of the proper-time loss. [Clock perturbation, contact derivatives, and the sharp energy bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295828284)
 
+## Closed right squares with the same clock and different frame transport {#ou-closed-right-square-frame-holonomy}
+
+Take perpendicular imaginary quaternion axes $I,J$, an acute angle $\alpha$, and the round total-space arcs through $1,A,AB,B,1$, where $A=\cos\alpha+I\sin\alpha$ and $B=\cos\alpha+J\sin\alpha$. The neighboring overlaps are $c=\cos\alpha$ and the diagonal overlaps are $c^2$. Thus every join is right. The loop returns to its starting spinor and its selected log-overlap clock, the sum of the negative logarithms of the four positive leg overlaps, is $-4\log c$.
+
+Write tangent vectors in the left-translated body frame. Along a round leg of relative quaternion $r$, a tangent with initial body value $v$ reaches the body value $r^{-1/2}vr^{1/2}$. Along the geodesic the component parallel to the initial direction follows its tangent and the ambient perpendicular component stays constant. These two facts give the conjugation formula. For $P=A^{1/2}$ and $Q=B^{1/2}$, the product of the four principal leg roots in route order is
+
+$$
+P Q B^{-1} P^{-1} B Q^{-1}=P Q^{-1}P^{-1}Q .
+$$
+
+The returned frame is conjugated by the inverse of this commutator. Its scalar part is $1-2\sin^4(\alpha/2)$, so its action on the tangent frame is a rotation through $4\arcsin(\sin^2(\alpha/2))$. For the continuous spin lift $H$ of the transported frame, AXIOM-Ω's signed comparison with identity is $(1+\operatorname{Re}H)/2$, here $1-\sin^4(\alpha/2)$. Its deficit is of order $\alpha^4$, while the frame angle is of order $\alpha^2$.
+
+Compare $m$ copies of the same square with $m$ squares alternating between $J$ and $-J$. The incoming tangent of each square at the root is $\pm J$, and the outgoing tangent of the next is $I$, so the joins between squares are also right. Both routes have the same endpoint and clock. Changing $J$ to $-J$ negates the second-order generator of frame rotation, so every alternate pair has operator error $O(\alpha^3)$ from the identity. In the limit $\alpha\to0$ with $m\alpha^2\to\tau>0$, the identical squares give a rotation of angle $\tau$ modulo $2\pi$ around $IJ$, and the alternating squares give the identity. The limiting frames differ exactly when $\tau\notin2\pi\mathbb Z$. The common clock tends to $2\tau$.
+
 ## Proper time from a timed Hopf projection {#ou-native-timed-projection-proper-time}
 
 `MODEL` In the static product spacetime with metric $-dT^2+ds_{S^3}^2$, use the unit sphere and take a constant speed cap $v\in(0,1)$. Put $p(\alpha,\beta)=A e^{-k\alpha}e^{i\beta}$ with $A=(i+k)/\sqrt2$, and take $a,b\in(0,\arctan(1/28)]$. The two successive right corners join $(a,-b)$, $(a,b)$, $(-a,b)$ and $(-a,-b)$. The direct arc keeps $\beta=-b$. Traverse every moving arc at speed $v$ and give the direct route waits of $2b/v$ at both endpoints. Both routes then have the same signed endpoints and laboratory duration $(2a+4b)/v$. Their $i$-axis Hopf readings agree at every time because the projection depends only on $\alpha$.
@@ -38,7 +52,7 @@ The speed is $v_0(1+\epsilon\eta')$. In the proper-time integral the first varia
 
 The minimum proper time is $\sqrt{1-v^2}$ times laboratory duration. It uses $\dot\beta=\pm W$ with signs selected to give $D$. For the maximum use $\dot\beta=\operatorname{sgn}(D)\min(\lambda R,W)$, choosing $\lambda\in[0,v]$ to give the same increment. At the nonsaturated values, the derivatives of $\sqrt{R^2-\dot\beta^2}$ agree. At the saturated values the bound on $\dot\beta$ gives the same supporting-slope inequality, so integrating proves optimality. Interpolating between feasible phase velocities supplies all intermediate values. With unspecified winding, the allowed increment of smallest absolute value gives the largest proper time and all feasible windings have the same minimum.
 
-In the two-turn example the capacity is $4b<2\pi$ and only $D=0$ is feasible with the signed endpoints. The broken route and the direct route with waits attain the two endpoints of the proper-time interval. For a preparation at a positive zero ordinate $\gamma$ under classical RH, take $a=\arctan(1/(2\gamma))$. Selecting the initial right phase keeps the same critical-line Hopf projection. [Derivation and independent verification](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280756)
+In the two-turn example the capacity is $4b<2\pi$ and only $D=0$ is feasible with the signed endpoints. The broken route and the direct route with waits attain the two endpoints of the proper-time interval. For a preparation at a positive critical-line zero ordinate $\gamma$, take $a=\arctan(1/(2\gamma))$. Selecting the initial right phase keeps the same critical-line Hopf projection. [Derivation and independent verification](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280756)
 
 ### Stability of the largest compatible proper time {#ou-native-timed-projection-stability}
 

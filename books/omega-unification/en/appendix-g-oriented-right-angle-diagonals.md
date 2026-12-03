@@ -44,3 +44,45 @@ C_+-C_-=\tfrac{K_m''(0)}{60}\ell^6+O(\ell^8).
 $$
 
 If a radial clock is exactly additive for all sufficiently short equal-leg right joins in this fixed plane, continuous rotation makes the clock constant between the two diagonal lengths. The midpoint of this interval varies continuously with $\ell$ and tends to zero, so the clock is locally constant throughout a short distance interval and hence constant there. Additivity forces that constant to vanish.
+
+### Optimal sixth-order radial calibration near the waist {#ou-body-waist-sixth-order-radial}
+
+At the waist, work in one totally geodesic meridional–angular plane and write $K=K_m(0)$ and $H=K_m''(0)=16+12\sqrt2$. In the constant-curvature reference plane the clock $T_K(d)=-(2\alpha/K)\log\cos(\sqrt Kd)$ is exactly additive across short right joins. Let the legs have lengths $a,b$, with an oriented orthonormal frame rotated by $\theta$ from the meridional–angular axes. If $d,d_0$ are the actual and reference diagonal lengths, respectively, the Jacobi expansion and the energy comparison give
+　
+$$
+d^2-d_0^2=-\frac{Ha^2b^2}{60}Q_\theta+O((a+b)^8),
+\qquad
+Q_\theta=a^2\cos^2\theta+b^2\sin^2\theta-ab\cos\theta\sin\theta.
+$$
+　
+The normal-coordinate metric difference begins with $-H z_E^2|w\wedge z|^2/20$. The chord has $|w\wedge z|^2=a^2b^2$ and mean squared meridional coordinate $Q_\theta/3$. Both minimizing curves differ from the chord by $O((a+b)^3)$ in position and velocity. Comparing their energies controls the error uniformly in the frame and the leg ratio.
+
+For $T=T_K+\gamma d^6+O(d^8)$, the sixth-order term of the broken reading minus the direct reading is $a^2b^2[\alpha H Q_\theta/60-3\gamma(a^2+b^2)]$. The extreme values of $Q_\theta$ are the eigenvalues of the matrix with diagonal $(a^2,b^2)$ and off-diagonal $-ab/2$. Their midpoint is $(a^2+b^2)/2$. Thus the same coefficient $\gamma=\alpha H/360$ is optimal for every positive leg ratio. The worst absolute sixth-order term is
+
+$$
+\frac{\alpha H}{120}a^2b^2\sqrt{(a^2-b^2)^2+a^2b^2}.
+$$
+　
+At fixed total length $L=a+b$, the magnitude is largest when $ab/L^2=(5-\sqrt{19})/3$. Indeed, with $r=ab/L^2$ the factor to maximize is $r^2\sqrt{1-4r+r^2}$.
+　
+The calibration also admits an unknown comparison point within one leg length of the waist. Take equal legs $\ell$, a fixed finite $\rho\ge0$, and a signed meridional position $|u|\le\rho\ell$. Set $k=u/\ell$ and $q=\cos\theta-\sin\theta$. Keep the reference curvature fixed at $K$. Along a short normal ray with tangent $e$, the meridional coordinate at parameter $t$ is $u+t e_E+O_\rho(\ell^3)$. The curvature difference is therefore $(H/2)(u+t e_E)^2+O_\rho(\ell^4)$. The Jacobi integral replaces the metric difference above by
+　
+$$
+-H|w\wedge z|^2\left(\frac{u^2}{6}+\frac{u z_E}{6}+\frac{z_E^2}{20}\right)+O_\rho(\ell^6|w|^2).
+$$
+　
+The chord has mean $z_E=\ell q/2$ and mean $z_E^2=\ell^2(1+q^2)/6$. The broken reading minus the direct reading is therefore
+　
+$$
+\ell^6\left[\frac{\alpha H}{60}\left(\frac{1+q^2}{2}+5kq+10k^2\right)-6\gamma\right]+O_\rho(\ell^8).
+$$
+　
+On $|k|\le\rho$ and $|q|\le\sqrt2$, the maximum of the quadratic in parentheses is $m_+=3/2+5\sqrt2\rho+10\rho^2$. Its minimum is $m_-=1/2-5\rho^2/2$ for $\rho\le\sqrt2/5$, $m_-=3/2-5\sqrt2\rho+10\rho^2$ for $\sqrt2/5\le\rho\le\sqrt2/4$, and $m_-=1/4$ thereafter. This follows by minimizing over $q$ first, where for $k\ge0$ the minimizer is $-\min(5k,\sqrt2)$. The best uniform correction is $\gamma=\alpha H(m_++m_-)/720$. It gives the sharp worst coefficient $\alpha H(m_+-m_-)/120$.
+
+## Reflection parity and the projected clock at a waist join {#ou-projected-waist-join-parity}
+
+`ARGUED` On the unit sphere of Hopf reports, let the middle point $B=(p_B,0)$ lie on the waist. The disk reports retain the equatorial components $p_A,p_B,p_C$. Unit length fixes the magnitudes of the two hidden endpoint heights as $a=\sqrt{1-|p_A|^2}>0$ and $c=\sqrt{1-|p_C|^2}>0$. Write $u=p_A\cdot p_B$, $v=p_C\cdot p_B$, and $w_0=p_A\cdot p_C$. The full leg overlaps are always $u,v$, while the full endpoint overlap is $w=w_0\pm ac$, with the sign determined by whether the hidden endpoint heights have the same or opposite signs.
+
+For $u,v>0$, a lift with positive endpoint overlap makes the logarithmic clock $-\log$ additive exactly when $w=uv$. This is also the right-angle condition on the report sphere, since the tangent vectors $A-uB$ and $C-vB$ at $B$ have dot product $w-uv$. If $|uv-w_0|\ne ac$, the disk reports rule out an additive lift. If $|uv-w_0|=ac$, exactly one relative sign makes the clock additive. Reflecting both endpoints preserves that relative sign.
+
+Take $B=(1,0,0)$, $A=(49,10,10)/51$, and $C=(49,-10,10)/51$. Each leg has overlap $49/51$, while $w_0=(49^2-10^2)/51^2$ and $ac=10^2/51^2$. The endpoint overlap is therefore $2401/2601=uv$, and reflecting $C$ alone changes it to $2201/2601$ while preserving all three disk reports. For the reflected lift, the direct clock reading exceeds the sum of the two leg readings by exactly $\log(2401/2201)$. [Reflection parity criterion and rational example](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305083357)

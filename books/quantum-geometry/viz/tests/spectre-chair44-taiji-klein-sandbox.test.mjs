@@ -150,12 +150,12 @@ for (const [station, fraction] of ['0', '1/4', '1/2', '3/4', '1'].entries()) {
     && close(bench.mismatch.numeric, Math.PI / 8, quadratureTolerance)
     && bent.sigma === sigma && same(bent.exact, { station, sigma: fraction })
     && (bent.eject.lift > 0) === (sigma > 0) && (bent.eject.tilt > 0) === (sigma > 0)
-    && read.includes(sigma === 0 ? 'mirror miss = 0' : `mirror miss ≈ ${mismatch.toFixed(3)}`), read);
+    && read.includes(sigma === 0 ? 'ideal mirror profile area = 0' : `ideal mirror profile area ≈ ${mismatch.toFixed(3)}`), read);
 }
 const locked = await click('#lens');
-check('the unfolding lens shows that the mirrors lift out while the Spectres interlock',
-  locked.lens === 'unfolding' && locked.hud.sub.includes('mirror tiles are pushed out')
-  && locked.hud.sub.includes('Spectres of one hand still interlock'), locked.hud.sub);
+check('the unfolding lens distinguishes ideal same-hand matching from the spaced drawing',
+  locked.lens === 'unfolding' && locked.hud.sub.includes('the ideal mirror profiles differ and the ideal same-hand profiles match')
+  && locked.hud.sub.includes('The drawing lifts the mirror tiles and spaces the tiles apart.'), locked.hud.sub);
 await click('#lens');
 
 const matrix = [[7, 6], [1, 1]];
@@ -186,9 +186,43 @@ for (const [level, [spectres, mystics]] of counts.slice(0, 4).entries()) {
   check(`Mystic level ${level} has ${spectres} Spectres, ${mystics} Mystics and hand ${hand}`,
     mystic.level === level && same(mystic.counts, [spectres, mystics].map(String)) && mystic.tiles === tiles
     && same(bench.levels[level], { S: spectres, M: mystics, polys: tiles, hands: [hand] })
-    && hud.sub.includes(hand === -1 ? 'the level has flipped hand' : 'the level is back in its hand')
+    && hud.sub.includes(hand === -1 ? 'the magenta outline marks a level with negative root-relative frame' : 'the cyan outline marks a level with positive root-relative frame')
     && reading === `L = ${level} · (${spectres}, ${mystics}) · ${spectres + mystics} · ${pell[level]}`,
     JSON.stringify({ reading, hud: hud.sub, level: bench.levels[level] }));
+}
+
+// At fractional rail positions the old boundary remains while the next patch is drawn.
+for (const lang of ['zh', 'en']) {
+  await click(`[data-lang-set="${lang}"]`);
+  for (const v of [0, 0.25, 0.5, 1, 1.25, 1.5, 1.75, 2, 2.5, 3]) {
+    await lab.locator('#now').evaluate((rail, value) => {
+      rail.value = String(value);
+      rail.dispatchEvent(new Event('input', { bubbles: true }));
+    }, v);
+    await settle(lab);
+    const { mystic, lang: actualLang } = await state(lab);
+    const k = Math.floor(v);
+    const next = Math.ceil(v);
+    const [spectres, mystics] = counts[next];
+    const col = lang === 'zh' ? (k % 2 ? '品红' : '青色') : (k % 2 ? 'magenta' : 'cyan');
+    const sign = k % 2 ? '−1' : '+1';
+    const note = await readout('presetNote');
+    const fig = await lab.evaluate((t) => window.SPECTRE_KLEIN_DEBUG.noteAt(t).fig, v);
+    const stage = await lab.locator('#stage').textContent();
+    const expectedLevel = next === k ? `L = ${k}` : lang === 'zh' ? `组装第 ${next} 层` : `Assembling level ${next}`;
+    const expectedCounts = lang === 'zh' ? new RegExp(`${spectres} 块(?:青色)?幽灵`) : new RegExp(`\\b${spectres} (?:cyan )?Spectre${spectres === 1 ? '' : 's'}\\b`);
+    const expectedPairs = lang === 'zh' ? new RegExp(`${mystics} 对(?:紫色)?神秘砖`) : new RegExp(`\\b${mystics} (?:violet )?Mystic pair${mystics === 1 ? '' : 's'}\\b`);
+    check(`Mystic ${lang} at L = ${v} shows the completed outline and actual patch counts`,
+      actualLang === lang && mystic.k === k && mystic.level === next
+      && mystic.outline === [14, 46, 182, 758][k]
+      && mystic.tiles === spectres + 2 * mystics && same(mystic.counts, [spectres, mystics].map(String))
+      && note.includes(col) && note.includes(sign) && stage.includes(lang === 'zh' ? `相对根标架 · ${sign}` : `Relative to root frame · ${sign}`)
+      && fig[lang].includes(col) && fig[lang].includes(sign) && expectedCounts.test(fig[lang]) && expectedPairs.test(fig[lang])
+      && expectedCounts.test(note) && expectedPairs.test(note)
+      && (next === k || note.includes(lang === 'zh' ? `第 ${next} 层` : `Level ${next} is assembling`))
+      && (await readout('roInfl')).startsWith(`${expectedLevel} · (${spectres}, ${mystics}) · ${spectres + mystics} · ${pell[next]}`),
+      JSON.stringify({ v, note, fig, level: mystic.level, outline: mystic.outline, counts: mystic.counts }));
+  }
 }
 
 function grid(dimension, width) {
@@ -211,6 +245,7 @@ const dimensions = [2, 3, 4].map((d) => {
 });
 const { chair: cubes, unitBox, doubled, panels } = dimensions[1];
 const inPocket = unitBox.filter((cell) => cell.every((x) => x === 1));
+const hasOffset = ({ offset }) => offset.some((component) => component !== 0);
 const { chair } = await click('[data-lam="4"]');
 const outer = chair.pieces.filter((piece) => piece.kind === 'outer');
 const centre = chair.pieces.filter((piece) => piece.kind === 'centre');
@@ -220,16 +255,30 @@ check('seven outer chairs and the central chair cover the doubled chair once per
   cubes.length === 7 && inPocket.length === 1 && cubes.length + inPocket.length === 8 && panels === 24
   && chair.lambda === 1 && chair.mode === 'homochiral' && chair.seated === unitBox.length
   && outer.length === cubes.length && centre.length === 1 && same(cellKeys(centre[0].cubes), cellKeys(pockets))
-  && chair.pieces.every((piece) => piece.cubes.length === cubes.length && nearVector(piece.offset, [0, 0, 0]))
+  && chair.pieces.every((piece) => piece.cubes.length === cubes.length && !hasOffset(piece))
   && same(cellKeys(chair.pieces.flatMap((piece) => piece.cubes)), cellKeys(doubled))
-  && (await readout('roChair')) === `λ = 1 · 7 + 1 = 8 · 8 × 7 = ${doubled.length} · ${panels}`);
+  && (await readout('roChair')) === `λ = 1 · 7 + 1 = 8 · 8 × 7 = ${doubled.length} · ${panels}`
+  && (await readout('roKey')).includes('8/8 seated'));
 const mirror = await click('[data-mode="mirror"]');
-const displaced = mirror.chair.pieces.filter((piece) => !nearVector(piece.offset, [0, 0, 0]));
+const displaced = mirror.chair.pieces.filter(hasOffset);
 check('the mirror defect leaves one outer chair off its seat at full assembly',
   mirror.chair.mode === 'mirror' && mirror.chair.lambda === 1 && mirror.chair.seated === unitBox.length - 1
   && displaced.length === 1 && displaced[0].kind === 'outer'
   && dot(displaced[0].offset, displaced[0].o.map((x) => 2 * x - 1)) > 0
   && (await readout('roKey')).includes('7/8 seated') && mirror.hud.sub.includes('mirror chair'), mirror.hud.sub);
+
+// The slider's step rounds this position to 4; the debug rail entry preserves it.
+const nearEndRail = 3.99999999;
+for (const mode of ['homochiral', 'mirror']) {
+  await click(`[data-mode="${mode}"]`);
+  const { t, chair: nearEnd } = await lab.evaluate((v) => window.SPECTRE_KLEIN_DEBUG.setRail(v), nearEndRail);
+  check(`the ${mode} chair keeps every carrier offset just before full assembly`,
+    t === nearEndRail && nearEnd.lambda === nearEndRail / 4 && nearEnd.mode === mode
+    && nearEnd.seated === 0 && nearEnd.pieces.length === unitBox.length
+    && nearEnd.pieces.every((piece) => piece.offset.every(Number.isFinite) && hasOffset(piece))
+    && (await readout('roKey')).includes('0/8 seated'),
+    JSON.stringify({ t, seated: nearEnd.seated, offsets: nearEnd.pieces.map((piece) => piece.offset) }));
+}
 
 // At the throat the u tangent is azimuthal. The v tangent has radial and vertical
 // components cos(u/2) and sin(u/2) + 2cos(u/2), so their cross product gives this normal.
@@ -262,11 +311,60 @@ for (const laps of [1, 2]) {
     && reading === `θ = ${degrees}° · ${sign === -1 ? '−1' : '+1'} · ${visible.join(' + ')}`, reading);
 }
 const untwisted = await click('[data-fold="untwisted"]');
-check('the untwisted torus places the same marks in a periodic grid at one height',
+check('the comparison grid draws the same marks at one height',
   untwisted.solenoid.fold === 'untwisted' && untwisted.solenoid.phase === 720
   && same(untwisted.solenoid.shown, shells)
-  && untwisted.hud.sub.includes(`${marks} marks fall back onto a periodic grid`)
-  && untwisted.hud.sub.includes('Δτ = 0'), untwisted.hud.sub);
+  && untwisted.hud.sub.includes(`${marks} violet marks are drawn on a square grid at one height.`), untwisted.hud.sub);
+
+const stageLabels = () => lab.locator('#stage .tag:not([hidden])').allTextContents();
+const legendText = (colour) => lab.locator(`#legend span:has(.sw.${colour})`).textContent();
+for (const lang of ['zh', 'en']) {
+  await click(`[data-lang-set="${lang}"]`);
+  const zh = lang === 'zh';
+  const even = zh ? '偶数层' : 'even shells';
+  const odd = zh ? '奇数层' : 'odd shells';
+  const grid = zh ? '同高方格标记' : 'grid marks';
+  await click('[data-fold="twisted"]');
+  await click('[data-phase="0"]');
+  const startLabels = await stageLabels();
+  const startNote = await readout('presetNote');
+  await click('[data-phase="4"]');
+  const endLabels = await stageLabels();
+  const shellLegend = [(await legendText('cy')).includes(even), (await legendText('mg')).includes(odd), (await legendText('vi')).includes(grid)];
+  await click('[data-fold="untwisted"]');
+  const gridLegend = [(await legendText('cy')).includes(even), (await legendText('mg')).includes(odd), (await legendText('vi')).includes(grid)];
+  check(`the ${lang} shell labels and legend follow the phase and selected layout`,
+    startLabels.includes('1') && !startLabels.some((label) => label.includes('496'))
+    && startNote.includes(zh ? '一个青色标记' : 'one cyan mark')
+    && endLabels.includes(shells.join(' + ')) && same(shellLegend, [true, true, false])
+    && same(gridLegend, [false, false, true]), JSON.stringify({ startLabels, endLabels, startNote, shellLegend, gridLegend }));
+
+  const outerLegend = zh ? '外椅' : 'outer chairs';
+  const outerTag = zh ? '外椅' : 'outer';
+  const magentaLegend = lab.locator('#legend span:has(.sw.mg)');
+  await click('[data-lam="4"]');
+  await click('[data-mode="homochiral"]');
+  check(`the ${lang} homochiral assembly labels seven cyan outer chairs`,
+    (await legendText('cy')) === `${outerLegend} · 7`
+    && (await stageLabels()).includes(`${outerTag} · 7`)
+    && (await magentaLegend.count()) === 0);
+  await click('[data-mode="mirror"]');
+  check(`the ${lang} mirror assembly labels six cyan outer chairs and one magenta chair`,
+    (await legendText('cy')) === `${outerLegend} · 6`
+    && (await stageLabels()).includes(`${outerTag} · 6`)
+    && (await legendText('mg')) === (zh ? '镜像椅 · 1' : 'mirror chair · 1')
+    && (await stageLabels()).includes(zh ? '镜像椅' : 'mirror chair'));
+
+  const { hud } = await click('[data-dim="0"]');
+  const spectre = zh ? '幽灵砖' : 'Spectre';
+  const tag = `d = 2 · ${spectre} 7 + 1 = 8`;
+  const { fig } = await lab.evaluate(() => window.SPECTRE_KLEIN_DEBUG.noteAt(0));
+  const chairCounts = await readout('roAudit');
+  check(`the ${lang} pedestal identifies the Spectre and the separate readout counts undecorated chairs`,
+    (await stageLabels()).includes(tag) && hud.big.includes(tag)
+    && fig[lang].includes(tag) && chairCounts === 'd = 2 · 3 + 1 · 7 + 1 · 15 + 1'
+    && hud.sub.includes(zh ? '7 + 1 = 8 个超砖单元' : '7 + 1 = 8 metatiles'), JSON.stringify({ hud, fig, chairCounts }));
+}
 
 for (const [station, { d, chair: cells, unitBox: box, doubled: target, panels: faces, outside }] of dimensions.entries()) {
   const { audit } = await click(`[data-dim="${station}"]`);

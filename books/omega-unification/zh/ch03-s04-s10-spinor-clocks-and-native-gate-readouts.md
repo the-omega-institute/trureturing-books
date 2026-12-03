@@ -42,14 +42,13 @@ $$
 
 `ARGUED` 在给读数类套用拼接估计前，先要确认类本身能相乘。[原生 Hopf 纤维的算术比较](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)用带符号有理单位旋子群 $G$、三个坐标圆 $T_i,T_j,T_k$ 及其生成群 $K$，给出被全部原生双侧门保持的等价关系 $x\sim y\iff x^{-1}y\in K$。这是一种门作用下的商。若还要求 AXIOM-Ω 迁移 $[x,y,z]=xy^{-1}z$ 在类上与代表元无关，则必须且只须 $K\triangleleft G$。充分性来自商群运算；必要性来自取中槽为 $1$ 恢复乘法，再把 $n\sim1$ 左乘 $g$、右乘 $g^{-1}$，得到 $gng^{-1}\sim1$。这正是[《OMEGA MATH》§1.3“把整行相同的点合成一类”的正规性判据](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-math/zh/ch01-axiom-omega-and-cic.md?plain=1#L310)。
 
-在此不受分母限制的 $G$ 中，$K$ 并不正规。坐标圆的本原方程 $A^2+B^2=C^2$ 模 $3$ 表明每个生成元的坐标分母都与 $3$ 互素。该性质在四元数乘法下保持，所以所有 $K$ 元素均如此。取
+在此不受分母限制的 $G$ 中，$K$ 并不正规。坐标圆的本原方程 $A^2+B^2=C^2$ 模 $3$ 表明每个生成元的坐标分母都与 $3$ 互素。该性质在四元数乘法下保持，所以所有 $K$ 元素均如此。取 $r=(1+2i+2j)/3$，$N(r)=1$，且 $r^{-1}ir=(i+8j+4k)/9\notin K$。由于 $i\in K$，有 $1\sim i$，但 $[1,1,r]=r$ 与 $[i,1,r]=ir$ 不等价：其相对旋子正是上式。因此把一个输入换成等价代表元，就改变了输出类。有序缝合不能修复这个代数歧义；在这样的类上，连待比较的乘积都尚未定义。具有恰好这些整行类、又在全部左右平移下不变的保真度也不存在，否则上述正规性判据会迫使 $K$ 正规。 在全部三元替换下仍可保留的等价恰为同时辨认一对中心符号。 [正规核的两个旋转检验](appendix-a-rational-arc-clock-classification.md#ou-rational-coordinate-circle-normal-core)
 
-$$
-r=(1+2i+2j)/3,\qquad N(r)=1,\qquad
-r^{-1}ir=(i+8j+4k)/9\notin K.
-$$
+`MODEL` 取正交直线 $j,k$ 为两条等时腰球路线迁移后的方向。下引素数窗口证书应用临界线定理 [@thm-ou-ch03-imported-rh] 标定前两个正零点纵坐标的区间并确定其次序。模型取这两个纵坐标为时钟设置，对任一路线施加同一平面转角 $\gamma\log3$。在每个纵坐标重复制备，保留四次共轭作用 $1,g,jg,ajg$ 的标签，其中 $a=e^{i\pi/3}$，$g\in\{1,a,a^2,j,aj,a^2j\}$ 表示按中心符号取商后的共轭作用。以第一读头为基准，偏角 $\alpha=0,\pi/8$ 的两个读头给出 $F_\alpha(\phi)=1/2+|\sin(2(\phi-\alpha))|/2$，由此解出探测坐标中的相位 $4\phi\bmod2\pi$。两条正交直线在每次曝光的读数都相同。每种候选拟合可为每轮试验另选一个安装偏角，同轮四次曝光共用。每次曝光解出的相位允许至多 $\varepsilon$ 圈的圆周误差。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [前两个正零点纵坐标的包络](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
-由于 $i\in K$，有 $1\sim i$，但 $[1,1,r]=r$ 与 $[i,1,r]=ir$ 不等价：其相对旋子正是上式。因此把一个输入换成等价代表元，就改变了输出类。有序缝合不能修复这个代数歧义；在这样的类上，连待比较的乘积都尚未定义。具有恰好这些整行类、又在全部左右平移下不变的保真度也不存在，否则上述正规性判据会迫使 $K$ 正规。
+`ARGUED` 定下试验配对和相对定向后，把四个相位差放到单位圆周上。两份拟合可以共报，当且仅当四个相位差落在一段长度至多 $4\varepsilon$ 的弧内。用相对安装偏角把弧居中，再逐项取中点即可。记 $\theta_i=4\gamma_i\log3/\pi\bmod1$。比较 $1$ 与 $a^2j$ 时，交换第二种拟合的两轮，两轮都保持正相对定向。减去理想基准相位差后，两组相位差可以分别写成 $(0,\theta_2-2/3,2/3-\theta_1,2/3-\theta_1)$ 与 $(0,\theta_1-2/3,2/3-\theta_2,2/3-\theta_2)$。两组都落在长为 $2/3-\theta_2$ 的弧内。
+
+`CERT` 擦去零点标签时，无论两轮共用定向符号还是各自选符号，首次共报都发生在 $(2/3-\theta_2)/4\approx0.06527722$ 圈。保留标签后，各轮独立选符号的阈值升至 $1/12$ 圈，共用一个符号时升至 $(\theta_1-1/3)/4\approx0.10956807$ 圈。误差为 $0.07$ 圈时，上述交换拟合可以共报，保留标签仍能辨认全部六种迁移。擦去标签后首次共报的三对是 $\{1,a^2j\}$、$\{a,j\}$、$\{a^2,aj\}$。输入 $1$ 和 $a^2j$ 同类，但 $[1,1,a]=a$ 与 $[a^2j,1,a]=aj$ 分属两类。[精确相位界与三元迁移计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365911172)
 
 这项反例的载体边界是实质性的。换成实单位旋子载体 $G_{\mathbb R}$ 及其由三个实坐标圆生成的 $K_{\mathbb R}$ 后，欧拉分解给出 $K_{\mathbb R}=G_{\mathbb R}$，只剩一类，无法保留法则 III 的非交换性。在分母与 $3$ 互素的有理子群上，[模 $3^n$ 三类商](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)来自包含 $K$ 的正规核 $\rho_1^{-1}(A_3)$，能够三元拼接；它不声称原来的 $K$ 正规。在任意非零有理四元数的射影群上，[约化范数特征 $\chi_3$](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L186)则给出二元商。这两个有限商都是阿贝尔的，都丢失了非交换输运所需的信息。RH 及其零点选门分布不改变这几项确定性代数事实；将谱平滑与极小圆弧输运视作同一可复合观测，还须给出保留足够信息的映射及其制备、误差假设。
 
@@ -721,7 +720,7 @@ $$
 \tau\ge\frac{k\log2-\log(2+(1+2R/A)^2)}{2(A+2R)}.
 $$
 
-由临界线单零点所占的正比例及黎曼–冯·曼戈尔特计数公式，固定 $A$ 时，精确匹配高度 $T$ 以内的全部纵标要求 $\tau$ 至少按 $\log T$ 的量级增长。对于更简单的 $m$ 个互异固定时延平面，若各平面的相干制备权重为 $p_j$，在书中所用的临界线前提下，带高度截断的 Landau 估计给出每个固定非零频率的相位和界 $O_\lambda(T)$，其中包括素数幂共振。除以量级为 $T\log T$ 的计重数正纵标总数，便得平均有符号超额的极限为 $\sum_j p_j^2\ge1/m$。每个非平凡特征标的均值都趋于零，因此相位向量在时延环面相应单参数子群的闭包上等分布。单位元邻域具有正测度，绝对误差的上极限因而为一。[已有的时钟分割论证](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/zh/ch03-s04-s02-four-leg-orthogonal-routes.md#L187) · [单零点密度，定理 1.1](https://arxiv.org/pdf/1002.4127) · [固定频率估计](appendix-c.md#尖截断的陆道和)
+由临界线单零点所占的正比例及黎曼–冯·曼戈尔特计数公式，固定 $A$ 时，精确匹配高度 $T$ 以内的全部纵标要求 $\tau$ 至少按 $\log T$ 的量级增长。对于更简单的 $m$ 个互异固定时延平面，若各平面的相干制备权重为 $p_j$，结合[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)与带高度截断的 Landau 估计，可以给出每个固定非零频率的相位和界 $O_\lambda(T)$，其中包括素数幂共振。除以量级为 $T\log T$ 的计重数正纵标总数，便得平均有符号超额的极限为 $\sum_j p_j^2\ge1/m$。每个非平凡特征标的均值都趋于零，因此相位向量在时延环面相应单参数子群的闭包上等分布。单位元邻域具有正测度，绝对误差的上极限因而为一。[已有的时钟分割论证](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/zh/ch03-s04-s02-four-leg-orthogonal-routes.md#L187) · [单零点密度，定理 1.1](https://arxiv.org/pdf/1002.4127) · [固定频率估计](appendix-c.md#尖截断的陆道和)
 
 ### 一次角度切分保留了频率源的哪些信息？ {#ou-angular-sector-frequency-source}
 
