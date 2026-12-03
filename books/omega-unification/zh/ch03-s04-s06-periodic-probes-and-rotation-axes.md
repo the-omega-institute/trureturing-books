@@ -82,6 +82,20 @@ $$
 
 这里按整数素数拍给截面端点等权。固定原生双侧门的模 $3$ 特征读数采用素数幂与 $\Lambda(p^k)=\log p$ 权重，并由经典 RH 与狄利克雷 GRH [@thm-ou-ch03-imported-rh] 控制显式公式中相应的零点项。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)给出该读数的推导。[原始算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
+### 有限素数菜单能给出统一分离度吗？ {#periodic-ou-finite-prime-margin}
+
+`MODEL` 先固定有限个不同素数 $P=\{p_0,\ldots,p_d\}$，只记录同一正纵标 $\gamma$ 的相位比 $F_j(\gamma)=e^{4i\gamma\log(p_j/p_0)}$。用全部配对相位比的最大弦距比较两个纵标：
+
+$$
+D_P(\gamma,\gamma')=\max_{p,q\in P}\left|e^{4i(\gamma-\gamma')\log(p/q)}-1\right|.
+$$
+
+`ARGUED` 令 $\Omega_+$ 为实际非平凡零点的不同正纵标集合。有限高度的零点计数有限，而本节开头的 $N(T)\sim T\log T/(2\pi)$ 无界，故 $\Omega_+$ 无界。对任意 $\varepsilon,L>0$ 和 $H\geq0$，都存在 $H<\gamma<\gamma'$ 属于 $\Omega_+$，满足 $\gamma'-\gamma>L$ 且 $D_P(\gamma,\gamma')<\varepsilon$。这里不需要单零性；这一紧致性步骤也不需要 RH，尽管上文的谱时钟仍使用经典 RH 输入。
+
+取整数 $Q>4\pi/\varepsilon$，将每个基准相位 $F_j$ 的辐角按半开区间分成 $Q$ 份，共 $Q^d$ 个箱。至少一箱的纵标原像无界，否则有限个有界原像的并也有界。在此箱先取 $\gamma>H$，再取 $\gamma'>\gamma+L$。每个基准相位的弦距严格小于 $2\pi/Q$；任一配对相位比是两个基准相位的商，其差的弦距至多为两项基准弦距之和，因而严格小于 $4\pi/Q<\varepsilon$。此证明没有给出配对的有效高度上界。[实际零点上的有限相位分箱论证](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357742199)
+
+`ARGUED` 精确可辨性仍可成立。三个不同素数的两个基准复相位已在实纵标上单射：若两个纵标给出相同读数，它们的差同时使 $4\log(p_1/p_0)$ 与 $4\log(p_2/p_0)$ 成为整圈；非零差会使这两个对数之比为有理数，与不同素数的唯一分解矛盾。因此有限个不同正纵标的目录可以有正的最小分离度，但在所有实际纵标上，即使只比较任意高度尾部且相隔超过 $L$ 的对，下确界仍为零。这限制的是指定有限菜单的全域抗噪能力，不是下文使用全谱平均来比较有限时间记录的识别结论，也没有给出原始喉部概率的误差界。
+
 ### 谱时钟能从中途的时间标记恢复什么？ {#periodic-ou-finite-timed-markers}
 
 `MODEL` 让两条路线共用时间原点和钟速。在经过时刻 $t_j$ 时，仪器把已知复振幅 $c_j$ 计入记录。先合并同一时刻的振幅，得到有限测度 $\mu=\sum_j c_j\delta_{t_j}$。一次比较中，两条路线共用从中心泊松配备抽取的同一个有符号零点纵坐标 $\Gamma$，每个纵坐标都有正概率。具有稳定相位参考的仪器读出 $A_\mu(\Gamma)=\sum_j c_j e^{i\Gamma t_j}$，强度仪器读出 $|A_\mu(\Gamma)|^2$。两种仪器都先在共用的纵坐标上比较两条路线的读数，再对差的模平方取均值。下面所用的直达与折线路径见[直角接缝的相位输运](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-right-phase-transport)。

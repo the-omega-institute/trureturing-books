@@ -355,6 +355,7 @@
   - [M.7 Nyman 共享核正性与精确误差能量](appendix-m-nyman-kernel-positivity.md)
   - [M.8 有理 Nyman 方向的完整误差证书](appendix-m-nyman-direction-certificates.md)
     - [有限 Gram 尾部与遗漏单元修复](appendix-m-nyman-finite-gram-tails.md)
+    - [M.8.7 变号 Nyman 核的积分绝对系数证书](appendix-m-nyman-signed-kernel-certificates.md)
   - [Nyman 重数权重的恢复与取样](appendix-m-nyman-multiplicity-sampling.md)
 - [附录 N 算术消元的资源账本：精确回路不等于稀疏算法](appendix-n.md)
 - [附录 O 禁 $1^K$ 编码器、帕里平稳律与三元拟阵组合证明](appendix-o.md)

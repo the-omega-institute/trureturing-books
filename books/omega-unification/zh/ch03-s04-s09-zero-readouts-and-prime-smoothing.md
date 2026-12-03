@@ -18,6 +18,8 @@ $$
 
 若在有正质量的固定带宽内重新归一化，记该谱二阶矩为 $V_B>0$，则 $u\sim V_Bg^2/n^4$，所需次数渐近于 $n^4\log(1/\alpha)/(V_Bg^2)$。这些公式均由无点击概率 $(1-u)^M$ 得到。
 
+这对路线也能读出零点间距。 `MODEL / ARGUED` 在固定的原生四面体坐标 $i,j,k$ 中，对每个正纵标 $\gamma$ 取 $a=2\arctan(1/(2\gamma))$，比较 $1\to e^{ai}\to e^{ai}e^{aj}$ 与同端点的直接短弧。在每对纵标各自的两次实验中，三根有向正交指针共用同一副初始装架，每根指针按原生四面体旋转配准。把各高度的三根角差除以本高度的完整输运角，取所有报告中的最大值，再对这副共用装架取最小，记为 $M$。用冻结的经典黎曼猜想 [@thm-ou-ch03-imported-rh] 作为输入，Carneiro、Chandee 与 Milinovich 给出 $S(t)=O(\log t/\log\log t)$，其中 $\pi S(t)$ 是 ζ 在临界线上的辐角。将这个文献估计代入黎曼–冯·曼戈尔特计数公式，得纵标窗 $[T,2T]$ 中相邻零点的最大间距为 $O(1/\log\log T)$。[辐角界](https://doi.org/10.1007/s00208-012-0876-z)直接路线的两根水平指针在短窗内的轴漂移正好读出两倍间距，归一误差为 $O(T^{-1})$。相邻差求和时内点相消，故按重数排列的相邻零点对上，$M$ 的均值渐近于 $4\pi/\log T$。在第 6709 和 6710 个正零点上，区间计算给出 $0.0753969964<M<0.0753971993$，两倍纵标差约为 $0.07539699545$。[球冠下界、中点装架与局部两点统计](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365217101)
+
 另一种仪器先把标架比较写成一个经典比特。在三个正交单位切向量 $v$ 中等概率选一个，以 $(1-v\cdot Hv)/2$ 为点击概率，平均恰为 $E/6$。再将这个比特送入[固定增益的算术通道](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-binary-transport)，其条件传输概率为 $r(g)=(1-F_\eta(g))/2$。每次使用新制备的独立试次时，圆球相对平坦的最终点击概率为 $2r(g)/[3(n^4+1)]$，漏检预算要求的次数渐近于 $3n^4\log(1/\alpha)/(2r(g))$。直接读取输运角与只能读取已测比特，对应不同的物理接口。
 
 若要用算术读出恢复门序 $91\to5005$ 的两段钟量差，可沿用该模型的两条固定单位投影轴，并检验标定相位的覆盖。令 $E_D(r)$ 为[全相位圆上的双标量钟量误差](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence)，每条标量的误差限为 $r$。设圆上每个相位与某个经标定的源相位相距至多 $\delta\in[0,\pi]$，实际读出与对应的理想读出逐坐标相差至多 $\epsilon$，实际钟值与标定钟 $G$ 相差至多 $\beta$，其中 $\epsilon,\beta\ge0$。记 $j_\delta=2\sin(\delta/2)$、$KL=\max|G'|$。每条读数的实际有界噪声限为 $\eta\ge\epsilon+j_\delta$ 时，同一绝对钟量损失的极小极大误差 $Q$ 满足
@@ -363,9 +365,17 @@ C=\mathbb E\Re(\overline Z_1Z_2)=r F(t)+(1-r)F(t)F(2t),\qquad
 r=\frac{C-F(t)F(2t)}{F(t)[1-F(2t)]}.
 $$
 
-分母非零时该式可反演。即使 $\Gamma_1,\Gamma_2$ 的边缘谱都已精确标定，判定两段之间的记忆仍需要配对信息。若不预设上述混合机制，$C$ 只确定联合分布的这一个谐波。
+分母非零时，配对谐波可反演出 $r$，而分开读取的两个边缘分布对每个 $r$ 都相同。若换一种耦合，$C$ 仍给出联合律的一个矩。
 
-`ARGUED` 可用一个比特读取这个谐波，条件点击概率取 $(1-\Re(\overline Z_1Z_2))/2$。在全带宽中心泊松谱下令 $s=c_\eta t\log(1/t)$。当 $t\downarrow0$，共用与独立两端的点击概率分别渐近于 $s/2$、$3s/2$。在固定对称带宽下令 $s=\mu_2t^2$，其二阶矩 $\mu_2>0$，此时两种概率分别渐近于 $s/4$、$5s/4$。这是由共用时两相位相减后只剩 $t\Gamma$，独立时两个谐波的期望相乘得到的。
+`MODEL` 配对也可能遮住两条路径的差别。取直达四分之一圆弧 $i\to k$ 与两段四分之一圆弧 $i\to j\to k$。提升 $q_0=(1-j)/\sqrt2$ 与 $q_1=q_0e^{i\pi/4}$ 的 Hopf 端点都是 $k$，在 $\operatorname{span}_{\mathbb R}(1,i)$ 中的平方范数份额也都是一半。以 $q_0$ 为相干参考，将两末端相位标定为载频之和 $p$ 与 $p+\delta$，其中 $\varepsilon=1/64$、$\delta=\varepsilon/4$、$p=\log4-\varepsilon/2$。[八分球面圆弧的输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
+
+以经典 RH 为输入，每次试验抽取一个绝对纵标 $w=|\gamma|$。每个零点按重数计入，正负号均计，取权重 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$，其中 $\operatorname{sinc}(u)=\sin(u)/u$ 在零取一，再以总质量 $Z$ 归一化。对路径 $x=0,1$，取 $a=\sin(w/2)$、$b_x=\sin((p+\delta x-1/2)w)$。给定 $w$，以概率 $r(w)\in[1/4,1]$ 令 $\sigma,\tau$ 共用一个等概率正负号，其余情形独立抽取两个等概率正负号。另以独立开关按已知概率 $0<\lambda\le1$ 令 $\xi=\tau$，其余情形为 $\xi$ 独立抽取一个等概率正负号。给定 $w$ 及所配符号，独立抽取 $U,V,W\in\{-1,1\}$，条件均值分别为 $\sigma a,\tau b_x,\xi a$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+`ARGUED` 原来的两位给出 $\mathbb E(UV)=\mathbb E[r(w)ab_x]$，两路可以取得相同的值。第三个探测器沿用第一个的载频，却可共用第二个的符号。对每个允许的 $r(w)$ 都有 $\mathbb E(VW\mid w)=\lambda ab_x$。按同样方式对零点求和，记 $D=\sum_\gamma H(\gamma)a(b_1-b_0)$。积化和差后，$D$ 的素数幂项只来自 $4$。计入平滑项得到 $0.081<D<0.082$ 与 $2.87<Z<2.96$。
+
+以两路 $VW$ 均值的中点为阈值，总变差误差严格小于 $\lambda D/(4Z)$ 时仍可区分。这个半径在 $0.0068\lambda$ 与 $0.0072\lambda$ 之间，对 $(U,V,W)$ 的完整联合律也是锐的。存在同一个合规的共用率使两路的 $UV$ 与 $UW$ 均值相同，只有 $VW$ 均值不同。两联合律的中点到各自的距离恰等于上述半径。若开关复制 $\sigma$，同一共用率使三组两位乘积的均值全部相同，由同时反号对称性知联合律也相同。[推导与精确界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287420675)
+
+`ARGUED` 在保留或重抽模型中，可用一个比特读取原来的谐波，条件点击概率取 $(1-\Re(\overline Z_1Z_2))/2$。在全带宽中心泊松谱下令 $s=c_\eta t\log(1/t)$。当 $t\downarrow0$，共用与独立两端的点击概率分别渐近于 $s/2$、$3s/2$。在固定对称带宽下令 $s=\mu_2t^2$，其二阶矩 $\mu_2>0$，此时两种概率分别渐近于 $s/4$、$5s/4$。这是由共用时两相位相减后只剩 $t\Gamma$，独立时两个谐波的期望相乘得到的。
 
 对这两种频带，在等先验下达到 $(1/2,1)$ 内任一固定的目标成功率，需要 $\Theta(1/s)$ 次独立的二值读数。中点判决利用的是与 $s$ 同阶的均值差和 $O(s/M)$ 的样本均值方差。成功率超过 $1/2$ 的部分至多是两候选至少点击一次的概率之和的一半，而在 $Ms\to0$ 时两概率都趋于零。
 
@@ -468,6 +478,8 @@ $$
 `ARGUED` 此差在 $t\downarrow0$ 时的首个非零阶为 $2\lceil m/2\rceil$，这是有限支撑扰动、所有真边缘相同及全体反号对称时能出现的最低阶。遗漏某个坐标的单项式由真边缘决定，因而相消。其余单项式总次数至少为 $m$，反号对称又使奇总次数消失。上式达到下界。若预先知道纵标沿路径构成一阶 Markov 链，则起点分布和相邻两段的联合律已足以恢复全程，因为转移概率是相邻联合质量除以其正的起始状态质量。
 
 一个四格算例保留全部三格边缘；均匀抽取两个读数作参考后，合格的四阶符号却有条件均值 $u$。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-unlabeled-quartet-reference-pairs)
+
+共用振荡钟的符号若按两态 Markov 链切换，固定偏移和线性漂移会在多次曝光中留下三个干扰项。在留态概率为 $5/16$ 的算例中，四个曝光序号的带符号权重足以同时消去三项，保留超过理想均值差的 $99.4\%$。 [转移递推与读数权重](appendix-a-transfer-spectrum.md#ou-transfer-anti-persistent-clock-drift)
 
 **参考点漂移下的折叠时钟。** `MODEL / ARGUED / CERT` 对[腰球面上的等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)，假设理想测地接合、静态乘积度量、相同的恒定亚光速及共同初始指针的平行输运。以两条不同终端指针的角平分线注册切平面，两路指针的平方分量相同。另设带符号探测器，将相反的横向分量标定为制备 $Re^{\pm ia}$。由 [@thm-ou-ch03-imported-rh] 和 [@ex-ou-first-two-ordinates-prime-certificate] 取首两枚正纵标，设 $a=\gamma_1/24$、$b=\gamma_2/22$。用对称 theta 尾部积分 $M(z)=\int_1^\infty\sum_{n\ge1}e^{-\pi n^2t}(t^{z/2}+t^{(1-z)/2})\,dt/t$，记 $Q(t)=M(1/2+it)/M(1/2)$、$R=Q(a)$、$u=R\cos(2a)$、$v=R\sin(2a)$、$k=Q(b)\sin b$。$M$ 的反射对称性由 [Mellin 重构](lean:D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction) 给出。
 
@@ -862,9 +874,11 @@ $$
 
 `MODEL / ARGUED` 如果仪器只保留每对曝光的无序喉道读数，怎样找回零点的符号并辨认路线？在单位三球的圆腰面上，从 $(e_1+e_3)/\sqrt2$ 到 $\cos C\,e_2-\sin C\,e_3$，取 $0<C<\pi/4$。两条大圆弧路线分别经 $e_3$ 和经 $e_1,e_2$，等长且同速。沿各路平行输运各自的初始切向量，所得终端方向 $u_1,u_2$ 正交。给两根指针配上共同的单位法向 $n$，使终端指针为 $(n+u_j)/\sqrt2$。第一档直接读数，第二档在终点施加同一个保向旋转。在有序横向标架 $(u_1,u_2)$ 中，把第二档方向定在 $(\pi/2-a)/4$ 与 $\pi/2+(\pi/2+a)/4$，其中 $a=2\arcsin(1/19)$。两根指针在 $n$ 上的平方投影都从 $1/2$ 升到 $21/40$。这一制备保持两根指针的内积，因而可用同一个保向旋转实现。
 
-取 [@thm-ou-ch03-imported-rh] 为临界线输入，从 $\pm\gamma_1,\pm\gamma_2$ 中选一个纵坐标，整组读数固定使用它。在每个素数 $p$ 上给横向方向加上 $\alpha+\gamma\log p$，其中安装角 $\alpha$ 未知且整组共用。对新角度 $\theta$，在 $\theta\pm\lambda$ 曝光，$\cos(4\lambda)=4/5$。把各曝光角 $\theta'$ 上的喉道读数 $F(\theta')=1/2+|\cos\theta'\sin\theta'|$ 变换为 $1-8(F-1/2)^2$，取两次的均值再除以 $4/5$，得到 $\cos(4\theta)$。纵坐标和安装角相同时，第一档的两条路线读数相同，第二档加入符号相反的偏移。在四倍角 $x_p=4(\alpha+\gamma\log p)$ 下，两档读数为 $\cos x_p$ 与 $\cos(x_p+\pi/2\mp a)$。
+取 [@thm-ou-ch03-imported-rh] 为临界线输入，从 $\pm\gamma_1,\pm\gamma_2$ 中选一个纵坐标，整组读数固定使用它。在每个素数 $p$ 上，将横向角度增加 $\alpha+\gamma\log p$，所得角度记为 $\theta$，并记 $x_p=4(\alpha+\gamma\log p)$。安装角 $\alpha$ 未知且整组共用。在角度 $\theta\pm\lambda$ 曝光，取 $\cos(4\lambda)=4/5$。把每个喉道读数 $F(\theta')=1/2+|\cos\theta'\sin\theta'|$ 变换为 $1-8(F-1/2)^2$，取两次的均值再除以 $4/5$。两档读数便是 $\cos x_p$ 与 $\cos(x_p+\pi/2\mp a)$。保留素数 $2,71,73,157$ 及档位的标签。一个素数上的两档读数可以任意失真，其余各个解码余弦的绝对误差至多为 $0.02595$ 时，即使两个候选可以各选安装角，仍可同时判定路线和带符号的纵坐标。首个歧义所需误差介于 $0.02595$ 与 $0.02597$，两个候选使用同一个绝对值为 $\gamma_2$ 的纵坐标，共同可信的素数为 $2$ 和 $157$。若只用三个素数，两个候选可只共用一个可信素数，并在该处调到两档读数完全相等。[四素数算例、误差界与歧义构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7363961150)
 
-保留素数 $2,71,73,157$ 及档位的标签。一个素数上的两档读数可以任意失真，其余解码读数的绝对误差各不超过 $0.02595$ 时，仍可同时判定路线和带符号的纵坐标。解释同一份报告的两个候选可以各选安装角，却至少共用两个可信素数。最先出现歧义的两个候选使用同一个纵坐标，绝对值为 $\gamma_2$，共同可信的素数为 $2$ 和 $157$，所需误差在 $0.02595$ 与 $0.02597$ 之间。若只用三个素数，两个候选可只共用一个可信素数，并在该处调到两档读数完全相等。[四素数算例、误差界与歧义构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7363961150)
+`MODEL / ARGUED` 同一组档位也可用于梅林相位的差分读数。将探针 $\mathbf 1_{(0,1)}$ 按尺度 $A$ 膨胀并乘以 $A^{-1/2}$，在 $\rho=1/2+i\gamma$ 处除以原梅林响应，所得比值为 $A^{i\gamma}$。设仪器将其辐角相干地加到横向角度上。取 $k=1,3,5,7$，正向臂用 $A=2^k$ 并固定在第一档，互反臂用 $A=2^{-k}$ 并在两档分别读取。用正向臂的四倍相位减去每档互反臂的四倍相位，得到 $2\pi k(h+\delta)+q$ 及这个值减去 $\pi/2\mp a$，其中 $h=4\gamma\log 2/\pi$，$q$ 为常数截距，$\delta$ 以每指数的圈数计。每个指数上三臂共用的任意相位都在差分中消去。记录这八个差相之间的 $28$ 个带标签圆周距离。[前两个正纵坐标的区间证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
+
+每个候选容许一个指数处的三臂任意失真，其余每臂解码的四倍相位误差至多为 $0.003$ 弧度。两个候选至少共用两个可信指数。同一指数内，两档差相的理想距离在两条路线之间相差 $2a$，两个候选的误差合计只能弥合 $4(0.003)$ 弧度。带标签的档位偏移也排除了这两个指数上的整体反射。若两个候选共用漂移，在间距为 $2,4,6$ 的指数上比较四个带符号纵坐标，最小的圆周残差是 $g=2(h_1+h_2)-62$ 圈，其中 $h_j=4\gamma_j\log 2/\pi$。比较两个候选的第一档差相在这两个指数间的变化时，八项臂相位误差最多弥合 $8E$ 弧度，因此首个歧义在 $E=\pi g/4$，约为每臂 $0.04294$ 弧度。若各自拟合绝对值至多为 $0.013$ 的漂移，方向相反的漂移能在间距为 $2$ 的指数上抵消 $0.052$ 圈，使阈值降到约 $0.002098$ 弧度。故在 $0.003$ 弧度下，共用漂移时可辨认路线和带符号的纵坐标，各自拟合时同一路线上的 $\gamma_1$ 与 $-\gamma_2$ 已能给出同样的距离。若只辨认路线，每臂误差的尖锐阈值是 $a/2=\arcsin(1/19)$，须严格低于此值。[相位距离的误差界与歧义构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368839186)
 
 `ARGUED` 黎曼零点能否给连续两步提供一个天然的直角？取本章冻结判据中的凯莱相位 $z_\gamma=(\rho-1)/\rho$，其中 $\rho=1/2+i\gamma$。由 $\Re\rho=1/2$，每个 $z_\gamma$ 都在单位圆上。每个正纵坐标按重数取一份，记录向量 $V_n=(1-z_\gamma^n)_{\gamma>0}$，复坐标采用实内积。将共轭零点配对，经典李系数便是 $\lambda_n=\|V_n\|^2$。单位圆上有 $|1-z^n|\le n|1-z|$，且 $\lambda_1=\sum_{\gamma>0}|\rho|^{-2}=M/2$，这里 $M$ 是本章 Fejér 界中的质量，因而这些向量的平方范数有限。李系数也可由 Guinand–Weil 显式公式从算术一侧表示。[Bombieri 与 Lagarias](https://websites.umich.edu/lagarias/doc/bombieri.pdf)
 

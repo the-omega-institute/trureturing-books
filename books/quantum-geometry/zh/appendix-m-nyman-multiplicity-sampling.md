@@ -82,9 +82,20 @@ $$
 
 在该集合中按递增顺序编号，$P(z_i)$ 与 $\beta_i$ 的符号均为 $(-1)^{M-1-i}$。为核对锚点符号，取 $Q(X)=\prod_i(z_i-X)$。多项式 $Q(X)(Q(0)-Q'(0)X)$ 的一次项为零，在锚点取正值，在每个正节点都为零。由 $Q'(0)<0$，其最高次系数的符号为 $(-1)^{M-1}$。再用同一插值恒等式，得 $-\sum_i\beta_i$ 与 $P(0)$ 也同为此符号。因此所有项同时取到绝对值上界。[切比雪夫三角公式](https://dlmf.nist.gov/18.5.E1)
 
-**随尺度选择深度比例。** 对每个 $0<t\le1$，对可用比例取 $t^M\|L(t)^{-1}\|_{\infty\to\infty}$ 的下确界。当 $t\downarrow0$ 时，该下确界收敛到同一个首项常数。下界一致地适用，即使正深度比例相互靠近或趋于零。在指定的正尺度上求最优比例，需要单独分析。[比例随尺度变化时的最优首项](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto)
+**随尺度选择深度比例。** 对每个 $0<t\le1$，对可用比例取 $t^M\|L(t)^{-1}\|_{\infty\to\infty}$ 的下确界。当 $t\downarrow0$ 时，该下确界收敛到同一个首项常数。下界一致地适用，即使正深度比例相互靠近或趋于零。当重数上界为三时，可以进一步确定正尺度下最优比例的位置。[比例随尺度变化时的最优首项](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto)
 
 为得下界，仍用同一个多项式 $P$，取原始读数扰动 $a_0=P(0)$ 和 $a_i=a_0-(1+k_i)(a_0-P(z_i)+t z_i a_0/4)$。锚点与正节点的插值数据于是来自同一个多项式 $(P(0)-P(X))/X+tP(0)/4$，与取样比例无关。因为 $P$ 的一次项为零，该多项式在零处的值为 $tP(0)/4$。由 $0\le k_i\le t z_i\le t$，读数的最大范数至多为 $1+3t$。缩放反演的中央坐标绝对值趋于上面的最优常数。用读数范数上界作除数，便得到在同一尺度上适用于所有取样比例的下界。固定的切比雪夫比例给出匹配的上极限。[多项式给出的一致下界](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial)
+
+**正尺度下的三点最优设计。** 设重数上界为三，取样深度为 $0,tx,ty$，其中 $0<t\le1$ 且 $0<x<y\le1$。在原始读数上，反演误差放大率满足
+$$
+\pi t^3\|L_{x,y}(t)^{-1}\|_{\infty\to\infty}
+=
+\frac{(8-2ty)(1+\sqrt{1-tx})}{x^2(y-x)}
++\frac{-2t+t^2(x+y)/2}{xy}.
+$$
+重数二的权重所对应的绝对行和给出这个范数。对归一化读数作二次插值，代入 $I_2=\pi/2$ 与 $I_3=3\pi/8$，即可写出反演的三行。两个积分矩来自 $j\ge1$ 时的递推 $2jI_{j+1}=(2j-1)I_j$。[三点反演范数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.three_anchored_inverse_norm) · [柯西矩递推](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.moment_succ_recurrence)
+
+固定 $x/y$ 时，增大 $y$ 会严格降低上式。取 $y=1$ 后，上式以 $4/[x^2(1-x)]$ 为下界。这个下界把搜索范围缩到 $(0,1)$ 内的一个闭区间，连续性保证最小值能取得。放大率在 $x\le2/3$ 的可行区间严格下降，并在 $x=2/3$ 具有负导数。因此在给定范围的每个正尺度上，任何最优设计都满足 $y=1$ 与 $x>2/3$。最优首比例的具体值和唯一性仍待求解。[正尺度下的三点最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
 
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -153,7 +164,9 @@ b_n=\frac12+\frac{\tfrac58\log n+\tfrac14\log(16\sqrt{2\pi})}{n}
        +o(n^{-1}).
 $$
 
-因此末深固定在 $1/2$ 或更浅时，充分大的奇数网格都保持正系数。末深固定在 $(1/2,1)$ 时，充分大的奇数点数允许奇异网格。 [末深阈值渐近式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+[末深阈值渐近式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+
+阈值每增加两个节点就严格下降。对每个正偶数 $n$，有 $1/2<b_{n+2}<b_n$。因此在 $0<b\le1/2$ 时，每个允许的奇数网格都有严格正的最高次插值系数。固定 $1/2<b<1$，能选出奇异网格的点数从某个奇数起包含其后的每个奇数。若 $b=b_n$，则 $n+1$ 点的所有允许设计仍有正系数，$n+3$ 点已允许奇异设计。这里固定的是末深，各较浅节点可以随点数变化。 [相邻奇数点数的阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order)
 
 对 $0<b<1$，写 $F(b)=(1+\sqrt{1-b})^{-2}$，则 $H(b)=4b^{-2}-2b^{-1}-F(b)$。对 $F$ 的正积分表示求导，得到
 

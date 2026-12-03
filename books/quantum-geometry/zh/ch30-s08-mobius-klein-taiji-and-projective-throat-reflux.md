@@ -336,6 +336,10 @@ $$
 
 将子午坐标交换 $[w:x]\mapsto[x:w]$ 复化，在黎曼球面 $\mathbb{CP}^1$ 上得到全纯对合 $\zeta\mapsto1/\zeta$，互换 $0$ 与 $\infty$，固定 $\pm1$。共轭反演 $\zeta\mapsto1/\bar\zeta$ 则固定单位圆。四维实算子 $\mathcal J$ 在 $S^3$ 上无法诱导霍普夫商的映射。对霍普夫映射 $q\mapsto q\mathbf i\bar q$，写 $q=a+\mathbf j b$，其中 $a=w+ix,\ b=y-iz$。将 $(1,1)$ 与 $(i,i)$ 归一化，得到同一条纤维上的两个代表元。由于 $\mathcal J(a,b)=(i\bar a,-ib)$，它们的像分别落在不同的复射线 $[1:-1]$ 与 $[1:1]$ 上。
 
+选定三级子胞后，以其三个本原列组成可逆矩阵 $B$。新地址的单位方向 $x$ 对应原球面上的 $f_B(x)=Bx/\lVert Bx\rVert$。沿正向单位切基 $u,v$ 微分，计算 $f_B(x),df_B(u),df_B(v)$ 的标量三重积时，微分中沿 $Bx$ 的项消失，有向面积因子为 $\det B/\lVert Bx\rVert^3$。因此 $L=3$ 回到 $L'=0$ 时可以保留原胞的度量。连续两次重置满足 $f_B\circ f_C=f_{BC}$，面积因子按链式法则相乘。要读出相应的旋量返回符号，还须指定标架的旋转路径和初始提升。
+
+父地址可用一个正整数保存。从哨兵 $h=1$ 开始，选中门 $0\le d<64$ 时写入 $h\gets64h+d$。对 $64$ 取商和余数就能逐层找回父地址与门号。一个七条分数的 FRACTRAN 程序把 $5\cdot2^h19^d$ 送到停机态 $17\cdot2^{64h+d}$，执行步数为 $130h+2d+2$。每轮增加六个地址比特，累计历史和执行步数都随寻址深度增长。[分数程序与停机证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370247089)
+
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="klein-throat-reflux-dissolving-nested-spheres" height="540"}
 **克莱因喉道反定向尺度回流 `[1:k] ↔ [k:1]` 消解嵌套套娃球壳实验卡（`klein-throat-reflux-dissolving-nested-spheres`）。** 播放栏的 $\lambda$ 从 $0$ 到 $1$，示意球壳的赤道滑到同一张喉道漏斗上（`MODEL`）。$k>1$ 时，青色外叶 `[1:k]` 与品红色内叶 `[k:1]` 对应子午反射成对互换的两条射线。$k=1$ 时，两条射线合为紫色自对偶腰点 `[1:1]`。完整工作台可选 $k\in\{1,2,3,4,8\}$，共享保真度为 $\frac{(1+k)^2}{2(1+k^2)}$。依据见 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)。
 :::
@@ -348,6 +352,18 @@ $$
 \|v(t)-v(u)\|_2\le \frac{\sqrt{4581161}}{70}\,\|G(t)-G(u)\|_\infty .
 $$
 这个系数约为 $30.576638407885$，并可取等。若只取前三个数，有理斜率仍能精确复原，但有实碰撞。写 $z=\tan\theta$，预转后斜率为 $T(z)=(3z-4)/(3+4z)$。对非零有限反射斜率 $z,-z$，第三读数的碰撞方程 $|T(z)T(-z)|=25/9$ 给出 $z^2=81/319$ 或 $369/481$，两数都不是有理数的平方。坐标轴的两个方向由第三读数区分。用有理状态逼近任一实碰撞对，三数之差趋零而方向仍分开。[三个与四个读数的区别](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356839506)
+
+将仪器架在选定子胞内时，还须指明在哪个平面内补全正交伴线。取父胞的两个本原列为 $B$，记 $H=B^{\mathsf T}B$。对本地单位线代表 $x,y$，其倍角弦距为 $d(x,y)=2|\det(x,y)|$。移到物理平面并归一化后，两列所张的面积给出
+
+$$
+d_B(x,y)=\frac{\sqrt{\det H}}{\sqrt{x^{\mathsf T}Hx}\sqrt{y^{\mathsf T}Hy}}\,d(x,y).
+$$
+
+令 $\kappa$ 为 $B$ 的最大、最小奇异值之比，则 $d/\kappa\le d_B\le\kappa d$。两条线一起逼近同一个奇异方向时，所得的比值可逼近相应端点。在物理平面内为每条待测线补全正交伴线，前面的四读数界给出 $d\le\kappa\sqrt{4581161}\,\lVert\Delta G\rVert_\infty/70$。三层的 $64$ 个胞各有三种列对。对这 $192$ 对逐项计算 $(\operatorname{tr}H)^2/\det H=(\kappa+1/\kappa)^2$，最大值为 $324$，故最大的坐标转换因子是 $9+4\sqrt5$。例如依次选第一、第二、第一角胞，其前两列的格拉姆矩阵为 $\left(\begin{smallmatrix}5&8\\8&13\end{smallmatrix}\right)$。[逐胞有理数核验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370693728)
+
+若把注意力继续推进一层，坐标畸变会怎样增长？令 $\varphi=(1+\sqrt5)/2$。交替选择第一、第二角胞，所选两列在同一坐标平面内作整剪切。每步把新得到的和列列在前、保留列列在后，递推矩阵便恒为 $\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$。它对称，两个特征值为 $\varphi$ 和 $-1/\varphi$，故从标准基起，深度 $L$ 的交替路径给出 $\kappa=\varphi^{2L}$。用整数逐胞递推格拉姆矩阵，在 $0\le L\le14$ 这恰是所有列对的最大值。第十五层首次超过它：沿 $(2321)^3\,21\,C$ 依次保留数字指定的列，末步选中心胞，其中一对列的平方范数之和为 $38\,639\,080$，叉积为 $(17,3,-11)$。故 $\kappa+1/\kappa=38\,639\,080/\sqrt{419}>\varphi^{30}+\varphi^{-30}=1\,860\,498$。共有十二个带地址的列对达到这个新的最大值。[精确枚举与反例的列坐标](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370962414)
+
+连续三次保留 $\mathbf e_1$ 时，横向两列为 $b=(3,1,0)$、$c=(3,0,1)$。把两种候选各自作为第一条线，在同一物理标架 $(b+c)/\sqrt{38},(b-c)/\sqrt2$ 中读数。两条本地坐标轴的倍角向量为 $(9/10,\pm\sqrt{19}/10)$。代入 $P_\pm$ 可见首组两项相同，次组的第四项相差最大，绝对差为 $22425\sqrt{19}/438002$。取两个预测的逐项中点，两种候选恰从每项误差 $22425\sqrt{19}/876004$ 起可以共报。
 
 为何最坏误差由一对对径的倍角向量给出？固定两状态在倍角圆上短弧的中点，将每个坐标的读差除以弦长。每个设置将中点平移为角 $m$，短弧的半弧长记为 $h$，置 $c=|\cos m|$、$x=\cos h$、$D_0=900+256c^2$、$D=D_0+1088cx+256x^2$。该设置的对径读差除以弦长为 $B=240c|\sin m|/D_0$。选分母符号与 $\cos m$ 一致的标签。两端正弦同号时差商为 $15(34c+16x)/D$，此时 $c\le x$ 且 $D\le2500$，故差商至少为 $3c/10\ge B$。两端正弦异号时差商为 $15|\sin m|(34x+16c)/(D\sin h)$，而 $(34x+16c)D_0-16cD=x(30600-8704c^2-4096cx)\ge0$，故差商也至少为 $B$。对径时弦长为 $2$，路线标签互换，四个读数中的最大差降为两个设置的路径分隔。其最小值为 $140/\sqrt{4581161}$，令 $p=\tan t$，则两设置的对径分隔为 $|H(p)|,|H(p')|$，其中 $H(p)=480p/(900+1156p^2)$，$p'=(7p+24)/(7-24p)$ 来自 $t+\beta$。每个非零光滑瓣内，$|H(\tan t)|$ 只有一个驻点且为极大值，移相后的曲线也一样。两曲线没有共同零点，故逐点最大值的最小点须在交点处，参数极点可另行检验。分别令 $H(p)=\pm H(p')$ 并消去分母，实根来自 $2023p^2+12336p-1575=0$、$p=4/3$ 和 $p=-3/4$。后二者的最大分隔为 $1440/6649$ 和 $160/689$；$p=\infty$ 处为 $20160/143761$，移相参数的极点给同一值。这三数都大于 $140/\sqrt{4581161}$。取 $2023p^2+12336p-1575=0$ 的正根 $p=(-6168+3\sqrt{4581161})/2023$，代入两式均得 $140/\sqrt{4581161}$。用弦长除以分隔，得到上式的最佳系数。若一次观测与两个候选状态的每个坐标都相差至多 $\epsilon$，两候选的倍角弦距至多 $2(\sqrt{4581161}/70)\epsilon$。若横转后的分量权重为 $1,r$（$0<r<1$），对每个短弧中点逐一缩减到对径的充要条件为 $r\ge\sqrt2-1$。令 $k=(1-r^2)/(1+r^2)$。当 $k\le1/\sqrt2$，同号支的最小差商在 $x=c$ 或 $x=1$，异号支的差由 $1-2k^2\ge0$ 控制。若 $k>1/\sqrt2$，取 $c=\sqrt{1-k^2}/k$，则两个标签相对于对径差商的比在 $x=0$ 的二次项系数同为 $(1-2k^2)/(2(1-k^2))<0$。本例 $r=3/5$ 满足条件。[全局割线复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357330516)　[闭式常数的解析推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357440793)
 
@@ -374,6 +390,12 @@ $$
 因此第一圈的投影是 $\pi_1(\mathbb{RP}^3)\cong\mathbb Z_2$ 的非平凡元，走两圈则回到提升的起点。这与定轴圆周上的历史提升相符。实验卡用整数四元数幂标出离散站点的有理射影类，并用单位旋量读出端点符号。见 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)。
 
 在 $\theta=\pi$ 处，视界点满足 $[0:\mathbf n]=[0:-\mathbf n]$。沿同轴从 $0$ 转到 $3\pi/2$ 再原路折返的回路也经过同一视界点，却提升到 $+1$。回路的提升端点取决于路径的同伦类。将这个定轴回路与[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)的对跖卦限、太极喉道及费米子自旋相联系，是本书的 `MODEL`。莫比乌斯带沿核心圈一周的法向反转提供了独立的几何对照。
+
+连续观察几次，能够辨认这两张页吗？在一个带符号的读出模型中，固定 $q=(\cos\alpha,n\sin\alpha)$，$0<\alpha<\pi/6$，两页 $\pm q$ 先验各半。每次从六十四个地址中独立等权重抽一对门，$L,R$ 各以三个比特选择赫维茨单位 $(1\pm i\pm j\pm k)/2$。只给出四分量输出 $g=L(\pm q)\bar R$，各次曝光共用同一根未知单位轴 $n$。由于二十四个赫维茨单位彼此至少相隔 $\pi/3$，读数具有唯一的最近标准 $c=\pm L\bar R$。除标准外，$\operatorname{Im}(\bar c g)/\sin\alpha=Rn\bar R$ 还给出转动后的轴。第一次读出的向量将未知轴限制在一个有限的正四面体群轨道内。
+
+在轨道 $O$ 中把可能的有符号读数写成 $z=(c,v)$。令 $d=|O|$，对每个可能的共同轴 $u\in O$，用 $A_u(c,v)=\#\{w:L_w\bar R_w=c,\ R_wu\bar R_w=v\}$ 统计全部六十四个地址，重合的地址逐一计入。对 $m$ 拍报告 $\boldsymbol z$，正页的整数权重是 $H(\boldsymbol z)=\sum_{u\in O}\prod_{i=1}^m A_u(c_i,v_i)$，负页则将全部 $c_i$ 翻号。两权重逐格取小再求和，除以 $2d\,64^m$ 得到等先验误判率。门律在正四面体群共轭下不变，将最优规则在该群上平均便在轨道内处处达到同一风险。非恒等旋转只有绕坐标轴的半圈和绕体对角线的三分之一圈，稳定子阶数为 $1,2,3$，轨道大小依次为 $12,6,4$。自由轨道的门置换彼此同构，两个体对角线轨道由取负交换。取方向分别平行于 $(1,2,4),(1,0,0),(1,1,1)$，一、二、三拍的逐格较小权重之和分别为 $(480,22272,920064)$、$(240,11136,513024)$、$(160,7424,311296)$。
+
+对每个可能的共同方向先将各拍的条件概率相乘，再在轨道内等权求和，可得到两页的最优判别。群对称性使该规则在同一轨道上各处的风险相同。一次、两次和三次曝光在最坏输入轴上的误判率分别为 $5/16,29/128,167/1024$。只保留最近标准时，前两次的数值相同，三次为 $173/1024$。第三次曝光时，完整读数对一般方向、坐标轴方向、体对角线方向的误判率依次为 $599/4096,167/1024,19/128$，坐标轴达到最坏值。若仅观察射影旋量，两页逐地址重合，等先验误判率为 $1/2$。 [标准方向的判别](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368964970) · [共用轴的有限计数](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369151432)
 
 实验瓶身的瓶颈和瓶壁各有一条原像圆周，它们在空间中重合成一条平凡结 $\Gamma$（手工推导）。令 $v=v_-$、$k=\cos v$，以 $\Gamma_s(v)=B(u_s(k),v)$ 将瓶颈的参数图收到中央截面，其中 $u_s(k)=(1-s)u_-(k)$，$0\le s\le1$。前面的区间证书给出 $m'(k)>0$，故 $s<1$ 时 $u_s'(k)>0$。 [自交圆周及横截性计算](#ch30-bottle-double-circle)
 
