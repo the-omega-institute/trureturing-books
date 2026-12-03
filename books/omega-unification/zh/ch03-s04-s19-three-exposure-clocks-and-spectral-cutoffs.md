@@ -242,6 +242,20 @@ $$
 
 `CERT` 这个方差可由素数侧核算。令 $t=2s_*=\log 64+v$，其中 $0.04178<v<0.04180$。窗内仅有两个素数幂 $64$ 与 $67$。取[三角窗 $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，则 $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$。取 $\eta=1/20$、$H(i/2)=8(\cosh(\eta/2)-1)/\eta$，用 $\eta A(t+\eta)$ 与 $\eta A(t-\eta)$ 夹住背景的积分项，再用上面的截断质量及尾界夹住 $Z$，得到 $-0.0471<F(t)<-0.0466$。故方差分子小于 $1.000005$。例如做 $100$ 次独立试验，若以 $U_{100}\ge0.04382$ 判定有复用，单侧切比雪夫不等式给出纯重抽下误报概率至多 $5\%$。这个判据使用准确的窗零点以及三次曝光的理想复读数。
 
+### 三个独立抽样块怎样分辨镜像谱？ {#ou-exposure-mirror-sampling}
+
+`MODEL` 仍取等距曝光，让三个时刻各有一个谱标签。沿单位四元数球面从 $1$ 绕 $j$ 转到 $q_+=(3+j)/\sqrt{10}$，折路再左乘 $(1+k)/\sqrt2$ 到 $q_-=(1+k)(3+j)/\sqrt{20}$。两条路线的霍普夫指针 $v=qkq^{-1}$ 分别为 $(3,0,4)/5$ 和 $(0,3,4)/5$，都给出轴向读数 $4/5$。在已配准的横轴上用 $\sigma=5(v_x-v_y)/3$ 选取谱制备的符号。
+
+由经典 RH [@thm-ou-ch03-imported-rh] 取带符号纵标，按解析重数计入全谱或闭截断 $|\gamma|\le T$。设 $B=1/16$、$h(\gamma)=(3B/4)\operatorname{sinc}^4(B\gamma/4)$，其中 $\operatorname{sinc}(u)=\sin(u)/u$ 在零处取一。以 $N=\sum_\gamma h(\gamma)$ 归一化，令 $p_0=h/N$、$p_\sigma(\gamma)=p_0(\gamma)[1-\sigma\sin(B\gamma)/2]$，每项对应一个零点副本。反射配对保持重数，故两律互为镜像，特征函数互为共轭，裸梅林功率相等。[反射恒等式](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)
+
+在 $t_1=\log 2$、$t_2=t_1+1/32$、$t_3=t_1+1/16$ 保持共同的复平面定向。每次试验的 $P_j=e^{\mathrm i(t_j\Gamma_j+\alpha+\beta t_j)}$ 共用截距和斜率，先在该次试验内算 $U=P_1P_3\overline{P_2}^{\,2}$ 再取平均。等距消元逐次成立，容许 $\alpha,\beta$ 随试验变化。
+
+`ARGUED` 先按分块制备抽样。每块从同一路线的 $p_\sigma$ 独立抽一次，并在块内复用。一块时 $U=1$。任一固定两块分法的指数角都形如 $a(\Gamma-\Gamma')$，交换两次独立抽样即反号，因此反射谱给出同一乘积分布。混用这些一块或两块分法时，只要两路使用相同的分法权重，仍然同分布。
+
+三块时，以 $F_\sigma(t)=\mathbb E_{p_\sigma}e^{\mathrm it\Gamma}$ 记特征函数，乘积均值为 $F_\sigma(t_1)F_\sigma(t_3)\overline{F_\sigma(t_1+t_3)}$。其余弦和的傅里叶窗只遇到素数幂 $2,4$。显式公式计入平滑项，四次 sinc 衰减控制截外权重。对全谱或任意 $T\ge8192$ 的闭截断，区间界给出三块均值的虚部在直路小于 $-9.5\times10^{-6}$，在折路大于 $9.5\times10^{-6}$。因此各有一半试验三次独立抽样、另一半只抽一次时，总体虚部均值的异号裕量各超过 $4.75\times10^{-6}$。每项相位的误差若至多为 $10^{-6}$ 弧度，乘积角误差至多为 $4\times10^{-6}$ 弧度，虚部总体均值的偏移至多为 $4\times10^{-6}$。这给出总体读数的符号保证。有限样本的误差还取决于试验的抽样方式。[显式公式、截尾界与有理区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291965784)
+
+同样的三个单处边际允许精确碰撞。仍各用一半试验，但三块时改从 $p_0$ 独立抽取，一块时改从 $2p_\sigma-p_0=p_0[1-\sigma\sin(B\gamma)]$ 共抽一次。后一律非负且总质量为一，混合后每个位置的边际仍是 $p_\sigma$。三块分支在两路使用同一制备，一块分支总给出 $U=1$，所以整个乘积分布完全相同。
+
 ## 按零点纵标抽样原生门词 {#ou-poisson-ordinate-gate-sampling}
 
 由[已引入的临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，以下两种制备所取的零点均可写为 $1/2+i\gamma$。
