@@ -145,6 +145,32 @@ $$
 
 `CERT` At $H=20$, the smallest of the 512 adjacent gaps is between heights 453 and 454, with $0.31043070452<s<0.31043070454$. This gives $d>0.8962177$. With $\tau<0.04896728$, a certified population reading $M_{20}\le0.01$ implies $p<0.06013$. [Gain average and spacing calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342051020) · [Full-law tail calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/c194e86aaf7e10f6ee4ba2bd1e9bbef14ce5c41b/experiments/ch39-omega-research/replay/native-axis-order/equal-gain-magnitude-mismatch.py)
 
+<a id="ou-marked-swap-lag"></a>
+
+**Resolving the delay between two coherent samples with random gain.** `MODEL` The gain scan above measures how often two draws have different magnitudes. To resolve a delay between coherent samples, couple the ordinate mode of each sample to a unit marker $\chi_\gamma$, then discard the separate marker registers. Both samples use the same preparation with half its weight on positive modes. Let $p_\gamma$ be the height probability conditional on a positive mode. The phase times are $s$ and $s+Gq$, where $q$ is the nominal delay. Draw one gain $G$ for each pair as the minimum of three independent uniform draws on $[0,4]$, independently of the route, preparation and markers. Count a click only when both samples lie in positive modes and the swap measurement yields the antisymmetric outcome.
+
+`ARGUED` For distinct positive heights $\gamma,\mu$, the two exchanged amplitudes have the same total initial phase, so $s$ drops out of the interference term. Discarding the markers leaves the overlap factor $K_{\gamma\mu}=|\langle\chi_\gamma,\chi_\mu\rangle|^2$. Counting all records gives the click probability
+
+$$
+P(q)=\frac{1-\sum_{\gamma,\mu>0}p_\gamma p_\mu K_{\gamma\mu}\,\phi(q(\gamma-\mu))}{8},
+\qquad \phi(x)=\mathbb E\cos(Gx).
+$$
+
+The minimum has density $(3/4)(1-g/4)^2$. Integration gives $\phi(x)=6(y-\sin y)/y^3$ for $y=4x$, with $\phi(0)=1$. For $y>0$ the derivative has the opposite sign to $y(2+\cos y)-3\sin y$. This expression starts at zero and increases strictly on $0<y\le3$ because its derivative is $4\sin(y/2)[\sin(y/2)-(y/2)\cos(y/2)]>0$. For $y>3$ it is at least $y-3$. Thus $P(q)$ increases strictly with $|q|$ whenever two distinct heights of positive weight have nonorthogonal markers. Assigning mutually orthogonal marker rays to all heights makes the click probability constant.
+
+`ARGUED / NUM` Give the synthetic spectrum $\pm1,\pm2,\pm3$ equal weights. Let heights $1,3$ share a marker and give height $2$ an orthogonal marker. With $b$ the light travel time along one arc, at coordinate time $5b/3$ the direct route is still waiting and the broken route has reached its corner. Their proper times are $5b/3,4b/3$. The shared calibration $\pi/(3b)$ gives nominal delays $5\pi/9,4\pi/9$. At fixed gain $G=1$, only the exchange of heights $1,3$ depends on the delay, and $\cos(10\pi/9)=\cos(8\pi/9)$ gives an exact tie. With random gain the direct-minus-broken click probability is $[\phi(8\pi/9)-\phi(10\pi/9)]/36$, between $0.00065894$ and $0.00065895$. At the common endpoint both proper times are $8b/3$, so the endpoint readings still agree. [Proper time and speed schedules](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
+
+`ARGUED` For the actual full spectrum, use the signed ordinates from classical RH [@thm-ou-ch03-imported-rh] and put $p_\gamma=m_\gamma/(Z\gamma^2)$, where $m_\gamma$ is analytic multiplicity and $Z=\sum_{\gamma>0}m_\gamma/\gamma^2$. Infinitely many heights in a finite-dimensional marker space force a nonorthogonal pair, so the population click probability identifies the absolute delay. Fix $0<r<1$ and write $k_r(v)=\phi(rv)-\phi(v)$. The zero count with multiplicity gives $\sum_\gamma p_\gamma k_r(q\gamma)\sim (1-r)q\log(1/q)/(4Z)$. Its integral constant follows from $\int_0^\infty k_r(v)\,dv/v^2=\pi(1-r)/2$ and $\mathbb E G=1$. In the pair sum, replacing $k_r(q(\gamma-\mu))$ by $k_r(q\gamma)+k_r(q\mu)$ costs $O(q^2\log^4(1/q))$ in total. Thus the markers weight the single sum by $\langle\chi_\gamma,M\chi_\gamma\rangle$, where $M=\sum_\mu p_\mu\chi_\mu\chi_\mu^*$. Its smallest eigenvalue $\lambda_{\min}$ on the fixed marker span is positive, giving
+
+$$
+\frac{\lambda_{\min}(1-r)}{16Z}
+\le\liminf_{q\downarrow0}\frac{P(q)-P(rq)}{q\log(1/q)}
+\le\limsup_{q\downarrow0}\frac{P(q)-P(rq)}{q\log(1/q)}
+\le\frac{1-r}{16Z}.
+$$
+
+The lower constant depends on the marker assignment. For instance, in three dimensions, placing all heights above a chosen threshold on a single ray orthogonal to the finite head scales the limiting coefficient by the tail mass. If each nominal delay can shift by at most $\eta q$ with $2\eta<1-r$, monotonicity leaves a gap of at least $P((1-\eta)q)-P((r+\eta)q)$. If each population probability also has absolute reporting radius $e$, its closed reporting interval is disjoint from the other exactly when the actual gap exceeds $2e$. Sampling error from a finite number of trials is a separate quantity. [Zero count with multiplicity](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Finite example and full-spectrum derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315154145)
+
 ## Can three exposures cancel a phase origin that drifts with time? {#ou-exposure-affine-phase-calibration}
 
 `MODEL` Prepare the same two-leg orthogonal route three times, taking the first-leg directions $+i,-i,+i$ with the same angle $h$ and keeping the second-leg angle fixed. Write $\theta=(1-2\lambda)h$. At exposure times $0,rT,T$, where $0<r<1$, the ideal unit phasors $z_0,z_1,z_2$ have geometric phases $\theta,-\theta,\theta$, each shifted by the instrument origin $\chi(t)$. First take $\chi(t)=\alpha+vt$ with unknown intercept and slope, both fitted for each candidate connection.
