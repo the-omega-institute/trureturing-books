@@ -194,11 +194,11 @@ $$
 
 ## 怎样用三值反馈判别反射谱相位？ {#ou-reflected-three-report-phase}
 
-在[反射谱制备与时钟模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)中，三份系统的第 $j$ 份有振幅 $(1/2,z_j/\sqrt2,e^{i\sigma\phi}z_j^2/2)$，其中 $\sigma=\pm1$ 标记路线，$z_j=e^{i(\beta+j\delta)}$。外侧先后报告，中间最后决定路线。
+在[反射谱制备与时钟模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)中，三份系统的第 $j$ 份有振幅 $(1/2,z_j/\sqrt2,e^{i\sigma\phi_\sigma}z_j^2/2)$，其中 $\sigma=\pm1$ 标记路线，$\phi_\sigma$ 取该路线两处截断给出的相位组合，$z_j=e^{i(\beta+j\delta)}$。外侧先后报告，中间最后决定路线。
 
 写 $v_r(z)=(1,z,rz^2)^{\mathsf T}$，$J=\lvert2\rangle\langle0\rvert$。第一处以 $v_1(u)v_1(u)^*/6$ 为六个测量效应，其中 $u^6=1$，并报告 $u$。收到 $u$ 后，第二处以 $v_{-1}(w)v_{-1}(w)^*/3$ 为三个效应，其中 $w^3=u^2$，并报告 $w$ 在该分支内的序号。举例说，$u=1$ 时取通常的三个三次单位根，$u=e^{i\pi/3}$ 时将它们同转 $2\pi/9$。中间实验室测二值得分 $i(uwJ-\overline{uw}J^*)$，以正得分判为 $\sigma=+1$。该得分在模式 $1$ 上为零，对应等概率的两种输出。
 
-以 $w$ 加权求和时，第二处的效应在矩阵元 $(2,0)$ 留下 $-u^2$。得分还带一个 $u$，第一处效应的三次加权和为零，恰好消去这一项。留下的期望得分为 $\sigma\sin\phi/8$。该谱制备的显式公式在这组磨光窗中只采到素数 $2$，结合截断尾界给出 $\sin\phi>0.99999$，所以两路的判对概率都超过 $0.562499$。这套读数达到允许三个系统联合测量的最坏情形最优值。第二处限为三个报告时，第一处要达到该值至少需要六个。 [局域效应、相位围界与报告数下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296782089)
+以 $w$ 加权求和时，第二处的效应在矩阵元 $(2,0)$ 留下 $-u^2$。得分还带一个 $u$，第一处效应的三次加权和为零，恰好消去这一项。留下的期望得分为 $\sigma\sin\phi_\sigma/8$。该谱制备的显式公式在这组磨光窗中只采到素数 $2$，结合截断尾界给出 $\sin\phi_\sigma>0.99999$，所以两路的判对概率都超过 $0.562499$。在两路共用一对使 $\sin\phi$ 最小的截断、等概率选路线且对仿射钟角均匀平均时，联合最优判对率为 $1/2+\min\sin\phi/16$。这给出允许两路独立选截断时的最坏情形上界，局域得分对每一路都达到这个保证。第二处限为三个报告时，第一处要达到该值至少需要六个。 [局域效应、相位围界与报告数下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296782089)
 
 ## 有限零点高度下的两次对称相位测量 {#ou-native-two-symmetric-finite-phase-tests-detail}
 

@@ -501,33 +501,7 @@ $$
 
 `ARGUED` Its first nonzero order as $t\downarrow0$ is $2\lceil m/2\rceil$. This is the lowest possible order for a finite perturbation with all proper marginals equal and simultaneous sign reversal symmetry. In the multivariate exponential expansion, a monomial missing any coordinate has expectation determined by a proper marginal, so its difference vanishes. Every other monomial has total degree at least $m$, and sign reversal removes odd total degrees. The construction above attains the lower bound. An additional model assumption can change what the marginals determine. If the ordinates form a first-order Markov chain along the route, the initial law and the adjacent pair laws already determine the full law, because the transition probability out of a positive-mass state is the joint pair mass divided by its marginal mass.
 
-**Compressing a simultaneous four-slot record.** `MODEL` Take the [equal-length waist routes with one and two right turns](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) in the same static product spacetime at the same constant subluminal speed, with matching endpoints, lengths and elapsed times. Prepare the two absolute transported-tangent inner products $0,1$ as four-way couplings $u_0=(83/100)^4,u_1=1/2$. This requires a specified preparation law. Use [@thm-ou-ch03-imported-rh] to take the centered Poisson law on the critical line, $p_\gamma=m_\gamma/[M_0(1/4+\gamma^2)]$, with multiplicity $m_\gamma$ and $M_0=2+\gamma_{\rm EM}-\log(4\pi)$. Further assume six positive ordinates within $10^{-6}$ of $14.134725,21.022040,25.010858,30.424876,32.935062,37.586178$, paired consecutively as $(a_j,b_j)$.
-
-On each of the eight directed edges of the cycle $(a_j,b_j,-a_j,-b_j)$ place mass $\ell_j/2$, where $\ell_j=\lambda/[M_0(1/2+a_j^2+b_j^2)]$, $0<\lambda\le1$. Fill each vertex's remaining mass by pairing it with itself, preserving both marginals $p_\gamma$. Set
-$$
-f_t(x,y)=\frac{\cos(t(x+2y))-\cos(t(2x+y))}{2},\qquad A_j=f_t(a_j,b_j),\quad B_j=f_t(b_j,-a_j).
-$$
-The four labels $\pm A_j,\pm B_j$ each have mass $\ell_j$, and the remaining mass has label zero. Write $S$ for the label law and take $\sigma=1$ on $A_3,B_3$, $-1$ on their negatives and zero elsewhere. The simultaneous four-slot label law is $S^{\otimes4}(1+u\prod_i\sigma_i)$, so every proper marginal agrees.
-
-The four slots share a lag $t=C+J$ per trial. The command $C$ is equally likely to be $0.1670$ or $0.1674$ and independent of the jitter $|J|\le0.0004$. Each route may use its own deterministic function $F$ with $|F(v)-v|\le\eta$, followed by additive slot errors with a common law, bounded by $b=0.00025$ and independent of the labels conditional on $t$. Retain the four sorted readings $x_1\le x_2\le x_3\le x_4$ after subtracting their minimum, hiding the labels, command and acquisition order. For $d=0.02$, select event $A$ by $x_4-x_1<d$. When both outer adjacent gaps are below $d$ and the middle gap exceeds $d$, set $m=(x_3+x_4-x_1-x_2)/2$ and select $B$ by $m>1.9$ or $C$ by $1.301<m<1.36$.
-
-In $A$ choose a uniform random perfect matching, and in $B,C$ pair adjacent slots. Randomly exchange the two pairs and independently orient each difference, denoted $V_1,V_2$. Write $\phi_E(s,v)=\mathbb E[e^{i(sV_1+vV_2)}\mid E]$. The quadratic forms of its character Gram matrix are expectations of squared moduli. Retain only
-$$
-(\phi_A(k,k),\phi_B(k,k),\phi_C(k,k),\phi_B(2k,0),\phi_C(2k,0),\phi_A(k,2k)),\qquad k=50.
-$$
-
-`ARGUED` These six population readings can agree exactly between the two routes. Put $g(t)=A_3(t)+B_3(t)$. The merging radius $\eta_c=\tfrac12\min_{|j|\le0.0004}\max_{i=0,1}|g(C_i+j)|$ satisfies $0.00150<\eta_c<0.00152$. Balance the jitter at $j_*$ where the two command values of $g$ are opposite, and take $J=j_*\pm10^{-11}$ equiprobably. Give the first command no slot errors. At the two lags of the second command use $(s,s,-s,-s)$, with $s=2\arctan(q)/k$ for $q=1/160,1/320$, respectively. Put $x=10^{-12}$, $h=\arccos(1-x)/k$ and $\eta=\eta_c-h/2$.
-
-Interval bounds show that $A$ selects exactly the records with four labels from one group, using $\{A_3,-B_3\},\{-A_3,B_3\}$ and the remaining singleton groups. $B$ selects two copies of each extreme label $\pm B_2$, and $C$ selects two copies of one extreme and two labels from the opposite active group. Let $H_\pm$ be the two calibrated active gaps, $X_\pm=1-\cos(kH_\pm)$, $S_1=X_++X_-$, $T=X_+^2+X_-^2$ and $U=X_+^3+X_-^3$. Fix $X_\pm=2x,6x$ on the first route and $T=40x^2(1+u_0)/(1+u_1)$ on the second. Write $r=1+u$, $\tau=(2\ell_3)^4/\Pr(A)$ and let $K,L,M$ be the error attenuations at frequencies $(k,k),(2k,0),(k,2k)$, respectively. Conditional on lag, the six readings are
-
-$$
-\begin{aligned}
-&K(1-\tau S_1+r\tau T/4),\ K,\ K(1-S_1/4),\\
-&L,\ L(1-S_1/2+T/4),\ M(1+\tau[-5S_1/2+(1+r)T-rU/2]).
-\end{aligned}
-$$
-
-Put $\Delta T=T_1-T_0$ and $\delta=S_1-8x$ on the second route. The three error states make $K,L,M$ linearly independent. With probabilities $(1/2,1/4,1/4)$ solve $\mathbb E[K\delta]=0$, $\mathbb E[L\delta]=\Delta T\mathbb E L/2$ and $\mathbb E[M\delta]=2\Delta T\mathbb E M/5+yx^2$. The first five means agree exactly, and the sixth difference divided by $\tau x^2$ lies in $(2,3)$ at $y=-1$ and $(-3,-2)$ at $y=1$. Hence an exact match occurs in between. All required $X_\pm$ stay in $(1.5x,7x)$, and their gaps are attainable at the stated calibration radius. The four-character Gram in $B$ has full rank, with minimum eigenvalue about $1.7291\times10^{-8}$. The complete real-spacing law still recovers $u$ through fourth moments, so it distinguishes the preparations. If both routes also share a single $F$, the first reading alone has a strict fourth-order gap when $\eta<\eta_c$. [Six-reading construction, interval bounds and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333995645)
+Compress the unlabeled four-slot record to six characteristic-function readings. Even with all slot marginals calibrated, two routes can give identical values for all six. An explicit pair of preparations and error laws realizes the equality. [Measurement and derivation](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
 
 ## C.9.5 What does verified RH give for a smoothed prime remainder? {#readout-ou-rh-prime-smoothing-window}
 
