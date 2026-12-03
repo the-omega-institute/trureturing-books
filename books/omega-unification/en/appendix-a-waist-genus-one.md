@@ -791,3 +791,32 @@ In the order short-first negative, short-first positive, long-first negative and
 ~~~sh
 python3 books/omega-unification/replay/waist-four-four-global-height.py
 ~~~
+
+## Two bounded exclusions for rational four-versus-four returns {#ou-waist-four-four-bounded-exclusions}
+
+The [four-edge formulas](#ou-waist-four-four-direct-transport) yield two finite exclusions in all four pinned mountings. For unequal absolute first angles, there is no rational synchronization when both reduced first half-angle denominators are at most $24$. In the real phase-ratio branch, there is no rational synchronization when the reduced relative Cayley parameter $\tau=n/d$ has $\max(|n|,d)\le128$. The second bound leaves the rational first angles unrestricted.
+
+Fix two signed first half-angle tangents $t,s\in(-1,1)\setminus\{0\}$. For each arm compute the reset numerator and denominator from the four-edge formula at the common transport $P_\tau$. After cancelling the common factor $1+\tau^2$ in the homogeneous expression, both are polynomials of degree at most four in $\tau$. Equality of the two resets gives a polynomial of degree at most eight by cross multiplication. The replay enumerates the reduced signed $t,s$ with denominators at most $24$ and $|t|\ne|s|$. In each mounting all $127448$ ordered pairs give nonzero polynomials without a rational root. This excludes the entire finite Cayley chart for those first-angle pairs. The earlier half-turn exclusion covers the missing chart point.
+
+For the second result write the length phase of an arm as $B(\Lambda+\mathrm{i}q)$, with $\Lambda=|\ell|>0$, $q>0$, and $B=K/q^2$ a rational unit complex number. The reset is $R/q^2$. Equality of phases and a real ratio of the two factors $B$ force that ratio to be $1$ because both $\Lambda+\mathrm{i}q$ lie in the open first quadrant. Hence $q^2$, $R$ and $K$ agree on the two arms. A rational marked arm has rational $q$ by its penultimate-vertex formula.
+
+At $p=19,23,31,43,67$, the half-angle controls reduce projectively. The homogeneous denominator $x^2+y^2$ is a unit for any primitive projective pair modulo these inert primes. For every relative transport residue the replay enumerates all first-angle residues for each arm. It retains square values of $q^2$, including zero, and all formal signs in $K$. Disjoint sets of triples $(q^2,R,K)$ exclude the transport residue. The comparison uses the equal numerators even at residues where $q^2$ vanishes.
+
+| Mounting | Finite transport values of height at most $128$ | Values left by the five-prime sieve |
+| --- | ---: | ---: |
+| Short-first negative | $20087$ | $822$ |
+| Short-first positive | $20087$ | $434$ |
+| Long-first negative | $20087$ | $618$ |
+| Long-first positive | $20087$ | $186$ |
+
+At each surviving transport the replay eliminates the second first-angle parameter from the reset equation and either signed equality $\ell_1=\pm\ell_2$. It checks every admissible rational root of the resultant by a gcd in the remaining parameter. The two signs cover equality of absolute middle cosines, and the strict acute constraints keep the discarded denominator factors nonzero. All remaining fibres are excluded. The first bound and this second bound apply to different parameters of a prospective synchronized pair.
+
+In the positive mountings, the reset congruence constrains the next digit modulo $23$. For the short-first mounting use $(\tau,t,s)=(3,6,9)$ as base. Increment the controls by $23h,23j,23k$. Equal reset then requires $12+8h+17j+18k=0\bmod23$. In the long-first mounting the base is $(3,6,14)$ and the condition is $22+8h+17j+5k=0\bmod23$. Both reset denominators are units at $23$. Expanding the rational reset in the three increments eliminates every second-order term modulo $529$. The replay checks the constant and the three coefficients by the base value and three unit increments. The two base classes themselves are excluded modulo $529$, at arbitrary control height and in either phase-ratio branch.
+
+The height bound $2048$ also constrains the directed relative rotation itself. For a reduced transport $a/b$, the rotation cosine and sine have the same reduced denominator $(a^2+b^2)/\gcd(2,a^2+b^2)$. Indeed coprimality of $a,b$ rules out any odd prime common to $a^2+b^2$ and either numerator $b^2-a^2$ or $2ab$. The common factor at two is exactly two when both are odd. The excluded half-turn and direct transports leave $a,b$ nonzero. Therefore each reduced denominator of a rational four-versus-four match is at least $(2049^2+1)/2=2099201$. [Height exclusion](#ou-waist-four-four-global-height)
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-unequal-first-scan.py
+python3 books/omega-unification/replay/waist-four-four-real-ratio-sieve.py
+python3 books/omega-unification/replay/waist-four-four-reset-lift.py
+~~~
