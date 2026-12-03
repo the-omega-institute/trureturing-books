@@ -8,7 +8,7 @@ const CARDS = [
   ['complete-prime-rotor-spherical-filling', 'fill', 3, 'roFill', '323/325'],
   ['missing-odd-prime-clifford-24-cage', 'cage', 5, 'roCage', '· 24 · 6 · 12/13'],
   ['missing-transverse-and-conjugate-collapse', 'collapse', 4, 'roCollapse', 'detGram3 = 0'],
-  ['missing-bridge-arc-holonomy-and-dag-gap', 'bridge', 4, 'roBridge', 'Σ = 3']
+  ['missing-bridge-arc-holonomy-and-dag-gap', 'bridge', 4, 'roBridge', 'Σe = 3']
 ];
 const OMEGA = 'D5/S3/Quantum/AURICOmega/';
 const LEAN = [
@@ -205,7 +205,7 @@ for (const [station, [p, q]] of [[1, 1], [3, 4], [1, 2], [1, 3], [0, 1]].entries
   const radius = Math.sin(2 * Math.atan2(p, q));
   const volume = radius ** 3;
   const gram = gramDet([[1, 0, 0, 0], [1, 1, 0, 0], [denominator, q ** 2 - p ** 2, numerator, 0]]);
-  check(`conjugate aperture ${p}/${q} gives radius, cubic volume and detGram3 = R²/4`,
+  check(`conjugate aperture ${p}/${q} gives radius, cubed waist radius and detGram3 = R²/4`,
     collapse.mode === 'conjugate' && collapse.k === station && close(spindle.R, radius)
     && close(spindle.V, volume) && close(spindle.gram, gram) && close(gram, radius ** 2 / 4)
     && equalsFraction(spindle.exact.nu, p, q) && equalsFraction(spindle.exact.R, numerator, denominator)
@@ -231,7 +231,37 @@ for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
     && same(bridge.g, lifted) && same(bridge.locked, locked) && bridge.back === lifted[0] + loop
     && equalsFraction(bridge.exact.lam, quarters, 4) && equalsFraction(bridge.exact.loop, loop * 4, 4)
     && equalsFraction(bridge.exact.face, (edges[2] - differences[2]) * 4, 4)
-    && (await readout('roBridge')).includes(`Σ = ${bridge.exact.loop}`), JSON.stringify(bridge));
+    && (await lab.locator('#plotMeta').textContent()).includes(`Σe = ${bridge.exact.loop}`)
+    && (await readout('roNote')).includes('λ = 1') && (await readout('roNote')).includes('0 ≤ λ < 1')
+    && (await readout('roBridge')).includes(`Σe = ${bridge.exact.loop}`), JSON.stringify(bridge));
+}
+const stageLabels = () => lab.locator('.stage .tags .tag:not([hidden])').evaluateAll((tags) =>
+  tags.map((tag) => ({ text: tag.textContent.trim(), color: tag.classList.contains('c-mg') ? 'magenta' : tag.classList.contains('c-cy') ? 'cyan' : '' })));
+for (const t of [0, 1.1e-9, 0.001, 0.003, 0.01]) {
+  await lab.evaluate((value) => window.ARC_GAP_DEBUG.setState({ scene: 'bridge', t: value }), t);
+  await settle(lab);
+  const { bridge } = await state(lab);
+  const labels = await stageLabels();
+  const seam = labels.find((tag) => tag.text.startsWith('Σe'));
+  const whole = t === 0;
+  const textOK = whole ? seam?.text === 'Σe = 0' : bridge.loop < 0.005 ? seam?.text === 'Σe > 0' : seam?.text.startsWith('Σe ≈');
+  check(`bridge at t = ${t} labels the represented loss and vertex matches`,
+    (whole ? bridge.loop === 0 : bridge.loop > 0) && (t !== 1.1e-9 || bridge.loop < 1e-9)
+    && bridge.lockedCount === (whole ? 6 : 3) && textOK && seam?.color === (whole ? 'cyan' : 'magenta')
+    && labels.some((tag) => tag.text === '[y, x, x] = y') === whole
+    && (await readout('roBridge')).includes(whole ? '6/6' : '3/6'), JSON.stringify({ bridge, labels }));
+}
+for (const t of [3.999, 4]) {
+  await lab.evaluate((value) => window.ARC_GAP_DEBUG.setState({ scene: 'collapse', mode: 'conjugate', t: value }), t);
+  await settle(lab);
+  const { collapse } = await state(lab);
+  const labels = await stageLabels();
+  const positive = t < 4;
+  check(`spindle at t = ${t} distinguishes an open waist from exact collapse`,
+    (positive ? collapse.conjugate.R > 0 && collapse.conjugate.R < 0.001 : collapse.conjugate.R === 0)
+    && (collapse.conjugate.dphi !== null) === positive
+    && labels.some((tag) => tag.text.includes('one curve · volume 0')) === !positive
+    && labels.some((tag) => tag.text.includes('ΔΦ undefined')) === !positive, JSON.stringify({ collapse, labels }));
 }
 await lab.context().close();
 
