@@ -1,7 +1,6 @@
 # D.5 射线目录与镜像对比度
 
 [矩形上的三元比较](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-ternary-rectangle)引出一个更一般的问题。给定一组射线，观察者可以恢复哪些符号，需要多少次运算？答案取决于射线目录、所要求的对比度，以及最终读数所用的参照。
-
 ## D.5.1 有符号旋量与射线的次序比较 {#mirror-ou-native-ternary-projective-reading}
 
 `MODEL` 若仪器只读旋量射线，可用射影重叠 $P(U,V)=\langle U,V\rangle^2$ 比较两个终点。三元运算在射线上良定义，因为任一输入变号只会使输出整体变号。用上式两种次序的结果分别与 $C$ 比较，得到
@@ -14,7 +13,6 @@ $$
 任意一个代表元变号都会同时翻转 $S,D$，故两个读数及其差均与代表元无关。这一项有序射影检验能区分两种补角当且仅当 $SD\ne0$。例如取 $Q=1,A=i,B=j,C=k$，四个旋量两两正交，$D=1$ 而 $S=0$。两种补角为 $k,-k$，有符号的 AXIOM-Ω 读数为一与零，射影读数都为一。这个例子在保持满秩时仍丢失次序信息。
 
 在上述原生矩形上令 $h=\sin^2a\sin^2b$。正确补角和反向补角的射影读数差的模为 $4h(1-h)$。因此每个严格锐角的非退化矩形都可由此读数辨别两种补角。当 $a=b=\pi/2$ 时，极限矩形的四个顶点两两正交，射影差又降为零。对于两条都很短的边，差的首项为 $4a^2b^2$，给出读出次序所需分辨的尺度。
-
 ## D.5.2 射线目录缺少哪些符号？ {#mirror-ou-ray-gram-cycle-signs}
 
 若两个带标签镜像目录属于不同的保定向类，[一次与两次运算的判据](#mirror-ou-ray-ternary-depth-classification)决定取得正分离量所需的最少运算数。[有限程序的同余障碍](#mirror-ou-ray-congruence-obstruction)检验分离量能否达到一。
@@ -69,7 +67,6 @@ $$
 $$
 
 内，两个已知镜像可由这次嵌套检验分辨；任意只做一次运算的目录内比较，其误差区间均有交集。随着 $\theta$ 趋零，单次检验最优间隔与这个两次检验间隔之比为 $\tan\theta$。所以判断原生正交的可观测等价性时，允许多少次合成与仪器的绝对分辨率须一并给定。
-
 ## D.5.3 多一次三元运算能提高多少分辨率？ {#mirror-ou-ray-three-step-optimum}
 
 `MODEL` 取星形目录的有理射线 $h=(1+2i+3j+4k)/\sqrt{30}$ 与四条坐标射线。一次操作可取任意三个可重复制备的现有操作数，允许重复选同一射线，最后与一个原目录射线比较。比较的两种输入为原目录及其四元数共轭。这里统计三元操作的总次数，每次已经制备的中间射线可在后续步骤中复用。
@@ -83,7 +80,6 @@ $$
 最后与 $h$ 比较。即使两次运算已使镜像可分，第三次仍可把这个例子的读数间隔从约 $0.427$ 提高到约 $0.960$。
 
 为核对最优性，每个可用状态记录为一对射线，分别是同一程序在两个镜像上的输出。非零整四元数可代表射线，消去坐标公因子并统一整体符号即可精确去重。一次运算在原有五对之外产生 $26$ 个新状态对。枚举可以在前两步中同时制备的两个新状态，消去存放顺序得到 $1051$ 种组合。每个组合均与原目录合用，遍历第三次的三个操作数和最后的比较对象。至多两次和至多三次可达的不同输出对分别有 $200$ 与 $3364$ 个。这种计数保留了两个中间结果能否在同一程序预算中制备的信息。
-
 ## D.5.4 两个镜像上的联合可达闭包 {#mirror-ou-mirror-joint-reachability}
 
 `ARGUED` 在允许重复使用精确制备并取任意有限个三元操作的模型中，还可以求出两个镜像输出的联合闭包。以标量射线为基点，旋量射线构成旋转群 $SO(3)$，乘法和取逆分别由 $[X,1,Y]$ 和 $[1,X,1]$ 实现。把中心 $h=\cos\theta+n\sin\theta$ 看作绕单位轴 $n$ 的空间旋转 $R$，转角为 $2\theta$。设 $n$ 的三个坐标都非零，且 $\theta/\pi$ 无理。一个程序在两个镜像上的成对输出所生成的群，其闭包是整个 $SO(3)\times SO(3)$。
@@ -98,23 +94,18 @@ $$
 其中第二式说明反对角方向的括号变为对角方向。先用坐标半周同时共轭第一对，就能把 $n$ 的任意两个坐标同时翻转。由于三个坐标非零，这些向量张成全部三维空间。故得到完整的反对角子空间，其李括号再张成对角李代数。两者张成乘积群的六维李代数，而乘积群连通，所求闭包即为全群。这个论证采用闭子群定理。 [MIT 18.755](https://live.ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
 
 在 $h=(1+2i+3j+4k)/\sqrt{30}$ 上，$2\cos(2\theta)=-28/15$。若 $\theta/\pi$ 有理，它就会是一个有理代数整数，须为整数，因此这个例子满足无理性条件。给定任意正容差，都有一个有限程序使两个输出分别接近标量射线与 $i$ 射线，使相对标量参照的射影间隔接近一。达到这种精度所需的操作次数及是否存在精确满幅程序，还须另行分析。
-
 ## D.5.5 只能逼近满幅的有理射线例子 {#mirror-ou-ray-congruence-obstruction}
 
 [只能逼近满幅的有理射线例子](ch03-s04-norm-thirty-ray-contrast.md#hub-ou-ray-congruence-obstruction)。
-
 ## D.5.6 平方范数为三十时，读数能精确相差一吗？ {#mirror-ou-norm30-mod-four}
 
 [平方范数为三十时，读数能精确相差一吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-ou-norm30-mod-four)。
-
 ## D.5.7 按整数高度计数，哪些中心只能逼近满幅？ {#mirror-integer-hub-height}
 
 [按整数高度计数，哪些中心只能逼近满幅？](ch03-s04-norm-thirty-ray-contrast.md#hub-integer-hub-height)。
-
 ## D.5.8 缩短中心弧时，需要多少次操作才能分辨镜像？ {#mirror-shrinking-arc-cost}
 
 [缩短中心弧时，需要多少次操作才能分辨镜像？](ch03-s04-norm-thirty-ray-contrast.md#hub-shrinking-arc-cost)。
-
 ## D.5.9 有限次能恰好分辨的中心，也可以任意靠近恒等射线吗？ {#mirror-finite-unit-contrast}
 
 [有限次能恰好分辨的中心，也可以任意靠近恒等射线吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-finite-unit-contrast)。
@@ -930,6 +921,16 @@ $$
 
 严格优势恰在 $0<k<32/49$ 出现，此时最优 $x$ 位于区间内部。例如取 $k=2/7$，两种经典分组都给 $110h$。量子比特给 $(20+135/\sqrt2)h$，同先验单次辨认率等于迹距离加一再除以二。窗外送达率改变的是终点还能利用哪一部分中途记录。
 
+- <a id="mirror-arc-clifford-path-sum-depends-on-route-measure"></a> [同一紧致环面上，等预算、共端点的弧是否唯一确定归一化路径和？](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#four-turn-phase-clifford-path-sum-depends-on-route-measure)
+
+- <a id="mirror-arc-all-diagonal-trigram-right-turn-reunions"></a> [四拍直角重逢在整个连续起点球上还允许哪些三爻？](appendix-g-native-population-clock-calibration.md#four-turn-gates-all-diagonal-trigram-right-turn-reunions)
+
+- <a id="mirror-arc-native-four-tick-fractran-address-trace"></a> [一次与两次转向的四拍重逢能否由一个整数 FRACTRAN 程序实际读出？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-four-tick-fractran-address-trace)
+
+- <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [两条原生弧都保持相干，为什么合并记录后仍可能看不见条纹？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
+
+- <a id="mirror-arc-four-tick-single-shot-prime-tag"></a> [每个零点只读一次四拍合束器，随机的探测结果还能保留素数幂极限吗？](appendix-g-native-population-clock-calibration.md#four-turn-gates-four-tick-single-shot-prime-tag)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
@@ -985,3 +986,15 @@ $$
 [用四项标量读数辨认门作用](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-four-scalar-gate)
 
 [带时钟的矩形与观察者读数](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)。
+
+## 本节实验所用的圆弧与门
+
+- <a id="mirror-arc-eight-octant-clock-metric"></a> [静止钟和八组符号方向的钟率，能否确定任意分段匀速路线的固有时？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric)
+- <a id="mirror-arc-common-endpoint-clock-reconstruction"></a> [只读到达终点的钟，能否恢复途中何时沿哪个方向变慢？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-common-endpoint-clock-reconstruction)
+- <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a> [共端点的两轴钟实验能否放在克利福德环面上，并回到同一条霍普夫纤维？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)
+- <a id="mirror-arc-joint-clock-hopf-phase-history"></a> [在同一条霍普夫纤维上会合，同时读随身钟和水平输运，能否确定沿途的整体时程？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history)
+- <a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a> [同端点实验至少要允许几次直角转向，才能辨认每个连续的非恒定度规时程？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-clock-and-phase-sufficiency)
+- <a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a> [若每次转向后都必须沿选定方向走满一段时间，哪些时刻的度规差还能辨认？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-minimum-dwell-invisible-intervals)
+- <a id="mirror-arc-finite-grid-three-turn-reconstruction"></a> [把一拍切成有限格，怎样从终点相位重建每格的平均度规差？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-finite-grid-three-turn-reconstruction)
+- <a id="mirror-arc-native-gate-right-turn-clock-reunion"></a> [在 64 个原生双侧卦门里，能否让一次与两次直角转向在四拍后同钟重逢？](appendix-g-native-population-clock-calibration.md#mirror-arc-native-gate-right-turn-clock-reunion)
+- <a id="mirror-arc-four-native-ticks-horizontal-hopf-phase"></a> [四拍重逢的两条原生路线，在标准霍普夫联络下相差多少？](appendix-g-native-population-clock-calibration.md#mirror-arc-four-native-ticks-horizontal-hopf-phase)

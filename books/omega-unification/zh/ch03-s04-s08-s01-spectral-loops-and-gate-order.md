@@ -854,3 +854,57 @@ p_j=\frac{1+2\operatorname{Re}(A\overline{v_j})}{3},
 $$
 
 这里的“最佳”指在所有实零和扰动上，使最小的振幅响应 $|\Delta A|/\|\Delta p\|_2$ 尽可能大。为看清它的上界，将三个相位列向量减去它们的平均值 $\bar v$。所得实线性映射在零和平面的两个奇异值平方之和为 $\sum_j|v_j-\bar v|^2=3-|\sum_jv_j|^2/3\le3$。较小者的平方至多是 $3/2$。等边设置在两个方向上都达到 $3/2$，给出上式。要取等，三个单位相位之和必须为零，即须构成等边三角形，所以全部最佳设置满足 $\theta/5\equiv\pm2\pi/3\pmod{2\pi}$。此误差尺度针对标定后的复振幅。若两项分量由有限计数估计，还需按各自读数的方差传播统计误差。
+
+## 圆弧路径的相位、停留时间与观测 {#four-turn-phase}
+
+<a id="four-turn-phase-clifford-path-sum-depends-on-route-measure"></a>
+
+**同一紧致环面上，等预算、共端点的弧是否唯一确定归一化路径和？** `MODEL` 沿用[克利福德环面的同端点弧与联络](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)。本实验允许细分格之间任意转向。把实验室时间 $T$ 分为 $M=2N$ 个等长格，$\Delta=T/M$。每条路线在恰好 $N$ 格走第一轴、其余格走第二轴。所有路线同一时刻抵达同一旋子端点。取各格内度规时程 $d$ 的平均值为 $D_j$，把第一轴记为 $\sigma_j=1$、第二轴记为 $\sigma_j=-1$。以标准圆球输运为参照，给每条路的相位取 $\Phi=(s\Delta/\sqrt2)\sum_j\sigma_jD_j$，对 $e^{i\Phi}$ 作归一化加权和。这里明确给定了联络、权重与相位参照。
+
+`ARGUED` 首先，令所有 $\binom{M}{N}$ 条平衡路线权重相等。互补路线使 $\Phi$ 反号，因而路径和 $V_M=\mathbb E e^{i\Phi}=\mathbb E\cos\Phi$ 为实数。由对称性 $\mathbb E\sigma_i=0$。对 $\sum_i\sigma_i=0$ 平方取平均得 $i\ne j$ 时 $\mathbb E(\sigma_i\sigma_j)=-1/(M-1)$。令 $\bar D=M^{-1}\sum_jD_j$，于是
+
+$$
+\begin{aligned}
+\operatorname{Var}\Phi
+&=\frac{s^2\Delta^2}{2}\frac{M}{M-1}\sum_{j=1}^{M}(D_j-\bar D)^2,\\
+0\le 1-V_M&\le\tfrac12\operatorname{Var}\Phi .
+\end{aligned}
+$$
+
+最后一个界来自 $1-\cos x\le x^2/2$。若 $|d|\le d_{\max}$，就有 $1-V_M\le s^2 T^2 d_{\max}^2/[4(M-1)]$。因此即使大多数路线有很多次转向，沿这套权重细分仍得到 $V_M\to1$。
+
+再在相同实验中固定 $d(t)=\epsilon\sin(4\pi t/T)$。取 $M$ 为四的倍数，仅给第一轴时间集 $[0,T/4]\cup[T/2,3T/4]$ 和它的补集各一半权重。两路线的相位为 $\pm\sqrt2s\epsilon T/\pi$，在任一级细分的相干和都是 $\cos(\sqrt2s\epsilon T/\pi)$。取 $0<\sqrt2s\epsilon T/\pi<\pi/2$ 就与前一种极限严格不同。紧致空间、旋子端点、实验室总时间和输入历史在两次比较中相同。要由路径积分预测干涉幅，还需要指定路径如何制备或赋权，以及沿途积累的作用量或相位。
+
+<a id="four-turn-phase-same-clock-one-two-turn-spin-readout"></a>
+
+**同钟到达的两条直角路线，在怎样的自旋观察下仍等价？** `MODEL` 在[克利福德环面的同端点路线](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)中取各向同性时程 $d(t)=0$，比较一次转向（第一轴、第二轴，各半拍）和两次转向（第一轴四分之一拍、第二轴半拍、第一轴四分之一拍）。两路线的旋子端点、固有时和标准霍普夫输运相同。现在给随行探针另设一项可校准的自旋输运。沿第一轴、第二轴分别使用正交单位虚四元数 $I,J$ 作生成元。设沿任一轴连续走半拍的旋子参数都是 $u$，记 $X=\exp(Iu/2)$、$Y=\exp(Ju)$。按行进顺序向右乘入各段，则探针记录 $U_1=X^2Y$ 与 $U_2=XYX$。
+
+`ARGUED` 因为 $U_2=X^{-1}U_1X$，只看单个探针旋子的共轭类时，两个结果对任何 $u$ 都相同。在公用固定自旋标架中，由标定的模型可算出相对旋子 $C=U_1^{-1}U_2$。所测的是两个制备输出射线的保真度，它在 $C$ 换号时不变。要测得旋子符号，还需带已知相位参照的两臂相干比较。由 $IJ=-JI$ 得 $|U_1-U_2|=|XY-YX|=2|\sin(u/2)\sin u|$。两者都是单位四元数，故
+
+$$
+r=\operatorname{Re} C=1-2\sin^2(u/2)\sin^2 u .
+$$
+
+把 $C$ 的虚部向量记为 $v$。用布洛赫向量 $n$ 的纯态作为探针，两路线输出射线的保真度为 $r^2+(v\cdot n)^2$，这是 $|\langle n|C|n\rangle|^2$ 的泡利矩阵展开。若 $v\ne0$，沿它制备时保真度为一，垂直制备时保真度降到 $r^2$。例如 $u=\pi/2$ 时 $U_1=IJ$、$U_2=J$、$C=I$。若输入态的布洛赫向量沿 $I$ 轴，两条路线给出相同的输出射线。若输入态的布洛赫向量垂直于 $I$ 轴，两条路线给出正交的输出射线。这里明确给定了额外探针的输运规则和读出标架，才有这个可区分的量。
+
+<a id="four-turn-phase-analytic-history-quarter-dwell-threshold"></a>
+
+**已知时程只有有限个傅里叶模时，最短停留时间留下的盲区还会破坏精确辨认吗？** `MODEL` 在[带最短停留时间的三转向实验](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-minimum-dwell-invisible-intervals)中，保持每轴总时长 $H=T/2$，令每段至少持续 $h$。取 $0<s<1/\sqrt2$，连续时程的值在 $(-1,1)$ 内。现增加一个可检验的模型限制，令时程在包含整个观测区间的连通开区间上实解析，有限傅里叶多项式满足此条件。
+
+`ARGUED` 若 $0<h<T/4$，三个转向时刻仍有开集可选。之前的区间积分论证表明，两种制备的相位完全相同时，$f=\tilde d-d$ 在一个非空开区间内恒定。两种制备的终点钟也相同时，$g(\tilde d)-g(d)$ 在该区间内恒定，其中 $g(x)=\sqrt{1-s^2-s^2x}-\sqrt{1-s^2+s^2x}$。两种差都实解析，故各自在全观测区间上恒定。于是 $\tilde d=d+k$。若 $d$ 非恒定，对其值域内部有 $g'(x+k)=g'(x)$，而 $g'$ 随 $|x|$ 严格递减，故 $k=0$。此论证使用全部允许路线的精确读数与解析先验。
+
+阈值 $T/4$ 已对一次谐波达到。取 $0<b<c$、$b+c<1$ 及 $d_\pm(t)=\pm c+b\cos(2\pi t/T)$。当 $T/4\le h\le H$ 时，至多三次转向的任何合法设置都是完整四分之一拍的并。相位中的恒定差 $2c$ 被两轴等时长消去。记 $u=b\cos(2\pi t/T)$，两轴钟率之和是 $d$ 的偶函数，所以它在两种制备上的全拍积分由平移半周期而相同。两轴钟率之差的制备对比则为 $g(c+u)+g(c-u)$，它是 $u$ 的偶函数，四个季度内的积分完全相等。任一合法设置恰选两个季度走第一轴，便消去了这部分钟差。因此这两条处处相差 $2c$ 的解析时程同时给出相同的末钟与末端相位。
+
+<a id="four-turn-phase-phase-grid-sharp-minimax-error"></a>
+
+**每格均值相对参考格的最坏误差能否精确算出？** `MODEL` 沿用[有限格终点相位仪](appendix-a-native-transverse-probe-resolution.md#mirror-arc-finite-grid-three-turn-reconstruction)，设 $g=\sqrt2s\Delta>0$，每个报告与真实相位的圆周角误差至多 $\eta$，所有设置共享一个未知零点。目标是在 $|D_i|<1$ 下同时估计所有实数差 $D_i-D_r$，误差取最大逐格绝对值。以 $W=\{0,\ldots,N-1\}$、$r=N-1$ 为起点，定义 $Q_j=(W\setminus\{r\})\cup\{j\}$（$N\le j<2N$）及 $P_i=(W\setminus\{i\})\cup\{N\}$（$0\le i<r$）。连同 $W$ 共 $2N$ 个设置。每条路线至多三次转向。$Q_j$ 与 $W$ 的角差测 $g(D_j-D_r)$，$Q_N$ 与 $P_i$ 的角差测 $g(D_i-D_r)$，因此每个输出只需一次相减。
+
+`ARGUED` 用 $\|u\|_{2\pi}$ 表示到 $2\pi\mathbb Z$ 的距离。最坏情形下所能保证的最小误差正好是
+
+$$
+E_*=\tfrac12\sup\{0\le z<4:\ \|gz\|_{2\pi}\le4\eta\}.
+$$
+
+一对角读数的差误差至多 $2\eta$。对某一格，所有与报告相容的真实差在 $(-2,2)$ 内，任意两个的距离 $z$ 必满足上式的约束。取该可行集上下确界的中点便达到上界。
+
+要证下界，固定 $i\ne r$。对任何满足条件的 $z$，取两种格均值向量 $D^\pm=\pm(z/4)(2e_i-\mathbf1)$。它们第 $i$ 格相对第 $r$ 格的目标相差 $z$。这些绝对值严格小于一的均值可用格内常值平台与足够短的光滑过渡实现。对于任一平衡路线，两种相位在相同零点下的差为 $\pm gz/2$。令 $n$ 为最近于 $gz/(2\pi)$ 的整数，再把两制备的公共零点相差设为 $n\pi$。每条路线的两相位圆周距离均至多 $2\eta$，同一个中点报告可同时与二者相容。因此即使用到所有平衡路线，最坏误差也至少为 $z/2$。当 $2g+2\eta<\pi$ 且 $\eta\le g$ 时，公式化为 $E_*=2\eta/g$。当 $g=\pi/2$ 时，任意 $\eta>0$ 都给出 $E_*=2$。

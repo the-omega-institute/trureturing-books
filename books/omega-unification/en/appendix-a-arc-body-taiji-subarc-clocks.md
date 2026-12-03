@@ -98,6 +98,28 @@ The function $J$ increases from zero to two and $0<K<2/3$. When $v$ increases, $
 
 The crossing has $J'>K'$ and occurs at $R_*>0$, so $\Phi_{RR}(R_*)<0$. For phase deficit $s=\Phi(R_*)-\Phi>0$ the two local preimages are $R_* \pm \sqrt{2s/|\Phi_{RR}(R_*)|}+O(s)$. The inverse thus has square-root resolution near the maximum even when a separate measurement identifies its branch.
 
+### Joint recovery from Cayley angle and Hopf phase {#ou-cayley-angle-anchored-phase-inverse}
+
+`ARGUED` Write $z=(\rho-1)/\rho=Re^{i\alpha}$ for $\rho=\sigma+i\gamma$, with $0\le\sigma\le1$ and $\gamma>0$. The exact inverse is $\rho=1/(1-z)$. With $D=1+R^2-2R\cos\alpha$ it gives $\sigma=1/2+(1-R^2)/(2D)$ and $\gamma=R\sin\alpha/D$. Differentiation gives $\partial_R\rho=(\rho^2-\rho)/R$ and $\partial_\alpha\rho=i(\rho^2-\rho)$. At $R=1$ the Jacobian in $(R,\alpha)$ is diagonal with both diagonal entries $-(\gamma^2+1/4)$. In particular an angle change at fixed unit scale preserves the real part exactly. Classical RH supplies that unit scale for nontrivial zeros.
+
+For the strip perturbation experiment let $T\le\gamma\le2T$, $t=T/\gamma$, and $a=1/2-\sigma$. Uniformly over the strip and band, $T^2(R-1)=at^2+O(T^{-2})$ and $T\alpha=t+O(T^{-2})$. The first follows from $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$. For the second, expand $\arctan(\gamma/(\sigma^2+\gamma^2-\sigma))$ on its positive high-height branch. At a fixed join-anchored planar angle the calibrated phase report $T^2(\Phi_R-\Phi_1)/(\partial_R\Phi_1)$ has the same radial limit. Thus the limiting two coordinates are $(at^2,t)$ for $a\in[-1/2,1/2]$, $t\in[1/2,1]$.
+
+Let $\eta_x,\eta_t$ bound the absolute errors of the two limiting reports. Set $\delta=2\eta_x$ and $s_*=\min(1,1/2+2\eta_t)$. The sharp worst real-part error is half the diameter
+
+$$
+\mathcal D=
+\begin{cases}
+\dfrac12-\dfrac{1/8-\delta}{s_*^2},&0\le\delta\le1/8,\\[4pt]
+\min(1,4\delta),&\delta\ge1/8.
+\end{cases}
+$$
+
+The midpoint of the feasible $a$ interval attains half its diameter. A pair fits one report exactly when the two noiseless reports are within twice each error tolerance. For angle coordinates $t\le s$, sign symmetry lets the offsets be ordered $a\ge b$. The gap $a-b$ is maximized at $a=1/2$, $b=\max(-1/2,((t^2/2)-\delta)/s^2)$, because $t^2/s^2\le1$. If $\delta<1/8$, take $s=\min(1,t+2\eta_t)$ and then $t=1/2$, since $(t^2/2-\delta)/(t+2\eta_t)^2$ is nondecreasing and remains so under the cap on $s$. For $\delta\ge1/8$ a negative numerator $\delta-t^2/2$ yields a gap below $1/2$. Otherwise $s=t$ and $t=1/2$ maximize the gap. Uniform convergence of the two coordinates gives the same limiting radius for positive normalized tolerances, by enlarging the tolerances for the upper bound and using strictly smaller tolerances for the lower bound.
+
+If the angle tolerance is zero, a common interior $t$ fixes the angle $\alpha=t/T$. Its positive height solution is $[1+\sqrt{1+4\tan^2\alpha\,\sigma(1-\sigma)}]/(2\tan\alpha)=T/t+O(T^{-1})$. This realizes a pair at the same exact angle. If the radial tolerance is zero, solve one strip offset to match the other radius exactly. The normalized radius has positive offset derivative tending to $t^2$, so the correction is $O(T^{-2})$ for interior pairs approaching the limiting optimum. Both coordinates exact determine the parameter by complex inversion.
+
+An exact radial report alone, with no angle, has finite-height worst error $(\sqrt{16T^4+3T^2}-4T^2)/2$, tending to $3/16$. For $k=R^2-1>0$ the radius fiber is $\sigma=(\sqrt{1+k-k^2\gamma^2}-1)/k$. Its width over $[T,2T]$ increases with $k$ while the full band is feasible, since the integrand $k\gamma/\sqrt{1+k-k^2\gamma^2}$ increases there. After the boundary $k=1/(4T^2)$, the high endpoint is cut off by $\sigma=0$ and the width strictly decreases. At the boundary the remaining endpoint solves $\sigma^2+8T^2\sigma-3T^2=0$. The strip reflection $\sigma\mapsto1-\sigma$ sends $R$ to $1/R$ and gives the same width on the other branch.
+
 ### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are
