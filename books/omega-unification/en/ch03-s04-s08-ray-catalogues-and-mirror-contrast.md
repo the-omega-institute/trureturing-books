@@ -979,6 +979,18 @@ $$
 
 Since $z^2=1-x^2-y^2$ and $\tan(|\Omega|/2)=z/(1+x+y)$, we have $K=(1+x+y)/\sqrt{(1+x)(1+y)}=(1+2AB)/(A+B)$. For $z>0$ we have $\sin a\sin b>\cos a\cos b$, so $\ell>\pi/2$ and $K-2A=(1-2A^2)/(A+B)>0$. Thus $B=(1-KA)/(K-2A)$ and the lengths are $\ell/2\pm\arccos B$. Exchanging $x$ and $y$ gives the same clock and fringe readings. Recording the waypoint time $a/\omega$ also fixes the order. When $z=0$, every floor pivot gives $\ell=\pi/2$ and $P=0$. These two endpoint readings cannot locate a mark along the same direct arc traversed at constant speed.
 
+<a id="mirror-arc-exact-triad-prime-fourth-gap"></a>
+
+**Once three orthogonal windows are installed, which hidden axis is hardest to distinguish from a uniform sphere?** `ARGUED` In the [three-window experiment](#mirror-arc-three-windows-test-hidden-prime-axis), let $w_i$ be the squared coordinate of the hidden unit axis along window $i$, and let $p(w)=(-3+30w-35w^2)/10$ be that window's fourth-moment deviation. Read the largest absolute deviation over the three windows. Set
+
+$$
+u=\frac{11-2\sqrt{11}}{35},\qquad v=1-2u,\qquad e_*=p(u)\simeq0.01981144 .
+$$
+
+The equation $p(u)+p(1-2u)=0$ reduces to $175u^2-110u+11=0$. Its smaller root gives $p(v)=-e_*$. A coordinate with $|p(w)|<e_*$ must satisfy either $w<u$ or $1/2<w<v$. Indeed, $p$ is concave on $[u,1/2]$ with $p(1/2)>p(u)$, and on $[v,1]$ it decreases strictly from $-e_*$. At most one of the three coordinates can exceed $1/2$ because they sum to one. If all three deviations had magnitude strictly below $e_*$, their squared axis coordinates would sum to strictly less than $2u+v=1$. The axis $(\sqrt u,\sqrt u,\sqrt v)$ attains deviations $(e_*,e_*,-e_*)$.
+
+Thus $e_*$ is the exact fourth-moment separation at the hardest orientation. Under coordinatewise absolute measurement error at most $\eta$ in each window, the sets of possible readings of the two models are disjoint for all axis orientations precisely when $2\eta<e_*$. At equality their coordinatewise midpoint for the hardest orientation is compatible with both models.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
