@@ -168,5 +168,6 @@
     - [I.2.2 比较族零点首次离带与条件性混合 Hecke 高度界](appendix-b-hecke-hybrid-and-exit.md)
   - [I.3 CM 素数误差、显式公式与 Weil 正性](appendix-b-cm-arithmetic-tests.md)
   - [I.4 CM Weil 局部化与短窗障碍](appendix-b-cm-localization.md)
+    - [I.4.1 五扇区的完整混合型下界](appendix-b-cm-five-sector.md)
   - [I.5 CM 格 Schur 证书与逆界](appendix-b-cm-schur-inverses.md)
   - [I.6 CM 多层消元与带符号 Gamma 比较](appendix-b-cm-multilevel-schur.md)
