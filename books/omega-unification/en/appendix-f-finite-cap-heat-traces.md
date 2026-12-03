@@ -632,3 +632,16 @@ C'(j)=\Phi(t_j)-t_j\Phi'(t_j)
 $$
 
 The last term is $O(t_j^u)$. As $t_j\downarrow0$, the first two terms sum to at most $-t_j/[4eA\log^2(1/t_j)]$, using the part of the integral with $v-1\in[0,1/\log(1/t_j)]$. For sufficiently small $x$, $C$ therefore decreases strictly over all $j\ge1$, giving the sharp value at the largest feasible integer.
+
+## The short-time heat trace of a compact round shell
+
+<a id="mirror-compact-round-shell-heat-resolution"></a>
+
+**Does restricting paths to a compact three-sphere remove contributions at arbitrarily fine resolution?** `MODEL` Choose the unit round sphere $S^3$ and weight paths by scalar diffusion at Euclidean time $s>0$. The heat trace $H(s)=\operatorname{Tr}e^{-s\Delta}$ integrates the return kernel over the starting point, with the nonnegative Laplacian convention. Homogeneous harmonic polynomials of degree $\ell$ in four variables restrict to spherical eigenfunctions of eigenvalue $\ell(\ell+2)$ and dimension $\binom{\ell+3}{3}-\binom{\ell+1}{3}=(\ell+1)^2$. These spherical harmonics exhaust the scalar spectrum. [Sphere heat kernels and scalar spectra, Table 4](https://doi.org/10.1140/epjc/s10052-020-7784-2)
+
+`ARGUED` Set $n=\ell+1$. Then
+$$
+H(s)=e^s\sum_{n\ge1}n^2 e^{-sn^2},\qquad
+\lim_{s\downarrow0}s^{3/2}H(s)=\int_0^\infty x^2e^{-x^2}dx=\frac{\sqrt\pi}{4}.
+$$
+The series converges for each $s>0$. The limit follows from a Riemann sum of mesh $\sqrt s$. Keeping only fields with equal values at antipodes $u,-u$ selects even $\ell$, hence odd $n$, and halves the leading trace coefficient. The antipodal quotient $\mathbb{RP}^3$ also halves the original volume $2\pi^2$. Both spaces are homogeneous, so dividing the trace by volume gives the diagonal heat kernel. In both cases it is asymptotic to $(4\pi s)^{-3/2}$ as $s\downarrow0$. Finite volume thus permits arbitrarily small diffusion scales. Interpreting a finite sum over rational gates as a continuum path integral requires a choice of weights, refinements and sense of convergence.

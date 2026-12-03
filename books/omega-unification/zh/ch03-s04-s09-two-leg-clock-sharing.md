@@ -136,7 +136,20 @@ $$
 128\exp\!\left(-\frac{2m\eta^2}{A^2}\right).
 $$
 
-因此给定均值容差 $\eta>0$ 和失败上界 $0<\delta<1$，每批取整数 $m\ge \frac{A^2}{2\eta^2}\log\frac{128}{\delta}$ 次试验，即可保证上述参数误差事件的概率至多为 $\delta$。这个计数假定各批共用固定制备律与共同偏移，批内与批间的试验独立。给定数值参数容差还需要一个可用的稳定常数 $C$。 [独立批次定理](lean:D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_next_mass) · [试验界](lean:D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_mean_failure_le) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/950e9e8b5ba2773e375b9afedd83f80ff2d51e2c/Blueprint/D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.md) · [Hoeffding](https://doi.org/10.1080/01621459.1963.10500830)
+因此给定均值容差 $\eta>0$ 和失败上界 $0<\delta<1$，每批取整数 $m\ge \frac{A^2}{2\eta^2}\log\frac{128}{\delta}$ 次试验，即可保证上述参数误差事件的概率至多为 $\delta$。这个计数假定各批共用固定制备律与共同偏移，批内与批间的试验独立。 [独立批次定理](lean:D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_next_mass) · [试验界](lean:D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_mean_failure_le) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/950e9e8b5ba2773e375b9afedd83f80ff2d51e2c/Blueprint/D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.md) · [Hoeffding](https://doi.org/10.1080/01621459.1963.10500830)
+
+**误差半径的显式常数。** 对原首素数窗口，取率格数 $N=64$、偏移半径 $b=10^{-10}$、行系数和偏移敏感度上界 $B=2$，以及对角系数、对角斜率和配对行列式斜率的共同下界 $M=b/64$。以这些数值确定上面的阈值排程。它仍沿每条历史使用 64 个不同命令，误差界覆盖零格和允许的偏移端点。
+
+$$
+\begin{aligned}
+D&=1+\frac{1+BN}{M}, & T&=D^N, & H&=B(1+BNT),\qquad J=2B(1+H)+2H+1,\\
+R&=1+\frac{2N}{M}\left(4B+\frac{4BJ}{M}\right), &
+c&=R^{1-N}, & L&=\frac{8BJ}{Mc},\\
+C&=L+NT(2+BL)+\frac{4(1+2b)}{c}.
+\end{aligned}
+$$
+
+精确有理数计算给出 $1.08\cdot10^{59790}<C<1.09\cdot10^{59790}$。给定参数误差容差 $\epsilon>0$ 和失败概率上界 $0<\delta<1$，将均值容差取为 $\epsilon/C$，每批取 $m\ge A^2 C^2\log(128/\delta)/(2\epsilon^2)$ 次试验足以把偏移与每一格的误差同时控制在 $\epsilon$ 内。这个计算沿用固定共同制备律、固定偏移和独立试验。统一常数的量级使对应试验数极大，具体历史的较小可证误差界仍待求。 [显式稳定界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.exists_explicit_noisy_scan) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/578e97ef911bd158ca51e91c629095bb6275bde5/Blueprint/D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.md)
 
 **抽象截断双曲正弦模型最少需要多少次读数？** 对任意有限组 $n$ 个互异的正钟率 $s_i$ 和给定的偏移上界 $b$，在抽象的 $F$ 公式中，取足够晚的 $T$，用 $0\le j<n$ 的 $n$ 个命令 $T+j$ 即可同时稳定恢复表和偏移。两张表的总和均为一，允许零格，比较表还可以含负数。若第一张表非负、两偏移的绝对值至多为 $b$，且最大的均值差为 $\eta$，则偏移差及每格的误差都至多为 $C\eta$，其中 $C$ 取决于所选命令和偏移上界。
 

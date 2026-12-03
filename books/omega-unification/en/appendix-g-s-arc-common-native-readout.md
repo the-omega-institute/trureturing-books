@@ -407,6 +407,20 @@ Use these coordinates as an exact auxiliary record in the [repeated-corner exper
 
 In the three-port experiment, $\lambda$ is the calibrated probability of sampling the marker. Frozen classical RH puts the phase $(\rho-1)/\rho$ on the unit circle for actual nontrivial zeta zeros, supplying the conjugate-paired probe calibration. When the branch bit is retained, keeping every address error probability at most $5\%$ costs $\Theta(n^3/\lambda)$ independent preparations with $(w,x)$ and $\Theta(n/\lambda)$ with $(y,z)$. Both counts include all branches. Obtaining the exact auxiliary quaternion coordinates has a separate cost. [All six cuts, one-sided series boundaries and sampling bounds](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7380839682)
 
+<a id="ou-midpoint-auxiliary-error"></a>
+
+**How accurate must the auxiliary coordinates be?** `MODEL / ARGUED` Use $v=(1,2,4,17)$ to read the final gate’s signed $(y,z)$ coordinates. Each reported component may differ from its true value by up to $\eta$ on the raw integer scale, and the discrepancy can persist. Two gate outputs admit a common report when their maximum coordinate difference is at most $2\eta$. Addresses `301` and `332` give $(-7,-6)$ and $(-6,-7)$. At $\eta=1/2$ both can first report $(-6.5,-6.5)$. Their transverse proportions are both $3/7$, so distinguishing them then requires resolving the smaller axial difference.
+
+Write $n=3h$ for $h\ge1$ known `000` prefix frames. The table gives the critical geometric coordinate-error radius. Errors strictly below the radius allow unique decoding. At equality a common midpoint reading is possible.
+
+| Auxiliary error | Critical geometric error radius |
+| --- | --- |
+| $0\le\eta<1/2$ | $1/(8n+9)$ |
+| $1/2\le\eta<15/2$ | $2/649$ at the first frame and $7/[2(7n+9)(7n+10)]$ from the second frame onward |
+| $\eta\ge15/2$ | $1/[(6n+7)(4n+5)]$ |
+
+Permuting the probe coordinates can move the threshold. Among the $2304$ oriented integer probes of squared norm $310$ that execute every gate and realize every cut’s maximal partition, $v=(1,16,7,2)$ retains first-order resolution for $\eta<2$. At equality, `000` and `303` can already report the same coordinate pair. With the three-port branch bit retained, the worst-case number of independent preparations changes from $\Theta(n/\lambda)$ to $\Theta(n^3/\lambda)$, with the conjugate-zero calibration of $\lambda$ defined above. These counts include every three-port preparation. The instrument must separately guarantee the stated accuracy of the auxiliary coordinates. [All-depth certificate and equal-norm enumeration](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7381543765)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **With only the full endpoint available, what is the smallest average error in judging one traversal versus two?** `MODEL / ARGUED` Give each length probability $1/2$ and, conditional on length, sample gates independently and uniformly. The observer is given the complete endpoint operator, with a choice of retaining its global sign. The [ten two-step realizations of each gate](#mirror-arc-octant-each-gate-ten-two-step-words) give the following optimal error probabilities.
@@ -727,3 +741,59 @@ A norm-one axis supplies a rational unit lift. A primitive axis of squared norm 
 Write the two target sign triples as $a,b\in\{\pm1\}^3$. In the three factorizations with positive scalar output on one side, the signs of the factors $u_x,u_y$ differ in exactly two positions. Their product has imaginary part proportional to $x+y+x\times y$, changing to $x+y-x\times y$ after the exchange. The one coordinate where the signs coincide supplies their nonzero sum. The other two carry the cross product, so the exchanged output flips those two target signs. For a fixed target the three factorizations retain different coordinates. Prescribing the unchanged axis determines both the sum and the cross product and hence the ordered factors on the other two coordinates. This can also be checked on all 64 ordered pairs of sign triples. For a negative scalar output the unique factorization giving $-u_a$ is the repeated factor $u_{-a}^2=-u_a$.
 
 Thus exactly one of the ten words repeats a gate and still gives its own target after exchange. The remaining nine go once each to the nine labels $(a',b')$ at Hamming distance two from $a$ and from $b$ respectively. With equal endpoints and duration in the prescribed order, exchanging the half ticks supplies an additional test of transport.
+
+## Parity memory and Landau returns under path reversal
+
+<a id="mirror-arc-octant-parity-hidden-in-one-query"></a>
+
+**Can one use of the unknown native gate reveal its two sign products, even with a coherent reference?** `MODEL / ARGUED` For a [native bilateral gate](#mirror-arc-octant-each-gate-ten-two-step-words) $H_{a,b}$ use the products of the left and right sign triples as two bits. Given these bits, select one of their sixteen gates uniformly. Apply the gate to a four-dimensional payload, with an arbitrary finite coherent reference allowed. All four bit pairs give the same averaged channel. One observation therefore leaves the prior distribution of those two bits unchanged.
+
+Use the unit input $\Omega=\frac12\sum_{j=0}^3 e_j\otimes e_j$ and call the output $v_{ab}$. The inner product of two outputs is $\mathrm{tr}(H_{a,b}^tH_{c,d})/4=\langle u_a,u_c\rangle\langle u_b,u_d\rangle$. At fixed sign product the four one-sided rotors form an orthonormal basis. Between the two one-sided bases every overlap has magnitude $1/2$. Thus the $v_{ab}$ of each sixteen-gate block form an orthonormal basis of dimension sixteen. Their uniform mean density matrix is $I_{16}/16$ for every block. This normalized channel matrix uniquely specifies the map on all inputs, namely $X\mapsto\mathrm{tr}(X)I_4/4$, including its action in the presence of a reference.
+
+For identifying the specific gate among all $64$ equally likely labels, the best one-use success probability is exactly $1/4$. For any fixed pure input the outputs lie in a subspace of dimension at most sixteen, the maximum dimension of the span of the four-by-four gate matrices. Compressing a discrimination measurement to that subspace, the sum of the correct probabilities is bounded by the sum of the measurement operator traces, at most sixteen. Mixed inputs can first be purified. Conversely, on the outputs for $\Omega$, the operators $|v_{ab}\rangle\langle v_{ab}|/4$ form a measurement since the four bases each resolve the identity. Every label has correct probability $1/4$, attaining the worst-label optimum as well.
+
+<a id="mirror-arc-octant-reversed-history-parity-memory"></a>
+
+**Which parts of the initial label persist if each frame reset chooses a uniform two-step representation and exchanges its order?** `MODEL / ARGUED` Add an explicit sampling protocol to the [ten representations of a native gate](#mirror-arc-octant-ten-replacements-read-backwards). At each reset choose uniformly among those of the current gate, independently of past choices given that gate. Exchange the two forward half ticks and use the resulting gate as the new input. The sign products $\prod_i a_i,\prod_i b_i$ are conserved. Each product allows four sign triples, so the two split the $64$ gates into four disjoint blocks of $16$. A step can stay at the current pair or change both labels independently to one of their three other values. Each of these ten outcomes has probability $1/10$. All states in a block communicate within two steps, and its unique stationary law is uniform.
+
+Let $K$ be the adjacency matrix of the complete graph on four vertices. The transition matrix on each block is $P=(I+K\otimes K)/10$. The constant and orthogonal subspaces of $K$ have eigenvalues $3,-1$, giving eigenvalues $1,-1/5,1/5$ of $P$ with multiplicities $1,6,9$. Starting at one specified state, let $d_r$ be the total variation distance to the uniform law of its block after $r$ steps. Then
+$$
+d_{2k}=\frac{15}{16}\,5^{-2k},\qquad
+d_{2k+1}=\frac38\,5^{-2k},\qquad k\ge0 .
+$$
+Writing $\Pi$ for uniform projection gives $P^{2k}=\Pi+5^{-2k}(I-\Pi)$ and $P^{2k+1}=\Pi+5^{-2k}(P-\Pi)$. After one step the uniform ten-state support has distance $3/8$ from the uniform sixteen-state law. Among one hundred equiprobable two-step histories, ten return to the starting state and six reach each other state. Both sign products persist at every reset, while the distinguishability of the initial label within the block decays at the rate above.
+
+<a id="mirror-arc-octant-two-use-hidden-parity"></a>
+
+**Can a second use of the same unknown gate expose the sign products hidden in one use?** `MODEL / ARGUED` In the [single-use parity experiment](#mirror-arc-octant-parity-hidden-in-one-query), choose one of the $64$ gates uniformly. Apply that same gate to two independent coherent label probes $\Omega$ and measure their outputs jointly. The identification of $v_{ab}$ with $u_a\otimes u_b$ is a fixed isometry since all pairwise inner products agree. Reordering tensor factors separates the two parity bits into identical one-sided problems.
+
+On one side, each sign product specifies four orthonormal units $u_j$. With a repeated label the two-copy mixture is $\rho_\pm=P_\pm/4$, where $P_\pm$ projects onto the span of the four $u_j^{\otimes2}$. Opposite sign products give one-copy inner products $\pm1/2$, so the cross Gram matrix of the two-copy bases has every entry $1/4$. It has singular value one in the constant direction and zero on its three-dimensional complement. The two four-dimensional spaces thus share one line and have mutually orthogonal remaining three-dimensional subspaces. Measurement of these three subspaces identifies the bit without ambiguity with probability $3/4$. With probability $1/4$ the common line leaves both bit values equally likely. The optimal success rate with mandatory guessing is $7/8$.
+
+The two sides have product priors and product conditional states, and the projections above commute. For these two prescribed probes the probability of learning both bits without ambiguity is $9/16$. When both guesses are mandatory, the optimal joint success probability is $(7/8)^2=49/64$, by maximizing the posterior separately on each coordinate in the common diagonal basis. Fresh independent gate draws in the same block instead give two copies of the same fully mixed average output, leaving the parity hidden.
+
+<a id="mirror-arc-octant-parity-exposure-law"></a>
+
+**After $r$ exposures of the same native gate, what is the optimal error for one hidden sign bit?** `MODEL / ARGUED` Extend the [two-exposure experiment](#mirror-arc-octant-two-use-hidden-parity). Hold the sampled gate fixed, use the same coherent label input each time, and measure the $r$ outputs jointly. On either side the two priors are equal and the other side is independent. Let $p_r$ be the best success probability for a mandatory bit decision on these prescribed outputs. For $r\ge1$,
+$$
+p_r=\begin{cases}
+(1+\sqrt{1-2^{2-2r}})/2,&r\text{ odd},\\
+(7+\sqrt{1-2^{4-2r}})/8,&r\text{ even}.
+\end{cases}
+$$
+The one-sided conditional states are $P_\pm/4$, where $P_\pm$ project onto the spans of the four $u_j^{\otimes r}$. At odd $r$ the cross Gram matrix is a sign Hadamard matrix times $2^{-r}$, with four singular values $2^{1-r}$. At even $r$ it is the all-ones matrix times $2^{-r}$, with singular values $2^{2-r},0,0,0$. For singular values $\sigma_j$, the difference of the projections has eigenvalues $\pm\sqrt{1-\sigma_j^2}$ in each nontrivial principal-angle plane, with zero contribution from shared directions. The optimal equal-prior binary measurement assigns the positive and negative spectral spaces of the difference of the conditional states to opposite guesses. This gives $p_r=1/2+\sum_j\sqrt{1-\sigma_j^2}/8$, including $p_1=1/2$ and $p_2=7/8$. Both branches satisfy $1-p_r\sim4^{-r}$, so an extra exposure asymptotically divides the bit error by four in this experiment.
+
+<a id="mirror-arc-octant-reversal-return-landau-law"></a>
+
+**Which positive spectral reading at the Riemann zeros comes from returns after exchanging native two-step histories?** `MODEL / ARGUED` For the [within-block transition matrix](#mirror-arc-octant-reversed-history-parity-memory) $P$ and a fixed gate $x$, normalize the excess return probability as $m_r=(P^r_{xx}-1/16)/(15/16)=(3/5)(1/5)^r+(2/5)(-1/5)^r$. Taking these as symmetric Fourier coefficients gives the strictly positive observable
+$$
+W(\theta)=1+2\sum_{r\ge1}m_r\cos(r\theta)=\tfrac35K_{1/5}(\theta)+\tfrac25K_{-1/5}(\theta),\qquad
+K_t(\theta)=\frac{1-t^2}{1-2t\cos\theta+t^2}.
+$$
+Under the [book's frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), fix a prime $p$ and sample the positive zero ordinates with multiplicity. For $u=1/(5\sqrt p)$,
+$$
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}[W(\gamma\log p)-1]
+=-\frac{\log p}{\pi}\frac{u(1+5u)}{5(1-u^2)} .
+$$
+The height-normalized Landau main term at frequency $p^r$ is $-\log(p)/(2\pi p^{r/2})$. For the full Fourier series set $L=\lceil2\log\log Y/\log5\rceil$. After division by $Y$, the Fourier tail contributes $O(5^{-L}\log Y)=o(1)$ since $N(Y)=O(Y\log Y)$. The retained frequencies are bounded by $p^L$, at most a fixed power of $\log Y$ up to a constant. Each integer frequency is at distance at least one from a distinct prime power. [Gonek's uniform formula, Theorem 1](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf) bounds the total error for the $L$ terms by a fixed power of $\log Y$, which vanishes after division by $Y$. Summing the two geometric series in the main term gives the displayed expression.
+
+Using the first 100,000 positive ordinates with the last as the denominator, enlarge each tabulated ordinate by $3\cdot10^{-9}$ on either side and evaluate in 96-bit ball arithmetic. For $p=2,5$, the centered readings are approximately $-0.01086562,-0.01336353$, against respective limits of $-0.01087064,-0.01336966$. [Ordinate data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)

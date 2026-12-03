@@ -102,7 +102,15 @@ $$
 \frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
 + \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
 $$
-在 $0<x<1$ 内，$x$、$1-x$ 和 $1-tx$ 都为正。这些仿射函数的负对数是凸的。式中的每个倒数乘积，都可写成这些负对数的非负加权和再取指数。指数函数单调递增且为凸函数，各项系数均非负，因此上式各项均为凸函数。$1/x^2$ 的二阶导数为 $6/x^4>0$，所以全式严格凸，哪怕在最后一项为零的 $t=1$ 也成立。既然最小值能取得，且每个最优设计都满足 $y=1$，就恰有一个最优有序比例对。最优内比例随尺度的精确变化仍待确定。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+在 $0<x<1$ 内，$x$、$1-x$ 和 $1-tx$ 都为正。这些仿射函数的负对数是凸的。式中的每个倒数乘积，都可写成这些负对数的非负加权和再取指数。指数函数单调递增且为凸函数，各项系数均非负，因此上式各项均为凸函数。$1/x^2$ 的二阶导数为 $6/x^4>0$，所以全式严格凸，哪怕在最后一项为零的 $t=1$ 也成立。既然最小值能取得，且每个最优设计都满足 $y=1$，就恰有一个最优有序比例对。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+
+**最优内比例怎样随尺度变化。** 记尺度 $t$ 下唯一最优设计的内比例为 $x_t$。若 $0<s<t\le1$，则 $x_s<x_t$。记 $y=1$ 时的归一化代价为 $F(t,x)=(1+\sqrt{1-tx})/[x^2(1-x)]-t/(4x)$。将根式差有理化，得到
+$$
+F(t,x)-F(s,x)
+=-(t-s)\left(\frac{1}{x(1-x)\bigl(\sqrt{1-sx}+\sqrt{1-tx}\bigr)}+\frac{1}{4x}\right).
+$$
+
+在 $2/3<x<1$ 内，令 $R=\sqrt{1-sx}+\sqrt{1-tx}$，则 $0<R\le2$ 且 $R'\le0$。由 $4(2x-1)>(1-x)^2R$ 可知括号内表达式的导数为正。因此代价差在包含两个最优内比例的区间严格递减。两组最优性不等式排除了 $x_s>x_t$。若两个比例相等，两条代价曲线的导数都须在该点为零，而代价差的导数严格为负。这个结论适用于三个原始读数共用绝对误差上界的设计问题，且包含端点 $t=1$。$x_t$ 的精确公式仍待确定。[最优内比例的严格单调性](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
 
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 

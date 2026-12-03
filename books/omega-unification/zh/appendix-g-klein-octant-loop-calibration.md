@@ -301,3 +301,76 @@ p_b=\begin{cases}1,&b=1,\\4,&2\le b\le4,\\2^{b-2},&b\ge5.\end{cases}
 $$
 
 因 $A^2=8A-I$，有 $A^4-I=16A(4A-I)$，商模二同余于 $A$，且 $A$ 模二可逆。平方迭代给 $A^{4\cdot2^k}=I+2^{4+k}U_k$，其中 $U_k\equiv A\bmod2$。事实上若 $I+2^sU$ 平方，除去 $I$ 再除以 $2^{s+1}$ 得 $U+2^{s-1}U^2$。而 $(1,2)U_k e$ 是奇数，故上述各步在标量读数中也恰好只增加一个二进位精度。模二有 $m_r\equiv1$。在模四时，整数 $a_2=71$ 存为 $m_2=3$，与 $m_0=1$ 不同，模八和模十六也因此排除二步返回。给出的候选周期均是二的幂，最小周期必须整除候选周期；在候选周期的一半处与初值不符就排除了所有真因子。对更大位宽，这个不符正由上面的精确二进位阶给出。据此在一个六比特窗中 Spectre 读数每十六代完整重复，Chair44 读数从第二代起为零。这里测量的是指定叶计数器的复归；六比特寄存器逐一增量会由 $63$ 回到 $0$。逐代读取时 Spectre 从第十五代的 $63$ 变到第十六代的 $1$，Chair44 则从 $1,8,0$ 起步，之后保持零。两者仅在第零代读数相同。空间拼贴的平移周期须从几何放置另行判定。
+
+## 替换历史与五进制记忆
+
+<a id="mirror-arc-octant-spectre-two-readout-prime-order"></a>
+
+**同样的单端口连续读两代，什么时候能复原 §30.9 的两种叶计数？** `MODEL / ARGUED` 对[叶计数步数](#mirror-arc-octant-spectre-chair-signed-leaf-count)写 $A=\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)$，$v_0=e=(1,0)^t$，$v_r=A^re$，$w=(1,2)$，$m_r=wv_r$。向量 $v_r$ 依次记录单片 Spectre 数和双片 Mystic 复合叶数。观察者获得在所选模数下的相邻两代余数 $(m_r,m_{r+1})$，这对读数正好是观察矩阵 $O=\left(\begin{smallmatrix}1&2\\9&8\end{smallmatrix}\right)$ 作用于 $v_r$。它的行列式是 $-10$，所以在模数与十互素时，可从两代读数唯一复原完整状态。$e,Ae$ 也是行列式为一的整基，故 $A^te=e$ 已蕴含 $A^t=I$。在这些模数上，从一片 $S$ 出发的标量序列最小周期等于矩阵 $A$ 的阶。
+
+对素数 $p\nmid30$，$A$ 的不同特征值为 $\alpha=4+\sqrt{15}$ 与其逆。若 $15$ 在 $\mathbb F_p$ 中为平方，周期就是 $\alpha$ 在 $\mathbb F_p^\times$ 的阶，整除 $p-1$。否则 Frobenius 将 $\sqrt{15}$ 送到其负数，$\alpha^p=\alpha^{-1}$。在分裂域对角化可知，模 $p$ 叶数及标量余数序列的最小周期都恰等于 $\alpha$ 的阶。在不分裂情形它落入二次扩域乘法群的范数一子群，故周期整除 $p+1$。例如模 $7$ 时两根为 $3,5$，阶均为六；模 $13$ 时特征多项式不可约，有 $A^3=\left(\begin{smallmatrix}4&1\\11&3\end{smallmatrix}\right)$ 和 $A^4=\left(\begin{smallmatrix}3&12\\2&4\end{smallmatrix}\right)\bmod13$。两者乘积为 $I$，而 $A\ne I\bmod13$，故周期七。观察矩阵的例外确实可见：模 $5$ 时 $wA=-w$，标量仅有周期二；$A=-I+N$，其中 $N^2=0$ 且 $Ne\ne0$，完整状态的周期为十。这里的素数决定观察者可以保留多少级替换记忆。
+
+<a id="mirror-arc-octant-spectre-five-memory-defect"></a>
+
+**提高五进计数精度能填补单端口丢掉的那一层替换记忆吗？** `MODEL / ARGUED` 在[两代叶计数模型](#mirror-arc-octant-spectre-two-readout-prime-order)中，取模数 $5^b$，$b\ge1$。完整列状态 $A^re$ 的最小周期为 $2\cdot5^b$，单端口序列 $wA^re$ 的最小周期为 $2\cdot5^{b-1}$。因此在一整个状态轨道内，即使记住从某一代起的全部标量读数，仍有五个完整态对应同一列后续观测。
+
+直接乘方给出模 $125$ 的证书
+$$
+A^{10}\equiv\begin{pmatrix}71&15\\65&56\end{pmatrix},\qquad
+w(A^{10}-I)\equiv(75,0)\pmod {125}.
+$$
+令 $D_k=A^{10\cdot5^k}-I$。起点的列 $D_0e$ 中最小五进位阶为一，行 $wD_0$ 的最小位阶为二，且归一后第一项模五非零。因 $D_0$ 每项被五整除，二项展开给出 $D_{k+1}=5D_k V_k$，其中 $V_k\equiv I\bmod5$ 且与 $D_k$ 交换。因此 $D_ke$ 的最小位阶为 $1+k$，$wD_ke$ 的位阶为 $2+k$，整行 $wD_k$ 都被 $5^{2+k}$ 整除。模五的完整态周期为十，标量周期为二，而 $w(A^2-I)e=70$ 排除模 $25$ 时的二步返回。此后每提升一位，给出的周期乘五即可令所有代的读数回归；上述位阶同时排除了前一级周期。模 $25$ 时已经可见完整态五十代返回、单端口十代返回。
+
+<a id="mirror-arc-octant-one-missing-quinary-digit"></a>
+
+**跨帧时额外保留哪一位，才能恢复五个读数完全相同的完整态？** `MODEL / ARGUED` 在[五进观察窗](#mirror-arc-octant-spectre-five-memory-defect)中，令 $q=5^b$，状态为 $(s,c)$，其中 $c$ 是 Mystic 复合叶计数。相邻两代读数 $u=s+2c,\ v=9s+8c\bmod q$ 满足 $9u-v=10c\bmod q$。因而两读数共同的核恰为
+$$
+(\Delta s,\Delta c)=(-2,1)\,k5^{b-1}\pmod q,\qquad 0\le k<5 .
+$$
+用 $A^2=8A-I$ 可知此后所有标量读数都由最初两个读数递推确定。核中五种状态差由此对任意长的单端口记忆都不可见。
+
+取 $c$ 的标准代表 $0\le c<q$。当 $b\ge2$ 时，从 $(9u-v)/5$ 乘二的模 $5^{b-1}$ 逆元，可读出 $c$ 的低 $b-1$ 位；替换 $u,v$ 的整数代表只会改变 $5^{b-1}$ 的整倍数。若跨帧时再保留最高位 $\lfloor c/5^{b-1}\rfloor$，便可复原 $c$ 与 $s=u-2c\bmod q$。$b=1$ 时该额外数字就是 $c$ 本身。前文的轨道周期表明，同一无限输出记录在指定轨道上确有五个原像，因此附加标记至少要有五个值。一位五进数字即可取到这个下界，固定宽度的二进制标记需要三位。
+
+<a id="mirror-arc-octant-spectre-pell-zero-clock"></a>
+
+**Spectre 的层级展开能否自带一个在经典零点处可校准的四弦时钟？** `MODEL / ARGUED` 取 Spectre 替换矩阵的扩张特征值 $\alpha=4+\sqrt{15}$。另一实嵌入送它到 $4-\sqrt{15}=\alpha^{-1}$，范数乘积恒为一。该替换取自保存版本的《量子几何》§30.9.2。[原版替换规则](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#L94)
+
+对四条弦预定整数速率 $h=(1,4,7,10)$，在每个正零点纵坐标 $\gamma$ 施加已知因子 $\alpha^{ih_\ell\gamma}$，记录[四步总迹](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-rh-phase-recovery) $t(\gamma)$。则每条未知弦相位 $z_\ell$ 满足更强的按高度余差式
+$$
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}
+\left(\tfrac14 t(\gamma)\alpha^{-ih_\ell\gamma}-z_\ell\right)=0 .
+$$
+九个有向方形的整数频率依次为 $1,4,7,10,3,3,6,6,0$，逆向取负。乘以第 $\ell$ 条弦的共轭参考后，只有那条弦的正向项成为常数。其余项的底数为 $\alpha^k$，其中 $k$ 是非零整数。若 $\alpha^k$ 为有理数，两种实嵌入便给出 $\alpha^k=\alpha^{-k}$，与 $\alpha>1$ 矛盾。因此每个非常数频率及其倒数都是无理数，均无素数幂项。书中冻结 RH 下对固定实频率的兰道公式给出各项的纵坐标和都是 $o(Y)$。用 $N(Y)$ 替代 $Y$ 并加回信号，即从一个层级时钟的同一列实读数恢复四个带标签的复相位。
+
+## 反向标架与有序旋量路径
+
+<a id="mirror-arc-octant-reversal-frame-classification"></a>
+
+**“两条路径只差观察角度”对多少种双步顺序交换成立？** `MODEL / ARGUED` 取[原生十种等端点双步表示](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ten-replacements-read-backwards)。观察者用同一个正向三维旋转同时校准左右三元符号。记 $S_i$ 为保留坐标 $i$ 并反转另外两轴的半周转动。对每个目标 $(a,b)$，倒序后一个读数保持原门，其余九个目标为 $(S_i a,S_j b)$。以下计数遍历全部 $640$ 条有序表示。
+
+* $64$ 条在固定标架内已相等。
+* $192$ 条改变端点算子，但同一个 $S_i$ 可以将新旧标签双向交换。这对应 $i=j$，每个目标三条。
+* $192$ 条容许正向标架把旧标签送到新标签，该标架须施三次才返回，连续施两次仍达不到双向交换。
+* 其余 $192$ 条改变了左右符号的内积，单一正交标架无法同时对齐两侧。
+
+当 $i\ne j$ 时，若要双向交换，半周轴须同时平行于非零向量 $a+S_i a$ 和 $b+S_j b$，但这两向量分别沿坐标轴 $i,j$。只要求单向对齐时，格拉姆条件减为 $a_i b_i+a_j b_j=0$。此时 $a,b$ 不平行。将数据按需要同时以 $-b,-S_jb$ 代替 $b,S_jb$，使四个点处在同一个符号乘积固定的正四面体中。四面体的十二个正向对称自由且传递地作用于十二条有向边，故有唯一对齐旋转。它既非恒等也非二阶，因此是三阶。$64$ 个目标中，$16$ 个满足 $a=\pm b$，没有异轴单向解；其余 $48$ 个各有四个异轴有序选择使上式为零。若允许左右使用独立标架，则 $S_i,S_j$ 对全部九个目标都有效。由此，共用一套空间坐标是可检验的观察者约束。
+
+<a id="mirror-arc-octant-spinor-lift-of-frame-exchange"></a>
+
+**若观察者以同一个参考系交换两条带标签的环，同步交换所有拼接需要什么条件？** `MODEL / ARGUED` 在[旋量记忆模型](#mirror-arc-octant-four-quaternion-loop-reconstruction)中给两条环赋不交换的单位四元数 $U=s+\mathbf u$、$V=t+\mathbf v$。换轴需满足 $J U J^{-1}=V$ 且 $J V J^{-1}=U$。因共轭保持实部，必有 $s=t$。反过来，若 $s=t$，则虚部等长且不平行。唯一可同时交换这两个向量的正向旋转是绕 $\mathbf u+\mathbf v$ 的半周转动。它固定和、反转差，并反转叉积，故在一组基上已完全确定。其两个单位四元数提升为
+$$
+J=\pm\frac{\mathbf u+\mathbf v}{\|\mathbf u+\mathbf v\|},\qquad J^2=-1 .
+$$
+换轴会逐字交换任意拼接词中的两种标签。两次换轴后参考标架回到原位，而连续采用同一提升的参考臂记下中心负号，四次才回到 $+1$。
+
+若 $U,V$ 坐标有理，不归一的纯虚四元数 $\mathbf u+\mathbf v$ 已能以共轭给出有理正交变换。其单位提升有理当且仅当 $\|\mathbf u+\mathbf v\|^2$ 是有理平方，这可由任一非零坐标除以归一后相应坐标看出。对 $U=i,V=j$，该平方范数是 $2$，故换轴的矩阵有理而两个单位提升均含 $\sqrt2$。取 $U=(1+i+j+k)/2$ 和 $V=(1+i-j-k)/2$，平方范数为 $1$，$J=i$ 就是 Hurwitz 单位提升。两个赋值属于这里的附加旋量记忆。它们与《量子几何》§30.8.3 共有的计算是固定轴上两次同向半周转动给出 $-1$，四次给出 $+1$。[固定轴闭环](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md?plain=1#L179)
+
+<a id="mirror-arc-octant-ordered-spinor-path-readout"></a>
+
+**两条闭环交换顺序后，带正反两向读数的观察者能看见差别吗？** `MODEL / ARGUED` 取[四元数历史记忆](#mirror-arc-octant-four-quaternion-loop-reconstruction)中同一基点的两条环，对每条环指定固定时长，按顺序右乘输运 $U=u_0+\mathbf u$ 和 $V=v_0+\mathbf v$。两种顺序有相同基点、末点和总时长。单个实迹满足 $\mathrm{Re}(UV)=\mathrm{Re}(VU)$，走反向取逆也保持实部。给观察者加一条锁相单位参考臂 $W=w_0+\mathbf w$，把合束亮强度定义为 $I_W(Q)=\|W+Q\|^2/4$，便有
+$$
+I_W(UV)-I_W(VU)=\mathbf w\cdot(\mathbf u\times\mathbf v).
+$$
+因为 $UV-VU=2\mathbf u\times\mathbf v$，而 $I_W(Q)=(1+\mathrm{Re}(\bar W Q))/2$。该次序差在所有单位参考中能达到的最大绝对值是 $\|\mathbf u\times\mathbf v\|$。取 $U=i,V=j,W=k$，两次读数恰为 $1$ 与 $0$。
+
+若一组预定参考必须检测任意一对不交换的单位四元数，它们的虚部必须张成三维空间，也就至少需要三条。若张不满，选一对正交纯虚单位，使其叉积沿着参考张成空间的某个法向，所有参考的次序差都会消失。反之，选 $i,j,k$ 作参考时，三次差读数逐项给出叉积的三个坐标。这个判据给定了观察窗口、所需参考以及可消失的方向，时长则由外加的行程表规定。

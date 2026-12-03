@@ -2339,8 +2339,9 @@ def verify_registered_gate_cuts(records):
     for candidate in combinations(range(1, 18), 4):
         norm = sum(x*x for x in candidate)
         if norm <= 310 and norm % 2 == 0 and len(scaled_values(candidate)) == 24:
-            optimal.append(norm)
-    assert optimal == [310]*6
+            optimal.append(candidate)
+    assert len(optimal) == 6 and all(sum(x*x for x in v) == 310 for v in optimal)
+    verify_auxiliary_error(matrices[1:], markers, optimal)
 
     spectra = ({1: 8, 3: 8, 4: 6, 9: 1}, {1: 33, 2: 16}, {1: 65}, {1: 65})
     for width, spectrum in enumerate(spectra, 1):
@@ -2366,27 +2367,78 @@ def verify_registered_gate_cuts(records):
             verify_two_cut_radius(mask, pairs)
 
 
+def verify_auxiliary_error(matrices, markers, universal_probes):
+    """Price overlap of two bounded, signed integer-coordinate readouts."""
+    from collections import Counter
+    from itertools import combinations, permutations
+    from flint import fmpq_poly
+
+    def integer_readout(matrix, probe):
+        return tuple(sum(a*b for a,b in zip(row, probe))//4 for row in matrix[2:])
+
+    pairs = list(combinations(range(len(markers)), 2))
+    parallel = [(i,j) for i,j in pairs if markers[i][0] == markers[j][0]]
+    assert len(parallel) == 96
+
+    def distance(outputs, i, j):
+        return max(abs(a-b) for a,b in zip(outputs[i],outputs[j]))
+
+    outputs = [integer_readout(matrix, (1,2,4,17)) for matrix in matrices]
+    gaps = {(i,j): distance(outputs, i, j) for i,j in pairs}
+    # With closed error boxes the middle regime admits distances 1 through 14,
+    # as well as zero. Check its two endpoints to cover every intermediate set.
+    for limit in (1, 14):
+        possible = [(i,j) for i,j in pairs if gaps[i,j] <= limit]
+        n = fmpq_poly([6, 1])
+        count = verify_radius_polynomial([(markers[i], markers[j]) for i,j in possible],
+                                         n, 2*(7*n+9)*(7*n+10)/7)
+        assert count == (1 if limit == 1 else 2)
+        rays = [(1/(3+t), p/(3+t), (1-p)/(3+t)) for p,t in markers]
+        assert min(distance(rays, i, j) for i,j in possible)/2 == Fraction(2,649)
+    assert gaps[int("301",4),int("332",4)] == 1
+    assert gaps[int("300",4),int("303",4)] == 15
+
+    thresholds = Counter()
+    for magnitudes in universal_probes:
+        for order in permutations(magnitudes):
+            for signs in product((-1,1), repeat=4):
+                probe = tuple(a*b for a,b in zip(order, signs))
+                readings = [integer_readout(matrix, probe) for matrix in matrices]
+                thresholds[min(distance(readings, i, j) for i,j in parallel)] += 1
+    assert thresholds == {1: 1256, 2: 852, 3: 132, 4: 64}
+    best = [integer_readout(matrix, (1,16,7,2)) for matrix in matrices]
+    assert min(distance(best, i, j) for i,j in parallel) == 4
+    print("Half-unit error boundary; universal probes by doubled threshold:",
+          sorted(thresholds.items()))
+
+
 def verify_two_cut_radius(mask, pairs):
     """Certify the minimum for every n=3h using polynomials in n-3."""
-    from flint import fmpq, fmpq_poly
+    from flint import fmpq_poly
 
     n = fmpq_poly([3, 1])
     inverse_radius = (2*n+3)*(4*n+9)/3 if mask == (0, 1) else 8*n+9
+    assert verify_radius_polynomial(pairs, n, inverse_radius) == 1
+
+
+def verify_radius_polynomial(pairs, n, inverse_radius):
+    from flint import fmpq
+
     matches = 0
     for (p, t), (q, u) in pairs:
         p, t, q, u = (fmpq(x.numerator, x.denominator) for x in (p, t, q, u))
         d, e = n+t, n+u
         target = 2*d*e
         signed = [inverse_radius*(a*e-b*d) for a,b in zip((1,p,1-p),(1,q,1-q))]
-        # A nonnegative coefficient certificate is valid on n-3 >= 0.
-        if any(x in (target, -target) for x in signed):
-            assert all(c >= 0 for x in signed for slack in (target+x, target-x)
-                       for c in slack.coeffs())
-            matches += 1
-        else:
-            excesses = [sign*x-target for x in signed for sign in (-1, 1)]
-            assert any(e[0] > 0 and all(c >= 0 for c in e.coeffs()) for e in excesses)
-    assert matches == 1
+        # Nonnegative coefficients certify the inequality for every nonnegative shift.
+        excesses = [sign*x-target for x in signed for sign in (-1, 1)]
+        if any(e[0] > 0 and all(c >= 0 for c in e.coeffs()) for e in excesses):
+            continue
+        assert any(x in (target, -target) for x in signed)
+        assert all(c >= 0 for x in signed for slack in (target+x, target-x)
+                   for c in slack.coeffs())
+        matches += 1
+    return matches
 
 
 def verify_registered_ray_gaps(children):
