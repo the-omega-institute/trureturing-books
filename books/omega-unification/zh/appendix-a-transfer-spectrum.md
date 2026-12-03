@@ -376,7 +376,7 @@ $$
 
 令 $d=\beta-\alpha$、$s=\beta+\alpha$。改变模态 $0$ 计数的信号块须与反向改变该计数的参考块配对，参考的两道实相干读数由 $\cos(dt)$ 和 $\cos(st)$ 的均值给出。用信号块虚部的极因子作匹配，实迹配对消去依赖 $b$ 的实部。把两道余弦均值记为向量 $v$，取 $w=(4.1519,-1)/5.1519$，固定二值探测器的点击概率为 $1/2+\sigma(\sqrt6/50)w\cdot v$。对所有允许的时延分布，两路的点击概率分别落在 $1/2$ 的两侧，相隔超过 $0.0010308$。
 
-作为上界，让两路共用一个对称时延分布，在 $\pm0.205254$ 上均分总质量 $0.6103704$，在 $\pm0.26$ 上均分其余质量。对两个记忆窗取平均，再以平均态之差的半迹范数控制点击概率差，可将任何独立参考态和固定二值探测器的最坏差值压在 $0.0010320$ 以下。因此，报告的总体点击概率若有严格小于 $0.0005154$ 的绝对误差，仍可用 $1/2$ 判路。[固定探测器的上下界与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7321147826)
+作为上界，让两路共用一个对称时延分布，在 $\pm0.205254$ 上均分总质量 $0.6103704$，在 $\pm0.26$ 上均分其余质量。对两个记忆窗取平均，再以平均态之差的半迹范数控制点击概率差，可将任何独立参考态和固定二值探测器的最坏差值压在 $0.0010320$ 以下。因此，报告的总体点击概率若有严格小于 $0.0005154$ 的绝对误差，仍可用 $1/2$ 判路。[固定探测器的上下界与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7321147826) 在同一组四频上，[两份信号自身的零总谱能配对](appendix-h-four-spectrum-clock-readings.md#ou-waist-zero-energy-spin)也能保留相位。[窗内占据计数](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count)则直接改变这两份信号的相干。
 
 **三窗下两道功率的误差半径（`MODEL / ARGUED / CERT`）。** 沿用上述八枚零点，两条路线的拟合共用同一组实际纵坐标。由 [@thm-ou-ch03-imported-rh]，移去实部 $1/2$ 后的零点指数为 $e^{i\gamma_j t}$。以直达用时为单位，等角速且在拐点不停留时，折行用时为两单位。到达时读取一次，隔 $3.77558$ 单位再读一次。每条路线可分别拟合谱时钟 $t\mapsto vt+b$，其中 $0.29585\le v\le0.29685$，$|b|\le10^{-5}$。[球面八分体的两条路线](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
@@ -690,7 +690,7 @@ $$
 
 令 $J$ 在 $0.01,0.21,-0.19$ 上均匀取值。两路的绝对中点依次为 $(0.11,0.31,0.09)$ 与 $(0.09,0.11,0.29)$。比较边缘读数分布时，$0.09$ 与 $0.11$ 对应的质量相消，只剩各占 $1/3$ 的一个不同读数。抖动律与其反射的全变差为 $1$，两路读数分布的全变差为 $1/3$。若每个报告值可分别施加绝对误差，使两分布相同的最小误差半径为 $[R(0.31)-R(0.29)]/2\approx0.0004349$。此时把两个不同读数移到共同中点即可。更小的半径下，最大读数仍超出另一条路线的可报告范围。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7343606165)
 
-在实轴上，沿用 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的边界核。记 $C(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}$，原始平方读数为 $Q(x,y)=C(x,y)^2$。
+在实轴上，沿用 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的边界核。记 $C(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}$，原始平方读数为 $Q(x,y)=C(x,y)^2$。 边界核还可将单份制备送入两个端口。[等长腰面路线的逐平面最优读出](appendix-g-fixed-clock-shutters.md#ou-waist-cauchy-two-ports)比较任意平面混合下的报告间隙。
 
 **固定噪声下的六道腰球面读数（模型算例，手工推导与区间复算）。** 取同端点、等长的一转与二转路线，在静态乘积时空中以相同的恒定亚光速行进，固有时间相同。用 Levi–Civita 联络输运同一根腰面单位指针，得到不同的方向 $w_1,w_2$。取共同的平行单位法向 $e_3$，则抵达指针 $v_i=(3w_i+4e_3)/5$ 在这根法线上的投影均为 $4e_3/5$。令 $\Delta=\|w_2-w_1\|$，有符号读头 $(w_2-w_1)\cdot v/(3\Delta^2)$ 依次读出 $-1/10,1/10$。[腰球面上的等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
@@ -773,7 +773,7 @@ $$
 
 ### 几份储存信号能辨认同一个隐藏相位？ {#ou-five-prime-station-registers}
 
-`ARGUED` 每批信号共用一个隐藏相位。在素数 $2$ 的五个零点相位上，若选取文中给出的正权使前两阶矩消失，则一份或两份信号给出与均匀圆周相位相同的通道。第三份信号使三阶矩可读；再保留一个半圆门位，还能检查方向及相位的沿用。 [详细推导与测量条件](appendix-a-prime-weights-at-critical-bandwidth.md#ou-prime-stations-with-shared-phase)
+`ARGUED` 每批信号共用一个隐藏相位。在素数 $2$ 的五个零点相位上，若选取文中给出的正权使前两阶矩消失，则一份或两份信号给出与均匀圆周相位相同的通道。第三份信号使三阶矩可读；再保留一个半圆门位，还能检查方向及相位的沿用。 [详细推导与测量条件](appendix-a-prime-weights-at-critical-bandwidth.md#ou-prime-stations-with-shared-phase) 在四模环中，[隐藏延迟槽](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-erased-delay-copies)可把首次可辨的份数从四提高到六。
 
 ### 固定四谱截止的有序两拍矩像 {#sec-ou-appa-ordered-gravity-clock}
 

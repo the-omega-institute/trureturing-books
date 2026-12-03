@@ -124,6 +124,18 @@ $$
 
 `ARGUED` 均匀相位给 $g=0$、$J_0=4/\pi^2$。将实测的 $s$ 代入 $W=[s+(1-s)J_0]G-sH$，均匀参考在全部复用概率下均给零。五站上 $W=c(1-s)[(1-s)gJ_0+s(g+J_0-J)]$。`CERT` 用所引区间包围对两个独立站点求正权和，括号内两个系数分别约为 $0.02502656$ 与 $0.02632536$，均为正。`ARGUED` 因此恰在 $c>0,\ s<1$ 时，这三个总体均值能排除任何复用参数的均匀参考。若 $c=0$，两门位独立公平；若 $s=1$，条件门位分布与同一站点的选择无关。两种边界上，完整的两份带标签信道均相同。[配对干涉、连续参考与五站双重求和](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7332465176)
 
+### 隐去延迟位置后需要几份信号？ {#ou-waist-erased-delay-copies}
+
+`MODEL / ARGUED` 五站参考中，首个非零相位矩决定需要几份信号。若四个模各有独立的未知相位，则要看相干项能否沿有向环回到原模。取[两条等钟速腰面路线](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)，将首处分岔的符号编码为[占据计数算例](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count)的同一个四模态 $G_\sigma$。角频率为 $(-\alpha,\alpha,\beta,-\beta)$，取首两枚正纵标及其共轭对。给定谱时刻，各份信号独立制备并演化。随后全组共用均匀的对内置换和各模独立均匀的对角重相位。两路共用同一个与安装无关的时滞律。保留端口身份和联合态，直到作相干 Born 测量。 [@thm-ou-ch03-imported-rh] · [@ex-ou-first-two-ordinates-prime-certificate]
+
+共同重相位只留下行字与列字中各模出现次数相同的矩阵元。将非对角因子画成边，便要求每个顶点的进出次数相同。有向方环各边净流相等，含奇数次标记边的项至少要走完四边。三份及以下全态相同。四、五份的带符号项只能是一圈，外加至多一个对角因子。四种安装的环频差多重集都是 $\{-(\alpha+\beta),-(\beta-\alpha),\beta-\alpha,\alpha+\beta\}$。时刻可交换时，平均相位因子在各安装相同，而相反的环向给出相反的路线差，故五份及以下仍全态相同。
+
+让一个已知槽相对其余槽的共同基准延迟 $\tau$，记 $F=\mathbb E[\sin(\alpha\tau)\sin(\beta\tau)]$。对四种安装取平均，四份带符号的平衡矩阵元大小为 $2|F|/16^4$。当 $F\ne0$，这 $48$ 项分属六个四维块，每块的交叉块为 $ikJ_2$ 或其伴随，其中 $J_2$ 是二阶全一矩阵，$k=2F/16^4$。每块的非零特征值为 $\pm2k$，故全态迹距离为 $12|k|=3|F|/8192$。
+
+若均匀选择延迟槽并擦去标签，六份可在方环上再加一条往返边。取行字 $r=(0,2,1,3,0,2)$、列字 $c=(2,1,3,0,2,0)$。平均延迟位置后，四环贡献相消，往返边留下两种安装的余弦之差 $\cos((\beta-\alpha)\tau)-\cos((\alpha+\beta)\tau)=2\sin(\alpha\tau)\sin(\beta\tau)$。两路线平均态之差的这个矩阵元为 $2iF/(3\cdot16^6)$。把效应 $(I+i\lvert r\rangle\langle c\rvert-i\lvert c\rangle\langle r\rvert)/2$ 对槽位排列取平均，得到点击差为 $2|F|/(3\cdot16^6)$ 的固定二元读数，也给出六份全态迹距离的下界。
+
+六份的其他带符号项也是一圈加一条往返边，或者一圈加两个会相消的对角因子。两种环向、四条可重复的边以及 $6!/2$ 种排列给出 $2880$ 个同模的差矩阵元（$F\ne0$）。故在这两种单槽延迟安排下，四份带标签与六份无标签各自的全态重合条件恰为 $F=0$。`NUM` 若 $\tau$ 支撑在 $[0.08,0.09]$，两正弦为正，乘积的对数严格凹，区间计算在两端验证 $F>0.898$。保留延迟标签至少需要四份，隐藏标签至少需要六份，两界均可达到。用频数估计概率需要按固定采集律独立重复整组制备。 [环路计数、全态差与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337101770)
+
 ## 相位孔径下两次谱抽样的联合读数 {#ou-app-prime-fresnel-pairing}
 
 在同一孔径设置下比较两次谱抽样。取理想点端，并沿用中点切口的一维自由传播核与高斯孔径。[中点切口与孔径标定](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-native-fresnel-midcut)
