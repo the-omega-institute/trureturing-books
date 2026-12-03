@@ -770,3 +770,20 @@ $$
 E=\delta\sqrt{\sum_{r=1}^{90}r^2\sum_{i\ne j}(d_j-d_i)^2}.
 $$
 循环矩阵的最大、最小奇异值为 $\sqrt{91},1$。若 $E<1$，有理设计的二范数条件数至多为 $(\sqrt{91}+E)/(1-E)$。当 $(a,b)=(22,637)$ 时，用 $96$ 位实球求反正切给出 $\delta<3.470\cdot10^{-7}$、$E<0.06759$，条件数小于 $10.31$。取 $(309,8947)$ 时 $\delta<3.560\cdot10^{-9}$、$E<0.000694$，条件数小于 $9.547$。仪器只需将同一个有理旋子取整数幂。此处的实数角标尺用于核对稳定性；理想设计的条件数是 $\sqrt{91}\approx9.5394$。
+
+## 静止参考臂的兰道漂移
+
+<a id="mirror-arc-octant-stationary-reference-landau-drift"></a>
+
+**丢掉每个零点的时标后，一条静止参考臂还能读出哪种复相位？** `MODEL / ARGUED` 给[十条双步历史](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-path-rh-memory-readout)各配一个不同的素数 $p_j$、单位记忆态 $m_j$，另加单位参考态 $r$。取对第二个变量线性的内积，记 $g_j=\langle r,m_j\rangle$。参考臂不随零点转动，只施加已知相位 $\alpha$。等幅亮口的强度为
+$$
+W_\alpha(\gamma)=\frac1{121}\Big\|e^{i\alpha}r+\sum_{j=1}^{10}p_j^{i\gamma}m_j\Big\|^2.
+$$
+把第 $k$ 路反号得到 $W_{\alpha,k}^{-}$。对同一组正零点纵坐标计重取样，每个设置仅保存强度总和和截止高度 $Y$。据书中[冻结的经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)及固定频率的兰道公式，
+$$
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W_\alpha-W_{\alpha,k}^{-})(\gamma)
+=-\frac{2\log p_k}{121\pi\sqrt{p_k}}\operatorname{Re}(e^{-i\alpha}g_k).
+$$
+展开强度差，留下与第 $k$ 路相接的交叉项，各带因子 $4/121$。两条转动臂的频率比是不同素数之比，取大于一的一向后仍非整数，兰道主项为零。静止臂留下 $p_k$，其指数和除以 $Y$ 的极限为 $-\log p_k/(2\pi\sqrt{p_k})$。分别取 $\alpha=0,\pi/2$ 便读到 $g_k$ 的实部和虚部。若把分母改为样本数 $N(Y)$，这些有界高度漂移都被 $Y/N(Y)\to0$ 压没。若参考臂也随第十一个不同素数转动，这个一阶高度漂移同样消失。这给出了何种相位参考能将素数项引入观测量的对照。[固定频率公式](https://arxiv.org/abs/2601.18025)
+
+以 $p_k=2$、$m_k=e^{i\pi/4}r$、其余九个单位态正交于 $r$ 为例，两读数的极限均为 $-\log2/(121\pi)$。用 Odlyzko 表前 $100000$ 个正纵坐标，分母取最后一个纵坐标。用半径 $3\cdot10^{-9}$ 的输入区间分别累加 $\cos(\gamma\log2)$、$\sin(\gamma\log2)$，再取二者的差、和并乘 $4/(121\sqrt2\,\gamma_{100000})$，两读数依次落在 $[-0.001822190,-0.001822188]$、$[-0.001823097,-0.001823095]$。这些区间只包住所取有限表的读数。两次实验使用同一截止高度和同一批零点即可，两张表内无需逐项配对。[零点表与输入精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
