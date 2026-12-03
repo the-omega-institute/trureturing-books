@@ -1,5 +1,4 @@
 # 小弧次序与素数时钟读数
-
 ## 单弧与两段正交路线的哪些读数相同？ {#ou-small-arc-order-comparison}
 `MODEL / ARGUED` 从单位四元数的恒等元出发。固定一个正零点纵标 $\gamma$，用速率同为 $A>0$ 的三个独立指数时延构造角度 $\Theta=\gamma H$ 和 $\Theta'=\gamma(H_2-H_1)$，角度按 $2\pi$ 取模。两个时延之差的密度为 $Ae^{-A|h|}/2$，故 $\Theta'$ 与乘上独立均匀正负号的 $\Theta$ 同分布。把每个角折叠到它在圆上距零的角距离 $s\in[0,\pi]$，两种制备所得的距离同分布。在成对制备中，给定 $s$ 后主值角的正负号各占一半。[角时钟与频率归一化](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-angular-sector-frequency-source)
 
@@ -38,7 +37,6 @@ $$
 若要求同一物理站点同时读两根接线，可把第一台固定在出去半臂的过去极。给素数 $2$ 接线指定射线目标 $\pm r$，给素数 $3$ 接线指定旗标目标 $\pm f$。沿途两根接线的预置角都减去同一个水平相位 $s\in[0,\alpha]$。在预置角对构成的环面上，精确达标的集合是四条斜线段，因而在正零点中的密度为零。两根接线各允许 $\varepsilon$ 弧度的角偏差时，每条线段沿两个坐标分别加宽，扫出的面积为 $4\varepsilon(\alpha+\varepsilon)$。四个区域首次相触前，共站达标的密度是 $16\varepsilon(\alpha+\varepsilon)/\pi^2$，公式在首触点 $\varepsilon=(\pi-2r-\alpha)/2$ 也成立。取 $1^\circ$ 容差，极限比例约为 $1.351\%$。前 $1024$ 个正零点中有 $16$ 个达标，其中第 $898$ 个所需的角容差最小，约为 $0.00978^\circ$。[共同站点的面积与逐零点核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7327439809)
 
 ### 同一零点的两个素数相位怎样读出外槽次序？ {#ou-ou-prime-heap-order-density}
-
 `MODEL / ARGUED` 给定实际输入旋子 $y$ 和两条登记的正交虚轴。用同一枚零点的纵坐标 $\gamma$ 设定角度 $u=\gamma\log2$、$v=\gamma\log3$，制备 $X=e^{iu}y$、$Z=e^{jv}y$。按三元比较 $[X,y,Z]=Xy^{-1}Z$ 正向和逆向执行，在共同标架 $(y,iy,jy,ky)$ 下得到两个输出。前三项相同，第四项分别为 $\pm\sin u\sin v$。取 $W=\sin^2u\sin^2v$，两个次序的内积为 $D=1-2W$。用已标记的正向射线作参考，逆向执行的保真度损失是 $R=1-D^2=4W(1-W)$。读出次序需要这样的参考或等价的有符号分析轴。
 
 由[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个实际非平凡零点均可写为 $\rho=1/2+i\gamma$。因此 $r^\rho/\sqrt r=e^{i\gamma\log r}$，Landau 的固定频率公式给出每个非零整数模的均值趋于零。这里用到两个素数的乘法独立性。故两个相位在二维环面上联合均匀，按重数计零点。两项正弦平方各服从反正弦律，其乘积密度是 $2K(1-w)/(\pi^2\sqrt w)$，其中 $K(m)$ 是取参数 $m$ 的第一类完全椭圆积分。保真度损失的平均值趋于 $7/16$。积分区间 $0.45<w<0.55$ 给出 $R>0.99$ 的极限比例 $0.0532433188\ldots$。在这些有标记的测量上，两种次序分别给出一和小于 $0.01$ 的保真度，共同阈值可以容许每个读数有小于 $0.495$ 的加性误差。[Landau 的固定频率公式](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
@@ -50,7 +48,6 @@ $$
 保留零点编号时，每个 $W$ 都已知。若仪器报告 $Y=B_0+gR$，其中背景 $B_0$ 和增益 $g>0$ 固定而未知，在三个不同的 $W$ 上插值 $Y=B_0+B_1W+B_2W^2$ 即可。只要 $B_1>0$，便有 $\beta=-B_2/B_1$。在首 64 枚正零点中，按 $W$ 递增选第 60、4、52 枚，使三点差商的最坏二次系数噪声最小。若 $g=1,\beta=1/2$，各报告的绝对误差至多 $0.001$，恢复的 $\beta$ 误差小于 $0.004323$。共同换标架保留这个读数，夹角 $\alpha$ 与 $\pi-\alpha$ 也给出同一结果。[有限窗口的同矩解与三点标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350551660)
 
 ### 素数范数壳上的两次直角转向 {#ou-prime-half-shell-two-right-turns}
-
 `ARGUED` 取平方范数同为 $N=2p$ 的整数四元数 $Q_0,Q_1,Q_2,Q_3$，其中 $p$ 为奇素数。选提升使三条短腿的重叠分子 $m=Q_0\cdot Q_1$、$n=Q_1\cdot Q_2$、$r=Q_2\cdot Q_3$ 均在 $(0,N)$。若路线在两个内部顶点都作直角转向，其对数时之和无法等于同端点射影直弧的对数时。命题覆盖壳上任意选定的整数端点弧，包括由《量子几何》§38.18 原生门得到的路线。
 
 两项切向正交分别给出 $N(Q_0\cdot Q_2)=mn$ 和 $N(Q_1\cdot Q_3)=nr$。令 $k=Q_0\cdot Q_3$，等时要求 $mnr=N^2|k|$。因此 $m,n,r$ 中至少两项等于 $p$，即 $N$ 以下唯一的正的 $p$ 倍数。若 $n=p$，两个直角方程迫使外腿分子均为偶数，产生矛盾。故 $m=r=p$ 且 $n=4|k|$。置偶整数 $u=n/2$，则 $0<u<p$。再记 $b=u/p$、$d=k/N$。
@@ -155,11 +152,9 @@ $$
 `MODEL` 若用实际零点目录选壳或制备，[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出目录中非平凡零点的位置。 [临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 ## 哪些对称性恰在直角处出现？ {#ou-native-projective-orthogonal-jump}
-
 `ARGUED` 对两条有次序的无向输入直线，夹角恰好变为直角时，观测能识别的有理旋转可以改变。取 $A=(1,-1,1)$、$B_t=(1,-1,-2)+tA$，其中 $t$ 为有理数。每个 $t\ne0$ 时，两直线唯一的非恒等稳定子是绕 $(1,1,0)$ 的原生半转，故读数能判定未知有理旋转是否原生。到 $t=0$ 两线垂直，绕两条输入轴的半转都保持原读数，其原始旋子平方范数分别为三和六。同一个恒等读数此时也能由非原生旋转产生。另取 $A=(1,-1,0)$、$B_t=(1,1,-2)+tA$，公共法线的平方范数为三，属于禁止情形。每个 $t\ne0$ 都能区分原生群中的全部旋转，而在直角处，绕 $A$ 的原生半转造成精确重合。 [无向直线的稳定子计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
 
 ## 一个旋转可以多接近只改变一个输入的符号？ {#ou-native-projective-mixed-sign-tolerance}
-
 `ARGUED` 符号歧义出现时的最小角容差也能求出。选有向单位代表 $a,b$，使 $0<\theta=\angle(a,b)<\pi/2$，并给其平面定向，使从 $a$ 到 $b$ 的短转动是逆时针的。在 $SO(3,\mathbb R)$ 上极小化 $Ra$ 与 $a$ 的夹角和 $Rb$ 与 $-b$ 的夹角中的较大者。两条读数的最大角误差最小值为 $\pi/2-\theta$。两个输入之间的角距离和两个带符号目标之间的角距离相差该值的两倍。在输入平面中，取 $a$ 与 $b$ 顺时针垂线的角平分线作轴，绕它半转即可达到此界。对有理输入轴，有理旋转达到此实数最小值的充要条件是 $\sin\theta$ 为有理数。其余情形下，有理旋转的稠密性给出相同的下确界，唯一的实最优旋转为无理旋转。[稳定子与混合符号的最小误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
 
 ## 两个有向输入的夹角收拢时，精度怎样变化？ {#ou-native-coalescing-input-power}
@@ -931,6 +926,15 @@ $$
 为证下界，均匀抽一条极大链，记 $y_t=z(C_t)$。给定 $C_s=S$，$C_t$ 在包含 $S$ 的 $t$ 元集中均匀分布。记 $B_s(y)=\sum_{t=s}^k(-1)^{t-s}\binom{k-s}{t-s}y_t$、$L(y)=\sum_{s=0}^k\binom{k}{s}|B_s(y)|$。布尔格 Möbius 反演给出 $m(S)=\mathbb E[B_s(y)\mid C_s=S]$。先取绝对值再按秩求和，得 $\|m\|_1\le\mathbb E L(y)$。在每条固定链上，分别对 $y$ 的正部和负部取超过给定阈值的集合。每个集合是若干连续区间之并，每个区间各有一次进入和离开。按相邻阈值的增量加权后，区间系数绝对值之和恰为链上变差的一半，至多为 $D$。[Richard P. Stanley，《Enumerative Combinatorics》第一卷第二版，例 3.8.3，第 306 页](https://math.mit.edu/~rstan/ec/ec1.pdf)
 
 对层区间 $[a,b]$，将指标写成两道层阈值之差。$b<k$ 时，两道阈值在第 $k$ 层的末项相消。$b=k$ 时，剩下的一个末项的绝对值为 $c_k=1$。由二项式交错部分和，$L(1_{[a,b]})$ 的上界为 $c_{a-1}+c_b$。其中 $c_k=1$，$c_0,\ldots,c_{k-1}$ 是 $F_k(x)=((1+2x)^k-x^k)/(1+x)$ 的系数，展开可得 $c_i=\sum_{s\le i}\binom{k}{s}\binom{k-s-1}{i-s}$。这些系数单峰。$k=1,2,3$ 时依次为 $(1),(1,3),(1,5,7)$。在系数列外补零并取一阶差分 $d_i$，乘 $1+2x$ 后差分为 $d_i+2d_{i-1}$。在原来的符号转折以前两项均非负，以后均非正，至多一对异号，因而仍单峰。在 $F_k=(1+2x)F_{k-1}+x^{k-1}$ 中，$k\ge4$ 时修正后的末项 $2^k-1$ 仍小于倒数第二项 $(k-2)2^{k-1}+1$。末尾添上 $c_k=1$ 也保持单峰。因此不同位置的两项之和至多是最大的相邻和，而 $c_{r-1}+c_r=2^r\binom{k}{r}$。由此 $\|m\|_1\le M_kD$，得到所述下界。[完整推导与奇偶算例对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328060975)
+
+`MODEL / ARGUED` 在同一公共壳上允许素因子重复。写 $d=b\prod_i p_i^{x_i}$，其中 $0\le x_i\le m_i$，允许指数向量在整个盒上有任意联合分布。归一化读数仍消去尺度，守卫则能逐级检验同一素数的指数。每乘一次标量 $1/p_i^2$，就把该指数的通过下界提高一。若至少有一个指数可变，最佳单次记录距离满足
+
+$$
+D\ \ge\ \frac{2\,\mathrm{TV}(P,Q)}{M},\qquad
+M=\max_r [t^r]\prod_i\left(1+2\sum_{a=1}^{m_i}t^a\right).
+$$
+
+支撑不交的两总体可以达到 $2/M$。五个素数的指数上限都为 $2$ 或都为 $3$ 时，最大系数分别为 $720$ 和 $2800$，对应的距离为 $1/360$ 和 $1/1400$。沿从原点到完整盒顶点的极大链执行标量指令，取等构造的累计通过概率只在第 $r$ 步后有差异，此时到达最重秩层。因此概率质量只在第 $r$ 步与第 $r+1$ 步的首败记录之间转移。[指数下集证明与可复算的制备](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-power-proof)
 
 ## 反复复位同一向量，能多准确地区分所选素数个数的奇偶？ {#ou-hurwitz-reset-budget}
 
