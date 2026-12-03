@@ -343,11 +343,87 @@ $$
 
 For each exposure divide $[0,\ell]$ into $2048$ equal intervals. On each $[a,b]$, the monotonicity of $D$ on $[0,h]$ encloses $d_j=D(js)$ between the lower endpoint bound at $ja$ and the upper one at $jb$ for $j=1,2,3$. Set $k=(d_1/2)^3$. Sum the interval evaluations of $(15d_1-6d_2+d_3)/32-k$ and $(4d_1-d_2)d_1/16-k$, dividing each sum by $12\cdot2048$. These rectangles include the integration error. Rounding logarithms outwards to 35 significant digits suffices with rational endpoint arithmetic. With exact templates, absolute error $\eta$ in each mixture probability gives errors below $1080\eta$ and $5500\eta$ in the full-sharing and pair-sharing fractions for $\eta>0$. Finite-sample uncertainty enters through $\eta$. [Zero table and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+## Four-tick reunions and axial bounds for equal-speed approximation
+
+<a id="mirror-arc-native-gate-right-turn-clock-reunion"></a>
+
+**Can native bilateral gates make one and two right-angle turns reunite with equal clocks after four ticks?** `MODEL` Use the [§38.18 gates](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) whose two sides use the same trigram rotor $u_\sigma=(1+\sigma_1 i+\sigma_2 j+\sigma_3 k)/2$. Their action is $q\mapsto u_\sigma q\bar u_\sigma$. Start at $q_0=-k$ on the sphere of unit imaginary quaternions. Take $A=(1+i+j+k)/2$ and $B=(1-i+j+k)/2$. Run the four-tick words $AABB$ and $ABBA$ in a moving frame. If $P$ is the accumulated frame and $G=A$ or $B$ is next, update the frame by $P\gets PG$. The laboratory rotor is $PGP^{-1}$ evaluated before the update and acts on the current state by the usual left conjugation.
+
+`ARGUED` Every laboratory rotor is again a native trigram, with the same sign triple on both sides. Multiplication gives the following gates and states.
+
+| Moving-frame word | Laboratory trigrams in time order | Spherical states including departure |
+| --- | --- | --- |
+| $AABB$ | $(+++),(+++),(++-),(++-)$ | $-k,-i,-j,-i,k$ |
+| $ABBA$ | $(+++),(+-+),(+-+),(+--)$ | $-k,-i,-k,j,k$ |
+
+To test the arcs between ticks, assign duration $D$ to each tick and interpolate each trigram at constant generator rate along its principal one-parameter subgroup of unit quaternions. The generators are $i+j+k$ and $-i+j+k$ multiplied by $\pi/(3\sqrt3 D)$. At $q_0$ their commutators give tangent vectors proportional by the same factor to $-2i+2j$ and $-2i-2j$. They are perpendicular and have equal length. At each junction the current $P$ conjugates both initial tangents, so changing letters makes an exact right-angle turn and repeating a letter gives smooth continuation. Both routes have spherical speed $v=2\sqrt2\pi/(3\sqrt3 D)$. With spacetime metric $-dt^2+d\ell^2$ and $D$ chosen so that $v<1$, both clocks accumulate $4D\sqrt{1-v^2}$.
+
+The final frames are $A^2B^2=-j$ and $AB^2A=-i$. Both send $-k$ to $k$. Carry an oriented tangent marker $i$ by the differential of each gate and it arrives as $-i$ on the first route and $i$ on the second. This supplies explicit endpoint, clock and frame readings. The interpolation and metric are additional choices in the experiment, and the four gate addresses on each route are prescribed.
+
+<a id="mirror-arc-all-diagonal-trigram-right-turn-reunions"></a>
+
+**Which trigrams allow four-tick right-angle reunion anywhere on the continuous sphere of starting states?** `MODEL` In the [experiment with the same trigram on both sides](#mirror-arc-native-gate-right-turn-clock-reunion), choose an ordered pair $A=u_\sigma,B=u_\tau$ from the eight trigrams. Compare $AABB$ with $ABBA$ in the moving frame. Allow any unit imaginary quaternion $q$ as the initial state, and let $h$ count the sign positions where the trigrams differ. The routes reach the same spherical endpoint with genuine right-angle changes of direction at nonzero speed exactly when $h=1$ and $q$ is one of the two starting states identified below.
+
+`ARGUED` Put $P=A^2B^2$ and $Q=AB^2A$. The endpoints coincide precisely when the relative rotor $C=Q^{-1}P$ commutes with $q$. For $h=0$ or $3$ the two generator axes coincide or are opposite, giving collinear nonzero tangents at every regular start. For $h=1$ and $2$ the 24 proper rotations of the cube reduce the ordered pairs to the respective representatives below. Each class has $8\cdot3=24$ pairs. A proper rotation fixing two nonparallel vectors is the identity, so each class forms a single orbit. In the table $A$ has signs $(+++)$ throughout, and the tangents omit a common positive speed factor.
+
+| $h$ | Signs of $B$ | $C$ | Two tangents at $q=C$ | Endpoint |
+| --- | --- | --- | --- | --- |
+| $1$ | $(-++)$ | $-k$ | $-i+j,\ -i-j$ | $k$ |
+| $2$ | $(--+)$ | $-k$ | $-i+j,\ i-j$ | $i$ |
+
+Direct multiplication gives $P=-j,Q=-i$ in the first row and $P=(1+i-j-k)/2,Q=(1-i-j+k)/2$ in the second. In both classes $C$ is a unit imaginary rotor. The commutator of imaginary quaternions is twice their cross product, so the only reunion points of departure on the continuous sphere are $q=\pm C$. Negating the starting state negates both tangents and the endpoint, preserving the turn angles. Thus exactly 24 ordered trigram pairs each have two right-angle reunion starts, giving 48 preparations including the initial state. All reach their antipodes. The other nonparallel trigram pairs reverse direction at their reunion starts. The count applies to these two words and to addresses using equal left and right trigrams.
+
+<a id="mirror-arc-all-bilateral-native-right-turn-reunions"></a>
+
+**Which of the 64 bilateral addresses can form a right-angle reunion on $S^3$ when the two trigrams may differ?** `MODEL` Use the [four-tick moving-frame words $AABB,ABBA$](#mirror-arc-all-diagonal-trigram-right-turn-reunions). Let $A=(a_L,a_R)$ act by $q\mapsto a_L q a_R^{-1}$ and similarly for $B=(b_L,b_R)$. Each factor is one of the eight §38.18 trigrams. Use the same principal one-parameter interpolation with tick duration $D$. Let $h_L,h_R$ count the signs flipped from $A$ to $B$ on each side. Allow any unit quaternion $q$ and require nonzero perpendicular tangents when letters change.
+
+`ARGUED` On each side compute $P=a^2b^2$, $Q=ab^2a$ and $C=Q^{-1}P$. The routes reunite at the image of $q$ exactly when $C_L q=q C_R$. If exactly one flip count belongs to $\{1,2\}$, one relative factor is a unit imaginary quaternion and the other is $1$, so there is no reunion start. If both counts belong to $\{1,2\}$, independent proper cube rotations on the left and right reduce the factors to the preceding representatives. Now $C_L=C_R=-k$ and the reunion starts form the great circle $q=\exp(kt)$.
+
+In these coordinates the unscaled generators of $A$ on both sides are $(1,1,1)$. Both generators of $B$ keep their third component $1$. Their planar components rotate $(1,1)$ by $\delta_L,\delta_R$, with $\delta=\pi/2$ for $h=1$ and $\delta=\pi$ for $h=2$. Put $x=e^{2it}$. Translate the tangents at $q$ to the identity on the right. Their third components cancel, and up to one common nonzero factor the planar complex vectors are $1-x$ and $e^{i\delta_L}-xe^{i\delta_R}$. Writing the exponential differences in terms of sines shows that whenever both are nonzero their direction difference modulo $\pi$ is $(\delta_L+\delta_R)/2$. Thus only $(h_L,h_R)=(1,1)$ gives right angles. The second tangent equals $i$ times the first, so their speeds agree. Every start on the great circle other than the stationary points $q=\pm1$ qualifies. This accounts for $24^2=576$ ordered gate pairs.
+
+Finally, if both counts belong to $\{0,3\}$, the two words induce the same terminal map on all of $S^3$. Write $\ell,r$ for the left and right sign vectors of $A$ and put $R_qr=qrq^{-1}$. Equal flip counts give collinear tangents. If one count is zero and the other three, the two tangents up to scale and an overall sign are $\ell-R_qr$ and $\ell+R_qr$. They are perpendicular because $\ell,r$ have equal length. Every start with $R_qr\ne\pm\ell$ gives genuine turns, and the axial speeds agree exactly when $\ell\cdot R_qr=0$. This accounts for $2\cdot8^2=128$ ordered gate pairs.
+
+Exactly $704$ of the $64^2$ ordered pairs thus admit at least one nondegenerate right-angle reunion start. Each individual leg has constant speed along its generator flow, and each word spends two ticks on each axis. Choosing $D$ long enough for subluminal speeds gives equal proper times in the product metric $-dt^2+d\ell^2$, including the case of unequal axial speeds.
+
+From the repository root, run `python3 books/omega-unification/replay/native-four-tick-reunion.py` with the Python standard library to check the spherical nodes, frames and FRACTRAN integers along both routes. The program computes both relative factors for all 4096 ordered gate pairs and counts 96 whole-space and 72 equal-speed great-circle reunions at each signed Hurwitz start. For the fixed start $q=(3+4k)/5$, it computes the eighth chord moment directly from the two endpoints and checks it against the relative factors. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/native-four-tick-reunion.py)
+
+<a id="mirror-arc-rational-equal-speed-approach"></a>
+
+**When two routes already have identical clocks, can rational starts also equalize the speeds on their two axes?** `MODEL` Use the [four-tick bilateral experiment](#mirror-arc-all-bilateral-native-right-turn-reunions) with all signs reversed only on the right. Take $A$ with signs $(+++)$ on both sides, and $B$ with $(+++)$ on the left and $(---)$ on the right. Write $\ell=r=(1,1,1)$, $R_qr=qrq^{-1}$ and $\mu=\pi/(3\sqrt3D)$ for tick duration $D$. At start $q$ the axial speeds are $v_A=\mu|\ell-R_qr|$ and $v_B=\mu|\ell+R_qr|$. Each word spends two ticks on each axis, giving exactly equal total proper times when both speeds are subluminal. Another observable is $\left|v_B^2-v_A^2\right|=4\mu^2|\ell\cdot R_qr|$.
+
+`ARGUED` For a rational unit $q$ let $R_qr=(x,y,z)/d$ be in lowest common-denominator form. Its squared norm is three, so $x^2+y^2+z^2=3d^2$. If $d$ were even, reduction modulo four would force all three numerators to be even. Thus $d$ is odd and all three numerators are odd. Their sum is odd as well, precluding exact speed equality. If the least common denominator of $q$ is $H$, quaternion conjugation gives $d\mid H^2$, so the squared-speed gap is at least $4\mu^2/H^2$. For example $q=(-2-2i+k)/3$ has $\ell\cdot R_qr=-1/9$, attaining this bound.
+
+Rational preparations can still approach equal speeds arbitrarily closely. For positive integers $n$ write $Q+P\sqrt3=(2+\sqrt3)^n$, so $Q^2-3P^2=1$. Set
+
+$$
+H=Q^2+P^2,\qquad q=(Q^2-P^2+2PQk)/H .
+$$
+
+The integers $P,Q$ are coprime and of opposite parity, so the unit spinor has least common denominator $H$. Rotation about $k$ gives
+
+$$
+\ell\cdot R_qr=\frac{(3Q^2-P^2)(Q^2-3P^2)}{H^2}=\frac{2H+1}{H^2}.
+$$
+
+The squared-speed gap tends to zero as $n$ grows, with both tangents perpendicular and nonzero throughout the family. Endpoint and total clock equivalence hold exactly on every row. Equal local axial speeds are approached in the limit.
+
+<a id="mirror-arc-axial-rational-height-sharp-law"></a>
+
+**How much denominator does an observer need to approach equal speeds about a fixed coordinate axis?** `ARGUED` In the [right-trigram reversal experiment](#mirror-arc-rational-equal-speed-approach), restrict the initial spinor to $q=(a+bk)/H$, a rational unit with least common denominator $H>0$. Then $a^2+b^2=H^2$. Normalize the difference of squared axial speeds as $E=|v_B^2-v_A^2|/(4\mu^2)$. Conjugation fixes the $k$ component and rotates the equatorial plane with cosine $(a^2-b^2)/H^2$. Hence
+
+$$
+E=\left|1+2\frac{a^2-b^2}{H^2}\right|=\frac{|4a^2-H^2|}{H^2}\ \ge\ \frac{2H-1}{H^2}.
+$$
+
+A primitive Pythagorean triple has odd hypotenuse $H$, including the cases with a zero leg. The even integer $2|a|$ therefore differs from $H$ by at least one. Below $H$ its square is at most $(H-1)^2$. Above $H$ its square is at least $(H+1)^2$. The smaller of the resulting gaps is $2H-1$.
+
+Equality occurs at infinitely many heights. Write $Q+P\sqrt3=(2+\sqrt3)^{2m+1}$ for $m\ge0$. The binomial expansion gives $Q\equiv2\pmod3$. Set $a=(Q-2)/3$, $b=P$ and $H=2a+1$. Substitution in $Q^2-3P^2=1$ gives $b^2=3a^2+4a+1$, so $a^2+b^2=H^2$. Since $\gcd(a,H)=1$, this is the least denominator. The first two nontrivial preparations are $(8+15k)/17$ and $(120+209k)/241$. Over all rational preparations on this fixed axis the lower limit of $HE$ as $H$ grows is exactly $2$. This resolution limit concerns the local speed reading. The two four-tick routes retain identical endpoints and total clock readings in each experiment.
+
 ## Clock precision, denominators and the fourth moment
 
 <a id="measurement-arc-one-prime-speed-resolution-frequency"></a>
 
-**How often does a single prime arc from §30.6 pass a local equal-speed test?** `MODEL` In the [fixed-axis experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-axial-rational-height-sharp-law), retain the [norm-five rotor from §30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s06-information-generability-and-missing-arc-gaps.md) $1+2k$. Two applications of its normalized rotor give the unit spinor $z=(-3+4k)/5$. Start experiment $m$ at $q_m=z^m$ for $m=1,2,\ldots$. Read the local speed difference of the same four-tick routes as $E_m=|v_B^2-v_A^2|/(4\mu^2)$. With $\alpha=\arg z$ this gives $E_m=|1+2\cos(2m\alpha)|$.
+**How often does a single prime arc from §30.6 pass a local equal-speed test?** `MODEL` In the [fixed-axis experiment](#mirror-arc-axial-rational-height-sharp-law), retain the [norm-five rotor from §30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s06-information-generability-and-missing-arc-gaps.md) $1+2k$. Two applications of its normalized rotor give the unit spinor $z=(-3+4k)/5$. Start experiment $m$ at $q_m=z^m$ for $m=1,2,\ldots$. Read the local speed difference of the same four-tick routes as $E_m=|v_B^2-v_A^2|/(4\mu^2)$. With $\alpha=\arg z$ this gives $E_m=|1+2\cos(2m\alpha)|$.
 
 `ARGUED` For a detector threshold $0\le e\le1$, the experiments that pass have natural density
 
@@ -360,7 +436,7 @@ In the plane $\mathbb Z[k]$, the numerator and denominator of $z=(1+2k)/(1-2k)$ 
 
 <a id="measurement-arc-pell-sharp-full-rational-speed-gap"></a>
 
-**Can a change of initial spin axis attain the lower speed-gap bound at arbitrarily large rational heights?** `ARGUED` In the [bilateral reversal experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-rational-equal-speed-approach), write $\ell=(1,1,1)$ and $q=(a+bi+cj+dk)/H$ with least common denominator $H>0$. Define the signed reading $F=\ell\cdot R_q\ell$. The absolute gap between squared segment speeds is $4\mu^2|F|$. Expanding conjugation and using $a^2+b^2+c^2+d^2=H^2$ gives
+**Can a change of initial spin axis attain the lower speed-gap bound at arbitrarily large rational heights?** `ARGUED` In the [bilateral reversal experiment](#mirror-arc-rational-equal-speed-approach), write $\ell=(1,1,1)$ and $q=(a+bi+cj+dk)/H$ with least common denominator $H>0$. Define the signed reading $F=\ell\cdot R_q\ell$. The absolute gap between squared segment speeds is $4\mu^2|F|$. Expanding conjugation and using $a^2+b^2+c^2+d^2=H^2$ gives
 
 $$
 H^2 F=6a^2+2(b+c+d)^2-3H^2 .
@@ -374,7 +450,7 @@ $$
 z=(S-1)/3,\qquad x+y=(2S+1)/3,\qquad x-y=H .
 $$
 
-The sum and difference on the right are odd, so $x,y,z$ are integers. Their sum is $S$, and their squared norm is $H^2/2+(2S^2+1)/6=H^2$. A prime dividing $H,x,y,z$ would divide both $H$ and $S$, in contradiction with the Pell identity. The pure unit spinor $q=(xi+yj+zk)/H$ thus has least denominator $H$, and the first formula gives exactly $F=-1/H^2$. The first two nontrivial starts are $(i-8j-4k)/9$ and $(81i-8j+36k)/89$. This family has $H^2|F|=1$ throughout. Fixed coordinate-axis preparations have the [first-order resolution floor](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-axial-rational-height-sharp-law). With common tick duration $D>2\pi/3$, the two four-tick routes have the same endpoint and the same total proper time for every start in the family.
+The sum and difference on the right are odd, so $x,y,z$ are integers. Their sum is $S$, and their squared norm is $H^2/2+(2S^2+1)/6=H^2$. A prime dividing $H,x,y,z$ would divide both $H$ and $S$, in contradiction with the Pell identity. The pure unit spinor $q=(xi+yj+zk)/H$ thus has least denominator $H$, and the first formula gives exactly $F=-1/H^2$. The first two nontrivial starts are $(i-8j-4k)/9$ and $(81i-8j+36k)/89$. This family has $H^2|F|=1$ throughout. Fixed coordinate-axis preparations have the [first-order resolution floor](#mirror-arc-axial-rational-height-sharp-law). With common tick duration $D>2\pi/3$, the two four-tick routes have the same endpoint and the same total proper time for every start in the family.
 
 <a id="measurement-arc-rational-height-prime-obstruction"></a>
 

@@ -73,11 +73,30 @@ $$
 
 在测地线分支及两支同值处，第二轴向端点在半转两侧的偏移为 $\pm(r_2+\varepsilon)$，它们与相应偏移 $\pm\varepsilon$ 的球心相距 $r_2$。因此这两个见证对所有标架仍给出同一个上界，扩大球的最优标架给出相应下界。当 $\varepsilon>0$ 且扩大球的平衡分支严格较小，它的所有第二最小化提升在扩大球面上，且有正横向平方量。若真实并集上的点也在该球面，转角三角不等式须在一个极端移动球心处取等。因 $r_2+\varepsilon<\pi$，最短旋转测地线唯一，此时须为轴向线。真实并集因此排除扩大球的平衡最小化对，由紧致性，在该标架下的清洁盒距严格较大。
 
+## 一个后缀迹设置测量什么
+
+<a id="mirror-arc-native-suffix-traces-compose"></a>
+
+**同端点、同钟而末标架不同的两条路，拼接同一个卦门后还能怎样比较？** `MODEL` 取[四拍重逢](appendix-g-native-population-clock-calibration.md#mirror-arc-native-gate-right-turn-clock-reunion)的末端算子 $P=T(-j,-j)$ 与 $Q=T(-i,-i)$，其中 $T(l,r)x=lx\bar r$。从 $-k$ 出发的单个末态在两路上都是 $k$，因此再施加同一实验室门 $S$ 后，单个末态仍相同。考察另一种可实际标定的整体读数。依次用 $1,i,j,k$ 作基准输入，各取输出沿同名基准的带符号分量并求和，就是复合算子 $SP$ 或 $SQ$ 的四维实迹。
+
+`ARGUED` 四元数乘法给出 $\operatorname{tr} T(l,r)=4\operatorname{Re}(l)\operatorname{Re}(r)$。原来两条路的迹都为零。拼接 $S=T(u_\sigma,u_\tau)$ 后，两个迹分别为 $\sigma_j\tau_j$ 和 $\sigma_i\tau_i$，下标指三爻的相应虚部符号。64 个后缀中，有 32 个仍给相同读数，另外各有 16 个给出迹差 $+2$ 或 $-2$。例如左侧 $(+++)$、右侧 $(-++)$ 使两迹分别为 $+1,-1$。原有共轭类读数相等，在这一后续实验中已可区别。
+
+对任一真正的四维实线性输运 $M$，只用 16 个这类后缀就可完全重建它。令两侧三爻各从 $(+++),(+--),(-+-),(--+)$ 四个取值中选择。对应四元数构成 $\mathbb R^4$ 的标准内积下的一组正交单位基。对两侧的所有组合组成集合 $\mathcal S$，由上述迹公式得到 $\operatorname{tr}(S^T S')=4\delta_{SS'}$。于是
+
+$$
+\begin{aligned}
+M&=\tfrac14\sum_{S\in\mathcal S}\operatorname{tr}(SM)S^T,\\
+\sum_{S\in\mathcal S}\big|\operatorname{tr}(S(M-N))\big|^2&=4\|M-N\|_F^2 .
+\end{aligned}
+$$
+
+这一实验允许把“对所有后续拼接可互换”落实为一组有限的标定读数。若目标包括所有四维实线性算子，其空间有 16 维，少于 16 个固定的实迹线性读数不足以辨认全部参数。式中的精确比例也给出该线性读出在这套范数下的误差倍率。
+
 ## 后缀误差、观测窗口与旋子符号
 
 <a id="measurement-arc-eight-suffixes-distinguish-native-operators"></a>
 
-**若事先知道未知算子由原生卦门生成，最少需要几种固定后缀实迹读数？** `MODEL` 在[拼接后缀的迹实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-suffix-traces-compose)中，候选为 $U=T(l,r)$，其中 $l,r$ 为带符号 Hurwitz 单位，且同时换号表示同一算子。以 $l$ 的第一个非零坐标为正选代表，共 $12\cdot24=288$ 个。由恒等算子起，每次左乘任一原生卦门并按此约定化简，最短字长 $0,1,2,3$ 的算子数依次为 $1,64,222,1$。各次实验只读取四维实迹，所有后缀在实验前固定。
+**若事先知道未知算子由原生卦门生成，最少需要几种固定后缀实迹读数？** `MODEL` 在[拼接后缀的迹实验](#mirror-arc-native-suffix-traces-compose)中，候选为 $U=T(l,r)$，其中 $l,r$ 为带符号 Hurwitz 单位，且同时换号表示同一算子。以 $l$ 的第一个非零坐标为正选代表，共 $12\cdot24=288$ 个。由恒等算子起，每次左乘任一原生卦门并按此约定化简，最短字长 $0,1,2,3$ 的算子数依次为 $1,64,222,1$。各次实验只读取四维实迹，所有后缀在实验前固定。
 
 `ARGUED` 把六个正负号转成 $0,1$（负为零，正为一），按左侧 $i,j,k$ 再右侧 $i,j,k$ 的顺序从最高位读到最低位，以这个二进制序号指代后缀。每个候选在后缀 $(\sigma,\tau)$ 上的整数读数是
 
@@ -90,8 +109,6 @@ $$
 `ARGUED` 七个后缀的下界可用下列有限整数组合检验复算。对每对不同行 $(U,U')$ 建立 64 位掩码，其第 $j$ 位等于一当且仅当 $v_U(j)\ne v_{U'}(j)$。去重后有 7649 个掩码。删除包含另一个掩码为真子集的项，余 5800 个。一个后缀集合能辨认全部候选，恰当其比特掩码与每个保留掩码的按位与均非零。任一非空集合可将其中一个序号异或平移至零。左右两侧分别翻转固定的虚坐标符号会置换候选行，重新规范 $l$ 时把 $r$ 同时换号即可保持乘积。故只需查含零的七元集合。删除已被零号列区分的项，还剩 2389 个掩码。遍历 $\{1,\ldots,63\}$ 的六元子集，将每个子集加上零号列测试，共 $\binom{63}{6}=67945521$ 次，满足全部掩码者为零。因此八是此仪器对原生算子作非自适应精确辨认的最小设置数。
 
 使用 Python 3.10 或更高版本，在书库根目录运行 `python3 books/omega-unification/replay/native-fixed-suffix-traces.py` 即可用整数重建 288 行读数。程序把含零号设置的其余六项分为两个三元组，对 39,711 个首组三元组逐一检验是否存在能区分全部算子的搭配。
-
-- <a id="mirror-arc-two-labelled-native-chords-determine-zero-phase"></a> [知道每条弦来自哪个地址，能否找回无标签统计中丢失的零点相位方向？](appendix-g-native-population-clock-calibration.md#population-clock-two-labelled-native-chords-determine-zero-phase)
 
 <a id="measurement-arc-native-suffix-trace-error-distance"></a>
 
