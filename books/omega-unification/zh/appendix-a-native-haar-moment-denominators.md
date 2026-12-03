@@ -87,6 +87,12 @@ $$
 
 `ARGUED / CERT` 球面均匀平均还可用有限个初态精确复现。这里允许单独安装两根种子指针，每次安装后，等权走完同一侧的十二个原生旋转。令 $a<b<c$ 为 $t^3-t^2+t/5-1/105$ 的三根。种子取 $(\sqrt a,\sqrt b,\sqrt c)$ 和 $(\sqrt b,\sqrt a,\sqrt c)$，两组等权。对总次数为偶数的单项式，只要某个坐标指数为奇数，原生变号就使其平均为零，交换两种安装补齐平方坐标的全部排列。三个平方坐标的和为一，两两乘积之和为 $1/5$，乘积为 $1/105$，因此这 24 个方向精确复现球面的四次和六次偶矩。一个种子只能循环排列平方坐标。它们三对差的有向乘积沿单个原生轨道保持不变；球面平均却是零，而前两项矩要求三个平方坐标互异。即使只比较一个真实零点角下所有装轴的归一三次读数变化，仍须两个种子。制备是否合格可以少测。先测初始均方 $M=\mathbb{E}[f(x)^2]$。若 $M=0$，这一项已经偏离球面六次矩 $1/105$。对满足 $M>0$ 的原生旋转不变制备，固定同一个零点角，将 $e_1$、$(1,1,1)/\sqrt3$ 以及它的反向分别作转轴，三个归一平方响应都符合球面平均，即足以确认全部六次偶矩。一对体对角读数的差辨出坐标排列的手性，和给出另一个独立的矩约束。第一正零点上，三个平方响应若各有至多 $\varepsilon$ 的加性误差，反演初始均方读数倒数的误差最多约为 $719832\varepsilon$，这个增益可达到。[三个装轴的判据、误差模型与解码](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363624243) · [原生种子的下界与逐项复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363551993)
 
+<a id="ou-native-cubic-prime-averaging"></a>
+
+`ARGUED / CERT` 读取更高零点也无法降低这个局部最坏误差增益。在每个正零点，转过相应的凯莱角，并允许每项归一平方响应有不超过 $\varepsilon$ 的加性误差。在均匀制备附近，用首零点和上述三个有向轴估计 $1/M$，就达到最优增益 $719831.8583\ldots$。下界来自两份不同制备，它们在全部高度和装轴上都可产生同一组含噪读数。每个高度的无向轴系数由坐标轴和体对角轴的值夹住，下界用到的系数比随凯莱角增加，因此首零点控制整份带标签读数。
+
+若每副装轴只报告一次跨高度均值，取与 $(\gamma^2+1/4)^6/(\gamma^2+64)^7$ 成正比的权，按零点重数计入并归一成总权一。正权保留轴向界，同一组三轴达到约为原先 $14.01458$ 倍的误差增益。由经典 RH 的冻结定理，配对零点位于 $1/2\pm i\gamma$。记 $v_\gamma=(64+\gamma^2)^{-1}$，乘上权后，三个装轴系数的凯莱分母消去。平均系数和总权只用七个幂和 $S_k=\sum_{\gamma>0}v_\gamma^k$，其中 $1\le k\le7$。完成函数的配对乘积给出 $S_k=-k[z^k]\log\xi(1/2+\sqrt{64-z})$。在 $|z|=32$ 上，$1/2+\sqrt{64-z}$ 的实部大于六，故 $1024$ 之后的欧拉级数素数幂余项不超过 $1/(5\cdot1024^5)$。对这七个系数应用柯西估计并传播区间，得到平均后的增益 $10088140.26\pm0.00544$。素数端计算给出误差增益。三轴指针读数据此估计制备的六次矩倒数 $1/M$。[全轴下界与有限素数幂复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363987637)
+
 ## 等权原生门的 Haar 矩分母
 
 Haar 矩的分母约束等权制备。
@@ -141,3 +147,206 @@ $$
 若一个 $N$ 项等权表精确积分这些多项式，且节点的矩阵元属于固定数域 $K$ 的 $\mathcal O_K[1/D]$，则每个 Haar 矩乘 $N$ 都属于 $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$，因为消去 $D$ 的幂后，有理代数整数必为整数。因此 $\prod_{p\nmid D}p^{v_p(H_B)}$ 整除 $N$。这里 $N$ 按重复次数计数。未圆滑的有理原生闭路取 $D=5$。
 
 返回[原生门制备](appendix-a-rational-orthogonal-gates.md#ou-s3-native-haar-moment-denominators)。
+
+## 坐标参照轴的精确两调用风险 {#ou-native-coordinate-reference-exact-risk}
+
+`MODEL / ARGUED` 四面体与 Haar 的完整矩不同，但同一判别实验仍可有相同最优值。本节证明[原生坐标参照轴下的两调用风险](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-native-coordinate-reference-risk)中的精确等式。固定 $u=-e_z$、单位轴 $v=(X,Y,Z)$、$\kappa=-Z$，以及 $w,a\ge0$、$w^2+a^2=1$。路线为 $U=wI+\mathrm ia\sigma_u$、$V=wI+\mathrm ia\sigma_v$；隐藏共同标架精确均匀于十二元四面体旋转群 $T$，独立于假设和入块记忆，且无标架相关旁信息。每个等先验假设下恰有一次参照和一次待测普通调用，顺序预选；允许任意辅助系统、量子记忆及与假设无关、保留全部结果的中间 CPTP 处理，不允许受控路线、逆路线或相干调用顺序。
+
+下标 $H$ 表示同一模型中的归一化 Haar 标架。记最优输出半迹距为 $D_T^*$，风险为 $R_T^*=(1-D_T^*)/2$，并令 $p=1-(w^2+a^2\kappa)^2$。若
+
+$$
+\sqrt3\,a|XY|\le w(1-\kappa)=w(1+Z),
+$$
+
+则任一种预选顺序均有
+
+$$
+D_T^*=D_H^*=p,\qquad R_T^*=R_H^*=\frac{(w^2-a^2Z)^2}{2}.
+$$
+
+这也在 $wa=0$ 时成立。充分条件包含其等号边界，并对所有单位 $v$ 在 $0\le a\le1/2$ 成立。以下是有限维书面推导；路线与读出能力属于 `MODEL`，数学结论属于 `ARGUED`。
+
+**Choi 差及其四维块。** 按 $(B_2,A_2,B_1,A_1)$ 排列两次调用的输出、输入腿。对矩阵 $M$ 采用未归一化向量 $\lvert M\rangle\!\rangle=\sum_{b,a}M_{ba}\lvert b,a\rangle$ 与 $J(M)=\lvert M\rangle\!\rangle\langle\!\langle M\rvert$。置 $\sigma_0=I$、$(\sigma_1,\sigma_2,\sigma_3)=(\sigma_x,\sigma_y,\sigma_z)$，用正交归一基
+
+$$
+\lvert ij\rangle=\frac{\lvert\sigma_i\rangle\!\rangle_{B_2A_2}\otimes
+\lvert\sigma_j\rangle\!\rangle_{B_1A_1}}2,
+\qquad 0\le i,j\le3.
+$$
+
+对单对 Choi 腿，缩写 $\lvert i\rangle=\lvert\sigma_i\rangle\!\rangle/\sqrt2$。先调用参照时，令 $r=Ru,t=Rv$、$U_r=wI+\mathrm ia\sigma_r$、$V_t=wI+\mathrm ia\sigma_t$。两个过程的 Choi 矩阵是 $J_0=\mathbb E_T[J(U_r)\otimes J(U_r)]$、$J_1=\mathbb E_T[J(V_t)\otimes J(U_r)]$。定义
+
+$$
+\begin{aligned}
+\lambda&=\frac{4w^2a^2(1-\kappa)}3,&
+\mu_x&=\frac{4a^4X^2}3,&\mu_y&=\frac{4a^4Y^2}3,\\
+\mu&=\mu_x+\mu_y,&\nu&=\frac{4wa^3XY}3,&
+p&=\frac{3\lambda}2+\frac{3\mu}4.
+\end{aligned}
+$$
+
+最后一个等式用 $X^2+Y^2=1-\kappa^2$ 与 $w^2+a^2=1$，即 $p=2w^2a^2(1-\kappa)+a^4(1-\kappa^2)$。以下所有循环和均取 $(i,j,k)=(1,2,3),(2,3,1),(3,1,2)$。差 $\Delta J=J_1-J_0$ 的全部可能非零矩阵元为
+
+$$
+\begin{aligned}
+(\Delta J)_{00,ii}&=(\Delta J)_{ii,00}=\lambda,\\
+(\Delta J)_{i0,0i}&=(\Delta J)_{0i,i0}=-\lambda,\\
+(\Delta J)_{ii,ii}&=-\mu,\\
+(\Delta J)_{ji,ji}&=\mu_x,\qquad (\Delta J)_{ki,ki}=\mu_y,\\
+(\Delta J)_{i0,jk}&=(\Delta J)_{i0,kj}=\mathrm i\nu,\\
+(\Delta J)_{jk,i0}&=(\Delta J)_{kj,i0}=-\mathrm i\nu.
+\end{aligned}
+$$
+
+这些条目可直接由源节的条件矩复算：$r=\epsilon e_i$ 各重 $1/6$；给定它，$t_i=\kappa\epsilon$，两横向均值为零，$t_j^2=X^2,t_k^2=Y^2,t_jt_k=-\epsilon XY$。把 $\lvert U_r\rangle\!\rangle=\sqrt2(w\lvert0\rangle+\mathrm ia\sum_i r_i\lvert i\rangle)$ 及 $V_t$ 的同式代入两个乘积 Choi 矩阵并平均，即得上列系数。矩阵分成 $\{00,11,22,33\}$ 与三个 $\{i0,0i,jk,kj\}$ 块，每块四维。
+
+**两份半正定分解。** 先设 $\lambda>0$。定义向量和投影
+
+$$
+\begin{aligned}
+\lvert d\rangle&=\sum_i\lvert ii\rangle,&
+\lvert D_i\rangle&=\lvert jk\rangle+\lvert kj\rangle,&
+\lvert q_i^\pm\rangle&=\lvert i0\rangle\pm\lvert0i\rangle,\\
+P_d&=\sum_i\lvert ii\rangle\langle ii\rvert-\frac{\lvert d\rangle\langle d\rvert}3,&
+P_s&=\frac12\sum_i\lvert D_i\rangle\langle D_i\rvert,&
+h&=\frac{2\nu^2}{\lambda}.
+\end{aligned}
+$$
+
+$Z_0$ 为对角矩阵，其全部可能非零条目为
+
+$$
+\begin{aligned}
+(Z_0)_{00,00}&=3\lambda,&(Z_0)_{ii,ii}&=\lambda+\mu,\\
+(Z_0)_{i0,i0}&=(Z_0)_{0i,0i}=\lambda,\\
+(Z_0)_{ji,ji}&=\mu_x,&(Z_0)_{ki,ki}&=\mu_y.
+\end{aligned}
+$$
+
+置
+
+$$
+\begin{aligned}
+Z_c&=-\mathrm i\nu\sum_i\lvert0i\rangle\langle D_i\rvert
++\mathrm i\nu\sum_i\lvert D_i\rangle\langle0i\rvert,\\
+Z_{\mathrm{dual}}&=Z_0-\lambda P_d+hP_s+Z_c.
+\end{aligned}
+$$
+
+这里物理坐标 $Z=v_z$ 是实数；$Z_0,Z_c,Z_{\mathrm{dual}}$ 均为证书算子。以 $\lvert x\rangle\langle x\rvert$ 表示未必归一化向量的外积，直接展开得到
+
+$$
+\begin{aligned}
+Z_{\mathrm{dual}}-\Delta J
+={}&\frac\lambda3(3\lvert00\rangle-\lvert d\rangle)(3\langle00\rvert-\langle d\rvert)
++2\mu\sum_i\lvert ii\rangle\langle ii\rvert\\
+&+\lambda\sum_i\left(\lvert q_i^+\rangle+\frac{\mathrm i\nu}{\lambda}\lvert D_i\rangle\right)
+\left(\langle q_i^+\rvert-\frac{\mathrm i\nu}{\lambda}\langle D_i\rvert\right),\\
+Z_{\mathrm{dual}}+\Delta J
+={}&\frac\lambda3(3\lvert00\rangle+\lvert d\rangle)(3\langle00\rvert+\langle d\rvert)\\
+&+2\sum_{\mathrm{cyc}}\left(\mu_x\lvert ji\rangle\langle ji\rvert+\mu_y\lvert ki\rangle\langle ki\rvert\right)\\
+&+\lambda\sum_i\left(\lvert q_i^-\rangle-\frac{\mathrm i\nu}{\lambda}\lvert D_i\rangle\right)
+\left(\langle q_i^-\rvert+\frac{\mathrm i\nu}{\lambda}\langle D_i\rvert\right).
+\end{aligned}
+$$
+
+所有外积的系数非负，故 $Z_{\mathrm{dual}}\ge\pm\Delta J$；这一步尚不需要小角条件。
+
+**部分迹的逐组核对。** 在两个输入腿施加 Pauli-$y$ 变基，令 $\mathsf Y=I_{B_2}\otimes(\sigma_y)_{A_2}\otimes I_{B_1}\otimes(\sigma_y)_{A_1}$，并用波浪号表示由 $\mathsf Y$ 共轭后的矩阵。在剩余次序 $(A_2,B_1,A_1)$ 上定义
+
+$$
+\begin{aligned}
+A&=\sum_i\sigma_i\otimes\sigma_i\otimes I,\\
+B&=\sum_i\sigma_i\otimes I\otimes\sigma_i,\\
+D&=\sum_i I\otimes\sigma_i\otimes\sigma_i.
+\end{aligned}
+$$
+
+由 $\sigma_y\sigma_i^{\mathsf T}\sigma_y=-\sigma_i$（$i=1,2,3$），以及
+
+$$
+\operatorname{Tr}_{B}\!\left(\frac{\lvert\sigma_i\rangle\!\rangle
+\langle\!\langle\sigma_j\rvert}{2}\right)
+=\frac{(\sigma_j\sigma_i)^{\mathsf T}}2,
+$$
+
+可逐项乘 Pauli 矩阵来检查下表。每行列出对 $\operatorname{Tr}_{B_2}\widetilde Z_{\mathrm{dual}}$ 的系数贡献，恒等算子 $I$ 为八维。
+
+| 证书部分 | $I$ | $A$ | $B$ | $D$ |
+| --- | ---: | ---: | ---: | ---: |
+| $Z_0$ | $p$ | $0$ | $0$ | $\mu/4-\lambda/2$ |
+| $-\lambda P_d$ | $-\lambda/4$ | $-\lambda/12$ | $-\lambda/12$ | $-\lambda/12$ |
+| $hP_s$ | $3h/8$ | $h/8$ | $h/8$ | $h/8$ |
+| $Z_c$ | $0$ | $0$ | $0$ | $0$ |
+
+先在每个外积的第一对 Choi 腿用上式取迹，再在两个输入腿用 Pauli-$y$ 变基，即可得到每行。交换两对 Choi 腿的酉记为 $S$；先调用待测时用 $S\Delta J S^\dagger$ 与 $SZ_{\mathrm{dual}}S^\dagger$。对交换后的四个部分逐组作同一运算，得到完全相同的表。因此两种顺序的部分迹都精确为
+
+$$
+\begin{aligned}
+N&=pI+\left(\frac\mu4-\frac\lambda2\right)D+e(3I+A+B+D),\\
+e&=-\frac\lambda{12}+\frac{\nu^2}{4\lambda}.
+\end{aligned}
+$$
+
+算子 $3I+A+B+D$ 为正。具体地，Pauli 乘法给出 $A^2=3I-2A$，$B,D$ 同理，且 $AB+BA=2D$、$AD+DA=2B$、$BD+DB=2A$。故 $H=A+B+D$ 满足 $H^2=9I$，于是 $P=(3I+H)/6$ 自伴且 $P^2=P$。它就是三个自旋 $1/2$ 的总自旋 $3/2$ 全对称投影：$\mathbf S_{\mathrm{tot}}^2=9I/4+H/2$ 在其像上为 $15/4$，在正交补上为 $3/4$。特别地，$3I+H=6P\ge0$。
+
+**由物理策略推导归一化与上界。** 将初态纯化为 $\psi_{a_1,m}$，并保留中间 Stinespring 等距映射 $V_{a_2,n;b_1,m}$ 的全部输出；$m$ 是第一次调用前的记忆，$n$ 包含中间环境与所有记录。定义从十六维 Choi 空间到最终联合输出的线性映射
+
+$$
+L\lvert b_2,a_2,b_1,a_1\rangle
+=\lvert b_2\rangle\otimes\sum_{m,n}
+V_{a_2,n;b_1,m}\psi_{a_1,m}\lvert n\rangle.
+$$
+
+对任意乘积 Choi 向量 $\lvert U_2\rangle\!\rangle\otimes\lvert U_1\rangle\!\rangle$，$L$ 的像恰是顺次施加 $U_1,V,U_2$ 的联合纯态。因此平均后的假设差为 $L\Delta J L^\dagger$。令 $W=L^\dagger L$，由 $b_2$ 输出的正交性与 $V$ 的等距性，
+
+$$
+\begin{aligned}
+W&=I_{B_2}\otimes\Xi,\qquad \Xi\ge0,\\
+\operatorname{Tr}_{A_2}\Xi&=I_{B_1}\otimes\rho_{A_1}^{\mathsf T},
+\qquad \operatorname{Tr}\rho_{A_1}=1.
+\end{aligned}
+$$
+
+这里 $\rho_{a,a'}=\sum_m\psi_{a,m}\overline{\psi_{a',m}}$。例如对 $\Xi$ 的矩阵元求 $A_2$ 迹时，恒等式 $\sum_{a_2,n}\overline{V_{a_2,n;b_1,m}}V_{a_2,n;b'_1,m'}=\delta_{b_1b'_1}\delta_{mm'}$ 正给出上述转置。Pauli-$y$ 输入变基将 $L$ 换成 $L\mathsf Y^\dagger$，不改变输出；它将约束右端的密度矩阵共轭为 $\sigma_y\rho^{\mathsf T}\sigma_y$，仍保留同一归一化形式。以下用变基后的 $L,W,\Xi$。于是
+
+$$
+\operatorname{Tr}\Xi=2,\qquad
+\operatorname{Tr}(\Xi D)=0.
+$$
+
+第二式只需将 $A_2$ 取迹，再用每个 $\sigma_i$ 的迹为零。若 $\nu^2\le\lambda^2/3$，则 $e\le0$，由 $\Xi\ge0$ 和 $3I+A+B+D\ge0$ 得
+
+$$
+\operatorname{Tr}(W\widetilde Z_{\mathrm{dual}})
+=\operatorname{Tr}(\Xi N)\le2p.
+$$
+
+半正定分解又给出 $L\widetilde Z_{\mathrm{dual}}L^\dagger\ge\pm L\widetilde{\Delta J}L^\dagger$。一般地，若 $K\ge\pm H$ 且 $H$ 自伴，则在 $H$ 的正、负谱投影上分别取迹，得到 $\|H\|_1\le\operatorname{Tr}K$；$K\ge0$ 保证剩余零空间不减小右端。因此
+
+$$
+\frac12\|L\widetilde{\Delta J}L^\dagger\|_1
+\le\frac12\operatorname{Tr}(W\widetilde Z_{\mathrm{dual}})\le p.
+$$
+
+丢弃中间环境或记忆只会收缩迹距。任意中间仪器及反馈可先保留记录再作这样的纯化，故此界覆盖全部允许策略；交换两对 Choi 腿并用同一部分迹表，便覆盖另一顺序。
+
+**达到、边界与源分支。** [普通两调用的单态比较](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-shared-frame-ordinary-pair)在每个标架下均有 $\langle\Psi^-\rvert(U_r\otimes V_t)\lvert\Psi^-\rangle=w^2+a^2\kappa$。两调用均为 $U_r$ 时非单态概率为零，待测为 $V_t$ 时为 $p$。这个二元测量已给出半迹距至少 $p$，并能按任一种顺序执行；结合上界即得原生精确值；Haar 值由所引普通两调用证明给出。
+
+在 $\lambda>0$ 时，$\nu/\lambda=aXY/[w(1-\kappa)]$，约去正因子可见 $\nu^2\le\lambda^2/3$ 恰等价于开头的充分条件，等号时 $e=0$，证明仍成立。若 $\lambda=0$，则 $a=0$、$w=0$ 或 $\kappa=1$；最后一种情形有 $X=Y=0$。源节不带对偶条件的区间 $p\le D_T^*\le p+2wa^3|XY|$ 在这些情形直接给出等式，不使用含 $1/\lambda$ 的证书。又因
+
+$$
+2|XY|\le X^2+Y^2=1-\kappa^2,
+\qquad 1+\kappa\le2,
+$$
+
+当 $\sqrt3\,a\le w$，即 $a\le1/2$ 时，有 $\sqrt3\,a|XY|\le w(1-\kappa)$；$\kappa=1$ 已直接处理。此范围允许横向三次项非零。一般更大角度下，该条件是充分条件，未给出条件之外最优值的完整分类。
+
+对[经典 RH 与 Cayley 标定的实际同报腰部分支](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)，采用[固定源安装的轴计算](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-native-equivalent-marginals)：$u=-e_z$ 精确成立，$g=\gamma^{-2}$、$a=(\sqrt2/384)g^2+O(g^3)$、$X/g\to-\sqrt2/24$、$Y\to1$、$Z=O(g)$。所以所有充分大的源零点高度均有 $a\le1/2$，从而
+
+$$
+R_T^*(\gamma)=R_H^*(\gamma)
+=\frac12-\frac{\gamma^{-8}}{73728}+O(\gamma^{-10}).
+$$
+
+首项由 $p=2a^2(1-\kappa)+O(a^4)$ 与 $\kappa=O(g)$ 得到。源节的 $O(\gamma^{-14})$ 风险区间不依赖对偶条件，仍可使用；在此充分大高度范围内，它被精确零风险差取代。现有渐近余项没有给出显式数值高度阈值；经典 RH 冻结输入和路线的物理标定保持其各自证据身份。
