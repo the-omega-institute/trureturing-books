@@ -504,7 +504,7 @@ $$
 
 `ARGUED` 以 $Y_3X_3Y_2X_2Y_1X_1$ 排列六个量子位，$Y_i$ 为输出，$X_i$ 为输入。令 $\Delta$ 是两种制备的平均**未归一化** Choi 算子之差，轴点积之积为正的制备列在前。判决器的两个正算子 $E,F$ 满足 $E+F=I_{Y_3}\otimes S_2$、$\operatorname{Tr}_{X_3}S_2=I_{Y_2}\otimes S_1$、$\operatorname{Tr}_{X_2}S_1=I_{Y_1}\otimes S_0$ 和 $\operatorname{Tr}S_0=1$。每个这样的判决器均可实现，成功率为 $(1+\operatorname{Tr}E\Delta)/2$。取 $U\succeq0,\ U\succeq\Delta$、$\operatorname{Tr}_{Y_3}U\preceq I_{X_3}\otimes V$、$\operatorname{Tr}_{Y_2}V\preceq I_{X_2}\otimes W$ 和 $\operatorname{Tr}_{Y_1}W\preceq uI_{X_1}$，沿三个约束依次取迹即得成功率上界 $(1+u)/2$。[判决器的实现与归一化，定理 12](https://arxiv.org/abs/0904.4483)
 
-在书库中运行 `python3 books/omega-unification/replay/three-axis-comb-certificate.py` 即可复算。程序用六个轴指标 $(a,a,b,b,c,c)$ 的十五种配对构造 $\Delta$。若三对都连接不同轴，配对张量与两种制备的轴矩之差收缩得 $2/27$，其余为零。Haar 平均给出偶阶各向同性张量，位于这些配对张量的线性张成空间，故各收缩值决定该张量。每个门在两个转向平均后贡献半转权重 $3/4$，三门因子为 $27/64$。程序以整数消元核查有理判决算子及对偶约束余量的正定性。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
+在书库中运行 `python3 books/omega-unification/replay/three-axis-comb-certificate.py` 即可复算。程序用六个轴指标 $(a,a,b,b,c,c)$ 的十五种配对构造 $\Delta$。若三对都连接不同轴，配对张量与两种制备的轴矩之差收缩得 $2/27$，其余为零。Haar 平均给出偶阶各向同性张量，位于这些配对张量的线性张成空间，故各收缩值决定该张量。对两个转向取平均后，每个门的单位四元数虚部扇区权重为 $3/4$，故三门因子为 $27/64$。程序以整数消元核查有理判决算子及对偶约束余量的正定性。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
 
 <a id="mirror-serial-bell-prime-aliases"></a>
 
@@ -554,7 +554,7 @@ $$
 $$
 两路交换读数已经给出各 $r_{ij}$。其余四种分组的概率随之确定：只共享 $ij$ 的概率是 $r_{ij}-a$，全分开是 $1-R+2a$。当 $a>0$ 时，原有循环读数 $B$ 给出 $b_0=((27B-3+2R)/a-3)/27$。当 $a=0$ 时，各组最多容纳两条路径；即使反复调用同一轮的固定门，两个内在三轴制备的完整通道分布仍相同。
 
-四次是任意分组律下识别这些总体参数的最小单轮调用上限。前述重合制备的 $r_{ij}$ 都是 $1/2$，原生与锐角两组的 $K$ 却分别为 $5/81$ 和 $17/405$。若每轮至多调用三次，访问全部标签的记录每路恰用一次，已由联合 Choi 态重合覆盖。只访问两个或一个标签时，抽到的通道本身就有相同的联合分布，重复调用也保持相同。对依赖早期结果的选择可按整条标签次序分别计算未归一化记录概率。四次方案识别的是总体参数；单轮的带符号交换读数仍有抽样波动。
+对任意分组律，识别全部五个分组概率所需的最小最坏情形单轮调用上限是四次。三路同组概率 $a>0$ 时，这些读数连同循环读数还确定内在三元积 $b_0$。在 $a=0$ 这一层，任意调用次数下两个 $b_0$ 的完整数据分布相同。前述重合制备的 $r_{ij}$ 都是 $1/2$，原生与锐角两组的 $K$ 却分别为 $5/81$ 和 $17/405$。若每轮至多调用三次，访问全部标签的记录每路恰用一次，已由联合 Choi 态重合覆盖。只访问两个或一个标签时，抽到的通道本身就有相同的联合分布，重复调用也保持相同。对依赖早期结果的选择可按整条标签次序分别计算未归一化记录概率。四次调用方案从多轮读数中识别五个分组概率。单轮的带符号交换读数有抽样波动。
 
 <a id="mirror-three-axis-rare-frame-sample-cost"></a>
 
@@ -711,7 +711,7 @@ $$
 
 <a id="mirror-inverse-leg-calibrates-order"></a>
 
-### 两条轴都藏起来，怎样标定交换次序的差异？
+## 两条轴都藏起来，怎样标定交换次序的差异？
 
 `MODEL` 给两段固定旋子 $A,B$ 各标上已知的空间转角 $t_1,t_2\in[0,\pi]$。观察者看不到轴 $n,m$，但能重复实现 $AB$ 和把第二段反走的 $AB^{-1}$。记 $p_+,p_-$ 为这两个操作作用于最大纠缠比特对的一半后，投回原 Bell 态的概率。每种操作都须在各次试验中保持同一对轴。两项读数能标定正走时两种拼接次序的有符号重叠
 

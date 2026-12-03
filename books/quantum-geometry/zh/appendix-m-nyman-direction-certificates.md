@@ -1,6 +1,6 @@
 # M.8 有理 Nyman 方向的完整误差证书 {#sec-appm-nyman-direction-certificates}
 
-[共享核正性](appendix-m-nyman-kernel-positivity.md)求出有限误差集合上的精确最坏能量，但实际方向还依赖截断 Gram 矩阵。这里把两项放在同一预算内：先为八函数、再为九函数重算有理中点，用有限个连续核证书处理较小截止，用逆矩阵夹逼处理全部无限尾部。两条构造分别从首个可逆截止起成立，不把核正性本身误当作误差已经足够小。
+[共享核正性](appendix-m-nyman-kernel-positivity.md)求出有限误差集合上的精确最坏能量，但实际方向还依赖截断 Gram 矩阵。这里先把两项放在同一预算内：为八、九、十函数分别重算有理中点，用有限个连续核证书处理较小截止，用逆矩阵夹逼处理全部无限尾部。各条构造分别从首个可逆截止起成立。十一函数算例进一步区分包络障碍与实际方向误差：宽包络允许完整方向二次型超过一；收紧新分母的倒数界并重算中点后，结合有限 Gram 块与逆矩阵夹逼，可以从首个可逆截止起将实际平方误差控制在 $3579/4000$ 以下。十二函数扩展则说明，新增函数即使不扩大余数周期，也仍须重算有理中点；同一方法先给出每个可逆截止处小于 $143767/160000<9/10$ 的平方误差界，再利用核的凸性包络和另一个重算中点，将保证收紧至 $93779/128000<3/4$。
 
 本节全部新增计算均为**手工推导，未另经 Lean 核验**。沿用前节的 $P_k=1+x+\cdots+x^{k-1}$、$R_k=\sum_{j=1}^{k-1}(j/k)x^{j-1}$、$S_7=P_3P_4P_5(1-x+x^2)P_7$，以及对数核 $K(x)=(\int_0^1x^s\,ds-x)/(1-x)$，端点取 $K(0)=0$、$K(1)=1/2$。七函数倒数包络的乘积 $H_7^\pm$ 仍按前节的显式因子定义；下面逐个加入新的分母因子，同时重算中点与宽度。
 
@@ -329,3 +329,663 @@ $$
 $$
 
 无限尾部只用一个已证有限核的能量控制，不要求证明所有后续核均为正。这里的改进是固定九函数空间内、重算中点后包含 Gram 尾项的完整误差证书。八函数与九函数的方向、宽度和目标空间均不同，不能把两个常数解释为同一实际误差的单调性。它们都不提供随函数数目增长而趋零的误差序列，不证明 Nyman 稠密性、零点单重性或独立 RH；这些仍需另外的论证。
+
+## M.8.3 十函数空间：保留一个遗漏单元 {#sec-appm-nyman-k10-direction}
+
+**把尾部的一个方向保留下来（手工推导，未形式化）。** 九函数构造用一个标量上界控制整个 Gram 尾部。增加第十个函数后，同一种预算在 $M=12$ 超过 $1$；这只说明充分估计太粗，不能反推实际误差超过 $1$。下面保持重算后的有理中点不变，只把第一个遗漏余数单元精确保留，就得到每个整数 $M\ge10$ 上小于 $191/200$ 的实际方向平方误差。
+
+**周期不再增长，约分后的分母仍会改变。** 定义
+
+$$
+\begin{aligned}
+F_{10}(x)&=1-x+x^2-x^3+x^4,&S_{10}&=S_9F_{10},&g_{10}&=P_{2520}/S_{10},\\
+Q_{10,k}&=R_kS_{10}/P_k\quad(2\le k\le10),&
+v_j^{(10)}&=((j\bmod k)/k)_{k=2}^{10},\\
+V_{10}&=\sum_{j=1}^{2520}v_j^{(10)}x^{j-1}=g_{10}Q_{10},\\
+A_M^{(10)}&=\sum_{j=1}^{M-1}\frac{v_j^{(10)}(v_j^{(10)})^{\top}}{j(j+1)},&
+A^{(10)}&=A_\infty^{(10)},&\mathsf J_M^{(10)}&=(A_M^{(10)})^{-1},\\
+B_{10}&=\sum_{k=2}^{10}((k-1)/k)^2=\frac{7229081}{1270080}<\frac{57}{10},&
+0&\preceq A^{(10)}-A_M^{(10)}\preceq\frac{B_{10}}M I.
+\end{aligned}
+$$
+
+由 $P_{10}=P_2P_5F_{10}$ 与 $P_2\mid P_4$，全部商都是多项式。$S_{10}$ 的次数为 $31$，九个 $Q_{10,k}$ 的次数均为 $30$。按周期求和给出上述分解；每个分量也可用有理多项式乘除直接核对。新因子满足
+
+$$
+z_{10}=x(1-x)(1+x^2),\qquad
+0\le z_{10}\le\frac12,\qquad F_{10}=1-z_{10}\ge\frac12
+\quad(0\le x\le1).
+$$
+
+因此 $S_{10},Q_{10,k},g_{10}$ 在 $[0,1]$ 上严格为正。首个可逆截止为 $10$：若前九个余数向量的线性组合为零，第十个坐标给出 $\sum_{j=1}^9jc_j=0$；其余坐标给出 $\sum_{j=1}^9\lfloor j/k\rfloor c_j=0$。按 $k=9,\ldots,2$ 下降，先后得到 $c_9=\cdots=c_2=0$，继而 $c_1=0$。故 $A_{10}^{(10)}$ 正定，以后也正定；$M<10$ 时秩至多 $M-1<9$。
+
+**次数六十二的中点与半宽。** 在已给出的乘积 $H_9^\pm$ 上加入
+
+$$
+\begin{aligned}
+h_{10}^-&=1+z_{10},&h_{10}^+&=1+z_{10}+2z_{10}^2,\\
+F_{10}h_{10}^-&=1-z_{10}^2,&
+F_{10}h_{10}^+-1&=z_{10}^2(1-2z_{10})\ge0,\\
+H_{10}^-&=H_9^-h_{10}^-,&H_{10}^+&=H_9^+h_{10}^+,&
+H_{10}^-&\le1/S_{10}\le H_{10}^+,\\
+D_{10}&=(H_{10}^+-xH_{10}^-)/4,&
+B_{10}^0&=(H_{10}^++xH_{10}^-)/4,\\
+b_{10}&=\int_0^1D_{10}Q_{10}\,dx,&
+\widehat q_{10}&=\int_0^1B_{10}^0Q_{10}\,dx,&
+q_{10}&=\int_0^1Q_{10}K/S_{10}\,dx.
+\end{aligned}
+$$
+
+前两行证明新增倒数界；乘积中各因子均为正，故可相乘。锚点的 Laplace 表示与九函数情形相同，周期仍为 $2520$，约分给出 $q_{10}$。由 $x/2\le K\le1/2$，真实被积式夹在 $xH_{10}^-Q_{10}/2$ 与 $H_{10}^+Q_{10}/2$ 之间，因而
+
+$$
+e:=q_{10}-\widehat q_{10}\in\mathcal C_{10}
+ :=\left\{\int_0^1D_{10}Q_{10}\xi\,dx:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+$$
+
+中点与半宽次数均为 $62$，十八个分量被积式次数不超过 $92$。逐项将 $x^n$ 的积分换成 $1/(n+1)$，完全确定本节的有理输入。这里重算了十函数的全部中点分量，没有沿用九函数的解向量或能量。$D_{10}>0$ 于 $[0,1)$，九个 $b_{10}$ 分量均为正。
+
+**九十个连续核证书。** 写 $Q_{10}=U_{10}(1,x,\ldots,x^{30})^{\top}$，取次数三十的 Bernstein 基底：
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{30}{i}x^i(1-x)^{30-i},&
+\mathcal R_{ki}&=\begin{cases}\binom{i}{k}/\binom{30}{k},&k\le i,\\0,&k>i,\end{cases}\\
+Z_{10}&=U_{10}\mathcal R,&H_M^{(10)}&=Z_{10}^{\top}\mathsf J_M^{(10)}Z_{10},\\
+\min_{i,j}(U_{10}^{\top}\mathsf J_{10}^{(10)}U_{10})_{ij}&=-\frac{174}{7},&
+\min_{i,j}(H_{10}^{(10)})_{ij}&=2,\\
+\min_{i,j}(H_M^{(10)})_{ij}&>\frac95\qquad(10\le M\le99).
+\end{aligned}
+$$
+
+这些是每个截止分别进行的精确有理矩阵比较，可用上一节的逆矩阵递推复算，函数数目改为十。因为 $Q_{10}=Z_{10}\beta$，非负且和为一的基函数把系数界推广到整个 $[0,1]^2$，不是有限采样。负单项式系数仍不构成负核见证。
+
+令 $E_M^{(10)}=b_{10}^{\top}\mathsf J_M^{(10)}b_{10}$。前面的 Fubini 能量差公式原样适用，其差至少为 $\frac95[(\int_0^1D_{10})^2-(\int_0^1D_{10}\xi)^2]$。因此在全部 $10\le M\le99$ 上，$E_M^{(10)}$ 是共享集合的精确最大能量，最大向量恰为 $\pm b_{10}$；等号要求 $\xi$ 对 $D_{10}(x)\,dx$ 几乎处处取同一常号。
+
+**从共享能量到实际方向。** 把上一节的合成算子、$a,Z_0,H_0$ 改为十函数版本，定义
+
+$$
+\begin{aligned}
+w_*^{(10)}&=T(e_1-Z_0(A^{(10)})^{-1}q_{10}),&
+r_M^{(10)}&=e_1-Z_0\mathsf J_M^{(10)}\widehat q_{10},\\
+y_M^{(10)}&=\mathsf J_M^{(10)}\widehat q_{10},&
+T_M&=A^{(10)}-A_M^{(10)}.
+\end{aligned}
+$$
+
+归一化仍指 $a^{\top}c=1$，固定 $t>1$ 上的尾系数；不是把方向的 Hilbert 范数设为一。倒数单元上的常值、零尾与驻点给出相同的 Gram 恒等式和唯一极小范数方向。单元端点及 $t=1$ 为零测集。任意两个归一化方向之差的尾部为零，故可在 $L^2(0,\infty)$ 中写
+
+$$
+\begin{aligned}
+\lVert Tr_M^{(10)}-w_*^{(10)}\rVert_2^2
+ &=(e-T_My_M^{(10)})^{\top}(A^{(10)})^{-1}(e-T_My_M^{(10)})\\
+ &\le e^{\top}\mathsf J_M^{(10)}e+(y_M^{(10)})^{\top}T_My_M^{(10)}.
+\end{aligned}
+$$
+
+变分分拆的两项分别用 $A_M^{(10)}$ 与 $T_M$ 配方，不假定矩阵交换。若立即用标量尾界，有限预算就是
+
+$$
+C_M^{(10)}=E_M^{(10)}+\frac{B_{10}}M\lVert y_M^{(10)}\rVert_2^2,
+\qquad
+\frac{100145}{100000}<C_{12}^{(10)}<\frac{100146}{100000}.
+$$
+
+该数值超过 $1$，但实际误差只以上式为上界，不能据此判为反例。保留第一个遗漏的 Gram 单元，改用
+
+$$
+\begin{aligned}
+T_M&=\frac{v_M^{(10)}(v_M^{(10)})^{\top}}{M(M+1)}+T_{M+1}
+ \preceq\frac{v_M^{(10)}(v_M^{(10)})^{\top}}{M(M+1)}+\frac{B_{10}}{M+1}I,\\
+\widetilde C_M^{(10)}&=E_M^{(10)}+
+ \frac{((v_M^{(10)})^{\top}y_M^{(10)})^2}{M(M+1)}
+ +\frac{B_{10}}{M+1}\lVert y_M^{(10)}\rVert_2^2,\\
+C_M^{(10)}-\widetilde C_M^{(10)}
+ &=\frac{B_{10}\lVert y_M^{(10)}\rVert_2^2-
+ ((v_M^{(10)})^{\top}y_M^{(10)})^2}{M(M+1)}\ge0.
+\end{aligned}
+$$
+
+最后的不等式来自 Cauchy–Schwarz。中点、宽度与解向量都没有改变，只改进了尾部的方向估计。上述十八个有理矩、有限 Gram 和与逆矩阵递推给出
+
+$$
+\begin{aligned}
+\lVert Tr_M^{(10)}-w_*^{(10)}\rVert_2^2
+ &\le\widetilde C_M^{(10)}\qquad(10\le M\le99),\\
+\frac{95472}{100000}&<\widetilde C_{12}^{(10)}
+ <\frac{95473}{100000}<\frac{191}{200},\\
+\widetilde C_M^{(10)}&<\widetilde C_{12}^{(10)}
+ \qquad(10\le M\le99,\ M\ne12).
+\end{aligned}
+$$
+
+最后一行包含 $89$ 个分别进行的有理比较；核证书覆盖全部 $90$ 个截止。修正预算约为 $0.954725$，而原预算约为 $1.001454$；证明只使用严格有理界。这里确定的是有限充分预算的唯一峰值，不是未知实际误差的最大位置。
+
+**全部后续截止。** 为处理无限尾部，令
+
+$$
+\begin{aligned}
+L_{256}^{(10)}&=(A_{256}^{(10)}+(B_{10}/256)I)^{-1},&
+\mathsf D_{64}&=\mathsf J_{64}^{(10)}-L_{256}^{(10)},\\
+L_{256}^{(10)}&\preceq(A^{(10)})^{-1}\preceq\mathsf J_M^{(10)}
+ \preceq\mathsf J_{64}^{(10)}\qquad(M\ge64),\\
+0&\preceq\Delta_M:=\mathsf J_{64}^{(10)}-\mathsf J_M^{(10)}
+ \preceq\mathsf D_{64}.
+\end{aligned}
+$$
+
+四个精确有理量满足
+
+$$
+\begin{aligned}
+\operatorname{tr}\mathsf D_{64}&<239,&
+\widehat q_{10}^{\top}\mathsf D_{64}\widehat q_{10}&<\frac1{50},\\
+\lVert y_{64}^{(10)}\rVert_2^2&<\left(\frac{87}{100}\right)^2,&
+E_{64}^{(10)}&<\frac{59}{200}.
+\end{aligned}
+$$
+
+由正半定矩阵的迹界及三角不等式，
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q_{10}\rVert_2^2
+ &\le(\operatorname{tr}\mathsf D_{64})\widehat q_{10}^{\top}\mathsf D_{64}\widehat q_{10}
+ <\frac{239}{50}<\left(\frac{11}{5}\right)^2,\\
+\lVert y_M^{(10)}\rVert_2&<\frac{87}{100}+\frac{11}{5}=\frac{307}{100}.
+\end{aligned}
+$$
+
+有限 $M=64$ 的核证书与逆序还给出 $e^{\top}\mathsf J_M^{(10)}e\le E_{64}^{(10)}$。在这个范围回到标量尾界已经足够：对每个整数 $M\ge100$，
+
+$$
+\begin{aligned}
+\lVert Tr_M^{(10)}-w_*^{(10)}\rVert_2^2
+ &<\frac{59}{200}+\frac{57}{10M}\left(\frac{307}{100}\right)^2\\
+ &\le\frac{8322193}{10000000}<\widetilde C_{12}^{(10)}<\frac{191}{200}.
+\end{aligned}
+$$
+
+结合九十个有限截止，最终得到
+
+$$
+\lVert Tr_M^{(10)}-w_*^{(10)}\rVert_2^2
+ \le\widetilde C_{12}^{(10)}<\frac{191}{200}<1
+ \qquad\text{for every integer }M\ge10.
+$$
+
+一个遗漏单元就足以修复失败的充分预算，无需改变中点，也无需断言所有后续核均为正。八、九、十函数的目标方向各不相同，这些常数不能排列为同一误差的单调改进，更不提供随函数数目增长而趋零的序列。结论仍是固定十函数空间中的手工方向误差证书；它不证明 Nyman 稠密性、零点单重性或独立的 RH 路线。
+
+## M.8.4 十一函数：包络障碍与精度修复 {#sec-appm-nyman-k11-enclosure-obstruction}
+
+**先区别真实误差与包络中的误差（手工推导，未形式化）。** 十函数例中，保留一个遗漏单元便修好了充分预算。下面给出性质不同的障碍：一个明确的十一函数包络包含不可能满足目标的端点，即使使用完整的无限 Gram 矩阵也如此。这个端点只是放宽集合中的向量，不能据此断言真实 Nyman 方向的误差超过一。
+
+沿用分数部分函数 $\rho_k(t)=\{1/(kt)\}$，本小节取
+
+$$
+\begin{aligned}
+Tc&=\sum_{k=1}^{11}c_k\rho_k,&
+a&=(1,1/2,\ldots,1/11)^{\top},&
+Z_0&=[e_k-e_1/k]_{k=2}^{11},\\
+v_j&=((j\bmod k)/k)_{k=2}^{11},&
+A_M&=\sum_{j=1}^{M-1}\frac{v_jv_j^{\top}}{j(j+1)},&
+A&=\sum_{j=1}^{\infty}\frac{v_jv_j^{\top}}{j(j+1)},\\
+\mathsf J_M&=A_M^{-1},&
+q&=Z_0^{\top}H_0e_1,&
+B&=\sum_{k=2}^{11}\left(\frac{k-1}{k}\right)^2
+ =\frac{1001726801}{153679680}.
+\end{aligned}
+$$
+
+这里 $H_0=[\int_0^1\rho_k\rho_l\,dt]_{k,l=1}^{11}$。函数 $TZ_0$ 在每个开单元 $1/(j+1)<t<1/j$ 等于 $v_j$，在 $t>1$ 为零；单元端点不影响积分。向量 $v_1,\ldots,v_{10}$ 线性无关：若 $\sum_{j=1}^{10}c_jv_j=0$，坐标 $k=11$ 给出 $\sum_jjc_j=0$，其余坐标于是给出 $\sum_j\lfloor j/k\rfloor c_j=0$。从 $k=10$ 递降至 $2$，依次得到 $c_{10}=\cdots=c_2=0$，最后 $c_1=0$。所以 $M=11$ 是首个可逆截止，$A$ 亦严格正定。Cauchy--Schwarz 与望远镜求和给出
+
+$$
+0\preceq A-A_N\preceq\frac BN I\qquad(N\ge11).
+$$
+
+**固定被检验的包络。** 定义正因子
+
+$$
+\begin{aligned}
+C&=1-x+x^2,&F_8&=1+x^4,&F_9&=1+x^3+x^6,\\
+F_{10}&=1-x+x^2-x^3+x^4,&
+S_{11}&=P_3P_4P_5CP_7F_8F_9F_{10}P_{11},\\
+Q_k&=R_kS_{11}/P_k\quad(2\le k\le11),&
+g&=P_{27720}/S_{11}.
+\end{aligned}
+$$
+
+所有商均为多项式。具体地，$S_{11}=\prod_{d=2}^{11}\Phi_d$，每个 $d$ 都整除 $27720$，而 $P_k=\prod_{d\mid k,\ d>1}\Phi_d$。因此 $S_{11}$ 次数为 $41$，每个 $Q_k$ 次数为 $40$，且周期分解与锚点为
+
+$$
+\sum_{j=1}^{27720}v_jx^{j-1}=gQ,\qquad
+q=\int_0^1\frac{QK}{S_{11}}\,dx.
+$$
+
+第二式沿用前面的正 Laplace 表示与周期消因子。$F_{10}=1-z_{10}$，其中 $z_{10}=x(1-x)(1+x^2)\in[0,1/2]$；其余因子的正性直接可见。因此所有 $Q_k$ 在 $[0,1]$ 上严格为正。
+
+为使障碍可复算，逐个指定倒数界：
+
+$$
+\begin{aligned}
+z_p&=1-P_p/p,&h_p^-&=(1+z_p)/p,&
+h_p^+&=h_p^-+z_p^2\quad(p=3,4,5,7,11),\\
+z_C&=x(1-x),&h_C^-&=1+z_C,&
+h_C^+&=h_C^-+\tfrac43z_C^2,\\
+z_F&=1-F/c,&h_F^-&=(1+z_F)/c,&
+h_F^+&=h_F^-+z_F^2\quad((F,c)=(F_8,2),(F_9,3)),\\
+h_{10}^-&=1+z_{10},&&&
+h_{10}^+&=h_{10}^-+2z_{10}^2.
+\end{aligned}
+$$
+
+对每个因子 $f=c(1-z)$，恒等式 $1/f-(1+z)/c=z^2/f$ 证明上述界；分别用 $P_p,F_8,F_9\ge1$、$C\ge3/4$ 与 $F_{10}\ge1/2$ 控制余项。令 $H^\pm$ 为九个对应界的乘积，则 $0<H^-\le1/S_{11}\le H^+$。定义
+
+$$
+\begin{aligned}
+D&=(H^+-xH^-)/4,&m&=(H^++xH^-)/4,\\
+b&=\int_0^1DQ\,dx,&\widehat q&=\int_0^1mQ\,dx,\\
+\mathcal C&=\left\{\int_0^1DQ\xi\,dx:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+由 $x/2\le K\le1/2$，真实误差 $q-\widehat q$ 属于 $\mathcal C$。$D>0$ 于 $[0,1)$，而 $\pm b\in\mathcal C$。$D$ 与 $m$ 的次数均为 $82$；二十个矩的被积式次数不超过 $122$，逐项用 $\int_0^1x^n\,dx=1/(n+1)$ 计算，故全部输入都是明确的有理数。
+
+对旧坐标 $2\le k\le10$，真实被积式仍满足 $Q_k/S_{11}=R_k/P_k$。但将各因子的倒数上下界分别相乘并不保留这种消去；新增 $P_{11}$ 改变了中点和宽度，尽管前九个真实锚点坐标并未改变。这正是不能从十函数证书直接外推的地方。
+
+**核仍严格为正，但其最坏能量已过大。** 写 $Q=U(1,x,\ldots,x^{40})^{\top}$，取
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{40}{i}x^i(1-x)^{40-i},&
+\mathcal R_{ki}&=
+\begin{cases}\binom{i}{k}/\binom{40}{k},&k\le i,\\0,&k>i,\end{cases}\\
+Z&=U\mathcal R,&H_{11}&=Z^{\top}\mathsf J_{11}Z,&
+\min_{i,j}(H_{11})_{ij}&=2.
+\end{aligned}
+$$
+
+最后一个等式是有限有理矩阵乘法；$Q=Z\beta$ 与 $\sum_i\beta_i=1$ 说明 $Q(x)^{\top}\mathsf J_{11}Q(y)\ge2$ 于整个正方形。Fubini 给出
+
+$$
+\begin{aligned}
+E_{11}-e^{\top}\mathsf J_{11}e
+&=\int_0^1\!\int_0^1D(x)D(y)
+ Q(x)^{\top}\mathsf J_{11}Q(y)[1-\xi(x)\xi(y)]\,dx\,dy\ge0,\\
+E_{11}&:=b^{\top}\mathsf J_{11}b
+ =\max_{e\in\mathcal C}e^{\top}\mathsf J_{11}e,\\
+\frac{108337}{100000}&<E_{11}<\frac{108338}{100000}.
+\end{aligned}
+$$
+
+核的严格下界还表明，等号迫使 $\xi$ 对 $D(x)\,dx$ 几乎处处取同一常号，故最大向量恰为 $\pm b$。加上任何非负尾部预算都不能把 $E_{11}>1$ 降至一以下。不过，这本身仍只是否定一种充分预算。
+
+**完整方向二次型的端点下界。** 对任意有理中点取 $y_M=\mathsf J_M\widehat q$、$r_M=e_1-Z_0y_M$。约束 $a^{\top}c=1$ 的合成方向在 $t>1$ 有共同尾部 $1/t$；严格凸性与驻点条件给出极小方向
+
+$$
+w_*=T(e_1-Z_0A^{-1}q).
+$$
+
+方向差在尾部为零。展开其平方范数，得到
+
+$$
+\begin{aligned}
+\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q),\\
+\mathcal F_M(e)&=(\widehat q+e)^{\top}A^{-1}(\widehat q+e)
+ -2y_M^{\top}(\widehat q+e)+y_M^{\top}Ay_M.
+\end{aligned}
+$$
+
+$\mathcal F_M$ 对任意向量 $e$ 都有代数定义；这里只在真实 $e=q-\widehat q$ 处把它认作实际方向误差。现在固定 $M=11$，取允许的端点 $e=-b$，并令
+
+$$
+\begin{aligned}
+u&=\widehat q-b=\int_0^1xH^-Q/2\,dx,&y&=\mathsf J_{11}\widehat q,\\
+U_{256}&=A_{256}+(B/256)I,&L_{256}&=U_{256}^{-1}.
+\end{aligned}
+$$
+
+由 $A_{256}\preceq A\preceq U_{256}$ 得 $L_{256}\preceq A^{-1}$，于是
+
+$$
+\begin{aligned}
+\mathcal F_{11}(-b)
+&\ge u^{\top}L_{256}u-2y^{\top}u+y^{\top}A_{256}y
+ =:\ell_{\mathrm{rob}},\\
+\frac{130312}{100000}&<\ell_{\mathrm{rob}}<\frac{130313}{100000}.
+\end{aligned}
+$$
+
+这些严格比较只涉及已指定的有理多项式积分、有限 Gram 和及正定线性求解。也可取有理变分见证 $z=L_{256}u$：由 $u^{\top}A^{-1}u\ge2z^{\top}u-z^{\top}Az\ge u^{\top}L_{256}u$ 得到同一下界，无需求出无限矩阵的数值逆。幂基积分与直接求逆，以及有理 Newton 积分与正 LDL 分解两种精确算法，给出相同的二十个矩、Bernstein 最小系数、$E_{11}$ 与 $\ell_{\mathrm{rob}}$；这是两种复算方法，不是独立评审或 Lean 核验。
+
+因此 $\sup_{e\in\mathcal C}\mathcal F_{11}(e)>1.30312>1$。这已经否定了对整个指定包络成立的小于一的方向预算，任意增补精确 Gram 单元都不能使这个全称命题变真。需要改变的是允许的锚点集合，例如收紧倒数界或保留更多对数核相关性。端点 $u$ 并未被认作真实 $q$；实际值 $\mathcal F_{11}(q-\widehat q)$ 是否小于一仍未由此判定。这个局部障碍不反驳 Nyman 稠密性，也不决定零点单重性或独立 RH 证明。
+
+**收紧倒数界，同时重算中点。** 障碍针对上面固定的中点与误差集合。现在保持 $S_{11},Q,A_M,A,q$ 不变，只替换 $P_{11}$ 的倒数包络；用上标 $\sharp$ 区分新的有理输入。仍取 $z_{11}=1-P_{11}/11$，但令
+
+$$
+\begin{aligned}
+h_{11}^{-,\sharp}&=(1+z_{11}+z_{11}^2+z_{11}^3)/11,\\
+h_{11}^{+,\sharp}&=h_{11}^{-,\sharp}+z_{11}^4,\\
+P_{11}h_{11}^{-,\sharp}&=1-z_{11}^4,&
+P_{11}h_{11}^{+,\sharp}-1&=(P_{11}-1)z_{11}^4\ge0.
+\end{aligned}
+$$
+
+因为 $0\le z_{11}<1$ 且 $P_{11}\ge1$，这确实给出正的倒数上下界。其余八个因子的界保持前面的显式定义。将九个新界分别相乘得到 $H^{-,\sharp},H^{+,\sharp}$，于是
+
+$$
+\begin{aligned}
+0<H^{-,\sharp}&\le1/S_{11}\le H^{+,\sharp},\\
+D^\sharp&=(H^{+,\sharp}-xH^{-,\sharp})/4,&
+m^\sharp&=(H^{+,\sharp}+xH^{-,\sharp})/4,\\
+b^\sharp&=\int_0^1D^\sharp Q\,dx,&
+\widehat q^\sharp&=\int_0^1m^\sharp Q\,dx,\\
+\mathcal C^\sharp&=\left\{\int_0^1D^\sharp Q\xi\,dx:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+从 $x/2\le K\le1/2$ 得到真实误差 $e^\sharp=q-\widehat q^\sharp\in\mathcal C^\sharp$。现在 $D^\sharp,m^\sharp$ 的次数均为 $102$，二十个矩积分的被积多项式次数至多为 $142$。逐个单项式积分便完整指定新的有理中点与宽度；不能沿用宽包络的中点或线性方程解。以下构造取
+
+$$
+y_M^\sharp=\mathsf J_M\widehat q^\sharp,\qquad
+r_M^\sharp=e_1-Z_0y_M^\sharp\qquad(M\ge11).
+$$
+
+**把锚点误差与 Gram 尾部放在同一恒等式中。** 令 $T_M=A-A_M$。由于 $A_My_M^\sharp=\widehat q^\sharp$，前面实际方向误差的展开等价于
+
+$$
+\begin{aligned}
+\lVert Tr_M^\sharp-w_*\rVert_2^2
+&=(e^\sharp-T_My_M^\sharp)^{\top}A^{-1}
+   (e^\sharp-T_My_M^\sharp)\\
+&\le(e^\sharp)^{\top}\mathsf J_Me^\sharp
+ +(y_M^\sharp)^{\top}T_My_M^\sharp.
+\end{aligned}
+$$
+
+这个上界不要求矩阵可交换。具体地，左端二次型是 $2z^{\top}(e^\sharp-T_My_M^\sharp)-z^{\top}Az$ 对 $z$ 的上确界。将 $A=A_M+T_M$ 拆开后，前一部分至多为 $(e^\sharp)^{\top}\mathsf J_Me^\sharp$，后一部分为
+
+$$
+-2z^{\top}T_My_M^\sharp-z^{\top}T_Mz
+=(y_M^\sharp)^{\top}T_My_M^\sharp
+ -(z+y_M^\sharp)^{\top}T_M(z+y_M^\sharp),
+$$
+
+故由 $T_M\succeq0$ 得到所需不等式。同一代数上界适用于任意误差向量；这里将真实的 $e^\sharp$ 代入，才得到实际合成方向的结论。
+
+**两个连续核证书足够。** 复用前面的 Bernstein 矩阵 $Z$，定义
+
+$$
+\begin{aligned}
+H_M&=Z^{\top}\mathsf J_MZ,&
+E_M^\sharp&=(b^\sharp)^{\top}\mathsf J_Mb^\sharp,\\
+\min_{i,j}(H_{11})_{ij}&=2,&
+\min_{i,j}(H_{128})_{ij}&>\frac{37}{20},\\
+\frac{64831}{100000}&<E_{11}^\sharp<\frac{64832}{100000}<\frac{13}{20},\\
+\frac{57421}{100000}&<E_{128}^\sharp<\frac{57422}{100000}<\frac35.
+\end{aligned}
+$$
+
+这些都是有限有理矩阵与矩积分的严格比较。Bernstein 基非负且和为一，所以两项系数最小值在整个 $[0,1]^2$ 上证明严格核正性，并非取样。与宽包络相同的 Fubini 论证给出
+
+$$
+\max_{e\in\mathcal C^\sharp}e^{\top}\mathsf J_Ne=E_N^\sharp
+\qquad(N=11,128).
+$$
+
+因 $D^\sharp>0$ 在 $[0,1)$ 上成立，等号仍只对应两个常号端点 $\pm b^\sharp$。其他截止不必逐个证明核正性：逆序关系给出 $\mathsf J_M\preceq\mathsf J_{11}$ 对 $M\ge11$ 成立，$\mathsf J_M\preceq\mathsf J_{128}$ 对 $M\ge128$ 成立。这是半正定序，不是逐元素比较。
+
+**较小截止保留整个有限 Gram 块。** 对 $11\le M\le127$，令
+
+$$
+C_M=E_{11}^\sharp
+ +(y_M^\sharp)^{\top}(A_{256}-A_M)y_M^\sharp
+ +\frac B{256}\lVert y_M^\sharp\rVert^2.
+$$
+
+由 $0\preceq A-A_{256}\preceq(B/256)I$，实际平方误差至多为 $C_M$。有限 Gram 和与下列精确秩一递推给出全部比较：
+
+$$
+\mathsf J_{m+1}=\mathsf J_m-
+ \frac{\mathsf J_mv_mv_m^{\top}\mathsf J_m}
+ {m(m+1)+v_m^{\top}\mathsf J_mv_m}.
+$$
+
+分母严格为正。从 $m=11$ 出发，逐一比较各个有理数 $C_M$ 得到下表；每一行的界对该范围内每个整数成立。
+
+| 截止范围 | $C_M$ 的严格上界 |
+| --- | --- |
+| $M=11$ | $169/200$ |
+| $M=12$ | $219/250$ |
+| $13\le M\le15$ | $83/100$ |
+| $16\le M\le31$ | $4/5$ |
+| $32\le M\le63$ | $73/100$ |
+| $64\le M\le127$ | $7/10$ |
+
+全部 $117$ 个截止中，预算的唯一最大值是 $C_{12}$，且 $87519/100000<C_{12}<87520/100000$。这定位的是充分预算的峰值，不是实际方向误差的峰值，也不声称预算单调。因此所有这些截止的实际平方误差均小于 $219/250$。
+
+**无限尾部只需一次逆矩阵夹逼。** 取
+
+$$
+\begin{aligned}
+L&=(A_{2048}+(B/2048)I)^{-1},&
+\mathcal D&=\mathsf J_{128}-L,\\
+\Delta_M&=\mathsf J_{128}-\mathsf J_M,&
+0&\preceq\Delta_M\preceq\mathcal D\qquad(M\ge128).
+\end{aligned}
+$$
+
+最后一行来自 $L\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{128}$。有限有理计算给出
+
+$$
+\lVert y_{128}^\sharp\rVert^2<\left(\frac54\right)^2,\qquad
+\operatorname{tr}\mathcal D<115,\qquad
+(\widehat q^\sharp)^{\top}\mathcal D\widehat q^\sharp<\frac{23}{2000}.
+$$
+
+对任意半正定矩阵 $\Delta$，有 $\Delta^2\preceq(\operatorname{tr}\Delta)\Delta$。因此
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q^\sharp\rVert^2
+&\le(\operatorname{tr}\mathcal D)
+ (\widehat q^\sharp)^{\top}\mathcal D\widehat q^\sharp
+ <115\cdot\frac{23}{2000}=\left(\frac{23}{20}\right)^2,\\
+\lVert y_M^\sharp\rVert
+&\le\lVert y_{128}^\sharp\rVert
+ +\lVert\Delta_M\widehat q^\sharp\rVert
+ <\frac54+\frac{23}{20}=\frac{12}{5}.
+\end{aligned}
+$$
+
+将两个连续核证书、真实误差恒等式与 Gram 尾界合并，对每个 $M\ge128$ 有
+
+$$
+\begin{aligned}
+\lVert Tr_M^\sharp-w_*\rVert_2^2
+&<\frac35+\frac{131}{20M}\left(\frac{12}{5}\right)^2\\
+&\le\frac35+\frac{131}{20\cdot128}\left(\frac{12}{5}\right)^2
+ =\frac{3579}{4000}<\frac9{10},
+\end{aligned}
+$$
+
+其中使用了 $B<131/20$。结合有限表中的 $219/250<3579/4000$，便得到每个整数 $M\ge11$ 上的实际平方方向误差界。
+
+这些有限比较由两种精确算法复算：幂基积分、Gaussian 求逆与秩一递推，以及有理 Newton 积分、独立多项式插值与正定 LDL 分解。二者核对了全部二十个矩、两个 Bernstein 核、$117$ 个有限预算和三项夹逼量，且线性方程残差精确为零。这是同一计算者采用两种方法复算，不是独立评审或 Lean 核验。宽包络的障碍仍对其原中点与误差集合成立；本构造给出一个不同有理中点的完整精度保证。它处理固定的十一函数空间，不证明函数数目趋于无穷时的稠密性、零点单重性或独立 RH 路线的完成。
+
+## M.8.5 十二函数：周期不变，锚点仍须重算 {#sec-appm-nyman-k12-composite-direction}
+
+**复合分母扩展（手工推导，未形式化）。** 十一函数的修复把倒数精度与实际方向预算接在一起。加入第十二个函数时，新的割圆因子并不增加余数周期，但会改变共享包络与线性方程。本小节复用上面的变分上界、有限 Gram 块与逆序论证，给出这一扩展所需的全部有理输入与比较。
+
+现在将 $T,a,Z_0,H_0$ 的函数指标改为 $1\le k\le12$，$v_j,Q,q$ 的坐标改为 $2\le k\le12$，并按相同公式重新定义 $A_M,A,\mathsf J_M,q$。首个可逆截止为 $M=12$：若 $\sum_{j=1}^{11}c_jv_j=0$，坐标 $k=12$ 给出 $\sum_jjc_j=0$；其余坐标给出 $\sum_j\lfloor j/k\rfloor c_j=0$。从 $k=11$ 递降至 $2$ 得到 $c_{11}=\cdots=c_2=0$，最后 $c_1=0$。而 $M<12$ 时秩至多为 $M-1<11$。同一尾界成为
+
+$$
+B=\sum_{k=2}^{12}\left(\frac{k-1}{k}\right)^2
+ =\frac{1130860421}{153679680}<\frac{184}{25},\qquad
+0\preceq A-A_N\preceq\frac BN I\quad(N\ge12).
+$$
+
+**新因子及二十二个明确的有理矩。** 令
+
+$$
+\begin{aligned}
+F_{12}&=1-x^2+x^4,&S_{12}&=S_{11}F_{12}=\prod_{d=2}^{12}\Phi_d,\\
+Q_k&=R_kS_{12}/P_k\quad(2\le k\le12),&
+q&=\int_0^1\frac{QK}{S_{12}}\,dx.
+\end{aligned}
+$$
+
+因为 $12\mid27720$，周期仍为 $27720$，且 $P_{27720}/S_{12}$ 是多项式；同一周期消因子证明锚点公式。$S_{12}$ 次数为 $45$，每个 $Q_k$ 次数为 $44$，并在 $[0,1]$ 上严格为正。取
+
+$$
+\begin{aligned}
+z_{12}&=x^2(1-x^2)\in[0,1/4],&F_{12}&=1-z_{12}\ge3/4,\\
+h_{12}^-&=1+z_{12},&h_{12}^+&=1+z_{12}+\tfrac43z_{12}^2,\\
+H_{12}^-&=H^{-,\sharp}h_{12}^-,&
+H_{12}^+&=H^{+,\sharp}h_{12}^+.
+\end{aligned}
+$$
+
+恒等式 $1/(1-z)-(1+z)=z^2/(1-z)$ 证明新倒数界。这里 $H^{\pm,\sharp}$ 恰是上一小节九因子的修复乘积，含 $P_{11}$ 的三次下界与四次余项；因此 $0<H_{12}^-\le1/S_{12}\le H_{12}^+$。定义
+
+$$
+\begin{aligned}
+D_{12}&=(H_{12}^+-xH_{12}^-)/4,&
+m_{12}&=(H_{12}^++xH_{12}^-)/4,\\
+b_{12}&=\int_0^1D_{12}Q\,dx,&
+\widehat q_{12}&=\int_0^1m_{12}Q\,dx,\\
+\mathcal C_{12}&=\left\{\int_0^1D_{12}Q\xi\,dx:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+由 $x/2\le K\le1/2$，真实误差 $e=q-\widehat q_{12}$ 属于 $\mathcal C_{12}$。$D_{12},m_{12}$ 的次数均为 $110$，二十二个矩的被积式次数至多为 $154$；逐项使用 $\int_0^1x^n\,dx=1/(n+1)$ 便指定全部输入。旧坐标的真实比值仍为 $Q_k/S_{12}=R_k/P_k$，但新包络不保留这项消去，所以重新求解
+
+$$
+y_M=\mathsf J_M\widehat q_{12},\qquad r_M=e_1-Z_0y_M,\qquad
+w_*=T(e_1-Z_0A^{-1}q).
+$$
+
+这些方向在 $t>1$ 都有共同尾部 $1/t$，端点不影响积分。上一小节的严格凸性与配方论证不依赖维数；它们在这里给出同一最小方向及实际误差界
+
+$$
+\lVert Tr_M-w_*\rVert_2^2
+\le e^{\top}\mathsf J_Me+y_M^{\top}(A-A_M)y_M.
+$$
+
+**两个核与一个有限 Gram 块。** 写 $Q=U(1,x,\ldots,x^{44})^{\top}$，取次数 $44$ 的 Bernstein 基，令 $\mathcal R_{ki}=\binom{i}{k}/\binom{44}{k}$ 对 $k\le i$ 成立，其余为零，并取 $Z=U\mathcal R$。有限有理计算给出
+
+$$
+\begin{aligned}
+H_M&=Z^{\top}\mathsf J_MZ,&E_M&=b_{12}^{\top}\mathsf J_Mb_{12},\\
+\min_{i,j}(H_{12})_{ij}&=2,&\min_{i,j}(H_{128})_{ij}&>\frac{37}{20},\\
+\frac{64563}{100000}&<E_{12}<\frac{64564}{100000}<\frac{13}{20},\\
+\frac{58000}{100000}&<E_{128}<\frac{58001}{100000}<\frac{581}{1000}.
+\end{aligned}
+$$
+
+Bernstein 系数证明整个正方形上的核正性，Fubini 给出 $\max_{e\in\mathcal C_{12}}e^{\top}\mathsf J_Ne=E_N$ 对 $N=12,128$ 成立，端点 $\pm b_{12}$ 取到最大值。其他截止只用逆序关系，不逐点取样，也不要求逆矩阵逐元素单调。
+
+对每个 $12\le M\le127$，保留至 $A_{512}$ 的整个 Gram 块，得到
+
+$$
+\begin{aligned}
+\lVert Tr_M-w_*\rVert_2^2&<C_M,\\
+C_M&=\frac{13}{20}+y_M^{\top}(A_{512}-A_M)y_M
+ +\frac B{512}\lVert y_M\rVert^2<\frac{21}{25},\\
+\frac{83967}{100000}&<C_{12}<\frac{83968}{100000}.
+\end{aligned}
+$$
+
+这里用 $\mathsf J_M\preceq\mathsf J_{12}$ 控制共享误差，沿用前面的秩一递推比较全部 $116$ 个有理预算。唯一最大预算是 $C_{12}$；这既不是实际误差的最大值，也不是单调性结论。
+
+**一次夹逼覆盖全部较大截止。** 现在取
+
+$$
+\begin{aligned}
+L&=(A_{4096}+(B/4096)I)^{-1},&\mathcal D&=\mathsf J_{128}-L,\\
+\Delta_M&=\mathsf J_{128}-\mathsf J_M,&
+0&\preceq\Delta_M\preceq\mathcal D\quad(M\ge128),\\
+\lVert y_{128}\rVert^2&<\left(\frac{51}{40}\right)^2,&
+\operatorname{tr}\mathcal D&<116,&
+\widehat q_{12}^{\top}\mathcal D\widehat q_{12}&<\frac{99}{10000}.
+\end{aligned}
+$$
+
+由 $\Delta_M^2\preceq(\operatorname{tr}\Delta_M)\Delta_M$ 与上述逆序界，
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q_{12}\rVert^2
+&<116\cdot\frac{99}{10000}<\left(\frac{43}{40}\right)^2,\\
+\lVert y_M\rVert&<\frac{51}{40}+\frac{43}{40}=\frac{47}{20}.
+\end{aligned}
+$$
+
+结合 $\mathsf J_M\preceq\mathsf J_{128}$、共享误差界与 Gram 尾界，每个 $M\ge128$ 都满足
+
+$$
+\begin{aligned}
+\lVert Tr_M-w_*\rVert_2^2
+&<\frac{581}{1000}+\frac{184}{25M}\left(\frac{47}{20}\right)^2\\
+&\le\frac{581}{1000}+\frac{184}{25\cdot128}\left(\frac{47}{20}\right)^2
+ =\frac{143767}{160000}<\frac9{10}.
+\end{aligned}
+$$
+
+有限范围的 $21/25<143767/160000$ 将这个实际平方方向误差界延伸至每个整数 $M\ge12$。幂基积分与 Gaussian 求逆、秩一递推，以及 $155$ 节点有理 Newton 积分、多项式插值与正定 LDL 求解，两种精确算法核对了全部二十二个矩、两个核、$116$ 个有限预算和三项夹逼量，求解残差精确为零。这仍是同一计算者的两种复算方法，不是独立评审或 Lean 核验。十一函数的宽包络障碍仍只针对其原中点与原误差集合；这里处理固定的十二函数空间，未证明维数增长时的稠密性、零点单重性或独立 RH 路线的完成。
+
+**凸性收紧同一方向计算（手工推导，未形式化）。** 保持 $S_{12},Q,A,w_*$ 不变，改进对数核的包络。对 $0<t<1$，函数 $s\mapsto t^{2s}$ 凸；其中点值 $t$ 和两分段梯形值 $(1+2t+t^2)/4$ 分别夹住积分。减去 $t^2$ 再除以 $1-t^2$，并以连续性补上端点，得到
+
+$$
+\frac{t}{1+t}\le K(t^2)\le\frac{1+3t}{4(1+t)}\quad(0\le t\le1).
+$$
+
+用有限几何级数保留有理输入。令 $z=(1-t)/2$，并取
+
+$$
+\begin{aligned}
+g^-&=(1+z+z^2+z^3)/2,&g^+&=g^-+z^4,\\
+(1+t)g^-&=1-z^4,&(1+t)g^+-1&=tz^4.
+\end{aligned}
+$$
+
+这证明 $0<g^-\le1/(1+t)\le g^+$。所得多项式核界仍嵌在原来的 $t^2/2\le K(t^2)\le1/2$ 中：下界由 $g^-\ge1/2$ 得到；上界的差乘以 $4(1+t)$ 后为 $(1-t)[1-t(1+3t)(1-t)^3/16]\ge0$。定义
+
+$$
+\begin{aligned}
+\ell(t)&=tg^-(t)H_{12}^-(t^2),&u(t)&=\tfrac14(1+3t)g^+(t)H_{12}^+(t^2),\\
+\widetilde D&=(u-\ell)/2,&\widetilde m&=(u+\ell)/2,\\
+\widetilde b&=\int_0^1 2t\widetilde D(t)Q(t^2)\,dt,&
+\widetilde q&=\int_0^1 2t\widetilde m(t)Q(t^2)\,dt.
+\end{aligned}
+$$
+
+因子 $2t$ 是代换 $x=t^2$ 的 Jacobian。$\widetilde D,\widetilde m$ 次数均为 $225$，二十二个矩的被积式次数至多为 $314$；逐项积分完整指定新的有理中点。真实误差 $\widetilde e=q-\widetilde q$ 属于共享集合 $\widetilde{\mathcal C}=\{\int_0^1 2t\widetilde D(t)Q(t^2)\xi(t)\,dt:|\xi|\le1\text{ a.e.}\}$；在 $\widetilde D=0$ 处包络强制误差被积式为零，可取 $\xi=0$。重新令 $\widetilde y_M=\mathsf J_M\widetilde q$、$\widetilde r_M=e_1-Z_0\widetilde y_M$。上面的同一全正方形核证书在 $(t^2,s^2)$ 处仍为正，因此 Fubini 与逆序论证适用于新共享集合。精确计算给出
+
+$$
+\begin{aligned}
+\widetilde b^{\top}\mathsf J_{12}\widetilde b&<\frac{53}{100},&
+\widetilde b^{\top}\mathsf J_{128}\widetilde b&<\frac{473}{1000},\\
+\widetilde C_M&=\frac{53}{100}+\widetilde y_M^{\top}(A_{512}-A_M)\widetilde y_M
+ +\frac B{512}\lVert\widetilde y_M\rVert^2<\frac7{10}
+ &&(12\le M\le127).
+\end{aligned}
+$$
+
+全部 $116$ 个有限预算均重新计算；唯一最大预算在 $M=12$，位于 $69293/100000$ 与 $69294/100000$ 之间。沿用同一个 $L,\mathcal D,\Delta_M$，新中点满足 $\lVert\widetilde y_{128}\rVert^2<(89/80)^2$、$\operatorname{tr}\mathcal D<116$、$\widetilde q^{\top}\mathcal D\widetilde q<87/10000$。因此同一 PSD 平方估计与实际误差变分上界给出
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widetilde q\rVert^2&<116\cdot\frac{87}{10000}<\left(\frac{81}{80}\right)^2,\\
+\lVert\widetilde y_M\rVert&<\frac{89}{80}+\frac{81}{80}=\frac{17}{8},\\
+\lVert T\widetilde r_M-w_*\rVert_2^2
+&<\frac{473}{1000}+\frac{184}{25M}\left(\frac{17}{8}\right)^2
+ \le\frac{93779}{128000}<\frac34\quad(M\ge128).
+\end{aligned}
+$$
+
+有限预算 $7/10<93779/128000$ 将该保证延伸至每个整数 $M\ge12$。两种精确算法重新核对全部二十二个矩、两个核、全部有限预算及夹逼量；第二种方法对新被积式使用 $315$ 节点有理 Newton 积分。新求解能量 $\widetilde q^{\top}\mathsf J_{12}\widetilde q$、$\widetilde q^{\top}\mathsf J_{128}\widetilde q$ 分别位于 $(70385/100000,70386/100000)$ 与 $(61876/100000,61877/100000)$。这仍是同一计算者的两种方法，不是独立评审或 Lean 核验。更小的保证针对不同中点，并不比较每个截止的实际误差；它不建立维数增长时的稠密性、零点单重性或独立 RH 证明。
