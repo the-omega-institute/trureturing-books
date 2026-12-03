@@ -96,6 +96,32 @@ Above the cutoff there is exactly one $t\in(0,a)$ with $D(a,b,t)=0$. At or below
 
 All denominators $\prod_{j\ne i}(r_i-r_j)$ in the divided difference stay fixed under translation. Its derivative is the divided difference of $H'$ and is bounded above by $-2M$ through the order-$M$ derivative of $H$. Continuity extends the resulting secant bound to $t=b$. As $t\to0^+$ the first node produces a positive pole, while the other terms stay finite. Thus $D(b)>0$ gives no singular translate, $D(b)=0$ gives a unique singular translate at $b$, and $D(b)<0$ gives a unique singular translate in $(0,b)$. If $c$ is that translate, then $|D(t)|\ge2M|t-c|$ throughout $(0,b]$. Converting this coefficient estimate into a bound for noisy weight recovery requires control of the full inverse sampling map. [Divided differences and derivatives](https://dlmf.nist.gov/3.3.E36)
 
+**Moving the first node with the tail fixed.** For odd $M\ge3$, fix $0<r_1<\cdots<r_{M-1}\le1$ and let $D_{\mathrm{tail}}(t)$ be the coefficient of $r^{M-1}$ in the interpolant of $H$ at $t,r_1,\ldots,r_{M-1}$. For $0<t<s<r_1$,
+
+$$
+D_{\mathrm{tail}}(s)-D_{\mathrm{tail}}(t)\le -2(s-t).
+$$
+
+For each fixed tail, at most one first node makes the grid singular. If there is such a node $c$, then every admissible first node satisfies $|D_{\mathrm{tail}}(t)|\ge2|t-c|$. The divided-difference recurrence identifies the left-hand side divided by $s-t$ with the order-$M$ divided difference of $H$ at $t,s,r_1,\ldots,r_{M-1}$. First shift the argument of $H$ slightly left at every node and use the odd derivative bound in the interior. Continuity then removes the shift and includes the case where the last depth equals one. Existence for a prescribed tail still depends on the coefficient limit as the first node approaches $r_1$. [Fixed-tail secant bound](lean:D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.fixed_tail_slope) · [Divided-difference recurrence](https://dlmf.nist.gov/3.3.E34)
+
+**Deciding whether a fixed tail has a singular first node.** Set $a=r_1$, write $B$ for the remaining fixed nodes, and let $Q(x)=\prod_{b\in B}(x-b)$. As the first node approaches $a$ from below, the terms for $t$ and $a$ combine into the secant quotient $[(H/Q)(t)-(H/Q)(a)]/(t-a)$. The other terms have nonzero limiting denominators. Thus
+
+$$
+L=\lim_{t\uparrow a}D_{\mathrm{tail}}(t)
+=\left(\frac{H}{Q}\right)'(a)
++\sum_{b\in B}\frac{H(b)}{(b-a)^2\prod_{z\in B\setminus\{b\}}(b-z)}.
+$$
+
+The derivative is taken only at $0<a<1$. The remaining fixed nodes may include depth one. If $L<0$, there is exactly one singular first node in $0<t<a$. If $L\ge0$, the coefficient is strictly positive throughout that interval. Near zero, positivity follows from $t^2H(t)\to4$ and the even number of negative node differences in the moving term's denominator. The secant estimate gives $D_{\mathrm{tail}}(t)\ge L+2(a-t)$ all the way up to $a$, so $L=0$ excludes a singular first node as well. Coalescing nodes define the limit, and the singularity criterion applies to distinct sampling depths. [Sign criterion for a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth.confluent_fixed_tail) · [Confluence in Newton interpolation](https://dlmf.nist.gov/3.3.iv)
+
+**The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
+
+The confluent formula above has just one other node in this case. With $s=\sqrt{1-a}$, the limit is $(3s-1-s^2)/(s^3(1-s)^3)$. The denominator is positive, and the numerator has its only zero on $0<s<1$ at $(3-\sqrt5)/2$. At the threshold the confluent limit vanishes, and the fixed-tail criterion keeps the coefficient strictly positive for distinct admissible nodes. This cutoff applies to grids of three sampling depths whose last depth is one. [Exact three-node threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)
+
+**Singular designs that reach depth one.** For every odd $M\ge3$, some strictly increasing grid of $M$ positive depths ends at $r=1$ and has $D_{\mathrm{tail}}=0$. Start with a singular interior grid and translate it until its last depth reaches one. The new coefficient is negative by strict decrease. Keep all but the first depth fixed and call the first depth $t$. On the interval from zero to its translated value, all pairs of nodes remain distinct. The divided-difference formula writes the coefficient as a sum of the node values divided by products of node gaps. Multiplying by $t^2$ removes the singularity of the first node's value at zero. The extended function is continuous. At zero its value is $4/\prod_{i=1}^{M-1}(-r_i)>0$ because $M-1$ is even, whereas at the translated grid it is negative. A zero occurs at a positive first depth while the last depth stays one. [Lean existence theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSingularDesign.singular_right_endpoint_exists) · [Divided differences](https://dlmf.nist.gov/3.3.E35)
+
+**Manual derivation.** Subtracting the first depth from every node gives fixed offsets. The original grid is the right endpoint of this translation family. Approaching it from below gives the inverse-square-root amplification rate by the endpoint theorem below. Such a grid exists for each odd multiplicity bound $M\ge3$. The rate measures worst-case errors in the signed readings and signed weights for each fixed array. [Inverse-square-root amplification](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm)
+
 Finite inversion here uses a known multiplicity bound and exact readings. For the actual zeros, the frozen classical Riemann Hypothesis theorem gives their critical-line location. Applying any finite-design criterion requires that the multiplicities lie within the chosen bound. [Critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 **Sharp amplification rates for fixed finite grids.** Take any $M\ge2$ and offsets $0=u_0<\cdots<u_{M-1}<1$. Define $b$, $r_i$, $k_i$ and $D(t)$ as above. Keep the offsets fixed and write $A_t w=(C_w(k_i))_i$ for the map from the $M$ real multiplicity weights to the $M$ readings. Give both spaces the maximum norm. At a regular translate, $\|A_t^{-1}\|_{\infty\to\infty}$ is the largest weight error per unit reading error when the reading error may have either sign.
