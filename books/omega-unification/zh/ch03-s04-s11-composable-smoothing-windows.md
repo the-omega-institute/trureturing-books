@@ -607,6 +607,39 @@ $$
 
 `ARGUED` 取相位步长 $t=\pi h/3$，只接受 $|\gamma|\le H$ 的零点并按接受质量归一化。令 $L=\log(1/t)$。当 $tH/L\to c>0$ 时，使三门反转对比在小增益下由负转正的临界值是 $c_*=2/[\pi\log(65536/28125)]$。固定 $c<c_*$ 时对比最终为负，固定 $c>c_*$ 时最终为正。在 $tH=c_*L$ 仍为负。再加一项 $c_*\eta\log L$ 时，$\eta>1$ 给正号；临界的 $\eta=1$ 处，进一步的常数项与截止边缘相位可以决定符号。[截断尾项与边缘相位的推导](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)
 
+### 两对相位替代需要几道费耶尔窗？ {#ou-fejer-two-pair-tail-mass}
+
+`ARGUED` 由 [@thm-ou-ch03-imported-rh]，取实际共轭零点对的平方凯莱相位 $e^{\pm i\theta_\gamma}$，其中 $\theta_\gamma=4\arctan(1/(2\gamma))$。按第一李权给该对总质量 $p_\gamma=m_\gamma/[\lambda_1(\gamma^2+1/4)]$，$m_\gamma$ 为解析重数。保留全部 $\gamma\le T$ 的项。把高处尾部换成至多两对任意共轭相位，权重非负。各道读数在同一个替代谱上取 $F_{jN}$ 的加权和，其中 $F_n(\theta)=|n^{-1}\sum_{l=0}^{n-1}e^{il\theta}|^2$。记前 $k$ 道的最大绝对差在所有此类替代谱上的下确界为 $E_k$。比较两种仪器标定，一种还精确给定加窗前的尾质量 $B=\sum_{\gamma>T}p_\gamma$，另一种允许改变 $B$。[第一李权](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations) · [两个高度窗的比较](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+令 $x=\sin^2(N\theta/2)$，以 $p_\gamma F_N(\theta_\gamma)$ 为质量，把原谱尾推到 $x_\gamma=\sin^2(N\theta_\gamma/2)$，得测度 $\mu$。几何级数给出 $F_{jN}=F_N P_j(x)$，其中 $P_j(x)=F_j(2\arcsin\sqrt{x})$ 是 $j-1$ 次多项式。前四窗因此确定零至三次矩。两节点高斯求积在这四个矩上完全配平。它遗漏的四次矩恰等于首一二次多项式的最小平方范数
+
+$$
+D_{\rm tail}=\min_{a,b\in\mathbb R}\int (x^2-ax+b)^2\,d\mu(x).
+$$
+
+令 $q=\sin^2(N\theta_T/2)$，其中 $\theta_T=4\arctan(1/(2T))$。当 $N\to\infty$、$T/N\to\infty$ 时，$q\sim N^2/T^2$。按第 3.2 节的黎曼–冯·曼戈尔特计数式作分部求和，$\mu$ 的 $j$ 次矩除以 $Bq^j$ 趋于 $1/(2j+1)$，即 $[0,1]$ 上均匀变量平方的矩。极限首一正交二次式为 $y^2-6y/7+3/35$，故 $D_{\rm tail}\sim (64/11025)Bq^4$。
+
+最大误差为 $O(D_{\rm tail})$ 的两点替代必复现这个极限的前三阶矩及总质量。若一个缩放节点 $x/q$ 逃向无穷，其零至二次矩贡献因三次矩有界而消失，剩余单节点无法给出极限的正方差。因此两个节点都留在有界缩放区间，权重比例有正下界。若原始质量固定，$\sum_i u_i(1-F_N(\phi_i))=O(Bq)$ 还迫使两个替代相位都落在 $x$ 的近零反解分支，这里 $u_i,\phi_i$ 是替代对的总权和相位。事实上，两项的 $F_N(\phi_i)$ 都须趋于一。取 $|\phi_i|\le\pi$，正弦商先给出 $N|\phi_i|$ 有界，再由归一化正弦商的极限知 $N\phi_i\to0$。该分支以
+
+$$
+R_N(x)=\frac{N^2\sin^2(\arcsin(\sqrt{x})/N)}{x}
+$$
+
+把加窗后权重还原成原始权重，在 $x=0$ 取连续值。四次矩差渐近为 $D_{\rm tail}$。质量等式要求这个差与较低阶矩差在 $R_N$ 的泰勒展开中抵消。
+
+若 $e$ 是各道原读数减替代读数所得的向量，写 $D=D_{\rm tail}$。四窗时质量约束给出 $a\cdot e=-(128/1575)D+o(D)$，其中 $a=(8/5,-4/5,8/35,-1/35)$。五窗时，取 $w=(105/128,-15/8,405/256,-5/8,25/256)$ 和 $g=(5/3,-20/21,5/14,-5/63,1/126)$，则 $w\cdot e=D+o(D)$，固定质量还要求 $g\cdot e=o(D)$。因为 $\|w\|_1=5$，$\|w-(63/128)g\|_1=447/128$，所得最优误差的锐渐近式为
+
+$$
+\begin{aligned}
+&E_4/D\longrightarrow 128/4185,\qquad E_5/D\longrightarrow 128/447 &&\text{（质量固定）},\\
+&E_4=0,\qquad E_5/D\longrightarrow 1/5 &&\text{（质量可变）}.
+\end{aligned}
+$$
+
+四窗固定质量、五窗固定质量及五窗自由质量分别取极限误差向量 $e/D$ 为 $(128/4185)(-1,1,-1,1)$、$(128/447)(-88/105,-1,1,-1,1)$ 及 $(1,-1,1,-1,1)/5$。这些下界可达。按使对偶界取等的误差向量调整零至三次矩，再作两节点高斯求积。缩放后的节点和权重趋向极限求积的两个内点和正权。固定质量时最后统一缩放原始权重以补足 $o(D)$ 的质量差，各窗读数也只变动 $o(D)$。质量可变时，四窗的精确配平对充分大的 $N,T/N$ 成立。[极限推导与有理常数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268330082)
+
+若实际谱和替代谱的每道报告各带独立可选、绝对值至多 $0.12D$ 的加性误差，则两边的误差区间能否逐道相交取决于洁净读数的最大差是否至多 $0.24D$。在上述极限中，精确给定尾质量使五窗可以分辨，允许改变尾质量时五窗仍可共报。一个精确的有限例说明窗读数本身也可能掩盖质量差。取 $N=2$，相位对分别由 $(3+4i)/5$ 与 $(-3+4i)/5$ 及其共轭给出，总质量分别为 $1/4,1$。两相位有相同的 $x=\sin^2\theta=16/25$，两份加窗质量 $u F_2$ 都为 $1/5$，所以每个 $F_{2j}$ 读数都完全相同。[合成相位的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268330082)
+
 ## C.10.9 零点标签的保存与输运 {#ou-window-label-transport}
 
 `ARGUED` 在抵消中心 $u_*$，只要同一标签能在两次比较间保存，就有一种仍可读出的量。每次比较独立制备 $B,F$ 两个条件窗口，以两个二值相位读数之差为输出。给定标签 $\gamma$，差的条件均值为 $D(h\gamma)$。两次比较在给定同一标签后独立，故两个输出乘积的均值为 $J_u(h)=\mathbb E[D(h\gamma)^2]$。若每次比较各自重抽标签，乘积均值则为 $\Delta_u(h)^2$。前者只需保持标签，两次的门字可以重新抽取。

@@ -505,6 +505,19 @@ For $n=2^{13}$ the divisor ratio gains only $63/524288$, and the margin increase
 
 Where does repeated use of gate zero bring the margin closest to violating Robin's inequality? Set $n_k=64^k n$, $x_k=\ln n_k$, and $h=\ln64$. From $n_k$ to $n_{k+1}$ the ruler gains $H_k=e^\gamma\int_0^h(x_k+t)^{-1}\,dt$, and the divisor ratio gains $B_k=63D(m)/(64\cdot2^a\cdot64^k)$. Comparing the integrands pointwise gives $H_{k+1}/H_k\ge x_k/(x_k+h)>1/2$, while $B_{k+1}/B_k=1/64$. Thus $H_k/B_k$ grows by a factor greater than $32$ at each step. There is a first $k$ with $H_k\ge B_k$, and $R(n_k)$ is the minimum on this entire sequence. Equality gives a tie with the next term.
 
+Can integer arithmetic locate the minimum even if adjacent frames tie? Put $s_k=\lfloor\log_2 n\rfloor+6k$, the bit length of $n_k$ minus one. Since $1<e^\gamma<3$ and $u/(1+u)<\ln(1+u)<u$ for $u>0$, the ruler gain $H_k=e^\gamma\ln(1+6/\log_2 n_k)$ satisfies
+
+$$
+L_k=\frac{6}{s_k+7}<H_k<U_k=\frac{18}{s_k}.
+$$
+
+Compare rationals until the first index $k$ with $B_k\le U_k$. All earlier steps strictly decrease the margin. Since $s_k\ge12$, the ratio $B_k/U_k$ shrinks by a factor $(s_k+6)/(64s_k)\le3/128$ at every step, so the search terminates. Moreover, $3(s_k+13)<64s_k$ gives $U_k/64<L_{k+1}$ and hence $B_{k+1}\le U_k/64<H_{k+1}$. The margin increases strictly from frame $k+1$ onward. All minimizers lie in $\{k,k+1\}$. To test their signs, one can enclose each candidate margin separately with rational bounds, without having to decide which frame is lower.
+
+The [prototile of §30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-1) gives two paths that can be compared by hand. Starting from the sentinel $1$, take the base-four word `111` twice on one path and `222` twice on the other. The addresses are $64(64+21)+21=5461$ and $64(64+42)+42=6826$. The words select transposed matrix entries. If both paths then keep taking the zero digit, they select the same diagonal entry at every subsequent frame. The two scalar sequences agree throughout for a common real symmetric preparation. Their Robin margins reach their minima at different frames:
+
+- At $5461=43\cdot127$ the divisor ratio gains $B_0=5544/5461>1$, while $H_0<2\cdot6/12=1$ since $e^\gamma<2$. At the next frame, $B_1=B_0/64<2/64$ and $H_1>6/25$. The minimum occurs exactly one zero digit beyond the starting address.
+- At $6826=2\cdot3413$, where $3413$ is prime, $B_0=107541/218432<1/2$. Since $e^\gamma>8/5$ and $\log_2 6826<13$, we have $H_0>(8/5)\cdot6/19>1/2$. The starting address already attains the minimum.
+
 Given any $N>5040$, divide by $64$ as long as $64\mid N$ and $N/64>5040$. This gives a unique starting integer $b$. The starts are exactly those $b>5040$ for which $64\nmid b$ or $b\le64\cdot5040$. Robin's inequality on the full domain is therefore equivalent to strict positivity of one minimum for each start. There are still infinitely many starts.
 :::
 

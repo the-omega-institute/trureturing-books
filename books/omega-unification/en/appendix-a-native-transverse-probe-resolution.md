@@ -53,7 +53,7 @@ $$
 
 Here $\alpha,\beta$ are its only two zeros. For any two nonparallel windows choose their signs so that $a\cdot b\ge0$, which preserves fourth moments. The vector $n_0=\sqrt\alpha(a+b)/(1+a\cdot b)$ has projection $\sqrt\alpha$ on each and squared length at most $2\alpha<1$. Adding a component perpendicular to both gives a unit axis. Thus two windows can both miss the difference. Parallel windows give the same reading.
 
-Three orthogonal windows suffice. Their $w_1+w_2+w_3=1$. Among sums of three choices from $\{\alpha,\beta\}$ the smallest distance to one is $g=(2\sqrt{30}-10)/35>0$, by checking zero through three choices of $\beta$. At least one $w_i$ is at distance at least $g/3$ from its nearest root, and its distance to the other root is at least $(\beta-\alpha)/2$. Since $|p(w)|=(7/2)|w-\alpha||w-\beta|$, some window has an absolute fourth-moment gap of at least $(12-2\sqrt{30})/105$. This guarantee compares ensemble moments in preset windows.
+Three orthogonal windows suffice. Their $w_1+w_2+w_3=1$. Among sums of three choices from $\{\alpha,\beta\}$ the smallest distance to one is $g=(2\sqrt{30}-10)/35>0$, by checking zero through three choices of $\beta$. At least one $w_i$ is at distance at least $g/3$ from its nearest root, and its distance to the other root is at least $(\beta-\alpha)/2$. Since $|p(w)|=(7/2)|w-\alpha||w-\beta|$, some window has an absolute fourth-moment gap of at least $(12-2\sqrt{30})/105$. This guarantee compares ensemble moments in preset windows. The [worst direction for the three windows](appendix-a-native-haar-moment-denominators.md#mirror-arc-exact-triad-prime-fourth-gap) gives the sharp tolerance.
 
 <a id="measurement-arc-two-tick-prime-direction-lift-signs"></a>
 
@@ -228,6 +228,8 @@ The rest reading gives $a$. Summing the eight corner readings against each singl
 
 Constant coefficients turn this distinction into a test on paths with common endpoint events. Take $A=1,b=0,C=\operatorname{diag}(1+\delta,1-\delta,1)$, with $|\delta|<1$ and $0<s<1/\sqrt3$. The rest clock and each of the eight directional rates agree across this family. For routes using only the measured velocities, these constant coefficients give elapsed proper time by summing the measured rates times the known durations. Now choose velocities outside the original eight. Over laboratory duration $T$, one route travels at $s e_1$ for $T/2$ and returns at $-s e_1$ for $T/2$. The other makes the corresponding round trip on the $e_2$ axis. Their proper times are $T\sqrt{1-(1+\delta)s^2}$ and $T\sqrt{1-(1-\delta)s^2}$. These agree at $\delta=0$ and differ at every $\delta\ne0$. The endpoint events and total laboratory time already match. Changing the observation directions detects spatial anisotropy that all eight original rates missed.
 
+[Which two extra clock directions minimize the error in the diagonal metric components?](appendix-g-rational-clock-gap-readouts.md#mirror-arc-octant-clock-optimal-diagonal-recovery) · [Do conjugate zeros and orthogonal directions supply the same information in a two-clock metric calibration?](appendix-g-rational-clock-gap-readouts.md#mirror-arc-prime-clock-octant-design-frequency)
+
 <a id="mirror-arc-common-endpoint-clock-reconstruction"></a>
 
 **Can terminal clocks recover when a direction slowed down along the way?** `MODEL` In the fixed laboratory frame of the [octant clock experiment](#mirror-arc-eight-octant-clock-metric), take a spatially uniform time-dependent metric with $A=1,b=0,C(t)=\operatorname{diag}(1+d(t),1-d(t),1)$. Assume $d$ is continuous and $T$-periodic with $|d|<1$, and take $0<s<1/\sqrt3$. In each run of duration $T$, travel at $s e_1$ during a movable half-period window and at $s e_2$ outside it. Start the window at $c$ on the time circle modulo $T$. A window crossing zero splits the first-axis travel between the beginning and end of that same run. All paths start at the origin and reach the same event $(T,sT/2,sT/2,0)$. Denote their elapsed proper time by $R(c)$. The experiment requires a repeatable metric history and calibrated laboratory switching times.
@@ -248,6 +250,8 @@ $$
 The complete set of exact terminal readings $R(c)$ therefore recovers this sign-reversing history pointwise. Meanwhile all eight octant directions $s\epsilon$ have instantaneous squared rate $1-3s^2$ throughout, independent of $d$.
 
 The half-period sign reversal matters. For any $0<d_0<1$, the two histories $d(t)=\pm d_0\sin(4\pi t/T)$ have period $T/2$. Every moving window covers a whole period of $r$, and the two histories differ only by a translation within that period. Thus they produce the same constant $R(c)$ for every start. Together the two cases specify which interior rates these common-endpoint clock comparisons can resolve.
+
+[If the first-axis half of the run may be split into many pieces, what can all common-endpoint routes still miss?](appendix-g-two-route-arrival-and-proper-time.md#mirror-arc-all-half-route-clock-equivalence)
 
 <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a>
 
@@ -331,6 +335,8 @@ Taking the bins as vertices, the $2N-1$ measured differences form a tree. Every 
 `ARGUED` The means agree at every start exactly when $f(x)+f(-x)=2c$ holds for a constant $c$ and every $x$. Consequently every nonconstant continuous readout of the projective spinor $[x]=\{x,-x\}$ distinguishes the two means at some start. For example, fix a unit reference $a$ and read $f(x)=\langle a,x\rangle^2$. Starting at $p=a$, the one-step reading is always zero and the two-step mean is $1/3$. This test of an observation slice requires no choice of a physical clock on the arcs.
 
 To determine which means coincide, write a degree-$d$ spherical harmonic as the contraction of a symmetric trace-free tensor $H$ with $x^{\otimes d}$. Odd degrees vanish upon antipodal averaging. For $d=2r$, put $Q=I-pp^\mathsf T$. The moment of order $2r$ on the unit two-sphere is the sum over pairings of the indices with one $Q$ for each pair, divided by $3\cdot5\cdots(2r+1)$. This follows from Gaussian pairing and independence of the direction and radius of a standard three-dimensional Gaussian. Contracting with $H$ eliminates every term containing an $I$, leaving $(-1)^rH(p,\ldots,p)$ for each pairing. There are $(2r-1)!!$ pairings, so the one-step multiplier in degree $2r$ is $\lambda_{2r}=(-1)^r/(2r+1)$, with multiplier one on constants. The two-step multiplier is $\lambda_{2r}^2$. These two values differ at every positive even degree. Uniformly sampled ordered orthogonal pairs are exchangeable, so $P$ is self-adjoint for normalized spherical measure. Completeness of the spherical harmonics now gives the criterion for all continuous readouts. A readout allowed to depend on the starting point needs its own calibration rule. [Harmonic analysis of the Funk–Radon transform](https://doi.org/10.1007/s11854-024-0348-x)
+
+Continue with the [second moment and inverse gain](appendix-a-native-haar-moment-denominators.md#mirror-arc-two-moments-all-starts).
 
 <a id="mirror-arc-24-native-starts-miss-quartic"></a>
 

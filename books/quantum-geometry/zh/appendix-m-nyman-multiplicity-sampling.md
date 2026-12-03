@@ -112,6 +112,36 @@ $$
 
 在 $2/3<x<1$ 内，令 $R=\sqrt{1-sx}+\sqrt{1-tx}$，则 $0<R\le2$ 且 $R'\le0$。由 $4(2x-1)>(1-x)^2R$ 可知括号内表达式的导数为正。因此代价差在包含两个最优内比例的区间严格递减。两组最优性不等式排除了 $x_s>x_t$。若两个比例相等，两条代价曲线的导数都须在该点为零，而代价差的导数严格为负。这个结论适用于三个原始读数共用绝对误差上界的设计问题，且包含端点 $t=1$。$x_t$ 的精确公式仍待确定。[最优内比例的严格单调性](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
 
+同一组三点也可以有不同的读数精度。分别用 $\alpha,\beta,\gamma$ 约束深度 $0,tx,ty$ 处原始读数的绝对误差。让误差向量遍历这三个区间的笛卡尔积，考察线性反演后每个权重的绝对误差。下式给出其中的最大值，乘上了归一化因子 $\pi t^3$。
+
+$$
+\pi t^3\bigl\|L_{x,y}(t)^{-1}\operatorname{diag}(\alpha,\beta,\gamma)\bigr\|_{\infty\to\infty}.
+$$
+
+这里使用确定性的读数误差上界。关于带有界观测误差的最优恢复，可参见 Ettehad 与 Foucart 的工作。[原文](https://arxiv.org/abs/2004.00192)
+
+::: {.theorem #thm-app-m-nyman-weighted-outer-endpoint title="不等容差下的最优外深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion"}
+设重数上界为三，$\alpha,\gamma\ge0$ 且 $\beta>0$。对每个 $0<t\le1$，上式在 $0<x<y\le1$ 上能取得最小值。每个尺度上的每个最优设计都取 $y=1$，当且仅当 $\alpha\le\gamma$。若 $\gamma<\alpha$，则在 $t=1$ 时每个最优设计均有 $y<1$。
+:::
+
+::: proof
+乘上对角矩阵以后，重数二的权重所对应的那一行，在各列上的绝对值仍最大。其内侧读数项给出下界 $3\beta/[x^2(y-x)]$，使得寻找最小值时可将 $x$ 和 $y-x$ 都限制在远离零的闭集上。代价连续，因此能取到最小值。
+
+若 $\alpha\le\gamma$，固定 $x/y$ 并增大 $y$。将根式差有理化后，绝对行和乘以 $y^3$ 严格下降，乘回 $y^{-3}$ 时代价也严格下降。若 $\gamma<\alpha$，在 $t=1$ 固定 $x$，并将端点 $y=1$ 移到 $1-s^2$。代价变化中与 $s$ 成正比的项系数为负，足够小的 $s>0$ 使该项压过二阶余项。完整证明由 Lean 内核检查。
+:::
+
+外侧容差比锚点容差更紧时，尺度一的最优点在内部。低尺度下还有一个统一的端点结论，可以直接与等容差设计比较。
+
+::: {.theorem #thm-app-m-nyman-weighted-outer-early-scale title="低尺度下的最优外端点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale"}
+沿用三点线性反演的确定性误差模型，设 $\alpha,\gamma\ge0$ 且 $\beta>0$。若 $0<t\le1/2$，那么每个满足 $0<x<y<1$ 的设计，改用 $(x/y,1)$ 都会严格降低代价。因此在 $0<x<y\le1$ 上，每个最优设计均取 $y=1$。
+:::
+
+::: proof
+固定 $r=x/y$，把代价写成一个分子除以 $(1-r)y^3$。分子随实际外深度 $ty$ 变化，分成锚点项、内侧读数项和外侧读数项。把锚点容差置零，已有的径向比较控制后两项。对锚点项的根式差作有理化。只要两次比较的外深度都至多为 $1/2$，两个倒数根式和之差便有与 $1-r$ 成正比的一致上界。这个上界控制了锚点项的下降，因此保留整个代价的不等式。完整证明由 Lean 内核检查。
+:::
+
+区间 $0<t\le1/2$ 是统一的充分范围。外侧容差更紧时的确切转折仍待确定。
+
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 先按取样位置排序，读数随之同序排列。设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成
