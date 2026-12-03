@@ -195,7 +195,7 @@ For positive exponent, use a smooth bump inside $(1/4,1/2)$ of amplitude $c\delt
 
 For a positive exponent and an integer count cap $Q$, even adaptive choices among $2,\ldots,Q$ give the rate $\Theta(T^{-\alpha}+(\epsilon Q^{-b})^\beta)$. The upper bound takes $q=Q$. For the lower bound, use the same bump location and amplitude $c\epsilon Q^{-b}$. Since $\epsilon Q^{-b}\le\epsilon q^{-b}$, the clipping estimates uniform in $q$ give one common midpoint oracle for all allowed counts. The budget construction also preserves the adaptively chosen counts and raw inputs.
 
-If an instrument accepts only prime counts, choose a target $Q$ at least as large as a fixed positive power of $1/\epsilon$ to keep the absolute-noise logarithmic ratio bounded. Conditional on the classical Riemann hypothesis, the [prime-interval estimate](#ou-observed-clock-adapted-repeat-counts) gives a prime in $[Q,Q+C\sqrt Q\log^2 Q]$, a relative excess of order at most $Q^{-1/2}\log^2 Q$. The condition supplies the prime selection. The rate estimate holds for every integer count.
+If an instrument accepts only prime counts, choose a target $Q$ at least as large as a fixed positive power of $1/\epsilon$ to keep the absolute-noise logarithmic ratio bounded. Applying the [prime-interval estimate](#ou-observed-clock-adapted-repeat-counts) with the critical-line theorem [@thm-ou-ch03-imported-rh] gives a prime in $[Q,Q+C\sqrt Q\log^2 Q]$, a relative excess of order at most $Q^{-1/2}\log^2 Q$. The interval estimate supplies the prime selection. The rate estimate holds for every integer count.
 
 ## How does the same count affect the total calibration error? {#ou-observed-clock-single-count-calibration}
 

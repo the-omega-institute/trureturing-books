@@ -137,6 +137,143 @@ $$
 \min\left\{\Lambda W^2,\ \varepsilon+\frac{\Lambda W^2}{(N+1)^2}\right\}.
 $$
 
+## What do a direct segment and two orthogonal legs measure? {#ou-forward-clock-direct-broken-local}
+
+`MODEL / ARGUED` On the regular meridian section let $s=(x+\varphi)/2$ and $t=(x-\varphi)/2$. The positive coordinate axes are orthogonal and both point forward. Let the local clock integrate a continuous positively homogeneous rate $F(q,v)$. Write $A=F(q,e_s)$ and $B=F(q,e_t)$ and suppose both axis rates are $C^1$. Compare the direct segment in direction $v=ae_s+be_t$ with the route that takes the $s$ leg first and the $t$ leg second. Both routes have displacement $hv$, with $a,b>0$.
+
+If the difference is $o(h)$, dividing by $h$ and taking $h$ to zero gives $F(q,v)=aA(q)+bB(q)$. When this holds at every point and in every forward direction, the clock integrates the one-form $A\,ds+B\,dt$ throughout the forward cone. The second-order term of direct minus broken time is then $-ab h^2 K(q)/2$, where $K=\partial_s B-\partial_t A$. If the difference is also $o(h^2)$, the rectangle has an endpoint potential $T$ with $dT=A\,ds+B\,dt$. The local rates can vary from place to place. Every route between the same endpoints reads $T(q_{\rm end})-T(q_{\rm start})$.
+
+Flat-spacetime proper time distinguishes the direct segment from the broken route. Put $\tau=s+t$ and $\xi=\nu(s-t)$ with $0<\nu<1$, in units where light speed is one. Both coordinate legs are future timelike, and the two orders have proper time $h\sqrt{1-\nu^2}(a+b)$. The direct segment has proper time $h\sqrt{(a+b)^2-\nu^2(a-b)^2}$, which is strictly larger for $a,b>0$.
+
+### Can two scales separate directional error from clock curvature? {#ou-forward-clock-direct-broken-two-scales}
+
+`MODEL / ARGUED` Fix a direction $v=ae_s+be_t$ and put $G(q,v)=F(q,v)-aA(q)-bB(q)$. Suppose the spatial first derivatives of $A$, $B$ and $F(\,\cdot\,,v)$ are Hölder with exponent $\alpha\in(0,1]$ and seminorm bounded by $L$. Center the common endpoints at $q\pm hv/2$ and let $D_h$ be the direct time minus the same ordered broken time. The direct segment is centered at $q$, while the centers of the $s$ and $t$ legs are displaced by $-hb e_t/2$ and $ha e_s/2$. Integrating their Taylor expansions yields
+$$
+D_h=hG(q,v)-\frac{ab}{2}h^2K(q)+O(Lh^{2+\alpha}).
+$$
+
+With absolute error at most $\eta$ per comparison, use the two reports $\widetilde D_h$ and $\widetilde D_{h/2}$ to form
+$$
+\begin{aligned}
+\widehat G&=\frac{4\widetilde D_{h/2}-\widetilde D_h}{h},\\
+\widehat K&=\frac{4(2\widetilde D_{h/2}-\widetilde D_h)}{ab h^2}.
+\end{aligned}
+$$
+Their errors are $O(Lh^{1+\alpha}+\eta/h)$ and $O(Lh^\alpha+\eta/h^2)$, with constants allowed to depend on the fixed direction. Where the regular chart admits routes with $h=(\eta/L)^{1/(2+\alpha)}$, the errors are $O(L^{1/(2+\alpha)}\eta^{(1+\alpha)/(2+\alpha)})$ and $O(L^{2/(2+\alpha)}\eta^{\alpha/(2+\alpha)})$ simultaneously.
+
+Both rates have matching lower bounds even with the same seminorm bound on every normalized direction and randomized adaptive comparisons of arbitrary forward routes. Choose a baseline rate $C(a+b)$ large enough to keep both perturbed rates positive, and perturb it by a smooth bump of either sign and amplitude $cLr^{1+\alpha}$ in the disk of radius $r$ around $q$. For $G$, multiply the bump by a smooth directional factor that vanishes on both axes and equals one at the tested direction. For $K$, use the linear factor $a$ and a spatial bump with $t$ derivative $1/r$ at its center. Because $s+t$ is monotone along a forward route, its total increase within the support is at most $2\sqrt{2}r$. Taking $r$ to be a small fixed multiple of $(\eta/L)^{1/(2+\alpha)}$ allows every comparison to return the baseline reading within the error tolerance. The two signs produce the same reports and give target values separated by the stated error orders.
+
+### Can three directional clock differences recover the meridian Lorentzian form? {#ou-forward-clock-lorentz-defect-inversion}
+
+`MODEL / ARGUED` Suppose the rate at a point comes from a Lorentzian form of signature $(+,-)$ and both known coordinate axes are independent future timelike vectors. Let the axis rates be $A,B>0$ and write the mixed entry as $AB+D$. Reverse Cauchy–Schwarz gives $D>0$. At direction $(t,1-t)$ put $L(t)=At+B(1-t)$ and $x(t)=t(1-t)$. The direct proper-time rate is $F(t)=\sqrt{L(t)^2+2Dx(t)}$, and the directional defect measured in the preceding section is $G(t)=F(t)-L(t)$.
+
+Read $G(t)>0$ at any three distinct interior nodes and form $H(t)=x(t)/G(t)$. Squaring gives $L=DH-G/2$. For a three-node second difference $\ell$ that annihilates affine functions, $D=(\ell G)/(2\ell H)$. The denominator is nonzero because $G''=-D(2AB+D)/F^3<0$. Then any two nodes recover the affine function $L$ and hence the entries $A^2,B^2,AB+D$. Given two exact readings, varying $D$ and solving the two linear equations for nearby positive $A,B$ preserves both reports. These same reports also replay the choices of a deterministic adaptive two-query design.
+
+Fix nodes $1/4,1/2,3/4$ and restrict $A,B\in[1/2,2]$ and $d\le D\le1$, with $0<d\le1/2$. For absolute error $\eta$ in the directional defect reports, the worst-case error in the metric coefficients has order $\min(1,\eta/d^2)$. At the three nodes, $G$ and $\lvert\ell G\rvert$ are comparable to $D$, so $\lvert\ell H\rvert$ is bounded below. For $\eta\le cd^2$ the error in $H$ is $O(\eta/D^2)$, and the quotient for $D$ has error $O(\eta/D)$. The formula $L=DH-G/2$ gives $O(\eta/D^2)$ error in $A,B$. At larger noise a fixed matrix attains the constant-order bound.
+
+For the lower bound, start from $A=B=1,D=d$ and multiply all three parameters by $z\in[1,5/4]$. Then $G_z(t)=2dx(t)/(\sqrt{1+2dx(t)/z}+1)$ has $z$ derivative $O(d^2)$ uniformly in direction. Take $\lvert z-1\rvert$ to be a small fixed multiple of $\min(1,\eta/d^2)$. Both metrics can give identical directional reports, with diagonal entries separated by this order. The construction also gives the lower bound with extra readings and randomized adaptive directions.
+
+### How many directions recover a higher-dimensional proper-time quadratic? {#ou-forward-clock-lorentz-minimal-directions}
+
+`MODEL / ARGUED` Let the $n\ge2$ known coordinate vectors all be future timelike. Write $A_i=\sqrt{g_{ii}}$ and $D_{ij}=g_{ij}-A_iA_j$. For a direction $v=\sum_i a_i e_i$ with nonnegative weights, the defect $G(v)=\sqrt{g(v,v)}-\sum_i a_i A_i$ satisfies
+$$
+G(v)\sum_i a_i A_i-\sum_{i<j} a_i a_j D_{ij}=-G(v)^2/2.
+$$
+Exactly $n(n+1)/2$ directional readings suffice for recovery. Start with three ratios in the $(1,2)$ face to recover its two axis rates and mixed entry. For each remaining axis $j$, use two ratios in the $(1,j)$ face to recover $A_j,D_{1j}$. The two linear equations are independent because $H(t)/(1-t)$ is strictly increasing in $t$. With $y=t/(1-t)$, it equals $\bigl(\sqrt{(A_1y+A_j)^2+2D_{1j}y}+A_1y+A_j\bigr)/(2D_{1j})$. In every other coordinate face both axis rates are now known, so one reading recovers the mixed entry.
+
+For a deterministic adaptive design, fix its actual reports and selected directions. Each report gives one linear constraint above. Fewer than $n(n+1)/2$ readings leave a nonzero kernel direction. A small perturbation in that direction stays in the open domain of Lorentzian forms with future timelike coordinate vectors. Each original report remains the unique nonnegative root of its quadratic equation. The same reports therefore replay the same sequence of directions.
+
+The same minimum-size design attains the two-dimensional noise rate. Suppose all $A_i\in[1/2,2]$, $D_{ij}\in[d,1]$, and the direction weights sum to one. The three anchor nodes estimate $A_1$ to error $O(\eta/d^2)$. For the two nodes on face $(1,j)$ set $P_i=G_i/t_i$ and $E_i=(G_i^2+2A_1t_iG_i)/(2t_i(1-t_i))$. Then $D_{1j}=E_i+A_jP_i$. At $t_1=1/4,t_2=3/4$, the difference $P_1-P_2$ is comparable to $D_{1j}$. Noise changes each $P_i$ by $O(\eta)$, and using the estimated $A_1$ gives an error of $O(\eta+D_{1j}|\widehat A_1-A_1|)$ in $E_i$. Subtract the two equations to estimate $A_j$ with error $O(\eta/d^2)$. Each remaining mixed entry uses the two estimated axis rates and one reading. The coefficient error has the same order with constants independent of dimension.
+
+For the lower bound take $A_i=z$ and $D_{ij}=zd$ for $1\le z\le5/4$. The matrix $(z^2+zd)J-zdI$, where every entry of $J$ is one, has one positive and $n-1$ negative eigenvalues. For normalized weights put $Q=\sum_{i<j}a_i a_j\le1/2$. The defect is $2dQ/(\sqrt{1+2dQ/z}+1)$, with $z$ derivative uniformly $O(d^2)$, and the diagonal entries are $z^2$. This gives the same worst-case error $\min(1,\eta/d^2)$, including the constant-order regime.
+
+### How accurately can finite routes separate the common rate from the mixed term? {#ou-forward-clock-lorentz-slab-inversion}
+
+`MODEL / ARGUED` Put $\tau=s+t$. Suppose both axis rates are $z(\tau)\in[1,5/4]$ and the mixed parameter is $D=dzw$, with known $0<d\le1/4$ and $w(\tau)\in[1,2]$. Assume that $z,w$ each have first derivative supremum and $\alpha$-Hölder seminorm at most $0<L\le1$, with $0<\alpha\le1$. A same-endpoint comparison has absolute error at most $\eta$. When $\eta/(d^2L)$ is sufficiently small and the required routes fit in the regular chart, the optimal errors for the point values $z,w$ have orders
+$$
+\begin{aligned}
+R_z&=L^{1/(2+\alpha)}(\eta/d^2)^{(1+\alpha)/(2+\alpha)},\\
+R_w&=L^{1/(2+\alpha)}(\eta/d)^{(1+\alpha)/(2+\alpha)}.
+\end{aligned}
+$$
+The lower bounds allow randomized adaptive comparisons of arbitrary forward routes.
+
+For direction $(t,1-t)$ write $x=t(1-t)$. The endpoint increment $z(\tau)\,d\tau$ cancels between same-endpoint routes. The remaining directional term vanishes on the coordinate axes. The difference between the centered direct segment and its broken route with $\tau$ width $h$ is the integral of $G_x=2dwx/(\sqrt{1+2dwx/z}+1)$ over that interval. Fix $0<x_1<x_2\le1/4$, and set $U_x=G_x/(dx)$, $u=U_{x_1}$ and $V=(U_{x_1}-U_{x_2})/d$. The integral formula below bounds $V$ away from zero. The derivatives of $u$ and $V$ in $z,w$ stay bounded as $d$ tends to zero.
+$$
+V=\int_{x_1}^{x_2}
+\frac{2w^2\,dx}{z\sqrt{1+2dwx/z}\,(1+\sqrt{1+2dwx/z})^2}.
+$$
+Squaring gives $w=U_x+dxU_x^2/(2z)$ at either node. Subtract the equations to solve for $z$ and substitute back to obtain $w$.
+$$
+z=\frac{x_2(u-dV)^2-x_1u^2}{2V},
+\qquad w=u+\frac{dx_1u^2}{2z}.
+$$
+
+First compare both directions at width $h_z=(\eta/(d^2L))^{1/(2+\alpha)}$. Divide each report by $h_zdx_i$ to estimate its averaged $U_{x_i}$, then divide their difference by $d$ to estimate averaged $V$. Symmetric averaging has bias $O(Lh_z^{1+\alpha})$ and the normalized noise is at most $O(\eta/(d^2h_z))$, giving error $O(R_z)$ in $z$. Measure $x_1$ once more at the shorter width $h_w=(\eta/(dL))^{1/(2+\alpha)}$ for an estimate of $u$ with error $O(R_w)$. The substitution for $w$ weights the error from $z$ by $O(d)$, leaving total error $O(R_w)$.
+
+For the lower bounds, add a smooth bump of width $r$ and amplitude $cLr^{1+\alpha}$ to either $z$ or $w$, fixing the other. The derivatives of $G_x$ in the two parameters are uniformly bounded by $O(d^2)$ and $O(d)$ respectively. A forward route accumulates at most $2r$ of $\tau$ inside the support. Choose $r$ to be a small fixed multiple of $h_z$ or $h_w$. All same-endpoint comparisons can then return the baseline reports, and the perturbed point value changes by order $R_z$ or $R_w$.
+
+### Do two comparisons suffice when the paths may turn repeatedly? {#ou-forward-clock-lorentz-two-comparisons}
+
+`MODEL / ARGUED` With arbitrary forward same-endpoint routes in the same model, two comparisons attain $R_z,R_w$. Keep the ordinary direct-versus-broken comparison at direction $x_1$ and short width $h_w$. For the long width $h_z$ take total displacement $(h_z/2,h_z/2)$ and divide the $\tau$ interval into $m$ equal cells of length $\Delta=h_z/m$. In each cell the first path spends equal spans in the two complementary directions with $x=x_1$. The second spends only a central fraction $\theta=x_1/x_2$ in the two complementary directions with $x=x_2$. Use one coordinate axis in each outer span to complete the displacement. Both paths advance by $(\Delta/2,\Delta/2)$ in every cell.
+
+With $\chi$ the indicator of each central span, the long comparison reads $d^2x_1\int V\,d\tau+dx_2\int(\theta-\chi)U_{x_2}\,d\tau$. On each cell the weight $\theta-\chi$ has zero mean and zero first moment. The Hölder derivative bound limits the second term to $O(L\Delta^{1+\alpha}/d)$ after normalization. Take $m=\lceil d^{-1/(1+\alpha)}\rceil$ to make this $O(Lh_z^{1+\alpha})$, the order of the averaging bias. Together with the observation error, the long comparison gives $V$ to error $O(R_z)$. Substituting the short comparison estimate of $u$ into the inverse gives the two optimal rates above.
+
+A single deterministic exact comparison cannot distinguish all constant profiles. Restrict $z,w$ to a small circle in the parameter rectangle. The response of any fixed route pair is a continuous scalar function of the parameters. An injection would make the circle homeomorphic to a nondegenerate real interval. Removing an interior point disconnects the interval, while removing one point from the circle leaves it connected.
+
+### How many switches does the binary route design need? {#ou-forward-clock-lorentz-gated-switching}
+
+`MODEL / ARGUED` In the long comparison above keep the first route at $x_1$ and let the second alternate between $x_2$ and the coordinate axes. Let its indicator $\chi$ have total active time $\theta h$ and be constant on at most $M$ intervals. For $M\ge3$ and $h\le1$, the least worst-case extra error after normalization is of order $(L/d)(h/M)^{1+\alpha}$. Centering the active span of each cell gives the upper bound.
+
+For the lower bound fix $z=1$ and start with the constant $U_{x_2}$ corresponding to $w=3/2$. Add a smooth bump in each constant interval, with the sign of $\theta-\chi$ and amplitude $cL\ell^{1+\alpha}$ for interval length $\ell$. Each bump is supported in the interior of its interval, so the sum retains the derivative Hölder bound up to a constant. Set $w=U_{x_2}+dx_2 U_{x_2}^2/2$. Small $c$ keeps $w$ within the original bounds. The constant cancels and the bump integrals contribute at least $c'L\sum\ell^{2+\alpha}$, which is at least $c'Lh^{2+\alpha}/M^{1+\alpha}$ by convexity. Thus this binary design needs order $d^{-1/(1+\alpha)}$ constant spans to keep the extra error within the $O(Lh^{1+\alpha})$ averaging budget.
+
+### How many same-endpoint comparisons recover several mixed rates? {#ou-forward-clock-lorentz-mixed-profile-count}
+
+`MODEL / ARGUED` Suppose $n$ axes share the rate $z(\tau)$, with $\tau$ the sum of the coordinates, and each coordinate face has a relative mixed profile $w_{ij}(\tau)$ so that $D_{ij}=dzw_{ij}$. Keep the same profile bounds and require pointwise Lorentzian matrices with axes in a common time cone. One long comparison and one short comparison per coordinate face suffice. Use the long comparison in a reference face and combine it with that face's short report to estimate $z$ to error $O(R_z)$. Every short report estimates its own $U_{x_1}$. Substitution gives error $O(R_w)$ for each $w_{ij}$. The total is $1+n(n-1)/2$ comparisons, with entrywise error constants independent of dimension.
+
+For the lower bounds use the baseline $z=1$ and all $w_{ij}=3/2$. Perturbing $z$ preserves one positive and $n-1$ negative eigenvalues. Perturbing a single $w_{ij}$ gives a symmetric perturbation of operator norm at most $d/4$, below the baseline negative eigenvalues' magnitude $3d/2$. In any normalized direction $Q=\sum_{i<j}w_{ij}a_i a_j\le1$, so the residual sensitivity to $z$ is at most $O(d^2)$ and to one $w_{ij}$ at most $O(d)$. Using the corresponding widths for hidden local bumps gives the same pointwise error lower bounds.
+
+The comparison count is also necessary for deterministic exact recovery. For constant profiles the parameters vary in an open region of dimension $1+n(n-1)/2$. The output of each fixed route pair is $C^1$ in these parameters. Fix the reports already observed and consider the next output on a feasible parameter submanifold. If its derivative is nonzero somewhere, retain a local level set through that point, reducing dimension by one. If its derivative vanishes throughout a connected neighborhood, its report is constant there and the full neighborhood survives. With fewer than $1+n(n-1)/2$ comparisons, a positive-dimensional family of distinct metrics can therefore return the same adaptive transcript.
+
+Randomized route selection obeys the same exact count. A fixed route response is real analytic in the constant parameters because the root argument is uniformly positive on normalized directions and the integration interval is finite. Give the parameters a density and fix the algorithm's seed. A query constant on a connected feasible chart preserves its dimension. For a nonconstant query the critical set has measure zero. Using the query value as a local coordinate shows that almost every conditional distribution has a density on the level set of one lower dimension. Iterating leaves a nonatomic conditional distribution whenever fewer than the stated number of queries have been made. An estimate determined by that transcript has zero probability of an exact match. Integrating over the seed gives zero exact success probability for almost every constant profile.
+
+### How do smoother clock rates reduce the number of route turns? {#ou-forward-clock-lorentz-higher-moments}
+
+`MODEL / ARGUED` Keep the common-rate and relative mixed-rate model. Suppose the derivatives of both profiles through order $k$ and the $\alpha$-Hölder seminorm of the last derivative are bounded by $0<L\le1$, with $k\ge1$ and $0<\alpha\le1$. Put $\beta=k+\alpha$. At sufficiently small noise, two comparisons attain the optimal errors $L^{1/(\beta+1)}(\eta/d^2)^{\beta/(\beta+1)}$ and $L^{1/(\beta+1)}(\eta/d)^{\beta/(\beta+1)}$. The long comparison uses $O_k(d^{-1/\beta})$ straight segments.
+
+On $[-1/2,1/2]$ seek a sign weight $S$ whose integral against a polynomial through degree $k$ retains only its center value. Also seek a binary function $\chi$ for each long-route cell such that the first $k+1$ moments of $\theta-\chi$ vanish. The same finite-dimensional moment construction yields both. The moments through order $k+1$ of functions $0\le f\le1$ form a compact convex set. A target in the first $k+1$ coordinates lies in the interior of the projection if it comes from a function uniformly separated from $0,1$. Small polynomial perturbations through degree $k$ vary those moments independently. Fix those coordinates and maximize the next moment. A supporting hyperplane at the endpoint has positive coefficient on the last coordinate. The maximizer is the indicator of the positive set of a monic polynomial of degree $k+1$, so it has at most $k+2$ constant spans.
+
+For the local function $\chi$ the target comes from the constant $\theta=x_1/x_2$. For $S$, use the positive definite polynomial moment matrix to find a polynomial $P$ of degree at most $k$ with $\int P(t)t^j\,dt$ equal to one at $j=0$ and zero for the remaining $j\le k$. Take small $c_k>0$, realize the moments of $(1+c_kP)/2$ by a binary function, and double that function and subtract one. This gives $S$ with mass $c_k$ and the required vanishing moments.
+
+Swap the two subpaths on negative spans of $S$ so the short comparison reads $dx_1\int S U_{x_1}$. For the long comparison, divide each sign span into $m=\lceil d^{-1/\beta}\rceil$ cells, use the moment-matched function $\chi$ on each cell, and swap the subpaths according to $S$. Complementary directions and axis legs give common endpoints in every cell. The long reading is $d^2x_1\int S V+dx_2\int S(\theta-\chi)U_{x_2}$. Taylor remainders give normalized bias $O_k(Lh^\beta)$, including an extra $O_k((L/d)(h/m)^\beta)$ term from switching. Taking widths $(\eta/(dL))^{1/(\beta+1)}$ and $(\eta/(d^2L))^{1/(\beta+1)}$ balances these errors with the respective normalized noise. Apply the same pointwise inverse.
+
+The lower bounds for arbitrary routes use a local perturbation of width $r$ and height $cLr^\beta$. A forward route spends at most $2r$ of $\tau$ in its support. The comparison changes by at most $O(dLr^{\beta+1})$ or $O(d^2Lr^{\beta+1})$ for the respective parameter. For the normalized extra error of this binary design, put a perturbation of height $cL\ell^\beta$ within each constant span of length $\ell$. Convexity gives a leakage lower bound of order $(L/d)(h/M)^\beta$. Thus this design needs order $d^{-1/\beta}$ constant spans to keep the extra error within $O(Lh^\beta)$.
+
+### How do the target moments determine the minimum set of switches? {#ou-forward-clock-lorentz-moment-switches}
+
+`MODEL / ARGUED` If the target function stays strictly between $0$ and $1$, matching its moments through order $k$ needs at least $k+1$ switches. With fewer switches, choose a polynomial of degree at most $k$ whose roots are those switches and whose sign matches the difference between the gate and the target. Their product is positive almost everywhere, contrary to moment matching. With exactly $k+1$ switches and terminal value one, the gate uniquely maximizes the next moment, since the monic polynomial with those switch roots is positive on its active set. Terminal value zero gives the unique minimizer. The derivatives of the moments with respect to the ordered switches have signed columns $(1,r_i,\ldots,r_i^k)$. The Vandermonde determinant is nonzero, so the switch locations are locally real analytic functions of the target moments.
+
+Rescale the interval to $[-1,1]$. Put $n=k+1$, choose terminal value one, and let the initial value be $e$. Write $\sigma_i=\pm1$ for the jump at $r_i$. Given moments $\mu_j$, integration by parts gives $s_m=\sum_i\sigma_i r_i^m=1-e(-1)^m-m\mu_{m-1}$ for $1\le m\le n$. Then
+$$
+\frac{\prod_{\sigma_i=1}(1-r_i z)}{\prod_{\sigma_i=-1}(1-r_i z)}
+=\exp\left(-\sum_{m=1}^n\frac{s_m}{m}z^m\right)+O(z^{n+1}).
+$$
+Compute the numerator and denominator by Padé matching of order $[\lceil n/2\rceil/\lfloor n/2\rfloor]$, then take reciprocal roots. A missing leading coefficient supplies a switch at zero. Two candidates matching the same expansion have a cross-product difference of degree at most $n$ with a zero of order $n+1$, so their ratios coincide. The true numerator and denominator are coprime and one attains its degree bound, which fixes their normalized coefficients. For constant target $\theta$, the series on the right is the truncation of $(1-z)^{1-\theta}(1+z)^{\theta-e}$.
+
+### Which orthogonal polynomials give the constant-duty switches? {#ou-forward-clock-lorentz-jacobi-gates}
+
+`MODEL / ARGUED` On $[-1,1]$ fix duty $\theta\in(0,1)$ and terminal value one, and write $u=1-\theta$. Let $P,Q$ be the monic root polynomials of the positive and negative jumps. For $n=2m$, the Jacobi weight of $Q$ is $(1-x)^u(1+x)^{-u}$ and the weight of $P$ is its reciprocal. For $n=2m+1$ the weight of $Q$ is $(1-x)^u(1+x)^\theta$, and $P$ again uses its reciprocal. Their respective degrees are $\lceil n/2\rceil$ and $\lfloor n/2\rfloor$.
+
+For even $n$, the ratio $P/Q$ approximates $((t-1)/(t+1))^u$ at infinity to error $O(t^{-2m-1})$. For odd $n$ it approximates $(t-1)^u(t+1)^\theta$ to the same order. With the cut along $[-1,1]$, the upper boundary imaginary parts are $\sin(\pi u)$ times the stated $Q$ weights. The reciprocal functions have imaginary parts $-\sin(\pi u)$ times the reciprocal weights. Cauchy's formula after subtraction of the polynomial part at infinity gives the corresponding Cauchy integrals. Multiplying by $Q$ and comparing negative powers yields $m$ zero moments for $Q$. Applying the same argument to the reciprocal gives the orthogonality for $P$. At half duty the switches are also the second-kind Chebyshev nodes $\cos(j\pi/(n+1))$, $1\le j\le n$. Under $x=\cos\phi$ the sign of this polynomial has no sine frequencies below $n+1$. This gives half of each lower moment. The gate can take its right-hand value at a switch.
+
+### How sensitive are switch locations near the duty endpoints? {#ou-forward-clock-lorentz-gate-duty-conditioning}
+
+`MODEL / ARGUED` Let $\varepsilon$ be the duty fraction or its complement, whichever tends to zero. The rare-span measure divided by $\varepsilon$ matches Lebesgue moments through order $n-1$, and every rare span shrinks. For $n=2m$, vanishing active duty gives Lobatto quadrature with both endpoints, while vanishing inactive duty gives the $m$-node Gauss rule. For $n=2m+1$ the limits are right and left Radau respectively, with $m+1$ nodes.
+
+For any subsequential limit, form a nonnegative polynomial vanishing on the support. Use squared factors at interior nodes and nonnegative linear factors at the endpoints. If a span is lost or two nodes merge, its degree is at most $n-1$. Exactness would give zero for its positive integral. Thus every span contributes a distinct positive-weight node. Multiplying the interior node polynomial by the endpoint factors and testing lower moments gives the Jacobi orthogonality of the interior nodes. The lower moment equations then give unique weights by the Vandermonde matrix. Each rare-span length is asymptotic to $\varepsilon$ times its positive quadrature weight.
+
+An interior rare span has two switches separated by $\Theta(\varepsilon)$. When there is such a pair the local derivative of the inverse from moments to switches has norm $\Theta(1/\varepsilon)$. Replace each pair of columns by one column and their difference divided by the spacing. The limit is a nonsingular confluent Vandermonde matrix, giving the upper bound. A unit difference vector for one colliding pair gives the lower bound. With all switches separated, the ordinary Vandermonde limit is nonsingular and the inverse derivative stays bounded.
+
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` Use the [right-join routes on the regular section of the minimal arc body](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock). Let the forward clock integrate the one-form $\omega=A\,dx+B\,d\varphi$, and let $K=B_x-A_\varphi$ have Lipschitz constant at most $L>0$ in coordinate distance. Each trial returns the reading on a one-join route minus the reading on a two-join route with the same endpoints, to absolute error at most $\delta>0$. The error may take any value within this bound on each trial.
