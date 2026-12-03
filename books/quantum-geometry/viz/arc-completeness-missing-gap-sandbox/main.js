@@ -1342,7 +1342,7 @@
       N('hub', off(HUB, 0, -16), 'H', 'c-vi');
       const mid = [RR * 1.02 * cs(betaAt(BRIDGE + 0.5)), RR * 1.02 * sn(betaAt(BRIDGE + 0.5)), ZB + HS * heightAt(hs, BRIDGE + 0.5)];
       N('bridge', offOut(mid, HUB, 26, [0, -10]), g.lam > 1 - TINY ? '[y, x, x] = y' : g.st ? `λ = ${fstr(g.st.lam)}` : `λ ${approx(g.lam, 2)}`, g.lam > 1 - TINY ? 'c-cy' : 'c-mg');
-      if (abs(g.back - g.g[0]) > 0.002) N('seam', offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30), g.st ? `Σ = ${fstr(g.st.loop)}` : `Σ ${approx(g.loop, 2)}`, 'c-mg');
+      if (abs(g.back - g.g[0]) > 0.002) N('seam', offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30), g.st ? `Σe = ${fstr(g.st.loop)}` : `Σe ${approx(g.loop, 2)}`, 'c-mg');
       else if (!tiny) N('seam', offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]), 'Σe = 0', 'c-cy');
     }
   }
@@ -1709,7 +1709,7 @@
           ? L('同一根轴上的旋子彼此对易，它们的词只是绕 x 轴的转动 kα（cos α = −3/5）；所以节点留在 x = 0 上，三个节点的行列式为 0，detGram3 = 0。', 'Rotors about one axis commute, and their words are only the turns kα about x (cos α = −3/5); so the nodes stay on x = 0, any three have determinant 0 and detGram3 = 0.')
           : L('ν = p/q 时 R = 2pq/(p² + q²)，月牙 detGram3 = κ · spread = R²/4；ν = 1 时为 1/4，正是正交三元组的格拉姆超额。', 'For ν = p/q, R = 2pq/(p² + q²) and the lune has detGram3 = κ · spread = R²/4; at ν = 1 it is 1/4, the Gram excess of the orthogonal triad.');
       default:
-        return L('d₀f 沿任何闭链求和为 0；桥弧只剩 λ·d₀f 时，边函数 e 不再是任何势的 d₀，闭链和等于桥面上的 d₁e 之和 (λ − 1)·d。d₂(d₁e) 仍处处为 0，所以 e 能从中心 H 的锥重建出面值，却重建不出节点的势。', 'd₀f adds up to 0 along any closed chain; when the bridge keeps only λ·d₀f, the edge function e is no longer d₀ of any potential, and the loop sum equals the d₁e on the bridge face, (λ − 1)·d. d₂(d₁e) still vanishes everywhere, so the cone from the hub H rebuilds the face values but not the potential of the nodes.');
+        return L('当 λ = 1，边函数 e = d₀f，沿环重建出全部六个顶点的势值。当 0 ≤ λ < 1，改权环和 Σe = 3(1 − λ) 等于桥面的 d₁e。因此 e 不可能是环上任何势的边差。经中心 H 的锥仍能重建面值，三个下游顶点的沿环读数与原势值相差 3(1 − λ)。', 'At λ = 1 the edge function e = d₀f reconstructs the potential at all six rim vertices. For 0 ≤ λ < 1 the weighted rim sum Σe = 3(1 − λ) equals d₁e on the bridge face. Its positive value rules out a rim potential with these edge differences. The cone from H still reconstructs the face values, and three downstream readings differ from the original potentials by 3(1 − λ).');
     }
   }
   function readings(m) {
@@ -1756,7 +1756,7 @@
       fill: 'κ(g) = 1/5 · #words(≤ L) = (3·5^L − 1)/2 · nodes = 5^L',
       cage: '24 = 1 + 3 + 6 + 6 + 8 · ‖u.doubled‖² = 4',
       collapse: state.mode === 'transverse' ? 'u × u = 0 ⇒ detGram3 = 0 · gap ≥ arcsin(3/13)' : 'R = 2ν/(1 + ν²) · detGram3 = κ · spread = R²/4',
-      bridge: 'Σ d₀f = 0 · [y, x, x] = ‖x‖² y · d₂F = 0 ⇔ F = d₁e'
+      bridge: 'Σe = 3(1 − λ) · Σ d₀f = 0 · [y, x, x] = ‖x‖² y'
     }[s]);
     for (const id of ['lens', 'lensMirror']) $(id).setAttribute('aria-pressed', String(state.lens === 1));
     sChips.set(gg.st ? String(gg.k) : null, true);

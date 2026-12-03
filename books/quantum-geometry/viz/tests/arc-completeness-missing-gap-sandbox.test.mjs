@@ -232,6 +232,7 @@ for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
     && equalsFraction(bridge.exact.lam, quarters, 4) && equalsFraction(bridge.exact.loop, loop * 4, 4)
     && equalsFraction(bridge.exact.face, (edges[2] - differences[2]) * 4, 4)
     && (await lab.locator('#plotMeta').textContent()).includes(`Σe = ${bridge.exact.loop}`)
+    && (await readout('roNote')).includes('λ = 1') && (await readout('roNote')).includes('0 ≤ λ < 1')
     && (await readout('roBridge')).includes(`Σe = ${bridge.exact.loop}`), JSON.stringify(bridge));
 }
 await lab.context().close();
