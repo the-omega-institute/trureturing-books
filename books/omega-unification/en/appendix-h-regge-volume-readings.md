@@ -92,6 +92,36 @@ The negative branch can fit two readings exactly even if their shifts approach e
 
 For the [periodic $4^4$ lattice in Chapter 10](ch10-regge-gravity-and-spin2.md), the negative-tail estimate gives $m\le18683$. Thus the shifts $1,2,3$ suffice to distinguish the sign locally in the one-rate model. The exact exponent depends on which lattice odd moment is the first to be nonzero. [Hand derivation and integral check for a fifth-order shape law](https://github.com/the-omega-institute/trureturing-books/issues/1785#issuecomment-7240131710)
 
+## Two fixed volume means near the rate threshold {#ou-regge-two-fixed-means}
+
+**Hand derivation (**`ARGUED`**).** Use the preparation with one rate per shape from [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear). Set $k=1$ and assign masses $2/3,1/3$ to $(T,x)=(-1,x_1),(2,x_2)$, respectively. The branches share this pre-tilt joint law. Their couplings are $\pm h$ and the bare rates are $x_i+h^2$, with $x_i\in[15/8,5]$ and $0<h\le10^{-3}$. Set $d=(x_2-x_1)/h^2\in[0,1/2]$, $\delta=1/2-d$, $t=b+x_1$, and $z=h/\sqrt t$. The change of variable $y=tv$ in the partition integral gives $t Z_\pm(b)=Q(\pm z)$, where
+
+$$
+Q(z)=\int_0^\infty e^{-y}\left[\frac23e^{-z^2y-z\sqrt y}+
+\frac13e^{-(1+d)z^2y+2z\sqrt y}\right]\,dy.
+$$
+
+Put $\mathcal L(z)=\log Q(z)-\log Q(-z)$ and $D(b)=m_-(b)-m_+(b)=-z\mathcal L'(z)/(2t)$. On $|z|=1/4$, the absolute coefficient sum is bounded by $\int_0^\infty e^{-(1-3/32)y+\sqrt y/2}\,dy$. The inequalities $\sqrt y/2\le(y+1)/4$ and $e^{1/4}<4/3$ put the bound below $128/63$. The constant and linear terms of the majorant on this circle are $1,\Gamma(3/2)/2$, while $Q(0)=1,Q'(0)=0$. Hence $|Q-1|<128/63-1-5/12<2/3$. The same exponential domination extends to a slightly larger disk, so termwise integration is valid. With the analytic logarithm based at zero, $|\mathcal L|<4$.
+
+Write $a_n=[z^n]Q$. Expand $(2/3)e^{-z^2-z}+(1/3)e^{-(1+d)z^2+2z}$, then multiply each coefficient by $\Gamma(1+n/2)$. Before multiplication, the coefficients of degrees $2,3,4,5,7$ are $-d/3,(1-2d)/3,-1/4-d/3+d^2/6,-1/4+2d/9+d^2/3,11/120+d/45-d^2/9-d^3/9$, respectively. Let $E,O$ be the even and odd parts of $Q$. Since $O$ starts at degree three, $\mathcal L=2\operatorname{arctanh}(O/E)$ agrees with $2O/E$ through degree seven. The cubic and quintic terms enter $B(t)=t^{5/2}D(b)/h^3$ with coefficients $-3a_3$ and $-5(a_5-a_2a_3)$. Thus
+
+$$
+B(t)=-2\Gamma(5/2)\delta+P(\delta)h^2/t+R,\qquad
+P(\delta)=\frac{10\Gamma(5/2)}{3}\left(\frac5{24}+\frac{23\delta}{12}-\frac{11\delta^2}{12}\right).
+$$
+
+Here $P(0)=25\sqrt\pi/48\le P(\delta)<6$. The degree-seven contribution has coefficient $-7(a_7-a_2a_5+(a_2^2-a_4)a_3)$ with modulus below $20$, by the polynomials above and $5/3<\sqrt\pi<2$. For higher degrees use $|[z^n]\mathcal L|\le4\cdot4^n$ and $\sum_{j\ge0}(9+2j)r^j<10$ at $r=16h^2/t$. This gives $|R|\le20h^4/t^2+20\cdot4^9h^6/t^3<7h^2/1000$ for $t\ge1/8$.
+
+Take $t_j=b_j+x_1$ with $b_1=-7/4,b_2=17/16$. The difference $B(t_1)-B(t_2)$ cancels the common cubic term. Since $t_1^{-1}-t_2^{-1}\ge180/1261$ and $P(0)>125/144$, this weighted difference exceeds $h^2/10$. The linear readout $(D_1,D_2)\mapsto t_1^{5/2}D_1-t_2^{5/2}D_2$ has maximum-norm gain $t_1^{5/2}+t_2^{5/2}<114$, so $\max_j|D_j|>h^5/1200$. At $\delta=1/2$, $B(t_j)<0$. At $\delta=0$, $P(0)/t_j>7/1000$, so $B(t_j)>0$. If $x_1\le5-h^2/2$, both endpoints are admissible, and continuity gives an exact match at each individual probe.
+
+Let $A=2\Gamma(5/2)$. At fixed $x_1<5$, $\delta=0$ gives a competing gap of order $h^5$. Every path that attains this order has $\delta=O(h^2)$. With $\delta=\theta h^2$, the leading term of each raw difference divided by $h^5$ is $t_j^{-5/2}(P(0)/t_j-A\theta)$. The choice $\theta=(P(0)/A)(t_1^{-7/2}+t_2^{-7/2})/(t_1^{-5/2}+t_2^{-5/2})$ makes the two terms equal in magnitude and opposite in sign. It attains the leading minimum in maximum norm from the weighted difference,
+
+$$
+C(x_1)=\frac{25\sqrt\pi}{48}\frac{t_1^{-1}-t_2^{-1}}{t_1^{5/2}+t_2^{5/2}}.
+$$
+
+The remainder is uniform over the rate box, and $C(x_1)$ strictly decreases with $x_1$. Taking $x_1=5-h^2/2$ along the same balanced path gives the sharp limit $C(5)\approx0.00120300393$ for the full box. At $x_1=7/2$, $h=10^{-3}$, and $\theta=0.188199149290488$, direct integration gives $(D_1,D_2)/h^5\approx(0.00670251050,-0.00670266600)$. With absolute error at most $\epsilon$ per coordinate in each branch, $2\epsilon<h^5/1200$ rules out a common report. This bound uses the specified shape law and a shared preparation.
+
 ## Seven volume readings with a common rate marginal {#sec-ou-appa-regge-seven-reading-bound}
 
 Take radial power $k=1$. The volume is $v=V$, and the shape $T=S_R/\sqrt V$ takes values $-1,2$ with marginal probabilities $2/3,1/3$ before tilting. Both branches have couplings $\beta_\pm=\pm h$ and share the marginal law of $U$, supported on at most three slots in $0\le U\le D<\infty$. The conditional shape probabilities may vary with the branch and with $h$. The compensated rate is $7/2+h^2U$, and the bare rate is $7/2+h^2(1+U)$. Write $t=b+7/2>0$, $s=t^{-1/2}$, $z=h\sqrt v$, and $w=z^2$. Then
