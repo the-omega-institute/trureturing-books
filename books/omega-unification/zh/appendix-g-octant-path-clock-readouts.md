@@ -1,5 +1,15 @@
 # 八分球路径的分段时钟与素数读数
 
+<a id="ou-octant-corner-projection-orders"></a>
+
+**沿同一角胞细分时的两种投影（MODEL / ARGUED）。** 在 [G.11 的等腿球面直角](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)上，按[本原整数边和的细分规则](ch15-s05-s02-prime-octant-records.md)反复保留 $e_2$ 角胞。每层给另外两根本原射线各加一个 $e_2$。深度 $L$ 的射线是 $(1,L,0)$ 和 $(0,L,1)$，单位化得起点 $A$ 和终点 $C$。两腿的角长 $\epsilon$ 满足 $\cot\epsilon=L$。令 $H=1+L^2$、$D=1+2L^2$，起点取指向拐点的单位切向量 $v=(-L,1,0)/\sqrt H$。
+
+在共同标架中，圆球面的列维–奇维塔输运沿 $A\to e_2\to C$ 给出 $B=-e_1$，沿直达短弧给出 $T=v-\frac{v\cdot C}{1+A\cdot C}(A+C)=(-2LH,1,-L)/(\sqrt H D)$。两路均把径向方向 $A$ 送到 $C$。由经典 RH [@thm-ou-ch03-imported-rh] 和凯莱单位圆判据 [@thm-ou-ch03-fejer-gap]，非平凡零点 $\rho$ 的相位 $z=(\rho-1)/\rho=a+ib$ 具有单位模。用 $aA+bv$ 作共同初态。两路和各深度采用同一组归一化零点权重，计入重数且正负纵坐标配对等权。于是 $ab$ 的均值为零，共同的径向项在差值中消去，切向平方差只乘上 $W=\mathbb E[b^2]>0$。
+
+投影到 $e_1$，折行减直达恰为 $W/D^2$。投影到 $(e_1+e_3)/\sqrt2$，直达减折行为 $W(D^2-2)/(2HD^2)$。第二项还保留第一和第三坐标的交叉乘积。深度 $L=3$ 时两差依次为 $W/361$ 与 $359W/7220$。取首个正零点和其共轭零点等权，NUM 算例给出约 $1.3830\times10^{-5}$ 和 $2.4825\times10^{-4}$。
+
+固定 $W$ 时，两个对比度依次按 $L^{-4}$ 与 $L^{-2}$ 衰减。逐层等角二分时，以 $\cot(\pi/2^{L+1})$ 代入同一几何系数，两个阶数变为 $16^{-L}$ 与 $4^{-L}$。若每份报告可分别带至多 $\varepsilon$ 的绝对误差，两条标量预测的差模超过 $2\varepsilon$ 时才保证区分。[输运公式与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356623284)
+
 <a id="ou-octant-gram-clock-splice"></a>
 
 **三级子胞成为新根时，两段读钟何时等于一次直读？**  `MODEL / ARGUED` 在三对夹角均为锐角的有理射线 $A,B,C$ 上，用同一台钟 $s(X,Y)=-g\log\cos\angle(X,Y)$，$g>0$。在 $B$ 重新起算，分段总数减直读恰为 $g\log H$，其中

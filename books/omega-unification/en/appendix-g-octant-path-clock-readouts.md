@@ -1,5 +1,15 @@
 # Segmented Octant Clocks and Prime Readouts
 
+<a id="ou-octant-corner-projection-orders"></a>
+
+**Two projections down the same corner branch (MODEL / ARGUED).** Start with the [equal-leg spherical right triangle of G.11](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport). Apply the [primitive integer edge-sum rule](ch15-s05-s02-prime-octant-records.md), repeatedly retaining the corner at $e_2$. Each step adds $e_2$ to the other two primitive rays. At depth $L$ the rays are $(1,L,0)$ and $(0,L,1)$. Normalize them to the start $A$ and end $C$. Each leg subtends $\epsilon$ with $\cot\epsilon=L$. Set $H=1+L^2$ and $D=1+2L^2$, and start with the unit tangent $v=(-L,1,0)/\sqrt H$ toward the corner.
+
+In the common frame, round Levi-Civita transport along $A\to e_2\to C$ gives $B=-e_1$. The direct minor arc gives $T=v-\frac{v\cdot C}{1+A\cdot C}(A+C)=(-2LH,1,-L)/(\sqrt H D)$. Both routes carry the radial direction $A$ to $C$. Classical RH [@thm-ou-ch03-imported-rh] and the Cayley unit-circle criterion [@thm-ou-ch03-fejer-gap] give unit modulus to $z=(\rho-1)/\rho=a+ib$ at each nontrivial zero $\rho$. Start both routes with $aA+bv$. Use the same normalized zero weights on both routes and at every depth, counting multiplicity and giving opposite ordinates equal weight. Then $ab$ averages to zero, the common radial term cancels, and the squared tangent contrast is multiplied by $W=\mathbb E[b^2]>0$.
+
+On $e_1$, the mean squared projection on the broken route minus the direct one is $W/D^2$. On $(e_1+e_3)/\sqrt2$, the direct reading minus the broken one is $W(D^2-2)/(2HD^2)$. The second reading also retains the cross term between the first and third coordinates. At depth $L=3$, the gaps are $W/361$ and $359W/7220$. Giving equal weight to the first positive zero and its conjugate yields NUM values of about $1.3830\times10^{-5}$ and $2.4825\times10^{-4}$.
+
+With fixed $W$, the contrasts decay as $L^{-4}$ and $L^{-2}$. Halving the angle at each step substitutes $\cot(\pi/2^{L+1})$ into the same geometric coefficients, giving orders $16^{-L}$ and $4^{-L}$. If each scalar report can have a separate absolute error of at most $\varepsilon$, the gap in modulus must exceed $2\varepsilon$ to guarantee separation. [Transport formula and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356623284)
+
 <a id="ou-octant-gram-clock-splice"></a>
 
 **When does reading two legs in a new root give the direct clock time?**  `MODEL / ARGUED` Take rational rays $A,B,C$ with all pairwise angles acute. Use the same clock $s(X,Y)=-g\log\cos\angle(X,Y)$, $g>0$. Starting the clock again at $B$ changes the total by $g\log H$, measured relative to the direct reading, where
