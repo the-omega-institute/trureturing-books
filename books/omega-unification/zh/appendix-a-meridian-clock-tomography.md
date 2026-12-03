@@ -318,6 +318,27 @@ c++ -std=c++20 -O2 books/omega-unification/replay/half-duty-five-moment-certific
 
 比较平滑方案与原方案时，在每段从 $w$ 中扣去其 $k$ 阶泰勒多项式。因为两方案的方向差都消去这些矩，$dwx$ 只贡献局部余项。$d^2 H_x$ 在修改区内积分即可。对总宽度 $h$、最长小段 $h/m$ 的长比较，归一化改变量至多 $O_k\bigl(\delta[1+(L/d)(h/m)^\beta]\bigr)$。取 $m=\lceil d^{-1/\beta}\rceil$，可用与 $Lh^\beta$ 同阶的相对转向宽度维持原精度。
 
+### 两轴时率比固定但未知时，有限比较还能达到原精度吗？ {#ou-forward-clock-lorentz-fixed-axis-ratio}
+
+`MODEL / ARGUED` 令 $\tau=s+t$、$A=z(\tau)(1+\lambda)$、$B=z(\tau)(1-\lambda)$、$D=dzw$，其中未知常数 $|\lambda|\le\lambda_0<1$，$z,w$ 保持前述范围及光滑性。以 $h_z=(\eta/(d^2L))^{1/(\beta+1)}$、$h_w=(\eta/(dL))^{1/(\beta+1)}$ 为两个尺度。三个长比较和两个短比较可达到原来的最优误差 $R_z,R_w$，并给出常数 $\lambda$ 的 $O(R_w)$ 估计。
+
+在方向比例 $t$ 处写 $q_t=1+\lambda(2t-1)$、$x_t=t(1-t)$、$U_t=G_t/(dx_t)$。每个小段比较直行与轴向路线，轴向开关 $\chi$ 以 $t$ 为目标占空比并匹配至 $k$ 阶矩。两条路线在小段端点会合。乘上有符号中心权重，实报告包含 $G_t$ 的积分和 $(t-\chi)(A-B)$ 的积分。总宽度为 $h$、最长小段为 $h/m$ 时，后一项至多为 $O(Lh(h/m)^\beta)$。因此长比较取 $m=\lceil d^{-2/\beta}\rceil$，短比较取 $m=\lceil d^{-1/\beta}\rceil$。
+
+在 $t=1/4,1/2,3/4$ 处取共同长宽度，记 $\ell$ 为这三点的二阶差分，$Q_i=1/U_i$。恒等式 $wQ_i=q_i+dx_iU_i/(2z)$ 给出
+$$
+zw=\frac{\ell(xU)}{2\ell(Q)/d},\qquad
+z=(zw)Q_2-\frac{d\,x_2U_2}{2}.
+$$
+由直折缺陷的严格凹性，$\ell(Q)/d$ 在参数范围内有远离零的界。重要的是三点共用同一中心权重。写 $U_i=w/q_i+dV_i$，其中 $V_i$ 在 $d$ 趋零时仍有一致的光滑界。设横线表示有符号平均，则
+$$
+\frac{1}{\overline U_i}
+=\frac{q_i}{\overline w}
+-d\frac{q_i^2\overline V_i}{\overline w(\overline w+dq_i\overline V_i)} .
+$$
+二阶差分精确消去第一项。其余平均值的偏差是 $O(Lh_z^\beta)$，在差分除以 $d$ 后仍是同阶。再计入开关余项与观测误差，恢复 $z$ 的误差为 $O(Lh_z^\beta+\eta/(d^2h_z))$。
+
+在两个外侧方向做短比较，得到点值 $U_1,U_3$ 至精度 $O(R_w)$。由 $w-\lambda(2t_i-1)U_i=U_i+dx_iU_i^2/(2z)$ 解出 $w,\lambda$。两行中 $\lambda$ 的系数符号相反且有正下界，$z$ 的误差传递乘上 $O(d)$，所以两项误差都是 $O(R_w+dR_z)=O(R_w)$。取 $\lambda=0$ 的子类即给出 $z,w$ 的原下界。
+
 ## 带误差的直角折行怎样测量局部环流？ {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` 沿用[极小圆弧体正则截面的直角路线](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock)。设前向钟按一形式 $\omega=A\,dx+B\,d\varphi$ 积分，$K=B_x-A_\varphi$ 在坐标距离下的 Lipschitz 常数至多为 $L>0$。每次试验返回同端点的一折路线减去两折路线的读数，绝对误差至多为 $\delta>0$。每次误差可在此界内任取。
@@ -614,6 +635,21 @@ $$
 
 下界把中心先验中的可行曲率球装入相距超过 $2\eta$ 的目标，数量至少为 $c(E_0/\eta)^3$。Fano 不等式要求记录提供 $\Omega(\log(1+E_0/\eta))$ 的互信息。相对公平硬币的相对熵至多为 $4\kappa^2$，所以无论如何自适应选择，每次读数的条件互信息都不超过该量。另一方面，前述单球扰动给出的每次相对熵至多为 $C\kappa^2\min\{1,\Gamma^2 L^2 r^{4+2\alpha}\}$。用两种钟的检验将总相对熵下界为 $\Omega(\log(1/\rho))$，代入 $r\asymp(\eta/L)^{1/\alpha}$ 即得第二项。
 
+### 临界线二值读数恢复两种时率需要多少次观测？ {#ou-forward-clock-lorentz-critical-line-budget}
+
+`MODEL / ARGUED` 采用上文的临界线二值模型，反差为已知的 $\kappa$，纵坐标上限为 $\Gamma$，允许失败概率为 $\rho\le1/4$。把经典黎曼猜想作为输入以登记临界线上的正纵坐标。对共同钟率 $z$ 和相对混合率 $w$ 分别要求精度 $\epsilon_z,\epsilon_w$。令 $\beta=k+\alpha$、$h(e)=(e/L)^{1/\beta}$、$t_z=d^2\epsilon_z h(\epsilon_z)$、$t_w=d\epsilon_w h(\epsilon_w)$。在所需尺度均可放入规则坐标区的小误差范围，最优固定二值观测次数为
+$$
+\Theta\!\left(\kappa^{-2}\left[
+\log\!\left(2+\frac{1}{\min(\epsilon_z,\epsilon_w)}\right)
++\max\!\left\{1,\frac{1}{\Gamma^2\min(t_z,t_w)^2}\right\}\log(1/\rho)
+\right]\right).
+$$
+只要求 $w$ 精度 $\epsilon_w$ 时，同一公式使用 $t_w$ 及 $\epsilon_w$。
+
+长比较取归一化误差 $e_V=\min(\epsilon_z,\epsilon_w/d)$，短比较取 $e_u=\min(e_V,\epsilon_w)$，分别在宽度 $h(e_V)$、$h(e_u)$ 的充分小固定倍数下读相位。两段实值报告的先验半宽分别为 $O(d^2h(e_V))$ 和 $O(dh(e_u))$，所需实值精度分别为 $d^2e_Vh(e_V)$ 和 $de_uh(e_u)$ 的量级。两者均至少是 $\min(t_z,t_w)$ 的固定倍数。例如 $e_V=\epsilon_w/d$ 时，长报告的精度为 $d\epsilon_w h(\epsilon_w/d)$，至少为 $t_w$。上节的标量读数方法将每个实报告定位到所需误差，再由反演式恢复 $z,w$。其中 $w$ 对 $z$ 的灵敏度为 $O(d)$。仅求 $w$ 时，若 $d$ 小到校正项低于目标误差，短比较已足够。其余情形用误差 $O(\epsilon_w/d)$ 的辅助长读数，在短比较的同一宽度计算即可。
+
+为得到纵坐标上限给出的下界，分别在 $z$ 或 $w$ 上放置振幅为目标误差固定倍数的光滑扰动。选择相应宽度，任何同端点实比较改变至多为 $O(t_z)$ 或 $O(t_w)$。两个二值概率的单次相对熵至多为 $C\kappa^2\min\{1,(\Gamma t_i)^2\}$。沿自适应记录用相对熵链式法则求和，得到置信度项的下界。定位项用常数剖面在精度更紧的坐标上作等间距打包。每次观测的条件互信息至多为 $C\kappa^2$，由 Fano 不等式得到所需对数项。
+
 ### 未知零点偏置和反差会增加采样量级吗？ {#ou-forward-clock-binary-phase-unknown-contrast}
 
 `ARGUED`。把设置 $i$ 的成功概率改为 $a_i(\gamma)+\kappa_i\sin(\gamma D_i-\phi)$。偏置 $a_i(\gamma)\in[a_-,a_+]$ 可随纵坐标改变，每个设置的反差 $\kappa_i$ 在各纵坐标和参考相位下固定。两者的值均未知，且 $0<\kappa_*\le\kappa_i\le\kappa_{\max}<\min(a_-,1-a_+)$，$1/2\in[a_-,a_+]$。上节的最优采样量级仍成立，其中 $\kappa$ 换成已知下界 $\kappa_*$。
@@ -658,6 +694,18 @@ $$
 两顺序归一化后的共轭乘积，真值为 $e^{i(2\gamma D+b_+-b_-)}$，与理想相位的弦距离至多为 $B$。粗定位的候选分离是固定量级，小的 $B$ 仍保留分离。精化时取 $r\asymp(\eta/L)^{1/\alpha}$、$d_*\asymp r^2\eta$ 与 $G=\min(\Gamma,1/d_*)$。由 $\eta\ge C F_B$，调大 $C$ 可使 $B$ 至多为 $Gd_*$ 的小固定倍数。在粗相位附近解包后，确定性偏置和采样误差各占所需角误差的一小部分，除以 $2\gamma$ 便得到 $d_*$ 级的实数误差。
 
 下界取半径与 $(B/(\Gamma L))^{1/(2+\alpha)}$ 同阶的局部扰动。取小的半径系数，使任何允许设置的两种实数差值满足 $2\gamma|D-D'|\le B$。在基准钟上取零偏置，在扰动钟上为顺序 $j$ 取偏置 $j\gamma(D-D')$。两顺序之间的偏置差满足约束，两个钟对所有参考相位却给出相同概率。它们的目标曲率相差 $F_B$ 级，故增加采样也无法越过此下界。零偏置子模型继续给出可达精度下的采样下界。
+
+### 比较换序后的残余偏置给两种时率留下多大的误差？ {#ou-forward-clock-lorentz-differential-phase}
+
+`MODEL / ARGUED` 设每个路线对和纵坐标的两种顺序具有未知偏置，两偏置的圆周距离至多为充分小的 $B$。沿用上面的 $t_z,t_w$。若 $B$ 不超过 $\min(1,\Gamma\min(t_z,t_w))$ 的充分小固定倍数，前述最优观测次数仍成立，并把反差换为已知下界 $\kappa_*$。将两种实值报告交给换序后的标量读数，所需精度均至少与 $\min(t_z,t_w)$ 同阶。无偏置的常反差情形已给出同阶观测次数下界。
+
+当下列宽度足够小且路线能放入规则区域时，单独估计 $z,w$ 的偏置误差下界分别达到
+$$
+L^{1/(\beta+1)}(B/(\Gamma d^2))^{\beta/(\beta+1)},
+\qquad
+L^{1/(\beta+1)}(B/(\Gamma d))^{\beta/(\beta+1)}.
+$$
+为得到下界，在目标点加入宽度 $r\asymp (B/(\Gamma d^p L))^{1/(\beta+1)}$ 的局部扰动，其中 $p=2$ 用于 $z$，$p=1$ 用于 $w$。取充分小的常数，使任一路线对的实报告都满足 $2\Gamma|D-D'|\le B$。基准模型用零偏置，另一模型在顺序 $j=\pm1$ 下用 $j\gamma(D-D')$ 作为偏置。两种模型在每个参考相位的二值概率完全相同，自适应选路也得到相同的观测分布。两点值的距离是上述相应量级。取这些误差下界的充分大固定倍数即可满足上界所需的偏置条件。
 
 ### 能否在采样前固定全部参考相位？ {#ou-forward-clock-binary-phase-fixed-references}
 

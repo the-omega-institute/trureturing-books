@@ -318,6 +318,27 @@ Let $\delta$ be the normalized turn half-width. The even moments of the directio
 
 To compare the smooth and original designs, subtract the degree-$k$ Taylor polynomial of $w$ within each cell. Both direction contrasts kill its moments, so $dwx$ contributes only the local remainder. Integrate $d^2H_x$ over the modified part. For total width $h$ and maximum cell length $h/m$, the normalized change is $O_k\bigl(\delta[1+(L/d)(h/m)^\beta]\bigr)$. Taking $m=\lceil d^{-1/\beta}\rceil$ allows a relative turn width of order $Lh^\beta$ at the original accuracy.
 
+### Do finite comparisons keep their accuracy with an unknown fixed axis ratio? {#ou-forward-clock-lorentz-fixed-axis-ratio}
+
+`MODEL / ARGUED` Put $\tau=s+t$, $A=z(\tau)(1+\lambda)$, $B=z(\tau)(1-\lambda)$, and $D=dzw$, with unknown constant $|\lambda|\le\lambda_0<1$. Keep the previous range and smoothness assumptions on $z,w$. Use widths $h_z=(\eta/(d^2L))^{1/(\beta+1)}$ and $h_w=(\eta/(dL))^{1/(\beta+1)}$. Three long and two short comparisons attain the same optimal errors $R_z,R_w$ and estimate $\lambda$ to error $O(R_w)$.
+
+At direction ratio $t$ write $q_t=1+\lambda(2t-1)$, $x_t=t(1-t)$ and $U_t=G_t/(dx_t)$. Within each cell compare a straight segment with a gated axis route whose gate $\chi$ has target duty $t$ and matches moments through degree $k$. Both reach the same cell endpoint. Applying the sign weight gives the integral of $G_t$ plus the integral of $(t-\chi)(A-B)$. At total width $h$ and maximum cell width $h/m$, the latter has order at most $Lh(h/m)^\beta$. Use $m=\lceil d^{-2/\beta}\rceil$ in long comparisons and $m=\lceil d^{-1/\beta}\rceil$ in short ones.
+
+Take all three long readings at $t=1/4,1/2,3/4$ with the same width. Let $\ell$ be the second difference and $Q_i=1/U_i$. The identity $wQ_i=q_i+dx_iU_i/(2z)$ gives
+$$
+zw=\frac{\ell(xU)}{2\ell(Q)/d},\qquad
+z=(zw)Q_2-\frac{d\,x_2U_2}{2}.
+$$
+Strict concavity of the direct-minus-broken defect bounds $\ell(Q)/d$ away from zero on the parameter range. The common sign weight preserves the leading cancellation. Write $U_i=w/q_i+dV_i$, with uniformly smooth $V_i$ even as $d$ tends to zero. For signed averages indicated by bars,
+$$
+\frac{1}{\overline U_i}
+=\frac{q_i}{\overline w}
+-d\frac{q_i^2\overline V_i}{\overline w(\overline w+dq_i\overline V_i)} .
+$$
+The second difference kills the first term exactly. Bias from the other averages is $O(Lh_z^\beta)$ after the difference is divided by $d$. Including gate error and observation noise gives $O(Lh_z^\beta+\eta/(d^2h_z))$ error in $z$.
+
+The two short readings at the outer directions give $U_1,U_3$ to error $O(R_w)$. Solve $w-\lambda(2t_i-1)U_i=U_i+dx_iU_i^2/(2z)$ for $w,\lambda$. The coefficients of $\lambda$ have opposite signs and magnitudes bounded below. Error in $z$ enters with an $O(d)$ factor, leaving error $O(R_w+dR_z)=O(R_w)$ in both. The subclass $\lambda=0$ gives the same lower bounds for $z,w$.
+
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` Use the [right-join routes on the regular section of the minimal arc body](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock). Let the forward clock integrate the one-form $\omega=A\,dx+B\,d\varphi$, and let $K=B_x-A_\varphi$ have Lipschitz constant at most $L>0$ in coordinate distance. Each trial returns the reading on a one-join route minus the reading on a two-join route with the same endpoints, to absolute error at most $\delta>0$. The error may take any value within this bound on each trial.
@@ -614,6 +635,21 @@ Draw the reference phase uniformly as well. The mean squared difference between 
 
 For the lower bound, pack the feasible curvature ball in the centered prior with targets separated by more than $2\eta$. There are at least $c(E_0/\eta)^3$ targets. Fano's inequality requires $\Omega(\log(1+E_0/\eta))$ mutual information. The relative entropy to a fair coin is at most $4\kappa^2$, which bounds the conditional mutual information per shot for every adaptive setting. Separately, the preceding single-ball perturbation gives relative entropy per shot at most $C\kappa^2\min\{1,\Gamma^2 L^2 r^{4+2\alpha}\}$. Testing the two clocks requires total relative entropy $\Omega(\log(1/\rho))$. Substituting $r\asymp(\eta/L)^{1/\alpha}$ gives the second term.
 
+### How many critical-line binary shots recover both rates? {#ou-forward-clock-lorentz-critical-line-budget}
+
+`MODEL / ARGUED` Use the critical-line binary model above with known contrast $\kappa$, ordinate cap $\Gamma$, and failure probability $\rho\le1/4$. Take the classical Riemann hypothesis as input for registering positive critical-line ordinates. Require accuracies $\epsilon_z,\epsilon_w$ for the common rate $z$ and the relative mixed rate $w$. Write $\beta=k+\alpha$, $h(e)=(e/L)^{1/\beta}$, $t_z=d^2\epsilon_z h(\epsilon_z)$ and $t_w=d\epsilon_w h(\epsilon_w)$. In the small-error regime where the required widths fit in the regular chart, the optimal fixed shot count is
+$$
+\Theta\!\left(\kappa^{-2}\left[
+\log\!\left(2+\frac{1}{\min(\epsilon_z,\epsilon_w)}\right)
++\max\!\left\{1,\frac{1}{\Gamma^2\min(t_z,t_w)^2}\right\}\log(1/\rho)
+\right]\right).
+$$
+For $w$ alone the formula uses $t_w$ and $\epsilon_w$.
+
+Use normalized tolerance $e_V=\min(\epsilon_z,\epsilon_w/d)$ for the long comparison and $e_u=\min(e_V,\epsilon_w)$ for the short one. Take their widths to be small fixed multiples of $h(e_V)$ and $h(e_u)$. The two real reports have prior radii $O(d^2h(e_V))$ and $O(dh(e_u))$. Their required real precisions have orders $d^2 e_Vh(e_V)$ and $d e_u h(e_u)$. Both are at least a fixed multiple of $\min(t_z,t_w)$. For example, $e_V=\epsilon_w/d$ gives long-report precision $d\epsilon_w h(\epsilon_w/d)$, at least $t_w$. Apply the scalar readout above at each required precision and invert for $z,w$, using the $O(d)$ sensitivity of $w$ to $z$. For $w$ alone the short comparison suffices when $d$ makes the correction smaller than the target tolerance. Otherwise an auxiliary long comparison to estimate $z$ at accuracy $O(\epsilon_w/d)$ can use the same aperture as the short one.
+
+For the cap lower bound put a smooth bump in either $z$ or $w$ with amplitude a fixed multiple of its target accuracy and the corresponding width. Every same-endpoint real comparison changes by at most $O(t_z)$ or $O(t_w)$. The per-shot relative entropy between the two binary laws is at most $C\kappa^2\min\{1,(\Gamma t_i)^2\}$. The relative entropy chain rule along an adaptive transcript gives the confidence term. For the localization term, pack constant profiles at separated values of the more accurately measured coordinate. Each shot contributes at most $C\kappa^2$ in conditional mutual information, so Fano's inequality gives the logarithmic lower bound.
+
 ### Do unknown offsets and contrasts change the shot order? {#ou-forward-clock-binary-phase-unknown-contrast}
 
 `ARGUED`. Let setting $i$ have success probability $a_i(\gamma)+\kappa_i\sin(\gamma D_i-\phi)$. The offset $a_i(\gamma)\in[a_-,a_+]$ may depend on the ordinate. Each setting's contrast $\kappa_i$ is fixed across ordinates and reference phases. Both are unknown, with $0<\kappa_*\le\kappa_i\le\kappa_{\max}<\min(a_-,1-a_+)$ and $1/2\in[a_-,a_+]$. The preceding optimal shot order holds with the known lower bound $\kappa_*$ in place of $\kappa$.
@@ -658,6 +694,18 @@ For target error $\eta$ at least a sufficiently large fixed multiple of $F_B$, t
 The normalized conjugate product has true value $e^{i(2\gamma D+b_+-b_-)}$, within chordal distance $B$ of the ideal phase. A small fixed $B$ preserves the coarse separation. For refinement take $r\asymp(\eta/L)^{1/\alpha}$, $d_*\asymp r^2\eta$ and $G=\min(\Gamma,1/d_*)$. The inequality $\eta\ge CF_B$ makes $B$ a small fixed multiple of $Gd_*$ when $C$ is large enough. After unwrapping around the coarse phase, the deterministic bias and shot error each use only part of the allowed angle error. Dividing by $2\gamma$ gives real error of order $d_*$.
 
 For the lower bound, take a local perturbation of radius comparable to $(B/(\Gamma L))^{1/(2+\alpha)}$. A small radius factor ensures $2\gamma|D-D'|\le B$ for all permitted comparisons. Use zero bias in the baseline and bias $j\gamma(D-D')$ in order $j$ for the perturbed clock. The pair of ordered biases meets the mismatch bound. The clocks give identical probabilities at every reference while their target curvatures differ by order $F_B$. The zero-bias submodel supplies the shot lower bound at attainable accuracies.
+
+### What error does residual order bias leave in the two rates? {#ou-forward-clock-lorentz-differential-phase}
+
+`MODEL / ARGUED` Suppose the two order biases for each route pair and ordinate have circular distance at most a sufficiently small $B$. Use $t_z,t_w$ from the preceding rate estimates. If $B$ is at most a small fixed multiple of $\min(1,\Gamma\min(t_z,t_w))$, the same optimal shot order holds with the known contrast floor $\kappa_*$ in place of $\kappa$. Apply the scalar two-order readout to each report, whose real tolerance is at least of order $\min(t_z,t_w)$. The unbiased constant-contrast subclass gives the matching shot lower bound.
+
+When the widths below are sufficiently small and the routes fit in the regular chart, the respective bias floors for estimating $z,w$ have orders
+$$
+L^{1/(\beta+1)}(B/(\Gamma d^2))^{\beta/(\beta+1)},
+\qquad
+L^{1/(\beta+1)}(B/(\Gamma d))^{\beta/(\beta+1)}.
+$$
+For a lower bound put a local perturbation at the target with width $r\asymp (B/(\Gamma d^p L))^{1/(\beta+1)}$, with $p=2$ for $z$ and $p=1$ for $w$. Choose its prefactor so every route pair satisfies $2\Gamma|D-D'|\le B$. Give the baseline zero bias and the alternative bias $j\gamma(D-D')$ in order $j=\pm1$. Both models have identical binary probabilities at every reference, so adaptive choices also have the same observation law. The two point values are separated by the corresponding error order. A sufficiently large fixed multiple of each floor meets the bias condition for the upper bound.
 
 ### Can every reference phase be fixed before sampling? {#ou-forward-clock-binary-phase-fixed-references}
 
