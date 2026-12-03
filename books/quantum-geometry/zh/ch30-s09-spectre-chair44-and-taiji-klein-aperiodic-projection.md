@@ -493,7 +493,15 @@ $$
 \end{aligned}
 $$
 
-下方实验室汇集接缝、代换、超椅组装和螺壳示意；接下来[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)先在八分之一球原胞上合拢贝里路径积分、观察者分级注意力反重力与本源“自指 $\theta^*$”时间引力，随后[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)继续讨论[素数圆弧路径积分](ch34-s28-riemann-path-integral-and-prime-arcs.md)与[赤道腰环和黎曼谱](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)。
+**用接触窗比较目标高度上下的零点（MODEL 算例）。** 将 §30.9.3 的七把无修饰外椅沿两个水平坐标各向外移 $1/8$ 个单位，固定中心椅的竖直转轴。扫角全程要求椅体内部互不相交，且中心椅的标记底面与东北凹口的底面保持正面积接触。给等长且端点对齐的单转、双转路线配同一装置，将终态自旋分别转换为半幅 $h_1=\arctan(144/745)$、$h_2=\arctan(65/756)$ 的单调扫角。避碰半幅 $\beta$ 满足 $\cos\beta+\sin\beta=9/8$，且 $h_2<\beta<\min(h_1,2h_2)$。单转的扫角放不进任何避碰区间。双转可在标记底面对准东北凹口的区间内通过，所读接触窗的半宽为 $\beta-h_2$。
+
+在校准过的有向角度坐标上，用双转扫角把五个窗的短弧中点编程为 $\phi+4\gamma\log p+s_p$，其中 $p\in\{2,3,5,7,11\}$，$s_p$ 为固定偏移。保留 $3,5,7$ 三个标签，把 $2,11$ 合成保留重数的无序对。可信诊断给出共同疑点集 $\{2,5\}$ 或 $\{5,11\}$。每个候选高度独立拟合原点 $\phi$，容许疑点集中一路任意报数，其余各路的中点误差独立受限。若两种高度能生成同一份报告，就称它们相容。
+
+令 $D_*=\pi/(2\log(22/9))$，$\delta=4D_*\log(22/21)$，每路误差上限取 $e_*=\delta/4\approx0.0817543$ 弧度。以零点 $\gamma$ 为锚，令 $q=\gamma-\gamma'-D_*$。比较的是严格低于和严格高于 $\gamma-D_*$ 的最近正零点。两种解释的健康中点各可移动 $e_*$，消去共同原点后，各对残差必须落在同一条长 $4e_*$ 的圆弧上。两路健康的具名残差在小 $q$ 时相距 $\delta-4q\log(7/3)$。上方零点有 $q<0$，超出弧长。下方零点有 $q>0$，相容时须交换两个匿名值。以 $u=4\gamma\log(2/11)+4D_*\log(11/3)+s_2-s_{11}$ 为交换相位，允许的相位弧随 $q$ 趋零收敛到 $[-\delta,\delta]$。
+
+临界线定理与 Littlewood 的零点计数余项保证两个严格邻点都逼近目标。[冻结的截面 Landau 界](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope)给出交换相位在圆上的渐近均匀分布。因此按重数统计不超过截点的正零点，选下方邻点的相容比例趋于 $\delta/\pi\approx10.4093\%$。选上方邻点时，每个足够高的锚点均不相容。[接触窗、交换相位与严格邻点的推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366246857)
+
+下方实验室汇集接缝、代换、超椅组装和螺壳示意。接下来[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)先在八分之一球原胞上合拢贝里路径积分、观察者分级注意力反重力与本源“自指 $\theta^*$”时间引力，随后[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)继续讨论[素数圆弧路径积分](ch34-s28-riemann-path-integral-and-prime-arcs.md)与[赤道腰环和黎曼谱](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" height="620"}
 **Spectre、Chair44 与太极克莱因展开模型实验室（`spectre-chair44-taiji-klein-sandbox`）。** HTML 版的五张实验卡分别调节弧高缩放系数 $\sigma\in[0,1]$、`Mystic` 代换层级 $L\in\{0,1,2,3\}$、`Chair44` 骨架组装进度 $\lambda\in[0,1]$、克莱因瓶喉环相位 $\theta\in[0^\circ,720^\circ]$ 和维数 $d\in\{2,3,4\}$。单卡嵌图提供舞台和播放、调节控件。打开完整实验室即可查看曲线图与依据栏，在组装卡切换同手性与镜像缺陷画法，在喉环卡切换有限螺壳与同高方格。PDF 和 EPUB 的单卡图为预设状态的静态图，下方完整实验室使用封面缩略图。
