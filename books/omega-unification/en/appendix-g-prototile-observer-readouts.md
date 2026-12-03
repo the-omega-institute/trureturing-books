@@ -59,3 +59,48 @@ $$
 $$
 
 For a coordinate-basis pure state, all purity above the floor $1/8$ resides in $Z$. For a Walsh-basis pure state it resides in $H$. The same $8+56$ positions can therefore have different attenuation rates once the observer specifies the two bases.
+
+## Shared phases across address factors
+
+<a id="mirror-arc-qomega-minimal-phase-ports"></a>
+
+**How many address factors must an observer read to distinguish a common phase from independent draws?** `MODEL / ARGUED / CERT` Take one trial of the [paired-zero preparation](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-common-zero-phase) with prior probability $1/2$ for each protocol. One factor has identical reduced states. For two factors write $t=cR$, $v_x=(1+M_2)/2-M_1^2$ and $v_y=(1-M_2)/2$. These last two quantities are the variances of $\cos\phi$ and $\sin\phi$. The shared-minus-independent state difference is
+
+$$
+\Delta_2=\tfrac{t^2}{4}(v_x X\otimes X+v_yY\otimes Y).
+$$
+
+Its four Bell-basis eigenvalues are all signed combinations $t^2(\pm v_x\pm v_y)/4$. The optimal binary decision selects the positive spectral subspace of $\Delta_2$, giving success $1/2+t^2\max(v_x,v_y)/4$. With calibrated azimuth, measure the Pauli sign on each factor along the larger-variance axis and keep the single parity bit. This attains the optimum. Two factors suffice whenever $t\ne0$ and $M_1^2<1$. A single rank-one port also detects the difference: the unconditional click probability for $(|01\rangle+|10\rangle)/\sqrt2$ differs by $t^2(1-M_1^2)/4$ between protocols.
+
+For an observer without an external azimuth reference, require effects invariant under simultaneous rotations about $z$. The three-factor difference has weight-one and weight-two diagonal blocks of size three. Both have zero diagonal and constant off-diagonal entries $ab^2(1-M_1^2)$ and $db^2(1-M_1^2)$ respectively, with $a=(1+c^2)/2$, $d=1-a$ and $b=t/2$. In the distinguishable regime, each block has just one positive eigendirection, the equal superposition, and two eigenvalues equal to the negative of its off-diagonal entry. The fully symmetric-subspace test attains the sharp reference-free success $1/2+t^2(1-M_1^2)/4$. The two-factor reference-free optimum is $1/2+t^2(1-M_1^2)/8$. For $\nu=1/2$, base $2$, and the first $100\,000$ positive ordinates and their conjugates, the calibrated pair succeeds with probability about $0.52998957$, the reference-free pair with $0.52870172$, and the reference-free triple with $0.55740343$. These are single-preparation success probabilities for the stated priors and instrument access. [Finite coefficients and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394390313)
+
+<a id="mirror-arc-qomega-third-harmonic-prime"></a>
+
+**At the same base, can three observers together detect a prime power absent from a single local reading?** `MODEL / ARGUED / CERT` In the [three-factor shared-phase preparation](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-common-zero-phase), fix a prime $p$ and put $x=p^{1/3}$. One factor gives the transverse reading $cR M_1$. Since $x$ is not an integer prime power, the height-normalized local reading tends to zero. Jointly measure the Hermitian observable $G=|000\rangle\langle111|+|111\rangle\langle000|$, with nonzero eigenvalues $\pm1$. The identity $X+iY=2|0\rangle\langle1|$ gives $G=\operatorname{Re}[(X+iY)^{\otimes3}]/4$, where $\operatorname{Re} T=(T+T^\dagger)/2$. Under a common draw, the product of the transverse amplitudes carries phase $3\phi$, giving $\langle G\rangle=(cR)^3 M_3/4$. Independent draws give $(cR)^3M_1^3/4$.
+
+Now $x^3=p$, so the fixed-base Landau formula gives $(N/Y)\langle G\rangle\to-(cR)^3\log p/(8\pi\sqrt p)$ for the shared preparation. For the same normalization the independent reading tends to zero. With $\nu=1/2$ and $p=2$, a $128$-bit ball computation on the first $100\,000$ positive ordinates and their conjugates gives a shared reading between $-0.00161514$ and $-0.00161512$, and an independent reading between $1.47\cdot10^{-16}$ and $1.49\cdot10^{-16}$ (input radius $3\cdot10^{-9}$ per ordinate). The operator $G$ reads one conjugate pair among the $56$ ordered off-diagonal positions of the $8\times8$ matrix. The phase preparation and the joint measurement specify the arithmetic harmonic being detected.
+
+<a id="mirror-arc-qomega-fifty-six-phase-sectors"></a>
+
+**Which of the $64=8+56$ matrix positions store the common phase record?** `MODEL / ARGUED` In the [three-factor preparation](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-common-zero-phase), index rows and columns by three-bit strings $u,v$ and let $|u|$ count the ones. Each conditional one-factor state has diagonal entries $a=(1+c^2)/2$, $d=(1-c^2)/2$ and off-diagonal magnitude $b=cR/2$. A common phase gives the matrix entry the factor $e^{i(|u|-|v|)\phi}$. Read the coefficients of $(1+t)^3(1+t^{-1})^3$ and remove the eight diagonal entries. The $56$ ordered off-diagonal positions then have the following harmonic orders $k=|u|-|v|$:
+
+$$
+\begin{array}{c|rrrrrrr}
+k&-3&-2&-1&0&1&2&3\\
+\text{positions}&1&6&15&12&15&6&1 .
+\end{array}
+$$
+
+Averaging a common draw multiplies each entry by $M_{|k|}$ with $M_0=1$. Independent draws give the factor $M_1^{d_H(u,v)}$, where $d_H$ counts the bits that differ. Therefore at a fixed base, widening the zero window preserves exactly the $12$ neutral off-diagonal positions connecting different addresses of the same weight in the common-phase protocol, for $0<c,R<1$. Six have value $ab^2$ and six have value $db^2$. Every independently averaged off-diagonal entry tends to zero. The six surviving conjugate pairs give the purity difference $6b^4(a^2+d^2)=3(1+c^4)c^4R^4/16$. For example, moving the excitation from $001$ to $010$ preserves the coherence between those two addresses under a common azimuth. This split follows from the specified phase action. A gravitational interpretation would require a separate dynamical relation.
+
+<a id="mirror-arc-qomega-three-factor-phase-reference"></a>
+
+**How much does an azimuth reference improve the three-factor decision?** `MODEL / ARGUED / CERT` Use the equal priors and single preparation of the [minimal-port experiment](#mirror-arc-qomega-minimal-phase-ports). Put $m=M_1,\ u=M_2-m^2,\ v=M_3-m^3,\ w=1-m^2$ and $\alpha=ab^2w,\ \delta=db^2w,\ g=b^3mw,\ l=\sqrt3\,ab^2u,\ r=\sqrt3\,db^2u,\ j=b^3v$. Form the normalized equal superposition of the addresses of each weight, ordered from zero to three. On this symmetric subspace the shared-minus-independent state difference is
+
+$$
+S=\begin{pmatrix}0&0&l&j\\0&2\alpha&g&r\\l&g&2\delta&0\\j&r&0&0\end{pmatrix}.
+$$
+
+Index the weight-one addresses by the occupied bit and the weight-two addresses by the missing bit. On their zero-sum subspaces the difference gives two copies of $\bigl(\begin{smallmatrix}-\alpha&g\\g&-\delta\end{smallmatrix}\bigr)$, negative semidefinite since $ad\ge b^2m^2$. The calibrated optimum is $1/2+\operatorname{Tr}(S_+)/2$. Its increase over the invariant symmetric-subspace measurement is $\operatorname{Tr}(S_-)/2$, where $S_-$ is the magnitude of the negative part. For $0<c,R<1,\ w>0$ the gain vanishes exactly when $u=v=0$. A zero diagonal entry of a positive semidefinite matrix forces its whole row to vanish, and at $u=v=0$ the remaining middle block is positive definite.
+
+Put the endpoint rows first and write the matrix as $\bigl(\begin{smallmatrix}E&T\\T^\top&H\end{smallmatrix}\bigr)$. Here $E$ has zero diagonal and off-diagonal $j$, and $H$ is the positive middle block. Set $D=TH^{-1}T^\top$. The negative eigendirection of $E$ gives a lower bound. Subtracting $E-D$ on the endpoint block leaves a positive semidefinite matrix and gives an upper bound. The reference gain lies between $|j|/2$ and $(|j|+\operatorname{Tr}D)/2$. For a fixed prime $p$, take $x=p^{1/3}$. Landau's formula gives $u=o(Y/N)$ and $Nv/Y\to-\log p/(2\pi\sqrt p)$, while $D=O(u^2)$. Multiplying the success-probability gain by $N/Y$ therefore gives the limit $b^3\log p/(4\pi\sqrt p)$. For $\nu=1/2$ and the first $100\,000$ positive ordinates, the gain lies in $(0.0004037831,0.0004037833)$ at base $2^{1/3}$ and in $(0.0005862267,0.0005862269)$ at base $13^{1/3}$. [Matrix entries, intervals and input table](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394465865)
