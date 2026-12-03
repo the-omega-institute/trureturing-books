@@ -103,15 +103,12 @@ For $h=(1+2i+3j+4k)/\sqrt{30}$ one has $2\cos(2\theta)=-28/15$. If $\theta/\pi$ 
 ## D.5.7 Which integer hubs can only approach unit contrast? {#mirror-integer-hub-height}
 
 [Which integer hubs can only approach unit contrast?](ch03-s04-norm-thirty-ray-contrast.md#hub-integer-hub-height).
-
 ## D.5.8 What does it cost to distinguish mirrors on a shrinking arc? {#mirror-shrinking-arc-cost}
 
 [What does it cost to distinguish mirrors on a shrinking arc?](ch03-s04-norm-thirty-ray-contrast.md#hub-shrinking-arc-cost).
-
 ## D.5.9 Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity? {#mirror-finite-unit-contrast}
 
 [Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity?](ch03-s04-norm-thirty-ray-contrast.md#hub-finite-unit-contrast).
-
 ## D.5.10 How much contrast survives a paired-zero readout of a perfect geometric test? {#mirror-ou-ray-rh-binary-transport}
 
 `MODEL` Let the ordered spinor comparison first generate a classical bit $X$, with click probabilities $P_+,P_-$ on the mirrors. Use the same gain $g>0$ to convert this bit to a clock lag $gX$, then independently draw a signed ordinate $\Gamma$ from the full centered Poisson spectrum. Let the probe click, $Y=1$, with probability $(1-\cos(gX\Gamma))/2$. Observing only this probe gives
@@ -143,7 +140,6 @@ M_B\sim\frac{\log(1/\alpha)}{64g^2 V_B}\,p^6 .
 $$
 
 If the powered test above is run first, using $O(\log p)$ ternary operations with reusable preparations, then $\Delta\to1$ and the full-band click probability tends to $(1-F_\eta(g))/2>0$. A uniformly bounded number of independent readings suffices as $p$ grows. The same holds for a bounded spectrum satisfying $F_B(g)<1$. This calculation assumes an instrument with the stated gain and prediction-dependent bias. It counts independent readings. Elapsed time also depends on preparation, calibration, and the duration of each reading.
-
 ### Can a coarse scale retain a height threshold? {#ou-gate-spread-rounded-grid}
 
 `MODEL / ARGUED` To recover an individual height from a ray reading, sample a positive zeta zero ordinate uniformly among occurrences, counting multiplicity, in the six-prime Gaussian ray experiment. Write $U=\gamma/n$ at integer cutoff $n$, and measure the bin $\lfloor(S_b(\gamma)-D_n)/h_n\rfloor$. At cutoff $n$ the risk is the minimum expected squared error for predicting $U$ given the bin. The predictor knows the cutoff, the multiplicity-weighted catalogue, the width and the applicable offset law, and also observes the realized offset in the experiments that record it. The width $h_n$ tends to zero and $nh_n$ tends to infinity. With known origin $D_n=0$, the least possible limiting mean-square risk for recovering $U$, over such grids, is $1/12-24025/829952$. The largest is $1/12$. Both occur with $h_n\sim1/(5\sqrt n)$. [Gaussian spread and six-prime word frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-gate-selected-projective-spread)
@@ -266,6 +262,10 @@ D^2=2(r^2+s^2)-2\left|r^2+s^2 z_1\overline{z_2}\right|.
 $$
 
 In the squared distance, the cross term is the real part of the inner product times a free phase, so it can attain the magnitude of the inner product. For fixed $r^2+s^2$, the squared magnitude equals $(r^2+s^2)^2-r^2s^2|z_1-z_2|^2$. The unique optimal balance is therefore $r=s$. In units with $r^2+s^2=2$, this gives $D=2/\sqrt{1105}$. At the optimal balance, identification for every admissible offset and error is guaranteed exactly when $\eta<1/\sqrt{1105}$. At equality the midpoint of a closest pair fits both routes. With the reference turned off, $r=0$, the two data circles coincide.
+
+- <a id="mirror-arc-octant-fixed-clock-elliptic-density"></a> [At the first rational clock coincidence, are there only two fringe probabilities?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-fixed-clock-elliptic-density)
+- <a id="mirror-arc-octant-clock-inert-height"></a> [Which rational preparations can the total angular length alone exclude?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-clock-inert-height)
+- <a id="mirror-arc-octant-rational-clock-farey-density"></a> [Rational octant preparation can approximate every clock setting. How frequent are exact hits when denominators are counted?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-rational-clock-farey-density)
 
 <a id="mirror-s-arc-rational-clock-split"></a>
 
