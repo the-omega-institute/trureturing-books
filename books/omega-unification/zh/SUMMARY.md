@@ -137,6 +137,7 @@
     - [实际测地线的直角接合与等钟](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [有理等时腰圆路径的亏格一族](appendix-a-waist-genus-one.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
+    - [由正交路径复合读数标定时间](appendix-a-observed-clock-composition.md)
     - [三维钟的子午截面与正交路径读数](appendix-a-meridian-clock-tomography.md)
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
     - [G.12.1 腰面自旋的素数壳标定与原生门读数](appendix-g-waist-spin-calibration.md)
