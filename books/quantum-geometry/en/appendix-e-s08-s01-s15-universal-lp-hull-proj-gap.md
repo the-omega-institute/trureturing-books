@@ -269,8 +269,29 @@ Consequently the bound from hull transfer is at least $4\rho_N$, and the bound f
 | $15$ to $22$ | $16$ | $15/4$ | $15$ | $A_{22}=969969/262144$ |
 
 In every row both methods give a bound larger than $\lambda(\ell_1^d)$. By $\lambda(\ell_p^d)\le d^{1-1/p}A_d$ and continuity, the same holds on a short stretch to the right of $p=1$. The remaining parameters therefore need a reconstruction estimate that does more than choose a center for a single cloud.
+
+**Hand derivation.** At $p=1$ the gap itself may be absent, because the reconstruction constant can be bounded directly from both sides. Let $\kappa_d$ be the infimum of the numbers $C$ with the following property: on every finite chordal graph, every admissible gain with values in $\ell_1^d$ has a potential whose residual on every directed edge is at most $C$.
+
+First the upper bound. Through the sign embedding $i_d$, an admissible $\ell_1^d$-valued gain becomes an $\ell_\infty(\Sigma_d)$-valued gain, and each of its coordinates is a real-valued gain with triangle defect at most $1$. The insertion argument of the previous remark gives $R_1=1$ in dimension one, so each coordinate has a potential with residual at most $1$; together they form $u_\infty:V\to\ell_\infty(\Sigma_d)$. Take $u=T\circ u_\infty$, where $T$ is the averaging operator of E.8.1.15.3 with $Ti_d=\operatorname{id}$ and $\|Tf\|_1\le A_d\|f\|_\infty$. Then $R_u(x,y)=T\bigl(i_dg(x,y)+u_\infty(x)-u_\infty(y)\bigr)$ has norm at most $A_d$, that is, $\kappa_d\le A_d=\lambda(\ell_1^d)$.
+
+Now the lower bound. Let $E$ be a real normed space and $k\ge2$. Take $c_0,\dots,c_{k-1}\in E$ with $\sum_ac_a=0$ and pairwise distances at most $1$, and take $\varphi_0,\dots,\varphi_{k-1}\in E^*$ with $\|\varphi_a\|\le1$ and $\sum_a\varphi_a=0$; indices are read modulo $k$. On $P_n^k$ choose the gain as in the proof of [@thm-appe-chordal-banach-limit-two]: for $i<j$, put $g(i,j)=2c_j$ when $j-i=k$ and $g(i,j)=-\sum_{i<a<j}c_a$ when $j-i<k$. The defect computation there uses only $\sum_ac_a=0$, so the defect of an increasing triangle is still $c_j$ or $c_j-c_\ell$; by $\|c_j\|\le\tfrac1k\sum_b\|c_j-c_b\|$ both have norm at most $1$. For an arbitrary potential let $M$ be the largest norm of an edge residual. When $k\le v<n$, the residual of the long edge minus the sum of the residuals of the $k$ adjacent edges equals $2c_v$. Apply $\varphi_v$ and sum over $v$: on complete windows $\sum\varphi=0$, each end leaves $k-1$ truncated windows, and a window containing $m$ functionals has norm at most $\min(m,k-m)$. When $k$ divides $n$ this gives
+
+$$
+2\,\frac{n-k}{k}\sum_{a}\varphi_a(c_a)\le\Bigl(n-k+\frac{k^2}{2}\Bigr)M .
+$$
+
+Now take the rows $h_a$ of the Hadamard matrix of order $N$ above and put $k=N$, $c_a=h_a/N$ and $\varphi_a=h_a$. All pairwise $\ell_1$ distances equal $1$, every column sums to zero, $\varphi_a$ has $\ell_\infty$ norm $1$, and $\varphi_a(c_a)=(N-1)/N$. Letting $n\to\infty$ gives $\kappa_d\ge2(N-1)/N$ for $d\ge N-1$. For $N=4$ and $n=104$ the same construction gives the lower bound $75/53$, which is verified in Lean; see [@thm-appe-chordal-exact-l1-path104].
+
+| $d$ | $N$ | Lower bound for $\kappa_d$ | Upper bound $A_d$ for $\kappa_d$ |
+|---|---|---|---|
+| $3,4$ | $4$ | $3/2$ | $A_3=A_4=3/2$ |
+| $5,6$ | $4$ | $3/2$ | $A_5=A_6=15/8$ |
+| $7$ to $14$ | $8$ | $7/4$ | $A_7=35/16$ to $A_{14}=3003/1024$ |
+| $15$ to $22$ | $16$ | $15/8$ | $A_{15}=6435/2048$ to $A_{22}=969969/262144$ |
+
+Hence $\kappa_3=\kappa_4=3/2=\lambda(\ell_1^d)$: in these two dimensions there is no strict gap at $p=1$. For $5\le d\le22$, $\kappa_d$ lies in the interval of the table, and a gap at $p=1$ exists exactly when $\kappa_d<A_d$.
 :::
 
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
-For $5\le d\le22$ and $1\le p\le2$, which sharper reconstruction bounds can establish a strict gap at parameters still uncovered by the hull bounds, the Euclidean comparison and the direct insertion above?
+For $5\le d\le22$ and $1\le p\le2$, at the parameters still uncovered by the hull bounds, the Euclidean comparison and the direct insertion above, is there a reconstruction bound strictly below $\lambda(\ell_p^d)$? If so, which sharper estimate can establish it?
 :::
