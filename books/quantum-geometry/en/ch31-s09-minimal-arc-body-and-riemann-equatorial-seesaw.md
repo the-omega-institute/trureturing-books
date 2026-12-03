@@ -65,6 +65,14 @@ $$
 
 The phase $q(t)$ runs through the unit circle with $1$ removed. Given $E(u,t)=(u,w)$, take $q=w/h(u)$ and recover the height from $t=\operatorname{Im}(1/(1-q))$. Transporting each zero through this chart preserves its multiplicity. The reflection $u+it\mapsto1-u+it$ keeps $q$ and takes the axial position to $1-u$. Classical RH thus places the transported points on the equator $u=1/2$, where the normalized azimuth $q$ equals the Cayley image of the zero. An off-axis point can also be recovered from $(u,w)$. Retaining only $q$ discards $u$.
 
+**Height ambiguity after phase normalization (hand derivation).** For a strip input $s=1/2+\delta+i\gamma$, where $|\delta|\le1/2$ and $\gamma>1$, the normalized value of $z=(s-1)/s$ has the phase of $\gamma^2-1/4+\delta^2+i\gamma$. Let $\gamma'>0$ be the unique solution of
+
+$$
+\gamma'-\frac1{4\gamma'}=\gamma-\frac1{4\gamma}+\frac{\delta^2}{\gamma}.
+$$
+
+The left side is strictly increasing from minus infinity to infinity. The equality of reciprocal phase slopes shows that $z/|z|=q(\gamma')$ exactly, with $\gamma'-\gamma=\delta^2/(\gamma+1/(4\gamma'))$. Thus the normalized reading admits an equatorial explanation at a shifted continuous height. The two signs of $\delta$ give the same normalized reading at each fixed height. If $\gamma$ is known independently, write $\theta_\delta(\gamma)=\arctan\!\bigl(\gamma/(\gamma^2-1/4+\delta^2)\bigr)$. The arctangent subtraction formula gives the phase decrease $\theta_0(\gamma)-\theta_\delta(\gamma)=\delta^2/\gamma^3+O(\delta^2/\gamma^5)$. The unnormalized squared modulus above changes at first order in $\delta$. For a half-angle rotor driven by the normalized phase, equality of phase gives equality of the entire terminal angular distribution for every gate depth. Using a zero catalogue constrains the admissible heights in addition to the phase equation. [Exact phase fibers and gate calibration](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287810793)
+
 **Fourth-weighted Cayley moments and the two-point criterion (hand derivation).** The height phase $q(t)$ lies on the unit circle by construction. To test radial deviation, retain the Cayley value $z_\rho=1-1/\rho$ of each actual zero. Sum all nontrivial zeros with multiplicity to form the fourth-weighted moments
 $$
 m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.
@@ -215,6 +223,22 @@ $$
 $$
 
 Let $\eta_n$ be the least uniform lag-error budget that permits a real symmetric Toeplitz perturbation to make the block singular or indefinite. Its operator norm is at most $n\eta$, hence $\eta_n\ge\mu_n/n$. For the upper bound use $e_k=-\eta(-1)^k$, which changes the quadratic form of the same trial polynomial by exactly $-\eta|P(-1)|^2$. Dividing the unperturbed quadratic form by $|P(-1)|^2$ and using the earlier tail bound gives the same logarithmic upper estimate as for $\mu_n$. Consequently $\log\eta_n=-2n\log n+2n\log\log n+O(n)$. The lower bound uses the band-limited Montgomery pair correlation formula above.
+
+### Noise confined to the final Cayley lag {#sec-ch31-9-cayley-final-lag}
+
+`ARGUED` Under the same classical RH input, let $T_n=(m_{j-k})_{0\le j,k<n}$, with $n\ge2$. Suppose the first $n-1$ lags are exact and only the final real lag may change by $\delta$. Set $A=(T_n^{-1})_{00}=(T_n^{-1})_{n-1,n-1}$ and $B=(T_n^{-1})_{0,n-1}$. The two inverse diagonal entries agree because reversal commutes with $T_n$. Its inverse is positive definite, so $A>|B|$.
+
+The corner update is $\delta(e_0e_{n-1}^{\mathsf T}+e_{n-1}e_0^{\mathsf T})$. Congruence by $T_n^{-1/2}$ takes the unperturbed block to the identity. The update with unit coefficient has eigenvalues $A+B$ and $B-A$ on $T_n^{-1/2}(e_0+e_{n-1})$ and $T_n^{-1/2}(e_0-e_{n-1})$, respectively. It is zero on their orthogonal complement. Thus strict positive definiteness holds exactly for
+$$
+-\frac1{A+B}<\delta<\frac1{A-B}.
+$$
+Either endpoint gives one zero eigenvalue. Their kernels in the original coordinates are respectively reversal-even and reversal-odd, spanned by $T_n^{-1}(e_0+e_{n-1})$ and $T_n^{-1}(e_0-e_{n-1})$. The least absolute error that can destroy positive definiteness is $b_n=(A+|B|)^{-1}$.
+
+The unit corner update has operator norm one, giving $b_n\ge\mu_n$. For the reverse bound, the monic trial polynomial in the preceding subsection has constant and leading coefficients of absolute value one. A corner update of proper sign therefore reduces its quadratic form by $2|\delta|$. If $Q(P)$ is the unperturbed quadratic form, this gives $b_n\le Q(P)/2$. Every root is on the unit circle, so $|P(-1)|^2\le4^{n-1}$. Applying the earlier bound to $Q(P)/|P(-1)|^2$ now gives
+$$
+\log b_n=-2n\log n+2n\log\log n+O(n).
+$$
+Thus the same first two logarithmic terms govern the error budget even when all preceding lags are exact. The statement concerns an error in the reported final lag.
 
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
