@@ -111,7 +111,11 @@ $$
 
 这一方案的偏移误差界必须依赖 $\mu$。把两个偏移固定在零和 $10^{-10}$。对每个 $0<\mu\le1/64$，都有两张严格正的概率表，三个边缘均匀且相同，最高率格的质量在两表中都等于 $\mu$。55 个模型均值差均至多为固定偏移差的 $128\mu$ 倍。最高率格质量为零时，两个早期均值均为零，其余条件可通过保持边缘的扰动来匹配。把两表分别与同一均匀表混合，最高率格质量升至 $\mu$，读数之差只来自共同的均匀分量。 [小质量反例](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.small_top_mass_delay_ambiguity) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/Blueprint/D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.md)
 
-这些界适用于给定命令下模型总体均值的确定性误差。有限试验的抽样分析和其他命令方案的保证仍待研究。
+**最高率格为空时的稳定恢复。** 把 64 个钟率 $s_i$ 从大到小排列，记 $t_i=\log 2/s_i$ 和 $b=10^{-10}$。在每个率的跃迁之后安排两个命令 $t_i+2b$ 和 $t_i+3b$。当 $|\Delta|\le b$，两个实际时刻都在 $t_i+b$ 与 $t_i+4b$ 之间。各率可写成分母为 19456、分子互异的分数，且钟率至多为一，所以相邻跃迁至少相隔 $\log 2/19456>4b$。这两个命令恰好激活截至第 $i$ 个率的各格。最低钟率大于 $0.74$，因此最晚的实际时刻也小于 $1<\log 3$。
+
+记 $A_j^\pm=p_j e^{\pm s_j\Delta}$。拆开双曲正弦后，第 $i$ 个率处的两个读数是这些振幅的线性组合。扣除前面各率的振幅后，留下的两个方程的行列式与 $e^{s_i b}-e^{-s_i b}>0$ 成正比。这个固定分块三角矩阵的逆控制所有振幅误差。任一概率表中总有一格满足 $p_j\ge1/64$。在这一格，利用指数函数在允许偏移区间内斜率有正的下界，由正负两项振幅得到统一的偏移误差界。控制偏移后，由正指数振幅约束每格的质量误差。
+
+对这 128 个命令，存在只依赖钟率和 $b$ 的有限常数 $C$。若两张候选概率表的偏移绝对值都不超过 $b$，且两者在每个命令下的均值都相差至多 $\eta$，则 $|\Delta-\Delta'|$ 和 $\max_j|p_j-p'_j|$ 都不超过 $C\eta$。两表的边缘可以不同，任意格都可以为零。数学上的估计还允许两表含负数，只需第一张表的各项之和为一。这里仍读取同一制备中扣除校准背景的总体均值，三段共用的零点纵标与完整的钟率三元组独立。均匀稳定所需的最少命令数，以及估计均值所需的试验次数，仍待确定。 [联合稳定性](lean:D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability.three_clock_uniform_stability) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/5248a0acf8a75fe41db19b14917971dac22f1322/Blueprint/D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability.md)
 
 <a id="jump-native-clock-crossing-bound"></a>
 
