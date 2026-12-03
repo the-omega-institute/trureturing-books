@@ -491,6 +491,42 @@ Use the preceding random-ordinate design and fixed grid for coarse localization.
 
 For one isolated setting with nonempty interior ranges of offsets and contrasts, exact probabilities at two distinct references generically leave local phase ambiguity. The two readings provide two independent linear equations in $(a,\kappa\cos\theta,\kappa\sin\theta)$. Their kernel projects nontrivially to the last two coordinates. For a generic phase, a small change along that kernel changes the argument. Three distinct references provide independent equations because three distinct points on the unit circle cannot be collinear.
 
+### How many fixed zero ordinates suffice for coarse phase localization? {#ou-forward-clock-fixed-ordinate-library}
+
+`ARGUED`. Let $S$ be the enclosure half-width for a real comparison and $G$ the acquisition scale. Under the same short-enclosure and zero-counting assumptions, choose $m=O(\log(2+GS))$ fixed ordinates $\gamma_j\in[G/2,G]$, with repetitions allowed, such that
+$$
+\frac1m\sum_{j=1}^m [1-\cos(2\gamma_j d)]\ge c
+\qquad (c_b/G\le |d|\le 2S)
+$$
+for a fixed $c>0$. A uniform constant separation over this range also requires logarithmic size as $GS$ grows.
+
+Take a grid of positive displacements with spacing at most $c_0/(16G)$ and $N=O(1+GS)$ nodes, where $c_0$ is the expected separation bound for the bounded-gap sampler. Put $X_\ell(\gamma)=1-\cos(2\gamma d_\ell)$ at grid point $d_\ell$ and set $a=\lambda=c_0/2$. Hoeffding's lemma gives $e^{\lambda a}\mathbb E e^{-\lambda X_\ell}\le e^{-c_0^2/8}$. Take $m=\lceil8\log(4N)/c_0^2\rceil$. After choosing $i$ ordinates use the potential
+$$
+P_i=\sum_{\ell=1}^{N}
+ e^{\lambda(ma-\sum_{j\le i}X_\ell(\gamma_j))}
+ \left(\mathbb E e^{-\lambda X_\ell}\right)^{m-i}.
+$$
+Initially $P_0\le1/4$. Averaging the next choice gives $\mathbb E[P_{i+1}]=P_i$, so some candidate avoids an increase. Even if every candidate score is accurate only to $1/(16m)$, choosing the smallest estimated score gives $P_m\le3/8$. Every grid average then exceeds $a$. The displacement Lipschitz bound $2G$ retains a uniform margin between nodes. With cached exponential terms and powers, a list of $Z$ candidate ordinates and their sampler weights requires $O(mNZ)$ scalar operations and elementary-function evaluations.
+
+For the lower bound, place points in $[0,S]$ at spacing $c_b/G$ and put their phase vectors on the $m$-dimensional torus. Split each circle into a fixed number $Q$ of arcs narrow enough that two phases in the same arc have cosine deficit below the certificate's separation constant. At most one point occupies each product box. Hence $Q^m\ge\lfloor SG/c_b\rfloor+1$.
+
+For acquisition, take independent shots over complete cycles of the fixed list and use the normalized two-order products. Hoeffding's inequality applies to the independent block scores at different fixed ordinates. Rounding the block count up to complete cycles adds at most $m$ blocks, preserving the additive confidence term. With the preplanned refinement batch, the whole setting schedule is deterministic and retains the optimal shot order.
+
+### How much differential phase bias makes every pair of clocks confusable? {#ou-forward-clock-order-bias-threshold}
+
+`MODEL / ARGUED`. Let the ordered phase biases vary across routes and ordinates, with circular distance at most $B$. The threshold is exactly $B=\pi/2$. For $B\ge\pi/2$, admissible biases can give any pair of clocks identical complete observation laws. For fixed $B<\pi/2$, sufficiently high ordinates permit any prescribed small curvature error. At fixed $0<B<\pi/2$, the error floor at cap $\Gamma$ is of order $L^{2/(2+\alpha)}\Gamma^{-\alpha/(2+\alpha)}$, with constants that can depend on $B$.
+
+The normalized conjugate product has phase in a closed arc of radius $B$ centered at $2\gamma D$. If the arcs for $D,D'$ intersect, use any common phase $w$ and give the two orders shared phases $w,0$. Their required bias differences are $w-2\gamma D$ and $w-2\gamma D'$, so identical offsets and contrasts give identical binary probabilities. Any two centers have circular distance at most $\pi$. At $B=\pi/2$ the closed arcs already always intersect. Choose the overlap independently for each setting to match all adaptive records.
+
+For $B<\pi/2$, put $\tau=(\pi-2B)/8$. Use three comparisons at scale $r\asymp(\eta/L)^{1/\alpha}$, with required real accuracy $d_*\asymp r^2\eta$. Set $G=C_1/d_*$ for a large fixed $C_1$ and require $\Gamma\ge G$. Draw $u$ uniformly from $[G/2,3G/4]$ and round upward to an available ordinate. For every displacement $d_*\le|d|\le2S$, the angle $2ud$ covers a real interval of length at least $C_1/2$. A fixed positive fraction of this interval lies within $\tau$ of an odd multiple of $\pi$. Rounding to the ordinate changes the angle by at most $4HS$, which is at most $\tau$ at sufficiently small scales. Thus with fixed positive probability the two candidate phases are separated by at least $\pi-2\tau=2B+6\tau$.
+
+At each ordinate use both orders and the three fixed references to read the conjugate product. With $O_B(\kappa_*^{-2})$ shots per reference, the probability of angular sampling error above $\tau/2$ is a small fraction of the separation probability. Use a real grid of spacing at most $\tau/(4G)$. A candidate's score is the fraction of products within circular distance $B+\tau$ of its ideal phase. The nearest candidate scores on every block with small sampling error. A candidate at distance at least $d_*$ fails to score when separation and small sampling error occur together. Its expected score is lower by a fixed positive constant. Hoeffding's inequality and the union bound over grid points and the three settings give the optimal shot order
+$$
+\Theta_B\!\left(\kappa_*^{-2}
+  [\log(1+E_0/\eta)+\log(1/\rho)]\right).
+$$
+The error $\eta$ is at least a sufficiently large fixed multiple of the displayed floor, ensuring $\Gamma\ge G$. The shot lower bound uses the calibrated submodel. The preceding local perturbation gives the cap-dependent floor for fixed positive $B$.
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
