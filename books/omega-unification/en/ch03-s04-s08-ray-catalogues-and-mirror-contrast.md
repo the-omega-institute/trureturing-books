@@ -917,6 +917,18 @@ $$
 
 The identity $H\cos(a-b)=z^2$ follows by multiplying the sum- and difference-angle cosine formulas with the appropriate sign. Expanding the squared distance gives $D(t)^2=2[H^2\sin^2d+z^2\sin^2(t-C)]/\sin^2a$, strictly increasing with the distance from the center on the middle segment. For a synchronized snapshot with Euclidean position error at most $\eta$, the candidate error balls are disjoint exactly when $D(t)>2\eta$. Fix an off-median interior floor direction with $0<x/\sqrt{1-z^2}<y/\sqrt{1-z^2}$ and let $z\downarrow0$. Then $d$ has a nonzero limit and $H$ is of order $z^2$. The optimal snapshot has chord separation of order $z$, while the halfway snapshot has separation of order $z^2$.
 
+<a id="mirror-arc-rational-isochrone-phase-reference"></a>
+
+**How much readout amplitude should the reference receive when the phase origin is unknown?** `MODEL` Use the [isochronous pivots of denominators $3$ and $147$](#mirror-arc-first-rational-same-duration-pair). Choose the common loop orientation so that both fringe phases $\Omega_1,\Omega_2$ are positive. Take quadratures of a reference loop of known zero geometric phase and of the route to be identified, using the same phase origin. Subtract the DC terms and represent the cosine and sine readings in each pair by one complex number. For calibrated reference and target amplitudes $r,s>0$, the joint noiseless data are $e^{i\beta}(r,s e^{i\Omega_j})$. The unknown offset $\beta$ is shared within a reference–target observation. Bound the measurement error by $\eta$ in the Euclidean norm on $\mathbb C^2$.
+
+`ARGUED` Put $z_j=e^{i\Omega_j}$. Substituting the half-angle tangents $1/7,31/311$ in $z=(1-t^2+2it)/(1+t^2)$ gives $|z_1-z_2|=94/1105$ and $\cos((\Omega_1-\Omega_2)/2)=1104/1105$. Each candidate permits every $\beta$. The shortest distance $D$ between their two data orbits satisfies
+
+$$
+D^2=2(r^2+s^2)-2\left|r^2+s^2 z_1\overline{z_2}\right|.
+$$
+
+In the squared distance, the cross term is the real part of the inner product times a free phase, so it can attain the magnitude of the inner product. For fixed $r^2+s^2$, the squared magnitude equals $(r^2+s^2)^2-r^2s^2|z_1-z_2|^2$. The unique optimal balance is therefore $r=s$. In units with $r^2+s^2=2$, this gives $D=2/\sqrt{1105}$. At the optimal balance, identification for every admissible offset and error is guaranteed exactly when $\eta<1/\sqrt{1105}$. At equality the midpoint of a closest pair fits both routes. With the reference turned off, $r=0$, the two data circles coincide.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
