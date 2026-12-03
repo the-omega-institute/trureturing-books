@@ -52,6 +52,35 @@ If $S\ne0$, take $h=S/|S|$. The mean Rayleigh quotient on $h^\perp$ gives $\lamb
 
 Write $d_\phi(x,y)=\min_{|\alpha|=1}\|x-\alpha y\|_2$. At common norm $r>0$ one has $\|xx^*-yy^*\|_{\mathrm F}^2=(r^2+|x^*y|)d_\phi(x,y)^2$. Align the phases of the projected vectors and subtract the outer products to get $\|P_j(xx^*-yy^*)P_j\|_{\mathrm F}\le 2r\,d_\phi(P_jx,P_jy)$. The truncated inverse amplifies Euclidean amplitude error by at most $1/\beta$, and reversal of the control is isometric. Thus the weighted joint raw amplitude distance is at least $\beta\sqrt{\lambda/2}\,d_\phi(x,y)/2$. For three orthogonal axes, two fits within $\varepsilon$ of the same record differ up to phase by at most $4\sqrt2\varepsilon/\beta$. The positive bound proves that three orthogonal settings suffice at known norm. The forward readings have Lipschitz constant at most $\sqrt m\|B\|$ for any nonnegative weights. This guarantee requires calibrated two-dimensional unitaries within each charge and a phase reference across charges within each reading.
 
+### Unit-preparation pole offsets near a blind point {#ou-shell-unit-near-blind-pole}
+
+Fix the known clock angles, common deficit and three-site erasure mask. Calibrate the pole amplitude gain to one and use a shared phase reference across sites and charges. The healthy preparation $y$ and faulty preparation $x$ both have norm one. Each ordinary-station record has a joint complex Euclidean error in a closed ball of radius $\varepsilon$, and the pole has only the added fault amplitude $f$. Set $w=(y-x)/2$. The two explanations can produce the same record exactly when $2pw=f$, $\|Bw\|\le\varepsilon$ and $\|w\|\le1$. Conversely, take $x=m-w,y=m+w$ with $m$ real-orthogonal to $w$ and $\|m\|^2=1-\|w\|^2$, and take ordinary errors $Bw$ for the faulty state and $-Bw$ for the healthy state (use identical unit states when $w=0$). By compactness, convexity and invariance under common complex phase rotations, the offsets that can be hidden form a closed disk of radius $r=2\max_{\|w\|\le1,\ \|Bw\|\le\varepsilon}|pw|$ (hand derivation).
+
+Let $v$ be a weakest unit right singular vector of $B$, with singular value $\sigma>0$, and suppose all other singular values are at least $\beta>\sigma$. Write $g=|pv|>0$, $D=B|_{v^\perp}$ and $k=\|pD^+\|$, where $D^+$ is the truncated inverse taking values in $v^\perp$. Decompose $w=av+u$ with $u\perp v$, aligning the phases of the two pole contributions. Their ordinary readouts are orthogonal, so $\sigma^2|a|^2+\|Du\|^2\le\varepsilon^2$. Relaxing the input budget to $|a|\le1$ and using $|pu|\le k\|Du\|$ gives
+
+$$
+\begin{aligned}
+U&=2\max_{0\le a\le\min(1,\varepsilon/\sigma)}
+[g a+k\sqrt{\varepsilon^2-\sigma^2a^2}],\\
+\varepsilon_c&=\sigma\sqrt{g^2+\sigma^2k^2}/g,\\
+U&=\begin{cases}
+2\varepsilon\sqrt{g^2/\sigma^2+k^2},&\varepsilon\le\varepsilon_c,\\
+2g+2k\sqrt{\varepsilon^2-\sigma^2},&\varepsilon\ge\varepsilon_c .
+\end{cases}
+\end{aligned}
+$$
+
+The first branch attains the Cauchy-Schwarz bound. In the second branch the unit norm clips $a$ to one. Use the corresponding maximizing $a$ and allocate the remaining ordinary-station budget in the unit image direction along $(pD^+)^*$. This gives $u$ with $|pu|=k\sqrt{\varepsilon^2-\sigma^2a^2}$ and $\|u\|\le\varepsilon/\beta$. If $k=0$, take $u=0$. Dividing the entire trial input by $\sqrt{1+(\varepsilon/\beta)^2}$ enforces the unit budget. Thus
+
+$$
+\frac{U}{\sqrt{1+(\varepsilon/\beta)^2}}\le r\le U,\qquad
+0\le U-r\le \frac{U\varepsilon^2}{2\beta^2}.
+$$
+
+When $\varepsilon\le\sigma$, the ordinary-station budget already implies the unit-ball bound, so $r=U$. At an exact rank-fourteen blind point $\sigma=0$, set $U=2g+2k\varepsilon$. The same scaling argument applies, giving $r=2g$ at zero noise. Also $r\le2\|p\|$ always. With a fixed positive lower bound on $\beta$, suppose that $g\to g_0>0$, that $k$ is bounded, and that $\sigma,\varepsilon\to0$ near a simple blind point with $\varepsilon/\sigma\to t$ (including $t=+\infty$). Then $r\to2g_0\min(1,t)$. For fixed $t>1$ and $\varepsilon=t\sigma$, the expansion is $r=2g+2k\sigma\sqrt{t^2-1}+O(\sigma^2)$, with $g,k$ evaluated at the current background. The unit preparation thus clips the inverse-distance divergence of the unrestricted-amplitude inversion under this measurement contract.
+
+A positive-definite quadratic form provides an independent check. Set $H=B^*B$ and $z_\lambda=(I+\lambda H)^{-1}p^*$. For $\lambda\ge0$, $r^2\le4(1+\lambda\varepsilon^2)pz_\lambda$. If $\|Bz_\lambda\|/\|z_\lambda\|=\varepsilon$, then $w=z_\lambda/\|z_\lambda\|$ attains equality. This uses the block Schur minimum with positive internal block $I+\lambda H$, followed by the hand derivation of the unit-ball and ordinary-station budgets. For a rational two-mode example take $B=\operatorname{diag}(1/10,2)$, $p=(3,6)$, $w=(399,40)/401$ and $\varepsilon^2=799201/16080100$. The noise ellipse intersects the unit circle at this point. Parameterizing by the magnitude of the second coordinate, the objective on the unit circle increases to the intersection from the left, and the objective on the noise ellipse decreases to the right. The sharp value is therefore $2pw=2874/401$. Opposite unit states with opposite ordinary-station errors give a common report. The unrestricted-amplitude threshold is about $13.443$, whereas the explicit unit-state bounds are about $7.1512$ and $7.1956$. The two modes illustrate a weak line which still responds yet cannot absorb arbitrary offsets. Actual clock hits at specified angles, unit-state preparation and the coherent reference require separate physical evidence. [Block Schur complement minimum](lean:D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least)
+
 ### Pole offsets with unit preparations {#ou-shell-unit-pole-offset}
 
 **Hand derivation.** Fix an ordinary-station blind point of rank fourteen in one of the two Chapter 7 boxes. The clock angles, deficit and coherent phase reference are known, the pole gain is one, and the healthy and faulty preparations both have unit norm. Each explanation allows ordinary-station error of Euclidean norm at most $\varepsilon$. A fault adds a complex amplitude $f$ at the pole, where there is no additional error. Let $d$ be the healthy input minus the faulty input. The records can coincide exactly when $pd=f$, $\|Bd\|\le 2\varepsilon$, and $\|d\|\le2$. The first norm condition allows ordinary errors equal to opposite halves of the readout difference. For the second, add a common real-orthogonal midpoint to $\pm d/2$ so that both inputs are unit vectors. The feasible differences form a compact convex set invariant under a common phase rotation. The offsets that can be hidden therefore fill a closed disk of radius $r(\varepsilon)=\max\{|pd|:\|d\|\le2,\ \|Bd\|\le2\varepsilon\}$.

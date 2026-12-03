@@ -92,6 +92,39 @@ The negative branch can fit two readings exactly even if their shifts approach e
 
 For the [periodic $4^4$ lattice in Chapter 10](ch10-regge-gravity-and-spin2.md), the negative-tail estimate gives $m\le18683$. Thus the shifts $1,2,3$ suffice to distinguish the sign locally in the one-rate model. The exact exponent depends on which lattice odd moment is the first to be nonzero. [Hand derivation and integral check for a fifth-order shape law](https://github.com/the-omega-institute/trureturing-books/issues/1785#issuecomment-7240131710)
 
+## Three-shift sign discrimination with an unknown volume zero {#ou-regge-additive-zero-three-mean-shifts}
+
+**Hand derivation with a rational certificate (`ARGUED / CERT`).** Set the radial power to $k=1920$. Both branches share the pre-tilt preparation. The shape takes values $T=-1,2$ with probabilities $2/3,1/3$, and each value has a single compensated rate $x_1,x_2\in[15/8,5]$, respectively. Take $\beta_\pm=\pm h$, $0<h\le10^{-3}$, and $d=(x_2-x_1)/h^2\in[0,1/2]$. The bare rates are $x_i+h^2$. Under either sign hypothesis the instrument reports $m_\pm(b)+c_\pm$, with one fixed offset across all its shifts. Put $D(b)=m_-(b)-m_+(b)$. The minimum sup-norm distance between the two sets of reports is $\inf_c\|D+c\mathbf1\|_\infty=(\max D-\min D)/2$. Any two fixed shifts with $b\ge-7/4$ admit an exact match. At the three shifts $(-7/4,0,17/16)$ the distance is strictly greater than $9700h^5$.
+
+Set $t=b+x_1$, $s=t^{-5/2}$, $w=h\sqrt{k/t}$, $u=w^2$, and $\delta=1/2-d$. Let $Y\sim\operatorname{Gamma}(k,1)$, $R=Y/k$, and $g_n=\mathbb E R^{n/2}$. After substituting $Y=tv$, the partition functions are $\Gamma(k)t^{-k}Q(\pm w)$, where $Q(w)=\mathbb E[2e^{-w\sqrt R-w^2R}/3+e^{2w\sqrt R-(1+d)w^2R}/3]$. With $\ell_n=[w^n]\log Q(w)$, the means follow from $-\partial_b\log Z$, giving
+$$
+D=h^3k^{3/2}sB(u),\qquad B(u)=-\sum_{n\ge3,\ n\ {\rm odd}}n\ell_n u^{(n-3)/2}.
+$$
+Multiplying the series gives $B(0)=-2g_3\delta$ and
+$$
+P=B'(0)=5g_5(1/18+5\delta/9-\delta^2/3)-(10/9)dg_3\delta .
+$$
+Since $g_5=(1+3/(2k))g_3\ge g_3\ge1$ and $g_5\le g_6<2$, we have $5g_5/18\le P<5/2$.
+
+The following rational comparisons cover the full window $0\le u\le U=192/12500$. Write $p_n(d)=[w^n](2e^{-w-w^2}+e^{2w-(1+d)w^2})/3$ in powers of $z=2d$ with coefficients $c_{nj}$, and let $N_n=\lfloor n/2\rfloor$. Set $A_0=A_1=0$ and, for $2\le n\le18$, set
+$$
+A_n=\left(\prod_{j=0}^{(n+(n\bmod2))/2-1}(1+j/k)\right)
+\max_{0\le i\le N_n}\left|\sum_{j=0}^i c_{nj}\binom{i}{j}/\binom{N_n}{j}\right|.
+$$
+This bounds $|[w^n]Q|$, using the next even moment to bound each odd moment. On $|w|\le1$, the inequality $2\sqrt R\le1+R$ gives $|Q(w)|\le e(1-5/(2k))^{-k}<81$. The rational comparison $\sum_{n=2}^{18}A_n2^{-n}+81\,2^{-18}<1/8$ gives $|Q-1|<1/8$ on $|w|\le1/2$, hence $|\ell_n|\le2^n/7$. For the low orders use $L_0=0$ and $L_n=A_n+\sum_{j=1}^{n-1}(j/n)L_jA_{n-j}$, the coefficient recurrence of $-\log(1-\sum A_nw^n)$. For $B'+(2/7)uB''-P$, the terms of odd order $7\le n\le17$ are bounded by $n(n-3)(n+2)L_nU^{(n-5)/2}/14$. Starting at order nineteen use $2^n/7$ in place of $L_n$. Successive odd tail bounds have ratio less than $1/10$. The finite sum plus $10/9$ times the first tail bound is less than $2/25$, approximately $0.078276495$. This budget also bounds $|B'-P|$, since the extra derivative increases the absolute coefficient bounds. Thus $0<B'<3$ and $B'+(2/7)uB''\ge89/450$.
+
+For two shifts use $F(s)=sB(kh^2s^{2/5})$. Fix $x_1=7/2$ and vary $d$ from $0$ to $1/2$. At $d=0$, we have $F'=B+(2/5)uB'\le-1+(7/5)3U<0$. At $d=1/2$, the identities $B(0)=0$ and $B'>0$ give $F'>0$. The difference of the two readings varies continuously with $d$ and changes sign. At the resulting equality of the two $D$ values, one offset difference makes both reports agree.
+
+At the three shifts in increasing order, $s_1>s_2>s_3$. Set $\alpha=(s_2-s_3)/(s_1-s_3)$ and define the linear reading $\mathcal L y=\alpha y_1-y_2+(1-\alpha)y_3$. It removes $\mathbf1$ and $(s_i)$ and has sup-norm operator norm exactly $2$. Put $p=7/5$ and $J(x_1)=\mathcal L(s_i^p)>0$. Differentiation gives
+$$
+F''(s)=kh^2 p(p-1)s^{p-2}[B'(u)+(2/7)uB''(u)] .
+$$
+Thus $F-(89/450)kh^2s^p$ is convex, so the chord gap gives $\mathcal LD\ge(89/450)k^{5/2}h^5J(x_1)$.
+
+The chord gap is smallest at $x_1=5$. Write $J$ as $(s_1-s_2)(s_2-s_3)$ times the second divided difference of $s^p$. That divided difference is the integral of $p(p-1)(\sum_i\omega_i s_i)^{p-2}$ over the standard two-dimensional simplex. As $x_1$ increases, each $s_i'=-(5/2)s_i^p$, so the logarithmic derivative of the integrand is at most $(3/2)s_1^{p-1}$. The logarithmic derivative of $s_1-s_2$ is at most $-(5/2)s_1^{p-1}$ because $(s_1^p-s_2^p)/(s_1-s_2)\ge s_1^{p-1}$. The other spacing also decreases. At $x_1=5$, enclosing the three square roots $\sqrt{b_i+5}$ and $\sqrt k$ in rational intervals of width $10^{-15}$ gives $(89/900)k^{5/2}J(5)>9700$. With absolute error below $4850h^5$ per reading, a single observation cannot fit both signs.
+
+For this layout the worst-case separation divided by $h^5$ tends to $P_0J(5)/2\approx13681.417836$ as $h\downarrow0$, with $P_0=(5/18)\Gamma(k+5/2)/\Gamma(k)$. The coefficient bounds give $B'+(2/7)uB''\ge5g_5/18-O(h^2)$, yielding the lower limit. Take $x_1=5-h^2/2$ and $d=1/2-\theta h^2$, where $\theta=P_0(s_1^p-s_3^p)/(2[\Gamma(k+3/2)/\Gamma(k)](s_1-s_3))>0$ and the $s_i$ on the right are evaluated at $x_1=5$. The limiting outer values of $D_i/h^5$ then coincide and differ from the middle value by $P_0J(5)$. This attains the lower limit. Both signs share one preparation. Radial homogeneity supplies $k=1920$, while the two shape probabilities and the conditional rates enter as model inputs.
+
 ## Two fixed volume means near the rate threshold {#ou-regge-two-fixed-means}
 
 **Hand derivation (**`ARGUED`**).** Use the preparation with one rate per shape from [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear). Set $k=1$ and assign masses $2/3,1/3$ to $(T,x)=(-1,x_1),(2,x_2)$, respectively. The branches share this pre-tilt joint law. Their couplings are $\pm h$ and the bare rates are $x_i+h^2$, with $x_i\in[15/8,5]$ and $0<h\le10^{-3}$. Set $d=(x_2-x_1)/h^2\in[0,1/2]$, $\delta=1/2-d$, $t=b+x_1$, and $z=h/\sqrt t$. The change of variable $y=tv$ in the partition integral gives $t Z_\pm(b)=Q(\pm z)$, where

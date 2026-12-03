@@ -52,6 +52,35 @@ $$
 
 记 $d_\phi(x,y)=\min_{|\alpha|=1}\|x-\alpha y\|_2$。同范数 $r>0$ 的外积差满足 $\|xx^*-yy^*\|_{\mathrm F}^2=(r^2+|x^*y|)d_\phi(x,y)^2$。对齐投影向量的相位再拆外积，有 $\|P_j(xx^*-yy^*)P_j\|_{\mathrm F}\le 2r\,d_\phi(P_jx,P_jy)$。截断逆把振幅欧氏误差放大至多 $1/\beta$，逆控制为等距，故加权联合原读数距离至少为 $\beta\sqrt{\lambda/2}\,d_\phi(x,y)/2$。正交三轴下，若两组拟合各距同一记录至多 $\varepsilon$，其相位类距离至多 $4\sqrt2\varepsilon/\beta$。正交三轴的正下界也证明已知范数时三次足够。任意非负配权下，正向读数的 Lipschitz 常数至多为 $\sqrt m\|B\|$。这一误差保证要求标定各荷的二维酉控制与同次读数的跨荷相位。
 
+### 近盲角的单位制备极点偏差 {#ou-shell-unit-near-blind-pole}
+
+固定已知钟角、共同亏额和三缺站布局，校准极点振幅增益至一，并使用共同的站间与跨荷相位参考。健康制备 $y$ 与故障制备 $x$ 的范数均为一，普通站的联合复欧氏误差各限于半径 $\varepsilon$ 的闭球，极点处只有故障所加的复振幅 $f$。写 $w=(y-x)/2$，两种解释可产生同一报告恰当 $2pw=f$、$\|Bw\|\le\varepsilon$ 且 $\|w\|\le1$。反向构造可取 $x=m-w,y=m+w$，其中 $m$ 与 $w$ 实正交且 $\|m\|^2=1-\|w\|^2$，故障和健康普通站误差分别取 $Bw$ 和 $-Bw$（$w=0$ 时取相同单位态）。由紧性、凸性和共同复转相不变性，可隐藏的 $f$ 构成闭圆盘，半径为 $r=2\max_{\|w\|\le1,\ \|Bw\|\le\varepsilon}|pw|$（手工推导）。
+
+设 $B$ 的最弱单位右奇异向量为 $v$，其奇异值为 $\sigma>0$，其余奇异值至少为 $\beta>\sigma$。记 $g=|pv|>0$，$D=B|_{v^\perp}$，$k=\|pD^+\|$，其中 $D^+$ 是取值于 $v^\perp$ 的截断逆。分解 $w=av+u$，$u\perp v$，取相位使两极点分量同向。两项普通读出正交，故 $\sigma^2|a|^2+\|Du\|^2\le\varepsilon^2$。放松输入预算为 $|a|\le1$，并用 $|pu|\le k\|Du\|$，得
+
+$$
+\begin{aligned}
+U&=2\max_{0\le a\le\min(1,\varepsilon/\sigma)}
+[g a+k\sqrt{\varepsilon^2-\sigma^2a^2}],\\
+\varepsilon_c&=\sigma\sqrt{g^2+\sigma^2k^2}/g,\\
+U&=\begin{cases}
+2\varepsilon\sqrt{g^2/\sigma^2+k^2},&\varepsilon\le\varepsilon_c,\\
+2g+2k\sqrt{\varepsilon^2-\sigma^2},&\varepsilon\ge\varepsilon_c .
+\end{cases}
+\end{aligned}
+$$
+
+第一支由柯西—施瓦茨达到，第二支是 $a$ 被单位范数裁切至一的情形。取对应极值 $a$，沿 $(pD^+)^*$ 的单位像方向分配剩余普通站预算，得到 $u$ 使 $|pu|=k\sqrt{\varepsilon^2-\sigma^2a^2}$，且 $\|u\|\le\varepsilon/\beta$。若 $k=0$ 直接取 $u=0$。将试输入整体除以 $\sqrt{1+(\varepsilon/\beta)^2}$ 即符合单位预算。因此
+
+$$
+\frac{U}{\sqrt{1+(\varepsilon/\beta)^2}}\le r\le U,\qquad
+0\le U-r\le \frac{U\varepsilon^2}{2\beta^2}.
+$$
+
+当 $\varepsilon\le\sigma$ 时，普通站预算已经蕴含单位球预算，故 $r=U$。在秩十四的精确盲点 $\sigma=0$，取 $U=2g+2k\varepsilon$，同一缩放证明仍成立，零噪声时 $r=2g$。始终另有 $r\le2\|p\|$。固定 $\beta$ 的正下界，趋向简单盲点时若 $g\to g_0>0$、$k$ 有界，且 $\sigma,\varepsilon\to0$、$\varepsilon/\sigma\to t$（允许 $t=+\infty$），则 $r\to2g_0\min(1,t)$。固定 $t>1$ 且 $\varepsilon=t\sigma$ 时，$r=2g+2k\sigma\sqrt{t^2-1}+O(\sigma^2)$，这里 $g,k$ 取当下背景。单位制备正是原自由振幅反演的倒数发散在此合同下被截断的原因。
+
+可用正定二次型复核。令 $H=B^*B$，$z_\lambda=(I+\lambda H)^{-1}p^*$。对 $\lambda\ge0$，$r^2\le4(1+\lambda\varepsilon^2)pz_\lambda$。若 $\|Bz_\lambda\|/\|z_\lambda\|=\varepsilon$，取 $w=z_\lambda/\|z_\lambda\|$ 达到等号。这是分块舒尔极小值中内部正块取 $I+\lambda H$ 的应用，再加单位球与普通站预算的手工推导。举一个有理两模算例，取 $B=\operatorname{diag}(1/10,2)$、$p=(3,6)$、$w=(399,40)/401$，$\varepsilon^2=799201/16080100$。噪声椭圆和单位圆在此相交。以第二坐标模为变量，代入两个圆的边界，交点左侧单位圆上的目标递增，右侧噪声椭圆上的目标递减，故锐值为 $2pw=2874/401$。相反单位态及相反普通误差可给出共同报告。自由振幅读出给出的门槛约为 $13.443$，而单位态的显式上下界约为 $7.1512$ 和 $7.1956$。两模说明近盲线仍然响应却不足以吸收任意偏差。真实钟是否命中指定角、单位态制备与相干参考是否可实现，仍须独立检验。[分块舒尔补极小值](lean:D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least)
+
 ### 单位制备时的极点偏差 {#ou-shell-unit-pole-offset}
 
 **手工推导。** 固定第七章双盒中的一个普通站秩十四盲点。保持钟角、亏额和相干相位参考已知，取单位极点增益，并令健康与故障制备的范数都为一。健康与故障解释的普通站欧氏误差各至多为 $\varepsilon$。极点故障叠加复振幅 $f$，极点读数没有额外误差。令 $d$ 为健康输入减去故障输入。两份记录可以相同，当且仅当 $pd=f$、$\|Bd\|\le 2\varepsilon$、$\|d\|\le2$。前一个范数约束可由相反的半差误差达到。对后一个约束，在 $\pm d/2$ 上加入相同的实正交中点，使两个输入均为单位向量。因为约束集紧、凸且可共同转相，可隐藏的 $f$ 恰填满半径为 $r(\varepsilon)=\max\{|pd|:\|d\|\le2,\ \|Bd\|\le2\varepsilon\}$ 的闭圆盘。

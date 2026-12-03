@@ -82,6 +82,30 @@ $$
 
 这里按整数素数拍给截面端点等权。固定原生双侧门的模 $3$ 特征读数采用素数幂与 $\Lambda(p^k)=\log p$ 权重，并由经典 RH 与狄利克雷 GRH [@thm-ou-ch03-imported-rh] 控制显式公式中相应的零点项。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)给出该读数的推导。[原始算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
+### 怎样用两个实测胞标签选出一个狄利克雷特征？ {#ou-chair-two-label-gram-characters}
+
+`MODEL` 在嵌套的 Chair44 正角超砖上保留根的有向原点和赤道标架。壳位 $n$ 取下角坐标为 $(1,1,n)$ 的单位胞。从 $n=0$ 起编号，只收奇数壳。在标签 $21,78,83$ 上分别设置非负有理增益 $u,t,v$，记为 $f(n)$，偶数处取零。在原整数壳上读取标签，将尺度 $n$ 和 $1/n$ 分别送入同一 Gram 枢轴 $[1:1:r]$。把两个读数 $w(r)=2/(r^2+2)$ 相加并扣除极限背景 $1$。[单位胞配准](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md#one-chair44-label-reads-the-identity-class-for-four-dirichlet-functions) · [增益设定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7373188271) · [喉道配对设定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7372960360)
+
+`CERT` 对这条配准列，替代表的四个粗状态在读入较高位后仍落在这四个状态内。逐一读入最低三位，四种起态都给出同一个八周期词 $(27,21,22,83,27,78,77,83)$。[四态表的输入](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md#period-from-the-original-substitution) · [最低三位的精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.py#L17-L31)
+
+`ARGUED` 通分得配对权 $h(n)=w(n)+w(1/n)-1=3n^2/((n^2+2)(2n^2+1))=3/(2n^2)+O(n^{-4})$。[配对权恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7372960360)
+
+`ARGUED` 按余类 $1,3,5,7$ 排列，增益为 $(u,v,t,v)$。以模八主特征 $\chi_0$ 及 $\chi_{-4},\chi_8,\chi_{-8}$ 在奇数上的符号行作正交投影，系数依次为 $(u+2v+t,u-2v+t,u-t,u-t)/4$。各特征在偶数处取零。记首项为 $c_0$，令
+
+$$
+E_f(x)=\sum_{n>x}\Lambda(n)f(n)h(n)-\frac{3c_0}{2x}.
+$$
+
+对满足 $u\ge t$、$u+t\ge2v$ 的固定非零增益设置，两条界 $E_f(x)\ge-Cx^{-3/2}\log^2(2x)$ 与 $E_f(x)\le Cx^{-3/2}\log^2(2x)$ 各自等价于所有正系数所对应的本原 $L$ 函数的临界线条件。每条界要求存在 $C>0$，使不等式对所有充分大的实数 $x$ 成立。两条增益不等式都严格时，四个系数都为正。将 $(u,t,v)=(3,1,2)$ 代入系数公式，导子四的系数为零。将 $(1,1,0)$ 代入，两个导子八的系数都为零。[增益范围与边界推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7373188271)
+
+`ARGUED` 正向由固定模的显式公式估计素数幂和，再作分部求和。逆向提取配对权首项给出的对数导数，共同零点处的留数同号相加。令 $y=s+2$。实轴上，三种非主特征的 $L$ 函数由正的分块和得出无零点。模八主特征的 $L$ 函数是 $(1-2^{-y})\zeta(y)$，在 $y>1$ 由欧拉乘积得出无零点，在 $0<y<1$ 由交错 $\eta$ 级数得出无零点。在 $y=1$ 的主极点由中心化消去。对任一补偿后的单侧误差用 Landau 正性论证，再由本原函数的函数方程得到临界线条件。[单侧界证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7373188271) · [冻结 Dirichlet 临界线定理](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)
+
+`MODEL` 若要分别选择两个导子八特征，可让筛选器依次读取奇数壳位 $n$ 和 $n+2$ 的胞标签。两个筛选器分别只接受 $\{(21,83),(83,21)\}$ 和 $\{(21,83),(83,78)\}$。接受时增益为一，其余为零。冯·曼戈尔特权 $\Lambda(n)$ 与配对权 $h(n)$ 均取原壳位 $n$。[双胞筛选的观测设定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7373342734)
+
+`CERT` 以此处固定的八周期词 $(27,21,22,83,27,78,77,83)$ 为输入，对 $1,3,5,7\bmod8$ 枚举有序对。偏移两格时依次为 $(21,83),(83,78),(78,83),(83,21)$。偏移零格或一格时，余类 $3,7$ 的有序对各自碰撞。周期性将枚举结论延伸到这条配准列的全部奇数壳。[固定周期词及证书](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md) · [精确复算，评论末尾的 Python 块](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7373342734)
+
+`ARGUED` 因而在第一个标签固定取自 $n$ 时，两格是辨认全部奇余类的最短前向偏移。在同一周期词上，两个筛选器分别保留余类 $\{1,7\}$ 和 $\{1,3\}$，指示函数分别为 $g=(\chi_0+\chi_8)/2$ 和 $g=(\chi_0+\chi_{-8})/2$。两者的主系数均为 $1/2$，因此在尾和 $\sum_{n>x}\Lambda(n)g(n)h(n)$ 中扣除 $3/(4x)$。两个展开的系数均非负，故前面的显式公式与 Landau 论证适用。任一单侧界都等价于经典 RH 和所选导子八本原 $L$ 函数的临界线条件同时成立。代入冻结的经典 RH 后，每条界分别刻画所选本原函数的临界线条件。[筛选和掩码](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7373342734) · [主特征的实轴核验与 Landau 论证](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md#a-positive-arc-dirichlet-criterion-from-the-observed-label) · [冻结经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
 ### 有限素数菜单能给出统一分离度吗？ {#periodic-ou-finite-prime-margin}
 
 `MODEL` 先固定有限个不同素数 $P=\{p_0,\ldots,p_d\}$，只记录同一正纵标 $\gamma$ 的相位比 $F_j(\gamma)=e^{4i\gamma\log(p_j/p_0)}$。用全部配对相位比的最大弦距比较两个纵标：
