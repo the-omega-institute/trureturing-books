@@ -27,6 +27,14 @@ $$
 
 若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+<a id="ou-right-corner-quartic-echo"></a>
+
+**正交折返的四次读数。** `MODEL` 由经典 RH [@thm-ou-ch03-imported-rh]，正零点写成 $1/2+\mathrm i\gamma$。设两腿同长 $\epsilon=2\arctan(1/(2\gamma))$，沿折行路前进，再沿直达路反向闭合。标准霍普夫联络给出半面积相位 $\arctan(1/(4\gamma^2))$。将闭路连续执行 $196$ 次，对横向输入 $j$ 的共轭旋转角为 $\phi_\gamma=392\arctan(1/(4\gamma^2))$。每次实验先做这一整段，再做整段反向旋转。每段内高度固定，次段或沿用首段的高度，或从同一分布独立重抽一次。
+
+让输入 $j$ 和有序分析轴 $j,k$ 随首段标架安装，把两段的右卦各自独立均匀抽取，并与高度独立。把次段转轴拉回首段标架，$64$ 个右卦对中，$+i,-i$ 各占 $16$ 对，$+j,-j,+k,-k$ 各占 $8$ 对。对最终单位向量，以 $z$ 记轴向坐标，以 $x_\delta,y_\delta$ 记相对 $j,k$ 转过 $\delta$ 的两条分析轴上的坐标，读 $P_\delta=z^4+x_\delta^4+y_\delta^4$。两段共用标架时，共享高度使旋转恰好相消，独立重抽的平均四次谐波为 $|\mathbb E e^{4\mathrm i\phi_\gamma}|^2$，所以两种高度耦合在 $\delta=\pi/8$ 时的平均读数相等。
+
+在 $(14,28]$ 中对前三个表列正纵坐标等权抽取。分别平均 $64$ 个右卦对，再对同高对角线与全部有序高度对取平均。独立标架下，共享减重抽的差在 $\delta=0$ 时约为 $+0.038709$，在 $\delta=\pi/8$ 时约为 $-0.010754$。第一项差恰是 $(9/64)\operatorname{Var}(\cos(4\phi_\gamma))$。第二项读数须保留 $z^4$，因为次段转轴可能把向量转出首段的横向平面。[推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313901996)
+
 ## 两条霍普夫方向如何共用制备误差？ {#ou-fiber-shared-rotor-two-directions}
 
 ### 共同旋子与联合盒距 {#ou-fiber-shared-rotor-box}
