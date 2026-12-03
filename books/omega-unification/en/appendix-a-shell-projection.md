@@ -655,3 +655,61 @@ $$
 The right-hand side decreases with $N$, so the free variance and absolute path diagonal bounds for $64$ layers apply to longer periods. The retained finite time paths have the same visit counts for all $N\ge64$. The bound on negative contributions uses the time zero mode and is also independent of $N$. [Intermediate-coupling path counts](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257162463) · [Strong-coupling bound](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257111806) · [Bounds for longer periods](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257214427)
 
 For fixed $\lambda$, the one-step time transfer operator is the Gaussian heat kernel weighted on both sides by half a layer of potential. It is a positivity-improving, nonnegative trace-class operator with a simple, isolated largest eigenvalue. Split the normalized transfer powers in each thermal trace into the ground-state projection and the remainder. Terms with one ground-state projection sum geometrically, and the total contribution with excitations on both sides vanishes as $N$ grows. The static exchange therefore has a zero-temperature limit. Each certified numerical bound has a strict margin that passes to this limit. At fixed $h=1/4$, the three direct edges from the pole give $\lambda C_{N,\lambda}\to3h/\pi$ uniformly for $N\ge64$, hence also at zero temperature. At zero temperature in continuous time, the strong-coupling leading term is proportional to $\lambda^{-4/3}$. Positivity over its full coupling range remains open. Deriving the prescribed insertion and direct contact from the physical partition function remains part of the third question. [Zero-temperature limit and uniform leading term](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257214427) · [Continuous-time scaling](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257275933)
+
+## Common transport for three charges on the nineteen-site shell {#ou-shell-three-charge-common-transport-calculation}
+
+Take the [fixed nineteen-site kernel and pole-gauge preparation](appendix-a-transfer-spectrum.md#sec-ou-appa-three-charge-transport) for the one-step and two-step light subspaces.
+
+On a single-charge clock arc in a common frame, let $P_-,P_+$ be the limiting projectors onto the three lightest two-step modes on either side of an ordering transition. Suppose a unit vector $v$ satisfies $P_-v=v$ and $P_+v=0$. A continuous rank-three readout has the same limiting value $Q_*$ on both sides. Since $P_++vv^*\preceq I$ and $P_--vv^*$ has rank two,
+
+$$
+\operatorname{tr}\bigl[Q_*(P_-+P_+)\bigr]\le\operatorname{tr}\bigl[Q_*(I+P_--vv^*)\bigr]\le 5.
+$$
+
+The larger of the two limiting trace-average leakages $1-\operatorname{tr}(Q_*P_\pm)/3$ is therefore at least $1/6$.
+
+For an exact six-dimensional example, use the common basis $e_1,\ldots,e_6$, set $s=\tfrac12\operatorname{Re}u$ for a unit clock phase $u$, and take $H=\operatorname{diag}(1,2,3,14-s,15,61/4)$ with two-step masses $|\lambda(\lambda-15)|$. The first three one-step modes stay fixed. The masses of $e_5,e_6$ are $0,61/16$, and those of $e_2,e_3$ are $26,36$. The remaining light slot goes to $e_1$ for $s>0$ and to $e_4$ for $s<0$, since their masses are $14$ and $14+13s-s^2$. The readout spanned by $e_5,e_6,(e_1+e_4)/\sqrt2$ has overlap trace $5/2$ on both sides, attaining the bound.
+
+To sample this exchange exactly, let $J=\mathbf i+\mathbf j+\mathbf k$, $J^2=-3$, and start the signed spinor recurrence at $1,g_N$ with $g_N=(N^2-3+2NJ)/(N^2+3)$ for an integer $N\ge2$. The iterates $u_n=g_N^n$ have unit norm and squared chord distance $2-2\operatorname{Re}g_N=12/(N^2+3)$ between successive samples. With $J\mapsto i\sqrt3$, the angle step $2\arctan(\sqrt3/N)$ is less than $\pi/2$, and the rational iterates never hit $i$. Two successive samples therefore straddle $\pi/2$. Their distance tends to zero as $N$ grows, while the operator norm of the difference between their light projectors is one. Applying this test to the nineteen-site shell requires establishing a spectral exchange there and deriving the occupation rule from the action. [Omega Math §5.4](https://github.com/the-omega-institute/trureturing-books/blob/4e2433f8e94c043c2b5d3ea2d0a670b255ba7822/books/omega-math/zh/ch05-rational-cayley-rotations.md#L257) · [Question 2](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)
+
+For two spaces of equal dimension, let $d$ be their largest principal angle. Its sine is the largest norm of the projection of a unit vector in the first space onto the orthogonal complement of the second. The angle obeys the triangle inequality. For a unit vector in the first space, pass through its closest line in the intermediate space, then the closest line in the final space, and apply the triangle inequality for angles between lines. The same bound holds after taking the largest angle. Put $\theta=d(P_1,P_2)$ and $\psi=d(Q_1,Q_2)$, using projectors to denote their ranges. Unitary invariance and two applications of the triangle inequality give $|\psi-\theta|\le d(Q_1,UP_1)+d(Q_2,UP_2)$. Thus every common unitary has worst leakage amplitude at least $e=\sin(|\psi-\theta|/2)$. This analytic lower bound (ARGUED) applies to every unitary on the full nineteen-site space.
+
+The coordinate cycle $\sigma(x,y,z)=(y,z,x)$ preserves all 270 oriented edges, their phases and the softened weights. Use the forward action $Se_v=e_{\sigma(v)}$ on site basis vectors, and label the eigenvalues $\omega^k$ by $k=0,1,2$, where $\omega=e^{2\pi i/3}$.
+
+Set $g_0=8462.06988642754236983937499373539$ and take $I=[g_0-10^{-29},g_0+10^{-29}]$ as the input interval. The ordinate enclosure has a separate zero-count certificate (`CERT`). Arb gives positive zero counts of $8358$ and $8359$ at the lower and upper endpoints of $I$, respectively, counting multiplicity. Thus $I$ contains the $8359$th positive zero, with multiplicity one.
+
+For charges $1,2,-4$, a separate Arb calculation (`CERT`) takes the whole interval $I$ as input for $g$. The selected Laplacian eigenvalues are simple, and each $P_q$ and $Q_q$ has one line per character space. Numbering the Laplacian levels from one in increasing order, the two-step triples in increasing mass order for charges $1,2,-4$ are $(9,10,8)$, $(1,8,9)$ and $(8,1,9)$, respectively. The largest pair angles $\theta\approx 0.08167616$ and $\psi\approx 1.57025731$ radians both belong to the trivial character.
+
+Within each character choose unit vectors $v_1,v_2$ on the charge-one and charge-two source lines, adjusting phase to make their overlap real and positive. For line angle $a$, their orthonormal bisectors are $(v_1+v_2)/\sqrt{2+2\cos a}$ and $(v_1-v_2)/\sqrt{2-2\cos a}$. Each source vector has coordinates $(\cos(a/2),\pm\sin(a/2))$ in this frame. Form the same frame on the target plane, with angle $b$. Map corresponding bisectors to one another. Both lines then miss their own targets by exactly $|b-a|/2$.
+
+The remaining freedom aligns the third charge. Let $F,B$ be the two source and target bisector frames and $u,v$ the source and target unit vectors for charge $-4$ in the same character. Write $a_0=F^*u$, $b_0=B^*v$, $u_\perp=u-Fa_0$ and $v_\perp=v-Bb_0$. On the planes use $F\mapsto B$ up to a common phase. On the orthogonal complements send the direction of $u_\perp$ to that of $v_\perp$ and extend to a unitary. The two freely chosen phases put the plane and complement contributions in phase, giving overlap $s=|b_0^*a_0|+\|u_\perp\|\|v_\perp\|$.
+
+On the whole input interval $I$, Arb interval arithmetic (`CERT`) bounds the charge-$-4$ leakage amplitudes $\sqrt{1-s^2}$ strictly below $0.671680$, $0.246989$ and $0.420772$ in character order $0,1,2$. For charges $1,2$, the amplitudes in characters $1,2$ are strictly below $0.218384$ and $0.260207$, respectively. The same calculation gives $e>0.671680$, so all five amplitudes lie below the value $e$ attained by charges $1,2$ in the trivial character. Under these conditions the direct sum is a unitary commuting with $S$ whose worst leakage attains the analytic lower bound. For every $g\in I$ the exact minimax leakage probability is $\sin^2((\psi-\theta)/2)$, enclosed by $0.4589387041351790002957666\pm4\times10^{-26}$. This is an optimization on the internal nineteen-site fiber. Realizing this unitary with one of the 64 native gates and extending it to full four-dimensional lattice dynamics are separate open problems (`OPEN`). The replay labels characters using $S^{-1}$, which exchanges rows $1$ and $2$ relative to the forward convention here.
+
+To reproduce both certificates, replace the line `h = acb.zeta_zero(8359).imag` in `run(prec)` of the cited replay with the following five lines at the same indentation.
+
+```python
+lo = arb("8462.06988642754236983937499373538")
+hi = arb("8462.06988642754236983937499373540")
+assert lo.zeta_nzeros() == 8358
+assert hi.zeta_nzeros() == 8359
+h = lo.union(hi)
+```
+
+The ball `h` encloses the whole of $I$. In the `for x,dst` loop, insert the following immediately after the strict-order assertion, at the same indentation. The output lists the one-based Laplacian ranks in increasing two-step mass order for each charge.
+
+```python
+if dst is P:
+    laplacian_ranks = {i: rank for rank, i in enumerate(perm, start=1)}
+else:
+    print("charge, two-step ranks", q,
+          tuple(laplacian_ranks[i] for i in perm[:3]))
+```
+
+After the assertion that both largest angles occur in the trivial character, insert the following at the assertion’s indentation. The replay calls $\psi$ `phi`.
+
+```python
+print("theta, psi (radians)", theta[0].str(20), phi[0].str(20))
+```
+
+Replace the final probability assertion with `assert abs(e**2 - arb("0.4589387041351790002957666")) < arb("4e-26")` and run at both 256 and 320 bits. [Character-by-character derivation and point replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)

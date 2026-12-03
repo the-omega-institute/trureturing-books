@@ -657,3 +657,61 @@ $$
 右端随 $N$ 递减，故 $64$ 层的自由方差上界和绝对路径对角上界都可沿用。保留的有限时间路径在所有 $N\ge64$ 上有相同的访问计数。负贡献的界使用时间零模，因此也与 $N$ 无关。[中耦合路径计数](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257162463) · [强耦合界](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257111806) · [任意长周期的复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257214427)
 
 固定 $\lambda$ 时，一步时间转移是高斯热核两侧乘以半层势的权重。它是严格保正的非负迹类算子，最大本征值单重且隔离。将热迹中的归一转移幂分成基态投影与其余部分。含一个基态投影的项按几何级数收敛，两端均激发的总贡献随 $N$ 消失，故静态交换有零温极限。上式各数值界都有严格余量，并传到该极限。在固定 $h=1/4$ 下，三条极点直连边给出 $\lambda C_{N,\lambda}\to3h/\pi$，对所有 $N\ge64$ 一致，因而也适用于零温。在连续时间的零温极限中，强耦合缩放另给出 $\lambda^{-4/3}$ 首项，整个耦合轴的连续时间正性仍开放。将这里单独指定的插入和直接接触从物理配分函数导出也是第三问的一项条件。[零温极限与一致首项](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257214427) · [连续时间缩放](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257275933)
+
+## 十九站壳上三种荷的共同输运 {#ou-shell-three-charge-common-transport-calculation}
+
+取[固定的十九站核与极点规范制备](appendix-a-transfer-spectrum.md#sec-ou-appa-three-charge-transport)，比较一步与两步的低能子空间。
+
+在共同标架内，沿单荷钟弧考察两步质量排序的交接。设最轻三模投影的两侧极限为 $P_-,P_+$，且存在单位向量 $v$ 满足 $P_-v=v$、$P_+v=0$。连续秩三读出在两侧趋于同一个 $Q_*$。由于 $P_++vv^*\preceq I$，而 $P_--vv^*$ 是秩二投影，有
+
+$$
+\operatorname{tr}\bigl[Q_*(P_-+P_+)\bigr]\le\operatorname{tr}\bigl[Q_*(I+P_--vv^*)\bigr]\le5.
+$$
+
+因此两侧的极限迹平均泄漏 $1-\operatorname{tr}(Q_*P_\pm)/3$ 中，至少有一侧达到 $1/6$ 或更高。
+
+取共同基底 $e_1,\ldots,e_6$，以单位钟相位 $u$ 的实部设 $s=\tfrac12\operatorname{Re}u$，令 $H=\operatorname{diag}(1,2,3,14-s,15,61/4)$，并沿用两步质量 $|\lambda(\lambda-15)|$。一步最低三模始终固定。$e_5,e_6$ 的质量为 $0,61/16$，$e_2,e_3$ 的质量为 $26,36$。余下一个轻模位置在 $s>0$ 时由 $e_1$ 占据，在 $s<0$ 时由 $e_4$ 占据，因为两者的质量分别为 $14$ 和 $14+13s-s^2$。取由 $e_5,e_6,(e_1+e_4)/\sqrt2$ 张成的读出空间，两侧的重叠迹均为 $5/2$，恰好达到此界。
+
+可用有号旋量精确采样这次换位。令 $J=\mathbf i+\mathbf j+\mathbf k$，$J^2=-3$，取整数 $N\ge2$，以 $1,g_N$ 为递推初值，其中 $g_N=(N^2-3+2NJ)/(N^2+3)$。每拍 $u_n=g_N^n$ 的模方为一，相邻拍的弦距平方为 $2-2\operatorname{Re}g_N=12/(N^2+3)$。在 $J\mapsto i\sqrt3$ 的表示下，步角 $2\arctan(\sqrt3/N)$ 小于 $\pi/2$，而有理旋量拍点不会等于 $i$，故有相邻两拍分居 $\pi/2$ 两侧。两拍的弦距随 $N$ 增大趋于零，其轻模投影之差的算子范数始终为一。将此检验用于十九站壳，须核实该壳的谱交接，并从作用量导出占据律。[《Omega 数学》§5.4](https://github.com/the-omega-institute/trureturing-books/blob/4e2433f8e94c043c2b5d3ea2d0a670b255ba7822/books/omega-math/zh/ch05-rational-cayley-rotations.md#L257) · [第二问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)
+
+以 $d$ 表示两个等维子空间的最大主角。其正弦等于前一空间的单位向量投影到后一空间正交补时所能达到的最大模长。这个角满足三角不等式。对第一空间的任一单位向量，在中间空间选与之最近的直线，再在最终空间选与这条线最近的直线，应用直线夹角的三角不等式即可。对输入取最大角后不等式依然成立。记 $\theta=d(P_1,P_2)$、$\psi=d(Q_1,Q_2)$，这里用投影表示其像空间。由酉不变性和两次三角不等式，$|\psi-\theta|\le d(Q_1,UP_1)+d(Q_2,UP_2)$。因此每个共同酉变换的最坏漏失振幅至少为 $e=\sin(|\psi-\theta|/2)$。这个解析下界（ARGUED）适用于整个十九站空间上的任意酉变换。
+
+循环置换 $\sigma(x,y,z)=(y,z,x)$ 保持全部 270 条有向边、边上的相位与软化权重。在站点基向量上取正向作用 $Se_v=e_{\sigma(v)}$，用 $k=0,1,2$ 标记本征值 $\omega^k$，其中 $\omega=e^{2\pi i/3}$。
+
+令 $g_0=8462.06988642754236983937499373539$，取输入区间 $I=[g_0-10^{-29},g_0+10^{-29}]$。零点高度由单独的计数验算给出（`CERT`）。Arb 在 $I$ 的下、上端点处给出的正零点计数分别为 $8358$ 和 $8359$，均按重数计，故 $I$ 包含第 $8359$ 个正零点，重数为一。
+
+对荷 $1,2,-4$，以整个 $I$ 为 $g$ 的输入，另一项 Arb 区间计算（`CERT`）确认所选拉普拉斯能级均为单本征值，各荷的 $P_q$ 与 $Q_q$ 在每个特征标空间中各含一条直线。按拉普拉斯本征值从小到大自一编号，电荷 $1,2,-4$ 按两步质量递增排列的三个能级编号依次为 $(9,10,8)$、$(1,8,9)$ 和 $(8,1,9)$。两个最大主角 $\theta\approx 0.08167616$、$\psi\approx 1.57025731$ 弧度都出现在平凡特征标上。
+
+在每个特征标空间中，取电荷一和二的源直线的单位向量 $v_1,v_2$，调相使内积为正实数。设两线夹角为 $a$，则两条归一化角平分线 $(v_1+v_2)/\sqrt{2+2\cos a}$、$(v_1-v_2)/\sqrt{2-2\cos a}$ 彼此正交。两个源向量在这组基上的坐标为 $(\cos(a/2),\pm\sin(a/2))$。在目标平面内，以目标夹角 $b$ 构造同样的基，将对应的平分线相互映射，两条像线与各自目标之间的角误差都恰为 $|b-a|/2$。
+
+余下的自由度可以用来对准第三个电荷。令 $F,B$ 分别为源和目标的两列平分线基，$u,v$ 为同一特征标空间中电荷 $-4$ 的源和目标单位向量。记 $a_0=F^*u$、$b_0=B^*v$、$u_\perp=u-Fa_0$、$v_\perp=v-Bb_0$。在两个平面之间取映射 $F\mapsto B$，并保留一个共同相位。在正交补之间将 $u_\perp$ 的方向映到 $v_\perp$ 的方向，并延拓为酉变换。调节两处的相位，使平面与正交补对内积的贡献同相，可得重叠 $s=|b_0^*a_0|+\|u_\perp\|\|v_\perp\|$。
+
+在整个输入区间 $I$ 上，Arb 区间计算（`CERT`）给出以下严格界。按特征标 $0,1,2$ 的顺序，电荷 $-4$ 的漏失振幅 $\sqrt{1-s^2}$ 分别小于 $0.671680$、$0.246989$、$0.420772$。对电荷 $1,2$，特征标 $1,2$ 上的振幅分别小于 $0.218384$、$0.260207$。同一计算还给出 $e>0.671680$，故这五项均低于平凡特征标上电荷 $1,2$ 达到的 $e$。在这些条件下，三个变换的直和与 $S$ 对易，最坏漏失达到解析下界。对每个 $g\in I$，精确最优漏失概率为 $\sin^2((\psi-\theta)/2)$，其区间包围为 $0.4589387041351790002957666\pm4\times10^{-26}$。这里优化的是十九站内部纤维上的酉变换。用 64 个原生门中的一个实现该酉变换，以及将它延拓为完整的四维格点动力学，是两个尚待解决的问题（`OPEN`）。复算程序使用 $S^{-1}$ 标记特征标，因此其第 $1,2$ 行与本文的正向标记互换。
+
+要复算上述两项证书，在所引程序的 `run(prec)` 中将 `h = acb.zeta_zero(8359).imag` 一行替换为以下五行，并保持原缩进。
+
+```python
+lo = arb("8462.06988642754236983937499373538")
+hi = arb("8462.06988642754236983937499373540")
+assert lo.zeta_nzeros() == 8358
+assert hi.zeta_nzeros() == 8359
+h = lo.union(hi)
+```
+
+球 `h` 包含整个区间 $I$。在 `for x,dst` 循环中，紧接严格排序的断言插入以下代码，与该断言同级缩进。输出按两步质量递增的顺序列出每个电荷的拉普拉斯能级编号，编号从一开始。
+
+```python
+if dst is P:
+    laplacian_ranks = {i: rank for rank, i in enumerate(perm, start=1)}
+else:
+    print("charge, two-step ranks", q,
+          tuple(laplacian_ranks[i] for i in perm[:3]))
+```
+
+在确认两个最大主角均出现在平凡特征标上的断言之后，插入以下代码，与该断言同级缩进。复算程序用 `phi` 表示 $\psi$。
+
+```python
+print("theta, psi (radians)", theta[0].str(20), phi[0].str(20))
+```
+
+将最后的概率断言替换为 `assert abs(e**2 - arb("0.4589387041351790002957666")) < arb("4e-26")`，分别以 256 位和 320 位精度运行。[逐特征标推导与零点复算程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
