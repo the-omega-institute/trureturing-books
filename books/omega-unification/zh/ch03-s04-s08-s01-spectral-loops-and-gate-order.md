@@ -854,3 +854,110 @@ p_j=\frac{1+2\operatorname{Re}(A\overline{v_j})}{3},
 $$
 
 这里的“最佳”指在所有实零和扰动上，使最小的振幅响应 $|\Delta A|/\|\Delta p\|_2$ 尽可能大。为看清它的上界，将三个相位列向量减去它们的平均值 $\bar v$。所得实线性映射在零和平面的两个奇异值平方之和为 $\sum_j|v_j-\bar v|^2=3-|\sum_jv_j|^2/3\le3$。较小者的平方至多是 $3/2$。等边设置在两个方向上都达到 $3/2$，给出上式。要取等，三个单位相位之和必须为零，即须构成等边三角形，所以全部最佳设置满足 $\theta/5\equiv\pm2\pi/3\pmod{2\pi}$。此误差尺度针对标定后的复振幅。若两项分量由有限计数估计，还需按各自读数的方差传播统计误差。
+
+## 圆弧路径的相位、停留时间与观测 {#four-turn-phase}
+
+<a id="four-turn-phase-clifford-path-sum-depends-on-route-measure"></a>
+
+**同一紧致环面上，等预算、共端点的弧是否唯一确定归一化路径和？** `MODEL` 沿用[克利福德环面的同端点弧与联络](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)。本实验允许细分格之间任意转向。把实验室时间 $T$ 分为 $M=2N$ 个等长格，$\Delta=T/M$。每条路线在恰好 $N$ 格走第一轴、其余格走第二轴。所有路线同一时刻抵达同一旋子端点。取各格内度规时程 $d$ 的平均值为 $D_j$，把第一轴记为 $\sigma_j=1$、第二轴记为 $\sigma_j=-1$。以标准圆球输运为参照，给每条路的相位取 $\Phi=(s\Delta/\sqrt2)\sum_j\sigma_jD_j$，对 $e^{i\Phi}$ 作归一化加权和。这里明确给定了联络、权重与相位参照。
+
+`ARGUED` 首先，令所有 $\binom{M}{N}$ 条平衡路线权重相等。互补路线使 $\Phi$ 反号，因而路径和 $V_M=\mathbb E e^{i\Phi}=\mathbb E\cos\Phi$ 为实数。由对称性 $\mathbb E\sigma_i=0$。对 $\sum_i\sigma_i=0$ 平方取平均得 $i\ne j$ 时 $\mathbb E(\sigma_i\sigma_j)=-1/(M-1)$。令 $\bar D=M^{-1}\sum_jD_j$，于是
+
+$$
+\begin{aligned}
+\operatorname{Var}\Phi
+&=\frac{s^2\Delta^2}{2}\frac{M}{M-1}\sum_{j=1}^{M}(D_j-\bar D)^2,\\
+0\le 1-V_M&\le\tfrac12\operatorname{Var}\Phi .
+\end{aligned}
+$$
+
+最后一个界来自 $1-\cos x\le x^2/2$。若 $|d|\le d_{\max}$，就有 $1-V_M\le s^2 T^2 d_{\max}^2/[4(M-1)]$。因此即使大多数路线有很多次转向，沿这套权重细分仍得到 $V_M\to1$。
+
+再在相同实验中固定 $d(t)=\epsilon\sin(4\pi t/T)$。取 $M$ 为四的倍数，仅给第一轴时间集 $[0,T/4]\cup[T/2,3T/4]$ 和它的补集各一半权重。两路线的相位为 $\pm\sqrt2s\epsilon T/\pi$，在任一级细分的相干和都是 $\cos(\sqrt2s\epsilon T/\pi)$。取 $0<\sqrt2s\epsilon T/\pi<\pi/2$ 就与前一种极限严格不同。紧致空间、旋子端点、实验室总时间和输入历史在两次比较中相同。要由路径积分预测干涉幅，还需要指定路径如何制备或赋权，以及沿途积累的作用量或相位。
+
+<a id="four-turn-phase-same-clock-one-two-turn-spin-readout"></a>
+
+**同钟到达的两条直角路线，在怎样的自旋观察下仍等价？** `MODEL` 在[克利福德环面的同端点路线](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)中取各向同性时程 $d(t)=0$，比较一次转向（第一轴、第二轴，各半拍）和两次转向（第一轴四分之一拍、第二轴半拍、第一轴四分之一拍）。两路线的旋子端点、固有时和标准霍普夫输运相同。现在给随行探针另设一项可校准的自旋输运。沿第一轴、第二轴分别使用正交单位虚四元数 $I,J$ 作生成元。设沿任一轴连续走半拍的旋子参数都是 $u$，记 $X=\exp(Iu/2)$、$Y=\exp(Ju)$。按行进顺序向右乘入各段，则探针记录 $U_1=X^2Y$ 与 $U_2=XYX$。
+
+`ARGUED` 因为 $U_2=X^{-1}U_1X$，只看单个探针旋子的共轭类时，两个结果对任何 $u$ 都相同。在公用固定自旋标架中，由标定的模型可算出相对旋子 $C=U_1^{-1}U_2$。所测的是两个制备输出射线的保真度，它在 $C$ 换号时不变。要测得旋子符号，还需带已知相位参照的两臂相干比较。由 $IJ=-JI$ 得 $|U_1-U_2|=|XY-YX|=2|\sin(u/2)\sin u|$。两者都是单位四元数，故
+
+$$
+r=\operatorname{Re} C=1-2\sin^2(u/2)\sin^2 u .
+$$
+
+把 $C$ 的虚部向量记为 $v$。用布洛赫向量 $n$ 的纯态作为探针，两路线输出射线的保真度为 $r^2+(v\cdot n)^2$，这是 $|\langle n|C|n\rangle|^2$ 的泡利矩阵展开。若 $v\ne0$，沿它制备时保真度为一，垂直制备时保真度降到 $r^2$。例如 $u=\pi/2$ 时 $U_1=IJ$、$U_2=J$、$C=I$。若输入态的布洛赫向量沿 $I$ 轴，两条路线给出相同的输出射线。若输入态的布洛赫向量垂直于 $I$ 轴，两条路线给出正交的输出射线。这里明确给定了额外探针的输运规则和读出标架，才有这个可区分的量。
+
+<a id="four-turn-phase-analytic-history-quarter-dwell-threshold"></a>
+
+**已知时程只有有限个傅里叶模时，最短停留时间留下的盲区还会破坏精确辨认吗？** `MODEL` 在[带最短停留时间的三转向实验](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-minimum-dwell-invisible-intervals)中，保持每轴总时长 $H=T/2$，令每段至少持续 $h$。取 $0<s<1/\sqrt2$，连续时程的值在 $(-1,1)$ 内。现增加一个可检验的模型限制，令时程在包含整个观测区间的连通开区间上实解析，有限傅里叶多项式满足此条件。
+
+`ARGUED` 若 $0<h<T/4$，三个转向时刻仍有开集可选。之前的区间积分论证表明，两种制备的相位完全相同时，$f=\tilde d-d$ 在一个非空开区间内恒定。两种制备的终点钟也相同时，$g(\tilde d)-g(d)$ 在该区间内恒定，其中 $g(x)=\sqrt{1-s^2-s^2x}-\sqrt{1-s^2+s^2x}$。两种差都实解析，故各自在全观测区间上恒定。于是 $\tilde d=d+k$。若 $d$ 非恒定，对其值域内部有 $g'(x+k)=g'(x)$，而 $g'$ 随 $|x|$ 严格递减，故 $k=0$。此论证使用全部允许路线的精确读数与解析先验。
+
+阈值 $T/4$ 已对一次谐波达到。取 $0<b<c$、$b+c<1$ 及 $d_\pm(t)=\pm c+b\cos(2\pi t/T)$。当 $T/4\le h\le H$ 时，至多三次转向的任何合法设置都是完整四分之一拍的并。相位中的恒定差 $2c$ 被两轴等时长消去。记 $u=b\cos(2\pi t/T)$，两轴钟率之和是 $d$ 的偶函数，所以它在两种制备上的全拍积分由平移半周期而相同。两轴钟率之差的制备对比则为 $g(c+u)+g(c-u)$，它是 $u$ 的偶函数，四个季度内的积分完全相等。任一合法设置恰选两个季度走第一轴，便消去了这部分钟差。因此这两条处处相差 $2c$ 的解析时程同时给出相同的末钟与末端相位。
+
+<a id="four-turn-phase-phase-grid-sharp-minimax-error"></a>
+
+**每格均值相对参考格的最坏误差能否精确算出？** `MODEL` 沿用[有限格终点相位仪](appendix-a-native-transverse-probe-resolution.md#mirror-arc-finite-grid-three-turn-reconstruction)，设 $g=\sqrt2s\Delta>0$，每个报告与真实相位的圆周角误差至多 $\eta$，所有设置共享一个未知零点。目标是在 $|D_i|<1$ 下同时估计所有实数差 $D_i-D_r$，误差取最大逐格绝对值。以 $W=\{0,\ldots,N-1\}$、$r=N-1$ 为起点，定义 $Q_j=(W\setminus\{r\})\cup\{j\}$（$N\le j<2N$）及 $P_i=(W\setminus\{i\})\cup\{N\}$（$0\le i<r$）。连同 $W$ 共 $2N$ 个设置。每条路线至多三次转向。$Q_j$ 与 $W$ 的角差测 $g(D_j-D_r)$，$Q_N$ 与 $P_i$ 的角差测 $g(D_i-D_r)$，因此每个输出只需一次相减。
+
+`ARGUED` 用 $\|u\|_{2\pi}$ 表示到 $2\pi\mathbb Z$ 的距离。最坏情形下所能保证的最小误差正好是
+
+$$
+E_*=\tfrac12\sup\{0\le z<4:\ \|gz\|_{2\pi}\le4\eta\}.
+$$
+
+一对角读数的差误差至多 $2\eta$。对某一格，所有与报告相容的真实差在 $(-2,2)$ 内，任意两个的距离 $z$ 必满足上式的约束。取该可行集上下确界的中点便达到上界。
+
+要证下界，固定 $i\ne r$。对任何满足条件的 $z$，取两种格均值向量 $D^\pm=\pm(z/4)(2e_i-\mathbf1)$。它们第 $i$ 格相对第 $r$ 格的目标相差 $z$。这些绝对值严格小于一的均值可用格内常值平台与足够短的光滑过渡实现。对于任一平衡路线，两种相位在相同零点下的差为 $\pm gz/2$。令 $n$ 为最近于 $gz/(2\pi)$ 的整数，再把两制备的公共零点相差设为 $n\pi$。每条路线的两相位圆周距离均至多 $2\eta$，同一个中点报告可同时与二者相容。因此即使用到所有平衡路线，最坏误差也至少为 $z/2$。当 $2g+2\eta<\pi$ 且 $\eta\le g$ 时，公式化为 $E_*=2\eta/g$。当 $g=\pi/2$ 时，任意 $\eta>0$ 都给出 $E_*=2$。
+
+## 克莱因喉道中的素数词、端点与历史
+
+<a id="schedule-prime-throat-signed-octant-word"></a>
+
+**同样的生成元各用一次，观察者凭什么读出弧段的拼接顺序？** `MODEL` 从信息可生成性沙盘取范数五素数旋子 $1+2i$。此处让它在四元数寄存器上左乘为 $A(q)=(1+2i)q$；原沙盘在空间方向上用旋子共轭。用三次正交切割所得的八分球符号标记空间分量，另保留四个归一化坐标平方。取 $w>0$ 的输出代表元以固定整体符号。[§30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js) · [§30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js)
+
+把咽喉门取为 $J(q)=\bar q i$，即 $J(w,x,y,z)=(x,w,-z,y)$。从 $q=(0,1,1,1)$ 出发，直接用整数计算得到
+$$
+A(Jq)=(1,2,-3,-1),\qquad J(Aq)=(1,-2,-3,-1).
+$$
+`ARGUED` 两个输出的模方都为 $15$，全部四个坐标平方份额都为 $(1,4,9,1)/15$。两者却分别落在空间八分球 $(+,-,-)$ 和 $(-,-,-)$。相对共同腰部射线 $(1,1,0,0)$ 的平方投影 $(w+x)^2/(2\|q\|^2)$ 给出 $3/10$ 和 $1/30$。仅多保留这个有理读数，便能看到次序差 $4/15$。[§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-klein-mobius-reflux-sandbox/main.js)
+
+再在两条指令末尾各接六个相同的 $A$，所得都是七次 $A$ 加一次 $J$。用已知的共同旋转作逆标定，仍给出同一读数差。这个安排借用 Spectre／Mystic 计数矩阵第一列的七与一作为受控字数。Chair44 的七外围加一中心是空间装配规则；判断拼法是否合法及是否非周期，还需分别使用相应拼片的匹配条件。这里检验的是从计数能恢复多少顺序信息。[§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js)
+
+<a id="schedule-klein-prime-eight-meridian-words"></a>
+
+**在[素数旋子与咽喉门实验](#schedule-prime-throat-signed-octant-word)里，七次旋转与一次翻转的全部排列都能区分吗？** `MODEL` 把寄存器限制在子午面 $z=w+ix$，以单位长度标定 $A(z)=e^{i\theta}z$，$\tan\theta=2,\ 0<\theta<\pi/2$。咽喉操作为 $J(z)=i\bar z$。取初值 $1$，先作 $h$ 次旋转，再过一次咽喉，最后作 $7-h$ 次旋转，$0\le h\le7$。所有位置均作为抽象门序列开放。[§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-klein-mobius-reflux-sandbox/main.js) · [§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js)
+
+`ARGUED` 子午面上 $J^2=1$ 且 $JAJ=A^{-1}$，故终点为 $z_h=i e^{i(7-2h)\theta}$。因 $\cos(2\theta)=-3/5$，$\theta/\pi$ 为无理数，否则单位根及其倒数之和 $2\cos(2\theta)=-6/5$ 将是有理代数整数。因此八个终点在射影线上也两两不同。只读两个坐标平方，则恰好将 $h$ 与 $7-h$ 配对，留下四个结果。这是因为两指数 $u,v$ 的 $\sin^2(u\theta)$ 与 $\sin^2(v\theta)$ 相等恰需 $u=\pm v$。共同腰部射线的投影是 $[1-\sin(2(7-2h)\theta)]/2$，每一对中的两值严格不同。八分球符号与腰部读数因而可以补回在平方坐标中丢失的手性。
+
+<a id="schedule-klein-word-growth-and-octree"></a>
+
+**第一级数到八个的两种展开，在第二级还能数到同样多吗？** `MODEL` 采用 [§30.9 的替换计数](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)，令 $(S_d,M_d)^\mathsf T=\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)^d(1,0)^\mathsf T$。把这些数用作[子午面门实验](#schedule-klein-prime-eight-meridian-words)的旋转和咽喉门数量，开放具有相同计数的全部指令顺序。固定初始射线 $[1:0:0:0]$。在子午面上读取 $(w^2,x^2)/(w^2+x^2)$，另用斜向窗口 $[1:1:0:0]$ 读取 $(w+x)^2/[2(w^2+x^2)]$。另将 [§30.7 的嵌套](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 中的八分支规则作比较。原沙盘在 $L_{\max}$ 截止。为比较增长率，这里将该规则形式地延伸到任意深度，第 $d$ 层有 $8^d$ 个空间地址。
+
+`ARGUED` 由于 $J^2=1,\ JA=A^{-1}J$，每个门词可写成 $A^eJ^{M_d\bmod2}$，其中 $e$ 在 $-S_d,-S_d+2,\dots,S_d$ 中。对 $d\ge1$ 至少有一次 $J$，可在两组旋转之间放一次 $J$，把其余 $J$ 放在同一端，因而每个指数都能取到。旋转角与 $\pi$ 之比无理，所以有 $S_d+1$ 条可辨射影射线；坐标平方只读得 $|e|$，结果有 $\lfloor S_d/2\rfloor+1$ 种。每对非零相反指数的 $wx$ 异号，斜向窗口能把两者区分开。第一层 $(7,1)$ 给出八条射线和四个平方读数；第二层 $(55,8)$ 给出五十六条射线、二十八个平方读数，而八叉地址已到六十四。替换矩阵的主特征值为 $4+\sqrt{15}<8$，故 $(S_d+1)/8^d\to0$。
+
+上述计数分别针对指令终点及空间地址。子午面上的咽喉翻转两次复原；离开子午面，$J^2(w,x,y,z)=(w,x,-y,-z)$。检验 $720^\circ$ 自旋复原还需跟踪旋转的连续自旋提升与中心符号。仅凭替换计数，无法判定 Spectre 或 Chair44 拼接的平移周期。
+
+<a id="mirror-arc-klein-prime-endpoint-history-multiplicity"></a>
+
+**每条指令历程等权时，同一投影端点收到多少条路径？** `MODEL` 沿用[素转子与喉口的子午线实验](#schedule-klein-word-growth-and-octree)。固定 $S$ 个旋转 $A$、$M\ge1$ 个喉口 $J$，从 $1$ 出发，让每个不同的排列等概率发生。这个抽样约定可以在实验中指定。以 $JA=A^{-1}J$ 把终点写成 $A^eJ^{M\bmod2}(1)$。不同 $e$ 给出不同投影射线，坐标平方窗只读出 $|e|$。
+
+`ARGUED` 按从右向左作用的算子写出排列。$M$ 个喉口把旋转分进 $M+1$ 个空档。把各个 $J$ 移向右端时，从左端数起，旋转的指数符号依次为正、负、正、负。正号空档有 $p=1+\lfloor M/2\rfloor$ 个，负号空档有 $q=\lceil M/2\rceil$ 个。若有 $k$ 个旋转落在负号空档，则 $e=S-2k$。分别向两组有编号的空档分配旋转，每档允许取零，这给出终点的历程条数
+$$
+N_{S-2k}=\binom{S-k+p-1}{p-1}\binom{k+q-1}{q-1},\qquad 0\le k\le S.
+$$
+总数为 $\binom{S+M}{M}$。所有空档在均匀排列下对称，故每档平均有 $S/(M+1)$ 个旋转，有向指数的均值为 $(p-q)S/(M+1)$。
+
+第一层 $(7,1)$ 的每条端点射线恰有一条历程。第二层 $(55,8)$ 的有向指数均值已增至 $55/9$。单看最外一对，$N_{55}/N_{-55}=\binom{59}{4}/\binom{58}{3}=59/4$。对 $e>0$，平方窗口给 $|e|$ 的概率为 $(N_e+N_{-e})/\binom{S+M}{M}$，若出现 $e=0$ 则只计一次。要分别估计两侧的频率，可逐次记录抽到的指令序列，在每条序列的独立复现上估计坐标平方与对角投影概率，用预先校准的读数对辨认端点，再对序列计数。若丢弃序列标记而只汇总一个对角端口，只会得到各端点投影概率的加权平均。这里数的是门的抽象排列。若要据此计算物理干涉，还须为每条历程指定复振幅及相对相位。
+
+<a id="mirror-arc-klein-prime-zero-pair-quadrature"></a>
+
+**把同一素数钟读在一对共轭零点上，还能读出喉口次序的方向偏差吗？** `MODEL` 在[子午线门实验](#schedule-klein-word-growth-and-octree)中均匀抽取含 $S\ge1$ 个旋转、$M\ge1$ 个喉口的排列，用 $p_e$ 表示端点有向指数 $e$ 的概率。给每个有记录的排列赋予单位相位 $\exp(iet)$，读其平均 $F(t)=\sum_e p_e\exp(iet)$。这是对已标记历程的相位平均。令 $C(t)=\operatorname{Re}F(t)$。
+
+`ARGUED` 奇数个喉口给出相同数目的正、负空档，互换两组便有 $p_e=p_{-e}$。若 $M=2h$，则 $h+1$ 个正空档对应 $h$ 个负空档。令 $e=S-2k>0$。分别向两组空档分配旋转，得到 $p_e/p_{-e}=(S-k+h)/(k+h)$，从而
+$$
+p_e-p_{-e}=\frac{e}{S+M}(p_e+p_{-e}),\qquad
+\operatorname{Im}F(t)=-\frac{C'(t)}{S+M}.
+$$
+第二式由有限余弦和逐项求导得到。它给出一次校验：按上述均匀协议制备时，扫描余弦读数所得的斜率预测同一刻度处的正弦读数。
+
+选定素数 $\ell$，由书中采用的[经典 RH 冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点写为 $\rho=1/2+i\gamma$。以归一化素数因子 $\ell^{\rho-1/2}$ 作刻度，即 $t=\gamma\log\ell$。共轭零点给 $-t$。在这一对上等权平均恰得 $[F(t)+F(-t)]/2=C(t)$，有向正弦读数消去，即使原门序列具有偏差也如此。分别保留带正负标记的两次读数，可在实测 $\sin$ 分量非零处检验偏差。每对零点的计算都不需要取无限和。

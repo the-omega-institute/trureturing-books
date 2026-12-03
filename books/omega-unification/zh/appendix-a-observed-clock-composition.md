@@ -195,7 +195,7 @@ $$
 
 正指数时，若每次可在 $2,\ldots,Q$ 之间自适应选择段数，最优量级仍为 $\Theta(T^{-\alpha}+(\epsilon Q^{-b})^\beta)$。上界取 $q=Q$。下界在同一位置放幅度 $c\epsilon Q^{-b}$ 的凸起。由于 $\epsilon Q^{-b}\le\epsilon q^{-b}$，上述对 $q$ 一致的截断估计让这对标定共享所有段数的中点读数。预算下界也保留自适应选择的段数与原始输入。
 
-若仪器只接收素数段数，在绝对误差下，令目标段数 $Q$ 至少为 $1/\epsilon$ 的某个固定正幂，就能使对数比值有界。以经典黎曼猜想给出的[素数区间估计](#ou-observed-clock-adapted-repeat-counts)为条件，可在 $[Q,Q+C\sqrt Q\log^2 Q]$ 选取素数段数，超出目标的相对量为 $O(Q^{-1/2}\log^2 Q)$。该条件用于选素数段数，时率误差界对所有整数段数成立。
+若仪器只接收素数段数，在绝对误差下，令目标段数 $Q$ 至少为 $1/\epsilon$ 的某个固定正幂，就能使对数比值有界。由临界线定理 [@thm-ou-ch03-imported-rh] 应用前文的[素数区间估计](#ou-observed-clock-adapted-repeat-counts)，可在 $[Q,Q+C\sqrt Q\log^2 Q]$ 选取素数段数，超出目标的相对量为 $O(Q^{-1/2}\log^2 Q)$。该区间估计用于选素数段数，时率误差界对所有整数段数成立。
 
 ## 同一个段数怎样改变总时标定的误差？ {#ou-observed-clock-single-count-calibration}
 
