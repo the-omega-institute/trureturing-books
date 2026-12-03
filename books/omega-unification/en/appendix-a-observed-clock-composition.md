@@ -18,6 +18,20 @@ Taking $2^k$ comparable to $\epsilon^{-1/(1+\alpha)}$ and using endpoint normali
 
 For sharpness take $H_2(y)=y+a y\chi(y/\tau)\sin(2\pi\log_2 y)$, extended continuously at zero. The smooth cutoff $\chi$ is zero on $[0,1]$ and one on $[2,\infty)$, and $a$ is a small fixed multiple of $\tau^\alpha$. The perturbation derivative has amplitude $O(a)$ and $\alpha$-Hölder seminorm $O(a\tau^{-\alpha})$, so the calibration obeys the bounds. For unsaturated inputs $y\ge2\tau$, doubling preserves the sine factor. All other doubling defects are at most $O(a\tau)$, and $H_2(1/2)=1/2$ aligns the saturation points. Against $H_1(y)=y$, the calibration gap is at least $ca$ at a fixed interior point. Taking $a\tau$ comparable to $\epsilon$ gives the matching lower bound. Under the bi-Lipschitz prior alone, removing the cutoff and keeping a fixed small amplitude gives distinct calibrations with identical exact doubling reports.
 
+## What accuracy can finitely many composition queries attain? {#ou-observed-clock-finite-query-minimax}
+
+`ARGUED`. Allow queries of $\Phi_H$ at any two raw inputs, with a budget of $T$ and absolute error at most $\epsilon$ per report. For small noise, the optimal worst uniform error under the same bi-Lipschitz prior is $\Theta(T^{-1}+\epsilon)$.
+
+Let $q=2^k$ be the largest power of two with $2q\le T$. Put $h=1/q$ and $E=\epsilon+h$. When the budget is bounded or $E$ exceeds a fixed threshold, the bounded calibration range already gives the stated order. Sample the doubling map on the $q+1$ raw points $i/q$. The true doubling map has Lipschitz constant at most $2M/m$. For a raw target $y$, set $y'=\min(y,1-AE)$ for fixed $A>2+2M/m$. Choose the grid point $J(y)$ whose reported doubling value is closest to $y'$. The exact half-time preimage $H^{-1}(H(y')/2)$ is within $h$ of a grid point, so the selected report has residual at most $\epsilon+(2M/m)h$. Its true doubling value stays below saturation by the margin in $y'$. Converting back to time gives
+$$
+H(J(y))=\tfrac12 H(y)+O(E).
+$$
+The same doubling table supplies this operation for every target.
+
+Put $c=J(1)$, so $H(c)=1/2+O(E)$. Start with raw node zero. From any raw node $y$ with intended time $t$, make two children $J(y)$ and the clipped report $\widetilde\Phi_H(c,J(y))$, with intended times $t/2$ and $(1+t)/2$. Each child time error is at most half its parent's error plus $O(E)$. Level $k$ therefore contains raw nodes for every $j/q$ with uniform error $O(E)$. Each parent requires one query for its right child, for a total of $q-1$ additional reads and $2q$ queries overall. Append the known endpoint $1$. To estimate any raw input, find its closest constructed node and return that node's intended time. The ideal raw grid spacing is at most $1/(mq)$, and each approximate node is within $O(E)$ of its ideal location. This gives the stated upper bound.
+
+For the lower bound, run any deterministic strategy on the identity calibration. Mark each query's two raw inputs and exact clipped output, along with the endpoints. At most $3T+2$ points are marked. In a longest gap add a tent perturbation of identity, with slopes chosen to keep the resulting calibration between the same Lipschitz bounds. Its height has order at least $T^{-1}$. All marked points remain fixed, so the adaptive sequence can give identical reports throughout. The common midpoint construction for full composition supplies the other $\Omega(\epsilon)$ term.
+
 ## What changes when three equal legs are also recorded? {#ou-observed-clock-two-three-multiplicity}
 
 `ARGUED`. Use only the two maps $D_q(y)=H^{-1}(\min\{qH(y),1\})$ for $q=2,3$, with the bi-Lipschitz bounds $0<m<1<M$. Let $\omega=\log_2 3-1$ and let $q_j$ be its continued-fraction denominators. Exact data determine the calibration uniquely. For sufficiently small positive noise, take $q_j\le\epsilon^{-1/2}<q_{j+1}$. The worst uniform error has order
