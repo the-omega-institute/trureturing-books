@@ -226,6 +226,29 @@ $$
 
 最后条件化到可行事件 $\|a\|_\infty\le1$。截断后的系数误差至多为 $1+\|a\|_\infty$。由并集界，高斯尾概率至多为 $2n\exp(-u^2/(2\sigma^2))$。积分得立方体以外对期望的贡献至多为 $(4+2\sigma^2)n\exp(-1/(2\sigma^2))$。小的固定 $c_0$ 使该贡献小于未条件化下界的一半，因此可行先验仍有固定正的平均系数误差。先验与种子独立，故某个固定可行的钟在策略随机性下达到 $Lr^2$ 级的期望下界。
 
+### 一组路线读数能同时恢复时钟曲率和局部时率吗？ {#ou-forward-clock-holder-curvature-and-rate}
+
+`MODEL / ARGUED`。保持同一截面和矩形，假设时钟一形式为 $C^2$，曲率 $K$ 的 $\alpha$-Hölder 半范数至多为 $L>0$，其中 $0<\alpha\le1$。用 $T$ 次比较，每次绝对误差至多为 $\epsilon$。固定 $L$、$T$ 充分大且 $\epsilon$ 充分小时，两种损失的最优量级分别为
+$$
+\begin{aligned}
+\|\widehat K-K\|_{\infty,W}
+&\colon \Theta\!\left(L T^{-\alpha/2}
+                +L^{2/(2+\alpha)}\epsilon^{\alpha/(2+\alpha)}\right),\\
+\inf_F\|\widehat\omega-\omega-dF\|_{\infty,W}
+&\colon \Theta\!\left(L T^{-(1+\alpha)/2}
+                +L^{1/(2+\alpha)}\epsilon^{(1+\alpha)/(2+\alpha)}\right).
+\end{aligned}
+$$
+同一组固定矩形读数达到两项上界。两项下界都适用于自适应随机比较，损失取算法随机性下的期望。
+
+沿用以 $V$ 左下角为公共顶点的网格读数，网格单元边长与 $h$ 同阶。在每个单元中，四角读数的混合差除以面积，给出 $K$ 的单元均值，误差至多 $C\epsilon/h^2$。均值与单元中任一点的 $K$ 值相差至多 $CLh^\alpha$。用半径 $h$ 的核平滑单元估计可得到连续估计，仍有 $O(Lh^\alpha+\epsilon/h^2)$ 的一致误差。
+
+对一形式使用同一批读数构造 $(\partial_t\widehat U^I_h)\,dt$。单元均值被扣除后，剩下的曲率至多为 $CLh^\alpha$，因此逐单元原函数的范数至多为 $CLh^{1+\alpha}$。平移修正 $R_h$ 中的曲率变化至多为 $L|\theta v|^\alpha$，再乘以 $|v|$ 给出同阶的界。卷积后的读数误差经一次微分为 $O(\epsilon/h)$。所以扣除端点势后的误差至多为 $C(Lh^{1+\alpha}+\epsilon/h)$。两项估计都取 $h$ 与 $\max(T^{-1/2},(\epsilon/L)^{1/(2+\alpha)})$ 同阶。
+
+下界使用半径 $r$ 的局部扰动 $cLr^{1+\alpha}\phi((z-z_j)/r)\,dx$，其中 $\phi$ 是固定光滑轮廓，中心的 $\partial_s\phi-\partial_t\phi$ 为正。曲率扰动为 $Lr^\alpha$ 级，Hölder 半范数至多为 $CcL$。在不同支撑各取一点时，将两个曲率值分别同另一个点处的零值比较，可知相离圆盘上的扰动以系数 $|a_j|\le1$ 叠加后，整体半范数仍至多为 $2CcL$。取小的固定 $c$ 即满足先验。单一扰动沿任一前向路线的积分至多为 $CLr^{2+\alpha}$。取 $r$ 为 $(\epsilon/L)^{1/(2+\alpha)}$ 的足够小的固定倍数，扰动钟与常数钟可共享中点读数，给出两个噪声下界。
+
+为得到预算下界，取 $2(T+1)$ 个相离圆盘，$r$ 与 $T^{-1/2}$ 同阶，沿用[随机路线的系数下界](#ou-forward-clock-randomized-finite-endpoint)。在每个圆盘中心用曲率估计除以已知的扰动曲率，或用内部小正方形的回路读数除以已知通量，分别得到同一组系数的估计。系数误差的固定下界转化为 $Lr^\alpha$ 级的曲率误差和 $Lr^{1+\alpha}$ 级的一形式商误差。
+
 ## 子午截面的路线比较能检出哪些环流？ {#ou-forward-clock-global-winding}
 
 `MODEL / ARGUED` 在有限斜率模型的极小圆弧体正则截面上，把方位角保留为模 $2\pi$ 的坐标。设 $\omega=A\,dx+B\,d\varphi$ 闭合，且允许 $|d\varphi/dx|\le M$，其中 $M\ge1$。角周期
