@@ -2880,6 +2880,7 @@ def verify_native_prime_brackets(cells, children, gain, target):
     verify_joint_prime_heights(cells, orbits, gain, target)
     verify_clock_splices(cells, gain)
     verify_inherited_turns(cells, gain)
+    verify_exact_prime_path(cells, children, gain)
     verify_native_address_tapes(tapes)
     worst_derivative = max(derivatives.values())
     assert worst_derivative == 1
@@ -2951,6 +2952,152 @@ def summarize_edge_returns(orbits):
         assert height*error < arb.pi() < (height+1)*error
         print("111 upper endpoint, periods",cycle,"integer observing height",height,
               "scaled error", (height*error).str(14))
+
+
+def verify_exact_prime_path(cells, children, gain):
+    """Check the rational endpoint obstruction and an exact two-leg reference."""
+    from collections import Counter
+    from flint import acb
+    def at(coefficients, m):
+        u, v, w = coefficients
+        return (u*m+v)*m+w
+
+    families = Counter()
+    for frame in cells.values():
+        g = frame.transpose()*frame
+        norms = [tuple(map(int, (9*g[1, 1], 6*g[i, 1], g[i, i]))) for i in (0, 2)]
+        families[tuple(sorted(norms))] += 1
+    assert len(families) == 36
+    exclusions = Counter()
+    for (first, last), count in families.items():
+        roots = [any(at(poly, m) % 263 == 0 for m in range(263)) for poly in (first, last)]
+        if first == last:
+            exclusions["equal"] += count
+        elif not any(roots):
+            exclusions["263"] += count
+        else:
+            for modulus in (8, 16, 32):
+                squares = {i*i % modulus for i in range(modulus)}
+                if all(263*at(first, m)*at(last, m) % modulus not in squares for m in range(modulus)):
+                    exclusions[str(modulus)] += count
+                    break
+            else:
+                assert roots.count(True) == 1
+                F, G = (first, last) if roots[0] else (last, first)
+                if F == (189, 60, 5):
+                    assert G == (189, 96, 13)
+                    multipliers = (63, 18, -63, -6, 12)
+                else:
+                    assert (F, G) == ((45, 60, 21), (45, 48, 13))
+                    multipliers = (-15, -6, 15, 10, 4)
+                u, v, y, z, constant = multipliers
+                # A cubic identity is certified by four distinct evaluations.
+                assert all((u*m+v)*at(F,m)+(y*m+z)*at(G,m) == constant for m in range(4))
+                assert all(at(G,m)%3 == 1 for m in range(3))
+                assert {at(F,m)%4 for m in range(4)} == {1,2}
+                exclusions["Bezout"] += count
+    assert exclusions == {"equal":8, "263":24, "8":18, "16":8, "32":2, "Bezout":4}
+    print("Repeated middle turns: all 64 endpoint square classes excluded.")
+
+    # Without the middle-tail restriction, the third complete frame changes the square test.
+    def compatible(frame):
+        gram = frame.transpose()*frame
+        product_norm = int(gram[0,0]*gram[2,2])
+        return product_norm % 263 == 0 and isqrt(product_norm//263)**2 == product_norm//263
+
+    assert not any(compatible(frame) for frame in cells.values())
+    totals = [0, 0]
+    for first in cells.values():
+        for second in cells.values():
+            prefix = first*second
+            totals[0] += compatible(prefix)
+            totals[1] += sum(compatible(prefix*third) for third in cells.values())
+    assert totals == [0, 12]
+
+    def column(matrix, j):
+        return tuple(int(matrix[i,j]) for i in range(3))
+
+    def dot(x, y):
+        return sum(a*b for a, b in zip(x, y))
+
+    leaf = cells[0,0,0]*cells[1,2,0]*cells[1,1,1]
+    A, C = column(leaf, 0), column(leaf, 2)
+    address = ((0,0,0),(1,1,0),(0,0,0),(0,3,0),(0,0,0),(0,0,0),(2,1,2),(0,0,0),(0,2,2))
+    location = cells[address[0]]
+    for frame_word in address[1:]:
+        location = location*cells[frame_word]
+    B = column(location, 2)
+    assert (A,B,C) == ((67,14,7), (17095,4799,202), (73,15,8))
+    assert dot(A,A)*dot(C,C) == 263*318**2
+
+    def intermediate_quotient(v):
+        return Fraction(dot(A,v)*dot(v,C), dot(v,v))
+
+    assert intermediate_quotient(B) == 16*318 == 5088
+    prefix = cells[0,0,0]*children[1]
+    assert min(intermediate_quotient(column(prefix,j)) for j in range(3)) == 5031
+    prefix = prefix*children[2]
+    assert min(intermediate_quotient(column(prefix,j)) for j in range(3)) == Fraction(195003,38) > 5088
+    print("Native two-leg clock equals log(2) through prefix 0001; the 00012 minimum is 195003/38.")
+
+    def delay(r):
+        return gain/2*(arb(r.numerator)/r.denominator).log1p()
+
+    zeros = acb.zeta_zeros(1,149)
+    for depth, height, count in ((3,177,67),(4,316,148)):
+        assert arb(height).zeta_nzeros().unique_fmpz() == count
+        assert zeros[count-1].imag < height < zeros[count].imag
+        legs, levels, distances, wrong = [], [], [], set()
+        for word, initial in cells.items():
+            frame = initial * cells[1,1,1]**depth
+            gram = frame.transpose()*frame
+            N = int(gram[0,0])
+
+            def tangent(j):
+                return Fraction(N*int(gram[j,j]), int(gram[0,j])**2)-1
+
+            direct = delay(tangent(2))
+            r, j = max((tangent(edge),edge) for edge in (1,2))
+            full = delay(r)
+            budget = arb(2).log()-direct
+            assert budget > 0
+            repetitions = floor_certified(budget/(2*full))
+            leftover = budget-2*repetitions*full
+            b = int(gram[0,j])
+            disc = N*int(gram[j,j])-b*b
+            low, high = (0,1), (1,0)
+            part, level = arb(0), 0
+            while level % 3 or not leftover-2*part < arb(1)/(16*height**2):
+                p, q = low[0]+high[0], low[1]+high[1]
+                proposed = delay(Fraction(disc*p*p, (N*q+b*p)**2))
+                if 2*proposed < leftover:
+                    low, part = (p,q), proposed
+                else:
+                    assert 2*proposed > leftover
+                    high = p,q
+                level += 1
+            assert 0 <= leftover-2*part < arb(1)/(16*height**2)
+            legs.append(2*repetitions+2*int(low[0]>0))
+            levels.append(level//3)
+            H = Fraction(int(gram[0,2]*gram[1,1]), int(gram[0,1]*gram[1,2]))
+            if H == 1:
+                continue
+            t = direct + 2*repetitions*full + 2*part
+            s = t + gain*(arb(H.numerator)/H.denominator).log()
+            value = sum((z.imag*s).sin()-(z.imag*t).sin() for z in zeros[:count])/height
+            assert value > 0 or value < 0
+            distances.append(abs(value)/2)
+            if (value < 0) != (H > 1):
+                wrong.add(word)
+        if depth == 3:
+            assert not wrong and (min(legs),max(legs),min(levels),max(levels)) == (2,194,2,92)
+            assert all(x > arb("0.00026496828771") for x in distances)
+            assert any(x < arb("0.00026496828772") for x in distances)
+        else:
+            assert wrong == {(0,0,3),(2,2,3),(3,3,1)}
+            assert (min(legs),max(legs),min(levels),max(levels)) == (4,330,3,357)
+        print("Single-trajectory prime reference at", height, "prefix legs", min(legs), max(legs),
+              "final-ray frames", min(levels), max(levels), "inverted signs", sorted(wrong))
 
 
 def verify_inherited_turns(cells, gain):
