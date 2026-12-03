@@ -1,0 +1,370 @@
+# Short waist matches and rational obstructions
+
+## Five edges cannot match the displayed rational three-edge returns {#ou-waist-three-five-fixed-targets}
+
+Fix any of the displayed rational three-edge returns at $z=11/24$, on either arm of any reflected pair. No rational five-edge return on the opposite arm simultaneously matches its physical length, reset product and common ordinary transport. [Rational three-edge target construction](appendix-a-waist-genus-one.md#ou-waist-independent-rational-return)
+
+Pull back to $A\to D$. For the other arm let $u$ be its incoming reference tangent, $p=P u$ the transport of $u$ along the fixed three-edge return, $w=A\times u$, and $v=D\times p$. After four right joins the transported incoming reference is normal to the last edge plane. Hence signed first and last angles $a,d$ give
+$
+Y=\cos a\,A+\sin a\,w,\quad T=-\sin a\,A+\cos a\,w,\quad
+W=\cos d\,D-\sin d\,v,\quad U=\sin d\,D+\cos d\,v.
+$
+The sign chosen for the last tangent orientation is included in $d$. The second and fourth edge planes have normals $T,U$. The middle edge plane contains both, since its tangent at each middle join is perpendicular to the adjoining edge tangent.
+
+Put $c=T\cdot U,\ q=1-c^2,\ B=Y\cdot U,\ F=u\cdot U,\ E=T\cdot W,\ G=T\cdot p$. If $T,U$ are parallel, the middle edge has collinear endpoints. If $c=0$, the middle edge has angle $\pi/2$. Both are excluded by strict acuteness. The two middle vertices are therefore the normalized projections of $U$ and $T$ off each other, with their signs fixed by $B,E$. Their mutual cosine is $k=-\operatorname{sgn}(B)\operatorname{sgn}(E)c>0$, and the sine is $\sqrt q$. The reset product and length phase are
+$
+\rho_5=-\frac{\cos a\cos d\,cBE}{q},\qquad
+e^{iL_5}=H_5(k+i\sqrt q)/q,\quad
+H_5=(\cos a+i|\sin a|)(\cos d+i|\sin d|)
+          (|B|+i|F|)(|E|+i|G|).
+$
+Here $B^2+F^2=E^2+G^2=q$. Thus for rational outer controls, rationality of the interior marks is equivalent to rationality of the length phase. In particular, matching the rational target phase $U_3=e^{iL_3}$ gives $\operatorname{Re}(U_3\overline{H_5})=kq$ and $\operatorname{Im}(U_3\overline{H_5})>0$. The latter two conditions also recover $\sqrt q=\operatorname{Im}(U_3\overline{H_5})/q$ exactly.
+
+The real-part equation and $\rho_5=\rho_3$ already suffice for the exclusion. Because $cBE<0$, the sign choices for $(B,F,c)$, or independently $(E,G,c)$, can be reversed together without changing the necessary equality. Normalize the sign multipliers for $B,E$ to positive and that of $c$ to negative. The remaining four bits give $16$ formal sign choices. No sign inequalities are added to the polynomial systems. Clearing denominators produces polynomials in $t=\tan(a/2)$ and $s=\tan(d/2)$. At an acute candidate all removed factors are nonzero. For each of the eight displayed targets, every resultant eliminating $s$ is nonzero, and all rational linear roots lie outside $(-1,1)$. The first edge is acute, so its signed half-angle tangent lies in that interval. This excludes the five-edge match to each fixed target. The rational family of possible three-edge targets remains available to the general three-versus-five problem.
+
+### Targets with first half-angle denominator at most 262144
+
+Keep the same four mountings and both choices of the target departure. Write the target's signed first half-angle control as $v=n/d$ in lowest terms. There is no strictly acute rational five-edge match to any strictly acute rational three-edge target with $d\le262144$. The five-edge controls may have arbitrary height.
+
+Let $u$ be the target departure normal and $w=A\times u$. Write $(A\cdot D,w\cdot D,u\cdot D)=(h_0,w_0,u_0)/L$ with integer numerators and positive $L$. Put $C=d^2-n^2$ and $S=2nd$. For $0<|n|<d$, the target's first vertex is $(CA+Sw)/(d^2+n^2)$. Define $X=h_0C+w_0S$ and $Y=u_0(d^2+n^2)$. The endpoint condition forces the square of the last cosine to be $(X^2+Y^2)/(L^2(d^2+n^2)^2)$. Strict acuteness requires $X>0$ and $w_0C-h_0S\ne0$. Together with the positive rational square root these conditions construct the acute target. A scan over primitive $(n,d)$ with an integer square test therefore enumerates every target in the stated range.
+
+The exact count is four on each original three-edge departure, two on each short-first one-turn departure, and fifteen on each long-first one-turn departure, giving 50 labeled targets across the four mountings. The 800 affine resultants have $t=\pm1$ as their only rational linear roots. Both roots force a right angle. Through denominator 65536, independent Python and C++ enumerations agree on 42 targets, and the elimination checks 672 resultants. Above that cutoff, both enumerations add the original-departure control $-25690/82549$ with last cosine $2784/3145$ in all four mountings, and the two long-first one-turn controls $-2573/160675$ and $-107525/236292$ in the negative mounting. Their positives belong to the positive mounting. This adds eight labeled targets and 128 resultants.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-five-bounded-targets.py
+~~~
+
+### Every algebraic family over the three-edge target has even degree
+
+The same exclusion holds as a specialization of the rational function field of the three-edge return curve. Suppose two rational functions on that curve supplied the first and last half-angles of a matching five-edge arm at infinitely many points. There are finitely many length-factor signs, so at least one choice gives identities in the reset and phase polynomials. At the corresponding displayed rational three-edge point, each rational function has a well-defined projective value. The ordinary transport and the reset of the three-edge arm are regular at that point. For its length phase the replay allows all eight formal choices of the three sine signs, covering continuation of the polynomial identity beyond the original real sign region.
+
+At each displayed target let $p=P u$ as above. The rational number $1-(u\cdot p)^2$ is positive and nonsquare. In an odd-degree number field it remains nonsquare, and so does $-1$. Thus the finite half-angle denominators are nonzero. An odd-degree number field has a real embedding, so if $q=0$ the unit directions $T,U$ are parallel. They would lie on the common line of $u^\perp$ and $p^\perp$, which has no unit vector over this field because $1-(u\cdot p)^2$ is nonsquare. Hence the factors stripped from the affine elimination are all nonzero.
+
+The 1024 affine resultants at the eight targets, over all phase and sign choices, have only the linear factors $t\pm1$ and irreducible factors of even degree. For each nonlinear factor the replay finds a prime where its monic reduction has a constant GCD with $X^{p^k}-X$ for every positive odd $k$ below its degree. A rational monic factor reduces with the same degree at that prime and its reduction can use only even-degree irreducible factors. There can therefore be no nonlinear root in an odd-degree number field. At $t=\pm1$ the first cosine is zero, which contradicts the nonzero $q$ and positive target reset. The projective boundary equations have no common point over an algebraic closure, by the constant GCD and double-infinity checks.
+
+Now suppose an integral smooth projective curve supplies such half-angles in its function field and maps finitely and dominantly to the three-edge target curve. If the degree were odd, a fibre above one of the displayed smooth rational points would contain a closed point of odd residue degree. This follows because the degrees weighted by the ramification indices sum to the degree of the map. The two half-angles extend as maps to projective lines and satisfy the homogeneous equations at this closed point, while the target coefficients remain regular there. The preceding odd-degree obstruction gives a contradiction. In particular, two rational functions of the target cannot supply a matching five-edge arm. Individual rational matches on other fibres remain open.
+
+### A rational test retains the signed Spin lift
+
+For each rational arm let $c_j,s_j$ be its edge cosine and positive sine, $N$ the ordered product of the quaternions $(1+c_j,X_{j-1}\times X_j)$, and $C=\prod_j(1+c_j+i s_j)$ with $i$ commuting with the quaternion coefficients. The rational element $J=N/C$ equals $e^{-iL/2}Q$ for the signed shortest-arc lift $Q$. Quaternion conjugation fixes the central $i$, so $J\overline J=e^{-iL}$. Equal $J$ gives equal length phases and couples a $2\pi$ change of total angle to a sign change in the lift. For four edges on each side both total angles are in $(0,2\pi)$, so equality of $J$ is equivalent to exact length and signed Spin equality.
+
+For $m$ against five edges with $m=3$ or $4$ and equal reset, the same equivalence holds. The only possible nonzero phase wrap has $L_5=L_m+2\pi$, with $L_m<\pi/2$. Removing any edge from the five-edge path leaves four acute angles of sum less than $2\pi$, so every angle on that arm exceeds $L_m$. Every angle on the shorter arm is at most $L_m$. This gives $\rho_5<\cos^5 L_m<\cos^m L_m\le \rho_m$, contrary to equal reset. The argument requires only the acute angle lists and their equal reset products.
+
+For an arbitrary number of acute edges, augment $J$ by an integer counted from the rational prefix phases $z_j=\prod_{k\le j}(c_k+i s_k)$. Assign the upper and lower half-circles arguments in $[0,\pi)$ and $[\pi,2\pi)$ respectively. The signs of the two rational coordinates decide membership, with $1$ in the upper half and $-1$ in the lower. Each step increases the unwrapped angle by less than $\pi/2$. A crossing from the lower half to the upper therefore counts exactly one passage through the positive real cut, including a step that lands on $1$. The count is $\lfloor L/(2\pi)\rfloor$. Equality of both the count and $J$ is equivalent to equality of the entire angle and signed Spin lift, even in the three-versus-six branch.
+
+The signed Spin check also follows from ordinary transport for paths inside a common clock cap of sufficient margin. For a unit clock direction $K$, use the positive shortest-arc lift $G(X)$ from $K$ to $X$ at every vertex. In this gauge the signed edge lift from $X$ to $Y$ normalizes the axial quaternion $S+TK$, where $S=1+K\cdot X+X\cdot Y+Y\cdot K$ and $T=K\cdot(X\times Y)$. This follows by multiplying $G(Y)^{-1}E(X,Y)G(X)$ and using the positive normalization. For angular radii $r_X,r_Y$ from $K$, its phase is the argument of $1+\tan(r_X/2)\tan(r_Y/2)e^{i\phi}$, with $\phi$ the azimuth difference. Thus if both endpoints have overlap at least $c>0$, the phase magnitude is at most $\arcsin((1-c)/(1+c))$. The edge gauges cancel in the ordered path product, leaving an axial phase which sums these signed contributions. Equal ordinary transports require the two angular sums to differ by a multiple of $\pi$. For four and five edges with all overlaps at least $1/2$, the difference has magnitude at most $9\arcsin(1/3)<\pi$. The inequality follows from $\sin(3\arcsin(1/3))=23/27<\sqrt3/2$ and $3\arcsin(1/3)<\pi/2$. This forces equal signed lifts. Any opposite-sign pair with positive clock must therefore reach an overlap below $1/2$.
+
+The rank-two base curve gives another fixed target in the long-first negative mounting on the original one-turn departure. Take signed first half-angle tangent $-10334/19115$ and last cosine $75093987/81409445$. All three arcs are strictly acute. The four vertex overlaps with the reflected fixed-start clock are above $1/2$, giving the same lower clock bound along the minor arcs. Substituting its actual phase and reset into the five-edge equations gives 16 degree-96 resultants. Their only rational linear roots are $\pm1$, excluded by strict acuteness. Thus this additional target admits no rational five-edge match at any control height.
+
+### A six-edge arm reduces to a four-edge middle path
+
+At a fixed three-edge target let $P$ be its ordinary transport and $p=P u$ for the other incoming unit tangent $u$. On a matching six-edge arm five right turns exchange tangent and normal lines an odd number of times. The final tangent line must therefore be that of $p$. Use signed outer angles $\alpha,\beta$ and points $Y=\cos\alpha\,A+\sin\alpha(A\times u)$ and $W=\cos\beta\,D-\sin\beta\,p$. Let $T$ be the signed reference arrival tangent at $Y$, obtained by the ordinary rotation $P_1$ on the first edge from $A$ to $Y$. Let $P_6$ be the ordinary rotation from $W$ to $D$ on the last edge. The required middle transport is $P_6^{-1} P P_1^{-1}$. It maps $T=P_1(A\times u)$ to $D\times p$, since the last edge preserves that normal.
+
+The four-edge formula now applies from $Y$ to $W$ with incoming $T$ and terminal reference $D\times p$. The outer angle choices and the signed first angle of this middle path give three rational half-angle controls. A collapse of the middle normalization root would make the two vertices of its third edge collinear, which strict acuteness excludes. With nonzero positive root $q_M$, the rational middle phase data are $B_M$ and $\Lambda_M$ in the earlier four-edge formula $e^{iL_M}=B_M(\Lambda_M+i q_M)$. If $\xi_\alpha,\xi_\beta$ are the two rational outer edge phases, equality with the target phase $U_3$ forces
+$
+\operatorname{Re}(U_3/(\xi_\alpha\xi_\beta B_M))=\Lambda_M,\qquad
+q_M=\operatorname{Im}(U_3/(\xi_\alpha\xi_\beta B_M))>0.
+$
+These identities recover the middle radical from the three rational controls. The reset product of the middle path is multiplied by $\cos\alpha\cos\beta$. Checking that product, the signs and inequalities of the marked path, and the rational $J$ with its winding count gives an exact test for a fixed-target three-versus-six candidate.
+
+At the eight displayed targets the reset alone excludes six-edge arms whose two outer half-angle tangents both have reduced denominator at most 24. For each fixed pair of outer controls the middle reset equation, after clearing the positive denominators, has degree at most eight in the signed first half-angle of the middle path. The replay computes all $128164$ nonzero reset polynomials for each target and finds no rational root compatible with a strict first angle and a positive middle normalization. The middle half-angle has no height restriction in this calculation.
+
+There is also an infinite excluded family beyond that denominator bound. Put $M=284487=3\cdot7\cdot19\cdot23\cdot31$ and take the outer half-angle tangents $1/(25+Mj)$ and $1/(2+Mk)$ for integers $j,k\ge0$. For the eight targets in table order, with each original departure first, the seed polynomial at $(1/25,1/2)$ has no root over the entire projective line modulo the respective primes $7,3,31,19,7,31,7,23$. The original data and outer angle formulas have unit denominators there. Both outer controls retain their seed residues and the homogeneous degree-eight reset polynomial retains its reduction for every $j,k$. A rational middle half-angle would reduce to a projective root, which gives the exclusion.
+
+The reset also rules out winding at these eight fixed targets. If the length phases agree and the angles differ, the acute edge counts allow only $L_6=L_3+2\pi$. Strict concavity of $\log\cos$ on $(0,\pi/2)$ gives
+
+$$
+\rho_6\le \cos^6(L_6/6)<\cos^6(\pi/3)=1/64.
+$$
+
+All eight exact target resets exceed $1/64$. Equality of reset and $J$ therefore gives equality of full length and signed Spin.
+
+The simultaneous congruences impose no bound on the outer denominators. Let $V$ be the first endpoint of the middle path, $U$ its reference arrival tangent, and $H=D\times p$. Put $\ell=U\cdot(W\times H)$, $m=U\cdot W$, $n=U\cdot H$, $q=q_M$, and $(M,N)=(m/q,n/q)$. Represent the normalization by the two circle points $(\ell,q)$ and $(M,N)$ with relation $q(M,N)=(m,n)$. At an inert prime $p_0\equiv3\bmod 4$ the coordinates of every rational circle point are integral, since leading terms at a negative valuation would give a nonzero solution of $X^2+Y^2=0$. At modulus $8$ use the eight residue pairs satisfying $X^2+Y^2=1\bmod16$. This covers every rational circle point because the sum of two odd squares has 2-adic valuation one, which also rules out negative coordinate valuations for norm one.
+
+For each outer pair, enumerate the middle first angle and the compatible normalizations. With $F=MW+NH$, the six-edge reset is the product of $M(V\cdot F)$ and the cosines of edges one, two and six. A single edge contributes $((1+c)+s v+i(-s+(c-1)v))/2$ to $J$, where $c,s$ are its cosine and positive sine and $v$ is its directed unit axis with $X\times Y=sv$. This follows by expanding the signed shortest-arc lift times the inverse half-angle phase. The replay keeps each sine sign tied to its axis and clears the powers of two before comparing the two ordered products. When the normalization vanishes modulo an inert prime, the replay still enumerates the entire allowed direction circle.
+
+Among the $64$ outer pairs modulo $8$, the four original three-edge departures each retain $64$ and the other four each retain $16$. Combining the reset, length phase and $J$ tests modulo $8$ and the primes $3,7,11,19,23,31,43,47$ leaves fewer than $14/100000$ of the Chinese remainder classes at each of the eight targets. Every excluded class applies at arbitrary height. Rational synchronization in the remaining classes remains open.
+
+The outer frames also give a direct test when they coincide modulo a prime power. Suppose $u\cdot H=0\bmod p_0^k$ and put $Y_0=u\times H$. The conditions $H=\delta T$ and $W=\epsilon Y$ modulo $p_0^k$ specify four outer control pairs. The first pair is $\delta(H\cdot(A\times u),-H\cdot A)$ and the last is $\epsilon\delta(D\cdot Y_0,-p\cdot Y_0)$, with independent signs $\delta,\epsilon$. These are the coordinates in the two orthonormal frames.
+
+Put $a_0=H\cdot(A\times u)$ and $b_0=D\cdot Y_0$ and suppose both valuations are below $k$. With $X=cM$ and $Z=V\cdot F$, where $c$ is the first middle cosine, we have $Z=\epsilon X\bmod p_0^k$ and $\cos\alpha\cos\beta=\epsilon a_0b_0\bmod p_0^k$. If the valuation of $X$ reaches $k$, the normalized reset $\rho/(a_0b_0)$ has valuation at least $2k$. Otherwise $XZ$ has valuation $2v_{p_0}(X)$ and its leading unit is $\epsilon$ times a nonzero square. The outer cosine product cancels $\epsilon$. Thus a normalized reset of valuation below $2k$ must have even valuation and square leading unit modulo $p_0$.
+
+This test excludes six families of outer residue classes, with four signed outer pairs in each family. For example, the original three-edge departure in the long-first positive mounting has base controls $(110,120)$ and $(120,99)$ modulo $121$. The first and last outer cosines have $11$-adic valuations one and zero, and the target reset has valuation two. The normalized valuation is one, excluding all four sign choices.
+
+When both outer cosines are units modulo an inert prime $p_0$, the length phase gives a further test. If the first middle circle is $(c,s)$, then $m=-\epsilon s$, $n=0$ and $\ell=\epsilon\delta c$. For $s\ne0$, we have $M=\pm1,N=0$, giving $F=\epsilon MY,\ Z=-\delta MV$. Removing the two pure sign factors reduces the middle phase to $\epsilon(c\pm is)(c\pm is)$. For $s=0$, we have $q=0,c=\pm1$ and $F=\epsilon MY+\delta NT$, $Z=c(-\epsilon NT-\delta MY)$. The product is now $\epsilon(M\pm iN)(M\pm iN)$. The two signs are independent. Put $R=\rho/(a_0b_0)$, so $R=c^2M^2$ modulo $p_0$. The outer phase product contributes the same sign $\epsilon$, which cancels. Thus dividing the target phase by the four signed products of the base outer phases must produce at least one real part equal to $1$ or $2R-1$. The replay excludes one family at each of $1571,4211,271,78979,256771$, where all five normalized resets already satisfy the square condition.
+
+Prime-power congruences also exclude outer frames that do not coincide. For the short-first negative three-edge target on the one-turn departure, the endpoint and tangent data modulo $49$ are $A=(12,0,47)$, $D=(21,0,48)$, $u=(47,0,37)$, $p=(1,42,21)$, with reset $28$. The outer pairs $(30,40),(35,48)$ produce noncoincident frames modulo $7$. This class passes the joint tests modulo $7$. All $56$ compatible normalized directions violate reset modulo $49$. The same exclusion holds for all targets with those data modulo $49$. The outer half-angle tangents $1/(2+49j),1/(13+49k)$ stay in the excluded class for independent integers $j,k\ge0$.
+
+For that same short-first negative target, use the signed six-edge chart with vertices $A,Y,V,-Z,F,W,D$. In phase order the six signed sines are $-s_\alpha,s_c,T\cdot Z,q,-N,s_\beta$, where $s_c$ is the sine of the first middle control and $T$ is the first edge's reference arrival tangent. Keeping these signs tied to the axes in $J$, the projective replay gives the following necessary residues of the central sine $q$.
+
+| Prime | Allowed residues of $q$ |
+|---:|---|
+| 31 | $2,4,10,13,18,20,21,24,27,29$ |
+| 43 | $2,3,7,8,9,13,17,18,20,25,26,30,34,35,36,40,41$ |
+
+The replay again retains every compatible direction when $q=0$ modulo the prime. Neither set contains zero, so $q$ is a unit at both primes on every rational solution of these signed equations. These restrictions apply to arbitrary rational central controls.
+
+This fixed signed system has a real obstruction to a physical match. Put $w=A\times u$. The exact target gives $A\cdot H<-1/4$, $w\cdot H>1/4$, and $u\cdot H<-1/4$. If the first and second declared angles and $q$ are positive acute, then $c_\alpha-s_\alpha>1$ and $c_c+s_c>1$. Hence
+$$
+-Y\cdot H>\frac{c_\alpha-s_\alpha}{4}>\frac14,
+\qquad U\cdot H=-s_c(Y\cdot H)-c_c(u\cdot H)>\frac14.
+$$
+The normalization gives $N=(U\cdot H)/q>1/4$. The fifth declared sine $-N$ is then negative. Therefore every strictly acute spatial path in the fixed signed system has a negative declared angle somewhere.
+
+Changing a negative declared angle $\theta$ to its physical positive angle reverses its axis and preserves the short-edge Spin lift. It multiplies its $J$ factor by $\exp(-i|\theta|)$. Let $S_-$ be the sum of these absolute values over all negative declared angles. Since the matched reset exceeds $1/64$, the total physical length $L$ is less than $2\pi$ by the log-cosine bound above. Thus $0<S_-\le L<2\pi$, and the factor $\exp(-iS_-)$ changes the full joint invariant. Equality of the declared $J$ with the target excludes equality of physical $J$ throughout this fixed chart.
+
+#### The clock obstruction in an acute six-edge chart
+
+Use the short-first negative one-turn target with signed first control $-615/748$ and last cosine $4/5$. Its reflected fixed-start clock is the overlap with the unit direction $K$. In the six-edge chart $A,Y,V,Z,-F,W,D$, take signed outer angles $a<0$, $b>0$, and positive first middle angle $c$. Put $w=A\times u$, $Y=\cos a\,A+\sin a\,w$, $U=-\sin c\,Y-\cos c\,u$, and $W=\cos b\,D-\sin b\,p$. Let $H=D\times p$, $L=W\times H$, $\ell=U\cdot L$, and $q=\sqrt{1-\ell^2}$. The middle vertex is $Z=(L-\ell U)/q$.
+
+Write $U=-xA+yw-zu$, with $x,y,z\ge0$ and $x^2+y^2+z^2=1$. For $P_v(U)=K\cdot v-(K\cdot U)(v\cdot U)$, the exact coefficients give lower bounds
+
+$$
+\begin{aligned}
+P_p(U)&>\frac{(2x-5z)^2}{50}+\frac{x^2}{50}+\frac{3y^2}{10}+\frac{z^2}{5}\ge\frac1{50},\\
+P_D(U)&>\frac{(y-z)^2}{4}+\frac{x^2}{10}+\frac{7y^2}{20}+\frac{z^2}{4}\ge\frac1{10}.
+\end{aligned}
+$$
+
+Since $L=-\cos b\,p-\sin b\,D$, we obtain $K\cdot Z=-(\cos b\,P_p+\sin b\,P_D)/q<-1/50$ throughout the acute chart. Here $0<q\le1$ and $\cos b+\sin b\ge1$. The signed half-angle controls $(-1/20,1/10,3/4)$ give an explicit acute right-join path in the chart. Its negative overlap precludes a positive fixed-start clock. The same obstruction applies throughout this chart before any matching tests on reset and signed Spin.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-clock-obstruction.py
+~~~
+
+For the middle signs $(e_Z,e_F)$ the actual transport takes $u$ to $-e_Ze_Fp$. Along the first two arcs the vector becomes $-U$. The third arc preserves that normal. On the middle arc $F=qU-\ell Z$, so the rotation from $e_ZZ$ to $e_FF$ takes $-U$ to $e_Ze_FL$. The fifth arc preserves $L$, and the last takes $L$ to $-p$. Equal middle signs therefore exclude common ordinary transport in every acute control sector.
+
+In the sector $a<0,b>0,c>0$, the negative clock bound excludes $(+Z,-F)$. For $(-Z,F)$, positive overlaps at $Y,W$ bound the absolute first and last half-angle controls by $1/2$. The exact inequalities are $K\cdot A<(4/3)K\cdot w$ and $K\cdot D<(4/3)K\cdot p$. The projection $U\cdot H>1/4$ bounds the middle normalization away from zero. On the resulting compact control box the two middle exterior cosines are $-V\cdot L/q$ and $(U\cdot W)/q$, with central cosine $\ell$. The interval replay compares the product of the six cosines and the sum of their arccosines with the target reset and length. After 5996 bisections every box is excluded, so this entire sector has no acute positive-clock synchronization.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-octant-exclusion.py
+~~~
+
+#### One complete real control octant for the short-first six-edge reply {#ou-waist-three-six-physical-octant}
+
+Take the short-first negative one-turn target with signed first half-angle tangent $-615/748$ and last cosine $4/5$. There is no strictly acute six-edge reply with positive fixed-start clock, matching ordinary transport, equal reset, and equal actual length in the entire control octant $a<0,\ b>0,\ c>0$. The three controls are the first and last outer angles and the first interior angle, respectively, and all three magnitudes are less than $\pi/2$.
+
+Use $u$ for the reply departure normal and $p$ for its target transport. With $w=A\times u$, $H=D\times p$, set
+$
+Y=\cos a\,A+\sin a\,w,\quad
+V=\cos c\,Y-\sin c\,u,\quad
+U=-\sin c\,Y-\cos c\,u,
+\qquad
+W=\cos b\,D-\sin b\,p,\quad
+L=W\times H.
+$
+Define $\ell=U\cdot L$, $m=U\cdot W$, $n=U\cdot H$, $q=\sqrt{m^2+n^2}$, $Z=(L-\ell U)/q$, and $F=(mW+nH)/q$. The four middle sign choices give vertices $A,Y,V,e_zZ,e_fF,W,D$.
+
+Ordinary transport fixes $u$ on the first edge, sends it to $-U$ on the second edge, and fixes $-U$ on the third edge. The identities $L=qZ+\ell U$ and $F=qU-\ell Z$ show that the fourth edge sends $-U$ to $e_ze_f L$. The fifth fixes that result and the last sends $L$ to $-p$. Thus the transported vector is $-e_ze_f p$. The same-sign choices are excluded by transport. The fixed-start clock estimate $K\cdot Z<-1/50$ excludes every occurrence of $+Z$ in the specified octant. Its proof also gives $q\ge|K\cdot(L-\ell U)|>1/50$, and the lower quadratic forms apply to the closed octant.
+
+For the remaining choice $(-Z,F)$ put $g=-V\cdot L$. Its actual edge cosines are
+$
+\cos a,\quad \cos c,\quad g/q,\quad \ell,\quad m/q,\quad \cos b.
+$
+The reset equation after multiplication by $q^2$ is $\cos a\cos b\cos c\,g\ell m=\rho_3 q^2$, where $\rho_3=135596692/961172225$. The length is the sum of the six principal arccosines, with target cosines $(181279/937729,187/205,4/5)$. Both lengths are measured in the same waist-radius unit.
+
+The interval replay bisects the half-angle box $[-1,0]\times[0,1]\times[0,1]$ in cyclic coordinate order using exact dyadic endpoints. It evaluates the displayed formulas with outward real ball bounds. It discards a box if an edge cosine or clock overlap cannot be positive, or if the interval for the cleared reset or actual length difference omits zero. The length test first bounds each admissible cosine within $[0,1]$, then uses monotonicity of arccosine on that interval. The lower bound for $q$ makes every division valid. The replay exhausted 4582 boxes, with 41 excluded by acuteness, 95 by the clock, 1774 by the reset and 2672 by length.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-physical-octant.py
+~~~
+
+#### All real control octants for a fixed short-first six-edge reply {#ou-waist-three-six-all-clock-sectors}
+
+For the same target, both signs of each of the three controls can be included. No strictly acute positive-clock six-edge reply matches the target's ordinary transport, reset product and actual length.
+
+The middle edge plane contains both $U$ and $L$ by the right joins. If these vectors are parallel, both middle vertices lie on its line in $U^\perp$, which makes a strictly acute middle edge impossible. Hence $q>0$. For the matching sign choices put $s=e_f=-e_z$. The two middle vertices are
+$
+F_s=MW+NH,\qquad Z_s=\ell F_s-sqL,\qquad (M,N)=s(m,n)/q.
+$
+Their cosine is $\ell$ and the fifth edge cosine is $M$. Write $g=-s V\cdot L$. The third edge cosine is $g/q$ and also $V\cdot Z_s=\ell V\cdot F_s+qg$. This last formula is regular at $q=0$ in the variables $(q,M,N)$.
+
+Let $C=\cos a\cos b\cos c$, $R=\rho_3/C$, and let $P$ be the product of the third and fifth cosines. A reply has $C\ge\rho_3$, $\ell P=R$, and $C\ell g s m=\rho_3q^2$. The line perpendicular to both $U$ and $L$ is the common perpendicular to $Z_s$ in $U^\perp$ and to $F_s$ in $L^\perp$. Resolving $V$ and $W$ in these two planes gives
+$
+\sin\gamma_3\sin\gamma_5=|V\cdot W-R|,\qquad
+\cos(\gamma_3+\gamma_5)=P-|V\cdot W-R|,
+$
+where $\gamma_3,\gamma_5$ are the respective acute edge angles. Thus the total length can be bounded without dividing by $q$. Since $\gamma_3+\gamma_5\in(0,\pi)$, its principal arccosine is the actual sum.
+
+Positivity restricts the first half-angle tangent to $[-1/2,1]$ and the last to $[-1,1/2]$. The replay verifies $0<K\cdot A<(4/3)K\cdot w$ and $0<K\cdot D<(4/3)K\cdot p$ over the rationals. For a half-angle tangent $a_*\le-1/2$, the numerator of $K\cdot Y$ is $(1-a_*^2)K\cdot A+2a_*K\cdot w<0$. For $b_*\ge1/2$ the numerator of $K\cdot W$ is negative by the second inequality. The remaining control spans $[-1,1]$ in half-angle coordinates. Closed sign boxes cover every positive-clock acute candidate.
+
+The replay bounds sines, cosines and unsigned angles from the exact endpoints of each sign interval. It tests acuteness and positive clock, the cleared reset and the length identity, and encloses $q^2$ by both $m^2+n^2$ and $1-\ell^2$. When a sufficiently small outer box still contains $q=0$, it adds the half-angle coordinate of $(M,N)$ on $M\ge0$, imposing $qM=sm$ and $qN=sn$. It then uses the regular vertex formulas for both the acute cosines and the clock overlaps. The projective chart covers the closed semicircle $M\ge0$ with half-angle tangent in $[-1,1]$. Every exclusion uses outward Arb bounds. All sixteen combinations of control signs and $s$ terminate with zero unresolved intervals.
+
+The same interval calculation excludes five further targets. These are the short-first positive one-turn target with signed half-angle tangent $-8/25$ and last cosine $84/205$, and all four original-departure targets with half-angle tangent $35/86$ and last cosine $2784/3145$. Each uses its own transported terminal frame, reset, length, and fixed-start clock. The interval replay closes all sixteen combinations for each of the six targets. Near a zero internal angle it also bounds the angle by its sine. The third, fourth, and fifth sines are $|N(V\cdot W)-M(V\cdot H)|$, $q$, and $|N|$, respectively.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-all-clock-sectors.py
+~~~
+
+#### Real replies to both long-first one-turn targets {#ou-waist-three-six-real-existence}
+
+The two long-first one-turn targets with first control $\pm40/187$ and last cosine $2805/2813$ each admit positive-clock strictly acute real six-edge replies. Both matching transport sign choices occur. For fixed rational $c_*$ near a root, let $f(a_*,b_*)$ be the vector of reset and actual length differences. On each of four rational boxes of radius $r=10^{-10}$ the interval replay bounds all six edge cosines strictly between zero and one and the five interior clock overlaps above $7/10$.
+
+At the rational center $x_0$, the replay constructs an invertible constant dyadic preconditioner $B$ from the midpoint of the two-variable Jacobian. With that same $B$ on the full box $X$, the verified bounds are $\|I-BDf(X)\|_\infty<1/2$ and $\|Bf(x_0)\|_\infty+r\|I-BDf(X)\|_\infty<r$, using row-wise bounds. The map $x\mapsto x-Bf(x)$ is a contraction from the closed box into its interior. Its fixed point solves both matching equations. The same derivative bound proves that $Df$ is invertible there. The implicit function theorem extends the point to a real analytic branch as $c_*$ varies. Rational marking on these branches is open.
+
+The replay also verifies equality of the signed Spin lifts. For each ordered edge from $X$ to $Y$, the quaternion $(1+X⋅Y,X×Y)$ is a positive multiple of its shortest rotation lift. Interval evaluation of the scalar product of the ordered reply and target quaternion products gives a positive lower bound in all four boxes. Common ordinary transport and common endpoints make the resulting normalized Spin lifts equal up to sign, so the positive lower bound selects equality. Together with the matching length this gives the same physical joint invariant $J$.
+
+The sign conclusion also follows from a length bound for all eight fixed targets. Their rational reset products exceed $1/8$. Concavity of $\log\cos$ gives $\rho_3\le\cos^3(L_3/3)$, so $L_3<\pi$. In the round metric of unit quaternions each edge lift has distance half its arc angle from the identity. Left and right quaternion multiplication preserve that metric. Hence either complete lift is at distance at most $L_3/2$ from the identity when lengths match, and the distance between the two lifts is at most $L_3<\pi$. Opposite unit quaternions have distance $\pi$. Thus common ordinary transport and equal actual length already force the signed lift for these target data.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-real-existence.py
+~~~
+
+#### Rational finiteness for all eight fixed targets {#ou-waist-three-six-local-rational-finiteness}
+
+Use the signed half-angle coordinates $(a_*,b_*,c_*)$ of the real certificates. Write $D_0=(1+a_*^2)(1+b_*^2)(1+c_*^2)$. Let $E,M,N,G,T$ be the polynomial numerators over $D_0$ of $\ell,m,n,-V\cdot L,V\cdot(U\times L)$, respectively. In particular $V\times U=\sin(a)A-\cos(a)w$ is independent of $c$, simplifying the numerator $T$. The polynomial $Q=M^2+N^2$ also equals $G^2+T^2=D_0^2-E^2$. The replay checks these norm identities directly over $\mathbb Q$.
+
+The unnormalized product of the signed outer phases is $O$ with $|O|^2=D_0^2$. When the signs of $T,N$ are fixed, put $H=(sG+i|T|)(sM+i|N|)$. Denote the exact rational target length phase by $\Phi$. For a matching acute path,
+$
+\Phi=\frac{OH(E+i\sqrt Q)}{D_0^2 Q},\qquad
+C_a C_b C_c EGM=\rho_3D_0^2 Q,
+$
+where $C_j$ are the outer cosine numerators. The phase equality implies $\operatorname{Re}(\Phi\overline{OH})=EQ$ since $|H|^2=Q^2$. The conjugated imaginary part gives $Q\sqrt Q$. Thus the phase and reset supply polynomial equations of degrees six and eight in each control.
+
+For each of the four certified points the replay fixes the phase signs on the rational box and takes the exact resultant eliminating $c_*$. It recovers the characteristic-zero coefficients by the Chinese remainder theorem using a Sylvester determinant coefficient bound, then factors and verifies the product. Interval evaluation excludes every factor except one of bidegree $(20,20)$ on each box. The argument also holds in a neighborhood of each point when $c_*$ varies, by continuity of the strict sign and interval exclusions.
+
+Each selected factor has an irreducible bidegree-preserving reduction at $101$ with a smooth rational point, which makes that reduction geometrically irreducible. Its projection in the first control has 236 simple discriminant zeros away from the leading coefficient. These lift to distinct simple branch values in characteristic zero, giving geometric genus at least $1-20+236/2=99$ by Riemann–Hurwitz. Faltings' theorem makes the rational outer pairs finite in these neighborhoods. Each outer pair has only finitely many middle controls. In the raw reset equation, at $c_*=1$ the cosine numerator $C_c$ vanishes. If the raw polynomial were identically zero in $c_*$, one would have $Q=0$ there, so $L$ is parallel to $Y$. At $c_*=0$ one then has $E=0$ and $Q>0$, which contradicts the nonzero target reset. This proves local finiteness of rational replies on the four certified branches. Their rational point sets remain to be determined.
+
+The finiteness extends to the entire acute matching locus of both long-first one-turn targets. Simultaneously changing $s$ and both sine multipliers in $H$ negates each of its two factors and leaves their product unchanged. It suffices to keep $s=1$ and take all 32 choices of the three outer sine signs and the two signs in $H$. The replay computes the exact rational resultant for each choice. It removes only powers of $1+a_*^2$, $1+b_*^2$, $1-a_*^2$ and $1-b_*^2$ from the outer projection. None vanishes at an acute rational marker.
+
+For each sign choice, the remaining factorization has five factors of bidegree $(2,2)$ and two simple factors of bidegree $(20,20)$. At every acute point $T\ne0$ because the third sine is $|T|/\sqrt Q$. This discards the small factor dividing $T/(1+c_*^2)$. For each of the four other small factors the primitive bihomogeneous polynomial has no point on $\mathbb P^1(\mathbb F_{19})\times\mathbb P^1(\mathbb F_{19})$. Rational projective pairs admit well-defined reduction in both coordinates, so these four factors admit no rational outer pair, including at reductions with a zero denominator.
+
+On each of the 128 remaining factor occurrences, the replay checks a bidegree-preserving irreducible reduction with a smooth rational point and simple branch values away from the leading coefficient. The smallest geometric genus bounds are 93 for the negative mounting and 94 for the positive mounting. Faltings' theorem gives finitely many rational points on each smooth normalization. Singular plane points form a finite set as well, and the reset gives finite middle-coordinate fibres. This proves finiteness without any height bound at the two long-first one-turn targets. The other six fixed targets have no real acute positive-clock replies by the preceding interval proof. The enumeration of rational replies at the two long-first one-turn targets remains open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-outer-projection.py
+~~~
+
+### Three fixed four-edge targets admit no five-edge match
+
+For the long-first negative mounting, take terminal reference $S(u_{\rm other})$ and use the four-edge formula. The first half-angle tangents $-45/112$ and $-119/220$ on the original three-leg departure arm, and $-69/85$ on the other arm, give rational marks. All edge angles are acute and all fixed-start overlaps exceed $7/50$. Hold each four-edge arm fixed and apply the five-edge reset and phase equations with its actual transport as target. Each of the 48 exact resultants has rational linear roots only among $0,1,-1$. Strict acuteness requires the first five-edge half-angle tangent to have absolute value strictly between zero and one, excluding all three fixed targets irrespective of the other half-angle. The unrestricted four-versus-five comparison remains open.
+
+### Rational four-edge arms approximate a common signed transport
+
+The two witnesses with first tangents $-45/112$ and $-69/85$ both have ordinary relative Cayley parameter $-121/315$. The Jacobi curves of the first-angle marks at this fixed transport have $\delta=|u\cdot(D\times P_\tau u)|$ equal to $1771/3485$ and $7700/11849$. Each has an explicit point of infinite order. The reduction orders at $13,19$ are $16,24$ on the first curve and $8,24$ on the other. In both cases the exact doubled witness has $x$ distinct from the three roots.
+
+For a fixed arm the real part of the Jacobi covering with $q>0$ is a circle. Indeed $(\ell,k)$ ranges over $\ell^2+k^2=1-\delta^2$ and $q=\sqrt{1-\ell^2}$ is strictly positive there. Select a rational point on this component as origin. The covering is isogenous to its elliptic model, so it has positive rank. The even multiples of a point of infinite order lie in the identity component and are dense there. Hence rational marks are dense on the $q>0$ circle. Near the algebraic synchronization at $\tau=-121/315$, the four-edge reconstruction is continuous and all acute and clock conditions are strict. In a sufficiently small interval the reconstructed ordinary transport stays equal to $P_\tau$, since the only other transport with the same terminal tangent line is a half-turn away. The signed lift also remains the one of the algebraic witness by continuity. Thus there are rational pairs with exact endpoint, right joins, equal signed Spin and terminal fixed-start clock, with physical length and reset discrepancies arbitrarily small.
+
+On its first-angle box let $F(a,b)$ be the two discrepancies in reset product and angular length, and let $(a_*,b_*)$ be the certified zero. The same interval replay gives $\|D F\|_\infty<2$ and an approximate inverse $M$ with $\|M\|_\infty<65/4$ and $\|I-M D F\|_\infty<10^{-4}$ throughout the box. Integration along the segment to the zero gives
+$
+\frac1{17}\|(a,b)-(a_*,b_*)\|_\infty
+\le \|F(a,b)\|_\infty
+\le 2\|(a,b)-(a_*,b_*)\|_\infty .
+$
+At the fixed transport the exact rational obstruction prevents either residual pair being identically zero. The estimate quantifies how discrepancies contract as the rational marks approach the algebraic match.
+
+For a finite replay, take the $85$th and $481$st multiples of the two displayed elliptic witnesses. Choose the signs of $(\ell,k)$ as $(+,-)$ and $(+,+)$ respectively. The reconstructed marks have exact common signed transport and fixed-start overlap greater than $1/10$ on both arms. Their reset products differ by less than $1/2400$ and their angular lengths differ by less than $1/500$, certified directly at these rational marks.
+
+### A rank-one four-edge target family in every mounting
+
+On the original three-leg departure arm keep its first half-angle tangent $35/86$ and vary its terminal reference $p$. With $T$ the first signed arrival tangent, $m=T\cdot D$ has absolute value $1463/3145$. Write $n=T\cdot p$ and $\ell=T\cdot(D\times p)$. A rational four-edge path requires the two quadrics $\ell^2+n^2=1-m^2$ and $\ell^2+q^2=1$. Conversely on the admissible real neighborhood, rational $(\ell,n,q)$ give a rational terminal reference
+$
+p=\frac{n(T-mD)-\ell D\times(T-mD)}{1-m^2}
+$
+and rational turning marks by the four-edge formula.
+
+This Jacobi cover is given by the class $(1,-1,-1)$ on the integral elliptic model with roots $0,3145^2,2784^2$. The exact two-Selmer group has order eight. On the elliptic model $P=(3771450,9583254450)$ is non-torsion, by good reduction orders $16,24$ at $13,23$ and by the non-root coordinate of $2P$. Thus the rank is one. Translating $2P$ by $(2784^2,0)$ and choosing the displayed coordinate signs gives the rational Jacobi point $(\ell,q,n)=(34944,70433,-60192)/78625$. The replay verifies that this same choice gives acute angles, right joins, and fixed-start clock overlap above $9/50$ in every mounting. Nearby rational points on the Jacobi cover give infinitely many four-edge targets.
+
+At this witness for each mounting, all 16 formal target phases and the 16 five-edge sign lists give 256 affine systems. The 533 distinct nonlinear factors across the four collections have no odd-degree factors by the same modular Frobenius test. The only rational linear roots are $t=\pm1$, which violate the nonzero reset. The raw boundary equations have no common point in either chart at infinity. The squared norm of the cross product of the second incoming line and its target terminal reference is nonsquare in all four mountings, so normalization denominators remain nonzero over any odd-degree field. The specialization by residue degrees therefore applies to this four-edge target family as well. Every dominant algebraic matching branch over its Jacobi curve has even degree. Individual rational matches on the other fibres are still open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-five-fixed-scan.py
+python3 books/omega-unification/replay/waist-three-six-bounded-outer.py
+python3 books/omega-unification/replay/waist-three-six-joint-residue.py
+python3 books/omega-unification/replay/waist-three-six-frame-collision.py
+python3 books/omega-unification/replay/waist-four-five-fixed-targets.py
+python3 books/omega-unification/replay/waist-four-five-fixed-four.py
+~~~
+
+### The three-edge target curves have rational points of infinite order
+
+For the three-edge arm let $\delta=|u\cdot D|=a/b$, $r=b^2-a^2$, $w=A\times u$, and let $\theta$ be the signed first angle. Put $H=A\cdot D$, $\chi=w\cdot D$, $k=H\cos\theta+\chi\sin\theta$, and $\ell=-H\sin\theta+\chi\cos\theta$. The last-edge cosine $q$ satisfies
+$
+k^2+\ell^2=1-\delta^2,\qquad q^2+\ell^2=1.
+$
+The arithmetic base of the three-edge problem is thus the class $(1,-1,-1)$ on $E:y^2=x(x-b^2)(x-r)$, using $x=(b\ell)^2$, $y=b^3\ell qk$.
+
+| Departure line on the three-edge arm | $\delta$ | Two-Selmer size | Mordell–Weil rank |
+| --- | --- | ---: | ---: |
+| Original three-leg departure | $201696/296225$ | 32 | 1 |
+| Original one-turn departure, short first | $336/1025$ | 8 | 1 |
+| Original one-turn departure, long first | $561/1025$ | 16 | 2 |
+
+The local Kummer images are computed with the same two-descent as for the four-edge reflected cover. For each row there are two good odd reductions with group orders of greatest common divisor eight. The rational torsion has full two-torsion, so its exponent is at most four. The exact doubled witness on every row has $x$ distinct from the three roots, so the displayed class contains a point of infinite order. Adding even multiples gives infinitely many distinct rational points in the class, accumulating at each witness. This also shows why a finite enumeration of particular targets leaves the general five-edge matching problem open.
+
+On the original three-leg curve, the two-Selmer classes $(9553,123,9553\cdot123)$ and $(1,66,66)$ have Cassels pairing $-1$. In the first covering, write $b_j U_j^2=x-e_j T^2$ with $e=(0,b^2,r)$ and $b_j$ the three class representatives. The tangent points on the conics omitting $U_1,U_2,U_3$ have coordinates $(U_j,U_k,T)$ equal to $(344564,8404,41)$, $(965263,65388,287)$, and $(7225,57800,1)$ respectively. The replay checks the conic points and uses certified local square roots to evaluate the tangent forms. Only the place at two contributes a negative factor. At the real place the second class is positive. At every omitted odd prime the diagonal coefficients and root differences are units. A primitive tangent point on the projected conic completes to a hyperbolic pair over the local integers. In its coordinates the equation is $2xy+\eta z^2=0$ for a unit $\eta$, with tangent form a unit times $y$. If $y$ is not a unit, primitivity forces $x$ to be a unit, so $y$ has even valuation. The Hilbert symbols there are all trivial because the second class has unit coordinates. The nonzero alternating pairing cuts the possible rank by at least two, proving rank one.
+
+For the long-first one-turn curve, the torsion is generated by $(0,0)$ and the order-four point $(b(b+a),ab(b+a))$. Their first Kummer coordinates have squarefree representatives $2\cdot13\cdot29\cdot61$ and $2\cdot13\cdot41\cdot61$. Their products give four distinct first coordinates. The class $(1,-1,-1)$ therefore adds an independent direction to the torsion image modulo doubling. The point $(18132250/529,-1902199950750/12167)$ introduces a factor of $5$ in its first square class, so it is independent of those three directions. The four independent directions attain the Selmer upper bound, giving rank two.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-edge-base-ranks.py
+~~~
+
+#### A global small-denominator exclusion at both fixed long-first targets {#ou-waist-three-six-all-sign-inner-height24}
+
+For either fixed long-first target, no strictly acute rational six-edge reply has reduced denominator at most $24$ in its signed first interior half-angle control $c$. The bound covers all physical sign charts and places no height bound on the other controls.
+
+Specialize the exact reset and phase polynomials at each of the $358$ reduced nonzero fractions $c\in(-1,1)$ with denominator at most $24$. The outer phase sign at $c$ is its actual real sign. Fix the common multiplier of the third and fifth cosines to $+1$ by simultaneously reversing both sine signs if needed. There remain $16$ choices of the two outer and two inner sine signs per $c$. Every matching rational path in that slice gives a common root of the specialized polynomials with $0<|a|,|b|<1$.
+
+For each target, the replay computes the $5{,}728$ exact univariate resultants eliminating $b$ over $\mathbb Q$. Each is nonzero. The union of their rational roots is $\{-1,1\}$. Those values force a right angle in the first outer edge and are outside the strictly acute range.
+
+For target $6$, the congruence $3c=1$ at all five primes $31,59,71,83,151$ also excludes every rational marking at arbitrary height. In each of the $32$ sign systems, reduce the primitive reset and phase forms after imposing that residue of $c$. The test uses their full bihomogeneous degrees in $a,b$, so it includes both projective points at infinity. In prime order the empty projective fibres remove $16,2,4,8,2$ of the remaining sign systems. The combined congruence class is dense in the real line. It thus gives infinitely many rational values of $c$ on each of target $6$'s two certified real branches with no rational marking in any sign chart.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-fixed-inner-elimination.py --height 24
+~~~
+
+#### Monodromy and low-degree markings of the degree-twenty projections {#ou-waist-three-six-outer-monodromy}
+
+For every occurrence of a degree-$(20,20)$ factor in the outer projections of targets $4$ and $6$, its degree-twenty projection to the first outer control has arithmetic and geometric monodromy $S_{20}$. Its geometric gonality is at least six. The replay certifies gonality at least seven in $48$ of the $64$ occurrences at target $4$ and $56$ at target $6$.
+
+On each component the earlier degree-preserving irreducible reduction and simple branch certificates apply. In that same reduction modulo $101$, the replay finds a squarefree degree-twenty fibre with a Frobenius cycle of prime length $11$, $13$, $17$ or $19$. A suitable power removes the other cycles. The arithmetic action is transitive by irreducibility. A nontrivial block system in degree twenty has at most ten blocks, each of at most ten sheets. The long prime cycle would fix every block and cannot fit into one, so the action is primitive.
+
+Any of the simple branch values supplies a transposition in the geometric group. The geometric group is normal in the arithmetic group. The connected components in the graph of arithmetic conjugates of this transposition are blocks. Primitivity makes their graph connected, so those transpositions generate $S_{20}$. Its point stabilizer is maximal, which rules out any proper intermediate cover. A line map of degree $e<20$ consequently gives a birational joint image with the original projection in $\mathbb P^1\times\mathbb P^1$. That image has arithmetic genus $19(e-1)$. The certified geometric genera thus give the stated gonality bounds.
+
+In particular, each of these smooth projective curves has only finitely many closed points of degree at most two over $\mathbb Q$, and the curves with certified gonality at least seven have finitely many of degree at most three. Indeed, infinitely many points of one fixed degree $d$ give infinitely many rational effective divisors of degree $d$. If infinitely many lie over one Abel–Jacobi point, their linear system already gives gonality at most $d$. Otherwise Mordell–Lang gives a positive-dimensional abelian translate inside the Abel–Jacobi image of the symmetric power. Over the algebraic closure, opposite points of the translate give pairs of effective divisors with constant sum class of degree $2d$. There are infinitely many such sums since each effective divisor has only finitely many decompositions. The associated linear system gives gonality at most $2d$. The finiteness assertion concerns the degree-twenty components.
+
+The interior control can be recovered rationally on a dense open set of each component. The reset and phase polynomials have interior degrees eight and six. Their leading coefficients have degree at most eight in each outer control, so neither can vanish identically on a degree-$(20,20)$ component. The Sylvester determinant contains the component with multiplicity one, so over its function field the Sylvester matrix has nullity one. Its common interior factor is linear. This also holds at any smooth affine rational point away from the other resultant factors and the leading-coefficient zeros. A matrix there of corank at least two would have zero adjugate, giving both partial derivatives of the determinant zero, whereas the component has a nonzero gradient and occurs once. Thus the recovered interior control is rational and unique there.
+
+With the notation of the phase projection, put $B=\operatorname{Im}(\Phi\overline{OH})$. The exact real-part equation and $|OH|^2=D_0^2Q^2$ give $B^2=Q^3$. When $Q>0$, this determines the real normalization $\sqrt Q=|B|/Q$. The physical branch additionally has $B>0$ under the stated phase convention. Thus the projection admits rational reconstruction wherever these sign and nonvanishing conditions hold, without a further square test over $\mathbb Q$.
+
+The phase form also compares two error models at the same reply. With exact $OH$ fixed, a unit phase error $e^{i\delta}$ in $\Phi$ rotates the normalized pair $(\ell,q)=(E,\sqrt Q)/D_0$. The recovered fourth-edge sine is then $q\cos\delta+\ell\sin\delta$. Its absolute error is at most $2|\sin(\delta/2)|$, uniformly even as $q$ tends to zero. A reconstruction from an independently measured $\ell$ by $\sqrt{1-\ell^2}$ instead has local derivative $-\ell/q$. This calculation identifies which measurement must retain its phase relation to obtain the uniform bound. Normalizing the remaining middle vertices still requires division by the actual positive $q$.
+
+Three projective changes reduce future polynomial searches to four phase charts at each target. The change $(a,c)\mapsto(-1/a,-c)$ reverses $Y,V$ and fixes $U,W$, so toggling the outer phase sign at $c$ gives the same equations. The change $b\mapsto-1/b$ reverses $W,L$, and toggling the fifth sine sign preserves the reset and reverses both sides of the phase equation. The change $c\mapsto-1/c$ reverses $V,U$ and fixes $W,L$. Toggling the third sine sign again preserves the reset and reverses both sides of the phase equation. The replay clears the homogeneous coordinate power and verifies each identity over $\mathbb Q$ across all charts. These independent toggles allow fixing the three affected phase signs. Tests for physical acuteness use the inverse coordinate change in the original chart.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-outer-monodromy.py
+python3 books/omega-unification/replay/waist-three-six-sign-symmetry.py
+~~~
+
+#### Common reset forces positive clock and fixes the Spin sign {#ou-waist-three-six-clock-spin}
+
+For fixed long-first targets $4$ and $6$, both three-edge targets have reset $\rho=80196518556/105440311925$. The exact bounds $\rho>1/8$ and $\rho>\cos(3/10)^6$ imply $L_3<\pi$ and $L_6<9/5<\pi$ for an acute six-edge path with the same reset. Indeed, for $k$ acute edges of total angle $L_k$, concavity gives $\prod\cos(\theta_j)\le\cos(L_k/k)^k$. The target length satisfies $L_3<27/25$ by its exact cosine $296616696/626874625$. On the common-reset locus equality of length phases gives equality of actual length, since both angles lie in $(0,\pi)$ and use the same waist radius.
+
+Let $K$ be the reflected fixed-start clock direction. Its latitude function $b(X)=\arcsin(K\cdot X)=\pi/2-d(K,X)$ is $1$-Lipschitz in spherical distance. At angular progress $t$ along a path between $A$ and $D$ of length $L$, the triangle inequality gives
+
+$$
+b(X)\ge\max(b(A)-t,b(D)-(L-t))\ge \frac{b(A)+b(D)-L}{2}.
+$$
+
+The exact endpoint dots give $b(D)>81/100$ and $b(A)>113/100$ or $33/25$, for targets $4$ and $6$, respectively. The bound $L_6<9/5$ then gives $K\cdot X>1/16$ and $K\cdot X>4/25$ along the respective paths. With equal lengths it gives $K\cdot X>2/5$ and $K\cdot X>1/2$. These bounds hold between vertices as well. The replay verifies all numerical inequalities by rational Taylor bounds.
+
+The shortest-arc lift of an edge of angle $\theta$ has round distance $\theta/2$ from $+1$ in the unit quaternions. By bi-invariance, the two ordered products have distances at most $L_3/2,L_6/2$, both strictly below $\pi/2$. Ordinary transport equality gives equality up to the central sign. The distance between antipodal lifts is $\pi$, so the two products agree with sign. Thus an acute six-edge candidate with equal reset and ordinary transport already has defined clock and equal signed Spin on both targets.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-clock-spin.py
+~~~
+
+#### Projective congruences rule out inner controls of unbounded height {#ou-waist-three-six-inner-projective-classes}
+
+The rational inner control $c$ of the positive fixed long-first target with signed departure $40/187$ cannot satisfy $c\equiv0\pmod{19}$ and $c\equiv-1\pmod{31}$ simultaneously. For a denominator coprime to $589$ this is the single class $c\equiv247\pmod{589}$. In particular it excludes the slice $c=5164212005502811/10^{17}$, which intersects the certified real branch of this target.
+
+Take primitive integral representatives of the degree $(8,8,8)$ reset polynomial and the degree $(6,6,6)$ length-phase polynomial for each of the thirty-two normalized sign systems. Homogenize separately in the first, last and inner controls $a,b,c$. A rational solution reduces to a projective common zero at every prime, since each coordinate has a primitive pair of integer entries. For each $c$ in $\mathbb P^1(\mathbb F_p)$, enumerate the first coordinate $a$ in the same projective line. At finite $b$ a linear factor of the univariate gcd detects a common zero. The leading homogeneous coefficients test $b=\infty$. The replay retains exactly the sign systems for which some $(a,b)$ passes. Modulo $19$ at $c=0$ there are twenty surviving sign systems, all of which are excluded modulo $31$ at $c=-1$.
+
+For the two fixed long-first targets, the full product of the projective lines at $19,31$ has $640$ residue classes. This test excludes $100$ classes for the negative departure and $106$ for the positive departure. At the six primes $19,31,43,59,71,83$, it excludes $2071056556$ and $2894705648$ classes, respectively, out of $10218700800$. To count, group the local $c$ residues by their sets of surviving signs at each prime. Intersect the sets when adjoining a prime and multiply their multiplicities. The classes with empty intersection cannot contain a rational reply regardless of the height of any of the controls.
+
+These fractions are also the limiting proportions of reduced acute controls rejected by this test as the denominator bound grows. For the fixed product $M$ of the six primes, each projective residue tuple has exactly $\prod_{p\mid M}(p-1)$ primitive lifts modulo $M$. Among integer pairs $(n,d)$ in $0<|n|<d\le B$, impose $\gcd(n,d)=1$ by Möbius inversion. In any of these primitive classes the common divisors in the inversion are coprime to $M$, and multiplication by their inverses modulo $M$ gives the same main lattice count for each class. The boundary errors sum to $O_M(B\log B)$. This proves equal limiting frequency for each projective tuple.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-inner-projective-classes.py
+~~~
