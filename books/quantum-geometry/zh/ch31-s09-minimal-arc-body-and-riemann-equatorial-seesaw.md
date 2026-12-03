@@ -340,25 +340,27 @@ $$
 
 ### 31.9.2.3 m 步 θ-提升链的平方根最小作用量拉锯平衡 {#sec-ch31-9-2-3}
 
-最富戏剧性的关键一跃随之浮现：**为什么格拉姆行列式的上下界夹逼，最终精准吐出指数 $\frac{1}{2}$？** 在 2026 证明架构中（`文献结果`），为了控制不定酉群上的自守内积，证明借库德拉（Kudla）**拉锯对偶恒等式（seesaw identity）**铺设了一条长度为 **$m$ 步的 $\theta$-提升（theta-lift）中继链**，将问题逐步过渡到**正定紧致群／正定整格**——后者正是本书紧致三维球面赫维茨晶核与拉马努金素旋子赫克格（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces)）在高阶自守群上的同源亲族！在尺度 $x > 0$ 上，这条 $m$ 步中继链天然面临两股反向拉扯的代价：
+**平方根指数在拉锯代价模型中如何出现？** 2026 证明架构中的自守内积控制涉及库德拉（Kudla）的**拉锯对偶恒等式（seesaw identity）**、$\theta$-提升（theta-lift）与正定紧致群／正定整格（`文献结果`，见上节）。本书的紧致三维球面赫维茨晶核与拉马努金素旋子赫克格（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces)）提供几何对照。在尺度 $x>0$ 上，以 $m$ 步中继链定义两股反向拉扯的玩具代价（`MODEL`）：
 
-- **两端入口切向误差 $\mathcal{E}_{\mathrm{end}}(m) \sim \frac{x}{m}$**：首尾极点 `0` 与 `1` 处的平滑截断与入口残差，随中继步数 $m$ 加密而被反比摊薄；
-- **中段分母曲率税 $\mathcal{E}_{\mathrm{mid}}(m) \sim m$**：每多走一步 $\theta$-提升中继，有理阿代尔乘积下界 $\lvert q\rvert \ge D^{-1}$ 中的素数分母复杂度与判别式对数税便随步数 $m$ 线性累积！
+- **两端入口切向误差 $\mathcal{E}_{\mathrm{end}}(m):=\frac{x}{m}$**：以反比下降模拟中继加密时首尾极点 `0` 与 `1` 的入口残差；
+- **中段分母曲率税 $\mathcal{E}_{\mathrm{mid}}(m):=m$**：以线性增长模拟中继步数增加时的中段代价，类比有理阿代尔分母复杂度。
 
-将两端入口误差与中段分母曲率税相加，一行精确平方配方法（AM–GM 不等式，`手工推导`）当场锁定全局唯一极小鞍点：
+将两个模型代价相加，平方配方法（AM–GM 不等式，`手工推导`）对正实数 $m$ 给出唯一全局极小值：
 
 $$
 \mathcal{E}_{\mathrm{total}}(m; x) \;=\; \frac{x}{m} + m \;=\; \left(\sqrt{\frac{x}{m}} - \sqrt{m}\right)^2 + 2\sqrt{x} \;\ge\; 2\,x^{\mathbf{1/2}},
 $$
 
 $$
-\frac{x}{m} \;\asymp\; m \quad \Longleftrightarrow \quad m_* \;\asymp\; \sqrt{x} \;=\; x^{\mathbf{1/2}} \quad \Longrightarrow \quad \mathcal{E}_{\mathrm{total}}(m_*; x) \;\asymp\; 2\,x^{\mathbf{1/2}}!
+\frac{x}{m}=m \quad \Longleftrightarrow \quad m=m_*=\sqrt{x} \quad \Longrightarrow \quad \mathcal{E}_{\mathrm{total}}(m_*;x)=2\sqrt{x}.
 $$
 
-在极小圆弧几何视角下（`MODEL`），这揭示了临界实部 $\sigma = \frac{1}{2}$ 的变分本质：正如琴森凸性使连接 `0` 与 `1` 的 $m$ 段圆弧链在等步角对称分配时取得最小累积正矢，步数过少（$m \ll \sqrt{x}$）会让首尾两极切向误差 $\frac{x}{m}$ 爆表而退化为生硬折线，步数过多（$m \gg \sqrt{x}$）又会让中段有理分母复杂度 $m$ 压垮乘积公式正下界；**唯有在精确平方根步数 $m_* \asymp x^{1/2}$ 处，极点闭合张力与中段素数分母曲率税达成 `1 : 1` 等权握手，将最小总误差指数永久锁定在赤道 $\frac{1}{2}$！**
+若将 $m$ 限制为正整数，相邻差为 $\mathcal E_{\mathrm{total}}(m+1;x)-\mathcal E_{\mathrm{total}}(m;x)=1-x/[m(m+1)]$。差值随 $m$ 严格递增，故当且仅当 $x=m(m+1)$（$m\ge1$ 为整数）时有两个并列最优步数 $m,m+1$。例如 $x=2$ 时，$m=1,2$ 的总代价均为 $3$。
+
+在极小圆弧几何视角下（`MODEL`），正如琴森凸性使连接 `0` 与 `1` 的 $m$ 段圆弧链在等步角对称分配时取得最小累积正矢，步数过少（$m\ll\sqrt{x}$）时入口模型代价占优，步数过多（$m\gg\sqrt{x}$）时分母模型代价占优。连续模型在 $m_*=\sqrt{x}$ 达成 `1 : 1` 等权平衡。实际 RH 证明的指数来自算术单侧估计。附录 M.1 所述模 $1$ 的论证在 `TopG` 族与模 $1$ 宿主等相应假设下，固定损失指数 $e_D=2,e_L=0$，对每个充分小的 $\varepsilon>0$，以 $m\le x^{1/2+\varepsilon/2}$ 及群大小、特征权重和误差界导出 $U(x)\le x^{1/2+9\varepsilon}$，在任意晚的整段窗口 $[Y,Y^{3/2}]$ 上成立。取充分小的 $\varepsilon>0$ 并应用单侧窗口判据，得到 RH。$x/m+m$ 的最小值只给出本模型的平方根尺度。[附录 M.1 的算术单侧估计及假设](ch34-s28-s03-s01-sampling-windows.md#sec-ch34-s28-s03-s01-sampling-windows)
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="theta-lift-m-step-seesaw-sqrt-balance" height="520"}
-**$m$ 步 $\theta$-提升链拉锯平衡与 $x^{1/2}$ 平方根鞍点实验卡（`theta-lift-m-step-seesaw-sqrt-balance`）。** 在基准尺度 $X = 64$ 下，左台紫色纺锤 $\mathcal{B}_\Omega$ 上并列两端品红色切向喇叭 $X/m$、$m$ 根紫色中段横档与青色总误差链，底部墨色拉锯横梁两端悬挂 $X/m$ 与 $m$，右板同步绘制品红色曲线 $X/m$、紫色直线 $m$ 与青色总和包络；在唯一平方根鞍点 $m_* = \sqrt{X} = 8$（`8 + 8 = 16 = 2√64`）处链条贴合纺锤且横梁持平，拖动右端琥珀色手柄偏离 $m_*$ 即可直观对比欠剖分与过剖分的双向失衡（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]）。
+**$m$ 步 $\theta$-提升链拉锯代价模型（MODEL）与 $x^{1/2}$ 平方根鞍点实验卡（`theta-lift-m-step-seesaw-sqrt-balance`）。** 在基准尺度 $X = 64$ 下，左台紫色纺锤 $\mathcal{B}_\Omega$ 上并列两端品红色切向喇叭 $X/m$、$m$ 根紫色中段横档与青色总误差链，底部墨色拉锯横梁两端悬挂 $X/m$ 与 $m$，右板同步绘制品红色曲线 $X/m$、紫色直线 $m$ 与青色总和包络；在唯一平方根鞍点 $m_* = \sqrt{X} = 8$（`8 + 8 = 16 = 2√64`）处链条贴合纺锤且横梁持平，拖动右端琥珀色手柄偏离 $m_*$ 即可直观对比欠剖分与过剖分的双向失衡（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]）。
 :::
 
 ### 哪些有限 Li 读数保留径向偏移？ {#sec-ch31-9-li-radial-projection}
@@ -427,9 +429,9 @@ $$
 
 1. **`0 · 1/2 · 1` 腔体—临界带三锚映射**：将 $\mathcal{B}_\Omega$ 的过去出发极点 $u = 0$、光滑最大腰宽赤道 $u = \frac{1}{2}$（$\Delta w_+'(\frac{1}{2}) = 0$）与未来闭合极点 $u = 1$ 对读为完备 $\xi(s)$ 的边界端点 $\{0, 1\}$（$\xi(0) = \xi(1) = \frac{1}{2}$）与凯莱单位圆临界脊线 $\operatorname{Re}(\rho) = \frac{1}{2}$（$\lVert(\rho - 1)/\rho\rVert = 1$）；
 
-2. **斜坡消刺与格拉姆—阿代尔非退化体积夹逼**：以连续斜坡核 $k_{\mathrm{ramp}}(u) = (u - 1)_+$（梅林核 $\frac{1}{s(s-1)}$）对读 $\mathcal{B}_\Omega$ 消除平直菱形 $90^\circ$ 中点折角棱，并以格拉姆余体积正下界 $\det\mathbf{G} \ge \mathcal{F}_{\mathrm{Adelic}}(D) > 0$ 对读阿代尔乘积守恒与正交双弧体积非退化；
+2. **斜坡消刺与格拉姆—阿代尔非退化体积夹逼**：以连续斜坡核 $k_{\mathrm{ramp}}(u) = (u - 1)_+$（梅林核 $\frac{1}{s(s-1)}$）对读 $\mathcal{B}_\Omega$ 消除平直菱形 $90^\circ$ 中点折角棱，并以非退化格拉姆余体积的正下界 $\det\mathbf{G} \ge \mathcal{F}_{\mathrm{Adelic}}(D) > 0$ 对读阿代尔乘积守恒与正交双弧体积非退化；
 
-3. **$m$ 步中继链平方根最小作用量鞍点**：对尺度 $x > 0$ 与中继步数 $m > 0$，以总代价泛函 $\mathcal{E}_{\mathrm{total}}(m; x) := \frac{x}{m} + m \ge 2\sqrt{x}$ 在 $m_* = \sqrt{x}$ 处的唯一等权平衡刻画 $\sigma = \frac{1}{2}$ 赤道锁线律，并以 $\delta > 0$ 时的幂次分裂 $X^{1/2+\delta} - X^{1/2-\delta} > 0$ 表征反事实离轴腔体撕裂。
+3. **$m$ 步中继链平方根代价模型**：对尺度 $x>0$，玩具总代价 $\mathcal{E}_{\mathrm{total}}(m;x):=\frac{x}{m}+m\ge2\sqrt{x}$ 在正实数 $m_*=\sqrt{x}$ 处唯一等权最小，整数步数在 $x=m(m+1)$ 时可能并列。平方根尺度与 $\sigma=\frac12$ 作模型对照，实际 RH 的指数来自上文引用的算术单侧估计。以 $\delta>0$ 时的幂次分裂 $X^{1/2+\delta}-X^{1/2-\delta}>0$ 表征反事实离轴腔体撕裂（$X>1$）。
 :::
 
 下表沿四个结构维度汇总 $\mathcal{B}_\Omega$ 几何性质、黎曼临界线与 2026 证明架构核心机制及反事实离轴破缺后果（`MODEL`）：
@@ -437,8 +439,8 @@ $$
 | 对偶与审计维度 | 极小圆弧时空体 $\mathcal{B}_\Omega$（`OmegaMath` 原胞） | 黎曼猜想 $\operatorname{Re}(\rho) \equiv \frac{1}{2}$ 与 2026 证明架构机制 | 反事实破缺后果（假想存在离轴零点 $\delta > 0$） |
 | :--- | :--- | :--- | :--- |
 | **1. 因果与对称结构** | `0 ⇉ 1/2 ⇉ 1` 共轭双圆弧（$Q = \frac{1}{2}$），赤道 $u = \frac{1}{2}$ 跨过去—未来自对偶镜像 | $\xi(s) = \xi(1 - s)$，$\xi(0) = \xi(1) = \frac{1}{2}$，非平凡零点全锁在单位圆脊线 $\sigma = \frac{1}{2}$ | 正逆演化模长失衡 $X^{1/2+\delta} \neq X^{1/2-\delta}$，双圆弧在极点 `1` 撕裂不闭合 |
-| **2. 体积与非退化锁** | 母公理格拉姆半正定 $\det\mathbf{G}_n \ge 0$，正交双弧余量 $\operatorname{detGram3} = \frac{1}{4} > 0$ | 自守辅助向量格拉姆行列式阿达马上界配整性／乘积公式正下界 $\lvert N\rvert_\infty \ge 1$ | 幂和托普利茨核跌入负特征值 $\lambda_{\min} < 0$，圆弧胞坍缩为零体积平直片 |
-| **3. 最优步数与 `1/2` 起源** | 琴森凸性使 $m$ 段圆弧链在对称等分步角处最小化累积正矢 | $m$ 步 $\theta$-提升拉锯对偶：入口残差 $\frac{x}{m}$ 加分母税 $m$ 在 $m_* \asymp x^{1/2}$ 锁死 $2x^{1/2}$ | 边界切向误差发散（$m \ll \sqrt{x}$）或中间素分母复杂度雪崩（$m \gg \sqrt{x}$） |
+| **2. 体积与非退化锁** | 母公理格拉姆半正定 $\det\mathbf{G}_n \ge 0$，正交双弧余量 $\operatorname{detGram3} = \frac{1}{4} > 0$ | 自守辅助向量格拉姆行列式阿达马上界配非退化情形的整性／乘积公式正下界 $N\ge1$ | 幂和托普利茨核跌入负特征值 $\lambda_{\min} < 0$，圆弧胞坍缩为零体积平直片 |
+| **3. 最优步数与 `1/2` 模型尺度** | 琴森凸性使 $m$ 段圆弧链在对称等分步角处最小化累积正矢 | 拉锯代价（`MODEL`）$\frac{x}{m}+m$ 在正实数 $m_*=\sqrt{x}$ 处最小，为 $2\sqrt{x}$。实际 RH 指数见附录 M.1 的算术单侧估计 | 边界切向误差发散（$m \ll \sqrt{x}$）或中间素分母复杂度雪崩（$m \gg \sqrt{x}$） |
 | **4. 各向同性谱磨光** | 赫维茨／LPS 素旋子（`hurwitz_core_unit`、`lps_hecke_traces`）编织无折角圆弧纺锤 | 狄利克雷 GRH 保证全部模 $q$ 互素同余类 $\pi(X; q, a)/X$ 一致 $O(X^{-1/2}\ln(qX))$ 平方根相消 | 素数分布出现方向性偏聚褶皱，流形退化出 $90^\circ$ 光锥小菱形折角尖刺 |
 
 ::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="冻结的 RH 与狄利克雷 GRH、经典数论与自守提升文献及未决开放前沿边界（文献结果 / OPEN）"}
@@ -493,10 +495,10 @@ $$
 
 **如果说原初极小圆弧体 $\mathcal{B}_\Omega$ 给出了宇宙因果鼓面的几何形状（`0 ⇉ 1/2 ⇉ 1`），那么全部锁死在临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 上的黎曼零点 $\{\rho_n = \frac{1}{2} + \hat{\mathbf{i}}\gamma_n\}$ 就是敲响这面因果鼓时严守赤道腰环的本征泛音——鼓面无折角与泛音居赤道，本是同一条自对偶最小作用量定律的一体两面！**
 
-在下面的完整三维交互实验室 `OMEGA//ARC-RH` 中，请自由切换双透镜并依次巡览全部五张递进实验卡——从 `0 · 1/2 · 1` 赤道腰环驻波模、朗道斜坡平滑消刺、格拉姆余体积阿代尔正下界、$m$ 步 $\theta$-提升平方根拉锯鞍点（`X = 64, m* = 8, 8 + 8 = 16`）直至反事实离轴 $\delta > 0$ 的纺锤撕裂检验——至此，整部第三十一章从素数极小圆弧路径积分、算术枢轴隧穿、埃尔米特—比勒单调锁、实数误差放大轴阿代尔闭合、全息圆弧螺线管、黎曼 1854 + 1859 谱磨光、素数寄存器—零点暗态双均匀对偶、素数阶乘级联自举与有限寄存器封顶，直至极小圆弧体与黎曼赤道谱守恒律的**九重严密阶梯**圆满合龙！
+在下面的完整三维交互实验室 `OMEGA//ARC-RH` 中，请自由切换双透镜并依次巡览全部五张递进实验卡——从 `0 · 1/2 · 1` 赤道腰环驻波模、朗道斜坡平滑消刺、非退化格拉姆余体积阿代尔正下界、$m$ 步 $\theta$-提升拉锯代价模型的平方根鞍点（`X = 64, m* = 8, 8 + 8 = 16`）直至反事实离轴 $\delta > 0$ 的纺锤撕裂检验——至此，整部第三十一章从素数极小圆弧路径积分、算术枢轴隧穿、埃尔米特—比勒单调锁、实数误差放大轴阿代尔闭合、全息圆弧螺线管、黎曼 1854 + 1859 谱磨光、素数寄存器—零点暗态双均匀对偶、素数阶乘级联自举与有限寄存器封顶，直至极小圆弧体与黎曼赤道谱守恒律的**九重严密阶梯**圆满合龙！
 
 既然因果腔体 $\mathcal{B}_\Omega$、素数寄存器与临界线赤道谱全都指向那只拒绝平直切板与特权外置实轴 $\mathbf{1}$ 的紧致三维母球 $\mathbb{T}_3 \cong S^3(1)$，现在让我们正式推开下一章——[第三十二章 不可表达的三元数与三维概念场封顶](ch32-inexpressible-ternions-and-three-dimensional-field.md)——的大门，直探万数归弧的原生三元数本源！
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" height="620"}
-**极小圆弧时空体 $\mathcal{B}_\Omega$ 与黎曼临界线赤道拉锯守恒完整交互实验室（`minimal-arc-body-riemann-seesaw-sandbox`，`OMEGA//ARC-RH`）。** 支持在双透镜间自由切换并遍历五张实验卡：紫色绘制三维极小圆弧时空体 $\mathcal{B}_\Omega$、格拉姆平行体、拉锯中段横档 $m$ 以及离轴圆内像 $u_-$ 与收缩半支 $X^{1/2-\delta}$；青色绘制 `u = 1/2` 赤道零点驻波、凯莱单位圆、连续斜坡 $(t - 1)_+$、单位向量与整性地板、总误差链 $2\sqrt{X}$ 及 $\delta = 0$ 虚影纺锤；品红色标示外切光锥小菱形 $\diamondsuit$ 与 $90^\circ$ 折角棱、阶跃跳变、两端喇叭 $X/m$ 以及离轴圆外像 $u_+$、鼓胀半支 $X^{1/2+\delta}$ 与极点撕裂开口 $\Delta$；墨色绘制轴向基线、插值核、阿达马单位立方上界与拉锯横梁；琥珀色严格专用于激活控件与舞台交互手柄；红色严格专用于右栏依据面板与理论抽屉中的 `OPEN` 开放问题徽章；蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定本节全部十八条冻结内核定理。
+**极小圆弧时空体 $\mathcal{B}_\Omega$ 与黎曼临界线赤道拉锯守恒完整交互实验室（`minimal-arc-body-riemann-seesaw-sandbox`，`OMEGA//ARC-RH`）。** 支持在双透镜间自由切换并遍历五张实验卡：紫色绘制三维极小圆弧时空体 $\mathcal{B}_\Omega$、格拉姆平行体、拉锯中段横档 $m$ 以及离轴圆内像 $u_-$ 与收缩半支 $X^{1/2-\delta}$；青色绘制 `u = 1/2` 赤道零点驻波、凯莱单位圆、连续斜坡 $(t - 1)_+$、单位向量与整性地板（退化或插值时为参考面）、总误差链 $2\sqrt{X}$ 及 $\delta = 0$ 虚影纺锤；品红色标示外切光锥小菱形 $\diamondsuit$ 与 $90^\circ$ 折角棱、阶跃跳变、两端喇叭 $X/m$ 以及离轴圆外像 $u_+$、鼓胀半支 $X^{1/2+\delta}$ 与极点撕裂开口 $\Delta$；墨色绘制轴向基线、插值核、阿达马单位立方上界与拉锯横梁；琥珀色严格专用于激活控件与舞台交互手柄；红色严格专用于右栏依据面板与理论抽屉中的 `OPEN` 开放问题徽章；蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定本节全部十八条冻结内核定理。
 :::
