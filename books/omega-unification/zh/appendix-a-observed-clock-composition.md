@@ -28,3 +28,19 @@ $$
 沿用 $G,d$。因 $t\le d$ 保证两个报告都未饱和，$|G(t)-qG(t/q)|\le2M\epsilon$。令 $f(u)=G(d2^{-u})/(d2^{-u})$，在固定的有界 $u$ 区间中，平移 $1$ 或 $\log_2 3$ 使 $f$ 改变量至多为 $O(\epsilon)$。在 $[0,1]$ 减去 $u(f(1)-f(0))$ 后，周期延拓为 Lipschitz 函数 $F$。一次三倍平移与最多两次倍增平移给出 $|F(u+\omega)-F(u)|=O(\epsilon)$。对任一收敛分母 $q_i$，头 $q_i$ 个转点和均匀网格对应，偏移至多为 $1/q_{i+1}$。于是 $F$ 的振幅至多为 $C(q_i\epsilon+q_i^{-1})$。由 $G(1)=1$，$F(0)=1+O(\epsilon)$。用倍增关系向小尺度伸延，几何级数只增加 $O(\epsilon)$。对正噪声，在所夹的两个分母 $q_j,q_{j+1}$ 中取较优界。精确情形让分母趋于无穷，因为 $2$ 与 $3$ 的正整数幂无法相等。
 
 下界取 $H_2(y)=y[1+a\sin(2\pi q_j\log_2 y)]$，其中 $a$ 为上述量级的小常数倍。扰动的导数有界且 $aq_j$ 足够小，所以保持原双 Lipschitz 界。倍增报告与恒等标定完全相同。未饱和的三倍比较中，标定差的缺陷至多为 $C a\|q_j\omega\|_{\mathbb R/\mathbb Z}$。在饱和处用单调性，把可能的差控制在 $y=1/3$ 的同阶缺陷。经逆函数转换，三倍原始报告差至多为 $C a/q_{j+1}$，故可用同一含噪报告。取 $y=2^{-1/(4q_j)}$，标定差仍与 $a$ 同阶。
+
+## 增加若干复合段数后，怎样估计标定误差？ {#ou-observed-clock-repeat-library}
+
+`ARGUED`。除倍增外，固定观测 $D_{m_i}$，$i=1,\ldots,d$，其中各 $m_i\ge2$。保留归一化和严格的双 Lipschitz 上下界。写 $\omega_i=\log_2 m_i\bmod1$、$\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$。对小的正噪声 $\epsilon$，定义
+$$
+\Delta(\epsilon)=\sup_{k\ge1}\min\{k^{-1},\epsilon/\lambda_k\},
+$$
+其中 $\lambda_k=0$ 时第二项为 $+\infty$。标定的最坏一致误差为 $\Theta(\Delta(\epsilon))$。这把误差直接归结到各段数的对数能否同时接近同一个有理分母。
+
+如上比较两个相容标定，得到对数时间上的周期函数 $F$，总 Lipschitz 常数有界，且 $F(0)=1+O(\epsilon)$。第 $i$ 个复合段数给出 $|F(t+\omega_i)-F(t)|\le C\epsilon$。因此任一整数向量 $n$ 所给平移 $n\cdot\omega$ 改变 $F$ 至多 $C\epsilon\|n\|_1$。
+
+令 $\delta=\Delta(\epsilon)$。将格 $\{(n,n\cdot\omega+z):n\in\mathbb Z^d,z\in\mathbb Z\}$ 的头 $d$ 个坐标乘以 $\epsilon/\delta$、末坐标乘以 $1/\delta$。对偶向量为 $((\delta/\epsilon)(p-k\omega),\delta k)$。若 $k\ne0$，由 $\delta$ 的定义，$|\delta k|\ge1$ 与 $(\delta/\epsilon)\lambda_{|k|}\ge1$ 至少有一个成立。若 $k=0$，非零对偶向量的长度至少为 $\delta/\epsilon\ge1$。[欧氏格的覆盖半径转移不等式](https://doi.org/10.1007/BF01445125)遂把缩放后格的覆盖半径界在 $(d+1)/2$ 以内。对任意目标 $t$，把缩放格点与 $(0,t/\delta)$ 比较，得到 $\|n\|_1\le C_d\delta/\epsilon$ 且 $\|n\cdot\omega-t\|_{\mathbb R/\mathbb Z}\le C_d\delta$。平移误差与余下的 Lipschitz 误差都至多为 $O(\delta)$。最后按倍增关系伸到小尺度，并用端点 Lipschitz 界，得到整个时间带的同阶上界。
+
+下界仍取 $H_2(y)=y[1+a\sin(2\pi k\log_2 y)]$、$H_1(y)=y$，其中 $a$ 为 $\min(k^{-1},\epsilon/\lambda_k)$ 的小常数倍。各复合段数的原始报告差至多为 $C_i a\|k\omega_i\|_{\mathbb R/\mathbb Z}$。饱和附近由单调性把差控制在 $1/m_i$ 的同阶缺陷。小常数保证所有报告都能共用中点，而标定差在固定相位处与 $a$ 同阶。对 $k$ 取上确界得到匹配下界。
+
+若至少一个 $\omega_i$ 无理，则 $\Delta(\epsilon)$ 随噪声趋零而趋零，故精确标定唯一。若全有理，则共同分母给出精确对数周期歧义。若已有丢番图下界 $\lambda_k\ge c k^{-1/d}$，优化上式给出 $\epsilon^{d/(d+1)}$。同时丢番图逼近给出匹配的通用下界，因为可取 $k\lesssim\epsilon^{-d/(d+1)}$ 且 $\lambda_k\lesssim\epsilon^{1/(d+1)}$。
