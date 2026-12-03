@@ -239,3 +239,134 @@ p_b=\begin{cases}1,&b=1,\\4,&2\le b\le4,\\2^{b-2},&b\ge5.\end{cases}
 $$
 
 Since $A^2=8A-I$, we have $A^4-I=16A(4A-I)$, with quotient congruent to the invertible matrix $A$ modulo two. Repeated squaring gives $A^{4\cdot2^k}=I+2^{4+k}U_k$ with $U_k\equiv A\bmod2$. Indeed squaring $I+2^sU$, subtracting $I$, and dividing by $2^{s+1}$ gives $U+2^{s-1}U^2$. The scalar $(1,2)U_ke$ is odd, so the exact power of two persists in the recorded sequence. Modulo two, $m_r\equiv1$. Modulo four, the integer $a_2=71$ is stored as $m_2=3$, different from $m_0=1$. This mismatch survives modulo eight and sixteen. Each candidate period is a power of two, and the least period divides it. A mismatch between the initial value and the value at half the candidate period rules out every proper divisor. At larger widths this mismatch follows from the exact powers above. A six-bit Spectre counter thus repeats its full sequence every sixteen generations, while the Chair44 reading stays zero from generation two. The observable here is the prescribed leaf counter. A single increment of a six-bit register sends $63$ to $0$. At generation boundaries the Spectre output goes from $63$ at generation fifteen to $1$ at sixteen. Chair44 starts $1,8,0$ and stays zero. The two readings agree only at generation zero. Spatial translational periods require the geometric placements.
+
+## Substitution histories and quinary memory
+
+<a id="mirror-arc-octant-spectre-two-readout-prime-order"></a>
+
+**When do consecutive single-port readings recover both leaf counts of §30.9?** `MODEL / ARGUED` For the [leaf-step reading](#mirror-arc-octant-spectre-chair-signed-leaf-count) write $A=\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)$, $v_0=e=(1,0)^t$, $v_r=A^re$, $w=(1,2)$ and $m_r=wv_r$. The entries of $v_r$ count single Spectres and double-tile Mystic compounds, respectively. The model supplies $(m_r,m_{r+1})$ modulo the chosen modulus. These consecutive residues give $Ov_r$ for $O=\left(\begin{smallmatrix}1&2\\9&8\end{smallmatrix}\right)$. Its determinant is $-10$, so two generations recover the entire state modulo any integer coprime to ten. Also $e,Ae$ form an integral basis of determinant one, so $A^te=e$ already implies $A^t=I$. For these moduli the scalar sequence starting at one $S$ has least period equal to the order of $A$.
+
+For a prime $p\nmid30$, the two distinct eigenvalues of $A$ are $\alpha=4+\sqrt{15}$ and its inverse. If $15$ is a square in $\mathbb F_p$, the period is the order of $\alpha$ in $\mathbb F_p^\times$, dividing $p-1$. Otherwise Frobenius negates $\sqrt{15}$ and sends $\alpha$ to its inverse. Diagonalizing over the splitting field gives the least period of the modular inventory and of its scalar record as the order of $\alpha$ in either case. In the inert case it belongs to the norm-one subgroup of the quadratic extension, so this period divides $p+1$. Modulo seven the roots are three and five, both of order six. Modulo thirteen the characteristic polynomial is irreducible and $A^3=\left(\begin{smallmatrix}4&1\\11&3\end{smallmatrix}\right)$ and $A^4=\left(\begin{smallmatrix}3&12\\2&4\end{smallmatrix}\right)\bmod13$. Their product is $I$ and $A\ne I\bmod13$, giving period seven. The exceptional observer at five has $wA=-w$ and scalar period two, while $A=-I+N$ with $N^2=0$ and $Ne\ne0$ gives the full state period ten. The residue characteristic thus controls the substitution memory available to this observer.
+
+<a id="mirror-arc-octant-spectre-five-memory-defect"></a>
+
+**Does increasing the base-five precision restore the missing layer of substitution memory?** `MODEL / ARGUED` In the [two-generation leaf observer](#mirror-arc-octant-spectre-two-readout-prime-order), take modulus $5^b$ with $b\ge1$. The full state $A^re$ has least period $2\cdot5^b$, while its scalar output sequence $wA^re$ has least period $2\cdot5^{b-1}$. Over one full state orbit, exactly five states therefore give any chosen infinite forward scalar record arising on the orbit.
+
+Direct powering gives the following certificate modulo $125$.
+$$
+A^{10}\equiv\begin{pmatrix}71&15\\65&56\end{pmatrix},\qquad
+w(A^{10}-I)\equiv(75,0)\pmod {125}.
+$$
+Put $D_k=A^{10\cdot5^k}-I$. The minimum five-adic valuation in the initial column $D_0e$ is one, while that in the row $wD_0$ is two, with a nonzero first component modulo five after division by twenty-five. All entries of $D_0$ are divisible by five. The binomial expansion gives $D_{k+1}=5D_kV_k$, where $V_k\equiv I\bmod5$ and $V_k$ commutes with $D_k$. Thus the minimum valuation of $D_ke$ is $1+k$, the valuation of $wD_ke$ is $2+k$, and the entire row $wD_k$ is divisible by $5^{2+k}$. At modulus five the full period is ten and the scalar period is two. Since $w(A^2-I)e=70$, two steps fail at modulus twenty-five. At each subsequent lift, multiplying the claimed period by five gives return at all generations, while the exact valuations exclude the preceding period. At modulus twenty-five the full state returns after fifty generations and the single-port record after ten.
+
+<a id="mirror-arc-octant-one-missing-quinary-digit"></a>
+
+**Which extra digit must survive the frame reset to recover the five states with identical readings?** `MODEL / ARGUED` In the [base-five observation window](#mirror-arc-octant-spectre-five-memory-defect), let $q=5^b$ and write the state as $(s,c)$, where $c$ counts Mystic compounds. Consecutive readings $u=s+2c,\ v=9s+8c\bmod q$ satisfy $9u-v=10c\bmod q$. Their common kernel consists exactly of
+$$
+(\Delta s,\Delta c)=(-2,1)\,k5^{b-1}\pmod q,\qquad 0\le k<5 .
+$$
+Since $A^2=8A-I$, the first two scalar readings determine every subsequent reading by recurrence. No extension of the single-port record distinguishes these five kernel differences.
+
+Choose the standard representative $0\le c<q$. For $b\ge2$, multiplying $(9u-v)/5$ by the inverse of two modulo $5^{b-1}$ gives the lower $b-1$ digits of $c$. Changing integer representatives of $u,v$ only shifts the quotient by a multiple of $5^{b-1}$. Retaining the most significant digit $\lfloor c/5^{b-1}\rfloor$ across the reset then recovers $c$ and $s=u-2c\bmod q$. For $b=1$ the extra digit is $c$ itself. The orbit periods above give five actual preimages on the specified orbit for each infinite scalar record. An additional tag therefore needs at least five values. One base-five digit attains the bound, or three bits in a fixed-width binary tag.
+
+<a id="mirror-arc-octant-spectre-pell-zero-clock"></a>
+
+**Can the Spectre unfolding supply a single clock calibrated at the classical zeta zeros for all four chords?** `MODEL / ARGUED` Use the expanding eigenvalue $\alpha=4+\sqrt{15}$ of the Spectre substitution matrix. Its other real embedding is $4-\sqrt{15}=\alpha^{-1}$, with norm product one. The substitution comes from the archived §30.9.2 of *Quantum Geometry*. [Original substitution rule](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#L94)
+
+ Prescribe the four integer rates $h=(1,4,7,10)$. At each positive zero ordinate $\gamma$, apply the known factors $\alpha^{ih_\ell\gamma}$ and record the [total four-step trace](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-rh-phase-recovery) $t(\gamma)$. Each unknown chord phase $z_\ell$ obeys the stronger height-normalized residual identity
+$$
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}
+\left(\tfrac14 t(\gamma)\alpha^{-ih_\ell\gamma}-z_\ell\right)=0 .
+$$
+The integer frequencies of the nine oriented squares are $1,4,7,10,3,3,6,6,0$, and reversing a square negates its frequency. Multiplying by the conjugate reference at chord $\ell$ makes only its forward term constant. Each remaining base is $\alpha^k$ for a nonzero integer $k$. If this power were rational, its two real embeddings would give $\alpha^k=\alpha^{-k}$, contradicting $\alpha>1$. Every nonconstant frequency base and its reciprocal are therefore irrational, with no prime-power term. Under the book's frozen RH, Landau's formula at each fixed real frequency makes its ordinate sum $o(Y)$. Replacing $Y$ by $N(Y)$ in the residual and restoring the signal recovers the four labeled complex phases from one real trace record driven by a single hierarchical clock.
+
+## Reversed frames and ordered spinor paths
+
+<a id="mirror-arc-octant-reversal-frame-classification"></a>
+
+**For how many exchanges of two gate operations can the difference be explained by a change of viewing angle?** `MODEL / ARGUED` Use the [ten native two-step histories](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ten-replacements-read-backwards) and calibrate both sign triples by one proper three-dimensional rotation. Let $S_i$ keep coordinate $i$ and negate the other two. For each target $(a,b)$ one reversed order retains the original gate. The other nine give $(S_i a,S_j b)$. Across the $640$ ordered histories the counts are as follows.
+
+* In $64$ cases the operators agree in the original frame.
+* In $192$ cases the endpoint operator changes and a single $S_i$ exchanges the labels in both directions. These are the three choices $i=j$ per target.
+* In $192$ cases a proper frame aligns the original labels to the new ones in one direction. The aligning rotation has order three, so applying it a second time does not complete a two-way exchange.
+* The remaining $192$ change the inner product of the two sign triples and admit no common orthogonal frame alignment.
+
+For $i\ne j$, a two-way exchange would require a half-turn axis parallel to the two nonzero sums $a+S_i a$ and $b+S_j b$, which lie on the different axes $i,j$. For one-way alignment the Gram condition reduces to $a_ib_i+a_jb_j=0$. It implies that $a,b$ are nonparallel. Replace $b,S_jb$ by their negatives together if necessary so that the four points have the same sign product and lie in one regular tetrahedron. Its twelve proper symmetries act freely and transitively on the twelve directed edges. A unique aligning rotation therefore exists. It is neither the identity nor of order two, so it has order three. Sixteen targets have $a=\pm b$ and admit no one-way alignment for different axes. Each of the other forty-eight gives four ordered unequal-axis choices satisfying the Gram condition. With independent left and right frames, $S_i,S_j$ align all nine targets. Using the same spatial frame on both sides is thus a testable observer constraint.
+
+<a id="mirror-arc-octant-spinor-lift-of-frame-exchange"></a>
+
+**When can a single change of reference exchange two labeled loops throughout every concatenation?** `MODEL / ARGUED` In the [spinor memory model](#mirror-arc-octant-four-quaternion-loop-reconstruction), give the loops noncommuting unit quaternions $U=s+\mathbf u$ and $V=t+\mathbf v$. A simultaneous exchange requires $J U J^{-1}=V$ and $J V J^{-1}=U$. Conjugation preserves the real part, so $s=t$ is necessary. Conversely, when $s=t$, the imaginary parts have equal length and are nonparallel. The unique proper rotation interchanging them is the half-turn about $\mathbf u+\mathbf v$. It fixes their sum, reverses their difference, and reverses their cross product, which determines the rotation on a basis. The two unit quaternion lifts are
+$$
+J=\pm\frac{\mathbf u+\mathbf v}{\|\mathbf u+\mathbf v\|},\qquad J^2=-1 .
+$$
+This change of reference interchanges the two labels in any word. Two exchanges restore the reference frame. A reference arm carrying the same chosen lift twice retains the central minus sign and returns to $+1$ after four exchanges.
+
+For rational $U,V$, conjugation by the unnormalized pure quaternion $\mathbf u+\mathbf v$ already defines a rational orthogonal matrix. Its unit lift is rational exactly when $\|\mathbf u+\mathbf v\|^2$ is a rational square, as follows by dividing any nonzero coordinate by its normalized value. For $U=i,V=j$ the squared norm is two. The matrix is rational and both unit lifts contain $\sqrt2$. For $U=(1+i+j+k)/2$ and $V=(1+i-j-k)/2$, the squared norm is one and $J=i$ is a Hurwitz unit lift. Both assignments belong to the additional spinor memory used here. The shared calculation with §30.8.3 of *Quantum Geometry* is the fixed-axis sign after two and four same-sense half-turns, $-1$ and $+1$ respectively. [Fixed-axis closure](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md?plain=1#L179)
+
+<a id="mirror-arc-octant-ordered-spinor-path-readout"></a>
+
+**Can an observer tell that two loops were interchanged by recording both the forward and reversed paths?** `MODEL / ARGUED` Take two loops with a common basepoint in the [quaternion history register](#mirror-arc-octant-four-quaternion-loop-reconstruction). Assign each loop a fixed duration and multiply its transport on the right in traversal order. Write the transports as $U=u_0+\mathbf u$ and $V=v_0+\mathbf v$. Both orders have the same starting point, endpoint, and scheduled duration. Their real traces satisfy $\mathrm{Re}(UV)=\mathrm{Re}(VU)$. Traversing a path in reverse inverts its transport and also preserves the real part. Introduce a phase-locked unit reference arm $W=w_0+\mathbf w$ with bright intensity $I_W(Q)=\|W+Q\|^2/4$. Then
+$$
+I_W(UV)-I_W(VU)=\mathbf w\cdot(\mathbf u\times\mathbf v).
+$$
+Indeed $UV-VU=2\mathbf u\times\mathbf v$ and $I_W(Q)=(1+\mathrm{Re}(\bar W Q))/2$. The largest absolute difference over all unit references is $\|\mathbf u\times\mathbf v\|$. With $U=i,V=j,W=k$, the two readings are exactly one and zero.
+
+A fixed collection of references detects every noncommuting pair of unit quaternions precisely when its imaginary parts span three-space, requiring at least three references. For a proper span choose orthogonal pure imaginary units whose cross product is normal to that span. Every reference in it misses the exchange. Conversely, the three references $i,j,k$ return the three coordinates of the cross product as intensity differences. This specifies the observable directions for this measurement, with elapsed time supplied by the chosen schedule.
+
+## Distinguishing native gates with a finite number of calls
+
+<a id="mirror-arc-octant-three-uses-all-native-labels"></a>
+
+**How many calls to one unknown fixed native gate are needed to report its full 64-way address without error?** `MODEL / ARGUED` Use ordinary black-box gate calls with arbitrary finite reference, known controls, and measurements. The same unknown gate acts on each call. Perfect identification of every label takes exactly three calls, which can be parallel. Prepare two payloads in the [state reading both sign products](appendix-g-native-phase-readouts.md#mirror-arc-octant-entangled-two-midpoint-payloads). Prepare a third payload with its reference in $\Omega$. The two bits specify a sixteen-gate orthonormal basis. Measuring the third output in that basis identifies the gate. If the entire device can also be idle, the first two payloads supply a separate idle label.
+
+The two-call lower bound comes from the dimension spanned by the gate coefficients. Each matrix entry depends bilinearly on the rotor coordinates $u_a,u_b$. Hence the vector of two-copy gate coefficients is a fixed linear image of $u_a^{\otimes2}\otimes u_b^{\otimes2}$. On one side, each sign product gives four mutually orthogonal $u_a^{\otimes2}$. All cross inner products between opposite sign products equal $1/4$. The normalized sums of the two bases coincide since each is the vectorized identity divided by two. The three-dimensional complements of this sum in the respective spans are mutually orthogonal. Thus the eight one-sided quadratic vectors span dimension seven and both sides together span at most $7^2=49$.
+
+Even with interleaved controls, the coordinates of each purified final state are homogeneous degree-two polynomials in the unknown gate entries. The control operations and references only change the fixed coefficients. All sixty-four output states thus span at most forty-nine dimensions, which cannot support sixty-four orthogonal rays. A protocol stopping early can send the remaining call to a spare payload and retain the auxiliary systems. The count applies to ordinary calls to the same fixed gate.
+
+<a id="mirror-arc-octant-two-call-optimal-gate-label"></a>
+
+**If only two calls are available and a full gate label must be guessed, what is the best success probability?** `MODEL / ARGUED` With [ordinary calls to the same unknown gate](#mirror-arc-octant-three-uses-all-native-labels), all two-call outputs span dimension at most forty-nine. Compressing any discrimination measurement to their span gives an average success probability at most $49/64$ for uniform labels. One experiment attains this value separately at every label.
+
+Use the orthonormal basis $\operatorname{vec}(K_{s,t})/2$ of the two payloads for $s,t\in\{1,i,j,k\}$, where $K_{s,t}q=sq\bar t$. In these coordinates $H_{a,b}^{\otimes2}$ acts on the two indices by $D_a=1\oplus R_a$ and $D_b=1\oplus R_b$ respectively, with $R_a:v\mapsto u_a v\bar u_a$ on three-space. On each index purify the diagonal state $\mathrm{diag}(1,2,2,2)/7$ using a reference, and take the product of these purifications. The eight one-sided outputs $\phi_a$ have inner products $(1+2\,\mathrm{tr}(R_a^tR_c))/7$. The rotation trace is $4\langle u_a,u_c\rangle^2-1$. The inner products are thus one for equal labels, $-1/7$ for distinct labels of equal sign product, and $1/7$ for opposite sign products.
+
+Writing $s_a=\prod_i a_i$, their Gram matrix is $G=(8I-ss^t)/7$, whose seven nonzero eigenvalues are all $8/7$. Hence the positive operators $(7/8)|\phi_a\rangle\langle\phi_a|$ sum to the identity on the output span and give success $7/8$ for each one-sided label. Their product measurement gives exactly $49/64$, attaining the uniform-prior and worst-label bounds. The optimal full-address success probabilities at one, two, and three calls are consequently $1/4,49/64,1$.
+
+## Semilinear reuse and divisibility across Klein throats
+
+<a id="mirror-arc-octant-semilinear-klein-throat"></a>
+
+**How much spin history can one complex channel carry if the Klein throat reverses the orientation of the phase chart?** `MODEL / ARGUED` Give an oriented octant loop phase $\xi=e^{i\pi/4}$ and let the transverse translation $A$ multiply by $\xi$. The earlier [two-channel construction](#mirror-arc-klein-octant-two-channel-minimality) uses complex-linear seam maps. Now allow conjugation when changing to the oppositely oriented chart. For any real $\beta$, the one-channel seam $S_\beta(z)=e^{i\beta}\bar z$ satisfies $S_\beta A S_\beta^{-1}=A^{-1}$. This retains the translation direction and octant phase, with $S_\beta^2=I$. The Klein relation alone therefore leaves open the sign acquired on two crossings of the same seam. [Closed paths in §30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md?plain=1#L179)
+
+Suppose the square of a single antiunitary seam $S$ acts as a scalar $\lambda I$ throughout a finite-dimensional complex fiber. Antilinearity gives $S S^2=\bar\lambda S$, whereas $S^2S=\lambda S$. Equality and norm preservation force $\lambda=\pm1$. Writing $S=UC$ with $U$ unitary and $C$ coordinatewise conjugation gives $\det S^2=\det(U\bar U)=1$. Thus $\lambda=-1$ requires even complex dimension. The smallest example takes $S(z_1,z_2)=(-\bar z_2,\bar z_1)$ and $A=\xi I$ in two dimensions. Here $S^2=-I$ and $S^4=I$. Two and four crossings have the same projective endpoint. Interference with an equally weighted, in-phase identity reference gives respective bright-port probabilities $0$ and $1$.
+
+An experiment testing this dimension bound must reuse the same seam. Two different one-channel changes of chart already give $S_\pi S_0=-I$, although each squares to $I$. Reading $S_0^2$, $S_\pi^2$ and $S_\pi S_0$ against a common reference identifies the last sign as a relative phase between the seams. Here antilinearity specifies the chart transition. The even closed transports compared with the reference are complex-linear.
+
+<a id="mirror-arc-octant-throat-divisibility-retention-law"></a>
+
+**When an $L=3$ subcell becomes a new $L'=0$ cell, what records the survival of its integer address?** `MODEL / ARGUED` Use the [weighted distribution of rim norms](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-divisibility-correlation). Pick coprime divisibility gates $d,e>1$ with $P(d)P(e)>0$, and set $C=P(d)P(e)-P(de)>0$. Draw the initial address from the rim distribution. Choose a retention rate $R\in[0,1]$ for a whole run, independently of the address. At each throat copy the integer address with probability $R$ or redraw it independently from the same distribution. Given $R$, the switches are independent. This specifies which integer passes between levels. Depth-three geometry alone leaves this transition law open.
+
+Read only $d\mid N_0$ at the root and $e\mid N_n$ after $n$ throat crossings. If every transition copies the address, the joint probability is $P(de)$. After any redraw it is $P(d)P(e)$. The observed divisibility deficit is therefore
+$$
+P(d)P(e)-\Pr(d\mid N_0,\ e\mid N_n)=C h_n,\qquad h_n=\mathbb E[R^n],\quad h_0=1 .
+$$
+The same-address product inequality thus supplies a cross-level probe. One transition reads the mean retention rate. Two transitions additionally give $h_2-h_1^2=\operatorname{Var}(R)$. Within this model the difference vanishes exactly when all runs have one deterministic rate. Repeated independent runs give access to the required probabilities.
+
+Compare fixed $R=1/2$ with drawing $R$ uniformly on $[0,1]$ once per run. Their one-crossing readings agree, while $h_2$ equals $1/4$ and $1/3$, respectively. Index depth by $64^n$ using the 64 terminal gates of the standard frame, and form the nonnegative Dirichlet series $D(s)=\sum_{n\ge0}h_n64^{-ns}$. With $x=64^{-s}$ the models give $D=1/(1-x/2)$ and $D=-\log(1-x)/x$, respectively, using the continuous value at $x=0$ in the second expression. Approaching along the real axis from the right, the first has a simple pole at $s=-1/6$ and the second diverges logarithmically at $s=0$. The same one-level divisibility deficit thus allows different laws of memory at depth. The coefficients supply Landau's one-sided positivity here, and the two boundaries follow by explicit summation.
+
+<a id="mirror-arc-octant-throat-three-crossing-bounds"></a>
+
+**Can divisibility readings at the first two levels place a falsifiable interval on a third throat crossing?** `MODEL / ARGUED` Divide the [divisibility deficit by its same-address value](#mirror-arc-octant-throat-divisibility-retention-law) to measure $h_1=a$ and $h_2=b$. A retention rate $R$ fixed across levels within each run gives $h_n=\mathbb E R^n$. Take $0<a<1$. Since $0\le R\le1$, one has $a^2\le b\le a$. The exact set of possible third readings is
+$$
+\frac{b^2}{a}\le h_3\le b-\frac{(a-b)^2}{1-a}.
+$$
+Taking the expectation of $R(R-b/a)^2$ gives the lower bound. Equality is attained on $\{0,b/a\}$ with mass $a^2/b$ at $b/a$. Taking the expectation of $(1-R)(R-(a-b)/(1-a))^2$ gives the upper bound. Put $c=(a-b)/(1-a)$ and take $1$ with probability $(a-c)/(1-c)$ and $c$ otherwise to attain it. The two extremal laws have the same $a,b$, so their mixtures give the entire interval. For $a=0$ or $1$ one has $R=a$ almost surely.
+
+For $a=1/2$ and $b=1/3$ the interval is $2/9\le h_3\le5/18$, containing the uniform-rate value $h_3=1/4$. Now allow different predetermined retention rates $1/2,2/3,1/2$ on the first three throat crossings with independent switches. This also uses a copy or redraw at each level. It yields the same first two readings and the value $h_3=1/6$ below the interval. To convert the bounds to actual joint gate probabilities use $P(d)P(e)-C h_3$, which reverses their order. Thus a statistic over three levels tests the extra assumption that a run uses the same retention rate throughout. The repeatability of geometric normalization alone leaves this assumption undetermined.
+
+<a id="mirror-arc-octant-rational-klein-phase-dimension"></a>
+
+**How many rational coordinates carry both the octant's primitive eighth-root phase and the spin sign of a repeated seam?** `MODEL / ARGUED` Express the [orientation-chart seam](#mirror-arc-octant-semilinear-klein-throat) by invertible linear maps on a finite-dimensional rational space. Let transverse transport $A$ satisfy $A^8=I$ and have a primitive eighth root of unity as an eigenvalue. Require the same seam $S$ to satisfy $SAS^{-1}=A^{-1}$ and $S^2=-I$. The least rational dimension for these three requirements is eight. This bound concerns the entire signed transport. The field needed for an individual calibrated tangent call is computed in the [native transport field analysis](https://github.com/the-omega-institute/trureturing-books/pull/6872).
+
+Put $E=\ker(A^4+I)$. It is nonzero and preserved by $S$ since $A^{-4}=A^4$. The polynomial $X^4+1=\Phi_8(X)$ is irreducible over the rationals. Consequently $E$ is a vector space over $K=\mathbb Q(\zeta_8)$ with $\zeta_8$ acting by $A$. A total rational dimension below eight would force $\dim_K E=1$. With $K$-basis $v$, write $Sv=av$. The Klein relation gives $S(kv)=\bar k av$, hence $S^2v=a\bar a v$. In the complex embedding $\zeta_8=e^{i\pi/4}$ one has $a\bar a>0$, contradicting $S^2v=-v$. Extra coordinates carrying other eigenvalues cannot remove this obstruction on $E$.
+
+Signed permutations already attain the bound. On $K^2$ take $A(z,w)=(\zeta_8z,\zeta_8w)$ and $S(z,w)=(-\bar w,\bar z)$. In each block use the basis $1,\zeta_8,\zeta_8^2,\zeta_8^3$. Multiplication by $\zeta_8$ sends $(a,b,c,d)$ to $(-d,a,b,c)$, and conjugation sends it to $(a,-d,-c,-b)$. Both maps on eight rational coordinates are therefore orthogonal, with $A^4=S^2=-I$. Two and four seam crossings share their projective endpoint and can be told apart by a common phase reference. The eight coordinates measure the cost of this exact transport encoding. A physical space dimension requires a separate measurement model.

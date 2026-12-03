@@ -213,7 +213,7 @@ We audit the continuous ramp $U(x)$, its exact Fejér envelope, $m$-tower cost c
 
    $$
    \begin{aligned}
-   K_g^{\mathrm{spec}}(t, u) &= \sum_\rho \frac{\bigl(e^{i\tilde{\gamma}_\rho t} - 1\bigr)\bigl(e^{-i\tilde{\gamma}_\rho u} - 1\bigr)}{2\tilde{\gamma}_\rho^2} = -\sum_\rho \frac{\bigl(e^{(\rho - 1/2)t} - 1\bigr)\bigl(e^{-(\rho - 1/2)u} - 1\bigr)}{2\bigl(\frac{1}{2} - \rho\bigr)^2} \;\xlongequal{\delta = 0}\; \sum_{\gamma \in \mathbb{R}} \frac{\bigl(e^{i\gamma t} - 1\bigr)\overline{\bigl(e^{i\gamma u} - 1\bigr)}}{2\gamma^2} \;\succeq\; 0, \\
+   K_g^{\mathrm{spec}}(t, u) &= \sum_\rho \frac{\bigl(e^{i\tilde{\gamma}_\rho t} - 1\bigr)\bigl(e^{-i\tilde{\gamma}_\rho u} - 1\bigr)}{2\tilde{\gamma}_\rho^2} = -\sum_\rho \frac{\bigl(e^{(\rho - 1/2)t} - 1\bigr)\bigl(e^{-(\rho - 1/2)u} - 1\bigr)}{2\bigl(\frac{1}{2} - \rho\bigr)^2} \;\overset{\delta = 0}{=}\; \sum_{\gamma \in \mathbb{R}} \frac{\bigl(e^{i\gamma t} - 1\bigr)\overline{\bigl(e^{i\gamma u} - 1\bigr)}}{2\gamma^2} \;\succeq\; 0, \\
    K_g^{\mathrm{spec}}(t,u) &= \overline{K_g^{\mathrm{spec}}(u,t)} \qquad (\tilde{\gamma}_\rho,\overline{\tilde{\gamma}_\rho}).
    \end{aligned}
    $$
