@@ -60,6 +60,35 @@ $$
 
 连续倍增报告的截断扰动给出噪声下界。对半径预算项，在恒等标定上运行任一确定性策略，标记各原始输入和精确倍增输出以及两端点。相邻标记之间有长度至少 $1/(2T+1)$ 的空隙。在其中加入振幅为 $c h^{1+\alpha}$ 的光滑扰动，其中 $h$ 是空隙长度、$c$ 充分小。扰动满足导数先验，固定全部已测输入和输出，所以两个候选可共享完整的自适应记录。
 
+## 小读数更精确时，倍增标定误差怎样改变？ {#ou-observed-clock-scale-dependent-doubling}
+
+`ARGUED`。保持上文 $C^{1,\alpha}$ 标定先验。现在在原始输入 $y$ 处，倍增报告误差至多为 $\epsilon y^b$，其中 $b\ge0$ 固定。最坏一致标定误差的量级为
+$$
+\begin{cases}
+\epsilon^{\alpha/(1+\alpha-b)},&0\le b<1,\\
+\epsilon\log(1/\epsilon),&b=1,\\
+\epsilon,&b>1.
+\end{cases}
+$$
+
+仍取 $G=H_2\circ H_1^{-1}$。在 $t\le1-3M\epsilon$ 时，原始输入 $y=H_1^{-1}(t/2)$ 的两个报告均未饱和，且 $y\le t/(2m)$。所以 $|G(t)-2G(t/2)|\le C\epsilon t^b$。令 $B=G'(0)$，连续折半 $k$ 次给出
+$$
+|G(t)-Bt|
+\le C\epsilon t^b\sum_{j=0}^{k-1}2^{j(1-b)}
+   +C t^{1+\alpha}2^{-k\alpha}.
+$$
+若 $b<1$，取 $2^k$ 与 $\epsilon^{-1/(1+\alpha-b)}$ 同阶。若 $b=1$，取 $k$ 与 $\log(1/\epsilon)/\alpha$ 同阶。若 $b>1$，让 $k$ 趋于无穷。由 $G(1)=1$ 和末端小区间的 Lipschitz 界，同一量级扩展到全带。
+
+当 $b<1$，沿用截断正弦扰动，取 $\tau=\epsilon^{1/(1+\alpha-b)}$，振幅 $a$ 为 $\tau^\alpha$ 的小常数倍。倍增缺陷只出现在 $y$ 与 $\tau$ 同阶的区间，至多为 $O(a\tau)$，可使原始报告差小于 $2\epsilon y^b$。固定内点的标定差仍与 $a$ 同阶。
+
+在 $b=1$ 时，设 $\tau=\epsilon^{1/\alpha}$，令光滑函数 $\chi_1$ 在 $s\le0$ 处为零，在 $s\ge1$ 处等于 $s$，一、二阶导数有界。给恒等标定加上
+$$
+g(y)=c\epsilon y\chi_1(\log_2(y/\tau))\sin(2\pi\log_2 y).
+$$
+倍增只改变 $\chi_1$ 的参数一个单位，故缺陷为 $O(c\epsilon y)$。在 $y\ge\tau$ 处，$|g'(y)|\le Cc\epsilon(1+\log(y/\tau))$，且 $|g''(y)|$ 再多一个 $1/y$ 因子。比较两点时，若间距不超过较大点的一半，用二阶导数界，否则用一阶导数的幅度界。两种估计都把 $[g']_\alpha$ 界在 $Cc\epsilon\tau^{-\alpha}=Cc$ 内。取小的固定 $c$，保持先验，并在固定内点得到 $\epsilon\log(1/\epsilon)$ 量级的标定差。
+
+当 $b>1$，只在 $(1/4,3/8)$ 内加固定光滑凸起的 $c\epsilon$ 倍。受影响的倍增输入均在 $y\ge1/8$，故原始报告差仍可控制在 $2\epsilon y^b$ 内。三个构造都固定 $1/2$ 和 $1$，从而在同一个输入处开始饱和。各用共同中点报告，得到匹配的最坏下界。
+
 ## 增加若干复合段数后，怎样估计标定误差？ {#ou-observed-clock-repeat-library}
 
 `ARGUED`。除倍增外，固定观测 $D_{m_i}$，$i=1,\ldots,d$，其中各 $m_i\ge2$。保留归一化和严格的双 Lipschitz 上下界。写 $\omega_i=\log_2 m_i\bmod1$、$\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$。对小的正噪声 $\epsilon$，定义
