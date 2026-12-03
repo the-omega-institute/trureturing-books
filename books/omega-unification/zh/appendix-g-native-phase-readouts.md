@@ -174,15 +174,23 @@ $$
 
 `ARGUED` 在 $0\le t<1$ 时，六个无序类别 $(0,0),(0,a),(0,1),(a,a),(a,1),(1,1)$ 的第一对通过概率依次为 $t,\min(t/b,1),1,(\min(t,a)+t)/(1+a),\mathbf1_{t\ge a},0$。混合曲线 $S$ 在 $[0,a)$、$[a,b]$ 和 $[b,1)$ 上分段仿射。零点的值、$a$ 处的跳量、两处斜率变化和剩余的斜率，为归一化类别权重给出五个独立线性坐标。在 $0,1/4,a,3/4,15/16$ 处读取含等号的通过概率，插值和外推恰能恢复这五个量。将所得权重代入三对联合概率表，就得到整条 $T$。在阈值一以下，$T$ 确定 $(0,a),(a,a),(a,1)$ 三类的权重。另两类对应的干扰列 $1,t$ 在任意两个不同的有效阈值上线性独立。扣除这两列，若仍要分辨三个独立坐标，至少需要五个固定阈值。沿缺失方向从严格正的概率向量向两侧作小扰动，即得到读数相同的实际分布。[反演公式与下界](https://github.com/the-omega-institute/trureturing-experiments/blob/3c27b4a802d11284bc7f3df2d9f261667edf7f48/experiments/ch39-omega-research/replay/native-axis-order/one-step-tolerance-inversion.md)
 
-`ARGUED` 现在容许每个 $S$ 的总体读数带有绝对值至多为 $\varepsilon$ 的未知误差。允许选择五个阈值，并以任意分布函数估计 $T$。记 $h=2\varepsilon$、$k=b/(1-b)$，则最坏一致误差的下确界为
+`ARGUED` 现在容许每个 $S$ 的总体读数带有绝对值至多为 $\varepsilon$ 的未知误差。观察读数前在 $[0,1]$ 内固定五个普通阈值，阈值位置精确，比较包含等号。允许用任意分布函数估计 $T$，以到真实 $T$ 的一致距离为损失，对所有类别分布和允许的读数误差取最坏情形。记 $h=2\varepsilon$、$k=b/(1-b)$，则最坏一致误差在这类设计和估计量上的下确界为
+
 $$
 \frac12\min\{(6+2k)h,\ b+(6-5b)h,\ 1\}.
 $$
-当 $0<h<1/(7+2k)$ 时，取 $0,a-d,a,b,1-d$ 并令 $d\downarrow0$ 可以逼近下确界，每个固定有限组阈值都留下严格差距。极限误差放大倍数为 $12+4\sqrt3$，约为 $18.93$。前述有理五点设计的放大倍数为 $(180+140\sqrt3)/11$，约为 $38.41$。当 $1/(7+2k)\le h\le1/(6+k)$ 时，只读 $S(0),S(a),S(b)$ 三处就达到最优界。更大噪声下，一个固定分布函数就能达到误差 $1/2$。若进一步要求输出自身来自一个原生门字混合分布，则在 $\varepsilon\ge1/2$ 时，精确误差为 $8/15$。[小误差推导](https://github.com/the-omega-institute/trureturing-experiments/blob/00e583c91b6e594e2ed74e1cc46f0e8f2023c4a5/experiments/ch39-omega-research/replay/native-axis-order/tolerance-error-amplification.md) · [全噪声推导](https://github.com/the-omega-institute/trureturing-experiments/blob/bd6e79319d2df537f6c7e5648bda8dbc9f35f29d/experiments/ch39-omega-research/replay/native-axis-order/tolerance-finite-noise-risk.md)
 
-`CERT` 两条曲线的差在各段端点或单侧极限处给出上确界。符号程序核对了两个分段交界处的极端分布对、$a-,a,b,1-$ 四处目标行，以及由三个实测行推出的上界。在极端分布之间插值覆盖中间的噪声水平。对于给定数据，所有相容目标曲线的上下包络取中点，得到的仍为分布函数，一致误差至多为相容曲线直径的一半。[精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/bd6e79319d2df537f6c7e5648bda8dbc9f35f29d/experiments/ch39-omega-research/replay/native-axis-order/tolerance-finite-noise-risk.py)
+当 $0<h<1/(7+2k)$ 时，取 $0,a-d,a,b,1-d$ 并令 $d\downarrow0$ 可以逼近下确界，每个固定有限组阈值都留下严格差距。小噪声增益是极小极大误差与 $\varepsilon$ 的比值在 $\varepsilon\downarrow0$ 时的极限。其下确界为 $12+4\sqrt3$，约为 $18.93$。前述有理五点设计的精确小噪声增益为 $(180+140\sqrt3)/11$，约为 $38.41$。当 $1/(7+2k)\le h\le1/(6+k)$ 时，只读 $S(0),S(a),S(b)$ 三处就达到最优界。更大噪声下，一个固定分布函数就能达到误差 $1/2$。若进一步要求输出自身来自一个原生门字混合分布，则在 $\varepsilon\ge1/2$ 时，精确误差为 $8/15$。[小误差推导](https://github.com/the-omega-institute/trureturing-experiments/blob/00e583c91b6e594e2ed74e1cc46f0e8f2023c4a5/experiments/ch39-omega-research/replay/native-axis-order/tolerance-error-amplification.md) · [全噪声推导](https://github.com/the-omega-institute/trureturing-experiments/blob/bd6e79319d2df537f6c7e5648bda8dbc9f35f29d/experiments/ch39-omega-research/replay/native-axis-order/tolerance-finite-noise-risk.md)
 
-在正 ζ 零点纵坐标驱动的六素数符号门字实验中，每个非空高度截断都给出一个类别分布。对独立 Haar 起始射线取平均后，无噪声反演在该截断已精确成立。由 Hlawka 的纵坐标均匀分布及六个素数对数在有理数上的线性独立性，相位在高度极限下服从联合 Haar 分布。门字单元的边界为零测集。对任意阈值 $t$，两条曲线各自与极限的差都受类别分布的总变差控制。仓内钉版 RH 声明给出零点在临界线上的定位。[纵坐标定理及文献](https://arxiv.org/abs/math/0405459) · [钉版 RH 声明](https://github.com/the-omega-institute/trureturing/blob/82a4f52f8052be164f62d56ac1210b3cfda901c5/D5/S3/Zeros/GRH.lean#L18)
+`ARGUED` 两条曲线的一致距离由各仿射段的端点或单侧极限处的最大绝对差给出。对见证分布作插值，可得中间噪声水平的下界。给定可由模型产生的带误差读数，相容目标曲线的上下包络的中点仍为分布函数，其最坏一致误差至多为相容曲线族在一致距离下的直径的一半。
+
+`CERT` 符号程序核对了两个分段交界处的极端分布对、由 $0,a,b$ 三处读数行给出的 $a-,a,b,1-$ 四处目标行的残差界，以及大噪声下的原生混合中心。[精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/bd6e79319d2df537f6c7e5648bda8dbc9f35f29d/experiments/ch39-omega-research/replay/native-axis-order/tolerance-finite-noise-risk.py)
+
+`MODEL` 在每个非空的高度截断 $H$，对每个满足 $0<\gamma\le H$ 的 ζ 非平凡零点按解析重数计数，每次出现赋予相同权重。对六个素数相位 $\gamma\log p+\phi_p$ 按附录 D 的规则编码，其中 $\phi_p$ 为固定偏移。起始射线独立按 Haar 测度抽取。[附录 D 的六素数符号门字编码](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)
+
+`ARGUED` 无噪声反演适用于每个截断所得的类别分布。由冻结的素数对数有理线性独立定理，六个素数对数的每个非零整系数组合都给出非零傅里叶频率。Hlawka 关于固定 $\alpha\ne0$ 时 $\{\alpha\gamma\}$ 的无条件等分布定理表明当 $H\to\infty$ 时，每个非常数傅里叶项的平均趋于零。由 Weyl 判据，六相位联合 Haar 等分布。门字单元的边界为 Haar 零测集，故经验类别分布收敛到 Haar 相位下的类别分布。两条曲线各自是取值于 $[0,1]$ 的条件概率曲线的混合，因此它们各自到极限的一致距离至多为两种类别分布的总变差距离。[冻结的素数对数线性独立定理](lean:D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence) · [Ford 与 Zaharescu，*On the Distribution of Imaginary Parts of Zeros of the Riemann Zeta Function*（2004），§1](https://arxiv.org/abs/math/0405459v2)
+
+这些零点由第三章的冻结 RH 定理定位于临界线 [@thm-ou-ch03-imported-rh]。
 
 ## 有限零点高度下的两次对称相位测量 {#ou-native-two-symmetric-finite-phase-tests-detail}
 
