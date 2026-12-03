@@ -63,6 +63,8 @@ $$
 
 对于 $0<\theta=|\delta\phi|\le\pi/2$，半转读数和单个偏移读数在原生轴上的无误差盒距为 $\sin\theta$。正负对称的两组偏移读数之盒距为 $2\sin\theta$。两种比较中，分别给读数加同半径闭误差盒，首次相交的半径为 $\sin\theta/2$ 和 $\sin\theta$。固定非零 $x$ 时，两种尺度都按 $T^{-2}$ 衰减。对零点输入，同一算术定理给出 $x=0$，从而在此标定下精确获得基准半转。
 
+## 共用门与固定极点的霍普夫重叠 {#ou-shared-gate-fixed-pole}
+
 在两臂始终共用同一卦址时，还可以比较有向指针。取[两条腰面路线](appendix-g-waist-spin-calibration.md#waist-coherent-address-fringes)的单位旋子 $q_1,q_2$。令 $l,r$ 分别为左右半单位门，两者的实部均取 $+1/2$，在两条路上都施加 $Q_a=lq_a\bar r$。用同一个纯虚向量 $n=xi+yj+zk$ 作输入，读两支指针 $Q_a n\bar Q_a$ 的实内积 $A_n(l,r)$。
 
 ::: {.theorem #thm-ou-shared-gate-hopf-right-parity title="同门 Hopf 指针按右地址奇偶的重叠读数" lean="D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity"}

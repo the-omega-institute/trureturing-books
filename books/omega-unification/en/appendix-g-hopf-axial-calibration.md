@@ -63,6 +63,8 @@ For $z=1/2+x+\mathrm{i}T$ with $T>0$ and $|x|\le1/2$, use $R=|(z-1)/z|$. Use the
 
 For $0<\theta=|\delta\phi|\le\pi/2$, the half-turn report and one displaced report have clean box distance $\sin\theta$ in the native axes. The two symmetric displacements have distance $2\sin\theta$. Their closed common-radius error boxes first intersect at radii $\sin\theta/2$ and $\sin\theta$, respectively. For fixed nonzero $x$ both scales decay as $T^{-2}$. For the zero inputs the same arithmetic theorem gives $x=0$, yielding the reference half-turn exactly under this calibration.
 
+## Hopf overlap at a fixed pole and a shared gate {#ou-shared-gate-fixed-pole}
+
 When both arms always receive the same address, we can also compare directed pointers. Take the unit spins $q_1,q_2$ of the [two waist routes](appendix-g-waist-spin-calibration.md#waist-coherent-address-fringes). Take left and right half-unit gates $l,r$, each with real part $+1/2$. Apply $Q_a=lq_a\bar r$ on both routes. Start with one pure quaternion $n=xi+yj+zk$ and read the real inner product $A_n(l,r)$ of the two pointers $Q_a n\bar Q_a$.
 
 ::: {.theorem #thm-ou-shared-gate-hopf-right-parity title="Shared-gate Hopf overlap by right-address parity" lean="D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity"}
