@@ -411,6 +411,19 @@ $$
 $$
 The only prime power in the delay window is $2$. Its contribution at the right sample is $\Lambda(2)\sinh(\delta/2)/\sqrt2$. The difference cancels any term $c_+e^{s/2}+c_-e^{-s/2}$ in $T$. The model gives successive threshold fractions of about $0.155269262,\ 0.149440322,\ 0.159359674$. Removing the first prime term in a control calculation changes the third fraction to $0.143413122$. With exact delays and the full Poisson spectrum as the reference, independent absolute calibration errors up to $10^{-5}$ perturb the recovered weight by less than $0.002$ in either case, separating $\log2$ from zero. If the instrument instead aligns all modal amplitudes and restricts them to nonnegative values, the centered half-width halves. Since $0\le D,H\le2$, one has $K+\eta\le A+\eta=29/40<1$ at every delay. The two addresses then remain distinguishable. The lattice index records address information across a reset. The numerical jump comes from the positive arithmetic weight in the explicit formula and the chosen readout. [Three-sample inversion and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387054900)
 
+<a id="ou-octant-positive-mass-window"></a>
+
+**How many arithmetic contributions occupy one time window?** `MODEL / ARGUED` Use the [critical fractions of the two child addresses](#ou-octant-threshold-prime-jump) to read $T(s)$. Let the unknown positive weights $m_i$ lie at positions $\xi_i$ in $[s_1,s_2]$, and allow an unknown background $b(s)=c_+e^{s/2}+c_-e^{-s/2}$ in $T$. Sample four equally spaced times $s_0<s_1<s_2<s_3$. Write $h$ for their spacing and $k=\sinh(h/2)$. At each inner station form $w_j=T_{j-1}-2\cosh(h/2)T_j+T_{j+1}$. The differences cancel $b$ and give two quantities
+$$
+M=\sum_i m_i=\frac{e^{s_1/2}w_1+e^{s_2/2}w_2}{k},\qquad
+N=\sum_i m_i e^{-\xi_i}=\frac{e^{-s_1/2}w_1+e^{-s_2/2}w_2}{k}.
+$$
+For $M>0$, a single contribution has position $\xi_*=-\log(N/M)$. For several contributions the sum still equals $(Ne^{s/2}-Me^{-s/2})/2$ to the right of the window and vanishes to its left. Replacing the distribution by mass $M$ at $\xi_*$ therefore gives identical readings at every exterior time. The choice of observation times determines this equivalence.
+
+Take a fifth reading at an interior time $t$. Extend a function of the form $c_+e^{s/2}+c_-e^{-s/2}$ from each outer pair and call its values at $t$ respectively $B_L,B_R$. The excess $J=T(t)-\max(B_L,B_R)$ is nonnegative. It is positive exactly when there is positive mass strictly on both sides of $t$. Sampling at $\xi_*$ gives $J=e^{\xi_*/2}\sum_i m_i|e^{-\xi_i}-N/M|/4$, an explicit measure of dispersion within the window.
+
+Use the four outer times $0.690,0.692,0.694,0.696$ and the interior time $0.69315$. As a control, split the mass $\log2$ at $\log2$ equally between the positions $e^{-\xi}=1/2\pm1/4000$. Both inputs give the same four exterior values. With absolute errors up to $10^{-5}$ in each critical fraction, the model replay gives $|J|<0.000002$ for the single mass and $0.000058<J<0.000064$ for the split mass. The split input tests the resolving power of the instrument. The explicit formula supplies the actual prime weight and its sign. [Five readings and the positivity argument](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387563754)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **With only the full endpoint available, what is the smallest average error in judging one traversal versus two?** `MODEL / ARGUED` Give each length probability $1/2$ and, conditional on length, sample gates independently and uniformly. The observer is given the complete endpoint operator, with a choice of retaining its global sign. The [ten two-step realizations of each gate](#mirror-arc-octant-each-gate-ten-two-step-words) give the following optimal error probabilities.
