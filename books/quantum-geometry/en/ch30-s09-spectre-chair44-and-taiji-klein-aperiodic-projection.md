@@ -222,7 +222,15 @@ Chair44 supplies an independent result on aperiodic tiling in Euclidean three-sp
    \end{aligned}
    $$
 
-   An extended configuration and readout satisfying the hierarchy hypothesis in §30.9.2 would yield a tiling with no nonzero translation period. The transition relation is an independent topological identity. The unfolding readout and throat dynamics remain open.
+   An extended configuration and readout satisfying the hierarchy hypothesis in §30.9.2 would yield a tiling with no nonzero translation period. The throat transition relation is an independent topological identity, and the throat dynamics remain open.
+
+   On a fixed integer lattice, suppose the parent address of a site $n\in\mathbb Z^d$ is given by the compatible residues of $n-a$ modulo $2^k$. The space of all compatible residues is $\mathbb Z_2^d$. A continuous map from this compact space to a finite discrete label set is constant on some residue class around each address. A finite subcover of such classes gives a greatest depth $K$. Two addresses agreeing modulo $2^K$ must then have the same label. Thus every shift in $2^K\mathbb Z^d$ preserves the readout. Conversely, a lattice label with this common modulus extends by assigning its value to each residue class.
+
+   A label can need only finitely many levels at each site and still lack a common depth. Take $a=(1/3,0,\ldots,0)$, with $1/3$ given by the inverse of $3$ at each level. Its first residues modulo $2,4,8,16$ are $1,3,3,11$. No integer site has $n-a=0$. Set $k(n)$ to the largest $k$ for which $n\equiv a\pmod{2^k}$ and read the bit $k(n)\bmod 2$. For a nonzero integer shift $t$, let $h$ be the largest depth for which every coordinate of $t$ is divisible by $2^h$. Choose $n-a\equiv 2^{h+1}e_1\pmod{2^{h+2}}$, where $e_1$ is the first coordinate vector. Then $k(n)=h+1$ and $k(n+t)=h$, so the bit changes for every nonzero shift somewhere on the grid. For instance, $(7,0,0)$ has depth $2$ since $3\cdot7-1=20$. Moving to $(7,2,0)$ lowers the depth to $1$. The classes $n-a\equiv 2^ke_1\pmod{2^{k+1}}$ approach the missing address with alternating bits, precluding a continuous extension there.
+
+   A shift of depth $h$ changes a fraction $2/(2^{dh}(2^d+1))$ of sites in the limit of growing cubes. A change occurs precisely when one endpoint has depth $h+1,h+3,\ldots$. The other endpoint then has depth $h$. The classes at depth exactly $k$ have total density $2^{-dk}-2^{-d(k+1)}$. Summing over those depths and doubling for the two endpoints gives the fraction above. The omitted depths $k\ge K$ occupy at most two classes modulo $2^K$, so this count converges. The shift $(0,2,0)$ changes $1/36$ of sites in three dimensions.
+
+   A tiling that recovers this bit under translation would inherit the obstruction to integer periods. For the Taiji–Klein model, deriving such a readout from legal neighbor contacts, tile orientations and relief decorations, and obtaining a tiling of all Euclidean space, remain OPEN.
 
 The third card shows the plain chair assembly. The full lab checks its cover cell by cell.
 
@@ -318,7 +326,7 @@ Every claim in this section is partitioned strictly across four epistemic tiers:
 
 The strip construction realizes the substitution counts and relative orientation signs while retaining a rank-one translation group. A Euclidean readout of the proposed Klein cell still needs its own mechanism to exclude periods in every direction.
 
-The next chapter uses prime minimal circular-arc bodies $\Delta\mathcal T_p$ to explore a geometric relation between the equatorial waist and zeros. The MODEL / OPEN spectral-lock question asks for a construction that reads the zeros of $\xi$ from these prime cells and accounts for the unit modulus of the Cayley ratio. The functional equation pairs $\rho$ with $1-\rho$. For example, $(s-\tfrac14)(s-\tfrac34)$ is also symmetric under $s\mapsto1-s$ and has two off-line zeros. The book's frozen critical-line theorem independently locates the nontrivial Riemann zeros ([@conj-riemann-hypothesis]). The Cayley equivalence assumes $\rho\ne0$. [@thm-cayley-critical-line-criterion]
+[Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md) uses prime minimal circular-arc bodies $\Delta\mathcal T_p$ to explore a geometric relation between the equatorial waist and zeros. The MODEL / OPEN spectral-lock question asks for a construction that reads the zeros of $\xi$ from these prime cells and accounts for the unit modulus of the Cayley ratio. The functional equation pairs $\rho$ with $1-\rho$. For example, $(s-\tfrac14)(s-\tfrac34)$ is also symmetric under $s\mapsto1-s$ and has two off-line zeros. The book's frozen critical-line theorem independently locates the nontrivial Riemann zeros ([@conj-riemann-hypothesis]). The Cayley equivalence assumes $\rho\ne0$. [@thm-cayley-critical-line-criterion]
 
 $$
 \begin{aligned}
@@ -329,7 +337,7 @@ $$
 \end{aligned}
 $$
 
-The laboratory below gathers the seams, substitutions, superchair assembly, and spiral-shell drawing. [Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md) continues with [prime-arc path integrals](ch34-s28-riemann-path-integral-and-prime-arcs.md) and [the equatorial waist and Riemann spectrum](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md).
+The laboratory below gathers the seams, substitutions, superchair assembly, and spiral-shell drawing; [§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) next closes the octant Berry path integral, hierarchical attention antigravity, and root self-referential $\theta^*$ temporal gravity before [Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md) continues with [prime-arc path integrals](ch34-s28-riemann-path-integral-and-prime-arcs.md) and [the equatorial waist and Riemann spectrum](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md).
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" height="620"}
 **Laboratory for the Spectre, Chair44, and the Taiji–Klein unfolding model (`spectre-chair44-taiji-klein-sandbox`).** The five cards let you adjust the arc height scale $\sigma\in[0,1]$, `Mystic` substitution level $L\in\{0,1,2,3\}$, `Chair44` carrier assembly $\lambda\in[0,1]$, Klein-bottle throat phase $\theta\in[0^\circ,720^\circ]$, and dimension $d\in\{2,3,4\}$. The assembly card can show the homochiral or mirror-defect drawing. The throat card can switch between finite spiral shells and a grid at one height.
