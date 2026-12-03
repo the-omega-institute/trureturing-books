@@ -653,6 +653,12 @@ $$
 
 取[佩尔地址](#mirror-arc-octant-pell-arc-clock-resolution) $N^2-2K^2=1$、$K\ge0$。此时 $\theta=\pi/4+\tfrac12\arcsin(N^{-2})$。实相角 $\beta_B=\pi-2\sqrt2\,\theta/\sin\theta$ 在 $\theta=\pi/4$ 取零，并且 $2\sqrt2\,\theta/\sin\theta$ 在该点的导数为 $4-\pi$。故 $N^2\beta_B\to-(4-\pi)/2$，同时 $N^2(T_B/T_S-1)\to2/\pi$。因此同一对实走弧线的时钟比趋于一，两路贝里相位的圆周距离却趋于 $\pi$。例如 $N=17$ 时，读者只需将 $\theta=\pi/4+\arcsin(1/289)/2$ 代入上式，就能在同一次路径选择下复算两个读数。这个实验采用给定的霍普夫相位联络与恒角速率。
 
+<a id="mirror-arc-octant-clock-phase-resolution-readout"></a>
+
+**观察者读到的偏差究竟按 $N^{-2}$ 还是 $N^{-4}$ 衰减？** `MODEL / ARGUED` 在[同路径相位实验](#mirror-arc-octant-same-arcs-phase-clock)中，令 $c=(4-\pi)/2$。佩尔输入上四段弧的微小几何相位为 $\beta_N=-c/N^2+o(N^{-2})$，两段弧的相位恒为半转。假定两臂到达同一时空波包模式、等幅平衡、可相干叠加，并允许在读出端加入已知相位 $\delta$。一次实验的和端口概率是 $p_\delta=(1-\cos(\beta_N+\delta))/2$。取 $\delta=0$ 时，该端口在零偏差参考上全暗，$N^4p_0\to c^2/4$。取 $\delta=\pi/2$ 时，$N^2(p_{\pi/2}-1/2)\to-c/2$。同一条路径因探测相位的选择而显出不同阶数；正交相位读数还保留了偏差的正负号。
+
+在理想独立重复实验中，以全暗参考为零假设，报告“至少探到一次”可保持零误报。备择地址 $N$ 下，该事件在 $n$ 次后的概率是 $1-(1-p_0)^n$。要达到固定检出概率 $s\in(0,1)$，最小次数为 $\lceil\log(1-s)/\log(1-p_0)\rceil$，除以 $N^4$ 后趋于 $4\log(1/(1-s))/c^2$。若接口允许[同一模态的相干多轮拼接](#mirror-arc-octant-phase-reset-depth-pell)，选择最接近 $\pi/|\beta_N|$ 的奇数 $m$，则 $m\sim\pi N^2/c$，且 $m\beta_N\to-\pi$。奇数深度上的零偏差参考仍是暗端口，而备择输入的和端口概率趋于一。这里分别计数独立制备次数与一次相干保持期间的路线遍历次数。探测器暗计数、相干性衰减或未补偿的波包到达时差均需要另设模型。
+
 <a id="mirror-arc-octant-shortest-arc-transcendental-phase-match"></a>
 
 **最短弧的两种贝里输运能在哪里完全吻合，该输入能否用代数坐标精确制备？** `MODEL / ARGUED` 对[同一条实际弧上的时钟与输运](#mirror-arc-octant-same-arcs-phase-clock)，相位相同等价于 $2\sqrt2\,\theta/\sin\theta$ 是 $2\pi$ 的整数倍。该函数在 $[\pi/4,3\pi/4]$ 的端点取值 $\pi,3\pi$，严格递增，因为 $\sin\theta-\theta\cos\theta$ 从 $\theta=0$ 开始具有正导数 $\theta\sin\theta$（在该正角范围内）。故相位完全吻合只在唯一的角度 $\theta_0$ 发生，满足 $\sin\theta_0=\sqrt2\,\theta_0/\pi$。连续实输入可以取遍 $H=(B+B^\mathsf{t})/2$ 的整个瑞利商区间，故这个角度确有实输入实现。二分计算给出 $\theta_0\approx2.01031143$、$\cos\theta_0\approx-0.42550071$，两路此时的耗时比约为 $2.55960801$。
@@ -672,6 +678,81 @@ $$
 若 $N\to\infty$ 且 $m/N^2\to\lambda<\infty$，则 $\Delta T_m\to2\lambda/\omega$。沿固定奇偶性的深度序列，相对相位满足 $Z_m\to(-1)^m\exp[-C(4-\pi)\lambda/2]$。特别在 $m=o(N^2)$ 区域，绝对钟差趋零，但奇数次拼接保留半转，偶数次拼接趋于零相差。在 $m$ 与 $N^2$ 同阶时，每次趋零的计时误差累积到一个有限可测的时差。
 
 上述 $\Delta T_m$ 测量两臂实际走弧的时间，止于任何额外补偿之前。若要比较相干端口，还需一台使波包同时到达且处于同一时空模式的平衡重合装置。例如相干缓冲较快的一臂，将补偿引入的相位测出并抵消，使耦合器处的相对因子仍为 $Z_m$。两臂等幅且出入口相位已标定时，和端口的概率是 $(1+\operatorname{Re}Z_m)/2$。在同一平衡读出中，若重整留下了持续存在且能完全区分两臂的正交记录，忽略记录就使交叉项为零，和端口概率为 $1/2$。这些读数分别需要相位保持与保留可区分记录的接口约定。仅给出 $L=3$ 接到 $L'=0$ 的地址等价，还需说明重整对相位和记录做什么。
+
+<a id="mirror-arc-octant-paired-zero-throat-phase-port"></a>
+
+**零点配对后，能从一个始终非负的端口读数辨认跨喉道的几何相位吗？** `MODEL / ARGUED` 对[拼接了 $m$ 次的两条圆弧路线](#mirror-arc-octant-phase-reset-depth-pell)，取相对相位 $Z_m=(-1)^m e^{im\beta_N}$，在选定的复坐标里以 $i$ 表示 $C$ 的作用。给一臂额外接入频标 $X>1$，对每个共轭零点对 $\tfrac12\pm i\gamma$ 分别加入相位 $\pm\gamma\log X$。等幅相干重合后，取两个和端口概率的算术平均，得到
+
+$$
+P_{m,N,X}(\gamma)=\frac{|1+Z_m X^{i\gamma}|^2+|1+Z_m X^{-i\gamma}|^2}{8}
+=\frac12+\frac{\operatorname{Re} Z_m}{2}\cos(\gamma\log X).
+$$
+
+左边的平方和直接给出 $0\le P\le1$。配对使相位的实部成为唯一系数。对正纵坐标按重数计，使用[书中引用的经典 RH 冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)与[固定频率兰道公式](#mirror-arc-octant-pell-prime-landau-readout)，$X=2$ 时按零点数取平均所得极限为 $1/2$。 对任意固定 $X>1$，令 $\Lambda(X)=\log p$ 当 $X=p^k$、$p$ 为素数且 $k$ 为正整数，其他 $X$ 取零。固定基数兰道公式给出 $\sum_{0<\gamma\le Y}X^\rho=-Y\Lambda(X)/(2\pi)+O_X(\log Y)$。经典临界线定理给出 $X^\rho=\sqrt X\,X^{i\gamma}$，取实部并代入端口概率，得到
+
+$$
+\frac{1}{Y}\sum_{0<\gamma\le Y}(P_{m,N,X}(\gamma)-1/2)
+=-\frac{\Lambda(X)}{4\pi\sqrt X}\operatorname{Re}Z_m+O_X(\log Y/Y).
+$$
+
+任意 $m,N$ 下有限和就能提出系数 $\operatorname{Re}Z_m/2$，其绝对值不超过 $1/2$。故对固定频标，余项关于地址与拼接深度一致。在 $Y,N\to\infty$、$m/N^2\to\lambda<\infty$ 和固定深度奇偶性时，主项中的 $\operatorname{Re}Z_m$ 趋于 $(-1)^m\cos((4-\pi)\lambda/2)$。换成佩尔频标 $X=3+2\sqrt2$ 时，固定基数不是整数素数幂，故相同高度漂移为零。这样，正性由两臂的平方和保证，去均值后读到的漂移却随素数幂频标与喉道相位而改变符号或消失。实验另行规定了频标与平衡重合装置。
+
+<a id="mirror-arc-octant-gaussian-mode-visibility"></a>
+
+**如果两条弧线的到达时差没有补偿，有限脉宽会遮掉多少相位读数？** `MODEL / ARGUED` 沿用[喉道拼接的实际遍历时差与霍普夫相位](#mirror-arc-octant-phase-reset-depth-pell)。额外指定一个理想探测模型，两臂波包有相同实高斯包络，归一化振幅为 $f(u)=(2\pi\sigma^2)^{-1/4}e^{-u^2/(4\sigma^2)}$，强度的时间标准差为 $\sigma>0$。除几何相位以外的载波相位已校准。两臂等幅进入平衡重合器，探测器积分全部到达时刻。配方积分给出平移 $d$ 后两包络的内积 $V(d)=e^{-d^2/(8\sigma^2)}$。因此经过 $m$ 轮时，和端口的精确概率为
+
+$$
+p_m=\tfrac12\left[1+(-1)^m e^{-\Delta T_m^2/(8\sigma^2)}\cos(m\beta_N)\right].
+$$
+
+取佩尔输入，记 $c=(4-\pi)/2$。已知 $N^2\beta_N\to-c$ 且 $N^2\Delta T_1\to2/\omega$。一次通过后，$N^4p_1\to c^2/4+1/(4\omega^2\sigma^2)$。因而仅凭一个固定脉宽的弱暗端口信号，几何相位与到达时差会进入同阶系数。采用两个已知脉宽并保持其余制备相同，可从对 $\sigma^{-2}$ 的直线读出截距与斜率。
+
+沿奇数深度并令 $m/N^2\to\lambda$，和端口的极限变为 $[1-e^{-\lambda^2/(2\omega^2\sigma^2)}\cos(c\lambda)]/2$。最高可见的该端口概率出现在 $\pi/(2c)<\lambda<\pi/c$ 中，唯一解满足 $\tan(c\lambda)=-\lambda/(c\omega^2\sigma^2)$。在此区间正切严格递增、右侧严格递减。第一段负余弦瓣的后半段中衰减和余弦绝对值均递减，后续负瓣在同相位处的包络更小。这个最优深度由波包模型与角速率共同决定。
+
+<a id="mirror-arc-octant-three-probabilities-route-identification"></a>
+
+**三次端口概率读数能否分清到达时差、相位与路径记录？** `MODEL / ARGUED` 用[高斯到达模式](#mirror-arc-octant-gaussian-mode-visibility)比较两臂。令未读路径记录的重叠模为 $0<h\le1$，其相角和相干参考的相角均已标定。对两种已知脉宽 $0<\sigma_1<\sigma_2$，设记录重叠和时差 $d$ 均保持不变。将已知的深度奇偶符号吸收入参考相位，记待测路线相位为 $\beta$。在参考偏移 $\delta$ 下，从和端口的准确概率 $p$ 形成对比度 $D=2p-1$。于是 $D_j(\delta)=A_j\cos(\beta+\delta)$，其中 $A_j=h\exp[-d^2/(8\sigma_j^2)]$。
+
+先取 $D_1(0)$ 和 $D_1(-\pi/2)$，它们组成复数 $z_1=D_1(0)+iD_1(-\pi/2)=A_1e^{i\beta}$，可读出 $\beta$ 模 $2\pi$ 和 $A_1=|z_1|$。再用第二个脉宽，按前一次结果选择 $\delta=-\arg z_1$，第三个读数即为 $A_2$。因此
+
+$$
+d^2=\frac{8\log(A_2/A_1)}{\sigma_1^{-2}-\sigma_2^{-2}},\qquad h=A_1\exp[d^2/(8\sigma_1^2)].
+$$
+
+这是三种设置各自的概率，估计每个概率需要重复制备。对这个三参数模型，从两个**预先固定**的概率读数无法在参数开集上连续且一一地编码 $(\beta,|d|,h)$。在一个局部相角坐标中将两个读数组成映射，再补第三坐标零。若此连续映射在三维开集上单射，区域不变性定理要求其像在三维中开，与像落在平面中矛盾。所有时宽下的可见度都只依赖 $d^2$，若要恢复延迟符号还要引入到达时间顺序参考。若 $h=0$，所有设置的对比度都为零，路线相位也无法由此读出。
+
+<a id="mirror-arc-octant-temporal-mode-uncertainty-dark-port"></a>
+
+**在相同脉冲时宽下，哪种波形能把到达时差引入的暗端口计数压到最低？** `MODEL / ARGUED` 保留[有限脉宽实验](#mirror-arc-octant-gaussian-mode-visibility)的角速率 $\omega$、平衡探测与全时间积分。令两臂共用归一化包络 $f\in H^1(\mathbb R)$，其强度时间方差为 $0<\sigma^2<\infty$。采用核为 $e^{-iku}$ 的幺正傅里叶变换，以每单位时间的弧度为频率单位。将频谱密度 $|\widehat f(k)|^2$ 的平均频率 $\mu$ 标定出去，取方差 $v=\int(k-\mu)^2|\widehat f(k)|^2\,dk$。对相对到达延迟 $d$，校准后的重叠为
+
+$$
+V(d)=\int e^{-i(k-\mu)d}|\widehat f(k)|^2\,dk=1-vd^2/2+o(d^2).
+$$
+
+频谱二阶矩有限就可两次对特征函数求导。在佩尔地址 $N$ 上，记 $c=(4-\pi)/2$，则 $N^2\beta_N\to-c$、$N^2d\to2/\omega$。代入单轮和端口概率 $p_1=(1-\operatorname{Re}(e^{i\beta_N}V(d)))/2$，得
+
+$$
+\lim_{N\to\infty}N^4p_1=\frac{c^2}{4}+\frac{v}{\omega^2}
+\ \ge\ \frac{c^2}{4}+\frac{1}{4\omega^2\sigma^2}.
+$$
+
+为核对锐性，将时间均值移到零并除去载波，记所得包络为 $g$。普朗歇尔等式给出 $\|g'\|^2=v$，分部积分给出 $2\operatorname{Re}\langle g',ug\rangle=-1$，可先用光滑截断再取极限。因此对实数 $a$ 有 $0\le\|g'+aug\|^2=v-a+a^2\sigma^2$。取 $a=1/(2\sigma^2)$ 即得所示下界。等号要求 $g'+ug/(2\sigma^2)=0$，归一化解正是无啁啾高斯包络，容许整体相位、时间平移与已标定的载频。时宽约束因而给出所有这些准备的同一锐误差底。
+
+<a id="mirror-arc-octant-delay-resolution-record-visibility"></a>
+
+**有限计数下，残留的路径记录怎样改变微小时差的可分辨尺度？** `MODEL / ARGUED` 采用[两种高斯脉宽的观测模型](#mirror-arc-octant-three-probabilities-route-identification)，已知并补偿路线相位。每次独立制备给出一个伯努利端口读数。允许根据已读结果选择参考相位与脉宽，但所有可用脉宽均大于某个固定的 $\sigma_{\min}>0$。先令未知的记录可见度 $h$ 位于已知紧区间 $[h_0,h_1]\subset(0,1)$，并在各设置间保持不变。用延迟为 $d$ 的分布与相同 $h$、延迟零的分布比较，任一设置的点击概率之差不超过 $h_1d^2/(16\sigma_{\min}^2)$，因为 $1-e^{-x}\le x$。两种概率都在 $(1-h_1)/2$ 与 $(1+h_1)/2$ 之间。伯努利相对熵上界 $D(p\Vert q)\le(p-q)^2/[q(1-q)]$ 和条件相对熵链式法则表明，$n$ 次观测的总相对熵为 $O(nd^4)$，对上述自适应设置也成立。因此若 $nd^4\to0$，品斯克不等式给出总变差距离趋零，两个假设无法以固定的成功优势区分。
+
+取两个固定且不同的脉宽，用已校准的同相读出，每个脉宽各占一半样本。两个期望概率在零延迟时相等，其差在 $d\to0$ 时的绝对值为 $h|\sigma_1^{-2}-\sigma_2^{-2}|d^2/16+O(d^4)$。样本均值之差的标准差为 $O(n^{-1/2})$，故已指定备择延迟下，若 $nd^4\to\infty$，依据 $h_0$ 取阈值就可使两类错误趋零。这样，未知的固定可见度也允许分辨阶 $n^{-1/4}$ 的局部阈值尺度。
+
+在 $h=1$ 的另一种已校准制备中，零延迟处可以设一个完全暗端口。此时 $p_d=(1-e^{-d^2/(8\sigma^2)})/2\sim d^2/(16\sigma^2)$，至少一次点击的概率为 $1-(1-p_d)^n$。固定检出概率仅需 $n$ 与 $d^{-2}$ 同阶。上述指数对应固定时宽范围、独立制备、理想探测及已知相位；它们把小延迟本身与探测概率对小延迟的灵敏度分别量化。
+
+<a id="mirror-arc-octant-zero-sign-memory-route-test"></a>
+
+**把观察者的零点记忆缩成一位，还能保住多少辨路能力？** `MODEL / ARGUED` 从高度 $Y$ 内按重数列出的正纵坐标中等概率抽取一个 $\gamma$，令 $x_\gamma=\cos(\gamma\log2)$。在[两种拼接深度的配对零点端口](#mirror-arc-octant-paired-zero-throat-phase-port)上采用已标定的半对比度，假设单次点击的条件概率为 $\Pr(D=1\mid \gamma,m)=1/2+u_m x_\gamma$，其中 $u_m=\operatorname{Re}Z_m/4$，$m=1,2$ 等先验。用横线表示所选有限表的算术平均。只留点击位时，两种伯努利分布的总变差距离是 $|u_1-u_2||\overline{x}|$。保留完整纵坐标与点击位时，总变差距离为 $|u_1-u_2|\overline{|x|}$。两个等先验假设的最优成功率各为 $(1+\mathrm{TV})/2$。
+
+要在单次读数达到后一成功率，观察者只需在读取纵坐标时标记 $x_\gamma$ 的正负。当 $x_\gamma<0$ 就翻转点击位，随后只存这一位。给定路线 $m$，输出位的边际点击概率恰为 $1/2+u_m\overline{|x|}$。因此该一位记录达到完整标签的单次最优成功率。这里比较的是等先验的单次辨路；多次读数的似然还取决于 $|x_\gamma|$。
+
+固定地址使 $u_1,u_2$ 不随 $Y$ 改变。冻结的经典 RH 与固定底数兰道公式给出 $\overline{x}\sim-\log2/(\sqrt2\log Y)$，零点相位按计数等分布给出 $\overline{|x|}\to2/\pi$。若 $u_1\ne u_2$，丢弃标签时成功率趋于 $1/2$，保留上述翻转位则趋于 $1/2+|u_1-u_2|/\pi$。在佩尔地址 $N=17$ 的前十万个正零点表上，取 $\theta=\pi/4+\arcsin(1/289)/2$、$\beta=\pi-2\sqrt2\,\theta/\sin\theta$、$u_m=(-1)^m\cos(m\beta)/4$。对表中各纵坐标给 $3\cdot10^{-9}$ 半径，区间运算把两种成功率分别包在 $[0.514604385,0.514604388]$ 与 $[0.655138142,0.655138145]$，并核实所有余弦的符号都确定。这是给定读出模型的最优成功率；真实辨路还须具有已标定的频标与端口。[零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
 <a id="mirror-arc-octant-rational-amplitude-pell-lift"></a>
 
