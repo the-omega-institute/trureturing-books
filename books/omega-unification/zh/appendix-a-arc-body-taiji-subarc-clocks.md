@@ -72,6 +72,32 @@ $E$ 在 $\arccos(2/\pi)$ 处最大。低于最大值时，记 $b_-<b_+$ 为 $E(b
 
 对已知高度 $\gamma>0$ 的 $\rho=\sigma+i\gamma$，Cayley 尺度满足 $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$。它在 $\sigma\in[0,1]$ 上严格递减，经典 RH 输入给出 $R=1$。固定高度扰动图册尺度时，反演在 $R=1$ 处的导数为 $-(\gamma^2+1/4)$。故在临界带中央附近恢复实部，局部误差增益为 $(\gamma^2+1/4)d^{-3}$ 阶。 [钉版 Cayley 范数判据](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Midline/CayleyCriticalLine.lean)
 
+### 一次相位在何种制备下能恢复 Cayley 尺度 {#ou-taiji-join-phase-scale-inverse}
+
+`ARGUED` 在太极上半弧 $z_R(t)=R(e^{it}-1)/2$ 标记接合点 $t=0$ 和已知归一化平面角 $0<\theta\le\pi$ 的端点。以较短大圆弧闭合。从立体投影原点返回时，短测地线在图册中是径向线，沿它有 $\operatorname{Im}(\bar z\,dz)=0$。正向相位取增角弧的联络环量，也就是反向闭路的水平提升相位。于是
+
+$$
+\Phi_R(\theta)=\frac12\int_0^\theta
+\frac{R^2\sin^2(t/2)}{1+R^2\sin^2(t/2)}\,dt
+=\frac{\theta}{2}-\frac{\arctan(\sqrt{1+R^2}\tan(\theta/2))}{\sqrt{1+R^2}}.
+$$
+
+$\theta=\pi$ 时取连续值。在积分内求导，得严格正的导数 $R\int_0^\theta\sin^2(t/2)/(1+R^2\sin^2(t/2))^2\,dt$。$R$ 从零增至无穷，读数从零严格增至 $\theta/2$。因此单相位即可确定 $R$，无需预先标定长度单位。若再给圆球弧长差，便能用子弧公式确定圆球半径。固定内部 $R$ 时，小角展开为 $\Phi_R=R^2\theta^3/24+O(\theta^5)$，反演微分增益为 $12/(R\theta^3)(1+O(\theta^2))$。固定 $\theta>0$ 时，小尺度相位为 $R^2(\theta-\sin\theta)/4+O(R^4)$。尺度很大时，相位缺口为 $\theta/2-\Phi_R=\pi/(2R)+O(R^{-2})$。
+
+另取都离开接合点的标记 $0<\theta_a<\theta_b\le\pi$。记 $l=\cot(\theta_b/2)$、$h=\cot(\theta_a/2)$、$p=lh$、$w=h-l$、$Y=1+R^2$，再令 $u=w/(Y+p)$、$v=\sqrt Y\,u$。经度半跨为 $\arctan v$，正向相位为 $\arctan u-Y^{-1/2}\arctan v$。尺度在两个端点极限下，相位都趋零。尺度大时首项为 $w^3/(3R^4)$。
+
+相位关于 $R$ 恰有一个最大点。求导可得
+
+$$
+\frac{d\Phi}{dY}=\frac{v^3}{2Y^{3/2}(1+v^2)}\bigl(K(v)-J(Y)\bigr),\quad
+K(v)=\int_0^1\frac{1-t^2}{1+v^2t^2}\,dt,\quad
+J(Y)=\frac{2(Y-1)}{(Y+p)(1+u^2)}.
+$$
+
+$J$ 从零增至二，且 $0<K<2/3$。$v$ 增加时 $K$ 递减。$v$ 递减时，从积分式得 $(\log K)'<-2v'/v\le1/(Y+p)$。在 $J\le2/3$ 的区段，$1/(1+u^2)\le(Y+p)/(3(Y-1))$，故 $(Y+p)(\log J)'=(p+1)/(Y-1)+2u^2/(1+u^2)\ge4/3+(p+1)/(3(Y-1))>1$。因此 $J/K$ 在 $J$ 达到 $2/3$ 之前严格递增并穿过一，此后始终大于一。对这两个标记端点，任何严格介于零和最大值之间的相位恰有两个尺度原像。输入经典 RH 时，指定尺度为 $R=1$。
+
+交点满足 $J'>K'$，且对应 $R_*>0$，因此 $\Phi_{RR}(R_*)<0$。若相位缺口为 $s=\Phi(R_*)-\Phi>0$，两支局部原像为 $R_* \pm \sqrt{2s/|\Phi_{RR}(R_*)|}+O(s)$。即使另有读数确定所在支，最大值附近的尺度反演也只有平方根分辨率。
+
 ### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
@@ -439,6 +465,42 @@ $s$ 的二阶项来自两对同轴腿，四阶项用到 $IJIJ=-1$。若相邻两
 对对数钟记 $R=t(2-3t)/(1-t)^2$。每个 $d$ 交替的路线都有五腿相对误差 $-R$。若 $d$ 出现连续 $++$，则有四腿相对误差小于 $-R$。因为 $0<R<1$，两种情况的钟差都大于 $\kappa\log(1+R)$。其余词含连续 $--$，对应相对误差 $+R$。取 $d=(-1,-1,-1,-1)$，归一化符号词为 $++--++$。三到六腿的差依次为 $at$、$t(2-3t)$、$at(2-5t)$ 和 $a^2t(2-5t)$。除以 $P$ 后都在 $[0,R]$ 内，达到第二个最小值。在余下的其他 $d$ 词里，总有三项 $+--$ 或 $--+$。该五腿子段的同轴二阶项合为 $2a^3t$，三项四阶乘积合为 $at^2$。相对误差 $t(2-t)/(1-t)^2$ 严格大于 $R$。故 $++--++$ 是对数钟唯一的归一化取等词。
 
 重叠误差最小值为 $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$。钟差最小值除以 $\kappa$ 为 $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$。以经典黎曼猜想为输入，对临界线正零点高度 $\gamma$ 取 $\alpha=2\arctan(1/(2\gamma))$，两种归一化误差的首项都是 $2/\gamma^2$。这里读的是水平升举在总空间中的重叠。太极 S 弧的恒速计时依照其指定的弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [太极 S 弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+### 登记坐标水平门能实现哪些急角直角连接？ {#ou-coordinate-native-horizontal-right-joins}
+
+`ARGUED` 固定一个登记纯虚坐标轴 $K$ 作 Hopf 投影 $q\mapsto qK\bar q$，每腿使用一枚[双侧原生门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)。急角水平两腿在实数中可实现等角对 $(\pi/4,\pi/4)$，或反向视为同一对的六个异角对。有理射影起点，包括共整壳起点，无法实现其中任何一对。
+
+将角长为 $\alpha_i$ 的腿写成右乘 $X_i=\cos\alpha_i+\sin\alpha_i A_i$，记 $v_i=\tan(\alpha_i/2)\in(0,1)$。门 $L_iq\bar R_i$ 的原生旋子标量为 $1/2$。依次选急角代表后，有效左旋子的标量为 $\ell_i/2$，其中 $\ell_i=\pm1$。在 $\bar qL_iq=X_iR_i$ 中取 $L_i$ 为有效旋子，比较标量给出右旋子选择的水平坐标带号和，正号时为 $-v_i$，负号时为 $1/v_i$。直角连接的水平轴是 $A=xI+yJ$ 与 $B=\tau(-yI+xJ)$，其中 $\tau=\pm1$、$IJ=K$。两轴可取的绝对坐标和均为 $|x+y|,|x-y|$，其平方和为 2。有效同号强制等角。因为 $v^2+1/v^2>2$，有效异号要求异角。
+
+等角时记 $w=v^2$，转动登记坐标使 $R_1=(1+I+J+\epsilon K)/2$。$R_2$ 的两个水平符号必须为 $(-\tau,\tau)$，竖直符号记为 $\eta$。两个有效符号都为正时，记 $z=x-y$，则 $z^2=2-w$。$X_1X_2R_2R_1$ 的标量必须等于两个有效左旋子乘积的标量，其值为
+
+$$
+\begin{cases}
+2w(1-w)/(1+w)^2,&\eta=\epsilon,\ \tau\epsilon=+1,\\
+4w/(1+w)^2,&\eta=\epsilon,\ \tau\epsilon=-1,\\
+\frac12+v(1-w)(v-\epsilon z)/(1+w)^2,&\eta=-\epsilon .
+\end{cases}
+$$
+
+第一式严格在零与 $1/2$ 之间。第三式在零与一之间，且与 $1/2$ 有非零偏差。为界定偏差，比较 $2\sqrt w(1-w)\sqrt{2-w}$ 与 $1+3w^2$。后者较大，因为两平方之差是 $(1-4w)^2+w^2(13w^2-16w+10)>0$。第二式只有在 $w=3-2\sqrt2$ 时取赫维茨标量 $1/2$，对应 $\alpha=\pi/4$。双负有效符号时 $w\ge1/2$ 且 $z^2=2-1/w$。将两个 $X_i$ 同时反号，等于表中把 $v,z$ 换成 $1/v,-z$。三式分别落在 $(-1/2,0)$、$(1/2,1)$、$(0,1/2)$。末式用到 $v|z|=\sqrt{2w-1}<1$ 与 $(1-w)(1+v|z|)/(1+w)^2<4/9$。
+
+异角时必要的话反向，使正有效符号在前。记 $v=v_1$、$c=1-v^2$、$u=\sqrt{1-c^2}$、$t=c^2$、$D=4-t$。可取的两种绝对和给出 $v_2=1/\sqrt{1+c}$。选择坐标朝向使 $x+y=-v$、$x-y>0$。于是 $R_1=(1+I+J+\epsilon K)/2$、$R_2=(1+\tau I+\tau J+\eta K)/2$。乘出标量与允许值如下。
+
+| $\tau$ | $(\epsilon,\eta)$ | 乘积标量 | 允许参数 |
+| --- | --- | --- | --- |
+| $+$ | $++$ | $-(4u+5t)/(2D)$ | 无 |
+| $+$ | $--$ | $(4u-5t)/(2D)$ | $u=1/3$ 或 $u=(\sqrt{29}-2)/5$ |
+| $+$ | $+-$ | $-2c(u+c)/D$ | $t=(28-8\sqrt2)/41$ |
+| $+$ | $-+$ | $2c(u-c)/D$ | $t=(28+8\sqrt2)/41$ 或 $t=1/2$ |
+| $-$ | $++$ | $(4u+t)/(2D)$ | 无 |
+| $-$ | $--$ | $(t-4u)/(2D)$ | $u=\sqrt5-2$ |
+| $-$ | 异号 | $t/D$ | 无 |
+
+各行都在 $(-1,1/2)$。第一行用 $4u+7t\le53/7<8$ 和 $u>1-t$ 可压到 $-1/2$ 以下。第二行随 $u$ 从 $-5/6$ 严格增至 $1/2$，在所列值取 $-1/2$ 与零。第三、四行取 $-1/2$ 的方程分别为 $4cu=4-5t$ 与 $4cu=5t-4$。平方给出 $41t^2-56t+16=0$，按右侧的符号选相应的根。第四行也在 $c=u$ 时取零。末三行在 $(-1/2,1/2)$，只有第六行取零，方程为 $1-u^2=4u$。
+
+所列实数情形都可实现。记 $U_1=X_1R_1$、$U_2=X_1X_2R_2\bar X_1$。它们的标量是指定的有效标量，乘积标量把虚部内积确定为 $1/4$ 或 $-1/4$。具有所需标量的带号原生左旋子对可以取得这两个值。分别由两组虚部构造有向正交架，可用同一旋转对齐两对向量。取该旋转的单位四元数提升作为起点。等角时可取 $\tau=+1$、$\epsilon=\eta=-1$。
+
+各异角情形中的 $c$ 都是无理数，正号腿的重叠为 $c/(2-c)$。等角重叠为 $1/\sqrt2$。有理射影起点与有理正交门给出的重叠必为有理数，选择急角符号后也一样。以经典 RH 为条件，本书的第一个正零点高度大于 $14$，故每条实际 Cayley 腿的 $v_i<1/28$。这强制两个有效符号都为正，因而要求已被排除的 $\pi/4$。[素数窗口零点证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
 ### 原生门词的短角障碍 {#ou-native-short-horizontal-affine}
 
