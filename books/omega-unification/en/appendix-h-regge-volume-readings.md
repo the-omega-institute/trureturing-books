@@ -1,6 +1,63 @@
 # H.1.1 Rate Moments and Curvature Signs from Finite Volume Readings
 
-Which rate moments and curvature signs can a finite set of volume means determine? Starting from the [conformal model in Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), we first bound rate moments at six fixed readings, then compare sign identification with a shared rate marginal, separate marginals, and fixed endpoints.
+Which rate moments and curvature signs can volume means determine? Starting from the [conformal model in Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), we compare means and variances for a common two-point preparation, then examine rate-moment extrema at six fixed readings and the effects of calibrating the rate marginals.
+
+## Mean crossing and variance gap for a common two-point preparation {#sec-ou-apph-two-rate-crossing}
+
+**Hand derivation (`ARGUED`).** Fix radial power $k>0$ and $h>0$. Before tilting, both branches give $(X,T)=(x_1,-1),(x_2,2)$ weights $2/3,1/3$. The unnormalized volume densities are
+
+$$
+f_\pm(v)=\frac{v^{k-1}e^{-(b+x_1+h^2)v}}3\bigl(2e^{\mp u}+e^{-du^2\pm2u}\bigr),\qquad u=h\sqrt v,\quad d=(x_2-x_1)/h^2 .
+
+$$
+
+On each compact subinterval of $b>-\min(x_1,x_2)-h^2$, exponential decay controls every volume moment, and $k>0$ ensures integrability near zero. Write $Z_\pm=\int f_\pm$, $p_\pm=f_\pm/Z_\pm$, $L=\log(Z_+/Z_-)$, and $D=L'=m_--m_+$. Then
+
+$$
+m_\pm'=-\operatorname{Var}_\pm(V),\qquad D'=\operatorname{Var}_+(V)-\operatorname{Var}_-(V).
+
+$$
+
+Set $r=f_+/f_-$ and $E=e^{du^2}$. After canceling the common radial weight, the derivative of $\log r$ in $u$ has the sign of $G(u)=\cosh(3u)-2du\sinh(3u)-2E+E^{-1}$. If $d\le0$, then $G>0$. For $d>0$, write $G(u)=\sum_{n\ge1}9^na_nu^{2n}/(2n)!$, where
+
+$$
+a_n=1-\frac{4dn}{3}-(2-(-1)^n)c_n,\qquad c_n=\frac{(2n)!d^n}{9^n n!}.
+
+$$
+
+For $d\ge1/2$, $a_1=1-2d\le0$ and all later coefficients are negative. When the density ratio is monotone, $D$ has the opposite sign to its direction of change, since $(Z_+/Z_-)'=-\operatorname{Cov}_{p_-}(V,r)$. The covariance sign follows by taking the product of differences of two independent samples.
+
+For $0<d<1/2$, $a_1>0$ and $a_2-a_1=-2d/3-4d^2/27<0$. For $2\le n<3/(4d)$, the ratios $c_{j+1}/c_j=(4j+2)d/9<1$ for $2\le j<n$ give $c_n\le c_2=4d^2/27$, hence $a_{n+1}-a_n\le-4d/3+3c_n<0$. For $n\ge3/(4d)$, $a_n<0$. Let $N$ be the last positive coefficient index. Then $G(u)/u^{2N}$ decreases strictly. The lower positive terms are nonincreasing, and the higher negative terms decrease strictly and eventually dominate. The series converges absolutely at every real argument, so $r$ has one peak.
+
+If $D(b)=0$, the zeroth and first moments of $q=p_+-p_-$ both vanish. Its sign follows that of $r-Z_+/Z_-$, with at most two sign changes. With zero or one sign change, multiplying by a constant or a linear factor rooted at the sign change would give a nonzero integral, contradicting the two vanishing moments. Thus $q$ changes sign from negative to positive to negative at $v_1<v_2$. Consequently
+
+$$
+D'(b)=\int (v-v_1)(v-v_2)q(v)\,dv<0 .
+
+$$
+
+As $b\downarrow-x_1-h^2$, the positive branch has finite limiting moments. The negative partition function diverges because its slow component contains $e^{h\sqrt v}$, and its normalized mass escapes every bounded volume interval. Thus $D>0$ near the left endpoint. The cubic term below gives $D<0$ at large $b$. Continuity gives a crossing, and every zero is strictly downward, so there is exactly one.
+
+Write $\tau=(b+x_1+h^2)/h^2$, $z=\tau^{-1/2}$, and $e=1/2-d$. Let $Q_\pm$ be the radial factors integrated against the Gamma weight $y^{k-1}e^{-y}/\Gamma(k)$ with $u=z\sqrt y$. At $z=0$ both equal one, and $z\mapsto-z$ interchanges them. In a small complex neighborhood of $d=1/2$, for sufficiently small $|z|$ the bound $Cy^{k-1}e^{-y/2+C\sqrt y}$ permits termwise integration and analytic logarithms near zero. The difference of the radial factors is $(4/3)\sinh u(e^{-du^2}\cosh u-1)$. Its cubic term is $(4/3)e u^3$, and its quintic term at $e=0$ is $-u^5/9$. The linear terms vanish in both branches and the cubic difference vanishes at the threshold, so the quintic coefficient of the log ratio there is obtained by multiplying by the Gamma moment. The same expansion at any fixed $0<d<1/2$ gives the cubic leading term. Differentiating in $\tau$ yields
+
+$$
+h^2D=\tau^{-5/2}F(e,t),\quad t=\tau^{-1},\qquad F(e,t)=-A e+B t+O(e t+t^2),\qquad
+A=\frac{2\Gamma(k+3/2)}{\Gamma(k)},\quad B=\frac{5\Gamma(k+5/2)}{18\Gamma(k)} .
+
+$$
+
+Here $F$ is analytic and $\partial_tF=B+O(e+t)$. The implicit function theorem gives $t_*=(A/B)e+O(e^2)>0$. By uniqueness it corresponds to $b_*$, where the product-rule term proportional to $F$ vanishes. Therefore
+
+$$
+e\tau_*=\frac{5(k+3/2)}{36}+O(e),\qquad h^4\bigl(\operatorname{Var}_--\operatorname{Var}_+\bigr)(b_*)=B\,\tau_*^{-9/2}(1+O(e)).
+
+$$
+
+If each reported mean has error at most $\epsilon$, subtraction has operator norm $2$ in the maximum norm. Put $\delta=(\operatorname{Var}_--\operatorname{Var}_+)(b_*)$. The inverse map has local gain $1/\delta$ at the root. In a neighborhood where $D'<-\delta/2$, reported equality locates the root to within $4\epsilon/\delta$. At the exact root, separate variance reports determine the branch if each absolute error is smaller than $\delta/2$. At $\delta/2$ the two report intervals share their midpoint.
+
+`CERT` For $k=1,h=10^{-3},x_1=2$, the first fixed shift $b_1=-7/4$ gives $\tau=250001$. At $e=1.38\cdot10^{-6},1.40\cdot10^{-6}$ the respective ranges for $h^2D$ are $(7.5530,7.5532)\cdot10^{-22}$ and $(-9.4624,-9.4621)\cdot10^{-22}$. Continuity gives an exact first-reading match in a bracket found by bisection, with $\delta$ in $(4.72640,4.72642)\cdot10^{-13}$. To reproduce the calculation, expand $e^{c\sqrt W}$ in each raw moment of $W=h^2V$ of order $j=0,1,2$. The integrated term is $c^n\Gamma(1+j+n/2)/(n!a^{1+j+n/2})$, with $a=\tau,\tau+d$ and $c=\mp1,\pm2$. After 48 terms, successive terms of each parity have absolute ratio below $1/4$. Bounding each raw integral at the two rate endpoints before normalization gives the variance bound throughout the smaller bisection bracket $1.38887798774554\cdot10^{-6}<e<1.38887798774556\cdot10^{-6}$. The result uses a common two-point preparation. [Integral tails and variance enclosure](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7378889898)
+
+`OPEN` Whether the periodic lattice supplies these shapes and conditional rates remains open.
 
 ## Bare-rate mean and variance at fixed volume readings {#sec-ou-regge-rate-mean-variance}
 
@@ -92,6 +149,69 @@ The negative branch can fit two readings exactly even if their shifts approach e
 
 For the [periodic $4^4$ lattice in Chapter 10](ch10-regge-gravity-and-spin2.md), the negative-tail estimate gives $m\le18683$. Thus the shifts $1,2,3$ suffice to distinguish the sign locally in the one-rate model. The exact exponent depends on which lattice odd moment is the first to be nonzero. [Hand derivation and integral check for a fifth-order shape law](https://github.com/the-omega-institute/trureturing-books/issues/1785#issuecomment-7240131710)
 
+## Three-shift sign discrimination with an unknown volume zero {#ou-regge-additive-zero-three-mean-shifts}
+
+**Hand derivation with a rational certificate (`ARGUED / CERT`).** Set the radial power to $k=1920$. Both branches share the pre-tilt preparation. The shape takes values $T=-1,2$ with probabilities $2/3,1/3$, and each value has a single compensated rate $x_1,x_2\in[15/8,5]$, respectively. Take $\beta_\pm=\pm h$, $0<h\le10^{-3}$, and $d=(x_2-x_1)/h^2\in[0,1/2]$. The bare rates are $x_i+h^2$. Under either sign hypothesis the instrument reports $m_\pm(b)+c_\pm$, with one fixed offset across all its shifts. Put $D(b)=m_-(b)-m_+(b)$. The minimum sup-norm distance between the two sets of reports is $\inf_c\|D+c\mathbf1\|_\infty=(\max D-\min D)/2$. Any two fixed shifts with $b\ge-7/4$ admit an exact match. At the three shifts $(-7/4,0,17/16)$ the distance is strictly greater than $9700h^5$.
+
+Set $t=b+x_1$, $s=t^{-5/2}$, $w=h\sqrt{k/t}$, $u=w^2$, and $\delta=1/2-d$. Let $Y\sim\operatorname{Gamma}(k,1)$, $R=Y/k$, and $g_n=\mathbb E R^{n/2}$. After substituting $Y=tv$, the partition functions are $\Gamma(k)t^{-k}Q(\pm w)$, where $Q(w)=\mathbb E[2e^{-w\sqrt R-w^2R}/3+e^{2w\sqrt R-(1+d)w^2R}/3]$. With $\ell_n=[w^n]\log Q(w)$, the means follow from $-\partial_b\log Z$, giving
+$$
+D=h^3k^{3/2}sB(u),\qquad B(u)=-\sum_{n\ge3,\ n\ {\rm odd}}n\ell_n u^{(n-3)/2}.
+$$
+Multiplying the series gives $B(0)=-2g_3\delta$ and
+$$
+P=B'(0)=5g_5(1/18+5\delta/9-\delta^2/3)-(10/9)dg_3\delta .
+$$
+Since $g_5=(1+3/(2k))g_3\ge g_3\ge1$ and $g_5\le g_6<2$, we have $5g_5/18\le P<5/2$.
+
+The following rational comparisons cover the full window $0\le u\le U=192/12500$. Write $p_n(d)=[w^n](2e^{-w-w^2}+e^{2w-(1+d)w^2})/3$ in powers of $z=2d$ with coefficients $c_{nj}$, and let $N_n=\lfloor n/2\rfloor$. Set $A_0=A_1=0$ and, for $2\le n\le18$, set
+$$
+A_n=\left(\prod_{j=0}^{(n+(n\bmod2))/2-1}(1+j/k)\right)
+\max_{0\le i\le N_n}\left|\sum_{j=0}^i c_{nj}\binom{i}{j}/\binom{N_n}{j}\right|.
+$$
+This bounds $|[w^n]Q|$, using the next even moment to bound each odd moment. On $|w|\le1$, the inequality $2\sqrt R\le1+R$ gives $|Q(w)|\le e(1-5/(2k))^{-k}<81$. The rational comparison $\sum_{n=2}^{18}A_n2^{-n}+81\,2^{-18}<1/8$ gives $|Q-1|<1/8$ on $|w|\le1/2$, hence $|\ell_n|\le2^n/7$. For the low orders use $L_0=0$ and $L_n=A_n+\sum_{j=1}^{n-1}(j/n)L_jA_{n-j}$, the coefficient recurrence of $-\log(1-\sum A_nw^n)$. For $B'+(2/7)uB''-P$, the terms of odd order $7\le n\le17$ are bounded by $n(n-3)(n+2)L_nU^{(n-5)/2}/14$. Starting at order nineteen use $2^n/7$ in place of $L_n$. Successive odd tail bounds have ratio less than $1/10$. The finite sum plus $10/9$ times the first tail bound is less than $2/25$, approximately $0.078276495$. This budget also bounds $|B'-P|$, since the extra derivative increases the absolute coefficient bounds. Thus $0<B'<3$ and $B'+(2/7)uB''\ge89/450$.
+
+For two shifts use $F(s)=sB(kh^2s^{2/5})$. Fix $x_1=7/2$ and vary $d$ from $0$ to $1/2$. At $d=0$, we have $F'=B+(2/5)uB'\le-1+(7/5)3U<0$. At $d=1/2$, the identities $B(0)=0$ and $B'>0$ give $F'>0$. The difference of the two readings varies continuously with $d$ and changes sign. At the resulting equality of the two $D$ values, one offset difference makes both reports agree.
+
+At the three shifts in increasing order, $s_1>s_2>s_3$. Set $\alpha=(s_2-s_3)/(s_1-s_3)$ and define the linear reading $\mathcal L y=\alpha y_1-y_2+(1-\alpha)y_3$. It removes $\mathbf1$ and $(s_i)$ and has sup-norm operator norm exactly $2$. Put $p=7/5$ and $J(x_1)=\mathcal L(s_i^p)>0$. Differentiation gives
+$$
+F''(s)=kh^2 p(p-1)s^{p-2}[B'(u)+(2/7)uB''(u)] .
+$$
+Thus $F-(89/450)kh^2s^p$ is convex, so the chord gap gives $\mathcal LD\ge(89/450)k^{5/2}h^5J(x_1)$.
+
+The chord gap is smallest at $x_1=5$. Write $J$ as $(s_1-s_2)(s_2-s_3)$ times the second divided difference of $s^p$. That divided difference is the integral of $p(p-1)(\sum_i\omega_i s_i)^{p-2}$ over the standard two-dimensional simplex. As $x_1$ increases, each $s_i'=-(5/2)s_i^p$, so the logarithmic derivative of the integrand is at most $(3/2)s_1^{p-1}$. The logarithmic derivative of $s_1-s_2$ is at most $-(5/2)s_1^{p-1}$ because $(s_1^p-s_2^p)/(s_1-s_2)\ge s_1^{p-1}$. The other spacing also decreases. At $x_1=5$, enclosing the three square roots $\sqrt{b_i+5}$ and $\sqrt k$ in rational intervals of width $10^{-15}$ gives $(89/900)k^{5/2}J(5)>9700$. With absolute error below $4850h^5$ per reading, a single observation cannot fit both signs.
+
+For this layout the worst-case separation divided by $h^5$ tends to $P_0J(5)/2\approx13681.417836$ as $h\downarrow0$, with $P_0=(5/18)\Gamma(k+5/2)/\Gamma(k)$. The coefficient bounds give $B'+(2/7)uB''\ge5g_5/18-O(h^2)$, yielding the lower limit. Take $x_1=5-h^2/2$ and $d=1/2-\theta h^2$, where $\theta=P_0(s_1^p-s_3^p)/(2[\Gamma(k+3/2)/\Gamma(k)](s_1-s_3))>0$ and the $s_i$ on the right are evaluated at $x_1=5$. The limiting outer values of $D_i/h^5$ then coincide and differ from the middle value by $P_0J(5)$. This attains the lower limit. Both signs share one preparation. Radial homogeneity supplies $k=1920$, while the two shape probabilities and the conditional rates enter as model inputs.
+
+## Two fixed volume means near the rate threshold {#ou-regge-two-fixed-means}
+
+**Hand derivation (**`ARGUED`**).** Use the preparation with one rate per shape from [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear). Set $k=1$ and assign masses $2/3,1/3$ to $(T,x)=(-1,x_1),(2,x_2)$, respectively. The branches share this pre-tilt joint law. Their couplings are $\pm h$ and the bare rates are $x_i+h^2$, with $x_i\in[15/8,5]$ and $0<h\le10^{-3}$. Set $d=(x_2-x_1)/h^2\in[0,1/2]$, $\delta=1/2-d$, $t=b+x_1$, and $z=h/\sqrt t$. The change of variable $y=tv$ in the partition integral gives $t Z_\pm(b)=Q(\pm z)$, where
+
+$$
+Q(z)=\int_0^\infty e^{-y}\left[\frac23e^{-z^2y-z\sqrt y}+
+\frac13e^{-(1+d)z^2y+2z\sqrt y}\right]\,dy.
+$$
+
+Put $\mathcal L(z)=\log Q(z)-\log Q(-z)$ and $D(b)=m_-(b)-m_+(b)=-z\mathcal L'(z)/(2t)$. On $|z|=1/4$, the absolute coefficient sum is bounded by $\int_0^\infty e^{-(1-3/32)y+\sqrt y/2}\,dy$. The inequalities $\sqrt y/2\le(y+1)/4$ and $e^{1/4}<4/3$ put the bound below $128/63$. The constant and linear terms of the majorant on this circle are $1,\Gamma(3/2)/2$, while $Q(0)=1,Q'(0)=0$. Hence $|Q-1|<128/63-1-5/12<2/3$. The same exponential domination extends to a slightly larger disk, so termwise integration is valid. With the analytic logarithm based at zero, $|\mathcal L|<4$.
+
+Write $a_n=[z^n]Q$. Expand $(2/3)e^{-z^2-z}+(1/3)e^{-(1+d)z^2+2z}$, then multiply each coefficient by $\Gamma(1+n/2)$. Before multiplication, the coefficients of degrees $2,3,4,5,7$ are $-d/3,(1-2d)/3,-1/4-d/3+d^2/6,-1/4+2d/9+d^2/3,11/120+d/45-d^2/9-d^3/9$, respectively. Let $E,O$ be the even and odd parts of $Q$. Since $O$ starts at degree three, $\mathcal L=2\operatorname{arctanh}(O/E)$ agrees with $2O/E$ through degree seven. The cubic and quintic terms enter $B(t)=t^{5/2}D(b)/h^3$ with coefficients $-3a_3$ and $-5(a_5-a_2a_3)$. Thus
+
+$$
+B(t)=-2\Gamma(5/2)\delta+P(\delta)h^2/t+R,\qquad
+P(\delta)=\frac{10\Gamma(5/2)}{3}\left(\frac5{24}+\frac{23\delta}{12}-\frac{11\delta^2}{12}\right).
+$$
+
+Here $P(0)=25\sqrt\pi/48\le P(\delta)<6$. The degree-seven contribution has coefficient $-7(a_7-a_2a_5+(a_2^2-a_4)a_3)$ with modulus below $20$, by the polynomials above and $5/3<\sqrt\pi<2$. For higher degrees use $|[z^n]\mathcal L|\le4\cdot4^n$ and $\sum_{j\ge0}(9+2j)r^j<10$ at $r=16h^2/t$. This gives $|R|\le20h^4/t^2+20\cdot4^9h^6/t^3<7h^2/1000$ for $t\ge1/8$.
+
+Take $t_j=b_j+x_1$ with $b_1=-7/4,b_2=17/16$. The difference $B(t_1)-B(t_2)$ cancels the common cubic term. Since $t_1^{-1}-t_2^{-1}\ge180/1261$ and $P(0)>125/144$, this weighted difference exceeds $h^2/10$. The linear readout $(D_1,D_2)\mapsto t_1^{5/2}D_1-t_2^{5/2}D_2$ has maximum-norm gain $t_1^{5/2}+t_2^{5/2}<114$, so $\max_j|D_j|>h^5/1200$. At $\delta=1/2$, $B(t_j)<0$. At $\delta=0$, $P(0)/t_j>7/1000$, so $B(t_j)>0$. If $x_1\le5-h^2/2$, both endpoints are admissible, and continuity gives an exact match at each individual probe.
+
+Let $A=2\Gamma(5/2)$. At fixed $x_1<5$, $\delta=0$ gives a competing gap of order $h^5$. Every path that attains this order has $\delta=O(h^2)$. With $\delta=\theta h^2$, the leading term of each raw difference divided by $h^5$ is $t_j^{-5/2}(P(0)/t_j-A\theta)$. The choice $\theta=(P(0)/A)(t_1^{-7/2}+t_2^{-7/2})/(t_1^{-5/2}+t_2^{-5/2})$ makes the two terms equal in magnitude and opposite in sign. It attains the leading minimum in maximum norm from the weighted difference,
+
+$$
+C(x_1)=\frac{25\sqrt\pi}{48}\frac{t_1^{-1}-t_2^{-1}}{t_1^{5/2}+t_2^{5/2}}.
+$$
+
+The remainder is uniform over the rate box, and $C(x_1)$ strictly decreases with $x_1$. Taking $x_1=5-h^2/2$ along the same balanced path gives the sharp limit $C(5)\approx0.00120300393$ for the full box. `NUM` At $x_1=7/2$, $h=10^{-3}$, and $\theta=0.188199149290488$, direct integration gives $(D_1,D_2)/h^5\approx(0.00670251050,-0.00670266600)$. `ARGUED` With absolute error at most $\epsilon$ per coordinate in each branch, $2\epsilon<h^5/1200$ rules out a common report. This bound uses the specified shape law and a shared preparation. [Direct-integration replay](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7374781772)
+
 ## Seven volume readings with a common rate marginal {#sec-ou-appa-regge-seven-reading-bound}
 
 Take radial power $k=1$. The volume is $v=V$, and the shape $T=S_R/\sqrt V$ takes values $-1,2$ with marginal probabilities $2/3,1/3$ before tilting. Both branches have couplings $\beta_\pm=\pm h$ and share the marginal law of $U$, supported on at most three slots in $0\le U\le D<\infty$. The conditional shape probabilities may vary with the branch and with $h$. The compensated rate is $7/2+h^2U$, and the bare rate is $7/2+h^2(1+U)$. Write $t=b+7/2>0$, $s=t^{-1/2}$, $z=h\sqrt v$, and $w=z^2$. Then
@@ -143,7 +263,20 @@ omitting the last term for $D=0$, the rates lie in $[15/8,5]$ and $\|\xi\|_\inft
 
 **Sharp order and number of readings.** For $D\ge4$, take $U=(0,2,4)$ and start both branches with the same joint law. The conditional masses for $T=-1,2$ are $(1298147,3175826,303947)/4777920$ and $(701207,3175226,901487)/4777920$. Expand each slot with $c_{-1}=0,c_0=1$ and $(n+1)c_{n+1}=Tc_n-2(1+U)c_{n-1}$. The kernel difference vanishes through order ten, and its order-eleven coefficient is $526730341/9030268800$. This gives an $O(h^{11})$ example for every fixed seven-reading design. The Jacobian of the four lower odd kernel coefficients (orders three, five, seven, and nine) with respect to the first two masses in each averaged conditional law has determinant $-20224/1215$. The Jacobian for $\alpha_1,\alpha_2$ with respect to the first two half-difference masses in the first conditional law has determinant $-8$. The second conditional half-difference is $-2$ times the first, preserving the shared rate marginal.
 
-Scale each of the six independent coefficients as $h^{11-n}$ times a free variable, where $n$ is the starting power. At any fixed six nodes, divide the six reading differences by $h^{11}$. At $h=0$ they extend analytically to an affine map. The linear part has columns given by the six divided differences of $s^n$, for $n=3,4,5,6,7,9$, times nonzero factors. Factoring a cube at each node leaves the powers $0,1,2,3,4,6$. The remainder of $x^6$ modulo the six-node polynomial has fifth-degree coefficient $\sum_{i=1}^6 s_i$. The divided-difference matrix is therefore invertible, including at repeated nodes. The implicit function theorem gives exact agreement in six readings, and the conditional masses tend to the strictly positive starting values as $h\to0$. Seven readings give the uniform bound for sufficiently small couplings. Six readings admit exact agreement within the same class. The calculation assumes the fixed shape marginal, equal coupling magnitudes with opposite signs, and rate gaps bounded on the $h^2$ scale. The full coupling window up to $10^{-3}$, comparisons with unequal magnitudes or rate marginals, and the connection to the radial power $1920$ and continuous shape law of the physical $4^4$ lattice remain open.
+Scale each of the six independent coefficients as $h^{11-n}$ times a free variable, where $n$ is the starting power. At any fixed six nodes, divide the six reading differences by $h^{11}$. At $h=0$ they extend analytically to an affine map. The linear part has columns given by the six divided differences of $s^n$, for $n=3,4,5,6,7,9$, times nonzero factors. Factoring a cube at each node leaves the powers $0,1,2,3,4,6$. The remainder of $x^6$ modulo the six-node polynomial has fifth-degree coefficient $\sum_{i=1}^6 s_i$. The divided-difference matrix is therefore invertible, including at repeated nodes. The implicit function theorem gives exact agreement in six readings, and the conditional masses tend to the strictly positive starting values as $h\to0$. Seven readings give the uniform bound for sufficiently small couplings. Six readings admit exact agreement within the same class. The calculation assumes the fixed shape marginal, equal coupling magnitudes with opposite signs, and rate gaps bounded on the $h^2$ scale.
+
+**A uniform scale for a common radial power (hand derivation, `ARGUED`).** Use the radial measure $v^{k-1}\,dv$ in the partition integral, with the same real $k\ge1$ on both branches. Put $Y=tv/k$, $H=\sqrt{k}h$, and $\eta=Hs$. The change of variables gives a Gamma reference variable $Y$ with shape and rate both equal to $k$, and
+
+$$
+Z_\pm(b)=\Gamma(k)t^{-k}Q_\pm(\eta),\qquad Q_\pm(\eta)=\mathbb E H_\pm(\eta\sqrt Y),\qquad
+G_\pm(s)=k+\frac{\eta}{2}\partial_\eta\log Q_\pm(\eta).
+$$
+
+Integration multiplies the coefficient of order $n$ by $\sigma_n(k)=\mathbb E Y^{n/2}$. For $3\le n\le11$, the mean $\mathbb E Y=1$, Jensen's inequality, and $Y^{n/2}\le1+Y^6$ give $1\le\sigma_n\le721$. Comparing the logarithmic series gives $\mathbb E e^{qY}=(1-q/k)^{-k}\le(1-q)^{-1}$ for $0\le q<1$. Thus, on the same disk of radius $R$, the modulus of the integrand in the expectation is bounded by $e^{3Y/8+1/8}$. In particular, $|Q_\pm|<2$ and the bound on $C_0$ still holds on the smaller disk of radius $\rho=R/3$. For the polynomial factors use $\mathbb E[Y^j e^{3Y/8+1/8}]\le(16/7)j!8^j$, which follows from $Y^j\le j!8^j e^{Y/8}$. After multiplication by $C_0$, the modulus of each integrated odd column is at most $(32/7)(8R^2)^j$. The two even columns are bounded by $(64/7)(8R^2+128DR^4)$ and $(64/7)128R^4$, respectively. One can thus bound every column by $6$ and the remainder column starting at order thirteen by $6(1+\sum_{j=1}^5[D^j+\sum_{i=0}^j\binom ji D^{j-i}\mu_i])$.
+
+Factor the leading matrix as $K=K_0\,\operatorname{diag}(\sigma_n)$, where $K_0$ uses $(n/2)\ell_n$ in place of $q_n$. Apply the same cofactor estimate to $K_0$ and denote its inverse bound by $J_0$. Since $\sigma_n\ge1$, $\|K^{-1}\|_\infty\le J_0$. Set $L=2S/\rho$, $E=6\sum_{n\in N}(n+3)L^{n+2}$, and $M=84L^{13}(1+\sum_{j=1}^5[D^j+\sum_{i=0}^j\binom jiD^{j-i}\mu_i])$. Using $H,E,M,J_0$ in the matrix perturbation and remainder estimates above gives common constants $H_0$ and $c=d/(4J_0)$ for every $k\ge1$. For $D=4$ and $[a,A]=[1/8,1/2]$, one can take $H_0=10^{-32}$ and $c=6\cdot10^{-37}$. For linear inversion with the matrix and remainder fixed, the gain from divided-difference errors to the seven scaled coefficients is at most $2J_0$. Recovering the coefficient of order $n$ introduces a further factor $H^{-n}$.
+
+For the positive-mass example, the leading term is $(11/2)\sigma_{11}(k)(526730341/9030268800)H^{11}s^{11}$. For the six-reading construction, scale the coordinates by $H^{11-n}$. The six columns acquire only the diagonal factors $\sigma_n(k)$, so the inverse of the limiting affine map and its zero are uniformly bounded over the layouts. On a fixed closed box around this zero in the scaled coordinates, the normalized reading map and its first derivative differ from the limiting affine map by $O(H^2)$. The mass shifts are of order $H^2$ or higher, the higher terms are bounded on a common analytic disk, and derivative averages control confluent differences. After preconditioning by the limiting inverse, sufficiently small $H$ makes both the residual at the center and the Lipschitz constant of the remaining term less than $1/2$. The unit box then gives exact agreement and strictly positive masses. The cutoff can be chosen uniformly in $k$ and the layout. At $k=1920$, this covers the two-point shape model. The shape law and its rate correlations on the physical $4^4$ periodic lattice, the full fixed-$h$ window up to $10^{-3}$, and comparisons with unequal magnitudes or different rate marginals require separate evidence.
 
 ## Narrowest band for six matching readings with separate rate marginals {#sec-ou-appa-regge-narrowest-band}
 
@@ -227,7 +360,23 @@ For five distinct nodes put $\ell_j=\prod_{i\ne j}(w_j-w_i)^{-1}$. The raw error
 
 ## Confluent partition readings with a distant reference {#sec-ou-appa-regge-distant-reference}
 
-If both branches share the entire pre-tilt joint law, a partition-ratio test is also available. Use the three-slot model of Chapter 10 with $k=1$ and equal-magnitude opposite couplings. Put $J=[d,e]$, $a=15/8$, $A=5$, $H=10^{-3}$ and $\sigma=d+a>0$, with $0<h\le H$, $B>e+1$, $f(t)=L(t)-L(B)$ and $L=\log(Z_+/Z_-)$. Let $X_1,X_2$ have the compensated-rate laws conditional on $T=-1,2$. Let $W$ be independent of $X_1$ and be the sum of mutually independent exponentials with means $4/[\pi^2(2n-1)^2]$, and set $\nu=\operatorname{law}(X_2)-\operatorname{law}(X_1+h^2W)$. The product for hyperbolic cosine gives $\mathbb E e^{-sW}=\operatorname{sech}\sqrt s$. Set $F_h(z)=\int_0^\infty e^{-zv}w_h(v)\,dv$, where $w_h(v)=e^{-h^2v}\sinh(h\sqrt v)\cosh(h\sqrt v)/h$. The shape weights $2/3,1/3$ give $Z_+-Z_-=(4h/3)\int F_h(t+y)\,d\nu(y)$. Subtracting the reference term gives $R(t)=Z_+(t)-e^{L(B)}Z_-(t)=(4h/3)\int K(t,y)\,d\nu(y)$, where $K(t,y)=F_h(t+y)-[Z_-(t)/Z_-(B)]F_h(B+y)$. [Product for hyperbolic cosine](https://dlmf.nist.gov/4.36.E2)
+If both branches share the entire pre-tilt joint law, a partition-ratio test is also available. Use the three-slot model of Chapter 10 with $k=1$ and equal-magnitude opposite couplings. Put $J=[d,e]$, $a=15/8$, $A=5$, $H=10^{-3}$ and $\sigma=d+a>0$, with $0<h\le H$, $B>e+1$, $f(t)=L(t)-L(B)$ and $L=\log(Z_+/Z_-)$. Let $X_1,X_2$ have the compensated-rate laws conditional on $T=-1,2$. Let $W$ be independent of $X_1$ and be the sum of mutually independent exponentials with means $4/[\pi^2(2n-1)^2]$, and set $\nu=\operatorname{law}(X_2)-\operatorname{law}(X_1+h^2W)$. The product for hyperbolic cosine gives $\mathbb E e^{-sW}=\operatorname{sech}\sqrt s$. Set $F_h(z)=\int_0^\infty e^{-zv}w_h(v)\,dv$, where $w_h(v)=e^{-h^2v}\sinh(h\sqrt v)\cosh(h\sqrt v)/h$. The shape weights $2/3,1/3$ give $Z_+-Z_-=(4h/3)\int F_h(t+y)\,d\nu(y)$. [Product for hyperbolic cosine](https://dlmf.nist.gov/4.36.E2)
+
+The same cancellation explains the role of a fixed slot count (hand derivation, `ARGUED`). Write $g_\pm(b,v)=e^{-(b+h^2)v}\mathbb E e^{-Xv\pm hT\sqrt v}$ and $P_\pm(b,dv)=g_\pm(b,v)\,dv/Z_\pm(b)$. If the normalized volume laws agree at a fixed $b$, the two unnormalized densities are proportional. Their limits at $v=0$ are both $1$, so the ratio is $1$. Factoring $(4h/3)e^{-bv}w_h(v)$ from the density difference leaves the difference of the Laplace transforms of $X_2$ and $X_1+h^2W$. Exact agreement is thus equivalent to equality of those rate laws. Since $W$ includes an unbounded exponential variable, bounded rates cannot give that equality.
+
+Take $x_0=7/2$, $D=3/2$, and $X_1=x_0$. First use $X_2=x_0+h^2\min(W,D/h^2)$ and put $E_h=e^{-\lambda D/h^2}$, where $\lambda=\pi^2/4$. Split $W$ into its first exponential variable and the independent remainder $S$. For $s\ge0$, $e^{\lambda s}\Pr(W>s)=\mathbb E\min(e^{\lambda S},e^{\lambda s})$, so $\Pr(W>s)\le(4/\pi)e^{-\lambda s}$. Here $\mathbb E e^{\lambda S}=\prod_{j\ge2}(1-(2j-1)^{-2})^{-1}=4/\pi$, obtained by removing the first factor of the cosine product and taking the limit. After factoring out $e^{-x_0v}$, the Laplace-transform change from clipping is $h^2v e^{-Dv}\int_0^\infty e^{-h^2vu}\Pr(W>D/h^2+u)\,du$. Inserting this into the density difference and using $w_h(v)\le\sqrt v$ gives, for $b\ge-7/4$,
+$$
+\|g_+-g_-\|_1\le
+\frac{4}{3}\frac{4/\pi}{\lambda}
+\frac{\Gamma(5/2)}{(b+x_0+D)^{5/2}}h^3E_h<2h^3E_h .
+$$
+The bound on $w_h(v)$ follows by comparing the coefficients in $\sinh(2z)/(2z)\le e^{z^2}$. [Cosine product](https://dlmf.nist.gov/4.22.E2)
+
+With $n=\lceil3/h^2\rceil$, replace the clipped $X_2$ by its positive $n$-node Gauss quadrature, which matches moments of orders zero through $2n-1$. Its nodes are the roots of the monic orthogonal polynomial of degree $n$, all in $[x_0,x_0+D]$. Integrating the squared Lagrange basis polynomials gives strictly positive weights. Counting $X_1$ uses at most $n+1$ slots. In the expansion of $e^{-yv}$ about $x_0+D/2$, all matched terms cancel. The difference of the remainders is bounded by $2e^{-x_0v}(Dv/2)^{2n}/(2n)!$. Integrating with $v^{2n}/(2n)!\le e^{3v/2}(3/2)^{-2n}$ bounds the change in the $L^1$ density gap by $22h\,2^{-2n}$. Since $6\log2-\lambda D>1/4$ and $e^{-1/(4h^2)}\le384h^6$, this change is less than $h^3E_h/10000$ for $h\le10^{-3}$. Thus $\|g_+-g_-\|_1\le3h^3E_h$, which also bounds the absolute partition gap.
+
+On $J=[-7/4,2201/100]$, Jensen's inequality gives $Z_\pm\ge(b+5+h^2)^{-1}>1/28$. The triangle inequality after normalization gives $\operatorname{TV}(P_+,P_-)\le\|g_+-g_-\|_1/Z_+\le84h^3E_h$. This bounds the probability difference of every volume event, while the signed cubic couplings differ by $2h^3$. At fixed $b$ the clipped law also gives the positive leading partition term $(4/3)(4/\pi)\Gamma(5/2)h^3E_h/[\lambda(b+5)^{5/2}]$, since $e^{\lambda s}\Pr(W>s)\to4/\pi$. The finite quadrature error divided by this leading term tends to zero.
+
+Return to the three-slot relative readings. Subtracting the reference term gives $R(t)=Z_+(t)-e^{L(B)}Z_-(t)=(4h/3)\int K(t,y)\,d\nu(y)$, where $K(t,y)=F_h(t+y)-[Z_-(t)/Z_-(B)]F_h(B+y)$.
 
 Sort the three rates as $r_1\le r_2\le r_3$, repeating slots if necessary. Use the five rate nodes $q=(r_1,r_2,r_2,r_3,r_3)$. In the row $(1,K[b_0],\ldots,K[b_0,\ldots,b_4])$, take the five prefix divided differences in rate at $q$, then append the row evaluated at $y$. Let $Q(y)$ be the negative of this determinant. Write $P(y)=(y-r_1)(y-r_2)^2(y-r_3)^2$. Newton elimination expresses $Q/P$ as the negative determinant of six full prefix rows, with continuous values as $y$ coalesces. Keep the constant column in the determinant. Expansion along the last row gives $\ell_*+\sum_{j=0}^4\ell_j K[b_0,\ldots,b_j]$. Integration eliminates the constant term because $\int1\,d\nu=0$.
 

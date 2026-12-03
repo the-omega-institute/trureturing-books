@@ -154,6 +154,8 @@
     - [Calibrating Time from Orthogonal Path Composition](appendix-a-observed-clock-composition.md)
     - [Meridian Sections and Orthogonal Path Readings of a Three-Dimensional Clock](appendix-a-meridian-clock-tomography.md)
       - [Lorentzian Clock Recovery from Meridian Paths](appendix-a-lorentz-clock-recovery.md)
+
+      - [How much angular curvature do the native-gate Hopf axes measure?](appendix-g-native-hopf-curvature.md)
   - [G.12 Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
     - [G.12.1 Prime-Shell Calibration and Native Readings of Waist Spins](appendix-g-waist-spin-calibration.md)
       - [Coherent sign pointers on the zero pi S routes](appendix-g-zero-pis-signed-pointer.md)
@@ -180,7 +182,9 @@
     - [H.2.2 A Randomized Hopf Readout with Positive Reflection Form](appendix-h-randomized-hopf-readout.md)
     - [H.2.3 Positive Transfer on the Intrinsic Arc Body](appendix-h-actual-guarded-intrinsic-epoch.md)
     - [The fixed-delay test on a stopped semicircle](appendix-h-stopped-semicircle-test.md)
+    - [Two Clock Readings of a Common Four-Spectrum Cutoff](appendix-h-four-spectrum-clock-readings.md)
     - [A light-spectrum CP time window in the one-singlet lift](appendix-a-light-spectrum-cp-window.md)
+      - [The four-mass-pole threshold in the one-singlet lift](appendix-h-light-spectrum-cp-window.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
   - [I.2 Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
