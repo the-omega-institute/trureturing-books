@@ -166,6 +166,27 @@ The kernel has zero first moment, so dropping $K(z)$ leaves the average unchange
 
 For the lower bound choose an interior point $z_0$ of $W$. Perturb the constant clock $2\,dx$ by $cLr^2\phi((z-z_0)/r)\,dx$, with $\phi$ smooth, supported in the unit disk, and $\partial_s\phi-\partial_t\phi$ bounded below by a positive constant on a small interior square. Small fixed $c$ makes the new curvature Lipschitz with constant at most $L$. Any forward route accumulates at most $Cr$ of $x$ displacement inside the support, so each comparison changes by $O(Lr^3)$. The rescaled interior square has flux at least $c' Lr^3$. An endpoint potential has zero integral around a closed loop. Dividing the flux by the square's perimeter shows that the perturbed clock is at distance at least $c''Lr^2$ from every endpoint form. Taking $r$ of order $(\delta/L)^{1/3}$ gives the matching lower bound. For comparison error $\epsilon$, the two clocks can share midpoint reports on every query, giving the same lower order even for adaptive or randomized routes, with expected uniform loss in the randomized case.
 
+### How well can finitely many route comparisons recover the local rate? {#ou-forward-clock-finite-endpoint}
+
+`MODEL / ARGUED`. Keep $V$ and its interior rectangle $W$. Let the Lipschitz constant of $K$ be at most a fixed $L>0$. Each comparison has absolute error at most $\epsilon$. Measure recovery by $\inf_F\|\widehat\omega-\omega-dF\|_{\infty,W}$. For large $T$ and small $\epsilon$, the optimal worst error with $T$ deterministic queries is of order
+$$
+\Theta\!\left(L/T+L^{1/3}\epsilon^{2/3}\right).
+$$
+The upper bound uses a fixed set of rectangles. The lower bound allows adaptive comparisons.
+
+Mesh $V$ with rectangles of side lengths comparable to $h$. At each node read the flux $U$ from the lower left corner of $V$ to that node. Values on the bottom and left edges are known to be zero, leaving $O(h^{-2})$ queries. Let $U^I$ be the bilinear interpolant of exact node values and $\widehat U^I$ the interpolant of their reports. The interpolants differ by at most $\epsilon$. Within each cell, $\partial_s\partial_t U^I$ equals the cell average $\overline K$ of $K$. Along each vertical edge the tangential derivatives $\partial_t U^I$ agree, so the distributional derivative has no additional edge contribution.
+
+On a cell $[a,a+w]\times[b,b+v]$ let $f=K-\overline K$ and let $m(t)$ be the average of $f(\cdot,t)$ in the horizontal direction. Use the cell form $\xi=A_c\,ds+B_c\,dt$ with
+$$
+ A_c(s,t)=-\int_b^t m(t')\,dt',\qquad
+ B_c(s,t)=\int_a^s (f(u,t)-m(t))\,du .
+$$
+Then $d\xi=f\,ds\wedge dt$. The coefficient $B_c$ vanishes on both vertical edges. The coefficient $A_c$ vanishes on both horizontal edges because the cell mean of $f$ is zero. These tangential traces give no interface circulation when the cell forms are joined. Also $\|\xi\|_\infty\le CLh^2$.
+
+Smooth with the preceding even kernel of radius $h$ and take $\widehat\omega=(\partial_t\widehat U^I_h)\,dt$. Its exact-data version has exterior derivative $\overline K_h\,ds\wedge dt$. Adding $\xi_h$ supplies $(K_h-\overline K_h)\,ds\wedge dt$. Subtracting the preceding correction $R_h$ gives a form with exterior derivative $d\omega$. The error after allowing an endpoint potential is therefore at most $C(Lh^2+\epsilon/h)$. Choose $h$ comparable to $\max(T^{-1/2},(\epsilon/L)^{1/3})$ with a fixed factor to fit the query budget.
+
+For the lower bound, pack $T+1$ disjoint disks of radius $r$ comparable to $T^{-1/2}$ in the interior of $W$. On each disk place one of the preceding local clock perturbations, scaled by a coefficient $a_j$ with $|a_j|\le1$, and add them to $2\,dx$. Disjoint supports preserve the Lipschitz bound $L$ for curvature. Run the deterministic strategy on exact baseline reports. The transcript yields at most $T$ linear conditions on the coefficients. Take a nonzero kernel vector with maximum absolute coordinate one. The resulting clock gives the same complete adaptive transcript. In a disk with unit coefficient, the flux divided by the interior square's perimeter is at least $cLr^2$, giving a distance of order $L/T$ modulo endpoint potentials. The preceding common-report construction with a single fixed disk gives the noise term, including for randomized strategies under expected uniform loss.
+
 ## Which circulations can meridian sections detect? {#ou-forward-clock-global-winding}
 
 `MODEL / ARGUED` Keep azimuth modulo $2\pi$ in the bounded-slope model on the regular section of the minimal arc body. Suppose the one-form $\omega=A\,dx+B\,d\varphi$ is closed and the allowed slopes satisfy $|d\varphi/dx|\le M$ with $M\ge1$. The angular period
