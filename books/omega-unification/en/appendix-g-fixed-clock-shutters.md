@@ -345,3 +345,147 @@ $$
 The second equality uses the Fourier coefficients $y^{|m|}$ of $P_y$. This Poisson kernel decreases strictly with circle distance. The circle rearrangement inequality gives $S_y(E)\le S_y(I)$ for a single arc $I$ of measure $\eta$. A connected arc thus attains the largest possible residual magnitude. [Convolution rearrangement on the circle](https://doi.org/10.1080/17476938908814351)
 
 `ARGUED` The same throughput also permits arbitrarily small residuals. Define $E_q=\{\theta:q\theta\bmod 2\pi\in I\}$, a set of $q$ equally spaced short arcs. Its nonzero Fourier modes are multiples of $q$, with coefficient $qm$ equal to the original coefficient $m$. Hence $S_y(E_q)=S_{y^q}(I)$. The leading term is $y^q\sin^2(\pi\eta)/\pi^2$ and the remainder is $O_\eta(y^{2q})$. For $n=2,\eta=1/4$ and $q=1,4,64$, the height residuals before rescaling are approximately $-0.01133137,\ -0.00316369,\ -2.60247\times10^{-12}$, respectively. The residual stays strictly negative for each finite $q$, and all three windows have identical throughput. The arrangement of the accepted directions controls the visible size of the prime-power reading.
+
+<a id="mirror-arc-six-segment-linear-frame-error"></a>
+
+**How does a linear operation change the error in the three-tick route test?** `MODEL / ARGUED` Let $y_2,y_3,y_4$ be the [unknown-axis experiment's](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-six-segment-uncalibrated-hopf-three-ticks) reports in a common frame, with a single unit fibre axis shared across ticks on the true route and the boundary class available at decoding. For each candidate $j$, rotate the readings back through its known frames and average to get $v_j=\sum_k R_{j,k}^{\mathsf T}y_k/3$. The mean squared residual for a unit axis $u$ is $\sum_k\|y_k\|^2/3+1-2u^{\mathsf T}v_j$. The minimum is $\sum_k\|y_k\|^2/3+1-2\|v_j\|$. The fitted unit axis is $v_j/\|v_j\|$ when $v_j\ne0$, and every unit axis minimizes the residual at zero. A unique larger norm chooses the nearer candidate and equal norms leave a tie. A uniform joint RMS radius $\varepsilon<1/\sqrt{27}$ guarantees correct selection. At the threshold a midpoint between nearest predictions can tie. Without noise the true route recovers the original axis and the other norm is at most $25/27$, by the $25/9$ bound on the cross-rotation sum.
+
+Write $y_k=R_{j,k}u+e_k$. On the true route, the unnormalized axis estimate satisfies
+
+$$
+\|v_j-u\|=\left\|\tfrac13\sum_k R_{j,k}^{\mathsf T}e_k\right\|
+\le \sqrt{\tfrac13\sum_k\|e_k\|^2}.
+$$
+
+Equality holds when the three errors are $R_{j,k}e$ for one vector $e$, so the linear back-rotation and average has norm gain exactly one. The forward stack $u\mapsto(R_{j,k}u)_k$ is also isometric for the corresponding RMS metric. If instead the errors are independent and centered, each with covariance $\sigma^2\mathbf1$, the estimate has covariance $\sigma^2\mathbf1/3$. The two calculations quantify the propagation of coherent bias and independent noise. If $v_j$ is then normalized to a direction and the original estimate lies within $\varepsilon<1$ of the unit true axis, the maximum angular error is $\arcsin\varepsilon$, given by a tangent from the origin to the error ball. Whether the independent-noise model fits the instrument depends on preparation and calibration.
+
+For a plain average in the laboratory frame, use the [tabulated six-segment pair](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-six-segment-orthogonal-splice-equivalence) and the same axis $(7,2,-1)/\sqrt{54}$. In units scaled by $36\sqrt{54}$, the three intermediate readings are $(36,72,-252),(-180,-72,-180),(28,184,-188)$ on the one-turn route and $(-36,-72,-252),(-108,216,-108),(28,40,-260)$ on the two-turn route. Both sums equal $(-116,184,-620)$. The plain average merges these histories, whereas retaining both candidate-specific back-averages preserves the scores used by the nearest-prediction decoder.
+
+<a id="mirror-arc-eight-pulse-coherent-landau-return"></a>
+
+**If every route has the same duration and transport, can the path sum still depend on the observation?** `MODEL / ARGUED` Take the [two eight-edge loops with common rotor $H$](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-eight-pulse-closed-orthogonal-word). In each round a balanced splitter prepares equal amplitudes on the two routes, the $B$ route acquires a phase $e^{i\theta}$ and a balanced recombiner reads the sum port. Retain the event that this port succeeds in each of $m$ rounds. Use the same phase throughout and introduce no other route marking. The normalized one-round success amplitude acts as $H(1+e^{i\theta})/2$. The repeated amplitude is a finite sum over $2^m$ paths. Factoring out their common transport $H^m$ gives the success probability
+
+$$
+P_m(\theta)=\left|\frac{1+e^{i\theta}}2\right|^{2m}
+=\cos^{2m}(\theta/2).
+$$
+
+If orthogonal marker states record the route in every round and are traced out, the cross terms disappear and the probability of consecutive successes is $2^{-m}$. The common transport comes from the geometry. Each probability also uses the specified operations for splitting, phase control and readout.
+
+`MODEL / ARGUED` Set $\theta=\gamma\log x$ using the same zero through all rounds, with $x>1$ fixed and rational. Put $c_k=4^{-m}\binom{2m}{m-k}$. The finite Fourier expansion is $P_m(\theta)=c_0+2\sum_{k=1}^m c_k\cos(k\theta)$, with nonnegative coefficients. By the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-base Landau formula,
+
+$$
+-\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}\bigl(P_m(\gamma\log x)-c_0\bigr)
+=\frac1\pi\sum_{k=1}^m c_k\,\frac{\Lambda(x^k)}{x^{k/2}}.
+$$
+
+Count positive ordinates with multiplicity and extend $\Lambda$ by zero away from integer prime powers. For fixed positive integer $m$ this limit is nonnegative on rational $x>1$ and is positive exactly when $x$ is an integer prime power. Normalizing by the number of zeros instead gives mean success tending to $c_0$, since the zero count divided by height diverges. The coherent path sum predicts the specified finite apparatus. [Gonek, fixed-base Landau formula](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+`CERT / NUM` Take $m=8$ and the first hundred thousand positive ordinates in the table, enclosing each line in a ball of radius $3\cdot10^{-9}$ and using the last ordinate in the denominator. At $128$-bit precision the negatively signed, baseline-subtracted height reading lies in $(0.04781291,0.04781294)$ for base $2$ and in $(0.02824815,0.02824819)$ for base $4$. Finite readings at bases $3/2$ and $6$ lie in $(0.00001928,0.00001931)$ and $(-0.00003639,-0.00003635)$ respectively. Both limits vanish, and the finite readings have opposite signs. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+<a id="mirror-arc-eight-pulse-landau-register-bank"></a>
+
+**How many signs from paired zeta zeros recover the orthogonal-turn count in concatenations with the same endpoint rotor?** `MODEL / ARGUED` Fix $m=63$ rounds of the [two eight-edge loops with the prime register](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-eight-pulse-positive-spin-divisor). Let $a$ count uses of the one-turn loop $A$ and $63-a$ the uses of the two-turn loop $B$. Every route returns to the same starting point with rotor $H^{63}$. The auxiliary register is $N_a=2^a3^{63-a}$, and the total turn count is $126-a$. There are $64$ possible count labels for the full history, with $\binom{63}{a}$ orderings at a given label. Assume a port can compare the log phase of the actual register with that of a known reference $N_r$ and deliver six binary signs to the receiver.
+
+Use the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh). Subtract the reference phase from the actual register phase and then add $\gamma\log5$, yielding $\gamma(\log N_a-\log N_r+\log5)$. Set $x_k=5(2/3)^k$, $k=a-r$. Define $K_Y(k)=-Y^{-1}\sum_{0<\gamma\le Y}\cos(\gamma\log x_k)$, counting positive ordinates with multiplicity. Conjugate pairing gives the real part and RH supplies the factor from real part one half. The fixed-base Landau formula yields
+
+$$
+\lim_{Y\to\infty}K_Y(k)=\frac{\log5}{2\pi\sqrt5}\,\mathbf1_{\{k=0\}}.
+$$
+
+For $k\ne0$, the valuations of $x_k$ at $2$ and $3$ have opposite signs, so neither $x_k$ nor its reciprocal is an integer. If $x_k<1$, evenness of cosine allows the formula to be used at $1/x_k>1$. At $k=0$ the resonant base is $5$. [Gonek, fixed-base Landau formula](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+For each bit $j=0,\ldots,5$, weight reference $r$ by $s_j(r)=(-1)^{\lfloor r/2^j\rfloor}$ and read the sign of $D_j(a)=\sum_{r=0}^{63}s_j(r)K_Y(a-r)$. Its limit is $s_j(a)\log5/(2\pi\sqrt5)$, so the six signs give the six bits of $a$. A protocol guaranteed to distinguish $64$ possible counts from a delivered binary record needs at least six bits. This counts the delivered bits. Computing them uses multiple references and ordinates. Reading only the common boundary rotor gives one value across all orderings and counts.
+
+`CERT / NUM` Set $Y$ equal to the hundred-thousandth positive ordinate in Odlyzko's table. Enclose every input in a ball of radius $3\cdot10^{-9}$ and use the last row's ball in the denominator. At $128$-bit precision, evaluate the kernels for the $127$ differences $k$ and combine them into $64\times6$ reports. All $s_j(a)D_j(a)$ lie in $(0.07125,0.15423)$. Additional absolute error below $0.07125$ in each combined report therefore preserves the six signs for all $64$ counts at this table height. The calculation uses the stated zero table. Port preparation and measurement noise require a separate experimental specification. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+<a id="mirror-arc-six-segment-boundary-hint-colors"></a>
+
+**How many bits about the boundary does the observer need before choosing the next tick?** `MODEL / ARGUED` In the [adaptive tick-$2$ experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-six-segment-adaptive-hopf-ticks), the acquisition device gets a deterministic function of the boundary class. A one-turn and a two-turn route in the same class always supply the same hint. The decoder can still receive the full boundary later. The hint helps acquisition avoid directions that are unfavorable for the remaining classes. For worst-case discrimination with a Euclidean error bound on each reading, three bits attain the noise tolerance of full early boundary disclosure.
+
+`CERT / NUM` Represent each class by its ordered pair of exceptional-axis vectors $(v_i,w_i)$, with each vector defined up to overall sign. The $152$ classes give $50$ distinct ordered pairs. Classes with the same pair can share their sampling rule. Write $m(v,w)$ for the preceding minimum of the larger squared chord. To guarantee squared chord at least $T$, every class in a hint group must have $m(v_i,w_i)\ge T$, and any two classes in it must satisfy $m(v_i,w_j),m(v_j,w_i)\ge T$. These conditions suffice because minimization over the first reading can be interchanged with the two finite choices of candidates. Join types that violate a cross-class condition. A $k$-symbol hint attains $T$ exactly when the resulting graph admits a $k$-coloring, subject to the individual class bounds.
+
+Construct the graphs at the rational breakpoints and try every available color at a most saturated vertex until a full coloring is found or all branches are exhausted. The largest $T$ for $1,2,4,7,8$ hint symbols is respectively $2/981,\ 37858/3435777,\ 44/243,\ 178/657,\ 86/291$. The last value equals $\min_i m(v_i,w_i)$, the full-disclosure ceiling. The closed per-reading error radius must be strictly below $\sin(\tfrac12\arcsin(\sqrt{T}/2))$. For zero, one, two and three bits the thresholds are approximately $0.01128881,0.02625162,0.10699499,0.13720487$. Seven symbols still fall short of the ceiling, so eight distinct hint values are necessary. This counts boundary information available in advance. Within a class, both true turn counts produce the same hint. [Rational enumeration and coloring code](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7390754748)
+
+<a id="mirror-arc-six-segment-hopf-gram-mixtures"></a>
+
+**Which measurements still separate the routes without a common external frame when the fibre axis can vary between preparations?** `MODEL / ARGUED` Use the [six-segment routes and Bloch observations](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-six-segment-uncalibrated-hopf-three-ticks). Within each preparation keep one fixed unit axis $u$. Different preparations may use different axes. Take pairwise vector dot products within each preparation, then average the dot products across preparations. When these observations are accessible, an overall rotation of the coordinates leaves them invariant. The second moment $U=\mathbb E[uu^{\mathsf T}]$ is positive semidefinite with trace one. Conversely its spectral decomposition realizes any such matrix by a mixture of unit axes. The report at ticks $i,j$ is $\operatorname{tr}(R_i^{\mathsf T}R_j U)$, with $R_i$ the three-dimensional conjugation rotation at the vertex. Competing routes may use different candidate second moments $U,V$.
+
+`CERT / NUM` Five ticks give ten off-diagonal dot products. Equate the ten reports of the competing routes and add $\operatorname{tr}U=\operatorname{tr}V=1$. The two symmetric matrices have twelve unknown entries in total. At ticks $0,1,2,3,4$, rational row reduction gives a unique algebraic solution for each of the 152 shared-boundary pairs. In every case at least one matrix fails positive semidefiniteness. These ticks therefore separate all admissible mixtures. At ticks $0,2,3,4,6$, positive semidefiniteness again excludes 148 pairs, while four pairs do admit positive semidefinite solutions on both sides. Checking the order-two minors shows that none of the four pairs admits two rank-one solutions. These coincidences require mixing. If each candidate keeps its own fixed unoriented axis across all preparations, both moments must have rank one, excluding all four collisions. The public program reconstructs the routes from the bilateral gates and verifies the collision equations and the principal minors on both sides for each witness it returns. [Executable rational collision certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7390381106)
+
+With the first six ticks $0,\ldots,5$, the two affine spaces of fifteen reports are disjoint for every pair even under the relaxed symmetry and trace-one constraints. For a conservative noise bound eliminate each third diagonal entry using its trace, write $d$ for the report difference at zero free coordinates and $L$ for the coefficient columns of the ten free coordinates. The orthogonal residual $w$ of $d$ against the column space of $L$ gives affine separation $\|w\|$. Rational elimination over all pairs gives a square root of $\min\|w\|^2/(4\cdot15)$ between $0.04135885$ and $0.04135886$. Thus a closed RMS error below $0.04135885$ in the fifteen normalized Gram entries suffices to distinguish the routes. This guarantee uses the relaxation that drops positive semidefiniteness.
+
+<a id="mirror-arc-eight-pulse-landau-quadrature-sampler"></a>
+
+**How many preparations suffice if the six spectral signs must be inferred from binary clicks?** `MODEL / ARGUED` For the [63-round register](#mirror-arc-eight-pulse-landau-register-bank), put $d=\log(2/3)$ and $z_\gamma=e^{-i\gamma d}$. All reference phases for bit $j$ can be combined in advance:
+
+$$
+P_j(z)=\sum_{r=0}^{63}s_j(r)z^r=(1-z^{2^j})\prod_{\ell\ne j,\ 0\le\ell<6}(1+z^{2^\ell}).
+$$
+
+The factorization sums independently over the six address bits. For each fresh preparation at the same count $a$, sample a table row with probability $|P_j(z_\gamma)|/S_j$, where $S_j=\sum_\gamma|P_j(z_\gamma)|$. Skip zero-weight rows. Assume an ideal binary phase port can report $X\in\{-1,1\}$ with conditional mean $-\cos(\gamma(\log5+ad)+\arg P_j(z_\gamma))$. The unknown $ad$ is supplied by the register phase relative to $N_0$. Both the sampling probabilities and reference angles can be precomputed. Then $\mathbb E X=Y D_j(a)/S_j$, so the sign of the sample sum estimates the bit.
+
+`CERT / NUM` Use the same hundred thousand tabulated zero ordinates, enclosing each input in a ball of radius $3\cdot10^{-9}$. Evaluate $|P_j|$ as the product of six absolute sine or cosine factors, including their factors of two. All six values of $S_j/100000$ lie in $(2.66,3.84)$. For each $j$ obtain a conservative positive lower bound $\mu_j$ on $s_j(a)YD_j(a)/S_j$ over the $64$ counts. Given independent shots for each bit, fixed route count and ideal calibration, the probability of a wrong sign in $n_j$ trials, counting ties as failures, is at most $\exp(-n_j\mu_j^2/2)$. From least to most significant bit, take $n_j=31937,33096,29605,38940,42046,27270$. Each bound is below $1/600$, so all six signs are correct with probability above $99\%$ by the union bound. In total $202894$ preparations suffice for this protocol. Phase synthesis, frequency selection and repeated preparation of the same route are implementation requirements.
+
+<a id="mirror-arc-six-segment-swap-pair-clock"></a>
+
+**How can an observer measure the dot products in the [mixed-axis experiment](#mirror-arc-six-segment-hopf-gram-mixtures) without an external orientation reference?** `MODEL / ARGUED` Suppose the source can prepare two qubits from one random unit axis $u$, in a product state conditional on $u$. Send the two copies along the same candidate route to ticks $i,j$, obtaining Bloch vectors $a=R_i u$ and $b=R_j u$, and bring them together for a swap measurement. Let $F$ exchange the qubits and put $\rho_a=(I+a\cdot\sigma)/2$. The identity $\operatorname{tr}(F(\rho_a\otimes\rho_b))=\operatorname{tr}(\rho_a\rho_b)=(1+a\cdot b)/2$ determines the probability of an antisymmetric outcome. Averaging over preparations gives
+
+$$
+p_{ij}=\Pr(F=-1)=\frac{1-G_{ij}}4,\qquad G_{ij}=\mathbb E[(R_i u)\cdot(R_j u)].
+$$
+
+The swap commutes with a common rotation of both copies, so the reading tolerates an unknown shared laboratory orientation. Sharing the axis between copies is a preparation requirement. Drawing their axes independently with mean zero gives the joint average state $I/2\otimes I/2$, yielding $p_{ij}=1/4$ at every pair of times for either turn count. [Ekert et al., swap measurements and two-state overlap](https://arxiv.org/abs/quant-ph/0203016)
+
+`MODEL / ARGUED` Measure all fifteen pairs from ticks $0,\ldots,5$. For each pair perform $n$ independent two-copy trials, drawing the shared axis afresh from a fixed distribution for the route. From the antisymmetric frequency $\widehat p_{ij}$ form $\widehat G_{ij}=1-4\widehat p_{ij}$. Hoeffding's inequality and a union bound give
+
+$$
+\Pr\!\left(\max_{i<j}|\widehat G_{ij}-G_{ij}|\ge\varepsilon\right)\le30\exp(-n\varepsilon^2/8).
+$$
+
+At $\varepsilon=0.0413$ and $n=37552$ the bound is below $0.01$. This accuracy is inside the preceding sufficient six-tick RMS radius of $0.04135885$. With the boundary class known, decoding to the nearest candidate model in RMS distance succeeds with probability above $99\%$ on either route. The sufficient budget totals $563280$ two-copy trials under the stated assumptions on the shared latent axis, sampling and ideal operations.
+
+<a id="mirror-arc-eight-pulse-landau-detuned-quadrature"></a>
+
+**Where does the six-bit signal go when the prime reference has a log-frequency offset of order inverse height?** `MODEL / ARGUED` In the [six-bit loop-count port](#mirror-arc-eight-pulse-landau-register-bank), put $x_k=5(2/3)^k$. Give every reference at height $Y$ a common additive log-frequency shift $c/Y$, with $c$ fixed. Form the complex kernel over positive zeros
+
+$$
+J_{Y,c}(k)=-\frac1Y\sum_{0<\gamma\le Y}
+ e^{i\gamma(\log x_k+c/Y)}.
+$$
+
+Its real part is the cosine channel. The imaginary part requires a signed sine reading referenced to positive ordinates, obtainable by rotating the port phase by a quarter turn with the appropriate sign convention. Equal-weight summation of the complex amplitudes at both positive and negative ordinates cancels this sine channel.
+
+Write $L=\log5/(2\pi\sqrt5)$. By [classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the complex fixed-base Landau formula, the undetuned negative cumulative sum $A_k(t)=-\sum_{0<\gamma\le t}e^{i\gamma\log x_k}$ satisfies $A_k(t)=L\mathbf1_{\{k=0\}}t+o(t)$. Bases below one are handled by reciprocation and conjugation. Partial summation in $\int_0^Y e^{ict/Y}\,dA_k(t)$ and division by $Y$ give
+
+$$
+\lim_{Y\to\infty} J_{Y,c}(k)
+=L\mathbf1_{\{k=0\}}\int_0^1e^{icu}\,du
+=L\mathbf1_{\{k=0\}}\frac{e^{ic}-1}{ic},
+$$
+
+using the continuous value at $c=0$. At $c=\pi$, the leading real part vanishes and the imaginary part at resonance is $2L/\pi$. At $c=2\pi$, both leading components vanish. Here $c$ is fixed and the instrumental log-frequency offset varies with the zero-table height. [Gonek, Landau's formula](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+`CERT / NUM` At the first hundred thousand tabulated positive ordinates, use $128$-bit ball arithmetic with radius $3\cdot10^{-9}$ on every input and the final row's interval for $Y$. Recompute the $127$ complex kernels and their six signed combinations at $c=\pi$. Among the $384$ real reports oriented by the expected bit sign, $220$ are positive and $164$ negative. The imaginary channel gives $384$ positive oriented reports, all in $(0.04509,0.11815)$. The quarter-turn phase adjustment thus recovers all six bits at this height with the specified calibration. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+<a id="mirror-arc-six-segment-minimum-gram-ticks"></a>
+
+**How many times must an observer choose in advance to distinguish the routes in every ambiguous boundary class?** `CERT / NUM` In the [mixed-axis Gram experiment](#mirror-arc-six-segment-hopf-gram-mixtures), choose times from ticks $0,\ldots,6$ before sampling. Measure each pairwise dot product within a preparation and report its exact population mean. The decoder knows the boundary class, and each candidate route may fit a separate positive semidefinite, trace-one axis matrix. Across all $152$ classes with both a one-turn and a two-turn route, a universal schedule needs at least five ticks, and five suffice.
+
+Each of the $\binom{7}{4}=35$ four-tick schedules has a counterexample. Stack the independent entries $(U_{11},U_{22},U_{33},U_{12},U_{13},U_{23})$ and those of $V$ in the same order into $x$. Reduce the six equal-dot-product equations and two trace constraints to an independent rational system $Hx=b$. A rational starting point $z$ gives a candidate
+
+$$
+x=z+H^{\mathsf T}(HH^{\mathsf T})^{-1}(b-Hz).
+$$
+
+Starting both blocks at $I/3$ and scanning the route pairs yields witnesses for $31$ schedules. The remaining four are covered by also trying three pairs of directions $((-1,3,-2),(3,2,3))$, $((-2,-3,-2),(0,-1,2))$, and $((1,1,1),(-1,-2,-2))$, converting each direction $v$ to $vv^{\mathsf T}/(v^{\mathsf T}v)$. For each schedule, substitution verifies the original equations, and all seven nonempty principal minors of each three-dimensional matrix are nonnegative. Every smaller predetermined schedule extends to a four-tick schedule and inherits a collision by deleting measurements.
+
+Of the $21$ five-tick schedules, $13$ distinguish all the ambiguous classes, including the earliest five consecutive ticks. The successful schedules are $01234,01235,01246,01345,01346,02345,02356,02456,12345,12346,12356,13456,23456$, with one digit per tick. For each schedule and candidate pair the ten dot-product equations and two trace constraints have a unique rational solution, with a negative principal minor on at least one side. Each of the other eight schedules admits a physically realizable axis mixture on each candidate with the same report. The minimum applies to one predetermined schedule and to mean dot products. Choosing ticks from the boundary class or retaining preparation-level data changes the observation problem.
+
+<a id="mirror-arc-six-segment-hidden-axis-sharing"></a>
+
+**If the source sometimes loses the shared axis between copies, can the observations reveal how often it does so?** `MODEL / ARGUED` Restrict to the $152$ boundary classes with one one-turn route and one two-turn route. The decoder receives the boundary class and identifies one of its two candidates. In the [two-copy experiment](#mirror-arc-six-segment-swap-pair-clock), suppose a single unknown $0\le\eta\le1$ applies to every tick pair. With probability $\eta$ the copies share an axis of second moment $U$. Otherwise their axes are independent and individually centered. The mean dot products then depend on $W=\eta U$, with $\operatorname{tr}W=\eta$. The measured quantity is a two-body correlation. Both marginals may remain maximally mixed throughout.
+
+`CERT / NUM` Choose any six of the seven ticks. Write the fifteen normalized off-diagonal Gram readings for route $a$ as $D_a w$, with $w$ the six independent entries of $W$. For every schedule and every common-boundary candidate pair $(a,b)$, multiply $[D_a,-D_b]$ by $1296$ and row-reduce over the rationals. All $7\times152$ matrices have column rank twelve. The two linear report spaces consequently intersect only at the origin. For $\eta>0$ the exact report identifies the route and determines its unique $W$, whose trace recovers the shared-axis probability. At $\eta=0$ all routes give the zero report.
+
+Within each such known class, for the first six ticks the noise tolerance can be bounded as the signal weakens. First impose $\operatorname{tr}W=1$ on the true route and relax positivity, allowing the competing route an arbitrary symmetric matrix. Eliminating one diagonal entry gives the fifteen-dimensional report difference $d+Lx$ with eleven free coordinates in $x$. Take the norm of the residual from projecting $d$ onto the columns of $L$ and divide it by $2\sqrt{15}$. Across all $304$ ordered candidate pairs the minimum lies in $(0.02340571,0.02340572)$. Since the competing subspace is closed under scaling, a closed RMS error radius below $0.02340571\,\eta$ suffices for nearest-subspace decoding at true shared-axis probability $\eta$. The decoder itself can run without knowing $\eta$. A uniform positive absolute noise tolerance requires a positive lower bound on $\eta$.
