@@ -153,6 +153,16 @@
 
 若所有可用旋子的本原模方都不含素因子 $p_m$，则从 $\mathbf e_1$ 出发，任何有限词所得球面点的最简分母都不含 $p_m$。这限制了哪些有理点能精确到达。实验室的牢笼卡把六个 $p=5$ 旋子全部排除，仅用 $p=2$ 的 Clifford 四分之一圈旋子。这个配置的闭包由 $24$ 个转动组成，从 $\mathbf e_1$ 只能到达六个轴极点。
 
+`NUM` 有限样本中的空地址可能藏在读头合并出的非空格里。每个输出格的计数是其所有原像地址的非负计数之和。取第 270 至 649 个正黎曼零点纵坐标 $\gamma$，依次将 $p=2,3,5,7,11,13$ 的 $\cos(\gamma\log p)<0$ 记作 $1$，从低位起组成六位地址。在这 380 次曝光里，只有地址 0 和 1 各出现零次。现在允许将同一个六位偏移逐位异或到所有地址，对 64 种偏移分别保存双侧门输出的直方图。以低三位和高三位各给 $L,R=(1\pm i\pm j\pm k)/2$ 编码，位 $1$ 对应负号，输出为 $Lq\bar R$，其中 $q$ 依次取归一化的 $745+144i$ 和 $756+65i$，两个终端分别计算。
+
+取所有能重现这些直方图的非负整数计数表。依次求地址 0、地址 1 及两格合计的最大计数，保留带符号旋量时三项均为 $0$。将相反旋量视为同一输出时，三项为 $(4,7,11)$。对带符号输出 $s=Lq\bar R$，极向 $u$ 的 Hopf 读数取 $s u\bar s$。仅保留以 $i$ 为极向的 Hopf 向量时为 $(12,22,34)$，极向换成 $(i+2j+4k)/\sqrt{21}$ 后为 $(4,7,11)$。两个终端给出相同的这些上界。对每个输出的原像取指示函数，各偏移直方图的 Walsh 变换正好给出指示函数与地址计数表相应 Walsh 系数的乘积。于是有理线性不等式给出上界，达到上界的整数表又能逐偏移重现观测。 [零点符号、精确上界及整数表复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368040361)
+
+对保留完整旋量的读头，两种接线已经足够。记 $h(v)=v_0\mathbin{\oplus}v_3$ 为左右门首位的异或。每种接线有 32 个单地址输出和 16 个双地址输出，地址 $w$ 单独占一格的充要条件是 $h(w\mathbin{\oplus}v)=1$。选 $h(v)\ne h(v')$ 的两个偏移，每个地址便恰好在一张直方图中单独出现。对同轴终端 $q=(\cos\theta,\sin\theta,0,0)$，除斜率 $0,\pm1,\infty$ 外，相同的 16 对地址给出全部输出重合。在 $0<\theta<\pi/4$ 内，不同输出的最小欧氏弦长为 $d=\min(\sqrt2\sin\theta,\cos\theta-\sin\theta)$，前一项严格递增，后一项严格递减，二者交于 $\tan\theta=\sqrt2-1$，故最小弦长在 $\theta=\pi/8$ 处最大。逐对化简四元数差的平方得到 24 种非零形式，两段下界均有地址对达到。让每次带噪报告取遍 $\mathbb R^4$，误差按报告至真实单位旋量的欧氏距离计。要逐次认出完整输出，误差必须严格小于半弦长。上述两个终端的半径 $d/2$ 分别约为 $0.134192$ 和 $0.060573$，等号处两点中点同报。 [两种接线与噪声半径](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368128999)
+
+`ARGUED` 换成两根先后曝光的正交 Hopf 探头，读不出路线差异的概率就取决于两次曝光相隔几个零点。把上述两个终端的共同旋转轴转到 $k$ 轴，用同一个地址比较两条候选路线。由于探头 $v$ 在右门内读到的方向为 $\bar R v R$，与轴平行时两路线同读，垂直时两路线输出间的弦长为 $38/181$。令 $B_j$ 为第 $j$ 个正零点处 $7,11,13$ 三只右门钟的负余弦数的奇偶位。在同一地址读 $i,j$ 两极，恰有一极能区分。若在序号 $j$ 读 $i$、在 $j+k$ 读 $j$ 极，同时失辨等价于 $B_j=0,\ B_{j+k}=1$。实际 380 个零点给出 379 对相邻读数，其中有 107 对同时失辨。 [两探头及有限零点窗口](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368434457)
+
+记 $P_T(k)$ 为前 $N(T)-k$ 个有效起点中这类有向对所占比例，零点按重数计。取 $L=\log(T/(2\pi))$，定义 $F(v)=[1-\prod_{p\in\{7,11,13\}}(1-4\|v\log p\|_{\mathbb R/\mathbb Z})]/4$，其中范数是距最近整数的距离。由冻结的经典 RH 给出的临界线，配合 Riemann–von Mangoldt 计数、RH 下 $S(t)=O(\log t/\log\log t)$ 的经典余项及固定频率 Landau 公式，若 $1\le k=o(L)$，有 $P_T(k)\sim k\log(1001)/L$。每只钟在高度轴上以间距 $\pi/\log p$ 变号，若孤立阈值两侧各至少有 $k$ 个窗内零点，恰有 $k$ 对跨过它。靠近窗端时须截去窗外的起点，两种翻转方向的计数之差至多为 $k$。在 $k=o(L^2)$ 范围内还有加性公式 $P_T(k)=F(k/L)+o(1)$。例如 $k/L\to1/(4\log7)$ 时，素数 7 的方波相关因子为零，比例趋于 $1/4$。若 $k/L^2\to c>0$ 有限，则 $P_T(k)=\int_0^\infty e^{-s}F(k/L+cs)\,ds+o(1)$。这是起始高度 $uT$ 对应的时差多出 $-c\log u$ 圈速参数，而归一高度 $u$ 渐近均匀所得的平均。若 $k/L^2\to\infty$ 且 $k\le(1-\eta)N(T)$、$\eta>0$ 固定，两个时刻的三钟相位联合趋于六维 Haar 均匀分布，同时失辨比例趋于 $1/4$。 [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [阈值计数与三方波](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368575731) · [大序号差与指数平均](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368640740)
+
 **删去旋子后的稠密性**（手工推导）。写 $q=w+xi+yj+zk$，令 $N(q)=q\bar q$。将向量视为纯虚四元数，旋子按 $R_q(v)=qv\bar q/N(q)$ 作用。三轴的四分之一圈旋转可以把 $\mathbf e_1$ 送到六个极点，再绕 $\mathbf e_1$ 作四种转动，因此生成全部 $24$ 个保定向的带符号坐标置换，记为 $\mathcal C_{24}$。这个群在六个带符号的坐标轴方向上传递作用，所以任留一个 $p=5$ 旋子，$\mathcal C_{24}$ 共轭就能给出其余五个。每次共轭只用一次所保留的旋子。
 
 把每个非零有理四元数射线写成坐标最大公因数为 $1$ 的整数代表元。给 $\mathcal C_{24}$ 加上一组这类旋子后，有限门词在 $\mathrm{SO}(3)$ 中的闭包为全群，当且仅当某个代表元的模方含奇素因子。否则，闭包恰为 $\mathcal C_{24}$。
@@ -494,6 +504,19 @@ $$
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-transverse-and-conjugate-collapse" height="540"}
 **缺失横向正交弧引发的同轴大圆塌缩实验卡（`missing-transverse-and-conjugate-collapse`）。** 在按 $|x|$ 着色的单位球舞台上，一旦抽走横向正交旋子而只保留绕 $x$ 轴的同轴 $p = 5$ 旋子，无论词长 $L$ 如何增长，全体可达节点都被永久困死在青色阿贝尔大圆环 $x = 0$ 上（任三点 $\operatorname{detGram3} = 0$、词序混同，两侧半球及目标 `[0:3:4:12]` 四周永久留下 $\ge \arcsin(3/13) \approx 13.34^\circ$ 的品红饥饿盲区；完整工作台下亦可检视缺共轭半弧时纺锤开口 $\nu \to 0$ 的零体积瘪缩，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 及 [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
 :::
+
+第四张卡切到共轭弧模式时，纺锤越缩越细，轴上的弦长始终为 $2$（按渲染缩放前的坐标）。弧高为 $S=S_0R$，其中 $S_0=\sqrt{2}-1$，$R=2\nu/(1+\nu^2)$，$0\le\nu\le1$。各站显示的 $\widetilde V=R^3$ 是无量纲的腰半径比的立方。舞台用有限网格画出旋转体，$S\le 0.004$ 时隐去体网格，$S<10^{-4}$ 时以抛物线剖面近似弧线。[实验源码](https://github.com/the-omega-institute/trureturing-books/blob/ecbd7543947cd329536fe7a99ba794e857ce251b/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L886-L932)
+
+**理想圆弧旋转体的体积**（手工推导）。 在 $0<S\le S_0$ 时，令 $a=(1+S^2)/(2S)$、$b=(1-S^2)/(2S)=a-S$。理想圆弧绕弦旋转，在 $|x|\le1$ 处切出的圆盘半径为 $h(x)=\sqrt{a^2-x^2}-b$。展开 $h^2$，用 $\int_{-1}^1\sqrt{a^2-x^2}\,dx=b+a^2\arcsin(1/a)$，得到体积
+
+$$
+V(S)=\pi\int_{-1}^1 h(x)^2\,dx
+=\pi\left[2a^2\bigl(1-b\arcsin(1/a)\bigr)-\frac{2}{3}\right].
+$$
+
+由 $h^2+2bh=1-x^2$ 和 $S\,db/dS=-a$，在弦内点有 $S(\partial h/\partial S)/h=a/(h+b)$。因 $0<h\le S$，该比值至少为 $1$（仅在中点取等），且严格小于 $a/b=(1+S^2)/(1-S^2)\le\sqrt{2}$。对体积积分求导，$d\log V/d\log S$ 恰为这个比值按 $h^2\,dx$ 加权平均后的两倍，故严格介于 $2$ 与 $2\sqrt{2}$ 之间。从 $S$ 积到 $S_0$，对每个 $0<R<1$ 均有 $R^3<R^{2\sqrt{2}}<V(S_0R)/V(S_0)<R^2$。
+
+将半径式有理化得 $h/S=(1-x^2)/[S(\sqrt{a^2-x^2}+b)]$。当 $S\to0^+$，分母在整条弦上一致趋于 $1$，所以 $V(S)/S^2\to\pi\int_{-1}^1(1-x^2)^2\,dx=16\pi/15$，并可连续延拓为 $V(0)=0$。例如 $\nu=1/3$ 时，$R=3/5$，站点读数为 $0.216$，圆弧旋转体的归一化体积约为 $0.349613$。
 
 最后审视多胞拼接网上的**第 IV 类缺口（缺失局部跨胞桥接圆弧 $e_{ij}$）——非零环路和乐涡旋与 `Atlas DAG` 可达性断连**：在单纯复形与十二晶核概念图谱（[§39.8.2](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2)）中，完备网格之所以满足闭合回路零势差 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 与二上链整体正合 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)（$d_2 F = 0 \iff F = d_1 e$），全赖内部共享桥接圆弧成对正反相消且存在连通全图的显式基点锥路径 `base → x → y`。一旦抽掉某条跨扇区桥接圆弧 $e_{ij}$，穿孔面片 $\Sigma_{\mathrm{gap}}$ 立刻困住不可消去的非零环路和乐并阻断下游可达性：
 

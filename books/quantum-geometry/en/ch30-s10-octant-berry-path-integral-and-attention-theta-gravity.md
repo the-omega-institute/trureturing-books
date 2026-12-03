@@ -56,6 +56,19 @@ Each rational pivot $[q:q:p]$ ($n = \sqrt{2q^2+p^2}$, enclosed solid angle $\tan
 | **`[1:1:2]`** ($p=2, q=1$) | Steep high-latitude polar pivot | $\mathbf{\frac{2}{3}}$ | $\Omega = 2\arctan(\sqrt{6}-2) \approx 0.845\;\mathrm{rad},\quad \gamma_B \approx -24.20^\circ$ | $\mathbf{\frac{1}{3}}$ (deep clock dilation) |
 | **`[0:0:1]`** ($p=1, q=0$) | **2-orthogonal long pole detour** ($180^\circ$) | $\mathbf{1}$ | $\Omega = \frac{\pi}{2},\quad \gamma_B = -\frac{\pi}{4}\;(-45^\circ)$ | $\mathbf{0}$ (arc-length clock rate $\frac{1}{2}$) |
 
+How does the phase change when the loop encloses a smaller solid angle? Take the positively oriented vertices $a=(1,1,0)/\sqrt2$, $b=(0,1,1)/\sqrt2$, and $c=(1,0,1)/\sqrt2$ of the first central cell in [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md). Follow the shorter great-circle arcs $a\to b\to c\to a$. All three pairwise dot products are $1/2$, and $\det[a,b,c]=1/\sqrt2$. With $P_v=(I+v\cdot\boldsymbol{\sigma})/2$, multiplying the Pauli matrices with each successive projector acting on the left gives the trace and its unit phase (manual derivation),
+
+$$
+B=\operatorname{Tr}(P_aP_cP_b)
+=\frac{1+a\cdot b+b\cdot c+c\cdot a-i\det[a,b,c]}{4}
+=\frac{5-i\sqrt2}{8},\qquad
+U=\frac{B}{|B|}=\frac{5-i\sqrt2}{\sqrt{27}}.
+$$
+
+Count **one traversal of the same closed loop** as one beat. After four beats the central cell gives $U^4=(329-460i\sqrt2)/729$, while the root gives $(e^{-i\pi/4})^4=-1$. On either loop the quantum ray returns to its starting point after each traversal. The address sequence $0\to1\to2\to3$ records the depths from the root to a chosen third-level cell. Reading a phase requires specifying an oriented loop.
+
+When the selected cell becomes the next root, its local depth resets to zero. Let the columns of $M$ be its three linearly independent vertex vectors in order. A unit direction $u$ in the closed local octant (all coordinates nonnegative) represents $Mu/\lVert Mu\rVert$ on the original sphere, so recovering angles requires $M^{\mathsf T}M$ and reading an oriented loop also requires the orientation. In [§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) the spin lift returns to its starting point after two turns. [§30.9](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) counts the two types of supertiles at each Spectre substitution level. For Chair44 the phase records successive lattice offsets, and two address levels occupy the same six bits as three octant levels. To record which gate was selected, keep the parent integer $n$ and append one base-$64$ digit. [@ex-robin-5040-threshold] finds which children are multiples of the parent and computes the change in Robin's margin along that step. This arithmetic reading depends only on the address. Interpreting clock rates in terms of attention requires the model introduced below.
+
 Sweep the rational pivot $[q:q:p]$ between the 1-orthogonal floor geodesic and the 2-orthogonal pole detour in the first preset card below:
 
 ::: {.viz src="octant-attention-gravity-theta-sandbox" preset="octant-short-vs-long-berry-path-spectrum" height="540"}
