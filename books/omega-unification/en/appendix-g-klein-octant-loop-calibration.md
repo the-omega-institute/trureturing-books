@@ -392,6 +392,59 @@ Any equal-weight table in this alphabet that reproduces the uniform sphere's sec
 
 Suppose each throat supplies an independent uniform base-64 digit and the next frame can continue an unfinished address. No fixed cap $n$ gives an exact uniform selection among 120 labels, since $120\nmid64^n$. Allowing variable length, the least mean number of frames is $8207/4095$. For any exact sampling tree, extend stopped prefixes to depth $n$. Each output then occupies at most $\lfloor64^n/120\rfloor$ addresses, giving survival probability at least $(64^n\bmod120)/64^n$. All depth bounds can be attained at once. Start with one unassigned state, read a digit, allocate each complete group of 120 equal-weight children bijectively to the outputs, and carry the remainder forward. The numbers of unassigned states after depths $1,2,3,4,\ldots$ alternate as $64,16,64,16,\ldots$. Summing survival probabilities from depth zero gives $1+(4096+16)/4095=8207/4095$, and this sampler stops almost surely. The mean counts frames used to choose a direction. Payload preparation and detection have separate costs.
 
+<a id="mirror-arc-octant-zero-clock-rational-frame-selector"></a>
+
+**Can the classical zeros drive the six-bit address selector, with the actual stopping ticks checked from the table?** `MODEL / ARGUED` For each positive zero ordinate $\gamma$ take $u_\gamma=\{\gamma\log2/(2\pi)\}\in[0,1)$ and read its standard base-64 digits using half-open intervals. Address the [equal-weight 120-probe table](#mirror-arc-octant-120-equal-window-code). Start with residual state $v=0,r=1$. For each digit $b$ set $v\leftarrow64v+b$, $K=64r$ and $A=120\lfloor K/120\rfloor$. If $v<A$, return $v\bmod120$ and stop. Otherwise set $v\leftarrow v-A,\ r\leftarrow K-A$ and continue. With this ordering all inputs surviving tick $n$ lie in the top interval $[1-r_n/64^n,1)$ with $r_n=64^n\bmod120$. Its length tends to zero, so every $u<1$ eventually stops.
+
+By the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), the fixed-frequency Landau formula makes the count average of $e^{ik\gamma\log2}$ tend to zero for each nonzero integer $k$, sampling positive ordinates with multiplicity. Hence the $u_\gamma$ are equidistributed, and each finite prefix or finite-horizon stopping event has limiting frequency given by its interval length. At tick $n$ each label has been assigned exactly $\lfloor64^n/120\rfloor$ of the base-64 addresses. Bounding the remainder by the surviving interval and sending $n$ to infinity gives each eventual output frequency $1/120$. The mean cost truncated at a fixed cap converges as well. Removing the cap after that limit gives the uniform model's $8207/4095$. Direct convergence of the empirical **uncapped** mean would also require controlling its contribution on very short tail intervals. Equidistribution alone gives the corresponding lower limit bound.
+
+`CERT / NUM` Enclose the first $100000$ positive ordinates of Odlyzko's table with input radii $3\cdot10^{-9}$. On each tick use interval arithmetic to multiply by 64, take the integer part and pass the fraction forward. The stopping counts at ticks $2,3,4$ are $99783,204,13$, giving exact sample mean $2.00230$ ticks. Two second-tick labels remain ambiguous at the stated input precision. With one-based table indices, entry $25961$ gives two-digit integer $551$ or $552$, and entry $80110$ gives $854$ or $855$. All four integers are below $4080$, so the stopping ticks are determined. The respective possible zero-based outputs are $\{71,72\}$ and $\{14,15\}$. The finite-precision data thus certify the cost while preserving the ambiguity of those two addresses. [Zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
+<a id="mirror-arc-octant-fejer-selector-landau-deficit"></a>
+
+**Why are fewer zeros waiting for another throat after the second frame, and how can the sign be tested?** `MODEL / ARGUED` For the [six-bit selector on the zero clock](#mirror-arc-octant-zero-clock-rational-frame-selector), survival beyond tick $n$ corresponds to the phase interval $I_h=[1-h,1)$, where $h=(64^n\bmod120)/64^n$ and $h=1/256$ at tick two. Give the instrument response $F_{K,h}$ by convolving the interval indicator with the periodic Fejér kernel of unit integral, retaining frequencies $|m|\le K$ with weights $1-|m|/(K+1)$. It takes values in $[0,1]$ and has mean $h$. With $u_\gamma=\{\gamma\log2/(2\pi)\}$ form $D_K(Y)=Y^{-1}\sum_{0<\gamma\le Y}(F_{K,h}(u_\gamma)-h)$, counting multiplicity.
+
+Fix $K$ first. The real cosine coefficient for $m>0$ is $(1-m/(K+1))\sin(2\pi mh)/(\pi m)$, and the height main term of the sine vanishes. The book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and Landau's formula at $2^m$ give $\lim_{Y\to\infty}Y^{-1}\sum\cos(m\gamma\log2)=-(\log2)2^{-m/2}/(2\pi)$. Now send $K$ to infinity. The geometric factor gives absolute convergence of the limiting frequency sum. Put $r=2^{-1/2}$ and take the imaginary part of $-\log(1-r e^{2\pi ih})$ to obtain
+
+$$
+\lim_{K\to\infty}\lim_{Y\to\infty}D_K(Y)
+=-\frac{\log2}{2\pi^2}\arctan\!\frac{r\sin(2\pi h)}{1-r\cos(2\pi h)} .
+$$
+
+For $0<h<1/2$ this iterated smoothed drift is strictly negative. Its sign tests the combined contribution of the powers of two. Taking a height main term directly for the sharp indicator would involve a different limiting assertion. [Distribution of zero phases](https://www.ford126.web.illinois.edu/wwwpapers/fz.pdf)
+
+For $h=1/256$ the formula gives approximately $-0.00207656$. With fixed bandwidth $K=16$ the limit is approximately $-0.00166188$.
+
+`CERT / NUM` On Odlyzko's first $100000$ positive ordinates, dividing by the last ordinate, the same smoothed reading lies between $-0.00165517$ and $-0.00165515$. To reproduce it put $w_m=1-m/17$ and use cosine coefficients $w_m\sin(2\pi mh)/(\pi m)$ and sine coefficients $-w_m(1-\cos(2\pi mh))/(\pi m)$. Enclose each tabulated ordinate with radius $3\cdot10^{-9}$ or propagate that input uncertainty using an absolute derivative bound. [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
+<a id="mirror-arc-octant-selector-calibration-all-depths"></a>
+
+**Can one observer phase calibration remove the Landau deficit at every throat depth?** `MODEL / ARGUED` Use the [reading that sends zero height to infinity before Fejér bandwidth](#mirror-arc-octant-fejer-selector-landau-deficit). Write $r=2^{-1/2}$ and $P_r(t)=(1-r^2)/(1-2r\cos(2\pi t)+r^2)$. Move the right endpoint of a tail window of length $h$ from zero to phase $t$. Its height drift integrates the density $g=-(\log2)(P_r-1)/(2\pi)$ over the circular interval $[t-h,t]$. For $0<h<1$ the integral vanishes exactly when
+
+$$
+\cos(2\pi t-\pi h)=r\cos(\pi h).
+$$
+
+Integrating the Fourier series shows that the phase angle comes from $(1-r e^{2\pi i(t-h)})(1-r e^{-2\pi it})$. Its imaginary part is $2r\sin(\pi h)[\cos(2\pi t-\pi h)-r\cos(\pi h)]$, and when it vanishes the real part is $1-r^2>0$. One shift can calibrate any one nontrivial depth. If the same $t$ cancels two different widths in $0<h<1/2$, expanding and dividing by $\cos(\pi h)$ gives $\cos(2\pi t)+\sin(2\pi t)\tan(\pi h)=r$. This forces both $\sin(2\pi t)=0$ and $\cos(2\pi t)=r$, incompatible with $0<r<1$.
+
+More generally draw a calibration endpoint $t$ from a fixed depth-independent probability measure $\mu$. To cancel the height drifts **exactly** at all six-bit tail widths $h_n=(64^n\bmod120)/64^n$, the law $\mu$ must be uniform on the circle. Indeed $\int\int_{t-h}^t g(x)\,dx\,d\mu(t)$ is real analytic in $h$ by geometric Fourier decay. The distinct positive widths $h_n$ accumulate at zero, so vanishing on them forces identically zero drift. Differentiation gives $\int g(t-h)d\mu(t)=0$. Every nonzero Fourier coefficient of $g$ is nonzero, so every nonconstant coefficient of $\mu$ vanishes. Density of trigonometric polynomials identifies the uniform law. Uniform shifting also gives a sharp-window acceptance probability of exactly $h$ at each fixed zero.
+
+Finite calibrations give a quantitative approximation. With equal weights on $L$ equally spaced phases only multiples of $L$ survive. Thus any tail of length $h$ has $|\text{drift}|\le(\log2/\pi)\,h\,r^L/(1-r^L)$, giving $(\log2/\pi)h/(2^{32}-1)$ at $L=64$. These 64 settings calibrate an external clock. Synthesis by a particular gate inventory would require a specified clock interface.
+
+<a id="mirror-arc-octant-indexed-zero-window-anisotropy"></a>
+
+**What weights do the first hundred thousand zeros actually give the observation planes?** `MODEL / ARGUED` Resolve the two table entries straddling labels in the [base-64 selector](#mirror-arc-octant-zero-clock-rational-frame-selector) by computing their indexed zeros directly with FLINT.
+
+`CERT / NUM` At 128-bit precision let $t_n=4096\{\gamma_n\log2/(2\pi)\}$. Outward enclosures give $551.99999900516<t_{25961}<551.99999900518$ and $854.99999975362<t_{80110}<854.99999975365$. The two-digit integers are therefore $551,854$, yielding labels $71,14$ modulo 120. Substituting these two entries and retaining the original table intervals elsewhere fixes all hundred thousand labels. Their multiplicities range from $743$ to $951$. [Rigorous indexed zero enclosures](https://flintlib.org/doc/acb_dirichlet/index.html#zeros-of-the-riemann-zeta-function) [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
+`MODEL / ARGUED` Assign the first eight labels to the axes $0,\ldots,7$, then order the four-point planes $n\cdot x=b$ by the integer value $n=1,\ldots,7$ of the three-bit normal and then by $b=0,1$, using the dot product modulo two. Each support occupies eight consecutive sign labels. Their internal order has no effect in the coordinate-plane experiment below. For a half-turn in $W_{ij}$ a probe $v$ gives dark probability $2p(1-p)$, with $p=v_i^2+v_j^2$.
+
+`CERT / NUM` Weighting by the actual label counts gives a minimum over the 28 coordinate planes of $59863/200000=0.299315$ at $(1,7)$ and a maximum of $12059/40000=0.301475$ at $(0,5)$. Equal weighting gives $3/10$ for every plane. These values are mean Born probabilities for a deterministic address schedule. Actual detector counts introduce sampling fluctuations. [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
+`MODEL / ARGUED` Now fix one coordinate plane but allow the same multiplicities to be reassigned to the 120 probes. Each coordinate belongs to seven four-point supports and a pair belongs to three. Exactly 24 probes score $1/2$, 64 score $3/8$, and the other 32 score zero. Sort the counts as $h_1\le\cdots\le h_{120}$ and the scores as $f_j$ in increasing order. The rearrangement inequality gives the minimum and maximum weighted probabilities over label permutations as $\sum h_{121-j}f_j/10^5$ and $\sum h_jf_j/10^5$.
+
+`CERT / NUM` The two numerical extrema are $235099/800000=0.29387375$ and $24469/80000=0.3058625$. The preceding 28 values use the prescribed calibration. These extrema quantify how much a change of calibration can alter the reading. [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
 <a id="mirror-arc-octant-native-paired-gate-address-stability"></a>
 
 **If each quaternion channel takes a legal six-bit gate, does their joint action preserve all 120 rational observation directions?** `MODEL / ARGUED` Split the [eight coordinates](#mirror-arc-octant-120-equal-window-code) by their high bit into two quaternion blocks, with low indices $0,1,2,3$ standing for $1,i,j,k$. Of the projective lines, 24 lie within a block, giving the twelve Hurwitz unit lines in each. The other 96 meet both blocks in two nonzero entries $\pm1/2$ apiece. The exclusive-or of the two low indices must be the same $d=1,2,3$ in both blocks. This is the affine-plane condition that the four three-bit addresses sum to zero bitwise. For each $d$ there are two choices of support per block and eight projective signs, giving 32 lines.
@@ -506,6 +559,345 @@ Put $H=(B+B^\mathsf{t})/2$. Since $B^{-2}=-B^2$, one has $H^2=I/2$ and $\operato
 
 Restrict now to the eight axes and the 112 rational sign lines on the fourteen affine four-point supports. Enumerate $x^\mathsf{t}Bx$ with $0,1,2,3$ indexing $1,i,j,k$, the first four coordinates forming the left block, and all eight projective sign choices on each support. The values $1/2,0,-1/2$ have multiplicities $24,72,24$, respectively. The catalogue duration ratios are therefore $4/3,2,8/3$. The two endpoint transports coincide and every catalogue input registers a time difference under this continuous arc-speed calibration. These are minimum experimental durations for the specified state-space trajectories. Physical proper time requires an independent metric.
 
+<a id="mirror-arc-octant-pell-arc-clock-resolution"></a>
+
+**How closely do the four-arc and two-arc clocks agree at a given squared-norm cost for a rational projective address?** `MODEL / ARGUED` Use the [arc-speed clock that visits every gate checkpoint](#mirror-arc-octant-signed-arc-duration-invariant). Let a nonzero primitive integer vector $w\in\mathbb Z^8$ specify the input line. Take address cost $N=w^\mathsf{t}w$ and evaluate spherical angles on $x=w/\sqrt N$. The line projector $ww^\mathsf{t}/N$ is rational. Put $K=w^\mathsf{t}Bw$ and $D=N^2-2K^2$ for $B(z,u)=(iu,z)$. The rational matrix $J=B+B^\mathsf{t}$ satisfies $J^2=2I$, and a nonzero rational vector cannot attain either irrational extreme eigenvalue. Thus $D$ is a positive integer. For $K\ge0$ the angle $\theta=\arccos(K/N)$ lies in $[\pi/4,\pi/2]$ and $\cos(2\theta)=-D/N^2$. The exact timing error is therefore
+
+$$
+\frac{T_B}{T_S}-1=\frac2\pi\arcsin\frac{D}{N^2}\ \ge\ \frac2\pi\arcsin\frac1{N^2}.
+$$
+
+For $K<0$ the ratio exceeds two, so the stated lower bound still holds. The integer update $w\mapsto(I+J)w$ attains equality at infinitely many actual address costs. Since $(I+J)(J-I)=I$, primitivity is preserved. From $J^2=2I$ the pair updates by $(N,K)\mapsto(3N+4K,2N+3K)$, preserving the Pell difference $N^2-2K^2$. Starting at coordinate vector $e_0$ gives $(1,0),(3,2),(17,12),(99,70)$ in succession, always with $D=1$. Along this family $N^2(T_B/T_S-1)\to2/\pi$. The bound on all primitive addresses gives the same lower limit over $N\to\infty$. Here $N$ measures the integer description of an input line. The recurrence selects experimental inputs, while each run uses the prescribed gate word and common arc-speed limit.
+
+<a id="mirror-arc-octant-same-arcs-phase-clock"></a>
+
+**Can two routes approach equal duration while retaining a half-turn of phase separation when time and phase are read on exactly the same arcs?** `MODEL / ARGUED` Transport phase on each actual segment of the [input-adapted shortest-arc clock](#mirror-arc-octant-signed-arc-duration-invariant). Use the complex structure $C=(B-B^\mathsf{t})/\sqrt2$ and the spherical connection $\mathcal A_y(v)=\langle Cy,v\rangle_{\mathbb R}$. For unit input $x$, each $B$ step spans angle $\theta=\arccos\langle x,Bx\rangle\in[\pi/4,3\pi/4]$. Starting one segment at $u=B^jx$, its unit tangent is $v=(Bu-u\cos\theta)/\sin\theta$. Its shortest arc is $y(s)=u\cos s+v\sin s$, $0\le s\le\theta$. The connection value along it is constant at $\langle Cu,v\rangle$. Write $B=H+C/\sqrt2$, with symmetric $H=(B+B^\mathsf{t})/2$ commuting with $C$. Then $\langle Cu,Hu\rangle=0$, so this value is exactly $1/(\sqrt2\sin\theta)$. Both $S$ segments trace arcs $u\cos s+Su\sin s$ with zero connection value because $SC=-CS$.
+
+Each route ends at $-x$. Subtracting the integrated connection phase from this common endpoint phase gives the two holonomies and the duration ratio on these arcs.
+
+$$
+\Phi_B=\exp\!\left[C\left(\pi-\frac{2\sqrt2\,\theta}{\sin\theta}\right)\right],\qquad \Phi_S=-1,\qquad \frac{T_B}{T_S}=\frac{4\theta}{\pi}.
+$$
+
+Along the [Pell addresses](#mirror-arc-octant-pell-arc-clock-resolution) with $N^2-2K^2=1$, $K\ge0$, the angle is $\theta=\pi/4+\tfrac12\arcsin(N^{-2})$. The real phase representative $\beta_B=\pi-2\sqrt2\,\theta/\sin\theta$ vanishes at $\theta=\pi/4$. The derivative of $2\sqrt2\,\theta/\sin\theta$ there is $4-\pi$. Consequently $N^2\beta_B\to-(4-\pi)/2$ while $N^2(T_B/T_S-1)\to2/\pi$. On the very trajectories used to measure time, the duration ratio tends to one and the circular separation of the two Berry phases tends to $\pi$. At $N=17$, for example, substituting $\theta=\pi/4+\arcsin(1/289)/2$ gives both readings from a single choice of paths. The experiment specifies the Hopf connection and a common angular speed.
+
+<a id="mirror-arc-octant-clock-phase-resolution-readout"></a>
+
+**Does the observer's measured deviation decay as $N^{-2}$ or $N^{-4}$?** `MODEL / ARGUED` In the [phase experiment on the timed paths](#mirror-arc-octant-same-arcs-phase-clock), put $c=(4-\pi)/2$. On Pell inputs the four-arc phase is $\beta_N=-c/N^2+o(N^{-2})$ and the two-arc holonomy is a half-turn. Suppose the two arms arrive in the same spatiotemporal mode with equal coherent amplitudes and balanced recombination. Add a calibrated phase $\delta$ at readout. The one-pass sum-port probability is $p_\delta=(1-\cos(\beta_N+\delta))/2$. At $\delta=0$ the zero-deviation reference is dark, and $N^4p_0\to c^2/4$. At $\delta=\pi/2$, $N^2(p_{\pi/2}-1/2)\to-c/2$. The phase setting changes the order of the intensity deviation on the very same paths. The quadrature reading also preserves its sign.
+
+For ideal independent preparations, use the dark reference as the null and report detection if at least one click occurs. This has zero false positives. At address $N$ the probability of detection after $n$ trials is $1-(1-p_0)^n$. For fixed detection probability $s\in(0,1)$, the minimum trial count is $\lceil\log(1-s)/\log(1-p_0)\rceil$. Dividing by $N^4$ gives the limit $4\log(1/(1-s))/c^2$. If the interface supports [coherent repetition within the same mode](#mirror-arc-octant-phase-reset-depth-pell), choose an odd $m$ nearest to $\pi/|\beta_N|$. Then $m\sim\pi N^2/c$ and $m\beta_N\to-\pi$. The zero-deviation reference still produces a dark port at odd depth, while the alternative input has sum-port probability tending to one. The two resource counts are fresh independent preparations and route repetitions within one coherent preparation. Detector dark counts, loss of coherence and uncompensated wave-packet delays would each require a specified model.
+
+<a id="mirror-arc-octant-shortest-arc-transcendental-phase-match"></a>
+
+**At which shortest-arc input do the two Berry transports agree exactly, and can algebraic coordinates prepare it?** `MODEL / ARGUED` For the [joint time and transport readouts on the actual arcs](#mirror-arc-octant-same-arcs-phase-clock), the phases agree precisely when $2\sqrt2\,\theta/\sin\theta$ is an integer multiple of $2\pi$. Its endpoint values on $[\pi/4,3\pi/4]$ are $\pi$ and $3\pi$. It increases strictly because $\sin\theta-\theta\cos\theta$ starts at zero and has derivative $\theta\sin\theta>0$ throughout the relevant positive angles. Thus there is one phase-matching angle $\theta_0$, satisfying $\sin\theta_0=\sqrt2\,\theta_0/\pi$. Real inputs realize the full Rayleigh quotient interval of $H=(B+B^\mathsf{t})/2$, hence realize this angle. Bisection gives $\theta_0\approx2.01031143$ and $\cos\theta_0\approx-0.42550071$, with duration ratio approximately $2.55960801$.
+
+Write $a=\theta_0/\pi$. If $a$ were algebraic, $\sin(\pi a)=\sqrt2 a$ and $\cos(\pi a)$ would both be algebraic, making $e^{i\pi a}$ algebraic. The Gelfond–Schneider theorem for $(-1)^a$, using the logarithm $i\pi$, would force $a$ to be rational. Then $e^{2\pi i a}$ would be a root of unity and $2\cos(2\pi a)=2-8a^2$ would be a rational algebraic integer, hence one of $-2,-1,0,1,2$. This would give $a^2$ in $\{1/2,3/8,1/4,1/8,0\}$. The only rational candidate in $1/4\le a\le3/4$ is $a=1/2$, which fails $\sin(\pi a)=\sqrt2 a$. Thus $a$ is transcendental. If $\cos\theta_0$ were algebraic, so would be $\sin\theta_0$ and hence $a=\sin\theta_0/\sqrt2$, again impossible. [Independent formalization of the Gelfond–Schneider theorem](https://arxiv.org/abs/2603.24823)
+
+For every nonzero vector $w$ with real algebraic coordinates the quotient $w^\mathsf{t}Bw/(w^\mathsf{t}w)$ is algebraic, so such a preparation cannot hit the exact phase-matching slice. Dense rational addresses can approach it. The gates, shortest-arc rule and Hopf connection define this angle. Identifying it with any self-referential attention parameter in the book would require a further equation.
+
+<a id="mirror-arc-octant-phase-reset-depth-pell"></a>
+
+**How do small timing differences and parallel transport accumulate when the output at level three becomes the next level-zero input?** `MODEL / ARGUED` Consider a throat interface that preserves the input ray, phase reference and angular speed $\omega$ at each normalization. Use the [paired time and phase readouts on the same arcs](#mirror-arc-octant-same-arcs-phase-clock). One arm repeats the four-step route $m$ times and the other repeats the two-step route $m$ times. The endpoint $-x$ starts the next pass on the same ray, and the common sign change preserves the connection. Durations therefore add within each arm and the holonomy factors multiply. For Pell address cost $N$, put $\beta_N=\pi-2\sqrt2\,\theta_N/\sin\theta_N$, where $\theta_N=\pi/4+\arcsin(N^{-2})/2$. The absolute time difference and the relative phase factor of the two arms are exactly
+
+$$
+\Delta T_m=\frac{2m}{\omega}\arcsin(N^{-2}),\qquad Z_m=(-1)^m e^{Cm\beta_N}.
+$$
+
+If $N\to\infty$ with $m/N^2\to\lambda<\infty$, then $\Delta T_m\to2\lambda/\omega$. On a subsequence of fixed parity, $Z_m$ tends to $(-1)^m\exp[-C(4-\pi)\lambda/2]$. In particular when $m=o(N^2)$ the absolute clock difference vanishes, yet odd concatenations retain a half-turn while even concatenations approach zero relative phase. For depths of order $N^2$, vanishing single-pass clock errors accumulate to a finite time difference.
+
+The time difference $\Delta T_m$ measures traversal of the arcs before any additional compensation. Reading a coherent port also requires a clock-aligned balanced recombiner that matches the spatiotemporal arrival modes. For example, coherently buffer the faster arm and calibrate out the phase introduced by that compensation so the relative factor at the coupler is $Z_m$. With equal amplitudes and calibrated input and output phases, the sum-port probability is $(1+\operatorname{Re}Z_m)/2$. Under the same balanced readout, if a reset leaves persistent orthogonal records distinguishing the arms, ignoring those records removes the cross term and gives sum-port probability $1/2$. These predictions require explicit interface conventions for phase preservation or distinguishable records. The identification of the level-three output address with the next level-zero input leaves that convention to be specified.
+
+<a id="mirror-arc-octant-paired-zero-throat-phase-port"></a>
+
+**Can a nonnegative readout of paired zeros distinguish the geometric phase accumulated across throat resets?** `MODEL / ARGUED` For the [two arc routes repeated $m$ times](#mirror-arc-octant-phase-reset-depth-pell), let $Z_m=(-1)^m e^{im\beta_N}$ denote their relative phase, writing $i$ for the action of $C$ in the chosen complex coordinates. Add a frequency reference of base $X>1$ to one arm. For the conjugate pair $\tfrac12\pm i\gamma$ apply phase shifts $\pm\gamma\log X$. Average the sum-port probabilities from the two balanced coherent recombinations to obtain
+
+$$
+P_{m,N,X}(\gamma)=\frac{|1+Z_m X^{i\gamma}|^2+|1+Z_m X^{-i\gamma}|^2}{8}
+=\frac12+\frac{\operatorname{Re} Z_m}{2}\cos(\gamma\log X).
+$$
+
+The squared amplitudes give $0\le P\le1$ directly. Pairing retains the real part of the route phase as the only coefficient. Count positive ordinates with multiplicity. By the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the [fixed-frequency Landau formula](#mirror-arc-octant-pell-prime-landau-readout), at $X=2$ the probability averaged by zero count tends to $1/2$.  For each fixed $X>1$, define $\Lambda(X)=\log p$ if $X=p^k$ for a prime $p$ and positive integer $k$, and set it to zero otherwise. The fixed-base Landau formula gives $\sum_{0<\gamma\le Y}X^\rho=-Y\Lambda(X)/(2\pi)+O_X(\log Y)$. The classical critical-line theorem gives $X^\rho=\sqrt X\,X^{i\gamma}$. Taking the real part and substituting the port probability yields
+
+$$
+\frac{1}{Y}\sum_{0<\gamma\le Y}(P_{m,N,X}(\gamma)-1/2)
+=-\frac{\Lambda(X)}{4\pi\sqrt X}\operatorname{Re}Z_m+O_X(\log Y/Y).
+$$
+
+At finite height and for all $m,N$, the multiplier $\operatorname{Re}Z_m/2$ factors out of the sum and has absolute value at most $1/2$. For each fixed base the error is therefore uniform in the address and the repetition depth. As $Y,N\to\infty$ with $m/N^2\to\lambda<\infty$ along a subsequence of fixed parity, the real part in the leading term tends to $(-1)^m\cos((4-\pi)\lambda/2)$. Using the Pell base $X=3+2\sqrt2$ instead gives zero height drift, since this fixed base is not an integer prime power. The two squared amplitudes guarantee positivity while the centered drift can change sign or vanish as the prime-power reference and route phase vary. The frequency reference and balanced recombination are additional readout choices.
+
+<a id="mirror-arc-octant-thue-morse-landau-clock-drift"></a>
+
+At the paired-zero port the signal changes sign when the readout polarity reverses. A switching schedule can use that sign change to separate the prime signal from a drifting detector background.
+
+**How well can a six-bit observation address distinguish a Landau prime signal from drift in the detector?** `MODEL / ARGUED` For the [paired-zero port](#mirror-arc-octant-paired-zero-throat-phase-port), fix the arm phase $Z$ and base $X>1$. The ideal centered signal is $a_\gamma=(\operatorname{Re}Z/2)\cos(\gamma\log X)$. Repeat the preparation at the same ordinate $\gamma$. For $0\le j<2^r$ let $s_j=(-1)^{s_2(j)}$, using the binary digit sum of the address. Apply this sign with calibrated reference settings of zero or $\pi$. Write the $j$th expected detector reading as $q_{\gamma,j}=b_\gamma(jh)+s_j a_\gamma$ with time $h>0$ between readings. The additive background may vary with the zero and is independent of the reference sign within each frame. A six-bit address specifies the external readout order at $r=6$.
+
+Multiply each reading by $s_j$ and average the frame. The signal survives with unit coefficient. The background contribution is $2^{-r}\prod_{k=0}^{r-1}(I-T_{2^kh})b_\gamma(0)$ where $T_d b(u)=b(u+d)$. Each difference lowers polynomial degree by one, so every background of degree below $r$ cancels. If $|\partial_u^r b_\gamma|\le M_r$ throughout the frame, iterated integration of the differences gives the sharp bound
+
+$$
+|\widehat a_\gamma-a_\gamma|\le M_r h^r\,2^{r(r-1)/2-r}.
+$$
+
+The additive background $M_r u^r/r!$ attains equality in this model. Sixty-four readings cancel all polynomial drifts up to degree five, leaving a residual of at most $512M_6h^6$. The corresponding four-reading bound is $M_2h^2/2$. These statements concern expectation values. Photon counting noise adds a separate error.
+
+Let $N(Y)$ count positive ordinates through height $Y$ with multiplicity. Summing the recovered signals and dividing by height multiplies the per-frame instrumental bound by $N(Y)/Y$. Since $N(Y)/Y\sim(\log Y)/(2\pi)$, for fixed $r$ and a uniform derivative bound the condition $M_r h^r\log Y\to0$ preserves the fixed-base Landau limit. The same-sign extremizing polynomial at every frame makes this a worst-case necessary condition for vanishing bias in the stated error class. The address labels specify the phase switching schedule. Implementation with a given rotor inventory requires a gate-to-instrument interface.
+
+At a fixed height $Y$ the calibration can be tested directly. Calibrate $Z$ and the bound $M_6$ independently, and evaluate $S_Y=(\operatorname{Re}Z/2Y)\sum_{0<\gamma\le Y}\cos(\gamma\log X)$ from enclosed ordinates. Compare the signal-run measurement with the interval for its own $S_Y$. Extend both ends of that interval by $512M_6h^6N(Y)/Y$. A confidence interval from independent repeated preparations disjoint from the extended interval challenges the calibrated additive-drift model at the stated coverage. Include uncertainty from estimating $Z$ or $M_6$ in the joint coverage. The asymptotic Landau limit has a separate finite-height truncation error. A setting-synchronous offset $c s_j$ survives demodulation as $c$ and cannot be separated from the desired signal using that frame alone. In a separate blank, independently null the ideal paired-port contrast, for example by setting $\operatorname{Re}Z=0$. Preserve the same physical $0/\pi$ phase switches, digit-sum sequence, cadence, detector readout and demodulation as in the signal experiment. Compare a confidence interval for the repeated blank measurements with a zero-centered reference range including the blank-specific drift and calibration allowances. Disjoint intervals challenge the blank model at the reported coverage. If the allowances are estimated, use joint coverage for the measurements and the allowances. Inferring a switch-induced offset in the signal run from the blank also requires independent evidence that the instrumental coupling transfers between the runs.
+
+<a id="mirror-arc-octant-gray-three-tap-phase-readout"></a>
+
+**How many address bits must a phase switch read to cancel fifth-degree drift while only one address bit changes per visit?** `MODEL / ARGUED` At times $j=0,\ldots,63$ visit the reflected Gray code $g(j)=j\mathbin{\mathrm{xor}}\lfloor j/2\rfloor$. Consecutive addresses differ in one bit, and the final address $100000_2$ is one bit from the start. Number bits from zero at the least significant end. A parity mask $w$ on the address wires applies sign $(-1)^{w\cdot g(j)}$ with dot product modulo two. Its mask on the binary digits of the time index is $v_i=w_i\mathbin{\mathrm{xor}}w_{i-1}$ with $w_{-1}=0$. The demodulation coefficients have generating polynomial
+
+$$
+\sum_{j=0}^{63}(-1)^{w\cdot g(j)}z^j=\prod_{i=0}^{5}(1+(-1)^{v_i}z^{2^i}).
+$$
+
+The order of its zero at $z=1$ is exactly the number $k$ of ones in $v$. Since $(z\partial_z)^n z^j=j^n z^j$, precisely the time moments of orders zero through $k-1$ vanish before the first nonzero moment. Inverting the relation bit by bit, the unique parity mask producing $k=6$ is $w=010101_2=21$. Taking the parity of Gray bits $0,2,4$ reproduces the [sixth-order cancellation from the digit sum of the time index](#mirror-arc-octant-thue-morse-landau-clock-drift). Taking all six Gray bits gives $v=000001_2$ and merely alternates signs at consecutive ticks.
+
+Three address bits are also minimal among all memoryless Boolean readouts. If only two wires are read, canceling the constant background requires two positive and two negative entries in the four-row truth table since the Gray code visits every address. The six such sign tables are exactly the nonempty subset parities and their negatives. Their masks $w$ have at most two ones, so $v$ has at most four. None gives a sixth-order zero. This minimum assumes equally spaced visits, equal-weight demodulation and a switch determined by the currently tapped Gray bits. An instrument with its own clock memory has a different input cost.
+
+<a id="mirror-arc-octant-randomized-polarity-prime-clock"></a>
+
+**Can the height-normalized readout reject residual drift while the time between pulses stays fixed?** `MODEL / ARGUED` Extend the [digit-sum phase schedule](#mirror-arc-octant-thue-morse-landau-clock-drift). Index the positive ordinates up to $Y$ by occurrence $\gamma_i$, $1\le i\le N(Y)$, counting multiplicity. Two occurrences at the same ordinate receive separate frames. Draw a sign $\epsilon_i$ for frame $i$, send $\epsilon_i s_j$ and demodulate with the same signs. Put $e_i=2^{-r}\sum_j s_j b_i(jh)$ with $|e_i|\le B$. The conditional mean port reading after demodulation is $a_i+\epsilon_i e_i$. For fixed baselines use independent identically distributed fair signs. For baselines that depend on past records, include both the past records and the current residual $e_i$ in the pre-draw information $\mathcal F_{i-1}$ and require $\Pr(\epsilon_i=1\mid\mathcal F_{i-1})=\Pr(\epsilon_i=-1\mid\mathcal F_{i-1})=1/2$.
+
+For every real $\lambda$, each frame satisfies $\mathbb E[\exp(\lambda\epsilon_i e_i)\mid\mathcal F_{i-1}]=\cosh(\lambda e_i)\le\exp(\lambda^2B^2/2)$. Iterating conditional expectations bounds the moment generating function of the sum by $\exp(N(Y)\lambda^2B^2/2)$. Applying the exponential bound on both tails and optimizing $\lambda$ gives, for $0<\delta<1$, with probability at least $1-\delta$,
+
+$$
+\left|\frac1Y\sum_{i=1}^{N(Y)}\epsilon_i e_i\right|
+\le\frac{B}{Y}\sqrt{2N(Y)\log(2/\delta)}.
+$$
+
+Each frame contributes zero conditional mean and cross-frame second moments vanish. The root-mean-square error is at most $B\sqrt{N(Y)}/Y$, tending to zero for fixed $B$. The deterministic 64-pulse schedule can first reduce smooth drift to $B=512M_6h^6$. At $Y=\gamma_{100000}\approx74920.827498994$ the sum includes the first $100000$ positive ordinates. At confidence at least $95\%$ the bound is approximately $0.011465B$. This error comes from random reference signs. Finite photon counts introduce a further sampling error. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+A baseline that responds directly to the current sign can take the form $b_i(jh)=\epsilon_i s_j b_*$ on an otherwise blank channel, with $0<|b_*|\le B$. Then $e_i=\epsilon_i b_*$ satisfies the same residual bound, but the demodulated error equals $b_*$ in every frame. Its accumulated height-normalized bias is exactly $b_*N(Y)/Y$. A blank reference channel with matched switching can test for this response. Independent sign draws are a separate instrument resource.
+
+<a id="mirror-arc-octant-finite-photon-prime-sign"></a>
+
+**With finitely many counts at the first hundred thousand positive zeros, how much background and counting noise are compatible with distinguishing one throat traversal from two?** `MODEL / ARGUED` Let $r\ge1$ and $K\ge1$ be integers, and set $L=2^r$ in the [readout with a fresh random polarity at each zero](#mirror-arc-octant-randomized-polarity-prime-clock). At position $j$ take $K$ conditionally independent Bernoulli readings with probability $1/2+b_{\gamma j}+\epsilon_\gamma s_j a_\gamma$. Assume these are valid probabilities for either sign and that, conditional on the frame settings and past, all $LK$ trials in the frame are independent. Choose the full baseline array before revealing the current fair sign. Its demodulated coefficient $e_\gamma=L^{-1}\sum_j s_j b_{\gamma j}$ satisfies $|e_\gamma|\le B$. Substitute the mean observed click at each setting for its expectation to form $\widehat a_\gamma$. The offset $1/2$ cancels because $\sum_js_j=0$.
+
+Given the current coin and the previous record, the $LK$ signed bounded observations each enter with weight $1/(LK)$. Hoeffding's moment generating function bound gives variance proxy $1/(4LK)$ for the centered counting error. Averaging over the fair coin then adds at most $B^2$ from $\epsilon_\gamma e_\gamma$. Iterating the conditional bounds gives, at confidence at least $1-\delta$ for $0<\delta<1$,
+
+$$
+\left|\frac1Y\sum_{0<\gamma\le Y}(\widehat a_\gamma-a_\gamma)\right|
+\le\frac{\sqrt{2N(Y)\log(2/\delta)}}{Y}\sqrt{B^2+\frac1{4LK}}.
+$$
+
+At Pell address cost $17$, attenuate the coherent contrast of the prime reference $X=2$ by a calibrated factor $1/2$, giving $a_\gamma=\operatorname{Re}Z_m\cos(\gamma\log2)/4$. Allow $|b_{\gamma j}|\le1/8$, so $B=1/8$ suffices. Use the first $100000$ positive ordinates in Odlyzko's table, with input radius $3\cdot10^{-9}$ on each entry and the last ordinate in the denominator. Interval arithmetic encloses the ideal one-pass and two-pass height readings in $[0.019493124,0.019493126]$ and $[-0.019493061,-0.019493059]$, respectively. Taking $L=64$, $K=1$ and assigning failure probability $0.025$ to each of the two measurements gives radii below $0.001747$. Thus both measurements have the indicated opposite signs with probability at least $95\%$ under the stated instrument model, using $6{,}400{,}000$ preparations per route. The intervals use the tabulated zeros. The confidence calculation concerns a hypothetical detector. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+<a id="mirror-arc-octant-gaussian-mode-visibility"></a>
+
+**How much geometric phase survives an uncompensated arrival delay when the two arms have finite pulse width?** `MODEL / ARGUED` Use the [arc traversal delay and Hopf phase under throat concatenation](#mirror-arc-octant-phase-reset-depth-pell). Specify an ideal detector model with the same real Gaussian envelope on both arms. The normalized amplitude is $f(u)=(2\pi\sigma^2)^{-1/4}e^{-u^2/(4\sigma^2)}$, with intensity standard deviation $\sigma>0$ in time. Any carrier phase in addition to the geometric phase has been calibrated out. The arms enter a balanced recombiner with equal amplitudes and the detector integrates over all arrival times. Completing the square gives the overlap of the two envelopes displaced by $d$ as $V(d)=e^{-d^2/(8\sigma^2)}$. After $m$ passes the sum-port probability is exactly
+
+$$
+p_m=\tfrac12\left[1+(-1)^m e^{-\Delta T_m^2/(8\sigma^2)}\cos(m\beta_N)\right].
+$$
+
+For Pell inputs write $c=(4-\pi)/2$. The two known limits are $N^2\beta_N\to-c$ and $N^2\Delta T_1\to2/\omega$. On one pass, $N^4p_1\to c^2/4+1/(4\omega^2\sigma^2)$. Thus geometric phase and arrival mismatch enter the same order of the weak dark-port signal at one fixed pulse width. With two known widths and otherwise identical preparations, the intercept and slope are separately identifiable from the linear dependence on $\sigma^{-2}$.
+
+At odd depths with $m/N^2\to\lambda$, the limiting sum-port probability is $[1-e^{-\lambda^2/(2\omega^2\sigma^2)}\cos(c\lambda)]/2$. This limiting probability is maximal at the unique solution in $\pi/(2c)<\lambda<\pi/c$ of $\tan(c\lambda)=-\lambda/(c\omega^2\sigma^2)$. The tangent increases strictly there while the right-hand side decreases. In the second half of the first negative cosine lobe both the envelope and the absolute cosine decrease, and subsequent negative lobes have smaller envelopes at the same phase. The pulse model and angular speed together determine the optimal depth.
+
+<a id="mirror-arc-octant-three-probabilities-route-identification"></a>
+
+**Can three port probabilities distinguish arrival mismatch, phase and a path record?** `MODEL / ARGUED` Compare the arms using the [Gaussian arrival modes](#mirror-arc-octant-gaussian-mode-visibility). Let $0<h\le1$ be the modulus of the overlap of the unread path records, with its phase and that of the coherent reference calibrated. Use two known intensity widths $0<\sigma_1<\sigma_2$ and hold the record overlap and delay $d$ fixed across these preparations. Absorb the known depth parity in the reference phase, and write $\beta$ for the route phase. At reference offset $\delta$, form contrast $D=2p-1$ from the exact sum-port probability $p$. Then $D_j(\delta)=A_j\cos(\beta+\delta)$ with $A_j=h\exp[-d^2/(8\sigma_j^2)]$.
+
+First measure $D_1(0)$ and $D_1(-\pi/2)$. They give the complex number $z_1=D_1(0)+iD_1(-\pi/2)=A_1e^{i\beta}$, identifying $\beta$ modulo $2\pi$ and $A_1=|z_1|$. At the second width select $\delta=-\arg z_1$ from the first measurements. The third reading equals $A_2$. The inversion is therefore
+
+$$
+d^2=\frac{8\log(A_2/A_1)}{\sigma_1^{-2}-\sigma_2^{-2}},\qquad h=A_1\exp[d^2/(8\sigma_1^2)].
+$$
+
+These are probabilities at three settings. Estimating each probability takes repeated preparations. For this three-parameter model, two **fixed** probability settings cannot give a continuous injective encoding of $(\beta,|d|,h)$ on a parameter open set. Use a local angle coordinate and append a zero coordinate to the two readings. If this continuous map were injective on a three-dimensional open set, invariance of domain would make its image open in three dimensions, contradicting containment in a plane. Visibility at every width depends only on $d^2$. Resolving the sign of the delay requires an additional arrival-order reference. At $h=0$ every setting gives zero contrast and the route phase is unidentifiable from these readings.
+
+<a id="mirror-arc-octant-temporal-mode-uncertainty-dark-port"></a>
+
+**At fixed pulse duration, which waveform minimizes the leading dark-port counts caused by arrival delay?** `MODEL / ARGUED` Retain the angular speed $\omega$, balanced detection and full time integration of the [finite-width pulse experiment](#mirror-arc-octant-gaussian-mode-visibility). Prepare the same normalized envelope $f\in H^1(\mathbb R)$ on both arms. Its intensity has temporal variance $0<\sigma^2<\infty$. Use the unitary Fourier transform with kernel $e^{-iku}$, measuring frequency in radians per unit time. Calibrate out the mean frequency $\mu$ of the spectral density $|\widehat f(k)|^2$ and write $v=\int(k-\mu)^2|\widehat f(k)|^2\,dk$ for its variance. With relative arrival delay $d$ the calibrated overlap is
+
+$$
+V(d)=\int e^{-i(k-\mu)d}|\widehat f(k)|^2\,dk=1-vd^2/2+o(d^2).
+$$
+
+The finite second spectral moment allows two derivatives of this characteristic function. For Pell address $N$, let $c=(4-\pi)/2$. Then $N^2\beta_N\to-c$ and $N^2d\to2/\omega$. Substitution into the one-pass sum-port probability $p_1=(1-\operatorname{Re}(e^{i\beta_N}V(d)))/2$ gives
+
+$$
+\lim_{N\to\infty}N^4p_1=\frac{c^2}{4}+\frac{v}{\omega^2}
+\ \ge\ \frac{c^2}{4}+\frac{1}{4\omega^2\sigma^2}.
+$$
+
+To check sharpness, center the pulse in time and remove the carrier, calling the resulting envelope $g$. Plancherel gives $\|g'\|^2=v$, and integration by parts gives $2\operatorname{Re}\langle g',ug\rangle=-1$, using smooth cutoffs before passing to the limit. Hence for every real $a$ one has $0\le\|g'+aug\|^2=v-a+a^2\sigma^2$. Taking $a=1/(2\sigma^2)$ proves the lower bound. Equality requires $g'+ug/(2\sigma^2)=0$. The normalized solutions are unchirped Gaussian envelopes up to overall phase, time translation and the calibrated carrier. Fixing the pulse width therefore gives a sharp lower limit shared by all these preparations.
+
+<a id="mirror-arc-octant-delay-resolution-record-visibility"></a>
+
+**With finitely many detections, how does a residual path record change the smallest distinguishable arrival delay?** `MODEL / ARGUED` Use the [two-width Gaussian observation model](#mirror-arc-octant-three-probabilities-route-identification) with calibrated route phase. Each independent preparation gives one Bernoulli port reading. Allow the reference phase and width to depend on previous results, with every available width bounded below by a fixed $\sigma_{\min}>0$. First take an unknown record visibility $h$ in a known compact interval $[h_0,h_1]\subset(0,1)$, fixed across settings. Compare delay $d$ with zero delay at the same $h$. At any setting the probability difference is at most $h_1d^2/(16\sigma_{\min}^2)$ since $1-e^{-x}\le x$. Both probabilities lie between $(1-h_1)/2$ and $(1+h_1)/2$. The Bernoulli relative entropy bound $D(p\Vert q)\le(p-q)^2/[q(1-q)]$ and the chain rule for conditional relative entropy bound the total divergence after $n$ readings by $O(nd^4)$, including adaptive settings. If $nd^4\to0$, Pinsker's inequality makes the total variation distance tend to zero, precluding a fixed advantage in distinguishing the hypotheses.
+
+Take two distinct fixed widths and calibrated in-phase readings with half the samples at each width. The two expected probabilities coincide at zero delay. As $d\to0$, the magnitude of their difference is $h|\sigma_1^{-2}-\sigma_2^{-2}|d^2/16+O(d^4)$. The standard deviation of the difference of sample means is $O(n^{-1/2})$. For a specified alternative delay with $nd^4\to\infty$, a threshold chosen from $h_0$ therefore makes both error probabilities tend to zero. The local detection scale is $n^{-1/4}$ even with unknown fixed visibility in the stated interval.
+
+A different calibrated preparation at $h=1$ permits an exactly dark port at zero delay. Its probability is $p_d=(1-e^{-d^2/(8\sigma^2)})/2\sim d^2/(16\sigma^2)$, and the probability of at least one click is $1-(1-p_d)^n$. A fixed detection probability now takes $n$ of order $d^{-2}$. These exponents assume fixed width constraints, independent preparations, ideal detection and a known phase. They quantify the sensitivity of the observed probability to a small delay.
+
+<a id="mirror-arc-octant-zero-sign-memory-route-test"></a>
+
+**How much route information survives when the observer reduces the zero record to one bit?** `MODEL / ARGUED` Draw a positive ordinate $\gamma$ uniformly from the entries through height $Y$, counting multiplicity, and put $x_\gamma=\cos(\gamma\log2)$. Apply calibrated half contrast at the [paired-zero port for two concatenation depths](#mirror-arc-octant-paired-zero-throat-phase-port). The conditional probability of a single click is $\Pr(D=1\mid\gamma,m)=1/2+u_m x_\gamma$, with $u_m=\operatorname{Re}Z_m/4$ and equal priors on $m=1,2$. Bars denote arithmetic means over the finite table. If only the click is stored, the total variation distance of the Bernoulli laws is $|u_1-u_2||\overline{x}|$. If the entire ordinate and the click are stored, the distance is $|u_1-u_2|\overline{|x|}$. The corresponding optimal equal-prior success probabilities are $(1+\mathrm{TV})/2$.
+
+To achieve the latter one-shot success, the observer need only determine the sign of $x_\gamma$ when reading the ordinate. Flip the click bit when $x_\gamma<0$ and store the resulting bit alone. Its marginal click probability on route $m$ is exactly $1/2+u_m\overline{|x|}$. This one-bit record attains the optimal single-observation success available with full labels. The likelihood for multiple observations also uses the magnitudes $|x_\gamma|$.
+
+Hold the address fixed so $u_1,u_2$ are independent of $Y$. The frozen classical RH and the fixed-base Landau formula give $\overline{x}\sim-\log2/(\sqrt2\log Y)$, and count-normalized equidistribution gives $\overline{|x|}\to2/\pi$. For $u_1\ne u_2$ the success probability without the label tends to $1/2$, while the flipped bit gives limit $1/2+|u_1-u_2|/\pi$. At Pell address $N=17$ and the first hundred thousand positive ordinates, take $\theta=\pi/4+\arcsin(1/289)/2$, $\beta=\pi-2\sqrt2\,\theta/\sin\theta$ and $u_m=(-1)^m\cos(m\beta)/4$. Giving each table entry radius $3\cdot10^{-9}$, interval arithmetic encloses the two success probabilities in $[0.514604385,0.514604388]$ and $[0.655138142,0.655138145]$, and certifies every cosine sign. These are optimal success probabilities in the specified readout model. Physical discrimination requires calibrated frequency and port references. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+<a id="mirror-arc-octant-all-prior-likelihood-register"></a>
+
+One bit records the optimal decision for equal prior weights. If the observer chooses the prior after reading the detector, the register must preserve the likelihood ratios that determine the new decision threshold.
+
+**How many bits of one observation at the first hundred thousand zeros must be retained if the route prior is specified only after the record is sealed?** `MODEL / ARGUED` Use the same physical observation as in the [one-shot equal-prior test](#mirror-arc-octant-zero-sign-memory-route-test) and change the decision task. Put $z=(2D-1)\cos(\gamma\log 2)$. The single-observation likelihood ratio is $L(z)=(1+2u_2z)/(1+2u_1z)$, where $u_2>u_1$ and $|u_m|\le1/4$. Its derivative is $2(u_2-u_1)/(1+2u_1z)^2>0$. For any positive prior weights $\pi_1,\pi_2$ and zero-one loss, the full-record decision compares $L(z)$ with $\pi_1/\pi_2$.
+
+If two distinct $z$ values give the same stored symbol, choose prior odds strictly between their likelihood ratios. Both outcomes have positive probability under both routes and their optimal full-data decisions are opposite, so merging them incurs strictly positive Bayes loss. Even a randomized encoder must have disjoint output supports for the two values, since a shared output gives the same contradiction. Conversely the rank of $z$ suffices for every subsequent prior threshold. The minimum alphabet size is exactly the number of distinct $z$ values. Only the sealed record is accessible afterwards. A prior specified at acquisition permits storing just its decision.
+
+`CERT / NUM` Give every entry in Odlyzko's table radius $3\cdot10^{-9}$ and compute $|\cos(\gamma_j\log2)|$ in 128-bit Arb arithmetic. Every resulting interval is strictly positive. Sort by lower endpoint and sweep, comparing each new lower endpoint with all upper endpoints still active. This gives $30$ overlapping pairs involving $60$ indices. For just those $60$ one-based indices, refine each ordinate with FLINT's `acb.zeta_zero(j).imag`, check that its enclosure intersects the original ordinate interval, recompute the absolute cosines, and repeat the sweep. All $100000$ absolute-value intervals are then pairwise disjoint. Either click outcome is possible, giving $200000$ signed likelihood levels and the sharp fixed-length storage requirement $\lceil\log_2 200000\rceil=18$ bits. Lossless decision storage here means attaining the full observation's optimal success for every prior specified after acquisition. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1) · [FLINT indexed zeros](https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html#acb_dirichlet_zeta_zero)
+
+<a id="mirror-arc-octant-six-bit-all-prior-risk-bound"></a>
+
+**If only a six-bit gate address is stored, how much route discrimination can be lost when the prior is chosen afterwards?** `MODEL / ARGUED` Use the [single observation with all likelihood thresholds available](#mirror-arc-octant-all-prior-likelihood-register). Put the uniform reference distribution $Q$ on the $200000$ signed observations $z$. Route $m$ then has density $1+2u_mz$ with respect to $Q$. When the prior is supplied, the difference between the weighted densities is $w(z)=\pi_2-\pi_1+bz$, where $b=2(\pi_2u_2-\pi_1u_1)$ and $|b|\le1/2$. Encode $z$ by a contiguous interval. The loss in optimal success from storing its interval index is
+
+$$
+\tfrac12\sum_I Q(I)\big(\mathbb E_I|w|-|\mathbb E_I w|\big).
+$$
+
+Omit empty intervals. The affine function $w$ takes strictly opposite signs within at most one interval. If its width is $d$ and its conditional mean observation is $\mu=\mathbb E_I z$, the triangle inequality bounds the expression in parentheses by $|b|\mathbb E_I|z-\mu|$. Interval support gives $\operatorname{Var}_I(z)\le d^2/4$, hence $\mathbb E_I|z-\mu|\le d/2$. The total loss is therefore at most $|b|Q(I)d/4$ for that interval.
+
+Take $K=32$. Divide $[-1,1]$ into $K$ equal intervals. Also group the $200000$ sorted readings into consecutive blocks of $6250$ and choose one boundary between each pair of blocks. The union of these two sets of cuts produces at most $2K-1=63$ bins, each of width at most $2/K$ and reference mass at most $1/K$. Store just its index in six bits, then apply the chosen prior to the aggregate probability of the bin under each route. The loss relative to a full record is at most $1/(4K^2)=1/4096$ for every prior, about $0.02442$ percentage points. This is a guaranteed bound. The bin formula gives the actual loss. The same physical observation thus has different storage requirements for a fixed equal prior, for exact decisions at every prior, and for decisions at this specified tolerance.
+
+<a id="mirror-arc-octant-worst-prior-bin-calibration"></a>
+
+**At which prior does six-bit storage lose the most route information?** `MODEL / ARGUED` For the [six-bit record partitioned by both width and mass](#mirror-arc-octant-six-bit-all-prior-risk-bound), set $\Delta=u_2-u_1>0$ and $s=u_1+u_2$. When the decision threshold is $t\in[-1,1]$, one has $\pi_2=(1+2u_1t)/(2+2st)$ and the weighted density difference is $\Delta(z-t)/(1+st)$. Let $I$ contain the threshold and let $\mu$ denote its conditional mean under $Q$. For $t\le\mu$, the compression loss is $\Delta Q(I)\mathbb E_I[(t-z)_+]/(1+st)$. For $t\ge\mu$ replace the positive part by $(z-t)_+$. Every nonzero summand increases with $t$ in the first case and decreases in the second because the derivative has sign determined by the positive factor $1+sz$. The worst threshold for a bin is therefore attained at its conditional mean. The exact supremum of the loss over all priors is
+
+$$
+\max_{I:Q(I)>0}\frac{\Delta\,Q(I)}{2(1+s\mu_I)}\,\mathbb E_I|z-\mu_I|.
+$$
+
+Thresholds outside the observed range cost nothing. The formula applies to any fixed partition into contiguous intervals, giving a direct check for a specified encoder.
+
+`CERT / NUM` Use the same $200000$ signed levels with interval ordering certified after indexed-zero refinement. For zero-based rank $i$, group a point by $(\lfloor i/6250\rfloor,\lfloor16(z+1)\rfloor)$, clamping the second index to $0,\ldots,31$ at the endpoints. In 128-bit Arb arithmetic every point has a unique second index. There are $62$ nonempty groups. Compute each mean, sum the absolute deviations and enclose the displayed expression in its bin. Taking the maxima of the lower and upper endpoints separately encloses the worst success loss in $[0.00010600266,0.00010600271]$, approximately $0.01060027$ percentage points. This measures the cost of the specified six-bit encoder relative to full labels on the same detector.
+
+<a id="mirror-arc-octant-minimax-sixty-four-contiguous-gates"></a>
+
+**How small can the worst-prior loss be when the observer can move all 64 gate boundaries?** `MODEL / ARGUED` In the [single-read, two-route experiment](#mirror-arc-octant-worst-prior-bin-calibration), sort the $n=200000$ signed readings of equal reference weight. Before acquisition, assign at most 64 contiguous rank intervals to six-bit addresses. The prior can be specified after acquisition. At a fixed prior, the success probability lost in one interval $I$ equals
+
+$$
+\min\left\{\frac1n\sum_{i\in I}(w_i)_+,\frac1n\sum_{i\in I}(-w_i)_+\right\},
+\qquad w_i=\pi_2(1+2u_2z_i)-\pi_1(1+2u_1z_i).
+$$
+
+Both sums are nondecreasing when the interval grows. The worst-prior cost $C(I)$ therefore respects inclusion. A single prior has only one sign threshold, so the worst loss of a partition is the largest $C(I)$ of its cells. Given a tolerance $\varepsilon$, start at the first uncovered rank and take the longest prefix with $C(I)\le\varepsilon$. Repeat until all ranks are covered. After each step this procedure has reached at least as far as any feasible partition using the same number of intervals. Inductively, any suffix of the competitor's next cell left to cover remains feasible. This gives both an encoder and a test for an insufficient address count.
+
+`CERT / NUM` Use the verified ordering of the zero table and the $N=17$ port calibration. Set $D=2^{40}$ and round interval midpoints for $z_i,u_1,u_2$ to $Z_i/D,U/D,V/D$. Entrywise checks give nondecreasing integer readings, reading errors below $5\cdot10^{-9}$ and coefficient errors below $2\cdot10^{-12}$. For every prior the change in each $w_i$ is below $3\cdot10^{-9}$, using $|u_m|\le1/4$ and $|Z_i/D|\le1$. The positive and negative parts and the minimum preserve the pointwise bound. Weighting by the reference mass gives the same error bound for the loss of a partition and for the minimax value.
+
+To reproduce the address-count test, let $m$ be the number of entries in a cell and $S$ their integer sum. Let $k$ count the entries with $mZ_i\le S$ and $A$ be their integer sum. The worst-prior formula at the cell mean gives the grid cost $(V-U)(kS-mA)/[n(mD^2+(U+V)S)]$. Integer prefix sums evaluate the expression and binary search finds the longest feasible prefix. At tolerance $2861942/10^{11}$ the first 64 cells cover only $199999$ ranks. Increasing the numerator by one covers all $200000$. After including input uncertainty, the optimal worst-case loss on the actual finite table lies between $0.002861642$ and $0.002862243$ percentage points. This interval applies to deterministic six-bit observers that assign contiguous likelihood ranks to each address.
+
+## Deterministic and randomized likelihood gates
+
+<a id="mirror-arc-octant-sixty-four-gate-rearrangement"></a>
+
+**Can a gate reduce the worst loss by assigning interleaved readings to the same address?** `MODEL / ARGUED` On the [finite table with 64 contiguous gates](#mirror-arc-octant-minimax-sixty-four-contiguous-gates), take any deterministic encoder fixed before acquisition. Sort its nonempty addresses by the within-address mean of $z$, and let $n_1,\ldots,n_K$ be their counts. On the same sorted table, replace these addresses by consecutive intervals of lengths $n_1,\ldots,n_K$. This single rearrangement preserves or improves optimal success at every prior simultaneously.
+
+Write $w(z)=a+bz$ for the difference of the prior-weighted densities. Here $u_1<0<u_2$, so $b=2(\pi_2u_2-\pi_1u_1)>0$ for every prior. Always guessing route one gives success $\pi_1$. Guessing route two on selected addresses adds their sum of $w(z)$ divided by the total count $n$. In the original mean ordering an optimal decoder can select a suffix, since the mean gain of address $j$ is $a+b\bar z_j$. Suppose this suffix contains $h$ readings. The rearranged encoder can select the same address suffix. It still has $h$ readings, now the largest $h$ in the table. Its gain is at least as great. Ties between address means can be broken in any fixed order. The same argument covers the empty and full suffixes.
+
+The previous bracket of $0.002861642$ to $0.002862243$ percentage points therefore bounds the optimal worst loss over **all predetermined deterministic single-read encoders with at most 64 addresses**. The decoder may adapt to each prior after acquisition. If the physical gate can randomly send the same reading to different addresses, represent each rank by a divisible interval of mass $1/n$. Rearranging by address mass and splitting a boundary atom in the required proportion likewise gives an ordered stochastic encoder that dominates at all priors. Its boundaries may pass through individual ranks, so the integer-rank computation supplies a feasible upper bound for that larger encoder class.
+
+<a id="mirror-arc-octant-random-gate-strict-savings"></a>
+
+**Can random routing at a gate boundary strictly improve six-bit readout?** `MODEL / ARGUED` In the [ordered-address experiment](#mirror-arc-octant-sixty-four-gate-rearrangement), allow an independent random source at acquisition, with splitting probabilities specified for each reading. Lay the sorted table along a unit interval of reference mass. Each rank occupies $1/n$. An optimal stochastic readout can cut at most 64 contiguous addresses on this axis. Round each boundary to the nearest multiple of $1/(nM)$ and merge any coincident boundaries. For each prior, keep the suffix selected by its original optimal decoder. At most $1/(2nM)$ reference mass switches guesses. Since $|w|\le3/2$, discretizing any stochastic encoder costs at most $3/(4nM)$ in success probability. Only the selected suffix boundary contributes, and each prior may select a different suffix.
+
+`CERT / NUM` Use $M=1$ for deterministic encoding and $M=65536$ for stochastic splitting. Using the same integer readings and port coefficients, add and subtract $3\cdot10^{-9}Q(I)$ from each grid cost to enclose its value on the original data. Using the upper enclosure in the longest-prefix binary search certifies each accepted endpoint, so the 64-step reach is a lower bound on the true reach. Using the lower enclosure certifies each rejection. Initialize with a rejected sentinel one position past the table. At termination the predecessor of the final rejected endpoint bounds the true reach from above. Both searches start with a single feasible micro-rank. The true longest-prefix endpoint is nondecreasing in its start, so these bounds propagate through successive cells. For $M$ equal copies per rank, each integer prefix sum uses a complete prefix of the original table plus the remainder of one rank.
+
+All the following tolerances have denominator $10^{13}$. With $M=1$, the optimistic search at numerator $286193672$ reaches at most $199999$ readings in 64 cells. The pessimistic search at $286194743$ covers all readings. With $M=65536$, the optimistic numerator $286091389$ leaves 32 micro-ranks uncovered and the pessimistic numerator $286092337$ covers all $13107200000$. Subtracting the further rounding allowance $3/(4nM)$ from the stochastic lower bound still leaves disjoint intervals for the two optimal worst-case losses. In units of success probability, stochastic splitting improves on the best deterministic encoder by between $1.01335\cdot10^{-8}$ and $1.03927\cdot10^{-8}$, about one millionth of a percentage point. This measures finite-table resolution in the calibrated model. Randomness quality, preparation errors and trial counts for a physical gate require their own calibration.
+
+## Repeated zero labels and phase clocks
+
+<a id="mirror-arc-octant-two-zero-record-comparison"></a>
+
+**When can a second zero label change the optimal route decision?** `MODEL / ARGUED` In the [single-read sign correction experiment](#mirror-arc-octant-zero-sign-memory-route-test), draw two ordinates independently with replacement on the same route $m$ and take one independent reading at each. Write $t_i=|\cos(\gamma_i\log2)|$. The sign-corrected click bits $y_i=+1,-1$ have conditional probabilities $(1+2u_m y_it_i)/2$. With both labels fixed, set $\Delta=|u_2-u_1|$ and $s=u_1+u_2$. Subtract the joint likelihoods and sum the absolute differences over the four $(y_1,y_2)$ to obtain the conditional optimal equal-prior success probability
+
+$$
+P_*=\tfrac12+\tfrac{\Delta}{4}\big[t_1+t_2+\max(|t_1-t_2|,2|s|t_1t_2)\big].
+$$
+
+Indeed the difference of the two probabilities is $(u_2-u_1)(y_1t_1+y_2t_2+2s y_1y_2 t_1t_2)/2$. The two same-sign terms contribute absolute values whose product corrections cancel since $2|s|t_1t_2\le t_1+t_2$. The opposite-sign terms give the maximum in the formula. Selecting the sign-corrected bit with the larger $t_i$ gives success $1/2+\Delta\max(t_1,t_2)/2$ when interpreted with the known ordering of the route contrasts. This rule is optimal at $s=0$ and loses at most $\Delta |s|/2$ in general. Additional likelihood information can affect the decision only in the band $|t_1-t_2|<2|s|t_1t_2$, apart from ties.
+
+For the first hundred thousand positive ordinates, sort the lower and upper endpoints of the absolute cosine enclosures separately. For exact ordered values $t_{(1)}\le\cdots\le t_{(n)}$, the expected larger value on two independent draws is $n^{-2}\sum_{j=1}^{n}(2j-1)t_{(j)}$. This expression is monotone in each input, so sorting the interval endpoints gives rigorous bounds even when the ordering of nearby cosines is uncertain. At the stated Pell address $17$ and half contrast, selecting the stronger bit gives average success in $[0.698756298,0.698756302]$, within $2.074\cdot10^{-7}$ of the optimal average success with both full labels. These probabilities describe two independent preparations in the calibrated measurement model.
+
+<a id="mirror-arc-octant-rational-amplitude-pell-lift"></a>
+
+**Can fully rational unit amplitudes reproduce the Pell clock even when the original normalization contains a square root?** `MODEL / ARGUED` Take the [Pell family approaching equal durations](#mirror-arc-octant-pell-arc-clock-resolution). Write $(1+\sqrt2)^n=a+b\sqrt2$. The integers $a,b$ are coprime, $a$ is odd, and $a^2-2b^2=(-1)^n$. Let $w=(a,b(1-i))$, with squared norm $N=a^2+2b^2$ and $w^\mathsf{t}Bw=2ab$. Direct normalization by $\sqrt N$ gives a rational projector but can leave a radical in the unit amplitudes. For a rational unit preparation take the right quaternion $h=a+bi+bj$ of squared norm $N$, and put
+
+$$
+y=\frac{(ah,\,b(1-i)h)}{N}.
+$$
+
+Then $\|y\|=1$ with all components rational. Both $B$ and $S$ use left multiplication and block exchange. Common right multiplication by the unit quaternion $h/\sqrt N$ is an orthogonal transformation commuting with both. Thus normalized $w$ and $y$ have exactly the same arc angles at all checkpoints and $T_B/T_S-1=(2/\pi)\arcsin(1/N^2)$. This transformation preserves the times while generally changing the input's projective address.
+
+The least common denominator $Q$ of these amplitudes is exactly $N$. The first real coordinate is $a^2/N$ and $\gcd(a,N)=\gcd(a,2b^2)=1$. Hence unit-amplitude denominators $Q=3,17,99,\ldots$ realize clock error $(2/\pi)\arcsin(1/Q^2)$. For example $a=b=1$ gives $y=(1,1,1,0,2,0,1,-1)/3$. For an arbitrary rational unit preparation, the integer representative $Qy$ has squared norm $Q^2$. Substitution in the preceding lower bound gives the universal bound $(2/\pi)\arcsin(1/Q^4)$, illustrating the distinction between denominator cost and squared-norm address cost.
+
+<a id="mirror-arc-octant-universal-gate-clock"></a>
+
+**What minimum time is required for four steps and two steps if one continuous device must implement the designated gate for every input?** `MODEL / ARGUED` Use the same [signed checkpoints as in the input-adapted experiment](#mirror-arc-octant-signed-arc-duration-invariant) and change the control model to a common operator path. Between adjacent checkpoints, each input may follow any piecewise smooth spherical trajectory traced by this path. Shortest spherical distance supplies an individual lower bound on duration. At each step one real orthogonal operator path $U(t)\in SO(8)$ starts from the identity in relative coordinates and reaches the specified signed checkpoint on every input. Allow piecewise smooth controls with $\|\dot U(t)U(t)^\mathsf{t}\|_{\rm op}\le\omega$ almost everywhere. Each individual unit input then has spherical speed at most $\omega$. Some real inputs for $B$ have endpoint angle $3\pi/4$, giving universal gate time at least $3\pi/(4\omega)$. The corresponding bound for $S$ is $\pi/(2\omega)$.
+
+Both bounds can be achieved on all inputs at once. Put $H=(B+B^\mathsf{t})/2$, $C=(B-B^\mathsf{t})/\sqrt2$, and $P_\pm=(I\pm\sqrt2H)/2$. Since $B^2+B^{-2}=0$, one has $C^\mathsf{t}=-C$, $C^2=-I$, and $C$ commutes with the two complementary orthogonal projectors. Take
+
+$$
+A=C\left(\frac{\pi}{4}P_++\frac{3\pi}{4}P_-\right).
+$$
+
+Taking sine and cosine at the respective angles in the two eigenspaces gives $\exp A=B$ with $\|A\|_{\rm op}=3\pi/4$. A generator for $S$ is $\pi S/2$. Run each generator at constant allowed speed and concatenate at the actual gate checkpoints. The minimum universal durations for four $B$ steps and two $S$ steps are exactly $3\pi/\omega$ and $\pi/\omega$. The segment lower bounds add because translation between absolute and relative orthogonal operators preserves the speed norm.
+
+If only the common signed endpoint $-I$ is prescribed, following any real orthogonal complex structure $C_0^2=-I$ along $t\mapsto\exp(tC_0)$ through angle $\pi$ attains the optimum $\pi/\omega$, with the lower bound supplied by any antipodal input-output pair. Thus one speed calibration and one signed endpoint yield different verifiable timing statements once checkpoint obligations and input-dependent control are specified. The allowed continuous controls here are in $SO(8)$. The checkpoints $I,B,B^2,B^3,-I$ and $I,S,-I$ belong to the augmented two-channel model with the phase-preserving swap and branch addressing. The 64-gate inventory supplies the words within a block. This clock times whole $B$ and $S$ steps.
+
+<a id="mirror-arc-octant-observer-rms-universal-timing"></a>
+
+**How does a shared clock based on the observer's root-mean-square input speed change the ratio of the two universal route times?** `MODEL / ARGUED` Use the [common device implementing every gate checkpoint on all inputs](#mirror-arc-octant-universal-gate-clock). The observer's preparations have second-moment matrix $G=\mathbb E[xx^\mathsf{t}]\ge0$, $\operatorname{tr}G=1$. One operator path moves all these inputs. Impose $\operatorname{tr}(G\dot U^\mathsf{t}\dot U)\le\omega^2$ and suppose $G$ commutes with $B$. Keep the input labels fixed for the whole run. Passing to relative coordinates on each of the four $B$ segments preserves $G$ by commutation. On each of the two $S$ segments every input traverses a right angle. Write $P_-$ for the negative spectral projector of $H=(B+B^\mathsf{t})/2$ and $t=\operatorname{tr}(GP_-)$. The minimum time for four $B$ gates divided by that for two $S$ gates is exactly $\sqrt{1+8t}$.
+
+For the lower bound choose unit eigenvectors $v_i$ of $G$ with weights $g_i$. Since $G$ commutes with $H$, choose a simultaneous eigenbasis. The checkpoint angles $\theta_i$ on a $B$ segment are $\pi/4$ and $3\pi/4$ on the two subspaces. Let $s_i(t')$ be the instantaneous speeds of the corresponding inputs. Individual arc-length bounds and the integral triangle inequality for the weighted Euclidean norm give
+$$
+\left(\sum_i g_i\theta_i^2\right)^{1/2}
+\le\left(\sum_i g_i\left[\int s_i(t')dt'\right]^2\right)^{1/2}
+\le\int\left(\sum_i g_i s_i(t')^2\right)^{1/2}dt'\le\omega T .
+$$
+The constant-speed logarithm of $B$ on the two subspaces attains every inequality and takes $\pi\sqrt{1+8t}/(4\omega)$ per segment. The same argument gives $\pi/(2\omega)$ per $S$ segment, attained by its constant-speed complex-structure path without requiring $G$ to commute with $S$. Summing the segment times gives the claimed ratio.
+
+The equal-weight rational 120-line table has $G=I/8$ and $t=1/2$, giving time ratio $\sqrt5$. A rationally parameterized covariance $G_\lambda=(I+\lambda(B+B^\mathsf{t}))/8$ with $|\lambda|<1/\sqrt2$ is positive definite of trace one and gives ratio $\sqrt{5-4\sqrt2\,\lambda}$. This example specifies the second-moment matrix. A preparation device must realize that matrix. The input distribution over which the budget is averaged changes the timing of the same signed transport.
+
+<a id="mirror-arc-octant-hopf-phase-pell-clock"></a>
+
+**When two routes reach the same signed endpoint and their arc-clock readings approach one another, must their Berry phases also approach one another?** `MODEL / ARGUED` Give the [continuous two-channel gate implementations](#mirror-arc-octant-universal-gate-clock) a specified phase readout. Use $C=(B-B^\mathsf{t})/\sqrt2$ as the complex structure and the Hopf fibration $S^7\to\mathbb{CP}^3$ for the circle action $y\mapsto e^{C\alpha}y$. The connection on the unit sphere is $\mathcal A_y(v)=\langle Cy,v\rangle_{\mathbb R}$. For unit input $x$ implement the four $B$ gates by $y(s)=e^{sA}x$, $0\le s\le4$, with $A=C(\pi P_+/4+3\pi P_-/4)$ as above. Implement the two $S$ gates by $z(u)=e^{uS}x$, $0\le u\le\pi$, visiting the first gate at $u=\pi/2$. Both spherical curves run from $x$ to $-x$ and project to closed loops.
+
+Write $t=\|P_-x\|^2$. The connection integral along the first path is $\pi(1-t)+3\pi t=\pi+2\pi t$, since both spectral components have constant norm. Multiplying by the negative accumulated connection phase gives the horizontal lift. Its endpoint relative to its start is therefore $e^{-2\pi Ct}$. On the second path $SBS^{-1}=B^{-1}$ implies $SC=-CS$, so $CS$ is skew-symmetric and $\langle Cz,Sz\rangle_{\mathbb R}=0$. This path is horizontal and its holonomy is $-1$. The two Berry transports agree exactly at $t=1/2$. Specifying the continuous interpolation matters here. The complex rays of $x$ and $Sx$ are orthogonal, so their endpoint inner product has no phase angle.
+
+For a [Pell address](#mirror-arc-octant-pell-arc-clock-resolution) $x=w/\sqrt N$, the spectral mass satisfies $2t=1-\sqrt2 K/N$. Along the sequence $D=N^2-2K^2=1$, $K\ge0$, the first horizontal phase has angle $-\pi(1-\sqrt{1-N^{-2}})$, whose product with $N^2$ tends to $-\pi/2$. The second path always has half-turn holonomy. Thus on the same inputs and gate checkpoints the input-adapted shortest-arc duration ratio tends to one, while the circular separation between the Hopf phases of the specified continuous gate implementations tends to $\pi$. The duration experiment uses shortest arcs for each input. The phase experiment transports along the stated control paths. A physical interference measurement would require a coherent reference calibrated to this complex structure and connection.
+
+<a id="mirror-arc-octant-four-rational-directions-clock"></a>
+
+**How closely can an observer using the fewest rational preparation directions bring the two route times together?** `MODEL / ARGUED` Use the [shared device with a root-mean-square speed budget](#mirror-arc-octant-observer-rms-universal-timing). Choose a primitive address $w\in\mathbb Z^8$, with $N=w^\mathsf{t}w$ and $K=w^\mathsf{t}Bw$. Prepare unit representatives of the four lines $w,Bw,B^2w,B^3w$ with equal probabilities. Each line projector has rational entries. Since $B^4=-I$, conjugation by $B$ cycles the four projectors and their average $G$ commutes with $B$. The four integer representatives are independent. A rational dependence would give a nonzero polynomial $p$ of degree at most three with $p(B)w=0$. The relation $B^4+I=0$ and irreducibility of $X^4+1$ over the rationals would then give $w=0$ by Bézout's identity. This also proves minimality. The image of any nonzero rational second-moment matrix commuting with $B$ is a rational $B$-invariant space. A nonzero rational vector in that space supplies four independent orbit vectors by the same argument. A finite mixture of pure directions realizing such a moment matrix therefore needs at least four directions.
+
+On each of the four lines the expectation of $H=(B+B^\mathsf{t})/2$ in the normalized input is $K/N$. Its negative spectral weight is $t=(1-\sqrt2 K/N)/2$. The ratio of the minimum RMS-clock duration of the four $B$ steps to that of the two $S$ steps is $R=\sqrt{5-4\sqrt2 K/N}$. The [integer address defect](#mirror-arc-octant-pell-arc-clock-resolution) $D=N^2-2K^2\ge1$ gives
+
+$$
+R\ge\sqrt{5-4\sqrt{1-N^{-2}}}.
+$$
+
+Iterating $I+B+B^\mathsf{t}$ from $w=e_0$ attains the bound at $N=1,3,17,99,\ldots$ since $D=1$ and $K\ge0$ along this sequence. Consequently the global lower limit of $N^2(R-1)$ over these four-direction orbit preparations as $N\to\infty$ is $1$. On the same address sequence the input-adapted shortest-arc clock gives the limiting coefficient $2/\pi$. The coefficients distinguish two specified timing operations on the same signed endpoint and gate checkpoints. The cost $N$ is the squared norm of the integer orbit seed.
+
+<a id="mirror-arc-octant-pell-prime-landau-readout"></a>
+
+**Which frequencies contribute a height drift when the Pell arc clock and a prime clock use the same classical zero?** `MODEL / ARGUED` The [integer recurrence approaching equal arc times](#mirror-arc-octant-pell-arc-clock-resolution) multiplies $N+\sqrt2 K$ by $\eta=3+2\sqrt2$ at each step. Give an external readout the two angles $\theta=\gamma\log2$ and $\phi=\gamma\log\eta$ modulo $2\pi$ at positive zero ordinate $\gamma$. This specifies an additional observation rule. For integer frequency $(k,m)$ the base is $X=2^k\eta^m$. If $m\ne0$, conjugating $\sqrt2$ to $-\sqrt2$ gives $X'=2^k\eta^{-m}\ne X$. Both $X$ and its reciprocal are then irrational. For $m=0$ and $k\ne0$ the base taken in the direction greater than one is the prime power $2^{|k|}$.
+
+Counting positive ordinates with multiplicity, the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-frequency Landau formula give independent uniform angles in the count limit. At the finer height scale, any finite Fourier polynomial $F(\theta,\phi)=\sum_{k,m}c_{k,m}e^{i(k\theta+m\phi)}$ satisfies
+
+$$
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(F(\theta,\phi)-c_{0,0})
+=-\frac{\log2}{2\pi}\sum_{k\ne0}2^{-|k|/2}c_{k,0}.
+$$
+
+The count mean divides by $N(Y)$ and the height drift divides by $Y$. At this order averaging uniformly over the Pell angle before computing the prime-clock drift gives exactly the joint two-angle result. The formula applies to the indicated finite Fourier readouts. Hard stopping thresholds also require control of the limiting operations.
+
+For example, take the nonnegative readings $F_\pm=(1+\cos\theta)(1\pm\cos\phi)/4$. Both have count limit $1/4$ and common height drift $-\log2/(8\pi\sqrt2)\approx-0.01950162$.
+
+`CERT / NUM` For the first hundred thousand positive ordinates in Odlyzko's table, use input radii $3\cdot10^{-9}$, subtract $1/4$ from each reading and divide the total by the last ordinate. Interval arithmetic encloses the $F_+$ result between $-0.01948073$ and $-0.01948071$ and the $F_-$ result between $-0.01950559$ and $-0.01950557$. The finite-height readings resolve a difference. [Zero data and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
 <a id="mirror-arc-octant-seam-two-read-memory"></a>
 
 **How can reading the same path label twice give bright-port probabilities $1,\ 1/2,\ 0$?** `MODEL / ARGUED` On the [two-channel rational transport](#mirror-arc-octant-native-two-channel-spin-clock), an external path control coherently selects two equally weighted schedules. The first applies $B$ at each of four ticks. The second waits except for one $S$ on each of ticks $2,4$. Both start with the same unit quaternion in internal channel $0$. Their signed endpoints agree since $B^4=S^2=-I$. After ticks $1,2,3,4$, the first schedule has channel labels $1,0,1,0$, and the second has label $0$ throughout. A channel read at tick $2$ writes the same label on both routes. Now read at ticks $1,3$ instead.
@@ -548,3 +940,49 @@ $$
 Indeed the two matched outcome amplitudes are $(P+Q)x/2$ and $(2I-P-Q)x/2$, up to a common terminal orthogonal map. Thus every input retains unit brightness exactly when $PT=TP$, or equivalently when the window is a $T$-invariant real subspace. Treating $T$ as multiplication by the imaginary unit shows that such a window has even real dimension. Since $T$ is a signed permutation here, choosing coordinate vectors in pairs with their $T$ images gives rational invariant windows of every allowed even dimension.
 
 If $P$ has odd rank, its compression $PTP$ acts on the window by a real skew-symmetric matrix of odd size. It has a unit kernel vector $x$ in the window. The first route then returns inside with certainty, while $PTx=0$ makes the second return outside with certainty. Every odd-rank real window therefore attains $P_+=1/2$ on some input. This is a lower bound for all inputs since $-I\le P-Q\le I$. Some even-rank windows conceal the difference on every probe, and every odd-rank window admits perfect route discrimination on a suitable probe. The rank criterion uses the specified real orthogonal structure and the particular relative midpoint transport.
+
+## Path cancellation and orientation readings on prime clocks
+
+<a id="mirror-arc-klein-three-history-phase-port"></a>
+
+**Can an endpoint go dark at one port when every history takes the same time?** `MODEL` On the [prime-rotor and throat meridian](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-word-growth-and-octree), use one rotation $A$ and two throats $J$, with one laboratory tick assigned to each instruction. The three operator products $AJJ,JAJ,JJA$ act on $1$ from right to left. From $J^2=1$ and $JAJ=A^{-1}$ their endpoint exponents are $+1,-1,+1$ in that order. Add an output register with two orthogonal labels for the exponents, computed from the known word. The actual meridian rays may have nonzero overlap.
+
+Encode the three known words as orthogonal control states $|1\rangle,|2\rangle,|3\rangle$. Prepare their equal superposition, write the exponent label by a reversible lookup, and uncompute scratch records to a common state. This implements the finite label operation. Calibrate the fixed phases of the three arms and use the dial to prepare the joint state
+
+$$
+|\Psi_\phi\rangle=(|1,+\rangle+e^{i\phi}|2,-\rangle+e^{2i\phi}|3,+\rangle)/\sqrt3 .
+$$
+
+ On the history register read the equal-amplitude port $|u\rangle=(|1\rangle+|2\rangle+|3\rangle)/\sqrt3$ and record the exponent label. `ARGUED` The two projected amplitudes are $(1+e^{2i\phi})/3$ and $e^{i\phi}/3$. The joint port and label probabilities are
+
+$$
+P(u,+)=\tfrac49\cos^2\phi,\qquad P(u,-)=\tfrac19 .
+$$
+
+At $\phi=\pi/2$ the positive label, reached by two histories, goes completely dark at this port. With complete dephasing of the history register before recombination, the same joint probabilities are $2/9,1/9$ for every dial setting. Both preparations encode the same three-tick words and endpoint multiplicities. Preparation and detection take additional laboratory time. The phase scan at the specified port distinguishes them.
+
+<a id="mirror-klein-two-primes-detect-every-nonreal-zero"></a>
+
+**Can two fixed prime clocks guarantee a directional reading on every nonreal zero pair?** `MODEL` Sample $AJJ,JAJ,JJA$ with equal probabilities in the [meridian gate experiment](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-word-growth-and-octree). With one rotation and one throat the two orders have opposite exponents. Three instructions suffice for a bias. Starting at $1$, their signed endpoint exponents are $+1,-1,+1$, respectively. For each recorded exponent $e$, the clock for prime $\ell$ assigns the phase $\exp(ie\gamma\log\ell)$, where $\gamma>0$ is a nontrivial zero ordinate. By [the book's frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), $\ell^{\rho-1/2}$ itself is a unit phase.
+
+`ARGUED` The equal-weight phase average is $F(t)=\cos t+i\sin(t)/3$, where $t=\gamma\log\ell$. If the imaginary parts vanished for both $\ell=2$ and $\ell=3$, there would be positive integers $m,n$ with $\gamma\log 2=m\pi$ and $\gamma\log 3=n\pi$. Eliminating $\gamma$ would give $2^n=3^m$, contradicting unique factorization. Thus at least one imaginary part is nonzero at every positive ordinate. Keeping the positive and negative ordinate labels gives opposite imaginary parts on that clock. For either fixed prime clock, averaging its readings at the two conjugate ordinates gives $[F(t)+F(-t)]/2=\cos t$.
+
+Nonresonance uses only the signed weights and a real $\gamma>0$. At $\gamma=0$ both imaginary parts vanish. On a prescribed compact window $0<a\le\gamma\le b<\infty$, the larger absolute imaginary part is a continuous positive function and has a positive window-dependent minimum. The fraction of actual zeros where both clocks approach the real axis can also be quantified. Fix $0<\epsilon<1/3$ and count $0<\gamma\le T$ with analytic multiplicity. For a nonzero integer pair $(r,s)$, unique factorization gives $\lambda=r\log2+s\log3\ne0$. Apply the [Landau formula in Appendix C.1](appendix-c.md) at $x=\exp|\lambda|$ and normalize using critical-line location. Each resulting phase sum is $O_\lambda(T)$. Division by $N(T)\sim T\log T/(2\pi)$ gives zero in the limit. Weyl's criterion yields equidistribution on the two-dimensional phase torus. A uniform phase satisfies $|\sin t|\le3\epsilon$ on a fraction $2\arcsin(3\epsilon)/\pi$ of its circle, with boundary of measure zero. The limiting fraction for which both absolute imaginary parts are at most $\epsilon$ is therefore $[2\arcsin(3\epsilon)/\pi]^2$. Every positive threshold in this range has positive limiting frequency. Hence there is an unbounded sequence of actual zero ordinates along which the larger absolute imaginary part tends to zero.
+
+<a id="mirror-prime-two-offsets-gate-hand-zero-sign"></a>
+
+**Can the same observations distinguish reversing the gate handedness from conjugating the zero?** `MODEL` In the [meridian gate-word phase average](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-prime-zero-pair-quadrature), sample $AJJ,JAJ,JJA$ with equal probabilities. Their endpoint exponents are $+1,-1,+1$. Reverse all three exponents to obtain the second gate preparation, and label the preparations by $\alpha=\pm1$. Fix a calibrated positive zero ordinate $\gamma>0$ and a prime $\ell$. Put $t=\gamma\log\ell$ and use $\sigma=\pm1$ for the conjugate-zero label. On each history with exponent $e$ the observer applies the factor $\exp(ie\delta)$. At each setting $\delta=0,\pi/2$, record the real and imaginary parts of the average phase. The sign of the offset thus depends on the exponent of each history.
+
+`ARGUED` Write $b=1/3$ and $u=\sigma t+\delta$. Averaging over the signed exponents $(\alpha,-\alpha,\alpha)$ gives $(2e^{i\alpha u}+e^{-i\alpha u})/3$. The ordered pair of complex readings is
+
+$$
+Y_{\alpha,\sigma}=(\cos t+i\alpha b\sigma\sin t,\;-\sigma\sin t+i\alpha b\cos t).
+$$
+
+Use the Euclidean distance on $\mathbb C^2$. Flipping only $\alpha$, only $\sigma$, or both labels gives the following half-distances in that order,
+
+$$
+b,\qquad \sqrt{1+b^2}\,|\sin t|,\qquad \sqrt{\sin^2 t+b^2\cos^2 t}.
+$$
+
+The third is at least $b$. Thus the minimum half-distance among the four label combinations is $\min(1,\sqrt{10}|\sin t|)/3$. An error ball of strictly smaller Euclidean radius permits recovery of both labels. At equality the midpoint of a closest pair can arise from either member. Gate handedness alone has a constant half-distance of $1/3$ even with the zero label unknown. At $\sin t=0$ the two zero labels of a given gate preparation give identical readings. At this resonance an error of Euclidean norm strictly below $1/3$ still permits recovery of gate handedness.

@@ -406,6 +406,107 @@ The [full-spectrum formula at the first prime-power delay](ch03-s04-s06-periodic
 
 The same comparison can be checked at finite height. Retain $0<\gamma\le10000$ and renormalize. The [inverse-square tail bound over positive ordinates](ch03-s04-s09-prime-power-local-recovery.md#prime-local-native-lap-finite-zero-certificate) bounds the omitted Poisson mass by $0.005772$. With no first-zero-only preparations added, the truncated free-phase value of $K+\eta$ lies between $0.9479$ and $0.9550$. Frozen RH supplies the phases. The modal amplitude caps and mixing fraction specify the instrument. [Derivation and truncation bounds](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7385646810)
 
+<a id="ou-octant-threshold-prime-jump"></a>
+
+**Reading the weight of 2 from two child addresses.** `MODEL / ARGUED` When a level-three cell becomes the next root, addresses `310` and `313` take a corner and the center on the last step. Their integer lattice indices are $2$ and $4$. Both satisfy $|\det B|_\infty|\det B|_2=1$. At the same interior unit direction $v=(1,1,1)/\sqrt3$ of the new root, the squared lengths $\lVert Bv\rVert^2$ are $116/3$ and $48$. The area factor $\det B/\lVert Bv\rVert^3$ from §30.8 therefore gives different local Berry area densities. An observer who keeps only the auxiliary readings can instead locate the first mixture fraction at which the two admissible output sets intersect. Among all 64 addresses, six pairs agree in both transverse proportion and integer contrast $y-z$. The two words in every pair have opposite center-count parity. At component error $\eta=1/8$, one exact bit $v_2(\det B)\bmod 2$ separates all six. What arithmetic information survives in that crossing as the reference time varies?
+
+Move the two reference exposures of the free-phase instrument to $\pm s$. Write $D(s)=\sum_\gamma p_\gamma(1-\cos\gamma s)$, $H(s)=1-\cos(\gamma_1s)$ and $a=(1-\eta)/A=35/24$. Wherever $D<a<H$, the smallest fraction $u(s)$ allowing overlap satisfies $(1-u)D+uH=a$. This threshold describes the two sets under the given error budget. A single exposure supplies one reading. At $\ell=\log2$, the [smooth background $G_0$ and the first prime-power contribution](ch03-s04-s06-periodic-probes-and-rotation-axes.md) give a right-minus-left derivative jump of $-\Lambda(2)/(2\sqrt2 Z)$ for $D$. Since $H$ is smooth, the slope of $u$ jumps upward by a value between $16.22831$ and $16.22833$.
+
+Three readings at finite spacing also suffice. Set $T(s)=Z[1-a+(H(s)-a)u(s)/(1-u(s))]-G_0(s)$. Write $T_-,T_0,T_+$ for its values at $\ell-\delta,\ell,\ell+\delta$ with $\delta=1/1024$. Then
+$$
+\Lambda(2)=\frac{\sqrt2}{\sinh(\delta/2)}
+\left[T_--2\cosh(\delta/2)T_0+T_+\right].
+$$
+The only prime power in the delay window is $2$. Its contribution at the right sample is $\Lambda(2)\sinh(\delta/2)/\sqrt2$. The difference cancels any term $c_+e^{s/2}+c_-e^{-s/2}$ in $T$. The model gives successive threshold fractions of about $0.155269262,\ 0.149440322,\ 0.159359674$. Removing the first prime term in a control calculation changes the third fraction to $0.143413122$. With exact delays and the full Poisson spectrum as the reference, independent absolute calibration errors up to $10^{-5}$ perturb the recovered weight by less than $0.002$ in either case, separating $\log2$ from zero. If the instrument instead aligns all modal amplitudes and restricts them to nonnegative values, the centered half-width halves. Since $0\le D,H\le2$, one has $K+\eta\le A+\eta=29/40<1$ at every delay. The two addresses then remain distinguishable. The lattice index records address information across a reset. The numerical jump comes from the positive arithmetic weight in the explicit formula and the chosen readout. [Three-sample inversion and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387054900)
+
+<a id="ou-octant-positive-mass-window"></a>
+
+**How many arithmetic contributions occupy one time window?** `MODEL / ARGUED` Use the [critical fractions of the two child addresses](#ou-octant-threshold-prime-jump) to read $T(s)$. Let the unknown positive weights $m_i$ lie at positions $\xi_i$ in $[s_1,s_2]$, and allow an unknown background $b(s)=c_+e^{s/2}+c_-e^{-s/2}$ in $T$. Sample four equally spaced times $s_0<s_1<s_2<s_3$. Write $h$ for their spacing and $k=\sinh(h/2)$. At each inner station form $w_j=T_{j-1}-2\cosh(h/2)T_j+T_{j+1}$. The differences cancel $b$ and give two quantities
+$$
+M=\sum_i m_i=\frac{e^{s_1/2}w_1+e^{s_2/2}w_2}{k},\qquad
+N=\sum_i m_i e^{-\xi_i}=\frac{e^{-s_1/2}w_1+e^{-s_2/2}w_2}{k}.
+$$
+For $M>0$, a single contribution has position $\xi_*=-\log(N/M)$. For several contributions the sum still equals $(Ne^{s/2}-Me^{-s/2})/2$ to the right of the window and vanishes to its left. Replacing the distribution by mass $M$ at $\xi_*$ therefore gives identical readings at every exterior time. The choice of observation times determines this equivalence.
+
+Take a fifth reading at an interior time $t$. Extend a function of the form $c_+e^{s/2}+c_-e^{-s/2}$ from each outer pair and call its values at $t$ respectively $B_L,B_R$. The excess $J=T(t)-\max(B_L,B_R)$ is nonnegative. It is positive exactly when there is positive mass strictly on both sides of $t$. Sampling at $\xi_*$ gives $J=e^{\xi_*/2}\sum_i m_i|e^{-\xi_i}-N/M|/4$, an explicit measure of dispersion within the window.
+
+Use the four outer times $0.690,0.692,0.694,0.696$ and the interior time $0.69315$. As a control, split the mass $\log2$ at $\log2$ equally between the positions $e^{-\xi}=1/2\pm1/4000$. Both inputs give the same four exterior values. With absolute errors up to $10^{-5}$ in each critical fraction, the model replay gives $|J|<0.000002$ for the single mass and $0.000058<J<0.000064$ for the split mass. The split input tests the resolving power of the instrument. The explicit formula supplies the actual prime weight and its sign. [Five readings and the positivity argument](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387563754)
+
+<a id="ou-octant-rational-reference-legs"></a>
+
+**Setting five reference times with rational rays.** `MODEL / ARGUED` In the root octant take rays $A=(1,1,0)$, $E=(0,1,0)$ and $C=(0,q,p)$ with $k=p/q>0$. The short arcs $AE$ and $EC$ meet at a right angle at $E$. On the clock $s=-\log\cos(\text{arc length})$, the two legs read $(\log2)/2$ and $\log(1+k^2)/2$. Their sum equals the direct reading on $AC$. When $k=1$, the oriented loop $A,E,C,A$ has Berry phase $-\arctan(3-2\sqrt2)$. The same endpoint budget can thus accompany different path phases. On the free-phase Poisson instrument, reading the accumulated endpoint delay $\log2$ makes the output sets of `310` and `313` first intersect at a mixture fraction of about $0.149440322$. Re-zeroing the clock for each leg gives $D\approx0.951999$ and $H\approx0.814743$ at the half delay. Both are below $35/24$, so the addresses remain distinguishable on each leg.
+
+The [five readings](#ou-octant-positive-mass-window) can all use primitive rays. Take outer slopes $10/11,11/12,12/11,11/10$ and the fifth reading at $k=1$. In coordinates $X=e^s$, $V=2e^{s/2}T$, the unknown homogeneous background becomes affine in $X$. Fit a line to each exterior pair and measure the excess of $V$ over their maximum at $X=2$. The noiseless excess cancels any common affine background. For the exact five rays and the two full-spectrum controls calibrated in the replay, keeping their calibrated background fixed and allowing absolute error $10^{-5}$ in each critical fraction, the absolute excess for the single mass is below $0.00008$, while the excess for the equal split exceeds $0.00009$. Subdivision by sums of adjacent primitive edge vectors first produces the five slopes at depths $11,12,12,11,1$, respectively. Four three-level address frames suffice to include them all.
+
+**Which right angles survive the inherited metric?** Let $B$ be the ordered column matrix of a level-three child and $G=B^{\mathsf T}B$. Map the three rays through $B$ into the parent and normalize their lengths. The corner remains right exactly when $G_{22}G_{13}-G_{12}G_{23}=0$. Of the 64 addresses, precisely `100,101,111,121,122` satisfy this condition. The minor is positive at 51 others and negative at eight. At $k=1$ the direct clock minus the sum of the leg clocks is $-\log(714/713)$ for `310` and $\log(507/506)$ for `313`. The opposite signs give two explicit observational cuts. When the local coordinates carry the original metric, the Gram matrix determines which observer still reads a right angle at this corner. [Ray construction, enumeration and error bounds](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7389031812)
+
+<a id="ou-octant-inherited-clock-aperture"></a>
+
+**How much clock gain reaches the first prime inside a child?** `MODEL / ARGUED` Take two rays in a [child with the inherited metric](#ou-octant-rational-reference-legs). The instrument reads their opening angle $\theta$ as $-g\log\cos\theta$ with gain $g>0$. For its three unit vertices $c_1,c_2,c_3$, put $\mu=\min_{i<j}c_i\cdot c_j$. The normalized inner product of any two nonnegative combinations is at least $\mu$, and a minimizing vertex pair attains equality. The largest native delay in the child is therefore $-\log\mu$. Among the 64 level-three cells, the six widest have $\mu^2=81/100$ and the six narrowest have $\mu^2=121/126$. The widest are `000,003,111,113,222,223`. The narrowest are the six permutations of `012`.
+
+| Target reading | Minimum gain in at least one level-three child | Minimum common gain attaining the target in every child |
+| --- | ---: | ---: |
+| First compatible spectral delay $s_0$ for `310/313` | $1.37446801$ | $7.15286684$ |
+| First prime delay $\log2$ | $6.57881348$ | $34.23679310$ |
+
+Each entry approximates the target delay divided by the corresponding aperture $-\log\mu$. The first-zero-only reading of the free-phase instrument first reaches the threshold at $s_0=\arccos(1-35/24)/\gamma_1$. At smaller delays the full-spectrum loss stays below $1.20889$ and the first-zero response stays below $35/24$, so every mixture is below threshold. The right column allows a different ray pair in each cell. At the critical common gains all 64 cells admit integer witnesses. For example, vertices $(4,2,1),(2,1,1)$ of the narrowest cell `012` have dot product 11 and squared norms 21 and 6. Their squared cosine is $121/126$. Boundary rays are included in this comparison.
+
+The spherical diameter in §30.7 gives $\log(1+L^{-2})$ as the widest aperture over all cells at depth $L\ge1$. The minimum gain for a fixed target delay $s>0$ is $g_L=s/\log(1+L^{-2})$, so $sL^2\le g_L\le s(L^2+1)$. For $h$ three-level frames use $L=3h$. A fixed absolute error in the native delay is multiplied by $g_L$. At the greatest opening angle $\theta_L$, the local sensitivity to an angular error is $g_L\tan\theta_L\sim\sqrt2\,sL$. The two rates refer to errors entering at different stages of the clock. [Aperture bounds, rational witnesses and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7389414488)
+
+<a id="ou-octant-rational-angle-gains"></a>
+
+**Can a child keep its memory pivot and still read the same prime clock?** `MODEL / ARGUED` Consider the 64 rational cells of the four-beat reset in §30.10. Each child inherits the parent's spherical metric. The observer uses one gain $g>0$ and reads an opening angle $\theta$ as $s=-g\log\cos\theta$. First allow each cell to choose both endpoints. Put $r=e^{2s/g}-1$. Every cell can realize the prescribed $s>0$ exactly if and only if $0<r\le5/121$ and $r$ is a sum of three rational squares. The upper bound comes from the [narrowest child](#ou-octant-inherited-clock-aperture). The sum of squares comes from $w=(A\times C)/(A\cdot C)$. Conversely, choose a nonzero rational vector $A$ perpendicular to $w$ and set $C=A+w\times A$. The resulting rays have $\tan^2\theta=|w|^2$. A rational rotation can place an attainable angle smaller than the cell diameter strictly inside the cell. Boundary vertices attain the diameter.
+
+Now keep the second vertex of each cell as its memory pivot. In just three cells, `111`, `011` and `012`, the vector $w$ must lie in three different rational planes. Their squared lengths take the forms $x^2+y^2$, $x^2+2y^2$ and $13x^2+182y^2$, respectively. For a positive value, record the parity of its exponent at 2 and the residue of its odd part modulo 8. Multiplication by a rational square preserves both entries. The three forms have no common record. At one gain, these three pivots exclude every exact shared positive delay, even with arbitrarily fine rational rays in the closed cells.
+
+Finite precision gives a measurable comparison. Set $r_0=7/256$ and calibrate $g=2\log2/\log(263/256)\approx51.38879597$. The target is the first prime delay $\log2$. Squares modulo 8 and descent at 2 exclude $7/256$ as a sum of three rational squares. Keeping each pivot fixed, two adjacent dyadic parameters on one edge bracket the target. The table bounds the absolute calibrated error of both endpoints over all 64 cells.
+
+| Fractional bits in the edge parameter | Maximum error from $\log2$ is less than |
+| ---: | ---: |
+| 12 | $4.71\times10^{-4}$ |
+| 18 | $6.22\times10^{-6}$ |
+| 24 | $8.411\times10^{-8}$ |
+
+The book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) supplies the critical-line spectrum. For zeros with $|\gamma|\le H$ and nonnegative weights summing to one, a delay error $\varepsilon$ changes the weighted cosine reading by at most $H|\varepsilon|$. This termwise estimate applies directly to the table. The prime-power weight in Landau's formula is evaluated at an exact frequency. Removing the bandwidth cutoff requires separate tail control. A §30.8 throat reset that retains the old pivot must carry its rational plane into the next frame. A reset that reselects both endpoints obeys the sum-of-squares criterion above. [Derivation and replay for all cells](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7390210053)
+
+<a id="ou-octant-native-landau-detuning"></a>
+
+**Can the four-beat reset recover the first prime's Landau coefficient using its own addresses?** `MODEL / ARGUED` In the [fixed-pivot observation](#ou-octant-rational-angle-gains), store the second vertex $P$ of the original level-three cell in memory. Use the inherited metric to measure its opening to a descendant vertex at the common gain $g=2\log2/\log(263/256)$. On an edge incident to $P$, add the primitive integer endpoint vectors and choose the corner child still bracketing $\log2$. The reference $P$ can lie outside that descendant. Both endpoints must meet the tolerance. Depth is counted from the original level-three cell.
+
+| Absolute delay tolerance | Range of minimum additional depths over the cells, using the two incident edges | Additional three-level frames sufficient for all 64 cells |
+| ---: | ---: | ---: |
+| $10^{-3}$ | 8–34 | 12 |
+| $10^{-5}$ | 14–61 | 21 |
+| $10^{-7}$ | 20–65 | 22 |
+
+At the finest tolerance the §30.10 quaternion tape can replay every path. Including the initial cell address gives 23 frames. For every one of the 64 tapes, exactly one instruction applies at each of the 92 steps, after which the state halts at $(3,0,0,0)$. The largest initial absolute coordinate in this set needs 162 bits.
+
+The slowest cells in the first row are `032,133,230`. In the other two rows they are `012,210,310,312`. On an edge spanning the target, write each endpoint as $qP+pQ$ in primitive coefficients. In the coordinate $u=p/(p+q)$, the target interval at depth $j$ has width at most $1/(j+1)$. Each cell has a spanning edge along which the delay derivative in $u$ is at most $g$. This also allows the observer to shift the target to $\log2+c/T$ and to refine the address as the observation height $T$ increases.
+
+Write $s_T$ for the selected endpoint delay, $\delta_T=s_T-\log2$ and $a=-\log2/(2\pi\sqrt2)$. The book's frozen classical RH and the complex Landau formula at the fixed prime frequency give $\sum_{0<\gamma\le v}2^{i\gamma}=av+o(v)$, counting positive ordinates with multiplicity. If $T\delta_T\to c$, summation by parts gives
+
+$$
+\lim_{T\to\infty}\frac1T\sum_{0<\gamma\le T}e^{i\gamma s_T}
+ =a\int_0^1 e^{icx}\,dx.
+$$
+
+Refining a native edge to $j\ge T^2$ and reading a neighboring endpoint of the shifted target realizes this limit in each child. At $c=0$ the full prime coefficient is recovered. At $c=\pi$ the cosine reading vanishes and the sine reading is $2a/\pi$. At $c=2\pi$ both vanish. The address selected at each height and the phase component measured both affect the observation. [Derivation, addresses and error replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7391078827)
+
+<a id="ou-octant-periodic-prime-address"></a>
+
+**Can one keep the first prime reading by extending a single address?** `MODEL / ARGUED` Use the [prime clock on four-beat resets](#ou-octant-native-landau-detuning). Fix the second vertex $P$ of the initial level-three child, an incident edge spanning $\log2$, and the original gain. At each split retain the half-edge containing the target. This gives a single nested address. Of 128 candidate edges across the 64 cells, 112 span the target. Their branch choices repeat periodically from the first digit. The integer forms determining those choices first return after 33 to 9053 levels. The period describes decisions along an edge. Spinor closure in §30.8 requires a lift and an oriented loop. The periodicity question in §30.9 concerns a whole tiling.
+
+For example, child `111` has second vertex $P=(0,1,0)$. Choose its first vertex $Q=(1,3,0)$ and write an edge point as $qP+pQ$. The columns of coefficients $(q,p)$ of the ordered lower and upper endpoints after 33 levels form the matrix
+$$
+ M=\begin{pmatrix}64&579\\21&190\end{pmatrix},\qquad
+ \lambda=127+48\sqrt7 .
+$$
+$M$ preserves $-7q^2-42qp+193p^2$. Each return produces larger integer coordinates. After $k$ returns the absolute delay errors of the two endpoints are each asymptotic to a positive constant times $\lambda^{-2k}$. Fix one eligible address per cell and read a sufficiently deep prefix at spectral height $T$. Just $O(\log T)$ levels suffice for a delay error $\delta_T=o(1/T)$ and hence for recovery of the Landau coefficient $-\log2/(2\pi\sqrt2)$. This cost counts address levels.
+
+Nonzero detuning also depends on when observation is allowed. On this same address, let $\delta_k>0$ be the upper endpoint error and take integer heights $T_k=\lfloor\pi/\delta_k\rfloor$. Then $T_k\delta_k\to\pi$. The first two returns for `111` give $T_1=219963$ and $T_2=14190850588$. The cosine component tends to zero while the sine component retains $2/\pi$ times the prime coefficient. Requiring $T\delta_T\to c\ne0$ at **every** sufficiently large integer height is impossible when one may choose only prefix endpoints of the same address. The finitely many endpoint positions within a period leave gaps in logarithmic error size.
+
+All **64 cells can also share one sequence of integer observation heights** with the same nonzero detuning. Fix one eligible edge per cell and read its lower endpoint only at complete periods ending at three-level frame boundaries. With $t_k=\mathrm{tr}(M^k)$, the squared tangent after $k$ returns satisfies $\tan^2\theta_k=(7/256)(1-4/t_k^2)$. Thus the leading delay error in each cell is $-(14g/263)\lambda^{-2k}$. Simultaneous approximation of finitely many real numbers supplies common heights $T_j$ for which every $T_j\delta_j$ tends to $-\pi$. The cosine reading tends to zero in all 64 cells and the sine reading tends to $-2a/\pi$, where $a=-\log2/(2\pi\sqrt2)$. This existence argument gives no first height for a specified synchronization accuracy. [Form returns, observation heights and phase calculation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7391976272)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **With only the full endpoint available, what is the smallest average error in judging one traversal versus two?** `MODEL / ARGUED` Give each length probability $1/2$ and, conditional on length, sample gates independently and uniformly. The observer is given the complete endpoint operator, with a choice of retaining its global sign. The [ten two-step realizations of each gate](#mirror-arc-octant-each-gate-ten-two-step-words) give the following optimal error probabilities.

@@ -382,7 +382,15 @@ Chair44 给出欧氏三维空间中独立的非周期拼砖结果。太极克莱
 
 把端点对齐、等时等长的两条腰路的共同法向装在这条对角线上，以四元数共轭施加终端自旋。两路从同一指针出发，终端指针的带符号轴向分量相同。若将二转路线校准到恰好就位，一转路线会留下角差 $\delta=2\arctan(19/180)$。在质心坐标中取 $t=x+y+z$、$w=x+\omega y+\omega^2z$，其中 $\omega=e^{2\pi i/3}$。保留深度时，首次能随转角 $\theta$ 改变的矩出现在四阶，$\mathbb E[tw^3]=-(127/280)e^{3i\theta}$。只保留各列质量时，首次出现在六阶，$\mathbb E[w^6]=(73/84)e^{6i\theta}$。在同一安装下，两种矩都能辨别这对路线。
 
-也可给两路共用一个随零点变化的安装相位 $\gamma\log 2+\beta_0$，其中 $\beta_0$ 固定。先将每种矩除以其原位值，再在同一探测标架中各取实部的符号。经典 RH 定理给出非平凡零点的实部 $1/2$。含端点的 Landau 界与零点计数给出相位等分布。按重数计入 $0<\gamma\le T$ 的零点，四阶读数的两路异号比例趋于 $3\delta/\pi$，六阶读数趋于 $6\delta/\pi$。每路单独看，两种读法的正负号比例各趋于 $1/2$。[经典 RH](ch22-s04-critical-line-and-rh.md#conj-riemann-hypothesis) · [含端点的 Landau 界](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope) · [骨架算例的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371505962)
+也可给两路共用一个随零点变化的安装相位 $\gamma\log 2+\beta_0$，其中 $\beta_0$ 固定。先将两种矩各自除以其原位值，再在同一探测标架中取实部的符号。经典 RH 定理给出非平凡零点的实部 $1/2$。含端点的 Landau 界与零点计数给出相位等分布。按重数计入 $0<\gamma\le T$ 的零点，四阶与六阶读数的两路异号比例分别趋于 $3\delta/\pi$ 与 $6\delta/\pi$。每路单看一个符号，正负号的比例各趋于 $1/2$。这是单个读数的边缘分布，下面改用同一零点的五次曝测来保留联合分布。[经典 RH](ch22-s04-critical-line-and-rh.md#conj-riemann-hypothesis) · [含端点的 Landau 界](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope) · [骨架算例的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371505962)
+
+**五次净空曝测（MODEL 算例）。** 固定中心椅的大立方体中心，将七把无修饰外椅沿各自朝外的三个坐标方向分别撤开 $1/10$ 个格长。先在有净空时设定转角，再测是否相交。允许边界接触。对于折到 $[0,\pi/3]$ 的转角 $\alpha$，中心椅在坐标方向的最大伸出量为 $2(\cos\alpha-1)/3+2\sin\alpha/\sqrt3$。这个量达到 $1/10$ 时恰可通过，再增大角度就会侵入外椅。按椅身的 $120^\circ$ 周期把角度乘三，得到通过窗半径 $r=6\arctan(\sqrt3(40-\sqrt{1428})/86)$。
+
+取约化相位 $x=3\gamma\log 2$ 和步长 $s=\pi/3$。每路在抽取任何零点之前固定安装偏移，整个样本共用这一偏移。五次曝测共享同一零点和相位零位。设 $y$ 为终端转角和安装偏移之和的三倍。若 $x+y$ 在模 $2\pi$ 的半径 $r$ 窗内，则记 $\log 2$ 位 $A=1$。四次 $\log 4$ 曝测分别检查 $2x+y+c_j$，其中 $(c_1,c_2,c_3,c_4)=(0,s,3s,4s)$。至多通过一档，记其标签为 $J$，全未通过时记 $J=0$。擦去零点和两路的试验配对后，仍保留每路 $(A,J)$ 的联合分布。
+
+在均匀相位下，容许两路安装偏移相差至多 $0.02$ 弧度时，遍历共同安装角与允许的相对偏移，两份联合分布的最小总变差约为 $0.006262615$。容许偏移首次增至 $\delta-\frac23(s/2-r)\approx0.039277141$ 弧度时，可取两路的 $y$ 为 $s-3r$ 与 $-r$。此时两路在 $A=1$ 的窗内都有等长的 $J=1$ 子窗，其余三档的子窗为空。边缘分布也相同，所以两份联合分布完全一致。若两路仍按同一零点与同一相位零位配对，$\log 2$ 位在约 $16.33\%$ 的相位上不同。安装偏移差达到 $\delta$ 时才可抵消相对转角，使同一输入下的五个位逐次一致。[净空阈值、总变差与配对复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7386630579)
+
+为量化有限高度误差，在 $X=8^m$ 处用[有符号的尖截断陆道和](https://github.com/the-omega-institute/trureturing-books/blob/2a4f27702de5e240aba07d7df2dfbbd3e799b3f6/books/omega-unification/zh/appendix-c.md#L7-L33)。RH 把零点幂和除以 $\sqrt X$ 后化为相位和，主项为 $-T\log 2/(2\pi\sqrt X)$。在 $1\le m\le M=\lfloor\log T/(3\log2)\rfloor$ 上以 $1/m$ 加权，主项合计为 $O(T)$，余项合计为 $O(\sqrt T(1+\log T)^3)$。除以按重数计的零点数 $N(T)\asymp T\log T$，Erdős–Turán 界给出的区间误差为 $O(1/\log T)$。每个记录事件只用有界个相位区间，故同一估计对所有固定安装角一致，也适用于最小总变差。
 
 第三张卡展示无修饰椅的组装。完整实验室逐格核对覆盖。
 
@@ -435,7 +443,13 @@ Chair44 给出欧氏三维空间中独立的非周期拼砖结果。太极克莱
 
 令 $\theta=\{r\lambda\}$。深度 $d$ 处的 $M$ 指示位为 $\lfloor(d+1)\lambda\rfloor-\lfloor d\lambda\rfloor$。用 $\theta$ 和 $\{2\theta\}$ 代入这两个窗口的取整差，可得前 $63$ 个字母相同而第 $64$ 个不同的相位区间为 $[1-\delta,1-\delta/2)$，其中 $\delta=63\lambda-8=244-63\sqrt{15}$。由冻结声明 $\mathtt{riemannHypothesis}$，每个非平凡零点为 $\rho=1/2+i\gamma$，故固定底数 $X>1$ 有 $X^{i\gamma}=X^\rho/\sqrt X$。先从 $(T,2T]$ 内全部正零点中按重数均匀抽取一枚。考察二维环面上的 $(x/4096,\lambda x)\bmod1$。每个非零整特征 $(h,k)$ 的频率 $(h/4096+k\lambda)\log3$ 由 $\lambda$ 的无理性知非零。在固定频率处相减 $2T$ 与 $T$ 的兰道和得到 $O_{h,k}(T)$，除以该窗按重数计的零点数 $\sim T\log T/(2\pi)$ 就趋于零。Weyl 判据因而给出环面 Haar 分布。令 $v=x\bmod4096$，登记条件选取七个半区间 $[r_0-1/2,r_0)$，其中 $r_0=512,1024,\ldots,3584$。现在对该登记事件取条件律；其 Haar 概率为 $7/8192$。在各区间内，$\theta$ 等于第二坐标加上 $\lambda(r_0-v)$ 再模一，给定 $v$ 时仍均匀。各条边界的 Haar 测度为零，故在给定登记条件下，固定窗口的分开比例趋于 $\delta/2$。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [兰道相位和界](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope) · [区间计算与零点抽样推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366494865)
 
-沿正则喉环 $v=0$，$F_u$ 沿方位切向，$F_v$ 在径向与轴向的分量以同一比例系数乘上 $\cos(u/2)-2\sin(u/2)$ 和 $\sin(u/2)+2\cos(u/2)$，两式的平方和为 $5$。由 $F(u+2\pi,v)=F(u,-v)$，一圈后 $F_u$ 保持而 $F_v$ 反号，因此连续的单位法向 $n$ 反向，两圈后复原。与物理自旋 $1/2$ 的比较属于 MODEL。
+沿正则喉环 $v=0$，$F_u$ 沿方位切向，$F_v$ 在径向与轴向的分量以同一比例系数乘上 $\cos(u/2)-2\sin(u/2)$ 和 $\sin(u/2)+2\cos(u/2)$，两式的平方和为 $5$。由 $F(u+2\pi,v)=F(u,-v)$，一圈后 $F_u$ 保持而 $F_v$ 反号，因此连续的单位法向 $n$ 反向，两圈后复原。每圈读取一次法向符号，读数严格交替。
+
+**在路线转接处读法向（MODEL 算例）。** 给前述等时腰面路线共用一个定向法向标架，规定 $S$ 走一圈、$M$ 走两圈。每次转接只保留当前圈数的奇偶与此前 $62$ 个有序字母，并始终使用同一个二值编码。从均匀机械相位 $y\in[0,1)$ 与独立等概率的初始奇偶出发，每次转接把相位加 $\lambda$ 后模一。$62$ 字母记录中只有一个历史可接两种字母。从这里选 $S$，经 $63$ 步回到该历史，圈数奇偶反转。要求这条回路的每一步在两种初始奇偶下都翻转读数，便唯一确定编码，整体反号除外。
+
+这个编码只在分支处选 $M$ 时失去翻转。该相位区间的两种首次返回间隔为 $433$ 和 $496$ 步。连续翻转 $495$ 次的起始相位恰为 $[0,55-433\lambda)$，概率约为 $0.179\%$。若另一个编码在 $S$ 回路的一条带奇偶标记的边上失去翻转，则任意 $181$ 步内都会遇到这条边，因此它无法取得同样的概率。要求连续翻转 $496$ 次，最佳概率降为零。
+
+用同一正零点制备两个标记。沿用 $x=\gamma\log 3/(2\pi)$，取 $\beta=\lambda/(1+\lambda)$、$H=1-\beta$。在固定的相位零点下读出 $U=\{x/2\}$、$V=\{\beta x\}$。只登记 $h=\{V-\beta\{2U\}\}<H$ 的样本，取 $y=h/H$、初始奇偶 $\lfloor2U\rfloor$，随后由模型推进。按重数抽取 $(T,2T]$ 内的正零点，登记后的初态分布趋于上述均匀相位与独立等概率的奇偶。若只在制备时让第二标记有至多 $\epsilon<\beta$ 圈的圆周误差，保证通过登记并连续翻转 $495$ 次的极限条件比例为 $\max(55-433\lambda-2\epsilon/H,0)$，条件取于无误差时已登记的样本。与物理自旋 $1/2$ 的比较属于 MODEL。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [兰道相位和界](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope) · [零点计数](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error) · [最优性与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7387664196)
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="klein-solenoid-frustration-aperiodic-projection" height="540"}
 **克莱因瓶喉环的法向与有限螺壳。** 卡片在 $0^\circ$、$360^\circ$、$720^\circ$ 分别显示 $1$、$72$、$568$ 枚记号，舞台读数和完整实验室的曲线图在这三处给出法向点积 $+1,-1,+1$。四层螺壳各有 $1,8,63,496$ 枚记号，其位置由独立的绘图规则指定。完整实验室可在偶层青色、奇层品红且反向、层高相差 $0.045$ 的沃格尔螺壳与紫色同高方格间切换，同一相位的喉环和法向保持相同。

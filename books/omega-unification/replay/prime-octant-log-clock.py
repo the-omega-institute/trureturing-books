@@ -2432,11 +2432,11 @@ def verify_spectral_bracket(outputs, equal_slope_pairs):
     free_phase = 3*response/5
     aligned = free_phase/2
     assert arb(1)/2 < aligned + noise < 1 < free_phase + noise < arb(3)/2
-    verify_poisson_reference(response)
+    verify_poisson_reference(response, gamma)
     print("Spectral reference at log 2: minimal offset and contrast gaps", sorted(minimal))
 
 
-def verify_poisson_reference(first):
+def verify_poisson_reference(first, gamma):
     """Propagate the full Li-weighted spectrum and its omitted tail into the gate thresholds."""
     two = arb(2)
     euler = arb.const_euler()
@@ -2458,7 +2458,565 @@ def verify_poisson_reference(first):
     retained_high = full/(1-omitted)
     assert omitted < arb("0.005772")
     assert arb("0.9479") < gain*retained_low + noise < gain*retained_high + noise < arb("0.9550")
+    verify_prime_threshold_jump(gamma, mass, (1-noise)/gain)
+    verify_prime_window_moments(gamma, mass, (1-noise)/gain)
+    verify_rational_octant_stations(gamma, mass, (1-noise)/gain)
+    verify_aperture_gains(gamma, (1-noise)/gain)
     print("Full-spectrum response", full.str(13), "first-zero mixture threshold", fraction.str(9))
+
+
+def poisson_gate_calibration(delay, gamma):
+    """Smooth Poisson background and first-zero response at a positive delay."""
+    x = delay.exp()
+    numerator = ((x-1)*(x-1).log() - (x+1)*(x+1).log() - 2*(x-1)*x.log()
+                 + 2*x*(1+arb.const_euler()) + 2 - 2*(2*arb.pi()).log())
+    return numerator/(4*x.sqrt()), 1-(gamma*delay).cos()
+
+
+def verify_prime_threshold_jump(gamma, mass, threshold):
+    """Recover the first Mangoldt atom from three synthetic compatibility thresholds."""
+    two = arb(2)
+    center, step = two.log(), arb(1)/1024
+    kernel = (step/2).sinh()
+    weight = -2*(step/2).cosh()
+    calibration_error = arb("0.00001")
+    # Rounded model predictions, in increasing delay order. The control removes the atom.
+    examples = [(center, ("0.155269262", "0.149440322", "0.159359674")),
+                (arb(0), ("0.155269262", "0.149440322", "0.143413122"))]
+    for atom, rounded in examples:
+        residuals = []
+        uncertainty = arb(0)
+        for j, observation in zip((-1, 0, 1), rounded):
+            delay = center + j*step
+            background, first = poisson_gate_calibration(delay, gamma)
+            surplus = atom*kernel/two.sqrt() if j == 1 else arb(0)
+            full = 1 - (background+surplus)/mass
+            assert full < threshold < first
+            fraction = (threshold-full)/(first-full)
+            value = arb(observation)
+            assert abs(fraction-value) < arb("0.000000002")
+            if j == 0 and atom > 0:
+                jump = (1-fraction)*center/((first-full)*2*two.sqrt()*mass)
+                assert arb("16.22831") < jump < arb("16.22833")
+
+            # Invert the reported threshold without passing the input atom to the inverse.
+            response = 1 - threshold + (first-threshold)*value/(1-value)
+            residuals.append(mass*response-background)
+            # Independent absolute perturbations about each true threshold.
+            loss_error = ((first-threshold)*calibration_error
+                          / ((1-fraction)*(1-fraction-calibration_error)))
+            uncertainty += (abs(weight) if j == 0 else 1)*loss_error
+
+        estimate = two.sqrt()*(residuals[0]+weight*residuals[1]+residuals[2])/kernel
+        bound = two.sqrt()*mass*uncertainty/kernel
+        assert abs(estimate-atom) < arb("0.000001")
+        assert bound < arb("0.002")
+        print("Three rounded gate thresholds", *rounded, "recovered mass", estimate.str(9),
+              "calibration error bound", bound.str(6))
+
+
+def verify_prime_window_moments(gamma, mass, threshold):
+    """Test what four outer thresholds and one interior threshold can distinguish."""
+    outer = [arb(i)/1000 for i in (690, 692, 694, 696)]
+    inner = arb(69315)/100000
+    step = outer[1]-outer[0]
+    kernel = (step/2).sinh()
+    middle_weight = 2*(step/2).cosh()
+    prime = arb(2).log()
+    split = arb(1)/4000
+    components = [(-(arb(1)/2+split).log(), prime/2),
+                  (-(arb(1)/2-split).log(), prime/2)]
+    models = [[(prime, prime)], components]
+    # Both inputs have the same total mass and the same weighted mean of exp(-xi).
+    # Include a nonzero smooth homogeneous nuisance in both simulated instruments.
+    first_thresholds = []
+    for count, atoms in enumerate(models, 1):
+        readouts = []
+        for index, delay in enumerate([*outer, inner]):
+            background, first = poisson_gate_calibration(delay, gamma)
+            hinge = sum((weight*(-position/2).exp()*((delay-position)/2).sinh()
+                         for position, weight in atoms if delay > position), arb(0))
+            nuisance = ((delay-prime)/2).sinh()/50
+            full = 1 - (background+hinge+nuisance)/mass
+            assert full < threshold < first
+            fraction = (threshold-full)/(first-full)
+            if count == 1:
+                first_thresholds.append(fraction)
+            elif index < 4:
+                assert abs(fraction-first_thresholds[index]) < arb("0.00000001")
+            else:
+                assert fraction-first_thresholds[index] > arb("0.004")
+            noisy = fraction+arb("0 +/- 0.00001")
+            response = 1-threshold+(first-threshold)*noisy/(1-noisy)
+            readouts.append(mass*response-background)
+
+        # The two differences remove the unknown homogeneous response.
+        t0, t1, t2, t3, interior = readouts
+        left = t0-middle_weight*t1+t2
+        right = t1-middle_weight*t2+t3
+        assert left > 0 and right > 0
+        low_weight = (outer[1]/2).exp()*left
+        high_weight = (outer[2]/2).exp()*right
+        total = (low_weight+high_weight)/kernel
+        # Compute -log(N/M) near the left endpoint to avoid interval cancellation.
+        location = outer[1]-(1-(1-(-step).exp())*high_weight/(low_weight+high_weight)).log()
+        assert abs(total-prime) < arb("0.004")
+        assert abs(location-prime) < arb("0.000012")
+
+        def extend(lo, hi):
+            return (((outer[hi]-inner)/2).sinh()*readouts[lo]
+                    + ((inner-outer[lo])/2).sinh()*readouts[hi])/kernel
+
+        gap = interior - extend(0, 1).max(extend(2, 3))
+        if count == 1:
+            assert abs(gap) < arb("0.000002")
+        else:
+            assert arb("0.000058") < gap < arb("0.000064")
+        print("Positive masses in window", count, "mass error", (total-prime).abs_upper().str(5),
+              "position error", (location-prime).abs_upper().str(5), "interior surplus", gap.str(8))
+
+
+def verify_rational_octant_stations(gamma, mass, threshold):
+    """Realize five spectral exposures on a primitive octant edge."""
+    two = arb(2)
+    prime = two.log()
+    split = arb(1)/4000
+    inverse_positions = [arb(1)/2+split, arb(1)/2-split]
+    lower, upper = (-x.log() for x in inverse_positions)
+
+    def less(a, b):
+        if a < b:
+            return True
+        assert a > b, (a, b)
+        return False
+
+    def response(delay, positions):
+        x = delay.exp()
+        background, first = poisson_gate_calibration(delay, gamma)
+        ramp = sum(((x*r-1).nonnegative_part() for r in positions), arb(0))*prime/len(positions)
+        full = 1-(background+ramp/(2*x.sqrt()))/mass
+        return full, first, background
+
+    single = [arb(1)/2]
+    leg_loss, leg_first, _ = response(prime/2, single)
+    assert arb("0.95199") < leg_loss < arb("0.95201") < threshold
+    assert arb("0.8147") < leg_first < arb("0.8148") < threshold
+
+    # Every primitive edge direction first appears as one mediant.
+    intervals = [((0, 1), (1, 0))]
+    eligible = [dict(), dict()]
+    cutoff = arb(3).log()
+    for depth in range(1, 13):
+        children = []
+        for left, right in intervals:
+            p, q = (left[i]+right[i] for i in range(2))
+            children.extend([(left, (p, q)), ((p, q), right)])
+            if p == q:
+                continue
+            k = arb(p)/q
+            leg = (1+k*k).log()/2
+            delay = prime/2+leg
+            if not less(delay, cutoff) or not (less(delay, lower) or less(upper, delay)):
+                continue
+            full, first, _ = response(delay, single)
+            if less(full, threshold) and less(threshold, first):
+                full_leg, first_leg, _ = response(leg, single)
+                if less(full_leg, threshold) and less(first_leg, threshold):
+                    eligible[int(p > q)][Fraction(p, q)] = depth
+        if depth == 11:
+            assert [len(group) for group in eligible] == [1, 5]
+        intervals = children
+    assert [len(group) for group in eligible] == [2, 10]
+    slopes = [Fraction(10, 11), Fraction(11, 12), Fraction(12, 11), Fraction(11, 10)]
+    assert [eligible[int(k>1)][k] for k in slopes] == [11, 12, 12, 11]
+
+    def extend(x, left, right):
+        x0, y0 = left
+        x1, y1 = right
+        return ((x1-x)*y0+(x-x0)*y1)/(x1-x0)
+
+    for positions in (single, inverse_positions):
+        samples = []
+        for slope in [*slopes, Fraction(1)]:
+            k = arb(slope.numerator)/slope.denominator
+            x = (2*(1+k*k)).sqrt()
+            full, first, background = response(x.log(), positions)
+            assert full < threshold < first
+            fraction = (threshold-full)/(first-full)
+            noisy = fraction+arb("0 +/- 0.00001")
+            measured = mass*(1-threshold+(first-threshold)*noisy/(1-noisy))-background
+            samples.append((x, 2*x.sqrt()*measured))
+            if slope == 1 and len(positions) == 1:
+                assert arb("0.14944032") < fraction < arb("0.14944033")
+        target, value = samples[-1]
+        gap = value-extend(target,*samples[:2]).max(extend(target,*samples[2:4]))
+        if len(positions) == 1:
+            assert abs(gap) < arb("0.00008")
+        else:
+            assert arb("0.00009") < gap < arb("0.00020")
+        print("Rational octant stations at depths 11,12,12,11,1",
+              "masses",len(positions),"fifth excess endpoints", gap.lower().str(8),gap.upper().str(8))
+    phase = -(3-2*two.sqrt()).atan()
+    assert arb("-0.169919") < phase < arb("-0.169918")
+
+
+def verify_inherited_apertures(children):
+    """Certify the sharp cell delays and one common rational angle in all 64 cells."""
+    from itertools import combinations, permutations
+    from flint import fmpz_mat
+
+    # Local nonnegative coefficients for one representative of each axis-permutation orbit.
+    rays = {
+        (0, 0, 0): ((223, 68, 1), (22, 1, 7)),
+        (0, 0, 1): ((41, 125, 40), (3, 0, 70)),
+        (0, 0, 3): ((5, 123, 69), (2, 9, 41)),
+        (0, 1, 0): ((0, 28, 1), (23, 48, 235)),
+        (0, 1, 1): ((41, 188, 4), (4, 7, 14)),
+        (0, 1, 2): ((1, 0, 0), (0, 0, 1)),
+        (0, 1, 3): ((76, 7, 0), (11, 11, 69)),
+        (0, 3, 0): ((0, 1, 0), (1, 7, 13)),
+        (0, 3, 1): ((8, 31, 0), (13, 13, 46)),
+        (0, 3, 3): ((0, 1, 0), (21, 45, 89)),
+        (3, 0, 0): ((17, 87, 13), (7, 8, 18)),
+        (3, 0, 1): ((123, 1519, 161), (8, 64, 241)),
+        (3, 0, 3): ((17, 169, 53), (15, 5, 41)),
+        (3, 3, 0): ((17, 55, 3), (17, 6, 30)),
+        (3, 3, 3): ((53, 5, 13), (1, 13, 5)),
+    }
+    diameters = {}
+    child_matrices = {}
+    pivot_types = []
+    for word, ray_pair in rays.items():
+        for perm in permutations(range(3)):
+            suffix = tuple(3 if digit == 3 else perm[digit] for digit in word)
+            if suffix in diameters:
+                continue
+            matrix = children[suffix[0]] * children[suffix[1]] * children[suffix[2]]
+            gram = matrix.transpose()*matrix
+            squared_cosines = [Fraction(int(gram[i,j])**2, int(gram[i,i]*gram[j,j]))
+                               for i,j in combinations(range(3),2)]
+            diameters[suffix] = min(squared_cosines)
+            child_matrices[suffix] = matrix
+            minors = []
+            for pivot in range(3):
+                i,j = sorted({0,1,2}-{pivot})
+                minors.append(int(gram[pivot,pivot]*gram[i,j]-gram[pivot,i]*gram[pivot,j]))
+            pivot_types.append(min(minors))
+            coefficients = fmpz_mat([[v[perm.index(i)] for v in ray_pair] for i in range(3)])
+            assert min(coefficients.entries()) >= 0
+            pair = matrix*coefficients
+            products = pair.transpose()*pair
+            assert products[0,1] > 0
+            assert 126*products[0,1]**2 == 121*products[0,0]*products[1,1]
+    assert set(diameters) == set(product(range(4), repeat=3))
+    widest, tightest = min(diameters.values()), max(diameters.values())
+    assert widest == Fraction(81,100) and tightest == Fraction(121,126)
+    assert {w for w,v in diameters.items() if v == widest} == {
+        (i,i,j) for i in range(3) for j in (i,3)}
+    assert {w for w,v in diameters.items() if v == tightest} == set(permutations(range(3)))
+    assert [sum(x>0 for x in pivot_types), pivot_types.count(0), sum(x<0 for x in pivot_types)] == [25,15,24]
+
+    verify_fixed_pivot_readouts(child_matrices, children)
+    print("Inherited apertures",widest,tightest,"64 exact rational common-angle pairs")
+
+
+def verify_fixed_pivot_readouts(cells, children):
+    """Test exact shared readout and enclose a forbidden target in all 64 closed cells."""
+    target = Fraction(7, 256)
+    gain = 2 * arb(2).log() / (arb(263) / 256).log()
+    planes = {
+        (1, 1, 1): ((1, 0, 0), (0, 0, 1)),
+        (0, 1, 1): ((0, 0, 1), (1, -1, 0)),
+        (0, 1, 2): ((2, -3, 0), (3, 2, -13)),
+    }
+
+    def dot(left, right):
+        return sum(x*y for x,y in zip(left, right))
+
+    signatures = []
+    for word, (u, v) in planes.items():
+        pivot = tuple(int(cells[word][i, 1]) for i in range(3))
+        assert dot(pivot, u) == dot(pivot, v) == dot(u, v) == 0
+        a, b = dot(u, u), dot(v, v)
+        residues = {(a*x*x + b*y*y) % 128 for x in range(128) for y in range(128)
+                    if (x | y) & 1}
+        classes = set()
+        for residue in residues:
+            power = residue & -residue
+            assert power and 8*power <= 128
+            classes.add(((power.bit_length()-1) % 2, (residue // power) % 8))
+        signatures.append(classes)
+    assert signatures[0] & signatures[1] == {(0, 1), (1, 1)}
+    assert signatures[2] == {(0, 3), (0, 5), (1, 3), (1, 5)}
+    print("Fixed-pivot dyadic square classes for 111, 011, 012:", [sorted(s) for s in signatures])
+
+    farthest = {}
+    brackets = {bits: [] for bits in (12, 18, 24)}
+    for word, matrix in cells.items():
+        gram = matrix.transpose() * matrix
+        norm = int(gram[1, 1])
+        edges = []
+        for j in (0, 2):
+            mixed = int(gram[1, j])
+            discriminant = norm * int(gram[j,j]) - mixed**2
+            edges.append((Fraction(discriminant, mixed**2), discriminant, mixed))
+        farthest[word], discriminant, mixed = max(edges)
+        assert farthest[word] > target
+        for bits, pairs in brackets.items():
+            denominator = 2**bits
+
+            def squared_tangent(m):
+                return Fraction(discriminant * m**2, (norm*denominator + mixed*m)**2)
+
+            lo, hi = 0, 1
+            while squared_tangent(hi) < target:
+                hi *= 2
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                if squared_tangent(mid) < target:
+                    lo = mid
+                else:
+                    hi = mid
+            lower, upper = squared_tangent(lo), squared_tangent(hi)
+            assert lower < target < upper
+            pairs.append((lower, upper))
+    assert min(farthest.values()) == Fraction(1, 27)
+    assert {w for w in cells if farthest[w] == Fraction(1, 27)} == {(0,1,2), (2,1,0)}
+    print("Fixed-pivot minimum farthest-vertex squared tangent:", min(farthest.values()))
+    print("Calibrated gain at 7/256:", gain.str(14))
+    verify_native_prime_brackets(cells, children, gain, target)
+    error_bounds = {12: "0.000471", 18: "0.00000622", 24: "0.00000008411"}
+    for bits, pairs in brackets.items():
+        assert len(pairs) == 64
+        # The logarithm is increasing. These two endpoints bound all 64 brackets.
+        ends = (min(low for low, high in pairs), max(high for low, high in pairs))
+        ratios = [(1 + r) / (1 + target) for r in ends]
+        errors = [abs((arb(q.numerator) / q.denominator).log()) * gain/2 for q in ratios]
+        max_error = errors[0].max(errors[1])
+        assert max_error < arb(error_bounds[bits])
+        print("Dyadic edge parameter:", bits, "fractional bits; maximum endpoint error:",
+              max_error.str(14))
+
+
+def verify_native_prime_brackets(cells, children, gain, target):
+    """Bound log(2) using actual corner descendants and the inherited memory pivot."""
+    tolerances = [arb("1e-3"), arb("1e-5"), arb("1e-7")]
+    depths = [{} for _ in tolerances]
+    derivatives = {}
+    orbits = {}
+    tapes = []
+
+    def delay_error(r):
+        ratio = (1 + r) / (1 + target)
+        return abs((arb(ratio.numerator) / ratio.denominator).log()) * gain/2
+
+    for word, matrix in cells.items():
+        pivot = 1
+        gram = matrix.transpose() * matrix
+        norm = int(gram[pivot, pivot])
+        eligible = []
+        tape_candidates = []
+        for other in (0, 2):
+            mixed = int(gram[pivot, other])
+            discriminant = norm * int(gram[other, other]) - mixed**2
+            edge_max = Fraction(discriminant, mixed**2)
+            if edge_max <= target:
+                continue
+            orbits[word, other] = verify_edge_return_form(norm, mixed, discriminant)
+            # Uniform derivative upper bound in u=p/(p+q) on this edge, divided by g.
+            eligible.append(Fraction(discriminant*norm, min(norm, mixed)**3))
+
+            def squared_tangent(p, q):
+                return Fraction(discriminant*p*p, (norm*q + mixed*p)**2)
+
+            low, high = (0, 1), (1, 0)
+            errors = [delay_error(squared_tangent(*pair)) for pair in (low, high)]
+            descendant = matrix
+            address = []
+            depth = 0
+            for index, tol in enumerate(tolerances):
+                while not all(err < tol for err in errors):
+                    assert any(err > tol for err in errors)
+                    p, q = low[0]+high[0], low[1]+high[1]
+                    r = squared_tangent(p, q)
+                    assert r != target
+                    if r < target:
+                        low = p, q
+                        errors[0] = delay_error(r)
+                        descendant = descendant * children[other]
+                        address.append(other)
+                    else:
+                        high = p, q
+                        errors[1] = delay_error(r)
+                        descendant = descendant * children[pivot]
+                        address.append(pivot)
+                    depth += 1
+                    assert high[0]*low[1] - high[1]*low[0] == 1
+                    assert depth <= 10000
+                for j, (p, q) in zip((pivot, other), (low, high)):
+                    assert all(descendant[i,j] == q*matrix[i,pivot] + p*matrix[i,other]
+                               for i in range(3))
+                if word not in depths[index] or depths[index][word] > depth:
+                    depths[index][word] = depth
+            # Continue within the same bracket to a common three-level frame boundary.
+            if depth <= 66:
+                while len(address) < 66:
+                    p, q = low[0]+high[0], low[1]+high[1]
+                    if squared_tangent(p, q) < target:
+                        low, digit = (p, q), other
+                    else:
+                        high, digit = (p, q), pivot
+                    address.append(digit)
+                    descendant = descendant * children[digit]
+                for j, (p, q) in zip((pivot, other), (low, high)):
+                    assert all(descendant[i,j] == q*matrix[i,pivot] + p*matrix[i,other]
+                               for i in range(3))
+                assert squared_tangent(*low) < target < squared_tangent(*high)
+                assert all(delay_error(squared_tangent(*pair)) < tolerances[-1] for pair in (low,high))
+                tape_candidates.append((depth, tuple(address)))
+        tapes.append(word + min(tape_candidates)[1])
+        derivatives[word] = min(eligible)
+    summarize_edge_returns(orbits)
+    verify_native_address_tapes(tapes)
+    worst_derivative = max(derivatives.values())
+    assert worst_derivative == 1
+    print("Native edge slope bound divided by gain:", worst_derivative)
+    for tol, result, expected in zip(tolerances, depths, [(8,34), (14,61), (20,65)]):
+        assert len(result) == 64
+        limits = (min(result.values()), max(result.values()))
+        assert limits == expected
+        words = ["".join(map(str,w)) for w,v in sorted(result.items()) if v == limits[1]]
+        print("Native prime edge bracket tolerance", tol.str(3), "additional depths", *limits,
+              "three-level frames", (limits[1]+2)//3, "worst cells", *words)
+
+
+def verify_edge_return_form(norm, mixed, discriminant):
+    """Follow the signed integer form for the squared tangent target 7/256."""
+    from math import gcd
+    from flint import fmpz_mat
+
+    lower = -7 * norm**2
+    cross = -14 * norm * mixed
+    upper = 256 * discriminant - 7 * mixed**2
+    divisor = gcd(gcd(abs(lower), abs(cross)), abs(upper))
+    start = (lower // divisor, cross // divisor, upper // divisor)
+    form = start
+    visited = set()
+    transform = fmpz_mat([[1,0],[0,1]])
+    while form not in visited:
+        visited.add(form)
+        previous = form
+        a,b,c = form
+        assert a < 0 < c and a+b+c != 0
+        if a+b+c < 0:
+            form = (a+b+c, b+2*c, c)
+            transform = transform * fmpz_mat([[1,0],[1,1]])
+        else:
+            form = (a, b+2*a, a+b+c)
+            transform = transform * fmpz_mat([[1,1],[0,1]])
+        a,b,c = form
+        former_endpoint = a-b+c
+        before = ((former_endpoint, b-2*c, c) if former_endpoint < 0
+                  else (a, b-2*a, former_endpoint))
+        assert before == previous
+    assert form == start and transform.det() == 1 and min(transform.entries()) > 0
+    a,b,c = start
+    binary = fmpz_mat([[2*a,b],[b,2*c]])
+    assert transform.transpose()*binary*transform == binary
+    for power in (transform, transform*transform):
+        q,p = int(power[0,0]), int(power[1,0])
+        trace = int(power[0,0] + power[1,1])
+        assert 256 * discriminant * p**2 * trace**2 == 7 * (norm*q+mixed*p)**2 * (trace**2-4)
+    return len(visited), transform
+
+
+def summarize_edge_returns(orbits):
+    assert len(orbits) == 112 and len({w for w,j in orbits}) == 64
+    lengths = {key: data[0] for key,data in orbits.items()}
+    assert min(lengths.values()) == 33 and max(lengths.values()) == 9053
+    assert {key for key,value in lengths.items() if value == 9053} == {
+        ((3,3,0),2), ((3,3,2),0), ((3,3,3),0), ((3,3,3),2)}
+    length, matrix = orbits[(1,1,1),0]
+    assert length == 33 and matrix.tolist() == [[64,579],[21,190]]
+    gain = 2 * arb(2).log() / (arb(263)/256).log()
+    print("Fixed addresses: 112 eligible edges in 64 children; integer-form periods 33 to 9053; exact trace law at both returns")
+    for cycle, height in enumerate([219963, 14190850588], 1):
+        power = matrix**cycle
+        q,p = int(power[0,1]), int(power[1,1])
+        ratio = (1 + Fraction(p*p, (q+3*p)**2)) / (1+Fraction(7,256))
+        error = (arb(ratio.numerator) / ratio.denominator).log() * gain/2
+        assert height*error < arb.pi() < (height+1)*error
+        print("111 upper endpoint, periods",cycle,"integer observing height",height,
+              "scaled error", (height*error).str(14))
+
+
+def verify_native_address_tapes(tapes):
+    """Execute the 13 signed quaternion instructions specified in Quantum Geometry §30.10."""
+    def multiply(q, r):
+        a,b,c,d = q
+        e,f,g,h = r
+        return (a*e-b*f-c*g-d*h, a*f+b*e+c*h-d*g,
+                a*g-b*h+c*e+d*f, a*h+b*g-c*f+d*e)
+
+    def conj(q):
+        return (q[0], -q[1], -q[2], -q[3])
+
+    def scale(k, q):
+        return tuple(k*x for x in q)
+
+    letters = [(1,2,0,0),(1,0,2,0)]
+    blocks = [multiply(x,y) for x,y in product(letters, repeat=2)]
+    stages = [3,7,11,13]
+    instructions = [(scale(stages[i+1],conj(u)), 25*stages[i])
+                    for i in range(3) for u in blocks]
+    instructions.append(((3,0,0,0),13))
+
+    def prepare(digits):
+        q=(3,0,0,0)
+        for d in reversed(digits):
+            q=multiply(q,blocks[d])
+        return q
+
+    def execute(q):
+        trace = []
+        while True:
+            gates = []
+            for index,(num,den) in enumerate(instructions,1):
+                prod=multiply(q,num)
+                if all(x%den == 0 for x in prod):
+                    gates.append((index,tuple(x//den for x in prod)))
+            if not gates:
+                assert q == (3,0,0,0)
+                return trace
+            assert len(gates)==1
+            j,q=gates[0]
+            trace.append(j)
+            assert len(trace)<=92
+
+    assert prepare((0,1,2)) == (-321,-72,108,144)
+    assert execute(prepare((0,1,2))) == [1,6,11,13]
+    max_bits = 0
+    for digits in tapes:
+        initial = prepare(digits)
+        trace = execute(initial)
+        assert len(digits) == 69 and len(trace) == 92 and trace[3::4] == [13]*23
+        assert tuple((j-1) % 4 for j in trace if j != 13) == digits
+        max_bits = max(max_bits, max(abs(x).bit_length() for x in initial))
+    assert len(tapes) == 64 and max_bits == 162
+    print("Native address tapes: 64 initial cells, 23 frames, 92 unique transitions, maximum initial component bits", max_bits)
+
+
+def verify_aperture_gains(gamma, threshold):
+    """Use the first crossing of the first-zero-only response."""
+    first_crossing = (1-threshold).acos()/gamma
+    broad = (arb(10)/9).log()
+    narrow = (arb(126)/121).log()/2
+    assert first_crossing < arb("0.15256548578")
+    assert arb("1.37446") < first_crossing/broad < arb("1.37448")
+    assert arb("7.15286") < first_crossing/narrow < arb("7.15288")
+    assert arb("6.57880") < arb(2).log()/broad < arb("6.57882")
+    assert arb("34.23678") < arb(2).log()/narrow < arb("34.23681")
+    print("First compatibility gains", (first_crossing/broad).str(10), (first_crossing/narrow).str(10))
 
 
 def verify_common_drift(outputs, markers, pairs):
@@ -2473,6 +3031,11 @@ def verify_common_drift(outputs, markers, pairs):
     equal_slope = [(i, j, gap) for i, j, gap in retained
                    if markers[i][0] == markers[j][0]]
     assert len(equal_slope) == 6 and min(gap for _, _, gap in equal_slope) == 2
+    # A symbol 3 doubles the dyadic index of the suffix. Its parity separates
+    # every equal-slope pair left by the integer contrast y-z.
+    words = list(product(range(4), repeat=3))
+    assert all((words[i].count(3) - words[j].count(3)) % 2 == 1
+               for i, j, _ in equal_slope)
     n = fmpq_poly([3, 1])
     # Test the smallest and largest sets in the final, nested regime.
     full_gap = max(gap for _, _, gap in retained)
@@ -2570,17 +3133,32 @@ def verify_frame_signals():
     center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
     children = corners + [center]
     verify_registered_ray_gaps(children)
+    verify_inherited_apertures(children)
     counts = Counter()
+    mixed_minors = {}
     for word in product(range(4), repeat=3):
         matrix = children[word[0]] * children[word[1]] * children[word[2]]
         determinant = 2**word.count(3)
         assert matrix.det() == determinant
+        gram = matrix.transpose()*matrix
+        minor = int(gram[1,1]*gram[0,2]-gram[0,1]*gram[1,2])
+        mixed_minors[word] = minor
+        if word in ((3,1,0), (3,1,3)):
+            denominator = int((gram[1,1]+gram[0,1])*(gram[1,1]+gram[1,2]))
+            ratio = Fraction(denominator+minor, denominator)
+            expected = {(3,1,0): Fraction(714,713), (3,1,3): Fraction(506,507)}
+            assert ratio == expected[word]
         counts[tuple(int(x) for x in matrix.charpoly().coeffs())] += 1
         for frames in (1, 2, 9):
             columns = matrix**frames
             assert columns.det() == determinant**frames
             assert all(gcd(*(int(columns[i, j]) for i in range(3))) == 1
                        for j in range(3))
+    assert {word for word, minor in mixed_minors.items() if minor == 0} == {
+        (1,0,0), (1,0,1), (1,1,1), (1,2,1), (1,2,2)}
+    assert sum(minor > 0 for minor in mixed_minors.values()) == 51
+    assert sum(minor < 0 for minor in mixed_minors.values()) == 8
+    print("Transported right-corner Gram minor: 51 positive, 5 zero, 8 negative.")
     assert counts == {(-1, 3, -3, 1): 3, (-1, 5, -5, 1): 18,
                       (-1, 5, -7, 1): 6, (-2, -7, -4, 1): 9,
                       (-2, -7, -5, 1): 18, (-4, 11, -8, 1): 9,

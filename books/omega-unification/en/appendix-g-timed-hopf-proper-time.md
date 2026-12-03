@@ -30,6 +30,37 @@ $$
 
 The speed is $v_0(1+\epsilon\eta')$. In the proper-time integral the first variation vanishes because $\int_0^1\eta'=0$. With the direct route's fractional clock fixed, the two reflected minimizers of the full position record can respond at first order. A bump equal to one near $t=0.2834364\ldots$ and supported away from the other contact times lowers one minimum by $0.6414260\ldots\,\epsilon+O(\epsilon^2)$ and leaves the other minimum at its original value. For a fixed perturbation shape with a nonzero first variation, the resulting difference between the minima therefore scales as the square root of the proper-time loss. [Clock perturbation, contact derivatives, and the sharp energy bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295828284)
 
+## Closed right squares with the same clock and different frame transport {#ou-closed-right-square-frame-holonomy}
+
+Take perpendicular imaginary quaternion axes $I,J$, an acute angle $\alpha$, and the round total-space arcs through $1,A,AB,B,1$, where $A=\cos\alpha+I\sin\alpha$ and $B=\cos\alpha+J\sin\alpha$. The neighboring overlaps are $c=\cos\alpha$ and the diagonal overlaps are $c^2$. Thus every join is right. The loop returns to its starting spinor and its selected log-overlap clock, the sum of the negative logarithms of the four positive leg overlaps, is $-4\log c$.
+
+Write tangent vectors in the left-translated body frame. Along a round leg of relative quaternion $r$, a tangent with initial body value $v$ reaches the body value $r^{-1/2}vr^{1/2}$. Along the geodesic the component parallel to the initial direction follows its tangent and the ambient perpendicular component stays constant. These two facts give the conjugation formula. For $P=A^{1/2}$ and $Q=B^{1/2}$, the product of the four principal leg roots in route order is
+
+$$
+P Q B^{-1} P^{-1} B Q^{-1}=P Q^{-1}P^{-1}Q .
+$$
+
+The returned frame is conjugated by the inverse of this commutator. Its scalar part is $1-2\sin^4(\alpha/2)$, so its action on the tangent frame is a rotation through $4\arcsin(\sin^2(\alpha/2))$. For the continuous spin lift $H$ of the transported frame, AXIOM-Ω's signed comparison with identity is $(1+\operatorname{Re}H)/2$, here $1-\sin^4(\alpha/2)$. Its deficit is of order $\alpha^4$, while the frame angle is of order $\alpha^2$.
+
+Compare $m$ copies of the same square with $m$ squares alternating between $J$ and $-J$. The incoming tangent of each square at the root is $\pm J$, and the outgoing tangent of the next is $I$, so the joins between squares are also right. Both routes have the same endpoint and clock. Changing $J$ to $-J$ negates the second-order generator of frame rotation, so every alternate pair has operator error $O(\alpha^3)$ from the identity. In the limit $\alpha\to0$ with $m\alpha^2\to\tau>0$, the identical squares give a rotation of angle $\tau$ modulo $2\pi$ around $IJ$, and the alternating squares give the identity. The limiting frames differ exactly when $\tau\notin2\pi\mathbb Z$. The common clock tends to $2\tau$.
+
+## An axial frame reading separates one and two right corners {#ou-axial-frame-right-join-separation}
+
+Use the round unit spinor sphere and two routes with the same signed start and endpoint. Translate the start to $1$, and write the endpoint as $P=\cos d+n\sin d$ with $0<d<\pi/2$. Every leg is a shortest arc of positive angle less than $\pi/2$. Compare a two-leg route with one right corner and a three-leg route with two right corners. Each has total log-overlap clock equal to the direct endpoint clock $-\log\cos d$. For the two-leg route this follows from its right angle. Both routes can share the signed endpoint and clock. Their round Levi-Civita transports differ.
+
+For leg increments $g_1,\ldots,g_m$, put $F=g_1^{1/2}\cdots g_m^{1/2}$ with principal roots. The frame operation is conjugation by $\bar F$. Register it by the direct frame, so the comparison lift is $R=P^{1/2}\bar F$. Writing the endpoint root as $\cos(d/2)+n\sin(d/2)$ gives
+$$
+n\cdot\operatorname{Im}R
+=\frac{\operatorname{Re}F-\operatorname{Re}(\bar F P)}{2\sin(d/2)}.
+$$
+For two legs, $P=gh$ and $F=g^{1/2}h^{1/2}$. Cyclic invariance of the real part gives $\operatorname{Re}(\bar F P)=\operatorname{Re}(g^{1/2}h^{1/2})$. The axial component therefore vanishes.
+
+For three legs $g=e^{aU}$, $h=e^{bV}$ with $U\perp V$. The last axis is perpendicular to $V$ by the second right angle, and to $\operatorname{Im}(gh)$ by clock closure. With $K=UV$ the last increment of angle $c$ is $l=h^{-1/2}e^{\pm cK}h^{1/2}$. Let $A,B,C$ be the half-angle cosines, $X,Y$ the first two half-angle sines, and $Z=\pm\sin(c/2)$. Now $F=g^{1/2}e^{\pm cK/2}h^{1/2}$ and $P=ghl$, so $\operatorname{Re}F=ABC+XYZ$ and $\operatorname{Re}(\bar F P)=ABC-XYZ$. The axial component is $XYZ/\sin(d/2)\ne0$, and vanishing is invariant under reversing the sign of a lift.
+
+Take two directed orthogonal unit inputs $u,v$ with $u\times v=n$. Their transported vectors supply the scalar $k=v\cdot\operatorname{Ad}_R u-u\cdot\operatorname{Ad}_R v=4\operatorname{Re}R\,n\cdot\operatorname{Im}R$. The two-leg value is zero. For the three-leg lift, $\operatorname{Re}R>0$ by the two scalar identities, so $k\ne0$. Under ambient error $\varepsilon$ on each vector, the scalar error is at most $2\varepsilon$ and both error extremes are attainable. The two scalar error intervals first meet at $\varepsilon=|k|/4$. [Directed Hopf report and lift sign](https://github.com/the-omega-institute/trureturing-books/blob/4979205b804e097d5a65311f8bf96ae3fc5cbb2c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L13)
+
+In the equal Cayley calibration $a=b=c=2\arctan(1/(2\gamma))$, set $t=1/(2\gamma)$. Since $\cos d=\cos^3a$, the axial magnitude is $t^2/\sqrt{3+t^4}$, and the real part is $1/\sqrt{1+3t^4}$. Hence $|k|=4t^2/\sqrt{(3+t^4)(1+3t^4)}\sim1/(\sqrt3\,\gamma^2)$. Classical RH [@thm-ou-ch03-imported-rh] supplies the critical-line ordinates for this calibration. Exact symbolic and rational cases are replayed by `books/omega-unification/replay/right-join-axial-frame-certificate.py`.
+
 ## Proper time from a timed Hopf projection {#ou-native-timed-projection-proper-time}
 
 `MODEL` In the static product spacetime with metric $-dT^2+ds_{S^3}^2$, use the unit sphere and take a constant speed cap $v\in(0,1)$. Put $p(\alpha,\beta)=A e^{-k\alpha}e^{i\beta}$ with $A=(i+k)/\sqrt2$, and take $a,b\in(0,\arctan(1/28)]$. The two successive right corners join $(a,-b)$, $(a,b)$, $(-a,b)$ and $(-a,-b)$. The direct arc keeps $\beta=-b$. Traverse every moving arc at speed $v$ and give the direct route waits of $2b/v$ at both endpoints. Both routes then have the same signed endpoints and laboratory duration $(2a+4b)/v$. Their $i$-axis Hopf readings agree at every time because the projection depends only on $\alpha$.
