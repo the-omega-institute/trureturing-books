@@ -112,6 +112,7 @@
     - [Stability of Loop Comparisons with Three Selected Suffixes](appendix-g-adaptive-suffix-stability.md)
   - [G.4 Periodic Probes and Rotation Axes](ch03-s04-s06-periodic-probes-and-rotation-axes.md)
   - [G.5 Clocked Rectangles and Observer Readouts](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
+    - [G.5.9 Arrival time and proper time along two routes](appendix-g-two-route-arrival-and-proper-time.md)
     - [Frame transport and smooth steering at reunion](ch03-lorentz-reunion-and-smooth-steering.md)
   - [G.6 Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
   - [Haar Moments of Bilateral Gates and Denominators for Equal-Weight Preparations](appendix-a-native-haar-moment-denominators.md)
