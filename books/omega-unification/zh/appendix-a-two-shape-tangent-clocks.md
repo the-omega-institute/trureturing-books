@@ -431,7 +431,7 @@ $$
 
 正交拼接只在固定容差内成立时，读数还有多少自由度？取 $x=-\log\cos a$，将读数记为 $f(x)$，要求 $f(0)=0$ 且 $f\ge0$。若对所有 $x,y\ge0$ 均有 $|f(x+y)-f(x)-f(y)|\le\varepsilon$，则存在唯一的 $K\ge0$，使 $|f(x)-Kx|\le\varepsilon$ 处处成立。数列 $2^{-n}f(2^nx)$ 的相邻差由 $\varepsilon/2^{n+1}$ 包络，其极限可加且非负，因而为线性函数。取 $f(x)=Kx+\varepsilon(1-e^{-x})$，其误差在极限达到这一界。[Hyers 的稳定性论证](https://doi.org/10.1073/pnas.27.4.222)
 
-标定范围有界时，锐常数随之改变。若只在 $x+y\le L$ 上已知同一误差界，其中 $L>0$，则在 $[0,L]$ 上有 $|f(x)-xf(L)/L|\le2\varepsilon$。对 $0\le r<L$，把 $nL+r$ 处的函数值延拓为 $nf(L)+f(r)$。相加后越过 $L$ 的整数倍时，按距 $L$ 的余量切分其中一个加数，即可两次应用原误差界。延拓所得非负函数的拼接误差至多为 $2\varepsilon$，极限斜率为 $f(L)/L$。取 $L=\varepsilon=1$，对 $x>0$ 令 $f(x)=2\lceil Mx\rceil-1$，其中 $M$ 为正整数，另令 $f(0)=0$。其拼接误差至多为一。在略大于 $1-1/M$ 处，与端点标定之差可随 $M$ 增大逼近二。若可用全范围选择斜率，最小一致误差的锐界为 $\varepsilon$。这些结论都要求误差界在相应连续范围内的所有双弧组合上一致成立。 [有限范围内的拟合](#ou-clock-free-finite-calibration)
+标定范围有界时，锐常数随之改变。若只在 $x+y\le L$ 上已知同一误差界，其中 $L>0$，则在 $[0,L]$ 上有 $|f(x)-xf(L)/L|\le2\varepsilon$。对 $0\le r<L$，把 $nL+r$ 处的函数值延拓为 $nf(L)+f(r)$。相加后越过 $L$ 的整数倍时，按距 $L$ 的余量切分其中一个加数，即可两次应用原误差界。延拓所得非负函数的拼接误差至多为 $2\varepsilon$，极限斜率为 $f(L)/L$。取 $L=\varepsilon=1$，对 $x>0$ 令 $f(x)=2\lceil Mx\rceil-1$，其中 $M$ 为正整数，另令 $f(0)=0$。其拼接误差至多为一。在略大于 $1-1/M$ 处，与端点标定之差可随 $M$ 增大逼近二。若可用全范围选择斜率，最小一致误差的锐界为 $\varepsilon$。这些结论都要求误差界在相应连续范围内的所有双弧组合上一致成立。 [有限范围内的拟合](#ou-clock-free-finite-calibration) [由原始复合读数标定时间](appendix-a-observed-clock-composition.md)
 
 ## 用有符号通量标定平移图表 {#ou-chart-flux-translations}
 

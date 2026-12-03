@@ -61,6 +61,8 @@ $$
 **三道正交记忆大圆切割（`1 → 1/2 → 1/4 → 1/8`）与三直角信息原胞生成实验卡（`three-cuts-to-one-eighth-octant`）。** 舞台中央悬浮带青色（$x = 0, y = 0$）与品红色（$z = 0$）切面环线的球体，随三道正交切分依次落下，球面份额从整球 `1` 经半球 `1/2`、月牙 `1/4` 收束至紫色三直角八分球极小圆弧原胞 $\mathcal{E}_{1/8}$，将射线 `(3, 4, 12)/13` 的八枚带号副本从品红色混叠簇逐级筛至唯一的青色正卦限代表点并投向墨色读数单纯形板（消除 `8 → 4 → 2 → 1` 符号混叠）。网页图中可拖动播放滑杆逐刀回看（蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)，绿色 `LEAN ✓` 锚定 [`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities)）。
 :::
 
+在同一平面上保留两条正交线的标签，还可以定量追问带误差的平方读数能恢复多准的方向。先横转、再投影回原平面，用两个已知的预转设置各测一对喉道保真度，就得到一个对所有实方向都有界的反演。[四个有标签喉道读数的方向误差](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#ex-ch30-four-labelled-throat-readings)
+
 以三根正交纯虚基矢 $\mathbf{e}_1 = (0,1,0,0)$、$\mathbf{e}_2 = (0,0,1,0)$、$\mathbf{e}_3 = (0,0,0,1)$ 为顶点的三直角八分球原胞 $\mathcal{E}_{1/8}$，同时锁死三项无可替代的几何极值（`手工推导` / `NUM` + `LEAN ✓`）：
 
 1. **三射线巴格曼—格拉姆行列式的全局极值 `detGram3(e₁, e₂, e₃) ≡ 1`**：由阿达马（Hadamard）不等式与 [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg)，任意非零三射线的归一化格拉姆行列式恒满足 $0 \le \operatorname{detGram3}(a, b, c) \le 1$（共大圆退化为 $0$，半步三元组 $(\mathbf{1}, p_{1/2}, q_{1/2})$ 取 $\frac{1}{4}$，见 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)），唯独两两正交的 $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$ 抵达全局上确界 $\operatorname{detGram3}(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3) = \det \mathbf{I}_3 \equiv 1$，以零串扰承载三路完全独立的比较信息；
@@ -261,6 +263,14 @@ $$
 
    在射影球面上呈周期 $3$（$120^\circ$ 三拍闭合），在旋量双覆叠上呈周期 $6$（[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)），证明时间、空间与相位只是同一枚原胞在 $120^\circ$ 轮换下的三个平权侧面；
 
+   `ARGUED` 把原胞的方向用来校准上一节的六位双侧门。保持门及读头固定，把输入旋量改为 $q=(a,bn)/N$，其中 $n$ 是单位方向，$N=\sqrt{a^2+b^2}$，$a\ge4b>0$。对完整旋量用欧氏弦长，对射影旋量取两种整体符号中较短的弦。写 $M=\max_i|n_i|$、$S=\sum_i|n_i|$，两种读法下，64 个地址中两个不同地址间的最小距离均为
+   $$
+   d(n)=\frac bN\min\!\left(2\sqrt{1-M^2},\sqrt{3-S^2}\right).
+   $$
+   坐标轴与体对角线上都有地址重合，其他方向用一次已知接线就能逐项读回整张计数表。于是[上一节有限零点样本](ch30-s06-information-generability-and-missing-arc-gaps.md#sec-ch30-6-3)中两个空地址可以用一次采集确认。要使噪声容限最大，取 $\varphi=(1+\sqrt5)/2$，将 $(1,\varphi^{-1},0)$ 归一化后作任意符号及坐标置换。此时最小弦长为 $(b/N)\sqrt{2(1-1/\sqrt5)}$，欧氏误差严格小于半弦长时可作最近点解码。
+
+   可直接从门的四元数乘法看出此式。把地址 $w$ 的门记为 $T_w$，对 $\varepsilon=\pm1$ 分别比较 $T_w(q)$ 与 $\varepsilon T_v(q)$，再取较短的射影弦。若 $T_w(1)\ne\varepsilon T_v(1)$，三角不等式给出该符号下的下界 $(a-2b)/N\ge2b/N$。若两标量像在该符号下重合，平方弦长除以 $(b/N)^2$ 后恰有七种形式，即三个 $4(1-n_i^2)$ 和四个 $3-(\pm n_1\pm n_2\pm n_3)^2$，符号按整体反转配对。每种形式都有地址对达到。将绝对分量排序为 $x\ge y\ge z$。固定 $x\ge1/\sqrt2$ 时取 $z=0$ 使第二项最大，令 $x=\cos\alpha,\;y=\sin\alpha$，两项在 $\tan^2\alpha+\tan\alpha=1$ 处相交。若 $x\le1/\sqrt2$，则 $S\ge\sqrt2$，使第二项至多为一。两条实际终端 $(a,b)=(745,144),(756,65)$ 均满足前提。 [全卦限的门对证书与两个终端的复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368228882)
+
 3. **带墙单胞离散对称群 $C_{3v} \cong S_3$ 对比八卦限拼合整球连续 $\mathrm{SO}(3)$ 各向同性**：严守几何边界，单枚有界八分球 $\mathcal{E}_{1/8}$ 因保留三道正交边墙 $\{x=0, y=0, z=0\}$，其全局保形群是 $6$ 阶离散轴置换群 $C_{3v} \cong S_3$ 而非完整 $\mathrm{SO}(3)$——正对应[§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)中主动切开视界窗的观察者活性态 `Auric`（$5d^8$，单标架携带无迹四极 $(-\frac{4}{7}, -\frac{4}{7}, +\frac{8}{7})$，见 [`orbital_quadrupole`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole)）；一旦将 $2^3 = 8$ 枚带号八分球 $\mathcal{E}_{\boldsymbol{\sigma}}$ 沿十二段内部四分之一圆弧正反拼合，全部内墙依 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 成对抵消，当场恢复无折痕的完整 $\mathrm{SO}(3)$ 球面连续各向同性（对应 [`full_orbital_quadrupole`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.full_orbital_quadrupole) 闭壳归零与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation) 球面哈尔各向异性全湮灭）！
 
 ::: {.viz src="octant-taiji-sphere-nesting-sandbox" preset="eight-octant-assembly-and-taiji-seam" height="540"}
@@ -298,7 +308,9 @@ $$
 
 题记收官处指出：**“一个太极可以分成两个圆，两个圆又可以分为两个太极，这似乎是一种自相似的嵌套。那么极小圆弧体上应该也对应这种嵌套关系。”** 当这一递归分形从平面太极投影回极小圆弧体 $\mathcal{B}_\Omega$ 与球面原胞 $\mathcal{E}_{1/8}$ 时，可分别在一维轴向、二维球面与三维立方体八叉格中展开为 **$2^L$、$4^L$、$8^L$ 三重有理自相似嵌套**。
 
-球面四叉树保留顶点的有理射线。各个子胞的面积份额是否也有理？首层中心胞与三个角胞的份额不同，四胞之和精确回到根胞的份额。
+`ARGUED` 有理射线可以按长度一归一化。若还要求归一化后的三个方向余弦全为有理数，上一节的六位门就给出一个可逐级加密的例子。将方向写成最简形式 $(x,y,z)/H$，取 $x\ge y\ge z\ge0$，则 $x^2+y^2+z^2=H^2$。按 $(b/N)^2$ 归一化，最小地址弦长平方为 $\min\{4(H^2-x^2),3H^2-(x+y+z)^2\}/H^2$。在所有最简分母不超过给定上限的方向中，$(45,28,0)/53$ 的读数 $3098/2809$ 从上限 53 保持到 2984。上限增至 2985，$(2540,1568,1)/2985$ 将纪录提高至 $393380/356409$，严格超过此范围内的每一条平面轴。上限增至 3545 时最优轴重回平面，4211 时又进入卦限内部。对整数球方程逐分母枚举，并同时用上式两项剪去无法改进纪录的点，即可复核这些有限纪录。实数最优角仍可由平面有理轴逼近，取趋于 $\tan(\alpha_*/2)$ 的分数 $P/Q$，相应的轴是 $(Q^2-P^2,2PQ,0)/(Q^2+P^2)$。 [分母上限的精确枚举与剪枝证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368283011)
+
+球面四叉树保留顶点的有理射线。用整胞能拼出哪些有理面积份额？先从首层的中心胞与三个角胞算起。
 
 ::: {.example #ex-ch30-octant-extremality-and-dyadic-midpoint-audit title="定量核验：纵向 $2^L$ 同位相似守恒、球面 $4^L$ 本原和四叉树的面积份额与 $8^L$ 视界停机对账"}
 下面用有理算术和球面几何比较三种递推。
@@ -323,33 +335,133 @@ $$
    =\tfrac14.
    $$
 
-   球面份额为 $A=\widehat E/2$。如果 $\alpha$ 有理，$z=e^{2\pi\mathrm{i}\alpha}$ 就是单位根，$z+z^{-1}=2/3$ 是有理代数整数，理应为整数。这一矛盾说明 $\alpha$ 无理，所以首层四个子胞的面积份额都无理。
+   以 $A=\widehat E/2$ 记面积占整球的份额。若 $\alpha$ 有理，则 $z=e^{2\pi\mathrm{i}\alpha}$ 是单位根，其迹 $z+z^{-1}=2/3$ 是有理代数整数，必须为整数。因此 $\alpha$ 无理。若选 $n$ 个中心胞与 $k$ 个角胞，总角盈中 $\alpha$ 的系数为 $3n-k$。在 $n\in\{0,1\}$、$0\le k\le3$ 的范围内，只有全不选或全选才使该系数为零。
 
-   为什么第二层及以后也一样？沿球心方向把射线 $v$ 投到平面 $x+y+z=1$，投影为 $p(v)=v/s(v)$，其中 $s(v)=v_1+v_2+v_3$。大圆短弧投成线段。分点 $p(a+b)$ 是 $p(a)$ 和 $p(b)$ 分别以 $s(a),s(b)>0$ 为权重的加权平均，约去公因数不改变投影。因此每条边的分点严格位于边的内部，共边两侧取同一点。连接三处分点，将每个平面三角形分成四个非退化三角形，内部互不相交。投回球面后，这在任一有限深度都给出嵌套的剖分。
+   要量出剖分的尺度，先沿球心方向把射线 $v$ 投到平面 $x+y+z=1$，记 $p(v)=v/s(v)$，其中 $s(v)=v_1+v_2+v_3$。大圆短弧投成线段。分点 $p(a+b)$ 是 $p(a)$ 和 $p(b)$ 以 $s(a),s(b)>0$ 为权重的平均，因此严格位于边的内部，共边两侧取同一点。连接三处分点，将每个平面三角形分成四个非退化三角形，内部互不相交。投回球面后，在任一有限深度都得到嵌套剖分。
 
-   对整数顶点代表 $a,b,c$，令 $d=\lvert\det[a,b,c]\rvert$，记弧度角盈为 $E=4\pi A$。将立体角公式的分子和分母同乘 $\lVert a\rVert\lVert b\rVert\lVert c\rVert$，得 $\tan(E/2)=d/S$。[立体角公式](#sec-ch30-octant-area-inverse)
+   记 $h=(1,1,1)$，把整向量的坐标逐项模 $2$。根胞的三个顶点及三个两两之和都避开 $0,h$。若母胞有这一性质，先看未经约分的子胞。角胞 $(a,a+b,a+c)$ 的三条边和模 $2$ 为 $b,c,b+c$，其余角胞可轮换得到。中心胞 $(a+b,b+c,c+a)$ 的三条边和模 $2$ 仍为母胞的三条边和。因此子胞的顶点与边和仍避开 $0,h$。
+
+   根胞的行列式绝对值为 $1$。若母胞的行列式绝对值为 $2$ 的幂，每个边和的坐标公因数都整除这个幂，例如 $\det[a,a+b,c]=\det[a,b,c]$。边和又有奇坐标，所以已是本原向量，递推中无需约分。未经约分的角胞保持行列式绝对值，中心胞的行列式是 $\det[a,b,c]$ 的两倍。因此行列式与模 $2$ 的性质同时传到每个子胞。
+
+   取深度 $L$ 的任意地址，记其中选择中心胞的次数为 $k$。沿地址从根胞起算，每一步选角胞保持格指数 $D=|\det[a,b,c]|$，选中心胞将它翻倍，故 $D=2^k$。从 $L$ 步中选出这 $k$ 步，其余每步各有三个角胞可选，于是具有该指数的地址恰有 $\binom{L}{k}3^{L-k}$ 个。三级的 $64$ 个地址中，$D=1,2,4,8$ 的重数依次为 $27,27,9,1$。每个地址指定一个球面胞，面积还取决于三条顶点射线的夹角。[格指数与地址计数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370039151)
+
+   在任一平面 $\ell(v)=1$ 上也能用相同的加权平均，其中 $\ell$ 是在起始胞三条顶点射线上为正的线性函数。由于边和不约分，权重 $\ell(v)$ 也直接相加。从三个权重相等的胞出发，分裂 $j$ 次后，各胞的最大与最小权重之比至多为 $j+1$。角胞保留一个权重 $u$，另两个权重至多为 $u+M$，其中 $M$ 是母胞的最大权重，因此比值至多加 $1$。中心胞的两两和不会增大比值，因为 $u\le v\le w$ 时有 $(v+w)/(u+v)\le w/u$。下一层中，每条子边的两端都在某个共同母顶点上分到至少 $1/(j+2)$ 的重心权重。这个母顶点可以是保留的角点，也可以是两个分点所在母边的公共端点。扣除这份共同权重后，两端的余量各自仍来自母三角形内的点，所以每条子边的长度至多为母胞直径的 $(j+1)/(j+2)$，子胞直径也满足同一界。
+
+   根胞在 $x+y+z=1$ 上的三个权重都为 $1$。因此深度 $L$ 的投影直径至多为 $\sqrt2/(L+1)$。反复保留 $\mathbf e_1$ 所得角胞的射线为 $\mathbf e_1,L\mathbf e_1+\mathbf e_2,L\mathbf e_1+\mathbf e_3$，后两条射线的投影使直径取等。深度 $L$ 的最大投影面积为根胞投影面积的 $1/(L+1)^2$，仍由这条分支取等。在 $x+y+z=1$ 平面上，三角形面积与投影顶点的行列式绝对值成正比。母胞的三个权重为 $u,v,w$ 时，保留 $u$ 的角胞面积比为 $vw/((u+v)(u+w))$，中心胞面积比为 $2uvw/((u+v)(v+w)(w+u))\le 1/4$。两者都至多为 $((j+1)/(j+2))^2$。逐层相乘即得面积上界，而反复保留 $\mathbf e_1$ 时两条投影极边分别为根胞对应边的 $1/(L+1)$，面积取等。
+
+   要得到球面上的精确角直径，从首层四胞分别开始投影。$\mathbf e_i$ 处的角胞投到 $x_i=1$，中心胞投到 $x+y+z=2$。每组三个首层代表都已在所选平面上，投影权重相等，直径为 $\sqrt2$，任意两个代表的内积（包括自身内积）都至少为 $1$。所以深度 $L\ge1$ 的任一胞中，任意两点的投影 $P,Q$ 满足 $\lVert P-Q\rVert\le\sqrt2/L$ 和 $P\cdot Q\ge1$，后一个不等式由凸组合得到。由算术平均不小于几何平均，
 
    $$
-   \begin{aligned}
-   S={}&\lVert a\rVert\lVert b\rVert\lVert c\rVert
-   +(a\cdot b)\lVert c\rVert\\
-   &+(b\cdot c)\lVert a\rVert+(c\cdot a)\lVert b\rVert .
-   \end{aligned}
+   \lVert P\rVert\lVert Q\rVert
+   \le P\cdot Q+\tfrac12\lVert P-Q\rVert^2.
    $$
 
-   各坐标非负。将 $S$ 中的每个范数换成该向量的最大坐标，得整数下界 $B$。第二层的五类代表如下，每一类由坐标置换生成。前三行来自 $\mathbf e_1$ 处的首层角胞，其三个分点沿 $(2,1,0),(2,1,1),(2,0,1)$。后两行来自首层中心胞，其三个分点沿 $(2,1,1)$ 的三个坐标排列。
+   因此球面距离的余弦至少为 $L^2/(L^2+1)$。反复保留 $\mathbf e_1$ 所得的后两条射线取等。深度 $L$ 的最大球面直径恰为 $\arccos(L^2/(L^2+1))$ 弧度，$L=0$ 时也给出根胞的 $\pi/2$。它随深度增大按 $\sqrt2/L$ 渐近衰减。
 
-   | 顶点代表 $(a,b,c)$ | 胞数 | $d$ | $B$ |
-   | --- | ---: | ---: | ---: |
-   | $(1,0,0),(2,1,0),(2,0,1)$ | 3 | 1 | 16 |
-   | $(2,1,0),(1,1,0),(2,1,1)$ | 6 | 1 | 21 |
-   | $(2,1,1),(2,0,1),(2,1,0)$ | 3 | 2 | 36 |
-   | $(0,1,1),(1,1,2),(1,2,1)$ | 3 | 2 | 21 |
-   | $(2,1,1),(1,2,1),(1,1,2)$ | 1 | 4 | 38 |
+   本原代表的长度还能识别全中心分支（手工推导）。将保留第 $1,2,3$ 列的角胞依次记作 $0,1,2$，中心胞记作 $3$。对母胞 $(a,b,c)$，四个有序子胞依次为 $(a,a+b,a+c)$、$(a+b,b,b+c)$、$(a+c,b+c,c)$、$(b+c,c+a,a+b)$。中心步以矩阵 $C=J-I$ 右乘列矩阵，其中 $J$ 的元素全为 $1$。任意深度 $n\ge0$ 的三个本原列向量的平方范数同属一个正有理平方类，当且仅当地址为 $3^n$，即每一步都选中心胞。两个正有理数同平方类是指它们的比为有理数的平方。
 
-   十六个第二层子胞均有 $S\ge B>8d$，故 $0<E<2\arctan(1/8)<1/4<\pi/12$。更深的子胞具有正面积，又包含于第二层的某个子胞，同样满足此界。对每个子胞，取各边两端的整数向量的叉积，并选取与对顶点的内积为正的符号，得到三个整数向内法向量。它们是顶点向量对偶基的非零倍数，因而线性无关。三个向内半空间恰好要求点在顶点基下的坐标非负，从而切出该子胞。按单胞分母判据，若 $A$ 有理，则 $48A$ 必为整数，但 $0<48A<1$。由此，根胞是唯一具有有理面积份额的胞。[单胞分母判据](#sec-ch30-octant-area-inverse)
+   取末胞三列的一个非零非负线性组合 $u$，令 $P_u$ 为到 $u^\perp$ 的正交投影。子胞列向量是母列的非负组合，因此每个祖先胞都能用本胞的列向量 $v_i$ 非负线性表示 $u$。把这些系数除以其总和，便得 $0=\sum_i\lambda_i P_u v_i$，其中 $\lambda_i\ge0$ 且 $\sum_i\lambda_i=1$。若母胞三列的投影直径为 $D_u$，则 $\lVert P_u v_i\rVert\le D_u$，因为 $P_u v_i$ 等于各差 $P_u(v_i-v_j)$ 的加权平均。角胞 $(a,a+b,a+c)$ 的三条投影边差分别是 $P_u b,P_u c,P_u(b-c)$ 或其相反向量，长度都至多为 $D_u$。其余角胞只需换列。中心步将每列 $v_i$ 换成 $\sum_j v_j-v_i$，同一对列的差反号，直径不变。根胞的列差长度为 $\sqrt2$，正交投影不会拉长。于是整条祖先链的投影直径都至多为 $\sqrt2$。
 
-   四个子胞的面积之和等于各自母胞的面积。因此，任一有限层的 $4^L$ 个胞合计恒占整球面的 $1/8$，总角盈恒为 $\frac{1}{4}$ 周。上式中以同一个 $\alpha$ 写出的相消属于首层。从第二层起，每组兄弟胞相加恢复的是各自母胞的无理份额。
+   对末胞一条边的两列 $x,y$，令 $F(x,y)=\lVert x\rVert\lVert y\rVert-x\cdot y$。列向量线性无关，故柯西—施瓦茨不等式给出 $F>0$。范数在连接 $y$ 到 $x$ 的线段上可微，因为线段不经过原点。由中值定理，存在 $u=(1-t)y+tx$（$0<t<1$），使 $(x-y)\cdot u/\lVert u\rVert=\lVert x\rVert-\lVert y\rVert$。因此 $2F=\lVert x-y\rVert^2-(\lVert x\rVert-\lVert y\rVert)^2=\lVert P_u(x-y)\rVert^2\le2$。
+
+   若地址含角步，将最后一个角步的母列记为 $a,b,c$，其中 $a$ 是保留列。标记 $(a,a+b)$ 与 $(a,a+c)$ 所在的两对列位。之后每次中心步只让这些列位的差反号，所以末胞这两条边的列差分别为 $\pm b$ 和 $\pm c$。先取第一条边的中值方向 $u$。若角步之后没有中心步，则 $u$ 在母列 $b$ 上的系数由端点 $a+b$ 提供，严格为正。若随后恰有一步中心步，$C$ 的任意两列之和逐项为正。若有两步以上，$C^2=J+I$ 逐项为正，再右乘 $C$ 仍逐项为正。因此只要有中心步，$u$ 便以正系数使用角胞的全部三列，包括 $a+b$，展开到母列时 $b$ 的系数仍为正。归一化系数后 $\lambda_b>0$，于是 $\lVert P_u b\rVert\le(1-\lambda_b)\sqrt2<\sqrt2$，因为加权平均中 $P_u(b-b)=0$。第二条边对 $c$ 同理，两条标记边均有 $F<1$。
+
+   一条边的两个平方范数 $A,B$ 同平方类，当且仅当 $AB$ 是有理数的平方，因为 $AB=(A/B)B^2$。若 $\sqrt{AB}$ 为有理数，其平方为整数，故其既约分母为 $1$。由于点积也是整数，$F$ 必为正整数。因此任何包含角步的地址至少有两条边连接不同平方类的顶点。反之，全中心胞的列矩阵 $C^n$ 与所有坐标置换矩阵可交换，三列互为坐标置换，范数相等。各列差与根胞的对应列差只差一个符号，所以三条边均有 $2F=2$。这也包括 $n=0$ 的根胞。
+
+   例如，$000$ 的列为 $(1,0,0),(3,1,0),(3,0,1)$，平方范数为 $1,10,10$，行列式为 $1$。从保留列出发的两边都有 $F=\sqrt{10}-3<1$，第三边的 $F=10-9=1$。由 $C^3=3J-I$，$333$ 的列为 $(2,3,3),(3,2,3),(3,3,2)$，行列式 $d=8$。三个平方范数均为 $22$，两两点积为 $21$，故三边均有 $F=1$。
+
+   从根胞按四个更新式枚举到深度 $6$，共核对 $5\,461$ 个胞。令 $A_x=x\cdot x,\ A_y=y\cdot y,\ p=x\cdot y$，用整数检验每条边的 $p^2<A_x A_y\le(p+1)^2$，以及两条标记边的严格上界。再逐边检验 $A_x A_y$ 是否为完全平方数，每层恰有一个胞的三条边都通过平方检验。
+
+   对于面积为 $E$ 的正向单胞边界，同样的范数积用于计算以首条射线为基点的量子比特贝里本征相位 $e^{-\mathrm i E/2}$ 中的归一化点积，而实际测量该相位须实现闭路并与相位参考比较。[§30.10.1](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#sec-ch30-10-1)
+
+   **各层的最大球面面积。** 记单位球面胞的面积为 $E=4\pi A$，对其整数顶点代表 $a,b,c$ 记 $d=\lvert\det[a,b,c]\rvert$。将立体角公式的分子与分母同乘三个范数，得到 $E=2\arctan(d/S)$，分母如下。[立体角公式](#sec-ch30-octant-area-inverse)
+
+   $$
+   S=\lVert a\rVert\lVert b\rVert\lVert c\rVert
+      +(a\cdot b)\lVert c\rVert+(b\cdot c)\lVert a\rVert+(c\cdot a)\lVert b\rVert>0.
+   $$
+
+   从第 $4$ 层起，恰有三个反复保留坐标极点的角胞达到最大面积。以 $\mathbf e_1$ 为例，三个顶点代表为 $(1,0,0),(L,1,0),(L,0,1)$。它们给出 $d=1$ 和 $S=(\sqrt{L^2+1}+L)^2$，所以最大面积为
+
+   $$
+   E_{\max}(L)=2\arctan\!\left(\frac{1}{(\sqrt{L^2+1}+L)^2}\right)
+      \sim \frac{1}{2L^2}.
+   $$
+
+   前四层的最大胞如下。每行列出一组顶点代表，坐标置换给出该层全部并列者。第三层的最大胞由首层中心胞的一个顶点连续保留两次得到，面积略大于同层极点角胞。
+
+   | 深度 $L$ | 最大胞的顶点代表 | 最大胞数 | 最大值 $\tan(E/2)$ |
+   | ---: | --- | ---: | ---: |
+   | 0 | $(1,0,0),(0,1,0),(0,0,1)$ | 1 | $1$ |
+   | 1 | $(1,1,0),(1,0,1),(0,1,1)$ | 1 | $2/(5\sqrt2)$ |
+   | 2 | $(2,1,1),(1,2,1),(1,1,2)$ | 1 | $4/(21\sqrt6)$ |
+   | 3 | $(0,1,1),(1,2,3),(1,3,2)$ | 3 | $2/(27\sqrt2+10\sqrt{14})$ |
+
+   要比较更深层的胞，取经过任一起始胞三个整数代表的平面 $\ell(v)=1$。设此平面距球心为 $h$，三角形内的最小范数为 $m$。三个起始权重均为 $1$，上文的投影面积收缩公式适用于这个平面。由行列式计算四面体体积，起始投影三角形的面积为 $d/(2h)$。径向投影 $v\mapsto v/\lVert v\rVert$ 的微分先把切向量正交投到 $v^\perp$，再除以 $\lVert v\rVert$。这两步对面积的缩放因子分别为 $h/\lVert v\rVert$ 和 $1/\lVert v\rVert^2$，故球面面积密度为 $h/\lVert v\rVert^3$。再细分 $s$ 层后，每胞面积至多为 $d/[2m^3(s+1)^2]$。
+
+   第二层除三个极点角胞外，有以下四类起始胞。右列的线性条件在整个投影三角形上成立，由柯西–施瓦茨不等式可得各类皆满足 $d/(2m^3)\le 1/\sqrt8$。
+
+   | 顶点代表 | $d$ | 投影三角形上的条件 |
+   | --- | ---: | --- |
+   | $(2,1,0),(1,1,0),(2,1,1)$ | 1 | $x+y\ge2$ |
+   | $(2,1,1),(2,0,1),(2,1,0)$ | 2 | $x\ge2$ |
+   | $(0,1,1),(1,1,2),(1,2,1)$ | 2 | $y+z\ge2$ |
+   | $(2,1,1),(1,2,1),(1,1,2)$ | 4 | $x+y+z=4$ |
+
+   因此这些起始胞的第 $L$ 层后代面积至多为 $1/[\sqrt8(L-1)^2]$。若某胞在连续保留 $\mathbf e_1$ 达 $k$ 层后才首次离开该极点分支，其中 $2\le k\le L-1$，则离开的三个子胞由 $(1,0,0),(k,1,0),(k,0,1)$ 分裂得到，各顶点满足 $x\ge k$，各胞的 $d\le2$。其第 $L$ 层后代面积至多为 $1/[k^3(L-k)^2]$。分母的对数关于 $k$ 凹，故分母的最小值在端点取得。$L\ge7$ 时，两端的 $8(L-2)^2$ 与 $(L-1)^3$ 均大于 $\sqrt8(L-1)^2$。
+
+   把第 $L$ 层的极点角胞投到 $x=1$，得到直角边长为 $1/L$ 的三角形，其中 $\lVert v\rVert\le\sqrt{1+L^{-2}}$。由同一面积密度，其球面面积至少为 $1/[2L^2(1+L^{-2})^{3/2}]$。它严格超过上述竞争胞上界，因为 $\sqrt2(1-1/L)^2>(1+L^{-2})^{3/2}$ 在 $L=7$ 成立（平方后可验 $2\cdot6^4\cdot49>50^3$），且左侧随 $L$ 增大，右侧随 $L$ 减小。
+
+   第 $0$ 至 $6$ 层可用整数精确复核。从根胞出发，按三次边和生成三个角胞和一个中心胞。取 $T=2^{16}$，用 $r=\lfloor\sqrt{T^2\,v\cdot v}\rfloor$ 将每个范数夹在 $r/T$ 与 $(r+1)/T$ 之间。各内积均非负，代入相应端点便得到 $S$ 的下界 $S^-$ 与上界 $S^+$。对每层选表中代表或相应的极点角胞，记其数据为 $d_*,S_*^+$。检验同层每个其余胞是否由坐标置换得到，或满足整数交叉比较 $dS_*^+<d_* S^-$（先同乘 $T^3$）。逐层通过严格比较的胞数为 $0,3,15,61,253,1021,4093$，余下的全是所选代表的坐标置换。
+
+   **任意有限层的整胞并集。** 对任意有限个整胞，先把较粗的胞替换为所选最深层的后代，再取并集。同层胞的内部互不相交。每层的 $4^L$ 个胞合计占整球的 $1/8$，总角盈为 $1/4$ 周。下文证明，若整胞并集占整球的份额 $A$ 有理，则 $8A$ 为整数。由于每个胞的面积为正，这恰好给出空集（$A=0$）和整个八分体（$A=1/8$）。
+
+   设 $\theta$ 是三角形 $(a,b,c)$ 在 $a$ 处的内角。切平面上的映射 $v\mapsto a\times v$ 将两条边的切向量同时旋转直角并作相同的伸缩。所得方向沿 $a\times b$ 与 $a\times c$。内积和叉积长度分别给出余弦与正弦的分子。由 $(a\times b)\times(a\times c)=\det[a,b,c]\,a$，令 $P=(a\times b)\cdot(a\times c)$、$Q=\lVert a\rVert\lvert\det[a,b,c]\rvert$，得到
+
+   $$
+   e^{2\mathrm{i}\theta}=\frac{P+\mathrm{i}Q}{P-\mathrm{i}Q},
+   \qquad P^2+Q^2=\lVert a\times b\rVert^2\lVert a\times c\rVert^2.
+   $$
+
+   写 $\lVert a\rVert^2=mr^2$，其中 $m$ 是正的无平方因子整数，$r$ 为整数。相位 $e^{2\mathrm{i}\theta}$ 属于二次虚域 $K_m=\mathbb Q(\sqrt{-m})$。所选三角形的内角和各减 $\pi$ 即得角盈，边界的面积为零。因此所有角相位的乘积为 $Z=e^{8\pi\mathrm{i}A}$。按 $m$ 分组，记每组乘积为 $W_m$。设 $H$ 是这些二次域的合成域在 $\mathbb Q$ 上的伽罗瓦群，$\chi_m(\tau)$ 在 $\tau$ 固定 $K_m$ 时取 $1$，在其上作复共轭时取 $-1$。因 $W_m$ 的模为 $1$，有 $\tau(W_m)=W_m^{\chi_m(\tau)}$。于是
+
+   $$
+   \prod_{\tau\in H}\tau(Z)^{\chi_m(\tau)}=W_m^{|H|}.
+   $$
+
+   其他组的指数成对相消，因为不同二次域对应不同特征标，而不同特征标的乘积在 $H$ 上取 $1$ 与 $-1$ 的次数相等。若 $A$ 有理，左端是单位根，所以每个 $W_m$ 都是单位根。其阶只可能为 $1,2,3,4,6$。四阶单位根生成 $K_1$，三阶和六阶单位根生成 $K_3$。这个论证也适用于由有限个非退化凸球面三角形组成的并集，只要各三角形的内部互不相交，顶点沿有理射线，边为大圆短弧。此时 $Z$ 的阶整除 $12$，故有理份额必满足 $48A\in\mathbb Z$。[二次特征标求积与单位根判据](#sec-ch30-octant-area-inverse)
+
+   在本四叉树中，顶点模 $2$ 避开 $0,h$，故恰有一个或两个奇坐标，$\lVert a\rVert^2\equiv1$ 或 $2\pmod4$。而 $3r^2$ 模 $4$ 只能是 $0$ 或 $3$，所以没有 $m=3$ 的角相位。对任一条边 $ab$，$a,b$ 在模 $2$ 下张成的平面为 $\{0,a,b,a+b\}$，其中没有 $h$。因此 $(a\times b)\cdot h\equiv1\pmod2$。叉积的平方长度与坐标和同奇偶，故边法向量的平方长度为奇数。
+
+   若 $m=1$，则 $P,Q$ 为整数，且 $P^2+Q^2$ 为奇数。在模 $2$ 的高斯整数环中，$(P+\mathrm{i}Q)(P-\mathrm{i}Q)=1$，所以分母可逆。分子与分母在该环中相等，故每个角的比值以及 $W_1$ 都约化为 $1$，排除了约化为 $\mathrm{i}$ 的 $\pm\mathrm{i}$。所以当 $A$ 有理时，各组乘积都取 $\pm1$，从而 $Z=\pm1$，即 $8A\in\mathbb Z$。特别地，八分体的一半占整球的 $1/16$，无法由有限个整胞恰好拼出。
+
+   一般情形的分母界 $48$ 可由三块各自面积份额无理的三角形取到。坐标的六种大小顺序把八分体等分，故 $x\ge y\ge z\ge0$ 占整球的 $1/48$。它的顶点沿 $(1,0,0),(1,1,0),(1,1,1)$。从内部射线 $(3,2,1)$ 向三个顶点连线，所得三个三角形都有有理顶点射线，各占整球的份额严格介于 $0$ 与 $1/48$ 之间。按分母界，三份各自无理，但合计为 $1/48$。
+
+   **用纬度截线规定形状。** 用 $\mu$ 记面积占整球的份额。给定 $0<t<1$，在八分体内取相对开集 $W_t=\{z<t\}$。以高度 $z$ 和经度 $\phi\in[0,\pi/2]$ 为坐标，单位球面的面积元是 $dz\,d\phi$，所以 $\mu(W_t)=t/8$。在深度 $L$，把最高高度低于 $t$ 的闭胞合成 $I_L$，把最低高度低于 $t$ 的闭胞合成 $O_L$，则 $I_L\subseteq W_t\subseteq O_L$。最大角直径一旦小于某点与截线的纬度间隔，包含该点的胞便全在截线下方。因此 $W_t=\bigcup_{L\ge0} I_L$。令 $t=8A$，便得到任意 $0<A<1/8$ 的份额。两个端点分别由空集和根胞达到。
+
+   设截线纬度为 $\beta=\arcsin t$，沿用上面的最大角直径 $\delta_L=\arccos(L^2/(L^2+1))$。纬度等于 $\pi/2$ 减去到北极的球面距离，所以同胞内的纬度差至多为 $\delta_L$。凡入选外侧并集而未入选内侧并集的胞，最低纬度低于 $\beta$，最高纬度至少为 $\beta$，整个胞都落在截线两侧各 $\delta_L$ 的纬度范围内。由等面积公式得到
+
+   $$
+   0\le \mu(O_L)-\mu(I_L)
+   \le \frac{\sin(\min(\pi/2,\beta+\delta_L))-\sin(\max(0,\beta-\delta_L))}{8}
+   \le \frac{\sin(\min(\pi/2,2\delta_L))}{8}.
+   $$
+
+   正弦在 $[0,\pi/2]$ 上的增量随区间起点升高而减小。取 $\beta=\min(\delta_L,\pi/4)$ 时，最后一个界恰等于该纬度带的面积份额。这给出所有截线中最大的纬度带面积，可按所需的面积误差选取深度。
+
+   最低高度是三个顶点高度的最小值，因为归一化顶点单位向量的凸组合只会抬高非负的高度。求最高高度时，检查顶点和边上的候选点。北极是唯一可能在胞内取到最高高度的点，但它的横坐标都为零，只能是胞的顶点。对每条边 $ab$，令 $n=a\times b$，取 $q=(n\cdot n)\mathbf e_3-(n\cdot\mathbf e_3)n$，即北极向量在大圆平面上的投影乘以 $n\cdot n$。沿该大圆，高度等于球面点与投影的内积。若 $q\ne0$ 且是 $a,b$ 的非负线性组合，再检查 $q/\lVert q\rVert$ 的高度。对有理 $t$，所有高度比较都可平方后用整数交叉相乘。取 $t=1/2$，在第二层得到内侧 $7$ 个胞、外侧 $12$ 个胞，目标份额为 $1/16$。前面的有理性判据说明，每个介于端点之间的有理份额在任何有限层都被严格夹在两侧，而两侧的差随深度趋于零。
+
+   **只规定面积时的指数近似。** 给定占整球的目标份额 $A\in[0,1/8]$。从根胞 $C_0$ 出发，每次分割后保留中心胞 $C_j$ 供下一层继续分割。记 $M_j=\mu(C_j)$，第 $j$ 次分割的三个角胞各占 $q_j$，于是 $M_{j-1}=M_j+3q_j$。
+
+   沿中心链，每个父胞的三条本原顶点向量的坐标和相等。在平面 $x+y+z=1$ 上，分点因此是边的中点，投影始终是以 $b=(1,1,1)/3$ 为中心的等边三角形。每个角三角形都是中心三角形沿公共边的反射。由于 $b$ 在中心三角形内部，反射使内部点离 $b$ 更远，径向投影到球面的面积密度 $h/\lVert p\rVert^3$ 也随之降低，其中 $h=1/\sqrt3$ 是平面到原点的距离，$p$ 是平面上的点。因此 $q_j<M_j$。中心三角形的平面面积每层缩为原来的四分之一，根三角形的平面面积为 $\sqrt3/2$，密度至多为 $3$，故
+
+   $$
+   M_L\le \frac{3\sqrt3}{8\pi}\,4^{-L}.
+   $$
+
+   每层依次纳入整角胞，只要加入后总面积份额仍不超过 $A$。设进入第 $j$ 层时的剩余份额在 $[0,M_{j-1}]$。若纳入了三个角胞，剩余份额至多为 $M_{j-1}-3q_j=M_j$。若下一角胞放不下，剩余份额小于 $q_j<M_j$。由此归纳，分割 $L$ 个父胞，做至多 $3L$ 次面积比较，就得到至多 $3L$ 个整胞的并集 $U_L$，满足 $0\le A-\mu(U_L)\le M_L$。加入最后的中心胞便得到上界，两侧面积份额恰相差 $M_L$。任一侧都可用深度 $L$ 的后代表示，因此同层胞面积的所有子集和之间的最大相邻间隔也至多为 $M_L$。
+
+   给定允许的比较误差 $\eta>0$，也可用区间计算。将 $A$ 和各 $q_j$ 分别夹在宽度至多 $\eta/2$ 和 $\eta/(6L)$ 的区间中（$L\ge1$）。仅当拟纳入后的面积上界不超过 $A$ 的下界时才纳入该角胞。一次未纳入使剩余份额小于 $q_j+\eta$，因为参与比较的区间总宽度至多为 $\eta$。三个角胞均纳入时仍恰好扣除 $3q_j$。于是下界并集的误差至多为 $M_L+\eta$。取 $\eta=\varepsilon/2$ 并选深度使上式中的 $M_L$ 界不超过 $\varepsilon/2$，所需分割数和整胞数均为 $O(\log(1/\varepsilon))$。
 
 3. **立方体 $8^L$ 八叉树及内切球（$1\to 8\to 64\to 8^L$）与自指分辨率停机**：在整数深度 $L$，第五张实验卡将根球半径 $R>0$ 的外接立方体 $[-R,R]^3$（卡中 $R=1$）沿各子立方体的三个中面递归八分，得到 $8^L$ 个子立方体，每格内切一颗半径 $R2^{-L}$ 的太极子球。各层子球体积之和与根球体积之比为 $8^L(2^{-L})^3=1$。首层八颗子球的球心为 $(\pm R/2,\pm R/2,\pm R/2)$，到原点的距离为 $\sqrt{3}R/2>R/2$，所以原点未被覆盖，且各球最远点距原点 $(\sqrt{3}+1)R/2>R$。等体积总和并不构成根球的剖分。
 
@@ -377,7 +489,7 @@ $$
 | **三刀切出 $\mathcal{E}_{1/8}$** | `1 → 1/2 → 1/4 → 1/8` 消除 $8$ 重符号混叠；$\operatorname{detGram3}=1$，$\widehat{E}=\frac{1}{4}$ 周，$+90^\circ$ 和乐门 | [`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities)、[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)（`LEAN ✓` + `NUM`） |
 | **三正交维各向同性** | $\sum \mathbf{e}_i\mathbf{e}_i^\top \equiv \mathbf{I}_3$，$K \equiv 1$；`r=(1,1,1,1)` 轮换三轴；单胞 $C_{3v}$ 拼合 $8$ 胞恢复 $\mathrm{SO}(3)$ | [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)、[`orbital_quadrupole`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole)、[`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)（`LEAN ✓` + `MODEL`） |
 | **三维太极球 `4+4=8`** | 核环 $\Gamma_{\mathrm{eye}} \cap \{z=0\} = \{(\pm\frac{1}{2},0,0)\}$；内球 $\mathcal{O}_\pm$ 截出 S 弧；$6$ 外弧织出 $540^\circ$ 网球缝 | [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`triad_right_absorption`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption)、[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)（`LEAN ✓` + `NUM` + `MODEL`） |
-| **三重嵌套与停机** | $2^L\cdot 2^{-L}\equiv 1$。$4^L$ 个球面胞合计占 $1/8$，每个非根胞的份额均无理。立方体八叉格内切球的体积总和比为 $1$，模型截止层为 $L_{\max}$ | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)（`LEAN ✓ · 无公理` + `手工推导` + `MODEL`） |
+| **三重嵌套与停机** | $2^L\cdot 2^{-L}\equiv 1$。$4^L$ 个球面胞合计占整球的 $1/8$，有限个整胞的非空真并集均占整球的无理份额。立方体八叉格内切球的体积总和比为 $1$，模型截止层为 $L_{\max}$ | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)（`LEAN ✓ · 无公理` + `手工推导` + `MODEL`） |
 
 最后，我们将本节全部内核证明、历史文献脉络与未决物理问题封入四层认识论审计框：
 

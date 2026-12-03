@@ -65,6 +65,14 @@ $$
 
 The phase $q(t)$ runs through the unit circle with $1$ removed. Given $E(u,t)=(u,w)$, take $q=w/h(u)$ and recover the height from $t=\operatorname{Im}(1/(1-q))$. Transporting each zero through this chart preserves its multiplicity. The reflection $u+it\mapsto1-u+it$ keeps $q$ and takes the axial position to $1-u$. Classical RH thus places the transported points on the equator $u=1/2$, where the normalized azimuth $q$ equals the Cayley image of the zero. An off-axis point can also be recovered from $(u,w)$. Retaining only $q$ discards $u$.
 
+**Height ambiguity after phase normalization (hand derivation).** For a strip input $s=1/2+\delta+i\gamma$, where $|\delta|\le1/2$ and $\gamma>1$, the normalized value of $z=(s-1)/s$ has the phase of $\gamma^2-1/4+\delta^2+i\gamma$. Let $\gamma'>0$ be the unique solution of
+
+$$
+\gamma'-\frac1{4\gamma'}=\gamma-\frac1{4\gamma}+\frac{\delta^2}{\gamma}.
+$$
+
+The left side is strictly increasing from minus infinity to infinity. The equality of reciprocal phase slopes shows that $z/|z|=q(\gamma')$ exactly, with $\gamma'-\gamma=\delta^2/(\gamma+1/(4\gamma'))$. Thus the normalized reading admits an equatorial explanation at a shifted continuous height. The two signs of $\delta$ give the same normalized reading at each fixed height. If $\gamma$ is known independently, write $\theta_\delta(\gamma)=\arctan\!\bigl(\gamma/(\gamma^2-1/4+\delta^2)\bigr)$. The arctangent subtraction formula gives the phase decrease $\theta_0(\gamma)-\theta_\delta(\gamma)=\delta^2/\gamma^3+O(\delta^2/\gamma^5)$. The unnormalized squared modulus above changes at first order in $\delta$. For a half-angle rotor driven by the normalized phase, equality of phase gives equality of the entire terminal angular distribution for every gate depth. Using a zero catalogue constrains the admissible heights in addition to the phase equation. [Exact phase fibers and gate calibration](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287810793)
+
 **Fourth-weighted Cayley moments and the two-point criterion (hand derivation).** The height phase $q(t)$ lies on the unit circle by construction. To test radial deviation, retain the Cayley value $z_\rho=1-1/\rho$ of each actual zero. Sum all nontrivial zeros with multiplicity to form the fourth-weighted moments
 $$
 m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.
@@ -216,6 +224,46 @@ $$
 
 Let $\eta_n$ be the least uniform lag-error budget that permits a real symmetric Toeplitz perturbation to make the block singular or indefinite. Its operator norm is at most $n\eta$, hence $\eta_n\ge\mu_n/n$. For the upper bound use $e_k=-\eta(-1)^k$, which changes the quadratic form of the same trial polynomial by exactly $-\eta|P(-1)|^2$. Dividing the unperturbed quadratic form by $|P(-1)|^2$ and using the earlier tail bound gives the same logarithmic upper estimate as for $\mu_n$. Consequently $\log\eta_n=-2n\log n+2n\log\log n+O(n)$. The lower bound uses the band-limited Montgomery pair correlation formula above.
 
+### Noise confined to the final Cayley lag {#sec-ch31-9-cayley-final-lag}
+
+`ARGUED` Under the same classical RH input, let $T_n=(m_{j-k})_{0\le j,k<n}$, with $n\ge2$. Suppose the first $n-1$ lags are exact and only the final real lag may change by $\delta$. Set $A=(T_n^{-1})_{00}=(T_n^{-1})_{n-1,n-1}$ and $B=(T_n^{-1})_{0,n-1}$. The two inverse diagonal entries agree because reversal commutes with $T_n$. Its inverse is positive definite, so $A>|B|$.
+
+The corner update is $\delta(e_0e_{n-1}^{\mathsf T}+e_{n-1}e_0^{\mathsf T})$. Congruence by $T_n^{-1/2}$ takes the unperturbed block to the identity. The update with unit coefficient has eigenvalues $A+B$ and $B-A$ on $T_n^{-1/2}(e_0+e_{n-1})$ and $T_n^{-1/2}(e_0-e_{n-1})$, respectively. It is zero on their orthogonal complement. Thus strict positive definiteness holds exactly for
+$$
+-\frac1{A+B}<\delta<\frac1{A-B}.
+$$
+Either endpoint gives one zero eigenvalue. Their kernels in the original coordinates are respectively reversal-even and reversal-odd, spanned by $T_n^{-1}(e_0+e_{n-1})$ and $T_n^{-1}(e_0-e_{n-1})$. The least absolute error that can destroy positive definiteness is $b_n=(A+|B|)^{-1}$.
+
+The unit corner update has operator norm one, giving $b_n\ge\mu_n$. For the reverse bound, the monic trial polynomial in the preceding subsection has constant and leading coefficients of absolute value one. A corner update of proper sign therefore reduces its quadratic form by $2|\delta|$. If $Q(P)$ is the unperturbed quadratic form, this gives $b_n\le Q(P)/2$. Every root is on the unit circle, so $|P(-1)|^2\le4^{n-1}$. Applying the earlier bound to $Q(P)/|P(-1)|^2$ now gives
+$$
+\log b_n=-2n\log n+2n\log\log n+O(n).
+$$
+Thus the same first two logarithmic terms govern the error budget even when all preceding lags are exact. The statement concerns an error in the reported final lag.
+
+### The exact weighted Cayley lag-error budget {#sec-ch31-9-cayley-weighted-lag-budget}
+
+`ARGUED` Under the same classical RH input, use the fourth-weight Cayley moments. Every node $z_\rho=(\rho-1)/\rho$ lies in the open right half-plane. Indeed, at $s=1/2+it$ with $|t|\le1/2$, the alternating Dirichlet eta series gives $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$. The cosine is nonnegative through $x=e^\pi$, the real contribution from $[1,2]$ exceeds $(7/4)(1-1/\sqrt2)>1/2$, and the absolute tail is at most $2e^{-\pi/2}<1/2$. Thus no critical-line zero has $|t|\le1/2$. On the critical line $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$, positive for every zero ordinate.
+
+Let $T_n=(m_{j-k})_{0\le j,k<n}$ and $D=\operatorname{diag}(1,-1,\ldots,(-1)^{n-1})$. Put $S=DT_nD$. For the real monic orthogonal polynomials of the positive conjugation-symmetric node measure, a root $a$ of $P_j=(z-a)Q$ satisfies $a=\int z|Q|^2\,d\mu/\int|Q|^2\,d\mu$ by orthogonality to $Q$. It has positive real part. Each real root and each conjugate pair then contributes a factor with strict alternating coefficient signs. If $C$ lists the normalized orthogonal polynomial coefficients in ascending order, $CT_nC^\top=I$ and $T_n^{-1}=C^\top C$. Nonzero products contributing to entry $(i,k)$ have sign $(-1)^{i+k}$ and the last row contributes at every entry. Hence $S^{-1}$ is strictly positive entrywise.
+
+Allow real lag errors $|e_k|\le\eta w_k$ with given weights $w_k\ge0$, and put $W_{ij}=w_{|i-j|}$, with $W\ne0$. The exact budget for first loss of strict positive definiteness is
+
+$$
+\eta_*=\rho(S^{-1}W)^{-1}
+=\lambda_{\max}(S^{-1/2}WS^{-1/2})^{-1}.
+$$
+
+After conjugation by $D$, the error matrix $F$ satisfies $|S^{-1}F|\le\eta S^{-1}W$ entrywise. Comparison of powers bounds its spectral radius by $\eta\rho(S^{-1}W)$. Below $\eta_*$, $S+tF$ is nonsingular for $0\le t\le1$ and remains positive definite. At $\eta_*$, choose $e_k=-\eta_*(-1)^kw_k$, giving $F=-\eta_*W$. The nonnegative matrix $S^{-1}W$ has positive Perron eigenvalue, so $S-\eta_*W$ is singular and positive semidefinite. Uniform weights give the alternating rank-one error and $\eta_n=1/K_n(-1,-1)$, where $K_n$ is the reproducing kernel for degrees below $n$. Sparse weights cover any prescribed set of noisy lags.
+
+For the discrete Cayley measure, multiplication by $z-1$ is compact on $L^2(\mu)$ since the nodes accumulate only at $1$. For orthonormal polynomials $\varphi_j$ with positive leading coefficients, the real Verblunsky parameters satisfy $\sqrt{1-\alpha_j^2}=\langle(z-1)\varphi_j,\varphi_{j+1}\rangle\to0$. Here compactness sends the orthonormal sequence to zero in norm. Alternating coefficients give $\operatorname{sgn}\alpha_j=(-1)^j$. The Szegő recurrence at $-1$ gives
+
+$$
+\frac{|\varphi_{j+1}(-1)|^2}{|\varphi_j(-1)|^2}
+=\frac{1+|\alpha_j|}{1-|\alpha_j|}\longrightarrow\infty.
+$$
+
+Consequently the last term dominates the sum $K_n(-1,-1)=\sum_{j<n}|\varphi_j(-1)|^2$. The exact uniform budgets satisfy $\eta_n\sim|\varphi_{n-1}(-1)|^{-2}$ and $\eta_{n+1}/\eta_n\to0$.
+
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
 As the symmetric quartic counterexample in [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) proved, functional symmetry $\xi(s) = \xi(1 - s)$ alone cannot prevent zeros from drifting off the critical line. To anchor our analysis of the critical-line locking mechanism on machine-checked ground, we first record the ten general frozen theorems (green **`LEAN ✓`**) covering completed-$\xi$ reflection and endpoints, Cayley midline and Toeplitz circle positivity, the integrated explicit formula and RH power threshold, the rational Adelic product formula, and classical RH alongside Dirichlet GRH:
@@ -256,6 +304,8 @@ $$
 matching the exact weight $\frac{1}{\rho(1 - \rho)}$ in the frozen integrated explicit formula [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) alongside the square-root threshold [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)!
 
 In the 2026 proof architecture (`Literature`), combining ramp-smoothed pole cancellations at $s = 1$ with **Landau's (1905) real-axis singularity lemma** for Dirichlet series with nonnegative coefficients reduces zero-freeness on $\operatorname{Re}(s) > \frac{1}{2}$ to a **one-sided upper bound** $G(x) \le x^{\frac{1}{2} + \varepsilon}$ rather than a two-sided modulus estimate; geometrically (`MODEL`), smoothing away the step discontinuity mirrors how $\mathcal{B}_\Omega$'s second-order circular-arc waist ([`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one), [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)) eliminates the spurious $90^\circ$ midpoint crease $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$ of the flat causal diamond $\diamondsuit$ ([§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md))!
+
+Octant addresses give an explicit model for the nonnegative-coefficient hypothesis. Assign each word $w$ of length $L$ the weight $D(w)^{-t}$, where $t\ge0$ and $D(w)$ is the lattice index of its three primitive columns. Put the total weight of level $L$ at the integer $n=4^L$ and set the other coefficients to zero. Three corner branches preserve the index and one central branch doubles it, giving $a_{4^L}=(3+2^{-t})^L$. In its half-plane of convergence the Dirichlet series is $1/[1-(3+2^{-t})4^{-s}]$, with a simple pole at its real abscissa of convergence $\log_4(3+2^{-t})$. This address model has nonnegative coefficients and an integral lattice-volume bound, with an abscissa strictly above $1/2$. For the actual prime remainder the one-sided estimate above supplies a further input. [Address coefficients and the pole computation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370039151)
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="landau-ramp-smoothing-vs-diamond-crease" height="520"}
 **Landau One-Sided Ramp Smoothing Kernel Versus Flat Step Cutoff and the $90^\circ$ Diamond Crease (`landau-ramp-smoothing-vs-diamond-crease`).** Contrasts the translucent magenta circumscribing causal diamond $\diamondsuit$ carrying its magenta $90^\circ$ midpoint crease ring ($\Delta w' = -2$) against the smooth violet spindle $\mathcal{B}_\Omega$ with its cyan zero-slope waist ($\Delta w' = 0$), alongside the right-hand kernel plate pairing the dashed magenta step $1[t \ge 1]$, cyan continuous ramp $(t - 1)_+$, and ink interpolated kernel; dragging the amber handle from $\lambda = 0$ to $\lambda = 1$ shrinks both the crease jump $-2(1-\lambda)$ and the $t = 1$ magenta spike $1 - \lambda$ to zero (see [@thm-ch31-arc-rh-omega-axiom-free-anchors], [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).

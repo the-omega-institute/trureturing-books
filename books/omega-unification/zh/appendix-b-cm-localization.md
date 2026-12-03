@@ -912,19 +912,27 @@ $$
 
 这是凸函数 $\sqrt{1+t^2}$ 在 $t=0,5/12,3/4,1$ 处的弦上界，末端用 $99/70>\sqrt2$ 向上包围。向上取整的完整标量行和及整数平方根给出范数证书。计算前，$|q_d|$ 的各分量均小于 $50D$，从而 $128N^2(50D)^2<2^{100}$ 控制有号 $128$ 位整数运算中的全部中间量。任意精度直接乘法独立核对两份证书的内部与端点元素；三扇区核对 $p=1,3890,8192$。验收不使用数值特征值或无限 Toeplitz 符号。
 
-**同一边界估计控制两种完整交叉预算。** 令 $E_b$ 把包络向量注入每个包络格的最后一个细格。精确恒等式 $\mathsf S_1F_t=w_tF_t+M^{-1/2}E_b(\mathsf S_1-I)$ 保留最外侧端点；最右边的 $\mathsf S_1$ 作用于包络格。由于 $\mathsf S_dE_b$ 的每个存活列都处于同一个细格剩余类，$\|F^*\mathsf S_dE_b\|\le\sqrt{|S|/M}$；扇区求和行的范数为 $\sqrt{|S|}$。因此
+**精确边界符号同时控制两种完整交叉预算。** 先取平衡三扇区；压缩到 $S=\{0,1\}$ 只会减小范数。将零延拓有限移位嵌入双边包络移位，以 $|z|=1$ 表示其 Fourier 变量。设 $W=\operatorname{diag}(w_s)$、$D=I-W$、$J=\mathbf1\mathbf1^*$，记 $C_b(s,t)=M^{-1}\sum_{k=0}^{b-1}(w_t/w_s)^k$（$0\le b<M$），对 $d=aM+b$ 直接有限求和给出
 
 $$
 \begin{aligned}
-\kappa_S:=\sup_d\|B_d-B_{d+1}\|
- &\le2\sin(\pi/M)+2|S|/M,\\
-\kappa_{01}&<9/896,\qquad \kappa_{\rm bal}<43/3584,\\
-\|V_{\mathrm{off}\ p}\|&\le A\kappa_S<\eta_S,
-\qquad \eta_{01}=873/896,\quad\eta_{\rm bal}=4171/3584.
+B_d(z)-B_{d+1}(z)&=z^aW^bH_b(z),\\
+H_b(z)&=D+(1-z)K_b,\qquad K_b=WJ/M-C_bD.
 \end{aligned}
 $$
 
-算术估计由前述全整数 Hilbert 交换子推出，包含异号载波。它只适用于不同载波；同载波的扇区耦合已经在 $V^{pp}$ 内验收。
+恒等式 $WC_{b+1}-C_b=WJ/M-C_bD$ 也包含 $b=M-1$ 的进位，此时 $C_M=I$。原有限算子是该双边算子的正交压缩，所以两个外端点都保留。$C_b$ 是单位 Fourier 变换前 $b$ 行投影的压缩，故 $0\preceq C_b\preceq I$，且 $\|K_b\|\le3/M+\|D\|<65/7168$。因此 $H_b(e^{i\theta})$ 关于角度以 $65/7168$ 为 Lipschitz 常数。
+
+[有理区间程序及完整验收收据](https://gist.github.com/AlyciaBHZ/1030b14240b3c4d61cd6c4a5ba92ca8d/9c2765a616c60af78303f428b44a335dadea5dea)对全部 $1024\cdot64=65536$ 个矩阵 $(19/2000)^2I-H_b(e^{2\pi ij/64})^*H_b(e^{2\pi ij/64}),\quad(0\le j<64)$ 验收了三个严格为正的顺序主子式。Sylvester 判据给出网格上的范数严格小于 $19/2000$；任意角度距网格至多 $\pi/64$。结合双边 Fourier 范数和有限压缩，得到
+
+$$
+\begin{aligned}
+\kappa_S:=\sup_d\|B_d-B_{d+1}\|&<\frac{19}{2000}+\frac{22}{7\cdot64}\frac{65}{7168}\\
+ &<\frac1{100}.
+\end{aligned}
+$$
+
+算术估计 $\|V_{\mathrm{off}\ p}\|\le A\kappa_S<97/100$ 由前述全整数 Hilbert 交换子推出，包含异号载波；同载波的全部扇区耦合仍由原 $V^{pp}$ 证书支付。这是手工推导（`ARGUED`），不是 Lean 验证。
 
 对完整 Gamma 型，令 $\rho=e^{-\alpha h}$、$u_\alpha=1-\rho$、$Z_-=((\alpha-ipT)(\alpha-iqT))^{-1}$，并记
 
@@ -942,26 +950,23 @@ $$
 
 $$
 \|G_J-D_J\|\le\kappa_S\left(\frac{64}{hT}+\frac{12}{hT^2}\right)
- <\varepsilon_S<\frac18,
-\qquad \varepsilon_{01}=\frac{47185947}{458752000},\quad
-\varepsilon_{\rm bal}=\frac{225443969}{1835008000}.
+ <\varepsilon:=\frac1{100}\left(\frac{256}{25}+\frac3{512000}\right)
+ =\frac{5242883}{51200000}<\frac18.
 $$
 
 此处比较的是有限部分型与有限部分对角。前述单调收敛论证说明，$\mathcal S_S$ 中的精确型定义域是 $\sum_{s\in S}\sum_{p\ne0}\tau_0(|p|T)\|c_{s,p}\|^2<\infty$，有限载波和构成型核。
 
-当 $|p|\ge8193$ 时，以 $8193\cdot327680$ 为下端，前 $64$ 个正 Gamma 项加上完整对数尾给出 $\tau_0(|p|T)>473/10$；正项十二项对数级数验收这个有理比较。令 $c_{01}=31/2$、$c_{\rm bal}=82/5$，合并全部预算，对 $0\ne f\in\mathcal S_S\cap\operatorname{Dom}\mathfrak g$ 得到手工推导的下界
+当 $|p|\ge8193$ 时，以 $8193\cdot327680$ 为下端，前 $64$ 个正 Gamma 项加上完整对数尾给出 $\tau_0(|p|T)>473/10$；正项十二项对数级数验收这个有理比较。对每个 $0\ne f\in\mathcal S_{\rm bal}\cap\operatorname{Dom}\mathfrak g$，合并完整 Gamma 误差、已验收的算术块和异载波预算，得到手工推导的下界
 
 $$
 \frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
- >\min\left\{\frac{2933}{200}-c_S,
+ >\min\left\{\frac{2933}{200}-\frac{82}{5},
               \frac{473}{20}-\frac{1269}{50}\right\}
- -\frac1{16}-\eta_S
- =\begin{cases}-61977/22400,&S=\{0,1\},\\
-                -265331/89600,&S=\{-1,0,1\}\end{cases}
- >-\frac{121}{40}.
+ -\frac\varepsilon2-\frac{97}{100}
+ =-\frac{282234883}{102400000}>-\frac{61977}{22400}>-\frac{121}{40}.
 $$
 
-平衡三扇区之外的 $1021$ 个相位扇区仍含有真实的连续尾方向；$s=2$ 的一个基向量就与 $\mathcal S_{\rm bal}$ 正交。要覆盖全连续混合尾，仍须控制这些方向的能量及全部耦合。完整残差 Gram 的验收和保留有限秩 Schur 修正的 $17/2$ 谱隙也仍未解决。[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的覆盖范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)不变；一般 Dedekind、Hecke、Artin GRH 与零点单重性仍分别开放。
+限制到 $\mathcal S_{01}$ 也得到同一更强下界。平衡三扇区之外的 $1021$ 个相位扇区仍含有真实的连续尾方向；$s=2$ 的一个基向量就与 $\mathcal S_{\rm bal}$ 正交。[五扇区的完整混合型下界](appendix-b-cm-five-sector.md)把 $s=\pm2$ 及其全部耦合一并纳入；全连续混合尾仍须控制其余方向和跨空间耦合。完整残差 Gram 的验收和保留有限秩 Schur 修正的 $17/2$ 谱隙也仍未解决。[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的覆盖范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)不变；一般 Dedekind、Hecke、Artin GRH 与零点单重性仍分别开放。
 
 ### 适合支撑穷尽的目标
 
