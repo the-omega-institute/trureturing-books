@@ -208,76 +208,86 @@ $$
 
 <a id="ou-boundary-native-endpoint-limit"></a>
 
-**有限端点值域的连续极限。** `ARGUED` 在同一固定度量空间 $(E,d)$ 中，取区间 $I=[0,T]$，$T>0$。
-设随机路径 $Y_n:I\to E$ 几乎必然满足 $|Y_n(I)|\le M$，其中正整数 $M$ 与 $n$、样本均无关；
-各条路径的有限值域可以不同。若所有联合有限维分布弱收敛到一个几乎必然路径连续的过程 $Y$，
-则存在 $E$ 值随机变量 $C$，使 $Y(t)=C$ 对所有 $t\in I$ 同时几乎必然成立。
-这个条件结论不保证收敛或紧性存在，也不要求不同值之间有统一的正距离。
+**有限端点值域的连续极限。** `ARGUED` 固定度量空间 $(E,d)$ 及 $I=[0,T]$，$T>0$。若随机路径 $Y_n$ 几乎必然满足 $|Y_n(I)|\le M$，其中正整数 $M$ 与 $n$、样本无关，且全部联合有限维分布弱收敛到几乎必然连续的过程 $Y$，则 $Y(t)=C$ 对全部 $t\in I$ 同时几乎必然成立，$C$ 可随机。各路径的值域允许不同；此结论不保证收敛或紧性，也不要求值之间有统一正距离。
 
-证明如下。对任意固定的 $M+1$ 个时刻，使用有界连续函数
+对任意固定的 $M+1$ 个时刻，取有界连续函数
 
 $$
 \Phi(x_0,\ldots,x_M)=\min\!\left(1,\min_{i<j}d(x_i,x_j)\right).
 $$
 
-每条 $Y_n$ 路径的该时刻组都有两个值相等，故 $\mathbb E\Phi=0$；联合弱收敛给出极限的期望也为零。
-由 $\Phi\ge0$，极限时刻组也几乎必然有两个值相等。取可数稠密集
-$D=(\mathbb Q\cap I)\cup\{0,T\}$，对其所有 $M+1$ 元时刻组同时排除零概率例外，便有 $|Y(D)|\le M$。
-在同一概率一事件上，连续性给出 $Y(I)\subseteq\overline{Y(D)}=Y(D)$，因为有限集是闭的。
-若路径离开 $Y(0)$，连续函数 $t\mapsto d(Y(t),Y(0))$ 会取遍一个非退化区间，与有限值域矛盾。
-故整条路径为常量；该常量的分布仍可随机。
+每条 $Y_n$ 的时刻组有重复值，故 $\mathbb E\Phi=0$；弱收敛使极限的期望仍为零，非负性使极限组也几乎必然有重复值。在可数稠密集 $D=(\mathbb Q\cap I)\cup\{0,T\}$ 上对全部 $M+1$ 元组同时排除零概率例外，得 $|Y(D)|\le M$。连续性及有限集闭性给出 $Y(I)\subseteq\overline{Y(D)}=Y(D)$。若路径离开 $Y(0)$，连续函数 $d(Y(t),Y(0))$ 将取遍非退化区间，矛盾。
 
-在原生 `MODEL` 的有理或实单位载体中，每个带符号态路径都留在 $Gq_0$ 内，至多有 288 个态。
-$G$ 含 $q\mapsto-q$，且非零态无反极不动点，故反极不变的静态读数至多有 144 个值。
-具体地，对每个 $n$，任取可随 $n$ 变化的随机初态与持久标记 $z_n$，按[原条件核](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)逐指令复合，
-并用沿整条路径固定的观测 $f_n(q,z_n)\in E$ 定义
+在原生 `MODEL` 的有理或实单位载体中，每条有符号路径留在 $Gq_0$，至多有 288 个态；$G$ 含无不动点的反足变换，故反足不变的静态读数至多有 144 个值。每个 $n$ 允许不同的随机初态、持久标记 $z_n$ 及沿路径固定的读数 $f_n(q,z_n)\in E$，逐指令复合[原条件核](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)，并取
 
 $$
 Y_n(t)=f_n(q_{n,N_n(t)},z_n),\qquad N_n(t)\in\mathbb N_0.
 $$
 
-这里每个采样指标均有限，可由路径决定；端点时间变换、分块与停止都只选取原路径的端点。
-保持实际带符号锐角守卫 $0<q\cdot g_aq<1$，不将负内积改成合法边，也不重新采样持久标记。
-一般静态读数取 $M=288$；若 $f_n(-q,z)=f_n(q,z)$，取 $M=144$；进一步体注册折叠只会减小此界。
-因此这些端点读数的任何连续联合有限维极限均为随机常量，准备和标记的混合不改变结论。
-证明无需平稳性、观测的 Markov 性、不可约性或谱矩条件。
+每个指标有限且可由路径决定；端点时间变换、分块与停止只选原端点。保持有符号守卫 $0<q\cdot g_aq<1$，不接受负重叠，不重抽持久标记。一般静态读数取 $M=288$，反足不变时取 $M=144$，进一步注册折叠只会减小值数。故上述随机常量结论覆盖准备与标记混合，无需平稳性、观测 Markov 性、不可约性或谱矩。
 
-**端点观测与连续体路径。** 上述证明适用于 $\rho$ 的静态端点读数，
-在固定实际边界的诱导 Euclidean 度量中取 $M=144$。
-全原生字母表使用整个虚部空间的边界推广；对原选定 $V=\operatorname{span}(i,j)$ 的纺锤体，
-每个被注册的端点都须位于 $\mathbb P(\mathbb R1\oplus V)$，不能假定全部门保持这个定义域。
-体注册在尖端的进一步折叠不会增加每条路径的值数。相反，所指定的连续圆弧可以在固定端点之间
-经过无穷多个点；新增弧相位、累计钟或历史读数不属于该静态端点观测。
-
-若要把结论转给同一度量目标中的插值 $\widetilde Y_n$，一个精确的充分条件是：对每个有限时刻组，
+**端点与插值的不同合同。** 静态注册 $\rho$ 在固定实际边界的诱导 Euclidean 度量下取 $M=144$。完整字母表使用整个虚部空间的边界推广；原选定 $V=\operatorname{span}(i,j)$ 的纺锤体要求每个注册端点都在 $\mathbb P(\mathbb R1\oplus V)$，而全部门不保持此域。弧可在固定端点间经过无穷多个点；弧内相位、累计钟或历史读数超出静态端点合同。对同一目标中的插值 $\widetilde Y_n$，将结论转过去的充分条件是每个有限时刻组满足
 
 $$
-\max_{0\le j\le k}d\bigl(\widetilde Y_n(t_j),Y_n(t_j)\bigr)
-\xrightarrow{\Pr}0.
+\max_{0\le j\le k}d(\widetilde Y_n(t_j),Y_n(t_j))\xrightarrow{\Pr}0.
 $$
 
-有界区间上的一致概率收敛误差是更强的充分条件，但并非这里所需。
-对 $k=M$，上面证明的测试函数满足
-$|\Phi(\widetilde Y_n(t_0),\ldots)-\Phi(Y_n(t_0),\ldots)|\le\min(1,2\max_j d(\widetilde Y_n(t_j),Y_n(t_j)))$。
-故其期望趋于零：在最大误差不超过 $\delta$ 时至多为 $2\delta$，其余部分至多为该事件的补概率。
-先对 $n$ 取上极限，再令 $\delta\downarrow0$ 即得结论。
-若插值自身的联合有限维分布收敛到连续过程，同一个稠密时刻证明便使该极限为随机常量，
-无需先假设端点过程收敛。指定了圆弧本身并不保证上述误差消失。
+一致概率误差趋零是更强条件。对 $k=M$，两组 $\Phi$ 之差至多为 $\min(1,2\max_jd(\widetilde Y_n(t_j),Y_n(t_j)))$，其期望的上极限至多为任意 $2\delta>0$：误差超过 $\delta$ 的补项概率趋零。因此若插值自身有连续的联合有限维极限，同一稠密集证明使它为随机常量，无需先假设端点收敛。指定圆弧不保证这个误差条件。
 
-只有单时刻边缘分布还不够。例如公平位 $B$ 的常量路径与在 $T/2$ 从 $B$ 跳到 $1-B$ 的路径，
-每个时刻均有相同的公平位分布，却有不同的联合律。两值跳路径本身也说明连续性假设不可省；
-恒定路径的值随 $n$ 交替取零和一则说明有限值域不保证收敛。随机常量是允许的结论。
-这里按连续性分类可能的极限，并不把连续端点扩散设为物理统一的必要条件。
+单时刻边际不够：公平位 $B$ 的常量路径与在 $T/2$ 从 $B$ 跳到 $1-B$ 的路径有相同边际、不同联合律。该两值跳路径也说明连续性不可省；常量路径的值随 $n$ 交替为零、一则说明有限值域不保证收敛。这是按连续性分类极限，并未把连续端点扩散设为物理统一的必要条件。
 
-现有[可调有理腰部连接器](appendix-a-actual-normal-frame-dynamics.md#ou-waist-log-diffusion)与
-[法向标架扩散](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion)通过改变连接器或网格提供独立的正构造，
-并无上述统一原生轨道界。[增加一门后的稠密作用](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
-给出扩展字母表的逼近接口；规定有限字不能代替实际程序的选门规则。
-[更广有理指令集的定义](https://github.com/the-omega-institute/trureturing-books/blob/481e2ab7b24d43fee6d719fdbc2fc1406a67c0c5/books/quantum-geometry/zh/ch38-s14-omega-fractran-observer-rational-isa.md?plain=1#L152)
-每拍选择首个使格点闭合的规则，无规则闭合时停机；使用该接口须保留这两项规则。
-扩展过程、编码轨迹与附加弧相位不能据此认同为原持久过程的律。经典 RH 仍为已证输入 [@thm-ou-ch03-imported-rh]；
-这个指定 `MODEL` 上的书面推导不解决原过程与体路径的交织映射、物理权重及增益选择，
-也不补齐[四项零拟合物理推导](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#prob-ou-ch15-three-unclosed-red-lines)。
+<a id="ou-boundary-native-literal-arc-pair"></a>
+
+**字面最短旋子弧的共同两时刻支撑。** `ARGUED` 在整个虚部空间的三维实际边界 $K=\rho(\mathbb{RP}^3)\subset\mathbb R^4$ 上，明确规定：每条合法地址边只走其两个有符号单位端点之间的最短大圆弧，再逐点作 $\rho$ 注册。允许任意走弧速率、相位和端点保持。此族的全部两时刻律及其弱极限落在同一个紧集 $\mathcal C\subset K^2$；$\mathcal C$ 在任意两个紧正则三维带的乘积中有六维体积零。因此在固定 $0<s<t$，它们不能逼近下述精确非退化反射法线时间扩散的两时刻律。这个结论不使用端点–插值误差趋零。
+
+先补齐注册在两尖端的正则性。对有符号单位旋子 $q=a+b$，$a\in\mathbb R$、$b\in\operatorname{Im}\mathbb H$，注册的全局公式为
+
+$$
+\widehat\rho(q)=\left(\frac{1+\|b\|-|a|}{2},\frac{ab}{1+|a|+\|b\|}\right).
+$$
+
+普通域上选正标量代表即得本页开头的 $U,W$，因为 $(|a|+\|b\|-1)(|a|+\|b\|+1)=2|a|\|b\|$。此公式反足不变，在 $b=0$ 给过去尖端，在 $a=0$ 给未来尖端。范数与绝对值为 Lipschitz，分母至少为一，分子有界且 Lipschitz，故 $\widehat\rho:S^3\to K$ 全局 Lipschitz；不在尖端除以 $\|b\|$ 或 $a$。
+
+令 $\mathcal A$ 为 64 个字面算子 $L(q)=Aq\bar B$，$A,B\in S$，并只为端点保持加入符号 $\mathrm{id}$。对 $e=(g,L)\in G\times(\mathcal A\cup\{\mathrm{id}\})$，置 $p=gq$、$c_e(q)=\langle p,Lp\rangle$。在 $c_e(q)\ge0$ 上用
+
+$$
+H_e(q,r)=\frac{(1-r)p+rLp}{\|(1-r)p+rLp\|},\qquad 0\le r\le1.
+$$
+
+对实际边 $0<c_e<1$，这是同一最短有符号大圆弧的重新参数化，不取绝对重叠或改选反足端点。分母平方为 $1-2r(1-r)(1-c_e)\ge1/2$，故 $H_e$ 在该闭域 Lipschitz。$c_e=0$ 给唯一四分之一圆，$c_e=1$ 给常路径；两者只用于闭支撑，不成为合法指令。端点注册相同也无需删边，例如纯虚端点可能同归未来尖端。
+
+对每对 $e,f$，取紧参数域 $D_{ef}=\{(q,r,v)\in S^3\times[0,1]^2:c_e(q),c_f(q)\ge0\}$，定义
+
+$$
+\mathcal C=\bigcup_{e,f}\{(\widehat\rho H_e(q,r),\widehat\rho H_f(q,v)):(q,r,v)\in D_{ef}\}.
+$$
+
+这是有限个紧域的 Lipschitz 像，因而紧且闭。每条路径只有一个初始种子 $q$，全部原生端点为 $gq$，故任意两次读取必落入这同一个 $\mathcal C$。原始钟 $-\log c_e$、完整有符号／重数 Poisson 持久标记、有限正权与增益只改变选择和走弧时间，不改变此包含。逐序列改变这些参数、任意初始种子混合、时间重标度、分块和停止都仍成立，只要不重置种子、不另加空间连接轨迹。闭性及 Portmanteau 不等式给出 $\nu_n(\mathcal C)=1,\ \nu_n\Rightarrow\nu\Longrightarrow\nu(\mathcal C)=1$；单说每个有限模型奇异并不足以推出这一步。
+
+体积比较可直接由覆盖证明。$S^3$ 的有限 Lipschitz 坐标图及两个相位区间可用 $O(\epsilon^{-5})$ 个直径 $O(\epsilon)$ 的格块覆盖；在每个与 $D_{ef}$ 相交的格块取一点，Lipschitz 像便由同阶数目的环境球覆盖。任意紧正则带乘积有有限光滑坐标图，度量密度有界、坐标与环境距离局部双 Lipschitz，故每个小球截得的六维体积至多为 $C\epsilon^6$，包括带的边界。总覆盖体积为 $O(\epsilon)\to0$，得到所称零体积；一般开正则带用可数紧带穷尽。两相位和共同三维种子给出五个参数；这里证明的是支撑包络，不是精确可达集。
+
+**与精确法线时间扩散分离。** 固定[法线标架扩散](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion)的三维带 $M=[-L,L]\times S^2$，$0<L<\pi/(4\sqrt2)$。沿用其 $g=du^2+f^2g_S$、$f=(\sqrt2\cos(\sqrt2u)-1)/2$ 及 $a=\|dN\|_g^2=2+(2f+1)^2/f^2$；$M$ 以 $(u,v)\mapsto((1+\sqrt2\sin(\sqrt2u))/2,f(u)v)$ 嵌入 $K$ 的正则部分。目标为生成元 $\mathscr L=a^{-1}\Delta_g$、光滑测试在两切口满足 Neumann 条件 $\partial_u h=0$ 的保守反射扩散。其正规化平稳测度为 $Z_M^{-1}af^2du\,d\sigma$，但下面允许时间零处 $M$ 上任意初始概率 $\eta$，包括奇异或边界准备；$M$、生成元与边界条件始终固定。
+
+此目标的正时间转移有体积密度。具体地，令 $\widetilde g=ag$。将 $d\mathrm{vol}_{\widetilde g}=a^{3/2}d\mathrm{vol}_g$、$\widetilde g^{-1}=a^{-1}g^{-1}$ 代入散度形式的 Laplacian，得到
+
+$$
+\mathscr L=\Delta_{\widetilde g}-\tfrac12\langle\nabla_{\widetilde g}\log a,\nabla_{\widetilde g}\,\cdot\,\rangle.
+$$
+
+$M$ 连通紧致、边界光滑，$f,a$ 光滑且有严格正上下界；故 $\widetilde g$ 完备，所示漂移光滑，Neumann 条件因法向仅乘正因子而不变。Wang 的 [*Harnack Inequalities on Manifolds with Boundary and Applications*, arXiv:0908.2888v2，导言第 1–2 页](https://arxiv.org/pdf/0908.2888v2)指出，在连通完备流形（可有边界）上，$\Delta+Z$、$Z\in C^2$ 的 Neumann 半群相对于任一等价于体积的测度有热核密度。这里只用此密度事实，不用其凸边界 Harnack 定理。$d\mathrm{vol}_{\widetilde g}=a^{3/2}d\mathrm{vol}_g$，所以可取 $P_r(x,dy)=p_r(x,y)d\mathrm{vol}_g(y)$，对每个 $r>0$ 和 $x\in M$ 成立。
+
+Tonelli 与 Markov 性遂使固定 $0<s<t$ 的目标两时刻律具有密度
+
+$$
+\frac{d\nu^\eta_{s,t}}{d(\mathrm{vol}_g\otimes\mathrm{vol}_g)}(x,y)
+=\left[\int_M p_s(z,x)\eta(dz)\right]p_{t-s}(x,y).
+$$
+
+故 $\nu^\eta_{s,t}(\mathcal C)=0$。在 $K^2$ 的环境 Euclidean 乘积距离下，$\psi(z)=\min(1,\operatorname{dist}(z,\mathcal C))$ 是有界连续测试，所有原生律及其弱极限的积分为零，而每个固定目标律都有 $\int\psi\,d\nu^\eta_{s,t}>0$：紧闭集外距离严格正，目标几乎必然在其外。这给出固定目标的正分离见证，不给数值下界，也不声称改变目标时统一正分离。额外的标架标记刷新保持同一基过程，故其基投影也受此检验。
+
+上述六维比较专用于整个虚部空间的 $d=3$ 边界；$d=2$ 选定纺锤体不被完整 64 地址保持，不能类推该维数论证。更一般的静态读数仍用前面的有限值域定理；任意另选插值也须另检验，不能都称为这里的字面最短弧。
+
+现有[可调有理腰部连接器](appendix-a-actual-normal-frame-dynamics.md#ou-waist-log-diffusion)、[随网格变化的法向标架扩散](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion)、[实际微观法线环路](appendix-a-actual-normal-frame-dynamics.md#ou-actual-microloop-spin-limits)及[增加一门后的稠密作用](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)保留其正构造：它们改变连接器或字母表，未受上述固定 $G\times\mathcal A$ 迹族约束。规定有限字也不提供实际程序的选门规则；[更广有理指令集](https://github.com/the-omega-institute/trureturing-books/blob/481e2ab7b24d43fee6d719fdbc2fc1406a67c0c5/books/quantum-geometry/zh/ch38-s14-omega-fractran-observer-rational-isa.md?plain=1#L152)每拍取首个格点闭合规则，无规则则停机，使用时须保留两条规则。经典 RH 仍为已证输入 [@thm-ou-ch03-imported-rh]。本结果是在指定 `MODEL` 内的 `ARGUED` 书面推导；物理路径律、物理权重与增益选择、一次／两次正交的物理等价及[四项零拟合物理导出](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#prob-ou-ch15-three-unclosed-red-lines)仍未解决。
 
 **擦去地址后的边界转移。** `ARGUED` 沿用上面的极小圆弧体注册 $\rho$，先在整个虚部空间的推广上检验全部 64 地址核。求和后的商转移必须满足强可集总性：同一注册纤维内任意 $x,v$ 对每个边界事件 $D$ 都有 $P^n(x,\rho^{-1}D)=P^n(v,\rho^{-1}D)$。对每个严格正锐角权重及每个有限 $n\ge1$，现有全有理核都不满足这个条件。
 
@@ -596,7 +606,7 @@ $$
 
 它保留时间标记律 $p$，强度为 $J_{\mathrm{mark}}=\sum_\lambda p_\lambda/B_\eta(\kappa\lambda)$，
 Palm 标记律则为 $p_\lambda/(B_\eta(\kappa\lambda)J_{\mathrm{mark}})$。
-上述统一正下界保证此强度有限。这些是不同准备，未由物理规律选定。
+上述统一正下界保证此强度有限。这些不同准备的[整源射线回返基线](appendix-h-native-pointwise-return.md#ou-native-geometric-return-baselines)各自归一化；[对数首项的极限通过与共同权重反例](appendix-h-native-pointwise-return.md#ou-native-geometric-return-control)表明有限全局均值不提供归一化余项控制。它们未由物理规律选定。
 有理律的例外质量在 $P^{\mathrm{Palm}}$ 下为 $(24/Z)\log2/M_\mu$，
 在 $P^{\mathrm{comp}}$ 下为 $24/Z$；二者在例外内的标记律均为 $p$。
 实 Haar 的有限例外集在这些绝对连续悬挂下仍为零测。
@@ -717,7 +727,7 @@ $$
 
 对连续物理时间位置路径，[完整位置代数的判据](appendix-a-transfer-spectrum.md#ou-actual-position-os-obstruction)另在局部绝对连续等假设下给出结论；这里固定两指令核的精确配对不使用连续性或速度假设。
 
-实际体已有另外两项正比较结果。[实际法线时间标架上的 RH 能量](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh)保持实际水平输运及其累积法线时钟，另外选择速率 $\kappa\lambda$ 的条件 Haar 刷新，并以一次／两次历时模式测试刻画该速率。[正路径 Gram](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram)将共同标记、实际输运矩阵与路径钟接入完整素数幂热平滑，给出精确时钟／输运零空间及定量分离。这些已得结果保留其指定动力学与标定条件。此处分类使用同一原 64 地址、原高度准备、原逐指令钟和持久倾斜核；刷新没有加入这个核。尚需建立的是这个原过程与上述实际体动力学或特征之间同时保持路径、联络、反射、概率、准备和时钟的交织，并导出物理权重与增益选择。预测状态分类本身不提供该交织，也不改变[四项零拟合物理导出](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4)的未完成状态。
+实际体已有另外两项正比较结果。[实际法线时间标架上的 RH 能量](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh)保持实际水平输运及其累积法线时钟，另外选择速率 $\kappa\lambda$ 的条件 Haar 刷新，并以一次／两次历时模式测试刻画该速率。[正路径 Gram](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram)将共同标记、实际输运矩阵与路径钟接入完整素数幂热平滑，给出精确时钟／输运零空间及定量分离。这些已得结果保留其指定动力学与标定条件。此处分类使用同一原 64 地址、原高度准备、原逐指令钟和持久倾斜核；刷新没有加入这个核。前面的[共同两时刻支撑](#ou-boundary-native-literal-arc-pair)已排除其字面最短旋子弧族向该非退化三维基扩散的弱逼近。原过程通向实际体动力学或特征的物理交织仍须明确观测与路径合同，同时处理联络、反射、概率、准备和时钟，并导出物理权重与增益选择。预测状态分类本身不提供该交织，也不改变[四项零拟合物理导出](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4)的未完成状态。
 
 ### 单个观测等价对的三元比较闭包 {#ou-ternary-single-pair-closure}
 
