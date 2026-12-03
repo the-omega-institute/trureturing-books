@@ -8,6 +8,56 @@ For any three fixed times, $\Gamma(S)<0.118459$. On the grid $j/500$, round each
 
 **Every finite fixed schedule has a strict loss.** At a whole-trajectory minimizing axis, at most two shutter times attain $\Gamma$. The finite polar certificate confines every such axis to four small boxes related by sign and reflection. On one representative box the quartic derivative numerator has one root per half, and the midpoint has smaller absolute discrepancy. For a finite schedule that contains active times, sign their rows so that $n\cdot\Delta(t)$ becomes $\Gamma$. There is a unit direction in the two-dimensional tangent plane with nonpositive dot product against the at most two signed rows. Rotating $n$ slightly in this direction reduces those readings strictly, while continuity keeps the other finitely many readings below $\Gamma$. Hence $\Gamma(S)<\Gamma$ for every finite $S$. The optimum for any fixed number of shutters also has a strict gap, since the design space is compact. [Rational certificate and tangent-plane argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295093901)
 
+## Radial shutters on waist routes of equal length {#ou-waist-radial-shutters}
+
+A single gate can read the radial direction along equal-length routes on the round, totally geodesic waist sphere. Put $\tan e=1/5$, $w=\arctan((1+\sqrt2)\tan e)$ and $P=e+w$. The two-turn route follows an equatorial arc of angle $2w$ between two meridian arcs of angle $e$ on the same side of the equator. The endpoint inner product is $1-2\cos^2e\sin^2w=\cos^2 P$, so a spherical right triangle with legs $P,P$ gives a one-turn route with the same endpoints. Both have total angle $2P$. With ideal instantaneous right turns and the same constant subluminal speed in an ultrastatic product spacetime, they agree in elapsed coordinate time and proper time. [Terminal transport on the waist](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+In a common frame, register the unit normal $\nu$ to the endpoint plane along $i$. Set $U=(1+i+j+k)/2$ and $V=(1-i-j+k)/2$ and apply $Ux\bar V$ to the instantaneous radial unit pure quaternion $x$. Since $\bar VU=i$, the squared scalar component is $(\nu\cdot x)^2$. The detector takes the smaller of the scalar share and its complement. Let $\beta$ be the norm of the mean of the endpoint unit normals, $p$ the actual exposure fraction and $t=\min(p,1-p)$. At the one-turn corner the normal component has magnitude $\sin P/(\sqrt2\beta)$, so great-circle interpolation gives the share $\sin^2(2Pt)/(2\beta^2)$. On a two-turn outer leg at angle $\ell$ from its endpoint, the normal component has magnitude $\cos w\sin\ell/\beta$. On the middle leg at signed angle $\theta$ from its midpoint, the magnitude is $\sin e\cos\theta/\beta$. The peak shares are $M_1=\sin^2P/(2\beta^2)$ and $M_2=\sin^2e/\beta^2$. Both are below $1/2$, so taking the smaller port preserves these squared shares. [Geometry and bilateral gate calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344856459)
+
+### When can every threshold bit be zero? {#ou-waist-radial-bit-erasure}
+
+**MODEL / ARGUED.** By [@thm-ou-ch03-imported-rh], the nontrivial zeros lie on the critical line. Fix $H\ge10^{12}$ and draw uniformly from the positive ordinates $H<\gamma\le2H$, counting analytic multiplicity. The nominal exposure fraction is $s=\gamma/H-1$. Both routes share one preselected strictly increasing continuous bijection $\phi$ fixing $0,1$, with $\|\phi-\mathrm{id}\|_\infty\le r$. Read the raw share at $\phi(s)$ with closed additive error of radius $\delta=10^{-3}$. The report keeps the common endpoints, the elapsed time and one bit. A reading strictly above $M_2+\delta$ gives $1$, so the two-turn route always gives $0$. Since $M_2+2\delta<M_1$, the one-turn route must give $1$ in the open window $(L_-,L_+)=(1/2-\lambda,1/2+\lambda)$, where
+
+$$
+\lambda=\frac12-\frac{\arcsin\sqrt{2\sin^2e+4\beta^2\delta}}{2P}.
+$$
+
+Taking the error to be $-\delta$ gives $0$ at both edges. For $0\le r<\lambda$, nominal triggers in $(L_-+r,L_+-r)$ must stay in the open window. The piecewise linear clock through $(0,0),(L_-+r,L_-),(L_+-r,L_+),(1,1)$ has precisely that trimmed interval as the preimage of the open window. With error $-\delta$, the minimum fraction of ones is therefore the count with multiplicity at $|\gamma/H-3/2|<\lambda-r$ divided by the full window count.
+
+Let $D_H$ be the distance from mid-trip to the nearest nominal trigger, adjoining $0,1$ to the trigger set. The least budget permitting all zeros is exactly $\max(0,\lambda-D_H)$. Below that budget the nearest trigger still forces a one. To attain the bound, send the adjacent times $s_L\le1/2<s_R$ to $\min(s_L,L_-)$ and $\max(s_R,L_+)$, keep the endpoints fixed and interpolate linearly. A trigger exactly at mid-trip serves as $s_L$. The largest displacement is $\max(0,s_L-L_-,L_+-s_R)$, and the open window is empty of triggers. With error $-\delta$, the two routes give identical records.
+
+**NUM.** Let $N(u)$ count positive ordinates through $u$ with multiplicity. Put $M(u)=u(\log(u/(2\pi))-1)/(2\pi)$ and $B(u)=0.1038\log u+0.2573\log\log u+9.3675$. The explicit count bound $|N(u)-M(u)|\le B(u)$ bounds the difference between the window cumulative distribution and its normalized main term by $b_H=2B(2H)/(M(2H)-M(H))$, also at left limits. The main term has normalized density at least $49/50$ in the $\gamma/H$ coordinate. Thus the empty open window at mid-trip gives $D_H\le 50b_H/49$, and the open window of half-width $\lambda-r$ has mass at least $(49/25)(\lambda-r)-2b_H$. Substitution gives $0.27819292<\lambda<0.27819294$ and $D_H<10^{-11}$ for all $H\ge10^{12}$. At $r=1/4$ the trimmed window contains more than $5.525\%$ of the occurrences. In $100$ independent draws with replacement, the probability of missing every forced bit is at most $(1-0.05525)^{100}<0.004$, even with correlated share errors. [Explicit zero-count bound](https://doi.org/10.1016/j.jnt.2021.06.032) · [Window mass and strict threshold calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344856459)
+
+### Can five unpaired exposures distinguish the turn counts? {#ou-waist-radial-unpaired-five-shutters}
+
+**MODEL / ARGUED.** Use the same radial detector, now with each route's share normalized by its own peak $M_1$ or $M_2$. Set $a=e/(2P)$ and $q=\cos^2w$. At folded time $t$ the normalized shares are
+
+$$
+\begin{aligned}
+F_1(t)&=\sin^2(2Pt)/\sin^2P,\\
+F_2(t)&=\begin{cases}
+26q\sin^2(2Pt),&0\le t\le a,\\
+\cos^2(P-2Pt),&a\le t\le1/2.
+\end{cases}
+\end{aligned}
+$$
+
+Fix $H=10^{12}$ and $\eta=8/H$. Select one zero occurrence, counting analytic multiplicity, in each of the five nominal phase windows $(0,\eta]$, $(a,a+\eta]$, $(1/2-\eta,1/2]$, $(1-a-\eta,1-a]$ and $(1-\eta,1]$, and use the same five for both routes. Each window has height width $8$. On $[H,2H]$ the main term of the count has derivative greater than $4$, and the error is smaller than $16$ in absolute value at each endpoint. Hence every window contains a zero. The bounds below hold for any such selection. [Explicit zero-count bound](https://doi.org/10.1016/j.jnt.2021.06.032)
+
+The two-turn route exposes at $p=s$. The one-turn route exposes at $p=\phi(s)$, where $\phi$ is an increasing $8$-Lipschitz homeomorphism fixing $0,1/2,1$, with $\|\phi-\mathrm{id}\|_\infty\le R$. The errors have radii $\delta=0.001$ in normalized shares and $J$ in timestamps measured in units of the total travel time $T$. The errors may be correlated. Each trip may have its own unknown positive affine response for shares and another for timestamps, both fixed within that trip. The error bounds apply before these responses. Erase the ordinate labels and the pairing between shares and timestamps. From the smallest and largest reported shares $m,M$, count the shares at or above $m+Q(M-m)$, with $Q=q-2\delta-60\eta^2$. Sort the five timestamps separately as $z_1\le\cdots\le z_5$ and use the ratio $(z_4-z_2)/(z_5-z_1)$. Both statistics are invariant under the corresponding positive affine responses.
+
+In units before the response, the two-turn route has three interior ideal shares at least $q$. Its smallest and largest reported shares are at most $60\eta^2+\delta$ and $1+\delta$, respectively, so its cutoff is at most $q-\delta$. In either route the central window gives a report of at least $1-32\eta-\delta$, since the midpoint is fixed, $F_1'<4$, and $F_2$ uses its cosine branch there. Together with $m\ge-\delta$, this means a high share has ideal value at least $(1-32\eta)Q-2\delta$. The outer two exposures on each route fall short of this bound, with ideal shares at most $32\eta$ on the one-turn route and $60\eta^2$ on the two-turn route. Thus the two-turn route has exactly three high shares. If the one-turn route also has three, each interior folded phase is at least $v_-=F_1^{-1}((1-32\eta)Q-2\delta)$, so the left interior window requires $R\ge v_--a-\eta$.
+
+Before timestamp errors, the one-turn full span is at least $L=1-16\eta$ and its span from rank two to rank four is at most $W_1=1-2v_-$. On the two-turn route the full span is at most $1$ and the rank-two-to-four span is at least $W_2=1-2a-2\eta$. Even if the perturbations reorder the timestamps, the $k$th order statistic moves by at most $J$. At least $k$ perturbed values are at most the clean value plus $J$, and at least $6-k$ are at least the clean value minus $J$. Hence for $2J<\min(L,W_2)$ the sorted ratio is at most $(W_1+2J)/(L-2J)$ for one turn and at least $(W_2-2J)/(1+2J)$ for two turns. For example, the five times $(0,1/8,1/2,7/8,1)$ can become $(3,1,16,31,29)/32$ within radius $3/32$. The span ratio formed using the three interior and two exterior labels is $15/13$. Separate sorting gives $13/15$.
+
+**NUM.** For $J\le0.10307395098$, whenever the high count is three, the sorted ratio is at most $0.405309986882251$ for one turn and at least $0.405309986918121$ for two. The cutoff $0.40530998690$ separates them. A count other than three identifies one turn. For $R\le0.28970170544$ the count alone distinguishes the routes.
+
+The narrow gap can be reproduced with rational bounds. Bracket $\sqrt2$ between $1.41421356237309504880168$ and $1.41421356237309504880170$. Use the 40- and 41-term alternating sums for $\arctan$ as lower and upper bounds, rounding angles outward to multiples of $10^{-22}$. On $[0,\pi/2]$ use the 12- and 13-term sine sums as lower and upper bounds. By monotonicity of $F_1$, substitution at each pair of interval endpoints gives $0.1524941538296365<a<0.1524941538296366$, $0.44219585928442<v_-<0.44219585928444$ and $0.44219585934829<v<0.44219585934830$. Use the lower endpoint for $v_-$ in $W_1$ and the upper endpoint for $a$ in $W_2$. Rational cross multiplication in the two span-ratio bounds then gives the stated strict separation. [Rational enclosures and common-record calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353348737)
+
+Slightly larger budgets allow a common full record. Put $v=F_1^{-1}(q-4\delta)$ and take $\phi(t)=\max(t,F_1^{-1}(\max(0,F_2(t)-4\delta)))$ on the first half. Reflect it about the midpoint on the second half. On an outer leg the active inverse-composition branch has slope between $1$ and $8$, and on the middle leg its slope is at most $0.61$. Thus the shutter is increasing and satisfies the Lipschitz bound, with maximum displacement $v-a$. The two-turn share minus the retimed one-turn share lies in $[0,4\delta]$. Shift the two-turn response by $-2\delta$ and take the pointwise midpoint of the two responses. Each route then uses at most $\delta$ of share error.
+
+Set $g=(1-v)/(1-a)$ and use clean timestamps $y_1=\phi(s)-1/2$ and $y_2=g(s-1/2)$. On the first half their difference attains its extrema $-(1-g)/2$ and $(1-g)/2$ at $0,a$, respectively. The signs reverse on the second half. The common timestamp $(g y_1+y_2)/(1+g)$ needs input-equivalent error of at most $(v-a)/(2(2-a-v))$ on either route. Thus $R=0.28970170552$ and $J=0.10307395103$ already permit identical reports entry by entry, even with the full pairing and ordinate labels retained. For the exact reference phases $0,a,1/2,1-a,1$, setting $\eta=0$ in the separation bounds shows that a collision requires $R\ge v-a$ and $J\ge(v-a)/(2(2-a-v))$. The common record attains both bounds. For the actual zero windows the separation guarantee and the common-record construction bound the exact collision thresholds. [Paired version and common-record construction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353348737)
+
 ## Observation windows and path length on the antipodal heat bridge
 
 The fixed shutters first compare the endpoints of arc pairs. Apply an observation window to random paths joining antipodes, and its reading also depends on when the path is sampled.
@@ -200,6 +250,64 @@ A half-period aperture cancels the nonzero even harmonics exactly at finite heig
 
 Use $r=1,-1$ for the one- and two-turn routes. On a registered analyzer axis the unit phase is $e^{i(v+r\alpha)}U$, where the independent factor $U$ is $1$ with probability $19/20$ and uniform on the circle otherwise. The grid spacing in height is $\pi/\lambda$. An independent uniform grid origin gives uniform midpoint phase error $J$ on $[-\pi/2,\pi/2]$. The tag editor receives $B$ and $v+r\alpha+\delta_r+J+G$ modulo $2\pi$, with independent centered Gaussian noise $G$ of standard deviation $\sigma\ge0.04$ radians and $|\delta_+-\delta_-|\le0.02$ radians. The grid and Gaussian errors enter only the editor input used to choose a tag flip. The real part weighted by the tag comes from the analyzer phase $e^{i(v+r\alpha)}U$. Both routes use the same measurable flip rule, with its randomization independent of $U$ given the editor inputs. The per-route budgets are $2\times10^{-6}$ for tag-flip probability, $10^{-8}$ for subsequent phase-negation probability and $5\times10^{-7}$ for absolute scalar reporting error. Within each tag, only odd spectral moments enter the deviation of the editor input density from uniform. In the cosine-marked kernel difference, the nonconstant modes use even moments, and the constant mode uses the first moment. The written Landau estimate with constant $400$ bounds the first $78$ moments. The Gram matrix for $40$ frequencies spaced two apart uses only the even moments from these bounds. The one-turn population mean of edited tag times the real part of the edited phase exceeds the two-turn mean by at least $2.33\times10^{-10}$ after allowing for the report errors. Sampling adds a separate estimation error. [Kernel difference, tail bound, and rational computation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7377407282)
 
+<a id="ou-shared-detuning-box-tent-moments"></a>
+
+**Odd moments of box and tent windows at a shared detuning (`MODEL / ARGUED`, rational bounds `CERT`).** Keep the equal-time routes and frame above. Recover the quadrupled endpoint phases with labeled analyzer readings at $0$ and $\pi/8$. Reference the midpoint of the two transport phases. Stipulate gain three and opposite route biases of magnitude $0.652787$ in the calibration of the coherent endpoint phase ratio $Q$. Combining its square $Q^2$ with the common clock phase gives the clean reading with route phase offset of magnitude $\alpha=12(E_1-E_2)-1.305574$, with $0.000473<\alpha<0.000474$. Again use $(H,2H]$, $H=2^{64}$ and $c=3H/2$. Sample positive zero ordinates with weights equal to analytic multiplicity times the box weight $w_B=1$ or tent weight $w_T=2-4|\gamma-c|/H$. Both routes share $z=4\pi+\delta$. Put $x=2e^{z/H}$ and $W=e^{i\gamma\log x-izc/H}$. The clean registered phase is $Y_r=e^{ir\alpha}WU$, $r=1,-1$, where $U$, independent of the ordinate, equals $1$ with probability $A=19/20$ and is uniform on the unit circle with probability $1/20$. This full noise law is common to both routes and window shapes.
+
+Each record also carries an independent fair pilot sign $G$, initially copied into both pilots. At the population level, each route may select exactly a fraction $q=10^{-8}$ of records, pair records with the same clean state and opposite pilot signs, and swap the second pilot within each pair. The registered phase $V=Y_r\overline{A_1}A_0$ changes from $Y_r$ to $-Y_r$ on selected records, while each pilot marginal is preserved. The report retains complex population moments and omits the height, pilot, swap and uniform-component labels. Each reported moment on each route has additive complex error of modulus at most $5\times10^{-8}$.
+
+Write $Z=\sum_{\gamma}m_\gamma w(\gamma)$ and $M_j=\mathbb E[W^j]$. By [@thm-ou-ch03-imported-rh] and the [signed Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff), the nearest prime power for $x^j$ is $2^j$, $j=1,2,3$. Partial summation of the right-continuous prefix discrepancy $R(t)$ gives the window error $w(2H)R(2H)-w(H)R(H)-\int_H^{2H}w'(t)R(t)\,dt$. The box includes the upper edge and excludes the lower edge, while both edges of the tent have zero weight. Both height integrals equal $H$, and the [explicit unfiltered positive-zero count](https://doi.org/10.1016/j.jnt.2021.06.032) gives $6.76H-64<Z<6.89H+64$. The uniform Landau prefix error after division by $\sqrt{x^j}$ is below $E=2.3\times10^{10}$, so
+
+$$
+\left|M_j+\frac{H\log2}{2\pi x^{j/2}Z}P_w(jz)\right|
+\le\frac{k_w E}{Z},
+$$
+
+where $k_B=2,\ k_T=4$, $P_B(t)=\operatorname{sinc}(t/2)$, $P_T(t)=\operatorname{sinc}^2(t/4)$ and $\operatorname{sinc}(0)=1$. The two profiles have simple and double zeros, respectively, at $4\pi$.
+
+The clean $j$th moment is $Ae^{ijr\alpha}M_j$. Swapping changes each odd moment by at most $2q$ and preserves every even moment. For $1/5\le\delta\le3/10$, the box satisfies $P_B(z)\ge\sin(1/10)/(z/2)$, so the first-moment report gap has lower bound $2A\sin\alpha\,|M_1|-4q-10^{-7}>1.49\times10^{-8}$. For the tent, $P_T(jz)\le(\delta/z)^2$, making the odd moments easier to cancel by paired swaps.
+
+An exact collision requires one selection to correct both moments. In the uniform noise component, $Y_r$ remains uniform conditional on height. Let $S=A\sum_{j=1,3}|\sin(j\alpha)M_j|$. Relative to normalized Haar measure on the circle, select records using the subdensity of total mass $q$
+
+$$
+f_r(v)=q+2\Re\sum_{j=1,3}c_{r,j}\bar v^j,
+\qquad c_{r,j}=\frac{irA\sin(j\alpha)M_j}{2}
+$$
+
+(with conditional probability $f_r(v)/(1-A)$, independent of the pilot sign). If $S\le q$ and $2q\le1-A$, then $0\le q-S\le f_r\le q+S\le1-A$. By Haar orthogonality the selected subdensity has $j$th moment $c_{r,j}$, and the swaps change the population moment by $-2c_{r,j}$. The same exact odd moments $A\cos(j\alpha)M_j$ result for both routes after the swaps. Throughout the outer detuning band above, the tent satisfies $S<7.47\times10^{-9}$. Near the node, $0\le\delta\le1/125$, both windows satisfy $S<8.35\times10^{-9}$ and both admit a collision.
+
+The tent on the outer band still has a second-moment gap $2A\sin(2\alpha)|M_2|$ before reporting error, greater than $3.38\times10^{-9}$ and below $10^{-8}$. The reporting disks can intersect, so a common report remains possible even with all three moments. These are population moments at a fixed detuning. A sample estimator needs its own error guarantee, and equality of odd moments alone leaves the full phase distribution undetermined. [Box and tent bounds and paired selection](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370742225)
+
+<a id="ou-folded-waist-phase-jitter"></a>
+
+**One unlabelled folded projection (`MODEL / ARGUED`, rational bounds `CERT`).** When the detector retains only the smaller squared projection onto two orthogonal lines and noise acts directly on phase, the full probability laws matter. Take the two routes of the [rational equal-time waist calibration](appendix-g-waist-spin-calibration.md#can-random-inputs-recover-the-same-terminal-angle). From their relative spin $(180+19i)/181$, orient the tangent plane so the extra transport rotation of the two-turn route is $J=2\arcsin(19/181)$. Use the same constant subluminal speed in a static product spacetime, with ideal joins. A preparation lap follows the two-turn route out and the one-turn route back, giving net rotation $J$. Reset the pointer for each record and provide two equal-time preparation slots. Fill unused slots by retracing the one-turn route, with zero net rotation.
+
+Use [@thm-ou-ch03-imported-rh] and sample a positive ordinate $\gamma$ with weight equal to analytic multiplicity times $K(v)=(1-|v|)_+$, where $v=(\gamma-H)/L$, $H=2^{96}$ and $L=2^{84}$. Take $n=0$ laps for $v\le0$ and $n=2$ for $v>0$. Both routes share a fixed detector, fixed detuning $|u|\le2\pi$ and common phase origin. Program the input phase according to the ordinate. In quadrupled-angle units the arrival phase is
+
+$$
+\Phi_\pm=\gamma\log2+uv+(4n-4)J\pm2J+\varepsilon.
+$$
+
+The minus sign denotes one turn and the plus sign two turns. The folded angle $t=\arccos(\cos\Phi_\pm)\in[0,\pi]$ gives the smaller squared projection $Q=(1-\cos(t/2))/2$ bijectively. Only $Q$ is reported. Ordinate, lap count, jitter and projection labels are erased. With exact phase control $\varepsilon=0$, a collision requires $\Phi_-(\gamma)\equiv\pm\Phi_+(\gamma')\bmod 2\pi$. With the same sign, a zero slope in detuning requires $\gamma=\gamma'$, giving the nonzero difference $-4J$. With the opposite sign, a zero slope requires $\gamma+\gamma'=2H$. The phase sum is $2H\log2$, or $2H\log2-8J$ if both ordinates are at the center and use zero laps. The first phase has residue modulo $2\pi$ in $(1.0553,1.0554)$, with $1.0554<8J<2\pi$, excluding both zero-slope collisions. The finite height band contains finitely many zeros and every other comparison has finitely many detuning solutions. Hence outside a finite set of detunings the ideal supports are disjoint and total variation is one.
+
+Now let $\varepsilon$ be the sum of eight independent uniform $[-1/8,1/8]$ offsets, with the same law on both routes and independent of the ordinate. Write $W_0=\sum m_\gamma K(v)$ and $C_m=\mathbb E[\exp(im(\gamma\log2+uv+(4n-4)J))]$. For $1\le m\le74$, put $x_m=2^m e^{mu/L}$, whose nearest prime power is $2^m$. Divide the [inclusive signed Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) by $\sqrt{x_m}$. The unit-phase prefix $F_m(T)$ has main term $-\frac{\log2}{2\pi\sqrt{x_m}}\int_0^T e^{imut/L}\,dt$ and error at most $E_m=10^6[\sqrt{x_m}\log^2(3x_m(H+L))+\log(2(H+L))/(\sqrt{x_m}\log x_m)]$. The [explicit zero-count error](https://doi.org/10.1016/j.jnt.2021.06.032) is below $18$ throughout the window, and partial summation gives $W_0/L\ge\log((H-L)/(2\pi))/(2\pi)-36/L>10.25$.
+
+Put $c_\pm=e^{\pm4imJ}$. The jump at the window center means that $W_0 C_m e^{imuH/L}$ equals
+
+$$
+\begin{aligned}
+&(c_--c_+)F_m(H)\\
+&-c_-\int_{-1}^{0}F_m(H+Lv)K'(v)\,dv\\
+&-c_+\int_0^1 F_m(H+Lv)K'(v)\,dv .
+\end{aligned}
+$$
+
+The inclusive $F_m(H)$ assigns any central zero to the zero-lap branch. Both outer endpoint weights vanish. Substituting the continuous main term leaves an integral whose factor $K(v)c(v)e^{imuv}$ is conjugated by reflection $v\mapsto-v$, with $c_-$ on the left and $c_+$ on the right. The signed main term is therefore real and the discrepancy gives $|\Im C_m|\le4E_m/W_0$.
+
+Folding is invariant under $\Phi\mapsto-\Phi$, so symmetrize the circle laws first. The jitter has Fourier coefficients $j_m=\operatorname{sinc}^8(m/8)$. The difference of real coefficients is $-2\sin(2mJ)j_m\Im C_m$. Denote it by $d_m$. Then $|d_m|\le8E_m|j_m|/W_0$ for $m\le74$ and $|d_m|\le2|j_m|$ thereafter. The symmetrized densities are square integrable, so Parseval and Cauchy–Schwarz bound the squared total variation of the folded laws by $\frac12\sum_{m\ge1}|d_m|^2$. Use $|j_m|\le\min(1,(8/m)^8)$ and the convex-function midpoint integral bound $\sum_{m>74}m^{-16}\le1/(15(74+1/2)^{15})$. With $s_m=2\pi m/L$, enclose $E_m$ using $\sqrt{x_m}\le2^{\lceil m/2\rceil}/(1-s_m/2)$, $\log x_m\ge m\log2-s_m$, $\log(3x_m(H+L))\le(m+99)\log2+s_m$ and $\log(2(H+L))<68$. Rational bounds for the first $74$ terms and the counting lower bound yield $\operatorname{TV}<7\times10^{-8}$ throughout the fixed-detuning band. With equal priors and known laws at that detuning, the best single-report success probability is below $0.500000035$.
+
+An exact analogue on a finite circle uses nine equally weighted phases $0,5,\ldots,40$ modulo $45$ and the same phases shifted by $2$. Folding to circular distance from zero gives disjoint supports. Add an independent discrete uniform offset from $\{-2,-1,0,1,2\}$ to each population, and both become uniform on the circle even before folding. For the actual zero window the result follows from the Landau remainder and jitter bounds above. [Folded-law derivation and rational certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342876938)
+
 ## Orientation on the periodic Klein strip
 
 <a id="mirror-arc-klein-spin-periodic-unfolding-control"></a>
@@ -345,3 +453,131 @@ $$
 The second equality uses the Fourier coefficients $y^{|m|}$ of $P_y$. This Poisson kernel decreases strictly with circle distance. The circle rearrangement inequality gives $S_y(E)\le S_y(I)$ for a single arc $I$ of measure $\eta$. A connected arc thus attains the largest possible residual magnitude. [Convolution rearrangement on the circle](https://doi.org/10.1080/17476938908814351)
 
 `ARGUED` The same throughput also permits arbitrarily small residuals. Define $E_q=\{\theta:q\theta\bmod 2\pi\in I\}$, a set of $q$ equally spaced short arcs. Its nonzero Fourier modes are multiples of $q$, with coefficient $qm$ equal to the original coefficient $m$. Hence $S_y(E_q)=S_{y^q}(I)$. The leading term is $y^q\sin^2(\pi\eta)/\pi^2$ and the remainder is $O_\eta(y^{2q})$. For $n=2,\eta=1/4$ and $q=1,4,64$, the height residuals before rescaling are approximately $-0.01133137,\ -0.00316369,\ -2.60247\times10^{-12}$, respectively. The residual stays strictly negative for each finite $q$, and all three windows have identical throughput. The arrangement of the accepted directions controls the visible size of the prime-power reading.
+
+## Minimum bit changes for a negative two-tick spin lift
+
+<a id="mirror-arc-two-native-address-negative-lift-bit-cost"></a>
+
+**If two native ticks close projectively with a negative spinor sign, how many address bits must the second tick change?** `MODEL` Start at $q=1$, apply $(L,R)$, then $(A,B)$. Each trigram is $(1+u)/2$, where the three imaginary coordinates of $u$ are $\pm1$. Let $x$ count the differing bits of $A$ and $L$, and $y$ those of $B$ and $R$. The endpoint is $AL(BR)^{-1}$. To interpret the record as a continuous spin path, specify the short great-circle arc from $1$ to each unit trigram. During a tick apply the left and right arcs simultaneously through the bilateral action and begin the next tick at the previous endpoint.
+
+`ARGUED` For two trigrams differing in $x$ bits, the real part of their product is $(1-(3-2x))/4=(x-1)/2$. A signed endpoint of $-1$ requires $AL=-BR$, hence $x+y=2$. An endpoint of $+1$ requires $AL=BR$, hence $x=y$. Both close in a projective readout. Two changed bits can realize the negative sign. For example, listing imaginary signs in $i,j,k$ order, choose $L=(---),R=(--+),A=(+--),B=(-++)$. Direct multiplication gives $AL=-BR$.
+
+The multiplicities can be checked by enumerating eight choices for each of the four trigrams. When $AL=-BR$, counting by $(x,y)$ gives $24,96,24$ in classes $(0,2),(1,1),(2,0)$ respectively. For $AL=BR$ the classes $(0,0),(1,1),(2,2),(3,3)$ give $8,96,72,64$. Thus among uniformly weighted projectively closed records with $x=y=1$ the two signs are equally frequent. Under the specified continuous lift a word ending at $-1$ traces a nontrivial loop in $SO(3)$. Applying the word once more takes $-1$ back to $+1$ because the bilateral action commutes with an overall minus sign. This gives a six-bit address test for the spin closure discussed in the [projective throat experiment](#mirror-arc-klein-spin-periodic-unfolding-control).
+
+## Shutter tolerance for the first 128 zeros
+
+<a id="mirror-arc-zero-index-at-shutter-threshold"></a>
+
+**How accurate must the shutters be to guarantee at least 100 detour detections in the first 128 zeros?** `MODEL` Use the [two prime-clock shutters](appendix-g-finite-clock-calibration.md#mirror-arc-proper-time-prime-snapshot-probability) with time measured in runs. Write $b=5/9$ and $u_{n,p}=\{\gamma_n\log p/(2\pi)\}$ for $p=2,3$. Timing errors of size up to $e$ are allowed independently at each shutter on each row. A hit requires a reading in the open transit interval. The better shutter on row $n$ has signed clearance
+
+$$
+m_n(s)=\max_{p=2,3}\min\{u_{n,p}-s,\ s+b-u_{n,p}\}.
+$$
+
+Write $m_{(k)}(s)$ for the $k$-th largest value. Every start retains at least $k$ rows under all allowed errors exactly when $e<e_k$, where $e_k=\min_{0\le s\le1-b}m_{(k)}(s)$. A shutter that reaches the boundary can miss the interior, which explains the strict inequality.
+
+`CERT` For the first 128 actual zeros both limiting rows occur at $s=0$. The threshold for retaining 101 rows is $e_{101}=b-u_{108,2}$, about $2.313516\%$ of a run. For 100 rows it is $e_{100}=b-u_{25,3}$, about $2.732009\%$. At the latter threshold the prime-three shutter for zero 25 can fire just as the detour ends. Its prime-two shutter is already outside the window.
+
+`ARGUED` Each $m_n$ and each order statistic is piecewise one of the lines $u_i-s$ and $s+b-u_j$, where $i,j$ span the 256 phases. A minimum occurs at a domain endpoint or at a crossing $s=(u_i+u_j-b)/2$ in the domain. Lines with the same slope have no isolated crossing.
+
+`CERT` Enclose the positive zeros with 128-bit interval arithmetic, certify $h_i=\lfloor10^{10}u_i\rfloor$ separately for each phase, and use $(h_i+1/2)/10^{10}$ as its midpoint. In units of $1/(36\cdot10^{10})$, each phase and each candidate start has midpoint error at most 18. The order statistic at a candidate has error at most 36 because minimum, maximum and order statistics are all 1-Lipschitz under uniform perturbations. Keep every candidate within 18 units of the domain. For both $k=101$ and $k=100$, all candidate midpoint readings other than that at the fixed start zero exceed its reading by at least $37354544$ units. The two midpoint readings at zero are $8328656522$ and $9835232690$ units respectively. Both are separated from their neighboring ranks by over $32000000$ units. Comparing the two shutters and the two boundaries on each limiting row yields the zero indices and right-boundary formulas above. [Zero enclosure routine](https://python-flint.readthedocs.io/en/latest/acb.html#flint.acb.zeta_zeros)
+
+<a id="mirror-arc-eight-pulse-landau-two-prime-inverse"></a>
+
+**Why does changing one boundary reading alter noise amplification so much in a linear inversion using the same primes?** `MODEL / ARGUED` On the [63-loop register](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-eight-pulse-landau-register-bank), prepare count $a=0,\ldots,63$ with probability $p_a$. Use the one-turn letter's existing prime $2$ for the additional phase $\gamma\log 2$. Take the classical RH cited in the book and the fixed-base Landau formula as inputs. Define $K_Y^{(2)}(k)=-Y^{-1}\sum_{0<\gamma\le Y}\cos(\gamma(\log 2+k\log(2/3)))$, counting positive zero ordinates with multiplicity. The finite certificate takes $Y$ to be the last ordinate of the hundred-thousand-entry table. The population mean is $\sum_{a=0}^{63}p_a K_Y^{(2)}(a-r)$. Reference values remain $N_r=3^{63}(2/3)^r$. A known rational phase reference can extend to $r=64$, although prepared counts end at $63$. Report the population mean of the spectral reading separately at each $r$. The fixed base $2(2/3)^{a-r}$ is an integer prime power or its reciprocal only for $a-r=0,-1$, yielding bases $2,3$ respectively. Write $A=\log2/(2\pi\sqrt2)$ and $B=\log3/(2\pi\sqrt3)>A$. The paired-zero Landau formula gives limiting readings
+
+$$
+y_r=A p_r+B p_{r-1},\qquad p_a=0\quad(a<0\text{ or }a>63).
+$$
+
+With $r=0,\ldots,63$ the recursion starts at the left and carries errors with multiplier $-B/A$. With $r=1,\ldots,64$ it starts at the right with multiplier $-A/B$. For direct inversion and arbitrary input errors in the maximum norm the sharp gains are $A^{-1}\sum_{j=0}^{63}(B/A)^j$ and $B^{-1}\sum_{j=0}^{63}(A/B)^j$, approximately $6.3921\cdot10^8$ and just below $43.5864$. Each is the largest absolute row sum of the corresponding inverse matrix, attained by choosing the error signs from a maximizing row. When comparing two normalized probability distributions, the differences of the count distributions have zero total mass. The corresponding report differences $h$ satisfy $\mathbf1^\mathsf T M^{-1}h=0$, allowing a smaller gain on that constraint.
+
+`CERT / NUM` Build the finite-height matrix $M_{ra}=K_Y^{(2)}(a-r)$ directly from the cosines at the first hundred thousand zeros, using input radius $3\cdot10^{-9}$ and $128$-bit interval arithmetic. Take a numerical inverse $P$ of the midpoint matrix and enclose $\delta=\|I-PM\|_\infty$. Its upper bounds for the two choices are $0.02905,0.000231$, both below one. From $PM=I-E$ it follows that $\|P\|_\infty/(1+\delta)\le\|M^{-1}\|_\infty\le\|P\|_\infty/(1-\delta)$. The finite-height inverse gains lie respectively in $(17148,18175)$ and $(150.67,150.75)$. The two windows shift the boundary references for the same register. Each finite-table inversion uses the full matrix computed at that height.
+
+<a id="mirror-arc-eight-pulse-landau-mass-constraint"></a>
+
+**Does the exponential gain persist when the observer knows that the probabilities of the histories sum to one?** `MODEL / ARGUED` In the [two-prime readout windows](#mirror-arc-eight-pulse-landau-two-prime-inverse), let $u$ be the difference of two admissible distributions, so $\sum_a u_a=0$. For the left-hand limiting window put $e_r=Au_r+Bu_{r-1}$, $0\le r\le m$. Then $\sum_r e_r=-Bu_m$, furnishing a right endpoint estimate $|u_m|\le(m+1)\|e\|_\infty/B$. Propagating backward from this endpoint has multiplier $-A/B$ of magnitude below one. The same measurements, with the known mass constraint, now give an upper bound growing at most linearly in $m$.
+
+For an invertible readout matrix $M$, write $R=M^{-1}$, $w^\mathsf T=\mathbf1^\mathsf T R$, and let $r_i$ be row $i$ of $R$. The sharp maximum-norm gain between admissible distributions is
+
+$$
+\kappa_0(M)=\sup_{\mathbf1^\mathsf T u=0,\ u\ne0}
+ \frac{\|u\|_\infty}{\|Mu\|_\infty}
+ =\max_i\min_{\lambda\in\mathbb R}\|r_i-\lambda w^\mathsf T\|_1.
+$$
+
+Indeed the report difference $e$ satisfies $w^\mathsf T e=0$. Maximizing each row functional over the intersection of this hyperplane with $\|e\|_\infty\le1$ gives the scalar minimization on the right by linear programming duality. A minimizing $\lambda$ is a weighted median of the ratios $R_{ij}/w_j$ for nonzero $w_j$, with weights $|w_j|$. Any nonzero zero-sum direction can be rescaled to the difference of two probability distributions, so the constant is sharp on feasible differences.
+
+`CERT / NUM` For $m=63$ the two limiting matrices have $\kappa_0$ in $(628.3927,628.3928)$ and $(43.58630,43.58631)$, respectively. For the finite matrices at the first hundred thousand positive ordinates, form the midpoint matrix $C$ and enumerate median candidates for each inverse row. If $\eta\ge\|M-C\|_\infty$ and $\eta\kappa_0(C)<1$, the triangle inequality bounds the actual gain between $\kappa_0(C)/(1+\eta\kappa_0(C))$ and $\kappa_0(C)/(1-\eta\kappa_0(C))$. With input radius $3\cdot10^{-9}$ per row, the finite gains lie in $(539.76,541.08)$ and $(150.14,150.26)$ for the two windows. These numbers control resolution between admissible ensembles. Direct inversion of arbitrary report errors has the gains given in the preceding calculation.
+
+<a id="mirror-arc-qomega-prototile-inherited-cut"></a>
+
+**Can a quantum spacetime prototile retain its parent observer's sampling rule at the throat?** `MODEL / ARGUED` Section 30.11 of *Quantum Geometry* subdivides an octant using integer edge sums. Section 30.12 gives the prototile $\mathcal Q_\Omega$ an eight-slot density matrix. Choose planar area sampling and four pair subspaces as an additional model connecting the two. Section 30.11.3 separately specifies a radial reset and a Klein reflection. Project rays in the positive octant onto $\ell(v)=v_1+v_2+v_3=1$, sample uniformly in this plane, and normalize the root triangle to area $1$. [Subdivision and throat in §30.11](https://github.com/the-omega-institute/trureturing-books/blob/6b00bf5edbd2b203630f1a3a782369e8b0c23cac/books/quantum-geometry/en/ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#30113-halting-is-not-a-dead-wall-klein-throat-renormalization-l--3-mapsto-l--0-and-the-four-beat-breathing-cycle-sec-ch30-11-3) and [the eight-slot model in §30.12](https://github.com/the-omega-institute/trureturing-books/blob/6b00bf5edbd2b203630f1a3a782369e8b0c23cac/books/quantum-geometry/en/ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#30121-core-algebraic-synthesis-why-l_max--3-64-halting-and-chair44-7--1--8-lock-into-the-8-times-8-rational-density-operator-mathcalq_omega-sec-ch30-12-1). A cell with positive-ray integer representatives in the columns of $V=[a,b,c]$ then has probability
+
+$$
+m(V)=\frac{|\det V|}{\ell(a)\ell(b)\ell(c)}.
+$$
+
+Divide each column by its $\ell$ value to locate the three vertices in the plane. The tetrahedra over this triangle and over the root triangle have the same altitude from the origin, so the area ratio equals the absolute determinant of the normalized columns. In child coordinates $v=Vu$, the inherited section is $(\ell V)u=1$. Use the integer representatives specified by the subdivision to take edge sums. With $x=\ell(a),y=\ell(b),z=\ell(c)$, the conditional probabilities of the three corners followed by the centre are
+
+$$
+\frac{yz}{(x+y)(x+z)},\quad
+\frac{xz}{(x+y)(y+z)},\quad
+\frac{xy}{(x+z)(y+z)},\quad
+\frac{2xyz}{(x+y)(y+z)(z+x)}.
+$$
+
+The four triangles partition their parent. The ratio of the first two weights is $y(y+z)/(x(x+z))$, which equals one precisely when $x=y$. Cycling the labels shows that all four probabilities agree precisely when $x=y=z$. The central child has column sums $(x+y,y+z,z+x)$, all equal precisely when the parent's sums agree. Each corner child retains one column sum and has two adjacent new sums strictly larger than it. Thus exactly one of the $64$ depth-three addresses splits equally at the next step, namely the address that selects the centre three times. Resetting the section to the standard one in the new coordinates instead gives four equal weights at every fresh root.
+
+For example, retaining the $e_1$ corner three times gives $V=[(1,0,0),(3,1,0),(3,0,1)]$. The inherited probabilities are $(16/25,1/10,1/10,4/25)$ and the fresh probabilities are $(1/4,1/4,1/4,1/4)$. The largest event-probability difference is $39/100$, attained by counting visits to the first corner. Assign each branch to one adjacent pair of the eight slots. The integer pure-state amplitudes $(4,4,1,2,1,2,2,2)$ realize the inherited law. Eight unit amplitudes realize the fresh law. After an unread projective measurement of the pair label, each nonzero block has rank one, so the purity is the sum of the four squared probabilities, respectively $569/1250$ and $1/4$. On every input matrix, measuring the joint pair label and discarding the outcome gives exactly the same reduced state as successively measuring its two commuting binary digits and discarding both outcomes. Both preserve exactly the entries with matching row and column labels. The projectors specify four pair subspaces and the record resolution. Arbitrary changes of basis within a pair preserve the channel. The weights above refer to the chosen planar area. Spherical solid angle, Berry transport and clock rate require their own measurements.
+
+<a id="mirror-arc-eight-pulse-area-count-classification"></a>
+
+**Can the actual arcs reveal the turn count without knowing the orientation of the ambient frame?** `MODEL / ARGUED` In the [four-dimensional embedding of the two spherical loops](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-eight-pulse-fourth-signature-order), concatenate $m>0$ loops, $a$ of them of type $A$. The edge count supplies the depth $m$. Write the second-level area tensor of the closed path, divided by the common factor $F$, as a skew matrix $W$. Each loop is closed, so the contributions add with their multiplicities. The result is independent of the ordering and of the chosen whole-loop seam. Put $N=\sum_{i<j}W_{ij}^2$ and let $P=W_{01}W_{23}-W_{02}W_{13}+W_{03}W_{12}$ be its Pfaffian. Substitution of the six area coordinates gives
+
+$$
+N=1920a^2-1472ma+2112m^2,\qquad P=96m(13a-4m).
+$$
+
+An orientation-preserving orthogonal transformation preserves $P$. With known handedness, this scalar gives $a=(P/(96m)+4m)/13$ and hence the turn count $2m-a$. If the frame may also be reflected, $P$ can change sign while $N,|P|$ remain invariant. Two distinct counts $a,a'$ with equal $N$ must satisfy $a+a'=23m/30$. Equal $|P|$ instead requires $a+a'=8m/13$. For $m>0$ both cannot hold at once. The two scalars therefore identify every count even under an arbitrary change of orthonormal frame. At $m=63$ the first right-hand side is nonintegral, so the squared area norm alone suffices. The readout uses the whole path on the three-sphere embedded in Euclidean four-space, with a consistent frame along that path.
+
+For fixed positive length $m$, subtraction factors as $N_m(a)-N_m(a')=64(a-a')[30(a+a')-23m]$. Distinct counts have equal squared norms precisely if $a+a'=23m/30$. A collision therefore occurs precisely at $m=30k$ for a positive integer $k$. The complete list of unordered collision pairs is $\{a,23k-a\}$ for integers $0\le a<23k/2$, and both entries lie in $[0,m]$.
+
+<a id="mirror-arc-qomega-central-throat-berry"></a>
+
+**Can a closed arc distinguish prototiles with identical address frequencies?** `MODEL / ARGUED` Follow the central child in the [prototile section measurement](#mirror-arc-qomega-prototile-inherited-cut). Order its columns as $a+b,b+c,c+a$. The parent coordinates of the child transform by $C=I+P$, where $P$ cycles $e_1\mapsto e_2\mapsto e_3\mapsto e_1$. After $n$ selections, the section covector obeys $\ell C^n=2^n\ell$. For any finite suffix triangle $W$, the determinant formula gives $m(C^nW)/m(C^n)=m(W)$. Each conditional address probability therefore matches its counterpart at a fresh root, including when different suffixes have different probabilities.
+
+To compute the round metric, write $J$ for the three-by-three all-ones matrix. Since $C$ commutes with its transpose, $C^\top C=I+J$, and $J^2=3J$, the inherited Gram matrix is
+
+$$
+(C^n)^\top C^n=I+hJ,\qquad h=(4^n-1)/3.
+$$
+
+The squared overlap of any two distinct corner rays is $h^2/(1+h)^2$. It is $0$ at the standard root. After three central selections the vertices are $(2,3,3),(3,2,3),(3,3,2)$ and the squared overlap is $441/484$. One pairwise measurement therefore distinguishes models that agree on every planar address probability.
+
+For a phase measurement, realize the three corners as Bloch directions in the real unit sphere and take the short great-circle arcs. Use Pancharatnam parallel transport on both arms. Compare the detour $1\to2\to3$ relative to the direct edge $1\to3$, closing with $3\to1$. In the spin-$1/2$ convention the oriented boundary has geometric phase $\gamma=-\Omega/2$. In the solid-angle formula for the three unnormalized vectors, the numerator has magnitude $|\det C^n|=2^n$. The denominator is the product of the three norms plus the sum of each pair's dot product times the opposite norm, giving $\sqrt{1+h}(1+4h)$. Hence the orientation-independent reading is
+
+$$
+\tan^2\gamma=\frac{4^n}{(1+h)(1+4h)^2}.
+$$
+
+The fresh root gives $1$ and the third central descendant gives $32/79475$. Reversing the comparison reverses the phase and preserves this squared reading. Carrying the parent section reproduces the full address distribution. Carrying the parent metric allows an observer to measure the angles between the inherited rays. In a Hamiltonian interferometer, cancel or calibrate and subtract the relative dynamical and instrumental phases to identify the geometric holonomy in the measured fringe.
+
+<a id="mirror-arc-qomega-rh-central-filter"></a>
+
+**Can calibration by critical-line zeros give a throat reading independent of the spectral window?** `MODEL / ARGUED` On the same oriented integer representatives as in the [central child](#mirror-arc-qomega-central-throat-berry), take the classical RH cited in the book as input. Choose finitely many nonreal nontrivial zeros with positive conjugation-symmetric weights summing to one. The multipliers $z_\rho=(\rho-1)/\rho$ have unit modulus because $\operatorname{Re}\rho=1/2$. For the axis cycle $P$, specify a measurement by adding each vector to a cyclic copy with multiplier $z_\rho$ and averaging its squared norm over the window. This gives
+
+$$
+F_\rho=I+z_\rho P,\qquad K=\sum_\rho w_\rho F_\rho^*F_\rho=(2-t)I+tJ,\qquad t=\sum_\rho w_\rho\operatorname{Re} z_\rho .
+$$
+
+Conjugate pairing cancels the imaginary part and $P+P^\top=J-I$. The eigenvalue along $(1,1,1)$ is $k_\parallel=2+2t$. Within the perpendicular plane it is $k_\perp=2-t$. The zeros are nonreal, so $-1<t<1$ and both eigenvalues are positive. The weights and the cyclic coupling define this particular instrument.
+
+Take $n$ central steps $C^n=(I+P)^n$. Each step doubles axial lengths, preserves lengths in the perpendicular plane, and $K$ acts by a scalar on each subspace. Its pullback has respective eigenvalues $4^n k_\parallel,k_\perp$. Write $c_n$ for the normalized **signed** inner product of any two distinct new corner directions in this metric. Then
+
+$$
+c_n=\frac{4^n k_\parallel-k_\perp}{4^n k_\parallel+2k_\perp},\qquad
+\frac{1+2c_n}{1-c_n}=4^n\,\frac{1+2c_0}{1-c_0}.
+$$
+
+Using the same zero window and oriented corner representatives before and after a frame of three central steps gives an exact quotient of $64$. This calibration follows from the transfer matrix and the chosen positive spectral kernel. An instrument reading only squared fidelity requires the overlap sign as additional information. This construction supplies an inner product from the spectrum. Identifying a clock or a field equation requires a corresponding dynamical law.

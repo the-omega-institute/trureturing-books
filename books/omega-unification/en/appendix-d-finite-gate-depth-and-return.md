@@ -184,3 +184,55 @@ $$
 $$
 
 The integral $\int_0^1 u^2(1-u)^2\,du=1/30$ gives $T/30$ on the height interval $(0,T)$. The surviving prime-power frequency is $2$. Take $T\to\infty$ at fixed depth and orders. At fixed orders the remainder constant is independent of depth. Growing orders need a uniform error estimate at the corresponding frequencies. The observation measures frame-dependent event probabilities. Interpreting a contrast as elapsed route time requires a clock law. [Depth-two derivation, RH input and zero-height conventions](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351701327) · [Matched coefficients and checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352949325)
+
+## Dephased ports, prime-square bias and conjugate probes
+
+<a id="mirror-arc-zero-catalogue-dephasing-invisible-total"></a>
+
+**Can a fully dephased finite zero catalogue give exactly the same total click rate as its coherent preparation?** `MODEL` Use the [signed two-tick path sum](appendix-a-native-haar-moment-denominators.md#mirror-arc-swapped-gates-dark-port) with the first 128 positive ordinates as equal-amplitude row labels. Assign each path the product of its six trigram signs. After preparation dephase only the address register: retain the state with probability $\eta$ and completely remove off-diagonal terms between different rows with probability $1-\eta$, where $0\le\eta\le1$. Project the address onto its uniform state. Record the success flag and optionally the spinor label on success.
+
+`ARGUED` If $n_q$ rows reach an endpoint and their signs sum to $b_q$, the probability of both clicking and reading $q$ is $[(1-\eta)n_q+\eta b_q^2]/128^2$.
+
+`CERT` In the fixed order $(1,+i,-i,+j,-j,+k,-k)$ the actual counts are $n=(24,16,25,21,18,9,15)$ and the squared sign sums are $b^2=(4,36,1,1,4,1,81)$. Both lists sum to 128. Recording only the success flag on this finite catalogue gives exactly the same click probability $1/128$ for every $\eta$.
+
+`ARGUED` A single endpoint bit on successful trials recovers the parameter from its probability. Light the bit when the spinor label lies in $\{+i,-k\}$. Its conditional probability is $(31+86\eta)/128$. These two labels are precisely the positive entries of $b_q^2-n_q$, so the difference $43/64$ between full dephasing and full coherence attains the total variation of the complete conditional endpoint distributions. With all trials in the denominator, the event of both success and a lit bit gives a difference of $43/8192$. Visibility here depends on which endpoint bit is retained and how successful trials are normalized. The equality of the total click rates is an exact arithmetic property of these 128 rows.
+
+<a id="mirror-arc-dark-port-best-memory-bit"></a>
+
+**Which one bit of path memory makes the dark port of the 64 gates brightest?** `MODEL` In the [equal-duration two-tick dark-port experiment](appendix-a-native-haar-moment-denominators.md#mirror-arc-swapped-gates-dark-port), prepare 64 equal-amplitude addresses and give each row the phase $w_j$ equal to the product of its six trigram signs. Endpoint $q$ has $n_q$ rows, half of each phase sign. Copy a deterministic address bit $m_j\in\{+1,-1\}$ to two orthogonal memory states, retaining all trials. With the memory unread, perform the original uniform projection on the address register. The copying operation adds no phase.
+
+`ARGUED` Each endpoint originally has zero signed row sum. Put $t_q=\sum_{j\to q} w_jm_j$. The signed sums in the two memory branches are $t_q/2,-t_q/2$, giving total click probability
+
+$$
+P(m)=\frac{1}{2\cdot64^2}\sum_q t_q^2
+ \ \le\ \frac{1}{2\cdot64^2}\sum_q n_q^2=\frac5{64}.
+$$
+
+Equality holds exactly when for each endpoint some sign $s_q$ gives $m_j=s_qw_j$ on all its rows. One bit can therefore attain the maximum. Copying the full six-bit address gives every row a distinct memory label and a total click probability of $1/64$. The two memory resolutions preserve different interference terms.
+
+If the instrument can read the parity of a nonempty subset of address bits, there are 63 choices up to flipping the whole readout. Substituting the sign products in $t_q$, the probabilities $0,1/256,1/128,1/64,3/128,5/128,5/64$ occur $20,24,6,6,3,3,1$ times respectively. To reproduce the count, enumerate both triples of signs, group by the commutator $q=RLR^{-1}L^{-1}$, and add $w_jm_j$ for each mask. Recording any one of the six original bits keeps the port dark. The parity of all six is the unique maximizing parity readout.
+
+<a id="mirror-arc-smooth-gate-prime-square-bias"></a>
+
+**Can the explicit formula predict a bias in spinor returns when the trigram signs are sampled smoothly?** `MODEL` Apply addresses $(L,R)$ and $(R,L)$ in that order. At ordinate $\gamma$, draw a sign $\pm1$ for prime $p$ with conditional mean $c_p=\cos(\gamma\log p)$, so its probability of a plus sign is $(1+c_p)/2$. This specifies a tunable randomized readout. Let $d_1,d_2,d_3$ be the three products of corresponding left and right signs. The endpoint returns to $+1$ exactly when all three products agree, since the imaginary vectors of the two rotors must be parallel. Its indicator is $(1+d_1d_2+d_1d_3+d_2d_3)/4$. The cosine readout is equal at conjugate ordinates. Write $N(T)$ for the count of positive ordinates through height $T$ with analytic multiplicity. Average the conditional return probabilities with equal weight per row.
+
+`ARGUED` First assign $2,3,5$ to the left signs and $7,11,13$ to the right signs, making the six draws independent conditional on $\gamma$. Each nonconstant expectation term is a product of cosines at four distinct primes. Its exponential expansion uses frequencies $\lambda=\sum_{j=1}^4\pm\log p_j$. By unique factorization $\lambda\ne0$ and $x=\exp|\lambda|$ is not a prime power. Apply the [frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) to divide the [Landau sum of Appendix C.1](appendix-c.md) by $\sqrt x$. At each fixed nonresonant $x$ the nearest prime power gives a bounded oscillatory integral and the remainder is $O_x(\log^2 T)$. Since $N(T)\sim T\log T/(2\pi)$, the mean return probability with six distinct primes is $1/4+O(\log T/T)$.
+
+Changing the sign draws can expose a prime-square contribution. Let the first pair share its actual sign, giving $d_1=1$. For the second pair make two independent draws from the same prime phase with $p=2$. For the third use distinct primes $q=3,r=5$. These draws are independent conditional on $\gamma$. The conditional return probability becomes $(1+c_p^2)(1+c_qc_r)/4$. As $c_p^2=(1+\cos(2\gamma\log p))/2$, the only nonconstant prime-power resonance is $x=p^2$, with coefficient $1/8$. The average return probability in the second preparation is therefore
+
+$$
+\frac38-\frac{\log p}{16\pi p}\frac{T}{N(T)}
+   +O\!\left(\frac{\log T}{T}\right).
+$$
+
+`CERT` For $p=2$, 128-bit interval arithmetic on the first 128 positive ordinates puts the two mean conditional return probabilities in $(0.246910,0.246912)$ and $(0.368944,0.368946)$ respectively. The sample size counts zero rows. Randomness in the sign draws has already been averaged within each row.
+
+<a id="mirror-arc-swapped-prime-conjugate-optimal-probe"></a>
+
+**After the two addresses swap sides, which probe best resolves the directional difference between conjugate zeros?** `MODEL` In the [two-tick swapped-address experiment](appendix-a-native-haar-moment-denominators.md#mirror-arc-prime-clocks-reused-trigram-returns), use the first six primes at one positive zero to encode $L,R$. Prepare separate runs with this zero and its conjugate. Suppose none of the values $\gamma\log(p)/\pi$ is integral. Replacing $\gamma$ by $-\gamma$ then flips every bit, conjugating each trigram rotor. Fix a signed quaternion frame. To distinguish a known pair of candidate outputs use just one real reading $\langle a,\operatorname{Im}q\rangle$, with the same unit direction $a$ for every address.
+
+`ARGUED` The candidates are $C=RLR^{-1}L^{-1}$ and $C'=R^{-1}L^{-1}RL$. They are $(RL)(R^{-1}L^{-1})$ and the reversed product, hence conjugate, with equal real parts.
+
+`CERT` Of the 64 ordered pairs $(L,R)$, 16 give identical outputs, 24 give opposite purely imaginary outputs, and 24 give distinct coordinate axes. To reproduce these counts, run the integer quaternion product above over the two independent choices of a sign triple. The nonzero imaginary differences are exactly $\pm2e_i$ and $\pm e_i\pm e_j$ ($i<j$). Each signed axial difference occurs four times and each signed two-axis difference twice. For the first 128 positive ordinates, interval arithmetic places all six prime phases strictly off their bit boundaries on every row. The three counts in this sample are $24,53,51$ respectively.
+
+`ARGUED` Sort the absolute coordinates of $a$ as $0\le x\le y\le z$. A gap of at least $d$ for every distinct pair requires $2x\ge d,\ y-x\ge d,\ z-y\ge d$. The complete difference list also makes these conditions sufficient. They imply $1\ge(1^2+3^2+5^2)d^2/4$. Taking $a=(1,3,5)/\sqrt{35}$ attains the optimum $d=2/\sqrt{35}$. An absolute error strictly less than $1/\sqrt{35}$ in a single scalar reading therefore distinguishes the sign for every distinct candidate pair. At the threshold the midpoint of a closest pair is ambiguous. This decoding uses the known candidate addresses and a signed reference.
