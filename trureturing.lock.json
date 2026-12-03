@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "950e9e8b5ba2773e375b9afedd83f80ff2d51e2c",
-  "pinned_at": "2026-12-03T12:47:11Z",
+  "commit": "48408f54fb6b01bbefa40233067ce49996163c95",
+  "pinned_at": "2026-12-03T13:28:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1918,6 +1918,19 @@
       "statement_id": "sha256:20713f5359cf1b5512382096489973eb62324a0a3f84b9a32aee68c1c629bb43",
       "line": 179,
       "signature": "theorem prescribed_upper_block (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (heven : Even (B.card + k)) : let D (x : ℝ) (j : ℕ) (T : Finset ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanQuadraticCorrection.singular_grid_quadratic_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanQuadraticCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanQuadraticCorrection.singular_grid_quadratic_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:06bae35a6ea6c09d4ac7a5bfb8e0f9905265600bfddae6c134b972358b27bcae",
+      "line": 415,
+      "signature": "theorem singular_grid_quadratic_correction (B : Finset ℝ) {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (he : Even (B.card + k)) : let data",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -521,6 +521,8 @@ The three nonnegative eigenvalues of $MM^*$ have sum nine, pairwise-product sum 
 
 The settings $(a,b,c,d)=(1,i,1,i)$ and $(1,i,(4-3i)/5,1)$ both have $S=8$ and $T_4=40$, while $P$ is zero and $4/5$ respectively. The first setting lies at the threshold and the second has vertex roots off the circle. All odd traces and the two-step trace vanish. Thus even all total traces through length five cannot decide the criterion throughout the model, whereas length six suffices. These measurements use oriented, interferometric loop-phase sums.
 
+## Reconstructing four phases from loop exposures
+
 <a id="mirror-arc-octant-isospectral-observer-circle"></a>
 
 **Do the total loop traces at all lengths determine the phase on a specified path?** `MODEL / ARGUED` Fix vertex labels and the five tree-edge phase references of the [four-phase history graph](#mirror-arc-octant-ihara-four-flux-test). For any $|z|=1$, set $(a,b,c,d)=(z,z,-z,-z)$. The columns of $M$ are $h=(1,1,1)^t$ and two copies of $v=(1,z,-z)^t$. Their inner product is $h^*v=1$ and each has squared norm three. The two nonzero eigenvalues of $MM^*=hh^*+2vv^*$ therefore have sum nine and product $2(3\cdot3-1)=16$. The full eigenvalue list is
@@ -529,23 +531,38 @@ $$
 $$
 The graph determinant gives identical total nonbacktracking loop traces at every length throughout this circle. A vertex gauge preserving all five unit tree weights takes one common value at every vertex. Distinct values of $z$ thus give distinct labeled gauge classes. The oriented fundamental square through chord $a$ has holonomy $z$. Recombining it with a unit-phase reference yields the normalized intensity $|1+z|^2/4$, which is $1$ at $z=1$ and $1/2$ at $z=i$. Summing over all paths of each length loses a continuous measurable degree of freedom, even with access to arbitrarily long loops. A path-resolved interference measurement detects it.
 
-<a id="mirror-arc-octant-four-quaternion-loop-reconstruction"></a>
+<a id="mirror-arc-octant-twelve-exposure-phase-readout"></a>
 
-**How many paths must be composed to detect handedness when the four loop memories carry spinors?** `MODEL / ARGUED` Choose a tree of the [six-vertex history graph](#mirror-arc-octant-free-four-spinor-loop) and base the four fundamental loops at the same vertex. Assign unit quaternions $q_j=s_j+v_j$, with $v_j\in\mathbb R^3$, to the oriented generators. This additional register multiplies on the right in traversal order and reads the normalized spinor trace $\mathrm{Re}\,q$. Once the tree weights are one, a change of reference at the basepoint conjugates all four quaternions together. Four single-loop readings give $s_j$ and six two-loop readings give $v_j\cdot v_k=s_js_k-\mathrm{Re}(q_jq_k)$. The diagonal entries are $1-s_j^2$. This Gram matrix determines the four vectors up to a common orthogonal transformation.
-
-At rank at most two, a reflection on the orthogonal complement of the image span can turn an orientation-reversing isometry into a proper rotation with the same action on the four vectors. At rank three choose $i,j,k$ with nonsingular Gram minor and read one ordered triple. Its trace determines the sign of the volume by
+**How can an observer recover the four chord phases using only total four-step loop traces?** `MODEL / ARGUED` The [isospectral circle at a fixed reference](#mirror-arc-octant-isospectral-observer-circle) motivates changing the measurement setting. Let $z=(a,b,c,d)$ denote the unknown chord phases with all five tree weights set to one. Orient the nine squares so that their transports are
 $$
-\mathrm{Re}(q_iq_jq_k)=s_is_js_k-s_i v_j\cdot v_k-s_jv_i\cdot v_k-s_kv_i\cdot v_j-\det(v_i,v_j,v_k).
+a,\ b,\ c,\ d,\ b/a,\ d/c,\ c/a,\ d/b,\ ad/(bc).
 $$
-Conjugation by unit quaternions realizes every proper three-dimensional rotation. At most eleven trace readings thus determine the labeled transports up to common conjugation. The Hurwitz unit assignments $(i,j,k,1)$ and $(i,j,-k,1)$ agree in every single- and two-loop real trace, yet the ordered product of the first three is $-1$ in one and $+1$ in the other. A real output port can read this spinor sign after composition. The native endpoint action retains its original definition.
+The four initial edges and two directions of each square contribute eight times the real part of its transport to $T_4$. Take $\omega=e^{2\pi i/12}$ and $h=(1,4,7,10)$. For reading $j$, multiply each chord $z_\ell$ by the known factor $\omega^{jh_\ell}$ and record the total trace $t_j$, for $0\le j<12$. Then
+$$
+z_\ell=\frac1{48}\sum_{j=0}^{11}t_j\,\omega^{-jh_\ell}.
+$$
+The frequencies of the four chords and their reverses are $1,4,7,10$ and $11,8,5,2$ modulo twelve. The five other squares have frequencies $3,3,6,6,0$. Both signs of these frequencies avoid all eight chord bins. Discrete character orthogonality leaves the selected complex coefficient $4z_\ell$. If every total trace has absolute error at most $\varepsilon$, each recovered complex phase differs from its true value by at most $\varepsilon/4$. Every reading uses the same four-step window. The observer changes only the reference phases applied to the chords.
 
-<a id="mirror-arc-octant-finite-turn-leakage"></a>
+<a id="mirror-arc-octant-eleven-rational-phase-settings"></a>
 
-**How closely can 64 fixed turns align every boundary address at arbitrary depth?** `MODEL / ARGUED` In the [single-edge dark-port model](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-dark-port-address-bits) let the controller select one of $K$ effective planar rotations based on the address. Define leakage as the dark-port intensity divided by the input intensity at that address. With real rotations the minimum worst-case leakage over all addresses is exactly $\sin^2(\pi/(2K))$.
+**How many total traces recover all four chord phases with rational quarter-turn controls?** `MODEL / ARGUED` On the [isospectral history graph](#mirror-arc-octant-isospectral-observer-circle) use four sign rows $h=(1,x,y,xy)$ with $x,y=\pm1$. For unknown chord phases $z=(a,b,c,d)$, multiply chord $\ell$ by $\lambda h_\ell$ and read the total four-step trace $t_h(\lambda)$. Set $S_h=\sum_\ell h_\ell z_\ell$. Expanding the nine squares gives
+$$
+t_h(\lambda)=8\mathrm{Re}(\lambda S_h)+B_h,\qquad
+B_h=8\mathrm{Re}\big[x(b/a+d/c)+y(c/a+d/b)+ad/(bc)\big].
+$$
+Read $\lambda=1,i$ on all four rows and $\lambda=-1$ on any three, for eleven readings in total. The three additional readings give $B_h=(t_h(1)+t_h(-1))/2$ on those rows. The identity $\sum_{x,y}xyB_h=0$ supplies the fourth background. Now $8S_h=t_h(1)-B_h+i(B_h-t_h(i))$, and sign-row orthogonality gives $z_\ell=\sum_h h_\ell S_h/4$. Every applied phase belongs to $\{1,-1,i,-i\}$.
 
-The double-angle input lines are dense on the projective circle of circumference $\pi$. Indeed the boundary mediants enumerate all nonnegative rational slopes, and taking the arctangent and doubling preserves density. Pulling back the bright-port line gives at most $K$ centers for a table of turns. The furthest direction's projective angular distance to its nearest center is half the largest gap. That gap is at least $\pi/K$, with equality for equally spaced centers. Dark-port intensity is the squared sine of the distance. The supremum on the dense addresses equals the maximum on the circle.
+Specify the complete observation list, including the chosen sign row and common unit phase $\lambda$ of every reading, before taking any readings and independently of the unknown chord phases. Require one fixed real-linear decoder to recover all four chords on the full labeled phase torus. With the four sign rows above, this requires at least eleven readings. The real and imaginary parts of the four single-chord characters are eight linearly independent real functions on the unknown phase torus. With only $r$ distinct sign rows their measurement columns have rank at most $2r$, so all four rows must occur. The five mixed characters are orthogonal to the single-chord characters on the torus. Their backgrounds span the three independent measurement columns $1,x,y$. The decoder must annihilate these three directions and still recover eight coefficients, requiring at least eleven real readings.
 
-If each rotation must have rational matrix entries, the density of the rational unit-circle parameter gives the same infimum. For $K=64$ the ideal bound is about $0.0006022718974$. For a directly checkable rational table take $j=0,\ldots,63$, round $65536\tan(j\pi/128)$ to the nearest integer and divide by $65536$ to obtain $t_j$, then set $c_j=((1-t_j^2)/(1+t_j^2),2t_j/(1+t_j^2))$. Order the centers by angle and append $c_{64}=-c_0$. The largest leakage is $\max_j(1-c_j\cdot c_{j+1})/2=731701634400256/1213766581646805385<0.000603$. This single table bounds intensity leakage through arbitrarily many address frames. Controlling the error of complex spectral coefficients after continuation to a zeta zero requires a separate estimate.
+<a id="mirror-arc-octant-unrestricted-linear-phase-lower-bound"></a>
+
+**Can independently chosen reference phases on every chord save the eleventh reading in a linear reconstruction?** `MODEL / ARGUED` Suppose each observation gives one total four-step trace, all interventions are specified in advance, and a fixed real-linear decoder recovers the real and imaginary parts of all chords for every unknown phase assignment. The [eleven rational readings](#mirror-arc-octant-eleven-rational-phase-settings) attain the minimum even in this larger class.
+
+Collect the four applied unit weights over the $n$ readings in columns $A,B,C,D\in\mathbb C^n$, with products and quotients taken coordinatewise. The eight real coefficient columns of the single-chord characters must be independent, since the decoder recovers eight independent real functions on the phase torus. In particular $A,B,C,D$ must be complex-linearly independent. Put $X=B/A,\ Y=C/A,\ Z=AD/(BC)$. The five mixed squares have control columns $X,Y,Z,XZ,YZ$. Their real and imaginary parts span a real background space annihilated by the decoder, by orthogonality of the mixed and single-chord characters on the torus.
+
+If the background had dimension at most two, its complexification $W$ would have complex dimension at most two and contain all five columns. The independence of $B,C$ gives independence of $X,Y$, so $W=\mathrm{span}_{\mathbb C}(X,Y)$. Coordinatewise multiplication by $Z$ sends this basis into $W$ and is invertible on $W$ because every coordinate of $Z$ is nonzero. As $Z\in W$, its preimage, the constant column $1$, also belongs to $W$. Thus $1,X,Y$ are dependent. Multiplication by $A$ contradicts independence of $A,B,C$. The background therefore takes at least three real dimensions, in addition to the eight needed for recovery, giving $n\ge11$. The argument assumes preset controls and real-linear decoding. Adaptive and nonlinear reconstruction remain separate questions.
+
+## Prime clocks on the critical circle and their phase margins
 
 <a id="mirror-arc-octant-graph-threshold-prime-clock"></a>
 
@@ -560,29 +577,6 @@ This follows from $\sum\cos(\gamma\log P)=-Y\log(P)/(2\pi\sqrt P)+o_P(Y)$. Heigh
 
 Enlarge each of the first 100,000 tabulated ordinates by the stated error $3\cdot10^{-9}$ on either side and test the cosine sign with 100-bit ball arithmetic. There are 53,258 passes at $P=2$ and 55,123 at $P=5$, with no undecided intervals. The smoothed biases normalized by the last ordinate are approximately $0.02481945$ and $0.03645605$, against limits $0.02483023$ and $0.03646360$. The graph supplies the critical-circle test and the classical zeros supply its sample points, each of which can be checked independently. [Ordinate data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-<a id="mirror-arc-octant-twelve-exposure-phase-readout"></a>
-
-**How can an observer recover the four chord phases using only total four-step loop traces?** `MODEL / ARGUED` The [isospectral circle at a fixed reference](#mirror-arc-octant-isospectral-observer-circle) motivates changing the measurement setting. Let $z=(a,b,c,d)$ denote the unknown chord phases with all five tree weights set to one. Orient the nine squares so that their transports are
-$$
-a,\ b,\ c,\ d,\ b/a,\ d/c,\ c/a,\ d/b,\ ad/(bc).
-$$
-The four initial edges and two directions of each square contribute eight times the real part of its transport to $T_4$. Take $\omega=e^{2\pi i/12}$ and $h=(1,4,7,10)$. For reading $j$, multiply each chord $z_\ell$ by the known factor $\omega^{jh_\ell}$ and record the total trace $t_j$, for $0\le j<12$. Then
-$$
-z_\ell=\frac1{48}\sum_{j=0}^{11}t_j\,\omega^{-jh_\ell}.
-$$
-The frequencies of the four chords and their reverses are $1,4,7,10$ and $11,8,5,2$ modulo twelve. The five other squares have frequencies $3,3,6,6,0$. Both signs of these frequencies avoid all eight chord bins. Discrete character orthogonality leaves the selected complex coefficient $4z_\ell$. If every total trace has absolute error at most $\varepsilon$, each recovered complex phase differs from its true value by at most $\varepsilon/4$. Every reading uses the same four-step window. The observer changes only the reference phases applied to the chords.
-
-<a id="mirror-arc-octant-coherent-read-frame-errors"></a>
-
-**How much intensity can the same local turning error produce after 64 frames?** `MODEL / ARGUED` Absorb each frame's ideal planar turn into its reference coordinates. Start at the bright port. Suppose independently prescribed incremental turns leave signed angular errors $\delta_j$, with single-step dark intensity $e_j=\sin^2\delta_j$. The [64-turn single-step bound](#mirror-arc-octant-finite-turn-leakage) sets the scale of $e_j$. Compare two protocols. One retains amplitudes until a terminal measurement. The other reads the same pair of orthogonal reference axes after each frame, discards the labels, and propagates the two intensities. The final dark intensities are respectively
-$$
-P_{\rm coh}=\sin^2\left(\sum_{j=1}^n\delta_j\right),\qquad
-P_{\rm read}=\frac{1-\prod_{j=1}^n(1-2e_j)}2.
-$$
-The first identity follows by addition of planar rotation angles. In the second protocol each frame multiplies the bright-minus-dark intensity by $\cos2\delta_j=1-2e_j$ while the total is one. Set the half-angle parameter $t=1/82$ and take $\cos\delta=(1-t^2)/(1+t^2)$ and $\sin\delta=2t/(1+t^2)$. Exact fractions give $e\simeq0.0005947071$ per frame. With 64 errors of the same sign, $P_{\rm coh}\simeq0.99990203$ and $P_{\rm read}\simeq0.03666966$. Alternating their signs gives $P_{\rm coh}=0$ exactly and the same $P_{\rm read}=0.03666966\ldots$. Both arrangements have the same per-step intensity budget.
-
-An [address-carrying controller](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-adaptive-rational-dark-port) also admits a third prescription. Store the correction for each global address as an approximate unit rotor $\widehat u_j$ and execute $\widehat u_{j+1}\widehat u_j^{-1}$ at a frame change. With coherent transport and the root initialized by applying $\widehat u_0$, the total product telescopes to $\widehat u_n$. Only the absolute calibration error at the final address enters its intensity leakage. This identity gives a testable condition for retaining a single-step bound across many frames.
-
 <a id="mirror-arc-octant-four-prime-loop-trace-bias"></a>
 
 **How do four independent prime clocks enter the four- and six-step loop traces?** `MODEL / ARGUED` In the [four-phase criterion](#mirror-arc-octant-ihara-four-flux-test) assign phases $P_j^{i\gamma}$ to the four nontree edges, for four distinct primes $P_j$ and a positive classical zeta-zero ordinate $\gamma$. Write $C=\sum_{j=1}^4\log(P_j)/\sqrt{P_j}$. Using the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), one has
@@ -594,6 +588,26 @@ The cyclic nonbacktracking walks of lengths four and six on $K_{3,3}$ are simple
 
 The criterion value $D=(888-21T_4-2T_6)/12$ thus has zero-count-normalized mean tending to 74, and the centered height-normalized sum $\sum(D-74)/Y$ tends to $7C/\pi$. Mean criterion value and fraction passing measure different quantities. For $(a,b,c,d)=(2^{i\gamma},3^{i\gamma},5^{i\gamma},7^{i\gamma})$, summing over the first 100,000 positive ordinates and dividing by the last height gives four- and six-step traces about $-3.28592$ and $0.00204$, against limits about $-3.28453$ and $0$. The centered criterion reading is about $5.75001$, against a limit about $5.74792$. [Ordinate data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+<a id="mirror-arc-octant-four-prime-circle-fraction"></a>
+
+**Does the graph critical-circle test have a limiting pass fraction under four distinct prime clocks?** `MODEL / ARGUED` Substitute $P_j^{i\gamma}$ for the phases in the [four-clock loop criterion](#mirror-arc-octant-four-prime-loop-trace-bias), with four distinct primes and positive ordinates counted with multiplicity. For each nonzero integer vector $k$, the frequency $\prod_jP_j^{k_j}$ is a positive rational distinct from one. Invert it if needed and use the book's Landau formula. The corresponding Fourier mode tends to zero after normalization by $N(Y)$. The four angles are therefore jointly equidistributed on their torus. The criterion $D=\det(8I-MM^*)$ is a nonzero real trigonometric polynomial, whose zero set has measure zero. This follows by taking one variable at a time, using finiteness of the roots of each nonzero univariate polynomial and applying induction to slices with all coefficients zero. The pass fraction thus tends to the normalized volume $V$ of $D\ge0$ on the torus.
+
+This volume also has a three-dimensional integral. Fix the first three phases and write the fourth as $e^{it}$. Each two-by-two minor and the determinant has degree at most one in the fourth entry. Consequently $D=C+U\cos t+V_1\sin t$. Put $R=\sqrt{U^2+V_1^2}$. For $R=0$ the slice fraction is $\mathbf1_{C\ge0}$. Otherwise it is $1,0,\arccos(-C/R)/\pi$ for $C\ge R$, $C\le-R$, and $|C|<R$ respectively. Integration over the first three angles gives $V$. Isolated equality points do not change a slice fraction.
+
+The bounds $74/125\le V\le1-7^{-4}$ require no numerical quadrature. The lower bound uses $\mathbb E D=74$ and $D\le125$ on the pass region: the three nonnegative eigenvalues of $8I-MM^*$ sum to fifteen, so their product is at most five cubed. Off that region $D<0$. For the upper bound put every phase angle in $[-\pi/7,\pi/7]$. Testing the normalized all-ones direction gives $\|M\|\ge(5+4\cos(\pi/7))/3>2\sqrt2$, so the entire box fails. For primes $2,3,5,7$ and the first 100,000 actual ordinates, 105-bit interval evaluation of the fourth- and sixth-trace criterion, enlarging each ordinate by $\pm3\cdot10^{-9}$, gives 98,235 strict passes and 1,765 strict failures with no unresolved cases. This fraction concerns the finite prefix. The integral gives the asymptotic fraction. [Ordinate data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-loop-phase-error-margin"></a>
+
+**How much phase error can the four clocks tolerate across the finite critical-circle experiment?** `MODEL / ARGUED` In the [four-prime phase experiment](#mirror-arc-octant-four-prime-circle-fraction), let $\delta_j$ be the angular errors actually applied to the four nontree edges, in radians. The criterion $D=(888-21T_4-2T_6)/12$ satisfies the global bound
+$$
+|\Delta D|\le64\sum_{j=1}^4|\delta_j|\le256\max_j|\delta_j|.
+$$
+Each edge occurs in four of the nine squares and four of the six hexagons. Their oriented, initial-edge-marked multiplicities are eight and twelve, and $|\cos x-\cos y|\le|x-y|$. Hence $|\Delta T_4|\le32\sum|\delta_j|$ and $|\Delta T_6|\le48\sum|\delta_j|$. Substitution gives the claim. If an instrument measures the two traces directly with absolute errors bounded by $e_4,e_6$, the criterion error is at most $(21e_4+2e_6)/12$. Each estimate states the corresponding input measurement.
+
+For the first 100,000 positive zeta ordinates and primes $2,3,5,7$, the smallest $|D|$ occurs at ordinate number 79,577 in one-based table order. Interval arithmetic gives $0.0063734<|D|<0.0063746$ there, with the next smallest above $0.009849$. Enlarge every tabulated number by $\pm3\cdot10^{-9}$ and evaluate its fifteen elementary loop cosines at 105-bit ball precision. Pairwise comparison with the minimizing interval separates it from all others. Consequently additional errors of at most $0.00002489$ radians per nontree edge preserve all 100,000 classifications. This is a sufficient precision for the stated sample. A claim for unbounded depth or for all zeros would require a new minimum-margin estimate. [Ordinate table and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## Phase inversion from finite observations at Riemann zeros
+
 <a id="mirror-arc-octant-rh-phase-recovery"></a>
 
 **Can one real trace record recover the complex phases of four specified paths?** `MODEL / ARGUED` On the [four-chord history graph](#mirror-arc-octant-ihara-four-flux-test) fix unknown phases $z=(a,b,c,d)$. Apply a known clock to each chord using four distinct primes $P_\ell$. At a positive classical zero ordinate $\gamma$, the chord weights become $z_\ell P_\ell^{i\gamma}$. Record a single real number $t(\gamma)=T_4$ together with the ordinate. Let $N(Y)$ count $0<\gamma\le Y$ with multiplicity. Each labeled chord then satisfies
@@ -602,34 +616,6 @@ z_\ell=\lim_{Y\to\infty}\frac{1}{4N(Y)}
 \sum_{0<\gamma\le Y}t(\gamma)P_\ell^{-i\gamma}.
 $$
 Let $E$ contain the nine exponent vectors of $a,b,c,d,b/a,d/c,c/a,d/b,ad/(bc)$ and their negatives. Write $P^m=\prod_jP_j^{m_j}$ and similarly for $z^m$. Each square and its reverse have four initial edges, so $t(\gamma)=4\sum_{m\in E}z^m(P^m)^{i\gamma}$. Multiplying by the conjugate reference clock gives a single constant term at $m=e_\ell$, by unique factorization. For each remaining fixed rational frequency $X=P^{m-e_\ell}\ne1$, the [book's frozen classical RH and Landau formula](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) give $\sum_{0<\gamma\le Y}X^{i\gamma}=O_X(Y)$. For $0<X<1$, use the conjugate sum at the reciprocal. Since $N(Y)\sim Y\log Y/(2\pi)$, the other terms vanish after division by the zero count. Retaining the ordinate of each reading allows the observer to correlate the aggregate trace with each labeled reference clock and recover its orientation.
-
-<a id="mirror-arc-octant-eleven-rational-phase-settings"></a>
-
-**How many total traces recover all four chord phases with rational quarter-turn controls?** `MODEL / ARGUED` On the [isospectral history graph](#mirror-arc-octant-isospectral-observer-circle) use four sign rows $h=(1,x,y,xy)$ with $x,y=\pm1$. For unknown chord phases $z=(a,b,c,d)$, multiply chord $\ell$ by $\lambda h_\ell$ and read the total four-step trace $t_h(\lambda)$. Set $S_h=\sum_\ell h_\ell z_\ell$. Expanding the nine squares gives
-$$
-t_h(\lambda)=8\mathrm{Re}(\lambda S_h)+B_h,\qquad
-B_h=8\mathrm{Re}\big[x(b/a+d/c)+y(c/a+d/b)+ad/(bc)\big].
-$$
-Read $\lambda=1,i$ on all four rows and $\lambda=-1$ on any three, for eleven readings in total. The three additional readings give $B_h=(t_h(1)+t_h(-1))/2$ on those rows. The identity $\sum_{x,y}xyB_h=0$ supplies the fourth background. Now $8S_h=t_h(1)-B_h+i(B_h-t_h(i))$, and sign-row orthogonality gives $z_\ell=\sum_h h_\ell S_h/4$. Every applied phase belongs to $\{1,-1,i,-i\}$.
-
-Specify the complete observation list, including the chosen sign row and common unit phase $\lambda$ of every reading, before taking any readings and independently of the unknown chord phases. Require one fixed real-linear decoder to recover all four chords on the full labeled phase torus. With the four sign rows above, this requires at least eleven readings. The real and imaginary parts of the four single-chord characters are eight linearly independent real functions on the unknown phase torus. With only $r$ distinct sign rows their measurement columns have rank at most $2r$, so all four rows must occur. The five mixed characters are orthogonal to the single-chord characters on the torus. Their backgrounds span the three independent measurement columns $1,x,y$. The decoder must annihilate these three directions and still recover eight coefficients, requiring at least eleven real readings.
-
-<a id="mirror-arc-octant-width-and-spectre-period"></a>
-
-**What is the least period of the §30.9 Spectre counter, and when does the Chair44 counter stay at zero?** `MODEL / ARGUED` Use the [signed leaf-count step assignment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-spectre-chair-signed-leaf-count) starting with one $S$. Put $A=\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)$ and $e=(1,0)^t$. At generation $r$ a $b$-bit unsigned counter stores the residue $m_r=a_r\bmod2^b$ of the integer step count $a_r=(1,2)A^re$. Giving every Chair44 leaf one step yields $8^r\bmod2^b$ in the same width, which stays zero from generation $\lceil b/3\rceil$ onward. The Spectre reading is periodic from generation zero, with least period
-$$
-p_b=\begin{cases}1,&b=1,\\4,&2\le b\le4,\\2^{b-2},&b\ge5.\end{cases}
-$$
-
-Since $A^2=8A-I$, we have $A^4-I=16A(4A-I)$, with quotient congruent to the invertible matrix $A$ modulo two. Repeated squaring gives $A^{4\cdot2^k}=I+2^{4+k}U_k$ with $U_k\equiv A\bmod2$. Indeed squaring $I+2^sU$, subtracting $I$, and dividing by $2^{s+1}$ gives $U+2^{s-1}U^2$. The scalar $(1,2)U_ke$ is odd, so the exact power of two persists in the recorded sequence. Modulo two, $m_r\equiv1$. Modulo four, the integer $a_2=71$ is stored as $m_2=3$, different from $m_0=1$. This mismatch survives modulo eight and sixteen. Each candidate period is a power of two, and the least period divides it. A mismatch between the initial value and the value at half the candidate period rules out every proper divisor. At larger widths this mismatch follows from the exact powers above. A six-bit Spectre counter thus repeats its full sequence every sixteen generations, while the Chair44 reading stays zero from generation two. The observable here is the prescribed leaf counter. A single increment of a six-bit register sends $63$ to $0$. At generation boundaries the Spectre output goes from $63$ at generation fifteen to $1$ at sixteen. Chair44 starts $1,8,0$ and stays zero. The two readings agree only at generation zero. Spatial translational periods require the geometric placements.
-
-<a id="mirror-arc-octant-four-prime-circle-fraction"></a>
-
-**Does the graph critical-circle test have a limiting pass fraction under four distinct prime clocks?** `MODEL / ARGUED` Substitute $P_j^{i\gamma}$ for the phases in the [four-clock loop criterion](#mirror-arc-octant-four-prime-loop-trace-bias), with four distinct primes and positive ordinates counted with multiplicity. For each nonzero integer vector $k$, the frequency $\prod_jP_j^{k_j}$ is a positive rational distinct from one. Invert it if needed and use the book's Landau formula. The corresponding Fourier mode tends to zero after normalization by $N(Y)$. The four angles are therefore jointly equidistributed on their torus. The criterion $D=\det(8I-MM^*)$ is a nonzero real trigonometric polynomial, whose zero set has measure zero. This follows by taking one variable at a time, using finiteness of the roots of each nonzero univariate polynomial and applying induction to slices with all coefficients zero. The pass fraction thus tends to the normalized volume $V$ of $D\ge0$ on the torus.
-
-This volume also has a three-dimensional integral. Fix the first three phases and write the fourth as $e^{it}$. Each two-by-two minor and the determinant has degree at most one in the fourth entry. Consequently $D=C+U\cos t+V_1\sin t$. Put $R=\sqrt{U^2+V_1^2}$. For $R=0$ the slice fraction is $\mathbf1_{C\ge0}$. Otherwise it is $1,0,\arccos(-C/R)/\pi$ for $C\ge R$, $C\le-R$, and $|C|<R$ respectively. Integration over the first three angles gives $V$. Isolated equality points do not change a slice fraction.
-
-The bounds $74/125\le V\le1-7^{-4}$ require no numerical quadrature. The lower bound uses $\mathbb E D=74$ and $D\le125$ on the pass region: the three nonnegative eigenvalues of $8I-MM^*$ sum to fifteen, so their product is at most five cubed. Off that region $D<0$. For the upper bound put every phase angle in $[-\pi/7,\pi/7]$. Testing the normalized all-ones direction gives $\|M\|\ge(5+4\cos(\pi/7))/3>2\sqrt2$, so the entire box fails. For primes $2,3,5,7$ and the first 100,000 actual ordinates, 105-bit interval evaluation of the fourth- and sixth-trace criterion, enlarging each ordinate by $\pm3\cdot10^{-9}$, gives 98,235 strict passes and 1,765 strict failures with no unresolved cases. This fraction concerns the finite prefix. The integral gives the asymptotic fraction. [Ordinate data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
 <a id="mirror-arc-octant-eighteen-zero-inversion"></a>
 
@@ -661,13 +647,7 @@ $$
 $$
 The conjugate reference shifts the oriented exponent $m$ to $m-e_\ell$. For $\ell=a$, the terms $a^{-1},a/b,a/c$ give $P_a^{-2},P_b^{-1},P_c^{-1}$ respectively. Every other nonconstant term involves at least two distinct primes. Exchanging the two rows or columns gives the same relation for each other chord. Under the imported RH, Landau's formula and complex conjugation give the height coefficient $-\log P/(2\pi P^{j/2})$ at $P^{-j}$ and zero at each mixed frequency. The opposite corner contributes no leading drift. The numerator of the square-frequency term is $\log P_\ell$.
 
-<a id="mirror-arc-octant-unrestricted-linear-phase-lower-bound"></a>
-
-**Can independently chosen reference phases on every chord save the eleventh reading in a linear reconstruction?** `MODEL / ARGUED` Suppose each observation gives one total four-step trace, all interventions are specified in advance, and a fixed real-linear decoder recovers the real and imaginary parts of all chords for every unknown phase assignment. The [eleven rational readings](#mirror-arc-octant-eleven-rational-phase-settings) attain the minimum even in this larger class.
-
-Collect the four applied unit weights over the $n$ readings in columns $A,B,C,D\in\mathbb C^n$, with products and quotients taken coordinatewise. The eight real coefficient columns of the single-chord characters must be independent, since the decoder recovers eight independent real functions on the phase torus. In particular $A,B,C,D$ must be complex-linearly independent. Put $X=B/A,\ Y=C/A,\ Z=AD/(BC)$. The five mixed squares have control columns $X,Y,Z,XZ,YZ$. Their real and imaginary parts span a real background space annihilated by the decoder, by orthogonality of the mixed and single-chord characters on the torus.
-
-If the background had dimension at most two, its complexification $W$ would have complex dimension at most two and contain all five columns. The independence of $B,C$ gives independence of $X,Y$, so $W=\mathrm{span}_{\mathbb C}(X,Y)$. Coordinatewise multiplication by $Z$ sends this basis into $W$ and is invertible on $W$ because every coordinate of $Z$ is nonzero. As $Z\in W$, its preimage, the constant column $1$, also belongs to $W$. Thus $1,X,Y$ are dependent. Multiplication by $A$ contradicts independence of $A,B,C$. The background therefore takes at least three real dimensions, in addition to the eight needed for recovery, giving $n\ge11$. The argument assumes preset controls and real-linear decoding. Adaptive and nonlinear reconstruction remain separate questions.
+## Bilateral gate substitutions and reversed histories
 
 <a id="mirror-arc-octant-native-bilateral-swap-count"></a>
 
@@ -676,16 +656,6 @@ If the background had dimension at most two, its complexification $W$ would have
 Among $64\cdot63=4032$ ordered pairs of distinct gates, **544** admit such a frame and **192** admit a rational unit quaternion $J$. The enumeration uses integers. Exchanging either pair of distinct vectors negates their difference, so the rotation is a half-turn. Its axis $n$ must be perpendicular to $a-c,b-d$ and parallel to every nonzero sum among $a+c,b+d$. Enumerate $a,b,c,d\in\{\pm1\}^3$, omitting identical gates. When a sum is nonzero, divide it by its coordinate gcd to get a primitive axis and check these conditions. If both sums vanish, use the primitive cross product of $a,b$ when they are nonparallel. For parallel vectors their entire perpendicular plane remains. The counts are $192$ unique axes of squared primitive norm one, $336$ of squared norm two, $16$ plane cases, and $3488$ inadmissible pairs, counting ordered gate pairs throughout.
 
 A norm-one axis supplies a rational unit lift. A primitive axis of squared norm two requires division by $\sqrt2$. In any of the sixteen planes, a rational unit axis would clear denominators to a primitive integer quadruple $(x,y,z,t)$ satisfying $\pm x\pm y\pm z=0$ and $x^2+y^2+z^2=t^2$. The plane equation forces $t$ even, and the norm equation modulo four then forces $x,y,z$ all even. This is impossible. These exchanges admit real spin lifts, and conjugation by an unnormalized nonzero rational direction in the plane realizes a rational frame matrix.
-
-<a id="mirror-arc-octant-loop-phase-error-margin"></a>
-
-**How much phase error can the four clocks tolerate across the finite critical-circle experiment?** `MODEL / ARGUED` In the [four-prime phase experiment](#mirror-arc-octant-four-prime-circle-fraction), let $\delta_j$ be the angular errors actually applied to the four nontree edges, in radians. The criterion $D=(888-21T_4-2T_6)/12$ satisfies the global bound
-$$
-|\Delta D|\le64\sum_{j=1}^4|\delta_j|\le256\max_j|\delta_j|.
-$$
-Each edge occurs in four of the nine squares and four of the six hexagons. Their oriented, initial-edge-marked multiplicities are eight and twelve, and $|\cos x-\cos y|\le|x-y|$. Hence $|\Delta T_4|\le32\sum|\delta_j|$ and $|\Delta T_6|\le48\sum|\delta_j|$. Substitution gives the claim. If an instrument measures the two traces directly with absolute errors bounded by $e_4,e_6$, the criterion error is at most $(21e_4+2e_6)/12$. Each estimate states the corresponding input measurement.
-
-For the first 100,000 positive zeta ordinates and primes $2,3,5,7$, the smallest $|D|$ occurs at ordinate number 79,577 in one-based table order. Interval arithmetic gives $0.0063734<|D|<0.0063746$ there, with the next smallest above $0.009849$. Enlarge every tabulated number by $\pm3\cdot10^{-9}$ and evaluate its fifteen elementary loop cosines at 105-bit ball precision. Pairwise comparison with the minimizing interval separates it from all others. Consequently additional errors of at most $0.00002489$ radians per nontree edge preserve all 100,000 classifications. This is a sufficient precision for the stated sample. A claim for unbounded depth or for all zeros would require a new minimum-margin estimate. [Ordinate table and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
 <a id="mirror-arc-octant-ten-replacements-read-backwards"></a>
 
