@@ -1,4 +1,4 @@
-"""Exact checks for the two-layer large-prime removal bound of Appendix C.13.4.
+"""Exact checks for the two-layer large-prime removal bound of Appendix C.13.4 and for its lower side.
 
 Notation of the appendix: c(u) is the binary depth, h_i the harmonic sum of the block
 [2^i, 2^(i+1)), q = 2^j, m_p the least m with p^q <= 2^m, w(p) = m_p/q, R = L+1, M = 2r,
@@ -39,7 +39,22 @@ negative, and two more values confirm that the sixth difference vanishes.  It th
     (a L + b0) L/(L-1) <= a L + 11 for L >= 15,  and
     prod_{p < 2^(L+1)} p/(p-1) * L/(L-1) < a L + 11 for 2 <= L <= 14.
 
-Run with Python, no third-party package (about ten seconds):
+Part 4 (lower side).  With k = 3m, D = 8m, n_m the product of p^(a_p) over the primes p < 2^k,
+where p^(a_p) < 2^D <= p^(a_p + 1), and Psi(D, k) the reciprocal sum of the integers below 2^D
+with all prime factors below 2^k, it checks
+    fewer than 2^(i+1)/i primes in [2^i, 2^(i+1)) for 2 <= i < 24,
+    s_k <= 2^(k+1)/(k-3) for 6 <= k <= 200, where s_k is the sum of 2^(i+1)/i over 1 <= i < k,
+    (8k/3) s_k <= 2^(k+3) for 9 <= k = 3m <= 200, and c(c(n_m)) <= 3m + 2 for m <= 4,
+    sum of 1/k' over 3m <= k' < 8m  <=  1661/1680 + 5/(48m) for m <= 120,
+and, on the actual primes with directed rounding, the chain
+    sigma_1(n_m)/n_m >= Psi(8m, 3m) >= H(2^D - 1) - sum_k' W_k' H(2^(D-k') - 1)
+                     >= lambda D - sum_k' W_k' ((D-k') h_j + g_j)   (m = 1, 2)
+                     >  lambda D - (1 + 1/q) sum_k' F(k') - (C + (k-1)/q) F(k)   (m = 1, 2, 3),
+where F(k') = ((D-k') h_j + g_j)/k', the sum of 1/k' is replaced by its chord bound, and the last
+line equals A m - rest(m).  With j = 9 it then checks A >= 7/2, rest(3) <= 15/2 and the two
+inequalities that turn 7m/2 - 15/2 into (7/6) L - 13.
+
+Run with Python, no third-party package (about fifteen seconds):
     python large-prime-removal-certificate.py"""
 from fractions import Fraction as F
 from math import lcm
@@ -287,6 +302,117 @@ def constants(j=9, a=F(5, 4), b0=F(9), b=F(11), first=16):
     return sign and ok and tail and direct
 
 
+def lower_side(j=9, a=F(7, 6), b=F(13), first=3, shift=96):
+    """Part 4: k = 3m, D = 8m, n_m the product of p^(a_p) over p < 2^k with p^(a_p) < 2^D <= p^(a_p + 1)."""
+    q, hj = 2 ** j, H_BLOCK[j]
+    gj = sum(H_BLOCK[i] - hj for i in range(j))
+    chord = sum(F(i + 1, i) - F(i, i + 1) for i in range(3, 8)) / 2
+    lead = 8 * LAM - (1 + F(1, q)) * (8 * chord - 5) * hj - 5 * hj / q
+
+    def rest(m):
+        return ((1 + F(1, q)) * (F(5, 6) * hj + chord * gj + F(5, 48 * m) * gj)
+                + (C - F(1, q)) * (F(5, 3) * hj + gj / (3 * m)) + gj / q)
+
+    def weight(k, n, kk):
+        return F((n - kk) * hj + gj, kk)                 # F(k') of the appendix
+
+    def before(m):
+        """lambda D - (1 + 1/q) sum F - (C + (k-1)/q) F(k), with the chord bound for the harmonic sum."""
+        k, n = 3 * m, 8 * m
+        total = (n * hj + gj) * (chord + F(5, 48 * m)) - (n - k) * hj
+        return LAM * n - (1 + F(1, q)) * total - (C + F(k - 1, q)) * weight(k, n, k)
+
+    # sizes: prime counts per block, s_k = sum of 2^(i+1)/i, and c(c(n_m))
+    top = 24
+    sieve = bytearray([1]) * 2 ** top
+    sieve[0:2] = b"\x00\x00"
+    for p in range(2, 2 ** (top // 2) + 1):
+        if sieve[p]:
+            sieve[p * p::p] = bytearray(len(sieve[p * p::p]))
+    count = [sum(sieve[2 ** i:2 ** (i + 1)]) for i in range(top)]
+    counts = count[1] == 2 and all(count[i] * i < 2 ** (i + 1) for i in range(2, top))
+    s, sizes = F(0), True
+    for k in range(2, 201):
+        s += F(2 ** k, k - 1)                             # s is now s_k
+        if k >= 6:
+            sizes = sizes and s * (k - 3) <= 2 ** (k + 1)
+        if k >= 9 and k % 3 == 0:
+            sizes = sizes and F(8 * k, 3) * s <= 2 ** (k + 3)
+    depths = []
+    for m in range(1, 5):
+        k, n, number = 3 * m, 8 * m, 1
+        for p in range(2, 2 ** k):
+            if sieve[p]:
+                power = p
+                while power * p < 2 ** n:
+                    power *= p
+                number *= power
+        depths.append(((number.bit_length() - 1).bit_length() - 1, k + 2))
+    sizes = sizes and all(deep <= cap for deep, cap in depths)
+    print("Part 4: fewer than 2^(i+1)/i primes in [2^i, 2^(i+1)) for 2 <= i < %d: %s" % (top, counts))
+    print("  s_k <= 2^(k+1)/(k-3) for 6 <= k <= 200, (8k/3) s_k <= 2^(k+3) for 9 <= k = 3m <= 200,")
+    print("  and c(c(n_m)) = %s <= 3m + 2 for m = 1..4: %s" % (", ".join(str(deep) for deep, _ in depths), sizes))
+
+    # chord bound for the harmonic sum over [3m, 8m)
+    harmonic = all(sum(F(1, x) for x in range(3 * m, 8 * m)) <= chord + F(5, 48 * m) for m in range(1, 121))
+    print("  sum of 1/k' over 3m <= k' < 8m at most %s + 5/(48m) for m <= 120: %s" % (chord, harmonic))
+
+    # the chain on actual primes, rounding against each claim
+    one = 1 << shift
+    w_low, w_high = [0] * top, [0] * top
+    for i in range(1, top):
+        for p in range(2 ** i, 2 ** (i + 1)):
+            if sieve[p]:
+                w_low[i] += one // p
+                w_high[i] += one // p + 1
+    spf = smallest_factor(2 ** 16)
+    largest = [1] * 2 ** 16
+    chain_ok = True
+    for m in (1, 2, 3):
+        k, n = 3 * m, 8 * m
+        removed_high = sum(F(w_high[kk], one) * weight(k, n, kk) * kk for kk in range(k, n))
+        abel = LAM * n - removed_high                     # lambda D - sum W_k' ((D-k') h_j + g_j), from below
+        steps = [abel, before(m), lead * m - rest(m)]
+        chain_ok = chain_ok and steps[0] > steps[1] == steps[2]
+        text = "%.4f > %.4f" % (steps[0], steps[1])
+        if m <= 2:
+            psi_low = psi_high = 0
+            h_low, h_high = [0] * (n + 1), [0] * (n + 1)  # H(2^g - 1) from below and above
+            for d in range(1, 2 ** n):
+                if d > 1:
+                    largest[d] = max(spf[d], largest[d // spf[d]])
+                g = d.bit_length()
+                h_low[g] += one // d
+                h_high[g] += one // d + 1
+                if largest[d] < 2 ** k:
+                    psi_low += one // d
+                    psi_high += one // d + 1
+            for g in range(1, n + 1):
+                h_low[g] += h_low[g - 1]
+                h_high[g] += h_high[g - 1]
+            layer_high = F(h_high[n], one) - sum(F(w_low[kk] * h_low[n - kk], one * one) for kk in range(k, n))
+            layer_low = F(h_low[n], one) - sum(F(w_high[kk] * h_high[n - kk], one * one) for kk in range(k, n))
+            ratio, number = F(1), 1
+            for p in range(2, 2 ** k):
+                if sieve[p]:
+                    power = p
+                    while power * p < 2 ** n:
+                        power *= p
+                    ratio *= F(power * p - 1, power * (p - 1))
+            chain_ok = chain_ok and ratio * one >= psi_high and F(psi_low, one) >= layer_high and layer_low >= abel
+            text = "%.4f >= %.4f >= %.4f >= %s" % (ratio, psi_low / one, layer_high, text)
+        print("  m = %d: %s" % (m, text))
+    print("  sigma_1(n_m)/n_m >= Psi(8m, 3m) >= one layer >= Abel step > chord form = closed form: %s" % chain_ok)
+
+    # constants
+    final = (lead >= 3 * a and rest(first) <= F(15, 2) and F(15, 2) + 4 * a <= b
+             and a * 12 - b <= 1 and 3 * first + 2 <= 13)
+    print("  leading coefficient per m: %.5f >= %s; rest(%d) = %.4f <= 15/2; so sigma_1(n_m)/n_m > 7m/2 - 15/2 for m >= %d"
+          % (lead, 3 * a, first, rest(first), first))
+    print("  (7/6)(L-4) - 15/2 >= %s L - %s, and %s L - %s <= 1 for L <= 12: %s" % (a, b, a, b, final))
+    return counts and sizes and harmonic and chain_ok and final
+
+
 if __name__ == "__main__":
     first = mertens()
     print("Part 2: the eight quantities of the chain, left to right")
@@ -296,4 +422,5 @@ if __name__ == "__main__":
     print("  smallest ratio between neighbours: %.5f at step %d" % (ratio, where + 1))
     second = second_layer_on_primes() and second
     third = constants()
-    print("RESULT:", "as stated" if first and second and third else "NOT as stated")
+    fourth = lower_side()
+    print("RESULT:", "as stated" if first and second and third and fourth else "NOT as stated")

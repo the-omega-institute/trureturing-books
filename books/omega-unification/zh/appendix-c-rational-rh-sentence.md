@@ -335,13 +335,65 @@ $$
 
 另一方面，[`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes) 说明对任意 $\varepsilon>0$ 都有任意大的 $n$ 满足 $\sigma_1(n)\ge(1-\varepsilon)e^\gamma n\log\log n$，而 $\log\log n\ge L\log2+\log\log2$。因此任何对全部 $n$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都必须有 $a\ge e^\gamma\log2\approx1.2345$。$\frac54$ 与这个下界只差因子 $1.013$；不扣时差 $2/e^\gamma\approx1.123$。
 
-**手工推导（`ARGUED`）。** 上面的两层是同一个恒等式的前两步：最大素因子为 $p$ 的整数 $d=pe$ 里，$e$ 取遍素因子不超过 $p$ 的一切整数。把它逐层展开，上界与下界交替出现。把素数倒数和换成积分以后，展开到第 $s$ 层得到的乘法常数是 $c_s\log2$，其中
+这条下界要用实数、$e^\gamma$ 与 $\log\log n$。只用整数与有限有理事实，也能从下侧夹住乘法常数。
+
+**手工推导（`ARGUED`）加精确复算（`CERT`）。** 对每个整数 $L\ge2$，存在整数 $n$ 满足 $c(c(n))=L$ 且
+
+$$
+\frac{\sigma_1(n)}{n}>\frac76L-13 .
+$$
+
+所以任何对全部 $n\ge16$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都有 $a\ge\frac76$，而上面已证 $a=\frac54$ 可行。证明分六步，素数仍只通过两侧的二进估计进入。
+
+*构造。* 取整数 $m\ge3$，置 $k=3m$，$D=8m$，
+
+$$
+n_m=\prod_{p<2^k}p^{a_p},\qquad p^{a_p}<2^D\le p^{a_p+1}.
+$$
+
+记 $\Psi(D,k)$ 为素因子都小于 $2^k$ 的整数 $1\le e<2^D$ 的倒数和。这样的 $e$ 所含的每个素数幂都小于 $2^D$，所以 $e$ 整除 $n_m$，于是 $\sigma_1(n_m)/n_m=\sum_{d\mid n_m}1/d\ge\Psi(D,k)$。
+
+*大小。* 设 $i\ge2$。块 $[2^i,2^{i+1})$ 里的素数在 $(2^{i+1})!$ 中的指数是 $1$，在 $(2^i)!$ 中的指数是 $0$，所以它们的乘积整除 $\binom{2^{i+1}}{2^i}$，小于 $4^{2^i}$。每个这样的素数又大于 $2^i$，所以个数小于 $2^{i+1}/i$。块 $[2,4)$ 里有两个素数。于是小于 $2^k$ 的素数至多 $s_k=\sum_{i=1}^{k-1}2^{i+1}/i$ 个。$s_6=512/15<128/3$，且 $s_{k+1}=s_k+2^{k+1}/k$；归纳步等价于 $(2k-3)(k-2)\le2k(k-3)$，即 $k\ge6$，所以 $k\ge6$ 时 $s_k\le2^{k+1}/(k-3)$。由 $p^{a_p}<2^D$ 得 $n_m<2^{Ds_k}$，而 $k\ge9$ 时 $Ds_k\le\frac{8k}3\cdot\frac{2^{k+1}}{k-3}\le2^{k+3}$。所以 $c(c(n_m))\le k+2$。
+
+*一层。* 上侧证明里的 $E(\tau,k)$ 就是 $\Psi(\tau-k,k)$。“两层”一步的第二个下界和“第二层的下界”里的分部求和只用到 $K\ge2$ 时的两侧二进估计，不依赖 $R$。所以对 $D>k\ge3$ 有
+
+$$
+\Psi(D,k)\ \ge\ \sum_{i<D}h_i-\sum_{k'=k}^{D-1}W_{k'}\sum_{i<D-k'}h_i\ >\ \lambda D-\Bigl(1+\frac1q\Bigr)\sum_{k'=k}^{D-1}F(k')-\Bigl(\frac{145}{28}+\frac{k-1}q\Bigr)F(k),
+$$
+
+其中 $F(k')=\bigl((D-k')h_j+g_j\bigr)/k'$。上侧在这里把 $1/k'$ 放大成 $1/k$。下侧要把被减去的和估得更准，所以保留 $\sum1/k'$。
+
+*弦。* 对整数 $a<b$ 与 $a\le x\le b$，由 $(x-a)(x-b)\le0$ 得 $1/x\le(a+b-x)/(ab)$。对 $x$ 求和，$\sum_{x=a}^{b-1}1/x\le\frac12\bigl(\frac ba-\frac ab\bigr)+\frac12\bigl(\frac1a-\frac1b\bigr)$。把 $3m\le k'<8m$ 分成五段 $im\le k'<(i+1)m$，$3\le i\le7$：
+
+$$
+\sum_{k'=3m}^{8m-1}\frac1{k'}\ \le\ \frac12\sum_{i=3}^{7}\Bigl(\frac{i+1}i-\frac i{i+1}\Bigr)+\frac12\Bigl(\frac1{3m}-\frac1{8m}\Bigr)=\frac{1661}{1680}+\frac5{48m}.
+$$
+
+*常数。* $\sum_{k'=k}^{D-1}F(k')=(Dh_j+g_j)\sum_{k'=k}^{D-1}1/k'-(D-k)h_j$。代入弦的界，按 $m$ 整理：
+
+$$
+\Psi(8m,3m)>\Bigl[8\lambda-\Bigl(1+\frac1q\Bigr)\frac{611}{210}h_j-\frac5qh_j\Bigr]m-\Bigl(1+\frac1q\Bigr)\Bigl(\frac56h_j+\frac{1661}{1680}g_j+\frac{5g_j}{48m}\Bigr)-\Bigl(\frac{145}{28}-\frac1q\Bigr)\Bigl(\frac53h_j+\frac{g_j}{3m}\Bigr)-\frac{g_j}q .
+$$
+
+取 $j=9$。`CERT` 方括号大于 $\frac72$；被减去的三项之和随 $m$ 增大而减小，$m=3$ 时小于 $\frac{15}2$。所以 $m\ge3$ 时 $\sigma_1(n_m)/n_m>\frac72m-\frac{15}2$。
+
+*换成 $L$。* 设 $L\ge11$，取 $m=\lfloor(L-2)/3\rfloor$，则 $m\ge3$，$3m\ge L-4$，$c(c(n_m))\le3m+2\le L$。$c(n_m)\ge2^L$ 时取 $n=n_m$，否则取 $n=2^sn_m$，$s=2^L-c(n_m)$；两种情形都有 $c(c(n))=L$。$n_m$ 的因子都是 $n$ 的因子，所以
+
+$$
+\frac{\sigma_1(n)}{n}\ge\frac{\sigma_1(n_m)}{n_m}>\frac72m-\frac{15}2\ge\frac76(L-4)-\frac{15}2>\frac76L-13 .
+$$
+
+$L\le12$ 时 $\frac76L-13\le1$，而 $n\ge2$ 时 $\sigma_1(n)/n>1$。
+
+`CERT` 同一个复算程序的第四部分核对：$2^{24}$ 以下每个块的素数个数、$6\le k\le200$ 的 $s_k$ 与 $m\le4$ 的 $c(c(n_m))$；$m\le120$ 的弦界；$m=1,2$ 时在真实素数上从 $\sigma_1(n_m)/n_m$ 到分部求和之前的每个中间不等式，以及 $m=1,2,3$ 时分部求和这一步；最后是上面的常数。
+
+**手工推导（`ARGUED`）。** 上侧的两层与下侧的一层来自同一个恒等式：最大素因子为 $p$ 的整数 $d=pe$ 里，$e$ 取遍素因子不超过 $p$ 的一切整数。把它逐层展开，上界与下界交替出现。把素数倒数和换成积分以后，上侧展开到第 $s$ 层得到的乘法常数是 $c_s\log2$，其中
 
 $$
 e^\gamma\le c_s\le e^\gamma+\frac1s\int_{s+1}^\infty(u-s-1)\,\rho(u)\,du ,
 $$
 
-这里 $\rho$ 是 Dickman 函数，推导用到 $\int_0^\infty\rho=e^\gamma$（文献结果，未在本书形式化）。右端趋于 $e^\gamma$，所以在这一极限下，逐层加深时乘法常数趋于 $e^\gamma\log2$。数值上（`NUM`）$c_1\log2\approx1.25074$，$c_2\log2\approx1.23490$，而 $e^\gamma\log2\approx1.23455$。上面的有理证明用两层取到 $\frac54$，没有取到 $c_2\log2$；第三层起的有理证明本书没有给出。
+这里 $\rho$ 是 Dickman 函数，推导用到 $\int_0^\infty\rho=e^\gamma$（文献结果，未在本书形式化）。右端趋于 $e^\gamma$。下侧展开到第 $s$ 层时，对 $D\le(s+1)k$ 是等式，乘法常数至少是 $\log2\cdot\int_0^{s+1}\rho$，它随 $s$ 递增并趋于 $e^\gamma\log2$。所以在这一极限下，两侧逐层加深时乘法常数都趋于 $e^\gamma\log2$。数值上（`NUM`）$c_1\log2\approx1.25074$，$c_2\log2\approx1.23490$，$\log2\cdot\int_0^2\rho\approx1.11854$，$\log2\cdot\int_0^3\rho\approx1.21961$，而 $e^\gamma\log2\approx1.23455$。一层的下界在 $D>2k$ 时不再是等式，但仍然成立：记 $u=D/k$，它的首项是 $\log2\cdot(2u-1-u\log u)$，在 $u=e$ 处最大，为 $(e-1)\log2\approx1.19102$，所以一层取不到 $\frac65$。上面的有理证明在上侧用两层取到 $\frac54$，在下侧用一层取到 $\frac76$；更深各层的有理证明本书没有给出。
 
 ## C.13.5 素数阶乘尺 {#ou-primorial-ruler}
 

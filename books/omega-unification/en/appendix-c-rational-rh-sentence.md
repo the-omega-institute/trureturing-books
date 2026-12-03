@@ -335,13 +335,65 @@ With the second layer and $r=\lceil3R/2\rceil$, the leading coefficient is below
 
 In the other direction, [`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes) shows that for every $\varepsilon>0$ there are arbitrarily large $n$ with $\sigma_1(n)\ge(1-\varepsilon)e^\gamma n\log\log n$, while $\log\log n\ge L\log2+\log\log2$. Any bound $\sigma_1(n)/n\le aL+b$ valid for all $n$ must therefore have $a\ge e^\gamma\log2\approx1.2345$. The constant $\frac54$ differs from this lower bound by the factor $1.013$ only; without removal the factor is $2/e^\gamma\approx1.123$.
 
-**Hand derivation (`ARGUED`).** The two layers above are the first two steps of one identity: among the integers $d=pe$ with largest prime factor $p$, the cofactor $e$ runs over all integers whose prime factors do not exceed $p$. Expanding it layer by layer produces upper and lower bounds in turn. After the sums of prime reciprocals are replaced by integrals, the expansion to layer $s$ yields the multiplicative constant $c_s\log2$, where
+That lower bound needs real numbers, $e^\gamma$ and $\log\log n$. Integers and finite rational facts alone also bound the multiplicative constant from below.
+
+**Hand derivation (`ARGUED`) with exact recomputation (`CERT`).** For every integer $L\ge2$ there is an integer $n$ with $c(c(n))=L$ and
+
+$$
+\frac{\sigma_1(n)}{n}>\frac76L-13 .
+$$
+
+Hence any bound $\sigma_1(n)/n\le aL+b$ valid for all $n\ge16$ has $a\ge\frac76$, while $a=\frac54$ was shown above to suffice. The proof has six steps, and the primes still enter only through the two-sided dyadic estimate.
+
+*Construction.* Take an integer $m\ge3$ and put $k=3m$, $D=8m$,
+
+$$
+n_m=\prod_{p<2^k}p^{a_p},\qquad p^{a_p}<2^D\le p^{a_p+1}.
+$$
+
+Let $\Psi(D,k)$ be the sum of $1/e$ over the integers $1\le e<2^D$ whose prime factors are all below $2^k$. Every prime power in such an $e$ is below $2^D$, so $e$ divides $n_m$, and therefore $\sigma_1(n_m)/n_m=\sum_{d\mid n_m}1/d\ge\Psi(D,k)$.
+
+*Size.* Let $i\ge2$. A prime in the block $[2^i,2^{i+1})$ has exponent $1$ in $(2^{i+1})!$ and exponent $0$ in $(2^i)!$, so the product of these primes divides $\binom{2^{i+1}}{2^i}$ and is below $4^{2^i}$. Each of them exceeds $2^i$, so there are fewer than $2^{i+1}/i$ of them. The block $[2,4)$ holds two primes. There are thus at most $s_k=\sum_{i=1}^{k-1}2^{i+1}/i$ primes below $2^k$. Now $s_6=512/15<128/3$ and $s_{k+1}=s_k+2^{k+1}/k$; the induction step is equivalent to $(2k-3)(k-2)\le2k(k-3)$, that is, to $k\ge6$, so $s_k\le2^{k+1}/(k-3)$ for $k\ge6$. From $p^{a_p}<2^D$ we get $n_m<2^{Ds_k}$, and for $k\ge9$ we have $Ds_k\le\frac{8k}3\cdot\frac{2^{k+1}}{k-3}\le2^{k+3}$. Hence $c(c(n_m))\le k+2$.
+
+*One layer.* The quantity $E(\tau,k)$ of the upper proof is $\Psi(\tau-k,k)$. The second lower bound of the step "Two layers" and the summation by parts in "A lower bound for the second layer" use only the two-sided dyadic estimate for $K\ge2$ and do not depend on $R$. For $D>k\ge3$ they give
+
+$$
+\Psi(D,k)\ \ge\ \sum_{i<D}h_i-\sum_{k'=k}^{D-1}W_{k'}\sum_{i<D-k'}h_i\ >\ \lambda D-\Bigl(1+\frac1q\Bigr)\sum_{k'=k}^{D-1}F(k')-\Bigl(\frac{145}{28}+\frac{k-1}q\Bigr)F(k),
+$$
+
+where $F(k')=\bigl((D-k')h_j+g_j\bigr)/k'$. At this point the upper proof enlarges $1/k'$ to $1/k$. The lower side needs a sharper estimate of the subtracted sum, so it keeps $\sum1/k'$.
+
+*Chords.* For integers $a<b$ and $a\le x\le b$, the inequality $(x-a)(x-b)\le0$ gives $1/x\le(a+b-x)/(ab)$. Summing over $x$, $\sum_{x=a}^{b-1}1/x\le\frac12\bigl(\frac ba-\frac ab\bigr)+\frac12\bigl(\frac1a-\frac1b\bigr)$. Split $3m\le k'<8m$ into the five pieces $im\le k'<(i+1)m$, $3\le i\le7$:
+
+$$
+\sum_{k'=3m}^{8m-1}\frac1{k'}\ \le\ \frac12\sum_{i=3}^{7}\Bigl(\frac{i+1}i-\frac i{i+1}\Bigr)+\frac12\Bigl(\frac1{3m}-\frac1{8m}\Bigr)=\frac{1661}{1680}+\frac5{48m}.
+$$
+
+*Constants.* We have $\sum_{k'=k}^{D-1}F(k')=(Dh_j+g_j)\sum_{k'=k}^{D-1}1/k'-(D-k)h_j$. Inserting the chord bound and collecting powers of $m$,
+
+$$
+\Psi(8m,3m)>\Bigl[8\lambda-\Bigl(1+\frac1q\Bigr)\frac{611}{210}h_j-\frac5qh_j\Bigr]m-\Bigl(1+\frac1q\Bigr)\Bigl(\frac56h_j+\frac{1661}{1680}g_j+\frac{5g_j}{48m}\Bigr)-\Bigl(\frac{145}{28}-\frac1q\Bigr)\Bigl(\frac53h_j+\frac{g_j}{3m}\Bigr)-\frac{g_j}q .
+$$
+
+Take $j=9$. `CERT` The bracket exceeds $\frac72$; the sum of the three subtracted terms decreases as $m$ grows and is below $\frac{15}2$ at $m=3$. Hence $\sigma_1(n_m)/n_m>\frac72m-\frac{15}2$ for $m\ge3$.
+
+*Passing to $L$.* Let $L\ge11$ and $m=\lfloor(L-2)/3\rfloor$. Then $m\ge3$, $3m\ge L-4$ and $c(c(n_m))\le3m+2\le L$. Take $n=n_m$ if $c(n_m)\ge2^L$, and $n=2^sn_m$ with $s=2^L-c(n_m)$ otherwise; in both cases $c(c(n))=L$. Every divisor of $n_m$ divides $n$, so
+
+$$
+\frac{\sigma_1(n)}{n}\ge\frac{\sigma_1(n_m)}{n_m}>\frac72m-\frac{15}2\ge\frac76(L-4)-\frac{15}2>\frac76L-13 .
+$$
+
+For $L\le12$ we have $\frac76L-13\le1$, while $\sigma_1(n)/n>1$ for $n\ge2$.
+
+`CERT` Part 4 of the same verification program checks the number of primes in every block below $2^{24}$, $s_k$ for $6\le k\le200$ and $c(c(n_m))$ for $m\le4$; the chord bound for $m\le120$; on actual primes, every intermediate inequality from $\sigma_1(n_m)/n_m$ down to the summation by parts for $m=1,2$, and the summation by parts itself for $m=1,2,3$; and finally the constants above.
+
+**Hand derivation (`ARGUED`).** The two layers of the upper side and the one layer of the lower side come from one identity: among the integers $d=pe$ with largest prime factor $p$, the cofactor $e$ runs over all integers whose prime factors do not exceed $p$. Expanding it layer by layer produces upper and lower bounds in turn. After the sums of prime reciprocals are replaced by integrals, the expansion of the upper side to layer $s$ yields the multiplicative constant $c_s\log2$, where
 
 $$
 e^\gamma\le c_s\le e^\gamma+\frac1s\int_{s+1}^\infty(u-s-1)\,\rho(u)\,du ,
 $$
 
-with $\rho$ the Dickman function; the derivation uses $\int_0^\infty\rho=e^\gamma$ (literature result, not formalized in this book). The right-hand side tends to $e^\gamma$, so in this limit the multiplicative constant tends to $e^\gamma\log2$ as the layers deepen. Numerically (`NUM`), $c_1\log2\approx1.25074$ and $c_2\log2\approx1.23490$, while $e^\gamma\log2\approx1.23455$. The rational proof above reaches $\frac54$ with two layers and does not reach $c_2\log2$; this book does not give a rational proof from the third layer on.
+with $\rho$ the Dickman function; the derivation uses $\int_0^\infty\rho=e^\gamma$ (literature result, not formalized in this book). The right-hand side tends to $e^\gamma$. The expansion of the lower side to layer $s$ is an equality for $D\le(s+1)k$, and its multiplicative constant is at least $\log2\cdot\int_0^{s+1}\rho$, which increases with $s$ and tends to $e^\gamma\log2$. In this limit the multiplicative constants of both sides therefore tend to $e^\gamma\log2$ as the layers deepen. Numerically (`NUM`), $c_1\log2\approx1.25074$, $c_2\log2\approx1.23490$, $\log2\cdot\int_0^2\rho\approx1.11854$ and $\log2\cdot\int_0^3\rho\approx1.21961$, while $e^\gamma\log2\approx1.23455$. For $D>2k$ the one-layer lower bound is no longer an equality, but it still holds: with $u=D/k$ its leading term is $\log2\cdot(2u-1-u\log u)$, largest at $u=e$ with value $(e-1)\log2\approx1.19102$, so one layer cannot reach $\frac65$. The rational proofs above reach $\frac54$ with two layers on the upper side and $\frac76$ with one layer on the lower side; this book does not give rational proofs for deeper layers.
 
 ## C.13.5 The primorial ruler {#ou-primorial-ruler}
 
