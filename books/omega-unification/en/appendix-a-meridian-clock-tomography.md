@@ -235,7 +235,7 @@ For any axis-aligned rectangle in $V$ with widths $a,b$, leave a short initial $
 Smooth $U$ and $K$ with an even, smooth unit-mass kernel $\rho_h$ supported in the radius-$h$ disk, with $h$ below the distance from $W$ to the boundary of $V$. The form $(\partial_t U_h)\,dt$ has norm at most $C\delta/h$ by moving the derivative onto the kernel. Its exterior derivative is $K_h\,ds\wedge dt$. Use the translation correction
 $$
 R_h(z)=\int \rho_h(v)\int_0^1
-  [K(z+\theta v)-K(z)](v_s\,dt-v_t\,ds)\,d\theta\,dv .
+  \bigl[K(z+\theta v)-K(z)\bigr]\,\bigl(v_s\,dt-v_t\,ds\bigr)\,d\theta\,dv .
 $$
 The kernel has zero first moment, so dropping $K(z)$ leaves the average unchanged. The exterior derivative of the remaining integrand contains $\partial_\theta K(z+\theta v)$, giving $dR_h=(K_h-K)\,ds\wedge dt$. The Lipschitz bound gives $\|R_h\|_\infty\le CLh^2$. Thus $(\partial_t U_h)\,dt-R_h$ has exterior derivative $d\omega$. Subtract it from $\omega$ to obtain a closed form with a potential on $W$. Choose $h$ of order $(\delta/L)^{1/3}$, capped by a fixed fraction of the distance to the boundary. At $L=0$ use a fixed radius. At $\delta=0$ all small rectangle fluxes vanish.
 
