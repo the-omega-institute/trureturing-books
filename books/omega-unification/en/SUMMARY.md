@@ -90,6 +90,7 @@
   - [D.7 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
     - [When does a zero window preserve the gate-depth test?](ch03-s04-s10-s01-gate-depth-fourier-transfer.md)
     - [Small-Arc Order and Prime Clock Readouts](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md)
+      - [Exact clock minima at finite short angles](appendix-d-short-orthogonal-clock-finite.md)
   - [D.8 Frequencies of Individual 64-Gate Words](ch03-s04-s16-individual-gate-word-frequencies.md)
     - [Exact cycle laws by conditioning the zero sample](ch03-s04-s16-s01-exact-cycle-preparation.md)
     - [D.8.1 Inferring Height Reuse from Agreement Records](appendix-d-agreement-counts-and-height-reuse.md)

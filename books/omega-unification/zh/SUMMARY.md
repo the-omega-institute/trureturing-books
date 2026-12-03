@@ -90,6 +90,7 @@
   - [D.7 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
     - [零点窗何时保留门深检验？](ch03-s04-s10-s01-gate-depth-fourier-transfer.md)
     - [小弧次序与素数时钟读数](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md)
+      - [有限短角下的精确钟差极小值](appendix-d-short-orthogonal-clock-finite.md)
   - [D.8 完整 64 门词的逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md)
     - [由零点条件抽样精确制备循环律](ch03-s04-s16-s01-exact-cycle-preparation.md)
     - [D.8.1 从相符记录辨认共用高度](appendix-d-agreement-counts-and-height-reuse.md)
