@@ -222,7 +222,7 @@ $$
 
 Since $x^2+y^2=r^2$, the sum $x+y$ runs continuously through $[r,\sqrt2\,r]$ on the quarter-circle. The median $x=y$ minimizes the phase magnitude and the boundary $xy=0$ maximizes it. Conversely, $z,t$ determine the sum $s=x+y=z/t-1$ and the product $xy=(s^2-r^2)/2$. Thus these two readings recover the pivot up to exchanging $x$ and $y$.
 
-`MODEL` Superpose equal coherent amplitudes for a loop and its reverse, both based at $e_1$, with matched dynamical phases. The two spin-half geometric phases are $\pm\Omega/2$, so the dark-port probability is $\sin^2(\Omega/2)=t^2/(1+t^2)$. For $w=(4/5,0,3/5)$ and $w'=(12/25,16/25,3/5)$ the paths via the pivots share endpoints and clock share $16/25$. Their values of $t$ are $1/3$ and $15/53$, giving dark-port probabilities $1/10$ and $225/3034$. Under the stated preparation and recombination, these two rational predictions test whether equal clock share suffices for equal transport readings.
+The [ordered three-projector trace](appendix-a-native-transverse-probe-resolution.md#ou-octant-ordered-trace-experiment) gives the dark-port probabilities for these two routes at equal clock share.
 
 <a id="mirror-arc-octant-recover-two-leg-lengths"></a>
 
