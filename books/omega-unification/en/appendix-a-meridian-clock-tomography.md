@@ -544,6 +544,22 @@ For the lower bounds, use a fixed local perturbation with amplitude $a$ in a fix
 
 For any preplanned design, averaging over $a$ and the schedule's independent seed gives a fixed amplitude with expected separating-shot count at most $Cu$ times the budget. Its $N$-shot relative entropy is at most $CN\kappa_*^2u^3$. For adaptive settings the per-shot bound gives the total bound $CN\kappa_*^2u^2$. An estimate with the stated confidence under both clocks provides a test requiring relative entropy $\Omega(\log(1/\rho))$. These inequalities give the two lower bounds.
 
+### Which setting best separates two known clocks? {#ou-forward-clock-optimal-two-clock-phase-test}
+
+`ARGUED`. Let the candidate clocks give real differences $D_0(R),D_1(R)$ at route pair $R$. Define the largest available margin by
+$$
+A=\sup_{R,\gamma}
+  \left(\operatorname{dist}_{\mathbb R/2\pi\mathbb Z}
+    (2\gamma(D_0(R)-D_1(R)),0)-2B\right)_+ .
+$$
+If $A=0$, the clocks can give identical observation laws. If $A>0$, the optimal fixed count for error probability at most $\rho$ on each clock is $\Theta(\kappa_*^{-2}A^{-2}\log(1/\rho))$. One route pair and one ordinate suffice for the upper bound. The lower bound allows adaptive randomized settings.
+
+The gap between the product-phase arcs is the positive part of their center distance minus $2B$. Choose a setting with gap at least $A/2$. Use both orders and three fixed references to estimate the product phase to angular error $A/8$. Hoeffding's inequality gives the stated shot order. On success the estimate is at most $A/8$ from the true arc and at least $3A/8$ from the other. Choose the closer arc.
+
+For the lower bound, choose the closest products at each setting, use those phases in the positive order, and set both negative-order phases to zero. These choices respect the allowed bias distances. In the calibrated offset and contrast submodel with contrast $\kappa_*$, the per-shot relative entropy is at most $C\kappa_*^2 A^2$. The chain rule and the binary testing bound give the matching rate. If $A=0$, the overlapping arcs allow identical phases at every setting.
+
+For a known nonzero real gap $d$, suppose $\pi/(2|d|)$ is in the counting range and the cap covers the interval of width $H$ immediately above it. An ordinate in that interval gives center distance at least $\pi-2H|d|$. If $2H|d|$ is a small fixed fraction of $\pi-2B$, this one setting attains $A\asymp\pi-2B$.
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
