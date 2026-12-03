@@ -280,17 +280,11 @@ $$
 
 <a id="mirror-s-arc-translated-clock-field"></a> [分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
 
-<a id="mirror-s-arc-translated-orthogonal-response"></a>
+<a id="mirror-s-arc-translated-orthogonal-response"></a> [平移同一圆弧体时，再把装置转一个直角能改善哪些钟场读数？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
 
-[平移同一圆弧体时，再把装置转一个直角能改善哪些钟场读数？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
+<a id="mirror-s-arc-reunion-gyroscope"></a> [两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
 
-<a id="mirror-s-arc-reunion-gyroscope"></a>
-
-[两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
-
-<a id="mirror-s-arc-proper-speed-budget"></a>
-
-[速度方差能将太极回路的固有时亏量夹得多紧？](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
+<a id="mirror-s-arc-proper-speed-budget"></a> [速度方差能将太极回路的固有时亏量夹得多紧？](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
 
 <a id="mirror-s-arc-reunion-clock-field"></a>
 
@@ -910,6 +904,19 @@ $$
 - <a id="mirror-arc-octant-aperture-entrance-determinants"></a> [入口矩阵的行列式与一帧寄存器](appendix-g-octant-gate-area.md#mirror-arc-octant-aperture-entrance-determinants)
 - <a id="mirror-arc-octant-orientation-tangent-cuts"></a> [只读取球面角度，能用两个二元切割把三个方位分开吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-orientation-tangent-cuts)
 - <a id="mirror-arc-octant-sharp-perpendicular-cut-error"></a> [若两个二元读头必须相互垂直，最优摆放还会错判多少观察方位？](appendix-g-octant-gate-area.md#mirror-arc-octant-sharp-perpendicular-cut-error)
+- <a id="mirror-arc-octant-chair-orbit-clock-offsets"></a> [对 64 门沿三轴循环逐个比钟，一个共同总量能校准多少个钟表零点？](appendix-g-octant-gate-area.md#mirror-arc-octant-chair-orbit-clock-offsets)
+- <a id="mirror-arc-octant-three-clock-spectral-signs"></a> [配对零点留下钟差的余弦后，恢复先后顺序最少要读几次正弦？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-clock-spectral-signs)
+- <a id="mirror-arc-octant-orbit-calibration-area-gain"></a> [若全局比钟按球面立体角加权，哪条三点轨道宜由总量反推？](appendix-g-octant-gate-area.md#mirror-arc-octant-orbit-calibration-area-gain)
+- <a id="mirror-arc-octant-triplet-clock-wrap-gap"></a> [比较一条直达边与两段接续边，三个余弦能否检出一次整周回绕？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-triplet-clock-wrap-gap)
+- <a id="mirror-arc-octant-three-clock-raw-cosine-gap"></a> [如果误差加在探测器的原始余弦读数上，多大误差会掩盖一次整周回绕？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-clock-raw-cosine-gap)
+- <a id="mirror-arc-octant-lift-error-checkpoints"></a> [同一空间旋转闭合后，要以多高的精度保存每条边的旋量，才能读出一次绕行？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-lift-error-checkpoints)
+- <a id="mirror-arc-octant-zero-winding-prime-clock-density"></a> [在正黎曼零点上逐个比钟，复用同一素数步长会改变整周回绕的频率吗？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-winding-prime-clock-density)
+- <a id="mirror-arc-octant-zero-winding-fejer-prime-bias"></a> [把探测窗平滑后，哪两个素数决定绕行读数的首项偏差？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-winding-fejer-prime-bias)
+- <a id="mirror-arc-octant-growing-winding-window"></a> [能否随零点高度不断收窄探测窗，同时保留可计算的素数偏差？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-growing-winding-window)
+- <a id="mirror-arc-octant-fixed-total-clock-winding"></a> [逐个零点保持相同的终点相位与总钟差，能否只靠中途切分改变回绕读数？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-total-clock-winding)
+- <a id="mirror-arc-octant-collision-moment-berry-regularity"></a> [八分球内多条独立方向经过多少层才分到不同子胞？这怎样决定贝里读数的边界导数？](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-moment-berry-regularity)
+- <a id="mirror-arc-octant-zero-lift-berry-visibility"></a> [同一条八分球贝里回路怎样区分几何相位与谱钟的绕行符号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-lift-berry-visibility)
+- <a id="mirror-arc-octant-fixed-clock-prime-resonances"></a> [固定总钟差 $\log6$，哪些中途切分留下素数偏差，移动多少会使它变号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-clock-prime-resonances)
 
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [两条原生弧都保持相干，为什么合并记录后仍可能看不见条纹？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
 - <a id="mirror-arc-octant-reset-gram-phase"></a> [第三级的输出重新作为第零级的输入，一个缩放常数能把下一层的贝里相位全部还原吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-gram-phase)

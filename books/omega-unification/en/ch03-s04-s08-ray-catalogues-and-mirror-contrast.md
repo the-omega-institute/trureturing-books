@@ -278,17 +278,11 @@ In the squared distance, the cross term is the real part of the inner product ti
 
 <a id="mirror-s-arc-translated-clock-field"></a> [Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
 
-<a id="mirror-s-arc-translated-orthogonal-response"></a>
+<a id="mirror-s-arc-translated-orthogonal-response"></a> [Which clock-field readings improve when the translated apparatus is also turned through a right angle?](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
 
-[Which clock-field readings improve when the translated apparatus is also turned through a right angle?](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
+<a id="mirror-s-arc-reunion-gyroscope"></a> [Can two clocks on different Taiji arcs reunite with the same velocity and elapsed time, carrying gyroscopes a quarter-turn apart?](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
 
-<a id="mirror-s-arc-reunion-gyroscope"></a>
-
-[Can two clocks on different Taiji arcs reunite with the same velocity and elapsed time, carrying gyroscopes a quarter-turn apart?](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
-
-<a id="mirror-s-arc-proper-speed-budget"></a>
-
-[How tightly does speed variance determine the proper-time deficit on a Taiji loop?](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
+<a id="mirror-s-arc-proper-speed-budget"></a> [How tightly does speed variance determine the proper-time deficit on a Taiji loop?](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
 
 <a id="mirror-s-arc-reunion-clock-field"></a>
 
@@ -908,6 +902,19 @@ The advantage is strict exactly for $0<k<32/49$, where the optimal $x$ lies in t
 - <a id="mirror-arc-octant-aperture-entrance-determinants"></a> [Entrance determinants and one-frame registers](appendix-g-octant-gate-area.md#mirror-arc-octant-aperture-entrance-determinants)
 - <a id="mirror-arc-octant-orientation-tangent-cuts"></a> [Can two binary cuts recover the three orientations using only angle?](appendix-g-octant-gate-area.md#mirror-arc-octant-orientation-tangent-cuts)
 - <a id="mirror-arc-octant-sharp-perpendicular-cut-error"></a> [If two binary readouts must be perpendicular, what orientation error remains at the best alignment?](appendix-g-octant-gate-area.md#mirror-arc-octant-sharp-perpendicular-cut-error)
+- <a id="mirror-arc-octant-chair-orbit-clock-offsets"></a> [How many clock offsets can a single total calibrate when the 64 gates are compared along the axis cycle?](appendix-g-octant-gate-area.md#mirror-arc-octant-chair-orbit-clock-offsets)
+- <a id="mirror-arc-octant-three-clock-spectral-signs"></a> [Once the paired zeros give the cosines of the clock differences, how many sine readings recover their order?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-clock-spectral-signs)
+- <a id="mirror-arc-octant-orbit-calibration-area-gain"></a> [When the total clock reading is weighted by solid angle, which triple should be inferred from it?](appendix-g-octant-gate-area.md#mirror-arc-octant-orbit-calibration-area-gain)
+- <a id="mirror-arc-octant-triplet-clock-wrap-gap"></a> [Can three cosines detect a full turn when a direct edge is compared with two successive edges?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-triplet-clock-wrap-gap)
+- <a id="mirror-arc-octant-three-clock-raw-cosine-gap"></a> [How much error in the detector's raw cosines can hide a full turn?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-clock-raw-cosine-gap)
+- <a id="mirror-arc-octant-lift-error-checkpoints"></a> [After the spatial rotation closes, how accurately must each lifted edge be recorded to read one full turn?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-lift-error-checkpoints)
+- <a id="mirror-arc-octant-zero-winding-prime-clock-density"></a> [Does repeating the same prime step change how often positive Riemann zeros register a full turn?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-winding-prime-clock-density)
+- <a id="mirror-arc-octant-zero-winding-fejer-prime-bias"></a> [Which primes give the leading winding-count bias after the detector window is smoothed?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-winding-fejer-prime-bias)
+- <a id="mirror-arc-octant-growing-winding-window"></a> [Can the detector window sharpen with zero height while retaining a computable prime bias?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-growing-winding-window)
+- <a id="mirror-arc-octant-fixed-total-clock-winding"></a> [Can moving only the intermediate cut change the winding reading, with the same elapsed clock time and endpoint phase at each zero?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-total-clock-winding)
+- <a id="mirror-arc-octant-collision-moment-berry-regularity"></a> [How long do independent directions remain in the same octant cell, and which boundary derivatives does this give the Berry readout?](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-moment-berry-regularity)
+- <a id="mirror-arc-octant-zero-lift-berry-visibility"></a> [How can the same octant Berry loop separate a geometric phase from the winding sign of a spectral clock?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-lift-berry-visibility)
+- <a id="mirror-arc-octant-fixed-clock-prime-resonances"></a> [With total clock increment $\log6$, which internal cuts retain a prime bias, and how far must a cut move to reverse its sign?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-clock-prime-resonances)
 
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [Why can two coherent native arcs show no fringe after their detection records are pooled?](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
 - <a id="mirror-arc-octant-reset-gram-phase"></a> [When a level-three output becomes a fresh level-zero input, can one scale recover every next-level Berry phase?](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-gram-phase)

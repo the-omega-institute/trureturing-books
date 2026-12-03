@@ -11430,10 +11430,10 @@
     {
       "id": "spectre-chair44-taiji-klein-sandbox",
       "code": "OMEGA//SPECTRE-KLEIN",
-      "title": "幽灵单砖、三维强非周期单砖 Chair44 与太极克莱因螺线管非周期展开投影沙盘",
-      "title_en": "The Spectre Chiral Monotile, the 3D Chair44 Monotile & Taiji–Klein Solenoid Aperiodic Unfolding Lab",
-      "summary": "比较平直条纹中的镜像接缝，跟踪 Mystic 代换的计数，组装无修饰的超椅。沿克莱因瓶喉环观察法向，再切换有限螺壳与同高方格两种绘图布局。",
-      "summary_en": "Compare mirror seams in the flat stripes, follow the Mystic substitution counts, and assemble an undecorated superchair. Follow the normal along the Klein-bottle throat, then switch between finite spiral shells and a grid at one height.",
+      "title": "幽灵单砖、三维 Chair44 与太极克莱因有限螺壳模型",
+      "title_en": "Spectre, 3D Chair44 & the Taiji–Klein Finite Shell Model",
+      "summary": "观察平直砖的周期条纹和理想剖面弯曲后指定镜像接缝的错开。跟踪 Mystic 代换的计数及各层相对于根标架的定向符号，组装无修饰超椅。沿克莱因瓶喉环观察法向，再切换有限螺壳与同高方格两种绘图布局。太极克莱因模型的非周期展开仍是开放问题。",
+      "summary_en": "Compare the periodic stripes of the flat tiles with the mismatch at the selected mirror seam when the ideal profiles are bent. Track the Mystic substitution counts and each level’s orientation sign relative to the root frame, and assemble an undecorated superchair. Follow the normal along the Klein-bottle throat, then switch between finite spiral shells and a grid at one height. Aperiodic unfolding in the Taiji–Klein model remains open.",
       "path": "spectre-chair44-taiji-klein-sandbox/",
       "thumbnail": "spectre-chair44-taiji-klein-sandbox/thumb.jpg",
       "status": "live",
@@ -11449,24 +11449,24 @@
       ],
       "preset_titles": {
         "tile11-klein-stripes-to-spectre-s-arc-lock": {
-          "zh": "镜像允许时砖拼成周期条带，S 弧一弯，镜像砖就被挤出",
-          "en": "With mirrors the tile locks into periodic stripes; bend the S-arcs and the mirror tiles are pushed out"
+          "zh": "平直边拼出周期条纹，弯曲理想剖面使所示镜像接缝错开",
+          "en": "Flat tiles form periodic stripes. Bending the ideal profiles gives a mismatch at the selected mirror seam"
         },
         "mystic-seven-plus-one-chiral-scale-flip": {
-          "zh": "七块幽灵砖加一枚神秘核，每多一层翻一次手性",
-          "en": "Seven Spectres and a Mystic core, the hand flipping with every level"
+          "zh": "七块幽灵砖加一枚神秘核，逐级翻转相对于根标架的定向",
+          "en": "Seven Spectres and a Mystic core, with the orientation sign relative to the root frame alternating by level"
         },
         "chair44-seven-eighths-octant-superchair": {
           "zh": "七把八分体椅子围着一把中心椅，拼成两倍大的超椅",
           "en": "Seven octant chairs round one central chair make a superchair twice the size"
         },
         "klein-solenoid-frustration-aperiodic-projection": {
-          "zh": "克莱因瓶喉环的法向与有限螺壳示意",
-          "en": "Klein-bottle throat normal and finite spiral-shell drawing"
+          "zh": "克莱因瓶喉环的法向与有限螺壳示意（MODEL）",
+          "en": "Klein-bottle throat normal and finite spiral-shell drawing (MODEL)"
         },
         "dimension-three-homochiral-lock-vs-4d-obstruction": {
-          "zh": "二维、三维、四维的砖与代换并排对账",
-          "en": "The tiles and substitutions of dimensions 2, 3 and 4 side by side"
+          "zh": "二维幽灵砖、三维椅与四维超椅的代换对照",
+          "en": "Substitutions for the 2D Spectre, the 3D chair and the 4D hyperchair side by side"
         }
       },
       "tags": [
@@ -11485,8 +11485,8 @@
       ],
       "theory": [
         {
-          "label": "§30.9 · 幽灵单砖（Spectre）、三维强非周期单砖 Chair44 与太极克莱因螺线管非周期展开投影",
-          "label_en": "§30.9 · The Spectre Chiral Monotile, the 3D Chair44 Monotile, and Taiji–Klein Solenoid Aperiodic Unfolding",
+          "label": "§30.9 · 幽灵单砖（Spectre）、三维 Chair44 与太极克莱因展开模型",
+          "label_en": "§30.9 · The Spectre, the 3D Chair44, and the Taiji–Klein Unfolding Model",
           "href": "../zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.html#sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection",
           "href_en": "../en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.html#sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection"
         }
@@ -12069,6 +12069,162 @@
         {
           "gid": "D5/S3/Zeros/GRH.LFunction_eq_zero_re",
           "label": "LFunction_eq_zero_re"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "rh-positivity-three-generations-sandbox",
+      "code": "OMEGA//RH-POS",
+      "title": "黎曼猜想的三代正性与四步非对称闭合链",
+      "title_en": "Three Generations of Riemann Hypothesis Positivity and the Four-Step Asymmetric Chain",
+      "summary": "在同一零平面上比较费马三次曲线的点数界、德利涅的张量幂界和数域中的魏尔差。沿加窗朗道斜坡、阿代尔乘积公式、二阶高 CM 斜坡和 θ 提升塔追踪四步非对称链，再用反事实离轴偏移观察李项与托普利茨最小特征值的变化。",
+      "summary_en": "Compare the Fermat cubic point-count bound, Deligne's tensor-power bound, and the Weil subtraction over the integers. Follow the four-step asymmetric chain through the windowed Landau ramp, the adelic product formula, the height-two CM ramp, and the theta-lift tower. Move a counterfactual quartet off the critical line to see how the Li terms and the least Toeplitz eigenvalue change.",
+      "path": "rh-positivity-three-generations-sandbox/",
+      "thumbnail": "rh-positivity-three-generations-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "chapter": 31,
+      "section": "31.10",
+      "presets": [
+        "symmetric-weil-subtraction-bottleneck-vs-three-generations",
+        "windowed-landau-ramp-and-nonvanishing-twist",
+        "arakelov-product-formula-and-cm-height2-smooth-ramp",
+        "theta-lift-tower-signal-amplification-and-amortization",
+        "positivity-input-to-output-weil-li-suzuki-reversal"
+      ],
+      "preset_titles": {
+        "symmetric-weil-subtraction-bottleneck-vs-three-generations": {
+          "zh": "对称魏尔减法的瓶颈与三代正性",
+          "en": "The symmetric Weil subtraction bottleneck and three generations of positivity"
+        },
+        "windowed-landau-ramp-and-nonvanishing-twist": {
+          "zh": "第一步：加窗的朗道斜坡与不消失的二次扭",
+          "en": "Step 1: the windowed Landau ramp and the nonvanishing twist"
+        },
+        "arakelov-product-formula-and-cm-height2-smooth-ramp": {
+          "zh": "第二、三步：高度乘积公式与二阶高 CM 光滑斜坡",
+          "en": "Steps 2 and 3: the product formula of heights and the smooth height-two CM ramp"
+        },
+        "theta-lift-tower-signal-amplification-and-amortization": {
+          "zh": "第四步：θ 提升塔的放大与摊销",
+          "en": "Step 4: amplification and amortization in the θ-lift tower"
+        },
+        "positivity-input-to-output-weil-li-suzuki-reversal": {
+          "zh": "正性从输入变成输出：魏尔、李与托普利茨的反转",
+          "en": "Positivity turns from input to output: the Weil, Li and Toeplitz reversal"
+        }
+      },
+      "tags": [
+        "黎曼猜想",
+        "朗道斜坡",
+        "阿代尔乘积公式",
+        "θ 提升",
+        "托普利茨正性"
+      ],
+      "tags_en": [
+        "Riemann hypothesis",
+        "Landau ramp",
+        "Adelic product formula",
+        "Theta lift",
+        "Toeplitz positivity"
+      ],
+      "theory": [
+        {
+          "label": "§31.10 · 黎曼猜想的三代正性与四步非对称闭合链",
+          "label_en": "§31.10 · Three Generations of Riemann Hypothesis Positivity and the Four-Step Asymmetric Chain",
+          "href": "../zh/ch31-s10-positivity-three-generations-and-asymmetric-grh-closure.html#sec-ch31-positivity-three-generations-and-asymmetric-grh-closure",
+          "href_en": "../en/ch31-s10-positivity-three-generations-and-asymmetric-grh-closure.html#sec-ch31-positivity-three-generations-and-asymmetric-grh-closure"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter",
+          "label": "orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one",
+          "label": "kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube",
+          "label": "var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit",
+          "label": "hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces",
+          "label": "lps_hecke_traces"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop",
+          "label": "sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable",
+          "label": "fractran_stable"
+        },
+        {
+          "gid": "D5/S3/CharacterSums/Fermat/CharacterPointCount.projective_weil_bound",
+          "label": "projective_weil_bound"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau",
+          "label": "landau"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/New/Endgame/PrimeError.primeError_eq_sum",
+          "label": "primeError_eq_sum"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero",
+          "label": "exists_entireL_quadTwist_ne_zero"
+        },
+        {
+          "gid": "D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtLaplace.U_eq_complete_ramps",
+          "label": "U_eq_complete_ramps"
+        },
+        {
+          "gid": "D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtPointwiseWindows.rh_iff_pointwise_power_windows",
+          "label": "rh_iff_pointwise_power_windows"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg",
+          "label": "nonneg"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/New/Heights/OneDeterminant.one_determinant",
+          "label": "one_determinant"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/New/Curve/FormalParameterInertNormalForm.exists_formal_parameter_inert",
+          "label": "exists_formal_parameter_inert"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_hasLargeSplit_of_pairs",
+          "label": "exists_hasLargeSplit_of_pairs"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula",
+          "label": "inner_product_formula"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/New/Rows/RowVolume.Data.volume_iota_eq_prod_liftVolume",
+          "label": "volume_iota_eq_prod_liftVolume"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis",
+          "label": "riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.LFunction_eq_zero_re",
+          "label": "LFunction_eq_zero_re"
+        },
+        {
+          "gid": "D5/S3/Midline/Cayley/FiniteMirrorKreinGramInertia.canonical_zeta_finite_mirror_gram_inertia",
+          "label": "canonical_zeta_finite_mirror_gram_inertia"
         }
       ],
       "capture_lock": "links"
