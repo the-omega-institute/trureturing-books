@@ -50,6 +50,22 @@ $$
 
 当 $\log T\ge C2^d$ 时，逐词估计给每个长度为 $d$ 的门词质量 $64^{-d}(1+O(2^d/\log T))$，其中 $C$ 和误差常数对门词与深度一致。[逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)将两个词的质量相乘，再对目标词对求和。同一门词的首返标签相同，去掉同一索引的配对只需乘归一化因子 $N(T)/(N(T)-1)$。因此在有限 $T$ 下，当 $1\le m<d$、$\log T\ge C2^d$ 且 $N(T)\ge2$ 时，实际频率等于上式乘 $1+O(2^d/\log T+1/N(T))$，误差对 $m,d$ 一致。在 $2^d=o(\log T)$ 时也允许 $d$ 增长。RH 用于零点位置和逐词估计，配对因子来自书面组合计数。[配对计数与相对误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297434323)
 
+## 一跳正交与两跳正交何时一致？ {#ou-orbit-overlap-criterion}
+
+`MODEL` 固定单位四元数 $L,R$，从单位起始射线反复施加同一门 $F(x)=Lx\bar R$。设 $a=\operatorname{Re}L$、$b=\operatorname{Re}R$、$h_1=\langle x,Fx\rangle$、$h_2=\langle x,F^2x\rangle$。把观测整体向前平移一步，相邻内积保持不变，所以 $\langle Fx,F^2x\rangle=h_1$。起点与两跳端点的内积则满足
+$$
+h_2=4ab\,h_1+1-2(a^2+b^2).
+$$
+`ARGUED` 用起始射线对左转子的虚部作共轭，得到 $h_1=ab+u\cdot v$，其中 $|u|=\sqrt{1-a^2}$、$|v|=\sqrt{1-b^2}$。改变起始射线便能取得点积的整个容许区间。存在首跳正交的射线当且仅当 $a^2+b^2\le1$。在首跳正交的射线上，两跳端点也正交当且仅当 $a^2+b^2=1/2$。对满足此式的门，内积绝对值的增益为 $4|ab|\le1$，且恰在 $|a|=|b|=1/2$ 时等于一。取 $x=1$ 为例，左转子 $i$ 与单位右转子的首跳内积为零，两跳端点内积却为 $-1$。若改用分别与 $(1,1,1,1)$、$(1,-1,1,-1)$ 成比例的单位转子，两个内积都为零。`CERT` 无除法的整数恒等式、非零输入的双向判据和两个整数见证均可在严格 OmegaMath 中重放，共四个根、236 个声明，公理数为零。[整数四元数证明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/OmegaOrbitOverlaps.lean) · [新内核重放](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/ReplayOrbitOverlaps.lean)
+
+`ARGUED` 已知具体的门后，能选出多接近正交的三元组？设 $m=ab$、$q=\sqrt{(1-a^2)(1-b^2)}$、$d=4ab$、$c=1-2(a^2+b^2)$。三对内积的绝对值取最大，再对起始射线取最小，所得为
+$$
+\delta=\max\left\{0,|m|-q,|dm+c|-|d|q,\frac{|c|}{1+|d|}\right\}.
+$$
+首跳内积的范围是 $[m-q,m+q]$。给定容差 $e$，首跳内积 $s$ 须在该区间内，同时满足 $|s|\le e$ 和 $|ds+c|\le e$。当 $d$ 非零时，这三个闭区间两两相交当且仅当它们有公共点；若 $d=0$，两跳端点内积为常数。
+
+对深度 $k$ 的原生门字，记 $p_k=(1+2(-1/2)^k)/3$。单侧累积转子属于八个坐标单位或者 16 个半整数 Hurwitz 单位。从坐标单位出发，任何一个原生步都会到达半整数单位；从半整数单位出发，八个原生步中有四个给出坐标单位。于是坐标单位的概率满足 $p_{k+1}=(1-p_k)/2$，初值为 $p_0=1$。当两侧的半整数转子个数依次为二、一、零时，最优容差分别为 $0,1/2,1$。两侧独立，三类的概率便为 $(1-p_k)^2,2p_k(1-p_k),p_k^2$。深度为二时，4,096 个门址分别有 1,024、2,048、1,024 个属于这三类。深度趋于无穷时，三类的比例趋于 $4/9,4/9,1/9$。每个固定深度下，临界线输入 [@thm-ou-ch03-imported-rh] 与六素数门字定律在高度极限中给出相同的正零点频率。这一结论允许研究者按照选定的门选择起始射线。[精确转移与容差证明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/arbitrary-starting-ray-counts.md) · [原生转移证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/nearest-orthogonal-triple.py) · [六素数结果](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
+
 ## 深度二时，四个相位足以分辨两个原生标架 {#ou-even-depth-four-phase-orthogonality-detail}
 
 `MODEL` 按素数 $2,3,5,7,11,13$ 的顺序取六个圆周相位。深度二时，每轴给出 $\cos\theta,\cos 2\theta$ 的符号 $s_0,s_1$，恰为零时取正。前三轴驱动左侧四元数门字 $L$，后三轴驱动右侧门字 $R$。每步由三轴符号 $u,v,w$ 取得单位门 $(1+ui+vj+wk)/2$，后一步从左相乘。沿用同一次抽样，将 $F(x)=Lx\bar R$ 连用两次。令 $Y_x$ 表示 $x,F(x),F^2(x)$ 两两正交这一事件的指示量。换射线代表元保持零内积，所以这个事件定义在射线上。[三点正交与深度一制备](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples)
