@@ -232,10 +232,8 @@ The right side meromorphically continues the unnormalized boundary coefficient. 
 
 For a split prime $\ell\equiv1\bmod4$, put $x=\ell^{-u}$. Its local factor is $(1+x)/(1-x)$, so $P_0(\ell^k)=2x^k/(1+x)$ for $k\ge1$. At two the factor is $1+x$, giving $P_0(2)=x/(1+x)$ and $P_0(4)=0$. Primes congruent to three modulo four have zero divisibility probability, since divisibility of the norm by such a prime would require both coordinates to be divisible by it.
 
-In the actual rim catalogue each interior vertex carries the extra factor $2+2^s$ relative to a root corner. Divide the total by the three edges and this common factor. The open-quadrant weights are still $N^{-u}$, while the weight at $N=1$ becomes $1/(2+2^s)$. Thus for every $d>1$ the boundary acceptance is $P(d)=A P_0(d)$, with
-$$
-A=\frac{F}{F-1+1/(2+2^s)}>1.
-$$
+In the actual rim catalogue each interior vertex carries the extra factor $2+2^s$ relative to a root corner. Divide the total by the three edges and this common factor. The open-quadrant weights are still $N^{-u}$, while the weight at $N=1$ becomes $1/(2+2^s)$. Thus for every $d>1$ the boundary acceptance is $P(d)=A P_0(d)$, with $A=\frac{F}{F-1+1/(2+2^s)}>1$.
+
 For coprime $d,e>1$ this gives $P(de)=P(d)P(e)/A$, hence the strict divisibility inequality $P(de)<P(d)P(e)$ whenever both gates have positive acceptance. The gap is $A(A-1)P_0(d)P_0(e)$ and comes from the different sector counts at root corners and interior edge vertices. At $s=2$, $P_0(2)=1/9$ and $P_0(5)=1/63$. The actual $P(2),P(5),P(10)$ are approximately $0.40832094,0.05833156,0.00648128$. The denominator for all three probabilities is the limiting weight of the whole rim.
 
 <a id="mirror-arc-octant-rim-heat-landau-signs"></a>
@@ -260,10 +258,8 @@ At $(p,q)=(12,5)$ one has $g=(119+120\mathbf i)/169$. The least complementary in
 
 <a id="mirror-arc-octant-positive-rim-window-phase"></a>
 
-**Can a nonnegative detector display both signs of the error at finite address scales?** `MODEL / COMPUTED` In the [primitive lattice scan on one edge](#mirror-arc-octant-rim-heat-landau-signs), put $y=(p^2+q^2)/X$ and assign weight $w(y)=e^{-y}(1+\cos(7\log y))$ to each address. Denote the total by $H_w(X)$. Its Mellin window is
-$$
-W(z)=\Gamma(z)+\tfrac12\{\Gamma(z+7i)+\Gamma(z-7i)\}.
-$$
+**Can a nonnegative detector display both signs of the error at finite address scales?** `MODEL / COMPUTED` In the [primitive lattice scan on one edge](#mirror-arc-octant-rim-heat-landau-signs), put $y=(p^2+q^2)/X$ and assign weight $w(y)=e^{-y}(1+\cos(7\log y))$ to each address. Denote the total by $H_w(X)$. Its Mellin window is $W(z)=\Gamma(z)+\tfrac12\{\Gamma(z+7i)+\Gamma(z-7i)\}$.
+
 The linear main term is $cX$ with $c=3W(1)/(2\pi)\approx0.477488370430527$, calibrated for this detector.
 
 Enumerate the coprime pairs with $1\le p,q\le64$ and sum by interval arithmetic. The total weight outside the square is bounded by
@@ -416,10 +412,8 @@ If a single linear orthogonal frame $J$ must fix the input plane pointwise, with
 
 **Does the one-gate versus two-gate alignment retain its sign in the spinor lift?** `MODEL / ARGUED` Use the [frame fixing the input plane and swapping $\mathbf j,\mathbf k$](#mirror-arc-octant-one-two-cyclic-frame-orientation) $J$, and the elementary spinor $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$. On imaginary three-space, $J$ and $-J$ induce the same conjugation on rotations. The latter is a half-turn about $\mathbf j-\mathbf k$, implemented with the rational quaternion $n=\mathbf j-\mathbf k$ by $S(h)=nhn^{-1}$, where $n^{-1}=(-\mathbf j+\mathbf k)/2$. The map $S$ supplies an identity-preserving spinor realization of the change of rotation frame.
 
-Since $S$ negates $\mathbf i+\mathbf j+\mathbf k$, it sends $u$ to $\bar u$. Direct multiplication gives $u^3=-1,\ u^6=1$. Fix the same signed rotor $u$ for each elementary $C$. Then for every $m\ge0$,
-$$
-S(u^m)=u^{-m}=(-1)^m\,u^{2m}.
-$$
+Since $S$ negates $\mathbf i+\mathbf j+\mathbf k$, it sends $u$ to $\bar u$. Direct multiplication gives $u^3=-1,\ u^6=1$. Fix the same signed rotor $u$ for each elementary $C$. Then for every $m\ge0$, $S(u^m)=u^{-m}=(-1)^m\,u^{2m}$.
+
 The rotation endpoints match for all $m$, while the signed words differ by a minus sign for odd $m$. At the shortest positive common projective closure, $m=3$, their signed endpoints are $-1,+1$. This gives the spinor closure in §30.8 a concrete pair of rational words.
 
 A squared overlap erases this sign. Supply an equal-amplitude, phase-locked reference arm in the identity state and prescribe bright intensity $\|(1+h)/2\|^2=(1+\Re h)/2$. The two readings are $3/4,1/4$ at $m=1$ and $0,1$ at $m=3$. This measurement requires the relative sign and reference arm. Observing conjugation alone or observing a projective direction gives the endpoints aligned in the $J$ frame.
