@@ -331,6 +331,8 @@ the example gives $P=(-441/25,43848/125)$ through $X=-16u^2$ and $Y=240u\sqrt{1+
 
 The rational replacement for each point uses the scalar and vertical parts of its two-leg product, divided by the rational product of adjacent cosines. All its unit vertices therefore share an integer shell after clearing denominators. For any other rational unit Hopf axis, the Householder reflection sending the third coordinate axis to it, composed with a coordinate reflection fixing the third axis, gives the same construction in rational horizontal coordinates.
 
+See also [Native Cayley right routes and their Hopf projections](appendix-a-native-cayley-projections.md).
+
 ### Native gate words and the planar clock {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` Use the directed Hopf quotient $\pi_i(q)=qi\bar q$ and the 64 bilateral gates $H(q)=aq\bar b$, where the left and right spinors are independently chosen from the eight trigrams. For a fixed gate word the same form holds with the corresponding ordered products $a,b$. The output of the Hopf quotient is $\operatorname{Ad}_a(q\bar b i b\bar q)$. It is constant on each right fibre $qS^1_i$ exactly when $\bar b i b=\epsilon i$, $\epsilon=\pm1$. The descended map is $G(N)=\epsilon\operatorname{Ad}_a N$ and preserves round lengths. For the connection $A_i=\langle i,q^{-1}dq\rangle$ the word satisfies $H^*A_i=\epsilon A_i$. A transported horizontal loop has its phase multiplied by $\epsilon$ modulo $2\pi$. [Native bilateral gates, §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
