@@ -515,6 +515,20 @@ $$
 
 此处 $\det B=+1$。对于任意满秩父胞，$G$ 确定 $|\det B|$，有向相位另需保存 $\operatorname{sgn}(\det B)$。本文的有序 Bargmann 相位为 $\phi=+\Omega/2$，§30.10 的贝里平行输运约定为 $\gamma_B=-\phi$。同时反转两路相位的符号，最优比例与最大绝对误差保持相同。携带父级度量是这里为保留原球面读数提出的重置方案。[§30.10 的相位约定与分级注意力模型](https://github.com/the-omega-institute/trureturing-books/blob/023a465215e1815abf46a35d3f5521eab500bc8b/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
 
+**重置后的整数门能读到哪些素幂？** `MODEL` 固定根格向量 $v\in\mathbb Z^3$ 及其整数尺度，以任意固定有限地址 $w$ 的三个有序本原顶点为 $B_w$ 的列。第 $n$ 个样本送入 $nv$（$n\ge1$），只记录局部坐标 $B_w^{-1}nv$ 为整数的样本，并赋予权重 $\Lambda(n)$。此处 $n$ 计同一向量的倍数。整数测试允许局部坐标取负值。下文的全 $000$ 路径按帧号加权，球面子胞的成员判定要求局部坐标非负。[有序分胞源码](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L549-L561) · [整数取样协议](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378787725)
+
+`ARGUED` 设 $d$ 为 $v$ 的陪集在有限商群 $\mathbb Z^3/B_w\mathbb Z^3$ 中的加法阶。整数测试通过恰好等价于 $d\mid n$。§30.7 已证明边和保持本原，每个角步保持格指数，每个中心步使它加倍。故对任意有限地址 $w$，格指数为 $2^{c(w)}$，其中 $c(w)$ 为中心步数。于是 $d=2^a$ 且 $0\le a\le c(w)$。[§30.7 的格指数推导](https://github.com/the-omega-institute/trureturing-books/blob/f57b54e275dffdd8b33e89aab4673d87483a54f0/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L350-L354)
+
+`ARGUED` 令 $D_{w,v}(s)=\sum_{n\ge1,\ d\mid n}\Lambda(n)n^{-s}$，其中 $\Lambda(p^j)=\log p$（$p$ 为素数，$j\ge1$），其余权重为零。当 $d=1$，Euler 乘积在 $\Re s>1$ 给出 $D_{w,v}(s)=-\zeta'(s)/\zeta(s)$。该商给出亚纯延拓。在 $s=1$，$\zeta$ 的单极点给出留数一。非负级数随实数 $s\downarrow1$ 发散到无穷，因此其收敛横坐标为 $1$。在重数为 $m$ 的非平凡零点 $\rho$，因子 $(s-\rho)^m$ 的负对数导数给出留数 $-m$。该零点的实部为 $1/2$。[Euler 乘积的对数导数](https://dlmf.nist.gov/27.4.E12) · [ζ 函数的延拓](https://dlmf.nist.gov/25.2.i) · [经典 RH 冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+`ARGUED` 当 $d=2^a>1$，条件 $2^a\mid p^j$ 只在 $p=2$ 且 $j\ge a$ 时成立。在 $\Re s>0$ 对这些项求和，得到 $(\log 2)2^{-as}/(1-2^{-s})$。当实数 $s=0$ 时，求和项恒为 $\log 2$，所以收敛横坐标为零。在 $s_k=2\pi i k/\log 2$（$k\in\mathbb Z$），分母的导数和分子均为 $\log 2$。延拓的极点恰为这些点，都是留数为一的简单极点。这些极点都在虚轴上，故延拓在每个非平凡 ζ 零点处全纯。[素幂筛选推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378787725)
+
+`CERT` $033$ 和 $330$ 的格指数均为四。有序列分别为 $((4,1,1),(4,2,1),(4,1,2))$ 和 $((2,1,1),(3,3,2),(3,2,3))$。第一组三列的第一坐标均被四整除，第二组三列的坐标和均被四整除。两个同余核的指数也都是四，因此相应格恰为同余核。对 $v=(0,1,0)$，$033$ 的局部坐标为 $(-1,1,0)$，阶为一，$330$ 的阶为四。对同一 $v$，Cramer 法在全部 64 个深三地址上测试 $n=1,2,4,8$，得到阶 $1,2,4,8$ 的重数依次为 $39,17,7,1$。[评论中的 64 地址 Cramer 整数复算代码](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378787725) [固定版本的整数复算](https://github.com/the-omega-institute/trureturing-books/blob/e40d67ae5dae3ff331856c793703023b869fc4ab/books/omega-unification/replay/octant-integer-probe-orders.py#L52-L85)
+
+`MODEL` 保持 $v=(0,1,0)$，在 64 个深三地址中等概率抽取一个地址，再对所得级数取平均。 [等权地址抽样约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378787725)
+
+`ARGUED` 在上述输入与等权抽样下，证书给出第一支权重 $39/64$、二进支权重 $25/64$。由留数的线性性，平均级数在 $s=1$ 的留数为 $39/64$，在重数为 $m$ 的非平凡零点处为 $-39m/64$，在各 $s_k$ 处为 $25/64$。这些系数来自这次的固定向量、深度和地址等权。 [深三地址计数及平均的前两类留数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378787725)
+
 <a id="mirror-arc-octant-reset-prime-poles"></a>
 
 **跨过第三级重新寻址时，保留父胞度量会怎样改变素幂读数？** `MODEL` 从整数种子 $1$ 开始，每一帧都请求三个角步 $000$。该门作共轭，因而每一帧都保持种子 $1$。比较两种取样约定。第一种在根球面均匀选一次方向，一直使用继承的面积。第二种在每帧选中的胞上重新采用标准八分球的均匀面积，并把逐帧条件概率相乘。两者的门序列完全相同。[重置时的父胞格拉姆矩阵](#mirror-arc-octant-reset-gram-phase)
