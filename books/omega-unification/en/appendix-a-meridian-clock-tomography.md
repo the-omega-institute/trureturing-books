@@ -111,78 +111,19 @@ This calculation assumes a fixed scale on every trial and zero dark counts for t
 
 ## What can a single reference recover by varying the arc length? {#ou-pure-axis-angle-scan-details}
 
-`MODEL / ARGUED` Use the ordered axes $i,j$ or $j,i$, the split fraction $t=s/\pi$, and the [folded exponential preparation](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-small-arc-order-comparison) with conditional density $k_0\cosh(k_0(1-t))/\sinh k_0$, $k_0=\pi A/\gamma$, for the zero-clock application. Calibrate the detector to the unit quaternion $k$. Take one shot per newly prepared endpoint. Use the same split law at each angular length $L$. Either order of the legs gives the population hit probability $F(L)=\mathbb E[\sin^2(Lt)\sin^2(L(1-t))]$. The exact curve on any open interval of small angular lengths determines the entire law of the unordered split $v=|2t-1|$. Interchanging $t$ and $1-t$ preserves the hit probability on every trial.
-
-Write $\phi(u)=\mathbb E\cos(uv)$. Product-to-sum gives
-
-$$
-8F(L)=1+\phi(2L)-4\cos L\,\phi(L)+2\cos^2 L.
-$$
-
-Since $0\le v\le1$, this identity extends $F$ to an entire function. At $L=n\pi$, let $b_n=(-1)^n\phi(n\pi)=\mathbb E\cos(2\pi nt)$. The recurrence $4b_n=3-8F(n\pi)+b_{2n}$ leaves a remainder $b_{2^Jn}/4^J$ of magnitude at most $4^{-J}$ after $J$ iterations. This gives every Chebyshev moment of $\cos(\pi v)$, determining the law of $v$. The calculation uses continuation of the exact curve outside the measured interval. For this folded exponential clock, conditional on $x=A/\gamma$, the $n$th cosine mean is $x^2/(x^2+4n^2)$. For bounded $x$, the values $b_n$ give $G(y)=\mathbb E[yx^2/(1+yx^2)]$ at $y=1/(4n^2)$. Analyticity near zero determines all moments of $x^2$. For $S_2=\sum_{\gamma>0}\gamma^{-2}$ counting multiplicities, each positive zero has weight $\gamma^{-2}/S_2$. The atom at $x=A/\gamma$ has mass $m_\gamma x^2/(S_2 A^2)$. With the calibrated scale $A=S_2^{-1/2}$, dividing this mass by $x^2$ gives the multiplicity. Recovering absolute heights requires $A$.
-
-The preceding two-reference protocol recovers the same $z^2$ from contrasts at a fixed length. The forward endpoint against $U=(1+i+j+k)/2$ has hit probability $[\cos(Lv)+\sin L]^2/4$. Its population curve $P$ also recovers $\phi(L)$ through $P(L)-P(-L)=\sin L\,\phi(L)$ after exact continuation. For either leg order, the calibrated $k$ reference has conditional hit probability $z^2$, the square of the fourth quaternion coordinate. The strict Omega witness checks the readings against $U$ for the integer representatives of the rational endpoints. The inversion and stability bounds for a continuum of lengths follow from the analytic arguments here. [Two-reference identity](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-small-arc-quartic-readout) · [Integer witness](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/OmegaAxisRayReadout.lean)
+[Derivation and calculation](appendix-a-rational-arc-clock-classification.md#ou-pure-axis-angle-scan-details-derivation)
 
 ### How many arc lengths identify an unordered split law with at most two atoms? {#ou-two-atom-angle-scan-details}
 
-`MODEL / ARGUED` Record one exact population hit probability at each setting. Over all laws of $v=|2t-1|$ supported on at most two points, three settings are necessary and sufficient in the worst case. For the point mass at either endpoint, one positive-length reading suffices because the kernel attains its strict extrema there. The lengths $h,2h,3h$ work for every $0<h\le\pi/6$. The atoms may lie at the endpoints or merge, and a weight may vanish. The single-trial kernel is $f_L(v)=[\cos(Lv)-\cos L]^2/4$, so the reading is $F(L)=\mathbb E[f_L(v)]$.
-
-Fix the first length $0<L_1\le\pi/2$ and a point $v_0\in(0,1)$. Since $f_{L_1}$ is strictly decreasing, every pair $0<v_1<v_0<v_2<1$ can match the first reading of $\delta_{v_0}$. Assign probability
-
-$$
-w=\frac{f_{L_1}(v_0)-f_{L_1}(v_2)}{f_{L_1}(v_1)-f_{L_1}(v_2)}
-$$
-
-to $v_1$ and $1-w$ to $v_2$, with $0<w<1$. Draw a small circle inside the open rectangle of pairs $(v_1,v_2)$. Even if the second length depends on the first reading, it is fixed throughout the circle. Over a half turn, the difference between the second readings at opposite points varies continuously from its original value to its negative, so it must vanish somewhere. Those opposite points have different supports, giving two distinct two-atom laws with both readings equal.
-
-Three settings can distinguish the laws because their difference involves at most four nodes. Put $c=\cos h$, $r=\cos(hv)-c$, $A_h=12c^2-3$, and $B_h=12c$. The double- and triple-angle formulas give $4f_h=r^2$, $f_{2h}=r^2(2c+r)^2$, and $4f_{3h}=r^2(A_h+B_hr+4r^2)^2$. Elimination with the constant row gives the following basis for the same function space.
-
-$$
-1,\quad r^2,\quad r^3(4c+r),\quad
-r^4(B_h^2+2A_h+8B_hr+16r^2).
-$$
-
-In a nonzero linear combination, the coefficients of degrees five and six have the same sign or both vanish. Since $A_h,B_h,c>0$, the degree-four coefficient is a positive linear combination of the degree-three and degree-five coefficients. The nonzero coefficients from degrees three through six thus change sign at most once. Including the quadratic and constant terms gives at most three changes. If the constant term vanishes, there are at most two sign changes, with $r=0$ counted separately. Descartes' rule of signs therefore rules out four distinct nonnegative roots. Since $v\mapsto r$ is one-to-one on $[0,1]$, evaluation at any four nodes gives an invertible matrix. If there are fewer nodes, add distinct nodes with zero difference weights. Normalization and agreement at the three settings force every difference weight to vanish.
-
-**An exact two-setting collision.** `CERT` Take $\tan(h/2)=1/5$ and choose the four $v_i$ by $\tan(hv_i/2)=1/6,1/8,1/10,1/20$ in that order. Then $c=12/13$ and the $r_i$ are $11/481,3/65,75/1313,375/5213$. Form a three-row matrix with columns $(1,f_h(v_i),f_{2h}(v_i))^\mathsf{T}$. Multiply the determinant after deleting column $i$ by $(-1)^{i-1}$. This gives a null vector with signs $(+,-,+,-)$. Normalize its positive and negative parts separately to probability laws. The common readings at the first two settings are $1527238469484421875/2234896353345811446668$ and $933734857394839336875/94424370928860533621723$. At $3h$, subtract the reading of the law from the positive weights from that of the law from the negative weights. The difference is
-
-$$
-\frac{190559574614466183527362483200}{16310816009917370184700191934356599}>0.
-$$
-
-The readings can also be computed using integer legs. At length $h$ the real and imaginary coordinates of the four leg pairs are $((31,1),(29,11))$, $((41,3),(3,1))$, $((51,5),(49,15))$, and $((101,15),(99,25))$. The imaginary parts lie on the $i$ and $j$ axes, respectively. At length $mh$ raise each leg to the $m$th power. Divide the square of the fourth coordinate of their product by its squared norm.
+[Derivation and calculation](appendix-a-rational-arc-clock-classification.md#ou-two-atom-angle-scan-details-derivation)
 
 ### How do two labelled references recover the orientation of the split? {#ou-signed-reference-angle-scan-details}
 
-`MODEL / ARGUED` Work in the same fixed frame. Let $u=2t-1$ and use $\sigma=\pm1$ to label the product order of $Q_\sigma=(w,x,y,\sigma z)$. Exchanging the leg lengths reverses $d=x-y=\sin(Lu)$ and preserves $z=[\cos(Lu)-\cos L]/2$. Take $P_\pm=(0,1,-1,\pm1)$. With ray fidelity $\kappa(p,q)=(p\cdot q)^2/(\|p\|^2\|q\|^2)$, the two squared overlaps are $(d+\sigma z)^2/3$ and $(d-\sigma z)^2/3$. Their difference singles out the cross term.
-
-$$
-\begin{aligned}
-D&=\tfrac34\bigl(\kappa(P_+,Q_\sigma)-\kappa(P_-,Q_\sigma)\bigr)
-   =\sigma K_L(u), \\
-K_L(u)&=zd=\frac{\sin(2Lu)-2\cos L\sin(Lu)}4.
-\end{aligned}
-$$
-
-In forward order, the sign of $D$ tells which labelled leg is longer. The equal split and both endpoint splits give zero. Reversing the product order also changes the sign of $D$. Multiplying an integer representative by any nonzero integer, including reversing its overall sign, preserves all three ray readings. Use the identity in the middle slot of the ternary transport of Law I. Exchanging the outer slots flips the fourth coordinate, an instance of the order sensitivity in Law III. For rational rays the fidelity is the rational-valued readout of Law II. At real arc lengths we use the same normalized squared overlap with values in $\mathbb R$. For instance, at $t=1/2$ and $L=\pi/4$ each signed reference has fidelity $\sin^4(\pi/8)/3=1/8-\sqrt2/12$. [*OMEGA MATH* §1.3](https://github.com/the-omega-institute/trureturing-books/blob/4f2ed78f3d8de0b57b69f7fc4128123a9871e3cb/books/omega-math/en/ch01-axiom-omega-and-cic.md#sec-ch01-mother-laws)
-
-`CERT` In the six-prime gate encoding, divisibility of the address $N$ by $2,3,5,7,11,13$ sets the left and right sign triples in that order, with a positive sign for divisibility. Double both Hurwitz half-units to obtain integer rotors $S,T$. The gate sends an integer input $X$ to $SX\bar T/4$. On the common input $X=(0,-1,1,1)$, address $30030$ produces $P_+$ and address $14$ produces $-P_-$. Address $10$ on input $1$ produces $k$. At $t=1/3$ and $L=3\arctan(1/4)$, the integer legs $(4,1,0,0)$ and $(15,0,8,0)$ multiply to $(60,15,32,8)$, a representative of $Q_+$. The two fidelities are $27/4913$ and $625/14739$, giving $D=-8/289$ and a pure-$k$ hit probability of $64/4913$. Switching to $t=2/3$ or reversing the order alone gives $D=8/289$ with the same pure-$k$ reading. The addresses prepare the reference rays here. The signal endpoints in the scan are specified by the two real angular legs. [*Quantum Geometry* §38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/4f2ed78f3d8de0b57b69f7fc4128123a9871e3cb/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
-
-Let $\mu$ be the law of $u$, set $R(u)=-u$, and write $\mu^\pm=(\mu\pm R_*\mu)/2$. Hold $\mu$ fixed across settings and enforce forward order. The exact pure-$k$ curve determines the even component $\mu^+$, and the population contrast $\int K_L\,d\mu$ determines the odd component $\mu^-$ in the interior. Indeed, $K_L$ is odd under reflection and vanishes identically at $u=\pm1$. Its integral is entire in $L$, so exact values on any nonempty open interval determine every Taylor coefficient at zero.
-
-For $n\ge1$ the coefficient of $L^{2n+1}$ is an odd polynomial in $u$ that vanishes at $\pm1$. Expanding sine and cosine gives the leading coefficient of $u^{2n+1}$ as $(-1)^n(2^{2n}-1)/(2(2n+1)!)$. The polynomial is thus $u(1-u^2)$ times a polynomial in $u^2$ of degree exactly $n-1$. Successive elimination of lower-degree terms gives all moments of the pushforward of the signed measure $u(1-u^2)\mu^-$ by $u\mapsto u^2$. Polynomial density on the compact interval $[0,1]$ determines that pushforward. The weighted measure is even, so each half-axis receives half of the lifted measure. Dividing by the nonzero weight on $0<|u|<1$ recovers the odd component there. Its mass at the center is zero by oddness. Together the curves determine the full interior law and the total mass at the two ends. For instance, $\delta_{-1}$ and $\delta_1$ both give two identically zero curves.
-
-If the conditional order bias $\beta(u)=\mathbb E[\sigma\mid u]$ is fixed across the scan, the second channel gives the interior restriction of $(\beta\mu)^-$. For known $\beta$, use $(\beta\mu)^-=\beta_{\mathrm e}\mu^-+\beta_{\mathrm o}\mu^+$ to subtract the known term and divide wherever the even part satisfies $\beta_{\mathrm e}\ne0$. Fairly randomizing the order gives zero contrast. With unknown bias, put masses $(3/4,1/4)$ on a pair of interior mirror points and take $\beta=1/2$, or use masses $(5/8,3/8)$ and $\beta=1$. The two laws have the same even component and weighted odd component, so their entire scans agree.
-
-For short arcs, $K_L(u)=L^3u(1-u^2)/4+O(L^5)$ uniformly on $[-1,1]$. With absolute errors $|\epsilon_+|,|\epsilon_-|$ in the two reference readings, the absolute error in $D$ is at most $3(|\epsilon_+|+|\epsilon_-|)/4$. Estimating the cubic coefficient by $D/L^3$ multiplies the reading error by $L^{-3}$ and adds an $O(L^2)$ finite-length bias.
-
-In the folded exponential preparation of this section, each actual positive zero ordinate $\gamma$ gives the strictly decreasing density $\lambda_\gamma\cosh(\lambda_\gamma(1-t))/\sinh\lambda_\gamma$ of $t$, with $\lambda_\gamma=\pi A/\gamma>0$. For $0<L\le\pi/2$, $K_L(2t-1)$ is odd about the midpoint and strictly negative for $0<t<1/2$. Pairing $t$ with $1-t$ in the integral makes the forward population contrast strictly negative. The fixed inverse-square mixture preserves the sign and has no endpoint atoms. The classical Riemann theorem cited here supplies the critical-line location. The prescribed preparation and ray fidelity give the sign. The arithmetic calibration in this section evaluates $H(z)$ through the logarithmic derivative of $\xi$ and the prime-power series. The local smoothed prime readout uses the explicit formula for the chosen test function, including its pole and archimedean terms. Converting $L$ into measured time requires a calibration of arc-length ratios and speeds. [@thm-ou-ch03-imported-rh] · [Prime-power calibration](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-small-arc-prime-calibration) · [Local prime-power readout](ch03-s04-s09-s01-prime-jump-calibration.md#jump-local-prime-power-recovery)
+[Derivation and calculation](appendix-a-rational-arc-clock-classification.md#ou-signed-reference-angle-scan-details-derivation)
 
 ### How precisely must two split laws be measured to distinguish them? {#ou-pure-axis-scan-stability-details}
 
-Take $v=j/N$, drawing $j$ from the fair $\operatorname{Bin}(N,1/2)$ conditioned on even or odd parity. In the cost $|v-v'|$ the transport distance $W_1$ is $1/N$. Indeed the cumulative mass difference through grid point $j/N$ is $(-1)^j\binom{N-1}{j}/2^{N-1}$ for $0\le j<N$. Its absolute integral over the grid is $1/N$. The two characteristic functions differ by $2^{1-N}(1-e^{iu/N})^N$. Putting the real part into the product-to-sum identity for $F$ bounds the hit-probability difference over $0\le L\le\ell\le\pi/2$ by $(1/4+2^{-N})(\ell/N)^N$. For $N=16$ the laws are $1/16$ apart while the hit probabilities differ by less than $2\times10^{-17}$ throughout the accessible angular range. For unrestricted split laws, the bound decays faster than every inverse power of $N$, excluding any uniform positive Hölder bound of $W_1$ in terms of the sup error of $F$ on this interval.
-
-If actual positive zero ordinates may be reweighted at fixed clock rate $A$, there is also no uniform positive Hölder bound on the transport distance between ratio laws, with cost $|x-x'|$, in terms of the sup error of $F$ on the same interval. Choose $N+2$ actual heights. Assemble their conditional moments $1,\mathbb E[v^2\mid x],\ldots,\mathbb E[v^{2N}\mid x]$ as columns of a matrix. The positive and negative parts of a nonzero null vector normalize to probabilities with disjoint supports. The cosine Taylor remainder bounds the difference of their hit probabilities throughout the interval by $[(2\ell)^{2N+2}+4\ell^{2N+2}]/[4(2N+2)!]$. By the $O(\log T)$ remainder of the Riemann–von Mangoldt count, a sufficiently large fixed $D$ gives an ordinate in every sufficiently high $(T,T+D]$. Choose one in each interval $(3Dj,3Dj+D]$ for $j=N,\ldots,2N+1$. The heights are $O(N)$ and at least $2D$ apart. The ratio laws thus have $W_1\ge c_A/N^2$, while every fixed positive power of the factorial bound decays faster. This comparison allows freely reweighted frequencies. The book's full inverse-square clock prescribes all its weights. [Scale inversion and precision proofs](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324551132)
+[Derivation and calculation](appendix-a-rational-arc-clock-classification.md#ou-pure-axis-scan-stability-details-derivation)
 
 ## Which directions need supplemental tests when slopes are bounded? {#ou-forward-clock-bounded-slopes}
 
@@ -348,6 +289,50 @@ For even $n$, the ratio $P/Q$ approximates $((t-1)/(t+1))^u$ at infinity to erro
 For any subsequential limit, form a nonnegative polynomial vanishing on the support. Use squared factors at interior nodes and nonnegative linear factors at the endpoints. If a span is lost or two nodes merge, its degree is at most $n-1$. Exactness would give zero for its positive integral. Thus every span contributes a distinct positive-weight node. Multiplying the interior node polynomial by the endpoint factors and testing lower moments gives the Jacobi orthogonality of the interior nodes. The lower moment equations then give unique weights by the Vandermonde matrix. Each rare-span length is asymptotic to $\varepsilon$ times its positive quadrature weight.
 
 An interior rare span has two switches separated by $\Theta(\varepsilon)$. When there is such a pair the local derivative of the inverse from moments to switches has norm $\Theta(1/\varepsilon)$. Replace each pair of columns by one column and their difference divided by the spacing. The limit is a nonsingular confluent Vandermonde matrix, giving the upper bound. A unit difference vector for one colliding pair gives the lower bound. With all switches separated, the ordinary Vandermonde limit is nonsingular and the inverse derivative stays bounded.
+
+### Can equal time slots match the higher moments exactly? {#ou-forward-clock-digital-moments}
+
+`MODEL / ARGUED` For rational duty $\theta=a/b$, divide each normalized cell into $b^{k+1}$ equal slots. Index them in base $b$, group the indices by digit sum modulo $b$, and activate any $a$ groups. For a nontrivial $b$th root of unity $\omega$, the weighted exponential sum factors as
+$$
+\sum_j\omega^{s_b(j)}e^{jt}
+  =\prod_{\ell=0}^k\left(\sum_{d=0}^{b-1}\omega^d e^{d b^\ell t}\right).
+$$
+Each factor vanishes at $t=0$. Derivatives through order $k$ therefore vanish, and the residue classes have equal index power sums. Integrating a polynomial over one slot gives a polynomial of the same degree in its index, so the slot construction preserves the required moments exactly. At $b=2,k=5$, it uses $64$ equal slots, activates half by binary digit parity, and matches moments through degree five.
+
+The sign weight used for estimating at the center can also be built with rational slots. Divide $[-1/2,1/2]$ into $k+1$ equal consecutive intervals. Let column $i$ of the moment matrix contain the integrals of $1,t,\ldots,t^k$ over interval $i$. Its determinant is an integral of the Vandermonde determinant over ordered intervals, so it is positive. Rational interval weights therefore realize a nonzero mass and zero higher moments through degree $k$. Scale the weights to absolute value less than one, convert each weight $v$ to duty $(1+v)/2$, and use its digit-sum construction inside the interval. Doubling the resulting binary function and subtracting one gives the required sign weight.
+
+For example, use $t_1=1/4,t_2=1/2$, giving $x_1/x_2=3/4$. Implement each slot with the common-endpoint subpaths above. The long and short comparisons retain their separately chosen widths, and all switch positions divided by their respective widths are rational. At fixed $k$ the long comparison still uses $O_k(d^{-1/(k+\alpha)})$ straight segments and attains the same point-estimation orders.
+
+### How many equal slots does half duty need through degree five? {#ou-forward-clock-minimum-half-duty-slots}
+
+`MODEL / ARGUED` For reduced duty $a/b$ on $N$ equal slots, matching moments through degree $k$ requires $b\mid\binom Nr$ for $1\le r\le k+1$. The slot integral of a monomial is a monic polynomial of the same degree in the index. Thus the moment condition is equivalent to matching index-polynomial sums in the same proportion. Testing $\binom{j}{r-1}$ and summing over consecutive indices yields the divisibility. If $p^e$ exactly divides $b$, then $v_p(N)\ge e+\lfloor\log_p(k+1)\rfloor$. Write $s=v_p(N)$. For $1\le r\le p^s$, the factor $\binom{N-1}{r-1}$ is a $p$-adic unit, so $v_p\binom Nr=s-v_p(r)$. First exclude $p^s\le k+1$ using $r=p^s$. Then take the largest power of $p$ in the range.
+
+At half duty and $k=5$, the minimum is $48$ slots. The divisibility condition leaves $8,16,24,32,40$ below $48$. For each candidate the exact computation splits the indices into halves and represents a subset by its six integer power sums. Enumerate and sort all right-half sums, then check each left-half subset for the required complement. There are no matches at any of the five lengths. For $48$ slots use positive centered indices $1,3,\ldots,47$ and activate $\{1,3,9,11,13,19,31,33,37,39,41,43\}$ and their negative reflections. Symmetry cancels the odd moments. The selected positive-side sums of degrees zero, two, and four are $12,9212,12721772$, exactly half the full positive-side sums.
+
+Replay the integer exclusions and witness from the repository root.
+
+```sh
+c++ -std=c++20 -O2 books/omega-unification/replay/half-duty-five-moment-certificate.cpp -o /tmp/half-duty-five-moment
+/tmp/half-duty-five-moment
+```
+
+### Can smooth turns preserve the same-endpoint measurement rates? {#ou-forward-clock-lorentz-smooth-routes}
+
+`MODEL / ARGUED` Parameterize by $\tau=s+t$ and put $a=ds/d\tau$, so the other velocity component is $1-a$. On a span of radius $r$ around a turn, join $a_-$ to $a_+$ using the integral $H$ of a smooth even kernel. Since $H(-x)=1-H(x)$, the $s$ displacement is still $r(a_-+a_+)$, and the $t$ displacement is preserved as well. The transition joins smoothly to the constant velocities. Both coordinates remain monotone within the rectangle defined by the span endpoints.
+
+The endpoint increment $z(\tau)\,d\tau$ is unaffected. For $x=a(1-a)$ the directional residual is $G_x=z(\sqrt{1+2dwx/z}-1)$. Its derivative $dw/\sqrt{1+2dwx/z}$ is at most $2d$. A route with $J$ turns therefore changes its reading by at most $CdJr$. Choose disjoint smoothing spans so the total change for either pair is of the same order as the observation tolerance $\eta$. The two comparisons then attain the original error orders. The normalized velocity derivative of the smoothed path is $O(1/r)$ in each turn span.
+
+The scalar binary gate also admits a smooth selector with the same linear moments. Let the gate have $k+1$ distinct switches $a_i$, with jump signs $\sigma_i$. Smooth with an even kernel of half-width $\delta$ and allow the centers to move to $r_i$. The contribution of switch $i$ to moment $j$ becomes $\sigma_i(1-\mathbb E(r_i+\delta Z)^{j+1})/(j+1)$, where $Z$ has the even kernel density. This formula is polynomial in the centers and even in the width. At $\delta=0$ its derivative in the centers is a signed Vandermonde matrix. The implicit function theorem moves each center of a fixed gate by $O(\delta^2)$ to keep moments through degree $k$ exact. These are the linear moments of the scalar selector.
+
+### Can direction moments allow wider smooth turns? {#ou-forward-clock-lorentz-smooth-direction-moments}
+
+`MODEL / ARGUED` For the long comparison, write the directional residual as $G_x=dwx+d^2H_x$, with $H_x$ uniformly bounded on the parameter range. To keep the smoothing effect at the second-order scale, match the moments of $x=a(1-a)$ through degree $k$ exactly between the two routes in each cell.
+
+First choose an even binary gate. On the positive half, match only the even moments. The substitution $y=t^2$ gives the ordinary moment problem with positive measure $dy/(2\sqrt y)$ and $\lfloor k/2\rfloor+1$ interior switches. Use controls satisfying $a(-t)=1-a(t)$. Each coordinate advances by half the cell width and $x$ is even. Smooth the interior turns and bring both controls to $(1/2,1/2)$ at the cell ends with all higher derivatives zero there. The cells join smoothly, including when the sign weight swaps their two paths.
+
+Let $\delta$ be the normalized turn half-width. The even moments of the direction contrast have a polynomial extension in the positive switch centers and $\delta$. At $\delta=0$ the center derivative columns are $2x_2\sigma_i(1,r_i^2,\ldots,r_i^{2\lfloor k/2\rfloor})$, where $\sigma_i$ is the right-minus-left jump. The implicit function theorem moves the centers by $O(\delta)$ to preserve the exact moments. The modified control differs from the original only on $O_k(\delta)$ times the cell length.
+
+To compare the smooth and original designs, subtract the degree-$k$ Taylor polynomial of $w$ within each cell. Both direction contrasts kill its moments, so $dwx$ contributes only the local remainder. Integrate $d^2H_x$ over the modified part. For total width $h$ and maximum cell length $h/m$, the normalized change is $O_k\bigl(\delta[1+(L/d)(h/m)^\beta]\bigr)$. Taking $m=\lceil d^{-1/\beta}\rceil$ allows a relative turn width of order $Lh^\beta$ at the original accuracy.
 
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 

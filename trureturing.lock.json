@@ -1789,6 +1789,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridMonotone.threshold_successor_order",
+      "kind": "theorem",
+      "statement_id": "sha256:de62bc9e779aa070ffea6e2c1069ddc7e8489d2233809110f24df35dec4e71a5",
+      "line": 152,
+      "signature": "theorem threshold_successor_order {n : ℕ} (hn : Even n) (hnPos : 0 < n) : (1 / 2 : ℝ) < threshold (n + 2) ∧ threshold (n + 2) < threshold n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanOddLastDepth.singular_grid_ending_at_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddLastDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddLastDepth.singular_grid_ending_at_iff",
@@ -15126,6 +15139,19 @@
       "statement_id": "sha256:95df0b2e9cd6a9166d9e03a64e1ed098561d0595df17c3761f454a4958ae1450",
       "line": 236,
       "signature": "theorem paired_range : (∀ (g : Gate) (d : ℝ), (∀ x : Spin, paired g x = -2*dot (normal g) (pointer g x : Q)) ∧ ((∃ x : Spin, paired g x = d) ↔ d^2 ≤ (76/181)^2*((widthCode g:ℝ)/16))) ∧ (∀ g : Gate, widthCode g=0 ∨ widthCode g=8 ∨ widthCode g=16) ∧ (Finset.univ.filter (fun g : Gate => widthCode g=0)).card=16 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=8)).card=32 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=16)).card=16",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal.unbounded_pell_rotors": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal",
+      "name": "D5.S3.Geometry.UnitQuaternions.PellSharpDiagonal.unbounded_pell_rotors",
+      "kind": "theorem",
+      "statement_id": "sha256:9b845f2cb2158ee911cbd228fdd59f1f8663967ae5d88171581d2a289e12349e",
+      "line": 74,
+      "signature": "theorem unbounded_pell_rotors (bound : ℕ) : ∃ H x y z : ℤ, (bound:ℤ) < H ∧ 2*(x+y+z)^2-3*H^2 = -1 ∧ Quaternion.normSq (pureRotor H x y z) = 1 ∧ (H:ℚ)^2 * diagonalReading (pureRotor H x y z) = -1 ∧ Clears H (pureRotor H x y z) ∧ ∀ k : ℤ, Clears k (pureRotor H x y z) → H ∣ k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -33407,6 +33433,14 @@
       "statement_id": "sha256:1c3416ed0d204411540d4b911935ddc310a3a8647f468d22d94a4f6b2696a5b1",
       "line": 796,
       "signature": "theorem actual_height_gt_ten (rho : ℂ) (hrho : IsNontrivialZero rho) : 10 < |rho.im|"
+    },
+    "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum": {
+      "module": "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds",
+      "name": "D5.S3.Weil.ZeroData.ActualReciprocalSquareBounds.actual_pairWeight_hasSum",
+      "kind": "theorem",
+      "statement_id": "sha256:1c3416ed0d204411540d4b911935ddc310a3a8647f468d22d94a4f6b2696a5b1",
+      "line": 181,
+      "signature": "theorem actual_pairWeight_hasSum : HasSum (fun n : ℕ => (actualData.multiplicity n : ℝ) * pairWeight (actualData.zero n)) firstLiMass"
     },
     "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one": {
       "module": "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds",

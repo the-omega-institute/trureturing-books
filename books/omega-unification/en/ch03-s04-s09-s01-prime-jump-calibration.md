@@ -630,6 +630,20 @@ At $\alpha=\kappa$ exact recovery coexists with instability in the critical Höl
 - <a id="jump-clock-reference-marginal-error"></a>[How much can a change in reference preparation affect the test for equal leg rates?](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-reference-marginal-error)
 - <a id="jump-clock-switch-absolute-calibration"></a>[For arcs at parameters $1/3$ and $1/2$, can one short-delay comparison estimate the fraction that switched layers?](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-switch-absolute-calibration)
 
+### How does sample size affect recovery of the shift distribution from fixed-reference scans? {#ou-prime-clock-fixed-tail-sample}
+
+**MODEL / ARGUED.** In each independent scan draw mutually independent $X,Y,D$, with $X,Y$ uniform on $[0,1)$ and $D$ drawn from the unknown circle density $f$. For the native $w=2-\log_2 3$, $v=1-w$, retain the real value $S=wX+vY-\{X+Y+D\}$ when $S\ge v$ and a common censor symbol otherwise. Fix $M>1$ and $0<\alpha\le1$. On the class $f\ge1/2$, $\int f=1$, $\|f\|_\infty+[f]_{C^\alpha(\mathbb T)}\le M$, let $R_N$ be the minimax expected circular $W_1$ error after $N$ scans. Write $w^{-\kappa}-v^{-\kappa}=v-w$, so $\kappa\simeq0.37851208$. [Statistical recovery theorem](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
+
+| Smoothness of the shift density | Minimax error as sample size increases |
+| --- | --- |
+| $0<\alpha<\kappa$ | $R_N$ has a positive lower bound for all $N$. |
+| $\alpha=\kappa$ | $R_N\to0$, and $N^sR_N\to\infty$ for every $s>0$. |
+| $\kappa<\alpha\le1$ | $\lim_{N\to\infty}\log R_N/\log N=-(\alpha-\kappa)/(2\alpha+3)$. |
+
+For Lipschitz densities the exponent is approximately $0.12430$. To see why the endpoint is slow, fix $0<\gamma<\kappa$ and take a zero-mean signed perturbation $b$ invisible to the upper-tail triangle, with $b(0)=b(1)=0$, $|b(x)|\le Cx^\gamma$ and $|b'(x)|\le Cx^{\gamma-1}$ for $0<x<1$. For $0<h<w$, cut it off smoothly on $[0,h]$ and restore its zero mean with a smooth bump on the same interval. These bounds and the matching zero seam values give the modified function a periodic $C^\alpha$ seminorm of at most $Ch^{\gamma-\alpha}$ for $\alpha\ge\kappa$. Multiplication by $h^{\alpha-\gamma}$ bounds its $C^\alpha$ norm, while a fixed Lipschitz test still separates small opposite perturbations of $1$ by order $h^{\alpha-\gamma}$. For $t=1-S$ with $0<t<w$, the triangle samples $[t,t/w]$ and has area $t^2/(2wv)$. The two subprobability densities of retained observations agree for $h\le t<w$. For $0<t<h$ their difference is $O(h^\alpha t^2)$ and each is bounded below by a constant times $t^2$. The masses at the censor symbol may differ, with absolute difference $O(h^{\alpha+3})$, and both are bounded away from zero. The one-scan relative entropy is $O(h^{2\alpha+3})$, including the censored mass. Taking $h$ of order $N^{-1/(2\alpha+3)}$ gives the lower bound as $\gamma\uparrow\kappa$. At the endpoint, exact identification and compactness of the density class still give uniform consistency. [Invisible perturbations and exact identification](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982) · [Two-point lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
+
+Above the threshold, a one-sided kernel estimates the second derivative of the observed tail density. At a scale $d\ge h$ use bandwidth proportional to $h(d/h)^{\beta/\alpha}$, where $\kappa<\beta<\alpha$ and $h=(\log N/N)^{1/(2\alpha+3)}$. The local variance uses the same $t^2$ bound. The dilation equation contracts the weighted error by $(w/v)^\beta+(v-w)w^\beta<1$. Together these bounds give $R_N\le C_\beta h^{\alpha-\beta}$, and letting $\beta\downarrow\kappa$ gives the logarithmic limit in the table. [Upper bound and dependence on the observation protocol](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
+
 ### Open arcs, sliding time windows and marked cuts {#jump-clock-open-arcs-and-windows}
 
 <a id="jump-clock-open-arc-random-cut"></a>

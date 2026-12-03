@@ -174,6 +174,16 @@ c++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off \
 /tmp/native-quarter-turn-frame-certificate
 ```
 
+### 两条原生轴在有限间隙的等式延续 {#ou-frame-quarter-turn-native-persistence-derivation}
+
+对任意固定 $0<t_0<t_*$，在 $(\pi/4,t_0)$ 附近，两条原生探针 $j,k$ 对所有实验室标架取最优所得盒距仍为 $2\sin t\cos(\alpha-\pi/4)$。这里 $t_*$ 是方程 $\sqrt2\cos t_*-(\sqrt2-1)\sin t_*=1$ 的根。先在方位角 $\pi/4$ 的标架中刻画中央角的取等对。把提升的实部、轴向分量记为 $a_j,b_j$，横向平方量为 $S_j=1-a_j^2-b_j^2$。本小节令 $\ell=\pi/4-t_0$、$A=\cos(\ell/2)$、$\beta=\sin^2((\pi/4+t_0)/2)$、$Y=b_2^2$、$K=\cos\ell$、$h=\sin\ell$、$m=\sqrt2\sin t_0$、$\kappa=1+1/\sqrt2$，其中 $Y\ge\beta$。写 $S_Y(a)=1-Y-a^2$，正侧平衡根 $a_+(Y)$ 满足 $2\sqrt Y\,a_+(Y)-h=S_Y(a_+(Y))/\sqrt2$。
+
+缩放后的平衡值 $m+\kappa S_\beta(a_+(\beta))$ 大于 $2m$。取到 $2m$ 的候选对满足 $\kappa S_2+2(Y-\beta)\le m<\kappa S_\beta(a_+(\beta))$。在弱上界下使用有限间隙的第一提升替换。如有需要先用绕 $j$ 的半转共同共轭。保持 $Y$ 和有符号差 $2a_2b_2-2a_1b_1$，把第一提升替换为正向轴端边界提升。这使 $s=|S_2-S_1|$ 弱减，且除非第一提升本来就在该轴端，否则 $p=(a_1^2-b_1^2)-(a_2^2-b_2^2)$ 严格减少。严格减少与缩放平面目标 $p+g(s,|2a_2b_2-2a_1b_1|)$ 的取等矛盾。[平面约化及第一提升替换](https://github.com/the-omega-institute/trureturing-books/pull/4873)
+
+第一提升固定后，平衡点及 $a_2=0$ 端点严格大于 $2m$。另一端点 $a_2=\sqrt{1-Y}$ 的凹函数在 $\beta$ 的值为 $2m$，在 $A^2$ 的值为 $2K>2m$，故必取 $Y=\beta$。各段凹性排除所有非端点处的最小化对。中央角的最小化对只有正向和负向的两对轴向测地线见证，二者也使完整盒距最小。
+
+由连续性和紧致性，邻近参数在方位角 $\pi/4$ 下的最小对必落在这两个邻域。在正向邻域，把探针 $j,k$ 的平面报告作为两列，取左下项减右上项后除以二，消去反线性项。两个报告的这一读数之差是 $F_2-F_1$，其中 $F_j=F(a_j,b_j)$、$F(a,b)=\sqrt2 ab-(a^2-b^2)/\sqrt2$。由于两组极限提升都满足 $a>b>0$，有 $\partial_b F>0$、$\partial_a F<0$。固定 $a_1$ 去掉第一横向部分可增大 $F_1$，固定 $b_2$ 去掉第二横向部分可减小 $F_2$。由轴向转角约束，其差至少为 $\sin(\alpha+t-\pi/4)-\sin(\alpha-t-\pi/4)$。共同共轭处理负向邻域。结合测地线上界即得等式，取有限覆盖可使它对 $(0,t_*)$ 内任意紧子区间上的 $t_0$ 一致。当 $(\alpha,t)\to(\pi/4,0)$，两条不平行的原生探针也能把最小对局域化到接触点，因此同一导数论证给出原生联合极限。
+
 ### 平衡分支上平面标架的最优性 {#calibration-frame-balance-local-optimum}
 
 局部参数及两分支的相等条件见[原生跃迁曲线](appendix-a-native-frame-return-tests.md#ou-frame-quarter-turn-native-transition)。
