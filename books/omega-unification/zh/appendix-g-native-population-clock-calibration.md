@@ -374,7 +374,40 @@ $$
 
 在单位球面上还可以只携带切向箭头。若 $\widehat P^{-1}\dot{\widehat P}$ 垂直 $q_0$，则空间角速度 $2\widehat P(\widehat P^{-1}\dot{\widehat P})\widehat P^{-1}$ 垂直当前位置 $q$。它与被携带的切向箭头作叉积只产生球面法向分量，所以箭头的球面协变导数为零。水平提升因而给出标准球面的平行输运。纤维元 $\exp(q_0\pi/2)$ 的共轭把每个起始切向量转过 $\pi$，两只相同的有向箭头重逢时正好反向。计时读数、球面的方向读数和带相位参照的纤维读数在同一对路线中都有精确结果。
 
-## 重逢、制备权重与素数频率
+## 四拍重逢的条件、执行与后缀 {#four-turn-gates}
+
+<a id="four-turn-gates-all-diagonal-trigram-right-turn-reunions"></a>
+
+**四拍直角重逢在整个连续起点球上还允许哪些三爻？** `MODEL` 在[同一三爻作用于两侧的实验](#mirror-arc-native-gate-right-turn-clock-reunion)中，从八个三爻任取有序对 $A=u_\sigma,B=u_\tau$，在随动标架中比较 $AABB$ 与 $ABBA$。允许起点 $q$ 是任意单位纯虚四元数。记 $h$ 为两符号串不同的位置数。两路的球面终点相同且换字母处恰为非零速度的直角，当且仅当 $h=1$ 且 $q$ 在下文给出的两个起点中。
+
+`ARGUED` 令 $P=A^2B^2$、$Q=AB^2A$。终点重合等价于相对旋子 $C=Q^{-1}P$ 与 $q$ 交换。若 $h=0$ 或 $3$，两个生成轴相同或相反，任何起点的两种非零切向都共线。对 $h=1$ 或 $2$，立方体的 24 个保向旋转可把有序符号对分别化到下表代表。每类共有 $8\cdot3=24$ 对。保持两个不平行向量的保向旋转只能是恒等，故每类只有一个轨道。表内 $A$ 的符号均为 $(+++)$，切向量去掉了相同的正速度因子。
+
+| $h$ | $B$ 的符号 | $C$ | 取 $q=C$ 时的两切向 | 终点 |
+| --- | --- | --- | --- | --- |
+| $1$ | $(-++)$ | $-k$ | $-i+j,\ -i-j$ | $k$ |
+| $2$ | $(--+)$ | $-k$ | $-i+j,\ i-j$ | $i$ |
+
+可直接计算第一行的 $P=-j,Q=-i$，第二行的 $P=(1+i-j-k)/2,Q=(1-i-j+k)/2$。在这两类中 $C$ 是单位纯虚旋子。由于两个纯虚四元数的对易子等于其叉积的两倍，连续球面上的全部重逢起点正好是 $q=\pm C$。更换起点符号使两切向与终点同时变号，转角不变。于是恰有 24 个有序三爻对各给出两个直角重逢起点，共 48 个带起点的制备，且均到达自己的对跖点。其余非平行三爻对在各自的重逢起点上发生反向折返。这一计数限于所给门字与两侧三爻相同的地址。
+
+- <a id="mirror-arc-same-clock-one-two-turn-spin-readout"></a> [同钟到达的两条直角路线，在怎样的自旋观察下仍等价？](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#four-turn-phase-same-clock-one-two-turn-spin-readout)
+
+<a id="four-turn-gates-all-bilateral-native-right-turn-reunions"></a>
+
+**放开左右三爻相同的限制，64 个地址中哪些门对能在 $S^3$ 上直角重逢？** `MODEL` 沿用[四拍随动门字 $AABB,ABBA$](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-diagonal-trigram-right-turn-reunions)。令 $A=(a_L,a_R)$、$B=(b_L,b_R)$ 分别按 $q\mapsto a_L q a_R^{-1}$ 等作用，各因子均为 §38.18 的八个三爻之一。每拍历时 $D$，使用相同的主值单参数旋子插值。记 $h_L,h_R$ 为每一侧从 $A$ 到 $B$ 翻转的符号位数。允许 $q$ 为任意单位四元数，要求换字母处两条切向都非零且正交。
+
+`ARGUED` 每侧分别计算 $P=a^2b^2$、$Q=ab^2a$ 及 $C=Q^{-1}P$。两路在 $q$ 上重逢恰当 $C_L q=q C_R$。若仅有一侧的位数属于 $\{1,2\}$，左、右的 $C$ 一个是单位纯虚元，一个是 $1$，无重逢起点。若两侧的位数都属于 $\{1,2\}$，可在左右各自作保向立方体换标来化到上一节的代表。此时 $C_L=C_R=-k$，全部重逢起点组成大圆 $q=\exp(kt)$。
+
+在这套坐标中，$A$ 在两侧的无尺度生成向量均为 $(1,1,1)$。$B$ 的左右生成向量都保留第三分量 $1$，前两分量分别把 $(1,1)$ 旋转 $\delta_L,\delta_R$。其中 $h=1$ 对应 $\delta=\pi/2$，$h=2$ 对应 $\delta=\pi$。令 $x=e^{2it}$。把切向从 $q$ 右移到单位元，第三分量相消，剩下的平面复向量在同一个非零因子下是 $1-x$ 与 $e^{i\delta_L}-xe^{i\delta_R}$。把各指数之差写成正弦，可见两者非零时方向差模 $\pi$ 等于 $(\delta_L+\delta_R)/2$。因此只有 $(h_L,h_R)=(1,1)$ 给直角。其第二切向是第一切向的 $i$ 倍，速度相等。大圆上除 $q=\pm1$ 两个静止点外皆可。该类占 $24^2=576$ 个有序门对。
+
+最后，两侧位数若都属于 $\{0,3\}$，两个门字在整个 $S^3$ 上给同一终端映射。写 $\ell,r$ 为 $A$ 的左右三符号向量，$R_q r=qrq^{-1}$。当两个位数相同时，$B$ 的切向与 $A$ 的切向共线。当一个为零、另一个为三时，两切向去掉同一尺度及可能的总符号，分别为 $\ell-R_qr$ 与 $\ell+R_qr$，由于两向量 $\ell,r$ 等长，它们正交。所有满足 $R_q r\ne\pm\ell$ 的起点都给真正的转向，且两轴速率相等恰当 $\ell\cdot R_qr=0$。该类占 $2\cdot8^2=128$ 个有序门对。
+
+这样，全部 $64^2$ 对中恰有 $704$ 对容许某个非退化直角重逢起点。各个运动段在自身生成流下速率恒定，每个门字都各用两拍走 $A$ 与 $B$。因此选足够长的 $D$ 使速度均小于一时，两条路线在乘积度规 $-dt^2+d\ell^2$ 中累积相同的固有时，即使两轴速度彼此不同也成立。
+
+`CERT` 在书库根目录运行 `python3 books/omega-unification/replay/native-four-tick-reunion.py`，可用 Python 标准库逐拍核对两条路线的球面节点、标架和 FRACTRAN 整数。程序对全部 4096 个有序门对计算左右相对因子，在24 个有符号 Hurwitz 起点中的每一个数出 96 对全空间重逢和 72 对等速大圆重逢；对固定起点 $q=(3+4k)/5$，再从两个终点直接求弦长八次矩并与相对因子算法对照。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/0910e4e72557c38e6b7469f8909c2ec78a470a20/books/omega-unification/replay/native-four-tick-reunion.py)
+
+### 重逢、制备权重与素数频率
+
+上面的分类给出了可以重逢的门对。要计算它们重逢的频率，还需要指定地址与起始态的制备方式。
 
 <a id="measurement-arc-four-tick-reunion-resolution-law"></a>
 
@@ -488,36 +521,7 @@ $$
 
 无穷多个分母能取等。令 $Q+P\sqrt3=(2+\sqrt3)^{2m+1}$，$m\ge0$。二项式展开给出 $Q\equiv2\pmod3$。取 $a=(Q-2)/3$、$b=P$、$H=2a+1$。将 $Q^2-3P^2=1$ 代入可得 $b^2=3a^2+4a+1$，从而 $a^2+b^2=H^2$。又因 $\gcd(a,H)=1$，$H$ 确为最小分母。前两个非平凡初态为 $(8+15k)/17$ 与 $(120+209k)/241$。所以在该固定轴的全部有理制备中，随分母趋于无穷，$HE$ 的下极限恰为 $2$。该精度限制作用于局部速度读数，两条四拍路线在每次实验中的端点和总钟读数仍然严格相合。
 
-## 四拍重逢的条件、执行与后缀 {#four-turn-gates}
-
-<a id="four-turn-gates-all-diagonal-trigram-right-turn-reunions"></a>
-
-**四拍直角重逢在整个连续起点球上还允许哪些三爻？** `MODEL` 在[同一三爻作用于两侧的实验](#mirror-arc-native-gate-right-turn-clock-reunion)中，从八个三爻任取有序对 $A=u_\sigma,B=u_\tau$，在随动标架中比较 $AABB$ 与 $ABBA$。允许起点 $q$ 是任意单位纯虚四元数。记 $h$ 为两符号串不同的位置数。两路的球面终点相同且换字母处恰为非零速度的直角，当且仅当 $h=1$ 且 $q$ 在下文给出的两个起点中。
-
-`ARGUED` 令 $P=A^2B^2$、$Q=AB^2A$。终点重合等价于相对旋子 $C=Q^{-1}P$ 与 $q$ 交换。若 $h=0$ 或 $3$，两个生成轴相同或相反，任何起点的两种非零切向都共线。对 $h=1$ 或 $2$，立方体的 24 个保向旋转可把有序符号对分别化到下表代表。每类共有 $8\cdot3=24$ 对。保持两个不平行向量的保向旋转只能是恒等，故每类只有一个轨道。表内 $A$ 的符号均为 $(+++)$，切向量去掉了相同的正速度因子。
-
-| $h$ | $B$ 的符号 | $C$ | 取 $q=C$ 时的两切向 | 终点 |
-| --- | --- | --- | --- | --- |
-| $1$ | $(-++)$ | $-k$ | $-i+j,\ -i-j$ | $k$ |
-| $2$ | $(--+)$ | $-k$ | $-i+j,\ i-j$ | $i$ |
-
-可直接计算第一行的 $P=-j,Q=-i$，第二行的 $P=(1+i-j-k)/2,Q=(1-i-j+k)/2$。在这两类中 $C$ 是单位纯虚旋子。由于两个纯虚四元数的对易子等于其叉积的两倍，连续球面上的全部重逢起点正好是 $q=\pm C$。更换起点符号使两切向与终点同时变号，转角不变。于是恰有 24 个有序三爻对各给出两个直角重逢起点，共 48 个带起点的制备，且均到达自己的对跖点。其余非平行三爻对在各自的重逢起点上发生反向折返。这一计数限于所给门字与两侧三爻相同的地址。
-
-- <a id="mirror-arc-same-clock-one-two-turn-spin-readout"></a> [同钟到达的两条直角路线，在怎样的自旋观察下仍等价？](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#four-turn-phase-same-clock-one-two-turn-spin-readout)
-
-<a id="four-turn-gates-all-bilateral-native-right-turn-reunions"></a>
-
-**放开左右三爻相同的限制，64 个地址中哪些门对能在 $S^3$ 上直角重逢？** `MODEL` 沿用[四拍随动门字 $AABB,ABBA$](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-diagonal-trigram-right-turn-reunions)。令 $A=(a_L,a_R)$、$B=(b_L,b_R)$ 分别按 $q\mapsto a_L q a_R^{-1}$ 等作用，各因子均为 §38.18 的八个三爻之一。每拍历时 $D$，使用相同的主值单参数旋子插值。记 $h_L,h_R$ 为每一侧从 $A$ 到 $B$ 翻转的符号位数。允许 $q$ 为任意单位四元数，要求换字母处两条切向都非零且正交。
-
-`ARGUED` 每侧分别计算 $P=a^2b^2$、$Q=ab^2a$ 及 $C=Q^{-1}P$。两路在 $q$ 上重逢恰当 $C_L q=q C_R$。若仅有一侧的位数属于 $\{1,2\}$，左、右的 $C$ 一个是单位纯虚元，一个是 $1$，无重逢起点。若两侧的位数都属于 $\{1,2\}$，可在左右各自作保向立方体换标来化到上一节的代表。此时 $C_L=C_R=-k$，全部重逢起点组成大圆 $q=\exp(kt)$。
-
-在这套坐标中，$A$ 在两侧的无尺度生成向量均为 $(1,1,1)$。$B$ 的左右生成向量都保留第三分量 $1$，前两分量分别把 $(1,1)$ 旋转 $\delta_L,\delta_R$。其中 $h=1$ 对应 $\delta=\pi/2$，$h=2$ 对应 $\delta=\pi$。令 $x=e^{2it}$。把切向从 $q$ 右移到单位元，第三分量相消，剩下的平面复向量在同一个非零因子下是 $1-x$ 与 $e^{i\delta_L}-xe^{i\delta_R}$。把各指数之差写成正弦，可见两者非零时方向差模 $\pi$ 等于 $(\delta_L+\delta_R)/2$。因此只有 $(h_L,h_R)=(1,1)$ 给直角。其第二切向是第一切向的 $i$ 倍，速度相等。大圆上除 $q=\pm1$ 两个静止点外皆可。该类占 $24^2=576$ 个有序门对。
-
-最后，两侧位数若都属于 $\{0,3\}$，两个门字在整个 $S^3$ 上给同一终端映射。写 $\ell,r$ 为 $A$ 的左右三符号向量，$R_q r=qrq^{-1}$。当两个位数相同时，$B$ 的切向与 $A$ 的切向共线。当一个为零、另一个为三时，两切向去掉同一尺度及可能的总符号，分别为 $\ell-R_qr$ 与 $\ell+R_qr$，由于两向量 $\ell,r$ 等长，它们正交。所有满足 $R_q r\ne\pm\ell$ 的起点都给真正的转向，且两轴速率相等恰当 $\ell\cdot R_qr=0$。该类占 $2\cdot8^2=128$ 个有序门对。
-
-这样，全部 $64^2$ 对中恰有 $704$ 对容许某个非退化直角重逢起点。各个运动段在自身生成流下速率恒定，每个门字都各用两拍走 $A$ 与 $B$。因此选足够长的 $D$ 使速度均小于一时，两条路线在乘积度规 $-dt^2+d\ell^2$ 中累积相同的固有时，即使两轴速度彼此不同也成立。
-
-`CERT` 在书库根目录运行 `python3 books/omega-unification/replay/native-four-tick-reunion.py`，可用 Python 标准库逐拍核对两条路线的球面节点、标架和 FRACTRAN 整数。程序对全部 4096 个有序门对计算左右相对因子，在24 个有符号 Hurwitz 起点中的每一个数出 96 对全空间重逢和 72 对等速大圆重逢；对固定起点 $q=(3+4k)/5$，再从两个终点直接求弦长八次矩并与相对因子算法对照。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/0910e4e72557c38e6b7469f8909c2ec78a470a20/books/omega-unification/replay/native-four-tick-reunion.py)
+### 用整数程序复算四拍重逢
 
 <a id="four-turn-gates-native-four-tick-fractran-address-trace"></a>
 
@@ -593,3 +597,108 @@ $$
 - <a id="mirror-arc-all-bilateral-native-right-turn-reunions"></a> [放开左右三爻相同的限制，64 个地址中哪些门对能在 $S^3$ 上直角重逢？](appendix-g-native-population-clock-calibration.md#four-turn-gates-all-bilateral-native-right-turn-reunions)
 
 - <a id="mirror-arc-native-suffix-traces-compose"></a> [同端点、同钟而末标架不同的两条路，拼接同一个卦门后还能怎样比较？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-suffix-traces-compose)
+
+## 时钟精度、分母与向量矩
+
+<a id="mirror-arc-rational-equal-speed-approach"></a>
+
+**在两路已经精确同钟的条件下，有理起点能否让两个方向也逐段等速？** `MODEL` 取[四拍双侧实验](#four-turn-gates-all-bilateral-native-right-turn-reunions)中只在右侧反转全部符号的门对。令 $A$ 左右三爻均为 $(+++)$，$B$ 左侧为 $(+++)$、右侧为 $(---)$。写 $\ell=r=(1,1,1)$、$R_qr=qrq^{-1}$，每拍时长 $D$，取 $\mu=\pi/(3\sqrt3D)$。在起点 $q$ 上，两轴速率分别是 $v_A=\mu|\ell-R_qr|$ 和 $v_B=\mu|\ell+R_qr|$。两门字各用两拍走每一轴，所以当两轴速度都小于一时，它们有完全相同的总固有时。另一个实验读数是 $\left|v_B^2-v_A^2\right|=4\mu^2|\ell\cdot R_qr|$。
+
+`ARGUED` 若 $q$ 的坐标均为有理数，设 $R_qr=(x,y,z)/d$ 是最简公分母表示。平方范数为三，即 $x^2+y^2+z^2=3d^2$。模四考察，若 $d$ 偶，则三个分子都偶，违背最简性。因此 $d$ 奇，且三个分子都奇。于是 $\ell\cdot R_qr$ 的分子也是奇数，精确等速不可能。若 $q$ 的最简公分母为 $H$，四元数共轭给出 $d\mid H^2$，故平方速差至少为 $4\mu^2/H^2$。例如 $q=(-2-2i+k)/3$ 满足 $\ell\cdot R_qr=-1/9$，达到这个界。
+
+有理制备仍能任意逼近等速。对正整数 $n$ 写 $Q+P\sqrt3=(2+\sqrt3)^n$，则 $Q^2-3P^2=1$。令
+
+$$
+H=Q^2+P^2,\qquad q=(Q^2-P^2+2PQk)/H .
+$$
+
+$P,Q$ 互素且奇偶不同，所以该单位旋子的公分母恰为 $H$。绕 $k$ 的旋转给出
+
+$$
+\ell\cdot R_qr=\frac{(3Q^2-P^2)(Q^2-3P^2)}{H^2}=\frac{2H+1}{H^2}.
+$$
+
+随 $n$ 增大，平方速差趋零。族内两切向始终非零且正交。这里精确实现的是端点与两路总计时等价，只能逼近的是两轴的局部等速。
+
+<a id="mirror-arc-axial-rational-height-sharp-law"></a>
+
+**沿一条固定坐标轴调节起点，局部等速的精度要付出多少分母？** `ARGUED` 沿用[右侧三爻反转实验](#mirror-arc-rational-equal-speed-approach)，把初态限制为围绕 $k$ 轴的有理单位旋子 $q=(a+bk)/H$。取 $H>0$ 为最小公分母，于是 $a^2+b^2=H^2$。用两条轴向速度的平方差定义无量纲读数 $E=|v_B^2-v_A^2|/(4\mu^2)$。转轴保留 $k$ 分量，在赤道平面上的旋转余弦为 $(a^2-b^2)/H^2$，给出
+
+$$
+E=\left|1+2\frac{a^2-b^2}{H^2}\right|=\frac{|4a^2-H^2|}{H^2}\ \ge\ \frac{2H-1}{H^2}.
+$$
+
+本原勾股三元组的斜边 $H$ 为奇数，两个直角边有一个为零时也成立。因此偶数 $2|a|$ 与 $H$ 至少相差一。小于 $H$ 时，它的平方最大为 $(H-1)^2$，大于 $H$ 时，平方最小为 $(H+1)^2$。两侧较小的平方差正是 $2H-1$。
+
+无穷多个分母能取等。令 $Q+P\sqrt3=(2+\sqrt3)^{2m+1}$，$m\ge0$。二项式展开给出 $Q\equiv2\pmod3$。取 $a=(Q-2)/3$、$b=P$、$H=2a+1$。将 $Q^2-3P^2=1$ 代入可得 $b^2=3a^2+4a+1$，从而 $a^2+b^2=H^2$。又因 $\gcd(a,H)=1$，$H$ 确为最小分母。前两个非平凡初态为 $(8+15k)/17$ 与 $(120+209k)/241$。所以在该固定轴的全部有理制备中，随分母趋于无穷，$HE$ 的下极限恰为 $2$。该精度限制作用于局部速度读数，两条四拍路线在每次实验中的端点和总钟读数仍然严格相合。
+
+<a id="measurement-arc-one-prime-speed-resolution-frequency"></a>
+
+**§30.6 的一条素数弧，能以多高的频率通过局部等速检测？** `MODEL` 在[固定转轴实验](#mirror-arc-axial-rational-height-sharp-law)中，只保留[§30.6 的范数五旋子](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md) $1+2k$。把其归一化后连用两次，得到单位旋子 $z=(-3+4k)/5$。第 $m$ 次实验从 $q_m=z^m$ 出发，$m=1,2,\ldots$。以 $E_m=|v_B^2-v_A^2|/(4\mu^2)$ 读取同一对四拍路线的局部速度差。若 $\alpha=\arg z$，则 $E_m=|1+2\cos(2m\alpha)|$。
+
+`ARGUED` 对检测阈值 $0\le e\le1$，通过检测的实验占有自然密度
+
+$$
+\lim_{N\to\infty}\frac{\#\{1\le m\le N:E_m\le e\}}{N}
+=\frac{\arccos((-1-e)/2)-\arccos((-1+e)/2)}{\pi}.
+$$
+
+在平面 $\mathbb Z[k]$ 上，$z=(1+2k)/(1-2k)$ 的分子与分母是互不相伴的高斯素数，因此 $z$ 的任意正整数次幂都不等于一。对任意非零整数 $h$，把 $z^{2hm}$ 从 $m=1$ 加到 $N$ 是公比异于一的有限几何级数，除以 $N$ 后趋于零。由圆周等分布判据，$2m\alpha$ 的极限分布均匀。阈值约束给出 $(-1-e)/2\le\cos(2m\alpha)\le(-1+e)/2$，两段圆弧的总长度除以整圆长度即得上式。$e$ 趋于零时，密度与 $2e/(\pi\sqrt3)$ 之比趋于一。每个正阈值都能被无穷多次达到；精确等速受有理起点的奇偶性排除。这里在固定轴轨道上按实验序号计频。
+
+<a id="measurement-arc-pell-sharp-full-rational-speed-gap"></a>
+
+**改变初始旋子的转轴，能在任意大的精度分母上达到局部速差的下界吗？** `ARGUED` 在[双侧反转门实验](#mirror-arc-rational-equal-speed-approach)中写 $\ell=(1,1,1)$、$q=(a+bi+cj+dk)/H$，$H>0$ 为最小公分母。定义带符号的读数 $F=\ell\cdot R_q\ell$。两段速度平方之差的绝对值为 $4\mu^2|F|$。用 $a^2+b^2+c^2+d^2=H^2$ 展开共轭，有
+
+$$
+H^2 F=6a^2+2(b+c+d)^2-3H^2 .
+$$
+
+已有奇偶性下界 $|F|\ge1/H^2$。当分子绝对值为一时，模三余数为 $2(b+c+d)^2$，故只能取 $-1$。
+
+下面构造无穷多种取等的分母。从 $(s,H)=(1,1)$ 出发，迭代 $(s,H)\mapsto(5s+6H,4s+5H)$。直接展开可见 $2s^2-3H^2=-1$ 保持不变，$H$ 为严格递增的奇数。取 $S=\pm s$ 使 $S\equiv1\pmod3$，并令
+
+$$
+z=(S-1)/3,\qquad x+y=(2S+1)/3,\qquad x-y=H .
+$$
+
+右侧给出的和与差均为奇数，所以 $x,y,z$ 为整数。它们的和为 $S$，平方和为 $H^2/2+(2S^2+1)/6=H^2$。若有公共素因子同时整除 $H,x,y,z$，它也整除 $H,S$，这与 Pell 恒等式矛盾。因此纯单位旋子 $q=(xi+yj+zk)/H$ 的最小分母就是 $H$，代入首式精确给出 $F=-1/H^2$。开头的两个非平凡起点是 $(i-8j-4k)/9$ 与 $(81i-8j+36k)/89$。沿这族制备 $H^2|F|$ 恒等于一，固定坐标轴制备则有[一阶精度下限](#mirror-arc-axial-rational-height-sharp-law)。共同拍长取 $D>2\pi/3$ 时，两条四拍路线在每个起点都有同一端点和同一总固有时。
+
+<a id="measurement-arc-rational-height-prime-obstruction"></a>
+
+**能达到 $1/H^2$ 的分母有无穷多个，哪些分母一定错过？** `ARGUED` 在[有理旋子速差实验](#measurement-arc-pell-sharp-full-rational-speed-gap)中，设 $H$ 为奇数，$s=b+c+d$，记 $N=H^2F$。则
+
+$$
+s^2+3a^2=(3H^2+N)/2,\qquad N\equiv3\ \text{或}\ 11\pmod{12}.
+$$
+
+模四结论来自四个分子恰有一个奇数，所以 $a,s$ 的奇偶性相反；模三有 $N\equiv2s^2$。对任意奇素数 $p\equiv2\pmod3$，若 $p\mid s^2+3a^2$，则 $p$ 同时整除 $a,s$。否则 $s/a$ 在模 $p$ 下给出 $-3$ 的平方根，$(-1+s/a)/2$ 将是非平凡三次单位根，与 $3\nmid(p-1)$ 矛盾。因此右侧出现这种素数的一次赋值就排除该 $N$。
+
+取 $N=-1$、$p=11$。奇分母 $H\equiv\pm2\pmod{11}$ 时分子 $3H^2-1$ 被 11 整除。每一类有 11 个模 121 的提升，因为导数 $6H$ 模 11 非零，其中恰有一个被 $121$ 整除。故在全部奇数分母中，至少 $20/121$ 的自然相对密度由此一条规则排除取等。
+
+例如 $H=13$ 时，绝对值小于 11 的容许分子只有 $-1,3,-9$。相应右侧分别是 $253=11\cdot23$、$255=3\cdot5\cdot17$、$249=3\cdot83$，均含上述类型的一次素因子。取 $(a,b,c,d)=(-9,-6,-4,6)$，平方和为 $169$，最小分母为 $13$，得到 $N=11$。所以此分母的最小归一化速差恰为 $11/169$。
+
+<a id="measurement-arc-native-clock-spectrum-height-doubling"></a>
+
+**把起点的最小分母从奇数 $h$ 翻倍，能获得新的局部钟读数吗？** `ARGUED` 沿用[双侧反转实验](#measurement-arc-pell-sharp-full-rational-speed-gap)的带符号读数 $F(q)=\ell\cdot(q\ell q^{-1})$，其中 $\ell=i+j+k$。令 $\mathcal F_H$ 为最小分母恰为 $H$ 的所有有理单位旋子的 $F$ 值集合。对每个奇数 $h$ 都有
+
+$$
+\mathcal F_{2h}=\mathcal F_h .
+$$
+
+取原生 Hurwitz 单位 $t=(1+i+j+k)/2$。它与 $\ell$ 可交换，因此右乘 $t$ 或 $\bar t$ 保留完整向量 $q\ell q^{-1}$。若 $q=(a+bi+cj+dk)/h$，四个整数的平方和等于奇数平方，模四可知恰有一个为奇数。将 $qt$ 写到分母 $2h$ 上，四个分子各为这四个数的带符号和，均为奇数。若某个整除 $h$ 的奇素数整除全部新分子，右乘共轭并清去二的幂，旧分子也均被它整除，违背最小分母。因此 $qt$ 恰有高度 $2h$。
+
+反过来，设 $q$ 最小分母为偶数 $H$。四个分子模四的平方和为零，最小性迫使它们全为奇数；模八再知 $H=2h$ 且 $h$ 为奇数。把 $qt,q\bar t$ 都写到分母 $4h$ 上。对第一组，标量分子为 $a-b-c-d$，其余三个与它的差依次为 $2(b+c),2(c+d),2(b+d)$，均被四整除。又有 $qt+q\bar t=q$，所以第二组每一项与第一组对应项之和为原奇分子的两倍。两组中恰有一组的四个分子全被四整除。所得旋子最小分母恰为 $h$，因为再出现的公因子只能是一个奇素因子，而逆乘保轴单位后它也会约去原始分母。这种简并由旋子制备的对称性决定。沿 Pell 取等族，分母为 $2h$ 时可达到的最小绝对读数同样是 $1/h^2$。
+
+<a id="measurement-arc-octant-prime-fourth-clock-measure"></a>
+
+**三个正交切口的八个方向在长期采样中等频，能确定起点制备分布吗？** `MODEL` 在[单条范数五弧的实验](#measurement-arc-one-prime-speed-resolution-frequency)中加上[§30.7 的八分体切割](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)。对每个正整数 $m\le N$，为固定的一对路线各取四个起点 $q=h z^m$，$h=1,i,j,k$；四个起点等权。对全部 $4N$ 次制备取平均，再令 $N\to\infty$。取单位半径和单位光速，所有制备共用拍长 $D>2\pi/3$，所以两段速度都小于一。记 $\ell=(1,1,1)$、$X=R_q\ell$，局部速差的无量纲读数为 $E=|\ell\cdot X|$。另一组按 $S^3$ 上归一化 Haar 测度制备起点。
+
+`ARGUED` 第一组的 $X$ 总在高度 $+1,-1$ 的两条纬圈上。固定 $h$ 后，绕轴的素数旋转使平面角等分布。四个 $h$ 保留或翻转坐标符号，两个保留高度，两个翻转高度，因此极限分布可写作 $X=(\sqrt2\cos\phi,\sqrt2\sin\phi,\epsilon)$，其中 $\phi$ 均匀、$\epsilon=\pm1$ 各半且独立。Haar 组的 $X$ 均匀覆盖半径 $\sqrt3$ 的整球面。两组都在每个开八分体给出 $1/8$ 的权重，并满足 $\mathbb E[XX^{\mathsf T}]=I_3$。
+
+在每拍内分别测得速度后，由两段速度平方之差计算 $E$。纬圈上的 $E$ 与 $|1+2\cos\phi|$ 同分布，利用 $\mathbb E[\cos^2\phi]=1/2$、$\mathbb E[\cos^4\phi]=3/8$ 及奇次矩消失，得 $\mathbb E[E^4]=19$。在均匀球面上，等厚球带面积相同，因此沿 $\ell$ 的有符号投影 $\ell\cdot X$ 均匀分布于 $[-3,3]$，有 $\mathbb E[E^4]=81/5$。四次矩相差 $14/5$。所以八分体的极限频率和二阶矩只能约束起点制备在 $X$ 上诱导的分布。即使用每条路线累计的固有时也能检验这个差别。每条路线在两种速度下各走两拍，平方速度的无序对为 $\{\mu^2(6-2E),\mu^2(6+2E)\}$，故同一制备下两条路线的总钟读数都为
+
+$$
+\tau(E)=2D\bigl(\sqrt{1-\mu^2(6-2E)}+\sqrt{1-\mu^2(6+2E)}\bigr).
+$$
+
+在 $0<E\le3$ 上，第一项的导数为正且绝对值比第二项的负导数小，因此 $\tau$ 在 $[0,3]$ 上严格递减。两种制备有不同的 $E$ 分布，故也有不同的总钟读数分布。
