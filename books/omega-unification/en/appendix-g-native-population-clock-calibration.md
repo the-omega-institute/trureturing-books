@@ -2,6 +2,8 @@
 
 Consider the [raw-clock histories of a complete native orbit](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification). Each path retains one spectral mark. The experiment below uses joint laws of durations from independently prepared paths to identify a common gain and the relative weights of legal gate addresses.
 
+If the width and center of the same full Poisson preparation are also unknown, the [population-law classification](#ou-population-unknown-preparation) still determines gain, width, squared center and relative weights. Center reflection and a common weight scale are invisible; on a predeclared compact box, a finite but unevaluated prefix length suffices. We first prove the explicit length bound for a known preparation, then treat the unknown preparation with its distinct premises.
+
 ## Identifying a retained mark from clock histories {#ou-population-mark-clock-histories}
 
 **A finite legal record never determines the mark.** At every finite supported mark, every original legal edge has strictly positive probability. Each finite legal record therefore has positive likelihood at every supported mark, giving $\pi_n(\lambda)>0$. With at least two marks, this refutes the assertion that every finite exact ray/raw-clock record uniquely determines its persistent ordinate. Even if an observer chooses when to stop from the observed history, a finite stopping prefix has positive probability under other marks and triggers the same stopping decision. Conditional on the initial ray, the countably many finite stopping prefixes thus cannot give a zero-error mark certificate. Single-step conditional distributions may nevertheless differ: statistical identifiability does not identify a parameter from a finite random realization.
@@ -157,6 +159,69 @@ Distinguishing zero from positive gain requires the joint dependence of just two
 
 Return to the [statement and observation contract](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration).
 
+## Population equivalence with an unknown Poisson preparation {#ou-population-unknown-preparation}
+
+`MODEL` Retain the preceding section's complete nonexceptional orbit, every actual duration and multiplicity, strict signed guard, positive finite weights, fixed raw units and independent preparations at ordinary instruction epochs. Each path still draws its mark once. The common unknown parameters are now $\kappa>0$, $a>0$, $u\in\mathbb R$ and the attained weights; $u$ denotes the original preparation center $u_0$, not a gate overlap. The full preparation family is unchanged. Set
+
+$$
+A=a^2>0,\quad V=u^2\ge0,\quad s=A+V,\quad c=A-V,\quad
+R_{A,V}(y)=\frac{y+s}{y^2+2cy+s^2},\qquad
+\mathcal S(A,V)=\sum_\lambda m_\lambda R_{A,V}(\lambda^2).
+$$
+
+Combining the original positive and negative ordinate terms gives exactly $Z_a(u)=2a\mathcal S(A,V)$, hence
+
+$$
+p_{A,V}(\lambda)=\frac{m_\lambda R_{A,V}(\lambda^2)}{\mathcal S(A,V)},\qquad
+M_h=\sum_\lambda p_{A,V}(\lambda)x(\lambda)^h\quad(h\ge1).
+$$
+
+Here $x(\lambda)$ remains the preceding section's conditional shortest-duration probability, and $M_h$ is the original probability that the first $h$ completions all have duration $t_1$. Varying the unknown parameters leaves the actual zero set, multiplicities and units fixed.
+
+**Exact classification (`ARGUED` written deduction).** For $m\ge2$ and two strictly positive gains, the following are equivalent: equality of all finite-length original population record laws; equality of every $M_h$; and
+
+$$
+\kappa'=\kappa,\qquad a'=a,\qquad (u')^2=u^2,\qquad
+w'(e^{-t_j})=Cw(e^{-t_j})\quad(1\le j\le m),\quad C>0.
+$$
+
+This is the complete observable parameter quotient. Off-orbit weights, the center sign, ordinate signs and occurrence labels at the same absolute ordinate remain invisible. The global classification here uses all prefixes; the [compact-box finite-prefix inverse](appendix-a-native-population-stability.md#ou-native-unknown-preparation-stability) separately proves a finite, box-dependent sufficient length. The known-preparation bound $2m-2$ cannot simply be transferred.
+
+**Recovering ordered atoms from moments.** Enumerate the actual distinct ordinates as $\lambda_1<\lambda_2<\cdots\to\infty$. Strict increase of $x$ makes
+
+$$
+\mu=\sum_{n\ge1}p_{A,V}(\lambda_n)\delta_{x(\lambda_n)}
+$$
+
+a probability measure on $[0,1]$ whose atoms are strictly increasing and individually isolated. Their sole accumulation point is one, which has no atom. Equal $M_h$ for every $h$, together with $M_0=1$, give equal polynomial integrals. This is the setting of [Hausdorff moment uniqueness on a compact interval](https://mathworld.wolfram.com/MomentProblem.html). The required approximation has a direct proof: for continuous $g$, the Bernstein polynomial is $B_ng(z)=\mathbb E g(K/n)$ with $K\sim\operatorname{Bin}(n,z)$. On $|K/n-z|\le\delta$, use uniform continuity; on its complement, use $\Pr(|K/n-z|>\delta)\le1/(4n\delta^2)$. Letting $n\to\infty$ and then $\delta\downarrow0$ gives uniform polynomial approximation. The two measures therefore integrate every continuous function equally. Continuous triangular functions shrinking to any point, followed by dominated convergence, recover its atom mass. Both measures are purely atomic, so they are equal.
+
+Strict positivity of every mass aligns the two atom sequences in increasing order: $x(\lambda_n)=x'(\lambda_n)$ and $p_{A,V}(\lambda_n)=p_{A',V'}(\lambda_n)$. This ordering is inferred from atom locations, not from observed latent labels. Full positive support also prevents skipping an initial mark or rescaling the zero set. Equality of $x,x'$ at infinitely many actual ordinates and the preceding exponential zero bound force the identity
+
+$$
+\sum_{j=2}^m r_je^{-\kappa d_j\lambda}
+=\sum_{j=2}^m r_j'e^{-\kappa'd_j\lambda}.
+$$
+
+Comparing the smallest exponents and using exponential independence gives $\kappa=\kappa'$ and every $r_j=r_j'$. We have first recovered the atoms; we have not integrated two different preparations as though they were one common known prior.
+
+**Recovering width and squared center from masses.** Canceling the known $m_{\lambda_n}$ in the equal masses gives $R_{A,V}(\lambda_n^2)/\mathcal S=R_{A',V'}(\lambda_n^2)/\mathcal S'$. Since $yR_{A,V}(y)\to1$, taking $\lambda_n\to\infty$ yields $\mathcal S=\mathcal S'$. The two rational functions then agree at infinitely many distinct points, so their cross-multiplied polynomial is identically zero:
+
+$$
+(y+s)(y^2+2c'y+(s')^2)=(y+s')(y^2+2cy+s^2).
+$$
+
+The constant coefficients give $s(s')^2=s's^2$. Since $s,s'>0$, we obtain $s=s'$; the $y^2$ coefficients then give $c=c'$. Thus $A=A'$, $V=V'$, or equivalently $a=a'$ and $(u')^2=u^2$. Cross multiplication includes $u=0$ and requires no assumption that the numerator and denominator are relatively prime. The known positive $c_j$ turn equal $r_j$ into one common positive scale on attained weights. Conversely, these parameter relations preserve the original mixing masses and each conditional kernel, hence every finite record law.
+
+**Original addresses add no hidden sensor.** For any length $\ell$, put $Q_\ell(J)=\sum_\lambda p_{A,V}(\lambda)\prod_hf_{\kappa\lambda}(t_{j_h})$. Recursively follow a legal address word $\boldsymbol\alpha$ from the known start. Its duration-class word $J=(j_1,\ldots,j_\ell)$ satisfies
+
+$$
+\Pr(\boldsymbol\alpha)=\frac{Q_\ell(J)}{\prod_hc_{j_h}}.
+$$
+
+Each class word has exactly $\prod_hc_{j_h}$ compatible address words. Given the class word, choose uniformly at each step among that class's addresses at the actual current state. This reconstruction kernel is independent of every unknown parameter; erasing address labels gives the reverse map. Exact equivalence and total variation distances are therefore preserved. The [full-ray and exact-jump-time contract](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction) also recovers the class word and is a deterministic readout of the address record, so it has the same parameter quotient.
+
+At $\kappa=0$, the full row $b_j/\sum_i b_i$ still identifies weight ratios, while every $a,u$ is invisible. For $m\ge2$, $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ is strictly positive at positive gain and zero at zero gain, so exact population laws distinguish them. For $m=1$, each step is uniform within the sole duration class, and every gain and preparation is invisible. Every finite collection of realized legal records still has positive likelihood at every admissible tuple. Neither the global classification nor compact-box finite population identification therefore gives a universally error-free certificate from finite random data. Selecting a physical preparation, gain and clock unit remains separate. This classification is `ARGUED` mathematics within the stated `MODEL`, not new Lean verification or complete unification.
+
 ## How a reference bit changes the cost of recovering a clock partition law {#ou-reference-partition-sampling-cost}
 
 `MODEL` Fix a known starting ray among the twelve native Hurwitz rays. Use the three labeled depth-four offset settings of the [six-clock experiment](appendix-d-agreement-counts-and-height-reuse.md#ou-six-clock-partition-three-rates). The modulation amplitude $a$ is common to every trial and belongs to $[\eta,2\eta]$, where $0<2\eta\le1$. Each new ordinary batch draws a partition of the six prime clocks independently from the same unknown law, even conditional on all previous observations, and retains it for at most ten orthogonality trials. Each trial resets the ray, independently redraws either of the first two positive zeta ordinates with equal probability for each block, and draws fresh offsets. On each trial one of the three labeled settings may be selected. The record contains the chosen setting and its orthogonality bit. For a reference acquisition, the experimenter chooses its setting and imposes a known partition before the draw. Given the model parameters, the observations so far, and that current choice, the next reference bit uses fresh independent randomness with the prescribed Bernoulli law. Ordinary and reference acquisitions share the same amplitude.
@@ -174,6 +239,22 @@ Both inequalities together also suffice with a sufficiently large constant in pl
 The following interval certificates supply the ranks, the collision pair and the degree-ten separation used in the argument. For the first lower bound, the degree-eight moment matrix has rank 165. The two normalized parts of a nonzero null vector give disjoint laws with equal moments through degree eight at the same amplitude. Their reference bits coincide in law. On each ordinary transcript the first possible difference has order $\eta^9$. At zero modulation every ten-bit transcript on a fixed settings tree has positive probability, so the divergence per batch is $O(\eta^{18})$. For the second lower bound use the certified pair at amplitudes $\eta$ and $10051\eta/10000$. Its amplitude-scaled moments agree through degree nine and their total variation distance exceeds $0.98955523786474$. The divergence is $O(\eta^{20})$ per ordinary batch and $O(\eta^2)$ per reference bit. At each acquisition, condition on the history so far, the public random seed and the current choice, before generating its observation. The conditional divergence bound then holds along adaptive settings trees. The chain rule and the test between the disjoint accuracy balls give the two bounds. [Ordinary batches with known amplitude](https://github.com/the-omega-institute/trureturing-books/blob/ca0e649d91d50f89010c456231cec3c0c1eeb981/books/omega-unification/en/appendix-d-agreement-counts-and-height-reuse.md#L137) · [Ordinary-only inverse](https://github.com/the-omega-institute/trureturing-books/blob/ca0e649d91d50f89010c456231cec3c0c1eeb981/books/omega-unification/en/appendix-d-agreement-counts-and-height-reuse.md#L145) · [Loning, moment ranks, `main()`](https://github.com/the-omega-institute/trureturing-experiments/blob/852ef8056b50d1555143c408ff324c182ddcb8a8/experiments/ch39-omega-research/replay/native-axis-order/repeated-orthogonality-partition-law.py) · [Loning, collision replay, `main()`](https://github.com/the-omega-institute/trureturing-experiments/blob/a018d63a8c7334866ec52ab3b826bb25a7b5d20d/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-weak-modulation-cost.py)
 
 For sufficiency, a large $N\eta^{20}$ permits fitting the moments through degree ten after dividing each centered product of degree $d$ by $\eta^d$ and its known nonzero frame and setting factors. On the compact set of normalized amplitudes $a/\eta\in[1,2]$ and partition laws, the certified separation gives a positive gap between the observations of any two laws separated by at least the prescribed accuracy. Otherwise the second inequality gives enough reference bits to estimate $a$ to any prescribed fixed relative precision by subtracting $75/512$ and dividing by $s_F$. For a predetermined schedule of $d$ trials in one ordinary batch, conditional on its partition the mean of the product of the $d$ centered bits is the product of their conditional means. Each conditional mean has a factor $a$, so the population product moment has a factor $a^d$. Allocate a fixed fraction of ordinary batches to each required schedule. For each $d\le9$ the first inequality gives absolute error at most $\epsilon\eta^d$ on the sample mean of the centered products, for any fixed $\epsilon>0$ with a sufficiently large budget constant. Divide by the known nonzero frame and setting factors and by the estimated amplitude to power $d$. Since $a\ge\eta$ and $d\le9$, both the sampling error and the error from the relative amplitude estimate can be made uniformly small. A fixed left inverse of the rank-203 degree-nine matrix gives a vector within the chosen tolerance of the law. Projecting onto the probability simplex in total variation increases this error by at most a factor of two. Choose the sampling and calibration tolerances accordingly. This use of a reference assumes control over the block partition while preserving the amplitude of the ordinary experiment. [Loning, degree-ten inverse, `verify_separators()`](https://github.com/the-omega-institute/trureturing-experiments/blob/ca5b08db195c143cd47a53b99994737bf53a5908/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-partition-inverse.py) · [Loning, rational witness data](https://github.com/the-omega-institute/trureturing-experiments/blob/ca5b08db195c143cd47a53b99994737bf53a5908/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-partition-witnesses.json) · [Statistical argument](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359341190)
+
+## How many trials identify a partition law on an unknown ray? {#ou-unknown-frame-partition-depth}
+
+`MODEL` In the [six-clock experiment](appendix-d-agreement-counts-and-height-reuse.md#ou-six-clock-partition-three-rates), the band scale is $\eta$, with $0<2\eta\le1$. All trials share a fixed but unknown amplitude $a\in[\eta,2\eta]$. The same unknown one of the twelve native Hurwitz rays is reset before every trial. Each new ordinary batch independently draws one partition from a common law on the 203 partitions. It retains that partition for all its trials. On each trial every block independently redraws one of the first two positive zeta ordinates with equal probabilities, and the offsets are fresh. An ordinary record consists of the chosen setting labels and orthogonality bits. Different batches may use different schedules of the three labeled settings.
+
+`CERT` Without reference bits, the population probabilities of records through ten trials determine the partition law. For frame $F$, amplitude $a$, and partition $P$, the success probability in setting $j$ is $p_j(F,a,P)=b+aC_{F,j}H_jx_{P,j}$, where $b=75/512$, $C_{F,j}$ is the signed frame coefficient, $H_j$ is the known nonzero carrier factor, and $x_{P,j}$ is the product of block cosines. To compare candidates $(F_1,a_1)$ and $(F_2,a_2)$, subtract $b$ from both probabilities and divide by $a_1H_j$ in each setting. The resulting partition node coordinates in setting $j$ are $C_{F_1,j}x_{P,j}$ and $rC_{F_2,j}x_{P,j}$, respectively, with $r=a_2/a_1\in[1/2,2]$. For each candidate, form the vectors of monomials through total degree ten at its 203 partition nodes. Their convex hull consists of the mixed moments attained by all partition laws. A separating polynomial gives a linear functional with disjoint ranges on the two hulls.
+
+For 36 of the 66 pairs of distinct frames, the centered means in the third setting have opposite signs. The unit ray and the ray of $(1,1,1,1)$ have proportional triples of slopes. For that pair, and for two candidates on the same frame, a separate radial separator rules out unequal effective scales. Equal scales give equal laws by the full column rank of the degree-nine moment matrix. For the remaining 29 pairs, 482 closed intervals cover the entire amplitude-ratio range. On 181 intervals the projected node enclosures form alternating runs from the two clouds, with a strict gap between successive runs. One root in each gap gives a univariate separator of degree at most ten. The other 301 intervals use rational combinations of Chebyshev products. For these 301 witnesses, the replay uses 192-bit ball arithmetic to check that the polynomial is positive on the fixed cloud and that every Bernstein coefficient along each radial segment of the scaled cloud is strictly negative. It checks interval coverage with rational arithmetic. [Degree-ten replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c84428c8e586412f74e1ed9b4954a4dab367d164/experiments/ch39-omega-research/replay/native-axis-order/unknown-frame-partition-inverse.py) · [Interval certificates](https://github.com/the-omega-institute/trureturing-experiments/blob/c84428c8e586412f74e1ed9b4954a4dab367d164/experiments/ch39-omega-research/replay/native-axis-order/unknown-frame-separators.json) · [Radial separation](https://github.com/the-omega-institute/trureturing-experiments/blob/ca5b08db195c143cd47a53b99994737bf53a5908/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-partition-inverse.py) · [Degree-nine rank](https://github.com/the-omega-institute/trureturing-experiments/blob/852ef8056b50d1555143c408ff324c182ddcb8a8/experiments/ch39-omega-research/replay/native-axis-order/repeated-orthogonality-partition-law.py)
+
+`CERT` The nine-trial collision already occurs on one known frame, at amplitudes $\eta$ and $10051\eta/10000$. Thus ten trials per batch are necessary and sufficient for universal population identification from these schedules without a reference. Two parameters can give the same law and record distribution while assigning different values to both frame and amplitude. [Collision witness](https://github.com/the-omega-institute/trureturing-experiments/blob/a018d63a8c7334866ec52ab3b826bb25a7b5d20d/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-weak-modulation-cost.py) · [Proportional frames](https://github.com/the-omega-institute/trureturing-experiments/blob/a7788034b916e50fb3081d46daa7fb3775288007/experiments/ch39-omega-research/replay/native-axis-order/two-reference-frame-calibration.py)
+
+`ARGUED` For fixed success probability $1/2<p<1$ and total variation accuracy $0<\delta\le0.49477761893237$, the minimax number of independent ordinary batches over admissible frames, amplitudes, and partition laws at depth ten without a reference is $\Theta(\eta^{-20})$ as $\eta\to0$. For the lower bound, the matched nine-trial laws have total variation distance greater than $2\delta$. Their ten-bit record probabilities differ by $O(\eta^{10})$. Every leaf probability has a positive limit at zero modulation, giving $O(\eta^{20})$ relative entropy per batch even when settings depend on previous bits. For the upper bound, divide each degree-$d$ centered moment by $\eta^d$. Its population value is continuous on the compact parameter space of frame, $a/\eta\in[1,2]$ and partition law. Among pairs of laws at distance at least $\delta$, the distance between normalized observations has a strictly positive minimum by the ten-trial result. Allocate a fixed fraction of batches to each required schedule. Average products of centered bits from $d$ distinct trials within a batch to estimate each moment within the tolerance for a minimum-distance fit. The budget constant depends on the instrument, accuracy and confidence. [Sampling argument](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360488230)
+
+`CERT` Suppose independent reference trials put all six clocks in one block, giving the partition $P_*$, and use the **same frame and amplitude** as ordinary trials. With reference success probability $m_j=\mathbb E[Y_j]$ in setting $j$, the centered reference vector for settings $j,k$ is $(m_j-75/512,m_k-75/512)$. Dividing the centered mean in setting $j$ by the known nonzero all-shared node coordinate $x_{P_*,j}$ gives the ordinary effective scale $aC_{F,j}H_j$. For each pair of different labeled settings, the twelve frames' centered reference vectors lie on eleven positive rays. The one proportional pair has the same proportionality across all three settings. Each single setting admits a collision of reference means with different scales in another setting. The moment matrices through degrees eight and nine have ranks 165 and 203, respectively. [Reference replay](https://github.com/the-omega-institute/trureturing-experiments/blob/a7788034b916e50fb3081d46daa7fb3775288007/experiments/ch39-omega-research/replay/native-axis-order/two-reference-frame-calibration.py) · [Moment ranks](https://github.com/the-omega-institute/trureturing-experiments/blob/852ef8056b50d1555143c408ff324c182ddcb8a8/experiments/ch39-omega-research/replay/native-axis-order/repeated-orthogonality-partition-law.py)
+
+`ARGUED` After dividing the centered reference vectors by $\eta$, distinct rays give disjoint compact segments. For the proportional pair, the ratio of the third scale to either observed scale is the same for both frames. The two reference means therefore determine all three effective scales. Concentration of the sample means from $O(\eta^{-2})$ independent reference bits split between the settings gives any fixed relative precision for all three scales at fixed confidence. With that calibration, moment estimates from nine-trial ordinary schedules and the degree-nine moment matrix's left inverse recover the partition law at fixed accuracy and confidence with $O(\eta^{-18})$ independent ordinary batches. The kernel of the degree-eight moment matrix gives two disjointly supported laws with the same moments through degree eight at a common scale, so eight ordinary trials are insufficient even with exact calibration.
 
 ## Calibrating three-channel sharing from prime jumps {#ou-population-prime-jump-sharing}
 
@@ -261,3 +342,117 @@ $$
 $$
 
 For each exposure divide $[0,\ell]$ into $2048$ equal intervals. On each $[a,b]$, the monotonicity of $D$ on $[0,h]$ encloses $d_j=D(js)$ between the lower endpoint bound at $ja$ and the upper one at $jb$ for $j=1,2,3$. Set $k=(d_1/2)^3$. Sum the interval evaluations of $(15d_1-6d_2+d_3)/32-k$ and $(4d_1-d_2)d_1/16-k$, dividing each sum by $12\cdot2048$. These rectangles include the integration error. Rounding logarithms outwards to 35 significant digits suffices with rational endpoint arithmetic. With exact templates, absolute error $\eta$ in each mixture probability gives errors below $1080\eta$ and $5500\eta$ in the full-sharing and pair-sharing fractions for $\eta>0$. Finite-sample uncertainty enters through $\eta$. [Zero table and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## Preparation and prime frequencies in four-tick reunions
+
+<a id="measurement-arc-four-tick-reunion-resolution-law"></a>
+
+**How many reunions does an instrument report when two endpoints within distance $\epsilon$ count as equal?** `MODEL` Draw the ordered addresses $A,B$ independently and uniformly in the [four-tick bilateral-gate experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-bilateral-native-right-turn-reunions), and measure only the Euclidean chord $D$ between the two endpoints on the unit $S^3$. For each pair the two words begin at the same $q$. Draw a Haar start independently of $(A,B)$ in the continuous preparation and take any one fixed Hurwitz unit for the native preparation. This reading includes every word, including collinear turns and locally stationary legs. With the same relative factors $C_L,C_R$, invariance of quaternion norm under unit multiplication gives
+
+$$
+D=|C_L q-qC_R|=|C_L-qC_Rq^{-1}| .
+$$
+
+`ARGUED` Of the $64^2$ ordered pairs, 256 have both relative factors equal to $1$ and give $D=0$. Another 1536 have one factor $1$ and one unit imaginary factor, giving $D=\sqrt2$. In the remaining 2304 pairs both factors are signed coordinate axes. With a Haar start $q$, the direction $qC_Rq^{-1}$ is uniform on the unit sphere and its dot product $u$ with a fixed $C_L$ is uniform on $[-1,1]$. Thus $D^2=2-2u$ is uniform on $[0,4]$ in this class. The full cumulative distribution for $0\le\epsilon\le2$ is
+
+$$
+\mathbb P(D\le\epsilon)=\frac1{16}+\frac9{64}\epsilon^2+\frac38\,\mathbf1_{\{\epsilon\ge\sqrt2\}}.
+$$
+
+For any given Hurwitz unit $q$, in the third class $C_L$ and $qC_Rq^{-1}$ are independent uniform signed coordinate axes. Their probabilities of agreeing, being perpendicular and being opposite are $1/6,\,2/3,\,1/6$. Combining all three classes gives $D=0,\sqrt2,2$ with probabilities $5/32,\,3/4,\,3/32$.
+
+Both preparations give $\mathbb E D^2,\mathbb E D^4,\mathbb E D^6$ equal to $15/8,\,9/2,\,12$. The first differing integer moment of the squared chord is the fourth, namely $\mathbb E D^8$. It is $174/5$ for a Haar start and $36$ for a native start. The continuous component has squared-chord moment $4^j/(j+1)$ at order $j$, which gives the values by direct substitution. Calibration with the lower moments gives identical readings. The exact reunion frequency or a threshold scan distinguishes the two preparations.
+
+<a id="measurement-arc-native-reunion-preparation-measure"></a>
+
+**How does the frequency of four-tick right-angle reunion change with the preparation of the starting state?** `MODEL` In the [classification for all bilateral gates](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-bilateral-native-right-turn-reunions), draw the two ordered addresses independently and uniformly from the 64 addresses. Success requires a common endpoint and nonzero perpendicular tangents at each change of direction. Prepare the start independently of the addresses, either by normalized Haar measure on $S^3$ or at any one of the 24 signed Hurwitz units.
+
+`ARGUED` With a Haar start, the 576 pairs requiring a particular reunion great circle each succeed with probability zero. The 128 pairs with the same terminal map on the whole space and opposite flip parity exclude only $R_qr=\pm\ell$, two fibres of measure zero. Thus the success probability is $128/4096=1/32$. Equal instantaneous speeds on the two axes additionally require $\ell\cdot R_qr=0$, the inverse image of an equator under the Hopf projection, again of three-dimensional Haar measure zero. Unequal axial speeds still give equal total proper time on the two routes.
+
+For any Hurwitz start $q$, conjugation $r\mapsto qrq^{-1}$ permutes the eight trigrams. Relabeling all right factors this way reduces the count to $q=1$. Of the 128 whole-space pairs, two of the eight right sign vectors are parallel or antiparallel to each fixed left vector. This leaves 96 nondegenerate pairs. Unnormalized body-diagonal dot products take only the values $\pm1,\pm3$, so all 96 have unequal axial speeds. In the class with one flip on each side, the relative rotor $C$ of the 24 ordered pairs on each side takes each of the six signed coordinate axes four times, by transitivity of the proper cube rotations. Requiring $C_L=C_R$ leaves $6\cdot4^2=96$ pairs. A stationary start requires equal left and right axes for $A$. Equality of the axial speeds then forces equal left and right axes for $B$ as well. Thus the stationary cases are exactly the 24 identical left and right pairs. The remaining 72 reunite at equal speed.
+
+Every native start consequently has exactly 168 successful ordered gate pairs, a frequency of $21/512$, including $72/4096=9/512$ with equal speeds on every leg. Doubled integer quaternions give a direct check on all 24 starts. For each gate pair, test $C_Lq=qC_R$ and then accept the pair if both tangent norms are nonzero and their dot product vanishes. Among accepted pairs, compare the squared norms to count the equal-speed subset. The gate set and decision rule are the same for both preparations. The frequencies differ because their starting-state measures assign different mass to the exact reunion set.
+
+<a id="measurement-arc-rational-equal-speed-approach"></a>
+
+**When two routes already have identical clocks, can rational starts also equalize the speeds on their two axes?** `MODEL` Use the [four-tick bilateral experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-bilateral-native-right-turn-reunions) with all signs reversed only on the right. Take $A$ with signs $(+++)$ on both sides, and $B$ with $(+++)$ on the left and $(---)$ on the right. Write $\ell=r=(1,1,1)$, $R_qr=qrq^{-1}$ and $\mu=\pi/(3\sqrt3D)$ for tick duration $D$. At start $q$ the axial speeds are $v_A=\mu|\ell-R_qr|$ and $v_B=\mu|\ell+R_qr|$. Each word spends two ticks on each axis, giving exactly equal total proper times when both speeds are subluminal. Another observable is $\left|v_B^2-v_A^2\right|=4\mu^2|\ell\cdot R_qr|$.
+
+`ARGUED` For a rational unit $q$ let $R_qr=(x,y,z)/d$ be in lowest common-denominator form. Its squared norm is three, so $x^2+y^2+z^2=3d^2$. If $d$ were even, reduction modulo four would force all three numerators to be even. Thus $d$ is odd and all three numerators are odd. Their sum is odd as well, precluding exact speed equality. If the least common denominator of $q$ is $H$, quaternion conjugation gives $d\mid H^2$, so the squared-speed gap is at least $4\mu^2/H^2$. For example $q=(-2-2i+k)/3$ has $\ell\cdot R_qr=-1/9$, attaining this bound.
+
+Rational preparations can still approach equal speeds arbitrarily closely. For positive integers $n$ write $Q+P\sqrt3=(2+\sqrt3)^n$, so $Q^2-3P^2=1$. Set
+
+$$
+H=Q^2+P^2,\qquad q=(Q^2-P^2+2PQk)/H .
+$$
+
+The integers $P,Q$ are coprime and of opposite parity, so the unit spinor has least common denominator $H$. Rotation about $k$ gives
+
+$$
+\ell\cdot R_qr=\frac{(3Q^2-P^2)(Q^2-3P^2)}{H^2}=\frac{2H+1}{H^2}.
+$$
+
+The squared-speed gap tends to zero as $n$ grows, with both tangents perpendicular and nonzero throughout the family. Endpoint and total clock equivalence hold exactly on every row. Equal local axial speeds are approached in the limit.
+
+<a id="measurement-arc-native-eighth-chord-prime-frequency"></a>
+
+**When every pair in a row starts from the same chosen spinor, which even moment of the four-tick chord first records that choice?** `MODEL` In the [endpoint-chord experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-four-tick-reunion-resolution-law), fix a unit spinor $q$ and run all 4096 ordered gate pairs. Let $R$ be the rotation matrix of $w\mapsto qwq^{-1}$ in the $i,j,k$ frame, let $D$ be the chord between the two word endpoints and take $\mathbb E$ over the gate pairs alone.
+
+`ARGUED` In the class where both relative factors are imaginary units, of weight $9/16$, the dot product $u$ takes the values $\pm R_{ij}$ with equal weights on the coordinate pairs and signs. Consequently $\mathbb E[u^2\mid\text{this class}]=1/3$, because the three columns of $R$ each have unit length, and all odd moments vanish. Together with the two constant-chord classes this gives, for every $q$,
+
+$$
+\begin{aligned}
+(\mathbb E D^2,\mathbb E D^4,\mathbb E D^6)&=(15/8,9/2,12),\\
+\mathbb E D^8&=33+\sum_{i,j=1}^3 R_{ij}^4 .
+\end{aligned}
+$$
+
+For example $q=(3+4k)/5$ gives $\mathbb E D^8=13949604/390625$, also obtained by direct summation over the integer-coded gates. For an axial preparation $q=\exp(k\theta/2)$ the formula becomes $2\mathbb E D^8-71=\cos(4\theta)$. Each reading uses endpoint chords alone. Setting a continuously varying starting angle across rows requires external calibration.
+
+For a fixed integer $m\ge2$ prescribe $\theta=\gamma\log m$ on row $\gamma$, counting $0<\gamma\le X$ with analytic multiplicity. The [book's frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [explicit formula of Appendix C.1](appendix-c.md) at $x=m^4$ yield
+
+$$
+\frac1X\sum_{0<\gamma\le X}(2\mathbb E_\gamma D^8-71)
+=-\frac{\Lambda(m)}{2\pi m^2}+O_m\!\left(\frac{\log^2 X}{X}\right).
+$$
+
+Using the 128 positive ordinates below height 284 in 128-bit ball arithmetic gives the height-normalized sums $-0.01192,-0.02951,-0.06245$ for $m=2,4,6$ respectively, rounded to five decimals. In the same four-tick experiment the second, fourth and sixth moments are constant for every choice of angle. The eighth moment carries the arithmetic readout.
+
+<a id="measurement-arc-two-labelled-native-chords-determine-zero-phase"></a>
+
+**Can two labeled gate-pair chords recover the direction of a zero phase lost in the unlabeled statistics?** `MODEL` In the [four-tick experiment with axial start $q=\exp(k\theta/2)$](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-eighth-chord-prime-frequency), compare $AABB$ and $ABBA$ in each setting. Use signs $(+++)$ on both sides of $A$. In the first setting take both sides of $B$ to be $(+-+)$. In the second use $(++-)$ on the left and $(+-+)$ on the right. Measure the two endpoint chords $D_1,D_2$ and keep the setting labels.
+
+`ARGUED` For one side with $a=(+++)$ and $b=(+-+)$, the relative rotor $(ab^2a)^{-1}a^2b^2$ is $-i$. Changing $b$ to $(++-)$ gives $-j$. Thus the first setting compares $-i,-i$ on its two sides, and the second compares $-j,-i$. Rotation about $k$ sends $i$ to $i\cos\theta+j\sin\theta$, giving
+
+$$
+(D_1^2,D_2^2)=(2-2\cos\theta,\,2-2\sin\theta).
+$$
+
+The two readings determine $\theta\bmod 2\pi$. For any two input angles the Euclidean separation of the reading vectors is exactly $4|\sin((\theta-\phi)/2)|$. A single fixed continuous real reading cannot identify every angle on the circle, since there is no continuous injection of a circle into the real line. When $\theta=\gamma\log m$, using the conjugate ordinate $-\gamma$ preserves the first component and reflects the second about $2$. The second resolves the orientation whenever $\sin\theta\ne0$.
+
+If the experiment still uses all 4096 pairs but discards their labels, the active branch records only the equally weighted signed entries $\pm R_{ij}$. It retains the unordered magnitudes $|\cos\theta|,|\sin\theta|$ together with fixed entries. Two axial angles have identical full unlabeled chord distributions precisely when $\phi=\pm\theta+n\pi/2$ modulo $2\pi$. Necessity follows by recovering $\cos4\theta$ from the eighth moment. Conversely, sign changes and the interchange of the two magnitudes leave the distribution invariant. This characterizes observational equivalence for the same native experiment with and without the address labels.
+
+<a id="measurement-arc-rational-seeds-preserve-prime-frequency"></a>
+
+**Does the four-tick prime-power limit survive if every prepared spinor must have rational coordinates?** `MODEL` Fix an integer $m\ge2$ in the [eighth chord-moment experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-eighth-chord-prime-frequency). On each row reduce $\gamma\log m$ to a principal angle $\theta\in[-\pi,\pi]$ and put $t=\tan(\theta/4)$. For integer precision $Q\ge1$ take a nearest integer $b$ to $Qt$, with either choice at a tie. Use the rational start
+
+$$
+q_{Q,b}=\frac{Q^2-b^2+2Qb\,k}{Q^2+b^2}.
+$$
+
+Its norm is exactly one, with a common denominator at most $2Q^2$. Every gate factor has rational coordinates, so all four tick endpoints and their squared chords are rational as well.
+
+`ARGUED` The prepared angle is $\widehat\theta=4\arctan(b/Q)$. Since the absolute derivative of $\arctan$ is at most one, $|\widehat\theta-\theta|\le2/Q$. The recorded $2\mathbb E D^8-71=\cos(4\widehat\theta)$ is within $8/Q$ of the target cosine on every row. If $N(X)$ counts the positive zero ordinates through height $X$ with multiplicity, the additional absolute error in the height-normalized sum is at most $8N(X)/(XQ)$ beyond the explicit-formula error. Take $Q=\lceil(\log X)^2\rceil$. Since $N(X)=O(X\log X)$ the fixed-frequency limit is again $-\Lambda(m)/(2\pi m^2)$. The [classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) identifies the zero terms, while the rational gate coordinates permit exact execution on each row.
+
+For $X=284,\ Q=32$, determine the unique rounding integer $b$ for each of the first 128 positive ordinates with 128-bit ball arithmetic, then evaluate $\cos(4\widehat\theta)$ with rational Chebyshev identities. The height-normalized sums for $m=2,4,6$ are respectively $-0.01122,-0.03115,-0.06458$, rounded to five decimal places. On these rows the absolute changes from the continuous preparations are below $0.00070,0.00165,0.00213$ respectively.
+
+<a id="measurement-arc-axial-rational-height-sharp-law"></a>
+
+**How much denominator does an observer need to approach equal speeds about a fixed coordinate axis?** `ARGUED` In the [right-trigram reversal experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-rational-equal-speed-approach), restrict the initial spinor to $q=(a+bk)/H$, a rational unit with least common denominator $H>0$. Then $a^2+b^2=H^2$. Normalize the difference of squared axial speeds as $E=|v_B^2-v_A^2|/(4\mu^2)$. Conjugation fixes the $k$ component and rotates the equatorial plane with cosine $(a^2-b^2)/H^2$. Hence
+
+$$
+E=\left|1+2\frac{a^2-b^2}{H^2}\right|=\frac{|4a^2-H^2|}{H^2}\ \ge\ \frac{2H-1}{H^2}.
+$$
+
+A primitive Pythagorean triple has odd hypotenuse $H$, including the cases with a zero leg. The even integer $2|a|$ therefore differs from $H$ by at least one. Below $H$ its square is at most $(H-1)^2$. Above $H$ its square is at least $(H+1)^2$. The smaller of the resulting gaps is $2H-1$.
+
+Equality occurs at infinitely many heights. Write $Q+P\sqrt3=(2+\sqrt3)^{2m+1}$ for $m\ge0$. The binomial expansion gives $Q\equiv2\pmod3$. Set $a=(Q-2)/3$, $b=P$ and $H=2a+1$. Substitution in $Q^2-3P^2=1$ gives $b^2=3a^2+4a+1$, so $a^2+b^2=H^2$. Since $\gcd(a,H)=1$, this is the least denominator. The first two nontrivial preparations are $(8+15k)/17$ and $(120+209k)/241$. Over all rational preparations on this fixed axis the lower limit of $HE$ as $H$ grows is exactly $2$. This resolution limit concerns the local speed reading. The two four-tick routes retain identical endpoints and total clock readings in each experiment.

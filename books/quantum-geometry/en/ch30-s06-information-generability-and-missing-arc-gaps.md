@@ -275,6 +275,16 @@ $$
 
 All these primes are $3$ modulo $4$, which rules out the twelve deficits. The numerator $(-6135,10000,10320)$ satisfies the same sphere equation and congruences and gives $W=46775=3D-100$. The cosine of the nearest-endpoint angle is thus $46775/46875$ in the off-axis direction, strictly below the south pole's $46821/46875$. The polar vertex comparison establishes that this angle is the global maximum.
 
+Write $F_\delta(L)=\delta(6\cdot5^L-\delta)$ and let $\ell_\delta$ denote the prime listed above for each deficit $\delta$. The valuations for $\delta=28,36,44,84,92$ are constantly $1,3,1,1,1$, respectively, at every depth. The other seven valuations are all $1$ at $L=6$. Define the set of depths preserving all twelve original valuations by
+
+$$
+S=\{L\in\mathbb Z_{\ge0}: v_{\ell_\delta}(F_\delta(L))=v_{\ell_\delta}(F_\delta(6))\ \text{for every }\delta\in\{4,12,\ldots,92\}\}.
+$$
+
+For the other seven deficits, $\ell_\delta\nmid6\delta$, so these equalities require $5^L\equiv5^6\pmod{\ell_\delta}$. The orders of $5$ modulo the primes $\ell=7,11,19,31,347,919$ are $6,5,9,3,346,459$, respectively, with least common multiple $B=794070$. Thus every depth in $S$ has the form $L=6+kB$ ($k\in\mathbb Z_{\ge0}$). Each order is multiplied by $\ell$ modulo $\ell^2$. Since $\ell\nmid B$, $5^B\equiv1+c_\ell\ell\pmod{\ell^2}$ with $\ell\nmid c_\ell$. Consequently $F_\delta(6+kB)/\ell_\delta$ modulo $\ell_\delta$ is affine in $k$ with nonzero slope. Each varying valuation exceeds $1$ in exactly one residue class of $k$ modulo its prime and equals $1$ in the remaining classes. For deficits $20$ and $76$ the excluded classes are $k\equiv5,3\pmod7$, respectively.
+
+Set $M=B\cdot7\cdot11\cdot19\cdot31\cdot347\cdot919$. By the Chinese remainder theorem, $S$ consists of exactly $5\cdot10\cdot18\cdot30\cdot346\cdot918$ residue classes modulo $M$ (including $L\equiv6\pmod M$). Its natural density among all positive integer depths is $10800/14462754229$. All twelve valuations on $S$ are odd, excluding all twelve deficits. Thus the set of depths at which every single-seed endpoint satisfies $\delta\ge100$ has lower natural density at least this value. Along $S$, the fixed cap centered at $(-1,2,2)/3$ gives $\rho_L\ge2\arcsin\sqrt{50/(3D)}$, hence $\limsup_{L\to\infty}\sqrt{5^L}\,\rho_L\ge\sqrt{200/3}>2\sqrt{13}$, the largest asymptotic constant among the four residue-class bounds below.
+
 When $L\equiv1\pmod4$, use the rational cap center $t_0=R_r(\mathbf e_1)=(1,2,-2)/3$ with $r=1+i+j$. Pad each sequence to length $L$ by first applying axial turns that fix the seed. Its integer quaternion product $q$ then has squared norm $D$ and $q\equiv1\pmod2$. Write $\bar r q=s_0+s_1i+s_2j+s_3k$, of squared norm $3D$ and with coordinates of parity odd, odd, odd, even. Since $L$ is odd, $3D\equiv7\pmod8$, so $s_2^2+s_3^2\equiv5\pmod8$. The identity $t_0\cdot R_q(\mathbf e_1)=\mathbf e_1\cdot R_{\bar r q}(\mathbf e_1)$ gives a dot-product deficit of $2(s_2^2+s_3^2)/(3D)$, at least $10/(3D)$.
 
 These open caps contain no endpoints and give the single-seed covering bound for every $L\ge1$.
@@ -292,7 +302,62 @@ Continuing the same alphabet beyond the displayed depths, the six-pole bound is 
 
 To exclude the smaller candidates $2$ and $10$, take the numerator's dot products with $(-12,-3,4)$ and $(4,-12,3)$, which are orthogonal to each other and to $(3,4,12)$. Their squares sum to $h_t(26D-h_t)$. At $D=625$ this integer has odd valuation at $3$ when $h_t=2$ and at $7$ when $h_t=10$. A sum of two integer squares has even valuation at either prime if divisible by it.
 
-**Asymptotic question (OPEN).** Continuing the same rules to arbitrary depth, both models cover the sphere to within any prescribed positive angle. The $p=5$ turns about two coordinate axes have $2\cos\theta=-6/5$, so each angle is an irrational fraction of a full turn. The closure includes both full rotation circles, which generate $\mathrm{SO}(3)$. The endpoint union is therefore dense, and compactness of the sphere gives $\rho_L\to0$. The finite certificate gives the global radii and farthest directions through $L=6$. An all-depth formula for the single-seed covering radius and its maximizing directions remains open here, as do the sharp asymptotic decay rates in both models.
+**A covering bound for every budget** (manual derivation). Start from any single seed and use words of length at most $L$ in the six $p=5$ letters. For each integer $L\ge0$, the covering radius of the resulting endpoints satisfies
+
+$$
+\rho_L\le 4\arctan\sqrt{\frac{2}{5^{L/2}+5^{-L/2}}}
+=O(5^{-L/4}).
+$$
+
+The single-seed radius attains the bound at $L=0$ and lies strictly below it for positive budgets. The six-pole set contains every endpoint reached from $\mathbf e_1$, so its covering radius is at most the single-seed radius.
+
+On $L^2(S^2)$ with normalized area measure, define $(Uf)(x)=\sum_g f(g^{-1}x)$, summing over the six rotations. The rotations come in inverse pairs, so $U$ is self-adjoint, and $U1=6$. The LPS spectral estimate gives operator norm at most $2\sqrt5$ on the mean-zero subspace. The frozen trace table and positivity margin cited above concern finite arithmetic data. [A. Lubotzky, R. Phillips, and P. Sarnak, *Hecke Operators and Distributing Points on $S^2$. II* (1987), equations (1.1)–(1.2) and §2, Theorem 2.1](https://doi.org/10.1002/cpa.3160400402)
+
+Using the Chebyshev polynomial $T_L$ of the first kind, define
+
+$$
+P=\frac{T_L(U/(2\sqrt5))}{T_L(3/\sqrt5)},\qquad
+\varepsilon_L=\frac{1}{T_L(3/\sqrt5)}
+=\frac{2}{5^{L/2}+5^{-L/2}}.
+$$
+
+The formula for the denominator follows from $T_L((z+z^{-1})/2)=(z^L+z^{-L})/2$ with $z=\sqrt5$. Then $P1=1$, and $P$ has norm at most $\varepsilon_L$ on the mean-zero subspace because $|T_L|\le1$ on $[-1,1]$. This is the smallest uniform bound that the spectral interval alone guarantees. If another real polynomial of degree at most $L$, also equal to $1$ at $3/\sqrt5$, had a smaller uniform norm on $[-1,1]$, their difference would have at least $L$ zeros between the $L+1$ alternating extrema of $T_L$ and one more at $3/\sqrt5$. At $L=0$ the normalization forces the constant $1$.
+
+The endpoint set is finite, so $\rho_L>0$ and a farthest direction exists. Take open caps $A,B$ of radius $\rho_L/2$ centered at the seed and at a farthest direction. For every word $g$ of length at most $L$, the caps $gA$ and $B$ are disjoint. Otherwise their centers would be strictly closer than $\rho_L$. The operator $P$ is a linear combination of the operators for these words because $U^j$ uses words of length $j$ and $U^0$ is the identity. Whatever the signs of the coefficients, $\langle P1_A,1_B\rangle=0$. Each cap has normalized area $a=\sin^2(\rho_L/4)$. Subtracting the means of the indicators and applying Cauchy–Schwarz gives
+
+$$
+a^2=|\langle P(1_A-a),1_B-a\rangle|
+\le \varepsilon_L a(1-a).
+$$
+
+Thus $\tan^2(\rho_L/4)=a/(1-a)\le\varepsilon_L$, giving the stated bound. At zero budget the antipode is at distance $\pi$ and $\varepsilon_0=1$. At positive budgets the bound is below $\pi$. If the radius attained the bound, equality in Cauchy–Schwarz and the centered inner product $-a^2$ would give $P(1_A-a)=-\varepsilon_L(1_B-a)$ almost everywhere. The caps have radii below $\pi/2$. Since each $gA$ has a different center from $B$, their boundaries meet in at most two points. Choose a point on the boundary of $B$ outside every boundary of $gA$. The left side is constant near that point, while the right side takes different values on the two sides of the circle.
+
+The bound is asymptotic to $4\sqrt2\,5^{-L/4}$ radians. At $L=5$ it is about $42.84^\circ$, guaranteeing an improvement on the pure Clifford cage radius of $54.74^\circ$. The finite certificate shows that FILL already improves on that radius at $L=2$.
+
+**A fixed seed and a uniform target** (manual derivation). Fix a seed $x$. Let $C_L(x)$ be the endpoints reached in at most $L$ turns of the six $p=5$ rotors and let $\Delta_L(x,y)$ be the least angular distance from the target $y$ to this set. Write $\mu$ for normalized sphere area, $H_L(r)=\{y:\Delta_L(x,y)<r\}$, and $A=B(x,r)$ for the open cap of radius $0<r<\pi$ and area $m=\sin^2(r/2)$. Put $F=P1_A$. Each rotation word $g$ contributes a term with $1_A(g^{-1}y)=1_{gA}(y)$, so $F$ vanishes off $H_L(r)$. The coefficients can have either sign and caps can coincide. The mean of $F$ is $m$ and $\|F-m\|_2^2\le\varepsilon_L^2m(1-m)$. Apply Cauchy–Schwarz to $m=\int F\,d\mu$ over $H_L(r)$ and use $\|F\|_2^2=m^2+\|F-m\|_2^2$ for the lower bound. For the upper bound, sum the cap areas over at most $(3\cdot5^L-1)/2$ endpoints, the number of reduced words of length at most $L$.
+
+$$
+\frac{m}{m+\varepsilon_L^2(1-m)}
+\le \mu(H_L(r))
+\le \frac{3\cdot5^L-1}{2}\,m .
+$$
+
+On the missed set $F-m=-m$, so $\mu(S^2\setminus H_L(r))\le\varepsilon_L^2(1-m)/m$. For example, at the filling card's $L=3$ and angular tolerance $r=30^\circ$, the missed area is at most $125(7+4\sqrt3)/3969<44\%$. For any $\eta>0$, put $w_L=\sqrt{L(\log L)^{1+\eta}}$ for $L\ge2$. Since $m\sim r^2/4$, both the missed area at radius $5^{-L/2}w_L$ and the hit area at radius $5^{-L/2}/w_L$ are $O(w_L^{-2})$. By the Borel–Cantelli lemma, almost every target eventually lies between these distance thresholds. The exactly reachable targets form a countable set, so $-\log\Delta_L(x,y)/(L\log5)$ tends to $1/2$ for almost every $y$.
+
+**The critical scale and Hausdorff dimension** (manual derivation). For $\tau,c>0$, let $E_{\tau,c}(x)=\limsup_{L\to\infty}H_L(c5^{-\tau L})$, the targets hit at infinitely many budgets. Write $q_L=5^{-L/2}$ and $A_c=E_{1/2,c}(x)$. Once $cq_L<\pi$, we have $m\ge(cq_L/\pi)^2$ and $\varepsilon_L\le2q_L$, so the hit area at each level is at least $c^2/(c^2+4\pi^2)$. The same bound holds for each tail union and hence for their decreasing intersection $A_c$.
+
+To compare $0<a<b$, fix $N$ and let $F_N$ be the complement of the union of the smaller caps $B(z,aq_L)$ for $L\ge N$ and $z\in C_L(x)$. If $y\in A_b\cap F_N$, there are infinitely many levels with a center $z$ at distance less than $bq_L$ from $y$. The cap $B(z,aq_L)$ lies inside $B(y,(a+b)q_L)$ and is disjoint from $F_N$. The ratio of their areas tends to $(a/(a+b))^2>0$, so $y$ fails to be a density point of $F_N$. The Lebesgue density theorem on the sphere gives $\mu(A_b\cap F_N)=0$. Taking the union over $N$ gives $\mu(A_b\setminus A_a)=0$.
+
+A word $g$ of length $k$ satisfies $gC_L(x)\subset C_{L+k}(x)$, so $gA_c\subset A_{c5^{k/2}}$. The equality of these sets up to null sets for different prefactors and preservation of area give invariance of $1_{A_c}$ in $L^2(S^2)$ under every rotor word. The six rotors generate a dense subgroup as above. Strong continuity of rotations on $L^2$ extends invariance to $\mathrm{SO}(3)$, and averaging over normalized Haar measure sends a sphere function to its area mean. Thus $1_{A_c}$ is constant almost everywhere, and its positive mean gives $\mu(A_c)=1$. Intersecting $A_{1/n}$ over all positive integers $n$ gives $\liminf_{L\to\infty}5^{L/2}\Delta_L(x,y)=0$ for almost every $y$. The target $t=(3,4,12)/13$ above is an exception from $\mathbf e_1$, since its cosine deficit gives $5^{L/2}\Delta_L(\mathbf e_1,t)\ge2/\sqrt{13}$.
+
+Thus $E_{\tau,c}(x)$ has full area for $\tau\le1/2$. For $\tau>1/2$, cover the tail union by at most $(3/2)5^L$ caps at each level. The sum of the $s$-th powers of their diameters converges for $s>1/\tau$, so the dimension is at most $1/\tau$ and the area is zero. For the lower bound, set $s=1/\tau$ and take closed caps of radius $(c/2)5^{-\tau L}$ about the same centers. Listing the finitely many caps at each level in order makes their radii tend to zero and preserves the limsup over levels, even when centers recur. The sphere is compact, its area is proportional to two-dimensional Hausdorff measure, and small balls have area comparable to their radius squared. In the mass transference principle, take $g(r)=r^2$ and $f(r)=r^s$, with monotone ratio $r^{s-2}$. The enlarged caps have radii $(c/2)^{s/2}5^{-L/2}$ and their limsup has full area in every ball. The principle gives infinite $s$-dimensional Hausdorff measure in every nonempty open ball for the limsup of the original closed caps. This limsup lies in $E_{\tau,c}(x)$ by the strict radius inequality. [Beresnevich and Velani, Annals of Mathematics 164 (2006), 971–992, §6.1, Theorem 3](https://arxiv.org/pdf/math/0412141v3#page=21)
+
+$$
+\dim_{\mathrm H} E_{\tau,c}(x)=\min\{2,1/\tau\}
+\qquad (\tau,c>0).
+$$
+
+**Worst-direction asymptotic question (OPEN).** The single-seed covering radius is $\max_y\Delta_L(x,y)$. The distances to the displayed target above give lower bounds of order $5^{-L/2}$ for both covering radii. An all-depth formula for the single-seed radius and its farthest directions remains open here, as do the sharp decay exponents for both sets.
 :::
 
 The dashed ink arc reaches $t=(3,4,12)/13$ in one turn of the squared-norm-$13$ rotor above. With free Clifford rotations, can that one gate reach every point of least denominator $13$? First consider what the full alphabet for a given prime can reach.

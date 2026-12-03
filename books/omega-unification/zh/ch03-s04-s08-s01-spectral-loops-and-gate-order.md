@@ -504,7 +504,7 @@ $$
 
 `ARGUED` 以 $Y_3X_3Y_2X_2Y_1X_1$ 排列六个量子位，$Y_i$ 为输出，$X_i$ 为输入。令 $\Delta$ 是两种制备的平均**未归一化** Choi 算子之差，轴点积之积为正的制备列在前。判决器的两个正算子 $E,F$ 满足 $E+F=I_{Y_3}\otimes S_2$、$\operatorname{Tr}_{X_3}S_2=I_{Y_2}\otimes S_1$、$\operatorname{Tr}_{X_2}S_1=I_{Y_1}\otimes S_0$ 和 $\operatorname{Tr}S_0=1$。每个这样的判决器均可实现，成功率为 $(1+\operatorname{Tr}E\Delta)/2$。取 $U\succeq0,\ U\succeq\Delta$、$\operatorname{Tr}_{Y_3}U\preceq I_{X_3}\otimes V$、$\operatorname{Tr}_{Y_2}V\preceq I_{X_2}\otimes W$ 和 $\operatorname{Tr}_{Y_1}W\preceq uI_{X_1}$，沿三个约束依次取迹即得成功率上界 $(1+u)/2$。[判决器的实现与归一化，定理 12](https://arxiv.org/abs/0904.4483)
 
-在书库中运行 `python3 books/omega-unification/replay/three-axis-comb-certificate.py` 即可复算。程序用六个轴指标 $(a,a,b,b,c,c)$ 的十五种配对构造 $\Delta$。若三对都连接不同轴，配对张量与两种制备的轴矩之差收缩得 $2/27$，其余为零。Haar 平均给出偶阶各向同性张量，位于这些配对张量的线性张成空间，故各收缩值决定该张量。每个门在两个转向平均后贡献半转权重 $3/4$，三门因子为 $27/64$。程序以整数消元核查有理判决算子及对偶约束余量的正定性。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
+在书库中运行 `python3 books/omega-unification/replay/three-axis-comb-certificate.py` 即可复算。程序用六个轴指标 $(a,a,b,b,c,c)$ 的十五种配对构造 $\Delta$。若三对都连接不同轴，配对张量与两种制备的轴矩之差收缩得 $2/27$，其余为零。Haar 平均给出偶阶各向同性张量，位于这些配对张量的线性张成空间，故各收缩值决定该张量。对两个转向取平均后，每个门的单位四元数虚部扇区权重为 $3/4$，故三门因子为 $27/64$。程序以整数消元核查有理判决算子及对偶约束余量的正定性。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
 
 <a id="mirror-serial-bell-prime-aliases"></a>
 
@@ -554,7 +554,7 @@ $$
 $$
 两路交换读数已经给出各 $r_{ij}$。其余四种分组的概率随之确定：只共享 $ij$ 的概率是 $r_{ij}-a$，全分开是 $1-R+2a$。当 $a>0$ 时，原有循环读数 $B$ 给出 $b_0=((27B-3+2R)/a-3)/27$。当 $a=0$ 时，各组最多容纳两条路径；即使反复调用同一轮的固定门，两个内在三轴制备的完整通道分布仍相同。
 
-四次是任意分组律下识别这些总体参数的最小单轮调用上限。前述重合制备的 $r_{ij}$ 都是 $1/2$，原生与锐角两组的 $K$ 却分别为 $5/81$ 和 $17/405$。若每轮至多调用三次，访问全部标签的记录每路恰用一次，已由联合 Choi 态重合覆盖。只访问两个或一个标签时，抽到的通道本身就有相同的联合分布，重复调用也保持相同。对依赖早期结果的选择可按整条标签次序分别计算未归一化记录概率。四次方案识别的是总体参数；单轮的带符号交换读数仍有抽样波动。
+对任意分组律，识别全部五个分组概率所需的最小最坏情形单轮调用上限是四次。三路同组概率 $a>0$ 时，这些读数连同循环读数还确定内在三元积 $b_0$。在 $a=0$ 这一层，任意调用次数下两个 $b_0$ 的完整数据分布相同。前述重合制备的 $r_{ij}$ 都是 $1/2$，原生与锐角两组的 $K$ 却分别为 $5/81$ 和 $17/405$。若每轮至多调用三次，访问全部标签的记录每路恰用一次，已由联合 Choi 态重合覆盖。只访问两个或一个标签时，抽到的通道本身就有相同的联合分布，重复调用也保持相同。对依赖早期结果的选择可按整条标签次序分别计算未归一化记录概率。四次调用方案从多轮读数中识别五个分组概率。单轮的带符号交换读数有抽样波动。
 
 <a id="mirror-three-axis-rare-frame-sample-cost"></a>
 
@@ -711,7 +711,7 @@ $$
 
 <a id="mirror-inverse-leg-calibrates-order"></a>
 
-### 两条轴都藏起来，怎样标定交换次序的差异？
+## 两条轴都藏起来，怎样标定交换次序的差异？
 
 `MODEL` 给两段固定旋子 $A,B$ 各标上已知的空间转角 $t_1,t_2\in[0,\pi]$。观察者看不到轴 $n,m$，但能重复实现 $AB$ 和把第二段反走的 $AB^{-1}$。记 $p_+,p_-$ 为这两个操作作用于最大纠缠比特对的一半后，投回原 Bell 态的概率。每种操作都须在各次试验中保持同一对轴。两项读数能标定正走时两种拼接次序的有符号重叠
 
@@ -854,104 +854,3 @@ p_j=\frac{1+2\operatorname{Re}(A\overline{v_j})}{3},
 $$
 
 这里的“最佳”指在所有实零和扰动上，使最小的振幅响应 $|\Delta A|/\|\Delta p\|_2$ 尽可能大。为看清它的上界，将三个相位列向量减去它们的平均值 $\bar v$。所得实线性映射在零和平面的两个奇异值平方之和为 $\sum_j|v_j-\bar v|^2=3-|\sum_jv_j|^2/3\le3$。较小者的平方至多是 $3/2$。等边设置在两个方向上都达到 $3/2$，给出上式。要取等，三个单位相位之和必须为零，即须构成等边三角形，所以全部最佳设置满足 $\theta/5\equiv\pm2\pi/3\pmod{2\pi}$。此误差尺度针对标定后的复振幅。若两项分量由有限计数估计，还需按各自读数的方差传播统计误差。
-
-## 复相位的可见度与素数取样 {#spectral-four-tick-measurements}
-
-<a id="spectral-complement-recovers-missing-phase-bin"></a>
-
-**丢失一条路线的记录，何时还能恢复它的全部终点相位？** `MODEL` [§30.6 的缺弧问题](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md)在[有限格的共端点实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-finite-grid-three-turn-reconstruction)里有一个可直接检验的版本。把每个允许的第一轴时间集 $S$ 与补集 $S^c=[0,T]\setminus S$ 配成一对。两条路线的转向时刻相同，两轴交换角色，仍各用半拍。记单位圆上的仪表读数为 $z_S=e^{ib}\exp(i\lambda\int_0^T(2\mathbf1_S-1)d(t)\,dt)$，其中每次重复使用同一历史 $d$，$b$ 是共同而未知的相位零点，$\lambda$ 含相位方向约定和速度因子。
-
-`ARGUED` 补集使被积函数逐点反号，故每对路线都满足 $z_Sz_{S^c}=e^{2ib}$。只要有另一对完整记录 $z_P,z_{P^c}$，以及丢失路线的伙伴 $z_{S^c}$，就有
-
-$$
-z_S=z_Pz_{P^c}\,\overline{z_{S^c}} .
-$$
-
-即使相位绕过完整一周，该式也直接在单位圆上恢复缺项。若各保留记录的圆周角误差均不超过 $\eta$，圆周距离的三角不等式给出恢复相位误差至多 $3\eta$。将有限格设计中的每个设置和补设置都测一遍，只要每对至少保留一个记录、至少一对保留两个，便可恢复所有原设置。64 格设计由 64 个原设置出发，配对后至多 126 个不同设置，因为首、末两个滑动半窗本来已互补。此处的冗余恢复发生在同一历史、相同标定的一组观测中。如果删去一段运动弧改变了实际演化，上述乘积恒等式要对新的演化重新检验。
-
-<a id="spectral-complementary-visibility-prime-frequency"></a>
-
-**对互补路线平均后，单条路线相位的符号消失，怎样还能读出素数幂？** `MODEL` 在[用经典 RH 零点设定路线输入的实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-prime-square-one-two-turn-holonomy)中，固定整数 $m\ge2$，令 $\theta=2\gamma\log m$。第一轴时间集取 $S=[0,T/4]\cup[T/2,3T/4]$ 或其补集，两路线等权。输入 $d(t)=\epsilon\sin(4\pi t/T+\theta+\phi)$ 时，积分给出相对于圆球输运的相位 $\pm A\cos(\theta+\phi)$，其中 $A=\sqrt2s\epsilon T/\pi$。用同一参照读取归一化相干和的实部 $V_\phi=\cos(A\cos(\theta+\phi))$。为每个正零点各制备 $\phi=0,\pi/2$ 两次。
-
-`ARGUED` 令 $Q_\gamma(A)=2(V_{\pi/2}-V_0)/A^2$。由余弦在零点的二阶展开及余项界 $|x|^4/24$，两项合计给出
-
-$$
-|Q_\gamma(A)-\cos(4\gamma\log m)|\le (A^2/12)(\sin^4\theta+\cos^4\theta)\le A^2/12 .
-$$
-
-记 $N(X)$ 为按解析重数计入的 $0<\gamma\le X$ 总数。[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)使每个零点贡献的实部与临界线上的余弦对应。在[附录 C.1 的显式公式](appendix-c.md)中固定 $x=m^4$，有 $\Lambda(m^4)=\Lambda(m)$、$\sqrt{x}=m^2$。因此
-
-$$
-\frac1X\sum_{0<\gamma\le X}Q_\gamma(A)=-\frac{\Lambda(m)}{2\pi m^2}
-+O_m\!\left(\frac{\log^2 X}{X}\right)+E_X,\qquad |E_X|\le\frac{N(X)A^2}{12X}.
-$$
-
-因 $N(X)=O(X\log X)$，取 $A=1/\log X$ 就可用每次有限而非零的增益得到上述固定 $m$ 的极限。素数幂的极限严格为负，含至少两个不同素因子的整数极限为零。若仪表每次读取 $V_\phi$ 的绝对误差至多 $\eta$，单行 $Q_\gamma$ 的附加误差至多 $4\eta/A^2$，因此缩小增益需要相应的读出精度。
-
-将高度取为 284、$A=1/4$，以 128 位球算术求首 129 个正零点，验证第 128 和 129 个纵标夹住 284。对前 128 个纵标逐一代入 $Q_\gamma$、求和除以 284，在 $m=2,4,6$ 时分别得到 $-0.01186,-0.02936,-0.06213$（保留五位小数）。这一高度上，含素因子 2 与 3 的 $m=6$ 给出的绝对读数最大，提供了有限高度幅值排序与素数幂极限判据分离的实例。
-
-<a id="spectral-four-route-fourth-order-prime-harmonic"></a>
-
-**只改变允许路线的权重，能否把首次出现的角向素数幂信号从二阶移到四阶？** `MODEL` 在[互补弧的相干和](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-complementary-visibility-prime-frequency)中，设 $H=T/2$、$\omega=2\pi/H$、$\lambda=s/\sqrt2$。用第一轴时间集 $S(a,c)=[0,a]\cup[a+c,H+c]$ 走三次直角转向。对输入 $d(t)=\epsilon\sin(\omega t+\theta)$，相对于标准圆球输运的联络积分为 $(2\lambda\epsilon/\omega)\operatorname{Re}(e^{i\theta} Z)$，其中 $Z=(1-e^{i\omega a})(1-e^{i\omega c})$。取 $(a,c)/H=(1/4,3/4)$ 或 $(1/4,1/4)$，所得 $Z$ 分别等于 $2$ 和 $-2i$。再加上这两条路线的补路线，四条等权。所有转向都在八分之一拍的整数倍。
-
-`ARGUED` 以 $B=4\lambda\epsilon/\omega$ 记增益，四条路线的归一化相干和为
-
-$$
-V(\theta)=\tfrac12[\cos(B\cos\theta)+\cos(B\sin\theta)] .
-$$
-
-其二阶项 $-B^2/4$ 与 $\theta$ 无关，四阶项为 $B^4(3+\cos4\theta)/192$。把输入角再转过 $\pi/4$ 并取差，就有
-
-$$
-\left|\frac{96[V(\theta)-V(\theta+\pi/4)]}{B^4}-\cos4\theta\right|\le\frac{2B^2}{15}.
-$$
-
-这里对每个余弦用六阶余项界 $|x|^6/720$，再用 $\cos^6\theta+\sin^6\theta\le1$。每个归一化相干和的读数若有误差 $\eta$，所得差分的附加误差至多 $192\eta/B^4$。
-
-令 $\theta=2\gamma\log m$，其中 $m\ge2$ 是固定整数，按解析重数取 $0<\gamma\le X$。在[书中核验的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，[附录 C.1 的显式公式](appendix-c.md)在 $x=m^8$ 给出 $\cos4\theta$ 之和除以 $X$ 的极限 $-\Lambda(m)/(2\pi m^4)$。四路线差分的归一化总误差至多 $2N(X)B^2/(15X)$，取 $B=1/\log X$ 时也趋于零。以 $B=1/4$、高度 284、首 128 个正零点作 128 位球算术验证，$m=2,4,6$ 的四路线差分和各除以 284 后分别为 $-0.02942,-0.05601,-0.00105$（五位小数）。同样的端点预算允许不同的角向谐波成为首个可见项，这里由四条路径的制备对称性决定。
-
-<a id="spectral-phase-grid-sharp-minimax-error"></a>
-
-**每格均值相对参考格的最坏误差能否精确算出？** `MODEL` 沿用[有限格终点相位仪](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-finite-grid-three-turn-reconstruction)，设 $g=\sqrt2s\Delta>0$，每个报告与真实相位的圆周角误差至多 $\eta$，所有设置共享一个未知零点。目标是在 $|D_i|<1$ 下同时估计所有实数差 $D_i-D_r$，误差取最大逐格绝对值。以 $W=\{0,\ldots,N-1\}$、$r=N-1$ 为起点，定义 $Q_j=(W\setminus\{r\})\cup\{j\}$（$N\le j<2N$）及 $P_i=(W\setminus\{i\})\cup\{N\}$（$0\le i<r$）。连同 $W$ 共 $2N$ 个设置。每条路线至多三次转向。$Q_j$ 与 $W$ 的角差测 $g(D_j-D_r)$，$Q_N$ 与 $P_i$ 的角差测 $g(D_i-D_r)$，因此每个输出只需一次相减。
-
-`ARGUED` 用 $\|u\|_{2\pi}$ 表示到 $2\pi\mathbb Z$ 的距离。最坏情形下所能保证的最小误差正好是
-
-$$
-E_*=\tfrac12\sup\{0\le z<4:\ \|gz\|_{2\pi}\le4\eta\}.
-$$
-
-一对角读数的差误差至多 $2\eta$。对某一格，所有与报告相容的真实差在 $(-2,2)$ 内，任意两个的距离 $z$ 必满足上式的约束。取该可行集上下确界的中点便达到上界。
-
-要证下界，固定 $i\ne r$。对任何满足条件的 $z$，取两种格均值向量 $D^\pm=\pm(z/4)(2e_i-\mathbf1)$。它们第 $i$ 格相对第 $r$ 格的目标相差 $z$。这些绝对值严格小于一的均值可用格内常值平台与足够短的光滑过渡实现。对于任一平衡路线，两种相位在相同零点下的差为 $\pm gz/2$。令 $n$ 为最近于 $gz/(2\pi)$ 的整数，再把两制备的公共零点相差设为 $n\pi$。每条路线的两相位圆周距离均至多 $2\eta$，同一个中点报告可同时与二者相容。因此即使用到所有平衡路线，最坏误差也至少为 $z/2$。当 $2g+2\eta<\pi$ 且 $\eta\le g$ 时，公式化为 $E_*=2\eta/g$。当 $g=\pi/2$ 时，任意 $\eta>0$ 都给出 $E_*=2$。
-
-<a id="spectral-native-reunion-sign-tag-visibility"></a>
-
-**两条原生弧都保持相干，为什么合并记录后仍可能看不见条纹？** `MODEL` 在[四拍霍普夫重逢](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-four-native-ticks-horizontal-hopf-phase)中令 $C=P_2^{-1}P_1=-k$。每次制备先确定一个球面起点 $q_0=\sigma C$，其中 $\sigma=\pm1$。在同一次制备里，把两条路线等幅相干合束，以已标定的公共相位 $u$ 扫描一个输出端。选取纤维正向 $\exp(q_0 v)$，并在两种制备间校准扫描的零点和正向。两条路线取相同的动力学相位。不同起点对应分别完成的实验，探测概率在读出后合并。
-
-`ARGUED` 两门字各走两次 $A$ 和两次 $B$，所以沿原始提升的联络积分相等，对两个起点都成立。由于 $C=\exp(q_0\sigma\pi/2)$，第 $\sigma$ 种制备的相对水平相位为 $\sigma\pi/2$。等幅合束后的概率是
-
-$$
-p_+(u\mid\sigma)=\frac{1+\cos(u+\sigma\pi/2)}{2}
-=\frac{1-\sigma\sin u}{2}.
-$$
-
-令每个相位设置下两种起点均等频。合并这些记录时，每个 $u$ 的概率都为 $1/2$。若在发射前记录一个标签 $b=\pm1$，以概率 $e$ 对真实符号作独立的对称翻转，且给定真实符号后该翻转与端口结果、所选路线和相位设置均独立，则 $\mathbb E[\sigma\mid b]=(1-2e)b$。按标签分组的条纹为 $p_+(u\mid b)=[1-(1-2e)b\sin u]/2$，可见度为 $|1-2e|$。在 $u=\pi/2$，干涉仪把两种制备分别送入不同输出端，理想标签如实记录各自的起点。作为对照，同一起点内的两路若已完全退相干，两个标签子集在每个 $u$ 均给出 $1/2$。这里标签记录的是共同起点的极性，读取它不曾标记一次转向与两次转向两条路中的哪一条。
-
-<a id="spectral-four-tick-single-shot-prime-tag"></a>
-
-**每个零点只读一次四拍合束器，随机的探测结果还能保留素数幂极限吗？** `MODEL` 用[四拍重逢的起点极性标签](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-reunion-sign-tag-visibility)。对每个正零点纵标 $\gamma$（按解析重数）做一次独立制备，等概率选择真实起点符号 $\sigma=\pm1$，记其可能误读的标签为 $b$。标记以固定概率 $e$ 对称翻转，给定 $\sigma$ 后独立于端口。取固定整数 $m\ge2$，把扫描相位设为 $u_\gamma=\pi/2+2\gamma\log m$。在 $+$ 端口记 $Y=-1$，在另一个端口记 $Y=1$。仪表每次只记录 $bY$ 这个符号。
-
-`ARGUED` 由 $p_+(u\mid\sigma)=(1-\sigma\sin u)/2$ 与 $\mathbb E[b\mid\sigma]=(1-2e)\sigma$，得到 $\mathbb E[bY]=(1-2e)\cos(2\gamma\log m)$。对整数高度 $X$，令 $L_X=X^{-1}\sum_{0<\gamma\le X}b_\gamma Y_\gamma$。利用[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)和[附录 C.1 的显式公式](appendix-c.md)，取 $x=m^2$，可知
-
-$$
-\lim_{X\to\infty}\mathbb E L_X=-(1-2e)\frac{\Lambda(m)}{2\pi m}.
-$$
-
-若 $N(X)$ 为参与的行数，由各行独立且每行取值为 $\pm1$，Hoeffding 不等式直接给出
-
-$$
-\mathbb P\{|L_X-\mathbb E L_X|\ge\delta\}
-\le 2\exp\!\left(-\frac{\delta^2 X^2}{2N(X)}\right).
-$$
-
-当 $N(X)>0$ 且 $X$ 趋于无穷时，$N(X)=O(X\log X)$。对任何固定 $\delta>0$，右端沿正整数高度可求和。先取 $\delta=1/j$，再用 Borel–Cantelli 引理，即得实际单次读数的 $L_X$ 几乎必然收敛到同一极限。$e=1/2$ 时该极限对所有 $m$ 都为零。这里零点用于设置参照相位，四拍卦门负责产生可由标签定向的四分之一圈相差，统计结论依赖逐行独立制备。

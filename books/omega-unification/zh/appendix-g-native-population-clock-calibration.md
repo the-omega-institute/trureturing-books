@@ -2,6 +2,8 @@
 
 考虑[完整原生轨道的原始钟历史](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification)。每条路径保持一个谱标记。以下实验使用独立制备路径的时长联合律，辨认共同增益及合法门址的相对权重。
 
+若同一完整 Poisson 制备的宽度和中心也未知，[总体律的等价分类](#ou-population-unknown-preparation)仍能确定增益、宽度、中心的平方及相对权重。中心反号和共同权重尺度不可见；在预声明紧盒内，有限但尚未求值的前缀长度足够。先证明已知制备的显式长度结论，再处理未知制备，保留两者不同的前提。
+
 ## 从钟历史辨认持续标记 {#ou-population-mark-clock-histories}
 
 **有限合法记录永不确定标记。** 每个有限支持标记下，每条原合法边的概率严格正。因此任一有限合法记录在每个支持标记下都有正似然，后验 $\pi_n(\lambda)>0$。至少两个支持标记时，这否定“每条有限精确射线／原始钟记录唯一确定其持久纵坐标”这一断言。即使观察者按已经读到的历史选择停止，只要停在有限前缀，同一前缀在其他标记下也有正概率且触发相同停止决定。给定初始射线的可数个有限停止前缀遂不能给出零错误的标记证书。这个结论允许单步条件分布彼此不同；分布可辨识不等于有限随机实现已辨认。
@@ -157,6 +159,69 @@ $$
 
 返回[标定结论与观测条件](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration)。
 
+## 同一 Poisson 制备未知时的总体等价 {#ou-population-unknown-preparation}
+
+`MODEL` 保留上一节的完整非例外轨道、全部实际时长与重数、严格有符号守卫、正有限权重、固定原始单位及普通指令历元的独立制备。每条路径仍只抽一次标记。现在共同但未知的参数是 $\kappa>0$、$a>0$、$u\in\mathbb R$ 及被取到的权重；$u$ 表示原制备中心 $u_0$，不表示门重叠。没有改变全谱制备族。置
+
+$$
+A=a^2>0,\quad V=u^2\ge0,\quad s=A+V,\quad c=A-V,\quad
+R_{A,V}(y)=\frac{y+s}{y^2+2cy+s^2},\qquad
+\mathcal S(A,V)=\sum_\lambda m_\lambda R_{A,V}(\lambda^2).
+$$
+
+将原正负纵坐标两项通分，恰得 $Z_a(u)=2a\mathcal S(A,V)$，因而
+
+$$
+p_{A,V}(\lambda)=\frac{m_\lambda R_{A,V}(\lambda^2)}{\mathcal S(A,V)},\qquad
+M_h=\sum_\lambda p_{A,V}(\lambda)x(\lambda)^h\quad(h\ge1).
+$$
+
+$x(\lambda)$ 仍是上一节的最短时长条件概率；$M_h$ 是前 $h$ 次完成全为 $t_1$ 的原事件概率。特别地，改变未知参数不改变实际零点集合、重数或单位。
+
+**精确分类（`ARGUED` 书面推导）。** 当 $m\ge2$ 且两组增益严格正时，以下三项等价：所有有限长度的原总体记录律相同；所有 $M_h$ 相同；参数满足
+
+$$
+\kappa'=\kappa,\qquad a'=a,\qquad (u')^2=u^2,\qquad
+w'(e^{-t_j})=Cw(e^{-t_j})\quad(1\le j\le m),\quad C>0.
+$$
+
+这给出完整的可观察参数商。轨道外权重、中心符号、纵坐标符号及同一绝对纵坐标的出现标签仍不可见。此处用全部前缀证明全域分类；[紧盒有限前缀与逆界](appendix-a-native-population-stability.md#ou-native-unknown-preparation-stability)另证明有限、依盒而定的充分长度，不能直接沿用已知制备的 $2m-2$。
+
+**由矩恢复有序原子。** 将实际不同纵坐标依次写成 $\lambda_1<\lambda_2<\cdots\to\infty$。严格递增的 $x$ 使
+
+$$
+\mu=\sum_{n\ge1}p_{A,V}(\lambda_n)\delta_{x(\lambda_n)}
+$$
+
+成为 $[0,1]$ 上的概率测度；其原子严格递增、各自孤立，唯一聚点为一，且一处无原子。相等的全部 $M_h$ 和 $M_0=1$ 给出相等的多项式积分。这正是[紧区间的 Hausdorff 矩唯一性](https://mathworld.wolfram.com/MomentProblem.html)所用情形。其所需逼近可直接证明：对连续 $g$，Bernstein 多项式 $B_ng(z)=\mathbb E g(K/n)$，$K\sim\operatorname{Bin}(n,z)$。在 $|K/n-z|\le\delta$ 上用 $g$ 的一致连续性，补集用 $\Pr(|K/n-z|>\delta)\le1/(4n\delta^2)$，先令 $n\to\infty$ 再令 $\delta\downarrow0$，得到一致多项式逼近。因此两测度对所有连续函数积分相等。用收缩到每个点的连续三角形函数及支配收敛可读出各点原子质量；两测度均纯原子，故它们相等。
+
+全部质量严格正，使两列原子必须按递增顺序一一对齐：$x(\lambda_n)=x'(\lambda_n)$ 且 $p_{A,V}(\lambda_n)=p_{A',V'}(\lambda_n)$。这是从原子位置推得的排序，不是假定观测到了隐藏标签；完整正支撑也不允许跳过首个标记或重标度零点集。$x=x'$ 在无限多个实际纵坐标成立，故上一节的指数零点界使
+
+$$
+\sum_{j=2}^m r_je^{-\kappa d_j\lambda}
+=\sum_{j=2}^m r_j'e^{-\kappa'd_j\lambda}
+$$
+
+恒成立。比较最小指数并用指数线性无关，得到 $\kappa=\kappa'$ 及所有 $r_j=r_j'$。这里先恢复原子，完全没有将不同制备当作一个共同已知先验来积分。
+
+**由质量恢复宽度与中心平方。** 消去已知 $m_{\lambda_n}$ 后，相等质量给出 $R_{A,V}(\lambda_n^2)/\mathcal S=R_{A',V'}(\lambda_n^2)/\mathcal S'$。因 $yR_{A,V}(y)\to1$，沿 $\lambda_n\to\infty$ 得 $\mathcal S=\mathcal S'$。两个有理函数遂在无限多个不同点相等，通分后的多项式恒为零，即
+
+$$
+(y+s)(y^2+2c'y+(s')^2)=(y+s')(y^2+2cy+s^2).
+$$
+
+常数系数给出 $s(s')^2=s's^2$。$s,s'>0$，故 $s=s'$；再比 $y^2$ 系数得 $c=c'$。于是 $A=A'$、$V=V'$，也即 $a=a'$、$(u')^2=u^2$。这个通分证明包括 $u=0$，不要求分子分母没有约去的因子。已知 $c_j>0$ 把相等的 $r_j$ 还原为被取权重的同一个正倍数。反向则逐项可见：这些参数关系保持原混合质量与每个条件核，故保持全部有限记录律。
+
+**原地址记录没有增加隐藏传感器。** 对任意长度 $\ell$，令 $Q_\ell(J)=\sum_\lambda p_{A,V}(\lambda)\prod_hf_{\kappa\lambda}(t_{j_h})$。从已知起点递归跟随合法地址词 $\boldsymbol\alpha$，其时长类词 $J=(j_1,\ldots,j_\ell)$ 满足
+
+$$
+\Pr(\boldsymbol\alpha)=\frac{Q_\ell(J)}{\prod_hc_{j_h}}.
+$$
+
+每个类词恰有 $\prod_hc_{j_h}$ 个兼容地址词。给定类词，在实际当前状态的该类地址中逐步均匀选择，便是与全部未知参数无关的重建核；反向擦去地址标签得到类词。因此精确等价及总变差距离都保留。[完整射线及精确跳跃时刻合同](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)也恢复类词，并是地址记录的确定读出，故有同一参数商。
+
+在 $\kappa=0$，完整行 $b_j/\sum_i b_i$ 仍识别权重比，任意 $a,u$ 则完全不可见。$m\ge2$ 时 $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ 在正增益严格正、零增益为零，故两者被精确总体律区分。$m=1$ 时每步在唯一时长类中均匀选择，任何增益和制备都不可见。任意有限组实际合法记录在每组允许参数下仍有正似然，故全域分类或紧盒有限总体识别都不给出普遍零错误的有限随机数据证书。物理制备、增益及钟单位的选择仍是独立问题；这里的新分类是既定 `MODEL` 中的 `ARGUED` 数学，不是新的 Lean 验证或完整统一。
+
 ## 一位参考读数怎样改变恢复时钟分组律的采样代价？ {#ou-reference-partition-sampling-cost}
 
 `MODEL` 从十二条原生 Hurwitz 射线中固定一条已知起始射线，采用[六时钟实验](appendix-d-agreement-counts-and-height-reuse.md#ou-six-clock-partition-three-rates)的三个带标签深度四偏移设定。所有试验共用调制幅度 $a\in[\eta,2\eta]$，其中 $0<2\eta\le1$。给定此前全部观测，每个新普通批次仍从同一未知分布独立抽取六个素数时钟的一个分组，在至多十次正交试验中保持它。每次试验重置射线，各块独立地从前两个正零点纵标中等概率重抽一个纵标，并重新抽取偏移。每次试验可任选三个带标签设定之一，只记录所选设定及其正交比特。每次参考抽样前，实验者选定当前设定，并指定一个已知分组。给定模型参数、截至此时的观测及刚选定的设定和分组，下一参考比特按相应的伯努利分布用新鲜独立随机数抽取。参考与普通试验共用同一幅度。
@@ -174,6 +239,22 @@ $$
 下述秩、分布对及十次矩分离均由区间算术证书给出。第一个下界来自秩为 165 的八次矩矩阵。非零核向量的正负部分分别归一化，得到支撑互不相交、在同一幅度下八次及以下矩完全相同的两个分布。其参考比特同分布。每份普通记录的概率差最早出现在 $\eta^9$ 阶。零调制时，给定设定决策树的每份十位记录均有正概率，故每个普通批次的相对熵为 $O(\eta^{18})$。第二个下界使用幅度分别为 $\eta$ 和 $10051\eta/10000$ 的区间算术认证分布对。二者的含幅度观测矩直到九次都相同，总变差距离超过 $0.98955523786474$。每个普通批次的相对熵为 $O(\eta^{20})$，每个参考比特的相对熵为 $O(\eta^2)$。每次采集先给定此前历史、公开随机种子和当前选择，再产生观测。各步的条件相对熵界由此适用于自适应设定树。相对熵链式法则与两个不交精度球之间的检验给出上述两式。[已知幅度的普通批次](https://github.com/the-omega-institute/trureturing-books/blob/ca0e649d91d50f89010c456231cec3c0c1eeb981/books/omega-unification/zh/appendix-d-agreement-counts-and-height-reuse.md#L137) · [仅用普通批次的反演](https://github.com/the-omega-institute/trureturing-books/blob/ca0e649d91d50f89010c456231cec3c0c1eeb981/books/omega-unification/zh/appendix-d-agreement-counts-and-height-reuse.md#L145) · [Loning，矩阵秩，`main()`](https://github.com/the-omega-institute/trureturing-experiments/blob/852ef8056b50d1555143c408ff324c182ddcb8a8/experiments/ch39-omega-research/replay/native-axis-order/repeated-orthogonality-partition-law.py) · [Loning，碰撞复算，`main()`](https://github.com/the-omega-institute/trureturing-experiments/blob/a018d63a8c7334866ec52ab3b826bb25a7b5d20d/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-weak-modulation-cost.py)
 
 为证充分性，若 $N\eta^{20}$ 足够大，将每个 $d$ 次中心化乘积除以 $\eta^d$ 及已知非零的标架与设定因子，即可联合拟合十次及以下的矩。在归一化幅度 $a/\eta\in[1,2]$ 与分组律构成的紧参数集上，分离证书保证任意两个至少相距预定精度的分布，其观测之间有统一的正间隔。其余情形由第二式得到足够多的参考比特，将参考频率减去 $75/512$ 再除以 $s_F$，即可按任意预定的固定相对精度估计 $a$。对普通批次中预定的 $d$ 次试验序列，给定该批次的分组后，$d$ 个中心化比特之积的条件期望等于各自条件期望之积。每一项条件期望都含幅度因子 $a$，因此总体乘积矩含因子 $a^d$。给每种所需的设定序列分配固定比例的普通批次。对任意固定 $\epsilon>0$，取足够大的预算常数后，由第一式可将各 $d\le9$ 次中心化乘积样本均值的绝对误差控制在 $\epsilon\eta^d$ 以内。再除以已知非零的标架与设定因子及估计幅度的 $d$ 次幂。由 $a\ge\eta$ 和 $d\le9$，抽样误差及幅度相对误差引起的归一化误差均可一致控制。对秩为 203 的九次矩矩阵施加一个固定左逆，得到接近真实分布的向量。按总变差距离投影到概率单纯形，误差至多放大两倍，据此选取抽样和校准容差。这种参考测量要求能够指定时钟分组，并使调制幅度与普通批次一致。[Loning，十次矩反演，`verify_separators()`](https://github.com/the-omega-institute/trureturing-experiments/blob/ca5b08db195c143cd47a53b99994737bf53a5908/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-partition-inverse.py) · [Loning，有理数见证数据](https://github.com/the-omega-institute/trureturing-experiments/blob/ca5b08db195c143cd47a53b99994737bf53a5908/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-partition-witnesses.json) · [统计推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359341190)
+
+## 起始射线未知时，几次试验能识别分组律？ {#ou-unknown-frame-partition-depth}
+
+`MODEL` 在[六时钟实验](appendix-d-agreement-counts-and-height-reuse.md#ou-six-clock-partition-three-rates)中，幅度区间的尺度 $\eta$ 满足 $0<2\eta\le1$，所有试验共用固定但未知的幅度 $a\in[\eta,2\eta]$。每次试验都重置到同一条未知起始射线，它是十二条原生 Hurwitz 射线之一。每个普通批次独立地从同一未知分布中抽取 203 个分组之一，并在批内保持。每次试验中，各块分别等概率独立重抽前两个正零点纵标之一，偏移也重新抽取。普通记录含所选设定的标签和正交比特。不同批次可为三个带标签设定安排不同序列。
+
+`CERT` 无需参考比特，至多十次试验的全部记录的总体概率即可确定分组律。在设定 $j$ 下，标架 $F$、幅度 $a$ 和分组 $P$ 对应的成功概率为 $p_j(F,a,P)=b+aC_{F,j}H_jx_{P,j}$，其中 $b=75/512$，$C_{F,j}$ 是带符号的标架系数，$H_j$ 是已知的非零载频因子，$x_{P,j}$ 是各块余弦的乘积。比较候选 $(F_1,a_1)$ 与 $(F_2,a_2)$ 时，将两方的概率减去 $b$，再逐设定除以 $a_1H_j$。两方的分组节点在设定 $j$ 的坐标分别为 $C_{F_1,j}x_{P,j}$ 和 $rC_{F_2,j}x_{P,j}$，其中 $r=a_2/a_1\in[1/2,2]$。对每一方，在其 203 个分组节点上取总次数至多十的单项式向量。这些向量的凸包就是所有分组律能实现的混合矩。一个分离多项式给出一个线性泛函，在两个凸包上有不交的值域。
+
+66 对不同标架中，36 对在第三个设定的中心化均值异号。单位射线与 $(1,1,1,1)$ 的射线具有成比例的斜率三元组。对这一对及同标架的两个候选，另用径向分离排除不同的有效尺度。尺度相同时，九次矩矩阵满列秩保证分布相同。对于剩下的 29 对，482 个闭区间覆盖全部幅度比范围。其中 181 个区间内，两方的投影节点区间交替成组，相邻组之间有严格间隙。每个间隙取一个根，即得次数至多为十的一元分离多项式。另 301 个区间使用 Chebyshev 多项式乘积的有理线性组合。对这 301 个见证，验证程序以 192 位球算术核对多项式在固定节点集上取正值，且在缩放节点集的每条径向线段上，Bernstein 系数全为严格负值。区间覆盖用有理算术核对。[十次矩验证程序](https://github.com/the-omega-institute/trureturing-experiments/blob/c84428c8e586412f74e1ed9b4954a4dab367d164/experiments/ch39-omega-research/replay/native-axis-order/unknown-frame-partition-inverse.py) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/c84428c8e586412f74e1ed9b4954a4dab367d164/experiments/ch39-omega-research/replay/native-axis-order/unknown-frame-separators.json) · [径向分离](https://github.com/the-omega-institute/trureturing-experiments/blob/ca5b08db195c143cd47a53b99994737bf53a5908/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-partition-inverse.py) · [九次矩秩](https://github.com/the-omega-institute/trureturing-experiments/blob/852ef8056b50d1555143c408ff324c182ddcb8a8/experiments/ch39-omega-research/replay/native-axis-order/repeated-orthogonality-partition-law.py)
+
+`CERT` 九次矩碰撞在同一已知标架中已经出现，两幅度分别为 $\eta$ 和 $10051\eta/10000$。由此在上述可分别安排设定且无参考的总体实验中，每批十次是保证识别分组律的最小深度。两组参数仍可具有相同的分组律和记录分布，而标架及幅度的取值分别不同。[碰撞证书](https://github.com/the-omega-institute/trureturing-experiments/blob/a018d63a8c7334866ec52ab3b826bb25a7b5d20d/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-weak-modulation-cost.py) · [成比例标架](https://github.com/the-omega-institute/trureturing-experiments/blob/a7788034b916e50fb3081d46daa7fb3775288007/experiments/ch39-omega-research/replay/native-axis-order/two-reference-frame-calibration.py)
+
+`ARGUED` 固定成功概率 $1/2<p<1$ 和总变差精度 $0<\delta\le0.49477761893237$。在允许的标架、幅度和分组律上，深度十且无参考时所需的独立普通批次数的极小极大阶为 $\Theta(\eta^{-20})$，其中 $\eta\to0$。下界来自九次矩相同、总变差距离大于 $2\delta$ 的两个分布。每份十位记录的概率差为 $O(\eta^{10})$。零调制时各叶端的概率有正极限，因此即使设定取决于此前的比特，每个批次的相对熵仍为 $O(\eta^{20})$。为证上界，将每个 $d$ 次中心化矩除以 $\eta^d$。归一化后的总体观测在标架、$a/\eta\in[1,2]$ 及分组律构成的紧参数集上连续。由十次矩的结果，距离至少为 $\delta$ 的分布对在归一化观测上有统一的正间隔。为每个所需序列分配固定比例的批次，将同一批内 $d$ 次不同试验的中心化比特相乘，再跨批求均值，便可将各矩估计到最小距离拟合所需的精度。预算常数依赖仪器、精度和置信度。[抽样论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360488230)
+
+`CERT` 设独立参考试验能将六个时钟合为一块，记此分组为 $P_*$，并与普通试验保持**同一标架和幅度**。若设定 $j$ 的参考成功概率为 $m_j=\mathbb E[Y_j]$，则设定 $j,k$ 的中心化参考向量为 $(m_j-75/512,m_k-75/512)$。设定 $j$ 的中心化均值除以已知非零的全共用节点坐标 $x_{P_*,j}$，即得普通试验在该设定的有效尺度 $aC_{F,j}H_j$。对任意一对不同的带标签设定，十二个标架的中心化参考向量落在十一条正射线上。唯一成比例的一对标架在三个设定中共用同一比例。每个单独的参考设定都存在参考均值相同而另一设定的尺度不同的碰撞。八次与九次矩矩阵的秩分别为 165 和 203。[参考验证程序](https://github.com/the-omega-institute/trureturing-experiments/blob/a7788034b916e50fb3081d46daa7fb3775288007/experiments/ch39-omega-research/replay/native-axis-order/two-reference-frame-calibration.py) · [矩阵秩](https://github.com/the-omega-institute/trureturing-experiments/blob/852ef8056b50d1555143c408ff324c182ddcb8a8/experiments/ch39-omega-research/replay/native-axis-order/repeated-orthogonality-partition-law.py)
+
+`ARGUED` 将中心化参考向量除以 $\eta$，不同射线上的紧线段两两不交。对成比例的一对标架，第三个尺度与任一已观测尺度之比都相同。因此两个参考均值确定全部三个有效尺度。将 $O(\eta^{-2})$ 个独立参考比特分配到这两个设定，利用样本均值的集中性，即可在固定置信度下将三个尺度估计到任意预定的固定相对精度。校准后，用九次普通试验序列估计矩，再应用九次矩矩阵的左逆，便可用 $O(\eta^{-18})$ 个独立普通批次按固定精度和置信度恢复分组律。八次矩矩阵的核给出两个分布，二者在同一尺度下支撑不交且直到八次的矩都相同，所以即使准确校准，八次普通试验也不足以恢复分组律。
 
 ## 用素数跳跃标定三通道共用比例 {#ou-population-prime-jump-sharing}
 
@@ -261,3 +342,117 @@ $$
 $$
 
 将每个曝光区间 $[0,\ell]$ 均分成 $2048$ 段。对每一段 $[a,b]$ 和 $j=1,2,3$，由 $D$ 在 $[0,h]$ 上单调递增，$d_j=D(js)$ 介于 $ja$ 处的下界与 $jb$ 处的上界之间。记 $k=(d_1/2)^3$，分别累加 $(15d_1-6d_2+d_3)/32-k$ 和 $(4d_1-d_2)d_1/16-k$ 的区间值，再各除以 $12\cdot2048$。上下矩形和已计入积分误差。对数向外舍入到 35 位有效数字，其余端点用有理数运算，便可复算表值。纯制备的模板精确时，若每个混合概率的绝对误差至多为 $\eta>0$，则三台全共享与仅一对共享的比例误差分别小于 $1080\eta$、$5500\eta$。有限样本的不确定度须计入 $\eta$。[零点表及所给精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## 四拍重逢的制备与素数频率
+
+<a id="measurement-arc-four-tick-reunion-resolution-law"></a>
+
+**仪器把距离不超过 $\epsilon$ 的两个末端读作重合时，会登记多少次重逢？** `MODEL` 在[四拍双侧门实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-bilateral-native-right-turn-reunions)中独立均匀抽取有序地址 $A,B$，只比较两末端在单位 $S^3$ 中的欧氏弦长 $D$。每对门字从同一个 $q$ 出发。连续制备时 $q$ 独立于 $(A,B)$ 按 Haar 测度抽取，原生制备时取任一固定 Hurwitz 单位元。这项读数覆盖所有门字，包括共线转向或局部静止的情形。沿用两侧相对旋子 $C_L,C_R$。由四元数范数在单位元乘法下不变，
+
+$$
+D=|C_L q-qC_R|=|C_L-qC_Rq^{-1}| .
+$$
+
+`ARGUED` 在 $64^2$ 个有序门对中，256 对两侧相对旋子均为 $1$，给出 $D=0$。1536 对一侧为 $1$、另一侧为纯虚单位，给出 $D=\sqrt2$。余下 2304 对两侧均为带符号坐标轴。当 $q$ 按 Haar 制备时，$qC_Rq^{-1}$ 均匀分布在单位球面，它与固定 $C_L$ 的点积 $u$ 在 $[-1,1]$ 上均匀。因此这一类的 $D^2=2-2u$ 在 $[0,4]$ 上均匀。对 $0\le\epsilon\le2$，完整累积分布为
+
+$$
+\mathbb P(D\le\epsilon)=\frac1{16}+\frac9{64}\epsilon^2+\frac38\,\mathbf1_{\{\epsilon\ge\sqrt2\}}.
+$$
+
+若 $q$ 是任一给定的 Hurwitz 单位元，在上述第三类中 $C_L$ 和 $qC_Rq^{-1}$ 是独立均匀的带符号坐标轴。它们同向、正交、反向的概率分别为 $1/6,\,2/3,\,1/6$。合并三类后，$D$ 仅取 $0,\sqrt2,2$，相应概率为 $5/32,\,3/4,\,3/32$。
+
+两种制备的 $\mathbb E D^2,\mathbb E D^4,\mathbb E D^6$ 同为 $15/8,\,9/2,\,12$。首次不同的平方弦长整数矩是四阶，也就是 $\mathbb E D^8$，Haar 起点给 $174/5$，原生起点给 $36$。其中连续分支的第 $j$ 个平方弦长矩为 $4^j/(j+1)$，可逐项复核。于是仅以低阶矩标定的端点仪表会给相同的读数。直接测严格重逢率或扫描分辨阈值就能区分这两种制备。
+
+<a id="measurement-arc-native-reunion-preparation-measure"></a>
+
+**两次均匀选择卦门，直角重逢的频率如何随起点的制备方式改变？** `MODEL` 在[全部双侧卦门的四拍分类](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-bilateral-native-right-turn-reunions)中，两个地址独立、均匀且有序地从 64 个地址抽取。成功要求两路同端点、每次换向的两切向均非零且正交。比较两种与地址选择独立的起点制备，在 $S^3$ 上按归一化 Haar 测度抽取，或者取 24 个带符号 Hurwitz 单位元中的任意一个。
+
+`ARGUED` 对 Haar 起点，需要落在特定重逢大圆上的 576 对各自成功概率为零。具有全空间相同终端映射而左右翻转奇偶不同的 128 对只排除 $R_qr=\pm\ell$ 的起点，这两个纤维都是零测集。因此成功概率为 $128/4096=1/32$。若还要求两轴的瞬时速率相等，又须 $\ell\cdot R_qr=0$，它是球面赤道在霍普夫投影下的原像，三维 Haar 测度也为零。即使瞬时速率不同，两路的总固有时仍相等。
+
+对任一个 Hurwitz 起点 $q$，共轭 $r\mapsto qrq^{-1}$ 置换八个三爻。把所有右侧因子按此置换即可在 $q=1$ 做计数。全空间重逢的 128 对中，左轴固定时右轴的八种符号有两种平行或反平行，剩 $96$ 对非退化。体对角的点积只能是 $\pm1,\pm3$（未归一化），所以这 96 对的两轴速率均不同。在左右都翻一位的类中，每侧 24 对的相对旋子 $C$ 等量分布于六条带符号坐标轴，每个取值四次。这来自保向立方体旋转对六个取值的可迁性。要求 $C_L=C_R$ 留下 $6\cdot4^2=96$ 对。静止要求 $A$ 的左右轴相等。两轴速度相等便也迫使 $B$ 的左右轴相等，故恰好删去左右两对完全一致的 24 种。剩余 72 对在等速下重逢。
+
+于是每个原生起点恰有 $168$ 个成功的有序门对，频率 $21/512$，其中 $72/4096=9/512$ 还满足逐段等速。24 个起点可以用双倍整数四元数逐个复算。枚举门对，先检验 $C_Lq=qC_R$，再对 $A,B$ 的切向检验非零且点积为零。满足上述条件即计为成功。只在成功项内比较平方范数，统计等速子类。两个制备使用同一组门和同一判别式，频率差来自起点落在精确重逢集合上的概率。
+
+<a id="measurement-arc-rational-equal-speed-approach"></a>
+
+**在两路已经精确同钟的条件下，有理起点能否让两个方向也逐段等速？** `MODEL` 取[四拍双侧实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-bilateral-native-right-turn-reunions)中只在右侧反转全部符号的门对。令 $A$ 左右三爻均为 $(+++)$，$B$ 左侧为 $(+++)$、右侧为 $(---)$。写 $\ell=r=(1,1,1)$、$R_qr=qrq^{-1}$，每拍时长 $D$，取 $\mu=\pi/(3\sqrt3D)$。在起点 $q$ 上，两轴速率分别是 $v_A=\mu|\ell-R_qr|$ 和 $v_B=\mu|\ell+R_qr|$。两门字各用两拍走每一轴，所以当两轴速度都小于一时，它们有完全相同的总固有时。另一个实验读数是 $\left|v_B^2-v_A^2\right|=4\mu^2|\ell\cdot R_qr|$。
+
+`ARGUED` 若 $q$ 的坐标均为有理数，设 $R_qr=(x,y,z)/d$ 是最简公分母表示。平方范数为三，即 $x^2+y^2+z^2=3d^2$。模四考察，若 $d$ 偶，则三个分子都偶，违背最简性。因此 $d$ 奇，且三个分子都奇。于是 $\ell\cdot R_qr$ 的分子也是奇数，精确等速不可能。若 $q$ 的最简公分母为 $H$，四元数共轭给出 $d\mid H^2$，故平方速差至少为 $4\mu^2/H^2$。例如 $q=(-2-2i+k)/3$ 满足 $\ell\cdot R_qr=-1/9$，达到这个界。
+
+有理制备仍能任意逼近等速。对正整数 $n$ 写 $Q+P\sqrt3=(2+\sqrt3)^n$，则 $Q^2-3P^2=1$。令
+
+$$
+H=Q^2+P^2,\qquad q=(Q^2-P^2+2PQk)/H .
+$$
+
+$P,Q$ 互素且奇偶不同，所以该单位旋子的公分母恰为 $H$。绕 $k$ 的旋转给出
+
+$$
+\ell\cdot R_qr=\frac{(3Q^2-P^2)(Q^2-3P^2)}{H^2}=\frac{2H+1}{H^2}.
+$$
+
+随 $n$ 增大，平方速差趋零。族内两切向始终非零且正交。这里精确实现的是端点与两路总计时等价，只能逼近的是两轴的局部等速。
+
+<a id="measurement-arc-native-eighth-chord-prime-frequency"></a>
+
+**每行内共用一个起点、各行可取不同起点时，四拍弦长的哪个偶次矩首次反映这一选择？** `MODEL` 在[末端弦长实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-four-tick-reunion-resolution-law)中，固定单位旋子 $q$，遍历全部 $4096$ 个有序门对。令 $R$ 表示 $w\mapsto qwq^{-1}$ 在 $i,j,k$ 标架中的三维旋转矩阵，$D$ 为两条门字的末端弦长，$\mathbb E$ 只对门对取均值。
+
+`ARGUED` 在两相对因子均为纯虚单位的分支（占 $9/16$）中，点积 $u$ 取 $\pm R_{ij}$，每个坐标对与每个符号等权。于是 $\mathbb E[u^2\mid\text{此分支}]=1/3$，因为旋转矩阵三个列向量各有单位长度，所有奇次矩为零。结合另外两个分支的固定弦长，得到对每个 $q$ 都成立的公式
+
+$$
+\begin{aligned}
+(\mathbb E D^2,\mathbb E D^4,\mathbb E D^6)&=(15/8,9/2,12),\\
+\mathbb E D^8&=33+\sum_{i,j=1}^3 R_{ij}^4 .
+\end{aligned}
+$$
+
+例如 $q=(3+4k)/5$ 给出 $\mathbb E D^8=13949604/390625$，可逐项对整数卦门求和核验。若沿 $k$ 轴制备 $q=\exp(k\theta/2)$，则上式化为 $2\mathbb E D^8-71=\cos(4\theta)$。这一步只需测末端弦长。把持续变化的制备角赋给每一行需要外部校准。
+
+取固定整数 $m\ge2$，在第 $\gamma$ 行指定 $\theta=\gamma\log m$，其中 $0<\gamma\le X$ 按解析重数计入。利用[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，在[附录 C.1 的显式公式](appendix-c.md)中取 $x=m^4$，得到
+
+$$
+\frac1X\sum_{0<\gamma\le X}(2\mathbb E_\gamma D^8-71)
+=-\frac{\Lambda(m)}{2\pi m^2}+O_m\!\left(\frac{\log^2 X}{X}\right).
+$$
+
+以 128 位球算术计算高度 284 以内的 128 个正纵标，该归一化和在 $m=2,4,6$ 时分别为 $-0.01192,-0.02951,-0.06245$（五位小数）。相同的四拍门中，二、四、六次弦长矩对所有选择角均给常数。算术读数通过八次矩进入。
+
+<a id="measurement-arc-two-labelled-native-chords-determine-zero-phase"></a>
+
+**知道每条弦来自哪个地址，能否找回无标签统计中丢失的零点相位方向？** `MODEL` 沿用[轴向起点 $q=\exp(k\theta/2)$ 的四拍实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-eighth-chord-prime-frequency)，每次仍比较 $AABB$ 与 $ABBA$。让 $A$ 的两侧都是 $(+++)$。第一种设置让 $B$ 的左右侧都是 $(+-+)$。第二种让 $B$ 的左侧为 $(++-)$、右侧为 $(+-+)$。分别测两个设置的末端弦长 $D_1,D_2$，保留设置编号。
+
+`ARGUED` 一侧 $a=(+++)$、$b=(+-+)$ 时，相对旋子 $(ab^2a)^{-1}a^2b^2=-i$。把 $b$ 换为 $(++-)$ 时该旋子为 $-j$。因此第一种设置在左右两侧比较 $-i,-i$，第二种比较 $-j,-i$。沿 $k$ 轴的旋转把 $i$ 送到 $i\cos\theta+j\sin\theta$，从而
+
+$$
+(D_1^2,D_2^2)=(2-2\cos\theta,\,2-2\sin\theta).
+$$
+
+两读数确定 $\theta\bmod 2\pi$。对于任意两个输入角，读数向量的欧氏距离精确等于 $4|\sin((\theta-\phi)/2)|$。若要求在整个相位圆上通过固定、连续的单个实数读数作唯一辨认，则不可能，因为圆不能连续单射到实直线上。对 $\theta=\gamma\log m$，把纵标选为共轭的 $-\gamma$ 会保持第一项，第二项关于 $2$ 反射。它在 $\sin\theta\ne0$ 时辨认纵标方向。
+
+若仍走全部 $4096$ 对却丢掉设置编号，活动分支的点积仅按等概率记录带双符号的矩阵条目 $\pm R_{ij}$，只剩 $|\cos\theta|,|\sin\theta|$ 的无序信息及固定条目。两个轴向角的全体无标签弦长分布相同，恰好等价于 $\phi=\pm\theta+n\pi/2$（模 $2\pi$）。正向可由此前的八次矩恢复 $\cos4\theta$ 得到。反向由两个绝对值的交换和反号不改变分布得到。这给出了同一批原生门实验在保留和丢弃地址标签时各自的精确观测等价关系。
+
+<a id="measurement-arc-rational-seeds-preserve-prime-frequency"></a>
+
+**只允许有理单位旋子作为起点，还能得到四拍弦长的素数幂极限吗？** `MODEL` 在[八次弦长矩实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-eighth-chord-prime-frequency)中固定整数 $m\ge2$。每行把 $\gamma\log m$ 化为主角 $\theta\in[-\pi,\pi]$，取 $t=\tan(\theta/4)$。对整数精度参数 $Q\ge1$，以最近整数 $b$ 近似 $Qt$，平局任选其一。实际制备如下有理旋子。
+
+$$
+q_{Q,b}=\frac{Q^2-b^2+2Qb\,k}{Q^2+b^2}.
+$$
+
+其范数恰为一，两个非零坐标的公分母至多 $2Q^2$。所有卦门因子均有有理坐标，所以转移后的四个拍末状态和弦长平方也都是有理数。
+
+`ARGUED` 制备角为 $\widehat\theta=4\arctan(b/Q)$。由于 $\arctan$ 的导数绝对值至多一，$|\widehat\theta-\theta|\le2/Q$。每行的实际读数 $2\mathbb E D^8-71=\cos(4\widehat\theta)$ 与目标余弦最多相差 $8/Q$。若 $N(X)$ 为高度 $X$ 以下计入重数的正零点数，则在原有显式公式误差之外，高度归一化和只增加至多 $8N(X)/(XQ)$ 的绝对误差。取 $Q=\lceil(\log X)^2\rceil$，由 $N(X)=O(X\log X)$ 得到与连续制备相同的固定频率极限 $-\Lambda(m)/(2\pi m^2)$。这里的[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)用于确定零点项，而门的有理坐标负责每一行的精确执行。
+
+在 $X=284,\ Q=32$ 时，用 128 位球算术将首 128 个正零点对应的 $b$ 各自确定为唯一整数，再用有理切比雪夫恒等式计算 $\cos(4\widehat\theta)$。得到的高度归一化和在 $m=2,4,6$ 时分别为 $-0.01122,-0.03115,-0.06458$（五位小数）。同一批行与连续制备之差的绝对值分别小于 $0.00070,0.00165,0.00213$。
+
+<a id="measurement-arc-axial-rational-height-sharp-law"></a>
+
+**沿一条固定坐标轴调节起点，局部等速的精度要付出多少分母？** `ARGUED` 沿用[右侧三爻反转实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-rational-equal-speed-approach)，把初态限制为围绕 $k$ 轴的有理单位旋子 $q=(a+bk)/H$。取 $H>0$ 为最小公分母，于是 $a^2+b^2=H^2$。用两条轴向速度的平方差定义无量纲读数 $E=|v_B^2-v_A^2|/(4\mu^2)$。转轴保留 $k$ 分量，在赤道平面上的旋转余弦为 $(a^2-b^2)/H^2$，给出
+
+$$
+E=\left|1+2\frac{a^2-b^2}{H^2}\right|=\frac{|4a^2-H^2|}{H^2}\ \ge\ \frac{2H-1}{H^2}.
+$$
+
+本原勾股三元组的斜边 $H$ 为奇数，两个直角边有一个为零时也成立。因此偶数 $2|a|$ 与 $H$ 至少相差一。小于 $H$ 时，它的平方最大为 $(H-1)^2$，大于 $H$ 时，平方最小为 $(H+1)^2$。两侧较小的平方差正是 $2H-1$。
+
+无穷多个分母能取等。令 $Q+P\sqrt3=(2+\sqrt3)^{2m+1}$，$m\ge0$。二项式展开给出 $Q\equiv2\pmod3$。取 $a=(Q-2)/3$、$b=P$、$H=2a+1$。将 $Q^2-3P^2=1$ 代入可得 $b^2=3a^2+4a+1$，从而 $a^2+b^2=H^2$。又因 $\gcd(a,H)=1$，$H$ 确为最小分母。前两个非平凡初态为 $(8+15k)/17$ 与 $(120+209k)/241$。所以在该固定轴的全部有理制备中，随分母趋于无穷，$HE$ 的下极限恰为 $2$。该精度限制作用于局部速度读数，两条四拍路线在每次实验中的端点和总钟读数仍然严格相合。

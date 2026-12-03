@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "95c3805fc55a31b4d5cdb994d1612338de949c80",
-  "pinned_at": "2026-12-03T00:25:46Z",
+  "commit": "de3fe7a3c400f3d21408f78aa32e5da0ef5dbe1b",
+  "pinned_at": "2026-12-03T03:32:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1393,6 +1393,19 @@
       "line": 124,
       "signature": "theorem elliptic_hyperbolic_reflection_trichotomy (delta gamma : ℝ) : (Matrix.trace (hyperbolicGenerator delta) = 0 ∧ Matrix.det (hyperbolicGenerator delta) = -(delta ^ 2) ∧ hyperbolicGenerator delta * hyperbolicGenerator delta = !![delta ^ 2, 0; 0, delta ^ 2]) ∧ (Matrix.trace neutralGenerator = 0 ∧ Matrix.det neutralGenerator = 0 ∧ neutralGenerator * neutralGenerator = 0) ∧ (Matrix.trace (ellipticGenerator gamma) = 0 ∧ Matrix.det (ellipticGenerator gamma) = gamma ^ 2 ∧ ellipticGenerator gamma * ellipticGenerator gamma = !![-(gamma ^ 2), 0; 0, -(gamma ^ 2)])"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualMultiplicityMoments.actual_multiplicity_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:95536b1c04754c67141a264a1b09ab85a2de70412033be9aca515b04c700e355",
+      "line": 295,
+      "signature": "theorem actual_multiplicity_moment (a : ℝ≥0) (q : ℕ) (hq : 1 ≤ q) : Summable (fun k : ℕ => (zetaZeroData.multiplicity k : ℝ) ^ q * cauchyPDFReal 0 a (zetaZeroData.zero k).im) ∧ HasSum (fun j : ℕ => (j + 1 : ℝ) ^ q * actualMultiplicityWeight a j) (∑' k : ℕ, (zetaZeroData.multiplicity k : ℝ) ^ q * cauchyPDFReal 0 a (zetaZeroData.zero k).im)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_boundary_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualShiftedXiEnergy.shifted_xi_boundary_energy",
@@ -1499,6 +1512,19 @@
       "statement_id": "sha256:a87bc247aedeedc92ad13cdca3d83c7c48157f578d03e4597584a24a0bc28ded",
       "line": 308,
       "signature": "theorem fewer_samples_collision {M : ℕ} {S : Finset ℝ} (hS : S.card < M) : ∃ w v : Fin M → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_inverse_amplification",
+      "kind": "theorem",
+      "statement_id": "sha256:644f5bbf2b90e155470cf550f0a066e90d30c6d135776720da5ead60fc836838",
+      "line": 502,
+      "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
@@ -1633,6 +1659,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth.confluent_fixed_tail": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanConfluentFirstDepth.confluent_fixed_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:e92221b2a63349bb150735a2ac2b05870f0eec0cb7ffca495c0cce0749f325e6",
+      "line": 199,
+      "signature": "theorem confluent_fixed_tail (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (hOdd : Odd ((insert a B).card + 1)) : let D (u t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_endpoint_inverse_norm",
@@ -1685,11 +1724,63 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSingularDesign.singular_right_endpoint_exists": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSingularDesign",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSingularDesign.singular_right_endpoint_exists",
+      "kind": "theorem",
+      "statement_id": "sha256:5ad5602316fd9ec71caf6f0d3574dd73548dc1ae66dc763316bcbbc21fbfba66",
+      "line": 185,
+      "signature": "theorem singular_right_endpoint_exists (n : ℕ) (hn : Even (n + 1)) : ∃ (x : Fin (n + 2) → ℝ), StrictMono x ∧ 0 < x 0 ∧ x (Fin.last (n + 1)) = 1 ∧ translationCoeff n x 0 = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanOddLastDepth.singular_grid_ending_at_iff": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddLastDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddLastDepth.singular_grid_ending_at_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:fc5b86079e166d294e6f0e09cb8709826cdec214bc7aab1445811ddceb2ddc45",
+      "line": 176,
+      "signature": "theorem singular_grid_ending_at_iff {n : ℕ} (hn : Even n) (hnPos : 0 < n) {b : ℝ} (hb : b ∈ Ioo (0 : ℝ) 1) : let D (s : Finset ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeTailThreshold.singular_first_depth_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5e4923dd1247f9b3cc9adfe3f884f74b72a58e0f6a7b70d348dabba7f743cfdf",
+      "line": 117,
+      "signature": "theorem singular_first_depth_iff {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) : let D (t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVariableTailThreshold.fixed_last_depth_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:27ce47ad5dee5e7a90f06e7820ea24b25b759b9603aac17b13bf4e8d42902bab",
+      "line": 236,
+      "signature": "theorem fixed_last_depth_classification {b : ℝ} (hb : b ∈ Ioc (0 : ℝ) 1) : let D (a t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_collision_of_odd",
       "kind": "theorem",
-      "statement_id": "sha256:d3fda6624e0d3f4d8f032b8e64a30e8e3abb8b99d40c95397eef3d7c625acd3d",
+      "statement_id": "sha256:afa41f5de2c5668a9e40e13f9c7e8797c0a2dc7022efee5f0ee40b14dab5a7a6",
       "line": 817,
       "signature": "theorem positive_samples_collision_of_odd {n : ℕ} (hn : Even n) (hnpos : 0 < n) : ∃ k : Fin (n+1) → ℝ, StrictMono k ∧ (∀ i, k i ∈ Ioo (0 : ℝ) 1) ∧ ∃ w v : Fin (n+1) → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)"
     },
@@ -1697,7 +1788,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one",
       "kind": "theorem",
-      "statement_id": "sha256:d3fda6624e0d3f4d8f032b8e64a30e8e3abb8b99d40c95397eef3d7c625acd3d",
+      "statement_id": "sha256:afa41f5de2c5668a9e40e13f9c7e8797c0a2dc7022efee5f0ee40b14dab5a7a6",
       "line": 786,
       "signature": "theorem positive_samples_identify_of_even_or_one {n : ℕ} (hn : n = 0 ∨ Odd n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) {w v : Fin (n+1) → ℝ} (he : ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) : w = v"
     },
@@ -1705,7 +1796,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_injective_iff",
       "kind": "theorem",
-      "statement_id": "sha256:d3fda6624e0d3f4d8f032b8e64a30e8e3abb8b99d40c95397eef3d7c625acd3d",
+      "statement_id": "sha256:afa41f5de2c5668a9e40e13f9c7e8797c0a2dc7022efee5f0ee40b14dab5a7a6",
       "line": 758,
       "signature": "theorem positive_samples_injective_iff {n : ℕ} (hnpos : 0 < n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) : Function.Injective (fun (w : Fin (n+1) → ℝ) i => multiplicityCoefficient (finiteMultiplicityWeights w) (k i)) ↔ (Lagrange.interpolate Finset.univ (depth ∘ k) (fun i => (1 + Real.sqrt (1 - depth (k i)))^2 / (depth (k i))^2)).coeff n ≠ 0"
     },
@@ -1755,6 +1846,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.fixed_tail_slope": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.fixed_tail_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
+      "line": 452,
+      "signature": "theorem fixed_tail_slope (tail : Finset ℝ) (hn : Odd (tail.card + 1)) {t s : ℝ} (ht : 0 < t) (hts : t < s) (hs : s ≤ 1) (hrest : ∀ x ∈ tail, s < x ∧ x ≤ 1) : let D (u : ℝ)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.translated_sampling_classification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
@@ -14628,6 +14727,58 @@
       "statement_id": "sha256:f0aabd36edc3ec9ac55db324ba37152765760b0ea5b8ccd150559c810b97ccce",
       "line": 465,
       "signature": "theorem stable_reconstruction (p : Fin 64 → ℝ) (y : Fin 54 → ℝ) (epsilon : ℝ) (hy : ‖y - readings *ᵥ p‖ ≤ epsilon) : ∃ q : Fin 64 → ℝ, margins *ᵥ q = margins *ᵥ p ∧ readings *ᵥ q = y ∧ ‖q - p‖ ≤ 600000 * epsilon ∧ ∀ r : Fin 64 → ℝ, margins *ᵥ r = margins *ᵥ p → readings *ᵥ r = y → r = q"
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.adaptive_readings_with_delay_not_injective": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelay.adaptive_readings_with_delay_not_injective",
+      "kind": "theorem",
+      "statement_id": "sha256:a7230a4cc57a3694cf2e9f46bdce5f887a4bc07ab5b2e7c061a085d7a45f4a64",
+      "line": 161,
+      "signature": "theorem adaptive_readings_with_delay_not_injective (step : List ℝ → ℝ) (n : ℕ) (hn : n ≤ 54) (p : Fin 64 → ℝ) (hp : ∀ j, 0 < p j) {bound offset ε : ℝ} (hb : 0 < bound) (ho : |offset| ≤ bound) (hε : 0 < ε) : ∃ (q : Fin 64 → ℝ) (offset' : ℝ), margins *ᵥ q = margins *ᵥ p ∧ |offset'| ≤ bound ∧ |offset' - offset| < ε ∧ (∀ j, 0 < q j ∧ |q j - p j| < ε) ∧ (q ≠ p ∨ offset' ≠ offset) ∧ transcript step p offset n = transcript step q offset' n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.fixed_schedule_identifies": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelay.fixed_schedule_identifies",
+      "kind": "theorem",
+      "statement_id": "sha256:a7230a4cc57a3694cf2e9f46bdce5f887a4bc07ab5b2e7c061a085d7a45f4a64",
+      "line": 436,
+      "signature": "theorem fixed_schedule_identifies {p q : Fin 64 → ℝ} {x y : ℝ} (hp : 0 < p 63) (hq : 0 < q 63) (hx : |x| ≤ offsetBound) (hy : |y| ≤ offsetBound) (hm : margins *ᵥ p = margins *ᵥ q) (hmain : ∀ i, mean p x (mainCommand i) = mean q y (mainCommand i)) (hextra : mean p x extraCommand = mean q y extraCommand) : p = q ∧ x = y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.fixed_schedule_stability": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelayStability.fixed_schedule_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:f1a9744cb1d8cd10209657f4d71345c30e66f4eeb935678b1832f15b9b6c0e55",
+      "line": 238,
+      "signature": "theorem fixed_schedule_stability {p q : Fin 64 → ℝ} {x y μ η : ℝ} (hμ : 0 < μ) (hp : μ ≤ p 63) (hq : ∀ c, 0 ≤ q c) (hq1 : ∑ c, q c = 1) (hx : |x| ≤ offsetBound) (hy : |y| ≤ offsetBound) (hm : margins *ᵥ p = margins *ᵥ q) (hmain : ∀ i, |mean p x (mainCommand i) - mean q y (mainCommand i)| ≤ η) (hextra : |mean p x extraCommand - mean q y extraCommand| ≤ η) : |x - y| ≤ 80 * η / μ ∧ ‖p - q‖ ≤ 620000 * (η + 160 * η / μ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.small_top_mass_delay_ambiguity": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelayStability.small_top_mass_delay_ambiguity",
+      "kind": "theorem",
+      "statement_id": "sha256:f1a9744cb1d8cd10209657f4d71345c30e66f4eeb935678b1832f15b9b6c0e55",
+      "line": 433,
+      "signature": "theorem small_top_mass_delay_ambiguity : ∃ x y : ℝ, |x| ≤ offsetBound ∧ |y| ≤ offsetBound ∧ x ≠ y ∧ ∀ μ : ℝ, 0 < μ → μ ≤ 1 / 64 → ∃ p q : Fin 64 → ℝ, (∀ c, 0 < p c ∧ 0 < q c) ∧ (∑ c, p c) = 1 ∧ (∑ c, q c) = 1 ∧ margins *ᵥ p = margins *ᵥ (fun _ => (1 / 64 : ℝ)) ∧ margins *ᵥ q = margins *ᵥ (fun _ => (1 / 64 : ℝ)) ∧ p 63 = μ ∧ q 63 = μ ∧ (∀ i, |mean p x (mainCommand i) - mean q y (mainCommand i)| ≤ 128 * μ * |x - y|) ∧ |mean p x extraCommand - mean q y extraCommand| ≤ 128 * μ * |x - y|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation.adaptive_readings_not_injective": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation",

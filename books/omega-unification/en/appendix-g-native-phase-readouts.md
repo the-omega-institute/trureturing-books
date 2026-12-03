@@ -168,6 +168,203 @@ Fix the preparation scale. If any pair has $\gamma_i\le\delta$, its caps interse
 
 For the seven-zero catalogue on $[26,52]$ with gaps of at least $26/5$, the reciprocal scale of $(\gamma_8,\gamma_{10})$ remains optimal for $W_k$ throughout the positive-separation regime. Its critical angle is about $0.06930031633$. For the ten-zero catalogue on $[31,62]$ with gaps of at least $48/5$, two controlling half-angles coincide at $\lambda\approx103.9218409663$, with critical angle $\gamma_*\approx0.09998052519$. Their opposite slopes make the optimal scale shift to first order in $\gamma_*-\delta$. For fixed $W_k$, the first-order spacing coefficient is about $1.99539867001164$. Allowing one planar axis for the entire catalogue gives about $1.99539868190111$, with the limiting axis about $0.00010866374$ radians from $W_k$. The nominal coordinates use classical critical-line calibration. [Saturation expansion for the fixed axis](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [Saturation expansion for a selectable planar axis](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
 
+## When does an integer angular gap attain the first strictly negative mode bound? {#ou-fiber-integer-gap-endpoint}
+
+The first strictly negative mode theorem in §G.8 gives $k_{\min}\le\lfloor\pi/\Delta\rfloor$ when every phase is at least $\Delta$ from zero. At the integer endpoint $\Delta=\pi/m$, equality requires equal mass on the vertices of a regular $m$-gon whose nearest vertices are at $\pm\Delta$. [G.8 paired Gaussian and first strictly negative mode theorem](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)
+
+`MODEL` Fix the background, the externally prescribed gain $K=se^{i\phi}$, and $D>s>0$.
+Use the added right rotor $c=(3+4i)/5=e^{i\theta}$ from G.8 and enlarge the allowed angles at both endpoints to $S=\mathbb Z\theta+(\pi/2)\mathbb Z$ in $\mathbb T=\mathbb R/(2\pi\mathbb Z)$. A forward angle pair $(\alpha,\beta)$ gives $t=\phi+\beta-\alpha$. Equal weighting with the exchanged branch symmetrizes the forward law under $t\mapsto-t$, giving $\mu$.
+Write $d(t)$ for circular distance from zero, $a_k=\int\cos(kt)\,d\mu(t)$, and $k_{\min}=\min\{k\ge1:a_k<0\}$. The gap condition is $d(t)\ge\Delta$ almost surely. The constructions allow a free choice of one fixed forward joint law for all endpoints and tests.
+
+`ARGUED` Let $m\ge2$. Put $b_j=\sin(j\Delta)$ for $1\le j<m$ and zero elsewhere, and $B(z)=\sum_j b_jz^j$. The sine recurrence from G.8 gives
+
+$$
+H(t)=(\cos t-\cos\Delta)|B(e^{it})|^2
+    =\sum_{k=1}^{m-1}b_{m-1}b_{m-k}\cos(kt).
+$$
+
+Every cosine coefficient is strictly positive, and $H\le0$ where $d(t)\ge\Delta$. If the first $m-1$ modes are nonnegative, then $\int H\,d\mu=0$, those modes all vanish, and $\mu$ is concentrated on the zeros of $H$. The recurrence also gives
+
+$$
+(1-2\cos\Delta\,z+z^2)B(z)=\sin\Delta\,z(1+z^m).
+$$
+
+The two canceled roots $e^{\pm i\Delta}$ give the distance boundary, and the remaining roots of $1+z^m$ come from $B$. Thus the zero set is exactly $E_m=\{\Delta+2\pi j/m:0\le j<m\}$. Symmetry makes the complex Fourier moments equal to $a_k$. Multiplying moments $0$ through $m-1$ by $e^{-ik\Delta}$ and applying discrete Fourier inversion gives the unique uniform law on $E_m$. It has its first $m-1$ modes zero and $a_m=-1$. For $m=1$, the threshold $\pi$ allows only the point mass at $\pi$, which also gives $a_1=-1$.
+
+The forward phases lie in $\phi+S$, so the paired law is concentrated on $A_\phi=(\phi+S)\cup(-\phi+S)$.
+With free weights, every symmetric law concentrated there is possible. In each reversal orbit choose a representative $t$ in $\phi+S$, place the orbit's total mass on the pair $(0,t-\phi)$, and symmetrize.
+By the irrationality of $\theta/(2\pi)$ in G.8, the finite-order elements of $S$ are exactly the four quarter turns. In the algebraic quotient $\mathbb T/S$ the step $2\pi/m$ has order $m/\gcd(m,4)$. The image of $E_m$ has that many classes and must fit into the at most two classes of $\pm\phi$. An image of one class occurs at $m=1,2,4$, with representatives $0,0,\pi/4$, respectively. Two classes occur only at $m=8$, with representatives $\pm\pi/8$. The gain criterion for equality is therefore exact.
+
+| $m$ | Gain angles allowing $k_{\min}=m$ |
+| --- | --- |
+| $1,2$ | $\phi\in S$ |
+| $4$ | $\phi\in\pi/4+S$ |
+| $8$ | $\phi\in(\pi/8+S)\cup(-\pi/8+S)$ |
+| All others | None |
+
+For a prescribed forward law at an admitted gain, equality still requires its paired law to be uniform on $E_m$.
+
+At excluded endpoints with $m\ge2$, the largest attainable $k_{\min}$ is $m-1$. Uniqueness gives the upper bound. Put $n=m-1$ and choose
+$r\in(\max\{\Delta,\pi/(2n)\},\pi/n)$. The regular grid $t_j=r+2\pi j/n$ for $0\le j<n$ has $d(t_j)\ge r>\Delta$ and $\cos(nt_j)=\cos(nr)<0$. Its uniform average cancels the first $n-1$ cosines. The vertex cosines are distinct, since two opposite angles would require $r\in(\pi/n)\mathbb Z$.
+The matrix $(\cos(kt_j))_{0\le k,j<n}$ is invertible because row $k$ evaluates a degree-$k$ Chebyshev polynomial at those distinct cosines.
+Use density of $\phi+S$ to replace the vertices by nearby actual forward phases. The strict gap and mode sign persist. Solving the perturbed moment system with right-hand side $(1,0,\ldots,0)$ gives weights close to $1/n$, hence positive. Symmetrization preserves the cosine moments, so the $n$ forward phases attain $k_{\min}=n$. This also covers $n=1$. At $m=1$ with $\phi\notin S$, there is no eligible law.
+
+A finite preparation budget can change the cutoff. If each endpoint allows only $j\theta+\ell\pi/2$ with $|j|\le N$, the relative exponent has magnitude at most $2N$. Take $\Delta=\pi/2$ and $\phi=(2N+1)\theta$. The full group admits $k_{\min}=2$. Under the finite budget, either boundary angle $\pm\pi/2$ would force $\theta/(2\pi)$ to be rational.
+The quarter turns alone put some forward phase in the open semicircle of negative cosine, so eligible laws exist and all have $a_1<0$.
+
+If a small amount of phase mass is allowed inside the gap, there is a quantitative question. Fix the number of modes $m\ge1$ to be tested and $0<\Delta\le\pi$. Write $p=\mu\{d(t)<\Delta\}$ for the near-match mass. Phases at distance exactly $\Delta$ still belong to the far region. How small can $p$ be for a symmetric probability law on the circle passing all of the first $m$ mode tests?
+
+`ARGUED` Put $q=\cos\Delta$, $x=\cos t$, and write $T_k(x)=\cos(k\arccos x)$ for the Chebyshev polynomials. In cosine coordinates the near region is $x>q$ and the far region is $-1\le x\le q$. Each interior cosine $x$ represents two opposite phases with equal mass. Let $p_{\min}(m,\Delta)$ be the minimum near-match mass among all symmetric probability laws on the circle with $a_1,\ldots,a_m\ge0$. Then
+
+$$
+\begin{aligned}
+r&=\max\left\{0,\ \max_{\substack{w_k\ge0\\\sum_{k=1}^m w_k=1}}
+          \left[-\max_{-1\le x\le q}\sum_{k=1}^m w_kT_k(x)\right]\right\},\\
+p_{\min}(m,\Delta)&=\frac{r}{1+r}.
+\end{aligned}
+$$
+
+Moving the near mass to zero phase preserves $p$ and can only increase the moments since $T_k(x)\le1$. The conditional far moment vector $b=(b_1,\ldots,b_m)$ ranges over the compact convex hull $C$ of the curve $(T_1(x),\ldots,T_m(x))$ for $-1\le x\le q$. Feasibility is thus equivalent to the existence of $b\in C$ with $p+(1-p)b_k\ge0$ for every $1\le k\le m$. For $p<1$ this requires $\max_{b\in C}\min_k b_k\ge-p/(1-p)$. Finite-dimensional bilinear minimax on $C$ and the weight simplex writes $\max_b\min_k b_k$ as $\min_w\max_{x\in[-1,q]}\sum_k w_k T_k(x)$, giving the formula. Compactness ensures attainment, and $r\le1$. By Carathéodory's theorem at most $m+1$ far cosine values are needed. For fixed $w$, the far maximum of the polynomial can be checked at the interval endpoints and its real stationary points (only endpoints for a constant polynomial).
+
+The calculation also gives a lower bound that can be checked by hand. Suppose $P(x)=\lambda+\sum_{k=1}^m\beta_k T_k(x)$ has $\beta_k\ge0$, satisfies $P(x)\le0$ in the far region, and has $P(1)\le1$. Then $P(x)\le1$ throughout the near region as well. Integration gives $p\ge\lambda+\sum_k\beta_ka_k\ge\lambda$. When $r>0$, using the maximizing weights in the formula and setting $P(x)=(r+\sum_k w_k T_k(x))/(1+r)$ gives the optimal lower bound.
+
+For the open arc, $p_{\min}>0$ precisely when $\Delta>\pi/(m+1)$. Put $\rho=\pi/(m+1)$. For $\Delta\le\rho$, rotate the uniform law on a regular $(m+1)$-gon by $\Delta$ and symmetrize under phase reversal. The nearest vertex is at distance $\Delta$ and the first $m$ moments vanish, giving $p=0$ even at the threshold. For $\Delta>\rho$, put $b_j=\sin(j\rho)$ for $1\le j\le m$, $Q(t)=|\sum_{j=1}^m b_je^{ijt}|^2$, and $H(t)=(\cos t-q)Q(t)$. By the sine recurrence above, $(\cos t-\cos\rho)Q(t)$ has zero constant term and cosine coefficient $b_mb_{m+1-k}>0$ at each $1\le k\le m$. All Fourier coefficients of $Q$ are nonnegative. Thus $H$ has positive constant term $(\cos\rho-q)\sum_j b_j^2$ and nonnegative cosine coefficients. In the far region $H\le0$, and on the whole circle $H\le H(0)=(1-q)(\sum_j b_j)^2$. If the first $m$ modes are nonnegative, the integral is at least the constant term and at most $pH(0)$. Hence
+
+$$
+p\ge\frac{(\cos\rho-q)\sum_j b_j^2}{(1-q)(\sum_j b_j)^2}>0 .
+$$
+
+At the integer endpoint $m=3$, $\Delta=\pi/3$, passing the third mode as well requires a minimum mass of exactly $1/7$. Here $q=1/2$. Consider the cubic polynomial
+
+$$
+\begin{aligned}
+P(x)&=\frac{(x-1/2)(x+3/4)^2}{49/32}\\
+&=\frac17+\frac{18}{49}T_1(x)
+            +\frac{16}{49}T_2(x)+\frac8{49}T_3(x).
+\end{aligned}
+$$
+
+The factorization gives $P\le0$ in the far region, $P(1)=1$, and the three cosine coefficients are positive, so $p\ge1/7$. Assign masses $1/7,2/5,16/35$ to the cosines $1,1/2,-3/4$, respectively. The mass of each of the last two points is split equally between the two opposite phases. In particular $\pm\pi/3$ lie on the far boundary. Substituting $T_1=x$, $T_2=2x^2-1$, and $T_3=4x^3-3x$ gives $a_1=a_2=a_3=0$ and $p=1/7$, attaining the bound. At equality all three moments must vanish. The near mass must concentrate on the unique point $x=1$ with $P=1$ (the coefficient of $T_1$ is positive), and the far mass on the two zeros $1/2,-3/4$ of $P$. Normalization and the first two moments uniquely determine the three stated masses, so the symmetric law is unique. Substituting $T_4=8x^4-8x^2+1$ yields the fourth moment.
+
+$$
+a_4=\frac17-\frac25\cdot\frac12-\frac{16}{35}\cdot\frac{31}{32}=-\frac12 .
+$$
+
+Finite test tolerances can also be converted into a mass bound. If $a_k\ge-\epsilon_k$ with $\epsilon_k\ge0$, the polynomial above gives $p\ge\lambda-\sum_k\beta_k\epsilon_k$. When $r>0$, the optimal weights yield $\min_{1\le k\le m}a_k\le\sum_k w_ka_k\le(1+r)p-r$. Mixing a far law with optimal minimum moment with mass at zero phase attains this upper bound on the minimum moment. Thus for a common tolerance $\epsilon_k=\epsilon$, the minimum mass on the circle is
+
+$$
+p_{\min,\epsilon}=\max\left\{0,\frac{r-\epsilon}{1+r}\right\}.
+$$
+
+When $r=0$, a feasible law with zero near mass already exists, so the formula still holds. In the three-mode example $r=1/6$, giving $p_{\min,\epsilon}=\max\{0,(1-6\epsilon)/7\}$.
+
+On a ring of squared radius $u>0$, the fixed-background ring coefficients from G.8 are
+
+$$
+\begin{aligned}
+g_k(u)&=J_k(u)a_k,\\
+J_k(u)&=e^{-2Du}I_k(2su)
+       =e^{-2Du}\sum_{h\ge0}\frac{(su)^{2h+k}}{h!(h+k)!}>0 .
+\end{aligned}
+$$
+
+Here $I_k$ is the modified Bessel function. If observed coefficients satisfy $\widehat g_k\ge-\tau_k$ with a certified error $|\widehat g_k-g_k|\le e_k$ for $\tau_k,e_k\ge0$, use $\epsilon_k=(\tau_k+e_k)/J_k(u)$. The smaller the multiplier, the larger the moment error allowed by the same absolute error in the reading. Conversely, if $r>0$ and $p<r/(1+r)$, at least one of the first $m$ ring coefficients is at most $-[r-(1+r)p]\min_{1\le k\le m} J_k(u)<0$. The fourth mode in the example directly gives $g_4(u)=-J_4(u)/2$.
+
+The minimum over the circle also constrains native phases. Under a finite preparation budget, let $X$ be the set of cosines of all available forward phases. With freedom to select one joint law, the actual minimum mass is given by the finite linear program
+
+$$
+\min_{\substack{v_x\ge0,\ \sum_{x\in X}v_x=1\\
+                 \sum_{x\in X}v_x T_k(x)\ge0,\ 1\le k\le m}}
+     \sum_{x\in X,\ x>q}v_x .
+$$
+
+This problem may be infeasible or have a minimum above the lower bound on the circle. If the full group $S$, arbitrary finite support and freely chosen correlated weights are allowed, then for $0<\Delta<\pi$ the native infimum equals the minimum on the circle. First mix the finitely supported optimal law on the circle with arbitrarily little mass at zero phase to make the first $m$ moments strictly positive. Then use the density of $\phi+S$ to approximate each forward representative within its own near or far region (approach boundary points from the far side), preserving the weights and strict moment signs, and symmetrize by exchange. Let the added mass tend to zero. In the three-mode example the full group cannot attain $1/7$. The unique optimal law requires zero phase, so $\phi\in S$, and it also requires $\pm\pi/3$. The finite-order elements of $S$ consist only of the quarter turns, however, so $\pi/3\notin S$. For $\Delta=\pi$ the far region contains only $\pi$, which is available exactly when $\phi\in S$. In that case zero phase is available too, and equal mass at zero and the half turn attains $p_{\min}=1/2$. Otherwise every available phase is near and $p=1$. For a prescribed preparation law, its own mass and moments must still be checked.
+
+The three-mode example at $\Delta=\pi/3$ gives $1/7$. Testing one more mode yields a stronger bound. More generally, take an integer $n\ge3$ and $\Delta=2\pi/n$, and place one vertex of a regular $n$-gon at zero. Its two neighbours mark the boundary of the open near arc.
+
+`ARGUED` Nonnegativity of the first $n-2$ modes forces $p\ge1/n$ for symmetric probability laws on the circle. The unique equality law is uniform on $G_n=\{j\Delta:0\le j<n\}$. Even with freely chosen positive frequencies, fewer than $n-2$ tests cannot guarantee this bound. Following the polynomial lower bound above, retain $q=\cos\Delta$ and construct
+
+$$
+\begin{aligned}
+b_k&=\frac{n-k+\sin(k\Delta)/\sin\Delta}{n^2},
+     \qquad 0\le k\le n-2,\\
+F_n(t)&=\left|\sum_{j=0}^{n-1}e^{ijt}\right|^2,\\
+P_n(t)&=b_0+2\sum_{k=1}^{n-2}b_k\cos(kt)\\
+      &=\frac{1-q}{n^2}\frac{F_n(t)}{\cos t-q}.
+\end{aligned}
+$$
+
+The last expression extends by continuity at $t=\pm\Delta$. Extend $b_k$ evenly and set $b_k=0$ for $|k|\ge n-1$. The sine recurrence gives
+
+$$
+\frac{b_{k-1}+b_{k+1}}2-qb_k
+ =\frac{1-q}{n^2}(n-k),\qquad 0\le k\le n-1.
+$$
+
+These are the Fourier coefficients of the product $(\cos t-q)P_n(t)$, verifying the factorization. For $h=n-k\ge2$, the numerator is $h-\sin(h\Delta)/\sin\Delta>0$ because the sine ratio sums $h$ unit complex numbers with common ratio $e^{2i\Delta}\ne1$. The sum has modulus strictly less than $h$. Since $P_n(0)=1$ and all coefficients are strictly positive, $P_n<1$ away from zero. In the far region $P_n\le0$, with zeros exactly at $G_n\setminus\{0\}$. At the boundary the double zero of $F_n$ leaves a zero after division by the simple zero of the denominator. Hence
+
+$$
+\begin{aligned}
+\mathbf{1}_{\{d(t)<\Delta\}}&\ge P_n(t),\\
+p&\ge\frac1n+2\sum_{k=1}^{n-2}b_k a_k.
+\end{aligned}
+$$
+
+If $p=1/n$ and the first $n-2$ moments are nonnegative, equality under integration concentrates the law on $G_n$ and forces $a_1=\cdots=a_{n-2}=0$. On this grid $a_{n-1}=a_1$. Symmetry makes the complex Fourier moments real, so discrete Fourier inversion gives mass $1/n$ at each vertex. This law has moments $a_k=\mathbf{1}_{n\mid k}$, giving the same minimum and unique equality law for longer prefixes and for all modes. In particular, $p_{\min}(4,\pi/3)=1/6$.
+
+To prove minimality of the number of tests, suppose a nonempty finite set $I$ of positive frequencies forces $p\ge1/n$. The compact convex hull minimax argument above applies equally to $I$. The uniform polygon attains $1/n$, so an optimal polynomial lower bound has the form $P(t)=1/n+\sum_{k\in I}\beta_k\cos(kt)$ with $\beta_k\ge0$. The empty set plainly permits a symmetrized far point mass with $p=0$. For a nonempty set, equality under integration against the uniform polygon gives $P(j\Delta)=\mathbf{1}_{j=0}$ and zero coefficients at all multiples of $n$. Group the frequencies with positive coefficients by $k\equiv\pm j\pmod n$ for $1\le j<n/2$. Discrete Fourier inversion gives total coefficient $2/n$ in each group. For even $n$, the self-opposite class $n/2$ has total coefficient $1/n$.
+
+Derivatives at these grid points vanish except possibly at $\pm\Delta$, since strictly far vertices are local maxima of the polynomial and $P$ is even. Put $L=-2P'(\Delta)\ge0$, using $P\le0$ on the far side of the boundary. In group $j$, use signed integers $\ell_k=k$ or $\ell_k=-k$ with $\ell_k\equiv j\pmod n$. The discrete sine transform of the derivative samples gives
+
+$$
+\sum_{k\equiv\pm j\bmod n}\beta_k\ell_k
+ =\frac{2L}{n}\sin(j\Delta).
+$$
+
+Indeed, the group's derivative samples are $-(\sum_k\beta_k\ell_k)\sin(jv\Delta)$, where $v$ indexes grid points, and the two boundary samples are opposite. If the group has only one frequency, write its signed integer as $\ell^{(j)}$. It must satisfy $\ell^{(j)}=L\sin(j\Delta)>0$. No such group exists when $L=0$.
+
+If two distinct groups $j,j'$ each have only one frequency, then $\sin(j\Delta)/\sin(j'\Delta)=\ell^{(j)}/\ell^{(j')}=A/B$ for coprime positive integers $A,B$. Put $\zeta=e^{i\Delta}$ and $X_j=\zeta^j-\zeta^{-j}$. By Bézout's identity the common value $X_j/A=X_{j'}/B$ is a nonzero algebraic integer. If either $A$ or $B$ exceeds $2$, every conjugate has modulus less than $1$, contradicting the nonzero integer norm. If $A=B=1$, the signed integers coincide, contradicting the distinct classes. After exchanging the groups if necessary, the remaining case is $A=2,B=1$. Every conjugate of $X_j/2$ has modulus at most $1$, so the integral norm forces modulus $1$ at this embedding as well. Thus $j\Delta=\pi/2$ and $j'\Delta\in\{\pi/6,5\pi/6\}$. These angles contradict $j\equiv2j'\pmod n$, which would follow from $\ell^{(j)}=2\ell^{(j')}$.
+
+Consequently at most one paired residue class can use only one frequency, and each other paired class needs at least two. Odd $n$ requires at least $2((n-1)/2)-1=n-2$ frequencies. Even $n$, counting the self-opposite class, requires at least $2(n/2-1)-1+1=n-2$. Every smaller frequency set therefore allows a symmetric law with $p<1/n$.
+
+Since $P_n(0)=1$, we have $2\sum_{k=1}^{n-2}b_k=1-1/n$. Under a common normalized moment tolerance $a_k\ge-\epsilon$ ($\epsilon\ge0$), the exact circle minimum for the first $n-2$ modes is
+
+$$
+p_{\min,\epsilon}=\max\left\{0,\frac{1-(n-1)\epsilon}{n}\right\}.
+$$
+
+The bound is attained by placing this mass at zero and dividing the remainder equally among the other $n-1$ vertices. This law has $a_k=1$ at multiples of $n$ and $a_k=(np_{\min,\epsilon}-1)/(n-1)$ otherwise, so the same minimum holds for all modes. Ring coefficient errors are still converted mode by mode using the multiplier $J_k(u)$ above.
+
+In this section's model with fixed gain $K=se^{i\phi}$, $D>s>0$ and equal exchange in the common frame, the infimum for the first $n-2$ tests at zero tolerance is still $1/n$ on the full abstract group $S$ with one freely chosen correlated preparation law, by the finite-mode density approximation above. Exact attainment requires the uniform law on $G_n$, in particular availability of phase zero, so $\phi\in S$. Then $G_n\subset S$ holds precisely when $n\mid4$, giving exact attainment for $n\ge3$ only when $n=4$ and $\phi\in S$. Finite budgets and actual preparations on the original 64 addresses must use their own available phases and weights.
+
+For reflection positivity in Q4, the strict gap gives a cutoff for the first negative mode, and insufficient near-match mass also forces a strictly negative mode among the tested modes. By G.8, either yields a negative volume test in an endpoint ball. Passing finitely many modes leaves the remaining modes to be determined.
+Applying these bounds at actual zero ordinates requires checking the gain, the prescribed phase law, the near-match mass or gap, and the test error bounds. For background mixtures the modes must be integrated with the actual weights. The frozen classical RH theorem supplies real part $1/2$.
+Implementing the abstract phases and weights on the 64 addresses still requires gate words for preparation and readout and a sampling rule. [Reflection positivity in Q4](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+## Five one-step probabilities determine a three-pair tolerance curve {#ou-five-threshold-joint-orthogonality}
+
+`MODEL` Draw a depth-two bilateral native word from any fixed joint distribution on its 4,096 addresses. Independently draw a Haar starting ray $x$ and use the same word $F$ twice. Let $S(t)$ be the probability that $|\langle x,Fx\rangle|\le t$. Let $T(t)$ be the probability that every pair among $x,Fx,F^2x$ passes that same test, using unit lifts. Write $a=1/2$ and $b=\sqrt3/2$. For example, words with absolute left and right scalar parts $0$ and $1$ send every ray to an orthogonal ray and return to the original ray on the second application. Thus they always pass the first test, and fail the joint test at every $t<1$. [Six conditional probability laws](https://github.com/the-omega-institute/trureturing-experiments/blob/6c716be6165625ae4f007795f82b346eb5596fc4/experiments/ch39-omega-research/replay/native-axis-order/haar-ray-angular-tolerance.md)
+
+`ARGUED` For $0\le t<1$, the six unordered classes $(0,0),(0,a),(0,1),(a,a),(a,1),(1,1)$ have first-test probabilities $t,\min(t/b,1),1,(\min(t,a)+t)/(1+a),\mathbf1_{t\ge a},0$. The mixture $S$ is affine on each of $[0,a)$, $[a,b]$, $[b,1)$. Its value at zero, jump at $a$, two changes of slope and remaining slope give five independent linear coordinates on the normalized class weights. The five inclusive readings at $0,1/4,a,3/4,15/16$ supply precisely this information by interpolation and extrapolation. Substituting the recovered weights in the joint column gives $T$ on the whole interval. Below one, $T$ determines the three weights on $(0,a),(a,a),(a,1)$. The two nuisance columns $1,t$ are independent at any two distinct informative thresholds. Three independent coordinates modulo those columns require at least five fixed readings. A missing direction can be perturbed both ways at an interior probability vector, producing actual laws with equal readings. [Inverse and lower bound](https://github.com/the-omega-institute/trureturing-experiments/blob/3c27b4a802d11284bc7f3df2d9f261667edf7f48/experiments/ch39-omega-research/replay/native-axis-order/one-step-tolerance-inversion.md)
+
+`ARGUED` Suppose each reported population value of $S$ has an unknown error of modulus at most $\varepsilon$. Fix five ordinary thresholds in $[0,1]$ before seeing the readings, with exact placement and inclusive comparisons. The estimate may be any CDF. Measure loss by uniform distance to the true $T$, taking the worst case over all class laws and admissible reading errors. For $h=2\varepsilon$ and $k=b/(1-b)$ the infimum of this worst-case error over designs and estimators is
+
+$$
+\frac12\min\{(6+2k)h,\ b+(6-5b)h,\ 1\}.
+$$
+
+When $0<h<1/(7+2k)$ the five thresholds $0,a-d,a,b,1-d$ approach the infimum as $d\downarrow0$. Every fixed finite set leaves a strict gap. The small-noise gain is the limit of the minimax error divided by $\varepsilon$ as $\varepsilon\downarrow0$. Its infimum over designs is $12+4\sqrt3$, about $18.93$. The rational five-point design above has exact small-noise gain $(180+140\sqrt3)/11$, about $38.41$. For $1/(7+2k)\le h\le1/(6+k)$, the three ordinary readings $S(0),S(a),S(b)$ already attain the bound. For larger $h$ a fixed CDF attains error $1/2$. If estimates must themselves arise from one native mixture, the exact error at $\varepsilon\ge1/2$ is $8/15$. [Small-error argument](https://github.com/the-omega-institute/trureturing-experiments/blob/00e583c91b6e594e2ed74e1cc46f0e8f2023c4a5/experiments/ch39-omega-research/replay/native-axis-order/tolerance-error-amplification.md) · [All noise levels](https://github.com/the-omega-institute/trureturing-experiments/blob/bd6e79319d2df537f6c7e5648bda8dbc9f35f29d/experiments/ch39-omega-research/replay/native-axis-order/tolerance-finite-noise-risk.md)
+
+`ARGUED` The uniform distance between two curves is the largest absolute difference at the endpoints or one-sided limits of their affine pieces. Interpolating the witness laws gives the lower bound at intermediate noise levels. For feasible readings, the midpoint of the upper and lower envelopes of compatible target curves is again a CDF. Its worst-case uniform error is at most half the diameter of the compatible family in uniform distance.
+
+`CERT` The symbolic replay checks the two extremal pairs of probability laws at the regime boundaries, the residual bounds for the four target rows at $a-,a,b,1-$ from the observation rows at $0,a,b$, and the native-mixture center for large noise. [Exact replay](https://github.com/the-omega-institute/trureturing-experiments/blob/bd6e79319d2df537f6c7e5648bda8dbc9f35f29d/experiments/ch39-omega-research/replay/native-axis-order/tolerance-finite-noise-risk.py)
+
+`MODEL` At each nonempty height cutoff $H$, give equal weight to every occurrence of a nontrivial zeta zero with ordinate $0<\gamma\le H$, counting analytic multiplicity. Apply the Appendix D sign rule to the six prime phases $\gamma\log p+\phi_p$, with fixed offsets $\phi_p$. Draw the starting ray independently from Haar measure. [Six-prime sign-word encoding in Appendix D](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)
+
+`ARGUED` The noiseless inverse applies to the resulting class law at each cutoff. By the frozen rational linear independence theorem for prime logarithms, every nonzero integer combination of the six logarithms gives a nonzero Fourier frequency. Hlawka’s unconditional equidistribution of $\{\alpha\gamma\}$ for fixed $\alpha\ne0$ makes each nonconstant Fourier average tend to zero as $H\to\infty$. Weyl’s criterion gives joint Haar equidistribution of the six phases. The word cells have Haar-null boundaries, so the empirical class law converges to the Haar class law. Each CDF mixes conditional probability curves valued in $[0,1]$, so its uniform distance to its limit is at most the total variation distance between the class laws. [Frozen prime-logarithm independence](lean:D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence) · [Ford and Zaharescu, *On the Distribution of Imaginary Parts of Zeros of the Riemann Zeta Function* (2004), §1](https://arxiv.org/abs/math/0405459v2)
+
+Chapter 3’s frozen RH theorem places these zeros on the critical line [@thm-ou-ch03-imported-rh].
+
 ## Two symmetric phase tests at a finite zero height {#ou-native-two-symmetric-finite-phase-tests-detail}
 
 `MODEL` At a uniformly sampled positive ordinate $\gamma\le T$ counted with multiplicity, let $\theta_j=\gamma\log p_j$ for $(p_j)=(2,3,5,7,11,13)$. Choose an unordered pair $a,b$ uniformly and accept a comparison with probability $(1+\cos(\theta_a-\theta_b))/2$. Independently select one of the six clocks uniformly and accept a second comparison with probability $(1+\cos\theta_j)/2$. Conditional on the ordinate and selected clocks, use independent Bernoulli draws for the two comparisons. Measure the original depth-one repeated-word event on the trials passing both tests. Conditional on the ordinate, generate its correlated gate offsets independently of the comparisons. `CERT` At $T=284$ there are 128 positive ordinates. The acceptance probability lies between $0.18682281670224314$ and $0.18682281670224315$. All twelve conditional orthogonality probabilities differ. Their smallest separation lies between $0.00000545379605506208$ and $0.00000545379605506209$.
