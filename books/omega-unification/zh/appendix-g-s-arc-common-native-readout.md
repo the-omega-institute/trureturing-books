@@ -481,3 +481,113 @@ $$
 [x^K y^D]\big((1+x)^3+12(1+x)y^2\big)^r .
 $$
 括号内正是逐帧取 $(1+x+2y)^3$ 中偶次 $y$ 项的结果。种子 $2$ 准许每帧全部门，对应计数为 $[x^K y^D]\,(1+x+2y)^{3r}$。例如两帧若距各为一，总距虽然为二，种子 $1$ 会停在第一帧。逐帧先筛再乘已经排除了这些路径。
+
+<a id="mirror-arc-octant-berry-dark-port-poles"></a>
+
+**同一条贝里回路用两种方式读相位，素幂级数的实极点还会重合吗？** 对[固定地址的第 $n$ 个球面三角形](#mirror-arc-octant-frame-origin-area-residual)，沿三条短大圆弧闭合，取定向使自旋 $1/2$ 的 Bargmann 相位为正半立体角 $\phi_n=\pi w_n/4$。这里 $w_n$ 是该三角形面积占根八分球面积 $\pi/2$ 的份额。用等幅双臂和可调参考相位建立读出模型。取正交参考相位时读归一化端口差 $X_n=\sin\phi_n$；把参考相位调回零时，读暗端口概率 $Y_n=(1-\cos\phi_n)/2$。两次使用同一个三角形与同一个几何相位。[《量子几何》§30.10 的三点 Bargmann 回路](https://github.com/the-omega-institute/trureturing-books/blob/8b0b5f905ab602b1dfdc3934afa2cc6abe9530e5/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+由 $w_n=c n^{-2}+O(n^{-3})$ 和两种读出在零相位处的泰勒展开，
+$$
+ X_n=K_2 n^{-2}+O(n^{-3}),\quad Y_n=K_4 n^{-4}+O(n^{-5}),\qquad
+ K_2=\frac{\pi c}{4}=\frac{1}{18\,22^{3/2}},\quad K_4=\frac{K_2^2}{4}.
+$$
+取 $Z_{2,n}=X_n,\ Z_{4,n}=Y_n$，对 $k=2,4$ 分别定义 $H_k(s)=\sum_{n\ge1}\Lambda(n) Z_{k,n}n^{-s}$。在 $\Re s>1-k$，Euler 乘积给出
+$$
+ H_k(s)=-K_k\frac{\zeta'(s+k)}{\zeta(s+k)}+E_k(s).
+$$
+余项级数逐项有界于常数乘 $n^{-(\Re s+k+1)}\log n$，故 $E_k$ 在 $\Re s>-k$ 全纯。按所选定向，两个序列的系数均非负。实轴收敛边界上的兰道奇点分别为 $-1,-3$，都是留数为 $K_k$ 的单极点。每个重数为 $m$ 的非平凡零点 $\rho$ 给出 $s=\rho-k$ 处留数 $-m K_k$ 的极点。书中[经典 RH 的冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)使它们分别落在 $\Re s=-3/2,-7/2$。对同一条回路，两组谱线的横移量相差二，来源是仪表对小相位的一阶或二阶响应。把帧号用作 $\Lambda$ 的整数自变量，是这项算术取样的约定。
+
+<a id="mirror-arc-octant-linear-readout-exit"></a>
+
+**同一个线性读数可以对应相差一帧的两条门历史吗？** 沿用[固定门历史的切平面](#mirror-arc-octant-frame-origin-area-residual)，把球面方向的中心投影写成 $y=\xi v_b+\eta v_d$。考虑 $312$ 子胞内部的方向，取 $\xi,\eta>0$，并避开各帧边界。第 $n$ 帧仍在 $312$ 后接 $n-1$ 个 $000$ 所指定的子胞中，当且仅当
+
+$$
+(n-\alpha)\xi+(n-\beta)\eta<1,\qquad
+\alpha=49/66,\quad\beta=55/66.
+$$
+
+这是该平面三角形两条正坐标轴截距的方程。令 $S=\xi+\eta$，$q=\eta/S$。最后一个保留这条地址的整数帧为 $\lfloor F\rfloor$，其中 $F=1/S+\alpha+(\beta-\alpha)q$。这里按约定排除了 $F$ 为整数的边界，离开指定地址之后仍可进入别的门。这个读数检验的是何时首次偏离指定门历史。
+
+给定任意整数 $M\ge2$，固定 $S=1/(M-26/33)$。分别选取 $q=1/4$ 和 $3/4$，所得 $F$ 为 $M-1/44$ 和 $M+1/44$。两个方向在第 $M-1$ 帧仍同属指定子胞，到第 $M$ 帧恰有第二个方向留在其中。两者的原始球面射线均可用有理坐标表示，因为乘 $\sqrt{22}$ 后的代表向量为 $a+(\xi Pb+\eta Pd)/3$。例如 $M=8$ 时，标量读数同为 $33/238$，末次保留帧分别是 $7$ 和 $8$。这个算例固定了所读的线性泛函。它说明角位置的第二个分量能改变整数帧判定。要把判定差换算成钟差，仍需指定沿途如何计时。
+
+在边界上，开三角形最后满足 $n<F$ 的帧是 $\lceil F\rceil-1$，闭锥最后满足 $n\le F$ 的帧是 $\lfloor F\rfloor$。若 $F$ 本身是整数，两种判定相差一帧；共享边上的实际地址还取决于边界归属约定。
+
+可以直接用整数列检验这两个方向。令 $D=33M-26$，取代表 $r_-=2Da+(14,-9,-8)$ 和 $r_+=2Da+(12,-3,-10)$。在 $B_n=[a,b+3(n-1)a,d+3(n-1)a]$ 中，依次将第一、二、三列替成 $r_\pm$，所得三个行列式分别为 $(132(M-n)-3,33,11)$ 和 $(132(M-n)+3,11,33)$，共同分母 $\det B_n=2$。第 $M-1$ 帧六项均正，第 $M$ 帧的第一项分别为 $-3,+3$，第 $M+1$ 帧则两条射线的第一项均负。作为边界对照，取 $q=1/2$，代表 $2Da+(13,-6,-9)$ 在第 $M$ 帧给出 $(0,22,22)$。
+
+首次改变三位地址的帧是末次保留帧加一。[整数机的停机帧 $T$](#mirror-arc-octant-sphere-gate-lifetime)记录首次整除拒绝。在两条射线最后保留的父胞，其替列行列式分别为 $(129,33,11)$ 和 $(3,11,33)$。依实验的顶点次序各作三次边和细分，第一条接到 $003$，第二条接到 $221$。在种子 $1$ 的协议中，前者含零个失配位对，通过第 $M$ 帧；后者含三个失配位对，在第 $M+1$ 帧首次被拒绝。
+
+<a id="mirror-arc-octant-angular-readout-conditioning"></a>
+
+**一个固定的线性读头能判定多少个帧边界？** 取[同一 $312$ 子胞](#mirror-arc-octant-linear-readout-exit)的内部，观察坐标为 $(\xi,\eta)$。记 $\ell_n=(n-\alpha)\xi+(n-\beta)\eta$，其中 $\alpha=49/66,\ \beta=55/66$。要判断一个给定的 $n\ge2$，一次线性读数 $\ell_n$ 加上阈值 $1$ 就足够。若要在整个子胞内部同时判断两个不同帧 $m>n\ge2$，任何一个预先固定的标量线性读数都不足，即使允许对这个数作任意解码。每条边界在子胞内部都有一段线段。如果观察方向的系数向量与边界法向量不平行，穿过该线段内点的某条等读数线就在边界两侧各有一点。两个帧的法向量构成的行列式是 $(m-n)(\beta-\alpha)>0$，故固定读头至多对齐一条边界。
+
+两拍各保留一个阈值判定前的实数读数 $x=\ell_n,\ y=\ell_m$，则可反解两个角坐标。例如第二个坐标满足
+
+$$
+\eta=\frac{(n-\alpha)y-(m-\alpha)x}{(m-n)(\beta-\alpha)}.
+$$
+
+若两次原始读数各有至多 $\varepsilon$ 的绝对加性误差，$\eta$ 的最坏绝对误差就是 $G_{n,m}\varepsilon$，其中 $G_{n,m}=(m+n-2\alpha)/[(m-n)(\beta-\alpha)]$；两次误差取等大反号时达到此界。相邻读数 $m=n+1$ 的增益随 $n$ 线性增长。将间隔改成 $m=2n$，增益变成 $33-22\alpha/n$，始终小于 $33$。例如 $(n,m)=(8,9)$ 和 $(8,16)$ 的增益分别为 $512/3$ 和 $743/24$。这两种方案采用相同的绝对读数精度。误差放大在这里可以归因于所选读头与帧间距，等预算路径的物理钟差则需要独立的计时数据。
+
+这两个角坐标还可用真正垂直的方向读取。因为 $v_d\cdot(v_b-v_d)=0$，故 $y=S v_d+\xi(v_b-v_d)$ 给出切平面内的正交分解。沿 $(1,0,-1)/\sqrt2$ 和 $(1,-3,1)/\sqrt{11}$ 的投影分别是 $(\sqrt{11}/66)S$ 和 $(\sqrt{8}/66)\xi$。因此前一实验相同的 $S$ 也对应相同的第一条正交投影；加读第二条便能恢复 $\ell_n=(n-\beta)S+(\beta-\alpha)\xi$，判定任意给定的帧。
+
+<a id="mirror-arc-octant-berry-divisor-overlap"></a>
+
+**同一只贝里读头能从乘积缺额读出两个整数是否互素吗？** 固定[上述两种读数](#mirror-arc-octant-berry-dark-port-poles)中的任意一种，记为 $Z_n$。沿 $312$ 后反复取 $000$，每次留下的角子胞都是真子三角形，面积严格减小。相位处在 $0<\phi_n<\pi/2$，故 $X_n=\sin\phi_n$ 和 $Y_n=(1-\cos\phi_n)/2$ 均严格递减且为正。对正整数 $N$，按整除关系取有限乘积
+
+$$
+ P_Z(N)=\prod_{p^j\mid N,\ j\ge1}p^{Z_{p^j}},\qquad W_Z(N)=\log P_Z(N).
+$$
+
+乘积遍历素数 $p$ 及其整除 $N$ 的各次正幂，$P_Z(1)=1$。这一定义给出 $P_Z(MN)\le P_Z(M)P_Z(N)$，取等当且仅当 $M,N$ 互素。
+
+具体地，令 $\Delta_Z=W_Z(M)+W_Z(N)-W_Z(MN)$。对每个共有素数 $p$ 写 $a=v_p(M),\ b=v_p(N)$。则
+
+$$
+\begin{aligned}
+ \Delta_Z&=\sum_{p\mid\gcd(M,N)}\log p\sum_{j=1}^{b}\bigl(Z_{p^j}-Z_{p^{a+j}}\bigr)\\
+ &\ge\sum_{p\mid\gcd(M,N)}(\log p)(Z_p-Z_{p^2}).
+\end{aligned}
+$$
+
+逐素数拆开有限乘积便得等式。内层各项严格为正，在 $a,b\ge1$ 时以 $a=b=1$ 为唯一最小点。这也给出下界取等的完整条件。$M=12,N=18$ 时，缺额为 $(\log2)(Z_2-Z_8)+(\log3)(Z_3-Z_{27})$，相位正交读数约为 $0.00036678001$，暗端口约为 $2.65658\cdot10^{-8}$。对只共享一个大素数且两侧指数均为一的情形，读数 $Z_{k,n}$ 的缺额渐近于 $K_k(\log p)/p^k$。两只读头都能在精确算术下判定互素，随 $p$ 增大所需的绝对分辨率分别由 $k=2,4$ 控制。该有限乘积判据只用读数的单调性。
+
+## 几何准备
+
+<a id="mirror-arc-octant-sphere-gate-lifetime"></a>
+
+**均匀选取根八分球上的一个方向，沿其唯一地址逐帧执行门，平均要等多少帧才第一次拒绝？** 固定[上一实验](#mirror-arc-gate-round-address-Landau)的种子 $1$ 和每帧六比特码，边界上的方向可任意择边。沿同一个方向读取全部帧，每次成功后将整数四元数带入下一帧。令 $T$ 是第一次拒绝的帧号（从一计数），$S_r=\Pr(T>r)$。对于这一个取样约定，$\mathbb E T<\infty$，而 $\mathbb E T^2=\infty$。这两个结论只涉及帧数。
+
+先在 $x+y+z=1$ 平面上均匀取点，记相应尾概率为 $S_r^{\rm pl}$。设某父胞的三列整数高度为 $h=(a,b,c)$，即每列的坐标和。孩子按照 $0,1,2,3$ 将高度变为 $(a,a+b,a+c),(a+b,b,b+c),(a+c,b+c,c),(b+c,c+a,a+b)$。写 $hD_w$ 为按三位词 $w$ 更新的高度行。孩子的平面面积除以父胞面积，等于 $2^{k}abc/\prod_i(hD_w)_i$，其中 $k$ 为词中中心位 $3$ 的数目。三个高度满足三角不等式，从根胞开始用四式归纳即可。在深 $n$，最大高度与最小高度之比至多 $n+1$，因为角步使该比值最多增加一，中心步的两两和比值至多是原比值。整数递推中的边和始终本原。[原书 §30.7 的归纳](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L330-L338)
+
+对任何已通过的父胞，下一帧的拒绝词集合 $\mathcal F$ 由数字 $1,2$ 的合计次数为奇数的 32 个词组成。当最小列位于 $0$，以最小高度归一，并可交换角 $1,2$，写高度为 $(1,t,t+\delta)$，其中 $t\ge1,\ 0\le\delta\le1$。对每个 $w\in\mathcal F$ 置 $\ell=(0,1,1)D_w$。把上面的四个显式更新式作三次，得到所有拒绝词的 $\ell_i\ge1$。按 $k=0,1,2$ 分组，对应的 $\sum_{w\in\mathcal F,\ \#3=k}2^k/\prod_i\ell_i$ 分别为 $793/450,10/9,62/225$，和为 $L=1417/450$。这三个有理数可用同一条递推复算：从行 $(0,1,1)$ 出发遍历四个孩子三次，保留奇数差位的叶节点，反转各叶的高度乘积后乘上 $2^k$ 并求和。
+
+每个 $(1,0,\delta)D_w$ 的分量至多 $8$，因为一次更新最多将当前最大值倍增。故 $(hD_w)_i\le(t+8)\ell_i$，而 $abc\ge t^2$。平面上下一帧的拒绝概率至少 $Lt^2/(t+8)^3\ge L/(t+728)$，最后用到 $t\ge1$。若最小列位于 $i=1$ 或 $2$，词 $iii$ 本身即拒绝。保留最小高度 $a$ 三步，另两高度 $b,c$ 变为 $b+3a,c+3a$，故单词拒绝率至少 $bc/((b+3a)(c+3a))\ge1/16$。在第 $r$ 帧已通过时深度为 $3r$，两种情形都给出拒绝概率下界 $L/(3r+729)$。于是
+
+$$
+S_r^{\rm pl}\le\prod_{j=0}^{r-1}\left(1-\frac L{3j+729}\right)
+=O\!\left((r+1)^{-1417/1350}\right).
+$$
+
+上界来自 $\log(1-u)\le-u$ 和调和和估计。径向投影的面积雅可比 $1/(\sqrt3\|x\|^3)$ 在整个根单纯形上有正的上下界，故同一尾部的球面概率 $S_r$ 也满足这个上界。始终选择 $000$ 的子胞每步都通过，其平面相对面积为 $(3r+1)^{-2}$，所以上述雅可比下界又给出 $S_r\ge c(3r+1)^{-2}$，其中 $c>0$。由尾和公式，所有 $0<q<1417/1350$ 的 $\mathbb E T^q$ 有限。$\mathbb E T^2=\sum_{r\ge0}(2r+1)S_r$ 被一条发散的调和和从下控制。前文的亮端通过概率满足 $S_r/2\le V_r\le S_r$，由此 $\sum_r V_r64^{-rs}$ 在 $s=0$ 处收敛，而沿实轴趋近零时导数趋于负无穷。
+
+<a id="mirror-arc-gate-round-address-Landau"></a>
+
+**同样的 32 个门，每帧都能执行时，在父球面上占多大面积？** 取整数种子 $1$。沿用[逐位交织的门编码](#mirror-arc-interleaved-octant-gate-domain)，每帧外部指定一门，输出属于整数四元数就带入下一帧。经过 $r$ 帧共有 $32^r$ 条通过记录。固定记录的抽样后，在胞内部测量亮端口，取 $P(A)=(1+K\cos(\theta_*-A/2))/2$。$A$ 是根球面上的子胞立体角。正向最短边闭环臂带一额外零点谱拍和相对偏置 $\theta_*=\cos\theta_*$，另一臂作恒等输运。由[经过定向校准的二臂读数](#mirror-arc-octant-attention-li-positive-readout)，谱核 $0<K<1$ 来自登记的[经典黎曼猜想](lean:D5/S3/Zeros/GRH.riemannHypothesis)和 Li 权。$0<A\le\pi/2$ 且 $0<\theta_*<1$ 给出 $1/2\le P(A)\le1$。一次实验的不同地址留在不同记录中。
+
+在相同的通过集合 $\mathcal H_r$ 上，令 $U_r=64^{-r}\sum_{h\in\mathcal H_r}P(A_h)$ 为等地址抽样的成功亮端概率，$V_r=\sum_{h\in\mathcal H_r}(2A_h/\pi)P(A_h)$ 为在原八分球均匀选一方向时的对应概率。曲边上的地址歧义只占零面积。第一种实验有 $2^{-r-1}\le U_r\le2^{-r}$。第二种实验中，连续 $r$ 次指定 $000$ 自身就贡献正质量。该门两侧旋子相同，对种子 $1$ 的每次作用都返回 $1$。置 $n=3r$，其原始顶点是 $e_1,ne_1+e_2,ne_1+e_3$，有向行列式为一。短弧三角的固角公式给出
+$$
+A_n=2\arctan\!\left((\sqrt{n^2+1}+n)^{-2}\right)\sim\frac{1}{2n^2}.
+$$
+因此 $1\ge V_r\ge A_{3r}/\pi$。三帧时门计数为 $32768$，数值遍历给出 $U_3\simeq0.1086558443,\ V_3\simeq0.1079523434$。在前三帧，两个数值接近。[§30.7 球面递推](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)
+
+对两种仪器都以 $64^r$ 作狄利克雷尺度。夹在两个几何级数之间，$\sum_r U_r64^{-rs}$ 的实收敛横坐标恰为 $-1/6$。对 $\sum_r V_r64^{-rs}$，$V_r\le1$ 保证在 $\Re s>0$ 绝对收敛，单一角胞的多项式下界使每个实 $s<0$ 的通项不能趋零。故实横坐标恰为零。更具体地，在 $\sigma>0$ 逐项求导，负导数 $(\log64)\sum_r rV_r64^{-r\sigma}$ 在 $\sigma\downarrow0$ 时趋于正无穷，因为连续角胞已给出调和级数的下界。这一步没有用到 $\sum V_r$ 本身在边界的收敛性。两种取样法使用相同的整除门、同一初态和相同相位标定。可观测的差异来自地址所带的概率质量。
+
+<a id="mirror-arc-octant-attention-li-positive-readout"></a>
+
+**两条正交路线在同一终点会合时，自指角加在哪一臂？** 令 $F$ 沿 $e_1\to e_2$ 输运初态，$D$ 沿 $e_1\to m\to e_2$ 输运同一初态。这里各边使用最短门，初态在 $e_1$ 的正本征射线上。沿地板去、沿绕行臂返回，有向三角形 $e_1,e_2,m$ 的立体角记为 $A\ge0$。在初态射线上 $D^\dagger F=e^{-iA/2}$，其共轭 $F^\dagger D=e^{+iA/2}$。地板重合、枢轴 $m=[1:1:1]$ 和极点 $m=e_3$ 分别给出 $A/2=0,\pi/12,\pi/4$。[§30.10 的旋子、局部预算与自指角](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+在书中采用的[冻结经典黎曼猜想](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，非平凡零点的 $z_\rho=1-1/\rho=e^{i\varphi_\rho}$ 位于单位圆上。零点按解析重数计，取 $\lambda_j=\sum_\rho(1-\cos(j\varphi_\rho))$，$\lambda_{-j}=\lambda_j$。由零点计数 $\sum_\rho|\rho|^{-2}<\infty$，而 $2(1-\cos\varphi_\rho)=|\rho|^{-2}$ 且 $1-\cos(j\varphi)\le j^2(1-\cos\varphi)$。故 $\lambda_1>0$ 且各固定 $j$ 的和绝对收敛。用 $w_\rho=(1-\cos\varphi_\rho)/\lambda_1$ 归一化。共轭配对与余弦加法式给出 $K(k)=\sum w_\rho z_\rho^k=(\lambda_{k+1}-2\lambda_k+\lambda_{k-1})/(2\lambda_1)$。二臂二次型是模平方的正权平均，矩阵本征值为 $1\pm|K(k)|$。[Li 零点和](https://websites.umich.edu/lagarias/doc/bombieri.pdf)
+
+两臂取同一零点。把相对偏置 $\delta$ 和 $k$ 个额外谱拍都施于地板臂，亮端口为 $P_F=\frac14\mathbb E\|D\psi+e^{i\delta}z_\rho^k F\psi\|^2=(1+K(k)\cos(\delta-A/2))/2$。施于绕行臂则读出 $P_D=(1+K(k)\cos(\delta+A/2))/2$。取 $\,\delta=\theta_*=\cos\theta_*$ 是仪器标定。由 $\lambda_1\simeq0.023095709,\lambda_2\simeq0.092345735$，有 $K(0)=1,\ K(1)\simeq0.999196807$。对上述三个枢轴，$k=0$ 时 $P_F$ 依次为 $0.869543,0.944123,0.999464$，$P_D$ 为 $0.869543,0.769779,0.523148$。$k=1$ 时相应为 $0.869246,0.943766,0.999063$ 和 $0.869246,0.769562,0.523130$。谱拍由仪器指定。改变 $k$ 的符号保持 $K(k)$。
+
+按 §30.10 的注意力模型，平面内预算为 $1/5$，跨越深度 $3/5$ 的阱要求借额 $b>2/5$，准备选定枢轴还须支付其曲率税。$b=1/2$ 可付中心枢轴的 $1/3$，极点须付 $1$。根层外部可借预算为零，模型另给出自对偶预算 $\kappa^*=1/2$。将自指角接到探测器是可更改的实验选择。由这组静态读数推断引力或物理时间方向还需动力学和时钟观测。

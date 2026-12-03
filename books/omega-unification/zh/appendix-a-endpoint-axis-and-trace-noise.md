@@ -364,7 +364,7 @@ $$
 R_{1,T}^*(\gamma)=\frac12-\frac{\gamma^{-8}}{73728}+O(\gamma^{-10}).
 $$
 
-这保留首项，固定实际物理轴及有限 $\gamma$ 时的精确最优风险仍未确定。
+这保留首项；对固定实际物理轴，下节的[坐标参照轴精确等式](#ou-body-native-coordinate-reference-risk)还确定了所有充分大有限 $\gamma$ 的最优风险。
 
 **两次调用已能破坏精确 Haar 等式。** 考虑命题“上述单对最优风险对均匀 $T$ 仍恒等于 $s^2/2$”。取 $w=1/2$、$a=\sqrt3/2$、$u=(1,1,1)/\sqrt3$、$v=-u$，两提升都是 Hurwitz 半单位。参照轴的 $T$ 轨道由四个符号向量 $\eta\in\{\pm1\}^3$、$\eta_1\eta_2\eta_3=1$ 给出，各概率 $1/4$。写
 
@@ -429,6 +429,14 @@ p=1-(w^2+a^2\kappa)^2,\qquad
 p\le D_T^*\le\min\{1,p+2wa^3|XY|\}.
 $$
 
+若满足充分条件 $\sqrt3\,a|XY|\le w(1+Z)$，则两种调用顺序各自精确满足
+
+$$
+D_T^*=D_H^*=p,\qquad R_T^*=R_H^*=\frac{(w^2-a^2Z)^2}{2}.
+$$
+
+该条件包含等号边界，对任意单位 $v$ 在 $0\le a\le1/2$ 全部成立，无须 $XY=0$。[矩附录中的完整证明](appendix-a-native-haar-moment-denominators.md#ou-native-coordinate-reference-exact-risk)给出显式 Choi 证书，并由纯化推导涵盖全部允许策略的上界。下面的区间不需要这一附加条件，在更大角度仍可使用。
+
 为推导此界，写 $R=D_sC^\ell$，其中三种循环与满足 $s_xs_ys_z=1$ 的四组符号独立均匀。置 $r=Ru,t=Rv$，并按 $(i,j,k)=(x,y,z),(y,z,x),(z,x,y)$ 登记循环。每个 $r=\epsilon e_i$（$\epsilon=\pm1$）的概率为 $1/6$。给定它，$s_i=-\epsilon$，其余两组符号等概率且 $s_js_k=-\epsilon$，故
 
 $$
@@ -486,7 +494,7 @@ $$
 =\left(\frac1{6\cdot384^3}+o(1)\right)\gamma^{-14}.
 $$
 
-这里 $w\to1$，系数为 $(\sqrt2/384)^3(\sqrt2/24)=1/(6\cdot384^3)$。这将此前 $O(a^3)=O(\gamma^{-12})$ 的风险差上界加强到 $O(\gamma^{-14})$。实际分支在充分大高度有 $XY\ne0$，其有限高度精确风险是否仍等于 Haar 最优值，仍是开放问题。
+这里 $w\to1$，系数为 $(\sqrt2/384)^3(\sqrt2/24)=1/(6\cdot384^3)$。这将此前 $O(a^3)=O(\gamma^{-12})$ 的风险差上界加强到 $O(\gamma^{-14})$。实际分支虽在充分大高度有 $XY\ne0$，但 $a\to0$，故由上述精确等式，所有充分大的源零点高度均有 $R_T^*=R_H^*$，在该范围内风险差精确为零；现有渐近余项不提供显式数值高度阈值。一般更大角度下，条件之外的精确最优值仍需另行判定。
 
 ## 相同边缘信道下的原生共享标架增益 {#ou-body-native-equivalent-marginals}
 
