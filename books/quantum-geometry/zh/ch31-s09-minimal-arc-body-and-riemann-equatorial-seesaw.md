@@ -264,6 +264,26 @@ $$
 
 故末项主导 $K_n(-1,-1)=\sum_{j<n}|\varphi_j(-1)|^2$。精确统一容错预算满足 $\eta_n\sim|\varphi_{n-1}(-1)|^{-2}$，且 $\eta_{n+1}/\eta_n\to0$。
 
+### 逐滞后误差与 Cayley 最小特征值 {#sec-ch31-9-cayley-lag-eigenvalue-ratio}
+
+`ARGUED` 沿用经典 RH 条件，记 $\mu_n$ 为 $T_n$ 的最小特征值，$\eta_n=1/K_n(-1,-1)$ 为统一实滞后误差预算。则
+
+$$
+\frac{\mu_n}{\eta_n}\sim\sqrt{\pi n}.
+$$
+
+次数 $m$ 的首一正交多项式 $P_m$ 是乘以 $z$ 在次数小于 $m$ 的空间上的压缩算子的特征多项式。在单项式基下，算子将其余单项式提升一阶，将末个单项式送至 $z^m-P_m$。取迹的实部便得 $\sum_{P_m(a)=0}(1-\operatorname{Re}a)=\sum_{j<m}\langle(1-\operatorname{Re}z)\varphi_j,\varphi_j\rangle$。对 Cayley 节点，由零点计数有 $\sum_\ell(1-\operatorname{Re}z_\ell)=\frac12\sum_\ell|1-z_\ell|^2<\infty$，故 Bessel 不等式给此迹一致上界。根都在支撑的凸包内，且 $1-|a|^2\le2(1-\operatorname{Re}a)$。
+
+把 $P_m$ 的绝对系数归一为总和一。每个实根给出 $(x+a)/(1+a)$ 在零和一次的两个权重，每对共轭根给出 $(x^2+2\operatorname{Re}a\,x+|a|^2)/(1+2\operatorname{Re}a+|a|^2)$ 在零、一次和二次的三个权重。全体系数是这些独立整数变量的分布卷积。在 $a=1$，两种因子分别贡献方差 $1/4$ 和 $1/2$，偏离量至多为常数乘 $1-\operatorname{Re}a$。总方差因而是 $V_m=m/4+O(1)$。由紧支撑在开右半平面的条件，每个因子在零和一次的概率都有统一正下界。
+
+令 $\chi_r$ 为每个因子的特征函数。$\prod_r|\chi_r(t)|^2$ 在 $[-\pi,\pi]$ 上不超过 $e^{-cm t^2}$，在零的固定邻域内其对数为 $-V_m t^2+O(m t^4)$。由 Parseval 恒等式，归一系数平方和等于 $(2\pi)^{-1}\int_{-\pi}^{\pi}\prod_r|\chi_r(t)|^2dt$，渐近于 $1/\sqrt{\pi m}$。归一因子是 $|P_m(-1)|$，所以
+
+$$
+\|\operatorname{coeff}\varphi_m\|_2^2\sim\frac{|\varphi_m(-1)|^2}{\sqrt{\pi m}}.
+$$
+
+由前一节的 Szegő 递推，相邻平方取值之比趋于无穷，平方系数范数也有同样性质。再生核渐近于末项平方取值，而 $\lambda_{\max}(T_n^{-1})$ 介于末项平方系数范数与全部平方系数范数之和之间，两者渐近相等。用 $K_n(-1,-1)$ 除以 $\lambda_{\max}(T_n^{-1})$ 即得上式。
+
 ## 31.9.2 为什么锁死在 1/2？从 2026 形式化证明架构看圆弧链的三大“拉锯平衡” {#sec-ch31-9-2}
 
 如 [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) 四次对称整函数反例所示，单凭反射方程 $\xi(s) = \xi(1 - s)$ 本身并不足以阻止零点滑出临界线。为了严格锚定下文对临界线锁死机制的剖析，我们将本书锁文件中关于完备 $\xi$ 端点与反射、凯莱单位圆与托普利茨正定、积分显式公式与平方根阈值、有理阿代尔乘积守恒以及经典 RH 与狄利克雷 GRH 的十条通用冻结定理（绿色 **`LEAN ✓`**）完整列出：

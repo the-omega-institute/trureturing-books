@@ -264,6 +264,26 @@ $$
 
 Consequently the last term dominates the sum $K_n(-1,-1)=\sum_{j<n}|\varphi_j(-1)|^2$. The exact uniform budgets satisfy $\eta_n\sim|\varphi_{n-1}(-1)|^{-2}$ and $\eta_{n+1}/\eta_n\to0$.
 
+### Entrywise lag errors and the least Cayley eigenvalue {#sec-ch31-9-cayley-lag-eigenvalue-ratio}
+
+`ARGUED` Under the same classical RH input, write $\mu_n$ for the least eigenvalue of $T_n$ and $\eta_n=1/K_n(-1,-1)$ for its uniform real-lag budget. Then
+
+$$
+\frac{\mu_n}{\eta_n}\sim\sqrt{\pi n}.
+$$
+
+The degree-$m$ monic orthogonal polynomial $P_m$ is the characteristic polynomial of multiplication by $z$ compressed to degrees below $m$. In the monomial basis the operator shifts each monomial up by one and sends the final monomial to $z^m-P_m$. Taking the real part of the trace gives $\sum_{P_m(a)=0}(1-\operatorname{Re}a)=\sum_{j<m}\langle(1-\operatorname{Re}z)\varphi_j,\varphi_j\rangle$. On the Cayley nodes $\sum_\ell (1-\operatorname{Re}z_\ell)=\frac12\sum_\ell|1-z_\ell|^2<\infty$ by zero counting, so Bessel's inequality bounds this trace uniformly. The roots are in the convex hull of the support and satisfy $1-|a|^2\le2(1-\operatorname{Re}a)$.
+
+Normalize the absolute coefficient sequence of $P_m$ to sum to one. It is the convolution of the degree-zero and degree-one weights of $(x+a)/(1+a)$ for each real root, and of the three weights of $(x^2+2\operatorname{Re}a\,x+|a|^2)/(1+2\operatorname{Re}a+|a|^2)$ for each conjugate pair. Regard the factors as independent integer-valued variables. Their variances at $a=1$ are $1/4$ and $1/2$, respectively. Their deviations are bounded by a constant times $1-\operatorname{Re}a$. Hence total variance $V_m=m/4+O(1)$. The probabilities at both zero and one are bounded below for every factor by compact right-half-plane support.
+
+If $\chi_r$ is each factor's characteristic function, the product of the $|\chi_r(t)|^2$ is bounded by $e^{-cm t^2}$ on $[-\pi,\pi]$ and has logarithm $-V_m t^2+O(m t^4)$ on a fixed neighborhood of zero. Parseval's identity gives the squared norm of the normalized coefficient sequence as $(2\pi)^{-1}\int_{-\pi}^{\pi}\prod_r|\chi_r(t)|^2dt\sim1/\sqrt{\pi m}$. Since the normalization is $|P_m(-1)|$, we obtain
+
+$$
+\|\operatorname{coeff}\varphi_m\|_2^2\sim\frac{|\varphi_m(-1)|^2}{\sqrt{\pi m}}.
+$$
+
+The ratios of successive squared evaluations tend to infinity by the preceding Szegő argument. The squared coefficient norms have the same property. The kernel is asymptotic to its last squared evaluation, and $\lambda_{\max}(T_n^{-1})$ is between the last squared coefficient norm and the sum of all squared coefficient norms, which are asymptotically equal. Dividing $K_n(-1,-1)$ by $\lambda_{\max}(T_n^{-1})$ gives the ratio above.
+
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
 As the symmetric quartic counterexample in [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) proved, functional symmetry $\xi(s) = \xi(1 - s)$ alone cannot prevent zeros from drifting off the critical line. To anchor our analysis of the critical-line locking mechanism on machine-checked ground, we first record the ten general frozen theorems (green **`LEAN ✓`**) covering completed-$\xi$ reflection and endpoints, Cayley midline and Toeplitz circle positivity, the integrated explicit formula and RH power threshold, the rational Adelic product formula, and classical RH alongside Dirichlet GRH:
