@@ -200,7 +200,7 @@ $$
 
 ## 删除正交接点时的有符号投影回路 {#ou-projector-cycle-right-join-coarsening}
 
-取至少三个单位射线组成有序回路，令 $P_j=q_jq_j^{\mathsf T}$，迹是相邻提升重叠的循环乘积，包含闭合一边。假设各重叠非零。记 $\tau=\operatorname{tr}(P_0\cdots P_{n-1})$，以 $\tau_{\setminus i}$ 表示删除 $P_i$ 后的迹。第二个等号要求两条相接弧段的角长均在 $(0,\\pi/2)$。约去未受影响的边因子得
+取至少三个单位射线组成有序回路，令 $P_j=q_jq_j^{\mathsf T}$，迹是相邻提升重叠的循环乘积，包含闭合一边。假设各重叠非零。记 $\tau=\operatorname{tr}(P_0\cdots P_{n-1})$，以 $\tau_{\setminus i}$ 表示删除 $P_i$ 后的迹。第二个等号要求两条相接弧段的角长均在 $(0,\pi/2)$。约去未受影响的边因子得
 
 $$
 \frac{\tau_{\setminus i}}{\tau}
