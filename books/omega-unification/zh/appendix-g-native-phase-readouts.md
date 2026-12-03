@@ -292,6 +292,24 @@ $$
 
 七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
 
+## 素数标签丢失后怎样辨认纵标的符号？ {#ou-prime-anonymous-signed-ordinate}
+
+`MODEL` 在等时的一转与两转腰球路线上，两个指针各有一半的平方范数留在子午记忆中。读取归一化角向分量，将它们视为方位 $\alpha_1,\alpha_2$ 的两条平面直线。一次实验固定同一个带符号纵标 $\gamma$ 和未知的共同相位原点 $t$。对每个预定素数 $p$，在探针方位 $t+\gamma\log p+\theta_j$ 处测得三个无序平方重叠对 $\{A_j,B_j\}$，其中 $\theta_j=0,\pi/6,\pi/3$ 按固定手性标定。报告保留档位与组内配对，擦去所属素数。由经典 RH，所用归一化 Mellin 乘子为 $p^{4(\rho-1/2)}=p^{4i\gamma}$。这两条腰球路线的角向内积为 $47959/48841$，每份理想报告中至少有一档的两项重叠相差超过 $0.16$。[等时腰球输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [@thm-ou-ch03-imported-rh]
+
+`ARGUED` 令 $\bar\alpha=(\alpha_1+\alpha_2)/2$、$q_j=e^{4i\theta_j}$。将两个倍角余弦相乘，得到 $P_j=(2A_j-1)(2B_j-1)=\cos^2(\alpha_1-\alpha_2)-1/2+\Re(z_pq_j)/2$，其中 $z_p=e^{4i(t-\bar\alpha)}p^{4i\gamma}$。三个 $q_j$ 为单位根，故 $z_p=(4/3)\sum_j P_j\overline{q_j}$。任取三份报告，写
+
+$$
+\mathcal T(z_1,z_2,z_3)=\frac{((z_1+z_2+z_3)/3)^3}{z_1z_2z_3}.
+$$
+
+共同转动和置换保持 $\mathcal T$，纵标反号使其共轭。固定探针手性给出了这一符号比较的方向。对单位相位，第二个基本对称式等于相位乘积乘以相位和的共轭。若两个 $\mathcal T$ 相等，先以共同转动对齐两组三相位的和与积（和为零时用积之比的任一立方根），就对齐了以三相位为根的三次多项式。
+
+`NUM` 用首两枚正纵标的区间及其负像作为四项目录，预定素数 $2,11,13,17,19$。第一枚正纵标在 $2,11,13$ 上给出 $\Im\mathcal T\approx-0.035068$。四个目录项各有十种三素数组合，跨目录共 $600$ 次比较，区间界给出每次 $\mathcal T$ 距离均大于 $0.006040$。[§C.8 首两枚正纵标的区间证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [三相位区间计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359186456)
+
+`ARGUED` 设至多整份替换一份报告，其余原始重叠逐项误差至多 $e=47\times10^{-6}$。先把重叠截入 $[0,1]$，则 $P_j$ 误差至多 $4e$。三个实误差乘 $q_j$ 的向量和，在误差盒顶点取最大模 $8e$，故估计相位的弦误差至多 $32e/3$。用同一个相位原点，将每个候选拟合到至少四份报告上的不同素数。两个候选至少共用三份，理想相位在每份至多相差 $64e/3$。对单位相位，逐项替换三次幂和共轭乘积中的因子，得到 $\mathcal T$ 的变化至多为最大弦误差的六倍。于是两个拟合的 $\mathcal T$ 至多相差 $128e=0.006016$，四项目录中只有真项可行。
+
+只有两份报告时，反号仍可同读。置 $w_p=e^{2i\gamma\log p}$、$w_q=e^{2i\gamma\log q}$，把共轭后的两相位共同乘以 $w_pw_q$ 就会交换两者。变更共同原点可实现这次转动，两份原始报告也随之互换。因此这个目录中恰需三份完整报告。若预知哪一份缺失，安排四份就够。若可能有一份任意替换，安排四份时可将两份共同报告与两种符号各自的一份额外报告拼在一起，两种符号便各能解释其中三份，所以恰需五份。[带素数标签的四素数读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations) · [反号同读构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359186456)
+
 ## 整数角间隙何时取到首个负模的上界？ {#ou-fiber-integer-gap-endpoint}
 
 §G.8 的首个严格负模定理给出 $k_{\min}\le\lfloor\pi/\Delta\rfloor$，其中所有相位都与零相位相距至少 $\Delta$。在整数端点 $\Delta=\pi/m$，取等要求全部相位落在一个以 $\pm\Delta$ 为最近顶点的正 $m$ 边形上，且各点等权。[G.8 配对高斯核与首个严格负模定理](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)

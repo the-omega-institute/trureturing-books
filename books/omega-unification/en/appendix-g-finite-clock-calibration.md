@@ -82,8 +82,7 @@ If either batch is absent, these constructions make the observed laws equal for 
 
 ## Clock gaps, single gain and reconstruction thresholds on orthogonal detours
 
-<a id="mirror-arc-orthogonal-octant-clock-matching"></a>
-<a id="schedule-orthogonal-octant-clock-matching"></a>
+<a id="mirror-arc-orthogonal-octant-clock-matching"></a><a id="schedule-orthogonal-octant-clock-matching"></a>
 
 **When can one orthogonal great-circle step and a detour of two orthogonal steps on $S^3$ finish with matching clocks?** `MODEL` Take the ultrastatic metric $ds^2=-dt^2+R^2d\Omega_3^2$ with unit light speed. In unit rotor coordinates put $p=1$, $q=i$ and $m=j$. Compare $p\to q$ with $p\to m\to q$ along minor great-circle arcs. Each leg joins orthogonal endpoints and has length $L=\pi R/2$. The two detour tangents at $m$ are also perpendicular. The common endpoints here are orthogonal to one another. The clocks leave the same event and arrive at $q$ at coordinate time $T$. Allow waiting and ideal speed changes, with forward travel along the guides and speed cap $0<w\le1$.
 
