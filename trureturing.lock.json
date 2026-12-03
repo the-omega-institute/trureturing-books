@@ -16210,6 +16210,19 @@
       "line": 36,
       "signature": "theorem finite_stage_expansion (S E : ℕ → ClosedSubmodule ℝ H) (hstep : ∀ k, (S (k + 1)).toSubmodule = (S k).toSubmodule ⊔ (E (k + 1)).toSubmodule) (hshell : ∀ k, (E (k + 1)).toSubmodule ≤ (S k).toSubmoduleᗮ) (n : ℕ) : (S n).toSubmodule = (S 0).toSubmodule ⊔ finiteShellSpan E n ∧ (⊤ : Submodule ℝ H) = (S 0).toSubmodule ⊔ finiteShellSpan E n ⊔ (S n).toSubmoduleᗮ ∧ (S n).toSubmoduleᗮ = (E (n + 1)).toSubmodule ⊔ (S (n + 1)).toSubmoduleᗮ"
     },
+    "D5/S3/Observer/Tomography/OctantClockKernel.octant_clock_kernel_and_two_axis_recovery": {
+      "module": "D5/S3/Observer/Tomography/OctantClockKernel",
+      "name": "D5.S3.Observer.Tomography.OctantClockKernel.octant_clock_kernel_and_two_axis_recovery",
+      "kind": "theorem",
+      "statement_id": "sha256:e88ee83798171ca0cafca863ab8f111ec4523f36dc7734328d31cb29eca35cba",
+      "line": 47,
+      "signature": "theorem octant_clock_kernel_and_two_axis_recovery (c : Coefficients) (s : ℝ) (hs : s ≠ 0) : (octantDark c s ↔ traceFreeDiagonal c) ∧ (octantDark c s ∧ rate c s 0 0 = 0 ∧ rate c 0 s 0 = 0 ↔ traceFreeDiagonal c ∧ c.xx = 0 ∧ c.yy = 0 ∧ c.zz = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/WindowRegister.clockMatrix": {
       "module": "D5/S3/Observer/WindowRegister",
       "name": "D5.S3.Observer.WindowRegister.clockMatrix",

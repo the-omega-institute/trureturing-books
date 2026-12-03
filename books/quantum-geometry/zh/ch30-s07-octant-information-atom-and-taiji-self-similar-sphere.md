@@ -263,6 +263,14 @@ $$
 
    在射影球面上呈周期 $3$（$120^\circ$ 三拍闭合），在旋量双覆叠上呈周期 $6$（[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)），证明时间、空间与相位只是同一枚原胞在 $120^\circ$ 轮换下的三个平权侧面；
 
+   `ARGUED` 把原胞的方向用来校准上一节的六位双侧门。保持门及读头固定，把输入旋量改为 $q=(a,bn)/N$，其中 $n$ 是单位方向，$N=\sqrt{a^2+b^2}$，$a\ge4b>0$。对完整旋量用欧氏弦长，对射影旋量取两种整体符号中较短的弦。写 $M=\max_i|n_i|$、$S=\sum_i|n_i|$，两种读法下，64 个地址中两个不同地址间的最小距离均为
+   $$
+   d(n)=\frac bN\min\!\left(2\sqrt{1-M^2},\sqrt{3-S^2}\right).
+   $$
+   坐标轴与体对角线上都有地址重合，其他方向用一次已知接线就能逐项读回整张计数表。于是[上一节有限零点样本](ch30-s06-information-generability-and-missing-arc-gaps.md#sec-ch30-6-3)中两个空地址可以用一次采集确认。要使噪声容限最大，取 $\varphi=(1+\sqrt5)/2$，将 $(1,\varphi^{-1},0)$ 归一化后作任意符号及坐标置换。此时最小弦长为 $(b/N)\sqrt{2(1-1/\sqrt5)}$，欧氏误差严格小于半弦长时可作最近点解码。
+
+   可直接从门的四元数乘法看出此式。把地址 $w$ 的门记为 $T_w$，对 $\varepsilon=\pm1$ 分别比较 $T_w(q)$ 与 $\varepsilon T_v(q)$，再取较短的射影弦。若 $T_w(1)\ne\varepsilon T_v(1)$，三角不等式给出该符号下的下界 $(a-2b)/N\ge2b/N$。若两标量像在该符号下重合，平方弦长除以 $(b/N)^2$ 后恰有七种形式，即三个 $4(1-n_i^2)$ 和四个 $3-(\pm n_1\pm n_2\pm n_3)^2$，符号按整体反转配对。每种形式都有地址对达到。将绝对分量排序为 $x\ge y\ge z$。固定 $x\ge1/\sqrt2$ 时取 $z=0$ 使第二项最大，令 $x=\cos\alpha,\;y=\sin\alpha$，两项在 $\tan^2\alpha+\tan\alpha=1$ 处相交。若 $x\le1/\sqrt2$，则 $S\ge\sqrt2$，使第二项至多为一。两条实际终端 $(a,b)=(745,144),(756,65)$ 均满足前提。 [全卦限的门对证书与两个终端的复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368228882)
+
 3. **带墙单胞离散对称群 $C_{3v} \cong S_3$ 对比八卦限拼合整球连续 $\mathrm{SO}(3)$ 各向同性**：严守几何边界，单枚有界八分球 $\mathcal{E}_{1/8}$ 因保留三道正交边墙 $\{x=0, y=0, z=0\}$，其全局保形群是 $6$ 阶离散轴置换群 $C_{3v} \cong S_3$ 而非完整 $\mathrm{SO}(3)$——正对应[§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)中主动切开视界窗的观察者活性态 `Auric`（$5d^8$，单标架携带无迹四极 $(-\frac{4}{7}, -\frac{4}{7}, +\frac{8}{7})$，见 [`orbital_quadrupole`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole)）；一旦将 $2^3 = 8$ 枚带号八分球 $\mathcal{E}_{\boldsymbol{\sigma}}$ 沿十二段内部四分之一圆弧正反拼合，全部内墙依 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 成对抵消，当场恢复无折痕的完整 $\mathrm{SO}(3)$ 球面连续各向同性（对应 [`full_orbital_quadrupole`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.full_orbital_quadrupole) 闭壳归零与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation) 球面哈尔各向异性全湮灭）！
 
 ::: {.viz src="octant-taiji-sphere-nesting-sandbox" preset="eight-octant-assembly-and-taiji-seam" height="540"}
@@ -299,6 +307,8 @@ $$
 ## 30.7.3 三重有理自相似嵌套（$2^L$、$4^L$、$8^L$）、球面面积的有理性与四层认识论审计 {#sec-ch30-7-3}
 
 题记收官处指出：**“一个太极可以分成两个圆，两个圆又可以分为两个太极，这似乎是一种自相似的嵌套。那么极小圆弧体上应该也对应这种嵌套关系。”** 当这一递归分形从平面太极投影回极小圆弧体 $\mathcal{B}_\Omega$ 与球面原胞 $\mathcal{E}_{1/8}$ 时，可分别在一维轴向、二维球面与三维立方体八叉格中展开为 **$2^L$、$4^L$、$8^L$ 三重有理自相似嵌套**。
+
+`ARGUED` 有理射线可以按长度一归一化。若还要求归一化后的三个方向余弦全为有理数，上一节的六位门就给出一个可逐级加密的例子。将方向写成最简形式 $(x,y,z)/H$，取 $x\ge y\ge z\ge0$，则 $x^2+y^2+z^2=H^2$。按 $(b/N)^2$ 归一化，最小地址弦长平方为 $\min\{4(H^2-x^2),3H^2-(x+y+z)^2\}/H^2$。在所有最简分母不超过给定上限的方向中，$(45,28,0)/53$ 的读数 $3098/2809$ 从上限 53 保持到 2984。上限增至 2985，$(2540,1568,1)/2985$ 将纪录提高至 $393380/356409$，严格超过此范围内的每一条平面轴。上限增至 3545 时最优轴重回平面，4211 时又进入卦限内部。对整数球方程逐分母枚举，并同时用上式两项剪去无法改进纪录的点，即可复核这些有限纪录。实数最优角仍可由平面有理轴逼近，取趋于 $\tan(\alpha_*/2)$ 的分数 $P/Q$，相应的轴是 $(Q^2-P^2,2PQ,0)/(Q^2+P^2)$。 [分母上限的精确枚举与剪枝证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368283011)
 
 球面四叉树保留顶点的有理射线。用整胞能拼出哪些有理面积份额？先从首层的中心胞与三个角胞算起。
 
