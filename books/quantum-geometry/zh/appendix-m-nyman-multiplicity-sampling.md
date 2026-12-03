@@ -164,7 +164,9 @@ b_n=\frac12+\frac{\tfrac58\log n+\tfrac14\log(16\sqrt{2\pi})}{n}
        +o(n^{-1}).
 $$
 
-因此末深固定在 $1/2$ 或更浅时，充分大的奇数网格都保持正系数。末深固定在 $(1/2,1)$ 时，充分大的奇数点数允许奇异网格。 [末深阈值渐近式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+[末深阈值渐近式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+
+阈值每增加两个节点就严格下降。对每个正偶数 $n$，有 $1/2<b_{n+2}<b_n$。因此在 $0<b\le1/2$ 时，每个允许的奇数网格都有严格正的最高次插值系数。固定 $1/2<b<1$，能选出奇异网格的点数从某个奇数起包含其后的每个奇数。若 $b=b_n$，则 $n+1$ 点的所有允许设计仍有正系数，$n+3$ 点已允许奇异设计。这里固定的是末深，各较浅节点可以随点数变化。 [相邻奇数点数的阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order)
 
 对 $0<b<1$，写 $F(b)=(1+\sqrt{1-b})^{-2}$，则 $H(b)=4b^{-2}-2b^{-1}-F(b)$。对 $F$ 的正积分表示求导，得到
 

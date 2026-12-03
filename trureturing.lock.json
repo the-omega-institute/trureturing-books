@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "9f8198b09ddb21ce1bf5a141314e4fde14fbbd4d",
-  "pinned_at": "2026-12-03T05:56:12Z",
+  "pinned_at": "2026-12-03T06:38:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1832,6 +1832,19 @@
       "statement_id": "sha256:590f29dd927221b734e02aa0d5a7537bbaf30f79dc0526e954b63b855c6cfceb",
       "line": 886,
       "signature": "theorem threshold_asymptotic : Tendsto (fun n : ℕ => (n : ℝ) * (threshold n - 1 / 2) - (5 / 8 : ℝ) * Real.log n) (atTop ⊓ 𝓟 {n : ℕ | Even n}) (𝓝 (Real.log (16 * Real.sqrt (2 * Real.pi)) / 4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridMonotone.threshold_successor_order",
+      "kind": "theorem",
+      "statement_id": "sha256:de62bc9e779aa070ffea6e2c1069ddc7e8489d2233809110f24df35dec4e71a5",
+      "line": 152,
+      "signature": "theorem threshold_successor_order {n : ℕ} (hn : Even n) (hnPos : 0 < n) : (1 / 2 : ℝ) < threshold (n + 2) ∧ threshold (n + 2) < threshold n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15181,6 +15194,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat",
+      "name": "D5.S3.Geometry.UnitQuaternions.PrimeRotorTwoBeat.two_beat_sign_readings",
+      "kind": "theorem",
+      "statement_id": "sha256:44dbd6641b4a1765b298e4dca40ac3e5693a8d2bd0c2ab766b959c3b963f6d12",
+      "line": 81,
+      "signature": "theorem two_beat_sign_readings (setting : Setting) (lift : Bool) : observe setting lift = (2, -48/25 * sign setting.forward, -3/5 * sign lift)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame.quartic_frame_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame",
       "name": "D5.S3.Geometry.UnitQuaternions.QuaternionQuarticFrame.quartic_frame_law",
@@ -16415,6 +16441,19 @@
       "statement_id": "sha256:797ba0f4a787cad3d0364fb394e64b549bed6e07d39aac89613610e425d56012",
       "line": 16,
       "signature": "theorem gaussian_integer_mul_conj_eq_sq_add_sq (a b : ℤ) : ((a : ℂ) + (b : ℂ) * Complex.I) * conj ((a : ℂ) + (b : ℂ) * Complex.I) = ((a ^ 2 + b ^ 2 : ℤ) : ℂ)"
+    },
+    "D5/S3/PrimeForms/Obstructions/InertOctantClock.clock_denominator_exponent": {
+      "module": "D5/S3/PrimeForms/Obstructions/InertOctantClock",
+      "name": "D5.S3.PrimeForms.Obstructions.InertOctantClock.clock_denominator_exponent",
+      "kind": "theorem",
+      "statement_id": "sha256:561e1cff3904831d4a0efe2da297279a6d6e6bbe34826d49d397ae61cbcf447c",
+      "line": 29,
+      "signature": "theorem clock_denominator_exponent {a b i j k d p : ℕ} (hpa : ¬ p ∣ a) (hprim : ¬ (p ∣ i ∧ p ∣ j ∧ p ∣ k)) (hp : p.Prime) (hp4 : p % 4 = 3) (hpb : p ∣ b) (hsphere : i ^ 2 + j ^ 2 + k ^ 2 = d ^ 2) (hclock : a ^ 2 * d ^ 2 + 2 * i * j * a * b = k ^ 2 * b ^ 2) : p ∣ d ∧ (¬ p ∣ i) ∧ (¬ p ∣ j) ∧ (¬ p ∣ k) ∧ padicValNat p b = 2 * padicValNat p d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/PrimeForms/QuadraticResidues.square_residues_and_sum_obstruction": {
       "module": "D5/S3/PrimeForms/QuadraticResidues",
