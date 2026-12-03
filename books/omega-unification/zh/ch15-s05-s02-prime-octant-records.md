@@ -12,7 +12,17 @@
 
 `CERT` 周期块长为 63、496、3905 格时，词表首次出现差异的窗宽分别是 4、25、190 格。每次恰多出两个只在原行出现的词。例如 496 格周期行和原行拥有完全相同的 240 个 24 格词，扩大一格后两边分别有 247 和 249 个词。要核验无限行，只需展开全部 21 个合法相邻父字对，选到最短父块至少为窗宽减一的层级，每个窗口便至多横跨两个父块。这组阈值针对保留顺序的标号词；若只记录旋量终值，同一终值还可能来自不同的词。[规则、完整枚举与复算程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363872006)
 
-**素数幂能为这些观测记录提供样本吗？** 取周期为 $T=\log(5)/\beta$ 的对数钟，在起始尺度 $X$ 把相位零点放在四分之一圆弧的边界上。尺度 $x$ 的相位为 $\log(x/X)/T$ 圈，故 $x\mapsto5x$ 恰好前进一个模方为五的旋子步。在完整一圈 $(X,Xe^T]$ 中，把边界归入以它为右端点的区间。每种长度为 $k$ 的记录选出一段长度为 $\ell$ 的起始相位区间，对应尺度区间 $(a,b]$。从素数幂中抽取的是起始样本，后续符号由已知旋转读出。
+`MODEL` 把 [§30.8.3](https://github.com/the-omega-institute/trureturing-books/blob/de022534a652f9a55e10107915132f4e3d714b53/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#sec-ch30-8-3) 的带符号参照用在 [§30.9.2](https://github.com/the-omega-institute/trureturing-books/blob/de022534a652f9a55e10107915132f4e3d714b53/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#sec-ch30-9-2) 的九字母水平条带上。每个 25 格窗口从 $+1$ 开始，沿 $+x$ 方向逐格读出。按最近三个标号查表，将四阶旋量乘以 $i$ 的相应次幂。周期对照重复 $\sigma^3(\Delta)$ 的 496 个标号，并按同一根对齐。用第二个子槽嵌套出的根 $\Delta$ 基础瓦片作地址 0，沿 $+x$ 每块瓦片计一格，从正整数地址开始读窗。[三字词标定与窗口制备](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364263872) · [根和取样约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364428543)
+
+`CERT` 对原行的全部合法 25 格词和对照行的 496 个周期起点，用上述标定所得的可达终态分别为 $\{1,i,-1,-i\}$ 和 $\{1,i,-i\}$。在有符号寄存器 $(1,i,-1,-i)$ 上，枚举 [§38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/de022534a652f9a55e10107915132f4e3d714b53/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) 的 64 枚原生双侧门，四种查表增量各有一套对所有输入适用的两拍实现，两拍均逐坐标整除。 [合法窗口和周期起点复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364263872) · [两拍门号与整除复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364360185)
+
+`ARGUED` 取射影类后，两行的可达集合都成为 $\{[1],[i]\}$。保留相对极性时，25 格中的 23 次三字词更新在两行都可按上述固定编排用 46 拍旋量门完成。查表与终态极性读出另计。 [带符号读出及门预算推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364360185)
+
+`CERT` 在固定根之后逐格扫描至 22573，并对最先出现的负号地址试除，得到最小的素数起点 22573。展开全部九种四阶父块并核查接缝，每块恰含一个读到 $-1$ 的窗口，跨接缝窗口均无负号。父块占据半开地址区间 $[a,b)$ 时，该窗口从 $b-289$ 开始。 [五阶根块扫描与试除](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364428543) · [九种四阶块及接缝复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364536935)
+
+`ARGUED` 设 $\alpha=4-\sqrt{15}$、$\rho=(1-\alpha)/6$。从含根瓦片的四阶父块起向右编号 $j=1,2,\ldots$。将上述四阶块证书用于同一标定与嵌套分块，短父块在前 $j$ 块中恰有 $\lfloor j\alpha+\rho\rfloor$ 个，因此负号地址为 $-857+3905j-496\lfloor j\alpha+\rho\rfloor$。按 $j\bmod496$ 分组后，每组在对应的地址剩余类中形成斜率为 $\alpha^{-4}$ 的 Beatty 序列。对其中 240 个既约类用素数定理。其余地址类只有 2 和 31 可能为素数。求和得到该条带全部素数起点中读到负号的比例趋于 $\alpha^4$，约为 $0.02603\%$。此处按瓦片计数。下面用对数尺度上的相位选取素数幂样本。 [嵌套地址与密度推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364536935) · [Banks–Shparlinski，推论 5.2](https://arxiv.org/pdf/0708.1015v1#page=10)
+
+`MODEL` **素数幂能为这些观测记录提供样本吗？** 取周期为 $T=\log(5)/\beta$ 的对数钟，在起始尺度 $X$ 把相位零点放在四分之一圆弧的边界上。尺度 $x$ 的相位为 $\log(x/X)/T$ 圈，故 $x\mapsto5x$ 恰好前进一个模方为五的旋子步。在完整一圈 $(X,Xe^T]$ 中，把边界归入以它为右端点的区间。每种长度为 $k$ 的记录选出一段长度为 $\ell$ 的起始相位区间，对应尺度区间 $(a,b]$。从素数幂中抽取的是起始样本，后续符号由已知旋转读出。
 
 给 $n=p^j$ 赋权 $\Lambda(n)/n=\log(p)/n$，再把区间总权重除以 $T$。用连续测度 $dx/x$ 作同一计算，结果是 $\ell$。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供[冻结的切比雪夫界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le) 所需的输入。令 $C=7/8$、$f(X)=\log^2(X)/\sqrt X$。对 $X\ge5000$，以 $E(x)=\psi(x)-x$ 作分部积分，得到
 $$
