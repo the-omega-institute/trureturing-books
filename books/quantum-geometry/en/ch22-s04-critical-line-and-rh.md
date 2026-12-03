@@ -486,11 +486,46 @@ Claim 2 of [@thm-robin-at-most-eight-primes] says that after $5040$ there is not
 Right after the threshold, $5041 = 71^2$ sits on a single large prime axis and reaches only $26.6\%$ of the ruler. The dangerous integers are those that occupy the first few axes starting from $2$ with exponents that never increase from one axis to the next: $10080$, $55440$ and $720720$ reach $98.6\%$, $98.3\%$ and $97.3\%$ of the ruler, which is exactly why the proof moves the larger exponents onto the smaller primes. $223092870$ occupies nine axes but goes only one step along each, reaching $71.2\%$ of the ruler; that it satisfies the inequality is a numerical fact, and neither claim covers it. $3491888400$ is larger than $223092870$ but occupies only eight axes, so Claim 1 covers it.
 
 **Why the saturation bound suffices above $10^{12}$.** With all eight axes $2, 3, \dots, 19$ filled, $\prod_{p \le 19}\frac{p}{p-1} = 5.8471318$, while $\ln\ln 10^{12} = 3.3189391$ and $e^{\gamma}\ln\ln 10^{12} = 5.9112709$: above $10^{12}$, an integer on at most eight axes cannot reach the ruler, however large its exponents. Each additional axis multiplies the saturated value by one more factor $\frac{p}{p-1} > 1$, which is why the proof must cap the number of axes.
+
+**How far from Robin's ruler does one gate take an integer? (manual derivation)** Use the labels from [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md), with $0,1,2$ for the three corner cells and $3$ for the center. Three successive choices $i,j,k$, read from the parent inward, form one digit $d=16i+4j+k$ in the range $0\le d<64$. For example, $(1,0,2)$ gives $18$. Retaining the parent address $n$ gives the child $N=64n+d$. Division by $64$ recovers the parent and gate. In [§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) the record starts at $h=1$, so the integers encoding geometric histories are exactly those whose leading base-$64$ digit is $1$. For the arithmetic calculation, extend the same operation to any integer $n>5040$. For example, $8192=(200)_{64}$ starts with $2$ and belongs to this larger domain. Which children inherit every prime factor of the parent with at least its original multiplicity? Since $N-64n=d$, we have $n\mid N$ exactly when $n\mid d$. Only $d=0$ qualifies. In the octant this gate selects the first corner cell three times.
+
+One can read the same step prime by prime. For the nonzero rational $q=N/n$, we have $v_p(q)=v_p(N)-v_p(n)$ and $|q|_p=p^{-v_p(q)}$. Divisibility means precisely that every $v_p(q)\ge0$. In that case each finite absolute value is at most $1$, and the rational product formula $|q|_\infty\prod_p|q|_p=1$ gives the integer lower bound $|q|_\infty\ge1$. At gate zero the quotient is $64$, with factors $64$ at the real place and $1/64$ at the prime $2$. All the others equal $1$. These factors measure **one quotient at different places**. In the divisor ratio $D(n)=\sigma(n)/n$, each factor is **a finite geometric sum on one prime axis**. [Rational product formula](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)
+
+For gate zero write $n=2^a m$ with $m$ odd. Moving to $64n$ adds six terms on the $2$-axis. Let $R(n)=e^\gamma\ln\ln n-D(n)$ be Robin's margin. Subtracting gives
+
+$$
+\begin{aligned}
+D(64n)-D(n)&=D(m)\sum_{j=1}^6 2^{-(a+j)}
+=\frac{63D(m)}{64\cdot 2^a},\\
+R(64n)-R(n)&=e^\gamma\ln\!\left(1+\frac{\ln64}{\ln n}\right)-\frac{63D(m)}{64\cdot 2^a}.
+\end{aligned}
+$$
+
+For $n=2^{13}$ the divisor ratio gains only $63/524288$, and the margin increases by about $0.675778$. For $n=3^8$, using $D(3^8)=(3^9-1)/(2\cdot3^8)$ gives a gain of $68887/46656$ in the divisor ratio, and the margin falls by about $0.786438$. The first integer has nearly saturated its $2$-axis. The second opens that axis for the first time.
+
+Where does repeated use of gate zero bring the margin closest to violating Robin's inequality? Set $n_k=64^k n$, $x_k=\ln n_k$, and $h=\ln64$. From $n_k$ to $n_{k+1}$ the ruler gains $H_k=e^\gamma\int_0^h(x_k+t)^{-1}\,dt$, and the divisor ratio gains $B_k=63D(m)/(64\cdot2^a\cdot64^k)$. Comparing the integrands pointwise gives $H_{k+1}/H_k\ge x_k/(x_k+h)>1/2$, while $B_{k+1}/B_k=1/64$. Thus $H_k/B_k$ grows by a factor greater than $32$ at each step. There is a first $k$ with $H_k\ge B_k$, and $R(n_k)$ is the minimum on this entire sequence. Equality gives a tie with the next term.
+
+Can integer arithmetic locate the minimum even if adjacent frames tie? Put $s_k=\lfloor\log_2 n\rfloor+6k$, the bit length of $n_k$ minus one. Since $1<e^\gamma<3$ and $u/(1+u)<\ln(1+u)<u$ for $u>0$, the ruler gain $H_k=e^\gamma\ln(1+6/\log_2 n_k)$ satisfies
+
+$$
+L_k=\frac{6}{s_k+7}<H_k<U_k=\frac{18}{s_k}.
+$$
+
+Compare rationals until the first index $k$ with $B_k\le U_k$. All earlier steps strictly decrease the margin. Since $s_k\ge12$, the ratio $B_k/U_k$ shrinks by a factor $(s_k+6)/(64s_k)\le3/128$ at every step, so the search terminates. Moreover, $3(s_k+13)<64s_k$ gives $U_k/64<L_{k+1}$ and hence $B_{k+1}\le U_k/64<H_{k+1}$. The margin increases strictly from frame $k+1$ onward. All minimizers lie in $\{k,k+1\}$. To test their signs, one can enclose each candidate margin separately with rational bounds, without having to decide which frame is lower.
+
+The [prototile of §30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-1) gives two paths that can be compared by hand. Starting from the sentinel $1$, take the base-four word `111` twice on one path and `222` twice on the other. The addresses are $64(64+21)+21=5461$ and $64(64+42)+42=6826$. The words select transposed matrix entries. If both paths then keep taking the zero digit, they select the same diagonal entry at every subsequent frame. The two scalar sequences agree throughout for a common real symmetric preparation. Their Robin margins reach their minima at different frames:
+
+- At $5461=43\cdot127$ the divisor ratio gains $B_0=5544/5461>1$, while $H_0<2\cdot6/12=1$ since $e^\gamma<2$. At the next frame, $B_1=B_0/64<2/64$ and $H_1>6/25$. The minimum occurs exactly one zero digit beyond the starting address.
+- At $6826=2\cdot3413$, where $3413$ is prime, $B_0=107541/218432<1/2$. Since $e^\gamma>8/5$ and $\log_2 6826<13$, we have $H_0>(8/5)\cdot6/19>1/2$. The starting address already attains the minimum.
+
+Given any $N>5040$, divide by $64$ as long as $64\mid N$ and $N/64>5040$. This gives a unique starting integer $b$. The starts are exactly those $b>5040$ for which $64\nmid b$ or $b\le64\cdot5040$. Robin's inequality on the full domain is therefore equivalent to strict positivity of one minimum for each start. There are still infinitely many starts.
 :::
 
 ::: {.figure src="ch22-robin-ruler"}
 **Every integer above the ruler lies left of 5040.** The axis across is $n$ on a logarithmic scale and the ink curve is Robin's ruler $e^{\gamma}\ln\ln n$; for $3 \le n \le 5040$, $26$ magenta dots lie above it, the last being $5040$. Right of the dashed line only a pale cyan cloud remains below the ruler (only integers within $15\%$ of it are drawn), and the cyan rings, $10080$, $55440$ and $720720$, come up close to the ruler from below. The green arrow marks the range covered by [@thm-robin-at-most-eight-primes]: no $n$ with $5040 < n < 223092870$ reaches it. The points are numerical results. Together [@thm-robin-of-rh] and [@conj-riemann-hypothesis] give the inequality for every $n > 5040$.
 :::
+
+The analytic proof uses a one-sided estimate on a **prime error function**. The polar form of Landau's lemma assumes that $E$ is measurable and $|E(v)|\le Ce^v$ for $v\ge0$. Its integral $\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv$, initially defined for $\operatorname{Re}s>2$, has a meromorphic continuation with $(s-1)\Phi(s)$ analytic at each point of $\operatorname{Re}s\ge1$. In $\operatorname{Re}\rho>0$ at most simple poles are allowed, with $r(\rho)=\lim_{s\to\rho}(s-\rho)\Phi(s)$. Suppose $\beta>0$, every real $x>\beta$ satisfies $\operatorname{Re}r(x)\ge0$, and $E(v)\le e^{(\beta-1)v}$ for all sufficiently large $v$. Then $r(\rho)=0$ wherever $\operatorname{Re}\rho>\beta$. Applying this to zeros requires establishing those hypotheses for the actual prime error. [§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2-1) explains how ramp smoothing supplies the integral transform for the prime remainder. For all integers $n>5040$, [@conj-riemann-hypothesis] supplies RH and [@thm-robin-of-rh] gives the strict positivity of Robin's margin. [Polar Landau lemma](lean:D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau)
 
 **The other direction: an off-line zero leaves evidence in the integers.** [@thm-robin-at-most-eight-primes] checks one fragment: the integers on at most eight prime axes. On the other side stands an implication: if $\zeta$ has a single zero to the right of the critical line, then some integer above $5040$ violates Robin's inequality, and its shape is prescribed — it is the least common multiple of $1, 2, \dots, \lfloor t\rfloor$, which occupies every prime axis below $t$.
 
@@ -539,6 +574,28 @@ A manual derivation follows: replace the constant $e^{\gamma}$ of the ruler by a
 
 ::: {.remark #rem-robin-criterion-literature title="Robin’s Criterion"}
 **Robin’s criterion (G. Robin, 1984).** [@thm-robin-of-rh] gives the forward implication. The reverse implication follows by the manual derivation above, using the symmetries and [@thm-off-line-zero-robin-violation]. Applying the forward implication to the frozen [@conj-riemann-hypothesis] and dividing by $n$ gives the original inequality $\sigma(n)/n < e^\gamma\ln\ln n$ for every $n>5040$.
+
+**Testing the endpoints where the least common multiple changes (manual derivation).** Write $R(N)=e^\gamma\ln\ln N-\sigma(N)/N$. For each prime power $q=p^a\ge11$, with $p$ prime and $a$ a positive integer, set $L_q=\operatorname{lcm}(1,\ldots,q)$. The first endpoint is $L_{11}=27720>5040$. Starting at $L_q$, divide by $64$ as long as the quotient is an integer greater than $5040$. This gives $L_q=64^{j_q}b_q$. Which frame of this finite zero-digit path comes closest to violating Robin’s inequality? The minimum always occurs at the last frame:
+
+$$
+M_q=\min_{0\le k\le j_q}R(64^k b_q)=R(L_q).
+$$
+
+When $q<64$, we have $64\nmid L_q$, so the endpoint is the only frame. A final step $L_q/64\to L_q$ therefore requires $q\ge64$. Write $L_q=2^a m$ with $m$ odd, so $2^a\le q$. By the increment formula in [@ex-robin-5040-threshold], the divisor ratio gains $B=63D(m)/2^a\ge63/q$ on this step, where $D(m)=\sigma(m)/m$.
+
+To bound the ruler gain, take $r=\lfloor q/2\rfloor$. The central binomial coefficient $\binom{2r}{r}$ divides $L_q$. Indeed, its valuation at a prime $p$ is a sum over $p^i\le2r$ in which each term $\lfloor 2r/p^i\rfloor-2\lfloor r/p^i\rfloor$ is at most $1$. The product $\prod_{i=1}^r(r+i)/i$ is at least $2^r$, giving $\log_2(L_q/64)\ge r-6\ge q/3$. Since $e^\gamma<3$ and $\ln(1+u)<u$ for $u>0$, the ruler gains $H<18/\log_2(L_q/64)\le54/q$. Thus the margin drops by more than $9/q$ in the final step. At each earlier step on the path, $B$ is larger and $H/B$ is smaller, so the drop $B(1-H/B)$ is larger too. This proves uniqueness of the endpoint minimum.
+
+For example, at $q=64$ the highest power of $2$ dividing $L_{64}$ is $64$. The odd quotient $b_{64}$ has a divisor $3^3\cdot5^2\cdot7\cdot11>5040$, so $j_{64}=1$. The finite Euler product gives the two margins as approximately $3.627315$ and $0.196602$, with the minimum at the endpoint $L_{64}$.
+
+In the equivalence below, $q$ ranges over these prime powers and $N$ over the integers.
+
+$$
+\mathrm{RH}
+\quad\Longleftrightarrow\quad (\forall q,\ M_q\ge0)
+\quad\Longleftrightarrow\quad (\forall N>5040,\ R(N)>0).
+$$
+
+Under RH, [@thm-robin-of-rh] gives strict positivity of every $R(64^k b_q)$, hence of the attained minimum on each finite segment. Conversely, suppose RH failed. Every zero in the critical strip is nonreal, so reflection and conjugation give one with $\operatorname{Re}\rho>1/2$ and $\operatorname{Im}\rho>0$. By [@thm-off-line-zero-robin-violation] there is a $t$ for which $N=\operatorname{lcm}(1,\ldots,\lfloor t\rfloor)>5040$ and $R(N)<0$. The least common multiple changes only when a new prime power raises the exponent of its prime. Taking the largest prime power $q$ up to $\lfloor t\rfloor$ therefore gives $N=L_q$. Since $\operatorname{lcm}(1,\ldots,10)=2520$, we have $q\ge11$. Thus $M_q=R(L_q)<0$, and the witness $5040<L_q\le\exp(B_0\ln B_0)$ retains the original size bound. Nonnegativity of the margin at every endpoint therefore suffices for RH.
 :::
 
 As [@thm-full-symmetry-not-localization] shows, the symmetries allow zeros off the line. The theorem below cites `riemannHypothesis` and `LFunction_eq_zero_re`, both kernel-checked declarations frozen in D5. The original proof is due to Levent Alpöge.

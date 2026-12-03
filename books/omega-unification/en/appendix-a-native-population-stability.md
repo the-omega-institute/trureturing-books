@@ -1,6 +1,8 @@
 # G.8.2 Stability of native population calibration
 
-`ARGUED` The [finite population identification argument](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration) shows that the first $2m-2$ shortest-duration prefix probabilities jointly determine the positive gain and the relative weights on the orbit. How far can the parameters move when these probabilities have small errors? On every declared compact positive parameter box, the inverse satisfies a uniform Lipschitz bound. We prove smoothness and full column rank throughout the positive domain, control both near and far secants on the box, and transfer the resulting error bound to finite-horizon probability predictions for the original paths. The inverse constant is proved to exist; its numerical value remains unevaluated.
+`ARGUED` For a known preparation, the [finite population identification argument](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration) shows that the first $2m-2$ shortest-duration prefix probabilities jointly determine the positive gain and the relative weights on the orbit. How far can the parameters move when these probabilities have small errors? On every declared compact positive parameter box, the inverse satisfies a uniform Lipschitz bound. We prove smoothness and full column rank throughout the positive domain, control both near and far secants on the box, and transfer the resulting error bound to finite-horizon probability predictions for the original paths. The inverse constant is proved to exist; its numerical value remains unevaluated.
+
+When the original Poisson preparation's width and center are also unknown, the [enlarged parameter-box result](#ou-native-unknown-preparation-stability) proves that finitely many original prefixes, with a box-dependent length, identify gain, relative weights, squared width and squared center, with a Lipschitz inverse in these coordinates. The proof separates tangents using all moments, extracts a finite block of full rank, then controls near and far parameter pairs separately. Centered preparations are included; the center magnitude has a square-root bound there.
 
 As gain tends to zero, what remains visible if the comparator can recalibrate the same unknown relative weights? The [full-record boundary expansion](#ou-native-zero-record-law) gives two scales: zero-gain weights absorb the $\kappa\log^2(1/\kappa)$ one-completion drift exactly, while every fixed joint record of length at least two retains dependence of order $\kappa\log(1/\kappa)$. The [independent-path detection scale for fixed records](#ou-native-zero-detection) is consequently $n\kappa^2\log^2(1/\kappa)$. If a growing common record length can be chosen in advance, the [completion-budget result](#ou-native-growing-record-budget) proves that an allowance $B_0(k)$ admits consistent detection exactly when $kB_0(k)\to\infty$, through an allocation and test that do not know the true weights. Longer records resolve the conditional rows retained by independently prepared paths; one path or a fixed number of paths still faces an exact collision obstruction. The joint inverse bound also cannot remain uniform as the gain floor tends to zero. All deductions below are `ARGUED` written mathematics within the stated `MODEL`.
 
@@ -252,6 +254,137 @@ A small additive duration error alone is not a small event-probability error: re
 More generally, if a readout contract bounds the probability of any wrong label among the first $h$ completions by $\beta_h$, coupling true and reported records gives $|M_h^{\rm report}-M_h|\le\beta_h$. Combine this bias with frequency-estimation errors before forming a moment-vector error budget. Label errors need not be independent. No such budget for an actual instrument is supplied here. Noisy rays likewise require a declared metric, error bound and decoding margin.
 
 An unknown external clock scale also needs separate treatment. If labels are correctly decoded independently of that clock, $F$ still identifies intrinsic gain using intrinsic $d_j$. Substituting reported gaps $s d_j$ into the same exponential family instead gives matching gain $\kappa/s$. Probability stability cannot replace unit conversion or physical clock calibration.
+
+## Finite prefixes and a compact inverse for unknown Poisson preparation {#ou-native-unknown-preparation-stability}
+
+Use $A=a^2$, $V=u^2$, $s=A+V$, $c=A-V$, $R_{A,V}$, $\mathcal S$ and the full masses $p_{A,V}$ from the [population equivalence classification within the same preparation family](appendix-g-native-population-clock-calibration.md#ou-population-unknown-preparation). The orbit, strict guard, all addresses, actual durations and multiplicities, raw units and persistent mark on each path are unchanged. Put
+
+$$
+\xi=(\kappa,\eta_2,\ldots,\eta_m,A,V),\qquad
+M_h(\xi)=\sum_\lambda p_{A,V}(\lambda)x_\theta(\lambda)^h,\qquad
+\Phi_H(\xi)=(M_1(\xi),\ldots,M_H(\xi)).
+$$
+
+**Result (`ARGUED`).** For every predeclared nonempty compact box
+
+$$
+\mathcal B=[\kappa_-,\kappa_+]\times\prod_{j=2}^m[\eta_j^-,\eta_j^+]
+\times[A_-,A_+]\times[V_-,V_+],\qquad
+\kappa_->0,\quad A_->0,\quad 0\le V_-\le V_+,
+$$
+
+with finite endpoints and each lower endpoint at most its upper endpoint, there are an integer $H_{\mathcal B}<\infty$ and a constant $L_{\mathcal B}<\infty$ such that
+
+$$
+\|\xi-\xi'\|_2\le L_{\mathcal B}
+\|\Phi_{H_{\mathcal B}}(\xi)-\Phi_{H_{\mathcal B}}(\xi')\|_2
+\qquad(\xi,\xi'\in\mathcal B).
+$$
+
+Thus the exact population law of the first $H_{\mathcal B}$ original completions identifies the parameter quotient among tuples in the box. Degenerate intervals are allowed, including $V_-=V_+=0$. Length and constant depend on the orbit, full zero set and multiplicities, units and box. Their existence is proved here; their values and optimality are not. Neither a common finite length on the whole domain nor sufficiency of the known-preparation length $2m-2$ is established or refuted. Comparators outside the box are not excluded by this finite result.
+
+### Full-spectrum smoothness and infinite tangent separation {#ou-native-unknown-preparation-tangents}
+
+First justify differentiation. The original [zero count and full-spectrum tail estimate](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation) give the positive-zero count with multiplicity $N_+(T)=O(T\log T)$, hence $\sum_\lambda m_\lambda/\lambda^2<\infty$ by dyadic summation: the sum on $[2^k,2^{k+1})$ is $O(k2^{-k})$, and finitely many low marks do not affect convergence. In a slightly larger neighborhood of the box, keep $A>0$ and $s>0$, allowing slightly negative $V$ to cover the centered boundary. This is a mathematical extension for differentiation; experimental and comparison parameters still satisfy $V\ge0$. The denominator
+
+$$
+D(y)=y^2+2cy+s^2=(y+s)^2-4Vy
+$$
+
+is strictly positive at every actual $y=\lambda^2$. For $V<0$ this is immediate; for $V\ge0$ it equals $[A+(\lambda-u)^2][A+(\lambda+u)^2]$ with $u=\sqrt V$. Bounded parameters give a uniform lower bound from the leading term $y^2$ at large $y$, and continuity gives a uniform positive bound at the finitely many low marks. Write $R=y^{-1}(1+s/y)/(1+2c/y+s^2/y^2)$. For sufficiently large $y$, the denominator in parentheses is uniformly at least $1/2$, and every fixed-order parameter derivative of the ratio is uniformly bounded. Thus $|\partial^\alpha R_{A,V}(y)|\le C_\alpha/y$, with low marks absorbed into the constant. The normalizer $\mathcal S$ has a positive lower bound on the compact neighborhood, so
+
+$$
+|\partial^\alpha p_{A,V}(\lambda)|\le C_\alpha\frac{m_\lambda}{\lambda^2}.
+$$
+
+Together with the [positive-gain exponential derivative bounds](#ou-native-stability-smoothness), this gives a uniform summable majorant for every term obtained by product differentiation. Apply the mean value theorem to difference quotients within the larger neighborhood, then dominated convergence. Each $M_h$ is smooth and has a smooth extension to an open neighborhood of $V=0$. In particular, in any parameter direction, $\sum_n|\dot p_n|<\infty$ and $\sum_np_n|\dot x_n|<\infty$, where $p_n=p_{A,V}(\lambda_n)$, $x_n=x_\theta(\lambda_n)$ and a dot denotes that directional derivative. The divergent first spectral moment is never assumed finite.
+
+Now suppose $D M_h(\xi)v=0$ for every $h\ge1$. Normalization also gives $D M_0v=0$. The functional
+
+$$
+\mathcal L(\varphi)=\sum_{n\ge1}
+[\dot p_n\varphi(x_n)+p_n\dot x_n\varphi'(x_n)]
+$$
+
+is bounded in the $C^1[0,1]$ norm and vanishes on every polynomial. To extend this to $C^1$, use the [polynomial approximation in the moment-uniqueness proof](appendix-g-native-population-clock-calibration.md#ou-population-unknown-preparation) to approximate the continuous derivative $\varphi'$ uniformly by polynomials $q_k$. Set $P_k(z)=\varphi(0)+\int_0^zq_k(t)\,dt$. Then $P_k\to\varphi$ in $C^1$, so $\mathcal L(\varphi)=0$.
+
+Each $x_n$ is isolated. Choose a smooth function supported in an open interval containing that atom alone, first with value zero and derivative one at $x_n$, giving $p_n\dot x_n=0$, then with value one and derivative zero, giving $\dot p_n=0$. Such functions are obtained by multiplying $(z-x_n)$ or one by a smooth cutoff equal to one near $x_n$. Thus every $\dot x_n=\dot p_n=0$.
+
+Direct differentiation of the original kernel gives
+
+$$
+\dot x(\lambda)=-x(\lambda)^2
+\sum_{j=2}^m r_j(\dot\eta_j-\dot\kappa d_j\lambda)e^{-\kappa d_j\lambda}.
+$$
+
+The [zero bound for affine polynomials times exponentials](#ou-native-stability-rank) forces the sum to vanish identically when it vanishes at infinitely many $\lambda_n$. Exponential-block independence and $r_j,d_j>0$ give $\dot\kappa=\dot\eta_j=0$. Meanwhile $\dot p_n=0$ gives $\dot R/R=\dot{\mathcal S}/\mathcal S$ at every $y_n=\lambda_n^2$. This is a rational identity, whose left side tends to zero at infinity. Hence $\dot{\mathcal S}=0$ and $\dot R=0$. The numerator of the latter derivative is
+
+$$
+\dot sD(y)-(y+s)(2\dot c\,y+2s\dot s).
+$$
+
+Its constant coefficient is $-s^2\dot s$, so $\dot s=0$; its $y^2$ coefficient then gives $\dot c=0$. Thus $\dot A=\dot V=0$. The infinite moment derivative has trivial kernel in all $m+2$ ambient directions, including at $V=0$. The squared-center coordinate preserves rank at that boundary.
+
+### Extracting finite rank and controlling near and far secants {#ou-native-unknown-preparation-secants}
+
+Fix $\xi$. The decreasing finite-dimensional subspaces $\ker D\Phi_H(\xi)$ have zero intersection, so the kernel is already zero for some finite $H$. There are finitely many dimension drops; after the last one the nested subspaces have the same dimension, coincide, and equal their zero intersection. Full column rank persists in a neighborhood. A finite cover of $\mathcal B$ and the maximum of its selected lengths give one $h_0$ for which $D\Phi_{h_0}$ has full column rank throughout the box. Therefore
+
+$$
+\sigma=\min_{\xi\in\mathcal B}\sigma_{\min}(D\Phi_{h_0}(\xi))>0.
+$$
+
+For a singleton box the result is immediate. Otherwise, uniform continuity of the derivative gives $0<\rho\le\operatorname{diam}\mathcal B$ such that derivatives at box points at distance at most $\rho$ differ by at most $\sigma/2$. The line-segment Taylor remainder in the convex box yields
+
+$$
+\|\Phi_{h_0}(\xi')-\Phi_{h_0}(\xi)\|_2
+\ge(\sigma/2)\|\xi'-\xi\|_2\qquad(\|\xi'-\xi\|_2\le\rho).
+$$
+
+The remainder control is essential; integrating a singular-value lower bound alone would ignore vector cancellation. The far-pair set $\mathcal C=\{(\xi,\xi')\in\mathcal B^2:\|\xi-\xi'\|_2\ge\rho\}$ is compact and avoids the diagonal. By [global injectivity of all moments](appendix-g-native-population-clock-calibration.md#ou-population-unknown-preparation), each far pair differs in some $M_h$. The difference stays nonzero on an open neighborhood of that pair; a finite subcover selects finitely many such $h$. Take $H_{\mathcal B}$ as their maximum together with $h_0$. Then
+
+$$
+\delta=\min_{(\xi,\xi')\in\mathcal C}
+\|\Phi_{H_{\mathcal B}}(\xi)-\Phi_{H_{\mathcal B}}(\xi')\|_2>0,
+\qquad
+L_{\mathcal B}=\max\{2/\sigma,\operatorname{diam}(\mathcal B)/\delta\}.
+$$
+
+If there are no far pairs, omit the second term. Adding coordinates cannot decrease the output norm for near pairs, so the same length controls both classes of secants. This proves finite sufficiency and the inverse bound on the whole box, including degenerate intervals and its centered face. Compactness alone has not been used to assert finite injectivity, and no numerical certification of $\sigma,\delta$ is supplied.
+
+### Independent-preparation fitting and the center metric {#ou-native-unknown-preparation-fit}
+
+Abbreviate $H=H_{\mathcal B}$, $L=L_{\mathcal B}$. If $\|y-\Phi_H(\xi)\|_2\le\epsilon$ and a box-constrained fit has actual residual $\zeta=\|\Phi_H(\widehat\xi)-y\|_2$, then $\|\widehat\xi-\xi\|_2\le L(\epsilon+\zeta)$. Compactness ensures that a minimum-residual fit exists, with error at most $2L\epsilon$. For $n$ independent preparations, each retained for $H$ completions, fit the shortest-prefix frequencies $\widehat M_h$. The [existing independent Bernoulli frequency proof](#ou-native-stability-errors) gives
+
+$$
+\Pr\!\left(\max_{1\le h\le H}|\widehat M_h-M_h|>\varepsilon\right)
+\le2H e^{-2n\varepsilon^2},\qquad
+\|\widehat\xi-\xi\|_2\le
+2L\sqrt{\frac{H\log(2H/\alpha)}{2n}}
+$$
+
+where the second bound holds for a minimum-residual fit with probability at least $1-\alpha$, $0<\alpha<1$. Prefixes within a path need not be independent. Since $H,L$ are unevaluated, this is not a certified numerical sample size, and no fitting algorithm is specified. Common positive support of every finite realized record still excludes universally error-free certificates.
+
+If $E$ bounds the error in squared coordinates, gain and each $\eta_j$ have error at most $E$, the original relative weights satisfy $e^{-E}\le\widehat r_j/r_j\le e^E$, and
+
+$$
+|\widehat a-a|\le\frac{E}{2\sqrt{A_-}},\qquad
+\big||\widehat u|-|u|\big|\le\sqrt{|\widehat V-V|}\le\sqrt E.
+$$
+
+If $|u|,|\widehat u|\ge v_->0$, the latter bound improves to $E/(2v_-)$. A Lipschitz inverse in center magnitude generally fails through zero. On the original complete Pell orbit take $\kappa=a=1$ and every attained weight equal to one, and compare $u=h$ with $u=0$. The $\ell^1$ smoothness above gives $\operatorname{TV}(p_{1,h^2},p_{1,0})=O(h^2)$, with subscripts still denoting $(A,V)$. Mixing the same conditional kernels is a probability kernel, so the total variation distance of the complete original record at any finite length is also at most $O(h^2)$, whereas center magnitudes differ by $|h|$. Every fixed finite collection of bounded population readings changes by $O(h^2)$, refuting that Lipschitz assertion. For the selected finite full-rank prefixes on a box containing this parameter line, the inverse bound also gives an output difference at least $h^2/L$. The output difference is therefore $\Theta(h^2)$, attaining the square-root exponent.
+
+### Width collapse and boundary scope {#ou-native-unknown-preparation-boundaries}
+
+The positive width floor has an actual within-family reason. On the same original complete Pell orbit choose an actual ordinate $\lambda_*$, set $u=\lambda_*$ and let $a\downarrow0$. After removing the common factor $a/Z_a(u)$ from the original paired kernel, the central term is at least $m_{\lambda_*}/a^2$. The sum of all remaining paired kernels is uniformly bounded: finitely many low ordinates are isolated from $\lambda_*$, and high ordinates are controlled by $C m_\lambda/\lambda^2$. Thus $1-p_{a^2,\lambda_*^2}(\lambda_*)=O(a^2)$. For a fixed $\Delta>0$, compare
+
+$$
+\kappa'=\kappa+\Delta,\qquad
+r_j'=r_j e^{\Delta d_j\lambda_*}.
+$$
+
+These are fixed positive finite weights, and the two original conditional address kernels agree exactly at $\lambda_*$. Their mixed record laws share the same component of mass $p_{a^2,\lambda_*^2}(\lambda_*)$. Total variation is therefore at most $O(a^2)$ for every finite length, while gain separation remains $\Delta$. Every $a>0$ retains every actual mark and address. This rules out a uniform Lipschitz inverse after removing the width floor when output error is measured by record total variation or a fixed finite collection of bounded readings. It is a conditioning obstruction, not an exact collision at a positive finite width.
+
+At $\kappa=0$, preparation is entirely invisible while the full duration row identifies every weight ratio; for $m=1$, gain and preparation are always invisible. The [fixed-preparation saturation and zero-gain obstructions](#ou-native-stability-boundaries) also lie within the enlarged family by holding $a,u$ fixed. The zero-gain expansions and growing-budget results below retain their respective fixed full priors; they do not optimize over unknown preparations. The unknown-preparation result varies parameters within the same full-spectrum Poisson family, without refreshing marks, adding a signed sensor or changing the original observation contract. Statistical identification of the quotient remains distinct from selecting a physical preparation, clock unit or complete unification.
 
 ## Noncompact saturation and the zero-gain boundary {#ou-native-stability-boundaries}
 
@@ -757,3 +890,29 @@ $$
 Thus, on this fixed orbit and in these units, completion cost and accumulated raw duration differ by fixed factors. This is not wall-clock time for parallel paths, and assigns no preparation or instrument cost. Zero or infinite weights, an altered or unknown prior, mark refresh and selective retention do not meet this experiment's premises. The budget theorem concerns predeclared common whole-completion lengths; it asserts no optimality for unequal lengths, adaptive allocation or data-dependent stopping. Optimal constants, risk curves at positive critical scales and actual instrument error budgets remain undetermined.
 
 These results use the original kernel and full spectral probability law. Classical RH supplies the zeros' critical-line positions; static Omega, Hopf or Gram identities do not supply sampling, persistence or physical gain. A domain-, connection- and clock-preserving identification from the minimal arc body to these paths, and physical preparation and calibration, still need their own arguments or observations. The written asymptotics and risk bounds here are neither full unification nor a numerical conditioning certificate.
+
+### Comparing the two native frames at the same zero {#ou-native-prime-paired-noncoincidence}
+
+Use the same positive zero ordinate for the XYZ and XYX schedules, with spatial angles $a=\gamma\log p_1$, $b=\gamma\log p_2$, $c=\gamma\log p_3$ for fixed distinct primes. The fourth reading $J_4(R)=\sum_{r,s}R_{rs}^4$ is invariant under native bilateral actions. Write $s=\sin b$, $t=\cos b$ and $s_u=\sin(2u)$, $c_u=\cos(2u)$. The pointwise difference is
+
+$$
+F=J_4(R_{XYZ})-J_4(R_{XYX})=(t-s)s_as_c\big[(2+st)c_ac_c-\tfrac74(t+s)s_as_c\big].
+$$
+
+For each schedule the mixed two-by-two block, up to signs and ordering of columns, is $R_2(a)\operatorname{diag}(1,z)R_2(c)$ for $z=s$ or $z=t$, where $R_2$ is the planar rotation. Set $P_u=\sin^2u\cos^2u$, $Q_u=1-2P_u$. Its fourth-power sum is $Q_aQ_c(1+z^4)+24P_aP_cz^2-(\sin(4a)\sin(4c)/4)(z+z^3)$. The five other entries give $t^4(Q_a+Q_c)+s^4$ or $s^4(Q_a+Q_c)+t^4$. Subtracting gives the factorization. [First arithmetic correction](appendix-a-native-haar-moment-denominators.md#ou-native-frame-prime-order)
+
+**Exact coincidence condition.** For every positive real $\gamma$ and distinct primes, the two frames lie in one native orbit exactly when $c=\gamma\log p_3\in(\pi/2)\mathbb Z$. The native spatial rotations have even coordinate permutations and sign product $+1$. They preserve the permanent, whose difference factors as
+
+$$
+\operatorname{per}(R_{XYZ})-\operatorname{per}(R_{XYX})=\tfrac12s_as_c(t+s)(2-3st).
+$$
+
+The factorization follows by expanding the permanent, which gives $\tfrac12s_as_c(3t^3-3t^2s-t+2s)$, and using $s^2+t^2=1$. The last factor $2-3st$ is strictly positive. If the orbit agrees and $s_as_c\ne0$, then $t+s=0$. The fourth-reading equation then forces $c_ac_c=0$. This makes two different prime angles rational multiples of $\pi$, which is impossible since their prime logarithms have irrational ratio.
+
+If $s_a=0$, the common leading rotation normalizes the native spatial group, so it can be canceled by conjugating the left action. The two remaining matrices have their sole zero in row two at columns three and one, since both sine and cosine of $b,c$ are nonzero by the same irrationality. An even row permutation fixing row two is the identity. Moving column three to column one forces $|s|=|t|$ from the first-row entries. That would make both $a,b$ rational multiples of $\pi$. The only remaining possibility is $s_c=0$. In this case the two terminal rotations are proper signed permutations of the same permutation parity, so their quotient is native and the full frames are right equivalent. Central sign is a native action on the spin lifts.
+
+The exact condition gives the sharper proportion $O(1/\log T)$ for actual ordinates using the frozen critical-line theorem to replace $x^\rho$ by $\sqrt{x}x^{i\gamma}$ in the Landau sum. Use the nonnegative Fejér kernel of degree $M=\lfloor\log T/(32\log p_3)\rfloor$ at angle $4c$, with mean one and value $M+1$ at zero. Its actual mean is $O(1)$ by the fixed one-prime Landau band because all modes in $c$ have absolute degree at most $4M$. The atom at $4c=0$ thus has mass at most $O(1/(M+1))$. [Critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Exact factorization](../replay/native-prime-paired-noncoincidence.py)
+
+For normalized Haar measure $m$ on the angle torus, $m\{|F|\le\epsilon\}=O(\epsilon(1+\log(1/\epsilon))^2)$. At fixed $b,c$, the bracket in $F$ has the form $r\sin(2a+\phi)$ with $r\sin\phi=(2+st)c_c$. The inequality $|\sin\phi|\le |\sin(2a)|+|\sin(2a+\phi)|$ bounds the conditional $a$-measure by $C\min(1,\epsilon/(|t-s|\,|s_c c_c|))$ at every nonzero denominator. Both denominator factors have simple zeros and involve independent angles. The region where either factor is at most $\epsilon$ has measure $O(\epsilon)$, and integrating each truncated reciprocal gives one logarithm. The corresponding lower order is attained locally near $a=c=0$, $b=\pi/4$, where exactly the three exterior factors vanish simply and the bracket stays away from zero.
+
+With the critical-line input, use the actual phase law with multiplicity and inclusive cutoff $(0,T]$. For $M=\lfloor(\log T)/(8\sum_j\log p_j)\rfloor$, the Fourier coefficients in $|k|_\infty\le M$ agree up to $O(T^{-3/4})$ with those of the bounded prime-power-corrected density. The product Fejér kernel of bandwidth $M$ has a fixed positive mass on the cube of radius $1/M$, so the convolution of $1_{\{|F|\le \epsilon+C/M\}}$ with this kernel, multiplied by a fixed constant, majorizes $1_{\{|F|\le\epsilon\}}$. Summing the coefficient errors costs $O(M^3T^{-3/4})$. The resulting tolerance bound has order $(\epsilon+1/\log T)(1+\log(1/(\epsilon+1/\log T)))^2$. [Uniform Landau cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
