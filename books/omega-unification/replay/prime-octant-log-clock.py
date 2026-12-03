@@ -2299,6 +2299,13 @@ def verify_cyclic_prefix_radius(children, records):
         print("012 prefix", depth, "ray radius", ray_only, "with signed gate", with_gate)
 
 
+def hamilton(a, b):
+    w, x, y, z = a
+    t, i, j, k = b
+    return (w*t-x*i-y*j-z*k, w*i+x*t+y*k-z*j,
+            w*j-x*k+y*t+z*i, w*k+x*j-y*i+z*t)
+
+
 def verify_registered_gate_cuts(records):
     """Resolve suffix markers after reading specified signed quaternion coordinates."""
     from collections import Counter
@@ -2307,11 +2314,7 @@ def verify_registered_gate_cuts(records):
     basis = [tuple(int(i == j) for i in range(4)) for j in range(4)]
     scaled_identity = tuple(tuple(4*x for x in axis) for axis in basis)
 
-    def hamilton(a, b):
-        w, x, y, z = a
-        t, i, j, k = b
-        return (w*t-x*i-y*j-z*k, w*i+x*t+y*k-z*j,
-                w*j-x*k+y*t+z*i, w*k+x*j-y*i+z*t)
+
 
     # Rows are stored at four times their physical value.
     matrices, markers = [scaled_identity], []
@@ -2882,6 +2885,7 @@ def verify_native_prime_brackets(cells, children, gain, target):
     verify_inherited_turns(cells, gain)
     verify_exact_prime_path(cells, children, gain)
     verify_quantum_prototile()
+    verify_gate_tomography(False)
     verify_native_address_tapes(tapes)
     worst_derivative = max(derivatives.values())
     assert worst_derivative == 1
@@ -2953,6 +2957,204 @@ def summarize_edge_returns(orbits):
         assert height*error < arb.pi() < (height+1)*error
         print("111 upper endpoint, periods",cycle,"integer observing height",height,
               "scaled error", (height*error).str(14))
+
+
+def verify_gate_tomography(spectral):
+    """Compare Hurwitz frames and recover prime-power bins from scheduled gate readings."""
+    from collections import Counter
+    from hashlib import sha256
+    from itertools import combinations
+    from math import gcd
+    from flint import acb, arb_mat, fmpq_mat, fmpz_mat
+    from fractions import Fraction as F
+
+    def dot(a,b):
+        return sum(x*y for x,y in zip(a,b))
+
+    def canon(v):
+        factor=gcd(*v)*next(1 if x>0 else -1 for x in v if x)
+        return tuple(x//factor for x in v)
+    axes=tuple(tuple(int(i==j) for i in range(4)) for j in range(4))
+    symbols=tuple((1,)+a for a in product((-1,1),repeat=3))
+    bases=(axes,tuple(v for v in symbols if v[1]*v[2]*v[3]==1),
+                tuple(v for v in symbols if v[1]*v[2]*v[3]==-1))
+    def label(v):
+        v=canon(v)
+        return next((k,b.index(v)) for k,b in enumerate(bases) if v in b)
+    def gates():
+        maps=[]
+        for word in product(range(4),repeat=3):
+            left=(1,*(2*(d//2)-1 for d in word))
+            right=(1,*(1-2*(d%2) for d in word))
+            def act(v):
+                return label(hamilton(hamilton(left,v),right))
+            perm=tuple(tuple(map(act,basis)) for basis in bases)
+            pattern=tuple(b[0][0] for b in perm)
+            assert all(len(set(labels))==4 and all(t[0]==pattern[k] for t in labels)
+                       for k,labels in enumerate(perm))
+            odd=sum(d in (1,2) for d in word)%2
+            assert (pattern==(0,1,2))==(not odd)
+            maps.append((word,pattern,perm[0][0]))
+        assert Counter(row[1] for row in maps)=={(0,1,2):32,(1,2,0):16,(2,0,1):16}
+        return maps
+
+    def prime_bins(x):
+        primes=prime_table(2*x)
+        bins=[arb(0) for _ in range(64)]
+        for p in range(2,2*x+1):
+            if not primes[p]:
+                continue
+            value=p
+            while value<=2*x:
+                if value>x:
+                    bins[(64*(value-x)-1)//x]+=arb(p).log()
+                value*=p
+        return bins
+    def report(x,maps):
+        bins=prime_bins(x)
+        T=sum(bins)
+        seq=[g[2] for g in maps]
+        optimal=sorted(seq,key=lambda label:(label[1],label[0]))
+        schedules=(seq,optimal,list(reversed(optimal)))
+        for name,order in zip(('book','grouped','reversed'),schedules):
+            weights=[[arb(0) for _ in range(4)] for _ in range(3)]
+            for (i,j),mass in zip(order,bins):
+                weights[i][j]+=mass/T
+            excess=sum((a-sum(b)/4)**2 for b in weights for a in b)
+            distances=Counter()
+            for a,b in zip(order,order[1:]):
+                if a!=b:
+                    distances['same' if a[0]==b[0] else 'different']+=1
+            print(x,name,dict(distances),'HS distance',excess.sqrt().str(14),'purity excess',excess.str(14))
+            assert excess>0
+
+    def endpoint_extrema():
+        sign_masks=[]
+        for value in range(1<<12):
+            up=value&~(value<<1)
+            down=~value&(value<<1)&4095
+            changes=(up|down).bit_count()
+            sign_masks.append((changes,up,down))
+        sign_masks.sort(reverse=True)
+        masks=[sum(1<<i for i in group) for group in combinations(range(12),4)]
+        hist=Counter()
+        witness=(0,0,0)
+        minimum=49
+        for first in masks:
+            if not first&1:
+                continue
+            remaining=4095^first
+            for second in masks:
+                if first&second or not second&(remaining&-remaining):
+                    continue
+                groups=(first,second,remaining^second)
+                best=0
+                for changes,up,down in sign_masks:
+                    if 4*changes<=best:
+                        break
+                    squared=4*changes-sum(((up&a).bit_count()-(down&a).bit_count())**2 for a in groups)
+                    best=max(best,squared)
+                hist[best]+=1
+                if best<minimum:
+                    minimum=best
+                    witness=groups
+        assert hist=={40:1220,43:3205,48:1350}
+        print('Endpoint box squared norms',dict(sorted(hist.items())))
+        return ''.join(str(next(k for k,m in enumerate(witness) if m&(1<<i))) for i in range(12))
+
+    def schedule(seed,index):
+        if index==0:return list(range(64))
+        # Fixed permutations from a short public integer seed; ties ordered by address.
+        return sorted(range(64),key=lambda j:(sha256(f'omega-gate/{seed}/{index}/{j}'.encode()).digest(),j))
+    def operator(seed,k,raw):
+        rows=[[1]*64]
+        for index in range(k):
+            images=[labels[i] for i in schedule(seed,index)]
+            for basis in range(int(raw),3):
+                for v in range(3):
+                    rows.append([int(i==basis and j==v)-int(i==basis and j==3) for i,j in images])
+        return fmpz_mat(rows)
+
+    def zero_masses():
+        height=16384
+        q=16
+        h=1/(arb(260)*q)
+        def moment(s):
+            return ((s*h).sinh()/(s*h))**q
+        n=int(arb(height).zeta_nzeros().unique_fmpz())
+        # All t*exp(U) inputs stay strictly inside the same integer gap.
+        ts=[arb(k)+arb(1)/2 for k in range(64,129)]
+        assert ts[-1]*((q*h).exp()-1)<arb(1)/2
+        logt=[t.log() for t in ts]
+        baseline=[]
+        for t in ts:
+            first=sum(t**(-2*j)*moment(arb(2*j))/(2*j) for j in range(1,5))
+            ratio=((q*h).exp()/t)**2
+            trivial=first+arb(0,ratio**5/(10*(1-ratio)))
+            baseline.append(t*moment(arb(1))-(2*arb.pi()).log()+trivial)
+        sums=[arb(0) for _ in ts]
+        print('Cutoff',height,'positive zero count',n,flush=True)
+        for start in range(1,n+1,256):
+            zeros=acb.zeta_zeros(start,min(n+1-start,256))
+            for z in zeros:
+                assert z.real==arb(1)/2 and 0<z.imag<height
+                coefficient=moment(z)/z
+                for i,u in enumerate(logt):
+                    sums[i]+=(coefficient*(z*u).exp()).real
+            if start%4096==1:print('Processed through',start+len(zeros)-1,flush=True)
+        # N(t)<=t log(t) at t>=height by the explicit zero-count estimate.
+        tail=2*ts[-1].sqrt()*((h/2).cosh()/(height*h))**q*(q+1)*(arb(height).log()/q+arb(1)/q**2)
+        counts=[v-2*w+arb(0,tail) for v,w in zip(baseline,sums)]
+        weights=[b-a for a,b in zip(counts,counts[1:])]
+        total=counts[-1]-counts[0]
+        assert total>0
+        rounded=[]
+        for k,w in enumerate(weights,65):
+            measured=w.exp()
+            integer=measured.unique_fmpz()
+            assert integer is not None and abs(measured-int(integer))<arb(1)/2,(k,measured)
+            rounded.append(int(integer))
+        print('Uniform psi endpoint tail',tail.str(16),'total',total.str(15))
+        print('Spectral prime powers',[(i+65,b) for i,b in enumerate(rounded) if b>1])
+        return weights,total,rounded
+
+    maps=gates()
+    labels=[r[2] for r in maps]
+    word=endpoint_extrema()
+    assert word=="000101121222"
+    if not spectral:
+        report(4096,maps)
+        report(65536,maps)
+    if spectral:
+        masses,total,rounded=zero_masses()
+        controls=prime_bins(64)
+        assert all(v.overlaps(w) for v,w in zip(masses,controls))
+    else:
+        masses=prime_bins(64)
+        total=sum(masses)
+        rounded=[int(v.exp().unique_fmpz()) for v in masses]
+    measure=arb_mat(64,1,[a/total for a in masses])
+    for raw,k in ((False,7),(True,11)):
+        D=fmpq_mat(operator(0,k,raw))
+        gram=D.transpose()*D
+        if raw:
+            assert gram.det()==34095444888508614670166372122624
+            inverse=gram.inv()*D.transpose()
+        else:
+            assert D.det()==7662320079601664
+            inverse=D.inv()
+        obs=arb_mat(D)*measure
+        obs[0,0]=1
+        decoded=arb_mat(inverse)*obs
+        errors=[]
+        for i,n in enumerate(rounded):
+            base=(arb(2).log()*decoded[i,0]/decoded[63,0]).exp()
+            assert base.unique_fmpz()==n and abs(base-n)<arb(1)/2
+            errors.append(abs(base-n).abs_upper())
+        if spectral:
+            assert max(errors)<(arb("0.036") if raw else arb("0.073"))
+        print(k,"gate schedules; recovered bases",[n for n in rounded if n>1])
+        print("Maximum integer-readout error",max(errors).str(8))
 
 
 def verify_quantum_prototile():
@@ -4260,6 +4462,8 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions to check the interval certificates.")
     parser = ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--spectral-gate-tomography", action="store_true",
+                       help="recover 64 arithmetic bins from independently bounded zeta-zero readings")
     modes.add_argument("--native-references", action="store_true",
                        help="check finite gate outputs and prime-power bisector margins")
     modes.add_argument("--two-turns", action="store_true",
@@ -4309,6 +4513,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.stopped_phase:
         verify_stopped_phase()
+    elif args.spectral_gate_tomography:
+        verify_gate_tomography(True)
     elif args.loss_timing:
         verify_loss_timing()
     elif args.heralded_loss:
