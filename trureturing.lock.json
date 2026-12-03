@@ -32287,6 +32287,14 @@
       "line": 45,
       "signature": "theorem abs_psi_sub_self_le_seven_eighths_of_five_thousand_le (hRH : RiemannHypothesis) {x : ℝ} (hx : 5000 ≤ x) : SchoenfeldPsiBound x"
     },
+    "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths": {
+      "module": "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount",
+      "name": "ConjectureMachines.Semantics.Riemann.VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths",
+      "kind": "theorem",
+      "statement_id": "sha256:20615ccf41f35d60856a1b75ce0cc09e1a669d20f7b7954df5aece8bbd7cdaf6",
+      "line": 33,
+      "signature": "theorem weightedZeroCountingFunction_le_sixteen_fifths (hRH : RiemannHypothesis) {t : ℝ} (ht : 6 ≤ t) : (weightedZeroCountingFunction t : ℝ) ≤ (16 / 5) * t * Real.log t + (11 / 5) * t"
+    },
     "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Foundation.mem_criticalStrip_of_isNontrivialZetaZero": {
       "module": "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Foundation",
       "name": "ConjectureMachines.Semantics.Riemann.VonMangoldtCount.mem_criticalStrip_of_isNontrivialZetaZero",
@@ -33156,6 +33164,14 @@
       "line": 82,
       "signature": "theorem li_curvature_criterion_without_herglotz (c : ℤ → ℂ) (L : ℕ → ℝ) (normalized : c 0 = 1) (liCriterion : RiemannHypothesis ↔ ∀ n, 0 ≤ L n) (zeroValue : L 0 = 0) (firstNonnegative : 0 ≤ L 1) (recurrence : ∀ n, 1 ≤ n → L (n + 1) - 2 * L n + L (n - 1) = 2 * L 1 * (c n).re) (rhFourierRepresentation : RiemannHypothesis → ∃ μ : Measure Circle, IsProbabilityMeasure μ ∧ ∀ n, c n = circleMoment μ n) : RiemannHypothesis ↔ ∀ N : ℕ, (toeplitzMatrix c N).PosSemidef"
     },
+    "D5/S3/Weil/Separator/UnconditionalExplicitFormula.explicitFormula_unconditional": {
+      "module": "D5/S3/Weil/Separator/UnconditionalExplicitFormula",
+      "name": "D5.S3.Weil.Separator.UnconditionalExplicitFormula.explicitFormula_unconditional",
+      "kind": "theorem",
+      "statement_id": "sha256:34072176757931dd29476f494af8cef0afcb6952713b54fc67bd82a701a10864",
+      "line": 48,
+      "signature": "theorem explicitFormula_unconditional (Z : ZeroData) (g : WeilTestFunction) : zeroSum Z g (symmetricConvergent_of_zeroData Z g) = poleTerm g - primeTerm g + archimedeanTerm g (archimedeanConvergent_of_weilTestFunction g)"
+    },
     "D5/S3/Weil/TestFunctions/EvenTestFunctionFiniteInterpolation.even_weilTestFunction_finite_interpolation_unit_support": {
       "module": "D5/S3/Weil/TestFunctions/EvenTestFunctionFiniteInterpolation",
       "name": "D5.S3.Weil.TestFunctions.EvenTestFunctionFiniteInterpolation.even_weilTestFunction_finite_interpolation_unit_support",
@@ -33417,6 +33433,14 @@
       "statement_id": "sha256:9c780899125212184ffb4b36258561f0ff193a6290f347dfc54006ba367e06f6",
       "line": 572,
       "signature": "theorem actual_cutoff_landau_envelope (rh : RiemannHypothesis) : ∃ C : ℝ, 0 < C ∧ ∀ V t : ℝ, 1 < V → 0 < |t| → ‖∑ j ∈ positiveCutoff rh V, (zeroMult j.val : ℂ) * phase (ordinate j) t‖ ≤ let expFrequency"
+    },
+    "D5/S3/Weil/ZetaGamma/GammaSeries.hasSum_digamma_series": {
+      "module": "D5/S3/Weil/ZetaGamma/GammaSeries",
+      "name": "Zeta23.DigammaSeries.hasSum_digamma_series",
+      "kind": "theorem",
+      "statement_id": "sha256:bf6af6883c37e9d708451e22208c6b0530819ccecc37c375f7ae99025df80c7b",
+      "line": 357,
+      "signature": "theorem hasSum_digamma_series {z : ℂ} (hz : z ∈ Complex.integerComplement) : HasSum (fun n : ℕ => 1 / ((n : ℂ) + 1) - 1 / (z + n + 1)) (Complex.digamma z + (Real.eulerMascheroniConstant : ℂ) + 1 / z)"
     },
     "D5/S3/Weil/ZetaLinear/FullRankInertiaPullback.inertia_conj_eq_of_rightInverse": {
       "module": "D5/S3/Weil/ZetaLinear/FullRankInertiaPullback",

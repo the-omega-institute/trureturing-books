@@ -160,9 +160,9 @@ C=2\sum_{n=p^r}\frac{\Lambda(n)a_n}{\sqrt n}
  =\sum_{p}\sum_{r=1}^{12}\frac{\epsilon_p E_{p^r}}{r}.
 $$
 
-这里 $P$ 和 $I$ 分别为极点项和无穷处项。极点项为 $H(-i/2)+H(i/2)=\int_{\mathbb R}2\cosh(u/2)g(u)\,du$。 [标准零点数据](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.lean#L52-L76) · [Weil 公式](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Separator/UnconditionalExplicitFormula.lean#L46-L54) · [素数项定义](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/PrimePoleTerms.lean#L18-L22) · [极点与无穷处项定义](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/PrimePoleTerms.lean#L70-L86)
+这里 $P$ 和 $I$ 分别为极点项和无穷处项。极点项为 $H(-i/2)+H(i/2)=\int_{\mathbb R}2\cosh(u/2)g(u)\,du$。 [标准零点数据](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.lean#L52-L76) · [Weil 公式](lean:D5/S3/Weil/Separator/UnconditionalExplicitFormula.explicitFormula_unconditional) · [素数项定义](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/PrimePoleTerms.lean#L18-L22) · [极点与无穷处项定义](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/PrimePoleTerms.lean#L70-L86)
 
-在 $I$ 中用 $\psi=\Gamma'/\Gamma$。从 digamma 级数逐项积分得到
+在 $I$ 中用 $\psi=\Gamma'/\Gamma$。对 $t\in\mathbb R$，将 digamma 级数逐项积分得到
 
 $$
 \Re\psi(1/4+it/2)-\psi(1/4)
@@ -175,11 +175,11 @@ $$
 I=-\int_{\mathbb R}g(u)\frac{e^{-|u|/2}}{1-e^{-2|u|}}\,du.
 $$
 
-在 $n$ 所对应的两段支撑上，$\bigl||u|-\log n\bigr|\le h<1$，故极点核至多为 $e^{h/2}(\sqrt n+1/\sqrt n)<4\sqrt n$。由 $|u|>1$，无穷处核的绝对值小于 $1/(1-e^{-2})<2$。每对区间总长 $4h$，且 $0\le\phi\le1$。设 $A=\sum_{n=p^r}|a_n|$、$B=\sum_{n=p^r}\sqrt n|a_n|$，则 $|P|\le16hB$、$|I|\le8hA$。 [Digamma 级数](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/ZetaGamma/GammaSeries.lean#L357)
+在 $n$ 所对应的两段支撑上，$\bigl||u|-\log n\bigr|\le h<1$，故极点核至多为 $e^{h/2}(\sqrt n+1/\sqrt n)<4\sqrt n$。由 $|u|>1$，无穷处核的绝对值小于 $1/(1-e^{-2})<2$。每对区间总长 $4h$，且 $0\le\phi\le1$。设 $A=\sum_{n=p^r}|a_n|$、$B=\sum_{n=p^r}\sqrt n|a_n|$，则 $|P|\le16hB$、$|I|\le8hA$。 [Digamma 级数](lean:D5/S3/Weil/ZetaGamma/GammaSeries.hasSum_digamma_series)
 
 **闭截止的绝对尾界（`ARGUED`）。** 对 $|y|<1$ 置 $d=1-|y|$。在复圆盘 $|z-y|<d$ 中，较近端点对应的 $w=1\pm z$ 满足 $|w-d|<d$，故 $\Re(1/w)>1/(2d)$。另一个倒数的实部为正。由 $1/(1-z^2)=\tfrac12[(1-z)^{-1}+(1+z)^{-1}]$，令 Cauchy 估计的圆半径趋于 $d$，可得 $|\phi^{(k)}(y)|\le e\,k!\,d^{-k}e^{-1/(4d)}$。右端趋于零的速度快于 $d$ 的任意正幂，故各阶导数都可在端点延为零。以 $v=1/(4d)$ 积分得 $\|\phi^{(22)}\|_1\le 2e\,22!\,4^{21}\,20!$。反向用 $\int y^{22}\phi^{(22)}(y)\,dy=22!\int\phi(y)\,dy$ 及 $|y|\le1/2$ 时 $\phi(y)\ge e^{-1/3}\ge2/3$，得 $\|\phi^{(22)}\|_1\ge (2/3)22!$。
 
-支撑互不相交，故 $D_{22}=\|g^{(22)}\|_1=2Ah^{-21}\|\phi^{(22)}\|_1$。分部积分 $22$ 次给 $|H(t)|\le D_{22}|t|^{-22}$（$t\ne0$）。由经典 RH 及按解析重数计入两侧的闭计数界，$N(v)=\sum_{|\gamma|\le v}m_\gamma\le v[(16/5)\log v+11/5]$（$v\ge6$）。将 $|\gamma|^{-22}$ 写成 $22\int_{|\gamma|}^{\infty}v^{-23}\,dv$，仅对 $|\gamma|>T$ 求和，再用 $N(v)$ 控制被截去的计数，得到
+支撑互不相交，故 $D_{22}=\|g^{(22)}\|_1=2Ah^{-21}\|\phi^{(22)}\|_1$。分部积分 $22$ 次给 $|H(t)|\le D_{22}|t|^{-22}$（$t\in\mathbb R\setminus\{0\}$）。由经典 RH 及按解析重数计入两侧的闭计数界，$N(v)=\sum_{|\gamma|\le v}m_\gamma\le v[(16/5)\log v+11/5]$（$v\ge6$）。将 $|\gamma|^{-22}$ 写成 $22\int_{|\gamma|}^{\infty}v^{-23}\,dv$，仅对 $|\gamma|>T$ 求和，再用 $N(v)$ 控制被截去的计数，得到
 
 $$
 \sum_{|\gamma|>T}m_\gamma|H(\gamma)|
@@ -188,7 +188,7 @@ $$
  <\frac{1195546}{2205}\frac{D_{22}}{T^{21}} .
 $$
 
-这里 $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$，且 $\log T<161$。积分有限也保证绝对收敛。若把高度减半，同样估计可用，但 $T^{-21}$ 因子增至原来的 $2^{21}$ 倍。要在 $T/2$ 仍给真实带符号尾和 $2.113\times10^{-30}$ 的误差预算，需要另一个界，例如控制振荡抵消的估计。 [带重数计数定义](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [计数上界](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.lean#L30-L35)
+这里 $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$，且 $\log T<161$。积分有限也保证绝对收敛。若把高度减半，同样估计可用，但 $T^{-21}$ 因子增至原来的 $2^{21}$ 倍。要在 $T/2$ 仍给真实带符号尾和 $2.113\times10^{-30}$ 的误差预算，需要另一个界，例如控制振荡抵消的估计。 [带重数计数定义](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [计数上界](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
 
 <a id="jump-signed-prime-power-zero-replay"></a>
 
