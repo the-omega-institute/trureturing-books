@@ -339,3 +339,83 @@ $$
 The second equality uses the Fourier coefficients $y^{|m|}$ of $P_y$. This Poisson kernel decreases strictly with circle distance. The circle rearrangement inequality gives $S_y(E)\le S_y(I)$ for a single arc $I$ of measure $\eta$. A connected arc thus attains the largest possible residual magnitude. [Convolution rearrangement on the circle](https://doi.org/10.1080/17476938908814351)
 
 `ARGUED` The same throughput also permits arbitrarily small residuals. Define $E_q=\{\theta:q\theta\bmod 2\pi\in I\}$, a set of $q$ equally spaced short arcs. Its nonzero Fourier modes are multiples of $q$, with coefficient $qm$ equal to the original coefficient $m$. Hence $S_y(E_q)=S_{y^q}(I)$. The leading term is $y^q\sin^2(\pi\eta)/\pi^2$ and the remainder is $O_\eta(y^{2q})$. For $n=2,\eta=1/4$ and $q=1,4,64$, the height residuals before rescaling are approximately $-0.01133137,\ -0.00316369,\ -2.60247\times10^{-12}$, respectively. The residual stays strictly negative for each finite $q$, and all three windows have identical throughput. The arrangement of the accepted directions controls the visible size of the prime-power reading.
+
+<a id="mirror-arc-octant-zero-winding-prime-clock-density"></a>
+
+**Does repeating the same prime step change how often positive Riemann zeros register a full turn?** `MODEL / ARGUED` Use three clock positions $0,a,a+b$. At each positive zero ordinate $\gamma$ read the principal edges $u=\operatorname{Arg}e^{i\gamma a}$, $v=\operatorname{Arg}e^{i\gamma b}$ and $\operatorname{Arg}e^{-i\gamma(a+b)}$. Enter the [short-edge winding experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-triplet-clock-wrap-gap) when every length is at most $L=\pi-\delta$, where $0<\delta\le\pi/3$. All densities below use every positive zero in the denominator, counted by height with multiplicity.
+
+The classical RH declaration used in this book gives $\rho=1/2+i\gamma$. For a fixed nonzero frequency combination $\lambda$, put $X=e^{|\lambda|}>1$. Landau's explicit formula gives $\sum_{0<\gamma\le H}X^\rho=O_X(H)$, including its linear main term at prime powers. Dividing by $\sqrt X$ and conjugating when needed gives $\sum e^{i\lambda\gamma}=O_\lambda(H)$. Since $N(H)\sim H\log H/(2\pi)$, every nontrivial character average tends to zero. For $a=b=\log2$ the phases are uniform along the diagonal circle. For $a=\log2,b=\log3$, unique factorization gives $ka+\ell b\ne0$ for every nonzero integer pair. Weyl's criterion gives uniform distribution on the two-torus. The regions below have boundaries of measure zero in the corresponding circle or torus. [RH declaration used in this book](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Landau's formula and its prime-power term](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+For equal steps, $u=v$. The accepted zero-winding region is $|u|\le L/2$, and the accepted unit-winding region is $(\pi+\delta)/2\le |u|\le L$. Their limiting frequencies among all positive zeros are $L/(2\pi)$ and $(\pi-3\delta)/(2\pi)$. For the $\log2,\log3$ steps, accepted zero winding occupies $|u|,|v|,|u+v|\le L$, of area $3L^2$. Unit winding occupies the two corner triangles of $[-L,L]^2$ with $|u+v|\ge\pi+\delta$, each with leg $\pi-3\delta$. Division by the torus area $4\pi^2$ gives limiting frequencies $3L^2/(4\pi^2)$ and $(\pi-3\delta)^2/(4\pi^2)$.
+
+At $\delta=\pi/6$, the unit-winding density is $1/4$ when the step $\log2$ is repeated and $1/16$ for the $\log2,\log3$ pair. On the first 100,000 positive zeros of Odlyzko's table, the observed counts in the order zero winding, unit winding, outside the margin were $(37997,26501,35502)$ and $(48181,7086,44733)$, respectively. To replay the count, wrap $\gamma a,\gamma b,-\gamma(a+b)$ into the principal interval, test the $5\pi/6$ margin, and take the absolute value of the sum of accepted signed angles divided by $2\pi$. The closest edge in the catalogue is over $1.3\times10^{-6}$ radians from the cutoff, exceeding the stated ordinate error times the largest frequency $\log6$. The experiment compares two arithmetic choices of observation times on the same zero sample. [Zero table and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-zero-winding-fejer-prime-bias"></a>
+
+**Which primes give the leading winding-count bias after the detector window is smoothed?** `MODEL / ARGUED` In the [two-prime winding experiment](#mirror-arc-octant-zero-winding-prime-clock-density), take $(a,b)=(\log2,\log3)$ and $\delta=\pi/6$. Independently perturb the two phase increments on the circle, with density $1+\cos t$ relative to normalized circle measure, and recompute the closing edge from their sum. Write $P(u,v)$ for the probability of passing the margin and winding once in either direction. Convolution uses the nonnegative, unit-mass first Fejér kernel, whose surviving frequencies are $0,\pm1$ with multiplier $1/2$ on either first mode. Its torus mean remains $1/16$.
+
+Set $L=5\pi/6,h=\pi/2$. The positive winding triangle has $u=L-x,v=L-y$ for $x,y\ge0,\ x+y\le h$. Reflecting it through the origin gives the negative triangle. The axial and two diagonal cosine integrals over these triangles have coefficients
+$$
+c_{10}=c_{01}=c_{11}=c=\frac{\pi/4-(\sqrt3+1)/2}{2\pi^2},
+\qquad c_{1,-1}=d=\frac{1}{2\pi^2}.
+$$
+For $c_{10}$ integrate $\int_{2\delta}^L(u-2\delta)\cos u\,du/(2\pi^2)$. The two diagonal integrals are $\int_0^h s\cos(2L-s)\,ds/(2\pi^2)$ and $\int_0^h\sin s\,ds/(2\pi^2)$. Multiplying by the Fejér weights and pairing the opposite frequencies gives
+$$
+P(u,v)=1/16+c(\cos u+\cos v)+(c/2)\cos(u+v)+(d/2)\cos(u-v).
+$$
+
+Let $E(H)=\sum_{0<\gamma\le H}(P(\gamma a,\gamma b)-1/16)$, counting multiplicities. The classical RH input used here and Landau's formula give $\sum\cos(\gamma\log X)=-H\Lambda(X)/(2\pi\sqrt X)+O_X(\log H)$ for each fixed $X>1$, with $\Lambda(X)$ supported on integer prime powers. The four bases are $2,3,6,3/2$. The last two have zero linear coefficient. Hence
+$$
+\frac{2\pi E(H)}H=-c\left(\frac{\log2}{\sqrt2}+\frac{\log3}{\sqrt3}\right)+O\!\left(\frac{\log H}{H}\right).
+$$
+The constant is positive, approximately $0.03307452$. At the 10,000th and 100,000th ordinates of the same catalogue, evaluating the four cosines gives $2\pi E(H)/H$ approximately $0.03308021$ and $0.03305788$. The sample means of the smoothed reading are approximately $0.06770053$ and $0.06644183$. This leading term applies to the specified nonnegative detector kernel. [Landau's explicit formula](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf) · [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-growing-winding-window"></a>
+
+**Can the detector window sharpen with zero height while retaining a computable prime bias?** `MODEL / ARGUED` Apply Fejér convolution of degree $K$ in each coordinate of the [two-prime winding window](#mirror-arc-octant-zero-winding-fejer-prime-bias). Write $P_K$ for the resulting probability. Its mean remains $1/16$. Set $L=5\pi/6,h=\pi/2$. Integrating vertical slices of the triangles gives the hard window's coefficients at $(k,0)$ and $(0,k)$,
+$$
+c_k=\frac{h\sin(kL)/k+(\cos(kL)-\cos(k\pi/3))/k^2}{2\pi^2},\qquad k\ge1.
+$$
+Put $t_k=-2c_k[(\log2)2^{-k/2}+(\log3)3^{-k/2}]$. For each mixed mode, choosing the base or its reciprocal to exceed one still leaves nonzero exponents at both primes, so its prime-power main term vanishes. The Fejér multiplier for an axis mode is $1-k/(K+1)$. At fixed $K$, the sum centered by $1/16$ through zero height $H$, multiplied by $2\pi/H$, therefore tends to $B_K=\sum_{k=1}^K(1-k/(K+1))t_k$. Since $|c_k|\le(h/k+2/k^2)/(2\pi^2)$, letting $K$ grow gives the absolutely convergent $B=\sum_{k\ge1}t_k\approx0.07569115$. For example, $B_2\approx0.05445503$ and $B_8\approx0.06788261$.
+
+The height and degree may also grow together. Put $Q=6^K$. For every nontrivial mode, its base or its reciprocal is a reduced fraction $X=A/J>1$ with $A,J\le Q$. Its distance from any integer prime power distinct from itself is at least $1/J$, and $1/\log X\le A/(A-J)\le Q$. Under the book's RH input, Gonek's uniform explicit formula bounds the error after subtracting the main term in one cosine sum by
+$$
+O\!\left(Q\log(2HQ)\log(3Q)\right).
+$$
+Indeed the three factors $X$, $X/\langle X\rangle$ and $1/\log X$ in the formula are at most $Q$, where $\langle X\rangle$ is the distance to the nearest distinct prime power. Conversion to the cosine reading also divides by $\sqrt X$. There are $O(K^2)$ modes, each with smoothed coefficient of magnitude at most one. Thus for any fixed $0<\epsilon<1$, if $K=K(H)\to\infty$ and $K\le(1-\epsilon)\log H/\log6$, their total error divided by $H$ tends to zero, and
+$$
+\frac{2\pi}{H}\sum_{0<\gamma\le H}\left[P_{K(H)}(\gamma\log2,\gamma\log3)-1/16\right]\ \longrightarrow\ B .
+$$
+This limit applies to the narrowing positive kernels just specified. Passing to the discontinuous hard decision would require controlling the aggregate boundary error to $o(H)$. Ordinary equidistribution controls its size relative to $N(H)$. [Gonek's uniform formula, Theorem 1](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+<a id="mirror-arc-octant-fixed-total-clock-winding"></a>
+
+**Can moving only the intermediate cut change the winding reading, with the same elapsed clock time and endpoint phase at each zero?** `MODEL / ARGUED` Fix the initial point $0$ and the endpoint $s=\log6$, and compare internal readings at $s/2$ and $\log2$. For each positive zero ordinate $\gamma$, both records have directed total increment $s$ and direct phase $e^{i\gamma s}$. The two partitions in the [winding experiment](#mirror-arc-octant-zero-winding-prime-clock-density) have $a=b=s/2$ and $(a,b)=(\log2,\log3)$, respectively. At the same $5\pi/6$ cutoff the limiting frequencies of a full turn along the closed short edges are $1/4$ and $1/16$. On the first 100,000 positive ordinates in Odlyzko's table, the equal split gives 25,014 such readings and the two-prime split gives 7,086.
+
+On the equal-split diagonal put $t=\gamma s/2$. The [first Fejér reading](#mirror-arc-octant-zero-winding-fejer-prime-bias) reduces to $P(t,t)=1/16+d/2+2c\cos t+(c/2)\cos(2t)$ with mean $1/16+1/(4\pi^2)$. The two nonconstant bases are $\sqrt6$ and $6$, both with zero prime-power coefficient. The equal-split reading centered at its own mean therefore sums to $O(\log H)$ over zeros up to height $H$. The $\log2,\log3$ reading centered at its own mean has the nonzero term of order $H$ found in the preceding calculation. On the first 100,000 zeros the mean of the smoothed equal-split reading is approximately $0.08783024$. Coupling the two experiments with the same pair of increment perturbations preserves equality of their perturbed total phases on every draw.
+
+More generally, split the same total at $ps/q$ for coprime integers $0<p<q$. Restricting a fixed bivariate trigonometric polynomial to this circle yields nonconstant bases $6^{|jp+k(q-p)|/q}$. If such a base were an integer prime power, raising both sides to the $q$th power would equate a power of one prime with an integer divisible by both $2$ and $3$. Thus the sum of any such fixed finite Fourier reading, centered at its circle mean, is $O_{p,q,P}(\log H)$. This comparison tests how winding and its arithmetic bias depend on the location of the intermediate observation at a fixed total. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+
+<a id="mirror-arc-octant-zero-lift-berry-visibility"></a>
+
+**How can the same octant Berry loop separate a geometric phase from the winding sign of a spectral clock?** `MODEL / ARGUED` Send one arm directly from $e_1$ to $e_2$ and the other via $e_3$. Use horizontal Hopf transport along the short great-circle arcs of the unit Bloch sphere, orienting the loop forward along the direct arm and back along the detour. The relative geometric phase is $e^{-i\Omega/2}$ with $\Omega=\pi/2$ for the root octant. Supply a separate common-axis spectral clock register. The direct arm lifts one principal phase edge continuously and the detour arm lifts two in succession. Both arms use the same positive ordinate $\gamma$ and the [same clock total](#mirror-arc-octant-fixed-total-clock-winding). Half-angle lifting on each clock edge gives the relative central sign $(-1)^{n_\gamma}$. Have the interferometer multiply the readings of the two registers and compensate any other phases. Its relative amplitude on a trial is $(-1)^{n_\gamma}e^{-i\Omega/2}$. This specifies an instrument with two independently calibrated registers. [Horizontal transport on the octant](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-octahedral-phase-readout)
+
+Weight all positive zeros up to the height cutoff equally across trials. Retain trials for which all three clock edges pass the $5\pi/6$ margin, then pool their port counts. Let $p_0,p_1$ be the unconditional frequencies of accepted zero winding and accepted unit winding. Scanning the reference phase $\chi$ gives the balanced-port probability $[1+\operatorname{Re}(e^{i\chi}V)]/2$, with
+$$
+V=e^{-i\Omega/2}\frac{p_0-p_1}{p_0+p_1}.
+$$
+Keep total clock increment $\log6$. At the equal split the limiting frequencies are $5/12,1/4$, giving visibility $1/4$. With the internal cut at $\log2$ they are $25/48,1/16$, giving visibility $11/14$. The fringe phase is $-\pi/4$ for both partitions. On the first 100,000 zeros the respective visibilities are $16649/66677$ and $41095/55267$, with only accepted trials in their denominators. Retaining the winding parity and applying the corresponding sign correction to one arm gives relative amplitude $e^{-i\Omega/2}$ on every trial and restores ideal visibility one. The fringe counts are model predictions. The finite winding counts come from the zero catalogue.
+
+<a id="mirror-arc-octant-fixed-clock-prime-resonances"></a>
+
+**With total clock increment $\log6$, which internal cuts retain a prime bias, and how far must a cut move to reverse its sign?** `MODEL / ARGUED` In the [fixed-endpoint experiment](#mirror-arc-octant-fixed-total-clock-winding), write $a=\log R,\ b=\log(6/R)$ with $1<R<6$. Center the first Fejér probability $P$ at its own limiting zero mean for this split and sum up to height $H$, giving $E_R(H)$. Interchanging the two steps preserves the reading. Write $c<0,d>0$ for the [Fourier coefficients of the winding triangles](#mirror-arc-octant-zero-winding-fejer-prime-bias). When $R\ne\sqrt6$ all four cosine frequencies are nonzero and the mean is $1/16$. Choosing each base or its reciprocal to exceed one gives $R,6/R,6$ and $D=\max(R^2/6,6/R^2)$. Apart from the fixed base $6$, these lie in $(1,6)$, whose prime powers are $2,3,4,5$.
+
+Up to exchange there are exactly seven cuts with a nonzero limit of $2\pi E_R(H)/H$. Three positive limits come from the unordered pairs $\{R,6/R\}=\{2,3\},\{4,3/2\},\{5,6/5\}$, with axis coefficient $c$. Four negative limits come from $D\in\{2,3,4,5\}$, giving the pairs $\{\sqrt{6D},\sqrt{6/D}\}$ with coefficient $d/2$. Each of these four pairs has irrational bases and is distinct from the first three. At the equal split the difference frequency is zero, and its constant is included in the mean. Every other centered sum is $O_R(\log H)$.
+
+Fix $x\in\mathbb R$ and move the first cut to $a_H=\log2+x/H$, setting the remaining increment to $\log6-a_H$. Write $C=-c[(\log2)/\sqrt2+(\log3)/\sqrt3]$. The sum centered at $1/16$ satisfies
+$$
+\frac{2\pi}{H}\sum_{0<\gamma\le H}(P(\gamma a_H,\gamma(\log6-a_H))-1/16)
+=C\,\frac{\sin x}{x}+O_x(\log H/H),
+$$
+using the continuous value at $x=0$. At each fixed nonzero base frequency $\lambda$, Landau's formula gives the complex phase sum $S_\lambda(u)=A_\lambda u+O_\lambda(\log(2+u))$ with real leading coefficient. Partial summation against $e^{iyu/H}$ and division by $H$ give $A_\lambda\int_0^1e^{iyt}dt$ with error $O_{\lambda,y}(\log H/H)$. The axis modes of the two primes use $y=x,-x$ and give the same real factor. The sum and difference modes at the original split have zero prime-power main term. Thus the leading bias vanishes at $x=\pi$ and is negative at $3\pi/2$. On the first 100,000 zeros the normalized readings at $x=0,\pi,3\pi/2$ are approximately $0.03305788,-0.00000915,-0.00701539$. The sign change concerns the centered bias. The convolution itself remains a nonnegative probability. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)

@@ -339,3 +339,83 @@ $$
 第二个等号来自 $P_y$ 的傅里叶系数 $y^{|m|}$。因泊松核随圆周距离严格递减，圆周重排不等式给出 $S_y(E)\le S_y(I)$，其中 $I$ 是份额为 $\eta$ 的单一连续弧。单弧因此能达到最大的余量绝对值。[圆周卷积重排不等式](https://doi.org/10.1080/17476938908814351)
 
 `ARGUED` 也能在保持份额时将余量任意压小。令 $E_q=\{\theta:q\theta\bmod 2\pi\in I\}$，这是等间隔的 $q$ 条短弧。它的非零频率都是 $q$ 的倍数，第 $qm$ 项等于原来第 $m$ 项，故 $S_y(E_q)=S_{y^q}(I)$。首项是 $y^q\sin^2(\pi\eta)/\pi^2$，其余为 $O_\eta(y^{2q})$。例如 $n=2,\eta=1/4$ 时，$q=1,4,64$ 的未缩放高度余量依次约为 $-0.01133137,\ -0.00316369,\ -2.60247\times10^{-12}$。每个有限 $q$ 的余量仍严格为负，且通光份额完全相同。改变方位窗的排布就能改变素幂读数的可见幅度。
+
+<a id="mirror-arc-octant-zero-winding-prime-clock-density"></a>
+
+**在正黎曼零点上逐个比钟，复用同一素数步长会改变整周回绕的频率吗？** `MODEL / ARGUED` 依次使用三个钟位置 $0,a,a+b$，在每个正零点纵坐标 $\gamma$ 记录三条主相位边 $u=\operatorname{Arg}e^{i\gamma a}$、$v=\operatorname{Arg}e^{i\gamma b}$ 与 $\operatorname{Arg}e^{-i\gamma(a+b)}$。每条边长都不超过 $L=\pi-\delta$ 时纳入[短边绕数实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-triplet-clock-wrap-gap)，其中 $0<\delta\le\pi/3$。下述密度均以全部正零点为分母，按重数及高度计数。
+
+书中冻结的经典 RH 给出 $\rho=1/2+i\gamma$。对固定的非零整数组合 $\lambda$，取 $X=e^{|\lambda|}>1$，兰道显式公式给出 $\sum_{0<\gamma\le H}X^\rho=O_X(H)$，包括 $X$ 为素数幂时的线性主项。除以 $\sqrt X$ 并在需要时取共轭，得到 $\sum e^{i\lambda\gamma}=O_\lambda(H)$。零点计数满足 $N(H)\sim H\log H/(2\pi)$，故每个非平凡字符的平均趋于零。若 $a=b=\log2$，相位沿对角圆均匀分布。若 $a=\log2,b=\log3$，唯一分解保证 $ka+\ell b\ne0$ 对每个非零整数对成立，Weyl 判据给出整张二维环面上的均匀分布。以下区域的边界测度均为零。 [本书引用的 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [兰道公式及其素数幂项](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+当两步相同，$u=v$，通过裕量检查且绕数为零的条件为 $|u|\le L/2$。通过检查且绕行一周的条件为 $(\pi+\delta)/2\le |u|\le L$。两类在全部零点中的极限频率分别为 $L/(2\pi)$ 和 $(\pi-3\delta)/(2\pi)$。当两步取 $\log2,\log3$，平面上通过检查且绕数为零的区域为 $|u|,|v|,|u+v|\le L$，面积 $3L^2$。一次回绕对应 $[-L,L]^2$ 内 $|u+v|\ge\pi+\delta$ 的两块角三角形，每块直角边长为 $\pi-3\delta$。除以环面面积 $4\pi^2$，得到极限频率 $3L^2/(4\pi^2)$ 和 $(\pi-3\delta)^2/(4\pi^2)$。
+
+取 $\delta=\pi/6$，两步都取 $\log2$ 时一次回绕的极限频率为 $1/4$，改取 $\log2,\log3$ 后为 $1/16$。在 Odlyzko 表的前十万个正零点上，按“零绕数、一次回绕、超出裕量”的顺序，实际计数分别为 $(37997,26501,35502)$ 与 $(48181,7086,44733)$。可将 $\gamma a,\gamma b,-\gamma(a+b)$ 各自折回主区间，先检查 $5\pi/6$ 门限，再将通过的三个角相加除以 $2\pi$ 并取绝对值。表中最近的一条边距离门限超过 $1.3\times10^{-6}$ 弧度，大于表列纵坐标误差乘以最大频率 $\log6$。这个实验比较同一零点取样下两种观察时刻的算术关系。 [零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-zero-winding-fejer-prime-bias"></a>
+
+**把探测窗平滑后，哪两个素数决定绕行读数的首项偏差？** `MODEL / ARGUED` 取[双素数绕行实验](#mirror-arc-octant-zero-winding-prime-clock-density)的 $(a,b)=(\log2,\log3)$ 与 $\delta=\pi/6$。在两个相位增量上独立加入圆周扰动，每项相对归一化圆周测度的密度为 $1+\cos t$。用扰动后的两步重算第三条闭合边。令 $P(u,v)$ 为通过裕量并绕行一周的概率。这里的卷积使用非负且积分为一的一阶 Fejér 核，保留的正负频率只有 $0,\pm1$，其中 $\pm1$ 的乘子均为 $1/2$。环面均值保持为 $1/16$。
+
+令 $L=5\pi/6,h=\pi/2$。正向回绕三角形可以写为 $u=L-x,v=L-y$，其中 $x,y\ge0,\ x+y\le h$。负向三角形是其关于原点的反射。对两三角形上的轴向、同向对角和反向对角余弦积分，分别得到系数
+$$
+c_{10}=c_{01}=c_{11}=c=\frac{\pi/4-(\sqrt3+1)/2}{2\pi^2},
+\qquad c_{1,-1}=d=\frac{1}{2\pi^2}.
+$$
+例如计算 $c_{10}$ 时，取 $\int_{2\delta}^L(u-2\delta)\cos u\,du/(2\pi^2)$。另外两项取 $\int_0^h s\cos(2L-s)\,ds/(2\pi^2)$ 及 $\int_0^h\sin s\,ds/(2\pi^2)$。乘上 Fejér 权重并配对正负频率后，
+$$
+P(u,v)=1/16+c(\cos u+\cos v)+(c/2)\cos(u+v)+(d/2)\cos(u-v).
+$$
+
+设 $E(H)=\sum_{0<\gamma\le H}(P(\gamma a,\gamma b)-1/16)$，按重数计。在本书采用的经典 RH 下，对每个固定 $X>1$，兰道公式给出的 $\sum\cos(\gamma\log X)$ 为 $-H\Lambda(X)/(2\pi\sqrt X)+O_X(\log H)$，其中 $\Lambda(X)$ 仅在整数素数幂上非零。这里四个基数为 $2,3,6,3/2$。后两项没有线性主项，故
+$$
+\frac{2\pi E(H)}H=-c\left(\frac{\log2}{\sqrt2}+\frac{\log3}{\sqrt3}\right)+O\!\left(\frac{\log H}{H}\right).
+$$
+右边常数约 $0.03307452$，为正。用前一实验的同一零点表，将截止高度分别取为第 10000 和第 100000 个纵坐标，直接代入四个余弦得到 $2\pi E(H)/H$ 约 $0.03308021$ 和 $0.03305788$，平滑读数的样本均值约 $0.06770053$ 和 $0.06644183$。这个首项针对上述非负核，与硬门限计数使用的观测量不同。 [兰道显式公式](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf) · [零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-growing-winding-window"></a>
+
+**能否随零点高度不断收窄探测窗，同时保留可计算的素数偏差？** `MODEL / ARGUED` 对[双素数绕行窗](#mirror-arc-octant-zero-winding-fejer-prime-bias)在两个相位坐标上分别作 $K$ 阶 Fejér 卷积。记所得概率为 $P_K$，其平均仍为 $1/16$。取 $L=5\pi/6,h=\pi/2$。由三角形垂直切片积分，硬窗在 $(k,0)$ 及 $(0,k)$ 上的傅里叶系数为
+$$
+c_k=\frac{h\sin(kL)/k+(\cos(kL)-\cos(k\pi/3))/k^2}{2\pi^2},\qquad k\ge1.
+$$
+令 $t_k=-2c_k[(\log2)2^{-k/2}+(\log3)3^{-k/2}]$。任一混合模态的基数取大于一的方向后仍同时含有两个素数的非零指数，因此它的素数幂主项为零。轴上模态的 Fejér 乘子为 $1-k/(K+1)$。故固定 $K$ 时，高度 $H$ 以下的中心化和乘以 $2\pi/H$ 后趋于 $B_K=\sum_{k=1}^K(1-k/(K+1))t_k$。由 $|c_k|\le(h/k+2/k^2)/(2\pi^2)$，令 $K$ 增大得到绝对收敛的 $B=\sum_{k\ge1}t_k\approx0.07569115$。例如 $B_2\approx0.05445503$，$B_8\approx0.06788261$。
+
+高度和阶数可以同时增大。令 $Q=6^K$。每个非平凡模态的基数或其倒数可写成最简正分数 $X=A/J>1$，其中 $A,J\le Q$。它距任一异于自身的整数素数幂至少为 $1/J$，而 $1/\log X\le A/(A-J)\le Q$。Gonek 的一致显式公式将本书 RH 下单个余弦和去除主项后的误差控制为
+$$
+O\!\left(Q\log(2HQ)\log(3Q)\right).
+$$
+具体地，公式中的三个因子 $X$、$X/\langle X\rangle$ 和 $1/\log X$ 均至多为 $Q$，其中 $\langle X\rangle$ 是距最近的异于自身的素数幂的距离。转为余弦读数还要除以 $\sqrt X$。共有 $O(K^2)$ 个模态，每个平滑系数的绝对值至多为一。于是对任意固定 $0<\epsilon<1$，只要 $K=K(H)\to\infty$ 且 $K\le(1-\epsilon)\log H/\log6$，误差总和除以 $H$ 后趋于零，并有
+$$
+\frac{2\pi}{H}\sum_{0<\gamma\le H}\left[P_{K(H)}(\gamma\log2,\gamma\log3)-1/16\right]\ \longrightarrow\ B .
+$$
+这个极限适用于按上述速率收窄的正卷积核。若直接读取不连续的硬门限，还需要将边界附近零点造成的总差控制到 $o(H)$，普通等分布只给出相对于 $N(H)$ 的控制。 [Gonek 的一致公式，定理 1](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+<a id="mirror-arc-octant-fixed-total-clock-winding"></a>
+
+**逐个零点保持相同的终点相位与总钟差，能否只靠中途切分改变回绕读数？** `MODEL / ARGUED` 固定起点 $0$、终点 $s=\log6$，比较内部读点 $s/2$ 与 $\log2$。每个正零点 $\gamma$ 在两条记录上的有向总钟差都等于 $s$，直达相位都等于 $e^{i\gamma s}$。两种切分在[绕行实验](#mirror-arc-octant-zero-winding-prime-clock-density)中分别取 $a=b=s/2$ 和 $(a,b)=(\log2,\log3)$。同一个 $5\pi/6$ 裕量下，闭合短边绕行一周的极限频率分别为 $1/4$ 和 $1/16$。Odlyzko 前十万个正零点上，等分的实际计数为 25014，按两个不同素数切分的计数为 7086。
+
+沿等分对角线写 $t=\gamma s/2$。前节[一阶 Fejér 读数](#mirror-arc-octant-zero-winding-fejer-prime-bias)在此化为 $P(t,t)=1/16+d/2+2c\cos t+(c/2)\cos(2t)$。均值为 $1/16+1/(4\pi^2)$。两个非恒定项的基数是 $\sqrt6$ 与 $6$，其素数幂系数均为零。因此等分读数扣去自身均值后，对高度 $H$ 以下零点求和为 $O(\log H)$。按 $\log2,\log3$ 切分并扣去该读数自己的均值，则有前节的非零 $H$ 阶首项。前十万个零点上等分的平滑均值约 $0.08783024$。若两实验共用同一次双增量扰动，扰动后的总相位也逐次相同。
+
+更一般地，以互素整数 $0<p<q$ 在 $ps/q$ 处切分同一总钟差。任一固定的双变量三角多项式限制到这条圆上，所有非恒定频率的基数都是 $6^{|j p+k(q-p)|/q}$。一个这样的基数若是整数素数幂，对等式两边取 $q$ 次幂，就会要求一个素数的幂等于同时含有 $2$、$3$ 的正整数，产生矛盾。故扣去圆周均值后，任何这种固定有限傅里叶读数都给出 $O_{p,q,P}(\log H)$ 的和。这里比较的是对同一总量进行中途观测时，相位路径是否闭合成整周及其算术偏差。 [零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+
+<a id="mirror-arc-octant-zero-lift-berry-visibility"></a>
+
+**同一条八分球贝里回路怎样区分几何相位与谱钟的绕行符号？** `MODEL / ARGUED` 使一臂由 $e_1$ 直达 $e_2$，另一臂经 $e_3$ 到达 $e_2$。在单位 Bloch 球上沿短大圆弧作 Hopf 水平输运，取直达臂前进、折线臂返回的定向。相对几何相位为 $e^{-i\Omega/2}$，其中根八分球的立体角为 $\Omega=\pi/2$。另设一个共同轴的谱钟寄存器，直达臂连续提升一条主相位边，折线臂依次提升两条主相位边。两臂使用同一正零点 $\gamma$ 和[相同总钟差](#mirror-arc-octant-fixed-total-clock-winding)。每条钟边提升半角，故两钟臂的相对因子为中心符号 $(-1)^{n_\gamma}$。规定干涉器相乘读取两个寄存器，补偿其余相位，单次的相对幅因此为 $(-1)^{n_\gamma}e^{-i\Omega/2}$。这是两个独立校准寄存器的仪器模型。 [八分球水平输运](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-octahedral-phase-readout)
+
+各次试验以相等权重取高度截止以内的正零点。只保留钟相位三条边均通过 $5\pi/6$ 门限的试验，然后合并它们的端口计数。设通过且零绕数、通过且一次回绕的无条件频率为 $p_0,p_1$。扫描参考相位 $\chi$ 时，平衡端口的点击概率为 $[1+\operatorname{Re}(e^{i\chi}V)]/2$，其中
+$$
+V=e^{-i\Omega/2}\frac{p_0-p_1}{p_0+p_1}.
+$$
+总钟差为 $\log6$。在中点等分时，极限频率为 $5/12,1/4$，因而可见度为 $1/4$。在 $\log2$ 处分割时，极限频率为 $25/48,1/16$，可见度为 $11/14$。两种切分得到相同的条纹相位 $-\pi/4$。前十万个零点上，对应的可见度为 $16649/66677$ 和 $41095/55267$，分母只计通过门限的试验。若保存每次的绕数奇偶并依此给一臂补偿一个符号，每次的相对幅都变成 $e^{-i\Omega/2}$，理想可见度恢复到一。预测的条纹计数来自模型，有限样本中的绕数来自零点表。
+
+<a id="mirror-arc-octant-fixed-clock-prime-resonances"></a>
+
+**固定总钟差 $\log6$，哪些中途切分留下素数偏差，移动多少会使它变号？** `MODEL / ARGUED` 在[同端点的两步实验](#mirror-arc-octant-fixed-total-clock-winding)中令 $a=\log R,\ b=\log(6/R)$，其中 $1<R<6$。对一阶 Fejér 概率 $P$ 扣去该切分自己的零点极限均值，求高度 $H$ 以下的和 $E_R(H)$。交换两步给出相同读数。记 $c<0,d>0$ 为[绕行三角形的傅里叶系数](#mirror-arc-octant-zero-winding-fejer-prime-bias)。当 $R\ne\sqrt6$，四个余弦频率均非零，均值为 $1/16$。其基数取大于一的方向后分别为 $R,6/R,6$ 和 $D=\max(R^2/6,6/R^2)$。除了恒定的 $6$，这些数都在 $(1,6)$，其中仅 $2,3,4,5$ 携带素数幂权。
+
+因此交换两步视为同一切分时，恰有七种切分使 $2\pi E_R(H)/H$ 的极限非零。三种正极限来自无序对 $\{R,6/R\}=\{2,3\},\{4,3/2\},\{5,6/5\}$，轴向系数为 $c$。四种负极限分别满足 $D\in\{2,3,4,5\}$，每种对应无序对 $\{\sqrt{6D},\sqrt{6/D}\}$，系数为 $d/2$。四组都有无理数端点基数，故与前三组不同。在等分点，差频为零，其常数已计入均值。其余切分的中心化和均为 $O_R(\log H)$。
+
+固定 $x\in\mathbb R$，将第一步改为 $a_H=\log2+x/H$，第二步相应取 $\log6-a_H$。记 $C=-c[(\log2)/\sqrt2+(\log3)/\sqrt3]$。以 $1/16$ 居中的和满足
+$$
+\frac{2\pi}{H}\sum_{0<\gamma\le H}(P(\gamma a_H,\gamma(\log6-a_H))-1/16)
+=C\,\frac{\sin x}{x}+O_x(\log H/H),
+$$
+在 $x=0$ 取连续值。对任一固定非零基频 $\lambda$，兰道公式给出复相位和 $S_\lambda(u)=A_\lambda u+O_\lambda(\log(2+u))$，主系数为实数。以 $e^{iyu/H}$ 分部求和，除以 $H$ 后主项为 $A_\lambda\int_0^1 e^{iyt}dt$，余项为 $O_{\lambda,y}(\log H/H)$。两个轴向素数分别取 $y=x,-x$，实部的因子相同。总频与差频在原切分处均无素数幂主项。故当 $x=\pi$ 时偏差首项消失，在 $x=3\pi/2$ 处变为负值。用前十万个零点复算，$x=0,\pi,3\pi/2$ 的归一化读数约为 $0.03305788,-0.00000915,-0.00701539$。此处变号的是扣去均值后的偏差，卷积所得的概率始终非负。 [零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
