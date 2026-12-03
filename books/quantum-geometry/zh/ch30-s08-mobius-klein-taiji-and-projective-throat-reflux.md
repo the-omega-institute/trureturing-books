@@ -336,6 +336,10 @@ $$
 
 将子午坐标交换 $[w:x]\mapsto[x:w]$ 复化，在黎曼球面 $\mathbb{CP}^1$ 上得到全纯对合 $\zeta\mapsto1/\zeta$，互换 $0$ 与 $\infty$，固定 $\pm1$。共轭反演 $\zeta\mapsto1/\bar\zeta$ 则固定单位圆。四维实算子 $\mathcal J$ 在 $S^3$ 上无法诱导霍普夫商的映射。对霍普夫映射 $q\mapsto q\mathbf i\bar q$，写 $q=a+\mathbf j b$，其中 $a=w+ix,\ b=y-iz$。将 $(1,1)$ 与 $(i,i)$ 归一化，得到同一条纤维上的两个代表元。由于 $\mathcal J(a,b)=(i\bar a,-ib)$，它们的像分别落在不同的复射线 $[1:-1]$ 与 $[1:1]$ 上。
 
+选定三级子胞后，以其三个本原列组成可逆矩阵 $B$。新地址的单位方向 $x$ 对应原球面上的 $f_B(x)=Bx/\lVert Bx\rVert$。沿正向单位切基 $u,v$ 微分，计算 $f_B(x),df_B(u),df_B(v)$ 的标量三重积时，微分中沿 $Bx$ 的项消失，有向面积因子为 $\det B/\lVert Bx\rVert^3$。因此 $L=3$ 回到 $L'=0$ 时可以保留原胞的度量。连续两次重置满足 $f_B\circ f_C=f_{BC}$，面积因子按链式法则相乘。要读出相应的旋量返回符号，还须指定标架的旋转路径和初始提升。
+
+父地址可用一个正整数保存。从哨兵 $h=1$ 开始，选中门 $0\le d<64$ 时写入 $h\gets64h+d$。对 $64$ 取商和余数就能逐层找回父地址与门号。一个七条分数的 FRACTRAN 程序把 $5\cdot2^h19^d$ 送到停机态 $17\cdot2^{64h+d}$，执行步数为 $130h+2d+2$。每轮增加六个地址比特，累计历史和执行步数都随寻址深度增长。[分数程序与停机证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370247089)
+
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="klein-throat-reflux-dissolving-nested-spheres" height="540"}
 **克莱因喉道反定向尺度回流 `[1:k] ↔ [k:1]` 消解嵌套套娃球壳实验卡（`klein-throat-reflux-dissolving-nested-spheres`）。** 播放栏的 $\lambda$ 从 $0$ 到 $1$，示意球壳的赤道滑到同一张喉道漏斗上（`MODEL`）。$k>1$ 时，青色外叶 `[1:k]` 与品红色内叶 `[k:1]` 对应子午反射成对互换的两条射线。$k=1$ 时，两条射线合为紫色自对偶腰点 `[1:1]`。完整工作台可选 $k\in\{1,2,3,4,8\}$，共享保真度为 $\frac{(1+k)^2}{2(1+k^2)}$。依据见 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)。
 :::
@@ -348,6 +352,22 @@ $$
 \|v(t)-v(u)\|_2\le \frac{\sqrt{4581161}}{70}\,\|G(t)-G(u)\|_\infty .
 $$
 这个系数约为 $30.576638407885$，并可取等。若只取前三个数，有理斜率仍能精确复原，但有实碰撞。写 $z=\tan\theta$，预转后斜率为 $T(z)=(3z-4)/(3+4z)$。对非零有限反射斜率 $z,-z$，第三读数的碰撞方程 $|T(z)T(-z)|=25/9$ 给出 $z^2=81/319$ 或 $369/481$，两数都不是有理数的平方。坐标轴的两个方向由第三读数区分。用有理状态逼近任一实碰撞对，三数之差趋零而方向仍分开。[三个与四个读数的区别](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356839506)
+
+将仪器架在选定子胞内时，还须指明在哪个平面内补全正交伴线。取父胞的两个本原列为 $B$，记 $H=B^{\mathsf T}B$。对本地单位线代表 $x,y$，其倍角弦距为 $d(x,y)=2|\det(x,y)|$。移到物理平面并归一化后，两列所张的面积给出
+
+$$
+d_B(x,y)=\frac{\sqrt{\det H}}{\sqrt{x^{\mathsf T}Hx}\sqrt{y^{\mathsf T}Hy}}\,d(x,y).
+$$
+
+令 $\kappa$ 为 $B$ 的最大、最小奇异值之比，则 $d/\kappa\le d_B\le\kappa d$。两条线一起逼近同一个奇异方向时，所得的比值可逼近相应端点。在物理平面内为每条待测线补全正交伴线，前面的四读数界给出 $d\le\kappa\sqrt{4581161}\,\lVert\Delta G\rVert_\infty/70$。三层的 $64$ 个胞各有三种列对。对这 $192$ 对逐项计算 $(\operatorname{tr}H)^2/\det H=(\kappa+1/\kappa)^2$，最大值为 $324$，故最大的坐标转换因子是 $9+4\sqrt5$。例如依次选第一、第二、第一角胞，其前两列的格拉姆矩阵为 $\left(\begin{smallmatrix}5&8\\8&13\end{smallmatrix}\right)$。[逐胞有理数核验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370693728)
+
+若把注意力继续推进一层，坐标畸变会怎样增长？令 $\varphi=(1+\sqrt5)/2$。交替选择第一、第二角胞，所选两列在同一坐标平面内作整剪切。每步把新得到的和列列在前、保留列列在后，递推矩阵便恒为 $\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$。它对称，两个特征值为 $\varphi$ 和 $-1/\varphi$，故从标准基起，深度 $L$ 的交替路径给出 $\kappa=\varphi^{2L}$。用整数逐胞递推格拉姆矩阵，在 $0\le L\le14$ 这恰是所有列对的最大值。第十五层首次超过它：沿 $(2321)^3\,21\,C$ 依次保留数字指定的列，末步选中心胞，其中一对列的平方范数之和为 $38\,639\,080$，叉积为 $(17,3,-11)$。故 $\kappa+1/\kappa=38\,639\,080/\sqrt{419}>\varphi^{30}+\varphi^{-30}=1\,860\,498$。共有十二个带地址的列对达到这个新的最大值。[精确枚举与反例的列坐标](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370962414)
+
+从第十五层往后，这个界还会恢复吗？固定一对终端列，从地址末端反向补齐前缀，用前缀矩阵的条件数控制整支的最大畸变。严格整数比较表明，$\varphi^{2L}$ 是统一上界的层数恰为 $0$ 至 $14$ 以及 $16,17,18,20$。第十九层另有反例；沿同一条地址 $23(2321)^4\,21\,C\,(23)^\infty$，第二、第三列从第二十一层起始终超界。尾部剪切保持这两列的叉积，格拉姆迹满足 $N_{n+2}=3N_{n+1}-N_n$，由两个整数初值就能控制全部后继层。[分支覆盖与层数分类](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371219162)
+
+连续三次保留 $\mathbf e_1$ 时，横向两列为 $b=(3,1,0)$、$c=(3,0,1)$。把两种候选各自作为第一条线，在同一物理标架 $(b+c)/\sqrt{38},(b-c)/\sqrt2$ 中读数。两条本地坐标轴的倍角向量为 $(9/10,\pm\sqrt{19}/10)$。代入 $P_\pm$ 可见首组两项相同，次组的第四项相差最大，绝对差为 $22425\sqrt{19}/438002$。取两个预测的逐项中点，两种候选恰从每项误差 $22425\sqrt{19}/876004$ 起可以共报。
+
+仪器的最坏误差还取决于两条线在读头上的位置。令 $C_*$ 为允许任意面内安装角时，所有三级列对和待测方向共同需要的最小逆系数，即 $d(x,y)\le C_*\lVert\Delta G\rVert_\infty$。一条跨过首个读头零点的短弧给出下界：把中线装在父胞最强的伸长方向上，逆映射会把微小的物理弦距放大。较长弧则受本地弦距至多为 $2$ 的约束。在最坏短弧上，一个标架的两端跨过读头零点，另一个标架的两端在零点同侧。固定弧长并移动弧中点，两框的主导读差在极值附近一升一降，故最难区分的位置使二者相等。若倍角弧长为 $2h$，以 $t=\tan(h/2)$ 参数化这条等差曲线，则逆系数在包含所有极值候选的区间内严格凹，有唯一的归一化最优点。等差与驻点两个方程给出 $C_*$ 的代数刻画，有理区间为 $69.41513230527513<C_*<69.41513230527515$。[全域短弧覆盖](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371433674) · [等差曲线与唯一最优点](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371589674)
 
 为何最坏误差由一对对径的倍角向量给出？固定两状态在倍角圆上短弧的中点，将每个坐标的读差除以弦长。每个设置将中点平移为角 $m$，短弧的半弧长记为 $h$，置 $c=|\cos m|$、$x=\cos h$、$D_0=900+256c^2$、$D=D_0+1088cx+256x^2$。该设置的对径读差除以弦长为 $B=240c|\sin m|/D_0$。选分母符号与 $\cos m$ 一致的标签。两端正弦同号时差商为 $15(34c+16x)/D$，此时 $c\le x$ 且 $D\le2500$，故差商至少为 $3c/10\ge B$。两端正弦异号时差商为 $15|\sin m|(34x+16c)/(D\sin h)$，而 $(34x+16c)D_0-16cD=x(30600-8704c^2-4096cx)\ge0$，故差商也至少为 $B$。对径时弦长为 $2$，路线标签互换，四个读数中的最大差降为两个设置的路径分隔。其最小值为 $140/\sqrt{4581161}$，令 $p=\tan t$，则两设置的对径分隔为 $|H(p)|,|H(p')|$，其中 $H(p)=480p/(900+1156p^2)$，$p'=(7p+24)/(7-24p)$ 来自 $t+\beta$。每个非零光滑瓣内，$|H(\tan t)|$ 只有一个驻点且为极大值，移相后的曲线也一样。两曲线没有共同零点，故逐点最大值的最小点须在交点处，参数极点可另行检验。分别令 $H(p)=\pm H(p')$ 并消去分母，实根来自 $2023p^2+12336p-1575=0$、$p=4/3$ 和 $p=-3/4$。后二者的最大分隔为 $1440/6649$ 和 $160/689$；$p=\infty$ 处为 $20160/143761$，移相参数的极点给同一值。这三数都大于 $140/\sqrt{4581161}$。取 $2023p^2+12336p-1575=0$ 的正根 $p=(-6168+3\sqrt{4581161})/2023$，代入两式均得 $140/\sqrt{4581161}$。用弦长除以分隔，得到上式的最佳系数。若一次观测与两个候选状态的每个坐标都相差至多 $\epsilon$，两候选的倍角弦距至多 $2(\sqrt{4581161}/70)\epsilon$。若横转后的分量权重为 $1,r$（$0<r<1$），对每个短弧中点逐一缩减到对径的充要条件为 $r\ge\sqrt2-1$。令 $k=(1-r^2)/(1+r^2)$。当 $k\le1/\sqrt2$，同号支的最小差商在 $x=c$ 或 $x=1$，异号支的差由 $1-2k^2\ge0$ 控制。若 $k>1/\sqrt2$，取 $c=\sqrt{1-k^2}/k$，则两个标签相对于对径差商的比在 $x=0$ 的二次项系数同为 $(1-2k^2)/(2(1-k^2))<0$。本例 $r=3/5$ 满足条件。[全局割线复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357330516)　[闭式常数的解析推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357440793)
 
