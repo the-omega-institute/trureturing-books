@@ -2879,6 +2879,8 @@ def verify_native_prime_brackets(cells, children, gain, target):
     summarize_edge_returns(orbits)
     verify_joint_prime_heights(cells, orbits, gain, target)
     verify_clock_splices(cells, gain)
+    verify_inherited_turns(cells, gain)
+    verify_exact_prime_path(cells, children, gain)
     verify_native_address_tapes(tapes)
     worst_derivative = max(derivatives.values())
     assert worst_derivative == 1
@@ -2950,6 +2952,336 @@ def summarize_edge_returns(orbits):
         assert height*error < arb.pi() < (height+1)*error
         print("111 upper endpoint, periods",cycle,"integer observing height",height,
               "scaled error", (height*error).str(14))
+
+
+def verify_exact_prime_path(cells, children, gain):
+    """Check the rational endpoint obstruction and an exact two-leg reference."""
+    from collections import Counter
+    from flint import acb
+    def at(coefficients, m):
+        u, v, w = coefficients
+        return (u*m+v)*m+w
+
+    families = Counter()
+    for frame in cells.values():
+        g = frame.transpose()*frame
+        norms = [tuple(map(int, (9*g[1, 1], 6*g[i, 1], g[i, i]))) for i in (0, 2)]
+        families[tuple(sorted(norms))] += 1
+    assert len(families) == 36
+    exclusions = Counter()
+    for (first, last), count in families.items():
+        roots = [any(at(poly, m) % 263 == 0 for m in range(263)) for poly in (first, last)]
+        if first == last:
+            exclusions["equal"] += count
+        elif not any(roots):
+            exclusions["263"] += count
+        else:
+            for modulus in (8, 16, 32):
+                squares = {i*i % modulus for i in range(modulus)}
+                if all(263*at(first, m)*at(last, m) % modulus not in squares for m in range(modulus)):
+                    exclusions[str(modulus)] += count
+                    break
+            else:
+                assert roots.count(True) == 1
+                F, G = (first, last) if roots[0] else (last, first)
+                if F == (189, 60, 5):
+                    assert G == (189, 96, 13)
+                    multipliers = (63, 18, -63, -6, 12)
+                else:
+                    assert (F, G) == ((45, 60, 21), (45, 48, 13))
+                    multipliers = (-15, -6, 15, 10, 4)
+                u, v, y, z, constant = multipliers
+                # A cubic identity is certified by four distinct evaluations.
+                assert all((u*m+v)*at(F,m)+(y*m+z)*at(G,m) == constant for m in range(4))
+                assert all(at(G,m)%3 == 1 for m in range(3))
+                assert {at(F,m)%4 for m in range(4)} == {1,2}
+                exclusions["Bezout"] += count
+    assert exclusions == {"equal":8, "263":24, "8":18, "16":8, "32":2, "Bezout":4}
+    print("Repeated middle turns: all 64 endpoint square classes excluded.")
+
+    # Without the middle-tail restriction, the third complete frame changes the square test.
+    def compatible(frame):
+        gram = frame.transpose()*frame
+        product_norm = int(gram[0,0]*gram[2,2])
+        return product_norm % 263 == 0 and isqrt(product_norm//263)**2 == product_norm//263
+
+    assert not any(compatible(frame) for frame in cells.values())
+    totals = [0, 0]
+    for first in cells.values():
+        for second in cells.values():
+            prefix = first*second
+            totals[0] += compatible(prefix)
+            totals[1] += sum(compatible(prefix*third) for third in cells.values())
+    assert totals == [0, 12]
+
+    def column(matrix, j):
+        return tuple(int(matrix[i,j]) for i in range(3))
+
+    def dot(x, y):
+        return sum(a*b for a, b in zip(x, y))
+
+    leaf = cells[0,0,0]*cells[1,2,0]*cells[1,1,1]
+    A, C = column(leaf, 0), column(leaf, 2)
+    address = ((0,0,0),(1,1,0),(0,0,0),(0,3,0),(0,0,0),(0,0,0),(2,1,2),(0,0,0),(0,2,2))
+    location = cells[address[0]]
+    for frame_word in address[1:]:
+        location = location*cells[frame_word]
+    B = column(location, 2)
+    assert (A,B,C) == ((67,14,7), (17095,4799,202), (73,15,8))
+    assert dot(A,A)*dot(C,C) == 263*318**2
+
+    def intermediate_quotient(v):
+        return Fraction(dot(A,v)*dot(v,C), dot(v,v))
+
+    assert intermediate_quotient(B) == 16*318 == 5088
+    prefix = cells[0,0,0]*children[1]
+    assert min(intermediate_quotient(column(prefix,j)) for j in range(3)) == 5031
+    prefix = prefix*children[2]
+    assert min(intermediate_quotient(column(prefix,j)) for j in range(3)) == Fraction(195003,38) > 5088
+    print("Native two-leg clock equals log(2) through prefix 0001; the 00012 minimum is 195003/38.")
+
+    def delay(r):
+        return gain/2*(arb(r.numerator)/r.denominator).log1p()
+
+    zeros = acb.zeta_zeros(1,149)
+    for depth, height, count in ((3,177,67),(4,316,148)):
+        assert arb(height).zeta_nzeros().unique_fmpz() == count
+        assert zeros[count-1].imag < height < zeros[count].imag
+        legs, levels, distances, wrong = [], [], [], set()
+        for word, initial in cells.items():
+            frame = initial * cells[1,1,1]**depth
+            gram = frame.transpose()*frame
+            N = int(gram[0,0])
+
+            def tangent(j):
+                return Fraction(N*int(gram[j,j]), int(gram[0,j])**2)-1
+
+            direct = delay(tangent(2))
+            r, j = max((tangent(edge),edge) for edge in (1,2))
+            full = delay(r)
+            budget = arb(2).log()-direct
+            assert budget > 0
+            repetitions = floor_certified(budget/(2*full))
+            leftover = budget-2*repetitions*full
+            b = int(gram[0,j])
+            disc = N*int(gram[j,j])-b*b
+            low, high = (0,1), (1,0)
+            part, level = arb(0), 0
+            while level % 3 or not leftover-2*part < arb(1)/(16*height**2):
+                p, q = low[0]+high[0], low[1]+high[1]
+                proposed = delay(Fraction(disc*p*p, (N*q+b*p)**2))
+                if 2*proposed < leftover:
+                    low, part = (p,q), proposed
+                else:
+                    assert 2*proposed > leftover
+                    high = p,q
+                level += 1
+            assert 0 <= leftover-2*part < arb(1)/(16*height**2)
+            legs.append(2*repetitions+2*int(low[0]>0))
+            levels.append(level//3)
+            H = Fraction(int(gram[0,2]*gram[1,1]), int(gram[0,1]*gram[1,2]))
+            if H == 1:
+                continue
+            t = direct + 2*repetitions*full + 2*part
+            s = t + gain*(arb(H.numerator)/H.denominator).log()
+            value = sum((z.imag*s).sin()-(z.imag*t).sin() for z in zeros[:count])/height
+            assert value > 0 or value < 0
+            distances.append(abs(value)/2)
+            if (value < 0) != (H > 1):
+                wrong.add(word)
+        if depth == 3:
+            assert not wrong and (min(legs),max(legs),min(levels),max(levels)) == (2,194,2,92)
+            assert all(x > arb("0.00026496828771") for x in distances)
+            assert any(x < arb("0.00026496828772") for x in distances)
+        else:
+            assert wrong == {(0,0,3),(2,2,3),(3,3,1)}
+            assert (min(legs),max(legs),min(levels),max(levels)) == (4,330,3,357)
+        print("Single-trajectory prime reference at", height, "prefix legs", min(legs), max(legs),
+              "final-ray frames", min(levels), max(levels), "inverted signs", sorted(wrong))
+
+
+def verify_inherited_turns(cells, gain):
+    """Resolve the sign of an inherited turn from two complete frame words."""
+    from flint import acb
+    from collections import Counter
+
+    def signed_residual(matrix):
+        gram = matrix.transpose()*matrix
+        return int(gram[0, 2]*gram[1, 1] - gram[0, 1]*gram[1, 2])
+
+    def sign(value):
+        return (value > 0) - (value < 0)
+
+    rows = {}
+    for word, frame in cells.items():
+        gram = frame.transpose()*frame
+        rows[word] = (signed_residual(frame), int(gram[0, 1]), int(gram[1, 1]), int(gram[1, 2]))
+    transitions = Counter()
+    outcomes = {suffix: set() for suffix in cells}
+    for parent, frame in cells.items():
+        initial = sign(rows[parent][0])
+        for suffix, following in cells.items():
+            final = sign(signed_residual(frame*following))
+            transitions[initial, final] += 1
+            outcomes[suffix].add(final)
+    table = [[transitions[i, j] for j in (-1, 0, 1)] for i in (-1, 0, 1)]
+    assert table == [[268, 2, 242], [177, 13, 130], [428, 8, 2828]]
+    remaining = [suffix for suffix, signs in outcomes.items() if not {-1, 1} <= signs]
+    assert len(remaining) == 8 and all(outcomes[suffix] == {1} for suffix in remaining)
+    for suffix in remaining:
+        assert any(signed_residual(first*second*cells[suffix]) < 0
+                   for first in cells.values() for second in cells.values())
+    print("Ordered frame transitions for negative, zero and positive turns:", table)
+
+    # D controls the first nonzero term of log H_m after m middle frames.
+    slopes = {word: Fraction(j, 9*n*n) for word, (j, a, n, c) in rows.items()}
+    # The reciprocal of H_m-1 is a quadratic for every non-right turn.
+    from itertools import combinations
+    profiles = {(Fraction(9*n*n, j), Fraction(3*n*(a+c), j), Fraction(a*c, j))
+                for j, a, n, c in rows.values() if j}
+    assert len(profiles) == 29
+    for m in range(1, 10):
+        assert len({u*m*m+v*m+w for u, v, w in profiles}) == len(profiles)
+    cubic = []
+    for left, right in combinations(profiles, 2):
+        u, v, w = (a-b for a, b in zip(left, right))
+        shifted = (u, 20*u+v, 100*u+10*v+w)
+        assert shifted[-1] and (min(shifted) >= 0 or max(shifted) <= 0)
+        if u == 0:
+            cubic.append(abs(v)/left[0]**2)
+    assert sorted(cubic) == [Fraction(1, 6534), Fraction(1, 2916)]
+    print("Exact inherited clock profiles including zero:", len(profiles)+1,
+          "closest cubic coefficient:", min(cubic))
+    ratios = sorted({36*abs(slope) for slope in slopes.values() if slope})
+    assert len(ratios) == 25 and (ratios[0], ratios[-1]) == (Fraction(4, 441), 1)
+    factors = [arb(q.numerator)/q.denominator for q in ratios]
+
+    def profile(x):
+        return 2*(x/2).sin()**2/x
+
+    def derivative_numerator(x):
+        return x*x.sin()+x.cos()-1
+
+    lo, hi = arb(28), arb(2824)/100
+    assert 17*arb.pi()/2 < lo < hi < 9*arb.pi()
+    assert derivative_numerator(lo) > 0 > derivative_numerator(hi)
+    for _ in range(100):
+        middle = (lo+hi)/2
+        derivative = derivative_numerator(middle)
+        if derivative > 0:
+            lo = middle
+        else:
+            assert derivative < 0
+            hi = middle
+    optimum = lo.union(hi)
+    worst = profile(optimum)
+    assert all(profile(q*optimum) > worst for q in factors[:-1])
+    assert 2/(arb(2824)/100) < worst
+
+    # |profile'| <= 1/2. One factor suffices to exclude a whole interval.
+    unchecked = [(arb(0), arb(28))]
+    leaves = 0
+    while unchecked:
+        left, right = unchecked.pop()
+        mid, radius = (left+right)/2, (right-left)/2
+        if any(profile(q*mid) + q*radius/2 < worst for q in factors):
+            leaves += 1
+        else:
+            assert radius > arb("1e-7")
+            unchecked.extend([(left, mid), (mid, right)])
+    assert leaves == 123
+    amplitude = arb(2).log()/(2*arb.pi()*arb(2).sqrt())
+    noise_radius = amplitude*worst/2
+    assert arb("0.00276237549") < noise_radius < arb("0.00276237550")
+    print("Optimal scaled observation height and limiting sign noise radius:",
+          (36*optimum/gain).str(15), noise_radius.str(15))
+
+    def first_native_setting(gram, edge, height):
+        n, b = int(gram[1, 1]), int(gram[1, edge])
+        disc = n*int(gram[edge, edge])-b*b
+        target = Fraction(7, 256)
+        if Fraction(disc, b*b) <= target:
+            return None
+        lower, upper = (0, 1), (1, 0)
+        lower_tangent = Fraction(0)
+        tolerance = arb(1)/(16*height*height)
+        depth = 0
+        while True:
+            if depth % 3 == 0:
+                ratio = (1+target)/(1+lower_tangent)
+                gap = gain/2*(arb(ratio.numerator)/ratio.denominator).log()
+                if gap < tolerance:
+                    return depth, edge, gap
+                assert gap > tolerance
+            p, q = lower[0]+upper[0], lower[1]+upper[1]
+            tangent = Fraction(disc*p*p, (n*q+b*p)**2)
+            if tangent < target:
+                lower = p, q
+                lower_tangent = tangent
+            else:
+                assert tangent > target
+                upper = p, q
+            depth += 1
+
+    zeros = acb.zeta_zeros(1, 149)
+    for depth, expected_count in ((3, 67), (4, 148)):
+        height = floor_certified(36*optimum*depth**2/gain)
+        assert arb(height).zeta_nzeros().unique_fmpz() == expected_count
+        assert zeros[expected_count-1].imag < height < zeros[expected_count].imag
+        ordinates = [zero.imag for zero in zeros[:expected_count]]
+
+        def sine(delay):
+            return sum((gamma*delay).sin() for gamma in ordinates)/height
+
+        reference = sine(arb(2).log())
+        wrong = set()
+        measured = {}
+        distinct = {}
+        for word, (j, a, n, c) in rows.items():
+            if not j:
+                continue
+            gap = Fraction(j, (a+3*depth*n)*(c+3*depth*n))
+            if gap not in distinct:
+                correction = gain*(arb(gap.numerator)/gap.denominator).log1p()
+                distinct[gap] = sine(arb(2).log()+correction)-reference
+            measured[word] = distinct[gap]
+            assert measured[word] > 0 or measured[word] < 0
+            if (measured[word] < 0) != (j > 0):
+                wrong.add(word)
+        if depth == 3:
+            assert height == 177 and not wrong
+            half_distances = [abs(value)/2 for value in measured.values()]
+            assert all(q > arb("0.00026470828691") for q in half_distances)
+            assert any(q < arb("0.00026470828692") for q in half_distances)
+        else:
+            assert height == 316 and wrong == {(0, 0, 3), (2, 2, 3), (3, 3, 1)}
+        print("Finite inherited cut at", height, "positive ordinates", expected_count,
+              "addresses with inverted sine sign", sorted(wrong))
+
+        native_wrong, native_depths, native_distances = set(), [], []
+        for word, (j, a, n, c) in rows.items():
+            gram = cells[word].transpose()*cells[word]
+            choices = [first_native_setting(gram, edge, height) for edge in (0, 2)]
+            level, edge, gap = min((entry for entry in choices if entry is not None),
+                                   key=lambda entry: entry[:2])
+            native_depths.append(level//3)
+            if not j:
+                continue
+            ratio = Fraction(j, (a+3*depth*n)*(c+3*depth*n))
+            adjustment = gain*(arb(ratio.numerator)/ratio.denominator).log1p()
+            ref = arb(2).log()-gap
+            output = sine(ref+adjustment)-sine(ref)
+            assert output < 0 or output > 0
+            native_distances.append(abs(output)/2)
+            if (output < 0) != (j > 0):
+                native_wrong.add(word)
+        assert native_wrong == wrong
+        assert (min(native_depths), max(native_depths)) == (5, 20 if depth == 3 else 21)
+        if depth == 3:
+            assert all(x > arb("0.00026601633434") for x in native_distances)
+            assert any(x < arb("0.00026601633435") for x in native_distances)
+        print("Native lower reference at", height, "additional frame range",
+              min(native_depths), max(native_depths), "inverted signs", sorted(native_wrong))
 
 
 def verify_clock_splices(cells, gain):
