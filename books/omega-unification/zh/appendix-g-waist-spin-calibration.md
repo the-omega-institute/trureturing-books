@@ -599,7 +599,25 @@ $$
 
 `ARGUED / CERT` 若各处的钟可以按不同速率行进，能否补上欠缺的曲率？将乘积的静态时间分量取成 $-N(x,y)^2dt^2$，其中 $x,y$ 是两条子午坐标。两套动能使用同一个系数 $w$ 时，磁规范方程约束的是 $Nw$。在双腰点，两个角向类光方向对 $N$ 的泰勒系数给出线性条件。由于方程在子午反射和两因子交换下均保持，把候选解按这些对称取平均，中心的正钟速仍被保留。至六阶的平均钟速系数与共同归一化常数满足七个条件，其行列式为 $50\bmod 97$。这些条件迫使 $N(0,0)=0$。故在这些假设下，即使采用依赖两条子午坐标的光滑钟速，也无法补上欠缺的角向曲率。若两个动能系数可独立选取，规范通量各多留一个未知横向函数。十阶展开给出的十八阶方阵在模 $97$ 下的行列式为 $83$，同样迫使中心钟速消失。 [两条角向方程与行列式复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7355619074)
 
-`MODEL / ARGUED` 静态方程的障碍仍容许时变初值。取宇宙学常数 $\Lambda=0$，以上述乘积为空间度量，令外曲率和两侧的初始电场为零，磁势仍取各侧的标架联络。空间标量曲率为 $S_h=\sum_{i=1}^2(4q_i+q_i^2)$。取足够小的正常数规范系数，使 $S_h/\kappa_{\mathrm E}-2\rho_{\mathrm{YM}}>0$，其中 $\kappa_{\mathrm E}$ 是爱因斯坦方程的引力耦合，$\rho_{\mathrm{YM}}$ 是初始磁能密度。令一个中性无质量标量的空间初值为常数，法向动量为 $\pi=(S_h/\kappa_{\mathrm E}-2\rho_{\mathrm{YM}})^{1/2}$。哈密顿约束此时是 $S_h=2\kappa_{\mathrm E}(\rho_{\mathrm{YM}}+\pi^2/2)$。常数标量的空间梯度与零电场使总动量密度为零，零电场也满足规范高斯约束。初值在双腰邻域成立。`OPEN` 此后两条弧的钟读数和标架输运须由实际演化确定。[静态障碍与初始约束](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7355619074)
+`MODEL / ARGUED` 静态方程的障碍仍容许时变初值。取宇宙学常数 $\Lambda=0$，以上述乘积为空间度量，令外曲率和两侧的初始电场为零，磁势仍取各侧的标架联络。空间标量曲率为 $S_h=\sum_{i=1}^2(4q_i+q_i^2)$。取足够小的正常数规范系数，使 $S_h/\kappa_{\mathrm E}-2\rho_{\mathrm{YM}}>0$，其中 $\kappa_{\mathrm E}$ 是爱因斯坦方程的引力耦合，$\rho_{\mathrm{YM}}$ 是初始磁能密度。令一个中性无质量标量的空间初值为常数，法向动量为 $\pi=(S_h/\kappa_{\mathrm E}-2\rho_{\mathrm{YM}})^{1/2}$。哈密顿约束此时是 $S_h=2\kappa_{\mathrm E}(\rho_{\mathrm{YM}}+\pi^2/2)$。常数标量的空间梯度与零电场使总动量密度为零，零电场也满足规范高斯约束。初值在双腰邻域成立。[静态障碍与初始约束](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7355619074)
+
+`MODEL` 在这个 $1+6$ 维爱因斯坦–杨–米尔斯–标量模型中，令两套规范场共用常数 $\kappa_{\mathrm E}w=1/256$。取上述初值的同一个光滑局部演化，用 $\tau$ 表示从初始片出发的法向测地线固有时。在初始子午位置 $(s,0)$，把两侧各自的单位角向量随这族测地线拖曳。$L_i$ 是第 $i$ 侧拖曳向量的当前长度除以其初始长度，可由邻近测地线的角向分离读出。若用这些测地线扫出无穷窄的类时条带，$L_i$ 也是单位初始宽度、单位固有时的固有面积。
+
+`ARGUED` 记 $D=L_2-L_1$。等耦合下的两因子交换使 $D(\tau,0)=0$，第一侧的子午反射使 $D$ 对 $s$ 为偶。两侧的标架联络随这些空间等距自然变换。时间反演与标量绕初值反射的组合保持所选的正法向动量，使长度对 $\tau$ 为偶。初始长度归一化与零外曲率给出 $D(0,s)=\partial_\tau D(0,s)=0$。于是 $D(\tau,s)=\tau^2s^2H(\tau,s)$，其中 $H$ 光滑。取 $\gamma$ 为实际正零点的纵标。冻结的经典 RH 给出临界线上的 Cayley 标尺，这里用它制备 $s_\gamma=r_0\arctan(1/(2\gamma))$，其中 $r_0=f(0)$。[初始角向加速度差](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366025853)
+
+`ARGUED / CERT` 取 $q_0=4+2\sqrt2$ 及 $B_0=1+q_0-(2q_0/256)(1+q_0^2/2)$。初始爱因斯坦方程给出 $H(0,0)=B_0/(2\sqrt2\,r_0^2)>0$。因此存在同一个短区间 $0<\tau<\tau_*$，使所有充分高的零点处的 $D(\tau,s_\gamma)$ 都夹在 $\tau^2/\gamma^2$ 的两个正常数倍之间。条带单位初始宽度的累计固有面积差须沿固有时积分该读数。两重极限及固定时刻的首项分别为
+
+$$
+\begin{gathered}
+\lim_{\substack{\tau\to0^+\\\gamma\to\infty}}
+\frac{\gamma^2 D(\tau,s_\gamma)}{\tau^2}
+=\frac{B_0}{8\sqrt2}=0.57729626009738\ldots,\\
+D(\tau,s_\gamma)=\frac{C_\tau}{\gamma^2}+O_\tau(\gamma^{-4}),
+\qquad C_\tau=\frac{r_0^2}{8}\partial_s^2D(\tau,0)=\frac{\tau^2r_0^2}{4}H(\tau,0).
+\end{gathered}
+$$
+
+`OPEN` 共同区间的存在性来自光滑性和正的初始系数。要报出多少秒或核实一个指定时刻，仍需演化余项的定量界。在实际演化中，两条标记路线能否保持等用时，以及等用时的路线在共用标架中的相对完整变换，仍待确定。从单一主联络决定耦合、标量初值和零点制备也仍开放。[光滑演化的论证、系数复算与实际零点抽样](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367244300)
 
 同一副原生标架还能检验两位观察者怎样看自由落体。给七维母空间到四维时空的一台半黎曼下沉 $\pi$ 安装两种表头。左半元的三个符号 $s$ 在水平时空里选择四速度 $X_s=\Gamma(e_0+\beta s/\sqrt3)$，其中 $0<\beta<1$、$\Gamma=(1-\beta^2)^{-1/2}$。右半元的三个符号 $t$ 指定三维竖直空间的单位方向 $n_t=t/\sqrt3$。沿 $X_s+n_t$ 发出零测地线，测量其投影在起始事件垂直于 $d\pi X_s$ 的加速度。这种方向制备与加速度测量是额外的仪器条件。若 $B=\nabla d\pi$，每次测量给出 $B(X_s+n_t,X_s+n_t)$ 的横向分量。
 
