@@ -98,6 +98,16 @@ $$
 
 实测输出的总权重为正时，还能在每个有限样本上精确排除 Mystic 比例。将两个带 Mangoldt 权重的计数同时乘以 $T$ 和样本整数 $n$ 的一个公倍数，所得都是 $\log p$ 的非负整数系数和，分别等于 $\log A$、$\log B$，其中 $A\ge1$、$B>1$ 为整数。于是 $B^{F_X}=A$。由格尔丰德–施奈德定理，$F_X$ 不可能是无理代数数，因而也不可能等于 $4-\sqrt{15}$。 [复算变长时钟](https://github.com/the-omega-institute/trureturing-books/blob/2d0b39933d6d42b622b7d1ec8fc1021cad08465b/books/omega-unification/replay/prime-octant-log-clock.py)
 
+### 加权素数余项能给出怎样的六爻门序列？ {#ou-quadratic-prime-gate-history}
+
+`ARGUED` 双侧门所用的六个寄存器符号可以由精确算术读数选出。取 $M=1$ 及素数 $d>17$、$d\equiv7\bmod8$，令 $R_d(v)=\operatorname{primeError}(d,1,e^v)$，用 $\Delta R'_d(v)$ 表示右导数减左导数。每个素数 $p<d$ 处都有
+$$p\,\Delta R'_d(\log p)/\log p=1-(p/d).$$
+定义和式中的第 $n$ 项从 $v=\log n$ 起贡献 $\Lambda(n)(1-(n/d))(1/n-e^{-v})$。该项在起点取零，右导数增加 $\Lambda(n)(1-(n/d))/n$。线性漂移和初始常数的导数连续。因 $d\equiv7\bmod8$，在 $2$ 处的符号恒为正。在 $3,5,7,11,13$ 处的符号可由二次互反律、中国剩余定理和狄利克雷算术级数素数定理独立指定。因此原来的六个探针恰好能选出 32 个标签。若增加第七个探针 $17$，用它的读数填第一位，就能选出全部 64 个标签。这是按约定把实测符号配给门的构造。[算术有限和](https://github.com/the-omega-institute/trureturing/blob/e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c/D5/S3/Zeros/GRH/New/Endgame/PrimeError.lean#L72) · [导数公式与有限观测窗](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371247976)
+
+`CERT` 在原六个寄存器上，有冲击的素数给出负号，冲击为零的素数给出正号。将六个符号按寄存器次序分为两个三爻 $a,b$，取 $T_{a,b}(x)=h_a x\bar h_b$，其中 $h_a=(1+a_1i+a_2j+a_3k)/2$。辅助素数 $1559,607$ 分别给出地址 $30030,2002$，对应的门记作 $A,B$。在种子 $1$ 处，$A$ 固定 $1$，$B$ 得到 $-k$。两种次序分别给出 $A(B(1))=-i$ 和 $B(A(1))=-k$。两种次序使用相同的辅助素数，其乘积与每个寄存器上的符号乘积也相同。终点射线正交，途中每一步都得到整四元数。严格计算核验了模读数、门的逐步整除和终点的范数与点积。5 个根声明和 86 个传递声明在空内核以零公理重放。[严格模块中的整除步](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/OmegaQuadraticClockHexagram.lean#L36) · [重放入口](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/ReplayQuadraticClockHexagram.lean#L5)
+
+从 $1$ 出发，这 32 个门能到达哪些状态？在 Hurwitz 单位对上做广度优先枚举，同时取负的单位对代表同一算子。32 个门生成全部 288 个双侧线性算子，可达 24 个带符号的种子终态或 12 条实射线。若要求每一步所得状态都是整数，符合条件的门有 16 个，其内外三爻的 Hamming 距离为偶数。这些门生成 96 个算子，可达八个带符号终态或四条射线。整单位群 $Q_8$ 在 Hurwitz 单位群中正规，所以一个门能将某个整单位送到整单位，当且仅当它把 $1$ 送到整单位。两组枚举中最大的最短字长均为三。若字长不限，只保留六个寄存器各自的符号乘积，则每个可达的乘积报告都与相应群的全部算子相容。任取允许的一门，连续追加四次会保持六个乘积，却等效于施加该门一次，因为门的三次方为恒等映射。[精确闭包枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/quadratic-clock-hexagram.py#L34) · [门序与算术校准](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7371598380)
+
 ### 观察者保留有限内部记忆时能读出哪些比例？ {#ou-octant-finite-memory}
 
 给观察者一组有限状态。每拍读出当前象限 $j$，按象限与状态 $(j,s)$ 输出一个指定的有限符号串，再按 $s\mapsto f_j(s)$ 更新状态。允许输出空串。仍用范数为五的旋子步长 $\beta$ 和原有四个切面。取轨道不碰切面的初始相位，前面的种子 $1/8$ 就满足这一点。
