@@ -160,6 +160,30 @@ Fix $C>0$ and let $\eta$ tend to zero. A contrast that cancels $1,j,2^j,j^2$ fir
 
 The calibration cap can also vary with the budget. Write $D/2$ for the sharp radius with a sufficiently large cap and $C_{\rm crit}(D)$ for the smallest cap that yields that radius. Set $C=C_{\rm crit}(D)-0.1D^3$. The sharp radius becomes $D/2-0.1D^2+O(D^3)$, and the five-contact design loses optimality. The rightmost ratio can stay at $32$, and at least one interior probe must move. [Derivation and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266026497)
 
+## The calibration threshold for seven Gaussian heat pairs {#ou-seven-heat-pair-calibration}
+
+`MODEL / ARGUED` When the scales share an unknown multiplier, take a pair of heat traces at each scale. By classical RH use the actual zeros $1/2+i\gamma$. Put $L=\log2$ and $W(\theta)=\sum_{j=1}^6c_j\cos(j\theta)$, where $c=(1200849,18670,-279858,129,79009,-18799)/1000003$. Rational Bernstein bounds give $|W|\le1$. Fix a unit-sphere endpoint $v$ and a horizontal unit detector axis $n$. The two channels use nonnegative weights $e^{-t^2\gamma^2}[1\pm(n\cdot v)W(L\gamma)]/2$. Sum over both signs of $|\gamma|\le T$ with analytic multiplicity and multiply by $2\sqrt\pi t$. Subtract the two channels and divide by $\sqrt2$ to cancel the common additive drift within the pair. The result is $(n\cdot v)D_T(t)/\sqrt2$. [@thm-ou-ch03-imported-rh]
+
+Seven distinct labels $b_j\in[1,2]$ set the scales $t_j=sb_j/\sqrt T$, with shared calibration $L/16\le s^2\le L$ and $s>0$. Write $z=2^{-1/2}$. In the explicit formula, exact resonances at $2^j$ give the constant $-A$, and the pole and Gamma terms give the slope $B$.
+
+$$
+\begin{aligned}
+D_T(t)&=2\sqrt\pi t\sum_{|\gamma|\le T} e^{-t^2\gamma^2}W(L\gamma),\\
+A&=L\sum_{j=1}^6c_j z^j,\qquad
+B=2\sqrt\pi\sum_{j=1}^6c_j\left(z^{-j}-\frac{z^j}{4^j-1}\right).
+\end{aligned}
+$$
+
+At these scales and for $T\ge10^8$, $|D_T(t)+A-Bt|\le100t^2$. Bound the Gamma, pole, and off-resonance prime-power remainders harmonic by harmonic, and control the Gaussian tail above the cutoff using the two-sided Li sum bound of $1$. Write $D=(D_T(t_j))_j$. The real linear postprocessor $C$ uses Euclidean norms and obeys $\|C\|\le1$ and $\|Cb\|\le r\|b\|$, where $0\le r\le1$. The same $C$ must work at every $s$. The report is $(v_3,(n\cdot v)CD/\sqrt2)$, with transverse gain $\|CD\|/\sqrt2$. [Li sum bound](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one) · [Gaussian remainder and threshold derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294959295)
+
+Put $e=b/\|b\|$, $p=\mathbf1\cdot e$, and $q=\|\mathbf1-pe\|$. At $r=0$, orthogonal projection onto $b^\perp$ is optimal and turns the constant response into $-A(\mathbf1-pe)$. Even with the remainder, seven pairs cannot amplify strictly. For general $r$, approximate $-D$ by $A\mathbf1-Bsb/\sqrt T$ with Euclidean error at most $400L\sqrt7/T$. At $s=\sqrt L$, this affine vector has component $a=Ap-B\|b\|\sqrt{L/T}$ along $e$ and perpendicular length $h=Aq$. For any admissible contraction, pulling the output direction back gives a row of norm at most one and absolute component along $e$ at most $r$. The best row yields $ra+\sqrt{1-r^2}\,h$ when the cap binds and $\sqrt{a^2+h^2}$ otherwise. This fixed row also attains its smallest affine gain at the largest $s$.
+
+The limiting layout that minimizes $p^2=(\sum b_j)^2/\sum b_j^2$ has five labels at $1$ and two at $2$. Distinct labels can approach it. Let $p_*=9/\sqrt{13}$, $q_*=\sqrt{10/13}$, and $R=\sqrt2/A$. The sharp threshold is $r_*=(p_*R-q_*\sqrt{7-R^2})/7$, with rational bounds $0.94153065579<r_*<0.94153065581$. At the threshold, the calibration loss of order $T^{-1/2}$ strictly exceeds the remainder of order $T^{-1}$. For $r\le r_*$, at every $T\ge10^8$ and for every admissible layout and map, some calibration gives transverse gain strictly below $1$. For $r>r_*$, a fixed layout with distinct labels and a fixed map give gain strictly above $1$ at every allowed calibration for all sufficiently large $T$. [Sharp threshold and finite-height bracket for a specific layout](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294959295)
+
+The gain measures the transverse response in the absence of readout errors. At known calibration, with exact axial coordinate and additional absolute error at most $\eta$ per raw channel, the error in recovering $n\cdot v$ is at most $\sqrt{14}\eta/(\|CD\|/\sqrt2)$ when the gain is nonzero. If arbitrary replacement of a pair is allowed, a pair with nonzero row weight can force any scalar report.
+
+Even above unit gain, the report depends only on $(v_3,n\cdot v)$, so reflection across $\operatorname{span}(e_3,n)$ preserves it. With $n=(e_1+e_2)/\sqrt2$, the meridian endpoint $(3/5,0,4/5)$ and the endpoint $(0,3/5,4/5)$ after a further orthogonal quarter-latitude arc give the same report. Their squared shares on the fixed $e_1$ memory line are $9/25$ and $0$, respectively. [Reflection ambiguity and error model](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294959295)
+
 ## Clustered readings of a three-level thermal spectrum {#sec-ou-appf-clustered-three-level-thermal-readings}
 
 Take three equally spaced synthetic squared heights. At the reference cutoff, let $p_i$ be the normalized weight and $a_i$ the signed channel contrast of level $i$. After removing the common heat factor, the trace and signed fraction are $P(x)=\sum_{i=1}^3p_i x^{i-1}$ and $R(x)=\sum_{i=1}^3p_i a_i x^{i-1}/P(x)$, where $x$ is the relative heat weight of adjacent levels. When the detector reports only $|R(x)|$, the spacing of the cutoffs affects how well the middle contrast can be recovered.
