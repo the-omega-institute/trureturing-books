@@ -89,6 +89,14 @@ $$
 
 当 $b>1$，只在 $(1/4,3/8)$ 内加固定光滑凸起的 $c\epsilon$ 倍。受影响的倍增输入均在 $y\ge1/8$，故原始报告差仍可控制在 $2\epsilon y^b$ 内。三个构造都固定 $1/2$ 和 $1$，从而在同一个输入处开始饱和。各用共同中点报告，得到匹配的最坏下界。
 
+## 有限网格能否保持同一尺度噪声界？ {#ou-observed-clock-finite-scale-dependent-doubling}
+
+`ARGUED`。将上述连续报告限制为 $T$ 次倍增查询。记 $r_b(\epsilon)$ 为上一节的三种噪声量级，取 $r_b(0)=0$。最坏一致误差为 $\Theta(T^{-1-\alpha}+r_b(\epsilon))$，下界允许以历史选择后续输入。
+
+仍用[倍增的分带网格](#ou-observed-clock-finite-doubling)。最小代表时间取 $\tau=\max\{\epsilon^{1/(1+\alpha-b)},T^{-(1+\alpha)/\alpha}\}$（$b<1$），或 $\tau=\max\{\epsilon^{1/\alpha},T^{-(1+\alpha)/\alpha}\}$（$b\ge1$）。同一网格小区间的两端原始坐标与内部点相差至多一个固定倍数，所以内插的噪声项是 $O(\epsilon y^b)$。内插余项仍为 $O(h_j^{1+\alpha})$，且饱和端的安全余量保持有效。
+
+按倍增关系折半，放大后的内插误差仍和为 $O(T^{-1-\alpha})$。噪声项的倍率随折半层数为 $2^{j(1-b)}$。于是在 $b<1$、$b=1$、$b>1$ 时，总噪声分别为 $O(\epsilon\tau^{-(1-b)})$、$O(\epsilon\log(1/\tau))$、$O(\epsilon)$。末时刻的泰勒余项为 $O(\tau^\alpha)$，而饱和端用二阶外推。合并得到所称上界。连续报告的共同中点扰动给出 $r_b(\epsilon)$ 的下界，保持全部已测输入与输出不动的光滑凸起给出 $T^{-1-\alpha}$ 的下界。
+
 ## 增加若干复合段数后，怎样估计标定误差？ {#ou-observed-clock-repeat-library}
 
 `ARGUED`。除倍增外，固定观测 $D_{m_i}$，$i=1,\ldots,d$，其中各 $m_i\ge2$。保留归一化和严格的双 Lipschitz 上下界。写 $\omega_i=\log_2 m_i\bmod1$、$\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$。对小的正噪声 $\epsilon$，定义
