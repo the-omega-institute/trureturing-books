@@ -160,7 +160,7 @@ for (const [station, height] of [1 / 2, 2 / 5, 3 / 10, 0].entries()) {
     && eye.corners === corners && (await readout('roEye')).includes(`r = ${exactRadius}`), JSON.stringify(eye));
 }
 
-function midpointChildren([a, b, c]) {
+function primitiveRayChildren([a, b, c]) {
   function edgeRay(u, v) {
     const sum = add(u, v);
     const gcd = (x, y) => y === 0 ? x : gcd(y, x % y);
@@ -211,7 +211,7 @@ for (const [mode, branching] of [['quad', 4], ['spindle', 2], ['octree', 8]]) {
       if (depth === 0) conserved &&= close(grams[0], 1) && bench.gramE === '1';
       if (depth === 1) conserved &&= nearVector(grams, [1 / 4, 1 / 4, 1 / 4, 1 / 2])
         && nearVector([...bench.split.corners, bench.split.central].map(number), grams);
-      triangles = triangles.flatMap(midpointChildren);
+      triangles = triangles.flatMap(primitiveRayChildren);
     } else if (mode === 'spindle') {
       conserved = count * shrink === 1 && number(entry.span) === shrink && number(entry.total) === count * shrink
         && number(entry.vol) === count * shrink ** 3;
@@ -226,6 +226,25 @@ for (const [mode, branching] of [['quad', 4], ['spindle', 2], ['octree', 8]]) {
   }
   const capped = await lab.evaluate(() => window.OCTANT_TAIJI_DEBUG.setStation(4));
   check(`${mode} cannot advance to L = 4`, capped.nest.depth === haltLevel && !capped.playing);
+}
+for (const [lang, caption, modeName, odd, even] of [
+  ['en', '4L integer-ray quadtree', 'integer-ray quadtree', 'an odd number of central-child steps', 'an even number of central-child steps'],
+  ['zh', '4L 整数射线四分', '整数射线四分', '选了奇数次中心胞', '选了偶数次中心胞']
+]) {
+  await click(`[data-lang-set="${lang}"]`);
+  await click('[data-mode="quad"]');
+  const { nest } = await click('[data-depth="2"]');
+  const button = lab.locator('[data-mode="quad"]');
+  const captionText = await button.innerText();
+  const reading = await readout('roNest');
+  const stageLabel = await lab.locator('#stage').getAttribute('aria-label');
+  const facetTags = lab.locator('#stage .tags .tag:not([hidden]):is(.c-cy, .c-vi)');
+  check(`${lang} Card 5 names the active integer-ray split and describes level 2 colours by parity`,
+    captionText === caption && (await button.getAttribute('aria-pressed')) === 'true'
+    && nest.mode === 'quad' && nest.depth === 2 && nest.count === 16
+    && reading === `${modeName} 4L · L = 2 · 16 · Σ ≈ 0.250000`
+    && stageLabel.includes(odd) && stageLabel.includes(even) && (await facetTags.count()) === 0,
+    JSON.stringify({ captionText, reading, nest, stageLabel }));
 }
 await lab.context().close();
 
