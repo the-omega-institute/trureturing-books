@@ -244,6 +244,27 @@ $$
 
 在 $x=pq$ 处，$x^{k+2}/N\to0$，所以导数最终为正。在每个固定的 $x\in(0,1/2)$ 处，$N I_\varepsilon(x)$ 趋于严格正的极限，导数最终为负。严格递减性迫使零点趋于零。在零点处，极点与积分的归一化极限分别为 $4(k+1)$ 和 $2$，二者的比给出所求尺度。将该尺度用于自由节点的聚拢律时，聚拢估计仍对每个固定的 $B_\varepsilon$ 使用其对应的误差常数。
 
+**变化间距积分的首项修正。** 仍令 $N=pq(p+q)$，假定 $q\to0$ 且最终有 $0<p<q$。对固定自然阶数 $k$ 和趋于 $\xi<1/2$ 的深度 $x=x(\varepsilon)$，有
+$$
+\frac{2(1-x)^{-(k+1)}-NI_\varepsilon(x)}{pq}
+\longrightarrow
+2\left[2(1-\xi)^{-(k+1)}+(k+1)(1-\xi)^{-(k+2)}\right].
+$$
+这里的 $I_\varepsilon(x)$ 包含原残商积分的系数 $4/\pi$。 [归一化积分的首项修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction)
+
+从光滑谱因子在 $u=0$ 的值中减去它在 $u$ 处的值，所得差可写成 $u^2$ 乘一个在零处连续的因子。把两个倒数幂的差写成有限几何和，得到该连续因子在零处的值 $2(1-x)^{-(k+1)}+(k+1)(1-x)^{-(k+2)}$。令 $u=qw$，并继续记 $r=p/q$。除去 $pq$ 后，积分的带权核为
+$$
+\frac{(1+r)w^2}{(r^2+w^2)(1+w^2)}.
+$$
+它的半轴积分仍是 $\pi/2$。部分分式把它写成两个可积倒二次项之差除以 $1-r$。对所有 $0<r<1$，它都不超过 $2/(1+w^2)$。从连续因子中减去其极限值后，可以用这个共同的可积界取极限，因而允许 $r$ 趋零、趋一或在区间内振荡。
+
+在区间 $(0,1-q^2)$ 内取任意最终存在的导数零点族 $z_\varepsilon$。偶数阶导数在该区间严格为负，所以存在这样的零点已推出 $k$ 为奇数。首项尺度使 $z_\varepsilon\to0$，而 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$ 给出
+$$
+\frac{2(1-z_\varepsilon)^{-(k+1)}-NP_\varepsilon(z_\varepsilon)}{pq}
+\longrightarrow 2(k+3).
+$$
+这个修正保留零点处的实际深度和极点项。 [零点处的极点平衡修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction)
+
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 
 上面的合流公式此时只有一个其余节点。令 $s=\sqrt{1-a}$，合流极限等于 $(3s-1-s^2)/(s^3(1-s)^3)$。分母为正，分子在 $0<s<1$ 的唯一零点是 $(3-\sqrt5)/2$。在阈值处，重合极限为零，互异节点的系数仍由固定尾部判据保持严格为正。这个阈值适用于恰好三个取样深度且最深处为一的设计。 [三节点精确阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)
