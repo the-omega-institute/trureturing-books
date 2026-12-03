@@ -1756,7 +1756,7 @@
       fill: 'κ(g) = 1/5 · #words(≤ L) = (3·5^L − 1)/2 · nodes = 5^L',
       cage: '24 = 1 + 3 + 6 + 6 + 8 · ‖u.doubled‖² = 4',
       collapse: state.mode === 'transverse' ? 'u × u = 0 ⇒ detGram3 = 0 · gap ≥ arcsin(3/13)' : 'R = 2ν/(1 + ν²) · detGram3 = κ · spread = R²/4',
-      bridge: 'Σe = 3(1 − λ),　Σ d₀f = 0,　[y, x, x] = ‖x‖² y'
+      bridge: 'Σe = 3(1 − λ), Σ d₀f = 0, [y, x, x] = ‖x‖² y'
     }[s]);
     for (const id of ['lens', 'lensMirror']) $(id).setAttribute('aria-pressed', String(state.lens === 1));
     sChips.set(gg.st ? String(gg.k) : null, true);
