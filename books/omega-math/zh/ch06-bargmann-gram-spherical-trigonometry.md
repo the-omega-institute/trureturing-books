@@ -219,7 +219,69 @@ $$
 
 这个参考方向使最靠近上端点、读数仍可落入同一误差区间的那对斜率取得最大的角向割线差。当 $\delta$ 趋于零时，$h_*/2\sim(1+U^2)\delta$。参考角改动 $\epsilon$ 时，任意斜率的散度改动至多为 $|\epsilon|$，故有理参考射线可任意逼近最优值。取 $L=2,\ U=4,\ \delta=13/170$，便有 $V=19/8$、$\tan\theta=1/2$，用有理射线精确达到最坏误差 $13/16$。
 
-以经典 RH 为输入时，算术斜率包络取 $U=n+E_n$、$L=n-E_n$，其中 $E_n=(7/8)\sqrt n\log^2n+2$。充分大的 $n$ 使 $1\le L<U$。斜率误差尺度为 $\min\{E_n,n^2\delta\}$，上述精确界适用于把区间内斜率视为未知的测量模型。[《OMEGA 统一》的算术投影](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
+对 $n\ge5000$，将[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)代入 [Schoenfeld 的切比雪夫估计](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)，再计入有理斜率与 $\psi(n)$ 之间不足 $2$ 的误差，得到算术斜率包络 $[L,U]$，其中 $U=n+E_n$、$L=n-E_n$，$E_n=(7/8)\sqrt n\log^2n+2$。充分大的 $n$ 使 $1\le L<U$。斜率误差尺度为 $\min\{E_n,n^2\delta\}$，上述精确界适用于把区间内斜率视为未知的测量模型。[《OMEGA 统一》的算术投影](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
+
+### 参考射线限于有限集合时，误差界怎样变化？ {#ou-projective-spread-finite-reference-library}
+
+`ARGUED`。沿用上面的有界误差模型，设 $[L,U]$ 满足 $L\ge\sqrt3$。可选参考角为非空有限集合 $\Theta\subset[0,\pi/4]$。对斜率间距 $h\in[0,U-L]$，令
+$$
+F(h)=\max_{\theta\in\Theta}\bigl[D_\theta(U)-D_\theta(U-h)\bigr].
+$$
+最小的最坏斜率误差为 $h_\Theta/2$，其中 $h_\Theta$ 是满足 $F(h)\le2\delta$ 的最大 $h$。
+
+相对于每条可选参考射线，散度在 $[L,U]$ 上递增且为凹函数。记 $A(u)=\arctan u$，直接求导得
+$$
+D_\theta''(u)=\frac{2\cos(3A(u)-2\theta)}{(1+u^2)^{3/2}}\le0,
+$$
+因为 $3A(u)-2\theta\in[\pi/2,3\pi/2)$。所以对同一参考，间距为 $h$ 的斜率对中，靠区间上端的读数差最小。若 $0<h_\Theta<U-L$，选一条达到 $F(h_\Theta)=2\delta$ 的参考。斜率差更大时，读数差严格大于 $2\delta$，故相容区间的中点达到误差 $h_\Theta/2$。达到全宽时取原区间中点。零噪声时任一允许参考都可精确求逆。反向取 $U-h_\Theta$ 与 $U$，两斜率对每条可选参考的读数差均至多为 $2\delta$。返回两读数的中点，即使自适应选参考也无法区分。
+
+记 $\theta_h=(A(U-h)+A(U))/2-\pi/4$。达到 $F(h)$ 的是一条最接近 $\theta_h$ 的参考角，因为读数差为
+$$
+\sin\bigl(A(U)-A(U-h)\bigr)\cos\bigl(2(\theta-\theta_h)\bigr).
+$$
+对 $0\le p\le q\le H$ 的有理参考斜率 $p/q$，可取 $q=H$，把 $H\tan\theta_h$ 舍入到最近整数。角差至多为 $1/(2H)$，所以 $F(h)$ 至少为不限制参考时最大值的 $\cos(1/H)$ 倍。不受限的读数差 $G(h)=\sin(A(U)-A(U-h))$ 关于 $h$ 为凸函数。令 $V=U-h$、$\Delta=A(U)-A(V)$，其二阶导数为 $[2V\cos\Delta-\sin\Delta]/(1+V^2)^2>0$。又 $G(0)=0$，故完整有理参考集满足 $h_*\le h_\Theta\le h_*/\cos(1/H)$，包括达到全宽的情形。有限高度造成的相对误差增量至多为 $H^{-2}$ 的常数倍。
+
+取 $H=1$，可用的参考斜率为 $0,1$。在 $[L,U]=[7/4,4]$ 上，令 $\delta=7/85$。斜率 $2$ 与 $4$ 的最大读数差为 $14/85$，由参考斜率 $1$ 取得。因此 $h_\Theta=2$，精确误差为 $1$。
+
+### 何时两次参考读数严格优于任何一次读数？ {#ou-projective-spread-two-reference-threshold}
+
+`ARGUED`。令 $u\in[1,3]$，参考斜率只取 $0$ 或 $1$，相应散度函数记作 $S_0,S_1$。给定 $0<\delta\le29/2740$，令 $0<h\le1/4$ 满足 $S_1(3)-S_1(3-h)=2\delta$。两次固定读数达到最小的最坏误差 $h/2$。只选任一参考测一次，最坏误差都严格更大。
+
+两个导数分别为 $S_0'(u)=2u/(1+u^2)^2$ 与 $S_1'(u)=(u^2-1)/(1+u^2)^2$。由于 $S_1'>S_0'$ 在 $[11/4,3]$ 上成立，斜率 $3-h$ 与 $3$ 在任一参考下都可以同报两真实值的中点。这给出下界，自适应选参考也适用。
+
+若间距 $h$ 的一对斜率从 $x\le2$ 开始，参考 $0$ 的读数差至少为 $hS_0'(9/4)=1152h/9409$。它严格超过 $hS_1'(11/4)=1680h/18769$，后者是参考 $1$ 在区间上端读数差的上界。若从 $x\ge2$ 开始，$S_1$ 的凹性使它的读数差在上端最小。因此每对相距 $h$ 的斜率至少有一条参考给出不小于 $2\delta$ 的读数差。间距更大时，相应的读数差严格大于 $2\delta$。取同时与两次读数相容的区间中点，误差至多为 $h/2$。
+
+只用参考 $0$ 时，相距 $h$ 的上端斜率对读数差严格小于 $2\delta$，所以间距稍大的两斜率仍不可分辨。只用参考 $1$ 时，下端的 $1,1+h$ 给出至多 $h^2/4\le h/16$ 的读数差，严格小于 $2h/25\le S_1(3)-S_1(3-h)$。间距稍大也仍不可分辨。取 $\delta=29/2740$，两参考的上端读数差分别为 $23/1370$ 与 $29/1370$，参考 $1$ 的下端读数差为 $1/82$。两次读数的精确误差为 $1/8$。
+
+### 已知噪声上界时，三个参考能否达到精确极小极大误差？ {#ou-projective-spread-calibrated-minimax}
+
+`MODEL / ARGUED`。设斜率 $u\in[L,U]$，其中 $2\le L<U$。角度为 $\theta$ 的参考给出理想读数 $B+g\sin^2(\arctan u-\theta)$。未知偏置 $B\in\mathbb R$ 与未知增益 $g\ge g_*>0$ 对所有读数固定，每次读数的绝对误差至多为 $\delta$。
+
+设 $t(u)=\arctan(1/u)$，$p(t)=(-\cos2t,\sin2t)$。两斜率的理想读数之差是 $C-\mathbf d\cdot(\cos2\theta,\sin2\theta)/2$，其中 $\mathbf d=g p(t(u))-g' p(t(v))$，而偏置可令 $C$ 取任意实数。在有限参考库上，优化 $C$ 得到的最大绝对差为各双角投影极差的四分之一。若比较所有角度，则该差为 $\|\mathbf d\|_2/2$。由 $\|\mathbf d\|_2^2=(g-g')^2+4gg'\sin^2(t(u)-t(v))$，此差在两增益均为 $g_*$ 时最小。斜率间距给定时，角差最小的一对位于区间上端，因为 $|t'(u)|$ 随斜率减小而增大。
+
+令 $h_*$ 为 $[0,U-L]$ 内满足 $g_*\sin(t(U-h)-t(U))\le2\delta$ 的最大 $h$。两条斜率 $U-h_*$ 与 $U$ 可以在任一参考下给出相同的中点读数，故任何自适应方法的最坏误差至少为 $h_*/2$。当 $h_*=U-L$ 时，区间中点达到此界。零噪声时，三个不同的双角方向确定共同常数与两个坐标，因而确定斜率。
+
+在非饱和且有噪声的情形 $0<h_*<U-L$，极限配对的斜率为 $V_*=U-h_*$ 与 $U$。其平均角为 $m_*=(t(V_*)+t(U))/2$，角差为 $\Delta_*=t(V_*)-t(U)$，故 $g_*\sin\Delta_*=2\delta$。取双角参考 $r_*=p'(m_*)/2$ 及其相反方向 $-r_*$。第三个双角方向由 $r_*$ 顺时针转 $2\omega$ 得到，其中 $2(t(L)-m_*)<\omega<2t(L)$。这三个固定参考达到最坏斜率误差 $h_*/2$。
+
+确实，考虑一对斜率 $u\ge v$ 且 $u-v>h_*$。记 $t=t(v),\ t'=t(u),\ m=(t+t')/2$ 及 $\Delta=t-t'$。分离的比例满足
+$$
+\frac{\sin\Delta}{\sin\Delta_*}
+=\frac{u-v}{h_*}\frac{\sin t\,\sin t'}{\sin t(V_*)\,\sin t(U)}
+> \exp\big(2L(m-m_*)\big).
+$$
+这里 $t\ge t(V_*)$、$t'\ge t(U)$，并且 $\log\sin t$ 在这些积分区间上的导数 $\cot t$ 至少为 $L$。令 $\varepsilon=2(m-m_*)$，则 $0\le\varepsilon<\omega$。从 $-r_*$ 指向另外两个参考的弦除以二，是方向角 $0$、$\omega$ 的向量，长度分别为 $1$、$\cos\omega$。方向角 $\varepsilon$ 的单位切向量 $p'(m)/2$ 是它们的非负线性组合，系数和为 $\cos\varepsilon+\sin\varepsilon\tan\omega$。因此三参考的最小最大读数差至少为
+$$
+\frac{g_*\sin\Delta}{\cos\varepsilon+\sin\varepsilon\tan\omega}>g_*\sin\Delta_*.
+$$
+最后的不等式用到 $\cos\varepsilon+\sin\varepsilon\tan\omega\le1+\varepsilon\tan\omega\le e^{L\varepsilon}$，其中 $\tan\omega<\tan(2t(L))=2L/(L^2-1)<L$。任何相差大于 $h_*$ 的两条斜率都无法共享含噪读数。取相容区间的中点给出上界，极限配对给出相同的下界。
+
+固定有限有理参考库能精确达到此界，当且仅当角 $\theta_*=\pi/4-m_*$ 是有理射线，即 $\tan\theta_*\in\mathbb Q$。必要性可在极限配对中取两个增益均为 $g_*$。此时 $\mathbf d$ 沿 $r_*$。如果双角参考缺少 $r_*$ 或 $-r_*$，其读数极差就严格小于全角度极差。优化两个偏置后，最大差严格小于 $2\delta$。有限参考的最大差连续，因此略微增大斜率差仍可令读数相容。反之，若 $\theta_*$ 是有理射线，则其正交线也为有理射线。第三条在允许的开角区间内可以选为有理射线。
+
+例如 $L=5$、$U=15$、$g_*=1$、$\delta=543/32770$ 时，极限斜率是 $2169/217$ 与 $15$，且 $\tan m_*=1/12$。取 $\tan\omega=1/3$，三条参考射线可由整数向量 $(13,11),(-11,13),(5,2)$ 表示。
+
+在非饱和情形，两个固定实参考恰在 $h_*\ge s_*-L$ 时达到同样的误差，其中 $s_*=\cot m_*$。按同一个极差论证，极限配对要求双角方向 $r_*$ 与 $-r_*$ 都出现。$p(t)$ 在 $r_*$ 上的投影为 $\sin 2(t-m_*)$。严格位于 $s_*$ 同一侧的两条斜率投影同号且非零，可以分别选择不低于 $g_*$ 的增益，使加权投影相等。再选偏置，两个理想读数就完全一致。若 $s_*-L>h_*$，可在 $s_*$ 下方选出具有这种歧义、间距大于 $h_*$ 的两条内点斜率。
+
+若 $h_*\ge s_*-L$，间距大于 $h_*$ 的斜率对都跨过 $s_*$，因为上侧区间的宽度 $U-s_*<h_*$。此时两个投影异号，故两个增益都取 $g_*$ 时差值最小。对两次读数取中心后，最大差为 $g_*\sin\Delta\cos\varepsilon$。由前面的角差比较及 $e^{L\varepsilon}\cos\varepsilon\ge1$，该差严格大于 $2\delta$。后一个不等式成立，是因为其对数的导数 $L-\tan\varepsilon$ 在 $0\le\varepsilon\le2t(L)$ 上为正。第二条参考即使可自适应选择，必要性也相同。先把首次回复定为零，由此确定第二条参考，然后把两个偏置平移相同的量，使两条理想首读数的中点恰为零。这样，上述固定参考的任一相容斜率对同样能给出自适应过程中的共同读数。只用一条参考时，调节偏置可使整个斜率包络都与读数相容。
 
 ## 6.4 有理球面角盈定理、正弦与勾股律及精确算例
 

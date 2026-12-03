@@ -287,3 +287,68 @@ $$
 The image can lie only in the target transfer's fixed subspace, retaining no strictly positive-energy mode. For a declared probability-preserving intrinsic heat target, that space is $\ker H$; scalar zero-energy functions on the connected intrinsic body are constants. The original prime clock, however, includes a mass $m>0$: $\Phi_N(0)=m$, so $e^{-h\Phi_N(H)}1=e^{-hm}1$. This is a killed subprobability transfer, not fixing even constants, and cannot silently be treated as a normalized stationary probability transfer.
 
 If a comparison separately declares removal of the mass factor, it must explicitly use $\psi(E)=\Phi(E)-\Phi(0)$. If the proposed image $Jv$ of a source quotient vector $v$ is a target eigenmode of energy $E>0$, this strictly increasing clock makes its correlation decay by $e^{-h\psi(E)}<1$, differing from the source's static correlation by $(1-e^{-h\psi(E)})\|Jv\|^2$. In particular, the existing $K\ge4+2\sqrt2$ gives $\|e^{-h\psi(K)}\|\le e^{-h\psi(4+2\sqrt2)}<1$, leaving no nonzero fixed vector to receive a static image. This is an obstruction under a specified correspondence contract. A dynamic correspondence from the native raw clock to the intrinsic target, and a physical realization, remain unsupplied; the full unification problem remains unresolved.
+
+## Hidden randomized labels in the midpoint erasure experiment {#ou-native-midpoint-hidden-random-labels}
+
+Use the eight numbered midpoint lines and the nonloop comparison graphs from the deterministic endpoint-label experiment. Let $0<t\le1/4$, $N=1+2t^2$, $C_*=(1-t)^2/(2N)$, and $C_i=(1-2t+3t^2)/(2N)$. The instrument now sees a label sampled from $p_e$ using the exact endpoint $e$. It receives the nominal midpoint $v$ and emits a report according to $K_v^\ell$, supported in the overlap cap $H_v$ at squared threshold $r$. The decoder receives $e$ and the report. It compares the mixed laws $\sum_\ell p_e(\ell)K_v^\ell$ on the edges of $e$. For $C_*<r\le C_i$, five labels suffice for exact erasure. With four hidden labels the optimal worst total variation lies strictly above $1/56$ and at most $1/5$. The deterministic four-label optimum is $1/3$. [Deterministic endpoint labels and comparison graphs](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-midpoint-erasure-label-budget)
+
+### A bound from the common report mass on trees
+
+Let each law $P_v$ be supported in $H_v$ and write its density $f_v$ with respect to the sum of the laws on a tree. Root the tree at $z$. Follow a path from $z$ to a vertex of minimum density at each report value. The sum of the positive density decreases along that path bounds $f_z-\min_v f_v$. Integrating gives
+$$
+P_z\bigl((\bigcap_v H_v)^c\bigr)\le
+\int(f_z-\min_v f_v)\le\sum_{u\to v}\operatorname{TV}(P_u,P_v).
+$$
+Here the minimum density vanishes outside the common cap. This also applies to mixture laws, because all labels at a nominal vertex respect its cap.
+
+Write $K,J,I,O$ for $[k],[j],[i]$ and the identity. In each row below the two trees share the listed root and their vertices contain one of the forbidden cap sets $0137,0457,1236,2456$. The two edge lists belong to the corresponding two endpoint graphs. If a label has weights $w,z>0$ on the two endpoints and their trees have $A,B$ edges respectively, the root label law has mass outside the two cap intersections at most $A\delta/w$ and $B\delta/z$, with $\delta$ the worst edge variation. The two intersections are disjoint, so their mass bounds give $w\le A\delta/(1-B\delta/z)$ when the denominator is positive.
+
+| Endpoints | Root | First tree | Second tree |
+| --- | ---: | --- | --- |
+| $K,J$ | 3 | $13$ | $23,26$ |
+| $K,I$ | 2 | $26$ | $13,23$ |
+| $K,O$ | 2 | $26,46$ | $25$ |
+| $J,K$ | 1 | $01$ | $13,37$ |
+| $J,I$ | 2 | $26$ | $13,23$ |
+| $J,O$ | 0 | $04,45$ | $07$ |
+| $I,K$ | 1 | $01$ | $13,37$ |
+| $I,J$ | 3 | $13$ | $23,26$ |
+| $I,O$ | 0 | $01,13$ | $07$ |
+| $O,K$ | 2 | $25$ | $26,46$ |
+| $O,J$ | 0 | $07$ | $04,45$ |
+| $O,I$ | 0 | $07$ | $01,13$ |
+| $3,J$ | 2 | $12$ | $23,26$ |
+| $3,I$ | 4 | $24$ | $45,46$ |
+| $4,K$ | 3 | $03$ | $13,37$ |
+| $4,I$ | 5 | $05$ | $45,57$ |
+
+Suppose $\delta\le1/56$. With four labels, each axial endpoint has a label of weight at least $1/4$. These labels are distinct, since a shared label of weight at least $1/4$ at both endpoints would give $1\le4(A+B)\delta=12\delta$. Let $\alpha_j,\beta_j$ bound the main label weights below for the half turns and the identity, starting at $\alpha_0=\beta_0=1/4$. The first twelve tree pairs bound the total weights outside the main labels by $a_{h,j}\delta,a_{o,j}\delta$, where
+$$
+a_{h,j}=\frac2{1-2\delta/\alpha_j}+\frac2{1-\delta/\beta_j},
+\qquad
+a_{o,j}=\frac3{1-2\delta/\alpha_j},
+\qquad
+(\alpha_{j+1},\beta_{j+1})=(1-a_{h,j}\delta,1-a_{o,j}\delta).
+$$
+Use $j=0,1$. Extracting the main label from an axial edge mixture bounds its edge variation by $h\delta$ for a half turn and $o\delta$ for the identity, with $h=(1+a_{h,1})/\alpha_2$ and $o=(1+a_{o,1})/\beta_2$. The last four tree pairs bound the two conflicting labels at either third-turn endpoint by total weight $u\delta=2\delta/(1-2\delta/\alpha_2)$.
+
+For endpoint $3$, the $K$ label has variation at least $1-2h\delta$ on edge $12$, since it forms a forbidden tree with $K$ edges $13,26$. For endpoint $4$, the $J$ label obeys the same bound on edge $03$ via $J$ edges $01,37$. The other labels' edge variations are at most one. Extraction from the mixture bounds the $K$ weight at endpoint $3$ and the $J$ weight at endpoint $4$ by $p=(1+\delta)/(2-2h\delta)$. The identity label therefore has weight at least $1-p-u\delta$ on both endpoints. Edge $24$ of endpoint $3$ lies within a $K$ four-cycle at distance two, and edge $05$ of endpoint $4$ lies at distance two in a $J$ four-cycle. The identity label's variation on these two edges is at most $s\delta$, where $s=(1+2hp+u)/(1-p-u\delta)$.
+
+The tree with edges $42,25,50,07$ covers the forbidden set $0457$. Its two identity edges $25,07$ each have variation at most $o\delta$ in the identity label. The tree inequality requires $(2s+2o)\delta\ge1$. The denominators above are positive up to $1/56$, and the upper bound is nondecreasing there. Evaluating it at $1/56$ gives $46805529597987700/47190406744058921<1$. The same argument applies to the finite laws obtained by reporting the set of caps that contain each report. The weights and finite laws then range over compact simplexes, so their minimum cannot have value $1/56$. This gives the strict bound for the original experiment as well.
+
+### Four labels attaining worst variation $1/5$
+
+Use six report directions, with columns of the following table in order $012467,013456,023567,123457,0123,4567$. The first four are the unit directions of $(0,1+t,1-t),(0,1-t,-1-t),(0,1-t,1+t),(0,-1-t,1-t)$. They serve the named sets at squared overlap $L=(1+t^2)/(2N)\ge C_i$. The last two are the directions of $(2t,t-1,1-t)$ and $(-2t,t-1,1-t)$. In the first of these two directions the dot products on vertices $0,2$ have squared overlap $C_i$, and those at $1,3$ have at least that size. Reflection of the first coordinate gives the last set. Each row entry is a six-digit vector of masses in units of $1/5$.
+
+| Nominal vertex | $K$ | $J$ | $I$ | $O$ |
+| --- | --- | --- | --- | --- |
+| 0 | 410000 | 041000 | 000050 | 203000 |
+| 1 | 100400 | 040100 | 000050 | 320000 |
+| 2 | 400100 | 004010 | 000050 | 002300 |
+| 3 | 001400 | 014000 | 000050 | 030200 |
+| 4 | 400100 | 040001 | 000005 | 020300 |
+| 5 | 000401 | 041000 | 000005 | 003200 |
+| 6 | 410000 | 014000 | 000005 | 230000 |
+| 7 | 100400 | 004001 | 000005 | 302000 |
+
+The four axial endpoints each use their own label. Third-turn endpoints $3,6,8,9$ use $K,O$ with equal probabilities, and $4,5,7,10$ use $J,O$ with equal probabilities. Their edge unions are the complete graphs on $1247$ and $0356$ respectively. The largest half $L^1$ difference of the rows of each axial group is $1/5,1/5,0,1/5$, in order $K,J,I,O$. Each of the two mixed groups also has maximum $1/5$. The six support constraints and the row differences hold throughout $C_*<r\le C_i$. The exact four-label optimum within these bounds remains open.
