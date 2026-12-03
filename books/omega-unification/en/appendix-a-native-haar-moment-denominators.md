@@ -506,3 +506,54 @@ $$
 b_0(t)=\frac1{48}+\frac{e^{-4t}}{80}+\frac{e^{-12t}}{48}-\frac{13e^{-24t}}{240}.
 $$
 Since $b_0'+24b_0=b_1/2>0$ and $b_0(0)=0$, the integrating factor gives $b_0(t)>0$ for every $t>0$. Its initial slope is one and its long-time limit is the uniform endpoint value $1/48$. In these fixed endpoint coordinates, arbitrarily long gate words, reweighting and selection by gate history therefore cannot give weak convergence to the heat-kernel law at any fixed positive time. The bounded continuous observable $A$ separates the distributions.
+
+## First-hit readings and clock sharing between registers
+
+<a id="mirror-hexagram-first-hit-pulse-reads-order"></a>
+
+**The routes through $i,j$ and $j,i$ share their bisector. Can one operation during travel reveal their order?** `MODEL` Both paths run from $p=1$ to $-p$ along three quarter circles at speed $3/5$, taking coordinate time $5\pi/2$ and proper time $2\pi$. Their endpoint pointer, spin and zero clocks coupled only to total proper time agree. Trigger an ideal pulse on the first equator hit that reverses the phase of the pointer component along $p$, acting as $I-2pp^\mathsf T$. At each equator point $p$ is a unit tangent, so the pulse requires no prior identification of the first waypoint.
+
+`ARGUED` Let $u$ be that first waypoint and $P_u$ the transport from the north pole to $u$. The first leg sends $P_uu=-p$, so the pulse pulled back to the input frame is $P_u^{-1}(I-2pp^\mathsf T)P_u=I-2uu^\mathsf T$. Removing the common known transport $H_w$ at the endpoint leaves exactly this operation. Prepare $x=(i+k)/\sqrt2$. A first hit at $i$ gives $(-i+k)/\sqrt2$ and a first hit at $j$ gives $(i+k)/\sqrt2$. These states are orthogonal, permitting a single ideal readout to distinguish the two orders. The additional observable comes from the pulse at first passage. On the real tangent space the pulse has determinant minus one. Its negative is a spatial half-turn about the polar tangent, producing the same two orthogonal final rays.
+
+<a id="mirror-hexagram-first-hit-rh-order-clock"></a>
+
+**With both paths synchronized in total proper time, can a [first-equator pulse](#mirror-hexagram-first-hit-pulse-reads-order) driven by the zero clock distinguish the waypoint order?** `MODEL` Compare first $i$ then $j$ with first $j$ then $i$. Set $\delta=g\gamma$, drawing a signed ordinate with the [zero clock using the frozen classical RH](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) and normalized characteristic function $F_\eta$. At first passage multiply the polar component of the pointer by $e^{i\delta}$. Path lengths, speeds, total proper times and endpoint calibration agree. Prepare $x=(i+k)/\sqrt2$ and detect $y=(-i+k)/\sqrt2$ in the calibrated output.
+
+`ARGUED` A first hit at $i$ gives $(e^{i\delta}i+k)/\sqrt2$ after calibration. A first hit at $j$ always gives $x$. Pairing makes $F_\eta(g)$ real. Averaging over the hidden ordinate makes the first output diagonal in $x,y$ with weights $(1+F_\eta(g))/2,(1-F_\eta(g))/2$. The $y$ port therefore never falsely reports first $i$ on the other order, and detects first $i$ with probability $[1-F_\eta(g)]/2$. This is the best such rate for the specified input since a zero-false-alarm effect must annihilate $x$. For equally likely orders with a guess required every time, the optimal correctness is $(3-F_\eta(g))/4$. The full-spectrum port probability has its first positive prime corner at $g=\log2$, with right-minus-left derivative jump $-\eta\log2/(2Z\sqrt2)$. The location of the pulse produces the distinction although the total clock difference vanishes.
+
+<a id="mirror-hexagram-first-hit-all-ordered-classes"></a>
+
+**How finely does a [first-hit phase pulse](#mirror-hexagram-first-hit-pulse-reads-order) resolve the twenty-four ordered waypoint pairs?** `MODEL` Multiply the polar component by a known $z=e^{i\delta}$ on first passage. Repeat the same unknown route and reconstruct its full three-dimensional endpoint pointer operation up to a common phase. In the $i,j$ plane let $s=\pm1$ be the product of the two waypoint coordinate signs. The spectator axis $k$ stays fixed.
+
+`ARGUED` The endpoint operation is $H_w[I+(z-1)uu^\mathsf T]$, where $u$ is the first waypoint. Fix the common phase using the spectator component. In the $i,j$ plane the orders starting on the $i$ and $j$ axes give respectively
+$$
+-s\begin{pmatrix}0&1\\z&0\end{pmatrix},\qquad
+-s\begin{pmatrix}0&z\\1&0\end{pmatrix}.
+$$
+The unique nonzero diagonal entry identifies the spectator and separates the three coordinate planes. Within a plane, for $z\ne\pm1$ the two off-diagonal entries identify both $s$ and the first axis. This gives twelve distinct processes, each retaining only the ambiguity of reversing both waypoints. For $z=1$ only the sign product is visible within a plane. For $z=-1$, reversing that product and swapping the order leave the matrix unchanged. Both cases give six processes. The half-cycle phase that cleanly separates a known pair of orders thus merges other routes in the full catalogue.
+
+<a id="mirror-hexagram-two-hit-echo-clock-sharing"></a>
+
+**If the [zero-clock pulse](#mirror-hexagram-first-hit-rh-order-clock) is applied on entering and leaving the equator, does the second pulse strengthen or erase the order reading?** `MODEL` The route first hits the equator at $u$ and starts leaving it at $v$. Both events add a phase to the polar component $p$. Throughout the equatorial leg from $u$ to $v$, $p$ is the same parallel tangent vector. Pulling the two pulses back to the initial frame makes both act on $u$, so their phases add. Continue reading the $y$ port on the first-$i$ route. The corresponding first-$j$ port stays dark.
+
+`ARGUED` With a common $\gamma$ and gains of the same sign, the port probability is $[1-F_\eta(2g)]/2$. Opposite gains on the same draw cancel the phase in every trial. Independent draws give $[1-F_\eta(g)^2]/2$ with either sign choice. Let $\alpha$ be the fraction of common-clock same-sign trials, $\beta$ the fraction of common-clock opposite-sign trials and $q=1-\alpha-\beta$ the independent fraction. Then
+$$
+P(g)=\frac{1-\alpha F_\eta(2g)-\beta-qF_\eta(g)^2}{2}.
+$$
+The right-minus-left derivative jump of the full-spectrum curve at $g=(\log2)/2$ is $-\alpha\eta\log2/(Z\sqrt2)$ because the independent term is smooth there. This jump fixes $\alpha$. At any gain with $F_\eta(g)^2\ne1$, divide the measured $2P(g)-\alpha[1-F_\eta(2g)]$ by $1-F_\eta(g)^2$ to obtain $q$, hence all three fractions. The comparison uses a known first-$i$ route and the specified phase intervention at both waypoints.
+
+<a id="mirror-hexagram-first-hit-quarter-phase-catalogue"></a>
+
+**Which equator pulse best distinguishes the [twelve ordered-route classes](#mirror-hexagram-first-hit-all-ordered-classes) in one traversal?** `MODEL` Use a uniform prior and a pointer maximally entangled with a three-dimensional reference. Apply $z=e^{i\delta}$ on the first equator hit. Different coordinate planes have disjoint matrix-entry support, so the plane can be identified exactly. The four normalized process vectors for one plane are $(1,-s,-sz)/\sqrt3$ and $(1,-sz,-s)/\sqrt3$ with $s=\pm1$.
+
+`ARGUED` Put $c=\cos\delta$. Distinct outputs have overlap magnitudes within a plane of $1/3,|1+2c|/3$ or $|1-2c|/3$. Taking $c=0$ minimizes the largest overlap. Every within-plane pair then has trace distance $2\sqrt2/3$. The frame operator, the sum of the four state projectors, has eigenvalues $4/3,4(1+c)/3,4(1-c)/3$. Swapping the off-diagonal coordinates and flipping their signs together permute the inputs transitively. The [symmetric square-root measurement](appendix-a-complementary-calibration-design.md#mirror-hexagram-k-successful-bisector-memories) therefore attains the best guessing probability
+$$
+P(\delta)=\frac{\bigl(1+\sqrt{1+c}+\sqrt{1-c}\bigr)^2}{12}.
+$$
+A quarter-cycle pulse $z=\pm i$ gives $P=3/4$. The four process states in each three-dimensional plane subspace form an equiangular tight frame. The information about waypoint order changes with the phase applied at the same cut. At $z=1$ or $z=-1$ there are six distinct processes for twelve equally likely route labels. The formula includes the ambiguity between labels sharing a process.
+
+<a id="mirror-hexagram-all-inputs-first-hit-bound"></a>
+
+**The [quarter-cycle pulse](#mirror-hexagram-first-hit-quarter-phase-catalogue) achieves $3/4$ correctness with a maximally entangled pointer. Can an arbitrary reference improve on this in one traversal?** `MODEL` The sole trigger is still the first equator hit, with one preset phase applied to the polar component. The twelve route classes are equally likely. The observer must guess one full class label and may prepare any joint pointer–reference state.
+
+`ARGUED` Even if the plane is supplied in advance, its four full process matrices belong to one three-dimensional operator space. One matrix entry is the spectator diagonal and the other two are the opposite transfers within the plane. Acting on any one purified input produces four states spanning at most three dimensions. Their average correct-label probability is bounded by the sum of the four measurement effects' traces on that space divided by four, hence by $3/4$. Increasing the reference dimension leaves the bound unchanged. The [constructed readout](#mirror-hexagram-first-hit-quarter-phase-catalogue) attains $3/4$ on every class and therefore also maximizes worst-case correctness. Reversing both waypoints still gives the same process label.

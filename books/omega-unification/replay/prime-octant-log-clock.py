@@ -2385,6 +2385,7 @@ def verify_auxiliary_error(matrices, markers, universal_probes):
 
     outputs = [integer_readout(matrix, (1,2,4,17)) for matrix in matrices]
     verify_common_drift(outputs, markers, pairs)
+    verify_spectral_bracket(outputs, parallel)
     gaps = {(i,j): distance(outputs, i, j) for i,j in pairs}
     # With closed error boxes the middle regime admits distances 1 through 14,
     # as well as zero. Check its two endpoints to cover every intermediate set.
@@ -2411,6 +2412,53 @@ def verify_auxiliary_error(matrices, markers, universal_probes):
     assert min(distance(best, i, j) for i,j in parallel) == 4
     print("Half-unit error boundary; universal probes by doubled threshold:",
           sorted(thresholds.items()))
+
+
+def verify_spectral_bracket(outputs, equal_slope_pairs):
+    """Find the offset and contrast gaps that first hide a transverse slope."""
+    gaps = set()
+    for i, j in equal_slope_pairs:
+        dy = outputs[i][0] - outputs[j][0]
+        dz = outputs[i][1] - outputs[j][1]
+        gaps.add((max(abs(dy), abs(dz)), abs(dy-dz)))
+    minimal = {(m, c) for m, c in gaps
+               if not any((a, b) != (m, c) and a <= m and b <= c for a, b in gaps)}
+    assert minimal == {(1, 2), (2, 0)}
+    # The independent prime-window certificate encloses the first ordinate here.
+    gamma = arb("14.134725142 +/- 0.000000003")
+    response = 1 - (gamma * arb(2).log()).cos()
+    assert arb("1.9313") < response < arb("1.9314")
+    noise = arb(1)/8
+    free_phase = 3*response/5
+    aligned = free_phase/2
+    assert arb(1)/2 < aligned + noise < 1 < free_phase + noise < arb(3)/2
+    verify_poisson_reference(response)
+    print("Spectral reference at log 2: minimal offset and contrast gaps", sorted(minimal))
+
+
+def verify_poisson_reference(first):
+    """Propagate the full Li-weighted spectrum and its omitted tail into the gate thresholds."""
+    two = arb(2)
+    euler = arb.const_euler()
+    mass = (2 + euler - (4*arb.pi()).log())/2
+    background = 6 + 4*euler - 3*arb(3).log() - 2*two.log() - 2*(2*arb.pi()).log()
+    full = 1 - background/(4*two.sqrt()*mass)
+    gain, noise = arb(3)/5, arb(1)/8
+    fraction = ((1-noise)/gain - full)/(first-full)
+    assert arb("1.3752242883") < full < arb("1.3752242884")
+    assert arb("0.14944032") < fraction < arb("0.14944033")
+    assert arb(1)/2 < gain*full + noise < 1 < gain*first + noise < arb(3)/2
+    assert arb(1)/2 < gain*full/2 + noise < gain*first/2 + noise < 1
+
+    height = arb(10000)
+    inverse_square_tail = (((height/(2*arb.pi())).log() + 1)/(2*arb.pi()*height)
+                           + arb("0.28")*(2*height.log() + arb(1)/2)/height**2)
+    omitted = inverse_square_tail/mass
+    retained_low = (full-2*omitted)/(1-omitted)
+    retained_high = full/(1-omitted)
+    assert omitted < arb("0.005772")
+    assert arb("0.9479") < gain*retained_low + noise < gain*retained_high + noise < arb("0.9550")
+    print("Full-spectrum response", full.str(13), "first-zero mixture threshold", fraction.str(9))
 
 
 def verify_common_drift(outputs, markers, pairs):
