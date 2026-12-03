@@ -102,7 +102,15 @@ $$
 \frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
 + \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
 $$
-在 $0<x<1$ 内，$x$、$1-x$ 和 $1-tx$ 都为正。这些仿射函数的负对数是凸的。式中的每个倒数乘积，都可写成这些负对数的非负加权和再取指数。指数函数单调递增且为凸函数，各项系数均非负，因此上式各项均为凸函数。$1/x^2$ 的二阶导数为 $6/x^4>0$，所以全式严格凸，哪怕在最后一项为零的 $t=1$ 也成立。既然最小值能取得，且每个最优设计都满足 $y=1$，就恰有一个最优有序比例对。最优内比例随尺度的精确变化仍待确定。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+在 $0<x<1$ 内，$x$、$1-x$ 和 $1-tx$ 都为正。这些仿射函数的负对数是凸的。式中的每个倒数乘积，都可写成这些负对数的非负加权和再取指数。指数函数单调递增且为凸函数，各项系数均非负，因此上式各项均为凸函数。$1/x^2$ 的二阶导数为 $6/x^4>0$，所以全式严格凸，哪怕在最后一项为零的 $t=1$ 也成立。既然最小值能取得，且每个最优设计都满足 $y=1$，就恰有一个最优有序比例对。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+
+**最优内比例怎样随尺度变化。** 记尺度 $t$ 下唯一最优设计的内比例为 $x_t$。若 $0<s<t\le1$，则 $x_s<x_t$。记 $y=1$ 时的归一化代价为 $F(t,x)=(1+\sqrt{1-tx})/[x^2(1-x)]-t/(4x)$。将根式差有理化，得到
+$$
+F(t,x)-F(s,x)
+=-(t-s)\left(\frac{1}{x(1-x)\bigl(\sqrt{1-sx}+\sqrt{1-tx}\bigr)}+\frac{1}{4x}\right).
+$$
+
+在 $2/3<x<1$ 内，令 $R=\sqrt{1-sx}+\sqrt{1-tx}$，则 $0<R\le2$ 且 $R'\le0$。由 $4(2x-1)>(1-x)^2R$ 可知括号内表达式的导数为正。因此代价差在包含两个最优内比例的区间严格递减。两组最优性不等式排除了 $x_s>x_t$。若两个比例相等，两条代价曲线的导数都须在该点为零，而代价差的导数严格为负。这个结论适用于三个原始读数共用绝对误差上界的设计问题，且包含端点 $t=1$。$x_t$ 的精确公式仍待确定。[最优内比例的严格单调性](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
 
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -171,6 +179,19 @@ $$
 其中 $K$ 和允许的 $h$ 范围只取决于 $B,k,z$。把 $(a-t)/h$ 降序排列，所有可能的极限向量恰好满足 $y_1\ge\cdots\ge y_k\ge0$ 且 $\sum_i y_i=k+1$。每个这样的向量都可由 $a$ 严格递减到 $z$ 的奇异网格实现为极限。每个有限网格的自由节点互异。并列与零坐标可在极限中出现。$B$ 仍可含深度一。 [奇异网格的聚拢速率与极限形状](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence)
 
 在局部节点集 $U=\{a\}\cup T$ 上，$x^{k+1}$ 的插值式是 $x^{k+1}-\prod_{u\in U}(x-u)$，其 $k$ 次项系数为 $\sum_{u\in U}u$。用这项恒等式比较局部商函数与多项式，导数界给出 $D(T)\ge C+2\sum_{t\in T}(a-t)$。于是奇异网格的每个自由节点都在 $z$ 的 $O(h)$ 邻域内。对该邻域的系数展开保留局部节点相对 $z$ 的偏移之和作为一阶项，余项统一为 $O(h^2)$。要逼近指定形状，先把它与总和同为 $k+1$ 的严格递减正向量混合，再同时缩放各距离。缩放因子从 $1/2$ 变到 $3/2$ 时，系数连续且两端异号，所以存在系数恰为零的网格。
+
+这也给出了距离总和的二阶项。沿用相同的固定上部节点和阈值，记
+$$
+S=\sum_{t\in T}(a-t),\quad q_t=\frac{a-t}{h},\quad
+c=\frac{g_B^{(k+1)}(z)}{(k+1)!},\quad d=\frac{g_B^{(k+2)}(z)}{(k+2)!}.
+$$
+奇阶差商界给出 $c\le-2$。当 $h>0$ 足够小，每个合法奇异网格满足
+$$
+\left|S-(k+1)h-\frac{d}{2c}\left(1+\sum_{t\in T}(1-q_t)^2\right)h^2\right|\le K_3 h^3,
+$$
+其中 $K_3$ 可对所有合法网格统一选取。沿奇异网格趋近 $z$，若降序排列的 $q_t$ 趋于 $y$，则 $(S-(k+1)h)/h^2$ 趋于 $\frac{d}{2c}(1+\sum_i(1-y_i)^2)$。上部节点仍可取深度一，极限形状仍可有并列或零坐标。若 $d=0$，所有形状的二阶项都为零。 [奇异网格的二阶修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanQuadraticCorrection.singular_grid_quadratic_correction)
+
+写 $A=\sum_{u\in U}(u-z)=(k+1)h-S$ 和 $Q=\sum_{u\in U}(u-z)^2$。在中心化节点上插值 $X^{k+2}$，从它减去 $(X+A)$ 乘首一节点多项式，得到 $k$ 次项系数 $(A^2+Q)/2$。对局部商与其 Taylor 多项式之差应用差商中值定理，得到 $D(T)=cA+d(A^2+Q)/2+O(h^3)$。此处界定的是归一化 $k$ 阶导数的 Taylor 余项，因而常数与节点间距无关。由 $D(T)=0$ 和 $A=O(h^2)$ 得到上式。
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 

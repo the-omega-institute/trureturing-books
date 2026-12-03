@@ -424,25 +424,68 @@ v^*K^{-1}v=|v_1|^2+\sum_{j<J}\frac{|v_{j+1}-r_jv_j|^2}{1-r_j^2}.
 $$
 这由递推 $Y_{j+1}=r_jY_j+\sqrt{1-r_j^2}\,Z_{j+1}$ 的协方差分解得出，其中创新项相互独立且方差为一。在此协方差内积中作 Cauchy–Schwarz，可得 $|\sum_j u_j|^2\le C_h u^*Ku$，最优常数为 $C_h=1+\sum_{j<J}(1-r_j)/(1+r_j)\le 1+T/(2h)$。取 $u_j=m_j e^{it_j\lambda}$，令 $B_h$ 为其余混合频率上 $u^*Ku/N(T)$ 的均值。当 $h\le T$ 时，未受控的能量为 $O(n^2 B_h/(hL))$。若对任一固定 $\eta>0$，在 $h=D^{1+2\epsilon+\eta}$ 处有 $B_h=O(1)$，下偏差事件比例就为 $O(D^{-\epsilon}+D^{-\eta/2})$。真实零点在这个增长尺度上的平均量仍待估计。
 
+### 用三次 Montgomery 读数控制一条素数轴 {#ou-three-clock-montgomery-three-point}
+
+三钟同时命中必然包含所选素数钟 $p$ 的命中。只用这一轴时，Fejér 上方多项式的常数项和 Fourier 系数平方和仍为 $O(D^{-\epsilon})$。令 $v_k=k\log p$。在 $0<v_k\le L$，精确高度 Landau 公式的素数幂主项按 $p^{-k/2}$ 衰减，这段也只有 $O_p(L)$ 个模式可累加误差。合计贡献为 $O(D^{-\epsilon})$。在 $L<v_k\le W_A$，两项能量界沿这一条等差数列求和为 $O_p(T^{-1}+L^{2-A})$。充分大的固定 $A$ 使这段的贡献也为 $O(D^{-\epsilon})$。记剩余正频率指标为 $R_p=\{1\le k\le n:v_k>W_A\}$。
+
+用同一精确截断 $(0,T]$，记 $A_T(u)=\sum_j m_je^{iu t_j}$ 和 $S_T(u)=|A_T(u)|^2/N$，其中 $N=\sum_jm_j$。归一化 Montgomery 二次型为
+
+$$
+G_T(v)=\int_{\mathbb R} e^{-2|u-v|}S_T(u)\,du
+=\frac{1}{N}\sum_{i,j}\frac{4e^{iv(t_i-t_j)}}{4+(t_i-t_j)^2}m_im_j .
+$$
+
+取 $0<w\le1$，则三次读数的组合恰好截取宽度 $2w$ 内的频谱质量。
+
+$$
+C_w(v)=2\cosh(2w)G_T(v)-G_T(v-w)-G_T(v+w)
+=\int_{-w}^w 2\sinh(2(w-|x|))S_T(v+x)\,dx .
+$$
+
+将平移的指数核代入即可核对恒等式。它们在 $|x|\ge w$ 完全抵消，余下的核在 $|x|\le w/2$ 至少是 $2w$。取 Schwartz 函数 $\kappa$，使 $\int\kappa(x)e^{isx}\,dx=1$ 对 $s\in[0,1]$ 成立。由于 $t_j/T\in[0,1]$，$A_T(v)=\int T\kappa(Tx)A_T(v+x)\,dx$。作加权 Cauchy–Schwarz。在 $|x|\le w/2$ 使用正核给出的质量界，在其余处使用 $|A_T|\le N$ 和 Schwartz 衰减。对每个固定整数 $J\ge2$ 得到
+
+$$
+\left|\frac{A_T(v)}{N}\right|^2
+\ll_J \frac{T}{Nw}C_w(v)+(1+Tw)^{1-J}.
+$$
+
+记 $c_w$ 为 $C_w(v_k)$ 在 $R_p$ 上的均值，空集时取零。利用 $N\asymp TL$，求和后对 Fejér 系数作 Cauchy–Schwarz，得到三钟下偏差事件的比例上界
+
+$$
+\mathbb P_T(E_{\rm lower})
+\ll_J D^{-\epsilon}+\sqrt{\frac{D c_w}{Lw}}
+ +\sqrt D\,(1+Tw)^{(1-J)/2}.
+$$
+
+只需在一条素数轴上、一个满足 $T^{-1/2}\le w\le1$ 的宽度上证明 $c_w=o(wL/D)$，就可使实际零点的下偏差比例趋于零。例如取 $w=o(L/D)$，则常数基线 $G_T=1$ 只贡献 $2\cosh(2w)-2=O(w^2)$。此时只需控制三点带符号误差的均值，无须估计三个误差的绝对值。反过来，若下偏差比例沿一列截断有正下界，则每条轴都满足 $c_w\gg wL/D$，对上述宽度一致成立。对于下文的构造谱，低条带只给到 $L$，将剩余轴改为 $v_k>L$ 即得相同的必要界。实际 ζ 零点在剩余轴上的三点均值仍待估计。
+
 ### 同时控制低条带混合矩与固定核的反例 {#ou-three-clock-montgomery-low-mixed-counterexample}
 
 沿用 $L=\log T$、$D=L^{1/(1-2\epsilon)}$ 与 $n=\lceil D^{1+\epsilon}\rceil-1$，其中 $0<\epsilon<1/2$。记 $v_{k,l}=k\log p+l\log q$、$\lambda_0=\log p+\log q$，并令 $R_A$ 为 $1\le|k|,|l|\le n$ 中满足 $|v_{k,l}|>2L-A\log L$ 的指标集。可以构造一个固定的无限正单位质量谱，对所有充分大的实数截断 $T$ 同时满足下列结论。累计计数是黎曼–冯·曼戈尔特主项加 $O(\log(2+t))$。单位区间节点数为 $O(\log(2+t))$。固定 Montgomery 二次型 $G_T(v)=N^{-1}\sum_{i,j}e^{iv(t_i-t_j)}4/(4+(t_i-t_j)^2)$ 在 $|v|\ge L$ 的全部混合模式上一致为 $O(1)$。在 $|v|\le2L$ 的混合模式上，$\sum |\mu_T(k,l)|=O_M(L^{-M})$ 对每个固定 $M$ 成立。剩余能量仍满足 $\sum_{R_A}|\mu_T(k,l)|^2\gg n/(L\log L)\gg D^{2\epsilon}$。这个谱实现低条带混合矩界，实际 ζ 谱还有素数轴主项与其他算术结构。
 
-**带精确低频空档的正密度。** 先处理固定 $T$。取 $K=\lceil3L/\lambda_0\rceil$、$Q=2n$ 与 $J=\lceil C K\log K\rceil$，其中 $C$ 足够大。独立均匀抽 $J$ 个角相位 $\theta_i$，记 $c_m=J^{-1}\sum_i e^{-im\theta_i}$。经验相位律与 $Q$ 次 Fejér 核卷积得到非负多项式 $Z$，其系数为 $f_mc_m$，这里 $f_m=1-|m|/(Q+1)$。令 $P$ 为 $Z$ 的 $0<|m|\le K$ 部分。
+### 带精确低频空档的正密度
+
+先处理固定 $T$。取 $K=\lceil3L/\lambda_0\rceil$、$Q=2n$ 与 $J=\lceil C K\log K\rceil$，其中 $C$ 足够大。独立均匀抽 $J$ 个角相位 $\theta_i$，记 $c_m=J^{-1}\sum_i e^{-im\theta_i}$。经验相位律与 $Q$ 次 Fejér 核卷积得到非负多项式 $Z$，其系数为 $f_mc_m$，这里 $f_m=1-|m|/(Q+1)$。令 $P$ 为 $Z$ 的 $0<|m|\le K$ 部分。
 
 对固定相位，$P$ 是独立零均值实变量的平均，每项绝对值至多 $2K$、方差至多 $2K$。以 Bernstein 概率不等式和并集界，在间隔至多 $1/(2K)$ 弧度的圆周网格上可同时得 $|P|\le1/4$，失败概率为 $o(1)$。再用 $\|P'\|_\infty\le K\|P\|_\infty$ 得 $\|P\|_\infty\le1/2$。Hoeffding 与对 $Q$ 个模式的并集界给出 $\max_{m\ne0}|c_m|\ll\sqrt{\log Q/J}\ll L^{-1/2}$。同时，$|c_m|^2$ 的期望为 $1/J$，方差至多 $J^{-2}$，不同正模式的平方互不相关。将中心化的平方写作 $J^{-2}\sum_{i\ne j}e^{-im(\theta_i-\theta_j)}$ 即可核对。两对指标不同就出现一个仅一次的随机相位。两对指标相同时，两处指数都消失要求同频率、反次序。故 Chebyshev 给出 $\sum_{K<m\le n}|c_m|^2\gg n/J$，失败概率为 $O(1/n)$。可同时选到三个性质。
 
 令 $w=(Z+1-P)/2$。此密度均值为一、处处至少为 $1/4$，低系数 $w_m$ 在 $0<|m|\le K$ 精确为零，其他非零系数模长至多 $O(L^{-1/2})$，并因 $f_m\ge1/2$ 而有 $\sum_{K<m\le n}|w_m|^2\gg n/J$。
 
-**分层抽样与均值界。** 用 $g(t)=\max(0,\log(t/(2\pi)))/(2\pi)$ 作基本密度，将强度取为 $g(t)w(\lambda_0t)$。函数 $w(\lambda_0t)-1$ 的零均值周期原函数一致有界，因为非负 $w$ 在每周期有固定积分。对 $g$ 分部积分所得累计强度与 $\int_0^t g$ 相差 $O(\log(2+t))$。一个单位区间可由有界个数的整周期覆盖，故局部强度也有该界。缩放总强度到下取整的整数后，按质量一分层，各层独立抽一个点。对每组抽样，计数再产生至多常数的误差，且节点几乎必然互异。
+### 分层抽样与均值界
+
+用 $g(t)=\max(0,\log(t/(2\pi)))/(2\pi)$ 作基本密度，将强度取为 $g(t)w(\lambda_0t)$。函数 $w(\lambda_0t)-1$ 的零均值周期原函数一致有界，因为非负 $w$ 在每周期有固定积分。对 $g$ 分部积分所得累计强度与 $\int_0^t g$ 相差 $O(\log(2+t))$。一个单位区间可由有界个数的整周期覆盖，故局部强度也有该界。缩放总强度到下取整的整数后，按质量一分层，各层独立抽一个点。对每组抽样，计数再产生至多常数的误差，且节点几乎必然互异。
 
 令 $H(\omega)=\int_0^T g(t)e^{i\omega t}\,dt$。有 $H(0)\asymp TL$ 与 $|H(\omega)|\ll L\min(T,|\omega|^{-1})$。均值 Fourier 和 $M(u)$ 是 $\sum_m w_m H(u+m\lambda_0)$ 乘以趋于一的强度缩放因子。令 $m_*(u)$ 是离 $-u/\lambda_0$ 最近的整数。其他项合计 $O(L)$，因为常数项至多 $O(L)$，其余项由 $\sqrt L$ 乘 $O(\log Q)$ 的调和和界住。在 $|u|\le2L$，最近项只可能是 $w_0 H(u)$，故对 $u\ne0$ 得 $|M(u)|\ll L(1+|u|^{-1})$。
+
+### 一致固定核界、低混合矩与大对角能量
 
 在最近整数 $m$ 对应的区间 $|u+m\lambda_0|\le\lambda_0/2$，积分权重 $e^{-2|u-v|}\ll_{p,q} e^{-2|v+m\lambda_0|}$，而截断积分 $\int |H(u+m\lambda_0)|^2du\ll TL^2$，在 $1/T$ 处分割即可。归一化均值平方积分由此界为
 $$\frac1N\int e^{-2|u-v|}|M(u)|^2du\ll L/T+Le^{-2|v|}+\sum_{m\in\mathbb Z}e^{-2|v+m\lambda_0|}=O(1)\quad(|v|\ge L).$$
 独立性使抽样平方和的期望至多 $N+|M(u)|^2$。以每行核权重和 $O(L)$ 得到有界差分 $O(L/N)$。对所有混合模式取并集界，得固定核同时有界。Hoeffding 同时给出原 Fourier 和离均值至多 $O(N^{2/3})$。由两个固定对数的线性形式下界，混合网格上 $|v|^{-1}\le L^{O(1)}$，故低模式的归一化绝对值总和小于任意 $L^{-M}$。在 $K<m\le n$ 的对角模式，$M(m\lambda_0)$ 的主项为 $w_{-m}H(0)$ 乘强度缩放因子。归一化后，其余项和抽样误差的向量范数为 $O(\sqrt n(L/N+N^{-1/3}))=o(\sqrt{n/J})$。故这些高于 $3L$ 的模式能量为 $\gg n/J$。
 
-**固定无限谱。** 取周期 $a=2\pi/\lambda_0$，高度段 $I_j=[a2^j,a2^{j+1})$ 和 $L_j=\log(a2^j)$。令 $B=(1+\epsilon)/(1-2\epsilon)>1$、$K_j=\lceil3L_j/\lambda_0\rceil$、$Q_j=\lceil4L_j^B\rceil$、$J_j=\lceil C K_j\log K_j\rceil$。各段共用同一无限均匀相位流的前 $J_j$ 项，同时对 $K_j<m\le\lfloor L_j^B/2\rfloor$ 要求能量下界。低系数界与最大系数界的失败概率可用充分大的常数使其在 $j$ 上可求和。能量下界的失败概率为 $O(L_j^{-B})$，也可求和。由第一 Borel–Cantelli 引理可选定一个相位流，使全部条件从固定 $j_0$ 起恒成立。以 $\rho(t)=g(t)w^{(j)}(\lambda_0t)$ 作固定无限强度，依次按质量一分层。每段由整周期组成，分段减去一后的周期原函数可在每个段界为零，故累计计数与局部密度界适用于整条高度轴。
+### 具有低混合矩界的同一无限谱
+
+取周期 $a=2\pi/\lambda_0$，高度段 $I_j=[a2^j,a2^{j+1})$ 和 $L_j=\log(a2^j)$。令 $B=(1+\epsilon)/(1-2\epsilon)>1$、$K_j=\lceil3L_j/\lambda_0\rceil$、$Q_j=\lceil4L_j^B\rceil$、$J_j=\lceil C K_j\log K_j\rceil$。各段共用同一无限均匀相位流的前 $J_j$ 项，同时对 $K_j<m\le\lfloor L_j^B/2\rfloor$ 要求能量下界。低系数界与最大系数界的失败概率可用充分大的常数使其在 $j$ 上可求和。能量下界的失败概率为 $O(L_j^{-B})$，也可求和。由第一 Borel–Cantelli 引理可选定一个相位流，使全部条件从固定 $j_0$ 起恒成立。以 $\rho(t)=g(t)w^{(j)}(\lambda_0t)$ 作固定无限强度，依次按质量一分层。每段由整周期组成，分段减去一后的周期原函数可在每个段界为零，故累计计数与局部密度界适用于整条高度轴。
 
 先固定选定的相位流，再独立抽样各层节点。在整数截断 $r$，把完整分层的 Fourier 均值依高度段拆成 $M_j$，最后一层至多再贡献一个点。分段积分的 $H_j$ 满足 $|H_j(u)|\ll L_j\min(2^j,|u|^{-1})$。非零最近谐波的系数模平方为 $O(L_j^{-1})$，故加权平方贡献为 $O(2^jL_j\sum_m e^{-2|v+m\lambda_0|})$。常数系数的贡献为 $O(2^jL_j^2 e^{-2|v|})$。加上非最近项可得
 $$\left(\int e^{-2|u-v|}|M_j(u)|^2du\right)^{1/2}\ll L_j+\sqrt{2^j L_j}+2^{j/2}L_j e^{-|v|}.$$

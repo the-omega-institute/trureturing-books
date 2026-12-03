@@ -4,7 +4,7 @@
 
 ## 极点附近的对称探针如何比较 Gram 块？ {#ou-near-pole-sorted-gram-contrast}
 
-**近极点的 Gram 对比量（`MODEL / ARGUED / CERT`）。** 沿用两种符号对应的质量选择条件。两种制备共用实际选定的纵标，各自在每条尾带内选点，并把 $X_0+X_1$ 的下界改为 $\delta^2$。对低点 $j=0,1$ 和每个 $\sigma=\pm1$，取三个探针 $h_j+\sigma(\sqrt{t_j}-m\delta)$，其中 $m=1,2,3$。每种制备各自选取 $|h_j|\le\delta/2$。每块测量核 $K(x,y)=\sum_p w_p/[(x-p)(y-p)]$ 的六个不同矩阵元，其中 $w_{\pm\sqrt{t_i}}=X_i/2$。同一站的两块共用增益 $g_j\in[G,18G]$，其中 $G>0$。每块有各自的常数背景，增益之后每个矩阵元可叠加绝对值至多为 $\varepsilon$ 的任意误差。 [谱窗与带符号选择器](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+**近极点的 Gram 对比量（`MODEL / ARGUED / CERT`）。** 两种制备共用八个选定的正零点纵标，令 $T_i=(\gamma_i/\gamma_0)^2$。固定两个低点 $t_0=1$、$t_1=T_1$。每种制备在六条尾带 $[T_i-1/100,T_i+1/100]$（$i=2,\ldots,7$）中各选一点。每种制备的质量满足 $X_i\ge0$、$\sum_i X_i=1$、$X_0+X_1\ge\delta^2$。一转制备还须满足 $X_0\ge3X_1$，两转制备还须满足 $X_1\ge3X_0$。对低点 $j=0,1$ 和每个 $\sigma=\pm1$，取三个探针 $h_j+\sigma(\sqrt{t_j}-m\delta)$，其中 $m=1,2,3$。每种制备各自选取 $|h_j|\le\delta/2$。每块测量核 $K(x,y)=\sum_p w_p/[(x-p)(y-p)]$ 的六个不同矩阵元，其中 $w_{\pm\sqrt{t_i}}=X_i/2$。同一站的两块共用增益 $g_j\in[G,18G]$，其中 $G>0$。每块有各自的常数背景，增益之后每个矩阵元可叠加绝对值至多为 $\varepsilon$ 的任意误差。[正零点纵标的包围区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 
 取 $c=(1,-2,1)$，在每个带标签的站点将两块实测矩阵的 $c^{\mathsf T}Kc$ 对比量排序。六个矩阵元的系数之和为零，绝对值之和为 $16$。所以若两份无误差报告排序后的最大逐项差为 $D_{\rm read}$，逐矩阵元误差只需 $D_{\rm read}/32$ 就能使报告在中点重合。
 

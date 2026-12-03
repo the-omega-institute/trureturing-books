@@ -50,7 +50,7 @@ $$
 
 取 $W_h(t)=\log2/(2S_h(t)-1)$，代入便有 $W_h(t)=\log(1/t)+C_0+e^{-h/2}\Lambda(e^h)/\cosh h+o(1)$。同时用两个固定窗宽 $h,k$ 读同一只趋零的钟，$W_h-W_k$ 的极限正是两个素数幂系数之差，两窗的活跃比例可分别变化。以 $e^k=6$ 为参考时 $\Lambda(6)=0$。若分别用钟，$t_h/t_k\to c>0$ 会给极限加上 $-\log c$。这里的 $q_1,q_2$ 是总体概率，实验还要分辨非零的 $|q_1-a|$。由 $S_h$ 到 $W_h$ 的局部误差放大因子为 $2\log2/(2S_h-1)^2$，随 $t\downarrow0$ 渐近于 $2\log^2(1/t)/\log2$。[陆道渐近、素数侧数值核对与误差放大](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292490325)
 
-若按素数相位筛选高度，普通与平方费耶尔快门给出相同的时钟主项，普通快门还留下一个与 $\log\log T/\log T$ 成正比的修正。[分倍频程的快门计算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-height-dependent-fejer-shutters)
+若按素数相位筛选高度，普通与平方费耶尔快门给出相同的时钟主项，普通快门还留下一个与 $\log\log T/\log T$ 成正比的修正。在相同的时钟读数下，半周期曝光仍能用标记与相位实部的相关分辨有向输运。在正向的两条圆腰路线、登记的读出轴和给定编辑预算下，计入报告误差后的总体均值差超过 $2.33\times10^{-10}$。 [有向面积、快门与误差界](appendix-g-fixed-clock-shutters.md#ou-half-aperture-signed-zero-tags)
 
 **等时路线的热相位算例（`MODEL / ARGUED`，数值区间 `CERT`）。** 沿用腰球面上角向指针内积为 $47959/48841$ 的等时路线。在同一平分线标架下，两路的四倍角分别偏移 $-t$ 与 $+t$，其中 $t=4\arg((220+21i)/221)$。由 [@thm-ou-ch03-imported-rh]，用正负零点纵坐标的权重 $m_\gamma e^{-\gamma^2/H^2}$ 抽取 $\Gamma_1$，其中 $m_\gamma$ 为解析重数。以概率 $\alpha$ 取 $\Gamma_2=-\Gamma_1$，其余情形从同一分布独立抽取 $\Gamma_2$。在带标签方案中，将 $(\log2+2/H)(\Gamma_2-\Gamma_1)$ 加到四倍角上，再加独立的归一化费耶尔噪声，次数为 $\lfloor\log_2(H)/2\rfloor$。[等时路线与指针夹角](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 

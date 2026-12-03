@@ -218,3 +218,97 @@ $$
 The first two formulas use only the quaternion scalar parts and the prescribed phase schedule. With the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and Landau's explicit formula, for fixed $X=P^m$ one has $\sum_{0<\gamma\le Y}\cos(\gamma\log X)=-Y\log(P)/(2\pi\sqrt{P^m})+o_P(Y)$ for $m=1,3$. The common zero count $N(Y)$ cancels from the two averages, giving the ratio. For clock base $6$ both the base and its cube lack a von Mangoldt term, so both sums divided by the height $Y$ tend to zero.
 
 Over the first 100,000 tabulated positive ordinates the two mean responses for $P=2$ are about $-0.02920885,+0.02922620$, with ratio $-1.00059$. For $P=5$ they are $-0.04290343,+0.01716039$, with ratio $-0.39998$. The ordinate table's error is at most $3\cdot10^{-9}$, changing each cosine by at most $m\log(P)$ times that error. The comparison uses a fixed coherent reference, prime-clock phase schedule, and specified observation weights. [Zero ordinates and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## Chirality of labeled spinors and markers on substitution trees
+
+<a id="mirror-arc-octant-four-quaternion-loop-reconstruction"></a>
+
+**How many paths must be composed to detect handedness when the four loop memories carry spinors?** `MODEL / ARGUED` Choose a tree of the [six-vertex history graph](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-free-four-spinor-loop) and base the four fundamental loops at the same vertex. Assign unit quaternions $q_j=s_j+v_j$, with $v_j\in\mathbb R^3$, to the oriented generators. This additional register multiplies on the right in traversal order and reads the normalized spinor trace $\mathrm{Re}\,q$. Once the tree weights are one, a change of reference at the basepoint conjugates all four quaternions together. Four single-loop readings give $s_j$ and six two-loop readings give $v_j\cdot v_k=s_js_k-\mathrm{Re}(q_jq_k)$. The diagonal entries are $1-s_j^2$. This Gram matrix determines the four vectors up to a common orthogonal transformation.
+
+At rank at most two, a reflection on the orthogonal complement of the image span can turn an orientation-reversing isometry into a proper rotation with the same action on the four vectors. At rank three choose $i,j,k$ with nonsingular Gram minor and read one ordered triple. Its trace determines the sign of the volume by
+$$
+\mathrm{Re}(q_iq_jq_k)=s_is_js_k-s_i v_j\cdot v_k-s_jv_i\cdot v_k-s_kv_i\cdot v_j-\det(v_i,v_j,v_k).
+$$
+Conjugation by unit quaternions realizes every proper three-dimensional rotation. At most eleven trace readings thus determine the labeled transports up to common conjugation. The Hurwitz unit assignments $(i,j,k,1)$ and $(i,j,-k,1)$ agree in every single- and two-loop real trace, yet the ordered product of the first three is $-1$ in one and $+1$ in the other. A real output port can read this spinor sign after composition. The native endpoint action retains its original definition.
+
+<a id="mirror-arc-octant-width-and-spectre-period"></a>
+
+**What is the least period of the §30.9 Spectre counter, and when does the Chair44 counter stay at zero?** `MODEL / ARGUED` Use the [signed leaf-count step assignment](#mirror-arc-octant-spectre-chair-signed-leaf-count) starting with one $S$. Put $A=\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)$ and $e=(1,0)^t$. At generation $r$ a $b$-bit unsigned counter stores the residue $m_r=a_r\bmod2^b$ of the integer step count $a_r=(1,2)A^re$. Giving every Chair44 leaf one step yields $8^r\bmod2^b$ in the same width, which stays zero from generation $\lceil b/3\rceil$ onward. The Spectre reading is periodic from generation zero, with least period
+$$
+p_b=\begin{cases}1,&b=1,\\4,&2\le b\le4,\\2^{b-2},&b\ge5.\end{cases}
+$$
+
+Since $A^2=8A-I$, we have $A^4-I=16A(4A-I)$, with quotient congruent to the invertible matrix $A$ modulo two. Repeated squaring gives $A^{4\cdot2^k}=I+2^{4+k}U_k$ with $U_k\equiv A\bmod2$. Indeed squaring $I+2^sU$, subtracting $I$, and dividing by $2^{s+1}$ gives $U+2^{s-1}U^2$. The scalar $(1,2)U_ke$ is odd, so the exact power of two persists in the recorded sequence. Modulo two, $m_r\equiv1$. Modulo four, the integer $a_2=71$ is stored as $m_2=3$, different from $m_0=1$. This mismatch survives modulo eight and sixteen. Each candidate period is a power of two, and the least period divides it. A mismatch between the initial value and the value at half the candidate period rules out every proper divisor. At larger widths this mismatch follows from the exact powers above. A six-bit Spectre counter thus repeats its full sequence every sixteen generations, while the Chair44 reading stays zero from generation two. The observable here is the prescribed leaf counter. A single increment of a six-bit register sends $63$ to $0$. At generation boundaries the Spectre output goes from $63$ at generation fifteen to $1$ at sixteen. Chair44 starts $1,8,0$ and stays zero. The two readings agree only at generation zero. Spatial translational periods require the geometric placements.
+
+## Substitution histories and quinary memory
+
+<a id="mirror-arc-octant-spectre-two-readout-prime-order"></a>
+
+**When do consecutive single-port readings recover both leaf counts of §30.9?** `MODEL / ARGUED` For the [leaf-step reading](#mirror-arc-octant-spectre-chair-signed-leaf-count) write $A=\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)$, $v_0=e=(1,0)^t$, $v_r=A^re$, $w=(1,2)$ and $m_r=wv_r$. The entries of $v_r$ count single Spectres and double-tile Mystic compounds, respectively. The model supplies $(m_r,m_{r+1})$ modulo the chosen modulus. These consecutive residues give $Ov_r$ for $O=\left(\begin{smallmatrix}1&2\\9&8\end{smallmatrix}\right)$. Its determinant is $-10$, so two generations recover the entire state modulo any integer coprime to ten. Also $e,Ae$ form an integral basis of determinant one, so $A^te=e$ already implies $A^t=I$. For these moduli the scalar sequence starting at one $S$ has least period equal to the order of $A$.
+
+For a prime $p\nmid30$, the two distinct eigenvalues of $A$ are $\alpha=4+\sqrt{15}$ and its inverse. If $15$ is a square in $\mathbb F_p$, the period is the order of $\alpha$ in $\mathbb F_p^\times$, dividing $p-1$. Otherwise Frobenius negates $\sqrt{15}$ and sends $\alpha$ to its inverse. Diagonalizing over the splitting field gives the least period of the modular inventory and of its scalar record as the order of $\alpha$ in either case. In the inert case it belongs to the norm-one subgroup of the quadratic extension, so this period divides $p+1$. Modulo seven the roots are three and five, both of order six. Modulo thirteen the characteristic polynomial is irreducible and $A^3=\left(\begin{smallmatrix}4&1\\11&3\end{smallmatrix}\right)$ and $A^4=\left(\begin{smallmatrix}3&12\\2&4\end{smallmatrix}\right)\bmod13$. Their product is $I$ and $A\ne I\bmod13$, giving period seven. The exceptional observer at five has $wA=-w$ and scalar period two, while $A=-I+N$ with $N^2=0$ and $Ne\ne0$ gives the full state period ten. The residue characteristic thus controls the substitution memory available to this observer.
+
+<a id="mirror-arc-octant-spectre-five-memory-defect"></a>
+
+**Does increasing the base-five precision restore the missing layer of substitution memory?** `MODEL / ARGUED` In the [two-generation leaf observer](#mirror-arc-octant-spectre-two-readout-prime-order), take modulus $5^b$ with $b\ge1$. The full state $A^re$ has least period $2\cdot5^b$, while its scalar output sequence $wA^re$ has least period $2\cdot5^{b-1}$. Over one full state orbit, exactly five states therefore give any chosen infinite forward scalar record arising on the orbit.
+
+Direct powering gives the following certificate modulo $125$.
+$$
+A^{10}\equiv\begin{pmatrix}71&15\\65&56\end{pmatrix},\qquad
+w(A^{10}-I)\equiv(75,0)\pmod {125}.
+$$
+Put $D_k=A^{10\cdot5^k}-I$. The minimum five-adic valuation in the initial column $D_0e$ is one, while that in the row $wD_0$ is two, with a nonzero first component modulo five after division by twenty-five. All entries of $D_0$ are divisible by five. The binomial expansion gives $D_{k+1}=5D_kV_k$, where $V_k\equiv I\bmod5$ and $V_k$ commutes with $D_k$. Thus the minimum valuation of $D_ke$ is $1+k$, the valuation of $wD_ke$ is $2+k$, and the entire row $wD_k$ is divisible by $5^{2+k}$. At modulus five the full period is ten and the scalar period is two. Since $w(A^2-I)e=70$, two steps fail at modulus twenty-five. At each subsequent lift, multiplying the claimed period by five gives return at all generations, while the exact valuations exclude the preceding period. At modulus twenty-five the full state returns after fifty generations and the single-port record after ten.
+
+<a id="mirror-arc-octant-one-missing-quinary-digit"></a>
+
+**Which extra digit must survive the frame reset to recover the five states with identical readings?** `MODEL / ARGUED` In the [base-five observation window](#mirror-arc-octant-spectre-five-memory-defect), let $q=5^b$ and write the state as $(s,c)$, where $c$ counts Mystic compounds. Consecutive readings $u=s+2c,\ v=9s+8c\bmod q$ satisfy $9u-v=10c\bmod q$. Their common kernel consists exactly of
+$$
+(\Delta s,\Delta c)=(-2,1)\,k5^{b-1}\pmod q,\qquad 0\le k<5 .
+$$
+Since $A^2=8A-I$, the first two scalar readings determine every subsequent reading by recurrence. No extension of the single-port record distinguishes these five kernel differences.
+
+Choose the standard representative $0\le c<q$. For $b\ge2$, multiplying $(9u-v)/5$ by the inverse of two modulo $5^{b-1}$ gives the lower $b-1$ digits of $c$. Changing integer representatives of $u,v$ only shifts the quotient by a multiple of $5^{b-1}$. Retaining the most significant digit $\lfloor c/5^{b-1}\rfloor$ across the reset then recovers $c$ and $s=u-2c\bmod q$. For $b=1$ the extra digit is $c$ itself. The orbit periods above give five actual preimages on the specified orbit for each infinite scalar record. An additional tag therefore needs at least five values. One base-five digit attains the bound, or three bits in a fixed-width binary tag.
+
+<a id="mirror-arc-octant-spectre-pell-zero-clock"></a>
+
+**Can the Spectre unfolding supply a single clock calibrated at the classical zeta zeros for all four chords?** `MODEL / ARGUED` Use the expanding eigenvalue $\alpha=4+\sqrt{15}$ of the Spectre substitution matrix. Its other real embedding is $4-\sqrt{15}=\alpha^{-1}$, with norm product one. The substitution comes from the archived §30.9.2 of *Quantum Geometry*. [Original substitution rule](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#L94)
+
+ Prescribe the four integer rates $h=(1,4,7,10)$. At each positive zero ordinate $\gamma$, apply the known factors $\alpha^{ih_\ell\gamma}$ and record the [total four-step trace](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-rh-phase-recovery) $t(\gamma)$. Each unknown chord phase $z_\ell$ obeys the stronger height-normalized residual identity
+$$
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}
+\left(\tfrac14 t(\gamma)\alpha^{-ih_\ell\gamma}-z_\ell\right)=0 .
+$$
+The integer frequencies of the nine oriented squares are $1,4,7,10,3,3,6,6,0$, and reversing a square negates its frequency. Multiplying by the conjugate reference at chord $\ell$ makes only its forward term constant. Each remaining base is $\alpha^k$ for a nonzero integer $k$. If this power were rational, its two real embeddings would give $\alpha^k=\alpha^{-k}$, contradicting $\alpha>1$. Every nonconstant frequency base and its reciprocal are therefore irrational, with no prime-power term. Under the book's frozen RH, Landau's formula at each fixed real frequency makes its ordinate sum $o(Y)$. Replacing $Y$ by $N(Y)$ in the residual and restoring the signal recovers the four labeled complex phases from one real trace record driven by a single hierarchical clock.
+
+## Reversed frames and ordered spinor paths
+
+<a id="mirror-arc-octant-reversal-frame-classification"></a>
+
+**For how many exchanges of two gate operations can the difference be explained by a change of viewing angle?** `MODEL / ARGUED` Use the [ten native two-step histories](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ten-replacements-read-backwards) and calibrate both sign triples by one proper three-dimensional rotation. Let $S_i$ keep coordinate $i$ and negate the other two. For each target $(a,b)$ one reversed order retains the original gate. The other nine give $(S_i a,S_j b)$. Across the $640$ ordered histories the counts are as follows.
+
+* In $64$ cases the operators agree in the original frame.
+* In $192$ cases the endpoint operator changes and a single $S_i$ exchanges the labels in both directions. These are the three choices $i=j$ per target.
+* In $192$ cases a proper frame aligns the original labels to the new ones in one direction. The aligning rotation has order three, so applying it a second time does not complete a two-way exchange.
+* The remaining $192$ change the inner product of the two sign triples and admit no common orthogonal frame alignment.
+
+For $i\ne j$, a two-way exchange would require a half-turn axis parallel to the two nonzero sums $a+S_i a$ and $b+S_j b$, which lie on the different axes $i,j$. For one-way alignment the Gram condition reduces to $a_ib_i+a_jb_j=0$. It implies that $a,b$ are nonparallel. Replace $b,S_jb$ by their negatives together if necessary so that the four points have the same sign product and lie in one regular tetrahedron. Its twelve proper symmetries act freely and transitively on the twelve directed edges. A unique aligning rotation therefore exists. It is neither the identity nor of order two, so it has order three. Sixteen targets have $a=\pm b$ and admit no one-way alignment for different axes. Each of the other forty-eight gives four ordered unequal-axis choices satisfying the Gram condition. With independent left and right frames, $S_i,S_j$ align all nine targets. Using the same spatial frame on both sides is thus a testable observer constraint.
+
+<a id="mirror-arc-octant-spinor-lift-of-frame-exchange"></a>
+
+**When can a single change of reference exchange two labeled loops throughout every concatenation?** `MODEL / ARGUED` In the [spinor memory model](#mirror-arc-octant-four-quaternion-loop-reconstruction), give the loops noncommuting unit quaternions $U=s+\mathbf u$ and $V=t+\mathbf v$. A simultaneous exchange requires $J U J^{-1}=V$ and $J V J^{-1}=U$. Conjugation preserves the real part, so $s=t$ is necessary. Conversely, when $s=t$, the imaginary parts have equal length and are nonparallel. The unique proper rotation interchanging them is the half-turn about $\mathbf u+\mathbf v$. It fixes their sum, reverses their difference, and reverses their cross product, which determines the rotation on a basis. The two unit quaternion lifts are
+$$
+J=\pm\frac{\mathbf u+\mathbf v}{\|\mathbf u+\mathbf v\|},\qquad J^2=-1 .
+$$
+This change of reference interchanges the two labels in any word. Two exchanges restore the reference frame. A reference arm carrying the same chosen lift twice retains the central minus sign and returns to $+1$ after four exchanges.
+
+For rational $U,V$, conjugation by the unnormalized pure quaternion $\mathbf u+\mathbf v$ already defines a rational orthogonal matrix. Its unit lift is rational exactly when $\|\mathbf u+\mathbf v\|^2$ is a rational square, as follows by dividing any nonzero coordinate by its normalized value. For $U=i,V=j$ the squared norm is two. The matrix is rational and both unit lifts contain $\sqrt2$. For $U=(1+i+j+k)/2$ and $V=(1+i-j-k)/2$, the squared norm is one and $J=i$ is a Hurwitz unit lift. Both assignments belong to the additional spinor memory used here. The shared calculation with §30.8.3 of *Quantum Geometry* is the fixed-axis sign after two and four same-sense half-turns, $-1$ and $+1$ respectively. [Fixed-axis closure](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md?plain=1#L179)
+
+<a id="mirror-arc-octant-ordered-spinor-path-readout"></a>
+
+**Can an observer tell that two loops were interchanged by recording both the forward and reversed paths?** `MODEL / ARGUED` Take two loops with a common basepoint in the [quaternion history register](#mirror-arc-octant-four-quaternion-loop-reconstruction). Assign each loop a fixed duration and multiply its transport on the right in traversal order. Write the transports as $U=u_0+\mathbf u$ and $V=v_0+\mathbf v$. Both orders have the same starting point, endpoint, and scheduled duration. Their real traces satisfy $\mathrm{Re}(UV)=\mathrm{Re}(VU)$. Traversing a path in reverse inverts its transport and also preserves the real part. Introduce a phase-locked unit reference arm $W=w_0+\mathbf w$ with bright intensity $I_W(Q)=\|W+Q\|^2/4$. Then
+$$
+I_W(UV)-I_W(VU)=\mathbf w\cdot(\mathbf u\times\mathbf v).
+$$
+Indeed $UV-VU=2\mathbf u\times\mathbf v$ and $I_W(Q)=(1+\mathrm{Re}(\bar W Q))/2$. The largest absolute difference over all unit references is $\|\mathbf u\times\mathbf v\|$. With $U=i,V=j,W=k$, the two readings are exactly one and zero.
+
+A fixed collection of references detects every noncommuting pair of unit quaternions precisely when its imaginary parts span three-space, requiring at least three references. For a proper span choose orthogonal pure imaginary units whose cross product is normal to that span. Every reference in it misses the exchange. Conversely, the three references $i,j,k$ return the three coordinates of the cross product as intensity differences. This specifies the observable directions for this measurement, with elapsed time supplied by the chosen schedule.

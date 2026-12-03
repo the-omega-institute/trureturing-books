@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "950e9e8b5ba2773e375b9afedd83f80ff2d51e2c",
-  "pinned_at": "2026-12-03T12:47:11Z",
+  "commit": "0697ffb173c49c6913e4ef737ae8d36384513c15",
+  "pinned_at": "2026-12-03T14:06:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1596,6 +1596,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered",
+      "kind": "theorem",
+      "statement_id": "sha256:c38a990828e2bdcf35ded3c92e07d42abcd3a1a376fa12dabe8513dc80c9a173",
+      "line": 146,
+      "signature": "theorem three_anchored_optima_strictly_ordered {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ 1) {z w : ℝ × ℝ} (hz : 0 < z.1 ∧ z.1 < z.2 ∧ z.2 ≤ 1) (hw : 0 < w.1 ∧ w.1 < w.2 ∧ w.2 ≤ 1) : let costS (p : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.eventually_lower_of_bounded_polynomial",
@@ -1665,7 +1678,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:263c3c7d71ce57ce82a1e3ed749503ec564f2ab8763a32af244c3299fd0d1e01",
+      "statement_id": "sha256:e18a2711c03149f527a1ba648a8889b2e530a73cbb826ff651f6a3123ce5cc34",
       "line": 154,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -1918,6 +1931,19 @@
       "statement_id": "sha256:20713f5359cf1b5512382096489973eb62324a0a3f84b9a32aee68c1c629bb43",
       "line": 179,
       "signature": "theorem prescribed_upper_block (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (heven : Even (B.card + k)) : let D (x : ℝ) (j : ℕ) (T : Finset ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanQuadraticCorrection.singular_grid_quadratic_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanQuadraticCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanQuadraticCorrection.singular_grid_quadratic_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:06bae35a6ea6c09d4ac7a5bfb8e0f9905265600bfddae6c134b972358b27bcae",
+      "line": 415,
+      "signature": "theorem singular_grid_quadratic_correction (B : Finset ℝ) {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (he : Even (B.card + k)) : let data",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -7065,6 +7091,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing": {
+      "module": "D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion",
+      "name": "D5.S3.Estimation.DecisionRisk.FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing",
+      "kind": "theorem",
+      "statement_id": "sha256:b2bddca32ff35195da078f8480867df3ae972bfa6ff490c3f9f9f28a9c1f9b04",
+      "line": 179,
+      "signature": "theorem finite_bayes_risk_dominance_iff_postprocessing {State SourceObservation TargetObservation : Type u} [Fintype State] [Nonempty State] [Fintype SourceObservation] [Fintype TargetObservation] (source : State -> SourceObservation -> Real) (target : State -> TargetObservation -> Real) (sourceStochastic : IsRowStochastic source) (targetStochastic : IsRowStochastic target) : (∃ simulator : FiniteMarkovKernel SourceObservation TargetObservation, target = fun state => channelOutput simulator.1 (source state)) ↔ ∀ (Action : Type u) [Fintype Action] (prior : State -> Real) (loss : State -> Action"
     },
     "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.noisy_octave_decoder": {
       "module": "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments",
@@ -32668,6 +32702,14 @@
       "statement_id": "sha256:2e25be5f3d4f281c5e40346298a47aaaf2b592df231e08153ad153676d8f2213",
       "line": 777,
       "signature": "theorem mem_criticalStrip_of_isNontrivialZetaZero {s : ℂ} (hs : IsNontrivialZetaZero s) : 0 < s.re ∧ s.re < 1"
+    },
+    "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis": {
+      "module": "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral",
+      "name": "ConjectureMachines.Semantics.Riemann.VonMangoldtCount.sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis",
+      "kind": "theorem",
+      "statement_id": "sha256:a81f0bea500b89e5a5d18826303bbb1db25d5748f35236aa5baef7a76981ee74",
+      "line": 683,
+      "signature": "theorem sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis (hRH : RiemannHypothesis) {y : ℝ} (hy : 8 ≤ |y|) : ((∑ ρ ∈ nontrivialZetaZerosInFourWindow y, analyticOrderNatAt riemannZeta ρ : ℕ) : ℝ) ≤ (256 / 41) * Real.log (|y| + 4)"
     },
     "D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.cusp_remainder_bound": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp",
