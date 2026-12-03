@@ -931,6 +931,18 @@ $$
 
 若观察者知道奇高度 $h$，各可能绝对差为奇数除以 $h^2$，不同值间隔至少 $2/h^2$。误差绝对值严格小于 $1/h^2$ 即可按最近值解码。以 $h=3$ 为例，$N=-9$ 与 $N=11$ 都可实现，在误差半径 $1/9$ 时存在兼容两者的中点读数。若完全放开高度，则正负两种读数的绝对值都在 $(0,3)$ 中稠密。因为有理球极参数在单位旋子球面上稠密，而连续函数 $q\mapsto\ell\cdot R_q\ell$ 的值域为 $[-3,3]$。所以精确有理表现恢复的顺序，在分母无界时没有统一的正误差容限。
 
+<a id="mirror-arc-zero-density-sharp-rational-heights"></a>
+
+**按分母高度取样，达到最优局部速差的制备高度有多常见？** `ARGUED` 从所有不超过 $X$ 的正奇数中等权取 $H$。称 $H$ 可取等，若有最小分母恰为 $H$ 的有理单位旋子给出 $|F|=1/H^2$。用[惰性素数障碍](#mirror-arc-rational-height-prime-obstruction)可证明：可取等高度有无穷多个，但在全部奇数中自然密度为零。
+
+对每个素数 $p\equiv11\pmod{12}$ 都有 $p\equiv2\pmod3$，而二次互反律给出 $(3/p)=1$。故 $3H^2-1$ 模 $p$ 有两个非零单根，每个根的 $p$ 个模 $p^2$ 提升中恰有一个仍为根。取等要求 $H^2F=-1$，因此 $H$ 必须避开模 $p^2$ 下使 $v_p(3H^2-1)=1$ 的 $2(p-1)$ 个剩余类。对任一有限的这类素数集 $P$，中国剩余定理给出所有初筛条件同时满足的奇数相对密度
+
+$$
+\prod_{p\in P}\left(1-\frac{2(p-1)}{p^2}\right).
+$$
+
+可取等高度的上密度至多是这项乘积。固定模数 $12$ 的等差数列 Mertens 公式给出 $\sum_{p\le y,\ p\equiv11\bmod12}1/p=\tfrac14\log\log y+O(1)$，见 [Languasco 与 Zaccagnini 的公式](https://arxiv.org/abs/0906.2132)。因此令 $P$ 逐渐包含该剩余类的全部素数时，乘积趋于零。此处先对固定有限 $P$ 令 $X\to\infty$。前述 Pell 序列给出的每个高度仍精确取等，密度描述的是按高度等权取样的结果。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

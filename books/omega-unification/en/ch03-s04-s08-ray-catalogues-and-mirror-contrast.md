@@ -931,6 +931,18 @@ Every preparation has an odd-height representative giving the same vector. At su
 
 If the observer knows the odd height $h$, possible magnitudes are odd integers divided by $h^2$. Distinct values are separated by at least $2/h^2$, so absolute error strictly below $1/h^2$ permits nearest-value decoding. At $h=3$ both $N=-9$ and $N=11$ occur. An error radius of $1/9$ admits their common midpoint. If heights are unrestricted, the magnitudes of positive and negative readings are both dense in $(0,3)$. Indeed rational stereographic parameters give a dense set of unit spinors, and the continuous function $q\mapsto\ell\cdot R_q\ell$ ranges over $[-3,3]$. The ordering recovered from exact rational data therefore has no uniform positive error tolerance over unbounded heights.
 
+<a id="mirror-arc-zero-density-sharp-rational-heights"></a>
+
+**How often does the optimal local speed gap occur if preparation heights are sampled uniformly?** `ARGUED` Sample $H$ uniformly from the positive odd integers up to $X$. Call a height sharp if a rational unit spinor of least denominator $H$ gives $|F|=1/H^2$. The [inert-prime obstruction](#mirror-arc-rational-height-prime-obstruction) shows that the sharp heights form an infinite set of relative natural density zero among odd integers.
+
+Every prime $p\equiv11\pmod{12}$ is $2\bmod3$, while quadratic reciprocity gives $(3/p)=1$. Thus $3H^2-1$ has two nonzero simple roots modulo $p$, and precisely one of the $p$ lifts of each root still vanishes modulo $p^2$. Sharpness requires $H^2F=-1$, so $H$ must avoid the $2(p-1)$ residue classes modulo $p^2$ on which $v_p(3H^2-1)=1$. For any finite set $P$ of such primes, the Chinese remainder theorem gives the relative density of odd integers passing all these tests as
+
+$$
+\prod_{p\in P}\left(1-\frac{2(p-1)}{p^2}\right).
+$$
+
+This bounds the upper density of sharp heights. The fixed-modulus Mertens formula for modulus twelve gives $\sum_{p\le y,\ p\equiv11\bmod12}1/p=\tfrac14\log\log y+O(1)$, as in [Languasco and Zaccagnini](https://arxiv.org/abs/0906.2132). The product therefore tends to zero as $P$ exhausts the primes in this class. Here $X$ first tends to infinity for fixed finite $P$. Each height in the explicit Pell sequence still attains the floor exactly. The density describes uniform sampling over heights.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
