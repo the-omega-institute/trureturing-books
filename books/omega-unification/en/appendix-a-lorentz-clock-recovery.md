@@ -2,6 +2,85 @@
 
 This page starts from the [direct and orthogonal broken paths in a meridian section](appendix-a-meridian-clock-tomography.md#ou-forward-clock-direct-broken-local) and develops Lorentzian recovery from finite clock comparisons.
 
+## Which same-endpoint paths have equal time across a family of metrics? {#ou-forward-clock-lorentz-path-equivalence}
+
+In the constant metric $g=\begin{pmatrix}1&3\\3&4\end{pmatrix}$, the two axial routes from $(0,0)$ to $(1,1)$ encounter the local clock rates $1$ and $2$ in opposite orders, each for one coordinate unit. Both accumulate proper time $3$. The straight route has proper time $\sqrt{11}$. The two axial orders agree for every constant metric of the same type. Measure right angles in the Euclidean coordinate plane. Split the horizontal leg of the horizontal-then-vertical route in half and move the second half after the vertical leg. The number of right turns changes from one to two. Each route still spends one coordinate unit on each axis and accumulates the same proper time.
+
+`MODEL / ARGUED` Take two same-endpoint paths in an open chart of dimension $n\ge2$, nondecreasing in every coordinate, and parameterize them by $\tau=\sum_i s_i$. At zero width both paths are constant. At positive width the parameterized paths are Lipschitz, with normalized velocity $a_i=ds_i/d\tau$ almost everywhere in the simplex $\Delta=\{a_i\ge0,\ \sum_i a_i=1\}$. Push $d\tau$ forward by $a$ to obtain the finite measure $\mu$ giving the $\tau$ duration spent in each set of velocities. The paths have equal proper time for every constant Lorentzian metric in any nonempty, full-dimensional open coefficient patch if and only if their velocity measures agree. All coordinate axes are future timelike.
+
+For a given metric, proper time integrates $F_{A,D}(a)=\sqrt{(A\cdot a)^2+2\sum_{i<j}D_{ij}a_ia_j}$ against $\mu$, where $A_i=\sqrt{g_{ii}}>0$ and $D_{ij}=g_{ij}-A_iA_j>0$. Equal measures therefore give equal integrals. Conversely, let $\sigma$ be the difference of the measures. Throughout the positive coefficient region, the radicand is locally uniformly bounded away from zero for $a\in\Delta$. Integrating the square-root series term by term gives a real analytic $\int F_{A,D}\,d\sigma$. Vanishing on the open patch implies vanishing throughout the connected positive coefficient region. With $A>0$ fixed, the expression extends analytically to a neighborhood of $D=0$. Differentiating in $D_{ij}$ at zero gives
+$$
+\int_\Delta \frac{a_i a_j}{A\cdot a}\,d\sigma(a)=0.
+$$
+Set $A=\mathbf 1-b$ and differentiate in $b$ at zero to make every polynomial moment of $a_i a_j\,d\sigma$ vanish. Polynomials are uniformly dense in the continuous functions on the compact simplex, so each weighted measure is zero. Since $\sum_{i<j}a_i a_j$ vanishes only at the vertices, $\sigma$ is supported at those vertices. The common endpoint displacements give $\int a_i\,d\sigma=0$, which is exactly the mass at vertex $e_i$. Hence $\sigma=0$.
+
+When the paths use a known list of $m$ distinct velocities, let $B$ have these velocities as columns and let $w$ be the vector of their accumulated durations. The endpoint displacement gives $Bw=\Delta s$. Suppose the coordinate box between the endpoints fits in the chart and the equation has a strictly positive solution. Exact recovery of the velocity measure takes $k=m-\operatorname{rank}B$ clock readings. Each reading uses a constant metric from the open patch and gives the proper time or its difference from a known reference path. Its linear part in $w$ is $w\mapsto\sum_j w_j F_{A,D}(a^{(j)})$. The restrictions of these linear functionals to $\ker B$ span its dual. Otherwise a small perturbation along a nonzero direction in their common kernel would give distinct velocity measures that agree under every metric in the patch. A basis of $k$ readings recovers $w$. On a fixed basis of $\ker B$, the measurement determinant is analytic and nonzero somewhere in every connected open patch, so almost every $k$-tuple of metrics there works.
+
+With fewer than $k$ readings, fix the functionals used at a strictly positive duration vector. A small perturbation in their common kernel preserves the endpoint and all readings, replaying the choices of a deterministic adaptive rule. For a jointly measurable randomized rule, start with a density on the positive duration region and fix the seed. Conditioning on each scalar reading reduces the dimension of the affine slice by at most one and preserves a density on almost every resulting slice. The final distribution still has positive dimension and gives zero probability to an exact guess. Averaging over seeds gives zero exact success for almost every positive duration vector. If at least two endpoint displacements are positive and the velocity list is unrestricted, arbitrarily many symmetric velocities can lie on a line segment around the mean velocity in the simplex. Equal durations give the prescribed displacement and the column rank stays two. There is therefore no uniform finite exact recovery budget for general velocity measures.
+
+For paths of positive width, equality for all small smooth conformal perturbations of one constant metric $g_0$ holds precisely when the two paths coincide as functions of $\tau$. Use $g_\epsilon=(1+\epsilon f)^2g_0$, where $f$ is any smooth function of compact support in the open chart containing the paths and $\epsilon$ is sufficiently small. The coefficient of $\epsilon$ in proper time is $\int f(\gamma(\tau))F_0(a(\tau))\,d\tau$. Equality for all $f$ gives equal weighted position measures. The rate $F_0$ has a uniform positive lower bound on the normalized simplex, so the support of each measure is the path image. The coordinate sum $\tau$ identifies a unique point on the image at each time. Equal supports therefore give equal parameterized paths.
+
+In a constant metric, permuting a list of velocity segments while keeping each segment's duration preserves the integral. When paths with one and two orthogonal turns are coordinatewise nondecreasing in the same chart, their velocity measures determine whether equal time persists under every small constant perturbation.
+
+### Can reflected waypoints share both the round readouts and every local proper time? {#ou-lorentz-omega-reflected-waypoints}
+
+Run two shortest signed arcs from $p$ through a unit quaternion $q$ to $r$ on the round $S^3$. Both leg angles are positive and acute, and the distance $d$ between the signed endpoints lies in $(0,\pi)$. `ARGUED` The raw Ω clock and round frame identify an intermediate point up to reflection across the hyperplane perpendicular to $r-p$. For either representative, parameterize the route at the same constant spatial speed $0<v<1$ in the static metric $g_0=-dt^2+g_{\rm round}$. Two ways through this reflection class have equal proper time for every small conformal change $(1+\epsilon f(x))^2g_0$ with smooth spatial $f$ exactly when their waypoints coincide or both lie on the direct shortest arc.
+
+Set $H(x,y)=(1+\bar yx)/2$. Its squared norm is the Ω edge reading $(1+x\cdot y)/2$. In left-trivialized tangent coordinates the round connection along $x\exp(tZ)$ gives $\dot X+[Z,X]/2=0$, with $\bar xy=\exp Z$ and $\|Z\|<\pi$. The edge frame is conjugation by $\exp(-Z/2)$, the unit part of $H(x,y)$. Hence the additive negative-log Ω clock and round frame determine the ordered product $H(q,r)H(p,q)$ up to sign. Here its real part is positive, because it equals $(1+p\cdot r+p\cdot q+q\cdot r)/4$.
+
+The part of the product that varies with $q$ is $(\bar r q+\bar q p)/4$. Translate on the left so that $p=1$. A vector $X$ in its kernel satisfies $\bar rX+\bar X=0$, so $X=-r\bar X=rX\bar r$. It commutes with $r$ and lies in the real plane spanned by $1$ and $r$. In that plane the kernel is the real line through $r-1$. The unit sphere therefore gives the two reflected possibilities $q_\pm=w\pm th$, where $h=(r-p)/\|r-p\|$, $w\perp h$, and $t\ge0$. Reflection swaps the endpoint overlaps, so the round arclength and the unperturbed proper time agree.
+
+If the reflected waypoints are distinct and $w$ has a transverse component outside the endpoint plane, $\operatorname{span}(w,h)$ contains neither endpoint. Thus $q_+$ lies in neither arc plane of the route through $q_-$. If $w$ lies in the endpoint plane, the distinct waypoints are mirror images on one great circle. Either both lie between the endpoints and give the same constant-speed path, or their routes extend beyond opposite endpoints. Whenever the spatial routes are distinct in these cases, a nonnegative smooth $f$ can be positive near a point of one route and vanish on the other. The perturbation multiplies the proper-time element along each prescribed route by $1+\epsilon f$, so this choice separates the times.
+
+For a rational example take $p=1$, $r=i$, and intermediate points $(2+i+2j)/3$ and $(1+2i+2j)/3$. Their leg overlaps occur in opposite orders, $2/3,1/3$ and $1/3,2/3$. The common product is $1/2-i/2-j/6-k/6$ with squared norm $5/9$. The first intermediate point lies in neither arc plane of the second route. This pair thus shares the two round readouts and the proper time of $g_0$, while a spatial conformal clock can distinguish the paths.
+
+## How accurately do finite noisy clock readings recover the velocity distribution? {#ou-forward-clock-lorentz-velocity-stability}
+
+`MODEL / ARGUED` A forward path has unit $\tau$ width and velocity distribution $\mu$ on the normalized $n$-axis simplex, with mean at its barycenter. The coordinate box between the endpoints lies in the open chart. Each query reads proper time in an allowed constant Lorentzian metric, or subtracts the known time of a same-endpoint reference path, with absolute error at most $\eta$. Put $p=n-1$ and use the Euclidean simplex distance in the Wasserstein distance $W_1$. For every fixed compact family of metrics and at most $T$ comparisons, the worst-case expected error is bounded below by a positive constant times
+$$
+\max\left\{(T+1)^{-1/p},\ \frac{1}{\log(1/\eta)}\right\}.
+$$
+The constant is independent of $T$ and $\eta$. The second term applies at small positive $\eta$ and is zero for exact readings. The lower bound allows any jointly measurable randomized adaptive choice of metrics. For one fixed compact family, comparisons chosen in advance attain this order.
+
+### Lower bounds for the number and accuracy of readings
+
+Near the barycenter of the simplex, take a regular grid symmetric about the barycenter, with $M\ge2(T+1)$ points and $M$ comparable to $T+1$. Separate the points by at least $4r$, where $r$ is comparable to $M^{-1/p}$. At each grid point place a triple spaced by $r$ in a fixed tangent direction. Assign each point mass $1/(3M)$, then add $\delta X_j(1,-2,1)$ on triple $j$, with $\delta=1/(6M)$ and $|X_j|\le1$. Both mass and first moments on each triple are preserved, so all these velocity measures are realized by piecewise linear paths with the same endpoints. Each clock reading is affine in $X$.
+
+Give the independent coordinates $X_j$ the density $p_1(x)=(15/16)(1-x^2)^2$ on $[-1,1]$, extended by zero. The product density $p_X$ satisfies $\mathbb E\|\nabla\log p_X(X)\|^2=10M$. Conditional on the seed and past readings, each new affine reading restricts the prior to an affine slice. For a nonconstant reading the Jacobian factor is constant on the slice, so the conditional density is proportional to the restriction of $p_X$ to the new slice. A constant reading leaves the slice intact. Let $P$ project orthogonally onto the tangent space of the final slice, with rank at least $M-T$. For an estimate $\widehat X\in[-1,1]^M$ fixed by the transcript and seed, integrate the divergence of the compactly supported field $p_X(x)P(x-\widehat X)$ on the slice to obtain
+$$
+\mathbb E[\langle P(X-\widehat X),\nabla\log p_X(X)\rangle\mid\text{transcript, seed}]=-\operatorname{rank}P.
+$$
+Average over the transcript and seed and use Cauchy–Schwarz to get $\mathbb E\|X-\widehat X\|^2\ge(M-T)^2/(10M)$. Since each coordinate error is at most two, the expected sum of absolute errors is at least $(M-T)^2/(20M)$. For each grid center $c_j$, the function $\varphi_j(a)=\max(0,r-\|a-c_j\|)$ is positive at just the middle point among the grid triples. Its integral changes from baseline by $-2\delta r X_j$. Use the integral of each function against the estimated measure to obtain a clipped $\widehat X_j$. The supports are separated and any signed sum is $1$-Lipschitz. Wasserstein duality gives $W_1\ge2\delta r\|X-\widehat X\|_1$, yielding a lower bound of order $r$. With bounded noise an adversary can still return exact readings.
+
+For the noise lower bound, take $m+1$ equally spaced points on a short segment of length $2b$ through the barycenter. Normalize binomial weights on even and odd indices to obtain two velocity laws. Their signed difference has weights $2^{1-m}(-1)^j\binom mj$ and vanishing moments through degree $m-1$. Both means are at the barycenter. The absolute cumulative weights sum to one, giving distance $W_1=2b/m$. For any fixed compact family of metrics, all square-root rates on this line are analytic and bounded in a common complex neighborhood. With $b$ sufficiently small, the Taylor remainder bounds the clock gap in every metric by $Cq^m$ for some $0<q<1$. Take $m$ comparable to $\log(1/\eta)$ so the gap is at most $2\eta$. A midpoint reply to each query gives the two laws the same adaptive transcript and yields the logarithmic lower bound.
+
+### A family of metrics that attains both bounds
+
+Fix $0<\epsilon\le1/4$. Use $z_i\in[b_0/2,b_0]$ for $i<n$ and $z_n=0$, with $b_0=1/16$. Put
+$$
+g_{ij}=1-(z_i+z_j)/2+\epsilon(1-\delta_{ij}),\qquad
+R(a)=1+\epsilon(1-\|a\|^2).
+$$
+On the hyperplane of coordinate sum zero the form is $-\epsilon\|v\|^2$. The axes are timelike and have positive mutual pairings, giving Lorentzian signature and a common future time cone. The squared rate on the simplex is $R(a)-z\cdot a$. Write $u_i=a_i/R(a)$ for $i<n$ and $B=\sum_{i<n}u_i$. The equation
+$$
+\epsilon(B^2+\|u\|^2)R^2+(1-2\epsilon B)R-1=0
+$$
+has a unique positive solution, which recovers $a_i=Ru_i$ and $a_n=1-RB$. Its derivative in $R$ is at least $1-2\epsilon$, giving Lipschitz bounds for the map and its inverse on their domains. Push $\sqrt R\,d\mu$ forward to $\nu$. The clock reading is then $\int\sqrt{1-z\cdot u}\,d\nu(u)$.
+
+Take $L$ equally spaced nodes per $z_i$ for $L^p$ readings. Choose an estimated measure consistent with the readings. Probability laws with the prescribed mean form a compact metric space, and the feasibility constraints have closed graph and compact sections, so the estimator admits a measurable selection. Let $H$ be the difference of the true and estimated transforms. Since $\sum_i u_i\le1$, it is analytic and uniformly bounded on the complex polydisc $|z_i|\le3/4$, and $|H|\le2\eta$ at the tensor nodes. The one-variable Lagrange interpolation operator from the nodes to $|z_i|\le b_0$ has norm at most $(8e)^{L-1}$, with Cauchy integral remainder $O(q_0^L)$ for $q_0=2b_0/(3/4-b_0)$. Write $D_i=1-I_i$ for the one-variable remainder operator. Expand $1-\prod_i(1-D_i)$ as a sum of products of remainder operators. Applying the Cauchy contour in each affected coordinate bounds a product of $j$ remainders by $O_p(q_0^{jL})$, giving total remainder $O_p(q_0^L)$. Tensor interpolation amplifies node noise by at most $(8e)^{p(L-1)}$. Take $L\le c_p\log(1/\eta)$ for a sufficiently small constant $c_p>0$. The interpolant and remainder together are $O_p(e^{-cL})$. At $\eta=0$ the interpolant vanishes.
+
+Multivariate Cauchy estimates bound the moment errors for $\nu$ by $O_p((|\alpha|+1)^{3/2}b_0^{-|\alpha|}e^{-cL})$. This uses the absolute binomial coefficient of order $k$ for the square root, of order $k^{-3/2}$ for $k\ge1$, and a multinomial coefficient of at least one. Pull a $1$-Lipschitz test on the simplex back to the $u$ coordinates and divide by $\sqrt R$. After subtracting an initial constant from the test, the resulting function is bounded and Lipschitz and extends to the unit cube. Applying Jackson approximation in each coordinate gives a polynomial of degree at most $m$ in each variable with uniform error $O_p(1/m)$. Tensor interpolation at equally spaced nodes bounds the sum of absolute monomial coefficients of the polynomial by $C_p(4e)^{pm}$. With $m$ a small fixed multiple of $L$, the contribution from moment errors is exponentially small and the total error on the tests is $O_p(1/L)$. Take $L$ to be the integer part of the smaller of $T^{1/p}$ and $c_p\log(1/\eta)$. For a small budget a fixed law with the prescribed mean gives the constant error bound.
+
+### Endpoint constraints at finite rational precision
+
+The metric parameters and sampling nodes can all be rational. For a grid denominator $Q$, write $Qa_i$ as its integer part $k_i$ plus its fractional part $f_i$. Let $S_i=\sum_{j\le i}f_j$ and take $V$ uniform on $[0,1)$. Set
+$$
+b_i=\lfloor V+S_i\rfloor-\lfloor V+S_{i-1}\rfloor,\qquad S_0=0 .
+$$
+Each $b_i$ is zero or one, their sum is the integer $S_n$, and their expectations are $f_i$. The grid point $(k_i+b_i)/Q$ has conditional mean $a$ and each coordinate changes by at most $1/Q$. Applying this rounding to $\mu$ yields a grid measure with the same endpoints at $W_1$ distance at most $\sqrt n/Q$.
+
+For a rational reading error bound $\eta$, rational tolerance $\rho>0$, and sufficiently large $Q$, this grid replacement changes each reading by at most $\rho$ because the rate kernels of the compact metric family are uniformly Lipschitz. At each grid point approximate the rate within $\rho$ by rational bisection. Given $J=L^p$ rational reports, solve for nonnegative grid weights with mass one, mean at the barycenter, and each approximate clock sum within $\eta+2\rho$ of its report. The rounded true law satisfies these rational linear constraints. At an extreme point the mass and mean rows have rank at most $n$ and at most one bound per report can be tight, so no more than $n+J$ weights are positive. The true and fitted clock values then differ at each node by at most $2\eta+3\rho$. With $\rho=2^{-cL}$ for a sufficiently large integer $c$, the same interpolation argument gives $O_p(1/L)$ error. Rational rounding preserves the endpoint, and rate approximation enters the tolerance for the finite readings.
+
 ## Can three directional clock differences recover the meridian Lorentzian form? {#ou-forward-clock-lorentz-defect-inversion}
 
 `MODEL / ARGUED` Suppose the rate at a point comes from a Lorentzian form of signature $(+,-)$ and both known coordinate axes are independent future timelike vectors. Let the axis rates be $A,B>0$ and write the mixed entry as $AB+D$. Reverse Cauchy–Schwarz gives $D>0$. At direction $(t,1-t)$ put $L(t)=At+B(1-t)$ and $x(t)=t(1-t)$. The direct proper-time rate is $F(t)=\sqrt{L(t)^2+2Dx(t)}$, and the directional defect measured by the direct and broken paths is $G(t)=F(t)-L(t)$.
@@ -22,9 +101,21 @@ Exactly $n(n+1)/2$ directional readings suffice for recovery. Start with three r
 
 For a deterministic adaptive design, fix its actual reports and selected directions. Each report gives one linear constraint above. Fewer than $n(n+1)/2$ readings leave a nonzero kernel direction. A small perturbation in that direction stays in the open domain of Lorentzian forms with future timelike coordinate vectors. Each original report remains the unique nonnegative root of its quadratic equation. The same reports therefore replay the same sequence of directions.
 
+When the coefficients are constant throughout the chart, exact recovery also takes precisely $N=n(n+1)/2$ finite route comparisons. Choose a positive width $h$ small enough for all straight and broken paths to fit in the chart. For the same displacement $ha$, the straight route accumulates proper time $h\sqrt{g(a,a)}$ and the axial route accumulates $h\sum_i a_i A_i$. The clock difference is exactly $hG(a)$, so the same directions can be scheduled in advance and read using finite paths.
+
+Suppose the allowed constant coefficients contain a nonempty open subset of $\mathbb R^N$. Fewer than $N$ real readings are insufficient for exact recovery even if arbitrary forward same-endpoint routes are chosen adaptively at random. Parameterize a fixed route pair by $\tau=\sum_i s_i$. Each proper time integrates $\sqrt{(\sum_i a_iA_i)^2+2\sum_{i<j}a_i a_jD_{ij}}$ over a finite $\tau$ interval, where $a_i=ds_i/d\tau\ge0$ and $\sum_i a_i=1$. The root argument has a uniform positive lower bound on each compact parameter neighborhood. A local square-root series can therefore be integrated term by term, giving a real analytic reading. The [level-set argument below](#ou-forward-clock-lorentz-mixed-profile-count) applies to this $N$-dimensional parameter domain. For any jointly measurable protocol, fewer than $N$ readings give zero probability of exact success for almost every coefficient vector in the open set.
+
 The same minimum-size design attains the two-dimensional noise rate. Suppose all $A_i\in[1/2,2]$, $D_{ij}\in[d,1]$, and the direction weights sum to one. The three anchor nodes estimate $A_1$ to error $O(\eta/d^2)$. For the two nodes on face $(1,j)$ set $P_i=G_i/t_i$ and $E_i=(G_i^2+2A_1t_iG_i)/(2t_i(1-t_i))$. Then $D_{1j}=E_i+A_jP_i$. At $t_1=1/4,t_2=3/4$, the difference $P_1-P_2$ is comparable to $D_{1j}$. Noise changes each $P_i$ by $O(\eta)$, and using the estimated $A_1$ gives an error of $O(\eta+D_{1j}|\widehat A_1-A_1|)$ in $E_i$. Subtract the two equations to estimate $A_j$ with error $O(\eta/d^2)$. Each remaining mixed entry uses the two estimated axis rates and one reading. The coefficient error has the same order with constants independent of dimension.
 
 For the lower bound take $A_i=z$ and $D_{ij}=zd$ for $1\le z\le5/4$. The matrix $(z^2+zd)J-zdI$, where every entry of $J$ is one, has one positive and $n-1$ negative eigenvalues. For normalized weights put $Q=\sum_{i<j}a_i a_j\le1/2$. The defect is $2dQ/(\sqrt{1+2dQ/z}+1)$, with $z$ derivative uniformly $O(d^2)$, and the diagonal entries are $z^2$. This gives the same worst-case error $\min(1,\eta/d^2)$, including the constant-order regime.
+
+For the constant-coefficient model, now take $d\le D_{ij}\le Cd$ for fixed $C>1$. Each finite comparison has $\tau$ width at most $H>0$ and absolute reading error at most $\eta$. Assume the chart fits the fixed-node routes at width $h\ge cH$ for some fixed $c>0$. Then the worst-case entrywise errors for the axis rates $A_i$ and the mixed excesses $D_{ij}$ have orders
+$$
+r=\min(1,\eta/(Hd^2)),\qquad dr.
+$$
+The same $N$ finite comparisons attain these rates. Divide the reports by $h$ and apply the previous inversion to estimate every axis rate to $O(r)$. At small noise, substitute in $D=(G^2+2GL)/(2x)$. Since $G=O(d)$, the axis-rate error contributes only $O(dr)$ to the mixed excess, while the defect error contributes $O(\eta/H)$. In the saturated regime a constant estimate within each parameter range attains the stated orders.
+
+For the lower bounds use $A_i=z,D_{ij}=zd$ again. Any forward same-endpoint route comparison cancels the endpoint increment $z\,d\tau$. The remaining rate has $z$ derivative uniformly $O(d^2)$, so a change $\delta$ in $z$ changes each comparison by at most $O(Hd^2\delta)$. Choose $\delta$ to be a small fixed multiple of $r$ so both models are admissible and each comparison can return the midpoint of its true readings under both models. With a shared random seed the adaptive transcripts coincide, while the targets differ by $\delta$ and $d\delta$. Additional readings therefore leave the same lower bounds on worst-case expected error with bounded noise.
 
 ## How accurately can finite routes separate the common rate from the mixed term? {#ou-forward-clock-lorentz-slab-inversion}
 
@@ -217,3 +308,28 @@ $$
   =-\frac{1-\lambda^2}{8(1-\lambda^2/4)}.
 $$
 Thus the derivative of $H$ in $z$ stays away from zero for sufficiently small $d$. Substitute the first-batch point estimates of $w,\lambda$ and invert to recover $z$ to error $O(R_z)$. For $d$ bounded away from zero the direct estimator already has this order. The equal-axis subclass gives the lower bounds for both rates.
+
+## Can many coordinate faces share one axis-ratio calibration? {#ou-forward-clock-lorentz-multiaxis-drift}
+
+`MODEL / ARGUED` On an $n\ge2$ axis forward chart put $\tau=\sum_i s_i$, $A_i=zq_i$, $D_{ij}=dzw_{ij}$ and $\sum_i q_i/n=1$. Let $z,q_i,w_{ij}$ lie in fixed positive compact ranges with derivative bounds $L$. Assume the pointwise Gram matrix is Lorentzian and all axes are future timelike. Two batches totaling $O_k(n^2+1+d^{-1/(\beta+1)})$ comparisons recover $z$ to $O(R_z)$ and each $q_i,w_{ij}$ to $O(R_w)$. The entrywise error constants are independent of dimension.
+
+On coordinate face $(i,j)$ the two-axis parameters are
+$$
+z_{ij}=\frac{z(q_i+q_j)}2,\qquad
+\lambda_{ij}=\frac{q_i-q_j}{q_i+q_j},\qquad
+w'_{ij}=\frac{2w_{ij}}{q_i+q_j}.
+$$
+They satisfy uniform positivity and smoothness bounds. Use the two-batch calibration only on face $(1,2)$ to estimate $z_{12}$ to $O(R_z)$. On every other face through axis one, the direct long and short comparisons estimate $\lambda_{1j},w'_{1j}$ to $O(R_w)$. On each remaining face take one short normalized defect report $U_{ij}$ in the middle direction. Preschedule the direct face comparisons together with the first calibration batch.
+
+Put $r_1=1$ and $r_j=(1-\lambda_{1j})/(1+\lambda_{1j})$. Then $q_j=r_j/(\sum_i r_i/n)$ and $z=z_{12}(1+\lambda_{12})(\sum_i r_i/n)$. The denominators are bounded away from zero and averaging introduces no factor of $n$ in the errors. The faces through axis one recover $w_{1j}$ from $w'_{1j}$. On each remaining face use $w_{ij}=q_tU_{ij}+dx_tU_{ij}^2/(2z)$, where $q_t=tq_i+(1-t)q_j$. Error in $z$ is scaled by $d$, leaving error $O(R_w)$. When the model contains the earlier equal-axis interior subclass, the lower bounds for $z$ and each $w_{ij}$ also apply.
+
+## How many short comparisons remain once the reference axis is calibrated? {#ou-forward-clock-lorentz-short-star}
+
+`MODEL / ARGUED` The calibrated face $(1,2)$ estimates $A_1$ to error $O(R_z)$. On any other face through axis one, denote the two-axis parameters by $z_*,\lambda,w_*$. Since $z_*=A_1/(1+\lambda)$, take only two short readings $U_t$ at $t_1=1/4,t_3=3/4$ and solve
+$$
+w_*=U_t+C_t+\lambda((2t-1)U_t+C_t),
+\qquad C_t=\frac{d\,t(1-t)U_t^2}{2A_1}.
+$$
+The second equation's coefficient of $\lambda$ minus the first is $(3U_1-U_3)/(2(1+\lambda))$. For $\lambda\ge0$, $U_3\le U_1$. For $\lambda<0$, $U_3/U_1\le(1-\lambda/2)/(1+\lambda/2)<3$, with a positive margin from the fixed axis-ratio bounds. The system therefore has a uniformly bounded inverse. Error in $A_1$ enters through $C_t$ with a factor $O(d)$, so both $\lambda$ and $w_*$ are recovered to $O(R_w)$.
+
+Put $m=n(n-1)/2$. Beyond the calibrated face, the $2(n-2)$ short comparisons on its reference-axis faces and the $m-(n-1)$ short comparisons on the other faces total $m+n-3$. All of these comparisons can be scheduled with the reference face's first batch. The reference-axis estimate enters during the final solve.

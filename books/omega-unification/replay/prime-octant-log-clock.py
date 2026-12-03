@@ -1927,6 +1927,136 @@ def verify_coherent_addresses():
     assert gain*max(corner, central) < threshold
 
 
+def majority_error(n, margin):
+    """Enclose a binomial left tail by a positive sum and a geometric remainder."""
+    assert n % 2 == 1 and 0 < margin < 1
+    p = (1+margin)/2
+    q = 1-p
+    k = n//2
+    log_term = (arb(n+1).lgamma()-arb(k+1).lgamma()-arb(n-k+1).lgamma()
+                +k*p.log()+(n-k)*q.log())
+    term = log_term.exp()
+    total = term
+    while k:
+        ratio = arb(k)*q/((n-k+1)*p)
+        remainder = term*ratio/(1-ratio)
+        if remainder < arb("1e-16"):
+            return total.union(total+remainder)
+        term *= ratio
+        total += term
+        k -= 1
+    return total
+
+def verify_eraser_shots():
+    """Bound orientation errors for counting detections and for coherent echo pairs."""
+    margin = arb(21941)/5000000
+    threshold = arb(1)/20
+    count = 140501
+    previous = majority_error(count-2, margin)
+    current = majority_error(count, margin)
+    assert previous > threshold and current < threshold
+    rate = arb(3061)/100000
+    proposals = 4700000
+    mean = proposals*rate
+    shortage = (-(mean-count)**2/(2*mean)).exp()
+    assert mean > count and current+shortage < threshold
+    print("Majority errors at", count-2, "and", count, previous.str(17), current.str(17))
+    print("Expected proposals at the admission floor:", (count/rate).str(17),
+          "shortage bound at", proposals, shortage.str(12))
+
+    corner, central = repeated_frame_tangents(2)
+    delta = corner.atan()-central.atan()
+    reference = root_reference_phase().sin()
+    visibility = arb("0.99981")
+    coherence = 1-arb(1)/(2*(14**2+arb(1)/4))
+    assert visibility*coherence*reference*delta.sin() > margin
+    echoes = floor_certified(arb.pi()/(4*delta)+arb(1)/2)
+    assert echoes == 120
+    for name, gain, trials in (("Same zero within each pair", arb(1), 5),
+                               ("Independent zero on every traversal", coherence**(2*echoes), 19)):
+        contrast = visibility*gain*reference*(2*echoes*delta).sin()
+        risk = majority_error(trials, contrast)
+        assert risk < threshold
+        print(name, echoes, "echoes per trial,",
+              trials, "trials, error envelope", risk.str(14))
+
+
+def verify_spectral_cost():
+    """Price independent parity votes at fixed depth using upper spectral moments."""
+    gain_floor = arb("0.99981") * root_reference_phase().sin()
+    for depth in (4, 16, 64, 256):
+        corner, central = repeated_frame_tangents(depth)
+        delta = corner.atan() - central.atan()
+        assert 0 < delta < arb(1)/8
+        low = 1/(arb(14)**2 + arb(1)/4)
+        high = 1/(arb(10*depth)**2 + arb(1)/4)
+        low_weight = arb(1)/(depth**2)
+        mixed = low_weight*low + (1-low_weight)*high
+        samples = [("shared", arb(0)), ("height-14 floor", low),
+                   ("two height floors", mixed)]
+        if depth == 64:
+            assert 8**4 == depth**2
+            total, mystics = 1, 0
+            for _ in range(2):
+                total, mystics = 8*total-mystics, total
+            assert total == 63 and total**2-8*mystics*total+mystics**2 == 1
+            double_hit = arb(1)/total**2
+            samples.append(("Spectre level 2", double_hit*low+(1-double_hit)*high))
+        for sample, moment in samples:
+            damping = -2*(1-moment/2).log()
+            pairs = floor_certified(1/(4*(delta+damping)))
+            assert pairs >= 1 and 0 < 2*pairs*delta < arb.pi()/2
+            margin = gain_floor*(-pairs*damping).exp()*(2*pairs*delta).sin()
+            trials = floor_certified(2*arb(20).log()/margin**2) + 1
+            if trials % 2 == 0:
+                trials += 1
+            assert (-trials*margin**2/2).exp() < arb(1)/20
+            print("Depth", depth, sample, "pairs per vote", pairs, "votes", trials,
+                  "total traversals", 2*pairs*trials)
+
+
+def verify_heralded_loss():
+    """Price the two-arm readout when a herald terminates a preparation early."""
+    depth = 64
+    corner, central = repeated_frame_tangents(depth)
+    delta = corner.atan() - central.atan()
+    reference = arb("0.99981") * root_reference_phase().sin()
+    first_pass = (arb(1) + arb("0.99"))/2
+    for name, eta_a, eta_b in (("asymmetric", arb(1), arb("0.99")),
+                               ("balanced", first_pass, first_pass)):
+        assert ((eta_a+eta_b)/2 - first_pass).contains(0)
+        pair_survival = eta_a*eta_b
+        loss = -pair_survival.log()/2
+        pairs = floor_certified(1/(4*(delta+loss)))
+        survival = pair_survival**pairs
+        assert 0 < 2*pairs*delta < arb.pi()/2
+        parity_margin = reference*(2*pairs*delta).sin()
+        mean_vote = survival*parity_margin
+        trials = floor_certified(2*arb(20).log()/mean_vote**2) + 1
+        if trials % 2 == 0:
+            trials += 1
+        assert (-trials*mean_vote**2/2).exp() < arb(1)/20
+        mean_attempts = (1+first_pass)*(1-survival)/(1-pair_survival)
+        assert 0 < mean_attempts < 2*pairs
+        print("Heralded", name, "depth", depth, "pairs", pairs, "trials", trials,
+              "attempt cap", 2*pairs*trials, "expected attempts per preparation",
+              mean_attempts.str(14))
+
+        # Price premature losses separately from a wrong surviving vote.
+        # For a zero vote on loss, this is the minimum one-trial exponential moment.
+        factor = 1-survival+survival*(1-parity_margin**2).sqrt()
+        stop_trials = floor_certified(arb(25).log()/(-factor.log()))+1
+        assert factor**stop_trials < arb(1)/25
+        length_range = 2*pairs-1
+        slack = length_range*(arb(stop_trials)*arb(100).log()/2).sqrt()
+        cap = floor_certified(stop_trials*mean_attempts+slack)+1
+        excess = cap-stop_trials*mean_attempts
+        assert (-2*excess**2/(stop_trials*length_range**2)).exp() < arb(1)/100
+        assert cap < 2*pairs*trials
+        print("Capped at actual attempts:", cap, "for up to", stop_trials,
+              "preparations, sign risk < 0.04, overrun risk < 0.01")
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -2198,8 +2328,20 @@ if __name__ == "__main__":
                        help="check parent-frame octant phase decay and orientation resolution")
     modes.add_argument("--coherent-addresses", action="store_true",
                        help="compare two coherent octant addresses using prime-weighted intensities")
+    modes.add_argument("--eraser-shots", action="store_true",
+                       help="certify orientation trial counts and phase-swap echo budgets")
+    modes.add_argument("--spectral-cost", action="store_true",
+                       help="price octant traversals for shared and independently sampled phases")
+    modes.add_argument("--heralded-loss", action="store_true",
+                       help="price attempted traversals with immediate loss heralds")
     args = parser.parse_args()
-    if args.coherent_addresses:
+    if args.heralded_loss:
+        verify_heralded_loss()
+    elif args.spectral_cost:
+        verify_spectral_cost()
+    elif args.eraser_shots:
+        verify_eraser_shots()
+    elif args.coherent_addresses:
         verify_coherent_addresses()
     elif args.frame_signals:
         verify_frame_signals()

@@ -836,7 +836,7 @@ $$
 
 同高对称零点的虚移一阶项相消。内条带的二阶代价至多是实轴上 $\sum B$ 的四分之一。外条带以 $u^2e^{Cnu}$ 对尾计数分部积分，再乘 $n^2$，给出 $O(TLw_0)$。先对 $B$ 自身换和以吸收内条带误差，再用 $P^\pm$ 夹逼。连同均值误差 $O(N(T)r/n)$，总误差为 $O(Tr+TL^{-2})$。[带权二阶矩与 Green 归约](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234629760) · [二倍区间的截止](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234728563)
 
-**单个零点窗内的两档时滞（`MODEL / ARGUED`）。** 沿用腰球读头的四倍角相位。擦去素数 $2$，保留 $\{3,5\}$ 到 $\{7,11,13\}$ 的六个素数对及两档设置的标签。采用经典 RH [@thm-ou-ch03-imported-rh]，按重数从 $H<\gamma\le2H$ 中均匀抽一个正零点纵标，所有读数共用它。对预先固定的时钟原点 $\Delta_H$，令 $v_p=4\log(p/3)$、$\lambda_{pq}=v_q-v_p$。在设置 $s$ 上，素数对 $(p,q)$ 的二阶 Toeplitz 行列式为 $(1-\cos((\gamma+\Delta_H+s)\lambda_{pq}))/2$。令 $a=1/32$，比较设置 $(0,a)$ 与 $(h,h+3a)$，其中两档共用 $|h|\le R$。共报指存在一组读数，与两项预测的每个对应行列式都相差至多 $\varepsilon$。[腰球的无序端口](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)
+**单个零点窗内的两档时滞（`MODEL / ARGUED`）。** 沿用腰球读头的四倍角相位。擦去素数 $2$，保留 $\{3,5\}$ 到 $\{7,11,13\}$ 的六个素数对及两档设置的标签。由 [@thm-ou-ch03-imported-rh]，实际非平凡零点均在临界线上。按重数从 $H<\gamma\le2H$ 中均匀抽一个正零点纵标，所有读数共用它。对预先固定的时钟原点 $\Delta_H$，令 $v_p=4\log(p/3)$、$\lambda_{pq}=v_q-v_p$。在设置 $s$ 上，素数对 $(p,q)$ 的二阶 Toeplitz 行列式为 $(1-\cos((\gamma+\Delta_H+s)\lambda_{pq}))/2$。令 $a=1/32$，比较设置 $(0,a)$ 与 $(h,h+3a)$，其中两档共用 $|h|\le R$。共报指存在一组读数，与两项预测的每个对应行列式都相差至多 $\varepsilon$。[腰球的无序端口](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)
 
 每族恰有 $16$ 个相位中心，第一族在 $h=0$，第二族在 $h=-1/16$。把中心附近的相位位移除以 $2\varepsilon$。每条边给出一条带，交成 $P=\{x:x_3=0,\ |x_q-x_p|\le1/\sin(a\lambda_{pq})\}$。共用原点时，每个中心的归一化相容区趋于 $P$。在 $R=1/16$ 时，两族分别沿 $-v$ 扫过参数区间 $[-b,b]$ 与 $[0,b]$，其中 $b=1/\max_{p,q}(\lambda_{pq}\sin(2a\lambda_{pq}))$。沿 $v$ 切片可见，扫掠增加的体积与区间长度成正比。
 
