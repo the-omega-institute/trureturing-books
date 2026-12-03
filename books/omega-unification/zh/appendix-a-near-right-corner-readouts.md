@@ -85,3 +85,66 @@ $$
 因此 $\beta/\eta<2$，即 $|\beta-\beta_2|>(19/10)\eta$。代入分解式得到所示估计，进而有 $|\beta|\le3\eta/32$。在该小区间，同一异侧等式给出 $9p<Y_0^2<14p$，因为交叉项的绝对值以 $4(3/32)p$ 为上界，二次项以 $(1+4p)(3/32)^2p$ 为上界。还有 $|\xi(X-1)-\eta\beta|<3p$ 与 $|CY_0|>2\eta$。末轴内积到 $\xi$ 的距离再次为正且小于 $1/6$，仅余同侧同轴动作，故 $\beta=0$。
 
 若观测端点与标架标量平方为 $\widehat r,\widehat F$，相应误差界为 $\varepsilon_r,\varepsilon_F$，则 $|\widehat r-t|+\varepsilon_r\le p/64$ 与 $|\widehat F-H_0^2|+\varepsilon_F\le p^2/64$ 足以保证假设成立。在同一 RH 标定下，中间估计中的标架平方系数为 $\gamma^3$ 阶，端点系数为 $\gamma$ 阶。主旋转角在名义值的 $O(p)$ 邻域时，由 $H^2=(1+\cos\Theta)/2$，标量平方的变差至多为角误差乘 $p$ 再乘常数，故角度输入的系数亦为 $\gamma$ 阶。 [有理界与稳定性复算](../replay/two-coarsenings-clock-and-frame.py)
+
+## 允许首角误差 {#ou-corner-near-right-first-corner-error}
+
+在同一原生模型中也允许 $|\alpha|\le\eta/1024$，并保持 $|\rho|\le p/64$ 和 $|H^2-H_0^2|\le p^2/64$。次角满足
+
+$$
+|\beta|\le\frac{|H^2-H_0^2|+5p|\rho|+55\eta^3|\alpha|}{p\eta}.
+$$
+
+连续格拉姆关系给出 $U=t+4\rho/3-\lambda(\alpha+\beta)+t\alpha\beta$ 与 $U^2\le(1-\alpha^2)(1-\beta^2)$。误差带蕴涵 $U>1-(13/2)p-(5/2)\eta|\beta|>0$，故 $\beta^2<13p+5\eta|\beta|$、$|\beta|<7\eta$。
+
+相对精确正交首角，标量的分子为 $A+4p\rho/3+B(\alpha+\beta)+p(1+t)\alpha\beta$，分母为 $\sqrt{D+2\eta\alpha}\sqrt{D+2\eta\beta}$。对 $0$ 与 $\alpha$ 之间的首输入 $x$ 求导，导数分子为
+
+$$
+BD-\eta A-\tfrac43\eta p\rho+\eta B(x-\beta)+p(1+t)(D+\eta x)\beta,
+$$
+
+分母为 $(D+2\eta x)^{3/2}\sqrt{D+2\eta\beta}$，大于 $0.99$。分子各项总模小于 $24\eta^3$，标量绝对值小于 $1.1$。故从 $x=0$ 到 $x=\alpha$，标量平方的改变量至多为 $55\eta^3|\alpha|$。与上面的端点误差界及标量平方分解合用得
+
+$$
+\frac{B^2|\beta|\,|\beta-\beta_2|}{D(D+2\eta\beta)}
+\le |H^2-H_0^2|+5p|\rho|+55\eta^3|\alpha|.
+$$
+
+若 $\beta/\eta\ge2$，由 $[(6/64)+(55/1024)]/[(9/10)2]<9/100$，右侧迫使 $31/8<\beta/\eta<33/8$。同侧不同外轴仍给 $r<t-1/3$，即在同侧估计的 $m\ell s|\beta|$ 一项改用 $|\alpha|+|\beta|$。同轴给出 $\beta=-\alpha$。
+
+异侧使用 $j\cdot n=-\alpha$ 与 $j_0=(j+\alpha n)/\sqrt{1-\alpha^2}$。平行体对角轴满足 $|j\cdot n|=\eta$，在首角容差带之外，故 $\xi=j\cdot u=\pm1/3$。把投影内积中的 $\xi$ 改为 $\xi'=(\xi+\alpha\eta)/\sqrt{1-\alpha^2}$，并令 $C'=u\cdot(n\times j_0)$。此时 $X=U/\sqrt{1-\alpha^2}$、$Y_0^2=1-\beta^2-X^2$。在第二根的区间内，$|X-(t+4\rho/3-\lambda\beta)|<p/128$、$|\xi'-\xi|<p/1000$。于是 $6p<Y_0^2<31p$、$|C'Y_0|>2.3\eta$，且 $|\xi'X-\xi-\eta\beta|<10p$。所需内积 $\xi'X+C'Y_0-\eta\beta$ 将与 $\xi$ 有非零且小于 $1/6$ 的距离，排除所有允许的原生取值。因而 $|\beta-\beta_2|>(19/10)\eta$，得到所示误差界。首角误差的系数与高度无关，标架与端点两项保留先前的增益阶。 [三项原生误差复算](../replay/two-coarsenings-clock-and-frame.py)
+
+## 连续外弧加宽时的根合并 {#ou-corner-continuous-outer-angle-transition}
+
+允许等长锐角外段 $a,a$，其中 $m=\cos a\in(0,3/4]$，首角精确正交，直达重合仍为 $r=t=\cos b$。这项计算记 $\ell=\sin a$、$x=\tan(b/2)$、$q=\sqrt{(1-m)/(1+m)}$、$\eta=qx$、$p=\eta^2$、$D=1+p$ 与 $\lambda=m\sin b/\ell$。相对主旋转仍有正半角余弦 $H$，满足
+
+$$
+H(\beta)=\frac{A+B\beta}{\sqrt D\sqrt{D+2\eta\beta}},
+\qquad A=1+pt,\qquad B=\frac{\eta(1+mt)}{1+m}.
+$$
+
+轴关系为 $\sqrt{1-\beta^2}\mu=t-\lambda\beta$。由 $A\eta-BD=\eta(1-t)(m-p)/(1+m)$，标量平方的差精确为
+
+$$
+H(\beta)^2-H(0)^2=\frac{B^2\beta(\beta-\beta_2)}{D(D+2\eta\beta)},
+\qquad
+\beta_2=\frac{2A(1-t)(m-p)(1+m)}{\eta(1+mt)^2D}.
+$$
+
+为给出一致界，置 $y=x^2$、$d=(1-m)/(1+m)$，并写成
+
+$$
+S=\frac{1+(2+d)y+y^2-dy^3}{(1+dy)^3},
+\qquad \beta_2=\frac{4x(m-p)S}{\ell(1+y)},\qquad 2\lambda=\frac{4xm}{\ell(1+y)}.
+$$
+
+$S$ 的分子减分母为 $2(1-d)y+(1-3d^2)y^2-(d+d^3)y^3$，故在 $x\le1/28$ 时有 $|S-1|<3y$。用 $\ell>33/50$ 得 $|\beta_2-2\lambda|<20x^3$、$|\lambda|<2.3x$ 与 $|\beta_2|<5x$。于是 $Q(\beta_2)=1-\beta_2^2-(t-\lambda\beta_2)^2$ 与 $1-t^2$ 的差小于 $279x^4$，再由 $1-t^2>3.98x^2$ 得 $Q(\beta_2)>3.6x^2$。因此在所给外段与中段带内，第二初态可在连续带符号球面实现。由 $N(14)=0$，实际正零点的共同 Cayley 标定均在此带内。 [@thm-ou-ch03-imported-rh]
+
+第二根取 $m-p$ 的符号，并恰在下值与零根合并
+
+$$
+m_*=\frac{\sqrt{(1+x^2)^2+4x^2}-(1+x^2)}2=x^2-2x^4+O(x^6),
+$$
+
+由 $m(1+m)=x^2(1-m)$ 得出。在所给带上一致有 $\beta_2=4x(m-p)[1+O(x^2)]/\ell$。对固定的 $\nu>-1$、$\nu\ne0$，取 $m=(1+\nu)x^2$ 得两根距离 $4|\nu|x^3[1+O(x^2)]$。两个分组重合之差为 $\ell\sin b\,\beta_2=8x^2(m-p)[1+O(x^2)]$。单位速率下两条粗路 S 弧时间的有符号差等于此量除以 $\ell$，相对误差为 $O(x^2)$。固定 $m>0$ 时差的绝对值为 $x^2$ 阶，按上述尺度改变 $m$ 时为 $x^4$ 阶。
+
+在 $m=p$ 处，令 $h=H(\beta)^2-H(0)^2$。固定 $x$，当 $h>0$ 足够小时，两条局部反演分支满足 $|\beta_\pm|=(1+x^2)\sqrt{h/p}+O_x(h)$。由二次方程 $B^2\beta^2=hD(D+2\eta\beta)$ 可得两分支绝对值之差为 $2D\eta h/B^2$。又因 $H(0)=(1-p^2)/(1+p^2)$ 且 $dH^2/d\Theta=-\sin\Theta/2$，有 $\Theta(0)-\Theta(\beta)=\frac{1-p}{2(1+p)}\beta^2+O_x(|\beta|^3)$。两分支各自的角度反演系数为 $\sqrt{2(1+p)/(1-p)}$，取局部极限后再令 $x\to0$，此系数趋于 $\sqrt2$。 [根合并与可行性复算](../replay/two-coarsenings-clock-and-frame.py)

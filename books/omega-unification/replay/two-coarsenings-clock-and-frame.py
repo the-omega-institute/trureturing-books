@@ -506,19 +506,151 @@ def verify_native_readout_stability(height):
             assert abs(corner) < budget / (p * eta)
 
 
+def verify_three_readout_constants():
+    cap = Fraction(1, 2000)
+    first = Fraction(1, 1024)
+    assert 6 + Fraction(1, 48) + 2 * first < Fraction(13, 2)
+    assert 2 + first < Fraction(5, 2)
+    assert 7**2 > 13 + 5 * 7
+    assert 7 + first < Fraction(7001, 1000)
+    assert 14 * (1 + cap + first * cap) < Fraction(1402, 100)
+    assert (1 - 2 * first * cap)**3 * (1 - 14 * cap) > Fraction(99, 100)**2
+    derivative_bound = Fraction(11, 5) * (
+        2 + cap / 48 + Fraction(7001, 1000) + Fraction(1402, 100)
+    ) / Fraction(99, 100)
+    assert derivative_bound < 55
+    assert (Fraction(6, 64) + 55 * first) / Fraction(9, 5) < Fraction(9, 100)
+    assert Fraction(25, 4) * first + 2 * first**2 < Fraction(1, 128)
+    assert first + first**2 < Fraction(1, 1000)
+    assert 6 * (1 - cap - Fraction(334, 1000)**2) > Fraction(23, 10)**2
+    assert Fraction(31, 2000) < (Fraction(1, 6) - 10 * cap)**2
+
+
+def verify_three_readout_stability(height):
+    eta = 1 / (2 * arb(3).sqrt() * height)
+    p = eta**2
+    t = (1 - 3 * p) / (1 + 3 * p)
+    D = 1 + p
+    lam = eta * (1 + t)
+    A = 1 + p * t
+    B = eta - p * lam
+    nominal = (A / D)**2
+
+    def square_frame(alpha, beta, rho):
+        numerator = A + 4 * p * rho / 3 + B * (alpha + beta) + p * (1 + t) * alpha * beta
+        return numerator**2 / ((D + 2 * eta * alpha) * (D + 2 * eta * beta))
+
+    for first_sign in (-1, 1):
+        alpha = first_sign * eta / 1024
+        for overlap_sign in (-1, 1):
+            rho = overlap_sign * p / 64
+            for scale in (arb(31) / 8, arb(4), arb(33) / 8):
+                beta = scale * eta
+                normalizer = (1 - alpha**2).sqrt()
+                axis = (t + 4 * rho / 3 - lam * (alpha + beta) + t * alpha * beta) / normalizer
+                axis_without_alpha = t + 4 * rho / 3 - lam * beta
+                remaining = 1 - beta**2 - axis**2
+                assert abs(axis - axis_without_alpha) < p / 128
+                assert 6 * p < remaining < 31 * p
+                for old_sign in (-1, 1):
+                    original_dot = arb(old_sign) / 3
+                    projected_dot = (original_dot + alpha * eta) / normalizer
+                    azimuth = (1 - p - projected_dot**2).sqrt()
+                    assert abs(projected_dot - original_dot) < p / 1000
+                    for final_sign in (-1, 1):
+                        native_displacement = (
+                            projected_dot * axis + final_sign * azimuth * remaining.sqrt()
+                            - eta * beta - original_dot
+                        )
+                        assert 2 * eta < abs(native_displacement) < arb(1) / 6
+
+            for corner_sign in (-1, 1):
+                beta = corner_sign * eta / 1024
+                frame = square_frame(alpha, beta, rho / 16)
+                fixed_first = square_frame(arb(0), beta, rho / 16)
+                assert abs(frame - fixed_first) < 55 * eta**3 * abs(alpha)
+                assert abs(frame - nominal) < p**2 / 64
+                combined = abs(frame - nominal) + 5 * p * abs(rho) / 16 + 55 * eta**3 * abs(alpha)
+                assert abs(beta) < combined / (p * eta)
+
+
+def continuous_outer_candidate(x, middle, outer_cosine):
+    m = outer_cosine
+    eta = ((1 - m) / (1 + m)).sqrt() * x
+    p = eta**2
+    D = 1 + p
+    A = 1 + p * middle
+    B = eta * (1 + m * middle) / (1 + m)
+    second = 2 * A * (1 - middle) * (m - p) * (1 + m) / (eta * (1 + m * middle)**2 * D)
+    return eta, p, D, A, B, second
+
+
+def verify_continuous_outer_transition(height):
+    x = 1 / (2 * height)
+    t = (1 - x**2) / (1 + x**2)
+    sine = 2 * x / (1 + x**2)
+    coalescence = 2 * x**2 / (((1 + x**2)**2 + 4 * x**2).sqrt() + 1 + x**2)
+    assert 0 < coalescence < 1
+    assert abs((coalescence - x**2) / x**4 + 2) < 10 * x**2
+    eta, p, D, A, B, secondary = continuous_outer_candidate(x, t, coalescence)
+    assert (coalescence - p).contains(0) and secondary.contains(0)
+    square_reference = (A / D)**2
+    angle_reference = 2 * square_reference.sqrt().acos()
+    assert abs(angle_reference / (4 * x**2) - 1) < 10 * x**2
+    beta = x**3
+    square_offset = (A + B * beta)**2 / (D * (D + 2 * eta * beta))
+    angle_offset = 2 * square_offset.sqrt().acos()
+    assert (square_offset - square_reference).overlaps(B**2 * beta**2 / (D * (D + 2 * eta * beta)))
+    assert abs(2 * (angle_reference - angle_offset) / beta**2 - 1) < 20 * x**2
+
+    for m, sign in ((x**8, -1), (x**2 / 2, -1), (2 * x**2, 1),
+                    (arb(1) / 2, 1), (arb(3) / 4, 1)):
+        eta, p, D, A, B, secondary = continuous_outer_candidate(x, t, m)
+        assert sign * secondary > 0
+        outer_sine = (1 - m**2).sqrt()
+        lambda_value = m * sine / outer_sine
+        remaining = 1 - secondary**2 - (t - lambda_value * secondary)**2
+        assert remaining > arb(18) * x**2 / 5
+        matched = (A + B * secondary) / (D * (D + 2 * eta * secondary)).sqrt()
+        assert matched.overlaps(A / D)
+        expected = 4 * x * (m - p) / outer_sine
+        assert abs(secondary / expected - 1) < 20 * x**2
+
+
+def verify_continuous_outer_constants():
+    y_max = Fraction(1, 784)
+    sine_min = Fraction(33, 50)
+    assert 1 - Fraction(3, 4)**2 > sine_min**2
+    assert 2 + 2 * y_max + 2 * y_max**2 < 3
+    assert 4 * (Fraction(9, 4) + 1 + 3 * y_max) / sine_min < 20
+    assert Fraction(3, 2) / sine_min < Fraction(23, 10)
+    assert Fraction(46, 10) + 20 * y_max < 5
+    assert 5 * (20 + 4 * Fraction(23, 10) + 5 * Fraction(23, 10)**2) < 279
+    assert 4 / (1 + y_max)**2 > Fraction(398, 100)
+    assert Fraction(398, 100) - 279 * y_max > Fraction(18, 5)
+
+
 def verify_near_right_readouts():
     verify_uniform_native_bounds()
     verify_readout_worst_case_constants()
+    verify_three_readout_constants()
+    verify_continuous_outer_constants()
     for index in (1, 16, 128):
         height = acb.zeta_zero(index).imag
         beta, clock = verify_near_right_collision(height)
         verify_native_readout_stability(height)
+        verify_three_readout_stability(height)
+        verify_continuous_outer_transition(height)
         print(f"zero {index}: corner discrepancy {beta.str(14)}, coarse log gap {clock.str(14)}")
     for height in (arb(100), arb(1000), arb(10000)):
         verify_near_right_collision(height)
         verify_native_readout_stability(height)
+        verify_three_readout_stability(height)
+        verify_continuous_outer_transition(height)
     print("Arb checked the continuous collision, inverse sensitivity and clocks. Rational bounds exclude its native realization.")
     print("Rational and Arb bounds verify native stability under the two readout errors.")
+    print("Rational constants and Arb confirm the three-error native exclusion and inverse bound.")
+    print("Arb confirmed the feasible continuous roots and the exact double-root transition.")
 
 
 def main():

@@ -85,3 +85,66 @@ The native body-diagonal argument excludes the entire latter interval. Same-side
 Consequently $\beta/\eta<2$ and $|\beta-\beta_2|>(19/10)\eta$. The factorization gives the displayed estimate and hence $|\beta|\le3\eta/32$. In that smaller interval, the same opposite-side identity gives $9p<Y_0^2<14p$. Indeed the cross term is bounded by $4(3/32)p$ in modulus and the quadratic term by $(1+4p)(3/32)^2p$. Also $|\xi(X-1)-\eta\beta|<3p$ and $|CY_0|>2\eta$. The last dot again differs from $\xi$ by a positive distance below $1/6$. This leaves the equal same-side actions and proves $\beta=0$.
 
 For observed endpoint and squared-frame values $\widehat r,\widehat F$ with respective error bounds $\varepsilon_r,\varepsilon_F$, the hypotheses follow from $|\widehat r-t|+\varepsilon_r\le p/64$ and $|\widehat F-H_0^2|+\varepsilon_F\le p^2/64$. Under the same RH calibration the squared-frame and endpoint coefficients in the intermediate estimate are of orders $\gamma^3$ and $\gamma$. Within an $O(p)$ neighborhood of the nominal angle, the identity $H^2=(1+\cos\Theta)/2$ bounds the squared-scalar change by a constant times $p$ times angular error, giving an order $\gamma$ coefficient for that angular input. [Rational bounds and stability replay](../replay/two-coarsenings-clock-and-frame.py)
+
+## Allowing first-corner error {#ou-corner-near-right-first-corner-error}
+
+In the same native model also allow $|\alpha|\le\eta/1024$, and keep $|\rho|\le p/64$ and $|H^2-H_0^2|\le p^2/64$. The second corner satisfies
+
+$$
+|\beta|\le\frac{|H^2-H_0^2|+5p|\rho|+55\eta^3|\alpha|}{p\eta}.
+$$
+
+The continuous Gram relation gives $U=t+4\rho/3-\lambda(\alpha+\beta)+t\alpha\beta$ with $U^2\le(1-\alpha^2)(1-\beta^2)$. The admitted bounds imply $U>1-(13/2)p-(5/2)\eta|\beta|>0$. Hence $\beta^2<13p+5\eta|\beta|$ and $|\beta|<7\eta$.
+
+Compared with the exactly right first corner, the scalar has numerator $A+4p\rho/3+B(\alpha+\beta)+p(1+t)\alpha\beta$ and denominator $\sqrt{D+2\eta\alpha}\sqrt{D+2\eta\beta}$. Its first-input derivative at $x$ between $0$ and $\alpha$ has numerator
+
+$$
+BD-\eta A-\tfrac43\eta p\rho+\eta B(x-\beta)+p(1+t)(D+\eta x)\beta
+$$
+
+over $(D+2\eta x)^{3/2}\sqrt{D+2\eta\beta}$. The denominator exceeds $0.99$. The terms have total modulus below $24\eta^3$, and the scalar modulus stays below $1.1$. The squared scalar therefore varies by at most $55\eta^3|\alpha|$ from $x=0$ to $x=\alpha$. Combine the endpoint bound and squared difference factorization above to get
+
+$$
+\frac{B^2|\beta|\,|\beta-\beta_2|}{D(D+2\eta\beta)}
+\le |H^2-H_0^2|+5p|\rho|+55\eta^3|\alpha|.
+$$
+
+If $\beta/\eta\ge2$, the right-hand side forces $31/8<\beta/\eta<33/8$, using $[(6/64)+(55/1024)]/[(9/10)2]<9/100$. On the same side, different outer axes still give $r<t-1/3$. The bound follows from the same-side estimate with $|\alpha|+|\beta|$ in the term $m\ell s|\beta|$. Equal axes give $\beta=-\alpha$.
+
+For opposite sides use $j\cdot n=-\alpha$ and $j_0=(j+\alpha n)/\sqrt{1-\alpha^2}$. The parallel body diagonals have $|j\cdot n|=\eta$, outside the first-corner band. Thus $\xi=j\cdot u=\pm1/3$. Replace $\xi$ in the projected dot formula by $\xi'=(\xi+\alpha\eta)/\sqrt{1-\alpha^2}$, and use $C'=u\cdot(n\times j_0)$. Now $X=U/\sqrt{1-\alpha^2}$ and $Y_0^2=1-\beta^2-X^2$. In the second-root interval, $|X-(t+4\rho/3-\lambda\beta)|<p/128$ and $|\xi'-\xi|<p/1000$. Thus $6p<Y_0^2<31p$, $|C'Y_0|>2.3\eta$, and $|\xi'X-\xi-\eta\beta|<10p$. The required dot $\xi'X+C'Y_0-\eta\beta$ would be at a nonzero distance less than $1/6$ from $\xi$, excluding every allowed native value. Therefore $|\beta-\beta_2|>(19/10)\eta$ and the displayed bound follows. The first-corner error contributes with a height-independent coefficient, and the two frame and endpoint gains retain their previous orders. [Three-error native replay](../replay/two-coarsenings-clock-and-frame.py)
+
+## Coalescence as the continuous outer arcs widen {#ou-corner-continuous-outer-angle-transition}
+
+Allow equal acute outer lengths $a,a$ with $m=\cos a\in(0,3/4]$, an exactly right first corner, and direct overlap $r=t=\cos b$. For this calculation put $\ell=\sin a$, $x=\tan(b/2)$, $q=\sqrt{(1-m)/(1+m)}$, $\eta=qx$, $p=\eta^2$, $D=1+p$ and $\lambda=m\sin b/\ell$. The principal relative rotation again has positive half-angle cosine $H$, with
+
+$$
+H(\beta)=\frac{A+B\beta}{\sqrt D\sqrt{D+2\eta\beta}},
+\qquad A=1+pt,\qquad B=\frac{\eta(1+mt)}{1+m}.
+$$
+
+The axis relation is $\sqrt{1-\beta^2}\mu=t-\lambda\beta$. Since $A\eta-BD=\eta(1-t)(m-p)/(1+m)$, the squared scalar has the exact difference
+
+$$
+H(\beta)^2-H(0)^2=\frac{B^2\beta(\beta-\beta_2)}{D(D+2\eta\beta)},
+\qquad
+\beta_2=\frac{2A(1-t)(m-p)(1+m)}{\eta(1+mt)^2D}.
+$$
+
+For a uniform bound put $y=x^2$, $d=(1-m)/(1+m)$ and
+
+$$
+S=\frac{1+(2+d)y+y^2-dy^3}{(1+dy)^3},
+\qquad \beta_2=\frac{4x(m-p)S}{\ell(1+y)},\qquad 2\lambda=\frac{4xm}{\ell(1+y)}.
+$$
+
+The numerator minus denominator of $S$ is $2(1-d)y+(1-3d^2)y^2-(d+d^3)y^3$, so $|S-1|<3y$ for $x\le1/28$. Using $\ell>33/50$ gives $|\beta_2-2\lambda|<20x^3$, $|\lambda|<2.3x$ and $|\beta_2|<5x$. Consequently $Q(\beta_2)=1-\beta_2^2-(t-\lambda\beta_2)^2$ differs from $1-t^2$ by less than $279x^4$. Since $1-t^2>3.98x^2$, we get $Q(\beta_2)>3.6x^2$. This realizes the second preparation on the continuous signed sphere for this band of outer and middle lengths. The common Cayley calibration at any actual positive zero is in the band by $N(14)=0$. [@thm-ou-ch03-imported-rh]
+
+The second root has the sign of $m-p$. It coalesces with zero precisely at
+
+$$
+m_*=\frac{\sqrt{(1+x^2)^2+4x^2}-(1+x^2)}2=x^2-2x^4+O(x^6),
+$$
+
+from $m(1+m)=x^2(1-m)$. Uniformly on the stated band, $\beta_2=4x(m-p)[1+O(x^2)]/\ell$. If $m=(1+\nu)x^2$ for fixed $\nu>-1$ and $\nu\ne0$, this gives separation $4|\nu|x^3[1+O(x^2)]$. The two grouped overlap readings differ by $\ell\sin b\,\beta_2=8x^2(m-p)[1+O(x^2)]$. The signed difference of coarse S-arc times at unit speed is this quantity divided by $\ell$ up to relative $O(x^2)$. Its magnitude is order $x^2$ for fixed $m>0$, and order $x^4$ along the indicated scaling of $m$.
+
+At $m=p$, set $h=H(\beta)^2-H(0)^2$. For fixed $x$ the two local inverse branches at small $h>0$ obey $|\beta_\pm|=(1+x^2)\sqrt{h/p}+O_x(h)$. Their magnitudes differ by $2D\eta h/B^2$, from the quadratic $B^2\beta^2=hD(D+2\eta\beta)$. Also $H(0)=(1-p^2)/(1+p^2)$ and $dH^2/d\Theta=-\sin\Theta/2$, so $\Theta(0)-\Theta(\beta)=\frac{1-p}{2(1+p)}\beta^2+O_x(|\beta|^3)$. Each branch has angular inverse prefactor $\sqrt{2(1+p)/(1-p)}$, which tends to $\sqrt2$ as $x\to0$ after the local limit. [Coalescence and feasibility replay](../replay/two-coarsenings-clock-and-frame.py)
