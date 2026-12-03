@@ -24,6 +24,27 @@ $$
 
 例如取 $G=15$，沿单位坐标轴 $a$ 取有理单位旋子 $(1+xa)/(1-xa)$，其中 $x=9/(25m)$，$m$ 与 $15$ 互素。它模 $9$ 余 $+1$，模 $25$ 余 $-1$。全局符号的两种选择各有一个素数检验不通过。这一旋转属于 $H_{15}$ 且随 $m$ 增长趋于恒等，可在任意窄的带内单独实现。按同样的顶点同余条件，它与恒等旋转无法共用逐腿钟。
 
+### 接近上界的净转角能把每圈钟时和两腿之差约束到什么范围？ {#ou-arc-clock-near-equal-loop-costs}
+
+`MODEL` 在[有限次三角回路扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)中，取实数腿角并允许独立定向各圈法向。若另要求有理余弦，给定总钟时须满足 $e^{-T/(2K)}\in\mathbb Q$。记两腿的无量纲钟时为 $r_i=-\log\cos a_i$、$s_i=-\log\cos b_i$。一圈耗时 $L_i=2K(r_i+s_i)$。对 $N\ge2$，令 $X=T/(4K)$、$x_i=L_i/(4K)$、$v_i=(r_i-s_i)/2$、$\mu=X/N$，于是 $\sum_i x_i=X$、$|v_i|\le x_i$。置 $\psi(x)=f(4Kx)=\arctan(\sinh x)$，设 $S=N\psi(\mu)\le\pi$。若测得的主转角保证 $A\ge S-\epsilon$，则任意一圈的耗时与两腿失衡量 $(x,v)$ 满足
+$$
+ \arccos\frac{\cosh v}{\cosh x}+(N-1)\psi\!\left(\frac{X-x}{N-1}\right)\ge S-\epsilon .
+$$
+第一项是这一圈的球面盈角。由凹性，第二项是其余回路的转角之和所能达到的上界。给定该圈两腿后，令其余各圈均分总剩余钟时，每圈内两腿等长，再让各圈法向对齐。这一构造同时达到两项，其和不超过 $S\le\pi$。因此，对实测角的下界，上式给出的区域是精确的，含零长度腿的边界取作极限。[两腿钟时与球面盈角](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
+
+`ARGUED` 同一读数还能给出全部偏差的联合界
+$$
+ \sum_i\left[\frac{(x_i-\mu)^2(x_i+2\mu)}{6\cosh^2 X}
+      +\frac{v_i^2}{2\sinh x_i}\right]\le\epsilon .
+$$
+当 $x_i=0$ 时第二项取零。因为在 $[0,X]$ 上有 $-\psi''(x)=\sinh(x)/\cosh^2(x)\ge x/\cosh^2 X$，函数 $\psi(x)+x^3/(6\cosh^2 X)$ 为凹函数。对它在 $\mu$ 处的切线界求和即得第一项。记第 $i$ 圈转角为 $\Phi_i$，则 $(\cosh v_i-1)/\cosh x_i=\cos\Phi_i-\cos \psi(x_i)\le(\psi(x_i)-\Phi_i)\tanh x_i$。用 $\cosh v_i-1\ge v_i^2/2$ 并把两种损失相加，再用 $A\le\sum_i\Phi_i$ 即得所示界。
+
+在总时间缩小、偶数 $N$ 固定时，取两腿平衡、法向对齐的各圈，将耗时交替设为 $x_i=(1\pm c)\mu$，其中 $0<c<1$ 固定。由展开 $\psi(x)=x-x^3/6+O(x^5)$ 得 $S-A=Nc^2\mu^3/2+O(N\mu^5)$。此时 $A/S\to1$，各圈耗时仍偏离均值固定的比例。还可直接读出 $N^{-1}\sum_i[(x_i-\mu)/\mu]^2\le3\cosh^2(X)\epsilon/(N\mu^3)$。若 $X$ 有界且 $\epsilon=o(N\mu^3)$，前述界保证各圈耗时的相对均方偏差趋于零。若 $S>\pi$，则精确达到主角 $A=\pi$ 也允许各圈耗时不等。将等时分配稍微调成不等，仍有 $\sum_i \psi(x_i)>\pi$。在保持法向对齐时连续调节两腿之比，即可把转角之和降到 $\pi$。
+
+`CERT` 取 $K=1$、$N=3$、$T=12$、$\epsilon=0.001$ 弧度，各圈耗时的精确可行区间两端近似为 $3.79225810$ 和 $4.20811941$。在第一个不等式中取 $v=0$，分别在 $x=1$ 的两侧二分求根即可复算。按 $T(u)=-K\log\cos u$，两条去程弧各耗时 $Kr$、$Ks$。反向直达弧耗时 $K(r+s)$，使整圈耗时为 $2K(r+s)$。两条去程弧的读数差为 $K|r-s|=2K|v|$。若所选一圈恰好耗时 $4$，则两腿耗时差的绝对值至多为 $2\operatorname{arcosh}[\cosh(1)\cos(\psi(1)-0.001)]$，约为 $0.09693177$。
+
+[朝向损失界](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-finite-loop-orientation-loss)控制各回路法向不同所造成的其余角度亏损。
+
 ### 三坐标圆的观测等价可以保留哪些符号？ {#ou-rational-coordinate-circle-normal-core}
 
 `ARGUED` 令 $G$ 为有理单位四元数群，$K$ 为三条有理坐标圆生成的子群，观测类为 $gK$。如果只保留那些能逐槽替换的原有等价，最终还能把哪些有理状态视作同一个？单位元的等价类须是包含于 $K$ 的正规子群，最大的一个是所有共轭的交 $\bigcap_{g\in G}gKg^{-1}$。这里它恰为 $\{1,-1\}$。取其中元素 $x$，设最小公分母为 $D$。分别用 $r=(1+2i+2j)/3$ 和 $s=(1+2i+2k)/3$ 反复共轭。取任一 $t=r,s$，则 $t^{-n}xt^n$ 的坐标分母整除 $D3^{2n}$，而每项属于 $K$，分母与 3 互素。因此分母都整除 $D$。单位球上这样的格点有限，某两个共轭相等，于是 $x$ 与 $t$ 的某个正幂交换。为查这个幂的轴，置 $U_n=3^n(t^n+t^{-n})$。由 $t+t^{-1}=2/3$，有 $U_0=U_1=2$、$U_{n+2}=2U_{n+1}-9U_n$，故 $n\ge1$ 时 $U_n\equiv2^n\pmod3$。正幂若为实数就只能是 $\pm1$，这将使 $3\mid U_n$。所以两个幂分别保有 $i+j$ 和 $i+k$ 方向的非零虚部。与两者都交换的 $x$ 只能是实数，因为四元数交换要求虚部叉积为零。反过来，中心符号确实属于 $K$。保留这两个符号的商 $G/\{\pm1\}$ 因而给出原观测等价中最粗的可替换细化。 [核的计算与有理数例子](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366483900)
@@ -41,6 +62,14 @@ $$
 \max_{|w|\le n}v_3\!\left(\operatorname{den}(w^{-1}xw)\right)=\max(0,2n-s).
 $$
 共轭保留标量部，每个字母与其逆的分母均为 $3$，给出右侧上界。为使它取等，先从虚部分子中除掉共同的 $3^s$。余下的纯虚四元数模 $3$ 为非零迹零矩阵 $Y$，因为上述表示把 $1,i,j,k$ 映为四个线性无关的矩阵。在四条像直线中选一条不受 $Y$ 保持的 $L$，这总能做到，因为非标量二阶矩阵至多保持两条直线。令 $P$ 为对应字母的分子矩阵，$Q$ 为其逆字母的分子矩阵。两者秩一、迹为 $2$，故 $P^n=2^{n-1}P$、$Q^n=2^{n-1}Q$，且 $\ker Q=L=\operatorname{im}P$。于是 $Q^n Y P^n\ne0$ 对每一 $n\ge1$ 都成立。同一字母反复使用便达到上界。若在长度恰为 $n$ 的约化字中均匀选择一条路径，还能算出读数达到上界的比例。令 $r$ 为本原虚部的三个坐标中模 3 非零的个数。当 $2n>s$，对 $r=1,2,3$，所求比例依次为 $1,1/2,3/4$。写 $w=t_1\cdots t_n$，每个字母分子的秩一矩阵都是列乘行。相邻字母不互逆时两者的中间行列积非零，所以整字分子 $P$ 仍有秩一，像为首字母的直线 $L_{t_1}$。因此 $\operatorname{adj}(P)YP\ne0$ 等价于 $Y$ 不保持这条直线。由特征多项式 $\lambda^2+u^2+v^2+z^2$，三种情形各保有零、二、一条直线。每个首字母有 $3^{n-1}$ 个约化延伸，所以上述比例也给出一条无限非回头路径在所有 $2n>s$ 的深度同时达到上界的概率。 [约化路径的首字母计数](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368519395) 首次出现分母因子 $3$ 恰需 $\lfloor s/2\rfloor+1$ 步。这提供离开 $K$ 的证据。取 $h=3^s$，第一条坐标圆上的状态 $((1-h^2)+2h\,i)/(1+h^2)$ 说明这项等待可以任意长。 [最短检出深度与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367620290)
+
+分母指数究竟比上界低多少，也可沿着同一路径读出。令 $E=2n-s>0$，记实际指数为 $e(w)$，给定 $1\le m\le E$。先取纯虚整数四元数 $Y_{\mathbb Z}=(Dx-A)/3^s$。在 $\mathbb Z/3^m\mathbb Z$ 中取满足 $z^2=-2$ 且 $z\equiv1\pmod3$ 的唯一根。以 $i=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$、$j=\left(\begin{smallmatrix}1&z\\z&-1\end{smallmatrix}\right)$ 表示四元数，$k_{\mathbb H}=ij$。记 $Y$ 为 $Y_{\mathbb Z}$ 在此表示下的矩阵。取前 $k=\lceil m/2\rceil$ 个字母的整数分子乘积 $P_k$，记其矩阵的像为 $L$。则 $E-e(w)\ge m$ 恰在 $Y L\subseteq L$ 时成立。事实上 $P_k$ 有一个可逆元素，行列式 $3^{2k}$ 在此模数下为零，故其像是一个自由秩一的直和项。延伸约化字后，$P_n$ 的像包含于 $L$ 且模 3 非零，所以仍为 $L$，也正是 $\operatorname{adj}(P_n)$ 的核。
+
+在初态 $x=(-17+6i+6j)/19$ 上，所需前缀长度可以逐档检验。设 $J$ 是字首连续 $a^{\pm1}$ 的个数。这些字母与 $x$ 交换，余字若非空就从 $b^{\pm1}$ 起步并达到自身的上界，故 $e(w)=\max(0,2(n-J)-1)$。对均匀约化字，$\Pr(J=0)=1/2$，内档 $\Pr(J=j)=3^{-j}$（$1\le j<n$），而 $\Pr(J=n)=1/(2\cdot3^{n-1})$。比较 $a^n$ 与 $a^{k-1}b^{n-k+1}$，二者损失分别为 $2n-1$ 和 $2k-2$。它们共享前 $k-1$ 个字母，正好说明再少看一步便不足以判别这档损失。 [模素数幂的证明与整数算例](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369162795)
+
+沿一条无限路径，把各层像线按模数相容地拼起来，得到一条三进直线 $\ell$。若两条路径在共同的 $j$ 个字母后分开，余字的首字母给出模 3 不同的方向。左乘共同前缀的分子后，两根本原列向量的行列式恰含 $2j$ 个因子 3。所以路径在模 $3^{2j+1}$ 已经可区分。记 $M$ 为像线仍受 $Y$ 保持的最大模数指数，第一层即失败取零。若 $\ell$ 是特征线，则所有层都保持，分母指数始终为零。这样的路径至多两条。其余路径在全部深度满足 $e(w_n)=\max(0,2n-s-M)$。均匀非回头路径因而几乎必然以固定的损失进入斜率为二的增长。
+
+损失的尾概率可由平方同余估计。令 $N=u^2+v^2+z^2$，$R_m$ 为 $t^2\equiv-N\pmod{3^m}$ 的根数。由于 $Y$ 模三非标量，取一组基 $(v_0,Yv_0)$ 后，不变线的坐标正是 $(t,1)$。不同的 $\lceil m/2\rceil$ 字母前缀已在该模数下分开，故 $\Pr(M\ge m)\le R_m/(4\cdot3^{\lceil m/2\rceil-1})$。上述 $i+j$ 方向逐档达到此界，$\mathbb E M=3/2$。把虚部改成 $6j+6k$，保留同一标量部和分母，则平方和不变；模三有两条不变首线，模九却无一条首线不变，$M$ 以相同概率取零或一。 [不变线的计数与两种尾分布](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369422679)
 
 ## 哪些正整数标量输入能按两种次序执行四分之一转？ {#ou-registered-quarter-turn-integer-words}
 
