@@ -575,6 +575,8 @@ Thus each polynomial is nonzero somewhere. The complement of the union of their 
 
 For example take $L=(1+i+j+k)/2$ and $J=(1-i+j+k)/2$. Left-multiply the displayed input three times by $L$, or three times by $J$, treating each left multiplication as a native word with one endpoint leg. Both routes end at the negative input spinor. All consecutive lift overlaps are $1/2$ and both clock costs are $3K\log 2$. Their intermediate projective vertices differ. There is no native right move available to start transforming one route into the other. This gives a concrete limit on the classification by scalar time and lift parity when the available preparations are restricted. Allowing arbitrary continuous spinor preparations leads to a separate equivalence question.
 
+The native acute-arc section of Appendix G treats the angle gap from the identity seed $1$ with positive signed overlaps. It gives a four-leg witness with a common signed endpoint and constant arc speed (`CERT / NUM`), under the conditions of fixed seed $p=(-1,2,2,0)/3$, signed overlap $2/3$ per leg, and no repeated projective vertices. The section also derives the midpoint fidelity reading for that witness. [Native acute joins and midpoint fidelity in Appendix G](appendix-g-tft-rotation-parity.md#ou-native-acute-joins-midpoint-fidelity)
+
 ## Continuous preparations and retracing excursions {#ou-continuous-right-retracing}
 
 `ARGUED` With continuously selectable spinors, which clock totals and endpoint lifts can the observer actually prepare? Prescribe a start $p$, a terminal lift $r$ of the final projective axis and $K>0$. Write $d=\arccos(p\cdot r)\in[0,\pi]$. Count $N\geq2$ acute legs and allow a wait of zero length. A finite cost $T$ is attainable exactly when

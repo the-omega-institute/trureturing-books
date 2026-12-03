@@ -141,6 +141,10 @@ $$
 
 迹 $7+1=8$ 与 [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 的八卦限计数形成对照。行列式 $\det(\mathbf M)=1$ 使两个特征根 $\mu_+=4+\sqrt{15}\approx7.872983$ 与 $\mu_-=4-\sqrt{15}\approx0.127017$ 的乘积为 $1$。$\boldsymbol{\Sigma}_{\mathrm{Klein}}$ 每步交换相对定向符号，两步后符号复原而层级已变，计数的主增长因子为 $\mu_+^2=31+8\sqrt{15}$。把两步分别比作 $360^\circ$ 与 $720^\circ$ 是 MODEL 读法。连续圆周提升和离散螺旋状态各有自己的定理（[@thm-ch30-spectre-klein-cut-project-double-cover-anchors]）。
 
+<a id="ch30-spectre-prime-stopping-frames"></a>
+
+**六位地址的到达类型。** `MODEL` 把 §30.10.1 的六位帧分成两个有序的三位槽号 $(u,v)$，依次在两层替换中选槽。$S$ 有七个 $S$ 槽和一个 $M$ 槽，$M$ 有六个 $S$ 槽、一个 $M$ 槽和一个空槽。以 $S$ 为根，登记数从 $1$ 起步。两槽都走通才把到达子胞当作新根，并按到达类型乘 $2$（$S$）或 $3$（$M$）。首次遇空就结束，登记数保持原值，终帧按完整六位字计数。若第一槽为空，八种预写的第二槽仍各算一个输入字。登记数 $N=2^p3^q$ 恢复两类到达次数 $p,q$ 和成功深度 $p+q$。两种成功次序 $SM$ 与 $MS$ 都可实现，并且都登记为 $6$。槽号接线只使用类型表。[六位帧的重置与停帧读数](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#ch30-spectre-single-port-stopping-readout) · [八槽接线表](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [两素数停帧登记](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
 **保留九种子词的周期反例（手工推导）。** 克莱因条纹的滑移反射平方是非零平移。即使要求九种有序子词都可识别、每一步父子标架都反定向，拼砖仍可有平移周期。把实验的九条规则按槽序读作替换 $\sigma$，只在 $\Gamma$ 的规则中删去第三个空槽。[实验的 RULES](https://github.com/the-omega-institute/trureturing-books/blob/06e8efd21c3ff5129fdd334732e7b5353318fcad/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js#L374-L386)
 
 | 父类 | 子类词 |

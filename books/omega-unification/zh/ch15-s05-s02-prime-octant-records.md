@@ -47,6 +47,104 @@ $$
 
 若让两个读头接收同一串六位字，两者能继续多久？只要 Chair44 的候选标签仍有多个且 Spectre 槽仍合法，就保留这条历史。依次写出单砖的 Mystic 槽、Mystic 自身的 Mystic 槽和空槽。`CERT` 两种接线 $(0,1,0),(7,6,7)$ 在两帧后均留下 $362/4096$ 的历史；若两端各自独立取字，该概率高出 $4953/1048576$。`ARGUED` 逐帧迭代联合转移矩阵可得，两种接线在各帧的首次停止时间分布相同，平均为 $10909873/5248320$ 帧。格指数却能区分它们。按 $z=2^{-s}$ 标记存活前缀，前者的正实收敛半径是 $(3969/64)^{1/3}$，后者的是 $(\sqrt{249}-1)/2$。联合计数用书中的低位优先 Chair44 前缀和从根向下的 Spectre 槽。若在枚举中反转整个字，一端用图像向前更新时，另一端须用原像检验给定根的可行性。[联合转移与两帧直接复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7372485252)
 
+<a id="ou-spectre-prime-stopping-boundary"></a>
+
+**按到达类型计数的 Landau 边界。** `MODEL` 沿用两类型槽表，从 $S$ 及登记数 $1$ 起步。每个字由两个有序的三位槽号组成。两槽都走通才重置到到达子胞，登记数在到达 $S$ 时乘 $2$，到达 $M$ 时乘 $3$。历史在首个遇空的帧结束，终帧保留完整六位，首槽已空也逐个计入八种预写的第二槽，登记数保持原值。令 $a_N$ 计数首次失败时登记为 $N$ 的完整历史，每条历史权重为一。$N=2^p3^q$ 唯一确定成功深度 $p+q$，所以每个 $a_N$ 有限。对实数 $X\ge1$，令 $V(X)=\sum_{N\le X}a_N$。[两素数停帧模型](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886) · [同一帧字的格指数读数](#ou-spectre-lattice-index-clock)
+
+`ARGUED` 矩阵的列记起始类型，行记到达类型。成功列和对 $64$ 取补得到失败行 $f=(1,9)$。令 $x=2^{-s},\ y=3^{-s}$，$e_S=(1,0)^{\mathsf T}$，在绝对收敛域内对成功深度求矩阵几何和，得
+
+$$
+H(s)=\begin{pmatrix}55x&48x\\8y&7y\end{pmatrix},\qquad
+F(s)=\sum_{N\ge1}a_N N^{-s}=f(I-H(s))^{-1}e_S
+=\frac{1+65y}{D(s)},\qquad D(s)=1-55x-7y+xy .
+$$
+
+`CERT` 从 $S$ 起步，零次成功后有 $a_1=1$。一次成功分别贡献 $a_2=55$、$a_3=8\cdot9=72$。两次成功的次序 $SM$ 后有 $55\cdot8\cdot9=3960$ 条首败历史，$MS$ 后有 $8\cdot48\cdot1=384$ 条，合为 $a_6=4344$。[完整终帧的整数复算](#ou-spectre-terminal-word-replay)
+
+`ARGUED` 实参数上，正矩阵 $H(s)$ 的 Perron 根严格递减，因 $H(5)$ 的左上元 $55/32>1$，其 Perron 根大于 $1$，而 $H(6)$ 的两列和均小于 $1$。因此有唯一的 $\sigma\in(5,6)$ 使 Perron 根等于 $1$。此处另一特征值为 $6^{-\sigma}$，将 $x,y$ 取在 $s=\sigma$ 处可得 $D'(\sigma)=(55-y)x\log 2+(7-x)y\log 3>0$，实极点为单极点。逐项取模后，正矩阵 $H(\Re s)$ 的几何和控制 $\Re s>\sigma$ 的绝对收敛。正系数与实极点给出 $\Re s\le\sigma$ 时绝对和发散，因此 $\sigma$ 是绝对收敛横坐标。若 $H(\sigma+it)z=z$ 有非零解，取模得到 $|z|\le H(\sigma)|z|$。用正左 Perron 向量配对迫使等号，矩阵正性使 $|z|$ 的两分量均非零。各行三角等号于是迫使两条自环相位满足 $2^{-it}=3^{-it}=1$。素因数唯一分解给出 $t=0$，故延拓函数在整条边界线上只有实点这一极点。[矩阵几何和与边界等号](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+`ARGUED` 令 $U(t)=0$（$t<0$），$U(t)=V(e^{t/\sigma})$（$t\ge0$）。它非降且右连续，在 $t=0$ 有质量 $a_1$ 的原子。含此原子的 Laplace–Stieltjes 变换为 $F(\sigma z)$。减去 $C/(z-1)$ 后，它在 $\Re z=1$ 的每一点解析延拓。由 Wiener–Ikehara 定理，沿实数 $X\to\infty$ 有
+
+$$
+V(X)\sim CX^\sigma,\qquad C=\frac{1+65\,3^{-\sigma}}{\sigma D'(\sigma)}>0 .
+$$
+
+[Korevaar（2006），Wiener–Ikehara 定理 5.1](https://pure.uva.nl/ws/files/3884512/41210_S0002_9939_05_pdf#page=9) · [累计主项推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+`NUM` 对 $D$ 的实零点二分并计算导数，得到 $\sigma\approx5.798700972,\ C\approx0.2745598503$。[实根与留数的数值](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+`ARGUED` 只数至少走通两帧的首败历史时，对每个实数 $X\ge3$，恰去掉零次和一次成功的 $1+55+72=128$ 条，故仍有同一主项。这给出深类中已经首败的完整历史的单位权主项。固定长度的单端记录还把截断时仍存活的前缀归入深类。[浅类的精确首败计数](#ou-spectre-terminal-word-replay) · [单端钟的三类合同](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386968963)
+
+**余项的固定幂次与跳跃。** `ARGUED` 由 $\log3/\log2$ 的无理性，取 $t_m=2\pi q_m/\log2\to\infty$，使整数 $q_m$ 满足 $q_m\log3/\log2$ 到最近整数的距离趋零。平移后的分母与分子在紧集上一致趋回原函数。在以 $\sigma$ 为中心逐次缩小的圆盘上应用 Rouché 定理，得到分子未消去的一列非实极点。绝对收敛域和边界唯一性迫使它们从左侧逼近 $\Re s=\sigma$。对任何固定 $\delta>0$，若实截止有 $V(X)-CX^\sigma=O(X^{\sigma-\delta})$，则
+
+$$
+F(s)-\frac{Cs}{s-\sigma}=s\int_1^\infty (V(x)-Cx^\sigma)x^{-s-1}\,dx
+$$
+
+给出 $\Re s>\sigma-\delta$ 的全纯延拓，与这些极点矛盾。[近共振极点与 Mellin 积分](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+`ARGUED` 用 $\ell=(1,48\,2^{-\sigma}/(1-7\,3^{-\sigma}))$ 把 $H(\sigma)$ 变成列随机矩阵 $P_{ij}=\ell_iH(\sigma)_{ij}/\ell_j$。从 $S$ 启动，令 $W_j$ 数前 $j$ 步到达 $M$ 的次数。展开矩阵中的槽字重数，逐帧相乘得到每条成功前缀的链质量 $\ell_iN^{-\sigma}$，其中 $i$ 是末态。由 $\sigma>5$ 得 $\ell_M<2$，故两类末态均有 $f_i/\ell_i\ge1$。乘入完整终帧数 $f_i$，得 $a_NN^{-\sigma}\ge\Pr(W_j=v)$，其中 $N=2^{j-v}3^v$。二态链的第二特征值为 $\rho=6^{-\sigma}$。相隔 $h$ 步的到达指示量的协方差等于 $\rho^h$ 乘较早指示量的方差，所以 $\operatorname{Var}(W_j)\le j(1+\rho)/(4(1-\rho))<j/3$。切比雪夫不等式把至少 $2/3$ 的质量放在距均值不超过 $\sqrt j$ 的区间内，区间至多有 $2\sqrt j+1$ 个整数。于是每个 $j\ge1$ 都有某个 $v\in\{0,\ldots,j\}$ 的点质量至少为 $2/(9\sqrt j)$。由 $\log N\ge j\log 2$ 和成功深度的唯一性，无穷多个不同的整数 $N$ 满足
+
+$$
+a_N\ge\frac{2\sqrt{\log2}}9\,\frac{N^\sigma}{\sqrt{\log N}} .
+$$
+
+[逐字链权与二态方差](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387957573)
+
+`ARGUED` 记 $E(X)=V(X)-CX^\sigma$。在上述每个 $N$，$E(N)-E(N^-)=a_N$，故两侧至少有一侧的绝对误差不小于 $a_N/2$，左侧取极限。对于整数截止，$E(N)-E(N-1)=a_N-O(N^{\sigma-1})$，扣去的量为 $o(N^\sigma/\sqrt{\log N})$。由于 $N-1$ 与 $N$ 的归一化尺度渐近相同，实数和整数截止都满足
+
+$$
+\limsup_{\substack{X\to\infty\\X\in\mathcal D}}
+\sqrt{\log X}\left|\frac{V(X)}{X^\sigma}-C\right|
+\ge\frac{\sqrt{\log2}}9,\qquad \mathcal D\in\{\mathbb R,\mathbb Z\}.
+$$
+
+[实截止两侧与整数截止](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387957573)
+
+<a id="ou-spectre-lattice-index-clock"></a>
+
+**同一组六位字的格指数钟。** `MODEL` 固定八槽接线，从 $S$ 起步，独立均匀抽取六位帧。深度 $h$ 只保留 $h$ 帧均走通的前缀，含 $h=0$ 的空前缀。每帧 $(u,v)$ 的中心选择数为 $k=\operatorname{popcount}(u\mathbin{\&}v)$，一路累计为 $K=\sum k$，对应格指数 $2^K$。每条尚存前缀对 $T(s)$ 的实际贡献是 $64^{-h}2^{-sK}$，其中 $64^{-h}$ 是原抽样的概率。令 $A(z)_{ij}$ 为从 $j$ 到 $i$ 的成功帧的 $z^k$ 之和，$z=2^{-s}$。用首个非平凡零点 $\rho_1$ 的中心化坐标 $s=\rho_1-1/2$ 作谱读数的标定。 [格指数标权与零点标定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918)
+
+`ARGUED` 对深度求和得 $T(s)=\mathbf{1}^{\mathsf T}(I-A(2^{-s})/64)^{-1}e_S$，其中虚轴上的级数绝对收敛，因为每种起始类型至多有 $63$ 个成功字。[格指数的逐帧权重与转移矩阵](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918)
+
+`NUM` 取首个正零点纵坐标 $\gamma_1\approx14.134725141734694$。经典 RH 给出该零点的横坐标 $1/2$，故校准参数为 $s=i\gamma_1$。按 $S$ 的 Mystic 槽、$M$ 的 Mystic 槽、$M$ 的空槽列接线，$(0,1,0)$ 与 $(7,6,7)$ 的 $T(i\gamma_1)$ 读数分别约为 $1.097860331+0.087575967i$ 与 $1.147545063+0.078227631i$。[LMFDB 零点表](https://www.lmfdb.org/zeros/zeta/) · [两套接线及第一正零点的读数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+对实际素幂阶梯 $\psi(X)=\sum_{n\le X}\Lambda(n)$，同一经典 RH 定理另给出 Schoenfeld 界的 RH 参数。对每个实数 $X\ge5000$，有 $|\psi(X)-X|\le(7/8)\sqrt X\log^2 X$。[Schoenfeld 的实截止界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)
+
+`ARGUED` 单位权停帧计数的主项和余项使用两类型槽表、正系数及其转移矩阵。 [单位权停帧计数的输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+<a id="ou-spectre-terminal-word-replay"></a>
+
+**完整终帧的整数复算。** `CERT` 下列程序用接线 $(0,1,0)$，从 $S$ 起步，逐个列举成功深度 $0,1,2$ 的输入。每条历史的最后一帧遍历全部六位字，即使首槽遇空也遍历预写的第二槽。输出键是逐帧到达类型串，空串对应首帧失败。[槽接线输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [完整失败字约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+~~~python
+from collections import Counter
+from itertools import product
+
+slots = {
+    "S": ("M",) + ("S",) * 7,
+    "M": (None, "M") + ("S",) * 6,
+}
+frames = tuple(product(range(8), repeat=2))
+counts = Counter()
+for depth in range(3):
+    for words in product(frames, repeat=depth + 1):
+        state, arrivals = "S", ""
+        for frame_index, (u, v) in enumerate(words):
+            child = slots[state][u]
+            state = None if child is None else slots[child][v]
+            if state is None:
+                if frame_index == depth:
+                    counts[arrivals] += 1
+                break
+            arrivals += state
+
+assert counts == {"": 1, "S": 55, "M": 72,
+                  "SS": 3025, "SM": 3960, "MS": 384, "MM": 504}
+assert counts["SM"] + counts["MS"] == 4344
+print(dict(sorted(counts.items())))
+~~~
+
 `MODEL` 把 §30.9.2 中反复嵌入第二个子槽的 $\Delta$ 根记为地址零，从每个正整数地址 $n$ 向右读含起点在内的 25 格。固定标定后，旋量的负号读数等价于 $0<\{(n+289)\alpha+(1-\alpha)/6\}<d$，其中 $\alpha=4-\sqrt{15}$，$d=\alpha^4=496\alpha-63$。[窗口标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364536935)
 
 `ARGUED` 同一符号行换一把等距刻尺，累计误差会怎样？从任一正地址出发，每隔 $q$ 格取样，记 $N$ 次采样的命中数为 $C(N)$。任何正整数步长都给极限频率 $d$。而 $|C(N)-Nd|$ 对所有 $N$ 有界的充要条件是 $q\mid496$。采样相位每步转过 $q\alpha$ 圈。若 $q\mid496$，窗的两个端点在圆周上相隔 $496/q$ 个采样步，计数和中的内部项相消；反向由无理转动的区间判据得到。逐格读取时，在所有起点和窗长上取绝对误差的上确界，得到 $1+495d$；每隔三格读取时，每个余类自身的绝对误差都无界。[步长判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364972925) · [连续窗的锐界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364934863)

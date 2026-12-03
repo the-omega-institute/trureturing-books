@@ -80,6 +80,20 @@ $$
 
 逆映射与复合式均由正归一化的尺度相消得到。把末拍 $L=3$ 的胞作为下一帧 $L'=0$ 的母胞。若下一帧的局部列矩阵为 $M$，则原始坐标中的新胞由 $BM$ 表示。从固定根胞出发，$k$ 帧每帧各有 $64$ 种选择，给出 $64^k=2^{6k}$ 条有序路径。不同路径在首次分叉时进入内部互不相交的子胞。要从定长记录恢复每次重置后的母胞，至少需要 $6k$ 位。每帧存六位，再按顺序重建列矩阵，即达到此下界。
 
+<a id="ch30-spectre-single-port-stopping-readout"></a>
+
+**单端钟能辨认哪几类停帧？** `MODEL` 把同一六位字送进 §30.9.2 的替换槽，从 $S$ 起步，在 §30.8 的交线仪上固定记录长度 $n\ge2$。最初连续走通的 $j$ 帧记 $+1$，首次失败和此后直到截断的位置都记 $-1$。$j=n$ 表示截至第 $n$ 帧仍存活。$S$ 有回到 $S$ 的成功帧，也有失败帧，所以每个 $j=0,\ldots,n$ 都能实现。令 $H_n=\sum_{r=0}^{n-1}8^{-r}$，$S_j=2\sum_{r=0}^{j-1}8^{-r}-H_n$。单端只报告 $Y=AS_j$，加性误差为零。交线增益 $A\in[a,b]$ 在一条历史内固定，每个候选可各自拟合区间内的增益。[六位替换槽](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#ch30-spectre-prime-stopping-frames) · [§30.8.2 交线几何](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#sec-ch30-8-2) · [单端读数合同](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386968963)
+
+`CERT` 固定几何给出 $[a,b]=[W(1),W(-1)]$，其中 $W$ 是壁侧与颈侧的高度差。将外包端点 $1.69771152929<a<1.69771152932$、$1.77992246392<b<1.77992246395$ 代入即得 $7b/8<31a/28$ 和 $32a<31b$。[全区间单调性核验](https://github.com/the-omega-institute/trureturing-books/blob/3a354252bf638515196431ad49dcf11c378144a2/books/quantum-geometry/replay/klein-bottle-crossing-gap.py#L349) · [固定版本端点核验](https://github.com/the-omega-institute/trureturing-books/blob/3a354252bf638515196431ad49dcf11c378144a2/books/quantum-geometry/replay/klein-bottle-crossing-gap.py#L453) · [交线增益定标](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386626722) · [有理端点比较](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386968963)
+
+`ARGUED` 对每个 $n\ge2$，有 $S_0<0<S_1\le7/8$，而 $2\le j\le n$ 时有 $31/28\le S_j\le H_n<8/7$。第一个端点不等式保证首帧失败、恰好走通一帧、至少走通两帧三类的报告区间互不相交。第二个不等式给出 $aH_n<8a/7<31b/28\le bS_j$。又有 $aS_j\le aH_n$，所以同一个报告 $Y=aH_n$ 对每个 $j=2,\ldots,n$ 都可实现，取该候选的固定增益 $A=aH_n/S_j$ 即可。[三类分离与最坏报告](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386968963)
+
+`MODEL` 若要给三类赋概率，先独立抽取 $n$ 帧，每帧在全部 $64$ 个六位字上均匀抽样，停帧后的字仍属于样本。此处只给帧字赋概率。
+
+`CERT` 从 $S$ 起步有 $63$ 个首帧成功字和 $3905$ 个两帧均成功的有序前缀。在 $4096$ 个等可能的两帧输入中，三类分别占 $64/4096,\ 127/4096,\ 3905/4096$。[「三类边界与存活计数」复算块](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386968963)
+
+`ARGUED` 对任意 $n\ge2$，三类由前两帧决定。每个两帧前缀都有 $64^{n-2}$ 种等概率延续，故上述三项概率适用于整条记录。 [独立均匀帧字与三类概率](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386968963)
+
 §30.7 实验卡 5 的程序 $[2/3]$ 从 $27$ 经 $18,12$ 到 $8$ 后停机，只计细分层级。本节实验另用优先分数表 $[3/2,5/2]$ 从 $2^{30}$ 出发，每次选中首项，30 步后停在 $3^{30}$。要让每帧读出任意一个三位分支字，可把预先给定的数字装入一条有限带，再用 §38.14 的 $\Omega\text{-FRACTRAN}$ 逐位读出。取带符号的利普希茨整四元数环 $\mathcal R=\mathbb Z[\mathbf i,\mathbf j,\mathbf k]$ 为状态域，每拍执行使右乘结果留在 $\mathcal R$ 的第一条指令。以下是手工推导的地址读取模型。[§30.7.3 实验卡 5](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-3)、[§38.14.2](ch38-s14-omega-fractran-observer-rational-isa.md#sec-ch38-14-2)
 
 取 $\mathsf{A}=1+2\mathbf i$、$\mathsf{B}=1+2\mathbf j$，将 $0,1,2,3$ 依次编码为 $U_0=\mathsf{AA}$、$U_1=\mathsf{AB}$、$U_2=\mathsf{BA}$、$U_3=\mathsf{BB}$。块内按书写次序相乘，如 $U_1=\mathsf A\mathsf B$。对任意 $m\ge0$ 及待读序列 $d_1,\dots,d_{3m}$，从 $q_0=s_0U_{d_{3m}}\cdots U_{d_1}$ 出发。各块按读取次序逆排，空积取 $1$。取阶段素数 $(s_0,s_1,s_2,s_3)=(3,7,11,13)$。固定指令表按编号升序排列。

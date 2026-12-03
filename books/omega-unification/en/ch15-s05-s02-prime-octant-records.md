@@ -47,6 +47,104 @@ The two-type Spectre substitution admits an explicit wiring of the same six bits
 
 How long can both readers continue when they receive the same sequence of six-bit words? Keep a history while Chair44 still admits several labels and the Spectre slot is legal. List the Mystic slot of a single tile, the Mystic slot of a Mystic and the empty slot in that order. `CERT` Both wirings $(0,1,0),(7,6,7)$ retain a fraction $362/4096$ of histories after two frames. Giving the readers independent words raises this probability by $4953/1048576$. `ARGUED` Iterating the joint transition matrix gives the same first-stop distribution for the two wirings at every frame count, with a mean of $10909873/5248320$ frames. Weighting the surviving prefixes by their lattice index distinguishes them. With $z=2^{-s}$ the positive real radius of convergence is $(3969/64)^{1/3}$ for the first wiring and $(\sqrt{249}-1)/2$ for the second. The joint count uses low-order Chair44 offsets and Spectre slots read outward from the root. When the entire word is reversed for enumeration, one reader updates by images while the other uses preimages to test whether the prescribed root is admissible. [Joint transitions and direct two-frame replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7372485252)
 
+<a id="ou-spectre-prime-stopping-boundary"></a>
+
+**The Landau boundary for counts by arrival type.** `MODEL` Use the two-type slot table, starting at $S$ with register $1$. A word specifies two ordered three-bit slots. Only after both selections succeed does the resulting child become the new root. Multiply the register by $2$ for arrival at $S$ and by $3$ for arrival at $M$. The history ends on the first frame that encounters a vacancy. Count all six bits of that frame, including each of the eight possible prewritten second slots if the first slot is vacant, and leave the register unchanged. Let $a_N$ count complete histories with register $N$ at first failure, with unit weight per history. The product $N=2^p3^q$ determines the successful depth $p+q$, so each $a_N$ is finite. For real $X\ge1$, set $V(X)=\sum_{N\le X}a_N$. [Two-prime stopping model](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886) · [Lattice-index reading on the same frames](#ou-spectre-lattice-index-clock)
+
+`ARGUED` Columns denote starting types and rows denote arrival types. Subtract each successful column sum from $64$ to get the failure row $f=(1,9)$. Set $x=2^{-s},\ y=3^{-s}$ and $e_S=(1,0)^{\mathsf T}$. In the region of absolute convergence, sum the matrix geometric series over successful depths to obtain
+
+$$
+H(s)=\begin{pmatrix}55x&48x\\8y&7y\end{pmatrix},\qquad
+F(s)=\sum_{N\ge1}a_N N^{-s}=f(I-H(s))^{-1}e_S
+=\frac{1+65y}{D(s)},\qquad D(s)=1-55x-7y+xy .
+$$
+
+`CERT` Starting at $S$, zero successes give $a_1=1$. One success gives $a_2=55$ and $a_3=8\cdot9=72$. Two successes in order $SM$ yield $55\cdot8\cdot9=3960$ histories ending at first failure, and order $MS$ yields $8\cdot48\cdot1=384$. Together they give $a_6=4344$. [Exact replay with complete terminal words](#ou-spectre-terminal-word-replay)
+
+`ARGUED` For real parameters the Perron root of the positive matrix $H(s)$ decreases strictly. At $5$, the top left entry $55/32>1$ puts the Perron root above $1$. At $6$, both column sums are below $1$. There is a unique $\sigma\in(5,6)$ at which the Perron root equals $1$. The other eigenvalue there is $6^{-\sigma}$, and $D'(\sigma)=(55-y)x\log 2+(7-x)y\log 3>0$ with $x,y$ evaluated at $s=\sigma$. The real pole is simple. Taking absolute values bounds the series by the geometric sum for $H(\Re s)$ when $\Re s>\sigma$. The nonnegative coefficients and the real pole imply divergence of the absolute sum for $\Re s\le\sigma$, so $\sigma$ is its abscissa of absolute convergence. If $H(\sigma+it)z=z$ has a nonzero solution, take entrywise moduli to get $|z|\le H(\sigma)|z|$. Pairing with the positive left Perron vector forces equality, and positivity of the matrix makes both moduli nonzero. Equality in each row's triangle inequality then forces the self-loop phases $2^{-it}=3^{-it}=1$. Unique prime factorization gives $t=0$, so the continuation has only the real pole on the entire boundary line. [Matrix series and equality on the boundary](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+`ARGUED` Set $U(t)=0$ for $t<0$ and $U(t)=V(e^{t/\sigma})$ for $t\ge0$. This function is nondecreasing and right-continuous, with an atom of mass $a_1$ at $t=0$. Its Laplace–Stieltjes transform, including that atom, is $F(\sigma z)$. After subtraction of $C/(z-1)$ it extends analytically through every point of $\Re z=1$. Wiener–Ikehara gives, as real $X\to\infty$,
+
+$$
+V(X)\sim CX^\sigma,\qquad C=\frac{1+65\,3^{-\sigma}}{\sigma D'(\sigma)}>0 .
+$$
+
+[Korevaar (2006), Wiener–Ikehara Theorem 5.1](https://pure.uva.nl/ws/files/3884512/41210_S0002_9939_05_pdf#page=9) · [Derivation of the cumulative main term](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+`NUM` Bisecting the real zero of $D$ and evaluating the derivative gives $\sigma\approx5.798700972,\ C\approx0.2745598503$. [Numerical real root and residue](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+`ARGUED` Counting only first-failure histories with at least two successes removes exactly $1+55+72=128$ histories of depth zero or one for every real $X\ge3$. This gives the unit-weight main term for complete first-failure histories in the deep class. At a fixed recording length the single-port clock also puts prefixes still alive at the cutoff in that class. [Exact shallow first-failure counts](#ou-spectre-terminal-word-replay) · [Three classes of the single-port clock](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386968963)
+
+**Fixed powers and jumps in the remainder.** `ARGUED` Since $\log3/\log2$ is irrational, there are integers $q_m$ with $t_m=2\pi q_m/\log2\to\infty$ and with the distance from $q_m\log3/\log2$ to the nearest integer tending to zero. The translated denominators and numerators converge uniformly to their originals on compact sets. Apply Rouché's theorem on successively smaller disks about $\sigma$ to obtain nonreal poles with nonzero numerator. Absolute convergence in the right half-plane and uniqueness on the boundary force the poles to approach $\Re s=\sigma$ from the left. For any fixed $\delta>0$, a bound $V(X)-CX^\sigma=O(X^{\sigma-\delta})$ for real cutoffs would give the holomorphic extension
+
+$$
+F(s)-\frac{Cs}{s-\sigma}=s\int_1^\infty (V(x)-Cx^\sigma)x^{-s-1}\,dx
+$$
+
+to $\Re s>\sigma-\delta$, in contradiction with those poles. [Near-resonant poles and the Mellin integral](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+`ARGUED` Use $\ell=(1,48\,2^{-\sigma}/(1-7\,3^{-\sigma}))$ to turn $H(\sigma)$ into the column-stochastic matrix $P_{ij}=\ell_iH(\sigma)_{ij}/\ell_j$. Start at $S$ and let $W_j$ count arrivals at $M$ during the first $j$ steps. Expanding the transition multiplicities and multiplying along a successful prefix gives its chain mass $\ell_iN^{-\sigma}$, where $i$ is the terminal type. Since $\sigma>5$, we have $\ell_M<2$ and hence $f_i/\ell_i\ge1$ for each terminal type. Counting the $f_i$ complete terminal words then gives $a_NN^{-\sigma}\ge\Pr(W_j=v)$ for $N=2^{j-v}3^v$. The second eigenvalue is $\rho=6^{-\sigma}$. The covariance of arrival indicators $h$ steps apart is $\rho^h$ times the variance of the earlier indicator, giving $\operatorname{Var}(W_j)\le j(1+\rho)/(4(1-\rho))<j/3$. Chebyshev's inequality puts at least $2/3$ of the mass within $\sqrt j$ of the mean, an interval containing at most $2\sqrt j+1$ integers. For every $j\ge1$, some $v\in\{0,\ldots,j\}$ therefore has point mass at least $2/(9\sqrt j)$. Since $\log N\ge j\log 2$ and each $N$ determines its successful depth, infinitely many distinct integers $N$ satisfy
+
+$$
+a_N\ge\frac{2\sqrt{\log2}}9\,\frac{N^\sigma}{\sqrt{\log N}} .
+$$
+
+[Chain weights for individual words and the two-state variance](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387957573)
+
+`ARGUED` Write $E(X)=V(X)-CX^\sigma$. At each such $N$, $E(N)-E(N^-)=a_N$, so the absolute error on at least one side is at least $a_N/2$, using the left limit on that side. For integer cutoffs, $E(N)-E(N-1)=a_N-O(N^{\sigma-1})$, with the subtracted term $o(N^\sigma/\sqrt{\log N})$. The normalization scales at $N-1$ and $N$ are asymptotically equal, so the bound holds for both real and integer cutoffs.
+
+$$
+\limsup_{\substack{X\to\infty\\X\in\mathcal D}}
+\sqrt{\log X}\left|\frac{V(X)}{X^\sigma}-C\right|
+\ge\frac{\sqrt{\log2}}9,\qquad \mathcal D\in\{\mathbb R,\mathbb Z\}.
+$$
+
+[Left limits at real cutoffs and adjacent integer cutoffs](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387957573)
+
+<a id="ou-spectre-lattice-index-clock"></a>
+
+**A lattice-index clock on the same six-bit words.** `MODEL` Fix the eight-slot wiring, start at $S$, and draw independent uniform six-bit frames. At depth $h$ retain only prefixes in which all $h$ frames succeed, including the empty prefix at $h=0$. The central-choice count in a frame $(u,v)$ is $k=\operatorname{popcount}(u\mathbin{\&}v)$. The prefix has total $K=\sum k$ and lattice index $2^K$. Its contribution to $T(s)$ is $64^{-h}2^{-sK}$, where $64^{-h}$ is its probability under the original draws. Let $A(z)_{ij}$ sum $z^k$ over successful frames from $j$ to $i$, with $z=2^{-s}$. Calibrate the spectral readout at the centered coordinate $s=\rho_1-1/2$ of the first nontrivial zero in the upper half-plane. [Lattice-index weights and zero calibration](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918)
+
+`ARGUED` Summing over depths gives $T(s)=\mathbf{1}^{\mathsf T}(I-A(2^{-s})/64)^{-1}e_S$, with absolute convergence on the imaginary axis since each starting type has at most $63$ successful words. [Frame weights and the lattice-index transfer matrix](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918)
+
+`NUM` Use the first positive zero ordinate $\gamma_1\approx14.134725141734694$. Classical RH supplies the zero's real part $1/2$, giving the calibration parameter $s=i\gamma_1$. List the Mystic slot of $S$, the Mystic slot of $M$, and the vacant slot of $M$ in that order. The wirings $(0,1,0)$ and $(7,6,7)$ give $T(i\gamma_1)$ about $1.097860331+0.087575967i$ and $1.147545063+0.078227631i$, respectively. [LMFDB zero table](https://www.lmfdb.org/zeros/zeta/) · [Two wirings and readings at the first positive zero](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+For the actual prime-power staircase $\psi(X)=\sum_{n\le X}\Lambda(n)$, the same classical RH theorem also supplies the RH argument to Schoenfeld's bound. For every real $X\ge5000$, it gives $|\psi(X)-X|\le(7/8)\sqrt X\log^2 X$. [Schoenfeld's bound for real cutoffs](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)
+
+`ARGUED` The unit-weight stopping count's main term and remainder use the two-type slot table, the nonnegative coefficients, and their transfer matrix. [Inputs to the unit-weight stopping count](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+<a id="ou-spectre-terminal-word-replay"></a>
+
+**Exact replay with complete terminal words.** `CERT` The program uses wiring $(0,1,0)$ and starts at $S$. It enumerates inputs at successful depths $0,1,2$. The last frame ranges over all six-bit words, including every prewritten second slot when the first slot is vacant. The output keys give the sequence of arrival types, with the empty string denoting failure on the first frame. [Slot wiring input](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [Complete terminal word convention](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
+~~~python
+from collections import Counter
+from itertools import product
+
+slots = {
+    "S": ("M",) + ("S",) * 7,
+    "M": (None, "M") + ("S",) * 6,
+}
+frames = tuple(product(range(8), repeat=2))
+counts = Counter()
+for depth in range(3):
+    for words in product(frames, repeat=depth + 1):
+        state, arrivals = "S", ""
+        for frame_index, (u, v) in enumerate(words):
+            child = slots[state][u]
+            state = None if child is None else slots[child][v]
+            if state is None:
+                if frame_index == depth:
+                    counts[arrivals] += 1
+                break
+            arrivals += state
+
+assert counts == {"": 1, "S": 55, "M": 72,
+                  "SS": 3025, "SM": 3960, "MS": 384, "MM": 504}
+assert counts["SM"] + counts["MS"] == 4344
+print(dict(sorted(counts.items())))
+~~~
+
 `MODEL` Give address zero to the root $\Delta$ that repeatedly occupies its parent's second slot in §30.9.2. Read 25 tiles to the right from each positive address $n$, including the starting tile. Under the fixed calibration, a negative spinor reading occurs exactly when $0<\{(n+289)\alpha+(1-\alpha)/6\}<d$, where $\alpha=4-\sqrt{15}$ and $d=\alpha^4=496\alpha-63$. [Window calibration](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364536935)
 
 `ARGUED` How does the cumulative error change when we sample the same row at a different stride? From any positive address, sample every $q$ tiles. Let $C(N)$ count the hits in $N$ samples. Every positive integer stride has limiting frequency $d$. The error $|C(N)-Nd|$ stays bounded for all $N$ exactly when $q\mid496$. The phase advances by $q\alpha$ turns per sample. If $q\mid496$, the window endpoints are $496/q$ sampling steps apart modulo one turn, so the interior terms of the counting sum cancel. The interval criterion for irrational rotations gives the converse. At unit stride, the supremum of the absolute error over all starting addresses and window lengths is $1+495d$. At stride three, each residue class has unbounded absolute error. [Stride criterion](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364972925) · [Sharp bound for contiguous windows](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364934863)
