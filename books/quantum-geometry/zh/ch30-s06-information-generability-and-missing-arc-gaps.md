@@ -483,7 +483,7 @@ $$
 **缺失横向正交弧引发的同轴大圆塌缩实验卡（`missing-transverse-and-conjugate-collapse`）。** 在按 $|x|$ 着色的单位球舞台上，一旦抽走横向正交旋子而只保留绕 $x$ 轴的同轴 $p = 5$ 旋子，无论词长 $L$ 如何增长，全体可达节点都被永久困死在青色阿贝尔大圆环 $x = 0$ 上（任三点 $\operatorname{detGram3} = 0$、词序混同，两侧半球及目标 `[0:3:4:12]` 四周永久留下 $\ge \arcsin(3/13) \approx 13.34^\circ$ 的品红饥饿盲区；完整工作台下亦可检视缺共轭半弧时纺锤开口 $\nu \to 0$ 的零体积瘪缩，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 及 [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
 :::
 
-最后看多胞拼接网上的**第 IV 类缺口（局部跨胞桥接圆弧的输运减弱）**。第五张实验卡保留六角环和枢纽 $0$，把有向边 $3\to4$ 的势差从 $-3$ 调为 $-3\lambda$。其余边沿环合计为 $3$，所以环和与三角面 $(0,3,4)$ 的有向和都为 $H=3(1-\lambda)$。在 $\lambda=0$ 时，经枢纽走 $3\to0\to4$ 的边和仍为 $-3$，而整张七顶点单纯形对每个 $\lambda$ 都满足 $d_2d_1e=0$。[闭链和公式](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)适用于顶点势差，[二上链正合公式](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)适用于整张单纯形。要计算删边后的 Betti 数或 [Atlas DAG 可达性](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2)，须另行指定删除的面或依赖边。
+最后看多胞拼接网上的**第 IV 类缺口（局部跨胞桥接圆弧的输运减弱）**。第五张实验卡保留六角环和枢纽 $0$，把有向边 $3\to4$ 的势差从 $-3$ 调为 $-3\lambda$。其余边沿环合计为 $3$。按 $0\to3\to4\to0$ 绕行三角面，三条边依次为 $2,-3\lambda,1$，所以三角边界与外环均有有向和 $H=3(1-\lambda)$。在 $\lambda=0$ 时，经枢纽走 $3\to0\to4$ 的边和仍为 $-3$，而整张七顶点单纯形对每个 $\lambda$ 都满足 $d_2d_1e=0$。[闭链和公式](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)适用于顶点势差，[二上链正合公式](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)适用于整张单纯形。要计算删边后的 Betti 数或 [Atlas DAG 可达性](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2)，须另行指定删除的面或依赖边。
 
 **算例（模型与手工推导）。** 取端点对齐、等时的两条腰面历史，初始旋子为 $(745+144i)/\sqrt{575761}$ 与 $(756+65i)/\sqrt{575761}$。用[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)写非平凡零点为 $\rho=1/2+i\gamma$。在同一素数 $p$，假设两臂的共同钟相因子是 $e^{i(\phi+\gamma\log p/2)}$，桥接缺量只给第二臂乘上 $(1-iH/57)/(1+iH/57)$。取 $\lambda=3/4$，并选共同钟相使闭合时的第二臂沿 $75+77i$，则缺量 $H=3/4$ 时该臂沿 $77+75i$。第一臂始终沿 $(180+19i)(75+77i)$。
 
@@ -491,11 +491,11 @@ $$
 
 这对标记还给出缺量的大小。对本例的两个标记值取 $w=2I-1=\cos(2\theta)$。两旋子的倍角都在正弦同号的半圆上，因此倍角间距是 $d=|\arcsin w_1-\arcsin w_2|$。代入缺量准备的两个读数，得 $d=2\arctan(19/180)+4\arctan(1/76)$，反解 $H=57\tan((d-2\arctan(19/180))/4)=3/4$。选址规则利用相同的几何条件。$F$ 的符号保证至少一臂在未读坐标上的绝对值不小于 $1/\sqrt 2$，而两臂的倍角间距小于 $\pi/4$，所以两臂在未读坐标上同号。[推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366651418)
 
-四类缺弧的观测量列于下表。
+下表比较前三类缺弧与第四类桥弧输运减弱。桥弧行的两条冻结声明验证单纯形上的上链恒等式。上面的旋子读数、选址及缺量反演另由所引算例的有理运算给出。
 
-| 缺失的本原圆弧类别 | 受损代数／拓扑不变量 | 在所列条件下的缺口 | 内核形式化锚点与经典对应 |
+| 弧或输运的变化 | 相应的代数或拓扑量 | 在所列条件下的缺口 | 内核形式化锚点与经典对应 |
 | --- | --- | --- | --- |
-| **I. 缺共轭伴生半弧 $\Gamma_-$** | 闭链和 $\sum d_0 f \neq 0$，月牙外积归零 | 单向开路退相干，丢失玻恩模方握手与腔体容积 | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)；施温格—凯尔迪什断支 |
+| **I. 缺共轭伴生半弧 $\Gamma_-$** | 剩余开路的势差为两端点的势值之差，月牙外积归零 | 单向开路退相干，丢失玻恩模方握手与腔体容积 | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)；施温格—凯尔迪什断支 |
 | **II. 缺横向正交圆弧 $q_{1/2}$** | $\operatorname{detGram3}(a,b,[b,a,b]) \approx 0$，$ab = ba$ | 塌缩为一维阿贝尔 $S^1$ 死环，零三维体积、词序盲视 | [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)、[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) |
 | **III. 奇素数旋子弧缺失** | 仅用 Clifford 时闭包为 $24$ 个转动。从 $\mathbf e_1$ 出发，若 $p_m$ 不整除任何旋子的本原模方，最简分母便不含 $p_m$ | 牢笼卡中，六极点到目标的最小角距为 $22.6199^\circ$。只留实验门和 Clifford 时，连部分最简分母为 $13$ 的点也无法精确到达 | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)；戈特斯曼—克尼尔笼 |
 | **IV. 局部跨胞桥接圆弧 $e_{ij}$** | 桥接权重改变使环和为 $H=3(1-\lambda)$ | 演示中的 $v_4,v_5,v_6$ 累计输运值偏离原势值 $H$ | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) |

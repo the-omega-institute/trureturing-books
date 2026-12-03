@@ -8,7 +8,7 @@ const CARDS = [
   ['complete-prime-rotor-spherical-filling', 'fill', 3, 'roFill', '323/325'],
   ['missing-odd-prime-clifford-24-cage', 'cage', 5, 'roCage', '· 24 · 6 · 12/13'],
   ['missing-transverse-and-conjugate-collapse', 'collapse', 4, 'roCollapse', 'detGram3 = 0'],
-  ['missing-bridge-arc-holonomy-and-dag-gap', 'bridge', 4, 'roBridge', 'Σ = 3']
+  ['missing-bridge-arc-holonomy-and-dag-gap', 'bridge', 4, 'roBridge', 'Σe = 3']
 ];
 const OMEGA = 'D5/S3/Quantum/AURICOmega/';
 const LEAN = [
@@ -231,7 +231,8 @@ for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
     && same(bridge.g, lifted) && same(bridge.locked, locked) && bridge.back === lifted[0] + loop
     && equalsFraction(bridge.exact.lam, quarters, 4) && equalsFraction(bridge.exact.loop, loop * 4, 4)
     && equalsFraction(bridge.exact.face, (edges[2] - differences[2]) * 4, 4)
-    && (await readout('roBridge')).includes(`Σ = ${bridge.exact.loop}`), JSON.stringify(bridge));
+    && (await lab.locator('#plotMeta').textContent()).includes(`Σe = ${bridge.exact.loop}`)
+    && (await readout('roBridge')).includes(`Σe = ${bridge.exact.loop}`), JSON.stringify(bridge));
 }
 await lab.context().close();
 
