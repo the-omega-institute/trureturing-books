@@ -345,3 +345,35 @@ $$
 The second equation's coefficient of $\lambda$ minus the first is $(3U_1-U_3)/(2(1+\lambda))$. For $\lambda\ge0$, $U_3\le U_1$. For $\lambda<0$, $U_3/U_1\le(1-\lambda/2)/(1+\lambda/2)<3$, with a positive margin from the fixed axis-ratio bounds. The system therefore has a uniformly bounded inverse. Error in $A_1$ enters through $C_t$ with a factor $O(d)$, so both $\lambda$ and $w_*$ are recovered to $O(R_w)$.
 
 Put $m=n(n-1)/2$. Beyond the calibrated face, the $2(n-2)$ short comparisons on its reference-axis faces and the $m-(n-1)$ short comparisons on the other faces total $m+n-3$. All of these comparisons can be scheduled with the reference face's first batch. The reference-axis estimate enters during the final solve.
+
+## Equal clock readings and path-dependent transport
+
+<a id="mirror-arc-axis-conformal-clock-holonomy"></a>
+
+**When one and two coordinate right turns give the same clock reading, must they give the same parallel transport?** `MODEL` Use the two-dimensional clock model introduced above on an open rectangle. Set $g=\Omega^2g_0$ with $\Omega(x,y)>0$ of class $C^2$ and $g_0=dx^2+6\,dx\,dy+4\,dy^2$. Choose the time orientation in which both positive axes are future timelike. Right angles refer to the Euclidean coordinate plane. Along a staircase advancing in the positive coordinate directions, proper time integrates the one-form $\alpha=\Omega(dx+2\,dy)$. [the same-endpoint clock model above](#ou-forward-clock-lorentz-path-equivalence)
+
+`ARGUED` Give the paths a short common horizontal prefix. Next A follows the bottom and right edges of a subrectangle and B follows its left and top edges. A turns once and B twice. The A-minus-B clock difference is the counterclockwise boundary integral, equal to $\iint(2\Omega_x-\Omega_y)\,dx\,dy$. Equality for every such subrectangle implies $2\Omega_x=\Omega_y$ by continuity. Since each level of $s=x+2y$ intersects the rectangle in a connected segment when nonempty, this is equivalent to $\Omega=F(s)$. Conversely, if $G'=F$, all forward coordinate staircases between the same endpoints accumulate $G(s_{\rm end})-G(s_{\rm start})$.
+
+Within this equal-clock family use $t=x+3y,\ z=\sqrt5\,y$, so $g_0=dt^2-dz^2$ and $s=t-z/\sqrt5$. Put $\sigma=\log F(s)$. In the orthonormal coframe $e^\sigma dt,e^\sigma dz$ let $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. The torsion-free structure equations give the Levi–Civita connection matrix $J\omega$ with $\omega=\sigma_z\,dt+\sigma_t\,dz$. Parallel transport of vectors around the counterclockwise loop is $\exp(-J\oint\omega)$. Stokes' formula gives
+
+$$
+ d\omega=(\sigma_{tt}-\sigma_{zz})\,dt\wedge dz
+ =\frac{4}{\sqrt5}(\log F)''(s)\,dx\wedge dy .
+$$
+
+For example, take $F(s)=\exp(\lambda s^2/2)$ and run both paths from $(0,0)$ to $(1,1)$ with a common horizontal half-unit prefix. The clocks agree exactly. The enclosed area is $1/2$, so the magnitude of the relative transport rapidity is $2|\lambda|/\sqrt5$. Demanding equal clocks and equal transports on every subrectangle is equivalent to $\Omega=\exp(A(x+2y)+B)$ with real constants $A,B$, since a real Lorentz boost has no nonzero period in rapidity. This gives testable invariants within the stated clock model and path family.
+
+The same coframe fixes the spin lift. Choose Clifford generators $\gamma_0^2=1,\ \gamma_1^2=-1,\ \gamma_0\gamma_1=-\gamma_1\gamma_0$ and put $K=\gamma_1\gamma_0/2$. The commutators $[K,\gamma_0]=\gamma_1$ and $[K,\gamma_1]=\gamma_0$ implement the boost generator $J$. Spinor parallel transport obeys $d\psi=-K\omega\,\psi$. In the quadratic-exponent example, following A and reversing B therefore gives spin transport $\exp[-(\lambda/\sqrt5)\gamma_1\gamma_0]$.
+
+<a id="mirror-arc-axis-four-scale-holonomy"></a>
+
+**If clocks and transports agree at every translated window of four sizes, what happens at the next size?** `MODEL` Use the [equal-clock staircase model](#mirror-arc-axis-conformal-clock-holonomy). Write $\Omega=\exp(f(s))$ with $s=x+2y$ and $f$ twice continuously differentiable. Let $s_0=x_0+2y_0$ at the lower left corner of a rectangle of horizontal width $a$ and vertical height $b$. Define the signed rapidity $\eta$ by writing the counterclockwise vector transport as $\exp(J\eta)$. Integrating once in each coordinate gives
+
+$$
+ \eta=-\frac{2}{\sqrt5}
+ \bigl[f(s_0+a+2b)-f(s_0+a)-f(s_0+2b)+f(s_0)\bigr].
+$$
+
+`ARGUED` Choose $a=2b=h$. The bracket is the second forward difference $\Delta_h^2 f(s_0)$. In this rectangular coordinate model specify four instrument widths $h_L=H/2^L$ for $L=0,1,2,3$, with $H>0$. Let $T=H/8$ and set $f(s)=\varepsilon\cos(2\pi s/T)$ with $\varepsilon\ne0$. The first four widths are integer multiples of the period $T$. All four therefore return $\eta=0$ at every admissible translation. At $L=4$ one has $h=T/2$, giving $\Delta_h^2 f(s_0)=4\varepsilon\cos(2\pi s_0/T)$. At phase $s_0=0$ the rapidity magnitude is $8|\varepsilon|/\sqrt5$. All these paths still accumulate a clock reading fixed by the endpoints.
+
+Suppose each position admits a sequence of widths $h$ tending to zero. Then $\Delta_h^2 f(s)/h^2\to f''(s)$. If the two staircase arms in each tested rectangle give equal vector parallel transport, their relative transport is the identity and $\Delta_h^2 f(s)=0$ on this sequence. Thus $f''(s)=0$ everywhere and $f$ is affine. More generally, in a common frame and orientation the fine-scale relative rapidities give $f''(s)=-(\sqrt5/2)\lim_{h\to0}\eta(s,h)/h^2$. These data determine $f$ up to an additive affine function. For a spherical child the readout is the Berry phase of a specified oriented geodesic triangle. Its integer vertices and parent Gram matrix give that reading at each level. [Spherical child and phase convention](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-gram-phase)
