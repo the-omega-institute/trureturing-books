@@ -189,6 +189,28 @@ $$
 
 要把判据用于十九站作用，还须导出跃迁权和背景概率，并逐谱高验证消元后两端精度相等、有效跃迁落在同一个固定增益圆上。
 
+**十九站核的有限半径反例。** 在[十九站零移位作用](https://github.com/the-omega-institute/trureturing-experiments/blob/d5403d62c7ad07fc0bf1b984099403b6155a2730/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)中，先用零相位跃迁 $C_0$ 配准纤维标架，再在这个标架中将每个双钟背景的两端核与端点交换核等权配对。令 $D$ 为两端的公共有效精度，$C$ 为配准前的跃迁，$r=|C|$，$\varphi=\arg(C/C_0)$。消去十六个外站会留下三个内站构成的厄米循环矩阵。记其对角元为 $d$、有向 $01$ 元为 $b$，再消去一个内站便得到 $D=d-|b|^2/d$、$C=\overline b^{\,2}/d-b$。两个复分量使随背景变化的高斯积分权为 $d^{-2}$。
+
+两端取同一平方半径 $u$，将第二个复分量限制在零附近。第一分量环上的第 $k$ 角系数与下式同号，其中 $I_k$ 是修正贝塞尔函数，$\mu$ 是双钟环面的归一化 Haar 测度。
+
+$$
+\int d^{-2} e^{-2Du} I_k(2ru)\cos(k\varphi)\,d\mu.
+$$
+
+大半径放大衰减率 $D-r$ 的差异。三站化约只含 $1,\cos\theta,\cos\vartheta,\cos(\vartheta-\theta)$。区间方格核对给出 $6<d\le8$，且 $D-r\le4.300$ 的区域上 $\cos(8\varphi)<-0.03$。在 $(\pi,\pi)$ 附近半边长 $0.002$ 的方格上还有 $D-r<4.298$、$1.2<r<1.3$。取 $u=128^2$，用 $e^x/(24\sqrt x)\le I_8(x)\le e^x$（下界适用于 $x\ge512$），除以 $e^{-2\cdot4.298u}$ 后，该方格的负贡献绝对值大于 $3.83\times10^{-14}$，整个反号区的正贡献小于 $9.60\times10^{-31}$。严格负值经连续性传给有界窄环测试，故这个配对核违反反射正性。
+
+将两只钟接到正零点纵标时，[完整泊松窗口的宽窗极限](appendix-a-native-ckm-clock-harmonics.md#ou-ckm-four-center-poisson-clocks)把有限半径的严格负值传给充分宽的谱窗。此处固定了背景制备、配准与交换，物理作用如何选定这些操作仍须推导。
+
+若两端按同一概率律 $\nu$ 独立旋转，并擦去角度记录，第 $k$ 角二次型乘 $|\widehat\nu(k)|^2$。同一半径处的第十角模也严格为负。其低衰减区域上 $\cos(10\varphi)<-0.4$，复算分别给出归一化负贡献绝对值下界 $5.11\times10^{-13}$ 和正贡献上界 $9.60\times10^{-31}$。要消去这两个负方向，必须有 $\widehat\nu(8)=\widehat\nu(10)=0$。
+
+这两个约束给出二次角保留量的锐界。将 $\widehat\nu(2)$ 调到非负实轴，写 $x=\cos(2\theta)$、$h=\cos(\pi/9)$、$t=\cos(2\pi/9)$、$s=(1-t)/(1+h)$。设 $A=1-s$、$B=(2h+5s)/9$、$F=s-B$，$T_j$ 为切比雪夫多项式。因 $T_4(t)=T_5(t)=-h$、$4B-5F=2h$，有
+
+$$
+A+BT_4(x)+FT_5(x)-x=(1-x)(x-t)^2(Ux^2+Vx+W),
+$$
+
+其中 $U=-16F$、$V=(1+2t)U-8B$、$W=(A+B)/t^2$。区间复算给 $U>0$、$V^2-4UW<-2.89$。两条角约束消去左边的两个切比雪夫均值，故二次角二次型的保留比例至多为 $A^2=0.7733184030943\ldots$。在 $0$ 处取权 $h/(1+h)$，在 $\pm\pi/9$ 各取权 $1/[2(1+h)]$，两个约束同时取零且达到该上界。其他角模仍须检验。 [区间复算程序](../assets/hopf-paired-ring-certificate.py)
+
 细看交换子亏量 $E = 1 + 2xyz - x^2 - y^2 - z^2$：它并不是临时拼出的多项式，而是三个比较锚点 $(1, U, V)$ 所张成的 $3 \times 3$ 巴格曼—格拉姆行列式！只要把两对纯虚轴拉离共线，$E > 0$ 就化作三维球面 $S^3$ 上不可消去的非交换面积平方与恒常单位截面曲率 $K \equiv +1$。下面这条 Lean 4 冻结定理在纯整数与有理分数层面上把这两条几何铁律一起钉死：
 
 ::: {.theorem #thm-ou-ch02-bargmann-gram title="三锚巴格曼—格拉姆行列式非负性与利雅三元恒常单位截面曲率" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.lieTriple_unit_sectional_curvature"}
@@ -819,11 +841,7 @@ $$
 
 在共用探测标架时，取得两路最高复系数后，取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。每个窗内的乘积等于 $|B_a|^2 e^{i\phi}$，即使两路同乘一个单位复数也一样。先从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，两次端点读数分别为 $1$ 和 $i$。若以端点为单位状态，已知记忆窗为 $\mathbf e_1$ 张成的直线，则两个端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
 
-**分别拟合标架时的相位反馈（算例）。** 沿用这两条路径，允许每种解释各选一副固定的有向探测标架 $(a,b,n)$。每次查询都从重新制备的端点出发。令 $C$ 将 $(\mathbf e_1,\mathbf e_2,\mathbf e_3)$ 依次送到 $(\mathbf e_3,\mathbf e_1,\mathbf e_2)$，令 $D$ 固定 $\mathbf e_1$ 并反转其余两轴。控制限于 $I,C,D,CD$，其中 $CD$ 先施行 $D$。对应的两路端点依次为 $(\mathbf e_1,\mathbf e_3,\mathbf e_1,\mathbf e_3)$ 与 $(\mathbf e_2,\mathbf e_1,-\mathbf e_2,-\mathbf e_1)$。
-
-以 [@thm-ou-ch03-imported-rh] 提供临界线输入。取 $H=2^{100}$，在 $(H/2,3H]$ 内按重数给正零点纵坐标加权，权重为 $\lvert t/H-2\rvert\le 3/16384$ 的指标函数与正比于 $\operatorname{sinc}^{12}(t/(12\sqrt H))$ 的单位质量核的卷积。在受控端点 $v$，独立于纵坐标抽取参数为 $z=a\cdot v+i b\cdot v$ 的圆周泊松相位，再从 $0,2\pi/3,4\pi/3$ 中均匀抽取一个偏移并加到相位上，且不记录这个偏移。四个中心费耶尔门共用掩蔽后的相位和同一纵坐标，阶数为 $(2,3,2,3)$，宽度为 $(\pi/3,\pi/3,\pi,\pi/3)$。载波相位为 $(3\theta_6,2\theta_6,3\theta_5,2\theta_5)$，其中 $\theta_6=(\log 2+1/1024)\gamma/6$，$\theta_5=(\log 2)\gamma/5$。前两门另加所选偏移 $x$，后两门另加 $y$。读数取门值乘积的平均。若用点击实现，同一次查询的四门点击须在给定共用纵坐标和掩蔽相位时独立。
-
-保留的模态给出读数 $1/432+2\operatorname{Re}(Bz^3e^{i(x+2y)})+E$，其中 $\lvert B\rvert<2.219503826\times10^{-7}$，$\lvert E\rvert<3.322\times10^{-17}$。第一副标架的横轴取 $(\mathbf e_1-\mathbf e_3)/\sqrt2$ 和 $\mathbf e_2$，第二副取 $-\mathbf e_3$ 和 $(\mathbf e_2-\mathbf e_1)/\sqrt2$。法向取相应的有向叉积。四种控制下，第一路的 $z$ 为实数，第二路的 $z$ 为纯虚数，模均为 $1/\sqrt2$。两个立方项复系数之差的模为 $\lvert B\rvert/2$，所以在任意设置下，两路精确实读数的中点离各自读数均不超过 $\lvert B\rvert/2+3.322\times10^{-17}<1.10975192\times10^{-7}$。在这个对所有查询同时适用的逐项误差额度内，每次都报告该中点，两种解释便有同一份反馈记录。在单位球面上，两路弧长为 $\pi/2$ 与 $\pi$，以相同正速率行进时，独立计时仍可将它们区分。[四门推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296196149)
+若允许两路各拟合一副固定探测标架，四次控制下得到的相位反馈会怎样？在本例的四门读出中，每次容许绝对误差 $1.10975192\times10^{-7}$ 时，两条路径能始终报告同一个中点值。但在相同正速率下，独立的钟仍可按弧长 $\pi/2$ 与 $\pi$ 区分它们。[两副标架的四门读数](appendix-a-waist-equal-time-designs.md#ou-waist-separate-frame-four-gates)
 
 **未知权重下的三设置读数（ARGUED）。** 若共同谱权未知，提取最高复系数也需要付出设置代价。另在 $(Y,2Y]$ 内按重数计入正零点纵坐标，令 $z_\gamma=e^{i\gamma\log 2/6}$。两路以 $(\log 2)\gamma/d+t+\phi$ 入同一个宽为 $\pi/3$ 的中心门，仍用二阶与三阶费耶尔核平滑。记 $M_k=\langle w z_\gamma^k\rangle$，其中未知正权 $w$ 的均值为一，每次准备后在两路及所有设置中保持固定。令 $Q_d$ 为归一化计数，$U=Q_2-1/6$、$V=\sqrt3(Q_3-1/6)$，并记 $a_0=\alpha_2/9600$。
 

@@ -751,3 +751,72 @@ The replay checks the same degree, multiplicity, rational reconstruction and aux
 ~~~sh
 python3 books/omega-unification/replay/waist-four-four-component-genus.py
 ~~~
+
+### Finiteness of rational four-versus-four synchronizations {#ou-waist-four-four-global-finiteness}
+
+At $z=11/24$, each pinned mounting admits only finitely many strictly acute rational four-versus-four synchronizations with positive clocks and common signed Spin. This covers both phase-ratio branches and all relative transports.
+
+The fixed-transport calculation excludes the direct and relative half-turn transports. The Cassels obstruction excludes the two directed lifts of the reflected-reversal terminal line in each mounting. At any remaining transport the rational parameters $t,s,\tau$ are finite and nonzero. They satisfy the reset equation $F=0$ and one of the $32$ necessary phase equations $G=0$ in their mounting, with the nonvanishing factors removed as above. [Direct transport and reflected-reversal obstruction](#ou-waist-four-four-direct-transport)
+
+For the discarded factors, $1+t^2,1+s^2,1+\tau^2$ are positive. If a four-edge normalization were zero, its first terminal tangent would be perpendicular to the span of $D,p$. The last tangent $T_4$ lies in that span and is perpendicular to the penultimate vertex. The other middle vertex would then lie on the penultimate vertex's line because it is perpendicular to both tangents. This violates strict acuteness. The replay also verifies that each excluded nonzero Cayley parameter does give the reflected-reversal terminal line. This identifies the Cassels cover by the direction of its first arm.
+
+Under $t\mapsto-1/t$, the first vertex and first tangent change signs. The normalized reset equation is invariant after clearing the coordinate power. In the phase equation this change toggles the first arm's second imaginary sign. The analogous change of $s$ toggles the other arm's second imaginary sign. Under $\tau\mapsto-1/\tau$, both terminal tangents reverse. The reset stays invariant and the phase equation toggles both final imaginary signs. The replay verifies these identities over $\mathbb Q$ after clearing the unique coordinate powers and comparing the polynomials up to nonzero scalar. Thus it suffices to check the four representative tuples $(-1,1,\epsilon,1,\eta)$ with $\epsilon,\eta\in\{1,-1\}$. The transformations are bijections of the finite nonzero rational coordinates. The finiteness argument can use their images without imposing acute or clock inequalities on the transformed variables.
+
+Each representative phase polynomial has two remaining factors of degree $(4,4,6)$ in $(t,s,\tau)$ after discarding the factors of the prescribed nonzero normalization numerators. Let $H$ be either factor. Each of the two resultants $\operatorname{Res}_s(F,H)$ and $\operatorname{Res}_t(F,H)$ has a unique main factor, of degree $48$ in the retained first-angle control. Every rational root of a one-variable transport factor is either zero or one of the two reflected-reversal transports for that mounting. The factors quadratic in the retained first-angle control have nonzero leading coefficients at rational transports. Their discriminants are negative constants times squares of quadratics without rational roots. Consequently every rational solution at the remaining transports projects to the main factor in each direction.
+
+Both projected main factors are checked independently. All $64$ checks give a degree-preserving irreducible reduction at $59$ with a smooth rational point, giving absolute irreducibility by the Frobenius argument above. The test then counts simple finite roots of the reduced resultant with the first-angle derivative, away from leading-coefficient zeros. Each lifts to a distinct characteristic-zero simple branch value of the degree-$48$ transport projection, as in the preceding discriminant proof. The minimum geometric-genus lower bounds from Riemann–Hurwitz, in the order short-first negative, short-first positive, long-first negative and long-first positive, are $275,274,273,273$.
+
+By Faltings's theorem the smooth projective normalization of each main factor has finitely many rational points. Each singular locus is finite. Therefore the two affine sets of projected rational pairs are both finite. Their common triples are finite too, including points where specialized reconstruction of one angle might fail. A triple has at most finitely many vertex markings, as each nonzero normalization root has at most two signs and the remaining vertices are determined by the right-join formulas. This proves finiteness for every original sign system. Enumeration of the resulting rational points remains open.
+
+### Full monodromy of the transport projections
+
+Each of the checked degree-$48$ projections has arithmetic and geometric monodromy $S_{48}$. In its same primitive reduction modulo $59$, the replay gives a transport value with a degree-$48$ squarefree fibre and an irreducible factor of prime degree greater than $24$. The factor degrees are the cycle lengths of a Frobenius element at the corresponding integer specialization. A suitable power leaves just the large prime cycle, since the remaining lengths sum to less than that prime. The arithmetic group is transitive. A nontrivial system of blocks would have at most $24$ blocks of size at most $24$. The prime cycle must fix each block as a set, and no such block can contain its orbit. Hence the arithmetic action is primitive.
+
+Any of the certified simple branch values gives a transposition in the geometric group by local ramification. That group is normal in the arithmetic group, so it contains all arithmetic conjugates of the transposition. The graph on the sheets with those conjugate transpositions as edges has a connected component with more than one sheet. Its components are blocks, so primitivity makes the graph connected. The edge transpositions generate $S_{48}$.
+
+The sheet stabilizer $S_{47}$ is maximal, so the geometric transport map has no nontrivial intermediate cover. Every nonconstant map to a line of degree $e<48$ is therefore birational onto its joint image with the transport projection. That image in $\mathbb P^1\times\mathbb P^1$ has arithmetic genus $47(e-1)$. The genus lower bounds give geometric gonality at least $7$ for all these curves, and at least $8$ for each selected component of genus at least $299$. For a map to a genus-one curve of degree $e$, the same argument applies because a line has no nonconstant map to a genus-one curve. The bound from the product surface is then $e+47(e-1)$, which gives the same lower bounds on $e$.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-global-finiteness.py
+~~~
+
+### No rational four-versus-four match through transport height 2048 {#ou-waist-four-four-global-height}
+
+For all four mountings at $z=11/24$, a strictly acute rational four-versus-four synchronization must have finite relative Cayley transport of height greater than $2048$. The direct and half-turn cases and the eight reflected-reversal transports already have exact exclusions. For a reduced finite transport $a/b$, the height is $\max(|a|,b)$ with $b>0$. The transformation $\tau\mapsto-1/\tau$ preserves this height. A first control from a strictly acute edge cannot be $0,1,-1$, and its reciprocal transform also avoids these values.
+
+Use the four representative phase sign systems in each mounting and both remaining phase factors, as in the finiteness proof. For every projected main factor $R$ the search covers all $5{,}102{,}343$ reduced finite transports of height at most $2048$. Its projective sieve retains a transport only when the reduced $t$ fibre has a projective root at each of 30 primes. It includes the first-angle chart point at infinity when the leading coefficient vanishes after reduction. Bihomogenization in $\tau$ likewise includes transport residues at infinity. The surviving characteristic-zero fibres are checked individually for rational roots outside $\{0,1,-1\}$, which covers both the original and the reciprocal first controls.
+
+In the order short-first negative, short-first positive, long-first negative and long-first positive, the remaining exact fibre counts across the eight factors per mounting are $2972,3887,4153,4050$. These counts include a transport once for each factor tested against it. None of these fibres contains a rational first-angle root outside $\{0,1,-1\}$.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-global-height.py
+~~~
+
+## Two bounded exclusions for rational four-versus-four returns {#ou-waist-four-four-bounded-exclusions}
+
+The [four-edge formulas](#ou-waist-four-four-direct-transport) yield two finite exclusions in all four pinned mountings. For unequal absolute first angles, there is no rational synchronization when both reduced first half-angle denominators are at most $24$. In the real phase-ratio branch, there is no rational synchronization when the reduced relative Cayley parameter $\tau=n/d$ has $\max(|n|,d)\le128$. The second bound leaves the rational first angles unrestricted.
+
+Fix two signed first half-angle tangents $t,s\in(-1,1)\setminus\{0\}$. For each arm compute the reset numerator and denominator from the four-edge formula at the common transport $P_\tau$. After cancelling the common factor $1+\tau^2$ in the homogeneous expression, both are polynomials of degree at most four in $\tau$. Equality of the two resets gives a polynomial of degree at most eight by cross multiplication. The replay enumerates the reduced signed $t,s$ with denominators at most $24$ and $|t|\ne|s|$. In each mounting all $127448$ ordered pairs give nonzero polynomials without a rational root. This excludes the entire finite Cayley chart for those first-angle pairs. The earlier half-turn exclusion covers the missing chart point.
+
+For the second result write the length phase of an arm as $B(\Lambda+\mathrm{i}q)$, with $\Lambda=|\ell|>0$, $q>0$, and $B=K/q^2$ a rational unit complex number. The reset is $R/q^2$. Equality of phases and a real ratio of the two factors $B$ force that ratio to be $1$ because both $\Lambda+\mathrm{i}q$ lie in the open first quadrant. Hence $q^2$, $R$ and $K$ agree on the two arms. A rational marked arm has rational $q$ by its penultimate-vertex formula.
+
+At $p=19,23,31,43,67$, the half-angle controls reduce projectively. The homogeneous denominator $x^2+y^2$ is a unit for any primitive projective pair modulo these inert primes. For every relative transport residue the replay enumerates all first-angle residues for each arm. It retains square values of $q^2$, including zero, and all formal signs in $K$. Disjoint sets of triples $(q^2,R,K)$ exclude the transport residue. The comparison uses the equal numerators even at residues where $q^2$ vanishes.
+
+| Mounting | Finite transport values of height at most $128$ | Values left by the five-prime sieve |
+| --- | ---: | ---: |
+| Short-first negative | $20087$ | $822$ |
+| Short-first positive | $20087$ | $434$ |
+| Long-first negative | $20087$ | $618$ |
+| Long-first positive | $20087$ | $186$ |
+
+At each surviving transport the replay eliminates the second first-angle parameter from the reset equation and either signed equality $\ell_1=\pm\ell_2$. It checks every admissible rational root of the resultant by a gcd in the remaining parameter. The two signs cover equality of absolute middle cosines, and the strict acute constraints keep the discarded denominator factors nonzero. All remaining fibres are excluded. The first bound and this second bound apply to different parameters of a prospective synchronized pair.
+
+In the positive mountings, the reset congruence constrains the next digit modulo $23$. For the short-first mounting use $(\tau,t,s)=(3,6,9)$ as base. Increment the controls by $23h,23j,23k$. Equal reset then requires $12+8h+17j+18k=0\bmod23$. In the long-first mounting the base is $(3,6,14)$ and the condition is $22+8h+17j+5k=0\bmod23$. Both reset denominators are units at $23$. Expanding the rational reset in the three increments eliminates every second-order term modulo $529$. The replay checks the constant and the three coefficients by the base value and three unit increments. The two base classes themselves are excluded modulo $529$, at arbitrary control height and in either phase-ratio branch.
+
+The height bound $2048$ also constrains the directed relative rotation itself. For a reduced transport $a/b$, the rotation cosine and sine have the same reduced denominator $(a^2+b^2)/\gcd(2,a^2+b^2)$. Indeed coprimality of $a,b$ rules out any odd prime common to $a^2+b^2$ and either numerator $b^2-a^2$ or $2ab$. The common factor at two is exactly two when both are odd. The excluded half-turn and direct transports leave $a,b$ nonzero. Therefore each reduced denominator of a rational four-versus-four match is at least $(2049^2+1)/2=2099201$. [Height exclusion](#ou-waist-four-four-global-height)
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-unequal-first-scan.py
+python3 books/omega-unification/replay/waist-four-four-real-ratio-sieve.py
+python3 books/omega-unification/replay/waist-four-four-reset-lift.py
+~~~

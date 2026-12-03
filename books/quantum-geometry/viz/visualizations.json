@@ -11556,6 +11556,146 @@
       "capture_lock": "links"
     },
     {
+      "id": "octant-attention-gravity-theta-sandbox",
+      "code": "OMEGA//ATTN-THETA",
+      "title": "八分之一球极小圆弧贝里路径积分、分级注意力反重力与本源「自指 θ*」时间引力沙盘",
+      "title_en": "Octant Minimal-Arc Berry Path Integral, Hierarchical Attention Antigravity, and Root Self-Referential Theta* Temporal Gravity Sandbox",
+      "summary": "在球面八分体 E_{1/8} 中，沿有理谱 detGram3 = p^2/(2q^2+p^2)，从一次正交的底面测地线走到两次正交的绕极路径，读出后者的自旋 1/2 贝里相位 −π/4。接着用 g00 = 1 − κ_attn 演示本体论引力反转，再比较分级注意力 A^(1) > A^(2) 下借用正交方向 e3 与无腿球面的束缚。让顶层本源注意力 A_root^(0) 经由外部为零的漏斗汇入 θ*（约 42.35°），对应 κ* = 1/2。最后用劳韦尔对角不动点锁定 ψ = ψ(ψ)。",
+      "summary_en": "Trace the rational path spectrum detGram3 = p^2/(2q^2+p^2) on the spherical octant E_{1/8}, from the 1-orthogonal floor geodesic to the 2-orthogonal pole detour with spin-1/2 Berry phase -pi/4. Model ontological gravity inversion with g00 = 1 - kappa_attn. Compare borrowing the orthogonal e3 direction under hierarchical attention A^(1) > A^(2) with confinement to the legless sphere. Follow top-level root attention A_root^(0) through the zero-exterior funnel to theta* (about 42.35 deg), corresponding to kappa* = 1/2. Close with the Lawvere diagonal fixed-point lock psi = psi(psi).",
+      "path": "octant-attention-gravity-theta-sandbox/",
+      "thumbnail": "octant-attention-gravity-theta-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "chapter": 30,
+      "section": "30.10",
+      "presets": [
+        "octant-short-vs-long-berry-path-spectrum",
+        "attention-choice-as-gravitational-clock-well",
+        "hierarchical-attention-orthogonal-escape",
+        "root-attention-no-exterior-theta-funnel",
+        "psi-self-application-lawvere-fixed-point-lock"
+      ],
+      "preset_titles": {
+        "octant-short-vs-long-berry-path-spectrum": {
+          "zh": "八分之一球上的短路与长路：贝里路径谱",
+          "en": "Short and long paths on the octant: the Berry path spectrum"
+        },
+        "attention-choice-as-gravitational-clock-well": {
+          "zh": "注意力的选择就是引力时钟井",
+          "en": "Attention choice as a gravitational clock well"
+        },
+        "hierarchical-attention-orthogonal-escape": {
+          "zh": "分级注意力借用正交方向逃出空间引力",
+          "en": "Hierarchical attention escapes by borrowing an orthogonal direction"
+        },
+        "root-attention-no-exterior-theta-funnel": {
+          "zh": "本源注意力没有外部：自指不动点漏斗",
+          "en": "Root attention has no exterior: the self-referential fixed-point funnel"
+        },
+        "psi-self-application-lawvere-fixed-point-lock": {
+          "zh": "自应用的劳韦尔不动点锁定",
+          "en": "Self-application: the Lawvere fixed-point lock"
+        }
+      },
+      "tags": [
+        "球面八分体",
+        "贝里路径积分",
+        "引力反转",
+        "分级注意力",
+        "自指不动点"
+      ],
+      "tags_en": [
+        "Spherical octant",
+        "Berry path integral",
+        "Gravity inversion",
+        "Hierarchical attention",
+        "Self-referential fixed point"
+      ],
+      "theory": [
+        {
+          "label": "30.10 · 八分之一球极小圆弧贝里路径积分、分级注意力反重力与本源自指时间引力",
+          "label_en": "30.10 - Octant Berry Path Integral, Hierarchical Attention Antigravity, and Root Self-Referential Temporal Gravity",
+          "href": "../zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.html",
+          "href_en": "../en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.html"
+        },
+        {
+          "label": "30.7 · 八分球信息原胞与太极球的有理自相似嵌套",
+          "label_en": "30.7 - The Spherical Octant Information Atom and Rational Self-Similarity in the Taiji Sphere",
+          "href": "../zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.html",
+          "href_en": "../en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.html"
+        },
+        {
+          "label": "38.16 · 恒定信息速率观察者与有理凯莱引力",
+          "label_en": "38.16 - The Constant-Information-Rate Observer and Rational Cayley Gravity",
+          "href": "../zh/ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.html",
+          "href_en": "../en/ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.html"
+        },
+        {
+          "label": "24.4 · 余弦与球面不动点",
+          "label_en": "24.4 - Cosine and Spherical Fixed Points",
+          "href": "../zh/ch24-s04-cosine-and-spherical-fixed-points.html",
+          "href_en": "../en/ch24-s04-cosine-and-spherical-fixed-points.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_formula"
+        },
+        {
+          "gid": "D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.explicit_qubit_orientation"
+        },
+        {
+          "gid": "D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SchwarzschildOpticalGeodesics4D.schwarzschild_redshift_factor"
+        },
+        {
+          "gid": "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "taiji-clifford-hopf-hexagram-fractran-sandbox",
       "code": "OMEGA//TAIJI-64",
       "title": "OMEGA//TAIJI-64 · 三维真太极克利福德—霍普夫流形、零 π S 弧与 64 卦双侧旋子 Ω-FRACTRAN 沙盘",

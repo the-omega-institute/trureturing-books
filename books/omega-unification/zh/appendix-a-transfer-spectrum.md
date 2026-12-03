@@ -17,7 +17,7 @@ $$
 
 在 $q=1/2$ 处，分段多项式的精确积分给出 $W_2^2<(11/250)\delta^2$，而最低能量分位已达到 $W_\infty=19\delta/10$。在占据区间 $I$ 取单位密度 $dp$，定义 $K_\pm(x,t)=\int_I \exp(2\pi i p x-it(\epsilon_\pm(p)-\epsilon_\pm(a)))\,dp$。两个模型有同一个等时正弦核。各自以 $\epsilon_\pm(a)$ 为能量零点后，位置差 $x=0$、时间差 $t=1$ 处的占据态核相差超过 $5\delta/3$。[分位积分、全转移界与时间核估计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263811410)
 
-若仪器只给能差分布的傅里叶功率，光滑且严格凸的两条色散仍可给出相同读数。加入有标定的正转移均值后，可以恢复整个占据带内相对带边的色散。[占据带的反例与反演公式](#ou-appa-filled-band-gap-power)
+若仪器只给能差分布的傅里叶功率，两条 $C^2$ 严格凸色散仍可给出相同读数。要恢复整个占据带内相对带边的色散，可在精确功率之外测得全段 $0<q\le1$ 上的正转移标定均值曲线 $m(q)$。[占据带的反例与反演公式](#ou-appa-filled-band-gap-power)
 
 **从时间转移到可辨识的谱线（手工推导）。** 若已给定正定厄米转移矩阵 $T$、周期 $N$ 个时间层、格距 $a>0$ 及两局域源算符 $J_i$，记 $Z=\operatorname{tr}T^N$、$C_{ij}(n)=Z^{-1}\operatorname{tr}(T^{N-n}J_iT^nJ_j^\dagger)$。反射偶部取 $R(k)=\sum_{n=0}^{N-1}\cos(2\pi kn/N)C(n)$，对应 $x_k=2[1-\cos(2\pi k/N)]/a^2$。在转移本征基中，设 $p_l=\lambda_l^N/Z$，$v_{lm}=((J_1)_{lm},(J_2)_{lm})^{\mathsf T}$。每对 $\lambda_l>\lambda_m$ 给出 $z=\lambda_m/\lambda_l$ 及
 
@@ -767,7 +767,9 @@ $f$ 关于每个整数都是奇函数。正转移时，以 $p\mapsto 2-q-p$ 反�
 
 一次有标定的均值读数即可分开这对色散。取正转移 $q=1/2$，二次项的平均能差为 $1/2$，而 $\int_0^1 p^3(1-p)^3\,dp=1/140$。由反周期延拓和单位带的中点对称性，$\mathbb E[f(P+1/2)-f(P)]=-4\int_{1/2}^1 f(p)\,dp=-1/70$。两条色散的均值分别为 $17/35$ 和 $18/35$。绝对误差严格小于 $1/70$ 时，两种报告落在阈值 $1/2$ 的两侧。两条色散的能差支撑在 $q=1/2$ 时宽度均为 $1/2$。两者有同一个等时核。以 $E_\pm(1)$ 为能量零点时，$x=0$、$t=1$ 处的核虚部之差的绝对值介于 $0.013924$ 与 $0.013927$ 之间。[占据带能差的原始推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296622062)
 
-功率是两次独立抽得的能差之差的特征函数。差分布支撑的右端给出原能差分布的宽度 $W(q)=E(1+q)+E(1-q)-2E(1)$。正转移的标定均值 $m(q)$ 满足 $(qm(q))'=E(1+q)-E(1-q)$，因为将能差在 $[1-q,1]$ 上积分后，两项可分别移到带边两侧。联立这两个读数得到带内色散 $E(1-q)-E(1)=[W(q)-(qm(q))']/2$。[能差积分、核差的有理界与稳定性推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296622062)
+单个均值读数足以区分上面选取的两条色散。若将扰动改为 $f=u^3(u-2/9)$，其中 $u=p(1-p)$，则 $\int_0^1 f\,dp=1/630-(2/9)/140=0$，但 $f(1/2)=1/2304$。沿用同样的反周期延拓并乘以足够小的非零常数，两条色散均满足所给凸性界，两个转移方向的功率仍分别相同，两条色散也都给出 $m(1/2)=1/2$。
+
+功率是两次独立抽得的能差之差的特征函数。差分布支撑的右端给出原能差分布的宽度 $W(q)=E(1+q)+E(1-q)-2E(1)$。在整段 $0<q\le1$ 测得的正转移标定均值函数 $m(q)$ 满足 $(qm(q))'=E(1+q)-E(1-q)$，因为将能差在 $[1-q,1]$ 上积分后，两项可分别移到带边两侧。联立这两个读数得到带内色散 $E(1-q)-E(1)=[W(q)-(qm(q))']/2$。[能差积分、核差的有理界与稳定性推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296622062)
 
 带参考的动量占据测量也存在类似的反射歧义（`ARGUED`）。固定有向动量标尺，令未知占据率 $0\le f\le1$ 支撑于 $[0,2]$，且总质量为一。先与已知参考 $r_R=\frac12\mathbf1_{[R,R+2]}$ 等权混合成 $m=(f+r_R)/2$，仪器只在连续时滞窗口 $[-L,L]$（$L>0$）读取功率 $|\int e^{2\pi i pt}m(p)\,dp|^2$。取 $R=1$，两种信号在 $[0,1]$ 上的占据率均为 $1/2$，随后分别填满 $[1,3/2]$ 和 $[3/2,2]$。混合后的占据分布关于动量 $3/2$ 镜像对称，故在每个时滞上的功率完全相同。原信号在 $3/2$ 处的累积占据量却相差 $1/2$。
 
@@ -854,6 +856,18 @@ $$F_t(X_1)+\frac{F_t((U+V)/2)-(F_t(U)+F_t(V))/2}{2/3^J}.$$
 ## 一步与两步轻模空间之间的共同酉输运 {#sec-ou-appa-three-charge-transport}
 
 在正零点高度 $g=\gamma_{8359}$，各荷的磁拉普拉斯矩阵使用同一站点基底和固定的带符号极点规范相位（`MODEL`）。平方弦长为 $d=724,804$ 的边，从离极点较远的一端指向较近的一端时，乘入钟相位因子 $\exp(ig(\theta_d-\theta_{244}))$，其中 $\theta_d=\arccos(1-d/1734)$。反向边使用共轭因子。标定的辐边亏额为 $\delta=\frac{(23/25)2^{-20}}{g^2+30+1/4+2/15}$。连接 $(17,17,17)$ 与 $(1,5,29),(5,29,1),(29,1,5)$ 的三条边权重为 $1-\delta$，其余 132 条边权重均为一。因此 $\operatorname{tr}(L_0)=270-6\delta$。对五个荷 $q\in\{1,2,-4,-3,6\}$，令 $P_q$ 投影到 $L_q$ 最低的三个本征矢量，$Q_q$ 投影到该荷按 $|\lambda(\lambda-c)|$ 排出的最轻三个模，其中 $c=\operatorname{tr}(L_0)/18=15-\delta/3$。把 $U$ 作用在 $P_q$ 像空间的单位输入上，落到 $Q_q$ 像空间外的最大概率为 $\|(I-Q_q)UP_q\|_{\rm op}^2$。给定一组荷，先在其中取最大值，再对所有 $U\in U(19)$ 求最小。记荷 $1,2,-4$ 的最小值为 $L_3$，五荷的最小值为 $L_5$。[电荷空间、软化辐条与质量截断](ch07-chiral-three-generations.md#def-ou-ch07-site-variance-cut) · [极点规范定向相位](appendix-a-core-replay-certificates.md#sec-ou-appa-pole-gain-calibration) · [原生辐边亏额](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo) · [固定版本的壳几何与钟相位](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+
+在共同标架内，沿单荷钟弧考察两步质量排序的交接。设最轻三模投影的两侧极限为 $P_-,P_+$，且存在单位向量 $v$ 满足 $P_-v=v$、$P_+v=0$。连续秩三读出在两侧趋于同一个 $Q_*$。由于 $P_++vv^*\preceq I$，而 $P_--vv^*$ 是秩二投影，有
+
+$$
+\operatorname{tr}\bigl[Q_*(P_-+P_+)\bigr]\le\operatorname{tr}\bigl[Q_*(I+P_--vv^*)\bigr]\le5.
+$$
+
+因此两侧的极限迹平均泄漏 $1-\operatorname{tr}(Q_*P_\pm)/3$ 中，至少有一侧达到 $1/6$ 或更高。
+
+取共同基底 $e_1,\ldots,e_6$，以单位钟相位 $u$ 的实部设 $s=\tfrac12\operatorname{Re}u$，令 $H=\operatorname{diag}(1,2,3,14-s,15,61/4)$，并沿用两步质量 $|\lambda(\lambda-15)|$。一步最低三模始终固定。$e_5,e_6$ 的质量为 $0,61/16$，$e_2,e_3$ 的质量为 $26,36$。余下一个轻模位置在 $s>0$ 时由 $e_1$ 占据，在 $s<0$ 时由 $e_4$ 占据，因为两者的质量分别为 $14$ 和 $14+13s-s^2$。取由 $e_5,e_6,(e_1+e_4)/\sqrt2$ 张成的读出空间，两侧的重叠迹均为 $5/2$，恰好达到此界。
+
+可用有号旋量精确采样这次换位。令 $J=\mathbf i+\mathbf j+\mathbf k$，$J^2=-3$，取整数 $N\ge2$，以 $1,g_N$ 为递推初值，其中 $g_N=(N^2-3+2NJ)/(N^2+3)$。每拍 $u_n=g_N^n$ 的模方为一，相邻拍的弦距平方为 $2-2\operatorname{Re}g_N=12/(N^2+3)$。在 $J\mapsto i\sqrt3$ 的表示下，步角 $2\arctan(\sqrt3/N)$ 小于 $\pi/2$，而有理旋量拍点不会等于 $i$，故有相邻两拍分居 $\pi/2$ 两侧。两拍的弦距随 $N$ 增大趋于零，其轻模投影之差的算子范数始终为一。将此检验用于十九站壳，须核实该壳的谱交接，并从作用量导出占据律。[《Omega 数学》§5.4](https://github.com/the-omega-institute/trureturing-books/blob/4e2433f8e94c043c2b5d3ea2d0a670b255ba7822/books/omega-math/zh/ch05-rational-cayley-rotations.md#L257) · [第二问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)
 
 以 $d$ 表示两个等维子空间的最大主角。其正弦等于前一空间的单位向量投影到后一空间正交补时所能达到的最大模长。这个角满足三角不等式。对第一空间的任一单位向量，在中间空间选与之最近的直线，再在最终空间选与这条线最近的直线，应用直线夹角的三角不等式即可。对输入取最大角后不等式依然成立。记 $\theta=d(P_1,P_2)$、$\psi=d(Q_1,Q_2)$，这里用投影表示其像空间。由酉不变性和两次三角不等式，$|\psi-\theta|\le d(Q_1,UP_1)+d(Q_2,UP_2)$。因此每个共同酉变换的最坏漏失振幅至少为 $e=\sin(|\psi-\theta|/2)$。这个解析下界（ARGUED）适用于整个十九站空间上的任意酉变换。
 
