@@ -75,6 +75,18 @@ For a rational **unit** lift at a nonpolar height, put $m=(1+z)/2$. The necessar
 
 `CERT` An example with **all lifts rational and of unit norm** uses $A=(-1,1,1,1)/2$, $B=(1,1,1,1)/2$, $Q=(0,7,4,4)/9$ and $Q'=Q(24-7i)/25=(49,168,68,124)/225$. The original ordered triangles in both trials are $e_2,e_1,(56,56,17)/81$. After $J$ they are $e_1,e_2$, and the two pivots are $(56,56,17)/81$ and $(10696,48328,10625)/50625$. Both determinants are $289/6561$, so both clock shares are $6272/6561$. The phase slopes are $17/193$ and $10625/109649$. Even with rational unit lifts, the original ordered triangle and this clock share leave the transported phase undetermined. [Unit-norm replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7369993029)
 
+## Angular precision of native Hurwitz gates
+
+- <a id="mirror-arc-octant-hurwitz-angular-leakage-law-detail"></a>[Average intensity outside the scalar port](appendix-g-native-clock-angles.md#angular-octant-hurwitz-angular-leakage-law-detail)
+- <a id="mirror-arc-octant-hurwitz-pell-envelope-detail"></a>[Rational addresses nearest half intensity](appendix-g-native-clock-angles.md#angular-octant-hurwitz-pell-envelope-detail)
+- <a id="mirror-arc-octant-native-parity-priority-detail"></a>[Parity and the first divisible gate](appendix-g-native-clock-angles.md#angular-octant-native-parity-priority-detail)
+- <a id="mirror-arc-octant-priority-bit-angular-precision-detail"></a>[Angular precision for the priority bit](appendix-g-native-clock-angles.md#angular-octant-priority-bit-angular-precision-detail)
+
+## Oriented one-turn and two-turn spinor readings
+
+- <a id="mirror-arc-octant-one-two-cyclic-frame-orientation-detail"></a>[Reference frames after one and two turns](appendix-g-native-clock-angles.md#angular-octant-one-two-cyclic-frame-orientation-detail)
+- <a id="mirror-arc-octant-one-two-signed-spinor-witness-detail"></a>[The sign of the spinor lift](appendix-g-native-clock-angles.md#angular-octant-one-two-signed-spinor-witness-detail)
+
 ## Recovering winding and spin from clock measurements
 
 <a id="mirror-arc-octant-three-clock-spectral-signs"></a>

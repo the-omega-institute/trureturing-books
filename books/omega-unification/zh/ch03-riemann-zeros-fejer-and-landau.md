@@ -70,7 +70,7 @@
 让测试点 $s=\beta+i$ 穿过临界线。在 $\beta=1/2$ 处，像点 $(s-1)/s$ 恰好落在单位圆上。
 :::
 
-三次离散定时读数可以渐近约束同一单位窗内失效时刻的间距。同样的三组权重也能压低连续扫钟的高频包络，并允许费耶尔读数与扫钟读数共用一份省略谱。[三点定时与三段扫钟的推导](ch03-s02-real-part-weights-and-phase-cancellation.md#sec-ou-timed-readings-and-triangular-sweep)
+以下两种实验均用经典 RH 定理 [@thm-ou-ch03-imported-rh] 把非平凡零点写在临界线上。三次离散定时读数可以渐近约束同一单位窗内失效时刻的间距。同样的三组权重也能压低连续扫钟的高频包络，并允许费耶尔读数与扫钟读数共用一份省略谱。[三点定时与三段扫钟的推导](ch03-s02-real-part-weights-and-phase-cancellation.md#sec-ou-timed-readings-and-triangular-sweep)
 
 由凯莱判据 [@thm-ou-ch03-fejer-gap]，每个零点的凯莱相位都在单位圆上。**ARGUED**　单探针支持 $k$ 个相异相位时，前三个轨道态的 Gram 秩为 $\min\{k,3\}$。**MODEL**　在人工纵坐标 $\gamma=\pm1,\pm1/2$ 上取等权，前两次相位矩为 $(3/10,-16/25)$，Gram 行列式为 $369/1250$。相位 $-1$ 取权 $9/178$，实部为 $24/65$ 的两个共轭相位各取权 $169/356$，即可复现这两个矩。再取人工纵坐标 $(-1,-5/2,5/2,1)$，以其凯莱相位 $z$ 作另一个算例。记 $C$ 为 $(\Re z,\Im z)$ 在所取权重下的协方差，$D$ 为 $C$ 的两个特征值之差（大值减小值）。有符号探针比较使用得分 $S_b=\max(0,b\,\operatorname{tr}C-D)$，其中 $b$ 是标定参数。$b=1$ 时，等权制备与三点制备 $(27/208,0,1/2,77/208)$ 均达到最大得分 $441/8450$，而 $1,z,z^2,z^3$ 的 Gram 矩阵秩分别为 $4$ 和 $3$。令 $b=1-\epsilon$，当 $\epsilon>0$ 充分小时，两组最优权重分别趋向上述三点权重及其镜像。等权制备的得分缺口为 $(25/169)\epsilon+O(\epsilon^2)$，到最近最优权重的欧氏距离平方趋于 $3329/21632$。该缺口除以距离平方后为 $(3200/3329)\epsilon+o(\epsilon)$，给出这四点模型在整个权重单纯形上的锐渐近下界。 [有理算例与行列式复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7261950631) · [模型推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270834010)
 

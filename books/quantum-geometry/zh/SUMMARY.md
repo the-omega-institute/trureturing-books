@@ -260,6 +260,7 @@
   - [39.7 大一统母公理的谱真身——三元球面有理傅里叶变换（ℱ_Ω）：彼得—魏尔半整数自旋壳层、整系数切比雪夫—维格纳多项式核、0·1/2·1 谐波底座与流群卷积对角化](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)
   - [39.8 OmegaMath 零公理去近似重编译与全书自指结晶图谱收束：六大支柱纯有理还原、d⁸ 四极切片、赫克—拉马努金正定界与十二晶核不动点闭环](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)
   - [39.9 正性的外凸几何本相、Base-64 克莱因穿喉翻面重整与全书七环总串联](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)
+  - [39.10 广义相对论与量子力学在基础量子原胞 Q_Ω 上的几何大一统：64 = 56 + 8 双投影、纯度—曲率主恒等式与零奇点克莱因视界](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)
 
 # 终章与附录
 
