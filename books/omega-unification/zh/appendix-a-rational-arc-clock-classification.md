@@ -165,6 +165,24 @@ $$
 
 ## 整格半步误差与霍普夫探针 {#ou-native-half-step-pell-and-hopf-details}
 
+**跨壳半步与轨道。** `MODEL` 固定有序四元数标架 $(1,i,j,k)$。用 $S(n)$ 表示平方范数为 $n$ 的整数四元数。原生双侧门取 $h_a,h_b\in\{(1,\pm1,\pm1,\pm1)\}$，只在 $h_a q\bar h_b$ 的四个坐标均可被四整除时执行除法。允许跨壳比较时，沿 $i$ 轴取 $Hq=(1+i)q$。
+
+`CERT` 对上述 64 个门地址作精确矩阵枚举，其中 32 个为整数矩阵，另外 32 个的各个矩阵元均为 $\pm1/2$。分别对 32 个整数矩阵与全部 64 个矩阵取群闭包，所得群 $G,J$ 的阶为 $96,288$。$G$ 含左乘 $i$，且 $HGH^{-1}\subseteq J$。$J$ 保持偶坐标和格中的同奇偶子格，并传递地置换该商格的三个非零类。复算只用这 $64$ 个门矩阵、同奇偶子格的五个生成元 $2e_1,2e_2,2e_3,2e_4,(1,1,1,1)$，以及三个奇偶类的代表。[门矩阵、群闭包与奇偶类复算（评论正文第 60–63、93–116 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369382990)
+
+`ARGUED` 对 $q\in S(p)$、素数 $p>3$，坐标和为奇数，故仅整数矩阵门合法。在 $S(2p)$ 上坐标和为偶数，故全部门合法。反复作用保持平方范数，有限群中每个生成元的逆元也可由正幂实现。因此上面复算的 $G,J$ 分别为两壳的原生门词群。直接展开得 $Hq=(w-x,w+x,y-z,y+z)=q+iq$，且 $q\cdot iq=0$。因此 $Hq\in S(2p)$，平方归一化内积 $\kappa(q,Hq)=1/2$。第二步给出 $H^2q=2iq\in S(4p)$，故 $\kappa(q,H^2q)=0$。消去公因子二得到 $iq\in S(p)$，由左乘 $i$ 属于 $G$ 可知它与 $q$ 同轨。
+
+`ARGUED` 在 $S(2p)$ 上，恰有两个坐标为奇数。将奇数坐标的位置对与其补对视为同一标记，得到对应上述三个非零类的三个截面。由 $w\equiv x,\ y\equiv z\pmod2$ 刻画的截面恰为 $HS(p)$，其上的逆映射为 $H^{\mathsf T}/2$。由上述复算，$J$ 在三个截面上传递，而 $HGH^{-1}$ 保持第一截面且阶为 $96$。第一截面的稳定子阶为 $288/3=96$，故恰是 $HGH^{-1}$。因此，$H$ 诱导两个壳的轨道集合之间的一一对应。若 $S(p)$ 上的一条轨道有 $s$ 个带号整数点，则对应轨道在 $S(2p)$ 上有 $3s$ 个带号整数点，每个截面恰含 $s$ 个。[群闭包、截面与逆映射](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369382990)
+
+`CERT` 在 $S(13)$ 上，三个带号轨道见[素数壳端点分类](ch15-s05-s02-prime-octant-records.md#ou-prime-shell-gate-orbits)。逐一枚举 $S(26)$ 的 $336$ 个带号点，得到对应轨道大小 $144,96,96$。[两壳整数复算（评论正文第 79–90、119–128 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369382990)
+
+**双平面读出的精度。** `MODEL` 在已知的素数壳 $S(p)$（$p>3$）上，读取互补坐标平面 $(w,x)$ 与 $(y,z)$ 中各自的射影方向。每个平面的零块标志准确传送，每个非零方向可独立承受至多为 $\varepsilon$ 的角误差。
+
+`ARGUED` 若存在零标志一致的异轨精确读数对，令 $\delta_p$ 为这类读数对的最小距离。每对读数取两个通道中较大的射影夹角，共同为零的通道贡献零。由三角不等式，$2\varepsilon<\delta_p$ 时异轨读数的闭误差区域两两不交。若 $2\varepsilon\ge\delta_p$，取一对达到最小距离的读数，在每个非零通道上选一条最短弧的中点，就得到双方都可报告的读数。因此，保证辨认每个输入的轨道恰需 $2\varepsilon<\delta_p$。[角距与阈值论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369458099)
+
+`CERT` 对 $S(13)$ 的 $112$ 个与 $S(43)$ 的 $352$ 个带号点，按整门轨道分组并逐对比较零标志一致的异轨读数，得到 $\sin^2\delta_{13}=1/2$、$\sin^2\delta_{43}=1/1025$。在 $S(43)$ 上，$(5,4,1,1)$ 与 $(4,3,3,3)$ 分属异轨。第二方向相同，第一平面两个向量的行列式为 $-1$、平方长度为 $41$ 和 $25$，从而实现最小距离 $\delta_{43}$。[精确角距与整数复算（评论正文第 39–86、90–100 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369458099)
+
+下面固定同一个整数壳，考察原生门词的末态能把 $\kappa$ 逼近 $1/2$ 到什么程度。
+
 **整格轨道上的半步逼近。** `ARGUED` 对任一通过逐步模 $4$ 检验的原生门词，整数初末态 $X,Y$ 共用模平方 $N$。这是因为每门的两侧旋子归一化后均为单位元，且[四元数的模平方相乘](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul)。记 $D=X\cdot Y$，则
 
 $$
