@@ -856,6 +856,8 @@ $J_m$ 的符号确定旋转方向。若两拍的旋子共享符号参照，$L_m$
 
 下界可完全用整数复算。依次取 $1\le d\le147$、$0\le i<d$ 和 $i\le j\le\lfloor\sqrt{d^2-i^2}\rfloor$。只保留 $d^2-i^2-j^2=k^2$、$k>0$ 且 $\gcd(i,j,k,d)=1$ 的行，这恰好列出 $2279$ 个按坐标交换归并的离面有理点。再检查 $(ij)^2+(kd)^2$ 是否为完全平方 $m^2$；命中的 $85$ 行才有有理 $H$。按约分后的 $(m-ij)/d^2$ 分组，唯一包含多行的组是上述 $H=1/9$ 的两行。这一有限校验覆盖了所有更小分母。
 
+在书库根目录运行 `python3 books/omega-unification/replay/rational-octant-clock.py` 可复算这张表。程序逐个枚举最小公分母不超过 147 的中转点，用整数平方判定筛出有理 $H$，再按约分后的值分组。输出分别列出两条重合路线的半立体角正切与暗端口概率。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/rational-octant-clock.py)
+
 <a id="mirror-arc-two-rational-isochrones-read-primes"></a>
 
 **只切换两条严格等时的有理路径，能从端口计数读出哪项素数信号？** `MODEL` 使用[最小分母重合中的两条路线](#mirror-arc-first-rational-same-duration-pair)。它们的角长均为 $\arccos(-1/9)$。在相同角速度下走完正向中转路线，再沿直达弧返回，或反向走完整个闭路，两种制备有相同的总用时。暗端口概率分别为 $p_+=1/50$、$p_-=961/97682$。记 $\Delta=p_+-p_->0$，$\bar p=(p_++p_-)/2$。
