@@ -1,6 +1,6 @@
 # M.8.7 变号 Nyman 核的积分绝对系数证书 {#sec-appm-nyman-k14-signed-kernel}
 
-[十三函数的精度修复](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction)通过收紧倒数包络控制完整方向误差。增加第十四个函数后，首个可逆截止处的共享核却真正变号。几何上，这意味着两个局部误差方向在逆 Gram 度量下可以成钝角；把所有误差都取同一符号，便未必给出最坏能量。下面先积分每个非负 Bernstein 基函数的质量，再对系数取绝对值。这个方法保留变号部分的完整代价，并给出每个整数 $M\ge14$ 的平方方向误差小于 $9991/10000<1$ 的证书。以下均为**手工推导，未在 Lean 中形式化**。
+[十三函数的精度修复](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction)通过收紧倒数包络控制完整方向误差。增加第十四个函数后，首个可逆截止处的共享核却真正变号。几何上，这意味着两个局部误差方向在逆 Gram 度量下可以成钝角；把所有误差都取同一符号，便未必给出最坏能量。下面先积分每个非负 Bernstein 基函数的质量，再对系数取绝对值。这个方法保留变号部分的完整代价，并给出每个整数 $M\ge14$ 的平方方向误差小于 $9991/10000<1$ 的证书。以下均为**手工推导，未在 Lean 中形式化**。 十五函数的推广在本页末节重新计算中点，并说明为何还需检查首截止之后的预算峰值。
 
 ## M.8.7.1 实际 Gram 形式与完整误差
 
@@ -233,3 +233,179 @@ $$
 两种精确算法分别核对全部二十六个锚点矩、六十三个正质量、两个核、全部有限预算和逆矩阵夹逼。第一种使用幂基积分、Gaussian 求逆与秩一递推；第二种从十六个有理节点恢复至多十五次的核因子，以二百八十一个有理 Newton 节点和移位矩 $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$ 积分，并从六十三个节点恢复 $Q_k$ 与 Bernstein 基函数。正 LDL 分解的求解残差严格为零。两种算法的交叉核对不是独立评审，也不是 Lean 验证；解析积分、误差集合归属与变分不等式仍由上述手工论证负责。
 
 这个十四函数证书说明，首截止核变号并不自动妨碍完整方向误差小于一；需要控制的是积分后的负系数代价。它不比较不同中点的实际误差，也不证明维数增长时的 Nyman 密度、零点单重性或新的独立 RH 证明；推导没有使用另行冻结的经典 RH 定理。
+
+## M.8.7.5 十五函数：控制变号代价与后移的预算峰值 {#sec-appm-nyman-k15-signed-kernel}
+
+这个积分方法也能处理第十五个函数，但不能继承十四函数的数值中点。新增因子不改变余数周期，却改变每个锚点矩。以下重新定义十五函数空间中的全部矩阵、锚点与误差集合；结论是每个整数 $M\ge15$ 的完整平方方向误差小于 $97/100$。这仍是**手工推导，未在 Lean 中形式化**。
+
+### M.8.7.5.1 实际空间与新增倒数因子
+
+现在取 $Tc=\sum_{k=1}^{15}c_k\rho_k$，$a_k=1/k$，$Z_0$ 的列为 $e_k-e_1/k$，$2\le k\le15$。单元计算、仿射约束 $a^{\top}c=1$ 与完整变分不等式仍适用，但其中的对象均为新对象：
+
+$$
+\begin{aligned}
+v_j&=\left(\frac{j\bmod k}{k}\right)_{k=2}^{15},&
+A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&
+A&=\lim_{M\to\infty}A_M,\\
+\mathsf J_M&=A_M^{-1},&
+q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),\\
+B&=\sum_{k=2}^{15}\left(\frac{k-1}{k}\right)^2
+ =\frac{1291318874641}{129859329600}<\frac{1243}{125},&
+0&\preceq A-A_N\preceq\frac BN I.
+\end{aligned}
+$$
+
+若前十四个留数向量满足线性关系，坐标十五先给出 $\sum_jjc_j=0$，再从坐标十四降到坐标二，依次消去 $c_{14},\ldots,c_2$，最后消去 $c_1$。所以 $A_M$ 恰在 $M\ge15$ 时正定。记前面明确给出的十四函数分母及倒数多项式乘积为 $S_{14}$ 与 $H_{14}^{\pm}$，令
+
+$$
+\begin{aligned}
+\Phi_{15}&=1-x+x^3-x^4+x^5-x^7+x^8,\\
+S_{15}&=S_{14}\Phi_{15}=\prod_{d=2}^{15}\Phi_d,&
+Q_k&=R_kS_{15}/P_k\quad(2\le k\le15).
+\end{aligned}
+$$
+
+每个 $P_k$ 整除 $S_{15}$，后者整除 $P_{360360}$：所有根都是阶数至多十五、且阶数整除 $360360=\operatorname{lcm}(1,\ldots,15)$ 的单根。$S_{15}$ 次数为 $71$，每个 $Q_k$ 次数为 $70$，且 $S_{15}(0)=1$、$S_{15}(1)=360360$。新增因子的次数八 Bernstein 系数为
+
+$$
+\left(1,\frac78,\frac34,\frac9{14},\frac{39}{70},\frac12,\frac12,\frac12,1\right).
+$$
+
+基函数非负且和为一，因此 $1/2\le\Phi_{15}\le1$。这直接证明新倒数界，而非依靠浮点取样：
+
+$$
+\begin{aligned}
+z_{15}&=1-\Phi_{15}=x(1-x)(1+x+x^3+x^6)\in[0,1/2],\\
+h_{15}^-&=1+z_{15},&h_{15}^+&=1+z_{15}+2z_{15}^2,\\
+\Phi_{15}h_{15}^-&=1-z_{15}^2,&
+\Phi_{15}h_{15}^+-1&=z_{15}^2(1-2z_{15})\ge0,\\
+H_{15}^{\pm}&=H_{14}^{\pm}h_{15}^{\pm},&
+H_{15}^-&\le1/S_{15}\le H_{15}^+.
+\end{aligned}
+$$
+
+### M.8.7.5.2 重算中点与完整共享误差
+
+共同周期消去仍给出 $q=\int_0^1Q(x)K(x)/S_{15}(x)\,dx$。保留前面的复合求积界与 $G^{\pm}$，但使用新乘积定义
+
+$$
+\begin{aligned}
+L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{15}^-(t^4),\\
+U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{15}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,\\
+\mathcal C&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+这里 $L\le K(t^4)/S_{15}(t^4)\le U$，所以真实误差 $q-\widehat q\in\mathcal C$；在 $D>0$ 处取被包围函数与 $m$ 之差除以 $D$，在 $D=0$ 处取零。完整 Jacobian 是 $4t^3$。$D,m$ 的次数均为 $951$，十四个宽度矩与十四个中点矩的被积多项式次数至多为 $1234$。逐单项式积分明确给出全部二十八个新有理输入。
+
+定义实际最小方向及完整松弛误差。前面的变分证明逐字适用于此处的新矩阵，对每个实向量 $e$ 都成立：
+
+$$
+\begin{aligned}
+w_*&=T(e_1-Z_0A^{-1}q),&y_M&=\mathsf J_M\widehat q,&
+r_M&=e_1-Z_0y_M,&R_M&=A-A_M,\\
+\mathcal F_M(e)&=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e)\\
+ &\le e^{\top}\mathsf J_Me+y_M^{\top}R_My_M,\\
+\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q).
+\end{aligned}
+$$
+
+最后一行才把比较方向识别为实际的 $w_*$；对其他允许的 $e$，只使用完整二次型，不作这种识别。
+
+### M.8.7.5.3 八个负系数的完整积分代价
+
+取次数七十的 Bernstein 基，进行相同的精确基变换：
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{70}{i}x^i(1-x)^{70-i},&Q&=Z\beta,\\
+Q_k(x)&=\sum_rW_{kr}x^r,&
+Z_{ki}&=\sum_{r\le i}W_{kr}\frac{\binom{i}{r}}{\binom{70}{r}},&
+H&=Z^{\top}\mathsf J_{15}Z.
+\end{aligned}
+$$
+
+这次 $H$ 有八个负条目，恰为以下四个及其转置。角点直接证明核确实为负，不能仅由常符号端点控制全部共享误差：
+
+$$
+\begin{aligned}
+H_{0,70}&=-6300,&H_{1,70}&=-\frac{34434}{7},&
+H_{2,70}&=-\frac{76290}{23},&H_{3,70}&=-\frac{175158}{119},\\
+q_0&=(1/k)_{k=2}^{15},&q_1&=((k-1)/(2k))_{k=2}^{15},\\
+q_0^{\top}\mathsf J_{15}q_1&=-\frac5{286},&
+Q(0)^{\top}\mathsf J_{15}Q(1)&=360360\left(-\frac5{286}\right)=-6300.
+\end{aligned}
+$$
+
+令 $\omega_i=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt$，共七十一个严格正的有理质量；因为 $D(0)>0$ 且连续，而每个基函数在 $(0,1)$ 上为正。任意 $e\in\mathcal C$ 都可写为 $Z\eta$，其中 $|\eta_i|\le\omega_i$，且 $b=Z\omega$。与十四函数情形相同的逐项绝对值论证给出
+
+$$
+\begin{aligned}
+e^{\top}\mathsf J_{15}e
+ &\le\sum_{i,j}|H_{ij}|\omega_i\omega_j\\
+ &=b^{\top}\mathsf J_{15}b
+  +2\sum_{H_{ij}<0}|H_{ij}|\omega_i\omega_j
+ =:E_{\mathrm{abs}}<\frac{81113}{100000},\\
+0.81112380&<b^{\top}\mathsf J_{15}b<0.81112382,\\
+0.00000038345088&<E_{\mathrm{abs}}-b^{\top}\mathsf J_{15}b
+ <0.00000038345089,\\
+0.81112419&<E_{\mathrm{abs}}<0.81112420.
+\end{aligned}
+$$
+
+求和仍按有序条目计算，有限小数均为精确有理数。质量可按前面的幂矩公式计算，只将次数六十二换成七十。此界覆盖每个可测共享误差，不声称上界可达到。
+
+### M.8.7.5.4 后移的有限峰值与无限截止
+
+对全部 $497$ 个整数截止，逆序与到 $A_{1024}$ 的完整有限 Gram 块给出
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&<C_M:=\frac{81113}{100000}
+ +y_M^{\top}(A_{1024}-A_M)y_M
+ +\frac B{1024}\lVert y_M\rVert^2<\frac{97}{100}\\
+ &\hspace{35mm}(15\le M\le511,\ e\in\mathcal C),\\
+0.96859373&<C_{16}<0.96859374<\frac{97}{100}.
+\end{aligned}
+$$
+
+唯一的最大充分预算在 $M=16$，并非首个可逆截止 $M=15$；不能只检查首截止。各预算仍可用前面的秩一逆矩阵递推精确复算，这不主张实际误差单调。
+
+在 $M=512$ 处重新取得整平方上的正核，随后用逆序控制全部更晚截止。有限有理计算给出
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{512}Z)_{ij}&>\frac{15}{8},&
+E_{512}:=b^{\top}\mathsf J_{512}b&<\frac{747}{1000},\\
+L_0&=(A_{8192}+(B/8192)I)^{-1},&\mathcal D_0&=\mathsf J_{512}-L_0,\\
+L_0&\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512},&
+0&\preceq\Delta_M:=\mathsf J_{512}-\mathsf J_M\preceq\mathcal D_0,\\
+\lVert\mathsf J_{512}\widehat q\rVert^2&<\left(\frac{39}{25}\right)^2,&
+\operatorname{tr}\mathcal D_0&<170,&
+\widehat q^{\top}\mathcal D_0\widehat q&<\frac{477}{100000}.
+\end{aligned}
+$$
+
+Bernstein 非负性和 Fubini 给出每个 $e\in\mathcal C$ 的 $e^{\top}\mathsf J_{512}e\le E_{512}$。对半正定矩阵使用同一个迹界，得到
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q\rVert^2
+ &<170\cdot\frac{477}{100000}<\left(\frac{91}{100}\right)^2,\\
+\lVert y_M\rVert&<\frac{39}{25}+\frac{91}{100}=\frac{247}{100},\\
+\mathcal F_M(e)&<\frac{747}{1000}
+ +\frac{1243}{125M}\left(\frac{247}{100}\right)^2\\
+ &\le\frac{553914187}{640000000}<\frac{87}{100}<\frac{97}{100}<1
+ \quad(M\ge512,\ e\in\mathcal C).
+\end{aligned}
+$$
+
+因此全部整数 $M\ge15$、全部 $e\in\mathcal C$ 都满足完整二次型小于 $97/100$；真实误差的集合归属给出实际平方方向误差界。这里没有丢弃混合项，也没有假定无限多个截止的核都为正。
+
+两种精确算法核对了全部二十八个矩、七十一个正质量、两个截止核、全部 $497$ 个有限预算和无限尾部夹逼量。幂基积分、Gaussian 求逆与秩一递推构成第一种方法；第二种从十六个有理节点恢复核因子，以三百零五个有理 Newton 节点积分次数至多 $304$ 的 $x$ 多项式，使用移位矩 $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$，并从七十一个节点恢复 $Q_k$ 与 Bernstein 基函数。正 LDL 分解另行核对求解，残差严格为零。这是同一计算者使用两种算法，既不是独立评审，也不是 Lean 验证；解析积分、可测误差集合与变分比较由上述手工论证负责。
+
+这个固定十五函数证书说明，控制积分后的变号代价还必须检查首截止以后的完整预算峰值。十四函数与十五函数的中点各自重新计算，不能据充分界比较两者的实际误差。它不证明函数数目增长时误差趋零、Nyman 密度、零点单重性或独立 RH 证明；推导没有使用另行冻结的经典 RH 定理。

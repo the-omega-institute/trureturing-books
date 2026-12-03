@@ -165,6 +165,7 @@ Both rates have matching lower bounds even with the same seminorm bound on every
 
 The derivations for metric inversion, route controls, and varying axis ratios are in [Lorentzian clock recovery from meridian paths](appendix-a-lorentz-clock-recovery.md).
 
+- [Which same-endpoint paths have equal time across a family of metrics?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-path-equivalence)
 - <a id="ou-forward-clock-lorentz-defect-inversion"></a> [Can three directional clock differences recover the meridian Lorentzian form?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-defect-inversion)
 - <a id="ou-forward-clock-lorentz-minimal-directions"></a> [How many directions recover a higher-dimensional proper-time quadratic?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-minimal-directions)
 - <a id="ou-forward-clock-lorentz-slab-inversion"></a> [How accurately can finite routes separate the common rate from the mixed term?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion)
