@@ -576,3 +576,47 @@ python3 books/omega-unification/replay/waist-three-six-outer-brauer.py
 python3 books/omega-unification/replay/waist-three-six-projective-letter-lifts.py
 python3 books/omega-unification/replay/waist-three-six-joint-evaluation.py
 ~~~
+
+#### Local points on the selected outer curves {#ou-waist-three-six-adelic-points}
+
+For each of the four selected outer curves there is a smooth local point at every prime $p\le 530\,000$. The replay reconstructs the selected $(20,20)$ factor and verifies roots at all 43,825 primes in this range. In the ordinary case it fixes $a$ at a residue and finds a simple root in $b$. At the exceptional primes the replay fixes an integer $a$, uses $b$ or $1/b$, substitutes an affine residue ball and divides out the common coefficient content. The resulting univariate polynomial has a simple root modulo $p$. Hensel lifting gives a root in the specified ball. Its nonzero derivative before translation and scaling certifies a smooth point on the outer curve and hence a point on its normalization.
+
+A larger prime $p>530\,000$ has a local point whenever the reduced affine polynomial is geometrically integral. Its closure in $\mathbb P^1\times\mathbb P^1$ has both degrees at most 20, so its arithmetic genus is at most $361$. Let $g$ denote the genus of the smooth normalization. The sum of geometric delta invariants at singular points is at most $361-g$. At a point with $r$ branches, the delta invariant is at least $r-1$, and at a singular point with one branch it is at least one. Thus at most $2(361-g)$ points of the normalization lie over singular points. Each of the two infinity fibres contains at most 20 normalized points. Hasse–Weil supplies at least $p+1-2g\sqrt p>762$ rational points of the normalization, so one lies over a smooth affine point and lifts to $\mathbb Q_p$. The remaining local question is at the larger primes with geometrically nonintegral reduction.
+
+For the large primes, use the linear system of logarithmic differentials. Write $F$ for a primitive affine equation of a selected outer curve. For polynomial numerators $G,H$ of bidegrees at most $(19,20)$ and $(20,19)$, respectively, impose
+$$
+ F(G_b-H_a)-GF_b+HF_a=0.
+$$
+This is the closedness equation for $(G\,da+H\,db)/F$. It has $840$ unknown coefficients. Over any algebraically closed field of characteristic greater than $530\,000$, distinct irreducible factors $f_i$ of a nonconstant $F$ give independent solutions $df_i/f_i$. Indeed, after clearing the product of the distinct factors, reducing modulo $f_i$ isolates its coefficient because some partial derivative of $f_i$ is nonzero. For a repeated factor $f_i^2\mid F$, the closed form $df_i/f_i^2$ has the same numerator degree bounds. If there is only one distinct factor, this form and $df_i/f_i$ are independent. If $F$ is constant the two constant coordinate forms already give two independent solutions. Consequently a nonzero $839$-row and $839$-column minor forces $F$ to be geometrically integral. Rank persists under extension from the prime field to its algebraic closure.
+
+For target $4$, use two integral maximal minors chosen by pivoting modulo $1\,000\,003$. After removing all prime factors at most $530\,000$, the gcd of their absolute values is
+$$
+ 29442554411\cdot1480337664263\cdot1252424387275380857763959 .
+$$
+These are primes. The three exceptional reductions have simple affine fibre roots at the respective pairs
+$$
+ (0,27940509267),\quad (3,195779151240),\quad
+ (4,292929080665202665970114).
+$$
+Thus every larger prime also has a local point for the negative middle sign at target $4$. The integral projective transform $a\mapsto-1/a$ carries that primitive factor to the target $4$ positive-middle factor, up to sign, and supplies its remaining local points as well. The real points come from the two certified real boxes. Since the normalized curves are proper, the local points give adelic points on both curves.
+
+For target $6$, the gcds of the two maximal minors after stripping small primes are the products of the two and three primes listed for the respective middle signs. Each has the simple affine root shown below. Both curves therefore have adelic points, using the certified real boxes at infinity. The three-prime evaluation sumset gives points orthogonal to all six cosine classes on each of the four curves.
+
+| Middle sign | Prime | First control $a$ | Second control $b$ |
+| --- | ---: | ---: | ---: |
+| -1 | 145420724748411018683253436153451 | 0 | 127825529368255480092823178139328 |
+| -1 | 406781000132505459039465236610367 | 2 | 34594775797560221013987596819449 |
+| +1 | 37383323944179373 | 3 | 27389421592150806 |
+| +1 | 95632068126181597429453903481970439 | 0 | 24884058642982894492954735792671374 |
+| +1 | 119107997012416685987236890909592953996263 | 2 | 42294748062125954171250205897008837013596 |
+
+The signed edge equations are available on the same nonempty open set of each normalized curve. The rational reconstruction gives the edge rotations, length phase and reset there. The ordinary transport identities on the certified real arc extend as rational identities, because a nonempty arc on the irreducible curve is Zariski dense. In the quaternion algebra over the function field with central $i$ adjoined, the factor at an oriented normal $N_j$ is
+$$
+J_j=\frac{1+C_j+S_jN_j}{1+C_j+i\epsilon_jS_j}.
+$$
+Its conjugation gives the edge rotation and its quaternion norm is $C_j-i\epsilon_jS_j$. Hence the product $J$ and the target $J_*$ have the same conjugation and norm. Their ratio is a central scalar with square one, so it is constant on the component. A smooth marked point from the exact $227$-adic replay evaluates this ratio to $+1$. Thus the reconstructed signed joint invariant agrees with the target on the open set. At each local field, a smooth curve point has arbitrarily close points outside any finite exceptional set. The local existence results can therefore be realized in the full signed reconstruction chart.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-local-slices.py
+python3 books/omega-unification/replay/waist-three-six-geometric-reduction.py
+~~~
