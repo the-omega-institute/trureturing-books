@@ -121,34 +121,6 @@ For $|c|\le\pi$, the right-hand side is at least $4L^2/\pi^2$. When one quadratu
 
 `CERT / NUM` For the first hundred thousand positive zeros, the oriented correlations exceed $0.00137$ for all $|c|\le\pi$ and all $64\times6$ count-bit pairs, and the moduli of all seven complex channels are below $0.164$. To cover this continuous interval, factor out the common $e^{ic/2}$ and approximate $\gamma/Y-1/2$ by the center of one of $1024$ equal-width bins. Bound the resulting error in each channel by the maximum time displacement times $|c|\sum_\gamma |P(z_\gamma)|/Y$, where $P$ is its reference polynomial. Expand the remaining unit exponential to degree sixteen, bounding the remainder by $(\pi/2)^{17}/17!$ times the same absolute weight sum. Interval evaluation on $128$ closed panels in $c/\pi$ includes both endpoints. Additional Euclidean error of at most $0.0041$ in each complex report perturbs a correlation by at most $2(0.164)(0.0041)+0.0041^2<0.00137$. All six signs survive. This is a sufficient bound for the stated table and common-phase model. [Continuous-interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7391483472)
 
-<a id="mirror-arc-eight-pulse-landau-two-prime-inverse"></a>
-
-**Why does changing one boundary reading alter noise amplification so much in a linear inversion using the same primes?** `MODEL / ARGUED` On the [63-loop register](#mirror-arc-eight-pulse-landau-register-bank), prepare count $a=0,\ldots,63$ with probability $p_a$. Use the one-turn letter's existing prime $2$ for the additional phase $\gamma\log 2$. Apply the [imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-base Landau formula. Define $K_Y^{(2)}(k)=-Y^{-1}\sum_{0<\gamma\le Y}\cos(\gamma(\log 2+k\log(2/3)))$, counting positive zero ordinates with multiplicity. The finite certificate takes $Y$ to be the last ordinate of the hundred-thousand-entry table. The population mean is $\sum_{a=0}^{63}p_a K_Y^{(2)}(a-r)$. Reference values remain $N_r=3^{63}(2/3)^r$. A known rational phase reference can extend to $r=64$, although prepared counts end at $63$. Report the population mean of the spectral reading separately at each $r$. The fixed base $2(2/3)^{a-r}$ is an integer prime power or its reciprocal only for $a-r=0,-1$, yielding bases $2,3$ respectively. Write $A=\log2/(2\pi\sqrt2)$ and $B=\log3/(2\pi\sqrt3)>A$. The paired-zero Landau formula gives limiting readings
-
-$$
-y_r=A p_r+B p_{r-1},\qquad p_a=0\quad(a<0\text{ or }a>63).
-$$
-
-With $r=0,\ldots,63$ the recursion starts at the left and carries errors with multiplier $-B/A$. With $r=1,\ldots,64$ it starts at the right with multiplier $-A/B$. For direct inversion and arbitrary input errors in the maximum norm the sharp gains are $A^{-1}\sum_{j=0}^{63}(B/A)^j$ and $B^{-1}\sum_{j=0}^{63}(A/B)^j$, approximately $6.3921\cdot10^8$ and just below $43.5864$. Each is the largest absolute row sum of the corresponding inverse matrix, attained by choosing the error signs from a maximizing row. When comparing two normalized probability distributions, the differences of the count distributions have zero total mass. The corresponding report differences $h$ satisfy $\mathbf1^\mathsf T M^{-1}h=0$, allowing a smaller gain on that constraint.
-
-`CERT / NUM` Build the finite-height matrix $M_{ra}=K_Y^{(2)}(a-r)$ directly from the cosines at the first hundred thousand zeros, assigning each tabulated zero ordinate an absolute error radius of $3\cdot10^{-9}$ and using $128$-bit interval arithmetic. Take a numerical inverse $P$ of the midpoint matrix and enclose $\delta=\|I-PM\|_\infty$. Its upper bounds for the two choices are $0.02905,0.000231$, both below one. From $PM=I-E$ it follows that $\|P\|_\infty/(1+\delta)\le\|M^{-1}\|_\infty\le\|P\|_\infty/(1-\delta)$. The finite-height inverse gains lie respectively in $(17148,18175)$ and $(150.67,150.75)$. The two windows shift the boundary references for the same register. Each finite-table inversion uses the full matrix computed at that height.
-
-<a id="mirror-arc-eight-pulse-landau-mass-constraint"></a>
-
-**Does the exponential gain persist when the observer knows that the probabilities of the histories sum to one?** `MODEL / ARGUED` In the [two-prime readout windows](#mirror-arc-eight-pulse-landau-two-prime-inverse), let $u$ be the difference of two admissible distributions, so $\sum_a u_a=0$. For the left-hand limiting window put $e_r=Au_r+Bu_{r-1}$, $0\le r\le m$. Then $\sum_r e_r=-Bu_m$, furnishing a right endpoint estimate $|u_m|\le(m+1)\|e\|_\infty/B$. Propagating backward from this endpoint has multiplier $-A/B$ of magnitude below one. The same measurements, with the known mass constraint, now give an upper bound growing at most linearly in $m$.
-
-For an invertible readout matrix $M$, write $R=M^{-1}$, $w^\mathsf T=\mathbf1^\mathsf T R$, and let $r_i$ be row $i$ of $R$. The sharp maximum-norm gain between admissible distributions is
-
-$$
-\kappa_0(M)=\sup_{\mathbf1^\mathsf T u=0,\ u\ne0}
- \frac{\|u\|_\infty}{\|Mu\|_\infty}
- =\max_i\min_{\lambda\in\mathbb R}\|r_i-\lambda w^\mathsf T\|_1.
-$$
-
-Indeed the report difference $e$ satisfies $w^\mathsf T e=0$. Maximizing each row functional over the intersection of this hyperplane with $\|e\|_\infty\le1$ gives the scalar minimization on the right by linear programming duality. A minimizing $\lambda$ is a weighted median of the ratios $R_{ij}/w_j$ for nonzero $w_j$, with weights $|w_j|$. Any nonzero zero-sum direction can be rescaled to the difference of two probability distributions, so the constant is sharp on feasible differences.
-
-`CERT / NUM` For $m=63$ the two limiting matrices have $\kappa_0$ in $(628.3927,628.3928)$ and $(43.58630,43.58631)$, respectively. For the finite matrices at the first hundred thousand positive ordinates, form the midpoint matrix $C$, set $R=C^{-1}$ and $w^\mathsf T=\mathbf1^\mathsf T R$. For each row $i$ of $R$, list the candidates $R_{ij}/w_j$ over $j$ with $w_j\ne0$, weighting each by $|w_j|$. Evaluate the row minimum at a weighted median and take the maximum over rows to obtain $\kappa_0(C)$. If $\eta\ge\|M-C\|_\infty$ and $\eta\kappa_0(C)<1$, the triangle inequality bounds the actual gain between $\kappa_0(C)/(1+\eta\kappa_0(C))$ and $\kappa_0(C)/(1-\eta\kappa_0(C))$. With an absolute error radius of $3\cdot10^{-9}$ for each tabulated zero ordinate, the finite gains lie in $(539.76,541.08)$ and $(150.14,150.26)$ for the two windows. These numbers control resolution between admissible ensembles. Direct inversion of arbitrary report errors has the gains given in the preceding calculation.
-
 ## Cyclic histories and path order
 
 <a id="mirror-arc-eight-pulse-cyclic-order-memory"></a>
@@ -214,15 +186,3 @@ Each letter contributes a signature factor $1+U$ or $1+V$. In the chronological 
 No fixed order independent of length suffices. Start with $u_0=A,\ v_0=B$ and put $u_{n+1}=u_nv_n,\ v_{n+1}=v_nu_n$. The first pair differs at level two and the next gives $XY-YX$ at level four. Each subsequent difference takes the commutator of the leading difference with the common level-two term $2^{n-1}(X+Y)$, adding exactly two levels. To see nonvanishing, change to independent letters $X,T=X+Y$. The first commutator is $XT-TX$. Under repeated commutation with $T$ the coefficient of the word $XT^j$ stays nonzero. The length-$2^n$ pair therefore first separates at level $2(n+1)$.
 
 For $n\ge1$ the original $u_n,v_n$ are themselves cyclic rotations. To obtain different oriented cyclic histories as well, append the same marker $AB^K A^K B$ to both, with $K=2^n+2$. The internal transition from $K$ consecutive $B$ letters to $K$ consecutive $A$ letters occurs only once around the circle. Any oriented cyclic match would have to align it, and then would have to match the two different original words. Appending a common suffix multiplies the signature difference on the right by a series with constant term one, preserving its first unequal level. The low-order agreement here is measured from corresponding marked seams.
-
-<a id="mirror-arc-eight-pulse-area-count-classification"></a>
-
-**Can the actual arcs reveal the turn count without knowing the orientation of the ambient frame?** `MODEL / ARGUED` In the [four-dimensional embedding of the two spherical loops](#mirror-arc-eight-pulse-fourth-signature-order), concatenate $m>0$ loops, $a$ of them of type $A$. The edge count supplies the depth $m$. Write the second-level area tensor of the closed path, divided by the common factor $F$, as a skew matrix $W$. Each loop is closed, so the contributions add with their multiplicities. The result is independent of the ordering and of the chosen whole-loop seam. Put $N=\sum_{i<j}W_{ij}^2$ and let $P=W_{01}W_{23}-W_{02}W_{13}+W_{03}W_{12}$ be its Pfaffian. Substitution of the six area coordinates gives
-
-$$
-N=1920a^2-1472ma+2112m^2,\qquad P=96m(13a-4m).
-$$
-
-An orientation-preserving orthogonal transformation preserves $P$. With known handedness, this scalar gives $a=(P/(96m)+4m)/13$ and hence the turn count $2m-a$. If the frame may also be reflected, $P$ can change sign while $N,|P|$ remain invariant. Two distinct counts $a,a'$ with equal $N$ must satisfy $a+a'=23m/30$. Equal $|P|$ instead requires $a+a'=8m/13$. For $m>0$ both cannot hold at once. The two scalars therefore identify every count even under an arbitrary change of orthonormal frame. At $m=63$ the first right-hand side is nonintegral, so the squared area norm alone suffices. The readout uses the whole path on the three-sphere embedded in Euclidean four-space, with a consistent frame along that path.
-
-For fixed positive length $m$, subtraction factors as $N_m(a)-N_m(a')=64(a-a')[30(a+a')-23m]$. Distinct counts have equal squared norms precisely if $a+a'=23m/30$. A collision therefore occurs precisely at $m=30k$ for a positive integer $k$. The complete list of unordered collision pairs is $\{a,23k-a\}$ for integers $0\le a<23k/2$, and both entries lie in $[0,m]$.
