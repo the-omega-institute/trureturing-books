@@ -14,6 +14,42 @@
 
 借助这个法向，把四阶曲率张量投到 $n^\perp$。由于初始外曲率为零，高斯方程给出的正是空间内禀曲率。双腰点上写 $q=4+2\sqrt2$，空间 Ricci 在两个经向上取 $2q$，在四个球面方向上取 $q+q^2/2$。令 $P_m$ 投到经向本征平面。两次接合的首腿沿腰球，单位切向满足 $|P_m v_2|=0$。一次接合的首腿 $AK$ 长为 $\ell$，终点离腰面的子午距离为 $d$。短测地线留在腰面一侧，该距离沿程是凹函数，故 $|P_m v_1|\ge d/\ell$。在本族中 $d/\ell$ 趋于 $1/(6+\sqrt{15})$。所以两首腿在同一张曲率确定的空间切片上的 Ricci 读数极限相差 $0.1691218\ldots$。若首腿按非零速率提升成类时路线，把四速度投到上述空间并归一化，即可测同一读数。这项区分在初始自由落体短尺加速度已调成各向同性时依然存在。[时空法向、有限弧长下界与推动容差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356292406)
 
+### 首拐角之间的快门与调制开关 {#ou-waist-shutter-modulation-switch}
+
+`MODEL / ARGUED` 沿用对称同侧腰球路线，取 $0<\epsilon\le\pi/8$、$\beta=\arctan((1+\sqrt2)\tan\epsilon)$。一转、两转的角长分别为 $(\epsilon+\beta,\epsilon+\beta)$ 和 $(\epsilon,2\beta,\epsilon)$，总角长都是 $L=2(\epsilon+\beta)$。按共同恒速行进，转弯处无停留。把总用时归一为一，名义快门放在两路首拐角时刻 $\epsilon/L$、$1/2$ 的正中点，到两角的距离都是 $\delta_*=\beta/(2L)$。每份副本允许用任意固定端点的严格递增时标移动快门，最大位移为 $\delta$。[同一路线的全程调时界](appendix-a-waist-equal-time-designs.md#ou-waist-mounting-time-tolerance)
+
+以短测地线闭合快门前的路径，共用旋子标架取参考 $1$。当 $\delta<\delta_*$，一转的前缀都在首腿，旋子仍为单位元。两转的前缀已进入中腿，旋子为 $(1+ti)/\sqrt{1+t^2}$。若已走过中腿角长 $v$，由两腿的旋子乘积取径向与实部分量之比，得到 $t=\tan(\epsilon/2)\tan(v/2)$。因此每份两转副本都有
+
+$$
+t\ge t_*=\tan(\epsilon/2)\tan\bigl(L(\delta_*-\delta)/2\bigr)>0.
+$$
+
+时标达到 $\delta_*$ 时，两转快门可落在首角，一转快门仍可留在首腿，两路都能读到单位前缀旋子。
+
+每条记录制备同一路线的两份副本。它们共用按解析重数 $m_\gamma$ 加权的正纵标 $\gamma$，质量为 $m_\gamma/[\lambda_1(\gamma^2+1/4)]$，其中 $\lambda_1$ 为第一 Li 系数。临界线上的共轭两侧质量相等，故冻结恒等式给出的全质量 $2\lambda_1$ 在正侧恰取一半。写 $Z=200/(\gamma^2+1/4)$、$X=Z-\mathbb E Z$、$V=\operatorname{Var}Z>0$。从上式制备中独立抽公平开关 $B\in\{0,1\}$ 和公平符号 $S\in\{-1,1\}$，二者也相互独立。第 $\ell$ 份副本选地址 $2$ 的概率为 $p_\ell+BSA X$，否则选 $0$，其中 $A>0$ 是共用增益。两个符号下概率都须合法。基准 $p_\ell$ 与调时可依赖高度并在两份之间相关，但须独立于 $B,S$ 的抽样。给定上述控制量后，各副本的门址和点击各自抽取，两份的抽样相互独立。只保留 $B$ 与点击总数 $K$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [第一 Li 质量的冻结求和恒等式](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum)
+
+在斜率 $t$ 处，地址 $0,2$ 的平方内积依次为 $1/(1+t^2)$、$(1-t)^2/[4(1+t^2)]$。用点击函数 $H(u)=8(1-u)(1+4u)/15$，记两地址响应依次为 $a(t)$、$a(t)+s(t)$。允许的斜率小于 $1/2$，在此范围 $s(t)>0$ 且从 $s(0)=4/5$ 严格递减。每份的点击均值为 $a(t_\ell)+s(t_\ell)(p_\ell+BSA X)$。取两均值的乘积，对 $S$ 平均，再用开关相减，基准双击率与一次项都消去：
+
+$$
+C=\Pr(K=2\mid B=1)-\Pr(K=2\mid B=0)
+=A^2\mathbb E[s(t_1)s(t_2)X^2].
+$$
+
+两组的平均计数相等，三格概率差因而是 $(C,-2C,C)$。取值域长为一的读头 $(2B-1)(1/2-\mathbf 1_{\{K=1\}})$ 的期望正是 $C$。所以对两路各自可选的调时和基准，$(B,K)$ 的总变差至少为 $A^2V[s(0)^2-s(t_*)^2]$。取 $A=1/40$，这项双击对比的系数就是 $1/1600$。到 $\delta_*$ 可共用单位前缀和同一基准，整张联合律精确重合，故快门位移阈值是锐的。
+
+`NUM` 取 $\tan\epsilon=1/3$、$\delta=4/25$、$A=1/40$，快门区间的斜率端点约为 $0.00154266,0.05545826$。用前八枚正纵标的区间对全谱方差作下界，得到保留 $B$ 的总变差大于 $1.68\times10^{-8}$。 [正纵标区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)若上报的两张联合律还分别有总变差误差 $\eta_1,\eta_2$，可从保证间隔中扣除 $\eta_1+\eta_2$。这个读数误差预算独立于前面的快门位移预算。
+
+`ARGUED / NUM` 擦去 $B$ 即可精确同报。一转取基准 $1/2$。两转让两份共用斜率 $l=1/500$ 或 $h=1/20$，取后者的概率为 $w$，混合独立于纵标。以 $\bar a=(1-w)a(l)+wa(h)$、$\bar s=(1-w)s(l)+ws(h)$ 记混合响应的基准与增量。选固定基准 $p(w)=(2/5-\bar a)/\bar s\in(0.50,0.51)$，使每次点击均值保持 $2/5$。擦去开关后，两转减一转的双击率差为
+
+$$
+\begin{aligned}
+D(w)={}&w(1-w)\bigl[a(h)-a(l)+(s(h)-s(l))p(w)\bigr]^2\\
+&-\tfrac12 A^2 V\bigl[s(0)^2-(1-w)s(l)^2-ws(h)^2\bigr].
+\end{aligned}
+$$
+
+方差下界给 $D(0)<0$，由 $0<Z<1$ 得到的 $V\le1/4$ 给 $D(1/2)>0$。连续性遂给出对完整 Li 律适用的精确碰撞，同均值、同双击率固定了全部三格概率。若另将末端旋子投影到一转旋子直线上，两路份额仍相差大于 $0.00163386$。[快门几何、开关对比与精确同报计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346185181)
+
 ### 腰部最优设计的区间界 {#ou-body-intrinsic-waist-global-enclosure}
 
 `ARGUED` 对曲率校准分析器，满足全程乘积、在腰部附近等时的设计，其 Cayley 首项系数上确界位于 $(0.02032502,0.02032510)$。严格可行的下界使用中央纬向腿。把较短的外侧法向腿长归一为一，令较长者为 $c\ge1$，中央腿长为 $b>0$。置 $x=\cos\theta$、$s=\sin\theta$ 且 $x,s\ge0$，并写 $h=1/\sqrt2$、$R=h-1/2$、$e=R/h$。按反射与交换外腿，两种经向符号选择有同一三腿总长
