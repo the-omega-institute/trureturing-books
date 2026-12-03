@@ -350,6 +350,8 @@ $$
 
 次成功的分数应用。传索引 $64$ 时，写入两位所用的步数为 $134+8452=8586$。这个计数从每一帧已装好的输入态算起。重装下一帧的输入、从索引展开最小公倍数、验证余量的严格符号，各需另外计算。
 
+接收端若只能读出 [§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md) 的一个实矩阵元，怎样保证传到的仍是同一个索引？公开选定整振幅 $(-1,2,3,4,5,6,7,8)$，模方和为 $204$。以矩阵槽 $(1,2)$ 表示数字零，它的读数随去相干率从 $-2/204$ 变到 $0$。以槽 $(j,j)$ 表示数字 $j=1,\ldots,8$，读数恒为 $j^2/204$。只要每帧报告的绝对误差严格小于 $1/408$，九个数字就能分别辨认，即使去相干率逐帧改变。完全去相干时八个对角读数以外只能读到零，所以九个符号也达到这个模型的单帧上限。索引 $64=(71)_9$ 依次使用七号和一号对角槽，对应六位门数字 $54,0$。两帧后的历史寄存器是 $7552$，上式给出 $15582$ 次分数应用。接收端按约定的九进制读回 $64$，再检验 $L_{64}$ 的罗宾余量。
+
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="klein-throat-reflux-dissolving-nested-spheres" height="540"}
 **克莱因喉道反定向尺度回流 `[1:k] ↔ [k:1]` 消解嵌套套娃球壳实验卡（`klein-throat-reflux-dissolving-nested-spheres`）。** 播放栏的 $\lambda$ 从 $0$ 到 $1$，示意球壳的赤道滑到同一张喉道漏斗上（`MODEL`）。$k>1$ 时，青色外叶 `[1:k]` 与品红色内叶 `[k:1]` 对应子午反射成对互换的两条射线。$k=1$ 时，两条射线合为紫色自对偶腰点 `[1:1]`。完整工作台可选 $k\in\{1,2,3,4,8\}$，共享保真度为 $\frac{(1+k)^2}{2(1+k^2)}$。依据见 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)。
 :::

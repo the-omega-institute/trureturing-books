@@ -84,6 +84,23 @@ $$
 
 The two routes have equal accumulated proper times on every run. The instrument reads within-tick differences of squared segment speeds, using externally supplied zero ordinates and preparation angles.
 
+<a id="mirror-arc-cubic-clock-rational-feedback"></a>
+
+**How can one rational axial seed per zero control the accumulated preparation error?** `MODEL` Each row of the [cubic-moment experiment](#mirror-arc-native-speed-cubic-prime-readout) still uses all $384$ signed coordinate preparations of its selected seed. Reduce the externally supplied $\theta=\gamma\log(m)/2$ to $[-\pi,\pi)$ and put $t=\tan(\theta/4)$. A grid point $x=k/Q$ gives the rational seed $q(x)=(1-x^2+2xk_0)/(1+x^2)$, where $k_0$ is the third quaternion unit and $Q$ is a positive integer. Its reading is $f(x)=\cos(8\arctan x)$, also evaluated exactly by the cubic-moment polynomial in rational coordinates.
+
+`ARGUED` Put $j=\lfloor Qt\rfloor$ and compute the readings $L,R$ at the two neighboring grid points $j/Q,(j+1)/Q$. Round the interpolation weight $Qt-j$ to a nearest multiple $w$ of $1/Q$ and put $\bar C=(1-w)L+wR$. Since $|f'|\le8$ and $|f''|\le80$, linear interpolation with the original weight differs from the target by at most $10/Q^2$. Rounding the weight adds at most $4/Q^2$. Every selected seed has least denominator at most $2Q^2$.
+
+Keep a rational register $\Delta$, initially zero. If $\Delta>0$ choose the seed with the lower reading, otherwise choose the higher, allowing either in a tie. After reading $C$, update $\Delta\gets\Delta+C-\bar C$. Since $\bar C$ lies between the endpoint readings, the increment opposes the accumulated error or is zero, and has magnitude at most $8/Q$. Thus $|\Delta|\le8/Q$ at every step. Processing the $N(T)$ rows with $0<\gamma\le T$ in order of increasing ordinate and counting analytic multiplicity gives
+
+$$
+\left|\frac1T\sum_{\gamma}(C_\gamma-\cos(\gamma\log m))\right|
+\le\frac{14N(T)}{TQ^2}+\frac8{TQ}.
+$$
+
+This guarantee uses calibrated endpoint responses and grid locations and weights set by external zero ordinates. If $Q/\sqrt{\log T}\to\infty$, then $N(T)=O(T\log T)$ gives the same prime-power limit as the ideal readings.
+
+`CERT` For the 128 zeros through $T=284$ and $Q=16$, the height-normalized readings for $m=2,4,6$ are approximately $-0.072603,-0.054323,0.000619$. The absolute discrepancies from the corresponding ideal finite sums are approximately $0.001240,0.000933,0.000241$.
+
 <a id="mirror-arc-cubic-clock-sharp-axial-trough"></a>
 
 **Can rational starts reach both the positive and negative peaks of the cubic clock waveform?** `ARGUED` For the [cubic clock reading](#mirror-arc-native-speed-cubic-prime-readout), put $C=\mathbb EF^3/6$ and $y_i=q_i^2$. The four nonnegative $y_i$ sum to one and $C=5-20\sum_i y_i^2+16\sum_i y_i^3$. Its range is $[-1,1]$. The maximum occurs at permutations of $(1,0,0,0)$ or $(1/4,1/4,1/4,1/4)$ in squared coordinates, both admitting rational preparations. The minimum occurs only at permutations of $(1/2,1/2,0,0)$, whose nonzero spinor coordinates have magnitude $1/\sqrt2$.
