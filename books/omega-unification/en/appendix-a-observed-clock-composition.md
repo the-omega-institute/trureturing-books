@@ -32,6 +32,26 @@ Put $c=J(1)$, so $H(c)=1/2+O(E)$. Start with raw node zero. From any raw node $y
 
 For the lower bound, run any deterministic strategy on the identity calibration. Mark each query's two raw inputs and exact clipped output, along with the endpoints. At most $3T+2$ points are marked. In a longest gap add a tent perturbation of identity, with slopes chosen to keep the resulting calibration between the same Lipschitz bounds. Its height has order at least $T^{-1}$. All marked points remain fixed, so the adaptive sequence can give identical reports throughout. The common midpoint construction for full composition supplies the other $\Omega(\epsilon)$ term.
 
+## How accurate are finite two-leg queries under a smooth calibration prior? {#ou-observed-clock-finite-smooth-binary}
+
+`ARGUED`. Allow composition queries at any pair of raw inputs with error at most $\epsilon$ per report. Under the same $C^{1,\alpha}$ calibration prior and a budget of $T$, the worst uniform error for $H$ is $\Theta(T^{-1-\alpha}+\epsilon)$. For the local conversion rate $H'$ it is $\Theta(T^{-\alpha}+\epsilon^{\alpha/(1+\alpha)})$, with nonadaptive queries for the rate estimate.
+
+Use the earlier dyadic node construction. Choose a power of two $q$ with $2q\le T$ and $h=1/q$ comparable to $\max(T^{-1},K\epsilon)$, with a sufficiently large fixed $K$. Read doubling on $q+1$ uniform raw nodes. Keep through the last node $x_*$ whose report is at most $1-Bh$, where $B>1$ is fixed. A uniform positive lower bound on the unsaturated doubling slope gives $x_*<a=H^{-1}(1/2)$ and $a-x_*=O(h)$. Before $a$, true increments between grid nodes are at least $2mh/M$, and the noise is at most $h/K$, so the observed increments stay positive. Use the known report $0$ at the origin, interpolate the values through $x_*$ linearly, and extend the last segment to report value $1$.
+
+Compare the piecewise-linear map with unsaturated doubling on $[0,a]$. Between sampled nodes the error is $O(\epsilon+h^{1+\alpha})$. The final segment extrapolates over a distance $O(h)$, so the two report errors enter with bounded coefficients and the smooth remainder is still $O(h^{1+\alpha})$. The piecewise-linear map has slopes bounded below by a positive constant. Taking its inverse gives a halving operation $J$ satisfying
+$$
+|J(y)-H^{-1}(H(y)/2)|\le C(\epsilon+h^{1+\alpha})\qquad(0\le y\le1).
+$$
+Use $J$ and the raw reference $J(1)$ to build $q$ dyadic raw nodes. At each level the inherited time error is halved and the new error is $O(\epsilon+h^{1+\alpha})$. The same order bounds the time error at all resulting nodes. Adjoin the exact endpoint $1$, sort by raw position, and retain any one value at duplicates. The maximum gap is $O(h+\epsilon+h^{1+\alpha})$, so linear interpolation of the target times gives the claimed calibration error. The budget is $q+1$ doubling reads and $q-1$ two-leg reads.
+
+To estimate the rate directly, fix a short leg $s$ comparable to $\max(T^{-1},\epsilon^{1/(1+\alpha)})$. Choose $T$ uniformly spaced long-leg inputs $z$ in $[0,1-As]$, with $A>2M/m$. The exact composition output $w$ is unsaturated and $w-z$ is comparable to $s$. Expand $H(w)-H(z)=H(s)$ to first order around $z$ and $0$. Using the observed output $\widetilde w$ gives
+$$
+\frac{H'(z)}{H'(0)}=\frac{s}{\widetilde w-z}+O(s^\alpha+\epsilon/s).
+$$
+Use the Hölder bound to extend across the grid gaps and the final interval near $1$. Divide the resulting ratio estimate by its integral. Since $\int_0^1 H'=1$, this gives the claimed $H'$ error.
+
+For the budget lower bounds, record both inputs and the output of each query on the identity calibration. With the endpoints included, some gap has length at least $1/(3T+1)$. Place a smooth bump inside it with amplitude a small multiple of the gap length to the power $1+\alpha$. The bump preserves the prior and the full adaptive transcript, while the value and derivative separations attain the respective budget terms. For noise, take a bump of width $\epsilon^{1/(1+\alpha)}$ and amplitude $c\epsilon$. If $\|H-\mathrm{id}\|_\infty\le c\epsilon$, its inverse satisfies the same bound, and the clipped composition differs from the identity calibration's report by at most $3c\epsilon$. A sufficiently small $c$ allows common midpoint reports with value and derivative separations of orders $\epsilon$ and $\epsilon^{\alpha/(1+\alpha)}$.
+
 ## What changes when three equal legs are also recorded? {#ou-observed-clock-two-three-multiplicity}
 
 `ARGUED`. Use only the two maps $D_q(y)=H^{-1}(\min\{qH(y),1\})$ for $q=2,3$, with the bi-Lipschitz bounds $0<m<1<M$. Let $\omega=\log_2 3-1$ and let $q_j$ be its continued-fraction denominators. Exact data determine the calibration uniquely. For sufficiently small positive noise, take $q_j\le\epsilon^{-1/2}<q_{j+1}$. The worst uniform error has order
@@ -99,7 +119,7 @@ During repeated halving, the amplified interpolation errors again sum to $O(T^{-
 
 ## Can equal-leg readings recover the local conversion rate? {#ou-observed-clock-local-rate}
 
-`ARGUED`. In the calibration coordinate, $H'(y)$ gives the local additive time per raw unit. Normalization fixes $\int_0^1 H'(y)\,dy=1$ while allowing the conversion rate to vary across the band. Write $\beta=\alpha/(1+\alpha)$. To recover $H'$ from doubling data with per-report error at most $\epsilon y^b$, the worst uniform error from complete data is $\Theta(\epsilon^\beta)$ for $b>0$ and $\Theta(\epsilon^\beta\log(1/\epsilon))$ for $b=0$. With $T$ queries, add $T^{-\alpha}$ to each rate. The positive-exponent result also holds for any fixed finite menu containing doubling. At exponent zero, the result allows a fixed menu of powers of two containing doubling.
+`ARGUED`. In the calibration coordinate, $H'(y)$ gives the local additive time per raw unit. Normalization fixes $\int_0^1 H'(y)\,dy=1$ while allowing the conversion rate to vary across the band. Write $\beta=\alpha/(1+\alpha)$. To recover $H'$ from doubling data with per-report error at most $\epsilon y^b$, the worst uniform error from complete data is $\Theta(\epsilon^\beta)$ for $b>0$ and $\Theta(\epsilon^\beta\log(1/\epsilon))$ for $b=0$. With $T$ queries, add $T^{-\alpha}$ to each rate. Both results also hold for any fixed finite menu containing doubling. For absolute noise, the explicit construction below first treats powers of two, followed by the general case.
 
 For two compatible calibrations put $G=H_2\circ H_1^{-1}$ and $E(t)=G(t)-2G(t/2)$. The [banded grid](#ou-observed-clock-finite-scale-dependent-doubling) gives, for $\tau\le v\le d$,
 $$
@@ -123,6 +143,30 @@ $$
 where $\psi$ is smooth, supported in $(-1,1)$ and satisfies $\psi'(0)=1$. The latter sum is uniformly finite on the band. Disjoint supports give $\|E_0\|_\infty\le Cc\epsilon$ and $[E_0']_\alpha\le Cc$, using first- and second-derivative bounds on either side of separation $h$. The chain rule gives $[g']_\alpha\le Cc\sum_{\ell\ge0}2^{-\ell\alpha}$, and $\|g'\|_\infty=O(c\epsilon^\beta\log(1/\epsilon))$. For small fixed $c$, $H(y)=y+g(y)$ satisfies the prior. Each support stays a distance at least $t_j/3-h$ from every $2^{-\ell}$, so $g$ fixes the endpoints and the reciprocal powers of two. The doubling defect is exactly $E_0$, and the unsaturated $2^n$-leg defect is an $n$-term weighted sum of the same function with size $O_n(c\epsilon)$. Saturation thresholds agree. The two calibrations thus allow common midpoint reports, while $g'(t_*)=c\epsilon^\beta(J+1)$ because every halving lands at a support center.
 
 For the budget lower bound, use the same gap construction that fixes every queried input and output. A smooth bump of amplitude a small constant times $h_0^{1+\alpha}$ in a gap of width $h_0\ge1/(2T+1)$ preserves the entire transcript and separates the derivatives by $\Omega(T^{-\alpha})$.
+
+## Why do fixed repeat counts preserve the local-rate logarithm under absolute noise? {#ou-observed-clock-absolute-rate-library}
+
+`ARGUED`. For any fixed finite menu of integer counts containing doubling, absolute report error $\epsilon$ gives worst uniform error $\Theta(\epsilon^\beta\log(1/\epsilon))$ for $H'$. A finite budget adds $T^{-\alpha}$. The upper bound and the budget lower bound come from the [local-rate estimate](#ou-observed-clock-local-rate). The noise construction must keep the perturbation defects small for every count at once.
+
+Let $p_1,\ldots,p_d$ be the odd primes in the menu and write $\omega_i=\log_2 p_i$. Modulo $1$, each $\log_2 q$ is $u_q\cdot\omega$ for a fixed integer vector $u_q$. Choose $t_*=r/2^v\in(1/2,1)$ with an odd prime $r$ outside the menu, and write $x_*=\log_2 t_*$. For $\|n\|_\infty\le N$, the circle points $x_*+n\cdot\omega$ have pairwise separation at least $c_0(1+N)^{-D}$. They have the same lower bound on their distance from $0$ and every $-\log_2 q$. After a nearest-integer correction, multiplying the distance by $\log 2$ yields an integer linear form in fixed logarithms of primes with coefficients of size $O(1+N)$. Unique factorization makes each such form nonzero. For the fixed points the coefficient of $r$ remains nonzero. The polynomial lower bound follows. [Lower bounds for logarithmic forms](https://doi.org/10.1515/crll.1993.442.19)
+
+Set $h=\epsilon^{1/(1+\alpha)}$ and $a_j=2^{-j-4}$ for $j=0,\ldots,J$, stopping at the last $a_j\ge h^\theta$ for a fixed $0<\theta<1/(2D+1)$. Put $N_j=\lceil a_j^{-2}\rceil$ and $\rho_j=h/a_j$. At scale $j$, place periodic copies of smooth bumps of half-width $\rho_j$ at the centers $x_*+n\cdot\omega$. The shape $\psi$ is supported in $(-1,1)$ and satisfies $\psi(0)=0$ and $\psi'(0)=1$. Weight bump $n$ by $(\epsilon/a_j)(1-\|n\|_\infty/N_j)_+$ and call the sum $P_j$. Since $h/a_j^{2D+1}=o(1)$, the supports stay disjoint and avoid the fixed points even when the index box grows by a bounded amount. Hence
+$$
+\|P_j\|_\infty\le C\epsilon/a_j,\qquad
+\|P_j'\|_\infty\le C\epsilon/h,\qquad
+\|P_j''\|_\infty\le C\epsilon a_j/h^2.
+$$
+Translation by $\log_2 q$ shifts the indices by $u_q$. At any position at most one bump in the expanded box contributes. Its weight changes by at most $\|u_q\|_\infty/N_j$ times $\epsilon/a_j$. The uniform translation defect is thus at most $C_q\epsilon a_j$. When the menu has only powers of two, each scale has a single center and the translation defect vanishes.
+
+Use a smooth cutoff $\chi$ equal to zero for $s\le1$ and one for $s\ge2$. Set $H(y)=y+c\sum_j g_j(y)$, with $g_j(y)=y\chi(y/a_j)P_j(\log_2 y)$ for $y>0$ and $g_j(0)=0$. Every $g_j$ vanishes at $1$ and $1/q$. All cutoffs equal one at $t_*$. The central bump contributes $\epsilon/(h\log 2)$ to every $g_j'(t_*)$, yielding a rate gap of order $\epsilon^\beta\log(1/\epsilon)$.
+
+Write $B=\epsilon/h=h^\alpha$. Differentiation gives $\|g_j'\|_\infty\le CB$ and $|g_j''(y)|\le CB a_j/(hy)$. Derivatives of the cutoff occur only for $y$ comparable to $a_j$. For $0\le u<v$, only modes with $a_j\le v$ contribute to the derivative difference. When $v-u<v/2$, the first and second derivative bounds yield
+$$
+|g_j'(v)-g_j'(u)|\le C(a_j/v)^\alpha(v-u)^\alpha .
+$$
+At larger separations the first derivative bound and $h\le a_j$ give the same estimate. The coefficients sum geometrically, so the perturbation derivative has Hölder seminorm $O(c)$. Its uniform size is $O(cB(J+1))=o(1)$. A small fixed $c$ preserves the calibration prior.
+
+For $qy\le1$, split $g_j(qy)-qg_j(y)$ into the angular translation and the change in cutoff. The translation contributes at most $C_q\epsilon a_j$, which sums over scales. A cutoff can change only for $y/2<a_j<qy$, so at any input there are $O_q(1)$ such scales, each contributing $O_q(\epsilon)$. The uncut defect is then $O_q(c\epsilon)$. The saturation thresholds agree, and the inverse Lipschitz bound controls the raw output discrepancy. A sufficiently small fixed $c$ permits common midpoint reports for both calibrations and every count.
 
 ## How does a larger library of repeat counts affect calibration error? {#ou-observed-clock-repeat-library}
 

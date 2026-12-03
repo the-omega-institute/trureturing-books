@@ -916,3 +916,27 @@ Allowing the transport to vary on this sign branch gives additional exclusions, 
 python3 books/omega-unification/replay/waist-four-four-padical.py
 python3 books/omega-unification/replay/waist-four-four-signed-inert.py
 ~~~
+
+### The complete local transport image at 59 {#ou-waist-four-four-degree48-local}
+
+Use the primitive equations $R=F=H=0$ of the long-first negative degree-$48$ component. If the rational transport is in the class $32$, $35$, or $58$ modulo $59$, the only projective common residue triple $(t,s,\tau)$ is respectively $(0,24,32)$, $(10,24,35)$, or $(13,45,58)$. These are affine in every coordinate. The replay checks that all five factors removed by saturation are units throughout each disc. The integer model of the cofactor $\operatorname{Res}_s(F,H)/R$ also has nonzero residue at each triple. The exact resultant identity then gives $R=0$ on every $59$-adic lift of $F=H=0$ there.
+
+The exact image of each ramified disc is $\tau_*+59^2a\{w^2:w\in\mathbb Z_{59}\}$, with $a=57,14,28$, respectively. The critical values modulo $59^3$ are $106999,68652,91272$. Each disc therefore contributes one transport class modulo $59^2$ and $30$ modulo $59^3$.
+
+To see this, use the free variable $x=t,t,s$, respectively. The $2\times2$ minors of the Jacobian of $F,H$ in the two dependent coordinates are $56,14,22$ modulo $59$. The $59$-adic implicit function theorem gives unique integral analytic dependent coordinates on the residue disc in $x$. The first derivative of $\tau$ is zero modulo $59$. For the first free digit $d=(x-x_0)/59\bmod59$, substitution through $59^3$ gives the transport's third digit as the quadratics $57d^2+30d+6$, $14d^2+57d+57$, and $28d^2+17d+27$, respectively, after its first two digits are fixed. Their leading coefficients are the unit values of $\tau''/2$ modulo $59$.
+
+Let $o$ be the other control. The derivative of $\tau$ is $J$ divided by the implicit Jacobian minor, where $J=H_oF_x-F_oH_x$. The full Jacobian determinants of $(F,H,J)$ at the three residue triples are $23,1,36$ modulo $59$. Hensel lifting the exact three equations gives the unique critical point $x_*$ on each disc. Their transport coordinates modulo $59^8$ are $110198839642932$, $119239044631942$ and $58463881233808$, which reduce to the stated values modulo $59^3$. The integral analytic expansion at these critical points factors as
+$$
+\tau(x)-\tau_* = a(x-x_*)^2 u(x),\qquad u(x)\equiv 1\pmod {59}.
+$$
+The unit $u$ has an integral analytic square root congruent to one. In the coordinate $z=(x-x_*)/59$ the map $z\mapsto z\sqrt{u(x_*+59z)}$ is the identity modulo $59$ and has unit derivative. Hensel's lemma makes it a bijection of $\mathbb Z_{59}$, proving the displayed image at every precision. At transport residues $32,35$ the first projection has only one odd-degree factor, the displayed double linear root, and the second control is also forced to the same residue by the linear gcd. Thus the square-class condition also holds for a marking over any odd-degree number field with rational transport. Some prime above $59$ has odd local degree, and an element of $\mathbb Q_{59}$ becoming a square over that field is already a square in $\mathbb Q_{59}$. At residue $58$ there is also a degree-nine factor. Over its residue field the common second-control polynomial has two simple roots, each with nonzero two-control Jacobian and resultant cofactor. For every transport in this residue class those two branches lift over the unramified local extension of degree nine. The square-class condition at $58$ therefore governs the rational residue pair.
+
+The other projective transport discs consist of $28$ empty discs and $29$ full ones. In each full disc the replay finds an affine pair of first controls with unit two-control Jacobian, resultant cofactor and normalization squares. It uses the reciprocal chart at infinite transport. Fixing the transport and Hensel lifting the two controls gives the whole disc. The complete image over $\mathbb Q_{59}$ for this projective polynomial system has measure $29/60+3/(2\cdot60^2)=387/800$ when the $60$ residue discs have equal mass and each uses normalized additive Haar measure. The square subset of $\mathbb Z_{59}$ has Haar measure $59/120$, by summing over even valuations and unit squares.
+
+At $31$ all $11$ surviving projective residue discs contain a unit two-control Jacobian and cofactor witness. At $131$ this holds in $91$ of the $93$ surviving discs. For the other two, use $(t,s,\tau)=(22,32,15),(69,49,96)$. The two-control minors are $110,64$ modulo $131$. The cofactor vanishes modulo $131$ there, but Hensel lifting with the fixed integer transports $15,96$ gives nonzero cofactors modulo $131^8$. On each of these two analytic solution discs the exact resultant identity factors as $R$ times the cofactor. The cofactor is a nonzero analytic function, so $R$ vanishes identically on the disc. Thus all $93$ surviving transport discs at $131$ are full.
+
+Among rational transports ordered by reduced height, the limiting fraction meeting the three projective local tests at $31,59,131$ is $(11/32)(387/800)(93/132)=11997/102400$. Primitive pairs in a height box are equidistributed among the projective classes at any fixed prime-power precision by Möbius inversion and the Chinese remainder theorem. The square-class discs at $59$ can be approximated from above and below by such classes because their boundaries consist of the three critical values.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-degree48-local.py
+~~~
