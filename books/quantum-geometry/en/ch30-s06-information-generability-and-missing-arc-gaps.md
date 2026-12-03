@@ -324,7 +324,22 @@ Thus $\tan^2(\rho_L/4)=a/(1-a)\le\varepsilon_L$, giving the stated bound. At zer
 
 The bound is asymptotic to $4\sqrt2\,5^{-L/4}$ radians. At $L=5$ it is about $42.84^\circ$, guaranteeing an improvement on the pure Clifford cage radius of $54.74^\circ$. The finite certificate shows that FILL already improves on that radius at $L=2$.
 
-**Asymptotic question (OPEN).** The distances to the displayed target above give lower bounds of order $5^{-L/2}$ for both covering radii. An all-depth formula for the single-seed radius and its farthest directions remains open here, as do the sharp decay exponents for both sets.
+**A fixed seed and a uniform target** (manual derivation). Fix any seed $x$ and let $\Delta_L(x,y)$ be the smallest angle from $y$ to an endpoint reached from $x$ in at most $L$ turns of the six $p=5$ rotors. Write $\mu$ for normalized sphere area and let $A$ be the open cap about $x$ with angular radius $r\in(0,\pi)$, and area $m=\sin^2(r/2)$. If $\Delta_L(x,y)\ge r$, every word term in $P1_A(y)$ vanishes because rotations preserve angles and words of length at most $L$ are closed under inversion. The coefficients can have either sign. Since $P1=1$, we have $P(1_A-m)(y)=-m$. The spectral bound gives $\|P(1_A-m)\|_2^2\le\varepsilon_L^2m(1-m)$. Chebyshev's inequality bounds the missed area. Summing the cap areas about the endpoints and using the count bound $|B_L^{(5)}|=(3\cdot 5^L-1)/2$ gives the other estimate.
+
+$$
+\mu\{y:\Delta_L(x,y)\ge r\}\le\varepsilon_L^2\frac{1-m}{m},
+\qquad
+\mu\{y:\Delta_L(x,y)<r\}\le\frac{3\cdot 5^L-1}{2}\,m .
+$$
+
+For example, at the filling card's $L=3$, the targets missed at angular tolerance $r=30^\circ$ occupy at most $125(7+4\sqrt3)/3969<44\%$ of the sphere. For small $r$, $m\sim r^2/4$. For any $\eta>0$ and $L\ge2$, set $w_L=\sqrt{L(\log L)^{1+\eta}}$. Use $r=5^{-L/2}w_L$ in the first bound and $r=5^{-L/2}/w_L$ in the second. Both exceptional areas are $O(w_L^{-2})$, which is summable over $L$. By the Borel–Cantelli lemma, for almost every $y$ the distance eventually lies between these two radii. Exactly reachable targets form a countable set of area zero. Thus, for each fixed $x$,
+
+$$
+\lim_{L\to\infty}\frac{-\log\Delta_L(x,y)}{L\log 5}=\frac12
+\qquad\text{for almost every }y.
+$$
+
+**Worst-direction asymptotic question (OPEN).** The single-seed covering radius is $\max_y\Delta_L(x,y)$. The distances to the displayed target above give lower bounds of order $5^{-L/2}$ for both covering radii. An all-depth formula for the single-seed radius and its farthest directions remains open here, as do the sharp decay exponents for both sets.
 :::
 
 The dashed ink arc reaches $t=(3,4,12)/13$ in one turn of the squared-norm-$13$ rotor above. With free Clifford rotations, can that one gate reach every point of least denominator $13$? First consider what the full alphabet for a given prime can reach.
