@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "578e97ef911bd158ca51e91c629095bb6275bde5",
-  "pinned_at": "2026-12-03T14:25:05Z",
+  "pinned_at": "2026-12-03T14:39:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1590,6 +1590,19 @@
       "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered",
+      "kind": "theorem",
+      "statement_id": "sha256:c38a990828e2bdcf35ded3c92e07d42abcd3a1a376fa12dabe8513dc80c9a173",
+      "line": 146,
+      "signature": "theorem three_anchored_optima_strictly_ordered {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ 1) {z w : ℝ × ℝ} (hz : 0 < z.1 ∧ z.1 < z.2 ∧ z.2 ≤ 1) (hw : 0 < w.1 ∧ w.1 < w.2 ∧ w.2 ≤ 1) : let costS (p : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -7078,6 +7091,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing": {
+      "module": "D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion",
+      "name": "D5.S3.Estimation.DecisionRisk.FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing",
+      "kind": "theorem",
+      "statement_id": "sha256:b2bddca32ff35195da078f8480867df3ae972bfa6ff490c3f9f9f28a9c1f9b04",
+      "line": 179,
+      "signature": "theorem finite_bayes_risk_dominance_iff_postprocessing {State SourceObservation TargetObservation : Type u} [Fintype State] [Nonempty State] [Fintype SourceObservation] [Fintype TargetObservation] (source : State -> SourceObservation -> Real) (target : State -> TargetObservation -> Real) (sourceStochastic : IsRowStochastic source) (targetStochastic : IsRowStochastic target) : (∃ simulator : FiniteMarkovKernel SourceObservation TargetObservation, target = fun state => channelOutput simulator.1 (source state)) ↔ ∀ (Action : Type u) [Fintype Action] (prior : State -> Real) (loss : State -> Action"
     },
     "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.noisy_octave_decoder": {
       "module": "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments",
