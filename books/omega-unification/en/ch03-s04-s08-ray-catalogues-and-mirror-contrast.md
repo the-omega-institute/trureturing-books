@@ -1002,6 +1002,14 @@ Here $\alpha,\beta$ are its only two zeros. For any two nonparallel windows choo
 
 Three orthogonal windows suffice. Their $w_1+w_2+w_3=1$. Among sums of three choices from $\{\alpha,\beta\}$ the smallest distance to one is $g=(2\sqrt{30}-10)/35>0$, by checking zero through three choices of $\beta$. At least one $w_i$ is at distance at least $g/3$ from its nearest root, and its distance to the other root is at least $(\beta-\alpha)/2$. Since $|p(w)|=(7/2)|w-\alpha||w-\beta|$, some window has an absolute fourth-moment gap of at least $(12-2\sqrt{30})/105$. This guarantee compares ensemble moments in preset windows.
 
+<a id="mirror-arc-two-tick-prime-direction-lift-signs"></a>
+
+**When all single-tick clock records agree, what can a two-tick memory distinguish?** `MODEL` Keep the four starts of the [latitude experiment](#mirror-arc-octant-prime-fourth-clock-measure) and distinguish two signs using the [spinor double cover discussed in §30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md). Choose a step $g=\sigma z^\delta$, where $\delta=\pm1$ gives the rotation direction and $\sigma=\pm1$ picks one of the two spinor lifts of that spatial step. Put $q_m=hg^m$ and $X_m=q_m\ell q_m^{-1}$.
+
+`ARGUED` Write $c+ks=z^{2m}$. In the forward direction the four single-tick readings form the multiset $\{|1+2c|,|1-2c|,|1+2s|,|1-2s|\}$. Reversal changes the sign of $s$, and the central sign cancels in conjugation. The unlabelled single-tick record therefore agrees exactly at every $m$ for all four steps.
+
+Retain adjacent ticks on the same branch $h$. In a fixed oriented coordinate frame, first read $J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x})$. The squared planar radius is two. For each $h$ its orientation sign on the plane equals its height sign, so their product is one. Since $z^2=(-7-24k)/25$, we obtain $J_m=-48\delta/25$. Now retain a shared sign reference for the spinors and read $L_m=\operatorname{Re}(\overline{q_m}q_{m+1})=\operatorname{Re}g=-3\sigma/5$. A simultaneous sign change at both ticks preserves the inner product. Independent choices of sign at the two ticks lose this reading. The pair $(J_m,L_m)$ recovers the direction and the coherently recorded lift choice separately. The first reading uses spatial directions and the second uses a spinor reference.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
