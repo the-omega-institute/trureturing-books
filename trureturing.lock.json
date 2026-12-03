@@ -2058,6 +2058,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "line": 412,
+      "signature": "theorem pole_balance_first_correction (k : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "line": 351,
+      "signature": "theorem scaled_integral_first_correction (k : ℕ) : let I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold",
