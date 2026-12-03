@@ -117,6 +117,12 @@ $$
 
 对这 128 个命令，存在只依赖钟率和 $b$ 的有限常数 $C$。若两张候选概率表的偏移绝对值都不超过 $b$，且两者在每个命令下的均值都相差至多 $\eta$，则 $|\Delta-\Delta'|$ 和 $\max_j|p_j-p'_j|$ 都不超过 $C\eta$。两表的边缘可以不同，任意格都可以为零。数学上的估计还允许两表含负数，只需第一张表的各项之和为一。这里仍读取同一制备中扣除校准背景的总体均值，三段共用的零点纵标与完整的钟率三元组独立。均匀稳定所需的最少命令数，以及估计均值所需的试验次数，仍待确定。 [联合稳定性](lean:D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability.three_clock_uniform_stability) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/5248a0acf8a75fe41db19b14917971dac22f1322/Blueprint/D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability.md)
 
+**截断双曲正弦模型中的等距晚时刻。** 对任意有限组 $n$ 个互异的正钟率 $s_i$ 和给定的偏移上界 $b$，在抽象的 $F$ 公式中，取足够晚的 $T$，用 $0\le j<n$ 的 $n$ 个命令 $T+j$ 即可同时稳定恢复表和偏移。两张表的总和均为一，允许零格，比较表还可以含负数。若第一张表非负、两偏移的绝对值至多为 $b$，且最大的均值差为 $\eta$，则偏移差及每格的误差都至多为 $C\eta$，其中 $C$ 取决于所选命令和偏移上界。
+
+晚时刻的各钟率均已激活。记 $A_i^\pm=p_i e^{\pm s_i\Delta}$、$V^\pm_{ji}=e^{\pm j s_i}$、$D_T=\operatorname{diag}(e^{-Ts_i})$。用 $(4/J)D_T(V^+)^{-1}$ 乘均值向量，得到 $A^+-4D_T(V^+)^{-1}V^-D_T A^-$。各正钟率互异，保证 $V^+$ 可逆。对正指数振幅，在比较偏移处计算 $\sum_i A_i^+e^{-s_i\Delta'}-1$，各项同号，因而在允许区间内有一个与 $|\Delta-\Delta'|$ 成正比的下界。控制偏移后即可控制逐格误差。负指数振幅对偏移和单格质量满足 Lipschitz 界，乘矩阵后的贡献随 $e^{-2T\min_i s_i}$ 衰减。选取足够晚的 $T$，就能将这一项吸收到误差估计中。
+
+这个结论适用于这些命令下抽象公式的总体均值。物理首素数窗口的长度为 $\log 3-\log 2<1$，容不下两个相距一个单位的命令。这个窗口内的最少命令数和估计均值所需的试验次数仍待确定。 [Lean 定理](lean:D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.exists_late_uniform_stable_schedule) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c/Blueprint/D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.md)
+
 <a id="jump-native-clock-crossing-bound"></a>
 
 **单门和两步门的素数贡献几乎相等时，有多少路径还能在中途把快钟换成慢钟？** `MODEL` 沿用[大壮门的被动计时](#jump-native-two-gate-clock-coupling)，两腿的钟率均在 $[0,1]$，未知联合分布可任意。与整对钟率独立的零点在两腿共用，全谱宽度为一且未经归一化。两条边缘须等于单门钟群的分布。在 $L<t<\log3$ 读素数 $2$ 的校准贡献，$L=\log2$。令 $d$ 为单门减双门的素数项除以 $J=L/\sqrt2$，$q=L/t$。对每个钟率对 $(x,y)$，相应的差为
