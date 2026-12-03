@@ -976,6 +976,28 @@ For each such prime the congruence $3H^2+N\equiv0\bmod p$ has two simple roots, 
 
 The count matrix has eigenvalues $4\pm\sqrt{15}$. Its dominant eigenvector gives $S/M\to3+\sqrt{15}$. The Spectre normalized directional reading thus tends to $(2+\sqrt{15})/(4+\sqrt{15})=2\sqrt{15}-7$. Ordered two-tick coordinates can measure its difference from $3/4$. The matching rules of the respective tilings govern translation periods and legal assemblies.
 
+<a id="mirror-arc-native-speed-cubic-prime-readout"></a>
+
+**Can local clock rates of the same two four-tick routes read a prime-power frequency?** `MODEL` Use the signed reading $F=(v_B^2-v_A^2)/(4\mu^2)$ from the [native bilateral reversal experiment](#mirror-arc-rational-clock-phase-sign-decoder), with a common tick length $D>2\pi/3$. Take all $24$ permutations and $16$ sign choices of the four real coordinates of a unit spinor as equally weighted initial preparations. Run the same two routes each time, counting coordinate repetitions with their multiplicity. Write $\mathbb E$ for the average over these $384$ preparations.
+
+`ARGUED` Put $p_j=\sum_{r=0}^3 q_r^{2j}$, so $p_1=1$. Then
+
+$$
+\mathbb EF=0,\qquad \mathbb EF^2=3,\qquad
+\mathbb EF^3=30-120p_2+96p_3.
+$$
+
+To check this, write the permuted coordinates as $(a,b,c,d)$. The reading is $F=4a^2-1+4K$ with $K=bc+bd+cd$. Keep the absolute coordinates and scalar position fixed while averaging over signs. The first three moments of $K$ are $0$, $b^2c^2+b^2d^2+c^2d^2$ and $6b^2c^2d^2$. Substitute in the first three powers of $F$ and then average over the four possible scalar positions. This gives the displayed identities. For an axial seed $q=\cos(\theta/2)+k\sin(\theta/2)$ set $u=\cos^2(\theta/2)\sin^2(\theta/2)$. Then $p_2=1-2u$, $p_3=1-3u$ and $\mathbb EF^3=6\cos(2\theta)$.
+
+Fix an integer $m\ge2$. Prescribe $\theta=\gamma\log(m)/2$ on the row indexed by each positive zero ordinate $\gamma$, counting analytic multiplicity. The [repository's frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [explicit formula of Appendix C.1](appendix-c.md) give
+
+$$
+\frac1T\sum_{0<\gamma\le T}\frac{\mathbb E_\gamma F^3}{6}
+=-\frac{\Lambda(m)}{2\pi\sqrt m}+O_m\!\left(\frac{\log^2 T}{T}\right).
+$$
+
+The two routes have equal accumulated proper times on every run. The instrument reads within-tick differences of squared segment speeds, using externally supplied zero ordinates and preparation angles.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

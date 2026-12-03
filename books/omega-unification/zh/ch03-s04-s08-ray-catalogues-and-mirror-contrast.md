@@ -976,6 +976,28 @@ $$
 
 递推矩阵的特征值为 $4\pm\sqrt{15}$。占优向量给出 $S/M\to3+\sqrt{15}$，所以 Spectre 的归一化有向读数趋于 $(2+\sqrt{15})/(4+\sqrt{15})=2\sqrt{15}-7$。这个极限与 $3/4$ 的差可由带次序的两拍坐标测出。平移周期与拼接合法性仍由各铺砌的匹配规则决定。
 
+<a id="mirror-arc-native-speed-cubic-prime-readout"></a>
+
+**同一对四拍路线能用局部钟速读出素数幂频率吗？** `MODEL` 取[原生双侧反转实验](#mirror-arc-rational-clock-phase-sign-decoder)的有符号读数 $F=(v_B^2-v_A^2)/(4\mu^2)$。拍长固定为 $D>2\pi/3$。给定一个单位旋子，把它四个实坐标的全部 $24$ 种排列和 $16$ 种符号选择作为等权初始制备，每次都运行相同的两条路线。某些制备在坐标上可以重复。用 $\mathbb E$ 表示这 $384$ 次制备的平均。
+
+`ARGUED` 令 $p_j=\sum_{r=0}^3 q_r^{2j}$，所以 $p_1=1$。上述制备给出
+
+$$
+\mathbb EF=0,\qquad \mathbb EF^2=3,\qquad
+\mathbb EF^3=30-120p_2+96p_3.
+$$
+
+为检验公式，把本次排列的坐标记为 $(a,b,c,d)$。有 $F=4a^2-1+4K$，其中 $K=bc+bd+cd$。先固定四个坐标的绝对值和标量位置，按符号取平均。$K$ 的前三个矩依次为 $0$、$b^2c^2+b^2d^2+c^2d^2$、$6b^2c^2d^2$。将它们代入 $F$ 的前三次幂，再对四种标量位置等权平均，即得上式。对轴向种子 $q=\cos(\theta/2)+k\sin(\theta/2)$，令 $u=\cos^2(\theta/2)\sin^2(\theta/2)$，则 $p_2=1-2u$、$p_3=1-3u$，因此 $\mathbb EF^3=6\cos(2\theta)$。
+
+固定整数 $m\ge2$，在每个正零点纵坐标 $\gamma$ 所在的实验行上预设 $\theta=\gamma\log(m)/2$，按解析重数计数。结合[仓库冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)与[附录 C.1 的显式公式](appendix-c.md)，得到
+
+$$
+\frac1T\sum_{0<\gamma\le T}\frac{\mathbb E_\gamma F^3}{6}
+=-\frac{\Lambda(m)}{2\pi\sqrt m}+O_m\!\left(\frac{\log^2 T}{T}\right).
+$$
+
+这里每次两条路线的累计固有时相同。测量使用拍内分段平方速差，零点纵坐标和制备角由外部给定。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
