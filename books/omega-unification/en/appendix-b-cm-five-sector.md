@@ -240,7 +240,9 @@ $$
 
 This establishes the complete mixed floor on precisely this five-sector subspace. A basis vector with $s=3$, however, is still orthogonal to $\mathcal S_5$. We next add the two adjacent sectors and control these new directions first at carriers where Gamma growth can pay the complete arithmetic cost.
 
-## A high-carrier lower bound for seven sectors
+<a id="a-high-carrier-lower-bound-for-seven-sectors"></a>
+
+## A complete mixed lower bound for seven sectors
 
 Keep the same $N,M,h,T$, original interval and zero extension at both endpoints, and take $S_7=\{-3,-2,-1,0,1,2,3\}$. Every nonzero signed carrier still has an independent seven-sector envelope. Use the same $W,D_0,C_b,K_b,H_b$, now indexed by the larger sector set. Every cross-sector entry remains, and $0\preceq C_b\preceq I$ gives
 
@@ -298,15 +300,7 @@ $$
 
 The first line holds for every Gamma prefix and every finite subset of Gamma indices; $D_J$ must use the same indices as $G_J$. It is uniform over finite signed carrier sets, retaining both carrier signs, all cross-sector terms and the complete Gamma tail. The arithmetic bound still includes all $322$ signed terms and the three primitive corrections. Independent exact checks also cover $2205$ finite resolvent entries, $441$ twisted-symbol entries and three signed quadratic factorizations.
 
-Let $\mathcal S_{7,H}$ be the closed span of seven-sector basis vectors using only $|p|\ge27000$. The positive partial Gamma forms increase to their limit, with a uniformly bounded error against their corresponding partial diagonals. Hence the exact restricted domain is
-
-$$
-\mathcal S_{7,H}\cap\operatorname{Dom}\mathfrak g
- =\left\{\sum_{|p|\ge27000}c_p:
-   \sum_{|p|\ge27000}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
-$$
-
-Finite carrier sums are a form core: both the weighted diagonal tail and the bounded error tail tend to zero. Mere $L^2$ convergence is not substituted for form convergence. The same $L_p$ defined by the positive logarithmic series above gives
+Let $\mathcal S_7$ be the closed span of all seven-sector basis vectors with $p\ne0$. To obtain a lower bound on this whole space, Gamma growth first handles the high carriers. The same positive logarithmic series gives
 
 $$
 \begin{aligned}
@@ -317,7 +311,56 @@ L_{27000}&=\frac{6214780751}{125000000},\\
 \end{aligned}
 $$
 
-Thus, for every nonzero $f\in\mathcal S_{7,H}\cap\operatorname{Dom}\mathfrak g$, the complete mixed form satisfies
+**Complete finite matching blocks.** The remaining $26999$ positive carriers use their complete $3584$-dimensional blocks. The [finite reproduction sources and complete acceptance receipts](https://gist.github.com/AlyciaBHZ/9e1af59f7ffafa0bc415ed0fdf50b643/7a5e80eb0ece77fc3a29a28e9eb3ee2ed97ff8af) retain all $322$ signed arithmetic terms, the corrections at $25,625,15625$, every sector coupling and both original endpoints. Conjugation of the balanced sector set also covers negative carriers.
+
+Use the same phase and weight denominator $2^{25}$ and coefficient denominator $D=2^{20}$ as above. Two envelope shifts, seven target sectors and Hermitian reflection give
+
+$$
+\|V^{pp}-Q_p\|\le\delta_7
+ :=28\cdot322\left(\frac{200}{2^{25}}+\frac2{2^{20}}\right)
+ =\frac{37191}{524288}.
+$$
+
+The actual fine-shift residues never equal $1023$ modulo $1024$, so interpolation and rounding use the same two envelope lags. Any lag $512$ is discarded by the original zero extension. The ordered $7\times7$ Toeplitz-square recurrence above retains both finite endpoint corrections. Complete scalar row sums, enclosed by the same rational chords, certify $26985$ of the positive carriers. Their Gamma lower endpoint is $L_{\min(p,64)}$; monotonicity justifies using $L_{64}$ for larger finite carriers.
+
+The other carriers are
+
+$$
+\mathcal P_4=\{1,2,3,4,5,6,7,8,9,10,11,12,14,18\}.
+$$
+
+They use their individual $L_p$ and a sharper fourth-power bound. For each $p\in\mathcal P_4$, truncate both components of $EQ_p^2$, $E=4096$, toward zero to obtain a Hermitian integer matrix $R_p$. With $d=3584$, the complete entry error and all-row certificate give
+
+$$
+\begin{aligned}
+\|Q_p^2-R_p/E\|&\le2d/E,\\
+\max_i\sum_j|(R_p^2)_{ij}|&\le r_p^2,\\
+\|V^{pp}\|&\le\sqrt{\frac{r_p+2d}{E}}+\delta_7\le C_p.
+\end{aligned}
+$$
+
+The final square root is rounded upward rationally in acceptance. For example, $r_1=407160$ gives $\|Q_1^2\|\le51791/512$ and $\|V^{11}\|\le10620487/1048576$. Before multiplication, integer range checks bound every product, accumulator and chord operation. For each fourth-power block, independent arbitrary-precision multiplication checks $245$ rounded-square entries and five fourth-power entries, including interior and boundary positions. Further direct products check five complete $7\times7$ square entries at carriers $2,3,64,3890,26999$. These samples support the programs; acceptance uses every scalar row, not the samples alone.
+
+The complete receipts verify, individually,
+
+$$
+\frac{L_{b(p)}}2-C_p>-\frac{130219249}{250000000},
+\qquad 1\le p\le26999,
+\qquad
+b(p)=\begin{cases}p,&p\in\mathcal P_4,\\\min(p,64),&p\notin\mathcal P_4.\end{cases}
+$$
+
+Here $C_p$ is the upward-rounded complete arithmetic bound from the square or fourth-power certificate. Thus the same matching-carrier lower bound holds for every nonzero signed carrier; none of the low blocks is inferred from the smaller five-sector compression.
+
+**The exact domain and complete mixed floor.** The positive partial Gamma forms increase to their limit, with a uniformly bounded error against their corresponding partial diagonals. Consequently,
+
+$$
+\mathcal S_7\cap\operatorname{Dom}\mathfrak g
+ =\left\{\sum_{p\ne0}c_p:
+   \sum_{p\ne0}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
+$$
+
+Finite carrier sums are a form core: both the weighted diagonal tail and the bounded error tail tend to zero. Mere $L^2$ convergence is not substituted for form convergence. The complete crossing allowances apply across low and high carriers as well as across their signs and sectors. For every nonzero $f\in\mathcal S_7\cap\operatorname{Dom}\mathfrak g$,
 
 $$
 \frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
@@ -327,13 +370,6 @@ $$
  >-\frac{121}{40}.
 $$
 
-The final strict margin is $988357543/1792000000000$. This proves the complete high-carrier subspace bound for seven sectors. To cover every nonzero seven-sector carrier, it would additionally suffice to certify, individually,
-
-$$
-L_p/2-\|V^{pp}\|>-\frac{130219249}{250000000},
-\qquad 1\le p\le26999.
-$$
-
-These $3584$-dimensional matching-block lower bounds remain uncertified; the smaller five-sector compression receipts cannot certify them. Conjugation symmetry of the balanced sectors still reduces negative carriers to positive ones. The other $1017$ phase sectors, original continuous tail floor, complete residual Gram acceptance, and the $17/2$ Schur gap with its finite-rank correction also remain unresolved.
+The final strict margin is $988357543/1792000000000$. This establishes the complete mixed floor on the seven-sector closure, with all nonzero signed carriers and the full Gamma and arithmetic kernels. The other $1017$ phase sectors remain outside this subspace. The original continuous-tail floor, complete residual Gram acceptance, and the $17/2$ Schur gap with its finite-rank correction remain unresolved.
 
 All results above are manual derivations (`ARGUED`). The reference baseline remains the $76{,}149$-line compact Dirichlet GRH proof (November 25, 2026) and the [Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). Classical RH and Dirichlet GRH have existing frozen Lean proofs; general Dedekind, Hecke and Artin GRH, zero simplicity and an independent complete human-readable proof retain their separate outstanding obligations.

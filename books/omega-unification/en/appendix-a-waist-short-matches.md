@@ -210,6 +210,31 @@ The sign conclusion also follows from a length bound for all eight fixed targets
 python3 books/omega-unification/replay/waist-three-six-real-existence.py
 ~~~
 
+#### Rational finiteness for all eight fixed targets {#ou-waist-three-six-local-rational-finiteness}
+
+Use the signed half-angle coordinates $(a_*,b_*,c_*)$ of the real certificates. Write $D_0=(1+a_*^2)(1+b_*^2)(1+c_*^2)$. Let $E,M,N,G,T$ be the polynomial numerators over $D_0$ of $\ell,m,n,-V\cdot L,V\cdot(U\times L)$, respectively. In particular $V\times U=\sin(a)A-\cos(a)w$ is independent of $c$, simplifying the numerator $T$. The polynomial $Q=M^2+N^2$ also equals $G^2+T^2=D_0^2-E^2$. The replay checks these norm identities directly over $\mathbb Q$.
+
+The unnormalized product of the signed outer phases is $O$ with $|O|^2=D_0^2$. When the signs of $T,N$ are fixed, put $H=(sG+i|T|)(sM+i|N|)$. Denote the exact rational target length phase by $\Phi$. For a matching acute path,
+$
+\Phi=\frac{OH(E+i\sqrt Q)}{D_0^2 Q},\qquad
+C_a C_b C_c EGM=\rho_3D_0^2 Q,
+$
+where $C_j$ are the outer cosine numerators. The phase equality implies $\operatorname{Re}(\Phi\overline{OH})=EQ$ since $|H|^2=Q^2$. The conjugated imaginary part gives $Q\sqrt Q$. Thus the phase and reset supply polynomial equations of degrees six and eight in each control.
+
+For each of the four certified points the replay fixes the phase signs on the rational box and takes the exact resultant eliminating $c_*$. It recovers the characteristic-zero coefficients by the Chinese remainder theorem using a Sylvester determinant coefficient bound, then factors and verifies the product. Interval evaluation excludes every factor except one of bidegree $(20,20)$ on each box. The argument also holds in a neighborhood of each point when $c_*$ varies, by continuity of the strict sign and interval exclusions.
+
+Each selected factor has an irreducible bidegree-preserving reduction at $101$ with a smooth rational point, which makes that reduction geometrically irreducible. Its projection in the first control has 236 simple discriminant zeros away from the leading coefficient. These lift to distinct simple branch values in characteristic zero, giving geometric genus at least $1-20+236/2=99$ by Riemann–Hurwitz. Faltings' theorem makes the rational outer pairs finite in these neighborhoods. Each outer pair has only finitely many middle controls. In the raw reset equation, at $c_*=1$ the cosine numerator $C_c$ vanishes. If the raw polynomial were identically zero in $c_*$, one would have $Q=0$ there, so $L$ is parallel to $Y$. At $c_*=0$ one then has $E=0$ and $Q>0$, which contradicts the nonzero target reset. This proves local finiteness of rational replies on the four certified branches. Their rational point sets remain to be determined.
+
+The finiteness extends to the entire acute matching locus of both long-first one-turn targets. Simultaneously changing $s$ and both sine multipliers in $H$ negates each of its two factors and leaves their product unchanged. It suffices to keep $s=1$ and take all 32 choices of the three outer sine signs and the two signs in $H$. The replay computes the exact rational resultant for each choice. It removes only powers of $1+a_*^2$, $1+b_*^2$, $1-a_*^2$ and $1-b_*^2$ from the outer projection. None vanishes at an acute rational marker.
+
+For each sign choice, the remaining factorization has five factors of bidegree $(2,2)$ and two simple factors of bidegree $(20,20)$. At every acute point $T\ne0$ because the third sine is $|T|/\sqrt Q$. This discards the small factor dividing $T/(1+c_*^2)$. For each of the four other small factors the primitive bihomogeneous polynomial has no point on $\mathbb P^1(\mathbb F_{19})\times\mathbb P^1(\mathbb F_{19})$. Rational projective pairs admit well-defined reduction in both coordinates, so these four factors admit no rational outer pair, including at reductions with a zero denominator.
+
+On each of the 128 remaining factor occurrences, the replay checks a bidegree-preserving irreducible reduction with a smooth rational point and simple branch values away from the leading coefficient. The smallest geometric genus bounds are 93 for the negative mounting and 94 for the positive mounting. Faltings' theorem gives finitely many rational points on each smooth normalization. Singular plane points form a finite set as well, and the reset gives finite middle-coordinate fibres. This proves finiteness without any height bound at the two long-first one-turn targets. The other six fixed targets have no real acute positive-clock replies by the preceding interval proof. The enumeration of rational replies at the two long-first one-turn targets remains open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-outer-projection.py
+~~~
+
 ### Three fixed four-edge targets admit no five-edge match
 
 For the long-first negative mounting, take terminal reference $S(u_{\rm other})$ and use the four-edge formula. The first half-angle tangents $-45/112$ and $-119/220$ on the original three-leg departure arm, and $-69/85$ on the other arm, give rational marks. All edge angles are acute and all fixed-start overlaps exceed $7/50$. Hold each four-edge arm fixed and apply the five-edge reset and phase equations with its actual transport as target. Each of the 48 exact resultants has rational linear roots only among $0,1,-1$. Strict acuteness requires the first five-edge half-angle tangent to have absolute value strictly between zero and one, excluding all three fixed targets irrespective of the other half-angle. The unrestricted four-versus-five comparison remains open.
@@ -273,4 +298,41 @@ For the long-first one-turn curve, the torsion is generated by $(0,0)$ and the o
 
 ~~~sh
 python3 books/omega-unification/replay/waist-three-edge-base-ranks.py
+~~~
+
+#### A global small-denominator exclusion at both fixed long-first targets {#ou-waist-three-six-all-sign-inner-height24}
+
+For either fixed long-first target, no strictly acute rational six-edge reply has reduced denominator at most $24$ in its signed first interior half-angle control $c$. The bound covers all physical sign charts and places no height bound on the other controls.
+
+Specialize the exact reset and phase polynomials at each of the $358$ reduced nonzero fractions $c\in(-1,1)$ with denominator at most $24$. The outer phase sign at $c$ is its actual real sign. Fix the common multiplier of the third and fifth cosines to $+1$ by simultaneously reversing both sine signs if needed. There remain $16$ choices of the two outer and two inner sine signs per $c$. Every matching rational path in that slice gives a common root of the specialized polynomials with $0<|a|,|b|<1$.
+
+For each target, the replay computes the $5{,}728$ exact univariate resultants eliminating $b$ over $\mathbb Q$. Each is nonzero. The union of their rational roots is $\{-1,1\}$. Those values force a right angle in the first outer edge and are outside the strictly acute range.
+
+For target $6$, the congruence $3c=1$ at all five primes $31,59,71,83,151$ also excludes every rational marking at arbitrary height. In each of the $32$ sign systems, reduce the primitive reset and phase forms after imposing that residue of $c$. The test uses their full bihomogeneous degrees in $a,b$, so it includes both projective points at infinity. In prime order the empty projective fibres remove $16,2,4,8,2$ of the remaining sign systems. The combined congruence class is dense in the real line. It thus gives infinitely many rational values of $c$ on each of target $6$'s two certified real branches with no rational marking in any sign chart.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-fixed-inner-elimination.py --height 24
+~~~
+
+#### Monodromy and low-degree markings of the degree-twenty projections {#ou-waist-three-six-outer-monodromy}
+
+For every occurrence of a degree-$(20,20)$ factor in the outer projections of targets $4$ and $6$, its degree-twenty projection to the first outer control has arithmetic and geometric monodromy $S_{20}$. Its geometric gonality is at least six. The replay certifies gonality at least seven in $48$ of the $64$ occurrences at target $4$ and $56$ at target $6$.
+
+On each component the earlier degree-preserving irreducible reduction and simple branch certificates apply. In that same reduction modulo $101$, the replay finds a squarefree degree-twenty fibre with a Frobenius cycle of prime length $11$, $13$, $17$ or $19$. A suitable power removes the other cycles. The arithmetic action is transitive by irreducibility. A nontrivial block system in degree twenty has at most ten blocks, each of at most ten sheets. The long prime cycle would fix every block and cannot fit into one, so the action is primitive.
+
+Any of the simple branch values supplies a transposition in the geometric group. The geometric group is normal in the arithmetic group. The connected components in the graph of arithmetic conjugates of this transposition are blocks. Primitivity makes their graph connected, so those transpositions generate $S_{20}$. Its point stabilizer is maximal, which rules out any proper intermediate cover. A line map of degree $e<20$ consequently gives a birational joint image with the original projection in $\mathbb P^1\times\mathbb P^1$. That image has arithmetic genus $19(e-1)$. The certified geometric genera thus give the stated gonality bounds.
+
+In particular, each of these smooth projective curves has only finitely many closed points of degree at most two over $\mathbb Q$, and the curves with certified gonality at least seven have finitely many of degree at most three. Indeed, infinitely many points of one fixed degree $d$ give infinitely many rational effective divisors of degree $d$. If infinitely many lie over one Abel–Jacobi point, their linear system already gives gonality at most $d$. Otherwise Mordell–Lang gives a positive-dimensional abelian translate inside the Abel–Jacobi image of the symmetric power. Over the algebraic closure, opposite points of the translate give pairs of effective divisors with constant sum class of degree $2d$. There are infinitely many such sums since each effective divisor has only finitely many decompositions. The associated linear system gives gonality at most $2d$. The finiteness assertion concerns the degree-twenty components.
+
+The interior control can be recovered rationally on a dense open set of each component. The reset and phase polynomials have interior degrees eight and six. Their leading coefficients have degree at most eight in each outer control, so neither can vanish identically on a degree-$(20,20)$ component. The Sylvester determinant contains the component with multiplicity one, so over its function field the Sylvester matrix has nullity one. Its common interior factor is linear. This also holds at any smooth affine rational point away from the other resultant factors and the leading-coefficient zeros. A matrix there of corank at least two would have zero adjugate, giving both partial derivatives of the determinant zero, whereas the component has a nonzero gradient and occurs once. Thus the recovered interior control is rational and unique there.
+
+With the notation of the phase projection, put $B=\operatorname{Im}(\Phi\overline{OH})$. The exact real-part equation and $|OH|^2=D_0^2Q^2$ give $B^2=Q^3$. When $Q>0$, this determines the real normalization $\sqrt Q=|B|/Q$. The physical branch additionally has $B>0$ under the stated phase convention. Thus the projection admits rational reconstruction wherever these sign and nonvanishing conditions hold, without a further square test over $\mathbb Q$.
+
+The phase form also compares two error models at the same reply. With exact $OH$ fixed, a unit phase error $e^{i\delta}$ in $\Phi$ rotates the normalized pair $(\ell,q)=(E,\sqrt Q)/D_0$. The recovered fourth-edge sine is then $q\cos\delta+\ell\sin\delta$. Its absolute error is at most $2|\sin(\delta/2)|$, uniformly even as $q$ tends to zero. A reconstruction from an independently measured $\ell$ by $\sqrt{1-\ell^2}$ instead has local derivative $-\ell/q$. This calculation identifies which measurement must retain its phase relation to obtain the uniform bound. Normalizing the remaining middle vertices still requires division by the actual positive $q$.
+
+Three projective changes reduce future polynomial searches to four phase charts at each target. The change $(a,c)\mapsto(-1/a,-c)$ reverses $Y,V$ and fixes $U,W$, so toggling the outer phase sign at $c$ gives the same equations. The change $b\mapsto-1/b$ reverses $W,L$, and toggling the fifth sine sign preserves the reset and reverses both sides of the phase equation. The change $c\mapsto-1/c$ reverses $V,U$ and fixes $W,L$. Toggling the third sine sign again preserves the reset and reverses both sides of the phase equation. The replay clears the homogeneous coordinate power and verifies each identity over $\mathbb Q$ across all charts. These independent toggles allow fixing the three affected phase signs. Tests for physical acuteness use the inverse coordinate change in the original chart.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-outer-monodromy.py
+python3 books/omega-unification/replay/waist-three-six-sign-symmetry.py
 ~~~

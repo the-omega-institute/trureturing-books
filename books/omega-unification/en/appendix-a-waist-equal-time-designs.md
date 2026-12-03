@@ -1,6 +1,7 @@
 # Equal-Time Waist Designs
 
 The two designs refine the intrinsic equal-length construction in the parent chapter. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
+
 ## Meridian and tilted middle-leg comparisons
 
 ### Can the route’s own tangents distinguish the two joins? {#ou-waist-developed-triple-handedness}
@@ -989,7 +990,7 @@ $$
 =\frac{\sqrt2 h}{16R}\frac{C_*q}{1-q}g^2+O(g^3)
 =\frac{g^2}{192}+O(g^3).
 $$
-The relative loop $q_3\bar q_1$ has scalar part $\cos\delta$ in any shared frame. It records a relation between the two transports when each single-loop conjugacy class is the same.
+The relative loop $q_3\bar q_1$ has scalar part $\cos\delta$ in any shared frame. It records a relation between the two transports when each single-loop conjugacy class is the same. When only ordinary spinor channel calls are available, [singlet comparison in a hidden shared frame](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-shared-frame-ordinary-pair) gives the exact optimal risk with one call to each route and the sharp fixed-error budget when frames refresh independently between pairs.
 
 With the frame registered, the leading directions are $v_1/|v_1|\to-e_z$ and $v_3/|v_3|\to e_a$, as obtained by applying $e_m\times$ to the angular increments above. A Hurwitz half-unit with positive $e_a,e_z$ signs gives a probability gap of order $\sin\delta$. With a calibrated common flip rate bounded away from $1/2$ and $0<\rho\le1/4$, the optimal fixed shot budget is $\Theta(\gamma^8\log(1/\rho))$, including the lower bound for arbitrary adaptive unit probes. All endpoint-axis-plane references have exactly equal probabilities on this branch.
 
