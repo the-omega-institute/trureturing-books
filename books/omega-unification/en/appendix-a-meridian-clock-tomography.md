@@ -111,7 +111,7 @@ This calculation assumes a fixed scale on every trial and zero dark counts for t
 
 ## What can a single reference recover by varying the arc length? {#ou-pure-axis-angle-scan-details}
 
-`MODEL / ARGUED` Fix the two leg axes and calibrate the detector to the unit quaternion $k$. Take one shot per newly prepared endpoint. Use the same split law at each angular length $L$. Either order of the legs gives the population hit probability $F(L)=\mathbb E[\sin^2(Lt)\sin^2(L(1-t))]$. The exact curve on any open interval of small angular lengths determines the entire law of the unordered split $v=|2t-1|$. Interchanging $t$ and $1-t$ preserves the hit probability on every trial.
+`MODEL / ARGUED` Use the ordered axes $i,j$ or $j,i$, the split fraction $t=s/\pi$, and the [folded exponential preparation](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-small-arc-order-comparison) with conditional density $k_0\cosh(k_0(1-t))/\sinh k_0$, $k_0=\pi A/\gamma$, for the zero-clock application. Calibrate the detector to the unit quaternion $k$. Take one shot per newly prepared endpoint. Use the same split law at each angular length $L$. Either order of the legs gives the population hit probability $F(L)=\mathbb E[\sin^2(Lt)\sin^2(L(1-t))]$. The exact curve on any open interval of small angular lengths determines the entire law of the unordered split $v=|2t-1|$. Interchanging $t$ and $1-t$ preserves the hit probability on every trial.
 
 Write $\phi(u)=\mathbb E\cos(uv)$. Product-to-sum gives
 
@@ -119,7 +119,7 @@ $$
 8F(L)=1+\phi(2L)-4\cos L\,\phi(L)+2\cos^2 L.
 $$
 
-Since $0\le v\le1$, this identity extends $F$ to an entire function. At $L=n\pi$, let $b_n=(-1)^n\phi(n\pi)=\mathbb E\cos(2\pi nt)$. The recurrence $4b_n=3-8F(n\pi)+b_{2n}$ leaves a remainder $b_{2^Jn}/4^J$ of magnitude at most $4^{-J}$ after $J$ iterations. This gives every Chebyshev moment of $\cos(\pi v)$, determining the law of $v$. The calculation uses continuation of the exact curve outside the measured interval. For the folded exponential clock above, conditional on $x=A/\gamma$, the $n$th cosine mean is $x^2/(x^2+4n^2)$. For bounded $x$, the values $b_n$ give $G(y)=\mathbb E[yx^2/(1+yx^2)]$ at $y=1/(4n^2)$. Analyticity near zero determines all moments of $x^2$. Under the inverse-square positive-zero law, the mass at $x$ is $m_\gamma x^2$, yielding the normalized heights and their multiplicities. Absolute heights also require the scale $A$.
+Since $0\le v\le1$, this identity extends $F$ to an entire function. At $L=n\pi$, let $b_n=(-1)^n\phi(n\pi)=\mathbb E\cos(2\pi nt)$. The recurrence $4b_n=3-8F(n\pi)+b_{2n}$ leaves a remainder $b_{2^Jn}/4^J$ of magnitude at most $4^{-J}$ after $J$ iterations. This gives every Chebyshev moment of $\cos(\pi v)$, determining the law of $v$. The calculation uses continuation of the exact curve outside the measured interval. For this folded exponential clock, conditional on $x=A/\gamma$, the $n$th cosine mean is $x^2/(x^2+4n^2)$. For bounded $x$, the values $b_n$ give $G(y)=\mathbb E[yx^2/(1+yx^2)]$ at $y=1/(4n^2)$. Analyticity near zero determines all moments of $x^2$. For $S_2=\sum_{\gamma>0}\gamma^{-2}$ counting multiplicities, each positive zero has weight $\gamma^{-2}/S_2$. The atom at $x=A/\gamma$ has mass $m_\gamma x^2/(S_2 A^2)$. With the calibrated scale $A=S_2^{-1/2}$, dividing this mass by $x^2$ gives the multiplicity. Recovering absolute heights requires $A$.
 
 The preceding two-reference protocol recovers the same $z^2$ from contrasts at a fixed length. The forward endpoint against $U=(1+i+j+k)/2$ has hit probability $[\cos(Lv)+\sin L]^2/4$. Its population curve $P$ also recovers $\phi(L)$ through $P(L)-P(-L)=\sin L\,\phi(L)$ after exact continuation. For either leg order, the calibrated $k$ reference has conditional hit probability $z^2$, the square of the fourth quaternion coordinate. The strict Omega witness checks the readings against $U$ for the integer representatives of the rational endpoints. The inversion and stability bounds for a continuum of lengths follow from the analytic arguments here. [Two-reference identity](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-small-arc-quartic-readout) · [Integer witness](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/OmegaAxisRayReadout.lean)
 
@@ -144,7 +144,7 @@ $$
 
 In a nonzero linear combination, the coefficients of degrees five and six have the same sign or both vanish. Since $A_h,B_h,c>0$, the degree-four coefficient is a positive linear combination of the degree-three and degree-five coefficients. The nonzero coefficients from degrees three through six thus change sign at most once. Including the quadratic and constant terms gives at most three changes. If the constant term vanishes, there are at most two sign changes, with $r=0$ counted separately. Descartes' rule of signs therefore rules out four distinct nonnegative roots. Since $v\mapsto r$ is one-to-one on $[0,1]$, evaluation at any four nodes gives an invertible matrix. If there are fewer nodes, add distinct nodes with zero difference weights. Normalization and agreement at the three settings force every difference weight to vanish.
 
-**An exact two-setting collision.** Take $\tan(h/2)=1/5$ and choose the four $v_i$ by $\tan(hv_i/2)=1/6,1/8,1/10,1/20$ in that order. Then $c=12/13$ and the $r_i$ are $11/481,3/65,75/1313,375/5213$. Form a three-row matrix with columns $(1,f_h(v_i),f_{2h}(v_i))^\mathsf{T}$. Multiply the determinant after deleting column $i$ by $(-1)^{i-1}$. This gives a null vector with signs $(+,-,+,-)$. Normalize its positive and negative parts separately to probability laws. The common readings at the first two settings are $1527238469484421875/2234896353345811446668$ and $933734857394839336875/94424370928860533621723$. At $3h$, subtract the reading of the law from the positive weights from that of the law from the negative weights. The difference is
+**An exact two-setting collision.** `CERT` Take $\tan(h/2)=1/5$ and choose the four $v_i$ by $\tan(hv_i/2)=1/6,1/8,1/10,1/20$ in that order. Then $c=12/13$ and the $r_i$ are $11/481,3/65,75/1313,375/5213$. Form a three-row matrix with columns $(1,f_h(v_i),f_{2h}(v_i))^\mathsf{T}$. Multiply the determinant after deleting column $i$ by $(-1)^{i-1}$. This gives a null vector with signs $(+,-,+,-)$. Normalize its positive and negative parts separately to probability laws. The common readings at the first two settings are $1527238469484421875/2234896353345811446668$ and $933734857394839336875/94424370928860533621723$. At $3h$, subtract the reading of the law from the positive weights from that of the law from the negative weights. The difference is
 
 $$
 \frac{190559574614466183527362483200}{16310816009917370184700191934356599}>0.
@@ -301,6 +301,29 @@ Since $\operatorname{tr}P\ge n/2$, at least $n/3$ coordinates have $P_{jj}\ge1/4
 
 Now condition on the admissible event $\|a\|_\infty\le1$. The clipped coefficient error is at most $1+\|a\|_\infty$. The Gaussian union bound gives tail probability at most $2n\exp(-u^2/(2\sigma^2))$. Integrating this tail bounds the contribution from outside the cube by $(4+2\sigma^2)n\exp(-1/(2\sigma^2))$. Small fixed $c_0$ makes this less than half the unconditioned lower bound. The admissible prior therefore retains a constant average coefficient error. It is independent of the seed, so some fixed admissible clock has expected quotient error of order at least $Lr^2$.
 
+### Can one set of route readings recover both clock curvature and local rates? {#ou-forward-clock-holder-curvature-and-rate}
+
+`MODEL / ARGUED`. In the same section, take a $C^2$ clock form whose curvature $K$ has $\alpha$-Hölder seminorm at most $L>0$, for $0<\alpha\le1$. With $T$ comparisons and absolute error at most $\epsilon$ per report, the optimal orders for fixed $L$, large $T$ and small $\epsilon$ are
+$$
+\begin{aligned}
+\|\widehat K-K\|_{\infty,W}
+&\colon \Theta\!\left(L T^{-\alpha/2}
+                +L^{2/(2+\alpha)}\epsilon^{\alpha/(2+\alpha)}\right),\\
+\inf_F\|\widehat\omega-\omega-dF\|_{\infty,W}
+&\colon \Theta\!\left(L T^{-(1+\alpha)/2}
+                +L^{1/(2+\alpha)}\epsilon^{(1+\alpha)/(2+\alpha)}\right).
+\end{aligned}
+$$
+The same fixed set of rectangle readings attains both upper bounds. Both lower bounds allow adaptive randomized comparisons and expected uniform loss over the strategy's random choices.
+
+Use the preceding grid readings from the lower left corner of $V$, with cell sides comparable to $h$. The mixed difference of four corner reports divided by the cell area gives the cell mean of $K$ to accuracy $C\epsilon/h^2$. Every point in the cell has curvature within $CLh^\alpha$ of that mean. Smoothing the cell estimates with a radius-$h$ kernel gives a continuous estimate with uniform error $O(Lh^\alpha+\epsilon/h^2)$.
+
+For the form, use the same reports to construct $(\partial_t\widehat U^I_h)\,dt$. The residual curvature after subtracting cell means is at most $CLh^\alpha$, so the cell primitives have norm at most $CLh^{1+\alpha}$. The translation correction $R_h$ has the same bound since the curvature changes by at most $L|\theta v|^\alpha$ in its integrand, with another factor $|v|$. Differentiating the smoothed report error once costs $O(\epsilon/h)$. After allowing an endpoint potential, the error is at most $C(Lh^{1+\alpha}+\epsilon/h)$. Both estimates use $h$ comparable to $\max(T^{-1/2},(\epsilon/L)^{1/(2+\alpha)})$.
+
+For the lower bounds, use disk perturbations $cLr^{1+\alpha}\phi((z-z_j)/r)\,dx$ of radius $r$, with a fixed smooth profile whose $\partial_s\phi-\partial_t\phi$ is positive at the center. The curvature perturbation has size $Lr^\alpha$ and Hölder seminorm at most $CcL$. For two points in different supports, compare each curvature value with the zero value of its own bump at the other point. Thus combinations in disjoint disks with coefficients $|a_j|\le1$ still have seminorm at most $2CcL$. Choose a fixed small $c$ to meet the prior. One bump changes a forward route reading by at most $CLr^{2+\alpha}$. Taking $r$ a sufficiently small fixed multiple of $(\epsilon/L)^{1/(2+\alpha)}$ allows common midpoint reports between the perturbed and constant clocks, giving both noise lower bounds.
+
+For the budget terms use $2(T+1)$ disjoint disks with $r$ comparable to $T^{-1/2}$ and apply the [coefficient lower bound for randomized routes](#ou-forward-clock-randomized-finite-endpoint). One can estimate the same coefficients by dividing the curvature estimates at the centers by the known bump curvatures, or by dividing estimates of the inner square circulations by the known fluxes. The constant coefficient error lower bound yields curvature error of order $Lr^\alpha$ and form error of order $Lr^{1+\alpha}$ modulo endpoint potentials.
+
 ## Which circulations can meridian sections detect? {#ou-forward-clock-global-winding}
 
 `MODEL / ARGUED` Keep azimuth modulo $2\pi$ in the bounded-slope model on the regular section of the minimal arc body. Suppose the one-form $\omega=A\,dx+B\,d\varphi$ is closed and the allowed slopes satisfy $|d\varphi/dx|\le M$ with $M\ge1$. The angular period
@@ -318,6 +341,27 @@ D>(2\pi-\theta)/M.
 $$
 
 The threshold is an unattained infimum, because an extremal mean slope requires a zero leg width of the opposite sign. For a nonnegative target mean use slopes $M,-1/M$, and for a negative target mean use $1/M,-M$. Allocate the positive widths by linear interpolation. Splitting one leg around the other produces a two-join route with the same displacement. A one-join route and a two-join route on the two lifts then read one signed period $P$ by a single comparison. If the endpoints are freely chosen, the shortest span has infimum $\pi/M$ at $\theta=\pi$.
+
+### Can one winding comparison determine the endpoint potential on the whole cylindrical belt? {#ou-forward-clock-noisy-global-winding}
+
+`MODEL / ARGUED`. On the regular meridian cylinder take a closed belt $W=[a,b]\times(\mathbb R/2\pi\mathbb Z)$ with a collar at both ends for local route comparisons. Bound forward angular slopes by $M\ge1$ and suppose $b-a>\pi/M$. If the clock curvature has $\alpha$-Hölder seminorm at most $L>0$ and each comparison has absolute error at most $\epsilon$, the optimal uniform recovery error on the whole belt modulo endpoint potentials, with $T$ comparisons, still has order
+$$
+\Theta\!\left(LT^{-(1+\alpha)/2}
+       +L^{1/(2+\alpha)}\epsilon^{(1+\alpha)/(2+\alpha)}\right).
+$$
+Here $L$ is fixed, $T$ is large and $\epsilon$ is small. The upper bound uses one comparison whose paths differ by one winding. In every other comparison the endpoints agree even in the lifted angular coordinate. The lower bound allows adaptive randomized comparisons and worst-case expected loss.
+
+Choose endpoints at opposite radial ends of the belt and separated by $\pi$ in angle. Two angular lifts have mean slopes $\pi/(b-a)$ and $-\pi/(b-a)$, both strictly inside $(-M,M)$. Use slopes $M,-1/M$ for the positive lift and $1/M,-M$ for the negative lift, choosing the two positive widths to attain the respective means. Split the first leg of the negative lift around its other leg to give two right joins. The routes stay in the belt, differ by one winding, and have bounded lengths.
+
+Cover the belt with finitely many angular charts and take a fixed smooth subordinate partition of unity $\chi_j$. Divide the remaining $T-1$ comparisons among the [local rectangle grids](#ou-forward-clock-holder-curvature-and-rate). For two clocks compatible with all reports, let $\sigma$ be their difference and let $R$ denote the displayed error order. In each chart the local responses of $\sigma$ differ from zero by at most $2\epsilon$. The local recovery bound gives a form $\beta_j$ with exterior derivative $d\sigma$ and norm $O(R)$ on a neighborhood of the support of $\chi_j$ in the belt. Set $\beta=\sum_j\chi_j\beta_j$. Its exterior derivative is $d\sigma+E\,dx\wedge d\varphi$, with $E$ contributed by $\sum_j d\chi_j\wedge\beta_j$, so $\|E\|_\infty=O(R)$. Subtract
+$$
+\left(\int_a^x E(u,\varphi)\,du\right)d\varphi
+$$
+to obtain a small global form $\beta_0$ with $d\beta_0=d\sigma$. The closed form $\sigma-\beta_0$ has a constant angular period $P$. The winding comparison gives $|P|\le2\epsilon+O(R)$ since the two fixed route lengths bound the contribution from $\beta_0$. After subtracting $(P/2\pi)d\varphi$, a potential on the lifted strip is periodic and descends to the full belt. Since $\epsilon=O(R)$, selecting any compatible clock attains the upper rate.
+
+The local bump family fits inside one chart in the belt. Each global comparison still makes one linear measurement of the coefficients, so the query budget lower bound applies. Even for a winding route, forward motion limits the accumulated $x$ displacement within a bump to its projection width. The common midpoint construction therefore gives the same noise lower bound.
+
+If every comparison has zero winding difference, the clocks $A\,dx$ and $A\,dx+p\,d\varphi$ give identical data. Taking $A>M|p|+1$ keeps the forward rates positive. The circulation gap around an angular circle is $2\pi p$, so the worst recovery error modulo endpoint potentials grows without bound as $|p|$ grows. A span cap of $\pi/M$ on each forward route forces this zero-winding case.
 
 ### Which angular curvature do the meridian great circles miss? {#ou-forward-clock-hemisphere-kernel}
 

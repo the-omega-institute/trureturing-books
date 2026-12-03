@@ -339,7 +339,7 @@ $$
 
 `MODEL / ARGUED` 在[标记射线的秩实验](#ou-marked-ray-rank-depth)中，保留带样本编号的完整次序，再保留每次抽样自身六个素数符号的一位标签。每位按已知概率 $0\le\eta\le1/2$ 独立翻转，翻转与抽样和共同深度独立。先固定样本数 $k$，令零点截高趋于无穷。深度二下，按散布从小到大排列的三组分别包含 32、26、6 个等概率符号词。在高零点段，每组的散布只由高度决定，且严格单调。散布从小到大排序时，含 32 个词的偶数组按高度降序排列，两个奇数组按高度升序排列。在极限中，给定组别后，归一化高度服从连续分布且与符号词独立。因此给定排序后的组别序列，各秩上的标签相互独立。以奇偶为标签时，深度二的有序干净位形如 $0^m1^{k-m}$，其中 $m\sim\mathrm{Bin}(k,1/2)$。深度一将次序反转。[带噪秩模型与奇偶误差界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360273518)
 
-`CERT` 对每个 $0\le\eta<1/2$ 和 $2\le k\le9$，仅奇偶与其补码使等先验误判率最小。取 $\eta=1/10$，$k=2,6,9$ 的精确误判率依次为 $3/10$、$5139/100000$、$1158973/80000000$。为检验整个噪声区间，分别计数每组中标签为一的词，共得 $33\cdot27\cdot7$ 个三元组，合并补码后有 3,118 类可与奇偶比较。二元信道将 $j$ 阶 Walsh 系数乘以 $(1-2\eta)^j$。每个有序输出与倒序输出的概率差均无常数项。除以 $1-2\eta$ 后，把所得多项式写成 $[0,1]$ 上的 Bernstein 基展开。对每个备选，整数系数都保证奇偶的概率差绝对值之和在 $0\le\eta<1/2$ 上处处严格更大。$k=1$ 或 $\eta=1/2$ 时，两种深度的观测同分布。[覆盖全噪声区间的整数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f5756eb75b672022aed45809b086b18cfa389fe4/experiments/ch39-omega-research/replay/native-axis-order/noisy-binary-tag-all-noise.md)
+`CERT` 对每个 $0\le\eta<1/2$ 和 $2\le k\le12$，仅奇偶与其补码使等先验误判率最小。取 $\eta=1/10$，$k=2,6,9$ 的精确误判率依次为 $3/10$、$5139/100000$、$1158973/80000000$。为检验整个噪声区间，分别计数每组中标签为一的词，共得 $33\cdot27\cdot7$ 个三元组，合并补码后有 3,118 类可与奇偶比较。二元信道将 $j$ 阶 Walsh 系数乘以 $(1-2\eta)^j$。每个有序输出与倒序输出的概率差均无常数项。除以 $1-2\eta$ 后，把所得多项式写成 $[0,1]$ 上的 Bernstein 基展开。对每个备选，整数系数都保证奇偶的概率差绝对值之和在 $0\le\eta<1/2$ 上处处严格更大。两次整数复算在 $k=10,11,12$ 分别检查了全部 3,118 类备选。取 $k=12$、$\eta=1/10$，奇偶标签的精确误判率为 $54626378679/12800000000000$，用二项分布混合阈值词独立计算也得到该分数。[至十二次抽样的整数证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364368809) $k=1$ 或 $\eta=1/2$ 时，两种深度的观测同分布。[覆盖全噪声区间的整数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f5756eb75b672022aed45809b086b18cfa389fe4/experiments/ch39-omega-research/replay/native-axis-order/noisy-binary-tag-all-noise.md)
 
 `ARGUED` 固定任意 $0<\eta<1/2$，在所有确定性标签上取最小误判率 $E_k$，则
 
@@ -349,7 +349,11 @@ $$
 
 仅奇偶及其补码达到这个指数。在该噪声率下，$k$ 充分大时也只有它们使误判率最小。证明的下界来自将耦合两种深度的干净有序词 $Z$ 告知观察者。取 $u=4\eta(1-\eta)$，令 $J$ 反转词序，$e_k(f)$ 表示该标签的误判率。在相异坐标中，恰翻转一半的二项事件给出 $2(k+1)e_k(f)\ge\mathbb E\,u^{d(Z,JZ)/2}$，其中 $d$ 是汉明距离。不平衡标签因二项标记计数而损失误差指数。平衡的非奇偶标签在 32 词组内兼有两种标记。可选一种标记，使完全不含它的各组总共至多有六个词。若 $M$ 计其总数，$I$ 计本位及其镜像位都带有该标记的秩数，则 $d/2=M-I$。以 $u^M$ 作权重改变测度后，镜像两位均被标记的秩的期望占比有严格正下界，因而产生严格指数差。[所有标签的指数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360399385) · [严格间隙与最终唯一性](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360935054)
 
-`OPEN` 对每个有限 $k\ge10$ 和每个内部噪声率的同时比较仍待证明。
+`ARGUED` 这个样本数阈值可以对全部噪声率统一选取。
+
+存在同一个整数 $K$，使每个 $k\ge K$、每个 $0\le\eta<1/2$ 都只有奇偶及其补码使误判率最小。接近零噪声时，各备选在干净数据上的误判率有统一下界。接近半噪声时写 $\lambda=1-2\eta$，按 $\lambda\sqrt k$ 趋于零、有限正数或无穷分类。三种情形中，只有奇偶及其补码使正序与倒序标记概率之差的平方积分最大。内部噪声率的指数间隙覆盖其余子列。[统一样本数阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363489411)
+
+`OPEN` 明确给出一个可用的 $K$、确定最小的 $K$，以及完成 $13\le k<K$ 的全范围比较，仍是开放问题。
 
 ## 长程素数游走的终点还可以区分哪些步数？ {#ou-native-prime-walk-parity}
 

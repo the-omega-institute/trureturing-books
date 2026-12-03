@@ -547,3 +547,27 @@ Since $(\mathrm D+a)(\mathrm D+b)K_{a,b}=(b-a)\delta_0$, the weight extended by 
 By the critical-line theorem [@thm-ou-ch03-imported-rh], the difference between the real parts of the two sharp sums at frequencies $\lambda,2\lambda$, each rotated back by the same right-closed height cutoff at its own frequency, uses $g(s)=\cos(\lambda s)-\cos(2\lambda s)$. This cancels the multiplicity of the atom at $s=0$ and weights earlier layers by the cosine difference. A single rotated real part uses $g(s)=\cos(\lambda s)$. Moving an atom from $T-\delta$ to $T+\delta$ changes the difference trace by at most $(b-a)\delta$, while the change in the single-frequency target tends to one. If the two exponential traces are retained separately, either trace reports a jump equal to the multiplicity of an entering atom.
 
 A taper also approximates the hard count. Take $g(s)=\min(s/r,1)$ with $0<r<T$. Its corner contributes $-F(T-r)/(r(b-a))$, and its exact gain is $\big(2/r+a+b+ab(T-r/2)\big)/(b-a)$. For $a=1,b=3,T=2,r=1$ the gain is $21/4$. Narrowing the taper leaves fewer layers with weights different from the hard count and increases the noise gain in proportion to $1/r$. The reconstruction uses a continuous difference trace and an independently calibrated common clock.
+
+### The integer exposure staircase at fixed below-threshold thermal weight (hand derivation, `ARGUED`) {#ou-finite-cap-integer-exposure-staircase}
+
+Reverse the budget problem by prescribing $W=n+c+x$ and minimizing the exposure. Use the [smooth-budget critical exponent](appendix-f-smooth-exposure-and-mixed-readings.md#sec-ou-appf-integer-smooth-budget) $u$ and put $a=c+x$, $r=c-x$, and $J_0=2h(c)-h(a)$. For each fixed $A>1$ and positive integer $n$, the following criterion holds for sufficiently small $x>0$. For each real $j\ge1$, solve for the unique $b_j\in(r/2,r)$ and define
+
+$$
+h(b_j)+j h(t_j)=J_0,\qquad t_j=(r-b_j)/j,\qquad
+C(j)=n\Phi(1)+\Phi(a)+\Phi(b_j)+j\Phi(t_j).
+$$
+
+The endpoint moments satisfy $2h(r/2)<J_0<h(r)$, and the moment function is strictly increasing for $b>r/2$. The tail weight $t_j$ decreases strictly to zero. For $0<\ell<t_1$, let $k$ be the largest positive integer satisfying $\ell<t_k$. Among spectra with any finite integer multiplicity, **a budget $B$ is feasible with the three prescribed readings and strictly positive masses exactly when $B>C(k)$.** The boundary spectrum with $n$ unit weights, one $a$, one $b_k$, and $k$ copies of $t_k$ can be approached arbitrarily closely. At $\ell=t_j$ for an integer $j\ge2$, $j$ tail weights are already infeasible, and the exposure infimum jumps by $C(j-1)-C(j)>0$. The mass ceiling thus gives a strict integer staircase.
+
+To prove this, compare the two groups' power sums with their concentrated upper bounds $n+h(a)$ and $h(r)$. Both shortfalls tend to zero as $x\downarrow0$. The number of light weights is bounded, and their unique limit consists of $n$ unit weights and one $c$. The largest heavy weight $b$ satisfies $rb^{u-1}\ge J_0$, so the remaining heavy weights have vanishing total weight. For small $x$, the light group consists of $1-d_i$ ($1\le i\le n$) and $a+\sum d_i$, with $d_i>0$. The heavy power sum $J=H-\sum_i h(1-d_i)-h(a+\sum d_i)$ exceeds $J_0$. For $j$ tail weights, concentration at one large weight and $j$ lower endpoints gives $J\le h(r-j\ell)+jh(\ell)$, implying $\ell<t_j$. Conversely, for $j\le k$, take sufficiently small equal positive shortfalls and continuously adjust $b$ and the $j$ equal tail weights to keep all three readings exact and approach $C(j)$.
+
+Fix the light weights and the tail multiplicity $j$. Let $b'$ and $t'=(r-b')/j$ solve $h(b')+jh(t')=J$. Jensen's inequality gives $b'\ge b$, and the concentration bound ensures $t'\ge\ell$. On a neighborhood of $c$ containing $b$ and $b'$, take $D\ge\sup\Phi'/h'$ and set $g=\Phi-Dh$. Since $\Phi''/h''\to+\infty$ at zero and $g(0)=g'(0+)=0$, $g$ is strictly convex and increasing over the small tail interval. Equality of power sums gives a lower bound $\sum_i g(t_i)-jg(t')\ge0$ on the original exposure minus the equal-tail exposure. As the light-group shortfalls are reduced to zero along a line, each partial derivative of the equal-tail exposure with respect to $d_i$ tends uniformly to $(h'(1)-h'(c))F'(c)/h'(c)>0$. Here $F'(c)=A(j_0-j_1/\alpha)/2$, and strict convexity in the critical equation $E(\alpha)=\mathbb E E(X)$ gives $\alpha>j_2/j_1>j_1/j_0$. Hence the actual exposure strictly exceeds $C(j)$. A spectrum with no tail can also be compared with $C(1)$ by the continuous extension of the equal-tail root, with the tail weight reaching zero at the endpoint.
+
+Finally, implicit differentiation gives $b'_j=(u-1)t_j^u/[h'(b_j)-h'(t_j)]>0$, so $t'_j<0$. The exposure derivative is
+
+$$
+C'(j)=\Phi(t_j)-t_j\Phi'(t_j)
++\frac{(u-1)t_j^u[\Phi'(b_j)-\Phi'(t_j)]}{h'(b_j)-h'(t_j)}.
+$$
+
+The last term is $O(t_j^u)$. As $t_j\downarrow0$, the first two terms sum to at most $-t_j/[4eA\log^2(1/t_j)]$, using the part of the integral with $v-1\in[0,1/\log(1/t_j)]$. For sufficiently small $x$, $C$ therefore decreases strictly over all $j\ge1$, giving the sharp value at the largest feasible integer.
