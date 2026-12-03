@@ -149,6 +149,8 @@
       - [两种单直角粗化与标架输运](appendix-a-two-coarsenings-clock-and-frame.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
+      - [六段路径的内部观测](appendix-g-six-segment-interior-observers.md)
+      - [八拍回路的素数相位与路径顺序](appendix-g-eight-pulse-return-readouts.md)
     - [由正交路径复合读数标定时间](appendix-a-observed-clock-composition.md)
     - [三维钟的子午截面与正交路径读数](appendix-a-meridian-clock-tomography.md)
       - [由子午路线恢复洛伦兹钟率](appendix-a-lorentz-clock-recovery.md)
