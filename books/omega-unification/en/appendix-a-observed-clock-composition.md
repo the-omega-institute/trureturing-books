@@ -18,6 +18,20 @@ Taking $2^k$ comparable to $\epsilon^{-1/(1+\alpha)}$ and using endpoint normali
 
 For sharpness take $H_2(y)=y+a y\chi(y/\tau)\sin(2\pi\log_2 y)$, extended continuously at zero. The smooth cutoff $\chi$ is zero on $[0,1]$ and one on $[2,\infty)$, and $a$ is a small fixed multiple of $\tau^\alpha$. The perturbation derivative has amplitude $O(a)$ and $\alpha$-Hölder seminorm $O(a\tau^{-\alpha})$, so the calibration obeys the bounds. For unsaturated inputs $y\ge2\tau$, doubling preserves the sine factor. All other doubling defects are at most $O(a\tau)$, and $H_2(1/2)=1/2$ aligns the saturation points. Against $H_1(y)=y$, the calibration gap is at least $ca$ at a fixed interior point. Taking $a\tau$ comparable to $\epsilon$ gives the matching lower bound. Under the bi-Lipschitz prior alone, removing the cutoff and keeping a fixed small amplitude gives distinct calibrations with identical exact doubling reports.
 
+## What accuracy can finitely many composition queries attain? {#ou-observed-clock-finite-query-minimax}
+
+`ARGUED`. Allow queries of $\Phi_H$ at any two raw inputs, with a budget of $T$ and absolute error at most $\epsilon$ per report. For small noise, the optimal worst uniform error under the same bi-Lipschitz prior is $\Theta(T^{-1}+\epsilon)$.
+
+Let $q=2^k$ be the largest power of two with $2q\le T$. Put $h=1/q$ and $E=\epsilon+h$. When the budget is bounded or $E$ exceeds a fixed threshold, the bounded calibration range already gives the stated order. Sample the doubling map on the $q+1$ raw points $i/q$. The true doubling map has Lipschitz constant at most $2M/m$. For a raw target $y$, set $y'=\min(y,1-AE)$ for fixed $A>2+2M/m$. Choose the grid point $J(y)$ whose reported doubling value is closest to $y'$. The exact half-time preimage $H^{-1}(H(y')/2)$ is within $h$ of a grid point, so the selected report has residual at most $\epsilon+(2M/m)h$. Its true doubling value stays below saturation by the margin in $y'$. Converting back to time gives
+$$
+H(J(y))=\tfrac12 H(y)+O(E).
+$$
+The same doubling table supplies this operation for every target.
+
+Put $c=J(1)$, so $H(c)=1/2+O(E)$. Start with raw node zero. From any raw node $y$ with intended time $t$, make two children $J(y)$ and the clipped report $\widetilde\Phi_H(c,J(y))$, with intended times $t/2$ and $(1+t)/2$. Each child time error is at most half its parent's error plus $O(E)$. Level $k$ therefore contains raw nodes for every $j/q$ with uniform error $O(E)$. Each parent requires one query for its right child, for a total of $q-1$ additional reads and $2q$ queries overall. Append the known endpoint $1$. To estimate any raw input, find its closest constructed node and return that node's intended time. The ideal raw grid spacing is at most $1/(mq)$, and each approximate node is within $O(E)$ of its ideal location. This gives the stated upper bound.
+
+For the lower bound, run any deterministic strategy on the identity calibration. Mark each query's two raw inputs and exact clipped output, along with the endpoints. At most $3T+2$ points are marked. In a longest gap add a tent perturbation of identity, with slopes chosen to keep the resulting calibration between the same Lipschitz bounds. Its height has order at least $T^{-1}$. All marked points remain fixed, so the adaptive sequence can give identical reports throughout. The common midpoint construction for full composition supplies the other $\Omega(\epsilon)$ term.
+
 ## What changes when three equal legs are also recorded? {#ou-observed-clock-two-three-multiplicity}
 
 `ARGUED`. Use only the two maps $D_q(y)=H^{-1}(\min\{qH(y),1\})$ for $q=2,3$, with the bi-Lipschitz bounds $0<m<1<M$. Let $\omega=\log_2 3-1$ and let $q_j$ be its continued-fraction denominators. Exact data determine the calibration uniquely. For sufficiently small positive noise, take $q_j\le\epsilon^{-1/2}<q_{j+1}$. The worst uniform error has order
@@ -28,6 +42,52 @@ $$
 Use the same $G,d$. For $t\le d$ both reports are unsaturated, so $|G(t)-qG(t/q)|\le2M\epsilon$. Set $f(u)=G(d2^{-u})/(d2^{-u})$. On fixed bounded $u$ intervals, shifts by $1$ and $\log_2 3$ each change $f$ by $O(\epsilon)$. On $[0,1]$ subtract $u(f(1)-f(0))$ and extend periodically to a Lipschitz function $F$. One tripling shift followed by at most two doubling shifts gives $|F(u+\omega)-F(u)|=O(\epsilon)$. For a convergent denominator $q_i$, the first $q_i$ orbit points differ from the uniform grid by at most $1/q_{i+1}$. Thus the oscillation of $F$ is at most $C(q_i\epsilon+q_i^{-1})$. Endpoint normalization gives $F(0)=1+O(\epsilon)$. Applying the doubling estimate toward smaller scales adds only a geometric sum of order $O(\epsilon)$. For positive noise take the better bound from $q_j,q_{j+1}$. In exact data let the denominator tend to infinity, since no positive powers of two and three agree.
 
 For the lower bound use $H_2(y)=y[1+a\sin(2\pi q_j\log_2 y)]$, with $a$ a small fixed multiple of the claimed rate. Its derivative perturbation stays bounded because $aq_j$ is small, giving the same bi-Lipschitz bounds. Its doubling reports match the identity calibration exactly. Below tripling saturation the defect is bounded by $C a\|q_j\omega\|_{\mathbb R/\mathbb Z}$. At saturation, monotonicity bounds any discrepancy by the same order at $y=1/3$. Applying the inverse map bounds the raw tripling difference by $C a/q_{j+1}$, allowing common noisy reports. At $y=2^{-1/(4q_j)}$ the calibration gap is still of order $a$.
+
+## What accuracy can finitely many equal-leg queries attain? {#ou-observed-clock-finite-doubling}
+
+`ARGUED`. Allow doubling readings at $T$ raw inputs with error at most $\epsilon$, under the same $[H']_\alpha\le\Lambda$ prior. For large budgets and small noise, the worst uniform error is $\Theta(T^{-1-\alpha}+\epsilon^{\alpha/(1+\alpha)})$. The upper bound uses a fixed grid and the lower bound permits adaptive queries.
+
+Put $\tau=\max\{\epsilon^{1/(1+\alpha)},T^{-(1+\alpha)/\alpha}\}$. Divide the raw coordinate into bands $I_j=[2^{-j-1},2^{-j}]$ until the smallest sampled raw coordinate is at most $\tau/(2M)$. In band $j$ take $n_j=\max\{1,\lfloor cT2^{-\gamma j}\rfloor\}$ equal intervals, with $\gamma=\alpha/[2(1+\alpha)]$ and small fixed $c>0$. Summing the geometric allocation and $O(\log T)$ endpoints stays within budget. The mesh in band $j$ satisfies $h_j\le C T^{-1}2^{-j(1-\gamma)}$.
+
+For two compatible calibrations set $G=H_2\circ H_1^{-1}$. On its unsaturated range, $D_H=H^{-1}\circ2H$ has uniformly bounded derivative and Hölder seminorm of the derivative. Choose $d=1-A(\epsilon+1/T)$ for a large fixed $A$. If $t=2H_1(y)\le d$, then $D_1(y)$ is at least $(1-d)/M$ below saturation. The right grid endpoint changes this by at most $O(1/T)$, and the two candidates differ there by at most $2\epsilon$. Both maps are therefore unsaturated on the cell. Interpolating each between its endpoint values gives $|D_1(y)-D_2(y)|\le2\epsilon+C h_j^{1+\alpha}$ and hence
+$$
+|G(t)-2G(t/2)|\le C(\epsilon+h_j^{1+\alpha}).
+$$
+
+For $t\le d$, halve until the last time lies in $(\tau/2,\tau]$. Every raw point $y_k=H_1^{-1}(t/2^k)$ used is in the sampled range and its band index $j$ differs from $k-\log_2 t$ by a bounded amount. The amplified interpolation term $2^{k-1}h_j^{1+\alpha}$ is at most $CT^{-1-\alpha}2^{-j\alpha/2}$. Thus the sum is $O(T^{-1-\alpha})$, while the amplified noise is $O(\epsilon/\tau)$. With $B=G'(0)$, the rescaled Taylor remainder from the last time is $O(\tau^\alpha)$. For $t\le\tau$ the same Taylor estimate applies directly. This bounds $G(t)-Bt$ on $[0,d]$ by $U=O(T^{-1-\alpha}+\epsilon^{\alpha/(1+\alpha)})$.
+
+At saturation put $\ell=1-d$. The second difference $G(1)-2G(1-\ell)+G(1-2\ell)$ is $O(\ell^{1+\alpha})$. Both inner terms are already controlled, so $G(1)=1$ gives $|1-B|=O(U+\ell^{1+\alpha})$. Interpolating on $[d,1]$ extends the same error order.
+
+The cutoff perturbation for continuous doubling data gives the noise lower bound. For the budget term, run any deterministic strategy on the identity calibration and mark each raw query and its exact doubling output, together with the endpoints. A gap between marks has length $h\ge1/(2T+1)$. Insert a smooth bump of amplitude $c h^{1+\alpha}$ in that gap for small $c$. This preserves the derivative prior and fixes every queried input and output, so the two calibrations can share the complete adaptive transcript.
+
+## How does higher precision at small inputs change doubling calibration? {#ou-observed-clock-scale-dependent-doubling}
+
+`ARGUED`. Keep the $C^{1,\alpha}$ calibration prior. At raw input $y$ the doubling report now has error at most $\epsilon y^b$ for fixed $b\ge0$. The worst uniform calibration error has order
+$$
+\begin{cases}
+\epsilon^{\alpha/(1+\alpha-b)},&0\le b<1,\\
+\epsilon\log(1/\epsilon),&b=1,\\
+\epsilon,&b>1.
+\end{cases}
+$$
+
+Again set $G=H_2\circ H_1^{-1}$. For $t\le1-3M\epsilon$, both reports at $y=H_1^{-1}(t/2)$ are unsaturated and $y\le t/(2m)$. Thus $|G(t)-2G(t/2)|\le C\epsilon t^b$. With $B=G'(0)$, iterating backward $k$ times gives
+$$
+|G(t)-Bt|
+\le C\epsilon t^b\sum_{j=0}^{k-1}2^{j(1-b)}
+   +C t^{1+\alpha}2^{-k\alpha}.
+$$
+For $b<1$ take $2^k$ comparable to $\epsilon^{-1/(1+\alpha-b)}$. For $b=1$ take $k$ comparable to $\log(1/\epsilon)/\alpha$. For $b>1$ let $k$ tend to infinity. Endpoint normalization and the Lipschitz bound across the last short interval give the same orders on the whole band.
+
+When $b<1$, use the cutoff sine perturbation with $\tau=\epsilon^{1/(1+\alpha-b)}$ and amplitude $a$ a small fixed multiple of $\tau^\alpha$. The doubling defect is supported at inputs comparable to $\tau$, where it is $O(a\tau)$ and can make the raw discrepancy smaller than $2\epsilon y^b$. The calibration gap at a fixed interior point remains of order $a$.
+
+For $b=1$, take $\tau=\epsilon^{1/\alpha}$. Let $\chi_1$ be smooth, equal to zero for $s\le0$ and equal to $s$ for $s\ge1$, with bounded first and second derivatives. Perturb identity by
+$$
+g(y)=c\epsilon y\chi_1(\log_2(y/\tau))\sin(2\pi\log_2 y).
+$$
+Doubling shifts only the argument of $\chi_1$ by one, giving a defect $O(c\epsilon y)$. For $y\ge\tau$, the derivative has magnitude at most $Cc\epsilon(1+\log(y/\tau))$ and the second derivative has the same bound times $1/y$. For two points separated by at most half the larger one, use the second derivative bound. At larger separations use the first derivative magnitudes. Both estimates give $[g']_\alpha\le Cc\epsilon\tau^{-\alpha}=Cc$. A small fixed $c$ preserves the calibration prior, while the gap at a fixed interior point has order $\epsilon\log(1/\epsilon)$.
+
+When $b>1$, add $c\epsilon$ times a fixed smooth bump supported inside $(1/4,3/8)$. Every affected doubling input has $y\ge1/8$, so the raw discrepancy still fits inside $2\epsilon y^b$. All three constructions fix $1/2$ and $1$, aligning the saturation points. Common midpoint reports give the matching lower bounds.
 
 ## How does a larger library of repeat counts affect calibration error? {#ou-observed-clock-repeat-library}
 
@@ -44,3 +104,19 @@ Put $\delta=\Delta(\epsilon)$. Scale the first $d$ coordinates of the lattice $\
 For the lower bound again use $H_2(y)=y[1+a\sin(2\pi k\log_2 y)]$ and $H_1(y)=y$, with $a$ a small fixed multiple of $\min(k^{-1},\epsilon/\lambda_k)$. The raw discrepancy at count $m_i$ is at most $C_i a\|k\omega_i\|_{\mathbb R/\mathbb Z}$. Near saturation, monotonicity bounds it by the same defect at $1/m_i$. The constant can be chosen so that every map shares midpoint data, while the calibration gap has order $a$ at a fixed phase. Taking the supremum over $k$ gives the matching lower bound.
 
 If any $\omega_i$ is irrational, $\Delta(\epsilon)$ tends to zero as the noise vanishes, so exact calibration is unique. If every $\omega_i$ is rational, a common denominator produces exact log-periodic ambiguity. Under the Diophantine bound $\lambda_k\ge c k^{-1/d}$, optimizing the modulus gives order $\epsilon^{d/(d+1)}$. Simultaneous Dirichlet approximation gives the matching general lower bound by taking $k\lesssim\epsilon^{-d/(d+1)}$ and $\lambda_k\lesssim\epsilon^{1/(d+1)}$.
+
+## Can the repeat counts be chosen for a given noise level? {#ou-observed-clock-adapted-repeat-counts}
+
+`ARGUED`. Keep doubling and observe one power-of-two reference count $m_0$ and $d$ additional integer counts $m_i$. Let the counts depend on the error bound $\epsilon$. Counts of order $\epsilon^{-1}$ attain worst calibration error $\Theta(\epsilon^{d/(d+1)})$ with constants independent of their magnitude. If the additional counts must be prime, take classical RH as an input. Counts of order $\epsilon^{-2}\log^4(1/\epsilon)$ then give the same error order.
+
+Put $c_i=m_i/m_0\in(1,2)$, and keep $G$ for the change between two compatible calibrations. For $t\le1-3M\epsilon$, evaluate both count maps at the same raw input $H_1^{-1}(t/m_i)$. Eliminating the intermediate scale gives
+$$
+|G(t)-c_iG(t/c_i)|\le2M(1+c_i)\epsilon.
+$$
+Multiplying the $m_0$ comparison by $c_i$ produces the common term $m_iG(t/m_i)$ on both sides. The lattice covering calculation therefore applies to $\widetilde\omega_i=\log_2 c_i$ with constants controlled by the bounded ratios.
+
+Choose $\theta=2^{1/(d+1)}$ and target shifts $\omega_i=\theta^i-1$. Eisenstein's criterion gives degree $d+1$. For nonzero integer $p$ and integer $r$, a nonzero linear form $p\cdot\omega-r$ of magnitude at most one has its other $d$ conjugates bounded by $C\|p\|_\infty$. Its algebraic norm is a nonzero integer, so its magnitude is at least $c\|p\|_\infty^{-d}$. Round $k\omega_i$ to $a_i$. Among integer vectors in a box of side $\lceil k^{1/d}\rceil+1$, two have the same $p\cdot a$ modulo $k$. Their difference is a nonzero $p$ with $\|p\|_\infty\le\lceil k^{1/d}\rceil$ and $p\cdot a$ divisible by $k$. The algebraic norm bound then gives $\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}\ge c' k^{-1/d}$.
+
+Take $m_0$ a power of two comparable to $A/\epsilon$ and round $m_0 2^{\omega_i}$ to the nearest integers. With $A$ large enough, $|\widetilde\omega_i-\omega_i|\le c_0\epsilon$ for small fixed $c_0$. For $k\le\epsilon^{-d/(d+1)}$, the resulting error of at most $k c_0\epsilon$ preserves half the simultaneous lower bound. Larger $k$ are controlled by the $1/k$ term in the modulus. For the lower bound, choose a frequency by simultaneous approximation and use the preceding sinusoidal perturbation. It leaves doubling and the power-of-two reference map unchanged exactly. The raw defect for the other counts is bounded by $C a\|k\widetilde\omega_i\|$ because $m_i y\le1$ in the unsaturated part and the saturation bound is evaluated at $y=1/m_i$. This gives the matching rate with constants independent of the count sizes.
+
+For prime counts, classical RH gives $|\psi(x)-x|=O(\sqrt x\log^2 x)$. The total weight of proper prime powers up to $3x$ is $O(\sqrt x\log^2 x)$ by counting integer bases for each exponent. Thus an interval extending a sufficiently large constant times $\sqrt x\log^2 x$ above $x$ contains a prime. Using this at each $x=m_0 2^{\omega_i}$ gives logarithmic displacement $O(\log^2m_0/\sqrt{m_0})$. The stated power-of-two scale makes this at most $c_0\epsilon$, preserving the same error bound. [Conditional Chebyshev estimate](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
