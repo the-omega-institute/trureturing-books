@@ -2684,6 +2684,7 @@ def verify_inherited_apertures(children):
         (3, 3, 3): ((53, 5, 13), (1, 13, 5)),
     }
     diameters = {}
+    child_matrices = {}
     pivot_types = []
     for word, ray_pair in rays.items():
         for perm in permutations(range(3)):
@@ -2695,6 +2696,7 @@ def verify_inherited_apertures(children):
             squared_cosines = [Fraction(int(gram[i,j])**2, int(gram[i,i]*gram[j,j]))
                                for i,j in combinations(range(3),2)]
             diameters[suffix] = min(squared_cosines)
+            child_matrices[suffix] = matrix
             minors = []
             for pivot in range(3):
                 i,j = sorted({0,1,2}-{pivot})
@@ -2714,7 +2716,231 @@ def verify_inherited_apertures(children):
     assert {w for w,v in diameters.items() if v == tightest} == set(permutations(range(3)))
     assert [sum(x>0 for x in pivot_types), pivot_types.count(0), sum(x<0 for x in pivot_types)] == [25,15,24]
 
+    verify_fixed_pivot_readouts(child_matrices, children)
     print("Inherited apertures",widest,tightest,"64 exact rational common-angle pairs")
+
+
+def verify_fixed_pivot_readouts(cells, children):
+    """Test exact shared readout and enclose a forbidden target in all 64 closed cells."""
+    target = Fraction(7, 256)
+    gain = 2 * arb(2).log() / (arb(263) / 256).log()
+    planes = {
+        (1, 1, 1): ((1, 0, 0), (0, 0, 1)),
+        (0, 1, 1): ((0, 0, 1), (1, -1, 0)),
+        (0, 1, 2): ((2, -3, 0), (3, 2, -13)),
+    }
+
+    def dot(left, right):
+        return sum(x*y for x,y in zip(left, right))
+
+    signatures = []
+    for word, (u, v) in planes.items():
+        pivot = tuple(int(cells[word][i, 1]) for i in range(3))
+        assert dot(pivot, u) == dot(pivot, v) == dot(u, v) == 0
+        a, b = dot(u, u), dot(v, v)
+        residues = {(a*x*x + b*y*y) % 128 for x in range(128) for y in range(128)
+                    if (x | y) & 1}
+        classes = set()
+        for residue in residues:
+            power = residue & -residue
+            assert power and 8*power <= 128
+            classes.add(((power.bit_length()-1) % 2, (residue // power) % 8))
+        signatures.append(classes)
+    assert signatures[0] & signatures[1] == {(0, 1), (1, 1)}
+    assert signatures[2] == {(0, 3), (0, 5), (1, 3), (1, 5)}
+    print("Fixed-pivot dyadic square classes for 111, 011, 012:", [sorted(s) for s in signatures])
+
+    farthest = {}
+    brackets = {bits: [] for bits in (12, 18, 24)}
+    for word, matrix in cells.items():
+        gram = matrix.transpose() * matrix
+        norm = int(gram[1, 1])
+        edges = []
+        for j in (0, 2):
+            mixed = int(gram[1, j])
+            discriminant = norm * int(gram[j,j]) - mixed**2
+            edges.append((Fraction(discriminant, mixed**2), discriminant, mixed))
+        farthest[word], discriminant, mixed = max(edges)
+        assert farthest[word] > target
+        for bits, pairs in brackets.items():
+            denominator = 2**bits
+
+            def squared_tangent(m):
+                return Fraction(discriminant * m**2, (norm*denominator + mixed*m)**2)
+
+            lo, hi = 0, 1
+            while squared_tangent(hi) < target:
+                hi *= 2
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                if squared_tangent(mid) < target:
+                    lo = mid
+                else:
+                    hi = mid
+            lower, upper = squared_tangent(lo), squared_tangent(hi)
+            assert lower < target < upper
+            pairs.append((lower, upper))
+    assert min(farthest.values()) == Fraction(1, 27)
+    assert {w for w in cells if farthest[w] == Fraction(1, 27)} == {(0,1,2), (2,1,0)}
+    print("Fixed-pivot minimum farthest-vertex squared tangent:", min(farthest.values()))
+    print("Calibrated gain at 7/256:", gain.str(14))
+    verify_native_prime_brackets(cells, children, gain, target)
+    error_bounds = {12: "0.000471", 18: "0.00000622", 24: "0.00000008411"}
+    for bits, pairs in brackets.items():
+        assert len(pairs) == 64
+        # The logarithm is increasing. These two endpoints bound all 64 brackets.
+        ends = (min(low for low, high in pairs), max(high for low, high in pairs))
+        ratios = [(1 + r) / (1 + target) for r in ends]
+        errors = [abs((arb(q.numerator) / q.denominator).log()) * gain/2 for q in ratios]
+        max_error = errors[0].max(errors[1])
+        assert max_error < arb(error_bounds[bits])
+        print("Dyadic edge parameter:", bits, "fractional bits; maximum endpoint error:",
+              max_error.str(14))
+
+
+def verify_native_prime_brackets(cells, children, gain, target):
+    """Bound log(2) using actual corner descendants and the inherited memory pivot."""
+    tolerances = [arb("1e-3"), arb("1e-5"), arb("1e-7")]
+    depths = [{} for _ in tolerances]
+    derivatives = {}
+    tapes = []
+
+    def delay_error(r):
+        ratio = (1 + r) / (1 + target)
+        return abs((arb(ratio.numerator) / ratio.denominator).log()) * gain/2
+
+    for word, matrix in cells.items():
+        pivot = 1
+        gram = matrix.transpose() * matrix
+        norm = int(gram[pivot, pivot])
+        eligible = []
+        tape_candidates = []
+        for other in (0, 2):
+            mixed = int(gram[pivot, other])
+            discriminant = norm * int(gram[other, other]) - mixed**2
+            edge_max = Fraction(discriminant, mixed**2)
+            if edge_max <= target:
+                continue
+            # Uniform derivative upper bound in u=p/(p+q) on this edge, divided by g.
+            eligible.append(Fraction(discriminant*norm, min(norm, mixed)**3))
+
+            def squared_tangent(p, q):
+                return Fraction(discriminant*p*p, (norm*q + mixed*p)**2)
+
+            low, high = (0, 1), (1, 0)
+            errors = [delay_error(squared_tangent(*pair)) for pair in (low, high)]
+            descendant = matrix
+            address = []
+            depth = 0
+            for index, tol in enumerate(tolerances):
+                while not all(err < tol for err in errors):
+                    assert any(err > tol for err in errors)
+                    p, q = low[0]+high[0], low[1]+high[1]
+                    r = squared_tangent(p, q)
+                    assert r != target
+                    if r < target:
+                        low = p, q
+                        errors[0] = delay_error(r)
+                        descendant = descendant * children[other]
+                        address.append(other)
+                    else:
+                        high = p, q
+                        errors[1] = delay_error(r)
+                        descendant = descendant * children[pivot]
+                        address.append(pivot)
+                    depth += 1
+                    assert high[0]*low[1] - high[1]*low[0] == 1
+                    assert depth <= 10000
+                for j, (p, q) in zip((pivot, other), (low, high)):
+                    assert all(descendant[i,j] == q*matrix[i,pivot] + p*matrix[i,other]
+                               for i in range(3))
+                if word not in depths[index] or depths[index][word] > depth:
+                    depths[index][word] = depth
+            # Continue within the same bracket to a common three-level frame boundary.
+            if depth <= 66:
+                while len(address) < 66:
+                    p, q = low[0]+high[0], low[1]+high[1]
+                    if squared_tangent(p, q) < target:
+                        low, digit = (p, q), other
+                    else:
+                        high, digit = (p, q), pivot
+                    address.append(digit)
+                    descendant = descendant * children[digit]
+                for j, (p, q) in zip((pivot, other), (low, high)):
+                    assert all(descendant[i,j] == q*matrix[i,pivot] + p*matrix[i,other]
+                               for i in range(3))
+                assert squared_tangent(*low) < target < squared_tangent(*high)
+                assert all(delay_error(squared_tangent(*pair)) < tolerances[-1] for pair in (low,high))
+                tape_candidates.append((depth, tuple(address)))
+        tapes.append(word + min(tape_candidates)[1])
+        derivatives[word] = min(eligible)
+    verify_native_address_tapes(tapes)
+    worst_derivative = max(derivatives.values())
+    assert worst_derivative == 1
+    print("Native edge slope bound divided by gain:", worst_derivative)
+    for tol, result, expected in zip(tolerances, depths, [(8,34), (14,61), (20,65)]):
+        assert len(result) == 64
+        limits = (min(result.values()), max(result.values()))
+        assert limits == expected
+        words = ["".join(map(str,w)) for w,v in sorted(result.items()) if v == limits[1]]
+        print("Native prime edge bracket tolerance", tol.str(3), "additional depths", *limits,
+              "three-level frames", (limits[1]+2)//3, "worst cells", *words)
+
+
+def verify_native_address_tapes(tapes):
+    """Execute the 13 signed quaternion instructions specified in Quantum Geometry §30.10."""
+    def multiply(q, r):
+        a,b,c,d = q
+        e,f,g,h = r
+        return (a*e-b*f-c*g-d*h, a*f+b*e+c*h-d*g,
+                a*g-b*h+c*e+d*f, a*h+b*g-c*f+d*e)
+
+    def conj(q):
+        return (q[0], -q[1], -q[2], -q[3])
+
+    def scale(k, q):
+        return tuple(k*x for x in q)
+
+    letters = [(1,2,0,0),(1,0,2,0)]
+    blocks = [multiply(x,y) for x,y in product(letters, repeat=2)]
+    stages = [3,7,11,13]
+    instructions = [(scale(stages[i+1],conj(u)), 25*stages[i])
+                    for i in range(3) for u in blocks]
+    instructions.append(((3,0,0,0),13))
+
+    def prepare(digits):
+        q=(3,0,0,0)
+        for d in reversed(digits):
+            q=multiply(q,blocks[d])
+        return q
+
+    def execute(q):
+        trace = []
+        while True:
+            gates = []
+            for index,(num,den) in enumerate(instructions,1):
+                prod=multiply(q,num)
+                if all(x%den == 0 for x in prod):
+                    gates.append((index,tuple(x//den for x in prod)))
+            if not gates:
+                assert q == (3,0,0,0)
+                return trace
+            assert len(gates)==1
+            j,q=gates[0]
+            trace.append(j)
+            assert len(trace)<=92
+
+    assert prepare((0,1,2)) == (-321,-72,108,144)
+    assert execute(prepare((0,1,2))) == [1,6,11,13]
+    max_bits = 0
+    for digits in tapes:
+        initial = prepare(digits)
+        trace = execute(initial)
+        assert len(digits) == 69 and len(trace) == 92 and trace[3::4] == [13]*23
+        assert tuple((j-1) % 4 for j in trace if j != 13) == digits
+        max_bits = max(max_bits, max(abs(x).bit_length() for x in initial))
+    assert len(tapes) == 64 and max_bits == 162
+    print("Native address tapes: 64 initial cells, 23 frames, 92 unique transitions, maximum initial component bits", max_bits)
 
 
 def verify_aperture_gains(gamma, threshold):

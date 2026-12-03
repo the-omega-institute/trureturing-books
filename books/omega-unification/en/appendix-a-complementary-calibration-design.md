@@ -10,7 +10,21 @@ Use $c=(1,-2,1)$ and sort the two $c^{\mathsf T}Kc$ contrasts of the measured bl
 
 Set $s=T_1$, $a=T_2-1/100$, $b=T_7+1/100$, and $V=24875/7424$. The pair of poles at squared height $t$ contributes, per unit mass and gain, $\delta^4 k(r,t)$ to leading order at a different site of squared height $r$, where $k(r,t)=2[(\sqrt r-\sqrt t)^{-6}+(\sqrt r+\sqrt t)^{-6}]$. Write $(A,B,C,D)=(k(1,a),k(1,b),k(s,a),k(s,b))$ and $q=VD-3B$. For preparations $P$ (one turn) and $Q$ (two turns), constrain $(g_0^Q/g_0^P)(g_1^P/g_1^Q)$ to $[\kappa^{-1},\kappa]$ with $\kappa=9-[216(3VC-A-q/6)+24]\delta^4$.
 
-At this setting the least per-entry error for agreement, divided by $G\delta^4$, tends to $(1/9+q/6)/[32(1+V/3)]$, about $0.002510665$ at the enclosure centers. The leading optimal low-site totals are $\delta^2$ for $P$ and $3\delta^2$ for $Q$. At this ratio the two gains at site $0$ and the gain for $Q$ at site $1$ can all tend to $G$, with the remaining gain tending to $9G$. The first site is centered to leading order and the second uses $|h_1|/\delta\to1/2$. This threshold uses deterministic entry errors and the signed preparation rule. [Asymptotic bound and independent entrywise calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7378957517)
+Under this gain constraint and deterministic error model, the least per-entry error for the sorted reports to agree, divided by $G\delta^4$, tends to $(1/9+q/6)/[32(1+V/3)]$, about $0.002510665$ at the enclosure centers. The leading low-site totals of the optimal fit are $\delta^2$ and $3\delta^2$. Both gains at site $0$ and the gain for $Q$ at site $1$ can tend to $G$, with the remaining gain tending to $9G$. Site $0$ is centered to leading order and site $1$ uses $|h_1|/\delta\to1/2$. [Asymptotic bound and independent entrywise calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7378957517)
+
+**Two mixed kernel entries and a diagonal mean (`MODEL / CERT`).** In an ultrastatic product metric, traverse the geodesic legs of the two equal-length routes with common endpoints at the same constant subluminal speed, with synchronized departures, instantaneous right turns, and zero dwell. Parallel transport the same unit pointer along both routes. In the terminal bisector frame, both pointers have squared shares $48400/48841$ and $441/48841$. The instrument fixes an oriented transverse axis and uses the components $-21/221$ and $21/221$ to trigger the one-turn preparation $P$ and the two-turn preparation $Q$, respectively. [Rational waist routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+Classical RH puts the nontrivial zeta zeros on the critical line. With enclosures of half-width $\delta=10^{-6}$, take common $\gamma_0,\gamma_1,\gamma_2,\gamma_7$, and put $p_j=\gamma_j/\gamma_0$. At $(p_0,p_1,p_2)$ give $P$ masses $(L(1-z),Lz,1-L)$. At $(p_0,p_1,p_7)$ give $Q$ masses $(Lz,L(1-z),1-L)$. The instrument assigns each mass and splits it equally between $\pm p_j$. Each route independently chooses $L\in[662\delta^2,1]$ and $z\in[0,1/4]$. [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Enclosures for the positive zero ordinates](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+Each route independently takes $t\in[2.17530,2.17532]$ and $\eta\in[-\delta,\delta]$. Set $x_m=1+(u+t+\eta-m)\delta$ and $y_m=p_1+(v+t+\eta-m)\delta$, with $(u,v)=(-1/2,3/8)$ for $P$ and $(1/2,-1/4)$ for $Q$. Using the kernel above, read $A_{\rm mix}=K(x_3,y_3)$ and $B_{\rm mix}=K(x_h,y_h)$ at $h=53/29+13\delta/2$, and take $U$ to be the mean of $K(x_2,x_2)$ and $K(y_2,y_2)$. The four entries share a gain $g\ge g_{\min}>0$ and an additive offset. Report the ratio of differences.
+
+$$
+O=\frac{2(U-A_{\rm mix})}{10^5(A_{\rm mix}-B_{\rm mix})}
+$$
+
+This ratio cancels both calibration parameters, and swapping the diagonal entries leaves the report unchanged.
+
+At the enclosure centers, take $t=2.17530$, $\eta=0$, $L=662\delta^2$, and $z=1/4$. The clean reports are approximately $7.388000629$ and $89.972139858$. The measured denominator stays positive throughout the parameter box. With absolute error at most $0.0015429\,g_{\min}$ on each entry after gain, the measured ratio is below $55.4815$ for $P$ and above it for $Q$. Keep the mixed entries at their original depths and move the diagonal mean to depth $5$. At the centers, fixing $z_P=1/1000$ gives an exact match of the clean reports at a $z_Q$ of approximately $0.244941098$. [Error bound and rational comparison of the two depths](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7387700652)
 
 ## How do three native right-corner phases determine one Hopf axis? {#calibration-three-scale-corner-axis}
 
@@ -582,7 +596,7 @@ A different instrument assigns a time $w_g$ to each address independently of the
 
 **If each of the sixty-four addresses supplies a register-independent unit phase, does equality along common-endpoint routes of equal depth force a common phase on every address?** `MODEL` On the signed Hurwitz group $G$ use the same $z_{lr}$ at all inputs $x$ for the address taking $x$ to $l x r^{-1}$. Compare phases with a calibrated reference. Apply the [two-step transport criterion](#mirror-arc-native-unitary-flat-transport) in one dimension after comparing parallel gate addresses. It gives $z_{lr}=C f(l x r^{-1})/f(x)$ for a unit constant $C$ and a circle-valued function normalized by $f(1)=1$.
 
-`ARGUED` Fix the right trigram and compose the permutation for one left trigram with the inverse for another. This produces pure left multiplication by $l_1 l_2^{-1}$. Since every address has a register-independent multiplier, the ratio of the two $f$ readings under each such left translation is independent of $x$. Trigram quotients cover every group element except $-1$, and hence generate $G$. Thus $f(hx)=f(h)f(x)$ for all $h,x$, so $f$ is a character $\chi$. Conversely every character gives equal phase at fixed depth and endpoints, with
+`ARGUED` Fix the right trigram and compose the permutation for one left trigram with the inverse for another. This produces pure left multiplication by $l_1 l_2^{-1}$. Since every address has a register-independent multiplier, the ratio of the two $f$ readings under each such left translation is independent of $x$. Trigram quotients cover every group element except $-1$, and hence generate $G$. Thus $f(hx)=f(h)f(x)$ for all $h,x$, so $f$ is a character $\chi$. Conversely, every character gives the same phase to routes with the same start, end and depth, with
 
 $$
 z_{lr}=C\,\chi(lr^{-1}).
@@ -602,7 +616,7 @@ $$
 
 An upper bound $b<19/240$ for this average therefore implies $|D|\le\sqrt{240b/19}/(G\gamma_1)$ without a prior bound on the delay.
 
-Run $n$ independent trials on each of the [528 two-step comparisons](#mirror-arc-minimum-native-clock-comparison-bank). If at least one true port probability exceeds $b$, the probability that every port stays dark is at most $(1-b)^n$, already bounded by the $n$ observations on that one comparison. The prespecified all-dark certification rule thus controls the probability of a false certificate. When it passes, use the displayed delay bound as the per-comparison tolerance $\epsilon$. It gives the global bound $4m\epsilon$ for any two $m$-step paths with common endpoints.
+Run $n$ independent trials on each of the [528 two-step comparisons](#mirror-arc-minimum-native-clock-comparison-bank). If at least one true port probability exceeds $b$, the probability that every port stays dark is at most $(1-b)^n$, already bounded by the $n$ observations on that one comparison. The prespecified all-dark certification rule thus controls the probability of a false certificate. When it passes, use the displayed delay bound as the per-comparison tolerance $\epsilon$. If all addresses realizing a directed edge share one duration, the per-comparison tolerance $\epsilon$ gives a bound of $4m\epsilon$ for two $m$-step routes with common endpoints.
 
 <a id="mirror-arc-native-character-optimal-erased-endpoint"></a>
 
@@ -787,3 +801,40 @@ The exact denominator obstruction persists at every finite depth. For example, s
 `ARGUED` Any four of the seven windows span $\mathbb R^4$. If the selection includes $k$ diagonal windows, a vector orthogonal to its $4-k$ coordinate windows has at most $k$ nonzero entries. Use its four entries as the coefficients of a polynomial of degree at most three. Orthogonality to the selected diagonal windows gives $k$ distinct positive roots. For $k>0$, a nonzero polynomial with at most $k$ terms has at most $k-1$ sign changes. Descartes' rule of signs therefore excludes $k$ distinct positive roots. For $k=0$ the coordinate windows already span. If two unit representatives give identical readings, each window is orthogonal to their difference or their sum. At least four windows annihilate the same vector, so the representatives agree up to their overall sign.
 
 Any two additional fixed windows still miss a pair of rays. Partition the six windows into two triples and take nonzero vectors $u,v$ orthogonal to the respective triples. Every coordinate window belongs to one triple, so $u$ and $v$ have disjoint coordinate supports. Thus $u+v$ and $u-v$ have equal norms and define distinct rays, yet all six windows give equal readings. This bound applies to fixed squared projections that retain the four axes. The three extra windows distinguish all endpoint rays. Distinguishing histories ending on the same ray requires additional path-sensitive information. For example, the [half-budget window](#mirror-arc-identical-endpoint-midpoint-window) distinguishes routes that give different readings there. Every terminal projection satisfies $I_v(q)=I_v(-q)$. A sign-sensitive endpoint comparison can use coherent interference with a calibrated reference arm. A known initial spinor and a continuously tracked projective path also determine the final sign by uniqueness of the path lift. [Balan, Casazza and Edidin, Proposition 2.5 and Corollary 2.6](https://math.umd.edu/~rvbalan/PAPERS/MyPapers/AbsValFrame_ACHAarticle.pdf#page=7)
+
+## Timed samples and hidden control on reflected four-step routes
+
+<a id="mirror-arc-reflected-block-sampling"></a>
+
+**If both the midpoint and the endpoint agree, which samples recover the order of a four-step route?** `MODEL` Use the [meridian four-step experiment](#mirror-arc-identical-endpoint-midpoint-window) with $A(z)=(1+2i)z/\sqrt5$, $J(z)=i\bar z$ and $I(z)=(\operatorname{Re}z)^2/|z|^2$. Start at $1$. Each block consists of four equally budgeted instructions. Allow two chronological blocks $P=(J,J,A,A^{-1})$ and $Q=(A,A^{-1},J,J)$. Sample after each instruction and also record the starting value.
+
+`ARGUED` Both blocks have signed state $1$ at the start, midpoint and end. The five successive intensities are
+
+$$
+P:(1,0,1,1/5,1),\qquad Q:(1,1/5,1,0,1).
+$$
+
+The records are time reflections of each other. Every weighted sum symmetric about the midpoint agrees. A single quarter-step reading has gap $1/5$ and distinguishes the block at absolute error strictly below $1/10$.
+
+Concatenate $n$ independent blocks. Each starts and ends in the same state. All $2^n$ histories share the recorded boundary and midpoint states in every block, the total number of gates, and the inventory of each gate. Consider an observer limited to individual samples of $I$ at the listed times. To identify the entire history in the worst case, at least one odd step in each block must be sampled. If a block is missed, switching its choice leaves every acquired reading unchanged. This also holds when each new sampling time is chosen from the preceding readings. One quarter-step sample per block attains the lower bound of $n$ samples. This bound concerns the specified point-sampling protocol with the budget calibrated by gate count.
+
+<a id="mirror-arc-native-hexagram-reflected-orders"></a>
+
+**Can the sixty-four native gates of §38.18 realize a time reflection with identical midpoint and endpoint on integer registers?** `MODEL` Write $G_{l,r}(q)=lq\bar r$. Take the native trigram rotors $a=(1+i+j+k)/2,\ b=(1-i+j+k)/2,\ c=(1-i-j+k)/2$ and put $U=G_{a,b},\ V=G_{a,c}$. The inverse is $G_{\bar l,\bar r}$, another gate in the same table. Supply the gate order, assign each gate equal comparison budget, and check every step for integrality. Generating the order autonomously from a single fixed priority list would require a controller. [§38.18 bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) · [Lab gate table](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js)
+
+`ARGUED` From the positive scalar register $q=2$, the outgoing states are $U(2)=(1,1,1,-1)$ and $V(2)=(0,0,2,0)$. Each inverse gate returns its outgoing state to $2$. The two chronological schedules $V,V^{-1},U,U^{-1}$ and $U,U^{-1},V,V^{-1}$ therefore have identical signed integer state $2$ at the midpoint and end. Reading $I(q)=(\Re q)^2/\|q\|^2$ at one quarter and three quarters of the budget gives $(0,1/4)$ and $(1/4,0)$ respectively. On seed $1$, gate $U$ gives half-integer coordinates. Thus $2$ is the least positive integer scalar seed allowing both complete schedules.
+
+This seed also admits every one of the sixty-four possible first gates. Each coordinate of $2l\bar r$ is half a sum of four signed units and hence integral. If the three trigram signs differ in $k$ places, then $\Re(l\bar r)=1-k/2$. For each left trigram there are $\binom 3k$ right trigrams at that distance. Over the entire table the intensities $0,1/4,1$ occur $24,32,8$ times respectively, an exhaustive count with the same initial register and the same observation window.
+
+<a id="mirror-arc-native-prime-tag-controller"></a>
+
+**How can one deterministic integer machine display the same rotor at the midpoint and still follow two different gate orders?** `MODEL` Use $G_{l,r}(q)=lq\bar r$ with $a=(1+i+j+k)/2,\ b=(1-i+j+k)/2,\ c=(1-i-j+k)/2$, and write $U=G_{a,b}, V=G_{a,c}$. From payload $q=2$ the outgoing states are $U(2)=(1,1,1,-1)$ and $V(2)=(0,0,2,0)$. Add a prime control tag $p$ and encode the single integer quaternion $\Psi=pq$. An instruction with tag transition $p\to r$ and payload gate $G$ proposes $(r/p)G(\Psi)$ and fires when all four output coordinates are integral. Place the eight instructions of both rows in one fixed priority list.
+
+| Initial and subsequent tags | Payload gates in chronological order |
+| --- | --- |
+| $3\to5\to7\to11\to29$ | $V,V^{-1},U,U^{-1}$ |
+| $13\to17\to19\to23\to29$ | $U,U^{-1},V,V^{-1}$ |
+
+`ARGUED` Every reachable payload has squared norm $4$, and each designated gate or inverse yields an integer payload. For any wrong instruction let $s$ be its denominator tag. The current tag and $s$ are distinct odd primes, so $\Psi$ is nonzero modulo $s$. The bilateral matrix $G$ has common denominator four and is invertible modulo $s$ because its inverse also has a power-of-two denominator. The wrong instruction's numerator tag is coprime to $s$. Hence at least one coordinate fails divisibility by $s$. Each nonterminal stage has exactly one enabled instruction, and tag $29$ enables none.
+
+Both inputs display payload $2$ at the midpoint. Their full registers there are $14$ and $38$, respectively. Both halt at $58$. If the complete midpoint states agreed, deterministic updates would give identical later payloads, yet the third-step readings differ for the two orders. At that stage the controller therefore needs at least two distinguishable states, or one binary choice. The table uses exactly two tags at that stage. The comparison budget assigns one unit per successful instruction. Prime ratios implement control and the payload uses the native bilateral gates.

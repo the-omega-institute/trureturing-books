@@ -260,6 +260,7 @@
   - [39.7 The Spectral Identity of AXIOM-Ω — Ternion Spherical Rational Fourier Transform (ℱ_Ω): Peter–Weyl Half-Integer Spin Shells, Integer-Coefficient Chebyshev–Wigner Polynomial Kernels, the 0 · 1/2 · 1 Harmonic Base, and Heap Convolution Diagonalization](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)
   - [39.8 OmegaMath Zero-Axiom De-Approximation Recompilation and Self-Referential Monograph Atlas Closure: Six-Pillar Rational Reduction, d⁸ Quadrupole Slicing, Hecke–Ramanujan Positivity, and Twelve-Node Fixed-Point Closure](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)
   - [39.9 Positivity as Outward Circular-Arc Convexity, Base-64 Klein Throat Flip Renormalization, and the Seven-Ring Monograph Synthesis](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)
+  - [39.10 Geometric Grand Unification of General Relativity and Quantum Mechanics on the Quantum Prototile Q_Ω: 64 = 56 + 8 Dual Projection, the Purity–Curvature Master Identity, and the Singularity-Free Klein Horizon](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)
 
 # Coda and Appendices
 
