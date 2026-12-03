@@ -447,7 +447,7 @@ $$
 \lim_{h\downarrow0}nh^2\,\operatorname{Var}(\widehat u_{\rm independent})
 =\frac{2P(1-P)}{b^2R'(x)^2}.
 $$
-For shared records the difference of the two indicators is exactly the indicator of $(x,x+h]$, with variance $fh+O(h^2)$. The first-threshold indicator also enters with coefficient $1/b_1-1/b_2=O(h)$, contributing variance and covariance corrections of order $h^2$. For independent batches the two variances add. Each design uses $2n$ threshold comparisons, consuming $n$ or $2n$ independent clock values respectively. Reuse reduces this sampling cost. Separate calibration errors at the two thresholds still obey the deterministic error bound above.
+For shared records the difference of the two indicators is exactly the indicator of $(x,x+h]$, with variance $fh+O(h^2)$. The first-threshold indicator also enters with coefficient $1/b_1-1/b_2=O(h)$, contributing variance and covariance corrections of order $h^2$. For independent batches the two variances add. Each design uses $2n$ threshold comparisons, consuming $n$ or $2n$ independent clock values respectively. Reuse reduces this sampling cost. If the actual thresholds are $x_i+\Delta x_i$ and the inverse uses the nominal $x_i$, their calibration offsets contribute a probability error of $\max_i|P(x_i+\Delta x_i)-P(x_i)|$. Use at least this value for $e$ in the deterministic bound above.
 
 ## Clock fields, translated guides and reunion protocols {#clock-field-guides-and-reunions}
 

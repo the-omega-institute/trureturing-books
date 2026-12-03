@@ -95,6 +95,28 @@ $$
 $$
 这里的 54 是总体均值设置数。仿射解码可给出带符号表，保证的是到真表的误差。最大行列式给出选时定义，选时的计算成本和有限试验的样本数另需分析。[最大体积行选择](https://doi.org/10.1016/s0024-3795(96)00301-1) · [书面证明与误差复算](https://github.com/the-omega-institute/trureturing-books/issues/6059#issuecomment-7353116294)
 
+一组明确的预定设置能给出更小的误差界。从 $t_2,\ldots,t_{65}$ 中去掉编号 $6,16,26,28,31,32,41,48,64,65$ 的十个时刻。余下 54 个设置在给定边缘的仿射空间中有唯一拟合，最大逐格误差至多为 $600000\epsilon$。精确均值可以精确恢复联合表。拟合允许带符号的格值。
+
+用 $B$ 表示所选均值的观测矩阵，用 $M$ 表示总质量和九条非基准边缘约束的矩阵。先用三次多项式包住首素数响应的各项系数。整数核查给出两个缩放后的有理矩阵 $G$ 和 $H$，并在计入真实系数误差后得到 $\lVert G\rVert_\infty\le575000$ 和 $\lVert GB+HM-I\rVert_\infty\le1/100$。同边缘两张表的差 $x$ 满足 $Mx=0$，所以 $(1-1/100)\lVert x\rVert_\infty\le575000\lVert Bx\rVert_\infty$。允许的联合表改变量与读数向量各有 54 个自由度，单射性给出任意读数向量在该仿射空间内的唯一拟合。误差界适用于同一制备下扣除校准背景的总体均值。三段共用一个与整组三段钟率独立的零点纵标。估计均值所需的试验次数仍待分析。[同边缘稳定性](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder.stable_pair) · [仿射重建与误差界](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder.stable_reconstruction)
+
+<a id="jump-clock-three-leg-shared-delay-budget"></a>
+
+**时刻原点未知时需要多少读数？** `MODEL` 若时刻命令 $t$ 实际在 $t+\Delta$ 执行，三个边缘仍已知，但要与联合表一起辨认共同偏移 $\Delta$。在 $|\Delta|\le 10^{-10}$ 且联合表严格为正时，最少需要 55 次精确总体均值读数。对于任意半径为正的对称闭区间、其中任意一个起始偏移（包括端点）和任意严格正的起始表，任一使用至多 54 次精确读数的确定性自适应策略，都有任意近的不同对手。对手的偏移留在区间内，联合表具有相同的边缘，策略接收到相同的读数序列。
+
+下界固定原联合表和原偏移产生的命令序列。至多 54 条读数约束连同十条边缘约束，可补成一组 64 行的线性系统。系统奇异时保持偏移不变，沿核小幅移动表格。系统可逆时，在允许区间内稍微移动偏移，再解新系统。逆矩阵的连续性保证所得表仍严格为正。两种构造都逐步复现原读数，因而自适应策略发出同一串命令。
+
+上界适用于边缘相同、最高率格均为正的两张实数表，其余格可以为零，两个偏移都须满足 $|\Delta|\le 10^{-10}$。沿用前述 54 个明确时刻，把首个命令 $t_2$ 提前 $2\cdot10^{-10}$，再加上 $(t_1+t_2)/2$。这两个早期命令在整个偏移区间内都只读到最高率格。将双曲正弦拆成两个指数，就能解出 $p_* e^{s_*\Delta}$ 与 $p_* e^{-s_*\Delta}$。最高率格的质量 $p_*$ 为正，因此两式之比确定 $\Delta$。偏移相等后，54 行观测矩阵随时刻扰动的无穷范数变化至多为 $384\cdot10^{-10}$。乘以前节的固定边缘稳定性常数，得到 $0.02304<1$，所以相同读数的两个表必须相等。这里的辨认使用同一制备下扣除校准背景的精确总体均值，三段共用与整个钟率三元组独立的零点纵标。[至多 54 次读数的下界](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.adaptive_readings_with_delay_not_injective) · [55 个指定时刻的辨认定理](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.fixed_schedule_identifies) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/104ced6408e43bb25088d8a7e7a77d17202adc35/Blueprint/D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.md)
+
+**均值有误差时的稳定性。** 仍用同一组 55 个命令和同一偏移范围。设两张候选概率表具有给定的共同边缘，且每个命令下两者的模型均值相差至多 $\eta$。把最高率格质量不小于 $\mu>0$ 的一张表称为第一张表。两者的偏移差至多为 $80\eta/\mu$，最大的逐格差至多为 $620000(\eta+160\eta/\mu)$。若两个候选对同一组记录均值的逐项拟合误差都至多为 $\epsilon$，可以取 $\eta=2\epsilon$。将两个早期均值差分别乘以第二个偏移在另一命令下的双曲正弦因子，再相减，第二个候选的最高率格质量随之消去。留下的乘积包含第一个候选的最高率格质量，以及偏移差乘最高钟率所取的双曲正弦。先控制偏移差，再对齐第二个偏移，用固定边缘的逆估计控制其余读数所对应的表差。 [联合误差界](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.fixed_schedule_stability)
+
+这一方案的偏移误差界必须依赖 $\mu$。把两个偏移固定在零和 $10^{-10}$。对每个 $0<\mu\le1/64$，都有两张严格正的概率表，三个边缘均匀且相同，最高率格的质量在两表中都等于 $\mu$。55 个模型均值差均至多为固定偏移差的 $128\mu$ 倍。最高率格质量为零时，两个早期均值均为零，其余条件可通过保持边缘的扰动来匹配。把两表分别与同一均匀表混合，最高率格质量升至 $\mu$，读数之差只来自共同的均匀分量。 [小质量反例](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.small_top_mass_delay_ambiguity) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/Blueprint/D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.md)
+
+**最高率格为空时的稳定恢复。** 把 64 个钟率 $s_i$ 从大到小排列，记 $t_i=\log 2/s_i$ 和 $b=10^{-10}$。在每个率的跃迁之后安排两个命令 $t_i+2b$ 和 $t_i+3b$。当 $|\Delta|\le b$，两个实际时刻都在 $t_i+b$ 与 $t_i+4b$ 之间。各率可写成分母为 19456、分子互异的分数，且钟率至多为一，所以相邻跃迁至少相隔 $\log 2/19456>4b$。这两个命令恰好激活截至第 $i$ 个率的各格。最低钟率大于 $0.74$，因此最晚的实际时刻也小于 $1<\log 3$。
+
+记 $A_j^\pm=p_j e^{\pm s_j\Delta}$。拆开双曲正弦后，第 $i$ 个率处的两个读数是这些振幅的线性组合。扣除前面各率的振幅后，留下的两个方程的行列式与 $e^{s_i b}-e^{-s_i b}>0$ 成正比。这个固定分块三角矩阵的逆控制所有振幅误差。任一概率表中总有一格满足 $p_j\ge1/64$。在这一格，利用指数函数在允许偏移区间内斜率有正的下界，由正负两项振幅得到统一的偏移误差界。控制偏移后，由正指数振幅约束每格的质量误差。
+
+对这 128 个命令，存在只依赖钟率和 $b$ 的有限常数 $C$。若两张候选概率表的偏移绝对值都不超过 $b$，且两者在每个命令下的均值都相差至多 $\eta$，则 $|\Delta-\Delta'|$ 和 $\max_j|p_j-p'_j|$ 都不超过 $C\eta$。两表的边缘可以不同，任意格都可以为零。数学上的估计还允许两表含负数，只需第一张表的各项之和为一。这里仍读取同一制备中扣除校准背景的总体均值，三段共用的零点纵标与完整的钟率三元组独立。均匀稳定所需的最少命令数，以及估计均值所需的试验次数，仍待确定。 [联合稳定性](lean:D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability.three_clock_uniform_stability) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/5248a0acf8a75fe41db19b14917971dac22f1322/Blueprint/D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability.md)
+
 <a id="jump-native-clock-crossing-bound"></a>
 
 **单门和两步门的素数贡献几乎相等时，有多少路径还能在中途把快钟换成慢钟？** `MODEL` 沿用[大壮门的被动计时](#jump-native-two-gate-clock-coupling)，两腿的钟率均在 $[0,1]$，未知联合分布可任意。与整对钟率独立的零点在两腿共用，全谱宽度为一且未经归一化。两条边缘须等于单门钟群的分布。在 $L<t<\log3$ 读素数 $2$ 的校准贡献，$L=\log2$。令 $d$ 为单门减双门的素数项除以 $J=L/\sqrt2$，$q=L/t$。对每个钟率对 $(x,y)$，相应的差为
