@@ -991,6 +991,20 @@ The equation $p(u)+p(1-2u)=0$ reduces to $175u^2-110u+11=0$. Its smaller root gi
 
 Thus $e_*$ is the exact fourth-moment separation at the hardest orientation. Under coordinatewise absolute measurement error at most $\eta$ in each window, the sets of possible readings of the two models are disjoint for all axis orientations precisely when $2\eta<e_*$. At equality their coordinatewise midpoint for the hardest orientation is compatible with both models.
 
+<a id="mirror-arc-quarter-turn-detector-resolution"></a>
+
+**When the one- and two-arc means nearly agree, how much directional structure can the observer's slice retain?** `MODEL` The [all-start equatorial experiment](#mirror-arc-all-starts-even-readout) gives two means at each starting point $p\in S^3$. Let $g$ be the even part of the common endpoint readout minus its spherical mean, and let $Dg=(P-P^2)g$ be the difference of the two means. Errors below are root mean squares over all starts with normalized spherical measure. For the degree-$d$ spherical harmonic component $g_d$, write $\|g\|_{H^{-1}}^2=\sum_{d\ge2}\|g_d\|_2^2/(d+1)^2$. This is the standard norm defined by $1-\Delta$ on the unit three-sphere.
+
+`ARGUED` The mean discrepancy measures one negative derivative, with optimal bounds
+
+$$
+\frac45\|g\|_{H^{-1}}\ \le\ \|Dg\|_2\ \le\ \frac43\|g\|_{H^{-1}}.
+$$
+
+Indeed, for $d=2r$ and $n=d+1$, one-step sampling has multiplier $\lambda=(-1)^r/n$, so the magnitude of the multiplier of $D$ is $(1-\lambda)/n$. On positive even degrees the minimum and maximum of $1-\lambda$ are $4/5$ and $4/3$, attained at degrees four and two respectively. Summing the squared norms of orthogonal components gives the bounds. With only $\|g\|_2=1$ prescribed, single even harmonics of increasing degree make $\|Dg\|_2$ tend to zero.
+
+For an instrument with a specified highest even degree, the [finite-band inverse bound](#mirror-arc-one-two-orthogonal-inverse-gain) gives the optimal factor for recovering the centered even readout from the mean discrepancy.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
