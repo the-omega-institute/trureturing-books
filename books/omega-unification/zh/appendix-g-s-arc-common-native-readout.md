@@ -470,7 +470,7 @@ $$
 \sum_{0<\gamma\le Y}D(\gamma)
 =-\frac{Y\log P}{4\pi}\left(P^{-1/2}-P^{-1}\right)+o_P(Y).
 $$
-用书中[冻结的经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，兰道显式公式在每个固定正频率 $k$ 给出 $\sum_{0<\gamma\le Y}\cos(k\theta)=-Y\log(P)/(2\pi P^{k/2})+o_{P,k}(Y)$，复指数和的虚部为 $o_{P,k}(Y)$。除以 $N(Y)\asymp Y\log Y$ 后，所有非零傅里叶模态的平均趋零。因此 $\theta$ 模 $2\pi$ 等分布，且前两种余弦在整周上正交。因 $2D=(1-\cos\theta)(1+2\cos\theta)$，差为正的整周比例为 $2/3$。平方积分与未归一的一次均值分别给出余下两式。
+用书中[冻结的经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，兰道显式公式对每个固定正整数 $k$ 给出 $\sum_{0<\gamma\le Y}\cos(k\theta)=-Y\log(P)/(2\pi P^{k/2})+o_{P,k}(Y)$，复指数和的虚部为 $o_{P,k}(Y)$。除以 $N(Y)\asymp Y\log Y$ 后，所有非零傅里叶模态的平均趋零。因此 $\theta$ 模 $2\pi$ 等分布，且前两种余弦在整周上正交。因 $2D=(1-\cos\theta)(1+2\cos\theta)$，差为正的整周比例为 $2/3$。平方积分与未归一的一次均值分别给出余下两式。
 
 对前十万个正纵坐标，把表内每个数按公布误差向两侧扩张 $3\cdot10^{-9}$，用 100 位区间算术检验 $\cos\theta>-1/2$ 并排除 $\theta/(2\pi)$ 为整数。$P=2$ 时严格正值有 $64391$ 个，$P=5$ 时有 $62899$ 个，两组均无待定的区间。该测量分辨的是增量时钟的放置规则，时空模型仍需指定实际时钟的耦合。[零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
