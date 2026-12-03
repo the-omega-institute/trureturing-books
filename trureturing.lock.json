@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a8466f5366a9955e26d34cf911d55e9c644ce3c8",
-  "pinned_at": "2026-12-02T22:32:24Z",
+  "commit": "a0438196a25284549862cd6600de7567d1a355ba",
+  "pinned_at": "2026-12-02T23:14:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1633,6 +1633,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth.confluent_fixed_tail": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanConfluentFirstDepth.confluent_fixed_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:e92221b2a63349bb150735a2ac2b05870f0eec0cb7ffca495c0cce0749f325e6",
+      "line": 199,
+      "signature": "theorem confluent_fixed_tail (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (hOdd : Odd ((insert a B).card + 1)) : let D (u t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_endpoint_inverse_norm",
@@ -1679,6 +1692,32 @@
       "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
       "line": 549,
       "signature": "theorem translated_scaled_inverse_limit (n : ℕ) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) {c : ℝ} (hc : c ∈ Ioc (0 : ℝ) (1 - u (Fin.last (n + 1)))) (hsingular : translationCoeff n u c = 0) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSingularDesign.singular_right_endpoint_exists": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSingularDesign",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSingularDesign.singular_right_endpoint_exists",
+      "kind": "theorem",
+      "statement_id": "sha256:5ad5602316fd9ec71caf6f0d3574dd73548dc1ae66dc763316bcbbc21fbfba66",
+      "line": 185,
+      "signature": "theorem singular_right_endpoint_exists (n : ℕ) (hn : Even (n + 1)) : ∃ (x : Fin (n + 2) → ℝ), StrictMono x ∧ 0 < x 0 ∧ x (Fin.last (n + 1)) = 1 ∧ translationCoeff n x 0 = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeTailThreshold.singular_first_depth_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5e4923dd1247f9b3cc9adfe3f884f74b72a58e0f6a7b70d348dabba7f743cfdf",
+      "line": 117,
+      "signature": "theorem singular_first_depth_iff {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) : let D (t : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1755,6 +1794,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.fixed_tail_slope": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.fixed_tail_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
+      "line": 452,
+      "signature": "theorem fixed_tail_slope (tail : Finset ℝ) (hn : Odd (tail.card + 1)) {t s : ℝ} (ht : 0 < t) (hts : t < s) (hs : s ≤ 1) (hrest : ∀ x ∈ tail, s < x ∧ x ≤ 1) : let D (u : ℝ)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.translated_sampling_classification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
