@@ -178,6 +178,54 @@ $$
 
 七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
 
+## 整数角间隙何时取到首个负模的上界？ {#ou-fiber-integer-gap-endpoint}
+
+§G.8 的首个严格负模定理给出 $k_{\min}\le\lfloor\pi/\Delta\rfloor$，其中所有相位都与零相位相距至少 $\Delta$。在整数端点 $\Delta=\pi/m$，取等要求全部相位落在一个以 $\pm\Delta$ 为最近顶点的正 $m$ 边形上，且各点等权。[G.8 配对高斯核与首个严格负模定理](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)
+
+`MODEL` 固定背景、外部给定的增益 $K=se^{i\phi}$ 及 $D>s>0$。
+沿用 G.8 的新增右旋子 $c=(3+4i)/5=e^{i\theta}$，把两端可选角扩为角圆 $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ 中的 $S=\mathbb Z\theta+(\pi/2)\mathbb Z$。前向角对 $(\alpha,\beta)$ 产生 $t=\phi+\beta-\alpha$。与交换分支等权合并，把前向律按 $t\mapsto-t$ 对称化为 $\mu$。
+记 $d(t)$ 为到零的圆周距离，$a_k=\int\cos(kt)\,d\mu(t)$，$k_{\min}=\min\{k\ge1:a_k<0\}$。这里的间隙只要求 $d(t)\ge\Delta$ 几乎处处。构造允许自由选择一个固定的前向联合律，并将它用于所有端点和检验。
+
+`ARGUED` 设 $m\ge2$。取 $b_j=\sin(j\Delta)$（$1\le j<m$，其余为零）、$B(z)=\sum_j b_jz^j$。用 G.8 的正弦递推，令
+
+$$
+H(t)=(\cos t-\cos\Delta)|B(e^{it})|^2
+    =\sum_{k=1}^{m-1}b_{m-1}b_{m-k}\cos(kt).
+$$
+
+各余弦系数严格为正，且在 $d(t)\ge\Delta$ 时 $H\le0$。若前 $m-1$ 模非负，则 $\int H\,d\mu=0$，这些模全为零，$\mu$ 集中在 $H$ 的零点。递推还给出
+
+$$
+(1-2\cos\Delta\,z+z^2)B(z)=\sin\Delta\,z(1+z^m).
+$$
+
+被消去的两根 $e^{\pm i\Delta}$ 来自距离边界，其余 $1+z^m$ 的根由 $B$ 给出。因此零点集正是 $E_m=\{\Delta+2\pi j/m:0\le j<m\}$。对称性使复傅里叶矩等于 $a_k$。将第 $0$ 至 $m-1$ 个矩乘以 $e^{-ik\Delta}$ 后作离散傅里叶反演，得到 $E_m$ 上唯一的等权律。此律的前 $m-1$ 模为零，$a_m=-1$。当 $m=1$，阈值 $\pi$ 只允许 $\pi$ 处的点质量，同样给出 $a_1=-1$。
+
+前向相位落在 $\phi+S$，故配对律集中在 $A_\phi=(\phi+S)\cup(-\phi+S)$。
+只要可自由选权重，就能实现集中在 $A_\phi$ 的任一对称律。对每个取反轨道，在 $\phi+S$ 选一个代表 $t$，将轨道总质量配给角对 $(0,t-\phi)$，再按交换规则对称化。
+因 G.8 的 $\theta/(2\pi)$ 无理，$S$ 的有限阶元素恰是四个四分之一转。在代数商群 $\mathbb T/S$ 中，步长 $2\pi/m$ 的阶是 $m/\gcd(m,4)$。$E_m$ 的像有这么多个类，必须装进 $\pm\phi$ 的至多两个类。像为一类时 $m=1,2,4$，代表分别为 $0,0,\pi/4$。像为两类时只有 $m=8$，代表为 $\pm\pi/8$。故整数端点的取等条件恰为
+
+| $m$ | 允许 $k_{\min}=m$ 的增益角 |
+| --- | --- |
+| $1,2$ | $\phi\in S$ |
+| $4$ | $\phi\in\pi/4+S$ |
+| $8$ | $\phi\in(\pi/8+S)\cup(-\pi/8+S)$ |
+| 其余 | 无 |
+
+对指定前向律，表中条件仅保证可选到取等律。取等仍要求其配对律在 $E_m$ 上等权。
+
+表中排除的端点若 $m\ge2$，最大可取的 $k_{\min}$ 恰是 $m-1$。唯一性已给出上界。令 $n=m-1$，取
+$r\in(\max\{\Delta,\pi/(2n)\},\pi/n)$。正 $n$ 边形的相位 $r+2\pi j/n$（$0\le j<n$）都满足 $d(t)\ge r>\Delta$ 和 $\cos(nt)=\cos(nr)<0$，前 $n-1$ 个余弦的等权平均为零。各顶点的余弦值互异，因为若两角互为相反角，就须有 $r\in(\pi/n)\mathbb Z$。
+矩阵 $(\cos(kt_j))_{0\le k,j<n}$ 可逆，因为第 $k$ 行是次数 $k$ 的切比雪夫多项式在这些互异余弦值上的求值。
+利用 $\phi+S$ 的稠密性，把顶点分别换成足够近的实际前向相位。间隙和第 $n$ 模的严格符号得以保留，而方程右端仍取 $(1,0,\ldots,0)$ 时，解出的权重连续地接近 $1/n$，因而全为正。对称化保持余弦矩，遂以 $n$ 个前向相位取到 $k_{\min}=n$。这也覆盖 $n=1$。若 $m=1$ 且 $\phi\notin S$，则无合格律。
+
+有限制备预算会改变答案。若两端各只准用 $j\theta+\ell\pi/2$ 且 $|j|\le N$，相对角的指数至多为 $2N$。取 $\Delta=\pi/2$ 和 $\phi=(2N+1)\theta$。全群允许 $k_{\min}=2$，而有限预算下两个边界相位 $\pm\pi/2$ 都不可用，否则 $\theta/(2\pi)$ 将为有理数。
+只取四分之一转已能把某个前向相位放在开负余弦半圆内，因此有限预算有合格律，且每个合格律均有 $a_1<0$。
+
+对 Q4 的反射正性问题，固定背景下高斯环系数是 $a_k$ 乘以严格正的因子，因此逐一检查界内的各模即可找到负的环检验，并按 G.8 转为端点球中的负体积检验。
+应用到实际零点纵标仍须核定增益、指定相位律及间隙。混合背景须用实际权重逐模积分。经典 RH 的冻结定理在这里给出实部 $1/2$。
+从抽象相位与权重到 64 地址上的制备和读出，还需给出相应的门字与取样实现。[Q4 的反射正性问题](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ## 五个一次作用概率确定三对射线的容差曲线 {#ou-five-threshold-joint-orthogonality}
 
 `MODEL` 在 4,096 个深度二原生双侧门字地址上固定任意联合分布。抽取门字 $F$，独立抽取一条 Haar 起始射线 $x$，连续两次使用同一门字。取单位代表，记 $S(t)$ 为 $|\langle x,Fx\rangle|\le t$ 的概率，记 $T(t)$ 为 $x,Fx,F^2x$ 的三对射线都通过该测试的概率。令 $a=1/2$、$b=\sqrt3/2$。例如，左右实部的绝对值分别为 $0$ 和 $1$ 的门字把每条射线送到正交射线，第二次作用后返回原射线。这类门字总能通过第一对测试，却在每个 $t<1$ 处都无法通过联合测试。[六类条件概率](https://github.com/the-omega-institute/trureturing-experiments/blob/6c716be6165625ae4f007795f82b346eb5596fc4/experiments/ch39-omega-research/replay/native-axis-order/haar-ray-angular-tolerance.md)

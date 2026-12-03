@@ -178,6 +178,54 @@ Fix the preparation scale. If any pair has $\gamma_i\le\delta$, its caps interse
 
 For the seven-zero catalogue on $[26,52]$ with gaps of at least $26/5$, the reciprocal scale of $(\gamma_8,\gamma_{10})$ remains optimal for $W_k$ throughout the positive-separation regime. Its critical angle is about $0.06930031633$. For the ten-zero catalogue on $[31,62]$ with gaps of at least $48/5$, two controlling half-angles coincide at $\lambda\approx103.9218409663$, with critical angle $\gamma_*\approx0.09998052519$. Their opposite slopes make the optimal scale shift to first order in $\gamma_*-\delta$. For fixed $W_k$, the first-order spacing coefficient is about $1.99539867001164$. Allowing one planar axis for the entire catalogue gives about $1.99539868190111$, with the limiting axis about $0.00010866374$ radians from $W_k$. The nominal coordinates use classical critical-line calibration. [Saturation expansion for the fixed axis](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [Saturation expansion for a selectable planar axis](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
 
+## When does an integer angular gap attain the first strictly negative mode bound? {#ou-fiber-integer-gap-endpoint}
+
+The first strictly negative mode theorem in §G.8 gives $k_{\min}\le\lfloor\pi/\Delta\rfloor$ when every phase is at least $\Delta$ from zero. At the integer endpoint $\Delta=\pi/m$, equality requires equal mass on the vertices of a regular $m$-gon whose nearest vertices are at $\pm\Delta$. [G.8 paired Gaussian and first strictly negative mode theorem](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)
+
+`MODEL` Fix the background, the externally prescribed gain $K=se^{i\phi}$, and $D>s>0$.
+Use the added right rotor $c=(3+4i)/5=e^{i\theta}$ from G.8 and enlarge the allowed angles at both endpoints to $S=\mathbb Z\theta+(\pi/2)\mathbb Z$ in $\mathbb T=\mathbb R/(2\pi\mathbb Z)$. A forward angle pair $(\alpha,\beta)$ gives $t=\phi+\beta-\alpha$. Equal weighting with the exchanged branch symmetrizes the forward law under $t\mapsto-t$, giving $\mu$.
+Write $d(t)$ for circular distance from zero, $a_k=\int\cos(kt)\,d\mu(t)$, and $k_{\min}=\min\{k\ge1:a_k<0\}$. The gap condition is $d(t)\ge\Delta$ almost surely. The constructions allow a free choice of one fixed forward joint law for all endpoints and tests.
+
+`ARGUED` Let $m\ge2$. Put $b_j=\sin(j\Delta)$ for $1\le j<m$ and zero elsewhere, and $B(z)=\sum_j b_jz^j$. The sine recurrence from G.8 gives
+
+$$
+H(t)=(\cos t-\cos\Delta)|B(e^{it})|^2
+    =\sum_{k=1}^{m-1}b_{m-1}b_{m-k}\cos(kt).
+$$
+
+Every cosine coefficient is strictly positive, and $H\le0$ where $d(t)\ge\Delta$. If the first $m-1$ modes are nonnegative, then $\int H\,d\mu=0$, those modes all vanish, and $\mu$ is concentrated on the zeros of $H$. The recurrence also gives
+
+$$
+(1-2\cos\Delta\,z+z^2)B(z)=\sin\Delta\,z(1+z^m).
+$$
+
+The two canceled roots $e^{\pm i\Delta}$ give the distance boundary, and the remaining roots of $1+z^m$ come from $B$. Thus the zero set is exactly $E_m=\{\Delta+2\pi j/m:0\le j<m\}$. Symmetry makes the complex Fourier moments equal to $a_k$. Multiplying moments $0$ through $m-1$ by $e^{-ik\Delta}$ and applying discrete Fourier inversion gives the unique uniform law on $E_m$. It has its first $m-1$ modes zero and $a_m=-1$. For $m=1$, the threshold $\pi$ allows only the point mass at $\pi$, which also gives $a_1=-1$.
+
+The forward phases lie in $\phi+S$, so the paired law is concentrated on $A_\phi=(\phi+S)\cup(-\phi+S)$.
+With free weights, every symmetric law concentrated there is possible. In each reversal orbit choose a representative $t$ in $\phi+S$, place the orbit's total mass on the pair $(0,t-\phi)$, and symmetrize.
+By the irrationality of $\theta/(2\pi)$ in G.8, the finite-order elements of $S$ are exactly the four quarter turns. In the algebraic quotient $\mathbb T/S$ the step $2\pi/m$ has order $m/\gcd(m,4)$. The image of $E_m$ has that many classes and must fit into the at most two classes of $\pm\phi$. An image of one class occurs at $m=1,2,4$, with representatives $0,0,\pi/4$, respectively. Two classes occur only at $m=8$, with representatives $\pm\pi/8$. The gain criterion for equality is therefore exact.
+
+| $m$ | Gain angles allowing $k_{\min}=m$ |
+| --- | --- |
+| $1,2$ | $\phi\in S$ |
+| $4$ | $\phi\in\pi/4+S$ |
+| $8$ | $\phi\in(\pi/8+S)\cup(-\pi/8+S)$ |
+| All others | None |
+
+For a prescribed forward law at an admitted gain, equality still requires its paired law to be uniform on $E_m$.
+
+At excluded endpoints with $m\ge2$, the largest attainable $k_{\min}$ is $m-1$. Uniqueness gives the upper bound. Put $n=m-1$ and choose
+$r\in(\max\{\Delta,\pi/(2n)\},\pi/n)$. The regular grid $t_j=r+2\pi j/n$ for $0\le j<n$ has $d(t_j)\ge r>\Delta$ and $\cos(nt_j)=\cos(nr)<0$. Its uniform average cancels the first $n-1$ cosines. The vertex cosines are distinct, since two opposite angles would require $r\in(\pi/n)\mathbb Z$.
+The matrix $(\cos(kt_j))_{0\le k,j<n}$ is invertible because row $k$ evaluates a degree-$k$ Chebyshev polynomial at those distinct cosines.
+Use density of $\phi+S$ to replace the vertices by nearby actual forward phases. The strict gap and mode sign persist. Solving the perturbed moment system with right-hand side $(1,0,\ldots,0)$ gives weights close to $1/n$, hence positive. Symmetrization preserves the cosine moments, so the $n$ forward phases attain $k_{\min}=n$. This also covers $n=1$. At $m=1$ with $\phi\notin S$, there is no eligible law.
+
+A finite preparation budget can change the cutoff. If each endpoint allows only $j\theta+\ell\pi/2$ with $|j|\le N$, the relative exponent has magnitude at most $2N$. Take $\Delta=\pi/2$ and $\phi=(2N+1)\theta$. The full group admits $k_{\min}=2$. Under the finite budget, either boundary angle $\pm\pi/2$ would force $\theta/(2\pi)$ to be rational.
+The quarter turns alone put some forward phase in the open semicircle of negative cosine, so eligible laws exist and all have $a_1<0$.
+
+For reflection positivity in Q4, at a fixed background the Gaussian ring coefficient is $a_k$ times a strictly positive factor. Checking the modes through the applicable cutoff gives a negative ring test and, by G.8, a negative volume test in an endpoint ball.
+Applying the cutoff at actual zero ordinates requires checking the gain, the prescribed phase law and its gap. For background mixtures the modes must be integrated with the actual weights. The frozen classical RH theorem supplies real part $1/2$.
+Implementing the abstract phases and weights on the 64 addresses still requires gate words for preparation and readout and a sampling rule. [Reflection positivity in Q4](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ## Five one-step probabilities determine a three-pair tolerance curve {#ou-five-threshold-joint-orthogonality}
 
 `MODEL` Draw a depth-two bilateral native word from any fixed joint distribution on its 4,096 addresses. Independently draw a Haar starting ray $x$ and use the same word $F$ twice. Let $S(t)$ be the probability that $|\langle x,Fx\rangle|\le t$. Let $T(t)$ be the probability that every pair among $x,Fx,F^2x$ passes that same test, using unit lifts. Write $a=1/2$ and $b=\sqrt3/2$. For example, words with absolute left and right scalar parts $0$ and $1$ send every ray to an orthogonal ray and return to the original ray on the second application. Thus they always pass the first test, and fail the joint test at every $t<1$. [Six conditional probability laws](https://github.com/the-omega-institute/trureturing-experiments/blob/6c716be6165625ae4f007795f82b346eb5596fc4/experiments/ch39-omega-research/replay/native-axis-order/haar-ray-angular-tolerance.md)
