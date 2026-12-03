@@ -158,14 +158,25 @@ function compactSearch(file) {
 `);
 }
 
+// Pages has no whole-book print view: the Release PDF is the printable edition.
+function removeWholeBookPrint(html) {
+  return html.replace(/<a\b[^>]*\bhref="[^"]*\bprint\.html"[^>]*>[\s\S]*?<\/a>/g,
+    (anchor) => /\bid="print-button"/.test(anchor) ? "" : anchor);
+}
+
 for (const book of manifest.books) {
   for (const edition of book.editions) {
     if (!edition.html) continue;
-    for (const file of files(path.join(site, edition.html))) {
+    const editionRoot = path.join(site, edition.html);
+    // Remove the duplicate whole-book document before rendering its formulas.
+    fs.rmSync(path.join(editionRoot, "print.html"), { force: true });
+    for (const file of files(editionRoot)) {
       if (/^searchindex-[\da-f]+\.js$/.test(path.basename(file))) compactSearch(file);
       if (!file.endsWith(".html")) continue;
       const html = fs.readFileSync(file, "utf8");
-      const updated = compactPage(html);
+      const withoutPrint = removeWholeBookPrint(html);
+      if (/\bid="print-button"/.test(withoutPrint)) throw new Error(`Unremoved print control in ${file}`);
+      const updated = compactPage(withoutPrint);
       if (updated !== html) replaceFile(file, updated);
     }
   }
