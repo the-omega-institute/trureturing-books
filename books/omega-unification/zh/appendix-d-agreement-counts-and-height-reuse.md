@@ -212,6 +212,25 @@ $$
 
 `CERT` 对六个时钟和两个等概率高度，做一、二、三次试验时的秩依次为 $32,187,203$。两次试验有一对概率律在每张阵列上都相同。固定一个把六个标签分为五组的分组 $U$，给每个比它粗的分组 $P$（含 $U$ 自身）赋有符号权 $4^{|P|}\mu(U,P)$，其中 $\mu$ 是分组格的莫比乌斯函数。每个可观测的 $Q$ 都给出零加权行和。若 $U$ 细分 $Q$，它是区间 $[U,Q]$ 上 $\mu(U,P)$ 之和，而 $|Q|\le4$ 保证 $Q\ne U$。其余情形区间为空。正负两侧的支撑分别有 27 和 25 个分组，权的绝对值各合计 3360。第三次试验使 $Q=U$ 成为可观测模式，两个支撑中只有 $P=U$ 能产生这个模式。若每次试验连分组也重新独立抽取，得到的只是单次边缘分布的独立重复。[Loning 的精确整数复算 `main()`](https://github.com/the-omega-institute/trureturing-experiments/blob/d95be1e5b6f913048679c7a537e34c5ceb48fd50/experiments/ch39-omega-research/replay/native-axis-order/repeated-height-partition-laws.py#L44-L67) · [推导与同分布实例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356094547)
 
+## 同一复乘积可以同均值而异分布 {#ou-waist-harmonic-product-law}
+
+`MODEL / ARGUED` 取实际边界上一转与二转的路线。沿用其静态乘积度规、速度和等待日程，使两路的端点、到达时刻与固有时相同。选深度使 $J=2\arctan(1/20000)$。这样的深度存在，因为 $\sin J=r^2/f(a)^2-1$ 随深度连续严格递增，且这个转角小于已有的 $\arcsin(1/10000)$。两路都从 $e_1$ 制备指针，将有向终点标架的第一轴装在两根输运指针的角平分线上。两路相对该轴的有符号角依次为 $\psi=-\theta,+\theta$，$\theta=J/2$。两项带标签的平方投影同为 $(400000000,1)/400000001$。[两钟与实际边界标架的标定](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)
+
+取两对实际零点纵标 $\pm\gamma_a,\pm\gamma_b$，其中 $0<\gamma_a<\gamma_b$，由 [@thm-ou-ch03-imported-rh] 知都位于临界线。完成 ζ 函数的梅林重构给出 $\xi(1-s)=\xi(s)$，在该线上配对 $\gamma$ 与 $-\gamma$。两路线共用谱权，每对的总质量依次为 $1/4,3/4$，正负平分。每次抽取谱对 $(\Gamma,\Gamma')$ 时，以概率 $1/3$ 保留 $\Gamma'=\Gamma$，其余独立重抽。置 $X=\sin(\pi\Gamma/\gamma_b)$、$X'=\sin(\pi\Gamma'/\gamma_b)$ 和 $W=XX'/\mathbb E X^2$。较高的一对纵标落在正弦零位，所以 $W=0,4,-4$ 的概率依次为 $7/8,5/48,1/48$。[完成 ζ 函数的梅林重构](lean:D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction)
+
+读头在第 $n$ 次谐波上给出 $A_n(W)=We^{in(\phi+\psi\operatorname{sgn}W)}$。对乘积 $V=A_1A'_1\overline{A_2}$，三个相位系数之和为零，故每组的公共原点 $\phi$ 逐组抵消。反转 $\psi$ 使 $V$ 共轭。令 $a=\mathbb E W=1/3$、$b=\mathbb E|W|=1/2$，记 $Z(q)=a\cos q+ib\sin q$、$Z_2(q)=4(b\cos q+ia\sin q)$。在 $+\theta$ 路线上，三份谱对全新独立时，均值为 $Z(\theta)^2\overline{Z(2\theta)}$。仅前两个因子复用同一谱对时，均值为 $Z_2(2\theta)\overline{Z(2\theta)}$。二者的虚部分别为
+
+$$
+\begin{aligned}
+F&=2b(b^2-a^2)\cos\theta\sin^3\theta,\
+P&=-4(b^2-a^2)\cos(2\theta)\sin(2\theta).
+\end{aligned}
+$$
+
+两项在小正角下分别以三阶正项和一阶负项起头。两路线逐组独立采用同一日程，以概率 $F/(F-P)=1/3199999993$ 选部分复用，其余三份独立。此时虚部均值为零，故两路复均值完全相同。在 $+\theta$ 路线的全新抽样中，符号组 $(+,-,-)$ 与 $(-,+,-)$ 都给出 $64e^{2i\theta}$，有正概率。在 $-\theta$ 路线上，各相位偏移的绝对值至多为 $4\theta<\pi/4$，故要得到这个原子需正振幅与相位乘数 $-2$。全新抽样中乘数为 $-2$ 时，前两符号相反、第三个为正，振幅为负。部分复用只给出 $0,\pm4$ 的相位乘数，故该原子的概率为零。三个因子全复用时，逐组读数为实数 $W^3$，两路完整分布相等。
+
+在任何固定日程中，若两路虚部总体均值为 $\pm I$，有界绝对误差 $E$ 下的两个闭报告区间恰在 $E<|I|$ 时分离。上述混合日程有 $I=0$，可改估独有原子的频率。单组也可能在任一路上报零，频率判别需要重复独立制备。[乘积推导与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324591873)
+
 ## 多少个正交比特可以恢复随机分组律？ {#ou-repeat-orthogonality-partitions}
 
 `MODEL` 每批从一个未知概率律抽取六个带标签素数时钟的分组。起始射线已知。每次试验重置这条射线，各组重新独立等概率抽取两个高度之一，并按已知正调制幅度重新抽取偏移。只记录三条射线是否两两正交。对上文的三个四时钟设置，令 $p_j(P)$ 表示给定分组 $P$ 时设置 $j$ 的成功概率。设能取得观测记录的总体分布。
