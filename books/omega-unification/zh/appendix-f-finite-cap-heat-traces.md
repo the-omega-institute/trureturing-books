@@ -318,6 +318,17 @@ $$
 
 取 $a=1,b=2,L=\log4,H=\log2$。最优的三个读时为 $-L,-x_*,H$，其中 $e^{x_*}=4(\sqrt2-1)$。这三点给出 $C=(77+14\sqrt2)/16$，锐噪声半径为 $1/(2C)\approx0.0826455$。仅在 $(-L,0,H)$ 取样时，锐误差阈值为 $6/77$。在三个指定读时取 $(1,-1,1)$ 的归一化差迹，在未采时刻 $-\log(17/10)$ 取值 $-289/240$。[最优读点推导](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7320601526)
 
+**右窗容许一枚谱线时的复读数（模型内推导，`ARGUED`）。** 沿用共同截止、相位和可移动的旧层。将右侧空窗缩至 $(0,d)$，允许 $[d,H]$ 至多含一枚单位原子，误差改用整窗的未归一化 $L^2([-L,H],\mathrm du)$ 范数。把整窗上两条旧指数模态正交扣除，记余投影为 $Q$、旧模态投影为 $P=1-Q$，并令 $g=QK$、$v_x=QK(\cdot-x)$。设 $0<\lambda H<\pi/2$ 且 $g(H)>0$。当 $d<H$ 充分接近 $H$ 时，中心重数不同的两谱在实读数和复读数中的最小距离依次为
+$$
+D_{\mathbb R}=\|g-\cos(\lambda d)v_d\|_2,\qquad
+D_{\mathbb C}=\|g-e^{i\lambda d}v_d\|_2.
+$$
+两种读法的锐噪声半径分别是相应距离的一半。平方距离之差为 $\sin^2(\lambda d)\|v_d\|_2^2>0$，在 $d\uparrow H$ 时以 $\sin^2(\lambda H)(b-a)^2(H-d)^3/3$ 为首项。空右窗时两种距离同为 $\|g\|_2$。
+
+取 $w=g-\chi_d v_d$，其中实读数用 $\chi_x=\cos(\lambda x)$，复读数用 $\chi_x=e^{i\lambda x}$。尾原子在这个读数方向上的贡献为 $\ell(x)=\operatorname{Re}\langle w,\chi_x v_x\rangle$。消去投影项后，积分从 $x$ 到 $H$，被积函数为 $K(u-x)\operatorname{Re}(\overline{w(u)}\chi_x)$。短右窗上后一因子一致为正，且对 $x$ 的导数有界。由于 $K(0)=0$、$K'(0+)=b-a>0$，对积分求导即得 $\ell$ 从 $\ell(d)$ 递减到零。记 $\beta=\operatorname{Re}\langle w,g\rangle=\|w\|_2^2+\ell(d)$。相差至少一枚中心原子的两谱在 $w$ 方向至少相隔 $\beta-\ell(d)$。因此整窗距离至少为 $\|w\|_2$。让一谱只在中心增加一枚、另一谱只在 $d$ 处增加一枚，再用前面的旧矩位移消去两条指数模态，即得取等谱。两份记录的中点在闭半径处产生歧义。对带误差报告 $Y$，将 $(\operatorname{Re}\langle w,Y\rangle-\ell(d)/2)/\beta$ 舍入到最近非负整数，线性部分的噪声增益为 $\|w\|_2/\beta$。
+
+因为 $\|P K(\cdot-d)\|_2^2=O((H-d)^4)$，而 $K(v)=(b-a)v+O(v^2)$，去掉旧模态后仍保留三次的首项。例如取 $a=\log 2$、$b=2a$、$L=H=1$、$e^{-ad}=128/255$、$\lambda d=\pi/4$。用 $z=e^{-au}$ 积分得 $g(1)=14/99$，平方距离差为 $39974675927/(4045184138729226240\,a)$。实际零点应用须独立核验空窗和尾部计数。这里的取等使用了可移动的合成谱。
+
 ## 三次热迹读数的最优误差与低谱 {#sec-ou-appf-late-heat-inverse}
 
 沿用[第 5.2 节](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02)的中央十九顶点弧、$r=400$、第 $35$ 个正零点双钟角各 $\pm1/512$ 的闭窗及尖阈两圈规范方程。固定相位和原弧或允许的 $h\le0.01$ 保边集总细分。记 $\mathcal E(v,w,u)$ 为三次热迹的最大绝对差在所有允许有限谱和微扰规范交点上的下确界。十八个规定低左态的归一平方质量为 $y_j$，其热迹为 $B(u)=\sum_{j=1}^{18}e^{-uy_j}$。以下是书面推导与严格区间复算，范围为 $v\in[1/2,2]$、$w\in[12,13.60]$、$u\ge37000$。 [区间证书及重放](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)

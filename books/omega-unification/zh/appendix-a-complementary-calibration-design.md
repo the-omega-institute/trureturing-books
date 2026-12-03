@@ -326,6 +326,18 @@ $$
 
 [原始叉积复算代码](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7358807476) · [模七素数幂制备与总变差](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-mod-seven-mirror-shell-projections)
 
+#### 每张坐标方格都为负时，七格铺砌与边符号的最小共同周期胞有多大？ {#ou-seven-chair-negative-face-period}
+
+`MODEL` 给上面同朝向的七格骨架铺砌加入一项独立规定的边符号读数。固定标号坐标轴和瓷片原点格 $L=L_+$ 或 $L_-$，给整数立方格每条无向单位边赋一个符号，要求每张基本坐标方格的四边乘积为 $-1$。允许的共同周期须同时保留边符号和瓷片原点。模型只使用骨架占据和边号。带浮雕的 Chair44 另由其面板几何约束接触。[符号模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361951272) · [Chair44 的面板与周期，§1.2–2](https://arxiv.org/html/2609.19214v1)
+
+`ARGUED` 原来七格的胞无法容纳这样的符号。在七点商群上取全部七张平行方格，边积中每条对应方向的边出现两次，乘积应为 $+1$；七张负方格的乘积却为 $-1$。共同周期格包含于 $L$，所以体积必须是七的倍数。将原点格加倍就能达到下一个可能体积。令 $\ell(x,y,z)=x+y\pmod2$、$h(x,y,z)=y+z\pmod2$，从 $v$ 沿正 $i$ 轴出发的边取 $(-1)^{\ell(v)h(e_i)}$。互换任意两个不同轴的单位步时，边积相差 $(-1)^{\ell(e_i)h(e_j)+\ell(e_j)h(e_i)}=-1$。所有 $L\cap\ker\ell$ 平移都保留上述赋值。因此两种原点格的最小共同周期胞体积均为 $14$。[七格阻碍与十四格构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361951272)
+
+`ARGUED` 因为 $L$ 的指数为七，每个 $v\in\mathbb Z^3$ 都满足 $7v\in L$ 且 $7v\equiv v\pmod2$，所以坐标模二化简给出 $L/2L\cong\mathbb F_2^3$。因此 $L$ 的每个指数二子格都形如 $P=L\cap\ker\ell$，其中 $\ell$ 是一个非零的模二线性形式。
+
+`CERT` 复算对三轴模七权重 $(1,2,4)$、$(1,4,2)$ 分别枚举七个非零 $\ell$。在每个 $\mathbb Z^3/P\cong\mathbb Z/7\times\mathbb Z/2$ 上，第 $i$ 轴的增量为 $(w_i,\ell(e_i))$。每个顶点和每根轴对应一条边号变量，每个顶点和每对轴对应一条方格方程。对 $42$ 个变量与 $42$ 条要求四边异或为一的方程作二元消元。每个 $L$ 恰有三个相容候选，分别为 $\ell=x+y,x+z,y+z$。每个相容系统的秩为 $26$，留下 $16$ 个自由符号位。 [原评论的 `replay()` 代码块](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361951272)
+
+`ARGUED` 在十四点商图上，各顶点可独立选择符号基准。每条边的符号乘以两个端点的基准符号。每张方格的角点基准号各出现两次，方格边积不变。商图连通，只有两个常值选择固定所有边号，所以每个等价轨道有 $2^{13}$ 个赋值。因此在每个最小胞上，恰有八个顶点换号等价类。
+
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
 
 `ARGUED` 允许每条分辨率读数共用一个未知乘性增益 $a>0$。取两个严格测地线间隙 $0<t_1<t_2<t_*$，并在 $t_b$ 取一对互补平衡设置。令 $W=\max(Q_+,Q_-)-P$，测得 $g_j=2a\sin(t_j-P)\cos W$，其中 $j=1,2$，以及 $b_\pm=a\mathscr B(P,Q_\pm)$。比值 $g_1/g_2=\sin(t_1-P)/\sin(t_2-P)$ 随 $P$ 严格递减。其导数为 $-\sin(t_2-t_1)/\sin^2(t_2-P)$。
