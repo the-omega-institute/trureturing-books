@@ -249,7 +249,46 @@ The bounds are in radians and follow from the endpoint root boxes, the alternati
 - At $\phi=\alpha$ or $\phi=\beta$ there is one pair, at $k=-1$ and $k=1$ respectively.
 - For $\alpha<\phi<\beta$ there are two pairs. The unique interior cosine gives two neck angles, one on each side of the waist plane.
 
-For example, $\phi=\pi/2$ gives an embedding, while $\phi=\pi/2+\arctan(9/100)$ lies in the interval with two pairs. The sharp gap profile and its extrema at other separating phases remain open here.
+For example, $\phi=\pi/2$ gives an embedding, while $\phi=\pi/2+\arctan(9/100)$ lies in the interval with two pairs.
+
+**Exact separation along the double circle.** For the laboratory immersion $B$ and the second-harmonic heights above that depend only on $u$, keep $k\in[-1,1]$ and $0\le\phi<\pi$. Represent the sine and cosine differences for each coincident pair by a point in the plane,
+
+$$
+V(k)=(X(k),Y(k))=(W(k),\cos(2u_+)-\cos(2u_-)).
+$$
+
+Its projection $L_\phi(k)=X(k)\cos\phi+Y(k)\sin\phi$ along $(\cos\phi,\sin\phi)$ gives the signed wall-minus-neck gap at unit amplitude. Implicit differentiation of the matching equation and exact interval bounds give $X,Y>0$, $X'<0<Y'$ and $\det(V',V'')<0$ throughout the cosine interval. The arc is therefore strictly convex as a graph over $X$, since $d^2Y/dX^2=\det(V',V'')/(X')^3>0$. [Exact interval certificate at a fixed revision](https://github.com/the-omega-institute/trureturing-books/blob/4ae84fc8bd41df3584f185e1f5f71e13407935a6/books/quantum-geometry/replay/klein-bottle-crossing-gap.py)
+
+Slide lines perpendicular to the projection direction in from either side. Their first contacts give the signed extrema. Write $X_\pm=X(\pm1)$ and $Y_\pm=Y(\pm1)$, and set $r=Y'/(-X')$. Since $r'=-\det(V',V'')/(X')^2>0$, the derivative $L_\phi'=(-X')\sin\phi\,(r-\cot\phi)$ can change sign only once, from negative to positive, for $0<\phi<\pi$. At $\phi=0$, $L_0=X$ decreases strictly. The endpoint tangents and the endpoint chord give the angles
+
+$$
+\begin{aligned}
+\tau_\pm&=\pi/2-\arctan r(\pm1),\\
+\gamma&=\pi/2-\arctan\frac{Y_+-Y_-}{X_--X_+}.
+\end{aligned}
+$$
+
+The chord ratio is the weighted mean of $r$ with weight $-X'$, so $0<\tau_+<\gamma<\tau_-<\pi/2$. The signed minimum is at $k=1$ on $[0,\tau_+]$ and at $k=-1$ on $[\tau_-,\pi)$. In between it occurs at the unique interior point $k_*=k_*(\phi)$ with $r(k_*)=\cot\phi$. Each endpoint tangency gives a unique minimum. The signed maximum is at $k=-1$ before $\gamma$ and at $k=1$ after it. At $\gamma$ the endpoint projections are equal, and only the endpoints attain the maximum.
+
+The equal-height condition above gives $L_\phi>0$ everywhere before $\alpha$ and $L_\phi<0$ everywhere after $\beta$. For $\phi\in[\alpha,\beta]$ the projection increases strictly with $k$. Its unique zero $k_0=k_0(\phi)$ satisfies $S(k_0)=\pi/2-\phi$, moving from $k_0(\alpha)=-1$ to $k_0(\beta)=1$. In this interval the maximum absolute gap is the larger of $L_\phi(1)$ and $-L_\phi(-1)$. They tie when the projection of the endpoint sum vanishes, at
+
+$$
+\delta=\pi/2+\arctan\frac{Y_-+Y_+}{X_-+X_+}.
+$$
+
+This projection is positive at $\alpha$ and negative at $\beta$, so $\alpha<\delta<\beta$. The certificate prints this angle as `eta` in its phase output. The table gives the locations of the absolute extrema for $\lambda\ne0$.
+
+| Extremum | Phase | Attaining $k$ |
+| --- | --- | --- |
+| Absolute minimum | $[0,\tau_+]$ or $(\beta,\pi)$ | $1$ |
+| Absolute minimum | $(\tau_+,\tau_-)$ | $k_*$ |
+| Absolute minimum | $[\tau_-,\alpha)$ | $-1$ |
+| Absolute minimum | $[\alpha,\beta]$ | $k_0$ |
+| Absolute maximum | $[0,\gamma)$ or $(\delta,\pi)$ | $-1$ |
+| Absolute maximum | $\gamma$ or $\delta$ | $-1$ and $1$ |
+| Absolute maximum | $(\gamma,\delta)$ | $1$ |
+
+Evaluate $|\lambda|\lvert L_\phi(k)\rvert$ at the listed cosines for the exact absolute gaps. Continuity gives every value between the extrema. An endpoint cosine represents one unordered pair, and an interior cosine represents two, one on each side of the waist plane. At $\gamma$ the two signed endpoint projections are equal and positive. At $\delta$ they have equal magnitude and opposite signs. The offset $c_0$ cancels, and the signed gap is $\lambda L_\phi(k)$, so a negative amplitude exchanges the signed minimizers and maximizers. At $\lambda=0$ the gap vanishes along the entire circle.
 
 **What is the lowest Fourier degree?** On the parameter space with $u,v$ both taken modulo $2\pi$, consider smooth real heights with a finite Fourier expansion in $u$, $H(u,v)=\sum_{|n|\le d}c_n(v)e^{inu}$. The degree in $u$ is the largest $|n|$ with a nonzero coefficient function, with constants of degree zero. Comparing Fourier coefficients across the seam gives $c_n(\pi-v)=(-1)^n c_n(v)$ as the necessary and sufficient condition for descent to the Klein quotient. For heights depending only on $u$, only even frequencies occur. A constant leaves the double circle, and $\sin 2u$ separates the sheets, so this class has minimum degree two.
 
@@ -373,7 +412,7 @@ Every claim in this section is partitioned strictly across four epistemic tiers:
 
 From interior-chord pivot tunneling, attosecond temporal double slits, rotor sagitta calculus, the corner-free minimal circular-arc spacetime body $\mathcal{B}_\Omega$, and transcendental-free rational path integrals with volume–clock reciprocity, to the $\mathcal{E}_{1/8}$ octant information atom, unmasking the five Euclidean projection shadows, and sewing the *Taiji* Klein bottle with throat scale reflux, flat-tangent creases, singularities, inside/outside walls, and Russian-doll container illusions have been swept clear!
 
-[§30.9](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) presents projection of the Taiji Klein manifold onto flat slices as a `MODEL` and compares it with the $7+1$ Mystic core of the chiral 2D **`Spectre`** and the missing octant and $24$-panel homochiral locks of the strongly aperiodic 3D **`Chair44`**. The two monotiles have independently established substitution rules. [Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md) then returns to prime circular arcs. Explore the five experiment cards in the laboratory below.
+[§30.9](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) presents projection of the Taiji Klein manifold onto flat slices as a `MODEL` and compares it with the $7+1$ Mystic core of the chiral 2D **`Spectre`** and the missing octant and $24$-panel homochiral locks of the strongly aperiodic 3D **`Chair44`**. The two monotiles have independently established substitution rules. [§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) then closes octant Berry path integrals and root self-referential $\theta^*$ temporal gravity before [Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md) returns to prime circular arcs. Explore the five experiment cards in the laboratory below.
 
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" height="620"}
 **Full Interactive Laboratory for Unmasking Five Euclidean Projections, Twin-Möbius Taiji Klein-Bottle Sewing, Klein Throat Scale Reflux, and $720^\circ$ Spinor Closure (`taiji-klein-mobius-reflux-sandbox`).** The full three-column dark laboratory integrates dual-lens projection switching, the central 3D solid stage, the bottom comparative curve strip plot (`.strip`) and playback rail (`footer.rail`), the right-column parameter panel (`#ctlPanel`) and live readouts, and the formal evidence boxes (`#basis`) plus theory drawer, letting you traverse all five progressive experiment cards and bidirectionally sweep five-screen shadow stations, twin-Möbius sewing $\lambda$ and bottle vs. figure-8 immersion mode across the `1/2` waist, Klein throat reflux $\lambda$ and scale rung $k \in \{1, 2, 3, 4, 8\}$, $0^\circ \to 720^\circ$ fixed-axis spinor paths, and fourth-coordinate lift $\lambda$ ($w = \sin 2u$) (violet renders Steiner's Roman projective surface, concentric `S² ⊂ S²` rings, the `1/2` boundary and throat ring $S^1$, antipodal octant wedges, and the Möbius spinor band; cyan marks point $p$, the Yang Möbius band $\mathcal{M}_+$, outer sheet `[1:k]`, $0^\circ / 720^\circ$ positive spinor bead, and wall ring in the magnifier; magenta marks antipode $-p$, the Yin Möbius band $\mathcal{M}_-$, inner sheet `[k:1]`, $360^\circ$ negative spinor bead, and neck ring in the magnifier; ink renders image $f(p)$ and shadow screens, the walker/normal and nowhere-vanishing tangent circulation, the $\mathcal{J}$ meridian curve, the spinor axis/flag, and the fourth-coordinate $w$-axis; amber is strictly reserved for active controls and draggable 3D stage handles; red is strictly reserved for the three `OPEN` conjecture and problem badges inside the evidence panel and theory drawer; and blue `LEAN ✓ · Axiom-free` plus green `LEAN ✓` badges anchor the six zero-axiom theorems and eleven general frozen theorems).
