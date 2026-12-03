@@ -99,10 +99,18 @@ $$
 
 令 $\chi=1_{[-U,U]}$，$M_r=1-\chi*K_{b_r}$。用 $d=1-|x|$ 积分 C.9.7 的 Cauchy 估计中的 $2e\,d^{-2}e^{-1/(4d)}$，得 $\|\phi''\|_1<96$。因此 $t\ne0$ 时有 $|H_r(t)|\le\min(4hA_r,192A_r/(ht^2))$，第一项在零处也适用。以 $V=1/h$ 分拆，$|\gamma|\le V$ 的部分用 $4hA_r N(V)$，$|\gamma|>V$ 时用 $(384A_r/h)\int_V^\infty N(v)v^{-3}\,dv$。由 C.9.7 的全局计数和 $\log V<\log(2U)<161$，得 $\sum_\gamma m_\gamma |H_r(\gamma)|<10^6 A_r$。
 
+为细化近区界，在 $0<x<1$ 上，$|\phi'|$ 的对数导数分子为 $1-3x^4$，分母为 $x(1-x^2)^2$。所以 $|\phi'|$ 是单峰的，且 $\|\phi''\|_1=4\max_{0<x<1}|\phi'(x)|\le32/e<12$。最后一个不等式由 $z=(1-x^2)^{-1}$ 代入 $|\phi'(x)|\le2e z^2e^{-z}$ 得到。若 $|v|\le U/2$ 时某个示性函数发生变化，相应零点必满足 $h|\gamma|\ge125/4$，包括闭端点上的零点。令
+
+$$
+H_r(t)=2h\,\widehat{\phi}(ht)\sum_p a_{p^r}\cos\bigl(t\log(p^r)\bigr),
+$$
+
+作两次分部积分，得 $|\widehat{\phi}(h\gamma)|\le12/(125/4)^2=192/15625$。与 $\|\phi\|_1\le2$ 相比，近区平移界可乘以 $96/15625$。
+
 以 $M_r$ 替换 $1-\chi$ 的误差，是平移窗误差对核的平均。若 $|v|\le U/2$，$\chi(\gamma)$ 与 $\chi(\gamma-v)$ 只可能在距 $U$ 或 $-U$ 不超过 $|v|$ 的位置不同。这两个闭区间合计至多用 $|v|+2$ 个长度为 $4$ 的闭窗覆盖。从每个长 $2|v|$ 区间的左端开始逐窗覆盖，$v=0$ 时各用一窗。窗中心 $y$ 满足 $U-|v|-2\le |y|\le U+|v|+2$，故 $|y|\ge8$ 且 $|y|+4<2U$。每窗解析重数之和至多为 $(256/41)\log(|y|+4)<1100$。例如 $v>0$ 时，$-U$ 原属闭窗，但 $-U-v$ 已出窗。$v<0$ 时，$U$ 有对称情形。两个闭区间都计入各自端点的全部解析重数。若 $|v|>U/2$，则用全谱绝对和的界。对 $K_{b_r}$ 积分，得两部分误差的上界。 [闭窗重数界](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis)
 
 $$
-4hA_r\,1100(6/b_r+2),\qquad
+4hA_r\,1100(6/b_r+2)\frac{96}{15625},\qquad
 \frac{64\cdot10^6 A_r}{3(b_r U/2)^3}.
 $$
 
@@ -114,11 +122,20 @@ $$
 
 这里 $hU=125/2$。在积分中令 $Q_{b_r}(hx)=1$ 所得的系数记为 $D$。由 $K_{b_r}$ 的一阶绝对矩得 $|Q_{b_r}(u)-1|\le6|u|/b_r$，故素数项的替换误差至多为 $4h|P_r|/b_r$。在支撑 $1<|u|\le\log(n_r+1)$ 上，C.9.7 的极点与无穷处两核的绝对值之和小于 $4\sqrt{n_r+1}$。由 $|Q_{b_r}|\le1$ 和 $b_rU>1$，在 $[-b_r,b_r]$ 上积分 $\min(U,1/|u|)/\pi$，得 $\|L_r\|_1\le(2/\pi)(1+\log(b_rU))<108$。所以第 $r$ 组连续项的绝对值至多为 $4\sqrt{n_r+1}\cdot4hA_r\cdot109$。对每组的 $f_r$ 应用 C.9.7 的冻结 Weil 公式。其傅里叶变换快速衰减，因此零点和与无穷处积分都绝对收敛。合并四类误差，就得到以 $-DC$ 为中心的 $R_U$ 区间。
 
+`CERT` 对同一个测试函数和闭截止，细化后的有理区间为
+
+$$
+R_U\in [2731879038729397618745629725385244796,
+          2731879038729397618745629725385253362]\times10^{-66}.
+$$
+
+区间宽为 $8566\times10^{-66}=8.566\times10^{-63}<10^{-62}$。复算使用 $10^{58}$ 的四次根夹逼尺度、$10^{72}$ 的组权重外舍入尺度，以及 $1{,}200$ 个每板 $36$ 节点的面板。闭窗端点仍计入。
+
 <a id="grouped-prime-power-tail-replay"></a>
 
 **闭窗带符号尾和的有理复算（`CERT`）。** 用 Python 3 运行下列代码。它由固定素数、符号与系数方程重建十二组权重，并验证尾和与闭窗和的外舍入。
 
-复算程序汇总十二组的四类上界，核对总和小于 $6\times10^{-61}$。程序用整数四次幂夹住 $p^{-1/4}$，再用 $900$ 个面板、每板 $36$ 个对称节点的有理插值计算 $D$ 所需积分。对 $F(x)=\phi(x)\sin(125x/2)/x$，取 Cauchy 半径 $\min(1-x,48/125)$。由 $\sin(125z/2)/z=\int_0^{125/2}\cos(tz)\,dt$，圆盘中正弦因子的界为 $(125/2)e^{24}$。令 $d=1-x$。当 $d\le48/125$ 时，用凸起的界 $e\,e^{-1/(4d)}$，并在 $1/(4d)=36$ 处得到 $d^{-36}e^{-1/(4d)}$ 的最大值 $(144/e)^{36}$。当 $d>48/125$ 时，Cauchy 界至多为 $(125/2)e^{25}(125/48)^{36}$。两种情形均给出 $|F^{(36)}(x)|/36!<(375/2)144^{36}$。正弦因子的积分式在 $x=0$ 仍成立，凸起在 $x=1$ 平坦延拓。在归一化面板 $[-1,1]$ 上把相反节点成对相乘，$36$ 个节点因子乘积的绝对值至多为 $1$。于是积分插值余项至多为 $(375/2)(144/1800)^{36}$。程序把这一余项加入向外舍入的 Taylor 求值区间。对 $z=x^2/(1-x^2)$，先把指数 $-z$ 缩小 $256$ 倍，再平方八次。若 $z\ge200$，直接用 $0\le e^{-z}<10^{-70}$。正弦与余弦的角先缩小 $64$ 倍，再倍角六次。缩小后的自变量绝对值小于 $1$，交错级数的余项由首个略去的项控制。用 Machin 公式给出 $\pi$ 的有理区间。最后沿用同一素数权和上文 $P,I$ 的界，从全谱区间减去尾和区间。 [固定版测试数据](https://github.com/the-omega-institute/trureturing-books/blob/ec641113b65f8428f8901395dd8f69f5c6fd8fb5/books/omega-unification/zh/ch03-s04-s09-s01-prime-jump-calibration.md#jump-signed-prime-power-test-data)
+复算程序汇总十二组的四类上界，核对总和小于 $6\times10^{-61}$。程序以 $10^{58}$ 的尺度用整数四次幂夹住 $p^{-1/4}$，再用 $1{,}200$ 个面板、每板 $36$ 个对称节点的有理插值计算 $D$ 所需积分。近区平移项带有 $96/15625$ 因子，组权重以 $10^{72}$ 的尺度向外舍入。对 $F(x)=\phi(x)\sin(125x/2)/x$，取 Cauchy 半径 $\min(1-x,48/125)$。由 $\sin(125z/2)/z=\int_0^{125/2}\cos(tz)\,dt$，圆盘中正弦因子的界为 $(125/2)e^{24}$。令 $d=1-x$。当 $d\le48/125$ 时，用凸起的界 $e\,e^{-1/(4d)}$，并在 $1/(4d)=36$ 处得到 $d^{-36}e^{-1/(4d)}$ 的最大值 $(144/e)^{36}$。当 $d>48/125$ 时，Cauchy 界至多为 $(125/2)e^{25}(125/48)^{36}$。两种情形均给出 $|F^{(36)}(x)|/36!<(375/2)144^{36}$。正弦因子的积分式在 $x=0$ 仍成立，凸起在 $x=1$ 平坦延拓。在归一化面板 $[-1,1]$ 上把相反节点成对相乘，$36$ 个节点因子乘积的绝对值至多为 $1$。于是积分插值余项至多为 $(375/2)(144/2400)^{36}$。程序把这一余项加入向外舍入的 Taylor 求值区间。对 $z=x^2/(1-x^2)$，先把指数 $-z$ 缩小 $256$ 倍，再平方八次。若 $z\ge200$，直接用 $0\le e^{-z}<10^{-70}$。正弦与余弦的角先缩小 $64$ 倍，再倍角六次。缩小后的自变量绝对值小于 $1$，交错级数的余项由首个略去的项控制。用 Machin 公式给出 $\pi$ 的有理区间。最后沿用同一素数权和上文 $P,I$ 的界，从全谱区间减去尾和区间。 [固定版测试数据](https://github.com/the-omega-institute/trureturing-books/blob/ec641113b65f8428f8901395dd8f69f5c6fd8fb5/books/omega-unification/zh/ch03-s04-s09-s01-prime-jump-calibration.md#jump-signed-prime-power-test-data)
 
 ```python
 """Replay the grouped prime-power certificate at U = T/32 using Python 3."""
@@ -162,7 +179,7 @@ def coefficients():
 
 def prime_groups():
     weights = coefficients()
-    root_scale, output_scale = 10**47, 10**65
+    root_scale, output_scale = 10**58, 10**72
     lo, hi, absolute, pole = ([0] * 12 for _ in range(4))
     for p, sign in zip(PRIMES, SIGNS):
         s = isqrt(p)
@@ -240,7 +257,7 @@ def integrand(x):
 
 
 def quadrature():
-    order, panels = 36, 900
+    order, panels = 36, 1200
     nodes = [F(2*j + 1 - order, order) for j in range(order)]
     weights = []
     for node in nodes:
@@ -291,7 +308,7 @@ def main():
         band = F(1, 2 * (largest + 1))
         assert H + band < F(1, largest + 1)
         assert band*U > 1 and U - 4 >= 16 and 3*U + 12 < 4*U
-        errors[0] += 4 * H * mass * 1100 * (6 / band + 2)
+        errors[0] += F(96, 15625) * 4 * H * mass * 1100 * (6 / band + 2)
         errors[1] += F(64, 3) * 10**6 * mass / (band*U/2)**3
         errors[2] += 4 * H * max(abs(lower), abs(upper)) / band
         errors[3] += 4 * (isqrt(largest + 1) + 1) * 4 * H * mass * 109
@@ -306,6 +323,10 @@ def main():
     assert factor_hi < 0 and sum(p_lo) > 0
     lower = -factor_hi * sum(p_lo) - sum(errors)
     upper = -factor_lo * sum(p_hi) + sum(errors)
+    refined_lo = F(2731879038729397618745629725385244796, 10**66)
+    refined_hi = F(2731879038729397618745629725385253362, 10**66)
+    assert refined_hi - refined_lo == F(8566, 10**66)
+    assert refined_lo < lower <= upper < refined_hi
     tail_lo = F(2731879038729397618745629725382, 10**60)
     tail_hi = F(2731879038729397618745629725389, 10**60)
     assert tail_lo < lower <= upper < tail_hi
@@ -313,8 +334,8 @@ def main():
     closed_lo = -sum(p_hi) - continuous - tail_hi
     closed_hi = -sum(p_lo) + continuous - tail_lo
     assert F(-9070752, 10**31) < closed_lo <= closed_hi < F(-9070751, 10**31)
-    print("Tail endpoints at scale 10^63:", bracket(lower * 10**63)[0],
-          bracket(upper * 10**63)[1])
+    print("Tail endpoints at scale 10^66:", bracket(lower * 10**66)[0],
+          bracket(upper * 10**66)[1])
     print("Closed-window endpoints at scale 10^37:", bracket(closed_lo * 10**37)[0],
           bracket(closed_hi * 10**37)[1])
 

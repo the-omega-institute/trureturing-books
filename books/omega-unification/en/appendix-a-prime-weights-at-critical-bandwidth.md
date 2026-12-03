@@ -99,10 +99,18 @@ $$
 
 Write $\chi=1_{[-U,U]}$ and $M_r=1-\chi*K_{b_r}$. The Cauchy estimate in C.9.7 gives $\|\phi''\|_1<96$ by integrating $2e\,d^{-2}e^{-1/(4d)}$ with $d=1-|x|$. Thus $|H_r(t)|\le\min(4hA_r,192A_r/(ht^2))$ for $t\ne0$, with the first bound also valid at zero. Split at $V=1/h$. For $|\gamma|\le V$ use $4hA_r N(V)$, and for $|\gamma|>V$ use $(384A_r/h)\int_V^\infty N(v)v^{-3}\,dv$. The global count in C.9.7 and $\log V<\log(2U)<161$ give $\sum_\gamma m_\gamma |H_r(\gamma)|<10^6 A_r$.
 
+For the refined near-bound, on $0<x<1$ the logarithmic derivative of $|\phi'|$ has numerator $1-3x^4$ over $x(1-x^2)^2$. Thus $|\phi'|$ is unimodal and $\|\phi''\|_1=4\max_{0<x<1}|\phi'(x)|\le32/e<12$. The last inequality follows by putting $z=(1-x^2)^{-1}$ in $|\phi'(x)|\le2e z^2e^{-z}$. Every zero whose indicator can change for $|v|\le U/2$ satisfies $h|\gamma|\ge125/4$, including zeros at the closed endpoints. With
+
+$$
+H_r(t)=2h\,\widehat{\phi}(ht)\sum_p a_{p^r}\cos\bigl(t\log(p^r)\bigr),
+$$
+
+two integrations by parts give $|\widehat{\phi}(h\gamma)|\le12/(125/4)^2=192/15625$. Compared with $\|\phi\|_1\le2$, this multiplies the near translation bound by $96/15625$.
+
 The replacement of $1-\chi$ by $M_r$ averages the error from translating the window. For $|v|\le U/2$, a change from $\chi(\gamma)$ to $\chi(\gamma-v)$ can occur only within distance $|v|$ of $U$ or $-U$. Cover the two closed intervals by at most $|v|+2$ closed windows of length $4$. Cover each interval of length $2|v|$ from its left endpoint with consecutive windows, using one window if $v=0$. Their centers $y$ satisfy $U-|v|-2\le |y|\le U+|v|+2$, hence $|y|\ge8$ and $|y|+4<2U$. The analytic multiplicity in each is bounded by $(256/41)\log(|y|+4)<1100$. For instance, if $v>0$, $-U$ lies in the closed window and $-U-v$ lies outside it. For $v<0$ the symmetric example occurs at $U$. The two closed intervals include the full analytic multiplicity at their endpoints. For $|v|>U/2$, use the full absolute sum bound. Integrating against $K_{b_r}$ gives the following bounds for the two regions. [Closed-window multiplicity bound](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis)
 
 $$
-4hA_r\,1100(6/b_r+2),\qquad
+4hA_r\,1100(6/b_r+2)\frac{96}{15625},\qquad
 \frac{64\cdot10^6 A_r}{3(b_r U/2)^3}.
 $$
 
@@ -114,11 +122,20 @@ $$
 
 Here $hU=125/2$. Let $D$ denote the coefficient obtained by putting $Q_{b_r}(hx)=1$ in the integral. The first moment of $K_{b_r}$ gives $|Q_{b_r}(u)-1|\le6|u|/b_r$, so the replacement in the prime term costs at most $4h|P_r|/b_r$. The sum of the absolute values of the pole and archimedean kernels from C.9.7 is less than $4\sqrt{n_r+1}$ on $1<|u|\le\log(n_r+1)$. Since $|Q_{b_r}|\le1$ and $b_rU>1$, integration of $\min(U,1/|u|)/\pi$ over $[-b_r,b_r]$ gives $\|L_r\|_1\le(2/\pi)(1+\log(b_rU))<108$. Hence the continuous terms cost at most $4\sqrt{n_r+1}\cdot4hA_r\cdot109$ in group $r$. Apply the frozen Weil formula from C.9.7 to each $f_r$. Its Fourier transform decays rapidly, so the zero sum and archimedean integral both converge absolutely. The four errors enclose $R_U$ around $-DC$.
 
+`CERT` For the same test function and closed cutoff, the refined rational enclosure is
+
+$$
+R_U\in [2731879038729397618745629725385244796,
+          2731879038729397618745629725385253362]\times10^{-66}.
+$$
+
+Its width is $8566\times10^{-66}=8.566\times10^{-63}<10^{-62}$. The replay uses fourth-root scale $10^{58}$, group rounding scale $10^{72}$ and $1{,}200$ panels with $36$ nodes. The closed endpoints remain included.
+
 <a id="grouped-prime-power-tail-replay"></a>
 
 **Rational replay for the signed tail at a closed cutoff (`CERT`).** Run the following code with Python 3. It rebuilds the twelve groups of weights from the fixed primes, signs and coefficient equations and checks the outward rounding for both the signed tail and the closed-window sum.
 
-The replay sums the four bounds across all twelve groups and checks that their sum is below $6\times10^{-61}$. It brackets $p^{-1/4}$ by integer fourth powers and evaluates the integral for $D$ by rational interpolation on $900$ panels with $36$ symmetric nodes per panel. For $F(x)=\phi(x)\sin(125x/2)/x$, the Cauchy radius $\min(1-x,48/125)$ gives $|F^{(36)}(x)|/36!<(375/2)144^{36}$. Indeed, the identity $\sin(125z/2)/z=\int_0^{125/2}\cos(tz)\,dt$ bounds the sine factor in the disk by $(125/2)e^{24}$. Put $d=1-x$. For $d\le48/125$, use the bump bound $e\,e^{-1/(4d)}$ and maximize $d^{-36}e^{-1/(4d)}$ at $1/(4d)=36$, giving $(144/e)^{36}$. For $d>48/125$, the Cauchy bound is at most $(125/2)e^{25}(125/48)^{36}$, also below $(375/2)144^{36}$. The formula for the sine factor extends to $x=0$, and flatness gives the bound at $x=1$. The product of the $36$ node factors on the normalized panel $[-1,1]$ has absolute value at most $1$ by pairing opposite nodes. The integrated interpolation error is therefore at most $(375/2)(144/1800)^{36}$. The program adds this error to the outward-rounded Taylor evaluations. It evaluates $e^{-z}$ with $z=x^2/(1-x^2)$ by reducing the argument by $256$ before squaring eight times. At $z\ge200$, it uses $0\le e^{-z}<10^{-70}$. The sine and cosine use argument reduction by $64$ followed by six double-angle steps. Their reduced arguments have absolute value below $1$, so the first omitted terms bound the alternating remainders. Machin's formula supplies the rational bounds on $\pi$. It then subtracts the tail interval from the full-spectrum interval using the same prime weights and the bounds on $P,I$ above. [Pinned test data](https://github.com/the-omega-institute/trureturing-books/blob/ec641113b65f8428f8901395dd8f69f5c6fd8fb5/books/omega-unification/en/ch03-s04-s09-s01-prime-jump-calibration.md#jump-signed-prime-power-test-data)
+The replay sums the four bounds across all twelve groups and checks that their sum is below $6\times10^{-61}$. It brackets $p^{-1/4}$ at scale $10^{58}$ by integer fourth powers and evaluates the integral for $D$ by rational interpolation on $1{,}200$ panels with $36$ symmetric nodes per panel. The near translation term includes the factor $96/15625$, and the group weights use outward rounding at scale $10^{72}$. For $F(x)=\phi(x)\sin(125x/2)/x$, the Cauchy radius $\min(1-x,48/125)$ gives $|F^{(36)}(x)|/36!<(375/2)144^{36}$. Indeed, the identity $\sin(125z/2)/z=\int_0^{125/2}\cos(tz)\,dt$ bounds the sine factor in the disk by $(125/2)e^{24}$. Put $d=1-x$. For $d\le48/125$, use the bump bound $e\,e^{-1/(4d)}$ and maximize $d^{-36}e^{-1/(4d)}$ at $1/(4d)=36$, giving $(144/e)^{36}$. For $d>48/125$, the Cauchy bound is at most $(125/2)e^{25}(125/48)^{36}$, also below $(375/2)144^{36}$. The formula for the sine factor extends to $x=0$, and flatness gives the bound at $x=1$. The product of the $36$ node factors on the normalized panel $[-1,1]$ has absolute value at most $1$ by pairing opposite nodes. The integrated interpolation error is therefore at most $(375/2)(144/2400)^{36}$. The program adds this error to the outward-rounded Taylor evaluations. It evaluates $e^{-z}$ with $z=x^2/(1-x^2)$ by reducing the argument by $256$ before squaring eight times. At $z\ge200$, it uses $0\le e^{-z}<10^{-70}$. The sine and cosine use argument reduction by $64$ followed by six double-angle steps. Their reduced arguments have absolute value below $1$, so the first omitted terms bound the alternating remainders. Machin's formula supplies the rational bounds on $\pi$. It then subtracts the tail interval from the full-spectrum interval using the same prime weights and the bounds on $P,I$ above. [Pinned test data](https://github.com/the-omega-institute/trureturing-books/blob/ec641113b65f8428f8901395dd8f69f5c6fd8fb5/books/omega-unification/en/ch03-s04-s09-s01-prime-jump-calibration.md#jump-signed-prime-power-test-data)
 
 ```python
 """Replay the grouped prime-power certificate at U = T/32 using Python 3."""
@@ -162,7 +179,7 @@ def coefficients():
 
 def prime_groups():
     weights = coefficients()
-    root_scale, output_scale = 10**47, 10**65
+    root_scale, output_scale = 10**58, 10**72
     lo, hi, absolute, pole = ([0] * 12 for _ in range(4))
     for p, sign in zip(PRIMES, SIGNS):
         s = isqrt(p)
@@ -240,7 +257,7 @@ def integrand(x):
 
 
 def quadrature():
-    order, panels = 36, 900
+    order, panels = 36, 1200
     nodes = [F(2*j + 1 - order, order) for j in range(order)]
     weights = []
     for node in nodes:
@@ -291,7 +308,7 @@ def main():
         band = F(1, 2 * (largest + 1))
         assert H + band < F(1, largest + 1)
         assert band*U > 1 and U - 4 >= 16 and 3*U + 12 < 4*U
-        errors[0] += 4 * H * mass * 1100 * (6 / band + 2)
+        errors[0] += F(96, 15625) * 4 * H * mass * 1100 * (6 / band + 2)
         errors[1] += F(64, 3) * 10**6 * mass / (band*U/2)**3
         errors[2] += 4 * H * max(abs(lower), abs(upper)) / band
         errors[3] += 4 * (isqrt(largest + 1) + 1) * 4 * H * mass * 109
@@ -306,6 +323,10 @@ def main():
     assert factor_hi < 0 and sum(p_lo) > 0
     lower = -factor_hi * sum(p_lo) - sum(errors)
     upper = -factor_lo * sum(p_hi) + sum(errors)
+    refined_lo = F(2731879038729397618745629725385244796, 10**66)
+    refined_hi = F(2731879038729397618745629725385253362, 10**66)
+    assert refined_hi - refined_lo == F(8566, 10**66)
+    assert refined_lo < lower <= upper < refined_hi
     tail_lo = F(2731879038729397618745629725382, 10**60)
     tail_hi = F(2731879038729397618745629725389, 10**60)
     assert tail_lo < lower <= upper < tail_hi
@@ -313,8 +334,8 @@ def main():
     closed_lo = -sum(p_hi) - continuous - tail_hi
     closed_hi = -sum(p_lo) + continuous - tail_lo
     assert F(-9070752, 10**31) < closed_lo <= closed_hi < F(-9070751, 10**31)
-    print("Tail endpoints at scale 10^63:", bracket(lower * 10**63)[0],
-          bracket(upper * 10**63)[1])
+    print("Tail endpoints at scale 10^66:", bracket(lower * 10**66)[0],
+          bracket(upper * 10**66)[1])
     print("Closed-window endpoints at scale 10^37:", bracket(closed_lo * 10**37)[0],
           bracket(closed_hi * 10**37)[1])
 
