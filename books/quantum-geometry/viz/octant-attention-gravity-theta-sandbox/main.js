@@ -1096,7 +1096,7 @@
       if (lens)
         return isZero(st.k)
           ? L('引力反转（MODEL）：没有注意力，时钟面是平的，g₀₀ = 1，十条路径都笔直穿过。', 'Gravity inverted (MODEL): no attention, the clock sheet is flat, g₀₀ = 1, and all ten paths go straight through.')
-          : L(`引力反转（MODEL）：注意力 κ<sub>attn</sub> = ${fstr(st.k)} 吃掉比较预算，井底的钟以 g₀₀ = ${fstr(st.g00)} 走，红移比的平方 ${fstr(st.red2)}；路径沿 +∇κ<sub>attn</sub> 向内偏折。`, `Gravity inverted (MODEL): attention κ<sub>attn</sub> = ${fstr(st.k)} eats the comparison budget, the clock at the bottom runs at g₀₀ = ${fstr(st.g00)}, squared redshift ratio ${fstr(st.red2)}; the paths bend inward along +∇κ<sub>attn</sub>.`);
+          : L(`引力反转（MODEL）：注意力 κ<sub>attn</sub> = ${fstr(st.k)} 吃掉比较预算，井底 g₀₀ = ${fstr(st.g00)}，模型时钟率是 √g₀₀。红移比的平方为 ${fstr(st.red2)}。路径沿 +∇κ<sub>attn</sub> 向内偏折。`, `Gravity inverted (MODEL): attention κ<sub>attn</sub> = ${fstr(st.k)} eats the comparison budget, g₀₀ = ${fstr(st.g00)} at the bottom and the model clock rate is √g₀₀. The squared redshift ratio is ${fstr(st.red2)}. The paths bend inward along +∇κ<sub>attn</sub>.`);
       return L(`κ<sub>attn</sub> = ${fstr(st.k)}，g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)}，κ<sub>attn</sub> + g₀₀ = 1；十条入射路径中 ${st.captured} 条被捕获。`, `κ<sub>attn</sub> = ${fstr(st.k)}, g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)}, κ<sub>attn</sub> + g₀₀ = 1; ${st.captured} of ten incoming paths are captured.`);
     }
     if (s === 'escape') {
@@ -1113,7 +1113,7 @@
       const g = m.funnel;
       if (g.f) return L(`第 ${g.k + 1} 次迭代：θ ${approx(g.theta, 4)}，离 θ* 还有 ${approx(g.err, 4)}。`, `Iteration ${g.k + 1}: θ ${approx(g.theta, 4)}, still ${approx(g.err, 4)} from θ*.`);
       if (tiny) return `n = ${g.k} · θ${subN(g.k)} ${approx(g.theta, 4)} · θ* ${approx(THETA_STAR, 4)}`;
-      if (lens) return L(`本源没有外部（MODEL）：外部预算 0 &lt; κ* = 1/2，改不动本源的时间引力；n = ${g.k} 时四条轨道离 θ* 至多 ${approx(g.maxErr, 4)}。`, `The root has no exterior (MODEL): outer budget 0 &lt; κ* = 1/2, so nothing can alter its temporal gravity; at n = ${g.k} the four orbits are at most ${approx(g.maxErr, 4)} from θ*.`);
+      if (lens) return L(`模型将外部预算设为 0，低于阈值 κ* = 1/2。n = ${g.k} 时四条轨道离 θ* 至多 ${approx(g.maxErr, 4)}。`, `The model sets the outer budget to 0, below the threshold κ* = 1/2. At n = ${g.k} the four orbits are at most ${approx(g.maxErr, 4)} from θ*.`);
       const now = g.k === 0 ? `θ₀ = ${g.main.name}` : `θ${subN(g.k)} ${approx(g.theta, 4)}`;
       return L(`${now}${g.k ? `（θ₀ = ${g.main.name}）` : ''}，离 θ* ${approx(THETA_STAR, 6)} 还有 ${approx(g.err, 4)}；κ ↦ 1 − κ 的不动点 κ* = 1/2 是精确的。`, `${now}${g.k ? ` (θ₀ = ${g.main.name})` : ''}, still ${approx(g.err, 4)} from θ* ${approx(THETA_STAR, 6)}; the fixed point κ* = 1/2 of κ ↦ 1 − κ is exact.`);
     }
@@ -1122,7 +1122,7 @@
     if (tiny) return g.locked ? 'f(g(a₀, a₀)) = g(a₀, a₀) = 1/2' : `${ROW_NAMES[g.row]} · ${TABLES.sub.deficits[g.row]} / ${TABLES.root.deficits[g.row]}`;
     if (g.locked)
       return lens
-        ? L('自应用锁定（MODEL）：下层观察者的对角逃到外一层 A<sup>(k−1)</sup>；本源没有外一层，对角落在自己的 a₀ 行上，ψ = ψ(ψ)。', 'Self-application lock (MODEL): the diagonal of a lower observer escapes to the outer level A<sup>(k−1)</sup>; the root has no outer level, its diagonal lands on its own row a₀, and ψ = ψ(ψ).')
+        ? L('自应用模型中，目录表的扭曲对角逃到外一层 A<sup>(k−1)</sup>。右表的 a₀ 行恰与扭曲对角相同，所得不动格用 ψ = ψ(ψ) 表示。', 'In the self-application model, the catalog’s twisted diagonal escapes to the outer level A<sup>(k−1)</sup>. Row a₀ of the right-hand table matches its twisted diagonal, and ψ = ψ(ψ) represents the resulting fixed cell.')
         : L('锁定：目录表的扭曲对角不是它的任何一行，升到外一层；本源表的扭曲对角就是 a₀ 行，f(g(a₀, a₀)) = g(a₀, a₀) = 1/2。', 'Lock: the twisted diagonal of the catalog is none of its rows and rises to the outer level; the twisted diagonal of the root table is the row a₀, and f(g(a₀, a₀)) = g(a₀, a₀) = 1/2.');
     const r = g.row,
       ds = TABLES.sub.deficits[r],
@@ -1253,7 +1253,7 @@
           fig: two('n = 0：四个起点，青色环 θ* ≈ 0.7391。', 'n = 0: four starts, the cyan ring θ* ≈ 0.7391.')
         };
       return {
-        long: two(`n = ${g.k}：θₙ₊₁ = cos θₙ 把四条螺线收进青色环 θ* ≈ 0.739085（约 42.35°），每一步误差约乘以 −sin θ* ≈ −0.6736，所以螺线在环内外交替；主轨道 θ${subN(g.k)} ${approx(g.theta, 4)}。墨色蛛网在 y = cos θ 与 y = θ 之间往返；紫色方框是 κ ↦ 1 − κ 从 1/5 出发的 2-循环，它不收敛，只有 κ* = 1/2 本身不动。`, `n = ${g.k}: θₙ₊₁ = cos θₙ draws the four spirals into the cyan ring θ* ≈ 0.739085 (about 42.35°); each step multiplies the error by about −sin θ* ≈ −0.6736, so the spirals alternate inside and outside the ring; the main orbit is at θ${subN(g.k)} ${approx(g.theta, 4)}. The ink cobweb runs between y = cos θ and y = θ; the violet square is the 2-cycle of κ ↦ 1 − κ from 1/5, which does not converge: only κ* = 1/2 itself stays.`),
+        long: two(`n = ${g.k}：θₙ₊₁ = cos θₙ 把四条螺线收进青色环 θ* ≈ 0.739085（约 42.35°），整数步的带符号误差正负交替，接近 θ* 时相邻误差之比趋于 −sin θ* ≈ −0.6736。主轨道 θ${subN(g.k)} ${approx(g.theta, 4)}。墨色蛛网在 y = cos θ 与 y = θ 之间往返；紫色方框是 κ ↦ 1 − κ 从 1/5 出发的 2-循环，它不收敛，只有 κ* = 1/2 本身不动。`, `n = ${g.k}: θₙ₊₁ = cos θₙ draws the four spirals into the cyan ring θ* ≈ 0.739085 (about 42.35°); the signed errors alternate at integer steps. Near θ*, their successive ratio approaches −sin θ* ≈ −0.6736. The main orbit is at θ${subN(g.k)} ${approx(g.theta, 4)}. The ink cobweb runs between y = cos θ and y = θ; the violet square is the 2-cycle of κ ↦ 1 − κ from 1/5, which does not converge: only κ* = 1/2 itself stays.`),
         fig: two(`n = ${g.k}：四条螺线收向 θ* ≈ 0.7391，最远还差 ${approx(g.maxErr, 4)}。`, `n = ${g.k}: four spirals close in on θ* ≈ 0.7391, at most ${approx(g.maxErr, 4)} away.`)
       };
     }
@@ -1656,7 +1656,7 @@
       });
     } else if (s === 'funnel') {
       const g0 = m.funnel;
-      $('plotTitle').innerHTML = marks(L('迭代次数 n 上：四条轨道的误差 |θₙ − θ*| 都在 Lean 的误差界 (sin 1)ⁿ⁻²(1 − θ*) 之下，并交替变号收缩', 'Over the iterations n: the errors |θₙ − θ*| of the four orbits all stay under the Lean bound (sin 1)ⁿ⁻²(1 − θ*), shrinking with alternating sign'));
+      $('plotTitle').innerHTML = marks(L('四条轨道的绝对误差 |θₙ − θ*| 在 n ≥ 2 时至多为 Lean 误差界 (sin 1)ⁿ⁻²(1 − θ*)', 'For n ≥ 2, the absolute errors |θₙ − θ*| of all four orbits are at most the Lean bound (sin 1)ⁿ⁻²(1 − θ*)'));
       $('plotMeta').innerHTML = marks(g0.f ? `n ${approx(g0.v, 2)}` : `n = ${g0.k}`);
       strip(cv, [[P.magenta, '|θₙ − θ*| · θ₀ = 0, 1.2'], [P.violet, '|θₙ − θ*| · θ₀ = π/2, arctan(1/√2)'], [P.ink, L('Lean 误差界', 'Lean error bound'), 'dash'], NOW], [-0.2, 10.2], 0, 0.9, { xTicks: [0, 2, 4, 6, 8, 10].map((n) => [n, String(n)]), yTicks: [[0, '0'], [0.25, '0.25'], [0.5, '0.5'], [0.75, '0.75']] }, (g) => {
         STARTS.forEach((st) => g.line(st.orbit.map((t, n) => [n, abs(t - THETA_STAR)]), st.col === 'violet' ? P.violet : P.magenta, { width: 1.6 }));
@@ -1680,13 +1680,13 @@
   function readNote() {
     switch (state.scene) {
       case 'berry':
-        return L('对 b = (q, q, p)、n² = 2q² + p²：detGram3(e₁, b, e₂) = 1 − 2q²/n² = p²/n²，这也是 b 在 e₃ 上的读数。同一个三角形的立体角满足 tan(Ω/2) = p/(n + 2q)，自旋 1/2 的贝里相位是 −Ω/2。读数 κ(·, e₁) 这样的 0 上链沿每条路径的边差之和都是 −1，分不出路径；曲率才分得出。', 'For b = (q, q, p) with n² = 2q² + p²: detGram3(e₁, b, e₂) = 1 − 2q²/n² = p²/n², which is also the reading of b on e₃. The solid angle of the same triangle satisfies tan(Ω/2) = p/(n + 2q), and the spin-1/2 Berry phase is −Ω/2. A 0-cochain such as the reading κ(·, e₁) has edge differences adding up to −1 along every path and cannot tell the paths apart; the curvature can.');
+        return L('对 b = (q, q, p)、n² = 2q² + p²：detGram3(e₁, b, e₂) = 1 − 2q²/n² = p²/n²，这也是 b 在 e₃ 上的读数。沿 e₁ → e₂ → b/n → e₁ 的闭环，有向立体角满足 tan(Ω/2) = p/(n + 2q)，自旋 1/2 的贝里相位是 −Ω/2。读数 κ(·, e₁) 这样的 0 上链沿每条路径的边差之和都是 −1，分不出路径；曲率才分得出。', 'For b = (q, q, p) with n² = 2q² + p²: detGram3(e₁, b, e₂) = 1 − 2q²/n² = p²/n², which is also the reading of b on e₃. For the loop e₁ → e₂ → b/n → e₁, the oriented solid angle satisfies tan(Ω/2) = p/(n + 2q) and the spin-1/2 Berry phase is −Ω/2. A 0-cochain such as the reading κ(·, e₁) has edge differences adding up to −1 along every path and cannot tell the paths apart; the curvature can.');
       case 'well':
         return L('井形 κ(r) = κ<sub>attn</sub>/(1 + (r/w)²) 是射影圆读数 κ = 1/(1 + x²) 乘以 κ<sub>attn</sub>，x = r/w；在 x = 1 处它的二阶射流是 κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩。比较预算按 FRACTRAN [3/2, 5/2] 记账：30 个单位里有 30κ<sub>attn</sub> 个从 2 移到 3，第二条规则永远轮不到，指数之和始终是 30。', 'The well κ(r) = κ<sub>attn</sub>/(1 + (r/w)²) is the projective-circle reading κ = 1/(1 + x²) times κ<sub>attn</sub>, with x = r/w; at x = 1 its second-order jet is κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩. The comparison budget is kept by FRACTRAN [3/2, 5/2]: 30κ<sub>attn</sub> of 30 units move from 2 to 3, the second rule never gets its turn, and the exponents always add up to 30.');
       case 'escape':
         return L('canEscape ⇔ localCounterAttn + higherDimBorrow &gt; spatialWellPull，即 1/5 + b₃ &gt; 3/5 ⇔ b₃ &gt; 2/5。拱是代价 Δκ₃ = detGram3(e₁, [q:q:p], e₂) 不超过 b₃ 的最高站点：b₃ = 0、1/4、1/2、3/4 依次取 [1:1:0]、[2:2:1]、[1:1:1]、[1:1:2]，代价 0、1/9、1/3、2/3。', 'canEscape ⇔ localCounterAttn + higherDimBorrow &gt; spatialWellPull, that is 1/5 + b₃ &gt; 3/5 ⇔ b₃ &gt; 2/5. The arch is the highest station whose tax Δκ₃ = detGram3(e₁, [q:q:p], e₂) does not exceed b₃: b₃ = 0, 1/4, 1/2 and 3/4 take [1:1:0], [2:2:1], [1:1:1] and [1:1:2] at the taxes 0, 1/9, 1/3 and 2/3.');
       case 'funnel':
-        return L('cos 在两步之内把任何实数送进 [cos 1, 1]，在那里是常数 sin 1 &lt; 1 的压缩，所以从任何起点出发都收敛到唯一的 θ*；相邻误差之比趋于 −sin θ* ≈ −0.6736。有理映射 κ ↦ 1 − κ 的导数是 −1，不是压缩：它的不动点 κ* = 1/2 是精确的，别的起点却只会来回往返。', 'Within two steps cos sends every real number into [cos 1, 1], where it contracts with the constant sin 1 &lt; 1, so every start converges to the unique θ*; the ratio of consecutive errors tends to −sin θ* ≈ −0.6736. The rational map κ ↦ 1 − κ has derivative −1 and is no contraction: its fixed point κ* = 1/2 is exact, but every other start only swings back and forth.');
+        return L('cos 在两步之内把任何实数送进 [cos 1, 1]，在那里是常数 sin 1 &lt; 1 的压缩，所以从任何起点出发都收敛到唯一的 θ*。若轨道始终未到达 θ*，相邻带符号误差之比趋于 −sin θ* ≈ −0.6736。有理映射 κ ↦ 1 − κ 的导数是 −1，不是压缩：它的不动点 κ* = 1/2 是精确的，别的起点却只会来回往返。', 'Within two steps cos sends every real number into [cos 1, 1], where it contracts with the constant sin 1 &lt; 1, so every start converges to the unique θ*. If the orbit never reaches θ*, the ratio of consecutive signed errors tends to −sin θ* ≈ −0.6736. The rational map κ ↦ 1 − κ has derivative −1 and is no contraction: its fixed point κ* = 1/2 is exact, but every other start only swings back and forth.');
       default:
         return L('扭曲对角 diagonal(f, g)(a) = f(g(a, a)) 与第 a 行在第 a 格一定不同，除非 g(a, a) 是 f 的不动点。f(κ) = 1 − κ 在 {0, 1} 上没有不动点，所以这样的表都让对角逃出（Lean 陈述的第 (3) 条）；在 {0, 1/2, 1} 上，只要有一行落在扭曲对角上，它的对角格就是 1/2。', 'The twisted diagonal diagonal(f, g)(a) = f(g(a, a)) differs from row a in cell a unless g(a, a) is a fixed point of f. f(κ) = 1 − κ has no fixed point on {0, 1}, so every such table lets the diagonal escape (part (3) of the Lean statement); on {0, 1/2, 1}, whenever a row lands on the twisted diagonal, its diagonal cell is 1/2.');
     }
