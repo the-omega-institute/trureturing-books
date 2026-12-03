@@ -8,6 +8,12 @@
 
 §30.9 的膨胀矩阵把 $(S,M)$ 变为 $(7S+6M,S+M)$，两类计数中 Mystic 的极限占比为 $4-\sqrt{15}$。若固定一个规则，每步从有限长八分体记录输出一个符号，该符号的频率必在 $\tfrac14\mathbb Z+\beta\mathbb Z$ 中，因为每个被选记录对应以上述分界点为端点的区间。由盖尔丰德–施奈德定理，$\beta$ 是超越数：若 $2\beta$ 为无理代数数，取 $\log(-1)=i\pi$，则 $(-1)^{2\beta}=z_0$ 应为超越数。这个频率群不含无理代数数，从而排除了用这种规则产生上述 Mystic 占比的途径。Chair44 的八个单位立方格中占七格，计量的是原型的空间体积；相邻原型怎样拼合还取决于接触规则。这些推导依赖指定的旋子与观测规则，独立于冻结的经典黎曼猜想。[§30.9](https://github.com/the-omega-institute/trureturing-books/blob/c9367175d4b4cd10c88fc143dae21d827b20540a/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [盖尔丰德原文](https://www.mathnet.ru/eng/im4924) · [整数复算](https://github.com/the-omega-institute/trureturing-books/blob/f8d665c4bb202da05e50fa71dd6ce9386a6ff90e/books/omega-unification/replay/prime-octant-itinerary.py)
 
+`MODEL` 把 §30.9.2 中反复嵌入第二个子槽的 $\Delta$ 根记为地址零，从每个正整数地址 $n$ 向右读含起点在内的 25 格。固定标定后，旋量的负号读数等价于 $0<\{(n+289)\alpha+(1-\alpha)/6\}<d$，其中 $\alpha=4-\sqrt{15}$，$d=\alpha^4=496\alpha-63$。[窗口标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364536935)
+
+`ARGUED` 同一符号行换一把等距刻尺，累计误差会怎样？从任一正地址出发，每隔 $q$ 格取样，记 $N$ 次采样的命中数为 $C(N)$。任何正整数步长都给极限频率 $d$。而 $|C(N)-Nd|$ 对所有 $N$ 有界的充要条件是 $q\mid496$。采样相位每步转过 $q\alpha$ 圈。若 $q\mid496$，窗的两个端点在圆周上相隔 $496/q$ 个采样步，计数和中的内部项相消；反向由无理转动的区间判据得到。逐格读取时，在所有起点和窗长上取绝对误差的上确界，得到 $1+495d$；每隔三格读取时，每个余类自身的绝对误差都无界。[步长判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364972925) · [连续窗的锐界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364934863)
+
+`CERT` 在地址 $1$ 至 $208{,}320{,}102$ 上，三个模 $3$ 余类按 $1,2,0$ 的顺序分别命中 $18{,}066$、$18{,}084$、$18{,}072$ 次。第二列比线性预期多约 $10.07$ 次，三列合计只多约 $0.21$ 次。[两种精确整数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365077514)
+
 若观察者只登记出现过哪些有标号的连续瓦片，有限窗口能多早看出水平条带的周期？`MODEL` 取 §30.9.2 的九字母双侧替换行，方向固定，每个基础瓦片计作一格。用该行的第 $n$ 阶 $\Delta$ 像词作一块，在水平方向周期重复，比较同一窗宽下两边的完整词表。
 
 `CERT` 周期块长为 63、496、3905 格时，词表首次出现差异的窗宽分别是 4、25、190 格。每次恰多出两个只在原行出现的词。例如 496 格周期行和原行拥有完全相同的 240 个 24 格词，扩大一格后两边分别有 247 和 249 个词。要核验无限行，只需展开全部 21 个合法相邻父字对，选到最短父块至少为窗宽减一的层级，每个窗口便至多横跨两个父块。这组阈值针对保留顺序的标号词；若只记录旋量终值，同一终值还可能来自不同的词。[规则、完整枚举与复算程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363872006)
@@ -51,6 +57,36 @@ $$
 取 $X=5000$，两圈分别包含 39578 和 2753443 个素数幂起点。只看一个符号时 $A_1=0.50038160\ldots$，看 93 个符号时 $A_{93}=0.51751053\ldots$。这个统计优势来自两圈的算术采样。令 $X_j=Xe^{jT}$，每种记录对应的相位区间长度为 $\ell_w$。由上面的冻结切比雪夫界，除以 $T$ 的区间质量与 $\ell_w$ 相差至多 $C f(X_j)(2/T+\ell_w)$，总质量与 $1$ 相差至多 $C f(X_j)(2/T+1)$。按实测总质量归一化后，对 $4k$ 个区间求和，就得到 $A_k-1/2=O(k\log^2 X/\sqrt X)$。因此当 $k=o(\sqrt X/\log^2 X)$ 时，最优成功率趋于 $1/2$。
 
 `MODEL` 若仪器还能相对已校准的旋子参考读取一个带符号内积，判别条件随之改变。观测记录把 $u$ 定位到长度为 $\ell$ 的区间。选该区间中点的提升作单位参考，第一圈的内积至少为 $\cos(\pi\ell/2)$，第二圈的内积至多为其相反数。两端的提升相隔 $\pi\ell$，任取单位参考，至少一个端点到参考的角距不小于 $\pi\ell/2$。因此整个连续区间上可保证的符号裕量恰为 $\cos(\pi\ell/2)$，半开端点按极限计。加性误差的绝对值严格小于该裕量时，符号判别一定正确。对所有记录取最宽区间，所得最佳一致裕量在 $k=1$ 时为 $0.92387953\ldots$，在 $k=93$ 时为 $0.99998767\ldots$。这里需要可测的相对符号和按记录选取参考的能力。[两圈素数幂筛法与符号裕量](https://github.com/the-omega-institute/trureturing-books/blob/b87c52a1e02becb8ba78c435f97624efb1d48cac/books/omega-unification/replay/prime-octant-log-clock.py)
+
+### 哪些缺弧会改变旋量读数，哪些只会延长回返？ {#ou-octahedral-missing-arc-spin-returns}
+
+`MODEL` 三个坐标大圆切出的八个三角面共有六个轴端点、十二条短弧。指定从正交单位轴 $v$ 到 $w$ 时沿短弧转动，取连续提升 $(1+v\times w)/\sqrt2$。固定起轴 $v_0$、初始提升 $+1$ 和保留相对极性的参照，按行进次序把每个边提升左乘到当前旋量。回到 $v_0$ 时可记录完整带号旋量，也可只报告它与 $1$ 的实内积。[沿弧输运与带号参照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363153425)
+
+`ARGUED` 完整八面体的八种相位已在第 3 章由面回路推出。取同一正向约定，单面生成元为 $g=(1+v_0)/\sqrt2$。这里的带号实内积给 $\operatorname{Re}(g^k)=\cos(k\pi/4)$，与该节校准后的单次余弦均值有同一取值表。接下来比较删弧后还剩哪些读数。[完整八面体的相位与余弦值](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-octahedral-phase-readout)
+
+`ARGUED` 若删掉若干弧后六点仍连通，就把共用一条已删弧的相邻面合并。已删弧在对偶立方体上组成森林。设各面域含 $s_1,\ldots,s_r$ 个原始三角面。共边反向抵消，各面域的边界带回起轴后得到 $g^{s_i}$，并生成全部闭路旋量。因此可达的带号终值共有 $8/\gcd(8,s_1,\ldots,s_r)$ 种。从八种减到四种、两种、一种，最少分别删四、六、七条弧。各下界分别由对偶森林的四个两点分量、两个四点分量，以及一棵覆盖全部八面的树达到。若只取实部，$8,4,2,1$ 种带号终值分别给出 $5,3,2,1$ 个读数，因为每个子群中只有互逆的旋量共用同一实部。只余两种时，三维标架在每条闭路上都复原，实部仍可用 $+1$ 和 $-1$ 分辨这两种终值。[面域公式与删边下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363153425)
+
+`MODEL` 每走过一条保留的短弧计一拍。六个轴端点都可单独选作起点。下面从三条坐标大圆各删一弧，比较回到起轴且旋量为 $-1$ 的最短拍数。[短弧计时协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363218736)
+
+`ARGUED` 在单位旋量三球上每拍走过 $\pi/4$，而 $+1$ 与 $-1$ 相距 $\pi$。四拍取等要求沿同一大圆半弧连续前行，因此四个带向的空间转动轴相同。这样的路线恰是沿一个完整的坐标大圆走一周，给出删弧前的四拍最短回返。三条坐标大圆各断一弧后，四拍回路消失。奇数 $t$ 拍的归一化因子 $2^{t/2}$ 无理，整数四元数分子无法给出 $-1$，所以至少需要六拍。三条删弧至多触及六个三角面，对偶立方体至少四条边才成圈，故保留图仍连通。完整三角面仍给出生成元 $g$。[四拍取等与奇数拍排除](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363218736)
+
+`CERT` 三条大圆各删一弧时，$64$ 种带标号删法与六个起轴的每一种组合都在第六拍首次返回 $-1$。最短有向路线有两条或六条，取决于删弧在各轴上是否使用相反端点。[附录的分类与整数递推](appendix-a-complementary-calibration-design.md#ou-paired-prime-octant-route-replay) · [固定版本复算](https://github.com/the-omega-institute/trureturing-books/blob/ce9cc74b3fd7170784f5af74645891b81e6268ed/books/omega-unification/replay/prime-octant-itinerary.py?plain=1#L32-L79)
+
+`ARGUED` 六拍负号闭路恰好遍历六轴各一次。这种简单圈把球面分成两个六边形圆盘，每侧含四个三角面，故总提升为 $g^4=-1$。若六拍闭路有一步沿上一步的弧反向折返（包含首尾相接处），消去这两步后只剩四拍。若没有折返却重复经过一个顶点，可从重复处把闭路分成两个三角圈，所得指数只能是 $-2,0,2$。重选起点只会共轭总旋量，保持中心元素 $-1$。[六拍负号与六顶点圈的等价](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363285799)
+
+### 有理射线细分后的相位 {#ou-second-level-octahedral-phase}
+
+`MODEL` 恢复全部粗格路线，在一个根八分体中开放二级三角网，仍用同一带向基轴和初始提升 $+1$。每段都取最短空间转动的正实部提升。非正交端点 $v,w$ 的公式为 $(1+v\cdot w+v\times w)/\sqrt{2(1+v\cdot w)}$。走原有粗弧时可沿同一大圆依次走过细分后的各段。任选二级十六胞中的一个非空真子集。对每个入选小胞，从基轴沿粗格及细网前往小胞，正向绕其边界一周，再沿连接路返回。记这些回路的乘积为 $u$。[粗格上的八相位](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363153425) · [二级三角网的构造](https://github.com/the-omega-institute/trureturing-books/blob/564dc95d2aa9c834fa4dec8e1e603b83d58b899f/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md?plain=1#L312-L348)
+
+`ARGUED` 每条短大圆弧的最短空间转动平行输运切标架，所以 $u$ 在基点切平面的旋转角模一整圈等于所选小胞的球面面积之和 $E$。在绕基轴的旋量圆上写成复数，就是 $u^2=Z=e^{iE}$。[面积与平行输运](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363280319)
+
+`MODEL` 若从所选小胞另算一个精确代数读数，重复同一组回路 $m$ 次后可报告 $\rho(Z^{24m})$。输入是这十六个小胞的精确代数相位 $z_j=(S_j+i d_j)/(S_j-i d_j)$，其中 $S_j,d_j$ 由对应胞的三个整数顶点按 §30.7 的半角公式计算。约化 $\rho$ 作用在由 $\mathbb Z$、$i,\sqrt2,\sqrt3,\sqrt5$ 及五类分母的逆元生成的环上。它以 $475,909,-259,-632$ 分别替代四个根并模 $3049$ 运算。[模域读数的代入值](https://github.com/the-omega-institute/trureturing-books/blob/564dc95d2aa9c834fa4dec8e1e603b83d58b899f/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md?plain=1#L330-L356)
+
+`CERT` 对五类小胞，类数为 $(3,6,3,3,1)$。五类分母的代入值均非零。指定约化把各类单胞相位的第 $24$ 次幂送到阶为 $127$ 的 $1947$ 的幂。对十六胞的 $65\,534$ 个非空真子集，复算所得 $\rho(Z^{24})$ 均为非单位元，因此 $\rho(Z^{24m})$ 恰在 $m=127$ 时首次回到 $m=0$ 的值 $1$。[二级胞表与同余](https://github.com/the-omega-institute/trureturing-books/blob/564dc95d2aa9c834fa4dec8e1e603b83d58b899f/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md?plain=1#L330-L362) · [原评论中的子集与阶数 Python 复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363280319)
+
+`ARGUED` 这十六胞的 $Z$ 属于 $\mathbb Q(i,\sqrt2,\sqrt3,\sqrt5)$。该域中单位根的阶整除 $24$。上述证书给出 $\rho(Z^{24})\ne1$，故 $Z$ 具有无穷阶，$E/(4\pi)$ 无理。反复走同一组回路使旋量 $u^m$ 在定轴相位圆上稠密，任意正整数 $m$ 都有 $u^m\ne\pm1$。粗格一面回路 $g$ 与 $u$ 交换，两者的循环子群仅交于单位元，因而这两个操作生成 $C_8\times\mathbb Z$。[单位根阶数与面积分类](https://github.com/the-omega-institute/trureturing-books/blob/564dc95d2aa9c834fa4dec8e1e603b83d58b899f/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md?plain=1#L352-L362) · [定轴旋量的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363280319)
+
+回到两圈对数钟的实验，下面将带号内积的参照进一步限定为由一枚双侧门制备。
 
 ### 参考只能由 64 卦门制备时 {#ou-native-spin-reference}
 
