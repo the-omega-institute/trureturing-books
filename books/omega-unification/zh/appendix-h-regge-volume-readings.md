@@ -240,7 +240,23 @@ $$
 
 ## 远端参考下的合流配分读数 {#sec-ou-appa-regge-distant-reference}
 
-若两支共用完整的倾斜前联合律，可另用相对配分判别。沿用第 10 章的等模反号三槽模型，取 $k=1$。记 $J=[d,e]$，$a=15/8$、$A=5$、$H=10^{-3}$、$\sigma=d+a>0$，$0<h\le H$、$B>e+1$，$f(t)=L(t)-L(B)$，$L=\log(Z_+/Z_-)$。以 $X_1,X_2$ 表示形状为 $-1,2$ 时的条件补偿速率。令 $W$ 与 $X_1$ 独立，且为均值 $4/[\pi^2(2n-1)^2]$ 的相互独立指数变量之和，令 $\nu=\operatorname{law}(X_2)-\operatorname{law}(X_1+h^2W)$。双曲余弦乘积给 $\mathbb E e^{-sW}=\operatorname{sech}\sqrt s$。写 $F_h(z)=\int_0^\infty e^{-zv}w_h(v)\,dv$，其中 $w_h(v)=e^{-h^2v}\sinh(h\sqrt v)\cosh(h\sqrt v)/h$。两形状的权分别为 $2/3,1/3$，故 $Z_+-Z_-=(4h/3)\int F_h(t+y)\,d\nu(y)$。在参考点 $B$ 消元后，$R(t)=Z_+(t)-e^{L(B)}Z_-(t)=(4h/3)\int K(t,y)\,d\nu(y)$，其中 $K(t,y)=F_h(t+y)-[Z_-(t)/Z_-(B)]F_h(B+y)$。 [双曲余弦乘积](https://dlmf.nist.gov/4.36.E2)
+若两支共用完整的倾斜前联合律，可另用相对配分判别。沿用第 10 章的等模反号三槽模型，取 $k=1$。记 $J=[d,e]$，$a=15/8$、$A=5$、$H=10^{-3}$、$\sigma=d+a>0$，$0<h\le H$、$B>e+1$，$f(t)=L(t)-L(B)$，$L=\log(Z_+/Z_-)$。以 $X_1,X_2$ 表示形状为 $-1,2$ 时的条件补偿速率。令 $W$ 与 $X_1$ 独立，且为均值 $4/[\pi^2(2n-1)^2]$ 的相互独立指数变量之和，令 $\nu=\operatorname{law}(X_2)-\operatorname{law}(X_1+h^2W)$。双曲余弦乘积给 $\mathbb E e^{-sW}=\operatorname{sech}\sqrt s$。写 $F_h(z)=\int_0^\infty e^{-zv}w_h(v)\,dv$，其中 $w_h(v)=e^{-h^2v}\sinh(h\sqrt v)\cosh(h\sqrt v)/h$。两形状的权分别为 $2/3,1/3$，故 $Z_+-Z_-=(4h/3)\int F_h(t+y)\,d\nu(y)$。 [双曲余弦乘积](https://dlmf.nist.gov/4.36.E2)
+
+这个消元也解释了固定速率槽数的作用（手工推导，`ARGUED`）。记 $g_\pm(b,v)=e^{-(b+h^2)v}\mathbb E e^{-Xv\pm hT\sqrt v}$，归一体积律为 $P_\pm(b,dv)=g_\pm(b,v)\,dv/Z_\pm(b)$。在固定 $b$，若两个归一体积律相等，则 $g_+$ 和 $g_-$ 成比例。它们在 $v=0$ 的极限均为 $1$，故比例为 $1$。从两支密度相减可提出 $(4h/3)e^{-bv}w_h(v)$，余下 $X_2$ 与 $X_1+h^2W$ 两个速率律的拉普拉斯变换之差。于是精确相合等价于这两个速率律相等。$W$ 含一个无界指数变量，故有界速率律不可能满足这个条件。
+
+取 $x_0=7/2$、$D=3/2$ 和 $X_1=x_0$。先把 $X_2$ 制成 $x_0+h^2\min(W,D/h^2)$，写 $E_h=e^{-\lambda D/h^2}$，其中 $\lambda=\pi^2/4$。将 $W$ 拆成第一指数变量和独立余和 $S$。对 $s\ge0$，$e^{\lambda s}\Pr(W>s)=\mathbb E\min(e^{\lambda S},e^{\lambda s})$，从而 $\Pr(W>s)\le (4/\pi)e^{-\lambda s}$。常数由 $\mathbb E e^{\lambda S}=\prod_{j\ge2}(1-(2j-1)^{-2})^{-1}=4/\pi$ 给出，可在圆余弦乘积中提出第一因子后取极限。截尾改变的拉普拉斯变换在提出 $e^{-x_0v}$ 后等于 $h^2v e^{-Dv}\int_0^\infty e^{-h^2vu}\Pr(W>D/h^2+u)\,du$。代入密度差，并用 $w_h(v)\le\sqrt v$，在 $b\ge-7/4$ 得到
+$$
+\|g_+-g_-\|_1\le
+\frac{4}{3}\frac{4/\pi}{\lambda}
+\frac{\Gamma(5/2)}{(b+x_0+D)^{5/2}}h^3E_h<2h^3E_h .
+$$
+这里 $w_h(v)\le\sqrt v$ 来自 $\sinh(2z)/(2z)\le e^{z^2}$ 的逐项系数比较。 [圆余弦乘积](https://dlmf.nist.gov/4.22.E2)
+
+取 $n=\lceil3/h^2\rceil$，以 $n$ 点正 Gauss 求积替代截尾后的 $X_2$，复制其零至 $2n-1$ 次矩。节点是该概率律的首一 $n$ 次正交多项式的根，均在 $[x_0,x_0+D]$ 内。以 Lagrange 基平方的积分给出严格正的权重。加上 $X_1$ 共至多 $n+1$ 槽。以 $x_0+D/2$ 为中心展开 $e^{-yv}$，两律复制的各项抵消，余项之差至多为 $2e^{-x_0v}(Dv/2)^{2n}/(2n)!$。用 $v^{2n}/(2n)!\le e^{3v/2}(3/2)^{-2n}$ 积分，密度差的 $L^1$ 改变量小于 $22h\,2^{-2n}$。由 $6\log2-\lambda D>1/4$ 和 $e^{-1/(4h^2)}\le384h^6$，当 $h\le10^{-3}$ 时改变量小于 $h^3E_h/10000$。因此 $\|g_+-g_-\|_1\le3h^3E_h$，也给出同样的绝对配分差上界。
+
+在 $J=[-7/4,2201/100]$，Jensen 不等式给 $Z_\pm\ge(b+5+h^2)^{-1}>1/28$。归一化的三角不等式给 $\operatorname{TV}(P_+,P_-)\le \|g_+-g_-\|_1/Z_+\le84h^3E_h$。这个上界同时控制任意体积事件的概率差，而立方耦合之差为 $2h^3$。截尾本身在 $b$ 固定时还给出配分差的正首项 $(4/3)(4/\pi)\Gamma(5/2)h^3E_h/[\lambda(b+5)^{5/2}]$，因为 $e^{\lambda s}\Pr(W>s)\to4/\pi$。有限求积的误差相对于这个首项趋于零。
+
+对固定三槽的相对配分读数，在参考点 $B$ 消元后，$R(t)=Z_+(t)-e^{L(B)}Z_-(t)=(4h/3)\int K(t,y)\,d\nu(y)$，其中 $K(t,y)=F_h(t+y)-[Z_-(t)/Z_-(B)]F_h(B+y)$。
 
 设三槽排序为 $r_1\le r_2\le r_3$，不足则重复补足。取五个速率行节点 $q=(r_1,r_2,r_2,r_3,r_3)$。从行 $(1,K[b_0],\ldots,K[b_0,\ldots,b_4])$ 中，在 $q$ 取五个速率前缀差商，再添上速率 $y$ 的取值行，取六阶行列式的负值 $Q(y)$。令 $P(y)=(y-r_1)(y-r_2)^2(y-r_3)^2$。Newton 消元表明 $Q/P$ 是完整六行差商的负行列式，含 $y$ 合流时的连续值。在行列式内保留常数列。沿末行展开为 $\ell_*+\sum_{j=0}^4\ell_j K[b_0,\ldots,b_j]$，积分时由 $\int1\,d\nu=0$ 消去常数项。
 
