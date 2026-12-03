@@ -410,6 +410,29 @@ Take $r$ to be a small fixed multiple of $(\eta/L)^{1/\alpha}$ and use the three
 
 For the lower bound, use a smooth ball perturbation of radius comparable to $(\eta/L)^{1/\alpha}$ giving target curvatures more than $2\eta$ apart. Each real comparison changes by at most $CLr^{2+\alpha}$, so at any allowed setting the two success probabilities differ by at most $C\kappa\Gamma Lr^{2+\alpha}$. Both probabilities stay uniformly away from zero and one, giving a one-shot relative entropy at most a constant times the squared difference. For any common observed history an adaptive strategy uses the same setting under both clocks. The chain rule thus bounds the relative entropy of $N$ shots by $CN\kappa^2\Gamma^2L^2r^{4+2\alpha}$. An estimator accurate on both clocks provides a test with both errors at most $\rho$. Data processing gives relative entropy at least $(1-2\rho)\log((1-\rho)/\rho)$, yielding the matching lower bound.
 
+### How do binary readings use a higher ordinate cap? {#ou-forward-clock-binary-phase-all-caps}
+
+`ARGUED`. In the same binary phase model, fix a sufficiently large $\Gamma_0$. For every $\Gamma\ge\Gamma_0$ and sufficiently small target error $\eta$, the optimal fixed shot budget is
+$$
+\Theta\!\left(\kappa^{-2}\left[
+\log(1+E_0/\eta)
++\max\!\left\{1,\frac{L^{4/\alpha}}{\Gamma^2\eta^{2+4/\alpha}}\right\}
+\log(1/\rho)\right]\right).
+$$
+The upper bound uses one batch of randomized settings to locate each real comparison, followed by a batch with recentered references. The lower bound allows arbitrary adaptive settings.
+
+Fix the three comparison settings at scale $r\asymp(\eta/L)^{1/\alpha}$ with a small fixed prefactor so that the geometric bias after inversion is at most $\eta/2$. Each real difference $D$ is enclosed in an interval of radius $S=Cr^2 E_0$ about its initial prediction. The required real accuracy is $d_*=c r^2\eta$. Set $G=\min(\Gamma,1/d_*)$. The $O(\log u)$ remainder in the Riemann–von Mangoldt count implies that a sufficiently large fixed $H$ makes every $[u,u+H]$ at sufficiently large $u$ contain a positive ordinate. The leading count increment is $H\log u/(2\pi)+O_H(1)$, with coefficient exceeding the two endpoint remainders.
+
+Draw $u$ uniformly from $[G/2,3G/4]$ and take an ordinate $\gamma\in[u,u+H]$, so $\gamma\le G$. For the difference $d$ of any two candidates in the enclosure,
+$$
+\mathbb E_\gamma |e^{i\gamma d}-1|^2\ge c\min\{(Gd)^2,1\}.
+$$
+For $|Gd|\le1$ this follows directly from $\gamma\in[G/2,G]$. Otherwise the modulus of the continuous characteristic function is $|\sin(Gd/8)/(Gd/8)|$, uniformly bounded below one. Replacing $u$ by $\gamma$ changes the $L^2$ norm by at most $H|d|\le2HS$, which is small at the chosen scale.
+
+Draw the reference phase uniformly as well. The mean squared difference between the two success probabilities is $\kappa^2\mathbb E_\gamma[1-\cos(\gamma d)]$. Minimize empirical squared error on a grid with spacing at most $a_0/G$. A candidate farther than $c_b/G$ from the truth has expected loss exceeding that of the nearest grid point by at least $c\kappa^2$. Here $c_b$ is small and fixed and $a_0$ is smaller. The single-shot loss differences have range $O(\kappa)$. Hoeffding's inequality and a union bound over the grid localize the difference to $c_b/G$ with $O(\kappa^{-2}[\log(1+GS)+\log(1/\rho)])$ shots. When the enclosure is already that narrow, use its center. Recenter the reference at the resulting estimate, choose $\gamma\in[G/2,G]$, and apply the preceding arcsine method to reach $d_*$. This costs $O(\kappa^{-2}(Gd_*)^{-2}\log(1/\rho))$ shots. The two batches suffice for all three settings, and $GS\le S/d_*$ gives the claimed order.
+
+For the lower bound, pack the feasible curvature ball in the centered prior with targets separated by more than $2\eta$. There are at least $c(E_0/\eta)^3$ targets. Fano's inequality requires $\Omega(\log(1+E_0/\eta))$ mutual information. The relative entropy to a fair coin is at most $4\kappa^2$, which bounds the conditional mutual information per shot for every adaptive setting. Separately, the preceding single-ball perturbation gives relative entropy per shot at most $C\kappa^2\min\{1,\Gamma^2 L^2 r^{4+2\alpha}\}$. Testing the two clocks requires total relative entropy $\Omega(\log(1/\rho))$. Substituting $r\asymp(\eta/L)^{1/\alpha}$ gives the second term.
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
