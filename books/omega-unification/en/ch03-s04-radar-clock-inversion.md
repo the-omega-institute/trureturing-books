@@ -59,6 +59,66 @@ For orthonormal guides with an absolute timing error at most $\epsilon$ per trip
 
 Start with finite measurements at three stations, then let the outer sphere receive echoes over a continuous range of impact parameters. This scan determines both the shell volume and the local radial ruler, with different sensitivities to timing errors.
 
+<a id="mirror-arc-shell-static-clocks-radar"></a>
+
+**If the rational clock law of the minimal arc body is prescribed as a gravitational redshift, how can its spatial geometry be tested?** `MODEL` Set $c=1$ and choose unit scale. Label the spherical shells at $0\le r<1$ by their calibrated areas $4\pi r^2$. Take a static spherically symmetric metric $ds^2=-N(r)^2dt^2+B(r)dr^2+r^2d\Omega^2$, with $t$ read by the central clock. Prescribe $N(r)=\sqrt{1-r^2}$. Under $r=2\nu/(1+\nu^2)$, a clock at rest on its shell has rate $\dot\tau=N=(1-\nu^2)/(1+\nu^2)$ relative to the center, for $0\le\nu<1$.
+
+`ARGUED` Choose $B_0(r)=1$ or $B_1(r)=1/(1-r^2)$. Both give the same stationary rate and shell area at every calibrated radius. Their proper radial distances from the center are $r$ and $\arcsin r$. Setting $r=\sin\chi$ in the second case gives the spatial line element $d\chi^2+\sin^2\chi\,d\Omega^2$. The first case has flat spatial slices. Reflect a radial light pulse promptly at the shell and measure the round-trip duration $E(r)$ on the central clock. The radial null condition gives
+$$
+E(r)=2\int_0^r\frac{\sqrt{B(u)}}{N(u)}\,du .
+$$
+At $\nu=1/2$, or $r=4/5$, both shell clocks run at $3/5$ while the echo times are $2\arcsin(4/5)$ and $\log9$. With the entire echo curve and the stationary rate law known, $B(r)=[N(r)E'(r)/2]^2$. The shell clock rate fixes the temporal metric coefficient and radial radar measures the radial spatial coefficient. This model prescribes kinematic metrics. Matter sources and gravitational field equations require additional physical input.
+
+Here the radial coefficient $B$ is the square of the radial ruler $A$ in the three-station experiment below. The two line elements use opposite overall sign conventions.
+
+## Finite radial echoes and shell volume
+
+<a id="mirror-shell-finite-echo-volume-blindness"></a>
+
+**What spatial changes can remain between finitely many stations measuring [stationary shell clocks and radial light echoes](#mirror-arc-shell-static-clocks-radar)?** `MODEL` Hold fixed the areal radius $r$ and stationary rate $N(r)=\sqrt{1-r^2}$. Write $q(r)=\sqrt{B(r)}/N(r)>0$. The central round-trip travel time is $E(r)=2\int_0^r q(u)\,du$. Choose an open interval $I$ inside $0<r<\sqrt{2/3}$ containing no station, and a nonzero, nonnegative smooth function $b$ compactly supported inside $I$.
+
+`ARGUED` Replace $q$ by $q_\eta=q+\eta b'$ for sufficiently small $\eta>0$ and set $B_\eta=(Nq_\eta)^2$. The new density stays positive. The exact change in echo time is $2\eta b(r)$, so all original stations give identical echoes, and stationary clock rates agree at every radius. B zero clock coupled only to these sampled echo times gives identical phases at every individual ordinate of the full spectrum. Yet the proper radial thickness and spatial volume of $I$ change in opposite directions:
+$$
+\Delta\ell=-\eta\int_I N'b\,dr>0,\qquad
+\Delta V=-4\pi\eta\int_I (r^2N)'b\,dr<0 .
+$$
+Here $N'=-r/N$ and $(r^2N)'=r(2-3r^2)/N$. Both formulas follow by integration by parts with zero boundary terms. With identical shell areas, stationary rates and finite echo records, the intervening shell can become thicker while its total volume decreases.
+
+<a id="mirror-shell-echo-distance-volume-region"></a>
+
+**How tightly do a [fixed echo duration](#mirror-shell-finite-echo-volume-blindness) and a measured radial thickness bound shell volume?** `MODEL` Take two shells with $0\le a<b<1$ and write half their echo-time difference as $M=\int_a^b q(r)\,dr$. Normalize thickness and volume by $u=\ell/M$ and $w=V/(4\pi M)$. Under the probability measure $q(r)\,dr/M$, the identities $\sqrt B=Nq$ and $r^2=1-N^2$ give
+$$
+u=\mathbb E N,\qquad w=\mathbb E f(N),\qquad f(z)=z-z^3 .
+$$
+
+`ARGUED` Let $\alpha=N(b)$ and $\beta=N(a)$, and let $H$ be the line joining $(\alpha,f(\alpha))$ to $(\beta,f(\beta))$. The closure of the attainable readings is exactly $\alpha\le u\le\beta$ and $H(u)\le w\le f(u)$. Strict concavity gives the upper bound. The graph lying above its endpoint chord gives the lower one. B point mass at $N=u$ gives the upper boundary. An endpoint mixture with the same mean gives the lower one. Mixing these two laws fills the whole vertical segment. Smooth positive densities with the prescribed total mass approximate these ideal measures, and everywhere positive densities satisfy strict inequalities.
+
+For $a=0$ and $b=4/5$, a reading of $u=4/5$ gives the limiting range $24/125\le w\le36/125$. To keep this interior mean exact while approaching a boundary, take smooth approximations with nearby means on opposite sides and mix them to attain the target mean. B quantitative volume interval remains even after measuring radial thickness.
+
+## Transport and angular aperture on sector paths
+
+<a id="mirror-shell-radial-angular-sector-holonomy"></a>
+
+**Starting and ending at the same points, does going radially and then around an arc give the same pointer direction as taking the arc first?** `MODEL` In the equatorial plane of a static spherical spatial slice take $0<a<b$. In areal radius $r$ and azimuth $\phi$ the metric is $B(r)dr^2+r^2d\phi^2$. Each itinerary from $(a,0)$ to $(b,\theta)$ makes one right-angle join. Read the pointer in the oriented orthonormal frame $e_r=B^{-1/2}\partial_r,\ e_\phi=r^{-1}\partial_\phi$ at each end, using spatial Levi-Civita parallel transport along the routes.
+
+`ARGUED` Write $C(r)=1/\sqrt{B(r)}$. The frame is parallel along a radius. Along an arc, $\nabla_{\partial_\phi} e_r=C(r)e_\phi$, so a parallel pointer changes angle relative to the frame by $-C(r)\,d\phi$. Subtracting the arc-first reading from the radial-first reading gives the signed angle
+$$
+\sigma(\theta)=\theta [C(a)-C(b)] \pmod {2\pi}.
+$$
+For $a=3/5$, $b=4/5$ and $\theta=\pi/2$, the [two metrics with identical stationary clock rates](#mirror-arc-shell-static-clocks-radar) give zero on the flat slice and $\pi/10$ on the slice with $B=(1-r^2)^{-1}$.
+
+If a [metric perturbation](#mirror-shell-finite-echo-volume-blindness) is supported strictly between the original stations, then $C$ agrees at those stations. Every finite itinerary built from radial legs and arcs on the observed shells has the same total pointer angle in both metrics. Each arc probes $C$ only at its own radius and the radial legs contribute zero frame rotation. Radial thickness and volume between observed shells can still differ.
+
+<a id="mirror-shell-quarter-and-rational-oblique-sector"></a>
+
+**Does enlarging the [orthogonal sector](#mirror-shell-radial-angular-sector-holonomy) from a quarter turn to two quarter turns read out the entire transport coefficient?** `MODEL` Let $D=C(a)-C(b)$ be the unknown real coefficient between the two shells. Represent the signed pointer difference at aperture $\theta$ by the unit complex reading $z_\theta=\exp(i\theta D)$. The quarter-turn and half-turn readings are both invariant under $D\mapsto D+4k$ for integer $k$.
+
+`ARGUED` Add the rational unit direction $(\cos\theta,\sin\theta)=(3/5,4/5)$. If $\theta/\pi$ were rational, $e^{i\theta}$ would be a root of unity, so $2\cos\theta=e^{i\theta}+e^{-i\theta}$ would be a rational algebraic integer and hence an integer. Its value is $6/5$. Equal quarter-turn readings force the two parameters to differ by $4k$. Equal oblique readings would then require $4k\theta\in2\pi\mathbb Z$, forcing $k=0$. The two exact apertures together determine the real coefficient $D$ uniquely.
+
+Suppose the quarter-turn reading is exact and prior bounds limit differences between candidates to $4k$ with $|k|\le K$ for some $K\ge1$. Distinct oblique readings then have separation at least $2\min_{1\le k\le K}|\sin(2k\theta)|>0$. Complex measurement error strictly smaller than half that lower bound permits discrimination. As the allowed range grows without bound, integer multiples $2k\theta/\pi$ can approach integers arbitrarily closely, so there is no uniform positive separation. The direction of observation resolves the exact ambiguity. Instrument error and parameter range determine practical resolution.
+
+## From fixed stations to grazing echoes
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 **If stationary clocks and radar echoes agree at three spherical stations, do the enclosed shells have equal proper volumes?** `MODEL` On $1\le r\le3$ use the static metric $N(r)^2dt^2-A(r)^2dr^2-r^2d\Omega^2$, with $c=N(1)=1$. The sphere area $4\pi r^2$ calibrates the stations' positions. On slices orthogonal to the stationary observers the shell volume is $V=4\pi\int_1^3 A r^2\,dr$. The source clock at $r=1$ records the round-trip time $T(r)=2\int_1^r A/N\,dr$ for radial reflection. This kinematic comparison leaves the stress tensor and gravitational field equations unspecified.
@@ -249,6 +309,31 @@ Both arms are at rest at the ends of each lap. In arclength $\ell=Lx$ the tangen
 
 For an explicit test, select from each pair $g,-g$ the element with first nonzero coordinate positive in the ordered basis $1,i,j,k$. This gives a set $S$ of 12 representatives. Draw uniformly from $S$. The spatial frame, which drops the central sign, is uniform on the 12 tetrahedral rotations after either one or two steps. A signed record can check membership in $-S$. Its probability is zero after one draw and $50/144=25/72$ after two. To reproduce the count, use doubled coordinates. The four positive axes with nonzero entry $2$ and the eight tuples $(1,\pm1,\pm1,\pm1)$ form $S$. Multiply each ordered pair as quaternions and divide by $2$ to obtain doubled coordinates for the product. The counts of opposite outputs sum to $12$ for each pair, so the probability of $-S$ also equals the total variation distance between the laws. Reading the sign requires a signed rotor record or a coherent reference.
 
+<a id="mirror-arc-native-unread-two-step-signs"></a>
+
+**How well can an observer recover the signed endpoint when some intermediate readings are missing?** `MODEL` Draw each step independently and uniformly from the [twelve positive representatives](#mirror-native-subdivide-one-law), multiply on the right in travel order and start at $1$. A frame measurement identifies $g$ and $-g$. If every intermediate frame is saved, consecutive readings $a,b$ give the quotient increment $a^{-1}b$. Its prescribed positive representative is unique, so multiplying these representatives recovers the full sign.
+
+`ARGUED` Now omit one frame between two steps, retaining the boundary frames of the pair. Given the quotient product $h$, there are $12$ equally probable increment pairs. Let $c_h$ count the pairs multiplying to the positive representative of $h$. Quaternion multiplication gives the following multiplicities:
+$$
+\begin{array}{c|rrrr}c_h&5&7&9&11\\\hline
+\#\{h\}&1&6&4&1
+\end{array}
+$$
+All $h$ are equally probable. The optimal sign guess therefore succeeds with probability $\sum_h\max(c_h,12-c_h)/144=2/3$. A missing midpoint already leaves the terminal sign ambiguous on individual trials.
+
+Suppose $k$ disjoint two-step blocks each lose their midpoint and every other boundary is recorded. Given the quotient increments $h_j$, the block signs are conditionally independent. Relative to the product of the selected positive representatives, the conditional mean of the final sign is $\prod_{j=1}^{k}\frac{2c_{h_j}-12}{12}$. The table gives a mean absolute conditional bias of $1/3$ for one block, and quotient increments on disjoint blocks are independent. The optimal endpoint sign guess thus succeeds with probability exactly $(1+3^{-k})/2$. The sampling rule is known. The loss quantified here comes solely from the deleted midpoint records.
+
+<a id="mirror-arc-omitted-midpoints-prime-corner"></a>
+
+**Can the first prime-power corner measure the sign bias after intermediate observations are lost?** `MODEL` In the [missing-midpoint experiment](#mirror-arc-native-unread-two-step-signs), fix the boundary increments of $k\ge1$ blocks. Relative to the known ordered product of positive representatives, let $B$ be the mean of the actual endpoint sign. Its negative probability is $(1-B)/2$. On each trial use a retained signed register to select zero delay for a positive result and a calibrated delay $d>0$ for a negative one. Read the delay with an independent zero ordinate shared by the two arms. Use the book's [classical critical-line result](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and weight each signed ordinate $\gamma$, with multiplicity, by $1/[Z(1+\gamma^2)]$. Put $F(u)=\mathbb E\cos(\Gamma u)$. At gain $t$ the balanced combiner has dark probability
+$$
+D(t)=\tfrac14(1-B)[1-F(dt)] .
+$$
+
+`ARGUED` The [prime-power derivative jump](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) places the first positive corner at $t=\log2/d$. Write $\beta=d\log2/(2Z\sqrt2)$. The right-minus-left slope jump is $J=-\beta(1-B)/2$. The corner position calibrates the delay, and its height gives $B=1+2J/\beta$. This bias is relative to the specified oriented reference. The signed register controls the delay selection.
+
+The conditional mean for one block belongs to $\{-1/6,1/6,3/6,5/6\}$, and $B$ is a product of $k$ such numbers. Distinct biases have distinct odd integer numerators over $6^k$, hence differ by at least $2/6^k$. The biases $\pm1/6^k$ attain the bound. To identify every possible conditional bias uniformly from a single noisy estimate of the jump height, its absolute error bound must be strictly smaller than $\beta/(2\cdot6^k)$. At equality, the error intervals for two adjacent heights contain a common midpoint.
+
 <a id="mirror-arc-equal-clock-spin-two-circuits"></a>
 
 **Can one and two circuits of the same equator give equal clock readings and different interference at reunion?** `MODEL` At $r=3/2$ in the [shell equator experiment](#mirror-arc-shell-return-order-125), let $L$ be the circumference and set $c=1$. The first arm waits at rest for $9L/4$ and then travels one circuit at speed $12/13$. The second travels two circuits at speed $3/5$. Both return at laboratory time $10L/3$ and record proper time $8L/3$. Allow ideal instantaneous speed changes when starting or stopping. Bring both arms to rest in the same laboratory frame and match their terminal momenta. If the actual free spin transport in arm $j$ is $F_j$ and the target continuous lift of spatial parallel transport is $H_j$, a controller referenced to the stationary frames applies $H_j F_j^{-1}$. For each repetition count use a matched reference with known relative spin action to set zero bias. Include in $\phi$ the accumulated relative scalar phases of guides, waits, impulses, compensation and any successful heralds. The accepted arms have equal amplitudes and a common terminal record state. Along the accelerated circular path a freely carried gyroscope would require a separate calibration for motion-induced rotation.
@@ -329,6 +414,14 @@ The direct route gives the identity channel. Coordinate permutations give the ch
 
 If a reference qubit can be retained off the route, prepare a maximally entangled pair. After direct transport and its calibration the original Bell state remains. Half of the broken-route channel is identity, while each nonidentity Pauli component takes the pair to an orthogonal Bell state. Projecting onto the original Bell state and its orthogonal complement gives success $3/4$ for equal priors. The shared identity component bounds every preparation by the same success rate, making it optimal. The difference between the two rates comes from retaining a quantum reference when the endpoint is disclosed only after preparation.
 
+<a id="mirror-orthogonal-spin-repeated-clocks"></a>
+
+**How far do $k$ independent trips improve the [single-spin reading](#mirror-orthogonal-spin-unknown-endpoint)?** `MODEL` The same direct or broken protocol is used for the whole experiment, with equal prior probabilities. Each trip draws a fresh uniform signed endpoint and, for the broken route, a fresh waypoint. Prepare the probe before learning the endpoint. On arrival use the disclosed endpoint to undo the direct transport.
+
+`ARGUED` Send one member of a fresh Bell pair on each trip and retain the other. The broken channel preserves the Bell state with weight $1/2$. Its other two Pauli components both produce orthogonal states. Call the route broken at the first mismatch and direct if all pairs match. The success probability is $1-2^{-(k+1)}$. An arbitrary adaptive quantum strategy obeys the same upper bound. On each trip the broken channel includes the entire direct channel, endpoint record included, with weight $1/2$. Drawing that component on all $k$ trips reproduces the full direct record.
+
+Suppose instead that each trip uses a fresh single spin, with only classical memory between trips, and a direct route must never raise a false alarm. The greatest probability of flagging a broken protocol is then $1-(2/3)^k$. For a pure input with Bloch vector $r$ and disclosed endpoint axis $a$, projection onto the state orthogonal to the direct output detects the broken route with probability $(1+r_a^2)/4$. The fresh endpoint average is $1/3$. Every measurement effect with zero probability on the direct output is bounded by this projection. Applying this bound at every history still possible under the direct protocol leaves a miss probability of at least $(2/3)^k$. Repeating the projection attains equality.
+
 <a id="mirror-orthogonal-literal-one-fixed-pointer"></a>
 
 **Can a single spatial pointer set before departure distinguish the [one- and two-quadrant protocols](#mirror-orthogonal-signed-endpoint-law) at every endpoint?** `MODEL` Choose a unit pointer $a=(a_i,a_j,a_k)$ and parallel transport it with the round Levi-Civita connection. On arrival disclose the signed endpoint $u$ and use the pointer from direct transport to $u$ as the reference. After calibration by the inverse direct transport, the broken route through $m$ gives a positive quarter-turn about $n=m\times u$. For example, when $u=i$ and $m=j$, broken transport sends the initial $i$ to $-j$. A positive quarter-turn about $m\times u=-k$ gives this image. The dot product with the reference is $(a\cdot n)^2$. Direct transport always gives one.
@@ -353,6 +446,14 @@ $$
 Its position gives $d_{\max}$ and its height gives $s$. Subtract the entire known contribution of those channels, including all later prime-power corners, then repeat on the residual. Fill in zero deficits using the known total of three channels. This recovers the unlabeled multiset of squared components $r_a^2$.
 
 When endpoint axis labels are retained, the broken route conditioned on $u=i$ turns relative to the direct route about either of the other two axes with equal probability. The same applies to the other two conditional curves. Adding two labelled curves and subtracting the third isolates an individual axis channel. This retains the axis labels. Squaring removes each component's sign. A finite zero table smooths the corners, so an experimental inversion also requires control of spectral truncation and slope errors.
+
+<a id="mirror-arc-literal-pointer-finite-scan"></a>
+
+**How far must the gain sweep to recover three squared pointer components using just the slope jumps of the [zero clock](#mirror-arc-literal-pointer-prime-gains)?** `MODEL` Use the full signed zero spectrum with multiplicities and ideal measurements of corner locations and signed heights. Order the deficits as $d_1\ge d_2\ge d_3$. Each lies in $[0,1]$ and their sum is two. Consequently $d_1\ge2/3$ and, since $d_1\le1$, also $d_2\ge1/2$.
+
+`ARGUED` The open interval $0<g<2\log2$ suffices. Its first jump gives the largest deficit and its multiplicity. Subtract every jump contributed by those channels, including jumps at higher prime powers. If the largest occurs once and $d_2>1/2$, the first jump from the second deficit lies inside the interval. The sum then determines the third. If neither remaining channel has a jump inside, each deficit is at most $1/2$. The sum forces $(1,1/2,1/2)$. This covers the boundary case without measuring the right endpoint.
+
+For every $0<G<2\log2$, choose $0<\epsilon<1/2$ so that $(1/2+\epsilon)G<\log2$. Both $(1,1/2,1/2)$ and $(1,1/2+\epsilon,1/2-\epsilon)$ come from unit pointers. Throughout $0<g<G$, only their shared unit-deficit channel can contribute jumps. Their jump records therefore agree exactly. This lower bound applies to an instrument recording jump locations and heights. Values of the curve on smooth intervals supply different data.
 
 ## Equal-clock controls for reading the sign of a resonant phase {#orthogonal-resonant-clock-controls}
 

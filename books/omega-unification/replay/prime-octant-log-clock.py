@@ -1927,6 +1927,565 @@ def verify_coherent_addresses():
     assert gain*max(corner, central) < threshold
 
 
+def majority_error(n, margin):
+    """Enclose a binomial left tail by a positive sum and a geometric remainder."""
+    assert n % 2 == 1 and 0 < margin < 1
+    p = (1+margin)/2
+    q = 1-p
+    k = n//2
+    log_term = (arb(n+1).lgamma()-arb(k+1).lgamma()-arb(n-k+1).lgamma()
+                +k*p.log()+(n-k)*q.log())
+    term = log_term.exp()
+    total = term
+    while k:
+        ratio = arb(k)*q/((n-k+1)*p)
+        remainder = term*ratio/(1-ratio)
+        if remainder < arb("1e-16"):
+            return total.union(total+remainder)
+        term *= ratio
+        total += term
+        k -= 1
+    return total
+
+def verify_eraser_shots():
+    """Bound orientation errors for counting detections and for coherent echo pairs."""
+    margin = arb(21941)/5000000
+    threshold = arb(1)/20
+    count = 140501
+    previous = majority_error(count-2, margin)
+    current = majority_error(count, margin)
+    assert previous > threshold and current < threshold
+    rate = arb(3061)/100000
+    proposals = 4700000
+    mean = proposals*rate
+    shortage = (-(mean-count)**2/(2*mean)).exp()
+    assert mean > count and current+shortage < threshold
+    print("Majority errors at", count-2, "and", count, previous.str(17), current.str(17))
+    print("Expected proposals at the admission floor:", (count/rate).str(17),
+          "shortage bound at", proposals, shortage.str(12))
+
+    corner, central = repeated_frame_tangents(2)
+    delta = corner.atan()-central.atan()
+    reference = root_reference_phase().sin()
+    visibility = arb("0.99981")
+    coherence = 1-arb(1)/(2*(14**2+arb(1)/4))
+    assert visibility*coherence*reference*delta.sin() > margin
+    echoes = floor_certified(arb.pi()/(4*delta)+arb(1)/2)
+    assert echoes == 120
+    for name, gain, trials in (("Same zero within each pair", arb(1), 5),
+                               ("Independent zero on every traversal", coherence**(2*echoes), 19)):
+        contrast = visibility*gain*reference*(2*echoes*delta).sin()
+        risk = majority_error(trials, contrast)
+        assert risk < threshold
+        print(name, echoes, "echoes per trial,",
+              trials, "trials, error envelope", risk.str(14))
+
+
+def verify_spectral_cost():
+    """Price independent parity votes at fixed depth using upper spectral moments."""
+    gain_floor = arb("0.99981") * root_reference_phase().sin()
+    for depth in (4, 16, 64, 256):
+        corner, central = repeated_frame_tangents(depth)
+        delta = corner.atan() - central.atan()
+        assert 0 < delta < arb(1)/8
+        low = 1/(arb(14)**2 + arb(1)/4)
+        high = 1/(arb(10*depth)**2 + arb(1)/4)
+        low_weight = arb(1)/(depth**2)
+        mixed = low_weight*low + (1-low_weight)*high
+        samples = [("shared", arb(0)), ("height-14 floor", low),
+                   ("two height floors", mixed)]
+        if depth == 64:
+            assert 8**4 == depth**2
+            total, mystics = 1, 0
+            for _ in range(2):
+                total, mystics = 8*total-mystics, total
+            assert total == 63 and total**2-8*mystics*total+mystics**2 == 1
+            double_hit = arb(1)/total**2
+            samples.append(("Spectre level 2", double_hit*low+(1-double_hit)*high))
+        for sample, moment in samples:
+            damping = -2*(1-moment/2).log()
+            pairs = floor_certified(1/(4*(delta+damping)))
+            assert pairs >= 1 and 0 < 2*pairs*delta < arb.pi()/2
+            margin = gain_floor*(-pairs*damping).exp()*(2*pairs*delta).sin()
+            trials = floor_certified(2*arb(20).log()/margin**2) + 1
+            if trials % 2 == 0:
+                trials += 1
+            assert (-trials*margin**2/2).exp() < arb(1)/20
+            print("Depth", depth, sample, "pairs per vote", pairs, "votes", trials,
+                  "total traversals", 2*pairs*trials)
+
+
+def verify_heralded_loss():
+    """Price the two-arm readout when a herald terminates a preparation early."""
+    depth = 64
+    corner, central = repeated_frame_tangents(depth)
+    delta = corner.atan() - central.atan()
+    reference = arb("0.99981") * root_reference_phase().sin()
+    first_pass = (arb(1) + arb("0.99"))/2
+    for name, eta_a, eta_b in (("asymmetric", arb(1), arb("0.99")),
+                               ("balanced", first_pass, first_pass)):
+        assert ((eta_a+eta_b)/2 - first_pass).contains(0)
+        pair_survival = eta_a*eta_b
+        loss = -pair_survival.log()/2
+        pairs = floor_certified(1/(4*(delta+loss)))
+        survival = pair_survival**pairs
+        assert 0 < 2*pairs*delta < arb.pi()/2
+        parity_margin = reference*(2*pairs*delta).sin()
+        mean_vote = survival*parity_margin
+        trials = floor_certified(2*arb(20).log()/mean_vote**2) + 1
+        if trials % 2 == 0:
+            trials += 1
+        assert (-trials*mean_vote**2/2).exp() < arb(1)/20
+        mean_attempts = (1+first_pass)*(1-survival)/(1-pair_survival)
+        assert 0 < mean_attempts < 2*pairs
+        print("Heralded", name, "depth", depth, "pairs", pairs, "trials", trials,
+              "attempt cap", 2*pairs*trials, "expected attempts per preparation",
+              mean_attempts.str(14))
+
+        # Price premature losses separately from a wrong surviving vote.
+        # For a zero vote on loss, this is the minimum one-trial exponential moment.
+        factor = 1-survival+survival*(1-parity_margin**2).sqrt()
+        stop_trials = floor_certified(arb(25).log()/(-factor.log()))+1
+        assert factor**stop_trials < arb(1)/25
+        length_range = 2*pairs-1
+        slack = length_range*(arb(stop_trials)*arb(100).log()/2).sqrt()
+        cap = floor_certified(stop_trials*mean_attempts+slack)+1
+        excess = cap-stop_trials*mean_attempts
+        assert (-2*excess**2/(stop_trials*length_range**2)).exp() < arb(1)/100
+        assert cap < 2*pairs*trials
+        print("Capped at actual attempts:", cap, "for up to", stop_trials,
+              "preparations, sign risk < 0.04, overrun risk < 0.01")
+
+
+def verify_loss_timing():
+    """Find the smallest hard caps for timing-only decisions at one percent loss."""
+    target = Fraction(1, 20)
+    perfect = 1
+    while Fraction(99, 100)**perfect/2 > target:
+        perfect += 1
+    assert Fraction(99, 100)**(perfect-1)/2 > target
+    print("Perfect mark: minimum attempted passes", perfect)
+
+    # On the positive orientation the corrected score increment is +1, -1 or 0
+    # with probabilities 3/400, 1/400 and 396/400. The tie receives half credit.
+    # returns stores 400**n times P(score=0); error stores 2*400**n times risk.
+    returns_previous, returns = 0, 1
+    denominator, error = 2, 1
+    n = 0
+    while 20*error > denominator:
+        last_risk = Fraction(error, denominator)
+        error = 400*error - 2*returns
+        denominator *= 400
+        numerator = (2*n+1)*396*returns - n*(396**2-12)*returns_previous
+        next_returns, remainder = divmod(numerator, n+1)
+        assert remainder == 0
+        returns_previous, returns = returns, next_returns
+        n += 1
+    assert last_risk > target >= Fraction(error, denominator)
+    print("Three-quarter accurate mark: minimum attempted passes", n,
+          "previous and current risks", float(last_risk), float(Fraction(error, denominator)))
+
+    # Largest single-copy timing bias with orientation supplied only by the phase.
+    corner, central = repeated_frame_tangents(64)
+    trace_distance = (corner.atan()-central.atan()).sin()
+    overlap = (1-trace_distance**2).sqrt()
+    gap = trace_distance**2/(1+overlap)
+    mark_rate = arb(1)/100
+    gap_per_mark = gap/mark_rate
+    assert 0 < gap_per_mark < 1
+    filtered_bias = (gap_per_mark*(2-gap_per_mark)).sqrt()
+    efficiency_at_half_bias = gap/(1-(arb(3)/4).sqrt())
+    assert trace_distance < arb("0.000006782") and filtered_bias < arb("0.000067816")
+    assert arb("1.71636e-10") < efficiency_at_half_bias < arb("1.71638e-10")
+    print("Depth 64 pure-state limits, scalar survival and unrestricted filter:",
+          trace_distance.str(16), filtered_bias.str(16))
+    print("Largest half-bias mark probability:", efficiency_at_half_bias.str(16))
+
+
+
+def verify_one_bit_exit_record(weights, biases, calibration):
+    """Enclose the best worst-prior excess error using one prior-independent bit."""
+    ordered = sorted(zip(biases, range(1, len(weights)+1), weights),
+                     key=lambda row: float(row[0]))
+    assert all(a[0] < b[0] for a, b in zip(ordered, ordered[1:]))
+    total_bias = sum(bias*weight for bias, _, weight in ordered)
+    prefix_mass = arb(0)
+    prefix_bias = arb(0)
+
+    def tails(fraction):
+        mass = prefix_mass + fraction*weight
+        moment = prefix_bias + fraction*weight*bias
+        low = moment/mass
+        high = (total_bias-moment)/(1-mass)
+        left = sum(w*(low-b).max(0) for b, _, w in ordered)
+        right = sum(w*(b-high).max(0) for b, _, w in ordered)
+        return left, right
+
+    for rank, (bias, index, weight) in enumerate(ordered):
+        if 0 < rank < len(ordered)-1:
+            left_lo, right_lo = tails(0)
+            left_hi, right_hi = tails(1)
+            if left_lo < right_lo and left_hi > right_hi:
+                break
+        prefix_mass += weight
+        prefix_bias += weight*bias
+    else:
+        raise AssertionError("Expected the crossing inside an interior exit atom")
+
+    lo, hi = arb(0), arb(1)
+    for _ in range(40):
+        middle = (lo+hi)/2
+        left, right = tails(middle)
+        if left < right:
+            lo = middle
+        else:
+            assert left > right
+            hi = middle
+    # The low tail increases throughout the bracket, the high tail decreases.
+    fraction = lo.union(hi)
+    optimum = (tails(lo)[0]/2).union(tails(hi)[0]/2)
+    whole_atom = right_lo.min(left_hi)/2
+    assert optimum < whole_atom
+    print(calibration, "pass", index, "fraction sent low", fraction.str(11),
+          "minimax excess risk", optimum.str(12),
+          "best deterministic threshold", whole_atom.str(12))
+
+
+def verify_stopped_phase():
+    """Price the phase in the accessible output of the terminating pass."""
+    corner, central = repeated_frame_tangents(64)
+    delta = corner.atan() - central.atan()
+    loss = arb(1)/100
+    survival = 1-loss
+    limit = 400
+    gain = arb("0.99981")
+    coherence = 1-1/(2*(arb(14)**2+arb(1)/4))
+    weights = [survival**(j-1)*(loss if j < limit else 1)
+               for j in range(1, limit+1)]
+    assert (sum(weights)-1).contains(0)
+    mean_length = (1-survival**limit)/loss
+    assert (sum(j*w for j,w in enumerate(weights,1))-mean_length).contains(0)
+    second_moment = sum(j*j*w for j,w in enumerate(weights,1))
+    assert second_moment/mean_length < (2-loss)/loss
+    print("400-pass cap: mean paid length", mean_length.str(14),
+          "coherent small-gap coefficient at unit visibility",
+          (second_moment/(2*mean_length)).str(14))
+    coefficient_ratio = second_moment/mean_length**2
+    assert 1 < coefficient_ratio < 2-loss
+    print("Tagged / erased small-gap coefficients:", coefficient_ratio.str(14),
+          "uncapped geometric limit", (2-loss).str(8))
+    # In the fully coherent calibration the positive Y biases increase on this interval.
+    assert limit*delta < arb.pi()/2
+    biases = []
+    earlier_mass = arb(0)
+    earlier_signal = arb(0)
+    improvement = arb(0)
+    for j, weight in enumerate(weights, 1):
+        bias = (j*delta).sin()
+        biases.append(bias)
+        improvement += weight*(earlier_mass*bias-earlier_signal)/2
+        earlier_mass += weight
+        earlier_signal += weight*bias
+    one_risk = (1-earlier_signal)/2
+    assert 0 < improvement < one_risk
+    print("Fixed Y readout, erased risk and tagged two-trial risk:",
+          one_risk.str(15), (one_risk-improvement).str(15))
+
+    mean_bias = earlier_signal
+    first_above = next(j for j,b in enumerate(biases,1) if b > mean_bias)
+    assert biases[first_above-2] < mean_bias < biases[first_above-1]
+    prior_gain = sum(w*abs(b-mean_bias) for w,b in zip(weights,biases))/4
+    assert 0 < prior_gain <= improvement < 2*prior_gain
+    print("First pass above the mean bias:", first_above,
+          "prior maximizing the one-vote gain:", ((1+mean_bias)/2).str(16))
+    print("One vote at that prior, erased and tagged risks:", one_risk.str(16),
+          (one_risk-prior_gain).str(16), "gain:", prior_gain.str(16))
+
+    verify_one_bit_exit_record(weights, biases, "Pure coherent calibration")
+    from flint import acb
+    first_height = acb.zeta_zero(1).imag
+    first_moment = 1-1/(2*(first_height**2+arb(1)/4))
+    finite_biases = [b*first_moment**j for j, b in enumerate(biases, 1)]
+    assert all(a < b for a, b in zip(finite_biases, finite_biases[1:]))
+    verify_one_bit_exit_record(weights, finite_biases, "First RH pair, independent draws")
+
+    for name in ("shared in a pair", "redrawn on each pass"):
+        deficit = arb(0)
+        for j, weight in enumerate(weights, 1):
+            attenuation = coherence**(j % 2 if name == "shared in a pair" else j)
+            bias = gain*attenuation*(j*delta).sin()
+            assert 0 < bias < 1
+            deficit += weight*bias**2/(1+(1-bias**2).sqrt())
+        # Half the product affinity bounds each sign error by symmetry with fair ties.
+        trials = floor_certified((arb(25)/2).log()/(-(1-deficit).log()))+1
+        assert (1-deficit)**trials/2 < arb(1)/25
+        slack = (limit-1)*(arb(trials)*arb(100).log()/2).sqrt()
+        cap = floor_certified(trials*mean_length+slack)+1
+        excess = cap-trials*mean_length
+        assert (-2*excess**2/(trials*(limit-1)**2)).exp() < arb(1)/100
+        print(name, "trials", trials, "hard traversal cap", cap)
+
+
+def verify_corner_prefix_radius(records):
+    """Compare the worst pair against every competitor for all corner frames."""
+    from itertools import combinations
+    from math import lcm
+    from flint import fmpz_poly
+
+    # n = 3 + u allows every coefficient test below to cover u >= 0.
+    n = fmpz_poly([3, 1])
+    reference_denominator = (6*n+7)*(4*n+5)
+    rays = []
+    for word, marker, gate in records:
+        total = lcm(*(v.denominator for v in marker))
+        y, z = (int(total*v) for v in marker[1:])
+        transverse = y+z
+        # The axial difference equals the negative of the transverse-total difference.
+        rays.append((word, (transverse, y, z), total+n*transverse, gate))
+    witness = ((3,0,0), (3,0,3))
+    for (u, a, du, gu), (v, b, dv, gv) in combinations(rays, 2):
+        target = 2*du*dv
+        coordinates = [(x*dv-y*du)*reference_denominator for x,y in zip(a,b)]
+        if (u,v) == witness:
+            assert gu == gv == (2,0,0,0)
+            assert 6*du == (6*n+7)*a[0] and 4*dv == (4*n+5)*b[0]
+            assert coordinates[0] in (target,-target)
+            assert 2*coordinates[1] == 2*coordinates[2] == coordinates[0]
+            continue
+        for coordinate in coordinates:
+            signed = coordinate if coordinate[0] >= 0 else -coordinate
+            excess = signed-target
+            if excess[0] > 0 and all(c >= 0 for c in excess.coeffs()):
+                break
+        else:
+            raise AssertionError((u, v))
+    print("Corner-prefix radius 1/((18h+7)(12h+5)) for h >= 1; unique pair 300,303")
+    from flint import acb
+    height = acb.zeta_zero(1).imag
+    # Equate the two off-axis ports' combined uniform and marker probabilities.
+    for address, tau in (("300", arb(7)/6), ("303", arb(5)/4)):
+        crossing = 2*height**2-tau/3
+        assert 399 < crossing < 400
+        print("First-zero background crossover", address, crossing.str(12))
+
+
+def verify_cyclic_prefix_radius(children, records):
+    """Test address recovery for a rotating corner frame, with either readout."""
+    from itertools import combinations
+
+    frame = children[0] * children[1] * children[2]
+    assert tuple(frame.charpoly().coeffs()) == (-1, 5, -7, 1)
+    expected = [
+        ((Fraction(1, 754), "131", "133"), (Fraction(1, 682), "030", "033")),
+        ((Fraction(3, 38306), "131", "133"), (Fraction(13, 132012), "030", "033")),
+        ((Fraction(13, 2537423), "101", "103"), (Fraction(1, 134512), "030", "033")),
+    ]
+    for depth, (ray_only, with_gate) in enumerate(expected, 1):
+        transform = frame**depth
+        markers = []
+        for word, marker, gate in records:
+            coords = [sum(int(transform[i,j])*marker[j] for j in range(3))
+                      for i in range(3)]
+            total = sum(coords)
+            markers.append(("".join(map(str, word)), [x/total for x in coords], gate))
+        pairs = []
+        for (u, x, gate_u), (v, y, gate_v) in combinations(markers, 2):
+            distance = max(abs(a-b) for a,b in zip(x,y))
+            pairs.append(((distance/2, u, v), gate_u == gate_v))
+        for eligible, witness in (([r for r, _ in pairs], ray_only),
+                                  ([r for r, same in pairs if same], with_gate)):
+            minimum = min(r[0] for r in eligible)
+            assert [r for r in eligible if r[0] == minimum] == [witness]
+        print("012 prefix", depth, "ray radius", ray_only, "with signed gate", with_gate)
+
+
+def verify_registered_gate_cuts(records):
+    """Resolve suffix markers after reading specified signed quaternion coordinates."""
+    from collections import Counter
+    from itertools import combinations
+
+    basis = [tuple(int(i == j) for i in range(4)) for j in range(4)]
+    scaled_identity = tuple(tuple(4*x for x in axis) for axis in basis)
+
+    def hamilton(a, b):
+        w, x, y, z = a
+        t, i, j, k = b
+        return (w*t-x*i-y*j-z*k, w*i+x*t+y*k-z*j,
+                w*j-x*k+y*t+z*i, w*k+x*j-y*i+z*t)
+
+    # Rows are stored at four times their physical value.
+    matrices, markers = [scaled_identity], []
+    for word, marker, _ in records:
+        left = (1, *(2*(d//2)-1 for d in word))
+        right_conjugate = (1, *(1-2*(d%2) for d in word))
+        columns = [hamilton(hamilton(left, axis), right_conjugate) for axis in basis]
+        matrices.append(tuple(zip(*columns)))
+        transverse = marker[1]+marker[2]
+        markers.append((marker[1]/transverse, 1/transverse))
+
+    units = {tuple(4*sign*x for x in axis) for axis in basis for sign in (-1, 1)}
+    units.update(product((-2, 2), repeat=4))
+    for axis in range(4):
+        absent = tuple(-4*x for x in basis[axis])
+        assert {matrix[axis] for matrix in matrices} == units-{absent}
+
+    def scaled_values(v):
+        return {sum(x*y for x,y in zip(row, v)) for row in units}
+
+    probe = (1, 2, 4, 17)
+    assert len(scaled_values(probe)) == 24
+    assert all(x % 4 == 0 for x in scaled_values(probe))
+    optimal = []
+    for candidate in combinations(range(1, 18), 4):
+        norm = sum(x*x for x in candidate)
+        if norm <= 310 and norm % 2 == 0 and len(scaled_values(candidate)) == 24:
+            optimal.append(candidate)
+    assert len(optimal) == 6 and all(sum(x*x for x in v) == 310 for v in optimal)
+    verify_auxiliary_error(matrices[1:], markers, optimal)
+
+    spectra = ({1: 8, 3: 8, 4: 6, 9: 1}, {1: 33, 2: 16}, {1: 65}, {1: 65})
+    for width, spectrum in enumerate(spectra, 1):
+        for mask in combinations(range(4), width):
+            keys = [tuple(matrix[j] for j in mask) for matrix in matrices]
+            counts = Counter(keys)
+            assert Counter(counts.values()) == spectrum
+            assert counts[keys[0]] == (9 if width == 1 else 1)
+
+    bounds = [(4, Fraction(3,4)), (6, Fraction(5,12)), (4, Fraction(1,3)),
+              (0, Fraction(1,84)), (0, Fraction(1,12)), (0, Fraction(1,4))]
+    for mask, (expected_equal, coefficient) in zip(combinations(range(4), 2), bounds):
+        keys = [tuple(matrix[j] for j in mask) for matrix in matrices[1:]]
+        pairs = [(markers[i], markers[j]) for i,j in combinations(range(64), 2)
+                 if keys[i] == keys[j]]
+        equal = [abs(t-u) for (p,t),(q,u) in pairs if p == q]
+        assert len(pairs) == 16 and len(equal) == expected_equal
+        gaps = equal or [abs(p-q) for (p,_),(q,_) in pairs]
+        assert min(gaps) == coefficient
+        print("Signed gate coordinates", mask, "equal transverse proportions", len(equal),
+              "leading distance coefficient", coefficient)
+        if mask in ((0, 1), (2, 3)):
+            verify_two_cut_radius(mask, pairs)
+
+
+def verify_auxiliary_error(matrices, markers, universal_probes):
+    """Price overlap of two bounded, signed integer-coordinate readouts."""
+    from collections import Counter
+    from itertools import combinations, permutations
+    from flint import fmpq_poly
+
+    def integer_readout(matrix, probe):
+        return tuple(sum(a*b for a,b in zip(row, probe))//4 for row in matrix[2:])
+
+    pairs = list(combinations(range(len(markers)), 2))
+    parallel = [(i,j) for i,j in pairs if markers[i][0] == markers[j][0]]
+    assert len(parallel) == 96
+
+    def distance(outputs, i, j):
+        return max(abs(a-b) for a,b in zip(outputs[i],outputs[j]))
+
+    outputs = [integer_readout(matrix, (1,2,4,17)) for matrix in matrices]
+    gaps = {(i,j): distance(outputs, i, j) for i,j in pairs}
+    # With closed error boxes the middle regime admits distances 1 through 14,
+    # as well as zero. Check its two endpoints to cover every intermediate set.
+    for limit in (1, 14):
+        possible = [(i,j) for i,j in pairs if gaps[i,j] <= limit]
+        n = fmpq_poly([6, 1])
+        count = verify_radius_polynomial([(markers[i], markers[j]) for i,j in possible],
+                                         n, 2*(7*n+9)*(7*n+10)/7)
+        assert count == (1 if limit == 1 else 2)
+        rays = [(1/(3+t), p/(3+t), (1-p)/(3+t)) for p,t in markers]
+        assert min(distance(rays, i, j) for i,j in possible)/2 == Fraction(2,649)
+    assert gaps[int("301",4),int("332",4)] == 1
+    assert gaps[int("300",4),int("303",4)] == 15
+
+    thresholds = Counter()
+    for magnitudes in universal_probes:
+        for order in permutations(magnitudes):
+            for signs in product((-1,1), repeat=4):
+                probe = tuple(a*b for a,b in zip(order, signs))
+                readings = [integer_readout(matrix, probe) for matrix in matrices]
+                thresholds[min(distance(readings, i, j) for i,j in parallel)] += 1
+    assert thresholds == {1: 1256, 2: 852, 3: 132, 4: 64}
+    best = [integer_readout(matrix, (1,16,7,2)) for matrix in matrices]
+    assert min(distance(best, i, j) for i,j in parallel) == 4
+    print("Half-unit error boundary; universal probes by doubled threshold:",
+          sorted(thresholds.items()))
+
+
+def verify_two_cut_radius(mask, pairs):
+    """Certify the minimum for every n=3h using polynomials in n-3."""
+    from flint import fmpq_poly
+
+    n = fmpq_poly([3, 1])
+    inverse_radius = (2*n+3)*(4*n+9)/3 if mask == (0, 1) else 8*n+9
+    assert verify_radius_polynomial(pairs, n, inverse_radius) == 1
+
+
+def verify_radius_polynomial(pairs, n, inverse_radius):
+    from flint import fmpq
+
+    matches = 0
+    for (p, t), (q, u) in pairs:
+        p, t, q, u = (fmpq(x.numerator, x.denominator) for x in (p, t, q, u))
+        d, e = n+t, n+u
+        target = 2*d*e
+        signed = [inverse_radius*(a*e-b*d) for a,b in zip((1,p,1-p),(1,q,1-q))]
+        # Nonnegative coefficients certify the inequality for every nonnegative shift.
+        excesses = [sign*x-target for x in signed for sign in (-1, 1)]
+        if any(e[0] > 0 and all(c >= 0 for c in e.coeffs()) for e in excesses):
+            continue
+        assert any(x in (target, -target) for x in signed)
+        assert all(c >= 0 for x in signed for slack in (target+x, target-x)
+                   for c in slack.coeffs())
+        matches += 1
+    return matches
+
+
+def verify_registered_ray_gaps(children):
+    """Check one-frame marker reconstruction and its sharp readout tolerance."""
+    from itertools import combinations
+    from flint import fmpz_mat
+
+    unit_marker = fmpz_mat([[1], [1], [1]])
+    gates = native_seed_outputs()
+    records = []
+    for word in product(range(4), repeat=3):
+        matrix = children[word[0]] * children[word[1]] * children[word[2]]
+        coords = tuple(int(v) for v in matrix * unit_marker)
+        marker = tuple(Fraction(v, sum(coords)) for v in coords)
+        for digit in word:
+            total = sum(coords)
+            corner = next((j for j,x in enumerate(coords) if 2*x > total), 3)
+            assert corner == digit
+            if corner == 3:
+                coords = tuple(total-2*x for x in coords)
+            else:
+                coords = tuple(2*x-total if j == corner else x for j,x in enumerate(coords))
+            assert min(coords) > 0
+        assert len(set(coords)) == 1
+        left = sum((x//2)*place for x,place in zip(word, (4,2,1)))
+        right = sum((x%2)*place for x,place in zip(word, (4,2,1)))
+        records.append((word, marker, gates[8*left+right]))
+
+    verify_registered_gate_cuts(records)
+    verify_corner_prefix_radius(records)
+    verify_cyclic_prefix_radius(children, records)
+    distances = []
+    for (u,x,g), (v,y,k) in combinations(records, 2):
+        gap = max(abs(a-b) for a,b in zip(x,y))
+        distances.append((gap,u,v,g==k))
+    minimum = min(row[0] for row in distances)
+    closest = [(u,v) for gap,u,v,_ in distances if gap == minimum]
+    same_gate = [(u,v) for gap,u,v,equal in distances if equal and gap == minimum]
+    assert minimum == Fraction(2,45) and len(closest) == 9
+    assert same_gate == [((0,3,0),(0,3,3))]
+    assert records[12][1] == (Fraction(5,9), Fraction(2,9), Fraction(2,9))
+    assert records[15][1] == (Fraction(3,5), Fraction(1,5), Fraction(1,5))
+    assert records[12][2] == records[15][2] == (2,0,0,0)
+    print("Registered rays: closest pairs", len(closest),
+          "with equal signed output", len(same_gate), "sharp error radius", minimum/2)
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -1937,6 +2496,7 @@ def verify_frame_signals():
                           for i in range(3)]) for k in range(3)]
     center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
     children = corners + [center]
+    verify_registered_ray_gaps(children)
     counts = Counter()
     for word in product(range(4), repeat=3):
         matrix = children[word[0]] * children[word[1]] * children[word[2]]
@@ -2198,8 +2758,28 @@ if __name__ == "__main__":
                        help="check parent-frame octant phase decay and orientation resolution")
     modes.add_argument("--coherent-addresses", action="store_true",
                        help="compare two coherent octant addresses using prime-weighted intensities")
+    modes.add_argument("--eraser-shots", action="store_true",
+                       help="certify orientation trial counts and phase-swap echo budgets")
+    modes.add_argument("--spectral-cost", action="store_true",
+                       help="price octant traversals for shared and independently sampled phases")
+    modes.add_argument("--heralded-loss", action="store_true",
+                       help="price attempted traversals with immediate loss heralds")
+    modes.add_argument("--loss-timing", action="store_true",
+                       help="check exact risk thresholds for within-pass loss timing")
+    modes.add_argument("--stopped-phase", action="store_true",
+                       help="price the phase recorded at a randomly terminating pass")
     args = parser.parse_args()
-    if args.coherent_addresses:
+    if args.stopped_phase:
+        verify_stopped_phase()
+    elif args.loss_timing:
+        verify_loss_timing()
+    elif args.heralded_loss:
+        verify_heralded_loss()
+    elif args.spectral_cost:
+        verify_spectral_cost()
+    elif args.eraser_shots:
+        verify_eraser_shots()
+    elif args.coherent_addresses:
         verify_coherent_addresses()
     elif args.frame_signals:
         verify_frame_signals()

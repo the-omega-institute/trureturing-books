@@ -191,7 +191,6 @@ $$
 在矩形星形例 $h=q_+$ 及其镜像上，$xy=wz$ 给出一种制备的单次概率为 $p=\sin^2a\sin^2b$，另一种为零。$M$ 次原始点击的全变差距离恰为 $1-(1-p)^M$：除全零记录外的每个记录都只可能来自第一种制备。如果要求另一种制备下绝不误报，“至少一次点击”便使漏检概率达到可取的最小值 $(1-p)^M$。因此当 $a=b$ 趋零，固定漏检水平的样本量按 $a^{-4}$ 增长。前段中泊松谱给出的对数因子对应能直接控制连续滞后的仪器；它的增益和该控制精度是额外的物理输入。
 
 <a id="mirror-octahedral-phase-readout"></a>
-
 **配对零点能分辨几种八面体闭路？** `MODEL / ARGUED` 取 §38.18 从 $1$ 可达的六条带符号坐标轴作为顶点。用短大圆弧连接相邻正交顶点，并沿每条弧水平输运。所得八面体球面上的每条整系数闭边链都界定一个整系数面链，两种填充相差整个球面的整数倍。每个有向面的面积为 $\pm\pi/2$，故面积模 $4\pi$ 的类给出恰好八个霍普夫相位 $e^{ik\pi/4}$，$0\le k<8$。取使一个面贡献正相位的绕向，重复寄存器 $42$ 所给的顶点回路即可达到各类。覆盖八个面的有向整球面在相位中回到 $1$。这套输运使用六十四门制备的顶点和另行实施的水平提升。[六轴可达轨道与寄存器 42](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-hurwitz-orbit)
 
 `CERT` 设仪器将返回相位 $e^{i\phi}$ 的主角大小 $d(\phi)=\arccos(\cos\phi)$ 转为实延迟 $gd(\phi)$，读取对称零点分布的余弦均值。无论采用多少个无偏置增益，$k$ 与 $-k$ 的读数始终相同。取实际第一对零点 $\pm\gamma_1$，标定 $g=1/\gamma_1$ 后单次均值只取 $1,1/\sqrt2,0,-1/\sqrt2,-1$。如需恢复八个方向类，在第二次制备中先接上同向两次面回路，再取主角并测均值。两种制备给出 $(\cos\phi,-\sin\phi)$。枚举正八边形的八个坐标对，最大范数下最小间隔为 $1/\sqrt2$，故每坐标的绝对误差严格小于 $1/(2\sqrt2)$ 即可唯一定类，等号时最近两点的中点可同时相容。若用表值 $\widehat\gamma_1=14.134725142$ 的倒数标定，每坐标额外误差至多为 $\pi(3\times10^{-9})/\widehat\gamma_1<6.7\times10^{-10}$。冻结的临界线声明给出实部，纵标精度取自零点表。[冻结的临界线声明](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) · [Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
@@ -199,7 +198,6 @@ $$
 对宽度一的全谱中心泊松权，可用同一个几何参考，取 $g=0.1/\pi$。设 $d_k=\min(k\bmod8,(-k)\bmod8)$。两次延迟为 $(d_k,d_{k+2})/40$。八种整数对依次为 $(0,2),(1,3),(2,4),(3,3),(4,2),(3,1),(2,0),(1,1)$。每对不同类至少有一个坐标相差 $1/40$，且每个延迟都在 $[0,0.10]$ 内。由该区间的斜率界，两个归一均值组成的最大范数间隔大于 $1.34/40$，每坐标绝对误差小于 $1.34/80$ 足够。[全谱斜率的有限零点与谱尾证书](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
 
 <a id="mirror-s-arc-octant-clock-grid"></a>
-
 **恒速 S 弧能否精确给出一个八分体的返回相位？** `MODEL / ARGUED` 把 §38.18 的平面截面置于以外圆圆心为原点的复坐标中。外半圆半径为 $R$，内侧 S 弧的两段半径为 $pR,(1-p)R$。在同一平面弧速 $v$ 下，两条路径均用时 $\pi R/v$，首段占 S 弧时长的比例为 $p$。现在测量 S 弧的水平提升相对于外弧的纤维相位，取其主角大小。这个测量需要选定霍普夫联络及坐标尺度。对于等分 $p=1/2$，已有通量公式给出 $\Phi_R=\pi R^2/(1+R^2)$。故单位直径截面按原尺度 $R=1/2$ 给出 $\pi/5$，将坐标半径标定为 $1/\sqrt3$ 后精确给出一个八分体的 $\pi/4$。这两种标定下，S 弧与各自的外弧均同时到达。[S 弧的相对通量](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration) · [一个八分体的水平提升](#mirror-octahedral-phase-readout)
 
 若改用本章的 Cayley 标定 $R=|(\rho-1)/\rho|=1$，该等式由冻结的临界线声明给出。令 $x=2p-1$，相对角为 $\Phi_1(p)=(\pi/2)(1-\sqrt2\,x/\sqrt{1+x^2})$。在 $0<p<1$ 上严格递减，因此精确匹配 $\pi/4$ 的换向时刻唯一，$p_*=(1+1/\sqrt7)/2$。这匹配的是两个实验的纤维相位幅角，平面恒速是 S 弧实验的时钟约定。[冻结的临界线声明](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
@@ -211,7 +209,6 @@ $$
 任何 $N^2 e_N$ 有界的子序列都要求最优分点趋于 $p_*$，故由分子至少为 $2$ 得下界。取 $N+j\sqrt7=(3+\sqrt7)(8+3\sqrt7)^k$，其范数恒为 $2$，两分量皆奇且 $j/N\to1/\sqrt7$，从而达到极限下界。`CERT` 第 $31$ 拍换向、共 $45$ 拍时，残差约为 $0.000339485$ 弧度。这个二次阶是特定拍数子序列的最优尺度。
 
 <a id="mirror-arc-octant-equal-clock-phase-interval"></a>
-
 **在八分球中，知道钟份额以后，几何相位还有多少自由？** `MODEL` 在《量子几何》§30.7 的闭球面八分体取 $e_1,e_2$ 为两端点。把 §30.10 中线上的中转点推广到任意单位向量 $w=(x,y,z)$，其中 $x,y,z\ge0$。走最短大圆弧 $e_1\to w\to e_2$，沿直达弧折返。比较仪记录 $\det G(e_1,w,e_2)=z^2$ 及按该模型定义的底面钟份额 $1-z^2$。把这份额换算为随行钟的秒数仍需给出时空度规和行进时程。[八分球的定义](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [中线实验](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
 
 `ARGUED` 设 $\Omega$ 为闭路所围的有向立体角，$t=\tan(|\Omega|/2)$，$r=\sqrt{1-z^2}$。球三角形公式给出 $t=z/(1+x+y)$，其中分子为三个顶点行列式的绝对值，分母为一加三个两两内积之和。固定 $0<z<1$ 时，八分球内可取得的全部值为
@@ -225,7 +222,6 @@ $$
 用[有序三投影迹](appendix-a-native-transverse-probe-resolution.md#ou-octant-ordered-trace-experiment)可计算这两条等钟路线的暗端口概率。
 
 <a id="mirror-arc-octant-recover-two-leg-lengths"></a>
-
 **总用时与几何相位合起来，能认出哪条路线？** `MODEL` 在[八分球的中转实验](#mirror-arc-octant-equal-clock-phase-interval)中，从 $e_1$ 经 $w=(x,y,z)$ 到 $e_2$，两段角长为 $a=\arccos x,\ b=\arccos y$。规定两段采用同一已知恒定角速度 $\omega>0$，途中和端点均不停等。实验室时钟给出总角长 $\ell=\omega T=a+b$。另做已标定的正反向干涉实验读出暗端口概率 $P=\sin^2(\Omega/2)$。
 
 `ARGUED` 若中转点离开底边，即 $z>0$，这两个数已能重建无序的一对角长 $\{a,b\}$。令
@@ -239,7 +235,6 @@ $K=(1+x+y)/\sqrt{(1+x)(1+y)}=(1+2AB)/(A+B)$。
 因 $z>0$，有 $\sin a\sin b>\cos a\cos b$，故 $\ell>\pi/2$ 且 $K-2A=(1-2A^2)/(A+B)>0$。于是 $B=(1-KA)/(K-2A)$，两段角长是 $\ell/2\pm\arccos B$。仅凭总用时和干涉读数，交换 $x,y$ 仍是同一读数；再记中转时刻 $a/\omega$，即可确定次序。当 $z=0$ 时所有底边中转点都给出 $\ell=\pi/2,\ P=0$。在恒速走过同一条直达弧的过程中，单靠这两项终点数据无法辨认在哪一处做过标记。
 
 <a id="mirror-arc-first-rational-same-duration-pair"></a>
-
 **端点、恒定角速度和总用时都相同，分母最小的两条不同有理路径在哪里？** `MODEL` 在[八分球钟实验](#mirror-arc-octant-recover-two-leg-lengths)中使用有理单位中转点 $w=(x,y,z)$，要求 $z>0$，并把交换 $x,y$ 的两点算作同一形状。允许任意有理制备，两段均无停等。以两点最小公分母中的较大者衡量一对路径的分母。
 
 `ARGUED` 总角长 $\ell$ 给出 $H=-\cos\ell>0$，满足 $H^2+2xyH-z^2=0$。若两个有理中转点给出同一 $H$，把两个方程相减。当两点的 $xy$ 不同时，$H$ 必为有理数；当两点的 $xy$ 相同时，$z$ 和 $x^2+y^2$ 也相同，因而无序对 $\{x,y\}$ 相同。因此只需要在有理 $H$ 中寻找不同形状的重合。
@@ -251,7 +246,6 @@ $K=(1+x+y)/\sqrt{(1+x)(1+y)}=(1+2AB)/(A+B)$。
 `CERT` 在书库根目录运行 `python3 books/omega-unification/replay/rational-octant-clock.py` 可复算这张表。程序逐个枚举最小公分母不超过 147 的中转点，用整数平方判定筛出有理 $H$，再按约分后的值分组。输出分别列出两条重合路线的半立体角正切与暗端口概率。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/72b151e25c7bfb763ea415c13cc71625b42df175/books/omega-unification/replay/rational-octant-clock.py)
 
 <a id="mirror-arc-rational-isochrone-phase-reference"></a>
-
 **相位零点未知时，参考光路应占多少读出强度？** `MODEL` 使用[分母为 $3$ 和 $147$ 的等时中转路线](#mirror-arc-first-rational-same-duration-pair)。固定回路定向，使两候选的干涉相位 $\Omega_1,\Omega_2$ 都为正。以共同相位零点读取两组正交分量，一组来自已知零几何相位的参考回路，另一组来自待识别路线。扣除直流项后，把每组的余弦、正弦读数记成一个复数。若参考与待测读出的振幅分别为已标定的 $r,s>0$，无噪声的联合数据为 $e^{i\beta}(r,s e^{i\Omega_j})$。未知偏置 $\beta$ 在同一组数据中为两回路共有。误差上限 $\eta$ 取 $\mathbb C^2$ 的欧氏范数。
 
 `ARGUED` 写 $z_j=e^{i\Omega_j}$。由两相位的半角正切 $1/7,31/311$ 代入 $z=(1-t^2+2it)/(1+t^2)$，得 $|z_1-z_2|=94/1105$，$\cos((\Omega_1-\Omega_2)/2)=1104/1105$。每个候选允许所有 $\beta$。在两条候选数据轨道上分别选择偏置后所得的最短距离 $D$ 满足
@@ -265,217 +259,159 @@ $$
 - <a id="mirror-arc-octant-fixed-clock-elliptic-density"></a> [在第一次有理重合的总用时上，干涉概率只有两种吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-fixed-clock-elliptic-density)
 - <a id="mirror-arc-octant-clock-inert-height"></a> [仅凭总角长，能排除哪些有理制备？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-clock-inert-height)
 - <a id="mirror-arc-octant-rational-clock-farey-density"></a> [有理八分球制备能把钟调得任意近，若要求精确命中，按分母统计又有多少？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-rational-clock-farey-density)
-
-- <a id="mirror-arc-two-rational-isochrones-read-primes"></a> [只切换两条严格等时的有理路径，能从端口计数读出哪项素数信号？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-two-rational-isochrones-read-primes)
+- <a id="mirror-arc-two-rational-isochrones-read-primes"></a> [只切换两条严格等时的有理路径，能从端口计数读出哪项素数信号？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-two-rational-isochrones-read-primes) · <a id="mirror-arc-pure-gate-one-sided-prime-rh"></a> [若素数幂窗口只有一侧可校准，仍能利用停机尾检验临界线吗？](appendix-g-octant-gate-area.md#mirror-arc-pure-gate-one-sided-prime-rh) · <a id="mirror-arc-surviving-angle-spin-three-residues"></a> [若只保存球面方向和当前整数四元数，能看出走到了第几拍吗？](appendix-g-octant-gate-area.md#mirror-arc-surviving-angle-spin-three-residues) · <a id="mirror-arc-octant-spin-prime-three-character"></a> [同一条门历史的三种四元数末态接收哪些素数幂？](appendix-g-octant-gate-area.md#mirror-arc-octant-spin-prime-three-character) · <a id="mirror-arc-octant-frame-origin-area-residual"></a> [给帧号平移一个常数，能把固定门历史的球面面积精确校准成平方反比吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-frame-origin-area-residual)
 - <a id="mirror-arc-octant-swap-shutter-time"></a> [总时钟和干涉仪都认不出两段弧的先后，何时拍一张位置照片最有效？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-swap-shutter-time)
 
 <a id="mirror-arc-octant-forbidden-clock-approximation"></a> [分母受限时，无从精确达到的三分之一钟读数可以逼近到哪里？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-forbidden-clock-approximation) · <a id="mirror-arc-octant-boundary-clock-denominators"></a> [在八分球的边界上选择中转点，精确的钟分母能筛出哪些素数？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-boundary-clock-denominators) · <a id="mirror-arc-octant-boundary-clock-zero-poles"></a> [只清点边界上的有理钟读数，怎样从计数误差中看见黎曼零点？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-boundary-clock-zero-poles) · <a id="mirror-arc-octant-two-sided-first-zero-bound"></a> [第一个黎曼零点对能把边界钟计数推到直线的两侧各多远？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-two-sided-first-zero-bound) · <a id="mirror-arc-octant-window-zero-budget"></a> [观察者若在一段有限的尺度范围内平均，有理钟计数的哪些零点频率仍会留下？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-window-zero-budget)
 <a id="mirror-arc-octant-optimal-one-frequency-window"></a> [只要求消去一个给定的零点频率时，正权记忆窗必须跨越几拍相位？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-optimal-one-frequency-window) · <a id="mirror-arc-octant-two-endpoint-clocks"></a> [同一中转点换一个终点再计时，能恢复整个八分球吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-two-endpoint-clocks) · <a id="mirror-arc-octant-self-calibrating-clock-triad"></a> [若连角速度都要用实验确定，几次计时才够？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-self-calibrating-clock-triad) · <a id="mirror-arc-octant-best-clock-pair"></a> [三条绕行都能计时，若只精测两条，哪两条最能分开邻近的中转点？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-best-clock-pair) · <a id="mirror-arc-octant-clock-handedness"></a> [不知道从哪一拍开始计时，门的轮换方向能否留下一个镜像读数？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-clock-handedness)
 <a id="mirror-arc-octant-unknown-common-offset"></a> [计时仪每次还有相同的启动延迟，一次直达对照够吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-unknown-common-offset) · <a id="mirror-arc-native-octahedron-clock-field"></a> [十二条正交弧都报相同用时，可以排除怎样的局部钟场？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-native-octahedron-clock-field) · <a id="mirror-arc-octahedron-cubic-clock-kernel"></a> [把局部钟场放宽到三次，十二条原生正交弧会漏掉哪些变化？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octahedron-cubic-clock-kernel) · <a id="mirror-arc-klein-clock-order-crossings"></a> [把计时标架沿一条反向缝合的闭路接起来，会有几对读数不得不相遇？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-klein-clock-order-crossings) · <a id="mirror-arc-all-orthogonal-clock-triads"></a> [若一次与两次正交等预算，局部时钟还能有多大的差异？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-orthogonal-clock-triads)
-<a id="mirror-arc-polar-clocks-eleven-readings"></a> [只准沿连接一对南北极的经线计时，需要换几对极点才能判断局部钟是否均匀？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-polar-clocks-eleven-readings) · <a id="mirror-arc-octant-angular-clock-hecke"></a> [同一批有理边界钟，换个角向读法，哪些黎曼频率还能出现？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-angular-clock-hecke) · <a id="mirror-arc-octant-angular-first-zero"></a> [四倍角读数中，第一对黎曼零点真的留下了信号吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-angular-first-zero) · <a id="mirror-arc-octant-positive-angular-first-null"></a> [所有方向都至少保留百分之一的权重，还能使第一对零点从钟计数里消失吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-first-null) · <a id="mirror-arc-positive-angular-first-zero-alignment"></a><a id="mirror-arc-positive-angular-frames-from-two-residues"></a><a id="mirror-arc-octant-positive-angular-two-nulls"></a> [转动标架与角向素数钟](appendix-a-native-transverse-probe-resolution.md#mirror-arc-positive-angular-first-zero-alignment) · <a id="mirror-arc-octant-all-frame-holonomy"></a><a id="mirror-arc-directional-quarter-clock-blindness"></a><a id="mirror-arc-orthogonal-clock-synchronization-drift"></a><a id="mirror-arc-directional-clock-minimum-angular-degree"></a><a id="mirror-arc-directional-short-arc-noise"></a><a id="mirror-arc-riemannian-quarter-clock-rigidity"></a><a id="mirror-arc-bounded-charge-phase-readout"></a><a id="mirror-arc-directional-adaptive-rational-arc"></a><a id="mirror-arc-orthogonal-light-conformal-clock-rates"></a> [正交路径上的方向钟与观测精度](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-all-frame-holonomy)
+<a id="mirror-arc-polar-clocks-eleven-readings"></a> [只准沿连接一对南北极的经线计时，需要换几对极点才能判断局部钟是否均匀？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-polar-clocks-eleven-readings) · <a id="mirror-arc-octant-angular-clock-hecke"></a> [同一批有理边界钟，换个角向读法，哪些黎曼频率还能出现？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-angular-clock-hecke) · <a id="mirror-arc-octant-angular-first-zero"></a> [四倍角读数中，第一对黎曼零点真的留下了信号吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-angular-first-zero) · <a id="mirror-arc-octant-positive-angular-first-null"></a> [所有方向都至少保留百分之一的权重，还能使第一对零点从钟计数里消失吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-first-null) · <a id="mirror-arc-positive-angular-first-zero-alignment"></a><a id="mirror-arc-positive-angular-frames-from-two-residues"></a><a id="mirror-arc-octant-positive-angular-two-nulls"></a> [转动标架与角向素数钟](appendix-a-native-transverse-probe-resolution.md#mirror-arc-positive-angular-first-zero-alignment) · <a id="mirror-arc-octant-all-frame-holonomy"></a><a id="mirror-arc-directional-quarter-clock-blindness"></a><a id="mirror-arc-orthogonal-clock-synchronization-drift"></a><a id="mirror-arc-directional-clock-minimum-angular-degree"></a><a id="mirror-arc-directional-short-arc-noise"></a><a id="mirror-arc-riemannian-quarter-clock-rigidity"></a><a id="mirror-arc-bounded-charge-phase-readout"></a><a id="mirror-arc-directional-adaptive-rational-arc"></a><a id="mirror-arc-orthogonal-light-conformal-clock-rates"></a> [正交路径上的方向钟与观测精度](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-all-frame-holonomy) · <a id="mirror-arc-antipodal-heat-bridge-observer-window"></a><a id="mirror-arc-heat-bridge-hopf-window-moments"></a><a id="mirror-arc-heat-bridge-rational-window-numbers"></a><a id="mirror-arc-heat-bridge-linear-sum-condition"></a><a id="mirror-arc-heat-bridge-tilted-endpoint-window"></a><a id="mirror-arc-heat-bridge-mesh-clock-and-length"></a> [对极热桥的观察窗与路径长度](appendix-g-fixed-clock-shutters.md#mirror-arc-antipodal-heat-bridge-observer-window) · <a id="mirror-arc-optical-lapse-null-curvature-support"></a><a id="mirror-arc-prime-rotor-hidden-lapse-variance"></a><a id="mirror-arc-octant-pulse-cycle-consistency"></a><a id="mirror-arc-two-prime-gate-zero-spectrum-angular-width"></a><a id="mirror-arc-prime-five-short-clock-arc"></a><a id="mirror-arc-prime-orbit-origin-residue"></a><a id="mirror-arc-prime-gate-orthogonal-gap-density"></a> [原生门的时钟标定与角度读出](appendix-g-native-clock-angles.md#mirror-arc-optical-lapse-null-curvature-support) · [固定快门的分离损失与对极热桥的观测](appendix-g-fixed-clock-shutters.md) · <a id="mirror-arc-heat-bridge-hopf-equator-charge"></a> [在赤道给定中点方位后，从一极到赤道、再从赤道到对极，随机输运保留多少旋子相位？](appendix-g-fixed-clock-shutters.md#mirror-arc-heat-bridge-hopf-equator-charge) · <a id="mirror-arc-klein-heat-loop-orientation-window"></a> [预先固定返回时刻，观察者能否分辨闭路中的奇数次与偶数次滑移反转？](appendix-g-fixed-clock-shutters.md#mirror-arc-klein-heat-loop-orientation-window) · <a id="mirror-arc-klein-orientation-two-clock-inverse"></a> [只在预定时刻读返回标架的定向，两位观察者能反推出条纹的尺度和相对位置吗？](appendix-g-fixed-clock-shutters.md#mirror-arc-klein-orientation-two-clock-inverse) · <a id="mirror-arc-heat-bridge-two-observer-cuts"></a> [在同一路径上连续打开两道八分体方位窗，第二次切割仍像一次独立抽样吗？](appendix-g-fixed-clock-shutters.md#mirror-arc-heat-bridge-two-observer-cuts) · <a id="mirror-arc-heat-bridge-hopf-random-variance"></a> [已固定赤道中点，能给两段随机弧的相位指定一个固定的噪声方差吗？](appendix-g-fixed-clock-shutters.md#mirror-arc-heat-bridge-hopf-random-variance) · <a id="mirror-arc-dyadic-central-observer-node-readout"></a> [中央基本对称和使用观察者读出的哪个量？](appendix-g-native-clock-angles.md#mirror-arc-dyadic-central-observer-node-readout) · <a id="mirror-arc-heat-bridge-hopf-zero-four-azimuths"></a> [把零点写入赤道中点的方位，四个相隔直角的观察方向还能留下哪一个素数信号？](appendix-g-fixed-clock-shutters.md#mirror-arc-heat-bridge-hopf-zero-four-azimuths) · <a id="mirror-arc-prime-rotor-two-window-phase-inverse"></a> [绕轴转动第二道窗，能从两次通过的概率恢复路径转过的角度吗？](appendix-g-fixed-clock-shutters.md#mirror-arc-prime-rotor-two-window-phase-inverse) · <a id="mirror-arc-prime-zero-scan-window-overlap"></a> [用共轭零点设置第二道窗的转角，两次切割能读出哪一部分素数信号？](appendix-g-fixed-clock-shutters.md#mirror-arc-prime-zero-scan-window-overlap) · <a id="mirror-arc-heat-bridge-two-quarter-windows-replay"></a> [在有限时间内，一条路径同时通过两道四分之一方位窗的概率是多少？](appendix-g-fixed-clock-shutters.md#mirror-arc-heat-bridge-two-quarter-windows-replay) · <a id="mirror-arc-one-prime-two-origin-path-law"></a> [若每次只用一个素数 $p$ 的各次幂，配对的零点还能看见路径转角的正负吗？](appendix-g-fixed-clock-shutters.md#mirror-arc-one-prime-two-origin-path-law) · <a id="mirror-arc-prime-aperture-connected-maximum"></a> [在能放行相同方位份额的窗口中，哪一种最容易看出素幂信号？](appendix-g-fixed-clock-shutters.md#mirror-arc-prime-aperture-connected-maximum) · <a id="mirror-arc-klein-octant-two-channel-minimality"></a> [一个相位能否同时表示克莱因横向循环与八分球的有向贝里输运？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-klein-octant-two-channel-minimality) · <a id="mirror-arc-octant-attention-li-positive-readout"></a> [两条正交路线在同一终点会合时，自指角加在哪一臂？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-attention-li-positive-readout) · <a id="mirror-arc-octant-register-rotation-obstruction"></a> [八分球转过三分之一圈后，同一观察者还能接受完全相同的半数门吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-register-rotation-obstruction) · <a id="mirror-arc-interleaved-octant-gate-domain"></a> [两个镜像子胞在整数门中读出什么？](appendix-g-octant-gate-area.md#mirror-arc-interleaved-octant-gate-domain) · <a id="mirror-arc-octant-three-view-joint-law"></a> [绕八分球对角线从三个方位依次看同一个地址，需要记几次整除读数？](appendix-g-octant-gate-area.md#mirror-arc-octant-three-view-joint-law) · <a id="mirror-arc-octant-address-integer-landau"></a> [允许的整除路径随深度增长多快？](appendix-g-octant-gate-area.md#mirror-arc-octant-address-integer-landau) · <a id="mirror-arc-octant-area-weighted-landau-boundary"></a> [局部层号归零后，父胞中的贝里面积在多深的读数里还能看见？](appendix-g-octant-gate-area.md#mirror-arc-octant-area-weighted-landau-boundary) · <a id="mirror-arc-parent-berry-swapped-central-corner-blocks"></a> [交换角胞和中心胞，哪些观察还能读出先后？](appendix-g-octant-gate-area.md#mirror-arc-parent-berry-swapped-central-corner-blocks) · <a id="mirror-arc-pell-landau-octant-spin-root"></a> [回流后回到原来尺度，计数器还能记录什么？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-pell-landau-octant-spin-root) · <a id="mirror-arc-gate-round-address-Landau"></a> [同样的 32 个门，每帧都能执行时，在父球面上占多大面积？](appendix-g-octant-gate-area.md#mirror-arc-gate-round-address-Landau) · <a id="mirror-arc-octant-reversed-loop-average"></a> [同一条胞边界来回各绕一次，怎样从仪器上分出方向和面积？](appendix-g-octant-gate-area.md#mirror-arc-octant-reversed-loop-average) · <a id="mirror-arc-parent-berry-alternating-block-poles"></a> [只改变换门的频率，正系数级数的边界能移动多远？](appendix-g-octant-gate-area.md#mirror-arc-parent-berry-alternating-block-poles) · <a id="mirror-arc-prime-corner-berry-two-shifts"></a> [对同一个角胞调转闭环，素数幂取样会读到怎样的误差？](appendix-g-octant-gate-area.md#mirror-arc-prime-corner-berry-two-shifts) · <a id="mirror-arc-octant-four-label-opposite-berry-loops"></a> [同一个角胞沿边界正转和反转，哪一组标签能读出方向？](appendix-g-octant-gate-area.md#mirror-arc-octant-four-label-opposite-berry-loops) · <a id="mirror-arc-octant-throat-address-reset"></a> [一帧的第三级能否成为下一帧的第零级？](appendix-g-octant-gate-area.md#mirror-arc-octant-throat-address-reset) · <a id="mirror-arc-octant-sphere-gate-lifetime"></a> [均匀选取根八分球上的一个方向，沿其唯一地址逐帧执行门，平均要等多少帧才第一次拒绝？](appendix-g-octant-gate-area.md#mirror-arc-octant-sphere-gate-lifetime) · <a id="mirror-arc-admissible-octant-area-stopping-moments"></a> [按父球面面积抽一条路径，第一次整除失败要等多少帧？](appendix-g-octant-gate-area.md#mirror-arc-admissible-octant-area-stopping-moments) · <a id="mirror-arc-spherical-gate-tail-coefficient"></a> [哪些球面顶点贡献了长时间通过的首项？](appendix-g-octant-gate-area.md#mirror-arc-spherical-gate-tail-coefficient) · <a id="mirror-arc-conditioned-direction-atoms"></a> [只给仍在运行的方向拍照，随着帧数增加，照片上会出现什么？](appendix-g-octant-gate-area.md#mirror-arc-conditioned-direction-atoms) · <a id="mirror-arc-gate-tail-prime-power-window-error"></a> [只在素幂深度读一次停机尾，几何误差能否小于素数计数的误差界？](appendix-g-octant-gate-area.md#mirror-arc-gate-tail-prime-power-window-error) · <a id="mirror-arc-octant-angular-clock-common-slope"></a><a id="mirror-arc-rational-angular-frame-averages"></a><a id="mirror-arc-rational-angular-all-degrees"></a> [有理标架平均与黎曼零点的角向读出](appendix-g-finite-clock-calibration.md#mirror-arc-octant-angular-clock-common-slope) · <a id="mirror-arc-hexagram-prime-lapse-calibration"></a><a id="mirror-arc-two-prime-gate-lapse-tomography"></a><a id="mirror-arc-prime-gate-exact-denominator-depth"></a><a id="mirror-arc-two-prime-gate-positive-cubature"></a><a id="mirror-arc-two-prime-gate-landau-residual"></a><a id="mirror-arc-conformal-wave-propagation-and-cut"></a> [有限门制备与球面时钟场](appendix-g-finite-clock-calibration.md#mirror-arc-hexagram-prime-lapse-calibration)
 
-<a id="mirror-s-arc-rational-clock-split"></a>
+<a id="mirror-s-arc-rational-clock-split"></a> [同一圆弧展度、端点与实验室总时能给出哪些随行钟读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-clock-split)
 
-[同一圆弧展度、端点与实验室总时能给出哪些随行钟读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-clock-split)
+<a id="mirror-s-arc-fixed-clock-field"></a> [同一对端点的全部 S 弧能测出空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-fixed-clock-field)
 
-<a id="mirror-s-arc-fixed-clock-field"></a>
+<a id="mirror-s-arc-translated-clock-field"></a> [分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
 
-[同一对端点的全部 S 弧能测出空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-fixed-clock-field)
+<a id="mirror-s-arc-translated-orthogonal-response"></a> [平移同一圆弧体时，再把装置转一个直角能改善哪些钟场读数？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
 
-<a id="mirror-s-arc-translated-clock-field"></a>
+<a id="mirror-s-arc-reunion-gyroscope"></a> [两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
 
-[分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
-
-<a id="mirror-s-arc-translated-orthogonal-response"></a>
-
-[平移同一圆弧体时，再把装置转一个直角能改善哪些钟场读数？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
-
-<a id="mirror-s-arc-reunion-gyroscope"></a>
-
-[两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
-
-<a id="mirror-s-arc-proper-speed-budget"></a>
-
-[速度方差能将太极回路的固有时亏量夹得多紧？](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
+<a id="mirror-s-arc-proper-speed-budget"></a> [速度方差能将太极回路的固有时亏量夹得多紧？](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
 
 <a id="mirror-s-arc-reunion-clock-field"></a>
-
 [只读重逢时的钟，沿途的哪一项区域差异会消失？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-clock-field)
 
 <a id="mirror-s-arc-rindler-reunion"></a>
-
 [加速实验室中的两只钟何时给出不同的读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rindler-reunion)
 
 <a id="mirror-s-arc-local-speed-reunion"></a>
-
 [沿途只维持当地静止观察者测得的恒速，怎样在同一事件对钟？](ch03-s04-mirror-clock-resolution.md#clock-field-local-speed-reunion)
 
 <a id="mirror-s-arc-two-speed-curvature"></a>
-
 [同一套圆弧导轨用两个速率各走一遍，怎样区分实验室加速度与潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-curvature)
 
 <a id="mirror-s-arc-planar-tidal-clock"></a>
-
 [只有一个速率时，旋转导轨和保留中途读数能否辨认潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-planar-tidal-clock)
 
 <a id="mirror-s-arc-two-speed-all-radii"></a>
-
 [如果一缩再缩，每次两路都等时，何时能断定整个截面的钟速相同？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-all-radii)
 
 <a id="mirror-s-arc-finite-radii-rms"></a>
-
 [只做有限次缩弧，而且每次读钟都有误差，还能约束空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-rms)
 
 <a id="mirror-s-arc-finite-radii-hidden-lapse"></a>
-
 [在任意有限组半径上，两种速率都精确等时，能否排除光滑的非恒定钟场？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-hidden-lapse)
 
 <a id="mirror-s-arc-absolute-ring-lapse"></a>
-
 [如果保留两个绝对钟面读数，是否还需要一系列半径？](ch03-s04-mirror-clock-resolution.md#clock-field-absolute-ring-lapse)
 
 <a id="mirror-s-arc-null-speed"></a>
-
 [能否在一个固定半径上找出让两路恰好等时的速度？](ch03-s04-mirror-clock-resolution.md#clock-field-null-speed)
 
 <a id="mirror-s-arc-rational-equatorial-budget"></a>
-
 [极小圆弧体的有理时间—空间分配，何时能由随行钟实际读出？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-equatorial-budget)
 
 <a id="mirror-s-arc-unmatched-clock-laws"></a>
-
 [丢掉逐条配对后，圆弧展度与走钟率还能检验同一组路线吗？](ch03-s04-mirror-clock-resolution.md#clock-field-unmatched-clock-laws)
 
 <a id="mirror-s-arc-sharp-velocity-dispersion"></a>
-
 [一条已配对的钟记录至少需要多少速度变化？](ch03-s04-mirror-clock-resolution.md#clock-field-sharp-velocity-dispersion)
 
 <a id="mirror-s-arc-unpaired-clock-confidence"></a>
-
 [计时有误差、两批样本数不等时，能以多大置信度检出不相容？](ch03-s04-mirror-clock-resolution.md#clock-field-unpaired-clock-confidence)
 
 <a id="mirror-s-arc-three-preparation-measures"></a>
-
 [相同到达时刻能否确定观察者读到的钟率分布？](ch03-s04-mirror-clock-resolution.md#clock-field-three-preparation-measures)
 
 <a id="mirror-s-arc-preparation-threshold-spacing"></a>
-
 [两道不同的钟率阈值是否总能区分三种制备，间距又影响哪种误差？](ch03-s04-mirror-clock-resolution.md#clock-field-preparation-threshold-spacing)
 
 <a id="mirror-s-arc-observer-window-lune"></a>
-
 [转动记忆窗、反转球面月牙和记录路径，会分别改变哪个读数？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-observer-window-lune)
 
 <a id="mirror-s-arc-lune-gram-width"></a>
-
 [知道实 Gram 行列式和手性，还能否把窄月牙误判成宽月牙？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-lune-gram-width)
 
 <a id="ou-memory-lune-assisted-fringes"></a>
-
 [只读记忆窗内的标记，还能测到月牙的相位吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-memory-lune-assisted-fringes)
 
 <a id="mirror-s-arc-stationary-meridian-pin"></a>
-
 [相同到时与驻作用能否一起选出唯一经线？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-stationary-meridian-pin)
 
 <a id="mirror-s-arc-unread-cut"></a>
-
 [终点只读一次，中途多作一次正交标记，什么条件能保证两种读数等价？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-unread-cut)
 
 <a id="mirror-s-arc-ordered-luders-cuts"></a>
-
 [沿两条读出轴各切一次，互换次序能在终点看出来吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-ordered-luders-cuts)
 
 <a id="mirror-s-arc-retained-clock-angle"></a>
-
 [观察者若把两次选择都记下来，能从记录中标定圆弧展度吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-retained-clock-angle)
 
 <a id="mirror-s-arc-two-cut-transport"></a>
-
 [若两次切割之间存在未知输运，记录保留到哪一步才能区分旋转方向？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-transport)
 
 <a id="mirror-s-arc-two-cut-affine-transport"></a>
-
 [中间装置也能重置状态时，怎样分清它传递的信息与自身偏置？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-affine-transport)
 
 <a id="mirror-s-arc-fractran-click-memory"></a>
-
 [整除门能生成给定的点击频率，连续两次点击会有怎样的关联？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-fractran-click-memory)
 
 <a id="mirror-s-arc-hexagram-click-memory"></a>
-
 [只用六十四卦门改变旋子，一个九次点击的二十五拍周期需要多少记忆？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-hexagram-click-memory)
 
 <a id="mirror-s-arc-rotor-finite-click-test"></a>
-
 [观察多少拍，能排除旋子只凭当前状态生成这条记录？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-rotor-finite-click-test)
 
 <a id="mirror-s-arc-click-bit-errors"></a>
-
 [如果观察者会记错一位，排除无辅助记忆的门表还需要读多久？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-click-bit-errors)
 
 <a id="mirror-s-arc-reunion-spin-fringe"></a>
-
 [等固有时的两条路线会产生多深的干涉条纹？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-reunion-spin-fringe)
 
 <a id="mirror-s-arc-speed-permutation-spin"></a>
-
 [在同一条 S 导轨对调快段的位置，两只钟和矢量陀螺都能相同吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-speed-permutation-spin)
 
 <a id="mirror-native-cyclic-spin-clock"></a>
-
 [读数从门字的哪一拍开始，会改变干涉仪对输运次序的判断吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-spin-clock)
 
 <a id="mirror-native-three-axis-clock-semigroup"></a>
-
 [若把一次与两次的等价要求放在不同长度的弧上，可以得到哪些连续的三轴读数？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-three-axis-clock-semigroup)
 
 <a id="mirror-native-cyclic-corner-time"></a>
-
 [两种门词对所有输入的末端作用都相同，其较长路线的中点也能成为有限钟时的直角吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-corner-time)
 
 <a id="mirror-native-correlated-step-directions"></a>
-
 [两步共用一次方向选择时，什么条件能让同一观察者把它们读作一步？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-correlated-step-directions)
 
 <a id="mirror-native-one-two-random-frames"></a>
-
 [只记录一个端点时重合的一步门和两步门，可以用一根坐标轴分辨吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-random-frames)
 
 <a id="mirror-native-one-two-chiral-readout"></a>
-
 [同一个双侧输运若由一门或两门实现，哪一种相位测量还能看出差别？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-chiral-readout)
 
 <a id="mirror-native-three-axis-coherent-cut"></a>
-
 [两段正交弧与直达弧等时，在接缝读取一次路径标号，会改变末端概率吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-coherent-cut)
 
 <a id="mirror-native-three-mode-prime-visibility"></a>
-
 [素数回声能区分谱相位平均和中点记录吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-prime-visibility)
 
 <a id="mirror-native-three-mode-joint-phase"></a>
-
 [同一轮内的两枚探针能确定剩余的三者全共享比例吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-joint-phase)
 
 <a id="mirror-native-three-mode-partition-visibility"></a>
-
 [若每种分组的可见度都未知，要用几枚探针才能确定共享比例？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-partition-visibility)
 
 <a id="mirror-native-three-mode-dictionary-tags"></a>
-
 [若不同抽取可以相关，观测到相同纵坐标就能确认它们共用一次抽取吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-dictionary-tags)
 
 <a id="mirror-native-paired-heights-at-log-four"></a>
-
 [在素数幂延迟上，至少保留几对零点才能辨认共享分组？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-paired-heights-at-log-four)
 
 <a id="mirror-native-prime-four-independent-drift"></a>
-
 [两间实验室各自选择截断高度，还能用同一个概率阈值吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-prime-four-independent-drift)
 
 <a id="mirror-native-two-delay-prime-four"></a>
-
 **同一组设置上的两个素数幂回声，能用不同观测切片分开吗？** `MODEL` 对历史 $|0,1\rangle$ 与 $|2,2\rangle$ 的等幅叠加，令第一枚探针的延迟为 $s$，第二枚为 $t$。两条历史的相位差为 $s\Gamma_0+t\Gamma_1-(s+t)\Gamma_2$。仍取单位可见度的两种制备，三个两两共享率均为 $1/4$，三者全共享比例分别为 $1/4$ 和零。记联合投影概率为 $P_+,P_0$。对于居中、宽度为一的带符号泊松零点谱，记 $x=M(s)$、$y=M(t)$、$z=M(s+t)$。由不同分组间独立抽取得
 $$
  A(s,t)=8(P_+-P_0)=1-x^2-y^2-z^2+2xyz.
@@ -489,7 +425,6 @@ $$
 在 $r,2r$ 两处对前 $10142$ 对零点作区间求和，按前面的素数幂计算，以 $0.04614-Z_{10142}$ 控制每个延迟处遗漏的分子。得到 $-0.38255<a<-0.36856$、$-0.05208<b<-0.04003$ 和 $5.28<D_+-D_-<6.00$。两条单独延迟均经过首个素数时，两种切片相减仍可分离总延迟产生的回声。[表值与谱尾误差界](#mirror-native-paired-heights-at-log-four)
 
 <a id="mirror-native-prime-four-square-readout"></a>
-
 **有限组延迟设置能检出分离出来的回声吗？** `CERT` 在 $r=\log2$ 处采用[双延迟概率对比](#mirror-native-two-delay-prime-four)，记 $r_\pm=r\pm h$，测量
 $$
  R_h=\frac{A(r_+,r_+)+A(r_-,r_-)-2A(r_+,r_-)}{h}.
@@ -506,15 +441,12 @@ $$
 若截到第二个正纵坐标 $\gamma_2<22$，则处处有 $|M'|\le22$、$|M''|\le22^2$。对 Gram 多项式求导可得 $|\partial_s\partial_t A|\le12\cdot22^2$。它在小方形上的积分为 $hR_h$，故截断谱的实测值绝对值至多为 $48\cdot22^2 h+1.28<2.45$。对于更高的截断，需重新界定有限步长误差。[前几个正纵坐标与表值精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
 <a id="mirror-native-three-record-phase-mixtures"></a>
-
 [即使读到了三条路径的全部记录内积，仅凭一次接缝前后的路径测量，能断定是哪种机制产生了它们吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-record-phase-mixtures)
 
 <a id="mirror-native-three-axis-record-tomography"></a>
-
 [两段演化结束后，若返回原端口的概率为 $11/27$，能据此判定观察者在中点保存了路径标号吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-record-tomography)
 
 <a id="mirror-quarter-equal-clock-onboard-turn"></a>
-
 **一次正交与两次正交可以同地、同时、等钟重逢。再给双方同一条行进指令，会走到哪里？** `MODEL` 取静态乘积时空 $dt^2-R^2ds^2_{S^3}$，$c=1$、$R=2/\pi$，所以每条大圆的四分之一弧长为一。沿用[两条路线的等钟标定](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)，从 $1$ 前往 $i$。直接路线先静止 $9/4$，再以速率 $12/13$ 走一段。折线经 $j$，以速率 $3/5$ 走两段，允许在转角瞬时换向。双方都在实验室时刻 $10/3$ 抵达。直接钟记录 $9/4+(13/12)(5/13)=8/3$，折线钟记录 $(10/3)(4/5)=8/3$。这些等式规定了速率与等待时间。
 
 `ARGUED` 先用随空间 Levi-Civita 连接平行输运的有向指针。沿一段正交弧 $x\to y$，初始切向 $y$ 变为 $-x$，与 $x,y$ 都垂直的方向保持固定。若初始指针是 $j$，直接路线把它送为 $j$；折线第一段把它送为 $-1$，第二段仍为 $-1$。令双方从重逢点 $i$ 出发，沿各自指针走相同圆心角 $\theta$。两个末端是
@@ -529,7 +461,6 @@ $$
 任意单位初始指针 $a i+b j+d k$ 在两条路线后分别为 $-a+bj+dk$ 和 $-b-aj+dk$，二者内积恰为 $d^2$。同样续行后，两末端内积为 $\cos^2\theta+d^2\sin^2\theta$。当 $\sin\theta=0$ 时，一切指针都给出相同位置。其余角度恰有 $+k,-k$ 两个有向指针给出相同位置。沿 $j$ 的指针给出上面的直角结果。这里计算的是圆球的平行输运。两路的几何末端不同时，要复现两个末端，确定性控制器就必须能区分在 $i$ 的两个状态，例如读取随身指针或一位路线记录。固定的原生门字以 $i$ 为输入时，只给出一个带符号的输出。初始指针为 $j$ 且续行一个象限时，直达分支选用原生地址 $65$，折行分支选用地址 $10$，即可分别复现带符号的末端 $j$ 与 $-1$。从 $i$ 出发，原生门字的末端限于 24 个带符号的 Hurwitz 单位。连续圆弧及其计时由几何模型给出。
 
 <a id="mirror-quarter-midpoint-three-first-arrivals"></a>
-
 **观察者只接收闪光，能读出折线经过了赤道的哪一侧吗？** `MODEL` 在静态圆球乘积时空中，半径为 $R$，取 $c=1$。折线的中点为 $m=bj+ck$。携初始指针 $+i$，在重逢点 $i$ 沿随身方向续行已知角 $0<\theta\le\pi/2$，在 $x=i\cos\theta-m\sin\theta$ 发出一次闪光。接收站位于 $j,-j,k$，共享时钟零点，发射时刻未知。最早光信号走最短大圆弧。令 $s=\sin\theta$，$t_0$ 为发射时刻加 $R\pi/2$，则三个首达时刻分别为
 
 $$
@@ -541,7 +472,6 @@ $$
 `ARGUED` 对整个实赤道圆，未知公共时移使两座固定接收站只留下一个连续的到时差 $D(m)$。函数 $D(m)-D(-m)$ 在半圈后变号，故至少一对对径点无法区分。上述三站达到了最少站数。若每个时间戳的绝对误差至多 $\eta$，两个扣除基准后的时间误差 $u,v$ 满足 $|u|\le\eta,\ |u|+|v|\le2\eta$，因为前两站的半差绝对值与半和绝对值之和至多 $\eta$。正弦函数为 $1$-Lipschitz，故原始重建在 $(b,c)$ 平面的欧氏误差至多 $2\eta/(R\sin\theta)$。续行角趋于零时，同一时间分辨率对应更大的方向误差。
 
 <a id="mirror-quarter-receiver-first-prime"></a>
-
 **两只钟同读之后，怎样把一个可测的路线差接到素数谱上？** `MODEL` 仍取 $R=2/\pi$。从 $i$ 沿两条路线带来的 $j,-1$ 指针各走同一角 $\theta\in[0,\pi/2]$，两端在同一实验室时刻发光。静止于 $j$ 的接收站与两个光源的圆心角分别为 $\pi/2-\theta$ 和 $\pi/2$，测得首达时差 $\delta=R\theta$。保存两个时间戳，再用共用相位参考制备两个等幅、同时到达合束器的相干通道。把两时间戳之差按单位增益转成相位差 $\Gamma\delta$。这是由读出装置施加的耦合。
 
 `ARGUED` 用书中[经典临界线声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)给出的有符号零点纵坐标 $\gamma$。每次独立抽取一个 $\Gamma$，两通道共用此次抽样。按重数给每个条目概率 $1/[Z(1+\gamma^2)]$，$Z=\sum_\gamma(1+\gamma^2)^{-1}$。写 $F(u)=\mathbb E\cos(\Gamma u)$，则平衡合束器的暗端概率为 $P(\theta)=(1-F(R\theta))/2$。[显式公式的斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)给出 $F'(\log m+)-F'(\log m-)=\Lambda(m)/(Z\sqrt m)$。扫描覆盖 $0\le R\theta\le1$，而 $\log2<1<\log3$，故内部只有一处素数幂折点：
@@ -553,28 +483,23 @@ $$
 任意有限零点表产生光滑的余弦和。观测到有限差分时，要判定折点还需给出尾项与测量误差界。
 
 <a id="mirror-arc-same-path-memory-different-clocks"></a>
-
 **同一赤道展度、同一记忆标记、同一条纹，是否固定了运动钟走过的时间？** `MODEL` 在平直实验室中，从同一事件同时发出两只钟，让它们沿互为镜像的路线运动，在实验室时间 $T/2$ 到达坐标 $\pm d$，其中 $d=(3/5)cT/2$，再于 $T$ 返回原点。考虑两种速度安排。第一种在前半程以 $3c/5$ 匀速向外，后半程原路返回。第二种在前半程用 $7/8$ 的时间以 $4c/5$ 向外，再用 $1/8$ 的时间以相同速率向内，后半程按相反顺序折返。两者都满足中点条件，因为 $(7/8-1/8)(4/5)=3/5$。允许理想瞬时换向。每种安排内两只钟读数相等。用始终留在实验室的钟作参考，第一种的固有时为 $4T/5$，第二种为 $3T/5$。
 
 `ARGUED` 单独用两路相干制备读取记忆。在两种速度安排中都指定等幅和纯标记 $d_0=(1,0)$、$d_1=(3/5,4/5)$，匹配其他自由度并扫描已标定的相对相位 $\phi$。平衡合束的亮端概率都是 $(1+(3/5)\cos\phi)/2$。若对每一轮的两路取相同先验，只读标记，最佳识路成功率为 $(1+\sqrt{1-|\langle d_0,d_1\rangle|^2})/2=9/10$。每种安排内与固有时成比例的共同相位在两路相减时消失。实验室比钟能读出两种安排相差的 $T/5$；条纹与这对标记给出同样的统计。这里的钟、路线标记和末端合束是三个独立指定的观测步骤。
 
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
-
 [三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
 
 <a id="mirror-arc-shell-volume-from-grazing-returns"></a>
-
 [由掠射回波直接测量整个壳层的体积](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
 
 <a id="mirror-arc-shell-volume-and-local-noise"></a>
-
 [计时误差对体积和局部尺规的影响](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
 
 - <a id="mirror-equator-acceleration-limited-clock"></a> [一只真实的钟在赤道刹停再往回走，给定推力能走出多远，又最多能积累多少固有时？](ch03-s04-mirror-clock-resolution.md#clock-field-equator-acceleration-limited-clock)
 - <a id="mirror-equator-bounded-clock-range"></a> [在同样的加速度与赤道预算内，旅钟能读出哪些固有时？](ch03-s04-mirror-clock-resolution.md#clock-field-equator-bounded-clock-range)
 
 <a id="mirror-right-rail-equal-clock-threshold"></a>
-
 **同一时刻抵达，直达钟与直角折线钟要等多久才可能同读？** `MODEL` 在平直时空的惯性实验室内，直达导轨长 $\sqrt2\,\ell$，另一条导轨由两条互相垂直、各长 $\ell>0$ 的直线段组成。两钟在同一事件静止出发，在实验室时刻 $T$ 于同一终点静止会合。两者的固有加速度大小至多为 $a$，每段只朝目的地前进，允许驻留。折线钟必须在拐点静止，到达拐点的时刻可以自由选取。[单段可达钟区间](#mirror-equator-bounded-clock-range)
 
 `ARGUED` 对长度为 $\ell$、历时为 $H$ 的一段，设 $x=a\ell/(2c^2)$、$S=aH/c$，用 $2c/a$ 作时间单位来量度钟损失 $H-\tau$。单段的最大损失为 $F(x)=\sqrt{x(x+2)}-\operatorname{arsinh}\sqrt{x(x+2)}$。为得到最小损失，令 $z$ 为巡航峰值快度一半的双曲正切。把单段的加速、巡航、减速解写成此参数，可得
@@ -591,7 +516,6 @@ $$
 `ARGUED` 缩短导轨也留下相对时间差。令 $x\downarrow0$，以 $z=yz_0$ 展开，$2J_x(yz_0)/F(x)$ 在 $0\le y\le1$ 上一致趋于 $3y-y^3$，而 $F(\sqrt2 x)/F(x)\to2^{3/4}$。设 $y_*\in(0,1)$ 是 $3y_*-y_*^3=2^{3/4}$ 的唯一解。最早可能同读的时刻 $T_*$ 与折线最早抵达时刻 $T_{\min}$ 之比趋于 $(y_*+1/y_*)/2\simeq1.09171347$。这个比例针对有有限固有加速度上限、拐点必须停下的两条平直导轨。
 
 <a id="mirror-right-rail-midtime-clock-rate"></a>
-
 **在直达钟和折线钟首次能同读时，另读一次中途的钟能分清路线吗？** `MODEL` 在[首次同读的实验](#mirror-right-rail-equal-clock-threshold)取 $x=a\ell/(2c^2)=1/4$，安排两钟在 $T_*$ 重逢时确实同读。折线两腿取唯一的最大固有时方案并等分时长。直达钟则取最小固有时方案。其动量参数 $u=\gamma |v|/c$ 从零以最大斜率增至 $h=\sqrt{\sqrt2 x(\sqrt2 x+2)}$，再以最大斜率降至零，只能在两端分配驻留。这也由下界的等号条件得到：达到 $F(\sqrt2 x)$ 必须达到峰值 $h$，两段饱和穿越已用尽全部位移。如果直达钟把驻留平分在两端，两钟在 $T_*/2$ 的累计读数也都恰为终点读数的一半。
 
 `ARGUED` 用同步的实验室时标指定区间 $[T_*/2-\Delta t,T_*/2+\Delta t]$，每只钟记录此区间内的固有时增量，再除以 $2\Delta t$ 得到平均钟率。这样可以比较位于不同空间位置的两钟。写 $S=aT_*/(2c)$、$s=a(t-T_*/2)/c$、$w=a\Delta t/c$ 及 $m=2h-S$。折线钟在拐点静止，若 $w$ 小于该腿峰值动量，则窗口内 $u=|s|$。直达钟的峰值可移至 $s=b$，其中 $|b|\le S-h$，动量形状为 $u=(h-|s-b|)_+$。若 $0<w<\min(m,S-h)$，所有允许的直达方案都在该窗口内运动。其钟率 $1/\sqrt{1+u^2}$ 随 $|s-b|$ 增加，所以在中心对称的窗口上，最大平均值出现在 $|b|=S-h$。这给出可达到的两个界，
@@ -606,43 +530,22 @@ $$
 
 从[四路见证](#mirror-native-four-path-phase-witness)出发，[三相位可见度阈值](#mirror-tetra-three-phase-threshold)和[可行混合](#mirror-tetra-native-mask-weights)刻画哪些标量相位制备可以重现这些记录。要在实验中区分制备，可把[单次通过](#mirror-tetra-single-use-distance)与[重复二元读出](#mirror-tetra-repeated-binary-readout)相比较。
 
-<a id="mirror-native-tetra-record-phase-threshold"></a>
+- <a id="mirror-native-tetra-record-phase-threshold"></a> [同等比例削弱所有路径间的相干性，要削弱多少才能把四面体记录解释为标量相位噪声？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
+- <a id="mirror-native-four-path-phase-witness"></a> [增加第四条相干参考路径，能否用一个有误差容限的量排除所有随机标量相位模型？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
+- <a id="mirror-tetra-three-phase-threshold"></a> [如果开关只能选三个等分相位，四条路径在什么可见度下仍能复现四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
+- <a id="mirror-native-fiber-slice-phase-threshold"></a> [从同一组旋子沿不同虚轴切出相位圆，哪一刀能复现更高的四路径可见度？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
+- <a id="mirror-tetra-native-mask-weights"></a> [四条等时路径的相位读数达到标量上界时，还剩多少种解释？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
+- <a id="mirror-tetra-single-use-distance"></a> [只让四条路径经过一次接缝，能以多大把握认出四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
+- <a id="mirror-tetra-repeated-binary-readout"></a> [一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
 
-[同等比例削弱所有路径间的相干性，要削弱多少才能把四面体记录解释为标量相位噪声？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
-
-<a id="mirror-native-four-path-phase-witness"></a>
-
-[增加第四条相干参考路径，能否用一个有误差容限的量排除所有随机标量相位模型？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
-
-<a id="mirror-tetra-three-phase-threshold"></a>
-
-[如果开关只能选三个等分相位，四条路径在什么可见度下仍能复现四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
-
-<a id="mirror-native-fiber-slice-phase-threshold"></a>
-
-[从同一组旋子沿不同虚轴切出相位圆，哪一刀能复现更高的四路径可见度？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
-
-<a id="mirror-tetra-native-mask-weights"></a>
-
-[四条等时路径的相位读数达到标量上界时，还剩多少种解释？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
-
-<a id="mirror-tetra-single-use-distance"></a>
-
-[只让四条路径经过一次接缝，能以多大把握认出四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
-
-<a id="mirror-tetra-repeated-binary-readout"></a>
-
-[一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
 ### D.5.13.2 观察窗与六拍输运 {#mirror-observer-window-and-six-beat-transport}
 
 [两个原生方向首次进入同一窗口](#mirror-native-first-overlapping-slices)给出观察窗的宽度。固定窗口后，可比较[每拍都作切口](#mirror-native-sixfold-projection-transport)与[保留全部试次并丢弃中途记录](#mirror-native-sixbeat-unread-all-trials)的读数。
 
 <a id="mirror-native-first-overlapping-slices"></a>
-
 [记忆窗容许多大的正交残差，才会把两种原生方向都收进来？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-first-overlapping-slices)
 
 <a id="mirror-native-sixfold-projection-transport"></a>
-
 **同一串卦门回到恒等时，途中每拍都用记忆窗切一次，末端也会回到原方向吗？** `MODEL` 取 §38.18 的 $q=(1+i+j+k)/2$，从单位态 $1$ 出发，每拍右乘 $q$。这拍可由地址 $7$ 后接 $330$ 实现。第一个门的左右因子为 $\bar q,(1+i-j-k)/2$，第二个为 $q,(1-i+j-k)/2$。依次作用 $x\mapsto Lx\bar R$ 后左因子乘积为一，右因子乘积为 $\bar q$。设仪器能对实四维振幅（嵌入复四维希尔伯特空间）作二元投影，保留平面 $V=\operatorname{span}_{\mathbb R}(1,n)$，其中 $n=(3i+j+k)/\sqrt{11}$。记正交投影为 $P$，测量时按范数平方计概率。两次实验给予门字相同的计时，在相应时刻选择是否启用投影。
 
 `ARGUED` $V$ 内任一数的左乘均保持 $V$ 和 $V^\perp$，故对 $x\in V$ 有 $P(xq)=xP(q)$。逐拍投影给出
@@ -657,7 +560,6 @@ $$
 任意 $m$ 次都保留时，条件态为 $z^m$。这些条件态在相位圆上稠密。若 $z$ 是单位根，$(z+\bar z)^2$ 必为代数整数；这里该数为有理非整数 $11/9$，故转角是整圈的无理倍。取得第 $m$ 个条件态的成功概率为 $(9/11)^m$。相位的可达性与能积累多少有效样本可由同一模型分别计算。
 
 <a id="mirror-native-sixbeat-unread-all-trials"></a>
-
 **中途确实测量，但保留所有试次、忽略所有中途结果，末端还能看出切割时机吗？** `MODEL` 仍从 $1$ 出发，六拍中每拍右乘 $q=(1+i+j+k)/2$，比较分段 $(1,1,4)$ 与 $(2,2,2)$。每个段末都对同一平面 $V=\operatorname{span}_{\mathbb R}(1,n)$ 及其正交补作理想投影测量，$n=(3i+j+k)/\sqrt{11}$。每次的两个结果都进入总样本。最后探测固定射线 $(1+n)/\sqrt2$，末段的平面测量与这项更细的读出相容。
 
 `ARGUED` 取纯虚单位 $m$ 沿 $q$ 的垂直于 $n$ 的虚部。写 $q=A+B m$，其中 $s=9/11$、$z=(\sqrt{11}+5n)/6$、$A=\sqrt s\,z$、$B=\sqrt{1-s}$。对 $a,b\in V$，态 $a+bm$ 右乘 $q$ 将两个平面分量变为 $(aA-bB,\ aB+b\bar A)$。所以从其中任一平面出发，下一次仍在原平面的概率均为 $s$。段长是三的倍数时，该段只乘实符号，留在原平面的概率为一；其余段均为 $s$。若有 $R$ 段长度不是三的倍数，窗内、窗外的概率差便依次乘 $2s-1$，最后窗内概率为 $[1+(2s-1)^R]/2$。本例两种分段均给出 $837/1331$。
@@ -672,7 +574,6 @@ $$
 两者相差 $70\sqrt{11}/1331$。端口差包含所有返回窗内的历史；窗外终止的试次对该端口贡献零，也计入总次数。
 
 <a id="mirror-native-one-two-cut-transport"></a>
-
 **在闭合卦门字途中切一次或两次，怎样判定两种切法是否等价？** `MODEL` 每拍以地址 $7,330$ 实现右乘 $q=(1+i+j+k)/2$，使用同一个 $V=\operatorname{span}_{\mathbb R}(1,n)$ 记忆窗，$n=(3i+j+k)/\sqrt{11}$。将 $6N$ 拍分成正整数长度 $\ell_1,\ldots,\ell_b$，在每个段末投影，包含最后的终点。比较各条路线时，门字、时序、起点 $1$ 与末端探测器均相同；如测量占时，在相同的时隙预留读出时间。六拍共用十二条双侧地址指令。采用 Lüders 投影，窗内和窗外各自的二维相干分量都保留。记 $s=9/11$ 和 $z=(\sqrt{11}+5n)/6$。
 
 `ARGUED` 在每段将 $\ell_j=3t_j+d_j$，其中 $d_j\in\{-1,0,1\}$。令 $R=\sum_j|d_j|$、$D=\sum_j d_j$，则 $3\mid D$。因 $q^3=-1$，一次段末投影在 $V$ 上的作用就是乘以 $(-1)^{t_j}s^{|d_j|/2}z^{d_j}$。全部保留的概率以及在此条件下的末态为
@@ -688,7 +589,6 @@ $$
 若允许在任意相邻拍之间选择是否切割，$6N$ 拍共有 $2^{6N-1}$ 种时序。记 $a,b$ 为余数 $+1,-1$ 的段数，它们与 $(R,D)$ 一一对应。可行条件是 $a+2b\le6N$ 且 $3\mid(a+2b)$。最短正长度分别为一拍、两拍，剩余的三拍倍数可并入任一段；$a=b=0$ 时取整串为一段。令 $a+2b=3j$，则 $b$ 有 $\lfloor3j/2\rfloor+1$ 种取值。对 $j=0,\ldots,2N$ 求和，可区分的末端读数组合只有 $3N^2+3N+1$ 个。六拍的 $32$ 种时序给出 $7$ 组，十二拍的 $2048$ 种给出 $19$ 组。
 
 <a id="mirror-sixbeat-one-bit-memory"></a>
-
 **若观察者到最后一段开始时只能留下一个比特，应该记住什么？** `MODEL` 在[六拍未筛选实验](#mirror-native-sixbeat-unread-all-trials)中，两次中途结果 $J_1,J_2$ 以 $0$ 表示窗内、$1$ 表示窗外。观察者可把二者编码成一个经典比特，再按该比特选择末端测量。编码在末段操作之前完成，路径按原程序运行。固定起态、等先验及完整四模式末端读出。
 
 `ARGUED` 以 $h=\sqrt{11}/1331$ 为单位，对每个中途标签，末态差 $B-A$ 在两个结束平面的对角均为零，其非对角元依次如下。同一列中被编码为同一个比特值的行先相加，再取绝对值；对两列和两个比特值求和，乘 $h$ 就是联合迹距离。
@@ -705,7 +605,6 @@ $$
 若不存中途比特，直接按列求和给出 $70h$；若保留两位，则逐行逐列取绝对值得到 $180h$。三种记忆预算的最优一次成功率分别约为 $58.72\%,69.93\%,72.43\%$。这些值衡量的是与末态联合使用的记忆。两种时序对中途标签本身给出相同的分布。
 
 <a id="mirror-native-luders-gate-process-test"></a>
-
 **原生门的随机组合能模拟未读的记忆切割吗？** `MODEL` 取四元数实基底张成的四维复模式空间，令单位纯四元数 $n$ 指定记忆面 $V=\operatorname{span}\{1,n\}$。对合 $J_n(x)=nx\bar n$ 在 $V$ 上取 $+1$，在 $V^\perp$ 上取 $-1$。以概率 $\lambda\in[0,1]$ 切割并丢弃读数，其余试次放行。得到的 Lüders 通道为 $\rho\mapsto(1-\lambda/2)\rho+(\lambda/2)J_n\rho J_n^\dagger$。作为对照，每次独立抽取一个由 §38.18 门指令组成的词。它在单次试验中实施一个双侧旋转 $U_{L,R}(x)=Lx\bar R$，其中 $L,R$ 遍历 $24$ 个 Hurwitz 单位元，左右同时变号给出相同的旋转。共有 $288$ 个旋转，识别只差整体负号的旋转后得到 $144$ 个通道。门词仅作用于被测系统，探针和参考系的联合制备、测量属于实验设置。跨面相干项的倍率为 $1-\lambda$。
 
 给输入接上一个同维参考系并制备最大纠缠态。记作用 $U$ 后得到的归一化向量为 $|U\rangle\!\rangle$，两向量的内积为 $\operatorname{tr}(U^\dagger W)/4$。用同一次测量读取落在 $|I\rangle\!\rangle$、$|J_n\rangle\!\rangle$ 两个正交方向的概率 $A,B$，其余分量进入第三个出口。令 $M=\max_i|n_i|$、$S=\sum_i|n_i|$。`ARGUED` 每个原生门混合都满足下式，斜率可以取到。
@@ -719,7 +618,6 @@ $$
 切割的读数为 $(1-\lambda/2,\lambda/2)$。对非坐标轴有 $M<1$ 且 $S^4\le9$，故任意正强度切割都越过该界。坐标轴上的 $J_n$ 本身可由原生门实现，两项混合恰好给出切割通道。对六拍算例的 $n=(3i+j+k)/\sqrt{11}$，取 $t_n=81/121$，给三个出口依次赋分 $t_n,1,0$，切割的平均得分比任一随机门词至少高 $20\lambda/121$。这个界比较的是两种规定操作在同一探针上的统计。允许额外操作 $J_n$ 时，同一个通道也可由随机相位翻转实现。[Choi 的映射与矩阵对应](https://doi.org/10.1016/0024-3795(75)90075-0)
 
 <a id="mirror-sixbeat-infer-hidden-cuts"></a>
-
 **如果中途两次测量有时没有启用，末端统计能恢复开关的联合分布吗？** `MODEL` 固定[六拍时序](#mirror-native-sixbeat-unread-all-trials) $(1,1,4)$ 和起始射线 $1$。每次试验抽取一对经典开关 $a,b\in\{0,1\}$，各自控制第一、第二个中途窗口。启用时作理想 Lüders 测量并丢弃标签，关闭时让路径相干通过。令 $w_{ab}$ 为四个联合概率，开关独立于探针，各试次遵循同一制备。末端总是测量同一个正交基 $(1\pm n)/\sqrt2,(m\pm nm)/\sqrt2$。记 $I$ 为前两端口的总概率，$X$ 为二者的正端减负端，$Y$ 为后两端口的正端减负端，$h=\sqrt{11}/1331$。
 
 `ARGUED` 四种制备分别给出下表。只启用一处时，设切割前的净右旋子为 $A+Bm$，其中 $A\in V$、$B$ 为实数。后一段在总共六拍内将它乘回恒等。第一处切割的 $A$ 与 $z$ 成比例，第二处的 $A$ 与 $\bar z$ 成比例，允许实符号。两条未读分支终止于窗内时都落在射线 $1$；终止于窗外时落在射线 $Am$，总概率 $2s(1-s)=36/121$，其中 $s=9/11$。这给出两行相反的 $Y$。两处都启用时，八条历史的窗外非对角元相消。
@@ -740,7 +638,6 @@ $$
 两种单独启用的概率为 $(u+v)/2,(u-v)/2$，两次都关闭的概率为 $1-u-w_{11}$。这些总体频率须非负；反过来，任何这样得到的非负权重都给出一个符合四端口数据的开关制备。在该模型中，两次启用独立等价于 $w_{00}w_{11}=w_{10}w_{01}$。整个反演只用一种末端测量设置。四端口的三个独立概率对应联合开关律的三个自由度。
 
 <a id="mirror-native-cut-most-sensitive-axis"></a>
-
 **观察者把记忆轴转到哪里，三个出口最容易分清切割与随机门词？** 沿用[同一探针的三个出口](#mirror-native-luders-gate-process-test)，令 $p_\lambda=(1-\lambda/2,\lambda/2,0)$ 为未读切割的出口概率，$\mathcal C_n$ 为在轴 $n$ 上测量所有随机原生门词所得的概率分布集合。`ARGUED` 用总变差 $d(p,q)=\tfrac12\sum_j|p_j-q_j|$ 衡量这项观测，有
 
 $$
@@ -759,7 +656,6 @@ $$
 当 $\lambda>0$ 时，最大可读距离约为 $0.36673719\,\lambda$。最优轴的非零坐标比是无理数，有理射影方向可以逼近它。举例来说，取整向量 $(31,30,0)$ 所张的轴，斜率就是 $923521/3463321$，可读距离约为 $0.36667118\,\lambda$。同一套门词、切割强度和探针只需转动切割轴和相应的读出轴，就能比较这两种设计。
 
 <a id="mirror-sixbeat-optimal-final-port"></a>
-
 **在同一六拍实验中，换一台更复杂的末端仪器，还能提高区分两种切割时序的把握吗？** `MODEL` 沿用[全部试次的末端计数](#mirror-native-sixbeat-unread-all-trials)。起始实射线固定为 $1$，时序 $A=(1,1,4)$ 与 $B=(2,2,2)$ 的先验各半。每段末执行保留平面内相干性的 Lüders 测量，舍弃全部测量标签，末端可对四个模式作任意测量。记 $h=\sqrt{11}/1331$、$s=9/11$，令 $z=e^{n\alpha}=(\sqrt{11}+5n)/6$。
 
 `ARGUED` 以 $F$ 表示一次试验中发生窗内外切换的段末集合。每段的留存概率为 $s$，所以两种时序对每个 $F$ 都给权重 $s^{3-|F|}(1-s)^{|F|}$。在每个终止平面用有序实基 $(1,n)$ 或 $(m,nm)$ 读出。若 $A$ 给出其中的方向角 $j\alpha$，$B$ 给出其相反数，窗内的 $z^j$ 对应 $z^{-j}$，窗外的 $z^jm$ 对应 $z^{-j}m$，均允许相差整体负号。两个射线投影矩阵的对角完全相等。下表的最后一行是未归一化的 $B-A$ 非对角元，以 $h$ 为单位。它等于该历史的权重乘 $-\sin(2j\alpha)/h$。
@@ -773,7 +669,6 @@ $$
 同一平面的各列相加，$V$ 块的非对角元为 $70h$，$Vm$ 块完全相消。因此末态差的本征值是 $70h,-70h,0,0$，迹距离恰为 $70h$。固定输入下，一次最佳成功率为 $(1+70h)/2$。正本征方向正好是上一实验已使用的端口 $(1+n)/\sqrt2$。若末端另外拿到两次中途结果，每个历史的贡献可以分别取绝对值，组合迹距离变为 $180h$。若只让末端记录原二元端口的点击与否，附上完整历史后的经典总变差为 $110h$，因为窗外历史的两个方向都落入无点击端口。两条时序具有完全相同的标签概率；增益来自利用标签选择末端读出方式。[Watrous，二元态判别](https://cs.uwaterloo.ca/~watrous/TQI/)
 
 <a id="mirror-minimal-arc-clock-transverse-excursion"></a>
-
 **只读重逢时的钟，能否限制去程在每个时刻偏离直线多远？** `MODEL` 在[有理赤道预算的三事件实验](#mirror-s-arc-rational-equatorial-budget)中，令每半程的实验室时长为 $D=T/2$，去程沿轴的净位移为 $rcD$，回程返回起点。规定 $0<r<1$，记 $q=\sqrt{1-r^2}$，重逢钟的实际读数为 $BT$，$0\le B\le q$。允许分段因果运动、瞬时转向及至少一个横向维度。去程时刻 $uD$ 的位置离轴距离记为 $ycD$，$0<u<1$。纵向坐标可变。
 
 `ARGUED` 写 $p=\max(2B-q,0)$、$a=\sqrt{r^2+p^2}$、$v=\min(u,1-u)$。可达到的最大横向距离为
@@ -791,7 +686,6 @@ $$
 $s_1+s_2$ 随 $y$ 下降，在 $y=v$ 时等于 $\sqrt{|1-2u|}$。若该值小于 $a$，解 $s_1+s_2=a$ 就得到第二行。第一行的等号要求较短的取样段沿光线运动；第二行若 $p=0$，两段去程在上界处都沿光线运动。对于严格类时的钟，这些边界值在正钟读数下只作为上确界。$B=0$ 是分段光线的理想极限。特别在实验室的 $T/4$，上界简化为 $y_{\max}=\tfrac12\sqrt{q^2-p^2}$。取有理展度 $\nu=1/3$，即 $r=3/5,q=4/5$。若重逢读数为 $3T/5$，则此刻离轴距离至多为 $(\sqrt3/5)cD$，在理想折线协议中恰可达到。若读数为 $4T/5$，则每个去程时标的上界均为零。这样，端点钟和一个带实验室时标的位置标记给出了可以直接互相核对的两项观测。
 
 <a id="mirror-minimal-arc-composable-camera-slices"></a>
-
 **两张各自符合端点钟的照片，能否来自同一条路线？** `MODEL` 沿用[单时标的绕行实验](#mirror-minimal-arc-clock-transverse-excursion)。每半程历时 $D=T/2$，去程轴向位移为 $rcD$，$0<r<1$，记 $q=\sqrt{1-r^2}$。在去程时刻 $u_iD$ 拍下横向位置向量 $z_i$，位置用 $cD$ 归一化，轴向坐标未测。取 $0=u_0<\cdots<u_m=1$、$z_0=z_m=0$。从去程起点到回程终点的累计固有时读数是 $BT$。
 
 `ARGUED` 记 $\delta_i=u_i-u_{i-1}$、$d_i=|z_i-z_{i-1}|$。每个 $d_i$ 都须不超过 $\delta_i$。满足这一条件时，令 $s_i=\sqrt{\delta_i^2-d_i^2}$、$C=\sum_i s_i$。所有照片和钟读数可以拼成一条分段因果路线，当且仅当 $0\le B\le q$ 且
@@ -805,7 +699,6 @@ $$
 取 $r=3/5$、$B=3/5$，在去程的三分之一、三分之二时刻都拍到距离轴 $4cD/25$ 的钟。若两个横向方向相同，则 $C=(2\sqrt{481}+25)/75$，允许的最大 $B$ 约为 $0.74751$。若方向相反，则 $C=(2\sqrt{481}+7)/75$。此时各段仍可因果通行，但最大 $B$ 约为 $0.55806$，与重逢读数冲突。一般地，若两方向夹角为 $\theta\in[0,\pi]$，中段的横向位移是 $2(4/25)\sin(\theta/2)$。代入上式即得 $\theta$ 至多约为 $143.85^\circ$。整体转动观察坐标保留这一相对夹角和判定。
 
 <a id="mirror-minimal-arc-simultaneous-peak-radii"></a>
-
 **一条路线能在两个时标上同时达到各自的最大绕行半径吗？** `MODEL` 沿用[多时标拼接条件](#mirror-minimal-arc-composable-camera-slices)，让相机在去程的 $uD$ 和 $(1-u)D$ 各曝光一次，其中 $0<u<1/2$。两张照片都只记录到轴的距离。令 $a=\sqrt{r^2+\max(2B-q,0)^2}$，求两个归一化半径中较小者所能达到的最大值。
 
 `ARGUED` 若两个半径都至少为 $y$，首段和末段各自的 $s_i$ 至多为 $\sqrt{u^2-y^2}$，中段的 $s_i$ 至多为 $1-2u$。让两次拍到同一个横向向量、长度恰为 $y$，这三个界便同时取等。因此所求半径为
@@ -823,7 +716,6 @@ $$
 取 $r=B=3/5$、$q=4/5$，让 $u=1/5$。两张照片分别允许半径 $cD/5$。即便方位完全自由，同一条路线两次都能达到的半径至多为 $cD\sqrt{(3\sqrt{13}-9)/50}\simeq0.190612\,cD$。此共同上界由三段类时直线及直线回程实现。因而自由选择每次观察的方位，也须保留两次观察之间同一段可用的行进时间。
 
 <a id="mirror-minimal-arc-camera-quarter-power"></a>
-
 **相机的微小位置误差会把推算的钟时上界改变多少？** `MODEL` 取[单次去程曝光](#mirror-minimal-arc-clock-transverse-excursion)，固定 $0<u<1$、$0<r<1$。比较可行的两个横向半径 $y,y'$，以 $cD$ 为单位，满足 $|y-y'|\le e$。记 $C(y)=\sqrt{u^2-y^2}+\sqrt{(1-u)^2-y^2}$，$q=\sqrt{1-r^2}$。给定位置记录后，可达到的最大重逢钟与实验室总时长之比是
 
 $$
@@ -843,7 +735,6 @@ $$
 例如 $r=3/5$、$u=8/25$ 时，极限系数为 $\sqrt6/5$。在同一邻域改用任何大于 $1/4$ 的指数，都无法得到有限的统一误差常数。原因可以落实到两项同时满足的边界条件。最短取样段耗尽横向光程，同时整条去程耗尽可供轴向位移使用的时长。此时的等号含有类光段。这个误差估计针对由位置推算的最大钟时，钟本身的直接计时精度须另行标定。
 
 <a id="mirror-minimal-arc-clock-compatibility-overlap"></a>
-
 **一对方向共用同一钟预算，就能把它们的相干重叠记作一吗？** 在[两张横向照片](#mirror-minimal-arc-composable-camera-slices)的算例中，$r=B=3/5$，两个半径均为 $4/25$。钟预算允许的相对方位角是 $0\le d\le\theta_*$，其中 $\pi/2<\theta_*<\pi$。取横向平面中的三个方向 $e_1,e_2,-e_1$。将两两相容记为一、不相容记为零，矩阵为
 
 $$
@@ -926,13 +817,120 @@ $$
 严格优势恰在 $0<k<32/49$ 出现，此时最优 $x$ 位于区间内部。例如取 $k=2/7$，两种经典分组都给 $110h$。量子比特给 $(20+135/\sqrt2)h$，同先验单次辨认率等于迹距离加一再除以二。窗外送达率改变的是终点还能利用哪一部分中途记录。
 
 - <a id="mirror-arc-clifford-path-sum-depends-on-route-measure"></a> [同一紧致环面上，等预算、共端点的弧是否唯一确定归一化路径和？](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#four-turn-phase-clifford-path-sum-depends-on-route-measure)
-
 - <a id="mirror-arc-all-diagonal-trigram-right-turn-reunions"></a> [四拍直角重逢在整个连续起点球上还允许哪些三爻？](appendix-g-native-population-clock-calibration.md#four-turn-gates-all-diagonal-trigram-right-turn-reunions)
-
-- <a id="mirror-arc-native-four-tick-fractran-address-trace"></a> [一次与两次转向的四拍重逢能否由一个整数 FRACTRAN 程序实际读出？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-four-tick-fractran-address-trace)
-
+- <a id="mirror-arc-native-four-tick-fractran-address-trace"></a> [一次与两次转向的四拍重逢能否由一个整数 FRACTRAN 程序实际读出？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-four-tick-fractran-address-trace) · <a id="mirror-arc-octant-cyclic-gate-acceptance"></a> [根八分球按面积均匀取方向，一个固定观察方位的过门概率是多少？](appendix-g-octant-gate-area.md#mirror-arc-octant-cyclic-gate-acceptance)
+- <a id="mirror-arc-octant-three-view-angular-posterior"></a> [长时间可执行的路径都穿过同一角窗时，能从末态读回观察方位吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-three-view-angular-posterior)
+- <a id="mirror-arc-octant-unique-surviving-orientation"></a> [根球面只取样一次，一条很长的可执行地址还能同时属于几个固定观察方位？](appendix-g-octant-gate-area.md#mirror-arc-octant-unique-surviving-orientation)
+- <a id="mirror-arc-octant-aperture-entrance-determinants"></a> [入口矩阵的行列式与一帧寄存器](appendix-g-octant-gate-area.md#mirror-arc-octant-aperture-entrance-determinants)
+- <a id="mirror-arc-octant-orientation-tangent-cuts"></a> [只读取球面角度，能用两个二元切割把三个方位分开吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-orientation-tangent-cuts)
+- <a id="mirror-arc-octant-sharp-perpendicular-cut-error"></a> [若两个二元读头必须相互垂直，最优摆放还会错判多少观察方位？](appendix-g-octant-gate-area.md#mirror-arc-octant-sharp-perpendicular-cut-error)
+- <a id="mirror-arc-octant-chair-orbit-clock-offsets"></a> [对 64 门沿三轴循环逐个比钟，一个共同总量能校准多少个钟表零点？](appendix-g-octant-gate-area.md#mirror-arc-octant-chair-orbit-clock-offsets)
+- <a id="mirror-arc-octant-three-clock-spectral-signs"></a> [配对零点留下钟差的余弦后，恢复先后顺序最少要读几次正弦？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-clock-spectral-signs)
+- <a id="mirror-arc-octant-orbit-calibration-area-gain"></a> [若全局比钟按球面立体角加权，哪条三点轨道宜由总量反推？](appendix-g-octant-gate-area.md#mirror-arc-octant-orbit-calibration-area-gain)
+- <a id="mirror-arc-octant-triplet-clock-wrap-gap"></a> [比较一条直达边与两段接续边，三个余弦能否检出一次整周回绕？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-triplet-clock-wrap-gap)
+- <a id="mirror-arc-octant-three-clock-raw-cosine-gap"></a> [如果误差加在探测器的原始余弦读数上，多大误差会掩盖一次整周回绕？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-clock-raw-cosine-gap)
+- <a id="mirror-arc-octant-lift-error-checkpoints"></a> [同一空间旋转闭合后，要以多高的精度保存每条边的旋量，才能读出一次绕行？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-lift-error-checkpoints)
+- <a id="mirror-arc-octant-zero-winding-prime-clock-density"></a> [在正黎曼零点上逐个比钟，复用同一素数步长会改变整周回绕的频率吗？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-winding-prime-clock-density)
+- <a id="mirror-arc-octant-zero-winding-fejer-prime-bias"></a> [把探测窗平滑后，哪两个素数决定绕行读数的首项偏差？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-winding-fejer-prime-bias)
+- <a id="mirror-arc-octant-growing-winding-window"></a> [能否随零点高度不断收窄探测窗，同时保留可计算的素数偏差？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-growing-winding-window)
+- <a id="mirror-arc-octant-fixed-total-clock-winding"></a> [逐个零点保持相同的终点相位与总钟差，能否只靠中途切分改变回绕读数？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-total-clock-winding)
+- <a id="mirror-arc-octant-collision-moment-berry-regularity"></a> [八分球内多条独立方向经过多少层才分到不同子胞？这怎样决定贝里读数的边界导数？](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-moment-berry-regularity)
+- <a id="mirror-arc-octant-address-entropy-orders"></a> [用一条方向编码地址与用多条方向寻找同胞，对观察者提出相同的记忆需求吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-address-entropy-orders)
+- <a id="mirror-arc-octant-collision-leading-berry-constant"></a> [哪些角点决定面积碰撞及贝里边界导数的首项系数？](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-leading-berry-constant)
+- <a id="mirror-arc-octant-collision-coefficient-index-one"></a> [面积矩指数从上方趋近一时，角点首项系数怎样增长？](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-coefficient-index-one)
+- <a id="mirror-arc-octant-collision-posterior-directions"></a> [只知道多条方向在每一层都占同一子胞，能在原球面上把它们定位到哪里？](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-posterior-directions)
+- <a id="mirror-arc-octant-rim-zeta-collision"></a> [只统计八分球三条外边上的同胞角点，能否直接读出经典黎曼零点？](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-zeta-collision)
+- <a id="mirror-arc-octant-rim-divisibility-correlation"></a> [同一个八分球边界地址的两个互素整除门，其通过率能直接相乘吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-divisibility-correlation)
+- <a id="mirror-arc-octant-rim-heat-landau-signs"></a> [用正的高斯窗扫描原始边界地址，线性主项的余差能长久保持同号吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-heat-landau-signs)
+- <a id="mirror-arc-octant-native-hurwitz-bright-floor"></a> [§38.18 的 64 个原生双侧旋子能把边地址的多少强度送进标量端口？](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor)
+- <a id="mirror-arc-octant-positive-rim-window-phase"></a> [怎样在有限地址数下，用非负探测窗读到主项两侧的余差？](appendix-g-octant-gate-area.md#mirror-arc-octant-positive-rim-window-phase)
+- <a id="mirror-arc-octant-rim-orthogonal-zero-channels"></a> [把同一个边界地址投到两条正交读出轴后，黎曼零点对应的极点会同时消失吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-orthogonal-zero-channels)
+- <a id="mirror-arc-octant-trivial-zero-hidden-angular-poles"></a> [在哪些平凡零点处，两条正交读数的极点会在总量中互相抵消？](appendix-g-octant-gate-area.md#mirror-arc-octant-trivial-zero-hidden-angular-poles)
+- <a id="mirror-arc-octant-first-zero-angular-split"></a> [第一个黎曼零点在两个正交观测方向上各留下多少信号？](appendix-g-octant-gate-area.md#mirror-arc-octant-first-zero-angular-split)
+- <a id="mirror-arc-octant-collision-prime-real-edges"></a> [按整个父球面的面积抽取子胞后，素数幂读数的实收敛边界在哪里？](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-prime-real-edges)
+- <a id="mirror-arc-octant-split-prime-adaptive-natural-boundary"></a> [只沿一个分裂素数的幂走，逐地址选门会怎样改变端口级数？](appendix-g-octant-gate-area.md#mirror-arc-octant-split-prime-adaptive-natural-boundary)
+- <a id="mirror-arc-octant-hurwitz-angular-leakage-law"></a> [在全部可见的互素边地址上，原生门平均有多少强度留在标量端口外？](appendix-g-octant-gate-area.md#mirror-arc-octant-hurwitz-angular-leakage-law)
+- <a id="mirror-arc-octant-hurwitz-pell-envelope"></a> [哪些有理地址最接近原生门的半强度极限？](appendix-g-octant-gate-area.md#mirror-arc-octant-hurwitz-pell-envelope)
+- <a id="mirror-arc-octant-native-parity-priority"></a> [固定的“首条可整除门”能否选出每个边地址的最亮结果？](appendix-g-octant-gate-area.md#mirror-arc-octant-native-parity-priority)
+- <a id="mirror-arc-octant-priority-bit-angular-precision"></a> [输出只有一位优先选择，读出这一位需要多少角精度？](appendix-g-octant-gate-area.md#mirror-arc-octant-priority-bit-angular-precision)
+- <a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a> [同一原生门走一次与走两次，换观测角能对齐多少路径信息？](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-cyclic-frame-orientation)
+- <a id="mirror-arc-octant-one-two-signed-spinor-witness"></a> [把翻向标尺带到旋量层后，一次门与两次门的符号还相同吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness)
+- <a id="mirror-arc-octant-each-gate-ten-two-step-words"></a> [只测初态与末态，能否辨认一个原生门走了一步还是两步？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-each-gate-ten-two-step-words)
+- <a id="mirror-arc-octant-midpoint-rational-marker"></a> [一次中途读数怎样辨认一门路径与等端点的两门路径？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)
+- <a id="mirror-arc-octant-one-scalar-midpoint-detector"></a> [中途若只记录一个标量强度，仍能区分 64 种门和空闲吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-one-scalar-midpoint-detector)
+- <a id="mirror-arc-octant-endpoint-bayes-length-error"></a> [首尾已知时，判断一次或两次门的最小平均误判率是多少？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-endpoint-bayes-length-error)
+- <a id="mirror-arc-octant-native-additive-clock-classification"></a> [能给每个原生门分配一个固定的正时长，并要求一步与等端点的两步总是等时吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-native-additive-clock-classification)
+- <a id="mirror-arc-octant-state-clock-stability"></a> [让一步的时长依赖当前状态，能否在三步闭环中同时保持正性与一步、两步等时？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-state-clock-stability)
+- <a id="mirror-arc-octant-coherent-equal-budget-path-sum"></a> [所有路径的端点等价且总预算相同，能确定路径积分的亮强度吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-coherent-equal-budget-path-sum)
+- <a id="mirror-arc-octant-spin-sign-conditioned-return"></a> [已知一个原生门字在射影上完全闭合，带符号的端点有多大概率也闭合？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-spin-sign-conditioned-return)
+- <a id="mirror-arc-octant-noncommuting-history-invariant"></a> [反复应用全部“一步换两步”规则，会不会把所有同端点的路径都识别成同一条？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-noncommuting-history-invariant)
+- <a id="mirror-arc-octant-five-leaf-budget-order"></a> [同一个有序门字、同一个正总预算，层级拼接能唯一确定各段的用时吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-five-leaf-budget-order)
+- <a id="mirror-arc-octant-spectre-chair-signed-leaf-count"></a> [在 §30.9 的两种层级上，叶胞的拼接数能否保留旋量负号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-spectre-chair-signed-leaf-count)
+- <a id="mirror-arc-octant-cyclic-spin-prime-landau"></a> [黎曼零点上的素数钟怎样读出一次门与两次门的带符号差别？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-cyclic-spin-prime-landau)
+- <a id="mirror-arc-octant-recursive-stop-budget"></a> [每次 $L=3\mapsto L'=0$ 都守恒一份预算，能否因此断定所有分支都会在有限帧数内结束？](appendix-g-octant-gate-area.md#mirror-arc-octant-recursive-stop-budget)
+- <a id="mirror-arc-octant-one-two-cut-zero-readout"></a> [在同一八分原胞上，一次正交切割与先后两次切割能读出同一个零点信号吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-cut-zero-readout)
+- <a id="mirror-arc-octant-four-signed-clock-curvatures"></a> [只保存两只模三寄存器，观察者还能读出哪些带符号的闭环钟差？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-four-signed-clock-curvatures)
+- <a id="mirror-arc-octant-free-four-spinor-loop"></a> [两只三元寄存器上全部可加钟差都为零，两条历史还可能相差一个旋量负号吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-free-four-spinor-loop)
+- <a id="mirror-arc-octant-rh-rational-curvature-inverse"></a> [能从黎曼零点上的正强度读回一个有理闭环钟差，包括它的符号吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-rh-rational-curvature-inverse)
+- <a id="mirror-arc-octant-identical-endpoint-prime-clock"></a> [完全相同的带符号末态能否携带不同的素数钟相位？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-identical-endpoint-prime-clock)
+- <a id="mirror-arc-octant-history-ihara-zeta"></a> [把不能再缩短的闭环当作素路径，原生门的历史图有什么精确显式公式？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-history-ihara-zeta)
+- <a id="mirror-arc-octant-ihara-phase-threshold"></a> [给历史图的一条边加上相位，哪些谱根还在原来的临界圆上？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ihara-phase-threshold)
+- <a id="mirror-arc-octant-ihara-four-flux-test"></a> [四个独立相位都开启时，几步闭环足以检验全部顶点谱根？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ihara-four-flux-test)
+- <a id="mirror-arc-octant-isospectral-observer-circle"></a> [知道所有步数的闭环总迹，能恢复观察者在一条指定路径上读到的相位吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-isospectral-observer-circle)
+- <a id="mirror-arc-octant-twelve-exposure-phase-readout"></a> [只读四步闭环总迹，怎样主动恢复四条弦各自的相位？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-twelve-exposure-phase-readout)
+- <a id="mirror-arc-octant-eleven-rational-phase-settings"></a> [观察者只用有理四分之一转，几次总迹就能复原全部弦相位？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-eleven-rational-phase-settings)
+- <a id="mirror-arc-octant-unrestricted-linear-phase-lower-bound"></a> [若每次可独立选择四个任意参考相位，还能在线性读出中省去第十一次测量吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-unrestricted-linear-phase-lower-bound)
+- <a id="mirror-arc-octant-graph-threshold-prime-clock"></a> [以经典黎曼零点为时钟，历史图的单边相位有多少次通过临界圆检验？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-graph-threshold-prime-clock)
+- <a id="mirror-arc-octant-four-prime-loop-trace-bias"></a> [四个独立素数钟怎样分别进入四步与六步的闭环测量？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-four-prime-loop-trace-bias)
+- <a id="mirror-arc-octant-four-prime-circle-fraction"></a> [四只不同素数钟驱动同一历史图，临界圆检验的通过率是否确实存在？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-four-prime-circle-fraction)
+- <a id="mirror-arc-octant-loop-phase-error-margin"></a> [四只钟各自偏转一点，有限样本里已作出的临界圆判断会改变吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-loop-phase-error-margin)
+- <a id="mirror-arc-octant-rh-phase-recovery"></a> [同一列实数总迹能否读出四条路径的复相位？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-rh-phase-recovery)
+- <a id="mirror-arc-octant-eighteen-zero-inversion"></a> [经典零点时钟需要采多少次，才能做一次有误差界的有限反演？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-eighteen-zero-inversion)
+- <a id="mirror-arc-octant-four-zero-quadrature"></a> [改变共同参考能否同时压低零点时钟的系统偏差和所需采样高度？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-four-zero-quadrature)
+- <a id="mirror-arc-octant-rh-neighbor-phase-drift"></a> [用零点读出一条弦相位时，首阶误差由哪几条路径贡献？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-rh-neighbor-phase-drift)
+- <a id="mirror-arc-octant-finite-turn-leakage"></a> [用 64 种固定转向覆盖任意深度的边地址，调暗误差能有多小？](appendix-g-native-phase-readouts.md#mirror-arc-octant-finite-turn-leakage)
+- <a id="mirror-arc-octant-coherent-read-frame-errors"></a> [同一个局部转向误差跨 64 帧后会留下多少强度？](appendix-g-native-phase-readouts.md#mirror-arc-octant-coherent-read-frame-errors)
+- <a id="mirror-arc-octant-four-quaternion-loop-reconstruction"></a> [把四条独立闭环的记忆升为旋量后，要拼接几条路径才能识别手性？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-four-quaternion-loop-reconstruction)
+- <a id="mirror-arc-octant-width-and-spectre-period"></a> [在六比特计数窗中，§30.9 的 Spectre 读数最小周期是多少，Chair44 从第几代起恒为零？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-width-and-spectre-period)
+- <a id="mirror-arc-octant-native-bilateral-swap-count"></a> [在 64 个原生双侧门中，有多少对标签确实能解释成同一个观察坐标系的交换？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-native-bilateral-swap-count)
+- <a id="mirror-arc-octant-ten-replacements-read-backwards"></a> [把两次半拍的门交换先后，原来与一步等价的输运还相同吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ten-replacements-read-backwards)
+- <a id="mirror-arc-octant-spectre-two-readout-prime-order"></a> [同样的单端口连续读两代，什么时候能复原 §30.9 的两种叶计数？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-spectre-two-readout-prime-order)
+- <a id="mirror-arc-octant-spectre-five-memory-defect"></a> [提高五进计数精度能填补单端口丢掉的那一层替换记忆吗？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-spectre-five-memory-defect)
+- <a id="mirror-arc-octant-one-missing-quinary-digit"></a> [跨帧时额外保留哪一位，才能恢复五个读数完全相同的完整态？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-one-missing-quinary-digit)
+- <a id="mirror-arc-octant-spectre-pell-zero-clock"></a> [Spectre 的层级展开能否自带一个在经典零点处可校准的四弦时钟？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-spectre-pell-zero-clock)
+- <a id="mirror-arc-octant-reversal-frame-classification"></a> [“两条路径只差观察角度”对多少种双步顺序交换成立？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-reversal-frame-classification)
+- <a id="mirror-arc-octant-spinor-lift-of-frame-exchange"></a> [若观察者以同一个参考系交换两条带标签的环，同步交换所有拼接需要什么条件？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-spinor-lift-of-frame-exchange)
+- <a id="mirror-arc-octant-ordered-spinor-path-readout"></a> [两条闭环交换顺序后，带正反两向读数的观察者能看见差别吗？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-ordered-spinor-path-readout)
+- <a id="mirror-arc-octant-parity-hidden-in-one-query"></a> [即使保存相干参考，一次调用能辨认原生门的两个符号乘积吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-hidden-in-one-query)
+- <a id="mirror-arc-octant-reversed-history-parity-memory"></a> [每次帧重启都等权选一种双步表示并交换顺序，哪些初始标签信息会一直留下？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-reversed-history-parity-memory)
+- <a id="mirror-arc-octant-two-use-hidden-parity"></a> [同一未知门连用两次，能看出一次读数隐藏的符号乘积吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-two-use-hidden-parity)
+- <a id="mirror-arc-octant-parity-exposure-law"></a> [同一个原生门曝光 $r$ 次后，观察者读错一位隐藏符号的概率是多少？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-exposure-law)
+- <a id="mirror-arc-octant-reversal-return-landau-law"></a> [原生双步表示反复交换后的返回概率，在黎曼零点上给出什么正谱读数？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-reversal-return-landau-law)
+- <a id="mirror-arc-octant-coherent-reference-detects-every-exchange"></a> [若观察者能相干保留输入标签，一次通过未知门就能确定是否交换过两个半拍吗？](appendix-g-native-phase-readouts.md#mirror-arc-octant-coherent-reference-detects-every-exchange)
+- <a id="mirror-arc-octant-minimax-reversal-probe"></a> [能否用同一枚输入探针，辨认所有会改变端点的双步倒序？](appendix-g-native-phase-readouts.md#mirror-arc-octant-minimax-reversal-probe)
+- <a id="mirror-arc-octant-reversal-two-probe-planes"></a> [同一对路径在一个观察切片上完全相等，在另一个切片上能否给出相反的振幅？](appendix-g-native-phase-readouts.md#mirror-arc-octant-reversal-two-probe-planes)
+- <a id="mirror-arc-octant-two-probe-isotropic-reversal"></a> [允许观察者交替选择两个输入切片时，最坏的路径区分能力究竟提高多少？](appendix-g-native-phase-readouts.md#mirror-arc-octant-two-probe-isotropic-reversal)
+- <a id="mirror-arc-octant-complex-two-state-reference"></a> [若观察者还能保存独立的复相位，识别次序交换所需参考维数会改变吗？](appendix-g-native-phase-readouts.md#mirror-arc-octant-complex-two-state-reference)
+- <a id="mirror-arc-octant-midpoint-ten-equal-histories"></a> [同一目标的十条双步历史，能在半拍处一次读出而让它们仍抵达同一末态吗？](appendix-g-native-phase-readouts.md#mirror-arc-octant-midpoint-ten-equal-histories)
+- <a id="mirror-arc-octant-midpoint-idle-overlap-bound"></a> [换用任意相干参考，能把延迟单步与十种双步在中点的重叠同时降到多少？](appendix-g-native-phase-readouts.md#mirror-arc-octant-midpoint-idle-overlap-bound)
+- <a id="mirror-arc-octant-ten-path-rh-memory-readout"></a> [若十条等端点路径共享一个终点强度读数，能从中恢复中点究竟记录了多少路径信息吗？](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-path-rh-memory-readout)
+- <a id="mirror-arc-octant-entangled-two-midpoint-payloads"></a> [一次调用隐藏的两位符号，能否让两枚载荷同过该门后在中点无误读出？](appendix-g-native-phase-readouts.md#mirror-arc-octant-entangled-two-midpoint-payloads)
+- <a id="mirror-arc-octant-ten-route-information-and-interference"></a> [在中点写入路径记忆后，十条等端点历史还能在终点保留多少相干合束强度？](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-route-information-and-interference)
+- [经典零点上的反演与数值条件](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ninety-classical-zero-memory-certificate)
+- [端口波动、注意力权重与观察者记忆](appendix-g-native-phase-readouts.md#mirror-arc-octant-zero-variance-memory-dimension)
+- [有限次查询怎样分辨原生门](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-uses-all-native-labels)
+- <a id="mirror-arc-octant-unital-first-zero-floor"></a> [连续多次切割能把第一个零点从一个端口中完全消去吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-unital-first-zero-floor)
+- <a id="mirror-arc-octant-adaptive-rational-dark-port"></a> [把选中的边地址带进下一帧，能否把一个正交端口精确调暗？](appendix-g-octant-gate-area.md#mirror-arc-octant-adaptive-rational-dark-port)
+- <a id="mirror-arc-octant-dark-port-address-bits"></a> [一帧有 64 个门号，跨帧后需要保留多少位才能精确调暗？](appendix-g-octant-gate-area.md#mirror-arc-octant-dark-port-address-bits)
+- <a id="mirror-arc-octant-zero-lift-berry-visibility"></a> [同一条八分球贝里回路怎样区分几何相位与谱钟的绕行符号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-lift-berry-visibility)
+- <a id="mirror-arc-octant-fixed-clock-prime-resonances"></a> [固定总钟差 $\log6$，哪些中途切分留下素数偏差，移动多少会使它变号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-clock-prime-resonances)
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [两条原生弧都保持相干，为什么合并记录后仍可能看不见条纹？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
-
+- <a id="mirror-arc-octant-reset-gram-phase"></a> [第三级的输出重新作为第零级的输入，一个缩放常数能把下一层的贝里相位全部还原吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-gram-phase)
+- <a id="mirror-arc-octant-reset-prime-poles"></a> [跨过第三级重新寻址时，保留父胞度量会怎样改变素幂读数？](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-prime-poles)
+- <a id="mirror-arc-octant-reset-segment-extrema"></a> [相同帧数和重置次数下，怎样分段最容易保留一条地址？](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-segment-extrema)
+- <a id="mirror-arc-octant-sparse-reset-landau"></a> [保持同一个整数末态，只在稀疏的帧号重置，素幂级数还能有实奇点吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-sparse-reset-landau)
+- <a id="mirror-arc-octant-spin-center-prime-powers"></a> [单素幂读头能看到旋量的正闭环吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-spin-center-prime-powers)
+- <a id="mirror-arc-octant-sparse-natural-boundary"></a> [稀疏重置造成的奇点只出现于实轴吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-sparse-natural-boundary)
 - <a id="mirror-arc-four-tick-single-shot-prime-tag"></a> [每个零点只读一次四拍合束器，随机的探测结果还能保留素数幂极限吗？](appendix-g-native-population-clock-calibration.md#four-turn-gates-four-tick-single-shot-prime-tag)
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
@@ -989,12 +987,14 @@ $$
 
 ## 本节实验所用的圆弧与门
 
-- <a id="mirror-arc-eight-octant-clock-metric"></a> [静止钟和八组符号方向的钟率，能否确定任意分段匀速路线的固有时？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric)
+- <a id="mirror-arc-eight-octant-clock-metric"></a> [静止钟和八组符号方向的钟率，能否确定任意分段匀速路线的固有时？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric) · <a id="mirror-arc-octant-berry-dark-port-poles"></a> [同一条贝里回路用两种方式读相位，素幂级数的实极点还会重合吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-berry-dark-port-poles) · <a id="mirror-arc-octant-linear-readout-exit"></a> [同一个线性读数可以对应相差一帧的两条门历史吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-linear-readout-exit) · <a id="mirror-arc-octant-angular-readout-conditioning"></a> [一个固定的线性读头能判定多少个帧边界？](appendix-g-octant-gate-area.md#mirror-arc-octant-angular-readout-conditioning) · <a id="mirror-arc-octant-berry-divisor-overlap"></a> [同一只贝里读头能从乘积缺额读出两个整数是否互素吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-berry-divisor-overlap)
 - <a id="mirror-arc-common-endpoint-clock-reconstruction"></a> [只读到达终点的钟，能否恢复途中何时沿哪个方向变慢？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-common-endpoint-clock-reconstruction)
 - <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a> [共端点的两轴钟实验能否放在克利福德环面上，并回到同一条霍普夫纤维？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)
-- <a id="mirror-arc-joint-clock-hopf-phase-history"></a> [在同一条霍普夫纤维上会合，同时读随身钟和水平输运，能否确定沿途的整体时程？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history)
-- <a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a> [同端点实验至少要允许几次直角转向，才能辨认每个连续的非恒定度规时程？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-clock-and-phase-sufficiency)
-- <a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a> [若每次转向后都必须沿选定方向走满一段时间，哪些时刻的度规差还能辨认？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-minimum-dwell-invisible-intervals)
-- <a id="mirror-arc-finite-grid-three-turn-reconstruction"></a> [把一拍切成有限格，怎样从终点相位重建每格的平均度规差？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-finite-grid-three-turn-reconstruction)
-- <a id="mirror-arc-native-gate-right-turn-clock-reunion"></a> [在 64 个原生双侧卦门里，能否让一次与两次直角转向在四拍后同钟重逢？](appendix-g-native-population-clock-calibration.md#mirror-arc-native-gate-right-turn-clock-reunion)
-- <a id="mirror-arc-four-native-ticks-horizontal-hopf-phase"></a> [四拍重逢的两条原生路线，在标准霍普夫联络下相差多少？](appendix-g-native-population-clock-calibration.md#mirror-arc-four-native-ticks-horizontal-hopf-phase)
+- <a id="mirror-arc-axis-conformal-clock-holonomy"></a> [一次与两次坐标直角转弯读出同一钟时，平行输运也一定相同吗？](appendix-a-lorentz-clock-recovery.md#mirror-arc-axis-conformal-clock-holonomy) · <a id="mirror-arc-axis-four-scale-holonomy"></a> [在四个尺度上把观察窗平移到每个位置都读到相同的钟和输运，下一层会怎样？](appendix-a-lorentz-clock-recovery.md#mirror-arc-axis-four-scale-holonomy)
+- <a id="mirror-arc-joint-clock-hopf-phase-history"></a> [在同一条霍普夫纤维上会合，同时读随身钟和水平输运，能否确定沿途的整体时程？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history) · <a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a> [同端点实验至少要允许几次直角转向，才能辨认每个连续的非恒定度规时程？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-clock-and-phase-sufficiency)
+- <a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a> [若每次转向后都必须沿选定方向走满一段时间，哪些时刻的度规差还能辨认？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-minimum-dwell-invisible-intervals) · <a id="mirror-arc-finite-grid-three-turn-reconstruction"></a> [把一拍切成有限格，怎样从终点相位重建每格的平均度规差？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-finite-grid-three-turn-reconstruction)
+- <a id="mirror-arc-native-gate-right-turn-clock-reunion"></a> [在 64 个原生双侧卦门里，能否让一次与两次直角转向在四拍后同钟重逢？](appendix-g-native-population-clock-calibration.md#mirror-arc-native-gate-right-turn-clock-reunion) · <a id="mirror-arc-four-native-ticks-horizontal-hopf-phase"></a> [四拍重逢的两条原生路线，在标准霍普夫联络下相差多少？](appendix-g-native-population-clock-calibration.md#mirror-arc-four-native-ticks-horizontal-hopf-phase)
+- <a id="mirror-orthogonal-spin-repeated-clocks"></a> [用 $k$ 次独立的行程，可以把单次自旋读数改善到什么程度？](ch03-s04-radar-clock-inversion.md#mirror-orthogonal-spin-repeated-clocks) · <a id="mirror-arc-native-unread-two-step-signs"></a> [若观察者只漏掉一些中途读数，带符号的末端还能恢复多少？](ch03-s04-radar-clock-inversion.md#mirror-arc-native-unread-two-step-signs) · <a id="mirror-arc-omitted-midpoints-prime-corner"></a> [能否用首个素数折点测出遗漏中途观测后的符号偏差？](ch03-s04-radar-clock-inversion.md#mirror-arc-omitted-midpoints-prime-corner) · <a id="mirror-arc-literal-pointer-finite-scan"></a> [只测零点相位钟的斜率跳变，增益要扫到多大才能恢复指针的三个平方分量？](ch03-s04-radar-clock-inversion.md#mirror-arc-literal-pointer-finite-scan) · <a id="mirror-shell-finite-echo-volume-blindness"></a> [若在有限多个已知半径测量壳上钟速与径向光回波，两个观测站之间的空间还能怎样变化？](ch03-s04-radar-clock-inversion.md#mirror-shell-finite-echo-volume-blindness) · <a id="mirror-shell-echo-distance-volume-region"></a> [固定回波时长，再测得壳层的径向厚度，能给体积多紧的界？](ch03-s04-radar-clock-inversion.md#mirror-shell-echo-distance-volume-region)
+- <a id="mirror-minimal-arc-time-profile"></a> [固定一条空间圆弧，同时出发、同时经过弧长中点、同时到达，两只随行钟能差多少？](appendix-g-two-route-arrival-and-proper-time.md#mirror-minimal-arc-time-profile) · <a id="mirror-arc-rational-travelling-clock-range"></a> [在同一条空间圆弧的两钟实验里，还能读出哪些钟时？](appendix-g-two-route-arrival-and-proper-time.md#mirror-arc-rational-travelling-clock-range) · <a id="mirror-arc-clock-delay-and-memory-fringes"></a> [在两只钟沿同一圆弧行走的例子中，如何用干涉读出钟差？](appendix-g-two-route-arrival-and-proper-time.md#mirror-arc-clock-delay-and-memory-fringes) · <a id="mirror-clock-stations-invisible-speed-orders"></a> [若观察者在同一条弧上多次切割，同时记录每次到站的坐标时刻与固有时，能够恢复行走次序吗？](appendix-g-two-route-arrival-and-proper-time.md#mirror-clock-stations-invisible-speed-orders) · <a id="mirror-arc-clock-reconstruct-speed-resolution"></a> [从有限站点的读数逼近逐点速率，误差来自哪里？](appendix-g-two-route-arrival-and-proper-time.md#mirror-arc-clock-reconstruct-speed-resolution) · <a id="mirror-arc-clock-schedule-hexagram-parity"></a> [各站的两只钟都给出相同读数时，如何记录速率的先后？](appendix-g-two-route-arrival-and-proper-time.md#mirror-arc-clock-schedule-hexagram-parity) · <a id="mirror-arc-clock-schedule-spin-lift"></a> [双侧门指针记录快慢次序的奇偶时，还能推测自旋提升的正负吗？](appendix-g-two-route-arrival-and-proper-time.md#mirror-arc-clock-schedule-spin-lift) · <a id="mirror-arc-clock-cuts-first-prime-ratio"></a> [在快慢顺序相反的两次行程间，能否用采用经典 RH 冻结结果的零点钟模型定位观察切面？](appendix-g-two-route-arrival-and-proper-time.md#mirror-arc-clock-cuts-first-prime-ratio) · <a id="mirror-shell-radial-angular-sector-holonomy"></a> [取相同的两个端点，先沿半径再走圆弧，与先走圆弧再沿半径，能否得到同一指针方向？](ch03-s04-radar-clock-inversion.md#mirror-shell-radial-angular-sector-holonomy) · <a id="mirror-shell-quarter-and-rational-oblique-sector"></a> [把正交扇区从四分之一圈加到两次四分之一圈，能读出全部输运系数吗？](ch03-s04-radar-clock-inversion.md#mirror-shell-quarter-and-rational-oblique-sector)
+- <a id="mirror-compact-round-shell-heat-resolution"></a> [把路径限制在紧致的三维球面上，能自动消去任意细尺度的贡献吗？](appendix-f-finite-cap-heat-traces.md#mirror-compact-round-shell-heat-resolution) · <a id="mirror-round-shell-one-two-orthogonal-same-clocks"></a> [能否在同一个紧致三维球面上实际画出一次与两次正交转弯，使两路同长、同钟，末端的普通指针也重合？](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-round-shell-one-two-orthogonal-same-clocks) · <a id="mirror-round-shell-equal-route-aperture-cut"></a> [一次和两次直角转弯的等时算例可以把纬线圆弧扫过的角度缩到半圈以内吗？](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-round-shell-equal-route-aperture-cut)
+- <a id="mirror-arc-shell-static-clocks-radar"></a> [若把极小圆弧体的有理钟速律直接规定为引力红移，如何检验它对应哪种空间几何？](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-static-clocks-radar) · <a id="mirror-antipodes-great-arc-right-join-classification"></a> [若把过去极点和未来极点指定为 $S^3$ 上的对径点，圆弧的选取怎样改变一次与两次转弯的比较？](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-antipodes-great-arc-right-join-classification) · <a id="mirror-antipodes-right-joins-bisector-spin"></a> [赤道上的两个正交接点能让末端指针看起来恰好走过了哪一条直达半圈？](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-antipodes-right-joins-bisector-spin) · <a id="mirror-pole-clock-spin-circle-of-routes"></a> [知道极点间的末端输运，再加入零点钟，能恢复两个赤道接点吗？](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-pole-clock-spin-circle-of-routes)
