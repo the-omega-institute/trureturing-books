@@ -98,6 +98,28 @@ $J$ 从零增至二，且 $0<K<2/3$。$v$ 增加时 $K$ 递减。$v$ 递减时�
 
 交点满足 $J'>K'$，且对应 $R_*>0$，因此 $\Phi_{RR}(R_*)<0$。若相位缺口为 $s=\Phi(R_*)-\Phi>0$，两支局部原像为 $R_* \pm \sqrt{2s/|\Phi_{RR}(R_*)|}+O(s)$。即使另有读数确定所在支，最大值附近的尺度反演也只有平方根分辨率。
 
+### 由 Cayley 角与霍普夫相位联合反演 {#ou-cayley-angle-anchored-phase-inverse}
+
+`ARGUED` 对 $\rho=\sigma+i\gamma$ 记 $z=(\rho-1)/\rho=Re^{i\alpha}$，其中 $0\le\sigma\le1$、$\gamma>0$。精确反演为 $\rho=1/(1-z)$。令 $D=1+R^2-2R\cos\alpha$，得 $\sigma=1/2+(1-R^2)/(2D)$、$\gamma=R\sin\alpha/D$。求导得 $\partial_R\rho=(\rho^2-\rho)/R$、$\partial_\alpha\rho=i(\rho^2-\rho)$。在 $R=1$ 处，$(R,\alpha)$ 的雅可比为对角阵，两项均为 $-(\gamma^2+1/4)$。固定单位尺度时，角变化精确保留实部。经典 RH 给出非平凡零点的单位尺度。
+
+在临界带扰动实验中令 $T\le\gamma\le2T$、$t=T/\gamma$、$a=1/2-\sigma$。在此带上一致有 $T^2(R-1)=at^2+O(T^{-2})$、$T\alpha=t+O(T^{-2})$。首式来自 $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$。第二式展开高处正支的 $\arctan(\gamma/(\sigma^2+\gamma^2-\sigma))$。固定接合点闭路的平面角后，校准相位 $T^2(\Phi_R-\Phi_1)/(\partial_R\Phi_1)$ 也有同一径向极限。故两个极限坐标为 $(at^2,t)$，其中 $a\in[-1/2,1/2]$、$t\in[1/2,1]$。
+
+设两项极限报告的绝对误差上限分别为 $\eta_x,\eta_t$，取 $\delta=2\eta_x$、$s_*=\min(1,1/2+2\eta_t)$。实部的锐最坏误差等于下列直径的一半。
+
+$$
+\mathcal D=
+\begin{cases}
+\dfrac12-\dfrac{1/8-\delta}{s_*^2},&0\le\delta\le1/8,\\[4pt]
+\min(1,4\delta),&\delta\ge1/8.
+\end{cases}
+$$
+
+取可行 $a$ 区间的中点便达到半直径。同一报告可由两组参数产生，当且仅当两个无噪声报告各分量之差至多为其误差上限的两倍。令角坐标满足 $t\le s$，由共同换号可设偏移 $a\ge b$。因 $t^2/s^2\le1$，最大间隔在 $a=1/2$、$b=\max(-1/2,((t^2/2)-\delta)/s^2)$ 达到。若 $\delta<1/8$，取 $s=\min(1,t+2\eta_t)$，再取 $t=1/2$，因为 $(t^2/2-\delta)/(t+2\eta_t)^2$ 单调不减，对 $s$ 截顶后仍然如此。若 $\delta\ge1/8$，分子 $\delta-t^2/2$ 为负时，间隔小于 $1/2$。其余取 $s=t$、$t=1/2$ 使间隔最大。两个坐标的一致收敛给出正归一化误差下同一极限半径。上界略增误差上限，下界使用严格较小的上限再取极限。
+
+若角误差为零，取共同的内部 $t$ 并固定角 $\alpha=t/T$。高度的正解为 $[1+\sqrt{1+4\tan^2\alpha\,\sigma(1-\sigma)}]/(2\tan\alpha)=T/t+O(T^{-1})$，从而得到精确同角的一对。若径向误差为零，解出一个实部偏移以精确匹配另一项的尺度。归一化尺度对偏移的正导数趋于 $t^2$，所以逼近极限最优值的内部点对只需 $O(T^{-2})$ 修正。两项都精确时由复反演确定参数。
+
+只知道精确径向读数时，有限高度的锐最坏误差为 $(\sqrt{16T^4+3T^2}-4T^2)/2$，趋于 $3/16$。对 $k=R^2-1>0$，等径纤维满足 $\sigma=(\sqrt{1+k-k^2\gamma^2}-1)/k$。完整高度带可行时，宽度随 $k$ 增大，因为被积函数 $k\gamma/\sqrt{1+k-k^2\gamma^2}$ 随 $k$ 增大。过边界 $k=1/(4T^2)$ 后，高端被 $\sigma=0$ 截断，宽度严格递减。边界处另一端满足 $\sigma^2+8T^2\sigma-3T^2=0$。临界带反射 $\sigma\mapsto1-\sigma$ 将 $R$ 变为 $1/R$，两支得到同一宽度。
+
 ### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
