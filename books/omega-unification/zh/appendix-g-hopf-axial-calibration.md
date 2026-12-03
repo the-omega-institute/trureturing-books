@@ -63,6 +63,17 @@ $$
 
 对于 $0<\theta=|\delta\phi|\le\pi/2$，半转读数和单个偏移读数在原生轴上的无误差盒距为 $\sin\theta$。正负对称的两组偏移读数之盒距为 $2\sin\theta$。两种比较中，分别给读数加同半径闭误差盒，首次相交的半径为 $\sin\theta/2$ 和 $\sin\theta$。固定非零 $x$ 时，两种尺度都按 $T^{-2}$ 衰减。对零点输入，同一算术定理给出 $x=0$，从而在此标定下精确获得基准半转。
 
+在两臂始终共用同一卦址时，还可以比较有向指针。取[两条腰面路线](appendix-g-waist-spin-calibration.md#waist-coherent-address-fringes)的单位旋子 $q_1,q_2$。令 $l,r$ 分别为左右半单位门，两者的实部均取 $+1/2$，在两条路上都施加 $Q_a=lq_a\bar r$。用同一个纯虚向量 $n=xi+yj+zk$ 作输入，读两支指针 $Q_a n\bar Q_a$ 的实内积 $A_n(l,r)$。
+
+::: {.theorem #thm-ou-shared-gate-hopf-right-parity title="同门 Hopf 指针按右地址奇偶的重叠读数" lean="D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity"}
+令 $\kappa=(180^2-19^2)/181^2$，$e$ 为右地址三个符号的乘积。对任意实向量 $n$ 和每个地址，读数为 $A_n(l,r)=\kappa\|n\|^2+(1-\kappa)t_e$，其中 $t_{+1}=y^2$，$t_{-1}=z^2$。
+读数在全部地址上相同，当且仅当 $y=z$ 或 $y=-z$。对左右地址分别独立均匀取平均，所得值为 $\kappa\|n\|^2+(1-\kappa)(y^2+z^2)/2$。
+:::
+
+::: proof
+在单位球上，方程 $y=z$ 和 $y=-z$ 各截出一个大圆。沿这些大圆选取极向时，改变门地址仍给出相同的重叠读数。两支指针共用左门，内积消去了这次共同旋转。由 $q_1=q_2(180+19i)/181$，相对旋转的余弦为 $\kappa$。右门将共轭拉回的极向在 $i$ 轴上的投影平方选为 $y^2$ 或 $z^2$，分别对应正、负奇偶。因此沿 $j$ 轴读数在 $1$ 与 $\kappa$ 间切换，而沿 $i$ 轴两类地址都给 $\kappa$。完整证明由 Lean 内核检查。
+:::
+
 ## 混合轴向校准与最近见证对的交接 {#ou-native-mixed-axial-calibration}
 
 `ARGUED` 沿用原生探针 $j,k$，以及分别以恒等旋转 $I$ 和绕 $i$ 轴的半转为中心、半径为 $r_1=\alpha-t$ 与 $r_2=\pi-\alpha-t$ 的转角球。两个球心共用一个轴向偏移 $s\in[-e,e]$，还各自有幅度至多为 $2v,2u$ 的独立偏移。固定 $s$ 时，共同旋转把比较移到方位角改变量为 $-s$ 的标架。[单球心与共同轴向校准](https://github.com/the-omega-institute/trureturing-books/pull/4975)
