@@ -641,3 +641,31 @@ The witnesses also avoid $a,b=\pm i$ since the witness primes are inert. Thus mu
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-mixed-letter-ramification.py
 ~~~
+
+#### Independent residues of the third and fourth sine symbols {#ou-waist-three-six-middle-sine-ramification}
+
+On each of the four selected normalizations, $(-1,S_3)$ and $(-1,S_4)$ have independent nonzero residues, even after adjoining the outer coordinate graph symbols and the separable boundary family. Here $S_j$ is the reconstructed sine, with the fixed signs of the selected phase system.
+
+In the projection formulas write $T=(1+c^2)K$ for the third-sine numerator, with $K$ depending only on $a,b$. The reconstructed product $S_3S_4$ is a nonzero constant times $K/((1+a^2)(1+b^2))$. This follows by multiplying the third sine proportional to $T/q$ by the fourth sine proportional to $q/D_0$. At a transverse finite cut $F=K=0$ over a residue field that embeds into an odd inert local field, $K$ has order one. The six circle pairs there are regular, since a pole would put a square root of $-1$ in the residue field. Thus the two sines have nonnegative orders summing to one.
+
+The following transverse residue cuts all avoid the eight outer graph divisors and the separable outer boundary. The column $j$ records the sine certified to be a unit at the lift.
+
+| Target | Middle sign | $j$ | Prime | $(a,b)$ | Jacobian modulo the prime |
+| --- | --- | ---: | ---: | --- | ---: |
+| 4 | − | 3 | 19 | (9, 15) | 16 |
+| 4 | − | 4 | 19 | (8, 13) | 15 |
+| 4 | + | 3 | 19 | (2, 15) | 12 |
+| 4 | + | 4 | 19 | (7, 13) | 6 |
+| 6 | − | 3 | 31 | (6, 18) | 22 |
+| 6 | − | 4 | 47 | (2, 21) | 24 |
+| 6 | + | 3 | 43 | (23, 35) | 30 |
+| 6 | + | 4 | 23 | (12, 4) | 9 |
+
+To certify the unit, reduce the marked edge equations in the indicated local field. The ordinary frame, phase, reset and signed joint identities extend to the cut, since each is a polynomial identity in integral circle pairs with the fixed signs. If the indicated sine vanished in the residue field, its cosine would be $1$ or $-1$. Enumerate these two values, the second circle pair and the other of the third and fourth pairs. The first and sixth pairs are prescribed by $a,-b$. The ordinary frame equation determines the fifth rotation by multiplying by the inverses of the known inputs on its left and right. Check that the result is a circle rotation, then check reset, actual length phase with the prescribed outer signs, and signed joint invariant. The replay excludes every such residue word. The indicated sine is therefore a unit, and the other sine has order one at that cut.
+
+The two tame residue rows are consequently $(0,[-1])$ and $([-1],0)$. The eight graph factors and separable boundary functions are units at these cuts, and every class already in $\operatorname{Br}(X)$ has zero residue there. Thus neither sine symbol can be repaired by the other or by the earlier families. The result leaves the rational points open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-third-sine-ramification.py
+python3 books/omega-unification/replay/waist-three-six-degenerate-letter-residues.py
+~~~
