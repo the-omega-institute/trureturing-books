@@ -628,3 +628,24 @@ $$
 $$
 
 [Exterior scale, minimum counts, and worst-case error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291640183)
+
+## Finite-turn errors and coherent accumulation at edge addresses
+
+<a id="mirror-arc-octant-finite-turn-leakage"></a>
+
+**How closely can 64 fixed turns align every boundary address at arbitrary depth?** `MODEL / ARGUED` In the [single-edge dark-port model](appendix-g-octant-gate-area.md#mirror-arc-octant-dark-port-address-bits) let the controller select one of $K$ effective planar rotations based on the address. Define leakage as the dark-port intensity divided by the input intensity at that address. With real rotations the minimum worst-case leakage over all addresses is exactly $\sin^2(\pi/(2K))$.
+
+The double-angle input lines are dense on the projective circle of circumference $\pi$. Indeed the boundary mediants enumerate all nonnegative rational slopes, and taking the arctangent and doubling preserves density. Pulling back the bright-port line gives at most $K$ centers for a table of turns. The furthest direction's projective angular distance to its nearest center is half the largest gap. That gap is at least $\pi/K$, with equality for equally spaced centers. Dark-port intensity is the squared sine of the distance. The supremum on the dense addresses equals the maximum on the circle.
+
+If each rotation must have rational matrix entries, the density of the rational unit-circle parameter gives the same infimum. For $K=64$ the ideal bound is about $0.0006022718974$. For a directly checkable rational table take $j=0,\ldots,63$, round $65536\tan(j\pi/128)$ to the nearest integer and divide by $65536$ to obtain $t_j$, then set $c_j=((1-t_j^2)/(1+t_j^2),2t_j/(1+t_j^2))$. Order the centers by angle and append $c_{64}=-c_0$. The largest leakage is $\max_j(1-c_j\cdot c_{j+1})/2=731701634400256/1213766581646805385<0.000603$. This single table bounds intensity leakage through arbitrarily many address frames. Controlling the error of complex spectral coefficients after continuation to a zeta zero requires a separate estimate.
+
+<a id="mirror-arc-octant-coherent-read-frame-errors"></a>
+
+**How much intensity can the same local turning error produce after 64 frames?** `MODEL / ARGUED` Absorb each frame's ideal planar turn into its reference coordinates. Start at the bright port. Suppose independently prescribed incremental turns leave signed angular errors $\delta_j$, with single-step dark intensity $e_j=\sin^2\delta_j$. The [64-turn single-step bound](#mirror-arc-octant-finite-turn-leakage) sets the scale of $e_j$. Compare two protocols. One retains amplitudes until a terminal measurement. The other reads the same pair of orthogonal reference axes after each frame, discards the labels, and propagates the two intensities. The final dark intensities are respectively
+$$
+P_{\rm coh}=\sin^2\left(\sum_{j=1}^n\delta_j\right),\qquad
+P_{\rm read}=\frac{1-\prod_{j=1}^n(1-2e_j)}2.
+$$
+The first identity follows by addition of planar rotation angles. In the second protocol each frame multiplies the bright-minus-dark intensity by $\cos2\delta_j=1-2e_j$ while the total is one. Set the half-angle parameter $t=1/82$ and take $\cos\delta=(1-t^2)/(1+t^2)$ and $\sin\delta=2t/(1+t^2)$. Exact fractions give $e\simeq0.0005947071$ per frame. With 64 errors of the same sign, $P_{\rm coh}\simeq0.99990203$ and $P_{\rm read}\simeq0.03666966$. Alternating their signs gives $P_{\rm coh}=0$ exactly and the same $P_{\rm read}=0.03666966\ldots$. Both arrangements have the same per-step intensity budget.
+
+An [address-carrying controller](appendix-g-octant-gate-area.md#mirror-arc-octant-adaptive-rational-dark-port) also admits a third prescription. Store the correction for each global address as an approximate unit rotor $\widehat u_j$ and execute $\widehat u_{j+1}\widehat u_j^{-1}$ at a frame change. With coherent transport and the root initialized by applying $\widehat u_0$, the total product telescopes to $\widehat u_n$. Only the absolute calibration error at the final address enters its intensity leakage. This identity gives a testable condition for retaining a single-step bound across many frames.
