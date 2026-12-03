@@ -364,7 +364,7 @@ $$
 R_{1,T}^*(\gamma)=\frac12-\frac{\gamma^{-8}}{73728}+O(\gamma^{-10}).
 $$
 
-This preserves the leading term. The exact optimum for the fixed physical axes at finite $\gamma$ remains undetermined.
+This preserves the leading term. For the fixed physical axes, the next section's [exact coordinate-reference identity](#ou-body-native-coordinate-reference-risk) also determines the optimum at every sufficiently large finite $\gamma$.
 
 **Two calls already disprove the exact Haar identity.** Consider the assertion that the one-pair optimum under uniform $T$ is always $s^2/2$. Take $w=1/2$, $a=\sqrt3/2$, $u=(1,1,1)/\sqrt3$ and $v=-u$; both lifts are Hurwitz half-units. The reference-axis orbit under $T$ consists of the four sign vectors $\eta\in\{\pm1\}^3$ with $\eta_1\eta_2\eta_3=1$, each with probability $1/4$. Write
 
@@ -429,6 +429,14 @@ p=1-(w^2+a^2\kappa)^2,\qquad
 p\le D_T^*\le\min\{1,p+2wa^3|XY|\}.
 $$
 
+Under the sufficient condition $\sqrt3\,a|XY|\le w(1+Z)$, each call order satisfies exactly
+
+$$
+D_T^*=D_H^*=p,\qquad R_T^*=R_H^*=\frac{(w^2-a^2Z)^2}{2}.
+$$
+
+The condition includes its equality boundary and holds for every unit $v$ throughout $0\le a\le1/2$, without requiring $XY=0$. The [complete proof in the moment appendix](appendix-a-native-haar-moment-denominators.md#ou-native-coordinate-reference-exact-risk) gives an explicit Choi certificate and derives the upper bound for all allowed strategies by purification. The interval below needs no additional condition and remains available at larger angles.
+
 To derive the bound, write $R=D_sC^\ell$, choosing the three cyclic shifts and the four sign assignments with $s_xs_ys_z=1$ independently and uniformly. Put $r=Ru,t=Rv$, and index the shifts by $(i,j,k)=(x,y,z),(y,z,x),(z,x,y)$. Each $r=\epsilon e_i$ ($\epsilon=\pm1$) has probability $1/6$. Conditional on it, $s_i=-\epsilon$ and the two remaining sign assignments are equiprobable with $s_js_k=-\epsilon$, so
 
 $$
@@ -486,7 +494,7 @@ $$
 =\left(\frac1{6\cdot384^3}+o(1)\right)\gamma^{-14}.
 $$
 
-Here $w\to1$, and the coefficient is $(\sqrt2/384)^3(\sqrt2/24)=1/(6\cdot384^3)$. This sharpens the earlier $O(a^3)=O(\gamma^{-12})$ risk-gap upper bound to $O(\gamma^{-14})$. The actual branch has $XY\ne0$ at sufficiently large heights; whether its exact finite-height risk still equals the Haar optimum remains open.
+Here $w\to1$, and the coefficient is $(\sqrt2/384)^3(\sqrt2/24)=1/(6\cdot384^3)$. This sharpens the earlier $O(a^3)=O(\gamma^{-12})$ risk-gap upper bound to $O(\gamma^{-14})$. Although the actual branch has $XY\ne0$ at sufficiently large heights, $a\to0$, so the exact identity above gives $R_T^*=R_H^*$ at every sufficiently large source zero height: the risk gap is exactly zero there. The available asymptotic remainders supply no explicit numerical height threshold. At general larger angles, the exact optimum outside the condition still requires a separate determination.
 
 ## Native shared-frame gain with identical marginal channels {#ou-body-native-equivalent-marginals}
 

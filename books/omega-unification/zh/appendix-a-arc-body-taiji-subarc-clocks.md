@@ -94,7 +94,7 @@ K(v)=\int_0^1\frac{1-t^2}{1+v^2t^2}\,dt,\quad
 J(Y)=\frac{2(Y-1)}{(Y+p)(1+u^2)}.
 $$
 
-$J$ 从零增至二，且 $0<K<2/3$。$v$ 增加时 $K$ 递减。$v$ 递减时，从积分式得 $(\log K)'<-2v'/v\le1/(Y+p)$。在 $J\le2/3$ 的区段，$1/(1+u^2)\le(Y+p)/(3(Y-1))$，故 $(Y+p)(\log J)'=(p+1)/(Y-1)+2u^2/(1+u^2)\ge4/3+(p+1)/(3(Y-1))>1$。因此 $J/K$ 在 $J$ 达到 $2/3$ 之前严格递增并穿过一，此后始终大于一。对这两个标记端点，任何严格介于零和最大值之间的相位恰有两个尺度原像。输入经典 RH 时，指定尺度为 $R=1$。
+$J$ 从零增至二，且 $0<K<2/3$。$v$ 增加时 $K$ 递减。$v$ 递减时，从积分式得 $(\log K)'<-2v'/v\le1/(Y+p)$。在 $J\le2/3$ 的区段，$1/(1+u^2)\le(Y+p)/(3(Y-1))$，故 $(Y+p)(\log J)'=(p+1)/(Y-1)+2u^2/(1+u^2)\ge4/3+(p+1)/(3(Y-1))>1$。因此 $J/K$ 在 $J$ 达到 $2/3$ 之前严格递增并穿过一，此后始终大于一。对这两个标记端点，任何严格介于零和最大值之间的相位恰有两个尺度原像。对非平凡泽塔零点，[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出临界线位置，故尺度固定为 $R=1$。
 
 交点满足 $J'>K'$，且对应 $R_*>0$，因此 $\Phi_{RR}(R_*)<0$。若相位缺口为 $s=\Phi(R_*)-\Phi>0$，两支局部原像为 $R_* \pm \sqrt{2s/|\Phi_{RR}(R_*)|}+O(s)$。即使另有读数确定所在支，最大值附近的尺度反演也只有平方根分辨率。
 
@@ -486,7 +486,7 @@ $s$ 的二阶项来自两对同轴腿，四阶项用到 $IJIJ=-1$。若相邻两
 
 对对数钟记 $R=t(2-3t)/(1-t)^2$。每个 $d$ 交替的路线都有五腿相对误差 $-R$。若 $d$ 出现连续 $++$，则有四腿相对误差小于 $-R$。因为 $0<R<1$，两种情况的钟差都大于 $\kappa\log(1+R)$。其余词含连续 $--$，对应相对误差 $+R$。取 $d=(-1,-1,-1,-1)$，归一化符号词为 $++--++$。三到六腿的差依次为 $at$、$t(2-3t)$、$at(2-5t)$ 和 $a^2t(2-5t)$。除以 $P$ 后都在 $[0,R]$ 内，达到第二个最小值。在余下的其他 $d$ 词里，总有三项 $+--$ 或 $--+$。该五腿子段的同轴二阶项合为 $2a^3t$，三项四阶乘积合为 $at^2$。相对误差 $t(2-t)/(1-t)^2$ 严格大于 $R$。故 $++--++$ 是对数钟唯一的归一化取等词。
 
-重叠误差最小值为 $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$。钟差最小值除以 $\kappa$ 为 $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$。以经典黎曼猜想为输入，对临界线正零点高度 $\gamma$ 取 $\alpha=2\arctan(1/(2\gamma))$，两种归一化误差的首项都是 $2/\gamma^2$。这里读的是水平升举在总空间中的重叠。太极 S 弧的恒速计时依照其指定的弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [太极 S 弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+重叠误差最小值为 $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$。钟差最小值除以 $\kappa$ 为 $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$。由经典 RH 确定零点的临界线位置，对正零点高度 $\gamma$ 取 $\alpha=2\arctan(1/(2\gamma))$，两种归一化误差的首项都是 $2/\gamma^2$。这里读的是水平升举在总空间中的重叠。太极 S 弧的恒速计时依照其指定的弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [太极 S 弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
 
 ### 登记坐标水平门能实现哪些急角直角连接？ {#ou-coordinate-native-horizontal-right-joins}
 
