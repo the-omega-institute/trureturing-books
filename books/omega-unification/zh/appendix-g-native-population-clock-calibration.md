@@ -549,7 +549,7 @@ $Hq$ 的各坐标都是整数。对任意整数 $k$，若 $kq$ 的各坐标都�
 从 $(s,H)=(1,1)$ 出发，沿 Pell 递推 $(s,H)\mapsto(5s+6H,4s+5H)$ 每次取两步。所得 $H$ 趋于无穷，$s\equiv 1\pmod 3$ 且 $2s^2-3H^2=-1$。取 $z=(s-1)/3$、$x+y=(2s+1)/3$、$x-y=H$，则 $x+y+z=s$ 且 $x^2+y^2+z^2=H^2$。代入共轭读数公式得到 $H^2F=-1$。若整数 $k$ 消去 $q$ 的所有分母，则 $H\mid ks$。由 $k=3kH^2-2s(ks)$ 得 $H\mid k$。完整证明由 Lean 内核检查。
 :::
 
-开头的两个非平凡起点是 $(i-8j-4k)/9$ 与 $(81i-8j+36k)/89$。沿这族制备 $H^2|F|$ 恒等于一，固定坐标轴制备则有[一阶精度下限](#mirror-arc-axial-rational-height-sharp-law)。共同拍长取 $D>2\pi/3$ 时，两条四拍路线在每个起点都有同一端点和同一总固有时。
+这族每次迭代两步的构造给出的前两个非平凡起点是 $(81i-8j+36k)/89$ 与 $(7921i-800j+3560k)/8721$。沿这族制备 $H^2|F|$ 恒等于一，固定坐标轴制备则有[一阶精度下限](#mirror-arc-axial-rational-height-sharp-law)。共同拍长取 $D>2\pi/3$ 时，两条四拍路线在每个起点都有同一端点和同一总固有时。
 
 <a id="measurement-arc-rational-height-prime-obstruction"></a>
 

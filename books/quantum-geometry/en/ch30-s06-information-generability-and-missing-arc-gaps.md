@@ -495,6 +495,19 @@ Classes I and II illustrate degeneration when only one half-arc or only coaxial 
 **Co-Axial Great-Circle Collapse Under Missing Transverse Orthogonal Arcs (`missing-transverse-and-conjugate-collapse`).** On the unit sphere shaded by $|x|$, removing transverse orthogonal rotors and keeping only co-axial $p = 5$ $x$-rotors traps every word of arbitrary length $L$ onto the cyan Abelian great circle $x = 0$ ($\operatorname{detGram3} = 0$, order-blind, leaving both off-equatorial hemispheres and the cap around `[0:3:4:12]` permanently starved at gap floor $\arcsin(3/13) \approx 13.34^\circ$; in the full workbench, switching to the conjugate-deficit view sweeps spindle aperture $\nu \to 0$ to collapse $\mathcal{B}_\Omega$ into a zero-volume curve, with blue `LEAN ✓ · Axiom-free` and green `LEAN ✓` badges anchoring [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) and [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)).
 :::
 
+In the fourth card's conjugate-arc view, the spindle narrows around a chord of fixed length $2$ in the lab's unscaled coordinates. Its sagitta is $S=S_0R$, where $S_0=\sqrt{2}-1$ and $R=2\nu/(1+\nu^2)$ for $0\le\nu\le1$. The station readout $\widetilde V=R^3$ cubes the dimensionless waist-radius ratio. The display samples the surface into a finite mesh, hides the body mesh when $S\le0.004$, and uses a parabolic profile for the arc drawing when $S<10^{-4}$. [Lab source](https://github.com/the-omega-institute/trureturing-books/blob/ecbd7543947cd329536fe7a99ba794e857ce251b/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L886-L932)
+
+**Volume of the ideal circular-arc solid** (manual derivation). For $0<S\le S_0$, put $a=(1+S^2)/(2S)$ and $b=(1-S^2)/(2S)=a-S$. Revolving the ideal circular arc around the chord gives a disk of radius $h(x)=\sqrt{a^2-x^2}-b$ at each $|x|\le1$. Expand $h^2$ and use $\int_{-1}^1\sqrt{a^2-x^2}\,dx=b+a^2\arcsin(1/a)$ to obtain the volume
+
+$$
+V(S)=\pi\int_{-1}^1 h(x)^2\,dx
+=\pi\left[2a^2\bigl(1-b\arcsin(1/a)\bigr)-\frac{2}{3}\right].
+$$
+
+The identities $h^2+2bh=1-x^2$ and $S\,db/dS=-a$ give $S(\partial h/\partial S)/h=a/(h+b)$ in the interior of the chord. Since $0<h\le S$, this ratio is at least $1$, with equality only at the midpoint, and strictly below $a/b=(1+S^2)/(1-S^2)\le\sqrt{2}$. Differentiating the volume integral gives $d\log V/d\log S$ as twice the average of this ratio weighted by $h^2\,dx$, so it lies strictly between $2$ and $2\sqrt{2}$. Integrating from $S$ to $S_0$ gives $R^3<R^{2\sqrt{2}}<V(S_0R)/V(S_0)<R^2$ for every $0<R<1$.
+
+Rationalizing the radius gives $h/S=(1-x^2)/[S(\sqrt{a^2-x^2}+b)]$. The denominator tends uniformly to $1$ along the chord as $S\to0^+$, so $V(S)/S^2\to\pi\int_{-1}^1(1-x^2)^2\,dx=16\pi/15$ and $V(0)=0$ by continuity. At $\nu=1/3$, for example, $R=3/5$ gives a station readout of $0.216$ and a normalized volume of about $0.349613$.
+
 Finally, inspect **Gap Class IV (missing local inter-cell bridge arc $e_{ij}$) — non-zero loop holonomy and `Atlas DAG` disconnection** across multi-cell meshes: in simplicial coboundary complexes and the twelve-core concept atlas ([§39.8.2](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2)), loop vanishing [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) and global two-cochain exactness [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) ($d_2 F = 0 \iff F = d_1 e$) rely on pairwise cancellation across shared interior bridge arcs and intact vertex-cone paths `base → x → y`. Severing a cross-sector bridge arc $e_{ij}$ traps an unremovable holonomy vortex around the punctured plaquette $\Sigma_{\mathrm{gap}}$ and severs reachability:
 
 $$
