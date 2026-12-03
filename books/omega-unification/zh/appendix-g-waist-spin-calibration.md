@@ -317,7 +317,13 @@ $$ G_N=\frac4{5N^2}\operatorname{dist}(T_N,2\mathbb Z)\,[1+O(N^{-1})]. $$
 
 `ARGUED / CERT` 当 $r=0.99$，最大的可行安装差是 $19/60$ 圈，新增目标的最小半间距约为 $0.20548$，超过误差半径 $0.10$。当 $r$ 达到 $\cos(\pi/60)\approx0.99863$ 时，$29/60$ 圈首次可行，最小半间距骤降到约 $0.01975$。因此在 $r=0.999$ 时，两拟合可取相差 $29/60$ 圈的安装角，再对每项预测取两中心的中点，得到同一份报告。[锐阈值推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371310417)
 
-在另一组四面体安装比较中，相对旋子 $s=(180-19i)/181$ 所给的转角 $\theta\in[0,\pi]$ 满足 $h=\sin^2(\theta/2)=361/32761$。若仪器看不出指针的正反，可用无向直线 $[n]$，记录损失 $1-\langle Rgn,Sgn\rangle^2$。这里 $R,S$ 是两路在共同坐标中的运输，$g$ 遍历十二个正四面体安装。先问只存均值能否恢复两路的相对角。[实际路线与相对角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327938251)
+**同一探测器也能让两种记忆秩共用一份角度分布。** `MODEL` 沿用正交终线与共同安装，两路的 $W$ 相同。用首四个不同的正零点纵标 $\gamma_i$。设仪器施加相位因子 $e^{h(\rho_j-\rho_i)}$，其中 $h=4/85$。经典 RH 使这个因子等于 $e^{ih(\gamma_j-\gamma_i)}$。记 $y=h(\gamma_3-\gamma_2)$、$z=h(\gamma_4-\gamma_3)$、$L=h(\gamma_4-\gamma_1)$。两路各用一张对称概率表 $P$，两边缘均为 $(1,2,4,8)/15$。两表均给边 $14$ 质量 $1/20$。一转路线给边 $23$ 质量 $1/10$，两转路线给边 $23,34$ 各 $1/20$。每条边的质量平分给两个互为转置的格，其余边缘质量留在对角格。每组从本路的表中独立抽两次，共用一个可逐组改变的相位原点。相位相减后原点消去，折叠角为 $T=|X-X'|$，其中 $X=h(\gamma_j-\gamma_i)$，且 $2L<\pi$。[@thm-ou-ch03-imported-rh] · [首四个正纵标的包络](appendix-a-cayley-label-information.md#ou-cayley-full-spectrum-gain)
+
+`ARGUED / CERT` 同一个确定性探测器可依次把七组 $\{0,z-y\}$、$\{y,z\}$、$\{2y,y+z,2z\}$、$\{L-z,L-y\}$、$\{L\}$、$\{L+y,L+z\}$、$\{2L\}$ 报成 $0,z,y+z,L-y,L,L+z,2L$。逐格相乘再按折叠角归组，两路的七项概率均为 $(583,136,4,4,68,4,1)/800$。在标出的角度间以及至 $\pi$ 作线性插值，可得到同一个非递减的探测器。最大角误差是 $z-y\approx0.067068264$ 弧度。低于该值时，若仍要求每一报告值都来自两路，唯一的候选归组会把 $2z$ 移入 $\{L-z,L-y\}$ 一组，致使留在 $\{2y,y+z\}$ 组的概率相差 $1/800$。
+
+把第一地址的指标函数作为记忆，从第二地址的指标函数中减去其在记忆上的正交投影。对角格为正，故第二地址的线性组合只有在每条占用边的两个端点系数相等时才能完全投影回记忆。一转表有两个连通分量，两转表只有一个，四个指标的残差格拉姆秩因此分别为 $2$ 和 $3$。[折叠概率、残差秩与误差界的复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7385806521)
+
+四面体安装提供另一种读角方式。此处相对旋子 $s=(180-19i)/181$ 所给的转角 $\theta\in[0,\pi]$ 满足 $h=\sin^2(\theta/2)=361/32761$。若仪器看不出指针的正反，可用无向直线 $[n]$，记录损失 $1-\langle Rgn,Sgn\rangle^2$。这里 $R,S$ 是两路在共同坐标中的运输，$g$ 遍历十二个正四面体安装。先问只存均值能否恢复两路的相对角。[实际路线与相对角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327938251)
 
 ::: {.theorem #thm-ou-waist-mixed-lines title="坐标线与体对角线的混合均值" lean="D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration.line_calibration_law"}
 以 $2/5$ 的概率选择坐标线、$3/5$ 的概率选择体对角线，再对每类直线在十二种安装上均匀平均。对任意相对转轴，混合损失为 $M(h)=(32/15)h(5/4-h)$。它至少是 $(8/15)h$，半转时取等号。
@@ -555,7 +561,13 @@ $\binom n2$ 个刻度对至少给出 $\binom n2-1$ 个不同正差，故 $D\ge\b
 
 `MODEL / ARGUED` 比较腰球上等长的一转与两转路线时，可以沿用同一纵标分布做两次曝光。沿最短大圆腿输运同一初始指针，在同一个终点切标架中得到单位指针 $u,v$，其中 $u\cdot v=47959/48841$。取单位分析轴 $n=(v-u)/\|v-u\|$，两路投影为 $-21/221$ 与 $+21/221$，平方相同。加入与切平面正交的单位参照 $e$。由 [@thm-ou-ch03-imported-rh] 取临界线上的零点 $\rho=1/2+i\gamma$。对随路线固定的指针 $w\in\{u,v\}$，用相位 $U=e^{i\pi/4}(\gamma+iqs)/(\gamma-iqs)$ 制备 $\Re(U)e+\Im(U)w$。测量交换 $e,n$ 并在其正交补上取零的算子 $H$，两个有标签端口对应 $(I\pm H)/2$。若同次曝光的两端口共用一个正增益，由平均功率得到的归一化端口差为 $D(q)=(n\cdot w)\,\mathbb E R(qs/|\gamma|)$，其中 $R(x)=1-8x^2/(1+x^2)^2$。[等长腰球路线的输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
-取 $q_-=0.2546$、$q_+=0.3628$，每条候选路线在两次曝光中共用一个 $s\in[23,24]$ 与 $|\gamma|=\gamma_1,\gamma_2$ 的概率，增益可逐次变化。对每个 $q$，首两枚正纵标的标定区间给出 $R(qs/\gamma_1)<0<R(qs/\gamma_2)$，所以单次曝光总有一种混合能使两端口同读。保留 $Z=D(q_-)-D(q_+)$。在 $0<x<1$ 上 $R$ 递减，共用权重使两个纵标的差都为正。区间核算给出最小系数大于 $0.40611833$，所以两路分别给出负、正的 $Z$。每次归一化读数的绝对误差小于 $0.01929521$ 时，$Z$ 仍保号。若两次曝光可分别调整纵标权重，则可分别配平两个端口，使 $Z=0$。[首两枚正纵标的标定](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [差值下界和误差半径的复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371305853)
+取 $q_-=0.2546$、$q_+=0.3628$，每条候选路线在两次曝光中共用一个 $s\in[23,24]$ 与 $|\gamma|=\gamma_1,\gamma_2$ 的概率，增益可逐次变化。对每个 $q$，首两枚正纵标的标定区间给出 $R(qs/\gamma_1)<0<R(qs/\gamma_2)$，所以单次曝光总有一种混合能使两端口同读。保留 $Z=D(q_-)-D(q_+)$。在 $0<x<1$ 上 $R$ 递减，共用权重使两个纵标的差都为正。区间核算给出最小系数大于 $0.40611833$，所以两路分别给出负、正的 $Z$。每次归一化读数的绝对误差小于 $0.01929521$ 时，$Z$ 仍保号。若允许逐次调整纵标权重，两次曝光都可配平，得到 $Z=0$。[首两枚正纵标的标定](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [差值下界和误差半径的复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371305853)
+
+**固定李权重下的五档同报（`MODEL / ARGUED / CERT`）。** 沿用上面的等长腰球路线，取同一标定标架下的单位指针 $u_\pm=(\pm21,0,220)/221$。由 [@thm-ou-ch03-imported-rh] 取临界线上的正纵标 $\gamma_j$，按 $p_j=m_j/[W(\gamma_j^2+1/4)]$ 抽样，其中 $m_j$ 是解析重数，$W=1+\gamma_{\rm E}/2-\log(4\pi)/2$。在标度 $a$，对状态 $(1,C_\gamma)/\sqrt2$ 读反对称端口，其中 $C_\gamma=(i\gamma-a)/(i\gamma+a)$。端口成功的概率为 $a^2/(a^2+\gamma^2)$。成功时用沿 $(1,1,1)$ 的单位分析轴读指针，失败时给一枚公平随机位。仪器只保留标度和这一位。
+
+在纵标 $\gamma_j$，两路以同一概率绕平分线做半转，把 $u_+$ 与 $u_-$ 互换。未做半转时的对角点击差为 $\Delta_0=6160/48841$，所以半转概率 $(1-h_j/\Delta_0)/2$ 实现条件差 $h_j$。两路的平分线份额始终为 $48400/48841$。把 $h_j$ 限在 $[-4/135,1/27]$，即八分球树第 $1,2$ 层的对角点击差所张成的区间，只让首六枚正纵标的 $h_j$ 非零。由同一组 $h_j$ 产生的总体点击差为 $\sum_j p_jh_j a^2/(a^2+\gamma_j^2)$。
+
+取 $a_i=4,8,10,12,16$，用[低处零点的单根证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)取 $m_1=\cdots=m_6=1$。令 $K_{ij}=a_i^2/(a_i^2+\gamma_j^2)$，$M_j$ 为删去第 $j$ 列所得的行列式。矩阵作用在 $p_jh_j$ 上，故 $h_5=1/27$ 时 $h_j=(1/27)(-1)^{j-5}(M_j/M_5)(p_5/p_j)$。这组条件差使全部五档的总体差为零。第五枚纵标达到 $h_5=1/27$ 时，$h_1$ 在这个区间约束下达到最大值，介于 $1.25527\times10^{-6}$ 与 $1.25528\times10^{-6}$ 之间。由于每次半转只会交换同一对指针，五档在任一固定厄米分析器下也给出相同的总体读数。保持这一制备和对角分析轴，第六档取 $a=14$，点击差的绝对值大于 $2.37\times10^{-11}$。两种拟合共用同一偏置且每档的总体读数误差至多 $10^{-11}$ 时，这一档可分开两路。取 $a=2$ 时，两路仍可同报。[前六枚正纵标的输入区间、余子式与误差核算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7386646972)
 
 **逐次校零的两级谱时钟（`MODEL / ARGUED`）。** 对[到达线正交的等时路线](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)，由 [@thm-ou-ch03-imported-rh] 取临界线上的零点，用首两枚正纵标之差 $\Delta=\gamma_2-\gamma_1$ 作钟的基准角频率。假定仪器把中心化后加倍的两级谱 $(-\Delta,\Delta)$ 的等权迹读成余弦。独立标定延迟单位和钟速范围 $S\in[0.999,1.065]$。到达后，在延迟 $k/5$（$k=0,1,2,3$）上各读取带标签的三项 $y_{kj}=b_k+g_k\cos(\theta+kS\Delta/5+p_j)$，其中 $j=0,1,2$。偏置 $b_k$ 与正增益 $g_k$ 在同一组内共用，可以逐组变化。三个相位设置 $p_j$ 与原点 $\theta$ 跨组固定。
 
@@ -977,12 +989,4 @@ $$
 
 ## 从原生门读数恢复相对旋转
 
-固定门地址 $g$。在每条路线上，把该路的输入送入两种操作次序，测量两个输出之间的平方弦距。两路的输入分别为 $x$ 与 $sx$，带符号的配对差为 $D=C_g(sx)-C_g(x)$。记相对旋子为 $s=s_0+u$，门方向为 $\alpha=\operatorname{Im}(\bar k h)$，转动后的指针为 $p$，并记 $R=\operatorname{Ad}_{\bar s}$。配对差为 $D=-2p^\mathsf{T}(R-I)\alpha$，可达半宽为 $b_g=4|u\times\alpha|$。取 $h_0=(1+i+j+k)/2$，共同输入 $1,h_0,\bar h_0$ 将地址指针转至一组正交单位基。因此三次配对差的平方和等于 $b_g^2$。[三种标定制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)
-
-要估计轴张量 $uu^\mathsf{T}$，按门方向的实际长度使用平方半宽 $q_g=b_g^2/16$。三个坐标轴各测一次，四个体对角方向各测两次。设另一个旋子的虚部为 $v$，置 $H=uu^\mathsf{T}-vv^\mathsf{T}$。将 $q_g(u)-q_g(v)=|\alpha|^2\operatorname{tr}H-\alpha^\mathsf{T}H\alpha$ 按这十一次观测展开，得
-$$
-\mathbb E(\Delta q_g)^2=\frac{\|H\|_F^2+3(\operatorname{tr}H)^2}{11}.
-$$
-对每单位 $\|H\|_F^2$，最小平方分离度为 $1/11$，转角相同而轴向不同的非平凡旋子可达到此值。任取分配，若轴向与对角的总权重为 $a,d$，分别用三种无迹对角差及三种坐标剪切矩阵取平均，即得这一最小值至多为 $\min(a/3,d/8)\le1/11$。等号要求 $a=3/11,d=8/11$，故十一次是达到最优值的最小等权预算；逐项读取三种输入时共需三十三个配对差。[平方半宽的最优测量分配](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327535687)
-
-保留符号时，两个整行就决定 $R$。在前两行各读三个坐标轴，第三行由前两行的有向叉积给出。在指针限于三个坐标方向的固定实验中，五种标量设置无法分辨全部旋转。按固定指针 $p=e_j$ 给五个设置分组。已知非零门方向 $\alpha$ 时，由 $D=-2p^\mathsf T(R-I)\alpha$ 标定得到 $p\cdot\alpha-D/2=p^\mathsf T R\alpha$，所以门方向探测的是 $R$ 的第 $j$ 行。按组大小递减排列并记住原有行号，第二组至多有两个方向，第三组至多一个。让第二组对应的行垂直于本组方向，第三组对应的行垂直于第二组所选的行和本组已有的方向。两行均取单位长度，再按原有行序补成正定向标架。同时翻转所选的两行即得另一旋转，五个读数全都相同。若 $P$ 为两行的投影，两个不同旋转 $R,S$ 满足 $\|P(R-S)\|_F^2/\|R-S\|_F^2\in[1/2,1]$，因为 $(R-S)(R-S)^\mathsf T$ 是相对转轴正交补上投影的标量倍数。两端均可取到，故按 Frobenius 距离衡量，已标定两行读数的最坏反演因子为 $\sqrt2$。相应旋子仍有整体符号歧义。[有符号原生门的测量设计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327640147)
+[从原生门读数恢复相对旋转](appendix-g-native-relative-rotation.md)
