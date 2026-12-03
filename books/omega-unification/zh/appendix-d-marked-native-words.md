@@ -35,7 +35,7 @@ $$
 
 `MODEL / ARGUED` 在[带标记射线实验](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-marked-ray-noisy-parity)中独立抽样两次，取高度极限。深度二的 64 个等概率符号词依次分成大小为 $32,26,6$ 的三个秩组。每组内连续高度与符号词独立。深度一把次序反转。标签在三组中各标记 $a,b,c$ 个词。对每个标记位独立地以已知概率 $\eta$ 翻转，其中 $0\le\eta\le1/2$。一个标签能够模拟另一个，是指同一个随机规则在两种深度下都能完成观测转换。
 
-令 $\lambda=1-2\eta$、$L=|-32a+26b+58c|$、$H=(32-a-b-c)^2$。不论深度，混合读数 $01,10$ 的总概率均为 $m=(1-\lambda^2 H/1024)/2$，二者概率差的绝对值为 $d=\lambda L/2048$。翻转后的标记总数服从二次抽样的二项分布。对来自不同组的词对求概率差，得到带符号的原始差值，经过噪声后乘以 $\lambda$。记正序、倒序的观测律为 $P,Q$。在等权混合 $(P+Q)/2$ 的支撑上，定义带符号的后验偏差 $Z=(P-Q)/(P+Q)$。当 $m>0$ 时，混合读数上的 $|Z|$ 等于 $d/m$。在支撑中的同位读数上，$|Z|$ 为零。
+令 $\lambda=1-2\eta$、$L=|-32a+26b+58c|$、$H=(32-a-b-c)^2$。不论深度，混合读数 $01,10$ 的总概率均为 $m=(1-\lambda^2 H/1024)/2$，二者概率差的绝对值为 $d=\lambda L/2048$。翻转后的标记总数服从二次抽样的二项分布。给定同组的两个词，两次抽样的高度独立且服从同一连续分布，因此各以概率 $1/2$ 排在前面。同组词对在 $01$ 和 $10$ 上的贡献相等。带符号的原始差值来自不同组的词对，经过噪声后乘以 $\lambda$。记正序、倒序的观测律为 $P,Q$。在等权混合 $(P+Q)/2$ 的支撑上，定义带符号的后验偏差 $Z=(P-Q)/(P+Q)$。当 $m>0$ 时，混合读数上的 $|Z|$ 等于 $d/m$。在支撑中的同位读数上，$|Z|$ 为零。
 
 当 $0\le\eta<1/2$ 时，两种含深度信息的标签给出等价实验，当且仅当它们的 $(L,H)$ 相同。在这个噪声区间内，$S$ 能精确模拟 $T$，当且仅当 $L_S\ge L_T$ 且
 $$
@@ -45,7 +45,9 @@ $$
 
 `CERT` 对每个 $0\le\eta<1/2$，6,237 种组内计数三元组给出 2,878 个等价类，其中九个 $L=0$ 的三元组同属一个不含深度信息的等价类。4,140,003 对不同类的无序组合中，有 371,865 对在某个内部噪声阈值以下无法互相模拟，从阈值起至 $\eta<1/2$ 时可以单向模拟。到 $\eta=1/2$ 时，所有标签都给出均匀的读数对，彼此都能精确模拟。取 $A=(0,1,0)$、$B=(1,0,1)$，两者的等先验最优误判率在每个噪声率都相等。当 $\eta<1/2$ 时，$A$ 可模拟 $B$，反向的最小最坏深度误差为 $793\lambda^3/[8192(256-225\lambda^2)]$。[全分类与独立枚举](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7366781839)
 
-`EXT-LEAN` 零翻转时，按 $00,01,10,11$ 排列，$A$ 和 $B$ 在正序深度的极限概率以 $64^2=4{,}096$ 为共同分母，分子分别为 $(3969,89,37,1)$ 与 $(3844,150,98,4)$。两词同组时，两次抽样各以概率 $1/2$ 排在前面。正序与倒序的先验权为 $49:75$ 时，贝叶斯误判概率差为 $793/253952$。对于具有正公共分母的任意有理事件权，标签 $B$ 在模拟事件上满足 $49P\le75Q$。标签 $A$ 在读数 $01$ 上违反此不等式。
+`MODEL / ARGUED` 在零翻转模型中，将下文的秩读数计数除以 $64^2=4{,}096$，即得各读数的概率。正序与倒序的先验权为 $49:75$ 时，将加权损失之差除以 $(49+75)64^2$，即得贝叶斯误判概率差 $793/253952$。
+
+`EXT-LEAN` 重放核验由此得到的整数计数模型。按 $00,01,10,11$ 排列，$A$ 和 $B$ 在正序下的计数分别为 $(3969,89,37,1)$ 与 $(3844,150,98,4)$。在 $1:1$ 权重下，两者的整数损失相等。在 $49:75$ 权重下，$B$ 的损失比 $A$ 多 $1586$。对 $B$ 的任意一组自然数事件权，正序事件计数乘以 $49$ 后不大于倒序事件计数乘以 $75$。$A$ 在 $01$ 上满足严格反向不等式，因此任何带正公共分母的这类事件权都无法同时复现该读数在两种深度下的计数。
 
 重放使用 Lean 4.35.0 和 trureturing 提交 `3c2b40898227cb21e1bb59aaa3060dec83c488d8` 的严格版 `OmegaInit` 库（`.lake/build/omega-strict/lib/lean`）。重放驱动载入 `OmegaTwoTagDecision` 及其传递导入 `OmegaInit.Prelude`、`OmegaInit.Core` 和 `OmegaInit.Data.Nat.Basic`。选定的根在 `Omega.TwoTagDecision` 命名空间下，分别是 `middleCounts`、`outerCounts`、`equalPrior`、`priorGap`、`outerEventBound` 和 `noRationalEvent`。重放记录报告，这六个根在空内核中可达 128 个声明，公理数为零。全噪声区间的公式由上述书面推导给出。[Lean 声明](https://github.com/the-omega-institute/trureturing-experiments/blob/340a28136f7c9c89f593f89ebbfc42ad5168c82e/experiments/ch39-omega-research/replay/native-axis-order/OmegaTwoTagDecision.lean#L57-L87) · [重放驱动](https://github.com/the-omega-institute/trureturing-experiments/blob/340a28136f7c9c89f593f89ebbfc42ad5168c82e/experiments/ch39-omega-research/replay/native-axis-order/ReplayTwoTagDecision.lean#L5-L15) · [重放记录](https://github.com/the-omega-institute/trureturing-experiments/blob/340a28136f7c9c89f593f89ebbfc42ad5168c82e/experiments/ch39-omega-research/replay/native-axis-order/two-tags-equal-error-unequal-information.md)
 
