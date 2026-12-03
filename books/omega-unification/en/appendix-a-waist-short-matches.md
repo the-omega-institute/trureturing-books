@@ -576,3 +576,121 @@ python3 books/omega-unification/replay/waist-three-six-outer-brauer.py
 python3 books/omega-unification/replay/waist-three-six-projective-letter-lifts.py
 python3 books/omega-unification/replay/waist-three-six-joint-evaluation.py
 ~~~
+
+#### Local points on the selected outer curves {#ou-waist-three-six-adelic-points}
+
+For each of the four selected outer curves there is a smooth local point at every prime $p\le 530\,000$. The replay reconstructs the selected $(20,20)$ factor and verifies roots at all 43,825 primes in this range. In the ordinary case it fixes $a$ at a residue and finds a simple root in $b$. At the exceptional primes the replay fixes an integer $a$, uses $b$ or $1/b$, substitutes an affine residue ball and divides out the common coefficient content. The resulting univariate polynomial has a simple root modulo $p$. Hensel lifting gives a root in the specified ball. Its nonzero derivative before translation and scaling certifies a smooth point on the outer curve and hence a point on its normalization.
+
+A larger prime $p>530\,000$ has a local point whenever the reduced affine polynomial is geometrically integral. Its closure in $\mathbb P^1\times\mathbb P^1$ has both degrees at most 20, so its arithmetic genus is at most $361$. Let $g$ denote the genus of the smooth normalization. The sum of geometric delta invariants at singular points is at most $361-g$. At a point with $r$ branches, the delta invariant is at least $r-1$, and at a singular point with one branch it is at least one. Thus at most $2(361-g)$ points of the normalization lie over singular points. Each of the two infinity fibres contains at most 20 normalized points. Hasse–Weil supplies at least $p+1-2g\sqrt p>762$ rational points of the normalization, so one lies over a smooth affine point and lifts to $\mathbb Q_p$. The remaining local question is at the larger primes with geometrically nonintegral reduction.
+
+For the large primes, use the linear system of logarithmic differentials. Write $F$ for a primitive affine equation of a selected outer curve. For polynomial numerators $G,H$ of bidegrees at most $(19,20)$ and $(20,19)$, respectively, impose
+$$
+ F(G_b-H_a)-GF_b+HF_a=0.
+$$
+This is the closedness equation for $(G\,da+H\,db)/F$. It has $840$ unknown coefficients. Over any algebraically closed field of characteristic greater than $530\,000$, distinct irreducible factors $f_i$ of a nonconstant $F$ give independent solutions $df_i/f_i$. Indeed, after clearing the product of the distinct factors, reducing modulo $f_i$ isolates its coefficient because some partial derivative of $f_i$ is nonzero. For a repeated factor $f_i^2\mid F$, the closed form $df_i/f_i^2$ has the same numerator degree bounds. If there is only one distinct factor, this form and $df_i/f_i$ are independent. If $F$ is constant the two constant coordinate forms already give two independent solutions. Consequently a nonzero $839$-row and $839$-column minor forces $F$ to be geometrically integral. Rank persists under extension from the prime field to its algebraic closure.
+
+For target $4$, use two integral maximal minors chosen by pivoting modulo $1\,000\,003$. After removing all prime factors at most $530\,000$, the gcd of their absolute values is
+$$
+ 29442554411\cdot1480337664263\cdot1252424387275380857763959 .
+$$
+These are primes. The three exceptional reductions have simple affine fibre roots at the respective pairs
+$$
+ (0,27940509267),\quad (3,195779151240),\quad
+ (4,292929080665202665970114).
+$$
+Thus every larger prime also has a local point for the negative middle sign at target $4$. The integral projective transform $a\mapsto-1/a$ carries that primitive factor to the target $4$ positive-middle factor, up to sign, and supplies its remaining local points as well. The real points come from the two certified real boxes. Since the normalized curves are proper, the local points give adelic points on both curves.
+
+For target $6$, the gcds of the two maximal minors after stripping small primes are the products of the two and three primes listed for the respective middle signs. Each has the simple affine root shown below. Both curves therefore have adelic points, using the certified real boxes at infinity. The three-prime evaluation sumset gives points orthogonal to all six cosine classes on each of the four curves.
+
+| Middle sign | Prime | First control $a$ | Second control $b$ |
+| --- | ---: | ---: | ---: |
+| -1 | 145420724748411018683253436153451 | 0 | 127825529368255480092823178139328 |
+| -1 | 406781000132505459039465236610367 | 2 | 34594775797560221013987596819449 |
+| +1 | 37383323944179373 | 3 | 27389421592150806 |
+| +1 | 95632068126181597429453903481970439 | 0 | 24884058642982894492954735792671374 |
+| +1 | 119107997012416685987236890909592953996263 | 2 | 42294748062125954171250205897008837013596 |
+
+The signed edge equations are available on the same nonempty open set of each normalized curve. The rational reconstruction gives the edge rotations, length phase and reset there. The ordinary transport identities on the certified real arc extend as rational identities, because a nonempty arc on the irreducible curve is Zariski dense. In the quaternion algebra over the function field with central $i$ adjoined, the factor at an oriented normal $N_j$ is
+$$
+J_j=\frac{1+C_j+S_jN_j}{1+C_j+i\epsilon_jS_j}.
+$$
+Its conjugation gives the edge rotation and its quaternion norm is $C_j-i\epsilon_jS_j$. Hence the product $J$ and the target $J_*$ have the same conjugation and norm. Their ratio is a central scalar with square one, so it is constant on the component. A smooth marked point from the exact $227$-adic replay evaluates this ratio to $+1$. Thus the reconstructed signed joint invariant agrees with the target on the open set. At each local field, a smooth curve point has arbitrarily close points outside any finite exceptional set. The local existence results can therefore be realized in the full signed reconstruction chart.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-local-slices.py
+python3 books/omega-unification/replay/waist-three-six-geometric-reduction.py
+~~~
+
+#### Ramification of sums and differences of the outer circle coordinates {#ou-waist-three-six-mixed-letter-ramification}
+
+Write $C(t)=(1-t^2)/(1+t^2)$, $S(t)=2t/(1+t^2)$, and take $X$ to be the smooth projective normalization of any of the four selected outer curves. For $\phi,\psi\in\{C,S\}$, consider the symbols $(-1,\phi(a)\pm\psi(b))$. Each ramifies on $X$. Any sum of these symbols that extends to $\operatorname{Br}(X)$ is constant.
+
+To check all combinations, use these eight graph equations:
+$$
+\begin{aligned}
+(r_1,r_2,r_3,r_4)&=(b-a,b+a,1-ab,1+ab),\\
+(s_1,s_2,s_3,s_4)&=(1-a-b-ab,1+a-b+ab,1-a+b+ab,1+a+b-ab).
+\end{aligned}
+$$
+The common denominator $(1+a^2)(1+b^2)$ and the factor $2$ are Gaussian norms. Up to a rational constant, the numerators for $C(a)-C(b), C(a)+C(b), S(a)-S(b), S(a)+S(b)$ are $r_1r_2,r_3r_4,r_1r_3,r_2r_4$. The analogous numerators for $C(a)-S(b), C(a)+S(b),S(a)-C(b),S(a)+C(b)$ are $s_1s_2,s_3s_4,s_1s_3,s_2s_4$. The replay verifies these identities.
+
+For each graph on each selected curve the replay finds an odd inert prime and a finite intersection where the other seven graph functions are nonzero and $a,b$ avoid $0,\pm1$. The two-variable Jacobian determinant for the graph and curve equations is a unit. Hensel lifting gives a transverse characteristic-zero intersection, isolated over $\mathbb Q$, whose residue field embeds into the inert local field. This is a smooth point of the curve. There the chosen graph has order one and the others have order zero, with $-1$ nonsquare in the residue field. An odd exponent of that graph therefore gives a nontrivial tame residue. Extension to $\operatorname{Br}(X)$ forces all eight exponents to be even. Up to constants and Gaussian norms the product is then a square.
+
+The witnesses also avoid $a,b=\pm i$ since the witness primes are inert. Thus multiplying by $f(a)g(b)$ with divisors supported in $0,\infty,\pm1,\pm i$ cannot cancel these eight residue tests. In the combined family the unramified subgroup modulo constants is still generated by the two outer cosine classes.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-mixed-letter-ramification.py
+~~~
+
+#### Independent residues of the third and fourth sine symbols {#ou-waist-three-six-middle-sine-ramification}
+
+On each of the four selected normalizations, $(-1,S_3)$ and $(-1,S_4)$ have independent nonzero residues, even after adjoining the outer coordinate graph symbols and the separable boundary family. Here $S_j$ is the reconstructed sine, with the fixed signs of the selected phase system.
+
+In the projection formulas write $T=(1+c^2)K$ for the third-sine numerator, with $K$ depending only on $a,b$. The reconstructed product $S_3S_4$ is a nonzero constant times $K/((1+a^2)(1+b^2))$. This follows by multiplying the third sine proportional to $T/q$ by the fourth sine proportional to $q/D_0$. At a transverse finite cut $F=K=0$ over a residue field that embeds into an odd inert local field, $K$ has order one. The six circle pairs there are regular, since a pole would put a square root of $-1$ in the residue field. Thus the two sines have nonnegative orders summing to one.
+
+The following transverse residue cuts all avoid the eight outer graph divisors and the separable outer boundary. The column $j$ records the sine certified to be a unit at the lift.
+
+| Target | Middle sign | $j$ | Prime | $(a,b)$ | Jacobian modulo the prime |
+| --- | --- | ---: | ---: | --- | ---: |
+| 4 | − | 3 | 19 | (9, 15) | 16 |
+| 4 | − | 4 | 19 | (8, 13) | 15 |
+| 4 | + | 3 | 19 | (2, 15) | 12 |
+| 4 | + | 4 | 19 | (7, 13) | 6 |
+| 6 | − | 3 | 31 | (6, 18) | 22 |
+| 6 | − | 4 | 47 | (2, 21) | 24 |
+| 6 | + | 3 | 43 | (23, 35) | 30 |
+| 6 | + | 4 | 23 | (12, 4) | 9 |
+
+To certify the unit, reduce the marked edge equations in the indicated local field. The ordinary frame, phase, reset and signed joint identities extend to the cut, since each is a polynomial identity in integral circle pairs with the fixed signs. If the indicated sine vanished in the residue field, its cosine would be $1$ or $-1$. Enumerate these two values, the second circle pair and the other of the third and fourth pairs. The first and sixth pairs are prescribed by $a,-b$. The ordinary frame equation determines the fifth rotation by multiplying by the inverses of the known inputs on its left and right. Check that the result is a circle rotation, then check reset, actual length phase with the prescribed outer signs, and signed joint invariant. The replay excludes every such residue word. The indicated sine is therefore a unit, and the other sine has order one at that cut.
+
+The two tame residue rows are consequently $(0,[-1])$ and $([-1],0)$. The eight graph factors and separable boundary functions are units at these cuts, and every class already in $\operatorname{Br}(X)$ has zero residue there. Thus neither sine symbol can be repaired by the other or by the earlier families. The result leaves the rational points open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-third-sine-ramification.py
+python3 books/omega-unification/replay/waist-three-six-degenerate-letter-residues.py
+~~~
+
+#### The second and fifth sine residues {#ou-waist-three-six-fixed-sine-cuts}
+
+On each of the four selected curves $X$, there is a closed point where $S_2$ has order one and the other five sines are units. There is a second point with the same property for $S_5$. At both points the residue field lacks $i$, the six cosines are units, and the eight outer graph factors and all separable outer boundary factors are units.
+
+Use the signed residue words in the replay at $p=31$ for target 4 and $p=19$ for target 6. The replay checks the signed joint product modulo $p$. Write edge $j$ in the Cayley chart $x_j$ with cosine $\eta_j(1-x_j^2)/(1+x_j^2)$ and sine $2x_j/(1+x_j^2)$, where $\eta_j=-1$ chooses the reciprocal chart. For the vanishing edge $k$, fix $x_k=u$. The determinant of the five normalized frame, phase and reset derivatives in the other five controls is a unit in each case.
+
+| Target | Middle sign | $p$ | Minor for $k=2$ | Minor for $k=5$ |
+| --- | --- | ---: | ---: | ---: |
+| 4 | − | 31 | 13 | 23 |
+| 4 | + | 31 | 12 | 16 |
+| 6 | − | 19 | 18 | 15 |
+| 6 | + | 19 | 4 | 14 |
+
+Hensel lifting gives a unique analytic branch on $u\in p\mathbb Z_p$ through the chosen residue word. Indeed, after writing the five dependent controls as their residues plus $p$ times new variables, the five defects divided by $p$ are an invertible affine system in the new variables modulo $p$. Its nonlinear part is divisible by $p$. Iterating with the inverse of the linear part modulo $p$ gives convergent power series in $u/p$ on the disk. The three frame entries and imaginary phase determine the full frame and phase on the identity residue balls. On the branch $S_k=2u/(1+u^2)$.
+
+To identify the projected branch, lift at $u=p$ and evaluate modulo $p^{14}$. The exact circle and frame identities determine the signs whenever the relevant quantities are nonzero. The finite residue comparisons at this precision distinguish the two possibilities for every sign used in the chosen projection. The lifted word solves the corresponding reset and phase equations. The lift has finite $c$ and nonzero leading coefficients in $c$. The factors removed from the resultant are units because $a,b$ avoid $0,\pm1$ modulo the inert prime. The replay excludes every competing factor at $u=p$, so the resultant forces the selected factor $F$ to vanish there and throughout a neighborhood of $p$. The identity theorem for the analytic function $F(a(u),b(u))$ extends this to the disk, including $u=0$ when the reciprocal chart puts $c$ at infinity. On the neighborhood of $p$ the rational reconstruction by the simple resultant factor agrees with the word. At $u=0$ the replay detects a nonzero partial derivative of $F$, so the projected point lifts to the smooth normalization there.
+
+The two computed outer pairs at $u=0,p$ differ modulo $p^{14}$, so the projection is nonconstant. The pullbacks of the rational circle coordinates agree with the analytic word by the identity theorem for meromorphic functions. At $u=0$ the pullback of $S_k$ has order one, so its order on the smooth curve is one too, by multiplicativity of orders under the local map. The resulting zero lies above a closed point, since the zero divisor of a nonzero rational function on $X$ is finite over $\mathbb Q$. Its residue field embeds in $\mathbb Q_p$. The other sines and all cosines have nonzero reduction by the residue word. The outer coordinates avoid $0,\pm1$ and the eight graph equations modulo $p$.
+
+The two cuts force the coefficients of $(-1,S_2)$ and $(-1,S_5)$ to vanish in any unramified combination with the other sine symbols, cosine symbols, outer graph symbols and separable outer boundary symbols. The earlier third- and fourth-sine cuts then force the coefficients of $(-1,S_3)$ and $(-1,S_4)$ to vanish. The first and sixth sine symbols already belong to the separable outer boundary family. Its residue tests and the outer graph tests therefore leave exactly the span of the six cosine classes modulo constants, of dimension five on each curve. The simultaneous local cancellation of that span applies to the entire unramified part of this family. The existence of rational points remains open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-fixed-sine-cuts.py
+~~~
