@@ -322,6 +322,35 @@ $$
 
 在 $[x/2,2x]$ 内保留最近的素数幂 $q$。其余素数幂中，第 $j$ 近的距 $x$ 至少 $j/2$。由 $|\log(x/n)|\ge|x-n|/(2x)$ 和 $(x/n)^\sigma\le4$，这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。由 $|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 至多再花费 $16\log(2x)$。最后用 $x^\sigma\le ex$ 合并各项即得尖截断估计。文献式 (1.6) 给出带大 O 余项的统一公式。上面的数值常数来自本节的逐项估计。[Ford、Soundararajan 与 Zaharescu，第 4 页式 (1.6)](https://arxiv.org/pdf/0805.2745#page=4) 这条公式还给出一个对仪器安装原点一致的结论。固定素数 $p$，按重数取 $0<\gamma\le T$ 的全部零点相位 $\{\gamma\log p/(2\pi)\}$。对固定整数 $m\ge1$，令 $x=p^m$。由[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，第 $m$ 个傅里叶均值是 $\sum x^\rho/(\sqrt{x}\,N(T))$；固定 $x$ 的陆道主项为 $-T\Lambda(x)/(2\pi)$，而 $N(T)\sim T\log T/(2\pi)$。所有非零次平均因此趋于零，Weyl 判别给出圆弧差异度 $D_T\to0$。在等终端的腰球曝光算例中，计圈与连续往返快门的时刻分布函数都由转动后的圆弧求值，两路各自的分位偏差至多为 $D_T$。取 $0<e\le1/8$，按[一转和两转的腰球路线与回闭后相同的终端旋子](https://github.com/the-omega-institute/trureturing-books/blob/f7eadafaf566c1717c8ab6ee21b38eecd0d61796/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)以相同恒速曝光。此时第一路活动段的读数密度大于 $0.4802$，第二路两段各大于 $1.0268$ 和 $0.2793$。各段归一化前缀的斜率为相应密度的倒数，平台上为零，连续拼接后分别以 $2.1$ 和 $3.6$ 为 Lipschitz 上界。[三段密度的区间证明](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366617343) 因此经验共律误差半径与均匀曝光半径相差至多 $(2.1+3.6)D_T/2=2.85D_T$，对两路原点同时成立。取 $e_T=\arctan(\log2/T)$，均匀曝光半径趋于 $1/8$，经验半径也有此极限。 [快门分位界与实际相位差异](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367149219) 这个极限还有无条件的收敛阶。星差异 $D^*$ 以一端固定在零点的区间定义，所以任意圆弧的差异至多 $2D^*$。对每个固定 $p$，Fujii 给出无条件界 $D^*=O_p(\log\log T/\log T)$，Hlawka 在 RH 下给出 $O_p(1/\log T)$。均匀半径为 $1/8-(1+\sqrt2)e^2/16+O(e^4)$，所以经验半径对 $1/8$ 的误差分别具有同样的上界，且对所有安装一致。 [两项差异估计的文献与半径展开](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367293468)
 
+### 右闭带与开带的相干端点读数 {#ou-coherent-landau-endpoint-multiplicity}
+
+`MODEL` 沿用[登记高度箱](appendix-a-window-cutoffs-and-path-memory.md#ou-registered-height-four-shutters)的共端点直达、折线路线，分别独立标定为升权 $f_+(u)=2u$ 和降权 $f_-(u)=2(1-u)$。现在取 $H\ge2^{40}$ 的高度带，令 $u=(\gamma-H)/H$、$\ell=\log2$、$a_2=\ell/(2\pi\sqrt2)$。在载频 $\ell+t/H$（$|t|\le1$）下制备复场。$C=(H,2H]$ 为右闭带，$O=(H,2H)$ 为开带。两臂用同一零点目录、解析重数 $m_\gamma$ 和中心相位约定，在校准相对相位后以单位系数相减：
+
+$$
+A_{I,f}(t)=-\frac{1}{a_2H}\sum_{\gamma\in I}m_\gamma f(u)e^{i\ell\gamma+it(u-1/2)},
+\qquad D=A_{C,f}(t)-A_{O,f}(t).
+$$
+
+`ARGUED` 共同载频使所有带内项抵消。令 $m$ 为 $2H$ 处的解析重数（无零点时为零），$\kappa=2/a_2$、$\phi=2H\ell$。升权场差精确等于 $-(\kappa m/H)e^{i(\phi+t/2)}$，降权场差为零。参考场 $P=A_{C,f_P}(t)$ 取三角权 $f_P(u)=2-4|u-1/2|$，两端皆为零。
+
+四个相位的干涉功率为 $Y_k=g|P+i^kD|^2+b$（$k=0,1,2,3$），另读参考 $Y_P=g|P|^2+b$ 与暗场 $Y_\varnothing=b$。$g>0$、$b$ 在一组内固定，可随路线变化。四个交叉项给出 $gD\overline P$，参考减暗场给出 $g|P|^2$，所以
+
+$$
+ Z=-\frac{He^{-i\phi}}{\kappa}\,
+ \frac{Y_0-Y_2+i(Y_3-Y_1)}{4(Y_P-Y_\varnothing)}
+ =-\frac{He^{-i\phi}}{\kappa}\frac{D}{P}.
+$$
+
+公共场相位、增益和偏置均消去。理想报告在 $P\ne0$ 时完整保留 $D/P$，两路无误差报告等价恰在 $m=0$ 时成立。
+
+把临界线定理 [@thm-ou-ch03-imported-rh] 代入带符号陆道和，取 $x=2e^{t/H}$、$L=\log(16H)$。对 $H\le V\le2H$，从 $-(2\pi/H\ell)\sum_{0<\gamma\le V}m_\gamma x^\rho$ 扣除共振主项 $H^{-1}\int_0^V e^{ity/H}\,dy$，余差不超过 $5000L^2/H$，这里使用系数 $216,180$ 的显式界。分部求和使参考窗的余差由总变差 $4$ 控制。于是 $|P-F(t)|\le\varepsilon=21000L^2/H<1/50000$，其中 $F(t)=\operatorname{sinc}^2(t/4)$、$\operatorname{sinc}(y)=\sin(y)/y$（零处取一）。在 $|t|\le1$ 时 $0.97<F(t)\le1$、$0.97<|P|<1.001$，且 $|F'|\le1/24$。单位高度计数给出 $m\le50L$。[尖截断公式](appendix-c.md#尖截断的陆道和) · [显式误差常数](appendix-c.md#带限夹逼和求和常数)
+
+设六次功率的加性误差向量满足 $r=\|e\|_2/(\sqrt8\,g)\le1/(4H)$，以带误差功率所得报告记为 $\widehat Z$。把 $\arg\widehat Z$ 截到 $[-1/2,1/2]$ 后乘二得到 $\widehat t$（$\arg0=0$），再取 $\widehat m=F(\widehat t)|\widehat Z|$。升权的连续参考目标是 $Z_*=me^{it/2}/F(t)$，降权的目标是零。参考峰形误差使匹配载频的 $Z$ 离其目标不到 $0.032$。功率误差对复交叉项除以 $g$ 的扰动至多为 $r$，对分母除以 $g$ 的扰动至多为 $4r$。比值扰动因此不到 $0.012$，分母仍为正。若 $|\widehat Z-Z_*|\le\eta\le0.06$，则有原子时 $|\widehat t-t|\le2\arcsin(\eta/m)\le3\eta/m$，从而质量误差至多 $\eta(1+1/(8\cdot0.97))$。零目标时估计至多为 $\eta$。两臂匹配时误差不到 $0.06$，取最近整数便读出升权的 $m$ 或降权的零。
+
+两臂可以各有 $|t_C|,|t_O|\le1$ 的失谐，参考跟随右闭臂。差场还包含 $\int_{t_O}^{t_C}A'_{O,f}(s)\,ds$。对导数权 $(u-1/2)f(u)$ 应用同一分部求和界，再扣除开带所略去的上端点，得 $|A'_{O,f}(s)-F_f'(s)|\le\varepsilon$，其中 $F_f(s)=\int_0^1 f(u)e^{is(u-1/2)}\,du$ 且 $|F_f'|\le1/4$。若 $|t_C-t_O|\le1/H$，包括该失配后的重数误差不到 $0.07$，仍可精确取整。共同频偏可达 $1/H$，两臂频差的此项保证对应 $1/H^2$。
+
+若 $m=0$，取升权、$t_O=0$、$t_C=120/H$。在这段扫频中，由 $F_{f_+}'(0)=i/6$ 和导数余差可得 $\operatorname{Im}A'_{O,f_+}>4/25$。即使功率无误差，残留带内场也使 $|Z|>0.70$、估计重数大于 $0.68$，并被取整为非零。这个反例给出此解码器对两臂频差的限制。[一般重数的误差界与反例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7308263520)
+
 ## 分辨逐渐缩小的弧需要多少次零点谱读数？ {#ou-exposure-shrinking-arc-counts}
 
 `ARGUED` 取[有符号纵坐标的三角窗制备](#ou-exposure-signed-window)，窗宽 $\eta=1/20$，总质量为 $Z$，特征函数为 $F$。本书引用的临界线定理给出每个非平凡零点的表示 $1/2+i\gamma$，其中 $\gamma$ 是该零点的纵坐标。当 $s\downarrow0$ 时，全谱满足
