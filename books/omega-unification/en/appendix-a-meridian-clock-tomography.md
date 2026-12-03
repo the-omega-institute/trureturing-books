@@ -267,6 +267,27 @@ $$
 
 The threshold is an unattained infimum, because an extremal mean slope requires a zero leg width of the opposite sign. For a nonnegative target mean use slopes $M,-1/M$, and for a negative target mean use $1/M,-M$. Allocate the positive widths by linear interpolation. Splitting one leg around the other produces a two-join route with the same displacement. A one-join route and a two-join route on the two lifts then read one signed period $P$ by a single comparison. If the endpoints are freely chosen, the shortest span has infimum $\pi/M$ at $\theta=\pi$.
 
+### Can one winding comparison determine the endpoint potential on the whole cylindrical belt? {#ou-forward-clock-noisy-global-winding}
+
+`MODEL / ARGUED`. On the regular meridian cylinder take a closed belt $W=[a,b]\times(\mathbb R/2\pi\mathbb Z)$ with a collar at both ends for local route comparisons. Bound forward angular slopes by $M\ge1$ and suppose $b-a>\pi/M$. If the clock curvature has $\alpha$-Hölder seminorm at most $L>0$ and each comparison has absolute error at most $\epsilon$, the optimal uniform recovery error on the whole belt modulo endpoint potentials, with $T$ comparisons, still has order
+$$
+\Theta\!\left(LT^{-(1+\alpha)/2}
+       +L^{1/(2+\alpha)}\epsilon^{(1+\alpha)/(2+\alpha)}\right).
+$$
+Here $L$ is fixed, $T$ is large and $\epsilon$ is small. The upper bound uses one comparison whose paths differ by one winding. In every other comparison the endpoints agree even in the lifted angular coordinate. The lower bound allows adaptive randomized comparisons and worst-case expected loss.
+
+Choose endpoints at opposite radial ends of the belt and separated by $\pi$ in angle. Two angular lifts have mean slopes $\pi/(b-a)$ and $-\pi/(b-a)$, both strictly inside $(-M,M)$. Use slopes $M,-1/M$ for the positive lift and $1/M,-M$ for the negative lift, choosing the two positive widths to attain the respective means. Split the first leg of the negative lift around its other leg to give two right joins. The routes stay in the belt, differ by one winding, and have bounded lengths.
+
+Cover the belt with finitely many angular charts and take a fixed smooth subordinate partition of unity $\chi_j$. Divide the remaining $T-1$ comparisons among the [local rectangle grids](#ou-forward-clock-holder-curvature-and-rate). For two clocks compatible with all reports, let $\sigma$ be their difference and let $R$ denote the displayed error order. In each chart the local responses of $\sigma$ differ from zero by at most $2\epsilon$. The local recovery bound gives a form $\beta_j$ with exterior derivative $d\sigma$ and norm $O(R)$ on a neighborhood of the support of $\chi_j$ in the belt. Set $\beta=\sum_j\chi_j\beta_j$. Its exterior derivative is $d\sigma+E\,dx\wedge d\varphi$, with $E$ contributed by $\sum_j d\chi_j\wedge\beta_j$, so $\|E\|_\infty=O(R)$. Subtract
+$$
+\left(\int_a^x E(u,\varphi)\,du\right)d\varphi
+$$
+to obtain a small global form $\beta_0$ with $d\beta_0=d\sigma$. The closed form $\sigma-\beta_0$ has a constant angular period $P$. The winding comparison gives $|P|\le2\epsilon+O(R)$ since the two fixed route lengths bound the contribution from $\beta_0$. After subtracting $(P/2\pi)d\varphi$, a potential on the lifted strip is periodic and descends to the full belt. Since $\epsilon=O(R)$, selecting any compatible clock attains the upper rate.
+
+The local bump family fits inside one chart in the belt. Each global comparison still makes one linear measurement of the coefficients, so the query budget lower bound applies. Even for a winding route, forward motion limits the accumulated $x$ displacement within a bump to its projection width. The common midpoint construction therefore gives the same noise lower bound.
+
+If every comparison has zero winding difference, the clocks $A\,dx$ and $A\,dx+p\,d\varphi$ give identical data. Taking $A>M|p|+1$ keeps the forward rates positive. The circulation gap around an angular circle is $2\pi p$, so the worst recovery error modulo endpoint potentials grows without bound as $|p|$ grows. A span cap of $\pi/M$ on each forward route forces this zero-winding case.
+
 ### Which angular curvature do the meridian great circles miss? {#ou-forward-clock-hemisphere-kernel}
 
 On the three-dimensional regular boundary of the four-dimensional body of revolution, the angular fibre is the unit sphere $S^2$. Each fixed great circle gives a section of the preceding kind. [Induced metric on the actual boundary](appendix-a-arc-body-transport.md#ou-body-radial-clock-curvature)
@@ -329,6 +350,25 @@ When the balancing scale $r\asymp(\delta/[L\sqrt{M-1}])^{1/3}$ is small enough f
 Multiply $a_r-|z|^2$ by a smooth cutoff equal to one on the triangle, supported within angular distance $2r$ of $P$, with gradient bounded by a constant times $1/r$. Scale the product by a sufficiently small constant times $L/r$, then use a fixed distant smooth bump to make its full sphere mean zero. The local term has size $O(Lr)$ and support area $O(r^2)$, so the distant correction has size $O(Lr^3)$. The resulting smooth density $k$ can have Lipschitz constant at most $L$ and magnitude comparable to $Lr$ at $P$, while its triangle integral vanishes. Its sphere mean is zero, so the two-form $k\,d\mathrm{area}$ is the exterior derivative of an angular one-form. Both signs give the same exact reading, yielding worst-case pointwise error at least a constant times $Lr$ for any estimator.
 
 Next choose a fixed smooth density equal to one at $P$ and on the triangle, with a distant compensation that makes its mean zero. Scale it by a sufficiently small constant times $\min(L,\delta/A_r)$. Both signs can return a zero reading within the allowed error, giving a noise lower bound of that order. With $A_r\asymp r^2\sqrt{M-1}$, when the balancing radius is available, the best single-reading worst-case error over this triangle family is of order $L^{2/3}(\delta/\sqrt{M-1})^{1/3}$. [Single-reading lower bound on a fixed triangle](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350699073)
+
+### How can route comparisons recover all clock curvature on the three-dimensional band? {#ou-forward-clock-full-band-curvature}
+
+`MODEL / ARGUED`. On the regular band $I\times S^2$, fix an angular speed cap $M>1$ and allow the clock form $\omega$ to vary with both radial and angular position. Take a compact sub-band $W$ with a collar. Measure $K=d\omega$ in the product metric $dx^2+g_{S^2}$. Assume its $\alpha$-Hölder seminorm is at most $L>0$ for $0<\alpha\le1$, comparing nearby forms by parallel transport along the shortest product geodesic. With absolute error at most $\epsilon$ per comparison, the optimal uniform error for all three curvature components is
+$$
+\Theta\!\left(LT^{-\alpha/3}
+ +L^{2/(2+\alpha)}\epsilon^{\alpha/(2+\alpha)}\right)
+$$
+for large $T$ and small $\epsilon$. Constants may depend on the fixed $M,L$ and the geometry of the sub-band. The lower bound allows adaptive randomized comparisons and worst-case expected loss.
+
+At a target $z_0=(x_0,n_0)$ use product normal coordinates. Each loop below is the difference of two routes with the same endpoints. It stays within distance $Cr$ of $z_0$ and has length at most $Cr$. Contract it radially to $z_0$ in these coordinates to obtain a cone of area $O(r^2)$. Stokes' theorem expresses the comparison as the integral of $K$ over this cone. Replacing $K$ by the form $K_*$ obtained by radial parallel transport from $z_0$ incurs error at most $CLr^{2+\alpha}$ in the integral.
+
+Take two meridian sections through orthogonal tangent directions at $n_0$. In each, the rectangle comparison with slopes $+1,-1$ measures one mixed radial and angular component. The signed great-circle unit tangent is parallel along the circle, so the flux of $K_*$ is exactly that component times the known signed area of order $r^2$.
+
+For the purely angular component, use the isosceles spherical triangle above, beginning at $n_0$ and returning to the same angular point after two right joins. Compare with a unit-speed out-and-back great-circle route over the same radial span. Rotate both routes by half a turn about $n_0$ and compare again. The rotation fixes the radial direction and reverses both sphere tangents at $n_0$. It reverses the mixed terms of $K_*$ by equivariance of parallel transport and preserves the angular area form. Averaging the two signed reports cancels the mixed contribution. The angular projection of the reference retraces, leaving the spherical triangle area times the angular component. For fixed $M>1$ that area is comparable to $r^2$. The four comparisons estimate the three components with error $O(Lr^\alpha+\epsilon/r^2)$ each.
+
+Cover $W$ with $O(h^{-3})$ fixed centers, using $r$ comparable to $h$. Parallel transport from a nearest center adds error $O(Lh^\alpha)$. Choose $h$ comparable to $\max(T^{-1/3},(\epsilon/L)^{1/(2+\alpha)})$ with a fixed factor to meet the budget.
+
+For the budget lower bound, place $2(T+1)$ disjoint balls of radius $r$ comparable to $T^{-1/3}$ in one fixed chart. On each ball use a smooth form perturbation of amplitude $cLr^{1+\alpha}$ whose center curvature has magnitude of order $Lr^\alpha$. A small fixed $c$ keeps the Hölder seminorm within the prior when these perturbations are combined with coefficients in $[-1,1]$. Each route comparison supplies one linear measurement of the coefficients, which can be decoded from the estimated center curvatures. The [coefficient lower bound](#ou-forward-clock-randomized-finite-endpoint) applies. One ball changes any forward route reading by at most $CLr^{2+\alpha}$ because its support bounds the accumulated $x$ displacement and the angular speed is capped. Taking $r$ a small fixed multiple of $(\epsilon/L)^{1/(2+\alpha)}$ yields common midpoint reports and the noise lower bound. Multiplying an angular coordinate covector by a bump with a nonzero transverse derivative gives the same lower bounds for the angular component alone.
 
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 

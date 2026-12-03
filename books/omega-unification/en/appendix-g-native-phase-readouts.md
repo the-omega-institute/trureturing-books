@@ -280,6 +280,63 @@ $$
 
 This problem may be infeasible or have a minimum above the lower bound on the circle. If the full group $S$, arbitrary finite support and freely chosen correlated weights are allowed, then for $0<\Delta<\pi$ the native infimum equals the minimum on the circle. First mix the finitely supported optimal law on the circle with arbitrarily little mass at zero phase to make the first $m$ moments strictly positive. Then use the density of $\phi+S$ to approximate each forward representative within its own near or far region (approach boundary points from the far side), preserving the weights and strict moment signs, and symmetrize by exchange. Let the added mass tend to zero. In the three-mode example the full group cannot attain $1/7$. The unique optimal law requires zero phase, so $\phi\in S$, and it also requires $\pm\pi/3$. The finite-order elements of $S$ consist only of the quarter turns, however, so $\pi/3\notin S$. For $\Delta=\pi$ the far region contains only $\pi$, which is available exactly when $\phi\in S$. In that case zero phase is available too, and equal mass at zero and the half turn attains $p_{\min}=1/2$. Otherwise every available phase is near and $p=1$. For a prescribed preparation law, its own mass and moments must still be checked.
 
+The three-mode example at $\Delta=\pi/3$ gives $1/7$. Testing one more mode yields a stronger bound. More generally, take an integer $n\ge3$ and $\Delta=2\pi/n$, and place one vertex of a regular $n$-gon at zero. Its two neighbours mark the boundary of the open near arc.
+
+`ARGUED` Nonnegativity of the first $n-2$ modes forces $p\ge1/n$ for symmetric probability laws on the circle. The unique equality law is uniform on $G_n=\{j\Delta:0\le j<n\}$. Even with freely chosen positive frequencies, fewer than $n-2$ tests cannot guarantee this bound. Following the polynomial lower bound above, retain $q=\cos\Delta$ and construct
+
+$$
+\begin{aligned}
+b_k&=\frac{n-k+\sin(k\Delta)/\sin\Delta}{n^2},
+     \qquad 0\le k\le n-2,\\
+F_n(t)&=\left|\sum_{j=0}^{n-1}e^{ijt}\right|^2,\\
+P_n(t)&=b_0+2\sum_{k=1}^{n-2}b_k\cos(kt)\\
+      &=\frac{1-q}{n^2}\frac{F_n(t)}{\cos t-q}.
+\end{aligned}
+$$
+
+The last expression extends by continuity at $t=\pm\Delta$. Extend $b_k$ evenly and set $b_k=0$ for $|k|\ge n-1$. The sine recurrence gives
+
+$$
+\frac{b_{k-1}+b_{k+1}}2-qb_k
+ =\frac{1-q}{n^2}(n-k),\qquad 0\le k\le n-1.
+$$
+
+These are the Fourier coefficients of the product $(\cos t-q)P_n(t)$, verifying the factorization. For $h=n-k\ge2$, the numerator is $h-\sin(h\Delta)/\sin\Delta>0$ because the sine ratio sums $h$ unit complex numbers with common ratio $e^{2i\Delta}\ne1$. The sum has modulus strictly less than $h$. Since $P_n(0)=1$ and all coefficients are strictly positive, $P_n<1$ away from zero. In the far region $P_n\le0$, with zeros exactly at $G_n\setminus\{0\}$. At the boundary the double zero of $F_n$ leaves a zero after division by the simple zero of the denominator. Hence
+
+$$
+\begin{aligned}
+\mathbf{1}_{\{d(t)<\Delta\}}&\ge P_n(t),\\
+p&\ge\frac1n+2\sum_{k=1}^{n-2}b_k a_k.
+\end{aligned}
+$$
+
+If $p=1/n$ and the first $n-2$ moments are nonnegative, equality under integration concentrates the law on $G_n$ and forces $a_1=\cdots=a_{n-2}=0$. On this grid $a_{n-1}=a_1$. Symmetry makes the complex Fourier moments real, so discrete Fourier inversion gives mass $1/n$ at each vertex. This law has moments $a_k=\mathbf{1}_{n\mid k}$, giving the same minimum and unique equality law for longer prefixes and for all modes. In particular, $p_{\min}(4,\pi/3)=1/6$.
+
+To prove minimality of the number of tests, suppose a nonempty finite set $I$ of positive frequencies forces $p\ge1/n$. The compact convex hull minimax argument above applies equally to $I$. The uniform polygon attains $1/n$, so an optimal polynomial lower bound has the form $P(t)=1/n+\sum_{k\in I}\beta_k\cos(kt)$ with $\beta_k\ge0$. The empty set plainly permits a symmetrized far point mass with $p=0$. For a nonempty set, equality under integration against the uniform polygon gives $P(j\Delta)=\mathbf{1}_{j=0}$ and zero coefficients at all multiples of $n$. Group the frequencies with positive coefficients by $k\equiv\pm j\pmod n$ for $1\le j<n/2$. Discrete Fourier inversion gives total coefficient $2/n$ in each group. For even $n$, the self-opposite class $n/2$ has total coefficient $1/n$.
+
+Derivatives at these grid points vanish except possibly at $\pm\Delta$, since strictly far vertices are local maxima of the polynomial and $P$ is even. Put $L=-2P'(\Delta)\ge0$, using $P\le0$ on the far side of the boundary. In group $j$, use signed integers $\ell_k=k$ or $\ell_k=-k$ with $\ell_k\equiv j\pmod n$. The discrete sine transform of the derivative samples gives
+
+$$
+\sum_{k\equiv\pm j\bmod n}\beta_k\ell_k
+ =\frac{2L}{n}\sin(j\Delta).
+$$
+
+Indeed, the group's derivative samples are $-(\sum_k\beta_k\ell_k)\sin(jv\Delta)$, where $v$ indexes grid points, and the two boundary samples are opposite. If the group has only one frequency, write its signed integer as $\ell^{(j)}$. It must satisfy $\ell^{(j)}=L\sin(j\Delta)>0$. No such group exists when $L=0$.
+
+If two distinct groups $j,j'$ each have only one frequency, then $\sin(j\Delta)/\sin(j'\Delta)=\ell^{(j)}/\ell^{(j')}=A/B$ for coprime positive integers $A,B$. Put $\zeta=e^{i\Delta}$ and $X_j=\zeta^j-\zeta^{-j}$. By Bézout's identity the common value $X_j/A=X_{j'}/B$ is a nonzero algebraic integer. If either $A$ or $B$ exceeds $2$, every conjugate has modulus less than $1$, contradicting the nonzero integer norm. If $A=B=1$, the signed integers coincide, contradicting the distinct classes. After exchanging the groups if necessary, the remaining case is $A=2,B=1$. Every conjugate of $X_j/2$ has modulus at most $1$, so the integral norm forces modulus $1$ at this embedding as well. Thus $j\Delta=\pi/2$ and $j'\Delta\in\{\pi/6,5\pi/6\}$. These angles contradict $j\equiv2j'\pmod n$, which would follow from $\ell^{(j)}=2\ell^{(j')}$.
+
+Consequently at most one paired residue class can use only one frequency, and each other paired class needs at least two. Odd $n$ requires at least $2((n-1)/2)-1=n-2$ frequencies. Even $n$, counting the self-opposite class, requires at least $2(n/2-1)-1+1=n-2$. Every smaller frequency set therefore allows a symmetric law with $p<1/n$.
+
+Since $P_n(0)=1$, we have $2\sum_{k=1}^{n-2}b_k=1-1/n$. Under a common normalized moment tolerance $a_k\ge-\epsilon$ ($\epsilon\ge0$), the exact circle minimum for the first $n-2$ modes is
+
+$$
+p_{\min,\epsilon}=\max\left\{0,\frac{1-(n-1)\epsilon}{n}\right\}.
+$$
+
+The bound is attained by placing this mass at zero and dividing the remainder equally among the other $n-1$ vertices. This law has $a_k=1$ at multiples of $n$ and $a_k=(np_{\min,\epsilon}-1)/(n-1)$ otherwise, so the same minimum holds for all modes. Ring coefficient errors are still converted mode by mode using the multiplier $J_k(u)$ above.
+
+In this section's model with fixed gain $K=se^{i\phi}$, $D>s>0$ and equal exchange in the common frame, the infimum for the first $n-2$ tests at zero tolerance is still $1/n$ on the full abstract group $S$ with one freely chosen correlated preparation law, by the finite-mode density approximation above. Exact attainment requires the uniform law on $G_n$, in particular availability of phase zero, so $\phi\in S$. Then $G_n\subset S$ holds precisely when $n\mid4$, giving exact attainment for $n\ge3$ only when $n=4$ and $\phi\in S$. Finite budgets and actual preparations on the original 64 addresses must use their own available phases and weights.
+
 For reflection positivity in Q4, the strict gap gives a cutoff for the first negative mode, and insufficient near-match mass also forces a strictly negative mode among the tested modes. By G.8, either yields a negative volume test in an endpoint ball. Passing finitely many modes leaves the remaining modes to be determined.
 Applying these bounds at actual zero ordinates requires checking the gain, the prescribed phase law, the near-match mass or gap, and the test error bounds. For background mixtures the modes must be integrated with the actual weights. The frozen classical RH theorem supplies real part $1/2$.
 Implementing the abstract phases and weights on the 64 addresses still requires gate words for preparation and readout and a sampling rule. [Reflection positivity in Q4](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
