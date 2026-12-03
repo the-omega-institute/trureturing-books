@@ -424,7 +424,11 @@ $$
 p_{12}+p_{13}+p_{23}-p_{14}-p_{24}-p_{34}\le1.
 $$
 
-If the first three labels have one, two, or three distinct values, they have zero, two, or three unequal pairs. The fourth label must differ from at least zero, one, or two of them respectively. Subtract and average. Now prescribe probability one for the three pairs among the first three channels, and $1/2$ for each pair with the fourth. Every triple is realizable with the full Poisson marginals. Use three distinct draws from the partition construction for the first triple. In each other triple let the fourth coincide, with equal probability, with either of its two distinct partners. The six requirements together give $3/2$ on the left. With simultaneously valid population intervals, sum the three lower endpoints for the first three pairs and subtract the three upper endpoints for the other pairs to test the same inequality.
+If the first three labels have one, two, or three distinct values, they have zero, two, or three unequal pairs. The fourth label must differ from at least zero, one, or two of them respectively. Subtract and average. Now prescribe probability one for the three pairs among the first three channels, and $1/2$ for each pair with the fourth. Every triple is realizable with the full Poisson marginals. Use three distinct draws from the partition construction for the first triple. In each other triple let the fourth coincide, with equal probability, with either of its two distinct partners. The six requirements together give $3/2$ on the left. With simultaneously valid population intervals, test the inequality using lower bounds for the positive terms and upper bounds for the probabilities subtracted. A signed sum can also test whether overlapping zero-rank records admit one calibration.
+
+`CERT` Use [@thm-ou-ch03-imported-rh] to locate the zeros on the critical line and index their positive ordinates $\gamma_i$ in increasing order with multiplicity. Use blocks of two with means $A_j(i)=(\gamma_{i+2j}+\gamma_{i+2j+1})/2$ and define $\Delta A_j=A_j-A_{j+1}$. Average the three sixth differences starting at $i$ with those starting at $i+1$. Assign the first two averaged differences to one route report and the last two to the other. Their difference is $X_i=(C_i,C_{i+2})$, where $C_i=(\Delta^7 A_0(i)+\Delta^7 A_0(i+1))/2$. Give each distinct ordinate one additive error in $[-1/4,1/4]$, retain every occurrence and sort again. In the window $(68,115]$, exactly starts $17$ and $18$ keep all $19$ ordinates of their records inside the window for every allowed error assignment. Before perturbation the vectors differ by less than $3$ in each coordinate.
+
+With a maximum-norm tolerance of $5$, each record can pass with its own error assignment. To test a common assignment, subtract the second reading at rank $17$ from the first at rank $18$. The absolute coefficients on shared errors sum to $128$, so the errors can reduce this difference by at most $32$. Even after that reduction, half the difference exceeds $6.59$, so at least one record has maximum norm above $6.59$. One noisy stream can therefore make exactly one of the two starts pass. [Zero enclosures and signed-difference calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7380974982)
 
 ### How often must two signed heights agree? {#ou-signed-channel-collision-bound}
 
@@ -640,3 +644,43 @@ On axis $j$, consider the complete groups in $[T/\sqrt{p_j},T]$. The unrounded v
 For the upper bound, majorize an interval of angular frequencies of radius $V\ge L$ by a Gaussian of the same width. Expansion of its integral against $S_T$ gives an upper bound of order $(V/N)\sum_{i,j}\exp(-V^2(t_i-t_j)^2/4)$, uniformly in the center of the interval. Around each ordinate, each gap bin of width $1/L$ contains a bounded number of neighbors. Summing the Gaussian over these bins bounds the double sum by $O(N)$. The disjoint prime-axis windows in $c_w$ occupy a broad interval of length $O(n)$, and their sinh kernels have supremum $O(w)$. Dividing their combined integral by the number of modes gives $c_w=O(w)$.
 
 The periodic pair tube also has repeated offsets. Group the grid blocks in $[T/\sqrt{p_j},T]$ into ranges of length comparable to $h$. In each range a positive proportion of ordered group pairs have the same $m$. Matching their within-group indices gives differences exactly in $P_j\mathbb Z$. With weight $\exp(-|d|/h)$ and normalization by $N$, these pairs already contribute $\gg h$ whenever $h\to\infty$ and $h=o(T)$, even at zero tube width. An estimate for actual ζ zeros in the signed high-frequency comb requires arithmetic input beyond the short-gap pair cap.
+
+### The high three-point criterion as a finite prime-window moment {#ou-three-clock-sharp-prime-window-moment}
+
+Use the same inclusive cutoff $(0,T]$ and fix a prime axis with $a=\log p$. Retain the indices $R=\{1\le k\le n:ka>2L-A\log L\}$ of the three-point test. Under the imported critical-line theorem, the test at width $w=T^{-1/2}$ is equivalent to a finite weighted second moment of the prime counting discrepancy.
+
+In the formulas below use angular frequency and put $J_T(s)=\int_0^T e^{ist}\,dt$. Let $F$ be the even cubic spline given for $r\ge0$ by $1-6r^2+6r^3$ on $[0,1/2]$, $2(1-r)^3$ on $[1/2,1]$, and zero for $r\ge1$. For $u>b>0$, define
+$$
+P_{T,b}(u)=
+\int_{e^{u-b}}^{e^{u+b}}
+\frac{F((\log x-u)/b)J_T(u-\log x)}{\sqrt{x}}\,d(\psi(x)-x),
+\qquad
+\psi(x)=\sum_{m\le x}\Lambda(m).
+$$
+The endpoint coefficients vanish. The atomic part is a finite sum over prime powers, and the continuous part is the same kernel integrated against $dx$.
+
+For $T^{-1/2}\le b\le1$ and $u\ge L$, the sharp zero sum obeys
+$$
+A_T(u)=-\frac{P_{T,b}(u)}{2\pi}+O(L/b).
+$$
+To see this, convolve $1_{(0,T]}$ with $\phi_b(t)=b\phi(bt)$, where $\phi(t)=3\operatorname{sinc}^4(t/4)/(8\pi)$. The angular transform of $\phi$ is $F$. Multiply the convolution by $e^{iut}$ to make the test function $h$. Its transform is $F((r-u)/b)J_T(u-r)$, a compactly supported $C^2$ function. The Weil formula therefore applies. The support is positive, so only the positive prime frequencies contribute. The pole at $-i/2$ gives exactly the $dx$ integral after $x=e^r$. The pole at $i/2$ is $O(e^{-(u-b)/2}L)$ by $|J_T(s)|\le\min(T,2/|s|)$.
+
+The archimedean integral is $O(L/u)$. Its slowly varying factor $\Re\psi_0(1/4+it/2)-\log\pi$, with $\psi_0$ the digamma function, is $O(\log(2+|t|))$ and its derivative is $O((1+|t|)^{-1})$. Multiplying it by the smoothed indicator gives total variation $O(L)$ by the decay of $\phi_b$ and the derivative formula $\phi_b(t)-\phi_b(t-T)$. Integration by parts gives the estimate. At each real ordinate the smoothing error is bounded by the sum of the two tails $O((1+b|t|)^{-3}+(1+b|t-T|)^{-3})$. The unit-interval zero count sums these tails to $O(L/b)$, including the full discrepancy at an ordinate equal to $T$. [Weil explicit formula](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) · [Sinc kernel and sharp counting](appendix-c.md)
+
+Define
+$$
+V_{w,b}=\frac{1}{4\pi^2 |R|N}
+\sum_{k\in R}\int_{-w}^w K_w(x)|P_{T,b}(ka+x)|^2\,dx,
+$$
+using the exact positive three-point kernel $K_w$. The weighted triangle inequality and $\int K_w=4\sinh^2w$ give
+$$
+\bigl|\sqrt{c_w}-\sqrt{V_{w,b}}\bigr|
+\ll \frac{wL}{b\sqrt N}.
+$$
+Its squared error divided by $wL/D$ is $O(wD/(b^2T))$. At $b=w=T^{-1/2}$ this tends to zero. Changing variables $x=z/\sqrt T$ in the positive kernel shows that $c_w=o(wL/D)$ at that width is equivalent to
+$$
+\sum_{k\in R}\int_{-1}^1(1-|z|)
+ |P_{T,T^{-1/2}}(ka+z/\sqrt T)|^2\,dz
+   =o(|R|N\sqrt T\,L/D).
+$$
+This inequality for the finite prime-power discrepancy remains open. Establishing it on one of the three axes suffices for the shrinking simultaneous-hit conclusion.

@@ -33915,6 +33915,14 @@
       "line": 572,
       "signature": "theorem actual_cutoff_landau_envelope (rh : RiemannHypothesis) : ∃ C : ℝ, 0 < C ∧ ∀ V t : ℝ, 1 < V → 0 < |t| → ‖∑ j ∈ positiveCutoff rh V, (zeroMult j.val : ℂ) * phase (ordinate j) t‖ ≤ let expFrequency"
     },
+    "D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig": {
+      "module": "D5/S3/Weil/ZetaExplicit/Main",
+      "name": "Zeta23.WeilEF.EF_lit_zetaZeroConfig",
+      "kind": "theorem",
+      "statement_id": "sha256:359a0d38892efb483e21237f3e31b78cd16a2e2b2e6ce79fda83d84b0b0057ad",
+      "line": 279,
+      "signature": "theorem EF_lit_zetaZeroConfig : Zeta23.EF.EF_lit zetaZeroConfig"
+    },
     "D5/S3/Weil/ZetaGamma/GammaSeries.hasSum_digamma_series": {
       "module": "D5/S3/Weil/ZetaGamma/GammaSeries",
       "name": "Zeta23.DigammaSeries.hasSum_digamma_series",
