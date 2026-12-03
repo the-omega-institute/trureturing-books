@@ -181,6 +181,26 @@ Every fixed-budget phase readout of these triplets changes its click probability
 
 `CERT` For $m$ independent trials and equal prior probabilities for the two cutoffs, the optimal error with access to the signed triplets is $(1-\delta)^m/2$. Indeed the product longer law is dominated on all-old records, and seeing any new ordinate identifies the longer prefix. Postprocessing into phase readings preserves this lower bound on error. Compare $n=10141$ and $n+1=10142$. Enclosing each tabulated height to $3\cdot10^{-9}$ and normalizing the pair weights $2/(1+\gamma^2)$ gives $4.36120743\cdot10^{-7}<\tau<4.36120744\cdot10^{-7}$. Three independent labels maximize $\delta$. In that case the minimum number of complete triplets for a mean error of at most $5\%$ is $\lceil\log(0.1)/(3\log(1-\tau))\rceil=1{,}759{,}899$. Every three-label phase experiment in this sampling model needs at least this many independent trials for these two cutoffs. [Tabulated heights and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+<a id="ou-adjacent-cutoff-laplace-exposures"></a>
+
+**Timing tolerance at four exposure widths (MODEL / ARGUED).** Use [@thm-ou-ch03-imported-rh] to take the positive ordinates on the critical line and compare $0<\gamma<H$ with $0<\gamma\le H$. In either cutoff, assign weight $\gamma^{-2}$ to each zero copy and normalize to probabilities $p_\gamma$, which can be summed over copies at the same height. Average the squared phase sum $|\sum_\gamma p_\gamma e^{i\sigma\gamma t U}|^2$ over a Laplace variable $U$ with density $e^{-|u|}/2$, multiply by gain $A$ and add background $B$. This gives
+
+$$
+R(t)=B+A\sum_{\gamma,\gamma'}\frac{p_\gamma p_{\gamma'}}{1+\sigma^2t^2(\gamma-\gamma')^2}.
+$$
+
+The strict cutoff fixes $A,\sigma,B$ in the interiors of fixed compact intervals, with positive intervals for gain and frequency scale. The inclusive cutoff uses one refitted triple from the same intervals at every width. The time unit is calibrated separately. At each nominal width $t$, each side can independently use any actual width in $[\max(0,t-\delta_H),t+\delta_H]$. The distance here is the largest absolute difference between population readings under the allowed timing shifts. The preceding total variation and trial count concern records of signed triples. [Inverse-square scale in §12.1](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+Let $H$ increase through positive ordinates with analytic multiplicity $m$ at the endpoint, and let $S_-=\sum_{0<\gamma<H}\gamma^{-2}$ count copies. Fix $X>0$ and put $\ell=\log(H/(2\pi))$, $T=X\ell/H$ and $D_H=\pi\sigma XAm/(S_-H^2\ell)$. Suppose $\delta_H H^2\ell^2/(\pi Xm)\to\alpha<\infty$. Minimize the sup-norm reading gap on $[0,T]$ over the allowed refit and timing shifts. Dividing this minimum by $D_H$ gives the limit
+
+$$
+\max\bigl(0,1/(2e)-\alpha\bigr).
+$$
+
+The four widths $0,T/\sqrt{\ell},T/e,T$ attain the same limit. Partial summation expresses the strict-cutoff loss $R(0)-R(t)$ in terms of the leading zero-counting density. With $y=\sigma Ht$, the leading endpoint contribution is proportional to $K(y)=y^2/(1+y^2)$. After absorbing the leading calibration terms, the normalized signal tends to $-x\log x$ with $x=t/T$, and the three refit directions are asymptotically spanned by $1,x,K(y)$. The early nonzero width has $x\to0$ and $y\to\infty$. With $b=1/e$, the contrast $(0,-(1-b),1,-b)$ cancels the three directions and retains $-b\log b=1/e$. Timing can cancel $2\alpha$ of the contrast across the two sides at the last three widths. Dividing by the sum $2$ of the absolute coefficients gives the lower bound. The matching continuous-scan upper bound centers the range of $-x\log x$ by $1/(2e)$ and tapers this correction by $K(y)$. The leading timing allowance also tapers near zero, with factor $Q(y)=(4/\pi)\int_0^y(1+s^2)^{-2}\,ds\ge K(y)$.
+
+For $\alpha>1/(2e)$, the admissible curves can coincide at all sufficiently large heights. At equality the leading gap vanishes. With an additional arbitrary reading error of at most $\varepsilon$ per side at each width, the two report sets intersect as soon as $2\varepsilon$ reaches the minimum gap of the design. For a numerical comparison (NUM), take $\alpha=0.1$. An early width with $\sigma Ht_E=2$ and third width $T/4$ gives a limiting normalized gap of about $0.055420$. Moving the early width to $T/\sqrt\ell$ gives $0.073287$, and shifting the third width to $T/e$ then gives $0.083940$. [Counting remainders, timing intervals and four-width calculations](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263353094) · [Zero-counting bound](https://doi.org/10.1090/mcom/3652)
+
 <a id="mirror-native-optimal-two-query-word-length"></a>
 
 **Can a joint choice of the two inputs extract all the information about the hidden word length?** `MODEL` Reuse the [same sampled word twice](#mirror-native-one-two-fixed-word-two-probes) and assign equal priors to the two lengths. The four complexified quaternion modes can be represented by complex two-by-two matrices acted on by $X\mapsto LXR^\dagger$. Vectorization gives a spin-$1/2$ unitary factor on the left and a conjugate spin factor on the right. Write $C$ for the four coordinate quaternion rays and $T$ for the eight half-integral rays.

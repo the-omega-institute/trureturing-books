@@ -518,6 +518,10 @@ The [prototile of §30.12](ch30-s12-quantum-spacetime-prototile-and-attention-op
 - At $5461=43\cdot127$ the divisor ratio gains $B_0=5544/5461>1$, while $H_0<2\cdot6/12=1$ since $e^\gamma<2$. At the next frame, $B_1=B_0/64<2/64$ and $H_1>6/25$. The minimum occurs exactly one zero digit beyond the starting address.
 - At $6826=2\cdot3413$, where $3413$ is prime, $B_0=107541/218432<1/2$. Since $e^\gamma>8/5$ and $\log_2 6826<13$, we have $H_0>(8/5)\cdot6/19>1/2$. The starting address already attains the minimum.
 
+Can a receiver check every compatible zero-gate ray if each frame supplies only an unordered slot? Suppose the two slots, in zero-based coordinates, are $\{2,3\}$ and $\{3,5\}$. The first digit can be $19$ or $26$, and the second $29$ or $43$. Starting from the sentinel $1$ gives four possible addresses, $5341,5355,5789,5803$. All are odd, so appending $k$ zero digits multiplies each divisor ratio by $2-64^{-k}$. The ratio at $5355$ is $1248/595>2$. The other ratios, $6270/5341,6624/5789,6640/5803$, are all below $6/5$. At the same depth $k$, only the ray from $5341$ has a smaller Robin threshold than the ray from $5355$, and the difference is less than $2\ln(5355/5341)/\ln5341<1/100$. Each of the other three margins therefore exceeds the margin on the ray from $5355$ by more than $79/100$ at every depth.
+
+On the ray from $5355$, the first divisor-ratio increment satisfies $B_0=(63/64)D(5355)>1>H_0$. At the next step $B_1<3/64<6/25<H_1$. The minimum over all four rays thus occurs at $64\cdot5355=342720$. Since $e^\gamma>89/50$ and $\ln\ln342720>5/2$, the margin there is $R(342720)>(89/50)(5/2)-4953/1190=137/476>0$. This certifies a positive margin at every subsequent zero-gate address with both frame orientations unknown.
+
 Given any $N>5040$, divide by $64$ as long as $64\mid N$ and $N/64>5040$. This gives a unique starting integer $b$. The starts are exactly those $b>5040$ for which $64\nmid b$ or $b\le64\cdot5040$. Robin's inequality on the full domain is therefore equivalent to strict positivity of one minimum for each start. There are still infinitely many starts.
 :::
 
