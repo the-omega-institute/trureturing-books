@@ -231,3 +231,14 @@ $$
 They satisfy uniform positivity and smoothness bounds. Use the two-batch calibration only on face $(1,2)$ to estimate $z_{12}$ to $O(R_z)$. On every other face through axis one, the direct long and short comparisons estimate $\lambda_{1j},w'_{1j}$ to $O(R_w)$. On each remaining face take one short normalized defect report $U_{ij}$ in the middle direction. Preschedule the direct face comparisons together with the first calibration batch.
 
 Put $r_1=1$ and $r_j=(1-\lambda_{1j})/(1+\lambda_{1j})$. Then $q_j=r_j/(\sum_i r_i/n)$ and $z=z_{12}(1+\lambda_{12})(\sum_i r_i/n)$. The denominators are bounded away from zero and averaging introduces no factor of $n$ in the errors. The faces through axis one recover $w_{1j}$ from $w'_{1j}$. On each remaining face use $w_{ij}=q_tU_{ij}+dx_tU_{ij}^2/(2z)$, where $q_t=tq_i+(1-t)q_j$. Error in $z$ is scaled by $d$, leaving error $O(R_w)$. When the model contains the earlier equal-axis interior subclass, the lower bounds for $z$ and each $w_{ij}$ also apply.
+
+## How many short comparisons remain once the reference axis is calibrated? {#ou-forward-clock-lorentz-short-star}
+
+`MODEL / ARGUED` The calibrated face $(1,2)$ estimates $A_1$ to error $O(R_z)$. On any other face through axis one, denote the two-axis parameters by $z_*,\lambda,w_*$. Since $z_*=A_1/(1+\lambda)$, take only two short readings $U_t$ at $t_1=1/4,t_3=3/4$ and solve
+$$
+w_*=U_t+C_t+\lambda((2t-1)U_t+C_t),
+\qquad C_t=\frac{d\,t(1-t)U_t^2}{2A_1}.
+$$
+The second equation's coefficient of $\lambda$ minus the first is $(3U_1-U_3)/(2(1+\lambda))$. For $\lambda\ge0$, $U_3\le U_1$. For $\lambda<0$, $U_3/U_1\le(1-\lambda/2)/(1+\lambda/2)<3$, with a positive margin from the fixed axis-ratio bounds. The system therefore has a uniformly bounded inverse. Error in $A_1$ enters through $C_t$ with a factor $O(d)$, so both $\lambda$ and $w_*$ are recovered to $O(R_w)$.
+
+Put $m=n(n-1)/2$. Beyond the calibrated face, the $2(n-2)$ short comparisons on its reference-axis faces and the $m-(n-1)$ short comparisons on the other faces total $m+n-3$. All of these comparisons can be scheduled with the reference face's first batch. The reference-axis estimate enters during the final solve.
