@@ -84,78 +84,7 @@ def linear_reading(coefficients, residues):
     return sum((c*r for c, r in zip(coefficients, residues)), acb(0))
 
 
-def angular_reading(terms, x):
-    """Evaluate a complex cubic in the Chebyshev basis at cos(4 beta)."""
-    return terms[0] + x*terms[1] + (2*x*x-1)*terms[2] + x*(4*x*x-3)*terms[3]
-
-
-def cross(u, v):
-    return [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]
-
-
-def certify_frames(first, second, weights):
-    """Certify orientation recovery and check a rational physical rotation."""
-    d = [c*r for c,r in zip(weights,first)]
-    e = [c*r for c,r in zip(weights,second)]
-    _, a, b, c = d
-    require(a.imag > arb("0.03262") and b.imag > 0 and c.imag > 0,
-            "the imaginary-part lower bound is unresolved")
-    # (Z(x)-Z(1))/(x-1) = a + 2b(x+1) + c(2x+1)^2 on [-1,1].
-    leakage = abs(a + 4*b + 9*c)/2
-    require(arb("0.29175668") < leakage and leakage < arb("0.29175670"),
-            "the leakage coefficient is outside its enclosure")
-
-    # For distinct x and y the equations for s=x+y, u=x^2+xy+y^2 are linear.
-    det = area(b,c)
-    require(abs(det) > 0, "first-residue collision system is singular")
-    total = -area(a,c)/(2*det)
-    u = (3-area(b,a)/det)/4
-    span = (4*u-3*total**2).sqrt()
-    left, right = (total-span)/2, (total+span)/2
-    require(-1 < left and left < right and right < 1, "unresolved collision roots")
-    require((angular_reading(d,left)-angular_reading(d,right)).contains(0),
-            "first-residue collision is inconsistent")
-    separation = (angular_reading(e,right)-angular_reading(e,left)).real
-    require(arb("-0.19069") < separation and separation < arb("-0.19068"),
-            "second real channel does not separate the collision")
-
-    # The inverse first row is (column 2 cross column 3) divided by the determinant.
-    cols = [(d[k].real, d[k].imag, e[k].real) for k in range(1,4)]
-    normal = cross(cols[1], cols[2])
-    determinant = sum(i*j for i,j in zip(cols[0],normal))
-    require(abs(determinant) > 0, "three-channel calibration is singular")
-    inverse_row = [v/determinant for v in normal]
-    norm = sum(abs(v) for v in inverse_row)
-    require(norm < arb("18.955"), "orientation reconstruction error bound failed")
-
-    def recover_x(x):
-        z1, z2 = angular_reading(d,x)-d[0], angular_reading(e,x)-e[0]
-        return sum(v*w for v,w in zip(inverse_row,(z1.real,z1.imag,z2.real)))
-
-    # The frame (3+4i)/5 gives cos(4 beta)=-527/625 and sin(4 beta)=-336/625.
-    calibration = (acb(3,4)/5)**4
-    trial = (acb(5,12)/13)**4
-    x = recover_x(trial.real)
-    x_shifted = recover_x((trial*calibration).real)
-    sine = (x*calibration.real-x_shifted)/calibration.imag
-    require(calibration.real.contains(-arb(527)/625) and calibration.imag.contains(-arb(336)/625),
-            "the signed physical rotation is inconsistent")
-    require(x.overlaps(trial.real) and sine.overlaps(trial.imag),
-            "two-setting orientation inversion failed")
-    check = abs(angular_reading(d,calibration.real))
-    require(arb("0.18333295") < check and check < arb("0.18333296"),
-            "rational-frame angular leakage is outside its enclosure")
-    print("quadratic leakage coefficient", leakage.str(14))
-    print("first-residue collision in cos(4 beta)", left.str(14), right.str(14))
-    print("second real-channel separation", separation.str(14))
-    print("three-channel determinant", determinant.str(14))
-    print("orientation inverse row", *(v.str(14) for v in inverse_row))
-    print("rational (3,4,5) frame residue magnitude", check.str(14))
-    print("recovered cos and sin for the (5,12,13) frame", x.str(14), sine.str(14))
-    return [leakage, left, right, separation, determinant, *inverse_row, check, x, sine]
-
-
-def certify(bits, frames=False):
+def certify(bits):
     ctx.prec = bits
     cutoff = 28 + bits//4
     coefficients = [shells(k, cutoff) for k in range(4)]
@@ -188,20 +117,17 @@ def certify(bits, frames=False):
     print("barycentric weights", *(w.str(14) for w in weights))
     print("positive floor 1/100")
     print("second residue magnitude", surviving.str(14))
-    orientation = certify_frames(first, second, filt) if frames else []
-    return [*first, *second, endpoint, *weights, *filt, surviving, *orientation]
+    return [*first, *second, endpoint, *weights, *filt, surviving]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bits", type=int, default=160, help="first precision, 128 to 512 bits")
-    parser.add_argument("--frames", action="store_true",
-                        help="also certify rotation leakage and orientation recovery")
     args = parser.parse_args()
     if not 128 <= args.bits <= 512:
         parser.error("--bits must be between 128 and 512")
-    first = certify(args.bits, args.frames)
-    second = certify(args.bits+64, args.frames)
+    first = certify(args.bits)
+    second = certify(args.bits+64)
     require(all(a.overlaps(b) for a,b in zip(first,second)), "precision runs disagree")
 
 
