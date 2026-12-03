@@ -749,7 +749,7 @@ On the negative half of the circle $S-2wx\ge1/3$, so the remainder is uniform ov
 
 ## Sharp clock errors for five and six equal short legs {#ou-short-orthogonal-clock-minimax}
 
-Take $m=5$ or $6$ selected round legs of common angle $\alpha$ on the unit $S^3$, with exact right turns and successive acute lifts $q_0,\ldots,q_m$. Let $\delta_m(\alpha)$ be the least possible maximum absolute difference between the absolute endpoint overlap of a contiguous subpath and the product of its adjacent overlaps. Put $h=2\sin(\alpha/2)$. The sharp short-angle laws are
+`MODEL` Take $m=5$ or $6$ selected round legs of common angle $\alpha$ on the unit $S^3$, with exact right turns and successive acute lifts $q_0,\ldots,q_m$. Let $\delta_m(\alpha)$ be the least possible maximum absolute difference between the absolute endpoint overlap of a contiguous subpath and the product of its adjacent overlaps. Put $h=2\sin(\alpha/2)$. `ARGUED` The tangent reduction gives the short-angle law below, and the five-leg constant follows from a construction and a matching analytic lower bound. `CERT` The sharp six-leg value also uses a root bracket, a global box covering, and interval bounds for derivative signs.
 $$
 \delta_m(\alpha)=C_m h^2+O(h^4),\qquad
 C_5=\sqrt[3]3-1,\qquad 0.536994844<C_6<0.536994845.
@@ -762,15 +762,15 @@ At the same order, a scalar clock $-\kappa\log$ with $\kappa>0$ multiplies each 
 
 ### Reduction to unit tangent increments
 
-Project the unit chords onto the initial tangent space and adjust them to a chain of unit vectors with consecutive vectors perpendicular. Estimates in both directions reduce the leading coefficient to a minimax problem for sums of pairwise inner products on all contiguous intervals. [Derivation and calculation](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-tangent-reduction)
+`ARGUED` Project the unit chords onto the initial tangent space and adjust them to a chain of unit vectors with consecutive vectors perpendicular. Estimates in both directions reduce the leading coefficient to a minimax problem for sums of pairwise inner products on all contiguous intervals. [Derivation and calculation](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-tangent-reduction)
 
 ### The five-increment minimum
 
-For five increments, express the next vector in terms of its two predecessors and their cross product. Comparing the block sums of lengths three through five gives a lower bound attained by alternating the signs of the cross-product components. [Derivation and calculation](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-five-minimum)
+`ARGUED` For five increments, express the next vector in terms of its two predecessors and their cross product. Comparing the block sums of lengths three through five gives a lower bound attained by alternating the signs of the cross-product components. [Derivation and calculation](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-five-minimum)
 
 ### The six-increment minimum
 
-For six increments, two block sums attain their bounds at the extremal configuration. Integer interval exclusion and derivative bounds on the remaining box give the global lower bound. [Derivation and calculation](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-six-minimum)
+`ARGUED` Setting two block sums to their bounds gives the six-increment candidate. `CERT` Integer interval arithmetic brackets the root, covers the full domain with boxes, and bounds the derivative signs strictly on the remaining box. `ARGUED` These enclosures give the global lower bound through a comparison along a level set. [Derivation and calculation](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-six-minimum)
 
 ## How long can every contiguous absolute clock match? {#ou-projective-contiguous-five-leg-bound}
 

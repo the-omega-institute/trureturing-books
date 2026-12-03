@@ -749,7 +749,7 @@ $$
 
 ## 五、六条等长短腿的锐钟差 {#ou-short-orthogonal-clock-minimax}
 
-在单位球面 $S^3$ 上取 $m=5$ 或 $6$ 条角长同为 $\alpha$ 的选定圆弧，要求每个局部转角为直角，依次取急角提升 $q_0,\ldots,q_m$。对每个连续子路，用直接端点绝对重叠与相邻重叠的乘积之差量钟。令 $\delta_m(\alpha)$ 为所有路径中最小的最大绝对差，记 $h=2\sin(\alpha/2)$。锐短角律为
+`MODEL` 在单位球面 $S^3$ 上取 $m=5$ 或 $6$ 条角长同为 $\alpha$ 的选定圆弧，要求每个局部转角为直角，依次取急角提升 $q_0,\ldots,q_m$。对每个连续子路，用直接端点绝对重叠与相邻重叠的乘积之差量钟。令 $\delta_m(\alpha)$ 为所有路径中最小的最大绝对差，记 $h=2\sin(\alpha/2)$。`ARGUED` 切向归约给出下列短角律，五腿常数由解析构造和下界确定。`CERT` 六腿锐值的确定还用到根夹定、全域盒覆盖与导数符号包围。
 $$
 \delta_m(\alpha)=C_m h^2+O(h^4),\qquad
 C_5=\sqrt[3]3-1,\qquad 0.536994844<C_6<0.536994845.
@@ -762,15 +762,15 @@ $$
 
 ### 约到单位切向增量
 
-把单位弦投影到起点切空间，逐项修正到相邻正交的单位向量。正反向的误差估计把主阶系数化为所有连续区间内向量两两内积之和绝对值的极小极大问题。 [推导与计算](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-tangent-reduction)
+`ARGUED` 把单位弦投影到起点切空间，逐项修正到相邻正交的单位向量。正反向的误差估计把主阶系数化为所有连续区间内向量两两内积之和绝对值的极小极大问题。 [推导与计算](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-tangent-reduction)
 
 ### 五步极小值
 
-五步时用相邻两个向量及其叉积参数化下一步，比较三、四、五个增量之和。交替选取叉积分量的符号达到下界。 [推导与计算](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-five-minimum)
+`ARGUED` 五步时用相邻两个向量及其叉积参数化下一步，比较三、四、五个增量之和。交替选取叉积分量的符号达到下界。 [推导与计算](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-five-minimum)
 
 ### 六步极小值
 
-六步的取等构形由两个区间和同时取边界值确定。整数区间排除与剩余小盒上的导数估计给出全局下界。 [推导与计算](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-six-minimum)
+`ARGUED` 令两个区间和同时取边界值得到六步候选。`CERT` 整数区间给出根的夹定、全域盒覆盖及剩余小盒上的严格导数符号。`ARGUED` 这些包围与沿水平集的比较共同给出全局下界。 [推导与计算](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-six-minimum)
 
 ## 每个连续子区间都能等绝对钟的最长路径 {#ou-projective-contiguous-five-leg-bound}
 

@@ -491,7 +491,7 @@ In the shrinking waist family above, $h=M/a$ in the limit. When both projections
 
 ## The tangent minimax problem for five and six short right-joined legs {#ou-geodesic-short-chain-minimax-proof}
 
-Take $m=5$ or $6$ selected round legs of common angle $\alpha$ on the unit $S^3$, with exact right turns and successive acute lifts $q_0,\ldots,q_m$. Let $\delta_m(\alpha)$ be the least possible maximum absolute difference between the absolute endpoint overlap of a contiguous subpath and the product of its adjacent overlaps. Put $h=2\sin(\alpha/2)$. The sharp short-angle laws are
+`MODEL` Take $m=5$ or $6$ selected round legs of common angle $\alpha$ on the unit $S^3$, with exact right turns and successive acute lifts $q_0,\ldots,q_m$. Let $\delta_m(\alpha)$ be the least possible maximum absolute difference between the absolute endpoint overlap of a contiguous subpath and the product of its adjacent overlaps. Put $h=2\sin(\alpha/2)$. `ARGUED` The tangent reduction gives the short-angle law below, and the five-leg constant follows from a construction and a matching analytic lower bound. `CERT` The sharp six-leg value also uses a root bracket, a global box covering, and interval bounds for derivative signs.
 $$
 \delta_m(\alpha)=C_m h^2+O(h^4),\qquad
 C_5=\sqrt[3]3-1,\qquad 0.536994844<C_6<0.536994845.
@@ -504,7 +504,7 @@ At the same order, a scalar clock $-\kappa\log$ with $\kappa>0$ multiplies each 
 
 ### Reduction to unit tangent increments {#ou-short-chord-tangent-reduction}
 
-Write $u_i=(q_i-q_{i-1})/h$ for the unit chords. The exact right-corner relation gives $u_i\cdot u_{i+1}=-h^2/4$. Each radial component $u_i\cdot q_0$ is $O(h)$, since $u_i\cdot q_{i-1}=-h/2$ and $\|q_{i-1}-q_0\|\le(i-1)h$. The projections onto $q_0^\perp$ have squared lengths $1+O(h^2)$ and consecutive inner products $O(h^2)$. Normalize the first and successively remove the component along the preceding normalized direction before normalizing the next. The resulting unit tangent chain $v_i$ has consecutive inner products zero and differs from the projections by $O(h^2)$ uniformly over the routes. The radial sum contributes only its square when comparing the squared norms of chord sums with those of tangent sums.
+`ARGUED` Write $u_i=(q_i-q_{i-1})/h$ for the unit chords. The exact right-corner relation gives $u_i\cdot u_{i+1}=-h^2/4$. Each radial component $u_i\cdot q_0$ is $O(h)$, since $u_i\cdot q_{i-1}=-h/2$ and $\|q_{i-1}-q_0\|\le(i-1)h$. The projections onto $q_0^\perp$ have squared lengths $1+O(h^2)$ and consecutive inner products $O(h^2)$. Normalize the first and successively remove the component along the preceding normalized direction before normalizing the next. The resulting unit tangent chain $v_i$ has consecutive inner products zero and differs from the projections by $O(h^2)$ uniformly over the routes. The radial sum contributes only its square when comparing the squared norms of chord sums with those of tangent sums.
 
 Conversely prescribe any consecutive-orthogonal chain of unit vectors $v_i\in q_0^\perp$. At each leg use its prescribed direction transported along the preceding legs. The arriving previous direction is the parallel transport of the preceding prescribed vector. Hence these arcs meet at exact right angles. Transport from $q$ to $q'$ changes a tangent vector $v$ by $-(v\cdot q')(q+q')/(1+q\cdot q')$. Here $v\cdot q'=O(h)$ and the projection of $q+q'$ onto $q_0^\perp$ is $O(h)$. Thus each transported direction changes its initial-plane projection by $O(h^2)$. The projected unit chord differs from that direction by another $O(h^2)$, using $u_i=-\sin(\alpha/2)q_{i-1}+\cos(\alpha/2)v$.
 
@@ -518,7 +518,7 @@ The estimates in both directions are uniform because $m$ is fixed. Applying $-\k
 
 ### The five-increment minimum {#ou-short-chord-five-minimum}
 
-With $v_1,v_2$ orthonormal, parameterize the chain by $v_{i+2}=a_i v_i+b_i(v_i\times v_{i+1})$ and $a_i^2+b_i^2=1$. The pairings at gaps two, three and four are, respectively,
+`ARGUED` With $v_1,v_2$ orthonormal, parameterize the chain by $v_{i+2}=a_i v_i+b_i(v_i\times v_{i+1})$ and $a_i^2+b_i^2=1$. The pairings at gaps two, three and four are, respectively,
 $$
 a_i,\qquad b_i b_{i+1},\qquad a_i a_{i+2}-b_i a_{i+1}b_{i+2}.
 $$
@@ -541,25 +541,25 @@ The value $e=\sqrt[3]3-1$ is less than $1/\sqrt5$. Take all three $a_i=e$, with 
 
 ### The six-increment minimum {#ou-short-chord-six-minimum}
 
-Use the parameter vector $(a_i)=(e,e,x,-e)$ with the signs of $(b_i)$ equal to $(+,-,+,+)$. Put $B=\sqrt{1-e^2}$ and $X=\sqrt{1-x^2}$. The first five-increment sum $F$ is $2e-B^2+(1+e)(x-BX)$. The six-increment sum $G$ is $2e-1-e^3+(1+e)(2-e^2)x$. The equalities $F=-e$ and $G=e$ give
+`ARGUED` Use the parameter vector $(a_i)=(e,e,x,-e)$ with the signs of $(b_i)$ equal to $(+,-,+,+)$. Put $B=\sqrt{1-e^2}$ and $X=\sqrt{1-x^2}$. The first five-increment sum $F$ is $2e-B^2+(1+e)(x-BX)$. The six-increment sum $G$ is $2e-1-e^3+(1+e)(2-e^2)x$. The equalities $F=-e$ and $G=e$ give
 $$
 x=\frac{1-e+e^3}{(1+e)(2-e^2)},\qquad
 BX=x+g,\qquad g=\frac{e^2+3e-1}{1+e}.
 $$
-Squaring the last condition gives $p(e)=0$ after clearing the positive denominator. On the given bracket $p$ is strictly decreasing with opposite signs at the endpoints. Both $x$ and $x+g$ are positive there, so the root solves the unsquared equations. The remaining nontrivial sums are the three four-increment values $e^2+2e-1,e-g,2x-e+g$ and the other five-increment value $x(2-e^2)-e^2$. Rational substitution on the bracket shows that all four are strictly between $-e$ and $e$, and $0<x<e$. The root, denoted $e_*$, is attainable.
+Squaring the last condition gives $p(e)=0$ after clearing the positive denominator. `CERT` On the given bracket $p$ is strictly decreasing with opposite signs at the endpoints. Both $x$ and $x+g$ are positive there, so the root solves the unsquared equations. The remaining nontrivial sums are the three four-increment values $e^2+2e-1,e-g,2x-e+g$ and the other five-increment value $x(2-e^2)-e^2$. Rational substitution on the bracket shows that all four are strictly between $-e$ and $e$, and $0<x<e$. The root, denoted $e_*$, is attainable.
 
-To certify the global minimum, use closed integer interval endpoints at scale $10^{12}$ for $(a_1,a_2,a_3,a_4)$. Given $e\le0.536994845$, all four coordinates lie in $[-0.536994845,0.536994845]$. The first $b_i$ sign can be chosen positive since simultaneous reversal of all $b_i$ preserves every sum. For each of the eight sign cases, subdivide the widest interval and discard a box only when one complete block-sum interval misses $[-0.536994845,0.536994845]$. Products and square roots are rounded outward. In 26,294 boxes this confines all feasible chains, up to reversal, to the signs $(+,-,+,+)$ and the box
+`CERT` To certify the global minimum, use closed integer interval endpoints at scale $10^{12}$ for $(a_1,a_2,a_3,a_4)$. Given $e\le0.536994845$, all four coordinates lie in $[-0.536994845,0.536994845]$. The first $b_i$ sign can be chosen positive since simultaneous reversal of all $b_i$ preserves every sum. For each of the eight sign cases, subdivide the widest interval and discard a box only when one complete block-sum interval misses $[-0.536994845,0.536994845]$. Products and square roots are rounded outward. In 26,294 boxes this confines all feasible chains, up to reversal, to the signs $(+,-,+,+)$ and the box
 $$
 a_1,a_2\in[0.536,0.538],\qquad a_3\in[0.234,0.236],\qquad a_4\in[-0.538,-0.536].
 $$
-The same replay excludes $e\le0.536994844$ in 99,856 boxes. In the surviving box, interval differentiation of the block sums with $d b_i/d a_i=-a_i/b_i$ certifies
+`CERT` The same replay excludes $e\le0.536994844$ in 99,856 boxes. In the surviving box, interval differentiation of the block sums with $d b_i/d a_i=-a_i/b_i$ certifies
 $$
 F_{a_1},F_{a_2},F_{a_3},G_{a_3},G_{a_4}>0,\qquad
 G_{a_i}F_{a_3}-G_{a_3}F_{a_i}<0\quad(i=1,2).
 $$
 The integer interval calculation and the derivative enclosures replay with Python 3 using the source file books/omega-unification/replay/short-orthogonal-clock-minimax.py.
 
-Any competitor with objective at most $e_*$ lies in that box. Lower $a_4$ to $-e_*$, decreasing $G$ while leaving $F$ fixed. At the given first two coordinates the value of $F$ at $a_3=x_*$ is at most $-e_*$, where $x_*$ is the displayed root coordinate. The starting $F$ is at least $-e_*$. Thus lowering $a_3$ reaches $F=-e_*$ within the box and decreases $G$. Raise $a_1,a_2$ to $e_*$ along this level. At every increase, $F$ at the current $a_3$ is at least $-e_*$ and $F$ at $x_*$ is at most $-e_*$. Strict increase in $a_3$ fixes the next coordinate between $x_*$ and its current value. The constrained derivatives decrease $G$ during both increases. At the final point $(e_*,e_*,x_*,-e_*)$ one has $G=e_*$. The competitor therefore has $G\ge e_*$. Strictness of the derivative bounds also determines the minimizing coefficients up to reversal and simultaneous reversal of the $b_i$.
+`ARGUED` Any competitor with objective at most $e_*$ lies in that box. Lower $a_4$ to $-e_*$, decreasing $G$ while leaving $F$ fixed. At the given first two coordinates the value of $F$ at $a_3=x_*$ is at most $-e_*$, where $x_*$ is the displayed root coordinate. The starting $F$ is at least $-e_*$. Thus lowering $a_3$ reaches $F=-e_*$ within the box and decreases $G$. Raise $a_1,a_2$ to $e_*$ along this level. At every increase, $F$ at the current $a_3$ is at least $-e_*$ and $F$ at $x_*$ is at most $-e_*$. Strict increase in $a_3$ fixes the next coordinate between $x_*$ and its current value. The constrained derivatives decrease $G$ during both increases. At the final point $(e_*,e_*,x_*,-e_*)$ one has $G=e_*$. The competitor therefore has $G\ge e_*$. Strictness of the derivative bounds also determines the minimizing coefficients up to reversal and simultaneous reversal of the $b_i$.
 
 ## The interior overlap clock and the signed transport correction {#ou-physical-leg-interior-clock}
 
