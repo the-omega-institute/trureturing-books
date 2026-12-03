@@ -182,6 +182,24 @@ R(H)=\frac{c_{-,\mathrm{in}}(H)c_{-,\mathrm{out}}(H)}
 $$
 After a prefix $F$, the actual next gate $G$ has these same four overlaps with $H=F^{-1}GF$, and the prefix updates to $FH$. Thus the root-admissible ratios apply at every word length. The replay gives integer linear combinations of prime valuations that are nonnegative on every generator ratio. A total ratio of one requires every used generator to have valuation combination zero. For $j$ and $-k$ apply a second nonnegative combination on that reduced palette. In all four cases the final palette for the second call is empty and its required left mount differs from the identity. This proves the obstruction with arbitrary word lengths and free right rotors under literal reversal. [Valuation tests](../replay/zero-pis-four-call-clock-lattice.py)
 
+### Four coordinate pulses from one registered signed source {#ou-zero-pis-registered-spectral-axis-drive}
+
+Fix a registered spectral magnitude $\gamma>0$. Suppose the data channel supplies $\exp(\sigma\gamma\tau i/2)$ with a calibrated phase and fixed coordinate steering. The sign $\sigma$ enters through the source. Write $D_a(z)=\exp(\sigma z a)$ for a pulse on coordinate axis $a$. Its exposure is $2|z|/\gamma$. For $B=\arctan\sqrt2$, the chronological order is right to left in
+
+$$
+D_j(-\pi/8)D_k(B)D_j(-3\pi/8)D_i(\pi/4)
+=\frac{-\sigma+i+(1-\sigma)j+(1+\sigma)k}{\sqrt6}
+=U_\sigma .
+$$
+
+The identity $kj=-jk$ moves the second $j$ pulse past $k$ in the sine term. The sum of the two $j$ angles is $-\pi/2$ and their difference is $\pi/4$. Using $\cos B=1/\sqrt3$ and $\sin B=\sqrt{2/3}$, the first three factors have product $(-\sigma j+i+\sigma k)/\sqrt3$. The last factor is $(1+\sigma i)/\sqrt2$. The inverse reverses the execution order and negates the pulse angles. Both directions use exposure $2(3\pi/4+B)/\gamma$ for either sign. [Exact matrix replay](../replay/zero-pis-registered-spectral-axis-drive.py)
+
+All pulses can use positive durations of a single $i$-axis generator. The unit $(1+i+j+k)/2$ cyclically conjugates $i,j,k$, and conjugation by $j$ reverses $i$. Choosing a fixed conjugation for the oriented axis implements each pulse by the base exposure between a control and its inverse. When these controls have calibrated durations independent of the incoming data, the control durations agree across the two marks at every call. With a native overlap clock the steering contributes its own overlap costs.
+
+Four pulses are necessary in the model whose product contains only pure signed coordinate pulses. If at most two coordinate axes occur, conjugation by the remaining axis sends $\sigma$ to $-\sigma$ and preserves the scalar coefficient. The scalar coefficient of $U_\sigma$ is odd and nonzero. A word of three pulses must therefore use all three axes. Its even scalar coefficient is the product of the three cosines, which must vanish. On each axis the even vector coefficient is the cosine for that axis times the two other sines, up to sign. A vanishing cosine forces one even vector component to vanish. All three even vector components of $U_\sigma$ equal $1/\sqrt6$.
+
+Use the [equal-clock schedule](#ou-zero-pis-four-call-equal-clock-witness) with its original sixteen outer gates and successive calls $U_\sigma^{-1},U_\sigma,U_\sigma^{-1},U_\sigma$. Its outer overlap product is $25/(2^8 7^{14})$ in each branch. The shared exposure and the cumulative outer clocks agree at the end of stage 3, where the same rational body probe gives opposite results. At the end of stage 4 the clocks agree again, the spatial frames coincide and the spinors are antipodal. The signed phase and calibrated steering are apparatus premises. The imported RH gives real signed ordinates for the spectral register. A physical coupling from the S-arc to that register remains to be derived.
+
 ## The information available to the sign pointer {#ou-zero-pis-cayley-sign-interface}
 
 Let $\rho_+$ and $\rho_-$ be the states of all accessible registers immediately before the sign is recorded. A fixed channel can write an exact orthogonal sign record precisely when the two supports are orthogonal. For necessity, pull the positive-sign effect back through the channel to $0\le E\le I$. Perfect recording gives $\operatorname{tr}((I-E)\rho_+)=\operatorname{tr}(E\rho_-)=0$. Positivity makes $I-E$ vanish on the positive support and $E$ vanish on the negative support, which lie in different eigenspaces of the self-adjoint $E$. For sufficiency let $Q_-$ be the negative support projection and $Q_+=I-Q_-$. The unitary $Q_+\otimes I+Q_-\otimes X$ writes the corresponding bit into an initialized pointer. Its use requires access to the indicated projectors.
@@ -359,13 +377,13 @@ To attain the other inequality, choose a tentative sign $\epsilon$ by a fair ind
 
 For the zero catalogue through $T$, $m\asymp T\log T$, and $\sum_j\log(T/(\gamma_j+\gamma_1))=O(m)$ by partial summation of the zero count. In the regime $\mathcal T=o(\log T)$ this gives the leading logarithmic price $2m\log(m/(T\mathcal T))+O(m)$ for exact heralding.
 
-### The sharp deterministic phase budget under RH {#ou-zero-pis-sharp-deterministic-phase-budget}
+### The sharp deterministic phase budget {#ou-zero-pis-sharp-deterministic-phase-budget}
 
-Assume the imported classical Riemann Hypothesis. With the same calibrated phase reference and known fixed controls, exact deterministic sign readout through height $T$ has minimum exposure $\Theta(\log T)$. The lower bound is the Jensen bound above. For the upper bound we construct a bounded trigonometric polynomial with exact values on both signed parts of the catalogue, then synthesize its measurement with equal-duration qubit queries. [Imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+With the same calibrated phase reference and known fixed controls, exact deterministic sign readout through height $T$ has minimum exposure $\Theta(\log T)$. The lower bound is the Jensen bound above. For the upper bound we construct a bounded trigonometric polynomial with exact values on both signed parts of the catalogue, then synthesize its measurement with equal-duration qubit queries. [Imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 Write $\Xi(x)=\xi(1/2+ix)$. Its standard positive cosine representation implies $|\Xi(x)|\le\Xi(0)$ for real $x$. To see the positivity with this variable convention, let $\psi(y)=\sum_{n\ge1} e^{-\pi n^2y}$ and $f(u)=e^{u/2}\psi(e^{2u})$. Splitting the Mellin integral for the completed zeta at one and using the Jacobi theta transformation gives
 $$\Xi(x)=\frac12-2(x^2+1/4)\int_0^\infty f(u)\cos(xu)\,du.$$
-The same transformation gives $f(-u)=f(u)+\sinh(u/2)$, hence $f'(0)=-1/4$. Two integrations by parts rewrite the display as $2\int_0^\infty(f''-f/4)\cos(xu)\,du$. Each summand of $f''-f/4$ is $e^{u/2-r}(4r^2-6r)$ with $r=\pi n^2e^{2u}\ge\pi$ for $u\ge0$, and is positive. Under RH, the even order-one Hadamard product paired at $\pm\gamma$ gives
+The same transformation gives $f(-u)=f(u)+\sinh(u/2)$, hence $f'(0)=-1/4$. Two integrations by parts rewrite the display as $2\int_0^\infty(f''-f/4)\cos(xu)\,du$. Each summand of $f''-f/4$ is $e^{u/2-r}(4r^2-6r)$ with $r=\pi n^2e^{2u}\ge\pi$ for $u\ge0$, and is positive. By the imported critical-line theorem, the zeros of $\Xi$ are the signed ordinates $\pm\gamma$. Pairing these zeros in the Hadamard product of the even, order-one function $\Xi$ gives
 $$ \frac{\Xi(x)}{\Xi(0)}=\prod_{\gamma>0}(1-x^2/\gamma^2), $$
 where each ordinate occurs with analytic multiplicity. The convergence of $\sum\gamma^{-2}$ follows from the usual zero count. In the paired factorization the exponential prefactor is constant by evenness and is removed by division at zero.
 
