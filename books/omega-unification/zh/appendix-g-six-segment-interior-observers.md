@@ -78,3 +78,11 @@ $$
 对于上述已知类内的两条候选，若读前六拍，可量化信号变弱时的误差容限。对真路线先令 $\operatorname{tr}W=1$，放宽半正定；另一候选矩阵允许任意对称矩阵。用迹条件消去一个对角元后，十五维报告差写作 $d+Lx$，其中 $x$ 有十一个自由元。求 $d$ 到 $L$ 列空间的正交残差，将其长度除以 $2\sqrt{15}$。遍历 $304$ 个有序候选对，最小值在 $(0.02340571,0.02340572)$。另一候选的读数空间对缩放封闭，故真共轴率为 $\eta$ 时，闭均方根误差小于 $0.02340571\,\eta$ 足以用最近子空间辨路。即使解码时尚不知道 $\eta$，仍可使用同一个解码器；若要预先保证固定的绝对误差容限，就需要 $\eta$ 的正下界。
 
 [可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/shared_axis_rank.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+
+<a id="mirror-arc-six-segment-five-tick-visibility"></a>
+
+**五拍足以辨路时，还需要预先标定双副本的共轴率吗？** `CERT / NUM` 在[共轴率未知](#mirror-arc-six-segment-hidden-axis-sharing)且严格为正的模型中，七拍选五拍仍有 $11$ 种方案能区分全部 $152$ 对路线，包括连续的前五拍。共轴率固定为一时原有的[十三种方案](#mirror-arc-six-segment-minimum-gram-ticks)中，恰有 $01346$ 与 $02356$ 失去这项能力，每种恰有两对路线可以用不同共轴率给出同样的报告。此前每种四拍方案都有取相同共轴率的碰撞，在此仍然有效。
+
+检验一对路线时，把两边的矩阵统一除以真路线的共轴率，得到 $\operatorname{tr}U=1$、$\operatorname{tr}V>0$，十个等报告方程不变。两矩阵都半正定是可行性的充要条件，任何有限的正迹比都可通过共同缩放还原到两个不超过一的实际共轴率。对声称可区分全部路线的每一种方案，十个方程加第一个迹条件都将矩阵元化为同一实参数 $t$ 的仿射函数。迹一与半正定给出 $0\le U_{ii}\le1$、$|U_{ij}|\le1/2$（$i\ne j$），据此把可能的 $t$ 限在有理闭区间。两矩阵的各个主子式随 $t$ 都是至多三次的多项式。
+
+在区间 $[l,h]$ 上，多项式 $f$ 的三次伯恩斯坦系数为 $f(l),\, f(l)+(h-l)f'(l)/3,\, f(h)-(h-l)f'(h)/3,\, f(h)$。若某个主子式的四个系数全负，则整个闭区间都不可行。对尚未排除的区间作有理二等分，十一种通用方案的每个候选对都可完全排除。另外十种方案各有至少一个有理半正定同报告见证。此处恢复的是路线标签，五拍的这个判别不要求解出唯一的仪器参数。

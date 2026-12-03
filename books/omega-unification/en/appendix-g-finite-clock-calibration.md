@@ -360,7 +360,7 @@ $$
 \{80,180,288\}.
 $$
 
-Each candidate pair falls in distinct sets, as checked on every shared boundary class. Other classes determine the turn count from the boundary report alone. One exact tick-three fidelity and two stored bits therefore suffice on this Hopf quotient. The earlier real-amplitude bit at tick two used information within the fibre. Applying it to a two-level system requires an experimentally accessible reference for that phase.
+Each candidate pair falls in distinct sets, as checked on every shared boundary class. Other classes determine the turn count from the boundary report alone. One exact tick-three fidelity and two stored bits therefore suffice on this Hopf quotient. The [denominator-five real-amplitude bit at tick two](#mirror-arc-six-segment-denominator-five-one-bit-probe) used information within the fibre. Applying it to a two-level system requires an experimentally accessible reference for that phase.
 
 <a id="mirror-arc-six-segment-hopf-exceptional-fibres"></a>
 
