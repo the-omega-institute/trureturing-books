@@ -397,7 +397,7 @@ $$
 
 <a id="mirror-arc-octant-spin-prime-three-character"></a>
 
-**同一条门历史的三种四元数末态接收哪些素数幂？** 从整数种子 $1$ 出发，先指定 $312$，此后每帧指定 $000$。首帧给出 $-j$，后续门以 $u=(1-i-j-k)/2$ 共轭，使整数末态按 $-j,-i,-k$ 循环，对应帧号 $n\equiv1,2,0\pmod3$。用指定胞在原球面上的面积份额 $w_n$ 加权。首帧三列为 $a=(3,2,3), b=(3,1,2), d=(2,1,1)$，第 $n$ 帧的列为 $a,b+3(n-1)a,d+3(n-1)a$，行列式恒为二。[门编码与镜像](#mirror-arc-interleaved-octant-gate-domain)
+**同一条门历史的三种四元数末态接收哪些素数幂？** 从整数种子 $1$ 出发，先指定 $312$，此后每帧指定 $000$。首帧给出 $-j$，后续门以 $u=(1-i-j-k)/2$ 共轭，使整数末态按 $-j,-i,-k$ 循环，对应帧号 $n\equiv1,2,0\pmod3$。用指定胞在原球面上的面积份额 $w_n$ 加权。首帧三列为 $a=(3,2,3), b=(3,1,2), d=(2,1,1)$，第 $n$ 帧的列为 $a,b+3(n-1)a,d+3(n-1)a$，行列式恒为二。[门编码与镜像](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-interleaved-octant-gate-domain)
 
 固角为 $2\arctan(\det B/D)$，其中 $D$ 是三列范数之积加上每个两列内积乘余列范数。故 $D=36n^2\|a\|^3+O(n)$。以根面积 $\pi/2$ 归一，得到 $w_n=c n^{-2}+O(n^{-3})$，其中 $c=2/(9\pi\,22^{3/2})$。定义 $H_\ell(s)=\sum_{n\ge1,\ n\equiv\ell\pmod3}\Lambda(n) w_n n^{-s}$。冯·曼戈尔特权在 $n=p^j,\ j\ge1$ 处为 $\log p$，别处为零。令 $z=s+2$、$\chi$ 为模三非主实特征。欧拉乘积的对数导数在 $\Re s>-1$ 给出
 
@@ -410,26 +410,9 @@ $E_\pm$ 在 $\Re s>-2$ 全纯，因为系数误差为 $O(n^{-3}\log n)$。上述
 
 第三个端口只收到帧号 $3^j$，故 $H_0=c\log3/(3^{s+2}-1)+E_0(s)$，先在 $\Re s>-2$ 求和。误差项为 $\sum_{j\ge1}O(3^{-3j})3^{-js}$，在 $\Re s>-3$ 全纯。在该区域，第三路极点为 $-2+2\pi i k/\log3$（$k\in\mathbb Z$），留数均为 $c$。用实际素幂枚举 $10000<n\le20000$，把三路加权和分别乘 $10000$，得到 $0.00016878934,\ 0.00017258210,\ 0.00000001944$，第三路只取到 $19683=3^9$。本实验给整数帧号指定了素幂权，几何权则完全由原始顶点确定。
 
-<a id="mirror-arc-interleaved-octant-gate-domain"></a>
-
-**两个镜像子胞在整数门中读出什么？** 令 §30.7 的三个角胞依次为 $0,1,2$，中心胞为 $3$。`MODEL` 取一项跨章节编码约定。将从根向下的三个四叉位写成 $c_t=2a_t+b_t$，按时间次序把三位 $a$ 交给内卦、三位 $b$ 交给外卦。每卦自下往上排爻，$1$ 表示阳。§38.18 的六素数寄存器依次给这六位配 $2,3,5,7,11,13$。三次选择 $312$ 读为内离 $101$、外兑 $110$，登记数 $770$。地址 $321$ 对调内外卦，登记数 $546$。[四叉子胞](https://github.com/the-omega-institute/trureturing-books/blob/cd059a16cf576bd205c9a848e7ba6281abb4e9e9/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L548-L561) · [卦表与寄存器](https://github.com/the-omega-institute/trureturing-books/blob/cd059a16cf576bd205c9a848e7ba6281abb4e9e9/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js#L315-L428)
-
-设 $B_w$ 的三列是地址 $w$ 的整数顶点射线。父胞 $(p,q,r)$ 的中心子胞保留有序列 $(q+r,r+p,p+q)$。交换第二、第三坐标的矩阵为 $P$，同时交换地址符号 $1,2$ 的置换为 $\sigma$。从四个子矩阵逐个得到 $B_{\sigma w}=P B_w P^\top$，因为乘积中相邻的 $P^\top P$ 消去。两个三角形在父球面上互为镜像，立体角的绝对值相同。取四元数 $u_a=(1+(2a_1-1)i+(2a_2-1)j+(2a_3-1)k)/2$，外卦同理。双侧门的有向读数为 $H_{ab}(q)=u_a q\bar u_b$。在 $q=1$ 处，$312$ 输出 $-j$，$321$ 输出 $+j$。一般地交换内外卦会将 $H_{ab}(1)$ 变为它的四元数共轭。这一对输出在单位四元数的射影商中同点，保留旋量符号的仪器可以分辨两者。将此符号差接到同一干涉仪仍须规定参考臂与输运。
-
-现在让观察者每帧指定一个门，仅当结果四个分量都是整数时才准其通过。记 $m$ 为中心选择的次数，$d$ 为两卦的汉明距离。一位 $0$ 给权 $1$，$1,2$ 各给权 $y$，$3$ 给权 $x$，整帧的联合计数多项式为 $(1+2y+x)^3$，单项式为 $x^m y^d$。几何子胞的整数矩阵行列式为 $2^m$。算术侧 $H_{ab}(1)$ 是赫维茨单位，实部为 $1-d/2$。它在整数格中当且仅当 $d$ 为偶数，因为单位中只有整数坐标和全半整数坐标这两类。取偶次 $y$ 项并令 $y=1$，按 $m=0,1,2,3$ 分出的可通过地址数为 $13,15,3,1$。
-
-从种子 $1$ 出发，可通过后状态必在八个带符号的坐标单位中。共轭 $q\mapsto u_a q\bar u_a$ 循环置换带符号的虚轴，任一坐标单位的右乘也只作带符号的坐标置换。利用 $H_{ab}(q)=(u_a q\bar u_a)H_{ab}(1)$，下一帧仍恰有 $32$ 个选择。于是 $r$ 帧有 $32^r$ 个逐步满足整数条件的有序门串。把种子改为 $2$，每步读数始终是某个赫维茨单位的两倍，$64^r$ 个门串全部可通过。两个种子的方向相同，四元数坐标寄存器保留的尺度决定了可继续的地址集合。上述计数遍历外部可指定的门串。给定一张有优先级的分式表时，每步由第一项可执行规则确定。
-
-
-把上述计数同时按 $r$ 帧的中心选择总数 $K$ 与汉明距离总和 $D$ 分层。对于种子 $1$，每个带符号坐标状态准许同一组偶距离门，故相应有序门串数为
-$$
-[x^K y^D]\big((1+x)^3+12(1+x)y^2\big)^r .
-$$
-括号内正是逐帧取 $(1+x+2y)^3$ 中偶次 $y$ 项的结果。种子 $2$ 准许每帧全部门，对应计数为 $[x^K y^D]\,(1+x+2y)^{3r}$。例如两帧若距各为一，总距虽然为二，种子 $1$ 会停在第一帧。逐帧先筛再乘已经排除了这些路径。
-
 <a id="mirror-arc-octant-sphere-gate-lifetime"></a>
 
-**均匀选取根八分球上的一个方向，沿其唯一地址逐帧执行门，平均要等多少帧才第一次拒绝？** 固定[上一实验](#mirror-arc-gate-round-address-Landau)的种子 $1$ 和每帧六比特码，边界上的方向可任意择边。沿同一个方向读取全部帧，每次成功后将整数四元数带入下一帧。令 $T$ 是第一次拒绝的帧号（从一计数），$S_r=\Pr(T>r)$。对于这一个取样约定，$\mathbb E T<\infty$，而 $\mathbb E T^2=\infty$。这两个结论只涉及帧数。
+**均匀选取根八分球上的一个方向，沿其唯一地址逐帧执行门，平均要等多少帧才第一次拒绝？** 固定[上一实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-gate-round-address-Landau)的种子 $1$ 和每帧六比特码，边界上的方向可任意择边。沿同一个方向读取全部帧，每次成功后将整数四元数带入下一帧。令 $T$ 是第一次拒绝的帧号（从一计数），$S_r=\Pr(T>r)$。对于这一个取样约定，$\mathbb E T<\infty$，而 $\mathbb E T^2=\infty$。这两个结论只涉及帧数。
 
 先在 $x+y+z=1$ 平面上均匀取点，记相应尾概率为 $S_r^{\rm pl}$。设某父胞的三列整数高度为 $h=(a,b,c)$，即每列的坐标和。孩子按照 $0,1,2,3$ 将高度变为 $(a,a+b,a+c),(a+b,b,b+c),(a+c,b+c,c),(b+c,c+a,a+b)$。写 $hD_w$ 为按三位词 $w$ 更新的高度行。孩子的平面面积除以父胞面积，等于 $2^{k}abc/\prod_i(hD_w)_i$，其中 $k$ 为词中中心位 $3$ 的数目。三个高度满足三角不等式，从根胞开始用四式归纳即可。在深 $n$，最大高度与最小高度之比至多 $n+1$，因为角步使该比值最多增加一，中心步的两两和比值至多是原比值。整数递推中的边和始终本原。[原书 §30.7 的归纳](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L330-L338)
 
@@ -443,25 +426,3 @@ S_r^{\rm pl}\le\prod_{j=0}^{r-1}\left(1-\frac L{3j+729}\right)
 $$
 
 上界来自 $\log(1-u)\le-u$ 和调和和估计。径向投影的面积雅可比 $1/(\sqrt3\|x\|^3)$ 在整个根单纯形上有正的上下界，故同一尾部的球面概率 $S_r$ 也满足这个上界。始终选择 $000$ 的子胞每步都通过，其平面相对面积为 $(3r+1)^{-2}$，所以上述雅可比下界又给出 $S_r\ge c(3r+1)^{-2}$，其中 $c>0$。由尾和公式，所有 $0<q<1417/1350$ 的 $\mathbb E T^q$ 有限。$\mathbb E T^2=\sum_{r\ge0}(2r+1)S_r$ 被一条发散的调和和从下控制。前文的亮端通过概率满足 $S_r/2\le V_r\le S_r$，由此 $\sum_r V_r64^{-rs}$ 在 $s=0$ 处收敛，而沿实轴趋近零时导数趋于负无穷。
-
-<a id="mirror-arc-gate-round-address-Landau"></a>
-
-**同样的 32 个门，每帧都能执行时，在父球面上占多大面积？** 取整数种子 $1$。沿用[逐位交织的门编码](#mirror-arc-interleaved-octant-gate-domain)，每帧外部指定一门，输出属于整数四元数就带入下一帧。经过 $r$ 帧共有 $32^r$ 条通过记录。固定记录的抽样后，在胞内部测量亮端口，取 $P(A)=(1+K\cos(\theta_*-A/2))/2$。$A$ 是根球面上的子胞立体角。正向最短边闭环臂带一额外零点谱拍和相对偏置 $\theta_*=\cos\theta_*$，另一臂作恒等输运。由[经过定向校准的二臂读数](#mirror-arc-octant-attention-li-positive-readout)，谱核 $0<K<1$ 来自登记的[经典黎曼猜想](lean:D5/S3/Zeros/GRH.riemannHypothesis)和 Li 权。$0<A\le\pi/2$ 且 $0<\theta_*<1$ 给出 $1/2\le P(A)\le1$。一次实验的不同地址留在不同记录中。
-
-在相同的通过集合 $\mathcal H_r$ 上，令 $U_r=64^{-r}\sum_{h\in\mathcal H_r}P(A_h)$ 为等地址抽样的成功亮端概率，$V_r=\sum_{h\in\mathcal H_r}(2A_h/\pi)P(A_h)$ 为在原八分球均匀选一方向时的对应概率。曲边上的地址歧义只占零面积。第一种实验有 $2^{-r-1}\le U_r\le2^{-r}$。第二种实验中，连续 $r$ 次指定 $000$ 自身就贡献正质量。该门两侧旋子相同，对种子 $1$ 的每次作用都返回 $1$。置 $n=3r$，其原始顶点是 $e_1,ne_1+e_2,ne_1+e_3$，有向行列式为一。短弧三角的固角公式给出
-$$
-A_n=2\arctan\!\left((\sqrt{n^2+1}+n)^{-2}\right)\sim\frac{1}{2n^2}.
-$$
-因此 $1\ge V_r\ge A_{3r}/\pi$。三帧时门计数为 $32768$，数值遍历给出 $U_3\simeq0.1086558443,\ V_3\simeq0.1079523434$。在前三帧，两个数值接近。[§30.7 球面递推](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)
-
-对两种仪器都以 $64^r$ 作狄利克雷尺度。夹在两个几何级数之间，$\sum_r U_r64^{-rs}$ 的实收敛横坐标恰为 $-1/6$。对 $\sum_r V_r64^{-rs}$，$V_r\le1$ 保证在 $\Re s>0$ 绝对收敛，单一角胞的多项式下界使每个实 $s<0$ 的通项不能趋零。故实横坐标恰为零。更具体地，在 $\sigma>0$ 逐项求导，负导数 $(\log64)\sum_r rV_r64^{-r\sigma}$ 在 $\sigma\downarrow0$ 时趋于正无穷，因为连续角胞已给出调和级数的下界。这一步没有用到 $\sum V_r$ 本身在边界的收敛性。两种取样法使用相同的整除门、同一初态和相同相位标定。可观测的差异来自地址所带的概率质量。
-
-<a id="mirror-arc-octant-attention-li-positive-readout"></a>
-
-**两条正交路线在同一终点会合时，自指角加在哪一臂？** 令 $F$ 沿 $e_1\to e_2$ 输运初态，$D$ 沿 $e_1\to m\to e_2$ 输运同一初态。这里各边使用最短门，初态在 $e_1$ 的正本征射线上。沿地板去、沿绕行臂返回，有向三角形 $e_1,e_2,m$ 的立体角记为 $A\ge0$。在初态射线上 $D^\dagger F=e^{-iA/2}$，其共轭 $F^\dagger D=e^{+iA/2}$。地板重合、枢轴 $m=[1:1:1]$ 和极点 $m=e_3$ 分别给出 $A/2=0,\pi/12,\pi/4$。[§30.10 的旋子、局部预算与自指角](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
-
-在书中采用的[冻结经典黎曼猜想](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，非平凡零点的 $z_\rho=1-1/\rho=e^{i\varphi_\rho}$ 位于单位圆上。零点按解析重数计，取 $\lambda_j=\sum_\rho(1-\cos(j\varphi_\rho))$，$\lambda_{-j}=\lambda_j$。由零点计数 $\sum_\rho|\rho|^{-2}<\infty$，而 $2(1-\cos\varphi_\rho)=|\rho|^{-2}$ 且 $1-\cos(j\varphi)\le j^2(1-\cos\varphi)$。故 $\lambda_1>0$ 且各固定 $j$ 的和绝对收敛。用 $w_\rho=(1-\cos\varphi_\rho)/\lambda_1$ 归一化。共轭配对与余弦加法式给出 $K(k)=\sum w_\rho z_\rho^k=(\lambda_{k+1}-2\lambda_k+\lambda_{k-1})/(2\lambda_1)$。二臂二次型是模平方的正权平均，矩阵本征值为 $1\pm|K(k)|$。[Li 零点和](https://websites.umich.edu/lagarias/doc/bombieri.pdf)
-
-两臂取同一零点。把相对偏置 $\delta$ 和 $k$ 个额外谱拍都施于地板臂，亮端口为 $P_F=\frac14\mathbb E\|D\psi+e^{i\delta}z_\rho^k F\psi\|^2=(1+K(k)\cos(\delta-A/2))/2$。施于绕行臂则读出 $P_D=(1+K(k)\cos(\delta+A/2))/2$。取 $\,\delta=\theta_*=\cos\theta_*$ 是仪器标定。由 $\lambda_1\simeq0.023095709,\lambda_2\simeq0.092345735$，有 $K(0)=1,\ K(1)\simeq0.999196807$。对上述三个枢轴，$k=0$ 时 $P_F$ 依次为 $0.869543,0.944123,0.999464$，$P_D$ 为 $0.869543,0.769779,0.523148$。$k=1$ 时相应为 $0.869246,0.943766,0.999063$ 和 $0.869246,0.769562,0.523130$。谱拍由仪器指定。改变 $k$ 的符号保持 $K(k)$。
-
-按 §30.10 的注意力模型，平面内预算为 $1/5$，跨越深度 $3/5$ 的阱要求借额 $b>2/5$，准备选定枢轴还须支付其曲率税。$b=1/2$ 可付中心枢轴的 $1/3$，极点须付 $1$。根层外部可借预算为零，模型另给出自对偶预算 $\kappa^*=1/2$。将自指角接到探测器是可更改的实验选择。由这组静态读数推断引力或物理时间方向还需动力学和时钟观测。
