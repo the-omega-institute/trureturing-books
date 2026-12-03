@@ -939,7 +939,7 @@ $$
 (L-1)\sigma_1(n)<6nL^2.
 $$
 
-Its order in $L$ is optimal up to an absolute multiplicative constant. It gives an elementary finite-rank bound toward the first red line, with a separate exact convergence certificate for the Euler factors below. The Robin constant and sharp Robin threshold are a stronger arithmetic target. [Appendix C.13](appendix-c-rational-rh-sentence.md#sec-ou-appc-red-line-one-rational) lowers the multiplicative constant $6$ to any rational number above $2\log2$ (at the cost of an additive constant), and gives a sentence in natural numbers alone that is interderivable with the Riemann hypothesis on the classical stack, its extension to Dirichlet $L$-functions, and a rational Robin-type sentence for bounded prime rank.
+Its order in $L$ is optimal up to an absolute multiplicative constant. It gives an elementary finite-rank bound toward the first red line, with a separate exact convergence certificate for the Euler factors below. The Robin constant and sharp Robin threshold are a stronger arithmetic target. [Appendix C.13](appendix-c-rational-rh-sentence.md#sec-ou-appc-red-line-one-rational) lowers the multiplicative constant $6$ first to any rational number above $2\log2$ and then, by removing integers with a large prime factor, to $63/50$ (each at the cost of an additive constant), and gives a sentence in natural numbers alone that is interderivable with the Riemann hypothesis on the classical stack, its extension to Dirichlet $L$-functions, and a rational Robin-type sentence for bounded prime rank.
 
 For a finite set $S$ of distinct primes define
 

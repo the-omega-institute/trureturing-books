@@ -222,7 +222,93 @@ $$
 
 *取 $M$。* 令 $M=2\lceil\bar\mu\rceil$，则 $M-\mu>M/2$，调和比较给出 $P_S<h_j(M+1)+2g_j<2h_j\bar\mu+3h_j+2g_j=A_jL+D_j$。
 
-$A_j$ 随 $j$ 严格递减。经典分析给出 $h_j\to\log2$，所以这一族乘法常数的下确界是 $2\log2\approx1.3863$，没有哪个 $j$ 取到它。另一方面，[`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes) 说明对任意 $\varepsilon>0$ 都有任意大的 $n$ 满足 $\sigma_1(n)\ge(1-\varepsilon)e^\gamma n\log\log n$，而 $\log\log n\ge L\log2+\log\log2$。因此任何对全部 $n$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都必须有 $a\ge e^\gamma\log2\approx1.2345$。这一平均法的下确界与这个下界之间还差因子 $2/e^\gamma\approx1.123$。
+$A_j$ 随 $j$ 严格递减。经典分析给出 $h_j\to\log2$，所以这一族乘法常数的下确界是 $2\log2\approx1.3863$，没有哪个 $j$ 取到它。损失出在调和比较：它把小于 $2^{\lfloor t/q\rfloor+1}$ 的 $S$-光滑数放大成了全部整数，$S$-光滑数指素因子都在 $S$ 中的正整数。把其中一部分确定不光滑的整数减掉，常数就降到 $2\log2$ 以下。
+
+**手工推导（`ARGUED`）加精确复算（`CERT`）。** 对每个整数 $n\ge16$，
+
+$$
+\frac{\sigma_1(n)}{n}<\frac{63}{50}L+12 .
+$$
+
+它对每个 $L$ 都强于 $\frac32L+22$。它来自下面的一般不等式。记 $R=L+1$，$\lambda=h_{10}-2^{-11}$。取整数 $r$ 满足 $R\le r\le(3R+2)/2$，平均长度取 $M=2r$，并记
+
+$$
+I(k)=\sum_{d=1}^{M-1-k}\min(d,k),\qquad \psi(k)=\frac{I(k)}{k+1},\qquad \Xi=\sum_{k=R}^{M-2}\psi(k).
+$$
+
+则对每个整数 $j\ge1$，
+
+$$
+P_S\,(2r-\mu)<h_j\,r(2r+1)+2g_jr-\lambda\Bigl(\Xi-\psi(R)\Bigl(\frac{145}{28}+\frac Lq\Bigr)\Bigr).
+$$
+
+证明沿用上面的权重、平均与 $\mu$ 的上界。前四步证明一般不等式，后两步由它得到 $\frac{63}{50}L+12$。
+
+*两侧的二进估计。* 记 $\beta_K=\sum_{p<2^{K+1}}w(p)/p$。对每个整数 $K\ge2$，
+
+$$
+K-\frac{11}4<\beta_K<\Bigl(1+\frac1q\Bigr)K+\frac{17}7 .
+$$
+
+取 $N=2^{K+1}-1$，并让 $v_p$ 表示 $p$ 在 $N!$ 中的指数。此时 $\sum_{u\le N}c(u)=(K-1)(N+1)+2$。上界重复“$\mu$ 的有理上界”的前三条：$N!<2^{K(N+1)+1}$，$\sum_pv_p\le(K-1)(N+1)+2$，$\sum_{p\le N}m_p<2qN+(N+1)/2$，再由 $v_p>N/p-1$ 得
+
+$$
+\beta_K<\Bigl(1+\frac1q\Bigr)K+2+\frac{K+1}N+\frac1q\Bigl(\frac{2K+3}{2N}-\frac12\Bigr).
+$$
+
+$K=2$ 时后两项是 $3/7$ 与 $0$；$K\ge3$ 时 $(K+1)/N\le4/15$，括号为负。下界用相反方向的事实：$u\ge2^{c(u)}$ 给出 $N!\ge2^{(K-1)(N+1)+2}$，$p^q\le2^{m_p}$ 再给出 $\sum_pm_pv_p\ge q\bigl((K-1)(N+1)+2\bigr)$，而 $v_p=\sum_{i\ge1}\lfloor N/p^i\rfloor<N/(p-1)$。所以 $\sum_{p\le N}w(p)/(p-1)>K-1$，减去第 4 条的 $7/4$ 即得下界。
+
+*扣除。* 设 $\tau=\lfloor t/q\rfloor$，$k\ge R$。二进块 $[2^k,2^{k+1})$ 里的素数 $p$ 都大于 $x$。对这样的 $p$ 和整数 $1\le e<2^{\min(\tau-k,k)}$，乘积 $d=pe$ 小于 $2^{\tau+1}$，且不是 $S$-光滑数。由 $e<2^k\le p$，$p$ 是 $d$ 的最大素因子，$e=d/p$，所以不同的 $(p,e)$ 给出不同的 $d$，没有重复扣除。记 $W_k=\sum_{2^k\le p<2^{k+1}}1/p$，就有
+
+$$
+T(t)\le\sum_{i\le\tau}h_i-\sum_{k=R}^{\tau-1}W_k\sum_{i<\min(\tau-k,k)}h_i .
+$$
+
+*$h_i$ 的有理下界。* 记 $\eta_N=\sum_{d=N+1}^{2N}1/d$。于是 $\eta_{N+1}-\eta_N=1/((2N+1)(2N+2))>0$，$h_i=\eta_{2^i}+2^{-i-1}$，$\lambda=\eta_{2^{10}}$。所以 $i\ge10$ 时 $h_i>\eta_{2^i}\ge\lambda$，$i<10$ 时 $h_i\ge h_{10}>\lambda$。又 $1/((2u+1)(2u+2))<\frac14\bigl(\frac1u-\frac1{u+1}\bigr)$，所以 $N<2^{10}$ 时 $\lambda-\eta_N<\frac14\bigl(\frac1N-2^{-10}\bigr)$。于是对每个 $N\ge1$ 有 $\eta_N>\lambda-1/(4N)$。
+
+*分部求和。* 对 $\tau<M$ 求和并用 $h_i>\lambda$，扣除的总量大于 $\lambda\sum_{k=R}^{M-2}W_kI(k)$。由 $w(p)\le c(p)+1$ 得 $W_k\ge(\beta_k-\beta_{k-1})/(k+1)$。逐项比较两个和得 $I(k)-I(k+1)=\min(M-1-k,k)-\max(0,M-2-2k)$，它在 $k\ge R$ 且 $M\le3R+2$ 时非负，所以 $\psi$ 在 $R\le k\le M-1$ 上不增，且 $\psi(M-1)=0$。置 $\varepsilon_k=\beta_k-k$，则
+
+$$
+\sum_{k=R}^{M-2}\psi(k)\bigl(\beta_k-\beta_{k-1}\bigr)=\Xi+\psi(M-2)\,\varepsilon_{M-2}-\psi(R)\,\varepsilon_{L}+\sum_{k=R}^{M-3}\bigl(\psi(k)-\psi(k+1)\bigr)\varepsilon_k .
+$$
+
+对 $k\ge R$ 用 $\varepsilon_k>-11/4$，对 $\varepsilon_L$ 用上界 $L/q+17/7$，右端大于 $\Xi-\psi(R)(145/28+L/q)$。与平均和调和比较合并，即得一般不等式。
+
+*主项。* 把 $I(k)=k\bigl(M-\frac{3k+1}2\bigr)+\frac12(2k+1-M)_+(2k-M)_+$ 代入并求和，其中 $t_+=\max(t,0)$：
+
+$$
+\Xi=\frac{(2r-R-1)(2r-3R+10)}4-(r-1)(r+3)+(2r+1)\Bigl(r\,\eta_r-\frac12-\sum_{u=R+1}^{r}\frac1u\Bigr),\qquad \psi(R)=\frac{R(4r-3R-1)}{2(R+1)} .
+$$
+
+由 $\eta_r>\lambda-1/(4r)$ 与 $\sum_{u=R+1}^{r}1/u\le(r-R)/(R+1)$，
+
+$$
+\Xi>2\lambda r^2-2rR+\frac34R^2+(1+\lambda)r-\frac74R-\frac14-\frac{(2r+1)(r-R)}{R+1} .
+$$
+
+*取 $r$。* 当 $r/R$ 接近一个定值 $\kappa$ 时，一般不等式的右端除以 $2r-\bar\mu$，关于 $L$ 的首项系数是
+
+$$
+a_j(\kappa)=\frac{2(h_j-\lambda^2)\kappa^2+2\lambda\kappa-\frac34\lambda+\frac{\lambda}{q}\bigl(2\kappa-\frac32\bigr)}{2\kappa-1-\frac1q}.
+$$
+
+取 $j=9$ 与 $r=R+\lceil R/4\rceil$，此时 $a_9(5/4)<1.2558$。`CERT` 复算程序用精确有理数核对三件事。其一，$R\ge16$ 时把 $\Xi$ 换成上面的下界后，一般不等式的右端不超过 $\bigl(\frac{63}{50}L+\frac{39}4\bigr)(2r-\bar\mu)$，所以 $L\ge15$ 时 $P_S<\frac{63}{50}L+\frac{39}4$，乘以 $L/(L-1)$ 后不超过 $\frac{63}{50}L+12$。其二，$2\le L\le14$ 时直接算出 $\prod_{p<2^{L+1}}p/(p-1)$，乘以 $L/(L-1)$ 后小于 $\frac{63}{50}L+12$。其三，取 $L=3,4,5$ 并让 $S$ 为 $2^{L+1}$ 以下的全部素数，从 $P_S(M-\mu)$ 到一般不等式右端的每个中间不等式都成立；对 $q=512$ 与 $2\le K\le17$，两侧的二进估计成立。[复算程序](../assets/large-prime-removal-certificate.py)
+
+同样的论证对每个 $i$ 给出下界 $h_i-2^{-i-1}$，可以代替 $\lambda$。令 $i\to\infty$、$j\to\infty$，经典分析给出 $a_j(\kappa)\to\log2\cdot\frac{2(1-\log2)\kappa^2+2\kappa-3/4}{2\kappa-1}$。它在 $\kappa=\frac12+\frac12\sqrt{1+\frac1{2(1-\log2)}}\approx1.3108$ 处最小，所以只扣这一层时，乘法常数的下确界是
+
+$$
+\log2\cdot\Bigl(2-\log2+\sqrt{(1-\log2)\bigl(\tfrac32-\log2\bigr)}\Bigr)\approx1.2507 .
+$$
+
+另一方面，[`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes) 说明对任意 $\varepsilon>0$ 都有任意大的 $n$ 满足 $\sigma_1(n)\ge(1-\varepsilon)e^\gamma n\log\log n$，而 $\log\log n\ge L\log2+\log\log2$。因此任何对全部 $n$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都必须有 $a\ge e^\gamma\log2\approx1.2345$。扣一层后的下确界与这个下界只差因子 $1.013$；不扣时差 $2/e^\gamma\approx1.123$。
+
+**手工推导（`ARGUED`）。** 扣除步骤只用了 $e<p$ 的那些 $d=pe$。最大素因子为 $p$ 的整数里，$e$ 可以取遍素因子不超过 $p$ 的一切整数；把这一恒等式逐层展开，上界与下界交替出现。把素数倒数和换成积分以后，展开到第 $s$ 层得到的乘法常数是 $c_s\log2$，其中
+
+$$
+e^\gamma\le c_s\le e^\gamma+\frac1s\int_{s+1}^\infty(u-s-1)\,\rho(u)\,du ,
+$$
+
+这里 $\rho$ 是 Dickman 函数，推导用到 $\int_0^\infty\rho=e^\gamma$（文献结果，未在本书形式化）。右端趋于 $e^\gamma$，所以在这一极限下，逐层加深时乘法常数趋于 $e^\gamma\log2$。数值上（`NUM`）$c_1\log2\approx1.25074$，$c_2\log2\approx1.23490$，而 $e^\gamma\log2\approx1.23455$。第二层起的有理证明本书没有给出。
 
 ## C.13.5 素数阶乘尺 {#ou-primorial-ruler}
 

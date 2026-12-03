@@ -1,4 +1,4 @@
-"""Decide the bounded-rank rational Robin sentence T_k(g, K) of Appendix C.13.4 in integers.
+"""Decide the bounded-rank rational Robin sentence T_k(g, K) of Appendix C.13.6 in integers.
 
 Sentence for one integer n:  y = sigma(n)/(g n),  y < K,  U(y) < K,  U(U(y)) <= n,
 with U(y) = (K/(K-y))^K and K a power of two.  U is increasing, so a family of integers with

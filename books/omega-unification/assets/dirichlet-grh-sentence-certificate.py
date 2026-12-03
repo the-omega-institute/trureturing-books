@@ -1,4 +1,4 @@
-"""Interval checks for the Dirichlet GRH sentence of Appendix C.13.5 and the bound of C.13.6.
+"""Interval checks for the Dirichlet GRH sentence of Appendix C.13.2 and the bound of C.13.3.
 
 Part 1 (finite range, no hypothesis).  For 1 <= m <= 65280 let D1 = isqrt(m) * bits(m)^2.
 The run checks D1 >= m in integers and psi(m) <= D1 with an upper bound of
