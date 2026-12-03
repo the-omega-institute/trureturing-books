@@ -607,6 +607,81 @@ If $N\to\infty$ with $m/N^2\to\lambda<\infty$, then $\Delta T_m\to2\lambda/\omeg
 
 The time difference $\Delta T_m$ measures traversal of the arcs before any additional compensation. Reading a coherent port also requires a clock-aligned balanced recombiner that matches the spatiotemporal arrival modes. For example, coherently buffer the faster arm and calibrate out the phase introduced by that compensation so the relative factor at the coupler is $Z_m$. With equal amplitudes and calibrated input and output phases, the sum-port probability is $(1+\operatorname{Re}Z_m)/2$. Under the same balanced readout, if a reset leaves persistent orthogonal records distinguishing the arms, ignoring those records removes the cross term and gives sum-port probability $1/2$. These predictions require explicit interface conventions for phase preservation or distinguishable records. The identification of the level-three output address with the next level-zero input leaves that convention to be specified.
 
+<a id="mirror-arc-octant-paired-zero-throat-phase-port"></a>
+
+**Can a nonnegative readout of paired zeros distinguish the geometric phase accumulated across throat resets?** `MODEL / ARGUED` For the [two arc routes repeated $m$ times](#mirror-arc-octant-phase-reset-depth-pell), let $Z_m=(-1)^m e^{im\beta_N}$ denote their relative phase, writing $i$ for the action of $C$ in the chosen complex coordinates. Add a frequency reference of base $X>1$ to one arm. For the conjugate pair $\tfrac12\pm i\gamma$ apply phase shifts $\pm\gamma\log X$. Average the sum-port probabilities from the two balanced coherent recombinations to obtain
+
+$$
+P_{m,N,X}(\gamma)=\frac{|1+Z_m X^{i\gamma}|^2+|1+Z_m X^{-i\gamma}|^2}{8}
+=\frac12+\frac{\operatorname{Re} Z_m}{2}\cos(\gamma\log X).
+$$
+
+The squared amplitudes give $0\le P\le1$ directly. Pairing retains the real part of the route phase as the only coefficient. Count positive ordinates with multiplicity. By the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the [fixed-frequency Landau formula](#mirror-arc-octant-pell-prime-landau-readout), at $X=2$ the probability averaged by zero count tends to $1/2$.  For each fixed $X>1$, define $\Lambda(X)=\log p$ if $X=p^k$ for a prime $p$ and positive integer $k$, and set it to zero otherwise. The fixed-base Landau formula gives $\sum_{0<\gamma\le Y}X^\rho=-Y\Lambda(X)/(2\pi)+O_X(\log Y)$. The classical critical-line theorem gives $X^\rho=\sqrt X\,X^{i\gamma}$. Taking the real part and substituting the port probability yields
+
+$$
+\frac{1}{Y}\sum_{0<\gamma\le Y}(P_{m,N,X}(\gamma)-1/2)
+=-\frac{\Lambda(X)}{4\pi\sqrt X}\operatorname{Re}Z_m+O_X(\log Y/Y).
+$$
+
+At finite height and for all $m,N$, the multiplier $\operatorname{Re}Z_m/2$ factors out of the sum and has absolute value at most $1/2$. For each fixed base the error is therefore uniform in the address and the repetition depth. As $Y,N\to\infty$ with $m/N^2\to\lambda<\infty$ along a subsequence of fixed parity, the real part in the leading term tends to $(-1)^m\cos((4-\pi)\lambda/2)$. Using the Pell base $X=3+2\sqrt2$ instead gives zero height drift, since this fixed base is not an integer prime power. The two squared amplitudes guarantee positivity while the centered drift can change sign or vanish as the prime-power reference and route phase vary. The frequency reference and balanced recombination are additional readout choices.
+
+<a id="mirror-arc-octant-gaussian-mode-visibility"></a>
+
+**How much geometric phase survives an uncompensated arrival delay when the two arms have finite pulse width?** `MODEL / ARGUED` Use the [arc traversal delay and Hopf phase under throat concatenation](#mirror-arc-octant-phase-reset-depth-pell). Specify an ideal detector model with the same real Gaussian envelope on both arms. The normalized amplitude is $f(u)=(2\pi\sigma^2)^{-1/4}e^{-u^2/(4\sigma^2)}$, with intensity standard deviation $\sigma>0$ in time. Any carrier phase in addition to the geometric phase has been calibrated out. The arms enter a balanced recombiner with equal amplitudes and the detector integrates over all arrival times. Completing the square gives the overlap of the two envelopes displaced by $d$ as $V(d)=e^{-d^2/(8\sigma^2)}$. After $m$ passes the sum-port probability is exactly
+
+$$
+p_m=\tfrac12\left[1+(-1)^m e^{-\Delta T_m^2/(8\sigma^2)}\cos(m\beta_N)\right].
+$$
+
+For Pell inputs write $c=(4-\pi)/2$. The two known limits are $N^2\beta_N\to-c$ and $N^2\Delta T_1\to2/\omega$. On one pass, $N^4p_1\to c^2/4+1/(4\omega^2\sigma^2)$. Thus geometric phase and arrival mismatch enter the same order of the weak dark-port signal at one fixed pulse width. With two known widths and otherwise identical preparations, the intercept and slope are separately identifiable from the linear dependence on $\sigma^{-2}$.
+
+At odd depths with $m/N^2\to\lambda$, the limiting sum-port probability is $[1-e^{-\lambda^2/(2\omega^2\sigma^2)}\cos(c\lambda)]/2$. This limiting probability is maximal at the unique solution in $\pi/(2c)<\lambda<\pi/c$ of $\tan(c\lambda)=-\lambda/(c\omega^2\sigma^2)$. The tangent increases strictly there while the right-hand side decreases. In the second half of the first negative cosine lobe both the envelope and the absolute cosine decrease, and subsequent negative lobes have smaller envelopes at the same phase. The pulse model and angular speed together determine the optimal depth.
+
+<a id="mirror-arc-octant-three-probabilities-route-identification"></a>
+
+**Can three port probabilities distinguish arrival mismatch, phase and a path record?** `MODEL / ARGUED` Compare the arms using the [Gaussian arrival modes](#mirror-arc-octant-gaussian-mode-visibility). Let $0<h\le1$ be the modulus of the overlap of the unread path records, with its phase and that of the coherent reference calibrated. Use two known intensity widths $0<\sigma_1<\sigma_2$ and hold the record overlap and delay $d$ fixed across these preparations. Absorb the known depth parity in the reference phase, and write $\beta$ for the route phase. At reference offset $\delta$, form contrast $D=2p-1$ from the exact sum-port probability $p$. Then $D_j(\delta)=A_j\cos(\beta+\delta)$ with $A_j=h\exp[-d^2/(8\sigma_j^2)]$.
+
+First measure $D_1(0)$ and $D_1(-\pi/2)$. They give the complex number $z_1=D_1(0)+iD_1(-\pi/2)=A_1e^{i\beta}$, identifying $\beta$ modulo $2\pi$ and $A_1=|z_1|$. At the second width select $\delta=-\arg z_1$ from the first measurements. The third reading equals $A_2$. The inversion is therefore
+
+$$
+d^2=\frac{8\log(A_2/A_1)}{\sigma_1^{-2}-\sigma_2^{-2}},\qquad h=A_1\exp[d^2/(8\sigma_1^2)].
+$$
+
+These are probabilities at three settings. Estimating each probability takes repeated preparations. For this three-parameter model, two **fixed** probability settings cannot give a continuous injective encoding of $(\beta,|d|,h)$ on a parameter open set. Use a local angle coordinate and append a zero coordinate to the two readings. If this continuous map were injective on a three-dimensional open set, invariance of domain would make its image open in three dimensions, contradicting containment in a plane. Visibility at every width depends only on $d^2$. Resolving the sign of the delay requires an additional arrival-order reference. At $h=0$ every setting gives zero contrast and the route phase is unidentifiable from these readings.
+
+<a id="mirror-arc-octant-temporal-mode-uncertainty-dark-port"></a>
+
+**At fixed pulse duration, which waveform minimizes the leading dark-port counts caused by arrival delay?** `MODEL / ARGUED` Retain the angular speed $\omega$, balanced detection and full time integration of the [finite-width pulse experiment](#mirror-arc-octant-gaussian-mode-visibility). Prepare the same normalized envelope $f\in H^1(\mathbb R)$ on both arms. Its intensity has temporal variance $0<\sigma^2<\infty$. Use the unitary Fourier transform with kernel $e^{-iku}$, measuring frequency in radians per unit time. Calibrate out the mean frequency $\mu$ of the spectral density $|\widehat f(k)|^2$ and write $v=\int(k-\mu)^2|\widehat f(k)|^2\,dk$ for its variance. With relative arrival delay $d$ the calibrated overlap is
+
+$$
+V(d)=\int e^{-i(k-\mu)d}|\widehat f(k)|^2\,dk=1-vd^2/2+o(d^2).
+$$
+
+The finite second spectral moment allows two derivatives of this characteristic function. For Pell address $N$, let $c=(4-\pi)/2$. Then $N^2\beta_N\to-c$ and $N^2d\to2/\omega$. Substitution into the one-pass sum-port probability $p_1=(1-\operatorname{Re}(e^{i\beta_N}V(d)))/2$ gives
+
+$$
+\lim_{N\to\infty}N^4p_1=\frac{c^2}{4}+\frac{v}{\omega^2}
+\ \ge\ \frac{c^2}{4}+\frac{1}{4\omega^2\sigma^2}.
+$$
+
+To check sharpness, center the pulse in time and remove the carrier, calling the resulting envelope $g$. Plancherel gives $\|g'\|^2=v$, and integration by parts gives $2\operatorname{Re}\langle g',ug\rangle=-1$, using smooth cutoffs before passing to the limit. Hence for every real $a$ one has $0\le\|g'+aug\|^2=v-a+a^2\sigma^2$. Taking $a=1/(2\sigma^2)$ proves the lower bound. Equality requires $g'+ug/(2\sigma^2)=0$. The normalized solutions are unchirped Gaussian envelopes up to overall phase, time translation and the calibrated carrier. Fixing the pulse width therefore gives a sharp lower limit shared by all these preparations.
+
+<a id="mirror-arc-octant-delay-resolution-record-visibility"></a>
+
+**With finitely many detections, how does a residual path record change the smallest distinguishable arrival delay?** `MODEL / ARGUED` Use the [two-width Gaussian observation model](#mirror-arc-octant-three-probabilities-route-identification) with calibrated route phase. Each independent preparation gives one Bernoulli port reading. Allow the reference phase and width to depend on previous results, with every available width bounded below by a fixed $\sigma_{\min}>0$. First take an unknown record visibility $h$ in a known compact interval $[h_0,h_1]\subset(0,1)$, fixed across settings. Compare delay $d$ with zero delay at the same $h$. At any setting the probability difference is at most $h_1d^2/(16\sigma_{\min}^2)$ since $1-e^{-x}\le x$. Both probabilities lie between $(1-h_1)/2$ and $(1+h_1)/2$. The Bernoulli relative entropy bound $D(p\Vert q)\le(p-q)^2/[q(1-q)]$ and the chain rule for conditional relative entropy bound the total divergence after $n$ readings by $O(nd^4)$, including adaptive settings. If $nd^4\to0$, Pinsker's inequality makes the total variation distance tend to zero, precluding a fixed advantage in distinguishing the hypotheses.
+
+Take two distinct fixed widths and calibrated in-phase readings with half the samples at each width. The two expected probabilities coincide at zero delay. As $d\to0$, the magnitude of their difference is $h|\sigma_1^{-2}-\sigma_2^{-2}|d^2/16+O(d^4)$. The standard deviation of the difference of sample means is $O(n^{-1/2})$. For a specified alternative delay with $nd^4\to\infty$, a threshold chosen from $h_0$ therefore makes both error probabilities tend to zero. The local detection scale is $n^{-1/4}$ even with unknown fixed visibility in the stated interval.
+
+A different calibrated preparation at $h=1$ permits an exactly dark port at zero delay. Its probability is $p_d=(1-e^{-d^2/(8\sigma^2)})/2\sim d^2/(16\sigma^2)$, and the probability of at least one click is $1-(1-p_d)^n$. A fixed detection probability now takes $n$ of order $d^{-2}$. These exponents assume fixed width constraints, independent preparations, ideal detection and a known phase. They quantify the sensitivity of the observed probability to a small delay.
+
+<a id="mirror-arc-octant-zero-sign-memory-route-test"></a>
+
+**How much route information survives when the observer reduces the zero record to one bit?** `MODEL / ARGUED` Draw a positive ordinate $\gamma$ uniformly from the entries through height $Y$, counting multiplicity, and put $x_\gamma=\cos(\gamma\log2)$. Apply calibrated half contrast at the [paired-zero port for two concatenation depths](#mirror-arc-octant-paired-zero-throat-phase-port). The conditional probability of a single click is $\Pr(D=1\mid\gamma,m)=1/2+u_m x_\gamma$, with $u_m=\operatorname{Re}Z_m/4$ and equal priors on $m=1,2$. Bars denote arithmetic means over the finite table. If only the click is stored, the total variation distance of the Bernoulli laws is $|u_1-u_2||\overline{x}|$. If the entire ordinate and the click are stored, the distance is $|u_1-u_2|\overline{|x|}$. The corresponding optimal equal-prior success probabilities are $(1+\mathrm{TV})/2$.
+
+To achieve the latter one-shot success, the observer need only determine the sign of $x_\gamma$ when reading the ordinate. Flip the click bit when $x_\gamma<0$ and store the resulting bit alone. Its marginal click probability on route $m$ is exactly $1/2+u_m\overline{|x|}$. This one-bit record attains the optimal single-observation success available with full labels. The likelihood for multiple observations also uses the magnitudes $|x_\gamma|$.
+
+Hold the address fixed so $u_1,u_2$ are independent of $Y$. The frozen classical RH and the fixed-base Landau formula give $\overline{x}\sim-\log2/(\sqrt2\log Y)$, and count-normalized equidistribution gives $\overline{|x|}\to2/\pi$. For $u_1\ne u_2$ the success probability without the label tends to $1/2$, while the flipped bit gives limit $1/2+|u_1-u_2|/\pi$. At Pell address $N=17$ and the first hundred thousand positive ordinates, take $\theta=\pi/4+\arcsin(1/289)/2$, $\beta=\pi-2\sqrt2\,\theta/\sin\theta$ and $u_m=(-1)^m\cos(m\beta)/4$. Giving each table entry radius $3\cdot10^{-9}$, interval arithmetic encloses the two success probabilities in $[0.514604385,0.514604388]$ and $[0.655138142,0.655138145]$, and certifies every cosine sign. These are optimal success probabilities in the specified readout model. Physical discrimination requires calibrated frequency and port references. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
 <a id="mirror-arc-octant-rational-amplitude-pell-lift"></a>
 
 **Can fully rational unit amplitudes reproduce the Pell clock even when the original normalization contains a square root?** `MODEL / ARGUED` Take the [Pell family approaching equal durations](#mirror-arc-octant-pell-arc-clock-resolution). Write $(1+\sqrt2)^n=a+b\sqrt2$. The integers $a,b$ are coprime, $a$ is odd, and $a^2-2b^2=(-1)^n$. Let $w=(a,b(1-i))$, with squared norm $N=a^2+2b^2$ and $w^\mathsf{t}Bw=2ab$. Direct normalization by $\sqrt N$ gives a rational projector but can leave a radical in the unit amplitudes. For a rational unit preparation take the right quaternion $h=a+bi+bj$ of squared norm $N$, and put
