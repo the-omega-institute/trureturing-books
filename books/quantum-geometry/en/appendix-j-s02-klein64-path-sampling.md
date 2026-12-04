@@ -174,9 +174,45 @@ From the first block $J_*$ above the threshold onward, $N_j\theta^2>4\ell_{J_*}2
 
 **Choosing the copy budget.** First choose $C$ so the summed exhaustion probabilities are below $\epsilon/3$. Next choose $A$ to make the threshold-crossing and truncation tails across all 112 coordinates total less than $\epsilon/3$. Finally choose $K$ to satisfy the moment bound and make the remaining small- and large-coherence errors together smaller than $\epsilon/3$ across all coordinates. Each choice is uniform in $R$. Since the next block is twice as long, its independent inventory can be gathered during the current block at two unit budgets per step. The first step also prepares its own block of length one. A unit budget uses $112K$ coordinate measurements and $2C$ basis labels, so $3(112K+2C)$ fresh copies per step suffice.
 
+### How a finite budget suffices at iterated-logarithm decay {#sec-klein64-critical-factory}
+
+Suppose $r_k^2\sim\kappa/\log\log k$. Given a whole-path error tolerance $\epsilon>0$, can one finite per-step copy budget serve every unknown eight-dimensional mixed state? The following model construction gives such a budget. It can depend on the known retention schedule and on $\epsilon$. The device stores classical records and outputs an address on every step. It first estimates the scale of a coherence. Wherever the records resolve that scale, fresh measurements generate a bit with the exact squared-coherence probability. [The Bernstein approach to smooth Bernoulli factories](https://doi.org/10.1007/s00365-010-9108-5)
+
+**Generating the square at a known scale.** Let $\theta$ be the real or imaginary part of one off-diagonal entry. Measuring the effects $I/2\pm O$ for its observable $O$ gives a positive sign with probability $p=1/2+\theta$. Suppose a pilot provides $0<z\le1/2$ with $1/2\le|\theta|/z\le3/2$. Choose a fixed $C^3$ function $F$ equal to $u^2/8$ on $1/2\le|u|\le3/2$ and valued in $[\delta,1-\delta]$ everywhere for some $\delta>0$. A smooth cutoff supported in $2/5<|u|<2$ blends the quadratic into a positive constant. Set $f(x)=F((x-1/2)/z)$, so $\|f^{(a)}\|_\infty\le D z^{-a}$ for $1\le a\le3$. Constants denoted by $D$ are uniform in $z$ and the input.
+
+For a positive-sign fraction $x$ from $m$ draws, use the coefficient $c_m(x)=f(x)-x(1-x)f''(x)/(2m)$. Given $h$ positives in $2m$ draws, put $x=h/(2m)$ and let $Y$ be the positive fraction in a uniform subset of size $m$. Its hypergeometric law gives $\mathbb EY=x$ and $\operatorname{Var}Y=x(1-x)/(2m-1)$. Hoeffding's sampling-without-replacement bound gives $\mathbb E|Y-x|^3\le Dm^{-3/2}$. Expand $f(Y)$ to second order at $x$ and use the Lipschitz bound $Dz^{-3}$ for $x(1-x)f''(x)$. This gives
+
+$$
+|c_{2m}(x)-\mathbb E[c_m(Y)\mid h]|\le Dz^{-3}m^{-3/2}.
+$$
+
+The residual second-order term is $O(z^{-2}m^{-2})$. The conditional expectation is a finite sum determined by $h$. The corresponding degree-elevation identity and the two factorial moments have frozen proofs. [Bernstein degree elevation](lean:D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation.degree_elevation) · [Factorial moments](lean:D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation.factorial_moments)
+
+Set $m_0=\lceil L/z^2\rceil$ and $m_i=2^im_0$. The displayed coefficient difference $\Delta_i$ from $m_{i-1}$ to $m_i$ satisfies $|\Delta_i|\le d_i=DL^{-3/2}2^{-3(i-1)/2}$. Choose $L$ large enough that $S=\sum_{i\ge1}d_i<\delta/4$ and $|c_{m_0}-f|<\delta/4$. Select level $i\ge1$ with probability $2d_i$, read $m_i$ signs and return 1 with probability $1/2+\Delta_i/(2d_i)$. With the remaining probability select level zero and return 1 with probability $(c_{m_0}-S)/(1-2S)$. These probabilities lie in $[0,1]$. In expectation the lower-degree term at each level cancels the preceding coefficient. Since the expectation of $c_m$ at the sample fraction tends to $f(p)$, the output probability is exactly $\theta^2/(8z^2)$. For $s=5/4$ the geometric level weights bound the $s$th moment of the sign count by $Dz^{-2s}$. Activate the procedure with probability $tz^2$ per candidate and return zero otherwise. The bit now succeeds with probability $t\theta^2/8$, and its sign cost $W$ satisfies
+
+$$
+\mathbb EW\le Dt,\qquad \mathbb EW^s\le Dt z^{-2(s-1)} .
+$$
+
+**Accounting for weak coherences and exhausted supplies over the entire path.** Block $j$ has length $B=2^j$ and covers $B\le k<2B$. Put $t_j=\max_{B\le k<2B}r_k^2$. The retention assumption gives $H=\sup_j t_j\log(j+2)<\infty$. Use the 113-branch experiment above with $CB$ candidates per block. Retain a diagonal match with probability $1/8$. A coordinate branch uses an ideal bit of probability $t_j\theta^2/8$, retaining a success with probability $r_k^2/t_j$. When $t_j=0$ use only diagonal outcomes. The normalized law is still $q_k$. The diagonal branch alone succeeds with probability at least $b=1/(8\cdot113\cdot8)$ per candidate, so for $Cb\ge2$ the exhaustion probability in this block is at most $e^{-CbB/8}$.
+
+Reserve $PB$ independent pilot signs per real coordinate. Let $T$ be their positive fraction minus $1/2$, $\ell_j=A+8\log(j+2)$ and $\tau_j=\sqrt{\ell_j/(PB)}$. The probability that any of the 112 coordinates ever violates $|T-\theta|\le\tau_j/2$ is at most $224\sum_j e^{-\ell_j/2}$. On the good event, each active coordinate with $z=|T|\ge\tau_j$ satisfies the required scale condition. Its independent fresh signs generate exact bits. Inactive coordinates return zero and have $|\theta|\le3\tau_j/2$. Fix $\theta\ne0$, and let $J$ be the last block in which it could be inactive. Splitting the sum at $J/2$ gives $\sum_{j\le J}2^j/\log(j+2)\le D2^J/\log(J+2)$. The total probability of missing an ideal bit is therefore at most
+
+$$
+C\theta^2\sum_{j\le J}2^jt_j
+ \le DCH\,\frac{2^J\theta^2}{\log(J+2)}
+ \le DCH(A+1)/P .
+$$
+
+The missed-bit bound is zero if the coordinate is always active. At $\theta=0$ the ideal bits are already zero.
+
+Each coordinate also receives $QB$ fresh signs per block. Given a good pilot, the costs of the $CB$ candidates are independent. Choose $Q\ge2CD$. Use a union bound for any cost above $QB$ and Chebyshev's inequality for the sum of costs truncated at $QB$. Since $W^2\mathbf1_{W\le u}\le u^{2-s}W^s$, the shortage probability is at most $DCQ^{-s}t_j(Bz^2)^{1-s}$. In active blocks $z$ is comparable to $|\theta|$ and $B\theta^2\ge\ell_j/(4P)$. As $B$ doubles, the sum of $(B\theta^2)^{1-s}$ over those blocks is at most $DP^{s-1}$. This estimate remains uniform as a nonzero coherence approaches zero.
+
+Choose integers $C,A,P,Q$ in that order so the summed probabilities of candidate depletion, pilot failure, missed bits and sign shortages over all coordinates and blocks are below $\epsilon$. Couple the two experiments on the same candidate stream up to the first failure. If supplies run out, fill the rest of that block with a fixed address. Each unit of inventory costs $V=112(P+Q)+2C$ copies. Allocating $2V$ per step of the preceding block supplies the next block, and the first step also prepares its own block of length one. Thus $3V$ is a hard per-step cap. The resulting infinite-path total variation bound holds uniformly over the input states. The smallest sufficient budget remains to be determined.
+
 ### A copy lower bound at iterated-logarithm decay
 
-Suppose the retention at step $k$ satisfies $r_k^2\sim\kappa/\log\log k$ for some $\kappa>0$. Even with arbitrary quantum memory, a device required to output at each step using at most $n$ fresh copies has supremum path error at least $1-\exp(-8\kappa/n)$ over mixed inputs. For example, when $\kappa=1$, a device seeking at most 1% error on every input needs a budget of at least **796 copies per step**. A sufficient budget at this accuracy remains open. All logarithms here are natural.
+Suppose the retention at step $k$ satisfies $r_k^2\sim\kappa/\log\log k$ for some $\kappa>0$. Even with arbitrary quantum memory, a device required to output at each step using at most $n$ fresh copies has supremum path error at least $1-\exp(-8\kappa/n)$ over mixed inputs. For example, when $\kappa=1$, a device seeking at most 1% error on every input needs a budget of at least **796 copies per step**. The construction above gives a finite sufficient budget. Its optimal value remains open. All logarithms here are natural.
 
 Split the eight basis labels into two groups of four. Let $u,v$ be the uniform unit vectors on their respective groups, each with four nonzero entries equal to $1/2$. Use the inputs
 
