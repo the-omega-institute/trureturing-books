@@ -26,7 +26,7 @@ Count positive ordinates with multiplicity and extend $\Lambda$ by zero away fro
 
 `CERT / NUM` Take $m=8$ and the first hundred thousand positive ordinates in the table, enclosing each line in a ball of radius $3\cdot10^{-9}$ and using the last ordinate in the denominator. At $128$-bit precision the negatively signed, baseline-subtracted height reading lies in $(0.04781291,0.04781294)$ for base $2$ and in $(0.02824815,0.02824819)$ for base $4$. Finite readings at bases $3/2$ and $6$ lie in $(0.00001928,0.00001931)$ and $(-0.00003639,-0.00003635)$ respectively. Both limits vanish, and the finite readings have opposite signs. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-[Executable calculation](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/coherent_return.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[Executable calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/coherent_return.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-landau-register-bank"></a>
 
@@ -44,7 +44,7 @@ For each bit $j=0,\ldots,5$, weight reference $r$ by $s_j(r)=(-1)^{\lfloor r/2^j
 
 `CERT / NUM` Set $Y$ equal to the hundred-thousandth positive ordinate in Odlyzko's table. Enclose every input in a ball of radius $3\cdot10^{-9}$ and use the last row's ball in the denominator. At $128$-bit precision, evaluate the kernels for the $127$ differences $k$ and combine them into $64\times6$ reports. All $s_j(a)D_j(a)$ lie in $(0.07125,0.15423)$. Additional absolute error below $0.07125$ in each combined report therefore preserves the six signs for all $64$ counts at this table height. The calculation uses the stated zero table. Port preparation and measurement noise require a separate experimental specification. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-[Executable calculation](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/register_bank.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[Executable calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/register_bank.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-landau-quadrature-sampler"></a>
 
@@ -58,7 +58,7 @@ The factorization sums independently over the six address bits. For each fresh p
 
 `CERT / NUM` Use the same hundred thousand tabulated zero ordinates, enclosing each input in a ball of radius $3\cdot10^{-9}$. Evaluate $|P_j|$ as the product of six absolute sine or cosine factors, including their factors of two. All six values of $S_j/100000$ lie in $(2.66,3.84)$. For each $j$ obtain a conservative positive lower bound $\mu_j$ on $s_j(a)YD_j(a)/S_j$ over the $64$ counts. Given independent shots for each bit, fixed route count and ideal calibration, the probability of a wrong sign in $n_j$ trials, counting ties as failures, is at most $\exp(-n_j\mu_j^2/2)$. From least to most significant bit, take $n_j=31937,33096,29605,38940,42046,27270$. Each bound is below $1/600$, so all six signs are correct with probability above $99\%$ by the union bound. In total $202894$ preparations suffice for this protocol. Phase synthesis, frequency selection and repeated preparation of the same route are implementation requirements.
 
-[Executable calculation](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/quadrature_samples.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[Executable calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/quadrature_samples.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-landau-detuned-quadrature"></a>
 
@@ -83,7 +83,7 @@ using the continuous value at $c=0$. At $c=\pi$, the leading real part vanishes 
 
 `CERT / NUM` At the first hundred thousand tabulated positive ordinates, use $128$-bit ball arithmetic with radius $3\cdot10^{-9}$ on every input and the final row's interval for $Y$. Recompute the $127$ complex kernels and their six signed combinations at $c=\pi$. Among the $384$ real reports oriented by the expected bit sign, $220$ are positive and $164$ negative. The imaginary channel gives $384$ positive oriented reports, all in $(0.04509,0.11815)$. The quarter-turn phase adjustment thus recovers all six bits at this height with the specified calibration. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-[Executable calculation](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/detuned_quadrature.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[Executable calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/detuned_quadrature.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-zero-memory-reset"></a>
 
@@ -325,3 +325,18 @@ At denominator at most $D$, the absolute unwrapped difference is therefore at le
 The six-bit gate at $L=3$ can assign one address to each of the $64$ possible counts at $m=63$. Their closest separation in turns is $\min_{1\le k\le63}\|k\beta\|_{\mathbb R/\mathbb Z}$. The gaps around the circle add to one, so the minimum is at most $1/64$. A real axis attains $\beta=1/64$ because its absolute dot product ranges over $[0,\sqrt{30}]$. Rational unit axes are dense and approach the same supremum. Equality would require equal spacing throughout and hence a rational $\beta$.
 
 `CERT` For rational unit axes of reduced denominator at most $64$, enumeration gives $6\,822$ oriented axes and $1\,673$ distinct absolute dot products. Interval arithmetic comparing all $63$ differences gives an optimal separation of $0.01556784366126434$ turns, rounded. Two witnesses are $(-19,8,4)/21$ and $(-37,-10,-50)/63$, with closest counts differing by $7$ and $21$, respectively. A circular measurement error strictly below half the minimum separation allows nearest-neighbor recovery of the count. [Finite enumeration and replay certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394008163)
+
+<a id="mirror-arc-eight-pulse-spin-abscissa-smoothed-cutoff"></a>
+
+**After the signed trace cancels the real pole, what does a cutoff by prime product measure?** `MODEL / ARGUED` Use the [eight-segment prime register and its critical exponent](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-positive-spin-divisor). Write $z=e^{i\alpha}$ with $\operatorname{Re}z=137/150$, and set $p=2^{-\sigma},q=3^{-\sigma}$, so $p+q=1$. At each depth $m$, some binomial mass $\binom mb p^{m-b}q^b$ is at least $1/(m+1)$. Infinitely many $m$ have $|\cos(m\alpha)|\ge1/2$. At a real point $s=\sigma-\eta$, $\eta>0$, the individual term at the corresponding mode $N=2^{m-b}3^b$ has magnitude at least $2^{\eta m}/[2(m+1)]$. Unique factorization gives distinct products at distinct depths. Thus individual terms fail to tend to zero to the left, and both the ordinary and absolute abscissas of convergence in product order are $\sigma$.
+
+On the boundary let $T>0$ denote log height. Draw independent increments $\log2,\log3$ with probabilities $p,q$. Write $S_m$ for their sum, $S_0=0$, and $\tau(t)=\min\{m:S_m>t\}$. The critical weight of each word is exactly its path probability. The complex trace sum cut off at $N\le e^t$ is therefore $\mathbb E[(1-z^{\tau(t)})/(1-z)]$, whose magnitude is at most $2/|1-z|$. Its real part is the signed trace. Uniform averaging over $0\le t\le T$ weights each product by $(1-\log N/T)_+$. For $\mu=p\log2+q\log3$, the smoothed real sum $M(T)$ satisfies
+
+$$
+\left|M(T)-\tfrac12\right|\le
+\frac{2\mu/|1-z|+\log3}{T|1-z|}.
+$$
+
+Indeed, $z^{\tau(t)}=z^m$ on $[S_{m-1},S_m)$. First include full increments through $\tau(T)$. Inclusion of step $m$ depends only on $S_{m-1}\le T$, so in expectation its length can be replaced by $\mu$. The remaining geometric sum has magnitude at most $2/|1-z|$, and the final overshoot is at most $\log3$. Taking $\operatorname{Re}(1/(1-z))=1/2$ gives the bound at each finite $T$.
+
+`CERT / NUM` For $e^T=2^{100}$, the integer test $2^a3^b\le2^{100}$ admits $3237$ distinct products including the empty word. Termwise 128-bit interval evaluation gives a raw real cutoff about $1.765488687$ and triangularly smoothed value about $0.601766807$. The finite error bound above is below $0.181857$.

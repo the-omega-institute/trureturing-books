@@ -923,3 +923,73 @@ c_a\int_P\min_{\ell\le L}
 $$
 
 取 $P'\subset\operatorname{int}P$ 为更小的固定内部块；当 $V$ 的余弦坐标在 $P'$ 内时，充分大 $T$ 下 $U$ 在 $P$ 内。$\mathcal F$ 的 Lipschitz 界及 $\operatorname{dist}(z,B)^2\ge\frac12\operatorname{dist}(z',B)^2-\|z-z'\|^2$，将上式中的积分下界为 $c\int_{P'}\min_\ell\|\mathcal F(v)-b_\ell\|^2\,dh(v)-C_a\rho_T^2$。前文的 Jacobian 与圆盘覆盖论证在 $P'$ 上给出 $c_a/L$。故符号前两标记下界为 $c_a/L-C_a\rho_T^2$；精确成对模拟在 $L^2$ 处给出符号后下界 $c_a/L^2-C_a\rho_T^2$。所有其他计数的差距非负，乘以实际 $\Pr(J_T=2)$ 即得所述下界。最后令 $\rho_TL^{\alpha_o/2}$ 小于充分小常数，同时控制上下界，即得更大的充分增长范围。
+
+## 六素数门址的有限高度证明 {#ou-six-prime-address-cutoff-proof}
+
+沿用六素数一节的随机制备、可见记录 $Y$、活跃维数 $d$ 和观测计数 $J_T$。活跃余弦向量记为 $X(u)$，单标记似然比为 $r_y(X(u))$。该节已证明 Haar 对数似然的有界密度和 Haar 网格上界。 [制备与风险界](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-address-rank-risk)
+
+两标记下界利用凸性。令 $R_2$ 为第二完整标记的似然比，$\eta$ 为 $H_1$ 下 $1/R_2$ 的律。换测度给
+
+$$
+\Phi(r)=\mathbb E_0|rR_2-1|=\int|r-t|\,d\eta(t).
+$$
+
+若 $R_2$ 在 $H_0$ 下的密度是 $g$，则 $\eta$ 的密度是 $g(1/t)/t^3$，在 $1$ 附近有正下界。选定紧区间 $I$ 包含 $1$ 且位于此邻域，故 $\Phi''\ge c_a>0$（分布意义）。两标记 Bayes 风险为 $1/2-\mathbb E_0|R_1R_2-1|/4$；将第一似然比替换成其单元均值的风险损失，正是 $\Phi$ 的 Jensen 差的四分之一。
+
+取足够小的中央余弦盒 $P\subset(-1,1)^d$，使所有 $r_y(P)$ 都在 $\operatorname{int}I$。披露第二标记全部信息及第一标记是否属于 $P$；在 $P$ 外也披露第一标记全部信息，在 $P$ 内仅保留其 $Y$ 与标签。这是原标签实验的加细，其风险差仍下界原差。前置时，$H_0$ 下每个标签在 $P$ 内的余弦均值 $c_\ell$ 不依赖 $y$，所以
+
+$$
+\sum_y\pi_y|r_y(x)-r_y(c_\ell)|^2
+=\beta^2(x-c_\ell)^\top K(x-c_\ell).
+$$
+
+空单元任取中心。$K$ 的最小活跃特征值为正，Haar 余弦密度在 $P$ 上有正下界。因而即使编码随机化，损失仍至少是 $c_a\int_P\min_{\ell\le L}\|x-c_\ell\|^2\,dx$。半径为 $r$ 的 $L$ 个球至多覆盖 $Lv_dr^d$ 体积；取它等于 $|P|/2$，未覆盖的一半体积贡献至少 $r^2|P|/2$，给出 $c_aL^{-2/d}$。后置时固定第一标记的一个有正质量的 $y$，只在 $r_y$ 的一个小区间内作同样加细；该标量的密度有正下界，一维覆盖给 $c_aL^{-2}$。其余计数的数据处理损失均非负，乘以 $\Pr(J_T=2)$ 得 Haar 下界。
+
+**有限高度的相位控制。** 对活跃的 $d=3$ 或 $6$ 个素数，令 $\mu_T$ 为实际角向量律，$h_d$ 为环面 Haar，$N(T)$ 为计解析重数的正纵坐标总数。环面距离采用各坐标最短角距离的最大值。取 $H=\lfloor c_0\log T\rfloor$，使 $H\sum\log p_j\le\frac14\log T$。非零频率 $\|k\|_\infty\le H$ 对应素数乘积，必要时倒置，写成 $z=A_0/B_0>1$，其中 $A_0,B_0\le T^{1/4}$。有 $\log z\ge1/A_0$；若 $Q$ 是 C.1 中最近的素数幂且 $z\ne Q$，则
+
+$$
+|\log(z/Q)|\ge(2A_0)^{-1},\qquad
+\left|\int_0^T e^{it\log(z/Q)}\,dt\right|\le4A_0.
+$$
+
+对所有实数 $z>1$ 和 $T\ge2$，C.1 取最近素数幂时的余项至多为 $10^6[z\log^2(3zT)+\log(2T)/\log z]$。这里 $z\le A_0\le T^{1/4}$ 且 $1/\log z\le A_0$，故余项为 $O(T^{1/4}\log^2T)$。用 RH 除以 $\sqrt zN(T)$ 后，每个频率的余项是 $O(T^{-3/4}\log T)$。唯一分解说明共振只在单素数轴上；第 $j$ 轴的主项为 $-T(\log p_j)p_j^{-|k_j|/2}/(2\pi N(T))$。$O(H^d)$ 个余项绝对求和，加上轴向几何级数，得到总量
+
+$$
+O\bigl(H^dT^{-3/4}\log T+1/\log T\bigr)=O(1/\log T).
+$$
+
+沿用 Appendix G 的归一化平方 Fejér 核 $k_n=F_n^2/\int F_n^2$，$n=\lfloor H/2\rfloor$，取 $d$ 重乘积。它的 Fourier 系数绝对值至多一，频率支撑在上述盒内，故 $f_T=\mu_T*k_n^{\otimes d}$ 满足 $\|f_T-1\|_\infty=O(1/\log T)$。一维估计 $k_n(t)\le Cn(1+n|t|)^{-4}$、$k_n(t)\ge cn$（$|t|\le1/n$）及一阶矩 $O(1/n)$ 逐坐标成立。由此 $W_1(\mu_T,h_d)=O(1/\log T)$；固定素数轴上的 $\cos u_j$ 均值为 $-(\log p_j)/(\sqrt{p_j}\log T)+o(1/\log T)$，给出匹配下界。
+
+还需有界位移，而非只控平均位移。核在原点附近的下界和 $f_T\le2$ 使任意边长 $1/n$ 的小盒质量至多 $C/n^d$。对这些小盒求和，乘积核在 $\|\cdot\|_\infty>M/n$ 外的卷积尾至多
+
+$$
+C\sum_{\max|j_k|>M-2}\prod_{k=1}^d(1+|j_k|)^{-4}\le CM^{-3}.
+$$
+
+固定 $M$ 使 $CM^{-3}\le1/4$。由 $1/2\le f_T\le2$，归一化前的截断卷积密度介于 $1/4$ 与 $2$。截断核的质量至少是原核在半径 $1/n$ 立方体内的质量，因此有正常数下界。将截断核归一化后得到耦合 $(U,V)$，其中 $U\sim\mu_T$，$V\sim\nu_T$，且 $c h_d\le\nu_T\le C h_d$、$\|U-V\|_\infty\le\rho_T$。两假设下以 $r_y(U)$ 或 $1$ 提升此耦合；因 $r_y\in[1-a,1+a]$，$V$ 的带标记律与相应 Haar 律上下可比。
+
+记 $W_m(U,Y)=\sum_{j=1}^m\log r_{Y_j}(X(U_j))$。用正文所定网格时，真实检验分歧仍要求 $|W_m(U,Y)|\le C_am\delta$。而抖动改变对数总分至多 $C_am\rho_T$，所以该事件的概率至多 $C_a^m m(\delta+\rho_T)$。超额风险被积函数仍由 $C_a^m m\delta$ 控制。用同一二项指数矩求和，即得有限高度上界 $C_{a,\Lambda}(\delta^2+\rho_T\delta)$。
+
+为迁移下界，令 $\eta_T$ 为真实第二标记的逆似然比在 $H_1$ 下的律。倒数映射 Lipschitz、提升律可比和 Haar 密度正下界给出，对 $I$ 内每个子区间 $B$，
+
+$$
+\eta_T(B)\ge c_a(|B|-C_a\rho_T)_+.
+$$
+
+具体地，将两端各缩进 $C_a\rho_T$ 后，$V$ 的逆似然比落在缩小区间就迫使 $U$ 的值落在 $B$。置 $\Phi_T(r)=\int|r-t|\,d\eta_T(t)$。对任意 $r,b\in I$ 和支撑斜率 $d_b\in\partial\Phi_T(b)$，各绝对值的 Bregman 余项非负；位于 $r,b$ 间中间一半的结点贡献至少 $|r-b|/2$。于是
+
+$$
+\Phi_T(r)-\Phi_T(b)-(r-b)d_b
+\ge c_a|r-b|^2-C_a\rho_T^2.
+$$
+
+这也包含原子：在 $t=b$ 的斜率取 $[-1,1]$ 中相应值，余项仍非负。对每个标签取真实 $H_0$ 单元均值，积分消去线性项；误差按单元质量加权，总质量至多一，没有 $L\rho_T^2$ 因子。前置时继续用 $K$ 恒等式。取更小的中央盒 $P'\Subset P$；若 $X(V)\in P'$，则充分大 $T$ 时 $X(U)\in P$。对任意中心集 $\mathcal B$，
+
+$$
+\operatorname{dist}(X(U),\mathcal B)^2
+\ge\tfrac12\operatorname{dist}(X(V),\mathcal B)^2-C_a\rho_T^2.
+$$
+
+$\nu_T\ge c h_d$ 和盒内覆盖下界因而给 $c_aL^{-2/d}-C_a\rho_T^2$。后置时固定一个正质量的 $y$，在加细区间内部取正长度的区间 $I'$。若 $Y=y$ 且 $r_y(X(V))\in I'$，则由 Lipschitz 界，充分大 $T$ 时 $r_y(X(U))$ 落入加细区间。应用标量平方距离不等式和 $I'$ 上的 Haar 似然比密度正下界，得到 $c_aL^{-2}-C_a\rho_T^2$。这证明实际两标记下界，随后乘以实际 $\Pr(J_T=2)$。
+
+最后，最优风险的极限不能仅由某个固定编码的极限代替。对相位耦合，将任意源核搬运为 $\overline Q(\ell\mid V)=\mathbb E[Q(\ell\mid U)\mid V]$；后置逐 $y$ 作此操作。前置约束被保持。$H_0$ 输出律一致，$H_1$ 单标记总变差误差至多 $C_a\mathbb E\|U-V\|$。完整观察可共同增广为 $(U,V,Y)$，同样估计适用。独立张量化并平均计数后，每个最优风险的误差至多 $C_a\lambda_T W_1(\mu_T,h_d)$，一致于 $L$；反向搬运并取下确界给出两边不等式。二项计数到 $\operatorname{Pois}(\lambda)$ 的总变差至多 $K_Tp_T^2+|\lambda_T-\lambda|$，风险误差至多其一半，因此固定 $L$ 的实际最优值确实收敛。又 $\Pr(J_T=2)\to e^{-\lambda}\lambda^2/2>0$；令 $\rho_TL^{q_o/2}$ 为充分小常数，就得到声明的联合范围。

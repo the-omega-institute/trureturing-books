@@ -572,3 +572,298 @@ $$
 两种精确算法核对全部 $48$ 个分量矩、$199$ 个幂矩和正质量、$39601$ 个首截止核项、深层完整核、全部 $487$ 个预算和中心逆区间常数。幂基积分、有理求逆及秩一逆更新，与分圆递归、二项倒数和、插值、移位矩、逐截止新做的无分数正 LDL 求解完全一致；每次 Bareiss 除法精确、枢轴为正、求解残差为零。这是同一工作者的两种大型算术算法。独立评审核对较小的周期数组、Abel 恒等式、边界项及全部 $38682$ 个原始移位；它不构成大型矩或矩阵逆计算的独立重放，也不是 Lean 验证。[推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7356)。
 
 此证书说明精度与尾项结构须分别处理。旧一次包络保留全候选障碍，旧三次包络保留首截止失败和最终控制；七阶包络则控制全部可逆截止。它们的中点各不相同；这些固定维数证书不比较实际误差的大小，不给出增长维数的 Nyman 稠密性、零点单重性、Hecke／Dedekind／Artin GRH 或独立 RH 证明。
+
+## 增加一个方向：锚能量小于一仍不足 {#sec-appm-nyman-k26-first-cutoff-obstruction}
+
+二十五函数的全截止证书不能直接传给更高维空间。增加第二十六个原生函数后，即使新盒中每个锚误差的首截止能量都小于一，完整方向误差仍可超过一。原因是 Gram 截断位移与锚误差之间的混合项。本节给出这一失败的具体允许端点，接续上节的周期尾界；这是**手工推导，未在 Lean 中形式化**，不使用另行冻结的经典 RH 定理。
+
+### 同一原生模型，重新计算的包络
+
+在实空间 $L^2(0,\infty)$ 中取 $\rho_k(u)=\{1/(ku)\}$、$Tc=\sum_{k=1}^{26}c_k\rho_k$，令 $Z_0$ 的列为 $e_k-e_1/k$，$2\le k\le26$。约束仍是 $\sum_kc_k/k=1$，不是 Hilbert 单位范数。在开单元 $1/(j+1)<u<1/j$ 上，$TZ_0=v_j=((j\bmod k)/k)_{k=2}^{26}$；在一以上为零，单元端点为零测集。重定义
+
+$$
+\begin{aligned}
+A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&A&=\lim_M A_M,&\mathsf J_M&=A_M^{-1},\\
+q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),&
+B&=\sum_{k=2}^{26}\left(\frac{k-1}{k}\right)^2,&
+0&\preceq A-A_M\preceq(B/M)I.
+\end{aligned}
+$$
+
+首 $25$ 行独立：行关系的第二十六坐标给出 $\sum_{j=1}^{25}jc_j=0$，其余坐标给出 $\sum_j\lfloor j/k\rfloor c_j=0$；按 $k=25,\ldots,2$ 降序消元，再消去 $c_1$。所以恰在整数 $M\ge26$ 时可逆，尾界来自有界留数范数与伸缩权重和。
+
+复用上节的 $P_k,R_k,K,G^{\pm},H_{25,7}^{\pm}$，保留七阶 $\Phi_{25}$、六十三阶 $P_{23}$ 及三次 $\Phi_{20},\Phi_{21},\Phi_{22}$。在 $0\le x\le1$ 上只增加
+
+$$
+\begin{aligned}
+\Phi_{26}(x)&=\sum_{r=0}^{12}(-x)^r=\frac{1+x^{13}}{1+x},&
+S_{26}&=S_{25}\Phi_{26},&Q_k&=R_kS_{26}/P_k,\\
+z_{26}&=1-\Phi_{26}\in[0,1/2],&h_{26}^-&=1+z_{26},&h_{26}^+&=1+z_{26}+2z_{26}^2,\\
+\Phi_{26}h_{26}^-&=1-z_{26}^2,&
+\Phi_{26}h_{26}^+-1&=z_{26}^2(1-2z_{26})\ge0,\\
+H_{26}^{\pm}&=H_{25,7}^{\pm}h_{26}^{\pm},&H_{26}^-&\le1/S_{26}\le H_{26}^+.
+\end{aligned}
+$$
+
+因为 $x^{13}\le x$、$1+x\le2$，有 $1/2\le\Phi_{26}\le1$。每个 $P_k$ 整除 $S_{26}=\prod_{d=2}^{26}\Phi_d$；其次数为 $211$，每个非负的 $Q_k$ 次数为 $210$。周期仍为 $S_{26}(1)=26771144400$，并未增加；分母中 $P_4$ 已合并 $\Phi_2\Phi_4$，不重复加入 $\Phi_2$ 或 $P_{26}$。原生生成级数与 Tonelli 给出 $q=\int_0^1Q(x)K(x)/S_{26}(x)\,dx$。重建
+
+$$
+\begin{aligned}
+L&=\tfrac12t(1+t+2t^2)G^-(t)H_{26}^-(t^4),&
+U&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{26}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt.
+\end{aligned}
+$$
+
+倒数乘积次数为 $2867,3078$；$D,m$ 次数为 $12327$，全部 $50$ 个分量被积式次数至多 $13170$。完整 Jacobian 是 $4t^3$。共同的 $24$ 个中点坐标全部改变，另有一个新坐标；旧证书继续使用各自原来的中点。
+
+令 $\beta_i(x)=\binom{210}{i}x^i(1-x)^{210-i}$，$Q=Z\beta$，并定义
+
+$$
+\begin{aligned}
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt\quad(0\le i\le210),&b&=Z\omega,\\
+\mathcal C_{26}&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{26}&=\{Z\eta:|\eta_i|\le\omega_i\},&
+q-\widehat q&\in\mathcal C_{26}\subseteq\mathcal B_{26},\qquad\pm b\in\mathcal C_{26}.
+\end{aligned}
+$$
+
+求积与倒数残差给出 $L\le K(t^4)/S_{26}(t^4)\le U$。取可测比值 $(K(t^4)/S_{26}(t^4)-m)/D$，在 $D=0$ 处取零，即得实际误差归属；常值选择给出两个端点。由 $D\ge0$、$D(0)=1/16$ 及内部 Bernstein 正性，全部 $211$ 个质量严格正。
+
+### 保留混合项的两个端点
+
+令 $y=\mathsf J_{26}\widehat q$、$u=\widehat q+e$，对该固定候选定义
+
+$$
+\begin{aligned}
+\mathcal F_{26}(e)&=(Ay-u)^{\top}A^{-1}(Ay-u)
+ =y^{\top}Ay-2y^{\top}u+u^{\top}A^{-1}u,\\
+w_e&=T(e_1-Z_0A^{-1}u),&r&=e_1-Z_0y,&
+\mathcal F_{26}(e)&=\lVert Tr-w_e\rVert_2^2.
+\end{aligned}
+$$
+
+仿射配方说明，只有在 $e=q-\widehat q$ 时，$w_e$ 才是实际的最小范数方向。合成允许端点不等同于实际误差。对任意正定 $J$，完整有符号代价为
+
+$$
+e^{\top}Je\le W(J)=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_i\omega_j
+\qquad(e\in\mathcal B_{26}).
+$$
+
+首截止核的 $44521$ 个有序项中有 $50$ 个负项，最小值为 $-629274360$，不可省去其代价。精确有理界为
+
+$$
+\begin{aligned}
+0.99017887&<b^{\top}\mathsf J_{26}b<0.99017888,\\
+0.99017894&<W(\mathsf J_{26})<0.99017895<1,\\
+0.00000007&<W(\mathsf J_{26})-b^{\top}\mathsf J_{26}b<0.00000008.
+\end{aligned}
+$$
+
+但这还没有计算 Gram 位移。将上节 CRT 均值、有限 Abel 恒等式及其边界项应用到全部 $325$ 个新留数对，范围改为 $2\le k,l\le26$，短周期至多 $650$。在 $N=4096$，重新计算得到 $R_N=1735862757787/23902807500$。令 $A_c=A_N+\mu/N$、$\delta=R_N/[N(N+1)]$、$A_\pm=A_c\pm\delta I$。精确正 LDL 求解给出 $A_-\succ0$，于是 $A_-\preceq A\preceq A_+$，逆序也成立。对 $u=\widehat q+\sigma b$，$\sigma\in\{-1,1\}$，有
+
+$$
+y^{\top}A_-y-2y^{\top}u+u^{\top}A_+^{-1}u
+ \le\mathcal F_{26}(\sigma b)\le
+y^{\top}A_+y-2y^{\top}u+u^{\top}A_-^{-1}u.
+$$
+
+两次完整计算给出
+
+| 允许端点 | 完整平方误差的严格下界 | 严格上界 |
+| --- | ---: | ---: |
+| $-b$ | $1.06116623$ | $1.06124288$ |
+| $+b$ | $0.88859346$ | $0.88881931$ |
+
+中心对称的误差体并不使完整误差对称。由 $A_{26}y=\widehat q$，相减得
+
+$$
+\mathcal F_{26}(-b)-\mathcal F_{26}(b)
+ =4b^{\top}A^{-1}(A-A_{26})y>0.17234692.
+$$
+
+最后一个不等式来自两个完整端点界，不是从分量符号猜得。它量化了遗漏混合项会掩盖的差异。因此，此中点与包络的“对全部 $M\ge26$、全部允许误差，完整误差小于一”断言在首截止已失败。
+
+### 一个不需要大矩阵逆夹逼的短证书
+
+同一组精确矩还支持一个直接原生下界。固定 $N=256$、$u=\widehat q-b$，取以下有理向量，坐标按 $k=2,\ldots,26$ 排列：
+
+$$
+\zeta=\frac1{1000}(-8,-8,-2,-19,0,-9,-16,-13,13,0,6,-62,
+ 33,31,32,13,33,29,31,27,37,28,47,41,224)^{\top}.
+$$
+
+正平方配方给出 $u^{\top}A^{-1}u\ge2\zeta^{\top}u-\zeta^{\top}A\zeta$。结合 $A_{256}\preceq A\preceq A_{256}+(B/256)I$，保留完整交叉项与尾项扣除，得到
+
+$$
+\begin{aligned}
+\mathcal F_{26}(-b)&\ge L_{\mathrm{short}},\\
+L_{\mathrm{short}}&=\sum_{j=1}^{255}
+ \frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta)^2}{j(j+1)}
+ -2(y-\zeta)^{\top}u-\frac B{256}\lVert\zeta\rVert^2,\\
+1.04945557&<L_{\mathrm{short}}<1.04945558.
+\end{aligned}
+$$
+
+这只需要首截止求解和 $255$ 个原生行和，已足以证明越过一；较精细的周期夹逼提供上表的更强范围。显式向量一旦固定，下界不依赖它的选择方法。
+
+幂基积分与直接有理求逆，以及分圆递归、二项倒数展开、插值、移位矩与无分数正 LDL 求解，精确匹配全部 $50$ 个分量矩、$211$ 个正质量、$44521$ 个核项及两个完整端点夹逼，求解残差均为零。这是同一工作者的两种大型算法；短证书也由同一工作者计算。另行独立评审核对解析推导、全部 $325$ 个 CRT 均值、原生秩与有限 Abel 边界项，共 $358$ 个小恒等式检查；没有独立重放大型矩、核枚举或数值端点。[推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7406)。
+
+结论只排除这一固定包络、中点和首截止的统一保证。它不下界实际误差，不排除全部候选、更大截止或更紧包络，也不推翻上节二十五函数的全截止证书。增长维数的 Nyman 稠密性仍需另外证明；这里不产生零点单重性、Hecke／Dedekind／Artin GRH 或独立 RH 证明。
+
+### 三次倒数修复：从首截止到无限尾部 {#sec-appm-nyman-k26-cubic-certificate}
+
+上述失败定位在固定的一阶包络与中点。只提高 $\Phi_{26}$ 的倒数精度，重新计算中点和全部质量，便可证明
+
+$$
+\mathcal F_M^{(3)}(e)<\frac{49991871}{50000000}=0.99983742<1
+\qquad(M\ge26,\ e\in\mathcal B_{26}^{(3)}).
+$$
+
+截止仍为整数；这是**手工推导，未在 Lean 中形式化**。下标或上标 $3$ 专指本小节的三次包络，不覆盖前述一阶输入。原生 $A_M,A,\mathsf J_M,Q,Z,B$ 不变，保留七阶 $\Phi_{25}$、六十三阶 $P_{23}$、三次 $\Phi_{20},\Phi_{21},\Phi_{22}$ 及其他倒数因子。写 $z=z_{26}$，定义
+
+$$
+\begin{aligned}
+h_{26,3}^-&=1+z+z^2+z^3,&h_{26,3}^+&=h_{26,3}^-+2z^4,\\
+\Phi_{26}h_{26,3}^-&=1-z^4,&
+\Phi_{26}h_{26,3}^+-1&=z^4(1-2z)\ge0,\\
+h_{26,3}^--h_{26}^-&=z^2+z^3,&
+h_{26}^+-h_{26,3}^+&=z^2(1+z)(1-2z)\ge0,\\
+H_{26,3}^{\pm}&=H_{25,7}^{\pm}h_{26,3}^{\pm},&
+H_{26,3}^-&\le1/S_{26}\le H_{26,3}^+.
+\end{aligned}
+$$
+
+因 $0\le z\le1/2$，这些残差同时证明倒数界与嵌套；嵌套本身不控制改变中点后的完整误差。以 $H_{26,3}^{\pm}$ 代入前述求积，明确写成
+
+$$
+\begin{aligned}
+L_3&=\tfrac12t(1+t+2t^2)G^-(t)H_{26,3}^-(t^4),&
+U_3&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{26,3}^+(t^4),\\
+D_3&=(U_3-L_3)/2,&m_3&=(U_3+L_3)/2,\\
+b_3&=\int_0^1 4t^3D_3(t)Q(t^4)\,dt,&
+\widehat q_3&=\int_0^1 4t^3m_3(t)Q(t^4)\,dt,\\
+\omega_{3,i}&=\int_0^1 4t^3D_3(t)\beta_i(t^4)\,dt,&b_3&=Z\omega_3.
+\end{aligned}
+$$
+
+倒数乘积次数变为 $2891,3102$，$D_3,m_3$ 次数均为 $12423$，全部 $50$ 个分量被积式次数至多 $13266$。保留完整 Jacobian $4t^3$，重算全部 $25$ 个中点坐标和 $211$ 个 Bernstein 质量；不沿用旧中点。定义
+
+$$
+\begin{aligned}
+\mathcal C_{26}^{(3)}&=\left\{\int_0^1 4t^3D_3(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{26}^{(3)}&=\{Z\eta:|\eta_i|\le\omega_{3,i}\},&
+q-\widehat q_3&\in\mathcal C_{26}^{(3)}\subseteq\mathcal B_{26}^{(3)},\qquad
+\pm b_3\in\mathcal C_{26}^{(3)}.
+\end{aligned}
+$$
+
+归属证明仍取 $(K(t^4)/S_{26}(t^4)-m_3)/D_3$，分母为零处取零。$D_3\ge0$、$D_3(0)=1/16$ 和内部 Bernstein 正性使全部新质量严格正。对 $y_M^{(3)}=\mathsf J_M\widehat q_3$，完成平方给出
+
+$$
+\begin{aligned}
+\mathcal F_M^{(3)}(e)&=(Ay_M^{(3)}-\widehat q_3-e)^{\top}
+ A^{-1}(Ay_M^{(3)}-\widehat q_3-e),\\
+\mathcal F_M^{(3)}(q-\widehat q_3)&=
+ \left\lVert T(e_1-Z_0y_M^{(3)})-w_*\right\rVert_2^2,&
+w_*&=T(e_1-Z_0A^{-1}q),\\
+e^{\top}Je&\le W_3(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{3,i}\omega_{3,j}
+ \quad(e\in\mathcal B_{26}^{(3)}).
+\end{aligned}
+$$
+
+首截止核不变，仍有 $50$ 个负有序项，最小值 $-629274360$；新的有理界为 $0.93181424<b_3^{\top}\mathsf J_{26}b_3<0.93181425$、$0.93181430<W_3(\mathsf J_{26})<0.93181431$。这仍只是锚能量。沿用 $N=4096$ 的完整逆序夹逼，重算端点得到
+
+$$
+\begin{aligned}
+0.99978444&<\mathcal F_{26}^{(3)}(-b_3)<0.99985690,\\
+0.83651707&<\mathcal F_{26}^{(3)}(b_3)<0.83673069.
+\end{aligned}
+$$
+
+两个端点成功仍不代替整盒证明。将[模数对的 CRT／Abel 论证](#sec-appm-nyman-k25-seventh-order-certificate)用于本节全部 $325$ 对，短周期至多 $650$，得到
+
+$$
+\begin{aligned}
+R_{8192}&=\frac{2624340467057}{37182145000},&
+R_{\mathrm{glob}}&=\frac{179589606389}{1859107250}<97,&
+U_\mu&=\frac{309370873937}{55870214400}<\frac{277}{50}.
+\end{aligned}
+$$
+
+这里 $R_N$ 使用相位 $N$ 的部分和，$R_{\mathrm{glob}}$ 使用循环移位不变的原始部分和极差；两者都保留有限 Abel 边界项，再令边界项趋零。它们给出相同形式的 Loewner 夹逼与相位统一尾界，无须枚举完整共同周期。
+
+**有限截止保留每个混合项。** 取 $N=8192$、$d_M=y_M^{(3)}-y_N^{(3)}$。前述完整展开适用于新的中点和质量：
+
+$$
+\begin{aligned}
+\mathcal F_M^{(3)}(e)&\le e^{\top}\mathsf J_Ne-2d_M^{\top}e
+ +d_M^{\top}A_Nd_M+(y_M^{(3)})^{\top}(A-A_N)y_M^{(3)}\\
+ &\le W_3(\mathsf J_N)+2\sum_i\omega_{3,i}|(Z^{\top}d_M)_i|
+ +d_M^{\top}A_Nd_M\\
+ &\qquad+\frac{(y_M^{(3)})^{\top}\mu y_M^{(3)}}N
+ +\frac{R_N\lVert y_M^{(3)}\rVert^2}{N(N+1)}.
+\end{aligned}
+$$
+
+逐一精确计算 $26\le M\le511$ 的全部 $486$ 个有理预算，唯一最大值在 $M=26$，位于 $(0.99983741,0.99983742)$。参考核有 $14$ 个负有序项，尾部所用 $\mathsf J_{512}$ 核有 $16$ 个；上述绝对代价保留了它们。粗各向同性充分预算的峰值反而在 $M=28$，位于 $(1.02275613,1.02275614)$，但直接完整端点夹逼为 $0.99940824<\mathcal F_{28}^{(3)}(-b_3)<0.99949252$。粗上界越过一没有证明障碍，也没有定位实际误差的最大处。
+
+**一个中心逆区间控制所有剩余截止。** 重算
+
+$$
+\begin{aligned}
+L_0&=(A_{16384}+(B/16384)I)^{-1},&\mathcal D_0&=\mathsf J_{512}-L_0,\\
+R_0&=\max_k\sum_l|\mathcal D_{0,kl}|,&
+y_c&=(\mathsf J_{512}-\mathcal D_0/2)\widehat q_3.
+\end{aligned}
+$$
+
+对 $M\ge512$，逆序给出 $0\preceq\Delta_M=\mathsf J_{512}-\mathsf J_M\preceq\mathcal D_0\preceq R_0I$。复用前述标量极化证明，令 $T_0=\mathcal D_0/2-\Delta_M$，则 $-\mathcal D_0/2\preceq T_0\preceq\mathcal D_0/2$，并对任意 $w$、$t>0$ 有
+
+$$
+4t|w^{\top}T_0\widehat q_3|
+ \le w^{\top}\mathcal D_0w+t^2\widehat q_3^{\top}\mathcal D_0\widehat q_3,
+\qquad
+\lVert y_M^{(3)}-y_c\rVert^2
+ \le\frac{R_0}{4}\widehat q_3^{\top}\mathcal D_0\widehat q_3.
+$$
+
+优化 $t$ 后取 $w=T_0\widehat q_3$ 即得后一式；零情形由极限处理，不要求矩阵可交换或 $\mathcal D_0$ 可逆。精确向外舍入给出
+
+$$
+\begin{aligned}
+W_3(\mathsf J_{512})&<\frac{44957583}{50000000},&R_0&<695,&
+\widehat q_3^{\top}\mathcal D_0\widehat q_3&<\frac{583747}{100000000},\\
+\lVert y_c\rVert&<\frac{921}{500},&
+\sqrt{695\cdot\frac{583747}{100000000}}&<\frac{20143}{10000},&
+\lVert y_M^{(3)}\rVert&<\frac{56983}{20000}.
+\end{aligned}
+$$
+
+完整误差恒等式仍保留所有混合项：
+
+$$
+e^{\top}\mathsf J_Me+(y_M^{(3)})^{\top}(A-A_M)y_M^{(3)}-\mathcal F_M^{(3)}(e)
+ =(\widehat q_3+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q_3+e)\ge0.
+$$
+
+因此，对每个 $M\ge512$、$e\in\mathcal B_{26}^{(3)}$，
+
+$$
+\begin{aligned}
+\mathcal F_M^{(3)}(e)&<\frac{44957583}{50000000}
+ +\left(\frac{56983}{20000}\right)^2
+ \left(\frac{277}{50M}+\frac{97}{M(M+1)}\right)\\
+ &\le\frac{5200510618610039}{5253120000000000}<0.98998512<1.
+\end{aligned}
+$$
+
+这里只使用两个标量倒数因子随 $M$ 递减，不假设完整误差单调。合并 $486$ 个有限预算，便得到本小节开头对所有可逆截止与整盒误差的界；实际误差归属给出同样的实际方向保证。
+
+两种精确算法匹配全部 $50$ 个分量矩、$211$ 个正质量、$44521$ 个首截止核项、全部有限预算和中心逆区间输入。幂基积分与秩一逆更新，对照分圆递归、二项展开、节点插值、移位矩和逐截止重新进行的无分数正 LDL 求解；求解残差均为零。这是同一工作者的两种大型算术算法。另行独立解析评审核对倒数残差、原生秩、CRT／Abel 与中心逆区间论证，并通过 $5026$ 个小型精确断言；它没有独立重放大型矩、质量、核或全部数值预算，也不构成 Lean 验证。[推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7446)。
+
+三次修复保留一阶包络原有的中点及失败证明。新旧中点不同，不能由包络嵌套排序实际误差；两个合成端点也没有被认定为真实误差。这个固定二十六函数空间的界不证明增长维数的 Nyman 稠密性、零点单重性、Hecke／Dedekind／Artin GRH 或独立 RH 证明，推导不使用另行冻结的经典 RH 定理。

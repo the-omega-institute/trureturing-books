@@ -191,6 +191,14 @@ $$
 
 `ARGUED` 按顺序取整矩阵 $IIY,IYX,XYZ,YIZ,YXX,YZX,ZYZ$ 为 $J_1,\ldots,J_7$，并置表示克罗内克积。$I=I_2$，$X$ 交换两个坐标，$Y(x,y)=(-y,x)$，$Z(x,y)=(x,-y)$。 输入 $e_0$、两拍间的对角去相干和输出读数均使用这一张量积的字典序坐标基。给定四行整数 $(1,2,2,2,2,4,4)$、$(1,2,2,4,4,2,2)$、$(1,4,4,2,2,2,2)$、$(5,2,2,2,2,2,2)$，任选一行 $b$、三位字 $t$ 和符号 $s$。令 $a_j=s(-1)^{t\cdot j}b_j/7$，其中 $j=1,\dots,7$ 用三位二进制表示，内积模二。门取 $7(I+\sum_j a_j J_j)$。每行平方和为 $49$，每列平方和为 $28$，沃尔什正交性给出 $\mathbb E[aa^\top]=I_7/7$。独立重抽地址时，回返概率恒为 $2/7$；保留同一带符号地址时，回返概率为 $1507\eta/4802$。两者在 $\eta=1372/1507$ 精确相交。采用复算中列出的张量基，以零起编号，此时读到第 $3,5,7$ 槽中任一槽的概率，在保留地址时仍多出 $810/73843$。因此，同一次观察可用另外三个槽检验单个回返端口遗漏的路径记忆。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410703509)
 
+<a id="mirror-arc-qomega-rational-throat-nonattainment"></a>
+
+`MODEL` 另一个有限帧的例子来自[《量子几何》§39.11](https://github.com/the-omega-institute/trureturing-books/blob/03e01e63d49d9c258fb7c53342ff51c737c1ed70/books/quantum-geometry/zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)的八槽寄存器。采用如下穿喉模型：把非对角元乘 $c=2/3$，再将所得矩阵 $\sigma$ 更新为 $\sigma^2/\operatorname{Tr}(\sigma^2)$。用 $J$ 表示八阶全一矩阵。从等幅态出发，帧始终为 $((1-x)I+xJ)/8$，其中 $x_0=1$。每一拍都使用同一组 $8\times8=64$ 个矩阵位置。
+
+`ARGUED` 由 $J^2=8J$，每拍给出 $x_{n+1}=f(x_n)=(12x_n+24x_n^2)/(9+28x_n^2)$，首拍为 $36/37$。正不动点 $u=(6+\sqrt{57})/14$ 无理。对 $u<x\le1$ 有 $u<f(x)<x$。因 $u>24/25$，在 $[u,1]$ 上对导数 $(4/3)(1-2x/3)(1+14x/3)/(1+28x^2/9)^2$ 逐因子取界得 $0<f'(x)\le1062500/5841889<1/5$。
+
+`ARGUED` 于是 $0<x_n-u\le(1-u)5^{-n}$。任一既约 $p/q\in[0,1]$ 满足 $|28p^2-24pq-3q^2|\ge1$。将二次式按 $u$ 分解，利用 $0<28(p/q+u)-24<32$，得 $|p/q-u|>1/(32q^2)$。因此精确保存第 $n$ 拍的 $x_n$ 需要既约分母 $q_n>\sqrt{5^n/[32(1-u)]}$。这个模型每拍使用同一组 $64$ 个胞，误差逐拍收缩，精确分母所需的位数至少线性增长。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7412696532)
+
 <a id="mirror-arc-qomega-resampled-seven-axes"></a>
 
 **一步读数相同，第二步复用选中的带符号门或从同一组门中独立重抽，平均回返读数相差多少？** `MODEL` 按顺序取整矩阵 $IIY,IYX,XYZ,YIZ,YXX,YZX,ZYZ$ 为 $J_1,\ldots,J_7$，并置表示克罗内克积。$I=I_2$，$X$ 交换两个坐标，$Y(x,y)=(-y,x)$，$Z(x,y)=(x,-y)$。 它们均为斜对称正交矩阵，且两两反对易。每个带符号的射影门 $I_8\pm J_i$ 都有整数项，把任意非零实输入 $x\in\mathbb R^8$ 送到与 $x$ 的保真度为 $1/2$ 的射线。若连续使用同一个带符号门，两步后的射线与输入正交，四步后回到输入射线。若每一步独立等概率重抽十四个带符号门，对同一个纯态，第二步回返的平均保真度为 $2/7$，第四步为 $53/343$。
@@ -245,9 +253,21 @@ $$G_T=I_{64}-\frac{T}{2\pi N}\sum_{p\in P}\frac{\log p}{\sqrt p}F_p+O_P\big(\log
 
 <a id="mirror-arc-qomega-native-parent-phase-sign"></a>
 
-在 $14\cdot65=910$ 的原生拼接上，取单对共轭零点的纵坐标 $\pm\gamma$，令 $A=\gamma\log14$、$B=\gamma\log65$。两个子门只给出 $\cos A,\cos B$ 时，两个不同的正实高度 $\pi(1/\log14\pm1/\log65)$ 也有相同读数。父门多给出 $\cos(A+B)$，于是能读出 $\sin A\sin B=\cos A\cos B-\cos(A+B)$，固定两个相位的相对符号。若某个正弦为零，该相位本身在共轭下不变。因此两个高度给出同一组三读数时，存在一个共同符号 $\sigma=\pm1$，使 $(\gamma'-\sigma\gamma)(\log14,\log65)\in2\pi\mathbb Z^2$。由素因数分解，$\log14/\log65$ 无理，故 $\gamma'=\sigma\gamma$。这确定的是单对零点的绝对高度；取多对零点的平均会丢失逐对数据。书中核验的经典 RH 给出临界线输入，符号恢复本身只用相位乘法。
+`MODEL` 在 $14\cdot65=910$ 的原生拼接上，取单对共轭零点的纵坐标 $\pm\gamma$，令 $A=\gamma\log14$、$B=\gamma\log65$。
 
-对 Odlyzko 的前 $100000$ 个正高度，假定每个表值的绝对误差至多 $3\cdot10^{-9}$，区间复算给出三通道最难分辨的一对为第 $54280$ 与第 $92369$ 个。它们在三通道最大绝对差度量下相距 $(9.8462,9.9284)\cdot10^{-6}$（开区间）。复算将每个余弦值的取整与输入误差合计界为 $2.05\cdot10^{-8}$，再枚举网格相邻格中的全部近邻。该间隔量化了这张表内、逐对读出的有限精度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412548456)
+`ARGUED` 两个子门只给出 $\cos A,\cos B$ 时，两个不同的正实高度 $\pi(1/\log14\pm1/\log65)$ 也有相同读数。父门多给出 $\cos(A+B)$，于是能读出 $\sin A\sin B=\cos A\cos B-\cos(A+B)$，固定两个相位的相对符号。若某个正弦为零，该相位本身在共轭下不变。因此两个高度给出同一组三读数时，存在一个共同符号 $\sigma=\pm1$，使 $(\gamma'-\sigma\gamma)(\log14,\log65)\in2\pi\mathbb Z^2$。由素因数分解，$\log14/\log65$ 无理，故 $\gamma'=\sigma\gamma$。这确定的是单对零点的绝对高度；取多对零点的平均会丢失逐对数据。书中核验的经典 RH 给出临界线输入，符号恢复本身只用相位乘法。
+
+`CERT` 对 Odlyzko 的前 $100000$ 个正高度，假定每个表值的绝对误差至多 $3\cdot10^{-9}$，区间复算给出三通道最难分辨的一对为第 $54280$ 与第 $92369$ 个。它们在三通道最大绝对差度量下相距 $(9.8462,9.9284)\cdot10^{-6}$（开区间）。复算将每个余弦值的取整与输入误差合计界为 $2.05\cdot10^{-8}$，再枚举网格相邻格中的全部近邻。该间隔量化了这张表内、逐对读出的有限精度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412548456)
+
+<a id="mirror-arc-qomega-native-third-fringe"></a>
+
+`MODEL` 在[两个子门与父门的相位读出](#mirror-arc-qomega-native-parent-phase-sign)中，分别制备三条支路。给定零点纵坐标，三个二元读数条件独立，取值 $\pm1$，期望分别是 $\cos A,\cos B,\cos(A+B)$，其中 $A=\gamma\log14$、$B=\gamma\log65$。比较三路共用一个纵坐标与至少一路独立重抽的协议，每次从 $0<\gamma\le T$ 按重数均匀抽取。
+
+`ARGUED` 对每个非零整数对 $(m,n)$，$14^m65^n$ 及其倒数中大于 $1$ 的那个不能是素数幂，因为 $2,7$ 的指数相等，$5,13$ 的指数也相等。由本书的[经典 RH 输入](lean:D5/S3/Zeros/GRH.riemannHypothesis)与附录 C.1 的固定频率 Landau 界，$(A,B)$ 模 $2\pi$ 在高度极限下等分布。三个相位中任意一对也等分布，因为相应整数换基的行列式为 $\pm1$。
+
+`ARGUED` 因此任意一项或两项二元读数的极限联合律在两种协议下相同。共用时，恒等式 $4\cos A\cos B\cos(A+B)=1+\cos(2A)+\cos(2B)+\cos(2A+2B)$ 给出三个符号乘积的极限均值 $1/4$。令 $C_1=\cos A,C_2=\cos B,C_3=\cos(A+B)$，以 $\langle\cdot\rangle_T$ 表示按重数取的有限均值。仅第 $i$ 路重抽时，乘积均值恰为 $\langle C_i\rangle_T\langle C_jC_k\rangle_T$，其中 $i,j,k$ 互异。三路独立时它等于 $\prod_i\langle C_i\rangle_T$。这四种协议的乘积均值均随 $T\to\infty$ 趋于零。共用协议下一个符号三元组 $(s_1,s_2,s_3)$ 的极限概率为 $(1+s_1s_2s_3/4)/8$，重抽协议给出 $1/8$。等先验下，读到正积就判共用，负积就判重抽，单组三读数的最优成功率趋于 $9/16$。
+
+`CERT` 在前十万个正纵坐标上、每项表值允许绝对误差 $3\cdot10^{-9}$ 时，对三种单路独立和三路独立的四种对照，区间复算都给出成功率落在 $(0.5625008,0.5625012)$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7413078830)
 
 <a id="mirror-arc-qomega-native-loop-reference"></a>
 
@@ -255,17 +275,17 @@ $$G_T=I_{64}-\frac{T}{2\pi N}\sum_{p\in P}\frac{\log p}{\sqrt p}F_p+O_P\big(\log
 
 若另备一份相同的 $q$ 作观察者参照，最优最坏输入成功率升至 $7/12$。在两份寄存器上测量由矩阵 $L_pR_b/2$ 展平得到的正交归一基，其中 $L,R$ 表示左、右乘法，$p\in\{1,I,J,IJ\}$，$b\in\{1,i,j,k\}$。对于每个 $q$，$b=1$ 的概率为 $1/4$，此时 $p=g$。其余情况下 $p\ne g$，每个这样的 $p$ 的总概率均为 $1/4$。在相容的路线中均匀猜测，成功率为 $1/4+(1/2+1/2+1/3)/4$。最优性可由上述 $24$ 态平均验证：三种平均态在同一测量基中对角化，$b\ne1,\ p\ne g$ 的每格概率为 $1/12$，逐格取最大似然即得同一上界。若要求每次给出的路名绝对正确并允许弃答，最优可报出路名的概率为 $1/4$。两寄存器的联合测量可以扰动后续轨道。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412461914)
 
-<a id="mirror-arc-qomega-native-third-fringe"></a>
-
-在[两个子门与父门的相位读出](#mirror-arc-qomega-native-parent-phase-sign)中，分别制备三条支路。给定零点纵坐标，三个二元读数条件独立，取值 $\pm1$，期望分别是 $\cos A,\cos B,\cos(A+B)$，其中 $A=\gamma\log14$、$B=\gamma\log65$。比较三路共用一个纵坐标与至少一路独立重抽的协议，每次从 $0<\gamma\le T$ 按重数均匀抽取。对每个非零整数对 $(m,n)$，$14^m65^n$ 及其倒数中大于 $1$ 的那个不能是素数幂，因为 $2,7$ 的指数相等，$5,13$ 的指数也相等。由本书的[经典 RH 输入](lean:D5/S3/Zeros/GRH.riemannHypothesis)与附录 C.1 的固定频率 Landau 界，$(A,B)$ 模 $2\pi$ 在高度极限下等分布。三个相位中任意一对也等分布，因为相应整数换基的行列式为 $\pm1$。
-
-因此任意一项或两项二元读数的极限联合律在两种协议下相同。共用时，恒等式 $4\cos A\cos B\cos(A+B)=1+\cos(2A)+\cos(2B)+\cos(2A+2B)$ 给出三个符号乘积的极限均值 $1/4$；有独立重抽的一路时，该均值为零。共用协议下一个符号三元组 $(s_1,s_2,s_3)$ 的极限概率为 $(1+s_1s_2s_3/4)/8$，重抽协议给出 $1/8$。等先验下，读到正积就判共用，负积就判重抽，单组三读数的最优成功率趋于 $9/16$。在前十万个正纵坐标上、每项表值允许绝对误差 $3\cdot10^{-9}$ 时，对三种单路独立和三路独立的四种对照，区间复算都给出成功率落在 $(0.5625008,0.5625012)$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7413078830)
-
 <a id="mirror-arc-qomega-shared-zero-native-menu"></a>
 
 把[共用纵坐标的相位实验](#mirror-arc-qomega-native-third-fringe)施于全部 $640$ 个有符号作用相同的有序拼接 $(a,b;c)$。每个非平凡地址配一个二元可控相位，各并行用一次。标签 $1$ 的相位恒为零，可先消去。在高度极限下，共用纵坐标保留且仅保留子集地址乘积相同的槽间相干；三处各自独立重抽时只保留对角。记同一子集乘积的最大重数为 $r$。允许辅助参照与联合读出，等先验的最优辨别率为 $1-1/(2r)$：在重数 $h\le r$ 的块上，$r$ 倍完全去相干通道减去恒等通道的逐项乘子矩阵为 $rI_h-J_h\succeq0$，故独立通道至少含 $1/r$ 的共用通道权重；最大块上的等幅态取等，$r=1$ 时两通道相同。
 
 精确枚举给出 $568$ 个 $r=1$、$72$ 个 $r=2$。后者中 $63$ 个有两个相同的非平凡子地址，余下 $9$ 个满足 $ab=c$，须合读三路。对 $568$ 个极限下相同的实验，有限高度仍有区别。令 $H=T/(2\pi N(T))$。附录 C.1 给出的 Landau 项使其中 $54$ 个最优单次辨别优势为 $\Theta(H)$，例如 $(2,385;110)$ 的比为 $1/7$；另有 $36$ 个为 $\Theta(H^2)$，例如 $(2,231;11)$ 中独立抽取的素数读数 $2,11$ 给出两个一阶项的乘积。余下 $478$ 个的优势上界为 $O(\log^2(3T)/N(T))$，其中只有一个有效地址的例子恒为零。这些阶数针对固定门菜单、固定查询次数及三路独立重抽的对照。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7413387250)
+
+<a id="mirror-arc-qomega-finite-native-phase-optimum"></a>
+
+[三门相位实验](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-native-three-phase-entanglement)也可直接在前十万个表列零点高度上做。对 $14,65,910$ 各用一次受控相位，比较三门共用一个高度与指定分组独立重抽高度，两种设备等先验。高度可在正表上均匀抽取，也可补入负高度后均匀抽取。记 $D_{xy}$ 为两种设备作用于矩阵元 $|x\rangle\langle y|$ 的相位乘子之差。对三个“分离一门”的分组及三门全分离，区间计算都给出 $d=|D_{001,110}|>0.999$，其余非对角元（共轭位置除外）绝对值小于 $c=0.005$。由于 $14\cdot65=910$，在 $001,110$ 上等幅制备，再按差矩阵的相位读出，成功率为 $1/2+d/4$。
+
+这个读数达到允许辅助系统时的最优值。将两特殊地址放进主块，余下六个地址的对偶上界对角元至多为 $h=5c+14c^2/d$，主块两项为 $d$。因此距最优值至多 $\epsilon$ 的输入，在主块以外的总概率至多 $4\epsilon/(d-h)$。准许混合制备、每个分量至多纠缠两个查询比特、末端联合读出时，最优成功率落在 $0.62505946$ 至 $0.62505951$（正负表）或 $0.62505970$ 至 $0.62505974$（正表）之间，四种分组都满足相应区间。界限适用于这份有限经验分布。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7413806333)
 
 ## 圆弧的有理等分
 
@@ -319,14 +339,14 @@ $$9+\#\left\{S\subseteq\{1,\ldots,6\}:\sum_{i\in S}w_i=W/3\right\}$$
 
 在时戳精确、钟面有绝对读数误差的模型中，唯一使最小间隔最大的时刻是 $T/2$。每条路线的两段等长，较慢的空间速度持续至少半个实验室总时；在前半段，两路上包络之差就是 $(c(a)-c(t))s$，其中 $c(r)=(1-r^2)/(1+r^2)$。后半段由时间反射给出相同上界，在中点上下两组读数同时达到该界。取 $\ell=1$ 与$(a,b,t,u)=(1/20,3/4,3/20,1/4)$，中点为 $83/30$，最近读数相差 $53120/492027$。时钟绝对误差严格小于 $26560/492027$ 时，两种次序均可辨路；误差达到该值时，最近一对可报出同一读数。这一判别使用所给的分段钟律。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412315354)
 
-<a id="mirror-arc-qomega-rational-throat-nonattainment"></a>
-
-另一个有限帧的例子来自[《量子几何》§39.11](https://github.com/the-omega-institute/trureturing-books/blob/03e01e63d49d9c258fb7c53342ff51c737c1ed70/books/quantum-geometry/zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)的八槽寄存器。采用如下穿喉模型：把非对角元乘 $c=2/3$，再将所得矩阵 $\sigma$ 更新为 $\sigma^2/\operatorname{Tr}(\sigma^2)$。用 $J$ 表示八阶全一矩阵。从等幅态出发，帧始终为 $((1-x)I+xJ)/8$，其中 $x_0=1$。由 $J^2=8J$，每拍给出 $x_{n+1}=f(x_n)=(12x_n+24x_n^2)/(9+28x_n^2)$，首拍为 $36/37$。正不动点 $u=(6+\sqrt{57})/14$ 无理。对 $u<x\le1$ 有 $u<f(x)<x$。因 $u>24/25$，在 $[u,1]$ 上对导数 $(4/3)(1-2x/3)(1+14x/3)/(1+28x^2/9)^2$ 逐因子取界得 $0<f'(x)\le1062500/5841889<1/5$。
-
-于是 $0<x_n-u\le(1-u)5^{-n}$。任一既约 $p/q\in[0,1]$ 满足 $|28p^2-24pq-3q^2|\ge1$。将二次式按 $u$ 分解，利用 $0<28(p/q+u)-24<32$，得 $|p/q-u|>1/(32q^2)$。因此精确保存第 $n$ 拍的 $x_n$ 需要既约分母 $q_n>\sqrt{5^n/[32(1-u)]}$。这个模型每拍使用同一组 $64$ 个胞，误差逐拍收缩，精确分母所需的位数至少线性增长。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7412696532)
-
 <a id="mirror-arc-qomega-klein64-readout-cost"></a>
 
 在[有理穿喉轨道](#mirror-arc-qomega-rational-throat-nonattainment)上，令 $d_n=x_n-x_{n+1}$。只读一次 $x$、绝对误差至多 $2^{-B}$ 时，相邻两拍可保证区分的充要条件为 $2^{1-B}<d_n$。对 $n=0,1,4,10,20,40$，最少位数依次为 $7,9,17,32,58,109$。在正不动点 $u$ 有 $\lambda=f'(u)=(13-\sqrt{57})/32$。因 $\sum_n(x_n-u)<\infty$，泰勒展开给出 $(x_{n+1}-u)/(\lambda(x_n-u))=1+O(x_n-u)$，这些正比值的乘积收敛至正数。故 $d_n\sim C\lambda^n$，其中 $C>0$，每前进一拍，辨别所需的位数平均增加约 $2.554$ 位。
 
 对密度态 $\rho_n=((1-x_n)I+x_nJ)/8$，在八个计算基槽的单次测量中每槽始终等概率。用实 Walsh 基测量，等幅射线的概率为 $(1+7x_n)/8$，其余七个结果等概率。态在同一基中对角化，故对独立制备的多份输入，只数等幅射线的击中次数就保留了最优判别所需的信息。两种时刻等先验时，要将错误率压在固定的 $0<\varepsilon<1/2$ 以下，最优份数为 $\Theta(d_n^{-2})$：两种伯努利均值之差为 $7d_n/8$，阈值检验给出上界；单份平方根亲和度为 $1-O(d_n^2)$，多份亲和度相乘给出下界。令 $Q_{17}$ 表示四舍五入到最近的 $17$ 位二进制小数。若反馈更新 $r_0=1,\ r_{n+1}=Q_{17}(f(r_n))$，第五拍到达不动值 $126858/2^{17}$。若轨道按精确的 $x_{n+1}=f(x_n)$ 演化，只把显示值取为 $Q_{17}(x_n)$，第五、六拍也显示这个数，第七拍起显示 $126857/2^{17}$；精确状态仍逐拍变化。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7413184819)
+
+<a id="mirror-arc-qomega-minimum-clock-pointer"></a>
+
+沿用[共同实验室半程的四次读数](#mirror-arc-qomega-native-clock-midpoint-resolution)，边长取 $1$，以 $\mu=77/30$ 校准钟面。直路两种段序的内部读数为 $\mu\pm2863h$，绕路为 $\mu\pm1203h$，其中 $h=32/492027$。让钟指针仅随内部流逝时间作齐次幺正演化，将钟面校准为内部读数等于 $\mu$ 时指针位于 $e_0$，每经过 $h$ 前进一格。由于 $2863\equiv1$、$1203\equiv0\pmod 3$，在半程测量是否处于 $e_0$ 就能逐次判定路线。对循环置换的三个本征相位作连续延拓即可驱动这只钟。
+
+三态在这个时刻和这组段序下是最小的。二能级钟若在间隔 $kh$ 后给出正交态，其两个谱权重必各为一半，每步本征相位之比 $z$ 必满足 $z^k=-1$；将辅助系统保留在纯化中也得到同一必要条件。两路所有读数交叉正交要求 $z^{1660}=z^{4066}=-1$，但 $1660\cdot2033=4066\cdot830$，两边符号相反。若半程保持相干，四种段序在终点都有内部读数 $2\mu$，同一指针经正向演化自动重合。若在半程把二元答案复制到单独的正交记录，终点忽略该记录时，路线干涉的交叉项消失。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7413905393)

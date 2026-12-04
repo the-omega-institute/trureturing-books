@@ -26,7 +26,7 @@ $$
 
 `CERT / NUM` 取 $m=8$、表中最初十万个正纵坐标，每行半径 $3\cdot10^{-9}$，用末行纵坐标作分母。$128$ 位区间算术给出上述带负号的去基线高度读数，底数 $2$ 时在 $(0.04781291,0.04781294)$，底数 $4$ 时在 $(0.02824815,0.02824819)$。底数 $3/2$ 的有限读数在 $(0.00001928,0.00001931)$，底数 $6$ 的在 $(-0.00003639,-0.00003635)$。后两者的极限均为零，有限高度可以给出不同符号。[奥德里兹科零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/coherent_return.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[可执行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/coherent_return.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-landau-register-bank"></a>
 
@@ -44,7 +44,7 @@ $$
 
 `CERT / NUM` 令 $Y$ 为奥德里兹科表中第十万个正纵坐标，各输入行用半径 $3\cdot10^{-9}$ 的区间，末行区间也用于分母。以 $128$ 位区间算术计算 $127$ 个差值 $k$ 的核，再合成 $64\times6$ 个报告。全部 $s_j(a)D_j(a)$ 均在 $(0.07125,0.15423)$ 内。因此每个合成报告的附加绝对误差小于 $0.07125$ 时，六个符号仍能无误读回表中这 $64$ 种计数。此数值使用指定零点表，端口的制备与噪声另由实验规定。[奥德里兹科零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/register_bank.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[可执行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/register_bank.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-landau-quadrature-sampler"></a>
 
@@ -58,7 +58,7 @@ $$
 
 `CERT / NUM` 用同一份十万行零点表及各行 $3\cdot10^{-9}$ 的输入半径，以六因子的绝对正弦、余弦乘积计算 $|P_j|$。六个 $S_j/100000$ 都在 $(2.66,3.84)$ 内。对每个 $j$ 先取 $\mu_j$ 为 $64$ 种计数中 $s_j(a)YD_j(a)/S_j$ 的保守正下界。在每位的制备独立、路线计数固定且相位标定理想的条件下，使用 $n_j$ 次、将零和也计作失败，单个位的错误概率至多为 $\exp(-n_j\mu_j^2/2)$。按从低位到高位取 $n_j=31937,33096,29605,38940,42046,27270$，每项上界均小于 $1/600$；并集界给出六位同时读对的概率大于 $99\%$。合计 $202894$ 次是这个采样方案的充分制备数。参考相位计算、选频与同一路线的重复制备都是实现条件。
 
-[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/quadrature_samples.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[可执行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/quadrature_samples.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-landau-detuned-quadrature"></a>
 
@@ -83,7 +83,7 @@ $c=0$ 时按连续性取值。于是 $c=\pi$ 时，实部主项消失，虚部�
 
 `CERT / NUM` 对表中前十万个正纵坐标取 $128$ 位区间算术，每行半径 $3\cdot10^{-9}$，用末行区间作 $Y$，在 $c=\pi$ 时重算 $127$ 个复核及其六位加权和。$384$ 个按应有位号定向的实部中有 $220$ 个为正、$164$ 个为负。改取虚部则 $384$ 个全部为正，并都落在 $(0.04509,0.11815)$ 中。因而在这一表高与标定下，四分之一圈相移足以恢复全部六位读数。[奥德里兹科零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/detuned_quadrature.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[可执行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/detuned_quadrature.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-zero-memory-reset"></a>
 
@@ -325,3 +325,18 @@ $$
 $L=3$ 的六位门恰可给 $m=63$ 的 $64$ 种次数各一个地址。圈上的最近读数间距是 $\min_{1\le k\le63}\|k\beta\|_{\mathbb R/\mathbb Z}$。把 $64$ 个有序点之间的间隔相加得到一圈，故最小间隔至多为 $1/64$ 圈。连续调整实轴可取 $\beta=1/64$，因为轴点积绝对值遍历 $[0,\sqrt{30}]$；有理单位轴稠密，故可逼近此上确界。精确达到上界要求全体等距，进而 $\beta$ 有理。
 
 `CERT` 若有理单位轴的最简分母至多为 $64$，枚举 $6\,822$ 根有向轴、合并为 $1\,673$ 个绝对点积，再用区间运算逐一检验 $63$ 个差，最优间距为 $0.01556784366126434$ 圈（末位四舍五入）。两根见证轴为 $(-19,8,4)/21$、$(-37,-10,-50)/63$，最近邻分别相差 $7,21$ 个替换。若相位读数的圆周误差严格小于最小间距的一半，最近邻解码可恢复次数。[有限枚举与可复算证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394008163)
+
+<a id="mirror-arc-eight-pulse-spin-abscissa-smoothed-cutoff"></a>
+
+**带符号的迹在实临界点消去极点之后，按素数乘积截断时会读到什么？** `MODEL / ARGUED` 沿用[八段环的素数寄存器与临界指数](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-positive-spin-divisor)，记 $z=e^{i\alpha}$、$\operatorname{Re}z=137/150$。令 $p=2^{-\sigma},q=3^{-\sigma}$，故 $p+q=1$。在第 $m$ 轮有一个二项概率 $\binom mb p^{m-b}q^b\ge1/(m+1)$。又有无穷多个 $m$ 使 $|\cos(m\alpha)|\ge1/2$。对实点 $s=\sigma-\eta$、$\eta>0$，取上述模态对应的 $N=2^{m-b}3^b$，该项的绝对值至少为 $2^{\eta m}/[2(m+1)]$。素因子分解保证不同轮数得到不同的 $N$。因此左侧的通项甚至不能趋零，按 $N$ 排列的普通收敛与绝对收敛横坐标都仍为 $\sigma$。
+
+在边界处将对数高度记为 $T>0$。独立地以概率 $p,q$ 取步长 $\log2,\log3$，和记为 $S_m$（$S_0=0$），$\tau(t)=\min\{m:S_m>t\}$。把临界权重乘在字上恰给这些路径的概率。于是按 $N\le e^t$ 截断的复迹和为 $\mathbb E[(1-z^{\tau(t)})/(1-z)]$，模至多 $2/|1-z|$。实部即为所求带符号迹。若在 $0\le t\le T$ 上均匀平均，等价于在乘积 $N$ 上使用权重 $(1-\log N/T)_+$。令 $\mu=p\log2+q\log3$，则平滑后的实数 $M(T)$ 满足
+
+$$
+\left|M(T)-\tfrac12\right|\le
+\frac{2\mu/|1-z|+\log3}{T|1-z|}.
+$$
+
+为证此界，在每个 $[S_{m-1},S_m)$ 上，$z^{\tau(t)}=z^m$。先取全步至 $\tau(T)$；是否包含第 $m$ 步只由 $S_{m-1}\le T$ 决定，因此取期望后可把该步长度换成 $\mu$。剩下的几何和绝对值至多 $2/|1-z|$，最后越过 $T$ 的长度至多 $\log3$。再用 $\operatorname{Re}(1/(1-z))=1/2$ 即得。这个论证给出对实际乘积截断的均值界，适用于任意有限 $T$。
+
+`CERT / NUM` 取 $e^T=2^{100}$，用整数检查 $2^a3^b\le2^{100}$，包含空字在内得到 $3237$ 个不同乘积。128 位区间算术逐项相加，裸截断的实部约为 $1.765488687$，三角权平滑后约为 $0.601766807$，上述有限误差界小于 $0.181857$。

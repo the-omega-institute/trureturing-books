@@ -86,7 +86,7 @@ $$
 
 此处固定 $t=1$。多项式 $B$ 没有有理根，故在 $\mathbb Q$ 上不可约。若 $\phi/\pi$ 为有理数，则存在整数 $k\ge1$ 使 $\alpha^k=\bar\alpha^k$。其分裂域有一个自同构把 $\alpha$ 送到 $\beta$，同时把不同的根 $\bar\alpha$ 送到一个非实根。对幂等式施加该自同构后取模，便有 $\beta^k=r^k$，矛盾。因此无理旋转使 $\psi_n$ 的每一段尾列在圆周上稠密，对每个固定 $\theta$ 都能选出两条递增的整数子序列，使 $\psi_n$ 分别趋于 $0$ 和 $\arg(3+4i)$。连续性给出两个实际极限。
 
-[整数区间证书](../replay/rauzy-entropy-phases.py) 验明这两个极限分别落在
+[整数区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/rauzy-entropy-phases.py) 验明这两个极限分别落在
 
 $$
 I_0=[1.12957,1.12966],\qquad I_1=[1.14920,1.14927].
@@ -104,7 +104,7 @@ $$
 
 $K_1$ 与 $K_2$ 的首零分割只使用 $\alpha$、$\alpha^2$ 的缩放，平方缩放因子和至多为 $1$。$K_0$ 直接使用上式。若 $|e|<r^{72}$，按各分块的对称差上界求和，得到 $F_{K_j}(e)/|\mathcal R|$ 的同一上界。移动交叠的第二个集合，面积变化的绝对值至多为该集合的半个对称差面积，因为平移前后的面积相等。证书用实际的范数与位移上界相乘，验证每个 $L(w)$ 的替换误差小于 $7.73\times10^{-6}$，并核验 $\|e_0^\top P_\rho\|_1<44$。加上交叠计算的区间后，分别围住 $L(1)+L(i)$ 与 $L((3+4i)/5)+L((-4+3i)/5)$。复算使用 Python 3 标准库与向外舍入的整数运算。
 
-    python3 books/quantum-geometry/replay/rauzy-entropy-phases.py
+    python3 experiments/quantum-geometry/replay/rauzy-entropy-phases.py
 
 ## 固定正耦合下哪些熵极限会分开？
 

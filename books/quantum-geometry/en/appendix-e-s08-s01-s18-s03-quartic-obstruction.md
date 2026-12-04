@@ -278,9 +278,9 @@ Here the numerator is positive, the denominator is at most $1-z_1z_2$, and $(u_b
 
 The intersection of their caps is contained in the cap centered at $(v_1+v_2)/(2h_b)$ of height $q/h_b$. Its chord diameter is at most $2\sqrt{1-q^2/h_b^2}<1/2$ because $q^2>(15/16)h_b^2$. Points on the two different latitude circles are separated by at least $1/2$. The same pair of caps therefore cannot overlap on both circles, which contradicts the required cover.
 
-The strict comparisons above use a rational bracket for $2u_b^3-5u_b^2-2u_b+1=0$, outward-rounded square roots, upper bounds from the alternating cosine series, and $\pi>3.14$. In particular $2(3.14)-4(1.22)=1.4$, so the longitude comparison needs no numerical evaluation of an inverse cosine. Run the check from the repository root. [Integer interval check](../replay/two-page-quaternion-check.py)
+The strict comparisons above use a rational bracket for $2u_b^3-5u_b^2-2u_b+1=0$, outward-rounded square roots, upper bounds from the alternating cosine series, and $\pi>3.14$. In particular $2(3.14)-4(1.22)=1.4$, so the longitude comparison needs no numerical evaluation of an inverse cosine. Run the check from the experiment repository root. [Integer interval check](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/two-page-quaternion-check.py)
 
-    python3 books/quantum-geometry/replay/two-page-quaternion-check.py --quartic-obstruction
+    python3 experiments/quantum-geometry/replay/two-page-quaternion-check.py --quartic-obstruction
 
 If the lower limit of $G/\tau^2$ were zero, a subsequence would have $G=o(\tau^2)$. It would retain the given limits and the four slack estimates, producing the contradiction above. This proves $G\ge c\tau^2$.
 

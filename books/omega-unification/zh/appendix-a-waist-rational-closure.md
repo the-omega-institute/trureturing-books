@@ -48,8 +48,8 @@ $$
 有限有理输运参数中的曲线纤维也可定位。若某个固定 $\tau$ 上有关于 $s$ 次数为正的公共因子，关于 $s$ 的 Sylvester 行列式在该 $\tau$ 上是 $t$ 的零多项式。取两个保持消元次数的有理 $t$，分别求只含 $\tau$ 的结式，再求公因子。交换 $t,s$ 同样能捕捉只含 $t$ 的公共因子。这两组检查中，四种安置按次序得到的有理候选分别为 $(-5499/1141,1141/5499)$、$(-7/23,23/7)$、$(-218/97,97/218)$、$(-138/247,247/138)$。在候选上专门化，除去只支撑在禁止分母上的因子后，确有双次数 $(2,2)$ 的公共因子。对应的末切向线正是反射逆行的末切向线，原有 Cassels 障碍排除有理首臂。其余有理输运的可行首角纤维均为有限集。变动输运的有理点仍待判定。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-dimension.py
-python3 books/omega-unification/replay/waist-four-four-rational-fibres.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-dimension.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-rational-fibres.py
 ~~~
 
 ## 任意小弧长的有理匹配路径 {#ou-waist-rational-matched-small}
@@ -185,10 +185,10 @@ $$
 
 平移偶数倍点可得到所选分支上任意接近零的正 $t$。对每个 $n$ 取充分小的正 $\gamma<\beta$ 使三段均为锐弧。在 $\gamma\to0$ 的极限，将一次转弯接合装在 $B$ 关于平面 $A,C$ 的反射点。该点趋于 $X_0=bC+U$，其中 $U=B\times C$，且 $[A,B,X_0]>0$，故首段所在平面不同。若某锐角匹配接合点在末段平面 $\operatorname{span}(C,U)$ 内，平面内的直角条件要求它平行于 $D$ 或 $A$ 在该平面上的投影。非零末腿排除前者。后者只能给出 $X_0$，因为投影为 $aX_0$。其末腿角将为 $\beta-\gamma$，使总弧长偏短。故末段平面也不同。还可令 $\gamma$ 相对各个 $\beta$ 足够小，使相对有符号读数等价于 $\beta^2$，总物理长度等价于 $2r_0\beta$。这由极限处互为反射的两个直角三角形及 $\tau=a(1-b)/(1+a)\sim\beta^2/4$ 给出。
 
-从仓库根目录运行精确有理数回放。
+从实验仓库根目录运行精确有理数回放。
 
 ```sh
-python3 books/omega-unification/replay/waist-equal-length-closure.py
+python3 experiments/ch39-omega-research/replay/waist-equal-length-closure.py
 ```
 
 ### 整个锐角匹配分支上的严格旋子分离 {#ou-waist-pinned-full-spin-separation}
@@ -255,5 +255,5 @@ $$
 记 $\delta=D_{48}/48!$。在至多 $X$ 的正整数中，可作既约输运分母的数只有 $O(X/(\log X)^\delta)$ 个。令 $f(n)$ 指示 $n$ 不含由 $B$ 排除的素数，则 $f$ 完全乘性。由 $\log n=\sum_{p^k\mid n}\log p$ 与 Chebyshev 界可得 $\sum_{n\le X}f(n)\log n\ll X\sum_{m\le X}f(m)/m$。后一和至多为 $\prod_{p\le X,\, f(p)=1}(1-1/p)^{-1}\ll (\log X)^{1-\delta}$，其中使用此固定 Chebotarev 集合的素数计数作分部求和及通常的 Mertens 公式。分出 $n\le\sqrt X$ 即得分母数的界。因此只经过这项边界检验后，高度至多 $X$ 的有理输运候选有 $O(X^2/(\log X)^\delta)$ 个。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-boundary-density.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-boundary-density.py
 ~~~
