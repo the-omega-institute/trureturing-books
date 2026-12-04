@@ -249,6 +249,24 @@ Put $t=\tan(\epsilon/2)$ and evaluate the phases using $e^{i\epsilon}=(1+it)^2/(
 
 Continue with [closed gate words at fixed elapsed time](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops).
 
+<a id="ou-recurrent-exchange-phase-estimate"></a>
+
+**One fixed exchange setting for equal-time routes.** `MODEL / ARGUED` Take the [equal-time routes of equal principal angle and different axial transport](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details), departing together at the same constant subluminal speed in ultrastatic spacetime. Choose a common oriented orthonormal basis $e,f$ of the plane perpendicular to the direct tangent determined by the endpoint normals. In this basis the closed transport $U_R$ has component $\chi_R=(\langle f,U_Re\rangle-\langle e,U_Rf\rangle)/2$. Assume two Petersson-orthonormal lift states $e_0,e_1$ with coherent preparation and a common phase reference. See the lift pairings in [Section 3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). Calibrate the route phases $\theta_R=g\chi_R$ to differ by $\pi/3$. Set the analyzer in midpoint quadrature and take unit visibility. The endpoints, both elapsed times, principal loop angles and real-part zero readings agree.
+
+Use the [C.8 tent window](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) with $h=1/128$ and the full spectrum from [@thm-ou-ch03-imported-rh]. Give each signed ordinate weight $H(\gamma)=h\operatorname{sinc}^2(h\gamma/2)$ with multiplicity, normalized by $Z=\sum_\gamma H(\gamma)$. The two arms $\Gamma_1,\Gamma_2$ have this marginal and any coupling shared by both routes. Let $F(s)=\mathbb E e^{is\Gamma}$, set $s_1=m\log2+t$, $|t|\le2^{-40}$, $s_2=\log5$, and put $a=s_1\Gamma_1,b=s_2\Gamma_2$. Prepare
+
+$$
+\frac{(e_0+r_Re^{ia}e_1)\otimes(e_0+e^{ib}e_1)}2,
+$$
+
+where the unit route factors satisfy $r_2-r_1=1$. Project onto $(e_1\otimes e_0+e_0\otimes e_1)/\sqrt2$ and count every other outcome together. The absolute click-rate gap is $|\mathbb E\cos(a-b)|/4$, or $|F(\log5)|/4$ under continuous first-arm locking. For every common coupling, removing the lock changes the cosine mean by at most $\|e^{ia}-1\|_2$.
+
+The tent explicit formula gives $19/10<Z<7/2$ and $-1<\sum_\gamma H(\gamma)\cos(\gamma\log5)<-311/512$, hence $|F(\log5)|>311/1792$. The small-lag bound is $1-F(t)\le(5/3)(|t|/h)(\log(1/|t|)+9)$ for $0<|t|\le h/2$. Averaging on $0\le t\le2^{-40}$ and bounding the sinc tail gives mass below $185/12884901888$ at $|\gamma|>2^{41}$.
+
+Retain the ordinates of positive weight up to absolute height $2^{41}$ and let $M$ count their distinct positive ordinates. Divide each phase circle into $4096$ bins. Two integer multiples of $\log2$ in the same product cell yield a difference $m\log2$ with retained phases within one bin width of zero. Among the first $n$ multiples, at least $(n^2/4096^M-n)/2$ unordered pairs share a cell. Each difference occurs at most $n$ times, so the good positive integers $m$ have lower density at least $1/(2\cdot4096^M)$. Conjugation gives the same bound for negative ordinates. Combining the discarded mass and the common lag offset with the small-lag norm bound gives $\|e^{ia}-1\|_2<69/40960$. The click-rate gap thus exceeds $99\%$ of the continuously locked gap and is strictly greater than $30789/716800$.
+
+Choosing a recurrent lag matters. At $s_1=s_2=\log5$ with zero offset and product coupling, the best gap for any fixed analyzer angle is at most $|F(\log5)|^2/4$, retaining less than $10/19$ of the ideal locked gap. See [the recurrence of single-route visibility in C.7.2](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity). An explicit usable recurrence lag and an automorphic realization of exchange control remain open. [Recurrence proof and rational bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323605269)
+
 Endpoint measurements reconstruct the two boosts before the idealized turn is replaced by smooth steering with a time bound. [Frame transport and smooth steering at reunion](ch03-lorentz-reunion-and-smooth-steering.md)
 
 ## Rational clock rates and signed moments of segment order

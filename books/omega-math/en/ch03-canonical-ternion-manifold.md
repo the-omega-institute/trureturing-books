@@ -527,6 +527,46 @@ The existing [large-height zero-window theorem](https://github.com/the-omega-ins
 
 The general $2k$-point Lagrange-interpolation witness belongs to the [original construction](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370494500). The local three-point criterion above uses the displayed determinant identity. It concerns the original reading, without entrywise squaring, and supplies no physical identification.
 
+**Paper argument (ARGUMENT; not Lean verified).** A fixed correction on the state diagonal gives another positive kernel on the actual-zero catalogue, with different geometric consequences. Under the separate RH input, put $\rho=1/2+i\gamma$ and $z_\gamma=(\rho-1)/\rho$ for distinct positive actual ordinates. Then
+
+$$
+D=\sum_{\gamma>0}|z_\gamma-1|^2
+=\sum_{\gamma>0}\frac1{1/4+\gamma^2}<\infty.
+$$
+
+Here each distinct height occurs once. The [existing weighted inverse-square summability theorem](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L268) supplies finiteness: each multiplicity is at least one, and $1/(1/4+\gamma^2)\le1/\gamma^2$. The preceding window theorem makes this catalogue infinite; its positive summands also give $D>0$. No rationality of the zero images or value for this sum is assumed. The following [catalogue repair calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402177328) concerns the same real-circle extension of $F_k$.
+
+For $k\ge2$, set $m=k-1$, $a=e_k/(2m)$ and $b=1/(2m)$. For finitely supported real weights indexed by distinct catalogue states, put $s=\sum_iw_i$, $M_h=\sum_iw_iz_i^h$ and $U=M_k-s$. Expanding the finite Fourier formula gives
+
+$$
+\begin{aligned}
+E_k&=\sum_{i,j}w_iw_jF_k(\bar z_i z_j)\\
+&=\frac12|s-2aU|^2+b\sum_{h=1}^{m}|M_h|^2-(a+2a^2)|U|^2.
+\end{aligned}
+$$
+
+The geometric-sum bound $|z^k-1|\le k|z-1|$ and Cauchy--Schwarz imply $|U|^2\le k^2D\sum_iw_i^2$. Writing $C_k=\binom{2k}{k}-1$, we have $C_{k+1}>3C_k$ for $k\ge2$, so $e_kk^2\le1/5$ and $a\le1/40$. Consequently
+
+$$
+(a+2a^2)k^2D\le\frac{21D}{200m}\le\frac{21D}{200}.
+$$
+
+Thus the single shift $\lambda=21D/200$ works simultaneously for every $k\ge2$. On this catalogue define
+
+$$
+R_{k,\lambda}(x,y)=\frac{F_k(\bar x y)+\lambda\mathbf1_{x=y}}{1+\lambda}.
+$$
+
+This kernel has unit diagonal and positive semidefinite Gram matrices of every finite size. Repeated samples are handled by first summing their weights at each actual state: before normalization, the added energy is $\lambda\sum_x|\sum_{i:x_i=x}w_i|^2$. The indicator is equality of states. The shift is a sufficient bound; no least-shift assertion is made.
+
+There is a cost for the geometry. Fix $k$ and take $N$ distinct catalogue states. The original finite Fourier matrix has rank at most $2k+1$, hence the repaired matrix has rank at least $N-(2k+1)$. The infinite catalogue therefore gives unbounded feature rank. Moreover, for distinct $x,y$,
+
+$$
+1-R_{k,\lambda}(x,y)\ge\frac{\lambda}{1+\lambda}>0.
+$$
+
+Since $D<\infty$, any injective enumeration tends to $1$ and is chord-Cauchy, whereas repaired-reading-Cauchy sequences are exactly the eventually constant sequences. This changes the Cauchy structure; the original catalogue can already be a discrete topological subspace. The result is a finite-support PSD certificate on the stated catalogue. It supplies neither a bounded infinite Gram operator on $\ell^2$ nor a finite-rank circle or quaternion completion. The combined repair and these limits remain paper arguments.
+
 **Paper argument (ARGUMENT; not Lean verified).** The obstruction concerns the original reading. A nonlinear change of its scalar output recovers an existing positive reading. The following [paper calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402474701) independently verifies the recovery of this existing reading; it introduces no new model. This changes the Gram entries; the preceding negative determinant still applies to the unchanged original reading. For unit vectors $q,r\in\mathbb R^d$, put $c=q\cdot r\in[-1,1]$ and $y=f_2(c)$. Then
 
 $$

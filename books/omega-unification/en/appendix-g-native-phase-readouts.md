@@ -959,11 +959,11 @@ Indeed $\cos\theta_0=1/\sqrt{10}$ and $\sin\theta_0=3/\sqrt{10}$, while $\cos^2$
 
 Feeding the optimal route success back as the next intensity gives $V_{r+1}=f(V_r)$. In angle coordinates this is the reflection $\theta\mapsto\theta_0-\theta$. Hence $f^2(V)=V$. Every initial value other than the unique balance point lies on a two-cycle, including the alternating endpoints $1$ and $1/10$. A unique fixed point alone supplies no dissipative or attracting time law. This balance angle depends on the ten equal-amplitude paths and the chosen calibration. The diagonal catalog construction of §30.10 specifies a map, a catalog, and a capture condition for its self-reference test. Connecting these constructions to each other or to a physical gravitational observable would require a corresponding measurement map. [Diagonal capture condition in *Quantum Geometry*](https://github.com/the-omega-institute/trureturing-books/blob/acf106ed000b955adcfb7d1f075a7f7a3ad630e5/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L312)
 
+<a id="ou-eight-ordinate-cross-port-powers"></a> With eight ordinates fixed, three cross-port powers can determine uniqueness in the specified phase-preparation model. [Three cross-port power measurements of an eight-point preparation](appendix-a-prime-weights-at-critical-bandwidth.md#ou-eight-ordinate-cross-port-powers)
+
 ## Phase, purity, and cycle moments without clock labels
 
-<a id="mirror-arc-octant-untimed-paired-sign-cut"></a>
-
-**How can an observer without space for the zero ordinates distinguish the [equal-histogram star and chain memories](#mirror-arc-octant-untimed-forest-memory-ranks)?** `MODEL / ARGUED` Take two port readings at the same prime-clock setting. Measure $V$ with the original phases and $V_A$ after multiplying every phase in a set of paths $A$ by $-1$. Keep their pairing. Let $D(A)$ be the zero-count-normalized limiting mean of $(V-V_A)^2$ over the positive ordinates. Orthogonality of the oriented prime-ratio characters gives
+<a id="mirror-arc-octant-untimed-paired-sign-cut"></a> **How can an observer without space for the zero ordinates distinguish the [equal-histogram star and chain memories](#mirror-arc-octant-untimed-forest-memory-ranks)?** `MODEL / ARGUED` Take two port readings at the same prime-clock setting. Measure $V$ with the original phases and $V_A$ after multiplying every phase in a set of paths $A$ by $-1$. Keep their pairing. Let $D(A)$ be the zero-count-normalized limiting mean of $(V-V_A)^2$ over the positive ordinates. Orthogonality of the oriented prime-ratio characters gives
 $$
 D(A)=\frac8{10^4}\sum_{j\in A,\,k\notin A}|G_{jk}|^2 .
 $$
