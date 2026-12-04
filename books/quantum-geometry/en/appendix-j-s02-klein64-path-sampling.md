@@ -117,6 +117,32 @@ To find a detectable parent reading, for a pure input $\psi$ write $p_a=|\psi_a|
 
 With $t$ a suitable fixed multiple of $\delta$, this input has error at least $\delta$. To make each decision error at most $\alpha$, the joint output trace distance must reach $1-2\alpha$. Substitution into the purification bound forces $\Omega_L(\delta^{-4}\log(1/\alpha))$ uses for every such fixed list. Seven basis states and the uniform input attain this order. The minimum number of prespecified pure input settings achieving order $\delta^{-2}\log(1/\alpha)$ is therefore nine. [Fixed-list lower bound and independent review](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423500378)
 
+### Can one probe suffice with a retained reference? {#sec-klein64-reference-probe}
+
+Suppose each trial prepares the same known pure state of an eight-dimensional system and a reference that remains available at readout. The channel acts only on the system. Let $\eta$ be the smallest eigenvalue of its input marginal, the smallest squared Schmidt coefficient. Distinguish a channel with correct parent-cell probabilities on every input from one with total variation error at least $\delta$ on some input. Trials use independent preparations and their outputs may be measured jointly. For sufficiently small $\delta>0$ and $0<\alpha\le1/4$, the minimum number of uses giving both error probabilities at most $\alpha$ satisfies, for $\eta>0$,
+
+$$
+N=\Theta\!\left(\frac{\log(1/\alpha)}{\eta\,\delta^2}\right).
+$$
+
+The constants are uniform over the probes. At $\eta=0$, two channels with identical probe outputs can have a fixed positive discrepancy elsewhere. Thus full Schmidt rank is necessary and sufficient for calibration with one pure input setting. A maximally entangled probe has $\eta=1/8$. The ability of a full-rank probe to encode the entire channel also underlies ancilla-assisted process tomography. [D’Ariano and Lo Presti on process tomography](https://arxiv.org/abs/quant-ph/0211133)
+
+**Sufficient budget.** Put $d=8$ and let $h=2$ be the child dimension. In the known Schmidt basis, apply a diagonal filter to the reference that multiplies component $i$ by $\sqrt{\eta/\lambda_i}$, where $\lambda_i$ is its weight. Trace preservation leaves the reference marginal fixed, so each filter succeeds with probability exactly $d\eta$. The retained state is the normalized Choi state $J$ obtained from a maximally entangled input in the known basis. Conditional on the number of successes, the retained outputs are independent. A binomial tail bound at the displayed budget, with a sufficiently large constant, supplies enough successes except with probability $\alpha/3$. Fixed-dimensional Pauli tomography then estimates $J$ in Frobenius norm to within a sufficiently small constant times $\delta$ except with probability $\alpha/3$. [Local entanglement concentration](https://arxiv.org/abs/quant-ph/9511030) · [Projected least-squares tomography](https://arxiv.org/abs/1809.11162)
+
+Contracting the input indices of $J-J'$ with the transpose of a state $R$ bounds the Frobenius distance between the two outputs by $d\|J-J'\|_F$, since $\|R\|_F\le1$. Each output $\sigma$ has $\|\sigma\|_F\ge1/\sqrt{dh}$. The Euclidean distance between normalized matrices bounds the TV between their squared block probabilities. Consequently every input's readout differs by at most $2d\sqrt{dh}\|J-J'\|_F$. If some readout has error at least $\delta$, the Choi state is at distance at least $\delta/(2d\sqrt{dh})$ from the compact set of Choi states with globally correct readouts. Testing the estimated distance to that set gives the claimed upper bound.
+
+**Necessary budget.** Let $P=vv^*$ project onto a unit eigenvector of the smallest input weight. Give the two child labels weights $u=(2/3,1/3)$ and coefficients $k=(1,-2)$. Compare the legal channel $\Phi_0(R)=R\otimes\operatorname{diag}(u)$ with
+
+$$
+B=(I+2t^2P)^{-1/2},\qquad
+A_s=\sqrt{u_s}(I+k_stP)B,\qquad
+\Phi_t(R)=\sum_s A_s R A_s^*\otimes |s\rangle\langle s|.
+$$
+
+The identities $\sum_s u_s k_s=0$ and $\sum_s u_s k_s^2=2$ give $\sum_s A_s^*A_s=I$. Copying the child label into an environment gives purifications of the two probe outputs with overlap $\gamma=1-\eta+\eta/\sqrt{1+2t^2}$. The trace distance on $N$ outputs is therefore at most $\sqrt{1-\gamma^{2N}}$. When $\eta=0$ the outputs agree for every number of trials.
+
+To see the effect on other inputs, take a pure state $\psi$ and set $p_a=|\psi_a|^2$ and $g_a=2\operatorname{Re}(\overline{\psi_a}(P\psi)_a)$. Summing the squared row weights over flags and normalizing gives derivative $(2/5)(g_a-p_a\sum_b g_b)$ for the probability of row $a$ at $t=0$. If the bracket vanished for all inputs and rows, a state supported on $a,b$ with $|\psi_a|$ tending to zero and variable phase on $b$ would force $P_{ab}=0$. Equal-amplitude states on pairs would then force all diagonal entries equal, contradicting rank one in dimension eight. The rank-one projections form a compact set and output purity is uniformly positive. The maximum absolute first derivative thus has a uniform positive lower bound, with a uniform $O(t^2)$ Taylor remainder. Choosing $t$ a suitable constant times $\delta$ gives some row discrepancy at least $\delta$. Two error probabilities at most $\alpha$ require trace distance at least $1-2\alpha$. Substitution of $\gamma$ gives the lower bound.
+
 ### One table for three mirrors {#klein64-common-readout-probabilities}
 
 The label agreement test also distinguishes ways of preparing two input registers. We first determine which real density tables each register can represent, then examine the joint reading.
