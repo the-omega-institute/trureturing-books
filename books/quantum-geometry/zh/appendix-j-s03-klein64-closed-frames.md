@@ -76,25 +76,7 @@ $$
 
 半保留率 $c=1/2$ 时只须分配 $t=(1-p)/p$、$p<1/2$ 的类型。将各组的分支数相乘，再对带标号分配求和并排除全空，得到 **49,791 个孤点和 818 个正维道路分支，共 50,609 个道路连通分支**。每个正维分支包含连续无穷多个实矩阵。在这个保留率下，所有孤点均为有理帧，672 个二维分支和 16 个四维分支均无有理帧。[一般实分支的计数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424190366) · [秩二块的有理障碍](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424294380) · [固定族的局部切锥](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424169445)
 
-::: {.proposition #prop-klein64-half-retention-field title="半保留率的代表需要哪些数？" status="written-proof" proof="pf-klein64-half-retention-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7424594861" request="https://github.com/the-omega-institute/trureturing-requests/issues/1484"}
-设 $c=1/2$，槽保留标号。全部 $50\,609$ 个实道路分支都含有 $\mathbb Q(\sqrt3)$ 上的帧，覆盖全部分支的公共数域的最小次数为二。有有理代表的分支数是 $49\,905$ 或 $49\,921$。后者成立恰当存在七阶有理对称幂等矩阵，其对角元均为 $3/7$。
-:::
-
-::: {.proof #pf-klein64-half-retention-field}
-半保留率的谱比与特征值有理，只需求各等对角投影的代表。把单位紧标架的 Gram 矩阵乘 $k/m$ 即得投影。五槽和七槽秩二用正三角形与一组或两组正交基，六槽和八槽秩二用正交基的并。七槽秩三用三维标准基与正四面体的四个单位顶点 $(\pm1,\pm1,\pm1)/\sqrt3$（符号乘积为正）。八槽秩三用八阶 Walsh 矩阵任取三列的列空间投影。这覆盖所有正维类型。五槽秩二的有理障碍排除次数一。带标号计数中，$49\,791$ 个孤点和 $114$ 个正维分支已含有理帧，$688$ 个正维分支无有理帧。剩下 $16$ 个只差七个槽的支撑及第八槽取空或平谱，共用同一个七槽秩三存在性问题。[代表构造与带标号计数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424594861)
-:::
-
-::: {.proposition #prop-klein64-seven-slot-hasse title="七槽秩三的三循环固定层" status="written-proof" proof="pf-klein64-seven-slot-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7424813453" request="https://github.com/the-omega-institute/trureturing-requests/issues/1483"}
-对特征零域 $K$，令 $X(K)=\{P\in M_7(K):P=P^{\mathsf T}=P^2,\ P_{ii}=3/7\}$。取 $g=(123)(456)$，以 $X^g(K)$ 表示其中与该置换矩阵交换的投影。$X^g(\mathbb R)$ 和每个素数 $p$ 处的 $X^g(\mathbb Q_p)$ 都非空，而 $X^g(\mathbb Q)$ 为空。
-:::
-
-::: {.proof #pf-klein64-seven-slot-hasse}
-在实数上把 $(7/3)P$ 写成七个单位向量的 Gram 矩阵，标架算子为 $(7/3)I$，故任何一条直线上至多有两个向量。$g$ 在三维空间内必为非平凡三阶旋转，固定一个轴向量，其余两轨道各构成等边三角形。设两轨道高度为 $a,b$，三种跨轨道内积为 $g_0,g_1,g_2$。若 $P$ 有理，则这些量有理，且 $a^2+b^2=4/9$。三角形的角差给出 $(1-a^2)(1-b^2)=(g_0-ab)^2+(g_1-g_2)^2/3$，故左边是 $\mathbb Q(\sqrt{-3})$ 的范数。
-
-令 $(a,b)=2(u,v)/(3w)$，其中 $u^2+v^2=w^2$ 为原始整数解。分子四因子 $3w\pm2u,3w\pm2v$ 都是正奇数。一条腿不被三整除，对应的一对有一项模三余二，含一个奇数次的惰性素数 $q\equiv2\bmod3$。原始性排除 $q$ 整除同对两项。跨对公因子将给出 $4u^2\equiv4v^2\equiv9w^2\bmod q$，从而 $q\mid14w^2$，也不可能。该奇赋值与范数的偶赋值矛盾。
-
-在各完备化，只须取满足高度方程的 $a,b$，使 $A=1-a^2,B=1-b^2$ 非零且 $AB$ 是局部范数。取范数为 $B/A$ 的 $z$ 与三次单位根 $\omega$，在水平二次型 $A N(x)$ 上放置两组三角形 $(\omega^j,a),(z\omega^j,b)$ 并添轴向单位向量。两轨道的水平二阶矩之和是 $\frac32(A+B)I=\frac73 I$，轴向二阶矩也是 $7/3$，所得 Gram 的 $3/7$ 倍即为见证。实数及 $p\ne3,5$ 用 $(a,b)=(0,2/3)$，只需 $5$ 为范数。奇素数处由有限域范数满射及 Hensel 提升得到，$p=2$ 时用 $5=(\sqrt{-7})^2+3\cdot2^2$。$p=5$ 取 $(2/5,8/15)$，此时 $AB/(ab)^2$ 是模五为一的单位。$p=3$ 取 $(8/13,10/39)$，此时 $AB(13\cdot39)^2/3$ 是模三为一的单位。这两处 $AB$ 分别为平方及三倍平方。[各完备化的见证与有理障碍](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424813453)
-:::
+<a name="prop-klein64-half-retention-field"></a><a name="pf-klein64-half-retention-field"></a><a name="prop-klein64-seven-slot-hasse"></a><a name="pf-klein64-seven-slot-hasse"></a>在半保留率下，给每个带标号实分支取上述投影分组确定的有理代数模型。按闭点次数的最大公约数计，**672 个模型的算术指数为二，49,937 个为一**。在这些实分支中有有理代表的数目是 $49\,905$ 或 $49\,921$，取决于无对称限制的七槽秩三投影是否有有理点。有三循环对称的固定层在每个完备化上都有点，却无有理点。[指数公式、代表域与局部到整体反例](appendix-j-s03-s01-klein64-arithmetic-index.md#sec-klein64-arithmetic-index)
 
 ### 六种读法共用的闭合帧 {#klein64-common-readout-fixed-points}
 
