@@ -885,7 +885,7 @@ Degree four is the least degree of a native-invariant polynomial frame reading t
 
 ### Actual prime phases near a native orbit {#ou-native-prime-orbit-small-balls}
 
-Fix distinct primes $p_1,\ldots,p_d$. Under RH let $\mu_T$ be the empirical law of the angular phases $\gamma\log p_j\bmod 2\pi$ on $(0,T]$, with multiplicity, let $m$ be uniform torus measure, and put $a_T=T/(2\pi N(T))$. The analytic first correction has density
+Fix distinct primes $p_1,\ldots,p_d$. Using the critical-line location from [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), let $\mu_T$ be the empirical law of the angular phases $\gamma\log p_j\bmod 2\pi$ on $(0,T]$, with multiplicity, let $m$ be uniform torus measure, and put $a_T=T/(2\pi N(T))$. The analytic first correction has density
 
 $$
 f(\theta)=\sum_j\log p_j\bigl(1-P_{p_j^{-1/2}}(\theta_j)\bigr),\qquad

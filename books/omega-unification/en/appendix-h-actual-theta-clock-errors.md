@@ -427,7 +427,7 @@ $$
 $$
 uniformly in $H\ge0$. The constants below may depend on the compact range of $\beta$. In particular, if $H\sqrt v$ converges to any positive finite value, the calibration stays bounded below in units of $A_v$. With the finite-height identity preparation, the signed raw gap of the original two routes is still of order $h$ when $v\asymp h^2$.
 
-Under RH, the fixed-frequency Landau formula at $2$ gives
+Combining the critical-line location from [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) with the fixed-frequency Landau formula at $2$ gives
 $$
  S(t)=\sum_{0<\gamma\le t}m_\gamma\cos(\gamma\log 2)
      =-a t+E(t),

@@ -35,7 +35,7 @@ $$
 
 给定 $J=j$，正符号个数 $S$ 的分布为 $\operatorname{Bin}(j,b_i)$。这个计数公式包括 $p=0$、$K=0$ 以及有限偏置相等 $\theta_{0,T}=\theta_{1,T}$ 的情形，三者的风险均为 $1/2$。零概率计数直接用其概率质量处理，无须使用未定义的对数似然。
 
-渐近断言使用与前文相同的[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 和 [C.1 估计](appendix-c.md#尖截断的陆道和)。允许共用几何随 $T$ 变化而产生 $p_T$，但 $a$ 保持固定。对固定素数幂 $q_i>1$，取 $x_{i,T}=q_i\exp(u_{i,T}/T)$，其中 $u_{i,T}\to u_i$，则
+渐近断言沿用[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出的临界线定位和 [C.1 估计](appendix-c.md#尖截断的陆道和)。允许共用几何随 $T$ 变化而产生 $p_T$，但 $a$ 保持固定。对固定素数幂 $q_i>1$，取 $x_{i,T}=q_i\exp(u_{i,T}/T)$，其中 $u_{i,T}\to u_i$，则
 
 $$
 \theta_{i,T}\log T\longrightarrow\beta_i
@@ -189,7 +189,7 @@ $$
 
 这包括零权重、$p=0$、$K=0$ 及条件偏置相等的情形。擦除的区间标签不携带假设信息；给定擦除，它们有共用概率 $\pi_j$。
 
-假设相同的 RH 与 [C.1](appendix-c.md#尖截断的陆道和)。对固定素数幂 $q_i$，取 $x_{i,T}=q_i\exp(u_{i,T}/T)$，其中 $u_{i,T}\to u_i$，置 $A_i=a\Lambda(q_i)/\sqrt{q_i}$。若某候选为固定非素数幂底数，则改置 $A_i=0$，此时可令其 $u_i=0$。于是
+沿用同一临界线定位与 [C.1](appendix-c.md#尖截断的陆道和)。对固定素数幂 $q_i$，取 $x_{i,T}=q_i\exp(u_{i,T}/T)$，其中 $u_{i,T}\to u_i$，置 $A_i=a\Lambda(q_i)/\sqrt{q_i}$。若某候选为固定非素数幂底数，则改置 $A_i=0$，此时可令其 $u_i=0$。于是
 
 $$
 \log T\,\theta_{i,j}\longrightarrow
@@ -216,7 +216,7 @@ $$
 
 **区间标签的证明。** 对各标签条件化步骤一的约化：安全代表与擦除原始记录仍具有同一共用条件核，只需将 $\theta_i$ 换为 $\theta_{i,j}$。未使用分支仍可任取。核输出原始信道并保持标签不变，不模拟纵坐标。对每种允许的相关噪声，稳健解码给出匹配上界。在中点映射下，共用的区间标签、位置与次序可按活跃计数及正符号计数分组，得到有限公式。
 
-对每个正的固定端点 $t_j$，在高度 $t_jT$ 对**同一个** $x_{i,T}$ 应用 C.1，在 RH 下取实部并除以 $\sqrt{x_{i,T}}$。相减端点和，主项为
+对每个正的固定端点 $t_j$，在高度 $t_jT$ 对**同一个** $x_{i,T}$ 应用 C.1，利用[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出的临界线定位取实部并除以 $\sqrt{x_{i,T}}$。相减端点和，主项为
 
 $$
 -\frac{a\Lambda(q_i)T}{2\pi\sqrt{x_{i,T}}}
@@ -319,7 +319,7 @@ $$
 
 ## 稀疏保留时的 Poisson 风险与有限字母表差距 {#ou-general-axis-zero-poisson-risks}
 
-`MODEL / ARGUED` **定理。** 固定不同素数上的两个素数幂 $q_0,q_1>1$，取 $x_{i,T}=q_i$ 及固定 $a\in(0,1]$。沿用本页已配准、精确第一轴的共用几何、环境空间中的对抗伴轴半径，以及全新、独立、有放回的采样。几何可随 $T$ 变化，但同一行的两个假设共用深度、坐标架与噪声界，不另设共用未知干扰参数。假设[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 与 [C.1 的固定实数 $x$ 估计](appendix-c.md#尖截断的陆道和)，并设
+`MODEL / ARGUED` **定理。** 固定不同素数上的两个素数幂 $q_0,q_1>1$，取 $x_{i,T}=q_i$ 及固定 $a\in(0,1]$。沿用本页已配准、精确第一轴的共用几何、环境空间中的对抗伴轴半径，以及全新、独立、有放回的采样。几何可随 $T$ 变化，但同一行的两个假设共用深度、坐标架与噪声界，不另设共用未知干扰参数。将[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出的临界线定位与 [C.1 的固定实数 $x$ 估计](appendix-c.md#尖截断的陆道和)结合。设
 
 $$
 p_T\longrightarrow0,\qquad K_Tp_T\longrightarrow\lambda\in[0,\infty).
