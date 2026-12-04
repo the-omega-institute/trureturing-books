@@ -133,6 +133,8 @@ $$
 
 两帧时，暂时遮住 $I=[4139,4152]$ 已判明的下标 $0$。要使任一极端落入 $I$，首槽必须是 $\{0,0\}$，第二个有序数字须在 $43$ 至 $56$ 之间。按第二槽的较小、较大数字分别计数，在 $36^2$ 个等权无序词中得到 $5+11-3=13$ 个受影响的词。若从 $64^2$ 个等权有序历史出发，每个非对角槽有两种次序，擦去方向后计数为 $8+20-4=24$。保留实际方向时，只有区间里的 $14$ 个地址受影响。[平台判据、计数与概率界的手工推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7399129424)
 
+同一无序记录的最小 Robin 余量会出现在哪里？两帧槽 $\{0,1\},\{0,2\}$ 给出四个地址 $q=4162,4176,4610,4624$，对应的 $J(L_q)$ 都是 $1$。四个余量都为正，但只有内点 $4610$ 满足 $R(L_q)<0.03109$。其有理包围为 $(0.0310812,0.0310814)$，而最小地址的余量大于 $0.0323729$，最大地址的余量大于 $0.0310975$。在 $S=\ln(D(L_q)/(e^\gamma\ln\ln L_q))$ 上，同一内点也取得唯一最大值。因此，找出最接近越过这个余量阈值的地址需要检查相容的内部取向。[四个余量与分数的有理包围](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400703151) · [绝对分数的有理证书](https://github.com/the-omega-institute/trureturing-books/pull/7193)
+
 下面在第二张预设实验卡中检验去相干捏合如何将量子叠加态沉淀进 $\mathcal{E}_{1/8}$ 的 $L_{\max} = 3$（$64$ 胞）经典记录槽：
 
 ::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="decoherence-pinching-octant-64-cell-lock" height="540"}
