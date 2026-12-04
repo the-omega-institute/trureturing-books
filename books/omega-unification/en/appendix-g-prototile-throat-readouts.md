@@ -395,6 +395,16 @@ For a uniform table of 64 addresses, assign 27, 36, and one to tangent ratios $2
 
 `NUM` Now take independent slot readings from one fixed unknown address. The three hardest pairs come from applying the same coordinate permutation to $[3:1:1]$ and $[5:2:2]$. Combining opposite sign slots gives distributions $p=(25,9,9,1)/44$ and $q=(81,25,25,1)/132$. For fixed positive priors the optimal mean error probability $P_e(n)$ has exponent $\lim_{n\to\infty}-\log P_e(n)/n=-\log\min_{0\le s\le1}\sum_i p_i^s q_i^{1-s}$, approximately $0.0027747351$ per reading in this encoding. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398289776)
 
+<a id="mirror-arc-qomega-centroid-gram-flats"></a>
+
+**For which triples is the Gram determinant strictly positive?** `ARGUED` The three vertices of each leaf form a full-rank frame. Use the [depth-three catalogue of vertex-sum centroids](#mirror-arc-qomega-walsh-centroid-entropy). Number the corners $0,1,2$ by their retained columns. For child $3$, use the opposite-vertex column order $(b+c,c+a,a+b)$. If we choose a centroid from each of three leaves, the words $333,033,030$ give $[1:1:1],[3:1:1],[5:2:2]$. These distinct rays all lie in $y=z$ and have normalized Gram determinant zero.
+
+`MODEL` With the labelled eight-slot Walsh readout, the three addresses have distinct distributions.
+
+`CERT` Take the integer cross product of every pair of the $64$ centroids, divide by its gcd, and fix its sign to group coplanar triples by projective line. For $k=2,3,4,5,6,7,8$, the numbers of lines containing exactly $k$ centroids are $1224,99,33,6,6,3,3$. Summing $\binom{k}{3}$ over those lines gives $684$ vanishing and $40980$ strictly positive determinants among the $\binom{64}{3}=41664$ triples.
+
+`ARGUED` The determinant-square identity and linear independence explain the sign here. Connecting it to RH spectral positivity requires an explicit map between the two forms. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398447053)
+
 <a id="mirror-arc-qomega-corotating-reference"></a>
 
 **Give the observer a directional reference.** `MODEL / ARGUED` One spin follows the arc while a second is kept as a reference. The routes are equally likely. Fix the same preparation in advance for either choice of route. At readout a single uniform tetrahedral rotation acts on both spins, and its value is hidden from the observer. The travelling spin alone reads $I/2$ on either route. The joint output is determined by its singlet probability $p$ and is uniform in the triplet sector. For a product preparation with directions $v,w$, transport by $G$ gives $p_G=(1-Gv\cdot w)/4$. The relative rotation is a quarter turn. For an initial tangent $v$, pointing the reference $w$ along the difference of the final tangents attains the optimal joint success probability $1/2+\sqrt2/8$ for product preparations. With entangled preparation, the two pulled-back singlet projections have squared overlap $1/2$. An extremal eigenstate of their difference raises the optimum to $1/2+\sqrt2/4$. With separate detectors, measuring the same spin axis and comparing signs attains the separable-readout optimum of $1/2+\sqrt2/12$ and $1/2+\sqrt2/6$ for the two preparations respectively. If the travelling spin and the reference receive independently sampled, hidden uniform tetrahedral rotations, even the joint output becomes $I/4$. Which transport information survives at the common endpoint therefore depends on the reference the observer retains. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398200545)
@@ -435,6 +445,28 @@ c_n=\frac{4^n k_\parallel-k_\perp}{4^n k_\parallel+2k_\perp},\qquad
 $$
 
 Using the same zero window and oriented corner representatives before and after a frame of three central steps gives an exact quotient of $64$. This calibration follows from the transfer matrix and the chosen positive spectral kernel. For these oriented representatives $4^n k_\parallel>k_\perp$ for every integer $n\ge0$, so $c_n>0$. An instrument measuring squared fidelity $f_n=c_n^2$ recovers the overlap as $c_n=\sqrt{f_n}$. This construction supplies an inner product from the spectrum. Identifying a clock or a field equation requires a corresponding dynamical law.
+
+<a id="mirror-arc-qomega-prime-root-copy-count"></a>
+
+**When does a tangent chosen by a zeta zero reveal the route?** `MODEL` Draw one positive zero ordinate $\gamma\le T$ uniformly with multiplicity and set the difference of the initial squared tangent components to $X=\cos(\gamma\log x)$. Use the [two octant transports with an undisclosed tangent](#mirror-arc-qomega-hidden-tangent-onset). Independently of the zero, draw one hidden final rotation uniformly from the twelve tetrahedral rotations. All copies share both draws.
+
+`ARGUED` The [frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) gives the unit phase $x^{\rho-1/2}$. Write $N(T)$ for the number of ordinates in the sample and fix $x=p^{1/d}$ for a prime $p$. For odd $d\ge3$, the first nonzero limit for the difference of the two averaged densities scaled by $N(T)/T$ occurs at $2d$ copies. Each route-dependent coefficient on $t$ copies is an odd polynomial in $X$ of degree at most $\lfloor t/2\rfloor$. In the fixed-base Landau formula only integer prime powers $x^k$ contribute a main term, so the first harmonic to contribute is $k=d$. Put $C=(1+X)/2$ and $S=1-C$. Take $2d-2$ local Pauli readings on one axis and two on another. In the route order yielding $(C^{d-1}S-CS^{d-1})/3$, the coefficient at harmonic $d$ is $-1/(3\cdot4^{d-1})$ and the scaled reading tends to $\log p/(6\pi\sqrt p\,4^{d-1})$. For even $d\ge2$, every odd harmonic misses the integer prime powers, so the leading difference vanishes for each fixed number of copies. Finite-height readings can differ. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398076858)
+
+<a id="mirror-arc-qomega-six-prime-same-spectrum"></a>
+
+**Can scalar intensities at every zeta-zero phase recover an eight-slot state?** `MODEL` Use six primes $p\in\{2,3,5,7,11,13\}$ as switches, with $B$ the set of flipped primes. In this preparation the eight integer amplitudes $a_j$ are the coefficients of
+
+$P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
+
+`ARGUED` For $|z|=1$, $|1+pz|^2=|p+z|^2=1+p^2+2p\operatorname{Re}z$. Thus the $64$ addresses have identical positive intensity on the whole unit circle, including every phase $z=x^{\rho-1/2}$ supplied by the book's classical RH result [@thm-ou-ch03-imported-rh] for each nontrivial zeta zero $\rho$ and $x>0$.
+
+`CERT` The common squared norm is $D=\sum_j a_j^2=67882926404$.
+
+`MODEL` Prepare the rank-one density $aa^\ast/D$ and project onto $(1,\bar z,\ldots,\bar z^7)/\sqrt8$. Each slot has squared probe amplitude $1/8$. Multiply the off-diagonal entries in the slot basis by $1-\eta$ using the same $0\le\eta\le1$ for every address.
+
+`ARGUED` The detection probability is $(1-\eta)|P_B(z)|^2/(8D)+\eta/8$ for every address. Reading the population of slot zero gives $(\prod_{p\in B}p)^2/D$, from which prime factorization recovers all six switches.
+
+`CERT` The fully dephased linear entropy $1-\sum_j a_j^4/D^2$ takes exactly $64$ different values, with extrema numerically approximated by $0.57131$ and $0.61336$ (`NUM`). Estimating populations takes repeated preparations. These states agree in their spectral readings while retaining distinguishable internal populations. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398813859)
 
 ## Rational spin holonomy and the transport field
 
