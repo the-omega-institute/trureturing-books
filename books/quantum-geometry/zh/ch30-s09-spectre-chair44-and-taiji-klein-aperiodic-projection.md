@@ -447,7 +447,7 @@ L&=\operatorname{Vol}(R_\phi C\cap V).
 \end{aligned}
 $$
 
-原位有 $J=L=0$。转过 $90^\circ$、$180^\circ$ 或 $270^\circ$ 时，均有 $J=0$、$L=1$。原位的一枚单位立方体被移入超椅缺角，座位空出一格，与外椅的共用面板数由 $21$ 降为 $18$，接触的外椅也由 $7$ 把减为 $6$ 把。这三个错位姿态均能通过零重叠检测。此处读的是固定裸骨架内的末端候选位姿，带浮雕的实际接触约束另由上文给出。
+原位有 $J=L=0$。转过 $90^\circ$、$180^\circ$ 或 $270^\circ$ 时，均有 $J=0$、$L=1$。原位的一枚单位立方体被移入超椅缺角，座位空出一格，与外椅的共用面板数由 $21$ 降为 $18$，与之共用面板的外椅由 $7$ 把减为 $6$ 把。这三个错位姿态均能通过零重叠检测。此处读的是固定裸骨架内的末端候选位姿，带浮雕的实际接触约束另由上文给出。
 
 取《OMEGA 统一》附录 G.12.1 的两条等长腰面路线，端点对齐、共用闭合输运，并规定每圈重复绕夹具第一坐标轴的末端旋转。把第一条路线的末态校准到就位姿态，两路共用这个读数坐标系。由两个单位自旋 $(745+144i)/\sqrt{575761}$ 与 $(756+65i)/\sqrt{575761}$ 得相对自旋 $(180-19i)/181$，故 $n$ 圈后的相对空间旋转相位为 $((180-19i)/181)^{2n}$。按经典 RH [@conj-riemann-hypothesis]，非平凡零点为 $\rho=1/2+i\gamma$。取同一正纵坐标 $\gamma$，模型为两路各指定 $n=\lfloor\gamma/2\rfloor$ 圈。首个正纵坐标的包围区间 $(14.134725139,14.134725145)$ 给出 $n=7$。[两路自旋标定](https://github.com/the-omega-institute/trureturing-books/blob/40a4c42a1692f20a8b13258f167800a5d7c81087/books/omega-unification/zh/appendix-g-waist-spin-calibration.md#L5) · [首个正零点区间](https://github.com/the-omega-institute/trureturing-books/blob/40a4c42a1692f20a8b13258f167800a5d7c81087/books/omega-unification/zh/ch03-s04-s04-prime-frequency-clock-filters.md#L188)
 
