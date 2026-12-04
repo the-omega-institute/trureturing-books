@@ -472,7 +472,7 @@ so $\bigl(c^2+(1-c^2)(a+b)\bigr)/\tau\ge1+(1-c^2)\bigl(a(1-a)+ab\bigr)$. This is
 
 Convergence. $\ell_n$ does not decrease, so $\ell_n\ge\ell_0>0$ and slot $i$ stays the leading slot. Moreover $\ell\le(1+c^2)a-c^2\le1$, so $a_n\ge a_*=(\ell_0+c^2)/(1+c^2)>0$. The bounded $\ell_n$ is multiplied at every beat by at least $1+(1-c^2)a_n(1-a_n)$, so $\sum_na_n(1-a_n)<\infty$, and hence $a_n\to1$. This proof uses neither the monotone quantity $\Lambda$ nor any literature result.
 
-It also bounds the transient. As long as no slot has passed one half during the first $N$ beats, $a_*\le a_n\le\tfrac12$ and $\ell_N\le\tfrac{1-c^2}2$, so $\ell_0\bigl(1+\tfrac12(1-c^2)a_*\bigr)^N\le\tfrac{1-c^2}2$. After the leading slot passes one half, the rate is given by the more-than-half test.
+It also bounds the transient. As long as slot $i$ has not passed one half at beats $0$ through $N$, $a_*\le a_n\le\tfrac12$ for $0\le n\le N$ and $\ell_N\le\tfrac{1-c^2}2$, so $\ell_0\bigl(1+\tfrac12(1-c^2)a_*\bigr)^N\le\tfrac{1-c^2}2$. After the leading slot passes one half, the rate is given by the more-than-half test.
 
 Example: in the three-slot example below, $a=\tfrac{10}{23}$ (the third slot), $b=\tfrac9{23}$, $w=\tfrac4{23}$ and $\ell=\tfrac{1-4c^2}{23}$. At $\eta=\tfrac7{10}$, $\ell=\tfrac{16}{575}>0$, so already at beat zero the orbit is known to settle in the third slot; at $\eta=\tfrac12$, $\ell$ is exactly zero, and the two beats of iteration there are needed.
 
