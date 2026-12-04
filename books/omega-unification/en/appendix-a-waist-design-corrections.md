@@ -292,6 +292,36 @@ $$
 $$
 Differentiating the pure-leg coefficient on the limiting length cap gives this polynomial as its derivative sign. As in the waist meridian case, its derivative is strictly negative, and its values at zero and one have opposite signs. The sharp leading value is the coefficient at $s=s_e$ and $m=(1-s_e)^2$, approached by strict designs. It decreases strictly as $|\lambda_0|$ increases because the coefficient increases strictly with $e$ and $R_{\mathrm{eff}}=h-1/(2\cos\lambda_0)$ decreases. The limit as nonzero latitudes tend to zero is the meridian-middle waist value in $(0.00209484,0.00209486)$. At zero latitude the tilted branch is feasible and gives the larger value in $(0.02032509493820270,0.02032509493820285)$. These are limits of families approaching regular points.
 
+## A signed pole projection separates eight equal-clock routes {#ou-waist-signed-latitude-readout}
+
+`MODEL / ARGUED` Fix ordered endpoints $A,E$ with $-1<A\cdot E<1$, total angular length $L$, and the closed-loop transport angle $\phi\in(-\pi,\pi)$ measured after returning from $E$ to $A$ along the minor great-circle arc. Take the right-hand direction about $A$ as positive. Consider three open-route legs $(a,b,c)\in(0,\pi/2)^3$ and two signed right turns $\epsilon,\eta\in\{-1,1\}$. This is a signed version of the [four-branch waist inversion](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport). Put $B=b/2$, $U=(L-b)/2$, $d=-\epsilon\eta$, $D=(a+dc)/2$, and $J=(a-dc)/2$. In the starting frame with radial direction $i$ and first tangent $j$, write $Z(x)=\cos(x/2)+k\sin(x/2)$. The positive-scalar lift of open transport is $Z(a)(\cos B-\epsilon j\sin B)Z(dc)$. Factoring out the direct minor-arc rotation gives its scalar and radial components $w,s$ from the endpoint and closed-loop data.
+
+$$
+\begin{aligned}
+w&=\cos B\cos D=\sqrt{(1+A\cdot E)/2}\,\cos(\phi/2),\\
+s&=\epsilon\sin B\sin J=\sqrt{(1+A\cdot E)/2}\,\sin(\phi/2).
+\end{aligned}
+$$
+
+Put $\kappa=\cos(L/2)$. Opposite turns give $D=U$ and hence $\cos(b-L/2)=2w-\kappa$. The outer legs are $U\pm J$, with $\sin J=s/(\epsilon\sin B)$. Same-sign turns give $J=U$ and hence $\cos(b-L/2)=\kappa+2|s|$. Both turns have sign $\operatorname{sgn}s$ and the outer legs are $U\pm D$, with $\cos D=w/\cos B$. Keep only positive acute solutions and count ordered routes. For each admissible solution, a unique rotation fixing $A$ aligns the raw endpoint with $E$.
+
+Replay the angular vertices at a common regular latitude $u$. Use the metric $du^2+f(u)^2g_{S^2}$ with $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$ and $|u|<\pi/(4\sqrt2)$. Set $\lambda=-f'(u)$ and start with the oriented unit meridian. Identify this direction isometrically with the angular radius at each point. Along a great-circle leg of angular length $\ell$, the unit meridian $m$ and angular tangent $T$ satisfy $\nabla m=f'T$, $\nabla T=-f'm$ per unit angular length, and the great-circle pole is parallel. The parallel vector turns by $\lambda\ell$ in the moving frame, which itself turns by $\ell$. Thus the identified open transport $P_\lambda$ rotates by $(1+\lambda)\ell$ about each leg's pole. Carry the vector continuously through the turns. Put $K=(A\times E)/\lVert A\times E\rVert$. Read the final meridian projection $R=E\cdot P_\lambda A$ and the signed projection $S=(P_0K)\cdot P_\lambda A$ onto the pole carried by the open waist transport. The same signed loop data give a common analyzer $P_0K$.
+
+Pulling each extra leg rotation back to the start gives the lift $Z(dc\lambda)[\cos(\lambda B)-\epsilon j\sin(\lambda B)]Z(a\lambda)$ of $P_0^{-1}P_\lambda$. If $v_0,v_i$ are its scalar and radial components, then $R=2(v_0^2+v_i^2)-1$, with $v_0=\cos(\lambda B)\cos(\lambda D)$ and $v_i=-\epsilon\sin(\lambda B)\sin(\lambda J)$. At a fixed middle angle, exchanging the same-sign outer legs or reversing the first sign of the opposite-turn branch therefore preserves $R$.
+
+`NUM` Take $L=120^\circ$, $A\cdot E=73/625$, and $\phi=2\arctan(5/18)$, so $(w,s)=(18/25,1/5)$. The two middle-angle equations have right-hand sides $47/50$ and $9/10$. The four roots are approximately $34.158067^\circ,40.051556^\circ,79.948444^\circ,85.841933^\circ$, each with two admissible ordered routes. At $\lambda=1/2$, interval arithmetic gives a minimum meridian gap above $0.000114$ between middle angles and a minimum signed gap above $0.001166$ between the eight routes. With an exact route catalogue, latitude and analyzer, a deterministic scalar error strictly below half the respective minimum gap permits unique identification. At half the gap the closest pair can report the same midpoint.
+
+`ARGUED / NUM` Keep $L$ and set $A\cdot E=23/625$, $\phi=0$. Positive legs require opposite turns and $a=c=U$. The roots $b,L-b$ exchange $B,U$, so $R=2\cos^2(\lambda B)\cos^2(\lambda U)-1$ is identical on all four routes at every regular latitude. At $\lambda=1/2$, their four signed projections lie in separate intervals, one per route.
+
+$$
+(-4073814,-4073813),\quad (-2752307,-2752306),\quad
+(2752306,2752307),\quad (4073813,4073814)
+$$
+
+The interval endpoints are in units of $10^{-8}$. All four waist loops have zero transport angle, and the signed latitude projections distinguish the four routes. [Signed inversion, transport products and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324894376)
+
+In the ultrastatic model $-dt^2+g_B$, set light speed to one and use ideal instantaneous turns without pauses. In each latitude the routes have equal length. At a common constant subluminal speed $0<v<1$, their proper times are all $f(u)L\sqrt{1-v^2}/v$, with $L$ in radians. Encoding this clock with the same critical-line ordinates from [@thm-ou-ch03-imported-rh] gives identical $e^{i\gamma\tau}$ on all routes at each zero.
+
 ## The least prime-power shell for two consecutive waist turns {#ou-prime-power-waist-turns}
 
 `ARGUED` Fix an odd prime $p$ and the registered Cartesian frame of the actual waist sphere. Its induced metric is the round metric of radius $(\sqrt2-1)/2$, and reflection makes this sphere totally geodesic in the body. Consider successive shortest legs of angles strictly between zero and $\pi/2$. Among the shells of directions with coordinate denominators dividing $p^k$, the least $k$ admitting two consecutive right turns is exactly two. [Round waist routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)

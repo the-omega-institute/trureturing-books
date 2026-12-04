@@ -947,3 +947,32 @@ Each quarter-turn $c_0$ has exactly one such $V$. Up to sign, its inverse lift i
 For actual positive zeros with multiplicity, use the same sharp Landau box with $M\asymp\log T$. Each fixed-action distance is Lipschitz in the angles. The Fejér majorant of its enlarged radius $\varepsilon+C/M$ bounds the nonidentity contribution by $O((\varepsilon+1/M)^2\log(2/(\varepsilon+1/M)))$. Each coefficient is bounded by a constant times the enlarged event's volume, and the sum of low-mode errors is bounded by $O(M^3T^{-3/4})$ times that volume. The four $U=I$ intervals use one-dimensional trigonometric majorants and minorants with volume error $O(1/M)$. The prime-power density correction is $O((\varepsilon+1/M)/\log T)$ there. Hence the actual fraction is asymptotic to $(2\sqrt2/\pi)\varepsilon$ when $\varepsilon\to0$ and $\varepsilon\log T\to\infty$. Uniformly at smaller tolerances the same estimates give the upper bound $O(\varepsilon+1/\log T)$.
 
 The second coefficient transfers when $\varepsilon^2\log(1/\varepsilon)\log T\to\infty$. The identity-left interval error $O(1/\log T)$ is then below the second term. The extra event has two Lipschitz conditions, nonidentity distance below $\varepsilon$ and identity-left distance at least $\varepsilon$. Move both boundaries outwards or inwards by $Ch$, where $h=\varepsilon(\log T)^{-1/4}$, and convolve the resulting indicators with a smooth nonnegative probability bump of support radius $h$. The tests sandwich the event and have the same second-order mean. Their Fourier coefficients are $O_A(m(E)(1+h|k|)^{-A})$, where $E$ is the unsmoothed event. In the Landau box the error is $o(m(E))$. Outside it the bound is $O_A(m(E)h^{-3}(hM)^{3-A})$. The scale condition gives $\varepsilon>(\log T)^{-3/5}$ eventually, so taking $A$ sufficiently large makes this error $o(m(E))$.
+
+### A middle-prime observable on the observer quotient {#ou-native-prime-middle-normalizer}
+
+Keep the [paired XYZ and XYX schedules at the same ordinate](#ou-native-prime-paired-noncoincidence), with three distinct fixed primes, analytic multiplicities, and the cutoff $(0,T]$. For a rotation matrix $R$, write $P(R)=\operatorname{per}(R)$ and $J_4(R)=\sum_{r,s}R_{rs}^4$. Set
+
+$$
+M(R)=512\left(P(R)^2-\frac5{14}J_4(R)+\frac{109}{224}\right).
+$$
+
+This reading is invariant under the full orthogonal normalizer of the bilateral Hurwitz action on spinors. In the orientation-preserving normalizer the two Spin factors belong to the binary octahedral group, since conjugation must preserve the three imaginary coordinate axes distinguished by the Hurwitz elements of order four. On rotation matrices the two factors act by left and right proper signed permutations. A signed permutation changes the permanent by at most a sign and preserves $J_4$. Quaternion conjugation supplies the orientation-reversing part and transposes the rotation matrix.
+
+Put $\sigma=-1$ for XYZ and $\sigma=+1$ for XYX. The normalized Haar mean of $M$ on the angle torus is zero. Its marginal projections onto $a$ and $c$ vanish identically. Its projection onto $b$ is
+
+$$
+24\cos(4b)+\sigma\bigl(15\cos(2b)+9\cos(6b)\bigr).
+$$
+
+To obtain this projection, $P^2$ has Haar mean $49/256$, outer-axis projections after centering $(15/256)\cos(4t)$, and middle projection after centering $(47/256)\cos(4b)+\sigma[(55/512)\cos(2b)+(9/512)\cos(6b)]$. These coefficients follow from the sextic $P=e_1^3-8e_1 e_2+48e_3$, with $e_\ell$ the elementary symmetric polynomials in the squares of the four spinor coordinates. For an exact expansion use variables $X=A,B,C$ for the three half-angles and lift an axis $v$ by the numerator $(X^2+1)-iv(X^2-1)$ over $2X$, where $i$ in the coefficient denotes the complex scalar. Hamilton-multiply the three numerator quaternions and evaluate the square of the sextic. In the denominator $8^{12}(ABC)^{12}$, the constant numerator is $13153337344$. The pure positive-frequency coefficients use exponent $12+2m$ at the chosen axis and $12$ at the other two. At each outer axis only $m=4$ is nonzero, with numerator $2013265920$. At the middle axis the numerators for $m=2,4,6$ are $\sigma\,3690987520$, $6308233216$, and $\sigma\,603979776$. The negative modes match them. The known $J_4$ constant is $243/128$, its centered outer projections are $(21/128)\cos(4t)$, and its centered middle projection is $(49/128)\cos(4b)+\sigma(7/32)\cos(2b)$. [Fourth-power projections](appendix-a-native-haar-moment-denominators.md#ou-native-frame-prime-order)
+
+Let $a_T=T/(2\pi N(T))$. The frozen critical-line input and the sharp Landau box now give
+
+$$
+\mathbb E_T M
+=-a_T\log(p_2)\left[\frac{24}{p_2^2}+
+                 \sigma\left(\frac{15}{p_2}+\frac9{p_2^3}\right)\right]
+  +O(T^{-3/4}).
+$$
+
+The frequencies are fixed and mixed Fourier coefficients have zero first arithmetic term. For XYZ the bracket is $-3(5p_2-3)(p_2-1)/p_2^3<0$, while for XYX it is positive. Consequently the single actual mean has opposite signs for these routes for all sufficiently large $T$, and its leading coefficient depends only on $p_2$. The native observer quotient therefore retains an arithmetic difference between the two paired schedules. [Sharp height Landau input](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)

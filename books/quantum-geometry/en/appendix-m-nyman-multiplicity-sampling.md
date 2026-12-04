@@ -291,6 +291,27 @@ For each $0<r<1$, the partial-fraction integral above with $a=1$ and $b=1/r$ giv
 
 At $x=pq$, the ratio $x^{k+2}/N$ tends to zero, so the derivative is eventually positive. At each fixed $x\in(0,1/2)$, $N I_\varepsilon(x)$ has a strictly positive limit and the derivative is eventually negative. Strict decrease forces the zero to tend to zero. At the zero, the normalized pole and integral tend to $4(k+1)$ and $2$, respectively. Their ratio gives the scale. Applying it to the coalescence law for the free nodes uses the error constant for each fixed $B_\varepsilon$.
 
+**First correction to the moving-gap integral.** Keep $N=pq(p+q)$ and assume $q\to0$ with $0<p<q$ eventually. Fix a natural order $k$ and let the evaluation depth $x=x(\varepsilon)$ tend to $\xi<1/2$. Then
+$$
+\frac{2(1-x)^{-(k+1)}-NI_\varepsilon(x)}{pq}
+\longrightarrow
+2\left[2(1-\xi)^{-(k+1)}+(k+1)(1-\xi)^{-(k+2)}\right].
+$$
+Here $I_\varepsilon(x)$ includes the factor $4/\pi$ in the original residual integral. [First correction to the normalized integral](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction)
+
+Subtract the smooth spectral factor at $u$ from its value at $u=0$. The difference is $u^2$ times a factor continuous at zero. A finite geometric sum for the difference of inverse powers gives the value of that factor at zero as $2(1-x)^{-(k+1)}+(k+1)(1-x)^{-(k+2)}$. Substitute $u=qw$ and keep $r=p/q$. After dividing by $pq$, the weighted kernel becomes
+$$
+\frac{(1+r)w^2}{(r^2+w^2)(1+w^2)}.
+$$
+Its half-line integral is again $\pi/2$. Partial fractions express it as the difference of two integrable inverse quadratics divided by $1-r$. For every $0<r<1$, the kernel is bounded by $2/(1+w^2)$. Subtract the limiting value of the continuous factor and use this common integrable bound to pass to the limit. The ratio $r$ can tend to zero or one, or oscillate in the interval.
+
+Take any eventual family of derivative zeros $z_\varepsilon$ in $(0,1-q^2)$. Even-order derivatives are strictly negative throughout this interval, so the existence of a zero forces $k$ to be odd. The leading scale gives $z_\varepsilon\to0$. The equality $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$ yields
+$$
+\frac{2(1-z_\varepsilon)^{-(k+1)}-NP_\varepsilon(z_\varepsilon)}{pq}
+\longrightarrow 2(k+3).
+$$
+The correction retains the actual evaluation depth and pole term at the zero. [First correction to the pole balance](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction)
+
 **The next coefficient of the zero-depth integral.** Take upper depths $1,1-p^2,1-q^2$, where $q\to0$ and eventually $0<p<q$. Fix a natural order $k$ and put $n=k+3$ and $N=pq(p+q)$. At evaluation depth $x=0$, write $A(u)=[(u^2+p^2)(u^2+q^2)]^{-1}$ and $r(u)=(1+u^2)^{-1}$. The resolvent integral is $I(0)=(4/\pi)\int_0^\infty A(u)r(u)^n\,du$.
 
 The half-line mass of $A$ is $\pi/(2N)$. The substitution $u=pq/v$ gives the mass of $u^2A(u)$ as $\pi/[2(p+q)]$. With $H_n(u)=\sum_{j=1}^n(n+1-j)r(u)^j$, the identity $r(u)^n=1-nu^2+u^4H_n(u)$ separates the first two terms exactly. It follows that
