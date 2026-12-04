@@ -106,6 +106,38 @@ The arithmetic data change what can be inferred. Assigning each integer in $(409
 
 The joint parity contrast of the two addresses is directly measurable with the final eight-slot instrument. It is $-0.04418831$ on $(4096,8192]$. The signs change 2730 times between successive fine bins. Summing the Chebyshev endpoint bounds supplied by the frozen classical RH gives decay $O(x^{-1/2}\log^2 x)$ for this observable. This protocol carries the same quaternion state across the frame boundary. Angles in a reselected geometric cell require its inherited Gram matrix. [Rotor composition, empty-bin certificate and arithmetic replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7395993763)
 
+<a id="ou-paired-fejer-four-apertures-calculation"></a>
+
+**How do four apertures tell routes apart when each fits its own lag?** `MODEL` Start at $e_3$ in the quaternion frame $(e_1,e_2,e_3)=(j,k,i)$. The direct route turns about $-e_1$ by $\pi/2+h\gamma V$. The broken route turns by the same angle about $e_2$, then by $\pi/2+h\gamma W$ about $e_3$. Each shutter $V,W$ has probabilities $1/4,1/2,1/4$ at $-1/2,0,1/2$. With the same first shutter value, both routes have axial coordinate $\cos(\pi/2+h\gamma V)$. The instrument also measures the transverse sum $v_1+v_2$, multiplied by the clock cosine.
+
+`ARGUED` By [@thm-ou-ch03-imported-rh], use signed zero ordinates $\gamma$ and assign each occurrence, counted with analytic multiplicity, the first Li weight $w_\gamma=1/[M(\gamma^2+1/4)]$, where $M=2+\gamma_{\rm E}-\log(4\pi)$. Take $h=c/T$ with $0<c\le3$. The cutoff $|\gamma|\le T$ retains at least one nonzero ordinate, and draws outside it record zero. Each reading is twice the covariance of two copies of one route. The copies share the ordinate and a uniform quarter-cycle phase $0,\pi/2,\pi,3\pi/2$, independent of the ordinate and shutters. All shutters are independent conditional on the ordinate. At a fixed ordinate the conditional means of $v_1+v_2$ are $\cos^2(h\gamma/4)$ and its square, with one factor per independent shutter. Averaging over the phase cancels the common lag and leaves the cosine of the phase difference. Each route may fit one differential lag $x\in[-\delta,\delta]$ and its own background $\alpha e^{hs/2}+\beta e^{-hs/2}$ with coefficients fixed across apertures. Here $s$ is the offset from the reference aperture $9/8$. With $q=h|\gamma|$ and $A=\cos^4(q/4)$, the reading before adding background is $\sum_{|\gamma|\le T}w_\gamma A^m\cos(q(s+x))$, with $m=1$ for the direct route and $m=2$ for the broken route. Independent uniform phases on the two copies give zero covariance.
+
+Take $0<d\le1/4$ and set $H_d=\cosh(hd/2)$. At three apertures $(-d,0,d)$, eliminating the background leaves a single even contrast with weights $(1,-2H_d,1)$. When $\delta=1/2$, varying the direct lag passes through the broken route's zero-lag contrast. At each positive frequency the direct signal has $A>A^2$ at zero lag and $\cos(q/2)-A=-\sin^4(q/4)$ at half lag. These strict opposite signs give an exact common three-reading report after the two backgrounds are fitted.
+
+Four apertures $(-3d,-d,d,3d)$ retain both parities. Put $\kappa_d=4H_d^2-3$ and $\eta_d=4H_d^2-1$. The even and odd rows are $(-1,\kappa_d,\kappa_d,-1)$ and $(-1,\eta_d,-\eta_d,1)$, each divided by its own $\ell^1$ norm. The triple-angle identities give the sampled background space as their common kernel. Write $B(q)=4[H_d^2-\cos^2(qd)]$. The normalized contrasts are
+
+$$
+\begin{aligned}
+E_m(x)&=\sum_{|\gamma|\le T}w_\gamma A^m B(q)\cos(qd)\cos(qx)/(1+\kappa_d),\\
+O_m(x)&=\sum_{|\gamma|\le T}w_\gamma A^m B(q)\sin(qd)\sin(qx)/(1+\eta_d).
+\end{aligned}
+$$
+
+If $c\delta\le\pi/2$, $E_m$ decreases strictly and $|O_m|$ increases strictly with $|x|$. When the even contrasts agree, the direct lag is nonzero and its magnitude is at least that of the broken lag. The two magnitudes can coincide at the endpoint. Since $0<A^2<A$ at every retained frequency, the direct odd contrast still has strictly larger magnitude. The four readings thus separate the routes exactly.
+
+Allow absolute error $R$ in each raw reading for each route. The first radius $R_{T,d}$ that permits a common report is half the minimum $\ell^\infty$ distance after taking the quotient by the background. For contrast differences $(u,v)$ the quotient norm is
+
+$$
+\max\!\left\{\frac{1+\kappa_d}{1+\eta_d}|u|+|v|,\quad
+|u|+\frac{\kappa_d(1+\eta_d)}{\eta_d(1+\kappa_d)}|v|\right\}.
+$$
+
+The projection of the raw error cube is the sum of two diamonds in the even and odd coordinates. Let $n_T$ count the retained occurrences and put $K_T=h^2n_T/M$. As the spacing shrinks, the even and odd contrasts scale as $K_Td^2$ and $K_Td^3$, respectively. The leading term of $B(q)=4[\sinh^2(hd/2)+\sin^2(qd)]$ cancels the Li weight denominator, leaving the empirical frequency law $\mu$ with equal weight per occurrence. Put $F_m(x)=\int A^m\cos(qx)\,d\mu$ and $J_m=-F_m^\prime$. The leading even and odd scores are $2F_m$ and $J_m$. At $\delta=1/2$ the leading radius is half the least odd gap subject to $F_1(a)=F_2(b)$. On this branch the gap $J_1(a)-J_2(b)$ decreases with the nonnegative direct lag $a$, attaining its minimum at $a=1/2$.
+
+The leading zero count gives convergence of $\mu$ to the uniform law on $[0,c]$. With $c=2.56027707$, in the joint limit $T\to\infty$, $d\to0$, `NUM` the corresponding broken lag magnitude is about $0.188988587$ and the limit of $R_{T,d}/(K_Td^3)$ lies in $(0.2076653731,0.2076653735)$. [Finite-cutoff separation, quotient norm and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293148674)
+
+The axial coordinate has continuous rotation orbits about its axis as fibers. For the arithmetic rotor letters $1\pm2i,1\pm2j,1\pm2k$ of squared norm five, conjugacy by words in these letters and equality of both memory powers and real Gram rank give incomparable equivalence relations. Use memory axis $i$ and take the rank of $(i,j,v)$. `ARGUED` Both $j$ and $u=(0,-3,4)/5$ give memory powers $(0,1)$, and $1+2i$ conjugates $j$ to $u$, changing the rank from $2$ to $3$. The pointers $u$ and $w=(0,32039,-6840)/32761$ have equal memory powers and rank $3$, since the Gram determinant is the square of the third coordinate. At $j,u,w$ it is $0,16/25,46785600/1073283121$, respectively. From $j$, each integral rotor of squared norm five can only add a factor of $5$ to the denominator. The reduced denominator of $w$ is $181^2$, placing $u$ and $w$ in different orbits. [Two rational counterexamples](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320)
+
 <a id="ou-tent-two-labelled-powers-calculation"></a>
 
 **Two labelled powers with an unknown common gain (`MODEL`).** Use the four arms, $E=0,\pi/2$, and the tent window calibrated in Chapter 3. Put $a=d/3\in[a_-,a_+]$, where $3a_-=d_-$ and $3a_+=\log4+3/80$. Each route can fit its own $a$ and arm components in a common complex orthogonal complement of dimension at least two. For any fixed choice of two different edges, record $P_{jk}=|C_{a_j,a_k}|^2=|\kappa((k-j)a)|^2|\langle u_{a_j},u_{a_k}\rangle|^2$. An arbitrary positive gain multiplies both powers in one report. If the sum is nonzero, dividing both powers by it removes the gain. [Tent window and route preparation](ch03-s04-s04-prime-frequency-clock-filters.md#ou-tent-two-labelled-powers)
