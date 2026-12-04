@@ -97,6 +97,8 @@ $$
 
 深度二只保留首帧或只保留末帧时，独立均匀制备都以 $11/64$ 的概率留下候选。若只测一次自旋方向，条件于它落在正八分球，最大混合态的两种概率依次约为 $0.15594746$ 和 $0.19244332$，纯态 $(0,-1,0)$ 则更容易用首帧留下候选。[球面概率的区间核验](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410462989)
 
+每帧独立制备 $I_8/8$ 时，64 个门等概率。要在预定深度 $t$ 估计地址 $q_t$ 的除数比 $D(n)=\sigma(n)/n$，可只保留它模 $L_z=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)$ 的余数，用 $D(\gcd(q_t,L_z))$ 读数。取 $z=c\ln t$，$c>0$。几乎必然，加性误差的下极限为零，而且对每个固定 $\rho>1$，区间 $T\le t\le\rho T$ 内的最大误差随 $T\to\infty$ 趋于 $e^\gamma\ln(1+1/c)$。同一公式适用于补零后除数比的上确界 $2D(\operatorname{odd}q_t)$ 及其截断读数。取 $c=1$ 时，约 $\log_2 t$ 位模数给出的峰值为 $e^\gamma\ln2$。[公平门流的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413300788)
+
 如果每帧独立制备计算基中的实整数振幅向量，单门命中概率的上确界改为 $r_\eta=\lambda_{\max}(\operatorname{Re}M_g)$，其中 $M_g=\mathcal D_\eta(E_g)$，实部逐项取。$1<c<1/r_\eta$ 时，$\mathbb E[c^W]$ 对所有这类制备一致有界。若黎曼猜想为假，可沿一条无穷次命中危险深度的路径，把每帧对应的实单位顶特征向量放大 $8m$ 倍再逐项取整，其中 $m$ 为帧号。相对概率损失至多 $1/(8m^2)$，故这些整数制备仍使临界矩发散。在上述三档去相干率下，临界底数依次为 $16/[1+(2/3)^{3/2}]\approx10.36047$、约 $13.97705$ 和约 $16.30781$。若允许跨帧实联合密度矩阵，将最优复乘积态与其整体共轭等概率混合，便能保留至少一半的目标前缀概率，临界底数为 $B_\eta$。[实振幅与整数取整](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7402713329) · [实联合态的有限前缀界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7402804516)
 
 同一测量也可针对一条指定的零点界线。固定有理数 $a=r/s\in(0,1/2]$，其中 $r,s$ 是正整数。在深度 $t\ge1$，只记录原始地址通过确定双帧负证书、且其间距 $k$ 满足 $k^s\le t^r$ 的深度。令 $W_a$ 为这些深度的上确界，空时取零。所有量子输入都有有限的 $\mathbb E_\rho B_\eta^{W_a}$，当且仅当 $\zeta$ 在 $\Re z>1-a$ 内没有非平凡零点；公平独立输入单独使用底数 $64$ 也给出同一判据。例如 $k^4\le t$ 对应 $\Re z>3/4$ 内无零，$k^2\le t$ 对应 RH。若所有零点都在界线上或其左侧，素数计数的积分显式公式给出超额上界，整棵树中仅有有限多个地址可能通过。若有零点在右侧，每个前缀都能延伸到无穷多个通过者。[两整数幂的筛选与边界证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7403165751) · [量子输入与球面干涉读数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7403093168)
@@ -210,6 +212,14 @@ $$
 当自由帧数缩短到 $s=(\ln t)^{a+o(1)}\ge1$，$a\ge0$，还可以量出相对于主标尺节省的第二项。仍从同一单比特测量方向读前 $t-s$ 帧，用门 $4,8$ 填写末段并指定最后一门。这次在全部这些续写和所有补零数中取最小余量 $m_t$。令 $A_t=e^\gamma\ln(t\ln64)$。对几乎每个方向，$(A_t-m_t)/(e^\gamma\ln\ln t)$ 的下极限为 $a$，上极限为 $\max(1,a)$。例如留下 $\lfloor\sqrt{\ln t}\rfloor$ 帧时，每层可达到的第二项与偶尔出现的峰值分别给出 $1/2$ 和 $1$；留下 $\lfloor(\ln t)^2\rfloor$ 帧时，该比值趋于 $2$。不留自由帧、只在实际地址上补零时，下、上极限分别为 $0,1$。
 
 这个尺度来自地址奇部的约数比。写 $D(n)=\sigma(n)/n$，则 $A_t-m_t=2\max_h D(\operatorname{odd}(h))+O((\ln t)/t)$；取约 $\log_{64}(t\ln t)$ 个零帧已足以达到此精度。在非空后缀中固定末门 $e$ 而只读原始地址，第二项的系数还要乘 $1-2^{-(v_2(e)+1)}$。上界把[§30.7 的面积论证](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)中的素数区间从 $(\ln t)^\eta$ 开始。在列权平衡的深度，短距离内反复出现命中奇最小公倍数的机会，给出上极限中的 $1$。[双对数尺度、稀疏层与峰值命中证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7406732561)
+
+在给定深度 $t$，读一次方向并沿它逐帧细分，实际地址 $q_t$ 的哪部分足以估计约数比？取 $a>0$、$z=(\ln t)^a$、$L_z=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)$。只需知道 $q_t\bmod L_z$ 即可求得 $g_t=\gcd(q_t,L_z)$。几乎每条路径上，$D(q_t)/D(g_t)$ 的下极限为 $1$，上极限为 $\max(1,1/a)$；将分子、分母的地址都换成奇部也成立。在 $a=1$ 时，这个余数占 $(1+o(1))\log_2 t$ 位，$2D(\operatorname{odd}(g_t))$ 估计整条零射线节省量 $A_t-m_t$ 的相对误差趋于零。这里 $m_t$ 取实际地址的零射线最小余量。
+
+证明在前段交换蓝图门 $0$ 和 $1$。这两门保持相同的顶点偏移，在固定的前后文中换一门使平面胞面积至多相差 $54$ 倍。这样的门位占正比例，由此可控制大素因子：每个 $\delta>0$ 都有 $\sum_{p\mid q_t,\;p>(\ln t)^{1+\delta}}1/p\to0$。小素数的贡献由 Mertens 乘积控制。另一方面，在每个充分大的深度区间 $[100^{j-1},100^j]$，从列高平衡的胞做不重叠试验，几乎必然至少一次命中 $1$ 至 $\lfloor\ln(100^j)/10\rfloor$ 的完整最小公倍数。于是对原始约数比 $X_t=D(q_t)$、饱和值 $X_t=2D(\operatorname{odd}(q_t))$ 和节省量 $X_t=A_t-m_t$，同一满测度方向集合上均有
+$$
+\lim_{T\to\infty}\frac{\max_{3\le t\le T}X_t}{C\ln\ln T}=1.
+$$
+这适用于任意初始 Bloch 态在根八分球上的条件方向律。 [模读数、素因子界与运行最大值的证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413042859)
 
 为得到这些地址，对奇模数 $q$ 将频率按长 $\lceil\log_{64}q\rceil$ 的区块分组。在每块中，中心余数 $r_j$ 的整数差 $64r_j-r_{j+1}$ 记录了哪些余弦因子有统一收缩。按非零差的个数计数并用 Hölder 不等式，便将两门的余数覆盖长度降至 $O(\ln q\,\ln\ln(3q))$。取 $x=\lfloor t/(\ln t)^3\rfloor$，用此界令 $h$ 含有截至 $x$ 的奇素数幂，同时把 $3$ 的赋值恰截在 $v_3(M)$。Mertens 乘积给出奇部约数比的下界 $(C/2)\ln x+O(1)$；[§22.4 的 Gronwall 上界](ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature)给出相应的最大渐近系数。比较相邻两帧的约数比增量与标尺增量，就得到上面的极小位置。[两门覆盖、约数比极值与射线极小点的完整推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7406053953)
 
