@@ -20,6 +20,10 @@ $$
 
 `ARGUED` 等号已经可达。取八分球的 $h=2\ell$ 与速度上限 $3c/5$，有 $k=1/3$。最早共同到达时间是 $37\ell/6$。短路先等 $9\ell/2$，再以 $3c/5$ 行走；长路以 $12c/37$ 匀速行走。两钟都记录 $35\ell/6$。速限和等待许可在此是物理模型的输入。耦合到共同固有时的黎曼零点相位钟在此阈值处逐条给出相同相位。
 
+<a id="ou-mirrored-routes-synchronous-clock"></a>
+
+对[三处霍普夫采样重合的镜像折路](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)，取直弧圆心角 $\pi/3$、正交折路的两腿各为 $\pi/4$。以直路的光行时为单位，$\ell=1,h=3/2$。限速 $3c/5$ 给出 $k=1/3$，故三路最早同到为 $85/24$，共同固有时为 $77/24$。直路先等待 $15/8$，再以 $3c/5$ 行进，两条折路均以 $36c/85$ 匀速行进。沿圆球 Levi-Civita 联络输运的标架相对于直路仍各转过 $\pm E$，其中 $\tan(E/2)=\tan^2(\pi/8)$。若把标架差另行校准成相位滞后，同步乘积会保留折路差的平方。[同步锚点读数](ch03-s04-s04-prime-frequency-clock-filters.md#ou-synchronous-anchor-product)
+
 **合用完整速度钟读数。** 保持八分体折路，令归一速率区间为 $[a,b_*]$，其中 $0\le a<1<b_*$。速度响应 $F$ 给出累计读数 $P_F(t)=\int_0^t F(u(s))\,ds$。仅限制速率范围时，有限族连续响应能一致稳定地恢复注册，当且仅当恒等函数 $u$ 属于它们与常数的线性张成。表示式 $u=c_0+\sum_jc_jF_j(u)$ 中的 $\sum_j|c_j|$ 取最小值，给出锐 Lipschitz 常数。若无这种表示，可找到钟均值相同、平均速率不同的两份有限分布。在短格内实现并光滑拼接，能使所有累计钟曲线任意接近，同时让最坏轴位置分离量保有正差。对统一有界且等度连续的钟族，判据改用一致闭线性张成。 [张成判据与有限钟族的锐常数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296969548)
 
 取全部 $0\le\beta\le\beta_*$ 的响应 $F_\beta(u)=\sqrt{1-\beta^2u^2}$，其中 $0<\beta_* b_*<1$。由偶性与解析唯一性，任意有限子族均不满足张成判据。完整钟族的闭张成含 $u$ 的所有偶次幂，在非负速率区间上足以一致逼近 $u$。记 $\mathcal M(\delta)$ 为累计钟误差至多 $\delta$ 时的最大注册误差。若 $a=0$，锐阶为 $\mathcal M(\delta)=\Theta(1/\log(1/\delta))$。上界用解析延拓恢复有限个偶矩，再在速率平方区间上逼近平方根。下界用调制的 Fejér 核消去这些矩，并保留与截断次数成反比的平均速率差。
@@ -166,7 +170,7 @@ $$
 
 <a id="ou-ordered-three-packet-cycle"></a>
 
-**等时比较环上的有向三包读数。** `MODEL` 沿用实际边界上的折行路线 $\Gamma_1,\Gamma_2$ 和双钟标定，另取 $f(a)=181r/199$。余弦界给出 $0<a<1/5$，此段内方位角积分的被积函数小于 $7$，故 $b<14/5<\pi$。由输运公式得 $e^{iJ}=(32039+6840i)/32761$。先给两路接上逆行的 $\Gamma_1$，再共同走一圈 $\Gamma_2$ 去、逆 $\Gamma_1$ 回。两条复合路线每圈的到达时刻与累积固有时分别相等，标架转角分别为 $J$ 与 $2J$。以经典 RH 为输入，按重数等权抽取不超过 $23$ 的正零点纵标，取整数部分为圈数 $n$。前两个单零点给出等权的 $14,21$ 圈。[实际边界的双钟和比较环](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [低零点计数与包围](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+**等时比较环上的有向三包读数。** `MODEL` 沿用实际边界上的折行路线 $\Gamma_1,\Gamma_2$ 和双钟标定，另取 $f(a)=181r/199$。余弦界给出 $0<a<1/5$，在实际积分区间 $[-a,0]$ 上 $f\ge181r/199>0.9r$，故方位角被积函数至多为 $100/(9r\sqrt{62})<7$，故 $b<14/5<\pi$。由输运公式得 $e^{iJ}=(32039+6840i)/32761$。先给两路接上逆行的 $\Gamma_1$，再共同走一圈 $\Gamma_2$ 去、逆 $\Gamma_1$ 回。两条复合路线每圈的到达时刻与累积固有时分别相等，标架转角分别为 $J$ 与 $2J$。以经典 RH 为输入，按重数等权抽取不超过 $23$ 的正零点纵标，取整数部分为圈数 $n$。前两个单零点给出等权的 $14,21$ 圈。[实际边界的双钟和比较环](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [低零点计数与包围](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
 
 在 Rallis 单射性适用的共同等级取两条独立提升，按 Petersson 内积正交归一为 $e_0,e_1$。假设可相干制备三个有序包位、将输运转角传给相位，并按玻恩规则测量。令 $a_z=(e_0+ze_1)/\sqrt2$，制备 $e_0\otimes a_\alpha\otimes a_{\alpha\beta_k}$。两个相位臂共用抽样和单位相位 $\alpha$，后者可随纵标变化。第 $k$ 路的参考臂、信号臂每圈分别施加 $J$ 与 $k(J+\epsilon)$，所以 $\beta_1=e^{in\epsilon}$、$\beta_2=e^{in(J+2\epsilon)}$。$\epsilon$ 是两路共用的固定每圈失谐。测量只读包态，纵标、圈数和可推断圈数的累计钟读数都隐去。[theta 提升及 Rallis 内积](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
 
