@@ -79,9 +79,25 @@ $$
 
 **在预定深度读出射线极小值（手工推导）。** 沿同一方向细分到第 $t$ 帧，若只保存算术地址 $q_t$ 除以 $L_z=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)$ 的余数，便可恢复 $g=\gcd(q_t,L_z)$。写 $C=e^\gamma$，$D(n)=\sigma(n)/n$，$\operatorname{odd}(g)$ 表示 $g$ 的最大奇因子。用 $C\ln(t\ln64)-2D(\operatorname{odd}(g))$ 估计全部合法补零端点的最小 Robin 余量 $m_t$。这个估计从端点的约数和出发。补 $k=\lceil2\log_{64}(t+1)\rceil$ 个零门时，约数比已接近奇部的饱和值，而参考项只增加 $O(\ln(t+2)/t)$。[射线极小值与奇部读数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413042859)
 
+沿同一条实测方向，有多少帧在起点就达到射线最低点？例如 $6826=2\cdot3413$ 已是其射线的唯一最低点，而 $5461$ 还要补一个零门才达到最低点（[§22.4 的手算例](ch22-s04-critical-line-and-rh.md#sec-ch22-4)）。固定一种循环标号，记从哨兵 $1$ 写满 $t$ 帧后的地址为 $q_t$。对几乎每个正八分球方向，也对每个固定单比特输入的条件 Born 律几乎处处，同时对所有奇数 $M\ge1$，当 $T\to\infty$ 时有
+$$
+\#\!\left\{t\le T:q_t>5040,\ M\mid q_t,\ R(q_t)=\min_{k\ge0}R(64^kq_t)\right\}
+\sim \frac{4\ln4}{\pi^2 M}\,\frac{T}{\ln T}.
+$$
+只计起点为唯一最低点的帧，首项也相同。取 $M=1$，首项系数约为 $0.56184394$。相邻余量差把这类帧夹在两道末零门槛之间，两道门槛都是约 $\ln t/\ln4$ 个连续四进位零。对实测方向逐串计数便得到上式。遇到这样的帧，检验 $R(q_t)$ 的符号就能判断整条射线上是否有严格负余量。[计数的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421733466)。
+
+平均要补多少个零帧才能到达最低点？记 $k_t$ 为从 $q_t$ 起首次达到最低点所需的补零帧数，起点已最低时 $k_t=0$。对上述同一组方向与奇数 $M$，
+$$
+\frac{1}{T}\sum_{\substack{3\le t\le T\\ M\mid q_t}}\bigl(\log_{64}t-k_t\bigr)
+=\left(\frac{4}{3\pi^2 M}+o(1)\right)\ln\ln T.
+$$
+分母计入全部 $T$ 帧。如果只在 $M\mid q_t$ 的帧内取平均，它们的自然密度为 $1/M$，系数便是 $4/(3\pi^2)\approx0.135095$。这个修正量来自地址末尾已经写入的连续零位。[由末零串长度推导平均补帧数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7422188534)。
+
 取 $z=c\ln t$，存储余数约需 $c\log_2 t$ 位。对每个固定 $c>0$ 和几乎每个根方向，估计值与 $m_t$ 的绝对误差有界，下极限为零，上极限至少为 $C\ln(1+\kappa/c)$，其中 $\kappa=\ln64/(9\ln\lambda)$，$\lambda>1$ 满足 $\lambda^3=\lambda^2+\lambda+1$。这个下界来自截断外的一圈素数。在每个充分大的深度区间 $[T,2T]$，都有一个地址兼含足够多的小素数幂和这圈中的素数。读者看得到前者，后者仍能把约数比提高一个固定正量。对预先选定的非降整数窗宽 $h(T)\ge1$，能否找到任意晚、整段估计都任意准确的窗口 $[T,T+h(T)]$，恰由 $\sum_T h(T)^{-2}$ 是否发散决定。发散时有些窗口连续写入算术零门，整段沿用同一奇部。收敛时，每个充分晚的窗口都含有一个误差超过固定正量的深度。[窗宽判据及临界等号](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413537047)
 
 若 $z/\ln t\to\infty$，绝对误差逐层趋零。严格负停机所需的证据则是一个具体的 $n=64^kq_t>5040$，以及其 Robin 余量严格小于零的可复核上界。[临界绝对误差、素数环带与两侧证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413243734) · [最小胞面积给出的短窗口下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413407181)
+
+大量小因子与很长的零尾可以同时出现在一条可认证为正的射线上。以同一根方向和固定的初始标号为例，取 $y=\ln(2T)/8$，把 $y<p\le2y$ 的素数相乘得 $P$。对几乎每个方向，每个充分大的整数 $T$ 都有至少 $T^{0.42}$ 个帧深 $t\in[T,2T]$，其地址 $q_t$ 同时含有 $L_y$ 的全部奇因子和至少 $\lceil t^{1/4}\rceil$ 个末尾四进位零，并且与 $P$ 互素。每个补零端点 $n=64^k q_t$ 也与 $P$ 互素。乘回这批缺失素数会把 $D(n)$ 提高到 $D(nP)=D(n)\prod_{p\mid P}(1+1/p)$，而 $\ln\ln(nP)-\ln\ln n=O(\ln T/T)$ 对全部 $k\ge0$ 一致。将 Axler 的约数比上界用于 $nP$，便得到整条射线的最低余量 $m_t>1.2\,\ln t/\ln\ln t$。[同时命中的计数与整射线正余量推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421368802)
 
 顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
 

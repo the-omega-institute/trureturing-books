@@ -557,3 +557,28 @@ The long-factor transfer applies to the sum with these sets because its estimate
 For the Chebyshev estimate, the frozen theorem `riemannHypothesis` in `D5.S3.Zeros.GRH` supplies the RH hypothesis of `ConjectureMachines.Semantics.Riemann.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le`. Removing prime powers gives $\vartheta(x)=x+O(\sqrt x\log^2 x)$. Partial summation gives mass $\delta+O((1+z^2)e^{-z/2})$ for the sum of $(\log p)/p$ over a log interval $[z,z+\delta]$.
 
 Fix $\delta>0$ and select primes whose logarithms lie in $J=\lfloor L/3\rfloor$ disjoint intervals of width $L^{-1-\delta}$, with left endpoints $L/3+j$ for $0\le j<J$. The intervals span the scales from $T^{1/3}$ to $T^{2/3}$. The Chebyshev estimate gives positive prime mass in each interval and $H_2(\mathcal P)\ll L^{1-\delta}$. Their total physical contribution is $O(V_LL^{-\delta/2})$.
+
+#### Full short-prime blocks at the fixed center {#ou-native-prime-fixed-center-good-blocks}
+
+Fix $0<\kappa_1<\kappa_2<1$ and $0<\varepsilon<1/2$. Divide $[\kappa_1L,\kappa_2L]$ into full blocks $I_j$ of logarithmic width $H=L^{1/2-\varepsilon}$ and a possible end interval. Each full block uses all its short primes, all the original centers, and the original directed kernel and angular coefficients. Outside a proportion $O(L^{-\varepsilon})$ of the full blocks, the individual physical contribution at the exact centers is $O(V_LL^{-\varepsilon/2})$, where $V_L=(\log L)/L^2$. The same bound holds uniformly on a common displacement of size $c/T$ for fixed $c$. For the transferred zero packet, the bound before physical normalization also holds for its derivative divided by $T$.
+
+For a block $I_j$, let $J_j$ contain the addresses $y_{ip}=\log(x_i/p)$ for $\log p\in I_j$ and all real shifts of these addresses by at most $(c+1)/T$. Take $J_j$ to be the interval from subtracting $I_j$ from the range of the logarithmic centers, followed by the stated padding. The center range has width $O(\log L)=o(H)$, so these $J_j$ have bounded overlap. With $F$ the original positive-height sum, put
+$$
+ M_j=\frac1{TL^2}\int_{J_j} (|F(y)|^2+T^{-2}|F'(y)|^2+T^{-4}|F''(y)|^2)\,dy.
+$$
+The full-interval estimate gives $\sum_jM_j\ll1$. The same smooth majorant and local pair count apply to the second derivative because the original Fourier ordinates used in the transfer satisfy $0<\gamma\le2T$, so two derivatives cost at most $(2T)^2$ on the spectral coefficients.
+
+Disjoint point-evaluation intervals of radius a fixed small multiple of $1/T$ around the actual addresses in each fixed short-axis family give
+$$
+ \frac1{T^2}\sum_{i,p}|F(y_{ip}+u)|^2+
+ \frac1{T^4}\sum_{i,p}|F'(y_{ip}+u)|^2\ll L^2 M_j
+ \qquad (|u|\le c/T).
+$$
+Here the rational separation within each family is much larger than $1/T$ on the fixed central prime range. Across the finite number of families sum the bounds, retaining the same complex angular weights. In the zero transfer the multiplier satisfies $|h_{ip}|\ll\log p/L$. It can be frozen at $u=0$ throughout this displacement since its first derivative is bounded by a fixed power of $L$, and the difference is $O(T^{-1/2}L^C)$ after summation using the elementary zero count and $\sum_{p\le T}p^{-1/2}=O(\sqrt T)$. The derivative of the exact transferred packet divided by $T$ has the same error from this freezing, using the same count and $|\gamma|\le2T$.
+
+Cauchy–Schwarz now bounds the transferred packet divided by $T$, or its first derivative in $Tu$ divided by $T$, by
+$$
+ \ll \sigma_a\sqrt{M_j H_2(I_j)}+O_N(L^{-N}),\qquad
+ H_2(I_j)=\sum_{\log p\in I_j}(\log p)^2/p\ll LH .
+$$
+The last bound follows by partial summation from the Chebyshev prime bound on each dyadic interval. For all but $O(L^{-\varepsilon})$ of the proportion of full blocks, $M_j\ll L^\varepsilon H/L$ by the bound on the total mass and the number of blocks $\asymp L/H$. Apply $\sigma_a\ll (\log L)/L^{3/2}$ and the physical normalization of order $L^{-1}$ for the packet already divided by $T$. The relative bound is $O(L^{\varepsilon/2}H/\sqrt L)=O(L^{-\varepsilon/2})$. The exceptional blocks are defined by actual zero energy. A signed estimate after summing the entire central interval remains open.

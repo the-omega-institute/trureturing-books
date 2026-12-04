@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "090ab3ae3aa0e1b0279acaa16811ba108acb69b3",
-  "pinned_at": "2026-12-04T18:59:38Z",
+  "commit": "cd11f4d99cf496c7b41176c42ec6a28cf7bb2b4d",
+  "pinned_at": "2026-12-04T19:39:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1140,6 +1140,19 @@
       "statement_id": "sha256:2f5a10953902fab9ca33b0aab23e65a8f9ab83cebaa6eba8879ecdbd10dad122",
       "line": 114,
       "signature": "theorem critical_window_off_mass {a : ℝ} (ha : 1 ≤ a) {g : ℝ → ℝ} (hg : Measurable g) {M : ℝ} (hM : ∀ u, 0 ≤ u → |g u| ≤ M * exp (2*u)) : let k"
+    },
+    "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol.sharp_symbol_floor": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandSharpSymbol.sharp_symbol_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:d34fc5ab46829b55e9931697927757823208f5402b7dbd603956c3975a4b0a73",
+      "line": 52,
+      "signature": "theorem sharp_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity.three_probes_posSemidef_iff": {
       "module": "D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity",
@@ -15835,6 +15848,19 @@
       "statement_id": "sha256:a53674842e9a82fbeb85bc3b2178d3506fd99c4aac03178dfb4a7193bc79e2e3",
       "line": 100,
       "signature": "public theorem common_offset_eq {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : commonOffsetSet rates d t₀ t₁ = commonOffsetRegion a b d t₀ t₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeRectangleCertificate.exactly_two_uniform": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeRectangleCertificate",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeRectangleCertificate.exactly_two_uniform",
+      "kind": "theorem",
+      "statement_id": "sha256:897154f7e8b4d2c3c4963049aac1919170bd5ceabd53e065f2391f3a568a690b",
+      "line": 66,
+      "signature": "public theorem exactly_two_uniform {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) (l r : ℝ × ℝ) : (Disjoint (Icc l r) (commonOffsetSet rates d t₀ t₁) ∧ ¬ Disjoint (Icc l r) (convexHull ℝ (sweptVertices rates d t₀ t₁))) ↔ TwoUniformCertificates rates b d t₀ t₁ l r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
