@@ -128,13 +128,13 @@ $$
 
 `MODEL / ARGUED` 五站参考中，首个非零相位矩决定需要几份信号。若四个模各有独立的未知相位，则要看相干项能否沿有向环回到原模。取[两条等钟速腰面路线](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)，将首处分岔的符号编码为[占据计数算例](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count)的同一个四模态 $G_\sigma$。角频率为 $(-\alpha,\alpha,\beta,-\beta)$，取首两枚正纵标及其共轭对。给定谱时刻，各份信号独立制备并演化。随后全组共用均匀的对内置换和各模独立均匀的对角重相位。两路共用同一个与安装无关的时滞律。保留端口身份和联合态，直到作相干 Born 测量。 [@thm-ou-ch03-imported-rh] · [@ex-ou-first-two-ordinates-prime-certificate]
 
-共同重相位只留下行字与列字中各模出现次数相同的矩阵元。将非对角因子画成边，便要求每个顶点的进出次数相同。有向方环各边净流相等，含奇数次标记边的项至少要走完四边。三份及以下全态相同。四、五份的带符号项只能是一圈，外加至多一个对角因子。四种安装的环频差多重集都是 $\{-(\alpha+\beta),-(\beta-\alpha),\beta-\alpha,\alpha+\beta\}$。时刻可交换时，平均相位因子在各安装相同，而相反的环向给出相反的路线差，故五份及以下仍全态相同。
+共同重相位只留下行字与列字中各模出现次数相同的矩阵元。沿方环选定一个方向，令第 $j$ 条边的正反次数为 $p_j,q_j$，对角槽数为 $\ell$。每个顶点进出平衡，故四条边的 $p_j-q_j$ 同为整数 $k$。标记边的总次数与 $k$ 同奇偶，只有奇数 $k$ 能区分路线。槽数满足 $n=4|k|+2\sum_j\min(p_j,q_j)+\ell$。所以三份及以下全态相同。四、五份的带符号项恰走有向方环一圈，另有零个或一个对角槽。四种安装的环频差多重集都是 $\{-S,-D,D,S\}$，其中 $S=\alpha+\beta$、$D=\beta-\alpha$。时刻可交换时，频差的排列给出同一平均相位，两种保向与两种反向安装的路线差抵消，故五份及以下仍全态相同。
 
 让一个已知槽相对其余槽的共同基准延迟 $\tau$，记 $F=\mathbb E[\sin(\alpha\tau)\sin(\beta\tau)]$。对四种安装取平均，四份带符号的平衡矩阵元大小为 $2|F|/16^4$。当 $F\ne0$，这 $48$ 项分属六个四维块，每块的交叉块为 $ikJ_2$ 或其伴随，其中 $J_2$ 是二阶全一矩阵，$k=2F/16^4$。每块的非零特征值为 $\pm2k$，故全态迹距离为 $12|k|=3|F|/8192$。
 
-若均匀选择延迟槽并擦去标签，六份可在方环上再加一条往返边。取行字 $r=(0,2,1,3,0,2)$、列字 $c=(2,1,3,0,2,0)$。平均延迟位置后，四环贡献相消，往返边留下两种安装的余弦之差 $\cos((\beta-\alpha)\tau)-\cos((\alpha+\beta)\tau)=2\sin(\alpha\tau)\sin(\beta\tau)$。两路线平均态之差的这个矩阵元为 $2iF/(3\cdot16^6)$。把效应 $(I+i\lvert r\rangle\langle c\rvert-i\lvert c\rangle\langle r\rvert)/2$ 对槽位排列取平均，得到点击差为 $2|F|/(3\cdot16^6)$ 的固定二元读数，也给出六份全态迹距离的下界。
+均匀选择延迟槽并擦去标签。对行字 $r=(0,2,1,3,0,2)$、列字 $c=(2,1,3,0,2,0)$，末两槽沿同一条边往返。在四种安装中，环的符号依次为 $(-,+,+,-)$，往返边的频差绝对值依次为 $(S,D,D,S)$。均匀平均六个延迟位置时，四个环位置的贡献相消。另两个位置的贡献给出矩阵元 $2i\,\mathbb E[4(\cos(D\tau)-\cos(S\tau))]/(4\cdot6\cdot16^6)=2iF/(3\cdot16^6)$。置换平均后的态对槽位排列不变，把效应 $(I+i\lvert r\rangle\langle c\rvert-i\lvert c\rangle\langle r\rvert)/2$ 对槽位排列再平均仍有点击差 $2|F|/(3\cdot16^6)$。该固定二元读数也给出六份全态迹距离的下界。
 
-六份的其他带符号项也是一圈加一条往返边，或者一圈加两个会相消的对角因子。两种环向、四条可重复的边以及 $6!/2$ 种排列给出 $2880$ 个同模的差矩阵元（$F\ne0$）。故在这两种单槽延迟安排下，四份带标签与六份无标签各自的全态重合条件恰为 $F=0$。`NUM` 若 $\tau$ 支撑在 $[0.08,0.09]$，两正弦为正，乘积的对数严格凹，区间计算在两端验证 $F>0.898$。保留延迟标签至少需要四份，隐藏标签至少需要六份，两界均可达到。用频数估计概率需要按固定采集律独立重复整组制备。 [环路计数、全态差与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337101770)
+槽数公式在六份时只容许一圈加两个对角槽，或一圈加一条往返边。前者仍由安装平均抵消。换环向或换往返边只改变符号或互换 $S,D$，故后者的大小相同。两种环向、四条往返边各给出 $6!/2!$ 种槽序，因为六条有向边中恰有一条出现两次。因此 $F\ne0$ 时差矩阵共有 $2880$ 个同模非零元。故在这两种单槽延迟安排下，四份带标签与六份无标签各自的全态重合条件恰为 $F=0$。`NUM` 若 $\tau$ 支撑在 $[0.08,0.09]$，两正弦为正，乘积的对数严格凹，区间计算在两端验证 $F>0.898$。保留延迟标签至少需要四份，隐藏标签至少需要六份，两界均可达到。用频数估计概率需要按固定采集律独立重复整组制备。 [环路计数、全态差与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337101770)
 
 ## 相位孔径下两次谱抽样的联合读数 {#ou-app-prime-fresnel-pairing}
 
@@ -652,3 +652,79 @@ $$
 前两个频率是素数幂，第三个含两个不同素因子，余项逐元成立。于是 $G_{13}=O_{p,q}(\log T/T)$；对独立重抽的读数，相乘后留下 $ABh_T^2$ 的主项。因 $h_T\log T\to1$，有 $(\log T)^2(G_{13}-G_{12}G_{23})\to-AB$。同一个正矩阵还给出一个可校准的不敏感方向：将标签 $1,pq$ 分别以 $B,-A$ 加权，中间标签的权重取零，一阶频移矩阵就把这个组合送到零。另两条正交方向的特征值偏移为 $\pm h_T\sqrt{A^2+B^2}+O_{p,q}(\log T/T)$。
 
 当 $p=2,q=3,T=284$ 时，对 128 个正纵标的包围区间计算给出 $G_{13}\in(0.00779,0.00780)$，而 $G_{12}G_{23}\in(0.01427,0.01428)$。两种观测使用相同的素数与零点表，拼接时是否保留同一行和同一相位符号决定了可观测差。
+
+## 互补可见度与有限高度素数幂响应
+
+<a id="mirror-arc-prime-square-one-two-turn-holonomy"></a>
+
+**可否用一次与两次直角转向的水平相位差，在固定整数频率的高度极限中辨认素数幂？** `MODEL` 在[克利福德环面的共端点路线](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)上，分别用 $S_1=[0,T/2]$ 与 $S_2=[0,T/4]\cup[3T/4,T]$ 走第一轴，补集走第二轴。令一次与两次转向的时序在每行都相同。以已知正零点纵标 $\gamma$ 和固定整数 $m\ge2$ 设定度规参数
+
+$$
+d_\gamma(t)=\epsilon\cos(2\pi t/T-3\pi/4+2\gamma\log m),\qquad 0<\epsilon<1 .
+$$
+
+这是由零点选择的一组实验输入。用同一相位参照读取水平末端，将符号标定为第一条减第二条的度规联络积分，记作 $\Delta_\gamma$。
+
+`ARGUED` 两时序仅交换 $I=[T/4,T/2]$ 和 $J=I+T/2$。在 $J$ 上调制反号，而 $I$ 的中心位于 $3T/8$。直接积分得
+
+$$
+\Delta_\gamma=\sqrt2s\left(\int_I d_\gamma-\int_J d_\gamma\right)
+=\frac{2s\epsilon T}{\pi}\cos(2\gamma\log m).
+$$
+
+当 $2s\epsilon T/\pi<\pi$ 时，主值相位读数就给出该带符号实数。两条路线在每一行都到达同一旋子，标准圆球联络的相位差为零。
+
+现在用高度 $X$ 归一化，按解析重数计入 $0<\gamma\le X$。利用[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，在[附录 C.1 的显式公式](appendix-c.md)中取固定 $x=m^2$、除以 $m$ 并取实部，得到
+
+$$
+\frac1X\sum_{0<\gamma\le X}\Delta_\gamma
+=-\frac{s\epsilon T}{\pi^2m}\Lambda(m)
++O_{m,s,\epsilon,T}\!\left(\frac{\log^2 X}{X}\right).
+$$
+
+当 $m$ 是素数幂时共振积分等于 $X$，当 $m$ 含至少两个不同素因子时最近素数幂的积分有界。取 $s=\epsilon=1/2,\ T=2\pi$，此时标定后两路线的相位差振幅恰为一弧度。用[已核验的高度归一化门对比量 $D_m(284)$](#mirror-arc-rotor-prime-power-height-contrast)乘以 $-4$，在 $m=2$ 时相位和除以高度约为 $-0.05526$，在 $m=6$ 时约为 $0.00351$。相应极限分别为 $-\log2/(4\pi)$ 和零。这里零点驱动可标定的度规时程，推得的是这套输运协议中的相位信号。
+
+<a id="mirror-arc-complementary-visibility-prime-frequency"></a>
+
+**对互补路线平均后，单条路线相位的符号消失，怎样还能读出素数幂？** `MODEL` 在[用经典 RH 零点设定路线输入的实验](#mirror-arc-prime-square-one-two-turn-holonomy)中，固定整数 $m\ge2$，令 $\theta=2\gamma\log m$。第一轴时间集取 $S=[0,T/4]\cup[T/2,3T/4]$ 或其补集，两路线等权。输入 $d(t)=\epsilon\sin(4\pi t/T+\theta+\phi)$ 时，积分给出相对于圆球输运的相位 $\pm A\cos(\theta+\phi)$，其中 $A=\sqrt2s\epsilon T/\pi$。用同一参照读取归一化相干和的实部 $V_\phi=\cos(A\cos(\theta+\phi))$。为每个正零点各制备 $\phi=0,\pi/2$ 两次。
+
+`ARGUED` 令 $Q_\gamma(A)=2(V_{\pi/2}-V_0)/A^2$。由余弦在零点的二阶展开及余项界 $|x|^4/24$，两项合计给出
+
+$$
+|Q_\gamma(A)-\cos(4\gamma\log m)|\le (A^2/12)(\sin^4\theta+\cos^4\theta)\le A^2/12 .
+$$
+
+记 $N(X)$ 为按解析重数计入的 $0<\gamma\le X$ 总数。[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)使每个零点贡献的实部与临界线上的余弦对应。在[附录 C.1 的显式公式](appendix-c.md)中固定 $x=m^4$，有 $\Lambda(m^4)=\Lambda(m)$、$\sqrt{x}=m^2$。因此
+
+$$
+\frac1X\sum_{0<\gamma\le X}Q_\gamma(A)=-\frac{\Lambda(m)}{2\pi m^2}
++O_m\!\left(\frac{\log^2 X}{X}\right)+E_X,\qquad |E_X|\le\frac{N(X)A^2}{12X}.
+$$
+
+因 $N(X)=O(X\log X)$，取 $A=1/\log X$ 就可用每次有限而非零的增益得到上述固定 $m$ 的极限。素数幂的极限严格为负，含至少两个不同素因子的整数极限为零。若仪表每次读取 $V_\phi$ 的绝对误差至多 $\eta$，单行 $Q_\gamma$ 的附加误差至多 $4\eta/A^2$，因此缩小增益需要相应的读出精度。
+
+若每个可见度读数的绝对误差不超过 $\eta$，高度归一化的测量误差至多为 $4\eta N(X)/(XA^2)$。取 $A=1/\log X$，$N(X)=O(X\log X)$ 给出充分条件 $\eta=o((\log X)^{-3})$。
+
+`CERT` 将高度取为 284、$A=1/4$，以 128 位球算术求首 129 个正零点，验证第 128 和 129 个纵标夹住 284。对前 128 个纵标逐一代入 $Q_\gamma$、求和除以 284，在 $m=2,4,6$ 时分别得到 $-0.01186,-0.02936,-0.06213$（保留五位小数）。这一高度上，含素因子 2 与 3 的 $m=6$ 给出的绝对读数最大，提供了有限高度幅值排序与素数幂极限判据分离的实例。
+
+<a id="mirror-arc-four-route-fourth-order-prime-harmonic"></a>
+
+**只改变允许路线的权重，能否把首次出现的角向素数幂信号从二阶移到四阶？** `MODEL` 在[互补弧的相干和](#mirror-arc-complementary-visibility-prime-frequency)中，设 $H=T/2$、$\omega=2\pi/H$、$\lambda=s/\sqrt2$。用第一轴时间集 $S(a,c)=[0,a]\cup[a+c,H+c]$ 走三次直角转向。对输入 $d(t)=\epsilon\sin(\omega t+\theta)$，相对于标准圆球输运的联络积分为 $(2\lambda\epsilon/\omega)\operatorname{Re}(e^{i\theta} Z)$，其中 $Z=(1-e^{i\omega a})(1-e^{i\omega c})$。取 $(a,c)/H=(1/4,3/4)$ 或 $(1/4,1/4)$，所得 $Z$ 分别等于 $2$ 和 $-2i$。再加上这两条路线的补路线，四条等权。所有转向都在八分之一拍的整数倍。
+
+`ARGUED` 以 $B=4\lambda\epsilon/\omega$ 记增益，四条路线的归一化相干和为
+
+$$
+V(\theta)=\tfrac12[\cos(B\cos\theta)+\cos(B\sin\theta)] .
+$$
+
+其二阶项 $-B^2/4$ 与 $\theta$ 无关，四阶项为 $B^4(3+\cos4\theta)/192$。把输入角再转过 $\pi/4$ 并取差，就有
+
+$$
+\left|\frac{96[V(\theta)-V(\theta+\pi/4)]}{B^4}-\cos4\theta\right|\le\frac{2B^2}{15}.
+$$
+
+这里对每个余弦用六阶余项界 $|x|^6/720$，再用 $\cos^6\theta+\sin^6\theta\le1$。每个归一化相干和的读数若有误差 $\eta$，所得差分的附加误差至多 $192\eta/B^4$。
+
+令 $\theta=2\gamma\log m$，其中 $m\ge2$ 是固定整数，按解析重数取 $0<\gamma\le X$。在[书中核验的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，[附录 C.1 的显式公式](appendix-c.md)在 $x=m^8$ 给出 $\cos4\theta$ 之和除以 $X$ 的极限 $-\Lambda(m)/(2\pi m^4)$。四路线差分的归一化总误差至多 $2N(X)B^2/(15X)$，取 $B=1/\log X$ 时也趋于零。若每次相干读数的绝对误差不超过 $\eta$，高度归一化的测量误差至多为 $192\eta N(X)/(XB^4)$。取 $B=1/\log X$ 且 $\eta=o((\log X)^{-5})$，这项误差也趋于零。
+
+`CERT` 以 $B=1/4$、高度 284、首 128 个正零点作 128 位球算术验证，$m=2,4,6$ 的四路线差分和各除以 284 后分别为 $-0.02942,-0.05601,-0.00105$（五位小数）。同样的端点预算允许不同的角向谐波成为首个可见项，这里由四条路径的制备对称性决定。

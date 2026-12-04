@@ -269,3 +269,31 @@ $$
 令 $m_0$ 是与 $A/\epsilon$ 同阶的二幂，并把 $m_0 2^{\omega_i}$ 舍入到最近整数。取 $A$ 足够大可使 $|\widetilde\omega_i-\omega_i|\le c_0\epsilon$，其中 $c_0$ 为足够小的固定常数。对 $k\le\epsilon^{-d/(d+1)}$，移位误差至多为 $k c_0\epsilon$，原同时逼近下界仍保留一半。更大的 $k$ 已由模度中的 $1/k$ 项控制。下界用同时逼近选择频率 $k$，再用上节的正弦扰动。由于 $m_0$ 为二幂，倍增与基准段数的报告都完全保持。额外段数的扰动界仍为 $C a\|k\widetilde\omega_i\|$，因为未饱和时 $m_i y\le1$，跨饱和的误差由 $y=1/m_i$ 控制。这给出同阶下界，且常数同样独立于段数。
 
 若额外段数取素数，使用经典黎曼猜想所给的 $|\psi(x)-x|=O(\sqrt x\log^2 x)$。不超过 $3x$ 的高次素数幂总权重为 $O(\sqrt x\log^2 x)$，由逐次幂计数得到。因此长度为足够大常数乘 $\sqrt x\log^2 x$ 的区间从 $x$ 向上必遇到素数。对每个 $x=m_0 2^{\omega_i}$ 作这一选择，对数移位为 $O(\log^2m_0/\sqrt{m_0})$。所给的二幂基准尺度使它仍不超过 $c_0\epsilon$，故保持上述误差界。 [条件切比雪夫估计](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
+
+## 有理转向时刻与缺失相位窗
+
+<a id="mirror-arc-three-turn-rational-band-calibration"></a>
+
+**三次直角转向都安排在有理时刻时，哪些偶次谐波能被看见？** `MODEL` 在[克利福德环面的三转向实验](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-clock-and-phase-sufficiency)中取 $H=T/2$，设第一轴时间集为 $S=[0,a]\cup[a+c,H+c]$，其中 $0<a,c<H$。输入的度规时程为 $d(t)=\epsilon\cos(\omega_k t+\phi)$，$\omega_k=2\pi k/H$，$k$ 为正整数。用同一输入比较三转向与第一轴占 $[0,H]$ 的一次转向实验。分别制备 $\phi=0$ 与 $\phi=\pi/2$，从两个相位差读数取欧氏长度，并除以 $\epsilon s/\sqrt2$，定义响应 $G_k$。实际读数取足够小的已知振幅以便解缠。用两种输入相位，可避免单个实分量恰好为零。
+
+`ARGUED` 一次转向在这些频率上给出零修正。三转向的复积分 $\int_S e^{i\omega_k t}dt=(e^{i\omega_k a}-1)(1-e^{i\omega_k c})/(i\omega_k)$，而两路线相减给出两倍该积分。于是
+
+$$
+G_k=\frac{4H}{\pi k}\left|\sin(\pi k a/H)\sin(\pi k c/H)\right| .
+$$
+
+无论预先选多少个有理时刻方案，只要方案数有限，取所有分母的一个公倍数为 $k$ 就使这些读数同时为零。若预先指定频带 $1\le k\le K$，则可仅用一套有理时刻给每个频率正的响应下界。令 $\alpha=(\sqrt5-1)/2$ 并取首个 $q\ge4K$ 的斐波那契数，以前一个斐波那契数作 $p$。选择 $a=c=Hp/q$。例如 $K=64$ 时只需在半拍的 $233/377$ 处规定这个时长。
+
+若 $m$ 是最近于 $k\alpha$ 的整数，$\alpha'=(-1-\sqrt5)/2$ 是共轭根，则 $|(k\alpha-m)(k\alpha'-m)|=|m^2+km-k^2|\ge1$ 且 $|k\alpha'-m|\le\sqrt5 k+1/2<3k$，故 $\|k\alpha\|\ge1/(3k)$，这里 $\|\cdot\|$ 表示到最近整数的距离。相邻斐波那契数满足 $|\alpha-p/q|<1/q^2$（令 $q=F_n$，则 $|F_n\alpha-F_{n-1}|=\alpha^n<1/F_n$）。因此对 $k\le K$ 有 $\|kp/q\|\ge1/(3k)-k/q^2>1/(4k)$。代入 $|\sin(\pi x)|\ge2\|x\|$ 得到 $G_k\ge H/(\pi k^3)$。转向时刻均是半拍的有理份额。频带上端的仪表灵敏度仍需与这个下界比较。
+
+<a id="mirror-arc-complement-recovers-missing-phase-bin"></a>
+
+**丢失一条路线的记录，何时还能恢复它的全部终点相位？** `MODEL` [§30.6 的缺弧问题](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md)在[有限格的共端点实验](appendix-a-native-transverse-probe-resolution.md#mirror-arc-finite-grid-three-turn-reconstruction)里有一个可直接检验的版本。把每个允许的第一轴时间集 $S$ 与补集 $S^c=[0,T]\setminus S$ 配成一对。两条路线的转向时刻相同，两轴交换角色，仍各用半拍。记单位圆上的仪表读数为 $z_S=e^{ib}\exp(i\lambda\int_0^T(2\mathbf1_S-1)d(t)\,dt)$，其中每次重复使用同一历史 $d$，$b$ 是共同而未知的相位零点，$\lambda$ 含相位方向约定和速度因子。
+
+`ARGUED` 补集使被积函数逐点反号，故每对路线都满足 $z_Sz_{S^c}=e^{2ib}$。只要有另一对完整记录 $z_P,z_{P^c}$，以及丢失路线的伙伴 $z_{S^c}$，就有
+
+$$
+z_S=z_Pz_{P^c}\,\overline{z_{S^c}} .
+$$
+
+即使相位绕过完整一周，该式也直接在单位圆上恢复缺项。若各保留记录的圆周角误差均不超过 $\eta$，圆周距离的三角不等式给出恢复相位误差至多 $3\eta$。将有限格设计中的每个设置和补设置都测一遍，只要每对至少保留一个记录、至少一对保留两个，便可恢复所有原设置。64 格设计由 64 个原设置出发，配对后至多 126 个不同设置，因为首、末两个滑动半窗本来已互补。此处的冗余恢复发生在同一历史、相同标定的一组观测中。如果删去一段运动弧改变了实际演化，上述乘积恒等式要对新的演化重新检验。
