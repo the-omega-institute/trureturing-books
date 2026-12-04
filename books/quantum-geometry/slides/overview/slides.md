@@ -499,7 +499,7 @@ section: "第六部 · 依据"
       <p>本书验证的是抽象的对角线逃逸；康托尔、Lawvere、哥德尔与塔斯基定理各自的前提边界只作文献对照，未在本书形式化。</p>
     </div>
     <div>
-      <TheoremCard class="compact" label="定理22.36" title="经典黎曼猜想" gid="D5/S3/Zeros/GRH.riemannHypothesis" cite="conj-riemann-hypothesis">
+      <TheoremCard class="compact" label="定理22.37" title="经典黎曼猜想" gid="D5/S3/Zeros/GRH.riemannHypothesis" cite="conj-riemann-hypothesis">
         <p>黎曼 ζ 函数的每个非平凡零点都在临界线上。</p>
       </TheoremCard>
       <p class="lead mt-s"><LeanBadge gid="D5/S3/Zeros/GRH.LFunction_eq_zero_re" /> 狄利克雷 L 函数在临界带内的零点也都位于临界线上。</p>

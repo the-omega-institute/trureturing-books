@@ -125,6 +125,7 @@
     - [用两项或三项时钟谐波读取两个 CKM 概率](appendix-a-native-ckm-clock-harmonics.md)
     - [闭合门误差的旋转代价](appendix-g-closed-gate-errors.md)
     - [半转环面与霍普夫读数给出的固有时](appendix-g-timed-hopf-proper-time.md)
+    - [原生门商的相容提升](appendix-a-native-quotient-sections.md)
   - [G.8 霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 S 弧与外半圆的同耗时原生读数](appendix-g-s-arc-common-native-readout.md)
       - [八分球路径的分段时钟与素数读数](appendix-g-octant-path-clock-readouts.md)
@@ -163,6 +164,7 @@
 
       - [原生卦门生成的霍普夫轴能读出多少角曲率？](appendix-g-native-hopf-curvature.md)
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
+    - [奇异径向谱与有符号 Spin 模态](appendix-g-singular-radial-spin.md)
     - [G.12.1 腰面自旋的素数壳标定与原生门读数](appendix-g-waist-spin-calibration.md)
       - [零 π S 等时路线的相干符号指针](appendix-g-zero-pis-signed-pointer.md)
       - [从原生门读数恢复相对旋转](appendix-g-native-relative-rotation.md)
