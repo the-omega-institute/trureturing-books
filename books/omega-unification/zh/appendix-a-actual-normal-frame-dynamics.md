@@ -82,7 +82,7 @@ J=2\int_{-a}^0 f'(u)\Phi'(u)\,du=\pi/2-2\arccos(p/f(a)),\qquad
 \sin J=r^2/f(a)^2-1.
 $$
 
-取唯一满足 $f(a)=100r/\sqrt{10001}$ 的深度。宽度在正半带严格递减，而 $r-f(1/100)>1/80000>r-100r/\sqrt{10001}$（用 $1-\cos x\ge x^2/4$，$0\le x\le1$）。故 $0<a<1/100$，$J=\arcsin(1/10000)$。从 $A$ 沿 $\Gamma_2$ 去、逆 $\Gamma_1$ 回，比较算子为 $H=P_1^{-1}P_2=\operatorname{diag}(R(+J),1)$。用单位宽度梯度 $X=\nabla f/|\nabla f|=e_1$ 制备，沿 $e_2$ 读取，得 $\langle e_2,HX\rangle=+1/10000$，原路往返读零。实际过去—未来反射 $(u,\varphi)\mapsto(-u,\varphi)$ 将 $A$ 送至 $(a,0)$。反射处的自然标架中转角变为 $-J$，梯度变为 $-e_1$，沿 $e_2$ 的读数仍为 $+1/10000$。
+取唯一满足 $f(a)=100r/\sqrt{10001}$ 的深度。宽度在正半带严格递减，而 $r-f(1/100)>1/80000>r-100r/\sqrt{10001}$（用 $1-\cos x\ge x^2/4$，$0\le x\le1$）。故 $0<a<1/100$，$J=\arcsin(1/10000)$。从 $A$ 沿 $\Gamma_2$ 去、逆 $\Gamma_1$ 回，比较算子为 $H=P_1^{-1}P_2=\operatorname{diag}(R(+J),1)$。用单位宽度梯度 $X=\nabla f/|\nabla f|=e_1$ 制备，沿 $e_2$ 读取，得 $\langle e_2,HX\rangle=+1/10000$，原路往返读零。实际过去—未来反射 $(u,\varphi)\mapsto(-u,\varphi)$ 将 $A$ 送至 $(a,0)$。反射处的自然标架中转角变为 $-J$，梯度变为 $-e_1$，沿 $e_2$ 的读数仍为 $+1/10000$。[共用零位的成对余弦读数](appendix-h-randomized-hopf-readout.md#ou-shared-origin-cosine-pair-inversion)用这同一个转角标定。
 
 **在 64 个门地址上读取该转角。** 把 $A$ 处的 $(e_1,e_2,e_3)$ 依次对准门立方体的 $(i,j,k)$，以 $H$ 的提升 $\cos(J/2)+k\sin(J/2)$ 作种子，对照种子为 $1$。记 $d=\cos J,\ s=\sin J$。遍历源、靶单位体对角线 $v=-u_b,\ w=u_a$，在隐去标签前记录 $w\cdot Hv$。展开前两坐标，若两对坐标的符号乘积相同，余弦项贡献 $\pm2d/3$，反之正弦项贡献 $\pm2s/3$。第三坐标贡献 $\pm1/3$。由此八个值 $(\pm2d\pm1)/3,\ (\pm2s\pm1)/3$ 各出现八次。恒等种子的分数 $1,1/3,-1/3,-1$ 的重数依次为 $8,24,24,8$。[无标签转角谱](appendix-a-hopf-fiber-clocks.md#ou-anonymous-gate-turn-spectrum)
 

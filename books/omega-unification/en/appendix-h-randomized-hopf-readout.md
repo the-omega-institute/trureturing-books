@@ -296,6 +296,28 @@ The constant-duration reversible Hurwitz exception obeys the same classification
 
 The fixed $O$'s positive duration floor is essential to controlling the full prior sum. In a separately specified multi-orbit ensemble, emission vectors depending only on invariant orbit and mark data remain sufficient by the same square-sum proof; retained orbit information is static. A global body channel must also agree on registration fibers shared across orbits. No necessity theorem for arbitrary hidden orbit mixtures is proved here. In particular, orbit localization readable from complete rays has not been treated as a label-readable event, nor has a uniform floor been supplied for mixtures with $\delta(O)\downarrow0$.
 
+## Recovering the folded relative-phase law from an unordered cosine pair {#ou-shared-origin-cosine-pair-inversion}
+
+`MODEL / ARGUED` Two coherent arms report the unordered pair $\{x,y\}=\{\cos U,\cos(U+X)\}$ from the same trial, where the common origin $U$ is uniform modulo $2\pi$ conditional on the relative phase $X$. Either channel alone has the arcsine law $m$. Together the reports give two unordered candidate roots
+
+$$
+xy\pm\sqrt{(1-x^2)(1-y^2)}.
+$$
+
+These are $\cos X$ and $\cos(2U+X)$. The second has law $m$ and is independent of the first. If $\nu$ is the law of $\cos X$, a uniformly chosen root, counted with multiplicity, has law $M=(\nu+m)/2$. Thus $\nu=2M-m$. This identifies the folded phase law. Reflection $X\mapsto-X$ gives the same observation law.
+
+Given the roots $a,b$, the squares of the sum and difference are $(x+y)^2=(1+a)(1+b)$ and $(x-y)^2=(1-a)(1-b)$. The shift $U\mapsto U+\pi$ makes the sign of a nonzero sum fair. When the sum is zero, the absolute difference already determines the report. Randomized maps therefore recover the law of either unordered pair from the other. Contraction of total variation under sampling gives the bounds for the two observation laws $P_1,P_2$
+
+$$
+\tfrac12 d_{\rm TV}(\nu_1,\nu_2)\le d_{\rm TV}(P_1,P_2)\le d_{\rm TV}(\nu_1,\nu_2).
+$$
+
+The lower bound is attained by the two conditional arcsine laws on the negative and positive halves. Mixed-sign root pairs have the same law and mass $1/2$, while same-sign pairs have disjoint supports. If both folded laws are supported on a known countable set, the auxiliary root almost surely lies outside the set. Selecting the root in the set attains the upper bound. An instrument that reads two oriented vectors directly can also recover their short-arc distance under an arbitrary shared origin. [Short-arc readings with a shared origin](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+**Finite spectral gaps on the actual boundary.** Use the actual-boundary speeds, waiting time and frame, with $J=\arcsin(10^{-4})$. Relative to a coherent bypass, the transport angle $\vartheta$ is $-J$ on $\Gamma_1$ and zero on $\Gamma_2$. Use the three simple positive zeros below height $26$. By [@thm-ou-ch03-imported-rh] they have the form $1/2+i\gamma_j$. On each arm normalize the weights $4/(4+d^2)$ over the nine ordered gaps $d=\gamma_i-\gamma_j$, including zero gaps. Write $D_1,D_2$ for the arm gaps and allow each route any coupling. Use $X=\vartheta+(J/100)(D_1-D_2)$ and require $U$ to be uniform conditional on the route and both gaps. The first three ordinates have diameter at most $10.876135$, so the magnitude of the added phase is below $\beta J$ for $\beta=136/625$. The two ranges of $|X|$ are $[(1-\beta)J,(1+\beta)J]$ and $[0,\beta J]$, both below $\pi$. The two folded laws have disjoint finite supports, so an exact paired reading identifies the route almost surely. [Two clocks and the transport angle](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration) · [Zero count](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+`NUM` Allow arbitrary additive error of at most $J/100$ in each normalized cosine reading. Choose $\Gamma_1$ when the reported absolute difference exceeds $(\beta+2/100)J=(297/1250)J$. The true difference on $\Gamma_2$ is below $\beta J$. On $\Gamma_1$ it is $2|\sin(X/2)\sin(U+X/2)|$, and the reported difference can shrink by at most $2J/100$. For $r_*=(\beta+4/100)J/[2\sin((1-\beta)J/2)]$, the threshold is crossed on $\Gamma_1$ with probability at least $1-2\arcsin(r_*)/\pi>78.6\%$. With equal priors, the single-trial success probability exceeds $89.3\%$. The error bound applies to the two reported cosines, and the common phase still follows the specified uniform law. [Inversion, sharp bounds and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329986058)
+
 ## The raw-time comparison with independently phased arms {#ou-native-hopf-independent-phase-raw-time}
 
 Epoch-link positivity does not specify the two arms' phase relation at one common raw-time cut. For an explicit comparison use the original signed-Hurwitz two-arm carrier. Draw the same persistent mark from the full $\rho_\xi$ first; conditional on it, draw two independent two-sided stationary native epoch paths, keeping the original addresses and multiplicities. All holds on this carrier equal $\ell=\log2$, and a direction $v\in\{\pm i,\pm j,\pm k\}$ moves uniformly to the four perpendicular directions in one step. The original kernel here is mark independent, but the prior has not been deleted.

@@ -308,6 +308,29 @@ Folding is invariant under $\Phi\mapsto-\Phi$, so symmetrize the circle laws fir
 
 An exact analogue on a finite circle uses nine equally weighted phases $0,5,\ldots,40$ modulo $45$ and the same phases shifted by $2$. Folding to circular distance from zero gives disjoint supports. Add an independent discrete uniform offset from $\{-2,-1,0,1,2\}$ to each population, and both become uniform on the circle even before folding. For the actual zero window the result follows from the Landau remainder and jitter bounds above. [Folded-law derivation and rational certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342876938)
 
+### Three shared offsets leave an odd-count difference {#ou-waist-shared-offset-odd-clicks}
+
+`MODEL / ARGUED` Choose the larger mirror gap $J$ of the rational equal-length waist routes, with $\sin(J/2)=21/221$. Reset the departure pointer before each traversal. A preparation lap follows the two-turn route out and the one-turn route back. Before the test route, take $n=0,1,2$ preparation laps and fill the remaining slots with retracings whose transport cancels. With ideal joins and a common constant subluminal speed in the static product spacetime, the two tests take equal coordinate and proper times. Align the detector line with the unprepared two-turn arrival pointer and orient the tangent plane so the arrival angles are $(n-1)J,nJ$. Click if the smaller squared projection onto two perpendicular lines exceeds $9J^2/16$. With arrival angle error at most $J/8$ and additive error in the smaller share at most $J^2/16$, the click pairs in one-turn, two-turn order are still $(1,0),(0,1),(1,1)$. An on-axis reading has perturbed share at most $J^2/64$ before additive error. Off-axis angles have magnitudes in $[7J/8,17J/8]\subset(0,\pi/4)$, leaving room on the other side of the threshold. Exchanging the detector lines preserves the click table. At fixed memory shares, real Gram rank and native rotor orbit can each vary. [Two exact Gram and rotor-orbit counterexamples](appendix-g-waist-spin-calibration.md#ou-waist-real-gram-rotor-orbits) · [Rational routes and both mirror gaps](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+Each record contains three trials with the same input phase $\theta$ and a single independent uniform offset $V\in\{0,2\pi/3,4\pi/3\}$. Put $t=\theta+V$. Given $t$, draw the lap counts independently. For the first trial the probabilities of $0,1,2$ laps are $((1+\cos t)/2,(1-\cos t)/2,0)$. For each later trial they are $((1-\sin t)/4,(1-\sin t)/4,(1+\sin t)/2)$. The two routes differ by $\cos t$ in the first conditional click probability. Averaging removes $\cos t$ and $\cos t\sin t$, so all one-bit and two-bit marginals agree at every $\theta$. With $z$ marking a click, $\cos t\sin^2t=(\cos t-\cos 3t)/4$ gives the one-turn minus two-turn count polynomial
+
+$$
+-\frac{\cos(3\theta)}{64}(z-1)^3.
+$$
+
+The odd-count probability differs by $-\cos(3\theta)/16$. The full three-bit record, the count, and the parity bit all have total variation equal to the magnitude of this difference. The same coefficient pattern persists under mixing over the input phase.
+
+Center the height window at $H=2^{96}$ with half-width $L=2^{84}$. Sample actual positive zero ordinates with analytic multiplicity times the tent weight $(1-|\gamma-H|/L)_+$, of total weight $W$. Both routes and all detunings $u$ use the same sampling law. The controller receives $\theta=[\gamma\log2+u(\gamma-H)/L]/3$ with the phase origin calibrated in advance. The offset $V$ is independent of the height and detuning. By [@thm-ou-ch03-imported-rh], $x^\rho/\sqrt x=e^{i\gamma\log x}$. For $x=2e^{u/L}$, subtract the two inclusive prefix sums from C.1 across each centered band and average over half-widths from $0$ to $L$ to obtain the tent sum. The nearest prime power is $2$ and gives a negative main term for the phase average. The Fourier transform of the tent contributes $\operatorname{sinc}^2(u/2)$, where $\operatorname{sinc}v=\sin v/v$ and $\operatorname{sinc}0=1$. [Signed sharp cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Explicit zero count](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)
+
+`NUM` The one-turn minus two-turn population difference in odd-count probability is
+
+$$
+\Delta(u)=\frac{\log 2}{32\pi\sqrt 2\,(W/L)}\operatorname{sinc}^2(u/2)+R(u),
+\qquad |R(u)|<10^{-17}\quad (|u|\le 2\pi).
+$$
+
+The remainder includes both cutoff endpoints and the substitution of $\sqrt{2}$ for $\sqrt x$. On $|u|\le\pi$ the difference exceeds $0.000191$, including under any mixture of detunings shared by the two routes. A common record-phase error of at most $\eta$ before the offset is added, conditionally independent of $V$ given the record, still preserves the one-bit and two-bit marginals across routes and changes the parity difference by at most $3\eta/16$. These are population probabilities under the specified control, sampling and detection conditions. [Third-harmonic average and finite-height bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339187206)
+
 ## Orientation on the periodic Klein strip
 
 <a id="mirror-arc-klein-spin-periodic-unfolding-control"></a>
