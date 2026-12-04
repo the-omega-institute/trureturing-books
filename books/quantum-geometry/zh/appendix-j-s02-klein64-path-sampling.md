@@ -125,7 +125,7 @@ $$
 $$
 1+\chi_j^2=\mathbb E(1+VV'/M)^M\le \mathbb E e^{VV'}.
 $$
-因 $p\le1/4$、$|e'|\le|\theta|/2$，有 $|V|\lesssim\sqrt{Mt}\,|e|$。Hoeffding 的尾界给每个整数 $h\ge1$ 的矩界 $(\mathbb E|V|^h)^{1/h}\lesssim\sqrt{hMt/N}$。又有 $|\mathbb Ee'|=|\mathbb E[e\mathbf1_{|e|>|\theta|/2}]|\le2\mathbb Ee^2/|\theta|$。展开 $q'-p$ 得 $(\mathbb EV)^2\lesssim Mt/(N^2\theta^2)$。在指数级数中，一次项是 $(\mathbb E U)^2$；由 $h!\ge(h/\mathrm e)^h$ 和矩界，从二次项起的绝对和为 $O((Mt/N)^2)$，只要 $C/K$ 小于某个固定正数。综上
+因 $p\le1/4$、$|e'|\le|\theta|/2$，有 $|V|\lesssim\sqrt{Mt}\,|e|$。Hoeffding 的尾界给每个整数 $h\ge1$ 的矩界 $(\mathbb E|V|^h)^{1/h}\lesssim\sqrt{hMt/N}$。又有 $|\mathbb Ee'|=|\mathbb E[e\mathbf1_{|e|>|\theta|/2}]|\le2\mathbb Ee^2/|\theta|$。展开 $q'-p$ 得 $(\mathbb EV)^2\lesssim Mt/(N^2\theta^2)$。在指数级数中，一次项是 $(\mathbb E V)^2$；由 $h!\ge(h/\mathrm e)^h$ 和矩界，从二次项起的绝对和为 $O((Mt/N)^2)$，只要 $C/K$ 小于某个固定正数。综上
 $$
 \chi_j^2\ \lesssim\ \frac{Mt}{N^2\theta^2}+\left(\frac{Mt}{N}\right)^2.
 $$
