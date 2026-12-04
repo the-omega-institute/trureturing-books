@@ -331,6 +331,7 @@
   - [J.1 Finite-environment histories and saturation obstructions](ch04-s02-s02-finite-environment-histories.md)
   - [J.2 Independent cell draws over an infinite history](appendix-j-s02-klein64-path-sampling.md)
   - [J.3 Closed frames of the throat beat: classification, instability, and symmetry protection](appendix-j-s03-klein64-closed-frames.md)
+  - [J.4 Mixed frames: after realignment, one beat on sixty-four slots](appendix-j-s04-klein64-mixed-frames.md)
 - [Appendix K Shor Finite-Period Sampling, Continued-Fraction Events, and Executable Order Certificates](appendix-k.md)
   - [K.1 Actual counting distributions and phase sampling](ch15-s04-s01-phase-sampling.md)
   - [K.2 Continued-fraction candidates and observation events](ch15-s04-s02-continued-fraction-candidates.md)
