@@ -640,6 +640,67 @@ There is no third representative at the same depth. In a single orbit, axial pro
 
 If instead words of length **at most** $N$ are allowed, the first collision budget is $h+\lceil m/2\rceil$. Necessity follows because a relative word has length at least $2h+m$ and at most $2N$; sufficiency follows by splitting a shortest stabilizing word as $FG$ and comparing $F^{-1}$ with $G$. This differs from first collision at a fixed depth, especially when $m$ is odd.
 
+## The arithmetic denominator graph at every integral norm {#ou-general-axis-denominator-graph}
+
+`MODEL` For any positive integer $D$, put
+
+$$
+X(D)=\{v\in\mathbb Z[1/5]^3:v\cdot v=D\},\qquad
+d(v)=\min\{r\ge0:5^rv\in\mathbb Z^3\}.
+$$
+
+Here $\mathcal B=\{1\pm2i,1\pm2j,1\pm2k\}$. Join $v$ to $R_cv=cv\bar c/5$ by a directed arc tagged $c\in\mathcal B$. Pair $(v,c)$ with $(R_cv,\bar c)$ to obtain an undirected edge; retain loops and parallel edges. A chronological list $c_1,\ldots,c_r$ acts by the product $c_r\cdots c_1$, and reversing a route reverses the list and conjugates every tag. This concrete graph extends the [six-kernel factorization](#ou-general-axis-six-kernels), [stabilizer ideal period](#ou-general-axis-parity-order) and [abstract Schreier graph](#ou-general-axis-fiber-count) already present in [Books revision 94eda1ac7](https://github.com/the-omega-institute/trureturing-books/blob/94eda1ac7/books/omega-unification/en/appendix-g-norm-five-general-axis.md). The local calculation below extends the [unit-direction denominator-depth proof](appendix-g-finite-clock-calibration.md#mirror-arc-prime-gate-exact-denominator-depth) to every $D$.
+
+`ARGUED` **Exact local rule.** Every vertex of positive height has exactly one gate lowering its height by one and five gates raising it by one. The five children are distinct, and every child has a unique parent with a unique inverse tag. Indeed, write $a=5^dv=(x,y,z)$ with $d>0$. In the displayed $M_2(\mathbb F_5)$ model, $a$ is nonzero, trace zero and has determinant $5^{2d}D\equiv0$; hence it is nilpotent of rank one. Its unique invariant line is $\operatorname{im}a=\ker a$. For every letter $c$, the identity $\operatorname{im}\bar c=\ker c$ gives
+
+$$
+c a\bar c=0\pmod5
+\quad\Longleftrightarrow\quad
+a(\ker c)\subseteq\ker c.
+$$
+ The six distinct kernels therefore give exactly one candidate descending letter $c=\bar b$. A signed cyclic change of coordinates reduces it to $b=1+2i$; the congruence becomes $x=0$, $y=-2z\pmod5$, with $z$ a unit. Since $25\mid x^2+y^2+z^2$ and $5\mid x$,
+
+$$
+(y+7z)(y-7z)=0\pmod{25}.
+$$
+
+The second factor is a unit, so $y+7z=0\pmod{25}$, and
+
+$$
+\bar b a b=(5x,-3y+4z,-4y-3z)\equiv(0,0,0)\pmod{25}.
+$$
+
+Thus $R_{\bar b}v$ has height at most $d-1$. A gate and its inverse each have denominator five, forcing height exactly $d-1$. Each other numerator is nonzero modulo five and has height exactly $d+1$. If two children coincided, their unique descending tag would identify both the inverse letter and the parent, proving distinctness.
+
+**Finite orbit test.** Repeated descent terminates at an integral root. Enumerate the finite sphere $I(D)=\{a\in\mathbb Z^3:|a|^2=D\}$ and retain exactly the tagged arcs for which every coordinate of $ca\bar c$ is divisible by five. Two vertices of $X(D)$ belong to the same $\Gamma$-orbit if and only if their descended roots are connected in this finite induced graph. To see sufficiency, concatenate descent, an integral path, and reversed descent. For necessity, any positive-height peak of a path with integral endpoints has two descending edges; uniqueness forces immediate reversal. Cancelling these peaks leaves an integral path. Thus all nonintegral vertices form trees attached to the integral components. Within one attached tree the path is unique; between different roots use a finite integral path. This test allows imprimitive roots. If $I(D)$ is empty, descent shows that $X(D)$ is empty too.
+
+**Normalized cores and shell counts.** Write
+
+$$
+H=\left\lfloor\frac{\nu_5(D)}2\right\rfloor,\qquad
+D_0=D/5^{2H},\qquad v_*=v/5^H.
+$$
+
+Scaling identifies the tagged graphs $X(D)$ and $X(D_0)$, with
+$d(v)=\max(0,d(v_*)-H)$. Since $\nu_5(D_0)\in\{0,1\}$, every normalized integral vertex is nonzero modulo five. Its characteristic polynomial is $T^2+D_0$, so the same invariant-line criterion gives respectively zero, one or two integral outgoing arcs in the nonsplit, nilpotent or split case. After pairing inverse arcs, the normalized integral components and their height shells are
+
+| Condition | Integral component | Level zero | Level $r\ge1$ |
+| --- | --- | ---: | ---: |
+| $-D_0$ nonsquare modulo five | Isolated vertex | $1$ | $6\cdot5^{r-1}$ |
+| $\nu_5(D_0)=1$ | Single nonloop edge | $2$ | $10\cdot5^{r-1}$ |
+| $-D_0$ nonzero square modulo five | Cycle of length $m$ | $m$ | $4m\cdot5^{r-1}$ |
+
+The nonsplit row has $5\nmid D_0$. In the middle row a loop would require both inverse tags, contradicting degree one. A finite connected graph of degree two is a cycle, including a loop ($m=1$) or two parallel edges ($m=2$). At level zero there are respectively six, five or four outward gates per vertex; thereafter each vertex has five children, proving the counts per component. In the original graph, the integral component is the normalized core together with its first $H$ tree levels. Heights above it are shifted by $H$; one must not apply the normalized level-zero degrees directly to arbitrary imprimitive roots.
+
+**Fixing words and the arithmetic period.** In a split component let a seed have normalized height $h$, its distance from the cycle. Every nonempty reduced fixing route must take the unique $h$-edge route to the cycle, make $|j|$ complete circuits in one direction for some $j\in\mathbb Z\setminus\{0\}$, and return. Its length is exactly $2h+|j|m$; the identity has length zero. The two other component types are trees and have no nonempty reduced fixing route. For a primitive integral seed, $v/5^H$ has height exactly $H$. In the split case the [existing ideal-period and power-length calculation](#ou-general-axis-length-bridge), with period $p$, gives generator and square lengths $2H+p$ and $2H+2p$. The graph gives $2h+m$ and $2h+2m$; subtraction identifies $h=H$ and $m=p$. This identifies the arithmetic cycle with the cited abstract Schreier core, without imposing primitivity on the orbit test. For example, $D_0=11$ has the chronological triangle
+
+$$
+(1,1,3)\xrightarrow{1+2i}(1,-3,-1)
+\xrightarrow{1-2k}(-3,1,-1)\xrightarrow{1+2j}(1,1,3).
+$$
+
+`CERT` Exact integer controls covered all $96$ norms $1\le D_0\le100$ with $25\nmid D_0$, including empty spheres: $3968$ integral roots and $598424$ distinct states through height three. They checked inverse tags, norm preservation, integral degrees and component sizes, unique descent, distinct children and shell counts. Independent full lattice enumeration agreed at heights one and two. To reproduce, enumerate $x,y$ between $-\lfloor\sqrt{D_0}\rfloor$ and $\lfloor\sqrt{D_0}\rfloor$ and retain both signs of $z$ whenever $D_0-x^2-y^2=z^2$; deduplicate. Represent a state by $(d,a)$ with $v=a/5^d$. Apply each integer numerator $ca\bar c$, increase $d$ by one, and divide all coordinates by five while $d>0$ and division is exact. Expand shells to height three and, for $r=1,2$, independently enumerate $|a|^2=25^rD_0$, $a\not\equiv0\pmod5$. Pair inverse arcs before counting core edges. These bounded controls support the calculations; the preceding argument supplies the all-norm proof.
+
 ## Axes that can be checked by hand {#ou-general-axis-examples}
 
 In the table, $L_{\min}=2h+m$ is the shortest nonidentity stabilizing word length and $n_{\mathrm{first}}$ is the first equal-depth collision. Here $\tau^2=-D'$, and $\alpha$ selects one split branch.
