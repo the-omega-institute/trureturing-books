@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "fb1a471a64c076de46bb0b3279692b8d5df770e4",
-  "pinned_at": "2026-12-04T19:28:29Z",
+  "pinned_at": "2026-12-04T20:10:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1966,6 +1966,58 @@
       "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
       "line": 383,
       "signature": "theorem cubic_quartic_bound (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_balance_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.cubic_gap_balance_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
+      "line": 199,
+      "signature": "theorem cubic_gap_balance_limit (k : ℕ) (p q z : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) (hz : ∀ᶠ t in 𝓝[>] (0 : ℝ), z t ∈ Ioo 0 (clusterDepth (q t) 1) ∧ derivative (p t) (q t) k 1 (z t) = 0) : let N (t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.cubic_gap_root_displacement",
+      "kind": "theorem",
+      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
+      "line": 649,
+      "signature": "theorem cubic_gap_root_displacement (k : ℕ) (p q z w : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) (hz : ∀ᶠ t in 𝓝[>] (0 : ℝ), z t ∈ Ioo 0 (clusterDepth (q t) 1) ∧ derivative (p t) (q t) k 1 (z t) = 0) (hw : ∀ᶠ t in 𝓝[>] (0 : ℝ), w t ∈ Icc (limitScale k / 2) (3 * limitScale k / 2) ∧ quadraticGapBalance k (p t) (q t) (gapScale k (p t) (q t)) (w t) = 0) : let l t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root",
+      "kind": "theorem",
+      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
+      "line": 563,
+      "signature": "theorem eventually_unique_quadratic_gap_root (k : ℕ) (p q : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.quadratic_gap_integral_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.quadratic_gap_integral_error",
+      "kind": "theorem",
+      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
+      "line": 102,
+      "signature": "theorem quadratic_gap_integral_error (k : ℕ) {p q x : ℝ} (hp : 0 < p) (hpq : p < q) (hx : x ≤ 1 / 2) : let a",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

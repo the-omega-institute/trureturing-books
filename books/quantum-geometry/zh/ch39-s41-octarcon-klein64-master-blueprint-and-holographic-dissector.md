@@ -83,6 +83,8 @@ $$
 
 若 $z/\ln t\to\infty$，绝对误差逐层趋零。严格负停机所需的证据则是一个具体的 $n=64^kq_t>5040$，以及其 Robin 余量严格小于零的可复核上界。[临界绝对误差、素数环带与两侧证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413243734) · [最小胞面积给出的短窗口下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413407181)
 
+大量小因子与很长的零尾可以同时出现在一条可认证为正的射线上。以同一根方向和固定的初始标号为例，取 $y=\ln(2T)/8$，把 $y<p\le2y$ 的素数相乘得 $P$。对几乎每个方向，每个充分大的整数 $T$ 都有至少 $T^{0.42}$ 个帧深 $t\in[T,2T]$，其地址 $q_t$ 同时含有 $L_y$ 的全部奇因子和至少 $\lceil t^{1/4}\rceil$ 个末尾四进位零，并且与 $P$ 互素。每个补零端点 $n=64^k q_t$ 也与 $P$ 互素。乘回这批缺失素数会把 $D(n)$ 提高到 $D(nP)=D(n)\prod_{p\mid P}(1+1/p)$，而 $\ln\ln(nP)-\ln\ln n=O(\ln T/T)$ 对全部 $k\ge0$ 一致。将 Axler 的约数比上界用于 $nP$，便得到整条射线的最低余量 $m_t>1.2\,\ln t/\ln\ln t$。[同时命中的计数与整射线正余量推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421368802)
+
 顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
 
 1. **第一层——几何底座：有理射影空间 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$、$\mathcal{E}_{1/8}$ 极小圆弧原胞与外凸正性**：$\mathcal{Q}_\Omega$ 摒弃平直欧氏连续统 $\mathbb{R}^n$ 与无穷远容器边界，立于三条零无理数、零实无穷的几何约束之上：
@@ -232,6 +234,8 @@ $$
 
 对 $d=8$，八个基态和一个等幅纯态的精确母胞读数足以判定全部输入。基态 $|i\rangle$ 只给出母胞 $(i,i)$，所以每个 Kraus 算子 $K_\alpha$ 都须把它送到 $|i\rangle\otimes\xi_{\alpha i}$。令 $B_i$ 以这些 $\xi_{\alpha i}$ 为列，$G_i=B_i^*B_i$。母格 $(i,j)$ 的输出块为 $R_{ij} B_i B_j^*$，块的平方模之和为 $|R_{ij}|^2\operatorname{tr}(G_iG_j)$。等幅纯态要求所有块等重，包含对角块在内的迹都相等，故 $\|G_i-G_j\|_F=0$。相同的 Gram 矩阵给出二维幺正 $U_i$ 使 $B_i=U_iB_0$。于是全部可行信道恰为 $R\mapsto U(R\otimes\tau)U^*$，其中 $\tau=B_0B_0^*$，$U=\sum_i |i\rangle\langle i|\otimes U_i$。反过来每个块 $U_i\tau U_j^*$ 的 Frobenius 范数相同，四个子概率确实对所有输入加回母胞概率。这个九态判据采用精确概率。[受控细分的推导与反向恢复](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7414107604)
 
+若读数有误差，记八个基态中最大的总变差为 $e_B$，等幅态的总变差为 $e_U$。固定每母标签两个子标签，任意混态的母胞读数误差至多为常数倍的 $\sqrt{e_B}+e_U$，这个量级可以达到。例如取 $\tan(t/2)=1/100$ 的相位旋转，等幅态完全正确，每个基态的误差都低于 $0.02\%$，而另一个纯态的第零行概率改变了 $100/10001$，约为 $1\%$。[附录 J.2 的误差证明与两个见证](appendix-j-s02-klein64-path-sampling.md#sec-klein64-noisy-parent-probes)
+
    - **三种镜面读出至少需要多少共同噪声？** 也可以先选一面坐标镜，再尝试保留它固定的八个槽。记 $H_a$ 为该镜固定槽的 $0$–$1$ 掩码，$\Phi_a(X)=H_a\circ X$ 为逐项乘法。对三面镜选同一个完全正保迹信道 $N$，使每个 $(1-t)\Phi_a+tN$ 都能充当所选实验的成功分支，即完全正、迹不增。在三级树上，允许任意共同叶编址时，噪声的最小混合权重是 $1/4$。保持前缀时则是 $1$（手工推导）。对等幅纯态，在对称掩码中优化后三个输出最坏的负本征值幅度为 $(\sqrt{3}-1)/8$。这里的成功分支还须适用于与辅助系统纠缠的输入。三面镜的固定槽见[§30.7.3](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-3)。
 
      为看出下界，设 $t<1$。成功分支和 $N$ 都保持厄米性，故三张掩码都对称。它们两两只交于全中心胞，转置必固定这个公共槽。每面镜的八个槽中，非对角槽成对，故对角槽有正偶数个。若每面都有至少四个，就需要 $1+3(4-1)=10$ 个不同的对角槽。因此有一张 $H$ 只有两个对角槽。两个指标围出的方块仅容四个槽，故某个保留对 $H_{ij}=H_{ji}=1$ 满足 $H_{jj}=0$。以 $\Phi(E_{ij})$ 为第 $(i,j)$ 块构成未归一化 Choi 矩阵。在基向量 $|ii\rangle,|jj\rangle$ 上，原操作的主块为 $\bigl(\begin{smallmatrix}H_{ii}&1\\1&0\end{smallmatrix}\bigr)$。向量 $v=|ii\rangle-2|jj\rangle$ 在此给出 $H_{ii}-4\le-3$。噪声的 Choi 矩阵 $J_N$ 半正定，且保迹使这两个对角元各至多为 $1$，故相应非对角元的模也至多为 $1$。于是 $\langle v,J_Nv\rangle\le(1+2)^2=9$。混合后的 Choi 矩阵须半正定，故 $0\le-3(1-t)+9t$。
@@ -337,13 +341,13 @@ $$
    \mathcal P_n=\frac18+\frac{(a-\tfrac12)^2+(1-\eta)^{2n}c^2}{2},\qquad n\ge1.
    $$
 
-   更一般地，令 $M$ 为任意有理八阶矩阵，$t_{st}$ 为第 $(s,t)$ 个四阶块的迹，$r=1-\eta$。在第 $n\ge1$ 步，平均输出 $N_n$ 满足
+   更一般地，令 $M$ 为任意有理八阶矩阵，$t_{st}$ 为第 $(s,t)$ 个四阶块的迹，并取有理保留因子 $r$。门平均后各块都是标量矩阵，$J$ 保持这些标量块。一拍换叶与退相干把四个块迹从 $(t_{00},t_{01},t_{10},t_{11})$ 变为 $(t_{11},r t_{10},r t_{01},t_{00})$。因此第 $n\ge1$ 步的平均输出 $N_n$ 满足
 
    $$
    \operatorname{Tr}(N_n^2)=\frac{t_{00}^2+t_{11}^2+2r^{2n}t_{01}t_{10}}4.
    $$
 
-   对本节的迹一实对称有理输入，$t_{00}=a$、$t_{11}=1-a$、$t_{01}=t_{10}=c$。将这四个块迹代入即得上式。 [`two_sheet_purity`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity)。
+   对本节的迹一实对称有理输入，$t_{00}=a$、$t_{11}=1-a$、$t_{01}=t_{10}=c$。对有理 $r=1-\eta$，代入即得本节的密度矩阵纯度。[`two_sheet_purity`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity)。
 
    这里的纯度属于无条件态。例如在 $\eta=0$ 时，单叶基向量在每条给定门序列下始终是纯态，而平均态的纯度从第一步起就是 $1/4$。有限步达到 $1/8$ 与渐近趋于 $1/8$ 都要求 $a=1/2$。在此条件下，有限步达到下界当且仅当 $c=0$ 或 $\eta=1$，渐近趋于下界当且仅当 $c=0$ 或 $\eta>0$。两叶首坐标等幅同相的纯态有 $a=c=1/2$，读数为 $[1+(1-\eta)^{2n}]/8$。它在 $\eta=1$ 时一步达底，在 $0<\eta<1$ 时只在极限达底，在 $\eta=0$ 时停在 $1/4$。
 

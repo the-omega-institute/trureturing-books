@@ -727,3 +727,71 @@ D_+(x)+D_-(x)=-\frac{t\beta}{32}v\cdot x.
 $$
 
 For $t>0$, the sum and difference of the joint cells thus read the combined missing-prime direction and the sole present-prime direction, respectively. The parity marginal remains exactly blind at every phase. Under the uniform address reference law, each parity class has eligible fraction $2^{-k}$ for $k\le5$, so parity and eligibility are even independent there; the additional direction occurs in the joint scores that retain phase.
+
+## Sharp readout budgets for correcting the full gate address {#ou-native-mixture-probe-budget}
+
+**MODEL / ARGUED** Multi-prime eligibility probes cannot save reads when the entire six-prime gate address must survive worst-case flips and erasures. A reliable unit-seed parity flag reduces the required scalar reads, but counting parity among the corruptible outputs gives a different budget. We keep the preceding squarefree denominator and singleton-instruction semantics, reporting only the eligibility bit.
+
+Put $[6]=\{1,\ldots,6\}$ and $Z=\{j\mid u_j(s)=0\}$. For each $M\subseteq[6]$ fix the background in advance as
+
+$$
+n_M=\prod_{j\notin M}p_j,\qquad
+E_M(Z)=\boldsymbol1_{\{D(s)\mid n_M\}}
+=\boldsymbol1_{\{M\subseteq Z\}},\qquad
+P(Z)=\boldsymbol1_{\{|Z|\text{ is even}\}}.
+$$
+
+Here $2P-1=\prod_js_j=(-1)^{|Z|}$ fixes the orientation of the flag. Every output position in the fixed nonadaptive list reads the same sampled address. Repeated reads of a background each count as a position, and their errors may be fully correlated. Every positive integer background affects eligibility only through its missing set $M$, so this representation covers all fixed-background scalar eligibility probes. The mask $M=\varnothing$ always reports one.
+
+Take nonnegative integers $e,f$. At each mark at most $f$ positions are marked erasures, and at most $e$ of the remaining bits are flipped. Write
+
+$$
+q=2e+f+1=2h+o,\qquad h=\lfloor q/2\rfloor,\quad o\in\{0,1\},\qquad B=6h+5o.
+$$
+
+A reliable $P$ is supplied outside corruption and the ordinary-read count. Ordinary parity reads share the aggregate flip and erasure budget with eligibility reads. For a fixed number $b\ge0$ of ordinary copies of $P$, put $a_b=(q-b)_+=\max\{q-b,0\}$. The sharp minima are
+
+| Parity available | Minimum eligibility reads | Minimum total ordinary reads |
+| --- | --- | --- |
+| No parity read | $6q$ | $6q$ |
+| One extra reliable $P$ | $B$ | $B$, plus one reliable flag |
+| Fixed $b$ ordinary copies of $P$ | $\max\{6a_b,B\}$ | $b+\max\{6a_b,B\}$ |
+| Exactly one ordinary $P$, $q=1$ | $5$ | $6$ |
+| Exactly one ordinary $P$, $q\ge2$ | $6(q-1)$ | $6q-5$ |
+| Optimizing the number of ordinary copies of $P$ | Depends on the optimal $b$ | $7h+6o$ |
+
+**Distance and indistinguishable witnesses.** Regard the noiseless readout list as a binary codeword. Ordinary outputs need Hamming distance at least $q$ between every two distinct addresses. With reliable $P$, the distance condition applies only to distinct addresses of the same parity. For sufficiency, two candidates each differing from a received word at at most $e$ unerased positions can differ at at most $2e+f$ positions overall. Conversely, for a pair at distance $d\le2e+f$, erase $\min\{f,d\}$ disagreements and split the remaining at most $2e$ disagreements into two groups of at most $e$ each. Use one candidate's bits on one group and the other's on the other group. Both candidates can produce this same received word. In the reliable case choose a same-parity pair, so the known flag agrees too. The distance condition is therefore necessary and sufficient. A decoder can enumerate all $64$ addresses and select the unique candidate satisfying the known parity and error budget.
+
+Let $r_i$ count copies of the singleton missing-set probe $M=\{i\}$. Addresses $Z=\varnothing$ and $Z=\{i\}$ differ only at these eligibility positions, and their parities differ. Addresses $Z=\{i\}$ and $Z=\{j\}$ differ only at these two types of singleton position, and have equal parity. Every probe list with ordinary parity must therefore satisfy
+
+$$
+r_i\ge a_b,\qquad r_i+r_j\ge q\quad(i\ne j).
+$$
+
+Reliable parity requires only the second inequality. Every probe with $|M|\ge2$ contributes zero distance to these witness pairs. Conversely, using only singleton probes, let $\Delta=Z\mathbin{\triangle}Z'$. Their eligibility distance is $\sum_{i\in\Delta}r_i$. If $|\Delta|$ is odd, ordinary parity adds $b$, and a single-coordinate constraint makes the total at least $q$. A nonempty even $\Delta$ contains at least two coordinates, so a pair constraint supplies the required distance. Reliable parity needs only this even case. Thus singleton probes attain all the lower bounds.
+
+To minimize the sum under the pair constraints, put $m=\min_i r_i$. If $m\le h$, the other five entries are at least $q-m$, giving
+
+$$
+\sum_i r_i\ge m+5(q-m)=5q-4m\ge6h+5o=B.
+$$
+
+If $m\ge h+1$, the sum is at least $6h+6\ge B$. The vector $r^*=(h+o,h+o,h+o,h+o,h+o,h)$ attains $B$. Adding the coordinate lower bound also forces a sum of at least $6a_b$, and $r_i=\max\{a_b,r_i^*\}$ attains $\max\{6a_b,B\}$. Indeed, integer $a_b\le h$ leaves $r^*$ unchanged, while $a_b\ge h+1$ makes all six entries equal to $a_b$. This includes the boundaries $q=1$, $b\ge q$, and zero repetitions.
+
+Now optimize over $b$. For $q=2h$, on $b\le h$ the total is $12h-5b$, and on $b\ge h$ it is $6h+b$. The unique optimum is $b=h$, with total $7h$. For $q=2h+1$, on $b\le h$ the total is $12h+6-5b$, and on $b\ge h+1$ it is $6h+5+b$. Exactly $b=h,h+1$ minimize it, both giving $7h+6$. In particular, at $q=1$ both choices $b=0,1$ require six ordinary reads.
+
+All constructions use the concrete background integers
+
+$$
+(n_1,\ldots,n_6)=(30030/p_1,\ldots,30030/p_6)
+=(15015,10010,6006,4290,2730,2310),\qquad
+E_{\{j\}}=1-u_j(s).
+$$
+
+At $q=1$ with reliable $P$, omit the prime-$13$ read at $n_6=2310$ and recover its bit from $P$ and the other five. For one flip and no erasure, $q=3$ requires $18$ scalar reads without parity, $11$ with reliable parity, or $12$ scalar reads plus one ordinary parity read. For flips alone, substituting $q=2e+1$ gives $12e+6$ without parity, $6e+5$ with reliable parity, and an optimized ordinary total of $7e+6$. For erasures alone substitute $q=f+1$, retaining both parity cases. These budgets concern eligibility bits in a fixed list with each readout position counted separately.
+
+**Risk transfer retaining only the decoded address.** Write $S$ for the sampled sign tuple. If every retained mark satisfies the stated budget, its decoded address obeys $\widehat S=S$ pointwise, independently of the phase law. Let the receiver retain $S$ as the visible record alongside a phase label with at most $L$ values, and give the encoder exactly the inputs of the corresponding pre-address or post-address experiment. The decoded full record $(\gamma,S)$ and compressed record $(\ell,S)$ then coincide with those of the exact six-sign experiment, with the same observed count and full benchmark. This pointwise identity holds even when errors are correlated across marks. The original assumptions of independent preparations, fresh randomness for the common kernel at each mark, independent retention, and an observed independent count remain in force.
+
+The [partition risk bounds](#ou-native-mixture-partition-rates) therefore apply with the bilateral, nonnegative, non-bit record and $d=6$. For fixed $0<a<1$, $0<t\le1$, and a positive Poisson rate, the pre-address Haar gap for $L\ge94572$ is $\Theta(t^2L^{-1/3})$, and the post-address gap for $L\ge2$ is $\Theta(t^2L^{-2})$. The independent Binomial or Poisson families of bounded mean retain the original lower bound's actual factor $\Pr(J=2)$. Finite height inherits the [RH, Landau and bounded-jitter conditions](#ou-native-mixture-partition-height), with error scale $t^2\rho_T^2$ and $\rho_T=C_0/\log T$. With actual two-mark mass bounded below, sufficient ranges preserving the orders are $L\le c(\log T)^6$ before the address and $L\le c\log T$ after it. At $t=0$ the hypotheses agree and every risk gap is zero.
+
+This transfer concerns the experiment retaining the decoded address. If raw corrupted strings are also delivered, the same equivalence follows under the additional assumption of a known channel depending only on the address and having the same law under both hypotheses. For several marks this assumption applies to the joint channel given all addresses. The deterministic probe budgets themselves require neither RH nor a phase law. Finite-height risk conclusions retain the original theorem's arithmetic and statistical assumptions.
