@@ -432,7 +432,7 @@ $$
 
 取 $X=j/4$，其中 $j=1,\ldots,8$。起初各点的权重均为 $1/8$，孔径为 $b=4$。在 $t=1,2,3,4$ 四档，轴向测量的成功概率为 $1/8+Y/[2(Y+t)]$，标签概率为 $1/8+Y/32+Y^2/1024$，给定 $Y$ 后各比特独立。重新分配谱权可使 $b$ 减少 $1/4837500$，同时使四项轴向均值、标签均值、第二个 Li 核均值和 $t=1$ 同组两次测量均成功的概率完全相同。四项标签与轴向测量的联合成功概率最多变化 $1/2201600000$。第三个 Li 核均值的变化大于 $6\times10^{-7}$。这项读数提供约束标签二次项所需的二阶矩。
 
-孔径和记忆份额需要的读数不同。固定 $b=4$，仍用这八个点，并把标签的二次项系数设为零。另一次重新分配谱权使两个 Li 核均值和五比特记录的 32 个概率都保持相同，而平均平方轴向记忆份额 $\mathbb E[((1-Y)/(1+Y))^2]$ 变化 $-1/1512000000$。[精确权重与计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301313722)
+孔径和记忆份额需要的读数不同。固定 $b=4$，仍用这八个点，并把标签的二次项系数设为零。另一次重新分配谱权使两个 Li 核均值和五比特记录的 32 个概率都保持相同，而平均平方轴向记忆份额 $\mathbb E[((1-Y)/(1+Y))^2]$ 变化 $-1/1512000000$。[精确权重与计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301313722) 改用实际零点目录并限制可调节点时，[三次共抽样在仅调节所列前五个零点时唯一确定孔径，而调节所列前六个零点时可同报](appendix-h-randomized-hopf-readout.md#ou-li-three-click-aperture-identification)。
 
 **整串标签未知（三个实际零点，`MODEL / ARGUED / CERT`）。** 采用上文的零点包围区间，选取纵坐标接近 $14.134725,21.022040,43.327073$ 的三枚正零点 $g_0,g_1,g_2$。固定共同标架，取窗轴 $n=(1/2,-1/2,1/\sqrt2)$，其中 $y=(4g^2-1)/(4g^2+1)$。给定高度轨迹，各时刻独立地产生成功概率为 $(n\cdot v_i)^2$ 的比特。两路初始谱权都是 $(1-s,sp,s(1-p))$。一次转动保留初始高度，两次转动也保留最低高度，但若从另两个高度之一出发，每步都在这两个高度间按 $(p,1-p)$ 独立重抽。两套规则都保持初始谱权。参见 [@thm-ou-ch03-fejer-gap]。
 
@@ -454,7 +454,7 @@ $$
 
 独立于制备，从 $L,H$ 中等概率抽取主档 $P$，另一档记为 $O$。令 $s=A^2+B^2$，按 $(4s,1-4s,2+s,3)$ 的比例抽取四条规则之一。第一条用 $PPPP$。第二条先用 $PPP$，前三个比特一致时第四次用 $O$，否则用 $P$。第三条用 $PPPO$。第四条先用 $PPO$，当前两个比特相同且第三个相反时，第四次用 $P$，否则用 $O$。
 
-记高档次数为 $h$、测量所得比特为 1 的次数为 $k$。若 $h+k$ 为奇数，或四次档位相同且四个比特也相同，则报告 1。报告 1 的概率为 $375000001/750000001+3r/585937500781250000$，其中 $r$ 是两次转弯路线的占比。$r$ 的系数就是两条纯路线的报告概率差，其倒数是按总体全变差度量的锐反演增益。只用奇偶条件时，即使用反馈选档，不同路线占比也可能产生同一报告分布。取 [两钟匹配且 $\sin J=1/10000$ 的路线](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)，选垂直于相对旋转轴的初始单位指针，将它沿两次转弯路线输运所得的方向登记为记忆线。到达指针在该线上的平均平方投影为 $1-10^{-8}(1-r)$。[输运标定、锐界证明与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329485753)
+记高档次数为 $h$、测量所得比特为 1 的次数为 $k$。若 $h+k$ 为奇数，或四次档位相同且四个比特也相同，则报告 1。报告 1 的概率为 $375000001/750000001+3r/585937500781250000$，其中 $r$ 是两次转弯路线的占比。$r$ 的系数就是两条纯路线的报告概率差，其倒数是按总体全变差度量的锐反演增益。只用奇偶条件时，即使用反馈选档，不同路线占比也可能产生同一报告分布。取 [两钟匹配且 $\sin J=1/10000$ 的路线](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)，选垂直于相对旋转轴的初始单位指针，将它沿两次转弯路线输运所得的方向登记为记忆线。到达指针在该线上的平均平方投影为 $1-10^{-8}(1-r)$。[输运标定、锐界证明与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329485753) 若四次共用一个高度，[另设一道辅助孔径也能保留路线差](appendix-h-randomized-hopf-readout.md#ou-li-four-click-auxiliary-aperture)。
 
 **用一位布局标签校准折叠计数（七个实际零点，`MODEL / ARGUED / CERT`）。** 若每串还去掉位次，令 $C(x)=\min(|x|,6-|x|)$，其中 $|x|$ 是六位串中 $1$ 的个数。取 [@thm-ou-ch03-imported-rh] 的经典 RH 为输入，以 $Y=\gamma^2+1/4$ 和 $P\{Y\}=m_\gamma/(\lambda_1Y)$ 记正纵坐标的归一化 Li 谱律，$m_\gamma$ 为重数。取上文前七个包围区间内对应的 $y_i$。置 $t=4500$、$E=\{50,200,500,1400\}$，令 $Q(y)=\prod_i(y-y_i)$、$D(y)=(y+t)\prod_{e\in E}(y+e)$、$b_i=D(y_i)/Q'(y_i)$、$L=\max_i|b_i|$。两路在子测度 $P-R_\pm$ 上共用一个高度，在质量为 $7/100$ 的子测度 $R_\pm\{y_i\}=1/100\pm b_i/(200L)$ 上，各位从归一化的 $R_\pm$ 独立重抽。两套制备的逐位边际均为 $P$，因此完整 Li 序列相同。[Li 边际的恢复](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
 
@@ -464,7 +464,7 @@ $$
 
 令 $q=(1,6,15,10)/32$，即均匀六位串的折叠分布。对每串分别将 $(-1)^{\sum_{i\in S}x_i}$ 在 $|S|=k$ 上取平均。$k=0,2,4,6$ 给出四个关于 $C(x)$ 的正交函数。若两路在两种标签和两个 $J$ 值下都同读，信号减参考使两路平均掩码律的九项非恒定混合偶阶矩消失。于是该律下 $C(Z),C(W)$ 独立，分布均为 $q$。若每位的掩码不一致概率至多为 $p$，则 $6p\ge\mathbb E|C(Z)-C(W)|=213/256$。取两个独立的 $q$ 尺寸，再取同一均匀随机排列的对应前缀为掩码，即可在 $p=71/512$ 时使每张折叠计数表都等于 $q\otimes q$。
 
-擦去 $J$ 后，同一个掩码耦合可在 $p=71/512-1/128000000$ 时使两路的信号表和参考表都等于 $q\otimes q$。把这两套制备分别接到附录 G.10 的一转与二转等时路线，是额外的仪器设定。端点参考轴配准后，闭路输运仍能辨路。[端点切向与标架输运](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) · [配平、锐阈值与误差界的推导和复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318468414)
+擦去 $J$ 后，同一个掩码耦合可在 $p=71/512-1/128000000$ 时使两路的信号表和参考表都等于 $q\otimes q$。把这两套制备分别接到附录 G.10 的一转与二转等时路线，是额外的仪器设定。端点参考轴配准后，闭路输运仍能辨路。[端点切向与标架输运](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) · [配平、锐阈值与误差界的推导和复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318468414) 若仪器标记的是共用漂移，[一位参考能否分辨这两种制备，取决于协方差上限和所选标定](appendix-h-randomized-hopf-readout.md#ou-li-reference-bit-covariance)。
 
 **固定带宽扫描的窗口质量（手工推导）。** 取 [@thm-ou-ch03-imported-rh] 的经典 RH 为输入，记 $\Gamma$ 为互异正零点纵坐标。给定正权可重新分配的概率谱 $p$ 和固定带宽 $B>0$，扫描所有中心 $C$，使用 $H_C(g)=\operatorname{sinc}^4(B(g-C)/4)+\operatorname{sinc}^4(B(g+C)/4)$，其中 $\operatorname{sinc}x=\sin(x)/x$ 在零处取一。同时可读任意预定的有限组复矩 $\sum_g p_g e^{i\omega(g-g_*)}$。令 $Q_B$ 为 $[-B/4,B/4]$ 上均匀概率密度的四重卷积。全扫描是 $2Q_B(u)\sum_gp_g\cos(gu)$ 的余弦变换，故由 $Q_B$ 的带内正性，全扫描相同恰当余弦和在 $[-B,B]$ 相同。复矩另保留各指定频率的正弦值。
 
