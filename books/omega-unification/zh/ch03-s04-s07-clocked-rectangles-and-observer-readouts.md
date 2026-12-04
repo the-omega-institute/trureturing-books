@@ -203,6 +203,8 @@ $$
 
 将首尾读数的距离减去两段相邻距离中的较大者。素数 $2$ 对应的局部凹谷使直达记录的这个差为负，两种折行记录的差为正。即使每次读数的欧氏误差达到 $g_0/(200Z)$，符号也保持。若改用满足 $X(m+s/2)=X(m-s/2)$ 的校准中心 $m\in(\log 2-1/500,\log 2)$，无噪声时任何小于 $s/2$ 的原点误差预算都可辨路。预算达到 $s/2$ 时，直达和正向折行分别取原点误差 $s/2$ 和 $-s/2$，所有滞后上的读数就相同。[割线界与有限谱复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320148533)
 
+<a id="ou-mellin-fold-independent-scale"></a> 三次相位标记的二阶乘积消去线性相位漂移。若两路独立拟合钟速，则折返点造成的最小滞后 $k_{\min}d$ 超过 $2h$ 时，误差半径 $h$ 内仍可辨路。 [三次标记能否分辨分别拟合钟速的折行？](appendix-g-two-route-arrival-and-proper-time.md#ou-mellin-fold-independent-scale)
+
 另一个实验同时读取相位均值的两个正交分量。若共同的未知滞后满足 $t=\log 2+x/16$ 且 $29/64\le x\le37/64$，三次读数采用相同的截高（含端点的 $T\ge8192$ 或完整谱 $T=\infty$）并共用保定向的仿射探测器，两个带标签的参考读数和路线读数形成的有向面积就可辨路。[同一滞后的参考读数与误差界](appendix-a-window-cutoffs-and-path-memory.md#ou-app-labelled-common-delay-area)
 
 ### 两档参考光与四个端口功率 {#ou-labelled-port-power-radius}
@@ -849,9 +851,7 @@ $$
 
 固定处于量程内部的 $g,m$，令 $x=\log m/g$。逆钟时展开为 $T_m=4Kx+2Kx^3/(3N^2)+O(N^{-4})$。增益为一时，三个适当计时的回程即可在 $\log 23$ 两侧取样，而 $\log29>\pi$，任何回程次数都达不到这个延迟。这个边界来自仪器采用的主转角读出。 [经典 RH 的冻结声明](https://github.com/the-omega-institute/trureturing/blob/8a5f3e72049ce3567c5f61062104bf531ddaeecd/D5/S3/Zeros/GRH.lean#L18)
 
-<a id="clock-ou-finite-loop-orientation-loss"></a>
-
-`MODEL / ARGUED` 净转角还能读出回路朝向造成的损失。设 $U=N\arctan(\sinh(T/(4KN)))\le\pi$，使累计角度保持在主转角量程内。在同一标架中，记第 $j$ 圈的实测转角为 $\beta_j$，前 $j$ 圈拼接后的净转角为 $\alpha_j$，取 $\alpha_0=0$。令 $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$。由三角不等式，各 $\delta_j$ 均非负，它们之和为 $\sum_j\beta_j-\alpha_N\le U-\alpha_N$。因此各圈的钟时分配和三角形形状也可占用同一份总亏量。
+<a id="clock-ou-finite-loop-orientation-loss"></a> `MODEL / ARGUED` 净转角还能读出回路朝向造成的损失。设 $U=N\arctan(\sinh(T/(4KN)))\le\pi$，使累计角度保持在主转角量程内。在同一标架中，记第 $j$ 圈的实测转角为 $\beta_j$，前 $j$ 圈拼接后的净转角为 $\alpha_j$，取 $\alpha_0=0$。令 $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$。由三角不等式，各 $\delta_j$ 均非负，它们之和为 $\sum_j\beta_j-\alpha_N\le U-\alpha_N$。因此各圈的钟时分配和三角形形状也可占用同一份总亏量。
 
 若 $\alpha_{j-1}>0$，记此前各圈之积的有向转轴为 $u$，下一圈的有向转轴为 $v$。在同一标架中，它们的加权偏离由三个转角精确给出，
 $$

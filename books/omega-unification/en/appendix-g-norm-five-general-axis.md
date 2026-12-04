@@ -382,6 +382,175 @@ The odd relative length is why a depth cap first changes the spacing at $N=2$.
 
 `CERT` Direct integer controls compared all $21$, $666$, $17\,391$, and $438\,516$ unordered pairs for caps $N=1,2,3,4$, respectively, obtaining squared minima $64/25,16/125,16/125,4016/78125$. They also checked the native $i,j$ common denominator on all $117\,187$ reduced words through depth seven, including the identity. To reproduce, enumerate the six letters excluding adjacent conjugates and compute each product $A$ by integer quaternion multiplication. At depth $n$, compute the six coordinates of $(Ai\bar A,Aj\bar A)$ and check that their joint gcd with $5^n$ is one. For cap $N$, multiply those six integers by $5^{N-n}$, subtract each unordered pair, and sum the six squared differences; divide by $5^{2N}$ and reduce the fraction. This validates the finite values independently of the two-length reduction; the arguments above prove the all-cap statements.
 
+### Sign, label, and in-plane calibration loss {#ou-general-axis-plane-calibration}
+
+`MODEL` Keep the native input axes and registered output frame of the [bounded-depth model](#ou-general-axis-bounded-depth-spacing), with $F(A)=[R_Ai,R_Aj]\in\mathbb R^{3\times2}$. A permitted calibration group $G\le O(2)$ acts by right multiplication on every real report matrix, including reports whose columns are not orthonormal. Write $[X]_G$ for its orbit and use one joint closed noise bound
+
+$$
+d_G([X]_G,[Y]_G)=\min_{U\in G}\|X-YU\|_F,
+\qquad d_G([Z]_G,[F(A)]_G)\le\epsilon.
+$$
+
+The five choices are $\{I\}$ (directed labeled columns), diagonal signs (labeled lines), signed permutation matrices (unordered lines), $SO(2)$ (oriented plane), and $O(2)$ (unoriented plane). Words have reduced depths $0\le n\le N$; exact identifiability below also applies without a cap.
+
+`ARGUED` **What remains identifiable.** Either finite sign or permutation group still determines the entire reduced word. If $F(A)=F(B)U$, completing both frames by their cross products gives $R_B^{-1}R_A=\operatorname{diag}(U,\det U)$. These lifts form a finite rotation group, whereas the [free norm-five group](#ou-general-axis-six-kernels) is torsion-free. The relative rotation is therefore identity. For any fixed rotated orthonormal input frame, the lifts are conjugated by that frame, so the same argument applies. In the native frame, signs and permutations also preserve the common denominator $5^n$ of the two columns and hence their exact depth.
+
+The $SO(2)$ orbit determines the directed normal $R_Ak$; the $O(2)$ orbit determines its line. A rotation taking $k$ to $-k$ is a half-turn: its axis is perpendicular to $k$, as follows from the axial component and Rodrigues' formula. Such a rotation has order two and cannot lie in $\Gamma$. Consequently both plane groups have exactly the fibers of the directed normal, even though their noisy metrics differ.
+
+Native exact data also give a direct decoder. The odd scalar and even vector of a primitive spinor give diagonal rotation numerators congruent to $1$ modulo four and off-diagonal numerators congruent to $0$. As $5^n\equiv1\pmod4$, one has $R_A\equiv I_3\pmod4$ in the rationals with odd denominator. The top two rows of a signed-permuted representative $F(A)U$ therefore recover $U$ modulo four. In an exact plane frame $F(A)U$ with $U\in O(2)$, the cross product is $\det(U)R_Ak$. Its third coordinate is congruent to $\det(U)$ modulo four and selects the directed normal.
+
+**Distances and sharp noise radii.** Set $R=R_A^{-1}R_B=R_q$, $q=(s,x,y,z)$, and $D=N(q)$. Denote the five squared costs by $c_{\rm dir},c_{\rm lab},c_{\rm unord},c_{SO},c_O$. Direct trace maximization gives
+
+$$
+\begin{aligned}
+c_{\rm dir}&=4-2(R_{11}+R_{22}),\\
+c_{\rm lab}&=4-2(|R_{11}|+|R_{22}|),\\
+c_{\rm unord}&=4-2\max\{|R_{11}|+|R_{22}|,|R_{12}|+|R_{21}|\}.
+\end{aligned}
+$$
+
+Indeed $\|F(A)-F(B)U\|_F^2=4-2\operatorname{tr}(F(A)^{\mathsf T}F(B)U)$; independent signs maximize the diagonal sum, and exchanging labels supplies the off-diagonal sum. In quaternion coordinates these last two costs are
+
+$$
+\begin{aligned}
+c_{\rm lab}&=4\left(1-\frac{\max\{|s^2-z^2|,|x^2-y^2|\}}D\right),\\
+c_{\rm unord}&=4\left(1-\frac{\max\{|s^2-z^2|,|x^2-y^2|,2|xy|,2|sz|\}}D\right).
+\end{aligned}
+$$
+
+For $SO(2)$ the maximum trace is
+$\sqrt{(R_{11}+R_{22})^2+(R_{12}-R_{21})^2}=2(s^2+z^2)/D=1+R_{33}$.
+The determinant-minus-one family gives
+$\sqrt{(R_{11}-R_{22})^2+(R_{12}+R_{21})^2}=2(x^2+y^2)/D=1-R_{33}$.
+Thus
+
+$$
+c_{SO}=2(1-R_{33})=\frac{4(x^2+y^2)}D,
+\qquad c_O=2(1-|R_{33}|)
+=\frac{4\min\{x^2+y^2,s^2+z^2\}}D.
+$$
+
+These are respectively the squared chord distances of directed normals and normal lines; the latter uses the absolute inner product.
+
+For each group and $N\ge1$, let $\delta_{G,N}^2$ be the minimum of its displayed cost on the [last two parity shells](#ou-general-axis-bounded-depth-spacing):
+
+$$
+L\in\{2N-1,2N\},\quad s>0\text{ odd},\quad x,y,z\text{ even},
+\quad s^2+x^2+y^2+z^2=5^L,\quad x^2+y^2+z^2>0.
+$$
+
+For either plane group, additionally require $x^2+y^2>0$. This excludes exactly the zero-distance comparisons: $R_{33}=1$ means an axial spinor, while $R_{33}=-1$ would require $s=z=0$, impossible here. No primitivity restriction is needed. Scalar padding by $5^r$ and removal of the full common content preserve all five costs and the exclusion; the predecessor's two-shell proof therefore gives the exact minimum over distinct admitted outputs. The finite groups recover words, and the plane groups recover their fibers, precisely when $\epsilon<\delta_{G,N}/2$.
+
+To justify this threshold for orbit-valued reports, all five groups are compact and act isometrically. Minima are attained, zero distance means equal orbits, and composing minimizing alignments gives the triangle inequality: $\|X-ZVU\|_F\le\|X-YU\|_F+\|(Y-ZV)U\|_F$. Hence disjoint closed noise balls are guaranteed below half the minimum. For a minimizing pair of representatives $X,YU$, the orbit of $(X+YU)/2$ lies in both balls at equality and at every larger radius. At cap zero there is a single output and recovery succeeds for every radius.
+
+**Cap one by exhaustive parity spinors.** Up to total sign, shell five has $s=1$ and exactly one vector component $\pm2$. In shell twenty-five, nonzero vector part forces either $s=3$ and one component $\pm4$, or $s=1$ and vector magnitudes $4,2,2$ in any order. This exhausts the possibilities by subtracting the odd scalar square and writing the remainder as three even squares. Substitution gives the following shell minima; plane columns omit coincident outputs.
+
+| $D$ | $c_{\rm dir}$ | $c_{\rm lab}$ | $c_{\rm unord}$ | $c_{SO}$ | $c_O$ |
+| --- | --- | --- | --- | --- | --- |
+| $5$ | $16/5$ | $4/5$ | $4/5$ | $16/5$ | $4/5$ |
+| $25$ | $64/25$ | $36/25$ | $4/25$ | $32/25$ | $4/5$ |
+
+Thus the five cap-one squared distances are $64/25,4/5,4/25,32/25,4/5$. The unordered minimum has relative witness $q=\pm(1+2k)^2$ or its conjugate, with $|s|=3,|z|=4$. For $SO(2)$ the least positive $x^2+y^2$ is eight in shell twenty-five. For $O(2)$, $1+2i$ attains $4/5$ in shell five; shell twenty-five ties it with $s=1,|z|=2$ and the other magnitudes $4,2$.
+
+**Exact capped plane fibers.** Put $B=R_{1+2k}$. The [native-axis diagnostic](#ou-general-axis-examples), with coordinates permuted, has $h=0,m=1$ and stabilizer $\langle B\rangle$: $1+2k$ already has the shortest positive length one. Equivalently, a stabilizing primitive spinor commutes with $k$, has only an axial vector part, and the six-kernel factorization gives these powers. Remove the maximal trailing block of $B^{\pm1}$ from a reduced word. Its unique core $W$ is empty or ends in one of the other four letters. If $d=|W|$, its entire capped fiber is
+
+$$
+\{WB^t:|t|\le N-d\},\qquad
+c_0=1,\quad c_d=4\cdot5^{d-1}\ (d\ge1).
+$$
+
+There is no cancellation at that last junction, so the fiber size is $2(N-d)+1$. The $c_d$ count cores by choosing their last letter and the preceding reduced letters. Consequently there are $\sum_{d=0}^Nc_d=5^N$ plane outputs and $\sum_{d=0}^Nc_d[2(N-d)+1]=(3\cdot5^N-1)/2$ capped words. The number of coincident unordered word pairs is
+
+$$
+P_N=\sum_{d=0}^Nc_d\binom{2(N-d)+1}{2}=5^N-N-1.
+$$
+
+For a quick check of the sum, $P_0=0$ and extending each old fiber by two gives
+$P_N-P_{N-1}=\sum_{d=0}^{N-1}c_d[4(N-d)-1]
+=4\sum_{t=0}^{N-1}5^t-5^{N-1}=4\cdot5^{N-1}-1$.
+This proves the count for every cap.
+
+`CERT` Exact integer pair enumeration for caps one through four gave the following squared minima and coincident-plane counts.
+
+| $N$ | Word pairs | Directed | Labeled lines | Unordered lines | $SO(2)$ | $O(2)$ | Coincident planes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $1$ | $21$ | $64/25$ | $4/5$ | $4/25$ | $32/25$ | $4/5$ | $3$ |
+| $2$ | $666$ | $16/125$ | $16/125$ | $68/625$ | $32/625$ | $32/625$ | $22$ |
+| $3$ | $17\,391$ | $16/125$ | $1012/15625$ | $4/625$ | $16/3125$ | $36/15625$ | $121$ |
+| $4$ | $438\,516$ | $4016/78125$ | $4996/390625$ | $4/625$ | $16/78125$ | $68/390625$ | $620$ |
+
+To reproduce, enumerate reduced words through $N$ by integer quaternion multiplication, scale both column numerators to denominator $5^N$, and compute all four column dot products for each unordered word pair. Maximize the signed diagonal and exchanged sums for the two finite quotients. Cross products supply normal numerators at denominator $5^{2N}$. Their signed and absolute dot products give the $SO(2)$ and $O(2)$ costs. Count zero plane costs separately and minimize only positive costs, reducing fractions exactly.
+
+### Arithmetical recognition of native planes and optimal capped tags {#ou-general-axis-plane-core}
+
+`MODEL` Keep the native input plane, registered output frame, and $SO(2)$ or $O(2)$ plane observation of the [preceding section](#ou-general-axis-plane-calibration). There are two questions: recognize whether an exact plane comes from this model and recover its reduced core; then, with known depth cap $N\ge0$, select the complete reduced word using a finite tag. The arithmetic criterion concerns a unit normal; an arbitrary plane with a rational equation need not be an attainable output.
+
+`ARGUED` **Exact recognition with a fixed starting axis.** For a directed unit normal $v$,
+
+$$
+v\in\Gamma k
+\quad\Longleftrightarrow\quad
+v\in\mathbb Z[1/5]^3,\qquad
+v\cdot v=1,\qquad v\equiv k\pmod4.
+$$
+
+Reduction modulo four takes place in the rationals with odd denominator, by inverting that denominator modulo four. Necessity follows from the power-of-five rotation denominators and the preceding section's $R_A\equiv I_3\pmod4$. For sufficiency, use this edition's [unique denominator descent](appendix-g-finite-clock-calibration.md#mirror-arc-prime-gate-exact-denominator-depth), which takes every rational unit vector with power-of-five denominator to a signed integral coordinate axis. Each inverse rotation is still $I_3$ modulo four, so the terminal axis is congruent to $k$. Among the six integral unit axes, only $k$ has that residue; reversing the descent gives the required word. For an unoriented plane, the criterion is that one of its two unit normals satisfies these conditions; that sign, when it exists, is unique. The cross product of an exact plane frame selects it by the preceding section's modulo-four rule. A plane whose unit normals are irrational, or fail the criterion, lies outside this model.
+
+**A finite-field form of descent.** To implement the construction directly, write $v=a/5^d$, where $d>0$ is the least denominator exponent, $a=(x,y,z)\in\mathbb Z^3$ has at least one coordinate prime to five, and $a\cdot a=5^{2d}$. Regard $a$ as a pure quaternion and use the [six-kernel split matrices](#ou-general-axis-six-kernels). Its matrix modulo five is nonzero with trace and determinant zero, hence rank one and nilpotent; its image is one of the six projective lines. The six letters also have distinct images exhausting these lines, since $\operatorname{im}(b)=\ker(\bar b)$. Selecting the unique letter $b$ with
+
+$$
+\operatorname{im}(b)=\operatorname{im}(a),\qquad
+R_b^{-1}v=\frac{a'}{5^{d-1}},\qquad
+ a'=\frac{\bar b a b}{25}\in\mathbb Z^3
+$$
+
+is the finite-field selector for the existing unique descent. To check divisibility, signed cyclic coordinate changes preserving quaternion multiplication reduce to $b=1+2i$. Then $\operatorname{im}(b)=\operatorname{span}(e_2)$ gives $x=0$ and $y+2z=0\pmod5$, with $z$ a unit modulo five. Since $25\mid x^2+y^2+z^2$, we have $(y+7z)(y-7z)\equiv0\pmod{25}$; the second factor is nonzero modulo five, so $y\equiv-7z\pmod{25}$. Consequently
+
+$$
+\bar b a b=(5x,-3y+4z,-4y-3z)\equiv(0,0,0)\pmod{25}.
+$$
+
+The new denominator exponent is at most $d-1$; the inverse step raises it by at most one, so it is exactly $d-1$. This includes the last step $d=1$, while at $d=0$ the modulo-four condition directly identifies the endpoint $k$.
+
+Each step peels the leftmost product factor. Recording them until reaching $k$ recovers the core $W$ of length exactly $d$. Uniqueness and shortest length of this core are the existing [Hopf word-fiber and shortest-core result](appendix-g-finite-clock-calibration.md#ou-norm-five-hopf-word-fibers), with starting axis $i$ cyclically changed to $k$; the preceding section already identifies the same core and fibers for planes. Reverse the recovered product factors for chronological execution. Given a chosen word and a separately supplied seed satisfying the admissibility conditions of the [fixed six-rule bilateral program](#ou-norm-five-fixed-bilateral), that construction encodes a valid exact execution. The plane and core identify a fiber of reduced words; they do not determine an arbitrary unreduced transcript, seed, or original encoded input.
+
+**The exact cost of a finite tag.** Fix cap $N$ and put $B=R_{1+2k}$. The exact plane supplies $W$ and $d$, and the complete reduced words are precisely the preceding section's
+
+$$
+WB^t,\qquad t\in[-(N-d),N-d]\cap\mathbb Z,\qquad
+L_d=2(N-d)+1.
+$$
+
+Thus exactly $L_d$ distinct tags are necessary and sufficient for exact recovery within this fiber. The smallest fixed alphabet shared across all fibers has size $2N+1$, requiring exactly $\lceil\log_2(2N+1)\rceil$ bits in a fixed-length binary tag. Necessity follows by the pigeonhole principle on the largest fiber, whose core is empty. For sufficiency, use $t\bmod m$: residues are distinct on any consecutive integer interval of length at most $m$, so $t$ is reconstructed uniquely. Taking $m=2N+1$ gives uniform exact recovery. If the exact total depth $n$ is known instead, then $|t|=n-d$ leaves just the tail sign, with $t=0$ when $n=d$; this is the single-bit conclusion already established in the cited Hopf word-fiber result.
+
+`MODEL / ARGUED` Now give all reduced words of depth at most $N$ equal probability, and observe the exact plane together with one of at most $m\ge1$ tags. Reuse the preceding section's core counts and total word count
+
+$$
+c_0=1,\qquad c_d=4\cdot5^{d-1}\ (d\ge1),\qquad
+W_N=\frac{3\cdot5^N-1}{2}.
+$$
+
+Over arbitrary encoders and decoders, the optimal success probability is
+
+$$
+\mathcal S_{N,m}
+=\frac{\displaystyle\sum_{d=0}^N c_d\min\{m,2(N-d)+1\}}{W_N}.
+$$
+
+Count within each fiber. In a fiber of size $L$, each deterministic tag lets the decoder select at most one correct candidate, giving at most $\min(m,L)$ successes. Randomization cannot improve this bound: if candidate $t$ produces tag $\ell$ with probability $p(\ell\mid t)$, the fiber's optimal success contribution before division by $W_N$ is $\sum_\ell\max_t p(\ell\mid t)\le m$, and is also at most $\sum_{\ell,t}p(\ell\mid t)=L$. Any randomized decoding is a convex combination of deterministic choices. Conversely, the deterministic tag $t\bmod m$ has exactly $\min(m,L)$ nonempty classes; choosing one candidate per class attains the bound. Summing over cores proves the formula. Since $\sum_{d=0}^s c_d=5^s$, for example, when $N\ge1$,
+
+$$
+\mathcal S_{N,1}=\frac{2\cdot5^N}{3\cdot5^N-1},\qquad
+\mathcal S_{N,2}=\frac{12\cdot5^{N-1}}{3\cdot5^N-1},\qquad
+\mathcal S_{N,m}=1\quad(m\ge2N+1).
+$$
+
+With two tags, each fiber with $d<N$ contributes two successful candidates and each singleton fiber with $d=N$ contributes one. Thus the unnormalized success count is $2\sum_{d=0}^{N-1}c_d+c_N=2\cdot5^{N-1}+4\cdot5^{N-1}=6\cdot5^{N-1}$; dividing by $W_N=(3\cdot5^N-1)/2$ gives the numerator $12\cdot5^{N-1}$ above. In particular, $N=1$ gives $(2+4)/7=6/7$, and $N=2$ gives $(2+8+20)/37=30/37$.
+
+At $N=0$, every $m\ge1$ succeeds. When a plane measurement satisfies the preceding section's sharp half-spacing condition, first decode its exact fiber and then apply these additional-information statements; modulo-four recognition acts on the decoded exact data.
+
+`CERT` An independent Rust integer control covered all $117\,187$ reduced words at depths zero through seven, checking denominator exponent, core, left peeling, axial-tail cancellation, and exact replay. A separate exhaustive enumeration of all primitive congruence sphere shells at depths zero through five reconstructed $[1,4,20,100,500,2500]$ normals, totaling $3125$. To reproduce, recursively enumerate six-letter products excluding adjacent conjugates, compute $Ak\bar A$, cancel its common powers of five, descend using the image-line selector above, and multiply the recovered factors to check the numerator. Independently enumerate $x^2+y^2+z^2=5^{2d}$ with $(x,y,z)\equiv(0,0,1)\pmod4$ and at least one coordinate prime to five, taking only $k$ at $d=0$; check division by $25$, exact depth decrease, and the replay identity at every step. These are finite controls; the preceding arguments and cited descent and fiber results establish the all-parameter statements.
+
 ## Why stabilization forces even valuation and splitting {#ou-general-axis-necessity}
 
 `ARGUED` Fixing the directed axis is equivalent to $qv=vq$. The cross-product term in quaternion multiplication makes the vector part of $q$ parallel to $v$, so the primitive spinor of a nonidentity stabilizing word has the form $q=s+tv$. Bezout's identity for the coprime coordinates of $v$ gives $t\in\mathbb Z$. At least one coordinate is odd, so $t$ is even and $s$ is odd. The case $t=0$ gives only the identity rotation. If $5\mid t$, the norm being divisible by five forces $5\mid s$, contradicting primitivity modulo five. Thus $5\nmid t$.
