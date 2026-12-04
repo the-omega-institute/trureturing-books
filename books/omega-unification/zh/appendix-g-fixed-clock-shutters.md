@@ -80,6 +80,45 @@ $$
 
 在等号处取 $w_{11}=1/2+r(D_0)$、$w_7=1/2$，两钟恰好打平。更大的误差半径允许 $7$ 反超 $11$。若两个高度还可各偏离真值 $0.005$，则共同间距落在 $[D_0-0.01,D_0+0.01]$。在这个区间内，$11$ 保持等曝光首位，$7$ 仍是最强的竞争者，且 $S_7/S_{11}$ 严格递减。锐半径因此为 $r(D_0-0.01)\approx0.030763532$。取 $a=\gamma_1+0.005$、$b=\gamma_2-0.005$，再让 $11$ 取这一间距的端点权重、$7$ 保持等曝光，两钟恰好打平。这里限制的是曝光比例和高度的误差，射线标定中的加权欧氏半径则约束原始强度误差。[等曝光的间距证书](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389119850) · [权重阈值与覆盖全区间的 32 个 Arb 区间](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7389433954)
 
+<a id="ou-two-height-exposure-weight-arb"></a>
+
+**两个曝光权重半径的区间复算。** 以下用 python-flint 的 192 位 Arb 球区间计算前两个正纵标。32 个闭区间覆盖允许的高度差。在每个区间上比较六只钟的强度，并检查 $S_7/S_{11}$ 的导数分子为负。末两行分别给出实测高度差及允许的左端点处的半径。
+
+```python
+from flint import acb, arb, ctx
+
+ctx.prec = 192
+primes = (2, 3, 5, 7, 11, 13)
+first, second = acb.zeta_zeros(1, 2)
+gap = second.imag - first.imag
+frequency = {p: 2 * arb(p).log() for p in primes}
+
+
+def strength(p, d):
+    return (frequency[p] * d).sin() ** 2
+
+
+def slope(p, d):
+    return frequency[p] * (2 * frequency[p] * d).sin()
+
+
+def radius(d):
+    return (1 - strength(7, d) / strength(11, d)).sqrt() / 2
+
+
+for index in range(32):
+    center = gap + arb(2 * index + 1 - 32) / 3200
+    cell = center + arb(0, arb(1) / 3200)
+    assert strength(11, cell) > strength(7, cell)
+    assert all(strength(7, cell) > strength(p, cell)
+               for p in primes if p not in (7, 11))
+    numerator = slope(7, cell) * strength(11, cell) - strength(7, cell) * slope(11, cell)
+    assert numerator < 0
+
+for d in (gap, gap - arb(1) / 100):
+    print(radius(d).str(27))
+```
+
 <a id="ou-two-height-exposure-allocation"></a>
 
 **高度误差较大时，怎样在读数前分配曝光？** `MODEL / ARGUED` 现在 $|a-\gamma_1|,|b-\gamma_2|\le1/5$，六只钟仍共用这一对实际高度。读高度前选定配额 $\lambda_p\ge0$、$\sum_p\lambda_p=1$，每只钟内两高度等曝光。比较同一安装下的两根指定指针，保留素数、高度、组与射线标签，对强度差先平方再按曝光求和。各钟方位独立时，每只钟的最坏方位可同时实现。对各钟方位取最小后，归一化均方读数差为 $u^2s^2/4+v^2F$，其中
