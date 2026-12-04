@@ -298,6 +298,30 @@ $$
 
 
 
+<a id="ou-three-phase-positive-bandwidth"></a>
+
+**整段滞后上三相位读数的正权带宽。** `ARGUED` 沿用同一 $\operatorname{sinc}^4$ 窗，令 $u=1/256$、$H(\gamma)=3u\operatorname{sinc}^4(u\gamma)$。经典 RH 给出临界线上的带符号零点纵标，以解析重数计数并以 $Z=\sum_\gamma H(\gamma)$ 归一为概率律 $\mu$。令 $M=\mathbb E_\mu\gamma^2$。带宽 $B$ 的制备 $\nu$ 可重新分配概率，只用 $|\gamma|\le B$ 且 $H(\gamma)>0$ 的实际共轭零点对，同一对内正负平分，并精确保留二阶矩 $M$。三个相位 $e^{ijt\gamma}$（$j=-1,0,1$）共用一次纵标抽样。整段 $h\le t\le2h$ 共用一套权重，误差取最小 Gram 特征值相对于全谱值的最大相对偏差。[三相位 Gram 读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+令 $D_\nu(t)=\mathbb E_\nu(1-\cos(t\gamma))^2$。二阶矩界保证至少半数质量在固定高度以内，且正高度支撑离零有间隙。因此奇特征值 $2\mathbb E_\nu\sin^2(t\gamma)$ 在整段上有正的 $h^2$ 阶下界。偶块的行列式为 $2\operatorname{Var}_\nu(\cos(t\gamma))$，大特征值为 $3+O(h^2)$，故小特征值为 $2D_\nu(t)/3+O(h^4)$。全谱的 $\sin^4(u\gamma)$ 加权计数到高度 $Y$ 为 $3Y\log Y/(8\pi)+O(Y)$，由零点计数和频率 $2u,4u$ 的陆道界得出。分部求和并用 $\int_0^\infty(1-\cos x)^2/x^4\,dx=\pi/6$，得全谱最小特征值渐近于 $Kt^3\log(1/t)$，其中 $K=1/(8u^3Z)$。相对误差有界的制备也由偶块小特征值控制。[冻结的陆道包络](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope)
+
+置 $x=t/h$。绝对纵标的缩放高度为 $y=h|\gamma|$ 时，它对 $D_\nu(xh)/x^3$ 的贡献相对于首点的比例为
+
+$$
+q_y(x)=\frac1{x^3}\left(\frac{\sin(xy/2)}{\sin(y/2)}\right)^4 .
+$$
+
+在 $1<x\le2$、$0<y<\pi$ 时，$q_y(x)$ 随 $y$ 下降，因为 $z\cot z$ 在 $(0,\pi)$ 递减。故正权混合的归一化曲线逐点不低于带边曲线。若 $hB\to b\in(0,2\arccos(2^{-1/4})]$，则 $q_b$ 的最小值为 $1$，记峰值为 $r_b$，由 $x=\min(2,2z_0/b)$ 取到，其中 $4z_0\cot z_0=3$、$0<z_0<\pi/2$。首点和峰值迫使极限最大相对误差至少为 $(r_b-1)/(r_b+1)$。
+
+三对实际零点可达到这个极限。取两对固定纵标，平方分别小于和大于 $M$，再取一对靠近带边的 $g_h$，使 $hg_h\to b$。上述加权计数保证每个固定相对宽度的带边区间最终都有窗权为正的纵标。给近带边对分配总质量
+
+$$
+p_h=\frac{3Kh^3\log(1/h)}{(1+r_b)(1-\cos(hg_h))^2}.
+$$
+
+它对二阶矩只贡献 $O(h\log(1/h))$。由总质量和二阶矩的两个线性方程确定固定两对的质量，充分小的 $h$ 下两者均为正。固定两对在 $D_\nu$ 中只贡献 $O(h^4)$，所得特征值之比一致趋于 $2q_b(x)/(1+r_b)$。
+
+带边曲线的峰值随 $b$ 严格下降，较大的带宽也保留较小带宽的所有可行权重。用门槛两侧的固定缩放带宽夹逼，得到整段相对误差至多 $20\%$ 时，最小带宽渐近于 $2\arccos((3/4)^{1/4})/h\approx0.7494688654/h$。此处峰值在 $x=2$，带边曲线从 $1$ 增至 $3/2$。当 $hB\to1$ 时，若仅验两端，最优误差趋于约 $8.52\%$。整段最优值约为 $10.21\%$，峰值在 $t/h\approx1.68946$（`NUM`）。在这个带宽，仅验两端可以满足 $9\%$，整段无法达到这一精度。这些阈值描述 $h\downarrow0$ 的极限，固定 $h$ 时的误差取决于有限谱及其权重。[正权下界、三对零点构造及门槛数值界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294155176)
+
 返回[截断谱的实验](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)。
 
 <a id="grouped-prime-power-tail-proof"></a>
