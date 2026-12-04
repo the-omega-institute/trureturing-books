@@ -937,3 +937,4 @@ $$
 - [M.3 Mangoldt 临界差额与特征窗口](ch34-s28-s03-s03-mangoldt-and-characters.md)
 - [M.4 晚期窗口质量、簇值与谱误差](ch34-s28-s03-s04-late-window-clusters.md)
 - [M.5 Nyman 投影配平与有理证书](appendix-m-nyman-gram-certificates.md)
+- [截断显式公式的核：窄核的最优常数与宽核的 $N\log N$ 阶](appendix-m-explicit-truncation-kernels.md)

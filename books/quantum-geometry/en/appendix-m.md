@@ -938,3 +938,4 @@ The remaining window and spectral-perturbation proofs are organized by their ari
 - [M.3 Critical Mangoldt gaps and character windows](ch34-s28-s03-s03-mangoldt-and-characters.md)
 - [M.4 Late-window mass, cluster values, and spectral errors](ch34-s28-s03-s04-late-window-clusters.md)
 - [M.5 Nyman projection balancing and rational certificates](appendix-m-nyman-gram-certificates.md)
+- [Kernels for the truncated explicit formula: optimal constants for narrow kernels and order $N\log N$ for wide kernels](appendix-m-explicit-truncation-kernels.md)
