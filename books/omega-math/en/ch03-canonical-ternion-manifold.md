@@ -425,6 +425,108 @@ For the upper bound, discard the nonpositive term $-e_kd_k$ in the defect identi
 
 For any sequence $(z_j)$ on $S^1$ and each fixed $k$, substituting $\rho=\bar z_jz_\ell$ shows that $1-F_k(\bar z_jz_\ell)\to0$ exactly when $|z_j-z_\ell|\to0$ as $j,\ell\to\infty$. Thus the reading-Cauchy and chord-Cauchy conditions agree. This comparison grants neither positive semidefiniteness of Gram matrices of every finite size nor completeness of the rational unit circle: a chord-Cauchy sequence of rational unit points can still approach an irrational unit point.
 
+**A three-point Gram obstruction on a small Cayley arc.**
+
+**Paper argument (ARGUMENT; not Lean verified).** The preceding sharp chord bound controls separation. The local calculation below follows the [three-chord paper argument](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7401623726). For the original $k=2$ reading, three distinct points on a sufficiently short arc already give a negative Gram determinant. Work in the declared real-circle extension, with
+
+$$
+\begin{aligned}
+q(t)&=\frac{1+it}{1-it},\\
+f_2(x)&=\frac{11+10x-x^2}{20},\\
+K(t,s)&=f_2\!\left(\operatorname{Re}(\overline{q(t)}q(s))\right).
+\end{aligned}
+$$
+
+Here $t,s$ are real. An irrational ordinate is not being identified with a Gaussian rational, and the argument does not add a native carrier.
+
+First, every one- or two-point Gram matrix is positive semidefinite. Its diagonal is $1$, and for $-1\le x\le1$,
+
+$$
+\begin{aligned}
+f_2(x)&=\frac{(1+x)(11-x)}{20}\ge0,\\
+1-f_2(x)&=\frac{(1-x)(9-x)}{20}\ge0.
+\end{aligned}
+$$
+
+Thus each off-diagonal entry lies in $[0,1]$, and the two-point determinant is nonnegative.
+
+Now take three unit-circle points $z_0,z_1,z_2$, and let $K_{ij}=f_2(\operatorname{Re}(\overline{z_i}z_j))$. Write
+
+$$
+\begin{aligned}
+d&=|z_0-z_1|^2,\qquad &S&=d+e+f,\\
+e&=|z_0-z_2|^2,\qquad &U&=de+df+ef,\\
+f&=|z_1-z_2|^2,\qquad &T&=def.
+\end{aligned}
+$$
+
+Their ordinary dot-product Gram matrix has rank at most two. Substituting its entries $1-d/2$, $1-e/2$, $1-f/2$ into its zero determinant gives
+
+$$
+S^2-4U+T=0.
+$$
+
+The comparison entry at squared chord $d$ is $1-d/5-d^2/80$. Expand the comparison determinant as $1+2abc-a^2-b^2-c^2$, where $a=K_{01}$, $b=K_{02}$ and $c=K_{12}$. Before imposing the circle relation, the exact polynomial identity is
+
+$$
+\begin{aligned}
+256000\det K
+={}&T(36S^2+704S-1536-5T)\\
+&-(S^2-4U+T)\bigl(40(S+16)^2-4T\bigr).
+\end{aligned}
+$$
+
+Consequently, on the circle,
+
+$$
+\det K=\frac{T}{256000}\bigl(36S^2+704S-1536-5T\bigr).
+$$
+
+This is an identity, not an inference from sampled triples.
+
+The polynomial $36S^2+704S-1536$ increases for $S\ge0$. Hence $S\le32/25$ gives
+
+$$
+36S^2+704S-1536-5T\le-\frac{359936}{625}<0.
+$$
+
+Distinct points have $d,e,f>0$, so $T>0$ and the Gram determinant is strictly negative. This is a local condition, not a claim that every triple on the whole circle has negative determinant.
+
+An explicit Cayley interval ensuring this condition is $|t_i|\le1/5$. The exact chord formula gives
+
+$$
+|q(t_i)-q(t_j)|^2
+=\frac{4(t_i-t_j)^2}{(1+t_i^2)(1+t_j^2)}
+\le4(t_i-t_j)^2.
+$$
+
+Order the parameters as $u\le v\le w$. Then
+
+$$
+\begin{aligned}
+\sum_{i<j}(t_i-t_j)^2
+&=(v-u)^2+(w-v)^2+(w-u)^2\\
+&\le2(w-u)^2\le\frac8{25}.
+\end{aligned}
+$$
+
+Therefore $S\le32/25$. Every three distinct parameters in this closed interval give a negative determinant. A concrete real weight vector is $(ac-b,ab-c,1-a^2)$: its quadratic form equals $(1-a^2)\det K<0$. These weights need not be rational.
+
+For the zero application, assume RH separately and supply distinct positive ordinates $\gamma_j\ge5/2$ of actual nontrivial zeros. Then $\rho_j=1/2+i\gamma_j$ and
+
+$$
+\begin{aligned}
+\frac{\rho_j-1}{\rho_j}&=q\!\left(\frac1{2\gamma_j}\right),\\
+0<\frac1{2\gamma_j}&\le\frac15.
+\end{aligned}
+$$
+
+The [RH-to-line lemma](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZetaCore/Statement.lean#L146) supplies the stated real part under that input; the [existing Cayley identity](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Analytic/LiCausalTrichotomy.lean#L393) supplies the relative-point formula. Distinct heights, rather than repeated multiplicity labels, are required. Any catalogue containing such a triple therefore has least Gram-failure arity three. On the same actual nodes, continuity of the quadratic form gives rational-weight approximations retaining strict negativity; the nodes and matrix entries need not be rational.
+
+The existing [large-height zero-window theorem](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroInfinitude/WindowZero.lean#L557) supplies constants $R>0,T_0$ and an actual zero ordinate within $R$ of every $T\ge T_0$. For $H=5/2$, choose $B=\max(T_0,H+R+1)$ and centers $B+j(2R+1)$ for $j=0,1,2,\ldots$. Their disjoint windows supply arbitrarily many distinct ordinates above $H$; no numerical first-zero claim is needed. This supply does not require RH; RH is used above to put the selected zeros on the line. The determinant conclusion remains a paper argument.
+
+The general $2k$-point Lagrange-interpolation witness belongs to the [original construction](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370494500). The local three-point criterion above uses the displayed determinant identity. It concerns the original reading, without entrywise squaring, and supplies no physical identification.
+
 The film below walks through the chapter from the dimension lock to the real-shadow boundary.
 
 ::: {.film src="four-integers-one-turn"}
