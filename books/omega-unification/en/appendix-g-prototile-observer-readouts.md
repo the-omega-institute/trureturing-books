@@ -257,6 +257,20 @@ For three ternary frames, fix the frame allocation and signed mask direction of 
 
 Retain all eight oriented sign octants and represent $H$ by the permutation $P$. It gives one four-cycle on each side of $x=0$. With real signs $s_i=\pm1$, prepare $\rho_{ij}=s_i s_j/8$. For dephasing strength $0\le\eta\le1$, dephasing in this basis gives $\rho_\eta=(1-\eta)\rho+\eta I/8$. Every sign choice has the same [linear entropy](#mirror-arc-qomega-arc-purity-clock), $1-\operatorname{Tr}\rho_\eta^2=(7/8)\eta(2-\eta)$. Feed the two arms equally and in phase, then recombine. The plus-port probability is $(1+C)/2$, with $C=\operatorname{Re}\operatorname{Tr}(\rho_\eta P)=(1-\eta)\sum_i s_i s_{Hi}/8$. This samples eight of the $56$ ordered off-diagonal entries. Around a four-cycle the adjacent sign products sum to $4,0,-4$ in $2,12,2$ ways. Combining the cycles and removing the overall sign gives $2,24,76,24,2$ distinct densities at the five values $-1,-1/2,0,1/2,1$ of $C/(1-\eta)$ for $0\le\eta<1$. At $\eta=0$ the same endpoint and purity allow a dark or fully bright plus port and three intermediate probabilities. At $\eta=1$ every case returns to $1/2$. The five levels depend on this permutation representation and the chosen interference measurement. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401288557)
 
+<a id="mirror-arc-qomega-pulse-observer-axis-conic"></a>
+
+**With the same total exposure on the two orthogonal routes, where is the second control axis held?** `MODEL` In the [root-octant frame experiment](#mirror-arc-qomega-octant-sign-fringe), prescribe both base paths and apply the pulses only to an auxiliary spin transported along them. Use $D=(1-j)/\sqrt2$ for the direct lift and $A=(1+k)/\sqrt2,\ B=(1+i)/\sqrt2$ in that order for the detour, giving $H=D^{-1}BA=(1+i)/\sqrt2$. For a unit imaginary axis $n=xi+yj+zk$, put $P=\cos(\phi/2)+n\sin(\phi/2)$. The direct arm receives both pulses before launch, giving $DP^2$. The detour receives one at the start of each edge.
+
+`ARGUED` If the second axis follows the transported frame, its control is $APA^{-1}$, giving $BAP^2$. The relative spinor $P^{-2}HP^2$ has constant scalar part $1/\sqrt2$. With the second control on the original laboratory axis the detour becomes $BPAP$. Since $A^{-1}nA=yi-xj+zk$, the real contrast with a maximally mixed spin is then
+
+$$
+C=\frac{1+K+(1-K)\cos\phi+(x-y)\sin\phi}{2\sqrt2},\qquad K=z^2-z(x+y).
+$$
+
+`MODEL` Assign $\phi=\pm\gamma\log p$ and average conjugate zeros with equal weights.
+
+`ARGUED` The sine term drops out. Provided the catalogue's mean cosine differs from one, the axes giving the same laboratory and moving-frame readouts form the projective conic $X^2+Y^2+Z(X+Y)=0$, where $[X:Y:Z]$ denotes the axis. Resolving the phase sign and demanding agreement of the real contrast at every angle also imposes $x=y$, leaving $[0:0:1]$ and $[1:1:-1]$. Requiring the full relative spinors to agree instead imposes $A^{-1}PA=P$. For a pulse with $\sin(\phi/2)\ne0$ this leaves only $[0:0:1]$. Assigning the arithmetic angle to this auxiliary spin pulse is a coupling choice. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402220172)
+
 <a id="mirror-arc-qomega-grid-positive-phase-copy"></a>
 
 **Which histories can be identified without errors when the [two integer counts](#mirror-arc-qomega-streaming-frame-writes) are written into phases?** For $0\le X,Y<M$ prepare a separate pure three-level state $(|0\rangle+q^X|1\rangle+q^Y|2\rangle)/\sqrt3$. The observer knows the unit phase $q$ and receives $n$ independent preparations of the same unknown address. An inconclusive outcome is allowed. Every address must sometimes be identified, and a conclusive answer must always be correct. If $1,q,\dots,q^{M-1}$ are distinct, the occupation rows of $n$ copies are proportional to $(q^X)^a(q^Y)^b$ with $a+b\le n$. Reducing each variable by $\prod_{j=0}^{M-1}(Z-q^j)$ never increases total degree. The surviving rectangular monomials are independent by the tensor product of the two Vandermonde matrices. The rank is exactly the number of pairs $0\le a,b<M$ with $a+b\le n$. The threshold for unambiguous identification of all addresses is $n=2M-2$.
@@ -306,3 +320,164 @@ Six is the minimum among reconstructions with optimal absolute coefficient sum t
 `MODEL` Now permit a random input phase mask $D(x,y,z)=xy$. Choose one of the two edge half-turns in the plane $x=0$ and independently decide whether to apply $D$.
 
 `ARGUED` The half-turns sum to $J+F_x$, with $F_x$ flipping the first coordinate only. Since $DJD=J$ and $DF_xD=-F_x$, the four settings average to $J/2$, yielding bit mean $\epsilon r/2$. This is optimal too. The uniform sector mixtures $(I+\epsilon J)/8$ dephase to $(I+\epsilon rJ)/8$, which every parity-preserving diagonal mask preserves. Only the six edge half-turns distinguish them, all with bias $r/2$. A direct parity projection, when available, gives bias $r$. For each protocol take the majority of independent bits and break ties by a fair coin. The exact binomial tails give the minimum counts for worst-case error at most $5\%$. For bare rotations, masked rotations and direct projection respectively, they are $23,9,1$ at $\eta=0$, $97,43,9$ at $\eta=1/2$, and $389,173,43$ at $\eta=3/4$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401464012)
+
+<a id="mirror-arc-qomega-pure-octant-decision-tree"></a>
+
+**Can the antipodal parity of a fixed pure sign state be read out with guaranteed zero error?** `MODEL` In the [single-bit parity experiment](#mirror-arc-qomega-parity-fixed-shot-minimax), promise the same real equal-amplitude sign state on every preparation and set $\eta=0$.
+
+`ARGUED` With $s_{-v}=\epsilon s_v$, there are eight rays per parity up to overall sign. Every setting has contrast in $\{-1,0,1\}$, and a zero contrast allows either port.
+
+`CERT` With proper rotations alone, a predetermined list needs exactly eight preparations to guarantee the answer. Choosing the next setting from the previous outputs reduces the worst-case minimum to six. Allowing the input mask $D(x,y,z)=xy$ gives eight and five respectively. With any real sign mask satisfying $d(-v)=d(v)$, the minima become six and three.
+
+`ARGUED` For a fixed list, two opposite-parity candidates have disjoint output records precisely if some setting gives them opposite deterministic ports. A minimum cover of the $8\times8$ opposite-parity pairs gives the fixed counts above. For an adaptive tree, keep every ray still possible at a node, passing a zero-contrast ray to both children. Minimizing depth over settings for which both children resolve parity within the remaining depth gives the three adaptive counts. At $0<\eta\le1$ each dephased equal-amplitude density is full rank. Every finite tensor power then has the same support, precluding guaranteed zero error with any finite number of preparations. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401508326)
+
+## Bell returns and successive observations
+
+<a id="mirror-arc-qomega-bell-return-field"></a>
+
+**How much of the shortest-arc field survives one Bell-return reading?** `MODEL` Prepare a maximally entangled spin pair. Send the first spin around the shortest-edge boundary of a leaf face, retain the other as a reference, then project back onto the original Bell state.
+
+`ARGUED` For the closed spin transport $U_f$, the return probability is $\kappa_f=|\operatorname{tr}U_f/2|^2=\cos^2(\Omega_f/2)$, where $\Omega_f$ is the spherical excess. For integer vertices $a,b,c$ write $A=a\cdot a,B=b\cdot b,C=c\cdot c$, $D=\det[a,b,c]$, and $X=\sqrt{ABC}+(a\cdot b)\sqrt C+(b\cdot c)\sqrt A+(c\cdot a)\sqrt B$. The solid-angle formula gives $\kappa_f=Y/(1+Y)$ for $Y=X^2/D^2$. All three edge dot products of each depth-three face are positive. The radical expansion of $Y$ therefore has positive coefficients and contains the three square classes generating the [projective field of the face](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-six-prime-transport-field). Changing the sign of any such generator lowers $Y$. Every conjugate is still a nonnegative square, so the same sign change lowers $\kappa_f$. A mixture of faces with strictly positive rational sampling probabilities consequently has a mean return probability generating the compositum of the supported face fields.
+
+`NUM` For all $64$ faces sampled uniformly the probability is about $0.99981730880844$. `ARGUED` The exact probability has degree $64$ over $\mathbb Q$.
+
+`CERT` Three faces are necessary and sufficient to attain that degree: in upstream order with corners $0,1,2$ and central child $3$, one example is $001,011,301$. Exactly $1080$ three-face subsets suffice. Finite trials give an estimate of this exact probability. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399414202)
+
+<a id="mirror-arc-qomega-bell-field-twelve-faces"></a>
+
+**Which lost faces shrink the field of the mean return probability?** `MODEL` In the [Bell-return experiment](#mirror-arc-qomega-bell-return-field), give every retained face a strictly positive rational weight, with total weight one.
+
+`ARGUED` A radical sign change fixes the mean precisely when it fixes every retained face field.
+
+`CERT` Among the $63$ nonidentity sign changes of the six prime radicals, the largest fixed set has $52$ faces. Only the sign change of $\sqrt{11}$ attains it.
+
+`ARGUED` Deleting any eight faces, or even any eleven, therefore leaves a mean generating the full six-prime field.
+
+`CERT` There is a unique smallest loss that shrinks it: delete the twelve faces $3ij$ with $i\ne j$ and $i,j\in\{0,1,2,3\}$ in upstream branch order. The remaining $52$ faces generate $\mathbb Q(\sqrt2,\sqrt3,\sqrt5,\sqrt7,\sqrt{13})$ of degree $32$. Three suitably chosen faces can already generate the full field; retaining $53$ guarantees it for every choice. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399414202)
+
+<a id="mirror-arc-qomega-bell-composed-monitoring"></a>
+
+**When should a detector read a spin that traverses all 64 faces?** `MODEL` For each face of the [shortest-arc Bell experiment](#mirror-arc-qomega-bell-return-field), take a connector from one common base point, follow the positively oriented boundary, and retrace the connector using inverse transport.
+
+`ARGUED` Each based loop rotates about the same base normal through the face's spherical area $\Omega_f$. The faces partition the octant, so $\sum_f\Omega_f=\pi/2$.
+
+`MODEL` Prepare a maximally entangled spin pair, send its first spin around all these loops in sequence, and keep the second as a reference.
+
+`ARGUED` Projecting onto the original Bell state only at the end succeeds with probability $\cos^2((\sum_f\Omega_f)/2)=1/2$. If a binary projection follows every loop and every test must pass, the probability is $\prod_f\kappa_f\approx0.9883737138$, with $\kappa_f=\cos^2(\Omega_f/2)$. Making the same measurements but keeping only the last outcome gives a final pass probability of $(1+\prod_f(2\kappa_f-1))/2\approx0.9884391838$. `NUM` Evaluating the two finite products gives the displayed decimal approximations.
+
+`ARGUED` After each unread measurement the two accessible orthogonal Bell states exchange populations with probability $1-\kappa_f$. The final-outcome event includes records that left the initial state and subsequently returned. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399682045)
+
+<a id="mirror-arc-qomega-leaf-holonomy-budget"></a>
+
+**How much of the root octant's quarter-turn can be read after subdivision?** `MODEL` On each actual edge-sum leaf $f$ of the [root comparison](#mirror-arc-qomega-octant-sign-fringe), compare one direct short edge with the detour along the other two short edges to the same endpoint. Each leaf uses its own short arcs. Orient every leaf with the root. After either route, apply the same inverse direct-edge reference transport back to the launch vertex. Use the same orientation-preserving round transports between successive launch frames under both hypotheses and read only the spin. For a shared-edge pair, launch and close both comparisons at the same vertex of its common edge.
+
+`ARGUED` On the unit sphere the relative parallel-transport angle is the leaf solid angle $A_f$. Take continuous spin lifts so the relative rotations share an axis. The two equal-prior hypotheses choose direct everywhere or detour everywhere, visiting each leaf once. Keep coherence within each group $B$, and prepare probes independently across groups. Write $s_B=\sum_{f\in B} A_f$. An equatorial spin minimizes the group output overlap at $\cos(s_B/2)$. An unrestricted final joint measurement attains
+$$P=\frac{1+\sqrt{1-\prod_B\cos^2(s_B/2)}}2.$$
+One coherent probe across all leaves has $\sum_f A_f=\pi/2$, hence $P=(1+1/\sqrt2)/2$ at every depth.
+
+`NUM` Independent probes on all level-three leaves give approximately $0.553913$. Grouping each four production siblings gives approximately $0.601030$, the same as reading individual level-two parents.
+
+`ARGUED` If each probe can visit at most two faces with unrestricted transfers, pair the two largest areas first and continue in descending order. This attains $P\approx0.576013$: these grouped sums have largest possible partial sums in descending order, and $\log\cos(s/2)$ is concave. Requiring each pair to share an edge instead gives a bipartite graph with parts of sizes $36$ and $28$. Pairing $f,g$ saves $-\log(1-\tan(A_f/2)\tan(A_g/2))$ in log overlap.
+
+`CERT` Interval weights and integer primal and dual assignment bounds certify the optimal $P\approx0.573135$, using $28$ adjacent pairs and eight singletons.
+
+`MODEL` Free transfers and shared-edge transfers are distinct specified probe access rules. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402490541)
+
+<a id="mirror-arc-qomega-blind-cut-inverse"></a>
+
+**Can terminal readings identify both the positions and the strengths of the cuts?** `MODEL` In a common-axis Bell transport of total angle $\pi/2$, let $m$ internal stations be switchable independently. The cumulative angles $0<t_1<\cdots<t_m<\pi/2$ and reproducible losses $0<s_i\le1$ are unknown. Enabling station $i$ multiplies the off-diagonal by $1-s_i$, and disabling it leaves coherence intact. For an enabled set $T$ read only the terminal return probability $P_T$, with contrast $Z_T=2P_T-1$. Put $x_i=\tan t_i$.
+
+`ARGUED` A single station gives $G_i=Z_{\{i\}}=s_ix_i/(1+x_i^2)$. For $i<j$, expanding the mixture of complete projection and coherent passage gives $H_{ij}=(G_i+G_j-Z_{\{i,j\}})/(G_iG_j)=x_i+1/x_j$, eliminating the unknown losses. If $m\ge4$, the differences $H_{3m}-H_{2m}$ and $H_{12}-H_{13}$ give $x_3-x_2$ and $1/x_2-1/x_3$. Their ratio is $x_2x_3$, fixing the two ordered positive numbers. Substitution recovers the remaining positions and $s_i=G_i(x_i+1/x_i)$. In total, $m$ single-station and $m$ two-station settings suffice, using repeated preparations to estimate each probability.
+
+`CERT` With three stations, two different rational tangent and loss lists can agree at all eight terminal settings. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399847080)
+
+<a id="mirror-arc-qomega-partial-bell-order"></a>
+
+**Can a detector read the order of three loops about a common axis?** `MODEL` Prepare the Bell pair used in the monitored-return experiment and three positively oriented based loops of areas $A,B,C$. Between consecutive loops dephase in the accessible two-state Bell basis, keeping the two diagonal entries and multiplying each off-diagonal entry by the same $r\in[0,1]$. Let $P$ be the probability of projecting back onto the initial state at the end.
+
+`ARGUED` A loop gives a planar rotation in the Bloch coordinates of this subspace, and each cut contracts the transverse component by $r$. Multiplication gives
+
+$$
+P(A,B,C;r)-P(B,A,C;r)=\tfrac12r(1-r)\sin(A-B)\sin C.
+$$
+
+At $r=0,1$ the readings agree. At intermediate retention they distinguish the orders whenever $A\ne B$ in the octant mesh.
+
+`MODEL` For a zero-phase calibration at fixed base $x>1$, draw two independent phases with multiplicity from conjugately paired nontrivial zeros $0<|\operatorname{Im}\rho|\le T$ at each cut. Apply their relative phase to the second Bell state, discard the record and draw afresh at the next cut.
+
+`ARGUED` The book's classical RH result [@thm-ou-ch03-imported-rh] supplies unit phases, giving $r=(N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log x))^2$. For fixed prime $x=p$, the fixed-base Landau formula gives limiting signed order difference $(\log p)^2\sin(A-B)\sin C/(8\pi^2p)$ after multiplication by $(N(T)/T)^2$. This coefficient uses the independent sampling rule specified here. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399682045)
+
+<a id="mirror-arc-qomega-hidden-station-order"></a>
+
+**What if the observer also forgets the order of the stations?** `MODEL` In the [quarter-turn Bell experiment](#mirror-arc-qomega-bell-composed-monitoring) each interior cut retains a switch label and has fixed positive loss. Write $x_i=\tan t_i$ for the distinct cumulative turns $t_i\in(0,\pi/2)$.
+
+`ARGUED` Single and double terminal readings give $H_{ij}=\min(x_i,x_j)+1/\max(x_i,x_j)$ for any two labels. From a given label this quantity strictly decreases as one moves away along either side. Its minimum therefore selects an endpoint, with either endpoint valid in a tie. Sorting the other labels by decreasing $H$ from this endpoint recovers their order. For $m\ge4$, the $m$ single readings and at most $2m-3$ double settings suffice for sorting. Number the stations in this order. All pairs with the first endpoint are now known, so adding $(2,m),(3,m)$ recovers [the turns and cut strengths](#mirror-arc-qomega-blind-cut-inverse). Reflecting every $t_i$ to $\pi/2-t_i$ preserves the single readings and reverses the product of adjacent pair factors in every mixed difference. All switch schedules therefore leave a global reversal ambiguity. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399968570)
+
+
+## Prime-phase receivers and address filters
+
+<a id="mirror-arc-qomega-optimal-prime-launch-qubit"></a>
+
+**What coherence advantage survives even if the departure memory is reoptimized for the prime clock?** Use the [three pairwise confusable directions](#mirror-arc-qomega-launch-rational-qubit) and a single equal-prior pair measurement. Dephasing acts on the Bloch ball by $(x,y,z)\mapsto(rx,ry,z)$. Let $d_*(r)$ be the largest achievable minimum pair distance among three output vectors. Three mutually confusable directions give the upper bound, and encoding the three slope comparison outcomes achieves any such triple’s performance on the full graph. The optimal worst-pair success is $P_*(r)=1/2+d_*(r)/4$.
+
+The north pole, an equatorial point and the south pole give $d_*(r)\ge\sqrt{1+r^2}$. Order an optimal triple by vertical coordinate. Horizontal output distances are at most $2r$, so both adjacent vertical gaps are at least $h=\sqrt{1-3r^2}$. For $0\le r\le1/2$ the two outer states have vertical coordinates of magnitude at least $2h-1$, hence horizontal radii before dephasing at most $a=\sqrt{1-(2h-1)^2}=O(r)$. One adjacent vertical gap is at most $1$, and that pair has output distance at most $\sqrt{1+r^2(1+a)^2}$. The two bounds yield $P_*(r)=3/4+r^2/8+O(r^3)$. Draw two independent uniform conjugately paired zero ordinates by multiplicity and apply their relative base-two phase to the second slot. The classical RH input [@thm-ou-ch03-imported-rh] gives $r=(N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log2))^2$. The fixed-base Landau formula gives the limit of $(N(T)/T)^4(P_*(r)-3/4)$ as $(\log2/(2\pi\sqrt2))^4/8$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400625570)
+
+<a id="mirror-arc-qomega-exact-prime-launch-qubit"></a>
+
+**Can the [optimal launch memory](#mirror-arc-qomega-optimal-prime-launch-qubit) be written exactly under strong dephasing?** Put $q=r^2$ and order the three input states by vertical coordinate. Compare the middle state with the highest one if its vertical coordinate is nonnegative, or with the lowest otherwise. Writing $z$ for the magnitude of the chosen outer coordinate, their vertical gap is at most $z$ and their horizontal output gap at most $r(1+\sqrt{1-z^2})$. Set $u=\sqrt{1-z^2}$. The minimum squared distance among any three output states is at most the maximum of $1-u^2+q(1+u)^2$ on $0\le u\le1$. For $q\le1/2$ that maximum is $1/(1-q)$, attained at $u=q/(1-q)$. Using this $u$, prepare the Bloch vectors $(-1,0,0)$ and $(u,0,\pm\sqrt{1-u^2})$. The first vector and each other vector achieve the bound in squared output distance. The remaining squared distance is $4(1-u^2)$, at least the bound for $q\le3/7$. On this interval the optimal worst-pair success is exactly $P_*(r)=1/2+1/(4\sqrt{1-r^2})$.
+
+For the independent-draw base-two zero clock above, the first hundred thousand positive ordinates give the calculated value $P_*\approx0.750001455767$. Using classical RH [@thm-ou-ch03-imported-rh] and the fixed-base Landau formula, subtract the observed retention term $r^2/8$. Then $(N(T)/T)^8(P_*(r)-3/4-r^2/8)$ tends to $3(\log2/(2\pi\sqrt2))^8/32$. The quadratic term here uses the finite-cutoff value of $r$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400625570)
+
+<a id="mirror-arc-qomega-prime-path-phase-bit"></a>
+
+**Which bit of a zero phase matters to the octant parity detector?** `MODEL` For each preparation in the [binary experiment](#mirror-arc-qomega-parity-fixed-shot-minimax), draw uniformly and independently from positive ordinates $0<\gamma\le T$, with multiplicity. Impose the arm phase $\gamma\log p$ for a fixed prime $p$. Use $b=(1-\eta)/3$ for the rotation receiver and $b=(1-\eta)/2$ with the preceding mask.
+
+`ARGUED` Conditioned on the zero, the output sign has mean $\epsilon b\cos(\gamma\log p)$. With the index hidden, correcting once for the known sign of the catalogue average gives bias $b|\mathbb E_T\cos(\gamma\log p)|$. A monitor reporting the sign of the cosine on each preparation lets us multiply it into the port sign before discarding the reference. The single retained bit then has bias $b\mathbb E_T|\cos(\gamma\log p)|$.
+
+`ARGUED` By the [book's frozen classical RH statement](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [appendix C.1](appendix-c.md) Landau formula at $p$, the first cosine mean is asymptotic to $-(\log p)/(\sqrt p\log T)$. Applying the formula at each fixed $p^k$ gives circular equidistribution, so the second absolute mean tends to $2/\pi$. At fixed $b>0$ and error tolerance $0<\alpha<1/2$, the hidden-index majority count is therefore asymptotic to $[\Phi^{-1}(1-\alpha)]^2 p(\log T)^2/[b^2(\log p)^2]$, with $\Phi$ the standard normal distribution function. The sign-corrected count stays bounded.
+
+`CERT` On the first 100,000 positive ordinates use intervals of radius $3\cdot10^{-9}$ and take $\eta=0,\ p=2$. Interval enclosures of the binomial tails certify the $5\%$ thresholds. The bare rotation receiver needs $7135$ or $63$ preparations with the sign hidden or corrected. The masked receiver needs $3171$ or $27$, respectively. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401544880)
+
+<a id="mirror-arc-qomega-paired-zero-reference"></a>
+
+**Can a shared zero serve as an internal reference for the two paths?** `MODEL` Add a unit-visibility reference path to the [prime-phase port](#mirror-arc-qomega-prime-path-phase-bit). Within each pair the signal and reference both acquire $\phi=\gamma\log p$, and the two measured ports are conditionally independent given $\phi$.
+
+`ARGUED` Multiplying their cosine-port signs gives mean $\epsilon b\,\mathbb E\cos^2\phi$. Independent zero draws at the two ports instead give $\epsilon b(\mathbb E\cos\phi)^2$. By $\cos^2\phi=(1+\cos2\phi)/2$ and [appendix C.1](appendix-c.md) at $p^2$, the shared-zero multiplier is $1/2-(\log p)/(2p\log T)+o(1/\log T)$.
+
+`NUM` On the first 100,000 positive ordinates at $p=2$, the two multipliers are approximately $0.479348$ and $0.003413$.
+
+`MODEL` Alternatively, choose with equal probabilities to measure either both cosine quadratures or both sine quadratures on each pair.
+
+`ARGUED` Even for distinct phases $\phi_s,\phi_r$ the mean signed product is exactly $\epsilon b\cos(\phi_s-\phi_r)/2$, eliminating any common phase. With access to the two path qubits before measurement, resolve the one-excitation states $(|01\rangle\pm|10\rangle)/\sqrt2$ and record the rest as inconclusive. For a common phase the three probabilities are $(1+\epsilon b)/4,(1-\epsilon b)/4,1/2$. Retain the inconclusive flag and take the majority over informative pairs. For a fresh uniform common phase per pair the averaged densities are diagonal in this measurement basis, so this attains the optimal error even among joint measurements.
+
+`CERT` At $\eta=0$ and error at most $5\%$, a bare rotation signal ($b=1/3$) needs $97$ pairs with the quadrature product and $47$ with the inconclusive flag. The masked signal ($b=1/2$) needs $43$ and $20$, respectively. Each pair consumes one signal and one reference. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401614408)
+
+<a id="mirror-arc-qomega-charge-ladder"></a>
+
+**Which gaps can a 64-slot cell bridge as a phase reference?** `MODEL` In the [common-phase comparison](#mirror-arc-qomega-paired-zero-reference), let the signal have unit exposure and the reference have a set $S$ of integer charges. A common uniformly unknown phase $\phi$ acts by $e^{ij\phi}$ in charge sector $j$. Choose one unit vector in each occupied sector, with amplitude magnitude $a_j$ and $\sum a_j^2=1$.
+
+`ARGUED` In each total-charge block the difference between the two signal hypotheses has only the off-diagonal coupling of magnitude $b a_j a_{j-1}$ between $|0,j\rangle$ and $|1,j-1\rangle$. The optimal equal-prior success probability is $(1+b\sum_j a_ja_{j-1})/2$. If the longest consecutive run in $S$ has $\ell$ charges, the maximum of the sum is $\cos(\pi/(\ell+1))$. It is the Rayleigh quotient of half the path adjacency matrix, whose top eigenvector is a sine wave on a longest run.
+
+Assign the six binary places to the reference. Unit exposure at each place gives charges $0,\ldots,6$ and a maximum visibility factor $\cos(\pi/8)$. Weights $1,2,4,8,16,32$ give $\cos(\pi/65)$ at total exposure $63$. Doubling all six weights preserves 64 distinct charges but leaves no adjacent pair, giving zero visibility for a unit signal. For $k\ge1$ unit places and pure rational projective amplitudes in the computational basis, attainment occurs exactly at $k=1,2,4$. The optimal sector norms satisfy $a_1^2/a_0^2=2+2\cos(2\pi/(k+2))$. For rational amplitudes this ratio is both rational and an algebraic integer, hence integral. The three possible $k$ have squared sector norms proportional to $[1,1]$, $[1,2,1]$, and $[1,3,4,3,1]$. For the last example, put three unit entries in each of the weight-one and weight-three sectors and a single entry of magnitude two in the weight-two sector. At six places integer amplitudes can approach the supremum. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401689017)
+
+<a id="mirror-arc-qomega-six-prime-frame-harmonics"></a>
+
+**Which path phases can six prime registers retain?** `MODEL` Set $P=\{2,3,5,7,11,13\}$ and assign the six-bit address $a$ its squarefree product $m_a=\prod_j p_j^{a_j}$, acting by $m_a^{i\gamma}$ at zero ordinate $\gamma$. Give the signal the phase $s^{i\gamma}$ for positive rational $s$. Draw one signed ordinate uniformly from all nontrivial zero occurrences with $0<|\gamma|\le T$, counting multiplicity. Use that same draw for the signal and reference, and put $C_T(x)=\mathbb E_T\cos(\gamma\log x)$.
+
+`ARGUED` For reference amplitudes $u_a$, the difference of the parity densities has off-diagonal blocks $bK$ and its adjoint, with $K_{ab}=u_a\overline{u_b}C_T(m_a/(s m_b))$. The optimal single-trial success probability is $(1+b\|K\|_1)/2$, where $\|\cdot\|_1$ is the sum of singular values. By the [frozen classical RH input](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the fixed-frequency formula in [appendix C.1](appendix-c.md), only edges $m_a=s m_b$ survive in the limit. An in-frame prime gives $32$ disjoint edges and a ratio of two distinct in-frame primes gives $16$. Equal weights on one edge attain the optimal visibility factor $1/2$. A prime square or an absent prime gives no exact matches. Assigning the same primes as [integer weights of one phase](#mirror-arc-qomega-charge-ladder) instead yields the longest run $7,\ldots,34$ and unit-signal optimum $\cos(\pi/29)$.
+
+A missing harmonic still has a finite-height response. For an absent prime $\ell$, only $a=b$ can give a prime-power frequency or its reciprocal, so $\|K\|_1\sim(\log\ell)/(\sqrt\ell\log T)$ for every normalized reference. For $s=p^h$ with $p\in P,\ h\ge2$, the leading matrix splits by the five other bits. After removing the common factor $-(\log p)/(p^{h/2}\log T)$ each occupied two-dimensional block has rank one. Writing $x=|u_0|^2,y=|u_1|^2$, its singular value is $\sqrt{(x+py)(x+y/p)}$, largest at $x=y$ for fixed $x+y$. Relative to one occupied address the sharp leading gain is $(p+1)/(2\sqrt p)$, attained with just one balanced pair.
+
+`NUM` On the first 100,000 positive ordinates and their conjugates, the balanced-pair factor at $13^2$ is approximately $0.045714$, against $0.023455$ with a single occupied slot. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401718717)
+
+<a id="mirror-arc-qomega-matched-filter-prime-bias"></a>
+
+**The [internal reference filter](#mirror-arc-qomega-unknown-phase-pilot-threshold) has nonnegative intensity at every phase. On which side of the circle average does zero sampling place it?** `MODEL` Put $m=M-1$ and evaluate the filter at its own target.
+
+`ARGUED` Up to a factor of unit modulus it gives $P_{XY}(t)=\prod_j\prod_{d=1}^j(1-t^d)$, taking $j=X,m-X,Y,m-Y$ with multiplicity. Before common measurement scaling the intensity is $H=|P_{XY}|^2=h_0+\sum_{k\ge1}h_k(t^k+t^{-k})$, a finite sum with uniform circle average $h_0$. Fix a prime $p$, use the frozen classical Riemann hypothesis theorem [@thm-ou-ch03-imported-rh] for $t=p^{i\gamma}$, and average positive ordinates $0<\gamma\le T$ with multiplicity. Applying the fixed-base Landau formula to each $p^k$ gives the limit of $(N(T)/T)(\mathbb E_T H-h_0)$ as $-(\log p/\pi)\sum_{k\ge1}h_k p^{-k/2}$. The Fourier sum has an exact sign in the following field, and the negative prefactor reverses it for the centered limit. The field is $\mathbb Q(\sqrt p)$.
+
+`CERT` Identify each coordinate with its reflection about $m/2$ and allow the two axes to exchange. Of the $105$ classes for $M=27,p=2$, the centered limit is positive on $41$ and negative on $64$. Of the $136$ classes for $M=32,p=13$, it is positive on $21$ and negative on $115$.
+
+`NUM` For the first hundred thousand positive zeros on the $27$-grid, $\mathbb E_T H/h_0$ is about $0.72566$ at $(0,0)$ and $1.04931$ at $(2,10)$.
+
+`ARGUED` The same arithmetic input and nonnegative measurement allow opposite centered biases. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401103902)

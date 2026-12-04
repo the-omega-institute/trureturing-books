@@ -622,11 +622,11 @@ Two exact algorithms check all $42$ or $44$ component moments, $149$ or $171$ po
 The synthetic endpoints are not the actual analytic errors. These results supply no actual-error lower bound, maximizing endpoint, ordering across midpoints, growing-dimensional Nyman density, zero simplicity or independent RH proof. They do not obstruct tighter reciprocal enclosures and do not use the separate frozen classical RH theorem.
 
 
-### M.8.7.3.8 Cubic reciprocals: complete error control with the same signed kernel {#sec-appm-nyman-k22-cubic-certificate}
+### M.8.7.3.8 Tighter reciprocals: complete error control with the same signed kernels {#sec-appm-nyman-k22-cubic-certificate}
 
-A deeper Gram cutoff cannot remove the original midpoint's endpoint obstruction, but a tighter reciprocal enclosure can redefine the midpoint. Replace only the reciprocal for $\Phi_{22}$ by its cubic version, retaining cubic $\Phi_{20},\Phi_{21}$. The following **manual derivation, not formalized in Lean**, bounds complete squared direction error throughout the new Bernstein box by $98619361/100000000<99/100$ for every integer $M\ge22$. The preceding first-order enclosure and its obstruction remain valid at their own midpoint.
+To certify every invertible cutoff, a first-cutoff endpoint obstruction must be addressed; tighter reciprocals change the enclosure and its midpoint. Two repairs illustrate this: cubic $\Phi_{22}$ for twenty-two functions, and an order-sixty-three $P_{23}$ reciprocal for twenty-three functions. This **manual derivation, not formalized in Lean**, bounds complete squared direction error by $98619361/100000000<99/100$ for every integer $M\ge22$ in the former construction, and by $99087437/100000000<1$ for every integer $M\ge23$ in the latter. Each bound covers its entire new Bernstein box; the preceding enclosures retain their obstructions at their own midpoints.
 
-Retain $z=1-\Phi_{22}$, with $0<z<1/2$ in the open interval. Define
+For the first repair retain $z=1-\Phi_{22}$, with $0<z<1/2$ in the open interval, and cubic $\Phi_{20},\Phi_{21}$. Define
 
 $$
 \begin{aligned}
@@ -637,45 +637,67 @@ H_{22,3}^-&\le1/S_{22}\le H_{22,3}^+.
 \end{aligned}
 $$
 
-The factor differences are $h_{22,3}^--h_{22}^-=z^2(1+z)>0$ and $h_{22}^+-h_{22,3}^+=z^2(1+z)(1-2z)>0$, so the product enclosure strictly tightens on $(0,1)$. The new product degrees are $1321,1470$; in particular, the $\Phi_{21}$ coefficient remains $11/5$.
+The factor differences are $h_{22,3}^--h_{22}^-=z^2(1+z)>0$ and $h_{22}^+-h_{22,3}^+=z^2(1+z)(1-2z)>0$, so the product enclosure strictly tightens on $(0,1)$. For the second repair retain all three cubic choices and change only the preceding order-thirty-one $P_{23}$ pair. With $z_{23}=1-P_{23}/23\in[0,22/23]$, set
 
-Within this subsection only, replace $H_{22}^{\pm}$ by $H_{22,3}^{\pm}$ in the preceding twenty-two-function integrals, redefining $L,U,D,m,\widehat q,b,\omega,\mathcal C_{22},\mathcal B_{22},y_M,r_M,\mathcal F_M$; retain $A_M,A,\mathsf J_M,B,Q,Z,q,w_*$. Both $D,m$ have degree $5895$, and the forty-two component moment integrands have degree at most $6490$. Retain the Jacobian $4t^3$ and integrate termwise exactly: all twenty-one midpoint coordinates change, and every component interval is strictly nested in its predecessor. Center movement is checked separately by arithmetic, rather than inferred from nesting.
+$$
+\begin{aligned}
+h_{23,63}^-&=\frac1{23}\sum_{r=0}^{63}z_{23}^r,&h_{23,63}^+&=h_{23,63}^-+z_{23}^{64},\\
+P_{23}h_{23,63}^-&=1-z_{23}^{64},&P_{23}h_{23,63}^+-1&=(P_{23}-1)z_{23}^{64}\ge0,\\
+H_{23,63}^{\pm}&=H_{22,3}^{\pm}h_{23,63}^{\pm},&H_{23,63}^-&\le1/S_{23}\le H_{23,63}^+.
+\end{aligned}
+$$
 
-The new width strictly decreases in the open interval, with $D(0)>0$. The same measurable ratio and Bernstein nonnegativity prove $q-\widehat q\in\mathcal C_{22}\subseteq\mathcal B_{22}$, $\pm b\in\mathcal C_{22}$, and $0<\omega_{\mathrm{new},i}<\omega_{\mathrm{old},i}$ for all $149$ masses. Retain the cubic repair's signed definition $W(J)=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_i\omega_j$, giving $e^{\top}Je\le W(J)$. The $94$ negative first-cutoff coefficients and corner $-14751528$ are unchanged. Strictly smaller masses lower $W(J)$ for fixed $J$, without comparing actual errors across midpoints.
+The geometric sums strictly raise the lower reciprocal and lower the upper reciprocal on $(0,1)$: their residuals are respectively $z_{23}^{\ell+1}$ and $(P_{23}-1)z_{23}^{\ell+1}$ for $\ell=31,63$. Positive retained factors preserve this nesting. Both repairs retain the $\Phi_{21}$ coefficient $11/5$ and the order-thirty-one $P_{17},P_{19}$ pairs.
 
-Use the finite-budget and centered-inverse inequalities proved in the [twenty-one-function cubic repair](#sec-appm-nyman-k21-cubic-certificate), now computing everything in twenty-one coordinates. Take the same $N=8192$, inverse-interval anchor $512$ and lower-bound cutoff $16384$, redefining $L_0,\mathcal D_0,R_0,y_c$ by those formulas. Exact outward comparisons give:
+For each $n\in\{22,23\}$ separately, substitute the repaired $H^{\pm}$ into that dimension's preceding integrals to redefine $L,U,D,m,\widehat q,b,\omega,\mathcal C_n,\mathcal B_n,y_M,r_M,\mathcal F_M$; retain its $A_M,A,\mathsf J_M,B,Q,Z,q,w_*$. The product degrees are $1321,1470$ for $n=22$ and $2707,2878$ for $n=23$. Both $D,m$ have degree $5895$ or $11527$, respectively; the $42$ or $44$ component moment integrands have degree at most $6490$ or $12210$. Retain the Jacobian $4t^3$ and integrate termwise exactly. All $21$ or $22$ midpoint coordinates change, checked separately by arithmetic; every component interval is strictly nested in its predecessor within the same dimension.
 
-| Quantity | Strict rational upper bound |
-| --- | --- |
-| $W(\mathsf J_{22})$ | $1397953/1562500$ |
-| $W(\mathsf J_{8192})$ | $21328173/25000000$ |
-| $W(\mathsf J_{512})$ | $21356349/25000000$ |
-| $B$ | $16218871/1000000$ |
-| $R_0$ | $314$ |
-| $\widehat q^{\top}\mathcal D_0\widehat q$ | $121653/25000000$ |
-| $\lVert y_c\rVert$ | $1747/1000$ |
-| $\sqrt{314\cdot121653/25000000}$ | $6181/5000$ |
-| $\lVert y_M\rVert\ (M\ge512)$ | $23651/10000$ |
+Each new width strictly decreases on the open interval and has $D(0)>0$. The same measurable ratio and Bernstein nonnegativity prove $q-\widehat q\in\mathcal C_n\subseteq\mathcal B_n$, $\pm b\in\mathcal C_n$, and $0<\omega_{\mathrm{new},i}<\omega_{\mathrm{old},i}$ for all $149$ or $171$ masses. Retain $W(J)=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_i\omega_j$, giving $e^{\top}Je\le W(J)$. The first-cutoff kernels are unchanged: $94$ negative ordered coefficients and corner $-14751528$ for $n=22$; $28$ and $-111333156$ for $n=23$. Smaller masses lower $W(J)$ for fixed $J$, without ordering actual errors across midpoints.
 
-Every coefficient of the latter two deeper kernels exceeds $47/25$, by direct computation rather than Gram positivity. The finite budgets retain the complete mixed term $-2d_M^{\top}e$ for $d_M=y_M-y_N$, using its absolute linear cost $2\sum_i\omega_i|(Z^{\top}d_M)_i|$ individually. Check all $490$ budgets for $22\le M\le511$. After rounding only $W(\mathsf J_N)$ upward to its tabulated bound, the unique maximum occurs at $M=22$ and lies strictly in $(0.98619360,0.98619361)$. This maximizes sufficient budgets, not actual errors or shared endpoints.
+Use the finite-budget and centered-inverse inequalities proved in the [twenty-one-function cubic repair](#sec-appm-nyman-k21-cubic-certificate), now in $n-1$ coordinates. Take the same $N=8192$, inverse-interval anchor $512$ and lower-bound cutoff $16384$, redefining $L_0,\mathcal D_0,R_0,y_c$ separately. Exact outward comparisons give:
 
-The centered-inverse proof is independent of dimension and requires no matrix commutation; the last table entry follows from $1747/1000+(6181/5000)/2=23651/10000$. Using this uniform norm directly from $512$ gives only a sufficient upper bound in $(1.03144823,1.03144824)$, which cannot certify an endpoint obstruction. Keep the same midpoint and inverse interval, and compute $W(\mathsf J_{512})+(B/M)\lVert\mathsf J_M\widehat q\rVert^2$ individually for $512\le M\le703$. All $192$ budgets remain below $0.95885265$ even after rounding the anchor bound upward to its table entry. The remaining infinite tail satisfies
+| Quantity | Strict upper bound, $n=22$ | Strict upper bound, $n=23$ |
+| --- | --- | --- |
+| $W(\mathsf J_n)$ | $1397953/1562500$ | $44903869/50000000$ |
+| $W(\mathsf J_{8192})$ | $21328173/25000000$ | $8572741/10000000$ |
+| $W(\mathsf J_{512})$ | $21356349/25000000$ | $85838399/100000000$ |
+| $B$ | $16218871/1000000$ | $3426761/200000$ |
+| $R_0$ | $314$ | $405$ |
+| $\widehat q^{\top}\mathcal D_0\widehat q$ | $121653/25000000$ | $124703/25000000$ |
+| $\lVert y_c\rVert$ | $1747/1000$ | $217/125$ |
+| $\sqrt{R_{\mathrm{up}}q_{\mathrm{up}}}$ | $6181/5000$ | $7107/5000$ |
+| $\lVert y_M\rVert\ (M\ge512)$ | $23651/10000$ | $24467/10000$ |
+
+Here $R_{\mathrm{up}},q_{\mathrm{up}}$ denote the tabulated bounds for $R_0,\widehat q^{\top}\mathcal D_0\widehat q$. Integer-square comparisons give $\sqrt{314\cdot121653/25000000}<6181/5000$ and $\sqrt{405\cdot124703/25000000}<7107/5000$. The centered-inverse proof requires no matrix commutation; add half the variation bound to the center bound: $1747/1000+(6181/5000)/2=23651/10000$, or $217/125+(7107/5000)/2=24467/10000$.
+
+Every coefficient of each deeper kernel at $512$ and $8192$ exceeds $47/25$, by direct computation rather than Gram positivity. The finite budgets retain the complete mixed term $-2d_M^{\top}e$ for $d_M=y_M-y_N$, using its absolute linear cost $2\sum_i\omega_i|(Z^{\top}d_M)_i|$ individually. After rounding only $W(\mathsf J_N)$ upward to its table entry, exact comparisons give:
+
+| $n$ | Initial cutoffs | Count | Unique sufficient-budget maximum | Interval for that maximum |
+| --- | --- | --- | --- | --- |
+| $22$ | $22\le M\le511$ | $490$ | $M=22$ | $(0.98619360,0.98619361)$ |
+| $23$ | $23\le M\le511$ | $489$ | $M=24$ | $(0.99087436,0.99087437)$ |
+
+These maxima concern sufficient budgets, not actual errors or shared endpoints. The second row shows why the first invertible cutoff alone is insufficient. Using the uniform norm directly from $512$ gives upper bounds in $(1.03144823,1.03144824)$ or $(1.05871367,1.05871368)$, respectively; neither certifies an endpoint obstruction. Keep each midpoint and inverse interval, and compute $W(\mathsf J_{512})+(B/M)\lVert\mathsf J_M\widehat q\rVert^2$ individually. The $192$ budgets for $512\le M\le703$ in dimension $22$ remain below $0.95885265$; the $320$ budgets for $512\le M\le831$ in dimension $23$ remain below $0.96864424$, even after rounding each anchor bound upward to its table entry. The remaining infinite tails satisfy
 
 $$
 \begin{aligned}
 \mathcal F_M(e)&<\frac{21356349}{25000000}
  +\frac{16218871}{1000000M}\left(\frac{23651}{10000}\right)^2\\
  &\le\frac{69211825427714671}{70400000000000000}
- <0.98312253<\frac{98619361}{100000000}\\
- &\hspace{28mm}(M\ge704,\ e\in\mathcal B_{22}).
+ <0.98312253<\frac{98619361}{100000000}
+ \quad(M\ge704,\ e\in\mathcal B_{22}),\\
+\mathcal F_M(e)&<\frac{85838399}{100000000}
+ +\frac{3426761}{200000M}\left(\frac{24467}{10000}\right)^2\\
+ &\le\frac{1256529657158133}{1280000000000000}
+ <0.98166380<\frac{99087437}{100000000}
+ \quad(M\ge832,\ e\in\mathcal B_{23}).
 \end{aligned}
 $$
 
-Thus $490+192=682$ finite comparisons and the infinite tail cover every integer $M\ge22$. Substitute actual-error membership into the completed-square identity to obtain the same bound $\lVert Tr_M-w_*\rVert_2^2<98619361/100000000$. No cutoff monotonicity is assumed and no mixed term is dropped.
+Thus $490+192=682$ or $489+320=809$ finite comparisons and the corresponding infinite tail cover every integer $M\ge n$. Substituting actual-error membership into the completed-square identity gives the same bound on $\lVert Tr_M-w_*\rVert_2^2$. No cutoff monotonicity is assumed and no mixed term is dropped. At the new order-sixty-three midpoint, the first $N=4096$ sandwich gives only $0.97564227<\mathcal F_{23}(-b)<1.00398061$; an interval straddling one is inconclusive, whereas the full certificate proves the upper bound. The old order-thirty-one midpoint keeps its endpoint lower bound $1.03537381$.
 
-Power-basis integration, rational inversion and rank-one inverse updates agree with cyclotomic recursion, binomial reciprocal sums, interpolation and shifted moments, common-denominator Gram sums and fresh fraction-free positive LDL solves at every cutoff. They check all $42$ moments, $149$ power moments and positive masses, all $22201$ first-cutoff kernel coefficients, both complete deeper kernels, $682$ finite budgets and the centered tail inputs. Every Bareiss division is exact, every pivot positive and every solve residual zero. These are two algorithms by the same worker, neither independent arithmetic review nor Lean verification; measurable membership and matrix inequalities are supplied by the manual argument above.
+Power-basis integration, rational inversion and rank-one inverse updates agree with cyclotomic recursion, binomial reciprocal sums, interpolation and shifted moments, common-denominator Gram sums and fresh fraction-free positive LDL solves at every cutoff. They check all $42$ or $44$ moments, $149$ or $171$ power moments and positive masses, all $22201$ or $29241$ first-cutoff kernel coefficients, both complete deeper kernels, $682$ or $809$ finite budgets and the centered tail inputs. For the twenty-three-function kernels, solving on the $22$ native coordinate vectors and checking all $171$ transported columns have zero residual avoids repeated solves without changing any entry. Every Bareiss division is exact, every pivot positive and every solve residual zero. These are two algorithms by the same worker, neither independent arithmetic review nor Lean verification; measurable membership and matrix inequalities are supplied by the manual argument above.
 
-This certificate in a fixed twenty-two-function space supplies no growing-dimensional density limit, zero simplicity, ordering of actual errors across midpoints or independent RH proof. It does not use the separate frozen classical RH theorem. We now return to the fourteen-function objects to finish their finite-budget and infinite-tail argument.
+These fixed-dimensional certificates supply no growing-dimensional density limit, zero simplicity, ordering of actual errors across midpoints or independent RH proof. They do not use the separate frozen classical RH theorem. We now return to the fourteen-function objects to finish their finite-budget and infinite-tail argument.
 
 ## M.8.7.4 Finite Gram blocks and the entire infinite tail
 
