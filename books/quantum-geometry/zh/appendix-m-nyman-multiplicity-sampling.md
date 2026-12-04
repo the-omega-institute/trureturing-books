@@ -382,6 +382,77 @@ $$
 
 对于 $t\ge0$，$f^{(d)}(t)=2\Gamma(d+3/2)\sqrt{t}/\sqrt{\pi}$，零点也满足该式。令 $Y=\sum_{i=1}^L p_i^2 X_i$，其中 $X_i$ 为相互独立、速率为 $1$ 的指数变量。有理乘积是 $Q_p(u)=\mathbb E[e^{-Y/u^2}]$。沿半轴积分 $1-Q_p(u)$ 给出 $M(p)=(2/\sqrt{\pi})\mathbb E[\sqrt Y]$。径向换元将这个矩分成伽马矩与单纯形平均。节点可以任意重合或取零。$L=1$ 时单纯形积分在唯一节点求值，得 $|p_1|$。将所得 $M(p)$ 乘以上文的 $2\binom{n+L-1}{L}$，即得零求值深度的一阶项。 [单纯形公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral) · [Carl de Boor，*Divided Differences*（2005），式 (52)](https://arxiv.org/pdf/math/0502036v1)
 
+**变化深度下任意有限间距的二次系数。** 固定非负整数 $m$ 和间距数 $L\ge1$，令 $a=1-x>0$。在 $s\ge0$ 上，对核 $G_a(s)=(1+s)^{-2}(a+s)^{-m}$ 取带符号的余项 $R_j$ 与系数 $C_j(a)=R_j(a,0)$，使
+$$
+G_a(s)=\sum_{j<L}(-s)^j C_j(a)+(-s)^L R_L(a,s),
+\qquad C_L(a)-R_L(a,s)=sR_{L+1}(a,s).
+$$
+把 $G_a$ 写成正系数乘以有限个 $(1+rs)^{-1}$ 的积，逐个加入因子可得到非负且连续的余项。[混合速率余项展开](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.depth_remainder_expansion)
+
+沿用上文的 $Q_p$ 和 $M(p)$，写 $S=\sum_i p_i^2$，并令
+$$
+J_L(a)=\frac4\pi\int_0^\infty R_L(a,u^2)\,du,\qquad
+I_L(a,p)=\frac4\pi\int_0^\infty Q_p(u)R_L(a,u^2)\,du.
+$$
+从一阶项 $2C_L(a)M(p)$ 扣去实际积分损失 $J_L(a)-I_L(a,p)$，所得 $F(a,p)$ 满足
+$$
+0\le F(a,p)\le J_{L+1}(a)S,\qquad
+\frac{F(a,p)}{S}\longrightarrow J_{L+1}(a_0).
+$$
+上界对每个 $a>0$ 和实间距向量成立。极限取 $a\to a_0>0$、各 $p_i\to0$ 且最终 $S>0$，可沿任意有可数滤子基的滤子取极限。允许间距重合、取零或以任意相对速率收缩。[二次误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_bound) · [二次系数](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_limit)
+
+余项递推把 $F$ 写成 $(4/\pi)\int_0^\infty u^2(1-Q_p(u))R_{L+1}(a,u^2)\,du$。令 $h=S/u^2$，则 $h/(1+h)\le 1-Q_p(u)\le h$，故在每个 $u>0$ 处，归一化因子 $u^2(1-Q_p(u))/S$ 趋于一且有界于 $[0,1]$。在 $a_0$ 的紧正邻域内，$R_{L+1}(a,u^2)$ 被常数倍的 $(1+u^2)^{-1}$ 控制。以 $m=L=1$、$a_0=1$ 为例，$R_2(1,u^2)=3r+2r^2+r^3$，其中 $r=(1+u^2)^{-1}$。代入前文的 Beta 积分得 $J_2(1)=35/4$。要把积分系数用于实际零点位移，还需相应的极点平衡与截断根比较。
+
+**三次修正与四次误差界。** 二次上界 $J_{L+1}(a)S$ 与 $F(a,p)$ 的差，来自平方间距对有理亏量的近似所遗漏的部分。记
+$$
+H_p(u)=S-u^2(1-Q_p(u)),\qquad
+K(p)=\frac4\pi\int_0^\infty H_p(u)\,du .
+$$
+当 $u>0$ 时，上述有理夹逼给出 $0\le H_p(u)\le S^2/(u^2+S)$。柯西核的半轴积分给出 $0\le K(p)\le 2S\sqrt S$，也包括 $S=0$。[三次质量界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_bound)
+
+对 $G(a,p)=J_{L+1}(a)S-F(a,p)$，同一余项递推给出更精细的估计
+$$
+0\le C_{L+1}(a)K(p)-G(a,p)\le J_{L+2}(a)S^2 .
+$$
+这里 $G$ 等于 $H_p(u)R_{L+1}(a,u^2)$ 的半轴积分乘以 $4/\pi$。从 $C_{L+1}(a)K(p)$ 中减去 $G$，等于把因子 $R_{L+1}$ 换成 $u^2R_{L+2}$。再用 $0\le u^2H_p(u)\le S^2$ 即得四次界。结论对每个 $a>0$ 和任意固定的有限间距数 $L\ge1$ 成立，允许间距重合或取零。[四次误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubic_quartic_bound)
+
+沿用上面的独立单位速率指数变量和单纯形坐标。令 $Y=\sum_i p_i^2X_i$、$d=L-1$ 及 $f_3(t)=\max(t,0)^{d+3/2}$，则
+$$
+K(p)=\frac{8}{3\sqrt\pi}\,\mathbb E[Y^{3/2}]
+=2\int_{\Delta_d} f_3^{(d)}\!\left(\sum_i w_i p_i^2\right)\,dw .
+$$
+由 $\mathbb E[Y]=S$，$H_p(u)$ 是 $Y-u^2(1-e^{-Y/u^2})=\int_0^Y(1-e^{-t/u^2})\,dt$ 的期望。先对 $u>0$ 积分，得到 $\int_0^Y\sqrt{\pi t}\,dt$。再按径向变量分离，得到同一坐标体积下的单纯形公式，包括平方节点重合或为零的情形。同为 $S=2$ 时，$(1,1)$ 给出 $K=5$，而 $(\sqrt2,0)$ 给出 $K=4\sqrt2$。这两个数直接由有理被积函数算得，区分了二次系数相同的间距形状。把此估计用到实际零点，还需要极点平衡，并与相应深度的截断平衡根作比较。[分数阶矩](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_fractional_moment) · [单纯形公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_simplex_integral)
+
+**四次与五次修正。** 仍取有限的 $L\ge1$、$a>0$、$m\ge0$，沿用 $R_j$、$C_j$、$J_j$ 以及 $Y=\sum_i p_i^2X_i$。设 $h_k=\mathbb E[Y^k]/k!$，其中 $h_0=1$。将指数的前 $k$ 项扣除，再令
+$$
+H_k(u)=u^{2k}\mathbb E\!\left[(-1)^k\left(e^{-Y/u^2}
+             -\sum_{0\le j<k}\frac{(-Y/u^2)^j}{j!}\right)\right],
+\quad
+A_k=\frac4\pi\int_0^\infty H_k(u)R_{L+k}(a,u^2)\,du .
+$$
+这里 $H_0=Q_p$，所以 $A_0=I_L(a,p)$。在 $u>0$ 上，$0\le H_k(u)\le h_k$ 且 $u^2(h_k-H_k(u))=H_{k+1}(u)$。令 $K_k$ 为 $h_k-H_k$ 的正半轴积分乘以 $4/\pi$。当 $k\ge1$ 时，Taylor 积分余项把被积函数写成
+$$
+\mathbb E\!\left[\frac{1}{(k-1)!}\int_0^Y(Y-t)^{k-1}(1-e^{-t/u^2})\,dt\right].
+$$
+先对 $u$ 积分给出 $\sqrt{\pi t}$，再用 Beta 积分。$k=0$ 直接使用半轴亏量公式。将结果代入 $C_{L+k}(a)-R_{L+k}(a,u^2)=u^2R_{L+k+1}(a,u^2)$，得到
+$$
+\begin{aligned}
+K_k&=\frac{2}{\Gamma(k+3/2)}\mathbb E[Y^{k+1/2}],\\
+A_k&=h_kJ_{L+k}(a)-C_{L+k}(a)K_k+A_{k+1},\\
+0&\le A_{k+1}\le h_{k+1}J_{L+k+1}(a).
+\end{aligned}
+$$
+这组等式对每个非负整数 $k$ 成立，允许间距为零或平方节点重合。[高阶积分递推](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence) · [Euler 的 Beta 积分](https://dlmf.nist.gov/5.12.E1)
+
+上文三次修正后的误差 $C_{L+1}(a)K(p)-G(a,p)$ 恰为 $A_2$。两个不同指数坐标的乘积期望为一，单个坐标的平方期望为二，故 $h_2=(S^2+\sum_i p_i^4)/2$。取 $k=2$ 得
+$$
+A_2=\frac{S^2+\sum_i p_i^4}{2}J_{L+2}(a)
+    -\frac{16}{15\sqrt\pi}C_{L+2}(a)\mathbb E[Y^{5/2}]
+    +A_3,\qquad
+0\le A_3\le \frac{\mathbb E[Y^3]}6 J_{L+3}(a).
+$$
+固定 $a,m,L$，将所有间距乘以实数 $\lambda$ 时，前两项分别按 $|\lambda|^4$ 与 $|\lambda|^5$ 缩放，余项上界按 $|\lambda|^6$ 缩放。同为 $S=2$，$(1,1)$ 与 $(\sqrt2,0)$ 的四次系数分别是 $3J_{L+2}(a)$ 与 $4J_{L+2}(a)$。要把这些积分系数用于实际零点位移，还需要同一深度的极点平衡与相应截断根的比较。[四次与五次修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction)
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

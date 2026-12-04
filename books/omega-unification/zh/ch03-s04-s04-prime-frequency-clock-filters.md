@@ -195,7 +195,7 @@ H_C(u)&=\sum_{j=-23}^{23}\operatorname{sinc}(17(u-j)/50)^8 .
 \end{aligned}
 $$
 
-在正半轴，$H_j$ 于框外非正，在框端点恰为零。因而 $S(H_j)>0$ 只可能来自开框内的正贡献。三个偶窗均为整函数，在实轴上取实值，并在每个固定水平带内至少按 $|u|^{-8}$ 衰减，满足引理 5 的检验函数条件。设计小数可用来降低框外的贡献，证明只把它们当多项式系数。复算时输入这些有理数与公式的素数幂、极点和伽马项即可。[设计系数与完整复算程序](../assets/first-two-ordinates-prime-certificate.py)
+在正半轴，$H_j$ 于框外非正，在框端点恰为零。因而 $S(H_j)>0$ 只可能来自开框内的正贡献。三个偶窗均为整函数，在实轴上取实值，并在每个固定水平带内至少按 $|u|^{-8}$ 衰减，满足引理 5 的检验函数条件。设计小数可用来降低框外的贡献，证明只把它们当多项式系数。复算时输入这些有理数与公式的素数幂、极点和伽马项即可。[设计系数与完整复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/first-two-ordinates-prime-certificate.py)
 
 $\operatorname{sinc}(cu)^M$ 的傅里叶变换是 $M$ 个矩形的卷积。记 $B=Mc$、$x_+=\max(x,0)$，其变换为
 
@@ -214,7 +214,7 @@ $$
 
 `CERT` 用 $448$ 位 Arb/Acb 球算术计算有限和。积分用网格步长 $h=1/80$，正半轴分别截于 $R=256$（定位）和 $R=80$（计数），原点取半权。令 $f(z)=H(z)D(z)$，其中 $D$ 延拓为两项 $\psi(1/4\pm iz/2)$ 的均值减去 $\log\pi$。在 $|\operatorname{Im}z|\le1/4$，由 $\psi(w)=\psi(1+w)-1/w$ 和 $\psi(1+w)=-\gamma_{\mathrm E}+\sum_{n\ge1} w/[n(n+w)]$ 得 $|D(z)|\le12+|\operatorname{Re}z|$。同时 $|\operatorname{sinc}(cz)|\le e^{c/4}\min(1,1/(c|\operatorname{Re}z|))$，在实部为零处取该上界的第一支。
 
-将带边积分分为离各窗中心不超过 $V=1/c$ 与超过 $V$ 的两段，所得每条带边的 $\int |f|$ 上界记为 $L$。定位窗中将重根因子按重数拆开后，每个二次因子的模由 $x^2+70^2+1/16$ 控制，计数窗的每个平移项用 $35+|x-j|$ 控制伽马因子。截去的实轴格点用相应递减幂函数的积分上界 $T$ 控制。定位窗在 $|x|\ge R$ 时有 $|P_j(x^2)|\le |x|^{68}$，计数窗尾中各中心距截点至少为 $R-23$。移线后第 $\ell$ 个非零泊松求和频率的贡献至多为 $Le^{-2\pi|\ell|/(4h)}$，所以在 $S(H)$ 的有限球两端各加 $(2L/(e^{40\pi}-1)+T)/(4\pi)$。下载所链接的程序，用 Python 与所列 Python-FLINT 版本运行，即得下列外包区间。[复算程序](../assets/first-two-ordinates-prime-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
+将带边积分分为离各窗中心不超过 $V=1/c$ 与超过 $V$ 的两段，所得每条带边的 $\int |f|$ 上界记为 $L$。定位窗中将重根因子按重数拆开后，每个二次因子的模由 $x^2+70^2+1/16$ 控制，计数窗的每个平移项用 $35+|x-j|$ 控制伽马因子。截去的实轴格点用相应递减幂函数的积分上界 $T$ 控制。定位窗在 $|x|\ge R$ 时有 $|P_j(x^2)|\le |x|^{68}$，计数窗尾中各中心距截点至少为 $R-23$。移线后第 $\ell$ 个非零泊松求和频率的贡献至多为 $Le^{-2\pi|\ell|/(4h)}$，所以在 $S(H)$ 的有限球两端各加 $(2L/(e^{40\pi}-1)+T)/(4\pi)$。下载所链接的程序，用 Python 与所列 Python-FLINT 版本运行，即得下列外包区间。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/first-two-ordinates-prime-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
 
 | 检验和 | 外包区间 |
 | --- | --- |
@@ -284,7 +284,7 @@ $$
 - **质心读数。** 在 $c=111.45$，得 $Q(c)<2691/1000$。窗外那根给出 $B(c)\ge K_h(115-c)=150/2633$，其余窗外项都非负。扣除质心偏差 $1/33750$ 后，得 $D>11590063/421280000$。这一步只用窗内计数、质心围栏与一枚窗外根作为零点输入。
 - **驻点读数。** 在 $c=111.375$，得 $Q(c)<336/125$、$B(c)\ge48/877$，且 $|c-t_*|<1/200$。由 $2\sup|K_{3/4}'|=4/\sqrt3<7/3$，得 $E_{3/4}(t_*)>8/3-336/125+48/877-7/600=19059/877000>1/50$。
 
-复算程序用 $38$ 位区间算术。围道用 $N=128$、$16$ 项 Euler–Maclaurin 展开，周期 Bernoulli 余项小于 $10^{-19}$，在驻点探针处用半径 $1/8$ 的圆盘及 Cauchy 估计控制导数余项。每段二分到 $\zeta$ 的像可证留在一个排零半平面，在可能横穿正实射线的段上核对端点虚部的符号。求 $\psi$ 时先右移 $32$，用带周期 Bernoulli 余项的 Stirling 导数，再逐项递推回来。[复算程序](../assets/two-zero-window-certificate.py) · [mpmath 1.3.0](https://pypi.org/project/mpmath/1.3.0/)
+复算程序用 $38$ 位区间算术。围道用 $N=128$、$16$ 项 Euler–Maclaurin 展开，周期 Bernoulli 余项小于 $10^{-19}$，在驻点探针处用半径 $1/8$ 的圆盘及 Cauchy 估计控制导数余项。每段二分到 $\zeta$ 的像可证留在一个排零半平面，在可能横穿正实射线的段上核对端点虚部的符号。求 $\psi$ 时先右移 $32$，用带周期 Bernoulli 余项的 Stirling 导数，再逐项递推回来。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/two-zero-window-certificate.py) · [mpmath 1.3.0](https://pypi.org/project/mpmath/1.3.0/)
 
 `ARGUED` 对任一已知边界排零的有理窗，$\operatorname{Re}(s)>0$ 上的有限狄利克雷和加极点项给出 $\zeta$ 与 $\zeta'$ 的可收紧围栏。与 $\int_N^\infty x^{-s}dx$ 逐项比较，$\zeta$ 的余项至多 $|s|N^{-\sigma}/\sigma$，其中 $\sigma=\operatorname{Re}(s)$，求导后在余项积分中再用 $x^{-\sigma-1}(1+|s|\log x)$ 控制。紧围道上可细分到分母离零，再逐步收紧矩积分。只要 $D>0$，最终就会得到正有理下界。
 
@@ -463,11 +463,11 @@ $$
 \end{aligned}
 $$
 
-将两个证书程序下载到同一目录，用 Python 和 python-flint 0.9.0 先运行 `first-two-ordinates-prime-certificate.py`，再运行 `centered-gaussian-mirror-certificate.py`。后一程序读取前一程序的两个标定框。若两种制备各自报告的读数差均值的总绝对误差小于 $0.05565$，则正序的共用报告仍严格大于独立报告。[吉南–韦伊公式，引理 5](https://arxiv.org/abs/1309.1526v1) · [首两枚纵坐标的证书](../assets/first-two-ordinates-prime-certificate.py) · [高斯平方差的证书](../assets/centered-gaussian-mirror-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/)
+将两个证书程序下载到同一目录，用 Python 和 python-flint 0.9.0 先运行 `first-two-ordinates-prime-certificate.py`，再运行 `centered-gaussian-mirror-certificate.py`。后一程序读取前一程序的两个标定框。若两种制备各自报告的读数差均值的总绝对误差小于 $0.05565$，则正序的共用报告仍严格大于独立报告。[吉南–韦伊公式，引理 5](https://arxiv.org/abs/1309.1526v1) · [首两枚纵坐标的证书](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/first-two-ordinates-prime-certificate.py) · [高斯平方差的证书](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/centered-gaussian-mirror-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/)
 
 `ARGUED / CERT` 固定抽样权律，只把标定换为盒中心给出的 $\widehat m,\widehat d$。若角变化为 $\varepsilon(\gamma)$，由 $f,g$ 的 Lipschitz 常数至多 $1$，以及 $|f|\le1$、$|g|\le1/2$，可得 $|\Delta_{\rm new}-\Delta|\le6\mathbb E|\varepsilon|$。两标定参数各改变至多 $3\times10^{-9}$，且 $d,\widehat d>3.44$、$m<18$。将两条仿射标定相减，得到 $|\varepsilon(G)|\le\delta\bigl(|G-m|\,|\widehat d-d|/(d\widehat d)+|\widehat m-m|/\widehat d\bigr)$。同窗的 $\mathbb E G^2\le247$ 给出 $\mathbb E|G-m|<34$，故标定替代引起的差值变化小于 $6\cdot0.65(34/3.44^2+1/3.44)\cdot3\times10^{-9}<3.71\times10^{-8}$。上面的区间已包住真实纵坐标在各盒内引起的权重变化。差值包围区间 $288pq/125\pm(4r-2r^2)$ 的下、上端分别大于 $0.11131724549$ 和小于 $0.37839417604$，因此即使改用盒中心标定，原来的 $0.11130<\Delta_{\rm new}<0.37842$ 仍成立。[同窗二阶矩](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments)
 
-`ARGUED / CERT` 若边缘律集中在一个相位，差为零。若边缘律只含这两个居中相位，令 $p,q$ 为该两点律的概率，则 $\Delta=288pq/125>0$。如果把两臂所有角共同平移 $\phi$，两点公式变为 $4pq\cos\phi\cos(2\phi)\sin\delta\sin(2\delta)$。取 $\phi=\pi/4$ 得零，取 $\phi=\pi/3$ 得负值。即使保留居中和逐份高斯权，合成高度 $1,3,5$ 取重数 $1,8,8$ 时，第三相位 $3\delta$ 给出 $(\sin(3\delta),\cos(3\delta))=(117/125,-44/125)$。无序对 $(1,3),(1,5),(3,5)$ 的差乘积依次为 $144/125,451584/1953125,-531216/1953125$，代入归一化质量得 $-0.029335<\Delta<-0.029334$。真实谱的正号由标定与剩余质量界一起保证。[合成输入的区间复算](../assets/centered-gaussian-mirror-certificate.py)
+`ARGUED / CERT` 若边缘律集中在一个相位，差为零。若边缘律只含这两个居中相位，令 $p,q$ 为该两点律的概率，则 $\Delta=288pq/125>0$。如果把两臂所有角共同平移 $\phi$，两点公式变为 $4pq\cos\phi\cos(2\phi)\sin\delta\sin(2\delta)$。取 $\phi=\pi/4$ 得零，取 $\phi=\pi/3$ 得负值。即使保留居中和逐份高斯权，合成高度 $1,3,5$ 取重数 $1,8,8$ 时，第三相位 $3\delta$ 给出 $(\sin(3\delta),\cos(3\delta))=(117/125,-44/125)$。无序对 $(1,3),(1,5),(3,5)$ 的差乘积依次为 $144/125,451584/1953125,-531216/1953125$，代入归一化质量得 $-0.029335<\Delta<-0.029334$。真实谱的正号由标定与剩余质量界一起保证。[合成输入的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/centered-gaussian-mirror-certificate.py)
 
 `MODEL` 以 Ω 的三元比较为背景，局部标架中的有理伴随作用把双侧不变保真度落实为射线间的归一化平方内积。首两角的 $x$、$y$ 转动分别由齐次整数旋子 $(3,\pm1,0,0)$、$(3,0,\pm1,0)$ 经 $v\mapsto a v\bar a/\lVert a\rVert^2$ 给出。D.10 另一个以 $e_z$ 入射的半转例中，有向端点 $+k,-k$ 在 `RayEquiv` 下属于同一射线，因而任一固定平方读头在该例的四种端点选择上同读。全谱的转角和抽样律是本例指定的实角模型。§38.18.2 的等弧长恒速比较需要给定路径与速率，§38.18.4 的原生门制备需要给定门址字与采样律。[Ω 的母公理](https://github.com/the-omega-institute/trureturing-books/blob/c758179a8f9df324c2a5da425d0ffd294b63aedd/books/omega-math/zh/ch01-axiom-omega-and-cic.md?plain=1#L96-L112) · [无根号伴随作用](https://github.com/the-omega-institute/trureturing-books/blob/c758179a8f9df324c2a5da425d0ffd294b63aedd/books/omega-math/zh/ch05-rational-cayley-rotations.md?plain=1#L214-L235) · [平方投影、半转例与门限制](appendix-a-cayley-label-information.md#ou-cayley-squared-orthogonal-projections) · [恒速弧长与原生门，§38.18](https://github.com/the-omega-institute/trureturing-books/blob/c758179a8f9df324c2a5da425d0ffd294b63aedd/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
 
@@ -479,7 +479,7 @@ $$
 
 在共用制备 $P$ 中，三只探针共用一个纵坐标。在重抽制备 $Q$ 中，每只探针独立从同一纵坐标律抽取一次，并用自己的纵坐标驱动两段旋转。给定所有抽到的高度后，三次点击独立。每组提交三位的通过数 $K$、全通过指示量，或奇数指示量。同一种制备贯穿所有独立组，先验各半。
 
-`CERT` 使最优平均误判率不超过 $5\%$ 的最少组数如下。Haar 栏在每次抽取时以一对独立均匀的圆周相位替代一个纵坐标所给的两角，组内仍按上述规则复用或重抽整对相位。[区间证书程序](../assets/three-axis-gaussian-count-certificate.py)
+`CERT` 使最优平均误判率不超过 $5\%$ 的最少组数如下。Haar 栏在每次抽取时以一对独立均匀的圆周相位替代一个纵坐标所给的两角，组内仍按上述规则复用或重抽整对相位。[区间证书程序](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/three-axis-gaussian-count-certificate.py)
 
 | 每组保留的报告 | 高斯零点窗 | 双角乘积 Haar |
 | --- | ---: | ---: |
@@ -512,7 +512,7 @@ $$
 
 在乘积 Haar 下，两种制备的每个单轴和任意两轴的有向矩皆为零，$d_P=1/4$、$d_Q=0$。四格分别为 $(3,15,9,5)/32$ 和 $(4,12,12,4)/32$，似然比在同一奇偶类内相同。奇数率为 $5/8,1/2$，全通过率为 $5/32,1/8$。由实际零点得到这一 Haar 比照时，按重数等权抽取 $0<\gamma\le T$ 后令 $T\to\infty$。唯一分解保证 $ma+nb\ne0$ 对每个非零整数对 $(m,n)$ 成立，固定频率 Landau 和与 Weyl 判据遂给出双角等分布。固定高斯窗则逐频取实际谱的加权均值。[固定频率 Landau 和](appendix-c.md#尖截断的陆道和)
 
-`CERT` 在这个高斯窗中，共用制备 $P$ 的前两轴有向点击协方差为 $C-AB\approx0.0114640582745633$，独立重抽制备 $Q$ 的该协方差为零。下表每格的误差小于 $2\times10^{-18}$。[区间证书程序](../assets/three-axis-gaussian-count-certificate.py)
+`CERT` 在这个高斯窗中，共用制备 $P$ 的前两轴有向点击协方差为 $C-AB\approx0.0114640582745633$，独立重抽制备 $Q$ 的该协方差为零。下表每格的误差小于 $2\times10^{-18}$。[区间证书程序](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/three-axis-gaussian-count-certificate.py)
 
 | 制备 | $K=0$ | $K=1$ | $K=2$ | $K=3$ |
 | --- | ---: | ---: | ---: | ---: |
@@ -528,7 +528,7 @@ $$
 
 可以忽略最后一组，故 $E_m$ 随 $m$ 非增。完整计数先固定 $K=0,3$ 的出现数 $i,j$。在 $P$ 下，余下 $m-i-j$ 组中 $K=1$ 的次数服从参数 $p_1/(p_1+p_2)$ 的二项律，$Q$ 下同理。对数似然比关于该次数是线性的，可对两律分别求判错的一侧二项尾。全通过和奇偶各直接用两格求和。若两种制备的单组报告律在总变差内各偏离至多 $\delta$，则乘积耦合和有界损失给出最优风险的偏差至多 $m\delta$。
 
-`CERT` 表中高斯窗的三个最少组数，在前一组及该组的风险中心依次为 $(0.0500042667934,0.0499994411656)$、$(0.0500009605023,0.0499971745943)$、$(0.0500008415630,0.0499993745542)$，每项半宽可取 $10^{-7}$。完整计数保留 $981\le i\le1935$、$2547\le j\le3905$。每条条件二项尾保留在均值的下取整两侧各 $470$ 步内的整数。边缘与条件二项尾的 Hoeffding 界合计给出不足 $2\times10^{-10}$ 的遗漏风险，区间运算同时核对了全部用到的似然分界取整。Haar 的奇偶与全通过两对相邻风险分别为 $(0.050296794389,0.049982730732)$ 和 $(0.050014714399,0.049900402426)$，各取半宽 $10^{-11}$。[区间证书程序](../assets/three-axis-gaussian-count-certificate.py)
+`CERT` 表中高斯窗的三个最少组数，在前一组及该组的风险中心依次为 $(0.0500042667934,0.0499994411656)$、$(0.0500009605023,0.0499971745943)$、$(0.0500008415630,0.0499993745542)$，每项半宽可取 $10^{-7}$。完整计数保留 $981\le i\le1935$、$2547\le j\le3905$。每条条件二项尾保留在均值的下取整两侧各 $470$ 步内的整数。边缘与条件二项尾的 Hoeffding 界合计给出不足 $2\times10^{-10}$ 的遗漏风险，区间运算同时核对了全部用到的似然分界取整。Haar 的奇偶与全通过两对相邻风险分别为 $(0.050296794389,0.049982730732)$ 和 $(0.050014714399,0.049900402426)$，各取半宽 $10^{-11}$。[区间证书程序](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/three-axis-gaussian-count-certificate.py)
 
 `ARGUED / CERT` 复算时用 D.9 的 $Z_0(t)$ 作 $W(t)$，以 $W(t)/W(0)$ 归一化十二个频率。对偶测试 $h_t(u)=e^{-u^2/128}\cos(tu)$，文献的吉南–韦伊公式给出
 
@@ -543,7 +543,7 @@ $$
 
 素数幂保留到 $404$。余项有 $\ell=\log n>6$、$|t|<1.8$，故 $32(\ell-|t|)^2>16\ell+450$。用 $\log n\le\sqrt n$ 放大权重，再用 $\sum_{n>404}n^{-16}\le\int_{404}^{\infty}x^{-16}\,dx$，双侧素数尾小于 $10^{-200}$。在 $[0,96]$ 上用步长 $1/64$ 的梯形和。沿用 D.9 的 digamma 条带界，乘入 $\cos(tu)$ 后两侧边界积分之和仍小于 $10^{10}$，无限网格误差至多 $10^{10}/(e^{32\pi}-1)$。实轴余节点及末节点半权由 $(14+u)e^{-u^2/128}$ 的尾积分与首项界定。每项 $W(t)$ 扩大 $10^{-21}$ 足以覆盖这些误差，$W(0)\approx0.250113858767854421352$。冻结的紧支撑显式公式要求两个收敛输入，积分 Mangoldt 接口要求 $y>0$。此处高斯代入使用文献公式。[D.9 的归一化与条带界](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments) · [Carneiro、Chandee 和 Milinovich（2013），引理 5](https://arxiv.org/abs/1309.1526v1) · [紧支撑接口](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Weil/ZetaBridge/ClassicExplicitFormula.lean#L138) · [积分 Mangoldt 接口](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.lean#L280)
 
-用 Python 和 python-flint 0.9.0 运行 `three-axis-gaussian-count-certificate.py`。程序另从光谱端直接展开八个有标签事件。第 $14,15$ 枚正零点夹住 $T=64$，而 $\gamma^2e^{-\gamma^2/128}$ 在 $\gamma\ge64$ 递减。用 $1/\gamma^2$ 求和上界乘 $T^2e^{-T^2/128}$，未归一化的高斯尾权小于 $4.60\times10^{-13}$。这个独立包围覆盖表中每格，较窄的区间来自素数侧。三次点击的联合律和组间独立都是制备条件。原生门的有向平均值标定只约束一阶读数，实现这里的试验还需标定联合点击和同一钟时。[证书程序](../assets/three-axis-gaussian-count-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [Brent、Platt 和 Trudgian，引理 1 与例 1](https://doi.org/10.1090/mcom/3652) · [原生门的一阶标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
+用 Python 和 python-flint 0.9.0 运行 `three-axis-gaussian-count-certificate.py`。程序另从光谱端直接展开八个有标签事件。第 $14,15$ 枚正零点夹住 $T=64$，而 $\gamma^2e^{-\gamma^2/128}$ 在 $\gamma\ge64$ 递减。用 $1/\gamma^2$ 求和上界乘 $T^2e^{-T^2/128}$，未归一化的高斯尾权小于 $4.60\times10^{-13}$。这个独立包围覆盖表中每格，较窄的区间来自素数侧。三次点击的联合律和组间独立都是制备条件。原生门的有向平均值标定只约束一阶读数，实现这里的试验还需标定联合点击和同一钟时。[证书程序](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/three-axis-gaussian-count-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [Brent、Platt 和 Trudgian，引理 1 与例 1](https://doi.org/10.1090/mcom/3652) · [原生门的一阶标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
 :::
 
 对于给定纵标对的四次点击，即使每组三次带标签边缘律完全准确，第四阶相位信号仍可被校准误差抹去。[四次点击的计数锐界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-four-click-calibration-thresholds)区分共用校准函数和两种制备各自拟合的条件总变差预算。

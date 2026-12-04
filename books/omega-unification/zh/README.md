@@ -94,3 +94,5 @@
 - **偏重离散引力、相对论运动学与跨分支动力学约束的读者**，可将第四卷（第十章至第十一章）与第十三章的 $529$ 面双钟绕数阶梯、以及[附录 F](appendix-f.md)（热核真空歧义）、[附录 G](appendix-g.md)（旋量霍普夫与固有时）和[附录 H](appendix-h.md)（雷吉稳定域与反射正性）对照阅读，观察曲率窗口如何与味坐标 $|c|$ 联手把允许的相位环面压缩到万分之二以下。
 
 [附录 A](appendix-a.md)索引固定快照 `ba0ac953` 中的计算证书、复算脚本和校验命令，[附录 B.5](appendix-b-known-physics-atlas.md)给出全书与十大已知物理支柱的全景对照。现在，让我们卸下一切关于“大统一理应如此”的先验幻想，从一颗在非负卦限恰有十九个整数坐标点的小球出发，步入[第一章 十九点贝伦德球壳与二十二独立频率](ch01-behrend-shell-and-frequencies.md)。
+
+如需复算，书中的 `experiments/` 命令从[实验仓固定版本](https://github.com/the-omega-institute/trureturing-experiments/tree/815c80146c81a4ca4ab1e89093edbd73758866b6)的根目录运行。

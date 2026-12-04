@@ -48,21 +48,21 @@ $$
 
 <a id="mirror-arc-qomega-three-clock-readout"></a>
 
-在上节两种有理时钟模型中，任选两个时刻，保真度读数都相同。若观察者能同时保存三份按指定时刻制备的时钟态，分辨翻面就有了一个直接测法。将控制位置于正叠加态，按控制位循环置换三份寄存器，再沿 $X$ 轴读控制位。对于三个纯态投影 $P_i,P_j,P_k$，读到正号的概率为 $(1+\operatorname{Re}\operatorname{Tr}(P_iP_jP_k))/2$，因为循环置换对乘积态的期望值正好将三个投影首尾相接取迹。
+`ARGUED` 在上节两种有理时钟模型中，任选两个时刻，保真度读数都相同。若观察者能同时保存三份按指定时刻制备的时钟态，分辨翻面就有了一个直接测法。将控制位置于正叠加态，按控制位循环置换三份寄存器，再沿 $X$ 轴读控制位。对于三个纯态投影 $P_i,P_j,P_k$，读到正号的概率为 $(1+\operatorname{Re}\operatorname{Tr}(P_iP_jP_k))/2$，因为循环置换对乘积态的期望值正好将三个投影首尾相接取迹。
 
-把三个时刻在 $65$ 拍圆周上依次排开，记三个正间隔为 $a,b,c$。当且仅当三个间隔都不超过 $32$ 拍时，两种模型给出相反的三点积符号。此时正号概率之差的绝对值是 $(65-2a)(65-2b)(65-2c)/65^3$。将最长间隔的一拍移给最短间隔，只要二者原来至少相差两拍，乘积就严格上升。于是最灵敏的位置恰是按 $21,22,22$ 拍间隔分布的 $65$ 组。例如选 $0,22,43$，矩形窗口和翻面时钟的正号概率依次为 $142384/274625$ 和 $132241/274625$。这里优化的是上述循环置换测量可选的三个时刻。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407340830)
+`ARGUED` 把三个时刻在 $65$ 拍圆周上依次排开，记三个正间隔为 $a,b,c$。当且仅当三个间隔都不超过 $32$ 拍时，两种模型给出相反的三点积符号。此时正号概率之差的绝对值是 $(65-2a)(65-2b)(65-2c)/65^3$。将最长间隔的一拍移给最短间隔，只要二者原来至少相差两拍，乘积就严格上升。于是最灵敏的位置恰是按 $21,22,22$ 拍间隔分布的 $65$ 组。例如选 $0,22,43$，矩形窗口和翻面时钟的正号概率依次为 $142384/274625$ 和 $132241/274625$。这里优化的是上述循环置换测量可选的三个时刻。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407340830)
 
 <a id="mirror-arc-qomega-half-catalyst"></a>
 
-令 $J$ 为有理矩阵，$A=I+J$，$J^\top=-J,\ J^2=-I$。扩充一个二态观察者，允许它与数据共同执行有理正交操作。取 $W=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ 和 $U=(W\otimes A)/2$。这里把允许操作从数据上的原生门扩展到联合有理正交门。设 $T=A/\sqrt2$，则每一次使用都有 $U=(W/\sqrt2)\otimes T$，因而所有输入数据都经历 $\rho\mapsto A\rho A^\top/2$，任一纯有理输入与其输出的保真度均为 $1/2$。两因子的列互相正交、模方都是 $2$，于是 $U$ 正交且 $U^2=I\otimes J$。初始记忆 $[1:0]$ 第一拍到 $[1:1]$，第二拍回到 $[1:0]$，数据恰好转过一次正交。若每个输入 $x$ 在同一纯有理记忆射线 $[a]$ 上操作后都要求还回 $[a]$ 且与数据分离，则 $U(a\otimes x)=a\otimes Bx$。取 $a$ 的任一非零有理坐标，从对应输出块除以该坐标就得到有理线性 $B$。联合保范时两端的 $\|a\|^2$ 抵消，$B$ 保范，故有理数据的保真度是有理平方，无法恒为 $1/2$。
+`MODEL` 令 $J$ 为有理矩阵，$A=I+J$，$J^\top=-J,\ J^2=-I$。扩充一个二态观察者，允许它与数据共同执行有理正交操作。取 $W=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ 和 $U=(W\otimes A)/2$。这里把允许操作从数据上的原生门扩展到联合有理正交门。设 $T=A/\sqrt2$，则每一次使用都有 $U=(W/\sqrt2)\otimes T$，因而所有输入数据都经历 $\rho\mapsto A\rho A^\top/2$，任一纯有理输入与其输出的保真度均为 $1/2$。两因子的列互相正交、模方都是 $2$，于是 $U$ 正交且 $U^2=I\otimes J$。初始记忆 $[1:0]$ 第一拍到 $[1:1]$，第二拍回到 $[1:0]$，数据恰好转过一次正交。若每个输入 $x$ 在同一纯有理记忆射线 $[a]$ 上操作后都要求还回 $[a]$ 且与数据分离，则 $U(a\otimes x)=a\otimes Bx$。取 $a$ 的任一非零有理坐标，从对应输出块除以该坐标就得到有理线性 $B$。联合保范时两端的 $\|a\|^2$ 抵消，$B$ 保范，故有理数据的保真度是有理平方，无法恒为 $1/2$。
 
-若初始记忆是混态，可每拍原样返还。固定上述操作，在实对称有理密度矩阵中，恰是 $D_t=(I+tW)/2,\ t\in\mathbb Q,\ 2t^2\le1$ 满足这个条件。具体地，设 $D=\left(\begin{smallmatrix}p&q\\q&1-p\end{smallmatrix}\right)$。记忆复原等价于与 $W$ 对易，因此 $2p-1=2q=t$。此时 $\det D=(1-2t^2)/4$，给出所列正性范围。故每一次都有 $U(D_t\otimes\rho)U^\top=D_t\otimes A\rho A^\top/2$。记忆的线性熵为 $1/2-t^2$。若 $t=a/b$ 是最简分数，$b^2-2a^2$ 是正整数，所以线性熵至少为 $1/(2b^2)$。佩尔方程 $b^2-2a^2=1$ 在 $t=2/3,12/17,70/99,\ldots$ 上取等，给出可复用记忆的算术精度成本。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407695893)
+`ARGUED` 若初始记忆是混态，可每拍原样返还。固定上述操作，在实对称有理密度矩阵中，恰是 $D_t=(I+tW)/2,\ t\in\mathbb Q,\ 2t^2\le1$ 满足这个条件。具体地，设 $D=\left(\begin{smallmatrix}p&q\\q&1-p\end{smallmatrix}\right)$。记忆复原等价于与 $W$ 对易，因此 $2p-1=2q=t$。此时 $\det D=(1-2t^2)/4$，给出所列正性范围。故每一次都有 $U(D_t\otimes\rho)U^\top=D_t\otimes A\rho A^\top/2$。记忆的线性熵为 $1/2-t^2$。若 $t=a/b$ 是最简分数，$b^2-2a^2$ 是正整数，所以线性熵至少为 $1/(2b^2)$。佩尔方程 $b^2-2a^2=1$ 在 $t=2/3,12/17,70/99,\ldots$ 上取等，给出可复用记忆的算术精度成本。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407695893)
 
 <a id="mirror-arc-qomega-diagonal-observer-floor"></a>
 
-若记忆只保存经典概率，增加位置能否让它以更高纯度反复执行同一半步？设记忆在固定位置基中为 $D=\operatorname{diag}(p_1,\dots,p_k)$，各 $p_i$ 为有理数。要求对任意数据 $\rho$，有理正交联合操作都将 $D\otimes\rho$ 送到 $D\otimes A\rho A^\top/2$，其中 $A=I+J$。恰当且充分的条件是每个正概率值都出现偶数次。
+`ARGUED` 若记忆只保存经典概率，增加位置能否让它以更高纯度反复执行同一半步？设记忆在固定位置基中为 $D=\operatorname{diag}(p_1,\dots,p_k)$，各 $p_i$ 为有理数。要求对任意数据 $\rho$，有理正交联合操作都将 $D\otimes\rho$ 送到 $D\otimes A\rho A^\top/2$，其中 $A=I+J$。恰当且充分的条件是每个正概率值都出现偶数次。
 
-输入最大混合数据可知，联合操作与 $D\otimes I$ 对易，因此保留每个正概率 $p$ 的坐标子空间 $E_p$ 与数据构成的子空间。接着输入坐标射线 $e$，比较变换前后的支撑。在 $E_p\otimes\mathbb Re$ 上，联合算符只能取 $h\otimes e\mapsto Ch\otimes Ae$，其中 $C$ 是有理方阵，因为输出与 $Ae$ 均有有理坐标。保范要求 $2C^\top C=I_m,\ m=\dim E_p$，故 $(\det C)^2=2^{-m}$ 的 $2$ 进赋值强制 $m$ 为偶数。反向构造将同概率位置两两配对，每一对采用上一节的联合算符，零概率部分可取恒等。于是 $p_{\max}\le1/2$，线性熵 $1-\operatorname{Tr}D^2\ge1/2$，等权的两个位置达到下界。容许位置相干后，上节的有理二态记忆 $D_{2/3}$ 只需 $1/18$ 的线性熵就能逐拍复原。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407813694)
+`ARGUED` 输入最大混合数据可知，联合操作与 $D\otimes I$ 对易，因此保留每个正概率 $p$ 的坐标子空间 $E_p$ 与数据构成的子空间。接着输入坐标射线 $e$，比较变换前后的支撑。在 $E_p\otimes\mathbb Re$ 上，联合算符只能取 $h\otimes e\mapsto Ch\otimes Ae$，其中 $C$ 是有理方阵，因为输出与 $Ae$ 均有有理坐标。保范要求 $2C^\top C=I_m,\ m=\dim E_p$，故 $(\det C)^2=2^{-m}$ 的 $2$ 进赋值强制 $m$ 为偶数。反向构造将同概率位置两两配对，每一对采用上一节的联合算符，零概率部分可取恒等。于是 $p_{\max}\le1/2$，线性熵 $1-\operatorname{Tr}D^2\ge1/2$，等权的两个位置达到下界。容许位置相干后，上节的有理二态记忆 $D_{2/3}$ 只需 $1/18$ 的线性熵就能逐拍复原。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407813694)
 
 ## 连续测量与未读取的结果
 
@@ -178,9 +178,9 @@ $$
 
 <a id="mirror-arc-qomega-ordered-octant-chirality"></a>
 
-**看不到绝对方位时，观察者怎样认出八分球三顶点的取向？** 在三个带顺序的位置各制备一份量子比特，将两种等先验的三元组编码为布洛赫方向 $(e_1,e_2,\pm e_3)$。三份态共用从 $24$ 个保定向带号坐标置换中均匀抽取的一个旋转。记 $\chi=\sum_{\pi\in S_3}\operatorname{sgn}(\pi)\,\sigma_{\pi(1)}\otimes\sigma_{\pi(2)}\otimes\sigma_{\pi(3)}$，其中 $\sigma_1,\sigma_2,\sigma_3$ 为三个泡利矩阵。两个平均密度之差为 $\chi/24$；单位置与双位置读数完全相同。$\chi$ 的特征值为 $2\sqrt3,-2\sqrt3,0$，重数依次为 $2,2,4$，所以三位置联合测量的最佳判对率为 $1/2+\sqrt3/12$。
+**看不到绝对方位时，观察者怎样认出八分球三顶点的取向？** `MODEL` 在三个带顺序的位置各制备一份量子比特，将两种等先验的三元组编码为布洛赫方向 $(e_1,e_2,\pm e_3)$。三份态共用从 $24$ 个保定向带号坐标置换中均匀抽取的一个旋转。记 $\chi=\sum_{\pi\in S_3}\operatorname{sgn}(\pi)\,\sigma_{\pi(1)}\otimes\sigma_{\pi(2)}\otimes\sigma_{\pi(3)}$，其中 $\sigma_1,\sigma_2,\sigma_3$ 为三个泡利矩阵。两个平均密度之差为 $\chi/24$；单位置与双位置读数完全相同。$\chi$ 的特征值为 $2\sqrt3,-2\sqrt3,0$，重数依次为 $2,2,4$，所以三位置联合测量的最佳判对率为 $1/2+\sqrt3/12$。
 
-若测量可分离，在归一到迹一的乘积效应上，$\chi$ 的期望是三个布洛赫向量组成的行列式，绝对值至多为一。沿三条坐标轴分别测量再读取三个正负结果的乘积，恰达到最佳判对率 $7/12$。若转动只在四面体群的 $12$ 个元素内均匀抽取，则三项偶置换泡利积两两反对易，联合与可分离的最佳判对率分别升至 $1/2+\sqrt3/6$ 和 $2/3$。回到 $24$ 个转动，把初态换成任意三个定向单位布洛赫向量并与其镜像比较，两种测量超过随机猜测的概率分别为 $\sqrt{\det G}/(4\sqrt3)$ 和 $\sqrt{\det G}/12$。这里 $G$ 是三个向量的格拉姆矩阵。把这项取向判别解释为物理空间的宇称实验，还需规定器件如何制备镜像。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7408890212)
+`ARGUED` 若测量可分离，在归一到迹一的乘积效应上，$\chi$ 的期望是三个布洛赫向量组成的行列式，绝对值至多为一。沿三条坐标轴分别测量再读取三个正负结果的乘积，恰达到最佳判对率 $7/12$。若转动只在四面体群的 $12$ 个元素内均匀抽取，则三项偶置换泡利积两两反对易，联合与可分离的最佳判对率分别升至 $1/2+\sqrt3/6$ 和 $2/3$。回到 $24$ 个转动，把初态换成任意三个定向单位布洛赫向量并与其镜像比较，两种测量超过随机猜测的概率分别为 $\sqrt{\det G}/(4\sqrt3)$ 和 $\sqrt{\det G}/12$。这里 $G$ 是三个向量的格拉姆矩阵。把这项取向判别解释为物理空间的宇称实验，还需规定器件如何制备镜像。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7408890212)
 
 <a id="mirror-arc-qomega-parity-volume-permanent"></a>
 
@@ -720,139 +720,6 @@ $$
 
 `ARGUED` 若存在等距的正权采样，六十三个非恒定余弦矩应全为零，故多项式均值为零，与逐点正性冲突。这一门槛针对任意六十四个独立系数。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
 
-## 从费耶尔谱测量路径亏量
-
-<a id="mirror-arc-qomega-route-li-deficit"></a>
-
-**在两条原生弧上，可以把黎曼零点的正性具体读成什么？** `MODEL / ARGUED` 采用书中核验的[经典黎曼猜想](lean:D5/S3/Zeros/GRH.riemannHypothesis)，对每个非平凡零点取 $z_\rho=1-1/\rho$。它的模为一，所以 $C=\operatorname{Re}z_\rho^n$ 落在 $[-1,1]$。在[切向探针辨路实验](#mirror-arc-qomega-route-copy-count)开始前，以概率 $(1+C)/2$ 取切向 $e_2$，其余取 $e_3$。同一组副本共用这一次选择和那一枚隐藏旋子。两种初始切向对交换两路的输出轴，因此两路密度矩阵之差恰乘上 $C$。固定原有结果标签，辨路成功率为 $1/2+g_t C$；若知道标定值并可对调结果标签，最佳值为 $1/2+g_t|C|$。
-
-以确定切向时的 $1/2+g_t$ 为基准，把固定读法的成功率亏额按共轭零点成对、计重数相加，得到
-
-$$
- \sum_{\rho} g_t(1-\operatorname{Re}z_\rho^n)=g_t\lambda_n .
-$$
-
-每个亏额非负，远处衰减为 $O_n(|\operatorname{Im}\rho|^{-2})$。等式右侧的 $\lambda_n$ 是经典李系数，左侧是跨标定的总和。这里把算术相位写进制备概率，是实验明定的输入。
-
-`NUM` 固定读法第一次值得交换标签发生在 $n=23$。正零点的相位 $\theta_j=2\arctan(1/(2\gamma_j))$ 随高度递减，首个相位满足 $\pi/(2\theta_1)=22.2120321\ldots$。在 $n=23$ 时 $23\theta_1<\pi$ 且 $23\theta_2<\pi/2$，故恰有最低的共轭一对要对换。取两份态，$g_2=1/8$。第 $22$ 阶两种总亏额同为 $1.31233102\ldots$，第 $23$ 阶分别为 $1.42627148\ldots$ 和 $1.39842403\ldots$。这些总量由 $\log\xi(1/(1-u))$ 的系数独立算得。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397473720)
-
-<a id="mirror-arc-qomega-route-fejer-estimator"></a>
-
-**按原来的持续零点条目分布抽样，能否用有界的原生读数估计同一个李系数？** `MODEL / ARGUED` 可以，条件是能独立选择所需的有限谐波制备，并保留设置标签和事后评分的真实路线记录。前段的李恒等式是跨标定的无权总和；按概率抽读同阶亏额，则得到带权均值。有限 Fejér 展开将这个权重精确吸收到已知系数中，每批只需制备一个谐波、读取一次固定的二值探测器。
-
-固定整数 $n\ge1,t\ge2$ 和宽度 $b>0$。以 $o$ 标记每一个非平凡零点的带符号解析条目，重零点按重数逐项保留。由前段引入的 RH，写 $\rho_o=1/2+i\gamma_o$，令随机条目 $O$ 服从原来的完整持续分布
-
-$$
-\begin{aligned}
-p_o&=\Pr(O=o)=\frac{A}{b^2+\gamma_o^2},\qquad
-A=\frac{b}{Z_b(0)}>0,\qquad \sum_o p_o=1,\\
-\theta_o&=2\arctan\frac1{2\gamma_o},\qquad
-C_j(o)=\cos(j\theta_o),\qquad d_j(o)=1-C_j(o).
-\end{aligned}
-$$
-
-这里 $A$ 是已知的原归一化常数，正负纵标及每个重数都不合并。$\lambda_n=\sum_o d_n(o)$ 沿用前段的实李系数约定，即正纵标计重数之和的两倍；下文证明此实级数收敛。
-
-把制备权限明确记为 $H_{\rm fin}$：从与 $O$ 独立的有限抽签中选一个设置 $J$；给定 $O=o,J=j$，以概率 $(1+C_j(o))/2$ 取切向 $e_2$，否则取 $e_3$。这一切向只抽一次，两路用同一制备律、先验各半；一枚独立均匀八卦旋子与切向选择一起由全部 $t$ 份自旋共享。制备侧可读取条目来设置这枚硬币。探测器固定，不获知 $O,J$ 或真实路线，先给出路线猜测；之后才用保留的真实路线计算正确性位 $U\in\{0,1\}$，用保留的 $J$ 评分。未选谐波没有测量结果，也不抽样基准路线或假定跨谐波耦合。
-
-令 $\delta=b^2-1/4$，定义完全已知的系数
-
-$$
-\begin{aligned}
-a_0&=n+2\delta,\qquad
-a_j=2(n-j)\quad(1\le j<n),\qquad a_n=-2\delta,\\
-S_n&=\sum_{j=1}^n|a_j|=n(n-1)+2|\delta|,\qquad
-c=\frac{g_t a_0}{2A}.
-\end{aligned}
-$$
-
-当 $S_n>0$ 时，只在 $a_j\ne0$ 的设置中以概率 $|a_j|/S_n$ 抽取 $J$。用[原八卦辨路实验](#mirror-arc-qomega-route-copy-count)的同一个 $g_t$，实际收益和结论是
-
-$$
-\begin{aligned}
-X&=c+\frac{S_n}{2A}\operatorname{sgn}(a_J)(U-1/2),\\
-X&\in\left\{c-\frac{S_n}{4A},\ c+\frac{S_n}{4A}\right\},\\
-\mathbb E[X\mid O=o]&=\frac{g_t d_n(o)}{p_o},\qquad
-\mathbb E X=g_t\lambda_n,\qquad
-\operatorname{Var}X\le\frac{S_n^2}{16A^2}.
-\end{aligned}
-$$
-
-所以 $X/g_t$ 估计 $\lambda_n$，方差至多 $S_n^2/(16A^2g_t^2)$。系数不使用未知的 $\lambda_n$，收益可以为负，并非成功概率。这个高度一致的界针对固定的 $n,t$。
-
-**固定探测器怎样产生评分位？** 沿用上述八卦实验的投影 $P_a$。给两条路线选定标签，使轴向输入的平均态为 $\sigma_0=(P_y+P_z)/4$、$\sigma_1=(P_x+P_y)/4$。令 $D_t=\sigma_0-\sigma_1=(P_z-P_x)/4$。前段完整的重叠奇异值计算给出 $\|D_t\|_1=4g_t$，包含奇偶份数和重叠为零或一的情形，不改变旋子分布。共享切向硬币后，两路为 $\tau_0(C)=(\sigma_0+\sigma_1)/2+CD_t/2$、$\tau_1(C)=(\sigma_0+\sigma_1)/2-CD_t/2$。取 $Q_t=\operatorname{sgn}D_t$，在核上取零；测量效应 $M=(I+Q_t)/2$ 猜路线零，$I-M$ 猜路线一。在核上这就是公平抽签。由 $\operatorname{Tr}D_t=0$ 和 $\operatorname{Tr}(Q_tD_t)=\|D_t\|_1$，
-
-$$
-\begin{aligned}
-q(C)&=\frac{\operatorname{Tr}(M\tau_0(C))+\operatorname{Tr}((I-M)\tau_1(C))}{2}\\
-&=\frac12+\frac C2\operatorname{Tr}(MD_t)=\frac12+g_t C.
-\end{aligned}
-$$
-
-因此 $\mathbb E[U\mid o,J=j]=q(C_j(o))$。若把评分记录也写进状态，令 $Z=\operatorname{diag}(1,-1)$，$\omega_t(C)=\tfrac12\sum_{r=0}^1|r\rangle\langle r|\otimes\tau_r(C)$，则成功效应为 $F_t=(I+Z\otimes Q_t)/2$。这是自旋猜测后再与经典路线比较的记账方式；真实路线没有提前交给探测器。若连评分记录也丢弃，等先验平均态 $(\tau_0(C)+\tau_1(C))/2$ 与 $C$ 无关，未标记的猜测位不能当作 $U$。
-
-**有限展开为什么恰好消去逆平方权重？** 直接相除得 $z_o=(\gamma_o^2-1/4+i\gamma_o)/(\gamma_o^2+1/4)=e^{i\theta_o}$，且 $d_1(o)=1/[2(\gamma_o^2+1/4)]$。因 $1-z^n=(1-z)\sum_{r=0}^{n-1}z^r$、$d_n=|1-z^n|^2/2$，有 $d_n=d_1 F_n$，其中未归一化的 Fejér 多项式为
-
-$$
-\begin{aligned}
-F_n(\theta)&=\left|\sum_{r=0}^{n-1}e^{ir\theta}\right|^2
-=n+2\sum_{j=1}^{n-1}(n-j)\cos(j\theta),\\
-\frac{d_n(o)}{p_o}
-&=\frac{F_n(\theta_o)+2\delta d_n(o)}{2A}
-=\frac{a_0+\sum_{j=1}^n a_jC_j(o)}{2A}.
-\end{aligned}
-$$
-
-第一式展开双重和后，差为零的项有 $n$ 个，差为 $\pm j$ 的项各有 $n-j$ 个；通常归一化的 Fejér 核是 $F_n/n$。第二式用 $b^2+\gamma_o^2=(\gamma_o^2+1/4)+\delta$。它是逐条目的有限恒等式，未交换任何无穷求和。再对唯一选中的设置平均，
-
-$$
-\begin{aligned}
-\mathbb E[X\mid o]
-&=c+\frac{S_n}{2A}\sum_{j:a_j\ne0}\frac{|a_j|}{S_n}
- \operatorname{sgn}(a_j)g_tC_j(o)\\
-&=\frac{g_t}{2A}\left(a_0+\sum_{j=1}^n a_jC_j(o)\right).
-\end{aligned}
-$$
-
-这证明条件均值。令 $r=S_n/(4A)$，真实的二值结果满足 $(X-c)^2=r^2$，所以条件方差等于 $r^2-(g_td_n(o)/p_o-c)^2$，全分布方差等于 $r^2-(\mathbb EX-c)^2$，均不超过 $r^2$。两个端点都实际可取，因为每个已选设置都有 $0<q(C_j)<1$。特别地，$F_t$ 在公平平局处并非投影；第一矩算子的平方不能代替实际收益的第二矩。这里的方差直接来自两个数值端点。
-
-**从有限条目到完整原分布。** 黎曼—冯·曼戈尔特计数对带符号计重数的 $N(R)=\#\{o:0<|\gamma_o|\le R\}$ 给出 $N(R)=O(R\log(2+R))$，以及 $N(2R)-N(R)\sim R\log R/\pi$。有限展开的模长界给 $0\le d_n\le n^2/[2(\gamma_o^2+1/4)]$。在每个壳层 $2^\ell R<|\gamma_o|\le2^{\ell+1}R$，$p_o$ 和固定 $n$ 的 $d_n(o)$ 均为 $O((2^\ell R)^{-2})$，条目数为 $O(2^\ell R\log(2+2^\ell R))$。累加 $2^{-\ell}\log(2+2^\ell R)/R$，得到遗漏概率 $\epsilon_R=O(\log(2+R)/R)$ 及遗漏实李和 $\sum_{|\gamma_o|>R}d_n(o)=O_n(\log(2+R)/R)$。
-
-令 $\mathcal O_R=\{o:|\gamma_o|\le R\}$、$m_R=\sum_{\mathcal O_R}p_o=1-\epsilon_R$、$\bar C_{j,R}=\sum_{\mathcal O_R}p_oC_j(o)$，均保留原权重。有限等式是
-
-$$
-\begin{aligned}
-\mathbb E[X\mathbf1_{\{O\in\mathcal O_R\}}]
-&=\frac{g_t}{2A}\left(a_0m_R+\sum_{j=1}^n a_j\bar C_{j,R}\right)\\
-&=g_t\sum_{o\in\mathcal O_R}d_n(o).
-\end{aligned}
-$$
-
-常数项是 $a_0m_R$。因 $a_0>0$，令 $B=c+r$，则 $|X|\le B$，遗漏一阶矩的绝对值至多 $B\epsilon_R$，遗漏二阶矩至多 $B^2\epsilon_R$。令 $R\to\infty$ 即得完整均值与有限方差。这一截断只用于证明，既不重新归一化抽样，也不要求仪器有条目筛选器。
-
-**边界。** $S_n=0$ 恰在 $n=1,b=1/2$。此时不用抽谐波，取常数 $X=g_t/(2A)$；恒等式 $d_1/p_o=1/(2A)$ 和原分布归一化已给出 $\lambda_1=1/(2A)$，信息来自已知归一化常数。当 $n=1,b\ne1/2$ 时只用 $J=1$，收益为 $g_t(1+2\delta)/(2A)-(\delta/A)(U-1/2)$。当 $b=1/2,n\ge2$ 时顶阶系数 $a_n$ 消失，只需 $1,\ldots,n-1$ 阶。若 $t=1$，各 $P_a=I$、$D_1=0$、$g_1=0$；取 $X=0$ 表示零原生目标，不除以 $g_1$。若 $d_n(o)=0$，只是条件目标 $g_td_n(o)/p_o=0$，随机 $X$ 不必逐次为零。在 $C_n=-1$ 处固定标签的亏额为 $2g_t$，交换标签的亏额则为零；本构造始终用 $C_j$ 而非 $|C_j|$。所有界都固定 $n,t$，不提供同时对所有阶的一致界。
-
-**为何不能直接放大同阶共同读数？** 在同一 $n$ 的基准态和标定态上使用同一个自伴评分算子 $W_o$，即便容许它依赖条目，仍有 $\omega_t(1)-\omega_t(C_n)=d_n Z\otimes D_t/4$，迹为零、迹范数为 $2g_td_n$。若 $W_o$ 的谱直径为 $\ell_o$，减去谱中点后范数为 $\ell_o/2$，迹对偶性遂给
-
-$$
-\left|\operatorname{Tr}W_o[\omega_t(1)-\omega_t(C_n)]\right|
-\le \ell_o g_td_n.
-$$
-
-当 $d_n>0$，要得到 $g_td_n/p_o$，必有 $\ell_o\ge1/p_o$；$(F_t-I/2)/p_o$ 达到此谱直径与目标差。高处 $\theta_o=1/\gamma_o+O(\gamma_o^{-3})$，故 $d_n/p_o\to n^2/(2A)>0$，且充分高处 $d_n>0$、$p_o\to0$。因而，谱直径一致有界的共同评分算子族无法在每个条目上实现规定的读数差。有限谐波构造使用已知基线和另行抽取的制备，不要求这一共同读数差。
-
-**逆权的实际噪声有什么不同？** 给定同一 $o$，设基准正确性位 $U_B$、同阶位 $U_C$ 的均值分别为 $q(1)$、$q(C_n(o))$。对任意二值耦合，记 $\alpha_o=\Pr(U_B=1,U_C=0\mid o)$、$\beta_o=\Pr(U_B=0,U_C=1\mid o)$、$r_o=\alpha_o+\beta_o$。由边缘均值 $\alpha_o-\beta_o=g_td_n$，故 $r_o\ge g_td_n$。对 $Y=(U_B-U_C)/p_o$，非负求和精确给出
-
-$$
-\mathbb E|Y|=\sum_o r_o,\qquad
-\mathbb E Y^2=\sum_o\frac{r_o}{p_o}
-\ge g_t\sum_o\frac{d_n(o)}{p_o}=\infty.
-$$
-
-末式用上面的正极限及无穷多个不同高度。条件独立时，$\alpha_o=q(1)[1-q(C_n)]$、$\beta_o=[1-q(1)]q(C_n)$ 均趋于 $q(1)[1-q(1)]>0$，所以 $\mathbb EY_+=\sum_o\alpha_o=\infty$、$\mathbb EY_-=\sum_o\beta_o=\infty$，全分布带符号均值未定义。一般耦合恰在 $\sum_o r_o<\infty$ 时可积，此时才能求和条件均值而得 $\mathbb EY=g_t\lambda_n$。额外取与 $O$ 独立的 $V\sim\operatorname{Unif}[0,1]$，抽象耦合 $U_B=\mathbf1_{\{V\le q(1)\}}$、$U_C=\mathbf1_{\{V\le q(C_n)\}}$ 达到 $r_o=g_td_n$，可积但二阶矩仍无穷；原生协议没有自动提供这种耦合。
-
-**单一谐波的精确边界。** 若只制备原来的 $\omega_t(C_n(o))$，固定有界测量和数值评分不依赖条目，任何均值都因状态对 $C_n$ 仿射而形如 $\alpha+\beta C_n(o)$。当 $n\ge2,t\ge2$ 时，它不能在每个实际条目上等于 $g_td_n(o)/p_o$：否则由有限展开，两者之差这个三角多项式在无穷多个趋于零的不同正相位上消失，解析性迫使它恒为零；但其 $\cos((n-1)\theta)$ 系数为 $g_t/A\ne0$，与余弦正交性矛盾。$n=1$ 正是上面的仿射单设置或常数例外。此结论限定逐条目、单一制备的结构表示，不排除单个总体数值巧合、直接使用已记录条目的算术或有限谐波权限。这里证明的是 $H_{\rm fin}$ 下的手工数学；制备与评分仍属 `MODEL`，其物理选择并不由 RH 决定。
-
 ## 六区块寄存器的读数
 
 <a id="mirror-arc-qomega-six-block-records"></a>
@@ -927,3 +794,21 @@ $$
 `CERT` 固定这二十条路径、制备和核函数。在 $X=70,80,90$，精确误判率减去线性估计依次约为 $+5.87\cdot10^{-9},-2.98\cdot10^{-9},+8.50\cdot10^{-10}$。区间计算逐项累加素数幂，并用正项几何上界控制尾和。三个区间均排除零，故误差在 $(70,80)$ 和 $(80,90)$ 中各至少换号一次。
 
 这项观察里，几何决定哪些模数会混淆路径，算术决定这些模数获得多少权重。将 $Z(X)$ 作梅林反演，其因子为 $-\Gamma(s+4)\zeta'(s)/(24\zeta(s))$。书中冻结的[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)将非平凡零点对应的极点定位在 $\operatorname{Re}s=1/2$；具体三个尺度的符号由上述有限区间计算给出。[逐项核算与尾界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397309042)
+
+## 同一标架中的素数幂
+
+<a id="mirror-arc-qomega-frame-prime-squares"></a>
+
+**素数一次项能看出闭路标架的转动吗？** 取[闭路平均](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-closed-transport-spectrum)中的 $t_k=\operatorname{Tr}K^k=6/2^k+12/8^k$、$r_k=\operatorname{Tr}P^k=1+2/4^k$。定义一个算术观测：在每个素数 $p$ 放同一局部因子 $\det(I-p^{-s}K)^{-1}$，在 $\Re s>1$ 将所有因子相乘得到 $F_K$，对终点算子同样定义 $F_P$。把三个方向与三次终点读数相较，素数幂 $p^k$ 的迹权差为 $d_k=t_k-3r_k=(6\,2^{-k}-3)r_k$。于是 $d_1=0$，$d_2=-27/16$，以后每项都严格为负。写 $\Delta\Psi(X)=\sum_{p^k\le X}d_k\log p$。第 15 章引用的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给[冻结的 Schoenfeld 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)提供参数 `hRH`。对实数 $y\ge5000$，该界给出 $|\psi(y)-y|\le(7/8)\sqrt y\log^2 y$。 `ARGUED` 定义 $\theta(y)=\sum_{p\le y}\log p$。在 $\psi(y)$ 中减去 $j\ge2$ 的素数幂，每个 $j$ 的和至多为 $y^{1/j}\log y$，指数个数至多为 $\log_2 y$，故 $\theta(y)=y+O(\sqrt y\log^2 y)$。取 $y=\sqrt X$，平方项是 $-(27/16)\theta(\sqrt X)$，其误差为 $O(X^{1/4}\log^2X)$。权重 $d_k$ 一致有界，用同一计数从 $k=3$ 起求和得尾项 $O(X^{1/3}\log^2X)$。于是 $\Delta\Psi(X)=-(27/16)\sqrt X+O(X^{1/3}\log^2X)$。 [第 15 章的两步引用](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47)
+
+这项消去还可直接在零点上检验。因 $t_1=9/2,\ t_2=27/16$，欧拉乘积的对数逐项给出
+
+$$F_K^{32}=\zeta(s)^{144}\zeta(2s)^{-45}E_K(s),\qquad (F_K/F_P^3)^{32}=\zeta(2s)^{-27}E_\Delta(s).$$
+
+余因子的对数均从 $p^{-3s}$ 起，系数有界，所以 $E_K,E_\Delta$ 在 $\Re s>1/3$ 全纯且无零点。由上述冻结定理，$\zeta(2s)$ 的非平凡零点实部为 $1/4$，故在 $\Re s>1/3$ 的所有有限值均非零。第一式中每个重数为 $m$ 的非实经典零点具有重数 $144m$，第二式中这些零点全部消去。因 $\zeta(1/2)\ne0$，$\zeta(2s)$ 在 $s=1/2$ 的一阶极点分别在 $F_K^{32}$ 与 $(F_K/F_P^3)^{32}$ 留下 $45$ 阶和 $27$ 阶实零点。给每个素数配置同一输运算子，是这项比较所选的定义。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404367955)
+
+<a id="mirror-arc-qomega-prime-cube-frame"></a>
+
+**能构造一个在素数与素数平方上都读零的标架观测吗？** 沿用上述门与素数幂的对应。令 $P,K,Q$ 分别输运端点质量、三维切向量、五维实对称无迹偏振张量，张量沿闭路按 $X\mapsto R X R^\top$ 变换。记 $h_k=\operatorname{Tr}Q^k-\operatorname{Tr}K^k-2\operatorname{Tr}P^k$。若一条闭路的标架转角为 $\phi$，三个表示的迹之差逐路便是 $(1+2\cos\phi+2\cos2\phi)-(1+2\cos\phi)-2=-4\sin^2\phi$。一拍或两拍返回时只能转零圈或半圈，因此 $h_1=h_2=0$。三拍已有四分之一圈，之后可在起点追加静止门，故所有 $k\ge3$ 都有 $h_k<0$。
+
+对三拍闭路，记 $z=\operatorname{tr}R$。此路的差为 $(z+1)(z-3)$。逐项累加[一门与双门的标架计数](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-full-frame)，反转直达门即闭合第三条边。固定起点的 $22528$ 个返回字按十二个起点与门权重乘 $12/64^3$，给出 $h_3=-157/192$。第 15 章引用的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给[冻结的 Schoenfeld 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)提供参数 `hRH`。对 $y\ge5000$，$|\psi(y)-y|\le(7/8)\sqrt y\log^2y$。 `ARGUED` 在 $\psi(y)$ 中减去 $j\ge2$ 的素数幂，它们合计为 $O(\sqrt y\log^2y)$，故 $\theta(y)=\sum_{p\le y}\log p=y+O(\sqrt y\log^2y)$。取 $y=X^{1/3}$，立方项 $h_3\theta(X^{1/3})$ 的误差为 $O(X^{1/6}\log^2X)$。各 $h_k$ 一致有界，逐指数用 $X^{1/k}\log X$ 估计从 $k=4$ 开始的尾和，得 $O(X^{1/4}\log^2 X)$。因此 $\sum_{p^k\le X}h_k\log p=-(157/192)X^{1/3}+O(X^{1/4}\log^2 X)$。系数的符号来自各闭路的几何量。 [第 15 章的两步引用](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47) [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404542689)

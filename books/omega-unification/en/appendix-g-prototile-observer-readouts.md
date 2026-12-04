@@ -48,21 +48,21 @@ These two first rows exhaust the real circulant Gram convention with vector peri
 
 <a id="mirror-arc-qomega-three-clock-readout"></a>
 
-Every pair of time labels gives the same fidelity in the two rational clocks above. An observer who can store three registers prepared at specified times can detect the sign of a turn directly. Prepare a control in the plus state, use it to control a cyclic permutation of the registers, and read it in the $X$ basis. For pure projectors $P_i,P_j,P_k$, the plus probability is $(1+\operatorname{Re}\operatorname{Tr}(P_iP_jP_k))/2$. The cyclic permutation contracts the three projectors in order.
+`ARGUED` Every pair of time labels gives the same fidelity in the two rational clocks above. An observer who can store three registers prepared at specified times can detect the sign of a turn directly. Prepare a control in the plus state, use it to control a cyclic permutation of the registers, and read it in the $X$ basis. For pure projectors $P_i,P_j,P_k$, the plus probability is $(1+\operatorname{Re}\operatorname{Tr}(P_iP_jP_k))/2$. The cyclic permutation contracts the three projectors in order.
 
-Arrange the labels around the $65$-tick cycle with positive gaps $a,b,c$. The triple products have opposite signs exactly when all gaps are at most $32$. The absolute difference in the plus probabilities is then $(65-2a)(65-2b)(65-2c)/65^3$. Transferring a tick from the longest gap to the shortest strictly increases this product whenever they differ by at least two. The best placements for this measurement are the $65$ triples with gaps $21,22,22$ in cyclic order up to rotation. At labels $0,22,43$ the rectangular and twisted clocks give plus probabilities $142384/274625$ and $132241/274625$, respectively. The optimization is over input labels for this cyclic-permutation measurement. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407340830)
+`ARGUED` Arrange the labels around the $65$-tick cycle with positive gaps $a,b,c$. The triple products have opposite signs exactly when all gaps are at most $32$. The absolute difference in the plus probabilities is then $(65-2a)(65-2b)(65-2c)/65^3$. Transferring a tick from the longest gap to the shortest strictly increases this product whenever they differ by at least two. The best placements for this measurement are the $65$ triples with gaps $21,22,22$ in cyclic order up to rotation. At labels $0,22,43$ the rectangular and twisted clocks give plus probabilities $142384/274625$ and $132241/274625$, respectively. The optimization is over input labels for this cyclic-permutation measurement. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407340830)
 
 <a id="mirror-arc-qomega-half-catalyst"></a>
 
-Take rational $J$ and put $A=I+J$ with $J^\top=-J$ and $J^2=-I$. Extend the observer by a binary register and allow a rational orthogonal operation on memory and data together. Set $W=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ and $U=(W\otimes A)/2$. This extends the data-only native alphabet by a joint rational orthogonal operation. With $T=A/\sqrt2$ we have $U=(W/\sqrt2)\otimes T$, so every use sends every data density to $A\rho A^\top/2$, giving fidelity $1/2$ to each pure rational input. Both factors have orthogonal columns of squared norm $2$. Thus $U$ is orthogonal and $U^2=I\otimes J$. A pure memory $[1:0]$ moves to $[1:1]$ and returns on the second use, as the data complete one orthogonal turn. Suppose the same pure rational memory ray $[a]$ returns in product with the data for every input $x$. Then $U(a\otimes x)=a\otimes Bx$. Dividing an output block by a nonzero rational coordinate of $a$ gives a rational linear $B$. In the norm identity the factor $\|a\|^2$ cancels, so $B$ preserves norms and its rational inputs have squared-rational fidelity. This rules out constant fidelity $1/2$.
+`MODEL` Take rational $J$ and put $A=I+J$ with $J^\top=-J$ and $J^2=-I$. Extend the observer by a binary register and allow a rational orthogonal operation on memory and data together. Set $W=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ and $U=(W\otimes A)/2$. This extends the data-only native alphabet by a joint rational orthogonal operation. With $T=A/\sqrt2$ we have $U=(W/\sqrt2)\otimes T$, so every use sends every data density to $A\rho A^\top/2$, giving fidelity $1/2$ to each pure rational input. Both factors have orthogonal columns of squared norm $2$. Thus $U$ is orthogonal and $U^2=I\otimes J$. A pure memory $[1:0]$ moves to $[1:1]$ and returns on the second use, as the data complete one orthogonal turn. Suppose the same pure rational memory ray $[a]$ returns in product with the data for every input $x$. Then $U(a\otimes x)=a\otimes Bx$. Dividing an output block by a nonzero rational coordinate of $a$ gives a rational linear $B$. In the norm identity the factor $\|a\|^2$ cancels, so $B$ preserves norms and its rational inputs have squared-rational fidelity. This rules out constant fidelity $1/2$.
 
-A mixed memory can return after every use. For this joint operation the stationary real symmetric rational density matrices are exactly $D_t=(I+tW)/2$ with $t\in\mathbb Q$ and $2t^2\le1$. Indeed, for $D=\left(\begin{smallmatrix}p&q\\q&1-p\end{smallmatrix}\right)$ stationarity is equivalent to commuting with $W$, hence $2p-1=2q=t$. Its determinant $(1-2t^2)/4$ gives exactly the stated positivity range. This yields $U(D_t\otimes\rho)U^\top=D_t\otimes A\rho A^\top/2$ on every use. The memory has linear entropy $1/2-t^2$. If $t=a/b$ is reduced, $b^2-2a^2$ is a positive integer, so the entropy is at least $1/(2b^2)$. The Pell equation $b^2-2a^2=1$ attains this bound at $t=2/3,12/17,70/99,\ldots$, relating the purity of a reusable observer to its rational precision. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407695893)
+`ARGUED` A mixed memory can return after every use. For this joint operation the stationary real symmetric rational density matrices are exactly $D_t=(I+tW)/2$ with $t\in\mathbb Q$ and $2t^2\le1$. Indeed, for $D=\left(\begin{smallmatrix}p&q\\q&1-p\end{smallmatrix}\right)$ stationarity is equivalent to commuting with $W$, hence $2p-1=2q=t$. Its determinant $(1-2t^2)/4$ gives exactly the stated positivity range. This yields $U(D_t\otimes\rho)U^\top=D_t\otimes A\rho A^\top/2$ on every use. The memory has linear entropy $1/2-t^2$. If $t=a/b$ is reduced, $b^2-2a^2$ is a positive integer, so the entropy is at least $1/(2b^2)$. The Pell equation $b^2-2a^2=1$ attains this bound at $t=2/3,12/17,70/99,\ldots$, relating the purity of a reusable observer to its rational precision. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407695893)
 
 <a id="mirror-arc-qomega-diagonal-observer-floor"></a>
 
-Can more classical memory slots make the reusable observer purer? Let its fixed position-basis density be $D=\operatorname{diag}(p_1,\ldots,p_k)$ with rational probabilities. Require a joint rational orthogonal operation to send $D\otimes\rho$ to $D\otimes A\rho A^\top/2$ for every data input, where $A=I+J$. This is possible exactly when every positive probability value occurs an even number of times.
+`ARGUED` Can more classical memory slots make the reusable observer purer? Let its fixed position-basis density be $D=\operatorname{diag}(p_1,\ldots,p_k)$ with rational probabilities. Require a joint rational orthogonal operation to send $D\otimes\rho$ to $D\otimes A\rho A^\top/2$ for every data input, where $A=I+J$. This is possible exactly when every positive probability value occurs an even number of times.
 
-A maximally mixed data input implies that the joint operation commutes with $D\otimes I$, preserving each positive probability eigenspace $E_p$ tensored with the data. Next input a coordinate ray $e$ and compare the supports. On $E_p\otimes\mathbb Re$ the operation must take $h\otimes e$ to $Ch\otimes Ae$, with $C$ rational since both the output and $Ae$ have rational coordinates. Norm preservation gives $2C^\top C=I_m$ for $m=\dim E_p$. The $2$-adic valuation of $(\det C)^2=2^{-m}$ forces $m$ even. Conversely, pair coordinates of equal probability and use the previous joint operation on each pair. The zero-probability subspace may carry the identity. Hence $p_{\max}\le1/2$ and $1-\operatorname{Tr}D^2\ge1/2$, attained by two equally probable slots. Allowing off-diagonal coherence gives the rational bit $D_{2/3}$ with linear entropy $1/18$ and exact return after each use. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407813694)
+`ARGUED` A maximally mixed data input implies that the joint operation commutes with $D\otimes I$, preserving each positive probability eigenspace $E_p$ tensored with the data. Next input a coordinate ray $e$ and compare the supports. On $E_p\otimes\mathbb Re$ the operation must take $h\otimes e$ to $Ch\otimes Ae$, with $C$ rational since both the output and $Ae$ have rational coordinates. Norm preservation gives $2C^\top C=I_m$ for $m=\dim E_p$. The $2$-adic valuation of $(\det C)^2=2^{-m}$ forces $m$ even. Conversely, pair coordinates of equal probability and use the previous joint operation on each pair. The zero-probability subspace may carry the identity. Hence $p_{\max}\le1/2$ and $1-\operatorname{Tr}D^2\ge1/2$, attained by two equally probable slots. Allowing off-diagonal coherence gives the rational bit $D_{2/3}$ with linear entropy $1/18$ and exact return after each use. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407813694)
 
 ## Successive measurements with unread outcomes
 
@@ -178,9 +178,9 @@ For trace-one input write $X=I/3+D+O$, with traceless diagonal part $D$ and off-
 
 <a id="mirror-arc-qomega-ordered-octant-chirality"></a>
 
-**Can an observer read the orientation of the three octant vertices without knowing their absolute frame?** Prepare one qubit in each of three ordered slots and encode the two equiprobable triples as Bloch directions $(e_1,e_2,\pm e_3)$. All slots share a uniform draw from the $24$ proper signed coordinate permutations. Write $\chi=\sum_{\pi\in S_3}\operatorname{sgn}(\pi)\,\sigma_{\pi(1)}\otimes\sigma_{\pi(2)}\otimes\sigma_{\pi(3)}$ for the three Pauli matrices. The difference of averaged densities is $\chi/24$, with identical one- and two-slot marginals. The spectrum of $\chi$ is $2\sqrt3,-2\sqrt3,0$ with multiplicities $2,2,4$, giving optimal joint success $1/2+\sqrt3/12$.
+**Can an observer read the orientation of the three octant vertices without knowing their absolute frame?** `MODEL` Prepare one qubit in each of three ordered slots and encode the two equiprobable triples as Bloch directions $(e_1,e_2,\pm e_3)$. All slots share a uniform draw from the $24$ proper signed coordinate permutations. Write $\chi=\sum_{\pi\in S_3}\operatorname{sgn}(\pi)\,\sigma_{\pi(1)}\otimes\sigma_{\pi(2)}\otimes\sigma_{\pi(3)}$ for the three Pauli matrices. The difference of averaged densities is $\chi/24$, with identical one- and two-slot marginals. The spectrum of $\chi$ is $2\sqrt3,-2\sqrt3,0$ with multiplicities $2,2,4$, giving optimal joint success $1/2+\sqrt3/12$.
 
-For a separable measurement, the expectation of $\chi$ on a trace-normalized product effect is the determinant of its three Bloch vectors, of absolute value at most one. Separate measurements along the three coordinate axes followed by a sign-product read attain the optimum $7/12$. Restrict the uniform rotation to the $12$ elements of the tetrahedral group and the three even-permutation Pauli strings anticommute pairwise. The joint and separable optima rise to $1/2+\sqrt3/6$ and $2/3$. With the $24$ rotations, for any three directed unit Bloch vectors and their mirror the advantages over chance are $\sqrt{\det G}/(4\sqrt3)$ and $\sqrt{\det G}/12$, respectively, where $G$ is the vertex Gram matrix. A physical spatial parity experiment would also have to specify how the mirror preparation is made. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7408890212)
+`ARGUED` For a separable measurement, the expectation of $\chi$ on a trace-normalized product effect is the determinant of its three Bloch vectors, of absolute value at most one. Separate measurements along the three coordinate axes followed by a sign-product read attain the optimum $7/12$. Restrict the uniform rotation to the $12$ elements of the tetrahedral group and the three even-permutation Pauli strings anticommute pairwise. The joint and separable optima rise to $1/2+\sqrt3/6$ and $2/3$. With the $24$ rotations, for any three directed unit Bloch vectors and their mirror the advantages over chance are $\sqrt{\det G}/(4\sqrt3)$ and $\sqrt{\det G}/12$, respectively, where $G$ is the vertex Gram matrix. A physical spatial parity experiment would also have to specify how the mirror preparation is made. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7408890212)
 
 <a id="mirror-arc-qomega-parity-volume-permanent"></a>
 
@@ -720,139 +720,6 @@ A missing harmonic still has a finite-height response. For an absent prime $\ell
 
 `ARGUED` Exact isometry would give zero for all 63 nonconstant cosine moments and hence zero mean for the polynomial, contradicting its pointwise positivity. This threshold concerns arbitrary inputs of 64 independent coefficients. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
 
-## Measuring the route deficit from its Fejér spectrum
-
-<a id="mirror-arc-qomega-route-li-deficit"></a>
-
-**What does zero positivity measure in the two-arc experiment?** `MODEL / ARGUED` Use the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and write $z_\rho=1-1/\rho$ for each nontrivial zero. Its modulus is one, so $C=\operatorname{Re}z_\rho^n$ lies in $[-1,1]$. In the [tangent-probe experiment](#mirror-arc-qomega-route-copy-count) choose the initial tangent $e_2$ with probability $(1+C)/2$, and $e_3$ otherwise. The copies share both this choice and the hidden rotor. Switching the initial tangent interchanges the two output axes, so the route density difference is multiplied by $C$. Keeping the original interpretation of the outcomes gives success $1/2+g_t C$. An observer who knows the calibration and can swap labels attains $1/2+g_t|C|$.
-
-Relative to the axial benchmark $1/2+g_t$, sum the fixed rule's deficits over conjugate zero pairs with multiplicity. The result is
-
-$$
- \sum_{\rho} g_t(1-\operatorname{Re}z_\rho^n)=g_t\lambda_n .
-$$
-
-Each deficit is nonnegative and is $O_n(|\operatorname{Im}\rho|^{-2})$ at large height. Here $\lambda_n$ is the classical Li coefficient. The sum is across calibrations. Assigning the arithmetic phase to the preparation coin is part of the experiment.
-
-`NUM` The first harmonic where swapping labels improves any reading is $n=23$. For positive ordinates the phase $\theta_j=2\arctan(1/(2\gamma_j))$ decreases with height, and $\pi/(2\theta_1)=22.2120321\ldots$. At $n=23$ we have $23\theta_1<\pi$ and $23\theta_2<\pi/2$, so only the lowest conjugate pair switches. With two copies $g_2=1/8$. The two summed deficits agree at $1.31233102\ldots$ for $n=22$. At $n=23$ they are $1.42627148\ldots$ and $1.39842403\ldots$, using an independent evaluation of the coefficients of $\log\xi(1/(1-u))$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397473720)
-
-<a id="mirror-arc-qomega-route-fejer-estimator"></a>
-
-**Can bounded native readings estimate the same Li coefficient under the original persistent zero-occurrence law?** `MODEL / ARGUED` Yes, provided one can independently select the required finite harmonic preparations and retain the setting label and true route record for later scoring. The preceding Li identity is an unweighted sum across calibrations; sampling the same-harmonic deficit by probability instead gives a weighted mean. A finite Fejer expansion absorbs that weight into known coefficients. Each batch prepares one harmonic and uses one fixed binary detector.
-
-Fix integers $n\ge1,t\ge2$ and width $b>0$. Let $o$ index every signed analytic occurrence of a nontrivial zero, retaining each occurrence at a multiple zero. By the RH result imported above, write $\rho_o=1/2+i\gamma_o$ and draw $O$ from the original full persistent law
-
-$$
-\begin{aligned}
-p_o&=\Pr(O=o)=\frac{A}{b^2+\gamma_o^2},\qquad
-A=\frac{b}{Z_b(0)}>0,\qquad \sum_o p_o=1,\\
-\theta_o&=2\arctan\frac1{2\gamma_o},\qquad
-C_j(o)=\cos(j\theta_o),\qquad d_j(o)=1-C_j(o).
-\end{aligned}
-$$
-
-Here $A$ is the known original normalizing constant. Neither signs nor multiplicities are merged. The preceding real Li convention is $\lambda_n=\sum_o d_n(o)$, twice the positive-ordinate sum with multiplicity; convergence of this real series is proved below.
-
-State the preparation access as $H_{\rm fin}$: choose one setting $J$ by a finite lottery independent of $O$. Given $O=o,J=j$, choose tangent $e_2$ with probability $(1+C_j(o))/2$, and $e_3$ otherwise. Draw this tangent once, use the same preparation law for either route with equal route priors, and share both the tangent choice and one independent uniform eight-octant rotor across all $t$ spins. The preparation side can read the occurrence to set this coin. The fixed detector receives neither $O,J$ nor the true route and first guesses the route. Only afterward is the retained true route used to form the success bit $U\in\{0,1\}$, and the retained $J$ used to score it. Unselected harmonics have no outcomes; no benchmark trial or coupling between harmonics is supplied.
-
-Put $\delta=b^2-1/4$ and define the entirely known coefficients
-
-$$
-\begin{aligned}
-a_0&=n+2\delta,\qquad
-a_j=2(n-j)\quad(1\le j<n),\qquad a_n=-2\delta,\\
-S_n&=\sum_{j=1}^n|a_j|=n(n-1)+2|\delta|,\qquad
-c=\frac{g_t a_0}{2A}.
-\end{aligned}
-$$
-
-When $S_n>0$, select $J$ with probability $|a_j|/S_n$ among settings with $a_j\ne0$. Using exactly the $g_t$ of the [original octant route experiment](#mirror-arc-qomega-route-copy-count), the actual payoff and conclusions are
-
-$$
-\begin{aligned}
-X&=c+\frac{S_n}{2A}\operatorname{sgn}(a_J)(U-1/2),\\
-X&\in\left\{c-\frac{S_n}{4A},\ c+\frac{S_n}{4A}\right\},\\
-\mathbb E[X\mid O=o]&=\frac{g_t d_n(o)}{p_o},\qquad
-\mathbb E X=g_t\lambda_n,\qquad
-\operatorname{Var}X\le\frac{S_n^2}{16A^2}.
-\end{aligned}
-$$
-
-Thus $X/g_t$ estimates $\lambda_n$ with variance at most $S_n^2/(16A^2g_t^2)$. No coefficient uses the unknown $\lambda_n$. The payoff may be negative and is not a success probability. Its bound is uniform in height for fixed $n,t$.
-
-**How does a fixed detector supply the scored bit?** Reuse the projections $P_a$ of the octant experiment. Label the two routes so their axial-input mixtures are $\sigma_0=(P_y+P_z)/4$ and $\sigma_1=(P_x+P_y)/4$. Put $D_t=\sigma_0-\sigma_1=(P_z-P_x)/4$. The complete overlap singular-value calculation above gives $\|D_t\|_1=4g_t$, including odd and even copy counts and overlaps zero or one, with the same rotor distribution. After the shared tangent coin, the route states are $\tau_0(C)=(\sigma_0+\sigma_1)/2+CD_t/2$ and $\tau_1(C)=(\sigma_0+\sigma_1)/2-CD_t/2$. Set $Q_t=\operatorname{sgn}D_t$, zero on its kernel. Measure the effect $M=(I+Q_t)/2$ to guess route zero and $I-M$ to guess route one. Kernel ties are fair. Since $\operatorname{Tr}D_t=0$ and $\operatorname{Tr}(Q_tD_t)=\|D_t\|_1$,
-
-$$
-\begin{aligned}
-q(C)&=\frac{\operatorname{Tr}(M\tau_0(C))+\operatorname{Tr}((I-M)\tau_1(C))}{2}\\
-&=\frac12+\frac C2\operatorname{Tr}(MD_t)=\frac12+g_t C.
-\end{aligned}
-$$
-
-Consequently $\mathbb E[U\mid o,J=j]=q(C_j(o))$. To include the scoring record in the state, put $Z=\operatorname{diag}(1,-1)$ and $\omega_t(C)=\tfrac12\sum_{r=0}^1|r\rangle\langle r|\otimes\tau_r(C)$. Its success effect is $F_t=(I+Z\otimes Q_t)/2$. This is bookkeeping for a spin guess followed by comparison with the classical route, without disclosing that route to the detector. If the scoring record is also discarded, the equal-prior state $(\tau_0(C)+\tau_1(C))/2$ is independent of $C$; an unlabeled guess bit cannot serve as $U$.
-
-**Why does the finite expansion cancel the inverse-square weight exactly?** Direct division gives $z_o=(\gamma_o^2-1/4+i\gamma_o)/(\gamma_o^2+1/4)=e^{i\theta_o}$ and $d_1(o)=1/[2(\gamma_o^2+1/4)]$. From $1-z^n=(1-z)\sum_{r=0}^{n-1}z^r$ and $d_n=|1-z^n|^2/2$, obtain $d_n=d_1F_n$, where the unnormalized Fejer polynomial is
-
-$$
-\begin{aligned}
-F_n(\theta)&=\left|\sum_{r=0}^{n-1}e^{ir\theta}\right|^2
-=n+2\sum_{j=1}^{n-1}(n-j)\cos(j\theta),\\
-\frac{d_n(o)}{p_o}
-&=\frac{F_n(\theta_o)+2\delta d_n(o)}{2A}
-=\frac{a_0+\sum_{j=1}^n a_jC_j(o)}{2A}.
-\end{aligned}
-$$
-
-In the expanded double sum, there are $n$ terms with exponent difference zero and $n-j$ each with differences $+j$ and $-j$. The usual normalized Fejer kernel is $F_n/n$. The second identity uses $b^2+\gamma_o^2=(\gamma_o^2+1/4)+\delta$. These are finite occurrencewise identities, with no exchange of infinite sums. Averaging the single selected setting now gives
-
-$$
-\begin{aligned}
-\mathbb E[X\mid o]
-&=c+\frac{S_n}{2A}\sum_{j:a_j\ne0}\frac{|a_j|}{S_n}
- \operatorname{sgn}(a_j)g_tC_j(o)\\
-&=\frac{g_t}{2A}\left(a_0+\sum_{j=1}^n a_jC_j(o)\right).
-\end{aligned}
-$$
-
-This proves the conditional mean. With $r=S_n/(4A)$, the literal binary outcomes satisfy $(X-c)^2=r^2$. Hence the conditional variance is $r^2-(g_td_n(o)/p_o-c)^2$ and the full-law variance is $r^2-(\mathbb EX-c)^2$, both at most $r^2$. Both endpoints actually occur because $0<q(C_j)<1$ at every selected setting. In particular, $F_t$ is not a projection on fair ties; squaring a first-moment operator cannot replace the actual second payoff moment. The variance here follows directly from the two numerical endpoints.
-
-**Passing from finite occurrences to the original full law.** Riemann--von Mangoldt counting for signed occurrences with multiplicity, $N(R)=\#\{o:0<|\gamma_o|\le R\}$, gives $N(R)=O(R\log(2+R))$ and $N(2R)-N(R)\sim R\log R/\pi$. The modulus bound in the finite factorization gives $0\le d_n\le n^2/[2(\gamma_o^2+1/4)]$. On a shell $2^\ell R<|\gamma_o|\le2^{\ell+1}R$, both $p_o$ and fixed-$n$ $d_n(o)$ are $O((2^\ell R)^{-2})$, and the occurrence count is $O(2^\ell R\log(2+2^\ell R))$. Summing $2^{-\ell}\log(2+2^\ell R)/R$ gives omitted probability $\epsilon_R=O(\log(2+R)/R)$ and omitted real Li sum $\sum_{|\gamma_o|>R}d_n(o)=O_n(\log(2+R)/R)$.
-
-Let $\mathcal O_R=\{o:|\gamma_o|\le R\}$, $m_R=\sum_{\mathcal O_R}p_o=1-\epsilon_R$ and $\bar C_{j,R}=\sum_{\mathcal O_R}p_oC_j(o)$, keeping the original weights. The finite identity is
-
-$$
-\begin{aligned}
-\mathbb E[X\mathbf1_{\{O\in\mathcal O_R\}}]
-&=\frac{g_t}{2A}\left(a_0m_R+\sum_{j=1}^n a_j\bar C_{j,R}\right)\\
-&=g_t\sum_{o\in\mathcal O_R}d_n(o).
-\end{aligned}
-$$
-
-The constant term is $a_0m_R$. Since $a_0>0$, put $B=c+r$; then $|X|\le B$. The omitted first moment has absolute value at most $B\epsilon_R$, and the omitted second moment is at most $B^2\epsilon_R$. Letting $R\to\infty$ proves the full mean and finite variance. This cutoff is a proof device, with neither sampler renormalization nor a required occurrence filter at the instrument.
-
-**Boundaries.** Precisely $n=1,b=1/2$ gives $S_n=0$. No harmonic lottery is needed: take the constant $X=g_t/(2A)$. The identity $d_1/p_o=1/(2A)$ and original normalization already imply $\lambda_1=1/(2A)$, using the known normalizer. At $n=1,b\ne1/2$ there is only $J=1$, and the payoff is $g_t(1+2\delta)/(2A)-(\delta/A)(U-1/2)$. At $b=1/2,n\ge2$, the top coefficient $a_n$ vanishes and only settings $1,\ldots,n-1$ are needed. For $t=1$, all $P_a=I$, $D_1=0$ and $g_1=0$; choose $X=0$ for the zero native target, without division by $g_1$. If $d_n(o)=0$, the conditional target $g_td_n(o)/p_o$ vanishes but the stochastic $X$ need not vanish on each trial. At $C_n=-1$ the fixed-label deficit is $2g_t$, whereas relabeling gives zero deficit. This construction always uses $C_j$, rather than $|C_j|$. All bounds fix $n,t$ and give no bound uniform over every harmonic order.
-
-**Why not amplify the same-harmonic common readout?** Apply the same self-adjoint score operator $W_o$ to the benchmark and calibrated states at the same $n$, even allowing dependence on the occurrence. Their difference is $\omega_t(1)-\omega_t(C_n)=d_n Z\otimes D_t/4$, of trace zero and trace norm $2g_td_n$. If $W_o$ has spectral diameter $\ell_o$, subtracting its spectral midpoint leaves norm $\ell_o/2$. Trace duality gives
-
-$$
-\left|\operatorname{Tr}W_o[\omega_t(1)-\omega_t(C_n)]\right|
-\le \ell_o g_td_n.
-$$
-
-At $d_n>0$, obtaining $g_td_n/p_o$ therefore requires $\ell_o\ge1/p_o$. The operator $(F_t-I/2)/p_o$ attains this diameter and target contrast. At high height $\theta_o=1/\gamma_o+O(\gamma_o^{-3})$, so $d_n/p_o\to n^2/(2A)>0$, with $d_n>0$ eventually and $p_o\to0$. Thus no family of common score operators with uniformly bounded spectral diameters can realize the prescribed contrast at every occurrence. The finite harmonic construction uses a known baseline and separately selected preparation, without imposing that common contrast.
-
-**What changes for actual inverse-weighted noise?** Given the same $o$, let benchmark and same-harmonic success bits $U_B,U_C$ have means $q(1),q(C_n(o))$. For any binary coupling write $\alpha_o=\Pr(U_B=1,U_C=0\mid o)$, $\beta_o=\Pr(U_B=0,U_C=1\mid o)$ and $r_o=\alpha_o+\beta_o$. Their marginals give $\alpha_o-\beta_o=g_td_n$, hence $r_o\ge g_td_n$. Nonnegative summation for $Y=(U_B-U_C)/p_o$ gives exactly
-
-$$
-\mathbb E|Y|=\sum_o r_o,\qquad
-\mathbb E Y^2=\sum_o\frac{r_o}{p_o}
-\ge g_t\sum_o\frac{d_n(o)}{p_o}=\infty.
-$$
-
-The last step uses the positive limit above and infinitely many distinct heights. With conditionally independent shots, $\alpha_o=q(1)[1-q(C_n)]$ and $\beta_o=[1-q(1)]q(C_n)$ both tend to $q(1)[1-q(1)]>0$. Thus $\mathbb EY_+=\sum_o\alpha_o=\infty$ and $\mathbb EY_-=\sum_o\beta_o=\infty$; the full signed mean is undefined. A general coupling is integrable exactly when $\sum_o r_o<\infty$, and only then may its conditional means be summed to give $\mathbb EY=g_t\lambda_n$. An extra abstract coupling using $V\sim\operatorname{Unif}[0,1]$ independently of $O$, $U_B=\mathbf1_{\{V\le q(1)\}}$, $U_C=\mathbf1_{\{V\le q(C_n)\}}$ attains $r_o=g_td_n$ and is integrable, still with infinite second moment. The native protocol does not automatically supply this coupling.
-
-**The exact single-harmonic boundary.** With only the original $\omega_t(C_n(o))$ preparation, every fixed bounded measurement with numerical scores independent of the occurrence has mean $\alpha+\beta C_n(o)$, because the state is affine in $C_n$. For $n\ge2,t\ge2$ it cannot equal $g_td_n(o)/p_o$ at every actual occurrence. Otherwise the finite expansion makes their difference a trigonometric polynomial vanishing at infinitely many distinct positive phases tending to zero. Analyticity forces it to vanish identically, contradicting cosine orthogonality: its $\cos((n-1)\theta)$ coefficient is $g_t/A\ne0$. The affine one-setting or constant construction at $n=1$ is exactly the exception above. This boundary concerns occurrencewise structural representation by one preparation. It does not exclude an accidental single aggregate equality, arithmetic on a recorded occurrence, or finite harmonic access. The result proved here is manual mathematics under $H_{\rm fin}$; preparation and scoring remain `MODEL`, with their physical selection undetermined by RH.
-
 ## Readouts of the six-block register
 
 <a id="mirror-arc-qomega-six-block-records"></a>
@@ -927,3 +794,21 @@ Distinct rational rays can collide at only finitely many moduli, so the numerato
 `CERT` Fix these twenty paths, the seed and the smoothing kernel. At $X=70,80,90$ the exact probability minus the linear estimate is approximately $+5.87\cdot10^{-9},-2.98\cdot10^{-9},+8.50\cdot10^{-10}$, respectively. Interval arithmetic sums the prime powers and bounds the omitted terms by a positive geometric tail. All three intervals exclude zero, so the bias changes sign at least once in each of $(70,80)$ and $(80,90)$.
 
 The geometry determines which moduli can confuse two paths. The arithmetic assigns the weights. The Mellin inversion factor for $Z(X)$ is $-\Gamma(s+4)\zeta'(s)/(24\zeta(s))$. The book's frozen [critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) locates the poles corresponding to nontrivial zeros on $\operatorname{Re}s=1/2$. The interval computation determines the signs at these three finite scales. [Exact replay and tail bound](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397309042)
+
+## Prime powers in a common frame
+
+<a id="mirror-arc-qomega-frame-prime-squares"></a>
+
+**Does the first prime term see how a closed frame rotated?** Take $t_k=\operatorname{Tr}K^k=6/2^k+12/8^k$ and $r_k=\operatorname{Tr}P^k=1+2/4^k$ from the [closed-route average](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-closed-transport-spectrum). Define an arithmetic observation by assigning the same local factor $\det(I-p^{-s}K)^{-1}$ to every prime $p$. Their product on $\Re s>1$ defines $F_K$, and likewise $F_P$ for endpoint transfer. Comparing the three tangent components with three endpoint readings gives the trace-weight difference $d_k=t_k-3r_k=(6\,2^{-k}-3)r_k$ at each $p^k$. Thus $d_1=0$, $d_2=-27/16$, and every later weight is strictly negative. Put $\Delta\Psi(X)=\sum_{p^k\le X}d_k\log p$. The [classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the argument `hRH` to the [frozen Schoenfeld estimate](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le) cited in Chapter 15. For real $y\ge5000$ it gives $|\psi(y)-y|\le(7/8)\sqrt y\log^2 y$. `ARGUED` Write $\theta(y)=\sum_{p\le y}\log p$. Subtract the prime powers with exponents $j\ge2$ from $\psi(y)$. Each exponent contributes at most $y^{1/j}\log y$ and there are at most $\log_2 y$ exponents, giving $\theta(y)=y+O(\sqrt y\log^2y)$. At $y=\sqrt X$ the squares contribute $-(27/16)\theta(\sqrt X)$ with error $O(X^{1/4}\log^2 X)$. The weights $d_k$ are uniformly bounded. Starting the same count at $k=3$ gives a tail of order $O(X^{1/3}\log^2 X)$, hence $\Delta\Psi(X)=-(27/16)\sqrt X+O(X^{1/3}\log^2 X)$. [Chapter 15 derivation](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/en/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47)
+
+One can check the cancellation at the zeros. Since $t_1=9/2$ and $t_2=27/16$, expanding the Euler-product logarithms gives
+
+$$F_K^{32}=\zeta(s)^{144}\zeta(2s)^{-45}E_K(s),\qquad (F_K/F_P^3)^{32}=\zeta(2s)^{-27}E_\Delta(s).$$
+
+Both remainder logarithms start at $p^{-3s}$ with bounded coefficients, so $E_K,E_\Delta$ are holomorphic and nonvanishing on $\Re s>1/3$. The frozen classical theorem puts the nontrivial zeros of $\zeta(2s)$ at real part $1/4$, so it is nonzero wherever finite on $\Re s>1/3$. Each nonreal classical zero of multiplicity $m$ thus has multiplicity $144m$ in the first continuation and cancels from the second. Since $\zeta(1/2)\ne0$, the simple pole of $\zeta(2s)$ at $s=1/2$ leaves a real zero of order $45$ in $F_K^{32}$ and of order $27$ in $(F_K/F_P^3)^{32}$. Using the same local transport operator at each prime is the chosen definition of this comparison. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404367955)
+
+<a id="mirror-arc-qomega-prime-cube-frame"></a>
+
+**Can a frame observation vanish on both primes and their squares?** Use the preceding correspondence between gate lengths and prime powers. Let $P,K,Q$ transfer endpoint mass, spatial tangent vectors, and five-dimensional real symmetric traceless polarization tensors respectively. A closed rotation acts on the tensor by $X\mapsto R X R^\top$. Set $h_k=\operatorname{Tr}Q^k-\operatorname{Tr}K^k-2\operatorname{Tr}P^k$. On each closed route of rotation angle $\phi$, the difference of the three characters is $(1+2\cos\phi+2\cos2\phi)-(1+2\cos\phi)-2=-4\sin^2\phi$. A one- or two-beat return gives only the identity or a half-turn, so $h_1=h_2=0$. Three beats admit quarter-turns. Appending a stationary gate at the starting ray gives $h_k<0$ for every $k\ge3$.
+
+On a three-beat closed route with $z=\operatorname{tr}R$, the difference equals $(z+1)(z-3)$. Sum this using the [one-gate versus two-gate frame census](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-full-frame), reversing the direct gate to close the third edge. The $22528$ returns at a fixed starting ray are counted with factor $12/64^3$ to include all twelve initial rays and the gate weights. This gives $h_3=-157/192$. The [classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies `hRH` to the [frozen Schoenfeld estimate](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le) cited in Chapter 15. For $y\ge5000$ it gives $|\psi(y)-y|\le(7/8)\sqrt y\log^2 y$. `ARGUED` Subtract the powers with exponents $j\ge2$ from $\psi(y)$. Their total is $O(\sqrt y\log^2y)$, so $\theta(y)=\sum_{p\le y}\log p=y+O(\sqrt y\log^2y)$. Take $y=X^{1/3}$. The cubes contribute $h_3\theta(X^{1/3})$ with error $O(X^{1/6}\log^2 X)$. The weights $h_k$ are uniformly bounded. Summing from $k=4$ with an upper bound of $X^{1/k}\log X$ per exponent gives a tail of order $O(X^{1/4}\log^2 X)$. Consequently $\sum_{p^k\le X}h_k\log p=-(157/192)X^{1/3}+O(X^{1/4}\log^2 X)$. The coefficient gets its sign from the geometry of the closed routes. [Chapter 15 derivation](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/en/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47) [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404542689)
