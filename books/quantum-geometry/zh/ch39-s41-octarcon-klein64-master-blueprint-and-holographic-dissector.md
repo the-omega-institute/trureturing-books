@@ -175,6 +175,54 @@ $$
 
 还可以问，在第 $t$ 帧读数时，三种标号中余量最好的一条，能保证多大的最低余量？记 $m(q)=\min_{k\ge0,\,64^kq>5040}R(64^kq)$。对长度为 $t$ 的每个蓝图词 $w$，先取三条射线中最大的 $m(q_j(w))$，再对所有 $w$ 取最小值。所得量与 $e^\gamma\ln(t\ln64)$ 的比值趋于 $1/9$。常数来自因子 $3$ 的亏损：至少一个地址至多含一个因子 $3$，其约数比来自 $3$ 的乘数至多为 $4/3$，即饱和值 $3/2$ 的 $8/9$。反向可选同一蓝图词并共同补零，使另两个地址含有全部规定的小素数幂，并使第三个地址只在 $3$ 上欠缺高幂。[三个射线极小值的极限与构造](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419084911)
 
+**三条射线的有序联合极限集。** 在书库当前冻结的 RH 分支中，固定任意有限共同蓝图前缀。对长度为 $t$ 的每个共同延伸 $W$，令
+$$
+B_t=e^gammaln(tln64),qquad
+x_i(W)=rac{m(q_i(W))}{B_t},qquad
+m(q)=min_{kge0,;64^kq>5040}R(64^kq).
+$$
+把这些有序三元组组成有限集合 $E_t$。当 $t	oinfty$ 时，$E_t$ 按 Hausdorff 距离收敛到
+$$
+mathcal K={xin[0,1]^3:max_i x_ige1/9}.
+$$
+这里的坐标是整条补零射线的最低余量，单帧的 $R(q_i)$ 只给出其中一个候选端点。
+
+先看任意补零数。若坐标 $i$ 的地址在模 $9$ 下非零，则 $v_3(64^kq_i)le1$。固定一个有限缺失素数集合 $F$，给 $pin F$ 指定有限赋值 $e_p$，并设
+$$
+
+ho_F=prod_{pin F}(1-p^{-e_p-1}),qquad
+A_b=prod_{pin F}p^b.
+$$
+对 $n=64^kq_i$，有 $D(n)=r_bD(A_bn)$，其中
+$$
+r_b=prod_{pin F}rac{D(p^{e_p})}{D(p^{e_p+b})}downarrow
+ho_F.
+$$
+Axler 的全域界与 $lnln(A_bn)-lnln n=O(ln A_b/t)$ 给出对所有 $kge0$ 的同一有理误差估计。先令 $t	oinfty$，再令 $b	oinfty$，得到整条射线的归一化余量下界 $1-
+ho_F-o(1)$。模 $9$ 恒等式保证至少一个坐标的 $3$-赋值至多为 $1$，故每个 $E_t$ 中的向量满足 $max_i x_ige1/9-o(1)$。冻结的 RH 声明给出 $x_ige0$，而 $m(q_i)le R(q_i)le B_t+o(B_t)$ 给出 $x_ile1+o(1)$。
+
+反向逼近 $mathcal K$。给定 $xinmathcal K$，选 $r$ 使 $x_rge1/9$，并写 $d_i=1-x_i$。让坐标 $r$ 保留 $v_3=1$，其余坐标的 $3$-赋值随 $t$ 增长。由于
+$$
+-ln(1-1/p)longrightarrow0,qquad
+sum_{pge5}-ln(1-1/p)=infty,
+$$
+有限缺失素数的乘积在 $[0,1]$ 中稠密。可选有限集合 $F_i$ 使
+$$
+rac89prod_{pin F_r}(1-1/p)approx d_r,qquad
+prod_{pin F_i}(1-1/p)approx d_iquad(i
+e r).
+$$
+令 $y=t/(ln t)^2$，在 $operatorname{odd}operatorname{lcm}(1,ldots,lfloor y
+floor)$ 上指定未缺失的素数幂，在缺失素数幂上指定非零余数。目标只须满足 $q_0+4q_1+7q_2equiv3pmod9$，所以联合可达性把它实现为同一蓝图。末端留一枚中心帧使三地址为奇数，再对三条算术射线各追加同一个 $k=lceillog_{64}y
+ceil$。Mertens 乘积给出上界，前面的全 $k$ 估计给出下界，故三个坐标同时趋近所选 $x_i$。先对有限 $arepsilon$-网统一选择缺失集合，再令 $arepsilon	o0$，便得到 Hausdorff 收敛。
+
+模 $315=9cdot5cdot7$ 的小证书是
+$$
+(q_0,q_1,q_2)equiv(63,45,210)pmod{315},
+$$
+其中 $q_0+4q_1+7q_2=1713equiv3pmod9$。它展示了前两个坐标分别缺少 $5$、$7$，第三个只保留一个因子 $3$，对应 $(1/5,1/7,1/9)$ 的归一化缺损。集合 $mathcal K$ 连通且非凸。两点 $(1/9,0,0)$、$(0,1/9,0)$ 属于其中，而它们的中点不属于其中。上述结论是书面推导，当前冻结 RH 分支下没有产生严格负见证。[联合极限集、全补零下界与构造](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7426840405)
+
+
 在这个比较中，下一帧写什么会改变答案。若三种标号分别获准追加自己的算术零门，单看原始端点时，上述最坏保证的极限系数为 $1/2$；允许一枚零门便已降至 $1/9$。物理实验也可以让三个读者继续观察同一条蓝图，各自在接下来 $K$ 帧内（含当前帧）挑选最低余量，然后比较三者中最大的值。对所有这样的共同记录取最小值，在相同标尺下，$K=0,1,2$ 的极限依次为 $1/2,1/4,1/256$。例如，第二个后续门可以让另一个标号的地址接上零，从而在同一记录的不同时刻实现不同标号所需的二进赋值。[有限算术补零与共同观测](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419285373) · [任意固定窗长的公式及其证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419320616)
 
 选择标号可以提前到哪一帧？以四帧窗口为例。先共同观察 $r$ 帧，再选一个初始标号。它须保护窗口内每个已见端点，也须保护余下 $4-r$ 帧的每个合法续写端点。对最坏的已见蓝图，所能保证的最低 Robin 余量除以 $e^\gamma\ln(t\ln64)$（$t$ 为窗口起始深度），在 $t\to\infty$ 时的极限如下。

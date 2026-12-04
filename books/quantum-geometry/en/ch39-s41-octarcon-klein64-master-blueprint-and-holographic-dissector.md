@@ -175,6 +175,54 @@ Of the $81$ reachable triples modulo $9$, exactly $57$ have all three coordinate
 
 How large a minimum margin can the best of the three labelings guarantee at frame $t$? Put $m(q)=\min_{k\ge0,\,64^kq>5040}R(64^kq)$. For each blueprint word $w$ of length $t$, take the largest of its three ray minima $m(q_j(w))$, then minimize over $w$. The ratio of the result to $e^\gamma\ln(t\ln64)$ tends to $1/9$. At least one address contains at most one factor of $3$, so the contribution of $3$ to its divisor ratio is at most $4/3$, or $8/9$ of its limiting value $3/2$. Conversely, one can choose a single word and a common zero extension on which two addresses contain all the prescribed small prime powers and the third misses higher powers only at $3$. [Limit of the three-ray minimum-margin guarantee and its construction](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419084911)
 
+**The ordered joint limit set for the three rays.** In the book's currently frozen RH branch, fix any finite common blueprint prefix. For every common extension $W$ of length $t$, set
+$$
+B_t=e^gammaln(tln64),qquad
+x_i(W)=rac{m(q_i(W))}{B_t},qquad
+m(q)=min_{kge0,;64^kq>5040}R(64^kq).
+$$
+Let $E_t$ be the finite set of these ordered triples. As $t	oinfty$, $E_t$ converges in Hausdorff distance to
+$$
+mathcal K={xin[0,1]^3:max_i x_ige1/9}.
+$$
+The coordinates describe the minimum over the whole arithmetic zero-gate ray. The single-frame value $R(q_i)$ is only one candidate endpoint.
+
+For an arbitrary zero extension, fix a finite set $F$ of omitted odd primes and finite valuations $e_p$ for $pin F$. Put
+$$
+
+ho_F=prod_{pin F}(1-p^{-e_p-1}),qquad
+A_b=prod_{pin F}p^b.
+$$
+For $n=64^kq_i$, $D(n)=r_bD(A_bn)$, where
+$$
+r_b=prod_{pin F}rac{D(p^{e_p})}{D(p^{e_p+b})}downarrow
+ho_F.
+$$
+Axler's global bound and $lnln(A_bn)-lnln n=O(ln A_b/t)$ give one rational error estimate for every $kge0$. First let $t	oinfty$, then $b	oinfty$, to obtain the normalized lower bound $1-
+ho_F-o(1)$ on the whole ray. The mod-$9$ invariant forces one coordinate to have $3$-adic valuation at most one, so every vector in $E_t$ has $max_i x_ige1/9-o(1)$. The frozen RH declaration gives $x_ige0$, while $m(q_i)le R(q_i)le B_t+o(B_t)$ gives $x_ile1+o(1)$.
+
+For the reverse inclusion, take $xinmathcal K$, choose $r$ with $x_rge1/9$, and write $d_i=1-x_i$. Keep $v_3=1$ in coordinate $r$, and let the other $3$-adic valuations grow with $t$. Since
+$$
+-ln(1-1/p)longrightarrow0,qquad
+sum_{pge5}-ln(1-1/p)=infty,
+$$
+finite products of omitted-prime factors are dense in $[0,1]$. Choose finite sets $F_i$ with
+$$
+rac89prod_{pin F_r}(1-1/p)approx d_r,qquad
+prod_{pin F_i}(1-1/p)approx d_iquad(i
+e r).
+$$
+Set $y=t/(ln t)^2$. On $operatorname{odd}operatorname{lcm}(1,ldots,lfloor y
+floor)$ prescribe the required prime powers, and prescribe nonzero residues at the omitted prime powers. The only compatibility condition is $q_0+4q_1+7q_2equiv3pmod9$, so joint reachability realizes them in one blueprint. Reserve a final center frame so all three addresses are odd, then append the same $k=lceillog_{64}y
+ceil$ zero gates to the three arithmetic rays. Mertens' product gives the upper estimate, and the all-$k$ bound gives the lower estimate, so all three coordinates converge to the chosen $x_i$. A finite $arepsilon$-net lets the omitted sets be chosen uniformly before $arepsilon	o0$, which proves Hausdorff convergence.
+
+A small certificate modulo $315=9cdot5cdot7$ is
+$$
+(q_0,q_1,q_2)equiv(63,45,210)pmod{315},
+$$
+with $q_0+4q_1+7q_2=1713equiv3pmod9$. The first two coordinates omit $5$ and $7$, while the third keeps exactly one factor of $3$, giving the normalized deficits $(1/5,1/7,1/9)$. The set $mathcal K$ is connected and non-convex. The points $(1/9,0,0)$ and $(0,1/9,0)$ belong to it, while their midpoint does not. This is a written derivation. In the currently frozen RH branch it produces no strict-negative witness. [Joint limit set, all-ray lower bound, and construction](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7426840405)
+
+
 The next recorded frame affects this comparison. If each labeling can append its own arithmetic zero gate, the worst-case guarantee has limiting coefficient $1/2$ at the unextended endpoint and $1/9$ with just one zero gate available. In a physical measurement, all three readers can instead follow the same blueprint. Each reader selects its lowest margin among the current frame and the next $K$ frames. Take the largest of the three margins and minimize over the common records. On the same scale the limits for $K=0,1,2$ are $1/2,1/4,1/256$. The second additional gate can append a zero for another labeling, so different positions in one physical record can supply the powers of two that different readers require. [Finite arithmetic extensions and shared observations](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419285373) · [Formula and proof for every fixed window length](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419320616)
 
 How early can we choose the labeling? Consider a window of four additional frames. Observe $r$ frames together, then choose one initial labeling. It must protect every endpoint already seen in the window and every endpoint reachable in the remaining $4-r$ frames. For the worst observed prefix, divide the minimum Robin margin guaranteed by the best choice by $e^\gamma\ln(t\ln64)$, where $t$ is the depth at the start of the window. The limiting coefficients as $t\to\infty$ are
