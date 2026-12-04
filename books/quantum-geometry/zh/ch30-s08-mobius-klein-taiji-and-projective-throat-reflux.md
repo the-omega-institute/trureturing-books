@@ -342,6 +342,8 @@ $$
 
 **写入一个罗宾候选需要多少帧？（手工推导）** 把要传送的正整数 $x$ 写成不带前导零的 $k$ 位六十四进制数 $d_1\cdots d_k$。每一位由一次三级寻址提交。接收端从末地址 $H=64^k+x$ 去掉最高位的哨兵，便取回 $x$。若要指定 [§22.4](ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature) 的候选端点 $L_q=\operatorname{lcm}(1,\ldots,q)$，可以约定传端点本身，也可以约定传素数幂索引 $q\ge11$，由接收端计算 $L_q$。例如 $q=64$ 写成 $(10)_{64}$，只占两帧，父地址依次为 $1,65$；同一个 $L_{64}$ 写成六十四进制则占十五帧。两种方式最终都须检验 $e^\gamma\ln\ln L_q-\sigma(L_q)/L_q$ 的符号。
 
+若要从原胞的无序行列读数判定一个候选的整除性，应先选定要检验的整数。用零基行列 $i,j$ 表示每个门，两个可能的数字 $8i+j$、$8j+i$ 对 $7$ 取模都等于 $i+j$。因此 $k$ 帧载荷 $x$ 的余数是 $\sum(i+j)\bmod7$，带哨兵的历史 $H$ 还要加 $1$。若载荷就是待检整数 $x>5040$，指标和模 $7$ 非零就可按 [§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md) 核准它及其零门后代的正罗宾余量。例如 $10080=2\cdot64^2+29\cdot64+32$ 对应三个无序槽 $\{0,2\},\{3,5\},\{0,4\}$。指标总和为 $14$，故载荷能被 $7$ 整除，而 $H=272224$ 除以 $7$ 余 $1$。只翻转中间槽，数字 $29$ 便成为 $43$，载荷随之成为 $10976=49\cdot224$。这两项有同一份无序记录，$10080$ 恰含一个因子 $7$，$10976$ 含三个。检验模 $49$ 的条件时，已知完整历史的接收端按 $x=H-64^k$ 扣除 $64^k\equiv1+14k\pmod{49}$。
+
 单帧的步数还给出整段地址的确切写入成本。设 $S=\sum_{i=1}^k d_i$。累加 $h_i-h_{i-1}=63h_{i-1}+d_i$ 得 $63\sum_i h_{i-1}=H-1-S$，因此上述七分数程序的 $k$ 次调用一共执行
 
 $$
@@ -349,6 +351,8 @@ T=\sum_{i=1}^k(130h_{i-1}+2d_i+2)=\frac{130(H-1)-4S}{63}+2k
 $$
 
 次成功的分数应用。传索引 $64$ 时，写入两位所用的步数为 $134+8452=8586$。这个计数从每一帧已装好的输入态算起。重装下一帧的输入、从索引展开最小公倍数、验证余量的严格符号，各需另外计算。
+
+接收端若只能读出 [§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md) 的一个实矩阵元，怎样保证传到的仍是同一个索引？公开选定整振幅 $(-1,2,3,4,5,6,7,8)$，模方和为 $204$。以矩阵槽 $(1,2)$ 表示数字零，它的读数随去相干率从 $-2/204$ 变到 $0$。以槽 $(j,j)$ 表示数字 $j=1,\ldots,8$，读数恒为 $j^2/204$。只要每帧报告的绝对误差严格小于 $1/408$，九个数字就能分别辨认，即使去相干率逐帧改变。完全去相干时八个对角读数以外只能读到零，所以九个符号也达到这个模型的单帧上限。索引 $64=(71)_9$ 依次使用七号和一号对角槽，对应六位门数字 $54,0$。两帧后的历史寄存器是 $7552$，上式给出 $15582$ 次分数应用。接收端按约定的九进制读回 $64$，再检验 $L_{64}$ 的罗宾余量。
 
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="klein-throat-reflux-dissolving-nested-spheres" height="540"}
 **克莱因喉道反定向尺度回流 `[1:k] ↔ [k:1]` 消解嵌套套娃球壳实验卡（`klein-throat-reflux-dissolving-nested-spheres`）。** 播放栏的 $\lambda$ 从 $0$ 到 $1$，示意球壳的赤道滑到同一张喉道漏斗上（`MODEL`）。$k>1$ 时，青色外叶 `[1:k]` 与品红色内叶 `[k:1]` 对应子午反射成对互换的两条射线。$k=1$ 时，两条射线合为紫色自对偶腰点 `[1:1]`。完整工作台可选 $k\in\{1,2,3,4,8\}$，共享保真度为 $\frac{(1+k)^2}{2(1+k^2)}$。依据见 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)。
@@ -499,6 +503,22 @@ $$
 固定一对等时路线，将各自的出发切线沿原路平行移动。在腰球上的一组坐标 $e_1,e_2,e_3$ 中，取 $0<C<\pi/4$、$q=(e_1+e_3)/\sqrt2$、$q_*=\cos C\,e_2-\sin C\,e_3$。沿短大圆弧，一路从 $q$ 经 $e_3$ 到 $q_*$，另一路经 $e_1,e_2$ 到 $q_*$。两路的圆心角总和均为 $3\pi/4+C$，相同速率下到达时刻相同。第一条出发切线运输后沿 $-e_1$，第二条沿 $-\sin C\,e_2-\cos C\,e_3$，两者正交。在端点选一个共同的有序测量标架，把这两线取作 $j,k$。以下实验规定用 [§30.6 的素数旋子](ch30-s06-information-generability-and-missing-arc-gaps.md) $[1:2:0:0]$ 同时校准它们。每一步在 $jk$ 平面乘 $(-3+4i)/5$。写 $A_n+iB_n=(-3+4i)^n$，[§30.7 的有序平方读数](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 在第一条路线上为 $(A_n^2,B_n^2)/25^n$，第二条交换两项。因 $A_n^2+B_n^2=25^n$ 为奇数，两项总有差别。第一步已给出 $(9/25,16/25)$ 与 $(16/25,9/25)$。[两条等时路线及其共同标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353692840)
 
 将分量绝对值比规定为尺度 $s$，向上表的喉道读头输入 $F(s)=(1+s)^2/[2(1+s^2)]$，坐标轴按连续延拓取 $1/2$。写 $x,y$ 为两个归一化平方，则 $F=1/2+\sqrt{xy}$，交换它们保持乘积，两条路线都给出 $F_n=1/2+|A_nB_n|/25^n$。例如第一步同为 $49/50$。这个有理数仍能确定步数。由 $A_1=-3,B_1=4$ 及高斯整数乘法，$n\ge1$ 时有 $B_n\equiv2A_n\pmod5$，$A_{n+1}\equiv4A_n\pmod5$，故 $5\nmid A_nB_n$。分子 $25^n+2|A_nB_n|$ 为奇数，所以既约分母恰为 $2\cdot25^n$，在 $n=0$ 也成立。以[下一节的佩尔计数](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#sec-ch30-9-3) $0,1,8,63,496,\ldots$ 指定读数步数时，分母中 5 的指数依次为 $0,2,16,126,992,\ldots$。 [有理读数与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356430763)
+
+<a id="ou-waist-four-phase-replay"></a>
+
+**四档回放中的有序边（MODEL / ARGUED）。** 另取一对端点对齐、等长的单转弯和双转弯腰面路线，采用理想拼接、列维–奇维塔平行移动与共同的有向末端标架。在超静态乘积时空中以同一恒定亚光速运行，两路的到达时刻与固有时都相同。以相对旋子 $s=(180-19\mathbf{i})/181$ 作标定，同次制备共用出发旋量。选单转弯末态射线 $[q]=[1:2:0:0]$，镜像准备为 $[\mathcal{J}(q)]=[2:1:0:0]$。在窗 $\operatorname{span}(1+\mathbf{i})$ 内及其正交补上的归一投影能量均为 $(9/10,1/10)$。 [等长路线与平面旋子标定](https://github.com/the-omega-institute/trureturing-books/blob/6b8ca3ecbf1dfcfa28145cb1202202488245afea/books/omega-unification/zh/appendix-g-waist-spin-calibration.md#L5)
+
+由[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，第四个正零点 $\rho_4=1/2+i\gamma_4$ 的回放相位 $e^{16(\rho_4-1/2)r}$ 为单位复数。仪器可调 $|r|\le\pi/(32\gamma_4)$，按角度递增选 $z_1=-i,\ z_2=(3-4i)/5,\ z_3=(3+4i)/5,\ z_4=i$，并可编程两个时隙的联合分布。以每格概率 $1/16$ 为底表，沿有向环 $1\to2\to4\to3\to1$ 每格加 $1/16$，反向边每格减 $1/16$，得 $P_+$，反转整个环得 $P_-=P_+^{\mathsf T}$。两个时隙各自均匀，两张表的对称部分相同。由于 $\bar z_1z_2=\bar z_3z_4$ 且 $\bar z_1z_3=\bar z_2z_4$，反对称增量在每个相位差处抵消，所以完整的相位差分布相同。任意逐次共用的相位原点都在相位差中消去。
+
+固定门 $G(v)=h v\bar k$，其中 $h=(1-\mathbf{i}-\mathbf{j}-\mathbf{k})/2$、$k=(1-\mathbf{i}+\mathbf{j}+\mathbf{k})/2$，令 $H(v)=v\mathbf{i}v^{-1}$。用 $C(v)=\|H(G(v))-G(H(v))\|^2$ 形成归一化路线对比 $b(v)=181[C(sv)-C(v)]/76$，另作镜像准备以标定奇分量 $A(q)=[b(q)-b(\mathcal{J}(q))]/2$。在子午面 $v=w+x\mathbf i$ 上，四元数乘法给出 $C(v)=2+2(w^2-x^2)/(w^2+x^2)$。代入 $q=1+2\mathbf i$ 得 $A(q)=57/905$，镜像时反号。若仪器记录 $A(q)\mathbb{E}\operatorname{Im}[(\overline{z_J}z_K)^m]$（$J,K$ 是依次抽取的档位），则任意谐波 $m\ge1$ 都无法区分两张表。再让仪器保留第 3、4 档的身份和次序，读出 $A(q)(P_{34}-P_{43})\operatorname{Im}(\bar z_3z_4)$，两张表分别给出 $-171/36200$ 与 $+171/36200$。在已知且固定的 $[1:2]$ 装置上，每项可分别带绝对误差，误差上限严格小于 $171/36200$ 时必可区分，等于该值时两个区间恰在零处相交。在镜像装置上调换联合表的次序则保持全部带符号读数。这一额外通道依赖仪器保存档位标签和先后次序。
+
+对这四个相位，令 $f=P-P^{\mathsf T}$，$x=f_{23},\ y=f_{24},\ z=f_{34}$。两时隙边缘分布相等使 $f$ 的行和为零，其余三个上三角元由这三个元确定。将前两项正弦谐波和有序边读数都除以已知的非零 $A(q)$，分别记为 $L_1,L_2,E$。
+
+$$
+L_1=\frac{24}{25}x+\frac65(y+z),\qquad L_2=\frac{864}{625}x,\qquad E=\frac35z.
+$$
+
+依次由 $L_2,E,L_1$ 求出 $x,z,y$，已知对称表便可重建带次序的两时隙联合表。[回放模型、环流恢复与误差计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7358183420)
 
 **腰球上的两站读数（模型算例）。** 回到端点旋子作用之前。把各路离开 $e_3$ 或 $e_1$ 的时刻取为弧长零点，则中段分别为 $p_1(t)=\sin t\,e_2+\cos t\,e_3$、$p_2(t)=\sin t\,e_2+\cos t\,e_1$。取标称轴方向 $(-h,1,h)$，其中 $h=1/10$。每条候选路线各自拟合一根固定的无向探测轴 $n$ 和一个固定的弧长偏移 $\lvert\delta\rvert\le\kappa$，轴与标称轴的夹角至多为 $\alpha$。取 $\tan\kappa=1/30$。两个带标签的采样站取 $\tan t=1/12,1/7$，各报径向角速度的平方除以四，即 $\tfrac14(\partial_t\arccos(n\cdot p_i(t+\delta)))^2$。
 

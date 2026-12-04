@@ -1,8 +1,11 @@
 # Complete inverse sandwiches for positive Nyman kernels {#sec-appm-nyman-positive-kernel-certificates}
 
-[Integrated absolute coefficients for signed kernels](appendix-m-nyman-signed-kernel-certificates.md) retain the cost of sign changes. Here the geometric question changes: once the shared kernel is positive again, how can one control anchor error, the finite Gram tail and their mixed terms together? The sixteen-function complete inverse sandwich, seventeen-function precision obstructions and repair, eighteen- to nineteen-function row-sum tail bounds, and a twenty-function endpoint obstruction form one argument. A positive kernel controls anchor energy; complete direction error still requires a separate proof, even when the residue period stays unchanged.
+[Integrated absolute coefficients for signed kernels](appendix-m-nyman-signed-kernel-certificates.md) retain the cost of sign changes. Here the geometric question changes: once the shared kernel is positive again, how can one control anchor error, the finite Gram tail and their mixed terms together? The sixteen-function complete inverse sandwich, seventeen-function precision obstructions and repair, eighteen- to nineteen-function row-sum tail bounds, and a twenty-function endpoint obstruction with its cubic reciprocal repair form one argument. A positive kernel controls anchor energy; complete direction error still requires a separate proof, even when the residue period stays unchanged.
 
 Everything below is a **manual derivation, not formalized in Lean**. Retain $P_k,R_k,S_{15},H_{15}^{\pm}$, the quadrature kernel $K$ and polynomials $G^{\pm}$ from the preceding page's factor-by-factor proof; its [complete definitions and reciprocal bounds](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k14-signed-kernel) supply the analytic inputs. Each dimension and enclosure has a newly defined midpoint; earlier certificates and obstructions retain their own objects. These fixed-dimensional bounds do not prove growing-dimensional Nyman density, zero simplicity or an independent RH route; the derivation does not use the separate frozen classical RH theorem.
+
+
+For the returning pointwise sign change with twenty-one functions, subunit anchor control over the whole error box and a complete endpoint obstruction, see the [integrated signed-cost comparison](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k21-signed-obstruction). That comparison preserves every proof here at its own midpoint.
 
 ## M.8.7.6 Sixteen functions: retain mixed terms in a complete inverse sandwich {#sec-appm-nyman-k16-complete-sandwich}
 
@@ -861,3 +864,108 @@ This is a strict counterexample for the specified enclosure, already inside the 
 Two exact algorithms match all thirty-eight moments, $127$ positive masses, $16129$ kernel coefficients and both complete endpoint sandwiches. The first uses power-basis integration, rational matrix inversion and native rational Gram sums. The second reconstructs reciprocal products by cyclotomic recursion and closed binomial sums, reconstructs $Q$ by coefficient recurrence, the quadrature kernel at sixteen rational nodes and Bernstein polynomials by Newton interpolation, then integrates with shifted moments; fraction-free positive LDL on common-denominator integer Gram matrices has zero remainder at every division, positive pivots and zero solve residuals. These are two algorithms run by the same worker, neither independent review nor Lean verification; analytic integration, measurable membership and inverse order remain the responsibility of the manual proof above.
 
 The twenty-function conclusion preserves the nineteen-function certificate and every earlier midpoint's results. It refutes a uniform subunit guarantee for one fixed enclosure, supplies no actual-anchor error lower bound, compares no actual errors across dimensions, and proves neither growing-dimensional Nyman density, zero simplicity nor independent RH; the derivation does not use the separate frozen classical RH theorem.
+
+### M.8.7.10.4 Cubic reciprocal repair and a centered complete inverse interval {#sec-appm-nyman-k20-cubic-certificate}
+
+The strict obstruction requires a changed enclosure, beyond merely deepening the Gram cutoff. Keep the same twenty-function space and $A_M,A,q,B,Q,Z$, changing only the reciprocal precision for $\Phi_{20}$. This remains a **manual derivation, not formalized in Lean**. Tildes identify the new enclosure; the preceding untilded midpoint, error sets and endpoint obstruction retain their meaning.
+
+$$
+\begin{aligned}
+\widetilde h_{20}^-&=1+z+z^2+z^3,&
+\widetilde h_{20}^+&=\widetilde h_{20}^-+2z^4,&
+\widetilde H_{20}^{\pm}&=H_{19}^{\pm}\widetilde h_{20}^{\pm},\\
+\Phi_{20}\widetilde h_{20}^-&=1-z^4,&
+\Phi_{20}\widetilde h_{20}^+-1&=z^4(1-2z)\ge0,\\
+\widetilde h_{20}^- -h_{20}^-&=z^2(1+z),&
+h_{20}^+-\widetilde h_{20}^+&=z^2(1+z)(1-2z).
+\end{aligned}
+$$
+
+On the open interval $0<z<1/2$, so both ends tighten strictly. Use $\widetilde H_{20}^{\pm}$ in place of $H_{20}^{\pm}$ in this section's same quadrature formulas to define $\widetilde L,\widetilde U,\widetilde D,\widetilde m$ anew. The product degrees become $1255,1382$, and both $\widetilde D,\widetilde m$ have degree $5543$. Reintegrate all $38$ midpoint and width moments and $127$ Bernstein masses, with integrand degree at most $6050$ and the full Jacobian:
+
+$$
+\begin{aligned}
+\widetilde q&=\int_0^1 4t^3\widetilde m(t)Q(t^4)\,dt,&
+\widetilde b&=\int_0^1 4t^3\widetilde D(t)Q(t^4)\,dt,\\
+\widetilde\omega_i&=\int_0^1 4t^3\widetilde D(t)\beta_i(t^4)\,dt>0,&
+\widetilde{\mathcal B}_{20}&=\{Z\eta:|\eta_i|\le\widetilde\omega_i\},\\
+\widetilde{\mathcal C}_{20}&=\left\{\int_0^1 4t^3\widetilde D(t)Q(t^4)\xi(t)\,dt:
+ \xi\in L^\infty((0,1);\mathbb R),\ \lVert\xi\rVert_\infty\le1\right\},\\
+q-\widetilde q&\in\widetilde{\mathcal C}_{20}\subseteq\widetilde{\mathcal B}_{20},&
+\widetilde b&=Z\widetilde\omega,&
+0.87762789&<\widetilde b^{\top}\mathsf J_{20}\widetilde b<0.87762790<1.
+\end{aligned}
+$$
+
+Here $0\le i\le126$. Continuity, $\widetilde D(0)>0$ and $\beta_i>0$ in the open interval prove strict mass positivity; the preceding bounded measurable ratio and basiswise integration prove membership and inclusion. Every anchor interval is strictly nested, and exact arithmetic separately confirms changes in all $19$ midpoint coordinates; strict nesting alone would not imply movement of the centers. The entire first-cutoff kernel still has minimum coefficient $2$, but the displayed bound controls only anchor energy. Define anew
+
+$$
+\begin{aligned}
+\widetilde y_M&=\mathsf J_M\widetilde q,&\widetilde r_M&=e_1-Z_0\widetilde y_M,\\
+\widetilde{\mathcal F}_M(e)&=(A\widetilde y_M-\widetilde q-e)^{\top}
+ A^{-1}(A\widetilde y_M-\widetilde q-e),&
+\lVert T\widetilde r_M-w_*\rVert_2^2&=\widetilde{\mathcal F}_M(q-\widetilde q).
+\end{aligned}
+$$
+
+For the finite range take $N=8192$ and $\widetilde d_M=\widetilde y_M-\widetilde y_N$. The preceding complete expansion first retains $-2\widetilde d_M^{\top}e$, then uses the entire $127\times127$ kernel, whose coefficients all exceed $187/100$, and entrywise absolute values to give
+
+$$
+\begin{aligned}
+\widetilde b^{\top}\mathsf J_N\widetilde b&<\frac{82871051}{100000000},\\
+\widetilde C'_M&:=\frac{82871051}{100000000}
+ +\widetilde d_M^{\top}A_N\widetilde d_M+\frac B{8192}\lVert\widetilde y_M\rVert^2
+ +2\sum_{i=0}^{126}\widetilde\omega_i|(Z^{\top}\widetilde d_M)_i|,\\
+\widetilde{\mathcal F}_M(e)&<\widetilde C'_M
+ \quad(20\le M\le511,\ e\in\widetilde{\mathcal B}_{20}),\\
+0.99501556&<\max_{20\le M\le511}\widetilde C'_M=\widetilde C'_{20}<0.99501557.
+\end{aligned}
+$$
+
+All $492$ exact comparisons pass. The unique peak of sufficient budgets neither locates the peak actual error nor proves that a constant-sign endpoint maximizes the complete quadratic. The infinite tail needs a sharper matrix-interval estimate. Put $L_0=(A_{16384}+(B/16384)I)^{-1}$, $\mathcal D_0=\mathsf J_{512}-L_0$ and $R_0=\max_i\sum_j|\mathcal D_{0,ij}|$. The same matrix-order proof gives, for every $M\ge512$, $0\preceq\Delta_M:=\mathsf J_{512}-\mathsf J_M\preceq\mathcal D_0\preceq R_0I$, with $\mathcal D_0$ positive definite. Center the entire interval:
+
+$$
+\begin{aligned}
+C_0&=\mathcal D_0^{-1/2}\Delta_M\mathcal D_0^{-1/2},&
+0&\preceq C_0\preceq I,&(C_0-I/2)^2&\preceq I/4,\\
+v&=\mathcal D_0^{1/2}\widetilde q,&
+y_c&=\mathsf J_{512}\widetilde q-\mathcal D_0\widetilde q/2,\\
+\lVert\widetilde y_M-y_c\rVert^2
+ &=\lVert\mathcal D_0^{1/2}(C_0-I/2)v\rVert^2
+ \le\frac{R_0}{4}\lVert v\rVert^2
+ =\frac{R_0}{4}\widetilde q^{\top}\mathcal D_0\widetilde q.
+\end{aligned}
+$$
+
+This is a spectral inequality for the normalized self-adjoint contraction $C_0$; it requires no commutation of $\Delta_M$ and $\mathcal D_0$. Absolute row sums give $\mathcal D_0\preceq R_0I$; centering halves the variation radius. The required exact comparisons are
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{512}Z)_{ij}&>\frac{187}{100},&
+\widetilde b^{\top}\mathsf J_{512}\widetilde b&<\frac{82998231}{100000000},\\
+B&<\frac{3600171}{250000},&224.80890852&<R_0<224.80890853<225,\\
+\widetilde q^{\top}\mathcal D_0\widetilde q&<\frac{453257}{100000000},&
+225\cdot\frac{453257}{100000000}&<\left(\frac{10099}{10000}\right)^2,\\
+2.91352938&<\lVert y_c\rVert^2<2.91352939<\left(\frac{1707}{1000}\right)^2,&
+\lVert\widetilde y_M\rVert&<\frac{1707}{1000}+\frac{10099}{20000}=\frac{44239}{20000}.
+\end{aligned}
+$$
+
+Expand the complete quadratic and apply $A^{-1}\preceq\mathsf J_M$: the mixed terms cancel exactly, giving the preceding variational bound. The entire positive kernel at cutoff $512$ and inverse order then cover the whole error box:
+
+$$
+\begin{aligned}
+\widetilde{\mathcal F}_M(e)&\le e^{\top}\mathsf J_Me
+ +\widetilde y_M^{\top}(A-A_M)\widetilde y_M\\
+ &<\frac{82998231}{100000000}
+ +\frac{3600171}{250000M}\left(\frac{44239}{20000}\right)^2\\
+ &\le\frac{49540949769839691}{51200000000000000}<0.96759668
+ \quad(M\ge512,\ e\in\widetilde{\mathcal B}_{20}),\\
+\forall M\in\mathbb N,\ M\ge20,&\quad\forall e\in\widetilde{\mathcal B}_{20},\qquad
+ \widetilde{\mathcal F}_M(e)<\frac{99501557}{100000000}<\frac{249}{250}<1.
+\end{aligned}
+$$
+
+Actual-error membership transfers the final bound to $\lVert T\widetilde r_M-w_*\rVert_2^2$ in the fixed twenty-function affine space. The uncentered triangle estimate on the same inputs gives only the sufficient tail budget $13421564121139059/12800000000000000>1$: an inconclusive upper bound, not an endpoint obstruction. Centering repairs this slack without changing the new midpoint, error set or any cutoff. The original first-order enclosure still has its valid obstruction $\mathcal F_{20}(-b)>1.03097994$; no comparison of actual errors at different midpoints is made here.
+
+Two exact algorithms agree on all $38$ moments, $127$ positive masses, $16129$ first-cutoff kernel coefficients, the later complete kernels used, all $492$ finite budgets and the centered tail inputs. Power-basis integration, rational inverses and rank-one updates are cross-checked against cyclotomic recursion, closed binomial sums, Newton interpolation, shifted moments and fresh positive LDL solves on common-denominator integer Gram matrices; every Bareiss division has zero remainder, every pivot is positive and every solve residual is zero. These are two algorithms by the same worker, neither independent arithmetic review nor Lean verification. Analytic identities, measurable membership and matrix order remain the responsibility of the manual proof; the result still does not establish growing-dimensional density, zero simplicity or an independent RH proof.

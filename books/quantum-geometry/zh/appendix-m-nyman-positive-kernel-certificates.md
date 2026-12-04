@@ -1,8 +1,11 @@
 # 正核 Nyman 误差的完整逆夹逼 {#sec-appm-nyman-positive-kernel-certificates}
 
-[变号核的积分绝对系数方法](appendix-m-nyman-signed-kernel-certificates.md)保留符号变化的代价。这里转向另一个几何问题：共享核重新为正后，怎样同时控制锚点误差、有限 Gram 尾部及两者的混合项？十六函数的完整逆夹逼、十七函数的精度障碍与修复、十八至十九函数的绝对行和尾界，以及二十函数的端点障碍构成同一条论证链。正核只控制锚点能量；完整方向误差还须独立证明，即使余数周期没有变化。
+[变号核的积分绝对系数方法](appendix-m-nyman-signed-kernel-certificates.md)保留符号变化的代价。这里转向另一个几何问题：共享核重新为正后，怎样同时控制锚点误差、有限 Gram 尾部及两者的混合项？十六函数的完整逆夹逼、十七函数的精度障碍与修复、十八至十九函数的绝对行和尾界，以及二十函数的端点障碍与三次倒数修复构成同一条论证链。正核只控制锚点能量；完整方向误差还须独立证明，即使余数周期没有变化。
 
 以下均为**手工推导，未在 Lean 中形式化**。沿用前页逐因子证明的 $P_k,R_k,S_{15},H_{15}^{\pm}$、求积核 $K$ 及多项式 $G^{\pm}$；[完整定义与倒数界](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k14-signed-kernel)是本页的解析输入。每个维数及每种包络都重新定义中点，旧证书与障碍保留各自对象。这些固定维数的估计不证明维数增长时的 Nyman 密度、零点单重性或独立 RH 路线；推导不使用另行冻结的经典 RH 定理。
+
+
+二十一函数中重新出现的点态变号核、仍小于一的整个误差盒锚点界与完整端点障碍，见[积分符号代价的对照](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k21-signed-obstruction)。该对照保留本页各自中点下的全部证明。
 
 ## M.8.7.6 十六函数：在完整逆矩阵夹逼中保留混合项 {#sec-appm-nyman-k16-complete-sandwich}
 
@@ -861,3 +864,108 @@ $$
 两套精确算法逐项符合全部三十八个矩、$127$ 个正质量、$16129$ 个核系数及两个完整端点夹逼。第一套用幂基积分、有理矩阵求逆及原生 Gram 有理求和。第二套由割圆递归与闭合二项式和重构倒数乘积，以系数递推重构 $Q$，以十六个有理节点重构求积核，以 Newton 插值重构 Bernstein 多项式，再用移位矩积分；共同分母整数 Gram 矩阵上的无分数正 LDL 分解每次除法余数为零、每个枢轴为正、每个求解残差为零。这是同一工作者运行的两套算法，不是独立评审或 Lean 验证；解析积分、可测成员资格及逆矩阵序仍由上述手工证明负责。
 
 二十函数的结论保留十九函数证书及各个更早中点的全部效力。它否定的是一个固定包络的统一次单位保证，不给出真实锚点误差下界，不比较不同维数的实际误差，也不证明维数增长时的 Nyman 密度、零点单重性或独立 RH；推导不使用另行冻结的经典 RH 定理。
+
+### M.8.7.10.4 三次倒数修复与居中的完整逆区间 {#sec-appm-nyman-k20-cubic-certificate}
+
+前述严格障碍要求改变包络，而非只加深 Gram 截止。保留同一个二十函数空间及 $A_M,A,q,B,Q,Z$，只提高 $\Phi_{20}$ 的倒数精度。以下仍是**手工推导，未在 Lean 中形式化**。带波浪号的对象专指新包络；前述无波浪号中点、误差集及端点障碍全部保留。
+
+$$
+\begin{aligned}
+\widetilde h_{20}^-&=1+z+z^2+z^3,&
+\widetilde h_{20}^+&=\widetilde h_{20}^-+2z^4,&
+\widetilde H_{20}^{\pm}&=H_{19}^{\pm}\widetilde h_{20}^{\pm},\\
+\Phi_{20}\widetilde h_{20}^-&=1-z^4,&
+\Phi_{20}\widetilde h_{20}^+-1&=z^4(1-2z)\ge0,\\
+\widetilde h_{20}^- -h_{20}^-&=z^2(1+z),&
+h_{20}^+-\widetilde h_{20}^+&=z^2(1+z)(1-2z).
+\end{aligned}
+$$
+
+开区间上 $0<z<1/2$，故两个端点严格收紧。用 $\widetilde H_{20}^{\pm}$ 代替 $H_{20}^{\pm}$，按本节同一求积公式重新定义 $\widetilde L,\widetilde U,\widetilde D,\widetilde m$；乘积次数变为 $1255,1382$，$\widetilde D,\widetilde m$ 次数均为 $5543$。重新积分全部 $38$ 个中点与宽度矩及 $127$ 个 Bernstein 质量，被积式次数至多 $6050$，保留完整 Jacobian：
+
+$$
+\begin{aligned}
+\widetilde q&=\int_0^1 4t^3\widetilde m(t)Q(t^4)\,dt,&
+\widetilde b&=\int_0^1 4t^3\widetilde D(t)Q(t^4)\,dt,\\
+\widetilde\omega_i&=\int_0^1 4t^3\widetilde D(t)\beta_i(t^4)\,dt>0,&
+\widetilde{\mathcal B}_{20}&=\{Z\eta:|\eta_i|\le\widetilde\omega_i\},\\
+\widetilde{\mathcal C}_{20}&=\left\{\int_0^1 4t^3\widetilde D(t)Q(t^4)\xi(t)\,dt:
+ \xi\in L^\infty((0,1);\mathbb R),\ \lVert\xi\rVert_\infty\le1\right\},\\
+q-\widetilde q&\in\widetilde{\mathcal C}_{20}\subseteq\widetilde{\mathcal B}_{20},&
+\widetilde b&=Z\widetilde\omega,&
+0.87762789&<\widetilde b^{\top}\mathsf J_{20}\widetilde b<0.87762790<1.
+\end{aligned}
+$$
+
+这里 $0\le i\le126$。连续性、$\widetilde D(0)>0$ 与开区间上的 $\beta_i>0$ 证明质量严格为正；前述有界可测比值及逐基积分证明成员资格和包含关系。各锚点区间严格嵌套，精确算术还逐项确认全部 $19$ 个中点坐标改变；严格嵌套本身不蕴含中心移动。完整首截止核仍有最小系数 $2$，但上式仍只控制锚点能量。重新定义
+
+$$
+\begin{aligned}
+\widetilde y_M&=\mathsf J_M\widetilde q,&\widetilde r_M&=e_1-Z_0\widetilde y_M,\\
+\widetilde{\mathcal F}_M(e)&=(A\widetilde y_M-\widetilde q-e)^{\top}
+ A^{-1}(A\widetilde y_M-\widetilde q-e),&
+\lVert T\widetilde r_M-w_*\rVert_2^2&=\widetilde{\mathcal F}_M(q-\widetilde q).
+\end{aligned}
+$$
+
+对有限范围取 $N=8192$、$\widetilde d_M=\widetilde y_M-\widetilde y_N$。前述完整展开先保留 $-2\widetilde d_M^{\top}e$，再用整个 $127\times127$ 核的系数均大于 $187/100$ 及逐项绝对值，得到
+
+$$
+\begin{aligned}
+\widetilde b^{\top}\mathsf J_N\widetilde b&<\frac{82871051}{100000000},\\
+\widetilde C'_M&:=\frac{82871051}{100000000}
+ +\widetilde d_M^{\top}A_N\widetilde d_M+\frac B{8192}\lVert\widetilde y_M\rVert^2
+ +2\sum_{i=0}^{126}\widetilde\omega_i|(Z^{\top}\widetilde d_M)_i|,\\
+\widetilde{\mathcal F}_M(e)&<\widetilde C'_M
+ \quad(20\le M\le511,\ e\in\widetilde{\mathcal B}_{20}),\\
+0.99501556&<\max_{20\le M\le511}\widetilde C'_M=\widetilde C'_{20}<0.99501557.
+\end{aligned}
+$$
+
+全部 $492$ 个精确比较通过。充分预算的唯一峰值不确定真实误差的峰值，也不证明常符号端点使完整二次型最大。无限尾部则需要更锐的矩阵区间估计。置 $L_0=(A_{16384}+(B/16384)I)^{-1}$、$\mathcal D_0=\mathsf J_{512}-L_0$、$R_0=\max_i\sum_j|\mathcal D_{0,ij}|$。同一矩阵序证明对每个 $M\ge512$ 有 $0\preceq\Delta_M:=\mathsf J_{512}-\mathsf J_M\preceq\mathcal D_0\preceq R_0I$，且 $\mathcal D_0$ 正定。把整个区间居中：
+
+$$
+\begin{aligned}
+C_0&=\mathcal D_0^{-1/2}\Delta_M\mathcal D_0^{-1/2},&
+0&\preceq C_0\preceq I,&(C_0-I/2)^2&\preceq I/4,\\
+v&=\mathcal D_0^{1/2}\widetilde q,&
+y_c&=\mathsf J_{512}\widetilde q-\mathcal D_0\widetilde q/2,\\
+\lVert\widetilde y_M-y_c\rVert^2
+ &=\lVert\mathcal D_0^{1/2}(C_0-I/2)v\rVert^2
+ \le\frac{R_0}{4}\lVert v\rVert^2
+ =\frac{R_0}{4}\widetilde q^{\top}\mathcal D_0\widetilde q.
+\end{aligned}
+$$
+
+这是归一化自伴压缩 $C_0$ 的谱不等式，不要求 $\Delta_M$ 与 $\mathcal D_0$ 可交换。绝对行和给出 $\mathcal D_0\preceq R_0I$；上述居中把变化半径减半。所需精确比较为
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{512}Z)_{ij}&>\frac{187}{100},&
+\widetilde b^{\top}\mathsf J_{512}\widetilde b&<\frac{82998231}{100000000},\\
+B&<\frac{3600171}{250000},&224.80890852&<R_0<224.80890853<225,\\
+\widetilde q^{\top}\mathcal D_0\widetilde q&<\frac{453257}{100000000},&
+225\cdot\frac{453257}{100000000}&<\left(\frac{10099}{10000}\right)^2,\\
+2.91352938&<\lVert y_c\rVert^2<2.91352939<\left(\frac{1707}{1000}\right)^2,&
+\lVert\widetilde y_M\rVert&<\frac{1707}{1000}+\frac{10099}{20000}=\frac{44239}{20000}.
+\end{aligned}
+$$
+
+完整二次型展开后用 $A^{-1}\preceq\mathsf J_M$，混合项精确消去，给出前述变分界；再用截止 $512$ 的完整正核及逆矩阵序，覆盖整个误差盒：
+
+$$
+\begin{aligned}
+\widetilde{\mathcal F}_M(e)&\le e^{\top}\mathsf J_Me
+ +\widetilde y_M^{\top}(A-A_M)\widetilde y_M\\
+ &<\frac{82998231}{100000000}
+ +\frac{3600171}{250000M}\left(\frac{44239}{20000}\right)^2\\
+ &\le\frac{49540949769839691}{51200000000000000}<0.96759668
+ \quad(M\ge512,\ e\in\widetilde{\mathcal B}_{20}),\\
+\forall M\in\mathbb N,\ M\ge20,&\quad\forall e\in\widetilde{\mathcal B}_{20},\qquad
+ \widetilde{\mathcal F}_M(e)<\frac{99501557}{100000000}<\frac{249}{250}<1.
+\end{aligned}
+$$
+
+真实误差成员资格将最终界传给固定二十函数仿射空间中 $\lVert T\widetilde r_M-w_*\rVert_2^2$。同一输入的未居中三角估计只给出充分尾预算 $13421564121139059/12800000000000000>1$；那是未决上界，不是端点障碍。居中估计修复这部分松弛，无需改变新中点、误差集或任何截止。原一阶包络中 $\mathcal F_{20}(-b)>1.03097994$ 的障碍仍然有效；这里不比较不同中点的实际误差。
+
+两套精确算法符合全部 $38$ 个矩、$127$ 个正质量、首截止的 $16129$ 个核系数、所用后续完整核、全部 $492$ 个有限预算及居中尾界输入。幂基积分、有理求逆和秩一更新，与割圆递归、闭合二项式和、Newton 插值、移位矩及共同分母整数 Gram 矩阵的全新正 LDL 求解交叉核对；每次 Bareiss 除法余数为零、每个枢轴为正、每个求解残差为零。两套算法由同一工作者运行，不是独立算术评审或 Lean 验证。解析恒等式、可测成员资格与矩阵序由手工证明负责；结论仍不涉及维数增长的密度、零点单重性或独立 RH。

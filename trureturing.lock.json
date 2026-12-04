@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d5c400a96791976b4bef6048c6db3339564687db",
-  "pinned_at": "2026-12-03T20:38:18Z",
+  "commit": "648ee39f5fcc5d1106b5d333d0bd7e912d084983",
+  "pinned_at": "2026-12-03T23:39:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1613,66 +1613,41 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.eventually_lower_of_bounded_polynomial",
       "kind": "theorem",
-      "statement_id": "sha256:7f6fbd0cc8cfa274636fc3c270a96870c498a125ad921ac59709a9fc2e8236b8",
+      "statement_id": "sha256:749d233b7d2d014f5e72ca334528f3791245fabfb5f3b0d950456ae8ef4591f2",
       "line": 667,
-      "signature": "theorem eventually_lower_of_bounded_polynomial (n : ℕ) (P : ℝ[X]) (hdeg : P.natDegree ≤ n+2) (hlinear : P.coeff 1 = 0) (hbounded : ∀ x ∈ Icc (0:ℝ) 1, |P.eval x| ≤ 1) (ε : ℝ) (hε : 0 < ε) : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), ∀ z : Fin (n+1) → ℝ, (∀ j, z j ∈ Ioc (0:ℝ) 1) → Function.Injective z → ((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * |P.coeff (n+2)| - ε ≤ t ^ (n+2) * ‖(samplingMatrix z t)⁻¹‖",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem eventually_lower_of_bounded_polynomial (n : ℕ) (P : ℝ[X]) (hdeg : P.natDegree ≤ n+2) (hlinear : P.coeff 1 = 0) (hbounded : ∀ x ∈ Icc (0:ℝ) 1, |P.eval x| ≤ 1) (ε : ℝ) (hε : 0 < ε) : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), ∀ z : Fin (n+1) → ℝ, (∀ j, z j ∈ Ioc (0:ℝ) 1) → Function.Injective z → ((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * |P.coeff (n+2)| - ε ≤ t ^ (n+2) * ‖(samplingMatrix z t)⁻¹‖"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.inverse_norm_tendsto",
       "kind": "theorem",
-      "statement_id": "sha256:7f6fbd0cc8cfa274636fc3c270a96870c498a125ad921ac59709a9fc2e8236b8",
+      "statement_id": "sha256:749d233b7d2d014f5e72ca334528f3791245fabfb5f3b0d950456ae8ef4591f2",
       "line": 489,
-      "signature": "theorem inverse_norm_tendsto {n : ℕ} {z : Fin (n + 1) → ℝ} (hz : ∀ i, z i ∈ Ioc (0 : ℝ) 1) (hinj : Function.Injective z) : 0 < ‖limitingMatrix z‖ ∧ Tendsto (fun t : ℝ => t ^ (n + 2) * ‖(samplingMatrix z t)⁻¹‖) (𝓝[>] (0 : ℝ)) (𝓝 ‖limitingMatrix z‖) ∧ ‖limitingMatrix z‖ = ((n + 2).choose ((n + 2) / 2) : ℝ) / moment (n + 2) * (|∑ i, relativeDepthWeight z i| + ∑ i, |relativeDepthWeight z i|)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem inverse_norm_tendsto {n : ℕ} {z : Fin (n + 1) → ℝ} (hz : ∀ i, z i ∈ Ioc (0 : ℝ) 1) (hinj : Function.Injective z) : 0 < ‖limitingMatrix z‖ ∧ Tendsto (fun t : ℝ => t ^ (n + 2) * ‖(samplingMatrix z t)⁻¹‖) (𝓝[>] (0 : ℝ)) (𝓝 ‖limitingMatrix z‖) ∧ ‖limitingMatrix z‖ = ((n + 2).choose ((n + 2) / 2) : ℝ) / moment (n + 2) * (|∑ i, relativeDepthWeight z i| + ∑ i, |relativeDepthWeight z i|)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.limitingMatrix_rank": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.limitingMatrix_rank",
       "kind": "theorem",
-      "statement_id": "sha256:7f6fbd0cc8cfa274636fc3c270a96870c498a125ad921ac59709a9fc2e8236b8",
+      "statement_id": "sha256:749d233b7d2d014f5e72ca334528f3791245fabfb5f3b0d950456ae8ef4591f2",
       "line": 443,
-      "signature": "theorem limitingMatrix_rank {n : ℕ} {z : Fin (n + 1) → ℝ} (hz : ∀ i, 0 < z i) (hinj : Function.Injective z) : (limitingMatrix z).rank = 1",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem limitingMatrix_rank {n : ℕ} {z : Fin (n + 1) → ℝ} (hz : ∀ i, 0 < z i) (hinj : Function.Injective z) : (limitingMatrix z).rank = 1"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.scaled_inverse_tendsto": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.scaled_inverse_tendsto",
       "kind": "theorem",
-      "statement_id": "sha256:7f6fbd0cc8cfa274636fc3c270a96870c498a125ad921ac59709a9fc2e8236b8",
+      "statement_id": "sha256:749d233b7d2d014f5e72ca334528f3791245fabfb5f3b0d950456ae8ef4591f2",
       "line": 382,
-      "signature": "theorem scaled_inverse_tendsto {n : ℕ} {z : Fin (n + 1) → ℝ} (hz : ∀ i, z i ∈ Ioc (0 : ℝ) 1) (hinj : Function.Injective z) : Tendsto (fun t : ℝ => t ^ (n + 2) • (samplingMatrix z t)⁻¹) (𝓝[>] (0 : ℝ)) (𝓝 (limitingMatrix z))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem scaled_inverse_tendsto {n : ℕ} {z : Fin (n + 1) → ℝ} (hz : ∀ i, z i ∈ Ioc (0 : ℝ) 1) (hinj : Function.Injective z) : Tendsto (fun t : ℝ => t ^ (n + 2) • (samplingMatrix z t)⁻¹) (𝓝[>] (0 : ℝ)) (𝓝 (limitingMatrix z))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.three_anchored_inverse_norm": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.three_anchored_inverse_norm",
       "kind": "theorem",
-      "statement_id": "sha256:7f6fbd0cc8cfa274636fc3c270a96870c498a125ad921ac59709a9fc2e8236b8",
+      "statement_id": "sha256:749d233b7d2d014f5e72ca334528f3791245fabfb5f3b0d950456ae8ef4591f2",
       "line": 990,
-      "signature": "theorem three_anchored_inverse_norm {t x y : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) (hx : 0 < x) (hxy : x < y) (hy : y ≤ 1) : Real.pi * (t ^ 3 * ‖(samplingMatrix (![x, y] : Fin 2 → ℝ) t)⁻¹‖) = (8 - 2 * (t * y)) * (1 + Real.sqrt (1 - t * x)) / (x ^ 2 * (y - x)) + (-2 * t + t ^ 2 * (x + y) / 2) / (x * y)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem three_anchored_inverse_norm {t x y : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) (hx : 0 < x) (hxy : x < y) (hy : y ≤ 1) : Real.pi * (t ^ 3 * ‖(samplingMatrix (![x, y] : Fin 2 → ℝ) t)⁻¹‖) = (8 - 2 * (t * y)) * (1 + Real.sqrt (1 - t * x)) / (x ^ 2 * (y - x)) + (-2 * t + t ^ 2 * (x + y) / 2) / (x * y)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
@@ -1681,6 +1656,35 @@
       "statement_id": "sha256:e18a2711c03149f527a1ba648a8889b2e530a73cbb826ff651f6a3123ce5cc34",
       "line": 154,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
+      "kind": "theorem",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
+      "line": 619,
+      "signature": "theorem weighted_outer_early_scale {α β γ t : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (ht : t ∈ Ioc 0 (1/2 : ℝ)) : let cost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
+      "line": 386,
+      "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
+      "kind": "theorem",
+      "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
+      "line": 511,
+      "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1924,6 +1928,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_integral_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:06b197b2cb7253965d32cf3e30bd33b04d202635bc4a8b8d2b819b5ca14832c4",
+      "line": 365,
+      "signature": "theorem moving_depth_integral_limit (k : ℕ) : let I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_pole_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:06b197b2cb7253965d32cf3e30bd33b04d202635bc4a8b8d2b819b5ca14832c4",
+      "line": 412,
+      "signature": "theorem moving_depth_pole_limit (k : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.kernel_even_unique_root": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridAsymptotic.kernel_even_unique_root",
@@ -2054,6 +2084,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "line": 412,
+      "signature": "theorem pole_balance_first_correction (k : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "line": 351,
+      "signature": "theorem scaled_integral_first_correction (k : ℕ) : let I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold",
@@ -2074,6 +2130,19 @@
       "statement_id": "sha256:9b65343506449c454c7957cbf7631617f675112ad94a75d1da64d321d8d8e7b0",
       "line": 493,
       "signature": "theorem varying_threshold_scale (k : ℕ) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:a133eabb2e02950761f74e95b5b0cf016d314d1e0cf8edd33e8fca2d501ae30d",
+      "line": 334,
+      "signature": "theorem zero_depth_resolvent_second_correction (k : ℕ) : let I",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15078,6 +15147,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 187,
+      "signature": "theorem midpoint_fits_iff_rationalized_tolerance {n : ℕ} (rate : Fin (n + 1) → ℝ) (b : ℝ) (hb : 0 < b) (hs : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_bounds": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_tolerance_factor_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 139,
+      "signature": "theorem midpoint_tolerance_factor_bounds {d : ℝ} (hd : 0 < d) (hsmall : d ≤ 1/1000) : (5/21) * d^3 ≤ midpointToleranceFactor d ∧ midpointToleranceFactor d ≤ ((101/100)^3/4) * d^3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_cubic_limit": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_tolerance_factor_cubic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 84,
+      "signature": "theorem midpoint_tolerance_factor_cubic_limit : Tendsto (fun d => midpointToleranceFactor d / d ^ 3) (𝓝[>] (0 : ℝ)) (𝓝 (1/4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/ClockMidpointTolerance.endpoint_midpoint_sharp_tolerance": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointTolerance",
       "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointTolerance.endpoint_midpoint_sharp_tolerance",
@@ -15097,7 +15205,12 @@
       "kind": "theorem",
       "statement_id": "sha256:7924a9ce8e29a12374e33997630a127c84ec012b4d814570e06bf7afe66b9976",
       "line": 86,
-      "signature": "theorem endpoint_midpoint_pointwise_only {n : ℕ} (rate : Fin (n + 1) → ℝ) (b : ℝ) (hb : 0 < b) (hr0 : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) : (∀ u, |u| ≤ b → ¬ Fits (firstColumns rate b u) (endpointMidpoint rate b) 0 ∧ ∃ w, Separates (firstColumns rate b u) (endpointMidpoint rate b) w 0) ∧ (∀ w, ¬ Separates (firstColumns rate b (-b)) (endpointMidpoint rate b) w 0 ∨ ¬ Separates (firstColumns rate b b) (endpointMidpoint rate b) w 0)"
+      "signature": "theorem endpoint_midpoint_pointwise_only {n : ℕ} (rate : Fin (n + 1) → ℝ) (b : ℝ) (hb : 0 < b) (hr0 : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) : (∀ u, |u| ≤ b → ¬ Fits (firstColumns rate b u) (endpointMidpoint rate b) 0 ∧ ∃ w, Separates (firstColumns rate b u) (endpointMidpoint rate b) w 0) ∧ (∀ w, ¬ Separates (firstColumns rate b (-b)) (endpointMidpoint rate b) w 0 ∨ ¬ Separates (firstColumns rate b b) (endpointMidpoint rate b) w 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_has_radius": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation",
@@ -15132,6 +15245,19 @@
       "statement_id": "sha256:1a02058e249dd6fb34b4801b9219b3bb39203b44579ff86c37a1c68854b66f85",
       "line": 175,
       "signature": "theorem separates_excludes_near (a : ℝ → J → I → ℝ) (r y : I → ℝ) {u v τ L h : ℝ} (hτ : 0 ≤ τ) (hL : 0 ≤ L) (hv : |v - u| ≤ h) (hLip : ∀ j i, |a u j i - a v j i| ≤ L * |v - u|) (hy : Separates (a u) r y (τ + L * h)) : ¬ Fits (a v) r τ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockReadoutBox.first_activation_box_iff": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockReadoutBox",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockReadoutBox.first_activation_box_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:241f719c925744e97fead6a01943c9574d93b6756954ed3bfd27c879f4bd5ac1",
+      "line": 225,
+      "signature": "theorem first_activation_box_iff {n : ℕ} (rate : Fin (n + 2) → ℝ) (b xl xh yl yh : ℝ) (hb : 0 < b) (hs : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) (hy : yl ≤ yh) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15498,6 +15624,32 @@
       "statement_id": "sha256:543186071db0cc0eef579cbd4969a4847cf4e44ff72fca5e2b0079c21d4973b2",
       "line": 155,
       "signature": "theorem native_coincidence_iff (length : Option ℕ) (a : ℝ) (ha : 0<a) (hb : a<Real.pi/4) : coincides length (Real.tan a) ↔ a=Real.pi/8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport",
+      "name": "D5.S3.Geometry.UnitQuaternions.NativeEightLoopTransport.result",
+      "kind": "theorem",
+      "statement_id": "sha256:b172435f8d96cf30eb92273d861e6eb4687a2d7485374c987cc30142b0a51268",
+      "line": 230,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.word_correctness": {
+      "module": "D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport",
+      "name": "D5.S3.Geometry.UnitQuaternions.NativeEightLoopTransport.word_correctness",
+      "kind": "theorem",
+      "statement_id": "sha256:b172435f8d96cf30eb92273d861e6eb4687a2d7485374c987cc30142b0a51268",
+      "line": 210,
+      "signature": "theorem word_correctness (word : List Bool) : NativeWalk p p (wordEdges word) ∧ (wordEdges word).length = 8 * word.length ∧ signedSpin (wordEdges word) = H ^ word.length ∧ cyclicRightTurns (wordEdges word) = word.length + word.count true",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
