@@ -887,7 +887,7 @@ $$
 
 `CERT` 对端点积分和第六对纵坐标区间向外取整，得到 $0.5677<P_*<0.5680$。在两个端点代入前八个表列纵坐标，除第六对在正端点外，其余 $-C_j$ 均小于 $0.068$。第九个正纵坐标大于 $48$，从此 $|C_j|\le160/48^2<0.070$。负端点的全谱读数至多为 $S_8(d)$，任何允许的分配至多把它提高 $0.070P$。正端点唯一最大的增量系数是 $-C_6>0.07353$，因此该端点的最大增量恰为 $-P C_6$。该分配取到阈值。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-接续阅读[正交弧与标架输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)。
+<a id="ou-waist-tent-delay-contact"></a> 在等时的两条腰面路线上，分别取前八对零点与全谱，用帐篷窗比较两个带独立时延偏差的档位。取偏差半径 $0.009$ 时，前八对可给出同读，全谱的两个报告区间仍分离。[首次相接与全谱误差](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-tent-delay-contact-calculation) [等长腰面路线的构造与输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
 ## 直角接缝上的相位输运 {#filter-phase-at-right-junction}
 
