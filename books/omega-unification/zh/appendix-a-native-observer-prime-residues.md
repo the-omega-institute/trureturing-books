@@ -218,3 +218,106 @@ $$
 在 $[Q,2Q)$ 的每个子区间使用长因子的 RH 均方界，按 $1/\log q$ 作 Abel 部分求和。由 $\log Q\asymp L$，无权素数多项式的范数为 $O(\sqrt{TQ})$。每个 $Q$ 区间对原带符号和的贡献至多 $O((T/N(T))\sqrt Z\,\sigma_{\rm all})$。对数中心带宽度为 $O(\log L)$，故方位角平方界给出 $\sigma_{\rm all}^2\ll(\log L)^2/L^3$。绝对 $Q$ 区间有 $O(Z+\log L)$ 个。若 $Z\ge W$，总界为 $O(V_L Z^{3/2}/\sqrt L)=o(V_L)$。若 $Z<W$，前面的 Shiu 界已经覆盖。
 
 这一删项也适用于该子类平滑截去后的移位表示。四个约数的 $\log(d^2/n)$ 的模均为 $\gg L$，故支撑在 $[-h,h]$ 的偶中点密度作卷积时保持该处完整的尖锐绝对值。对二倍上尾尺度 $U_j\ge U\asymp L^{-1}(\log L)^{1+\kappa}$，原一致 Gevrey 界取 $1<s<1+\kappa$，逐个余弦给出 $O(U_j^{-1}e^{-c(U_jL)^{1/s}})$。求和后即使计入原中心和方位角系数，也达到任意指定的逆对数精度。若下端截至 $u_0$，省略的积分权逐点为 $O(u_0L\log p)$，由 Shiu 给出总界 $O(V_L R_X u_0 Z\log L)$。在原下端要求 $u_0\le L^{-2+\epsilon/2-\nu}$、固定 $\nu>0$ 时为 $o(V_L)$。
+
+#### 把长素因子的和转移到零点
+
+保留原中心 $T^2L^{-4}\le x_m\le T^2L^C$、原复角系数 $a_m$ 与定向高度核 $K(v)=\int w(r)e^{-irv}\,dr$。核支撑在 $[-A,A]$，其中 $A=L^{12}$，$L=\log T$。从剩余短素数任选子集 $\mathcal P$，满足 $p\le M\le Te^{-W}$，其中 $W/\log L\to\infty$、$W=o(L)$。在乘积窗内 $x_m/p^2\ge e^{2W}L^{-4}$，所以 $q>p$，每个被选中的半素数只计一次。
+
+记 $\eta(u)$ 为保留的正移位区间 $[u_0,U]$ 上实际使用的中点乘子。设
+$$
+ c_\eta(a,b)=-\frac{2}{\pi}\int_{u_0}^U\eta(u)\sin(ua)\sin(ub)\frac{du}{u^2},
+ \qquad Y_{mp}=\frac{x_m}{p},\qquad
+ h_{mp}=\frac{c_\eta(\log p,\log Y_{mp})}{\log Y_{mp}} .
+$$
+由于 $b_u(pq)=-4\sin(u\log p)\sin(u\log q)$，中点公式对其实部使用 $du/(2\pi u^2)$，局部系数正是 $c_\eta$。将正负移位配对并使用 $du/(4\pi u^2)$ 得到同一系数。在整个不平滑的正半轴上，该系数恢复 $p<q$ 时的 $-\log p$。以下转移保留 $\eta$ 和两个端点。
+
+置
+$$
+ S_\eta=\sum_m \frac{a_m}{\sqrt{x_m}}\sum_{p\in\mathcal P}\sum_{q\ {\rm prime}}
+       K(T\log(pq/x_m))\,c_\eta(\log p,\log q).
+$$
+核的支撑给出 $|\log q-\log Y_{mp}|\le A/T$，且 $\log Y_{mp}\asymp L$。利用两个正弦和 $|\eta|\le1$ 可得 $|c_\eta(a,b)|\ll Uab$、$|\partial_b c_\eta(a,b)|\ll Ua$。故用 $h_{mp}\log q$ 替换 $c_\eta(\log p,\log q)$ 时，每项误差为 $O(A L^D/T)$，其中 $D$ 固定。固定 $m,p$ 时，窗内整数个数为 $O(1+AY_{mp}/T)$。由于 $\sum_m|a_m|$ 有 $L$ 的幂界，中心归一化后的总误差为 $T^{-1}$ 乘以 $L$ 的一个固定幂。
+
+把长素数的对数加权和延拓为 $\Lambda$ 加权的整数和。对每个指数 $k\ge2$，计入所有整数根得到新增项数的上界 $O(1+AY_{mp}^{1/k}/T)$。指数至多有 $O(L)$ 种，且 $\sum_{p\le M}p^{-1/2}\ll\sqrt M$。故总新增贡献的上界是 $L$ 的一个幂乘以 $M/\sqrt{\min_m x_m}+\sqrt M/T$。对任意固定的 $B$，此界为 $O_B(L^{-B})$。
+
+令 $H_T(s)=T^{-1}\int_{-A}^A K(v)e^{sv/T}\,dv$。Mellin 反演给出
+$$
+ \sum_n\Lambda(n) K(T\log(n/Y))
+ =YH_T(1)-\sum_\rho m_\rho Y^\rho H_T(\rho)
+         -\sum_{k\ge1}Y^{-2k}H_T(-2k).
+$$
+紧支撑光滑测试函数的 Mellin 变换为 $Y^sH_T(s)$，沿竖线快速衰减。$-\zeta'/\zeta$ 的留数给出式中的符号与重数。测试函数支撑在 $1$ 以上，平凡零点级数几何收敛，其界为 $O((A/T)Y^{-2}e^{2A/T})$。原 Gevrey 高度窗的下端为 $a_0=L^{-6}$，因此 $1$ 处的极点贡献很小。在 $H_T(1)$ 中代入 $v=Az$，紧支撑包络乘以 $e^{Az/T}$ 后，在频率 $Ar\ge Aa_0$ 的 Fourier 变换以 $L$ 的幂乘 $\exp(-c\sqrt{Aa_0})=\exp(-cL^3)$ 为界。这两项求和后仍为 $O_B(L^{-B})$。
+
+使用上文的经典 RH 定理，$\rho=1/2+i\gamma$。Fourier 反演给出
+$$
+ H_T(1/2+i\gamma)=\frac{2\pi}{T}w(\gamma/T)
+       +O\!\left(\frac{L^{D'}}{T^2}(1+|\gamma|/T)^{-2}\right),
+$$
+其中 $D'$ 固定。误差是 $K(v)(e^{v/(2T)}-1)/T$ 的 Fourier 变换。两次分部积分给出所示衰减，再用单位区间内 $O(\log(2+|\gamma|))$ 的零点计数，误差的和为 $O(L^{D'+1}/T)$。乘以内部和的绝对值界 $\sqrt M$ 与 $L$ 的一个幂，仍保留任意逆对数精度。用同一个局部计数可知，$\gamma\le0$ 或 $\gamma>2T$ 处 $w$ 的 Gevrey 尾也可忽略。定向核选取正高度的权 $w(\gamma/T)$。
+
+于是 $S_\eta=-(2\pi/T)Z_\eta+O_B(L^{-B})$，其中
+$$
+ Z_\eta=\sum_{0<\gamma\le2T}m_\gamma w(\gamma/T)
+       \sum_m a_m e^{i\gamma\log x_m}
+       \sum_{p\in\mathcal P} h_{mp}p^{-1/2-i\gamma}.
+$$
+用原先按重数精确截断的 $N(T)$，物理贡献为 $-T\,\Re S_\eta/(\pi N(T))=2\Re Z_\eta/N(T)+O_B(L^{-B})$。对这一半素数族，要使贡献小于尺度 $V_L=L^{-2}\log L$，仍需 $\Re Z_\eta=o(T\log L/L)$。所需的是实际频率 $\log(x_m/p)$ 上保留原方位相位的有号总和。
+
+#### 分开中心与短素数的系数
+
+对任意固定的 $D>0$，上面的零点和可写成有限个中心多项式与短素数多项式在同一零点处的乘积之和，误差为 $O_D(TL^{-D})$。令
+$$
+ d_m=\log(x_m/T^2),\qquad b_p=2L-\log p,\qquad
+ h_j(p)=\left.\frac{1}{j!}\partial_b^j
+   \frac{c_\eta(\log p,b)}{b}\right|_{b=b_p}.
+$$
+这里 $d_m=O(\log L)$，在 $b_p$ 与 $b_p+d_m$ 之间都有 $b\asymp L$。当 $j\ge1$ 时，在积分内求导并用 $|\sin(ua)|\le ua$ 得 $|\partial_b^j c_\eta(a,b)|\ll_j aU^j$。结合 $|c_\eta(a,b)|\ll Uab$，可知 $0<a\le L$ 时比值的第 $j$ 阶导数有 $O_j(L^{-j}(1+UL)^{j+1})$ 的界。$J$ 阶 Taylor 余项 $r_{mp}=h_{mp}-\sum_{j<J}d_m^j h_j(p)$ 为 $O_J(L^{-J}(\log L)^{C_J})$，其中 $C_J$ 固定。
+
+先在长因子按 $\Lambda$ 加权的算术侧估计余项。任意数组 $(r_{mp})$ 所对应的中心和，其绝对值不超过
+$$
+ O\!\left(\max_{m,p}|r_{mp}|\,L\sum_m\frac{|a_m|}{\sqrt{x_m}}
+        \left(M+\frac{Ax_m}{T}\sum_{p\le M}\frac1p\right)\right).
+$$
+这里计入窗内全部整数，并用 $\Lambda(n)\le\log n=O(L)$。最大值以外的因子有 $L$ 的固定幂界，与 $J$ 无关。取足够大的 $J$ 即有 $O_D(L^{-D})$。上面的显式公式与定向高度估计适用于同一个有界数组。转回零点后得到
+$$
+ Z_\eta=\sum_{j<J}\sum_{0<\gamma\le2T} m_\gamma w(\gamma/T)
+     \left(\sum_m a_m d_m^j e^{i\gamma\log x_m}\right)
+     \left(\sum_{p\in\mathcal P} h_j(p)p^{-1/2-i\gamma}\right)
+       +O_D(TL^{-D}).
+$$
+Taylor 阶数只依赖于指定的精度和对数带常数。中心多项式保留原来的复方位系数。剩余的有号估计仍在两因子共用的实际零点高度上求和。
+
+对 $e^W\le p\le Te^{-W}$，只保留 $j=0,1$ 已达到所需精度。一次展开的余项 $r_{mp}=h_{mp}-h_0(p)-d_mh_1(p)$ 一致满足 $R\ll L^{-2}(\log L)^{C_2}$。对每个中心壳 $[X,2X)$ 与长因子区间 $[Q,2Q)$，把短素数限于 $M=X/Q$ 的固定常数倍范围与 $\mathcal P$ 的交集。该范围覆盖 $K$ 支撑内的所有乘积。联合短因子均方的近频计数与系数无关，故适用于 $a_m r_{mp}/\sqrt{x_m}$，均方界为 $O((TM/X)R^2\sigma_X^2)$，其中 $\sigma_X^2=\sum_{X\le x_m<2X}|a_m|^2$。长因子的 $\Lambda$ 均方为 $O(TQL^2)$，由删除素数幂之前的 RH 估计给出。每个有贡献的区间均满足该估计所需的 $Q/T^2\ll L^C e^{-W}$。
+
+实际高度积分带有 $1/T$，所以 Cauchy–Schwarz 给出单盒算术和的界 $O(LR\sigma_X)$。共有 $O(L\log L)$ 个盒子，且 $\sigma_X^2\ll\log L/L^3$。总界为 $O(L^{-3/2}(\log L)^{C_3})=o(\log L/L)$。经显式公式转移后，这部分在 $Z_\eta$ 中为 $o(T\log L/L)$。剩余有号估计取 $j=0,1$ 的两项在共同零点高度上求和后的实部。
+
+#### 分散的短素数窗口
+
+保留长因子转移中的原始中心、角系数、核及实际截断乘子。设 $L=\log T$，$V_L=L^{-2}\log L$。选取对数落在 $[Z,B]$ 内 $J$ 个互不相交区间中的短素数，区间总长为 $W$。假设 $Z/\log L\to\infty$、$B=o(L)$，且对某个固定的 $D$ 有 $J\le L^D$、$W\ge L^{-D}$。也可选取这些素数的固定子集。令
+$$
+ R_*=\min\{B-Z+1+\log L,\;W+J(1+\log L)\}.
+$$
+保留的物理贡献满足
+$$
+ |E_\eta|\ll V_L(UL)\sqrt{B/L}\sqrt{R_*W}.
+$$
+取实部前的同一估计经有向转移给出 $|Z_\eta|\ll(T\log L/L)(UL)\sqrt{B/L}\sqrt{R_*W}+O_N(TL^{-N})$，其中 $N>0$ 可取任意固定值。
+
+短素数均方也可直接按实际素数集 $\mathcal P$ 估计。设 $R$ 为活跃的绝对长素数区间 $[Q,2Q)$ 数目，令 $H_2(\mathcal P)=\sum_{p\in\mathcal P}(\log p)^2/p$。对每个中心 $x_m$，贡献的短素数在
+$$
+ \mathcal P_m(Q)=\mathcal P\cap[x_m e^{-A/T}/(2Q),x_m e^{A/T}/Q]
+$$
+之中。短因子均方的对角项至多为
+$$
+ \frac{T}{Q}\sum_m|a_m|^2D_{mQ},\qquad
+ D_{mQ}=\frac Q{x_m}\sum_{p\in\mathcal P_m(Q)}(\log p)^2.
+$$
+固定 $m,p$ 时，可用的 $\log Q$ 跨度为 $\log2+2A/T$，所以每个 $p$ 落在有界数目的区间中。此时 $Q/x_m\ll1/p$，故 $\sum_Q D_{mQ}\ll H_2(\mathcal P)$。整个区间 $[Z,B]$ 的绝对近频配对数仍控制选取后的非对角项，把多项式因子吸收后，贡献至多为 $(T/Q)e^{-cZ}\sigma_{\rm all}^2$。对长素数区间使用柯西不等式，得到
+$$
+ |E_\eta|\ll V_L(UL)\sqrt{\frac{R\bigl(H_2(\mathcal P)+R e^{-cZ}\bigr)}{L}}.
+$$
+各区间使用 $O(TQL^2)$ 的长素数均方及对实际乘子的双正弦积分。归一化使用 $\sigma_{\rm all}^2\ll(\log L)^2/L^3$ 和原始精确零点计数。全程 $p\le e^B=T^{o(1)}$，有向长因子转移可采用间隙参数 $Z/4$。
+
+可能的 $\log Q$ 位于对数中心区间与选定窗口的 Minkowski 差，外加固定长度的扩张。以 $\log2$ 为网格步长，分别用总跨度和各扩张窗口的总长度估计，得到 $O(R_*)$ 个区间。冻结模块 `D5.S3.Zeros.GRH` 中的 `riemannHypothesis` 提供 `ConjectureMachines.Semantics.Riemann.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le` 的 RH 前提。扣除素数幂后有 $\vartheta(x)=x+O(\sqrt{x}\log^2 x)$。分部求和给出对数区间 $[z,z+\delta]$ 上 $(\log p)/p$ 之和为 $\delta+O((1+z^2)e^{-z/2})$。由于 $J$ 与 $W^{-1}$ 都受 $L$ 的多项式所界，故 $H_2(\mathcal P)\ll BW$。指数误差也可吸收，从而得到所列窗口估计。
+
+例如取 $J=\lfloor\sqrt L\rfloor$，每个区间长 $L^{-1}$，左端点为 $\sqrt L+j$，其中整数 $0\le j<J$。同一 $\vartheta$ 估计保证每个区间内都有素数的对数。此时 $B\asymp\sqrt L$、$R_*\ll\sqrt L$ 且 $W\asymp L^{-1/2}$。在 $UL\ll(\log L)^{1+\kappa}$ 下，这些分散窗口的贡献为 $O(V_LL^{-1/4}(\log L)^{1+\kappa})=o(V_L)$。
