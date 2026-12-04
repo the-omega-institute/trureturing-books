@@ -105,6 +105,8 @@ $$
 
 若精确取 $Hh=L/(\pi\log2)$，首项相消。将 $\log H=L+\log L-\log(\pi\log2)$ 代回带外质量，可得 $L^2\rho_H/\log L\to\log2$，故临界设定最终也给出锐角。这些比较共用相同的采集时长和滤波前的终点相位律，增量夹角测出了选择不同零点高度的效应。
 
+当每条路径都能拟合自己的原点分布时，两条标定读数仍可用差值的符号区分路径。所需的截断高度由要保证的增益前裕量决定。[两行读数的高度界与构造](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height)
+
 从仪器读数反推钟速分布，需要测多少种截断？在任意开区间内精确扫描 $C(\lambda)=\mathbb E[UK(\lambda U)]$，即可由其导数恢复速率的余弦变换，进而确定有界正速率的分布。只在预先选定的有限多个截断处取值，仍有不同的均值为一的速率分布给出相同读数。[反演推导与四速率算例](appendix-c.md#sec-ou-cutoff-rate-inversion)
 
 ## 共用纵标与独立重抽 {#cutoff-shared-ordinate}

@@ -21,6 +21,206 @@ $$
 
 In the meridian part, $E,g$ refer to the meridian operator; in the Spin part, $E,g_\pm$ refer to the two Spin operators. They share $p,D$ but have different potentials and grounds. The [two-tip base completion](appendix-a-actual-normal-frame-dynamics.md#ou-global-normal-time-base) retains its independent path-law and all-start scope.
 
+## Finite-horizon limits with the signed frame retained {#ou-retained-signed-limit}
+
+**MODEL / ARGUED** Body position loses the direction and frame at a tip. If the actual normal and coherent bilateral spinors are retained, can the original grid approach both tips at once? Under the prescribed common accuracy, horizontal paths and Brownian microloops have continuous path limits from every current initial state. The Haar completed record additionally requires the exact initial-word conditions below. This is a written argument; neither the base path theorem nor a radial spectral theorem supplies the signed path proof.
+
+Put $\bar I=[-u_*,u_*]$ and define the retained carrier and actual body quotient by
+
+$$
+\begin{aligned}
+\mathsf E&=\bar I\times S^2\times\operatorname{Spin}(3),\\
+\mathsf Q(u,v,q)&=\left((1+\sqrt2\sin\rho)/2,fv\right),\\
+S_v&=\exp[(\pi/2-\rho)v/2],\qquad (A,B)=(S_vq,\bar qS_v).
+\end{aligned}
+$$
+
+Use the sum of the three Euclidean coordinate distances as $d_{\mathsf E}$. The actual normal is $N=\sin\rho+v\cos\rho$. The map $\Theta=(\mathsf Q,A,B)$ is continuous and injective on the closed carrier: $AB=N$ recovers $u=\arcsin(\operatorname{Re}N)/\sqrt2$ and $v=\operatorname{Im}N/|\operatorname{Im}N|$, then $q=\bar S_vA$ recovers the sign. Since $|\operatorname{Im}N|\ge1/\sqrt2$, these comparison maps and the derivatives used below are uniformly bounded. The points $q$ and $-q$ remain distinct. In contrast, $\mathsf Q$ collapses the entire $S^2\times\operatorname{Spin}(3)$ fiber at each endpoint to one physical tip.
+
+**Common accuracy and conclusion.** Use the [original grid and clock](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion), with one fixed $C<\infty$: vertex errors are at most $Ch^5$, relative mass, conductance and angular-rate errors are at most $Ch^4$, and $c_\delta h\le\delta\le C_\delta h$. Retain the full sphere, exact inverse partners and reflection matching. For EVERY sequence $L\to u_*$, $n\to\infty$, $h=L/n$, and every choice within these bounds, no restriction on $h/(u_*-L)$ is needed. An initial state may be ready at a vertex or on any selected nonzero horizontal edge, with any entering signed frame and original actual age. If its **current retained state** law tends to $\eta$, the original continuous horizontal paths converge weakly in $C([0,T],\mathsf E)$ for every finite $T$. Angularly singular laws, arbitrary frames, retained endpoint mass and their mixtures are included. A body-position law alone does not specify $\eta$.
+
+Write $\beta=(1-\sin\rho)/2$, $X_i=e_i\times v$, $Y_i=e_i-v_iv$, and $H_i=(X_i,\beta Y_iq)$. The limiting generator and its Ito equations are
+
+$$
+\begin{aligned}
+\mathcal G&=D^{-1}\left[\partial_u(p\partial_u)+\sum_{i=1}^3H_i^2\right],\\
+dU&=(p'/D)dt+\sqrt{2p/D}\,dB_0,\\
+dV&=\sqrt{2/D}\sum_iX_i\,dB_i-2V D^{-1}dt,\\
+dq&=\sqrt{2/D}\,\beta\sum_iY_iq\,dB_i-2\beta^2qD^{-1}dt.
+\end{aligned}
+$$
+
+The four $B_i$ are independent, but $V,q$ use the **same** $B_1,B_2,B_3$. The identities $\sum X_i(Y_i)=0$ and $\sum Y_i^2=-2$ give these drifts. Radial parallel transport fixes $q$ exactly, with no extra radial gauge term. The full angular/frame brackets are
+
+$$
+\begin{aligned}
+d\langle(V,q)\rangle_t&=\frac2D\sum_i(X_i,\beta Y_iq)\otimes(X_i,\beta Y_iq)dt,\\
+d\langle V,q\rangle_t&=\frac{2\beta}{D}\sum_iX_i\otimes(Y_iq)dt,\\
+d\langle U,V\rangle_t&=d\langle U,q\rangle_t=0.
+\end{aligned}
+$$
+
+The cross bracket is generally nonzero. An independent set of frame noises would change the horizontal process.
+
+These coefficients are smooth on the compact carrier and $D\ge1$. A smooth cutoff in an ambient neighborhood permits Picard iteration, the martingale maximal estimate and Gronwall, giving a global strong solution, pathwise uniqueness and squared-supremum stability. The Ito norm identities preserve $|V|=|q|=1$. The radial coefficients vanish at the endpoints; continuity and uniqueness keep $U$ in $\bar I$. An endpoint start has constant $U$ while $(V,q)$ still evolve. From the interior, the stopped log-distance has bounded drift and bracket, so the [original nonhitting proof](appendix-a-actual-normal-frame-dynamics.md#ou-global-normal-time-base) excludes finite-time arrival. The law is conservative, continuous, Feller and strong Markov. Its physical tip projection is constant; its retained endpoint law takes specified $(v,q)$ as input.
+
+The original continuum Neumann bands converge to this law as well. Couple band and global solutions synchronously, with $\epsilon=u_*-L$, $Z=U^L-U$ and $\psi(Z)=(|Z|-\epsilon)_+^2$. At the upper cut $Z\ge-\epsilon$, and at the lower cut $Z\le\epsilon$, so both regulator contributions to $\psi$ are nonpositive. The continuous derivative $\psi'$ produces no local-time atom in the generalized Ito formula. The original drift/bracket estimates and Gronwall give $\mathbb E\sup_{t\le T}|U_t^L-U_t|^2\le C_T\epsilon^2$. Applying the same estimate to the smooth $(V,q)$ coefficients with their common noise gives this squared bound for the whole $d_{\mathsf E}$. Stability in the initial point then covers every weakly convergent retained initial law, including cut and endpoint preparations.
+
+## From the original clock to every signed current start {#ou-retained-signed-clock-proof}
+
+The microscopic all-start statement requires direct signed characteristics. Use the nominal centers $u_j$, actual latitudes $\widehat u_j$, original auxiliary rates $G_n$ and destination roofs $\sigma_{xy}$ from the [common-accuracy base proof](appendix-a-actual-normal-frame-dynamics.md#ou-global-normal-time-base), with $\epsilon=u_*-L$. Its edge calculations give
+
+$$
+\begin{aligned}
+f(u_j)&\ge c(\epsilon+h/2),\qquad 0<\sigma_{xy}\le C_1h^2,\\
+a_n(x)&=\sum_yG_n(x,y)\sigma_{xy},\qquad D_n=p(u_j)a_n,\\
+D_n&=D-p(L)1_{\rm outer}+O(h^2),\\
+\|D_n-D\|_\infty&\le C(h^2+\epsilon^2),\qquad c\le D_n\le C.
+\end{aligned}
+$$
+
+Sum the angular contribution using the exact identity $N_x\cdot N_y=1-\cos^2(\sqrt2\widehat u_j)(1-\cos\delta)(1-v_i^2)$. The identity $\sum_i(1-v_i^2)=2$ cancels the angular singularity. Radial midpoint fluxes give $2p$, with exactly $p(L)$ missing in an outer row. Thus the denominator estimate is uniform to the tips and does not use a bound on the divergent $a_n$.
+
+On the SAME original auxiliary path put $A_n(s)=\int_0^sa_n(X_r)dr$, $Y_t=X_{A_n^{-1}(t)}$, and let $R_n(t)=\sum_{r\le A_n^{-1}(t)}\sigma_{X_{r-}X_r}$ be its original accumulated destination clock. The proof coordinate $Y$ has generator $B_n=G_n/a_n$. Actual edge selection remains $P_n=G_n/\sum_yG_n$; no exponential waiting time is added to the physical path. Exact compensation gives
+
+$$
+\mathbb E\sup_{t\le H}|R_n(t)-t|^2\le4C_1h^2H,
+\qquad \frac{d\langle R_n-\operatorname{id}\rangle_t}{dt}
+=\sum_yB_n(Y_t,y)\sigma_{Y_ty}^2\le C_1h^2.
+$$
+
+Coordinate/clock cross brackets are $O(h)$, preserving correlation between the original edge and its own roof. On each fixed grid, the maximal bound on dyadic horizons and Borel--Cantelli give $R_n(t)/t\to1$, excluding Zeno accumulation in original elapsed time.
+
+In this coordinate the radial rates are $p(u_j\pm h/2)(1+O(h^4))/(h^2D_n)$ and the angular rates are $(1+O(h^4))/(\delta^2D_n)$; total rate is at most $Ch^{-2}$. The actual short signed normal rotor and smooth $S_v$ give, uniformly, the second-order jet of the $H_i$ flow for an angular step, with remainder $O(\delta^3)$. Paired steps therefore give $D_n^{-1}\sum H_i^2$ with error $O(h)$. Even bounding the nonsmooth relative $O(h^4)$ approximation errors against first differences gives only $O(h^3)$; no error is differentiated. Radial edges fix $v,q$ exactly, so their cross brackets with $U$ vanish. Angular drifts and all coordinate-product characteristics converge uniformly to the displayed formulas, including the $V/q$ cross term. The outer-row radial bracket loses only $p(L)/D_n=O(\epsilon^2)$.
+
+Keep the moving-cut regulators. Set $\ell_h=L-h/2$ and $k_n^\pm=p(L)/(hD_n)$ on the corresponding outer row, zero elsewhere, with $K_n^\pm(t)=\int_0^tk_n^\pm(Y_s)ds$. The radial decomposition is
+
+$$
+U_t=U_0+\int_0^tb_n(Y_s)ds+M_t^u+K_n^-(t)-K_n^+(t),
+\qquad b_n\longrightarrow p'/D
+$$
+
+uniformly, because restoring the missing term gives a centered difference. The quantity $p(L)/h$ need not vanish, so the $K_n^\pm$ cannot be deleted in advance. The driver and $(V,q)$ have bounded drifts/brackets and $O(h)$ jumps. Their martingale increments satisfy $\mathbb E\sup_{s\le r\le s+\zeta}|M_r-M_s|^4\le C(\zeta^2+h^2\zeta)$. A partition and union bound give continuous-limit tightness. The original interval Skorokhod map transfers this to $U$ and the net regulator. The interval width tends to $2u_*>0$. On an interval of driver oscillation less than half that width the two ends cannot be visited alternately; each individual regulator increment is bounded by the driver oscillation, proving separate tightness. The regulator term in the $U^2$ identity is $-2\ell_h(dK_n^++dK_n^-)$, also giving $\mathbb E(K_n^+(T)+K_n^-(T))\le C_T$. Passing $\int(\ell_h\mp U)dK_n^\pm=0$ identifies each endpoint support.
+
+The fourth-moment bound makes martingales and product martingales uniformly integrable, so all joint characteristics pass to the limit. The angular noise map has kernel $\operatorname{span}(v)$. Its pseudoinverse, completed by an independent Brownian component in that kernel and likewise where the radial coefficient vanishes, represents the shared-noise SDE above with inward regulators. Synchronous radial squared differences have nonpositive regulator terms; the Lipschitz estimate proves reflected uniqueness, followed by uniqueness for $(V,q)$. The unregulated solution already stays in the interval, so BOTH limiting regulators are zero. This identifies arbitrary retained endpoint mass as well.
+
+The uniform clock estimate makes the monotone generalized inverse tend to identity on finite intervals. Actual arcs are $O(h)$ from the corresponding endpoint in $\mathsf E$, so the continuous-limit modulus recovers the original continuous paths. An initially selected edge has residual duration at most $C_1h^2$ and current-to-destination distance $O(h)$. Finish its original residual arc, then couple original future draws; the vanishing time shift does not change the limit. Weak initial-law convergence on the compact carrier and the proved path stability finish the all-start assertion.
+
+The unnormalized original stationary edge/age law is $\widehat w_xG_n(x,dy)ds$, $0\le s<\sigma_{xy}$, with conditional signed Haar. Its source mass is $\widehat w_xa_n=hD_n(1+O(h^4))$. Riemann sums and the arc-diameter bound give the current-law limit
+
+$$
+d\nu=Z^{-1}Ddu\,d\sigma\,d\mathrm{Haar},\qquad
+Z=(\pi-1/2)/\sqrt2.
+$$
+
+Both Haar factors are probabilities; there is no extra factor two for the double cover. Reflection is $\mathcal R(u,v,q)=(-u,v,-vqi)$. Each $H_i$ is divergence-free for spherical measure times Haar, and original-band symmetry and path convergence give global stationarity and reversibility. Ordinary time reflection is a conditional squared norm. Composing with $\mathcal R$ has this positivity on its invariant future algebra; on the full algebra, the test $u$ gives $-\int u^2d\nu<0$. Reversal at finite physical phases still requires intertwining of the original arc profiles, rather than auxiliary graph reversibility alone.
+
+The common constants belong to the current joint statement. Under the historical weaker contract with only fixed-$L$ errors $O_L(h^4)$, multiplying angular rates by $1+(h/(u_*-L))^4$ still satisfies that contract. Along $L=nu_*/(n+1)$, $h=u_*/(n+1)$ the multiplier is two. With the same legal arcs and finer rational approximations, the interior limit is instead $D_2^{-1}[\partial_u(p\partial_u)+2\sum H_i^2]$, $D_2=2p+4\cos^2\rho$, already different from $\mathcal G$ on the test $u^2$. This refutes only the old reading without common accuracy. It does not satisfy this section's common $C$ and does not refute the current base theorem.
+
+If the limiting initial law has no retained endpoint mass, a weaker local accuracy condition also suffices. On every fixed compact interior band require vertex error $e_K$ and relative rate/mass error $\eta_K$ to satisfy $e_K/h^2+\eta_K/h\to0$, with fixed angular comparison constants and the corresponding legality, cumulative clock/rounding and initial-phase conditions below. The stopped signed-test error is $O_K(h+e_K/h^2+\eta_K/h)$. On that band the original clock has positive finite bounds and martingale bracket $O_K(h^2)$. Stopped paths and clocks therefore converge jointly, and inversion gives the same stopped horizontal law; microloops pass under the budgets below. The interior logarithmic nonhitting bound and two nested cuts then make the finite-horizon probability of entering a small tip neighborhood vanish. Finally discard arbitrarily small initial collar mass. This proves the local-accuracy interior joint theorem, without extending it to all endpoint starts. Original stationary preparations using this local version additionally need flux normalization and tip-mass tightness; common $C$ already guarantees both by the preceding calculation.
+
+## Legal microloops and Brownian limits from every current start {#ou-retained-literal-brownian}
+
+Use the [original triangle, positive roots and exact clock](appendix-a-actual-normal-frame-dynamics.md#ou-actual-microloop-spin-limits). Every actual short normal arc must be acute and stay strictly inside $|\operatorname{Re}N|<1/\sqrt2$. For the real component of $N\cos t+V\sin t$, check endpoints and critical points. All three triangle arcs lie in the convex cap of radius $2\arctan r<\pi/2$ about the root. That radius plus a rounding margin below $\pi/4-|\rho|$ is sufficient for every plane and orientation, but is not necessary. The outer center has an $h/2$ setback and a horizontal angular arc bulges only $O(h^2)$. Thus legal choices exist for every mesh/tip ratio, for example sufficiently small rational $r\asymp h^3$ with finer rounding.
+
+Keep the $\mathbb Q^4$ and $(\mathbb Q/\sqrt2)^4$ charts separately compatible, with exact root, closure, inverse and reflection signs. Dense charts provide weak rational approximations of initial laws; they do not turn a countable rational law into exact Haar. Rational rotor matrices may act on real Haar frames. An identity angular edge on its axis has zero roof and may be omitted. A lazy double-triangle letter has identity endpoint but positive clock and must be retained in full. The strict normal boundary can be a limiting retained face, but not a finite arc.
+
+Fix finite $\lambda>0$, $\kappa>0$ and $0<\alpha<1$. Set $d_\lambda=\kappa\lambda/[3(1-\alpha)]$ and retain $M=\max(1,\lceil48d_\lambda/r^2\rceil)$. Then $\phi_r=\arctan r^2$, $\tau\sim r^4/(6d_\lambda)$ and $\phi_r^2/(6\tau)\to d_\lambda$. Require $r\to0$, $\tau=o(h^2)$, and actual per-loop spin and clock errors $o(\tau)$. Vertex error $\varepsilon_r\le r^8$ gives $O(M\varepsilon_r)/\tau=O(d_\lambda^2r^2)\to0$; finer rounding is permitted. Every supported direction must be legal, without deleting or resampling directions.
+
+The original kernel has a uniform lower bound on its mean destination roof. Its auxiliary total departure rate satisfies $\lambda_n\le C/(ph^2)$, while $a_n\ge c/p$, so $\mathbb E[\sigma_{j+1}\mid\text{current vertex}]=a_n/\lambda_n\ge ch^2$. Sum this to the first crossing of horizontal horizon $H$, whose overshoot is at most $C_1h^2$. Truncate the stopping index before monotone convergence to obtain
+
+$$
+\mathbb E N_h(H)\le C(1+H/h^2).
+$$
+
+This uses good angular axes and comparable rates; radial-choice probability alone has no uniform positive lower bound near a tip. The total floor loss in the original allocation $\lfloor(1-\alpha)\sigma_j/(\alpha\tau)\rfloor$ is at most $\tau N_h$ and vanishes. The original independent symmetric six-choice loop walk has Taylor remainder $O(\phi_r^4/\tau)\to0$ and bounded drift/bracket rates, so its right walk converges to $d_\lambda\Delta_{\rm Spin}$ in vertical time. Horizontal left transport commutes exactly with these right increments. The actual cumulative error bounds the telescoping error in their isometric product. Clock allocation therefore gives
+
+$$
+\mathcal G_{B,\lambda}=\alpha\mathcal G+(\kappa\lambda/3)\Delta_{\rm Spin}.
+$$
+
+All horizontal drifts and brackets, including the $V/q$ cross term, acquire the factor $\alpha$. Independent vertical noise adds drift $-\kappa\lambda q$ and bracket $2\kappa\lambda(I_4-qq^{\mathsf T})/3$.
+
+An initial state may also lie within a selected single loop, any original subarc/age, or the remaining block originally allocated by one horizontal edge. Undrawn future loops retain their original independent six-choice law. The selected loop has residual time $O(\tau)$ and excursion $O(r)$. The remaining original block has total time $O(h^2)$, and its fresh symmetric choices have total drift and bracket $O(h^2)$; the maximal estimate makes its operation tend to identity. Complete that block, then apply the all-start horizontal theorem. This proves convergence from all these current starts in $C([0,T],\mathsf E)$ to $\mathcal G_{B,\lambda}$. An arbitrarily preconditioned long same-direction word is not such a fresh-choice preparation.
+
+Each finite construction is finite; the limit supplies no fixed physical arclength rate. On an interior compact set, each loop has length $\asymp r$ and clock $\asymp r^4/d_\lambda$, so a positive vertical time requires variation of order $d_\lambda r^{-3}$ and elementary count of order $d_\lambda^2r^{-6}$.
+
+## Completed Haar words and the exact initial layer {#ou-retained-haar-initial-layer}
+
+Retain the original lazy double-triangle law
+
+$$
+\mu_r=\tfrac12\delta_1+\tfrac1{12}\sum_{j=1}^3
+\left(\delta_{\exp(2\phi_re_j)}+\delta_{\exp(-2\phi_re_j)}\right).
+$$
+
+As $r\to0$, $k$ independent letters converge weakly to **signed** Haar if and only if $kr^4\to\infty$. The fundamental multiplier is exactly $(\cos^2\phi_r)^k=(1+r^4)^{-k}$, proving necessity. In every fixed degree $m\ge1$, the one-step Fourier matrix is $I-m(m+2)\phi_r^2I/3+O_m(\phi_r^4)$, hence has norm at most $1-c_mr^4$ for small $r$. Powers kill each fixed nontrivial representation; uniform Peter--Weyl approximation of continuous tests proves sufficiency, without a gap uniform over all representations. Every finite convolution remains countably supported; no total-variation convergence to Haar is asserted.
+
+Each complete word must also have total clock $\vartheta_n\to0$ and total rounding error tending to zero. With common subdivision number $M_H$, its clock is $2k\tau(r,M_H)\sim16kr^2/M_H$, and vertex error $\varepsilon$ can be controlled by $kM_H\varepsilon\to0$. When $k$ grows, $\varepsilon\le r^8$ alone need not suffice: choose finer rounding for the whole word. Every triangle closes at the same root, so the normal/body excursion stays $O(r)$.
+
+On an interior compact set a complete word has actual arclength of order $kr$, which diverges when $kr^4\to\infty$. Subdivision preserves the original arc trace and transport while reducing its log clock; it does not remove this physical variation.
+
+From completed-word or vertex starts, retain every arrival of the rate-$\kappa\lambda$ Poisson process in horizontal time, in order, and snap to the next original horizontal vertex with delay at most $C_1h^2$. The finite-horizon count is almost surely finite; all added clock, rounding and snapping errors vanish. Couple the finite list of increments to Haar and align completion times. The completed record converges in $J_1$ to
+
+$$
+\mathcal G_{J,\lambda}=\mathcal G+\kappa\lambda(\Pi-I),
+$$
+
+where $\Pi$ averages the signed fiber alone. Arrivals snapped to one finite-grid vertex still execute in order. The continuous Poisson list eventually separates, allowing this $J_1$ alignment.
+
+**An initially unfinished word.** Let $z_n^-$ be the pre-word state saved by the completed record, $z_n^c$ the true current state, and $z_n^+$ the state after executing the original residual word. Its remaining roof is $\varrho_n\le\vartheta_n+o(1)\to0$. For a genuinely partial word the original record holds $z_n^-$ until $\varrho_n$, then jumps to $z_n^+$. At exact completion the record already equals $z_n^+$. Their normal/body coordinates are $O(r)$ apart, but their signed frames may differ by order one.
+
+For this single-word layer with fresh original future dynamics after completion, the exact conditions on each fixed horizon $T>0$ are:
+
+- The original completed record converges on $[0,T]$ in $J_1$ to the target law from $\eta$ if and only if $\mathcal L(z_n^-)\Rightarrow\eta$ and $d_{\mathsf E}(z_n^-,z_n^+)\to0$ in probability.
+- If $\mathcal L(z_n^c)\Rightarrow\eta$, physical finite-dimensional observations including time zero and positive times converge to the target current-start law if and only if $d_{\mathsf E}(z_n^c,z_n^+)\to0$ in probability.
+- To align the original record with the same **joint current preparation**, also require $d_{\mathsf E}(z_n^-,z_n^c)\to0$. The record marginal alone needs only the first condition, without this stronger coupling.
+
+Necessity in the first statement is $J_1$ tightness at zero: a nonvanishing jump at a completion time tending to zero cannot be removed by a time homeomorphism fixing zero. Sufficiency follows by deleting this vanishing-size initial jump, the vanishing time shift and continuity of the fresh future law in its start. The second statement is sufficient by restarting at $z_n^+$. For necessity, take any joint limit of $(z_n^c,z_n^+)$. Its two-time tests are $\int f(c)P_tg(b)d\Gamma(c,b)$. If they equal the claimed current-start law, strong continuity as $t\downarrow0$ forces $\Gamma$ onto the diagonal. Equal marginal laws alone do not suffice. For a general preparation, the positive-time layer starts from the $z_n^+$ marginal, while the time-zero state remains $z_n^c$.
+
+If the remaining $m_n$ complete letters are still independent with law $\mu_r$ conditional on the observed prefix, and the unfinished single letter contributes only $O(r)$, the physical residual tends to identity exactly when $m_nr^4\to0$ in probability. Sufficiency uses $\mathbb E|R-1|^2=2[1-(1+r^4)^{-m_n}]$ and truncation; necessity uses the same fundamental representation. If $m_nr^4\to s\in(0,\infty)$, fixed-representation expansion gives the heat law at time $s$ for generator $\Delta_{\rm Spin}/3$; divergence gives Haar. Letter count alone is insufficient for an already conditioned full string: about $r^{-2}$ same-direction letters have a nonzero limiting turn although $m_nr^4\to0$. The actual endpoint-distance condition still applies.
+
+**A legal counterexample.** At a rational vertex approaching the waist take direction $e_1$ and pre-word $q=1$. Choose rational $r\asymp h^2$, $k=\lceil r^{-6}\rceil$, $M_H=\lceil r^{-10}\rceil$, and vertex error at most $r^{24}$. The cap radius in every direction is much smaller than the $ch$ setback; exact roots, reversals and chart compatibility hold. Whole-word clock is $O(r^6)\to0$, total rounding error is $O(r^8)\to0$, but $kr^4\to\infty$. Start after the first letter completes, with that letter drawn from its original law, whose factor tends to identity. The other $k-1$ letters retain their original independent law. Thus $z_n^c,z_n^-\to z_0=(0,e_1,1)$, while the residual tends to Haar. Physical $\operatorname{Re}q$ tends to one at zero and has limiting mean zero at every fixed positive time. The target current-start semigroup has $P_t\operatorname{Re}q(z_0)\to1$ as $t\downarrow0$. The completed record also has an order-one jump at a time tending to zero. This refutes the unconditional Haar all-current-start assertion without changing future arrivals, using illegal arcs or invoking historical $O_L$ errors.
+
+If the initial phase also stores already-arrived words, none may be erased. The entire residual queue must have vanishing remaining clock. Its completed record additionally requires the maximum displacement of EVERY intermediate completion state from the initial record to vanish; cancellation of the final product alone is insufficient. An ordinary unconditioned Poisson past leaves a pending arrival in a residual horizontal edge of duration $O(h^2)$ with probability $O_\lambda(h^2)$. Arbitrary conditioning of an initial phase does not inherit that bound.
+
+Under the original stationary elapsed preparation, the probability of being in an unfinished word is $O(\kappa\lambda\vartheta_n)\to0$ at each fixed mark, giving one class of valid initial preparations. Under the corresponding conditions, continuous physical frames have deterministic finite-dimensional limits, convergent indexed pre/post states and times, and bounded time-integrated limits: replacing values inside words by the record changes an integral by at most a constant times the total word time. The body projection still converges uniformly, since each word is a closed $O(r)$ excursion. Continuous physical frames cannot converge in $J_1$ to a genuine jump law: under the defining time homeomorphisms, a uniform limit of continuous functions is continuous. Even a negligible endpoint residual does not control all internal frame excursions.
+
+## The full persistent RH law and bounded spectral readouts {#ou-retained-rh-bounded-calculus}
+
+The frozen [classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the same critical-line input. Retain the original weight $A/(w^2+\gamma^2)$ of every signed ordinate occurrence and analytic multiplicity, and push forward to the probability $p_\lambda$ on $\lambda=|\gamma|$. The gain $\kappa$ is specified independently. First prove the initial-state, legality and error conditions at every finite mark, normalize EACH conditional elapsed law, then mix with the original $p_\lambda$. Reweighting unnormalized fluxes/roofs across marks can change or even destroy that probability law.
+
+Riemann--von Mangoldt counting and dyadic shells give $q_R=\Pr(\lambda>R)=O(\log R/R)$. Every applicable bounded path test satisfies
+
+$$
+|\mathbb E F-\mathbb E[F\mid\lambda\le R]|
+\le2\|F\|_\infty q_R.
+$$
+
+A finite cutoff contains finitely many occurrences. Pass their conditional limits first, then remove the tail. This proves the full law, also for any normalized cutoff tending to infinity jointly with the stated legal resolution/cut limits. Mark-correlated preparations must retain the conditional initial and residual-word conditions; joint weak convergence on the discrete mark carrier supplies the finite-cutoff requirements. No uniform-in-$\lambda$ error or height moment is used. The actual first height moment diverges, so conditional arrival counts are not averaged into a finite expectation; each finite-rate conditional Poisson list is still almost surely finite. The mark remains in the Markov carrier; erasing a persistent mark generally destroys the semigroup property.
+
+On $L^2(\nu)$ write $H_0=-\mathcal G$ and $C_{\rm S}=-\Delta_{\rm Spin}$. Horizontal left transport commutes with right fiber actions, hence strongly with conditional Haar projection $\Pi$ and the bi-invariant Casimir. The stationary nonnegative Hamiltonians are
+
+$$
+H_{B,\lambda}=\alpha H_0+(\kappa\lambda/3)C_{\rm S},\qquad
+H_{J,\lambda}=H_0+\kappa\lambda(I-\Pi).
+$$
+
+The added energies in degree $m$ are $\kappa\lambda m(m+2)/3$ and $\kappa\lambda1_{m\ge1}$. Both are zero at $m=0$ and agree at $m=1$, but at $m=2$ they are already $8\kappa\lambda/3$ and $\kappa\lambda$. Horizontal energies have factors $\alpha$ and one, respectively. Fundamental-mode agreement does not identify the whole operators.
+
+The original continuum-band probability embedding is $\mathcal J_Lb=\sqrt{Z/Z_L}1_{|u|<L}b$. Synchronous path comparison first gives strong heat convergence for continuous tests; contraction and density extend it to all $L^2$ vectors. Add the identity semigroup on the shrinking complement, then Laplace integration gives strong resolvent convergence. Resolvent calculus gives convergence of compactly supported continuous energy functions. Spectral cutoffs control high-energy tails for each fixed vector, giving every bounded continuous energy function, including unitary exponentials. The same proof applies to the two band extensions above, with tail-vector norms controlling marks. Arbitrary discontinuous Borel energy functions need spectral continuity-set conditions for a cross-band limit. Bounded Borel calculus at a fixed operator and mark-tail removal hold separately. No position-state Hamiltonian is assigned to the raw finite arc/phase interpolant.
+
+A bounded global test requiring neither a ground state nor a divergent tip readout is $F_0=(q-vqi)/\sqrt2$. Haar removes the cross term, giving $\|F_0\|_{L^2(\nu)}=1$. It is central-odd, reflection-even, has $\Pi F_0=0$ and $C_{\rm S}F_0=3F_0$, but need not be an $H_0$ eigenvector. After componentwise complexification, independent full-mark preparation gives, with $c_B=\alpha,c_J=1$,
+
+$$
+\langle F_0,e^{-tH_X}F_0\rangle
+=\langle F_0,e^{-tc_XH_0}F_0\rangle L_{\rm RH}(\kappa t),\qquad t\ge0.
+$$
+
+The geometric heat factor is strictly positive at every finite time: it integrates a strictly positive exponential against the positive spectral measure of a nonzero vector. At real spectral time use the bounded identity $e^{itc_XH_0}e^{-itH_{X,\lambda}}=e^{-i\kappa\lambda t}I$ on the fundamental sector. Integrate and take real parts to obtain the full signed RH cosine, without dividing by a possibly zero unitary correlation. This interaction-picture identity is functional calculus, not a derived physical operation. The original Spin grounds below still require their complete binding, two-tail and unit-mode proofs; the bounded factor here cannot establish them.
+
+The retained endpoint completion, common-sign Hopf state quotient, simultaneous bilateral-operand sign kernel and 64 finite gate addresses have different observation contracts. These finite-horizon results do not select physical tip preparation, $\alpha,\kappa$, metric/energy coupling or physical equivalence of first and second orthogonal steps. We now return to the stationary interior carrier and prove the original radial spectra and normalized modes.
+
 ## Normal transport and the persistent RH mark {#ou-radial-rh-setting}
 
 On a fixed regular band first take $d=2,3$ and $m=d-1$. Let $a(u)=\|dN\|_g^2$, $p=f^m$, and use the stationary frame law $\mu_e$ with base density proportional to $a p$ and conditional Haar frames. Its positive self-adjoint Hamiltonian is $H_0=-a^{-1}\mathcal L_H$; its global three-dimensional closed form is constructed below. Let $\Pi$ denote conditional Haar averaging in the tangent-frame fibers.
