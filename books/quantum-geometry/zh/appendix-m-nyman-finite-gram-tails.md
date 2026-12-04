@@ -867,3 +867,113 @@ $$
 两种精确算法匹配全部 $50$ 个分量矩、$211$ 个正质量、$44521$ 个首截止核项、全部有限预算和中心逆区间输入。幂基积分与秩一逆更新，对照分圆递归、二项展开、节点插值、移位矩和逐截止重新进行的无分数正 LDL 求解；求解残差均为零。这是同一工作者的两种大型算术算法。另行独立解析评审核对倒数残差、原生秩、CRT／Abel 与中心逆区间论证，并通过 $5026$ 个小型精确断言；它没有独立重放大型矩、质量、核或全部数值预算，也不构成 Lean 验证。[推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7446)。
 
 三次修复保留一阶包络原有的中点及失败证明。新旧中点不同，不能由包络嵌套排序实际误差；两个合成端点也没有被认定为真实误差。这个固定二十六函数空间的界不证明增长维数的 Nyman 稠密性、零点单重性、Hecke／Dedekind／Artin GRH 或独立 RH 证明，推导不使用另行冻结的经典 RH 定理。
+
+## 二十七函数空间：首截止失败与极限中心成功 {#sec-appm-nyman-k27-first-cutoff-classification}
+
+扩大原生空间会同时改变 Gram 位移和中点。下面的一阶新包络给出一个对照：首截止完整误差超过一，同一个误差盒却允许极限中心统一小于一。这是**手工推导，未在 Lean 中形式化**；上一节各包络保留自己的原中点与失败或成功证明。
+
+将[原生模型](#sec-appm-nyman-k26-first-cutoff-obstruction)中的函数范围扩至 $1\le k\le27$，坐标范围改为 $2\le k\le27$；相应重定义 $T,Z_0,v_j,A_M,A,\mathsf J_M,q,B$，仍在实 $L^2(0,\infty)$ 中满足 $\sum_kc_k/k=1$。首 $26$ 行独立：行关系的第二十七坐标先给出加权和为零，再按 $k=26,\ldots,2$ 下降消去，最后消去第一行系数。因此 $A_M$ 恰在整数 $M\ge27$ 正定，且 $0\preceq A-A_N\preceq(B/N)I$。
+
+保留三次 $\Phi_{26}$、七阶 $\Phi_{25}$、六十三阶 $P_{23}$ 及所有已用倒数因子，只乘入
+
+$$
+\begin{aligned}
+\Phi_{27}(x)&=1+x^9+x^{18},&z&=1-\Phi_{27}/3\in[0,2/3],\\
+h^-&=(1+z)/3,&h^+&=h^-+z^2,\\
+\Phi_{27}h^-&=1-z^2,&\Phi_{27}h^+-1&=(\Phi_{27}-1)z^2\ge0,\\
+S_{27}&=S_{26}\Phi_{27}=\prod_{d=2}^{27}\Phi_d,&Q_k&=R_kS_{27}/P_k,\\
+H_{27}^{\pm}&=H_{26,3}^{\pm}h^{\pm},&H_{27}^-&\le1/S_{27}\le H_{27}^+.
+\end{aligned}
+$$
+
+在 $[0,1]$ 上 $1\le\Phi_{27}\le3$，各因子非负。分母次数为 $229$，每个非负 $Q_k$ 次数为 $228$，且 $S_{27}(1)=80313433200$；所有 $P_k$ 均整除分母，$P_4$ 中的两个分圆因子没有重复。原生生成级数仍给出 $q=\int_0^1QK/S_{27}\,dx$。以此前的求积因子 $G^{\pm}$ 重建
+
+$$
+\begin{aligned}
+L&=\tfrac12t(1+t+2t^2)G^-(t)H_{27}^-(t^4),&
+U&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{27}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt.
+\end{aligned}
+$$
+
+倒数乘积次数为 $2909,3138$；$D,m$ 次数均为 $12567$，分量被积式次数至多 $13482$。全部 $52$ 个上下分量矩重算，原有 $25$ 个中点坐标全部改变，不能沿用二十六函数输入。写 $\beta_i(x)=\binom{228}{i}x^i(1-x)^{228-i}$、$Q=Z\beta$，定义
+
+$$
+\begin{aligned}
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt\quad(0\le i\le228),&b&=Z\omega,\\
+\mathcal C_{27}&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{27}&=\{Z\eta:|\eta_i|\le\omega_i\},&
+q-\widehat q&\in\mathcal C_{27}\subseteq\mathcal B_{27},\qquad\pm b\in\mathcal C_{27}.
+\end{aligned}
+$$
+
+求积和倒数残差给出 $L\le K(t^4)/S_{27}(t^4)\le U$；同一个可测比值 $(K(t^4)/S_{27}(t^4)-m)/D$ 在分母为零处置零，证明实际误差归属。常值选择给出两端点。$D\ge0$、$D(0)=1/16$ 与内部 Bernstein 正性使全部 $229$ 个质量严格正。
+
+**完整误差和锚能量的分离。** 对 $y_M=\mathsf J_M\widehat q$、$u=\widehat q+e$，完成平方给出
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&=(Ay_M-u)^{\top}A^{-1}(Ay_M-u)\\
+ &=y_M^{\top}Ay_M-2y_M^{\top}u+u^{\top}A^{-1}u,\\
+e^{\top}Je&\le W(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_i\omega_j
+ \quad(J\succ0,\ e\in\mathcal B_{27}).
+\end{aligned}
+$$
+
+第一式是 $T(e_1-Z_0y_M)$ 与 $T(e_1-Z_0A^{-1}u)$ 的平方距离；仅在实际误差处，后者才是实际仿射极小方向。所有有序核项均计入绝对代价。首截止核的 $52441$ 个条目最小值为 $2$，没有负项，故 $W(\mathsf J_{27})=b^{\top}\mathsf J_{27}b$，且 $0.98073308<W(\mathsf J_{27})<0.98073309<1$。
+
+但完整端点仍会失败。将此前的 CRT 均值与含边界项的有限 Abel 证明用于全部 $351$ 对新留数，短周期至多 $702$。重新计算相位部分和后，置
+
+$$
+\begin{aligned}
+R_{4096}&=\frac{627099354029}{7967602500},&
+R_{8192}&=\frac{22692416845961}{295699458600},\\
+A_{\pm,N}&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,&
+0&\prec A_{-,N}\preceq A\preceq A_{+,N}.
+\end{aligned}
+$$
+
+对 $y=y_{27}$、$u=\widehat q+\sigma b$，$\sigma\in\{-1,1\}$，在 $N=4096,8192$ 的正定逆序给出
+
+$$
+y^{\top}A_{-,N}y-2y^{\top}u+u^{\top}A_{+,N}^{-1}u
+ \le\mathcal F_{27}(\sigma b)\le
+y^{\top}A_{+,N}y-2y^{\top}u+u^{\top}A_{-,N}^{-1}u.
+$$
+
+两种精确算法匹配的有理夹逼为
+
+$$
+\begin{aligned}
+1.05245626&<\mathcal F_{27}(-b)<1.05253648,\\
+0.88120080&<\mathcal F_{27}(b)<0.88142447.
+\end{aligned}
+$$
+
+**短原生见证。** 更直接的下界只用 $255$ 行及同一组已接受的矩。令 $u=\widehat q-b$，按 $k=2,\ldots,27$ 排列，固定
+
+$$
+\zeta=\frac1{1000}(-6,-7,-5,-16,-4,-8,-5,-37,16,-5,8,-34,-3,
+27,21,20,30,29,16,33,31,27,29,40,62,197)^{\top}.
+$$
+
+由 $u^{\top}A^{-1}u\ge2\zeta^{\top}u-\zeta^{\top}A\zeta$ 和原生尾界，保留完整交叉项和尾项扣除后得到
+
+$$
+\begin{aligned}
+\mathcal F_{27}(-b)&\ge L_{\mathrm{short}},\\
+L_{\mathrm{short}}&=\sum_{j=1}^{255}
+ \frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta)^2}{j(j+1)}
+ -2(y-\zeta)^{\top}u-\frac B{256}\lVert\zeta\rVert^2,\\
+1.04158105&<L_{\mathrm{short}}<1.04158106.
+\end{aligned}
+$$
+
+**极限中心却能控制整个误差盒。** 取 $y_\infty=A^{-1}\widehat q$，则 $\mathcal F_\infty(e)=e^{\top}A^{-1}e\le e^{\top}\mathsf J_{27}e<0.98073309$ 对全部 $e\in\mathcal B_{27}$ 成立。因 $A_M\to A\succ0$，逆连续性使 $y_M\to y_\infty$；固定误差盒紧致，完整二次式遂一致收敛。因此所有足够大截止也有整盒小于一的控制，这里没有给出数值截止或最早截止。
+
+幂基积分与直接有理求逆，对照分圆递归、二项倒数、节点插值、移位矩与无分数正 LDL 求解，匹配全部 $52$ 个矩、$229$ 个正质量及 $52441$ 个核项，求解残差均为零。这是同一工作者的两种大型算法。另行独立解析评审通过 $6974$ 个小型精确断言；短见证的独立条件重放通过 $3334$ 个断言，以已接受的大型矩为输入，没有独立重建它们，也不是 Lean 核验。[推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7467)。
+
+失败见证是共同可测选择体内的合成端点，不是实际矩误差的下界。极限中心成功排除了每个候选都失败的结论，也不能把首截止失败外推到所有后续截止。这一固定空间比较不提供增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH；没有使用另行冻结的经典 RH 定理。
