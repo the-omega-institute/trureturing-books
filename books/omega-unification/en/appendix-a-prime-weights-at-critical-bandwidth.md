@@ -227,7 +227,20 @@ D(x)=\lim_{h\to0}\frac{\rho_3(0,x-h/2,x+h/2)}{h^2}
     =v(1-P(x))-|k'(x)|^2,\qquad v=-P''(0)/2.
 $$
 
-Replace the third Gram vector by the difference of the last two divided by $h$. The limiting vectors are $1,e^{2\pi ixp},2\pi ip e^{2\pi ixp}$. Centering makes the last two orthogonal, and the last has squared norm $v$. Near the origin write $k=\sqrt P e^{i\theta}$. Then $P(\theta')^2=v(1-P)-D-(P')^2/(4P)$. If each candidate has a finite exponential moment $\int e^{a|p|}f(p)\,dp$ for some $a>0$, its kernel is holomorphic in a strip around the real axis. The local phase derivatives are then real analytic. Equality of their squares forces the derivatives to agree identically or to be negatives of one another near zero. Integration with $\theta(0)=0$, analytic continuation and Fourier uniqueness show that exact $P,D$ determine the spectrum up to translation and reflection. Compactly supported occupations satisfy the moment condition.
+Write $a=k(x-h/2)$, $b=k(x+h/2)$ and $c=k(h)$. Expansion of the same matrix gives
+$$
+\rho_3(0,x-h/2,x+h/2)=(1-|a|^2)(1-|c|^2)-|b-ac|^2.
+$$
+For a fixed real probability law with finite second absolute moment, the limit is uniform over all real lags $x$ as nonzero $h$ tends to zero from either side. If the mean $m$ of the momentum law has not been shifted to zero, the same limit is
+$$
+D(x)=(2\pi)^2\operatorname{Var}(p)(1-P(x))-
+       |k'(x)-2\pi im,k(x)|^2.
+$$
+Taylor expansion at zero gives $(1-|c|^2)/h^2\to(2\pi)^2\operatorname{Var}(p)$. The mixed quotient $(b-ac)/h$ is the symmetric difference quotient $(b-a)/h$ minus $a(c-1)/h$. The moment bounds make $k'$ and $k''$ bounded on the real line, so $(b-a)/h$ converges uniformly to $k'$, and $a$ converges uniformly to $k$. The quotient $(c-1)/h$ tends to $2\pi im$. Setting $m=0$ recovers the centered expression above. The point-process reading of this determinant uses the occupation assumptions of this section. [Determinantal existence criterion, Soshnikov, Theorem 3](https://doi.org/10.1070/RM2000v055n05ABEH000321) · [Frozen Lean proof](https://github.com/the-omega-institute/trureturing/blob/3bfc26fdf8a956179f5b730366b715c492355510/D5/S3/Analytic/MomentMinors/SpectralCoalescence.lean#L334)
+
+A finite first moment alone does not give a finite limit. For each integer $n\ge1$, give the pair $\pm(2n+1)$ total mass proportional to $n^{-3}$ and split it equally. This centered law has $k(1/4)=0$. Fatou's lemma applied to $(1-\cos(2\pi ph))/h^2$ gives $(1-|k(h)|^2)/h^2\to+\infty$. The mixed quotient stays bounded by the first moment, so the normalized determinant diverges at $x=1/4$.
+
+Near the origin write $k=\sqrt P e^{i\theta}$. Then $P(\theta')^2=v(1-P)-D-(P')^2/(4P)$. If each candidate has a finite exponential moment $\int e^{a|p|}f(p)\,dp$ for some $a>0$, its kernel is holomorphic in a strip around the real axis. The local phase derivatives are then real analytic. Equality of their squares forces the derivatives to agree identically or to be negatives of one another near zero. Integration with $\theta(0)=0$, analytic continuation and Fourier uniqueness show that exact $P,D$ determine the spectrum up to translation and reflection. Compactly supported occupations satisfy the moment condition.
 
 **Moment recovery from local power and coalescence curvature.** Let $P,D$ be the power and the curvature given by the displayed coalescence formula. Suppose two centered real probability laws have absolute moments of every order and give the same $P,D$ near zero. Their ordinary moments agree, possibly after reflecting one law by a single common choice for all orders. If the Hamburger moment sequence determines either law, the data identify the centered law up to reflection. [Frozen Lean proof](https://github.com/the-omega-institute/trureturing/blob/698626ee77efe6daf561cddbe849db6cd95abcb8/D5/S3/Analytic/MomentMinors/SpectralMomentRecovery.lean#L362)
 
