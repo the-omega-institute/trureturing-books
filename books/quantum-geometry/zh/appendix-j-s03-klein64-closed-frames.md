@@ -105,7 +105,7 @@ $$
 
 ## 纯态的归宿
 
-对角槽是唯一的稳定闭合帧，那么从一个纯态出发，轨道会落进哪一个槽？答案由最大的振幅决定：最大 $\lvert\psi_i\rvert$ 唯一时，轨道几何收敛到第 $i$ 个槽。
+对角槽是唯一的稳定闭合帧，那么从一个纯态出发，轨道会落进哪一个槽？答案由最大的振幅决定：最大 $\lvert\psi_i\rvert$ 唯一时，轨道几何收敛到第 $i$ 个槽。并列时，轨道停在并列的那几个槽上，留下的相干由下文的等幅块决定。
 
 **化为正矩阵的递推。** 对角符号矩阵 $S$ 满足 $D_\eta(SXS)=SD_\eta(X)S$，所以改变 $\psi$ 的符号不改变任何对角元，可设 $\psi\ge0$。$\psi_i=0$ 的行与列始终为零，可以去掉；设剩下 $d\le8$ 个坐标。$D_\eta$ 与对角矩阵的合同变换交换，$\Theta$ 对正倍数不敏感。记 $w_i=\psi_i^2$，$W=\operatorname{diag}(w)$，令
 
@@ -171,7 +171,31 @@ $$
 
 **一个例子。** $\psi=(2,1,1,1,1,1,1,1)$、$\eta=\tfrac12$ 时，第一槽权重依次为 $\tfrac4{11},\ \tfrac{46}{95},\ \tfrac{20512}{30389},\dots\to1$。这里 $q_j=\tfrac34$，$\varepsilon_j=\sqrt{137/128}-1\approx0.0346$。
 
-最大振幅并列时，轨道不会选边：交换并列的两个坐标与一拍交换，所以它们对应的对角元始终相等，上面的增益也不再成立。$m$ 个槽等幅、其余为零的纯态留在第一节的等幅线上，结局见下文临界强度一节。
+**最大振幅并列（手工推导）。** 设 $0<\eta<1$，最大的 $\lvert\psi_i\rvert$ 恰在 $m\ge2$ 个槽上取到，这些槽的集合记为 $M$。则轨道收敛到支在 $M$ 上的等幅块
+
+$$
+\rho_\infty=\frac{(1-x_*)I_m+x_*J_m}{m}\quad（\text{在 }M\text{ 上，其余元为零}），
+$$
+
+其中 $x_*$ 是 $\Phi_m$ 在 $[0,1]$ 里最大的不动点：$\eta\le\eta_c(m)$ 时是第一节二次方程的较大根，否则是 $0$。初态带符号时，$\rho_\infty$ 的 $(i,j)$ 元再乘以 $\psi_i\psi_j$ 的符号。
+
+- 并列的槽之间不选边：交换 $M$ 中两个坐标与一拍交换，所以它们的对角元始终相等。
+- $\eta\le\eta_c(m)$ 且（$m\ge3$ 或 $\eta<\tfrac12$）时，极限带相干；特别在滞后窗口 $\tfrac12<\eta\le\eta_c(m)$ 里，平谱态 $I_m/m$ 与带相干的闭合帧在等幅线上都吸引，纯态落到带相干的那一个。
+- 这个极限不是对角槽，所以它经不起扰动：稍微打破并列，轨道就落进振幅最大的那个槽。浮点迭代里舍入误差就足以打破并列，检验时要每拍把并列的槽重新对称化。
+
+证明分五步。设 $\psi\ge0$，零分量已去掉。
+
+1. 对称。交换 $M$ 中两个槽不改变 $\psi$，而一拍与置换的共轭交换，所以每个 $\rho_n$ 在 $M$ 的置换下不变：$M$ 上的对角元都等于同一个 $d_n$，$M$ 内的非对角元都等于同一个 $x_nd_n$，对 $l\notin M$，$\rho_n(i,l)$ 与 $i\in M$ 的选取无关。各元非负，$0\le x_n\le1$，$x_0=1$。
+2. 相干比不低于 $x_*$。对 $i\ne j\in M$，记 $s=c^2\sum_{l\notin M}\rho_n(i,l)^2\ge0$，则
+   $$
+   (\sigma^2)_{ii}=d_n^2\bigl(1+(m-1)c^2x_n^2\bigr)+s,\qquad(\sigma^2)_{ij}=d_n^2\bigl(2cx_n+(m-2)c^2x_n^2\bigr)+s .
+   $$
+   两式之差是 $d_n^2(1-cx_n)^2\ge0$，分子、分母同加一个非负数不会使比值变小，所以 $x_{n+1}\ge\Phi_m(x_n)$。$\Phi_m$ 在 $[0,1]$ 上递增（见下文临界强度一节），由 $x_0=1\ge x_*$ 归纳得 $x_n\ge\Phi_m(x_*)=x_*$。
+3. 聚点在 $M$ 外为零。取轨道的任一聚点 $\bar\rho$；它是闭合帧（下文单调量一节的推论）。取 $i\in M$、$j\notin M$。上面的成对锥对 $(i,j)$ 成立，取极限得 $\bar\rho(i,i)\ge(w_i/w_j)\,\bar\rho(j,j)$，以及对 $k\notin\{i,j\}$ 有 $\psi_j\,\bar\rho(i,k)\ge\psi_i\,\bar\rho(j,k)$。闭合帧与自己的对角部分交换，即 $\bigl(\bar\rho(i,i)-\bar\rho(j,j)\bigr)\bar\rho(i,j)=0$；$w_i>w_j$，所以 $\bar\rho(i,j)=0$（$\bar\rho(j,j)=0$ 时由半正定性同样得零）。再由第二个不等式，$M$ 外两个不同的槽 $j,k$ 之间 $\bar\rho(j,k)\le(\psi_j/\psi_i)\bar\rho(i,k)=0$。所以 $M$ 外的每个槽都与别的槽不相干。
+4. $M$ 外没有权重。闭合方程 $\tau\rho=\sigma^2$ 的 $(i,i)$ 元是 $\tau\bar\rho(i,i)=\bar\rho(i,i)^2+c^2\sum_{l\ne i}\bar\rho(i,l)^2$，所以每个对角元都不超过 $\tau$；不与别的槽相干而权重为正的槽，对角元恰是 $\tau$。若 $M$ 外有这样一个槽 $j$，则 $\bar\rho(i,i)\le\tau=\bar\rho(j,j)$，与 $\bar\rho(i,i)\ge(w_i/w_j)\bar\rho(j,j)>\bar\rho(j,j)$ 矛盾。
+5. 收尾。于是 $\bar\rho$ 是支在 $M$ 上的等幅块，相干比 $\bar x$ 是 $\Phi_m$ 的不动点；由第 2 步 $\bar x\ge x_*$，而 $x_*$ 是最大的不动点，所以 $\bar x=x_*$。聚点只有这一个，轨道收敛到它。
+
+这个论证只用到成对锥、闭合帧的结构和单调量，不用收敛一节的文献结果。数值检验（`NUM`）：$200$ 个随机取的并列纯态（$m=2$ 至 $5$，各种强度，含滞后窗口），每拍对称化后的浮点迭代都收敛到上式，最大偏差 $7\times10^{-15}$。[并列情形的推导](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7412696532)
 
 ## 对称保护：可迁的置换群
 
@@ -247,7 +271,7 @@ $$
 
 **两种消失方式。** $m=2$ 时闭合条件是 $c^2x^2=2c-1$，相干在 $\eta\to\tfrac12$ 时连续地降到零。$m\ge3$ 时，相干在 $\eta_c(m)$ 处从 $x_c>0$ 直接掉到零，并在 $(\tfrac12,\eta_c)$ 上有滞后窗口。
 
-**从等幅纯态出发。** 取 $x=1$。$\Phi_m$ 在 $[0,1]$ 上递增，其导数的符号同 $(1-cx)\bigl(1+(m-1)cx\bigr)$；又 $\Phi_m(1)<1$，所以 $x_n$ 单调下降。$\eta\le\eta_c(m)$ 时它收敛到较大根，否则收敛到 $0$。$m=8$、$\eta=\tfrac12$ 的精确轨道就是正文的 $1,\ \tfrac{10}{11},\ \tfrac{65}{74},\ \tfrac{44590}{51479},\dots\to\tfrac67$。
+**从等幅纯态出发。** 取 $x=1$。$\Phi_m$ 在 $[0,1]$ 上递增，其导数的符号同 $(1-cx)\bigl(1+(m-1)cx\bigr)$；又 $\Phi_m(1)<1$，所以 $x_n$ 单调下降。$\eta\le\eta_c(m)$ 时它收敛到较大根，否则收敛到 $0$。$m=8$、$\eta=\tfrac12$ 的精确轨道就是正文的 $1,\ \tfrac{10}{11},\ \tfrac{65}{74},\ \tfrac{44590}{51479},\dots\to\tfrac67$。并列之外还有较小分量的纯态，极限相同，见上文纯态一节。
 
 ## 一个只升不降的量
 
@@ -320,7 +344,7 @@ $$
 \Lambda_{\max}(\eta)=\begin{cases}\dfrac{2c^3}{3c-1},&\eta\le\tfrac12,\\[2ex]\dfrac12,&\eta\ge\tfrac12,\end{cases}
 $$
 
-前者由两个槽上带相干的闭合帧取到，后者由 $I_2/2$ 取到；$\eta=\tfrac12$ 时两式都是 $\tfrac12$。证明分三种情形。
+前者由两个槽上带相干的闭合帧取到，后者由 $I_2/2$ 取到；$\eta=\tfrac12$ 时两式都是 $\tfrac12$。$\eta\le\tfrac12$ 时前一式不小于 $\tfrac12$：$\dfrac{2c^3}{3c-1}-\dfrac12=\dfrac{(c+1)(2c-1)^2}{2(3c-1)}\ge0$。证明分三种情形。
 
 - 两块以上的直和：$1/\Lambda\ge2$。
 - 单独一块且平谱：$1/m\le\tfrac12$。
@@ -332,7 +356,7 @@ $$
   $$
   2(a\nu^3+b)(a\nu+b)-\bigl(2a\nu^2-(a+b)\nu+2b\bigr)(1+\nu)^2=2a(a-1)\nu^4+(2ab-3a+b)\nu^3+(2ab-3b+a)\nu+2b(b-1),
   $$
-  右边在 $a,b\ge1$、$\nu>1$ 时非负，且只在 $a=b=1$ 时为零：$b=1$ 时前两项合成 $(a-1)\nu^3(2a\nu-1)$；$a=1$ 时后三项合成 $(b-1)(3\nu^3-\nu+2b)$；$a,b\ge2$ 时各系数都为正。左边第二项里的括号等于 $(3c-1)(k\nu+m-k)(\nu+1)$，所以这个不等式就是 $\Lambda\le2c^3/(3c-1)$，等号只在 $m=2$ 取到。
+  右边在 $a,b\ge1$、$\nu>1$ 时非负，且只在 $a=b=1$ 时为零：$b=1$ 时前两项合成 $(a-1)\nu^3(2a\nu-1)$；$a=1$ 时后三项合成 $(b-1)(3\nu^3-\nu+2b)$；$a,b\ge2$ 时各系数都为正。左边第二项里的括号等于 $(3c-1)(k\nu+m-k)(\nu+1)$。$\eta\le\tfrac12$ 时 $3c-1>0$，两边除以它，这个不等式就是 $\Lambda\le2c^3/(3c-1)$，等号只在 $m=2$ 取到。
 
 **例。** 取 $c=\tfrac9{10}$、$\rho=\tfrac25E_{11}\oplus\tfrac35J_7/7$。最大对角元一拍后从 $\tfrac25$ 降到 $\tfrac{1400}{4037}$，而 $\Lambda$ 逐拍约为 $0.448,\ 0.488,\ 0.592,\ 0.724$，一直上升。
 
@@ -386,7 +410,7 @@ $a$ 增大后 $(2a-1)a$ 不减，所以 $1-a_{n+1}\le(1-a_n)\bigl(1-(2a_0-1)(1-c
 
    证明：把空间分成 $E_u\oplus E_{cs}$，前者是模大于 $1$ 的本征值的广义本征空间之和，后者是其余的；$Dg(p)=B\oplus A$。取适配范数使 $\lvert Bv\rvert\ge\mu\lvert v\rvert$、$\lvert Au\rvert\le(1+\gamma)\lvert u\rvert$，其中 $\mu>1+\gamma$；整体范数取两个分量范数的较大者。取 $\varepsilon$ 满足 $\mu-\varepsilon>1+\gamma+\varepsilon$，再取 $\delta$ 使余项 $g(x)-p-Dg(p)(x-p)$ 在 $B_\delta(p)$ 上的利普希茨常数不超过 $\varepsilon$。对球里两点 $x,y$，记 $w=x-y$、$w'=g(x)-g(y)$，则 $\lvert w'_u\rvert\ge\mu\lvert w_u\rvert-\varepsilon\lVert w\rVert$，$\lvert w'_{cs}\rvert\le(1+\gamma)\lvert w_{cs}\rvert+\varepsilon\lVert w\rVert$。若 $\lvert w_u\rvert\ge\lvert w_{cs}\rvert$，则 $\lvert w'_u\rvert\ge(\mu-\varepsilon)\lvert w_u\rvert$ 且 $\lvert w'_{cs}\rvert<\lvert w'_u\rvert$：这个锥被映进自身，$u$ 分量每步至少放大 $\mu-\varepsilon>1$ 倍。所以两条永远留在球里的不同轨道，其初始点不可能满足 $\lvert w_u\rvert\ge\lvert w_{cs}\rvert$，否则它们的距离无界。于是这些点落在 $E_{cs}$ 的一个子集上的 $1$-利普希茨图像里。$E_{cs}$ 的维数小于 $n$，这样的图像是零测集。
 2. 在正对角元的态上，一拍是局部微分同胚。记 $\mathcal X$ 为迹为一、$D_\eta\rho$ 正定的对称矩阵全体。它是开集，包含所有对角元全为正的态，并且 $T_\eta\mathcal X\subset\mathcal X$。在 $\mathcal X$ 的每一点，$DT(Y)=L(Y)-\operatorname{Tr}(L(Y))\,T_\eta\rho$。若 $DT(Y)=0$，则 $Z=D_\eta Y$ 满足 $\sigma Z+Z\sigma=\kappa\sigma^2$；$\sigma$ 正定时这个方程只有解 $Z=\kappa\sigma/2$，即 $Y=\kappa\rho/2$，而 $Y$ 无迹，所以 $Y=0$。于是 $T_\eta^n$ 在 $\mathcal X$ 上处处是局部微分同胚，零测集的原像是零测集。有某个对角元为零的态落在八个超平面里，本身是零测集。
-3. 覆盖。对角槽是吸引的孤立不动点，所以其余闭合帧构成紧集 $\mathcal F'$。其中每一个都有大于 $1$ 的乘子（上文失稳结论）。对它用第 1 步，映射取 $T_\eta$，定义在包含全体态的开集 $\{\operatorname{Tr}(D_\eta\rho)^2\ne0\}$ 上，得到一个球和一个零测集。有限个这样的球 $B_1,\dots,B_M$ 盖住 $\mathcal F'$，相应的零测集记为 $K_1,\dots,K_M$。
+3. 覆盖。对角槽是吸引的孤立不动点，所以其余闭合帧构成紧集 $\mathcal F'$。其中每一个都有大于 $1$ 的乘子（上文失稳结论）。对它用第 1 步，映射取 $T_\eta$，它在迹为一的对称矩阵全体上都有定义并且光滑：那里 $\operatorname{Tr}\sigma=1$，所以 $\tau\ge\tfrac18$，得到一个球和一个零测集。有限个这样的球 $B_1,\dots,B_M$ 盖住 $\mathcal F'$，相应的零测集记为 $K_1,\dots,K_M$。
 4. 收尾。设对角元全为正的初态 $\rho_0$ 的轨道不收敛到对角槽。由收敛结论，它收敛到 $\mathcal F'$ 中一点。这一点在某个 $B_i$ 里，所以从某一拍 $n_0$ 起轨道留在 $B_i$ 里，即 $T_\eta^{n_0}\rho_0\in K_i$。这样的 $\rho_0$ 落在可数个零测集 $(T_\eta^{n})^{-1}(K_i)$ 的并里。
 
 第 1 步的引理需要自己证。有零对角元的闭合帧（例如 $I_2/2$ 补零）处，线性化有零乘子，一拍在那里不是局部微分同胚；常见的中心稳定流形定理的陈述要求局部微分同胚，不能直接引用。上面的引理只取其中与测度有关的一半，用不着可逆。
@@ -397,7 +421,6 @@ $a$ 增大后 $(2a-1)a$ 不减，所以 $1-a_{n+1}\le(1-a_n)\bigl(1-(2a_0-1)(1-c
 
 - 落进哪一个槽，没有找到一般的规则。上一节的例子说明答案随强度改变；浮点实验（`NUM`）里它的分界约在 $c\approx0.6426$：六十位浮点迭代在 $c=0.1,\ 0.3,\ 0.5,\ 0.6$ 落到第三槽，在 $c=0.65,\ 0.7,\ 0.9,\ 0.99$ 落到第一槽。
 - 收敛结论不给出速度，零测的例外集（落到不稳定闭合帧的初态）也没有刻画。浮点实验（`NUM`）里，$2000$ 个随机混合态（维数至多八，每个至多两万拍）全部收敛到对角槽，与上一节的结论一致。
-- 最大振幅并列、另有较小分量、$\eta$ 落在滞后窗口时，轨道收敛，但极限是哪一个闭合帧尚未证明。
 - $\Theta$ 不能由有限份未知输入的测量精确实现，这与 [§39.11.2](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2) 选胞律的限制同源；把一拍读成物理过程需要另外的依据。
 
 [推导与复核记录](https://github.com/the-omega-institute/trureturing-books/issues/7381)
