@@ -163,6 +163,7 @@
 
       - [原生卦门生成的霍普夫轴能读出多少角曲率？](appendix-g-native-hopf-curvature.md)
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
+    - [奇异径向谱与有符号 Spin 模态](appendix-g-singular-radial-spin.md)
     - [G.12.1 腰面自旋的素数壳标定与原生门读数](appendix-g-waist-spin-calibration.md)
       - [零 π S 等时路线的相干符号指针](appendix-g-zero-pis-signed-pointer.md)
       - [从原生门读数恢复相对旋转](appendix-g-native-relative-rotation.md)
