@@ -427,6 +427,39 @@ $F$ 在 $[-d,d]$ 恒为一，拉普拉斯矩在 $\pm1/2,-3/2,-5/2$ 消失。对 
 
 `NUM` 在 $\rho=1/16$、系数误差上限 $1/20$ 时，三项与四项报告的首次同读半径约为 $0.00654410$ 和 $0.00688752$。因此 $\eta=0.0066$ 时，三项可同报，四项可辨路。用本原特征 $\chi_{-3}$ 的全谱与[本原狄利克雷临界线定理](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re_of_isPrimitive)作同一试验，$\chi_{-3}(4)=1$、$\chi_{-3}(8)=-1$。将各读数反号使参考传递为正后，中点差已落在三项最优差值的范围内，四项半径约为 $0.00653830$，故同样的误差允许同报。[传递区间、最优增益与有理区间核算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353529905)
 
+## 保留带符号快门读数的正求积 {#ou-weil-signed-shutter-quadrature}
+
+`MODEL` 在超静态乘积时空中，沿用半径为 $(\sqrt2-1)/2$ 的圆形腰球上的等时一转与两转路线，腿角分别为 $(3\pi/8,3\pi/8)$ 与 $(\pi/8,\pi/2,\pi/8)$。选相反的有向面积分支，以同一恒定亚光速沿路输运初始线，端点按保定向旋转对齐。两条到达线在共同标架下相差 $\pi/2$。分析角 $0,\pi/8$ 的两次带标签平方份额读数恢复 $D(\phi)=e^{4i\phi}$，因为份额之差 $d_\alpha$ 满足 $2d_\alpha^2-1=\cos(4(\phi-\alpha))$。两路终端的 $D$ 相同。 [等时构造、终端同读与参考零点律](appendix-g-waist-spin-calibration.md#ou-waist-affine-preparation-moments)
+
+由经典 RH，按不同的正纵标 $\gamma_i$ 递增编号，记解析重数为 $n_i$。令 $X(t)=t^2/(1251.085994+t^2)$、$x_i=X(\gamma_i)$、$H(t)=(1-X(t))^{19}$。参考律 $p_i$ 与 $n_iH(\gamma_i)$ 成正比。把短测地线闭合的路径前缀的输运相角记为 $\phi_r(x)$，其中 $x$ 是已过固有时的比例。先将各路的 $D(\phi_r(x))$ 除以同路在 $x_1$ 的参考值，再比较两路的相位，从而消去各路固定的安装原点。只在前半程打开快门。反射将相位差变号，故保留 $(0.30,0.33)$、$(0.48,0.52)$ 弧度及各自镜像，并按正负格作有符号计数。 [@thm-ou-ch03-imported-rh]
+
+`NUM` 前半程的一转闭合前缀面积为零。令 $b_0=\pi/8$，两转前缀跨过第一折点后形成球面直角三角形，四倍相角的绝对值为 $8\arctan(\tan(b_0/2)\tan((6b_0x-b_0)/2))$。区间证书允许每路曝光时刻偏移总时长的 $0.001$，每项份额偏差 $0.0000185$，每次分析角间距偏差 $0.0001$ 弧度。给定下述目录条件，第一格只含节点 $3$，第二格只含节点 $4$，节点 $6$ 起在允许的时间偏差内也不会开窗。因此重配权重 $q_i$ 下，两种手性比较的总体读数为 $\pm(q_3,q_4)$，一转对照为 $(0,0)$。 [相位分格及仪器误差证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
+
+`ARGUED / NUM` 取有限支撑的非负权 $q_i$，归一为 $\sum_i q_i=1$，并精确保留 $m_2=E_p[x^2]=E_q[x^2]$。设 $c(x)=(x^2-x_1^2)(x^2-x_2^2)$。约束 $E_q[c]\le\epsilon=10^{-6}$，即第四矩至多为 $(x_1^2+x_2^2)m_2-x_1^2x_2^2+\epsilon$，只容许在头两个节点的精确拟合之上增加 $\epsilon$。它约束的是求积矩，前述三种仪器误差约束的是分格。以所有非零实多项式 $P$（次数至多为二）的平方读数衡量求积误差。
+
+$$
+\tau(q)=\sup_{\substack{P\ne0\\\deg P\le2}}
+\frac{|E_q[P^2]-E_p[P^2]|}{E_p[P^2]}.
+$$
+
+带权偶测试 $H(t)P(X(t))^2$ 在 $|\operatorname{Im}t|<\sqrt{1251.085994}$ 内全纯，并在较窄带内按 $O((1+|t|)^{-38})$ 衰减。显式公式的零点侧就是 $E_p[P^2]$ 乘以共同正归一化因子。目录条件是前 $94$ 个正零点均为单根、穷尽 $225$ 以下的正纵标，并与所列纵标相差至多 $3\times10^{-9}$。用配对 Li 和 $\sum_{\gamma>0}n_\gamma/(\gamma^2+1/4)<1/2$，可将未归一化的目录尾质量界为 $(225^2+1/4)H(225)/2$，并将尾界传递到矩阵各项。 [显式公式的归一化](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [零点目录](https://github.com/the-omega-institute/trureturing-books/blob/c833345e991ab2ab13cbfe6f862f9e5ae4b63960/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [完整 Li 和](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum) · [Li 和上界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one) · [最优性证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
+
+由于 $c$ 在前两点为零且 $c(x_4)>c(x_3)>0$，可见度 $V=q_3+q_4$ 的最大值为 $v_{\max}=\epsilon/c(x_3)\approx0.00025252$。要求 $V\ge v$，其中 $0\le v\le v_{\max}$。在前 $94$ 个节点的唯一最优规则取 $q_3=v$、$q_4=0$、$q_{94}=(\epsilon-vc(x_3))/c(x_{94})$，余下两权重由归一化及二阶矩确定。要求保留可见度上限的一半时，最小 $\tau$ 在 $(0.91993,0.91995)$ 内。放开高度限制，可令最远节点趋向 $x=1$，得到 $(0.91846,0.91848)$ 内的下确界。只在 $v=v_{\max}$ 时可用实际有限节点取得该下确界，此时只用前三点，两种范围的最小误差同在 $(0.98315,0.98316)$ 内。
+
+最优性的证书比较 $p,q$ 在二次多项式空间上的平方读数矩阵。对候选规则，最小广义特征值 $\lambda$ 决定误差 $1-\lambda$，另一端特征值小于 $2-\lambda$。取最小特征向量对应的平方多项式 $P^2$，用 $L(x)=\alpha+\beta x^2+kc(x)$ 在 $x_1,x_2$ 及远节点 $u$ 插值，其中 $u=x_{94}$ 或 $1$。证书给出 $k>0$ 与剩余量 $R=L-P^2$ 在其余允许节点为正，并有 $R(x_4)>R(x_3)>0$。取期望后，超过要求的可见度每单位至少增加 $R(x_3)/E_p[P^2]$ 的误差下界，放进第二格的权重还须再付 $(R(x_4)-R(x_3))/E_p[P^2]$。这给出第二格为空的严格理由。 [广义特征值与插值证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
+
+### 用八次相位读数估计载波虚部 {#ou-three-shift-carrier}
+
+`MODEL / ARGUED` 取 $H=2^{207}$，将 $H<\gamma\le2H$ 的正零点按重数投到 $\phi=4\gamma\log2\bmod 2\pi$，每次出现赋权 $2\pi/H$，得到质量为 $C$ 的测度 $\mu$。经典 RH [@thm-ou-ch03-imported-rh] 给出 $x^\rho/\sqrt{x}=e^{ik\phi}$，其中 $x=2^{4k}$。用 C.1 的估计相减并归一化，矩 $S_k=\int e^{ik\phi}\,d\mu$ 满足 $|S_k+(\log2)4^{-k}|<2^{-120}$，$1\le k\le23$。
+
+固定一扇非负、圆周均值为一、次数至多 $22$ 的未知快门 $s(\phi)=\sum_n c_ne^{in\phi}$。每次查询等权合并相移 $\theta/3+2\pi j/3$（$j=0,1,2$），记合并窗为 $g_\theta$。仪器只报 $Y(\theta)=P(\theta)+b+e(\theta)$，其中 $P(\theta)=\int g_\theta\,d\mu$，$b$ 是固定未知零偏，$|e(\theta)|\le\xi$。目标载波为 $Q=\int e^{i\phi}g_0(\phi)\,d\mu$。三等分相移只留下三的倍数次谐波，故 $P=C+2\Re\sum_{k=1}^7c_{3k}S_{3k}e^{ik\theta}$。
+
+在 $\theta_j=(2j+1)\pi/8$（$0\le j<8$）处取权 $w_j=\cot(\theta_j/2)/8$。对八个 $e^{i\theta_j}$ 求幂平均得到 $\sum_jw_j=0$、$\sum_jw_je^{ik\theta_j}=i$（$1\le k\le7$）。以矩的几何主项代入 $P,Q$，虚部估计为 $(15/8)\sum_jw_jY(\theta_j)$。由 $|c_n|\le1$，矩余项贡献小于 $3.11\times10^{-35}$，读数误差另贡献至多 $3.465\xi$。无噪声时八点均值 $\overline Y=C+b$。再读 $\theta=0$，用 $-(\log2)/4+(17/8)(Y(0)-\overline Y)$ 估计实部，误差小于 $(179/4)2^{-120}+(17/4)\xi$。$\cos\theta+\cos(7\theta)$ 在这八个点上为零，在原点为二，说明这一组八点存在实部歧义。
+
+即使自适应选择相位，七次确定性无噪声查询仍不足以将虚部误差控制在 $4\times10^{-35}$。沿常值报告 $C+1$ 记录查询点，取以这些单位复数为根的首一多项式。把虚部写成计数系数的实线性泛函并消去常数项，其缩放后的 Toeplitz 矩阵接近 $(i\operatorname{sgn}(j-i))_{0\le i,j\le7}$，实际矩阵的逆最大行和小于 $14$。因此可平移上述多项式的幂次并取适当的实部，构造在查询点消失、却使泛函改变的七次扰动。用 $|S_{3k}|>2^{-43}$ 将它转回快门系数，两种相反扰动仍给出非负、均值为一的窗。调整各自固定零偏后，二者报告完全相同，而虚部半差大于 $2^{-59}$。[八点公式、七次查询下界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326062945)
+
+例如取 $s(\phi)=1+\sin(3\phi)$，有 $|P(0)-C|<2^{-120}$，但 $-0.02031<\Im Q<-0.02030$ 且 $0.17447<|Q|<0.17448$。让两条到达事件和固有时相同的实际边界路线共用这一载波。共同端架中同一初始 $e_1$ 的末向量为 $R(-J)e_1$ 和 $e_1$，其中 $\sin J=1/10000$。沿与 $e_1$ 成 $\pi/4-J/2$ 的有向轴读取平方投影，另一通道读其补量。共同曝光 $E>0$ 和增益 $A\ne0$ 给出的尺度为 $E|A||Q|$。两路恰交换通道，逐通道的闭误差盒首次相交于半径 $E|A||Q|/20000$，共报值是两向量的逐项中点。去掉通道标签即精确同读。[等时标定与实际输运](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)
+
 ## 擦去组内校准相位后的成对计数 {#ou-waist-erased-calibration-pair-counts}
 
 `MODEL` 沿用上节同向转弯的等长路线及共同短弧闭合。平行子午方向的初始分量为 $4/5$ 时，两路的子午平方份额均为 $16/25$。以两末端旋子相位的中点标定，记半球面超额之差为 $\delta=(E_1-E_2)/2>0$。各路允许固定旋子相位偏移至多 $r=0.001$ 弧度，故末端四倍相位 $\theta_\pm$ 落在 $[v,X]$ 与 $[-X,-v]$，其中 $v=2\delta-4r$、$X=2\delta+4r$。

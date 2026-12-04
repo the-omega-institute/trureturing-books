@@ -142,3 +142,23 @@ $$
 Indeed $H_k(x)=|x|F(x)$ with $F$ even and Schwartz, and $F(x)=c_qx^{2q}+O(x^{2q+2})$. The distributional derivative of order $2q+2$ is $2(2q+1)!c_q\delta_0+G$ where $G$ is continuous, piecewise smooth and rapidly decreasing. Its second derivative is a finite measure, since the next possible term of $H_k$ has order $|x|^{2q+3}$. Thus $\widehat G(\xi)=O(|\xi|^{-2})$, which gives the formula in the cosine convention above.
 
 For every fixed $q\ge1$, one can choose a real radial band-limited $K$ with $\int K=1$ and this first nonconstant degree $2q$. Start with a smooth radial Fourier bump equal to one at the origin. Add $q$ narrow smooth annular bumps at distinct positive radii inside the prescribed box. Their moment matrix for orders $2,4,\ldots,2q$ approaches a Vandermonde matrix times a nonsingular diagonal after normalizing the mass of each annulus. Solve for vanishing moments of orders $2,\ldots,2q-2$ and a nonzero moment of order $2q$. Radial differentiation at zero gives precisely the corresponding Taylor vanishing. This prescribes any fixed algebraic decay order for the transposed Fourier tail while retaining the mass of the spatial test.
+
+### Fourier truncation with moving azimuth {#ou-native-prime-normalizer-transverse-truncation}
+
+The entire transposed correction admits a finite-band approximation that retains the coupled transverse coordinates. Write $V_L=L^{-2}\log L$. For each fixed $0<\epsilon<1/2$ and $R\ge2$, the retained half-axes give trigonometric polynomials of degree at most $RL$ in the short angle and $L^{1-\epsilon/4}$ in the other two angles. The total approximation error under normalized Haar measure and the actual zero measure is $O((\epsilon+R^{-1/2})V_L)+o_{\epsilon,R}(V_L)$.
+
+In a retained chart let $t$ be the absolute long offset, $y$ the short offset and $b_0$ the limiting azimuth. The complex moving coefficients give
+$$
+b_*(t,y)=b_0+\kappa y/t+O(t|y|+y^2/t^2),
+$$
+where $\kappa$ is the signed long-offset direction times the imaginary part of the short-to-long coefficient ratio for the target minus that for the moving spinor. In spinor order $i,k,(i+k)/\sqrt2,(i-k)/\sqrt2$, the positive $a$-long directions give $1,-1,-1,1$. The positive $c$-long directions give the opposite signs. To obtain this expansion, divide each moving projection by its long term and use the first derivative of the argument at $1$. The ratio of the two sine-cosine factors is the signed ratio of the offsets with relative error $O(t^2+y^2)$.
+
+Put $x=Ly$ and $z=Lt(b-b_0)$. On the trim $L^{-1+\epsilon}\le t\le L^{-\epsilon}$ the local smooth correction, multiplied by its long-angle cutoff, becomes
+$$
+F_\kappa(x,z)=k\bigl(\min(\sqrt{x^2+(z-\kappa x)^2},\sqrt2|x|)\bigr)-k(\sqrt2|x|).
+$$
+The exact chord expansion and azimuth error give a distance error $O(L^{-\epsilon/2}(1+|(x,z)|)^3)$ on $|(x,z)|\le L^{\epsilon/8}$. Both profiles decay rapidly on the remainder of the chart. Whenever either difference is nonzero, comparison with the short principal distance bounds $|z|$ by a constant times $|x|$, so the derivative of the smooth test also has rapid decay in this error estimate. The omitted long-angle ends cost $O(\epsilon V_L+L^{-2})$ by the joint Fejér tube estimate.
+
+The envelope $(1+|Ly|+|Lt(b-b_0)|)^{-N}$, restricted to the trim or its fixed-factor enlargement, has expectation $O(V_L)$ for $N>3$. This also holds for every translate. Its level box with scaled widths $2^j$ has Haar volume $O(2^{2j}V_L)$. Translation by $O(1/L)$ enlarges both scaled widths by at most a fixed factor, so a positive Fejér majorant in the frozen box transfers the same upper bound to the actual angles. Sum the levels with their decay weights.
+
+The local profile is continuous across the boundary $|z-\kappa x|=|x|$, where it vanishes. Its first weak derivatives decay rapidly. Convolve its periodic version with positive normalized trigonometric kernels of the three stated degrees. Shifts of size $(L\sqrt R)^{-1}$ in the short angle and $L^{-1+\epsilon/2}$ in the other two change the scaled coordinates by $O(R^{-1/2})$ and $O(L^{-\epsilon/2}(1+|z|))$, respectively. The cutoff changes by $O(L^{-\epsilon/2})$. The translated envelope bound controls the error both inside these shift ranges and outside them, where the kernel mass is $O_A(R^{-A/2}+L^{-A\epsilon/4})$ by choosing a fixed higher power of Fejér. This proves the approximation with the azimuth coupling intact. Each polynomial has $L^1$ norm $O(V_L)$, so its coefficient errors below $2L-6\log L$ contribute $o(V_L)$ by the short-axis Landau progression estimate. It suffices to control the single signed Fourier pairing of each retained polynomial on the remaining finite band for fixed $\epsilon,R$, then remove both truncations.

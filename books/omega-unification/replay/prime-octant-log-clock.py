@@ -3241,6 +3241,238 @@ def verify_commuting_clock_ports():
         print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
 
 
+def verify_hidden_arc_readout():
+    """Verify the identical direction laws and their relational singlet probabilities."""
+    from collections import Counter
+    endpoints = ((1,0,0,0),(1,1,0,0),(0,1,0,0))
+    probes = [Counter() for q in endpoints]
+    for word in product(range(4), repeat=3):
+        left = (1, *(2*(k//2)-1 for k in word))
+        right = (1, *(1-2*(k%2) for k in word))
+        images = []
+        for counts,q in zip(probes,endpoints):
+            v = hamilton(hamilton(left,q),right)
+            norm = sum(x*x for x in v)
+            h = hamilton(hamilton(v,(0,1,0,0)),(v[0],-v[1],-v[2],-v[3]))
+            unit = tuple(Fraction(x,norm) for x in h[1:])
+            counts[unit] += 1
+            images.append(unit)
+        def singlet(i,j):
+            return (1-sum(x*y for x,y in zip(images[i],images[j])))/4
+        assert (singlet(0,0),singlet(0,1),singlet(1,2),singlet(0,2)) == (
+            0,Fraction(1,4),Fraction(1,4),Fraction(1,2))
+    assert probes[0] == probes[1] == probes[2]
+    print('hidden arc: equal laws on',len(probes[0]),'directions; paired singlet probabilities 0 1/4 1/4 1/2')
+    aperture = (arb(16385)/16384)**4096
+    marks = sorted({Fraction(a,b) for b in range(1,17) for a in range(b,floor_certified(aperture*b)+1)})
+    def parameter(g):
+        return (2*g*(g*g-1)/(1+g*g)**2)**2
+    def eigenvalues(t):
+        return ((5-2*t)/16,Fraction(1,4),(1+2*t)/8,(1+2*t)/8,(3-6*t)/16)
+    def as_ball(q):
+        return arb(q.numerator)/q.denominator
+    gap, a, b = min((parameter(y)-parameter(x), x, y) for x,y in zip(marks, marks[1:])
+                    if (x.numerator*x.denominator-y.numerator*y.denominator)%2)
+    assert (a,b) == (Fraction(13,11), Fraction(19,16))
+    first,second = eigenvalues(parameter(a)),eigenvalues(parameter(b))
+    loss = sum((as_ball(x).sqrt()-as_ball(y).sqrt())**2 for x,y in zip(first,second))/2
+    lower = ((arb(19)/100).log()/(2*(-loss).log1p())).ceil().unique_fmpz()
+    upper = (8*arb(40).log()/as_ball(gap)**2).ceil().unique_fmpz()
+    assert (lower,upper) == (1700308,13536668)
+    print('four-copy hidden blocks at height 16',a,b,'necessary',lower,'sufficient',upper)
+    # The three cells share a single gate. Trace the cyclic Bargmann invariant
+    # using the scalar products and scalar triple product of the Hopf vectors.
+    for a,b in ((1,1),(17,15),(9,8)):
+        pairs = Counter()
+        for word in product(range(4),repeat=3):
+            left = (1,*(2*(k//2)-1 for k in word))
+            right = (1,*(1-2*(k%2) for k in word))
+            vectors = []
+            for source in ((1,0,0,0),(1,1,1,1),(a,-b,a,b)):
+                q = hamilton(hamilton(left,source),right)
+                imaginary = hamilton(hamilton(q,(0,1,0,0)),(q[0],-q[1],-q[2],-q[3]))
+                vectors.append(tuple(Fraction(x,sum(y*y for y in q)) for x in imaginary[1:]))
+            x,y,z = vectors
+            pair_sum = sum(x[i]*y[i]+y[i]*z[i]+z[i]*x[i] for i in range(3))
+            volume = sum(x[i]*(y[(i+1)%3]*z[(i+2)%3]-y[(i+2)%3]*z[(i+1)%3]) for i in range(3))
+            pairs[((1+pair_sum)/4,volume/4)] += 1
+        real = Fraction(a*a,2*(a*a+b*b))
+        imag = Fraction(a*b,2*(a*a+b*b))
+        assert pairs == {(real,imag):32,(real,-imag):32}
+
+
+def verify_transverse_window():
+    """Compare a terminal Hopf read, a finite mark grid and two adjacent sources."""
+    from collections import Counter
+
+    def dot(a, b):
+        return sum(x*y for x, y in zip(a,b))
+
+    def hopf(q, axis):
+        norm = dot(q,q)
+        conjugate = (q[0], -q[1], -q[2], -q[3])
+        return tuple(Fraction(x,norm) for x in hamilton(hamilton(q,axis),conjugate))
+
+    axis_i, axis_j = (0,1,0,0), (0,0,1,0)
+    gates = Counter(hopf((1,*s), axis_i) for s in product((-1,1), repeat=3))
+    assert len(gates) == 4 and all(u[1] == 0 and count == 2 for u,count in gates.items())
+    for a,b in ((1,1),(17,15),(9,8)):
+        q = (a,-b,a,b)
+        denom = a*a+b*b
+        assert hopf(q,axis_i) == (0,0,0,-1)
+        assert hopf(q,axis_j) == (0,Fraction(-2*a*b,denom),Fraction(a*a-b*b,denom),0)
+
+    # Use the same hidden rotation in both preparations of each trial.
+    words = list(product(range(4), repeat=3))
+    def z_after_gate(ray,word):
+        left = (1,*(2*(digit//2)-1 for digit in word))
+        right = (1,*(1-2*(digit%2) for digit in word))
+        return hopf(hamilton(hamilton(left,ray),right),axis_i)[3]
+
+    reference = (1,-1,1,1)
+    signs = [z_after_gate(reference,word) for word in words]
+    for a,b in ((1,1),(17,15),(9,8)):
+        q = (a,-b,a,b)
+        correlation = sum(sign*z_after_gate(q,word) for sign,word in zip(signs,words))/64
+        assert correlation == Fraction(a*b,a*a+b*b)
+
+    aperture = (arb(16385)/16384)**4096
+    x = 4096
+    means = []
+    shared = None
+    for scale in (x,x+1):
+        atoms = {n:n*w for n,w in prime_power_atoms(scale, floor_certified(scale*aperture))}
+        if shared is None:
+            shared = set(atoms)
+        assert set(atoms) == shared and len(atoms) == 136 and all(n%2 for n in atoms)
+        z_sum, v_sum = arb(0), arb(0)
+        for n, weight in atoms.items():
+            g = arb(n)/scale
+            z_sum += weight*2*g/(1+g*g)
+            v_sum += weight*(g*g-1)/(1+g*g)
+        mass = sum(atoms.values())
+        means.append((z_sum/mass, v_sum/mass))
+
+    def lift(r):
+        return (*r,(1-dot(r,r)).sqrt())
+
+    delta = tuple(a-b for a,b in zip(*means))
+    lifted_delta = tuple(a-b for a,b in zip(*(lift(r) for r in means)))
+    fidelity = 1-dot(lifted_delta,lifted_delta)/4
+    required = ((arb(19)/100).log()/fidelity.log()).ceil().unique_fmpz()
+    sufficient = (8*arb(20).log()/delta[1]**2).ceil().unique_fmpz()
+    assert (required,sufficient) == (114481764,419949536)
+    print('adjacent prime windows, identical odd atoms',len(shared),'necessary joint copies',required,
+          'sufficient native copies',sufficient)
+
+    marks = sorted({Fraction(a,b) for b in range(1,17)
+                    for a in range(b,floor_certified(aperture*b)+1)})
+    def parity(mark):
+        return (mark.numerator*mark.denominator)%2
+    def gap(first,second):
+        a,b = first.numerator,first.denominator
+        c,d = second.numerator,second.denominator
+        return Fraction((a*d-b*c)**2,(a*a+b*b)*(c*c+d*d))
+    separation, first, second = min((gap(a,b),a,b) for a,b in zip(marks,marks[1:])
+                                    if parity(a) != parity(b))
+    assert (len(marks),first,second,separation) == (23,Fraction(19,15),Fraction(14,11),Fraction(1,185762))
+    log_k = (1-arb(separation.numerator)/separation.denominator).log()
+    needed = ((arb(19)/100).log()/log_k).ceil().unique_fmpz()
+    enough = (2*(arb(1)/40).log()/log_k).ceil().unique_fmpz()
+    assert (needed,enough) == (308500,1370504)
+    print('height 16 hardest opposite flags',first,second,'necessary joint',needed,'sufficient eight-slot',enough)
+
+
+def verify_native_endpoint_orbit():
+    """Close the two projective endpoints under the 64 bilateral rotor gates."""
+    from collections import Counter
+    from math import gcd
+
+    endpoints = ((1, 0, 0, 0), (0, 1, 0, 0))
+    rows = [(1, *signs) for signs in product((-1, 1), repeat=3)]
+    gates = [((1, *(2*(d//2)-1 for d in word)), (1, *(1-2*(d%2) for d in word)))
+             for word in product(range(4), repeat=3)]
+
+    # Clearing the half-integral denominator gives a linear form mod 2 on each row.
+    axes = [tuple(int(i == j) for i in range(4)) for j in range(4)]
+    integer_gate_count = 0
+    for left, conjugate_right in gates:
+        columns = [hamilton(hamilton(left, q), conjugate_right) for q in axes]
+        residues = {abs(x)%4 for column in columns for x in column}
+        if residues == {0}:
+            assert all(sum(abs(x) for x in column) == 4 for column in columns)
+            assert len({tuple(abs(x) for x in column) for column in columns}) == 4
+            integer_gate_count += 1
+        else:
+            assert residues == {2}
+            assert all(abs(x) == 2 for column in columns for x in column)
+    assert integer_gate_count == 32
+
+    # The last digit selects the signs of the left and conjugated right z entries.
+    left, conjugate_right = (1, -1, -1, -1), (1, 1, 1, -1)
+    def numerator(q):
+        return hamilton(hamilton(left, q), conjugate_right)
+
+    for a, b in ((1, 1), (17, 15), (9, 8), (11, 12)):
+        first = numerator((a, -b, a, b))
+        raw = tuple(x//4 for x in first)
+        assert first == (0, 4*(a-b), 0, -4*(a+b))
+        primitive = tuple(x//gcd(*raw) for x in raw)
+        assert all(x%4 == 0 for x in numerator(raw))
+        reject = any(x%4 != 0 for x in numerator(primitive))
+        assert reject == (a%2 == b%2 == 1)
+    assert Fraction((17*9+15*8)**2, (17**2+15**2)*(9**2+8**2)) == Fraction(74529, 74530)
+
+    def projective(q):
+        divisor = gcd(*q)
+        if next(value for value in q if value) < 0:
+            divisor = -divisor
+        return tuple(value//divisor for value in q)
+
+    def rotate(pair, left, conjugate_right):
+        return tuple(projective(hamilton(hamilton(left, q), conjugate_right)) for q in pair)
+
+    def probabilities(q):
+        norm = sum(x*x for x in q)
+        return [Fraction(sum(a*b for a, b in zip(row, q))**2, 8*norm) for row in rows]
+
+    def common_mass(pair):
+        a, b = map(probabilities, pair)
+        assert all(x == y or x*y == 0 for x, y in zip(a, b))
+        return sum(min(x, y) for x, y in zip(a, b))
+
+    orbit = {endpoints}
+    unexplored = [endpoints]
+    while unexplored:
+        pair = unexplored.pop()
+        for gate in gates:
+            image = rotate(pair, *gate)
+            if image not in orbit:
+                orbit.add(image)
+                unexplored.append(image)
+    half = Fraction(1, 2)
+    first = Counter(common_mass(rotate(endpoints, *gate)) for gate in gates)
+    closed = Counter(common_mass(pair) for pair in orbit)
+    assert first == {1: 32, half: 32}
+    assert closed == {1: 12, half: 24}
+    print('octant endpoint single gates by common mass 1 and 1/2', first[1], first[half],
+          'closed orbit by common mass', closed[1], closed[half])
+
+
+def verify_signed_preparation_budget(delta_z, delta_v):
+    """Certify the necessary and sufficient balanced sign counts at this aperture."""
+    means = (delta_z/2, delta_v/2)
+    distance_squared = sum(m*m for m in means)
+    affinity = arb(1)
+    for m in means:
+        affinity *= ((1+m).sqrt()+(1-m).sqrt())/2
+    necessary = ((arb(19)/100).log()/(2*affinity.log())).ceil().unique_fmpz()
+    sufficient = (16*arb(80).log()/distance_squared).ceil().unique_fmpz()
+    assert necessary is not None and sufficient is not None and 0 < necessary <= sufficient
+    print('two native signs, samples per axis: necessary', necessary, 'sufficient', sufficient,
+          'total sufficient preparations', 2*sufficient)
+
+
 def verify_dephased_arc_readout():
     """Read both half legs and the doubled endpoint in the sign-slot basis."""
     rows = [(1, a, b, c) for a, b, c in product((-1, 1), repeat=3)]
@@ -3259,6 +3491,42 @@ def verify_dephased_arc_readout():
         z, v = 2*g/(1+g*g), (g*g-1)/(1+g*g)
         assert sorted(slot) == sorted([0,0,(1+v)/8,(1+v)/8,(1-v)/8,(1-v)/8,(1+z)/4,(1-z)/4])
         assert sum(p*p for p in slot) == (3+v*v+2*z*z)/16
+
+
+def verify_four_copy_mellin():
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        L=G.log()
+        def score(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        def slope(t):
+            v=t.tanh()
+            return 2*v*(1-2*v*v)*(1-v*v)
+        mean=acb.integral(lambda g,analytic:score(g),1,G).real/(G-1)
+        A,B=-mean,score(G)-mean
+        delta=G.sqrt()*B-abs(A)
+        assert 0<L<arb(1)/4 and L.tanh()<arb(1)/4 and delta>0
+        T=int((2*G*slope(L)/delta).ceil().unique_fmpz())+1
+        lip=G*L*(abs(B)+score(G))
+        def value(s):
+            return (s*L).exp()*B-A-acb.integral(lambda t,analytic:(s*t).exp()*slope(t),0,L)
+        def cover(x0,x1,y0,y1,depth=0):
+            x=(x0+x1)/2
+            y=(y0+y1)/2
+            radius=(arb(x1-x0)**2+arb(y1-y0)**2).sqrt()/2
+            lower=abs(value(acb(x,y)))-lip*radius
+            if lower>0:
+                return (1,lower.lower(),depth)
+            assert depth<22,(x0,x1,y0,y1)
+            if x1-x0>y1-y0:
+                first,second=cover(x0,x,y0,y1,depth+1),cover(x,x1,y0,y1,depth+1)
+            else:
+                first,second=cover(x0,x1,y0,y,depth+1),cover(x0,x1,y,y1,depth+1)
+            return first[0]+second[0],min(first[1],second[1]),max(first[2],second[2])
+        boxes=[cover(.5,1.,float(y),float(min(y+2,T))) for y in range(12,T,2)]
+        print('mean',mean.str(14),'positive endpoint gap',delta.str(14),'high cutoff',T,'Lipschitz',lip.str(10))
+        print('middle rectangles',sum(e[0] for e in boxes),'minimum lower',min(e[1] for e in boxes).str(14),'max depth',max(e[2] for e in boxes))
 
 
 def certify_single_native_port():
@@ -3384,6 +3652,24 @@ def verify_integer_clock_signs():
         for byprime,t in zip(values,(F(2*n*x,n*n+x*x),F(n*n-x*x,n*n+x*x))):
             byprime.setdefault(p,[]).append(t)
     logs={p:log_interval(p) for p in values[0]}
+    # Compare the fourth-moment prime average to the smooth one across a rational separator.
+    def four_score(g):
+        return (2*g*(g*g-1)/(1+g*g)**2)**2
+
+    separator = F(207,10000)
+    coordinates = {}
+    for prime, mark in atoms(x,top0):
+        coordinates.setdefault(prime,[]).append(four_score(F(mark,x)))
+    witness = row_evidence(coordinates, separator)
+    assert witness[0] == -1
+    cells = 1024
+    lower_grid_sum = sum(floor_scaled(four_score(1+(g0-1)*k/cells),grid) for k in range(cells))
+    smooth_lower = F(lower_grid_sum,grid*cells)
+    assert smooth_lower > separator
+    print('four-copy valuation witness, separator',separator,'raw sign',witness[0],
+          'common-denominator bits',witness[3],'maximum exponent bits',witness[4],
+          'rational lower bound on smooth score',smooth_lower)
+
     s0,s1=smooth(g0),smooth(g1)
     bounds=[(s1[0][0],s0[0][1]),(s0[1][0],s1[1][1])]
     print('aperture brackets',str(g0),str(g1),'last integer',top0,'prime powers',count,'distinct bases',len(logs))
@@ -3477,8 +3763,12 @@ def verify_clock_sheets():
     verify_commuting_clock_ports()
     verify_centered_clock_residues(G,zbar,vbar)
     certify_single_native_port()
+    verify_four_copy_mellin()
     verify_integer_clock_signs()
     verify_dephased_arc_readout()
+    verify_native_endpoint_orbit()
+    verify_transverse_window()
+    verify_hidden_arc_readout()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
@@ -3537,6 +3827,7 @@ def verify_clock_sheets():
         actual = frobenius(rho-limit)
         bound = 2*turn*E/mass
         delta_z,delta_v=zsum/mass-zbar,vsum/mass-vbar
+        verify_signed_preparation_budget(delta_z, delta_v)
         mean_z,mean_v=zsum/mass,vsum/mass
         walsh=(1+mean_v**2)/4
         smooth_walsh=(1+vbar**2)/4
