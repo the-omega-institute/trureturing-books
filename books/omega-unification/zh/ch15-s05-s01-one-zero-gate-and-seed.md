@@ -103,6 +103,20 @@ $$
 
 这里的比较始终是带相同可见记录的 Bayes 实验，不借用原始 norm-five 报告的保证，也不由数学记录推出物理仪器的实现。$a=0$ 或完全不保留时，风险精确为 $1/2$；$\lambda_T\to0$ 时也趋于 $1/2$。定理固定 $0<a<1$，其常数不要求在 $a\downarrow0$ 或 $a\uparrow1$ 时一致；$a=1$ 的零似然端点不在此证明范围。固定有限 $T$ 时，只要标签足以记录全部不同纵坐标，差即为零，因此不能把联合范围外的 $L\to\infty$ 写成统一正下界。该随机制备也没有声称适用于任意确定性原生抽样。
 
+## 通常沿用原生门址时的混合制备 {#ou-one-zero-native-random-mixture}
+
+**MODEL / ARGUED** 现在让每个标记新取的独立隐藏硬币在原生确定选择器与上述仿射随机制备之间选择；两假设使用相同的硬币法则。每次试验以概率 $1-t$ 在两假设下都取 $s_0=\operatorname{sign}x$，以概率 $t$ 使用上述 $P_i(s\mid u)$，其中零坐标取正号。六素数、字面门符号、独立试验、公共逐标记编码核和计数机制不变。一次实验固定精确左三元组、右三元组或双侧符号记录 $Y$，完整基准仍观察相同的 $(\gamma,Y)$。
+
+在 $t=0$，两种编码顺序可精确相互模拟，所有标签预算和计数下风险均为 $1/2$。在每个固定 $t>0$，正率 Haar–Poisson 实验仍有前置单侧 $L^{-2/3}$、双侧 $L^{-1/3}$ 与后置 $L^{-2}$ 的尖锐指数。在这一正率实验中，对所有 $0<t\le1$ 一致的平方系数需要先保留一标记最优判别。前置最小预算为单侧 $14$、双侧 $94572$，后置为 $2$。在各自门槛以上，
+
+$$
+\Delta^o_{h,L}(t)=\Theta_{a,d,\lambda}(t^2L^{-q_o}),
+\qquad q_{\rm pre}=2/d,\quad q_{\rm post}=2,
+\quad 0<\lambda<\infty.
+$$
+
+固定预算低于门槛时，$t\downarrow0$ 的风险差为 $\Theta(t)$。两标记中，第一非匹配地址的质量和第二标记提供的判别曲率各贡献一个 $t$，给出平方系数。有限高度保留一致上下界及原有充分标签增长范围。完整实验、门槛证明、上下界和有界抖动转移见[附录 G 的混合制备分析](appendix-g-native-random-mixture.md#ou-native-random-mixture)。已证可逆的有向 Hopf 双侧记录同样适用，种子保真度粗化的混合风险阶仍需另行分析。
+
 ## 同一零点制备的一次与两次正交更新 {#ou-one-zero-native-axis-ticks}
 
 `MODEL` 固定非零整数四元数的射线 $[q]$。采用 12 位小端门表，依次以四组三位分别控制左第一拍、左第二拍、右第一拍、右第二拍，置位表示负号。只用原生双拍门址 $450,452,449$，它们的右因子是实单位射线，左因子依次是 $i,j,k$ 的射线。每次更新都把选中的坐标单位乘在当前代表元左边。用一个正零点的素数 2 相位 $x=\{\gamma\log 2/(2\pi)\}$ 制备整条轨迹。将圆分为六个等长半开区间，依字典序选定不同轴的有序对 $(a,b)$。此后每个区间的前一份比例 $r$ 选回上上拍用过的轴，后一份比例 $1-r$ 选第三轴，并在所得子区间继续。均匀相位给出独立的回返决策，其中 $0\le r\le1$。[双侧门址编码](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)[门址、条件区间和乘法约定](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/phase-word-horizon.md)
