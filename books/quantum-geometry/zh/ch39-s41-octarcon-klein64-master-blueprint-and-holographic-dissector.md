@@ -347,6 +347,29 @@ $$
 
      若 $c$ 也未知，这组基的读数分布与 $c$ 无关。仅给定任意固定有限数目 $n$ 份 $R$，即使允许联合测量和后选择，也无法对所有这类输入以正成功率精确实现这条律。记 $E$ 为“成功且报出 $(0,1)$”的测量效应。均匀初态在 $c=0$ 时给出忠实态 $R=I_8/8$，此时 $q_{01}=0$，故 $\operatorname{Tr}((I_8/8)^{\otimes n}E)=0$。若正定矩阵与半正定效应的乘积迹为零，则该效应为零（[`faithfulTraceZero`](lean:D5/S3/Quantum/FixedPointProjection.faithfulTraceZero)）。于是 $E=0$，但同一初态在 $c=1/2$ 时给出 $R=(I_8+J_8)/16$（$J_8$ 是全一矩阵），正成功率与 $q_{01}=1/88$ 要求该事件有正概率。这个采样构造和反例均为手工推导。多拍独立读数在什么条件下仍能逼近整条理想历史，见[附录 J.2](appendix-j-s02-klein64-path-sampling.md)。
 
+::: {.theorem #thm-klein64-physical-slot-permutations title="哪些地址换标可以由量子设备实现" status="written-proof" proof="pf-klein64-physical-slot-permutations" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Physical permutations of the squared-modulus readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1503"}
+固定读出基与地址标签。对 $d\ge2$ 维密度矩阵，令 $q_{ij}(R)=|R_{ij}|^2/\operatorname{tr}(R^2)$。要求同一设备先把输入变成密度矩阵，再按 $q$ 读出，使每个输入的分布都成为原分布的指定置换。全部可实现的置换构成 $C_2^{\binom d2}\rtimes S_d$。一个基标签置换同时作用于两个端点，每条无向边的方向还可独立交换。实现给定换标的单拷贝完全正成功分支，若处处有正成功概率，恰为一个常数 $0<p\le1$ 乘以单项式幺正共轭，其中基置换由对角地址确定。
+:::
+
+::: {.proof #pf-klein64-physical-slot-permutations}
+基态的全部概率集中在一个地址。正半定性给出 $q_{ij}=q_{ji}$ 和 $q_{ij}^2\le q_{ii}q_{jj}$，因此点质量只能落在对角线上。记对角槽之间的置换为 $\sigma$。输入 $(|i\rangle+|j\rangle)/\sqrt2$ 时，恰有四个地址各占 $1/4$。输出只在 $\sigma(i),\sigma(j)$ 有正的对角权重，所以另两个地址必须是它们之间的两个方向。反过来，按 $\sigma$ 重排基向量便能实现相应读数。由于 $q_{ij}=q_{ji}$，每条边单独反向都给出同一读数。八维时有 $28$ 个这样的方向选择位。
+
+消去 $\sigma$ 后，每个 Kraus 算子都将 $|i\rangle$ 送到它自身张成的直线上，因为这个输入的输出支撑只有该直线。成功分支于是把 $R_{ij}$ 乘以某个正半定 Gram 矩阵的元素 $C_{ij}$。基态成功概率是 $C_{ii}>0$。等幅二态的两个对角权重相等，故 $C_{ii}=C_{jj}=p$；四个权重全等，又给出 $|C_{ij}|=p$。柯西–施瓦茨取等表明全部 Gram 向量共线，只余逐基相位。还原 $\sigma$ 得到所述幺正，保迹时 $p=1$。
+
+三阶换标若固定 $f$ 个基标签，只可能固定两个端点均不动的无向边。它在每条这样的边上也固定两个方向，因为三阶作用不能交换两个元素。因此恰有 $f^2$ 个不动槽。八个标签给出 $f=2,5,8$，而三级几何轮换只固定一个面。
+:::
+
+**非法换标至少会偏离多少？** 以下数值允许为每个探针分别选最接近的输出密度矩阵。取全部基态和全部等幅二态，对每种非法换标求这些探针中最大的最小总变差误差。$d\ge3$ 时再对非法换标取最小，精确值为 $e_*=1-\sqrt3/2$。即使设备可以使用多份输入或按成功标志筛选，只要在见证探针上成功概率为正，归一化后的输出仍受这个下界约束。
+
+若基态目标落在非对角槽，由 $q_{ij}\le(q_{ii}+q_{jj})/2$ 以及 $q_{ij}=q_{ji}$ 可知 $q_{ij}\le1/4$，误差至少 $3/4$。否则看一个被错换的二态探针。若两个非对角目标落在两条不同的无向边上，与任何对称分布的总变差距离至少 $1/4$。若它们构成一条与目标对角端点完全不交的边，两方向之和至多等于该边两端的对角权重之和，至多为误差 $e$。目标边质量为 $1/2$，故 $e\ge1/4$。最后设错边只共用端点 $x$，外端为 $z$。对单槽 $zz$、集合 $\{xx,zz\}$ 及 $\{xz,zx\}$ 分别比较概率，得 $t=q_{zz}\le e$、$q_{xx}\le1/4+e-t$、$q_{xz}\ge1/4-e/2$。当 $e\le1/4$ 时，
+
+$$
+(1/4-e/2)^2\le t(1/4+e-t)\le e/4.
+
+$$
+
+解得 $e\ge e_*$。交换两条共用端点的整条无向边，其余槽固定，即达到下界。对两个改变的目标分别记另一个目标对角为 $yy$。取 $A_{xx}=A_{yy}=1/2$、$A_{zz}=\sqrt{e_*}$、$A_{xz}=A_{zx}=e_*^{1/4}/\sqrt2$，其余元素为零。块 $xz$ 秩一且正半定，$\operatorname{tr}(A^2)=1/2+e_*+\sqrt{e_*}=1$。将 $A$ 除以其迹不改变读数，总变差正好为 $e_*$。其余探针用原态就能达到目标。 [极值构造与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7426543950)
+
    - **细分后还能读回同一张密度表吗？** 把母地址 $(i,j)$ 的末尾各添一位，四个子地址就是 $(2i+u,2j+v)$，其中 $u,v\in\{0,1\}$。要求细层态经过一次部分迹就能恢复任意未知母态。下面的全态域赋值定理说明新增比特能携带什么信息。
 
 ::: {.theorem #thm-klein64-consistent-assignment title="保持所有母态的线性赋值" status="written-proof" proof="pf-klein64-consistent-assignment" doi="10.1103/PhysRevA.81.012313" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/1460"}
