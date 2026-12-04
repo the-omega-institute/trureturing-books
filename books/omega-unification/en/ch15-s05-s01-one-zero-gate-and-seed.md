@@ -115,7 +115,19 @@ $$
 \quad 0<\lambda<\infty.
 $$
 
-A fixed budget below threshold instead has gap $\Theta(t)$ as $t\downarrow0$. In the two-mark lower bound, the first nonmatching address's mass and the decision curvature supplied by the second mark each contribute one factor $t$. Finite height retains uniform bounds and the original sufficient label growth ranges. See [Appendix G's mixture analysis](appendix-g-native-random-mixture.md#ou-native-random-mixture) for the exact experiment, threshold proof, upper and lower bounds, and bounded-jitter transfer. The proved invertible oriented bilateral Hopf record is covered as well. Mixture rates for seed-fidelity coarsening require a separate analysis.
+A fixed budget below threshold instead has gap $\Theta(t)$ as $t\downarrow0$. In the two-mark lower bound, the first nonmatching address's mass and the decision curvature supplied by the second mark each contribute one factor $t$. Finite height retains uniform bounds and the original sufficient label growth ranges. See [Appendix G's mixture analysis](appendix-g-native-random-mixture.md#ou-native-random-mixture) for the exact experiment, threshold proof, upper and lower bounds, and bounded-jitter transfer. The proved invertible oriented bilateral Hopf record is covered as well.
+
+**One side together with seed fidelity.** Change the visible record to $Y=(A,C)$, with $C=(1-d_H(A,B)/2)^2$, keeping the full $(\gamma,Y)$ benchmark with the same $Y$. The native matching score can now be negative. At $x=(e,e,e,9/10,-e,-e)$ with $0<e<1$ the native cell remains $((+,+,+),0)$, and its score is $\beta(11e/3-3/10)$, crossing zero at $e=9/110$. This signed native direction changes the coefficient in the mixing proportion. For fixed $0<a<1$ and any fixed positive Poisson rate, uniformly over all $0<t\le1$ and integers $L\ge1$,
+
+$$
+\begin{aligned}
+\Delta^{\rm post}_{h,L}(t)&=\Theta_{a,\lambda}(tL^{-2}),\\
+\Delta^{\rm pre}_{h,L}(t)&=\Theta_{a,\lambda}
+\bigl(\max\{tL^{-2},t^{11/6}L^{-1/3}\}\bigr).
+\end{aligned}
+$$
+
+The terms cross at $L\asymp t^{-1/2}$. The two-mark loss weights squared error in the native direction by $t$ and in the other five directions by $t^2$, giving a six-dimensional distortion matrix of determinant $\Theta(t^{11})$. After seeing $Y$, only a scalar needs encoding. The right side together with $C$ has the same rates, and the gap at $t=0$ is exactly zero. The [fidelity-mixture proof in Appendix G](appendix-g-native-random-mixture.md#ou-native-mixture-fidelity) gives constructive upper bounds, lower bounds with the actual $\Pr(J=2)$, and all proof dependencies. It also gives finite-height estimates for independent Binomial or Poisson counts with bounded mean. With two-mark mass bounded below, sufficient ranges preserving the orders are $L\le c\log T$ after the address and $L\le c\max\{\log T,t^{5/2}(\log T)^6\}$ before it. These additional results are written proofs within the preparation model, using the preceding frozen RH and Landau inputs for the arithmetic part.
 
 ## One and two orthogonal updates prepared from the same zero {#ou-one-zero-native-axis-ticks}
 
