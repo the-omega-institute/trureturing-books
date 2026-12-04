@@ -213,7 +213,7 @@ For linear independence of this basis, divide by $(1-p)^j$ at $p<1$ and put $u=p
 **A successful branch cannot be normalized for free.** Suppose a finite-copy instrument returns successful plus and minus outcomes or failure. Let total success be $s(\theta_o)>0$ and the successful conditional sign mean be exactly $\cos(j\theta_o)$. Write $h$ for the unnormalized plus-minus probability difference. Both $s,h$ have degree at most $N$, and actual-support extension gives $h=s\cos(j\theta)$. If the nonzero real trigonometric polynomial $s$ has highest degree $d$, the product's highest coefficient is $s_d/2$ and cannot cancel. Hence $d+j\le N$. In particular, $N=j$ forces success probability to be constant. The successful sign operator is also a contraction, and its top Fourier coefficient again gives
 
 $$
-0<s\le2^{1-j}.
+0<s\le2^{1-j}\qquad(N=j).
 $$
 
 Projecting onto $|G_\pm\rangle=(|0^j\rangle\pm|1^j\rangle)/\sqrt2$ as the two successful effects gives unnormalized probabilities $2^{-j}(1\pm\cos(j\theta))$ and attains this bound. Retaining failure and returning a fair sign restores the all-run effects $(I\pm A_j)/2$, with visibility $2^{1-j}$. Trying at most $K$ fresh $j$-copy blocks, stopping at the first success and returning a fair sign if all fail, gives visibility $1-(1-2^{1-j})^K$ using at most $jK$ copies. For $j\ge2$ this stays below one at every finite $K$. Unlimited retry has mean copy count $j2^{j-1}$ and unbounded worst-case count. General success $s(o,J)$ changes the retained original joint weight $p_ow_J$ to a weight proportional to $p_ow_Js(o,J)$. Even though this example's success is independent of the occurrence, redrawing $J$ after each failure reweights the harmonic lottery by $2^{1-J}$. The all-run score below makes neither change.
@@ -258,7 +258,11 @@ $$
 \begin{aligned}
 T_n&=\sum_{j=1}^{n-1}(n-j)2^j+|\delta|2^n
 =2^n(2+|\delta|)-2n-2,\\
-m&=\begin{cases}n,&\delta\ne0,\\n-1,&\delta=0,\ n\ge2,\\0,&\delta=0,\ n=1.\end{cases}
+m&=\begin{cases}
+n,&\delta\ne0,\\
+n-1,&\delta=0,\ n\ge2,\\
+0,&\delta=0,\ n=1.
+\end{cases}
 \end{aligned}
 $$
 
