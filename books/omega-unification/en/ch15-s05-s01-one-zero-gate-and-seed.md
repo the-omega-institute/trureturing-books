@@ -408,3 +408,162 @@ $$
 $$
 
 Thus, at the same $2m$ consumed axis updates, the full records have identical event probabilities and likelihood ratios wherever defined; the empirical law of actual zeros at finite height satisfies this equivalence pointwise as well. There is no arithmetic transfer error here. The frozen classical RH theorem continues to supply the arithmetic source for the existing zero-phase catalogue and its discrepancy estimates. The first-order Markov assertion and prediction minimax value above belong to the Haar-phase model; under the actual finite-height phase law, the record bijection alone does not supply those conditional prediction laws.
+
+## Exact read counts for native orientations from coherent interval signs {#ou-one-zero-axis-interval-signs}
+
+`MODEL / ARGUED` Once the coarse axis word is known, shared fine-axis boundary constraints can reduce the reads needed to recover its orientations. Fix $0<r<1$ and keep the [preparation from one zero phase](#ou-one-zero-native-axis-ticks). A read gives the coherent sign of any prescribed nonempty contiguous coarse interval relative to its known ordered reference product; repeated reads count separately. Recovery must work for every legal native path, with at most $e$ sign flips and $f$ erasures whose positions are marked. Here $e,f$ are nonnegative integers, and the queries are fixed after learning the coarse word, before the orientations and noise are known. Write $R(C;e,f)$ for the minimum read count. For a coarse word with $k\ge1$ constant runs, the worst case and the alternating two-axis word without holds satisfy, respectively,
+
+$$
+\begin{aligned}
+q&=2e+f+1,\\
+R_{\rm worst}(k;e,f)
+&=\max\left\{k,\left\lceil\frac{(k+1)q}{2}\right\rceil\right\},\\
+R_{\rm alt}(k;e,f)
+&=\left\lceil\frac{(k+1)q}{2}\right\rceil.
+\end{aligned}
+$$
+
+The first worst case ranges over coarse words with $k$ runs and arbitrary positive integer run lengths. In fact, a word whose run labels cycle through three axes attains it for every prescribed list of positive run lengths. In the second formula every run has length one. Without noise, $q=1$, the counts are $k$ and $\lceil(k+1)/2\rceil$, strictly different from $k=3$ onward; for $q\ge2$ the two expressions coincide. We give a written proof of these exact bounds.
+
+### What the interval read reveals, and which paths are legal
+
+All bit operations are in $\mathbb F_2$. Keep the positive coordinate representatives and inverse table of the preceding section, and write
+
+$$
+\begin{aligned}
+B_j&=A_{2j}A_{2j-1}=(-1)^{x_j}C_j,\qquad C_j\in\{i,j,k\},\\
+b_t&=\sum_{j=1}^t x_j,\qquad b_0=0,\\
+P_{uv}&=B_v\cdots B_{u+1}
+=(-1)^{b_u+b_v}D_{uv},\qquad
+D_{uv}=C_v\cdots C_{u+1},\quad 0\le u<v\le m.
+\end{aligned}
+$$
+
+The interval oracle returns $b_u+b_v$. The identity moves the central element $-1$ past the factors while preserving the order of every noncentral factor. The physical readout assumption supplies coherent lifts in the same gauge at the cuts, satisfying $Q_j=B_jQ_{j-1}$ with $Q_0\ne0$; then $P_{uv}=Q_v\overline{Q_u}/\lVert Q_u\rVert^2$. Arbitrary independent endpoint lifts do not supply this coherence. The [preceding section](#ou-one-zero-axis-order-bit) shows that terminal Hopf observations remain blind to the sign even with several poles.
+
+A native fine word consists exactly of adjacent unequal axes: the two axes within each pair differ, and no axis repeats across a pair boundary. If $C_j=C_{j+1}$, the two ordered pairs must have the same order, since reversing it would repeat the boundary axis. Thus $B_j=B_{j+1}$, leaving one bit per constant run. For distinct neighboring coarse labels, their two fine-axis sets share just one axis, the third axis different from both coarse labels. Exactly one of the four orientation combinations makes the previous pair's second axis equal the next pair's first axis, and is forbidden. Conversely, excluding this combination at every boundary makes the inverse-table fine word adjacent unequal. Each next fine axis is either a return or the third axis; both decisions have positive phase intervals for $0<r<1$. The local constraints therefore suffice for attainability as well.
+
+Write the run bits as $h_1,\ldots,h_k$ and their legal set as $S_C\subseteq\mathbb F_2^k$. Two particular coarse words determine the lower bound and the saving. If the run labels cycle through three distinct axes, the first axis excluded by a run's incoming boundary differs from the second axis excluded by its outgoing boundary. They therefore describe the same forbidden orientation of that run. Complementing bits according to the known labels and positions makes every edge forbid $(1,1)$, so the legal bit strings are the independent sets of a path. Split the support of any vector into its odd and even positions; both parts are independent sets. Hence
+
+$$
+S_C+S_C=\mathbb F_2^k
+\qquad\text{(three-axis cyclic run labels)}.
+$$
+
+Known bit complements do not change pairwise differences. When the coarse word alternates between two axes, the same missing axis causes the exclusions on both sides of an interior run: one excludes it as the first axis, the other as the second. These are opposite orientations. We can complement bits to make every edge forbid $(1,0)$. The legal strings are then exactly $0^t1^{k-t}$, $0\le t\le k$, whose nonzero pairwise differences are exactly the indicators of single nonempty contiguous blocks.
+
+### The prefix graph and distance under flips and erasures
+
+View each raw prefix parity $b_t$ as a linear form in $h$. At the start of run $i$, denote the form by $v_i$. Within that run the forms alternate between $v_i$ and $v_i+\mathbf e_i$, where $\mathbf e_i$ is the $i$th standard basis vector. The next run starts at one of these two, according to the parity of the current run length. The new vector $v_i+\mathbf e_i$ has a nonzero $i$th coordinate, absent from every earlier vector, so it differs from all previous forms. Thus the cuts visit exactly $k+1$ distinct forms. Each run attaches one new vertex by an edge, producing a tree rooted at the zero form. Its edge differences are all the $\mathbf e_i$. Consequently arbitrary parity potentials on the other vertices, with root potential zero, correspond to unique run bits $h_i$, recovered by the tree-edge differences.
+
+Every pair of distinct forms occurs at two actual cuts. Ordering these cuts in time gives an allowed nonempty interval. Queries therefore form a multigraph on these $N=k+1$ vertices, with parallel edges for repeated reads. Two cuts with the same form give a constant zero row and can be omitted. For legal histories $h,h'$, let $U$ consist of the vertices where their prefix potentials differ. The Hamming distance between their noiseless answer strings is exactly the number of queried edges crossing $U$. The minimum distance of the legal answer code is
+
+$$
+\delta_C=\min_{\substack{h,h'\in S_C\\h\ne h'}}
+\bigl|\partial_G U(h+h')\bigr|.
+$$
+
+Correction of at most $e$ flips and $f$ marked erasures is equivalent to $\delta_C\ge q$. If two codewords differ in at most $2e+f$ positions, erase at most $f$ of those positions and split the remaining at most $2e$ differences between the two codewords, at most $e$ for each. This gives a common received record. Conversely, two legal explanations of one received record can differ in at most $f$ erased positions and, by the triangle inequality, at most $2e$ unerased positions, a contradiction. The proof also supplies a decoder: choose the unique legal history within distance $e$ of the unerased answers.
+
+For cyclic three-axis run labels the difference set is the full space, so the tree-potential correspondence realizes every nontrivial cut, choosing its complement when necessary to exclude the root. Every cut must have at least $q$ edges. The query graph must therefore be connected and every vertex must have degree at least $q$. Counting tree edges and edge ends gives
+
+$$
+|E(G)|\ge k,\qquad
+2|E(G)|\ge(k+1)q.
+$$
+
+### A uniform upper bound for every coarse word
+
+For any coarse word, a query graph with at least $q$ edges across every nontrivial cut recovers all paths. The following constructions have exactly $\max\{k,\lceil(k+1)q/2\rceil\}$ edges, independently of the run lengths. For $q=1$, use any spanning tree; for $N=2$, use $q$ parallel edges. Now suppose $N\ge3$.
+
+For even $q$, use a cycle through all $N$ vertices and take $q/2$ parallel copies. Every nontrivial cut crosses at least two cycle edges, so its size is at least $q$, with $Nq/2$ edges in total. For odd $q\ge3$, start with $(q-1)/2$ copies of the cycle. If $N$ is even, add a perfect matching of antipodal vertices. If $N=2L+1$ is odd, number the cycle vertices $0,\ldots,2L$ and add
+
+$$
+(i,i+L)\pmod N,\qquad i=0,\ldots,L.
+$$
+
+Every vertex has added degree at least one, and every added edge has cyclic endpoint distance $\lfloor N/2\rfloor$. A cut crossing at least four cycle edges already has at least $2(q-1)\ge q$ edges. If it crosses exactly two, both sides are contiguous circular arcs. The smaller side has at most $\lfloor N/2\rfloor$ vertices, so it cannot contain both endpoints of an added edge. Every vertex on that side has an added neighbor, giving at least one added crossing and again at least $q$ edges. The total edge counts for even and odd $N$ are, respectively,
+
+$$
+\frac{N(q-1)}2+\frac N2=\frac{Nq}2,
+\qquad
+\frac{N(q-1)}2+\frac{N+1}2
+=\left\lceil\frac{Nq}2\right\rceil.
+$$
+
+This is an explicit Harary-style construction with its cut proof. Every edge is realizable by actual cuts. Combined with the cyclic three-axis lower bound, it proves the first exact formula, including attainment for every prescribed list of positive run lengths.
+
+### Smaller query graphs for alternating two-axis words
+
+There are now no holds, and the cuts are $0,\ldots,k$. For a singleton vertex cut, take the side excluding cut $0$ as the set of differing prefix potentials. Their successive differences occupy one position at an endpoint or two adjacent positions in the interior. Both are allowed contiguous-block differences. Thus every vertex still needs degree at least $q$, giving $|E(G)|\ge\lceil(k+1)q/2\rceil$. But only contiguous-block differences need detection, so the graph may be disconnected.
+
+For odd $k$, take $q$ copies of $(0,k)$; for each edge $(1,2),(3,4),\ldots,(k-2,k-1)$, take $q$ copies. For even $k$, use edges $(1,2),(3,4),\ldots,(k-3,k-2)$ with $q$ copies each and a weighted triangle on the remaining three vertices:
+
+$$
+w(0,k-1)=w(0,k)=\left\lceil\frac q2\right\rceil,
+\qquad
+w(k-1,k)=\left\lfloor\frac q2\right\rfloor.
+$$
+
+Weights count parallel reads; omit an edge of weight zero. Every matching component has minimum cut $q$. The triangle's three singleton cuts have sizes $2\lceil q/2\rceil,q,q$, so its minimum cut is also $q$. Suppose a nonzero contiguous-block difference crosses no component. Its prefix potentials must then be constant on each component. Matching edges force the differences at all matched even positions to vanish; for even $k$, the triangle also forces the difference at position $k$ to vanish. All even positions are therefore zero, leaving only a single odd position as a possible nonempty contiguous block. Both constructions, however, connect cuts $0,k$ in one component, requiring total parity zero and excluding that last possibility. Every allowed nonzero difference consequently splits a component and has distance at least $q$. The edge counts are
+
+$$
+\frac{k+1}{2}q\quad(k\text{ odd}),\qquad
+\frac{k-2}{2}q+2\left\lceil\frac q2\right\rceil
++\left\lfloor\frac q2\right\rfloor
+=\left\lceil\frac{(k+1)q}{2}\right\rceil
+\quad(k\text{ even}).
+$$
+
+This proves the second formula. For $k=1$ it repeats the same interval $q$ times; $k=2$ gives the triangle above. At $q=1$ the triangle becomes a two-edge path and the proof still applies. The empty record lies outside $k\ge1$ and needs zero reads. At $r=0,1$, one type of fine decision disappears, so lower bounds must be recalculated on the smaller actual legal support.
+
+### Two reads for three increments, and the TFT central action
+
+The shortest strict saving occurs at $C=(i,j,i)$. The positive-representative inverse table gives the following four legal paths and their two interval answers:
+
+$$
+\begin{array}{c|c|c|c}
+(x_1,x_2,x_3)&(A_1,\ldots,A_6)&x_1+x_2+x_3&x_2\\ \hline
+001&(k,j,i,k,j,k)&1&0\\
+010&(k,j,k,i,k,j)&1&1\\
+011&(k,j,k,i,j,k)&0&1\\
+101&(j,k,i,k,j,k)&0&0
+\end{array}
+$$
+
+Here $D_{03}=D_{12}=j$. The coherent signs of the whole interval and the middle increment distinguish all four paths, so two reads suffice; four possibilities also rule out one read. The query matrix has rows $111,010$ and kernel $\{000,101\}$, but its nonzero kernel vector $101$ is absent from the legal pairwise differences. This is the precise mechanism by which boundary constraints remove a residual sign ambiguity. In contrast, $C=(i,j,k)$ has five legal paths, requiring at least three binary answers, attained by the three singleton reads. Direct inverse-table enumeration also gives, for $iii,iij,iji,ijk$, path counts $2,3,4,5$, respectively.
+
+This calibration uses the same central action as [TFT's Central ambiguity theorem](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1011). For fixed projective factors and representatives, any ordered word $w$ satisfies
+
+$$
+P_w(x)=(-1)^{a_w\cdot x}P_w(C),
+$$
+
+where $a_w$ counts occurrences of each indexed factor modulo two, and the reference product keeps the order of $w$. Here $x\in\mathbb F_2^m$ is the bit string expanded to individual increment positions. Let $\widetilde S_C$ be the expansion of legal run bits to those positions, let $M$ be the matrix of read interval rows, and let $y$ be the noiseless answers. On the actual fiber $F_y=\{x\in\widetilde S_C:Mx=y\}$, the target product is identifiable exactly when
+
+$$
+a_w\cdot(x+x')=0\quad\text{for all }x,x'\in F_y.
+$$
+
+All fine axes are identifiable exactly when $|F_y|=1$; uniform recovery is equivalent to $\ker M\cap(\widetilde S_C+\widetilde S_C)=\{0\}$. In the separate full-space model without native constraints, the target condition becomes $a_w\in\operatorname{rowspan}M$, and complete recovery requires $\operatorname{rank}M=m$.
+
+In TFT each token has its own fixed lift sign $z_t$. The six permutations of three indexed lifts have different ordered reference products, but their signs relative to those references all give the same row $z_1+z_2+z_3$. They therefore impose one central parity constraint. Write these rows as a triple incidence matrix $H$. After expressing additional read rows $M$ in the same token variables, the unrestricted binary central residual is $\ker\begin{pmatrix}H\\M\end{pmatrix}$, and a target is fixed exactly when its occurrence-count row belongs to the stacked matrix's row space. A native record instead has a separate $x_j$ at each occurrence: a repeated unsigned label need not be the same signed token, as the first and third $i$ in the table can have opposite signs. All six permutations still read just $111$, leaving two legal paths for either full-product answer in that table; the middle singleton supplies the distinction.
+
+For generic compact connected Lie-group assignments, TFT also proves that the entire observation fiber consists of central translates. The coordinate-axis assignments here are nongeneric, and the coarse record directly supplies their projective factors. The connection uses the universal central action and the actual legal fibers, without importing that generic converse.
+
+### From Haar support to the actual zero catalogue
+
+Each allowed fine word of length $2m$ occupies exactly one half-open phase interval in the six-cell preparation. Of its $2m-2$ decisions, let $a$ be returns; its interval then has length
+
+$$
+\frac16r^a(1-r)^{2m-2-a}
+\ge\frac16\min(r,1-r)^{2m-2}.
+$$
+
+This first establishes the full legal support under Haar phase. The actual finite catalogue still uses each positive zero's prime-2 phase to prepare one whole record; it does not automatically meet every interval of positive length. The [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), [C.1's Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) and the [native clock's interval discrepancy](#ou-one-zero-native-axis-ticks) bound the difference between each such interval's empirical mass and length by $D_T=O(1/\log T)$. If a half-open arc of length less than one is empty, its included left endpoint is outside the finite support. Extending the arc slightly to the left gives a longer empty arc, so its original length is strictly less than the circular interval discrepancy. It follows that whenever
+
+$$
+D_T\le\frac16\min(r,1-r)^{2m-2},
+$$
+
+every legal fine word occurs in the catalogue, and the exact lower bounds and matching constructions apply to its actual support. This holds for each fixed $m$ at sufficiently large $T$, and also for $m=m_T$ satisfying the same inequality, including equality. Without the support condition, the upper constructions still work pointwise for every actual sample, while lower bounds must be recomputed on the paths that occur. The central sign identity itself has no arithmetic error; the arithmetic input that transfers these worst-case lower bounds to finite height is precisely this interval-support criterion.
