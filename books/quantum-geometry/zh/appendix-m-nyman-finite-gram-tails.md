@@ -385,3 +385,190 @@ $$
 
 一个遗漏单元就足以修复失败的充分预算，无需改变中点，也无需断言所有后续核均为正。八、九、十函数的目标方向各不相同，这些常数不能排列为同一误差的单调改进，更不提供随函数数目增长而趋零的序列。结论仍是固定十函数空间中的手工方向误差证书；它不证明 Nyman 稠密性、零点单重性或独立的 RH 路线。
 
+## 模数对周期尾界与七阶精度 {#sec-appm-nyman-k25-seventh-order-certificate}
+
+保留一个遗漏单元利用了尾部的局部方向；利用每对留数的完整短周期还能控制剩余无限尾部。这个区别在[二十五函数的三次包络](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k25-cubic-classification)中尤其重要：首截止仍有合成端点误差大于一，增加精度后，粗尾界又可能把真实可行的证书估得过大。下面先重建七阶包络，再以模数对的周期均值和有界部分和证明
+
+$$
+\mathcal F_M(e)<\frac{49851599}{50000000}=0.99703198<1
+\qquad(M\ge25,\ e\in\mathcal B_{25}).
+$$
+
+这里及下文的截止均为整数。这是**手工推导，未在 Lean 中形式化**；没有使用另行冻结的经典 RH 定理。所有对象仅在本节按七阶包络重新定义，不覆盖原一次、三次包络的中点和障碍。
+
+### 重建中点、完整误差与全部正质量
+
+沿用上述二十五函数空间：$\rho_k(u)=\{1/(ku)\}$、$Tc=\sum_{k=1}^{25}c_k\rho_k$，$Z_0$ 的列为 $e_k-e_1/k$，$2\le k\le25$。约束 $\sum_kc_k/k=1$ 是仿射归一化。令 $v_j=((j\bmod k)/k)_{k=2}^{25}$、$A_M=\sum_{1\le j<M}v_jv_j^{\top}/[j(j+1)]$、$A=\lim_M A_M$、$\mathsf J_M=A_M^{-1}$。同一降序消元证明首 $24$ 行独立，故恰在 $M\ge25$ 时可逆。真实交叉积分仍是 $q=\int_0^1Q(x)K(x)/S_{25}(x)\,dx$。复用该比较页的 $P_k,R_k,K,G^{\pm},H_{24}^{\pm}$，特别保留三次 $\Phi_{20},\Phi_{21},\Phi_{22}$ 和六十三阶 $P_{23}$；只替换 $\Phi_{25}$ 的倒数对：
+
+$$
+\begin{aligned}
+\Phi_{25}&=1+x^5+x^{10}+x^{15}+x^{20},&z&=1-\Phi_{25}/5\in[0,4/5],\\
+h_{25,7}^-&=\tfrac15\sum_{r=0}^{7}z^r,&h_{25,7}^+&=h_{25,7}^-+z^8,\\
+\Phi_{25}h_{25,7}^-&=1-z^8,&\Phi_{25}h_{25,7}^+-1&=(\Phi_{25}-1)z^8\ge0,\\
+h_{25,7}^--h_{25,3}^-&=z^4(1+z+z^2+z^3)/5,\\
+h_{25,3}^+-h_{25,7}^+&=z^4(4/5-z)(1+z+z^2+z^3)\ge0,\\
+H_{25,7}^{\pm}&=H_{24}^{\pm}h_{25,7}^{\pm},&H_{25,7}^-&\le1/S_{25}\le H_{25,7}^+.
+\end{aligned}
+$$
+
+这里 $S_{25}=\prod_{d=2}^{25}\Phi_d$ 的次数为 $199$，$S_{25}(1)=26771144400$，$Q_k=R_kS_{25}/P_k$ 的次数为 $198$，且在单位区间非负。保留原 $K(t^4)$ 求积式，以 $H_{25,7}^{\pm}$ 重建
+
+$$
+\begin{aligned}
+L&=\tfrac12t(1+t+2t^2)G^-(t)H_{25,7}^-(t^4),\\
+U&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{25,7}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt.
+\end{aligned}
+$$
+
+新倒数乘积的次数为 $2855,3054$；$D,m$ 的次数为 $12231$，全部 $48$ 个分量被积式次数至多 $13026$。保留完整 Jacobian $4t^3$，逐单项式精确积分；全部 $24$ 个中点坐标都与三次情形不同。用 $\beta_i(x)=\binom{198}{i}x^i(1-x)^{198-i}$、$Q=Z\beta$ 定义
+
+$$
+\begin{aligned}
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt\quad(0\le i\le198),&b&=Z\omega,\\
+\mathcal C_{25}&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{25}&=\{Z\eta:|\eta_i|\le\omega_i\},&
+q-\widehat q&\in\mathcal C_{25}\subseteq\mathcal B_{25},\qquad\pm b\in\mathcal C_{25}.
+\end{aligned}
+$$
+
+归属证明取可测比值 $(K(t^4)/S_{25}(t^4)-m)/D$，在 $D=0$ 处取零。由 $D(0)=1/16$、连续性和 Bernstein 基函数的内部正性，全部 $199$ 个质量严格正。分量区间及中心化误差体都嵌套在三次前身中，但中点改变，不能据此排序实际误差。
+
+令 $y_M=\mathsf J_M\widehat q$、$r_M=e_1-Z_0y_M$、$w_*=T(e_1-Z_0A^{-1}q)$。完整平方误差及所有有符号代价为
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),\\
+\mathcal F_M(q-\widehat q)&=\lVert Tr_M-w_*\rVert_2^2,\\
+e^{\top}Je&\le W(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_i\omega_j
+ \quad(e\in\mathcal B_{25}).
+\end{aligned}
+$$
+
+完成平方证明 $w_*$ 是此固定仿射空间的唯一最小范数方向；合成端点不等同于真实 $q$。首截止核仍有 $42$ 个负有序系数，最小值为 $-605071500$。精确有理界给出 $0.92454182<b^{\top}\mathsf J_{25}b<0.92454183$、$0.92454188<W(\mathsf J_{25})<0.92454189$，二者之差位于 $(0.00000005,0.00000006)$。负项代价全部保留。
+
+### 原生留数对的均值和 Abel 尾界
+
+固定整数 $N\ge1$，对 $2\le k,l\le25$，令
+
+$$
+\begin{aligned}
+h_{kl}(j)&=\frac{j\bmod k}{k}\frac{j\bmod l}{l},&L_{kl}&=\operatorname{lcm}(k,l)\le600,\\
+\mu_{kl}&=\frac{(k-1)(l-1)}{4kl}+\frac{\gcd(k,l)^2-1}{12kl},\\
+C_r^{kl}(N)&=\sum_{t=0}^{r-1}(h_{kl}(N+t)-\mu_{kl})\quad(0\le r\le L_{kl}),\\
+c_{kl}^-&=\min_r C_r^{kl}(N),&c_{kl}^+&=\max_r C_r^{kl}(N).
+\end{aligned}
+$$
+
+均值公式来自中国剩余定理。令 $g=\gcd(k,l)$，一个原生周期的留数写成 $r+ga,r+gb$，其中 $r$ 在 $0,\ldots,g-1$ 均匀；给定 $r$ 后，$a,b$ 独立均匀，长度分别为 $k/g,l/g$。两留数的均值为 $(k-1)/2,(l-1)/2$，协方差为 $\operatorname{Var}(r)=(g^2-1)/12$；除以 $kl$ 即得所示均值。因此 $C_0=C_{L_{kl}}=0$，全部无限部分和仍位于 $[c_{kl}^-,c_{kl}^+]$。对 $w_t=1/[(N+t)(N+t+1)]$，有限 Abel 恒等式是
+
+$$
+\sum_{t=0}^{T-1}(h_{kl}(N+t)-\mu_{kl})w_t
+ =\sum_{t=0}^{T-2}C_{t+1}^{kl}(N)(w_t-w_{t+1})
+  +C_T^{kl}(N)w_{T-1}.
+$$
+
+右侧系数非负，总和恰为 $w_0$。部分和有界使边界项随 $T\to\infty$ 消失，而均值尾和为 $\mu_{kl}/N$。故
+
+$$
+\frac{\mu_{kl}}N+\frac{c_{kl}^-}{N(N+1)}
+ \le(A-A_N)_{kl}\le
+\frac{\mu_{kl}}N+\frac{c_{kl}^+}{N(N+1)}.
+$$
+
+设 $E_{kl}(N)=\max(|c_{kl}^-|,|c_{kl}^+|)$、$R_N=\max_k\sum_l E_{kl}(N)$。对称性及 $2|x_kx_l|\le x_k^2+x_l^2$ 将逐项界转成矩阵序：
+
+$$
+\frac\mu N-\frac{R_N}{N(N+1)}I\preceq A-A_N
+ \preceq\frac\mu N+\frac{R_N}{N(N+1)}I.
+$$
+
+全部 $300$ 对无序模数逐周期枚举，得到 $R_{4096}=83095565823811/1285014931200$、$R_{8192}=3968704178113/64250746560$。固定有符号向量的二次型还可按 $y_ky_l$ 的符号分别选择 $c_{kl}^+$ 或 $c_{kl}^-$；不得用坐标非负性代替这些符号。
+
+要统一覆盖所有相位，取任一相位的 $E_{kl}^{\mathrm{glob}}=c_{kl}^+-c_{kl}^-$。若 $S_r$ 是一个原始前缀数组，移位前缀为 $S_{(s+r)\bmod L}-S_s$；所有移位遍历相同的原始值域，所以范围差与相位无关，每个前缀的绝对值均不超过该差。令 $R_{\mathrm{glob}}=\max_k\sum_l E_{kl}^{\mathrm{glob}}$、$U_\mu=\max_k\sum_l|\mu_{kl}|$，则
+
+$$
+\begin{aligned}
+y^{\top}(A-A_M)y&\le
+ \left(\frac{U_\mu}{M}+\frac{R_{\mathrm{glob}}}{M(M+1)}\right)\lVert y\rVert^2,\\
+R_{\mathrm{glob}}&=\frac{428470505557}{4867480800}<89,&
+U_\mu&=\frac{296477747537}{55870214400}<\frac{531}{100}.
+\end{aligned}
+$$
+
+这是所有整数 $M\ge1$ 的界，使用短模数对周期，而不枚举长度 $26771144400$ 的全共同周期。
+
+### 完整端点夹逼与整盒有限预算
+
+在 $N=4096$ 取 $A_c=A_N+\mu/N$、$\delta=R_N/[N(N+1)]$、$A_\pm=A_c\pm\delta I$。精确比较表明 $A_-$ 的每个顺序主子式为正；正 LDL 分解另行确认。因此 $A_-\preceq A\preceq A_+$，且 $A_+^{-1}\preceq A^{-1}\preceq A_-^{-1}$。令 $y=\mathsf J_{25}\widehat q$、$u=\widehat q+\sigma b$，其中 $\sigma\in\{-1,1\}$，展开完整二次式：
+
+$$
+y^{\top}A_-y-2y^{\top}u+u^{\top}A_+^{-1}u
+ \le\mathcal F_{25}(\sigma b)\le
+ y^{\top}A_+y-2y^{\top}u+u^{\top}A_-^{-1}u.
+$$
+
+两种精确求解给出 $0.99698221<\mathcal F_{25}(-b)<0.99705023$、$0.82191720<\mathcal F_{25}(b)<0.82209694$。这是可容许的合成端点；两个端点均小于一仍不足以控制整盒。
+
+整盒控制先保留所有混合项。对任意 $M,N\ge25$，令 $y_N=\mathsf J_N\widehat q$、$d_M=y_M-y_N$。将完整二次式展开，使用 $A^{-1}\preceq\mathsf J_N$ 和 $\widehat q=A_Ny_N$ 得
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&\le e^{\top}\mathsf J_Ne-2d_M^{\top}e
+ +d_M^{\top}A_Nd_M+y_M^{\top}(A-A_N)y_M\\
+ &\le W(\mathsf J_N)+2\sum_i\omega_i|(Z^{\top}d_M)_i|
+ +d_M^{\top}A_Nd_M\\
+ &\qquad+\frac{y_M^{\top}\mu y_M}{N}
+ +\frac{R_N\lVert y_M\rVert^2}{N(N+1)}\quad(e\in\mathcal B_{25}).
+\end{aligned}
+$$
+
+取 $N=8192$。此参考核的全部 Bernstein 系数为正，最小值位于 $(1.88442061,1.88442062)$，且 $0.88808430<W(\mathsf J_{8192})<0.88808431$；整式仍使用有符号代价 $W$。逐一精确计算 $25\le M\le511$ 的全部 $487$ 个预算，唯一最大值在 $M=25$，位于 $(0.99703197,0.99703198)$。同一中点、同一盒的旧各向同性充分预算峰值位于 $(1.01713107,1.01713108)$；它只是不够强的上界，不能证明实际误差障碍。
+
+### 一个中心逆区间覆盖全部无限截止
+
+复用[中心逆区间及标量极化证明](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k22-cubic-certificate)，在本节 $24$ 维坐标中重算 $B=\sum_{k=2}^{25}((k-1)/k)^2$、$L_0=(A_{16384}+(B/16384)I)^{-1}$、$\mathcal D_0=\mathsf J_{512}-L_0$、$R_0=\max_k\sum_l|\mathcal D_{0,kl}|$ 和 $y_c=(\mathsf J_{512}-\mathcal D_0/2)\widehat q$。逆序和标量极化给出
+
+$$
+\lVert y_M-y_c\rVert^2\le\frac{R_0}{4}\widehat q^{\top}\mathcal D_0\widehat q
+ \qquad(M\ge512).
+$$
+
+这不要求矩阵交换、矩阵平方根或 $\mathcal D_0$ 可逆。精确外向有理界为
+
+$$
+\begin{aligned}
+W(\mathsf J_{512})&<\frac{88919133}{100000000},&R_0&<628,&
+\widehat q^{\top}\mathcal D_0\widehat q&<\frac{542889}{100000000},\\
+\lVert y_c\rVert&<\frac{71}{40},&
+\sqrt{628\cdot\frac{542889}{100000000}}&<\frac{3693}{2000},&
+\lVert y_M\rVert&<\frac{10793}{4000}.
+\end{aligned}
+$$
+
+完整误差恒等式给出非负差
+
+$$
+e^{\top}\mathsf J_Me+y_M^{\top}(A-A_M)y_M-\mathcal F_M(e)
+ =(\widehat q+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q+e)\ge0.
+$$
+
+结合逆序、相位统一的周期尾界和所示范数，对所有 $M\ge512$、$e\in\mathcal B_{25}$ 得
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&\le W(\mathsf J_{512})+
+ \left(\frac{U_\mu}{M}+\frac{R_{\mathrm{glob}}}{M(M+1)}\right)\lVert y_M\rVert^2\\
+ &<\frac{88919133}{100000000}+\left(\frac{10793}{4000}\right)^2
+ \left(\frac{531}{100M}+\frac{89}{M(M+1)}\right)\\
+ &\le\frac{81290192689243}{84049920000000}<0.96716562<1.
+\end{aligned}
+$$
+
+只有两个标量倒数因子随截止递减，不需要实际误差单调。结合 $487$ 个有限预算即证明本节开头的全部截止、整盒界；真实误差归属给出实际方向的同一界。唯一有限峰值是充分预算的峰值，不是实际误差极值位置。
+
+两种精确算法核对全部 $48$ 个分量矩、$199$ 个幂矩和正质量、$39601$ 个首截止核项、深层完整核、全部 $487$ 个预算和中心逆区间常数。幂基积分、有理求逆及秩一逆更新，与分圆递归、二项倒数和、插值、移位矩、逐截止新做的无分数正 LDL 求解完全一致；每次 Bareiss 除法精确、枢轴为正、求解残差为零。这是同一工作者的两种大型算术算法。独立评审核对较小的周期数组、Abel 恒等式、边界项及全部 $38682$ 个原始移位；它不构成大型矩或矩阵逆计算的独立重放，也不是 Lean 验证。[推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7356)。
+
+此证书说明精度与尾项结构须分别处理。旧一次包络保留全候选障碍，旧三次包络保留首截止失败和最终控制；七阶包络则控制全部可逆截止。它们的中点各不相同；这些固定维数证书不比较实际误差的大小，不给出增长维数的 Nyman 稠密性、零点单重性、Hecke／Dedekind／Artin GRH 或独立 RH 证明。
