@@ -120,7 +120,9 @@ The run checks
     the first two displayed lines on the actual primes below 2^22, with directed rounding,
     for q = 2, 4 and the primes below 2^10, in exact rationals: the block bounds of T, both
         partial summations, the bound of the sum of 1/(p-1)^2, the comparison of the product with
-        E_M(T), and each step that uses E_M(a+b) <= E_M(a) E_M(b),
+        E_M(T), and each step that uses E_M(a+b) <= E_M(a) E_M(b); the splitting of E_M(G) on the
+        lower side involves no primes and is checked for 6 <= K <= 12, K' <= 40, where both of
+        its cases G >= c/(K+1) and G < c/(K+1) occur,
     the last two displayed lines for the actual P_K, K <= 22; that Theta_K - K decreases and
         6173/5000 Theta_K is below 6173/5000 K + 9 from K = 29 on, not at K = 28; and that
         (5/4) K + 8, which bounds P_K for K >= 16 by Part 3, is below the same line up to K = 28,
@@ -872,7 +874,7 @@ def harmonic_exponential(j=20, depth=20, theta=F(17, 2), first=512, top=96, shif
 
 def ratio_transfer(top_k=22, exact_k=10, shift=128, a_low=F(2469, 2000), a_high=F(6173, 5000), b_low=F(8), b_high=F(9),
                    c_low=F(11), c_high=F(12), first=29, modulus=F(10), modulus_from=50, slope_cap=F(67, 50),
-                   family_high=F(10), class_from=40, far=2000):
+                   family_high=F(10), class_from=40, far=2000, split_k=12, split_top=40):
     one = 1 << shift
     sieve = bytearray([1]) * 2 ** top_k
     sieve[0] = sieve[1] = 0
@@ -974,7 +976,22 @@ def ratio_transfer(top_k=22, exact_k=10, shift=128, a_low=F(2469, 2000), a_high=
                     steps = steps and truncated_exp(span - c_down, m) >= (1 - c_down) * truncated_exp(span, m)
                 else:
                     steps = steps and F(kk + 1, k + 1) * (1 - c_down) < 1
-    print("  each intermediate inequality in exact rationals, q = 2, 4, primes below 2^%d: %s" % (exact_k, steps))
+    # the splitting of E_M(G) on the lower side involves no primes; both of its cases must occur
+    cases = set()
+    for k in range(6, split_k + 1):
+        c_down = C / (k + 1)
+        for kk in range(k + 1, split_top + 1):
+            m, span = kk - k, harmonic[kk] - harmonic[k]
+            cases.add(span >= c_down)
+            if span >= c_down:
+                steps = steps and (truncated_exp(span, m) <= truncated_exp(span - c_down, m) * truncated_exp(c_down, m)
+                                   and truncated_exp(c_down, m) * (1 - c_down) <= 1
+                                   and truncated_exp(span - c_down, m) >= (1 - c_down) * truncated_exp(span, m))
+            else:
+                steps = steps and F(kk + 1, k + 1) <= truncated_exp(span, m) and truncated_exp(span, m) * (1 - span) <= 1
+    steps = steps and cases == {True, False}
+    print("  each intermediate inequality in exact rationals, q = 2, 4, primes below 2^%d; the splitting of E_M(G)"
+          " for 6 <= K <= %d, K' <= %d, both cases met: %s" % (exact_k, split_k, split_top, steps))
 
     # every K: a- (K-1)(1 - c/K) <= P_K <= a+ R_K, and the two lines
     p_low, p_high = {1: F(1)}, {1: F(1)}
