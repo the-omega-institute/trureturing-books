@@ -66,6 +66,18 @@ $$
 
 `NUM` 按整数中点递归三次，以三顶点之和标记每个重心，再用六项整数乘积分别求行列式与积和式。在 $\binom{64}{3}=41664$ 组中，$25760$ 组由三坐标轴取胜，$15904$ 组由公共体对角线取胜，后者包含全部 $684$ 组共面三元组。取保留顶点分支为 $0,1,2$，中央分支为 $3$。体对角线取胜侧最靠近阈值的是 $q=28/181$，例如 $010,211,322$。坐标轴取胜侧最靠近阈值的是 $q=37/239$，例如 $001,211,331$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7409245011)
 
+<a id="mirror-arc-qomega-half-probe-stability"></a>
+
+**若探针只读到有限精度，能否约束没测过的方向？** `MODEL` 沿用[半保真度分类](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-uniform-half-gate)的坐标轴及各对坐标的斜率 $1,-1,2$。对 $n$ 维实方阵 $A$，测量 $r(x)=2(x^\top Ax)^2/\|x\|^4-\|Ax\|^2/\|x\|^2$。设各探针的 $|r|$ 都不超过 $\varepsilon$，则任一非零实输入满足 $|r(x)|\le c_n\varepsilon$，其中 $c_n=(11n^2+59n-46)/2$。这个绝对残差同时使用重叠和输出能量。
+
+`ARGUED` 在坐标平面置 $a=A_{ii}, b=A_{jj}, s=(A_{ij}+A_{ji})/2$。展开五个读数可得 $|(a-b)^2-4s^2|\le4\varepsilon$、$|8(a-b)s|\le20\varepsilon$。于是 $(a-b)^2+4s^2\le\sqrt{116}\,\varepsilon$。取对角元极值的中点 $\lambda$ 并置 $E=(A+A^\top)/2-\lambda I$。其各元的绝对值至多为 $\sqrt{11\varepsilon}/2$。对单位 $x$ 写 $r(x)=2(x^\top Ex)^2+x^\top Hx$。由坐标轴和两轴之和可界住 $|H_{ii}|\le13\varepsilon/2,\ |H_{ij}|\le59\varepsilon/2\ (i\ne j)$；行和界给出上式。偶数维 $n\ge4$ 有可逆有理矩阵使全方向与探针的最大残差之比恰为 $n^2/16$，故此组探针维数损失的阶确为二次。八态例中一个未测方向的残差可达最大已测残差的四倍。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410285325)
+
+<a id="mirror-arc-qomega-uncertain-second-fourth"></a>
+
+**同一个门连续走两次或四次，探针误差怎样进入回返读数？** 取前述三斜率探针的最大残差 $\varepsilon$，固定实方阵 $A$，维数为 $n\ge2$。记 $g=\|A\|_2$、$\sigma=\sigma_{\min}(A)>0$ 和 $c_n=(11n^2+59n-46)/2$。对任意非零输入 $x$，两次不中断作用后的回返保真度满足 $\kappa(x,A^2x)\le(c_n\varepsilon/\sigma^2)^2$。在维数固定、最大增益有上界且最小增益有正下界时，四次作用后的回返损失 $1-\kappa(x,A^4x)$ 至多为 $O(\varepsilon)$。这里每一步保留同一标架，中间没有测量或重抽门。
+
+`ARGUED` 令 $\lambda$ 为最大与最小对角项的中点，$E=(A+A^\top)/2-\lambda I$，$B=A-2\lambda I$，$H=2\lambda^2I-B^\top B$，$H'=2\lambda^2I-BB^\top$。展开即得 $\operatorname{sym}(A^2)=2E^2+(H+H')/2$。两个 $H$ 的谱相同，前节估计给出 $\|\operatorname{sym}(A^2)\|_2\le c_n\varepsilon$。四次时，$\|A^4+4\lambda^4 I\|_2=O(\sqrt{\varepsilon})$，投到 $x^\perp$ 后取平方即得回返损失界。四维有理例族能分别达到二次误差和一次误差的阶数。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410327778)
+
 ## 时钟与退相干
 
 <a id="mirror-arc-qomega-parity-dephasing-agreement"></a>
