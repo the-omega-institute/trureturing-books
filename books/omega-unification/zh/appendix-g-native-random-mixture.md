@@ -637,3 +637,93 @@ $$
 $$
 
 最后一行同时控制 $\rho_T/t$ 的上界误差。具体地，非负类前置 $L\le c(\log T)^d$、后置 $L\le c\log T$。有符号类前置 $L\le c\max\{\log T,t^{(d-1)/2}(\log T)^d\}$、后置 $L\le c\log T$。单比特两种顺序均可取 $L\le ct\log T$，并须满足 $L\ge2$。这些都是充分范围。固定有限名册可以由足够多标签精确记录，与表中带负误差项的下界相容。全部新增结论是该混合实验内的书面论证。
+
+## 模四通行与平方自由分母的联合读数 {#ou-native-mixture-divisibility-flags}
+
+**MODEL / ARGUED** 两个整除标志保留哪些相位信息？[§15.5.3](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)的单位种子模四标志单独完全盲化；固定背景整数上的标量 FRACTRAN 单指令资格则保留一个方向。合读时，恰缺五枚登记素数的背景会再显露唯一在场素数的相位方向；恰缺一枚时，秩不变，混合风险却由三次改为二次。下面从实际守卫求出各纤维，再应用[全划分分类](#ou-native-mixture-partitions)。
+
+仍用 $(p_1,\ldots,p_6)=(2,3,5;7,11,13)$ 与正号入位，记
+
+$$
+u_j(s)=(1+s_j)/2,\qquad D(s)=\prod_{j=1}^6p_j^{u_j(s)},\qquad s=(A,B)\in\{-1,1\}^6.
+$$
+
+这里 $u_j(s)$ 是地址位；相位另记 $\theta_j=\gamma\log p_j\bmod2\pi$，$x_j=\cos\theta_j$。在种子 $q=1$，四元数分子为 $(1+A)(1-B)=(4-2d_H,\,A-B-A\times B)$。前述逐分量模四计算给出：$d_H$ 偶时余数为 $(0,0,0,0)$，奇时为 $(2,2,2,2)$。令通行标志 $P=1$ 表示前一种情形，便有
+
+$$
+\eta=2P-1=(-1)^{d_H}=\prod_{j=1}^6s_j,
+\qquad p=(1-\eta)/2\equiv\sum_{j=1}^6u_j(s)\pmod2.
+$$
+
+标量探针另固定 $n>0$，对每个地址只检验单指令程序 $[1/D(s)]$，定义 $E_n(s)=\boldsymbol1_{\{D(s)\mid n\}}$。[《OMEGA MATH》§16.1](https://books.trureturing.org/omega-math/zh/ch16-omega-fractran-and-nonabelian-stack.html#sec-om-ch16-scalar-fractran)解释了冻结的 [`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)。书库所钉提交 `2c3d54d03766411aea1aa0b43b5759c028db7c25` 的 [D5 包装声明](https://github.com/the-omega-institute/trureturing/blob/2c3d54d03766411aea1aa0b43b5759c028db7c25/D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.lean#L53)调用 `Fractran.step_iff`；该提交的[依赖记录](https://github.com/the-omega-institute/trureturing/blob/2c3d54d03766411aea1aa0b43b5759c028db7c25/Meta/omegamath-release.json)固定实际源码为 `omegamath@c64650600c048fead65474535c97ea3586d63c28`。其中 [`Rule`、`Divides` 与 `Step`](https://github.com/the-omega-institute/omegamath/blob/c64650600c048fead65474535c97ea3586d63c28/src/OmegaMath/Computability/Fractran.lean#L21-L55)把正分子、正分母存为前驱加一，并要求存在 $q$ 使 $Dq=n$，输出 $q\cdot1$。因此本探针的求值恰为：$E_n=1$ 时返回 $\operatorname{some}(n/D)$，否则返回 $\operatorname{none}$。分子 $1$ 不产生约分例外；$D=1$ 返回 $\operatorname{some}(n)$。
+
+每次记录都使用同一个固定 $n$。这检验单条标量指令的资格，不涉及顺序程序中的优先级，也不判定任意旋子输入的可容许性。模四标志与标量守卫是两条不同规则，在本页制备实验中读取同一地址。固定 $0<a<1$、$\beta=a/6$，继续使用共同隐藏硬币、逐标记独立公共编码核、独立保留与可见计数。每种记录 $Y=P,E_n,(P,E_n)$ 均以自身相同 $Y$ 的完整 $(\gamma,Y)$ 为基准。
+
+### 缺失素数、得分行与精确秩
+
+令 $M=\{j:p_j\nmid n\}$，$k=|M|$，$v=\sum_{j\in M}e_j$，其中 $e_j$ 为六维标准基。由于 $D$ 平方自由，$E_n=1$ 当且仅当所有缺失位都为 $-1$；$n$ 中更高的素指数和其他素因子均不影响资格。在均匀地址下，$s\mapsto-s$ 保持 $P$ 并反转每一坐标，所以 $P$ 的两行均有 $\pi=1/2$、$b=0$。它的两假设在每个相位、每个 $t$ 都相同。$k=0$ 时 $E_n$ 恒为一，联合记录也盲化。对 $k\ge1$，
+
+$$
+\begin{aligned}
+\pi_{E=1}&=2^{-k},& b_{E=1}&=-v,\\
+\pi_{E=0}&=1-2^{-k},& b_{E=0}&=v/(2^k-1),& K_E&=vv^\top/(2^k-1).
+\end{aligned}
+$$
+
+合格纤维中在场位自由而平衡；再由全部地址均值为零得到不合格行。故 $K_E$ 的秩为一。$k=1$ 恰好读取缺失位的一个比特；$k\ge2$ 时，不合格纤维的缺失坐标既变化又有严格介于零与一的均值，属于原生有符号类。
+
+联合记录用 $(\eta,E)$ 标记。下表的纤维大小除以 $64$ 即为 $\pi_y$，每行的得分是 $z_y=\beta b_y\cdot x$；混合似然比由[划分公式](#ou-native-mixture-partitions)的 $w_y,h_y$ 给出。$k=5$ 时，$r$ 表示唯一在场坐标。
+
+| 缺失数 | 联合纤维 | 大小 | 均值行 $b_y$ |
+| --- | --- | ---: | --- |
+| $0$ | $(\eta,1)$，$\eta=\pm1$ | $32$ | $0$ |
+| $1\le k\le4$ | $(\eta,1)$，$\eta=\pm1$ | $2^{5-k}$ | $-v$ |
+| $1\le k\le4$ | $(\eta,0)$，$\eta=\pm1$ | $32-2^{5-k}$ | $v/(2^k-1)$ |
+| $5$ | $(\eta,1)$，$\eta=\pm1$ | $1$ | $-v-\eta e_r$ |
+| $5$ | $(\eta,0)$，$\eta=\pm1$ | $31$ | $(v+\eta e_r)/31$ |
+| $6$ | $(+,1)$ | $1$ | $-v$ |
+| $6$ | $(+,0)$ | $31$ | $v/31$ |
+| $6$ | $(-,0)$ | $32$ | $0$ |
+
+为证 $1\le k\le4$ 的行，在固定奇偶的合格纤维中至少有两个自由位。同时翻转所考察自由位与另一自由位，保持奇偶，故每个自由坐标均值为零。每个完整奇偶半立方体也有零均值；从其 $32$ 个地址中减去合格部分，便得不合格行。$k=5$ 时五个缺失位全负，$\eta=-s_r$，所以每个奇偶只有一个合格地址 $s=-v-\eta e_r$。其余 $31$ 个地址的和为相反向量。$k=6$ 时唯一合格地址全负，属于偶类；奇类的 $32$ 个地址全不合格且均值为零。这也列尽了所有空纤维情形。
+
+对表中 $\pi_yb_yb_y^\top$ 求和，得到
+
+$$
+K_{P,E}=\begin{cases}
+0,&k=0,\\
+vv^\top/(2^k-1),&1\le k\le4,\\
+(vv^\top+e_re_r^\top)/31,&k=5,\\
+vv^\top/62,&k=6.
+\end{cases}
+$$
+
+因此联合秩依次为 $0,1,2,1$。$k=5$ 的 $v,e_r$ 非零且正交，两个独立行方向为 $v+e_r$ 与 $v-e_r$；它们的零超平面在活跃平面切出四个开腔室。其余非盲情形只有一条法线。于是精确一标记符号预算 $(L_*^{\rm pre},L_*^{\rm post})$ 在秩一时为 $(2,2)$，秩二时为 $(4,2)$，盲类用一标签即可。
+
+$k=1$ 的四个联合纤维中，每个坐标都固定或平衡，故仍为原生非负类。它不再是精确单比特划分：原生缺失位符号相同、奇偶相反的另一纤维有同一正得分，提供正非匹配记录，缺失位相反则提供负非匹配记录。因此 $K$ 不变却失去三次例外。$k=2,3,4,5,6$ 的联合不合格纤维均有变化且不平衡的坐标，故全属有符号类。
+
+### 混合风险、有限高度与新增方向
+
+把上述行代入[统一风险界](#ou-native-mixture-partition-rates)，得到下表的 Haar 尺度 $A_o(t,L)$，$0<t\le1$。计数属于本页均值有界的独立 Binomial 或 Poisson 族时，$c\Pr(J=2)A_o\le\Delta^o_{h,L}\le CA_o$，常数不依赖 $t,L$ 或编码核。固定正率 Poisson，或实际两标记质量有固定正下界时，这些就是一致尖锐阶。
+
+| 记录与背景 | 类别与秩 | 适用预算 | $A_{\rm pre}$ | $A_{\rm post}$ |
+| --- | --- | --- | --- | --- |
+| $P$，任意 $k$；$E_n$ 或联合，$k=0$ | 盲，$0$ | $L\ge1$ | $0$ | $0$ |
+| $E_n$，$k=1$ | 精确单比特，$1$ | $L\ge2$ | $t^3L^{-2}$ | $t^3L^{-2}$ |
+| 联合，$k=1$ | 非负且非单比特，$1$ | $L\ge2$ | $t^2L^{-2}$ | $t^2L^{-2}$ |
+| $E_n$，$2\le k\le6$；联合，$k=2,3,4,6$ | 有符号，$1$ | $L\ge1$ | $tL^{-2}$ | $tL^{-2}$ |
+| 联合，$k=5$ | 有符号，$2$ | $L\ge1$ | $\max\{tL^{-2},t^{3/2}L^{-1}\}$ | $tL^{-2}$ |
+
+最后一行的两项在 $L\asymp t^{-1/2}$ 交叉。有符号界对全部预算成立；符号门槛只回答何时能精确保留一标记风险。在其他非盲类的门槛以下，固定预算仍有 $c_L\Pr(J=1)t$ 下界。$t=0$ 时所有记录的风险差精确为零。
+
+有限高度继续使用[冻结 RH、C.1 与有界抖动](#ou-native-mixture-partition-height)，$\rho_T=C_0/\log T$。在实际两标记质量有固定正下界时，保留表中尖锐阶的充分范围为：单比特 $\rho_T\le ct/L$；秩一二次类与秩一有符号类 $\rho_T\le c/L$；秩二联合类前置 $\rho_T\le c\max\{L^{-1},t^{1/4}L^{-1/2}\}$，后置 $\rho_T\le c/L$。这里使用的误差尺度分别为 $t,t^2,t$，正是全划分表的三类；单比特上界 $Ct^2(t+\rho_T)L^{-2}$ 也由第一个条件控制。这些是充分联合范围，不是固定有限名册的无限分辨率断言。
+
+具体取 $n=13$，则 $M=\{1,2,3,4,5\}$、$r=6$。令 $D_\eta(x)=(P_1-P_0)(\eta(s)=\eta,E_n=1\mid x)$。合格单元大小为一，直接从共同硬币混合法则相减得到
+
+$$
+D_\eta(x)=\frac{t\beta}{64}(-v\cdot x-\eta x_r),\qquad
+D_+(x)-D_-(x)=-\frac{t\beta}{32}x_r,\qquad
+D_+(x)+D_-(x)=-\frac{t\beta}{32}v\cdot x.
+$$
+
+因此在 $t>0$，联合单元的和、差分别读出缺失素数的合方向与唯一在场素数的方向。奇偶边缘在每个相位仍精确盲化。在均匀地址参考律下，$k\le5$ 时每个奇偶类的合格比例均为 $2^{-k}$，所以奇偶与资格甚至相互独立；新增方向出现在保留相位的联合得分中。
