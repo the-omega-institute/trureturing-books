@@ -285,6 +285,8 @@ $$
 
    若先测出完整槽位并忘掉结果，行态变为 $\operatorname{diag}(\Theta(R))$。两种操作的行标概率都是 $\sum_j q_{ij}$。例如 $R$ 是前两个标签的等幅同相纯态时，直接取偏迹保留该纯态，测出槽位则留下它们的等概率混合。这里只用有理运算，不取 $R$ 的平方根。一拍定义为先以强度 $\eta$ 去相干、再施 $\Theta$，即 $\rho\mapsto\Theta(D_\eta\rho)$。单独的 $\Theta$ 恰以平谱态 $\Pi/k$ 为不动点（$\Pi$ 是秩 $k$ 的正交投影），其纯度为 $1/k$，$k=1,\dots,8$；纯态与视界态是两端。$\Theta$ 从不降低纯度，$D_\eta$ 从不升高纯度，所以一拍是两者的较量。
 
+   若帧源能独立提供两份相同的实纯化 $|B\rangle=\sum_{ia}B_{ia}|i,a\rangle$，其中 $BB^\top=\rho$，则可相干地制备下一帧。把两个八维环境投影到 $8^{-1/2}\sum_a|a,a\rangle$，两个系统上留下的振幅为 $\rho_{ij}/\sqrt 8$。再以成功滤波将非对角槽的振幅乘以 $1-\eta$，对角槽原样保留。记 $S=D_\eta\rho$，两步都成功的概率是 $\operatorname{Tr}(S^2)/8$，输出是归一化的 64 槽相干帧 $|V_S\rangle$，其行边缘正是下一拍。继续迭代需要独立制备两份上一步的成功帧（手工推导）。[制备、最优成功率与递归成本](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7418858492)
+
    一拍之后回到自身的态称为闭合帧。若还要求上面的六种行列读法共用同一张密度表，则 $\eta=0$ 时恰有十六个闭合帧，都是子空间上的等幅纯态（手工推导）。事实上，令 $A=P/k$ 为上面的平谱不动点。共读条件 $A_{0i}=A_{ii}$ 给出 $\sum_i P_{0i}=k$。记 $s=\sum_{i=0}^7 e_i$，由于 $2P-I$ 是正交矩阵，$2k-1=\langle s,(2P-I)e_0\rangle\le\sqrt{8}$，故 $k\le(1+\sqrt{8})/2<2$。这就归结为 §14.2 的纯态分类。对 $0<\eta\le1$，唯一的共读闭合帧是 $E_{00}$。因为 $A=\Theta(D_\eta A)$ 与 $D_\eta A=(1-\eta)A+\eta\operatorname{diag}A$ 交换，故 $A$ 与自己的对角部分交换。写 $d_i=A_{ii}$，交换子的 $0i$ 项给出 $d_i(d_i-d_0)=0$。每个非零 Gram 向量与原点向量的内积和两者的模平方都等于 $d_0$，因此这些向量相同，$A$ 的秩为一。若有 $h$ 个正对角元，$D_\eta A$ 在该支撑上至少为 $\eta I_h/h$，平方后仍有秩 $h$。闭合迫使 $h=1$，只剩全中心态，它在每一拍都固定。例如从八槽等幅纯态出发，取 $\eta=1/2$，一拍后每个 $ii$ 槽比 $0i$ 槽大 $1/88$（$i\ne0$）。[子空间纯态](ch14-s02-pauli-syndromes.md#sec-pauli-syndrome-parity) · [共读闭合帧的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7413572038)
 
    若只固定一种行列编址，则在 $\eta=\tfrac12$ 时，等幅态 $\rho^*=(I_8+6J_8)/56$ 是闭合帧：
