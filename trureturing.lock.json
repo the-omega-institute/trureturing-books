@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "92a90952011507511db34ebf26da8c61a22a049c",
-  "pinned_at": "2026-12-04T22:23:04Z",
+  "pinned_at": "2026-12-04T22:53:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1833,6 +1833,30 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.eventually_unique_cubic_gap_root": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanQuarticRootDisplacement.eventually_unique_cubic_gap_root",
+      "kind": "theorem",
+      "statement_id": "sha256:40dee26b89c9f2c5cfb9d785423acdd1aab06a5ea90dbc4dfaa1b713cfdbcfc2",
+      "line": 352,
+      "signature": "theorem eventually_unique_cubic_gap_root (k : ℕ) (p q : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) : let c"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanQuarticRootDisplacement.pairFourthResidual_tendsto",
+      "kind": "theorem",
+      "statement_id": "sha256:40dee26b89c9f2c5cfb9d785423acdd1aab06a5ea90dbc4dfaa1b713cfdbcfc2",
+      "line": 180,
+      "signature": "theorem pairFourthResidual_tendsto {ι : Type*} {l : Filter ι} (m : ℕ) (p q a : ι → ℝ) {a₀ : ℝ} (ha₀ : 0 < a₀) (ha : Tendsto a l (𝓝 a₀)) (hq : Tendsto q l (𝓝 0)) (hpq : ∀ᶠ t in l, 0 ≤ p t ∧ p t < q t) : Tendsto (fun t => higherRemainderMass m 2 1 (a t) (![p t, q t] : Fin 2 → ℝ) / ((p t)^4 + (p t)^2*(q t)^2 + (q t)^4)) l (𝓝 (depthRemainderMass m 4 a₀))"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.quartic_gap_root_displacement": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanQuarticRootDisplacement.quartic_gap_root_displacement",
+      "kind": "theorem",
+      "statement_id": "sha256:40dee26b89c9f2c5cfb9d785423acdd1aab06a5ea90dbc4dfaa1b713cfdbcfc2",
+      "line": 363,
+      "signature": "theorem quartic_gap_root_displacement (k : ℕ) (p q z w : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) (hz : ∀ᶠ t in 𝓝[>] (0 : ℝ), z t ∈ Ioo 0 (clusterDepth (q t) 1) ∧ derivative (p t) (q t) k 1 (z t) = 0) (hw : ∀ᶠ t in 𝓝[>] (0 : ℝ), w t ∈ Icc (limitScale k / 2) (3 * limitScale k / 2) ∧ cubicGapBalance k (p t) (q t) (gapScale k (p t) (q t)) (w t) = 0) : let l t"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
