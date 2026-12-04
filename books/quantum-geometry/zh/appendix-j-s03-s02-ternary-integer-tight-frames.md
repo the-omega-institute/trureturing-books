@@ -44,4 +44,27 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 三元型的相似类由偶 Clifford 四元数代数确定，其分歧处正是型各向异性的地方。由实正定性及分歧处有偶数个，只剩 $\{\infty,2\}$ 或 $\{\infty,7\}$。对应的四元数代数分别为 $(-1,-1)$ 和 $(-1,-7)$，纯四元数范数分别为 $I_3$ 和 $Q$。有理相似换基并清所有列的共同分母，把尺度吸收到平方长 $n$ 中。前面的定理排除了标准度量的七列情形。反过来，直接代入所列 $P$ 得 $P^{\mathsf T}=P$、$P^2=P$，且每个对角元为 $3/7$。[三元型与四元数](https://doi.org/10.1007/978-3-030-56694-4_5) · [分歧分类](https://doi.org/10.1007/978-3-030-56694-4_14) · [归约证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426116584)
 :::
 
-这里保留了七个槽的任意夹角和标号。在 $Q$ 度量下构造满足等式的整数列，或证明其不存在，就能确定有多少个半保留率实分支具有有理代表。[实分支与有理代表的计数](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-half-retention-field)
+### 固定一个平方长度能实现哪些槽数？
+
+把七列推广为 $m$ 列，紧性等式便成为 $3UU^{\mathsf T}=mnQ^{-1}$。度量中出现的系数七同时约束整个标架的槽数。
+
+::: {.proposition #prop-twisted-ternary-frame-cardinalities title="扭转度量的槽数与平方长 4032" status="written-proof" proof="pf-twisted-ternary-frame-cardinalities" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426771064" request="https://github.com/the-omega-institute/trureturing-requests/issues/1506"}
+对 $m\ge1$ 和 $Q=\operatorname{diag}(1,7,7)$，若 $m$ 个整数列组成紧标架且具有共同的正平方长度，则 $7\mid m$。取共同平方长度 $n=4032$ 时，这样的标架存在当且仅当 $7\mid m$ 且 $m\ge14$。
+:::
+
+::: {.proof #pf-twisted-ternary-frame-cardinalities}
+先将所有列共同除尽坐标公因子。若 $49\mid n$，由 $x^2+7(y^2+z^2)=n$ 先得 $7\mid x$，再由 $-1$ 模七非平方得 $7\mid y,z$，矛盾。若 $7\nmid n$，从 $21\sum y_j^2=mn$ 得 $7\mid m$。若 $v_7(n)=1$，每个 $x_j$ 都被七整除，从 $3\sum x_j^2=mn$ 同样得 $7\mid m$。
+
+下表以 $(t,y,z)$ 简记列 $(7t,y,z)$。每组坐标取所有独立换号，整体相反的两列只取其一。重数作用于整组。十四槽行的列最后都乘四。
+
+| 槽数 | 生成列的 $(t,y,z)$ 与重数 | $UU^{\mathsf T}$ 对角元 |
+|---|---|---|
+| $14$ | $(0,6,0),(0,0,6),(2,2,2),(1,5,2),(1,2,5)$ | $(18816,2688,2688)$ |
+| $21$ | $2\times(9,0,3),(6,0,18),(5,20,1),(4,20,8),(2,8,22),(0,24,0),2\times(0,0,24)$ | $(28224,4032,4032)$ |
+
+有 $e$ 个非零坐标的生成列贡献 $2^{e-1}$ 列，交叉项成对抵消。两行各自的 $7t^2+y^2+z^2$ 分别为 $36$ 和 $576$，经上述缩放均给出 $n=4032$。因此可直接拼接这两组见证。每个整数 $r\ge2$ 都有 $r=2a+3b$，其中 $a,b$ 为非负整数，故 $m=7r$ 均可实现。
+
+还须排除同一平方长度的七槽。因 $v_7(4032)=1$，所有 $x_j$ 都被七整除，各 $y_j^2+z_j^2$ 模七都是同一非零值。在 $\mathbb F_{49}=\mathbb F_7[i]$（$i^2=-1$）中将 $y_j+iz_j$ 除以第一项，得到七个范数一元素。两平面行正交且等长，故七个平方的和为零。这些平方均属 $\{1,-1,i,-i\}$。实部和虚部的正负项数差都被七整除，两差若都为零则总项数为偶数。因此七项全相同，第一项使它们都等于一。所有 $(y_j,z_j)$ 模七遂共线，$s_j=-z_1y_j+y_1z_j$ 都被七整除。但 $\sum s_j^2=(n/3)(y_1^2+z_1^2)$ 的七进赋值为一，矛盾。[固定范数壳的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426771064)
+:::
+
+允许平方长度变化时，唯一仍待判定的槽数是七。该情形的有理解决定半保留率实分支中拥有有理代表的个数。[实分支与有理代表的计数](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-half-retention-field)
