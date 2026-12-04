@@ -25801,6 +25801,14 @@
       "line": 32,
       "signature": "theorem environment_marginal_channel {d e : Nat} (record : Fin d -> Fin e -> ℂ) (rho : Matrix (Fin d) (Fin d) ℂ) : let recording : Matrix (Fin d × Fin e) (Fin d) ℂ"
     },
+    "D5/S3/Quantum/Decoherence/LabelResetSupport.pure_marginal_factors": {
+      "module": "D5/S3/Quantum/Decoherence/LabelResetSupport",
+      "name": "LabelResetBandwidth.pure_marginal_factors",
+      "kind": "theorem",
+      "statement_id": "sha256:ae35e6ed97b8c5808fd7d986c30729825be35e0fe9497de55f574347391e753f",
+      "line": 232,
+      "signature": "theorem pure_marginal_factors (w : X → ℂ) (hw : star w ⬝ᵥ w = 1) {A : Matrix (X × D) (X × D) ℂ} (hA : A.PosSemidef) (hwA : partialTraceRight A = pure w) : A = pure w ⊗ₖ partialTraceLeft A"
+    },
     "D5/S3/Quantum/Decoherence/NonselectiveMarginalization.nonselective_recording_marginal": {
       "module": "D5/S3/Quantum/Decoherence/NonselectiveMarginalization",
       "name": "D5.S3.Quantum.Decoherence.NonselectiveMarginalization.nonselective_recording_marginal",
