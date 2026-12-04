@@ -590,6 +590,90 @@ $$
 
 此界不声称最优；它对每个固定深度都成立。这里的 RH 推断始终固定同一个深度用于截断内的全部纵坐标。若改为随截断选择深度，须另证所用归一化与极限。物理解释仍须构造路径、输运、配准及噪声读数；执行采样还须给出[原生 64 双侧规则](appendix-a-arc-body-transport.md#ou-short-waist-native-replay)的编译，不能由字母表或间距推得。
 
+## 参数随截断变化的逆质量采样 {#ou-general-axis-varying-sampler}
+
+`MODEL` 对每个截断 $T\ge2$，确定性地选择深度 $n_T\ge1$、噪声界 $\epsilon_T\ge0$、位于 $(1,\infty)$ 的同一紧子集内的底数 $x_T$，以及安全质量为正的本原轴 $v_T$：
+
+$$
+p_T=\frac{2R_{n_T,\epsilon_T}}{M_{n_T}}>0.
+$$
+
+始终固定同一个耦合 $a\in[0,1]$。同一截断行共用全部设置：沿用[伴轴噪声模型](#ou-general-axis-companion-noise)，对按解析重数计的正零点纵坐标 $0<\gamma\le T$，给定纵坐标后独立抽词。置 $Y_{T,\gamma}=f_{n_T,\epsilon_T}(A_{T,\gamma})\in\{-1,0,1\}$，其中 $f$ 隐含该行的轴。即使允许噪声相互关联，确定性解码仍保持两个矩及行内独立性。不要求不同行之间独立。定义
+
+$$
+Z_T=\frac1{Tp_T}\sum_{0<\gamma\le T}Y_{T,\gamma},\qquad \mu_T=\mathbb E Z_T.
+$$
+
+`ARGUED` **逆质量定理与 Landau 峰形。** 对此统计量，关于真实均值的均方误差趋零，当且仅当 $Tp_T/\log T\to\infty$。在同一[冻结经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 下，均值具有一致峰形
+
+$$
+\mu_T=-\frac{a\Lambda(q_T)}{2\pi\sqrt{x_T}}
+\operatorname{sinc}\!\left(T\log\frac{x_T}{q_T}\right)
++O\!\left(\frac{\log^2T}{T}\right),\qquad
+\operatorname{sinc}(u)=\begin{cases}\sin u/u,&u\ne0,\\1,&u=0.\end{cases}
+$$
+
+这里 $q_T$ 是按普通距离离 $x_T$ 最近的素数幂，距离相同任选其一，约定与 [C.1 的尖截断 Landau 估计](appendix-c.md#尖截断的陆道和)一致。特别地，对固定素数幂 $q$，若 $x_T=q\exp(u_T/T)$ 且 $u_T\to u\in\mathbb R$，则
+
+$$
+\mu_T\longrightarrow-\frac{a\Lambda(q)}{2\pi\sqrt q}\operatorname{sinc}(u).
+$$
+
+若 $x_T\to q$ 但 $|T\log(x_T/q)|\to\infty$，或者 $x_T$ 趋于大于一的非素数幂，则均值趋零。在这些情形中，只要 $Tp_T/\log T\to\infty$，$Z_T$ 就均方收敛于所述均值极限。
+
+**矩与极限的证明。** 伴轴解码给出 $\mathbb E Y_{T,\gamma}=ap_T\cos(\gamma\log x_T)$ 及 $\mathbb E Y_{T,\gamma}^2=p_T$。因此行内独立性给出精确恒等式
+
+$$
+\begin{aligned}
+\mu_T&=\frac aT\sum_{0<\gamma\le T}\cos(\gamma\log x_T),\\
+\operatorname{Var}(Z_T)&=\frac{N(T)}{T^2p_T}
+-\frac{a^2}{T^2}\sum_{0<\gamma\le T}\cos^2(\gamma\log x_T).
+\end{aligned}
+$$
+
+Riemann–von Mangoldt 公式给出 $N(T)\sim T\log T/(2\pi)$。减去的项介于零与 $a^2N(T)/T^2=O(\log T/T)$ 之间，因而趋零。故 $\mathbb E|Z_T-\mu_T|^2\to0$ 当且仅当 $Tp_T/\log T\to\infty$。在 RH 下，将 C.1 除以 $T\sqrt{x_T}$ 后取实部：$T^{-1}\operatorname{Re}J_T(v)=\operatorname{sinc}(Tv)$。其误差界在固定紧集上一致为 $O(\log^2T/T)$，从而得到峰形。在固定素数幂附近，最近选择最终就是该素数幂。在非素数幂极限附近，最近选择只落在一个有限集合中，且它们与 $x_T$ 的对数距离有一致正下界。sinc 的衰减给出所述零极限。最后，对任意固定 $\mu$，$\mathbb E|Z_T-\mu|^2=\operatorname{Var}(Z_T)+|\mu_T-\mu|^2$ 将均值与方差结论合并。
+
+**判据的几何形式。** 在每个正质量行中，令 $L=n_T-h$，$j_*$ 为首个安全可容许类，并置 $d_*=h+j_*$。这里 $h,m$ 是该行的中心化子数据，可容许指 $1\le j\le L$ 且 $m\mid2j$。由精确类计数，普通安全类 $j<L$ 的贡献为
+
+$$
+\frac{2a_{L-j}}{M_{n_T}}=\frac43\,5^{-(h+j)},
+\qquad
+\frac{2a_0}{M_{n_T}}=\frac53\,5^{-n_T}
+\quad\text{（终端类 }j=L\text{）}.
+$$
+
+仅取首个安全类就得到下界，即使它是终端类也成立。求上界时，将 $j_*$ 至 $L$ 的每一类全部纳入，不论它是否可容许或安全。完整几何尾和连同终端项给出
+
+$$
+\frac43\,5^{-d_*}\le p_T\le
+\frac43\,5^{-h}\sum_{j=j_*}^{L-1}5^{-j}+\frac53\,5^{-n_T}
+=\frac53\,5^{-d_*}.
+$$
+
+因此精确的一致性条件为
+
+$$
+\log_5(T/\log T)-d_*\longrightarrow+\infty.
+$$
+
+**高斯边界及其可达范围。** 沿任意满足 $Tp_T/\log T\to c\in(0,\infty)$ 的正质量行序列，方差恒等式给出 $\operatorname{Var}(Z_T)\to1/(2\pi c)$。$Z_T$ 中每个中心化加项的绝对值至多为 $2/(Tp_T)\to0$。因此，对任意固定的正 Lindeberg 阈值，所有加项最终均小于它；又因总方差趋于正常数，三角阵的 Lindeberg 定理给出
+
+$$
+Z_T-\mu_T\ \xrightarrow{\mathrm d}\ \mathcal N\!\left(0,\frac1{2\pi c}\right).
+$$
+
+若沿此序列还有 $\mu_T\to\mu$，则可加上该均值极限，得到 $Z_T\xrightarrow{\mathrm d}\mathcal N(\mu,1/(2\pi c))$。
+
+即使轴可以变化，正的临界比也不可能在**所有充分大的高度**上成立。事实上，所有正质量都在整数 $d$ 对应的带 $[\frac43 5^{-d},\frac53 5^{-d}]$ 内。对任意 $c>0$，选递增的 $T_r\to\infty$ 满足
+
+$$
+c\frac{\log T_r}{T_r}=\frac23\,5^{-r}.
+$$
+
+于是每个正质量至多为此目标的一半（$d\ge r+1$ 的带），或者至少为其两倍（$d\le r$ 的带）。故该比不可能在所有高度上趋于 $c$。将 $T_r$ 舍入为整数截断仍保留此障碍，因为 $\log T_r/T_r$ 的相对变化趋零。这一断言以每个充分大截断都有正质量行为前提；它不排除在选定的正质量行子序列上出现临界极限。
+
+事实上，对任意具有上述中心化子数据的固定非平凡轴，每个 $c>0$ 都可在子序列上达到。置 $b=m/\gcd(m,2)$，则可容许 $j$ 恰为 $b$ 的正倍数。若 $\phi/\pi$ 为有理数，$g$ 的旋转阶便有限，与自由性矛盾。因此无理旋转使半弦长 $|\sin(2j\phi/m)|$ 有无穷多个趋近一的严格纪录。在依次出现的纪录指标 $j_r$ 处，取 $n_r=h+j_r$，并令 $\epsilon_r$ 为此前所有可容许半弦长的最大值（没有则取零）。严格安全不等式只选中终端类，故 $p_r=(5/3)5^{-n_r}$。选 $T_r\to\infty$ 满足 $T_rp_r/\log T_r=c$，也可舍入为整数。于是得到中心化高斯极限；均值有极限时即可加上该极限，例如固定底数的情形。
+
 ## 来源与适用范围 {#ou-general-axis-sources}
 
 六字母的树结构属于 Lubotzky、Phillips、Sarnak 的范数素数四元数方法，见 [*Ramanujan graphs*](https://doi.org/10.1007/BF02126799)。这里已给出所需的范数五分解证明，不使用该文的谱隙结论。二次序的适当理想类只用于保证周期存在；模二归一化、幂的长度与固定深度计数均在本页证明。
