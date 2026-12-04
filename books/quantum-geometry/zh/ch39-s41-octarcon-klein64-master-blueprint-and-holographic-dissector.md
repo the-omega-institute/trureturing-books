@@ -126,6 +126,15 @@ $$
 
 在有限深度也能直接判正。窗口至多七帧，选标号后至多还剩三帧时，记录各标号是否已读到末二十个二进位全零的地址。选择尚未碰到这种地址、且当前末零数加上剩余帧数的六倍仍小于 $20$ 的标号。这样的标号必定存在，它保护的每个 $a>5040$ 都因 $v_2(a)\le19$ 而严格满足 Robin 不等式。这个末位筛的时间界可以手算：一个标号读到二十个末零时，另两个至多有一个末零，至少再过四帧才可能各自命中。三个标号在同一蓝图上先后命中至少要八帧；有一条八帧蓝图恰好实现了三次命中。这三个整数的五进赋值分别为 $0,0,1$，也都能由素数 $5$ 的筛确认余量严格为正。[Hertlein 定理 1、2](https://math.colgate.edu/~integers/s71/s71.pdf#page=2) · [分叉时的选法与八帧地址](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7420061484)
 
+在连续记录中，七帧证书遇到的整除条件出现得有多频繁？固定奇数 $M\ge1$ 和 $m\ge1$。对任一初始标号，在几乎每个只测一次的根方向上，地址被 $M4^m$ 整除的帧频率为 $p_m/M$。三个标号的命中彼此互斥，所以至少一个命中的频率为 $3p_m/M$。这里 $4^m$ 要求末 $m$ 个四分位连续保留同一角，其平稳概率为
+$$
+p_m=\frac4{\pi^2}\int_0^{1/(m+1)}
+-\ln(1-s)\left(\frac1s+\frac1{2-s}\right)\,ds.
+$$
+若每帧另取独立均匀的门，同一个四分位条件的概率变为 $4^{-m}$。取七帧证书中的 $M=9,m=10$，单方向下三个标号合计约在 $1.28694\%$ 的帧上命中，是独立均匀门频率的约 $40\,484$ 倍。命中往往连续出现。若按串首等权，一串平均约有 $4.4984$ 帧；若按所有命中帧等权，从该帧至串尾的剩余连续帧数均值却发散。长串贡献的命中帧数与它自身的长度成正比。[命中频率、连续帧与平稳面积的积分](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7420599912)
+
+固定一个标号并要求 $9\mid q_i(t)$，还可让末零数随深度 $t$ 增长。对几乎每个根方向，末 $\lceil\sqrt{t\ln t}\rceil$ 个四进位都是零且满足该整除条件的深度有无穷多个；改为 $\lceil\sqrt t\,\ln t\rceil$ 个末零，两项条件都满足的深度只有有限多个。[增长阈值的级数判据](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7420929781)
+
 蓝图的末门还给出一个无条件的算术筛。若写完这帧的整数 $m=64q+g>5040$ 具有非正 Robin 余量，则末门必须为 $21$，且入门偏移 $c=0$。确实，$g\ne0$ 时 $m$ 中因子 $2$ 的指数至多为 $5$；$g=0$ 而 $c\ne0$ 时，前缀最后一次选择的角是 $1$ 或 $2$，其后只可能选中央 $3$，所以 $q$ 中因子 $2$ 的指数至多为 $1$，$m$ 中至多为 $7$。Hertlein 对指数至多 $19$ 的整数已证明 Robin 严格不等式，剩余情形只有从 $c=0$ 写 $111_4$。同一文献界还要求非正端点末尾至少有十个四进零；第一次选角 $0$ 后偏移归零，故末三个完整蓝图帧必为 $21\mid21\mid21$。实际触发严格负停机仍需对端点的余量给出负上界。[Hertlein，定理 1](https://math.colgate.edu/~integers/s71/s71.pdf) · [末门筛的量词与证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410945139)
 
 从哨兵 $1$、偏移 $0$ 开始，重复任意至多五帧的蓝图词。在任意一帧截断，再接任意多个算术零门，每个大于 $5040$ 的端点都严格满足 Robin 不等式。只看原始地址时，可以用末尾的 $21\mid21\mid21$ 缩小范围，四、五帧分别只须考察 $253$ 与 $20{,}161$ 个带起点的词。要证明整条射线上的结论，需要补零后仍然有效的奇因子。[原始端点计数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7411493936) · [短周期的奇素数轨道核验](https://github.com/the-omega-institute/trureturing-experiments/blob/a1f3c66b2a04cd6e06a66bf3ae6d194184de2b1b/experiments/quantum-geometry/replay/robin-blueprint-period-sieve.py)
@@ -222,6 +231,8 @@ $$
 若实验只合计每个母胞的四个子概率，还能从读数判断哪些变化？设设备是同一个完全正保迹信道。可以将母标签受控复制到初始为 $|0\rangle$ 的辅助位。例如对二元母态，复制把母格 $(i,j)$ 的全部质量送到末位 $(u,v)=(i,j)$。直接丢弃这枚比特会消去母态的相干；先反演复制再取部分迹，则能恢复整个母态。
 
 对 $d=8$，八个基态和一个等幅纯态的精确母胞读数足以判定全部输入。基态 $|i\rangle$ 只给出母胞 $(i,i)$，所以每个 Kraus 算子 $K_\alpha$ 都须把它送到 $|i\rangle\otimes\xi_{\alpha i}$。令 $B_i$ 以这些 $\xi_{\alpha i}$ 为列，$G_i=B_i^*B_i$。母格 $(i,j)$ 的输出块为 $R_{ij} B_i B_j^*$，块的平方模之和为 $|R_{ij}|^2\operatorname{tr}(G_iG_j)$。等幅纯态要求所有块等重，包含对角块在内的迹都相等，故 $\|G_i-G_j\|_F=0$。相同的 Gram 矩阵给出二维幺正 $U_i$ 使 $B_i=U_iB_0$。于是全部可行信道恰为 $R\mapsto U(R\otimes\tau)U^*$，其中 $\tau=B_0B_0^*$，$U=\sum_i |i\rangle\langle i|\otimes U_i$。反过来每个块 $U_i\tau U_j^*$ 的 Frobenius 范数相同，四个子概率确实对所有输入加回母胞概率。这个九态判据采用精确概率。[受控细分的推导与反向恢复](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7414107604)
+
+若读数有误差，记八个基态中最大的总变差为 $e_B$，等幅态的总变差为 $e_U$。固定每母标签两个子标签，任意混态的母胞读数误差至多为常数倍的 $\sqrt{e_B}+e_U$，这个量级可以达到。例如取 $\tan(t/2)=1/100$ 的相位旋转，等幅态完全正确，每个基态的误差都低于 $0.02\%$，而另一个纯态的第零行概率改变了 $100/10001$，约为 $1\%$。[附录 J.2 的误差证明与两个见证](appendix-j-s02-klein64-path-sampling.md#sec-klein64-noisy-parent-probes)
 
    - **三种镜面读出至少需要多少共同噪声？** 也可以先选一面坐标镜，再尝试保留它固定的八个槽。记 $H_a$ 为该镜固定槽的 $0$–$1$ 掩码，$\Phi_a(X)=H_a\circ X$ 为逐项乘法。对三面镜选同一个完全正保迹信道 $N$，使每个 $(1-t)\Phi_a+tN$ 都能充当所选实验的成功分支，即完全正、迹不增。在三级树上，允许任意共同叶编址时，噪声的最小混合权重是 $1/4$。保持前缀时则是 $1$（手工推导）。对等幅纯态，在对称掩码中优化后三个输出最坏的负本征值幅度为 $(\sqrt{3}-1)/8$。这里的成功分支还须适用于与辅助系统纠缠的输入。三面镜的固定槽见[§30.7.3](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-3)。
 

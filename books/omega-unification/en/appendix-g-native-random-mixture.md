@@ -637,3 +637,93 @@ $$
 $$
 
 The last condition also controls the upper-bound error $\rho_T/t$. Explicitly, nonnegative partitions allow $L\le c(\log T)^d$ before the address and $L\le c\log T$ after it. Signed partitions allow $L\le c\max\{\log T,t^{(d-1)/2}(\log T)^d\}$ before the address and $L\le c\log T$ after it. One bit allows $L\le ct\log T$ in either order, still subject to $L\ge2$. These are sufficient ranges. Enough labels record any fixed finite roster exactly, consistent with the table's lower bounds containing negative error terms. All additional conclusions are written arguments within this mixture experiment.
+
+## Joint readings of mod-four passage and a squarefree denominator {#ou-native-mixture-divisibility-flags}
+
+**MODEL / ARGUED** What phase information do two divisibility flags retain? The unit-seed mod-four flag of [§15.5.3](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) is completely blind on its own; eligibility of a scalar FRACTRAN instruction at a fixed background integer retains one direction. Their joint record reveals the sole present prime's phase direction when exactly five registered primes are missing. With one missing prime the rank stays unchanged, but the mixture risk changes from cubic to quadratic. We derive the fibers from the actual guards and then apply the [classification of all partitions](#ou-native-mixture-partitions).
+
+Keep $(p_1,\ldots,p_6)=(2,3,5;7,11,13)$ and positive-sign incidence, writing
+
+$$
+u_j(s)=(1+s_j)/2,\qquad D(s)=\prod_{j=1}^6p_j^{u_j(s)},\qquad s=(A,B)\in\{-1,1\}^6.
+$$
+
+Here $u_j(s)$ is an address bit; write the phases separately as $\theta_j=\gamma\log p_j\bmod2\pi$ and $x_j=\cos\theta_j$. At seed $q=1$ the quaternion numerator is $(1+A)(1-B)=(4-2d_H,\,A-B-A\times B)$. The preceding componentwise calculation gives residue $(0,0,0,0)$ for even $d_H$ and $(2,2,2,2)$ for odd $d_H$. Let the passage flag $P=1$ denote the former case. Then
+
+$$
+\eta=2P-1=(-1)^{d_H}=\prod_{j=1}^6s_j,
+\qquad p=(1-\eta)/2\equiv\sum_{j=1}^6u_j(s)\pmod2.
+$$
+
+The scalar probe separately fixes $n>0$ and tests only the singleton program $[1/D(s)]$ at each address, defining $E_n(s)=\boldsymbol1_{\{D(s)\mid n\}}$. [OMEGA MATH §16.1](https://books.trureturing.org/omega-math/en/ch16-omega-fractran-and-nonabelian-stack.html#sec-om-ch16-scalar-fractran) explains the frozen [`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff). The [D5 wrapper](https://github.com/the-omega-institute/trureturing/blob/2c3d54d03766411aea1aa0b43b5759c028db7c25/D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.lean#L53) at the Books pin `2c3d54d03766411aea1aa0b43b5759c028db7c25` calls `Fractran.step_iff`; that commit's [dependency record](https://github.com/the-omega-institute/trureturing/blob/2c3d54d03766411aea1aa0b43b5759c028db7c25/Meta/omegamath-release.json) fixes the actual source to `omegamath@c64650600c048fead65474535c97ea3586d63c28`. Its [`Rule`, `Divides` and `Step`](https://github.com/the-omega-institute/omegamath/blob/c64650600c048fead65474535c97ea3586d63c28/src/OmegaMath/Computability/Fractran.lean#L21-L55) store positive numerator and denominator as predecessor plus one, require a quotient $q$ with $Dq=n$, and output $q\cdot1$. Thus this probe returns $\operatorname{some}(n/D)$ exactly when $E_n=1$, and $\operatorname{none}$ otherwise. Numerator $1$ creates no cancellation exception; $D=1$ returns $\operatorname{some}(n)$.
+
+Every record uses the same fixed $n$. This tests eligibility of one scalar instruction, without asserting priority in an ordered program or admissibility at an arbitrary rotor input. The mod-four flag and scalar guard are distinct rules, read on the same address in this page's preparation experiment. Keep fixed $0<a<1$ and $\beta=a/6$, the common hidden coin, independent use of the public encoder per mark, independent retention and the observed count. Each record $Y=P,E_n,(P,E_n)$ uses the full $(\gamma,Y)$ benchmark with that same $Y$.
+
+### Missing primes, score rows and exact ranks
+
+Let $M=\{j:p_j\nmid n\}$, $k=|M|$, and $v=\sum_{j\in M}e_j$, where $e_j$ is the standard basis of six-dimensional space. Since $D$ is squarefree, $E_n=1$ precisely when every missing sign is $-1$; higher prime exponents and other prime factors of $n$ do not affect eligibility. Under uniform addresses, $s\mapsto-s$ preserves $P$ and reverses every coordinate, so both rows of $P$ have $\pi=1/2$ and $b=0$. Its two hypotheses agree at every phase and every $t$. At $k=0$, $E_n$ is constant one and the joint record is also blind. For $k\ge1$,
+
+$$
+\begin{aligned}
+\pi_{E=1}&=2^{-k},& b_{E=1}&=-v,\\
+\pi_{E=0}&=1-2^{-k},& b_{E=0}&=v/(2^k-1),& K_E&=vv^\top/(2^k-1).
+\end{aligned}
+$$
+
+Present coordinates are free and balanced in the eligible fiber; the zero mean over all addresses then gives the ineligible row. Hence $K_E$ has rank one. At $k=1$ this reads exactly the missing bit. For $k\ge2$, missing coordinates in the ineligible fiber vary and have means strictly between zero and one, placing the partition in the native signed class.
+
+Label joint records by $(\eta,E)$. Dividing each fiber size below by $64$ gives $\pi_y$, and every row has score $z_y=\beta b_y\cdot x$; its mixture likelihood ratio uses $w_y,h_y$ from the [partition formula](#ou-native-mixture-partitions). For $k=5$, $r$ is the sole present coordinate.
+
+| Missing count | Joint fiber | Size | Mean row $b_y$ |
+| --- | --- | ---: | --- |
+| $0$ | $(\eta,1)$, $\eta=\pm1$ | $32$ | $0$ |
+| $1\le k\le4$ | $(\eta,1)$, $\eta=\pm1$ | $2^{5-k}$ | $-v$ |
+| $1\le k\le4$ | $(\eta,0)$, $\eta=\pm1$ | $32-2^{5-k}$ | $v/(2^k-1)$ |
+| $5$ | $(\eta,1)$, $\eta=\pm1$ | $1$ | $-v-\eta e_r$ |
+| $5$ | $(\eta,0)$, $\eta=\pm1$ | $31$ | $(v+\eta e_r)/31$ |
+| $6$ | $(+,1)$ | $1$ | $-v$ |
+| $6$ | $(+,0)$ | $31$ | $v/31$ |
+| $6$ | $(-,0)$ | $32$ | $0$ |
+
+For the rows with $1\le k\le4$, the eligible fiber at fixed parity has at least two free signs. Flipping the coordinate being averaged together with another free coordinate preserves parity, so every free-coordinate mean is zero. Each complete parity half-cube also has zero mean. Subtracting its eligible part from its $32$ addresses gives the ineligible row. At $k=5$, all five missing signs are negative and $\eta=-s_r$, leaving one eligible address $s=-v-\eta e_r$ at each parity. The other $31$ addresses sum to its negative. At $k=6$, the unique eligible address is all negative and even; all $32$ odd addresses are ineligible with mean zero. This also accounts for every empty fiber.
+
+Summing $\pi_yb_yb_y^\top$ over the table gives
+
+$$
+K_{P,E}=\begin{cases}
+0,&k=0,\\
+vv^\top/(2^k-1),&1\le k\le4,\\
+(vv^\top+e_re_r^\top)/31,&k=5,\\
+vv^\top/62,&k=6.
+\end{cases}
+$$
+
+Thus the joint ranks are respectively $0,1,2,1$. At $k=5$, $v,e_r$ are nonzero and orthogonal, and the two independent row directions are $v+e_r$ and $v-e_r$. Their zero hyperplanes cut the active plane into four open chambers. Every other informative case has one normal line. The exact one-mark sign budgets $(L_*^{\rm pre},L_*^{\rm post})$ are therefore $(2,2)$ at rank one and $(4,2)$ at rank two; a blind record needs one label.
+
+At $k=1$, every coordinate of each of the four joint fibers is fixed or balanced, so the partition remains native nonnegative. It is no longer an exact one-bit partition: another fiber with the same missing sign as the native address but opposite parity has the same positive score, giving positive nonmatches; the opposite missing sign gives negative nonmatches. Thus $K$ stays unchanged but the cubic exception disappears. For $k=2,3,4,5,6$, joint ineligible fibers have varying, unbalanced coordinates, so all these partitions are signed.
+
+### Mixture risks, finite height and the additional direction
+
+Substitution into the [uniform risk bounds](#ou-native-mixture-partition-rates) gives the following Haar scales $A_o(t,L)$ for $0<t\le1$. For the independent Binomial or Poisson count families with bounded mean used on this page, $c\Pr(J=2)A_o\le\Delta^o_{h,L}\le CA_o$, with constants independent of $t,L$ and the encoder. A fixed positive Poisson rate, or an actual two-mark mass bounded below, makes these uniformly sharp orders.
+
+| Record and background | Class and rank | Applicable budget | $A_{\rm pre}$ | $A_{\rm post}$ |
+| --- | --- | --- | --- | --- |
+| $P$, every $k$; $E_n$ or joint, $k=0$ | Blind, $0$ | $L\ge1$ | $0$ | $0$ |
+| $E_n$, $k=1$ | Exact one bit, $1$ | $L\ge2$ | $t^3L^{-2}$ | $t^3L^{-2}$ |
+| Joint, $k=1$ | Nonnegative, not one bit, $1$ | $L\ge2$ | $t^2L^{-2}$ | $t^2L^{-2}$ |
+| $E_n$, $2\le k\le6$; joint, $k=2,3,4,6$ | Signed, $1$ | $L\ge1$ | $tL^{-2}$ | $tL^{-2}$ |
+| Joint, $k=5$ | Signed, $2$ | $L\ge1$ | $\max\{tL^{-2},t^{3/2}L^{-1}\}$ | $tL^{-2}$ |
+
+The two terms in the last row cross at $L\asymp t^{-1/2}$. Signed bounds hold at every budget; the sign threshold answers when one-mark risk can be preserved exactly. Below threshold in the other informative classes, a fixed budget still has the lower bound $c_L\Pr(J=1)t$. Every record has exactly zero risk gap at $t=0$.
+
+At finite height, retain the [frozen RH, C.1 and bounded-jitter inputs](#ou-native-mixture-partition-height), with $\rho_T=C_0/\log T$. With actual two-mark mass bounded below, sufficient ranges preserving the sharp orders in the table are $\rho_T\le ct/L$ for exact one bit; $\rho_T\le c/L$ for rank-one quadratic and rank-one signed records; and $\rho_T\le c\max\{L^{-1},t^{1/4}L^{-1/2}\}$ before the rank-two joint record, with $\rho_T\le c/L$ after it. The error scales are respectively $t,t^2,t$, as in the three classes of the general partition table; the first condition also controls the one-bit upper bound $Ct^2(t+\rho_T)L^{-2}$. These are sufficient joint ranges, not assertions of unlimited resolution at a fixed finite catalogue.
+
+For a concrete background take $n=13$, so $M=\{1,2,3,4,5\}$ and $r=6$. Put $D_\eta(x)=(P_1-P_0)(\eta(s)=\eta,E_n=1\mid x)$. Each eligible cell is a singleton. Subtracting the two common-coin mixture laws directly gives
+
+$$
+D_\eta(x)=\frac{t\beta}{64}(-v\cdot x-\eta x_r),\qquad
+D_+(x)-D_-(x)=-\frac{t\beta}{32}x_r,\qquad
+D_+(x)+D_-(x)=-\frac{t\beta}{32}v\cdot x.
+$$
+
+For $t>0$, the sum and difference of the joint cells thus read the combined missing-prime direction and the sole present-prime direction, respectively. The parity marginal remains exactly blind at every phase. Under the uniform address reference law, each parity class has eligible fraction $2^{-k}$ for $k\le5$, so parity and eligibility are even independent there; the additional direction occurs in the joint scores that retain phase.

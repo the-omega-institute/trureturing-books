@@ -469,6 +469,66 @@ For $\max p\le T^{1-\delta}$ with fixed $\delta>0$, the sample separation holds 
 
 Apply the sampled estimate to each family. The band bound improves to $O(\tau_+ L C_a a_*)$ plus the boundary error. In particular $\tau=(\log L)^{-1-\nu}$ costs $o((\log L/L)^2)$ in both the central and subpower intermediate bands. The argument preserves the complex angular weights and the directed product kernels. It only estimates the indicated part of their original squared sum.
 
+#### Common translations of the actual logarithmic centers {#ou-native-prime-common-center-average}
+
+Let $S(u)$ be the retained semiprime packet with centers $x_i e^u$, the same complex angular coefficients $a_i$, the same prime selections, and the original directed $K$ and midpoint coefficients. In particular $S(0)$ is the fixed-center packet. Write $H_2=\sum_p(\log p)^2/p$ over the common ambient short-prime selection, $C_a=\sum_i|a_i|$, and $\sigma_a^2=\sum_i|a_i|^2$. For every fixed $B>0$, put $\Delta=L^B/T$. Then
+$$
+ \frac1{2\Delta}\int_{-\Delta}^{\Delta}|S(u)|^2\,du
+ \ll \frac{H_2C_a^2}{T\Delta}+O_N(L^{-N}).
+$$
+When $\max p\le T^{1-\delta}$ for fixed $\delta>0$, the same estimate holds with $\sigma_a^2$ in place of $C_a^2$. The same bounds hold on translated intervals of this length within a fixed bounded interval of $u$.
+
+Use the directed long-factor formula at $y_{ip}+u$, where $y_{ip}=\log(x_i/p)$. The arithmetic packet is, up to $O_N(L^{-N})$ uniformly in $u$,
+$$
+ -\frac{2\pi}{T}
+ \sum_{i,p}\frac{a_i h_{ip}(u)}{\sqrt p}\,F(y_{ip}+u),\qquad
+ h_{ip}(u)=\frac{c_\eta(\log p,y_{ip}+u)}{y_{ip}+u}.
+$$
+The absolute errors in the long-factor transfer and the midpoint replacement have the same bounds on these shifted centers. The frozen coefficient in each long-prime window satisfies $|h_{ip}(u)|\ll\log p/L$. For each center, Cauchy–Schwarz in $p$ costs $H_2/L^2$. The intervals $y_{ip}+[-\Delta,\Delta]$ are disjoint because successive integer short primes have logarithmic spacing at least a constant times $1/\max p$ and $\Delta \max p=o(1)$. The full-range estimate $\int_I|F(y)|^2\,dy\ll TL^2$ on a logarithmic interval of length $O(L)$ therefore bounds their integrated sum. Normalize by $2\Delta$ and combine the centers by the triangle inequality in the averaged $L^2$ norm. This proves the bound with $C_a^2$.
+
+Under the polynomial gap $\max p\le T^{1-\delta}$, distinct samples in each fixed short-axis family have logarithmic distance $\gg\exp(-O(L^{1-\epsilon_0}))/\max p$ by the rational separation above. This is much larger than $\Delta$. In each family apply Cauchy–Schwarz once over the combined list $(i,p)$, at cost $(H_2/L^2)\sum_i|a_i|^2$ in that family. The full integral of $|F|^2$ again controls all disjoint translated sample intervals. Combining the fixed number of families gives the stated improvement.
+
+The squared goal for the arithmetic packet is $o((\log L/L)^2)$. The averaged bound reaches it for $B>2$ on the whole retained range and $B>1$ on the central band. For short primes with $\log p\le C L^{2/3}$ and fixed $C$, one has $H_2\ll L^{4/3}$ and $B>1/3$ suffices. The bounds on the original angular coefficients used here are $C_a\ll(\log L)^2/L$ and $\sigma_a^2\ll(\log L)^2/L^3$. With the sharp original zero count the resulting physical scale is $V_L=(\log L)/L^2$. The translated close-cofactor deletion applies uniformly in $u$, since the ratios of the centers do not change. Subtracting those contributions gives the same averaged signed saving for the remaining squared packet outside the corresponding bands.
+
+The fixed displacement requires a local estimate over a window of order $1/T$. For example let $\psi$ be a fixed nonzero smooth nonnegative function supported in $(1/2,1)$, and set $f_T(u)=\int\psi(r)e^{iTru}\,dr$. Its value at zero is fixed and positive, while its normalized squared integral on $[-\Delta,\Delta]$ is of order $(T\Delta)^{-1}$ by Fourier scaling. Positive-height spectral support therefore allows concentration that saturates the loss from converting an average of this width into a pointwise bound. For the actual transferred packet $S^0$, a sufficient fixed-center estimate is
+$$
+ T\int_{|u|\le c/T}\bigl(|S^0(u)|^2+T^{-2}|\partial_u S^0(u)|^2\bigr)\,du
+     =o((\log L/L)^2)
+$$
+for a fixed $c>0$, by the one-dimensional point evaluation inequality. The common-translation bounds establish the estimates above at larger widths.
+
+##### Averaging a selected set of exact lags
+
+For $\max p\le T^{1/2-\delta}$, the common translation of width $\Delta=T^{-1/2}$ also controls any fixed selection of ordered short-prime and center pairs in the original quadratic packet. Its signed average against a smooth unit-mass window $\Delta^{-1}\chi(u/\Delta)$ is $O(T^{-1/4}L^{C_0})$ for a fixed $C_0$. The selection can, for example, require the actual rational address lag to lie outside the deleted bands. For a restriction on the exact long cofactor ratio, the same conclusion holds with the earlier $O_N(L^{-N})$ error for each fixed-width band boundary.
+
+To see this, put
+$$
+ C_\Delta(y,d)=\frac1{T^2}\int_{\mathbb R}
+ \frac1\Delta\chi\!\left(\frac{u}{\Delta}\right)
+           F(y+u+d)\overline{F(y+u)}\,du .
+$$
+The smooth function $\chi$ has fixed compact support. The coefficient of $e^{i\gamma d}$, per occurrence of $\gamma$, has absolute value $O(L/(T^2\Delta))$. Indeed its sum over $\gamma'$ uses the factor $\widehat\chi(\Delta(\gamma-\gamma'))$. The unit-interval zero count is $O(L)$, and rapid decay sums these intervals over a width $O(1/\Delta)$. A $y$ derivative costs one further factor $\Delta^{-1}$ in this estimate, and a $d$ derivative costs $O(T)$. The full-interval Montgomery estimate applied in $d$ therefore gives
+$$
+ \int_J|\partial_d^j\partial_y^k C_\Delta(y,d)|^2\,dd
+      \ll T^{2j-3}L^4\Delta^{-2-2k}
+      \quad (j,k=0,1)
+$$
+uniformly in $y$ for $|J|=O(L)$. The one-dimensional point evaluation bound on a scale $\Delta$ in $y$, integrating the resulting terms over its $O(L)$ range, gives
+$$
+ \int_J\sup_y|\partial_d^j C_\Delta(y,d)|^2\,dd
+        \ll T^{2j-3}L^5\Delta^{-3}.
+$$
+For any set $\mathcal D$ of lags separated by a fixed multiple of $1/T$, disjoint intervals of this length in $d$ give
+$$
+ \sum_{d\in\mathcal D}\sup_y|C_\Delta(y,d)|^2\ll\frac{L^5}{T^2\Delta^3}.
+$$
+
+The exact lags are $d=\log(x_i/x_j)+\log(p'/p)$. Consider one ordered pair of short-axis families. For different lags the ratio of their exponentials is supported on the fixed basis primes times a ratio of two products of short primes. Its reduced numerator and denominator are at most $\exp(O(L^{1-\epsilon_0}))(\max p)^2$ by the same-family center-height bound. Hence distinct lags satisfy the required separation. Equal lags determine the center ratio and the reduced short-prime ratio separately, by valuations at the disjoint prime sets.
+
+For each center ratio $r$, set $B_r=\sum_{x_i/x_j=r}|a_i a_j|$. Convolution on the multiplicative lattice of the fixed basis primes gives $\|B\|_2\le C_a\sigma_a$. The squared-summable weights of distinct short-prime ratios are bounded in norm by $O(H_2/L^2)$, using $|h_{ip}|\ll\log p/L$ and uniqueness of $p'/p$ for $p\ne p'$. The single class $p=p'$ also costs $O(H_2/L^2)$. Thus the grouped lag weights have $\ell^2$ norm at most $O(C_a\sigma_a H_2/L^2)$. Removing arbitrary pairs only reduces this absolute norm. Cauchy–Schwarz with the sampled covariance bound gives $O(T^{-1/4}L^{C_0})$ at $\Delta=T^{-1/2}$, summing the fixed number of family pairs.
+
+The midpoint coefficient can be frozen for this argument at the unshifted $y_{ip}$ before applying the transfer. Its change per supported product is $O(L^C(\Delta+A/T))$ by the existing midpoint derivative bound. The absolute integer counts give total replacement error $O(L^C(\Delta+(\max p)/T))$ over all $(i,p)$. The sum of absolute packet contributions is polylogarithmic in $T$ by the same counts. Consequently replacing each factor in a selected quadratic sum preserves the stated power bound. Passing from a rational-lag mask to a restriction on the exact cofactor ratio adds the earlier boundary error, uniformly in $u$, because the common translation cancels from center ratios.
+
 #### The weighted mass of selected short primes
 
 Let $L=\log T$ and $V_L=L^{-2}\log L$. Use the original centers $x_m$, angular coefficients $a_m$, directed kernel, and retained midpoint multiplier $\eta$. For a fixed selection $\mathcal P$ of short primes with $e^W\le p\le T e^{-W}$, where $W/\log L\to\infty$ and $W=o(L)$, write $H_2(\mathcal P)=\sum_{p\in\mathcal P}(\log p)^2/p$. The physical contribution satisfies
