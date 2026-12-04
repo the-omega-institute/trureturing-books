@@ -276,6 +276,36 @@ $$
 $$
 对极限长度上限上的纯腿系数微分，导数符号由该多项式给出。如腰部经向中腿情形，其导数严格为负，在零和一两端的函数值异号。锐首项值是在 $s=s_e$ 和 $m=(1-s_e)^2$ 处的系数，可由严格设计逼近。系数沿 $e$ 严格增大，而 $R_{\mathrm{eff}}=h-1/(2\cos\lambda_0)$ 随 $|\lambda_0|$ 增大而减小，故锐值随绝对纬度严格降低。非零纬度趋近零时，极限为腰部经向中腿值 $(0.00209484,0.00209486)$ 内的数。零纬度使倾斜支可行，较大值落在 $(0.02032509493820270,0.02032509493820285)$。这些都是趋于正则点的路线族极限。
 
+## 用定向极投影区分八条同钟路线 {#ou-waist-signed-latitude-readout}
+
+`MODEL / ARGUED` 固定有序端点 $A,E$（$-1<A\cdot E<1$）、总角长 $L$ 和从 $E$ 沿劣大圆弧回到 $A$ 的闭路输运角 $\phi\in(-\pi,\pi)$，以绕 $A$ 的右手方向为正。考虑三条开路腿 $(a,b,c)\in(0,\pi/2)^3$ 及两个带符号直角 $\epsilon,\eta\in\{-1,1\}$。这是[腰面四支反演](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)的有向读数。令 $B=b/2$、$U=(L-b)/2$、$d=-\epsilon\eta$、$D=(a+dc)/2$、$J=(a-dc)/2$。在起点径向为 $i$、首腿切向为 $j$ 的标架中，记 $Z(x)=\cos(x/2)+k\sin(x/2)$。开路输运的正标量提升是 $Z(a)(\cos B-\epsilon j\sin B)Z(dc)$。去掉直接劣弧的旋转，可从端点和闭路角读出其标量分量 $w$ 和径向分量 $s$：
+
+$$
+\begin{aligned}
+w&=\cos B\cos D=\sqrt{(1+A\cdot E)/2}\,\cos(\phi/2),\\
+s&=\epsilon\sin B\sin J=\sqrt{(1+A\cdot E)/2}\,\sin(\phi/2).
+\end{aligned}
+$$
+
+设 $\kappa=\cos(L/2)$。异向转弯时 $D=U$，故 $\cos(b-L/2)=2w-\kappa$，外腿是 $U\pm J$，其中 $\sin J=s/(\epsilon\sin B)$。同向转弯时 $J=U$，故 $\cos(b-L/2)=\kappa+2|s|$，两转均取 $\operatorname{sgn}s$，外腿是 $U\pm D$，其中 $\cos D=w/\cos B$。只保留正锐角解并按有序路线计数。给定一个合格解，绕 $A$ 的旋转把原始终点唯一配准到 $E$。
+
+在同一个正则纬面 $u$ 重走角向顶点。采用度量 $du^2+f(u)^2g_{S^2}$，其中 $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$、$|u|<\pi/(4\sqrt2)$。令 $\lambda=-f'(u)$，从有向单位子午向量出发，把该方向在每点与角向径矢作等距识别。沿一段角长 $\ell$ 的大圆方向，单位子午向量 $m$、角向切向 $T$ 满足 $\nabla m=f'T$、$\nabla T=-f'm$（按角弧长求导），大圆极平行。平行向量在移动标架中转过 $\lambda\ell$，标架转过 $\ell$，故识别后的开路输运 $P_\lambda$ 逐腿绕其大圆极转过 $(1+\lambda)\ell$。在拐点连续携带向量。令 $K=(A\times E)/\lVert A\times E\rVert$，读末端的子午投影 $R=E\cdot P_\lambda A$，另沿腰面开路输运后的定向极读取 $S=(P_0K)\cdot P_\lambda A$。同一组有向闭路数据给出同一根探测轴 $P_0K$。
+
+把每腿的额外旋转拉回起点，可将 $P_0^{-1}P_\lambda$ 提升为 $Z(dc\lambda)[\cos(\lambda B)-\epsilon j\sin(\lambda B)]Z(a\lambda)$。若标量与径向分量为 $v_0,v_i$，则 $R=2(v_0^2+v_i^2)-1$，其中 $v_0=\cos(\lambda B)\cos(\lambda D)$、$v_i=-\epsilon\sin(\lambda B)\sin(\lambda J)$。因此固定中腿时，同向分支的外腿交换和异向分支的首转改号均不改变 $R$。
+
+`NUM` 取 $L=120^\circ$、$A\cdot E=73/625$、$\phi=2\arctan(5/18)$，即 $(w,s)=(18/25,1/5)$。两种转法的中腿余弦方程右端分别为 $47/50,9/10$。四根约为 $34.158067^\circ,40.051556^\circ,79.948444^\circ,85.841933^\circ$，每根有两条合格的有序路线。取 $\lambda=1/2$，区间计算给出四种中腿的子午投影最小间隔大于 $0.000114$，八条路线的定向投影最小间隔大于 $0.001166$。在目录、纬面与探测轴都精确时，确定性标量误差严格小于相应最小间隔的一半即可唯一识别。达到一半时，最近两项可以报告同一个中点。
+
+`ARGUED / NUM` 取相同 $L$ 而令 $A\cdot E=23/625$、$\phi=0$。正腿只允许异向转弯且 $a=c=U$，两根 $b,L-b$ 交换 $B,U$。此时 $R=2\cos^2(\lambda B)\cos^2(\lambda U)-1$，故四路在每个正则纬面的子午投影都相同。在 $\lambda=1/2$，四路定向投影分别落在下列四个区间中，每组对应一条路线。
+
+$$
+(-4073814,-4073813),\quad (-2752307,-2752306),\quad
+(2752306,2752307),\quad (4073813,4073814)
+$$
+
+区间端点以 $10^{-8}$ 为单位。这四路的腰面闭路输运均为零，带符号的纬面投影仍逐路有别。[有向反演、输运乘积与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324894376)
+
+在超静态模型 $-dt^2+g_B$ 中取光速为一，理想转弯瞬时完成且无停留。每个纬面内各路等长，按共同恒定亚光速 $0<v<1$ 行进，固有时均为 $f(u)L\sqrt{1-v^2}/v$，其中 $L$ 用弧度。用同一批由 [@thm-ou-ch03-imported-rh] 给出的临界线纵标编码这只钟时，$e^{i\gamma\tau}$ 在各路逐零点相等。
+
 ## 腰球面连续两次直角所需的最小素数幂分母 {#ou-prime-power-waist-turns}
 
 `ARGUED` 固定奇素数 $p$ 和实际腰球面的登记直角坐标系。腰球面的诱导度量是半径 $(\sqrt2-1)/2$ 的圆球度量，反射保证它是体内的全测地子流形。各段取夹角严格在零与 $\pi/2$ 间的短弧。在坐标分母整除 $p^k$ 的方向壳中，能容纳连续两次直角转弯的最小 $k$ 恰为二。 [腰球面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
