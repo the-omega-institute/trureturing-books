@@ -795,3 +795,51 @@ At $q=1$ with reliable $P$, omit the prime-$13$ read at $n_6=2310$ and recover i
 The [partition risk bounds](#ou-native-mixture-partition-rates) therefore apply with the bilateral, nonnegative, non-bit record and $d=6$. For fixed $0<a<1$, $0<t\le1$, and a positive Poisson rate, the pre-address Haar gap for $L\ge94572$ is $\Theta(t^2L^{-1/3})$, and the post-address gap for $L\ge2$ is $\Theta(t^2L^{-2})$. The independent Binomial or Poisson families of bounded mean retain the original lower bound's actual factor $\Pr(J=2)$. Finite height inherits the [RH, Landau and bounded-jitter conditions](#ou-native-mixture-partition-height), with error scale $t^2\rho_T^2$ and $\rho_T=C_0/\log T$. With actual two-mark mass bounded below, sufficient ranges preserving the orders are $L\le c(\log T)^6$ before the address and $L\le c\log T$ after it. At $t=0$ the hypotheses agree and every risk gap is zero.
 
 This transfer concerns the experiment retaining the decoded address. If raw corrupted strings are also delivered, the same equivalence follows under the additional assumption of a known channel depending only on the address and having the same law under both hypotheses. For several marks this assumption applies to the joint channel given all addresses. The deterministic probe budgets themselves require neither RH nor a phase law. Finite-height risk conclusions retain the original theorem's arithmetic and statistical assumptions.
+
+## Adaptive reads and the exact role of reliable parity {#ou-native-mixture-adaptive-probe-budget}
+
+**MODEL / ARGUED** Choosing each probe from earlier replies can reduce the worst-case cost of correcting the full gate address. Without parity, the exact budget falls from the fixed list's $6(2e+f+1)$ to $7e+6+f$. Extra reliable parity lowers the adaptive budget to $6e+5+f$, while optional, counted and corruptible mod-four reads cannot lower the total ordinary-read budget. We give a written proof for all nonnegative integers $e,f$.
+
+Keep the six registered primes, the scalar singleton instruction $[1/D(s)]$ with eligibility bit $E_M(Z)=\boldsymbol1_{\{M\subseteq Z\}}$, and the unit-seed quaternion mod-four flag $P(Z)=\boldsymbol1_{\{|Z|\text{ is even}\}}$. The unknown $Z$ stays fixed throughout a mark. Each eligibility query resets to its prescribed background $n_M$ and reports eligibility alone, without feeding a previous FRACTRAN output into the next query. Every positive integer background still corresponds to some $M\subseteq[6]$. A deterministic strategy chooses its next query or stops using only earlier bits, erasures and extra reliable $P$ if supplied. It must decode exactly for every address and transcript with at most $e$ wrong nonerased bits and $f$ marked erasures. The budget is worst-case decision-tree depth.
+
+| Parity available | Minimum total ordinary reads |
+| --- | --- |
+| No parity read | $6(e+1)+e+f=7e+6+f$ |
+| Extra reliable $P=0$ or $P=1$, exact separately | $5(e+1)+e+f=6e+5+f$ |
+| Optional ordinary $P$ chosen adaptively, sharing the corruption budget | $6(e+1)+e+f=7e+6+f$ |
+
+The reliable flag is outside the counted and corruptible reads. The third row permits omitting $P$ entirely and counts each actual mod-four query as one ordinary read.
+
+**An attaining schedule.** Inspect the six singleton eligibility probes in turn, repeating each until one value occurs $e+1$ times among its nonerased replies. This value is correct because at most $e$ replies in total are wrong. Each coordinate collects exactly $e+1$ correct replies, all excess wrong replies total at most $e$, and erasures total at most $f$. This proves the upper bounds in the first and third rows. With reliable parity inspect any five coordinates and recover the sixth from $P$, giving the second upper bound.
+
+**A lower bound when each query isolates at most one candidate.** Suppose a restriction has $N\ge2$ candidates and every legal query is constant on them or distinguishes one candidate from all the others. Call the others' common answer ordinary and the isolated candidate's answer exceptional, allowing numerical polarity to vary with the query. Every exact strategy of bounded depth requires at least
+
+$$
+f+(N-1)(e+1)+e
+$$
+
+reads. First return $f$ erasures, leaving every candidate feasible. Then return ordinary answers to nonconstant queries and truthful answers to constants. Let $c_i$ count nonerased queries isolating candidate $i$. Candidate $i$ has discrepancy count exactly $c_i$ on this path, so it remains feasible while $c_i\le e$. Until $N-1$ distinct candidates have reached count $e+1$, at least two candidates remain feasible and the strategy cannot stop. Bounded depth therefore forces this path to reach a query about to eliminate the $(N-1)$st candidate.
+
+Just before that pivotal query, call its candidate $i$ and the other feasible candidate $j$. Already $N-2$ candidates have each been isolated at least $e+1$ times, $c_i=e$, and $c_j=r\le e$. From the pivotal query onward, answer truthfully for address $i$. Address $i$ has exactly $e$ earlier errors and no later errors. Candidate $j$ has $r$ earlier discrepancies and gains at most one per further query, so eliminating it requires at least $e-r+1$ suffix queries. Including the pivotal query, the prefix and suffix together require at least
+
+$$
+f+(N-2)(e+1)+e+r+(e-r+1)
+=f+(N-1)(e+1)+e.
+$$
+
+The entire final transcript comes from the single fixed true address $i$, with $e$ errors and $f$ erasures. Constants only add length. The argument includes $N=2$, $e=0$ and $f=0$ and does not assume queries can split arbitrary subsets of candidates.
+
+**Witnesses for the three modes.** Without parity restrict to the seven addresses $\varnothing,\{1\},\ldots,\{6\}$. A singleton mask $M=\{i\}$ isolates $\{i\}$ and every other eligibility query is constant. Ordinary $P$ isolates $\varnothing$, so allowing adaptive mod-four queries preserves the same $N=7$ lower bound. Both modes therefore require $6(e+1)+e+f$.
+
+For the odd class with reliable $P=0$, take the six addresses $\{1\},\ldots,\{6\}$. Every eligibility query is constant or isolates one address. For the even class with reliable $P=1$, fix reference coordinate $6$ and take $\varnothing$ and the five addresses $\{6,i\}$ for $1\le i\le5$. Mask $M=\{6\}$ isolates the empty set with answer zero. Masks $M=\{i\}$ and $\{6,i\}$ isolate their pair with answer one. The empty mask $M=\varnothing$ is constant one and every other query is constant zero. Each class has $N=6$, giving $5(e+1)+e+f$ separately. Additional counted ordinary copies of $P$ are constant within either known class and cannot improve this lower bound.
+
+To compare with the [fixed-list budgets](#ou-native-mixture-probe-budget), retain $q=2e+f+1=2h+o$ with $o\in\{0,1\}$. Without parity the saving is $5(e+f)$. With reliable parity the fixed budget is $B=6h+5o=3q+2o$, so the saving is
+
+$$
+B-(6e+5+f)=2f-2+2o
+=\begin{cases}2f,&f\text{ is even},\\2(f-1),&f\text{ is odd}.\end{cases}
+$$
+
+Thus with reliable parity, flips alone or at most one erasure give no adaptive saving, while $f\ge2$ gives a strict saving. For one flip and no erasure, no parity needs $13$ reads against the fixed list's $18$, and either reliable parity class needs $11$ under both schedules. For no flip and one erasure, no parity needs $7$ against $12$, while reliable parity needs $6$ under both schedules. The noiseless boundaries are six and five reads, respectively.
+
+**The phase experiment after decoding.** The schedules realize $\widehat S=S$ pointwise for every admissible transcript, including errors correlated across marks. Retain only the decoded record $Y=S$. Give the phase encoder exactly the original experiment's inputs, with the address disclosed at its prescribed time in the chosen pre-address or post-address order. This gives the same full record $(\gamma,S)$ and compressed record $(\ell,S)$ as the [fixed-list risk transfer](#ou-native-mixture-probe-budget). Query histories and read counts are not delivered as extra observations. Keep the original iid preparations, independent fresh use of the common kernel per mark, independent retention, the same observed independent count, and the actual $\Pr(J=2)$ factor. Full and encoded risks thus equal their original experiments exactly under both Haar and finite height, with the original RH, Landau and bounded-jitter inputs retained at finite height. Read budgets are per mark and change neither retention nor phase sampling. The deterministic budget theorem itself needs no phase hypothesis.
