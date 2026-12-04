@@ -3190,6 +3190,39 @@ def verify_commuting_clock_ports():
     assert double==tuple(squared(midpoint)*j for j in endpoint)
     print('observer swap midpoint',*(int(i) for i in midpoint),'ternary double',*(int(i) for i in double))
 
+    def transport(a, b, c):
+        inv = (b[0], *(-v for v in b[1:]))
+        return hamilton(hamilton(a, inv), c)
+
+    start, anchor, direction = (1,1,0,0), (1,0,0,0), (0,0,1,0)
+    transported = swap(transport(start, anchor, direction))
+    reverse = transport(swap(direction), swap(anchor), swap(start))
+    forward = transport(swap(start), swap(anchor), swap(direction))
+    def dot4(a, b):
+        return sum(x*y for x,y in zip(a,b))
+    assert dot4(transported,reverse)**2 == squared(transported)*squared(reverse) > 0
+    assert squared(forward) > 0 and dot4(transported,forward) == 0
+
+    def pair_statistics(scale):
+        ray = (scale,-1,scale,1)
+        assert all(dot4(ray,signed(word,ray)) == 0 for word in ('003','012','120','300'))
+        def correlation(word):
+            return dot4(ray,signed('003',signed(word,ray)))/squared(ray)
+        agreement = (1+correlation('300'))/2
+        assert agreement == scale**2/(1+scale**2)
+        return agreement,correlation('120')
+
+    marks = tuple(map(Fraction,(1,'9/8','5/4')))
+    (p0,z0),(pm,zm),(p1,z1) = map(pair_statistics,marks)
+    mix = (pm-p0)/(p1-p0)
+    assert (1-mix)*z0+mix*z1 < zm
+    a,b = marks[0],marks[-1]
+    fidelity = (1+a*b)**2/((1+a*a)*(1+b*b))
+    assert fidelity == (1+a*b)**2*(1-p0)*(1-p1) == Fraction(81,82)
+    print('observer parity agreements',p0,pm,p1,'fidelity',fidelity,
+          'mixture and single-mark second correlation',(1-mix)*z0+mix*z1,zm)
+
+
     from flint import acb
     G = (arb(16385)/16384)**4096
     length = G.log()
@@ -3206,6 +3239,36 @@ def verify_commuting_clock_ports():
         response = abs(excess_transform(root))
         assert response > lower > 0
         print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
+
+
+def verify_centered_clock_residues(aperture, zmean, vmean):
+    """Certify residues of the same centered means used by the decision test."""
+    from flint import acb
+    width = aperture-1
+    log_end = aperture.log()
+    def integrate(root):
+        def component(t, real_axis):
+            g=t.exp()
+            coordinate=2*g/(1+g*g) if real_axis else (g*g-1)/(1+g*g)
+            return (root*t).exp()*(coordinate-(zmean if real_axis else vmean))
+        return tuple(acb.integral(lambda t, analytic: component(t,axis),0,log_end)
+                     for axis in (True,False))
+
+    assert all(value.contains(0) for value in integrate(acb(1)))
+    squared_norm=arb(0)
+    last_ordinate=arb(0)
+    for index,root in enumerate(acb.zeta_zeros(1,16),1):
+        assert root.imag > last_ordinate
+        last_ordinate=root.imag
+        kz,kv=integrate(root)
+        squared_norm += 2*(abs(kz)**2+abs(kv)**2)
+        if index==1:
+            determinant=kz.real*kv.imag-kz.imag*kv.real
+            assert abs(determinant)>arb('0.00000313678')
+            print('first centered clock response determinant',determinant.str(14))
+    lower=squared_norm.sqrt()/(2*width)
+    assert lower>arb('0.0637483')
+    print('32 centered zero modes, limsup of sqrt(X) times trace distance exceeds',lower.lower().str(14))
 
 
 def verify_clock_sheets():
@@ -3255,6 +3318,7 @@ def verify_clock_sheets():
     from math import prod
     certify_stability()
     verify_commuting_clock_ports()
+    verify_centered_clock_residues(G,zbar,vbar)
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
@@ -3312,6 +3376,13 @@ def verify_clock_sheets():
         rho = arc_density(vsum/mass,zsum/mass,z2sum/mass,vzsum/mass)
         actual = frobenius(rho-limit)
         bound = 2*turn*E/mass
+        delta_z,delta_v=zsum/mass-zbar,vsum/mass-vbar
+        distance=(delta_z**2+delta_v**2).sqrt()/2
+        native_success=arb(1)/2+max(abs(delta_z),abs(delta_v))/4
+        assert 0 < distance < turn*E/mass and native_success < (1+distance)/2
+        print('source discrimination',x,'trace distance',distance.str(13),
+              'explicit RH upper',(turn*E/mass).str(13),'single native success',native_success.str(13),
+              'one-bit calibrated success',((1+distance)/2).str(14))
         rank_floor = 18*(width/(5*(1+G*G)))**6 * prod(y/mass for y in groups)
         assert rho.det() > rank_floor > 0 and actual < bound
         print('prime density',x,'determinant',rho.det().str(12),'three-interval lower',rank_floor.str(12),
