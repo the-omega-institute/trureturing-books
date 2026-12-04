@@ -148,3 +148,171 @@ $$
 Under the common midpoint map, the event of $K$ erased symbols has probability $(1-p_T)^K$ and identical conditional raw laws under both hypotheses, including the disclosed ordinates: erasure probability $1-p_T$ is independent of $\gamma$. Therefore $R^*_{T,K}\ge(1-p_T)^K/2$ also for this instrument. Since $-\log(1-p)\le3p/2$ for $0\le p\le1/3$, a bounded subsequence of $K_Tp_T$ prevents risk from tending to zero. For positive rows and distinct profiles with $a>0$, disclosed-ordinate consistency is therefore equivalent to $K_Tp_T\to\infty$. For the hidden instrument with $\delta\ne0$, the affinity and Gaussian limits show instead that consistency is equivalent to $K_Tp_T/\log^2T\to\infty$ (apply them on bounded subsequences for necessity). At a common center with opposite nonzero detunings, the leading hidden means agree because sinc is even, yet the disclosed profiles remain distinct. The disclosed result applies there; the hidden unequal-$\beta$ theorem does not. If $a=0$, both instruments have identical laws under the common channel and minimax risk $1/2$ for every budget. Recording the ordinate is an additional model resource; these statistical conclusions do not construct a physical sampler or readout.
 
 `CERT` **Finite probability control.** At $v=i,n=2,\epsilon=4/5$, $p=1/15$. Use rational surrogate biases $\theta_0=-1/5$, $\theta_1=1/3$. On denominator $450$, the common midpoint channel has 26 raw records: 20 singleton weights $(15,15)$, four erased midpoint weights $(30,30)$, one safe positive weight $(12,20)$, and one safe negative weight $(18,10)$, listing hypothesis-zero/one numerators. The ternary weights are $(420,420),(12,20),(18,10)$. For each $K=0,1,2,3,4$, enumerate raw sequences and ternary sequences, multiply their integer weights, sum the smaller of the two hypothesis products, and divide by $2\cdot450^K$. Grouping instead by $(J,S)$ in the displayed binomial formula gives exactly the same rational risk; at $K=1$ it is $221/450$. This recipe reproduces the finite control with integer arithmetic. It checks the probability reduction for these surrogate biases, without identifying them with an actual finite zeta roster or certifying the asymptotic theorem.
+
+## Finite interval labels and one phase-contrast bit {#ou-general-axis-zero-height-labels}
+
+`MODEL / ARGUED` An interval label retains an average phase contrast within each height band. A comparison bit can instead retain the sign of the pointwise contrast. We keep the independent, with-replacement draws, shared geometry and noise of the [hidden/disclosed experiment](#ou-general-axis-hidden-zero-testing), including its robust $Y$, and the candidate curves $c_i(\gamma)=\cos(\gamma\log x_{i,T})$. The [guard and phase-weight model](appendix-g-norm-five-general-axis.md#ou-general-axis-guard-and-landau) specifies these curves; a new label is an additional recorded resource.
+
+**Theorem (finite labels and phase contrast).** Let $B=B_T(\gamma)$ be a known deterministic finite-valued label, with the same encoding under both hypotheses. Conditioning on $B$, the common midpoint kernel in step 1 above recovers the raw first-axis/companion channels from $(B,Y)$ under its least favorable noise map. It does not recover the latent ordinate. Thus their $K$-trial Bayes risk equals the minimax risk of recording $(B,H_v(A),z)$.
+
+For a fixed partition $0=t_0<t_1<\cdots<t_m=1$, set $I_j=(t_{j-1},t_j]$, $w_j=t_j-t_{j-1}>0$, and record $B=j$ when $\gamma/T\in I_j$. Write
+
+$$
+N_j(T)=N(t_jT)-N(t_{j-1}T),\qquad
+\pi_j=\frac{N_j(T)}{N(T)},\qquad
+\theta_{i,j}=a\mathbb E[c_i(\gamma)\mid B=j],\qquad
+b_{i,j}=\frac{1+\theta_{i,j}}2.
+$$
+
+At $\pi_j=0$, choose arbitrary unused $\theta_{i,j}\in[-1,1]$. Then $\pi_j\to w_j$ by the zero count, and the exact one-trial law is
+
+$$
+P_i(B=j,Y=s)=\frac{p\pi_j}{2}(1+s\theta_{i,j})\quad(s=\pm1),\qquad
+P_i(B=j,Y=0)=\pi_j(1-p).
+$$
+
+Let $J_j$ count active signs in bin $j$, and $J_{\mathrm e}$ count all erasures. These counts are hypothesis-independent:
+
+$$
+(J_1,\ldots,J_m,J_{\mathrm e})\sim
+\operatorname{Multinomial}(K;p\pi_1,\ldots,p\pi_m,1-p).
+$$
+
+Given these counts, the positive counts are independent $S_j\sim\operatorname{Bin}(J_j,b_{i,j})$. With the binomial mass $B_{k,b}(s)$ defined above, the exact minimax risk is
+
+$$
+R^{*,B}_{T,K}=\frac12\mathbb E_J
+\sum_{s_1=0}^{J_1}\cdots\sum_{s_m=0}^{J_m}
+\min\left\{\prod_{j=1}^m B_{J_j,b_{0,j}}(s_j),
+\prod_{j=1}^m B_{J_j,b_{1,j}}(s_j)\right\}.
+$$
+
+This includes zero weights, $p=0$, $K=0$, and equal conditional biases. Erased bin labels carry no hypothesis information; conditional on erasure they have the common probabilities $\pi_j$.
+
+Assume the same RH and [C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). For fixed prime powers $q_i$, take $x_{i,T}=q_i\exp(u_{i,T}/T)$ with $u_{i,T}\to u_i$, and put $A_i=a\Lambda(q_i)/\sqrt{q_i}$. A candidate with a fixed non-prime-power base has $A_i=0$ instead. In that case its $u_i$ may be set to zero. Then
+
+$$
+\log T\,\theta_{i,j}\longrightarrow
+-\frac{A_i}{w_j}\int_{I_j}\cos(u_i t)\,dt.
+$$
+
+Define the continuous limiting contrast and its bin averages by
+
+$$
+f(t)=A_0\cos(u_0t)-A_1\cos(u_1t),\qquad
+d_j=\frac1{w_j}\int_{I_j}f(t)\,dt,\qquad
+E=\sum_{j=1}^m w_jd_j^2.
+$$
+
+For every $\kappa\in[0,\infty)$, including $E=0$,
+
+$$
+\frac{K_Tp_T}{\log^2T}\longrightarrow\kappa
+\quad\Longrightarrow\quad
+R^{*,B}_{T,K_T}\longrightarrow\Phi\!\left(-\frac{\sqrt{\kappa E}}2\right).
+$$
+
+If this ratio tends to infinity and $E>0$, the risk tends to zero. When all bin averages agree to leading order ($E=0$), no conclusion at a diverging ratio is asserted.
+
+**Proof for interval labels.** Condition the step-1 reduction on each label: its safe representatives and erased raw records have the same common conditional kernels, with $\theta_i$ replaced by $\theta_{i,j}$. Unused branches can again be assigned arbitrarily. The kernel outputs the raw channels, leaving the label unchanged; no ordinate is simulated. Robust decoding gives the matching upper bound for every allowed correlated noise. Under the midpoint map, the common bin labels, positions and orders can be grouped by the active counts and positive counts, giving the finite formula.
+
+For each positive fixed endpoint $t_j$, apply C.1 at height $t_jT$ to the **same** $x_{i,T}$, take real parts under RH and divide by $\sqrt{x_{i,T}}$. Subtract the endpoint sums. The main term is
+
+$$
+-\frac{a\Lambda(q_i)T}{2\pi\sqrt{x_{i,T}}}
+\int_{t_{j-1}}^{t_j}\cos(u_{i,T}t)\,dt.
+$$
+
+At cutoff zero both the zero sum and its integral vanish exactly; no C.1 estimate at height zero is needed. The finitely many positive endpoints have errors $O(\log^2T)$ before normalization. Since $N_j(T)\sim w_jT\log T/(2\pi)$, division by $N_j(T)$ proves the conditional limit and $\theta_{i,j}=O(1/\log T)$ uniformly over the fixed bins. For a fixed non-prime-power $x$, the nearest-prime-power frequency $\log(x/q)$ is nonzero and its endpoint integrals are bounded, so the same limit is zero.
+
+Put $\Delta_j=\theta_{1,j}-\theta_{0,j}$ and $D_T=\sum_j\pi_j\Delta_j^2$. Then $\log^2T\,D_T\to E$. Summing the rationalized affinity identity from step 2 over bins gives the one-trial affinity $\mathcal A_T$:
+
+$$
+1-\mathcal A_T=\frac p8\sum_j\pi_j\Delta_j^2(1+o(1))
+=\frac p8D_T(1+o(1)).
+$$
+
+The relative error is uniform over these fixed bins and over $p$, with zero differences contributing exactly zero. The earlier product-affinity bounds prove the limit $1/2$ when $KpD_T\to0$ (in particular any finite $\kappa$ with $E=0$), and consistency when $KpD_T\to\infty$.
+
+For $0<\kappa E<\infty$, let $\ell$ be the one-trial log likelihood of hypothesis one against zero: it is zero on erasure and equals $\log((1+s\theta_{1,j})/(1+s\theta_{0,j}))$ on $(j,s)$. Eventually all conditional biases are interior. To check its moments directly, for $h_i=\theta_{i,j}$ and $d=h_1-h_0$, differentiate the conditional mean with respect to the other bias:
+
+$$
+\begin{aligned}
+\mathbb E_0[\ell\mid j,\mathrm{active}]
+&=-\int_{h_0}^{h_1}\frac{v-h_0}{1-v^2}\,dv
+=-\frac{d^2}{2}(1+O(\log^{-2}T)),\\
+\mathbb E_1[\ell\mid j,\mathrm{active}]
+&=\int_{h_0}^{h_1}\frac{h_1-v}{1-v^2}\,dv
+=\frac{d^2}{2}(1+O(\log^{-2}T)),\\
+\operatorname{Var}_i(\ell\mid j,\mathrm{active})
+&=(1-h_i^2)\bigl(\operatorname{arctanh}h_1-
+\operatorname{arctanh}h_0\bigr)^2
+=d^2(1+O(\log^{-2}T)).
+\end{aligned}
+$$
+
+These formulas also hold for negative $d$, using oriented integrals. Conditional means are $O(d^2)$; the variance of their mixture across bins and erasure is $O(p\sum_j\pi_j\Delta_j^4)=O(pD_T/\log^2T)$, hence also $O(p/\log^4T)$. Conditioning therefore yields
+
+$$
+\mathbb E_i\ell=\frac{2i-1}{2}pD_T(1+o(1)),\qquad
+\operatorname{Var}_i\ell=pD_T(1+o(1)).
+$$
+
+Taylor expansion of the log gives $|\ell-\mathbb E_i\ell|=O(1/\log T)$ uniformly, including erasure. The total variance tends to $\kappa E>0$, so these centered independent bounded increments satisfy scalar Lindeberg. Consequently their sum has limiting law $\mathcal N((2i-1)\kappa E/2,\kappa E)$. Thresholding at zero gives the stated Gaussian risk. This completes the finite-$\kappa$ cases and, with affinity, the asserted infinite case.
+
+**Refining intervals and a single split.** Cauchy--Schwarz on every subdivided interval shows that refinement increases $E$: these are the squared $L^2[0,1]$ norms of the interval-average projections of $f$. Uniform continuity of $f$ gives
+
+$$
+E\longrightarrow\int_0^1 f(t)^2\,dt
+\quad\text{as the mesh of fixed partitions tends to zero}.
+$$
+
+This is a limit of energies after the fixed-partition asymptotics, not a claim for partitions varying with $T$. For a single monotone split at $r\in(0,1)$, set $F(r)=\int_0^r f(t)\,dt$ and $M_f=F(1)$ (distinct from the word count $M$ above). Then
+
+$$
+E=\frac{F(r)^2}{r}+\frac{(M_f-F(r))^2}{1-r}
+=M_f^2+\frac{[F(r)-rM_f]^2}{r(1-r)}.
+$$
+
+At the same prime-power center, $A_0=A_1=A$, $u_0=\pi$, $u_1=2\pi$ give $f(t)=A(\cos\pi t-\cos2\pi t)$, $M_f=0$, and $F(1/2)=A/\pi$. Thus the split $r=1/2$ gives $E=4A^2/\pi^2$, whereas the unlabelled leading contrast is zero.
+
+For exact opposite detunings $x_\pm=q\exp(\pm u/T)$ at the same prime-power center and fixed $u$, $f$ is identically zero on every fixed partition. More precisely, the two C.1 cosine main terms have the same integral on each bin; their inverse-square-root prefactors differ by $O(1/T)$. Their normalized errors are $O(\log T/T)$. Hence
+
+$$
+\Delta_j=O(\log T/T),\qquad
+\frac{K_Tp_T(\log T)^2}{T^2}\longrightarrow0
+\quad\Longrightarrow\quad R^{*,B}_{T,K_T}\longrightarrow\frac12.
+$$
+
+Indeed the prefactor contribution after normalization is $O(1/(T\log T))$, and the errors dominate; the affinity lower bound applies. This is a one-sided lower-budget conclusion.
+
+**One comparison bit.** Now use the deterministic, generally nonmonotone label
+
+$$
+B=\boldsymbol1\{c_1(\gamma)\ge c_0(\gamma)\},\qquad
+\Delta(\gamma)=c_1(\gamma)-c_0(\gamma).
+$$
+
+Here $\Delta$ is the pointwise curve difference, not the preceding conditional bias difference. For the same least favorable midpoint model, its one-trial total variation preserves exactly that of the full disclosed-height experiment:
+
+$$
+\operatorname{TV}(P_0^{B,Y},P_1^{B,Y})
+=\frac{ap}{2}\sum_{b=0}^1
+\left|\mathbb E_\gamma[\boldsymbol1\{B=b\}\Delta]\right|
+=\frac{ap}{2}\mathbb E_\gamma|\Delta|
+=\operatorname{TV}(P_0^{\gamma,Y},P_1^{\gamma,Y}).
+$$
+
+To see this, each signed mass difference in class $b$ is $sap\mathbb E[\boldsymbol1\{B=b\}\Delta]/2$; the erased masses agree. Summing absolute differences and dividing by two gives the first equality. The sign of $\Delta$ is constant in each class, proving the second; ties contribute zero. The conditional raw-channel kernels give the same one-trial optimal minimax Bayes errors. This equality makes no claim of exact sufficiency for multiple trials.
+
+For an explicit consistent rule use $W=(2B-1)Y$ and its known means $\mu_i=\mathbb E_iW$. Then
+
+$$
+\mu_1-\mu_0=ap_T\mathbb E_\gamma|\Delta|,\qquad
+\operatorname{Var}_i W\le\mathbb E_iW^2=p_T,\qquad
+\mathbb E_\gamma|\Delta|\ge\frac12\mathbb E_\gamma\Delta^2.
+$$
+
+The last inequality uses $|\Delta|\le2$. Compare $\sum_{k=1}^K W_k$ with $K(\mu_0+\mu_1)/2$, choosing one above the threshold. Chebyshev bounds either error by $4/[Ka^2p_T(\mathbb E|\Delta|)^2]$. For fixed $a>0$ and the separated profiles with positive limiting $\mathbb E\Delta^2$ established in step 4, consistency is therefore equivalent to $K_Tp_T\to\infty$: sufficiency follows from this bound, and necessity from the same all-erased lower bound $(1-p_T)^K/2$ and $p_T\le1/3$. At $a=0$ the risk remains $1/2$.
+
+The bit encoder uses both known candidate curves and the phase roster. Unlike a monotone interval label, it separates pointwise signs before averaging, so opposite detunings can remain distinguishable. This is an information comparison within the specified observation model, without a physical construction of the label encoder.

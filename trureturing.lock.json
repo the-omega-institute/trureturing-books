@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b6f0b021936b836a8166e1fd04feb5d3fea9666c",
-  "pinned_at": "2026-12-04T05:57:01Z",
+  "commit": "43038b96aafad893d9e6dc1ffe348c92fbc7acde",
+  "pinned_at": "2026-12-04T10:09:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1131,6 +1131,19 @@
       "line": 114,
       "signature": "theorem critical_window_off_mass {a : ℝ} (ha : 1 ≤ a) {g : ℝ → ℝ} (hg : Measurable g) {M : ℝ} (hM : ∀ u, 0 ≤ u → |g u| ≤ M * exp (2*u)) : let k"
     },
+    "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity.relative_gram_sharp": {
+      "module": "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity",
+      "name": "D5.S3.Analytic.MomentMinors.ThreeBandProbePositivity.relative_gram_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:0e7bb25a58d8fd8f354cc61a16080b68cc64d8b6944fed34247a42f31b6b923a",
+      "line": 790,
+      "signature": "theorem relative_gram_sharp {n : ℕ} (hn : 2 ≤ n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b r : ℝ} (hL : 0 < L) (hw : w < L) (hr : 0 ≤ r) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) (phase : ℂ) (hphase : ‖phase‖ = 1) : let γ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/OriginalHalfBinomialIntegral.b_le_one": {
       "module": "D5/S3/Analytic/OriginalHalfBinomialIntegral",
       "name": "D5.S3.Analytic.OriginalHalfBinomialIntegral.b_le_one",
@@ -1928,6 +1941,45 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_barycentric_sum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanExactGapMass.mass_eq_barycentric_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
+      "line": 116,
+      "signature": "theorem mass_eq_barycentric_sum (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_equal_gap_sum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanExactGapMass.mass_eq_equal_gap_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
+      "line": 190,
+      "signature": "theorem mass_eq_equal_gap_sum (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanExactGapMass.mass_eq_reduce_pair",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
+      "line": 205,
+      "signature": "theorem mass_eq_reduce_pair (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_integral_limit",
@@ -2026,6 +2078,19 @@
       "statement_id": "sha256:06bae35a6ea6c09d4ac7a5bfb8e0f9905265600bfddae6c134b972358b27bcae",
       "line": 415,
       "signature": "theorem singular_grid_quadratic_correction (B : Finset ℝ) {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (he : Even (B.card + k)) : let data",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexGapMass.mass_eq_simplex_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:aac3662dbf8b112af15725ad0948d949d35c91d715fa7b4e3d799127df32c667",
+      "line": 379,
+      "signature": "theorem mass_eq_simplex_integral (n : ℕ) : let M",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5397,6 +5462,84 @@
       "statement_id": "sha256:8290384519fabbb47b99d637a47009c4903ac3ed57f4f1bccfa01c7a1cac221e",
       "line": 77,
       "signature": "theorem circuit_length (n : ℕ) : (circuit n).length = 2 * (n + 2)"
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_one": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.attain_one",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 134,
+      "signature": "theorem attain_one (k : ℕ) : (records k k (k+1)).card = 1+(3*k+1)+(3*k+1)^2/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_two": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.attain_two",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 142,
+      "signature": "theorem attain_two (k : ℕ) : (records k (k+1) (k+1)).card = 1+(3*k+2)+(3*k+2)^2/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_zero": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.attain_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 124,
+      "signature": "theorem attain_zero (k : ℕ) : (records k k k).card = 1+3*k+(3*k)^2/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.balanced_bound": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.balanced_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 115,
+      "signature": "theorem balanced_bound (a b c : ℕ) : (records a b c).card ≤ 1+(a+b+c)+(a+b+c)^2/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.exists_attain": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.exists_attain",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 150,
+      "signature": "theorem exists_attain (m : ℕ) : ∃ a b c : ℕ, a + b + c = m ∧ (records a b c).card = 1 + m + m ^ 2 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.record_count": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.record_count",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 86,
+      "signature": "theorem record_count (a b c : ℕ) : (records a b c).card = 1+a+b+c+a*b+a*c+b*c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Matroids/AffinePlaneOmissionRefutation.result": {
       "module": "D5/S3/Combinatorics/Matroids/AffinePlaneOmissionRefutation",
@@ -15381,6 +15524,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity.derivative_neg": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeChordMonotonicity.derivative_neg",
+      "kind": "theorem",
+      "statement_id": "sha256:412f6154d402851461babbbeb1cda40611a60f0a200cedfaa2f8fe30f6c9f6ee",
+      "line": 146,
+      "signature": "public theorem derivative_neg {a b d t x : ℝ} (ha : 0 < a) (hab : a < b) (hd : 0 < d) (ht : 0 < t) (hlo : log 2 < a*t) (hhi : b*(t+d) < log 3) (hxa : sinh (a*t-log 2) < x) (hxb : x < sinh (b*t-log 2)) : let read",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity.upper_boundary": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeChordMonotonicity.upper_boundary",
+      "kind": "theorem",
+      "statement_id": "sha256:412f6154d402851461babbbeb1cda40611a60f0a200cedfaa2f8fe30f6c9f6ee",
+      "line": 335,
+      "signature": "public theorem upper_boundary {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hab : a < b) (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d)<log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.exists_late_uniform_stable_schedule": {
       "module": "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability",
       "name": "D5.S3.Geometry.ProbabilityTransport.LateRateDelayStability.exists_late_uniform_stable_schedule",
@@ -15495,6 +15664,19 @@
       "statement_id": "sha256:c20c0c80619232c0b7ea48385e2d143b08a93dcbc0f75dd0df74c5cbd0a14a5d",
       "line": 757,
       "signature": "public theorem minimum_count_sqrt_bounds : ∃ z : ℝ, maximizingOffset z ∧ ∃ c Cmax ε₀ : ℝ, 0 < c ∧ 0 < Cmax ∧ 0 < ε₀ ∧ ∀ ε ∈ Ioo 0 ε₀, let N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockExactLimit.minimum_count_exact_limit": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockExactLimit",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockExactLimit.minimum_count_exact_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:ee31973aacf616ed066d7712e8036ba427c7bddaf468bb45bddfb62f277e94db",
+      "line": 767,
+      "signature": "public theorem minimum_count_exact_limit : ∃ z : ℝ, maximizingOffset z ∧ let β",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15832,6 +16014,95 @@
       "statement_id": "sha256:fc122f35f7f6c8ba1c5a6652ddd25df1b3c3dd56356ef5fcc56d97630eaaccd7",
       "line": 104,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantLaunchLabelCollision.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantLaunchLabelCollision",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantLaunchLabelCollision.result",
+      "kind": "theorem",
+      "statement_id": "sha256:568f656f2b2fab547071470695517ed2bb1b044038d8bf381bb2bd8033fbe8ef",
+      "line": 54,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantLaunchSlopeBinaryObstruction.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantLaunchSlopeBinaryObstruction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantLaunchSlopeBinaryObstruction.result",
+      "kind": "theorem",
+      "statement_id": "sha256:11395fa356b85e1be733e7694575f250392fadab8071fb8af0f3d1681e7b83b5",
+      "line": 34,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap.every_budget": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantThirdCornerOverlap.every_budget",
+      "kind": "theorem",
+      "statement_id": "sha256:97c8871943f8a1e44d8d07f0b0591f6804952f255a455c8aa7cc2b995ee993e8",
+      "line": 398,
+      "signature": "theorem every_budget (B : Nat) (hb : 0 < B) : ∃ n : Nat, fibHeight n ≤ B ∧ B < fibHeight (n + 1) ∧ 0 < fibHeight n ∧ (∀ d : Nat, d ∣ Nat.fib n → d ∣ Nat.fib (n + 1) → d = 1) ∧ (∀ p q : Int, (p ≠ 0 ∨ q ≠ 0) → height p q ≤ (B : Int) → 0 < overlapDen p q ∧ overlapNum p q * (81 * (fibHeight n : Int) ^ 2 - 64) ≤ (80 * (fibHeight n : Int) ^ 2 - 64) * overlapDen p q) ∧ (let p : Int",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.faces_length": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantVertexCensus.faces_length",
+      "kind": "theorem",
+      "statement_id": "sha256:6235e2e0e76c9cc37177c18ee5a11cab7b9c53d96ab793230a97135c219178ac",
+      "line": 49,
+      "signature": "theorem faces_length (n : ℕ) (t : Triangle) : (faces n t).length = 4 ^ n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.positive_ray_representative_unique": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantVertexCensus.positive_ray_representative_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:6235e2e0e76c9cc37177c18ee5a11cab7b9c53d96ab793230a97135c219178ac",
+      "line": 870,
+      "signature": "theorem positive_ray_representative_unique {m n : ℕ} {u v : Vertex} (hu : u ∈ verticesAtDepth m) (hv : v ∈ verticesAtDepth n) (h : SamePositiveRay u v) : u = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.verticesAtDepth_card": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantVertexCensus.verticesAtDepth_card",
+      "kind": "theorem",
+      "statement_id": "sha256:6235e2e0e76c9cc37177c18ee5a11cab7b9c53d96ab793230a97135c219178ac",
+      "line": 664,
+      "signature": "theorem verticesAtDepth_card (n : ℕ) : (verticesAtDepth n).card = (2 ^ n + 1) * (2 ^ n + 2) / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.verticesAtDepth_primitive": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantVertexCensus.verticesAtDepth_primitive",
+      "kind": "theorem",
+      "statement_id": "sha256:6235e2e0e76c9cc37177c18ee5a11cab7b9c53d96ab793230a97135c219178ac",
+      "line": 934,
+      "signature": "theorem verticesAtDepth_primitive (n : ℕ) (v : Vertex) (hv : v ∈ verticesAtDepth n) (d : ℕ) (hx : d ∣ v.x) (hy : d ∣ v.y) (hz : d ∣ v.z) : d = 1",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -16503,7 +16774,8 @@
       "kind": "theorem",
       "statement_id": "sha256:22c0c023e3be721b225c67597244468f3759b7730272a9209e036ccc853f0261",
       "line": 28,
-      "signature": "theorem policy_change_implies_memory_change {Question : Type u} {Memory : Type v} {Action : Type w} (policy : Question -> Memory -> Action) (question : Question) (holonomy : Memory -> Memory) (memory : Memory) (policyChanges : policy question (holonomy memory) ≠ policy question memory) : holonomy memory ≠ memory"
+      "signature": "theorem policy_change_implies_memory_change {Question : Type u} {Memory : Type v} {Action : Type w} (policy : Question -> Memory -> Action) (question : Question) (holonomy : Memory -> Memory) (memory : Memory) (policyChanges : policy question (holonomy memory) ≠ policy question memory) : holonomy memory ≠ memory",
+      "axioms": []
     },
     "D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification.anchored_phase_classification": {
       "module": "D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification",

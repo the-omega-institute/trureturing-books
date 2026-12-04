@@ -112,17 +112,23 @@ Transport the calibration with the branch by setting $G_{\rm tr}=U^{-\top}GU^{-1
 
 <a id="mirror-arc-qomega-corner-height-staircase"></a>
 
-**Does every additional unit of integer address budget improve the observer's resolution?** `MODEL / ARGUED` In the [rational frame plane of the depth-three corner](#mirror-arc-qomega-corner-fibonacci-height), fix an integer height budget $B\ge1$. Generate addresses from $(0,1)$ by iterating $(p,q)\mapsto(q,p+q)$, and let $h$ be the largest height $p^2+q^2$ in this sequence that fits within $B$. Among all admissible orthogonal probe pairs the greatest overlap is
+**Does every additional unit of integer address budget improve the observer's resolution?**
 
+::: {.theorem #thm-ou-octant-corner-height-every-budget title="Maximum squared overlap at finite height in the depth-three corner" lean="D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap.every_budget"}
+In the specified rational frame plane of the depth-three corner, the shear sends the orthogonal probes $(q,p),(-p,q)$ to $(q+4p,p),(4q-p,q)$. For a signed integer address $(p,q)$, write $H=p^2+q^2$, $A=q^2+4pq-p^2$, $N=16A^2$ and $D=H^2+N$. Let $F_n$ be the Fibonacci numbers with $F_0=0,F_1=1$, and put $h_n=F_n^2+F_{n+1}^2$. For every positive integer budget $B$ there is an $n$ with $0<h_n\le B<h_{n+1}$. Every integer address with $0<H\le B$ has $D>0$, and the maximum of its squared normalized overlap $N/D$ is
 $$
-\kappa_{\max}(B)=\frac{80}{81}-\frac{64}{81(81h^2-64)}.
+\frac{80h_n^2-64}{81h_n^2-64}.
 $$
+The address $(F_n,F_{n+1})$ has coprime coordinates and gives $N=80h_n^2-64$ and $D=81h_n^2-64$. See the [rational frame construction](#mirror-arc-qomega-corner-fibonacci-height).
+:::
 
-For instance, raising the budget from $5$ through $12$ leaves the best reading at $1936/1961$. At $13$ it rises to $13456/13625$.
+::: proof
+Put $d=p^2+pq-q^2$. Then $N=80H^2-64d^2$. The overlap increases strictly with $H/|d|$. Modulo $5$, the identity $4d\equiv(2p+q)^2$ restricts $d$ to residues $0,1,4$. The defect of a nonzero finite address is nonzero, so $|d|=1$ or $|d|\ge4$. To list the heights with $|d|=1$, use a simultaneous sign flip or a quarter-turn $(p,q)\mapsto(-q,p)$. Both operations preserve $H$ and $|d|$, allowing a representative with $p\ge0$ and $q>0$. If $p=0$, then $q=1$. If $p>0$, then $p\le q$ since $p>q$ would give $d>1$. The inverse step $(p,q)\mapsto(q-p,p)$ preserves $|d|$ and strictly reduces the sum of the coordinates. It must reach $(0,1)$, which accounts for every unit-defect height.
 
-The preceding identities make the overlap strictly increasing in $H/|d|$, where $H=p^2+q^2$ and $d=p^2+pq-q^2$. Modulo $5$, the identity $4d\equiv(2p+q)^2$ restricts $d$ to residues $0,1,4$. The defect of a nonzero finite address is nonzero, so $|d|=1$ or $|d|\ge4$. To list the heights with $|d|=1$, use a simultaneous sign flip or a quarter-turn $(p,q)\mapsto(-q,p)$. Both operations preserve $H$ and $|d|$, allowing a representative with $p\ge0$ and $q>0$. If $p=0$, then $q=1$. If $p>0$, then $p\le q$ since $p>q$ would give $d>1$. The inverse step $(p,q)\mapsto(q-p,p)$ preserves $|d|$ and strictly reduces the sum of the coordinates. It must reach $(0,1)$, which accounts for every unit-defect height.
+Successive heights $h,h'$ satisfy $h'<3h$ since $3(p^2+q^2)-[q^2+(p+q)^2]=p^2+(p-q)^2>0$. Whenever $h\le B<h'$, a probe with $|d|\ge4$ has $H/|d|\le B/4<h$, whereas the address of height $h$ attains $h$. The full proof is checked by the Lean kernel.
+:::
 
-Successive heights $h,h'$ satisfy $h'<3h$ since $3(p^2+q^2)-[q^2+(p+q)^2]=p^2+(p-q)^2>0$. Whenever $h\le B<h'$, a probe with $|d|\ge4$ has $H/|d|\le B/4<h$, whereas the address of height $h$ attains $h$. The reading therefore changes precisely at $1,2,5,13,34,89,\dots$. This budget measures the size of integer probe coordinates. Relating it to elapsed time calls for a separate clock protocol.
+For instance, raising the budget from $5$ through $12$ leaves the best reading at $1936/1961$. At $13$ it rises to $13456/13625$. The maximum starts at $16/17$ for $B=1$ and then increases exactly at budgets $2,5,13,34,89,\dots$. This budget measures the size of integer probe coordinates. Relating it to elapsed time calls for a separate clock protocol.
 
 <a id="mirror-arc-qomega-corner-prime-gates"></a>
 
@@ -323,43 +329,7 @@ Distinct rational rays can collide at only finitely many moduli, so the numerato
 
 The geometry determines which moduli can confuse two paths. The arithmetic assigns the weights. The Mellin inversion factor for $Z(X)$ is $-\Gamma(s+4)\zeta'(s)/(24\zeta(s))$. The book's frozen [critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) locates the poles corresponding to nontrivial zeros on $\operatorname{Re}s=1/2$. The interval computation determines the signs at these three finite scales. [Exact replay and tail bound](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397309042)
 
-<a id="mirror-arc-qomega-bilateral-hopf-cuts"></a>
-
-**What does it matter which octant label the observer already knows?** `MODEL / ARGUED` Prepare the projective quaternion $q=[1:2:3:4]$ in the bilateral gates of *Quantum Geometry* §38.18. Each label selects one of the eight rotors $u_\sigma=(1+\sigma_1 i+\sigma_2 j+\sigma_3 k)/2$. Read the oriented Hopf vector $g n\bar g/\|g\|^2$ of $g=u_\sigma q\bar u_\tau$ along the same unit pole $n$. At $n=i$, holding the left label fixed partitions the eight right labels into four pairs. Holding the right label fixed gives eight different outputs. Prepare the eight candidates with equal amplitudes, copy distinct outputs to orthogonal environment records, and discard the records. Each class of size $k$ leaves a square block with every entry $1/8$, whose sole nonzero eigenvalue is $k/8$. The two cuts therefore give purities $1/4$ and $1/8$. Eight of the 56 ordered off-diagonal entries survive the first cut and none survive the second. Mixing the recording channel with the identity at strength $\eta$ gives linear entropies $\tfrac34\eta(2-\eta)$ and $\tfrac78\eta(2-\eta)$, respectively.
-
-Two addresses $g,h$ give the same reading precisely when $\bar h g$ commutes with $n$. All 64 output rotors are projectively distinct at this preparation. Each pair thus contributes one exceptional pole line $\mathbb R\,\operatorname{Im}(\bar h g)$.
-
-`CERT` For this rational preparation, reducing integer coordinates for all 2016 address pairs gives 367 exceptional pole lines. On 272 of them the instrument distinguishes 60 outputs, on 88 it distinguishes 56, and on seven it distinguishes 32. Along $(1,1,0)$ every row and every column resolves its own eight addresses, yet eight pairs remain ambiguous when both labels are hidden. Along $(1,2,0)$ all 64 addresses are distinguishable in one reading. Their minimum squared chord distance on the unit sphere is $2/375$. Coupling such records to proper time or gravity requires a separate dynamical law. [Exact replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397249297)
-
-<a id="mirror-arc-qomega-bilateral-ray-readout"></a>
-
-**What changes if the detector identifies opposite directions?** `MODEL / ARGUED` Keep the [bilateral preparation](#mirror-arc-qomega-bilateral-hopf-cuts) $q=[1:2:3:4]$ and read only the line $[d]$, equivalently the projector $dd^\top/(d^\top d)$. Its entries are rational whenever the probe pole has rational homogeneous coordinates. Equal records now allow a relative rotation to send the probe pole $n$ either to $n$ or to $-n$. The second case requires a half-turn about an axis perpendicular to the pole. Thus the bad set on the real projective plane of poles is the union of the previous 367 points with projective lines. Of the 2016 unordered pairs, 192 have relative half-turns about exactly 27 different axes, contributing 27 lines. Some exceptional points can lie on those lines.
-
-Along $(1,2,0)$ the oriented detector resolved all 64 addresses. Recording the projector instead gives 32 pairs. At $(1,2,1)$ the same projector-valued instrument again resolves every address. Define integer height as the largest absolute coordinate of a primitive pole. Every height-one pole has collisions. Among all 49 pole lines of height at most two, eight already distinguish every address. The sign of a rotor disappears when it acts by conjugation. Whether a detector keeps the sign of the resulting vector is a separate, experimentally specified choice. [Integer replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397291038)
-
-<a id="mirror-arc-qomega-bilateral-single-qubit"></a>
-
-**How well can an observer guess the address from one qubit?** `MODEL / ARGUED` The [oriented Hopf reading](#mirror-arc-qomega-bilateral-hopf-cuts) supplies three exact coordinates. Give the observer a single pure spin-$1/2$ system encoding a uniform address and allow any quantum measurement. When either octant label is known, the optimal probability of guessing the other is $1/4$. With both labels hidden, the probability of correctly guessing the pair is $1/32$. Both values hold for every initial rotor and every unit probe pole.
-
-Write $R_\sigma$ for the rotations of the eight octant rotors. Their diagonal entries vanish. Each off-diagonal entry is a signed half-sum of one coordinate sign and a product of two different signs. Both terms average to zero over the cube, giving $\sum_\sigma R_\sigma=0$. Averaging either free label in $R_\sigma R_q R_\tau^\top n$ therefore gives zero mean Bloch vector. For $N=8$ or $64$ candidate states, $\sum_j\rho_j=NI/2$. Any measurement $\{M_j\}$ succeeds with probability at most $\sum_j\operatorname{Tr}(M_j)/N=2/N$, since $\rho_j\le I$. The effects $M_j=2\rho_j/N$ sum to the identity and attain the bound because $\operatorname{Tr}\rho_j^2=1$. The purity of the eight-dimensional path register is the sum of squared class sizes divided by 64. Identifying the surviving matrix entries also requires the membership of each class. The resources available for guessing a label from one qubit enter through the dimension of the measured system. [Derivation and finite geometry certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397346399)
-
-<a id="mirror-arc-qomega-octant-second-copy"></a>
-
-**At which copy do the left and right cuts become distinguishable as address-reading tasks?** `MODEL / ARGUED` Both cuts gave a one-copy guessing probability of $1/4$. Keep $q=[1:2:3:4]$ and the axial pole $i$. Prepare two identical copies with the same hidden address and allow a joint measurement. With the left octant known, the right addresses give four equally spaced equatorial directions, each used twice. The two-copy state occupies three quarter-turn character components of weights $1/4,1/2,1/4$. Averaging the measurement over those rotations fixes the diagonal of its seed effect at $1/4$ on each component. Positivity bounds the off-diagonal magnitudes by $1/4$, attained when all phases agree. Guessing the original address thus succeeds with probability $(3+2\sqrt2)/16\simeq0.364277$.
-
-With the right octant known, the left addresses comprise two orbits of four under diagonal sign rotations. In Cartesian spin-one coordinates their representative weights are $A_i=(1-v_{i+1}^2)/2$ and $B_i=(1-v_{i+2}^2)/2$, with cyclic indices. The known address selects $v=\pm(2,-5,14)/15$ or $\pm(11,10,2)/15$. Averaging the measurement dual gives three positive variables $y_i$ minimizing $\sum_i y_i/8$ subject to $\sum_i A_i/y_i,\sum_i B_i/y_i\le1$. For $m_i=tA_i+(1-t)B_i$, Cauchy–Schwarz gives a lower bound $(\sum_i\sqrt{m_i})^2/8$. Its maximum on $0\le t\le1$ occurs in the interior in both cases. Taking $y_i=\sqrt{m_i}\sum_j\sqrt{m_j}$ there saturates both constraints by stationarity. The two known-right success probabilities are $0.3678436711$ and $0.3721259232$. The second copy is the first at which the two cuts differ in this task. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397473281)
-
-<a id="mirror-arc-qomega-route-copy-count"></a>
-
-**How many spins can reveal which of two octant routes reached the same point?** `MODEL / ARGUED` Follow the two paths of *Quantum Geometry* §30.10 from $e_1$ to $e_2$, directly or via $e_3$. Place a tangent probe along $e_2$ at the start and apply the shortest rotation on each arc. The direct route sends the probe to $-e_1$ and the detour sends it to $-e_3$. Encode the transported direction in $t$ identically prepared spins, then apply the same unknown uniform octant rotor. Each coordinate axis is sent uniformly to the four signed directions on the other two axes. Both routes include the outputs along $\pm e_2$ with equal weights.
-
-Let $P_a$ project onto the span of $\lvert +a\rangle^{\otimes t},\lvert -a\rangle^{\otimes t}$. The shared terms cancel in the difference of route density matrices, leaving $\pm(P_z-P_x)/4$. Up to row and column phase, the overlap matrix between these bases is $2^{-t/2}\left(\begin{smallmatrix}1&1\\1&(-1)^t\end{smallmatrix}\right)$. Each singular value $s$ contributes eigenvalues $\pm\sqrt{1-s^2}$ to the projector difference, omitting zero eigenvalues. With equal priors the best success probability is $1/2+g_t$, where
-
-$$
-g_t=\begin{cases}\tfrac14\sqrt{1-2^{1-t}},&t\text{ odd},\\[2pt]\tfrac18(1+\sqrt{1-2^{2-t}}),&t\text{ even}.\end{cases}
-$$
-
-This gives $1/2$ with one copy, $5/8$ with two, and a limit of $3/4$. Resampling the hidden rotor independently on every copy gives $(I/2)^{\otimes t}$ for both routes and success $1/2$ for every sample size. The two routes reach a common endpoint with a quarter-turn between their transported tangents. Sharing one hidden rotor draw across the entire batch of $t$ spins preserves the correlations measured here. [Multi-copy discrimination derivation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397473720)
+- <a id="mirror-arc-qomega-bilateral-hopf-cuts"></a><a id="mirror-arc-qomega-bilateral-ray-readout"></a><a id="mirror-arc-qomega-bilateral-single-qubit"></a><a id="mirror-arc-qomega-octant-second-copy"></a><a id="mirror-arc-qomega-route-copy-count"></a><a id="mirror-arc-qomega-many-copy-arc-error"></a><a id="mirror-arc-qomega-hidden-tangent-onset"></a>[Copy number and directional information](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bilateral-hopf-cuts)
 
 <a id="mirror-arc-qomega-balanced-six-copies"></a>
 
@@ -371,7 +341,7 @@ The optimal six-copy route success is $1/2+\sqrt{15}|W|/16$. In the tensor expan
 
 <a id="mirror-arc-qomega-route-li-deficit"></a>
 
-**What does zero positivity measure in the two-arc experiment?** `MODEL / ARGUED` Use the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and write $z_\rho=1-1/\rho$ for each nontrivial zero. Its modulus is one, so $C=\operatorname{Re}z_\rho^n$ lies in $[-1,1]$. In the [tangent-probe experiment](#mirror-arc-qomega-route-copy-count) choose the initial tangent $e_2$ with probability $(1+C)/2$, and $e_3$ otherwise. The copies share both this choice and the hidden rotor. Switching the initial tangent interchanges the two output axes, so the route density difference is multiplied by $C$. Keeping the original interpretation of the outcomes gives success $1/2+g_t C$. An observer who knows the calibration and can swap labels attains $1/2+g_t|C|$.
+**What does zero positivity measure in the two-arc experiment?** `MODEL / ARGUED` Use the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and write $z_\rho=1-1/\rho$ for each nontrivial zero. Its modulus is one, so $C=\operatorname{Re}z_\rho^n$ lies in $[-1,1]$. In the [tangent-probe experiment](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-copy-count) choose the initial tangent $e_2$ with probability $(1+C)/2$, and $e_3$ otherwise. The copies share both this choice and the hidden rotor. Switching the initial tangent interchanges the two output axes, so the route density difference is multiplied by $C$. Keeping the original interpretation of the outcomes gives success $1/2+g_t C$. An observer who knows the calibration and can swap labels attains $1/2+g_t|C|$.
 
 Relative to the axial benchmark $1/2+g_t$, sum the fixed rule's deficits over conjugate zero pairs with multiplicity. The result is
 
@@ -413,7 +383,7 @@ c=\frac{g_t a_0}{2A}.
 \end{aligned}
 $$
 
-When $S_n>0$, select $J$ with probability $|a_j|/S_n$ among settings with $a_j\ne0$. Using exactly the $g_t$ of the [original octant route experiment](#mirror-arc-qomega-route-copy-count), the actual payoff and conclusions are
+When $S_n>0$, select $J$ with probability $|a_j|/S_n$ among settings with $a_j\ne0$. Using exactly the $g_t$ of the [original octant route experiment](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-copy-count), the actual payoff and conclusions are
 
 $$
 \begin{aligned}
@@ -639,20 +609,6 @@ The native chapter specifies $q_h$ as a preparation and separately assumes fresh
 
 `CERT` All $64$ address distributions differ, with minimum total variation distance $2/75$. These probabilities can be estimated on repeated preparations. With equally likely addresses and a single slot reading, optimal guessing succeeds with probability $49/1600$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398289776)
 
-<a id="mirror-arc-qomega-many-copy-arc-error"></a>
-
-**After the sixth copy reveals the first difference, how far can more copies reduce the error?** `MODEL / ARGUED` Keep the [balanced tetrahedral frame](#mirror-arc-qomega-balanced-six-copies) shared across all copies. The known initial tangent is $ce_2+se_3$, routes have equal priors, and joint measurements are allowed. If $cs(c^2-s^2)=0$, the two direction orbits coincide and the error stays at one half for every sample size. Otherwise each route has twelve directions and the two sets are disjoint. Put $r=\max(|c|,|s|)/\min(|c|,|s|)>1$. The greatest cross-route dot product in a common coordinate plane is $2r/(1+r^2)$. Across distinct planes it is $r^2/(1+r^2)$. The closest pair therefore has fidelity $f=(1+\max(2r,r^2)/(1+r^2))/2$.
-
-With $t$ copies the optimal error is asymptotic to $m f^t/48$. There are $m=12$ closest pairs for $1<r<2$, 36 at $r=2$, and 24 for $r>2$. Put the twelve tensor-power kets of each route into column matrices $U,V$. Distinct directions on the same route have exponentially decreasing overlaps, so both within-route Gram matrices tend to identity. Each uniform mixture is then bounded above and below by the uniform state on its support with multiplicative factors tending to one. The overlap singular values $s_j$ of the two support spaces vanish. Their subspace error $\sum_j(1-\sqrt{1-s_j^2})/24$ is asymptotic to $\|U^*V\|_F^2/48$. Expanding the squared norm leaves the nearest pairs as the leading terms. The coordinate ratio $2:1$ achieves the best fixed exponent, with error asymptotic to $\tfrac34(9/10)^t$. This experiment distinguishes routes with the same endpoint for a specified tangent and shared observation frame. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397976052)
-
-<a id="mirror-arc-qomega-hidden-tangent-onset"></a>
-
-**When the observer knows only the tangent distribution, how many copies reveal the route?** `MODEL / ARGUED` In the [balanced frame](#mirror-arc-qomega-balanced-six-copies), draw the tangent once for the entire preparation and disclose its distribution. Write $X=c^2-s^2$, $C=(1+X)/2$, $S=(1-X)/2$, and $A_j=\mathbb E[X^{2j+1}(1-X^2)]$. If $A_j$ is the first nonzero member, the first copy count permitting success above chance for the two equally likely routes is exactly $4j+6$.
-
-With one coordinate zero, sign averaging leaves only even powers of the two active coordinates as possible distinguishing moments. A single-axis moment is the same for both routes. Measuring $2a,2b$ spins along two axes gives a product expectation difference of $\pm\mathbb E[C^a S^b-C^b S^a]/3$. The polynomial inside the expectation factors into $X(1-X^2)$ times a polynomial in $X^2$ of degree at most $\lfloor(a+b-3)/2\rfloor$, with zero difference at $a=b$. Taking $a=2j+2,b=1$ leaves an absolute gap $|A_j|/(12\cdot4^j)$ after the lower terms vanish. All tensor-state coefficients are determined by such moments, which rules out earlier detection even by joint measurements.
-
-For a uniform table of 64 addresses, assign 27, 36, and one to tangent ratios $2:1,1:3,1:1$, and hide the selected address. These correspond to $X=3/5,-4/5,0$. The two routes give identical states through nine copies. At ten copies, eight Pauli readings along one axis and two along another have an absolute product expectation gap of $189/200000$. The limiting error is $1/128$. The one equal-component address always guesses at chance; the four route-dependent direction orbits for the other two preparations are pairwise disjoint. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398044847)
-
 <a id="mirror-arc-qomega-central-quantum-reset"></a>
 
 **What does it take to recover a state after resetting the central child?** `MODEL / ARGUED` Place each integer edge sum opposite its parent vertex. The central branch has matrix $V=J-I$, with $J$ the three-by-three all-ones matrix. After three descents $A=V^3$ has singular values $8,1,1$. For a passive coordinate change the same metric is represented by $A^\top A=I+21J$ in child coordinates and $A^{-1}$ restores the coordinates. For an active quantum filter on an unknown three-level state with a fixed inner product, the largest allowed success branch is $A/8$. A subsequent reversing filter $A^{-1}$ restores every input with joint success probability $1/64$. A different implementation uses the four diagonal determinant-one sign matrices $D$. The operators $K_D=AD/(2\sqrt{22})$ are the branches of a complete instrument. Record $D$ and apply $DA^{-1}$ on its branch to raise total recovery probability to $1/22$. Discarding $D$ instead gives the channel $\rho\mapsto A\operatorname{diag}(\rho)A^\top/22$. Inputs with the same diagonal now agree at the output, so those data cannot restore an unknown state's coherences. The matrix rank, success probability and sign record each answer a distinct question about the reset. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398314300)
@@ -675,6 +631,58 @@ For a uniform table of 64 addresses, assign 27, 36, and one to tangent ratios $2
 
 `ARGUED` The determinant-square identity and linear independence explain the sign here. Connecting it to RH spectral positivity requires an explicit map between the two forms. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398447053)
 
+<a id="mirror-arc-qomega-frozen-octant-vertex-census"></a>
+
+**How many faces and vertex rays does the depth-three octant cell contain?** For an ordered triangle $t=(a,b,c)$ form the integer edge sums $p=a+b,\ q=b+c,\ r=c+a$. Replace one face by $(a,p,r),(p,b,q),(r,q,c),(p,q,r)$. Let $F_n(t)$ be the ordered face list at depth $n$. For the root formed by the three coordinate unit vectors, collect the nonnegative integer vertex triples appearing in these faces and identify equal triples. Write $V_n$ for the resulting set.
+
+::: {.theorem #thm-ou-octant-census-faces title="Length of the ordered face list" lean="D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.faces_length"}
+For every $n\in\mathbb N$ and every starting triangle $t$, the length of $F_n(t)$ is $4^n$.
+:::
+
+::: proof
+The depth-zero list consists of the root face. Each face contributes four entries at the next depth, multiplying the length by four at each step. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-octant-census-count title="Integer vertex count at the coordinate octant" lean="D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.verticesAtDepth_card"}
+For the coordinate octant root and every $n\in\mathbb N$, $|V_n|=(2^n+1)(2^n+2)/2$.
+:::
+
+::: proof
+Put $C_n=|V_n|$. Each of the four children contributes $C_n$ vertices. The three corner children share three distinct pairwise edge midpoints. The central child's intersection with their union is its entire subdivided boundary. Each edge has $2^n+1$ points, giving $3\cdot2^n$ distinct boundary points after counting each endpoint once. Thus $C_{n+1}=4C_n-3-3\cdot2^n$. Induction from $C_0=3$ gives the formula. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-octant-census-primitive title="Common divisors of a generated vertex" lean="D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.verticesAtDepth_primitive"}
+For every $n\in\mathbb N$, $v=(x,y,z)\in V_n$ and $d\in\mathbb N$, if $d\mid x$, $d\mid y$ and $d\mid z$, then $d=1$.
+:::
+
+::: proof
+Each coordinate unit vertex has mixed parity and no common prime divisor. All four child maps preserve these properties. Integer subtraction recovers the input of each corner map. The central map forms the three pair sums. An odd prime dividing all three sums would divide twice each input coordinate. Mixed input parity excludes two as a common divisor of the sums. Any natural common divisor different from one has a prime divisor, giving a contradiction. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-octant-census-ray title="Integer representatives across subdivision depths" lean="D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.positive_ray_representative_unique"}
+If $u\in V_m$ and $v\in V_n$ satisfy $ku=lv$ for some positive integers $k,l$, then $u=v$. The depths $m,n\in\mathbb N$ may differ.
+:::
+
+::: proof
+Each old vertex survives in a corner child, so both vertices occur at depth $\max(m,n)$. Within one child, its injective linear map pulls proportionality back one level. Different children meet along a shared subdivided edge or at a midpoint, with the same integer representatives on both sides. Induction on depth gives uniqueness. The full proof is checked by the Lean kernel.
+:::
+
+At $n=3$ there are $4^3=64$ faces and $(8+1)(8+2)/2=45$ distinct integer vertices. Each vertex represents a distinct positive projective ray. The 64 face addresses at depth three therefore share 45 vertex rays.
+
+<a id="mirror-arc-qomega-face-vertex-orientation"></a>
+
+**If an observer records one of a face's own vertices, what else recovers the face?** At level three [@thm-ou-octant-census-faces] gives $64$ faces, while [@thm-ou-octant-census-count] and [@thm-ou-octant-census-ray] give $45$ distinct generated vertex rays. By [@thm-ou-octant-census-primitive], every common natural divisor of the three actual integer coordinates is one.
+
+`MODEL` Supply encoder and decoder with the same preferred root axis. Use the integer triangular chart corresponding to the fan, with barycentric coordinate sum $q=2^n$ at depth $n$. On refinement double an old chart vertex and label each new chart vertex by the sum of its old endpoints. The actual fan retains old rays and uses its production edge sums for new rays.
+
+`ARGUED` On a positive affine slice each edge-sum ray meets the relative interior of the corresponding edge, and joining the three points preserves the chart incidences.
+
+Along the preferred axis one vertex of a small triangle has a coordinate different from the other two. Report its actual ray and one bit specifying whether its chart coordinate is higher or lower. To decode, let $h$ be the apex coordinate, taking $s=1$ for higher and $s=-1$ for lower. Its two neighbors on row $h-s$ are the opposite endpoints.
+
+`CERT` At depth three the signs cover $36$ and $28$ faces respectively.
+
+`ARGUED` Since $64>45$, reporting only a vertex cannot distinguish every face. Requiring equivariance under root-axis permutations also costs a setup choice. The central face $333$ has actual vertices $(2,3,3),(3,2,3),(3,3,2)$. A cyclic coordinate rotation preserves the face and cycles those three vertices. On a set of only one or two observer orientations that rotation must act trivially, precluding an equivariant choice of one incident vertex. Three preferred-axis orientations suffice, after which only the one per-face bit is needed. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402085537)
+
 <a id="mirror-arc-qomega-corotating-reference"></a>
 
 **Give the observer a directional reference.** `MODEL / ARGUED` One spin follows the arc while a second is kept as a reference. The routes are equally likely. Fix the same preparation in advance for either choice of route. At readout a single uniform tetrahedral rotation acts on both spins, and its value is hidden from the observer. The travelling spin alone reads $I/2$ on either route. The joint output is determined by its singlet probability $p$ and is uniform in the triplet sector. For a product preparation with directions $v,w$, transport by $G$ gives $p_G=(1-Gv\cdot w)/4$. The relative rotation is a quarter turn. For an initial tangent $v$, pointing the reference $w$ along the difference of the final tangents attains the optimal joint success probability $1/2+\sqrt2/8$ for product preparations. With entangled preparation, the two pulled-back singlet projections have squared overlap $1/2$. An extremal eigenstate of their difference raises the optimum to $1/2+\sqrt2/4$. With separate detectors, measuring the same spin axis and comparing signs attains the separable-readout optimum of $1/2+\sqrt2/12$ and $1/2+\sqrt2/6$ for the two preparations respectively. If the travelling spin and the reference receive independently sampled, hidden uniform tetrahedral rotations, even the joint output becomes $I/4$. Which transport information survives at the common endpoint therefore depends on the reference the observer retains. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398200545)
@@ -692,6 +700,115 @@ Every switched positive ordinate lies below $\tfrac12\cot(\pi/(4n))$, so the cor
 `NUM` At harmonics $32,64,128$ the ratios $B_n/\lambda_n$ are approximately $0.877289,0.807424,0.746154$.
 
 `ARGUED` The ratio tends to $2/\pi$. Take $f(u)=1-\cos u$ for the fixed rule and $f(u)=1-|\cos u|$ for the optimal one. Split the positive zero count at $Y=\sqrt n$. The low portion costs $O(Y\log Y)$. On the high portion, replacing the phase by $n/\gamma$ costs $O(n\log Y/Y^2)$ in total. Integrating by parts against the $O(\log T)$ remainder of the zero-counting formula costs $O(\sqrt n\log n)$. Substituting $u=n/T$ in the main integral gives leading term $(n\log n/\pi)\int_0^\infty f(u)\,du/u^2$ for the paired sum. The fixed-rule integral is $\pi/2$. For the optimized rule fold the integral into half a period, using $\sum_{k\in\mathbb Z}(u+k\pi)^{-2}=\csc^2u$. This gives $\int_0^{\pi/2}(1+\cos u)^{-1}du=1$. The two observers thus have different leading deficits on the same preparations. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397676760)
+
+<a id="mirror-arc-qomega-one-bend-inverse"></a>
+
+**Between the direct quadrant arc and the two legs over the pole, do time and transport locate the bend?** In the unit spherical octant join $e_1$ to $e_2$ through any nonnegative unit pivot $(x,y,z)$ by shorter great-circle arcs. The spherical triangle inequality and the two quadrant-length caps give $\pi/2\le L\le\pi$. The leg lengths are $a=\arccos x$ and $b=\arccos y$. Unit arc speed gives $L=a+b$. Read tangent transport on the positively oriented triangle boundary with area representative $\Omega\in[0,\pi/2]$. Then $\tan(\Omega/2)=z/(1+x+y)$. Set $v=\cos(L/2)$, $u=\cos((a-b)/2)$ and $H=\sqrt2\cos(\Omega/2)$. Half-angle identities give $H=(1+2vu)/(v+u)$. For $L>\pi/2$ we have $H-2v=(1-2v^2)/(v+u)>0$, hence $u=(1-Hv)/(H-2v)$. The leg lengths are $L/2\pm\arccos u$. The two readings therefore recover the pivot up to exchanging $x,y$. At $L=\pi/2$ every base-edge pivot traces the same direct arc with zero area. At the opposite endpoint $L=\pi$ both legs must be quadrants. The unique pivot is $e_3$ and $\Omega=\pi/2$.
+
+At fixed $\pi/2<L<\pi$ each leg spans at most a right angle, so $u$ ranges from $\sin(L/2)$ to $1$. The quantity $H$ strictly decreases on this interval. The smallest $\Omega$ is $L-\pi/2$ at a boundary pivot. The largest is $2\arccos((1+2v)/(\sqrt2(1+v)))$, attained at the real unit pivot $(v,v,\sqrt{1-2v^2})$. The full real equal-leg locus extends the integer rays of §30.10.1. With the [depth-three vertex sums](#mirror-arc-qomega-centroid-gram-flats) as pivots, the sixty-four routes give eight fixed points and twenty-eight reflected pairs. Interval arithmetic separates all thirty-six classes on this particular catalogue using either $L$ alone or $\Omega$ alone. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400306074)
+
+<a id="mirror-arc-qomega-one-bend-departure-marker"></a>
+
+**Which reflected routes can an observer distinguish using a stored departure direction?** Choose uniformly among the [sixty-four pivots](#mirror-arc-qomega-one-bend-inverse) and supply the exact total arc length at the endpoint. At departure prepare a separate two-slot memory of the initial tangent with real amplitudes proportional to $(y,z)$. Multiply its off-diagonal entries by $r\in[0,1]$ and measure the memory once after arrival. In a pair exchanging $x,y$, put $D=(x^2+z^2)(y^2+z^2)$, $d=z^2(y^2-x^2)/D$ and $h=z(y-x)(z^2-xy)/D$. The difference of the two density matrices has eigenvalues $\pm\sqrt{d^2+r^2h^2}$. The eight fixed pivots are already identified, making the optimum address success probability $P(r)=(36+\sum_{\rm pairs}\sqrt{d^2+r^2h^2})/64$. Length alone gives $36/64$. A fully dephased departure memory gives $P(0)=34547153/49462400$, and preserving coherence gives $P(1)\approx0.723619$. The pair of addresses $002,112$ satisfies $z^2=xy$, so the optimum probability of distinguishing these two is $9/10$ at every retention.
+
+For a unit-phase calibration use the book’s classical RH input [@thm-ou-ch03-imported-rh]. Draw twice independently and uniformly by multiplicity from the conjugately paired ordinates $0<|\gamma|\le T$, apply their relative base-two phase to the second memory slot and discard the draws. This gives $r=C_T^2$, where $C_T$ is the mean of $\cos(\gamma\log2)$ on the $N(T)$ positive ordinates. All twenty-eight pairs have nonzero $d$. Rational summation gives $\sum h^2/(128|d|)=5833691/173118400$. The fixed-base Landau formula then gives the limit of $(N(T)/T)^4(P(C_T^2)-P(0))$ as this fraction times $(\log2/(2\pi\sqrt2))^4$. This gain uses the specified memory preparation and independent sampling. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400306074)
+
+<a id="mirror-arc-qomega-two-bend-three-symbols"></a>
+
+**How many paths do the clocks and transport identify with two intermediate marks?** Fix $A=e_1$, $B=e_2$. Choose distinct ordered $u,v$ from the [sixty-four depth-three centroids](#mirror-arc-qomega-one-bend-inverse) and join $A,u,v,B$ by shorter great-circle arcs, giving $4032$ schedules. Read the total unit-speed length $L$ and the signed area $\Omega$ along $A,B,v,u,A$ in the outward sphere orientation. Removing a waypoint lying between its neighbors on the same short arc preserves both readings. So does swapping the first two coordinates everywhere and reversing the route. These identifications yield $1979$ classes. Interval evaluation of arc lengths and triangle areas puts $\max(|\Delta L|,|\Delta\Omega|)$ above $0.00028850$ radians for every distinct pair of classes. The two identifications thus exhaust the terminal ambiguities on this catalogue.
+
+Interval evaluation with both intermediate arrival times gives $3972$ singletons and $30$ doubletons. Each remaining pair consists of reflected reverse schedules with equal first and last legs. An integer test selects this part of the catalogue. Take each pivot to be the sum of the three integer vertices of a native depth-three cell. Write $J(x,y,z)=(y,x,z)$ and let $[w]$ denote a positive ray. Among the ordered pairs $(u,v)$ of pivots from the $64$ cells, retain those satisfying
+$$
+[u]\ne[v],\qquad [u]\ne[Jv],\qquad u_x^2\lVert v\rVert^2=v_y^2\lVert u\rVert^2.
+$$
+The reflected reverse is $(Jv,Ju)$. An independent Lean computation counts $60$ ordered schedules in this filtered list and $30$ pairs after choosing one representative per mirror orbit. [Count and replay](https://github.com/the-omega-institute/trureturing-requests/issues/1411#issuecomment-7403149801)
+
+::: {.theorem #thm-ou-octant-launch-ternary title="The ternary launch comparison separates every eligible mirror pair" lean="D5/S3/Geometry/UnitQuaternions/OctantLaunchLabelCollision.result"}
+For every eligible $(u,v)$, comparing $u_z$ with $u_y$ gives a different ordering (less, equal or greater) from comparing $v_z$ with $v_x$.
+:::
+
+::: proof
+The launch reading uses only integer coordinates. The reflected reverse starts at $Jv$, so its comparator reads $v_z$ against $v_x$. Checking the native list for equality of the two orderings finds no collision among the eligible schedules. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-octant-launch-binary title="Every fixed Boolean encoding of the launch slope has a collision" lean="D5/S3/Geometry/UnitQuaternions/OctantLaunchSlopeBinaryObstruction.result"}
+For each fixed function $f:\mathbb R\to\{0,1\}$, some eligible schedule satisfies $f(u_z/u_y)=f(v_z/v_x)$.
+:::
+
+::: proof
+Three eligible schedules have launch slopes paired with those of their reflected reverses as $(1/7,1)$, $(7,1)$ and $(1/7,7)$. Separating all three pairs would require $f(1/7),f(1),f(7)$ to be pairwise distinct. Two possible values cannot meet this requirement. The full proof is checked by the Lean kernel.
+:::
+
+Thus the smallest alphabet for distinguishing these mirror candidates has three symbols when the encoder observes only the launch slope, its rule is fixed, and the clock and transport readings become available at arrival.
+
+<a id="mirror-arc-qomega-two-bend-one-bit-average"></a>
+
+**How often can one stored launch bit identify a schedule?** `MODEL` Each of the $30$ mirror orbits above contains two directed schedules. At launch the encoder observes only the slope $s$ and stores one bit by a fixed rule. At arrival the decoder knows the mirror orbit and uses the bit to choose between its two orientations. Give each of the $60$ directed schedules prior probability $1/60$.
+
+Take the threshold bit $b(s)=\mathbf 1_{\{s>1\}}$. `CERT` Direct enumeration gives $28$ orbits whose slopes are reciprocal, one below $1$ and one above. The other two orbits have slopes $(1/7,1)$ and $(1,7)$, one orbit each. Only $(1/7,1)$ yields identical threshold bits, so the rule separates $29$ orbits. `ARGUED` Each pair among $1/7,1,7$ occurs together in some mirror orbit. Every fixed binary encoding therefore has a collision on at least one orbit, making $29/30$ the optimal fraction of separated orbits. [Integer enumeration, slope table and reproducible code](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403652937)
+
+| Fixed launch record | Orbits whose two orientations are separated | Optimal success for uniformly sampled directed schedules |
+| --- | ---: | ---: |
+| One threshold bit $s>1$ | $29/30$ | $(2\cdot29+1)/60=59/60$ |
+| Three-way comparison $s<1,\ s=1,\ s>1$ | $30/30$ | $60/60$ |
+
+The two denominators count different outcomes. Both orientations of each separated orbit can be decoded correctly. In a colliding orbit the two orientations remain equally likely given the orbit and the record, so choosing one identifies one schedule correctly. The preceding frozen results give ternary separation and a necessary binary collision. The independent count here supplies the attained fractions.
+
+- <a id="mirror-arc-qomega-launch-rational-qubit"></a><a id="mirror-arc-qomega-launch-angle-noise"></a><a id="mirror-arc-qomega-uniform-reset-history"></a><a id="mirror-arc-qomega-streaming-frame-writes"></a>[Launch records and memory](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-launch-rational-qubit)
+
+- <a id="mirror-arc-qomega-octant-sign-fringe"></a><a id="mirror-arc-qomega-grid-positive-phase-copy"></a><a id="mirror-arc-qomega-antipodal-proper-rotations"></a><a id="mirror-arc-qomega-common-zero-sign-threshold"></a><a id="mirror-arc-qomega-unknown-phase-pilot-threshold"></a><a id="mirror-arc-qomega-six-parity-settings"></a><a id="mirror-arc-qomega-parity-fixed-shot-minimax"></a>[Detector contrast and antipodal parity](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-octant-sign-fringe)
+
+- <a id="mirror-arc-qomega-paired-zero-reference"></a><a id="mirror-arc-qomega-charge-ladder"></a><a id="mirror-arc-qomega-six-prime-frame-harmonics"></a>[Reference paths and frame harmonics](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-paired-zero-reference)
+
+- <a id="mirror-arc-qomega-pure-octant-decision-tree"></a><a id="mirror-arc-qomega-pulse-observer-axis-conic"></a>[Octant decision experiments](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-pure-octant-decision-tree)
+
+- <a id="mirror-arc-qomega-leaf-holonomy-budget"></a>[Leaf holonomy budgets](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-leaf-holonomy-budget)
+
+<a id="mirror-arc-qomega-orientation-memory"></a>
+
+**Orientation memory across the throat.** Give the direct and detour routes equal prior probability. If all leaves share one fair unrecorded orientation relative to the laboratory, the spin accumulates $\pm A$ with $A=\sum_f A_f=\pi/2$. An equatorial probe identifies the route with optimal probability $(1+\sin^2(A/2))/2=3/4$. The same upper bound holds for commuting parallel transports whose eigenphases lie on an arc of width $A$. If the hidden sign is redrawn independently on each face, the detour applies a phase flip there with probability $p_f=\sin^2(A_f/2)$. Separate leaf readouts detect every nonempty flip pattern and attain the optimum $1-\tfrac12\prod_f(1-p_f)$. One equatorial spin carried across the leaves records only the parity of the number of flips. On the actual $64$ faces the respective success probabilities are $0.505813$ and $0.505780$. A change of chart with its transition maps retained preserves the prediction. These experiments specify which orientation records the laboratory loses. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402588213)
+
+<a id="mirror-arc-qomega-bilateral-walsh-detector"></a>
+
+**How much solid angle do eight diagonal addresses cover?** `MODEL` Use [the integer edge-sum fan of the coordinate octant](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md) with unreduced integer columns. The [§30.12 implementation](https://github.com/the-omega-institute/trureturing-books/blob/cc3529b4ab1ab9f752613c68a7dc52d192a5fe3c/books/quantum-geometry/viz/quantum-prototile-chair44-klein-theta-sandbox/main.js#L206-L212) places the central child last. Rename its digit to $0$ for this detector, keeping its source tuple  $(a+b,b+c,c+a)$ and let corner children $1,2,3$ retain $a,b,c$ respectively. At each depth one fixed bijection to $00,01,10,11$ applies to every parent. Only the pair with equal bits affects XOR. Use [the bilateral addresses of §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) as auxiliary labels. Three levels furnish left and right trigrams $\ell,r$. On an eight-dimensional register, let the label difference $b=\ell\oplus r$ drive a Walsh phase gate $Z_b|x\rangle=(-1)^{b\cdot x}|x\rangle$. This commuting observer reads the address difference. `CERT` The eight diagonal addresses act as identity and each of the seven other differences occurs eight times. `MODEL` Use one visit per face in the [orientation experiment](#mirror-arc-qomega-orientation-memory), with direct identity and detour $\exp(\pm i A_f Z_{b_f}/2)$ under independent fair signs. `ARGUED` Thus the detour on face $f$ triggers $Z_{b_f}$ with probability $\sin^2(A_f/2)$. After composing all gates, the probability of zero net XOR is $w_0=\tfrac18\sum_k\prod_{f:\,k\cdot b_f=1}\cos A_f$. A final Walsh measurement of an initially uniform superposition attains the optimal equal-prior success probability $1-w_0/2$. `MODEL` Label the central child $0$ and the corners $1,2,3$. `NUM` If $\{0,3\}$ gets the two equal-bit labels on every level, the eight diagonal faces occupy $0.286678$ steradians. Assign those labels to $\{1,2\}$ and they occupy $0.220840$ steradians. `CERT` Both assignments select an eighth of the addresses. `NUM` Their final single-readout success probabilities are $0.504408299,0.504825329$. Reading the 56 visible faces separately gives $0.504410882,0.504828833$. An instrument recording every individual error on all 64 faces reaches $0.505813143$. `CERT` The $6^3=216$ choices of one equal-bit pair per level exhaust the assignments. `NUM` Their computed composed success probabilities range approximately between $0.504408299$ and $0.505533125$. `ARGUED` When separately prepared blocks have separate terminal readouts, success is $1-\tfrac12\prod_B w_{0,B}$ for block zero-XOR probabilities $w_{0,B}$. A single block gives the composed result. Refining the readout partition can only increase the set of detected flip patterns. For singleton blocks $w_{0,\{f\}}=1$ when $b_f=0$ and $w_{0,\{f\}}=1-p_f$ otherwise, with $p_f=\sin^2(A_f/2)$. Thus the sharp Walsh-partition upper limit is $1-\tfrac12\prod_{f:b_f\ne0}(1-p_f)$, attained by singleton readouts. The all-face reference detects diagonal errors as well and reaches $1-\tfrac12\prod_f(1-p_f)$. The composed readout misses diagonal errors and visible flip patterns whose labels sum to zero under XOR. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402631950)
+
+<a id="mirror-arc-qomega-throat-walk-returns"></a>
+
+**What returns after two beats?** Choose one of the 64 bilateral addresses independently and uniformly at each beat. Starting from the $j$ axis, the coset of the cumulative right rotor modulo $Q_8$ takes either step with equal probability on three axis classes. The probability of returning to the same unoriented throat after $n$ beats is $r_n=(1+2(-1/2)^n)/3$. Indeed $r_0=1$ and $r_{n+1}=(1-r_n)/2$. The first beat always changes the axis, and half of the two-beat words restore it. For $n\ge1$, the probability that the right rotor returns to the center $\{\pm1\}$ is $r_n/4$. Conditional on the coset increments, each step is uniform on four projective classes and its signed quaternion mean is the real scalar $1/2$. Thus the probability of returning to $+1$ exceeds that of returning to $-1$ by $2^{-n}r_n$. For the complete bilateral endpoint starting at $q=1$, the left and right sequences are independent and the one-step law is invariant under inversion, so the endpoint has the law of a $2n$-step product. After two bilateral beats the probabilities of the initial $Q_8$ coset, the initial ray and the positive spinor are $3/8,\;3/32,\;15/256$, respectively. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402806559)
+
+<a id="mirror-arc-qomega-anonymous-face-vertex"></a>
+
+**Can the face be recovered after the [vertex reader](#mirror-arc-qomega-face-vertex-orientation) forgets which axis it used?** All three axes give the same orientation bit and select the three different incident vertices. Draw the axis uniformly and keep just the vertex and orientation. Under a uniform prior on the $64$ faces the best single guess succeeds with probability $29/64$. There are $45+42=87$ possible vertex-orientation outputs, and each compatible face contributes the same $1/(3\cdot64)$ joint probability. Only $24$ outputs identify a face uniquely, giving average one-shot unambiguous success $1/8$, all from the boundary. Forcing two draws to use different axes always identifies the face from the two distinct vertices and the orientation bit, even when both axis names are discarded.
+
+Alternatively keep an equal coherent superposition of the three vertex labels. Use mutually orthogonal register basis states for the $45$ ray labels and a separate orientation bit. Two same-orientation faces sharing a vertex have overlap $1/3$. Their Gram block is $G_m=I+A_m/3$, where $A_m$ is the triangular grid adjacency with $m$ points along a side, for $m=8,7$ in the two orientations. Within an orientation the columns are translates of a single trinomial. Multiplication by a nonzero polynomial is injective, so the states are linearly independent. Allowing inconclusive outcomes, the optimal worst-case success is the smaller least Gram eigenvalue: reciprocal-state effects of common weight $t$ are feasible exactly when $G_m-tI$ is positive semidefinite. The smaller block is principal in the larger one. Exact characteristic factoring and rational interval tests give the one-copy value $\lambda=(3-\sqrt5)/6$. For $k$ pure copies the nonzero off-diagonals become $3^{-k}$, giving optimal worst-case success $1-3^{1-k}(1-\lambda)$. Let $\Delta$ denote complete pinching in the vertex basis. The measurement receives $\rho_f(\eta)^{\otimes k}$ for $k\ge1$, where $\rho_f(\eta)=(1-\eta)|\psi_f\rangle\langle\psi_f|+\eta\Delta(|\psi_f\rangle\langle\psi_f|)$. For $0<\eta\le1$, the supports fill their three-vertex coordinate spaces. Only words repeating a single shared vertex can then belong to two same-orientation faces, giving exact optimal worst-case success $1-3^{1-k}$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402161403)
+
+<a id="mirror-arc-qomega-one-two-additive-clock"></a>
+
+**Which clock advances if one instruction has the same action as two?** For every bilateral gate $G$ of §38.18, exactly $10$ of the $64^2$ ordered two-beat words give the same action on every signed quaternion. Comparing projective attitudes gives $16$. These counts allow free gate selection; a program's priorities can restrict its executable words. Suppose a clock agrees on every signed one-to-two equality and adds under composition. Each spin factor has cube $-1$, so the two signs cancel in the bilateral action, $G^3=I$, and its inverse is another native instruction. From $G=(G^{-1})^2$ and $G^{-1}=G^2$ follows $3t(G)=0$. Every real additive clock satisfying these requirements assigns zero increment to each gate. For cyclic readings, the $640$ signed one-to-two relations have rank $62$ over $\mathbb F_3$. Two independent three-beat readings survive, the cyclic permutations of the three unoriented axes by the left and right factors. The universal abelian group of additive readings is $(\mathbb Z/3)^2$. Applying this calculation to a specific arc with positive proper time requires a gate-to-path map and a timing rule. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402864877)
+
+<a id="mirror-arc-qomega-face-spectrum-all-depths"></a>
+
+**How does one-copy success for the [coherent vertex readout](#mirror-arc-qomega-anonymous-face-vertex) change with depth?** A triangular side of $m$ sites gives $G_m=I+A_m/3$ with $\lambda_{\min}(G_m)=\tfrac43\sin^2(\pi/(m+2))$. For an octant of side $m=2^n$ the one-copy worst-case unambiguous optimum is therefore asymptotic to $4\pi^2/(3\cdot4^n)$. For two pure copies it is $2/3+\lambda_{\min}(G_m)/3$.
+
+Put $N=m+2$ and $Q=\{v\in\mathbb Z^3:\sum v_i=0\}$. Take permutation-alternating functions on the finite group $\mathbb Z^3/(\mathbb Z(1,1,1)+NQ)$. Repeated residues mod $N$ force a zero by exchange. Every regular orbit has gap coordinates represented by $(0,a,a+b)$ with $a,b>0,\ a+b<N$. Sort the residue lifts within a span below $N$. Moving the earliest one forward by $N$ increments their sum by $N$, allowing the original total to be matched uniquely before a common translation. A unit step of one coordinate gives one of the six triangular neighbors, with zero at a wall. Alternate the characters with $z_1z_2z_3=1$ and all ratios $N$th roots of unity over the six permutations. Distinct triples give the full alternating spectrum by finite Fourier inversion, with eigenvalues $3+2\operatorname{Re}\sum_i z_i$ for $3G_m$.
+
+Write $\delta=2\pi/N$. Minimize the cosine sum over three phases with product one and circular separation at least $\delta$. An interior critical point would have all three sines equal, impossible at three distinct points. On a boundary take two angles $\alpha\pm\delta/2$ and the third $-2\alpha$. The sum is $2\cos(\delta/2)\cos\alpha+\cos2\alpha$. Its unconstrained minima at $\cos\alpha=-\cos(\delta/2)/2$ lie in the forbidden intervals of radius $\delta/2$ around $\pm2\pi/3$. The other stationary points are maxima. Thus the minimizing phases are consecutive with gaps $\delta$ and centered at $\pm2\pi/3$. For $N=3$ they are equally spaced directly. The minimizing triple occurs in the character spectrum and gives $\lambda_{\min}(3G_m)=2-2\cos\delta$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402161403)
+
+<a id="mirror-arc-qomega-scale-resolved-clock"></a>
+
+**How does a positive clock survive a throat reset?** Include the resolution level $L$ in its reading. If a native gate $G$ at level $L$ agrees on all signed states with $KH$ at level $L+1$, require $t_L(G)=t_{L+1}(H)+t_{L+1}(K)$. Write $s(G)$ for the pair of cyclic turn directions, each $\pm1$, of the left and right rotors on the three unoriented axes. Every allowed replacement satisfies $s(H)=s(K)=-s(G)$. On complete levels $0,\ldots,m$ with $m\ge1$, the full family of real solutions is $t_L(G)=2^{-L} C_{(-1)^L s(G)}$, with four freely chosen constants $C_s$. Comparing the ten child-pair sums for each parent gives an integer matrix of rank $60$ modulo $101$, and the four turn-class indicators span its real kernel. With $C_s=1$, three levels divide one unit of time into eight intervals of length $1/8$. The angular mesh at that depth has 64 faces. Make the chosen depth-three angular face the root of the next chart. Count clock levels by binary instruction replacement, keep the inherited gate and turn labels, and set $t'_{L'}(G)=t_{3+L'}(G)$ in the inherited units. Its four root readings in the original clock units are $C'_s=C_{-s}/8$. Every constituent interval can therefore have positive duration while preserving the total budget. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402903208)
+
+<a id="mirror-arc-qomega-clock-mean-detail"></a>
+
+**What does averaging two rational arc readings discard?** `MODEL` Use the book's spreads $1/3$ and $1/2$ for two half-beats. Their time and space vectors are $u=(4/5,3/5)$ and $v=(3/5,4/5)$. `ARGUED` Adding their local durations gives a mean clock rate of $7/10$. A single parent arc with that rate in the same chart would require $\nu^2=3/17$, which has no rational solution. Set $m=(u+v)/2$ and $d=(u-v)/2$. The mean $m=(7/10,7/10)$ retains squared budget $49/50$. The order detail $d=(1/10,-1/10)$ carries $1/50$. Together $(m,d)=(7,7,1,-1)/10$ has squared norm one, and $m\pm d$ recover both readings. Here $m\cdot d=0$. Fix the first coordinate at $7/10$ and the standard Euclidean norm at one. Write two further coordinates as $a/(10c),b/(10c)$ with $c\ne0$ and $\gcd(a,b,c)=1$. Then $a^2+b^2=51c^2$. Reduction modulo three forces both $a$ and $b$ to be divisible by three. Substitution and division by three force the same for $c$, a contradiction. Padding by zero also rules out one transverse coordinate. The displayed lift attains the minimum of three. These coordinates encode signed means and differences. Take eight ordered unit readings on equal intervals of the [level-resolved clock](#mirror-arc-qomega-scale-resolved-clock) and recursively split each block into equal halves. The balanced binary tree has $4+2+1$ internal nodes. Its seven vector details and root mean recover all eight readings. The angular quadtree at the same depth has $4^3=64$ faces. At each internal node $B$, let $d_B$ be half the difference of its two child means and let $|B|$ count its leaves. Weighting by the node's fraction of the frame gives $1=\|m_{\rm root}\|^2+\sum_{B\ {\rm internal}}(|B|/8)\|d_B\|^2$ by applying the parallelogram identity at every pair. Discarding a detail loses its specific term in this sum. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402953303)
+
+<a id="mirror-arc-qomega-native-second-cut"></a>
+
+**Which readout agrees after one and two beats?** `MODEL` Match the eight left trigrams $a$ bijectively to the eight right trigrams $b$. Each slot controls the actual §38.18 bilateral gate $q\mapsto u_a q\bar u_b$. Orthogonal system labels control signed maps in a common phase convention, with positive-real-part rotor lifts. Initialize the environment at $q=1$ on each trial. One beat applies the same controlled gate once. Keep the system and environment coherent and unmeasured between applications and trace out the environment only at the final system readout. `ARGUED` The one- and two-use environment vectors, multiplied by four, are $(1+a\cdot b,a-b-a\times b)$ and $(1+a\cdot b,-a+b-a\times b)$, since $u_a^2=-\bar u_a$. Every bijection has $\sum a=\sum b=0$, so the two sets of vectors have the same mean. For each fixed matching, an equal-amplitude coherent superposition of the eight labels has equal one-use and two-use probabilities of returning to its initial system ray. With equal prior probabilities for the two beat counts, this binary readout gives success $1/2$. `CERT` There are $8!=40320$ matchings. The full reduced densities agree for only $269$ matchings by exact Gram enumeration. `ARGUED` Take the two left/right pairs $((--+),(-+-))$ and $((+++),(+--))$. One use yields $\mathbf k,\mathbf k$, and two yield $\mathbf j,-\mathbf j$. For a fixed matching containing both pairs, prepare these two labels in equal superposition and read their sum and difference. The conditional success is one for each beat count, for any prior. Inferring elapsed proper time also requires a gate-to-path map and a clock law. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403668716)
+
+<a id="mirror-arc-qomega-native-orthogonal-lift"></a>
+
+**A direct arc and a detour with the same projective endpoint.** `MODEL` Join successive signed quaternion endpoints by short great-circle arcs on the unit sphere and project to $\mathbb{RP}^3$. Use the same direct gate $H_{(-,+,-),(+,-,-)}$ on both labels. For the detour, apply each of the [two control gates](#mirror-arc-qomega-native-second-cut) twice on its respective label. `ARGUED` The direct path is $1\to\mathbf j$. The two detours are $1\to\mathbf k\to\mathbf j$ and $1\to\mathbf k\to-\mathbf j$. Consecutive endpoints are orthogonal, and both schedules on both labels end at $[\mathbf j]$. The signed terminal pair is $(\mathbf j,\mathbf j)$ for the direct schedule and $(\mathbf j,-\mathbf j)$ for the detour, so a coherent sum/difference readout identifies the schedule. Close along the inverse of the same direct arc. The two detour loops lift to endpoints $1$ and $-1$. With round parallel transport and the antipodal derivative at the odd endpoint, the initial tangent frame $(\mathbf i,\mathbf j,\mathbf k)$ returns as $(\mathbf i,-\mathbf k,\mathbf j)$ and $(-\mathbf i,-\mathbf k,-\mathbf j)$, respectively. An oriented gyro along $\mathbf j$ gives the same reading on both loops, while one along $\mathbf i$ gives opposite readings. The direct and detour lengths are $\pi/2$ and $\pi$; equal arrival times require a speed convention. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403792459)
 
 ## Calibration against the Riemann zeros
 
@@ -718,7 +835,7 @@ Using the same zero window and oriented corner representatives before and after 
 
 <a id="mirror-arc-qomega-prime-root-copy-count"></a>
 
-**When does a tangent chosen by a zeta zero reveal the route?** `MODEL` Draw one positive zero ordinate $\gamma\le T$ uniformly with multiplicity and set the difference of the initial squared tangent components to $X=\cos(\gamma\log x)$. Use the [two octant transports with an undisclosed tangent](#mirror-arc-qomega-hidden-tangent-onset). Independently of the zero, draw one hidden final rotation uniformly from the twelve tetrahedral rotations. All copies share both draws.
+**When does a tangent chosen by a zeta zero reveal the route?** `MODEL` Draw one positive zero ordinate $\gamma\le T$ uniformly with multiplicity and set the difference of the initial squared tangent components to $X=\cos(\gamma\log x)$. Use the [two octant transports with an undisclosed tangent](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-hidden-tangent-onset). Independently of the zero, draw one hidden final rotation uniformly from the twelve tetrahedral rotations. All copies share both draws.
 
 `ARGUED` The [frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) gives the unit phase $x^{\rho-1/2}$. Write $N(T)$ for the number of ordinates in the sample and fix $x=p^{1/d}$ for a prime $p$. For odd $d\ge3$, the first nonzero limit for the difference of the two averaged densities scaled by $N(T)/T$ occurs at $2d$ copies. Each route-dependent coefficient on $t$ copies is an odd polynomial in $X$ of degree at most $\lfloor t/2\rfloor$. In the fixed-base Landau formula only integer prime powers $x^k$ contribute a main term, so the first harmonic to contribute is $k=d$. Put $C=(1+X)/2$ and $S=1-C$. Take $2d-2$ local Pauli readings on one axis and two on another. In the route order yielding $(C^{d-1}S-CS^{d-1})/3$, the coefficient at harmonic $d$ is $-1/(3\cdot4^{d-1})$ and the scaled reading tends to $\log p/(6\pi\sqrt p\,4^{d-1})$. For even $d\ge2$, every odd harmonic misses the integer prime powers, so the leading difference vanishes for each fixed number of copies. Finite-height readings can differ. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398076858)
 
@@ -774,6 +891,16 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 `NUM` For $p=2$ and the first 100,000 positive ordinates, the observed correction ratio is about $4.040395$, compared with its limit of about $3.828427$. The timing uses the specified unit-speed convention. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
 
+<a id="mirror-arc-qomega-clock-transport-inverse"></a>
+
+**Do a relative clock and a transport reading determine the cell metric?** `MODEL` In the [three-channel phase metric](#mirror-arc-qomega-spectral-centroid-map), write $a$ for the adjacent-axis dot product and $b$ for the end-to-end dot product. Assume positive definiteness.
+
+`ARGUED` The detour adds $\ell=\arccos b$ to the direct unit-speed travel time. Orient the triangle positively in axis order and take its spherical area $\Omega\in(0,2\pi)$ as the representative of the oriented transport angle. Put $k=\cos(\ell/2)$ and $t=a/k$. The solid-angle formula gives $\cos(\Omega/2)=(k+t)/(1+kt)$. With $h=\cos(\Omega/2)$ the inverse is $a=k(h-k)/(1-kh)$ and $b=\cos\ell$, recovering every dot product. If the observer records only a tangent line, rotations differing by $\pi$ act identically.
+
+`ARGUED` For $\ell=\pi/2$, the metrics $(a,b)=(0,0)$ and $(-2/3,0)$ have Gram determinants $1$ and $1/9$ and oriented turns $\pi/2$ and $3\pi/2$. They give the same final line for every unoriented starting tangent. A directed tangent or a separate measurement of the direct travel time distinguishes them.
+
+`CERT` Both metrics have positive calibrations on actual base-two zero phases, using the first, second and sixth positive zeta zeros for the first metric and the first, second and fourth for the second metric. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399233171)
+
 <a id="mirror-arc-qomega-zero-phase-coherent-sampling"></a>
 
 **How many real amplitudes can the positive-zero phases sample?** `MODEL` Give the detector a common phase reference and read both real and imaginary parts of the real-coefficient polynomial $P(z)=\sum_{j=0}^{d-1}v_j z^j$ at each $z=2^{i\gamma}$.
@@ -815,6 +942,84 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 `CERT` At base two the first 32 positive ordinates identify every input. If one normalized nonnegative weight rule must preserve all input dot products exactly, the earliest available prefix ends at the 301st positive ordinate. For the upper bound, select 64 nodes in this prefix and solve for the cosine moments of orders zero through 63. An interval solve at the published ordinate errors certifies strictly positive weights. For the lower bound, the published integer coefficients give a cosine polynomial with zero constant term whose value exceeds 9985 on each of the first 300 nodes.
 
 `ARGUED` Exact isometry would give zero for all 63 nonconstant cosine moments and hence zero mean for the polynomial, contradicting its pointwise positivity. This threshold concerns arbitrary inputs of 64 independent coefficients. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
+
+<a id="mirror-arc-qomega-klein-eight-octant-curvature"></a>
+
+**What happens to positive spherical curvature when eight octants are sewn into a Klein bottle?** `MODEL` Pair the full edges of eight right-angled spherical triangles on the unit sphere by isometries, with a closed Klein bottle as the quotient.
+
+`ARGUED` Counting incidences gives eight faces and twelve edges. Euler characteristic zero then gives four vertices. If $q_v$ right corners meet at vertex $v$, counted with multiplicity, then $\sum_v q_v=24$ and the signed angle defect is $d_v=2\pi-q_v\pi/2$. The face excesses sum to $4\pi$ and the vertex defects to $-4\pi$, so some $d_v\le-\pi$. Equality at every vertex is attainable.
+
+`MODEL` On a triangular lattice in a basis at $60^\circ$, identify $(u,v)\mapsto(u+2,v)$ and the glide reflection $(u,v)\mapsto(-u-v,v+2)$, then give every triangular face the same spherical octant metric.
+
+`ARGUED` Each of the four vertices has one cyclic link with six right corners and defect $-\pi$. Refining each face into $64$ cells in the inherited metric preserves these defects. Parallel transport around a shrinking loop enclosing just one of these vertices approaches a half-turn of a directed tangent. An unoriented tangent line reads this limiting rotation as the identity. A positive Gram determinant for an independent triple inside a face is compatible with a negative defect at a vertex. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400027640)
+
+<a id="mirror-arc-qomega-klein-three-axis-cover"></a>
+
+**Does the cyclic permutation of three axes in one octant extend across the Klein seam?** `MODEL` For the [Klein gluing with four six-corner vertices](#mirror-arc-qomega-klein-eight-octant-curvature) the glide has linear part $J(u,v)=(-u-v,v)$ in triangular lattice coordinates. The deck transformations have just two linear parts, $I,J$. A rotation cycling the vertices of a fixed face has linear part $R(u,v)=(-u-v,u)$ or $R^{-1}$.
+
+`ARGUED` The images of its three corners determine the adjacent faces and thus its lift across the tiling. Descent requires conjugation to preserve the deck group. But $RJR^{-1}(u,v)=(v,u)$ lies outside the two allowed linear parts. Tracking the three unoriented lattice edge directions through the glide fixes the horizontal class and exchanges the other two. This is a reading of combinatorial edge labels.
+
+What is the smallest connected finite cover on which the face cycle acts? Any remaining glide gives the same obstruction. The orientation double cover has translation lattice $L=2\mathbb Z\times4\mathbb Z$. If $L'\subseteq L$ is stable under $R$, every $(u,v)\in L'$ has $v$ divisible by four. After one rotation its second coordinate is $u$, which must also be divisible by four. Hence $L'\subseteq4\mathbb Z^2$. Equality works because the affine rotation $z\mapsto Rz+(1,0)$ cycles the three standard triangle vertices. This lattice has index two in the orientation cover’s translation lattice. The least cover degree is therefore four, giving $32$ spherical triangles. The minimum concerns this gluing and actions preserving its faces. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400112884)
+
+<a id="mirror-arc-qomega-rational-cone-polygon"></a>
+
+**Can finitely many rational states detect the seam?** `MODEL` In the [gluing with four six-corner vertices](#mirror-arc-qomega-klein-eight-octant-curvature), mark each edge leaving a vertex at the same radius with $\cos r=24/25$ and $\sin r=7/25$. Join consecutive marks by shorter great-circle arcs. The same construction using four right sectors at a regular interior point gives a quadrilateral, while the seam vertex gives a hexagon.
+
+`ARGUED` Every edge has endpoint dot product $(24/25)^2$, so the hexagon and quadrilateral completion times at common arc speed are in the ratio $3:2$. The area $\omega$ of each wedge triangle satisfies $\tan(\omega/2)=(1-\cos r)/(1+\cos r)=1/49$, giving tangent rotation phase $z=(1200+49i)/1201$. Quadrilateral transport is $z^4$. Including the seam defect of minus half a turn gives hexagon transport $-z^6$. Their relative transport is $-z^2=(-1437599-117600i)/1442401$. If the final tangent is read as an unoriented line, the square of the relative phase still differs from $1$.
+
+`CERT` Applying rational rotation matrices along the edges and identifying the final chart with the initial one independently reproduces this value. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400027640)
+
+<a id="mirror-arc-qomega-klein-clock-cone"></a>
+
+**Can an observer with an unoriented tangent line still detect the seam at finite radius?** `MODEL` In the [eight-octant gluing](#mirror-arc-qomega-klein-eight-octant-curvature) take a circle of geodesic radius $r$ inside the cone chart where $q$ right corners meet. Choose a local orientation of the disk and traverse its positively oriented boundary. Set $k=q/4$. Let $\ell,a,h$ denote the circumference, enclosed regular curvature integral and oriented transport angle, each divided by $2\pi$.
+
+`ARGUED` The angular range is $2\pi k$, giving $\ell=k\sin r$ and $a=k(1-\cos r)$. Adding the defect $1-k$ selects the real representative $h=1-k\cos r$. If this lift is retained, $\ell^2+(1-h)^2=k^2$ recovers $q$ from two readings. The circumference also gives travel time at unit speed.
+
+`ARGUED` Take $\cos r=24/25$ and $\sin r=7/25$. Around a regular point the readings are $(\ell,a,h)=(7/25,1/25,1/25)$, and around a vertex with six corners they are $(21/50,3/50,-11/25)$. At this common radius the seam and regular clocks take times in the ratio $3:2$. Directed tangent transport differs by $-12/25$ turn. On an unoriented line the difference modulo half a turn is still $1/50$ turn. That line difference tends to zero as the circle shrinks. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400027640)
+
+<a id="mirror-arc-qomega-prime-cube-density-clocks"></a>
+
+**Can eight octants share a zero-phase clock without leaving a trace in the density matrix?** `MODEL` Give the eight three-bit labels $u$ the addresses $a_u=2^{u_1}3^{u_2}5^{u_3}$ and start from their uniform coherent superposition.
+
+`ARGUED` The book’s classical RH input [@thm-ou-ch03-imported-rh] supplies unit phases. Write $C_T(x)=N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log x)$, counting positive ordinates with multiplicity.
+
+`MODEL` A shared clock draws two independent uniform signed ordinates $\gamma,\gamma'$ from the conjugate pairs and multiplies amplitude $u$ by $a_u^{i(\gamma-\gamma')}$. Independent clocks draw a fresh pair for each prime axis.
+
+`ARGUED` After averaging, both matrices have eight diagonal entries equal to $1/8$. There are respectively $24,24,8$ ordered off-diagonal entries between labels differing in one, two or three bits. All one-bit entries agree. For multiple changed bits the shared retention is $C_T(a_u/a_v)^2$, while the independent retention is the product of $C_T(p)^2$ over the changed bits. Only prime powers contribute a leading term in the fixed-base Landau formula. Neither a multiple-bit address ratio nor its reciprocal can be an integer prime power. For both channels the excess purity $\operatorname{Tr}(\rho_T^2)-1/8$ multiplied by $(N(T)/T)^4$ therefore tends to $\frac18\sum_{p\in\{2,3,5\}}(\log p/(2\pi\sqrt p))^4$.
+
+`MODEL` Preparing an equal superposition of just the labels $000,110$ and testing return to that state distinguishes the channels.
+
+`NUM` The calculated probabilities from the first hundred thousand zeros are approximately $0.500000000131$ and $0.50000975946$.
+
+`CERT` The interval calculation for this same finite table separates the two probabilities. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400031705)
+
+<a id="mirror-arc-qomega-joint-seam-zero-detector"></a>
+
+**How well can a single final state identify the seam under a prime clock?** `MODEL` Write the directed tangent transport of the [rational polygon](#mirror-arc-qomega-rational-cone-polygon) as the phase of one coherent arm of the [eight-slot density matrix](#mirror-arc-qomega-prime-cube-density-clocks), with the other arm as reference. Use equal amplitudes at addresses $000,110$ and equal prior probabilities for the regular quadrilateral and the seam hexagon. Withhold edge count and travel time.
+
+`ARGUED` The final states differ only in the phase of their off-diagonal entry of magnitude $r/2$. Their phases are $U_4=z^4$ and $U_6=-z^6$, with $z=(1200+49i)/1201$. The difference matrix has eigenvalues $\pm r|U_4-U_6|/2$. Measuring its positive and negative eigenspaces gives optimal single-run identification probability $1/2+r|1+z^2|/4=1/2+600r/1201$. A shared zero clock gives $r=C_T(6)^2$ and independent prime draws give $r=C_T(2)^2C_T(3)^2$. The frozen classical Riemann hypothesis theorem [@thm-ou-ch03-imported-rh] places every nontrivial zero on the critical line. The fixed-base Landau formula then shows that the shared advantage over chance is $O(T^{-2})$. The independent advantage times $(N(T)/T)^4$ tends to the positive constant $600(\log 2\,\log 3)^2/(1201\cdot6(2\pi)^4)$.
+
+`NUM` The calculated identification probabilities for the first hundred thousand zeros are approximately $0.500000000131$ and $0.50000975134$, respectively. Writing tangent transport as an address phase is the coupling specified in this experiment. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400222711)
+
+<a id="mirror-arc-qomega-clifford-klein-descent"></a>
+
+**Which bilateral rotors can act on the same Klein waist?** `MODEL` Write a unit quaternion as $q=z+w j$ and take the Clifford torus $|z|=|w|$.
+
+`ARGUED` Right multiplication by $j$ sends $(z,w)$ to $(-w,z)$ and squares to the antipodal map. It acts freely and interchanges the two circle coordinates on the torus. The quotient by $\langle j\rangle$ contains an embedded flat Klein waist whose orientation double cover is the projective torus in $\mathbb{RP}^3$. This order-four identification specifies the extra throat operation. A §38.18 gate $q\mapsto a q\bar b$ acts on the right quotient $S^3/D$ precisely when $bD\bar b=D$.
+
+`CERT` All eight right rotors send the $j$ axis to $i$ or $k$, so all 64 one-step gates change the fixed throat axis. All 64 remain distinguishable on the ambient projective double cover.
+
+`MODEL` Enlarge the right deck group to $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ and every gate descends to the same three-dimensional quotient.
+
+`CERT` The eight right rotors occupy just two cosets, giving 16 distinct ambient maps with four addresses apiece.
+
+`ARGUED` The image of the original torus is still an embedded Klein bottle, and a gate may carry it to a different waist. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402751414)
+
+- <a id="mirror-arc-qomega-optimal-prime-launch-qubit"></a><a id="mirror-arc-qomega-exact-prime-launch-qubit"></a><a id="mirror-arc-qomega-prime-path-phase-bit"></a><a id="mirror-arc-qomega-matched-filter-prime-bias"></a>[Prime-phase receivers and address filters](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-optimal-prime-launch-qubit)
+
+<a id="mirror-arc-qomega-rh-shared-orientation"></a>
+
+**How far does a single prime phase survive refinement?** Sample a positive zero ordinate $0<\gamma\le T$ uniformly with multiplicity and set $z=\cos(\gamma\log p)$. Assign probability $(1+z)/2$ to positive spin transport on each face. This coupling specifies the experiment. The [classical RH input](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [Landau formula in Appendix C.1](appendix-c.md) give the average of each fixed prime-power harmonic. Carry one equatorial spin successively through faces of areas $A_f$ and write $F(z)=\prod_f(\cos A_f+i z\sin A_f)$. If a single zero drives conditionally independent orientations on all faces, the coherence is $\mathbb EF(z)$. Fresh independent draws of the zero and orientation on each face give $F(\mathbb Ez)$. Both preparations have the same one-face orientation distribution. In the equal-prior route experiment the optimal final readout has success probability $1/2+|1-c|/4$ for coherence $c$. With the first 100,000 positive ordinates, $p=2$, and the actual 64 leaves, these two probabilities are $0.630127$ and $0.523395$. As the prime phase becomes equidistributed and the maximum leaf area vanishes with total area $\pi/2$, the respective coherences tend to $J_0(\pi/2)$ and $1$. The corresponding success probabilities tend to $0.631999696$ and $1/2$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402669875)
 
 ## Rational spin holonomy and the transport field
 
@@ -860,39 +1065,7 @@ Start at $e_1$, of squared norm one. Along an incident edge, dividing $\sqrt{AB}
 
 This gives the six prime registers an exact arithmetic interpretation. Address a basis element $b_S=\prod_{p\in S}\sqrt p$ by a subset of the six primes and store the $64$ rational coefficients. Multiplication uses $b_Sb_T=(\prod_{p\in S\cap T}p)b_{S\triangle T}$. Splitting an address into two groups of three bits arranges the coefficients in eight rows and eight columns. Under ordinary matrix multiplication, a unital embedding $E\hookrightarrow M_d(\mathbb Q)$ would make $\mathbb Q^d$ a vector space over $E$, so $64\mid d$. Multiplication of $E$ on itself attains $d=64$. This gives an algebraic test for the proposed correspondence to the prototile's eight-slot density operator. The degree calculation concerns projective rotation coefficients. Normalizing a signed unit spinor has separate square-root requirements.
 
-<a id="mirror-arc-qomega-bell-return-field"></a>
-
-**How much of the shortest-arc field survives one Bell-return reading?** `MODEL` Prepare a maximally entangled spin pair. Send the first spin around the shortest-edge boundary of a leaf face, retain the other as a reference, then project back onto the original Bell state.
-
-`ARGUED` For the closed spin transport $U_f$, the return probability is $\kappa_f=|\operatorname{tr}U_f/2|^2=\cos^2(\Omega_f/2)$, where $\Omega_f$ is the spherical excess. For integer vertices $a,b,c$ write $A=a\cdot a,B=b\cdot b,C=c\cdot c$, $D=\det[a,b,c]$, and $X=\sqrt{ABC}+(a\cdot b)\sqrt C+(b\cdot c)\sqrt A+(c\cdot a)\sqrt B$. The solid-angle formula gives $\kappa_f=Y/(1+Y)$ for $Y=X^2/D^2$. All three edge dot products of each depth-three face are positive. The radical expansion of $Y$ therefore has positive coefficients and contains the three square classes generating the [projective field of the face](#mirror-arc-qomega-six-prime-transport-field). Changing the sign of any such generator lowers $Y$. Every conjugate is still a nonnegative square, so the same sign change lowers $\kappa_f$. A mixture of faces with strictly positive rational sampling probabilities consequently has a mean return probability generating the compositum of the supported face fields.
-
-`NUM` For all $64$ faces sampled uniformly the probability is about $0.99981730880844$. `ARGUED` The exact probability has degree $64$ over $\mathbb Q$.
-
-`CERT` Three faces are necessary and sufficient to attain that degree: in upstream order with corners $0,1,2$ and central child $3$, one example is $001,011,301$. Exactly $1080$ three-face subsets suffice. Finite trials give an estimate of this exact probability. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399414202)
-
-<a id="mirror-arc-qomega-bell-field-twelve-faces"></a>
-
-**Which lost faces shrink the field of the mean return probability?** `MODEL` In the [Bell-return experiment](#mirror-arc-qomega-bell-return-field), give every retained face a strictly positive rational weight, with total weight one.
-
-`ARGUED` A radical sign change fixes the mean precisely when it fixes every retained face field.
-
-`CERT` Among the $63$ nonidentity sign changes of the six prime radicals, the largest fixed set has $52$ faces. Only the sign change of $\sqrt{11}$ attains it.
-
-`ARGUED` Deleting any eight faces, or even any eleven, therefore leaves a mean generating the full six-prime field.
-
-`CERT` There is a unique smallest loss that shrinks it: delete the twelve faces $3ij$ with $i\ne j$ and $i,j\in\{0,1,2,3\}$ in upstream branch order. The remaining $52$ faces generate $\mathbb Q(\sqrt2,\sqrt3,\sqrt5,\sqrt7,\sqrt{13})$ of degree $32$. Three suitably chosen faces can already generate the full field; retaining $53$ guarantees it for every choice. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399414202)
-
-<a id="mirror-arc-qomega-bell-composed-monitoring"></a>
-
-**When should a detector read a spin that traverses all 64 faces?** `MODEL` For each face of the [shortest-arc Bell experiment](#mirror-arc-qomega-bell-return-field), take a connector from one common base point, follow the positively oriented boundary, and retrace the connector using inverse transport.
-
-`ARGUED` Each based loop rotates about the same base normal through the face's spherical area $\Omega_f$. The faces partition the octant, so $\sum_f\Omega_f=\pi/2$.
-
-`MODEL` Prepare a maximally entangled spin pair, send its first spin around all these loops in sequence, and keep the second as a reference.
-
-`ARGUED` Projecting onto the original Bell state only at the end succeeds with probability $\cos^2((\sum_f\Omega_f)/2)=1/2$. If a binary projection follows every loop and every test must pass, the probability is $\prod_f\kappa_f\approx0.9883737138$, with $\kappa_f=\cos^2(\Omega_f/2)$. Making the same measurements but keeping only the last outcome gives a final pass probability of $(1+\prod_f(2\kappa_f-1))/2\approx0.9884391838$. `NUM` Evaluating the two finite products gives the displayed decimal approximations.
-
-`ARGUED` After each unread measurement the two accessible orthogonal Bell states exchange populations with probability $1-\kappa_f$. The final-outcome event includes records that left the initial state and subsequently returned. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399682045)
+- <a id="mirror-arc-qomega-bell-return-field"></a><a id="mirror-arc-qomega-bell-field-twelve-faces"></a><a id="mirror-arc-qomega-bell-composed-monitoring"></a><a id="mirror-arc-qomega-blind-cut-inverse"></a><a id="mirror-arc-qomega-partial-bell-order"></a><a id="mirror-arc-qomega-hidden-station-order"></a>[Bell returns and successive observations](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bell-return-field)
 
 <a id="mirror-arc-qomega-bilateral-register"></a>
 
