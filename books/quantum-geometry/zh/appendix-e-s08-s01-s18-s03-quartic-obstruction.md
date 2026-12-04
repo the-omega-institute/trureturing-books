@@ -278,9 +278,9 @@ $$
 
 然而，两个球冠的交集包含在以 $(v_1+v_2)/(2h_b)$ 为中心、高度 $q/h_b$ 的球冠内。这个球冠的弦径至多为 $2\sqrt{1-q^2/h_b^2}<1/2$，因为 $q^2>(15/16)h_b^2$。来自两条纬圈的点之间距离至少为 $1/2$。这对球冠无法在两条纬圈上同时相交，故所需的覆盖不存在。
 
-上面的严格常数比较使用 $2u_b^3-5u_b^2-2u_b+1=0$ 的有理夹逼、向外取整平方根、余弦交错级数的上界和 $\pi>3.14$。其中 $2(3.14)-4(1.22)=1.4$，因此经度差比较不需要估计反余弦的数值。可从仓库根目录运行下列命令。[整数区间校验](../replay/two-page-quaternion-check.py)
+上面的严格常数比较使用 $2u_b^3-5u_b^2-2u_b+1=0$ 的有理夹逼、向外取整平方根、余弦交错级数的上界和 $\pi>3.14$。其中 $2(3.14)-4(1.22)=1.4$，因此经度差比较不需要估计反余弦的数值。可从实验仓库根目录运行下列命令。[整数区间校验](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/two-page-quaternion-check.py)
 
-    python3 books/quantum-geometry/replay/two-page-quaternion-check.py --quartic-obstruction
+    python3 experiments/quantum-geometry/replay/two-page-quaternion-check.py --quartic-obstruction
 
 若 $G/\tau^2$ 的下极限为零，可沿子序列取 $G=o(\tau^2)$。该子序列保留所假设的极限和四个松弛估计，因而产生上述矛盾。这就给出 $G\ge c\tau^2$。
 

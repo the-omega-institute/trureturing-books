@@ -346,7 +346,7 @@ n,\quad A=I_6-I_6\circ\sigma,\quad B=I_8+I_8\circ\sigma,\quad C=I_{12}-I_{12}\ci
 $$
 的次数为 $2,6,8,12$。`CERT` 在 $(8,4,2,1)$ 的有理 Jacobian 行列式为 $-3706409460289536000000$。`ARGUED` 由代数独立性和 $F_4$ 多项式不变量环的四个基本次数，按分次 Hilbert 级数比较可知四者生成该环。额外对合使 $A,C$ 反号，固定 $n,B$，故扩展不变量由 $n,B,A^2,AC,C^2$ 生成。
 
-四个偶阶矩逐次读出这些生成元。`CERT` $S_4,S_6,S_{10},S_{12}$ 中 $B,A^2,nAC,C^2$ 的系数分别为 $2048/5$、$16384/9$、$-268435456/81$、$68719476736/2025$。按此顺序，各式的其余项只依赖已确定的量及已知范数。从仓库根运行 `python3 books/omega-unification/replay/native-overlap-quotient-certificate.py` 可复算。它枚举总奇偶为偶的齐次单项式，在十四个整数旋量上检查有理插值满列秩。`ARGUED` 多项式不变量定理与 $F_4$ 的基本次数见 Humphreys 的 *Reflection Groups and Coxeter Groups*。有限群的多项式不变量分离各轨道，因为对于轨道 $X$，不变量乘积 $\prod_{x\in X}\|q-x\|^2$ 恰在 $X$ 为零。因此两步剖面等价恰为 $\widehat W$ 轨道等价。
+四个偶阶矩逐次读出这些生成元。`CERT` $S_4,S_6,S_{10},S_{12}$ 中 $B,A^2,nAC,C^2$ 的系数分别为 $2048/5$、$16384/9$、$-268435456/81$、$68719476736/2025$。按此顺序，各式的其余项只依赖已确定的量及已知范数。从实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/native-overlap-quotient-certificate.py` 可复算。它枚举总奇偶为偶的齐次单项式，在十四个整数旋量上检查有理插值满列秩。`ARGUED` 多项式不变量定理与 $F_4$ 的基本次数见 Humphreys 的 *Reflection Groups and Coxeter Groups*。有限群的多项式不变量分离各轨道，因为对于轨道 $X$，不变量乘积 $\prod_{x\in X}\|q-x\|^2$ 恰在 $X$ 为零。因此两步剖面等价恰为 $\widehat W$ 轨道等价。
 
 此扩展群有 $2304$ 元，由双侧正规化变换及其与四元数共轭的复合组成。它含 $288$ 元的原生有符号群，所以泛型自由回返纤维含八条不同原生轨道。实际弧体的登记把遇到短根墙的轨道合并，而扩展群交换短根墙和单位化长根墙。例如 $(7,7,2,1)/\sqrt{103}$ 只在一面长根墙上，避开短根墙。它的反射群稳定子仅有一个非平凡反射，故为自由起点。左乘 $\sigma$ 得到 $(0,14,1,3)/\sqrt{206}$，属于合并尖点类且两步剖面完全相同。此纤维的短根墙一半合并为尖点，长根墙一半由 $1152/(2\cdot288)=2$ 条未合并原生类组成。[原生类的弧体登记](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)
 
@@ -649,7 +649,7 @@ $$
 
 这样，全部 $64^2$ 对中恰有 $704$ 对容许某个非退化直角重逢起点。各个运动段在自身生成流下速率恒定，每个门字都各用两拍走 $A$ 与 $B$。因此选足够长的 $D$ 使速度均小于一时，两条路线在乘积度规 $-dt^2+d\ell^2$ 中累积相同的固有时，即使两轴速度彼此不同也成立。
 
-`CERT` 在书库根目录运行 `python3 books/omega-unification/replay/native-four-tick-reunion.py`，可用 Python 标准库逐拍核对两条路线的球面节点、标架和 FRACTRAN 整数。程序对全部 4096 个有序门对计算左右相对因子，在24 个有符号 Hurwitz 起点中的每一个数出 96 对全空间重逢和 72 对等速大圆重逢；对固定起点 $q=(3+4k)/5$，再从两个终点直接求弦长八次矩并与相对因子算法对照。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/0910e4e72557c38e6b7469f8909c2ec78a470a20/books/omega-unification/replay/native-four-tick-reunion.py)
+`CERT` 在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/native-four-tick-reunion.py`，可用 Python 标准库逐拍核对两条路线的球面节点、标架和 FRACTRAN 整数。程序对全部 4096 个有序门对计算左右相对因子，在24 个有符号 Hurwitz 起点中的每一个数出 96 对全空间重逢和 72 对等速大圆重逢；对固定起点 $q=(3+4k)/5$，再从两个终点直接求弦长八次矩并与相对因子算法对照。[复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/native-four-tick-reunion.py)
 
 ### 重逢、制备权重与素数频率
 
@@ -705,7 +705,7 @@ $$
 =-\frac{\Lambda(m)}{2\pi m^2}+O_m\!\left(\frac{\log^2 X}{X}\right).
 $$
 
-`CERT` 用 [128 位球算术程序](https://github.com/the-omega-institute/trureturing-books/blob/fe7b0e3656d47d1b1798b0ed4b5d9af84d58e17b/books/omega-unification/replay/native-eighth-chord-window.py)（Python 3 与 python-flint 0.8）可复核这组数值。 以 128 位球算术计算高度 284 以内的 128 个正纵标，该归一化和在 $m=2,4,6$ 时分别为 $-0.01192,-0.02951,-0.06245$（五位小数）。相同的四拍门中，二、四、六次弦长矩对所有选择角均给常数。算术读数通过八次矩进入。
+`CERT` 用 [128 位球算术程序](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/native-eighth-chord-window.py)（Python 3 与 python-flint 0.8）可复核这组数值。 以 128 位球算术计算高度 284 以内的 128 个正纵标，该归一化和在 $m=2,4,6$ 时分别为 $-0.01192,-0.02951,-0.06245$（五位小数）。相同的四拍门中，二、四、六次弦长矩对所有选择角均给常数。算术读数通过八次矩进入。
 
 <a id="measurement-arc-two-labelled-native-chords-determine-zero-phase"></a>
 
@@ -733,7 +733,7 @@ $$
 
 `ARGUED` 制备角为 $\widehat\theta=4\arctan(b/Q)$。由于 $\arctan$ 的导数绝对值至多一，$|\widehat\theta-\theta|\le2/Q$。每行的实际读数 $2\mathbb E D^8-71=\cos(4\widehat\theta)$ 与目标余弦最多相差 $8/Q$。若 $N(X)$ 为高度 $X$ 以下计入重数的正零点数，则在原有显式公式误差之外，高度归一化和只增加至多 $8N(X)/(XQ)$ 的绝对误差。取 $Q=\lceil(\log X)^2\rceil$，由 $N(X)=O(X\log X)$ 得到与连续制备相同的固定频率极限 $-\Lambda(m)/(2\pi m^2)$。这里的[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)用于确定零点项，而门的有理坐标负责每一行的精确执行。
 
-`CERT` 用 [128 位球算术程序](https://github.com/the-omega-institute/trureturing-books/blob/fe7b0e3656d47d1b1798b0ed4b5d9af84d58e17b/books/omega-unification/replay/native-eighth-chord-window.py)（Python 3 与 python-flint 0.8）可复核这组数值。 在 $X=284,\ Q=32$ 时，用 128 位球算术将首 128 个正零点对应的 $b$ 各自确定为唯一整数，再用有理切比雪夫恒等式计算 $\cos(4\widehat\theta)$。得到的高度归一化和在 $m=2,4,6$ 时分别为 $-0.01122,-0.03115,-0.06458$（五位小数）。同一批行与连续制备之差的绝对值分别小于 $0.00070,0.00165,0.00213$。
+`CERT` 用 [128 位球算术程序](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/native-eighth-chord-window.py)（Python 3 与 python-flint 0.8）可复核这组数值。 在 $X=284,\ Q=32$ 时，用 128 位球算术将首 128 个正零点对应的 $b$ 各自确定为唯一整数，再用有理切比雪夫恒等式计算 $\cos(4\widehat\theta)$。得到的高度归一化和在 $m=2,4,6$ 时分别为 $-0.01122,-0.03115,-0.06458$（五位小数）。同一批行与连续制备之差的绝对值分别小于 $0.00070,0.00165,0.00213$。
 
 若要比较已重逢路线的局部速率，可先求[有理起点的速率差](#mirror-arc-rational-equal-speed-approach)，再用[轴向分母界](#mirror-arc-axial-rational-height-sharp-law)判断给定制备精度下能分辨多小的差异。
 

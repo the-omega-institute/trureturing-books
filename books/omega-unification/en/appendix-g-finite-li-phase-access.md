@@ -1,6 +1,8 @@
 # Finite Li Estimation and Phase Access
 
-A bounded score estimates each fixed Li coefficient under the finite harmonic preparation conditions below, retaining the original persistent zero-occurrence law and sharing one signed occurrence across each native two-arc batch. A finite harmonic expansion cancels the inverse-square sampling weight exactly. Finitely many phase states supply attenuated harmonics, and the score compensates for their attenuation. Can the fixed native $30^3$ loop supply these copies? In an explicit controlled projector model, an all-branch process on the same path supplies finite mixed phase copies with uniform finite error and call bounds. A separate route, given an additional full horizontal quaternion carrier with a preserved common reference, approximates any circle target with angular error below $\varepsilon/2$ using fewer than $672/\varepsilon$ loops, followed by two fixed native conversion addresses. Raw endpoints and a single Hopf ray do not supply that carrier, and ordinary READ and classical WRITE do not determine the required joint coherent operation. We first prove the estimator, precision and finite-table approximation, then prove the two finite preparations and their source boundaries. Mathematical deductions are `ARGUED`; experimental preparation and readout remain `MODEL`.
+A bounded native route score estimates each fixed Li coefficient under the full original persistent zero-occurrence law. A finite Fejer identity cancels the inverse-square sampling weight exactly. Pure phase copies provide exact attenuated harmonics, with quadratic copy order in the harmonic for each fixed visibility strictly between zero and one. At an unknown mixed radius with a known positive floor, finitely many local measurement settings instead give a uniform approximation: harmonic error $\epsilon$ and phase error $\delta_\phi$ produce Li-mean bias at most $(S_n\epsilon+L_n\delta_\phi)/(2A)$. Below we prove the effect, actual moments and a finite RMS guarantee for independent complete batches, retaining all signs, multiplicities and postguess scoring records.
+
+How does the fixed native $30^3$ loop supply the inputs? A specified all-branch controlled projector model gives finite mixed copies on the same path. Separating radius and argument yields a sufficient $O(\delta_\phi^{-2})$ call count per copy at a fixed radius floor; the existing near-pure coordinate certificate and its cubic call budget remain valid. A distinct route, given a full horizontal quaternion carrier with preserved common reference, approximates any circle target with angular error below $\varepsilon/2$ using fewer than $672/\varepsilon$ loops, followed by two fixed native conversion addresses. The [complete preparations and source boundaries](appendix-g-fixed-loop-phase-production.md) form one companion topic. Raw endpoints, a single Hopf ray, ordinary READ and classical WRITE retain their actual interfaces. Mathematical deductions are `ARGUED`; actual preparation, references and readout remain `MODEL`.
 
 ## Li coefficients and native route deficits
 
@@ -169,7 +171,7 @@ All copies share a calibrated $X,Y$ phase reference. Finite instruments, ancilla
 
 **Why does the actual RH support suffice?** Positive ordinates give $\theta_\gamma=2\arctan(1/(2\gamma))$. Riemann--von Mangoldt counting makes the positive zero heights unbounded. Analytic zeros are isolated on compact sets and have finite multiplicities, so infinitely many distinct heights give distinct phases tending to zero. Every original occurrence has $p_o>0$, so an almost-sure occurrencewise identity holds at each occurrence. If a finite Laurent polynomial vanishes at all these $z_o=e^{i\theta_o}$, multiplication by a sufficient power of $z$ gives an ordinary polynomial with infinitely many distinct roots. It is identically zero. This algebraic extension licenses testing the fixed effect's formula at $0$ and $\pi/j$ below; those test angles are not asserted to be available arithmetic preparations.
 
-Any event in a finite $N$-copy instrument pulls back to an input effect $0\le E\le I$. Normalized symmetric weight states $|D_k\rangle$ write the input as
+Any event in a finite $N$-copy instrument pulls back to an input effect $0\le E\le I$. Use the normalized Dicke states $|D_k\rangle=\binom{N}{k}^{-1/2}\sum_{x\in\{0,1\}^N:|x|=k}|x\rangle$, where $|x|$ is Hamming weight. The input is
 
 $$
 |\Psi_N(\theta)\rangle
@@ -217,6 +219,141 @@ $$
 $$
 
 Projecting onto $|G_\pm\rangle=(|0^j\rangle\pm|1^j\rangle)/\sqrt2$ as the two successful effects gives unnormalized probabilities $2^{-j}(1\pm\cos(j\theta))$ and attains this bound. Retaining failure and returning a fair sign restores the all-run effects $(I\pm A_j)/2$, with visibility $2^{1-j}$. Trying at most $K$ fresh $j$-copy blocks, stopping at the first success and returning a fair sign if all fail, gives visibility $1-(1-2^{1-j})^K$ using at most $jK$ copies. For $j\ge2$ this stays below one at every finite $K$. Unlimited retry has mean copy count $j2^{j-1}$ and unbounded worst-case count. General success $s(o,J)$ changes the retained original joint weight $p_ow_J$ to a weight proportional to $p_ow_Js(o,J)$. Even though this example's success is independent of the occurrence, redrawing $J$ after each failure reweights the harmonic lottery by $2^{1-J}$. The all-run score below makes neither change.
+
+### Quadratic copies and fixed visibility
+
+<a id="mirror-arc-qomega-route-quadratic-phase-copies"></a>
+
+**Does exponential attenuation constrain every finite-copy budget?** `ARGUED / MODEL` No. Keep $S$'s same-occurrence, common-reference, conditionally independent pure copies as the only phase-bearing input, allowing phase-independent collective binary effects. For each fixed $0<v<1$, the necessary and sufficient copy order for exact sign mean $v\cos(j\theta_o)$ is $\Theta(j^2)$. Here $v$ is fixed; the sufficient constants are not asserted optimal. The mechanism reads all coherences separated by $j$ in symmetric weight space.
+
+For integers $N\ge j\ge1$, put $p_k=2^{-N}\binom Nk$, zero outside $0\le k\le N$. Define operators on the entire $N$-qubit space by
+
+$$
+\begin{aligned}
+L_{N,j}&=\sum_{k=0}^{N-j}|D_k\rangle\langle D_{k+j}|,\\
+H_{N,j}&=(L_{N,j}+L_{N,j}^\dagger)/2,\\
+\beta_{N,j}&=\sum_{k=0}^{N-j}\sqrt{p_kp_{k+j}}.
+\end{aligned}
+$$
+
+$L_{N,j}$ is zero on the nonsymmetric complement, and $L_{N,j}^\dagger L_{N,j}$ projects onto $D_j,\ldots,D_N$, so $\|L_{N,j}\|=1$ and $\|H_{N,j}\|\le1$. Substitution of $\Psi_N$ gives $\langle L_{N,j}\rangle=\beta_{N,j}e^{ij\theta}$. Thus $(I\pm H_{N,j})/2$ are positive full-space effects summing to $I$, with sign mean exactly $\beta_{N,j}\cos(j\theta)$ and no other harmonic; the complement returns a fair sign. Their positive square roots are Kraus operators of a finite instrument, retaining every run. The finite sum obeys $0<\beta_{N,j}<1$: positivity is immediate, and Cauchy–Schwarz for the two zero-padded unit amplitude sequences gives the upper bound. Equality would require a nonzero finite support invariant under a nonzero translation, which is impossible.
+
+This effect belongs to the established covariant phase-measurement framework. D'Ariano, Macchiavello and Perinotti, *Optimal phase estimation for qubits in mixed states*, Phys. Rev. A **72**, 042327 (2005), [DOI:10.1103/PhysRevA.72.042327](https://doi.org/10.1103/PhysRevA.72.042327), [Section II, Eqs. (4), (9)–(10), (16)–(20)](https://ar5iv.labs.arxiv.org/html/quant-ph/0411133#S2), give covariant seed POVMs and their cosine moment. The pure symmetric-space instance here is directly $M(d\phi)=(|e_\phi\rangle\langle e_\phi|+P_{\rm sym}^{\perp})d\phi/(2\pi)$, where $|e_\phi\rangle=\sum_{k=0}^Ne^{ik\phi}|D_k\rangle$ and $P_{\rm sym}^{\perp}$ projects onto the nonsymmetric complement. Fourier orthogonality gives $\int M=I$ and $\int\cos(j\phi)M(d\phi)=H_{N,j}$. We prove the finite-copy bounds and Li-score consequences below, without borrowing a bound from that paper's asymptotic numerical results.
+
+**A finite visibility bound.** Let $q_k=\sqrt{p_k}$, $q\in\ell^2(\mathbb Z)$, and let $U$ be unit translation. Since $\langle q,U^jq\rangle=\beta_{N,j}$, telescoping gives
+
+$$
+2(1-\beta_{N,j})=\|q-U^jq\|^2
+\le j^2\|q-Uq\|^2=2j^2(1-\beta_{N,1}).
+$$
+
+Adjacent probabilities satisfy $p_{k+1}/p_k=(N-k)/(k+1)$, and $\sqrt{ab}\ge2ab/(a+b)$. Hence
+
+$$
+\begin{aligned}
+\beta_{N,1}&\ge\sum_{k=0}^{N-1}\frac{2p_kp_{k+1}}{p_k+p_{k+1}}\\
+&=\frac2{N+1}\sum_{k=0}^Np_k(N-k)=\frac N{N+1},\\
+\beta_{N,j}&\ge1-\frac{j^2}{N+1}.
+\end{aligned}
+$$
+
+The last step uses the binomial mean $\sum kp_k=N/2$. Given known $0<v<1$, take $N=\max\{j,\lceil j^2/(1-v)\rceil-1\}$, so $\beta_{N,j}\ge v$. Multiplying $H_{N,j}$ by the known number $v/\beta_{N,j}\le1$ gives a contraction $G$ whose effects $(I\pm G)/2$ have probabilities exactly $(1\pm v\cos(j\theta))/2$. This is all-run attenuation, without success normalization. In particular, $N=2j^2-1$ suffices for $v=1/2$, using only finite binomial sums and radicals for its parameters.
+
+**Why is quadratic order necessary too?** Every allowed binary instrument, including fixed ancillas, randomness and finite feedforward, pulls back to a fixed self-adjoint contraction $B$; an at-most-$N$ protocol can be padded with unused copies. The preceding [actual-support extension](#mirror-arc-qomega-route-finite-phase-access) extends the exact occurrencewise mean to all real angles. Put $K=\sum_{\ell=1}^N|1\rangle\langle1|_\ell$ and $f(\theta)=\langle\Psi_N|B|\Psi_N\rangle$. The conditional pure product input gives $\Psi_N'=iK\Psi_N$, $\langle K\rangle=N/2$ and $\operatorname{Var}K=N/4$. Differentiating, subtracting both scalar means and applying Cauchy–Schwarz gives
+
+$$
+|f'(\theta)|\le2\|(K-N/2)\Psi_N\|\,\|(B-f)\Psi_N\|
+\le\sqrt N\sqrt{1-f(\theta)^2}.
+$$
+
+Here $B^2\le I$. At $\theta=\pi/(2j)$, exact $f=v\cos(j\theta)$ has $f=0$ and $|f'|=vj$, so $N\ge v^2j^2$, in addition to the proved degree bound $N\ge j$. These lower bounds cover every permitted collective effect and use pure independent inputs, rather than repeatable phase gates or extra phase-bearing entangled inputs. Together with the construction they prove quadratic order for fixed $0<v<1$.
+
+At $v=0$ a fair sign needs no copies; $|v|>1$ violates binary probabilities, and negative visibility follows by sign reversal. At $j=1$, one $X$ measurement still gives $v=1$; the finite full-visibility obstruction for $j\ge2$ remains. At $N=j$, our $H_{j,j}=A_j/2$ and $\beta_{j,j}=2^{-j}$ do not replace the original least-copy optimum $2^{1-j}$. At fixed $j$, $\beta_{N,j}\to1$ as $N\to\infty$, without producing a finite full-visibility instrument. Exact pure phase production and exact collective-effect realization are separate `MODEL` inputs; a finite symmetric-space matrix supplies no native compiler, gate count, total runtime or hardware speedup.
+
+### A uniform finite readout at unknown mixed radius
+
+<a id="mirror-arc-qomega-route-mixed-radius-effect"></a>
+
+**Can an unknown radius bounded away from zero still carry a readable higher phase harmonic?** `ARGUED / MODEL` It admits a uniform approximation. Given a known rational floor $0<r_*<1$, integer $j\ge1$ and rational $0<\epsilon_j<1$, the finite effect below receives only conditional tensor copies for the same occurrence and common reference,
+
+$$
+\rho(r,\phi)^{\otimes N_j},\qquad
+\rho(r,\phi)=\frac{I+r\cos\phi\,X+r\sin\phi\,Y}{2},\qquad r_*\le r\le1.
+$$
+
+It reads neither the occurrence, actual radius, phase nor producer's selection record, and receives no unknown phase gate or additional phase-bearing ancilla. Every run returns a retained sign with exact mean $h_j(r)\cos(j\phi)$, where $1-\epsilon_j\le h_j(r)\le1$. The score never divides by the unknown $h_j(r)$; finite error remains a bias. A copy interface with a known positive real floor may supply a certified positive rational lower floor.
+
+**Why not demand exact nonzero visibility independent of radius?** An event of a finite instrument pulls back to $0\le E\le I$, and a sign to the contraction $B=2E-I$; branches using at most $N$ copies can be padded with unused inputs. For binary strings $a,b$, direct matrix multiplication gives
+
+$$
+\langle a|\rho(r,\phi)^{\otimes N}|b\rangle
+=2^{-N}r^{d(a,b)}e^{i(|a|-|b|)\phi},\qquad
+c_k(r)=r^{|k|}P_k(r^2).
+$$
+
+Here $d(a,b)$ is Hamming distance, $c_k$ is the mean's Fourier coefficient, $|k|\le N$, and $\deg P_k\le\lfloor(N-|k|)/2\rfloor$: the distance is at least the weight difference in modulus and differs from it by an even integer. If the mean is independent of radius on a nondegenerate interval at every phase, each $c_k$ is constant on that interval. Polynomial identity makes it constant everywhere; at $r=0$ its value is zero for $k\ne0$. Thus such a mean is phase-independent, and exact $v\cos(j\phi)$ requires $v=0$. Requiring the identity at all actual zero phases for each radius in the interval still permits the earlier actual-support extension. A curve assigning just one unknown radius to each phase is outside this conclusion.
+
+At a single known $r>0$, the existing $A_j$ has mean $2^{1-j}r^j\cos(j\phi)$, so nonzero exact visibility remains available. For $N<j$ there is no nonzero exact $j$-mode. At $0\le r<1$ the input is full rank: probability one forces $E=I$, which cannot give probability zero at another phase. Finite full visibility is therefore impossible. The preceding section proved the pure $j\ge2$ obstruction and $j=1$ exception. Zero copies give constants; including radius zero or permitting radii approaching zero makes uniform error below one impossible by continuity, and a fair sign attains one. Order $j=0$ is constant, $v=0$ needs no copies, and negative visibility follows by reversal; the singleton promise $r_*=1$ returns to the pure interface.
+
+**How do finitely many settings retain just the desired harmonic?** Put
+
+$$
+k_j=\left\lceil\frac{4j^2}{r_*^2\epsilon_j}\right\rceil,
+\quad N_j=2k_j,\quad
+Q_j=\min\{2^q:2^q>N_j+j\},\quad \alpha_\ell=2\pi\ell/Q_j.
+$$
+
+Choose $0\le\ell<Q_j$ uniformly. Measure the first $k_j$ copies in $X_\alpha=\cos\alpha X+\sin\alpha Y$, and the other $k_j$ in $Y_\alpha=-\sin\alpha X+\cos\alpha Y$. For the respective plus counts $a,b$, define
+
+$$
+\begin{aligned}
+W_{ab}&=(2a-k_j+i(2b-k_j))/k_j,\\
+u(w)&=w/|w|\ (w\ne0),\qquad u(0)=1,\\
+b_{\ell ab}&=\operatorname{Re}[e^{ij\alpha_\ell}u(W_{ab})^j],\qquad
+q_{\ell ab}=(1+b_{\ell ab})/2.
+\end{aligned}
+$$
+
+Return plus with the known probability $q_{\ell ab}$. A zero estimate is retained with probability $(1+\cos(j\alpha_\ell))/2$, without inferring the true phase. Let $\Pi_{\alpha,a,b}$ sum the local tensor eigenprojections with those counts; for each fixed $\alpha$ they are orthogonal and sum to $I$. Since $|b_{\ell ab}|\le1$,
+
+$$
+E_+=Q_j^{-1}\sum_{\ell,a,b}q_{\ell ab}\Pi_{\alpha_\ell,a,b},
+\qquad E_-=I-E_+,\qquad B_j^{\rm mix}=2E_+-I
+$$
+
+are valid fixed binary effects and a self-adjoint contraction. Their positive square roots also give a finite instrument retaining every run.
+
+In unrotated coordinates put $F(r,\psi)=\mathbb E_{r,\psi}u(W)^j$. Count probabilities are products of binomial probabilities with parameters $(1+r\cos\psi)/2$ and $(1+r\sin\psi)/2$, so $F=\sum_{d=-N_j}^{N_j}c_d(r)e^{id\psi}$. Reflection $\psi\mapsto-\psi$ replaces $b$ by $k_j-b$, conjugating $W,u(W)^j$, including the real zero convention. Thus $F(r,-\psi)=\overline{F(r,\psi)}$, and coefficient comparison makes every $c_d(r)$ real. The finite rotation average is
+
+$$
+\frac1{Q_j}\sum_{\ell=0}^{Q_j-1}e^{ij\alpha_\ell}F(r,\phi-\alpha_\ell)
+=c_j(r)e^{ij\phi}=:h_j(r)e^{ij\phi}.
+$$
+
+The geometric sum retains only terms with $Q_j\mid(j-d)$; since $|j-d|\le N_j+j<Q_j$, precisely $d=j$ survives. Taking the real part proves the exact single-harmonic mean. The real polynomial $h_j(r)=r^jP(r^2)$ has $h_j(0)=0$. No unbiased nonlinear angle estimate has been assumed.
+
+**Uniform error.** For $v=e^{i\psi}$ the conditional product law gives
+
+$$
+\mathbb EW=rv,\qquad \mathbb E|W-rv|^2=(2-r^2)/k_j.
+$$
+
+The triangle and reverse triangle inequalities give $|u(w)-v|\le2|w-rv|/r$; at zero the right side is two, so the bound still holds. The difference of two unit powers is at most $j$ times the difference of the bases. Consequently
+
+$$
+0\le1-\operatorname{Re}[\overline v^ju(w)^j]
+=\tfrac12|u(w)^j-v^j|^2
+\le\frac{2j^2|w-rv|^2}{r^2}.
+$$
+
+Take expectations and then average over $\psi=\phi-\alpha_\ell$; the left side is exactly $1-h_j(r)$. Therefore
+
+$$
+0\le1-h_j(r)\le\frac{2j^2(2-r^2)}{k_jr^2}
+\le\frac{4j^2}{k_jr_*^2}\le\epsilon_j.
+$$
+
+The maximum error over phases is exactly $1-h_j(r)$, attained at $j\phi\in\pi\mathbb Z$. Full-visibility obstruction makes $h_j(r)<1$ for $r<1$, and also for pure inputs at $j\ge2$. Substituting $\epsilon_j=0$ does not give zero error. This finite Fourier average proves a product-input mean, without asserting a continuously covariant instrument on arbitrary inputs. The framework remains the covariant phase estimation cited above; this paragraph proves the unknown-radius uniform constants directly.
 
 ## Visibility compensation and resource cost
 
@@ -269,6 +406,54 @@ $$
 The finite-sum identity is $\sum_{j=1}^{n-1}(n-j)2^j=2^{n+1}-2n-2$: both sides vanish at $n=1$, and incrementing $n$ increases both by $\sum_{j=1}^{n}2^j=2^{n+1}-2$. A batch needs at most $m$ original phase states and $t$ separately prepared native route spins. At $J=j$ it measures only $j$ copies and uses $j-1$ fair selector bits. The expected consumed copy count is $\sum_jjw_j\le m$. The score radius is $T_n/(4A)$ and its variance bound is $T_n^2/(16A^2)$. This local construction at the least copy count has explicit exponential score cost; it is not a universal cost lower bound when more copies are allowed. General-copy visibility optimization and compilation of collective measurements are separate questions.
 
 When $m>0$, the conditional target has highest nonzero harmonic exactly $m$. If $N$ copies in $S$ are the only phase-bearing input, any bounded occurrence-independent processing and scoring has conditional degree at most $N$. Actual-support extension forces $N\ge m$, attained by the local construction as a worst-case copy count. This requires the identity at every occurrence; it is not an unconditional estimation problem permitting the unknown aggregate answer as a preassigned constant. If $M$ independent complete batches are separately supplied, their average score has variance at most $r_v^2/M$. Estimating $\lambda_n$ divides by $g_t$ only for $t\ge2$. This is no temporal-average assertion and assigns no physical preparation time to the phase source.
+
+**Polynomial scores with quadratic copies.** Assume $I_n\ne\varnothing$ and $t\ge2$. To compose the new effect with the same consumer, reuse the existing local readings that already suffice at orders one and two. Apply this table only on the active set; $\mathcal B_j$ denotes the self-adjoint sign contraction.
+
+| Order $j$ | Phase copies $N_j$ | Visibility $v_j$ | $\mathcal B_j$ |
+| --- | --- | --- | --- |
+| $1$ | $1$ | $1$ | Pauli $X$ |
+| $2$ | $2$ | $1/2$ | Existing local $A_2$ |
+| $j\ge3$ | $2j^2-1$ | $1/2$ | $H_{N_j,j}/(2\beta_{N_j,j})$ |
+
+Thus take $T=T_v=2S_n-|a_1|$ and $w_j=|a_j|/(v_jT)$, writing the same score as $X_{\rm h}=X_v$ and $r=T/(4A)$. Retain every signed analytic occurrence and multiplicity, original $p_o$ and the same persistent mark; all $N_J$ copies arrive before the hidden rotor. Keep the shared single tangent, independent shared rotor, equal route priors, fixed detector, labels, fair ties and postguess scoring specified above. Since $Tw_jv_j=|a_j|$, the conditional-mean and literal-endpoint formulas just proved give
+
+$$
+\begin{aligned}
+\mathbb E[X_{\rm h}\mid o]&=g_td_n(o)/p_o,\\
+X_{\rm h}&\in\{c-r,c+r\},\qquad r\le S_n/(2A),\\
+\operatorname{Var}X_{\rm h}&=r^2-(g_t\lambda_n-c)^2\le r^2,\\
+\mathbb EX_{\rm h}^2&=r^2+2cg_t\lambda_n-c^2.
+\end{aligned}
+$$
+
+Both endpoints occur, and the variance upper bound is attained exactly when the mean equals $c$; conditional variance uses the corresponding conditional mean. The finite-original-mass mean remains $g_t[a_0m_R+\sum_ja_j\bar C_{j,R}]/(2A)$. The original-mass limit below uses the earlier shell estimates and applies with this $r$, giving full mean $g_t\lambda_n$ without truncation or renormalization. The radius is $O(n^2/A)$ and the variance bound $O(n^4/A^2)$ at fixed $b,A,t$.
+
+Let $m=\max I_n$. A batch consumes the selected row's $N_J$ copies, with worst count $1$ for $m=1$, $2$ for $m=2$, and $2m^2-1$ for $m\ge3$; its exact mean consumption is $\sum_jw_jN_j$. Put $H_n=\sum_jj^2|a_j|=n^2(n^2-1)/6+2n^2|\delta|$, whose finite-sum derivation appears in the [rational record table](#mirror-arc-qomega-route-rational-record-table). Mean consumption is at most $4H_n/T$, since each row has $N_j/v_j\le4j^2$. From order three upward each batch also needs one collective binary effect across $N_J$ copies; orders one and two retain local measurements. Separately, it uses $t$ native route probes. The matrix has $N_J+1$ symmetric weight levels, without a collective-processing time or source-production cost bound. For $M\ge1$ separately supplied independent complete batches, their average score divided by $g_t$ has variance at most $T^2/(16A^2g_t^2M)$. This does not follow from within-batch copy independence and is no temporal-average claim. The table gives sufficient budgets, without optimal constants.
+
+**Actual preparation error for the new effect.** Keep the original sampler, lottery and score table fixed, and write $\mathbb E_p$ for full-original-law averaging. Let the actual $N_j$-qubit state be $\rho_{o,j}$ with a certificate $D(\rho_{o,j},\tau_{\theta_o}^{\otimes N_j})\le\Gamma_j(o)\le1$, where $\tau_\theta=|\psi(\theta)\rangle\langle\psi(\theta)|$ and $D=\|\cdot\|_1/2$. The table's $\|\mathcal B_j\|\le1$ directly gives $|\operatorname{Tr}(\mathcal B_j\rho_{o,j})-v_jC_j(o)|\le2\Gamma_j(o)$. Let the actual sign mean be $s_j(o)$, differing from $\operatorname{Tr}(\mathcal B_j\rho_{o,j})$ by at most $\nu_j(o)$. Let actual native correctness be $q_j(o)$, certified by $|q_j(o)-(1/2+g_ts_j(o))|\le\xi_j(o)$. Define $\Delta_j(o)=s_j(o)-v_jC_j(o)+[q_j(o)-(1/2+g_ts_j(o))]/g_t$. Then
+
+$$
+\begin{aligned}
+|\Delta_j(o)|&\le2\Gamma_j(o)+\nu_j(o)+\xi_j(o)/g_t,\\
+\mu_o:=\mathbb E[X_{\rm h}^{\rm act}\mid o]
+&=\frac{g_t}{2A}\left(a_0+\sum_ja_j[C_j(o)+\Delta_j(o)/v_j]\right),\\
+\left|\mathbb EX_{\rm h}^{\rm act}/g_t-\lambda_n\right|
+&\le\frac1{2A}\sum_j\frac{|a_j|}{v_j}\mathbb E_p[2\Gamma_j+\nu_j+\xi_j/g_t].
+\end{aligned}
+$$
+
+This is a new proof from linear scoring and trace duality, without importing the local parity reading's product-coordinate cancellation. For genuine conditional product inputs, take $N=N_j$. Subtracting tensor factors gives
+
+$$
+\bigotimes_{\ell=1}^N\rho_\ell-\tau^{\otimes N}
+=\sum_{\ell=1}^N\left(\bigotimes_{k<\ell}\rho_k\right)\otimes(\rho_\ell-\tau)\otimes\tau^{\otimes(N-\ell)}.
+$$
+
+Density operators have trace norm one, so one-copy distances $\eta_\ell$ allow the joint certificate $\Gamma_j\le\min(1,\sum_{\ell=1}^{N_j}\eta_\ell)$. If each is at most $\eta$ and readout is ideal, Li bias is at most $\eta\sum_j|a_j|N_j/(Av_j)\le4H_n\eta/A$. Branchwise product certificates conditional on a shared classical calibration variable also suffice, by conditioning first and then averaging.
+
+Arbitrary correlated inputs require a joint certificate; approximate marginals cannot be treated as products. Specifically, let $f_\ell=1-\operatorname{Tr}(\tau\rho_\ell)$. Commuting target projectors give $I-\tau^{\otimes N}\le\sum_\ell(I-\tau)_\ell$, followed by the [pure-target distance proof](#mirror-arc-qomega-route-correlated-precision), allowing the joint certificate $\Gamma_j\le\sqrt{\min(1,\sum_\ell f_\ell)}$. This square-root bound applies to any $N_j$ and differs from the linear product bound. A one-copy marginal distance $\eta_\ell$ gives $f_\ell\le\eta_\ell$ by testing $I-\tau$; certificates must still be conditional on the same $o,j$.
+
+Write $\mu$ for the actual full mean. Whenever $U$ remains binary, the assigned score satisfies $(X_{\rm h}^{\rm act}-c)^2=r^2$ trialwise, so actual variance is $r^2-(\mu-c)^2$ and second moment $r^2+2c\mu-c^2$; conditional formulas use $\mu_o$. With ideal native affine readout, both endpoints still occur even for imperfect inputs. Arbitrary additional native faults may suppress an endpoint, while preserving these moment identities. The finite-mass mean sums the displayed $\mu_o$ with original $p_o$, always retaining constant $a_0m_R$ and the same-weight $\Delta_j/v_j$ error sum. The bound $|X_{\rm h}^{\rm act}|\le c+r$ still controls omitted moments. At fixed parameters and score table, bounded $\Gamma_j,\nu_j,\xi_j$ tending to zero at each occurrence give the ideal full mean by dominated convergence, then second-moment and variance convergence by the moment identities. Empty active sets use the next section's constant without copies; $t=1$ uses zero score without division by $g_1$. These certificates do not repair an altered sampling law or record.
 
 ## Repeatable queries and the original-mass limit
 
@@ -416,6 +601,125 @@ Misapplying the product bound would declare an absolute shift at most $4g_t\Pr(E
 
 The weaker one-axis promise gives no zero-error guarantee for this local $X/Y$ reading. Again take $n=3,b=1/2$ and supply the product $\tau_{\theta_o}\otimes\tau_{-\theta_o}$ at $j=2$. Both $X$-plus probabilities are exactly $(1+\cos\theta_o)/2$, but $m_2=1/2$ instead of $\cos(2\theta_o)/2$. Keeping $j=1$ exact gives full mean shift $(g_t/A)\mathbb E_p[1-\cos(2\theta_O)]>0$: each finite nonzero ordinate has phase in $(-\pi,\pi)\setminus\{0\}$, making the integrand strictly positive. The second input has the wrong sign in its $Y$ component. The counterexample concerns this local reading. The preceding Bernstein conversion still synthesizes attenuated harmonics from conditionally independent one-axis records, and $j=1$ does require only $X$.
 
+## Fixed-positive-radius production, scoring and complete costs
+
+<a id="mirror-arc-qomega-route-fixed-radius-score"></a>
+
+**How does the finite mixed output estimate the same Li coefficient?** Combine the proved mixed effect with the [producer's separate radius/argument certificate](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-radius-argument-certificate). Uniformly over all original occurrences, the producer gives $r_o>r_*$ and $d_{\rm ang}(\phi_o,\theta_o)<\delta_\phi$, with common mesh $M_\phi$, selected loop count $m(o)<B_\phi$, and $P(o)=m(o)M_\phi<Q_\phi$ calls per copy. Copies arrive before the hidden rotor; the ideal joint input conditional on the same $o,j$ is $\rho(r_o,\phi_o)^{\otimes N_j}$. No radius limit toward one is required. Assume $t\ge2$ and a nonempty active set, abbreviate $g=g_t$, and retain the existing $a_j,S_n,L_n,c$.
+
+Any known nominal table $0<v_j\le1$ can also be retained: after the mixed reading, keep its sign with probability $v_j$, otherwise return a fair sign, then use the original $T_v,w_j,X_v$. The ideal finite sign mean is $v_j f_j(o)$, where $f_j(o)=h_j(r_o)\cos(j\phi_o)$, giving
+
+$$
+|f_j(o)-C_j(o)|\le\min(2,\epsilon_j+j\delta_\phi).
+$$
+
+The phase term follows by integrating the derivative of cosine along a shortest lifted arc, including across the seam. One sign selects one tangent shared across all $t$ probes, which also share one independent uniform octant rotor with equal route priors. Preserve the original detector, labels and fair kernel ties. The detector receives neither $O,J$, copies, sign, counts, selection record nor route truth. Compare its guess with the retained true route only afterward to obtain $U$, and score using retained $J$. Every signed analytic occurrence and multiplicity is still sampled with its full original $p_o$; the mark is persistent within the batch, without failure filtering or reweighting.
+
+**Actual joint error and actual mean.** Require the actual processing input to satisfy
+
+$$
+D(\widehat\rho_{o,j},\rho(r_o,\phi_o)^{\otimes N_j})\le\Gamma_j(o).
+$$
+
+Let $s_j(o)$ be the actual sign mean after nominal attenuation and $q_j(o)=\Pr(U=1\mid o,j)$. Bound the absolute differences $s_j-v_j\operatorname{Tr}(B_j^{\rm mix}\widehat\rho_{o,j})$ by $\nu_j$, and $q_j-(1/2+gs_j)$ by $\xi_j$. Trace duality for the contraction bounds mixed-effect error by $2\Gamma_j$. Define $y_j=(q_j-1/2)/(gv_j)$. Linear scoring and $T_vw_jv_j=|a_j|$ give the exact actual identities and bias bound
+
+$$
+\begin{aligned}
+\mu_o:=\mathbb E[X_v\mid o]
+&=\frac g{2A}\left(a_0+\sum_{j\in I_n}a_jy_j(o)\right),\quad \mu=\mathbb EX_v,\\
+\left|\mu/g-\lambda_n\right|&\le\mathfrak b,\\
+\mathfrak b&=\frac1{2A}\sum_{j\in I_n}|a_j|\mathbb E_p\left[
+\epsilon_j+j\delta_\phi+2\Gamma_j+\frac{\nu_j}{v_j}+\frac{\xi_j}{gv_j}\right].
+\end{aligned}
+$$
+
+With no residuals and common $\epsilon$, this is $(S_n\epsilon+L_n\delta_\phi)/(2A)$. The compensation uses known nominal $v_j$, never the unknown actual radius or $h_j(r_o)$. Taking $v_j=1$ retains the original $H_{\rm fin}$ lottery and radius $S_n/(4A)$; taking $v_j=1/2$ gives $T_v=2S_n$, without asserting exact half visibility for finite mixed outputs.
+
+Put $R_v=T_v/(4A)$. Trialwise $X_v\in\{c-R_v,c+R_v\}$ and $(X_v-c)^2=R_v^2$, so
+
+$$
+\begin{aligned}
+\operatorname{Var}(X_v\mid o)&=R_v^2-(\mu_o-c)^2,\\
+\mathbb EX_v^2&=R_v^2+2c\mu-c^2,\qquad
+\operatorname{Var}X_v=R_v^2-(\mu-c)^2\le R_v^2.
+\end{aligned}
+$$
+
+These use the actual biased means; each variance bound is an equality precisely when its corresponding mean equals $c$. Under the ideal native channel, $1/2+gs_j\in(0,1)$, so both payoff endpoints occur with positive probability; their numerical values can be negative. The moment identities survive additional native errors. If $\xi_j<1/2-g$ at every selected setting, both endpoints still have positive probability; otherwise one may disappear.
+
+For any finite original-occurrence set $F$, put $m_F=\sum_Fp_o$. Exactly,
+
+$$
+\mathbb E[X_v\mathbf1_{O\in F}]
+=\frac g{2A}\left(a_0m_F+\sum_{j\in I_n}a_j\sum_{o\in F}p_oy_j(o)\right).
+$$
+
+The constant remains $a_0m_F$. The bound $|X_v|\le B_v:=c+R_v$ bounds omitted absolute first and second moments by $B_v(1-m_F)$ and $B_v^2(1-m_F)$. The finite Fejer identity also gives $0\le d_n/p_o\le(a_0+S_n)/(2A)$, bounding the omitted Li sum by $(a_0+S_n)(1-m_F)/(2A)$. Normalization makes $m_F\to1$ along any finite exhaustion, proving the full-law formulas without operational truncation. Then, at fixed score table, send the harmonic, phase and weighted residual errors to zero to obtain $\mu\to g\lambda_n$. Pointwise vanishing errors suffice too, by dominated convergence using $|y_j|\le1/(2gv_j)$. The moment identity gives second-moment convergence, and both centered means lie in $[-R_v,R_v]$, giving
+
+$$
+|\operatorname{Var}X_v-\operatorname{Var}X_{v,\rm ideal}|
+\le2R_v|\mu-g\lambda_n|.
+$$
+
+**Why do mixed marginal certificates fail?** For genuine products, replacing factors still gives $\Gamma_j\le\min(1,\sum_{\ell=1}^{N_j}d_\ell)$, because all other density factors have trace norm one; target factors may be mixed. In contrast, for $0<r<1,N\ge2$, the joint state
+
+$$
+\Sigma=\frac{1+r}{2}\tau_\phi^{\otimes N}
++\frac{1-r}{2}\tau_{\phi+\pi}^{\otimes N}
+$$
+
+has every marginal exactly $\rho(r,\phi)$, but its two-site $X_\phi\otimes X_\phi$ mean is one, versus $r^2$ under the product target. Joint distance is therefore at least $(1-r^2)/2$. For odd $j$ this mixed effect has mean $rh_j(1)\cos(j\phi)$ on $\Sigma$, whose error from the target one at $\phi=0$ is at least $1-r$. A pure-target projector union bound cannot certify a mixed product. If radius, phase and joint-error promises hold on each branch conditional on a common classical calibration variable, prove the result on each branch and average. Reused quantum memory requires a genuine joint certificate.
+
+The producer's [channel-error and joint reference-return proofs](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary) apply across all $N_j$ preparations and retained spectators. In particular, each copy obeys
+
+$$
+d_\ell\le d_{0,\ell}+P(o)(e_{\rm flag}+\nu_{\rm gate}+2d_P)+d_{f,\ell}.
+$$
+
+These are initialization trace distance, flag replacement half-diamond error, controlled-unitary operator error, projector operator error and final alignment trace distance, respectively. The difference $W_P-W_{\widetilde P}=(P-\widetilde P)\otimes(I-X)$ has norm at most $2d_P$. Expanding the difference of unitary conjugations, also with arbitrary spectators, bounds half-diamond distance by unitary operator distance; sequential contraction and triangle inequalities prove the displayed bound. Reused quantum references require the joint return contract across the whole batch and all memory, with errors summed stepwise. Returning the reference marginal alone is insufficient. Joint distance also covers actual outputs leaving the equator.
+
+**A finite RMS guarantee.** Take $v_j=1$, $R=S_n/(4A)$. Separately supply $K\ge1$ independent identically distributed complete batches, each redrawing $O$ from its full original law and supplying independent systems and randomness. Then
+
+$$
+\widehat\lambda=(gK)^{-1}\sum_{k=1}^KX_k,\qquad
+\mathbb E(\widehat\lambda-\lambda_n)^2
+\le\mathfrak b^2+\frac{R^2}{g^2K}.
+$$
+
+For $\beta>\mathfrak b$, taking $K\ge\max(1,\lceil R^2/[g^2(\beta^2-\mathfrak b^2)]\rceil)$ suffices. Within-batch products do not imply between-batch independence, and increasing $K$ does not remove bias. Concretely, choose positive rationals $\epsilon,\delta_\phi$ between one half and the whole of $\min(1/2,A\beta/(2S_n))$ and $\min(1/2,A\beta/(2L_n))$, respectively. Ideal implementation then has bias at most $\beta/2$. Put $\zeta=\min(1,A\beta/(8S_n))$. Uniform certificates $\Gamma_j,\nu_j,\xi_j/g\le\zeta$ add bias at most $\beta/4$. Taking
+
+$$
+K\ge\max\left(1,\left\lceil\frac{S_n^2}{4A^2g^2\beta^2}\right\rceil\right)
+$$
+
+gives mean-square error at most $13\beta^2/16<\beta^2$, including those residuals. Here $\xi_j\le g<1/2-g$, so both endpoints retain positive probability. With $N_{\max}=\max_jN_j$, a sufficient product-implementation budget is $d_{0,\ell}+d_{f,\ell}\le\zeta/(2N_{\max})$ and $e_{\rm flag}+\nu_{\rm gate}+2d_P\le\zeta/(2N_{\max}Q_\phi)$. The previous bound gives $d_\ell\le\zeta/N_{\max}$ and then the required joint certificate. Acquiring these actual certificates still has a cost.
+
+**Count each resource, including all copies and batches.** Put $\overline N=\sum_jw_jN_j$. A selected batch consumes exactly $N_J$ mixed copies and $N_J$ local measurements. The ideal producer uses $P(O)=m(O)M_\phi$ calls per copy, so its exact batch count is $N_JP(O)$. Independence of $J,O$ makes its expectation $\overline N M_\phi\mathbb E_pm(O)\le\overline NQ_\phi$. Worst-case upper bounds for $K$ batches are
+
+$$
+\begin{aligned}
+N_{\rm copies},N_{\rm local}&\le K N_{\max},\\
+N_{\rm calls},N_{\rm clean}&\le K N_{\max}Q_\phi,\\
+N_{\rm native}&=Kt.
+\end{aligned}
+$$
+
+The expected call total is $K\overline N M_\phi\mathbb E_pm(O)$. At fixed $n,r_*$, even the producer portion has sufficient batch budget $O(\epsilon^{-1}\delta_\phi^{-2})$; the full account retains $N_J,K$. At fixed $b,A,t,r_*$, the RMS choices above make all logical counts polynomial in $n,1/\beta$, with additional constants involving $r_*^{-2}$ and $(1-r_*)^{-1}$. No total-cost comparison with the near-pure route follows.
+
+These count phase copies, local measurements, controlled calls, clean flag inputs and native probes, respectively. By construction $N_j\le8j^2/(r_*^2\epsilon_j)+2$, and the least larger power of two satisfies $Q_j\le2(N_j+j)$.
+
+The readout also uses $\log_2Q_J$ fair setting bits, two counters of $\lceil\log_2(k_J+1)\rceil$ bits each, and one output coin. Static readout tables have at most $\sum_j Q_j(k_j+1)^2$ known probabilities and $2\sum_jQ_j$ axis settings; the producer has one common $M_\phi$-entry sample schedule. Each probability has a finite expression using roots of unity, integers, square roots and integer powers, without a bit-complexity bound for calibrating algebraic probabilities. Rounding to the nearest dyadic of denominator $2^D$ permits a coin using $D$ fair bits, with sign-mean error at most $2^{-D}$ charged to $\nu_j$. The rounded mean no longer has a claimed exact single Fourier mode. Optional nominal attenuation additionally uses its keep coin and a fair sign on the other branch; $v_j=1$ needs neither. The original rotor and equal-prior route use three and one fair bits, with a fair guess on kernel ties. The original $O$ sampler and possibly nondyadic $J$ lottery retain their declared costs.
+
+Across all $K$ batches there are also $\sum_{k=1}^K\log_2Q_{J_k}$ setting bits, $K$ output coins (or $KD$ fair bits for rounded implementation), $4K$ rotor/route bits and at most $K$ fair kernel guesses. Each batch resets two counters, performs $N_{J_k}$ count updates and draws $O,J$ once. The two counters can be reused between batches; optional attenuation coins are additional per batch when used.
+
+Each production run initializes one signal and one probe and uses $P$ clean flag inputs. For $P>0$, a reused flag needs initial preparation and $P-1$ unconditional replacements; returning it clean adds one more. At $P=0$ no flag is needed. Producing and measuring copies sequentially while tracing spent flags needs at most three production qubits, or at most $t+3$ data qubits including the native probes, plus reference, readout apparatus and classical workspace. Storing all outputs first needs $N_J$ output qubits plus production workspace. Retaining every dilation can occupy $N_J(P+2)$ qubits, with native probes additional. These realizations have distinct environment-return conditions; a discarded bath never used again need not be restored.
+
+Streaming classical workspace also holds a $\lceil\log_2Q_J\rceil$-bit setting index, the two counters above, a $\lceil\log_2|I_n|\rceil$-bit harmonic label, route/rotor/sign/guess records, and producer loop counters of $\lceil\log_2B_\phi\rceil$ and $\lceil\log_2M_\phi\rceil$ bits. Pell integers use $O(\log(1/\delta_\phi))$ bits; the original occurrence and its rational precision certificate have no supplied uniform length bound. Averaging scores can count the two endpoint outcomes, adding $O(\log(K+1))$ counter bits and representations or precision certificates for the known real coefficients. Static tables and working registers have separate storage costs.
+
+On declared sequential clocks, charge each actual controlled call and clean input at $\tau_U,\tau_E$. The running term is $\sum_{k,\ell}P(O_k)(\tau_U+\tau_E)$, plus each signal/probe initialization, final alignment, local reading, counter update, coin, native preparation/detection and postguess score. Charge one-time table construction and calibration when actually established. Charge $C_{\rm occ},C_{\rm select},C_{\rm sample},C_{\rm cal},C_{\rm reference}$ according to actual acquisition or maintenance of their certificates, sharing a cost across copies or batches only with certified reuse. The $\tau_U$ term already pays for the full controlled operation; decomposing it into a fixed coupling and two signal rotations replaces that term. A separately executed native scaffold adds $3m$ addresses per copy, or $2\pi m/w$ at raw-arc speed $w$; these are alternative clocks, and the positive logarithmic clock cannot price negative-overlap arcs. Logical calls do not price certificate, reference, calibration or unbounded-height record acquisition, so this is no physical runtime or speedup result.
+
+**Near-pure overlap and boundaries.** The existing collective-effect table already permits finite near-pure production: equatorial coordinate error $E$ gives one-copy pure-target distance $E/2$; genuine products give $\Gamma_j\le N_jE/2$, and the existing table gives normalized bias at most $E\sum_j|a_j|N_j/(2Av_j)$. The local parity route has the finer coordinate cancellation proved above. The fixed-radius route adds uniform coverage of $[r_*,1]$, without assuming a missing or more costly prior route. At $n=1,b=1/2$, use constant $g/(2A)$ without lottery, production or variance. At $n=1,b\ne1/2$, use just order one; at $b=1/2,n\ge2$, omit the truly zero top coefficient. At $t=1$, use zero score without division by $g_1$. A zero ideal conditional mean forces neither individual payoffs nor a biased mean to vanish. Fixed positive radius, positive error budgets, genuine joint inputs and the stated actual records are conditions of the finite guarantee.
+
 ## A finite calibrated phase table
 
 <a id="mirror-arc-qomega-route-calibrated-phase-table"></a>
@@ -516,346 +820,22 @@ The native chapter specifies $q_h$ as a preparation and separately assumes fresh
 
 <a id="mirror-arc-qomega-route-fixed-loop-compiler"></a>
 
-**What does the fixed loop supply, and what does finite compilation still require?** `ARGUED / MODEL` The word in [native fixed-time loops §G.3.2](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops) consists of three individually executed addresses $30$. Its instruction arcs are not replaced by the constant arc joining the whole word's endpoints. Retain its $L=(1+i+j+k)/2$, $H_{30}(q)=LqL$ and connection $\alpha=\langle q^{-1}dq,i\rangle$. Put $v=(i+j+k)/\sqrt3$. Since $L=e^{\pi v/3}$ and $L^3=-1$, the vertices from $1$ are $1,L^2,L^4,1$; the three shortest directed arcs concatenate to
-
-$$
-q(s)=e^{sv},\quad 0\le s\le2\pi,\qquad
-\alpha(q'(s))=\frac1{\sqrt3},\qquad J=\frac{2\pi}{\sqrt3}.
-$$
-
-Each leg has angular length $2\pi/3$ and endpoint overlap $-1/2$. The raw endpoint is still $1$, and the word acts identically on every input. The right fiber action is $q\mapsto qe^{i\phi}$, so the horizontal lift is $\widetilde q(s)=q(s)e^{-is/\sqrt3}$: its connection value is $1/\sqrt3-1/\sqrt3=0$. Retaining this lift through $N$ consecutive traversals of the base path gives
-
-$$
-h_N=e^{-iNJ},\qquad H_i(h_N)=h_Ni\bar h_N=i.
-$$
-
-These are four different objects: the connection integral $NJ$, the full horizontal carrier $h_N$, the constant terminal ray $i$, and parallel transport of tangent vectors. Round $S^3$ Levi-Civita transport around this complete great circle is the identity: the unit tangent along the circle returns to itself, and the two constant vectors perpendicular to its plane remain parallel. Tangent transport on the projected sphere belongs to another tangent bundle; its reading does not automatically supply an executable full quaternion. Repeatedly reading the numerical value $J$ supplies neither copies nor a phase gate.
-
-**An existing fixed word converts the full carrier.** Given $h_N$, execute addresses $1\to30$. The preceding address formulas and $L^2=-\bar L$ give the full endpoint map
-
-$$
-\begin{aligned}
-K(q)&=H_{30}(H_1(q))=qL^2=-q\bar L,\\
-H_i(K(h_N))&=h_N(\bar L iL)\bar h_N
- =h_Nk\bar h_N\\
-&=\cos(2NJ)k+\sin(2NJ)j.
-\end{aligned}
-$$
-
-Thus, in the same $X=k,Y=j,Z=-i$ frame, the converted pure state is $\tau_{2NJ}$, rather than $\tau_{-NJ}$. The conversion uses two fixed endpoint actions, without a variable slope, reversed loop or arbitrary-angle control. One existing chiral right gate $q\mapsto q\bar L$ gives the same ray; we consistently charge two addresses below. This conversion must act on the full carrier: $h_N$ and $h_Ne^{i\chi}$ have the same input Hopf ray but output phases differing by $-2\chi$. For example, $1,i$ both have input ray $i$ and convert to $k,-k$, respectively. Consequently $K$ does not descend to a map depending only on the input Hopf ray; its four-dimensional formula does not automatically define a qubit channel. The allowed overall sign $h_N\mapsto-h_N$ leaves the output unchanged. Without a retained horizontal carrier, raw $30^{3N}$ followed by $K$ always gives $H_i(K(1))=k$, independently of $N$.
-
-**Finite positive-index compilation with explicit constants.** Given a rational tolerance $0<\varepsilon\le1$ and target $e^{i\theta}$, suppose the selector supplies a rational number of turns $\widehat y$ with $2\pi d_{\mathbb T}(\widehat y,\theta/(2\pi))\le\varepsilon/4$, where $d_{\mathbb T}(x,y)=\min_{a\in\mathbb Z}|x-y-a|$. A finite computation produces a positive integer $N\le Q<672/\varepsilon$ such that
-
-$$
-d_{\rm ang}(2NJ,\theta)<\frac\varepsilon2,
-\qquad |e^{2iNJ}-e^{i\theta}|<\frac\varepsilon2,
-\qquad d_{\rm ang}(a,b)=2\pi d_{\mathbb T}(a/(2\pi),b/(2\pi)).
-$$
-
-Here is the complete construction. Starting from $(U_0,V_0)=(1,0)$, iterate
-
-$$
-U_{r+1}=7U_r+12V_r,\qquad V_{r+1}=4U_r+7V_r.
-$$
-
-Choose the first $U_r\ge48/\varepsilon$ and set $Q=U_r,P=2V_r$. The recurrence preserves $U_r^2-3V_r^2=1$, odd $U_r$ and even $V_r$, hence $\gcd(P,Q)=1$. For $r\ge1$, $1/2<V_r/U_r<1/\sqrt3$, so consecutive $U$ values have ratio below $7+4\sqrt3<14$. First crossing therefore gives $48/\varepsilon\le Q<672/\varepsilon$. Put $\beta=2/\sqrt3$. The strict estimate is
-
-$$
-0<\beta-\frac PQ
-=\frac{2}{\sqrt3 Q(Q+\sqrt3 V_r)}<\frac1{Q^2}.
-$$
-
-The last inequality follows from $V_r>Q/2$. Round the rational $Q\widehat y$ to a nearest integer $k$, allowing either choice at a tie, and reduce $k$ modulo $Q$. Solve $PN\equiv k\pmod Q$ by the Euclidean algorithm, choosing $1\le N\le Q$; residue zero corresponds to $N=Q$. Then
-
-$$
-\begin{aligned}
-d_{\mathbb T}(N\beta,\widehat y)
-&\le N|\beta-P/Q|+\frac1{2Q}<\frac3{2Q},\\
-d_{\rm ang}(2NJ,\theta)
-&<\frac{3\pi}{Q}+\frac\varepsilon4
-\le\left(\frac\pi{16}+\frac14\right)\varepsilon
-<\frac\varepsilon2.
-\end{aligned}
-$$
-
-Here $2NJ=2\pi N\beta$. Chord length is bounded by the shorter arc length, proving the second conclusion. All comparisons, rounding and modular inversion use finite rational or integer arithmetic. Each recurrence step multiplies $U$ by at least seven, so threshold search terminates too. This proves the $O(1/\varepsilon)$ loop count under the declared fixed-loop controls; density alone supplies no such bound. For comparison, if the $M+1$ candidate angles from at most $M$ loops cover the entire circle with angular radius $a<\pi$, interval length forces $M+1\ge\pi/a$. This is a full-circle covering lower bound; it is not a worst-case lower bound on the actual discrete RH phase support.
-
-**Signed occurrences, ties and limits.** The selector receives the batch's retained original occurrence $o$, without redrawing it. Decode the target through the circle value
-
-$$
-z(\gamma)=\frac{\gamma^2-1/4+i\gamma}{\gamma^2+1/4},
-$$
-
-which has no branch jump. For nonzero $\gamma$ this is $e^{i\theta_o}$; a negative sign takes its conjugate, and multiplicity labels remain separate. Its speed along the real $\gamma$ axis is $|z'(\gamma)|=1/(\gamma^2+1/4)\le4$. A signed height certificate of error at most $\varepsilon/32$, followed by a rational-turn circle approximation of angular error at most $\varepsilon/8$, therefore supplies the compiler's $\varepsilon/4$ input certificate. Rounding acts only on the obtained rational $\widehat y$; no decision whether the true phase lies exactly on a grid boundary is required. At $\gamma=0$ the circle formula extends continuously to $-1$, represented by $\theta=\pi$; no actual nontrivial zero has this ordinate. As $|\gamma|\to\infty$, $z\to1$. A certificate $|\gamma|\ge8/\varepsilon$ permits target approximation zero since $|\theta|\le1/|\gamma|\le\varepsilon/8$. Every original occurrence still retains its mass and record.
-
-The turn computation after a rational height proxy can also be made fully finite. Put $B=\lceil128/\varepsilon\rceil$ and approximate $\arctan x$ on $|x|\le1$ by $S_B(x)=\sum_{a=0}^B(-1)^a x^{2a+1}/(2a+1)$, whose alternating-series remainder is at most $1/(2B+3)$. Take rational $\widehat\pi=4S_B(1)>3$; the lower bound follows from $S_7(1)>3/4$ and increasing odd partial sums. For $|x|>1$ use $\arctan x=\operatorname{sgn}(x)\pi/2-\arctan(1/x)$, where $x=1/(2\widehat\gamma)$. Substitute $S_B$ and $\widehat\pi$, then multiply by two. The resulting rational angle $\widehat\theta$ has error at most $3\varepsilon/128$, and $|\widehat\pi-\pi|\le\varepsilon/64$. Thus $\widehat y=\widehat\theta/(2\widehat\pi)$ has angular error relative to the proxy target at most $\varepsilon/32+\varepsilon/48=5\varepsilon/96<\varepsilon/8$. We used $|\theta|\le\pi<4$ and $\widehat\pi>3$; a zero proxy instead gives $\widehat y=1/2$ directly. This is one explicit algorithm for the required rational-turn certificate, with no exact real comparison.
-
-Compilation also covers the target $\theta=0$. Since $N\beta$ is never an integer for positive integer $N$, that target is not hit exactly. If zero loops are allowed, $N=0$ gives it exactly. Tolerance $\varepsilon=0$ is outside the finite compilation result; finite exact hits at other actual targets have not been established either. An occurrence label, RH and a formal real expression do not themselves supply a height certificate. Denote its acquisition cost by $C_{\rm occ}(o,\varepsilon)$; no uniform time or bit-complexity bound over unbounded heights has been supplied.
-
-**Clocks, drift and cost.** Ideal compilation specifies $3N$ raw-path addresses and two conversion addresses per copy, totaling $3N+2<2016/\varepsilon+2$. A declared clock of $\tau$ per address gives $(3N+2)\tau$. This is the path-instruction schedule; any additional time for horizontal tracking, resets and certificates must be charged separately. If the raw round $S^3$ instruction arcs run at angular speed $w>0$, the loop portion takes $2\pi N/w$, with conversion time charged separately. The horizontal path has speed $|v-i/\sqrt3|=\sqrt{2/3}$ in the unit parameter, hence length $2\pi N\sqrt{2/3}$; speeds on different paths cannot silently be identified as one physical clock. The negative overlaps lie outside the positive-overlap domain of $-c\log\cos a$, so its small-arc estimates cannot price this fixed loop.
-
-One explicit noise model adds a right fiber-angle error $\Delta_r$, with $|\Delta_r|\le\eta$, to the ideal horizontal terminal on each loop. Let the common reference's fiber-angle error be at most $\sigma_0$, and conversion and final-state calibration contribute complex Bloch-coordinate error at most $\kappa$. If these certificates hold for the emitted states, triangle inequalities and phase doubling give, per copy,
-
-$$
-|z_{\rm out}-e^{i\theta_o}|
-\le E:=\min\left(2,\frac\varepsilon2+2Q\eta+2\sigma_0+\kappa\right).
-$$
-
-Coherent drift of one sign can accumulate as $N\eta$. Independent centered random errors obey a different bound: if each $\Delta_r$ has mean zero and variance at most $\sigma^2$, then $\mathbb E|\sum_r\Delta_r|\le\sigma\sqrt N$, giving mean coordinate error at most $\varepsilon/2+2\sigma\sqrt Q+2\sigma_0+\kappa$, capped at two. This conclusion requires the declared independence; noise in other directions needs a separate state certificate. For example, $\eta\le\varepsilon/(8Q)$ and $2\sigma_0+\kappa\le\varepsilon/4$ give the deterministic bound $E\le\varepsilon$. The required per-loop accuracy tightens as $Q$ grows. Calibration cost $C_{\rm cal}(\eta,\sigma_0,\kappa)$ and the horizontal device's cost are charged separately. No noise floor, optimality or physical speedup has been proved here.
-
-**Composition with the full original-law consumer.** The remaining `MODEL` producer map is precisely
-
-$$
-(o,\varepsilon,\text{common reference},\text{fresh reset})
-\longmapsto N(o,\varepsilon)
-\longmapsto h_{N(o,\varepsilon)}
-\mathrel{\mathop{\longmapsto}^{K}}\rho_{o,j,\ell}.
-$$
-
-The middle step must track the horizontal lift along the same base loop, preserve the full terminal carrier and reference, and retain fiber phase between loops. It cannot relabel the raw gate endpoint as the horizontal endpoint. Since $H_{30}(qe^{i\chi})$ generally differs from $H_{30}(q)e^{i\chi}$, applying the same addresses directly to the previous horizontal terminal does not ensure the same base loop. Each local copy reruns the whole process from the same calibrated initial fiber, uses the same original occurrence, and is delivered before the hidden rotor. Cloning or reusing an unknown state after readout is not part of this contract; a conversion that consumes the carrier requires fresh preparation. Conditional on the occurrence and any declared common calibration variable, resets must give a product state, or use the [joint-error certificate for correlated inputs](#mirror-arc-qomega-route-correlated-precision) instead. A ray, a measured integral or ordinary endpoint gates alone do not implement this middle producer map.
-
-For $t\ge2$ and a nonempty active set, if every copy has the uniform certificate $E$ and the stated conditional product property, the [preparation-precision result](#mirror-arc-qomega-route-preparation-precision) gives directly
-
-$$
-\left|\frac{\mathbb EX_{\rm p}}{g_t}-\lambda_n\right|
-\le\frac{L_n E}{2A},\qquad
-X_{\rm p}\in\left\{c-\frac{T_n}{4A},c+\frac{T_n}{4A}\right\}.
-$$
-
-Each active harmonic $j$ uses $j$ fresh processes, hence at most $j(3Q+2)$ production addresses, in addition to the existing local readout and $t$ route probes. $C_{\rm occ}$, finite selection arithmetic, each reset, reference preservation, horizontal tracking and $C_{\rm cal}$ are distinct costs; address count cannot replace them. Both literal payoff endpoints still occur, and variance remains $T_n^2/(16A^2)-(\mathbb EX_{\rm p}-c)^2$. The finite-original-mass formula still contains $a_0m_R+\sum_j a_j\sum_{\mathcal O_R}p_oh_j(o)$. Thus first letting $R\to\infty$, then $E\to0$ at fixed $n,b,t,A$, the preceding omitted-moment bounds and bounded convergence give the ideal first and second moments. No tail deletion, postselection, operational reweighting or target-value coefficient enters. Empty active sets and $t=1$ retain the preceding constant or zero scores.
-
-This full-carrier route still requires a horizontal-carrier device beyond the registered endpoint controls, with a preserved common reference and repeatable reset, whose output after the same fixed $K$ meets the two-coordinate and conditional product certificates; $C_{\rm cal}$ and its actual clock must also be charged. Finite compilation has settled how many ideal fixed loops approximate a decoded target. We next give a different, explicitly specified joint-operation model on the same base path that writes the loop phase directly into a probe. Its input is a controlled projector operation, rather than previously supplied unknown phase copies.
+The raw endpoint of the fixed $30^3$ loop is $1$, whereas its full horizontal terminal is $h_m=e^{-imJi}$, $J=2\pi/\sqrt3$. Given that full carrier and a common reference, fixed addresses $1\to30$ convert it to $\tau_{2mJ}$; positive integer selection gives angular error below $\varepsilon/2$ using fewer than $672/\varepsilon$ loops. A single Hopf ray cannot execute this conversion. The [complete proof](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-fixed-loop-compiler) retains the path, Pell selector, finite height reader, drift bounds, original-law composition and costs of this distinct route.
 
 ## All-branch controlled projector preparation on the same loop
 
 <a id="mirror-arc-qomega-route-controlled-projector-copy"></a>
 
-**Can a specified coherent model turn the loop phase into relative-phase copies with finitely many operations?** `ARGUED / MODEL` It can do so to a finite certified accuracy. Along the complete curve $q(s)=e^{sv}$, $0\le s\le2\pi$, supply a phase-fixed controlled projector dilation at each sample and retain every branch. With $M$ samples per loop and $m$ loops, the exact probe coordinate is computed below and approaches $e^{imJ}$ with an explicit finite error. Here $m$ denotes the loop count; harmonic order remains $j$. This probe reads the phase with weight one and does not pass through the old full-attitude converter $K$, so its phase is not doubled. Every added joint control, common reference, path sample and occurrence-precision certificate is an explicit `MODEL` input. The channel and error proofs are manual deductions, with no new Lean verification claim.
-
-**Specify the systems on which the operations act.** The signal $S$, probe $C$ and each step's flag $E_a$ are ordinary complex qubits. A right-handed signal Pauli frame associates the quaternion axes $(i,j,k)$ with $(\sigma_x,\sigma_y,\sigma_z)$. Put
+A different specified joint operation uses $M$ projections per loop and $m$ loops on the same path, producing an equatorial mixed probe with exact coordinate
 
 $$
-\begin{aligned}
-G&=(\sigma_x+\sigma_y+\sigma_z)/\sqrt3,\qquad R(s)=e^{-isG},\\
-P_0&=|\psi_0\rangle\langle\psi_0|=(I+\sigma_x)/2,\\
-|\psi(s)\rangle&=R(s)|\psi_0\rangle,\qquad
-P(s)=R(s)P_0R(s)^\dagger.
-\end{aligned}
+z_{m,M}=(\cos(2\pi/M)+i\sin(2\pi/M)/\sqrt3)^{mM}.
 $$
 
-This is the same projected curve $H_i(q(s))$: its Bloch vector rotates through $2s$ about $v$ and has constant axial component $1/\sqrt3$. Thus $s=0$ to $2\pi$ includes **both** traversals of the projected circle, and $R(2\pi)=I$. Choose integers $M\ge1,m\ge0$, set $h=2\pi/M$, $N=mM$, and use in order $P_a=P(rh)$, where $r=1+((a-1)\bmod M)$, $1\le a\le N$, with $Q_a=I-P_a$. The sample family is independent of the occurrence; the occurrence selects only the loop count.
-
-Each $E_a$ starts freshly in $|0\rangle$. The separately supplied known joint gates are
-
-$$
-\begin{aligned}
-W_a&=P_a\otimes I_{E_a}+Q_a\otimes X_{E_a},\\
-U_a&=\Pi_0\otimes I_{SE_a}+\Pi_1\otimes W_a,
-\qquad \Pi_c=|c\rangle\langle c|_C.
-\end{aligned}
-$$
-
-The relations $P_aQ_a=0$ and $X_{E_a}^2=I$ prove that both gates are unitary. Their specification fixes the branch phases of $W_a$ and its phase relative to the idle arm, rather than just the ordinary signal channel. The complete word is $U_N\cdots U_1$, with the earliest action on the right. For a history $e\in\{0,1\}^N$, put $A_{a,0}=P_a,A_{a,1}=Q_a$ and $K_e=A_{N,e_N}\cdots A_{1,e_1}$. The complete isometry on fresh flag inputs is
-
-$$
-\begin{aligned}
-|0\rangle|\psi\rangle&\longmapsto|0\rangle|\psi\rangle|0^N\rangle,\\
-|1\rangle|\psi\rangle&\longmapsto|1\rangle\sum_eK_e|\psi\rangle|e\rangle,
-\qquad \sum_eK_e^\dagger K_e=I.
-\end{aligned}
-$$
-
-For completeness, sum over the last flag first and successively use $P_a+Q_a=I$. At $N=0$, use empty products and the unique empty history. For an arbitrary input in control blocks, $\sigma=(\sigma_{cd})_{c,d=0}^1$, tracing all flags gives exactly
-
-$$
-\sigma\longmapsto
-\begin{pmatrix}
-\sigma_{00}&\sigma_{01}K^\dagger\\
-K\sigma_{10}&\Lambda(\sigma_{11})
-\end{pmatrix},\qquad
-K=K_{0^N},\quad \Lambda(D)=\sum_eK_eDK_e^\dagger.
-$$
-
-This is a completely positive trace-preserving map, without conditioning on any flag result. Only the all-zero history interferes with the idle arm. Every other history remains in $\Lambda$ and retains its probability mass.
-
-**Exact phase, mixedness and orientation.** Initialize $|+\rangle_C\langle+|\otimes P_0$. Since $G^2=I$ and $\langle\psi_0|G|\psi_0\rangle=1/\sqrt3$, each consecutive pair of lifts obeys
-
-$$
-\begin{aligned}
-\langle\psi(s+h)|\psi(s)\rangle
-&=f:=\cos h+i\sin h/\sqrt3,\\
-KP_0&=f^NP_0,\qquad z_{m,M}=f^N,\\
-\rho_C(m,M)&=\frac12
-\begin{pmatrix}1&\overline{z_{m,M}}\\z_{m,M}&1\end{pmatrix},\\
-\operatorname{Tr}(\rho_CX_C)+i\operatorname{Tr}(\rho_CY_C)&=z_{m,M}.
-\end{aligned}
-$$
-
-Successive projector multiplication leaves these consecutive inner products, and each loop ends at $|\psi(2\pi)\rangle=|\psi_0\rangle$, proving the second line. The signal is also disturbed: consecutive Bloch axes have dot product $k_M=1-(4/3)\sin^2h$, and unread projection projects the Bloch vector onto the new axis at each step. Thus $\Lambda(P_0)=(I+k_M^N\sigma_x)/2$, taking the empty product $k_M^0=1$ at $N=0$. The four blocks of the joint $CS$ output are $P_0/2,\overline zP_0/2,zP_0/2,\Lambda(P_0)/2$. In the pure dilation retaining the flags, the active arm is
-
-$$
-z|\psi_0\rangle|0^N\rangle+
-\sqrt{1-|z|^2}|F\rangle,
-\qquad |F\rangle\perp\mathcal H_S\otimes|0^N\rangle.
-$$
-
-Define normalized $F$ only when its coefficient is nonzero. The other histories carry the visibility loss; normalizing a selected history would remove it incorrectly. For $m>0,M\ge3$, $|z|^2=[1-(2/3)\sin^2h]^N<1$. The probe eigenvalues are $(1\pm|z|)/2$, so the finite output is strictly mixed. At $m=0$ the probe is $|+\rangle$; $M=1,2$ sample only $P_0$ and give $z=1$, missing the intermediate geometry. The nontrivial pure phase state is obtained in the fine-sampling limit.
-
-The oriented cap area for both traversals is $\Omega=4\pi(1-1/\sqrt3)$, so the spinor phase $-\Omega/2\equiv J\pmod{2\pi}$ agrees with $f^{mM}\to e^{imJ}$ at fixed $m$. The sign can also be checked directly: the quaternion $h_m=e^{-imJi}$ is represented here by $e^{imJ\sigma_x}$, acting on $\psi_0$ as $e^{imJ}$. Reversing chronological orientation conjugates $z$. The old $K$ converts a full attitude by conjugation and produces $2mJ$; here the relative coefficient between control arms is $mJ$. The fixed alignment from probe $X_C,Y_C$ to consumer $X,Y$ must be calibrated. Dephasing spent flags in their computational basis leaves this reduced output unchanged when they never interact again; dephasing $C$ erases the relative coefficient.
-
-**A finite uniform error bound.** Let a sign variable $B\in\{\pm1\}$, used solely in the algebraic proof, have mean $1/\sqrt3$. Then $f=\mathbb Ee^{ihB}$ and $\operatorname{Var}B=2/3$. The inequality $|e^{ix}-1-ix|\le x^2/2$, applied after centering, gives $|f-e^{ih/\sqrt3}|\le h^2/3$. Telescoping factors of modulus at most one gives
-
-$$
-|z_{m,M}-e^{imJ}|
-\le\min\left(2,\frac{4\pi^2m}{3M}\right),\qquad
-D(\rho_C,\tau_{mJ})=\frac12|z_{m,M}-e^{imJ}|.
-$$
-
-The trace-distance equality follows from the difference's eigenvalues $\pm|z-e^{imJ}|/2$. The algebraic variable $B$ adds no apparatus noise assumption.
-
-**Finite loop selection for the phase of weight one.** Given rational $0<\varepsilon\le1$, the occurrence reader supplies rational turns $\widehat y$ at circle distance at most $\varepsilon/32$ from $\theta_o/(2\pi)$. Starting at $(D_0,F_0)=(1,0)$, iterate
-
-$$
-D_{r+1}=2D_r+3F_r,\qquad F_{r+1}=D_r+2F_r.
-$$
-
-Take the first $D=D_r\ge8/\varepsilon$ and put $F=F_r$. The identity $D^2-3F^2=1$ gives $\gcd(D,F)=1$. For $r\ge1$, $1/2\le F/D<1/\sqrt3$ and $D_{r+1}/D_r<4$. Search therefore terminates, $8/\varepsilon\le D<32/\varepsilon$, and
-
-$$
-0<\frac1{\sqrt3}-\frac FD
-=\frac1{\sqrt3 D(D+\sqrt3 F)}<\frac1{3D^2}.
-$$
-
-Round rational $D\widehat y$ to its nearest integer $k$ with a fixed tie rule, solve $mF\equiv k\pmod D$, and take $0\le m<D$. Then
-
-$$
-\begin{aligned}
-d_{\mathbb T}(m/\sqrt3,\widehat y)&<\frac1{3D}+\frac1{2D}=\frac5{6D},\\
-d_{\rm ang}(mJ,\theta_o)&<\frac{5\pi}{3D}+\frac{\pi\varepsilon}{16}
-\le\frac{13\pi\varepsilon}{48}<\varepsilon.
-\end{aligned}
-$$
-
-All steps use finite integer or rational arithmetic, without deciding whether the true phase is exactly on a boundary. The preceding rational-turn algorithm run with tolerance $\varepsilon/2$ supplies this input: signed height error at most $\varepsilon/64$ gives total angular error at most $\varepsilon/8$, hence turn error below $\varepsilon/32$. Acquisition still costs $C_{\rm occ}(o,\varepsilon/64)$. The circle value $z(\gamma)$ preserves the sign; negative ordinates select conjugate targets and multiplicity labels remain separate. Its continuous target at $\gamma=0$ is $-1$, and its high-height limit is $1$, without a branch jump. Allowing $m=0$ hits the zero-angle target exactly; positive $m/\sqrt3$ is never an integer. Zero tolerance and finite exact hits at other targets are not proved here.
-
-**Combining sampling, reset and phase-reference errors.** For a rational coordinate tolerance $0<E\le1$, put
-
-$$
-\varepsilon=E/3,\qquad B_E=\lceil96/E\rceil,\qquad
-M=\left\lceil\frac{4(22/7)^2B_E}{E}\right\rceil.
-$$
-
-Every occurrence uses the same $M$ and sampled path, selecting only $m<B_E$. Since $\pi<22/7$, mesh error is below $E/3$ and selection error below $E/3$; each copy uses at most $N\le B_EM$ controlled calls. Let the joint signal/probe initialization have trace-distance error $d_0$, each independent fresh flag preparation or replacement have half-diamond error at most $r$, each controlled gate have operator-norm error at most $\nu$ relative to its specified phase, sample projectors obey $\|\widetilde P_a-P_a\|\le d_P$, and final reference alignment have error $d_f$. These certify the actual relevant systems; half-diamond norm means $\|\cdot\|_\diamond/2$ and includes arbitrary retained spectators.
-
-The inequality $\|W_P-W_{\widetilde P}\|\le2d_P$, the bound of half-diamond distance of unitary conjugations by unitary operator distance, channel contraction and successive triangle inequalities give actual-to-ideal finite-circuit probe distance at most
-
-$$
-d=d_0+N(r+\nu+2d_P)+d_f,
-\qquad
-|z_{\rm out}-e^{i\theta_o}|
-\le\min\left(2,\varepsilon+\frac{4\pi^2m}{3M}+2d\right).
-$$
-
-The $2d$ bound also covers errors leaving the equator: test the norm-one Pauli observable along the difference of the two transverse coordinates and use trace duality. Taking $d_0,d_f\le E/48$ and each of $r,\nu,2d_P$ at most $E/[24(B_EM+1)]$ gives $d\le E/6$ and total coordinate error at most $E$. A parameter error $|\Delta s|\le\xi$ gives $d_P\le\sqrt{2/3}\xi$, because $\|P'(s)\|=\sqrt{2/3}$. Systematic relative active-arm phase belongs in $\nu$, rather than being dismissed as a global phase. A quantum memory serving as reference requires the corresponding joint-channel error including the reference-return condition below in place of the relevant gate error. An ideal external classical frame is a separately specified model. Calibration of averaged marginals alone supplies neither certificate.
-
-The deterministic bound needs no stepwise noise independence. Separately, in a model of independent mean-zero scalar active-arm phase errors, independent also of the process, per-step variance at most $\sigma^2$ gives $|\mathbb Ee^{i\Delta_a}-1|\le\sigma^2/2$. Product telescoping bounds the additional averaged coordinate error by $N\sigma^2/2$. This is neither a bound for arbitrary stochastic gate errors nor a noise floor.
-
-**Actual resources and clocks.** The specified dilation needs $N=mM$ controlled operations, $N$ clean flag inputs, one fixed $P_0$ preparation and one $|+\rangle_C$ preparation per copy. The full unitary realization retains $N$ flags and two data qubits; tracing each spent flag immediately is equivalent. Reusing one flag requires its initial preparation and $N-1$ unconditional replacements; returning it clean adds one further replacement. A discarded bath may retain information, without unitary restoration of all environments. Any memory or bath used again belongs in the certificate. At $N=0$ no flag is needed. The sample table has $M$ entries with $\lceil\log_2M\rceil$ bits per index, and the control schedule can cycle. The full-gate conjugation decomposition uses at most $N$ fixed couplings and $2N$ signal rotations, all added model operations.
-
-If a sequential clock assigns $\tau_U$ to each controlled operation and $\tau_E$ to each clean flag input, this portion costs $N(\tau_U+\tau_E)\le B_EM(\tau_U+\tau_E)$. Temporarily measuring each $C$ in elapsed time, the complete sequential account is
-
-$$
-\begin{aligned}
-T_{\rm copy}={}&T_{\rm init}+N(\tau_U+\tau_E)
-+C_{\rm occ}+C_{\rm select}\\
-&+C_{\rm sample}+C_{\rm cal}+C_{\rm reference}+T_{\rm align}.
-\end{aligned}
-$$
-
-Here $T_{\rm init}$ includes fresh signal/probe preparation or reset for each copy, $C_{\rm select}$ is finite selection arithmetic, and the other terms pay for certificates, sample calibration and the reference process. A separately executed native scaffold adds $3m$ addresses, costing $3m\tau$ at $\tau$ per address; under a separately declared raw-arc angular speed $w$, its loop portion is $2\pi m/w$. Neither raw-path clock prices the added couplings, nor can either be replaced by the positive logarithmic clock undefined on these negative-overlap arcs. The sufficient model call bounds are $m=O(E^{-1}),M=O(E^{-2}),N=O(E^{-3})$, with no optimality, physical speedup or uniform runtime over unbounded heights. No device-cost bounds for $C_{\rm cal}$, $C_{\rm sample}$, $C_{\rm reference}$ or $C_{\rm occ}$ attaining these accuracies are supplied.
-
-**Composition with the same full original-law Li consumer.** Conditional on the same occurrence $o$, repeat the circuit $j$ times on product initial systems, environments with no feedback and fixed independent controls. Tracing each local environment gives exactly $\rho_C(m(o),M)^{\otimes j}$. This repeats a known preparation, rather than cloning an unknown state. A conditional product and coordinate certificate on every branch of a shared classical calibration variable also suffice. When a finite quantum reference is reused, a single-output marginal theorem cannot replace a joint return or reset certificate.
-
-Under this premise, put $h_j(o)=\operatorname{Re}\prod_{\ell=1}^jz_{o,j,\ell}$. Keep $v_j=2^{1-j}$, $T_v=T_n$ and $w_j=|a_j|/(v_jT_n)$; telescoping gives $|h_j-C_j|\le\min(2,jE)$. Every signed analytic occurrence and multiplicity keeps $p_o=A/(b^2+\gamma_o^2)$, and the persistent mark is not redrawn within a batch. Use the returned even-subset sign to select one tangent, and share one independent octant rotor across the batch. Retain the $H_{\rm fin}$ detector, original labels, fair kernel ties, equal route priors and comparison with route truth after the guess. Then
-
-$$
-\begin{aligned}
-X_{\rm p}&=c+\frac{T_n\operatorname{sgn}(a_J)}{2A}(U-1/2)
-\in\{c-T_n/(4A),c+T_n/(4A)\},\\
-\mathbb E[X_{\rm p}\mid o]&=\frac{g_t}{2A}\left(a_0+\sum_{j\in I_n}a_jh_j(o)\right),\\
-\left|\mathbb EX_{\rm p}/g_t-\lambda_n\right|&\le\frac{L_nE}{2A}.
-\end{aligned}
-$$
-
-Each $j$ needs at most $jB_EM$ added controlled calls, plus the original consumer's $j$ local measurements, $j-1$ selector bits and $t$ route probes. Both payoff endpoints still occur, with variance $T_n^2/(16A^2)-(\mathbb EX_{\rm p}-c)^2$ and equality in the upper bound precisely when the mean is $c$. The finite-original-mass formula is still
-
-$$
-\mathbb E[X_{\rm p}\mathbf1_{\{O\in\mathcal O_R\}}]
-=\frac{g_t}{2A}\left(a_0m_R+
-\sum_{j\in I_n}a_j\sum_{o\in\mathcal O_R}p_oh_j(o)\right).
-$$
-
-With $B_{\rm score}=c+T_n/(4A)$, omitted first and second moments are at most $B_{\rm score}\epsilon_R$ and $B_{\rm score}^2\epsilon_R$. First let $R\to\infty$; then at fixed $n,b,t,A$ let $E\to0$. The preceding bounded-convergence argument gives the ideal first and second moments. There is no operational cutoff, postselection, reweighting or coefficient using the unknown answer. At $n=1,b=1/2$ use constant $g_t/(2A)$ without a producer; at $t=1$ use zero score without dividing by $g_1$, and omit other zero coefficients according to the original active set. If the actual outputs instead have only a correlated joint certificate, use the preceding $\Gamma_j$ bound; marginal accuracy cannot be substituted into the product conclusion.
+It reads the weight-one phase $mJ$, without the full-carrier route's phase doubling. Every flag history is retained. The [complete channel, finite coordinate error and existing near-pure composition](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-controlled-projector-copy) and [separate radius/argument certificate at a fixed floor](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-radius-argument-certificate) give two valid precision budgets for this same producer; the latter supplies this page's mixed readout.
 
 ## Source boundary for joint operations and reset
 
 <a id="mirror-arc-qomega-route-coherent-source-boundary"></a>
 
-**Which source operations suffice, and which joint information remains unspecified?** `ARGUED / MODEL` The [read/write contract in *Quantum Geometry*](https://github.com/the-omega-institute/trureturing-books/blob/484a02c6a690b647dd63639e48ce01cbfce8c67c/books/quantum-geometry/en/ch34-s21-perception-action-holonomy.md#sec-ch34-21-1) supplies unread pinching, WRITE selected by stored classical records, apparatus steering and common frame changes. Its reset example explicitly supplies $\mathcal R_0(A)=\operatorname{Tr}(A)|0\rangle\langle0|$. Each mathematical contract has a definite role, but selection by classical records has not specified coherent control's off-diagonal blocks.
-
-At one step $P$, the literal dilation requires the fresh-flag isometry $|0\rangle\psi\mapsto|0\rangle\psi|0\rangle$, $|1\rangle\psi\mapsto|1\rangle(P\psi|0\rangle+Q\psi|1\rangle)$. However, provided spent environments never feed back, the producer needs only a weaker retained $CS$ channel. Put $B_P=\Pi_1\otimes Q$ and $A_P=I-B_P$. Then
-
-$$
-\begin{aligned}
-\Phi_P(\sigma)&=A_P\sigma A_P+B_P\sigma B_P,\\
-\Phi_P\!\begin{pmatrix}D_{00}&D_{01}\\D_{10}&D_{11}\end{pmatrix}
-&=\begin{pmatrix}
-D_{00}&D_{01}P\\PD_{10}&PD_{11}P+QD_{11}Q
-\end{pmatrix}.
-\end{aligned}
-$$
-
-The complementary projectors $A_P,B_P$ have ranks three and one. This is **joint two-outcome pinching**: coherence within the three-dimensional complement must survive, rather than splitting that complement into three classical outcomes. The formula follows by tracing $E$ in the fresh-flag dilation. Each later step acts only on current $CS$ and a new flag and therefore commutes with tracing every old flag. Induction gives the same retained $CS$ output for the entire finite word, including correlations with any retained spectator. A genuine joint READ of $\{A_P,B_P\}$ therefore suffices. An unrestricted Toffoli on arbitrary flag inputs outside the fresh $|0\rangle_E$ domain is unnecessary, as is retaining a full dilation in an apparatus satisfying this reduced contract.
-
-One identity covers the whole path family and both traversals:
-
-$$
-U_{P(s)}=(I_C\otimes R(s)\otimes I_E)U_{P_0}
-(I_C\otimes R(s)^\dagger\otimes I_E).
-$$
-
-The channel $\Phi_{P(s)}$ has the corresponding conjugacy identity. In the $P_0,Q_0$ basis, $U_{P_0}$ flips $E$ exactly when $C=1,S\in Q_0$, identifying the literal model's fixed coupling. Multiplying $R(s)$ and its inverse by matched scalar phases cancels those phases exactly, leaving $P(s)$ and both joint formulas unchanged. The separate datum is the **active arm's phase relative to the idle arm**.
-
-To prove source non-implication, even additionally granting every ordinary $SE$ unitary channel permits replacing $W_P$ by $e^{i\chi}W_P$ without changing that channel or either classical branch. Its controlled extension instead has $01$ block $e^{-i\chi}D_{01}P$ and the conjugate factor in the $10$ block. These are valid completely positive trace-preserving extensions. On the actual first-step input $|+\rangle\langle+|\otimes P_0$,
-
-$$
-p(s)=\operatorname{Tr}(P(s)P_0)
-=1-\frac23\sin^2s\ge\frac13.
-$$
-
-The choices $\chi=0,\pi$ give probe marginal distance $p(s)$ and retained $CS$ distance $\|P_0P(s)\|_1=\sqrt{p(s)}$. The latter follows by diagonalizing the difference through the singular values of its off-diagonal block $P_0P(s)$. Thus the ambiguity affects a reached input. In any nonempty finite word, step phases multiply $z$ by $e^{i\sum_a\chi_a}$; inserting $\pi$ at one step reverses nonzero $z$. Dephasing the control gives another extension with the same classical branches. These examples show that the restricted source contracts do not determine the joint coherent action; they do not contradict the model explicitly granting $U_P$. A separate grant of arbitrary joint channels on composite systems, or of this joint READ, itself supplies the additional model capability.
-
-The [native bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/484a02c6a690b647dd63639e48ce01cbfce8c67c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) act on quaternions as $q\mapsto aq\bar b$, with six-bit classical addresses; the source has not bound them to independent $C,S,E$ tensor ports. A single ray is not automatically a suitable carrier for every gate: take $G(q)=Lq\bar L$. Then $H_i(1)=H_i(i)=i$, but $G(1)=1,G(i)=j$ and the output readings are $i,-i$. The source also includes paired references and joint singlet readout, so no assumption that all operations are local is licensed, nor does finite endpoint closure rule out path holonomy. The conclusion is that the carrier and coherent extension have not been source-instantiated, rather than physical nonimplementability.
-
-**What does the source's local reset already prove?** Once $E$ is identified as the local port of $\mathcal R_0$, expand any spectator state as $\omega_{AE}=\sum_{a,b}\omega_{ab}\otimes|a\rangle\langle b|$. Then
-
-$$
-(\operatorname{id}_A\otimes\mathcal R_0)(\omega_{AE})
-=\operatorname{Tr}_E(\omega_{AE})\otimes|0\rangle\langle0|.
-$$
-
-Thus replacement exactly decouples even entangled inputs, and half-diamond error $r$ automatically bounds correlated-input error by $r$. No additional axiom of spectator decoupling after this reset is needed. It neither restores a different already-correlated reference $R$ nor certifies absence of feedback from a reused bath.
-
-The finite mixed output illustrates why returning a reference marginal is insufficient. Write its spectral decomposition as $\rho=\lambda_+\rho_++\lambda_-\rho_-$, with orthogonal pure eigenstates and $\lambda_\pm=(1\pm|z|)/2$. A reference can retain one bit drawn with these weights and emit the same selected eigenstate on each call. Both its own marginal and every emitted marginal are correct, but two outputs have state $\lambda_+\rho_+^{\otimes2}+\lambda_-\rho_-^{\otimes2}$. For $O=\rho_+-\rho_-$, the joint $O\otimes O$ mean is one, whereas the product output gives $|z|^2<1$. Exact pure marginals force a product in the limiting boundary case, where this witness does not apply.
-
-For a concrete repeated-use realization, one sufficient joint certificate is
-
-$$
-\frac12\left\|\widehat{\mathcal G}_a\circ\mathcal I_\eta
--\mathcal I_\eta\circ\mathcal G_a\right\|_\diamond\le e_a,
-\qquad \mathcal I_\eta(D)=D\otimes\eta_R.
-$$
-
-Here $R$ lists all reused memory, $\mathcal G_a$ is the ideal retained channel with required replacements, and actual $\widehat{\mathcal G}_a$ includes the corresponding reference action. This certifies both correct coherent action and reference decoupling from arbitrary spectators. Contraction and successive triangle inequalities bound the whole finite word and then $j$ preparation runs by initial error plus $\sum_a e_a$, including reset and preparation steps. Full diamond-domain control is sufficient; a proved invariant containing all reached joint inputs permits the same certificate on that domain and its spectator correlations alone. A discarded bath never used again need not return to its initial state; reused memory must be included.
-
-The finite phase-copy map and original-law consumer are therefore composed within the explicit coherent model on the same loop. Native tensor encoding, a phase-fixed joint coupling or joint READ, and a reusable reference process with actual costs remain uninstantiated. The next useful source task is to check **one actually proposed native joint port** for $D_{01}P,PD_{10}$, coherence in the rank-three complement and the reference-return certificate over the finite horizon, together with its costs. That evidence would decide whether the existing producer applies to the port. In the absence of new port or process evidence, this source analysis ends at the precise boundary above; assuming the same controlled interface again cannot establish an endogenous physical source or a unified theory.
+The producer needs a phase-fixed controlled joint action, or a joint two-outcome READ preserving coherence within the rank-three complement. Ordinary READ, classical WRITE and six-bit native addresses have not specified that joint extension. Local replacement reset already decouples arbitrary spectators exactly; a reused quantum reference additionally needs a joint return certificate. The [complete source argument](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary) gives reached-input phase ambiguity, the mixed-marginal counterexample and the reference-return contract. These concrete contracts still determine the physical source and actual clocks of the finite construction.

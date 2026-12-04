@@ -31,7 +31,7 @@ Let $u$ be the target departure normal and $w=A\times u$. Write $(A\cdot D,w\cdo
 The exact count is four on each original three-edge departure, two on each short-first one-turn departure, and fifteen on each long-first one-turn departure, giving 50 labeled targets across the four mountings. The 800 affine resultants have $t=\pm1$ as their only rational linear roots. Both roots force a right angle. Through denominator 65536, independent Python and C++ enumerations agree on 42 targets, and the elimination checks 672 resultants. Above that cutoff, both enumerations add the original-departure control $-25690/82549$ with last cosine $2784/3145$ in all four mountings, and the two long-first one-turn controls $-2573/160675$ and $-107525/236292$ in the negative mounting. Their positives belong to the positive mounting. This adds eight labeled targets and 128 resultants.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-five-bounded-targets.py
+python3 experiments/ch39-omega-research/replay/waist-three-five-bounded-targets.py
 ~~~
 
 ### Every algebraic family over the three-edge target has even degree
@@ -129,7 +129,7 @@ $$
 Since $L=-\cos b\,p-\sin b\,D$, we obtain $K\cdot Z=-(\cos b\,P_p+\sin b\,P_D)/q<-1/50$ throughout the acute chart. Here $0<q\le1$ and $\cos b+\sin b\ge1$. The signed half-angle controls $(-1/20,1/10,3/4)$ give an explicit acute right-join path in the chart. Its negative overlap precludes a positive fixed-start clock. The same obstruction applies throughout this chart before any matching tests on reset and signed Spin.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-clock-obstruction.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-clock-obstruction.py
 ~~~
 
 For the middle signs $(e_Z,e_F)$ the actual transport takes $u$ to $-e_Ze_Fp$. Along the first two arcs the vector becomes $-U$. The third arc preserves that normal. On the middle arc $F=qU-\ell Z$, so the rotation from $e_ZZ$ to $e_FF$ takes $-U$ to $e_Ze_FL$. The fifth arc preserves $L$, and the last takes $L$ to $-p$. Equal middle signs therefore exclude common ordinary transport in every acute control sector.
@@ -137,7 +137,7 @@ For the middle signs $(e_Z,e_F)$ the actual transport takes $u$ to $-e_Ze_Fp$. A
 In the sector $a<0,b>0,c>0$, the negative clock bound excludes $(+Z,-F)$. For $(-Z,F)$, positive overlaps at $Y,W$ bound the absolute first and last half-angle controls by $1/2$. The exact inequalities are $K\cdot A<(4/3)K\cdot w$ and $K\cdot D<(4/3)K\cdot p$. The projection $U\cdot H>1/4$ bounds the middle normalization away from zero. On the resulting compact control box the two middle exterior cosines are $-V\cdot L/q$ and $(U\cdot W)/q$, with central cosine $\ell$. The interval replay compares the product of the six cosines and the sum of their arccosines with the target reset and length. After 5996 bisections every box is excluded, so this entire sector has no acute positive-clock synchronization.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-octant-exclusion.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-octant-exclusion.py
 ~~~
 
 #### One complete real control octant for the short-first six-edge reply {#ou-waist-three-six-physical-octant}
@@ -166,7 +166,7 @@ The reset equation after multiplication by $q^2$ is $\cos a\cos b\cos c\,g\ell m
 The interval replay bisects the half-angle box $[-1,0]\times[0,1]\times[0,1]$ in cyclic coordinate order using exact dyadic endpoints. It evaluates the displayed formulas with outward real ball bounds. It discards a box if an edge cosine or clock overlap cannot be positive, or if the interval for the cleared reset or actual length difference omits zero. The length test first bounds each admissible cosine within $[0,1]$, then uses monotonicity of arccosine on that interval. The lower bound for $q$ makes every division valid. The replay exhausted 4582 boxes, with 41 excluded by acuteness, 95 by the clock, 1774 by the reset and 2672 by length.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-physical-octant.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-physical-octant.py
 ~~~
 
 #### All real control octants for a fixed short-first six-edge reply {#ou-waist-three-six-all-clock-sectors}
@@ -193,7 +193,7 @@ The replay bounds sines, cosines and unsigned angles from the exact endpoints of
 The same interval calculation excludes five further targets. These are the short-first positive one-turn target with signed half-angle tangent $-8/25$ and last cosine $84/205$, and all four original-departure targets with half-angle tangent $35/86$ and last cosine $2784/3145$. Each uses its own transported terminal frame, reset, length, and fixed-start clock. The interval replay closes all sixteen combinations for each of the six targets. Near a zero internal angle it also bounds the angle by its sine. The third, fourth, and fifth sines are $|N(V\cdot W)-M(V\cdot H)|$, $q$, and $|N|$, respectively.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-all-clock-sectors.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-all-clock-sectors.py
 ~~~
 
 #### Real replies to both long-first one-turn targets {#ou-waist-three-six-real-existence}
@@ -207,7 +207,7 @@ The replay also verifies equality of the signed Spin lifts. For each ordered edg
 The sign conclusion also follows from a length bound for all eight fixed targets. Their rational reset products exceed $1/8$. Concavity of $\log\cos$ gives $\rho_3\le\cos^3(L_3/3)$, so $L_3<\pi$. In the round metric of unit quaternions each edge lift has distance half its arc angle from the identity. Left and right quaternion multiplication preserve that metric. Hence either complete lift is at distance at most $L_3/2$ from the identity when lengths match, and the distance between the two lifts is at most $L_3<\pi$. Opposite unit quaternions have distance $\pi$. Thus common ordinary transport and equal actual length already force the signed lift for these target data.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-real-existence.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-real-existence.py
 ~~~
 
 #### Rational finiteness for all eight fixed targets {#ou-waist-three-six-local-rational-finiteness}
@@ -232,7 +232,7 @@ For each sign choice, the remaining factorization has five factors of bidegree $
 On each of the 128 remaining factor occurrences, the replay checks a bidegree-preserving irreducible reduction with a smooth rational point and simple branch values away from the leading coefficient. The smallest geometric genus bounds are 93 for the negative mounting and 94 for the positive mounting. Faltings' theorem gives finitely many rational points on each smooth normalization. Singular plane points form a finite set as well, and the reset gives finite middle-coordinate fibres. This proves finiteness without any height bound at the two long-first one-turn targets. The other six fixed targets have no real acute positive-clock replies by the preceding interval proof. The enumeration of rational replies at the two long-first one-turn targets remains open.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-outer-projection.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-outer-projection.py
 ~~~
 
 ### Three fixed four-edge targets admit no five-edge match
@@ -268,12 +268,12 @@ This Jacobi cover is given by the class $(1,-1,-1)$ on the integral elliptic mod
 At this witness for each mounting, all 16 formal target phases and the 16 five-edge sign lists give 256 affine systems. The 533 distinct nonlinear factors across the four collections have no odd-degree factors by the same modular Frobenius test. The only rational linear roots are $t=\pm1$, which violate the nonzero reset. The raw boundary equations have no common point in either chart at infinity. The squared norm of the cross product of the second incoming line and its target terminal reference is nonsquare in all four mountings, so normalization denominators remain nonzero over any odd-degree field. The specialization by residue degrees therefore applies to this four-edge target family as well. Every dominant algebraic matching branch over its Jacobi curve has even degree. Individual rational matches on the other fibres are still open.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-five-fixed-scan.py
-python3 books/omega-unification/replay/waist-three-six-bounded-outer.py
-python3 books/omega-unification/replay/waist-three-six-joint-residue.py
-python3 books/omega-unification/replay/waist-three-six-frame-collision.py
-python3 books/omega-unification/replay/waist-four-five-fixed-targets.py
-python3 books/omega-unification/replay/waist-four-five-fixed-four.py
+python3 experiments/ch39-omega-research/replay/waist-three-five-fixed-scan.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-bounded-outer.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-joint-residue.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-frame-collision.py
+python3 experiments/ch39-omega-research/replay/waist-four-five-fixed-targets.py
+python3 experiments/ch39-omega-research/replay/waist-four-five-fixed-four.py
 ~~~
 
 ### The three-edge target curves have rational points of infinite order
@@ -297,7 +297,7 @@ On the original three-leg curve, the two-Selmer classes $(9553,123,9553\cdot123)
 For the long-first one-turn curve, the torsion is generated by $(0,0)$ and the order-four point $(b(b+a),ab(b+a))$. Their first Kummer coordinates have squarefree representatives $2\cdot13\cdot29\cdot61$ and $2\cdot13\cdot41\cdot61$. Their products give four distinct first coordinates. The class $(1,-1,-1)$ therefore adds an independent direction to the torsion image modulo doubling. The point $(18132250/529,-1902199950750/12167)$ introduces a factor of $5$ in its first square class, so it is independent of those three directions. The four independent directions attain the Selmer upper bound, giving rank two.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-edge-base-ranks.py
+python3 experiments/ch39-omega-research/replay/waist-three-edge-base-ranks.py
 ~~~
 
 #### A global small-denominator exclusion at both fixed long-first targets {#ou-waist-three-six-all-sign-inner-height24}
@@ -311,7 +311,7 @@ For each target, the replay computes the $5{,}728$ exact univariate resultants e
 For target $6$, the congruence $3c=1$ at all five primes $31,59,71,83,151$ also excludes every rational marking at arbitrary height. In each of the $32$ sign systems, reduce the primitive reset and phase forms after imposing that residue of $c$. The test uses their full bihomogeneous degrees in $a,b$, so it includes both projective points at infinity. In prime order the empty projective fibres remove $16,2,4,8,2$ of the remaining sign systems. The combined congruence class is dense in the real line. It thus gives infinitely many rational values of $c$ on each of target $6$'s two certified real branches with no rational marking in any sign chart.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-fixed-inner-elimination.py --height 24
+python3 experiments/ch39-omega-research/replay/waist-three-six-fixed-inner-elimination.py --height 24
 ~~~
 
 #### Monodromy and low-degree markings of the degree-twenty projections {#ou-waist-three-six-outer-monodromy}
@@ -333,8 +333,8 @@ The phase form also compares two error models at the same reply. With exact $OH$
 Three projective changes reduce future polynomial searches to four phase charts at each target. The change $(a,c)\mapsto(-1/a,-c)$ reverses $Y,V$ and fixes $U,W$, so toggling the outer phase sign at $c$ gives the same equations. The change $b\mapsto-1/b$ reverses $W,L$, and toggling the fifth sine sign preserves the reset and reverses both sides of the phase equation. The change $c\mapsto-1/c$ reverses $V,U$ and fixes $W,L$. Toggling the third sine sign again preserves the reset and reverses both sides of the phase equation. The replay clears the homogeneous coordinate power and verifies each identity over $\mathbb Q$ across all charts. These independent toggles allow fixing the three affected phase signs. Tests for physical acuteness use the inverse coordinate change in the original chart.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-outer-monodromy.py
-python3 books/omega-unification/replay/waist-three-six-sign-symmetry.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-outer-monodromy.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-sign-symmetry.py
 ~~~
 
 #### Common reset forces positive clock and fixes the Spin sign {#ou-waist-three-six-clock-spin}
@@ -352,7 +352,7 @@ The exact endpoint dots give $b(D)>81/100$ and $b(A)>113/100$ or $33/25$, for ta
 The shortest-arc lift of an edge of angle $\theta$ has round distance $\theta/2$ from $+1$ in the unit quaternions. By bi-invariance, the two ordered products have distances at most $L_3/2,L_6/2$, both strictly below $\pi/2$. Ordinary transport equality gives equality up to the central sign. The distance between antipodal lifts is $\pi$, so the two products agree with sign. Thus an acute six-edge candidate with equal reset and ordinary transport already has defined clock and equal signed Spin on both targets.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-clock-spin.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-clock-spin.py
 ~~~
 
 #### Projective congruences rule out inner controls of unbounded height {#ou-waist-three-six-inner-projective-classes}
@@ -366,7 +366,7 @@ For the two fixed long-first targets, the full product of the projective lines a
 These fractions are also the limiting proportions of reduced acute controls rejected by this test as the denominator bound grows. For the fixed product $M$ of the six primes, each projective residue tuple has exactly $\prod_{p\mid M}(p-1)$ primitive lifts modulo $M$. Among integer pairs $(n,d)$ in $0<|n|<d\le B$, impose $\gcd(n,d)=1$ by Möbius inversion. In any of these primitive classes the common divisors in the inversion are coprime to $M$, and multiplication by their inverses modulo $M$ gives the same main lattice count for each class. The boundary errors sum to $O_M(B\log B)$. This proves equal limiting frequency for each projective tuple.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-inner-projective-classes.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-inner-projective-classes.py
 ~~~
 
 #### An inert-prime sieve from the common reset and transport {#ou-waist-three-six-reset-prime-sieve}
@@ -388,7 +388,7 @@ The three controlled reset readings $-\log C(a),-\log C(b),-\log C(c)$ cannot be
 For any surviving control $a/b$ in $(-1,1)$, neither $b-a$ nor $b+a$ has a prime factor among the primes $p\equiv3\pmod4$ outside a fixed finite exceptional set. Write $f(n)$ for the completely multiplicative indicator of integers with no such prime factor, and $F(X)=\sum_{n\le X}f(n)$. The identity $\log n=\sum_{p^j\mid n}\log p$ and the Chebyshev estimate give $\sum_{n\le X} f(n)\log n\ll X\sum_{n\le X} f(n)/n$. Also $\sum_{n\le X}f(n)\log(X/n)\le X$. The harmonic sum is bounded by the product of $(1-1/p)^{-1}$ over allowed primes up to $X$. The Mertens estimate in the two classes modulo four shows that this product is $O(\sqrt{\log X})$. Hence $F(X)\ll X/\sqrt{\log X}$. The map $(a,b)\mapsto(b-a,b+a)$ is injective and its entries lie between $1$ and $2B$. Therefore at most $F(2B)^2$ controls survive.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-reset-prime-sieve.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-reset-prime-sieve.py
 ~~~
 
 #### Split-prime compensation for length and reset {#ou-waist-split-prime-phase-budget}
@@ -412,7 +412,7 @@ Reduce the moving vertex, tangent and normal frame modulo two. At an odd cosine 
 The half-angle controls $c,b$ are on edges $2,6$. Their primitive numerators and denominators have opposite parity. If the first control $a=n/d$ has both entries odd, its edge is exceptional and $v_2(d^2-n^2)=3$. Equivalently, the two odd squares have different residues modulo sixteen.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-dyadic-edge.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-dyadic-edge.py
 ~~~
 
 #### Edge positions forced by the reset at three {#ou-waist-three-six-local-valuations}
@@ -428,7 +428,7 @@ Each edge supplies a rational circle pair by the six-edge reconstruction and the
 At three the start is $-e_1$, the finish is $e_1$, and the prescribed transport maps the incoming normal $e_3$ to $e_2$. Hence it swaps the unoriented axes $e_2,e_3$ while fixing $e_1$. Each nonunit cosine gives one transposition in the ordinary transport, so their number is odd. One transposition cannot return the vertex to its initial unoriented axis, and the target reset has $v_3(\rho)=4$, leaving exactly three moves. Their valuations must sum to four. Starting with ordered frame $(e_1,e_2,e_3)$, apply the vertex–tangent exchanges at the three selected edges and the tangent–normal exchange at the joins. Keeping the rows ending at $e_1$ gives the eight displayed sets.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-mod3-placements.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-mod3-placements.py
 ~~~
 
 #### Length phase and transport restrict the allocation modulo 27 {#ou-waist-three-six-mod27-allocations}
@@ -459,7 +459,7 @@ $$
 It is the rationalized quotient of $1+C_j+S_jN_j$ by $1+C_j+i\epsilon_j S_j$. The polynomial form is integral at three. Compose the factors chronologically, multiplying the new factor on the left. The replay also checks equality of this product with the target modulo three. It retains all 18 and 14 candidates and certifies 18 and 10 full-rank lifts with that residue. Along a lift the residue of the product is fixed. Exact agreement of ordinary transport and length phase makes the lifted product and the target act by the same quaternion conjugation and have the same quaternion norm with central $i$ held fixed. Their ratio is a central scalar of square one and is therefore $\pm1$. The common nonzero residue forces $+1$.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-mod27-allocations.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-mod27-allocations.py
 ~~~
 
 #### Hensel certificates for the four other allocations {#ou-waist-three-six-singular-hensel}
@@ -471,7 +471,7 @@ Write $R$ for the frame product multiplied by $(F_0^{\mathsf T}F_*)^{\mathsf T}$
 Perturb each edge on its rational unit circle using a Cayley coordinate offset from its supplied circle point. The derivatives of its circle pair at offset zero are $(-2S_j,2C_j)$. All five equations are integral analytic in these offsets. In each certificate one coordinate is kept fixed and the other five form a square Jacobian minor of valuation three. The five residuals have valuation at least ten. The multivariate Hensel inequality $10>2\cdot3$ gives a root with offset valuation at least seven. This preserves the specified cosine valuations and the nonzero sines. The signed joint invariant agrees modulo three at the approximations and hence at the roots. The previous conjugation and norm argument applies unchanged. Thus all 14 surviving allocations at target $6$ admit local lifts.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-singular-hensel.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-singular-hensel.py
 ~~~
 
 #### Divisibility positions at seven and eleven {#ou-waist-three-six-prime7-11-placements}
@@ -483,7 +483,7 @@ The replay verifies rank four for the frame and phase columns outside the nonuni
 For each triple at seven all three valuations are one. The replay enumerates the affine solutions for the first new digit of the four frame and phase equations. It takes a solution for which the three corrected cosines divided by seven are nonzero modulo seven and their product times the three unit cosines is the target reset unit. This gives the frame and phase modulo $7^2$ and the reset modulo $7^4$. In the following digit steps the reset derivative at scale $7^{h+2}$ has entries $-S_j (\rho/7^3)/(C_j/7)$ modulo seven at the three nonunit positions and zeros elsewhere. Each chosen first digit gives rank five when this row is adjoined. Iterating therefore gives the exact local equations and preserves the signed joint residue. All 19 patterns at seven and all six at eleven have local lifts.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-prime7-11-placements.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-prime7-11-placements.py
 ~~~
 
 #### The length phase removes the first-edge dyadic placement {#ou-waist-three-six-dyadic-phase-positions}
@@ -495,7 +495,7 @@ The replay enumerates the two primitive Cayley charts modulo $32$. Their sum of 
 For the signed comparison, the edge factor $J_j$ in the preceding construction is integral at two when $C_j$ is odd. Indeed its four displayed numerator terms are even, including both terms with $S_j$. At the one even cosine, store $2J_j$. The ordered product of these choices gives $2J$ and uses only the cosines, sines and frames modulo $16$ to determine it modulo $8$. Both targets also have one even cosine. Equating these scaled products modulo $8$ confirms that positions $3$ and $5$ survive that signed residue test.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-dyadic-phase-positions.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-dyadic-phase-positions.py
 ~~~
 
 Both remaining positions lift at both targets. Fix the sixth circle coordinate and use Cayley offsets at the other five. With the notation of the three-adic certificates, solve the three off-diagonal matrix equations, the phase's imaginary residual and the reset difference. The following exact tests use arithmetic modulo $2^{40}$.
@@ -510,7 +510,7 @@ Both remaining positions lift at both targets. Fix the sixth circle coordinate a
 Every residual valuation exceeds twice the determinant valuation. Hensel lifting gives a correction of valuation at least their difference, which preserves the original frame and phase residues modulo $16$, the even cosine position and every nonzero sine. The full frame and phase are recovered from the five equations because the frame and phase initially lie in the identity class modulo $16$. The scaled product $2J$ stays in its prescribed residue modulo $8$. The target has an odd coordinate in that scaled product, so the two possible signs are distinct modulo $8$. This gives the stated local lifts of the signed matching equations.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-dyadic-hensel.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-dyadic-hensel.py
 ~~~
 
 #### Every position is locally possible at 227 {#ou-waist-three-six-prime227-witnesses}
@@ -520,7 +520,7 @@ The target reset has valuation one at the inert prime $227$. There is one nonuni
 For the finite search, put the exceptional edge in one of the two three-edge halves, try both of its sine residues, and enumerate the other two circle points in that half. The target frame determines the complementary half's matrix. Its three rotations with two joins can be written $A_z(\alpha)A_{-y}(\beta)A_z(-\gamma)B^2$, using that $B$ sends $e_3$ to $-e_2$. Strip $B^2$. The bottom-right entry is $\cos\beta$. If the sine of $\beta$ is nonzero, the remaining entries of the third column and row recover the two circle pairs of $\alpha,\gamma$. The zero-sine case can enumerate the first circle pair and recover the last rotation by multiplication with the inverse prefix. The replay checks the full product and then the phase signs and rank. It needs only one witness per position.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-prime227-witnesses.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-prime227-witnesses.py
 ~~~
 
 #### First-control denominators through 65536 on the four certified components {#ou-waist-three-six-projective-fibre-bound}
@@ -538,7 +538,7 @@ The same components have more specific restrictions at arbitrary height. Modulo 
 At $29$ all projective residue zeros are singular and survive modulo $29^2$. In each affine chart substitute two new digits, divide the residual by $29^2$ and reduce modulo $29$. The replay recovers this quadratic in the two digits by finite differences. It has no root in $16$ projective residue pairs at either component for target $4$, and in $18$ at either component for target $6$. These residue pairs are excluded for rational controls of every height.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-projective-fibre-bound.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-projective-fibre-bound.py
 ~~~
 
 #### Local evaluations of the six cosine Brauer classes {#ou-waist-three-six-outer-brauer}
@@ -572,9 +572,9 @@ Take any adelic point on $X$. On each of these three places the constant $(-1,\r
 This exhausts the unramified classes of the form $(-1,f(a)g(b))$ with the divisors of $f,g$ supported on $0,\infty,\pm1,\pm i$. For each outer coordinate its zero and infinity fibres are irreducible degree-twenty polynomials in the other coordinate. Each fibre has a squarefree degree-preserving reduction at an inert prime with an odd-degree factor. Hensel lifting in the corresponding odd-degree unramified local extension gives a fibre point over a field without $i$. The zero or infinity coordinate has order one at that smooth point, and the other coordinate misses all six boundary values by irreducibility of its fibre. Consequently extension of the algebra requires even orders of each of $f$ and $g$ at zero and infinity. Up to squares and Gaussian norms, the only remaining nonconstant factors are products $(t-1)(t+1)$, equal to $C(t)$ up to a constant and a norm. Hence the two cosine classes and constants account for the stated family.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-outer-brauer.py
-python3 books/omega-unification/replay/waist-three-six-projective-letter-lifts.py
-python3 books/omega-unification/replay/waist-three-six-joint-evaluation.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-outer-brauer.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-projective-letter-lifts.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-joint-evaluation.py
 ~~~
 
 #### Local points on the selected outer curves {#ou-waist-three-six-adelic-points}
@@ -617,8 +617,8 @@ $$
 Its conjugation gives the edge rotation and its quaternion norm is $C_j-i\epsilon_jS_j$. Hence the product $J$ and the target $J_*$ have the same conjugation and norm. Their ratio is a central scalar with square one, so it is constant on the component. A smooth marked point from the exact $227$-adic replay evaluates this ratio to $+1$. Thus the reconstructed signed joint invariant agrees with the target on the open set. At each local field, a smooth curve point has arbitrarily close points outside any finite exceptional set. The local existence results can therefore be realized in the full signed reconstruction chart.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-local-slices.py
-python3 books/omega-unification/replay/waist-three-six-geometric-reduction.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-local-slices.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-geometric-reduction.py
 ~~~
 
 #### Ramification of sums and differences of the outer circle coordinates {#ou-waist-three-six-mixed-letter-ramification}
@@ -639,7 +639,7 @@ For each graph on each selected curve the replay finds an odd inert prime and a 
 The witnesses also avoid $a,b=\pm i$ since the witness primes are inert. Thus multiplying by $f(a)g(b)$ with divisors supported in $0,\infty,\pm1,\pm i$ cannot cancel these eight residue tests. In the combined family the unramified subgroup modulo constants is still generated by the two outer cosine classes.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-mixed-letter-ramification.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-mixed-letter-ramification.py
 ~~~
 
 #### Independent residues of the third and fourth sine symbols {#ou-waist-three-six-middle-sine-ramification}
@@ -666,8 +666,8 @@ To certify the unit, reduce the marked edge equations in the indicated local fie
 The two tame residue rows are consequently $(0,[-1])$ and $([-1],0)$. The eight graph factors and separable boundary functions are units at these cuts, and every class already in $\operatorname{Br}(X)$ has zero residue there. Thus neither sine symbol can be repaired by the other or by the earlier families. The result leaves the rational points open.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-third-sine-ramification.py
-python3 books/omega-unification/replay/waist-three-six-degenerate-letter-residues.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-third-sine-ramification.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-degenerate-letter-residues.py
 ~~~
 
 #### The second and fifth sine residues {#ou-waist-three-six-fixed-sine-cuts}
@@ -692,7 +692,7 @@ The two computed outer pairs at $u=0,p$ differ modulo $p^{14}$, so the projectio
 The two cuts force the coefficients of $(-1,S_2)$ and $(-1,S_5)$ to vanish in any unramified combination with the other sine symbols, cosine symbols, outer graph symbols and separable outer boundary symbols. The earlier third- and fourth-sine cuts then force the coefficients of $(-1,S_3)$ and $(-1,S_4)$ to vanish. The first and sixth sine symbols already belong to the separable outer boundary family. Its residue tests and the outer graph tests therefore leave exactly the span of the six cosine classes modulo constants, of dimension five on each curve. The simultaneous local cancellation of that span applies to the entire unramified part of this family. The existence of rational points remains open.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-fixed-sine-cuts.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-fixed-sine-cuts.py
 ~~~
 
 #### Étale subextensions of the first-control Galois closure {#ou-waist-three-six-galois-etale-obstruction}
@@ -730,8 +730,8 @@ $$\operatorname{Res}\left(h_i(z),[x^{m_i/2}]F(\varepsilon+x,z)\right).$$
 All listed integers are nonzero. Let $S$ be the prime divisors of these integers over both outer coordinates. At a prime outside $S$, if $t$ reduces to $\varepsilon$, then $z$ is integral and its residue belongs to one simple root of one of the quadratics. Hensel gives the corresponding quadratic root $r$ in $\mathbb Z_p$. In the local expansion the coefficient of $x^{m_i/2}$ is a unit by the last resultant, and the coefficient of $y^{m_i}$ is a unit by the fibre factorization. All coefficients of weight $2u+v<m_i$ vanish. For $v_p(x),v_p(y)>0$, if $v_p(x)<2v_p(y)$ the pure $x^{m_i/2}$ term has strictly smallest valuation, and if $v_p(x)>2v_p(y)$ the pure $y^{m_i}$ term has strictly smallest valuation. Neither is compatible with the equation, so $v_p(x)=2v_p(y)$ is even. Away from the two boundary residues, including at infinity, $f_t$ has valuation zero. Thus the negative squarefree classes $d,e$ of a physical rational point are supported on this explicit finite set. Larger-prime solubility of the tested twist and the global rational-point question remain open.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-cover-hensel.py
-python3 books/omega-unification/replay/waist-three-six-kummer-support.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-cover-hensel.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-kummer-support.py
 ~~~
 
 #### Two everywhere locally soluble four-sheeted twists {#ou-waist-three-six-kummer-adelic-first}
@@ -747,9 +747,9 @@ For the negative middle sign of target $4$, take two integral maximal minors of 
 For every other larger prime, the reduced model is geometrically integral. Let $g$ be the genus of its smooth normalization. The arithmetic genus is at most $39^2=1521$. A singularity with delta invariant $d$ has at most $d+1\le2d$ geometric normalization points above it. The number of smooth rational points on the reduction is therefore at least $p+1-2g\sqrt p-2(1521-g)$. This is positive for $p>(2\cdot1521)^2=9\,253\,764$. A smooth projective residue point lifts in an affine chart by Hensel's lemma. This completes the local test for the two target-$4$ twists. Their global rational points remain open.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-cover-prime-sweep.py <certificate-directory> --start 103
-python3 books/omega-unification/replay/waist-three-six-cover-geometric-reduction.py --target 4 --sign -1 --checkpoint-dir <minor-directory>
-python3 books/omega-unification/replay/waist-three-six-cover-large-primes.py <minor-directory> <result.json> --target 4 --sign -1 --require-all
+python3 experiments/ch39-omega-research/replay/waist-three-six-cover-prime-sweep.py <certificate-directory> --start 103
+python3 experiments/ch39-omega-research/replay/waist-three-six-cover-geometric-reduction.py --target 4 --sign -1 --checkpoint-dir <minor-directory>
+python3 experiments/ch39-omega-research/replay/waist-three-six-cover-large-primes.py <minor-directory> <result.json> --target 4 --sign -1 --require-all
 ~~~
 
 #### The dyadic squareclasses of the outer Kummer controls {#ou-waist-three-six-dyadic-twist}
@@ -766,7 +766,7 @@ With odd cosine, the primitive Cayley chart has numerator and denominator of opp
 The exact half-word replay retains the two outer quotient residues along with the frame, phase, reset and signed comparison $2J$. With the even cosine at edge $3$, all sixteen pairs of unit squareclasses occur among the retained residue words. At edge $5$, both targets retain exactly the pairs in $\{1,3,5,7\}\times\{1,7\}$. These are necessary restrictions on the marked matches from the full invariants. The residue words alone provide the exclusions.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-dyadic-twist.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-dyadic-twist.py
 ~~~
 
 #### Local squareclasses at three {#ou-waist-three-six-kummer-twist-three}
@@ -784,7 +784,7 @@ An exact coordinate certificate gives polynomials $A,B$ with $\deg A=20$ and $\d
 In each ball, rescale to integral coordinates and make the polynomial primitive. Its reduction modulo $3$ has exactly one zero. The homogeneous quadratic part is anisotropic over $\mathbb F_3$. Translate by the exact singular point. The constant and linear terms vanish. At any other point in its residue class, let $m>0$ be the smaller valuation of the two coordinate differences. The quadratic term has valuation $2m$, and every term of degree at least three has valuation at least $3m$. The equation cannot vanish there. A smooth $\mathbb Q_3$-point above an isolated plane point would have a one-dimensional local analytic neighborhood. The finite normalization map would send infinitely many points in that neighborhood to distinct nearby plane points. This excludes the two remaining pairs on the smooth curves.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-kummer-twist-three.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-kummer-twist-three.py
 ~~~
 
 #### Local squareclasses at five {#ou-waist-three-six-kummer-twist-five}
@@ -817,7 +817,7 @@ In the $m=1$ charts, further residue refinement puts every remaining point withi
 The weight-four part in $x,z$ has pure coefficients of valuations $14$ and $21$ on $z^2$ and $x^4$. At a point distinct from the centre the least finite valuation of these two terms is unique, by parity. Put $\eta=\min(v_5(x),v_5(z)/2)\ge22$. The least valuation is at most $4\eta+21$, whereas every higher-weight term has valuation at least $5\eta$. This leaves only the isolated centre. A smooth $\mathbb Q_5$-point over an isolated plane point or over a boundary fibre would have nearby points away from those finitely many plane points, by the local analytic parameter and finiteness of the morphism to the plane curve. This excludes all sixteen double-odd pairs across the four smooth curves.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-kummer-twist-five.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-kummer-twist-five.py
 ~~~
 
 #### Local squareclasses at seven and shared twist support {#ou-waist-three-six-kummer-twist-seven}
@@ -829,5 +829,5 @@ The three local tests at $3,5,7$ constrain the common support of the two squaref
 For an outer control $t=a,b$, the function $f_t=(t-1)/(t+1)$ is a unit unless $t\equiv1$ or $-1\pmod p$ in a finite chart. At either of those residues exactly one of $t-1,t+1$ is a nonunit, and $C(t)=(1-t^2)/(1+t^2)$ has valuation $|v_p(f_t)|$. Thus odd valuation of either twist parameter costs at least one unit of the reset valuation. The budgets at $11,227$ exclude a shared factor at those primes. Together with the local tables and the [dyadic exclusion](#ou-waist-three-six-dyadic-twist) for marked matches, this shows that every prime dividing $\gcd(|d|,|e|)$ must be congruent to $1\pmod4$ and distinct from $5$.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-three-six-kummer-twist-seven.py
+python3 experiments/ch39-omega-research/replay/waist-three-six-kummer-twist-seven.py
 ~~~

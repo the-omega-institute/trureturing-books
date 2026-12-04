@@ -36,7 +36,7 @@ $$
 `CERT` 取 $q=1$ 时重叠等于 $1-h/2$，$h$ 是两地址中相异符号的个数。复算检查全体原生门、几种有理制备和代数门槛。
 
 ~~~sh
-python3 books/omega-unification/replay/native-inverse-two-step-clock-certificate.py
+python3 experiments/ch39-omega-research/replay/native-inverse-two-step-clock-certificate.py
 ~~~
 
 ### 用定常哈密顿量计量原生正交三态的耗时 {#ou-native-autonomous-orthogonal-clock}
@@ -845,7 +845,7 @@ $\theta>0$ 时取正有理数 $a,b<1$ 使 $ab=\tan(\theta/2)$。在装配的单�
 总角长 $S=\pi$ 时，即使有共同的有理端点，余弦条件的失效也会产生真实障碍。在有理单位顶点 $A$ 取平方范数为 $d$ 的有理垂直向量 $V$。半角正切为 $a\sqrt d$ 的下一顶点为 $B=cA+kV$，其中 $c=(1-da^2)/(1+da^2)$、$k=2a/(1+da^2)$。在 $B$ 处平方范数为 $d$ 的前向切向为 $cV-dkA$。与 $B$ 作叉乘并选符号即可直角转弯。从 $(1,0,0)$ 出发，分别取 $(d,V,a_1,a_2,a_3)=(2,(0,1,1),1/4,1/2,1/2)$ 与 $(5,(0,1,2),1/5,2/5,1/5)$，依次取负、正叉乘。各腿均为锐角。因 $d(a_1a_2+a_1a_3+a_2a_3)=1$ 且半角因子乘积为正纯虚，两者总角长均为 $\pi$。终点法线分别为 $(-41,64,28)/81$ 与 $(-41,68,16)/81$。绕起始轴以余弦 $60/61$、正弦 $11/61$ 作有理旋转即可重合。其共同返回短弧可细分为有理正重叠腿。两条前向路线的范数积分别为 $2(32/9)^2$ 与 $5(20/9)^2$，共同返回使两者乘同一因子。若有理修正的范数平方类相同，则无法使有符号输出或切向输出相等。此边界例的两条路线均有两次直角。
 
 ~~~sh
-python3 books/omega-unification/replay/rational-waist-sharp-equalization.py
+python3 experiments/ch39-omega-research/replay/rational-waist-sharp-equalization.py
 ~~~
 
 ### 有限素数筛保留任意小的等角候选 {#ou-waist-finite-norm-tests}
@@ -891,7 +891,7 @@ $4P$ 的 $U$ 坐标高度为 $121$。若 $P$ 模挠点在某个生成元中的�
 复算随后遍历 $|n|\le240$ 的 $nP$ 与 $nP+T_2$，并利用保持 $c$ 的对称 $t\mapsto1/(2t)$。有理坐标映射的例外点只对应极点、$t=0$ 或 $t=1/2$，均不在实可行区间。较小分支共有 $42$ 个不同的实可行参数。每个参数至少有一个整数范数因子在某个 $p\equiv3\bmod4,\ p<20000$ 处具有奇赋值。$|n|>240$ 的完整判定仍待解决。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-finite-norm-tests.py
+python3 experiments/ch39-omega-research/replay/waist-finite-norm-tests.py
 ~~~
 
 还可在不形成巨大有理坐标的情况下，把检索延长到 $|n|=5000$。平移二阶挠点 $T_2$ 给出 $U'=12/U,\ W'=-12W/U^2$。代入 $t$ 的公式即得 $t(Z+T_2)=1/(2t(Z))$，因此保持余弦及有理载体判据。对 $W(nP)$ 检查正、负两种符号。
@@ -901,7 +901,7 @@ python3 books/omega-unification/replay/waist-finite-norm-tests.py
 对这四项，带精度地在 $2$-进数中计算 $P$ 的倍点群律。每项的 $t$ 去掉二的幂后，奇单位均为 $3\bmod4$。非零的两有理平方之和的奇单位为 $1\bmod4$。将两平方同比缩放为 $2$-进整数且至少一个为单位，再模四或模八即可验证。两个此类范数的比仍为范数。因此最后四项的 $A'$、$B'$ 无法同时满足载体条件，完成 $|n|\le5000$ 的排除。
 
 ~~~sh
-python3 books/omega-unification/replay/waist-modular-generator-sieve.py
+python3 experiments/ch39-omega-research/replay/waist-modular-generator-sieve.py
 ~~~
 
 预先指定的有限检验也可加入 $t$ 和 $2t^2-t+1$ 的 $2$-进范数条件。选择 $Q_0$ 时再加入足够深的 $2$-进对数子群，使 $t(P_0+Z)/\log_2 Z\equiv1\bmod4$ 且 $v_2(t)>2$。调整各奇素数处的赋值奇偶后，再乘一个与 $\mathcal S$ 互素的奇整数，使 $\log_2 Q$ 的奇单位为 $1\bmod4$。中国剩余定理允许选择这个模四剩余类。在实等差轨道中取 $K=4\prod_{p\in\mathcal S}p$。这样 $t$ 的奇单位保持 $1\bmod4$，且 $2t^2-t+1\equiv1\bmod4$，两者均是 $\mathbb Q_2(i)$ 的范数。此前的单位计算给出 $2$-进范数判据的必要性。每个 $1\bmod4$ 的单位也能写成两个 $2$-进平方之和。对于 $1\bmod8$ 的单位可直接开平方，对于 $5\bmod8$ 的单位先减去 $4$ 再开平方。

@@ -905,7 +905,7 @@ A_T=\frac{T^2}{B|R|}\sum_{k\in R}\int_0^B\frac{X^{-3}}{(1+s)^2}
 \left[K(X/2,2X;q;m)+qK(X/(2q),2X/q;q;m)\right]ds.
 $$
 
-在两个精确窗口中作代换 $x=Xe^v$ 后，余下的 $x$ 幂相消。小数部分修正有界，支集上 $x\gg T^2L^{-A}$，加权测度总质量为 $O(T^2/B)$，故修正的四次范数为 $O(T^{-11/20}L^{A/2})$。由 Minkowski 不等式及前述显式公式尾界，$|I_{T,T^{3/2}}^{1/4}-A_T^{1/4}|\ll T^{3/40}L^{5/4}+o(1)$。两个矩中，一个能取严格低于 $7/20$ 的幂次上界，当且仅当另一个也能取这样的上界。[精确重叠长度复演](../replay/prime-four-zero-arithmetic-overlap.py)
+在两个精确窗口中作代换 $x=Xe^v$ 后，余下的 $x$ 幂相消。小数部分修正有界，支集上 $x\gg T^2L^{-A}$，加权测度总质量为 $O(T^2/B)$，故修正的四次范数为 $O(T^{-11/20}L^{A/2})$。由 Minkowski 不等式及前述显式公式尾界，$|I_{T,T^{3/2}}^{1/4}-A_T^{1/4}|\ll T^{3/40}L^{5/4}+o(1)$。两个矩中，一个能取严格低于 $7/20$ 的幂次上界，当且仅当另一个也能取这样的上界。[精确重叠长度复演](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/prime-four-zero-arithmetic-overlap.py)
 
 **消去短整数差。** 当 $H\ge0$ 时，有某对满足 $|m_i-m_j|\le H$ 的四元组对 $A_T$ 的合计带符号贡献为 $O((H+1)^2L^C)$。令 $\delta=s/T$、$h=\delta X$，取上式中的任一 $x$ 窗口。若 $h\ge1$，同一局部显式公式给出 $\int |D_s(x)|^2dx\ll X^2\delta\log^2(2+1/\delta)$。直接证明时，先以对数窗口上的紧支集光滑上界函数积分辅助零点和的平方。由其傅里叶衰减及单位区间零点计数，每个纵坐标与另一纵坐标的绝对傅里叶权之和为 $O(\log(2+|\gamma|))$。用 $2ab\le a^2+b^2$ 得 $\sum_\gamma\min(\delta,(1+|\gamma|)^{-1})^2\log(2+|\gamma|)\ll\delta\log^2(2+1/\delta)$。Fatou 不等式及半密度的变量代换给出 $X^2$ 因子。取整误差多出 $O(X)$，在 $h\ge1$ 时可吸收。
 

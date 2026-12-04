@@ -39,7 +39,7 @@ $$
 
 旋子提升还能读出另一项信息。对 §30.8 双覆盖实验中的 $u=(1+i)/\sqrt2$，有 $u^4=-1$、$u^8=1$。用 $u^4$ 作共轭时，每条空间射线都回到原位。整条轨道的旋子同时改号，也保持逐步的方向记录。另设有符号的参考旋子，就能在第四步和第八步读出相反的重叠符号。[§30.8](https://github.com/the-omega-institute/trureturing-books/blob/c9367175d4b4cd10c88fc143dae21d827b20540a/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)
 
-§30.9 的膨胀矩阵把 $(S,M)$ 变为 $(7S+6M,S+M)$，两类计数中 Mystic 的极限占比为 $4-\sqrt{15}$。若固定一个规则，每步从有限长八分体记录输出一个符号，该符号的频率必在 $\tfrac14\mathbb Z+\beta\mathbb Z$ 中，因为每个被选记录对应以上述分界点为端点的区间。由盖尔丰德–施奈德定理，$\beta$ 是超越数：若 $2\beta$ 为无理代数数，取 $\log(-1)=i\pi$，则 $(-1)^{2\beta}=z_0$ 应为超越数。这个频率群不含无理代数数，从而排除了用这种规则产生上述 Mystic 占比的途径。Chair44 的八个单位立方格中占七格，计量的是原型的空间体积；相邻原型怎样拼合还取决于接触规则。这些推导依赖指定的旋子与观测规则，独立于冻结的经典黎曼猜想。[§30.9](https://github.com/the-omega-institute/trureturing-books/blob/c9367175d4b4cd10c88fc143dae21d827b20540a/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [盖尔丰德原文](https://www.mathnet.ru/eng/im4924) · [整数复算](https://github.com/the-omega-institute/trureturing-books/blob/f8d665c4bb202da05e50fa71dd6ce9386a6ff90e/books/omega-unification/replay/prime-octant-itinerary.py)
+§30.9 的膨胀矩阵把 $(S,M)$ 变为 $(7S+6M,S+M)$，两类计数中 Mystic 的极限占比为 $4-\sqrt{15}$。若固定一个规则，每步从有限长八分体记录输出一个符号，该符号的频率必在 $\tfrac14\mathbb Z+\beta\mathbb Z$ 中，因为每个被选记录对应以上述分界点为端点的区间。由盖尔丰德–施奈德定理，$\beta$ 是超越数：若 $2\beta$ 为无理代数数，取 $\log(-1)=i\pi$，则 $(-1)^{2\beta}=z_0$ 应为超越数。这个频率群不含无理代数数，从而排除了用这种规则产生上述 Mystic 占比的途径。Chair44 的八个单位立方格中占七格，计量的是原型的空间体积；相邻原型怎样拼合还取决于接触规则。这些推导依赖指定的旋子与观测规则，独立于冻结的经典黎曼猜想。[§30.9](https://github.com/the-omega-institute/trureturing-books/blob/c9367175d4b4cd10c88fc143dae21d827b20540a/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [盖尔丰德原文](https://www.mathnet.ru/eng/im4924) · [整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e118598bfe42983eb54bc888d06330b56024e873/experiments/ch39-omega-research/replay/prime-octant-itinerary.py)
 
 把一次八分球选址的六位送给另一种层级读头，哪些信息会随它传下去？ `MODEL` 将六位分作低、高两个三位字 $u,v$，坐标 $j$ 上的四进数字取 $u_j+2v_j$，故一帧选择中心的次数是 $k=u\cdot v$。在 Chair44 的代换闭包 $Y_0$ 中，以 $u,v$ 依次作为两层低位偏移。观察者保留全部前缀，直到粗层允许的标签在当前格址上全给出同一结果。`CERT` 第一帧后全部 $64$ 个前缀仍有歧义。两帧之后，按总中心数从零至六排列，尚有歧义的前缀数为 $(117,99,105,66,9,3,1)$。`ARGUED` 将每层未解码前缀的均匀质量乘上格指数的 $-s$ 次幂，再从零帧起求和。$s=0$ 给出平均等待 $221/105$ 帧。实际子椅的转移表在每两层检查一次时只需七类状态，最大特征值在实变量 $z=2^{-s}>0$ 上为 $(3+z^3)/64$。于是未解码级数的实收敛边界恰为 $-\log_2(61)/3$，那里有简单极点。[实际子椅的标签来源](https://github.com/the-omega-institute/trureturing-books/blob/f56f3e9eaf65f613cc0f78a25b12a725b78ad77a/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [带权转移与留数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371189376)
 
@@ -115,35 +115,9 @@ $$
 
 <a id="ou-spectre-terminal-word-replay"></a>
 
-**完整终帧的整数复算。** `CERT` 下列程序用接线 $(0,1,0)$，从 $S$ 起步，逐个列举成功深度 $0,1,2$ 的输入。每条历史的最后一帧遍历全部六位字，即使首槽遇空也遍历预写的第二槽。输出键是逐帧到达类型串，空串对应首帧失败。[槽接线输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [完整失败字约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+**完整终帧的整数复算。** `CERT` 复算程序用接线 $(0,1,0)$，从 $S$ 起步，逐个列举成功深度 $0,1,2$ 的输入。每条历史的最后一帧遍历全部六位字，即使首槽遇空也遍历预写的第二槽。输出键是逐帧到达类型串，空串对应首帧失败。[槽接线输入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [完整失败字约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
 
-~~~python
-from collections import Counter
-from itertools import product
-
-slots = {
-    "S": ("M",) + ("S",) * 7,
-    "M": (None, "M") + ("S",) * 6,
-}
-frames = tuple(product(range(8), repeat=2))
-counts = Counter()
-for depth in range(3):
-    for words in product(frames, repeat=depth + 1):
-        state, arrivals = "S", ""
-        for frame_index, (u, v) in enumerate(words):
-            child = slots[state][u]
-            state = None if child is None else slots[child][v]
-            if state is None:
-                if frame_index == depth:
-                    counts[arrivals] += 1
-                break
-            arrivals += state
-
-assert counts == {"": 1, "S": 55, "M": 72,
-                  "SS": 3025, "SM": 3960, "MS": 384, "MM": 504}
-assert counts["SM"] + counts["MS"] == 4344
-print(dict(sorted(counts.items())))
-~~~
+[复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/terminal-octant-slot-counts.py)
 
 `MODEL` 把 §30.9.2 中反复嵌入第二个子槽的 $\Delta$ 根记为地址零，从每个正整数地址 $n$ 向右读含起点在内的 25 格。固定标定后，旋量的负号读数等价于 $0<\{(n+289)\alpha+(1-\alpha)/6\}<d$，其中 $\alpha=4-\sqrt{15}$，$d=\alpha^4=496\alpha-63$。[窗口标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364536935)
 
@@ -190,13 +164,13 @@ $$
 $$
 在除以 $T$ 之前，两个端点的误差合计至多 $2Cf(X)$；$|E(x)|/x^2$ 的积分至多为 $Cf(X)\log(b/a)$。这个界对任意长度的单个记录成立。要取得概率频率，还须用实测总权重归一化。
 
-`ARGUED / CERT` 若记录的两个端点满足 $b-a>C(\sqrt a\log^2a+\sqrt b\log^2b)$，其中必有算术样本。取 $X=10^{12}$，此判据覆盖**全部 1908 种长度为 477 的记录**。长度增至 478 时，有区间超出该估计的分辨能力。在较小尺度可由精确筛法直接判定。取 $X=5000$，39578 个素数幂样本覆盖长度 92 的全部 368 种记录。长度 93 时恰缺一种，其区间包含的整数是 7130 至 7147。取 $X=10000$，第一种缺失记录的长度为 330。长度 329 时，归一化后的实测频率与几何区间长度之间的总变差为 $0.05313862$。对数钟属于模型选择，大尺度覆盖保证使用冻结的算术界，有限尺度的占位数由筛法给出。[区间界与筛法复算](https://github.com/the-omega-institute/trureturing-books/blob/547f6096b24559f7070254507fdd370d910d9973/books/omega-unification/replay/prime-octant-log-clock.py)
+`ARGUED / CERT` 若记录的两个端点满足 $b-a>C(\sqrt a\log^2a+\sqrt b\log^2b)$，其中必有算术样本。取 $X=10^{12}$，此判据覆盖**全部 1908 种长度为 477 的记录**。长度增至 478 时，有区间超出该估计的分辨能力。在较小尺度可由精确筛法直接判定。取 $X=5000$，39578 个素数幂样本覆盖长度 92 的全部 368 种记录。长度 93 时恰缺一种，其区间包含的整数是 7130 至 7147。取 $X=10000$，第一种缺失记录的长度为 330。长度 329 时，归一化后的实测频率与几何区间长度之间的总变差为 $0.05313862$。对数钟属于模型选择，大尺度覆盖保证使用冻结的算术界，有限尺度的占位数由筛法给出。[区间界与筛法复算](https://github.com/the-omega-institute/trureturing-experiments/blob/3bd44a2f67e3992d9160b1d257af7cd5f975c263/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 若要在区间 $(a,b]$ 中找到素数，可以从同一个下界中扣除高次素数幂的贡献。对每个 $j\ge2$，满足 $a<m^j\le b$ 的正整数 $m$ 至多有 $1+(b-a)/(j\sqrt a)$ 个，每个素底数的权重 $\log p$ 至多为 $(\log b)/j$。对 $2\le j\le\lfloor\log b/\log 2\rfloor$ 求和，利用 $\sum_{j\ge2}1/j^2<1$，可从切比雪夫增量的下界中扣去
 $$
 (\log b)\left(\frac{b-a}{\sqrt a}+\log\frac{\log b}{\log 2}\right).
 $$
-取 $X=10^{12}$，扣除后上述 1908 个区间各自的素数权重 $\sum_{a<p\le b}\log p$ 仍超过 $267496534$，因此每种记录都有素数起点。长度增至 478 时，其中 1911 个区间仍通过这个素数判据。剩余区间含有整数 $1960285590217$，试除至其平方根可验证它是素数。由此全部 1912 种记录都有素数起点。在有限筛查中，两种起点已经可以辨别。取 $X=5000$，首次出现“有高次素数幂而无素数”的记录长度为 457，区间内的整数为 6230 至 6245，唯一的素数幂是 $79^2$。取 $X=10000$，这种区别首次出现于长度 335，区间内的整数为 12166 至 12196，唯一的素数幂是 $23^3$。[素数与高次幂分别复算](https://github.com/the-omega-institute/trureturing-books/blob/a4737ddafe1a14fa7c632b26b9c39a61a9ba271f/books/omega-unification/replay/prime-octant-log-clock.py)
+取 $X=10^{12}$，扣除后上述 1908 个区间各自的素数权重 $\sum_{a<p\le b}\log p$ 仍超过 $267496534$，因此每种记录都有素数起点。长度增至 478 时，其中 1911 个区间仍通过这个素数判据。剩余区间含有整数 $1960285590217$，试除至其平方根可验证它是素数。由此全部 1912 种记录都有素数起点。在有限筛查中，两种起点已经可以辨别。取 $X=5000$，首次出现“有高次素数幂而无素数”的记录长度为 457，区间内的整数为 6230 至 6245，唯一的素数幂是 $79^2$。取 $X=10000$，这种区别首次出现于长度 335，区间内的整数为 12166 至 12196，唯一的素数幂是 $23^3$。[素数与高次幂分别复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c3b5671f36035538675924a3d240dc5806eabe08/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 ## 两圈的记录能分辨旋子在哪一层吗？ {#ou-two-turn-prime-spin}
 
@@ -209,7 +183,7 @@ A_k=\tfrac12\sum_w\max(P_0(w),P_1(w))
 $$
 取 $X=5000$，两圈分别包含 39578 和 2753443 个素数幂起点。只看一个符号时 $A_1=0.50038160\ldots$，看 93 个符号时 $A_{93}=0.51751053\ldots$。这个统计优势来自两圈的算术采样。令 $X_j=Xe^{jT}$，每种记录对应的相位区间长度为 $\ell_w$。由上面的冻结切比雪夫界，除以 $T$ 的区间质量与 $\ell_w$ 相差至多 $C f(X_j)(2/T+\ell_w)$，总质量与 $1$ 相差至多 $C f(X_j)(2/T+1)$。按实测总质量归一化后，对 $4k$ 个区间求和，就得到 $A_k-1/2=O(k\log^2 X/\sqrt X)$。因此当 $k=o(\sqrt X/\log^2 X)$ 时，最优成功率趋于 $1/2$。
 
-`MODEL` 若仪器还能相对已校准的旋子参考读取一个带符号内积，判别条件随之改变。观测记录把 $u$ 定位到长度为 $\ell$ 的区间。选该区间中点的提升作单位参考，第一圈的内积至少为 $\cos(\pi\ell/2)$，第二圈的内积至多为其相反数。两端的提升相隔 $\pi\ell$，任取单位参考，至少一个端点到参考的角距不小于 $\pi\ell/2$。因此整个连续区间上可保证的符号裕量恰为 $\cos(\pi\ell/2)$，半开端点按极限计。加性误差的绝对值严格小于该裕量时，符号判别一定正确。对所有记录取最宽区间，所得最佳一致裕量在 $k=1$ 时为 $0.92387953\ldots$，在 $k=93$ 时为 $0.99998767\ldots$。这里需要可测的相对符号和按记录选取参考的能力。[两圈素数幂筛法与符号裕量](https://github.com/the-omega-institute/trureturing-books/blob/b87c52a1e02becb8ba78c435f97624efb1d48cac/books/omega-unification/replay/prime-octant-log-clock.py)
+`MODEL` 若仪器还能相对已校准的旋子参考读取一个带符号内积，判别条件随之改变。观测记录把 $u$ 定位到长度为 $\ell$ 的区间。选该区间中点的提升作单位参考，第一圈的内积至少为 $\cos(\pi\ell/2)$，第二圈的内积至多为其相反数。两端的提升相隔 $\pi\ell$，任取单位参考，至少一个端点到参考的角距不小于 $\pi\ell/2$。因此整个连续区间上可保证的符号裕量恰为 $\cos(\pi\ell/2)$，半开端点按极限计。加性误差的绝对值严格小于该裕量时，符号判别一定正确。对所有记录取最宽区间，所得最佳一致裕量在 $k=1$ 时为 $0.92387953\ldots$，在 $k=93$ 时为 $0.99998767\ldots$。这里需要可测的相对符号和按记录选取参考的能力。[两圈素数幂筛法与符号裕量](https://github.com/the-omega-institute/trureturing-experiments/blob/a05e8b4b88ef2a935fb2497d95a704c8cad6b355/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 ### 哪些缺弧会改变旋量读数，哪些只会延长回返？ {#ou-octahedral-missing-arc-spin-returns}
 
@@ -223,7 +197,7 @@ $$
 
 `ARGUED` 在单位旋量三球上每拍走过 $\pi/4$，而 $+1$ 与 $-1$ 相距 $\pi$。四拍取等要求沿同一大圆半弧连续前行，因此四个带向的空间转动轴相同。这样的路线恰是沿一个完整的坐标大圆走一周，给出删弧前的四拍最短回返。三条坐标大圆各断一弧后，四拍回路消失。奇数 $t$ 拍的归一化因子 $2^{t/2}$ 无理，整数四元数分子无法给出 $-1$，所以至少需要六拍。三条删弧至多触及六个三角面，对偶立方体至少四条边才成圈，故保留图仍连通。完整三角面仍给出生成元 $g$。[四拍取等与奇数拍排除](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363218736)
 
-`CERT` 三条大圆各删一弧时，$64$ 种带标号删法与六个起轴的每一种组合都在第六拍首次返回 $-1$。最短有向路线有两条或六条，取决于删弧在各轴上是否使用相反端点。[附录的分类与整数递推](appendix-a-complementary-calibration-design.md#ou-paired-prime-octant-route-replay) · [固定版本复算](https://github.com/the-omega-institute/trureturing-books/blob/ce9cc74b3fd7170784f5af74645891b81e6268ed/books/omega-unification/replay/prime-octant-itinerary.py?plain=1#L32-L79)
+`CERT` 三条大圆各删一弧时，$64$ 种带标号删法与六个起轴的每一种组合都在第六拍首次返回 $-1$。最短有向路线有两条或六条，取决于删弧在各轴上是否使用相反端点。[附录的分类与整数递推](appendix-a-complementary-calibration-design.md#ou-paired-prime-octant-route-replay) · [固定版本复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/prime-octant-itinerary.py?plain=1#L32-L79)
 
 `ARGUED` 六拍负号闭路恰好遍历六轴各一次。这种简单圈把球面分成两个六边形圆盘，每侧含四个三角面，故总提升为 $g^4=-1$。若六拍闭路有一步沿上一步的弧反向折返（包含首尾相接处），消去这两步后只剩四拍。若没有折返却重复经过一个顶点，可从重复处把闭路分成两个三角圈，所得指数只能是 $-2,0,2$。重选起点只会共轭总旋量，保持中心元素 $-1$。[六拍负号与六顶点圈的等价](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363285799)
 
@@ -298,11 +272,11 @@ $$
 
 上界来自前面的固定中点公式。下界需要控制同时改变中点与切向的情形。令 $\alpha=\tan\delta$，将中点坐标的绝对值排成 $p_0\ge p_1\ge p_2\ge p_3$。换到正交基 $(m_0,b_1,b_2,b_3)$，其中 $m_0=(e_0+e_1)/\sqrt2$。中点的新坐标为 $(a,x)$，其中 $a=(p_0+p_1)/\sqrt2$，$x=(p_0-p_1,p_2+p_3,p_2-p_3)/\sqrt2$。记 $r=\|x\|_2$。若 $r\ge3\alpha/4$，单靠最佳中点读数及其可能的最大下降量，已有严格强于 $M(\delta)$ 的下界。若 $0<r<3\alpha/4$，同时压低靠近中点的六个参考会迫使单位切向的后三个坐标的绝对值之和超过 $\sqrt3$，与柯西不等式矛盾。因此只有 $r=0$ 可以取等，再由固定中点公式得到切向条件。推导只用欧氏内积和这张门表。要将有符号读数用于 §30.8 的双覆盖实验，仪器还须保留相对极性的校准。[两种情形的逐步估计](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7359358994)
 
-在有限算术样本中，最不利读数由最接近分界相位 $1/4$ 或 $3/4$ 的素数幂给出，距离按对数钟计算。取 $X=5000$，第一圈的最不利样本为 $15661$，裕量 $0.707116254243\ldots$；第二圈为 $14786221$，裕量 $0.707106784384\ldots$。这些值来自逐个核验分界两侧的相邻素数幂。对增大的 $X$，冻结的经典 RH 通过上述切比雪夫界控制相同的几何读数。令 $a=Xe^{T/4}$、$\epsilon=Cf(a)$。当 $\epsilon<1/3$ 时，取 $b=a(1+3\epsilon)$，由 $f$ 递减可得 $\psi(b)-\psi(a)\ge a\epsilon(1-3\epsilon)>0$。因此有样本在分界右侧至多 $\log(1+3\epsilon)/T$ 圈处。由坐标内积的连续性及其有界导数，样本最坏裕量高于 $1/\sqrt2$ 的量为 $O(\log^2 X/\sqrt X)$。门表的几何界独立于 RH。[整数门表、弧端点与素数幂复算](https://github.com/the-omega-institute/trureturing-books/blob/2d0b39933d6d42b622b7d1ec8fc1021cad08465b/books/omega-unification/replay/prime-octant-log-clock.py)
+在有限算术样本中，最不利读数由最接近分界相位 $1/4$ 或 $3/4$ 的素数幂给出，距离按对数钟计算。取 $X=5000$，第一圈的最不利样本为 $15661$，裕量 $0.707116254243\ldots$；第二圈为 $14786221$，裕量 $0.707106784384\ldots$。这些值来自逐个核验分界两侧的相邻素数幂。对增大的 $X$，冻结的经典 RH 通过上述切比雪夫界控制相同的几何读数。令 $a=Xe^{T/4}$、$\epsilon=Cf(a)$。当 $\epsilon<1/3$ 时，取 $b=a(1+3\epsilon)$，由 $f$ 递减可得 $\psi(b)-\psi(a)\ge a\epsilon(1-3\epsilon)>0$。因此有样本在分界右侧至多 $\log(1+3\epsilon)/T$ 圈处。由坐标内积的连续性及其有界导数，样本最坏裕量高于 $1/\sqrt2$ 的量为 $O(\log^2 X/\sqrt X)$。门表的几何界独立于 RH。[整数门表、弧端点与素数幂复算](https://github.com/the-omega-institute/trureturing-experiments/blob/89c68173e80108a4c0b772b6a8384772e83c913d/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 `MODEL` **素数壳上，哪些门址会落到同一条射影射线？** 让 §38.18 的双侧门作用于整数格点。对素数 $p>3$，制备平方范数 $N(q)=\sum_{i=0}^3q_i^2=p$ 的全部有序整数四元组，分别计入 $q$ 与 $-q$。取地址 $(a,b)$，其中 $a,b\in\{\pm1\}^3$，置 $h_a=(1,a_1,a_2,a_3)$。只在实际输入 $q$ 的分子 $h_aq\bar h_b$ 逐坐标被 $4$ 整除时执行 $G_{ab}q=h_aq\bar h_b/4$。门保持平方范数，然后仪器只读一步输出的射影类，将相等或相反的输出归为同一类。累计 $3<p\le X$ 的壳时，每个带号输入记权 $\log p$。[§38.18.3 的双侧门](https://github.com/the-omega-institute/trureturing-books/blob/e8b813180f3fb7adcc364fc41f05bb5376d1af94/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3) · [既有的整数门准入规则](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-native-integer-gate-parity)
 
-`CERT` 对四个坐标基向量逐一施加这 $64$ 个门，取其中 $32$ 个带符号置换矩阵。对每一对不同矩阵 $A,B$ 分别解 $Aq=Bq$ 与 $Aq=-Bq$，共 $992$ 个方程组。解集去重后得到原点及 $34$ 个平面。按整数自由参数，$6,16,12$ 个平面的平方范数分别为 $x^2+y^2$、$x^2+3y^2$、$2x^2+2y^2$。每个平面的方程配出 $16$ 对互不重复的门址，覆盖全部 $32$ 个。代码也单独核对样本壳。$p=11$ 的 $96$ 个输入各给 $32$ 个射影类，$p=13$ 的 $112$ 个输入各给 $16$ 个射影类。[固定提交的整数碰撞复算](https://github.com/the-omega-institute/trureturing-books/blob/21b03e3215585b18c03d946ba67ba1cfd139f8cc/books/omega-unification/replay/prime-shell-address-collisions.py#L76-L104)
+`CERT` 对四个坐标基向量逐一施加这 $64$ 个门，取其中 $32$ 个带符号置换矩阵。对每一对不同矩阵 $A,B$ 分别解 $Aq=Bq$ 与 $Aq=-Bq$，共 $992$ 个方程组。解集去重后得到原点及 $34$ 个平面。按整数自由参数，$6,16,12$ 个平面的平方范数分别为 $x^2+y^2$、$x^2+3y^2$、$2x^2+2y^2$。每个平面的方程配出 $16$ 对互不重复的门址，覆盖全部 $32$ 个。代码也单独核对样本壳。$p=11$ 的 $96$ 个输入各给 $32$ 个射影类，$p=13$ 的 $112$ 个输入各给 $16$ 个射影类。[固定提交的整数碰撞复算](https://github.com/the-omega-institute/trureturing-experiments/blob/a4c518ca59bda9962323e02cdfa617140f94b5e1/experiments/ch39-omega-research/replay/prime-shell-address-collisions.py#L76-L104)
 
 `ARGUED` 由奇偶准入规则，每个奇素数壳恰好允许上述 $32$ 个带符号置换门。证书已穷尽它们的成对碰撞方程。不同平面相交至多为一条直线，联立方程仍只会令坐标等于另一坐标、等于其相反数或为零。若交集为直线，整点由一个整数 $m$ 决定，非零坐标均为 $\pm m$，故平方范数为 $km^2$，其中 $1\le k\le4$，不能等于素数 $p>3$。因此每个碰撞输入恰落在一个平面上，得到 $16$ 个射影类，其余输入得到 $32$ 个。[碰撞方程与平面交集，评论第 11 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368038535)
 
@@ -348,13 +322,13 @@ $$
 $$
 从实测分子减去 $F$ 倍的实测分母，其连续比较量恰为零，对余项逐项取界即可。取 $X=10^{12}$，本例的误差界小于 $0.001185$。这个采样估计通过切比雪夫界使用冻结的经典 RH。排除 Mystic 比例则只用到原有切面的位置和 $\beta$ 的超越性。
 
-实测输出的总权重为正时，还能在每个有限样本上精确排除 Mystic 比例。将两个带 Mangoldt 权重的计数同时乘以 $T$ 和样本整数 $n$ 的一个公倍数，所得都是 $\log p$ 的非负整数系数和，分别等于 $\log A$、$\log B$，其中 $A\ge1$、$B>1$ 为整数。于是 $B^{F_X}=A$。由格尔丰德–施奈德定理，$F_X$ 不可能是无理代数数，因而也不可能等于 $4-\sqrt{15}$。 [复算变长时钟](https://github.com/the-omega-institute/trureturing-books/blob/2d0b39933d6d42b622b7d1ec8fc1021cad08465b/books/omega-unification/replay/prime-octant-log-clock.py)
+实测输出的总权重为正时，还能在每个有限样本上精确排除 Mystic 比例。将两个带 Mangoldt 权重的计数同时乘以 $T$ 和样本整数 $n$ 的一个公倍数，所得都是 $\log p$ 的非负整数系数和，分别等于 $\log A$、$\log B$，其中 $A\ge1$、$B>1$ 为整数。于是 $B^{F_X}=A$。由格尔丰德–施奈德定理，$F_X$ 不可能是无理代数数，因而也不可能等于 $4-\sqrt{15}$。 [复算变长时钟](https://github.com/the-omega-institute/trureturing-experiments/blob/89c68173e80108a4c0b772b6a8384772e83c913d/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 ### 哪些素数壳端点可以由整门序列连接？ {#ou-prime-shell-gate-orbits}
 
 `MODEL` 固定四元数基 $(1,i,j,k)$ 与素数 $p>3$。从平方范数为 $p$ 的整数四元数出发。对八种 $h_a=(1,\pm1,\pm1,\pm1)$ 和八种 $h_b$，双侧门写成 $q\mapsto h_aq\bar h_b/4$。每步只有当分子的四个坐标均被 $4$ 整除才执行。任意有限步（含零步）能到达的端点构成起点的轨道。观察者在同一基中精确记录两个端点，或在固定范数下记录它们的射线。[第 38.18.3 节的双侧门](https://github.com/the-omega-institute/trureturing-books/blob/c5f63f705f8fdf26a2bf1f8504d46889f2a8d19b/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
 
-`CERT` 对这 $64$ 个门逐个作用于四个基向量，将输出乘以 $4$ 得到分子矩阵。其中 $32$ 个矩阵的每项都被 $4$ 整除，其余 $32$ 个的每项都是 $\pm2$。[分子矩阵的整数复算](https://github.com/the-omega-institute/trureturing-books/blob/21b03e3215585b18c03d946ba67ba1cfd139f8cc/books/omega-unification/replay/prime-shell-address-collisions.py#L19-L35)
+`CERT` 对这 $64$ 个门逐个作用于四个基向量，将输出乘以 $4$ 得到分子矩阵。其中 $32$ 个矩阵的每项都被 $4$ 整除，其余 $32$ 个的每项都是 $\pm2$。[分子矩阵的整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/a4c518ca59bda9962323e02cdfa617140f94b5e1/experiments/ch39-omega-research/replay/prime-shell-address-collisions.py#L19-L35)
 
 `ARGUED` 奇平方范数意味着奇坐标有奇数个。对后一类矩阵，每个分子坐标都模 $4$ 余 $2$。双侧门保平方范数，所以在每个奇平方范数的整数壳上，每一步都恰好允许前 $32$ 个门。沿用书中对这组门的生成证明，有限门序列给出全部 $96$ 个带号坐标置换，置换为偶且翻号次数为偶。[生成证明](appendix-a-rational-orthogonal-gates.md#ou-native-pell-gram-minimum)
 
@@ -400,7 +374,7 @@ $$
 
 `MODEL / CERT` **算术读数如何看到一位记忆？** 在状态中存下前一象限，另有一位每拍翻转。前一象限为 0、当前象限为 1 且记忆位为 1 时计一次。前两项条件选中当前相位区间 $(\beta,1/2]$。无论记忆位从何值开始，奇数拍和偶数拍都在该区间上等分布，因为两拍对应的 $2\beta$ 仍是无理转数。按输入拍计的频率于是为 $(1/2-\beta)/2=0.07379180\ldots$。
 
-在各个独立的素数幂样本上读取同一事件，须给出状态的制备方式。前一象限按相位 $u-\beta$ 制备。取尺度 $X$ 后的第一圈，令 $u=\log(n/X)/T$，将记忆位设为 $\lfloor\log_5(n/X)\rfloor\bmod 2$。尺度乘五恰前进一个旋子步并翻转这一位。在 $(\beta,1/2]$ 上，记忆位处处为 1。取 $X=5000$，所选整数为 $25000<n\le49051$，其中有 2293 个素数幂样本。按 $\Lambda(n)/n$ 加权后，它们占全圈总权重的 $0.14727325\ldots$。反转初始记忆位，同一批整数上的读数变成零。第一种制备的连续比较量是整个区间的长度 $\ell=1/2-\beta$。用上文冻结的经典 RH 与切比雪夫声明，记 $e(v)=(7/8)f(X)(2/T+v)$。若 $e(1)<1$，实测比例的误差至多为 $(e(\ell)+\ell e(1))/(1-e(1))$，取 $X=10^{12}$ 时小于 $0.000534$。初态的制备确定了算术估计实际控制的观测量。[算术复算](https://github.com/the-omega-institute/trureturing-books/blob/0b2723baeaece3558f21da38d3f6bea22d82246a/books/omega-unification/replay/prime-octant-log-clock.py)
+在各个独立的素数幂样本上读取同一事件，须给出状态的制备方式。前一象限按相位 $u-\beta$ 制备。取尺度 $X$ 后的第一圈，令 $u=\log(n/X)/T$，将记忆位设为 $\lfloor\log_5(n/X)\rfloor\bmod 2$。尺度乘五恰前进一个旋子步并翻转这一位。在 $(\beta,1/2]$ 上，记忆位处处为 1。取 $X=5000$，所选整数为 $25000<n\le49051$，其中有 2293 个素数幂样本。按 $\Lambda(n)/n$ 加权后，它们占全圈总权重的 $0.14727325\ldots$。反转初始记忆位，同一批整数上的读数变成零。第一种制备的连续比较量是整个区间的长度 $\ell=1/2-\beta$。用上文冻结的经典 RH 与切比雪夫声明，记 $e(v)=(7/8)f(X)(2/T+v)$。若 $e(1)<1$，实测比例的误差至多为 $(e(\ell)+\ell e(1))/(1-e(1))$，取 $X=10^{12}$ 时小于 $0.000534$。初态的制备确定了算术估计实际控制的观测量。[算术复算](https://github.com/the-omega-institute/trureturing-experiments/blob/83c3190e34462acf97bcf73ee8eca9e0223f8399/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 固定 $X$，把观测延长到 $J$ 个整圈，又能检验一种极限。每圈中 $(\beta,1/2]$ 的有效部分为一个区间或空集，因为其长度 $\ell$ 小于 $\beta$。各圈未归一化权重的绝对误差可求和，总和至多为 $N=(7/8)(2/T+\ell)\sum_{j\ge0}f(Xe^{jT})$。对全部样本的权重，令 $D=(7/8)(2/T+1)\sum_{j\ge0}f(Xe^{jT})$。当 $J>D$，除以实测总权重后，相对连续 $J$ 圈占比的绝对误差至多为 $(N+\ell D)/(J-D)$。对事件区间内的每个固定相位，逐圈的记忆位由转数 $1/(2\beta)$ 的无理旋转采样一个半圆决定。因此随着 $J$ 增大，两种初态的素数加权比例都趋于 $\ell/2$。取 $X=5000$，经过 948 圈，任一初态的读数与 $\ell/2$ 之差均小于 $0.001135$。这里用 $1345/948$ 控制相位误差，用冻结的切比雪夫界控制权重误差。[定量估计](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7359972505)
 
@@ -438,7 +412,7 @@ $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定
 
 **持续携带一个切向。** 范数五旋子每拍使相位增加 $\beta$ 圈。当相邻象限为 $(0,1)$ 时走两段路径，其余走直达路径。令 $C_n$ 为前 $n$ 拍绕行的次数，则第 $n$ 次读数为 $H^{C_n}\mathbf j$。每拍绕行的频率是 $\ell=1/2-\beta$。在任意避开边界的轨道上，经过许多拍之后，四种末端切向各占 $1/4$，在任一给定相位区间 $I$ 内各占全部拍的 $|I|/4$。因为到达相位 $y$ 时的绕行指标为 $\mathbf1_{(0,1/2]}(y)-\mathbf1_{(0,\beta]}(y)$，可用四层方格曲面实现计数器。过相位零点时减一，在到达的前半圈加一，绕圈的减一置换连通全部四层。无理斜率流的等分布给出上述联合比例。[方格曲面上的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
 
-`CERT` **在各个素数幂上复位后重做 $q$ 拍。** 现在每个样本都从同一个切向 $\mathbf j$ 开始，只让样本决定初始相位。在 $X=5000$ 后的第一圈，共 39578 个素数幂。取 $q=17$，绕行次数只能是 2 或 3，分别有 19685 和 19893 个样本。按 $\Lambda(n)/n$ 加权，两个末端切向 $-\mathbf j,-\mathbf k$ 的份额分别为 $0.489738897873\ldots$ 和 $0.510261102126\ldots$。与四向均匀分布的总变差恰为 $1/2$。连续相位下，绕行三次的份额为 $17\ell-2$。取 $X=10^{12}$，冻结的经典 RH 经上文切比雪夫界给出该份额的采样误差小于 $0.005809$。[整数、权重与误差复算](https://github.com/the-omega-institute/trureturing-books/blob/c80c2dff2844ee135ce183112b18ad6681bca580/books/omega-unification/replay/prime-octant-log-clock.py)
+`CERT` **在各个素数幂上复位后重做 $q$ 拍。** 现在每个样本都从同一个切向 $\mathbf j$ 开始，只让样本决定初始相位。在 $X=5000$ 后的第一圈，共 39578 个素数幂。取 $q=17$，绕行次数只能是 2 或 3，分别有 19685 和 19893 个样本。按 $\Lambda(n)/n$ 加权，两个末端切向 $-\mathbf j,-\mathbf k$ 的份额分别为 $0.489738897873\ldots$ 和 $0.510261102126\ldots$。与四向均匀分布的总变差恰为 $1/2$。连续相位下，绕行三次的份额为 $17\ell-2$。取 $X=10^{12}$，冻结的经典 RH 经上文切比雪夫界给出该份额的采样误差小于 $0.005809$。[整数、权重与误差复算](https://github.com/the-omega-institute/trureturing-experiments/blob/925f3012841fc610b16039dc6f53456dadde4ce7/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 即使把复位后的拍数任意增大，这个差别也会反复出现。取既约分数 $p/q$ 满足 $|\beta-p/q|<1/(2q^2)$，这样的分母有无穷多个。沿初始相位圆扫一圈，计数增加的位置为 $-k\beta$（$0\le k<q$），减少的位置为 $1/2-j\beta$（$1\le j\le q$），位置均按一圈取余。奇数 $q$ 时，两组位置严格交错，全圈只出现两个相邻计数。偶数 $q$ 时，每个增加位置和一个减少位置配对，全部配对小区间的总长度为 $q^2|\beta-p/q|/2<1/4$。其余区间上的计数相同，全圈至多出现三个计数。例如取 $p/q=92553/262624$，其中一个计数占相位圆的 $0.7600420010\ldots$，总变差为 $0.5100420010\ldots$。因此在这些任意大的拍数上，均匀起始相位与四向均匀分布的输出总变差至少为 $1/2$。对任意起始采样权重，也至少缺一个方向。这里的差别由是否保留此前的切向决定。[几何证明与边界约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7360641017)
 
@@ -466,7 +440,7 @@ $$
 
 令 $D_m(x)$ 为从相位 $x$ 连走 $m$ 拍所得的四向经验分布与均匀分布的总变差，即四个概率差的绝对值之和的一半。初始切向只循环置换四向。$D_m$ 是有限阶梯函数。在避开切面的轨道上，[平行运输模型的方格曲面等分布](#ou-octant-transport-memory)给出 $D_m(x)\to0$，又因 $0\le D_m\le1$，全圈平均 $\int_0^1D_m(x)\,dx$ 也趋于零。将长窗口拆成 $K$ 个长度 $m$ 的整块和不足 $m$ 拍的余段。整块的起始相位依次相差 $m\beta$。在无理转动下，区间命中比例对起点一致收敛到区间长度，故这些整块的 $D_m$ 平均值对起点一致趋于全圈平均。由总变差的凸性，余段至多再加 $m/M$。先固定 $m$ 令 $M$ 增大，再令 $m$ 增大，就得到所述一致性，包括按右端闭合规则读数的切面起点。[方格曲面的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
 
-`CERT` $M=4096$ 时，逐一检查全圈的 $8192$ 个相位区间，可达到的最大总变差恰为 $231/4096$。对 $X=5000$ 后第一圈的全部 $39578$ 个素数幂取 $L=0$，按 $\Lambda(n)/n$ 加权，总变差为 $0.0010979464922\ldots$。前者控制任何起点分布，后者保留这批起点的实际权重。窗口结论用到范数五旋子、圆球上的平行运输和独立抽签。AXIOM-Ω 的弧等价关系本身没有指定这三项。上文跨算术尺度估计固定时刻的采样误差时，用到了已冻结的经典 RH 及切比雪夫界。[观测窗口复算](https://github.com/the-omega-institute/trureturing-books/blob/33877c8503c2b6ea4f6107826438a6da6393ba59/books/omega-unification/replay/prime-octant-log-clock.py)
+`CERT` $M=4096$ 时，逐一检查全圈的 $8192$ 个相位区间，可达到的最大总变差恰为 $231/4096$。对 $X=5000$ 后第一圈的全部 $39578$ 个素数幂取 $L=0$，按 $\Lambda(n)/n$ 加权，总变差为 $0.0010979464922\ldots$。前者控制任何起点分布，后者保留这批起点的实际权重。窗口结论用到范数五旋子、圆球上的平行运输和独立抽签。AXIOM-Ω 的弧等价关系本身没有指定这三项。上文跨算术尺度估计固定时刻的采样误差时，用到了已冻结的经典 RH 及切比雪夫界。[观测窗口复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b76d186ee761faa5aa7bc32672fddc02b66aec21/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 **抽签记录看上去均匀，起点仍可能与拍数相关。** 取 $X=5^6$，只保留 $5X,25X$ 两个素数幂。它们的起始相位为 $\beta,2\beta$，归一化权重为 $5/6,1/6$。方向落在 $\{\mathbf j,-\mathbf j\}$ 即算偶数。取 $M=4096,L=0$，两个起点的偶偶、偶奇、奇偶、奇奇读数分别出现 $1672,303,303,1818$ 次。独立抽签给出偶数概率 $1975/4096$。在所有保持两个起点权重且每拍等概率的联合制备中，偶数概率可取闭区间 $[1672/4096,2278/4096]$ 中的任意值。在两读数相反的拍上选偶数，便达到上端点。在两读数相同的拍上调节第二个起点的抽取概率，使它的总权重仍为 $1/6$。下端点同理，混合两种制备便得到中间值。
 
@@ -494,7 +468,7 @@ $$
 
 有理开口能使出发方向的走时分布偏离四向均匀多远？记 $C(u)=(1-u^2)/(1+u^2)$。允许 $b_r$ 在 $[0,1]$ 中取实数时，总变差的最大值为 $3\ell/16$，恰在 $(1,1,1,1/5)$ 的排列处取得。四个钟速总和固定，正偏差至多来自三个各高出 $1/5$ 的方向。若开口必须有理，$C(w)=1/5$ 要求 $w^2=2/3$，因而最大点取不到。有理开口仍可任意逼近这个界。取钟速 $(1,C(u),C(u),C(w))$，返回条件化为 $13u^2w^2+8u^2+3w^2=2$。例如 $(u,w)=(1/34,48/59)$ 给出总变差 $3451\ell/18512$。下述椭圆曲线上的有理点提供一列 $|u|\to0$ 的钟速表，每一项都严格满足返回条件。[有理开口的构造和上确界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7361784148)
 
-`CERT` 从 $X=5000$ 后第一圈内的 $39578$ 个素数幂分别复位到 $\mathbf j$，各走 $17$ 拍。把每条记录的偶数方向走时和总走时分别按 $\Lambda(n)/n$ 加总，再取比，得 $0.62633998529665\ldots$。若先在每条记录内取比再加权平均，则得 $0.62691048630978\ldots$。在这个交替钟上，从偶数起点走 $M$ 拍的总走时（以五分之一拍为单位）是 $B=4M+\mathbf1_{r_M\in\{1,3\}}$。设单条记录的偶数走时份额为 $Y$，两种读数之差正好是 $\operatorname{Cov}(B,Y)/\mathbb E B$。对第一个实验，连续均匀起始相位给出 $0.62711874379563\ldots$。在 $X=10^{12}$，用已冻结的经典 RH 和切比雪夫界，可保证素数幂加权的走时比例与这个连续值相差小于 $0.000756$。在每个相位区间把偶数走时减去连续比例乘总走时，再对所得阶梯函数分部求和，便能同时计入相位边界和区间内部的误差。这里测量的是指定切向仪和钟速表的输出。将其标定到物理固有时还需给出沿实际世界线的计时数据。[走时与误差复算](https://github.com/the-omega-institute/trureturing-books/blob/9b2b374f21b6e68928b515e297ea1e6b4375d1d2/books/omega-unification/replay/prime-octant-log-clock.py) · [返回条件与算术界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7361784148)
+`CERT` 从 $X=5000$ 后第一圈内的 $39578$ 个素数幂分别复位到 $\mathbf j$，各走 $17$ 拍。把每条记录的偶数方向走时和总走时分别按 $\Lambda(n)/n$ 加总，再取比，得 $0.62633998529665\ldots$。若先在每条记录内取比再加权平均，则得 $0.62691048630978\ldots$。在这个交替钟上，从偶数起点走 $M$ 拍的总走时（以五分之一拍为单位）是 $B=4M+\mathbf1_{r_M\in\{1,3\}}$。设单条记录的偶数走时份额为 $Y$，两种读数之差正好是 $\operatorname{Cov}(B,Y)/\mathbb E B$。对第一个实验，连续均匀起始相位给出 $0.62711874379563\ldots$。在 $X=10^{12}$，用已冻结的经典 RH 和切比雪夫界，可保证素数幂加权的走时比例与这个连续值相差小于 $0.000756$。在每个相位区间把偶数走时减去连续比例乘总走时，再对所得阶梯函数分部求和，便能同时计入相位边界和区间内部的误差。这里测量的是指定切向仪和钟速表的输出。将其标定到物理固有时还需给出沿实际世界线的计时数据。[走时与误差复算](https://github.com/the-omega-institute/trureturing-experiments/blob/cbfaec6b0df4cd3a7f1b66ce233edbb21cde8646/experiments/ch39-omega-research/replay/prime-octant-log-clock.py) · [返回条件与算术界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7361784148)
 
 **有限观测能看到中点切换遗漏的钟差吗？** 仍在每拍局部走时的一半切换显示。比较恒速钟与交替钟，后者的绕行刻度为 $v+\delta(-1)^r$，其中 $v=4/5,\ \delta=1/5$。令 $e_r$ 是记录方向 $r$ 的单位向量。对一条从方向 $s$ 到 $t$ 的任意有限路线，两钟在四个方向上累计走时的差，按“交替钟减恒速钟”计，恰为
 $$
@@ -504,11 +478,11 @@ $$
 
 在固定的非奇异起点上，令 $D_M$ 为按各自总走时归一化的两种四向分布之间的总变差。轨道无穷多次访问每个方向。末态为 $0$ 时 $D_M=0$，末态为 $2$ 时 $MD_M=\delta/(2v)$。在奇数末态的子序列上，恒速钟的四向份额趋于均匀，总时长差为 $\delta$，代入端点差并归一化，仍得 $MD_M\to\delta/(2v)$。故有限窗口可以分辨两钟，分辨它们所需的概率精度随窗口长度而变。
 
-`CERT` 对 $X=5000$ 的全部素数幂起点复位，按走时汇总，$17$ 拍时两钟四向分布的总变差为 $0.00781256903856\ldots$，$4096$ 拍时为 $0.00001595105593\ldots$。冻结的经典 RH 还给出大尺度检验。在 $X=10^{12}$、$M=17$ 时，先用上文切比雪夫界限制第三方向的末态权重 $\eta$。其余权重全在第二方向，后者在归一化读数中至少减少 $\delta(1-\eta)/(2(vM+\delta\eta))$，故四向总变差大于 $0.00354$。[端点读数复算](https://github.com/the-omega-institute/trureturing-books/blob/72f4b5a9caca3badba93e9ba7e5c9c1a39cf9abe/books/omega-unification/replay/prime-octant-log-clock.py)
+`CERT` 对 $X=5000$ 的全部素数幂起点复位，按走时汇总，$17$ 拍时两钟四向分布的总变差为 $0.00781256903856\ldots$，$4096$ 拍时为 $0.00001595105593\ldots$。冻结的经典 RH 还给出大尺度检验。在 $X=10^{12}$、$M=17$ 时，先用上文切比雪夫界限制第三方向的末态权重 $\eta$。其余权重全在第二方向，后者在归一化读数中至少减少 $\delta(1-\eta)/(2(vM+\delta\eta))$，故四向总变差大于 $0.00354$。[端点读数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/548fe925acc1865deb9de2cbdab82ec985e7d9d2/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 **只读终点和总用时，最早几拍能还原全部绕行刻度？** 对上一节的一般返回准点钟，设 $F(0)=0$。从方向 $0$ 走 $M$ 拍到 $r$，钟上超过 $Mv$ 的有符号用时就是 $F(r)$，读齐 $F(1),F(2),F(3)$ 便能还原四个 $b_r$。在这条范数五轨道上，单一观测长度最早是七拍。两次绕行至少相隔三拍，因为一次、两次旋转的最短相位距离都超过绕行区间长度 $\ell$。到方向 $3$ 至少要三次绕行。七拍时，算术起点 $7559,5821,5003$ 分别到方向 $1,2,3$，其中 $5003$ 在第 $1,4,7$ 拍绕行。三次读数都来自同一套时钟标定。[判据与证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7362151798)
 
-**仪器删去终点方向后，还能从用时读出哪些钟速？** 每次把切向复位到第 $0$ 层，取 $F_0=0$，把基准钟速校为 $v=4/5$。对每个观测拍数 $M$，按已知起点和权重 $\Lambda(n)/n$ 算出四个终层的概率 $p_{M,r}$。若路径停在第 $r$ 层，从读数扣去 $Mv$，恰好得到偏移 $F_r$。四个绕行钟速随之由 $b_r=v+F_{r+1}-F_r$ 给出，下标按模四循环。以下两种仪器使用同一批起点。[七拍重放](https://github.com/the-omega-institute/trureturing-books/blob/b7b8abb0bb77dad1dd36d78521170f216fc95f1e/books/omega-unification/replay/prime-octant-log-clock.py)
+**仪器删去终点方向后，还能从用时读出哪些钟速？** 每次把切向复位到第 $0$ 层，取 $F_0=0$，把基准钟速校为 $v=4/5$。对每个观测拍数 $M$，按已知起点和权重 $\Lambda(n)/n$ 算出四个终层的概率 $p_{M,r}$。若路径停在第 $r$ 层，从读数扣去 $Mv$，恰好得到偏移 $F_r$。四个绕行钟速随之由 $b_r=v+F_{r+1}-F_r$ 给出，下标按模四循环。以下两种仪器使用同一批起点。[七拍重放](https://github.com/the-omega-institute/trureturing-experiments/blob/4ae3d685d3e2713adcda4e6a360ae8421ee30f36/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 * 只留**平均用时**，每个拍数给出一个线性方程 $y_M=\sum_{r=1}^3p_{M,r}F_r$。仅测两个平均值，即使只考察常速钟附近的可行钟，仍有一个方向可以自由改变。在 $X=5000$，三个平均值就够了。遍历从前七拍中选三个拍数的所有组合，在各次均值误差上限相同的条件下，第 $3,6,7$ 拍能把最坏的偏移恢复误差压得最低。对应逆矩阵的最大绝对行和为 $65.21766986\ldots$。每次均值最多偏千分之一拍，恢复的单层偏移就可能相差约 $0.06522$ 拍。
 * 保留**完整用时分布**，只测第七拍就够了。即使几层的钟显示同一时刻，该非零偏移处的权重也恰好等于这些层的概率之和。令 $g$ 为 $\{1,2,3\}$ 的不同子集之间最小的概率和差的绝对值。只要 $g>0$，每个非零读数上的权重就能唯一确定对应的层，其余各层的偏移均为零。此处最接近的两组是第 $1$ 层与第 $2,3$ 层之和，差为 $g=0.01539162901062\ldots$。若仪器还保留终点所属的轴，即使失去正负方向，不同钟的读数分布之间最小的总变差距离也会增至 $0.03309868107805\ldots$。这两个数使用归一化算术权重和精确的时间刻度。[权重与计时误差界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7362682632)
@@ -522,7 +496,7 @@ $$
 **如果每条路径的起始方向都隐藏，保存中途读数能多看见什么？** 设四个绕行用时相对于基准 $v=4/5$ 的偏移依次为 $x_0,\ldots,x_3$，总和为零。每个素数幂起点独立地从四个方向中等概率选一个起始方向 $S$。若一条路径绕行 $k$ 次，其总偏移就是从 $x_S$ 开始的连续 $k$ 项和。对任何 $k$，四种起点的平均偏移都为零。无论测多少种拍数，平均用时都只显示基准。若整批路径始终从同一未知方向出发，上文的七拍校准仍可恢复以该方向为起点的四个用时。若有比例 $\varepsilon$ 的路径从已知方向出发，其余均匀复位，每个拍数的平均偏移就缩为固定复位时的 $\varepsilon$ 倍。对已知的 $\varepsilon>0$，用均值反推钟速时的误差放大倍数恰好再乘 $1/\varepsilon$。
 
 * **只记第四拍的总用时。** 四拍内最多绕行两次。仪器能区分四个用时在环上的相邻关系，却对整个环的反向排列给出相同分布。这个反向对称性在任意拍数都成立，因为一串连续边倒过来时，总和相同。前三拍最多绕行一次，连相邻关系都看不见。
-* **记下同一条路径第一拍和第四拍的用时。** 从两个累积读数可分别算出首拍和后三拍的偏移。两次绕行只能发生在第 $1,4$ 拍，于是这一类路径给出有序对 $(x_S,x_{S+1})$。一次绕行的路径只在一个坐标上贡献偏移。用已知的起点权重扣去零次和一次绕行的贡献，就能恢复有向相邻对的计数，即使某些偏移相同或等于零也成立。在四条边的环上，这些有向计数把顺序确定到循环移位。例如，以 $1/20$ 拍为单位，环 $(1,2,-1,-2)$ 与其反向排列的总用时分布相同，保存首拍后，两者的总变差距离为 $0.09013273097823\ldots$。[两种仪器的重放](https://github.com/the-omega-institute/trureturing-books/blob/b2238d955ad4f2f039ec5ce240d49056a8eff7aa/books/omega-unification/replay/prime-octant-log-clock.py)
+* **记下同一条路径第一拍和第四拍的用时。** 从两个累积读数可分别算出首拍和后三拍的偏移。两次绕行只能发生在第 $1,4$ 拍，于是这一类路径给出有序对 $(x_S,x_{S+1})$。一次绕行的路径只在一个坐标上贡献偏移。用已知的起点权重扣去零次和一次绕行的贡献，就能恢复有向相邻对的计数，即使某些偏移相同或等于零也成立。在四条边的环上，这些有向计数把顺序确定到循环移位。例如，以 $1/20$ 拍为单位，环 $(1,2,-1,-2)$ 与其反向排列的总用时分布相同，保存首拍后，两者的总变差距离为 $0.09013273097823\ldots$。[两种仪器的重放](https://github.com/the-omega-institute/trureturing-experiments/blob/bd7071f8afb1a9aea81eaee7627b9121b0d98b20/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 在 $X=5000$，以 $p_1,p_2$ 表示一次、两次绕行的算术概率。对于总用时仪器可区分的不同环，以及对成对计时仪器可区分的不同有向环，两种仪器各自的**最小总变差距离**都恰为 $p_2/2=0.04506636548911\ldots$。钟 $(t,t,-t,-t)$ 与 $(t,-t,t,-t)$ 使两个下界同时取到，其中 $0<t\le1/5$。仓库冻结的经典 RH 控制素数幂权重的余项，给出对每个 $X\ge10^{12}$ 都成立的下界 $p_2/2>0.04494760561$。这把 §30.8 的方向问题落实为一次可复现的比较：在 §30.6–30.7 的同一组可达路径上，观察者保留一拍记忆，就能读出仅靠总用时丢失的顺序。该结论属于这里指定的四方向钟模型。[辨识证明与算术界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7363297803)
 
@@ -530,7 +504,7 @@ $$
 
 当 $h=2d$ 时，$U$ 落在前半格和后半格会产生方向相反的三角循环。把两类记录混在一起，正序与反序的读数分布完全重合。**每条记录只多留一位，标出 $U$ 落在哪半格，就能保留已知完整刻度偏移量时的全部方向信号。** 在 $X=5000$ 的样本上，总变差距离为 $3p_2/4=0.06759954823367\ldots$。若这位记忆以概率 $e$ 独立翻转，距离便乘以 $|1-2e|$。由前述冻结 RH 余项界，对每个 $X\ge10^{12}$，校准位准确时该距离都大于 $0.0674214$。[分箱计算与校准位证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7363836843)
 
-下表给出正序与反序的总变差距离除以 $p_2$ 的精确值。保留刻度偏移量时比较 $(U,Q_1,Q_2)$，丢弃时只比较 $(Q_1,Q_2)$。对这组钟，一旦 $h\ge3d$，即使保存 $U$，两段分箱用时也失去方向信号。[有理数重放](https://github.com/the-omega-institute/trureturing-books/blob/06528e79a3998fe60fa7f13edfc4f82e54264638/books/omega-unification/replay/prime-octant-log-clock.py)
+下表给出正序与反序的总变差距离除以 $p_2$ 的精确值。保留刻度偏移量时比较 $(U,Q_1,Q_2)$，丢弃时只比较 $(Q_1,Q_2)$。对这组钟，一旦 $h\ge3d$，即使保存 $U$，两段分箱用时也失去方向信号。[有理数重放](https://github.com/the-omega-institute/trureturing-experiments/blob/46f72ef390406f97769c8e08981aeea47e587bb4/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 | 刻度间距 $h/d$ | 保存 $U$ | 丢弃 $U$ |
 | --- | --- | --- |
@@ -542,7 +516,7 @@ $$
 
 实际计时还须说明何时取整。取 $h=3d$ 和固定的 $U=d/4$。分别给首拍、后三拍的偏移分箱时，两种方向给出相同结果。若给首拍、前四拍的累计偏移分箱，再把两个箱号相减，同一只钟的正反方向却相距 $p_2/2$。两者使用同一条圆弧路径，测出的区别来自取整发生在哪一步。
 
-`MODEL / ARGUED` **如果整组路径共用同一把未校准的尺呢？** 保持上述钟和 $h=2d$，每组只抽一次均匀刻度偏移量，随后隐去。每条路径仍独立地有放回抽取素数幂起点，并独立地选择初始方向。单条记录依然看不出正反。两条记录共用刻度后，第一条读数能透露第二条读数所用的刻度信息。在 $X=5000$ 的实验中，正向与反向的两条记录联合分布相距 $0.01563595400964\ldots$（总变差）。冻结的经典 RH 保证，在每个 $X\ge10^{12}$，这个两路径距离都大于 $0.0155$。若每条路径都重新抽取刻度并隐去，各条记录独立，任意多条的联合分布也完全相同。[两条路径的联合分布](https://github.com/the-omega-institute/trureturing-books/blob/4a6956191726b8d16e6a0624281c3496c05ccfde/books/omega-unification/replay/prime-octant-log-clock.py)
+`MODEL / ARGUED` **如果整组路径共用同一把未校准的尺呢？** 保持上述钟和 $h=2d$，每组只抽一次均匀刻度偏移量，随后隐去。每条路径仍独立地有放回抽取素数幂起点，并独立地选择初始方向。单条记录依然看不出正反。两条记录共用刻度后，第一条读数能透露第二条读数所用的刻度信息。在 $X=5000$ 的实验中，正向与反向的两条记录联合分布相距 $0.01563595400964\ldots$（总变差）。冻结的经典 RH 保证，在每个 $X\ge10^{12}$，这个两路径距离都大于 $0.0155$。若每条路径都重新抽取刻度并隐去，各条记录独立，任意多条的联合分布也完全相同。[两条路径的联合分布](https://github.com/the-omega-institute/trureturing-experiments/blob/0e8996d423b9d8d1336d869329be4c73333e93cc/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
 还有一种只在方向确定时报告的操作。在同一组内寻找两类读数：一条路径的两个箱号相同且非零，如 $(-1,-1)$；另一条路径的箱号异号，如 $(1,-1)$。前者确定刻度原点在哪半格，结合后者的先后次序即可确定方向。只见到一类时，两种方向仍都能生成整组记录。设 $P=p_2$ 为一条路径绕行两次的概率。每类读数各以概率 $P/4$ 出现，故 $n$ 条路径能给出无误判报告的最大概率为
 $$

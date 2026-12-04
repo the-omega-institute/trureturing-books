@@ -757,7 +757,7 @@ $$
 F_{a_1},F_{a_2},F_{a_3},G_{a_3},G_{a_4}>0,\qquad
 G_{a_i}F_{a_3}-G_{a_3}F_{a_i}<0\quad(i=1,2).
 $$
-整数区间计算和导数包络可用 Python 3 运行源文件 books/omega-unification/replay/short-orthogonal-clock-minimax.py 复算。
+整数区间计算和导数包络可用 Python 3 运行源文件 experiments/ch39-omega-research/replay/short-orthogonal-clock-minimax.py 复算。
 
 `ARGUED` 任一目标值至多 $e_*$ 的竞争点都落在上述区间。把 $a_4$ 降到 $-e_*$ 会降低 $G$ 且保持 $F$。给定首两个坐标时，$F$ 在 $a_3=x_*$ 的值至多为 $-e_*$，其中 $x_*$ 是上面构造的根坐标。初始 $F$ 至少为 $-e_*$，故在区间内降低 $a_3$ 至 $F=-e_*$，使 $G$ 下降。再沿此水平集将 $a_1,a_2$ 提到 $e_*$。每次提高时，$F$ 在当前 $a_3$ 的值至少为 $-e_*$，在 $x_*$ 的值至多为 $-e_*$。$F$ 对 $a_3$ 严格递增，把下一个坐标限定在 $x_*$ 与当前值之间。约束导数让两次提高都降低 $G$。在终点 $(e_*,e_*,x_*,-e_*)$ 有 $G=e_*$，故原竞争点有 $G\ge e_*$。导数的不等号为严格不等号，同时把极小系数确定到反向与 $b_i$ 的同时反号。
 

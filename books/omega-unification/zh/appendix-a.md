@@ -346,7 +346,7 @@ $$
 
 仓库中全部脚本按依赖分为两档：纯整数、有理数与组合证书仅需 **Python 3 标准库**；使用严格实复球算术（Arb）或精确有理矩阵（FLINT `fmpq_mat`）的证书需要 **`python-flint 0.9.0`**。少数多面体有限元探索与连续试探拟合脚本另使用 **`NumPy 2.x`**（其最终不等式仍由 `python-flint` 独立外包认证），八面体手征精确矩阵运算另使用 **`SymPy 1.14`**；`ShellProjection.lean` 使用 **Lean `v4.35.0`** 核验。
 
-以下规程适用于本归档快照索引中的证书。正文直接链接到某次提交中的复算文件时，请使用该提交。正文引用的研究议题提供相应推导或支持数据。 四拍奇偶计分的两份证书使用 Python 与 python-flint 0.9。第一份包围全距驻点，第二份包围端点方差驻点并核验六个 Bernstein 系数的正性。 [全距](https://github.com/the-omega-institute/trureturing-books/blob/bf11a3ecd8f5e6db496b68e3ffb2e5d7daafaf97/books/omega-unification/replay/four-exposure-score-range.py) · [方差](https://github.com/the-omega-institute/trureturing-books/blob/bf11a3ecd8f5e6db496b68e3ffb2e5d7daafaf97/books/omega-unification/replay/four-exposure-score-variance.py)
+以下规程适用于本归档快照索引中的证书。正文直接链接到某次提交中的复算文件时，请使用该提交。正文引用的研究议题提供相应推导或支持数据。 四拍奇偶计分的两份证书使用 Python 与 python-flint 0.9。第一份包围全距驻点，第二份包围端点方差驻点并核验六个 Bernstein 系数的正性。 [全距](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/four-exposure-score-range.py) · [方差](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/four-exposure-score-variance.py)
 
 1. 获取本索引所列证书的脚本与 JSON 参考输入时，可使用提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 或配套的离线包 `ch39-omega-math-replay.zip`。
 2. **先探测、后严包**：凡使用 `NumPy` 搜寻试探解、极值点或系数向量的步骤，其最终不等式与符号判定均由 `python-flint` 的有向舍入球算术独立复核，不采信裸浮点输出；
@@ -438,81 +438,9 @@ $$
 | B | $[3.4540,3.4700]$：$1$ | $[3.4740,3.4745]$：$10$，$[3.4818,3.4823]$：$11$ |
 | C | $[3.4700,3.5000]$：$5$ | $[3.4740,3.4823]$：$3$ |
 
-在两份固定源码所在目录将下面代码保存为 `ch07-closed-box-replay.py`，使用 Python 3 和 `python-flint 0.8.0` 执行。程序读取 `fields`、`stencil` 和 `positive_roots`，逐纤维在正负切值数根。切值为半个质量子窗宽加链扰动预算，所以每个成功的切值检验覆盖整个闭子窗。程序还检查 A 共轭基本表示的细格惯性以及中心质量的两个整盒端点。[`ch39-uniform-center-obstruction.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-uniform-center-obstruction.py) · [`ch39-rough-overlap-index.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-rough-overlap-index.py)
+在实验仓的复算目录中使用 Python 3 和 `python-flint 0.8.0` 运行 `ch07-closed-box-replay.py`。程序读取 `fields`、`stencil` 和 `positive_roots`，逐纤维在正负切值数根。切值为半个质量子窗宽加链扰动预算，所以每个成功的切值检验覆盖整个闭子窗。程序还检查 A 共轭基本表示的细格惯性以及中心质量的两个整盒端点。[`ch39-uniform-center-obstruction.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-uniform-center-obstruction.py) · [`ch39-rough-overlap-index.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-rough-overlap-index.py)
 
-```python
-from itertools import product
-from pathlib import Path
-from runpy import run_path
-
-from flint import acb, arb, arb_poly, ctx
-
-model = run_path(str(Path(__file__).with_name("ch39-uniform-center-obstruction.py")))
-base = model["base"]
-ctx.prec = 320
-model["check_cover"]()
-m0 = arb(139) / 40
-coordinates = list(product(range(0, 10, 2), repeat=4))
-phase = [acb(0, arb.pi() * k / 5).exp() for k in range(10)]
-
-def fiber(values):
-    zero, forward = base["stencil"](values)
-    phased = [[coefficient * z for z in phase] for coefficient in forward]
-
-    def at(momentum):
-        powers = (*momentum, -sum(momentum) % 10)
-        terms = [row[k] for row, k in zip(phased, powers)]
-        hopping = sum(terms[1:], terms[0])
-        return zero + hopping + base["adjoint"](hopping)
-
-    return at, zero * (arb(40) / 61)
-
-def index_with_gap(matrix, cut):
-    polynomial = arb_poly([c.real for c in matrix.charpoly().coeffs()])
-    try:
-        above = base["positive_roots"](polynomial, cut)
-        below = base["positive_roots"](polynomial, -cut)
-    except AssertionError:
-        return None
-    if above == below:
-        return matrix.nrows() // 2 - above
-    return None
-
-def cover(matrix, chirality, low, high, gap, depth=0):
-    middle = (low + high) / 2
-    index = index_with_gap(matrix - chirality * (middle - m0),
-                           gap + (high - low) / 2)
-    if index is not None:
-        return index
-    assert depth < 30, (low, high, gap)
-    left = cover(matrix, chirality, low, middle, gap, depth + 1)
-    assert left == cover(matrix, chirality, middle, high, gap, depth + 1)
-    return left
-
-for name, (rows, exponents, fundamental, exterior) in model["fields"].items():
-    transport = base["field"](rows, exponents)
-    for represent, windows, factor in (
-        (lambda u: u.conjugate(), fundamental, 8),
-        (base["wedge"], exterior, 16),
-    ):
-        at, chirality = fiber([represent(u) for u in transport])
-        matrices = [at(momentum) for momentum in coordinates]
-        for low, high, expected in windows:
-            lo, hi = arb(low) / 10000, arb(high) / 10000
-            indices = [cover(h, chirality, lo, hi, arb(factor) / 2**20) for h in matrices]
-            assert sum(indices) == expected
-            if name == "A" and factor == 8:
-                assert set(indices) == {0}
-                assert cover(at((0, 2, 9, 2)), chirality, lo, hi, arb(0)) == -1
-            print(name, factor, low, high, expected, flush=True)
-        if name == "A" and factor == 8:
-            for shift, denominator, expected in ((0, 250, 0), (1, 200, -1)):
-                indices = [index_with_gap(at((p[0] + shift, *p[1:])), arb(1) / denominator)
-                           for p in coordinates]
-                assert all(index is not None for index in indices)
-                assert sum(indices) == expected
-                print("twist", shift, denominator, expected, flush=True)
-```
+[复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/ch07-closed-box-replay.py)
 
 #### 非负 Wilson 海的近零谱重 {#sec-ou-appa-positive-wilson-window}
 

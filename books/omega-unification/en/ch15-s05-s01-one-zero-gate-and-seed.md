@@ -4,6 +4,137 @@ Use the [six-prime gate address and oriented continuations](ch15-s05-projection-
 
 For a turn tolerance $\theta=2r$, the seed belongs to a tube of radius $r$ about a continuation circle. With $h=D_T^{1/3}$, divide the two phase coordinates into squares of side $h$. Use the radial sections at the center of each square with thresholds $r-Ch$ and $r+Ch$ to bound the actual tube. There are $O((r+h)/h^2)$ squares with nonempty sections, each involving a bounded number of radial intervals. The Haar mass between the bounds is $O((r+h)h)$, and the box errors have the same order. Thus the bound $O((r+h)h)$ applies both to the event that some gate qualifies and to the selected gate qualifying. The latter has Haar probability $\sin^2r$ at each address. For the event that some gate qualifies, the Haar cubic correction from intersections is retained as $r\to0$ with $r^6\log T\to\infty$. [Conditional box estimate and tube transfer](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300244489)
 
+## Six-prime preparation and the risk of address observation {#ou-one-zero-address-rank-risk}
+
+A one-side address retains three phase directions, whereas a bilateral address retains six. In the preparation below, $L$ labels chosen before the address have risk gaps of orders $L^{-2/3}$ and $L^{-1/3}$ from their respective full benchmarks. Observing the address before encoding reduces the quantity to encode to one likelihood ratio, giving order $L^{-2}$ in both cases. **MODEL / ARGUED** here denotes the added preparation and its manual proof; the arithmetic inputs are the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and [C.1's sharp-height-cutoff Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). The zero supplies the phase vector. The randomized preparation uses that vector to draw a sign tuple, which selects a divisor address and its gate.
+
+**Preparation and observation order.** Use the [gate table in §15.5.3](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3), with the fixed prime order
+
+$$
+(p_1,\ldots,p_6)=(2,3,5;7,11,13),\qquad
+u_j=\gamma\log p_j\bmod2\pi,\quad x_j=\cos u_j.
+$$
+
+Choose a cutoff $T$ with a nonempty zero roster. At each independent trial draw a fresh ordinate from $0<\gamma\le T$, weighted by analytic multiplicity. Under $H_0$ the six sign bits are independent and fair. Under $H_1$ first choose one position $j$ uniformly, draw that bit with conditional mean $a x_j$, and independently set the other five bits fair, for fixed $0<a<1$. Thus, for $i=0,1$,
+
+$$
+P_i(s\mid u)=2^{-6}(1+i\beta s\cdot x),\qquad
+\beta=a/6,\quad s\in\{-1,1\}^6.
+$$
+
+Mean $a x_j$ means positive-sign probability $(1+a x_j)/2$. Write $s=(A,B)$ for the left and right trigrams. A positive sign has divisor bit $1$ and a negative sign bit $0$, so the address is $D(s)=\prod_{j=1}^6p_j^{(1+s_j)/2}\mid30030$. Its gate remains $(1+A)q(1-B)/4$, interpreting each sign triple as a pure imaginary quaternion. The right address signs are $B$, while the imaginary part of the right multiplication factor is $-B$.
+
+Retain each trial independently with probability $p_T$, independently of ordinate, address, and hypothesis. From $K_T$ trials observe the retained count $J_T\sim\operatorname{Bin}(K_T,p_T)$, and put $\lambda_T=K_Tp_T$. The visible record $Y=f(s)$ is a deterministic function of the address. Encoding before $Y$ uses a common kernel $Q(\ell\mid\gamma)$; encoding after $Y$ uses $Q(\ell\mid\gamma,Y)$, with at most $L$ labels in either case. The receiver always sees $(Y,\ell)$. The kernel may depend on $T,L$, but is the same under both hypotheses and at every mark, using independent private randomization at each mark rather than a joint encoder. All risks below are optimal equal-prior Bayes error probabilities. The full benchmark observes $(\gamma,Y)$ with exactly the same $Y$, retention, and count.
+
+Under the uniform law on the 64 addresses define
+
+$$
+\pi_y=\Pr_{\rm unif}(Y=y),\qquad
+b_y=\mathbb E_{\rm unif}[s\mid Y=y],\qquad
+K=\sum_y\pi_y b_yb_y^\top.
+$$
+
+Discard empty cells. Conditional on phase, the visible address laws under the two hypotheses are $\pi_y$ and $\pi_y r_y(x)$, respectively, where
+
+$$
+r_y(x)=1+\beta b_y\cdot x\in[1-a,1+a].
+$$
+
+**Which directions survive seed fidelity?** At seed $1$, put $h=d_H(A,B)$. The gate table gives squared fidelity $C=(1-h/2)^2$. Its classes are $h=0,2,\{1,3\}$, corresponding to $C=1,0,1/4$, with uniform masses $1/8,3/8,1/2$. Simultaneous reversal $(A,B)\mapsto(-A,-B)$ preserves $C$ and negates $s$, so $b_C=0$. The same cancellation holds for exact Hamming distance or pass parity alone. Each of these records alone is exactly blind, even with full ordinate disclosure and any labels, at every height and trial count: the risk is $1/2$.
+
+Given $A$ and exact $h$, the conditional mean of each right bit is $(1-2h/3)A_k$, since the $h$ flipped positions are uniform among the three positions. Pooling $h=1,3$ with weights $3:1$ gives mean zero. Hence
+
+$$
+b_{A,C}=(A,\rho_C A),\qquad
+(\rho_1,\rho_0,\rho_{1/4})=(1,-1/3,0),\qquad
+\mathbb E\rho_C=0,\quad\mathbb E\rho_C^2=1/6.
+$$
+
+For each $C$, $A$ remains uniform, so $\mathbb E AA^\top=I_3$. These averages give every matrix entry in the table. With only pass parity added, each right bit has mean zero in both parity classes. Adding parity leaves the single-side likelihood ratio unchanged and its active rank remains three.
+
+| Visible record $Y$ | $b_y$ | $K$ | Active dimension $d$ | Pre-address exponent $q_{\rm pre}$ | Post-address exponent $q_{\rm post}$ |
+| --- | --- | --- | ---: | ---: | ---: |
+| Left trigram $A$, or $A$ with pass parity | $(A,0)$ | $\operatorname{diag}(I_3,0)$ | $3$ | $2/3$ | $2$ |
+| Right trigram $B$, or $B$ with pass parity | $(0,B)$ | $\operatorname{diag}(0,I_3)$ | $3$ | $2/3$ | $2$ |
+| Both sides $(A,B)$ | $(A,B)$ | $I_6$ | $6$ | $1/3$ | $2$ |
+| Left trigram with $C$ | $(A,\rho_C A)$ | $\operatorname{diag}(I_3,I_3/6)$ | $6$ | $1/3$ | $2$ |
+| Right trigram with $C$ | $(\rho_C B,B)$ | $\operatorname{diag}(I_3/6,I_3)$ | $6$ | $1/3$ | $2$ |
+
+Thus one side with seed fidelity restores the six-dimensional pre-address exponent even when several addresses on the other side remain compatible. The rank comes from the second moment of conditional sign means, rather than the number of visible addresses.
+
+**Risk theorem, with a manual proof for this preparation.** For each record in the table, restrict $K$ to its $d$ active coordinates; this restriction is positive definite. Write $R^o_{T,L}(Y)$ for the optimal label risk, $G_T(Y)$ for the full benchmark, and $\Delta^o_{T,L}=R^o_{T,L}(Y)-G_T(Y)$, for $o=\mathrm{pre},\mathrm{post}$. Replacing the phases by independent Haar angles while keeping the same actual count $J_T$ gives the gap $\Delta^o_{h,T,L}$. Put
+
+$$
+q_{\rm pre}=2/d,\qquad q_{\rm post}=2,\qquad
+\rho_T=C_0/\log T.
+$$
+
+For each fixed $a\in(0,1)$ and finite $\Lambda$, there are positive constants $c_a,C_a,C_{a,\Lambda},C_0$ such that, for sufficiently large $T$, all integers $L\ge1$, and $\lambda_T\le\Lambda$,
+
+$$
+\begin{aligned}
+c_a\Pr(J_T=2)L^{-q_o}
+&\le\Delta^o_{h,T,L}\le C_{a,\Lambda}L^{-q_o},\\
+\Pr(J_T=2)\bigl(c_aL^{-q_o}-C_a\rho_T^2\bigr)
+&\le\Delta^o_{T,L}
+\le C_{a,\Lambda}\bigl(L^{-q_o}+\rho_TL^{-q_o/2}\bigr).
+\end{aligned}
+$$
+
+Constants may depend on the fixed six primes and chosen record, but not on the encoder, $L,K_T,p_T$. If $p_T\to0$ and $\lambda_T\to\lambda\in(0,\infty)$, the actual optimal risks in both orders converge, for each fixed $L$, to their Haar–Poisson optimal risks. The limiting gaps, as functions of $L$, have order $\Theta_{a,\lambda}(L^{-q_o})$. In joint limits the same sharp orders hold throughout $L\le c(\log T)^d$ before the address and $L\le c\log T$ after it, for a sufficiently small fixed $c>0$. These ranges are sufficient conditions, without a necessity assertion.
+
+**Proof dependencies.** Address averaging first identifies the active phases and nondegenerate matrix. Haar likelihood densities then give the grid upper bound and the two-mark curvature lower bound. Finally, C.1 on a finite Fourier box and bounded-displacement jitter transfer the bounds to actual zeros. The upper bound below uses the active cosine coordinates.
+
+Write $X(u)$ for the active cosine vector. Under $H_0$, $Y$ is independent of phase. The likelihood ratio depends only on active cosines and $Y$, so averaging any ordinate encoder conditional on the active phase preserves its output laws under both hypotheses. Before the address this average is independent of $y$; afterward average separately for each $y$. The precise ordinate and extra phases are also ancillary given the active phase. This reduction holds at finite cutoff and does not require independent coordinates in the finite-height phase law.
+
+Under Haar, the active cosines are independent with density $f(t)=1/(\pi\sqrt{1-t^2})$, $-1<t<1$. Each nonzero $b_y$ has at least three coefficients of absolute value one, and $f\in L^{3/2}$. Two applications of Young's inequality give $f*f\in L^3$ and then $f*f*f\in L^\infty$. Convolving the remaining independent scaled arcsine terms, which are probability measures, preserves boundedness. The sum density has a positive lower bound on every compact interval inside its support: for a target $t$, choose the nonzero summands at interior points proportional to their support radii, let the first summands vary in a small box, and use the last to supply the remainder. Each density has a positive lower bound on these small intervals; a finite cover makes the bound uniform on a compact interval. Therefore $Z=\log r_Y(X)$ under $H_0$ has a bounded mixture density, positive uniformly on an interval about zero. Since $1-a>0$, the log and reciprocal changes of variables have bounded derivatives. Every sum of $m\ge1$ independent copies of $Z$ has density bounded by the same one-mark bound.
+
+Before the address, uniformly partition the active cosine cube into $n^d\le L$ boxes, with $n=\lfloor L^{1/d}\rfloor$. After the address, partition the bounded common range of $\log r_y$ into $L$ intervals. Testing with representatives of the boxes or intervals gives one-mark log error at most $C_a\delta$, where $\delta=L^{-1/d}$ before the address and $\delta=L^{-1}$ afterward. At count $m$, disagreement with the full test requires $|\sum Z_j|\le C_am\delta$. This band has $H_0$ probability at most $C_am\delta$, and the excess-risk integrand is $|e^{\sum Z_j}-1|/2\le C_am\delta e^{C_am\delta}$. Thus the conditional gap is at most $C_a^m m^2\delta^2$; the gap at $m=0$ is zero. Exact preservation of the one-mark test is unnecessary. The bound
+
+$$
+\mathbb E e^{tJ_T}\le\exp\{\lambda_T(e^t-1)\},\qquad t\ge0,
+$$
+
+sums these polynomial-times-exponential bounds uniformly, proving the Haar upper bound.
+
+Two retained marks give a quadratic penalty for erasing likelihood information. The matrix $K$ makes this a squared error in the active cosine coordinates before the address. After the address it is a squared error in one likelihood ratio. The full argument includes the Landau bound over the frequency box and the transfer to the finite roster. [Lower bounds and finite-height comparison](appendix-g-norm-five-zero-testing.md#ou-six-prime-address-cutoff-proof)
+
+**Oriented Hopf records and endpoints.** In the [bilateral Hopf cuts certificate](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bilateral-hopf-cuts), take $q=[1:2:3:4]$, unit pole $n=(1,2,0)/\sqrt5$, and read $g n\bar g/\|g\|^2$ for $g=(1+A)q(1-B)/4$. Exact integer comparison of all 2016 address pairs gives 64 distinct oriented records with minimum squared chord distance $2/375$. The record and bilateral address therefore determine each other, so the bilateral rates apply unchanged. In a separately specified report scheme with Euclidean chord error $\|z-y_s\|\le\varepsilon$ from the ideal unit vector $y_s$, nearest-ideal-vector decoding is correct on every trial when $\varepsilon<\sqrt{2/375}/2$: every pair of ideal vectors is farther apart than $2\varepsilon$. This is a finite-code geometric conclusion under that error scheme.
+
+The benchmarks throughout are Bayes experiments with the same visible record. They do not import guarantees for raw norm-five reports or derive a physical instrument from a mathematical record. At $a=0$ or with no retention, all risks are exactly $1/2$; if $\lambda_T\to0$ they tend to $1/2$. The theorem fixes $0<a<1$ and makes no uniform-constant assertion as $a\downarrow0$ or $a\uparrow1$; its proof does not cover the zero-likelihood endpoint $a=1$. At fixed finite $T$, enough labels to record every distinct ordinate give zero gap, so a uniform positive lower bound cannot extend to unrestricted $L\to\infty$. The randomized preparation makes no claim for arbitrary deterministic native sampling.
+
+## Mixing preparation while usually keeping the native address {#ou-one-zero-native-random-mixture}
+
+**MODEL / ARGUED** At each mark, draw a fresh independent hidden coin to select between the native deterministic selector and the affine randomized preparation above; its law is the same under both hypotheses. Each trial uses $s_0=\operatorname{sign}x$ under both hypotheses with probability $1-t$, and uses the displayed $P_i(s\mid u)$ with probability $t$, taking zero coordinates positive. Keep the six primes, literal gate signs, independent trials, common per-mark encoding kernels, and count mechanism. Fix the exact left trigram, right trigram, or bilateral sign record $Y$ throughout an experiment. The full benchmark still observes the same $(\gamma,Y)$.
+
+At $t=0$, the encoding orders simulate each other exactly and every label budget and count has risk $1/2$. At every fixed $t>0$, the positive-rate Haar–Poisson experiment retains the sharp pre-address exponents $L^{-2/3}$ on one side and $L^{-1/3}$ bilaterally, and the post-address exponent $L^{-2}$. In this positive-rate experiment, a quadratic coefficient uniform over $0<t\le1$ requires preserving the optimal one-mark decision first. The minimum pre-address budgets are $14$ on one side and $94572$ bilaterally. The post-address minimum is $2$. At or above the respective thresholds,
+
+$$
+\Delta^o_{h,L}(t)=\Theta_{a,d,\lambda}(t^2L^{-q_o}),
+\qquad q_{\rm pre}=2/d,\quad q_{\rm post}=2,
+\quad 0<\lambda<\infty.
+$$
+
+A fixed budget below threshold instead has gap $\Theta(t)$ as $t\downarrow0$. In the two-mark lower bound, the first nonmatching address's mass and the decision curvature supplied by the second mark each contribute one factor $t$. Finite height retains uniform bounds and the original sufficient label growth ranges. See [Appendix G's mixture analysis](appendix-g-native-random-mixture.md#ou-native-random-mixture) for the exact experiment, threshold proof, upper and lower bounds, and bounded-jitter transfer. The proved invertible oriented bilateral Hopf record is covered as well.
+
+**One side together with seed fidelity.** Change the visible record to $Y=(A,C)$, with $C=(1-d_H(A,B)/2)^2$, keeping the full $(\gamma,Y)$ benchmark with the same $Y$. The native matching score can now be negative. At $x=(e,e,e,9/10,-e,-e)$ with $0<e<1$ the native cell remains $((+,+,+),0)$, and its score is $\beta(11e/3-3/10)$, crossing zero at $e=9/110$. This signed native direction changes the coefficient in the mixing proportion. For fixed $0<a<1$ and any fixed positive Poisson rate, uniformly over all $0<t\le1$ and integers $L\ge1$,
+
+$$
+\begin{aligned}
+\Delta^{\rm post}_{h,L}(t)&=\Theta_{a,\lambda}(tL^{-2}),\\
+\Delta^{\rm pre}_{h,L}(t)&=\Theta_{a,\lambda}
+\bigl(\max\{tL^{-2},t^{11/6}L^{-1/3}\}\bigr).
+\end{aligned}
+$$
+
+The terms cross at $L\asymp t^{-1/2}$. The two-mark loss weights squared error in the native direction by $t$ and in the other five directions by $t^2$, giving a six-dimensional distortion matrix of determinant $\Theta(t^{11})$. After seeing $Y$, only a scalar needs encoding. The right side together with $C$ has the same rates, and the gap at $t=0$ is exactly zero. The [fidelity-mixture proof in Appendix G](appendix-g-native-random-mixture.md#ou-native-mixture-fidelity) gives constructive upper bounds, lower bounds with the actual $\Pr(J=2)$, and all proof dependencies. It also gives finite-height estimates for independent Binomial or Poisson counts with bounded mean. With two-mark mass bounded below, sufficient ranges preserving the orders are $L\le c\log T$ after the address and $L\le c\max\{\log T,t^{5/2}(\log T)^6\}$ before it. These additional results are written proofs within the preparation model, using the preceding frozen RH and Landau inputs for the arithmetic part.
+
+**The distinction for arbitrary address coarsenings.** For any $Y=f(s)$, take $b_y=\mathbb E[s\mid y]$ under uniform addresses. The native score $\beta b_{f(\operatorname{sign}x)}\cdot x$ is nonnegative throughout the cosine cube exactly when each coordinate in every fiber is fixed to one sign or exactly balanced. A coordinate that varies without balancing lets its minority sign dominate in magnitude, producing a negative native direction. The same fiber also has a positive native patch. Under Haar phases and a fixed count law with $\Pr(J=2)>0$, these give a genuine fixed-budget $\Theta_L(t)$ loss in both orders, even after preserving one-mark signs.
+
+When the nonnegative criterion holds and the partition is informative, put $V=\operatorname{span}\{b_y\}$ and $d=\dim V\ge1$. Every phase law has an $O(t^2)$ upper bound for $L\ge N(f)$ before the address and $L\ge2$ after it, where $N(f)$ counts the open chambers of the nonzero-row hyperplanes in $V$; these are the respective exact sign thresholds. At these budgets, apart from exact one bit, the sharp positive-rate Haar–Poisson orders are $t^2L^{-2/d}$ before the address and $t^2L^{-2}$ after it. Exact one bit $f(s)=s_1$ instead has $\Theta(t^3L^{-2})$ in both orders for $L\ge2$. It has the same $K=e_1e_1^\top$ as $f(s)=(s_1,s_2s_3)$, but the latter has positive nonmatches and recovers the quadratic coefficient. Parity $s_2s_3$ alone is completely blind, with $d=0$ and every risk gap zero. [Appendix G's classification of all partitions](appendix-g-native-random-mixture.md#ou-native-mixture-partitions) gives exact chamber thresholds, joint signed rates, the probability-aware binning proof, and finite-height ranges. It retains the actual count factors and requires no globally bounded score density.
+
+**Reading two divisibility flags together.** The unit-seed mod-four passage flag is blind on its own, but it can be paired with eligibility of the fixed-background singleton instruction $[1/D(s)]$ on the same six-prime address. At background $n=13$, the other five primes are missing: eligibility alone reads their combined phase direction, while the joint record also reveals the prime-$13$ direction, raising the rank from one to two. With exactly one missing prime the rank stays one, but native mixture risk changes from the single bit's $t^3L^{-2}$ to the joint record's $t^2L^{-2}$ for $L\ge2$. The [divisibility-flag classification in Appendix G](appendix-g-native-random-mixture.md#ou-native-mixture-divisibility-flags) gives guard semantics, fibers, scores, sign budgets and finite-height conditions for every missing-prime case; each experiment uses its full benchmark with the same record.
+
 ## One and two orthogonal updates prepared from the same zero {#ou-one-zero-native-axis-ticks}
 
 `MODEL` Fix the ray $[q]$ of a nonzero integer quaternion. In the 12-bit little-endian catalogue, the consecutive three-bit blocks control left beat one, left beat two, right beat one and right beat two. A set bit selects a minus sign. Use the depth-two native addresses $450,452,449$. Their right factors are the real-unit ray and their left factors are the rays of $i,j,k$, respectively. At each update multiply the current representative on the left by the chosen coordinate unit. One positive ordinate supplies the prime-2 phase $x=\{\gamma\log 2/(2\pi)\}$ for a whole trajectory. Divide the circle into six equal half-open intervals to choose an ordered distinct pair $(a,b)$ in lexicographic order. At each subsequent decision the first fraction $r$ of the current interval returns to the axis used two positions ago, and the remaining fraction $1-r$ selects the third axis. Continue within the chosen subinterval. Under uniform phase the return decisions are independent, with $0\le r\le1$. [Bilateral address encoding](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py) [Gate addresses, conditional intervals and product convention](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/phase-word-horizon.md)
