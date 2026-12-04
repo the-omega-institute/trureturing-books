@@ -102,9 +102,52 @@ $$
 
 对七个基态分别测母标签，见到一次错标即拒绝。若 $p>c\delta^4$，每个设置取 $O(\delta^{-4}\log(1/\alpha))$ 次调用就可将漏检概率压到 $\alpha/2$。对等幅输入用前述 Pauli 层析把 Frobenius 误差控制在 $c'\delta^2$ 以内，失败概率至多 $\alpha/2$。布居是输出的线性函数，平方模读数有上面的 Lipschitz 界，因此可将 $u,q$ 的估计与常数倍 $\delta^2$ 的阈值比较。适当选择小常数，使通过时 $p^{1/4}+\sqrt u+q<\delta/C_{d,h}$，即得上界。
 
-下界需要让七个基态的**整个输出**都无法区分。用前述二分量的子槽与环境表示，取 $\lambda=(2/3,1/3)$、$x_s=\sqrt{\lambda_s}$、$k=(1,-2)$ 和 $z_s=x_s(\sqrt{1-k_s^2t^2}+ik_st)$。因 $\sum_s\lambda_s k_s=0$，$\langle z,x\rangle$ 为正实数。设 $c=1/\langle z,x\rangle$、$f=cx-z$、$b=\sqrt{2-c^2}$。有 $z\perp f$ 和 $\|f\|^2=c^2-1$。等距嵌入将 $|0\rangle$ 送到 $|0\rangle z$，将 $|m\rangle$ 送到 $|0\rangle f+|m\rangle b x$，其余 $|i\rangle$ 送到 $|i\rangle x$。弃去环境后，七个基态的输出与精确信道 $R\mapsto R\otimes\operatorname{diag}(\lambda)$ 完全相同。等幅输出的子态也相同，母态纯振幅却在 $0,m$ 处分别由 $1/\sqrt d$ 变为 $c/\sqrt d,b/\sqrt d$。两种母态的重叠为 $\gamma=(d-2+c+b)/d$，且 $1-\gamma=((c-1)^2+(b-1)^2)/(2d)=\Theta(t^4)$，因为 $c=1+t^2+O(t^4)$。
+**随精度重选至多八种纯态，能否赶上九设置？** 每档 $\delta$ 均可预先重选列表，随后独立制备各个探针，最终允许集体测量。下面对所有列表给出一致的 $\Omega_d(\delta^{-5/2}\log(1/\alpha))$ 调用数下界。一个已知八设置方案的上界为 $O_d(\delta^{-4}\log(1/\alpha))$。八设置最佳精度指数在 $[5/2,4]$ 内，确值仍待确定。九设置仍是达到二次精度指数的最小数目。
 
-将均匀输入的第 $m$ 个振幅乘 $i$，理想读数仍均匀。第零行向量变为 $z+if$，其导数为 $((1+i)k_sx_s)_s$。该行 Gram 矩阵导数是 $D=\operatorname{diag}(2k_s\lambda_s)$，其余行的一阶导数均为零。代入前面的行概率求导式，以 $H=\operatorname{diag}\lambda$ 得 $(d-1)\operatorname{tr}(HD)/(d^2\operatorname{tr}(H^2))=7/80$。故可取 $t$ 为 $\delta$ 的固定常数倍，使此输入的误差至少为 $\delta$。对任何 $N$ 次预定乘积输入，两种量子输出的迹距离至多 $\sqrt{1-\gamma^{2N}}$。要使两类错判各至多 $\alpha$，任何最终的集体测量都需要此数至少为 $1-2\alpha$，这给出相同的调用数下界。
+若探针张成真子空间，前述捏合给出完全相同的探针输出。其全态误差在子空间的选择上有一致正下界：固定非平凡秩的正交投影构成紧集，归一化读数的分母有一致正下界，故全态误差是投影的连续函数。它在每个投影上为正，且非平凡秩只有有限种。空列表可任选一个这样的投影。其余情形取列表中的 $d=8$ 个独立单位向量 $v_i$。沿其余向量向 $v_i$ 作投影，再除以算子范数，写成 $L_i=v_i u_i^*$，其中 $u_i$ 是单位向量、$\operatorname{tr}(L_i)>0$，每个探针都是每个 $L_i$ 的实特征向量。记 $m=\max_{i,a\ne b}|(L_i)_{ab}|$。下文 $m$ 衡量投影偏离计算坐标轴的程度。
+
+若 $m$ 小，选 $a$ 使 $|(v_i)_a|\ge1/\sqrt d$，则其余 $|(u_i)_b|\le\sqrt d\,m$，所以 $|(u_i)_a|\ge1/2$，继而其余 $|(v_i)_b|\le2m$。因迹为实数，第 $a$ 个对角元的虚部绝对值至多为其余对角元绝对值之和，即 $O_d(m^2)$。每个 $L_i$ 因此距实对角矩阵 $\operatorname{Re}\operatorname{diag}(L_i)$ 至多 $C_dm$，增大常数即可覆盖所有 $m$。若 $m=0$，计算基捏合对探针完全不可见。
+
+第一种扰动是对母态施加 $(1-w)R+w\operatorname{diag}(R)$ 后附相同子态。与精确设备相比，等幅态的对角母胞总概率从 $1/d$ 变为 $1/[1+(d-1)(1-w)^2]$，零点导数为 $2(d-1)/d^2$。取 $w$ 为适当常数倍的 $\delta$。每个探针与其原态的保真度平方为 $1-w(1-\sum_a|(v_i)_a|^4)\ge1-C_d\delta m^2$。用前述乘积输出迹距离判别界，所需调用数至少为常数倍的 $(\delta m^2)^{-1}\log(1/\alpha)$。
+
+第二种扰动用达到 $m$ 的 $L=L_i$ 与两个子标签。取 $\lambda=(2/3,1/3)$、$k=(1,-2)$，定义
+
+$$
+ J_s=e^{ik_stL},\qquad B=\Bigl(\sum_s\lambda_sJ_s^*J_s\Bigr)^{-1/2},
+ \qquad \Phi_t(R)=\sum_s\lambda_sJ_sBRBJ_s^*\otimes |s\rangle\langle s|.
+$$
+
+该信道保迹，$\Phi_0(R)=R\otimes\operatorname{diag}(\lambda)$ 精确。把 $L$ 换成实对角 $D=\operatorname{Re}\operatorname{diag}(L)$ 时，各 $J_s$ 均为对角幺正，故 $B=I$，各时刻的母胞律均精确。一般地，在一致的小区间 $|t|\le t_0$ 内有 $\|B-I\|\le C_dm t^2$。事实上 $\sum_s\lambda_sJ_s^*J_s$ 在 $t=0$ 取 $I$，其一阶导数因 $\sum_s\lambda_s k_s=0$ 消失。二阶导数由指数级数在有界矩阵集上对 $L$ 一致 Lipschitz。在 $D$ 处二阶导数恒为零，故比较后积分两次，再在 $I$ 附近取逆平方根即得估计。若探针满足 $Lv=\ell v$，在每支的净化环境去除相位 $e^{ik_st\ell}$，输出净化与精确净化相距至多 $C_dm t^2$，根保真度至少为 $1-C_dm^2t^4$。
+
+量化这种扰动在其他输入上的行误差。对纯态 $\psi$ 写 $p_a=|\psi_a|^2$、$g_a=-2\operatorname{Im}(\bar\psi_a(L\psi)_a)$ 及 $z_a=g_a-p_a\sum_b g_b$。因为 $B'(0)=0$，去除标签权重后的布居为 $p_a+k_stg_a+O_d(t^2)$。将各支的布居乘积按 $\lambda_s^2$ 加权，再除以总权重，得第 $a$ 行概率导数为 $(2/5)z_a$，其中 $2/5=\sum_s\lambda_s^2k_s/\sum_s\lambda_s^2$。量 $P(L)=\max_{a,\psi}|z_a|$ 是矩阵实向量空间上的半范数。若它为零，取 $\psi_a=\rho$、$\psi_b=e^{i\varphi}\sqrt{1-\rho^2}$，令正 $\rho$ 趋零，则 $z_a/\rho\to-2\operatorname{Im}(L_{ab}e^{i\varphi})$。取遍相位便知每个非对角元为零。在商空间上用有限维范数等价性，遂有 $P(L)\ge c_d m$。行概率的二阶 $t$ 导数对 $\|L\|\le1$ 一致 Lipschitz 于 $L$，因为矩阵指数、$I$ 附近的逆平方根与纯度至少 $1/(2d)$ 的归一化均在此处光滑有界。与实对角 $D$ 的精确概率作比较，泰勒余项至多为 $C_dm t^2$。故取 $t_0$ 充分小时，全态误差至少为 $c'_dm t$。
+
+当 $m\ge C_d\delta$，取 $t=\delta/(c'_dm)$。每个探针的净化重叠至少为 $1-C_d\delta^4/m^2$，故调用数至少为常数倍的 $m^2\delta^{-4}\log(1/\alpha)$。这同时给出每张非退化固定列表的四次方下界。与第一种扰动的下界取几何平均即得一致的精度因子 $\delta^{-5/2}$。当 $0<m<C_d\delta$，第一种扰动已给出 $\delta^{-3}$ 阶下界。七个基态加等幅态的导数实例也可用同一公式核算：先取未归一化的投影 $L=(\sum_a|a\rangle)\langle7|$，给等幅输入的标签 $7$ 乘相位 $i$，有 $g_a=-2/d$（$a\ne7$）、$g_7=0$，行 $7$ 概率的导数为 $7/80$。[固定列表的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423500378) · [允许重选列表的一致下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423971945)
+
+### 保留参考寄存器时，一种探针够不够？ {#sec-klein64-reference-probe}
+
+若能在测量时保留参考寄存器，每次都可制备同一已知的系统与参考联合纯态。信道只作用于八维系统。设系统边缘态的最小特征值为 $\eta$，也就是最小施密特权重（施密特系数的平方）。实验要判别所有母胞概率都正确的信道，以及在某个输入上母胞总变差误差至少为 $\delta$ 的信道。各次独立制备，允许对所有输出做联合测量。对充分小的 $\delta>0$ 及 $0<\alpha\le1/4$，若 $\eta>0$，使两侧误判概率都至多为 $\alpha$ 的最少信道使用次数满足
+
+$$
+N=\Theta\!\left(\frac{\log(1/\alpha)}{\eta\,\delta^2}\right).
+$$
+
+常数对所有探针一致。若 $\eta=0$，存在两种给出完全相同探针输出的信道，却能在其余输入上产生固定正误差。故用一种纯态设置完成这项校准恰需满施密特秩。八维最大纠缠探针有 $\eta=1/8$。满秩探针携带整个信道信息的性质也用于辅助过程层析。[D’Ariano 与 Lo Presti 的过程层析](https://arxiv.org/abs/quant-ph/0211133)
+
+**充分预算。** 记 $d=8$、子槽维数 $h=2$。在已知的施密特基中，对参考寄存器施加对角过滤算子，沿第 $i$ 个分量的振幅乘以 $\sqrt{\eta/\lambda_i}$，其中 $\lambda_i$ 为相应权重。参考边缘态由保迹性保持，每次成功概率恰为 $d\eta$。成功的输出等于向信道输入最大纠缠态所得的归一化 Choi 态 $J$，用已知基来表示。给定成功次数，对应的输出相互独立。二项分布的尾界表明，上式的次数取足够大的常数倍，就可以错误概率至多 $\alpha/3$ 收到足够的成功样本。用固定维数的 Pauli 层析，可使 Choi 态的 Frobenius 估计误差为足够小的常数倍 $\delta$，失败概率也至多 $\alpha/3$。[局部纠缠浓缩](https://arxiv.org/abs/quant-ph/9511030) · [投影最小二乘层析](https://arxiv.org/abs/1809.11162)
+
+用输入 $R$ 的转置与 $J-J'$ 在输入指标上收缩，得到两种输出之差，其 Frobenius 范数至多为 $d\|J-J'\|_F$，因为 $\|R\|_F\le1$。每个输出 $\sigma$ 都有 $\|\sigma\|_F\ge1/\sqrt{dh}$。两归一化矩阵 $\sigma/\|\sigma\|_F$ 的距离控制其块平方概率的总变差，故读数差至多为 $2d\sqrt{dh}\|J-J'\|_F$。若某输入上的误差达到 $\delta$，该信道的 Choi 态到全域合法 Choi 态的紧集至少相距 $\delta/(2d\sqrt{dh})$。按估计态到此集合的距离作阈值判别即可。
+
+**必要预算。** 取最小权重的一个系统本征投影 $P=vv^*$，其中 $\|v\|=1$。设两个子位标签的权重为 $u=(2/3,1/3)$，相应系数为 $k=(1,-2)$。比较合法信道 $\Phi_0(R)=R\otimes\operatorname{diag}(u)$ 与
+
+$$
+B=(I+2t^2P)^{-1/2},\qquad
+A_s=\sqrt{u_s}(I+k_stP)B,\qquad
+\Phi_t(R)=\sum_s A_s R A_s^*\otimes |s\rangle\langle s|.
+$$
+
+等式 $\sum_s u_s k_s=0$ 和 $\sum_s u_s k_s^2=2$ 保证 $\sum_s A_s^*A_s=I$。将子位标签同时复制到环境可得两种探针输出的一对纯化，其内积为 $\gamma=1-\eta+\eta/\sqrt{1+2t^2}$。因此 $N$ 次输出之间的迹距离至多为 $\sqrt{1-\gamma^{2N}}$。当 $\eta=0$ 时，两种输出对任意次数都一样。
+
+为核对 $\Phi_t$ 在其他输入上产生多大偏差，取纯态 $\psi$，令 $p_a=|\psi_a|^2$、$g_a=2\operatorname{Re}(\overline{\psi_a}(P\psi)_a)$。由各标签上单行的平方权重求和并归一化，第 $a$ 行概率在 $t=0$ 的导数是 $(2/5)(g_a-p_a\sum_b g_b)$。若括号对所有输入和行均为零，取仅在 $a,b$ 两坐标非零的向量，令 $|\psi_a|$ 趋零并改变另一坐标的相位，可知 $P_{ab}=0$。再取两坐标等幅的向量，可知所有对角元相等，这与八维空间中 $P$ 的秩为一矛盾。秩一投影组成紧集，输出纯度有统一正下界，所以最大一阶偏差有统一正下界，泰勒余项一致为 $O(t^2)$。取 $t$ 为 $\delta$ 的适当常数倍，就有一行的偏差至少为 $\delta$。两侧误判至多 $\alpha$ 需要迹距离至少为 $1-2\alpha$，将上面的 $\gamma$ 代入即得次数下界。
 
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
 

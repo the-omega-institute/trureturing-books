@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "66269ea191254266786a24ec3cccb99aa65481c0",
-  "pinned_at": "2026-12-04T20:57:52Z",
+  "pinned_at": "2026-12-04T21:27:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1140,6 +1140,19 @@
       "statement_id": "sha256:2f5a10953902fab9ca33b0aab23e65a8f9ab83cebaa6eba8879ecdbd10dad122",
       "line": 114,
       "signature": "theorem critical_window_off_mass {a : ℝ} (ha : 1 ≤ a) {g : ℝ → ℝ} (hg : Measurable g) {M : ℝ} (hM : ∀ u, 0 ≤ u → |g u| ≤ M * exp (2*u)) : let k"
+    },
+    "D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol.sharp_four_probe_symbol_floor": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandFourProbeSharpSymbol.sharp_four_probe_symbol_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:e15faa10c9935c5df6c0f96029488d4cda3f974c28dad894172e89138776e2b4",
+      "line": 283,
+      "signature": "theorem sharp_four_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol.sharp_symbol_floor": {
       "module": "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol",
@@ -15578,6 +15591,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization": {
+      "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
+      "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelity.characterization",
+      "kind": "theorem",
+      "statement_id": "sha256:50616cd44630b681df7720edb30ccae913d8e1b898106a7821d2dfae4f12267b",
+      "line": 301,
+      "signature": "theorem characterization : HalfFidelityLaw (quadraticProbe (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Orthogonality/RationalSixAxisCover.rational_six_axis_open_cover": {
       "module": "D5/S3/Geometry/Orthogonality/RationalSixAxisCover",
       "name": "D5.S3.Geometry.Orthogonality.RationalSixAxisCover.rational_six_axis_open_cover",
@@ -18354,6 +18380,32 @@
       "line": 214,
       "signature": "public theorem mixed_gram_ratio_gap_eq_iff_overlaps (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) : let N",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_purity",
+      "kind": "theorem",
+      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
+      "line": 144,
+      "signature": "theorem two_sheet_purity (r : ℚ) (M : State) (k : ℕ) : let N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.uniform_gate_twirl": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.uniform_gate_twirl",
+      "kind": "theorem",
+      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
+      "line": 42,
+      "signature": "theorem uniform_gate_twirl (X : Mat) : gateMean X = (X.trace / 4) • (1 : Mat)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ]
     },

@@ -46,6 +46,26 @@ $$
 
 `ARGUED` 相位取四次单位根时，联合最优成功率为 $1/2+D/16$；相位只取实符号时为 $1/2+3D/32$。设 $d_{ik}=s^2-s^{|i\oplus k|}$（$i\ne k$），$d_{ii}=0$。四次单位根平均后只留下交换项 $|i,j\rangle\langle j,i|$，其系数为 $d_{ij}/64$，各二维块的迹范数之和为 $D/4$。实符号另外保留由 $|i,i\rangle$ 张成的正交块，其元素为 $d_{ik}/64$，迹范数为 $D/8$。在 $s=1/2$，两种参照的成功率分别为 $135/256$ 和 $277/512$；若重新独立抽取参照的相位，两者都回到 $1/2$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7409420386)
 
+<a id="mirror-arc-qomega-glimpse-endpoint-directions"></a>
+
+**同一时刻出发和抵达，只看一次中途方向能辨出绕行吗？** `MODEL` 在单位八分球上从 $x=e_1$ 去 $y=e_3$。直达路匀角速走一段四分之一圈，绕行路在 $t=1/2$ 经过 $e_2$，角速加倍，两路都在全局比较时刻 $t=1$ 抵达。给每路相等先验，把中途方向 $u$ 或 $v$ 编为一个纯量子比特的布洛赫向量。沿用[共同隐藏旋转](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-ordered-octant-chirality)，对三个方向一起均匀施加 $24$ 种保向坐标旋转。中途样本单独平均为 $I/2$。另备两个同标架比特分别编码已知的出发方向和抵达方向。
+
+`ARGUED` 置 $a=x\cdot(u-v),\ b=y\cdot(u-v),\ c=\det[x,u-v,y]$。以出发比特、样本、抵达比特为序，两密度矩阵之差乘 $24$ 后有四重本征值 $a+b$ 和两个二重本征值 $-a-b\pm R$，其中 $R=\sqrt{4(a^2-ab+b^2)+3c^2}$。三者的最优联合成功率为 $1/2+(a+b+R)/24$，只保留出发比特时为 $1/2+a/8$。前半程取 $\alpha=\pi t/2$，有 $a=\cos\alpha-\cos2\alpha,\ b=\sin\alpha,\ |c|=\sin2\alpha$。三者都随 $t$ 增大，成功率对三者都单调不减。后半程由时间反演交换 $a,b$，故中点最佳。此时两端参照给 $1/2+(\sqrt2+\sqrt5)/24$，仅用出发参照给 $1/2+1/(8\sqrt2)$。这里相等的是指定的全局比较时长，样本比特编码当时所处的方向，联合测量据此猜测路线。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7409578820)
+
+<a id="mirror-arc-qomega-prime-time-glimpse"></a>
+
+**若观察者连采样时刻也不知道，哪个素数时钟最能增强辨路？** `MODEL` 在[两端参照实验](#mirror-arc-qomega-glimpse-endpoint-directions)中选定整数 $m\ge2$，从 $0<|\gamma|\le T$ 的零点纵坐标按重数、等符号概率抽样，两条路径都在 $t=\{\gamma\log m/(2\pi)\}$ 时被采样。置 $A(t)=(\cos(\pi t/2)+\sin(\pi t/2)-|\cos\pi t|)/2,\ C(t)=|\sin\pi t|$，上划线表示对隐藏时刻取均值。对两个平均态的最优辨别率是 $P_m=1/2+(2\bar A+\sqrt{4\bar A^2+3\bar C^2})/24$，均匀采样给 $P_0=1/2+1/(4\pi)$。
+
+`ARGUED` 以[本书的经典 RH 声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)和 [Ford–Zaharescu 推论 5](https://arxiv.org/abs/math/0405459) 作用于上述绝对连续周期函数。固定 $m$，令 $N(T)$ 计正纵坐标，则 $P_m=P_0+(T/N(T))K_m+o_m(T/N(T))$。若 $m=p^j$，系数是 $(\log p)/\pi^2$ 乘以正项级数 $\sum_{k\ge1}m^{-k/2}[1/(4(16k^2-1))+(1-(-1)^k)/(8(4k^2-1))]$。有两个不同素因子的整数给 $K_m=0$。固定素数时各项随 $j$ 递减，对 $x\ge11$ 各 $(\log x)x^{-k/2}$ 也递减。对 $2,3,5,7,11$ 的区间比较给出唯一最大系数 $K_7=0.0076678337$（四舍五入）。
+
+`NUM` 将数表前十万个正纵坐标与负值配对，在每项 $\pm3\cdot10^{-9}$ 的输入包络下，得到 $P_7=0.585322422,\ P_6=0.579572661$，两个读数的半径均小于 $10^{-9}$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7409630992)
+
+<a id="mirror-arc-qomega-centroid-orientation-census"></a>
+
+**在三级原胞的哪些重心上，观察者应当换一个测量方向？** `MODEL` 使用[局部镜像读数的最优界](#mirror-arc-qomega-mixed-separable-mirror)，在轴排列为偶的 $12$ 种旋转中均匀抽样。对三个不同重心射线，把其方向列作矩阵 $V$。写 $q=|\det V|/\operatorname{per}V$。重心具有正的整数坐标，逐列单位化的因子在分子、分母中消去。三个位点各取一条不同坐标轴优于都取同一条体对角线的条件是 $3(1+q)^2>4$。在共面情形，$d=0$，归一化积和式为正；[纯积和式的乘积测量界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7408967175)为 $2/\sqrt3$，同沿体对角线取到该值。临界值 $2/\sqrt3-1$ 无理，故这批重心没有平局。
+
+`NUM` 按整数中点递归三次，以三顶点之和标记每个重心，再用六项整数乘积分别求行列式与积和式。在 $\binom{64}{3}=41664$ 组中，$25760$ 组由三坐标轴取胜，$15904$ 组由公共体对角线取胜，后者包含全部 $684$ 组共面三元组。取保留顶点分支为 $0,1,2$，中央分支为 $3$。将中央子胞的顶点依次取为 $(U,V,W)=(a+b,b+c,c+a)$。体对角线取胜侧最靠近阈值的是 $q=28/181$，例如 $010,211,300$。坐标轴取胜侧最靠近阈值的是 $q=37/239$，例如 $001,211,330$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7409245011)
+
 ## 时钟与退相干
 
 <a id="mirror-arc-qomega-parity-dephasing-agreement"></a>
@@ -148,6 +168,87 @@ $$G_T=I_{64}-\frac{T}{2\pi N}\sum_{p\in P}\frac{\log p}{\sqrt p}F_p+O_P\big(\log
 
 若另备一份相同的 $q$ 作观察者参照，最优最坏输入成功率升至 $7/12$。在两份寄存器上测量由矩阵 $L_pR_b/2$ 展平得到的正交归一基，其中 $L,R$ 表示左、右乘法，$p\in\{1,I,J,IJ\}$，$b\in\{1,i,j,k\}$。对于每个 $q$，$b=1$ 的概率为 $1/4$，此时 $p=g$。其余情况下 $p\ne g$，每个这样的 $p$ 的总概率均为 $1/4$。在相容的路线中均匀猜测，成功率为 $1/4+(1/2+1/2+1/3)/4$。最优性可由上述 $24$ 态平均验证：三种平均态在同一测量基中对角化，$b\ne1,\ p\ne g$ 的每格概率为 $1/12$，逐格取最大似然即得同一上界。若要求每次给出的路名绝对正确并允许弃答，最优可报出路名的概率为 $1/4$。两寄存器的联合测量可以扰动后续轨道。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7412461914)
 
+<a id="mirror-arc-qomega-purity-helstrom-threshold"></a>
+
+**对角纯度刚降到四分之一以下时，两个去相干信道至少有多容易分辨？** `MODEL` 沿用[八槽纯态的两种去相干](#mirror-arc-qomega-purity-forces-route-difference)。固定 $0<s<1$，全局信道以 $s^2$ 保留非对角元，局部信道对汉明距离 $j$ 以 $s^j$ 保留。不加辅助系统，两种信道等先验。取 $C=\sum_i p_i^2$，$\delta=1/4-C$，$g=s(1-s)$，$D=3+s^2$。在给定 $C$ 的全部纯输入中，记两输出迹距离的最小值为 $T_{\min}$。相应的最小最优成功率为 $1/2+T_{\min}/2$。
+
+`ARGUED` 在 $0\le\delta\le1/20$ 上，令 $t_0=(1-\sqrt{1-20\delta})/5$，有
+
+$$
+g\sqrt{D\delta/2}\le T_{\min}\le \frac g2\sqrt{Dt_0(1-t_0)}.
+$$
+
+按互补位串配对奇偶两组的四个槽，记两组概率向量为 $p,q$。输出差的两个对角块为零。去掉输入相位后，非对角块可取 $gB$，其中 $B=\operatorname{diag}(\sqrt p)M\operatorname{diag}(\sqrt q)$，$M=J-(1+s)I$，$J$ 为四阶全一矩阵。迹距离为 $g\|B\|_*$，这里核范数是奇异值之和。核范数至少为弗罗贝尼乌斯范数，代入已有的希尔伯特–施密特距离界即得下界。主奇偶组的四个槽各取 $(1-t_0)/4$，另一组只取一槽 $t_0$，则 $B$ 只有一个非零列，给出上界。于是 $C$ 从下方趋近 $1/4$ 时，最小迹距离的首项恰为 $g\sqrt{D\delta/2}$。
+
+还能求出平方迹距离的下一项。设较小奇偶组的总概率为 $t$，$q=tv$，$p=(1-t)u+z$，$u=(1/4,1/4,1/4,1/4)$，$Q=\|v\|^2$，$k=1-s^2$。纯度给出 $\delta=t/2-(1/4+Q)t^2-\|z\|^2$。逐项配方得
+
+$$
+\|B\|_F^2-\frac D2\delta=\frac D2\left\|z-\frac{kt}{D}(v-u)\right\|^2+
+\frac{4(1+s^2)}{D}t^2(Q-1/4).
+$$
+
+对达到首项的一列输入，$\|B\|_F^2\ge s^2t(1-t)$，故 $t=O_s(\delta)$ 并且 $z\to0$。由 $M$ 各列的平方和均为 $D$，有 $\|B\|_F^2/t\to D/4$。结合 $t\ge2\delta$ 和首项上界，得到 $t/\delta\to2$，且核范数与弗罗贝尼乌斯范数之比趋于一。对 $v$ 的每个极限点 $v_*$，矩阵 $M\operatorname{diag}(\sqrt{v_*})/2$ 因而为秩一。$M$ 可逆，故 $v_*$ 只占一个槽，$Q\to1$。舍去上式中的平方项便得下侧二次系数。取 $v$ 恰为单槽概率向量，并使 $z=kt(v-u)/D$，则 $B$ 为秩一且平方项消失。对充分小的 $\delta>0$，取上述纯度方程的小正根即得匹配上界：
+
+$$
+T_{\min}^2/g^2= D\delta/2+12(1+s^2)\delta^2/D+o_s(\delta^2).
+$$
+
+较小组内的概率集中于一个槽是首项最优的必要条件。主组四个槽的轻微偏置还可达到第二项。[有限上界及推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7409704701)
+
+<a id="mirror-arc-qomega-proper-clock-rest-intervals"></a>
+
+**在每个采样点都对准的两只钟，中间最多还要偏离多少？** `MODEL` 采用[一次与两次正交路的静态乘积度规](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-orthogonal-clock-match)，沿指定路径向前运动。两路长度为 $1,2$，总坐标时长 $17/4$，终点固有时都是 $15/4$，速度不超过 $4/5$。长路饱和严格凹的钟速函数的詹森上界，速度恒为 $8/17$。短路饱和弦下界 $\sqrt{1-v^2}\ge1-v/2$，只能静止或以 $4/5$ 运动，静止总时长为 $3$。
+
+`ARGUED` 若短路至多静止 $n\ge1$ 段，能达到的最小全程最大钟差为 $3/(17n)$。各静止段的钟差增量总和是 $6/17$；若全程绝对差不超过 $E$，每段最多增加 $2E$。将总时长等分为 $n$ 段，每段先行 $5/(8n)$、停 $3/n$、再行 $5/(8n)$，钟差依次达 $-3/(17n),+3/(17n),0$，恰好达到下界。偶数 $n$ 时，在两钟同读 $15/8$ 的中点，短路到达弧的角平分方向，长路到达正交顶点。[一次方向采样](#mirror-arc-qomega-glimpse-endpoint-directions)的两端参照实验因此仍有 $1/2+(\sqrt2+\sqrt5)/24$ 的辨路成功率。随着 $n$ 增大，两只钟可以一致逼近。同一对绝对连续的钟若处处相等，导数几乎处处相等就迫使两路长度相同。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7409681284)
+
+<a id="mirror-arc-qomega-half-turn-prime-products"></a>
+
+**四拍共享同一个零点时会记录哪种乘积？** `MODEL` 数据初态取单位实向量，终测投影到这条数据射线。采用有经典零点寄存器的制备，固定实矩阵 $J^\top=-J, J^2=-I$，两方向的条件概率为 $(1\pm\cos(\gamma\log m_j))/2$。给每一拍的半步门 $U_s=(I+sJ)/\sqrt2$ 选一个整数标签 $m_j>1$。观察者先从高度 $T$ 内带重数的正零点纵坐标均匀抽一个 $\gamma$ 供各拍共享。给定 $\gamma$，各拍独立抽正负方向，条件均值为 $\cos(\gamma\log m_j)$。`ARGUED` 在偶数拍 $n$ 后，将数据投回起始射线的概率为
+
+$$
+P=\tfrac12+\frac{(-1)^{n/2}}{2^{n+1}}\sum_{\epsilon\in\{\pm1\}^n} C_{\prod_jm_j^{\epsilon_j}},\qquad C_x=\frac1{N(T)}\sum_{0<\gamma\le T}\cos(\gamma\log x).
+$$
+
+这是因为平面上各次转动的角度相加，而 $e^{i\pi s/2}=is$。取共轭零点不改变读数。由[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 将零点实部定为 $1/2$，再用[锐截断兰道和](appendix-c.md#尖截断的陆道和)，各固定 $x>1$ 的 $C_x$ 趋于零，$C_1=1$。
+
+四个标签取 $2,3,5,30$ 时，正负乘积两两互逆，回返率为 $1/2+\sum_{d\mid30}C_{d^2}/16$。极限是 $9/16$，首项修正为 $-T(\log(2)/2+\log(3)/3+\log(5)/5)/(32\pi N(T))$，余项 $O(\log^2(3T)/N(T))$。末标签改为 $31$ 后，极限降到 $1/2$，所有乘积也都避开整数素幂的首项。以表列前十万个正纵坐标计算，两组回返率依次约为 $0.55481698$ 和 $0.50004015$。这里能读出 $2\cdot3\cdot5=30$，依赖于四拍共享同一纵坐标。 这里 $C_x=C_{1/x}$，$x=1$ 单列。对 $r=\max(x,1/x)>1$，冯·曼戈尔特权只在整数素数幂上非零。标签 $31$ 给出八个互逆对代表 $31d^2/30$（$d\mid30$），各计两次。七个是非整数，唯一整数 $930=2\cdot3\cdot5\cdot31$。因此固定这组标签有 $P_{31}(T)=1/2+O(\log^2(3T)/N(T))$。若各拍独立重抽零点，两组标签的初始射线回返率都趋于 $1/2$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407745268)
+
+<a id="mirror-arc-qomega-clock-resolution-arithmetic"></a>
+
+**同一素数时钟在不同时间分辨率下会给出相反偏差吗？** `MODEL` 取[最小最大钟差日程](#mirror-arc-qomega-proper-clock-rest-intervals)的 $n$ 个静止段。给定整数 $m\ge2$，以正负配对、按重数均匀抽取的零点纵坐标设置归一化采样时刻 $u=\{\gamma\log m/(2\pi)\}$。带符号钟差在 $u\mapsto1-u$ 下反号，每个有限截断的均值都为零。读其绝对值则得到 $H(\{nu\})/n$，其中 $d=\min(w,1-w)$，$H(w)=\min(6d/5,(1/2-d)/2)$。均匀时刻给出的绝对钟差均值为 $3/(34n)$。
+
+`ARGUED` 对 $k\ge1$，$H$ 的余弦系数为 $H_k=-[12/5+(-1)^k-(17/5)\cos(5\pi k/17)]/(4\pi^2k^2)$。在[经典 RH 输入](lean:D5/S3/Zeros/GRH.riemannHypothesis)下将 [Ford–Zaharescu 推论 5](https://arxiv.org/abs/math/0405459) 用于这个分段线性的连续函数。固定 $m=p^j,n$，均匀均值的首项修正为 $(T/N(T))L_{m,n}$，其中 $N(T)$ 计正纵坐标，$L_{m,n}=-(\log p)/(n\pi)\sum_{k\ge1}H_km^{-nk/2}$，余项为 $o_{m,n}(T/N(T))$。$m^n$ 是 $2,3,4$ 时该系数为正，其余素数幂均为负。因此固定 $m=2$，只把静止段从两段增加到三段，就翻转了算术偏差的方向。有两个不同素因子的 $m$ 的首项系数为零。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7409846831)
+
+<a id="mirror-arc-qomega-clock-speed-regularity"></a>
+
+**把瞬时变速改为有限变速率，终点还能对钟吗？** `MODEL` 延续[两路对钟实验](#mirror-arc-qomega-proper-clock-rest-intervals)的时长 $T=17/4$、长度 $1,2$ 和速度上限 $r=4/5$。现在要求直达路的标量速度绝对连续，$|v'|\le A$，起止速度自由。绕行路仍以恒定标量速度 $8/17$ 通过指定顶点，其固有时为 $15/4$。这里的变速率限制只用于直达路的切向速率。
+
+`ARGUED` 直达路达到最小固有时的速度可取 $v_*(t)=\min(r,\max(0,c+At))$，以路程为一决定 $c$。把任一容许速度按大小递增重排，路程与固有时都保持。当 $A>0$，跨过速度带 $(a,b)$ 至少耗时 $(b-a)/A$，故重排后的速率仍满足相同的利普希茨界。它与 $v_*$ 的差在中间斜坡上单调不增，至多从正变负一次；两者积分相等。以交叉速度处的切线斜率比较交叉两侧的钟速 $\sqrt{1-v^2}$，凹性给出直达固有时的下界。若 $A\ge8/25$，最优日程等待 $3-r/(2A)$，以 $r/A$ 时间从静止匀变至 $r$，再匀速行进 $5/4-r/(2A)$；最后一段仅在 $A>8/25$ 时为正时长，终点最小钟差恰为 $[\arcsin(4/5)/2-2/5]/A$。在较小的有限 $A$ 下钟差同样为正，因为饱和原来的弦下界要求只取 $0,r$ 两种速度，而路程约束和连续性迫使速度在中间范围停留正时长。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7409836690)
+
+<a id="mirror-arc-qomega-midpoint-weak-memory"></a>
+
+**弱中途观测留下多少可恢复的记忆？** `MODEL / ARGUED` 在[二态佩尔实验](#mirror-arc-qomega-pure-memory-pell)中让记忆从 $e_0$、数据从第一坐标纯射线出发，同一二态乘积门连续作用两次，在两个半步之间，只对记忆施加位置去相干 $\Phi_\eta(\rho)=(1-\eta)\rho+\eta\,\operatorname{diag}\rho$，$0\le\eta\le1$。置 $\epsilon=2/H^2,\ L=\epsilon(1-\epsilon)$。第一步后记忆的两个非对角元模方都为 $L$，第二步的正交操作保持纯度。于是终点记忆错位率和线性熵满足 $P_{\rm miss}=2L\eta,\ S_{\rm lin}=2L\eta(2-\eta)=(2-\eta)P_{\rm miss}$。在 $H=10,\eta=1/2$ 时，两读数分别为 $49/2500,147/5000$。只要错位率为正，用单份记忆测位置、用两份同样制备的记忆测纯度，就可从 $\eta=2-S_{\rm lin}/P_{\rm miss}$ 恢复耦合强度。这里 $S_{\rm lin}=1-\operatorname{Tr}\rho^2$；丢弃中途结果，用单份终点记忆投影到另一槽，并在独立的定 $\eta$ 记忆制备上测交换算符。
+
+从 $0<\gamma\le T$ 的正零点纵坐标按重数均匀取样，计数为 $N(T)$，固定 $H,p$ 而令 $T\to\infty$。两份记忆在给定标签后取乘积制备，共享标签是第一种协议的唯一相关，第二种协议则从同一分布独立抽两次。若耦合强度由固定素数 $p$ 和随机正零点纵坐标 $\gamma$ 设为 $\eta=(1-\cos(\gamma\log p))/2$，则两份记忆共享同一 $\gamma$ 时读出平均条件纯度，分别独立抽取 $\gamma$ 时读出平均密度的纯度。后者对应的线性熵比平均条件线性熵高 $2L\,\operatorname{Var}(\eta)=L\,\operatorname{Var}(\cos(\gamma\log p))/2$。用[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 和[兰道和](appendix-c.md#尖截断的陆道和)，频率 $\log p,\log p^2$ 的余弦均值都趋零，熵差于是趋于 $L/4$，在 $H=10$ 时为 $49/10000$。这个熵差 $2L\operatorname{Var}(\eta)$ 非负，恰在 $\operatorname{Var}(\eta)>0$ 时严格为正。两种取样的单份错位率相同。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407939331)
+
+<a id="mirror-arc-qomega-uniform-clock-route-transfer"></a>
+
+**等角速采样得到的素数信号，能否用于终点固有时也相同的路线？** `MODEL` 对[两端参照的零点时钟](#mirror-arc-qomega-prime-time-glimpse)修改直达路，改用[有 $n$ 个静止段的最优对钟日程](#mirror-arc-qomega-proper-clock-rest-intervals)。在实际坐标时刻 $t$，取归一化时刻 $u=4t/17$，记直达者已走路程为 $\ell_n(t)$。绕行路在两种实验中的运动完全相同。
+
+`ARGUED` 两个容许速度 $0,4/5$ 都满足 $v+2\sqrt{1-v^2}=2$，因此有精确的线性关系 $\ell_n(t)=2(t-\tau_D(t))$。绕行钟为 $\tau_B(t)=15t/17$。由 $\ell_n-u=-2(\tau_D-\tau_B)$ 得到弧上角偏差至多 $3\pi/(17n)$。两纯态密度矩阵之差的迹范数等于布洛赫向量的弦距，不超过该角偏差。加上同一组参照比特并对时间与标架平均后，等先验最优辨路成功率的变化至多 $3\pi/(68n)$。这对相同的任意采样时刻分布成立。若 $N(T)/(Tn(T))\to0$，例如取 $n(T)=2\lceil(\log(3T))^2\rceil$，改动量为 $o(T/N(T))$。于是对每个固定的整数标签，终点固有时匹配实验保留原首项系数，系数最大的标签仍为 $7$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410053698)
+
+<a id="mirror-arc-qomega-optimal-twisted-tick"></a>
+
+**翻面时钟的哪种测量最能识别拍号？** `MODEL / ARGUED` 在[带号移位时钟](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-real-clock-twist)中从 $65$ 槽归一化全正等幅向量出发，第 $j$ 拍投影 $P_j$ 来自带号循环移位。位置基去相干产生 $\rho_j=(1-\eta)P_j+\eta\Pi/65$，$0\le\eta\le1$，$\Pi$ 投影到占据的 $65$ 槽。翻面时钟可以把相位中保留的拍号信息精确算到任意去相干强度。前 $65$ 个位置在每一拍的概率均为 $1/65$，故位置去相干后的混合项对拍号的最佳猜测贡献 $\eta/65$。其余部分仍是纯态判别。在 $65$ 拍等先验、只读一份时，成功率为
+
+$$
+p(\eta)=(1-\eta)\frac{1}{65^3}\left(\sum_{k=0}^{64}\csc\frac{(2k+1)\pi}{130}\right)^2+\frac{\eta}{65}.
+$$
+
+因此从完全相干到完全去相干，成功率从约 $0.2016095653$ 直线下降到 $1/65$。该时钟的纯度在同一过程中按二次式变化。
+
+带号循环移位满足 $S^{65}=-I$，在它的傅里叶基中，初态系数的模为 $a_k=\csc((2k+1)\pi/130)/65$。取每个时刻的系数相位并将模都调为 $1/\sqrt{65}$，便得到一组正交测量向量。其成功率为 $(\sum_k a_k)^2/65$。加权柯西不等式给出 $\bigl(\sum_k a_k\bigr)\operatorname{diag}(a_k)\succeq P_j$，对每个拍号都成立。该算符除以 $65$ 后的迹恰等于测量成功率，所以这个读数达到单份最优。 对任何完备测量 $(M_j)$，取 $Y=(\sum a_k)\operatorname{diag}(a_k)/65$，则 $\sum_j\operatorname{Tr}(M_jP_j)/65\le\sum_j\operatorname{Tr}(M_jY)=\operatorname{Tr}Y$，上述投影测量达到上界。 [推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407473601)
+
 ## 圆弧的有理等分
 
 <a id="mirror-arc-qomega-quarter-rational-divisions"></a>
@@ -193,3 +294,17 @@ $$9+\#\left\{S\subseteq\{1,\ldots,6\}:\sum_{i\in S}w_i=W/3\right\}$$
 `ARGUED` 由 $J^2=8J$，每拍给出 $x_{n+1}=f(x_n)=(12x_n+24x_n^2)/(9+28x_n^2)$，首拍为 $36/37$。正不动点 $u=(6+\sqrt{57})/14$ 无理。对 $u<x\le1$ 有 $u<f(x)<x$。因 $u>24/25$，在 $[u,1]$ 上对导数 $(4/3)(1-2x/3)(1+14x/3)/(1+28x^2/9)^2$ 逐因子取界得 $0<f'(x)\le1062500/5841889<1/5$。
 
 `ARGUED` 于是 $0<x_n-u\le(1-u)5^{-n}$。任一既约 $p/q\in[0,1]$ 满足 $|28p^2-24pq-3q^2|\ge1$。将二次式按 $u$ 分解，利用 $0<28(p/q+u)-24<32$，得 $|p/q-u|>1/(32q^2)$。因此精确保存第 $n$ 拍的 $x_n$ 需要既约分母 $q_n>\sqrt{5^n/[32(1-u)]}$。这个模型每拍使用同一组 $64$ 个胞，误差逐拍收缩，精确分母所需的位数至少线性增长。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7412696532)
+
+<a id="mirror-arc-qomega-rational-trisection-memory"></a>
+
+**直角弧三等分需要几格能原样返回的记忆？** `MODEL / ARGUED` 沿用[有理三等分的旋子](#mirror-arc-qomega-quarter-rational-divisions)，令 $K$ 为左乘 $\mathbf i+\mathbf j+\mathbf k$、$A=3I+K$。重复应用同一有理正交联合门 $U$，中间保持记忆相干。坐标纯记忆每拍实现数据门、每两拍恢复初始记忆射线。下面的混态及对角记忆则每拍都对任意数据密度 $\rho$ 满足 $U(D\otimes\rho)U^\top=D\otimes(A\rho A^\top/12)$。要在数据上精确执行上节的 $T=A/\sqrt{12}$，允许观察者与数据共同行使有理正交操作。若初始记忆在一个坐标位置，纯数据 $1$ 第一次输出的射线是 $(3,1,1,1)$。联合输出的有理向量必写成 $r\otimes(3,1,1,1)$，故 $\|6r\|^2=3$。两个有理平方之和无法等于 $3$，这是因为整数式 $a^2+b^2=3c^2$ 模 $3$ 会迫使最简解的三项均被 $3$ 整除。因此至少需要三个位置。
+
+三位置足够重复使用同一个门。置 $E=\operatorname{span}(e_0,e_1+e_2)$，以 $P$ 表示其正交投影。令对称算符 $C$ 把 $e_0$ 送至 $e_0+e_1+e_2$，把 $e_1+e_2$ 送至 $2e_0-e_1-e_2$，在 $E^\perp$ 上取零。则 $C^2=3P$，联合门 $C\otimes A/6+(I-P)\otimes I$ 为有理正交矩阵。记忆在 $[1:0:0]$ 与 $[1:1:1]$ 间交替，数据每拍走三分之一段。混态 $D=(P+C/2)/2$ 可每拍复原，其位置概率为 $3/4,1/8,1/8$，纯度为 $7/8$。
+
+若要求位置基中对角的有理记忆每拍原样返回且与数据分离，则每个正概率的重数 $m$ 必为四的倍数。输入最大混合数据后联合门必须保留各概率子空间；再输入坐标数据射线，比较前后的支撑，得到标准有理二次型 $I_m$ 与 $3I_m$ 等距。行列式迫使 $m$ 为偶数。每个四维块因 $K^\top K=3I_4$ 可以消去；消去相同二次型时逐一用关于向量差的有理反射对齐同范向量，再取其正交补。若余下二维，将得到用两个有理平方表示 $3$，矛盾。反向构造在每四个等概率位置上施加 $K\otimes A/6$。因此这种经典记忆的线性熵下界为 $3/4$，四个等权位置可达到。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7408290874)
+
+<a id="mirror-arc-qomega-depth-three-equal-clock-field"></a>
+
+**八个等角时间间隔需要哪个坐标域？** `ARGUED` 取标准正交归一的坐标基，沿单位圆从 $e_1$ 到 $e_2$，第 $j$ 拍坐标为 $(\cos(j\pi/(2n)),\sin(j\pi/(2n)))$。首分点的第一坐标 $\cos(\pi/(2n))$ 生成 $\mathbb Q(\zeta_{4n}+\zeta_{4n}^{-1})$；每个正弦也是余角的余弦，两坐标都是 $\pi/(2n)$ 的整数倍角的余弦。在等模坐标平面内，把一条四分之一圈弧分成 $n=2^L$ 个相等角度，$L\ge1$，再约定角速度恒定。首个分点与起点的保真度是 $(1+\cos(\pi/n))/2$。能表示其射线的实坐标域必含 $K=\mathbb Q(\zeta_{2n}+\zeta_{2n}^{-1})$，次数为 $n/2$。反向看，$\sin(\pi/n)=\cos((n/2-1)\pi/n)$ 也在 $K$ 中，因此半角公式给出 $K$ 中的首段斜率 $\tan(\pi/(2n))$。逐段用加角公式即可得到其余内部斜率，终点为有理竖直射线。若要求存下首段的单位向量，则其第一坐标是 $\cos(\pi/(2n))$，所需实分圆域的次数为 $n$。
+
+第三级有八段。令 $c=2\cos(\pi/8)$，其极小多项式 $c^4-4c^2+2$ 在素数 $2$ 处满足艾森斯坦判别。第 $0$ 至第 $8$ 拍相对起点的保真度，代数次数依次为 $1,4,2,4,1,4,2,4,1$。因此起点、中点、终点都有有理射影表示，第二与第六拍用到 $\sqrt2$，四个奇数拍用到四次域。这里核算的是等角度在给定坐标中的精确读数；有理整数边和所造的子胞可以具有不同的角宽。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7408371453)
