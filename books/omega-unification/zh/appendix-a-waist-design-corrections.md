@@ -322,6 +322,27 @@ $$
 
 `NUM` 令 $C=5/2+\alpha_1-\beta_1$。在固定的 $\delta$ 下，只将圈距小于 $C$ 的两相位连边。两个曝光配对中，只要有一种使两个三元图都满足 Hall 完全匹配条件，该候选对的距离就小于 $C$，反之亦然。把未加偏移的相位差 $x$ 约化为两份 $[0,1)$ 读数之差。边状态只会在 $x+m\delta=k\pm C$ 变化，其中 $m\in\{-1,0,1\}$ 且 $-2\le k\le2$。对随 $\delta$ 变化的边，用有理区间将 46 个分界点排序，计入 0 和 1。对 64 对奇偶相反的候选，逐一检查每个分界点和 45 个相邻开区间的中点，得到 $D(\delta)<C$ 恰发生在闭最优区间 $[C+1/2,\beta_2-2\alpha_1-3/2]$ 之外。区间内，首个纵标上的 $110$ 与 $001$ 可交叉配对两次曝光。将 $110$ 的端口依次按 $6,10,15$ 读取，第一次与 $001$ 第二次曝光的 $15,6,10$ 配对，第二次与其第一次曝光的 $10,15,6$ 配对。两组最大圈距均为 $C$，相应中点给出锐界处的共报。偏移 $5/6$ 圈落在此区间，达到最优半宽 $C/2\approx0.100840866$ 圈。偏移 $1/3$ 圈时半宽为 $(\beta_2-6)/2\approx0.065690274$ 圈，低于只读一次的 $(\beta_2-\alpha_1-\beta_1)/2\approx0.092253301$ 圈。偏移半圈时，$000$ 与 $001$ 的两次曝光恰好互换，因而在零误差下共报。[两层配对、有理区间与共报构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7374654310)
 
+### 四次点击合计与标定阈值 {#ou-four-click-population-and-calibration}
+
+**只保留四次点击的总数（`MODEL / ARGUED`）。** [等长有理腰路](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)在静态乘积时空中以同一恒速同步行进，以二转路注册终点标架。取一转路的相对转角 $J$ 使指针弦距平方为 $1764/48841$，故 $h=\sin^2(J/2)=441/48841$。由 [@thm-ou-ch03-imported-rh]，取 $0<\gamma\le32\log2$ 的正纵坐标，按重数和 $e^{-\gamma^2/32}$ 归一化。窗内恰有两个单零点，概率记为 $p,q$。[首两枚纵标](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [高度 $23$ 内的计数](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+共用制备令 $G_1=G_2$，重抽制备独立抽取 $G_1,G_2$。整组四份探针共用纵标对。在两种安装中相对转动的轴坐标为 $(0,1,\pm1)/\sqrt2$，各用分析相移 $\alpha=0,\pi/2$。每份独立均匀抽取 $\theta\in\{0,2\pi/3,4\pi/3\}$，再以 $\cos(G_1\log4+\theta)$ 与 $\cos(G_2\log4+\theta+\alpha)$ 为均值独立抽取符号 $S,T$。令 $u=(1,S,T)/\sqrt3$，将 $Pu$ 投影到记忆线 $\operatorname{span}(u)$ 的正交补，点击概率为 $1-(u\cdot Pu)^2$。理想点击在给定纵标对后独立，只保留总数 $K$。
+
+设 $X=(G_2-G_1)\log4$、$U=\cos4X$、$b=8h/3-20h^2/9$、$a=(2h/3)(1-4h/3)$、$A=a^4$。四档率为 $b\pm a\cos X,b\pm a\sin X$。以 $t=z-1$ 写计数生成函数
+
+$$
+\mathbb E(z^K\mid G_1,G_2)
+=(1+bt)^4-a^2(1+bt)^2t^2+\frac{A}{8}(1-U)t^4.
+$$
+
+相位项在计数律中为 $A(1-U)W$，其中 $W_k=(-1)^k\binom4k/8$ 的总变差范数（绝对值和的一半）为一，偶数概率正好增加 $A(1-U)$。
+
+要求给定纵标对时每组三次点击的带标签边缘律精确不变。若四位字 $x$ 的概率改变量为 $f(x)$，则翻转任一位必使 $f$ 换号，故 $f(x)=d(G_1,G_2)(-1)^{\sum x_i}/8$。条件总变差为 $|d(G_1,G_2)|$，计数律改变量为 $d(G_1,G_2)W$。共同标定另要求系数只依赖相位 $U$，即 $d(G_1,G_2)=d(U)$，并满足给定的 Lipschitz 界。预算 $|d|\le\epsilon\le A$ 可实现，因为 $0<h\le3/8$ 时每个理想四位字的概率至少为 $a^4$。
+
+令 $D=1-\cos(4(\gamma_2-\gamma_1)\log4)$。重抽时非零位差 $D$ 的概率为 $2pq$，理想总体计数距离为 $G=2pqAD$。若两制备共用同一函数 $d$，且其 Lipschitz 常数至多 $A$，最小总体距离为 $[G-2pq\min(2\epsilon,AD)]_+$。函数 $d(u)=\epsilon-\min(2\epsilon,A(1-u))$ 取到最大抵消量，必要时缩放即可精确配平。各自拟合时用反向常量偏移，锐距离为 $[G-2\epsilon]_+$。因此首次同读的两个条件预算分别为 $AD/2$ 与 $2pqAD/2$。
+
+`NUM` 两界分别位于 $(7.42621,7.42622)\times10^{-11}$ 与 $(7.67634,7.67635)\times10^{-14}$。预算 $10^{-12}$ 允许各自拟合后完全同读，共用校准仍保留理想距离的至少 $98.653\%$。二转路的相对输运为恒等，三次边缘校准迫使 $K=0$，一转路的均值仍为 $4b$，故和二转路的总变差至少为 $b$。保持低阶校准并不意味着保留完整的四次总体计数信息。参见[有序点击的滞后读数](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)及[计数推导与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329379458)。
+
 ### 一次最优的符号位，重复读出时还够用吗？ {#ou-waist-six-click-repeated-test}
 
 `MODEL` 仍用弦距平方为 $1764/48841$ 的等长腰面路线，将单转与双转的抵达指针登记在同一有向平面的 $\pm J/2$。由经典 RH [@thm-ou-ch03-imported-rh]，在 $(H,2H]$ 内按解析重数均匀抽取正纵坐标 $\gamma$。每臂取 $4(\log 2)\gamma\bmod 2\pi$，再加与本臂零点独立的偏移，偏移密度相对于圆周均匀测度正比于 $\lvert\sum_{\ell=0}^{M-1}e^{i\ell\eta}\rvert^4$，其中 $M=1+\lfloor\log H/(16\log 2)\rfloor$。所得相位 $(\Phi,\Psi)$ 可交换，短弧差 $d$ 至多为 $1/6$ 周，每个独立组同步的概率为 $\Pr(d=0)=1/3$。同步条件下的相位律距共同边缘律的总变差至多为 $\delta$。两路可分别选取满足这些限制的制备。

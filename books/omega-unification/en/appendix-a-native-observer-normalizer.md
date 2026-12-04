@@ -339,3 +339,35 @@ Indeed the high-power multiples number at most $2J$ and their unit-bin count is 
 ### Discarding exceptionally many prime factors {#ou-native-prime-normalizer-large-factor-count}
 
 For fixed $0<\varepsilon<1/2$, put $J=\lceil(1/2+\varepsilon)\log X/\log\log X\rceil$. Integers up to $X$ with at least $J$ distinct prime factors number at most $X( e\sum_{p\le X}p^{-1}/J)^J$, by counting distinct $J$-prime subsets and their multiples. Mertens' estimate makes this $X^{1/2-\varepsilon+o(1)}$. The absolute normalized bound $O(x^{-1/2})$ per divisor then gives $O(x^{-\varepsilon/2})$ for this entire part, even with the large-prime and rational-arc restrictions. The cutoff is on the number of prime factors of the divisor $d$.
+
+### Factoring the fixed-slope packet on the critical line {#ou-native-prime-normalizer-critical-line-factorization}
+
+Keep $A=L^{12}$, the height trim $a=1/L$, and the kernel $K$ with angular transform $2\pi w(-r)$. Use the exact logarithmic packet on the additive lattice
+$$
+ \widetilde K(v)=(1+v/T)^{-1/2}K(T\log(1+v/T)),\qquad
+ X=\lfloor x e^{A/T}\rfloor .
+$$
+Put $M_0=\lfloor\min(x^{1/4},T)/(4L^{18})\rfloor$. Let $F_0$ be the cumulative distribution of a fixed smooth probability density supported in $(1,2)$. Average the cofactor cut of the preceding proof over $M=\lfloor tM_0\rfloor$ with this density. At an integer product $n=mq\ell$ the conditions $m\le M$, $q\le X/(M+1)$ become $m\le tM_0<\lfloor X/q\rfloor$. For $\ell\ge2$ and $n\le X$ their averaged weight is exactly $F_0(\lfloor X/q\rfloor/M_0)-F_0(m/M_0)$. It vanishes unless $m\le2M_0$ and $q\le X/M_0$. For $\ell=1$ in the packet, $(X-mq)/q=O(AM_0/T)<1$, so $\lfloor X/q\rfloor=m$ and the same difference is zero.
+
+The cofactor completion remains valid with this kernel. On its support $\widetilde K(v)=O((1+|v|)^{-1})$, giving the same absolute count of proper prime powers. For the Poisson exclusions, expand in $T\log(1+v/T)-v$ and the amplitude $(1+v/T)^{-1/2}$. At any fixed derivative order the remainder is smaller than any prescribed inverse power of $T$ after sufficiently many terms since $A$ is polylogarithmic. Each explicit transform is a derivative of a polynomial times $w(-r)$, which has the same tail savings outside the height interval and at zero. These bounds justify the reverse Poisson steps and the smooth $\log n$ subtraction. Including the higher powers in the prime factor costs $O(L^{-3})$ by the same split at $y/J$ for $y=x/m$, since the cutoff weight is independent of $\ell$ on each progression.
+
+Write $M(s)=\sum_{m\le2M_0}\mu(m)m^{-s}$ and $P(s)=\sum_{q\le X/M_0}\Lambda(q)q^{-s}$. Let $M_F(s)$ insert $F_0(m/M_0)$ and $P_F(s)$ insert $F_0(\lfloor X/q\rfloor/M_0)$ into the respective polynomials. The separated arithmetic weight has Dirichlet series $\zeta(s)[M(s)P_F(s)-M_F(s)P(s)]$. The Mellin transform of the test is
+$$
+ \frac{x^s}{T}\int K(u)\exp((s-1/2)u/T)\,du .
+$$
+Its value at the zeta pole is negligible by Taylor expansion and the suppressed zero-frequency derivatives. On $s=1/2+it$ it is exactly $(2\pi x^s/T)w(t/T)$. Thus the normalized fixed-slope coefficient is
+$$
+ S_x=-\frac1{2\pi N(T)}\int_{\mathbb R}x^{it}w(t/T)
+ \zeta(1/2+it)[M(s)P_F(s)-M_F(s)P(s)]\,dt+O(L^{-3}).
+$$
+The contour shift uses the rapid decay of the compact smooth test. The error is $o(V_L)$ after pairing with the original $a_m$. The signed estimate for this integral on the exact centers is the remaining step.
+
+#### One common mollifier
+
+On the packet support put $\nu=n/q=m\ell$. The identity $F_0(\lfloor X/q\rfloor/M_0)=F_0(\nu/M_0)$ holds exactly. When $\nu\le2M_0$, $(X-n)/q=O(AM_0/T)<1$, so the floor is $\nu$. Above that bound both weights are one. Summing over $m\mid\nu$ changes the difference to
+$$
+ \sum_{m\mid\nu}\mu(m)(1-F_0(m/M_0))-1_{\nu=1}.
+$$
+This is zero for $\nu\le M_0$. Hence one may use any fixed smooth prime cutoff $g(q/Q)$ with $g=1$ on $[0,1]$, $g=0$ on $[2,\infty)$, taking $Q=x/M_0$. For every $q>Q$ in the packet, $\nu\le M_0e^{A/T}<M_0+1$ and the added coefficient vanishes.
+
+The single mollifier $M_{\rm sm}(s)=\sum_m\mu(m)(1-F_0(m/M_0))m^{-s}$ and the prime polynomial $P_Q(s)=\sum_q\Lambda(q)q^{-s}g(q/Q)$ give the same critical-line pairing with $[\zeta(s)M_{\rm sm}(s)-1]P_Q(s)$ in place of the difference of products. The $-P_Q(s)$ term pairs to zero exactly, since $q\le2x/M_0$ is outside the compact logarithmic packet. One may use $M_0=\lfloor T^{1/2}/(4L^{20})\rfloor$ for every retained center. The same mollifier therefore serves all the original signed azimuth coefficients.
