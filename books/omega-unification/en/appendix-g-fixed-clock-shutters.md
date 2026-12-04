@@ -128,6 +128,35 @@ $$
 
 At these two exposures the clean powers on this calibration are approximately $(0.90110951,0.36899916)$ and $(0.36901226,0.90107751)$. As the delay sweeps a full period, the contrast attains both signed extrema. At $\varepsilon_*$ the gain-ratio intervals all contain $1$, so any finite schedule of post-arrival readings admits a common report. The interval computation gives $0.41893404<\varepsilon_*<0.41893405$. Thus under this shared calibration model, even with more exposures the error cap that guarantees separation can improve only slightly on the two-exposure guarantee. [Ratio criterion, interval bounds, and two-mode calibration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7303462251)
 
+## Coherent endpoint readout from a right-closed band and an open band {#ou-coherent-landau-endpoint-multiplicity}
+
+`MODEL` Keep the direct and broken routes with the shared endpoint of the [registered height-bin example](appendix-a-window-cutoffs-and-path-memory.md#ou-registered-height-four-shutters). Calibrate them separately to the rising taper $f_+(u)=2u$ and the falling taper $f_-(u)=2(1-u)$. Use a height band with $H\ge2^{40}$, set $u=(\gamma-H)/H$, $\ell=\log2$ and $a_2=\ell/(2\pi\sqrt2)$, and prepare complex fields at carrier $\ell+t/H$ with $|t|\le1$. Let $C=(H,2H]$ and $O=(H,2H)$. Both arms use the same catalogue, analytic multiplicities $m_\gamma$, and centered phase convention. Calibrate their relative phase and subtract with unit coefficients.
+
+$$
+A_{I,f}(t)=-\frac{1}{a_2H}\sum_{\gamma\in I}m_\gamma f(u)e^{i\ell\gamma+it(u-1/2)},
+\qquad D=A_{C,f}(t)-A_{O,f}(t).
+$$
+
+`ARGUED` At a common carrier every interior term cancels. Let $m$ be the analytic multiplicity at $2H$, taken to be zero when there is no zero at that height. Set $\kappa=2/a_2$ and $\phi=2H\ell$. The rising taper gives exactly $-(\kappa m/H)e^{i(\phi+t/2)}$ and the falling taper gives zero. The reference $P=A_{C,f_P}(t)$ uses the tent $f_P(u)=2-4|u-1/2|$, which vanishes at both endpoints.
+
+Measure four interference powers $Y_k=g|P+i^kD|^2+b$ for $k=0,1,2,3$, the reference $Y_P=g|P|^2+b$, and the dark reading $Y_\varnothing=b$. The gain $g>0$ and offset $b$ are fixed within each block and may vary between routes. The four phases extract $gD\overline P$, and subtracting the dark reading from the reference gives $g|P|^2$. Hence
+
+$$
+ Z=-\frac{He^{-i\phi}}{\kappa}\,
+ \frac{Y_0-Y_2+i(Y_3-Y_1)}{4(Y_P-Y_\varnothing)}
+ =-\frac{He^{-i\phi}}{\kappa}\frac{D}{P}.
+$$
+
+The common field phase, gain and offset cancel. With $P\ne0$, the clean normalized report retains exactly $D/P$. The two routes have equivalent clean reports precisely when $m=0$.
+
+Use the critical-line theorem [@thm-ou-ch03-imported-rh] in the signed Landau sum with $x=2e^{t/H}$ and $L=\log(16H)$. For $H\le V\le2H$, subtract the resonant term $H^{-1}\int_0^V e^{ity/H}\,dy$ from $-(2\pi/H\ell)\sum_{0<\gamma\le V}m_\gamma x^\rho$. The explicit bound with coefficients $216,180$ gives a remainder at most $5000L^2/H$. Partial summation controls the reference by the tent's total variation of $4$. Thus $|P-F(t)|\le\varepsilon=21000L^2/H<1/50000$, where $F(t)=\operatorname{sinc}^2(t/4)$ and $\operatorname{sinc}(y)=\sin(y)/y$ with value one at zero. For $|t|\le1$, $0.97<F(t)\le1$, $0.97<|P|<1.001$, and $|F'|\le1/24$. The unit-height count gives $m\le50L$. [Sharp cutoff formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Explicit error constants](appendix-c.md#bounds-for-the-brackets-and-fourier-sums)
+
+Suppose the additive error vector for the six powers satisfies $r=\|e\|_2/(\sqrt8\,g)\le1/(4H)$, and let $\widehat Z$ be the report from the perturbed powers. Double the principal argument of $\widehat Z$ after clipping it to $[-1/2,1/2]$ to obtain $\widehat t$, taking $\arg0=0$. Set $\widehat m=F(\widehat t)|\widehat Z|$. The continuum reference gives target $Z_*=me^{it/2}/F(t)$ for the rising taper and zero for the falling taper. With matched carriers, the reference approximation puts $Z$ within $0.032$ of its target. The power errors perturb the complex cross term divided by $g$ by at most $r$, and the denominator divided by $g$ by at most $4r$. The denominator stays positive and the resulting ratio error in $Z$ is below $0.012$. If $|\widehat Z-Z_*|\le\eta\le0.06$ and $m\ge1$, then $|\widehat t-t|\le2\arcsin(\eta/m)\le3\eta/m$. The mass error is at most $\eta(1+1/(8\cdot0.97))$. A zero target gives an estimate at most $\eta$. With matched carriers the mass error is below $0.06$, so rounding gives $m$ for the rising taper and zero for the falling taper.
+
+The two cutoff arms can have separate detunings $|t_C|,|t_O|\le1$, with the reference following the right-closed arm. The difference field then includes $\int_{t_O}^{t_C}A'_{O,f}(s)\,ds$. Apply the same partial summation bound with derivative weight $(u-1/2)f(u)$ and remove the upper endpoint for the open band. This gives $|A'_{O,f}(s)-F_f'(s)|\le\varepsilon$ for $F_f(s)=\int_0^1 f(u)e^{is(u-1/2)}\,du$, with $|F_f'|\le1/4$. If $|t_C-t_O|\le1/H$, the mass error with mismatch is below $0.07$ and rounding still works. The common carrier offset can be as large as $1/H$, while this guarantee permits a carrier difference of $1/H^2$.
+
+If $m=0$, use the rising taper with $t_O=0$ and $t_C=120/H$. Since $F_{f_+}'(0)=i/6$, the derivative estimate on that interval gives $\operatorname{Im} A'_{O,f_+}>4/25$. Even with exact powers the residual interior field yields $|Z|>0.70$ and a decoded mass above $0.68$, which rounds to a nonzero count. The counterexample bounds what this decoder can tolerate in the difference between carriers. [General multiplicity bounds and counterexample](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7308263520)
+
 ## Radial shutters on waist routes of equal length {#ou-waist-radial-shutters}
 
 A single gate can read the radial direction along equal-length routes on the round, totally geodesic waist sphere. Put $\tan e=1/5$, $w=\arctan((1+\sqrt2)\tan e)$ and $P=e+w$. The two-turn route follows an equatorial arc of angle $2w$ between two meridian arcs of angle $e$ on the same side of the equator. The endpoint inner product is $1-2\cos^2e\sin^2w=\cos^2 P$, so a spherical right triangle with legs $P,P$ gives a one-turn route with the same endpoints. Both have total angle $2P$. With ideal instantaneous right turns and the same constant subluminal speed in an ultrastatic product spacetime, they agree in elapsed coordinate time and proper time. [Terminal transport on the waist](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
