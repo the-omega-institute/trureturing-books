@@ -384,6 +384,29 @@ $$
 $$
 Repeated residues remove the phase-sensitive terms entirely. For distinct residues, the circular gaps sum to $L$. A gap of at least $w$ gives a zero product. For gaps in $(0,w)$, concavity bounds the product by $H(L/m)^m$. The unshifted equally spaced probes attain the maximum for $r\le 1$. For $r\ge1$, use the same residues and shift the probes of odd index by $-L$, numbering from zero. This makes every successive edge a side-band edge, with the closing edge using a side band exactly when $m$ is odd. The book's $r=1/4$ therefore gives the same four-point maximum $H(7/16)^4/2$ over the full line. The determinant identity uses the stated lag profile. Its point-process interpretation requires an admissible occupation. [Frozen whole-line optimum](https://github.com/the-omega-institute/trureturing/blob/0b59a634d630ca6276e5e1faf548bde69ce600c2/D5/S3/Analytic/MomentMinors/ThreeBandProbeLifts.lean#L492)
 
+Positivity imposes a further constraint on the side-band amplitude. Start with two probes separated by $L$. When the generator is supported in an interval shorter than $L$, the normalized matrix has diagonal entries $1$ and off-diagonal entries $r e^{i\phi}$ and its conjugate. The vector $(e^{i\phi},-1)$ has eigenvalue $1-r$, which reaches zero at $r=1$. The same threshold holds when the two probes can be placed anywhere. With more probes, successive lattice edges can drive the smallest eigenvalue lower.
+
+::: {.theorem #thm-ou-appa-three-band-finite-positivity title="Finite positivity threshold for a three-band autocorrelation" lean="D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity.relative_gram_sharp"}
+Let $u\in L^2(\mathbb R;\mathbb C)$ be nonzero and vanish almost everywhere outside an interval of width $w<L$, with $L>0$. Set
+$$
+H(s)=\frac{\int_{\mathbb R}\overline{u(x)}u(x+s)\,dx}{\int_{\mathbb R}|u(x)|^2\,dx},
+\qquad k_\phi(s)=H(s)+r e^{i\phi}H(s-L)+r e^{-i\phi}H(s+L).
+$$
+For $r\ge0$, $\phi\in\mathbb R$ and $n\ge2$, let $G_r(t)=[k_\phi(t_j-t_i)]_{i,j}$, where $t=(t_0,\ldots,t_{n-1})$ is any tuple of real probes and $G_0(t)$ contains the central band alone. Write $c_n=\cos(\pi/(n+1))$. In positive semidefinite order,
+$$
+(1-2rc_n)G_0(t)\preceq G_r(t)\preceq (1+2rc_n)G_0(t).
+$$
+At $t_j=jL$, a nonzero vector attains each respective quadratic-form bound. The matrices are therefore positive semidefinite for every tuple of $n$ probes exactly when $r\le 1/(2c_n)$.
+:::
+
+::: {.proof}
+For coefficients $v_j$, put $F(x)=\sum_j v_j u(x+t_j)$. The central term in the matrix quadratic form is $\|F\|_2^2/\|u\|_2^2$. The side terms use the pairing of $F$ with its translate by $L$ and the conjugate pairing. On each orbit modulo $L$, each translated generator occupies at most one site, so $F$ occupies at most $n$. Sorting and compressing those sites preserves their original nearest-neighbor pairs. After taking absolute values and padding to $n$ entries, the finite path bound controls the adjacent product sum by $c_n$ times the sum of squares. Integrating over one period gives the two quadratic-form bounds.
+
+At $t_j=jL$, the central Gram matrix is the identity. The three-band matrix has entries only on the diagonal and on the two adjacent diagonals. A diagonal change of phase gives real off-diagonal entries $r$. The zero-boundary sine vector attains $1+2rc_n$, and alternating its signs attains $1-2rc_n$. The full proof is checked by the Lean kernel.
+:::
+
+The thresholds $1/(2c_n)$ decrease strictly from $1$ to $1/2$. Positive semidefiniteness at every finite order is therefore equivalent to $r\le1/2$. A stationary determinantal point process also requires an occupation bounded above by $1$ almost everywhere and the local trace-class condition. The example above has all-order positivity at $r=1/4$ and separately satisfies $f_\phi\le3/4$. [Finite tridiagonal Toeplitz spectrum, Eq. (4)](https://doi.org/10.1002/nla.1811) · [Determinantal existence criterion, Soshnikov, Theorem 3](https://doi.org/10.1070/RM2000v055n05ABEH000321)
+
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
 ## Four clicks distinguish short-window models with identical pair statistics {#ou-homometric-four-click-window}
