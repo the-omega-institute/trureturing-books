@@ -748,9 +748,7 @@ $$
 
 若只问三支规范耦合是否相交，两只钟的相位仍须能从读数中恢复。固定第 $35$ 枚实际零点的参考塔和上述物质模型，在 $-0.45\le w\le-0.40$、$10^{15}\le Q/\mathrm{GeV}\le10^{16}$ 的整个参数窗内寻找交点。设对目标相位只读取完整的复谐波 $Z_1^{a_j}Z_2^{b_j}$，其中 $a_j,b_j$ 为整数。仅据这些读数就能对环面上的每一组目标相位正确判定窗内有无交点，当且仅当指数行 $(a_j,b_j)$ 生成 $\mathbb Z^2$。生成全格时，读数的整数次幂及其乘积可恢复两只钟，上述 $27$ 与 $41$ 给出的两行正是一组基。若只生成真子群，则存在保持所有读数不变的相位平移。结合字符格推导和模型的区间证书，总能选到由这种平移相连的两组目标相位，其中一组在窗内有交点，另一组在整个窗内都无交点。 [字符格推导与全窗区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/e97d5cb96b9bcaff2e21927c1d6caf51b13eb349/experiments/ch39-omega-research/replay/%E5%88%A4%E5%AE%9A%E5%85%A8%E7%9B%B8%E4%BD%8D%E7%8E%AF%E9%9D%A2%E7%9A%84%E8%A7%84%E8%8C%83%E4%BA%A4%E7%82%B9%E6%81%B0%E9%9C%80%E7%94%9F%E6%88%90%E6%95%B4%E4%B8%AA%E5%8F%8C%E9%92%9F%E5%AD%97%E7%AC%A6%E6%A0%BC.md)
 
-<a id="ou-prime-frequency-triangular-window"></a>
-
-`ARGUED` 平滑之后，[旋子三角形](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)两路输运的读数能分辨素数幂吗？记两路在切平面上的非零相对转角为 $E$，令 $K=1-\cos E$。由[已冻结的经典黎曼猜想定理](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)，每个非平凡零点均可写作 $1/2+i\gamma$。取 $\eta=1/20$、$g(x)=(1-|x|/\eta)_+$，令
+<a id="ou-prime-frequency-triangular-window"></a> `ARGUED` 平滑之后，[旋子三角形](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)两路输运的读数能分辨素数幂吗？记两路在切平面上的非零相对转角为 $E$，令 $K=1-\cos E$。由[已冻结的经典黎曼猜想定理](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)，每个非平凡零点均可写作 $1/2+i\gamma$。取 $\eta=1/20$、$g(x)=(1-|x|/\eta)_+$，令
 $$
 H(y)=\int_{\mathbb R}g(x)e^{ixy}\,dx=\eta\,\operatorname{sinc}^2(\eta y/2),\qquad Z=\sum_\gamma H(\gamma),
 $$
@@ -766,9 +764,7 @@ R(t)=-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,g(\log n-t).
 $$
 在 $t=\log4,\log6,\log8$ 三处，余量依次为 $-(\log2)/2$、$0$、$-(\log2)/\sqrt8$。三个中心与其他整数对数的距离都至少为 $\log(9/8)>2\eta$。若三个延迟共有一个加性偏差 $\Delta$，且 $|\Delta|<\eta$，则两处非零余量同乘 $1-|\Delta|/\eta$，其比值仍为 $\sqrt2$，$\log6$ 的对照值仍为零。两个未经缩放的探测器均方之和在三个窗口都等于 $2K$。素数幂的信息由二者之差经上述背景扣除后读出。[吉南–韦伊显式公式，命题 5](https://doi.org/10.1007/s00209-021-02820-9)
 
-<a id="ou-prime-frequency-background-kernel"></a>
-
-`ARGUED` 尚未扣除背景时，读数能区分这些窗口吗？对 $t>\eta$，令 $S(t)=\sum_\gamma H(\gamma)\cos(t\gamma)$、$A(x)=e^{-x/2}/(1-e^{-2x})$。此处背景的显式表达式为
+<a id="ou-prime-frequency-background-kernel"></a> `ARGUED` 尚未扣除背景时，读数能区分这些窗口吗？对 $t>\eta$，令 $S(t)=\sum_\gamma H(\gamma)\cos(t\gamma)$、$A(x)=e^{-x/2}/(1-e^{-2x})$。此处背景的显式表达式为
 $$
 B(t)=2H(i/2)\cosh(t/2)-\int_{t-\eta}^{t+\eta}g(x-t)A(x)\,dx .
 $$
@@ -815,6 +811,10 @@ $$
 空间部分只用参考平面上的分量。谱因子为一对共轭值，端口各自的相位沿环相消。取 $d=d_4$，直达与折行的余项分别沿同一条单位正交方向取系数 $\sqrt{2/15}(-1)^j$ 与 $\sqrt{2/15}r^j$，其中 $r=(1-i)(5+i\sqrt7)/8$。八个参考功率和前三个相邻功率逐项相等，闭边因 $\kappa(d_4)=0$ 也相等。两路共用谱律，两次独立抽样所得的完整有向频差分布也相同。有向读数在直达时为零，在折行时为正。[二维的投影乘积迹公式](lean:D5/S3/Quantum/Information/BargmannImaginaryMaximizers.bargmann_path_product)
 
 允许两路各自在 $I$ 中拟合 $d$。因 $\kappa(d/3)$ 为正且递增，虚部差至少为 $m^2|\kappa(d_-/3)|^2$，其中 $d_-=\log4+27/800$。两路都取 $d_-$ 并沿用上述余项时，唯一的功率差是闭边的 $(13/80)|\kappa(d_-)|^2$。区间界 $|S(d)|<1/50$ 与 $S(d/3)>1/40$ 使该功率差小于虚部差。若报告的十三项均值同时具有闭误差界，各项绝对误差至多为 $\varepsilon$，两路首次可给出同一记录的误差半径便是 $m^2|\kappa(d_-/3)|^2/2$，由两组记录的逐项中点达到。[显式公式界、锐界推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301620208)
+
+<a id="ou-tent-two-labelled-powers"></a>
+
+在共同未知正增益下，三条滞后一边与两条滞后二边形成六种可辨的两边组合。将功率按总和归一化，可计算直接路线与折路的误差半径。[双边功率与环积取向](appendix-g-octant-path-clock-readouts.md#ou-tent-two-labelled-powers-calculation)
 
 **三档相干核读数辨路（`MODEL / ARGUED / CERT`）。** 在单位球面的八分球面路线中，沿两路平行输运起点切向 $e_2$。直达的终点切向为 $e_2$，经 $e_2$ 折行的终点切向为 $-e_1$。与同一经标定的有向探头 $-(e_1+e_2)$ 取内积，依次得到中心 $c=-1,+1$。取 [@thm-ou-ch03-imported-rh] 的临界线结论为输入，取正纵坐标 $g_1,g_3$ 分别位于以 $14.134725,25.010858$ 为中心、半径 $10^{-6}$ 的区间内的零点对。两路可分别选取概率 $p_{g_1},p_{g_3}=1-p_{g_1}$ 和增益 $\mu>0$，各自给 $t=\pm g$ 赋权 $w_t=\mu p_g g^2/2$，并在三个探针上保持权重不变。权重为零的零点对贡献为零，至少有一对使三个对角元都严格为正。[八分球面路线与切向输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
