@@ -718,7 +718,7 @@ The strict margin above $-4/25$ is $260483324497/43008000000000$. This negative 
 
 | $p$ | $L_p$ | $C_p$ | $p$ | $L_p$ | $C_p$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| $2$ | $30697356079/1000000000$ | $1358503/131072$ | $3$ | $6301657259/200000000$ | $11296037/1048576$ |
+| $2$ | $30697356079/1000000000$ | $10781591/1048576$ | $3$ | $6301657259/200000000$ | $11252715/1048576$ |
 | $4$ | $802091261/25000000$ | $1384461/131072$ | $5$ | $32529937543/1000000000$ | $10806389/1048576$ |
 | $6$ | $2055911291/62500000$ | $5571093/524288$ | $7$ | $1037590063/31250000$ | $10871619/1048576$ |
 | $8$ | $33469944801/1000000000$ | $11063581/1048576$ | $9$ | $4213188859/125000000$ | $11057363/1048576$ |
@@ -897,17 +897,43 @@ C_p^{\mathrm{old}}&=\frac{\left\lceil D\sqrt{(r_p+11264)/4096}\right\rceil}{D}+\
 \end{aligned}
 $$
 
-Except at $p=3$, the table uses $C_p=C_p^{\mathrm{old}}$. At $p=3$, the original integer receipt permits a tighter error transfer: both component errors of each complex entry are below $1/E$, so its modulus is below $\sqrt2/E<99/(70E)$. Hermitian symmetry and the finite Schur bound give $\|Q_p^2-R_p/E\|\le99n/(70E)$; this requires no positivity of $R_p$. The Euclidean operator-norm identity $\|R_p^2\|=\|R_p\|^2$ for Hermitian matrices still applies. The original $B_3,r_3$ and Gamma endpoint remain unchanged, giving
+Except at $p=2,3$, the table uses $C_p=C_p^{\mathrm{old}}$. These two carriers use complete row bounds for their original rounding errors, retaining the original $B_p,r_p$, Gamma endpoints and matrices. Put $n=5632$; both components $\Re U_{p,ij},\Im U_{p,ij}$ of the Gaussian-integer remainder have absolute value below $P$. The preceding rational chords and integer ceilings bound twice the complex modulus:
 
 $$
 \begin{aligned}
-\|Q_3^2\|&\le\frac{457597}{4096}+\frac{99\cdot5632}{70\cdot4096}=\frac{16294679}{143360},\\
-11179150^2&<D^2\frac{16294679}{143360}\le11179151^2,\\
-\|V^{33}\|&\le C_3:=\frac{11179151}{1048576}+\delta_{11}=\frac{11296037}{1048576}.
+A_p&:=DQ_p,\qquad P:=D^2/E=2^{28},\qquad U_p:=A_p^2-PR_p,\\
+Q_p^2-R_p/E&=U_p/D^2,\\
+\chi(x,y)&:=\begin{cases}
+2x+\lceil2y/5\rceil,&12y\le5x,\\
+\lceil(7x+4y)/4\rceil,&12y>5x,\ 4y\le3x,\\
+\lceil(53x+46y)/35\rceil,&4y>3x,
+\end{cases}\\
+H_p&:=\max_i\sum_j\chi\left(\max(|\Re U_{p,ij}|,|\Im U_{p,ij}|),\min(|\Re U_{p,ij}|,|\Im U_{p,ij}|)\right),\\
+\|Q_p^2-R_p/E\|&\le H_p/(2D^2),\qquad
+\|Q_p\|^2\le r_p/E+H_p/(2D^2),\\
+2(k_p-1)^2&<2r_pP+H_p\le2k_p^2,\qquad C_p=k_p/D+\delta_{11}.
 \end{aligned}
 $$
 
-Coefficients and complex products use signed $64$-bit integers, and first-square row sums use $128$-bit integers; the fourth-power check $8n^2M_R^2<2^{61}$ also covers the complete chord row sums, where $n=5632$ and $M_R$ is the largest absolute component of $R_p$. All norms here are complex Euclidean operator norms; the final ceiling is checked by integer squared inequalities. The 335 complete fourth powers cover $1886720$ scalar rows and $5313946880$ upper-triangle entries, with integer ranges checked before products, endpoint updates and row-sum accumulation. Arbitrary-precision integers independently check $202675$ first-square entries and $1675$ fourth-power entries, including interior positions and both endpoints; these independent entry checks supplement the complete row-sum computation. The smallest certified matching lower bound in the table occurs at $p=3$, whose receipt gives $B_3=418788713682$ and $r_3=457597$, hence $\min_{2\le p\le336}(L_p/2-C_p)=L_3/2-C_3=2040382580091/409600000000$, and $L_3/2-C_3-149240179/125000000=7756761807719/2048000000000>0$.
+Componentwise truncation preserves Hermitian symmetry, so the row bound also controls columns; the finite Schur inequality follows by applying weighted Cauchy–Schwarz to each row and then summing. This uses the Euclidean identities $\|Q_p^2\|=\|Q_p\|^2$ and $\|R_p^2\|=\|R_p\|^2$ for Hermitian matrices, without requiring the truncated $R_p$ to be positive semidefinite. The [complete error rows, reproduction sources and original matrix hashes](https://gist.github.com/AlyciaBHZ/c988ecc2506837909aa8547f55914684/89c8c70c695d9c1d55b5873a3124b8a7ee5afb6d) give the following table, with $\ell_{11}:=1435648021/344064000$; $i_*$ is the zero-based maximizing row:
+
+| $p$ | $(B_p,r_p)$ | $H_p$ | $i_*$ | $k_p$ | $L_p/2-C_p$ | $L_p/2-C_p-\ell_{11}$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $2$ | $(351676337050,419331)$ | $2345212417286$ | $2829$ | $10664705$ | $10376297703021/2048000000000$ | $38446249138441/43008000000000$ |
+| $3$ | $(418788713682,457597)$ | $2342841513839$ | $2817$ | $11135829$ | $2057305236341/409600000000$ | $7312209438161/8601600000000$ |
+
+The two upward square roots satisfy these doubled integer-square comparisons, respectively:
+
+$$
+\begin{aligned}
+227471822815232&<227471828817158\le227471865474050,\\
+248013330491168&<248013360232303\le248013375034482.
+\end{aligned}
+$$
+
+The complete error enumeration covers $11264$ scalar rows and $63438848$ scalar entries. All original coefficient-array hashes and both rounded-matrix hashes match the original receipts, so the original fourth-power bounds remain applicable. Arbitrary-precision direct products check $1210$ first-square entries; an independent direct signed-$128$-bit producer recomputes eight complete rows, including both endpoints, the middle and both actual maximizing rows, agreeing with the complete enumeration. This is not an independent full audit. For maximum coefficient component $M_q$, the checks $512^2\cdot11M_q^2<2^{62}$ and $99\cdot6\cdot512\cdot11M_q^2<2^{63}$ cover the actual signed-$64$-bit products, endpoint recurrence and chord operations; error-row sums use $128$-bit accumulators with $H_p<3nP<2^{61}$. The complete Gamma tail, product order and both finite endpoints remain present.
+
+Coefficients and complex products use signed $64$-bit integers, and first-square row sums use $128$-bit integers; the fourth-power check $8n^2M_R^2<2^{61}$ also covers the complete chord row sums, where $n=5632$ and $M_R$ is the largest absolute component of $R_p$. All norms here are complex Euclidean operator norms; the final ceiling is checked by integer squared inequalities. The 335 complete fourth powers cover $1886720$ scalar rows and $5313946880$ upper-triangle entries, with integer ranges checked before products, endpoint updates and row-sum accumulation. Arbitrary-precision integers independently check $202675$ first-square entries and $1675$ fourth-power entries, including interior positions and both endpoints; these independent entry checks supplement the complete row-sum computation. The smallest certified matching lower bound in the table occurs at $p=3$, whose receipt gives $B_3=418788713682$ and $r_3=457597$, hence $\min_{2\le p\le336}(L_p/2-C_p)=L_3/2-C_3=2057305236341/409600000000$, and $L_3/2-C_3-149240179/125000000=7679543057719/2048000000000>0$.
 
 The same argument covers any certified carrier set. For a nonempty finite set $I\subseteq\{2,\ldots,336\}$ of certified positive carriers, put $m_I:=\min_{p\in I}(L_p/2-C_p)$ and $\ell_{11}:=1435648021/344064000$. The signed subspace $|p|\in I$ has dimension $2\lvert I\rvert\cdot5632$; conjugation covers negative carriers. Every nonzero $f$ retains the complete Gamma form, all arithmetic terms and all crossings, and satisfies $\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}>m_I-\ell_{11}$.
 
@@ -935,11 +961,11 @@ The complete integer receipts give a minimizing carrier $p_*$, its fourth-power 
 | $289\le p\le304$ | $295$ | $(414994579937,455519)$ | $978513652041/102400000000$ | $11575986561611/2150400000000>21/4$ |
 | $305\le p\le320$ | $314$ | $(447445089671,472994)$ | $19292621924161/2048000000000$ | $225689057782381/43008000000000>5$ |
 | $321\le p\le336$ | $333$ | $(474161211946,486910)$ | $9547623775001/1024000000000$ | $110772097962521/21504000000000>5$ |
-| $2\le p\le336$ | $3$ | $(418788713682,457597)$ | $2040382580091/409600000000$ | $6956833656911/8601600000000>4/5$ |
+| $2\le p\le336$ | $3$ | $(418788713682,457597)$ | $2057305236341/409600000000$ | $7312209438161/8601600000000>17/20$ |
 
 The weakest matching endpoint can be interior: on $177\le|p|\le192$ it occurs at $p=181$, with strict margin $356736632999/8601600000000$ above $19/4$. The minimum for $193\le|p|\le208$ occurs at $p=203$, with strict margin $482937904051/10752000000000$ above $5$. The minimum for $209\le|p|\le224$ occurs at $p=211$, with strict margin $625838273513/8601600000000$ above $19/4$; its certificate floor is below the preceding subband's $5$. The minimum for $225\le|p|\le240$ occurs at $p=230$, with strict margin $1663643957393/8601600000000$ above $9/2$; its certificate floor is again below the preceding subband's $19/4$. The minimum for $241\le|p|\le256$ occurs at $p=253$, with strict margin $1233767126681/8601600000000$ above $5$. The minimum for $257\le|p|\le272$ occurs at $p=260$, with strict margin $593676344609/8601600000000$ above $21/4$. The minimum for $273\le|p|\le288$ occurs at $p=277$, with strict margin $37995750971/2150400000000$ above $21/4$. The minimum for $289\le|p|\le304$ occurs at $p=295$, with strict margin $286386561611/2150400000000$ above $21/4$. The minimum for $305\le|p|\le320$ occurs at $p=314$, with strict margin $10649057782381/43008000000000$ above $5$; this certificate floor is below $21/4$ by $102942217619/43008000000000$, which does not refute a stronger bound for the actual form. The minimum for $321\le|p|\le336$ occurs at $p=333$, with strict margin $3252097962521/21504000000000$ above $5$. Gamma growth alone identifies neither the minimum nor monotonicity of the certified floor. The certificate for $81\le|p|\le96$ still gives only a floor above $19/5$; it neither establishes nor refutes the stronger floor $4$. Every $m_I$ for a $16$-carrier subband in the table strictly exceeds the $p=3$ matching endpoint. Joining bands takes the minimum matching endpoint and subtracts the complete crossing loss once; separate bands' lower bounds cannot be added.
 
-The final row takes $I=\{2,\ldots,336\}$, comprising 670 signed carriers, and proves positivity of the complete mixed form on dimension $3773440$, with strict margin $75553656911/8601600000000$ above $4/5$. Orthogonal compression cannot increase the complete crossing-error operator norm, so subtract $\varepsilon_{11}/2+\eta_{11}$ only once. Each $16$-positive-carrier subband has dimension $180224$.
+The final row takes $I=\{2,\ldots,336\}$, comprising 670 signed carriers, and proves positivity of the complete mixed form on dimension $3773440$, with strict margin $849438161/8601600000000$ above $17/20$. Orthogonal compression cannot increase the complete crossing-error operator norm, so subtract $\varepsilon_{11}/2+\eta_{11}$ only once. Each $16$-positive-carrier subband has dimension $180224$.
 
 Adding $p=\pm1$ leaves the unit carriers as the smallest matching lower bound, so the entire $3784704$-dimensional band $1\le|p|\le336$ retains the preceding $-4/25$ floor. This still proves neither positivity of the enlarged band nor a negative witness.
 
