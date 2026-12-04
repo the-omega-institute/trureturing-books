@@ -104,3 +104,65 @@ $$
 Index the weight-one addresses by the occupied bit and the weight-two addresses by the missing bit. On their zero-sum subspaces the difference gives two copies of $\bigl(\begin{smallmatrix}-\alpha&g\\g&-\delta\end{smallmatrix}\bigr)$, negative semidefinite since $ad\ge b^2m^2$. The calibrated optimum is $1/2+\operatorname{Tr}(S_+)/2$. Its increase over the invariant symmetric-subspace measurement is $\operatorname{Tr}(S_-)/2$, where $S_-$ is the magnitude of the negative part. For $0<c,R<1,\ w>0$ the gain vanishes exactly when $u=v=0$. A zero diagonal entry of a positive semidefinite matrix forces its whole row to vanish, and at $u=v=0$ the remaining middle block is positive definite.
 
 Put the endpoint rows first and write the matrix as $\bigl(\begin{smallmatrix}E&T\\T^\top&H\end{smallmatrix}\bigr)$. Here $E$ has zero diagonal and off-diagonal $j$. For a nondegenerate preparation with $b\ne0$ and $w>0$, the middle block is $H=b^2w\bigl(\begin{smallmatrix}2a&bm\\bm&2d\end{smallmatrix}\bigr)$ with $a,d>0$. Since $ad\ge b^2m^2$, its determinant is $b^4w^2(4ad-b^2m^2)>0$, so $H$ is positive definite. When $b=0$ all transverse records vanish. When $w=0$, we have $|M_1|=1$, so the paired phase is concentrated at $0$ or at $\pi$ and $M_2=M_1^2,\ M_3=M_1^3$. In either boundary case the shared and independent preparations coincide and the reference gain is zero. In the nondegenerate case, set $D=TH^{-1}T^\top$. The negative eigendirection of $E$ gives a lower bound. Subtracting $E-D$ on the endpoint block leaves a positive semidefinite matrix and gives an upper bound. The reference gain lies between $|j|/2$ and $(|j|+\operatorname{Tr}D)/2$. For a fixed prime $p$, take $x=p^{1/3}$. Landau's formula gives $u=o(Y/N)$ and $Nv/Y\to-\log p/(2\pi\sqrt p)$, while $D=O(u^2)$. Multiplying the success-probability gain by $N/Y$ therefore gives the limit $b^3\log p/(4\pi\sqrt p)$. For $\nu=1/2$ and the first $100\,000$ positive ordinates, the gain lies in $(0.0004037831,0.0004037833)$ at base $2^{1/3}$ and in $(0.0005862267,0.0005862269)$ at base $13^{1/3}$. [Matrix entries, intervals and input table](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394465865)
+
+<a id="mirror-arc-qomega-relative-word-capacity"></a>
+
+**How many records can three internal probes distinguish in a word of one- and two-right-turn loops?** In each slot the input word chooses one of the loops $A,B$ from [@thm-ou-eight-loop-native-word]. They have equal lengths and signed transport, and their cyclic right-turn counts are one and two, respectively. Prescribe one mask $(s_{1,t},s_{2,t},s_{3,t})\in\{0,1\}^3$ per slot $t$, using the same schedule for every word. The mask selects the probes that sample the phase gate in that slot. Each probe retains its memory in skipped slots. Fix interior arc parameters so the relevant amplitudes are positive. The gates change only the phases. Suppose the three factors share an initial phase, the readout is invariant under common azimuth rotations, and the loop phase difference satisfies $\delta/(2\pi)\notin\mathbb Q$. Average the final density operator over common azimuth rotations to obtain the invariant output state. With the all-$A$ word as baseline and the third probe as reference, a $B$ in slot $t$ adds the column $(s_{1,t}-s_{3,t},s_{2,t}-s_{3,t})$. The nonzero coherences in the weight-one block reveal the two relative phases, and distinct integer multiples of $\delta$ remain distinct modulo a full turn. Under these experimental assumptions, two words give the same rotation-invariant output state exactly when both relative integer counts agree. The probability of distinguishing such states on a single preparation also depends on the measurement. [Internal-reference protocol](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394540935)
+
+A zero column contributes nothing to the relative counts. Each nonzero column is one of $(1,0),(0,1),(1,1)$ or its negative. Complementing the binary choice for each negative column translates the record set by a fixed vector. Let $a,b,c\in\mathbb N$ be the multiplicities of these unsigned directions, allowing zero. The translated record set is
+
+$$
+R(a,b,c)=\{(i+k,j+k):i,j,k\in\mathbb N,\ i\le a,\ j\le b,\ k\le c\}.
+$$
+
+::: {.theorem #thm-ou-relative-record-count title="Exact number of integer records" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.record_count"}
+For every $a,b,c\in\mathbb N$, $|R(a,b,c)|=1+a+b+c+ab+ac+bc$.
+:::
+
+::: proof
+Translate the $(a+1)$ by $(b+1)$ rectangular grid successively by $(k,k)$ for $0\le k\le c$. Each new translate adds a top row of $a+1$ points and a right column of $b+1$ points, with one shared corner. Earlier grids reach neither new edge, and the preceding grid contains the rest of this translate. The initial grid contributes $(a+1)(b+1)$ points, giving $(a+1)(b+1)+c(a+b+1)$ in all. If $a=b=0$, the two new edges consist of the same single point. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-relative-record-bound title="Capacity bound at fixed active length" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.balanced_bound"}
+Let $m=a+b+c$ count the active slots and put $M(m)=1+m+\lfloor m^2/3\rfloor$. For every triple of multiplicities, $|R(a,b,c)|\le M(m)$.
+:::
+
+::: proof
+The identity $m^2-3(ab+ac+bc)=\big((a-b)^2+(a-c)^2+(b-c)^2\big)/2\ge0$ bounds the integer $ab+ac+bc$ by $\lfloor m^2/3\rfloor$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-relative-record-zero title="Attainment at $3q$ active slots" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_zero"}
+For every $q\in\mathbb N$, $|R(q,q,q)|=M(3q)$.
+:::
+
+::: proof
+Take $(a,b,c)=(q,q,q)$. Each pairwise product is $q^2$, so their sum is $3q^2=(3q)^2/3$. The exact count gives $1+3q+3q^2=M(3q)$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-relative-record-one title="Attainment at $3q+1$ active slots" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_one"}
+For every $q\in\mathbb N$, $|R(q,q,q+1)|=M(3q+1)$.
+:::
+
+::: proof
+Take $(a,b,c)=(q,q,q+1)$. The sum of pairwise products is $q^2+2q(q+1)=3q^2+2q$. Since $(3q+1)^2=3(3q^2+2q)+1$, that sum is $\lfloor(3q+1)^2/3\rfloor$. Substituting it into the exact count gives $M(3q+1)$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-relative-record-two title="Attainment at $3q+2$ active slots" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_two"}
+For every $q\in\mathbb N$, $|R(q,q+1,q+1)|=M(3q+2)$.
+:::
+
+::: proof
+Take $(a,b,c)=(q,q+1,q+1)$. The sum of pairwise products is $2q(q+1)+(q+1)^2=3q^2+4q+1$. The identity $(3q+2)^2=3(3q^2+4q+1)+1$ gives the required integer quotient. Substitution in the exact count gives $M(3q+2)$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-relative-record-exist title="Attainment for every active length" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.exists_attain"}
+For every $m\in\mathbb N$, there exist $a,b,c\in\mathbb N$ such that $a+b+c=m$ and $|R(a,b,c)|=M(m)$.
+:::
+
+::: proof
+Choose one of the preceding triples according to the residue of $m$ modulo three. Their sums of pairwise products are $3q^2$, $3q^2+2q$ and $3q^2+4q+1$, respectively. In each case the sum equals $\lfloor m^2/3\rfloor$. The full proof is checked by the Lean kernel.
+:::
+
+For example, $M(12)=61$ and $M(13)=70$. A six-bit address can name every record of the first optimal schedule. The second optimal schedule requires more addresses.
+
+`ARGUED` Let $D$ count all slots in the input word, including the $m$ active ones. Requiring the total $B$ count to be recoverable also preserves the cyclic right-turn count $D+\#B$. A zero column can hide one $B$. A pair of opposite columns can hide two. Using one of each unsigned type gives a zero relation with three coefficients in $\{1,-1\}$, so the numbers of selected bits on its two sides have opposite parity. Conversely, with at most two independent fixed orientations, the two coordinates recover each class's $B$ count. The maximum over mask schedules with this constraint is $(1+\lfloor D/2\rfloor)(1+\lceil D/2\rceil)$. At $D=14$ an experiment can fill exactly $64$ addresses while retaining the total right-turn count in every record. [Integer mask model](https://github.com/the-omega-institute/trureturing-requests/issues/1391)
