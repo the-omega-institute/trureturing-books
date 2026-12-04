@@ -867,3 +867,113 @@ Only the two scalar reciprocal factors decrease with $M$; complete-error monoton
 Two exact algorithms match all $50$ component moments, $211$ positive masses, $44521$ first-cutoff kernel entries, every finite budget and the centered inverse-interval inputs. Power-basis integration and rank-one inverse updates agree with cyclotomic recursion, binomial expansion, node interpolation, shifted moments and fresh fraction-free positive LDL solves at every cutoff; all solve residuals are zero. These are two large arithmetic algorithms by the same worker. Separate independent analytic review checked the reciprocal residuals, native rank, CRT/Abel and centered inverse arguments, passing $5026$ small exact assertions; it did not independently replay the large moments, masses, kernels or all numerical budgets, and is not Lean verification. [Derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7446).
 
 The cubic repair preserves the first-order enclosure's original midpoint and failure proof. Since the midpoints differ, enclosure nesting cannot order actual errors; neither synthetic endpoint is identified with the actual error. This bound in a fixed twenty-six-function space proves neither growing-dimensional Nyman density, zero simplicity, Hecke/Dedekind/Artin GRH nor an independent RH proof; the separate frozen classical RH theorem is not used.
+
+## Twenty-seven functions: first-cutoff failure and limiting-center success {#sec-appm-nyman-k27-first-cutoff-classification}
+
+Enlarging the native space changes both Gram displacement and midpoint. The new first-order enclosure provides a comparison: complete error exceeds one at the first cutoff, although a limiting center controls the same error box below one. This is a **manual derivation, not formalized in Lean**; each preceding enclosure retains its original midpoint and failure or success proof.
+
+Extend the [native model](#sec-appm-nyman-k26-first-cutoff-obstruction) to functions $1\le k\le27$ and coordinates $2\le k\le27$; redefine $T,Z_0,v_j,A_M,A,\mathsf J_M,q,B$ accordingly, still in real $L^2(0,\infty)$ with $\sum_kc_k/k=1$. The first $26$ rows are independent: coordinate twenty-seven of a row relation gives a vanishing weighted sum; descending elimination for $k=26,\ldots,2$ kills the remaining coefficients, followed by the first row coefficient. Thus $A_M$ is positive definite exactly at integers $M\ge27$, and $0\preceq A-A_N\preceq(B/N)I$.
+
+Retain cubic $\Phi_{26}$, seventh-order $\Phi_{25}$, order-sixty-three $P_{23}$ and every accepted reciprocal factor, multiplying only by
+
+$$
+\begin{aligned}
+\Phi_{27}(x)&=1+x^9+x^{18},&z&=1-\Phi_{27}/3\in[0,2/3],\\
+h^-&=(1+z)/3,&h^+&=h^-+z^2,\\
+\Phi_{27}h^-&=1-z^2,&\Phi_{27}h^+-1&=(\Phi_{27}-1)z^2\ge0,\\
+S_{27}&=S_{26}\Phi_{27}=\prod_{d=2}^{27}\Phi_d,&Q_k&=R_kS_{27}/P_k,\\
+H_{27}^{\pm}&=H_{26,3}^{\pm}h^{\pm},&H_{27}^-&\le1/S_{27}\le H_{27}^+.
+\end{aligned}
+$$
+
+On $[0,1]$, $1\le\Phi_{27}\le3$, and every factor is nonnegative. The denominator has degree $229$, each nonnegative $Q_k$ has degree $228$, and $S_{27}(1)=80313433200$; every $P_k$ divides the denominator, without duplicating either cyclotomic factor of $P_4$. The native generating series again gives $q=\int_0^1QK/S_{27}\,dx$. Using the preceding quadrature factors $G^{\pm}$, rebuild
+
+$$
+\begin{aligned}
+L&=\tfrac12t(1+t+2t^2)G^-(t)H_{27}^-(t^4),&
+U&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{27}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt.
+\end{aligned}
+$$
+
+The reciprocal products have degrees $2909,3138$; $D,m$ both have degree $12567$, and component integrands have degree at most $13482$. All $52$ lower/upper component moments are recomputed, and all $25$ shared midpoint coordinates change; the twenty-six-function input cannot be reused. Write $\beta_i(x)=\binom{228}{i}x^i(1-x)^{228-i}$, $Q=Z\beta$, and define
+
+$$
+\begin{aligned}
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt\quad(0\le i\le228),&b&=Z\omega,\\
+\mathcal C_{27}&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{27}&=\{Z\eta:|\eta_i|\le\omega_i\},&
+q-\widehat q&\in\mathcal C_{27}\subseteq\mathcal B_{27},\qquad\pm b\in\mathcal C_{27}.
+\end{aligned}
+$$
+
+Quadrature and reciprocal residuals give $L\le K(t^4)/S_{27}(t^4)\le U$; the same measurable ratio $(K(t^4)/S_{27}(t^4)-m)/D$, set to zero where its denominator vanishes, proves actual-error membership. Constant selections give both endpoints. Nonnegativity $D\ge0$, the value $D(0)=1/16$ and interior Bernstein positivity make all $229$ masses strictly positive.
+
+**Separating complete error from anchor energy.** For $y_M=\mathsf J_M\widehat q$, $u=\widehat q+e$, square completion gives
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&=(Ay_M-u)^{\top}A^{-1}(Ay_M-u)\\
+ &=y_M^{\top}Ay_M-2y_M^{\top}u+u^{\top}A^{-1}u,\\
+e^{\top}Je&\le W(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_i\omega_j
+ \quad(J\succ0,\ e\in\mathcal B_{27}).
+\end{aligned}
+$$
+
+The first expression is the squared distance between $T(e_1-Z_0y_M)$ and $T(e_1-Z_0A^{-1}u)$; the latter is the actual affine minimum only at the actual error. Every ordered kernel entry contributes to the absolute cost. The $52441$ first-cutoff kernel entries have minimum $2$ and no negative entries, so $W(\mathsf J_{27})=b^{\top}\mathsf J_{27}b$, with $0.98073308<W(\mathsf J_{27})<0.98073309<1$.
+
+Yet a complete endpoint fails. Apply the preceding CRT means and finite Abel proof, including its boundary term, to all $351$ new residue pairs, with primitive periods at most $702$. Recomputing the phase partial sums gives
+
+$$
+\begin{aligned}
+R_{4096}&=\frac{627099354029}{7967602500},&
+R_{8192}&=\frac{22692416845961}{295699458600},\\
+A_{\pm,N}&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,&
+0&\prec A_{-,N}\preceq A\preceq A_{+,N}.
+\end{aligned}
+$$
+
+For $y=y_{27}$, $u=\widehat q+\sigma b$, $\sigma\in\{-1,1\}$, positive inverse order at $N=4096,8192$ gives
+
+$$
+y^{\top}A_{-,N}y-2y^{\top}u+u^{\top}A_{+,N}^{-1}u
+ \le\mathcal F_{27}(\sigma b)\le
+y^{\top}A_{+,N}y-2y^{\top}u+u^{\top}A_{-,N}^{-1}u.
+$$
+
+Two exact algorithms match the rational enclosures
+
+$$
+\begin{aligned}
+1.05245626&<\mathcal F_{27}(-b)<1.05253648,\\
+0.88120080&<\mathcal F_{27}(b)<0.88142447.
+\end{aligned}
+$$
+
+**A short native witness.** A more direct lower bound uses only $255$ rows and the same accepted moments. Put $u=\widehat q-b$ and fix, in coordinate order $k=2,\ldots,27$,
+
+$$
+\zeta=\frac1{1000}(-6,-7,-5,-16,-4,-8,-5,-37,16,-5,8,-34,-3,
+27,21,20,30,29,16,33,31,27,29,40,62,197)^{\top}.
+$$
+
+The inequality $u^{\top}A^{-1}u\ge2\zeta^{\top}u-\zeta^{\top}A\zeta$ and the native tail bound, retaining the complete cross term and tail debit, give
+
+$$
+\begin{aligned}
+\mathcal F_{27}(-b)&\ge L_{\mathrm{short}},\\
+L_{\mathrm{short}}&=\sum_{j=1}^{255}
+ \frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta)^2}{j(j+1)}
+ -2(y-\zeta)^{\top}u-\frac B{256}\lVert\zeta\rVert^2,\\
+1.04158105&<L_{\mathrm{short}}<1.04158106.
+\end{aligned}
+$$
+
+**The limiting center controls the whole box.** Set $y_\infty=A^{-1}\widehat q$. Then $\mathcal F_\infty(e)=e^{\top}A^{-1}e\le e^{\top}\mathsf J_{27}e<0.98073309$ for every $e\in\mathcal B_{27}$. Since $A_M\to A\succ0$, inverse continuity gives $y_M\to y_\infty$; compactness of the fixed error box makes the complete quadratic converge uniformly. Thus every sufficiently large cutoff also has whole-box subunit control; no numerical or earliest cutoff is given here.
+
+Power-basis integration and direct rational inversion agree with cyclotomic recursion, binomial reciprocals, node interpolation, shifted moments and fraction-free positive LDL solves on all $52$ moments, $229$ positive masses and $52441$ kernel entries; every solve residual is zero. These are two large algorithms by the same worker. Separate independent analytic review passed $6974$ small exact assertions; independent conditional replay of the short witness passed $3334$ assertions, taking the accepted large moments as inputs. It did not independently reconstruct them and is not Lean verification. [Derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7467).
+
+The failure witness is a synthetic endpoint of the common measurable-selection body, not a lower bound for the actual moment error. Limiting-center success rules out an every-candidate obstruction; first-cutoff failure cannot be extended to every later cutoff. This fixed-space comparison supplies neither growing-dimensional density, an independent RH proof, zero simplicity nor Hecke/Dedekind/Artin GRH; the separate frozen classical RH theorem is unused.
