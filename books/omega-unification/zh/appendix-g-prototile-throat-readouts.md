@@ -714,6 +714,40 @@ $$\kappa(u,v)=\frac{(1+p+q)^2}{4(1+p)(1+q)},\qquad A=4\kappa(u,v)-1.$$
 
 若观察者可用复幺正基，取八阶符号 Walsh 矩阵，全矩阵乘 $(1+\mathrm i)/4$，再将第二列乘 $\mathrm i$。前两列在每行等模且相对相位为正或负四分之一圈，故任意实圆周角均有 $p_i=1/8$。这个高斯有理观察基在 $\eta=1$ 时逐点读出 $7/8$；同一读数同时适用于短弧三角形与半拍六边形。$7/8$ 在此是一个具体观察操作的纯度损失。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405760775)
 
+<a id="mirror-arc-qomega-hidden-first-hinge"></a>
+
+**忘记第一个转折点后，终端标架和四个投影的迹能重建最后一次转折吗？** `MODEL` 在闭单位球八分区以共同常速沿短大圆弧行进，固定 $A=e_1$、$B=e_2$。观察者保留每段时长、出发与抵达时的整个切标架，以及按路线顺序排列的四个泡利投影之积的复迹。两个内点坐标均不存入记录。令 $P_u=(I+u\cdot\sigma)/2$，取 $\sigma_x\sigma_y=i\sigma_z$。要重建的是依次经过最后三个顶点 $u,v,B$ 的局部读数 $T=\operatorname{tr}(P_uP_vP_B)$。
+
+`CERT` 取 $m=(2,1,2)/3$、$n=(2,2,1)/3$、$r=(1,2,2)/3$。比较 $(A,m,n,B)$ 与 $(A,n,r,B)$。各段端点点积依次均为 $(2/3,8/9,2/3)$。每条边从 $a$ 到 $b$ 的短弧旋量正比于 $(1+a\cdot b,a\times b)$，取正实部。把后走的因子左乘并归一化，两路得到同一个带符号的单位四元数 $(4,-1,-1,4)/\sqrt{34}$。逐边平行输运也给出同一切标架，出发基 $(e_2,e_3)$ 抵达时为 $((-15,0,-8)/17,(-8,0,15)/17)$。顺序乘四个泡利投影，两路的迹均为 $5/9-5i/36$。只乘最后三个，第一路得 $13/18+i/18$，第二路得 $29/36-i/12$。这些相同的全程记录因而容许两个不同的局部读数。[四元数、切向量与泡利矩阵的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7406997003)
+
+`MODEL` 若[记录首个转折点](#mirror-arc-qomega-inside-equal-clock)为 $m$，比较经 $n$ 或 $r$ 抵达 $B$ 的两条路线，计算给出末三投影迹的虚部为 $\pm1/18$。在这个实验中，观察者仅用下述滞后探测器的读数来判定转折符号，终端标架与四投影迹均不输入判别器。取有限正权归一化的有符号零点纵标窗 $\Gamma$，令 $F(t)=\mathbb E e^{it\Gamma}$。以概率 $q\in[q_0,q_1]\subseteq[0,1]$ 复用同一个纵标，否则独立重抽。在滞后 $t_j$ 处报告 $\operatorname{Im}(T)C_j(q)+e_j$，其中 $C_j(q)=q+(1-q)|F(t_j)|^2$，允许满足 $|e_j|\le\varepsilon_j$ 的一切误差组合。
+
+`ARGUED` 两种转折的符号在所有许可读数下可辨，当且仅当某个 $j$ 满足 $\varepsilon_j<C_j(q_0)/18$。因 $C_j$ 随 $q$ 单调不减，该坐标保持符号。若每个坐标都未达严格条件，取 $q=q_0$，两路均可产生全零记录。举例取某个正零点纵标 $\gamma$ 以及 $-\gamma$，各赋权 $1/2$。于是 $F(t)=\cos(\gamma t)$，在 $\pi/(2\gamma)$ 与 $\pi/(4\gamma)$ 两处的平方模依次是 $0$ 与 $1/2$。取 $q_0=2/5$，误差阈值依次为 $1/45$ 与 $7/180$。若第一坐标误差半径恰为 $1/45$，则第二个半径必须严格小于 $7/180$。
+
+<a id="mirror-arc-qomega-two-face-local-factor"></a>
+
+**原胞闭路的计数正性与半线谱各自落在哪个量上？** `MODEL / CERT` 对[两张面上的回路](#mirror-arc-qomega-two-face-order)，在全部 $24$ 个定向坐标标架上取整数矩阵 $A_{h,g}=\mathbf1_{h=Xg}+\mathbf1_{h=Yg}$。以单位标架为起点迭代整数计数，长度 $n$ 回到单位元的条数乘 $24$ 就是 $\operatorname{tr}A^n$，因为右平移保持每条有向边。用 $1\le n\le24$ 的迹与牛顿恒等式复算得
+
+$$
+\det(I-uA)=(1-4u^2)(1-u^2)^5(1-u+2u^2)^3(1+u+2u^2)^3.
+$$
+
+例如 $n=2,4,6,8$ 时的迹为 $0,48,192,336$。
+
+`ARGUED` 在指定时钟 $u=2^{-s}$ 下，末两个二次因子的根均有模 $1/\sqrt2$，所以有限闭路计数函数 $1/\det(I-uA)$ 的这些极点位于 $\Re s=1/2$。前两个因子另外给出 $\Re s=1,0$ 的极点。令 $Z_A(u)=\det(I-uA)^{-1}$。在零点附近有 $uZ'_A(u)/Z_A(u)=\sum_{n\ge1}\operatorname{tr}(A^n)u^n$，也即 $\log Z_A(u)=\sum_{n\ge1}\operatorname{tr}(A^n)u^n/n$。每个完整迹都数有标记起点的闭路，故非负。扣除实特征值的贡献，余项在奇数 $n$ 为零，在偶数 $n$ 为 $12\,2^{n/2}\cos(n\theta)$，其中 $\cos\theta=1/(2\sqrt2)$。因 $2\cos(2\theta)=-3/2$ 是非整数有理数，$e^{2i\theta}$ 为无限阶；余项在偶数指标中取负值的自然密度为一半。这个有限矩阵给出原胞自己的谱检验，[书中冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)涉及黎曼 $\zeta$ 函数的非平凡零点。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7406324035)
+
+<a id="mirror-arc-qomega-two-face-spin"></a>
+
+**两条路线的终点切标架完全相同，旋量还能记住面序列吗？** `MODEL / CERT` 为[两个四分之一圈的切标架输运](#mirror-arc-qomega-two-face-order)分别选正实部的单位旋量 $x=(1+k)/\sqrt2,\ y=(1-j)/\sqrt2$。四次同类回路给出 $x^4=y^4=-1$，八次复原。两种各走两次、次序相反的分块乘积为 $x^2y^2=i,\ y^2x^2=-i$。二者的终点切标架均绕 $i$ 半转，十二段短弧的时钟也逐段相同。若以已校准的相干参考臂对读，并匹配动力学相位，这两个相对反号可一次分辨。在单独输出的密度矩阵中整体反号消去。
+
+用整数四元数 $(1,0,0,1)$ 与 $(1,0,-1,0)$ 左乘，每步只除正公因数，保留符号。长度 $0$ 至 $8$ 的不同带符号提升数是 $1,2,4,7,11,16,21,23,24$；再作对径认同时，切标架数变为 $1,2,4,7,10,11,12,12,12$。所以首次出现同标架异号需四次回路。长度六时 $12$ 个标架中有 $9$ 个容许两种符号。若 $64$ 个面序列等概率，只给观察者完整终点标架，选出现次数最多的一个提升作答，两种提升并列时可任选其一，最优正确率为 $54/64$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7406500265)
+
+<a id="mirror-arc-qomega-two-face-elliptic"></a>
+
+**两张八分球面给出的二次因子对应什么算术对象？** `ARGUED` 在[两面闭路的局部因子](#mirror-arc-qomega-two-face-local-factor)中，$X+Y$ 在基 $(i,j+k)$ 张成的整格上作用为 $B=\left(\begin{smallmatrix}0&-2\\1&1\end{smallmatrix}\right)$。考虑 $\mathbb F_2$ 上的曲线 $E_a:y^2+xy=x^3+ax^2+1$，$a=0,1$。仿射偏导同时为零只可能在 $(0,0)$，该点不在曲线上；无穷远点也是光滑点。计入无穷远点，$E_0$ 有四个点，$E_1$ 有两个点，其 Frobenius 迹分别为 $-1,+1$。由椭圆曲线的有限域点数公式，两曲线的 zeta 分子正是 $1+u+2u^2,\ 1-u+2u^2$。这里匹配的是特征多项式。
+
+令 $D_n=\det(I-B^n)=\#E_1(\mathbb F_{2^n})$。由 $t_0=2,\ t_1=1,\ t_{n+2}=t_{n+1}-2t_n$ 得 $D_n=2^n+1-t_n$。若 $n\mid m$，矩阵几何级数给出 $D_n\mid D_m$。反过来看，$D_9=518$，$D_{12}=4144=8D_9$，但在同一代数闭包里，这两个有理点群的交集只有 $D_3=14$ 个点。素数 $37$ 同时出现在两个群阶中：模 $37$ 的 Frobenius 特征值 $9,29$ 的乘法阶分别为 $9,12$。这样，知道群阶能否整除，与知道两次观察共同保留哪些方向，给出的信息量不同。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7406374302)
+
 ## 对照黎曼零点的校准
 
 [已冻结的黎曼猜想定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)给出非平凡零点的临界线位置。下面的闭弧测量指定如何将这些零点用于滤波。

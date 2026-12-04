@@ -247,6 +247,26 @@ $m^2-3(ab+ac+bc)=\big((a-b)^2+(a-c)^2+(b-c)^2\big)/2\ge0$。对整数 $ab+ac+bc$
 
 `ARGUED` 设完整输入字有 $D$ 个时隙，其中 $m$ 个有效。若还要求从记录恢复 $B$ 的总数，也就恢复了循环直角数 $D+\#B$，约束会进一步收紧。零列可隐藏一个 $B$；一对反向列可隐藏两个 $B$；三种无向列各出现一次时，三列间必有系数均为 $\pm1$ 的零和关系，关系两侧所选位数奇偶不同。反之，若只用至多两种独立方向且每类朝向固定，可以从两个坐标解出各类的 $B$ 数。在这样的掩码排程中，容量的最大值为 $(1+\lfloor D/2\rfloor)(1+\lceil D/2\rceil)$。$D=14$ 可恰好填满 $64$ 个地址，并对每个记录保留总直角数。 [整数掩码模型](https://github.com/the-omega-institute/trureturing-requests/issues/1391)
 
+<a id="mirror-arc-qomega-partial-spin-reference"></a>
+
+**有限可见度的参考臂能认出旋量符号，也能认出整条路线吗？** `MODEL / ARGUED` 对[六次择面的 $64$ 条等时路线](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-two-face-spin)，给出精确的终点切标架，再用该标架的一个指定提升校准参考臂。设两种符号在平衡参考臂上给出 $(I\pm v\sigma_x)/2$，$0\le v\le1$ 是可见度。两个矩阵可同时对角化。若一个标架上的两种提升分别有 $a\ge b$ 条路线，则对符号的正确猜测数按概率加权为 $(a+b+\max(a-b,v(a+b)))/2$。在 $v<(a-b)/(a+b)$ 时，始终报告较常见符号可达最优值。
+
+`CERT` 对全部 $64$ 个词计数，$(a,b)=(5,1),(4,1),(7,0),(1,1),(2,2),(8,0)$ 的标架数依次为 $4,2,2,2,1,1$。求和并除以 $64$ 得到猜符号的正确率；$v=0,1/2,1$ 时分别是 $54/64,7/8,1$。如果要求答对完整六步词，每个单词的先验都相等，同一提升内仍无法区分单词。只有一个符号的标架对总分子贡献 $1$，两种符号齐全的标架贡献 $1+v$。因此完整路线的最优恢复率恰为 $(12+9v)/64$。这里所求的是给定单次参考臂输出及精确标架时的判准率。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7406806915)
+
+<a id="mirror-arc-qomega-spin-odd-spectrum"></a>
+
+**对反号敏感的观察者还在同一条谱线上吗？** `CERT` 对[两面回路的旋量提升](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-two-face-spin)，在 $48$ 个元素上各沿 $x,y$ 左乘一次构造计数矩阵。偶函数给出原来的 $24$ 标架读数。在满足 $f(-g)=-f(g)$ 的 $24$ 维空间中，$n$ 次幂的迹为 $24(w_n(1)-w_n(-1))$，$w_n$ 为带符号的整数词数。计算至 $n=24$，再用牛顿恒等式得特征多项式 $z^8(z^2+1)^4(z^4-2z^2+9)^2$。四次因子的根满足 $z^2=1\pm2\sqrt{-2}$，模为 $\sqrt3$。以同一个 $u=2^{-s}$ 计时，这些模态的极点落在 $\Re s=\log_2\sqrt3$。
+
+`ARGUED` 记 $P_n$ 为只知终点标架时猜中带符号提升的最优概率。对每个对径类取两种提升词数之差的绝对值，再除以全部词数并求和，得 $d_n=2P_n-1$。独立等概率择面给出单位四元数的均值 $((x+y)/2)^n$，其模为 $(\sqrt3/2)^n$。把均值按对径类求和，三角不等式给出 $d_n\ge(\sqrt3/2)^n$。另一方面，$d_n$ 是反号奇子空间上归一化转移矩阵幂作用于初始差向量所得的范数，常数因子与 $n$ 无关。有限维矩阵幂的谱半径界给出 $\limsup d_n^{1/n}\le\sqrt3/2$。故猜测优势的精确指数为 $\lim_{n\to\infty}(2P_n-1)^{1/n}=\sqrt3/2$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7406595747)
+
+<a id="mirror-arc-qomega-coherent-word-recombination"></a>
+
+**记录路线后，六拍相干束在出口重新合成的概率是多少？** `MODEL` 等幅制备六位路径寄存器，让每个词 $w$ 条件施行其[旋量提升](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-two-face-spin) $U_w$ 于单位态 $\psi$。把所选记录复制到相互正交的指针态，最后把路径寄存器投影回初始均匀态，指针不读。以 $R$ 标记不同记录，出口概率是 $4^{-6}\sum_R\|\sum_{w\in R}U_w\psi\|^2$。每条路径从制备和末次投影各得振幅因子 $1/8$。
+
+`CERT / ARGUED` 无指针时，概率是 $(3/4)^6$，因为 $\|(x+y)/2\|^2=3/4$。只记录终点标架时，按两种旋量的词数 $a,b$ 求和，出口概率为 $\sum(a-b)^2/4096=61/1024$。若再记录旋量符号，则为 $\sum(a^2+b^2)/4096=39/512$。区分相反符号后，这个出口失去一部分相消干涉，读数因而升高。每个词都单独留存时，出口概率为 $1/64$。
+
+若记录终点标架，并对其中一方提升的词另加相位 $e^{i\theta}$，读数为 $(78-17\cos\theta)/1024$，交换标架的正负代表给出相同结果。固定素数 $p$，取 $\theta=\gamma\log p$，在 $0<\gamma\le T$ 的非平凡零点上按重数等概率抽取。由[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)和[尖截断兰道和](appendix-c.md#尖截断的陆道和)，平均读数为 $78/1024+17T\log p/(2048\pi\sqrt p\,N(T))+O_p(\log^2(3T)/N(T))$。共轭配对保留相同余弦读数。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7406896381)
+
 ## 副本数与方向信息
 
 <a id="mirror-arc-qomega-bilateral-hopf-cuts"></a>
