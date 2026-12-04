@@ -296,11 +296,7 @@ For the seven-zero catalogue on $[26,52]$ with gaps of at least $26/5$, the reci
 
 `MODEL` Use the equal-time one-turn and two-turn waist routes, with half of each pointer's squared norm in meridional memory. Read the normalized angular components as two lines with azimuths $\alpha_1,\alpha_2$. Hold one signed ordinate $\gamma$ and an unknown common phase origin $t$ fixed throughout the experiment. At each scheduled prime $p$, probe at azimuths $t+\gamma\log p+\theta_j$, where $\theta_j=0,\pi/6,\pi/3$ are settings of calibrated handedness. Keep the unordered pair of squared overlaps $\{A_j,B_j\}$ at each labelled setting and erase the prime label of the report. Classical RH gives the normalized Mellin multiplier $p^{4(\rho-1/2)}=p^{4i\gamma}$. For these waist routes the angular inner product is $47959/48841$, so at least one setting in each ideal report has an overlap gap greater than $0.16$. [Equal-time waist transport](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [@thm-ou-ch03-imported-rh]
 
-`ARGUED` Put $\bar\alpha=(\alpha_1+\alpha_2)/2$ and $q_j=e^{4i\theta_j}$. Multiplying the doubled-angle cosines gives $P_j=(2A_j-1)(2B_j-1)=\cos^2(\alpha_1-\alpha_2)-1/2+\Re(z_pq_j)/2$, where $z_p=e^{4i(t-\bar\alpha)}p^{4i\gamma}$. The three $q_j$ are roots of unity, so $z_p=(4/3)\sum_jP_j\overline{q_j}$. For any three reports, form
-
-$$
-\mathcal T(z_1,z_2,z_3)=\frac{((z_1+z_2+z_3)/3)^3}{z_1z_2z_3}.
-$$
+`ARGUED` Put $\bar\alpha=(\alpha_1+\alpha_2)/2$ and $q_j=e^{4i\theta_j}$. Multiplying the doubled-angle cosines gives $P_j=(2A_j-1)(2B_j-1)=\cos^2(\alpha_1-\alpha_2)-1/2+\Re(z_pq_j)/2$, where $z_p=e^{4i(t-\bar\alpha)}p^{4i\gamma}$. The three $q_j$ are roots of unity, so $z_p=(4/3)\sum_jP_j\overline{q_j}$. For any three reports, form $\mathcal T(z_1,z_2,z_3)=\frac{((z_1+z_2+z_3)/3)^3}{z_1z_2z_3}$.
 
 Common rotation and permutation preserve $\mathcal T$. Reversing the ordinate conjugates it. The calibrated probe handedness fixes the orientation of this comparison. For unit phases the second elementary symmetric function is the product of the phases times the conjugate of their sum. If two triples have the same $\mathcal T$, a common rotation aligns their sums and products. When the sums vanish, use any cube root of the ratio of the products. The monic cubics with the phases as roots then agree.
 

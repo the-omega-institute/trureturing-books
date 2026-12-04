@@ -61,6 +61,34 @@ $$
 
 `NUM` 设 $b=\log4-(196983/100000)r$。允许 $|b'-b|\le1/200000$，在联动频率 $b'/2,b'$ 处读取模值。区间界给出 $\Phi_T(b'/2)>0.02051764495$、$\Phi_T(b')<2.86175358\times10^{-9}$。取下界为 $a$、上界为 $d$，令 $\eta=2^{-23}$，有 $(a-\eta)^4>d+\eta$。所以任意平稳独立增量延拓在两处至少有一个模值与 $D_T$ 相差超过 $\eta$。等时段数的精确分类用的是完整实线律。双频检验用的是两处模值及其逐项误差预算。[双频区间与误差界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287930435)
 
+<a id="ou-paired-cycle-parity-rank"></a>
+
+**从同环奇偶读出两阶段的残余秩。** `MODEL / ARGUED` 在等端点、等时、等回返迹的两腿与三腿闭路上，用同一个有向端点轴和共同回程。单位四元数的轴坐标平方分别为 $0$ 和 $1/95626$。控制器把两者的中点用作制备阈值。两段都采用宽度 $1/2$ 的完整带符号中心泊松律。由经典 RH [@thm-ou-ch03-imported-rh]，在每个带符号纵标 $\gamma$ 上质量为 $m_\gamma/[2\lambda_1(1/4+\gamma^2)]$，其中 $m_\gamma$ 是解析重数，$\lambda_1$ 是第一 Li 系数。[等时闭路和端点配准](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) · [零点区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+把前六个正纵标依次两两配对。每对 $u,v$ 排成 $(u,v,-u,-v)$ 一环。若两纵标各自的单符号质量为 $a,b$，置 $k=ab/(a+b)$。每条顺向边放 $k(1+s)/2$，每条逆向边放 $k(1-s)/2$。两个 $u\leftrightarrow -u$ 格各放 $a-k$，两个 $\pm v$ 对角格各放 $b-k$。其余纵标各自留在对角。这样每段都保持原边缘律。将表与转置平均，各环的 $s$ 都变成零，故一次无序记录无法辨别这些制备。
+
+把其余纵标合成第十三个标签。在 $L^2$ 中将第二段的十三个指标函数投影到第一段指标函数张成的空间，再取正交残差的 Gram 秩。零残余方向就是两段都可表示的函数，其取值在二部支撑图的每个连通分量上恒定。每个环在 $|s|<1$ 时贡献一个连通分量，在 $|s|=1$ 时贡献两个。余下的聚合标签贡献一个，故残余秩为 $9-\#\{\text{饱和环}\}$。控制器只在 $(4k)^2$ 最小的一环改变 $s$，两腿取 $1/2$，三腿取 $1$，其余环取零，因此两路的秩分别为 $9$ 和 $8$。这里的秩来自概率指标。固定记忆线下的指针实 Gram 秩与算术旋子轨道是另一项比较。[两个轨道反例](appendix-g-waist-spin-calibration.md#ou-waist-real-gram-rotor-orbits)
+
+每条记录独立抽取两个阶段对，只允许同时交换两对的阶段。两对都落在同一环的有向边上时，记下环号和边方向的乘积，否则记为擦除。选定环的保留率是 $\alpha=(4k)^2$，负奇偶概率在两腿为 $3\alpha/8$、在三腿为零。完整记录的似然比只依赖选定环的奇偶及是否保留，因为该环外两律相同，环内的两种方向权重在同时交换后只留下方向乘积。等先验下，有负记录就判两腿，否则判三腿。因此 $N$ 条独立记录的最优错误率是 $\tfrac12(1-3\alpha/8)^N$。
+
+若各环允许 $s\in\{-1,1\}\cup[-1/2,1/2]$，见过负奇偶的环判为未饱和，其余判为饱和。零点包围与 $\lambda_1<0.023096$ 给每个环的保留率下界 $(4k)^2>16/13689$。漏判任一未饱和环的概率至多为 $3(1-2/4563)^N$。$13{,}011$ 条独立记录（含擦除）足以把四种秩的误判率压到 $1\%$ 以下。这个抽样预算假定方向配准理想。若两对的交换符号各自公平、独立于所抽阶段对，而彼此的相关系数为 $r$，同环条件奇偶概率变成 $(1\pm r s^2)/2$。独立交换时 $r=0$，完整记录同律。若两种解释可各自用 $r_-,r_+$，且 $0<r_-\le r_+/4$，单环取 $s=1$ 与 $s=\sqrt{r_-/r_+}$ 也使完整记录同律而秩不同。[支撑秩、似然与有理概率界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320006128)
+
+<a id="ou-six-ordinate-delayed-power-rank"></a>
+
+**两档谱线功率允许多大的秩差。** `MODEL / ARGUED` 取前三个正零点纵标，分别在以 $14.134725,21.022040,25.010858$ 为中心、半径 $10^{-6}$ 的区间内。除以 $50$ 得 $a,b,c$，用 $x=(-c,-b,-a,a,b,c)$ 依序给标签从 $0$ 编号。经典 RH 给出临界线上的谱相位 [@thm-ou-ch03-imported-rh]。两段边缘都均匀，联合表 $P=(p_{ij})$ 在同时反号下不变。每次扫描保留带标签的和频线 $\sigma=x_i+x_j$ 的功率 $|z_d(\sigma)|^2$，其中 $d=0,h$、$0<h\le1$，而 $\tau_d$ 是各档内部稳定的未知时间原点。
+
+$$
+z_d(\sigma)=e^{i\tau_d\sigma}\sum_{x_i+x_j=\sigma}p_{ij}e^{idx_j}.
+$$
+
+区间保证有十九条不同的谱线，六条是对角单格，十二条是非零的转置格对，零频包含六个有序对跖格。按区间中点计算，异线间距至少为 $2898497/50000000$，实际每条线移动至多 $2/50000000$。非零转置对的两档功率为 $s^2$ 与 $s^2-4\sin^2(h(x_i-x_j)/2)p_{ij}p_{ji}$，其中 $s=p_{ij}+p_{ji}$。正弦系数为正，故可由和与积恢复无序的一对质量。对角质量由零时延功率确定。在零频线上，把第 $i$ 行和第 $i$ 列的边缘方程相加，扣去已知的对角质量与转置对的和，余下是两个对跖格的质量和。反号对称使二者平分该和。因此精确功率固定正质量格数 $E$。
+
+在两段标签的二部支撑图上，每个连通分量给出一条指标关系，去常数后 Gram 秩为 $11-c_P$，其中 $c_P$ 是分量数。均匀边缘强制每个分量的行数与列数相等。反号固定的分量有偶数行，其余分量成对出现。秩为 $5,6,7$ 时，分量行数只能分别为六个 $1$、一个 $2$ 加四个 $1$、两个 $2$ 加两个 $1$，相应 $E$ 至多为 $6,8,10$。再用秩至多为 $\min(E-1,10)$，同一精确报告的秩差至多为二。
+
+取两个后继置换 $u=(1,2,0,5,3,4)$、$v=(4,3,5,0,2,1)$。第一张表沿 $u,v$ 的每条箭头放 $1/12$，第二张表改用 $u,v^{-1}$。每条和频线至多有一个格子被占据，反转 $v$ 保持其和频，故任意时延的功率都相等。交替沿两套箭头走，第一张表有三个分量，第二张有一个，中心化指标的秩分别为 $8,10$。取 $\alpha=-c-b$、$\beta=a+c$。延迟档中 $z_h(\alpha)z_h(\beta)\overline{z_h(\alpha+\beta)}$ 的原点相位相消。三条线上只有和频线的第二段标签从 $a$ 改为 $-b$。两个模为 $12^{-3}$ 的乘积相差相位 $h(a+b)$，除去共同模长后的弦距 $2\sin(h(a+b)/2)>2h/3$。只需保留同一扫描内的相对相位。[四对纵标的外置相干参照](appendix-a-actual-normal-frame-dynamics.md#ou-coherent-rank-unknown-relative-clock) · [零点区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+若每个正质量格至少为 $1/40$，每道功率的确定性绝对误差至多为 $h^2/2000000$ 时，同一报告仍固定 $E$。两张相容表的功率逐道相差至多 $D=h^2/1000000$。区间给出转置对的正弦系数大于 $h^2/200$，故推回的积至多相差 $400D/h^2<(1/40)^2$，足以辨认积是否为零。对角质量、转置对的总质量与由边缘方程恢复的对跖质量也都能辨明是否为零。反过来，仅沿 $u$ 均匀分布的表与它和转置的平均表，秩为 $5,9$，逐道功率中点只需小于 $0.000165h^2$ 的误差。这给出确定性功率误差的二次尺度，锐常数仍待确定。[秩界、相位间隙与误差证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305536927)
+
 <a id="jump-clock-three-leg-prime-incompatible"></a>
 
 **三段钟率边缘相同，两个延迟还能共用同一个最优配对吗？** `MODEL` 取三段时长之比为 $2:3:4$，全程沿用同一个与钟率独立的零点纵标。每段的归一化钟率为 $X_i=3/4+x_i/1024$，其中各 $x_i$ 在 $-6,-1,1,6$ 上等概率，允许任意联合分布。记 $W=2x_1+3x_2+4x_3$，有效速率为 $S=3/4+W/9216$。由[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点写成 $1/2+i\gamma$，所以中心化的谱相位沿各段累积为 $\gamma t S$。令 $L=\log 2$、$J=L/\sqrt2$。对 $h=-8,2$，取 $q_h=3/4+h/9216$、$t_h=L/q_h$、$\lambda_h=t_h/9216$。两阈值均在 $(2/3,1)$ 内，故 $L<t_h<\log 3$，其中 $(3/2)\log 2<\log 3$ 来自 $8<9$。扣除已校准的背景后，将素数 $2$ 的响应除以 $J\lambda_h$，读数为 $R_h=\mathbb E[\sinh(\lambda_h(W-h)_+)/\lambda_h]$。[首素数项的显式公式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-first-prime-tail)
@@ -178,6 +206,12 @@ $$
 同一个中点有一个严格为正的容差阈值。存在唯一的 $u_*\in(0,b)$，使 $v(u_*)$ 与 $r$ 的坐标和相等。写 $v(u_*)=(x_*,y_*)$、$r=(r_x,r_y)$。让一张归一化质量表同时拟合两条读数的最小容差是 $\tau_*=r_y-y_*=x_*-r_x>0$。恰在阈值处，偏移必须取 $u_*$，全部质量都在首格。若 $u<u_*$，第二坐标随 $u$ 递增，即使取满质量，第二坐标也低于 $r_y-\tau_*$。若 $u>u_*$，第二坐标和第一坐标之比变小。将响应按比例缩小，无法同时让第一坐标不高于 $x_*$、第二坐标不低于 $y_*$。
 
 任取 $0\le\tau<\tau_*$，权重 $(-\cosh(d),1)$ 证实闭区间 $[-b,u_*]$ 中的偏移均不可拟合，权重 $(-y_*,x_*)$ 则覆盖 $[u_*,b]$。两条证据都含分点 $u_*$。能覆盖整段的一组权重也得在零容差下成立，因此在这段容差范围内至少需要两组权重。这里的误差针对原有固定两命令、共用偏移和半径 $b=10^{-10}$ 下的两条精确扣除背景后总体均值。应用于抽样读数时需要经过核验的观测误差界。 [锐容差和区间证据](lean:D5/S3/Geometry/ProbabilityTransport/ClockMidpointTolerance.endpoint_midpoint_sharp_tolerance) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/e8b9354f529d7fa687661caa00b60c4e8a3c49fc/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockMidpointTolerance.md)
+
+**这个阈值有多小？** 设 $z_0=5d/2$、$z_*=\operatorname{arsinh}(\cosh(d)\sinh z_0)$。首格两条响应之和为 $2J\cosh(d/2)\sinh(t+d/2)$，从和相等得到 $t(u_*)+d/2=z_*$。由两条响应之差得到坐标误差 $J\sinh(d/2)\,[\cosh(d)\cosh z_0-\cosh z_*]$。方括号中两项的平方差等于 $\sinh^2(d)$，于是可用以下正商计算误差。
+$$
+\tau_* = \frac{J\sinh(d/2)\sinh^2(d)}{\cosh(d)\cosh z_0+\cosh z_*}.
+$$
+沿满足激活间隔条件的正半径让 $d$ 趋于零，$\tau_* /(Jd^3)$ 趋于 $1/4$。当 $0<d\le 1/1000$ 时，除以增益的阈值介于 $(5/21)d^3$ 与 $(101/100)^3 d^3/4$ 之间。代入原有钟率 $s=387/512$ 和半径 $b=10^{-10}$，得到 $5\cdot10^{-32}<\tau_*<6\cdot10^{-32}$。在整个共用偏移窗口内，固定首对命令的有效时刻都严格位于 $\log 2$ 与 $\log 3$ 之间。$\tau_*$ 的这组界适用于用非负单位质量表拟合两条精确扣背景总体均值时的逐坐标误差。若用抽样读数作比较，需要同单位的观测误差界。 [精确公式](lean:D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance) · [立方极限](lean:D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_cubic_limit) · [有限半径界](lean:D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_bounds)
 
 首素数窗口中，每个配对系数随偏移的变化量至多为偏移差的两倍。把判据中的 $\tau$ 换成 $\tau+2h$，同一组权重便排除所有满足 $|v|\le 10^{-10}$ 且 $|v-u|\le h$ 的偏移 $v$，其中 $|u|\le 10^{-10}$ 且 $h\ge0$。若中心无相容表，取原不等式的最小严格余量 $g>0$，可用 $h=g/(1+2\sum_i|y_i|)$。这里允许零格和允许区间的端点。有限样本读数须满足前述均值误差事件。要对具体历史计算排除区间，还需对系数和读数有足以核对严格不等式的数值界。 [偏移排除](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.separates_excludes_near) · [正半径](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_has_radius) · [配对系数界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.paired_command_bounds) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/be8512baba27d9f8e25fe03e0a50b884775c5661/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.md)
 

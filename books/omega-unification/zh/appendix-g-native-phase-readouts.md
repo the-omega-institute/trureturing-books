@@ -296,11 +296,7 @@ $$
 
 `MODEL` 在等时的一转与两转腰球路线上，两个指针各有一半的平方范数留在子午记忆中。读取归一化角向分量，将它们视为方位 $\alpha_1,\alpha_2$ 的两条平面直线。一次实验固定同一个带符号纵标 $\gamma$ 和未知的共同相位原点 $t$。对每个预定素数 $p$，在探针方位 $t+\gamma\log p+\theta_j$ 处测得三个无序平方重叠对 $\{A_j,B_j\}$，其中 $\theta_j=0,\pi/6,\pi/3$ 按固定手性标定。报告保留档位与组内配对，擦去所属素数。由经典 RH，所用归一化 Mellin 乘子为 $p^{4(\rho-1/2)}=p^{4i\gamma}$。这两条腰球路线的角向内积为 $47959/48841$，每份理想报告中至少有一档的两项重叠相差超过 $0.16$。[等时腰球输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [@thm-ou-ch03-imported-rh]
 
-`ARGUED` 令 $\bar\alpha=(\alpha_1+\alpha_2)/2$、$q_j=e^{4i\theta_j}$。将两个倍角余弦相乘，得到 $P_j=(2A_j-1)(2B_j-1)=\cos^2(\alpha_1-\alpha_2)-1/2+\Re(z_pq_j)/2$，其中 $z_p=e^{4i(t-\bar\alpha)}p^{4i\gamma}$。三个 $q_j$ 为单位根，故 $z_p=(4/3)\sum_j P_j\overline{q_j}$。任取三份报告，写
-
-$$
-\mathcal T(z_1,z_2,z_3)=\frac{((z_1+z_2+z_3)/3)^3}{z_1z_2z_3}.
-$$
+`ARGUED` 令 $\bar\alpha=(\alpha_1+\alpha_2)/2$、$q_j=e^{4i\theta_j}$。将两个倍角余弦相乘，得到 $P_j=(2A_j-1)(2B_j-1)=\cos^2(\alpha_1-\alpha_2)-1/2+\Re(z_pq_j)/2$，其中 $z_p=e^{4i(t-\bar\alpha)}p^{4i\gamma}$。三个 $q_j$ 为单位根，故 $z_p=(4/3)\sum_j P_j\overline{q_j}$。任取三份报告，写$\mathcal T(z_1,z_2,z_3)=\frac{((z_1+z_2+z_3)/3)^3}{z_1z_2z_3}$。
 
 共同转动和置换保持 $\mathcal T$，纵标反号使其共轭。固定探针手性给出了这一符号比较的方向。对单位相位，第二个基本对称式等于相位乘积乘以相位和的共轭。若两个 $\mathcal T$ 相等，先以共同转动对齐两组三相位的和与积（和为零时用积之比的任一立方根），就对齐了以三相位为根的三次多项式。
 
