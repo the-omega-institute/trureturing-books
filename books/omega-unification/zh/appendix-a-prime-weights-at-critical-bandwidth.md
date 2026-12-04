@@ -221,9 +221,7 @@ $$
 
 把第三个 Gram 向量换成末两个向量之差除以 $h$。极限向量组为 $1,e^{2\pi ixp},2\pi ip e^{2\pi ixp}$，后两项因中心化而正交，末项的平方范数为 $v$。在原点附近写 $k=\sqrt P e^{i\theta}$，则 $P(\theta')^2=v(1-P)-D-(P')^2/(4P)$。若两种占据各有一个有限指数矩 $\int e^{a|p|}f(p)\,dp$（$a>0$），核在包含实轴的条带内全纯。于是局部相位导数是实解析的，其平方相等迫使两条导数在原点附近恒等或恒反。以 $\theta(0)=0$ 积分，再用解析延拓与傅里叶唯一性，得出完整的精确 $P,D$ 将谱确定到平移与反射。紧支撑占据满足此矩条件。
 
-::: {.theorem #thm-ou-determinantal-moment-recovery title="局部功率与合拢曲率的矩恢复" lean="D5/S3/Analytic/MomentMinors/SpectralMomentRecovery.moments_and_law_eq_or_reflected"}
-令 $P,D$ 分别为上述功率和合拢公式给出的曲率。对两个已经中心化的实概率律，若二者具有全阶绝对矩，且 $P,D$ 在零附近一致，则全部普通矩一致，或在同一个律做反射后全部一致。如果其中一个律由其 Hamburger 矩序列确定，数据便唯一确定中心化后的律至反射。
-:::
+**局部功率与合拢曲率的矩恢复。** 令 $P,D$ 分别为上述功率和合拢公式给出的曲率。对两个已经中心化的实概率律，若二者具有全阶绝对矩，且 $P,D$ 在零附近一致，则全部普通矩一致，或在同一个律做反射后全部一致。如果其中一个律由其 Hamburger 矩序列确定，数据便唯一确定中心化后的律至反射。 [冻结 Lean 证明](https://github.com/the-omega-institute/trureturing/blob/698626ee77efe6daf561cddbe849db6cd95abcb8/D5/S3/Analytic/MomentMinors/SpectralMomentRecovery.lean#L362)
 
 恢复未中心化的律需要另给平移量。
 
@@ -780,7 +778,7 @@ $$
 
 <a id="mirror-arc-complementary-visibility-prime-frequency"></a>
 
-**对互补路线平均后，单条路线相位的符号消失，怎样还能读出素数幂？** `MODEL` 在[用经典 RH 零点设定路线输入的实验](#mirror-arc-prime-square-one-two-turn-holonomy)中，固定整数 $m\ge2$，令 $\theta=2\gamma\log m$。第一轴时间集取 $S=[0,T/4]\cup[T/2,3T/4]$ 或其补集，两路线等权。输入 $d(t)=\epsilon\sin(4\pi t/T+\theta+\phi)$ 时，积分给出相对于圆球输运的相位 $\pm A\cos(\theta+\phi)$，其中 $A=\sqrt2s\epsilon T/\pi$。用同一参照读取归一化相干和的实部 $V_\phi=\cos(A\cos(\theta+\phi))$。为每个正零点各制备 $\phi=0,\pi/2$ 两次。
+**对互补路线平均后，单条路线相位的符号消失，怎样还能读出素数幂？** `MODEL` 在[用黎曼 ζ 函数零点的正纵标设定路线输入的实验](#mirror-arc-prime-square-one-two-turn-holonomy)中，固定整数 $m\ge2$，令 $\theta=2\gamma\log m$。第一轴时间集取 $S=[0,T/4]\cup[T/2,3T/4]$ 或其补集，两路线等权。输入 $d(t)=\epsilon\sin(4\pi t/T+\theta+\phi)$ 时，积分给出相对于圆球输运的相位 $\pm A\cos(\theta+\phi)$，其中 $A=\sqrt2s\epsilon T/\pi$。用同一参照读取归一化相干和的实部 $V_\phi=\cos(A\cos(\theta+\phi))$。为每个正零点各制备 $\phi=0,\pi/2$ 两次。
 
 `ARGUED` 令 $Q_\gamma(A)=2(V_{\pi/2}-V_0)/A^2$。由余弦在零点的二阶展开及余项界 $|x|^4/24$，两项合计给出
 
@@ -819,6 +817,6 @@ $$
 
 这里对每个余弦用六阶余项界 $|x|^6/720$，再用 $\cos^6\theta+\sin^6\theta\le1$。每个归一化相干和的读数若有误差 $\eta$，所得差分的附加误差至多 $192\eta/B^4$。
 
-令 $\theta=2\gamma\log m$，其中 $m\ge2$ 是固定整数，按解析重数取 $0<\gamma\le X$。在[书中核验的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，[附录 C.1 的显式公式](appendix-c.md)在 $x=m^8$ 给出 $\cos4\theta$ 之和除以 $X$ 的极限 $-\Lambda(m)/(2\pi m^4)$。四路线差分的归一化总误差至多 $2N(X)B^2/(15X)$，取 $B=1/\log X$ 时也趋于零。若每次相干读数的绝对误差不超过 $\eta$，高度归一化的测量误差至多为 $192\eta N(X)/(XB^4)$。取 $B=1/\log X$ 且 $\eta=o((\log X)^{-5})$，这项误差也趋于零。
+令 $\theta=2\gamma\log m$，其中 $m\ge2$ 是固定整数，按解析重数取 $0<\gamma\le X$。在[书中核验的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，[附录 C.1 的显式公式](appendix-c.md)在 $x=m^8$ 给出 $\cos4\theta$ 之和除以 $X$ 的极限 $-\Lambda(m)/(2\pi m^4)$。四路线差分的泰勒截断误差经高度归一化后至多 $2N(X)B^2/(15X)$，取 $B=1/\log X$ 时也趋于零。若每次相干读数的绝对误差不超过 $\eta$，高度归一化的测量误差至多为 $192\eta N(X)/(XB^4)$。取 $B=1/\log X$ 且 $\eta=o((\log X)^{-5})$，这项误差也趋于零。
 
 `CERT` 以 $B=1/4$、高度 284、首 128 个正零点作 128 位球算术验证，$m=2,4,6$ 的四路线差分和各除以 284 后分别为 $-0.02942,-0.05601,-0.00105$（五位小数）。同样的端点预算允许不同的角向谐波成为首个可见项，这里由四条路径的制备对称性决定。
