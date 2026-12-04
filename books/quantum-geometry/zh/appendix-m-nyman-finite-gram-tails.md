@@ -835,9 +835,9 @@ $$
 
 三次修复保留一阶包络原有的中点及失败证明。新旧中点不同，不能由包络嵌套排序实际误差；两个合成端点也没有被认定为真实误差。这个固定二十六函数空间的界不证明增长维数的 Nyman 稠密性、零点单重性、Hecke／Dedekind／Artin GRH 或独立 RH 证明，推导不使用另行冻结的经典 RH 定理。
 
-## 二十七函数空间：首截止失败与最终整盒控制 {#sec-appm-nyman-k27-first-cutoff-classification}
+## 二十七函数空间：倒数精度区分首截止障碍与全截止控制 {#sec-appm-nyman-k27-first-cutoff-classification}
 
-扩大原生空间会同时改变 Gram 位移和中点。一阶、三次与七阶 $\Phi_{27}$ 包络在首截止都失败，却各有统一小于一的极限中心；三次与七阶包络分别给出充分截止 $1509$ 与 $1196$。这是**手工推导，未在 Lean 中形式化**。以下用 $r=1,3,7$ 并列保留三组中点；不覆盖先前各包络的失败或成功证明。
+扩大原生空间会同时改变 Gram 位移和中点。一阶、三次与七阶 $\Phi_{27}$ 包络在首截止都失败，却各有统一小于一的极限中心；三次与七阶包络分别给出充分截止 $1509$ 与 $1196$；十五阶包络则使每个整数 $M\ge27$、整个新盒内的完整平方方向误差都小于 $0.99945141$。这是**手工推导，未在 Lean 中形式化**。以下用 $r=1,3,7,15$ 保留各组中点及全部既有结论。
 
 将[原生模型](#sec-appm-nyman-k26-first-cutoff-obstruction)扩至函数 $1\le k\le27$、坐标 $2\le k\le27$，重定义 $T,Z_0,v_j,A_M,A,\mathsf J_M,q,B$，仍在实 $L^2(0,\infty)$ 中满足 $\sum_kc_k/k=1$。行关系的第二十七坐标给出加权和为零，再按 $k=26,\ldots,2$ 下降消元，最后消去第一行系数。因此首 $26$ 行独立，$A_M$ 恰在整数 $M\ge27$ 正定，且 $0\preceq A-A_N\preceq(B/N)I$。
 
@@ -850,6 +850,7 @@ h_r^-&=\tfrac13\sum_{j=0}^r z^j,&h_r^+&=h_r^-+z^{r+1},\\
 \Phi_{27}h_r^-&=1-z^{r+1},&\Phi_{27}h_r^+-1&=(\Phi_{27}-1)z^{r+1}\ge0,\\
 h_3^--h_1^-&=z^2(1+z)/3,&h_1^+-h_3^+&=z^2(1+z)(2/3-z)\ge0,\\
 h_7^--h_3^-&=z^4(1+z+z^2+z^3)/3,&h_3^+-h_7^+&=z^4(1+z+z^2+z^3)(2/3-z)\ge0,\\
+h_{15}^--h_7^-&=\tfrac13z^8\sum_{j=0}^7z^j,&h_7^+-h_{15}^+&=z^8(2/3-z)\sum_{j=0}^7z^j\ge0,\\
 S_{27}&=S_{26}\Phi_{27}=\prod_{d=2}^{27}\Phi_d,&Q_k&=R_kS_{27}/P_k,\\
 H_{27,r}^{\pm}&=H_{26,3}^{\pm}h_r^{\pm},&H_{27,r}^-&\le1/S_{27}\le H_{27,r}^+.
 \end{aligned}
@@ -859,31 +860,29 @@ $$
 
 $$
 \begin{aligned}
-L_r&=\tfrac12t(1+t+2t^2)G^-(t)H_{27,r}^-(t^4),&
-U_r&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{27,r}^+(t^4),\\
+L_r&=\tfrac12t(1+t+2t^2)G^-(t)H_{27,r}^-(t^4),&U_r&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{27,r}^+(t^4),\\
 D_r&=(U_r-L_r)/2,&m_r&=(U_r+L_r)/2,\\
 b_r&=\int_0^1 4t^3D_r(t)Q(t^4)\,dt,&
 \widehat q_r&=\int_0^1 4t^3m_r(t)Q(t^4)\,dt.
 \end{aligned}
 $$
 
-完整 Jacobian 是 $4t^3$。各组均重算全部 $52$ 个分量矩；一阶时原有 $25$ 个中点坐标全部改变，三次与七阶时全部 $26$ 个中点坐标均重新改变。次数为
+完整 Jacobian 是 $4t^3$。各组均重算全部 $52$ 个分量矩；一阶时原有 $25$ 个中点坐标全部改变，三次、七阶与十五阶时全部 $26$ 个中点坐标均重新改变。次数为
 
 | 阶数 $r$ | $H_{27,r}^-,H_{27,r}^+$ | $D_r,m_r$ | 分量被积式至多 |
 | --- | --- | --- | --- |
 | $1$ | $2909,3138$ | $12567$ | $13482$ |
 | $3$ | $2945,3174$ | $12711$ | $13626$ |
 | $7$ | $3017,3246$ | $12999$ | $13914$ |
+| $15$ | $3161,3390$ | $13575$ | $14490$ |
 
 写 $\beta_i(x)=\binom{228}{i}x^i(1-x)^{228-i}$、$Q=Z\beta$，定义
 
 $$
 \begin{aligned}
 \omega_{r,i}&=\int_0^1 4t^3D_r(t)\beta_i(t^4)\,dt\quad(0\le i\le228),&b_r&=Z\omega_r,\\
-\mathcal C_{27}^{(r)}&=\left\{\int_0^1 4t^3D_r(t)Q(t^4)\xi(t)\,dt:
- \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
-\mathcal B_{27}^{(r)}&=\{Z\eta:|\eta_i|\le\omega_{r,i}\},&
-q-\widehat q_r&\in\mathcal C_{27}^{(r)}\subseteq\mathcal B_{27}^{(r)},\qquad\pm b_r\in\mathcal C_{27}^{(r)}.
+\mathcal C_{27}^{(r)}&=\left\{\int_0^1 4t^3D_r(t)Q(t^4)\xi(t)\,dt: \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{27}^{(r)}&=\{Z\eta:|\eta_i|\le\omega_{r,i}\},&q-\widehat q_r&\in\mathcal C_{27}^{(r)}\subseteq\mathcal B_{27}^{(r)},\qquad\pm b_r\in\mathcal C_{27}^{(r)}.
 \end{aligned}
 $$
 
@@ -893,10 +892,8 @@ $$
 
 $$
 \begin{aligned}
-\mathcal F_M^{(r)}(e)&=(Ay_M^{(r)}-u)^{\top}A^{-1}(Ay_M^{(r)}-u)\\
- &=(y_M^{(r)})^{\top}Ay_M^{(r)}-2(y_M^{(r)})^{\top}u+u^{\top}A^{-1}u,\\
-e^{\top}Je&\le W_r(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{r,i}\omega_{r,j}
- \quad(J\succ0,\ e\in\mathcal B_{27}^{(r)}).
+\mathcal F_M^{(r)}(e)&=(Ay_M^{(r)}-u)^{\top}A^{-1}(Ay_M^{(r)}-u)\\ &=(y_M^{(r)})^{\top}Ay_M^{(r)}-2(y_M^{(r)})^{\top}u+u^{\top}A^{-1}u,\\
+e^{\top}Je&\le W_r(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{r,i}\omega_{r,j} \quad(J\succ0,\ e\in\mathcal B_{27}^{(r)}).
 \end{aligned}
 $$
 
@@ -911,12 +908,10 @@ A_{\pm,N}&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,&0&\prec A_{-,N}\preceq A\preceq A_{+
 \end{aligned}
 $$
 
-正 LDL 检查和逆序给出完整端点夹逼；对 $y=y_{27}^{(r)}$、$u=\widehat q_r+\sigma b_r$、$\sigma\in\{-1,1\}$，在 $N=4096,8192$ 有以下夹逼；表中七阶区间取 $N=4096$：
+正 LDL 检查和逆序给出完整端点夹逼；对 $y=y_{27}^{(r)}$、$u=\widehat q_r+\sigma b_r$、$\sigma\in\{-1,1\}$，在 $N=4096,8192$ 有以下夹逼；表中七阶与十五阶区间取 $N=4096$：
 
 $$
-y^{\top}A_{-,N}y-2y^{\top}u+u^{\top}A_{+,N}^{-1}u
- \le\mathcal F_{27}^{(r)}(\sigma b_r)\le
-y^{\top}A_{+,N}y-2y^{\top}u+u^{\top}A_{-,N}^{-1}u.
+y^{\top}A_{-,N}y-2y^{\top}u+u^{\top}A_{+,N}^{-1}u \le\mathcal F_{27}^{(r)}(\sigma b_r)\le y^{\top}A_{+,N}y-2y^{\top}u+u^{\top}A_{-,N}^{-1}u.
 $$
 
 | 阶数 $r$ | $W_r(\mathsf J_{27})$ 的严格区间 | $\mathcal F_{27}^{(r)}(-b_r)$ 的严格区间 | $\mathcal F_{27}^{(r)}(b_r)$ 的严格区间 |
@@ -924,30 +919,26 @@ $$
 | $1$ | $(0.98073308,0.98073309)$ | $(1.05245626,1.05253648)$ | $(0.88120080,0.88142447)$ |
 | $3$ | $(0.94714133,0.94714134)$ | $(1.01617484,1.01625496)$ | $(0.85505813,0.85528120)$ |
 | $7$ | $(0.93336735,0.93336736)$ | $(1.00142131,1.00150130)$ | $(0.84379156,0.84401384)$ |
+| $15$ | $(0.93130696,0.93130697)$ | $(0.99923583,0.99931578)$ | $(0.84203829,0.84226038)$ |
 
 **原生对偶见证。** 以下坐标按 $k=2,\ldots,27$ 排列，各自只需同组已接受的矩；一阶与三次用 $255$ 行，七阶用 $1023$ 行及周期尾界。固定
 
 $$
 \begin{aligned}
-\zeta_1&=\tfrac1{1000}(-6,-7,-5,-16,-4,-8,-5,-37,16,-5,8,-34,-3,
-27,21,20,30,29,16,33,31,27,29,40,62,197)^{\top},\\
-\zeta_3&=\tfrac1{1000}(-6,-8,-5,-17,-3,-8,-4,-37,19,-3,10,-33,-1,
-31,23,24,32,34,17,37,34,31,30,44,65,206)^{\top},\\
-\zeta_7&=\tfrac1{100000}(-617,-771,-445,-1531,-94,-627,-295,-3086,1858,55,1037,-3183,503,
-3108,2547,2555,2951,3372,2068,3539,3228,3349,3000,4147,7877,17844)^{\top}.
+\zeta_1&=\tfrac1{1000}(-6,-7,-5,-16,-4,-8,-5,-37,16,-5,8,-34,-3,27,21,20,30,29,16,33,31,27,29,40,62,197)^{\top},\\
+\zeta_3&=\tfrac1{1000}(-6,-8,-5,-17,-3,-8,-4,-37,19,-3,10,-33,-1,31,23,24,32,34,17,37,34,31,30,44,65,206)^{\top},\\
+\zeta_7&=\tfrac1{100000}(-617,-771,-445,-1531,-94,-627,-295,-3086,1858,55,1037,-3183,503,3108,2547,2555,2951,3372,2068,3539,3228,3349,3000,4147,7877,17844)^{\top}.
 \end{aligned}
 $$
 
-令 $y=y_{27}^{(r)}$、$u=\widehat q_r-b_r$。由 $u^{\top}A^{-1}u\ge2\zeta_r^{\top}u-\zeta_r^{\top}A\zeta_r$ 和原生尾界，保留完整交叉项和尾项扣除后得到
+对 $r=1,3,7$，令 $y=y_{27}^{(r)}$、$u=\widehat q_r-b_r$。由 $u^{\top}A^{-1}u\ge2\zeta_r^{\top}u-\zeta_r^{\top}A\zeta_r$ 和原生尾界，保留完整交叉项和尾项扣除后得到
 
 $$
 \begin{aligned}
-\mathcal F_{27}^{(r)}(-b_r)&\ge L_{\mathrm{dual},r}
- :=\sum_{j=1}^{N_r-1}\frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta_r)^2}{j(j+1)}-2(y-\zeta_r)^{\top}u+\tau_r,\\
+\mathcal F_{27}^{(r)}(-b_r)&\ge L_{\mathrm{dual},r} :=\sum_{j=1}^{N_r-1}\frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta_r)^2}{j(j+1)}-2(y-\zeta_r)^{\top}u+\tau_r,\\
 N_1=N_3&=256,&\tau_r&=-\frac B{256}\lVert\zeta_r\rVert^2\quad(r=1,3),\\
 N_7&=1024,&R_{1024}&=\frac{7722234894029}{100391791500},\\
-\tau_7&=\frac{y^{\top}\mu y-\zeta_7^{\top}\mu\zeta_7}{1024}
- -\frac{R_{1024}(\lVert y\rVert^2+\lVert\zeta_7\rVert^2)}{1024\cdot1025},\\
+\tau_7&=\frac{y^{\top}\mu y-\zeta_7^{\top}\mu\zeta_7}{1024} -\frac{R_{1024}(\lVert y\rVert^2+\lVert\zeta_7\rVert^2)}{1024\cdot1025},\\
 1.04158105&<L_{\mathrm{dual},1}<1.04158106,&1.00506057&<L_{\mathrm{dual},3}<1.00506058,\\
 1.00084200&<L_{\mathrm{dual},7}<1.00084201.
 \end{aligned}
@@ -955,31 +946,30 @@ $$
 
 **极限中心成功不等于首截止成功。** 对每个 $r$ 取 $y_\infty^{(r)}=A^{-1}\widehat q_r$，则 $\mathcal F_\infty^{(r)}(e)=e^{\top}A^{-1}e\le e^{\top}\mathsf J_{27}e\le W_r(\mathsf J_{27})<1$ 在各自整盒上成立。因此不存在全候选障碍。逆连续性和固定盒的紧致性证明所有足够大截止也统一成功；一阶包络尚无数值截止。
 
-**三次与七阶包络的充分截止。** 对 $r=3,7$，完整误差恒等式与共同逆区间为
+**同一逆区间论证，分别保留精度。** 对 $r=3,7,15$，完整误差恒等式与逆区间为
 
 $$
 \begin{aligned}
-e^{\top}\mathsf J_Me+(y_M^{(r)})^{\top}(A-A_M)y_M^{(r)}-\mathcal F_M^{(r)}(e)
- &=(\widehat q_r+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q_r+e)\ge0,\\
-L_0&=(A_{4096}+(B/4096)I)^{-1},\quad\mathcal D_0=\mathsf J_{512}-L_0,\\
-R_0&=\max_k\sum_l|\mathcal D_{0,kl}|<1120,\quad y_{c,r}=(\mathsf J_{512}-\mathcal D_0/2)\widehat q_r.
+e^{\top}\mathsf J_Me+(y_M^{(r)})^{\top}(A-A_M)y_M^{(r)}-\mathcal F_M^{(r)}(e)&=(\widehat q_r+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q_r+e)\ge0,\\
+N_{0,3}=N_{0,7}&=4096,\quad N_{0,15}=16384,\quad L_{0,r}=(A_{N_{0,r}}+(B/N_{0,r})I)^{-1},\\
+\mathcal D_{0,r}&=\mathsf J_{512}-L_{0,r},\quad R_{0,r}=\max_k\sum_l|\mathcal D_{0,r,kl}|,\quad y_{c,r}=(\mathsf J_{512}-\mathcal D_{0,r}/2)\widehat q_r.
 \end{aligned}
 $$
 
-逆序给出 $e^{\top}\mathsf J_Me\le e^{\top}\mathsf J_{27}e\le W_r(\mathsf J_{27})$，无须重算后续核。对 $M\ge512$ 有 $L_0\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512}$；[中心逆区间证明](#sec-appm-nyman-k25-seventh-order-certificate)的标量极化给出 $\lVert y_M^{(r)}-y_{c,r}\rVert^2\le(R_0/4)\widehat q_r^{\top}\mathcal D_0\widehat q_r$，不要求交换性或 $\mathcal D_0$ 可逆。各组向外有理界满足 $W_r(\mathsf J_{27})<\alpha_r$、$\widehat q_r^{\top}\mathcal D_0\widehat q_r<\varepsilon_r$、$\lVert y_{c,r}\rVert<c_r$、$\sqrt{1120\varepsilon_r}<d_r$，故 $\lVert y_M^{(r)}\rVert<\nu_r=c_r+d_r/2$：
+对 $M\ge512$，逆序给出 $L_{0,r}\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512}$。对 $r=3,7$ 仍用 $e^{\top}\mathsf J_Me\le e^{\top}\mathsf J_{27}e\le W_r(\mathsf J_{27})$；十五阶改用 $W_{15}(\mathsf J_{512})$，保留该截止的全部有序代价。[中心逆区间证明](#sec-appm-nyman-k25-seventh-order-certificate)的标量极化给出 $\lVert y_M^{(r)}-y_{c,r}\rVert^2\le(R_{0,r}/4)\widehat q_r^{\top}\mathcal D_{0,r}\widehat q_r$，不要求交换性或 $\mathcal D_{0,r}$ 可逆。各组向外有理界满足 $\widehat q_r^{\top}\mathcal D_{0,r}\widehat q_r<\varepsilon_r$、$\lVert y_{c,r}\rVert<c_r$、$\sqrt{\overline R_r\varepsilon_r}<d_r$，故 $\lVert y_M^{(r)}\rVert<\nu_r=c_r+d_r/2$；$r=3,7$ 时 $R_{0,r}<\overline R_r=1120$，$r=15$ 时 $R_{0,r}<\overline R_r=719$。表中前两行仍有 $W_r(\mathsf J_{27})<\alpha_r$，末行有 $W_{15}(\mathsf J_{512})<\alpha_{15}$：
 
 | $r$ | $\alpha_r$ | $\varepsilon_r$ | $c_r$ | $d_r$ | $\nu_r$ |
 | --- | --- | --- | --- | --- | --- |
 | $3$ | $47357067/50000000$ | $185321/12500000$ | $829/500$ | $40749/10000$ | $73909/20000$ |
 | $7$ | $2916773/3125000$ | $737753/50000000$ | $331/200$ | $10163/2500$ | $9219/2500$ |
+| $15$ | $89996121/100000000$ | $579883/100000000$ | $899/500$ | $1021/500$ | $2819/1000$ |
 
 相位不变的原始部分和极差给出共同周期尾界 $y^{\top}(A-A_M)y\le(U_\mu/M+R_{\mathrm{glob}}/[M(M+1)])\lVert y\rVert^2$。因此
 
 $$
 \begin{aligned}
 R_{\mathrm{glob}}&=\frac{5245504131073}{50195895750}<105,&U_\mu&=\frac{2900863474633}{502831929600}<\frac{577}{100},\\
-\mathcal F_M^{(r)}(e)&<\alpha_r+\nu_r^2\left(\frac{577}{100M}+\frac{105}{M(M+1)}\right)
- \quad(e\in\mathcal B_{27}^{(r)},\ M\ge512).
+\mathcal F_M^{(r)}(e)&<\alpha_r+\nu_r^2\left(\frac{577}{100M}+\frac{105}{M(M+1)}\right)\quad(e\in\mathcal B_{27}^{(r)},\ M\ge512).
 \end{aligned}
 $$
 
@@ -987,9 +977,21 @@ $$
 | --- | --- | --- | --- |
 | $3$ | $1509$ | $9114257558000137/9114360000000000$ | $0.99998877<1$ |
 | $7$ | $1196$ | $14202059866343/14202500000000$ | $0.99996902<1$ |
+| $15$ | $512$ | $8691237116879/8755200000000$ | $0.99269430<1$ |
 
-这里只用两个标量倒数随 $M$ 递减；没有断言完整误差单调。实际误差归属给出同样的实际方向保证。对各自整盒，所有整数 $M\ge M_r$ 均受表中严格界控制。$1509$ 与 $1196$ 都是充分截止，未证明最小；三次组 $28\le M\le1508$、七阶组 $28\le M\le1195$ 尚未分类，$1508$ 或 $1195$ 处的充分上界大于一不构成失败证明。
+这里只用两个标量倒数随 $M$ 递减；没有断言完整误差单调。实际误差归属给出同样的实际方向保证。对各自整盒，所有整数 $M\ge M_r$ 均受表中严格界控制。$1509$ 与 $1196$ 都是充分截止，未证明最小；三次组 $28\le M\le1508$、七阶组 $28\le M\le1195$ 尚未分类，$1508$ 或 $1195$ 处的充分上界大于一不构成失败证明。十五阶表行覆盖从 $512$ 起的无限尾部。
 
-每组均由幂基积分与直接有理求逆，对照分圆递归、二项倒数、节点插值、移位矩与无分数正 LDL 求解，匹配全部 $52$ 个矩、$229$ 个正质量和 $52441$ 个核项；三次与七阶组另匹配中心逆区间输入。求解残差均为零。这是同一工作者的两种大型算法。一阶组的独立解析评审通过 $6974$ 个小型断言，三次组通过 $10084$ 个；七阶组的独立解析与端点评审分别通过 $16717$ 与 $1537$ 个小型断言；一阶与三次短见证的独立条件重放各通过 $3334$ 个断言，七阶周期见证通过 $3128$ 个。条件重放以已接受的大型矩为输入，没有独立重建它们，也不是 Lean 核验。[一阶推导与证据](https://github.com/the-omega-institute/trureturing-books/issues/7467) · [三次推导与证据](https://github.com/the-omega-institute/trureturing-books/issues/7493) · [七阶推导与证据](https://github.com/the-omega-institute/trureturing-books/issues/7524)。
+**十五阶的全部有限截止。** 两个端点小于一仍不代替整盒证明。取 $N=8192$、$d_M=y_M^{(15)}-y_N^{(15)}$，先展开完整误差，再用 $A^{-1}\preceq\mathsf J_N$ 及 $\widehat q_{15}=A_Ny_N^{(15)}$：
 
-失败见证是共同可测选择体中的合成端点，不是实际矩误差的下界；首截止失败不能外推到所有后续截止。三组比较保留各自的原中点与结论。这一固定空间计算不证明增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH；没有使用另行冻结的经典 RH 定理。
+$$
+\begin{aligned}
+\mathcal F_M^{(15)}(e)&\le C_M:=W_{15}(\mathsf J_N)+2\sum_i\omega_{15,i}|(Z^{\top}d_M)_i|+d_M^{\top}A_Nd_M\\
+ &\quad+\frac{(y_M^{(15)})^{\top}\mu y_M^{(15)}}N+\frac{R_N\lVert y_M^{(15)}\rVert^2}{N(N+1)}<0.99945141\quad(27\le M\le511,\ e\in\mathcal B_{27}^{(15)}).
+\end{aligned}
+$$
+
+全部 $485$ 个预算均向外包围，唯一最大充分预算在 $M=28$，位于 $(0.9994514068,0.9994514069)$；$W_{15}(\mathsf J_{8192})$ 位于 $(0.8989284790,0.8989284791)$。每个有序核代价、线性绝对代价和混合项均保留；这不指定实际误差极值。合并无限尾部，即得每个整数 $M\ge27$、每个 $e\in\mathcal B_{27}^{(15)}$ 的 $\mathcal F_M^{(15)}(e)<0.99945141<1$。新中点消除了自身的首截止障碍，旧中点的反例仍成立。
+
+每组均由幂基积分与直接有理求逆，对照分圆递归、二项倒数、节点插值、移位矩与无分数正 LDL 求解，匹配全部 $52$ 个矩、$229$ 个正质量和 $52441$ 个核项；三次、七阶与十五阶组另匹配中心逆区间输入。求解残差均为零。这是同一工作者的两种大型算法。一阶组的独立解析评审通过 $6974$ 个小型断言，三次组通过 $10084$ 个；七阶组的独立解析与端点评审分别通过 $16717$ 与 $1537$ 个小型断言；一阶与三次短见证的独立条件重放各通过 $3334$ 个断言，七阶周期见证通过 $3128$ 个。条件重放以已接受的大型矩为输入，没有独立重建它们，也不是 Lean 核验。十五阶独立解析评审通过 $19243$ 个精确断言；另行 $320$ 位 Arb 条件重放重新构造 $S,Q,Z$，逐截止新建原生 Gram 及其逆，包围全部有限预算与尾界。其大型中点、宽度与质量仍以生产方有理数为条件，没有独立重算这 $52$ 个矩或 $229$ 个质量。[十五阶推导与证据](https://github.com/the-omega-institute/trureturing-books/issues/7551) · [一阶推导与证据](https://github.com/the-omega-institute/trureturing-books/issues/7467) · [三次推导与证据](https://github.com/the-omega-institute/trureturing-books/issues/7493) · [七阶推导与证据](https://github.com/the-omega-institute/trureturing-books/issues/7524)。
+
+失败见证是共同可测选择体中的合成端点，不是实际矩误差的下界；首截止失败不能外推到所有后续截止。四组比较保留各自的原中点与结论。这一固定空间计算不证明增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH；没有使用另行冻结的经典 RH 定理。
