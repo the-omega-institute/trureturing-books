@@ -17,6 +17,369 @@ For $m\ge3$ the sharp bound is $|B|\le (E/4)\cot(\pi/m)$. Project the polygon pe
 
 For the regular polygon, let $C$ rotate about its normal through $\theta=2\pi/m$ and let $A_0$ be the first edge's error rotation of angle $a=|\epsilon|\sqrt{E/m}$. Successive edge rotations are conjugates of $A_0$ by powers of $C$. Their ordered product is $(C^{-1}A_0)^m$ since $C^m=1$. The two axes are perpendicular, so its principal angle for sufficiently small $a$ is $m(\beta-\theta)$ with $\cos(\beta/2)=\cos(\pi/m)\cos(a/2)$. Expanding gives $ma^2\cot(\pi/m)/4+O_m(a^4)$. The common scalar clock retains the duration in this comparison. A frame reading retains the area direction supplied by the gate order.
 
+### Fixed total angular error
+
+A bound on the sum of angular errors gives a sharp coefficient for the same closed polygon. Let $M=\sum_j|z_j|$ and retain $\sum_jz_j=0$. For $m\ge3$,
+$$
+ |B|\le \frac{M^2}{4m\tan(\pi/m)} .
+$$
+A regular planar $m$-gon attains equality. This uses the polygon's perimeter as the error budget.
+
+To prove it, project onto the plane normal to $B$ and orient this plane so the signed area is $|B|$. The projected perimeter is at most $M$. To maximize signed area at a fixed positive perimeter, fix one vertex at the origin. The set of vertex lists with this perimeter is compact. A zero edge reduces to a polygon with fewer sides, and $\cot(\pi/m)/m$ increases with $m$. The two-side case has area zero, so induction reduces the positive maximum to nonzero edges.
+
+Write the edges as $e_i=\ell_i u_i$ with $|u_i|=1$ and use indices modulo $m$. At the maximum the area and perimeter gradients with respect to vertex $i$ satisfy
+$$
+ -\tfrac12 J(e_i+e_{i-1})=\lambda(u_{i-1}-u_i),
+$$
+where $J$ is the planar right-angle rotation. The equation also holds at the fixed vertex by translation invariance. Scaling the polygon shows $\lambda=2A/M'>0$ for area $A$ and perimeter $M'$. Parallel adjacent directions are impossible by this equation. Taking its dot product with $u_i+u_{i-1}$ then gives $\ell_i=\ell_{i-1}$. The same equation forces all oriented turns to equal the same $\theta\in(0,\pi)$, with $\lambda=(\ell_i/2)\cot(\theta/2)$. Thus $\theta=2\pi k/m$ for some integer $k\ge1$, and $A=(M'^2/(4m))\cot(\pi k/m)$. This is largest at $k=1$. The proof applies to signed area even when the candidate polygon crosses itself.
+
+For the finite gate word, the $k$th derivative of the relative product with respect to $\epsilon$ has operator norm at most $M^k$ by the multinomial rule and orthogonality of every factor. Under first-order cancellation Taylor's formula therefore gives
+$$
+ \|\widehat P P^{-1}-I-\epsilon^2[B]_\times\|\le\frac{|\epsilon|^3M^3}{6}.
+$$
+Consequently at fixed $m$ the largest residual over this perimeter budget has leading term $\epsilon^2 M^2/(4m\tan(\pi/m))$, with absolute error at most $|\epsilon|^3 M^3/6$. The exact edge transports preserve norm throughout this comparison.
+
+At each fixed $m\ge3$, the regular polygon also maximizes the exact principal angle for all sufficiently small positive total budgets $\rho=|\epsilon|M$. The maximum is
+$$
+ 2m\arccos\!\left(\cos(\pi/m)\cos(\rho/(2m))\right)-2\pi .
+$$
+Use the closed normalized edges $w_j=z_j/M$, with $\sum_j|w_j|=1$ and $\sum_jw_j=0$. Replacing $\epsilon$ by its absolute value amounts to changing every $w_j$ by its negative. For the relative rotation product $E_\rho$, maximize the squared norm of its principal rotation vector divided by $\rho^4$. The product Taylor estimate shows that this function converges uniformly on the compact normalized edge set to the squared vector area. It extends real analytically in the budget and the edges near the regular orbit. Indeed $\log E_\rho$ is analytic near the identity and has zero constant and first-order terms on the closed edge set. The area maximizers form a single spatial rotation orbit. The equality case above first forces the edges into the projection plane, then forces a full regular traversal.
+
+The limiting maximum has a negative definite Hessian transverse to that orbit. First work in the plane. At a regular polygon, the constrained area Hessian is negative semidefinite. A tangent vector in its kernel satisfies the linearized area and perimeter gradient equation above with some derivative $\lambda'$. This follows because a null vector annihilates the Hessian bilinear form on the perimeter tangent space, so its Hessian covector is a multiple of the perimeter gradient. Differentiate the scalar equation $(\ell_i-\ell_{i-1})\sin\theta_i=0$. All first length variations are equal, and their sum vanishes, so each is zero. Differentiating the remaining relation $\tan(\theta_i/2)=\ell_i/(2\lambda)$ in the linearized gradient equation now gives equal first variations of all turns. Their sum vanishes because the total turn remains $2\pi$ locally. Thus the only tangent vectors in the planar kernel are infinitesimal common rotations, after fixing translation.
+
+For a spatial variation, rotate the polygon smoothly so the area normal is fixed, then project into that plane. If $a_i$ is the first vertical variation of edge $i$, the projected perimeter along the variation is
+$$
+ 1-\frac{t^2}{2}\sum_i a_i^2/\ell_i+o(t^2).
+$$
+Normalize the projected polygon to perimeter one. The spatial area equals the planar normalized area times the square of the projected perimeter. Every nonzero vertical first variation therefore adds a strictly negative term to its second derivative. With zero vertical variation, the planar Hessian argument applies. This proves the transverse Hessian bound for the area, and hence for its square since area is positive at the maximum.
+
+The regular polygon is stationary for the exact objective at every sufficiently small budget. Cyclic index shift of the factors changes the product by conjugation, and a common spatial rotation also preserves the angle. Combining the shift with the inverse regular spatial turn fixes the regular edge list. A fixed tangent vector for this symmetry must have each of its entries obtained from its preceding entry by the regular turn. Closure removes its vertical component, and the perimeter tangent condition removes its component along the regular edges. The fixed tangent space thus consists of the common planar rotation direction. The gradient is fixed by the symmetry and orthogonal to spatial rotations, so it vanishes.
+
+In a smooth local slice to the spatial rotation orbit the limiting Hessian is invertible. The implicit function theorem gives a unique nearby critical point for each sufficiently small $\rho$, and stationarity identifies it as the regular polygon. Compactness and uniform convergence force every exact global maximizer to approach the regular orbit as $\rho\downarrow0$. Thus every maximizer at sufficiently small budget is a spatial rotation of the regular word. The formula follows by multiplying its equal edge rotations, as in the regular polygon calculation above.
+
+For four steps the exact optimum changes at finite angular budget. Put $\rho_0=8\arcsin(2^{-1/4})$. For $\rho_0\le\rho\le8\pi-\rho_0$, the greatest principal spatial angle among all closed four-step error words is $\pi$. Within the interior of this interval a rhombus reaches it while the regular square has a smaller principal angle, even with identical individual edge lengths.
+
+Use the normalized chronological edge list $(u,v,-u,-v)/4$ with unit $u,v$. Write $A=c+su$, $B=c+sv$, where $c=\cos(\rho/8)$, $s=\sin(\rho/8)$, and the axes are viewed as pure unit quaternions. The signed product is $B^{-1}A^{-1}BA$. Conjugation by $A^{-1}$ rotates $v$ through angle $-\rho/4$ about $u$. Taking the scalar part of $(c-sv)(c+sA^{-1}vA)$ gives
+$$
+ \operatorname{Re}(B^{-1}A^{-1}BA)
+     =1-2\sin^4(\rho/8)\bigl(1-(u\cdot v)^2\bigr).
+$$
+On the stated interval $\sin^4(\rho/8)\ge1/2$, so one can choose the rhombus angle $\gamma$ to satisfy $\sin^2\gamma=1/(2\sin^4(\rho/8))$. The scalar part vanishes and the principal angle is $\pi$. In the interior the square has a strictly negative scalar part and principal angle $2\arccos|\operatorname{Re}Q|<\pi$. At $\rho=4\pi$ the square gives the signed central value $-1$, while $\gamma=\pi/4$ gives a spatial half-turn. These closed errors preserve the norms, intended gates and assigned clock durations.
+
+#### Opposite edges with matching lengths
+
+The first half-turn budget is $\rho_0$ for every closed four-edge family with matching opposite lengths, even when the edge vectors are not coplanar or their adjacent lengths differ. In the entire matched-length class the signed scalar satisfies
+$$
+ \operatorname{Re}Q\ge 1-2\sin^4(\rho/8),\qquad 0<\rho\le8 .
+$$
+Equality holds only for the square, up to a common spatial rotation. Thus it is the unique maximizer of the principal angle for $0<\rho\le\rho_0$. The already constructed rhombi attain $\pi$ on the interval from $\rho_0$ to $8\pi-\rho_0$.
+
+Write the two half-lengths as $a\ge b\ge0$, let $s=a+b=\rho/4\le2$, and put $d=a-b$. Let $u,v$ be the first two unit axes, let $c=u\cdot v$ and let $D=|a u+b v|$. The other two axes have the same pair dot product because their weighted sum is its negative. The quaternion of the first pair has transverse vector squared norm
+$$
+ R^2=(1-c^2)\left(\sin^2 a\sin^2 b+
+       \frac{(b\sin a\cos b-a\cos a\sin b)^2}{D^2}\right).
+$$
+Indeed its vector part is $\sin a\cos b\,u+\cos a\sin b\,v+\sin a\sin b\,(v\times u)$. Project perpendicular to the pair sum. The linear part and the cross product are orthogonal there. The opposite pair has the same scalar component and transverse norm, with opposite axial component. Hence the full scalar is at least $1-2R^2$. The cases $b=0$ or $D=0$ reduce to inverse pairs.
+
+Since $D^2-a^2(1-c^2)=(b+ac)^2$, one gets
+$$
+ R^2\le(\sin a\sin b)^2+G^2,\qquad
+ G=\frac{s\sin d-d\sin s}{s+d}.
+$$
+For $d>0$, put $r=d/s$. The function $\operatorname{sinc}$ decreases on $[0,2]$. Using $\sin d=2\sin(d/2)\cos(d/2)$ and $d\ge2\sin(d/2)$ gives
+$$
+ 0\le \frac{G}{\sin(d/2)}
+  \le\frac{2(1-\operatorname{sinc}s)}{1+r}
+  <\frac{\sqrt2\sin(s/2)}{1+r}.
+$$
+For the strict inequality let $x=s/2\le1$. The alternating Taylor bound gives $(1-\operatorname{sinc}(2x))/x\le 2x/3-2x^3/15+4x^5/315\le172/315$. The last polynomial increases on $[0,1]$, and $\sqrt2(172/315)<5/6\le\sin x/x$. Also $\sin(d/2)/\sin(s/2)\le6r/5$ and $(6r/5)^2\le2(1-(1+r)^{-2})$ for $0\le r\le1$. These bounds show
+$$
+ G^2<\sin^2(d/2)\bigl(2\sin^2(s/2)-\sin^2(d/2)\bigr).
+$$
+Since $\sin a\sin b=\sin^2(s/2)-\sin^2(d/2)$, this proves $R^2<\sin^4(s/2)$ when $d>0$. If $d=0$, the transverse formula gives equality only when the first two axes are perpendicular. Equality for the complete scalar additionally requires the two transverse cross products to align. With opposite pair sums this forces the opposite axes to be the negatives of the first two, giving the square. Finally $\sin 1>2^{-1/4}$ follows from the alternating Taylor lower bound of degree seven, so $\rho_0<8$ and the signed lower bound covers the full range before the first half-turn.
+
+#### Local square optimality at the four-edge half-turn threshold
+
+For every budget \(0<\rho\le8\), the square is a strict local minimum, modulo common spatial rotations, of the signed quaternion scalar among all closed spatial four-edge error words at that budget. In particular, the threshold square at \(\rho_0=8\arcsin(2^{-1/4})\) has a neighborhood of normalized shapes containing no half-turn at nearby smaller budgets.
+
+Write \(x=\rho/8\) and \(S=\sin^2 x\). Split the word into two consecutive pairs with half-edge lengths
+$$
+ (a,b)=(x+h+t_1,x+h-t_1),\qquad
+ (c,d)=(x-h+t_2,x-h-t_2).
+$$
+The Euclidean diagonal in the half-edge vectors has length \(D\), and \(D=\sqrt2 x\) at the square. The pair products have scalar coefficients \(\alpha_1,\alpha_2\), axial coefficients \(\beta_1,\beta_2\) along their own sums, and transverse lengths \(R_1,R_2\). With \(\phi\) the angle from alignment of the transverse vectors, the signed scalar is
+$$
+ F=\alpha_1\alpha_2+\beta_1\beta_2-R_1R_2\cos\phi .
+$$
+These five variables \(h,t_1,t_2,D,\phi\) are smooth shape coordinates near the square. Align the first pair sum to a fixed axis and its nonzero transverse quaternion coefficient to a fixed direction around that axis. Both triangles are nondegenerate, and their sides determine each pair up to a rotation about its sum. The remaining relative rotation is \(\phi\).
+
+The first four coordinate derivatives vanish at the square by symmetry in each length difference, exchange of the two pairs, and the stationary diagonal calculation below. The twist derivative vanishes at \(\phi=0\). The Hessian is diagonal in these coordinates. The pair invariants are even in each \(t_i\), exchange sends \(h\) to \(-h\) with \(t_1=t_2=0\), and the twist enters through its cosine.
+
+With \(h=t_1=t_2=\phi=0\), put \(C_D=D^2/(2x^2)-1\). Then \(F=1-2S^2(1-C_D^2)\), so the quadratic coefficient in \(D-\sqrt2 x\) is \(4S^2/x^2\). The twist coefficient is \(S^2/2\).
+
+For either length-difference coefficient, first vary \(t_1=t_2=t\) and keep \(h=0,D=\sqrt2 x,\phi=0\). The matched-pair identity gives \(F=1-2R_1^2\). Write \(f(y)=\log(\operatorname{sinc} y)\) and \(j(y)=-\frac{d}{dy}(y\cot y)\). The transverse formula gives
+$$
+ R_1^2=S^2\left(1+\left[2f''(x)+\frac{4(j(x)^2-1)}{D^2}\right]t^2+O(t^4)\right).
+$$
+Indeed, the squared sinc-product contributes \(2f''(x)\), and the two remaining factors are \(1-4t^2/D^2\) and \(1+4j(x)^2t^2/D^2+O(t^4)\). Here \(f''(x)=1/x^2-\csc^2x<0\). Also \(j>0\) and \(j'=2\csc^2x(1-x\cot x)>0\) on \(0<x\le1\), with \(j(1)<1\) by \(\tan 1>1\). Therefore both identical length-difference coefficients of \(F\) are positive.
+
+For the pair-sum imbalance \(h\), fix \(D=\sqrt2x\) and \(t_1=t_2=\phi=0\). At either equal pair length \(y=x\pm h\), the three coefficients are
+$$
+ \alpha(y)=1-\frac{D^2\sin^2 y}{2y^2},\qquad
+ \beta(y)=\frac{D\sin(2y)}{2y},\qquad
+ R(y)=\frac{D\sqrt{4y^2-D^2}\sin^2 y}{2y^2}.
+$$
+The identity \(\alpha^2+\beta^2+R^2=1\) gives the quadratic coefficient of \(F\) in \(h\) as \(-2(\alpha'^2+\beta'^2+RR'')\) at \(y=x\). Differentiation at fixed \(D\) gives \(R''(x)=2\cos(2x)-4S/x^2\) and
+$$
+ \alpha'^2+\beta'^2+RR''
+ =2\cos x\left(\cos x(1+(\sin x/x)^2)-2\sin x/x\right)<0 .
+$$
+For \(0<x\le1\) one has \(0<\cos x<\sin x/x\le1\), which gives the strict sign. This proves positivity in the remaining mode.
+
+The Hessian is therefore positive definite on the five shape coordinates. Its coefficients vary continuously near \(\rho_0\), so one can choose a common neighborhood of the normalized square shapes for all nearby budgets. Below \(\rho_0\) the square scalar \(1-2\sin^4(\rho/8)\) is positive, hence every shape in that neighborhood has positive scalar as well. A global lower bound in the unmatched-length class still requires control away from the square.
+
+#### The three-edge threshold and a short-edge exclusion
+
+A closed three-edge error word first attains a half-turn at total budget $3\pi$. At budget at most $8$, its signed scalar is strictly larger than $1/18$. This supplies a uniform exclusion for four-edge words with a full edge angle at most $1/18$.
+
+For a nondegenerate triangle, cyclically put a shortest half-edge of length $c>0$ last. Write $s=a+b$ and $e=|a-b|$ for the first pair, so $e\le c\le s$, $s\ge2c$. Its diagonal has length $c$. With $\lambda=(c^2-e^2)/(s^2-e^2)$, the first pair's scalar and axial coefficients satisfy
+$$
+ \alpha=\lambda\cos s+(1-\lambda)\cos e,\qquad
+ \beta=\frac{\lambda s\sin s+(1-\lambda)e\sin e}{c}.
+$$
+This is obtained by using the product-to-sum identities in the two-factor scalar and axial formulas with diagonal $D=c$. The last half-edge lies opposite the pair sum, and its product with the pair has scalar $\alpha\cos c+\beta\sin c$. Write
+$$
+ P(y)=\cos y\cos c+\frac{y}{c}\sin y\sin c.
+$$
+The scalar is $\lambda P(s)+(1-\lambda)P(e)$. If the total half-length is at most $3\pi/2$ and $c<\pi/2$, then $P$ is increasing on $[0,c]$. Indeed
+$$
+ P'(y)=\sin y\left(\frac{\sin c}{c}-\cos c\right)
+             +y\cos y\,\frac{\sin c}{c}\ge0 .
+$$
+Thus $P(e)\ge\cos c$. If $P(s)\ge\cos c$ this already bounds the scalar below by $\cos c$. Otherwise $0\le\lambda\le(c/s)^2$, and with $q=c/s$ the scalar is at least
+$$
+ \cos c\,[1-q^2(1-\cos s)]+q\sin s\sin c .
+$$
+For $s\le\pi$ this is at least $\cos c/2$. If $s=\pi+t>\pi$, the budget gives $c\le\pi/2-t$. Then $\tan c\sin t\le\cos t\le1$ and $q<1/2$. The lower bound is at least $\cos c(1-2q^2-q)>0$. At $c=\pi/2$ all three lengths equal $\pi/2$, so the half-edge axes lie in a plane and the product of the three pure quaternions has zero scalar. This realizes the threshold. Collinear or zero-edge triangles give the identity.
+
+With total half-length at most $4$, in the first case $s\le\pi$ the lower bound is at least $\cos(4/3)/2>1/18$. In the second case $c<4-\pi<1$, $q<1/3$, and $\cos c>1/2$. The first term is greater than $7/18$ and the magnitude of the negative term is less than $1/3$, again giving the claimed margin.
+
+In a four-edge word, merge a shortest half-edge $X$ into its following half-edge $Y$. Closure survives and the budget weakly decreases. The change in the pair product is bounded by
+$$
+ \|e^Y e^X-e^{Y+X}\|\le \|e^X-1\|+\|e^Y-e^{Y+X}\|\le 2|X|.
+$$
+The last inequality is the integral derivative formula for exponentials of pure quaternions, whose intervening exponentials are unitary. Other factors preserve this norm bound. Hence if the full edge angle $2|X|\le1/18$ and the budget is at most $8$, the original scalar remains strictly positive.
+
+#### Equal adjacent-pair budgets with arbitrary individual lengths {#ou-closed-error-four-equal-pair-budgets}
+
+Split a closed four-edge list into consecutive pairs. Suppose the two pairs have the same half-length sum $s$, with $0<s\le2$. Their individual lengths may differ independently. The signed scalar satisfies $F\ge1-2\sin^4(s/2)$. Equality requires a square. Thus the first half-turn budget on this class is $8\arcsin(2^{-1/4})$.
+
+Use the common diagonal $D$ and the pair coordinates $(\alpha,\beta,R)$, with $\beta$ measured along each pair's own sum. If $0<D<s$, put $e=|a-b|$. By the product-to-sum formulas, $\alpha$ and $D\beta$ are the values at $D^2$ of the linear interpolants on $[e^2,s^2]$ of
+$$
+ f(z)=\cos\sqrt z,\qquad g(z)=\sqrt z\sin\sqrt z.
+$$
+For the other pair $(\alpha_2,\beta_2,R_2)$, we have $\alpha_2\le1$ and $\beta_2/D\ge \sin s/s$. The second inequality follows by writing the interpolant of $g$ as a convex combination and using $g(z)/z=\operatorname{sinc}\sqrt z\ge\operatorname{sinc}s$.
+
+For $0<z\le4$ and $u=\sqrt z$, $f''(z)>0$ and
+$$
+ -\frac{g''(z)}{f''(z)}
+ =1+\frac{u^2\sin u}{\sin u-u\cos u}
+ \ge1+3\operatorname{sinc}2.
+$$
+Indeed $\sin u-u\cos u=\int_0^u v\sin v\,dv\le u^3/3$. The alternating sine series gives $\operatorname{sinc}2>4/9$. Consequently $\alpha_2 f+(\beta_2/D)g$ is strictly concave, since $(4/9)(1+3\cdot4/9)>1$. Moving the left interpolation endpoint from $0$ to $e^2$ therefore increases $\alpha_2\alpha+\beta_2\beta$, strictly if $e>0$.
+
+The transverse norm is largest at $e=0$. In fact, with $k=(b\cot b-a\cot a)/(a-b)$ for $a>b$, its square divided by the equal-split square is
+$$
+ \left[\frac{\operatorname{sinc}a\operatorname{sinc}b}{\operatorname{sinc}^2(s/2)}\right]^2
+ (1-e^2/D^2)(1+k^2e^2/D^2).
+$$
+This follows by projecting the vector part perpendicular to the pair sum. Its linear part there is perpendicular to the cross product. The squared cross product of the half-edge vectors is $(s^2-D^2)(D^2-e^2)/4$. The sinc product is bounded by concavity of $\log\operatorname{sinc}$. For $k$, the derivative $-(u\cot u)'$ is increasing and convex on $[0,2]$ by the sine product expansion $4u\sum_{n\ge1}(n\pi)^2/((n\pi)^2-u^2)^2$. Its average on $[b,a]$ is at most its average on the larger centered interval $[0,s]$, and then at most its average on $[0,2]$, namely $(1-2\cot2)/2<1$. The last inequality follows from $\sin2+2\cos2>0$ by alternating Taylor bounds. Zero lengths are included by continuity.
+
+The least scalar over the relative twist is $\alpha_1\alpha_2+\beta_1\beta_2-R_1R_2$. The two comparisons show that equalizing each pair lowers this minimum, with strict decrease if its lengths differed. With equal splitting in both pairs the scalar is at least $1-2R_0^2$, where
+$$
+ R_0^2=\tfrac14D^2(s^2-D^2)\operatorname{sinc}^4(s/2)\le\sin^4(s/2).
+$$
+Equality needs $D=s/\sqrt2$ and aligned transverse coefficients. At the right angle the transverse coefficient is parallel to the pair's cross product. With opposite pair sums and equal lengths, transverse alignment forces the second pair's edges to be the first two negated in the same order. This gives a square. At $D=0$ or $D=s$ the pair products are inverse and the scalar is one.
+
+#### Adjacent pairs of large total length
+
+At a total full-angle budget at most $8$, a four-edge word also has positive signed scalar whenever any two adjacent half-edge lengths sum to at least $31/10$.
+
+For pure quaternions $X,Y$, the difference between $e^Y e^X$ and $e^{X+Y}$ has norm at most $\tfrac12\|[Y,X]\|=|X\times Y|$. Indeed differentiate $e^{(1-v)(X+Y)}e^{vY}e^{vX}$ for $0\le v\le1$. Its derivative has norm at most $\|e^{vY}X-Xe^{vY}\|\le v\|[Y,X]\|$ by one more integration. All exponential factors are unitary. Apply this separately to the two pairs. Their summed exponents are opposite, so the distance of the whole quaternion to $1$ is at most
+$$
+ \frac{D}{2}\left(\sqrt{s^2-D^2}+\sqrt{t^2-D^2}\right),
+$$
+where $s\ge31/10$, $t\le4-s\le9/10$ and $0\le D\le t$. Here each cross product uses the bound obtained by dropping the squared length difference from $D^2$. Use $A(D)=sD/2-D^3/(4s)$ as the upper bound for the first term. Since $A'\ge m=s/2-3t^2/(4s)>0$, the expression is at most
+$$
+ A(t)-m(t-D)+\tfrac{t}{2}\sqrt{2t(t-D)}
+ \le \frac{st}{2}+\frac{3t^5}{4s(2s^2-3t^2)}.
+$$
+The last bound comes from maximizing the quadratic in $\sqrt{t-D}$. The first term is bounded by $s(4-s)/2$, decreasing on this range, while the second increases with $t$ and decreases with $s$. At $s=31/10,t=9/10$ the bound is $29220489/20819600<141/100<\sqrt2$. A unit quaternion within distance $\sqrt2$ of $1$ has positive scalar.
+
+#### A global lower bound on the four-edge half-turn budget
+
+The least budget $\rho$ of any closed four-edge half-turn satisfies
+$$
+ \rho\ge16\arcsin(\sqrt\pi/4).
+$$
+Here the angle distance on the unit-quaternion sphere is $d(P,Q)=\arccos\operatorname{Re}(P^{-1}Q)$. It is invariant under left and right multiplication, and a half-turn has distance $\pi/2$ from $1$.
+
+The path used in the commutator estimate yields the stronger spherical estimate
+$$
+ d(e^Ye^X,e^{X+Y})\le \operatorname{sinc}^2(|Y|/2)|X\times Y|.
+$$
+Indeed the exact speed is $2|\sin(v|Y|)|,|X\times Y|/|Y|$. In the budget range $\rho\le8$ one has $|Y|\le2$ by closure. Thus integrating this speed gives the stated formula. Inversion allows $X$ to replace $Y$ in the sinc factor. For a pair with half-length sum $s$, use the larger length, which is at least $s/2$. The pair cross-product bound then gives a spherical distance at most $\frac12 D\sqrt{s^2-D^2}\,\operatorname{sinc}^2(s/4)$.
+
+For fixed $D$, the function $s\mapsto\sqrt{s^2-D^2}\,\operatorname{sinc}^2(s/4)$ is concave on $D\le s\le4$. The square-root factor is nonnegative, increasing and concave. The sinc factor is nonnegative and decreasing. It is concave on this range as well, since
+$$
+ \operatorname{sinc}^2(s/4)=2\int_0^1(1-v)\cos(sv/2)\,dv
+$$
+and $\cos(sv/2)\ge1-s^2v^2/8$. The sign of its second derivative follows from $1/12-s^2/240>0$. The second derivative of the product is nonpositive because the first derivatives of the factors have opposite signs. By concavity, the sum of the two pair bounds with $s+t=\rho/2$ is at most
+$$
+ D\sqrt{(\rho/4)^2-D^2}\,\operatorname{sinc}^2(\rho/16)
+ \le 8\sin^2(\rho/16).
+$$
+The summed exponents are inverse, so the triangle inequality on the quaternion sphere bounds the distance of the fourfold product to $1$ by this sum. The half-turn condition gives the claim for $\rho\le8$, and the bound also holds for larger budgets.
+
+Equality in this lower bound is excluded. The product in the concavity argument is strictly concave when $D>0$, so equality requires equal adjacent-pair sums. The lower bound is below $15/2$, since $\sin(15/32)>\sqrt\pi/4$, and the equal-sum bound is positive at $\rho=15/2$, since $2\sin^4(15/16)<1$. Both comparisons follow from the alternating sine bounds and $\pi<22/7$. The compact set with budget at most $8$ contains a square half-turn, so the minimum is attained and is strictly greater than the displayed lower bound.
+
+#### The exact half-turn threshold for all four-edge words {#ou-closed-error-four-edge-exact-threshold}
+
+`CERT` Among all closed spatial four-edge error words, the first half-turn budget is $\rho_*=8\arcsin(2^{-1/4})$. At that budget only the square attains a half-turn, up to a common spatial rotation. The proof combines pair equalization with a finite Arb enclosure of the remaining shapes.
+
+Choose the cyclic cut that minimizes the absolute difference of adjacent-pair sums. Put $s=m+h$, $t=m-h$ with $h\ge0$, where $m=\rho/4$. Write $e,f$ for the two absolute differences within each pair and $D$ for the common diagonal. The difference at the other cut is at most $e+f$, so $2h\le e+f\le2D\le2t$ and $s\le3t$. A candidate through $\rho_*$ satisfies $m\ge7/4$ by the spherical lower bound above, and then $s\le3$. The scalar of either pair is at least $\cos D$ by convexity of $z\mapsto\cos\sqrt z$ on $[0,9]$. Thus the two pairs together have angle distance at most $2D$ from $1$, so a half-turn needs $D\ge\pi/4>25/32$.
+
+Two regions permit exact pair equalization. If $s,t\le49/24$, use $\operatorname{sinc}(49/24)>87/200$ in the curvature ratio for the two secants. This gives $(87/200)(1+3\cdot87/200)>1$, which dominates the scalar coefficient of the other pair. The transverse estimate uses $k\le(1-(49/24)\cot(49/24))/(49/24)<1$. These inequalities follow from the alternating sine and cosine bounds through degrees eleven and ten.
+
+The second region is $s,t\le9/4$, $e,f\le5/4$. For either pair of sum $u$ the equal-split sinc product bound gives $\alpha\le1-(D^2/2)\operatorname{sinc}^2(u/2)\le103/128$. Here $D\ge25/32$ and $\operatorname{sinc}(9/8)>4/5$. In the weighted curvature comparison, at least one sum is at most $2$. Use $\operatorname{sinc}(2)>9/20$ and $\operatorname{sinc}(9/4)>69/200$. The smaller of the two resulting products $\operatorname{sinc}(u)(1+3\operatorname{sinc}(v))$ exceeds $103/128$. The interval mean defining $k$ increases with both the sum and the difference, by monotonicity and convexity of $-(x\cot x)'$. At the extreme it is
+$$
+ k(9/4,5/4)=\frac{(1/2)\cot(1/2)-(7/4)\cot(7/4)}{5/4}<1
+$$
+from the rational bounds $23/25$ and $-8/25$ for the two numerator terms. The same concavity and transverse comparison therefore allow both pairs to be equalized independently in this region.
+
+After equalization, the other cyclic cut has equal sums $m,m$. The earlier square inequality gives $F\ge1-2\sin^4(m/2)$. Equality at $m=\rho_*/4$ requires a square after equalization. Its diagonal in either cut is nondegenerate. Strictness of the pair comparison there implies that the original splits were equal as well. At a degenerate diagonal the equalized shape does not meet the square equality conditions.
+
+For the complement, put $P=\alpha_1\alpha_2+\beta_1\beta_2$ and $W=\alpha_1\beta_2-\alpha_2\beta_1$. Both sign tests use $P>0$. Either $P^2>R_1^2R_2^2$ or $1>R_1^2+R_2^2+W^2$ proves strict positivity at the worst twist. Their equivalence follows from $P^2+W^2=(1-R_1^2)(1-R_2^2)$.
+
+The replay bisects closed boxes in $(m,h,D,e,f)$ with integer endpoint units $2^{-24}$. The initial intervals are $[7/4,33518779/2^{24}]$, $[0,5/4]$, $[25/32,2]$, $[0,2]$, and $[0,2]$. The first upper endpoint is the outward ceiling of $\rho_*/4$. Clips use $2h\le e+f$, $e,f\le D$, $D\le m-h$ and $s\le3$. When a box lies within either equalization region the analytic argument applies to its points with $m\le\rho_*/4$. Else the computed intervals must prove the strict sign test. A failed test is subdivided in its widest dimension.
+
+The scalar endpoints use the convex secant of $\cos\sqrt z$ at $z=D^2$. The endpoints for $\beta/D$ use the concave secant of $\sqrt z\sin\sqrt z$ divided by $z$. This quotient decreases with $z$ because the affine intercept is nonnegative. The radius upper bounds use $1-\alpha^2-\beta^2$ and the cross-product formula. In the latter, bound the sinc product at the least sum and difference. Bound $k$ at the largest sum and difference. Maximize $z(s^2-z)$ on the diagonal interval and $(1-x)(1+k^2x)$ on the interval of $x=e^2/D^2$. Both are quadratic maximizations with endpoint and vertex checks. Thus all endpoint bounds are outward.
+
+With Arb precision 64, the replay visits $32{,}857$ boxes. Its leaves are $49$ empty boxes, $2{,}694$ boxes covered by equalization, and $13{,}686$ with strict interval signs. This excludes half-turns below $\rho_*$, and at $\rho_*$ the analytic square case supplies the sole equality shape.
+
+The square uniquely minimizes the signed scalar at every budget $0<\rho\le8$. If $m\le49/36$, the minimizing cyclic cut has $s\le3m/2\le49/24$, so the first equalization argument covers every shape. For higher $m$, reuse the interval search with $m\in[87/64,2]$ and $D\ge11/16$. The second equalization region still requires $D\ge25/32$.
+
+In a box let $C$ be the outward upper bound on $1-2\sin^4(m/2)$ at its smallest $m$. Replace the sign tests by $P-C>0$ together with either $(P-C)^2>R_1^2R_2^2$ or $1-2PC+C^2>R_1^2+R_2^2+W^2$. A passing box lies strictly above the square bound. For $D\le11/16$ and $m\in[87/64,2]$, the spherical angle bound is $D\sqrt{m^2-D^2}\operatorname{sinc}^2(m/4)$. The product $D\sqrt{m^2-D^2}$ increases with $D$ in this range. Divide the interval in $m$ into $164$ subintervals of width $1/256$. Bound the angle using $D=11/16$, the upper endpoint of $m$ in the square root, and the lower endpoint in the sinc factor. On each subinterval, Arb verifies that the cosine of this bound exceeds the square scalar at the lower $m$ endpoint.
+
+The final comparison replay visits $231{,}035$ boxes, with $645$ empty leaves, $13{,}065$ equalized leaves, and $101{,}808$ strict comparisons. Thus for every budget in the stated range the unique minimizing shape is the square and its signed scalar is $1-2\sin^4(\rho/8)$.
+
+#### Analytic joint comparison for every cyclic cut of minimum disparity
+
+The square minimum through $\rho=8$ also follows by an analytic comparison without the multidimensional interval subdivision. Choose a cyclic cut of minimum disparity, as above. With pair sums $s\ge t$ we have $s\le3t$, $s+t\le4$ and hence $s\le3$. The case $s,t\le2$ uses the earlier weighted curvature and transverse comparisons. In the remaining case $2<s\le3$ and $t<2$.
+
+For a pair of sum $u$ and internal difference $v$, write its unit triple of invariants as $p_v=(\alpha_v,\beta_v,R_v)$, with equal-split triple $p_0$. At $0<D<u$,
+$$
+ A_u=(1-\cos u)/u^2,\quad
+ \alpha_0=1-D^2A_u,\quad \beta_0=D\operatorname{sinc}u,\quad
+ R_0=D\sqrt{u^2-D^2}A_u.
+$$
+For a second pair with invariants $(\alpha',\beta',R')$, let $\Phi(p_v,p')=\alpha_v\alpha'+\beta_v\beta'-R_vR'$ be the minimum over relative twist. Since $p_v,p_0$ are unit vectors, their support inequality gives
+$$
+ \Phi(p_v,p')-\Phi(p_0,p')\ge
+ (\alpha'+R'\alpha_0/R_0)\Delta\alpha+
+ (\beta'+R'\beta_0/R_0)\Delta\beta ,
+$$
+where $\Delta\alpha=\alpha_v-\alpha_0$ and $\Delta\beta=\beta_v-\beta_0$. From the secant formulas and convexity of $\cos\sqrt z$, $\Delta\alpha<0$ when $0<v\le D<u$, and
+$$
+ \Delta\beta=(-\Delta\alpha)\frac{r(u,v)}{D},\qquad
+ r(u,v)=\frac{u^2\operatorname{sinc}v-u\sin u}
+ {u^2(1-\cos v)/v^2-(1-\cos u)}.
+$$
+The denominator is positive because $(1-\cos u)/u^2$ decreases on $(0,\pi)$. We shall use $r(u,v)\ge3$ for $v<u\le2$ or $2\le u\le31/10$ with $v\le2$.
+
+For this bound define $K(u)=\operatorname{sinc}u-3(1-\cos u)/u^2$. The desired ratio inequality is $K(v)\ge K(u)$. Let $N=u^3K'(u)=u^2\cos u-4u\sin u+6(1-\cos u)$. We have $N'=2\sin u-2u\cos u-u^2\sin u$ and $N''=-u^2\cos u$. On $[0,\pi/2]$ the derivative $N'$ decreases from zero. On $[\pi/2,2]$ it increases with $N'(2)<0$, so $K$ is strictly decreasing on $(0,2]$. On $[2,31/10]$ the function $N$ is convex and starts negative. Hence $K$ first decreases and can then increase, with maximum at an endpoint. The strict inequality $K(31/10)<K(2)$ proves the ratio bound.
+
+For the remaining pair comparison let $H(u)=(1-\cos u)/u$. When $s>t>0$, set $m=(s+t)/2\le2$ and $h=(s-t)/2$. Then
+$$
+ H(s)-H(t)=2h\int_0^1 x\cos(mx)\operatorname{sinc}(hx)\,dx>0 .
+$$
+Both functions in the product after the weight $x$ decrease in $x$. The weighted Chebyshev inequality bounds the integral below by $2H'(m)\int_0^1 x\operatorname{sinc}(hx)dx$. The first factor is positive because $m^2 H'(m)=m\sin m+\cos m-1$ increases through $\pi/2$ and its value at $2$ is positive. Since $R_0(u,D)=D H(u)\sqrt{1-D^2/u^2}$, this proves $R_0(s,D)>R_0(t,D)$ for $0<D<t$.
+
+Write $C_u=3\operatorname{sinc}u-1$. Then $C_t>0$ and $C_s+C_t>3/100$. For the latter divide $s$ at $5/2$. On $2\le s\le5/2$ use the lower bound $\operatorname{sinc}2+\operatorname{sinc}(5/2)$. On $5/2\le s\le31/10$ use $\operatorname{sinc}(3/2)+\operatorname{sinc}(31/10)$. Both sums exceed $(2+3/100)/3$. Also $C_t>3/100$. The inequalities $N'(2)<0$, $K(31/10)<K(2)$, $2\sin2+\cos2-1>0$, and these two endpoint sums follow by alternating rational Taylor bounds, with sine lower sum through degree 31, cosine lower sum through degree 30 and one further term for each upper sum.
+
+For the long pair set $\lambda=R(t,f,D)/R_0(s,D)\le1$ by the short-pair transverse lemma and the ordering just proved. Apply the unit support inequality using $r\ge3$, $\alpha'\le1$ and $\beta'/D\ge\operatorname{sinc}t$. Its lower bound is at least
+$$
+ (-\Delta\alpha)[C_t+\lambda(C_s+D^2A_s)]\ge
+ (-\Delta\alpha)[C_t+\min(0,C_s)].
+$$
+After equalizing the long pair, apply the same inequality to the short pair with $\mu=R_0(s,D)/R_0(t,D)\ge1$. Now its bracket is at least $C_s+D^2 A_s+\mu(C_t+D^2 A_t)\ge C_s+C_t$. The coefficients multiplying $\Delta\beta$ are positive since both sums are less than $\pi$. Both equalizations are strict when the corresponding internal split differs and $0<D<t$. In fact their combined scalar improvement is at least $3/100$ times the sum of the two scalar decreases $\alpha_0-\alpha_v$. For $D=t$ the short pair is collinear and independent of its internal split, and the long comparison holds with $\lambda=0$. For $D=0$ the two pairs are inverse pairs.
+
+After equalization the consecutive lengths are $(s/2,s/2,t/2,t/2)$. Recut one edge later. Both new pair sums are $(s+t)/2\le2$, and their common internal difference is $(s-t)/2$. The already established equal-sum inequality gives the square bound, strictly if $s>t$. A cyclic recut preserves the quaternion scalar. The only equality cases have equal sums and equal individual halves, and then the previous equality argument gives exactly the square. This proves the full signed minimum for every $0<\rho\le8$. The interval replay in the preceding subsection is an independent check of that conclusion.
+
+#### Exact four-error budget for indistinguishable signed returns {#ou-actual-closed-spin-four-error-budget}
+
+Take the signed lifts $g_2,g_3$ of the actual matched one-join and two-join routes closed by the same minor arc, in a registered Spin(3) frame. For the transported error model, allow four pure vector perturbations on each route, with zero sum after transport by their respective ideal suffixes, and total angular length at most $\rho_i\le\rho_*=8\arcsin(2^{-1/4})$. Directions and magnitudes may vary continuously in this model. Use the signed angle metric $d_s(q,p)=2\arccos\operatorname{Re}(q\bar p)$ on unit quaternions.
+
+By the four-edge square theorem the reachable return from $g_i$ is exactly the closed metric ball of radius
+$$
+ \Theta(\rho_i)=4\arcsin(\sin^2(\rho_i/8)).
+$$
+The upper bound follows from the signed scalar minimum. Conversely, for every angle from zero through this radius use a square of a suitable smaller budget and conjugate its quaternion product to the prescribed axis. The local error vectors are obtained by pulling each transported vector back through its ideal suffix.
+
+Put $\Psi=d_s(g_3,g_2)$. Bi-invariance and the triangle inequality give a lower bound on the perturbed angular gap. It is attained by moving the two returns along a minimizing great circle joining them, which also proves attainability at antipodal endpoints. The minimum Euclidean quaternion gap is therefore exactly
+$$
+ \Delta_{\rm err}=2\sin\left(\frac{[\Psi-\Theta(\rho_2)-\Theta(\rho_3)]_+}{4}\right).
+$$
+Here $[x]_+=\max(x,0)$. Equal per-route error budgets first allow identical signed returns at $\rho=8\arcsin\sqrt{\sin(\Psi/8)}$. If the two based frames may rotate independently, minimize $\Psi$ over conjugates of the returns. Writing their signed angles as $\omega_i=2\arccos\operatorname{Re}g_i$, this minimum is $|\omega_2-\omega_3|$, attained by aligning imaginary axes. The same metric-ball result then holds after taking this minimum.
+
+For the actual small equal-clock family with normal leg scales $t(A,B,C)$, put $e=AB+AC+BC$ and $q=A^2B^2+A^2C^2+B^2C^2$. The lifts continued from zero have positive real parts. Their principal angles satisfy $\Omega_2=et^2/2+O(t^4)$, $\Omega_3=\sqrt q\,t^2/2+O(t^4)$. Hence even with independently rotated based frames the exact equal-budget threshold in this error model is
+$$
+ 2\sqrt{e-\sqrt q}\,t+O(t^3).
+$$
+The stipulated four canceling transported errors are an additional model of route perturbation. The sharp attainment uses independent unconstrained real error directions.
+
+If independent frame rotations must also preserve the oriented common closing chord $V_0$, the pair axis is perpendicular to $V_0$ and the triple axis has normalized chord component $\kappa$ from the actual closed transport formula. Aligning the perpendicular projections by a rotation about $V_0$ minimizes the remaining angle. The exact minimum signed angle is
+$$
+ 2\arccos\left(
+ \cos(\Omega_2/2)\cos(\Omega_3/2)
+ +\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2)
+ \right).
+$$
+This also bounds the original registered angle from below. At short scales $\kappa=\kappa_0+O(t^2)$ with $\kappa_0=ABC/(\sqrt q\sqrt{A^2+B^2+C^2})$. The leading coefficient of this minimum angle is $t^2/2$ times
+$$
+ \sqrt{e^2+q-2e\sqrt q\sqrt{1-\kappa_0^2}}.
+$$
+It is strictly larger than the coefficient obtained with freely chosen frames. Substituting the actual chord-preserving minimum into the error radius formula gives the corresponding exact budget for the permitted frame rotations. For the original fixed common frame use its actual $\Psi$.
+
+A common positive clock response with smallest eigenvalue $a$ gives a coherent one-input raw gap at least $a\Delta_{\rm err}$ for any unit quaternion input. Two full matrix readings with operator errors at most $\eta_i$ can be independently polar-calibrated when their responses have smallest eigenvalues $a_i>\eta_i$. Apply each recovered orthogonal factor to the unit quaternion $1$. Its chord error per route is at most $2\eta_i/(2a_i-\eta_i)$ from the polar estimate in the actual theta-clock protocol. If the sum of these two bounds is less than $\Delta_{\rm err}$, the two signed estimates remain distinct even in separate graph samples.
+
+[The actual equal-clock signed returns and closing chord](appendix-a-arc-body-transport.md#ou-short-orthogonal-signed-spin-clock) · [Polar recovery for the positive two-mesh clock](appendix-h-actual-theta-clock-errors.md#ou-actual-theta-clock-polar-return)
+
+The geometry also supplies a gain bound for the existing signed prime-power calibration under random route errors. Let $R=g_3\bar g_2$, $\beta=\Theta(\rho_2)+\Theta(\rho_3)<\Psi$, and $v=(R-1)/|R-1|$. For any perturbed relative return $Q$, bi-invariance gives $d_s(Q,R)\le\beta$. In the quaternion sphere, $\langle v,R\rangle=\sin(\Psi/4)$ and $\langle v,1\rangle=-\sin(\Psi/4)$. The spherical triangle inequality between $v,R,Q$ therefore gives
+$$
+ \langle v,Q-1\rangle\ge
+ \sin(\Psi/4)+\sin(\Psi/4-\beta/2)>0 .
+$$
+The inequality holds pointwise even when the errors are random, and is attained by moving $Q$ away from $v$ on a shortest great circle through $R$. Thus if the original signed binary calibration retains its common right mark, a common coherent reference for the route-2 baseline, and an error law giving the same mean $\overline Q$ independently of the ordinate in the pure and mixed exposures, the signed gain $\langle v,\overline Q-1\rangle$ has this lower bound. Under those assumptions the two complementary mixed exposures have conditional difference $(\overline Q-1)\cos(\gamma\log n)$. Their normalized fixed-$n$ Landau recovery continues with the perturbed mean gain, which can be estimated in the pure trials. If $\beta\le (1-\xi)\Psi$ for fixed $\xi>0$, the bound is of order $t^2$ in the actual small-route family. Thus the calibrated shot-count scale $t^{-4}$ at fixed cutoff and fixed accuracy is preserved.
+
+The two route means also separate directly. Put $\theta=\Psi/2$ and $r_i=\Theta(\rho_i)/2$, with $r_2+r_3<\theta$ and $\theta+|r_2-r_3|\le\pi$. The latter holds in the small actual family. On a minimizing spherical geodesic from $g_2$ to $g_3$, let $p_2,p_3$ be the nearest endpoints of the two caps. Put $D=|p_3-p_2|=\Delta_{\rm err}$ and $w=(p_3-p_2)/D$. The angle from $w$ to $g_2$ is $\pi/2+(\theta-r_2-r_3)/2+r_2\le\pi$. The analogous angle from $-w$ to $g_3$ uses $r_3$. Every possible perturbed return $U_i$ in the corresponding cap consequently obeys $\langle w,U_2\rangle\le-D/2$ and $\langle w,U_3\rangle\ge D/2$. It follows that $\langle w,\mathbb E U_3-\mathbb E U_2\rangle\ge D$, sharply, for arbitrary coupling of the errors. For complementary prime preparations one can use the two pure-route means as the reference contrast while retaining the common coherent right mark. When each route has the same conditional mean $\mu_i$ after removal of the right mark, independent of the ordinate and exposure, the conditional difference is $(\mu_3-\mu_2)\cos(\gamma\log n)$. The same gain and signed Landau normalization therefore apply with these separately calibrated means.
+
+For the remaining signed angle range $\theta+|r_2-r_3|>\pi$, put $r_b=\max(r_2,r_3)$ and $r_s=\min(r_2,r_3)$. The exact minimum of the distance between the two means is $\cos r_b-\cos(\theta-r_s)$. Indeed the projection along the center of the bigger cap separates the two means by at least this value. Take the point of the smaller cap nearest that center. Its transverse norm is $\sin(\theta-r_s)\le\sin r_b$, so its transverse projection can be matched by a mean of two points on the boundary of the bigger cap. The longitudinal gap attains the bound. If $\theta\le r_2+r_3$, the two caps intersect and the minimum distance of means is zero.
+
+#### Literal native unit perturbations
+
+There is a discrete bound when every transported perturbation factor lies in the 24-element Hurwitz quaternion unit group. This holds for native unit errors whose ideal suffixes also belong to that group in the common spin frame. Take each local logarithm with signed angle in $[0,2\pi]$ and impose exact transported zero sum. A four-factor error word first attains any nonidentity signed return at budget $8\pi/3$, and at this same budget it can reach a half-turn.
+
+Indeed the positive angles available for a unit are $2\pi/3,\pi,4\pi/3,2\pi$. Below $8\pi/3$ at most three of the four factors are nonidentity. Two canceling vectors give inverse exponentials. For three nonidentity factors the only possible angle lists are three $2\pi/3$, or $2\pi/3,2\pi/3,\pi$. For the first list the axes are among the eight vectors $(\pm1,\pm1,\pm1)/\sqrt3$, and each sum of three coordinates is an odd multiple of $1/\sqrt3$. For the second list, the two $2\pi/3$ vectors have coordinate sums in $(2\pi/(3\sqrt3))\mathbb Z$ and cannot cancel a vector of angle $\pi$ on a coordinate axis. Zero sum is impossible for either list.
+
+At $8\pi/3$, choose $u=(i+j+k)/\sqrt3$ and $v=(i+j-k)/\sqrt3$, and the consecutive full angle vectors $(2\pi/3)(u,v,-u,-v)$. Their exponentials are Hurwitz units, their sum is zero, and the product is a quaternion commutator. Its scalar is
+$$
+ 1-2\sin^4(\pi/3)(1-(u\cdot v)^2)=0.
+$$
+It is therefore a signed half-turn. In particular the continuous optimal four-error ball has nontrivial radii unavailable to a literal four-unit error word. This result uses the given discrete suffix hypothesis. The separately proved dense extension with one rational gate supplies an approximation family: powers of $(3+4i)^2/25$ are dense on the $i$ circle, and conjugation by the cyclic native unit maps the same factor to the $j$ circle. Use these factors and their inverses as four prescribed blocks. Their resultant logarithms at any common half-angle in $(0,\pi/2)$ have exactly canceling square directions. The four-block holonomies approach the continuous square family, with the block angular budget converging to the specified value. Equality of their physical traversal clocks would require an additional constraint on the internal words.
+
+[Native unit algebra and one rational extension](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
 ## The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
 
 `ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is

@@ -17,6 +17,14 @@ $$
 
 [针对指定素数频率的时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)把四中心制备、接受记录和标架输运读数联系起来。
 
+<a id="ou-fifth-clock-zero-preparations"></a>
+
+**前四个钟读数相同，第五个钟设在哪里最容易区分两种制备？** 从 $a=1/2$、$u=0$、留数因子 $c=1/4$ 的带符号零点泊松制备出发。接收 $|\gamma|<46$ 的八对共轭零点，每次拒收都按零读数计入均值。改变前六对的权重，可以保持各权重为正、接收概率相同，在 $1,1.001,1.002,1.003$ 处的均值也相同。构造出的两个源分布相距约 $0.01622$（总变差距离）。在外部钟位 $|x|\ge1$ 上，两者的均值差绝对值在 $x\approx1.000101830038$ 处最大，约为 $2.11710\times10^{-6}$，是设在 $1.004$ 处的约 621 倍。有理钟位 $1.0001$ 已保留最大差值的 $99.98\%$ 以上。若只记录精确均值，未读回的实际钟位可以在 $1.0001$ 附近浮动，误差半径达到约 $4.334\times10^{-9}$ 时，两种制备的可读均值区间首次相交。实际仪器需另行标定。**MODEL / ARGUED** [六对权重的构造、全部外部极值与钟位误差](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7422429961)
+
+<a id="ou-fifth-clock-gate-heights"></a>
+
+《量子几何》§38.18 的 64 个双侧旋子门能否设定这个第五钟位？取标定 $x=1/\kappa(a,b)$，以施门前本原整射影态的最大坐标绝对值度量制备高度。固定坐标轴作参照，要保留最优均值差的 $99.99\%$，不施门时最小高度为 $99$，每步原始输出须整除时为 $50$，允许半整输出时为 $43$。同一个门将 $(50,50,49,49)$ 送到 $(99,1,0,0)$，将 $(43,43,43,42)$ 送到 $(171,1,1,1)/2$。若两条射线均可独立制备，最小高度降为 $8$，一对见证是 $(7,6,6,0)$ 和 $(8,7,7,0)$。高度衡量制备成本。在名义钟位 $x=1.0001$，若制备后还有连续对准误差，只报告精确均值时，相对夹角的不确定半径达到约 $2.167\times10^{-7}$ 弧度，两种制备的可读均值区间就会首次相交。**MODEL / ARGUED** [门作用、制备高度下界与角分辨率](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7422430764)
+
 <a id="ou-octant-orthogonal-routes"></a>[八分球面路径与标架钟读数](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)。
 
 <a id="ou-rational-quarter-turn-parity"></a>[有理四分之一转与钟时比较](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity)。

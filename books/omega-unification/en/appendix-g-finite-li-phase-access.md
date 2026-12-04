@@ -4,6 +4,8 @@ A bounded native route score estimates each fixed Li coefficient under the full 
 
 How does the fixed native $30^3$ loop supply the inputs? A specified all-branch controlled projector model gives finite mixed copies on the same path. Separating radius and argument yields a sufficient $O(\delta_\phi^{-2})$ call count per copy at a fixed radius floor; the existing near-pure coordinate certificate and its cubic call budget remain valid. A distinct route, given a full horizontal quaternion carrier with preserved common reference, approximates any circle target with angular error below $\varepsilon/2$ using fewer than $672/\varepsilon$ loops, followed by two fixed native conversion addresses. The [complete preparations and source boundaries](appendix-g-fixed-loop-phase-production.md) form one companion topic. Raw endpoints, a single Hopf ray, ordinary READ and classical WRITE retain their actual interfaces. Mathematical deductions are `ARGUED`; actual preparation, references and readout remain `MODEL`.
 
+When calibration or apparatus depends on retained history, [Conditional Li Scores and Reusable Memory](appendix-g-conditional-li-history.md) proves deterministic finite-horizon drift and martingale bounds for this same score and transfers risk through complete-process distance. Actual conditional calibration and all-memory return have distinct explicit contracts.
+
 ## Li coefficients and native route deficits
 
 <a id="mirror-arc-qomega-route-li-deficit"></a>
@@ -693,6 +695,8 @@ K\ge\max\left(1,\left\lceil\frac{S_n^2}{4A^2g^2\beta^2}\right\rceil\right)
 $$
 
 gives mean-square error at most $13\beta^2/16<\beta^2$, including those residuals. Here $\xi_j\le g<1/2-g$, so both endpoints retain positive probability. With $N_{\max}=\max_jN_j$, a sufficient product-implementation budget is $d_{0,\ell}+d_{f,\ell}\le\zeta/(2N_{\max})$ and $e_{\rm flag}+\nu_{\rm gate}+2d_P\le\zeta/(2N_{\max}Q_\phi)$. The previous bound gives $d_\ell\le\zeta/N_{\max}$ and then the required joint certificate. Acquiring these actual certificates still has a cost.
+
+The [complete history-dependent argument](appendix-g-conditional-li-history.md#conditional-li-iid) retains this iid formula at its original strength and explains why adaptive drift requires cross terms.
 
 **Count each resource, including all copies and batches.** Put $\overline N=\sum_jw_jN_j$. A selected batch consumes exactly $N_J$ mixed copies and $N_J$ local measurements. The ideal producer uses $P(O)=m(O)M_\phi$ calls per copy, so its exact batch count is $N_JP(O)$. Independence of $J,O$ makes its expectation $\overline N M_\phi\mathbb E_pm(O)\le\overline NQ_\phi$. Worst-case upper bounds for $K$ batches are
 

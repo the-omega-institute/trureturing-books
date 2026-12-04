@@ -144,6 +144,7 @@
       - [原胞喉道的截面测量与贝里相位](appendix-g-prototile-throat-readouts.md)
         - [有限李系数估计与相位访问](appendix-g-finite-li-phase-access.md)
         - [固定指令环的相位制备](appendix-g-fixed-loop-phase-production.md)
+        - [条件李评分与复用记忆](appendix-g-conditional-li-history.md)
         - [双侧原胞寄存器的观测设置](appendix-g-prototile-observer-readouts.md)
         - [参照标架、记忆与有理时钟](appendix-g-prototile-reference-clocks.md)
     - [由原生横向探针恢复轴向预算](appendix-a-native-calibration-inversion.md)

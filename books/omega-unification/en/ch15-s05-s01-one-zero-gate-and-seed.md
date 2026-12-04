@@ -129,6 +129,16 @@ $$
 
 The terms cross at $L\asymp t^{-1/2}$. The two-mark loss weights squared error in the native direction by $t$ and in the other five directions by $t^2$, giving a six-dimensional distortion matrix of determinant $\Theta(t^{11})$. After seeing $Y$, only a scalar needs encoding. The right side together with $C$ has the same rates, and the gap at $t=0$ is exactly zero. The [fidelity-mixture proof in Appendix G](appendix-g-native-random-mixture.md#ou-native-mixture-fidelity) gives constructive upper bounds, lower bounds with the actual $\Pr(J=2)$, and all proof dependencies. It also gives finite-height estimates for independent Binomial or Poisson counts with bounded mean. With two-mark mass bounded below, sufficient ranges preserving the orders are $L\le c\log T$ after the address and $L\le c\max\{\log T,t^{5/2}(\log T)^6\}$ before it. These additional results are written proofs within the preparation model, using the preceding frozen RH and Landau inputs for the arithmetic part.
 
+**The distinction for arbitrary address coarsenings.** For any $Y=f(s)$, take $b_y=\mathbb E[s\mid y]$ under uniform addresses. The native score $\beta b_{f(\operatorname{sign}x)}\cdot x$ is nonnegative throughout the cosine cube exactly when each coordinate in every fiber is fixed to one sign or exactly balanced. A coordinate that varies without balancing lets its minority sign dominate in magnitude, producing a negative native direction. The same fiber also has a positive native patch. Under Haar phases and a fixed count law with $\Pr(J=2)>0$, these give a genuine fixed-budget $\Theta_L(t)$ loss in both orders, even after preserving one-mark signs.
+
+When the nonnegative criterion holds and the partition is informative, put $V=\operatorname{span}\{b_y\}$ and $d=\dim V\ge1$. Every phase law has an $O(t^2)$ upper bound for $L\ge N(f)$ before the address and $L\ge2$ after it, where $N(f)$ counts the open chambers of the nonzero-row hyperplanes in $V$; these are the respective exact sign thresholds. At these budgets, apart from exact one bit, the sharp positive-rate Haar–Poisson orders are $t^2L^{-2/d}$ before the address and $t^2L^{-2}$ after it. Exact one bit $f(s)=s_1$ instead has $\Theta(t^3L^{-2})$ in both orders for $L\ge2$. It has the same $K=e_1e_1^\top$ as $f(s)=(s_1,s_2s_3)$, but the latter has positive nonmatches and recovers the quadratic coefficient. Parity $s_2s_3$ alone is completely blind, with $d=0$ and every risk gap zero. [Appendix G's classification of all partitions](appendix-g-native-random-mixture.md#ou-native-mixture-partitions) gives exact chamber thresholds, joint signed rates, the probability-aware binning proof, and finite-height ranges. It retains the actual count factors and requires no globally bounded score density.
+
+**Reading two divisibility flags together.** The unit-seed mod-four passage flag is blind on its own, but it can be paired with eligibility of the fixed-background singleton instruction $[1/D(s)]$ on the same six-prime address. At background $n=13$, the other five primes are missing: eligibility alone reads their combined phase direction, while the joint record also reveals the prime-$13$ direction, raising the rank from one to two. With exactly one missing prime the rank stays one, but native mixture risk changes from the single bit's $t^3L^{-2}$ to the joint record's $t^2L^{-2}$ for $L\ge2$. The [divisibility-flag classification in Appendix G](appendix-g-native-random-mixture.md#ou-native-mixture-divisibility-flags) gives guard semantics, fibers, scores, sign budgets and finite-height conditions for every missing-prime case; each experiment uses its full benchmark with the same record.
+
+For a fixed nonadaptive eligibility list reading one full address, multi-prime probes cannot reduce the worst-case correction budget. Allow at most $e$ flips and $f$ marked erasures, and put $q=2e+f+1=2h+o$ with $o\in\{0,1\}$. The minimum is $6q$ scalar reads without parity, $6h+5o$ with an extra reliable parity flag, and $7h+6o$ total ordinary reads when corruptible parity copies can be chosen and each is counted. [Appendix G's sharp readout budgets](appendix-g-native-random-mixture.md#ou-native-mixture-probe-budget) proves all mixed flip and erasure boundaries, gives concrete background integers, and transfers the original risk comparison when only the decoded address is retained.
+
+Choosing queries adaptively from earlier replies gives the exact budget $7e+6+f$ without parity and $6e+5+f$ in each class with extra reliable parity. Optional corruptible mod-four reads, each counted, leave the optimal total at $7e+6+f$. The [adaptive readout proof in Appendix G](appendix-g-native-random-mixture.md#ou-native-mixture-adaptive-probe-budget) gives attaining schedules and adversarial lower bounds with a fixed true address, preserving the original phase-risk comparison after decoding.
+
 ## One and two orthogonal updates prepared from the same zero {#ou-one-zero-native-axis-ticks}
 
 `MODEL` Fix the ray $[q]$ of a nonzero integer quaternion. In the 12-bit little-endian catalogue, the consecutive three-bit blocks control left beat one, left beat two, right beat one and right beat two. A set bit selects a minus sign. Use the depth-two native addresses $450,452,449$. Their right factors are the real-unit ray and their left factors are the rays of $i,j,k$, respectively. At each update multiply the current representative on the left by the chosen coordinate unit. One positive ordinate supplies the prime-2 phase $x=\{\gamma\log 2/(2\pi)\}$ for a whole trajectory. Divide the circle into six equal half-open intervals to choose an ordered distinct pair $(a,b)$ in lexicographic order. At each subsequent decision the first fraction $r$ of the current interval returns to the axis used two positions ago, and the remaining fraction $1-r$ selects the third axis. Continue within the chosen subinterval. Under uniform phase the return decisions are independent, with $0\le r\le1$. [Bilateral address encoding](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py) [Gate addresses, conditional intervals and product convention](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/phase-word-horizon.md)
@@ -140,3 +150,150 @@ The terms cross at $L\asymp t^{-1/2}$. The two-mark loss weights squared error i
 `ARGUED` Next record the whole sequence of ticks. Write $A_j$ for the single-update axis and $C_j=A_{2j-1}\oplus A_{2j}$ for the projective product of two updates, with $\oplus$ the Klein four-group operation on the four coordinate rays. Compare the first $m$ recorded increments at each clock speed. At $r=0$ the fine record repeats $(a,b,c)$ and the coarse record repeats $(c,b,a)$, so the uniform initial ordered pair gives equal record laws at every length. At $r>0$ a coarse increment repeats its predecessor with probability $r^2$, while successive fine increments always differ. On the rare-return scale $r\to0$, $mr\to\lambda>0$, adjacent repeats have vanishing probability, whereas triples with matching outer labels and a different middle label occur on a nonvanishing scale. When $r\to0$ and $mr\to\lambda<\infty$, the full-record distance tends to $\|\operatorname{Pois}(\lambda)-\operatorname{Pois}(2\lambda)\|_{\mathrm{TV}}$. The coarse record admits a coupling to a single-update word with return probability $2r-r^2$. For $m\ge2$, the fine and auxiliary return counts have laws $\operatorname{Bin}(m-2,r)$ and $\operatorname{Bin}(m-2,2r-r^2)$. The difference between the full-record distance and the distance between these two binomial laws is at most $(7m-13)r^2$ for $m\ge2$. When $mr\to\infty$, the record distance tends to one. Each coarse increment consumes two selected coordinate updates, hence four primitive bilateral beats. [Full-path coupling and finite examples](https://github.com/the-omega-institute/trureturing-experiments/blob/b3129a201144976bb4c7156e0ded26a6da74418a/experiments/ch39-omega-research/replay/native-axis-order/time-decimation.md)
 
 For the actual ordinate sample, the critical-line input used in this section and the explicit formula give prime-2 circular interval discrepancy $O(1/\log T)$. As $T\to\infty$, take $0<r=r_T\to0$ and compare $m=m_T$ increments at each clock speed. If $\log(1/r)=o(\log\log T)$, the critical limit and the limit of one both hold for the empirical comparison. For the former, retain only the prepared fine-axis words with at most $K$ returns. When $m=1$, each observation depends only on the initial cell. Both laws are uniform on the three axes under Haar phase. Writing $D_T$ for the circular interval discrepancy of the prime-2 phase, the empirical law of the six cells lies within $3D_T$ of the uniform cell law in total variation. Its two observed laws therefore lie within $6D_T$ of each other. For $m\ge2$, words of lengths $m$ and $2m$ use $m-2$ and $2m-2$ decisions, respectively. Each retained word occupies one interval. Sum the interval errors on these words and bound the remaining deficit in empirical mass by the corresponding Haar binomial upper tail. For the second clock, take the products of successive disjoint pairs in the length-$2m$ words. This map of the empirical and Haar laws cannot increase their total variation. Let $T\to\infty$ and then $K\to\infty$. For the latter, first restrict to a prefix at a fixed critical parameter and then take a limit. Each record is prepared using one and the same ordinate throughout. [Growing records and the quantitative transfer condition](https://github.com/the-omega-institute/trureturing-experiments/blob/2ba228875a8b5ecd17f3e1a711a8d6dca0d2ef1b/experiments/ch39-omega-research/replay/native-axis-order/rare-phase-resolution.md)
+
+## Predictive memory after doubling the clock {#ou-one-zero-axis-predictive-memory}
+
+`ARGUED` Uniform endpoints at one tick do not ensure equivalence when the observation history is used to predict the next tick. Keep the [native axis clocks](#ou-one-zero-native-axis-ticks), with their six initial cells in lexicographic order, fixed return probability and two-update projective product. Under uniform phase the fine record has finite Markov order, whereas the coarse record has no finite Markov order at every return probability strictly between zero and one. Order $k$ here means that the next-label law conditional on any positive-probability finite history of length at least $k$ depends only on its last $k$ labels. Write $m_A,m_C$ for the least orders of the fine and coarse records, using infinity when no finite order exists. Write $h_C$ for the minimum number of hidden states needed to generate the coarse record, allowing labels on hidden-state transitions, that is, an edge-emitting hidden Markov model. The exact classification is
+
+$$
+\begin{array}{c|c|c|c}
+r&m_A&m_C&h_C\\ \hline
+0&2&2&6\\
+1/2&1&\infty&3\\
+0<r<1,\ r\ne1/2&2&\infty&6\\
+1&2&1&3
+\end{array}
+$$
+
+The two native records have equal laws at every finite length if and only if $r=0$. In the interior, the distinction goes beyond the failure of any one fixed order: finite histories yield infinitely many different next-label laws. We give a written proof of these claims, then transfer one observable prediction gap to the finite-height ordinate sample.
+
+Put $s=1-r$ and use two consecutive fine axes and their third axis as the hidden state:
+
+$$
+X_n=(A_n,A_{n+1},A_n\oplus A_{n+1})=(a,b,c),\qquad
+P((a,b,c),(b,a,c))=r,\quad
+P((a,b,c),(b,c,a))=s.
+$$
+
+Each fine transition permutes the six triples of distinct axes, so the uniform initial law $\pi=(1,1,1,1,1,1)/6$ supplied by the six cells is stationary. The coarse label is the third coordinate of $X_{2j-1}$, with hidden transition matrix $T=P^2$. Denoting return and third-axis decisions by $\mathrm R$ and $\mathrm T$, the two-decision table is
+
+$$
+\begin{array}{c|cccc}
+&RR&RT&TR&TT\\ \hline
+X'&(a,b,c)&(a,c,b)&(c,b,a)&(c,a,b)\\
+T(X,X')&r^2&rs&rs&s^2
+\end{array}
+$$
+
+Thus at hidden state $(a,b,c)$ the next coarse label is $a,b,c$ with probabilities $rs,s,r^2$, respectively. The fine record instead returns to its penultimate axis with probability $r$ and takes the third axis with probability $s$. The two-axis histories $ab$ and $cb$ predict the next axis $a$ with probabilities $r$ and $s$, so its least order is two when $r\ne1/2$. At $r=1/2$, given the current axis, the next axis is uniform on the other two independently of the earlier history, giving least order one; the prohibition of adjacent equal labels rules out order zero.
+
+### A common suffix preserves an observable gap
+
+Fix $0<r<1$, distinct labels $x,y,z$ and an integer $k\ge1$. After observing $xz$, the unnormalized weights of the final hidden states $(x,y,z),(y,x,z)$ are $(s,rs)/6$. The first receives the $TT$ and $TR$ paths, with mass $(s^2+rs)/6$; the second receives $RT$. A coarse label can remain unchanged only through $RR$, which preserves the hidden state, so each hold multiplies both weights by $r^2$. Consequently the two histories have equal mass, and
+
+$$
+\begin{aligned}
+\mu_k
+&=\Pr(C_1\cdots C_{k+1}=xz^k)
+=\Pr(C_1\cdots C_{k+1}=yz^k)
+=\frac{(1-r^2)r^{2k-2}}6,\\
+\Pr(C_{k+2}=x\mid C_1\cdots C_{k+1}=xz^k)
+&=\frac{2rs}{1+r},\\
+\Pr(C_{k+2}=x\mid C_1\cdots C_{k+1}=yz^k)
+&=\frac{s(1+r^2)}{1+r},\\
+\delta&=\frac{s(1+r^2)-2rs}{1+r}=\frac{s^3}{1+r}>0.
+\end{aligned}
+$$
+
+These histories have the same suffix of length $k$ and positive mass, yet their predictions differ by $\delta$. This rules out every finite Markov order. At the fair point $r=1/2$, it gives a direct finite test: the two predictions are $1/3$ and $5/12$, with gap $1/12$, for every $k\ge1$.
+
+To obtain infinitely many predictions, take a history alternating between two fixed labels, of length $n+2$. Let $p_n$ be the posterior probability that the first coordinate of the final hidden triple equals the penultimate observed label. The first two labels give $p_0=1/(1+r)$. On one more alternation, the table gives
+
+$$
+\begin{aligned}
+p_{n+1}&=\frac{rp_n+s(1-p_n)}{r+s(1-p_n)},\\
+\frac{p_{n+1}}{1-p_{n+1}}
+&=\frac{p_n}{1-p_n}+\frac{s}{r},\qquad
+p_n=\frac{1+ns}{1+r+ns}.
+\end{aligned}
+$$
+
+The probability that the next label returns to the penultimate label is $s(1-sp_n)$. Fixing the parity of $n$ fixes the last two labels, while $p_n$ strictly increases, so these next-label laws are distinct.
+
+The endpoints follow directly from the transition table. At $r=0$, the coarse record is a uniform mixture of the two orientations of a three-cycle; the last two labels determine the orientation and one label does not, giving least order two. The fine record has the same uniform mixture of directed cycles, so the two records agree at every finite length. At $r=1$, the coarse record chooses a uniform label and remains constant, giving least order one. For every $r>0$, two consecutive coarse labels agree with probability $r^2$, whereas fine labels never agree, so two ticks already distinguish the clocks.
+
+### A sharp lower bound on hidden states
+
+For finite label words $u,v$, including the empty word, define the word-probability matrix $H(u,v)=\Pr(C_1\cdots C_{|uv|}=uv)$. Its rank is the supremum of the ranks of its finite submatrices. If an edge-emitting model has $n$ states, initial row vector $\alpha$ and nonnegative label matrices $E_c$, then $H(u,v)=\alpha E_uE_v\mathbf1$, with the identity matrix for the empty word, so $\operatorname{rank}H\le n$.
+
+For the present six-state model, let $R_u$ be the unnormalized distribution of the last hidden state after word $u$, and let $O_v$ be the column of probabilities of emitting $v$ starting immediately at a given hidden state. Set $R_{\varnothing}=\pi$ and $O_{\varnothing}=\mathbf1$. One hidden transition separates the words, giving
+
+$$
+H(u,v)=R_uTO_v.
+$$
+
+This also covers empty words because $\pi T=\pi$ and $T\mathbf1=\mathbf1$. Now label the axes $0,1,2$. For each $c$, take $d=c+1\pmod3$ and let $e$ be the third label. Select the six rows $(c,dc)_{c=0,1,2}$ and the six columns $(c,cd)_{c=0,1,2}$. Grouping hidden states into blocks $((d,e,c),(e,d,c))$, the row and column matrices are each direct sums of three two-dimensional blocks, respectively
+
+$$
+B_R=\frac16\begin{pmatrix}1&1\\s&rs\end{pmatrix},\qquad
+B_O=\begin{pmatrix}1&rs\\1&s\end{pmatrix},\qquad
+\det B_R=-\frac{s^2}{36},\quad \det B_O=s^2.
+$$
+
+Both six-dimensional matrices are invertible when $r<1$. Independently group the rows of $P$ by the second coordinate of the source and the columns by the first coordinate of the target. Ordering the two possibilities within each group gives three identical blocks
+
+$$
+\begin{pmatrix}r&s\\s&r\end{pmatrix},\qquad
+r^2-s^2=2r-1.
+$$
+
+Thus when $r\ne1/2$, both $P$ and $T$ are invertible, and the selected six-dimensional submatrix of $H$ is invertible as well. This proves the six-state lower bound for $r<1$, $r\ne1/2$, attained by the original six-state model. At $r=1/2$, the rank of $P$ is three, so the factorization gives $\operatorname{rank}H\le3$; the one-letter submatrix gives the matching lower bound:
+
+$$
+\bigl(H(c,d)\bigr)_{c,d=0}^2
+=\begin{pmatrix}
+1/12&1/8&1/8\\
+1/8&1/12&1/8\\
+1/8&1/8&1/12
+\end{pmatrix},\qquad
+\det\bigl(H(c,d)\bigr)_{c,d=0}^2=\frac1{1728}.
+$$
+
+There is an explicit three-state realization at the fair point. The hidden state $b$ is the boundary axis immediately before a new pair of fine axes, and $d$ is the second axis in that pair; the transition emits their projective product $c$. The first axis must be the third of $c,d$, and it differs from $b$ precisely when $b\in\{c,d\}$. The fair fine clock chooses uniformly between the other two axes at every step, so
+
+$$
+E_c(b,d)=\frac14\mathbf1_{\{c\ne d,\ b\in\{c,d\}\}}.
+$$
+
+The sum of these matrices is stochastic. Starting with a uniform boundary, each ordered pair of distinct axes has two possible preceding boundaries, with probability $2(1/3)(1/4)=1/6$, matching the six initial cells. This model therefore generates the same coarse record and attains the three-state lower bound. At $r=1$, three absorbing states each emitting their own label suffice; the one-letter submatrix is $(1/3)I_3$, of rank three, so no further reduction is possible.
+
+### Transfer from phase intervals to finite height
+
+Let $\widehat{\Pr}_T$ be empirical probability over positive ordinates of height at most $T$, counted with analytic multiplicity, each still preparing a whole record. This is where we use the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), [C.1's Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) and the [preceding phase-interval estimate](#ou-one-zero-native-axis-ticks), with circular interval discrepancy $D_T=O(1/\log T)$.
+
+Each history $xz^k$ or $yz^k$ occupies at most three phase intervals: the first coarse-label change has the three fine-decision paths $TR,RT,TT$, each including its determined first pair of fine axes, and each later hold has the unique extension $RR$. Requiring the next label to be $x$ allows at most two extensions of each path, so each joint event occupies at most six intervals. The empirical error in the history mass is therefore at most $3D_T$, and that in the joint mass is at most $6D_T$. If $\mu_k>3D_T$, then for $h\in\{xz^k,yz^k\}$,
+
+$$
+\left|
+\widehat{\Pr}_T(C_{k+2}=x\mid C_1\cdots C_{k+1}=h)
+-\Pr(C_{k+2}=x\mid C_1\cdots C_{k+1}=h)
+\right|
+\le\frac{9D_T}{\mu_k-3D_T}.
+$$
+
+Indeed, divide the difference in joint masses by the empirical history mass and add the denominator error, giving numerator bound $6D_T+3D_T$. Subtracting the first empirical prediction from the second gives a gap whose error relative to $\delta$ is at most $18D_T/(\mu_k-3D_T)$. This is also a finite-sample criterion: whenever this bound is less than $\delta$, the empirical predictions remain strictly different.
+
+Fix any $0<r<1$. If the growing integer history length $k=k_T\ge1$ satisfies
+
+$$
+r^{2k_T-2}\log T\longrightarrow\infty,
+$$
+
+the empirical prediction gap converges to $s^3/(1+r)$. For example, for fixed $0<\varepsilon<1$, it suffices to take
+
+$$
+1\le k_T\le
+\frac{(1-\varepsilon)\log\log T}{2\log(1/r)}
+$$
+
+This transfer compares the phase-interval counts of the initial histories directly and requires no stationarity assumption on the finite ordinate sample. The predictive-memory distinction at a fixed interior return rate therefore remains observable in finite histories growing with height.

@@ -425,6 +425,36 @@ K(p)=\frac{8}{3\sqrt\pi}\,\mathbb E[Y^{3/2}]
 $$
 Since $\mathbb E[Y]=S$, the integrand $H_p(u)$ is the mean of $Y-u^2(1-e^{-Y/u^2})=\int_0^Y(1-e^{-t/u^2})\,dt$. Integrating first over $u>0$ gives $\int_0^Y\sqrt{\pi t}\,dt$. The radial change of variables then gives the simplex formula, with the same coordinate volume and at coincident or zero squared gaps. For equal $S=2$, the pair $(1,1)$ gives $K=5$, while $(\sqrt2,0)$ gives $K=4\sqrt2$. These values follow directly from the rational integrand and distinguish gap shapes that share the same quadratic coefficient. Applying this estimate to a zero still requires a pole balance and a comparison with a root of the balance truncated at the corresponding depth. [Fractional moment](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_fractional_moment) · [Simplex formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_simplex_integral)
 
+**The quartic and quintic corrections.** Keep $L\ge1$, $a>0$ and $m\ge0$, and use the same $R_j$, $C_j$, $J_j$ and $Y=\sum_i p_i^2X_i$. Write $h_k=\mathbb E[Y^k]/k!$, with $h_0=1$. Subtract the first $k$ exponential terms and put
+$$
+H_k(u)=u^{2k}\mathbb E\!\left[(-1)^k\left(e^{-Y/u^2}
+              -\sum_{0\le j<k}\frac{(-Y/u^2)^j}{j!}\right)\right],
+\quad
+A_k=\frac4\pi\int_0^\infty H_k(u)R_{L+k}(a,u^2)\,du .
+$$
+Here $H_0=Q_p$, so $A_0=I_L(a,p)$. For $u>0$, $0\le H_k(u)\le h_k$ and $u^2(h_k-H_k(u))=H_{k+1}(u)$. Let $K_k$ be $4/\pi$ times the half-line integral of $h_k-H_k$. At $k\ge1$, Taylor's integral remainder writes this integrand as
+$$
+\mathbb E\!\left[\frac{1}{(k-1)!}\int_0^Y(Y-t)^{k-1}(1-e^{-t/u^2})\,dt\right].
+$$
+Integrating first in $u$ gives $\sqrt{\pi t}$, and the remaining integral is a beta integral. At $k=0$, use the half-line deficit formula directly. The identity $C_{L+k}(a)-R_{L+k}(a,u^2)=u^2R_{L+k+1}(a,u^2)$ gives
+$$
+\begin{aligned}
+K_k&=\frac{2}{\Gamma(k+3/2)}\mathbb E[Y^{k+1/2}],\\
+A_k&=h_kJ_{L+k}(a)-C_{L+k}(a)K_k+A_{k+1},\\
+0&\le A_{k+1}\le h_{k+1}J_{L+k+1}(a).
+\end{aligned}
+$$
+The formulas hold for every nonnegative integer $k$, including zero gaps and coincident squared gaps. [Higher-order integral recurrence](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence) · [Euler's beta integral](https://dlmf.nist.gov/5.12.E1)
+
+The error $C_{L+1}(a)K(p)-G(a,p)$ after the cubic correction above is $A_2$. The mixed moment of two distinct exponential coordinates is one, and the second moment of one coordinate is two. Thus $h_2=(S^2+\sum_i p_i^4)/2$. Taking $k=2$ gives
+$$
+A_2=\frac{S^2+\sum_i p_i^4}{2}J_{L+2}(a)
+    -\frac{16}{15\sqrt\pi}C_{L+2}(a)\mathbb E[Y^{5/2}]
+    +A_3,\qquad
+0\le A_3\le \frac{\mathbb E[Y^3]}6 J_{L+3}(a).
+$$
+For fixed $a,m,L$, scaling every gap by a real $\lambda$ scales the first two terms by $|\lambda|^4$ and $|\lambda|^5$ and the error bound by $|\lambda|^6$. With $S=2$, $(1,1)$ and $(\sqrt2,0)$ give quartic coefficients $3J_{L+2}(a)$ and $4J_{L+2}(a)$ respectively. An actual root displacement also requires the corresponding pole balance at the same depth and comparison with a root of the truncated balance. [Quartic and quintic corrections](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction)
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
@@ -457,6 +487,33 @@ $$
 \longrightarrow -\frac{cC_k}{2d},
 $$
 where $C_k$ is the zero-depth coefficient above. The leading threshold scale gives $z_\varepsilon/\lambda\to c$. The equation for $w_\varepsilon$ gives $w_\varepsilon^d=\widetilde P_\varepsilon(\lambda w_\varepsilon)/B_\varepsilon(\lambda w_\varepsilon)\to 2m$, so $w_\varepsilon\to c$ as well. At $y=z_\varepsilon/\lambda$ the centered correction gives $F_\varepsilon(y)/N\to-c^dC_k$. The mean value theorem gives the difference from $F_\varepsilon(w_\varepsilon)=0$ using a point between the two arguments. The derivative there tends to $2dc^{d-1}$, which yields the displacement. The coefficient $C_k$ is positive, so the actual zero eventually lies below $\lambda w_\varepsilon$. This comparison allows the gap ratio $p/q$ to vary without a limit. [Signed displacement at odd order](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L343)
+
+**The cubic displacement from the quadratic truncation.** Use the same ordered gap paths and the same exact pole. Add the constant, linear and quadratic terms of the centered integral to $B_\varepsilon$. With $a=1-x$, $S=p^2+q^2$, and $M(p,q)$ the first-order gap mass, set
+$$
+B_{2,\varepsilon}(x)=B_\varepsilon(x)+N[J_2(a)-2C_2(a)M(p,q)+J_3(a)S],
+\qquad
+F_{2,\varepsilon}(y)=y^dB_{2,\varepsilon}(\lambda y)-\widetilde P_\varepsilon(\lambda y).
+$$
+For $0<p<q$ and $x\le 1/2$, the integral $I_\varepsilon(x)$ satisfies
+$$
+0\le C_3(a)K(p,q)-\frac{B_{2,\varepsilon}(x)-NI_\varepsilon(x)}{N}
+\le J_4(a)S^2 .
+$$
+[Quartic error of the quadratic truncation](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.quadratic_gap_integral_error)
+
+For $0\le p<q$, partial fractions give $K(p,q)=2(q^5-p^5)/(q^2-p^2)\ge2q^3$. Thus $S^2/K(p,q)\le2q$. Let $z_\varepsilon\in(0,1-q^2)$ be an eventual family of actual zeros of the residual derivative of fixed order $k$. An eligible zero forces $k$ to be odd. The leading scale gives $z_\varepsilon\to0$, and the exact balance at the zero gives $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. The quartic bound and boundedness of $J_4(a)$ near $a=1$ then give
+$$
+\frac{B_{2,\varepsilon}(z_\varepsilon)-N P_\varepsilon(z_\varepsilon)}{N K(p,q)}
+\longrightarrow C_3(1).
+$$
+[Cubic imbalance at the actual zero](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_balance_limit)
+
+The depth bounds make the added correction uniformly Lipschitz in $y\in[c/2,3c/2]$ before multiplication by $N$. The corrected balance is therefore eventually strictly increasing on that interval and keeps opposite endpoint signs. The root lies in the open band and is unique on the closed band. The zero $w_{2,\varepsilon}$ converges to $c$ by the signs at fixed points on either side of $c$. The secant of the two-term balance between $w_{2,\varepsilon}$ and $z_\varepsilon/\lambda$ tends to $2dc^{d-1}$, and the added correction changes it by a quantity tending to zero. The rescaled numerator acquires the factor $(z_\varepsilon/\lambda)^d\to c^d$, which gives
+$$
+\frac{z_\varepsilon-\lambda w_{2,\varepsilon}}{\lambda N K(p,q)}
+\longrightarrow \frac{c C_3(1)}{2d}.
+$$
+At depth $a=1$, the kernel is $(1+s)^{-(m+2)}$, whose signed cubic coefficient is $C_3(1)=\binom{m+4}{3}>0$. Thus the actual zero eventually lies above the quadratic-truncation root in the original coordinate. The comparison applies to the three sampling depths $1,1-p^2,1-q^2$ along any path with $q\to0$ and eventually $0<p<q$, including paths on which $p/q$ has no limit. [Unique quadratic-truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root) · [Cubic displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement) · [Upstream Blueprint](https://github.com/the-omega-institute/trureturing/blob/090ab3ae3aa0e1b0279acaa16811ba108acb69b3/Blueprint/D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.md)
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 

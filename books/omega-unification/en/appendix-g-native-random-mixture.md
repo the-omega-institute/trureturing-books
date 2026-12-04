@@ -1,6 +1,6 @@
 # Encoding Order for a Mixture of Native Addresses and Randomized Preparation {#ou-native-random-mixture}
 
-**MODEL / ARGUED** When preparation usually follows the deterministic address and occasionally uses the randomized law, observation order still changes the compression rate. At zero mixing the two orders are exactly equivalent. In a positive-rate Haar–Poisson experiment, every fixed positive proportion retains the pre-address orders $L^{-2/3}$ on one side and $L^{-1/3}$ bilaterally, and the common post-address order $L^{-2}$. More generally, when $\Pr(J=1)>0$, a coefficient uniformly quadratic in the mixing proportion requires preserving the optimal one-mark decision first. This page supplies that threshold, complete bounds, and the finite-height transfer. The record table, counts, and risk bounds for the original [purely randomized preparation](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-address-rank-risk) continue to apply.
+**MODEL / ARGUED** When preparation usually follows the deterministic address and occasionally uses the randomized law, observation order still changes the compression rate. At zero mixing the two orders are exactly equivalent. Exact one-sided and bilateral records have a quadratic mixing coefficient above the one-mark sign threshold, while the seed-fidelity record has a linear native direction. This page first proves these concrete cases, then gives a complete classification for [arbitrary address partitions](#ou-native-mixture-partitions). Native scores are nonnegative everywhere exactly when every coordinate in each fiber is fixed or exactly balanced. Otherwise every fixed finite budget has linear loss under Haar phases with fixed positive two-mark mass. Within the nonnegative class, the exact one-bit record has a cubic coefficient. The classification uses probability-aware bins and requires no globally bounded score density. The record table, counts, and risk bounds for the original [purely randomized preparation](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-address-rank-risk) continue to apply.
 
 ## The mixture experiment and its zero endpoint {#ou-native-mixture-experiment}
 
@@ -424,3 +424,422 @@ L\le c\max\{\log T,t^{5/2}(\log T)^6\}\quad\text{before the address},
 $$
 
 where $c>0$ is sufficiently small and can be independent of $t$. These conditions account jointly for fixed amplitude, actual count and resolution, without asserting necessity. At a fixed finite $T$, enough labels to record every distinct ordinate give gap zero, consistently with the lower bound containing $-Ct\rho_T^2$.
+
+## Native sign criterion and risk classification for every address partition {#ou-native-mixture-partitions}
+
+**MODEL / ARGUED** Fix any partition $f:\{-1,1\}^6\to\mathcal Y$, retaining only nonempty fibers $F_y=f^{-1}(y)$. Keep this page's common hidden coin, uniform affine randomized branch, six-prime phases, actual visible $Y=f(s)$, and full benchmark with the same $Y$. The observed count remains independent of the iid marks and belongs to the stated Binomial or Poisson family with mean at most $\Lambda$. Encoding still uses the same common kernel independently at each mark. Define
+
+$$
+\pi_y=|F_y|/64,\quad b_y=|F_y|^{-1}\sum_{s\in F_y}s,\quad
+V=\operatorname{span}\{b_y\},\quad d=\dim V,\quad
+K=\sum_y\pi_yb_yb_y^\top.
+$$
+
+Then $\sum_y\pi_yb_y=0$, and $K$ is positive definite on $V$. Here $x$ always denotes the full six-dimensional cosine vector, $y_0=f(\operatorname{sign}x)$, and $z_y=\beta b_y\cdot x$. For $t>0$, summing over addresses gives
+
+$$
+\begin{aligned}
+w_y&=(1-t)\boldsymbol1_{\{y=y_0\}}+t\pi_y,\qquad P_1(Y=y\mid x)=w_y+t\pi_yz_y,\\
+r_y&=1+h_yz_y\quad(y=y_0),\qquad r_y=1+z_y\quad(y\ne y_0),\\
+h_y&=t\pi_y/(1-t+t\pi_y),\qquad \pi_yt\le h_y\le t.
+\end{aligned}
+$$
+
+Conditional averaging reduces kernels to $Q(\ell\mid x)$ or $Q(\ell\mid x,y)$. A further reduction to the projection on $V$ is generally unavailable because the native fiber may depend on signs of inactive coordinates. The pre-address construction below records the six-dimensional orthant first and counts cells in $V$ within each orthant. If $d=0$, every $b_y=0$, the hypotheses agree exactly, and every gap is zero. Henceforth $d\ge1$. A zero-score row always has ratio exactly one.
+
+### The fiber criterion and the unique one-bit exception {#ou-native-mixture-sign-criterion}
+
+**Native sign criterion.** The following conditions are equivalent.
+
+1. At every point of the cosine cube, $z_{f(\operatorname{sign}x)}(x)\ge0$.
+2. For every $s\in F_y$ and every coordinate $j$, $b_{y,j}s_j\ge0$.
+3. In each fiber, each coordinate is either fixed to one sign or has equally many positive and negative signs.
+4. Every component of every $b_y$ belongs to $\{0,-1,1\}$.
+
+For the proof fix a strict orthant and write $x=s\odot v$, $0<v_j<1$. The native score divided by $\beta$ is $\sum_jb_{y,j}s_jv_j$. This is nonnegative for every such $v$ exactly when each coefficient is nonnegative. If a coordinate varies within a fiber without balancing, select an address with its minority sign, keep that coordinate's magnitude fixed, and make all other magnitudes sufficiently small. This gives a strictly negative score. Choosing a majority sign and letting the same coordinate dominate gives a strictly positive score in the same fiber. Both witnesses admit positive-mass boxes inside strict orthants, which need not be the same orthant. The converse follows by summing nonnegative terms. Limits from the assigned strict orthant cover zero coordinates with the positive tie convention. A mean of $\pm1$ says exactly that the coordinate is fixed, proving all four equivalences. Checking one scalar sum at binary vertices cannot replace the coefficient conditions.
+
+Call these partitions native nonnegative, and call all other partitions native signed. Every informative partition has a strict negative nonmatch patch. Indeed, choose a nonzero mean coordinate and an address with its aligned sign, then let that coordinate dominate to obtain a positive native score. The identity $\sum_y\pi_yz_y=0$ supplies a negative nonmatch.
+
+An informative partition has no positive nonmatch patch exactly when its fibers are the two halfcubes of a single bit $s_j$, up to relabeling. To prove necessity, a negative native score would force a positive nonmatch by balance, so the nonnegative criterion already holds. If a nonzero $b_y$ has at least two nonzero coordinates, choose a strict orthant disagreeing with one of its fixed signs and agreeing with another. This lies outside the fiber, and letting the aligned term dominate gives a positive nonmatch, a contradiction. Thus each nonzero row has one-coordinate support. If an address in its aligned halfcube were outside $F_y$, that address's strict orthant would again give a positive nonmatch. Hence $F_y$ is that entire halfcube. Weighted mean zero requires at least two nonzero rows, while halfcubes on different coordinates intersect. Only the complementary halves of the same coordinate remain, and these exhaust all addresses. Conversely their nonmatch score is $-\beta|x_j|$. Every other informative partition therefore has both positive and negative nonmatch patches.
+
+### Exact sign budgets and uniform quantifiers {#ou-native-mixture-partition-rates}
+
+Let $N(f)$ count the open chambers of the nonzero-row hyperplanes $b_y\cdot v=0$ in $V$, counting repeated hyperplanes once. Define
+
+$$
+L_*^{\rm pre}=N(f),\quad L_*^{\rm post}=2,\quad
+q_{\rm pre}=2/d,\quad q_{\rm post}=2,\quad
+\alpha_{\rm pre}=\max\{L^{-1},t^{(d-1)/(2d)}L^{-1/d}\},\quad
+\alpha_{\rm post}=L^{-1}.
+$$
+
+These $L_*^o$ are the exact minimum alphabets preserving Haar one-mark risk. Equality of the total risk requires equality in the absolute-value averaging for every visible row and label cell, since the loss in each cell is nonnegative. Retaining all nonzero score signs proves sufficiency. Before the address, report the projected point's chamber, choosing an incident chamber closure on a boundary. Nonzero signs remain unchanged, and zero scores do not affect one-mark decisions. In the native nonnegative class, perturb inside the assigned native orthant while avoiding every nonzero-row hyperplane, then choose a chamber incident along this perturbation. Its nonzero native row becomes strictly positive, so even a zero native score is reported nonnegative. Ignore zero rows.
+
+For necessity use the preceding box argument in the six-dimensional cube preimages of $L+1$ distinct chambers. Choose one positive-mass box in each, with all nonzero scores separated from zero. Assign each box a label receiving at least $1/L$ of its mass. Two boxes share a label and have opposite signs in some row, giving positive and negative signed masses at least $c_{f,a,L}t$. After the address, one label fails for any fixed nonzero row. Consequently, for each fixed $L<L_*^o$,
+
+$$
+c_{f,a,L}\Pr(J=1)t\le\Delta^o_{h,L}(t)\le Ct.
+$$
+
+The same lower bound holds at sufficiently large finite height. It requires no two-mark mass.
+
+The table defines $A_o(t,L)$ and an error scale $E(t)$. Positive constants $c,C,T_0$ may depend on $f,a,\Lambda$ and the fixed primes, but not on $t,L$, kernels, or count parameters. Simultaneously for all $0<t\le1$, allowed count laws, and the indicated budgets,
+
+$$
+c\Pr(J=2)A_o\le\Delta^o_{h,L}(t)\le CA_o,\qquad
+\Pr(J=2)(cA_o-CE\rho_T^2)\le\Delta^o_{T,L}(t)\le CU_o,
+\quad T\ge T_0.
+$$
+
+| Partition | Budget | $A_{\rm pre}$ | $A_{\rm post}$ | $E$ | $U_o$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| Native nonnegative, other than exact one bit | $L\ge L_*^o$ | $t^2L^{-2/d}$ | $t^2L^{-2}$ | $t^2$ | $A_o$ |
+| Native signed | $L\ge1$ | $t\alpha_{\rm pre}^2$ | $tL^{-2}$ | $t$ | $A_o$ |
+| Exact one bit | $L\ge2$ | $t^3L^{-2}$ | $t^3L^{-2}$ | $t$ | $t^2(t+\rho_T)L^{-2}$ |
+
+The first two upper bounds hold for every phase distribution, including atoms, and allow encoders to use that actual phase law. The third uses $\Pr(|x_j|\le v)\le Cv$ under Haar, or $C(v+\rho_T)$ under bounded jitter. All lower bounds use the strict patches and reciprocal-likelihood curvature proved below. A fixed positive Poisson rate has $\Pr(J=2)>0$, so the Haar bounds give exactly the orders in the table. For varying count families, a uniform positive lower bound on the corresponding actual $\Pr(J=2)$ suffices to extract matching uniform orders from the displayed Haar bounds; a uniform positive lower bound on the actual $\Pr(J=1)$ suffices to extract a uniform linear order from the preceding low-budget bounds. These conditions are sufficient, not necessary. A mean bound for an arbitrary count law cannot replace the exponential moments and count masses used here.
+
+In particular, at any fixed finite $L$ and a fixed count law with $\Pr(J=2)>0$, native signed partitions have a genuine $\Theta_L(t)$ gap in both orders, even after retaining one-mark signs. Above their sign thresholds, native nonnegative partitions have $O(t^2)$ loss for every phase law. At $t=0$ the gap is still exactly zero.
+
+Rank alone does not determine the mixing coefficient. Both $f(s)=s_1$ and $f(s)=(s_1,s_2s_3)$ satisfy the nonnegative criterion and have $K=e_1e_1^\top$. The former has no positive nonmatch. The latter has a positive nonmatch with the same first bit and a different parity label, as well as negative nonmatches. Both thresholds are two labels, but their Haar orders are respectively $t^3L^{-2}$ and $t^2L^{-2}$. Parity $s_2s_3$ alone has zero conditional means and is exactly blind.
+
+### Probability-aware bins and the conditional Jensen telescope {#ou-native-mixture-quantile-proof}
+
+First record a binning fact that handles atoms and unbounded densities together. A finite measure $\sigma$ on a bounded interval, with uniformly bounded total mass, admits $O(1+e^{-1})$ generalized quantile cuts such that every intervening open interval has $\sigma$ mass at most $Ce$. Make every cut and endpoint a singleton cell, and add a cut at zero. Large atoms become singleton cells, where likelihood has no Jensen loss. If $\sigma$ includes Lebesgue measure, every open interval also has length at most $Ce$. To construct the cuts, take a generalized inverse at every increment $e$ of cumulative mass and discard repeated points.
+
+For each nonzero row let $\mu_y^n$ be the phase marginal law of the fixed formula $u=t^{-1}\log(1+h_yz_y)$, and let $\mu_y^r$ be the law of $v=\log(1+z_y)$. Take both marginals before restricting to matches or nonmatches. Their ranges are bounded uniformly in $t$. Bin native values using measure $du+d\mu_y^n$ and mesh $\varepsilon$. Bin nonmatch values using
+
+$$
+dv+d\mu_y^r(v)+t^{-1}\omega_t(v)\,dv,\qquad
+\omega_t(v)=(1+|v|/t)^{-2}
+$$
+
+with mesh $\delta$. The last term has bounded total mass since $\int_{\mathbb R}t^{-1}\omega_t(v)\,dv=2$. Monotone inversion makes every cut an affine hyperplane in $V$.
+
+Take $\delta\ge\varepsilon$. Before the address, first separate the 64 sign orthants and their boundaries. In each fixed orthant the $O(1+\delta^{-1})$ nonmatch hyperplanes give $O((1+\delta^{-1})^d)$ faces. The unique native row adds $O(1+\varepsilon^{-1})$ parallel cuts, each divided into $O((1+\delta^{-1})^{d-1})$ faces by the existing cuts. Including all equality faces, the total alphabet is at most
+
+$$
+C(1+\varepsilon^{-1})(1+\delta^{-1})^{d-1}.
+$$
+
+Inactive signs cost a fixed factor. After the address, retain the match flag and pertinent row bin, with at most $C(1+\varepsilon^{-1}+\delta^{-1})$ labels. A zero row uses one neutral bin.
+
+Estimate optimal compressed risk directly. Given $J=m$, write $R_i$ for full ratios and $\bar R_i=\mathbb E_0(R_i\mid Y_i,\ell_i)$ for compressed ratios. Independence of marks makes the final compressed likelihood exactly $\prod_i\bar R_i$. Replacing $R_i$ by $\bar R_i$ one at a time expresses $\mathbb E_0|\prod_iR_i-1|-\mathbb E_0|\prod_i\bar R_i-1|$ as a conditional Jensen telescope. Every term is nonnegative, and the risk difference is one quarter of this sum.
+
+Fix all other full or replaced ratios, let their product be $A$, and put $v=1/A$. Within the pivot output cell the absolute-value Jensen gap is exactly
+
+$$
+2A\min\{\mathbb E_0[(R-v)_+\mid\text{cell}],
+\mathbb E_0[(v-R)_+\mid\text{cell}]\}.
+$$
+
+Only the scalar open bin containing $\log v$ in its interior can contribute. Equality at a cut contributes nothing. Subdivision into output cells does not increase total marginal mass, so all cells in that scalar bin can be estimated together. Ratios stay in a fixed positive interval, making product and change-of-variable factors at most $C^m$.
+
+A native bin has normalized length and marginal mass at most $C\varepsilon$, giving cost at most $C^m t\varepsilon^2$ per replacement. In the nonnegative class, every native ratio and its conditional mean are at least one. A threshold inside a native bin therefore requires an informative nonmatch at another position. Its probability is at most $(m-1)t$, improving this cost to $C^m\operatorname{poly}(m)t^2\varepsilon^2$.
+
+A nonmatch bin has ordinary log length and marginal mass at most $C\delta$, and its row has weight $t\pi_y$. If there is another informative nonmatch, its probability is at most $(m-1)t$, giving $C^m\operatorname{poly}(m)t^2\delta^2$. Otherwise all other ratios are native or neutral, so $|\log v|\le Cmt$. Because bins are split at zero, the side of the threshold toward zero lies entirely in $|v'|\le Cmt$. There $\omega_t(v')\ge c(m+1)^{-2}$, so the weighted Lebesgue term bounds that side's length by $Ct(m+1)^2\delta$. Use this side to bound the smaller expectation above, together with the entire bin's marginal mass $C\delta$. The result is again $C^m\operatorname{poly}(m)t^2\delta^2$. Only informative nonmatches must be counted, since zero rows have ratio one.
+
+Sum over pivot positions and counts using $\mathbb E e^{bJ}\le\exp\{\Lambda(e^b-1)\}$. This gives
+
+$$
+\Delta\le C(t\varepsilon^2+t^2\delta^2)\quad\text{native signed},\qquad
+\Delta\le Ct^2(\varepsilon^2+\delta^2)\quad\text{native nonnegative}.
+$$
+
+For signed partitions take $\varepsilon=C_1\alpha_{\rm pre}$ and $\delta=\varepsilon/\sqrt t$ before the address, and $\varepsilon=\delta=C_1/L$ after it. The alphabet bound follows from $\varepsilon^{-1}\le L/C_1$ and $t^{(d-1)/2}\varepsilon^{-d}\le L/C_1^d$. For nonnegative partitions take $\varepsilon=\delta=C_1L^{-1/d}$ before the address and $\varepsilon=\delta=C_1/L$ after it. Fixing a sufficiently large $C_1$ makes all $L\ge L_0$ admissible, with $L_0$ independent of $t$. For signed partitions total variation's bound $Ct$ covers smaller budgets.
+
+For nonnegative partitions at $L_*^o\le L<L_0$, retain only score signs. Choose $H_0$ if any reported sign is negative and $H_1$ otherwise, using the incident-chamber convention to report native zeros nonnegative. Two or more informative nonmatches have mass $O(m^2t^2)$. With exactly one and an erroneous decision, that nonmatch has nonpositive score and the full log product's positive margin is at most $Cmt$. Multiplying by its mass at most $t$ gives $C^m\operatorname{poly}(m)t^2$. With no informative nonmatch the decision is exact. Absorb the finitely many budgets into the constant. This also proves the $O(t^2)$ assertion for arbitrary atoms.
+
+### Why one bit gains another mixing factor {#ou-native-mixture-bit-proof}
+
+For an exact one-bit partition, $\pi_+=\pi_-=1/2$ and $h=t/(2-t)$. Put $u=|x_j|$. Native log ratios are $\log(1+h\beta u)\ge0$ and nonmatch log ratios are $-B=\log(1-\beta u)\le0$. Under Haar the law $\mu$ of $B$ satisfies $\mu([0,v])\le Cv$. Under bounded jitter it satisfies $C(v+\rho_T)$. Near zero this follows from bounded density of cosine magnitude and Lipschitz transport, and away from zero an enlarged constant suffices. Write $\rho=0$ or $\rho_T$ below.
+
+Let $\mu^-$ be the law of $-B$ and add $\omega_t(v)d\mu^-(v)/(t+\rho)$ to the nonmatch binning measure. Its total mass remains bounded. Separate $|v|\le t$ and $2^kt<|v|\le2^{k+1}t$. Each annular contribution is bounded by a constant times $2^{-2k}(2^{k+1}t+\rho)/(t+\rho)$, a summable series. Leave native bins unchanged.
+
+If a nonmatch pivot loses information, its threshold must be nonpositive and at least $-Cmt$, since all other nonmatch logs are nonpositive and native logs sum to at most $Cmt$. The side toward zero has length at most $Ct\operatorname{poly}(m)\delta$. The added measure also bounds that side's $\mu^-$ mass by $C(t+\rho)\operatorname{poly}(m)\delta$. Multiplying by nonmatch weight $t/2$ gives cost $C^m\operatorname{poly}(m)t^2(t+\rho)\delta^2$.
+
+If a native pivot loses information, there is another nonmatch and every such position has full or compressed ratio at least $e^{-Cmt}$. Indeed, nonmatch ratios are at most one, while all native ratios have product at most $e^{Cmt}$. For an unreplaced nonmatch, the relevant event has phase mass at most $C(mt+\rho)$. On a compressed nonmatch output cell, put $D=1-R\ge0$ under the full-mark $H_0$ law, so $\mathbb E_0(D\mid\text{cell})=1-\bar R$. If this conditional mean is at most $Cmt$, conditional Markov gives $\Pr_0(D\le2Cmt\mid\text{cell})\ge1/2$. Thus the combined $H_0$ mass of these cells is at most twice the full-mark mass of $\{\text{nonmatch},D\le2Cmt\}$. The nonmatch weight is $t/2$; dropping the sign restriction bounds this mass using the phase law. Summing positions bounds the relevant event by $C\operatorname{poly}(m)t(t+\rho)$. Multiply this by the ordinary native-bin cost $Ct\varepsilon^2$ to obtain the same order.
+
+Take $\varepsilon=\delta=C_1/L$. Both orders need only one-dimensional cuts, giving $Ct^2(t+\rho)L^{-2}$. For fixed small budgets $2\le L<L_0$, retain the bit sign and choose $H_0$ whenever any nonmatch occurs. An error requires at least one nonmatch and $B\le Cmt$ for every nonmatch, with margin at most $C^m mt$. The bound is again $Ct^2(t+\rho)$. This proves the third upper bound.
+
+### Curvature on strict patches and genuine lower bounds {#ou-native-mixture-partition-lower}
+
+Use only $J=2$ for lower bounds. Define $\eta_t=\mathcal L_1(1/R_2)$ for the second full mark and $\Phi_t(r)=\int|r-v|d\eta_t(v)$ as before. We establish the needed curvature directly.
+
+First consider an informative partition other than exact one bit. It has strict positive and negative nonmatch patches. Scaling along each strict-orthant ray realizes every sufficiently small score of the corresponding sign. In a compact box around the ray, vary one nonzero coefficient coordinate and restrict the others to interior intervals. This gives a positive density lower bound on any chosen sufficiently small compact score interval of that sign. The six Haar cosine densities have positive lower bounds on these interior boxes. The nonmatch $H_1$ weight is $t\pi_y(1+z_y)$, so reciprocal change of variable makes $\eta_t$ dominate $ct$ times Lebesgue measure on the corresponding reciprocal interval.
+
+For a native signed partition, first select a fiber $F_0$ with a coordinate that varies without balancing, and let $b_0$ be its mean row. The sign criterion's proof supplies positive and negative native patches in two strict orthants of this fiber. Choose the first-mark box $P$ along a generic ray through the positive witness patch; for a nonnegative partition, choose a generic ray in any strict orthant. Then shrink the box toward the origin along the chosen ray, so every nonzero $z_y$ has constant sign and stays away from zero. Every reciprocal target score $-z_y/(1+z_y)$ for a nonmatching first row can then be covered by a compact interval on the opposite-sign ray just constructed. The second mark may use a different visible row from the first. Its reciprocal-ratio distribution pools all rows, so finitely many such second patches give curvature $ct$ on every nonmatch first-ratio interval, using the smallest positive constant. No interval crossing zero with a continuous density is needed.
+
+For signed native curvature use the negative witness orthant of that same fiber $F_0$. Write the first box's positive score range as $0<m\le z_1\le M$. Varying the imbalanced coordinate in the negative witness box supplies a negative score interval, and scaling along its ray preserves that interval's relative width. Thus, after taking $M$ small enough and $m/M$ sufficiently close to one, choose a scaled, fixed negative native second box whose score image contains the compact interval $[-M,-m/(1+M)]$ in its interior. It then covers
+
+$$
+z_2=-z_1/(1+h_0z_1),\qquad 0\le h_0\le1,
+$$
+
+for every positive first-box score $z_1$, since $-M\le z_2\le-m/(1+M)<0$ for every $0\le h_0\le1$. The second box and covering compact interval are independent of $t$, with endpoints a fixed distance from zero; constants may depend on the partition and chosen boxes. The second native row's $H_1$ weight stays uniformly positive, and the reciprocal map has derivative $\Theta(t)$. Hence $\eta_t$ dominates $(c/t)\,dv$ on the first native ratio interval. Further shrinking the first box preserves all nonmatch curvature intervals simultaneously.
+
+Reveal the whole second mark, reveal whether the first mark belongs to $P$, and reveal the full first mark outside $P$. This refines the compressed experiment, so its loss lower-bounds the original loss. Within $P$ every row's $H_0$ weight is constant. Even for randomized pre-address kernels, a label's conditional mean $c_\ell=\mathbb E_0[x\mid x\in P,\ell]$ is therefore common to all rows. Choose a supporting slope of $\Phi_t$ and integrate, canceling its linear term. Curvature times first-row weight times squared likelihood slope gives
+
+$$
+ct^2\sum_{y\ne y_0}\pi_y(b_y\cdot(x-c_\ell))^2,
+\qquad ct(b_0\cdot(x-c_\ell))^2\quad\text{for the signed native term}.
+$$
+
+The native coefficient is indeed $w_0(c/t)h_0^2\beta^2\ge c't$, since $w_0h_0=t\pi_0$ and $\pi_0\le w_0\le1$. The nonmatch matrix is nondegenerate on $V$. For every vector $v$, weighted mean zero and Cauchy–Schwarz give
+
+$$
+\pi_0^2(b_0\cdot v)^2
+\le(1-\pi_0)\sum_{y\ne y_0}\pi_y(b_y\cdot v)^2,
+\qquad K_{\rm off}=K-\pi_0b_0b_0^\top\succeq\pi_0K.
+$$
+
+The six-dimensional interior box projects to a measure with a positive Lebesgue density lower bound on a smaller ball in $V$. This follows from the original density lower bound and positive-volume transverse sections over interior projection points. Use $t^2I_V$ in the nonnegative case, and in the signed case use
+
+$$
+D_t=t b_0b_0^\top+t^2I_V,\qquad
+\det_V D_t\asymp t^{2d-1},\qquad \|D_t\|\le Ct.
+$$
+
+The total volume of $L$ ellipsoids of $D_t$ radius $r$ is at most $LC_dr^d/\sqrt{\det_VD_t}$. Set this equal to half the fixed projected ball's volume. Its uncovered part gives $ct^2L^{-2/d}$ for nonnegative partitions and $ct^{2-1/d}L^{-2/d}$ for signed partitions. Applying one-dimensional half-length covering separately to $b_0\cdot x$ gives $ctL^{-2}$. Randomized label distances are bounded below by distance to the nearest center. After the address, fix a nonmatch row for a nonnegative partition or the native row for a signed partition. One-dimensional covering on an interior score interval gives respectively $ct^2L^{-2}$ and $ctL^{-2}$.
+
+For one bit choose the first native magnitude $u\in[1/8,1/4]$, putting $r_1=1+h\beta u$ above one at distance $\Theta(t)$. The second nonmatch reciprocal $1/(1-\beta u_2)$ has $H_1$ density at least $ct$ there. The required magnitude is $u_2=h u/(1+h\beta u)\in(0,1/4)$, and $t/2\le h\le t$ gives the uniform bounds $t/[16(1+\beta/4)]\le u_2\le t/4$. Thus the target remains valid and has order $t$, and cosine magnitude density has a uniform positive lower bound on the needed interval. The first-row mass has constant order and its likelihood slope is $\Theta(t)$, giving squared-distortion weight $t^3$. One-dimensional covering in either order gives $ct^3L^{-2}$. Other counts have nonnegative losses, so multiply every lower bound by the actual $\Pr(J=2)$.
+
+### Joint finite-height ranges {#ou-native-mixture-partition-height}
+
+The arithmetic input is precisely [this page's existing bounded jitter](#ou-native-mixture-height), obtained from frozen classical RH, the C.1 Landau estimate, and the original six-prime frequency box. Use the same $U,V$ with $c h_6\le\nu_T\le C h_6$ and angular displacement at most $\rho_T=C_0/\log T$. For the first two classes, probability-aware bins apply directly to the actual law, so their upper bounds have no jitter error. The one-bit upper bound already uses $\mu([0,v])\le C(v+\rho_T)$.
+
+For lower bounds shrink each fixed second patch into its strict orthant. Nonmatch reciprocals move by at most $C\rho_T$, and native reciprocals by at most $Ct\rho_T$. Haar lower domination and interval trimming give respectively
+
+$$
+\eta_{T,t}(B)\ge ct(|B|-C\rho_T)_+,\qquad
+\eta_{T,t}(B)\ge(c/t)(|B|-Ct\rho_T)_+,
+$$
+
+for every subinterval $B$ of the corresponding protected reciprocal range, using the second bound only on signed native intervals. For $r,b$ in these protected ranges, each knot in the middle half between the two endpoints contributes at least half their distance to the absolute-value Bregman remainder. Completing the square gives respectively $ct|r-b|^2-Ct\rho_T^2$ and $(c/t)|r-b|^2-Ct\rho_T^2$. This holds with knot atoms and arbitrary supporting slopes. First nonmatches have mass at most $t$, and native first marks have mass at most one. Thus total curvature error is $Ct^2\rho_T^2$ in the nonnegative class and $Ct\rho_T^2$ in the signed class. Shrink the first box once more. For any set $\mathcal B$ of at most $L$ actual conditional means,
+
+$$
+\operatorname{dist}_{D}(x(U),\mathcal B)^2
+\ge\tfrac12\operatorname{dist}_{D}(x(V),\mathcal B)^2-C\|D\|\rho_T^2.
+$$
+
+Take $D=t^2I_V$ or $D_t$ and apply Haar lower domination and the same covering bound. This gives the table's finite-height lower bounds without an error factor counting labels.
+
+For one bit the second nonmatch window is at distance $\Theta(t)$ from the zero-sign cut. When $t\ge C\rho_T$, trimming the window preserves its sign, and the first interval-mass estimate gives curvature error $Ct\rho_T^2$. The first projection's distortion weight is $t^3$, so its transport error is smaller. If $t<C\rho_T$, then $ct^3L^{-2}-Ct\rho_T^2\le0$ after enlarging constants, and nonnegativity proves the bound directly. Thus $T_0$ remains independent of $t,L$.
+
+When actual two-mark mass is bounded below, sufficient joint ranges retaining the Haar orders in the table are
+
+$$
+\begin{aligned}
+\rho_T&\le cL^{-q_o/2}&&\text{native nonnegative, other than one bit},\\
+\rho_T&\le c\alpha_o&&\text{native signed},\\
+\rho_T&\le ct/L&&\text{exact one bit}.
+\end{aligned}
+$$
+
+The last condition also controls the upper-bound error $\rho_T/t$. Explicitly, nonnegative partitions allow $L\le c(\log T)^d$ before the address and $L\le c\log T$ after it. Signed partitions allow $L\le c\max\{\log T,t^{(d-1)/2}(\log T)^d\}$ before the address and $L\le c\log T$ after it. One bit allows $L\le ct\log T$ in either order, still subject to $L\ge2$. These are sufficient ranges. Enough labels record any fixed finite roster exactly, consistent with the table's lower bounds containing negative error terms. All additional conclusions are written arguments within this mixture experiment.
+
+## Joint readings of mod-four passage and a squarefree denominator {#ou-native-mixture-divisibility-flags}
+
+**MODEL / ARGUED** What phase information do two divisibility flags retain? The unit-seed mod-four flag of [§15.5.3](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) is completely blind on its own; eligibility of a scalar FRACTRAN instruction at a fixed background integer retains one direction. Their joint record reveals the sole present prime's phase direction when exactly five registered primes are missing. With one missing prime the rank stays unchanged, but the mixture risk changes from cubic to quadratic. We derive the fibers from the actual guards and then apply the [classification of all partitions](#ou-native-mixture-partitions).
+
+Keep $(p_1,\ldots,p_6)=(2,3,5;7,11,13)$ and positive-sign incidence, writing
+
+$$
+u_j(s)=(1+s_j)/2,\qquad D(s)=\prod_{j=1}^6p_j^{u_j(s)},\qquad s=(A,B)\in\{-1,1\}^6.
+$$
+
+Here $u_j(s)$ is an address bit; write the phases separately as $\theta_j=\gamma\log p_j\bmod2\pi$ and $x_j=\cos\theta_j$. At seed $q=1$ the quaternion numerator is $(1+A)(1-B)=(4-2d_H,\,A-B-A\times B)$. The preceding componentwise calculation gives residue $(0,0,0,0)$ for even $d_H$ and $(2,2,2,2)$ for odd $d_H$. Let the passage flag $P=1$ denote the former case. Then
+
+$$
+\eta=2P-1=(-1)^{d_H}=\prod_{j=1}^6s_j,
+\qquad p=(1-\eta)/2\equiv\sum_{j=1}^6u_j(s)\pmod2.
+$$
+
+The scalar probe separately fixes $n>0$ and tests only the singleton program $[1/D(s)]$ at each address, defining $E_n(s)=\boldsymbol1_{\{D(s)\mid n\}}$. [OMEGA MATH §16.1](https://books.trureturing.org/omega-math/en/ch16-omega-fractran-and-nonabelian-stack.html#sec-om-ch16-scalar-fractran) explains the frozen [`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff). The [D5 wrapper](https://github.com/the-omega-institute/trureturing/blob/2c3d54d03766411aea1aa0b43b5759c028db7c25/D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.lean#L53) at the Books pin `2c3d54d03766411aea1aa0b43b5759c028db7c25` calls `Fractran.step_iff`; that commit's [dependency record](https://github.com/the-omega-institute/trureturing/blob/2c3d54d03766411aea1aa0b43b5759c028db7c25/Meta/omegamath-release.json) fixes the actual source to `omegamath@c64650600c048fead65474535c97ea3586d63c28`. Its [`Rule`, `Divides` and `Step`](https://github.com/the-omega-institute/omegamath/blob/c64650600c048fead65474535c97ea3586d63c28/src/OmegaMath/Computability/Fractran.lean#L21-L55) store positive numerator and denominator as predecessor plus one, require a quotient $q$ with $Dq=n$, and output $q\cdot1$. Thus this probe returns $\operatorname{some}(n/D)$ exactly when $E_n=1$, and $\operatorname{none}$ otherwise. Numerator $1$ creates no cancellation exception; $D=1$ returns $\operatorname{some}(n)$.
+
+Every record uses the same fixed $n$. This tests eligibility of one scalar instruction, without asserting priority in an ordered program or admissibility at an arbitrary rotor input. The mod-four flag and scalar guard are distinct rules, read on the same address in this page's preparation experiment. Keep fixed $0<a<1$ and $\beta=a/6$, the common hidden coin, independent use of the public encoder per mark, independent retention and the observed count. Each record $Y=P,E_n,(P,E_n)$ uses the full $(\gamma,Y)$ benchmark with that same $Y$.
+
+### Missing primes, score rows and exact ranks
+
+Let $M=\{j:p_j\nmid n\}$, $k=|M|$, and $v=\sum_{j\in M}e_j$, where $e_j$ is the standard basis of six-dimensional space. Since $D$ is squarefree, $E_n=1$ precisely when every missing sign is $-1$; higher prime exponents and other prime factors of $n$ do not affect eligibility. Under uniform addresses, $s\mapsto-s$ preserves $P$ and reverses every coordinate, so both rows of $P$ have $\pi=1/2$ and $b=0$. Its two hypotheses agree at every phase and every $t$. At $k=0$, $E_n$ is constant one and the joint record is also blind. For $k\ge1$,
+
+$$
+\begin{aligned}
+\pi_{E=1}&=2^{-k},& b_{E=1}&=-v,\\
+\pi_{E=0}&=1-2^{-k},& b_{E=0}&=v/(2^k-1),& K_E&=vv^\top/(2^k-1).
+\end{aligned}
+$$
+
+Present coordinates are free and balanced in the eligible fiber; the zero mean over all addresses then gives the ineligible row. Hence $K_E$ has rank one. At $k=1$ this reads exactly the missing bit. For $k\ge2$, missing coordinates in the ineligible fiber vary and have means strictly between zero and one, placing the partition in the native signed class.
+
+Label joint records by $(\eta,E)$. Dividing each fiber size below by $64$ gives $\pi_y$, and every row has score $z_y=\beta b_y\cdot x$; its mixture likelihood ratio uses $w_y,h_y$ from the [partition formula](#ou-native-mixture-partitions). For $k=5$, $r$ is the sole present coordinate.
+
+| Missing count | Joint fiber | Size | Mean row $b_y$ |
+| --- | --- | ---: | --- |
+| $0$ | $(\eta,1)$, $\eta=\pm1$ | $32$ | $0$ |
+| $1\le k\le4$ | $(\eta,1)$, $\eta=\pm1$ | $2^{5-k}$ | $-v$ |
+| $1\le k\le4$ | $(\eta,0)$, $\eta=\pm1$ | $32-2^{5-k}$ | $v/(2^k-1)$ |
+| $5$ | $(\eta,1)$, $\eta=\pm1$ | $1$ | $-v-\eta e_r$ |
+| $5$ | $(\eta,0)$, $\eta=\pm1$ | $31$ | $(v+\eta e_r)/31$ |
+| $6$ | $(+,1)$ | $1$ | $-v$ |
+| $6$ | $(+,0)$ | $31$ | $v/31$ |
+| $6$ | $(-,0)$ | $32$ | $0$ |
+
+For the rows with $1\le k\le4$, the eligible fiber at fixed parity has at least two free signs. Flipping the coordinate being averaged together with another free coordinate preserves parity, so every free-coordinate mean is zero. Each complete parity half-cube also has zero mean. Subtracting its eligible part from its $32$ addresses gives the ineligible row. At $k=5$, all five missing signs are negative and $\eta=-s_r$, leaving one eligible address $s=-v-\eta e_r$ at each parity. The other $31$ addresses sum to its negative. At $k=6$, the unique eligible address is all negative and even; all $32$ odd addresses are ineligible with mean zero. This also accounts for every empty fiber.
+
+Summing $\pi_yb_yb_y^\top$ over the table gives
+
+$$
+K_{P,E}=\begin{cases}
+0,&k=0,\\
+vv^\top/(2^k-1),&1\le k\le4,\\
+(vv^\top+e_re_r^\top)/31,&k=5,\\
+vv^\top/62,&k=6.
+\end{cases}
+$$
+
+Thus the joint ranks are respectively $0,1,2,1$. At $k=5$, $v,e_r$ are nonzero and orthogonal, and the two independent row directions are $v+e_r$ and $v-e_r$. Their zero hyperplanes cut the active plane into four open chambers. Every other informative case has one normal line. The exact one-mark sign budgets $(L_*^{\rm pre},L_*^{\rm post})$ are therefore $(2,2)$ at rank one and $(4,2)$ at rank two; a blind record needs one label.
+
+At $k=1$, every coordinate of each of the four joint fibers is fixed or balanced, so the partition remains native nonnegative. It is no longer an exact one-bit partition: another fiber with the same missing sign as the native address but opposite parity has the same positive score, giving positive nonmatches; the opposite missing sign gives negative nonmatches. Thus $K$ stays unchanged but the cubic exception disappears. For $k=2,3,4,5,6$, joint ineligible fibers have varying, unbalanced coordinates, so all these partitions are signed.
+
+### Mixture risks, finite height and the additional direction
+
+Substitution into the [uniform risk bounds](#ou-native-mixture-partition-rates) gives the following Haar scales $A_o(t,L)$ for $0<t\le1$. For the independent Binomial or Poisson count families with bounded mean used on this page, $c\Pr(J=2)A_o\le\Delta^o_{h,L}\le CA_o$, with constants independent of $t,L$ and the encoder. A fixed positive Poisson rate, or an actual two-mark mass bounded below, makes these uniformly sharp orders.
+
+| Record and background | Class and rank | Applicable budget | $A_{\rm pre}$ | $A_{\rm post}$ |
+| --- | --- | --- | --- | --- |
+| $P$, every $k$; $E_n$ or joint, $k=0$ | Blind, $0$ | $L\ge1$ | $0$ | $0$ |
+| $E_n$, $k=1$ | Exact one bit, $1$ | $L\ge2$ | $t^3L^{-2}$ | $t^3L^{-2}$ |
+| Joint, $k=1$ | Nonnegative, not one bit, $1$ | $L\ge2$ | $t^2L^{-2}$ | $t^2L^{-2}$ |
+| $E_n$, $2\le k\le6$; joint, $k=2,3,4,6$ | Signed, $1$ | $L\ge1$ | $tL^{-2}$ | $tL^{-2}$ |
+| Joint, $k=5$ | Signed, $2$ | $L\ge1$ | $\max\{tL^{-2},t^{3/2}L^{-1}\}$ | $tL^{-2}$ |
+
+The two terms in the last row cross at $L\asymp t^{-1/2}$. Signed bounds hold at every budget; the sign threshold answers when one-mark risk can be preserved exactly. Below threshold in the other informative classes, a fixed budget still has the lower bound $c_L\Pr(J=1)t$. Every record has exactly zero risk gap at $t=0$.
+
+At finite height, retain the [frozen RH, C.1 and bounded-jitter inputs](#ou-native-mixture-partition-height), with $\rho_T=C_0/\log T$. With actual two-mark mass bounded below, sufficient ranges preserving the sharp orders in the table are $\rho_T\le ct/L$ for exact one bit; $\rho_T\le c/L$ for rank-one quadratic and rank-one signed records; and $\rho_T\le c\max\{L^{-1},t^{1/4}L^{-1/2}\}$ before the rank-two joint record, with $\rho_T\le c/L$ after it. The error scales are respectively $t,t^2,t$, as in the three classes of the general partition table; the first condition also controls the one-bit upper bound $Ct^2(t+\rho_T)L^{-2}$. These are sufficient joint ranges, not assertions of unlimited resolution at a fixed finite catalogue.
+
+For a concrete background take $n=13$, so $M=\{1,2,3,4,5\}$ and $r=6$. Put $D_\eta(x)=(P_1-P_0)(\eta(s)=\eta,E_n=1\mid x)$. Each eligible cell is a singleton. Subtracting the two common-coin mixture laws directly gives
+
+$$
+D_\eta(x)=\frac{t\beta}{64}(-v\cdot x-\eta x_r),\qquad
+D_+(x)-D_-(x)=-\frac{t\beta}{32}x_r,\qquad
+D_+(x)+D_-(x)=-\frac{t\beta}{32}v\cdot x.
+$$
+
+For $t>0$, the sum and difference of the joint cells thus read the combined missing-prime direction and the sole present-prime direction, respectively. The parity marginal remains exactly blind at every phase. Under the uniform address reference law, each parity class has eligible fraction $2^{-k}$ for $k\le5$, so parity and eligibility are even independent there; the additional direction occurs in the joint scores that retain phase.
+
+## Sharp readout budgets for correcting the full gate address {#ou-native-mixture-probe-budget}
+
+**MODEL / ARGUED** Multi-prime eligibility probes cannot save reads when the entire six-prime gate address must survive worst-case flips and erasures. A reliable unit-seed parity flag reduces the required scalar reads, but counting parity among the corruptible outputs gives a different budget. We keep the preceding squarefree denominator and singleton-instruction semantics, reporting only the eligibility bit.
+
+Put $[6]=\{1,\ldots,6\}$ and $Z=\{j\mid u_j(s)=0\}$. For each $M\subseteq[6]$ fix the background in advance as
+
+$$
+n_M=\prod_{j\notin M}p_j,\qquad
+E_M(Z)=\boldsymbol1_{\{D(s)\mid n_M\}}
+=\boldsymbol1_{\{M\subseteq Z\}},\qquad
+P(Z)=\boldsymbol1_{\{|Z|\text{ is even}\}}.
+$$
+
+Here $2P-1=\prod_js_j=(-1)^{|Z|}$ fixes the orientation of the flag. Every output position in the fixed nonadaptive list reads the same sampled address. Repeated reads of a background each count as a position, and their errors may be fully correlated. Every positive integer background affects eligibility only through its missing set $M$, so this representation covers all fixed-background scalar eligibility probes. The mask $M=\varnothing$ always reports one.
+
+Take nonnegative integers $e,f$. At each mark at most $f$ positions are marked erasures, and at most $e$ of the remaining bits are flipped. Write
+
+$$
+q=2e+f+1=2h+o,\qquad h=\lfloor q/2\rfloor,\quad o\in\{0,1\},\qquad B=6h+5o.
+$$
+
+A reliable $P$ is supplied outside corruption and the ordinary-read count. Ordinary parity reads share the aggregate flip and erasure budget with eligibility reads. For a fixed number $b\ge0$ of ordinary copies of $P$, put $a_b=(q-b)_+=\max\{q-b,0\}$. The sharp minima are
+
+| Parity available | Minimum eligibility reads | Minimum total ordinary reads |
+| --- | --- | --- |
+| No parity read | $6q$ | $6q$ |
+| One extra reliable $P$ | $B$ | $B$, plus one reliable flag |
+| Fixed $b$ ordinary copies of $P$ | $\max\{6a_b,B\}$ | $b+\max\{6a_b,B\}$ |
+| Exactly one ordinary $P$, $q=1$ | $5$ | $6$ |
+| Exactly one ordinary $P$, $q\ge2$ | $6(q-1)$ | $6q-5$ |
+| Optimizing the number of ordinary copies of $P$ | Depends on the optimal $b$ | $7h+6o$ |
+
+**Distance and indistinguishable witnesses.** Regard the noiseless readout list as a binary codeword. Ordinary outputs need Hamming distance at least $q$ between every two distinct addresses. With reliable $P$, the distance condition applies only to distinct addresses of the same parity. For sufficiency, two candidates each differing from a received word at at most $e$ unerased positions can differ at at most $2e+f$ positions overall. Conversely, for a pair at distance $d\le2e+f$, erase $\min\{f,d\}$ disagreements and split the remaining at most $2e$ disagreements into two groups of at most $e$ each. Use one candidate's bits on one group and the other's on the other group. Both candidates can produce this same received word. In the reliable case choose a same-parity pair, so the known flag agrees too. The distance condition is therefore necessary and sufficient. A decoder can enumerate all $64$ addresses and select the unique candidate satisfying the known parity and error budget.
+
+Let $r_i$ count copies of the singleton missing-set probe $M=\{i\}$. Addresses $Z=\varnothing$ and $Z=\{i\}$ differ only at these eligibility positions, and their parities differ. Addresses $Z=\{i\}$ and $Z=\{j\}$ differ only at these two types of singleton position, and have equal parity. Every probe list with ordinary parity must therefore satisfy
+
+$$
+r_i\ge a_b,\qquad r_i+r_j\ge q\quad(i\ne j).
+$$
+
+Reliable parity requires only the second inequality. Every probe with $|M|\ge2$ contributes zero distance to these witness pairs. Conversely, using only singleton probes, let $\Delta=Z\mathbin{\triangle}Z'$. Their eligibility distance is $\sum_{i\in\Delta}r_i$. If $|\Delta|$ is odd, ordinary parity adds $b$, and a single-coordinate constraint makes the total at least $q$. A nonempty even $\Delta$ contains at least two coordinates, so a pair constraint supplies the required distance. Reliable parity needs only this even case. Thus singleton probes attain all the lower bounds.
+
+To minimize the sum under the pair constraints, put $m=\min_i r_i$. If $m\le h$, the other five entries are at least $q-m$, giving
+
+$$
+\sum_i r_i\ge m+5(q-m)=5q-4m\ge6h+5o=B.
+$$
+
+If $m\ge h+1$, the sum is at least $6h+6\ge B$. The vector $r^*=(h+o,h+o,h+o,h+o,h+o,h)$ attains $B$. Adding the coordinate lower bound also forces a sum of at least $6a_b$, and $r_i=\max\{a_b,r_i^*\}$ attains $\max\{6a_b,B\}$. Indeed, integer $a_b\le h$ leaves $r^*$ unchanged, while $a_b\ge h+1$ makes all six entries equal to $a_b$. This includes the boundaries $q=1$, $b\ge q$, and zero repetitions.
+
+Now optimize over $b$. For $q=2h$, on $b\le h$ the total is $12h-5b$, and on $b\ge h$ it is $6h+b$. The unique optimum is $b=h$, with total $7h$. For $q=2h+1$, on $b\le h$ the total is $12h+6-5b$, and on $b\ge h+1$ it is $6h+5+b$. Exactly $b=h,h+1$ minimize it, both giving $7h+6$. In particular, at $q=1$ both choices $b=0,1$ require six ordinary reads.
+
+All constructions use the concrete background integers
+
+$$
+(n_1,\ldots,n_6)=(30030/p_1,\ldots,30030/p_6)
+=(15015,10010,6006,4290,2730,2310),\qquad
+E_{\{j\}}=1-u_j(s).
+$$
+
+At $q=1$ with reliable $P$, omit the prime-$13$ read at $n_6=2310$ and recover its bit from $P$ and the other five. For one flip and no erasure, $q=3$ requires $18$ scalar reads without parity, $11$ with reliable parity, or $12$ scalar reads plus one ordinary parity read. For flips alone, substituting $q=2e+1$ gives $12e+6$ without parity, $6e+5$ with reliable parity, and an optimized ordinary total of $7e+6$. For erasures alone substitute $q=f+1$, retaining both parity cases. These budgets concern eligibility bits in a fixed list with each readout position counted separately.
+
+**Risk transfer retaining only the decoded address.** Write $S$ for the sampled sign tuple. If every retained mark satisfies the stated budget, its decoded address obeys $\widehat S=S$ pointwise, independently of the phase law. Let the receiver retain $S$ as the visible record alongside a phase label with at most $L$ values, and give the encoder exactly the inputs of the corresponding pre-address or post-address experiment. The decoded full record $(\gamma,S)$ and compressed record $(\ell,S)$ then coincide with those of the exact six-sign experiment, with the same observed count and full benchmark. This pointwise identity holds even when errors are correlated across marks. The original assumptions of independent preparations, fresh randomness for the common kernel at each mark, independent retention, and an observed independent count remain in force.
+
+The [partition risk bounds](#ou-native-mixture-partition-rates) therefore apply with the bilateral, nonnegative, non-bit record and $d=6$. For fixed $0<a<1$, $0<t\le1$, and a positive Poisson rate, the pre-address Haar gap for $L\ge94572$ is $\Theta(t^2L^{-1/3})$, and the post-address gap for $L\ge2$ is $\Theta(t^2L^{-2})$. The independent Binomial or Poisson families of bounded mean retain the original lower bound's actual factor $\Pr(J=2)$. Finite height inherits the [RH, Landau and bounded-jitter conditions](#ou-native-mixture-partition-height), with error scale $t^2\rho_T^2$ and $\rho_T=C_0/\log T$. With actual two-mark mass bounded below, sufficient ranges preserving the orders are $L\le c(\log T)^6$ before the address and $L\le c\log T$ after it. At $t=0$ the hypotheses agree and every risk gap is zero.
+
+This transfer concerns the experiment retaining the decoded address. If raw corrupted strings are also delivered, the same equivalence follows under the additional assumption of a known channel depending only on the address and having the same law under both hypotheses. For several marks this assumption applies to the joint channel given all addresses. The deterministic probe budgets themselves require neither RH nor a phase law. Finite-height risk conclusions retain the original theorem's arithmetic and statistical assumptions.
+
+## Adaptive reads and the exact role of reliable parity {#ou-native-mixture-adaptive-probe-budget}
+
+**MODEL / ARGUED** Choosing each probe from earlier replies can reduce the worst-case cost of correcting the full gate address. Without parity, the exact budget falls from the fixed list's $6(2e+f+1)$ to $7e+6+f$. Extra reliable parity lowers the adaptive budget to $6e+5+f$, while optional, counted and corruptible mod-four reads cannot lower the total ordinary-read budget. We give a written proof for all nonnegative integers $e,f$.
+
+Keep the six registered primes, the scalar singleton instruction $[1/D(s)]$ with eligibility bit $E_M(Z)=\boldsymbol1_{\{M\subseteq Z\}}$, and the unit-seed quaternion mod-four flag $P(Z)=\boldsymbol1_{\{|Z|\text{ is even}\}}$. The unknown $Z$ stays fixed throughout a mark. Each eligibility query resets to its prescribed background $n_M$ and reports eligibility alone, without feeding a previous FRACTRAN output into the next query. Every positive integer background still corresponds to some $M\subseteq[6]$. A deterministic strategy chooses its next query or stops using only earlier bits, erasures and extra reliable $P$ if supplied. It must decode exactly for every address and transcript with at most $e$ wrong nonerased bits and $f$ marked erasures. The budget is worst-case decision-tree depth.
+
+| Parity available | Minimum total ordinary reads |
+| --- | --- |
+| No parity read | $6(e+1)+e+f=7e+6+f$ |
+| Extra reliable $P=0$ or $P=1$, exact separately | $5(e+1)+e+f=6e+5+f$ |
+| Optional ordinary $P$ chosen adaptively, sharing the corruption budget | $6(e+1)+e+f=7e+6+f$ |
+
+The reliable flag is outside the counted and corruptible reads. The third row permits omitting $P$ entirely and counts each actual mod-four query as one ordinary read.
+
+**An attaining schedule.** Inspect the six singleton eligibility probes in turn, repeating each until one value occurs $e+1$ times among its nonerased replies. This value is correct because at most $e$ replies in total are wrong. Each coordinate collects exactly $e+1$ correct replies, all excess wrong replies total at most $e$, and erasures total at most $f$. This proves the upper bounds in the first and third rows. With reliable parity inspect any five coordinates and recover the sixth from $P$, giving the second upper bound.
+
+**A lower bound when each query isolates at most one candidate.** Suppose a restriction has $N\ge2$ candidates and every legal query is constant on them or distinguishes one candidate from all the others. Call the others' common answer ordinary and the isolated candidate's answer exceptional, allowing numerical polarity to vary with the query. Every exact strategy of bounded depth requires at least
+
+$$
+f+(N-1)(e+1)+e
+$$
+
+reads. First return $f$ erasures, leaving every candidate feasible. Then return ordinary answers to nonconstant queries and truthful answers to constants. Let $c_i$ count nonerased queries isolating candidate $i$. Candidate $i$ has discrepancy count exactly $c_i$ on this path, so it remains feasible while $c_i\le e$. Until $N-1$ distinct candidates have reached count $e+1$, at least two candidates remain feasible and the strategy cannot stop. Bounded depth therefore forces this path to reach a query about to eliminate the $(N-1)$st candidate.
+
+Just before that pivotal query, call its candidate $i$ and the other feasible candidate $j$. Already $N-2$ candidates have each been isolated at least $e+1$ times, $c_i=e$, and $c_j=r\le e$. From the pivotal query onward, answer truthfully for address $i$. Address $i$ has exactly $e$ earlier errors and no later errors. Candidate $j$ has $r$ earlier discrepancies and gains at most one per further query, so eliminating it requires at least $e-r+1$ suffix queries. Including the pivotal query, the prefix and suffix together require at least
+
+$$
+f+(N-2)(e+1)+e+r+(e-r+1)
+=f+(N-1)(e+1)+e.
+$$
+
+The entire final transcript comes from the single fixed true address $i$, with $e$ errors and $f$ erasures. Constants only add length. The argument includes $N=2$, $e=0$ and $f=0$ and does not assume queries can split arbitrary subsets of candidates.
+
+**Witnesses for the three modes.** Without parity restrict to the seven addresses $\varnothing,\{1\},\ldots,\{6\}$. A singleton mask $M=\{i\}$ isolates $\{i\}$ and every other eligibility query is constant. Ordinary $P$ isolates $\varnothing$, so allowing adaptive mod-four queries preserves the same $N=7$ lower bound. Both modes therefore require $6(e+1)+e+f$.
+
+For the odd class with reliable $P=0$, take the six addresses $\{1\},\ldots,\{6\}$. Every eligibility query is constant or isolates one address. For the even class with reliable $P=1$, fix reference coordinate $6$ and take $\varnothing$ and the five addresses $\{6,i\}$ for $1\le i\le5$. Mask $M=\{6\}$ isolates the empty set with answer zero. Masks $M=\{i\}$ and $\{6,i\}$ isolate their pair with answer one. The empty mask $M=\varnothing$ is constant one and every other query is constant zero. Each class has $N=6$, giving $5(e+1)+e+f$ separately. Additional counted ordinary copies of $P$ are constant within either known class and cannot improve this lower bound.
+
+To compare with the [fixed-list budgets](#ou-native-mixture-probe-budget), retain $q=2e+f+1=2h+o$ with $o\in\{0,1\}$. Without parity the saving is $5(e+f)$. With reliable parity the fixed budget is $B=6h+5o=3q+2o$, so the saving is
+
+$$
+B-(6e+5+f)=2f-2+2o
+=\begin{cases}2f,&f\text{ is even},\\2(f-1),&f\text{ is odd}.\end{cases}
+$$
+
+Thus with reliable parity, flips alone or at most one erasure give no adaptive saving, while $f\ge2$ gives a strict saving. For one flip and no erasure, no parity needs $13$ reads against the fixed list's $18$, and either reliable parity class needs $11$ under both schedules. For no flip and one erasure, no parity needs $7$ against $12$, while reliable parity needs $6$ under both schedules. The noiseless boundaries are six and five reads, respectively.
+
+**The phase experiment after decoding.** The schedules realize $\widehat S=S$ pointwise for every admissible transcript, including errors correlated across marks. Retain only the decoded record $Y=S$. Give the phase encoder exactly the original experiment's inputs, with the address disclosed at its prescribed time in the chosen pre-address or post-address order. This gives the same full record $(\gamma,S)$ and compressed record $(\ell,S)$ as the [fixed-list risk transfer](#ou-native-mixture-probe-budget). Query histories and read counts are not delivered as extra observations. Keep the original iid preparations, independent fresh use of the common kernel per mark, independent retention, the same observed independent count, and the actual $\Pr(J=2)$ factor. Full and encoded risks thus equal their original experiments exactly under both Haar and finite height, with the original RH, Landau and bounded-jitter inputs retained at finite height. Read budgets are per mark and change neither retention nor phase sampling. The deterministic budget theorem itself needs no phase hypothesis.
