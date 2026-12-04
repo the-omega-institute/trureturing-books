@@ -424,7 +424,7 @@ $$
 $$
 对 $H\ge0$ 一致。以下常数允许依赖 $\beta$ 的紧区间。特别地，若 $H\sqrt v$ 趋于任意正的有限值，校准相对于 $A_v$ 保持正常数下界。以相同有限高度的恒等制备校准，原两条路径在 $v\asymp h^2$ 下的未归一化带符号读数差仍为 $h$ 阶。
 
-在 RH 下，对固定频率 $\log 2$ 使用 Landau 公式，得到
+利用[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出的临界线定位，对固定频率 $\log 2$ 使用 Landau 公式，得到
 $$
  S(t)=\sum_{0<\gamma\le t}m_\gamma\cos(\gamma\log 2)
      =-a t+E(t),

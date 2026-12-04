@@ -216,7 +216,7 @@ If this ratio tends to infinity and $E>0$, the risk tends to zero. When all bin 
 
 **Proof for interval labels.** Condition the step-1 reduction on each label: its safe representatives and erased raw records have the same common conditional kernels, with $\theta_i$ replaced by $\theta_{i,j}$. Unused branches can again be assigned arbitrarily. The kernel outputs the raw channels, leaving the label unchanged; no ordinate is simulated. Robust decoding gives the matching upper bound for every allowed correlated noise. Under the midpoint map, the common bin labels, positions and orders can be grouped by the active counts and positive counts, giving the finite formula.
 
-For each positive fixed endpoint $t_j$, apply C.1 at height $t_jT$ to the **same** $x_{i,T}$, take real parts under RH and divide by $\sqrt{x_{i,T}}$. Subtract the endpoint sums. The main term is
+For each positive fixed endpoint $t_j$, apply C.1 at height $t_jT$ to the **same** $x_{i,T}$, use the critical-line location from [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) to take real parts and divide by $\sqrt{x_{i,T}}$. Subtract the endpoint sums. The main term is
 
 $$
 -\frac{a\Lambda(q_i)T}{2\pi\sqrt{x_{i,T}}}

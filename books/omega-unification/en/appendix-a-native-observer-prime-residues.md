@@ -180,7 +180,7 @@ $$
 $$
 for a fixed $c'>0$. The shifts and sharp prime subintervals preserve this bound.
 
-Under RH the long factor has $\int w(t/T)|Q'_Q(t+\beta)|^2\,dt\ll TQL^2$. To prove this, on the logarithmic line restrict the signed measure with atoms $\Lambda(n)$ at $\log n$ and density $-e^y$ to the chosen long box. Convolving by the indicator of a symmetric interval of radius $s=c_1/T$, with a small fixed $c_1>0$, multiplies the transform by a factor of modulus at least a constant times $T^{-1}$ for $|t|\le3T$. Plancherel bounds the height integral by $T^2$ times the integral of the squared short multiplicative increments. In the interior the explicit formula expresses these increments as zero terms $e^{y/2}m_\gamma e^{i\gamma y}(e^{s\rho}-e^{-s\rho})/\rho$ and a negligible trivial contribution. Their coefficient bound is $O(\min(s,(1+|\gamma|)^{-1}))$ before multiplicity. A smooth majorant in $y$ has a summable Fourier kernel between unit ordinate intervals. Thus the interior squared integral is bounded by
+Applying [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives the long-factor bound $\int w(t/T)|Q'_Q(t+\beta)|^2\,dt\ll TQL^2$. To prove this, on the logarithmic line restrict the signed measure with atoms $\Lambda(n)$ at $\log n$ and density $-e^y$ to the chosen long box. Convolving by the indicator of a symmetric interval of radius $s=c_1/T$, with a small fixed $c_1>0$, multiplies the transform by a factor of modulus at least a constant times $T^{-1}$ for $|t|\le3T$. Plancherel bounds the height integral by $T^2$ times the integral of the squared short multiplicative increments. In the interior the explicit formula expresses these increments as zero terms $e^{y/2}m_\gamma e^{i\gamma y}(e^{s\rho}-e^{-s\rho})/\rho$ and a negligible trivial contribution. Their coefficient bound is $O(\min(s,(1+|\gamma|)^{-1}))$ before multiplicity. A smooth majorant in $y$ has a summable Fourier kernel between unit ordinate intervals. Thus the interior squared integral is bounded by
 $$
  O\!\left(Q\sum_{k\in\mathbb Z}\log^2(2+|k|)
                     \min(s,(1+|k|)^{-1})^2\right)
@@ -324,7 +324,7 @@ For example, take $J=\lfloor\sqrt L\rfloor$ disjoint intervals of length $L^{-1}
 
 #### Averaging the long-factor mean squares
 
-Montgomery's restricted-band theorem under RH suffices to average the long-factor squares over the full logarithmic range. Count zeros with multiplicity. Choose a smooth function supported in $(-1,1)$ that is the convolution of a nonzero nonnegative smooth function with its reflection. Its Fourier transform is nonnegative and bounded away from zero near the origin. Testing Montgomery's weighted pair statistic against this function gives
+Applying [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) to Montgomery’s restricted-band theorem lets us average the long-factor squares over the full logarithmic range. Count zeros with multiplicity. Choose a smooth function supported in $(-1,1)$ that is the convolution of a nonzero nonnegative smooth function with its reflection. Its Fourier transform is nonnegative and bounded away from zero near the origin. Testing Montgomery's weighted pair statistic against this function gives
 $$
  \sum_{\substack{0<\gamma,\gamma'\le H\\|\gamma-\gamma'|\le c/\log H}}
  m_\gamma m_{\gamma'}\ll H\log H
