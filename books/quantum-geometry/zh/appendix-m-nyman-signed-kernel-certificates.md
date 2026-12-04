@@ -1,6 +1,6 @@
 # M.8.7 变号 Nyman 核的积分绝对系数证书 {#sec-appm-nyman-k14-signed-kernel}
 
-[十三函数的精度修复](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction)通过收紧倒数包络控制完整方向误差。增加第十四个函数后，首个可逆截止处的共享核却真正变号。几何上，这意味着两个局部误差方向在逆 Gram 度量下可以成钝角；把所有误差都取同一符号，便未必给出最坏能量。下面先积分每个非负 Bernstein 基函数的质量，再对系数取绝对值。这个方法保留变号部分的完整代价，并给出每个整数 $M\ge14$ 的平方方向误差小于 $9991/10000<1$ 的证书。以下均为**手工推导，未在 Lean 中形式化**。 十五函数的推广重新计算中点，并说明为何还需检查首截止之后的预算峰值。十六至十九函数的正核、精度障碍与完整逆夹逼见[正核专题](appendix-m-nyman-positive-kernel-certificates.md)；本页保留十四、十五函数的变号核证明。
+[十三函数的精度修复](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction)通过收紧倒数包络控制完整方向误差。增加第十四个函数后，首个可逆截止处的共享核却真正变号。几何上，这意味着两个局部误差方向在逆 Gram 度量下可以成钝角；把所有误差都取同一符号，便未必给出最坏能量。下面先积分每个非负 Bernstein 基函数的质量，再对系数取绝对值。这个方法保留变号部分的完整代价，并给出每个整数 $M\ge14$ 的平方方向误差小于 $9991/10000<1$ 的证书。以下均为**手工推导，未在 Lean 中形式化**。 十五函数的推广重新计算中点，并说明为何还需检查首截止之后的预算峰值。十六至十九函数的正核、精度障碍与完整逆夹逼见[正核专题](appendix-m-nyman-positive-kernel-certificates.md)；本页保留十四、十五函数的变号核证明，并在积分符号代价的讨论中比较二十一函数的完整端点障碍与三次倒数修复。
 
 ## M.8.7.1 实际 Gram 形式与完整误差
 
@@ -170,6 +170,325 @@ $$
 v_k=\int_0^1 4t^3D(t)t^{4k}\,dt,\qquad
 \omega_i=\binom{62}{i}\sum_{j=0}^{62-i}(-1)^j\binom{62-i}{j}v_{i+j}.
 $$
+
+### M.8.7.3.1 二十一函数：有效倒数与四十个新矩 {#sec-appm-nyman-k21-signed-obstruction}
+
+积分负系数的代价可以控制锚点能量，却不能替代完整方向误差。二十一函数给出一个明确的区分：整个误差盒的锚点能量小于 $0.95069069$，但其中一个合法共享端点的完整平方方向误差大于 $1.04077808$。下面三个小节中的对象均在二十一函数空间中重新定义；它们不覆盖十四、十五函数的对象，也不改变[二十函数三次倒数修复](appendix-m-nyman-positive-kernel-certificates.md#sec-appm-nyman-k20-cubic-certificate)的中点与证书。这仍是**手工推导，未在 Lean 中形式化**。
+
+取 $Tc=\sum_{k=1}^{21}c_k\rho_k$，$a_k=1/k$，$Z_0$ 的列为 $e_k-e_1/k$，$2\le k\le21$。仿射约束仍是 $a^{\top}c=1$，不是单位 Hilbert 范数。单元计算给出
+
+$$
+\begin{aligned}
+v_j&=\left(\frac{j\bmod k}{k}\right)_{k=2}^{21},&
+A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&A&=\lim_M A_M,\\
+q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),&
+\mathsf J_M&=A_M^{-1},\\
+B&=\sum_{k=2}^{21}\left(\frac{k-1}{k}\right)^2
+ =\frac{23701753159393063}{1548353599752960},&
+0&\preceq A-A_N\preceq\frac BN I.
+\end{aligned}
+$$
+
+尾界仍来自有界留数与望远镜求和。首二十个留数向量的独立性由同一个降序消元证明：坐标二十一先给出 $\sum_{j=1}^{20}jc_j=0$，其余坐标给出 $\sum_j\lfloor j/k\rfloor c_j=0$；从 $k=20$ 降到 $2$ 消去 $c_{20},\ldots,c_2$，再得 $c_1=0$。因此 $A_M$ 恰在 $M\ge21$ 时正定，$A$ 也正定。
+
+沿用前述 $P_k,R_k,K,G^{\pm}$ 的精确定义，并令 $\widetilde H_{20}^{\pm}$ 为二十函数三次修复中明确给出的倒数乘积。新因子、分母与留数多项式为
+
+$$
+\begin{aligned}
+\Phi_{21}&=1-x+x^3-x^4+x^6-x^8+x^9-x^{11}+x^{12},\\
+(1+x+x^2)\Phi_{21}&=1+x^7+x^{14},&
+S_{21}&=S_{20}\Phi_{21}=\prod_{d=2}^{21}\Phi_d,\\
+Q_k&=R_kS_{21}/P_k\quad(2\le k\le21),&
+\deg S_{21}&=139,&\deg Q_k&=138,\\
+S_{21}(0)&=1,&S_{21}(1)&=232792560=\operatorname{lcm}(1,\ldots,21).
+\end{aligned}
+$$
+
+每个 $P_k$ 整除 $S_{21}$，而 $S_{21}$ 整除 $P_{232792560}$；各分圆因子在 $[0,1]$ 上为正，故 $Q_k>0$。周期与二十函数相同，却不能继承其积分中点。$\Phi_{21}$ 的次数十二 Bernstein 系数恰为
+
+$$
+\left(1,\frac{11}{12},\frac56,\frac{83}{110},\frac{338}{495},
+\frac{245}{396},\frac{173}{308},\frac{203}{396},\frac{47}{99},
+\frac5{11},\frac{31}{66},\frac12,1\right).
+$$
+
+基函数非负且和为一，故 $5/11\le\Phi_{21}\le1$。不能照搬下界 $1/2$：$\Phi_{21}(3/4)=8352709/16777216<1/2$。相应的有效倒数界是
+
+$$
+\begin{aligned}
+z&=1-\Phi_{21}\in[0,6/11],&h_{21}^-&=1+z,&
+h_{21}^+&=1+z+\tfrac{11}{5}z^2,\\
+\Phi_{21}h_{21}^-&=1-z^2,&
+\Phi_{21}h_{21}^+-1&=z^2(\tfrac65-\tfrac{11}{5}z)\ge0,\\
+H_{21}^{\pm}&=\widetilde H_{20}^{\pm}h_{21}^{\pm},&
+H_{21}^-&\le1/S_{21}\le H_{21}^+.
+\end{aligned}
+$$
+
+若把 $11/5$ 错换成 $2$，上界残差为 $z^2(1-2z)$，在 $x=3/4$ 严格为负。这里保留全部先前因子的精确选择，特别是 $P_{17},P_{19}$ 的三十一阶倒数和 $\Phi_{20}$ 的三次倒数。$H_{21}^-,H_{21}^+$ 的次数分别为 $1267,1406$。
+
+留数生成式与非负积分仍给出 $q=\int_0^1Q(x)K(x)/S_{21}(x)\,dx$。用前述复合求积界与 $G^{\pm}$ 重新定义全部输入：
+
+$$
+\begin{aligned}
+L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{21}^-(t^4),\\
+U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{21}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,&
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt.
+\end{aligned}
+$$
+
+其中 $L\le K(t^4)/S_{21}(t^4)\le U$，$D\ge0$。$H$ 之外的两个求积多项式次数为 $12,15$，$D,m$ 的次数均为 $5639$，全部四十个矩的被积多项式次数至多为 $6194$。按单项式精确积分，并保留完整 Jacobian $4t^3$。前十九个中点坐标全部不同于二十函数三次修复的中点，另有一个新坐标；不声称跨维数的误差集合嵌套或实际误差比较。
+
+### M.8.7.3.2 点态变号与小于一的完整误差盒锚点界
+
+用次数一百三十八的 Bernstein 基底定义
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{138}{i}x^i(1-x)^{138-i}\quad(0\le i\le138),&Q&=Z\beta,\\
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt,&b&=Z\omega,\\
+\mathcal C_{21}&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{21}&=\{Z\eta:|\eta_i|\le\omega_i\},&
+\mathcal C_{21}&\subseteq\mathcal B_{21},&\pm b&\in\mathcal C_{21}.
+\end{aligned}
+$$
+
+$D(0)>0$、连续性与基函数在内部为正，证明全部 $139$ 个质量严格为正。逐坐标积分证明集合包含，常数 $\xi=\pm1$ 给出两个端点。真实误差 $q-\widehat q\in\mathcal C_{21}$：在 $D>0$ 处取 $\xi=(K(t^4)/S_{21}(t^4)-m)/D$，在 $D=0$ 处取零；该处的分子也为零。
+
+系数矩阵 $\mathsf H=Z^{\top}\mathsf J_{21}Z$ 的 $19321$ 个条目中恰有 $32$ 个为负，最小值位于角点。负系数通常不足以证明连续核变号，但这里 Bernstein 顶点恒等式给出
+
+$$
+\begin{aligned}
+\Gamma_{21}(x,y)&=Q(x)^{\top}\mathsf J_{21}Q(y),\\
+\Gamma_{21}(0,1)&=\mathsf H_{0,138}=\mathsf H_{138,0}=-3499524,\\
+\Gamma_{21}(1/1024,1023/1024)&<0,&\Gamma_{21}(x,x)&>0\quad(0\le x\le1).
+\end{aligned}
+$$
+
+因此连续核在严格内部也有负值，而对角线上严格为正。这里的二变量 Gram 核 $\Gamma_{21}$ 与求积核 $K$ 是不同对象。它仍在 Gram 意义下半正定：对任意有限节点 $x_i$ 与实权 $c_i$，二次和等于 $(\sum_i c_iQ(x_i))^{\top}\mathsf J_{21}(\sum_i c_iQ(x_i))\ge0$；失去的是逐点非负性。
+
+角点还有一个不依赖倒数精度的短证明。令 $V$ 的行为 $v_j$，$1\le j\le20$，$W=\operatorname{diag}(1/[j(j+1)])$。由 $A_{21}=V^{\top}WV$、$Q(0)=v_1$ 与 $Q_k(1)=232792560(k-1)/(2k)$，精确求解 $V^{\top}\gamma=Q(1)$ 得 $\gamma_1=-1749762$，残差为零。于是 $Q(0)^{\top}\mathsf J_{21}Q(1)=e_1^{\top}W^{-1}\gamma=2\gamma_1=-3499524$。提高倒数精度或 Bernstein 次数都不能使这个固定核逐点非负；后续改进仍须控制符号，或改变 Gram 截止等明确对象。
+
+保留全部负系数代价，按有序条目求和：
+
+$$
+\begin{aligned}
+E&=b^{\top}\mathsf J_{21}b,&
+N_-&=\sum_{\mathsf H_{ij}<0}(-\mathsf H_{ij})\omega_i\omega_j,\\
+e^{\top}\mathsf J_{21}e
+ &\le\sum_{i,j}|\mathsf H_{ij}|\omega_i\omega_j=E+2N_-
+ \quad(e\in\mathcal B_{21}),\\
+0.95069048&<E<0.95069049,\\
+0.95069068&<E+2N_-<0.95069069<1.
+\end{aligned}
+$$
+
+第一行不等式逐项使用 $|\eta_i|\le\omega_i$；负条目带来两倍修正。这是整个盒上的充分上界，不声称可达到，也不认定锚点能量的最大端点。所有有限小数均表示精确有理数。
+
+### M.8.7.3.3 完整端点障碍与二十坐标变分见证
+
+定义此中点对应的完整平方误差：
+
+$$
+\begin{aligned}
+y_M&=\mathsf J_M\widehat q,&r_M&=e_1-Z_0y_M,&
+w_*&=T(e_1-Z_0A^{-1}q),\\
+\mathcal F_M(e)&=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),\\
+\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q).
+\end{aligned}
+$$
+
+配方证明 $w_*$ 是此固定仿射空间中唯一的最小范数方向。只有代入真实误差时，最后一行才将比较方向识别为 $w_*$；其他 $e$ 比较的是 $T(e_1-Z_0A^{-1}(\widehat q+e))$。
+
+取 $N=4096$，$A_+=A_N+(B/N)I$，$y=\mathsf J_{21}\widehat q$，$u_\sigma=\widehat q+\sigma b$。尾界与逆序给出 $A_N\preceq A\preceq A_+$ 和 $A_+^{-1}\preceq A^{-1}\preceq\mathsf J_N$。先展开完整二次型，再夹逼，得
+
+$$
+\begin{aligned}
+\lambda_\sigma&=y^{\top}A_Ny-2y^{\top}u_\sigma+u_\sigma^{\top}A_+^{-1}u_\sigma,\\
+\upsilon_\sigma&=y^{\top}A_+y-2y^{\top}u_\sigma+u_\sigma^{\top}\mathsf J_Nu_\sigma,\\
+\lambda_\sigma&\le\mathcal F_{21}(\sigma b)\le\upsilon_\sigma.
+\end{aligned}
+$$
+
+两端保留完全相同的混合项 $-2y^{\top}u_\sigma$。精确有理比较给出下表的向外区间；表中区间分别包含上下界，不是对实际解析误差的测量。
+
+| $\sigma$ | $\lambda_\sigma$ 的区间 | $\upsilon_\sigma$ 的区间 |
+| --- | --- | --- |
+| $-1$ | $(1.04077808,1.04077809)$ | $(1.07100561,1.07100562)$ |
+| $+1$ | $(0.77498612,0.77498613)$ | $(0.84802618,0.84802619)$ |
+
+所以 $-b\in\mathcal C_{21}$ 且 $\mathcal F_{21}(-b)>1.04077808>26/25>1$。命题“每个整数 $M\ge21$、每个 $e\in\mathcal C_{21}$ 都有 $\mathcal F_M(e)<1$”为假，对更大的 $\mathcal B_{21}$ 也为假。这个端点已经属于可测共享误差集，障碍不由盒放大造成。加深 Gram 夹逼而保持中点与端点不变，无法修复一个已严格大于一的完整无限 Gram 误差。
+
+同一障碍还有较浅的向量证书。正定性给出 $u^{\top}A^{-1}u\ge2u^{\top}s-s^{\top}As$，两边之差恰为 $(s-A^{-1}u)^{\top}A(s-A^{-1}u)$。因此对 $u=\widehat q-b$ 及任意实向量 $s$，
+
+$$
+\mathcal F_{21}(-b)\ge
+y^{\top}A_Ny-2y^{\top}u+2u^{\top}s-s^{\top}(A_N+(B/N)I)s.
+$$
+
+取 $s$ 为下列向量的 $1/1000$ 倍：
+
+$$
+(-5,-11,-13,-10,-6,-22,6,0,-14,9,28,25,31,37,33,37,44,52,81,132)^{\top}.
+$$
+
+在 $N=1024$ 时，右端严格位于 $(1.03905970,1.03905971)$，已足以排除统一小于一的结论。它不需要深截止的逆序证书。$N=4096$ 时右端位于 $(1.04077763,1.04077764)$；向量由 $A_+^{-1}u$ 舍入取得，舍入损失是非负二次型，已包含而未丢弃。两个证书使用相同中点、端点与完整无限 Gram 二次型。
+
+两种精确算法核对全部四十个矩、一百三十九个幂矩、一百三十九个正质量、全部一万九千三百二十一个核系数及两个完整端点夹逼。第一种使用幂基积分、原生有理 Gram 求和与矩阵求逆；第二种递归重建分圆因子、以二项展开重建倒数，以有理节点插值重建求积因子与 Bernstein 多项式，并用移位矩积分、公共分母整数 Gram 求和与无分数正 LDL 求解。所有 Bareiss 除法精确，枢轴为正，求解残差为零；符号修正与较浅向量见证另行复算。这是同一工作者的两种算法，不是独立算术评审，也不是 Lean 验证；解析恒等式、可测集合归属与矩阵不等式由上述手工证明负责。
+
+这里排除的是指定包络下的统一完整误差界。合成端点不等于真实解析误差；没有给出真实误差下界、最坏误差或最优精度，也没有证明随维数增长的 Nyman 密度、零点单重性或独立 RH 证明。推导未使用另行冻结的经典 RH 定理。
+
+### M.8.7.3.4 三次倒数修复：保留核的符号并覆盖全部截止 {#sec-appm-nyman-k21-cubic-certificate}
+
+障碍取决于包络及其中点，核的符号变化却不依赖倒数精度。现在只将 $\Phi_{21}$ 的一次倒数包络换成三次包络，保留 $\Phi_{20}$ 的三次选择和全部原生 Gram 对象。重新积分后，对每个整数 $M\ge21$，整个新 Bernstein 误差盒的完整平方方向误差均小于 $98869819/100000000<99/100$。这仍是**手工推导，未在 Lean 中形式化**；上一小节的中点、端点及其障碍原样保留。
+
+沿用 $z=1-\Phi_{21}$。前述 Bernstein 系数在开区间上给出严格界 $0<z<6/11$：所有基函数在那里严格为正，而系数并非全等于任一端值。取
+
+$$
+\begin{aligned}
+h_{21,3}^-&=1+z+z^2+z^3,&
+h_{21,3}^+&=h_{21,3}^-+\tfrac{11}{5}z^4,\\
+\Phi_{21}h_{21,3}^-&=1-z^4,&
+\Phi_{21}h_{21,3}^+-1&=z^4(\tfrac65-\tfrac{11}{5}z)\ge0,\\
+h_{21,3}^--h_{21}^-&=z^2(1+z),&
+h_{21}^+-h_{21,3}^+&=z^2(1+z)(\tfrac65-\tfrac{11}{5}z),\\
+H_{21,3}^{\pm}&=\widetilde H_{20}^{\pm}h_{21,3}^{\pm},&
+H_{21,3}^-&\le1/S_{21}\le H_{21,3}^+.
+\end{aligned}
+$$
+
+两个差在 $(0,1)$ 上严格为正，所以新乘积严格收紧旧包络。系数仍须为 $11/5$，不能从 $\Phi_{20}$ 复制 $2$；新乘积的次数为 $1291,1430$。仅在本小节内，以下 $L,U,D,m,\widehat q,b,\omega,\mathcal C_{21},\mathcal B_{21},y_M,r_M,\mathcal F_M$ 均指这个三次包络重新定义的对象；$A_M,A,\mathsf J_M,B,Q,Z,q,w_*$ 保持不变。
+
+$$
+\begin{aligned}
+L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{21,3}^-(t^4),\\
+U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{21,3}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,&
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,\\
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0
+ \quad(0\le i\le138),&b&=Z\omega.
+\end{aligned}
+$$
+
+两多项式 $D,m$ 的次数均为 $5735$，四十个分量矩的被积式次数至多为 $6290$。保留 Jacobian $4t^3$，逐单项式精确积分。二十个中点坐标全部改变，且每个分量积分区间严格嵌套于旧区间；严格嵌套本身并不证明中心移动，后者另由精确算术核对。连续性、$D(0)>0$ 与基函数的内部正性证明全部 $139$ 个质量严格为正。
+
+按上一小节的公式重新定义可测共享误差集与 Bernstein 盒，得到
+
+$$
+\begin{aligned}
+q-\widehat q&\in\mathcal C_{21}\subseteq\mathcal B_{21}
+ =\{Z\eta:|\eta_i|\le\omega_i\},&\pm b&\in\mathcal C_{21},\\
+y_M&=\mathsf J_M\widehat q,&r_M&=e_1-Z_0y_M,\\
+\mathcal F_M(e)&=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),\\
+\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q).
+\end{aligned}
+$$
+
+集合归属仍由可测比值 $(K(t^4)/S_{21}(t^4)-m)/D$ 给出；在 $D=0$ 处取零，分子在那里也为零。对任意正定矩阵 $J$，定义保留符号成本的上界
+
+$$
+\begin{aligned}
+H(J)&=Z^{\top}JZ,\\
+W(J)&=\sum_{i,j}|H(J)_{ij}|\omega_i\omega_j\\
+ &=b^{\top}Jb+2\sum_{H(J)_{ij}<0}(-H(J)_{ij})\omega_i\omega_j,\\
+e^{\top}Je&\le W(J)\quad(e\in\mathcal B_{21}).
+\end{aligned}
+$$
+
+首截止仍有 $32$ 个负系数，最小值仍为 $Q(0)^{\top}\mathsf J_{21}Q(1)=-3499524$。新宽度在开区间严格小于旧宽度，故每个新质量均严格减小；固定 $J$ 时，$W_{\mathrm{new}}(J)<W_{\mathrm{old}}(J)$，因为求和系数非负且至少一个为正。这不推出完整误差的单调性：中点与混合项也在变化。精确算术给出
+
+$$
+W(\mathsf J_{21})<\frac{17764737}{20000000},\qquad
+W(\mathsf J_{8192})<\frac{2109989}{2500000},\qquad
+W(\mathsf J_{512})<\frac{42259479}{50000000}.
+$$
+
+后两个核的全部系数均大于 $47/25$，这是计算结果，不能从 Gram 正定性推断。下面仍使用对有符号核有效的 $W$，不声称绝对系数界可取到。
+
+对有限段，取 $N=8192$，$d_M=y_M-y_N$。先展开完整二次型，再用 $A\preceq A_N+(B/N)I$ 与 $A^{-1}\preceq\mathsf J_N$。混合项恰为 $-2d_M^{\top}e$，所以
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&\le W(\mathsf J_N)+d_M^{\top}A_Nd_M
+ +\frac BN\lVert y_M\rVert^2
+ +2\sum_i\omega_i|(Z^{\top}d_M)_i|,\\
+\mathcal F_M(e)&<\frac{98869819}{100000000}
+ \quad(21\le M\le511,\ e\in\mathcal B_{21}).
+\end{aligned}
+$$
+
+逐个核对全部 $491$ 个有理预算；仅将 $W(\mathsf J_N)$ 向上舍入到上述有理界后，最大预算唯一出现在 $M=21$，严格位于 $(0.98869818,0.98869819)$。这没有识别真实误差的最大值，也没有省略混合项。
+
+无限段先使用本页的变分不等式及逆序；它们不要求各个核系数逐项单调：
+
+$$
+\mathcal F_M(e)\le e^{\top}\mathsf J_Me+y_M^{\top}(A-A_M)y_M
+ \le W(\mathsf J_{512})+\frac BM\lVert y_M\rVert^2
+ \quad(M\ge512,\ e\in\mathcal B_{21}).
+$$
+
+要统一控制这里的范数，将整个逆矩阵区间居中。令
+
+$$
+\begin{aligned}
+L_0&=(A_{16384}+(B/16384)I)^{-1},&
+\mathcal D_0&=\mathsf J_{512}-L_0,\\
+\Delta_M&=\mathsf J_{512}-\mathsf J_M,&
+0&\preceq\Delta_M\preceq\mathcal D_0,\\
+R_0&=\max_i\sum_j|\mathcal D_{0,ij}|,&
+\mathcal D_0&\preceq R_0I,\\
+y_c&=\mathsf J_{512}\widehat q-\tfrac12\mathcal D_0\widehat q,&
+\lVert y_M-y_c\rVert^2&\le\tfrac{R_0}{4}
+ \widehat q^{\top}\mathcal D_0\widehat q.
+\end{aligned}
+$$
+
+严格逆序使 $\mathcal D_0$ 正定。置 $C_0=\mathcal D_0^{-1/2}\Delta_M\mathcal D_0^{-1/2}$，则 $0\preceq C_0\preceq I$，从而 $(C_0-I/2)^2\preceq I/4$。将它作用于 $\mathcal D_0^{1/2}\widehat q$，再用 $\mathcal D_0\preceq R_0I$，即得最后一行；这里不假设 $\Delta_M$ 与 $\mathcal D_0$ 交换。
+
+精确向外比较给出
+
+$$
+\begin{aligned}
+B&<\frac{7653857}{500000},&R_0&<298,&
+\widehat q^{\top}\mathcal D_0\widehat q&<\frac{470317}{100000000},\\
+\lVert y_c\rVert&<\frac{1731}{1000},&
+\sqrt{298\cdot\frac{470317}{100000000}}&<\frac{11839}{10000},\\
+\lVert y_M\rVert&<\frac{1731}{1000}+\frac{11839}{20000}
+ =\frac{46459}{20000}\quad(M\ge512).
+\end{aligned}
+$$
+
+若直接从 $512$ 使用这个统一范数，只得到充分上界 $103067793999642617/102400000000000000\in(1.00652142,1.00652143)$。这是估计的余量，不是端点反例。保持同一个锚在 $512$ 的逆区间，单独覆盖短过渡段：
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&\le W(\mathsf J_{512})+\frac BM
+ \lVert\mathsf J_M\widehat q\rVert^2<0.94182110\\
+ &\hspace{28mm}(512\le M\le575,\ e\in\mathcal B_{21}).
+\end{aligned}
+$$
+
+这 $64$ 个精确比较使用直接 Gram 求解；将锚点上界向上舍入到 $42259479/50000000$ 后仍成立。不需要新中点或另一枚更深的 Gram 矩阵。对剩余全部截止，较小的 $1/M$ 因子使相同逆区间足够：
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&<\frac{42259479}{50000000}
+ +\frac{7653857}{500000M}\left(\frac{46459}{20000}\right)^2\\
+ &\le\frac{113886220623642617}{115200000000000000}
+ <0.98859567<\frac{98869819}{100000000}\\
+ &\hspace{28mm}(M\ge576,\ e\in\mathcal B_{21}).
+\end{aligned}
+$$
+
+因此 $491+64=555$ 个有限预算与无限尾部覆盖每个整数 $M\ge21$。代入实际误差 $q-\widehat q\in\mathcal C_{21}\subseteq\mathcal B_{21}$，便得到同样严格的真实平方方向误差界。
+
+两种精确算法核对全部四十个矩、一百三十九个幂矩及正质量、首截止全部 $19321$ 个核系数、$512$ 与 $8192$ 的完整核、全部 $555$ 个有限预算及居中尾界输入。幂基积分、原生有理 Gram 求和、求逆及秩一逆更新，与分圆递归、二项倒数和、插值与移位矩、公共分母 Gram 求和及逐截止重新进行的无分数正 LDL 求解一致；所有 Bareiss 除法精确、枢轴为正、求解残差为零。这是同一工作者的两种算法，不是独立算术评审或 Lean 验证；解析恒等式、可测归属与矩阵不等式由上述手工证明负责。
+
+这个固定二十一函数仿射空间中的证书不提供随维数增长的密度极限，也不比较新旧中点的真实误差。先前一次包络的端点障碍仍然成立；三次修复通过重新定义包络及中点取得完整误差界，没有消除首截止核的符号变化。下面恢复十四函数的对象，完成其先前开始的有限预算与无限尾部证明。
 
 ## M.8.7.4 有限 Gram 块与全部无限尾部
 

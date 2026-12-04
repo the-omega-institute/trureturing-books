@@ -140,7 +140,22 @@ $$
 固定 $r=x/y$，把代价写成一个分子除以 $(1-r)y^3$。分子随实际外深度 $ty$ 变化，分成锚点项、内侧读数项和外侧读数项。把锚点容差置零，已有的径向比较控制后两项。对锚点项的根式差作有理化。只要两次比较的外深度都至多为 $1/2$，两个倒数根式和之差便有与 $1-r$ 成正比的一致上界。这个上界控制了锚点项的下降，因此保留整个代价的不等式。完整证明由 Lean 内核检查。
 :::
 
-区间 $0<t\le1/2$ 是统一的充分范围。外侧容差更紧时的确切转折仍待确定。
+区间 $0<t\le1/2$ 是统一的充分范围。
+
+::: {.theorem #thm-app-m-nyman-weighted-outer-transition title="最优设计的唯一性与外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition"}
+在同一三点反演问题中，设 $\alpha,\gamma\ge0$ 且 $\beta>0$。对每个 $0<t\le1$，代价在 $0<x<y\le1$ 上有唯一的最优设计。记 $v_*$ 为尺度 $1$ 的最优设计的实际外深度。则尺度 $t$ 的最优设计的实际外深度满足
+$$
+ty=\min(t,v_*).
+$$
+:::
+
+::: proof
+对两个实际正深度分别作代换 $tx=a(2-a)$、$ty=b(2-b)$，得到 $0<a<b\le1$。节点间距分解为 $(b-a)(2-a-b)$。去掉各固定尺度共有的正因子 $t^3$ 后，代价的各项是非负容差乘以正的商。各商的对数都是凸函数。内侧读数项的分母同时含 $a$ 和 $b-a$。两个不同的设计之间，至少有一个因子的值发生变化。该因子的负对数在线段上给出严格凸性不等式。$\beta>0$ 保证总代价也严格凸。
+
+尺度上限在新坐标中只约束 $b$ 的上界。如果尺度 $1$ 的最优点满足这个上界，它仍是唯一的最优点。如果它超过上界，严格低于上界的任一候选点都能沿直线朝尺度 $1$ 的最优点移动到上界，并严格降低代价。因而最优外深度等于可用深度和 $v_*$ 中较小者。完整证明由 Lean 内核检查。
+:::
+
+当 $\alpha\le\gamma$ 时，$v_*=1$。当 $\gamma<\alpha$ 时，半尺度定理和尺度 $1$ 的端点排除共同给出 $1/2\le v_*<1$。此时直到 $t=v_*$，最优外深度都取允许的最大值。再增大 $t$，最优采样的两个实际深度都保持在尺度 $1$ 的最优设计。$v_*$ 随容差变化的显式公式仍待确定。
 
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -273,6 +288,87 @@ $$
 对每个 $0<r<1$，用上面的部分分式积分取 $a=1$、$b=1/r$，得到 $\int_0^\infty K_r(v)\,dv=\pi/2$。令 $C_k=2^{k+2}(k+2)$。当 $x\le1/2$ 时，分别比较两个倒数幂，把 $(1-x)^{-(k+1)}-F_{p,x}(v)$ 夹在零和 $C_k(pv)^2/(1+(pv)^2)$ 之间。再用 $K_r(v)\le2/(1+v^2)$，把被积函数的误差控制在 $2C_kp^2/(1+(pv)^2)$ 以内。积分误差至多为 $\pi C_kp$，对所有 $0<r<1$ 一致。
 
 在 $x=pq$ 处，$x^{k+2}/N\to0$，所以导数最终为正。在每个固定的 $x\in(0,1/2)$ 处，$N I_\varepsilon(x)$ 趋于严格正的极限，导数最终为负。严格递减性迫使零点趋于零。在零点处，极点与积分的归一化极限分别为 $4(k+1)$ 和 $2$，二者的比给出所求尺度。将该尺度用于自由节点的聚拢律时，聚拢估计仍对每个固定的 $B_\varepsilon$ 使用其对应的误差常数。
+
+**变化间距积分的首项修正。** 仍令 $N=pq(p+q)$，假定 $q\to0$ 且最终有 $0<p<q$。对固定自然阶数 $k$ 和趋于 $\xi<1/2$ 的深度 $x=x(\varepsilon)$，有
+$$
+\frac{2(1-x)^{-(k+1)}-NI_\varepsilon(x)}{pq}
+\longrightarrow
+2\left[2(1-\xi)^{-(k+1)}+(k+1)(1-\xi)^{-(k+2)}\right].
+$$
+这里的 $I_\varepsilon(x)$ 包含原残商积分的系数 $4/\pi$。 [归一化积分的首项修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction)
+
+从光滑谱因子在 $u=0$ 的值中减去它在 $u$ 处的值，所得差可写成 $u^2$ 乘一个在零处连续的因子。把两个倒数幂的差写成有限几何和，得到该连续因子在零处的值 $2(1-x)^{-(k+1)}+(k+1)(1-x)^{-(k+2)}$。令 $u=qw$，并继续记 $r=p/q$。除去 $pq$ 后，积分的带权核为
+$$
+\frac{(1+r)w^2}{(r^2+w^2)(1+w^2)}.
+$$
+它的半轴积分仍是 $\pi/2$。部分分式把它写成两个可积倒二次项之差除以 $1-r$。对所有 $0<r<1$，它都不超过 $2/(1+w^2)$。从连续因子中减去其极限值后，可以用这个共同的可积界取极限，因而允许 $r$ 趋零、趋一或在区间内振荡。
+
+在区间 $(0,1-q^2)$ 内取任意最终存在的导数零点族 $z_\varepsilon$。偶数阶导数在该区间严格为负，所以存在这样的零点已推出 $k$ 为奇数。首项尺度使 $z_\varepsilon\to0$，而 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$ 给出
+$$
+\frac{2(1-z_\varepsilon)^{-(k+1)}-NP_\varepsilon(z_\varepsilon)}{pq}
+\longrightarrow 2(k+3).
+$$
+这个修正保留零点处的实际深度和极点项。 [零点处的极点平衡修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction)
+
+**零深度积分的下一阶系数。** 取三个上部深度 $1,1-p^2,1-q^2$，令 $q\to0$ 且最终 $0<p<q$。固定自然阶 $k$，写 $n=k+3$、$N=pq(p+q)$。在求值深度 $x=0$，设 $A(u)=[(u^2+p^2)(u^2+q^2)]^{-1}$、$r(u)=(1+u^2)^{-1}$。实际预解核积分是 $I(0)=(4/\pi)\int_0^\infty A(u)r(u)^n\,du$。
+
+半轴上 $A$ 的质量为 $\pi/(2N)$。代换 $u=pq/v$ 给出 $u^2A(u)$ 的质量为 $\pi/[2(p+q)]$。令 $H_n(u)=\sum_{j=1}^n(n+1-j)r(u)^j$。恒等式 $r(u)^n=1-nu^2+u^4H_n(u)$ 把前两项精确分离。于是
+
+$$
+\frac{NI(0)-2+2npq}{N}
+=\frac4\pi\int_0^\infty u^4A(u)H_n(u)\,du
+\longrightarrow
+2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
+$$
+
+对每个 $u>0$，因子 $u^4A(u)$ 从 $[0,1]$ 内趋于一。余项 $H_n$ 被可积函数 $n(n+1)r/2$ 控制，因此间距比 $p/q$ 不必收敛。用 $u^2$ 作变量代换后，$r^{j+1}$ 的积分等于 $\tfrac12 B(\tfrac12,j+\tfrac12)$，即 $(\pi/2)\binom{2j}{j}/4^j$。例如 $k=0$ 时，系数为 $2(3+2/2+3/8)=35/4$。[Beta 积分](https://dlmf.nist.gov/5.12.E3) · [三节点推导](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [零深度积分的冻结定理](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+
+把间距增至固定的 $L\ge1$ 个，以上因式分解仍然成立。令 $p_i=p_i(\varepsilon)$ 随 $\varepsilon\downarrow0$ 逐个趋零，保留 $n=k+3$。在 $s=u^2$ 处，记 $T_{n,L}(s)=\sum_{h=0}^{L-1}(-1)^h\binom{n+h-1}{h}s^h$，并写 $v=(1+s)^{-1}$。带符号的余项有如下正系数展开
+$$
+(-1)^L\bigl[v^n-T_{n,L}(s)\bigr]
+=s^L H_L(v),\qquad
+H_L(v)=\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}v^{j+1}.
+$$
+$L=1$ 时这是有限几何和。由 Pascal 恒等式和 $sv=1-v$ 可作望远镜求和，得到 $sH_{L+1}+H_L=\binom{n+L-1}{L}$，正好扣去下一个 Taylor 项。令 $A_\varepsilon(u)=\prod_i(u^2+p_i^2)^{-1}$。同一个 $s^L$ 给每个因子分配一个 $u^2$，得到 $0\le u^{2L}A_\varepsilon(u)\le1$。该乘积对每个 $u>0$ 趋于一。$H_L(r(u))$ 是正系数的可积矩之和，所以支配收敛给出
+$$
+\frac4\pi\int_0^\infty u^{2L}A_\varepsilon(u)H_L(r(u))\,du
+\longrightarrow
+2\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}\frac{\binom{2j}{j}}{4^j}.
+$$
+取 $L=2$ 时，首个二项系数就是上文的 $n-j$。取 $L=3$ 与 $k=0$ 时，极限为 $63/4$。这个零深度积分允许间距重合或以各自速率趋零。把积分认作插值余项时，仍须满足所用差商的互异节点条件或给出合流解释。 [有限间距补偿的冻结定理](https://github.com/the-omega-institute/trureturing/blob/f130a87cb8e5ee6630f01e4048962013fce2760b/D5/S3/Analytic/ShiftedXiPoisson/NymanMultipleGapCompensation.lean#L169)
+
+**在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
+$$
+G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
+D_a=2a^{-m}+ma^{-m-1},\qquad
+H_a(s)=\frac{G_a(s)-G_a(0)+sD_a}{s^2}\quad(s>0).
+$$
+$D_a=-G'_a(0)$。把 $G_a(u^2)=G_a(0)-u^2D_a+u^4H_a(u^2)$ 代入实际积分 $I_\varepsilon(x)$，前两项分别用 $A$ 和 $u^2A$ 的半轴积分消去，得到
+$$
+\frac{NI_\varepsilon(x)-2(1-x)^{-m}+2pqD_{1-x}}{N}
+=\frac4\pi\int_0^\infty u^4 A(u)H_{1-x}(u^2)\,du
+\longrightarrow \frac4\pi\int_0^\infty H_{1-x_0}(u^2)\,du.
+$$
+
+为使估计对变化的 $x$ 一致，在 $a\ge1/2$ 上取 $B_m=2^m[6+8m+4m(m+1)]$。当 $0<s\le1$，Taylor 定理给出 $0\le H_a(s)\le B_m/2$，因为 $0\le G_a''(s)\le B_m$。当 $s\ge1$，由 $G_a(s)\le G_a(0)$ 得 $H_a(s)\le D_a/s$，且 $2D_a\le B_m$。两段合成 $0\le H_a(u^2)\le B_m/(1+u^2)$。对每个 $u>0$，$u^4A(u)$ 从 $[0,1]$ 内趋于一，支配收敛便可用于任意允许的间距比。 [实际深度的积分极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit)
+
+对奇数阶 $k$ 的实际零点 $z_\varepsilon$，已有首项尺度给出 $z_\varepsilon\to0$，精确平衡给出 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$。把上式中的 $x$ 取为 $z_\varepsilon$，积分换成极点项，两个扣除项仍取实际深度。此时极限积分化为上一段的有限二项和。这给出在零点处读出的二阶系数。[实际零点处的极点平衡](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit)
+
+若只把首项系数 $D_{1-x}$ 换成 $D_{1-x_0}$，商式增加 $2(D_{1-x_0}-D_{1-x})/(p+q)$。$x\mapsto D_{1-x}$ 在 $x_0$ 的导数为 $2m(1-x_0)^{-m-1}+m(m+1)(1-x_0)^{-m-2}>0$，故保持相同极限恰要求 $x-x_0=o(p+q)$。例如 $x_0=0$、$x=\sqrt q$、$p=q^2$，则改用固定首项系数会使商式趋于负无穷。
+
+**二阶修正把零点移向何处。** 保持间距趋零的条件，固定奇数阶 $k$，取 $d=k+2$、$\lambda=N^{1/d}$ 和 $c=(2m)^{1/d}$。前文的 $P_\varepsilon(x)$ 是重标度前的极点项，写 $\widetilde P_\varepsilon(x)=x^dP_\varepsilon(x)$。保留完整的极点项，并在变化的求值深度保留积分的前两项，
+$$
+B_\varepsilon(x)=2(1-x)^{-m}-2pqD_{1-x},\qquad
+F_\varepsilon(y)=y^dB_\varepsilon(\lambda y)-\widetilde P_\varepsilon(\lambda y).
+$$
+对所有充分小的正 $\varepsilon$，$F_\varepsilon$ 在 $[c/2,3c/2]$ 中恰有一个零点 $w_\varepsilon$。两端的函数值分别趋于 $2(y^d-c^d)$ 在相应端点的值，符号相反。这个区间上，极限导数 $2dy^{d-1}$ 有严格正的统一下界。重标度后的极点项关于 $x$ 是仿射函数。$F_\varepsilon$ 的导数在 $(0,0,0,y)$ 附近关于 $p,q,\lambda,y$ 连续，因此由区间的紧性可得到整个区间上的正下界。 [截断平衡的唯一根](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L225)
+
+若 $z_\varepsilon$ 最终是深度 $1,1-p^2,1-q^2$ 所对应的 $k$ 阶残商导数在 $(0,1-q^2)$ 中的零点，则它相对 $\lambda w_\varepsilon$ 的位移满足
+$$
+\frac{z_\varepsilon-\lambda w_\varepsilon}{\lambda N}
+\longrightarrow -\frac{cC_k}{2d},
+$$
+其中 $C_k$ 为上文的零深度系数。首项尺度给出 $z_\varepsilon/\lambda\to c$。由截断根方程，$w_\varepsilon^d=\widetilde P_\varepsilon(\lambda w_\varepsilon)/B_\varepsilon(\lambda w_\varepsilon)\to2m$，因此 $w_\varepsilon$ 也趋于 $c$。在 $y=z_\varepsilon/\lambda$ 处，中心化修正给出 $F_\varepsilon(y)/N\to-c^dC_k$。对 $F_\varepsilon(y)$ 与 $F_\varepsilon(w_\varepsilon)=0$ 之差应用中值定理，两点之间的导数趋于 $2dc^{d-1}$，相除即得位移。由于 $C_k$ 为正，实际零点最终位于 $\lambda w_\varepsilon$ 下方。这个比较允许间距比 $p/q$ 以任意方式变化。 [奇数阶实际零点的带符号位移](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L343)
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 

@@ -4,6 +4,9 @@
 
 Everything below is a **manual derivation, not formalized in Lean**. Retain $P_k,R_k,S_{15},H_{15}^{\pm}$, the quadrature kernel $K$ and polynomials $G^{\pm}$ from the preceding page's factor-by-factor proof; its [complete definitions and reciprocal bounds](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k14-signed-kernel) supply the analytic inputs. Each dimension and enclosure has a newly defined midpoint; earlier certificates and obstructions retain their own objects. These fixed-dimensional bounds do not prove growing-dimensional Nyman density, zero simplicity or an independent RH route; the derivation does not use the separate frozen classical RH theorem.
 
+
+For the returning pointwise sign change with twenty-one functions, subunit anchor control over the whole error box and a complete endpoint obstruction, see the [integrated signed-cost comparison](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k21-signed-obstruction). Its [cubic reciprocal repair](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k21-cubic-certificate) retains the kernel sign change while bounding complete squared direction error below $0.98869819$ for every $M\ge21$. Both comparisons preserve every proof here at its own midpoint.
+
 ## M.8.7.6 Sixteen functions: retain mixed terms in a complete inverse sandwich {#sec-appm-nyman-k16-complete-sandwich}
 
 Adding the sixteenth function restores positivity of the entire first-cutoff kernel, but estimating anchor energy and the Gram tail separately still loses precision. Expanding the complete error within one finite inverse sandwich retains the interaction between the midpoint and the tail. The resulting certificate bounds complete squared direction error below $24/25$ for every integer $M\ge16$ and every allowed measurable shared error. This is a **manual derivation, not formalized in Lean**.
