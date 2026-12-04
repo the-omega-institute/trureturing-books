@@ -352,7 +352,7 @@ $$
 
 记 $P(x)=\prod_j(x-x_j)$。端点预解式的余子式表明，谱函数 $F$ 的复交叉端口振幅为 $e^{-i\phi}\sum_j(1+88^2x_j^2)F(x_j)/P'(x_j)$ 的一个正倍数。记 $|F(x_j)|\le1$ 时振幅模长的最优值为 $G_*$，取 $P'(x_j)$ 的交替符号即可达到最优。依次相干施加四个移位凯莱因子 $C_{a,b}(x)=(x-a+ib)/(x-a-ib)$ 后再压缩到端口。中心与宽度的四组设置取 $(0.479723,0.050292)$、$(0.634369,0.126901)$、$(0.742948,0.031437)$、$(0.931137,0.011379)$。即使每组的中心与宽度各有至多 $10^{-5}$ 的独立绝对误差，所得增益仍大于 $0.99998G_*$。三个因子的乘积即使允许逆因子与共同相位，增益也不能超过 $0.9997663G_*$。其相位对齐后的实部分子至多为六次多项式，而八个贡献若都按交替符号同向加强，便需要七次变号。
 
-在归一化端口 Gram 模型的一条非极点纬线上，绕轴转四分之一圈，带标记的轴向布居保持不变。共用相位参考与实际因子设置时，两个正交分量合成的复振幅从 $g$ 变为 $-ig$，相距 $\sqrt2|g|$。上述增益界要求有限生成元已标定，并能读取这两个分量。[因子数推导、区间界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270441655)
+在归一化端口 Gram 模型的一条非极点纬线上，绕轴转四分之一圈，带标记的轴向布居保持不变。共用相位参考与实际因子设置时，两个正交分量合成的复振幅从 $g$ 变为 $-ig$，相距 $\sqrt2|g|$。上述增益界要求有限生成元已标定，并能读取这两个分量。在[互补功率的三窗算例](appendix-h-four-spectrum-clock-readings.md#ou-three-window-complementary-power)中，一个贯穿三窗的标架让窗外功率保有取向。 [因子数推导、区间界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270441655)
 
 **调整两档抖动耦合（算例，`MODEL / ARGUED / CERT`）。** 给同端点等长的一次与两次直角路线分别指定投影 $WW^*/10$ 与它的复共轭，其中 $W$ 的四行是 $(2,1),(2,-1),(1,-2i),(1,2i)$。记忆标签选择该投影或其正交补，再除以二得到密度。用 [@thm-ou-ch03-imported-rh] 提供临界线输入，取首两个正零点纵坐标 $\alpha,\beta$，置 $k=\beta-\alpha$，四级生成元为 $A=\operatorname{diag}(\alpha,-\alpha,\beta,-\beta)$。[纵坐标证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time) · [等长直角路线](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)
 
