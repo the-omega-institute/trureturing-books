@@ -249,6 +249,24 @@ $$
 
 接续阅读[固定耗时下的闭合门字](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops)。
 
+<a id="ou-recurrent-exchange-phase-estimate"></a>
+
+**用一个固定交换设置分辨等时路线。** `MODEL / ARGUED` 取[等时等主角、轴向输运不同的两路](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)，在超静态时空中以同一恒定亚光速同步行进。取端点法线所定的直达切向量，在它的垂面选定共同的有向标准正交基 $e,f$。闭路输运 $U_R$ 在这对基上的分量为 $\chi_R=(\langle f,U_Re\rangle-\langle e,U_Rf\rangle)/2$。假设有两条 Petersson 正交归一的提升态 $e_0,e_1$ 可相干制备，共用相位基准。提升态的配对依据见 [§3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)。将路线相位 $\theta_R=g\chi_R$ 标定为相差 $\pi/3$，分析器按两相位的中点正交标定，取单位可见度。端点、两种经过时间、闭路主角及零点实部读数相同。
+
+沿用 [C.8 帐篷窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，取 $h=1/128$ 及 [@thm-ou-ch03-imported-rh] 的全谱，按重数赋予带符号纵坐标权 $H(\gamma)=h\operatorname{sinc}^2(h\gamma/2)$，以 $Z=\sum_\gamma H(\gamma)$ 归一化。两臂 $\Gamma_1,\Gamma_2$ 有同一边缘律，耦合任意但两路共用。设 $F(s)=\mathbb E e^{is\Gamma}$，取 $s_1=m\log2+t$、$|t|\le2^{-40}$、$s_2=\log5$，令 $a=s_1\Gamma_1,b=s_2\Gamma_2$。制备
+
+$$
+\frac{(e_0+r_Re^{ia}e_1)\otimes(e_0+e^{ib}e_1)}2,
+$$
+
+其中单位路线因子满足 $r_2-r_1=1$。向 $(e_1\otimes e_0+e_0\otimes e_1)/\sqrt2$ 投影，其他结果合并为一位。点击率差的绝对值为 $|\mathbb E\cos(a-b)|/4$，连续锁定第一臂时为 $|F(\log5)|/4$。任意共用耦合下，解除锁相引起的余弦均值改变量至多 $\|e^{ia}-1\|_2$。
+
+由帐篷显式公式，$19/10<Z<7/2$，且 $-1<\sum_\gamma H(\gamma)\cos(\gamma\log5)<-311/512$，故 $|F(\log5)|>311/1792$。小延迟满足 $1-F(t)\le(5/3)(|t|/h)(\log(1/|t|)+9)$（$0<|t|\le h/2$）。对 $0\le t\le2^{-40}$ 平均后利用 sinc 尾部界，在 $|\gamma|>2^{41}$ 的质量小于 $185/12884901888$。
+
+保留绝对高度至多 $2^{41}$ 的正权纵标，设不同正纵标数为 $M$。把每个相位圆周等分成 $4096$ 格。两个整数倍 $\log2$ 的相位向量位于同一个乘积格时，其差 $m\log2$ 的保留相位距零至多一格。对前 $n$ 个整数倍，同格无序对至少 $(n^2/4096^M-n)/2$，每个差至多出现 $n$ 次，故良好正整数 $m$ 的下密度至少 $1/(2\cdot4096^M)$。负纵标由共轭共享此界。结合截尾与时偏，小延迟范数估计给出 $\|e^{ia}-1\|_2<69/40960$。于是点击率差超过连续锁相间隔的 $99\%$，并严格大于 $30789/716800$。
+
+回归时滞的选择有实质作用。在 $s_1=s_2=\log5$、零时偏和独立耦合时，任意固定分析角的最佳间隔至多为 $|F(\log5)|^2/4$，只保留不到 $10/19$ 的理想锁相间隔。参见 [C.7.2 单路可见度的回归](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity)。具体可用的回归时滞以及交换控制的自守实现仍是开放问题。 [回归推导与有理界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323605269)
+
 先由终点读数反演两段推进，再从瞬时转向过渡到光滑操纵的时限。 [重逢中的标架输运与光滑转向](ch03-lorentz-reunion-and-smooth-steering.md)
 
 ## 有理钟速与分段次序的有符号矩
