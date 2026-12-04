@@ -553,7 +553,7 @@ $$
 
 最优性的证书比较 $p,q$ 在二次多项式空间上的平方读数矩阵。对候选规则，最小广义特征值 $\lambda$ 决定误差 $1-\lambda$，另一端特征值小于 $2-\lambda$。取最小特征向量对应的平方多项式 $P^2$，用 $L(x)=\alpha+\beta x^2+kc(x)$ 在 $x_1,x_2$ 及远节点 $u$ 插值，其中 $u=x_{94}$ 或 $1$。证书给出 $k>0$ 与剩余量 $R=L-P^2$ 在其余允许节点为正，并有 $R(x_4)>R(x_3)>0$。取期望后，超过要求的可见度每单位至少增加 $R(x_3)/E_p[P^2]$ 的误差下界，放进第二格的权重还须再付 $(R(x_4)-R(x_3))/E_p[P^2]$。这给出第二格为空的严格理由。 [广义特征值与插值证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
 
-### 用八次相位读数估计载波虚部 {#ou-three-shift-carrier}
+## 用八次相位读数估计载波虚部 {#ou-three-shift-carrier}
 
 `MODEL / ARGUED` 取 $H=2^{207}$，将 $H<\gamma\le2H$ 的正零点按重数投到 $\phi=4\gamma\log2\bmod 2\pi$，每次出现赋权 $2\pi/H$，得到质量为 $C$ 的测度 $\mu$。经典 RH [@thm-ou-ch03-imported-rh] 给出 $x^\rho/\sqrt{x}=e^{ik\phi}$，其中 $x=2^{4k}$。用 C.1 的估计相减并归一化，矩 $S_k=\int e^{ik\phi}\,d\mu$ 满足 $|S_k+(\log2)4^{-k}|<2^{-120}$，$1\le k\le23$。
 

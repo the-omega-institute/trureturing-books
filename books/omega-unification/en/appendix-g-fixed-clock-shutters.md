@@ -553,7 +553,7 @@ Because $c$ vanishes at the first two nodes and $c(x_4)>c(x_3)>0$, the maximum v
 
 The optimality certificate compares the $p$ and $q$ square-reading matrices on the space of quadratic polynomials. For the candidate rule the least generalized eigenvalue $\lambda$ gives the error $1-\lambda$, and the largest is below $2-\lambda$. For the square $P^2$ corresponding to the least eigenvector, interpolate it by $L(x)=\alpha+\beta x^2+kc(x)$ at $x_1,x_2$ and the farthest node $u$, where $u=x_{94}$ or $1$. The certificate gives $k>0$ and a positive remainder $R=L-P^2$ at all other admissible nodes, with $R(x_4)>R(x_3)>0$. Taking expectations raises the error lower bound by at least $R(x_3)/E_p[P^2]$ per unit of visibility above the requirement, with an additional $(R(x_4)-R(x_3))/E_p[P^2]$ per unit assigned to the second cell. The second cell is therefore empty at the optimum. [Generalized eigenvalue and interpolation certificate](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
 
-### Estimating the imaginary carrier from eight phase readings {#ou-three-shift-carrier}
+## Estimating the imaginary carrier from eight phase readings {#ou-three-shift-carrier}
 
 `MODEL / ARGUED` Take $H=2^{207}$. Map the positive ordinates $H<\gamma\le2H$, with multiplicity, to $\phi=4\gamma\log2\bmod 2\pi$. Give each occurrence weight $2\pi/H$, yielding a measure $\mu$ of mass $C$. Classical RH [@thm-ou-ch03-imported-rh] gives $x^\rho/\sqrt{x}=e^{ik\phi}$ at $x=2^{4k}$. Subtracting the two cutoff estimates from C.1 and normalizing gives $|S_k+(\log2)4^{-k}|<2^{-120}$ for $1\le k\le23$, where $S_k=\int e^{ik\phi}\,d\mu$.
 
