@@ -216,7 +216,7 @@ $$
 
 ## 只测两端会错过哪一段素数相位？ {#ou-four-multiple-endpoint-only}
 
-`MODEL` 固定一个素数 $p$，从黎曼 $\zeta$ 函数的非平凡零点高度 $0<\gamma\le T$ 中按重数均匀取样，读出相位 $x=\{\gamma\log p/(2\pi)\}$。当 $|mx-j|>t$ 对 $m=1,2,3,4$ 和所有整数 $j$ 都成立时，相位才通过。仪器把同一个起始相位向前平移预设的 $d$ 圈。比较两端都通过与闭线段上每一点都通过。若 $x+d>1$，两种实验都判未通过，分母始终为按重数计的 $N(T)$。[上游 `clearance_volume` 的连续扫描及零位移长度](https://github.com/the-omega-institute/trureturing/blob/7e4de48a511d408669e5e0ffe7256794091e932f/D5/S3/Observer/Conditioning/FourMultiplePhaseClearance.lean#L196-L203)
+`MODEL` 固定一个素数 $p$，从黎曼 $\zeta$ 函数的非平凡零点高度 $0<\gamma\le T$ 中按重数均匀取样，读出相位 $x=\{\gamma\log p/(2\pi)\}$。当 $|mx-j|>t$ 对 $m=1,2,3,4$ 和所有整数 $j$ 都成立时，相位才通过。仪器把同一个起始相位向前平移预设的 $d$ 圈。比较两端都通过与闭线段上每一点都通过。若 $x+d>1$，两种实验都判未通过，分母始终为按重数计的 $N(T)$。[上游 `clearance_volume` 的连续扫描及零位移长度](https://github.com/the-omega-institute/trureturing/blob/7e4de48a511d408669e5e0ffe7256794091e932f/D5/S3/Observer/Conditioning/FourMultiplePhaseClearance.lean#L210-L215)
 
 `ARGUED` 当 $0<t<1/7$ 且 $0\le d\le t/2+\min(t/6,(1-7t)/12)$，两端通过而整段未通过的起点总长度为 $2\max(0,d-t/2)$。把 $j/m$ 化为既约分数 $a/q$ 后，同心禁区中最宽的一条半宽为 $t/q$。四阶 Farey 邻点 $a/q,b/r$ 之间便留下长度 $(1-(q+r)t)/(qr)$ 的开放窗口。六个窗口的最短长度是 $(1-7t)/12$。内部禁区中，只有 $1/4$ 和 $3/4$ 附近的两条宽为 $t/2$，其余宽至少 $2t/3$，所以 $d\le2t/3$ 时跨不过它们。跨过闭禁区 $[u,v]$ 要有 $v-d<x<u$。相邻窗口各长至少 $d-t/2$，所以在所给步长范围内，这两条窄带各贡献 $\max(0,d-t/2)$，对应起点互不相交。于是步长不超过 $t/2$ 时两种判定一致，刚超过便会在正测度的起点上分歧。[原始区间推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7377421891) · [有理参数复算](#ou-four-multiple-endpoint-only-exact)
 

@@ -245,6 +245,23 @@ $$
 
 [腰部以外的倾斜接合障碍](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-nonwaist-obstruction)也适用于趋近尖点的路线族。
 
+### 角度搬运何时使两档热读数重合？ {#ou-waist-heat-jitter-transport}
+
+`MODEL` [实际边界的两条直角折行](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)沿用原定速度和等待，共享出发事件、抵达事件和固有时。两档带标签的 $\gamma^2$ 热分布在两路相同。把共同终点标架中的横向分量 $-1/10000$ 与 $0$ 分别标定为 $\sigma=+1$ 与 $-1$。在这个合成算例中，参考档与混合档恰好读取两个复均值
+
+$$
+\begin{aligned}
+X_{\mathrm{ref}}&=\sigma\,\mathbb E_\nu e^{-6i\delta},\\
+Y_{\mathrm{mix}}&=\frac{\sigma}{32}\,\mathbb E_\mu[e^{-6i\delta}-10^{-4}e^{2i\delta}].
+\end{aligned}
+$$
+
+每条路线可以独立拟合两档角抖动律 $\nu,\mu$，都支撑在 $[-\pi/6,\pi/6]$。预算约束同一路线两档输入之间的 $W_1(\nu,\mu)$，搬运代价是弧度角差的绝对值。这里读的是精确均值。若约束的是[输出报告律](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)的移动，须另按报告空间的代价求界。
+
+`ARGUED` 因可容许的律对集合是凸的，且路线只改变报告的正负，两路一旦共报，就可把两组拟合平均成零报告。可以再对称化抖动律，保留零均值并使 $W_1$ 不增。令 $F(\theta)=\cos(6\theta)$、$C(\theta)=\cos(2\theta)$、$k=10^{-4}$。在孔径内 $C\ge(3+F)/4$，由 $\cos(6\theta)=4C^3-3C$ 和 $1/2\le C\le1$ 得到。于是 $\mathbb E_\nu F=0$、$\mathbb E_\mu(F-kC)=0$ 蕴含 $(1-k/4)\mathbb E_\mu F\ge3k/4$。用 $F$ 的 $6$-Lipschitz 界，必有 $6(1-k/4)W_1\ge3k/4$。
+
+`ARGUED / NUM` 给上界只须搬运一个内点的质量。令 $u=\arctan(2726/10000)$、$v=\arctan(2633/10000)$、$G=F-kC$。参考档的绝对角在 $0,\pi/6,u$ 上分别取质量 $m,1-e-m,e$，混合档把 $u$ 处质量移到 $v$。取 $m=[1-e(1+F(u))]/2$，再由 $mG(0)+(1-e-m)G(\pi/6)+eG(v)=0$ 解出 $e$。三个质量均为正，各非零绝对角等分给正负两个符号，两复均值便同时为零。同符号耦合的成本 $e(u-v)$ 恰等于平均绝对角之差，因而就是 $W_1$。其值约为 $0.0000125045$ 弧度，故首次共报预算在 $0.00001250$ 与 $0.00001254$ 弧度之间。若只许绝对角取 $0,\pi/6$，两个零均值条件分别固定两档质量，预算须为 $(\pi/6)(3k/4)/(2-k/2)\approx0.0000196354$ 弧度。[角度搬运的推导和三点计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7325732077)
+
 ### 隐藏高度时最少需要几组成对点击？ {#ou-waist-indivisible-height-pairs}
 
 `MODEL` 每对曝光共用一个未报告的高度，给定高度和两次门地址后，两次点击独立。各方向的边际概率固定，因此双点击概率差等于协方差之差。把协方差除以平台路必保留时的对应协方差，移动路的目标为 $\rho T_{ij}$，平台路可用的是 $\mathbb E(a_i b_j)$。每个高度只容许一套取值于 $[0,1]$ 的因子。记 $u=t^2/(1+t^2)$、$\mu=\mathbb E u$、$\nu=\mathbb E u^2$。[隐藏高度与成对协方差](appendix-a-waist-equal-time-designs.md#ou-waist-mounting-time-tolerance)
@@ -399,6 +416,18 @@ $$
 1-2s+(s-2)s^4+e^2(1+s)(1-s)^4=0.
 $$
 对极限长度上限上的纯腿系数微分，导数符号由该多项式给出。如腰部经向中腿情形，其导数严格为负，在零和一两端的函数值异号。锐首项值是在 $s=s_e$ 和 $m=(1-s_e)^2$ 处的系数，可由严格设计逼近。系数沿 $e$ 严格增大，而 $R_{\mathrm{eff}}=h-1/(2\cos\lambda_0)$ 随 $|\lambda_0|$ 增大而减小，故锐值随绝对纬度严格降低。非零纬度趋近零时，极限为腰部经向中腿值 $(0.00209484,0.00209486)$ 内的数。零纬度使倾斜支可行，较大值落在 $(0.02032509493820270,0.02032509493820285)$。这些都是趋于正则点的路线族极限。
+
+## 无序四倍角的十八次镜像判别 {#ou-waist-unordered-weil-mirror}
+
+`MODEL` 取半径 $(\sqrt2-1)/2$ 的全测地圆腰球。两条路线有共同起终点，一转路的两段圆心角都是 $3b$，两转路依次走 $b,4b,b$，其中 $b=\pi/8$。在超静态直积度规中，两路等长、以同一恒定亚光速行进，接头瞬时转直角。每次在共同固有时比例 $x$ 处沿最短大圆弧闭回起点，在同一有向初始标架内作比较。取一转路与两转路闭路的有向面积同号的分支。若单位球面上的两面积为 $E_1(x),E_2(x)$，相对四倍角为 $a(x)=4(E_2(x)-E_1(x))$，镜像使其反号。[路线与逐时闭合](appendix-a-waist-equal-time-designs.md#ou-waist-mounting-time-tolerance)
+
+`ARGUED / CERT` 沿用 [@thm-ou-ch03-imported-rh] 和[加权谱制备](appendix-g-waist-spin-calibration.md#ou-waist-affine-preparation-moments)。在全部正纵标 $\gamma$ 上，以解析重数乘 $(1-x)^{19}$ 作归一权重，$x=\gamma^2/(1251.085994+\gamma^2)$。五个节点取前四个正纵标及任一个不低于第 $128$ 个的正纵标。以各 Lagrange 基多项式的谱平均为权重 $w_j$，便匹配零至四阶矩。假定目录所列前 $94$ 个正纵标都是单零点并穷尽 $225$ 以下的正纵标，这 $94$ 项和第 $128$ 项各自的目录误差至多为 $3\times10^{-9}$。用[完整一阶 Li 和](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum)及其[上界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one)包住遗漏质量，利用权重关于第五节点单调，在第 $128$ 节点与极限 $x=1$ 处夹住全部可选第五节点的权重。区间计算给出 $w_j>0$、$w_2>w_5$ 及 $17q<1<18(q-w_5)<18q<2$，其中 $q=1-w_1\approx0.05784$。[I.3 的 Weil 正求积](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-weil-model-nodes)
+
+每路每次用两档标定喉口读取输运线及其正交伴线。保留手性、路线与设置标签，每档内允许伴线互换。若输运方位为 $\theta$，首档的两个超额读数为 $15|\sin(2\theta)|/(34\pm16\cos(2\theta))$。第二档把 $2\theta$ 加上 $\beta$，其中 $(\cos\beta,\sin\beta)=(-7/25,-24/25)$。分别取两档的较小值，就得到折叠角 $u=4\theta$ 与 $u+2\beta$ 的读数。因 $\sin(2\beta)=336/625$，两折叠余弦共同确定 $u\bmod 2\pi$。两路相减得到相对相位，整批只保留相对相位的多重集，允许一个共同原点。[四项原始喉口读数](https://github.com/the-omega-institute/trureturing-books/blob/0a7e290f8e62443086eb84f811fb271e95591612/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#ex-ch30-four-labelled-throat-readings)
+
+`ARGUED` 两个相位 $a,b$ 的反射可由交换两角再共转实现。若各槽边际为 $w_j$，$n$ 槽中非首节点数的期望为 $nq$。所以 $n\le17$ 时，全取首节点的事件在两镜像中都以正概率发生，且容许误差下可以共报。十八槽时，设 $m=18w_5$，以概率 $m$ 放一对节点 $2,5$。另以总概率 $2-18q$ 放一个非首节点，以总概率 $18q-1-m$ 放两个相同的非首节点。这两类都按 $18w_2-m,18w_3,18w_4$ 的比例选节点 $2,3,4$。填入首节点补足十八槽，再均匀打乱。每个节点的期望计数为 $18w_j$，故各槽仍有同一边际，而且每批至少出现一个非首节点。
+
+`CERT` 单项喉口误差至多 $0.001$，批内相对安装的四倍角偏移两两相差至多 $0.01$ 弧度。两档折叠反演给出的相对相位差误差上界为 $653/7500$ 弧度，容许误差可依赖整批。若两个镜像能共报，必有一种配对使两批原相位对应项的和的极差不超过 $2(653/7500)<0.17414$ 弧度。将升序相位与降序相位配对能使此极差最小。在上述十八槽支撑上，用球面三角面积及第五节点所在末腿的单调性作区间比较，该最小极差大于 $0.17760$ 弧度。于是两镜像的容许报告支撑分离，在给定单槽边缘律下，十八是可以选取相关制备、对每一种允许误差都保证总体总变差为 $1$ 的最小批量。仪器须提供这种相关性。G.8.1 的[带高度标签的十八次反演](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-eighteen-zero-inversion)读取的是逐高度相位。[五点权重、两档标定与分离证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365138277)
 
 ## 等时路线的带噪读数 {#ou-route-noise-readouts}
 
