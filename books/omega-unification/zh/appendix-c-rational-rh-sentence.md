@@ -82,11 +82,11 @@ $$
 
 *由欧拉乘积形式推出黎曼猜想。* 设句子成立。对满足 $2^K>x$、$2^{K'}>x$ 的两个深度各用一次 $R_P$，再用 $\ell(x)\ge1$，得 $\bigl\lvert\frac{P_K}K-\frac{P_{K'}}{K'}\bigr\rvert\le\frac{2\,b(x)^3}{\lfloor\sqrt x\rfloor}$。对整数 $n\ge2$ 取 $x=2^{n-1}$，则 $b(x)=n$，每一对 $K,K'\ge n$ 都合格，右端是 $2n^3/\lfloor2^{(n-1)/2}\rfloor$，随 $n$ 趋于零。所以 $P_K/K$ 是柯西列，记极限为 $a_\infty$。固定 $x$ 并令 $K$ 增大，得 $\lvert a_\infty\,\ell(x)-P(x)\rvert\le b(x)^3/\lfloor\sqrt x\rfloor$（$x\ge2$）。取 $x=2^{30}$，右端是 $31^3/2^{15}<1$，而 $P(x)\ge2$，故 $a_\infty>0$。对实数 $y\ge2$ 取 $x=\lfloor y\rfloor$，则 $P(y)=P(x)$，$\lvert\ell(x)-\log_2y\rvert\le\frac3x$，于是 $P(y)=a_\infty\log_2y+O(\log^3y/\sqrt y)$，$\log P(y)=\log\log y+\log\frac{a_\infty}{\log2}+O(\log^2y/\sqrt y)$。取 $c_0=\log\frac{a_\infty}{\log2}$，由 $\log P-A$ 的界得 $r(y)=O(\log^2y/\sqrt y)$，第二式给出 $\Delta_\psi(y)=O(\sqrt y\log^3y)$。若 $\zeta$ 有零点 $\rho$ 满足 $1/2<\operatorname{Re}\rho<1$，取 $\sigma=(1/2+\operatorname{Re}\rho)/2$；上面用过的冻结偏离定理给出任意大的 $u$ 使 $\psi(u)-u>u^\sigma$，而 $\sqrt u\log^3u$ 除以 $u^\sigma$ 趋于零，矛盾。右半临界带内因此没有零点，同一条 [`golden_right_half_strip_implies_rh`](lean:D5/S3/Weil/ZetaBridge/RightHalfStripRiemannReduction.golden_right_half_strip_implies_rh) 给出黎曼猜想。这一方向没有用到 $a_\infty$ 的数值，也没有用到 C.13.4。
 
-*同一个量的三级。* $D_P(x,K)$ 的三个右端对应三级结论。第一级是有界：对每个整数 $x\ge2$ 与每个 $2^K>x$，$D_P(x,K)<27$；它只用 C.13.4 的两条直线与比值不等式。比值不等式里 $1+\delta_*=\frac{173}{28}$，它给出：$K'>K\ge7$ 时 $\frac{P_{K'}}{K'}$ 与 $\frac{P_K}K$ 之差的绝对值小于 $\frac{P_K}K\cdot\frac{173}{28K-173}$；上侧用 $\frac{K^2}{(K-1)(K-\delta_*)}-1<\frac{173}{28K-173}$，下侧用 $\frac K{K+1}\bigl(1-\frac{\delta_*}{K+1}\bigr)\bigl(1-2^{-K}\bigr)>1-\frac{173}{28K-173}$，两者都是 $K$ 的有理函数的直接比较。记 $b=b(x)$，则 $P_{b-1}\le P(x)\le P_b$，$b-1\le\ell(x)\le b$，$K\ge b$。设 $b\ge14$。上侧以 $b-1$ 为参照深度，$\ell(x)\frac{P_K}K-P(x)\le b\,\frac{P_K}K-P_{b-1}$ 小于 $\bigl(\frac{6173}{5000}+\frac9{b-1}\bigr)\bigl(1+\frac{173\,b}{28b-201}\bigr)$。下侧以 $b$ 为参照深度，$K>b$ 时 $P(x)-\ell(x)\frac{P_K}K\le P_b-(b-1)\frac{P_K}K$ 小于 $\bigl(\frac{6173}{5000}+\frac9b\bigr)\bigl(1+\frac{173(b-1)}{28b-173}\bigr)$，$K=b$ 时它不超过 $P_b/b$，仍在这个界内。两个界都随 $b$ 递减，$b=14$ 时小于 $27$，$b\to\infty$ 时趋于 $\frac{6173}{5000}\cdot\frac{201}{28}<9$。$b\le13$ 时对 $K\le22$ 逐对计算，对 $K\ge23$ 用两条直线把 $P_K/K$ 夹在 $\frac{2469}{2000}-\frac8{23}$ 与 $\frac{6173}{5000}+\frac9{23}$ 之间，再在两端核对，得 $D_P<6$。
+*同一个量的三级。* $D_P(x,K)$ 的三个右端对应三级结论。第一级是有界：对每个整数 $x\ge2$ 与每个 $2^K>x$，$D_P(x,K)<27$；它只用 C.13.4 的两条直线与那里的收敛速度：$K'>K\ge7$ 时 $\frac{P_{K'}}{K'}$ 与 $\frac{P_K}K$ 之差的绝对值小于 $\frac{P_K}K\cdot\frac{173}{28K-173}$。记 $b=b(x)$，则 $P_{b-1}\le P(x)\le P_b$，$b-1\le\ell(x)\le b$，$K\ge b$。设 $b\ge14$。上侧以 $b-1$ 为参照深度，$\ell(x)\frac{P_K}K-P(x)\le b\,\frac{P_K}K-P_{b-1}$ 小于 $\bigl(\frac{6173}{5000}+\frac9{b-1}\bigr)\bigl(1+\frac{173\,b}{28b-201}\bigr)$。下侧以 $b$ 为参照深度，$K>b$ 时 $P(x)-\ell(x)\frac{P_K}K\le P_b-(b-1)\frac{P_K}K$ 小于 $\bigl(\frac{6173}{5000}+\frac9b\bigr)\bigl(1+\frac{173(b-1)}{28b-173}\bigr)$，$K=b$ 时它不超过 $P_b/b$，仍在这个界内。两个界都随 $b$ 递减，$b=14$ 时小于 $27$，$b\to\infty$ 时趋于 $\frac{6173}{5000}\cdot\frac{201}{28}<9$。$b\le13$ 时对 $K\le22$ 逐对计算，对 $K\ge23$ 用两条直线把 $P_K/K$ 夹在 $\frac{2469}{2000}-\frac8{23}$ 与 $\frac{6173}{5000}+\frac9{23}$ 之间，再在两端核对，得 $D_P<6$。
 
 第二级是趋于零：$x\to\infty$ 时 $D_P(x,K)\to0$，对 $K$ 一致。冻结的 [`MediumPNT`](lean:D5/S3/Weil/PrimeNumberTheorem/MediumPNT.MediumPNT) 给出常数 $c_\ast>0$ 使 $\Delta_\psi(t)=O\bigl(t\,e^{-c_\ast(\log t)^{1/10}}\bigr)$。代入第一式并换元 $w=\log t$，被积函数成为 $O\bigl(e^{-c_\ast w^{1/10}}(w+1)/w^2\bigr)$，而 $e^{-c_\ast w^{1/10}}=O(w^{-2})$，所以积分收敛，可以取 $c_0$ 使 $r(y)\to0$，并且边界项与尾部积分都是 $o(1/\log y)$。于是 $r(y)=o(1/\log y)$，$P(y)=a_\infty\log_2y+o(1)$，$P_K=a_\infty K+o(1)$；再用 $\ell(x)\le b(x)\le K$ 就得到 $D_P(x,K)\to0$。反过来，设 $x\to\infty$ 时 $D_P(x,K)\to0$ 对 $K$ 一致。上一段的柯西论证照样给出极限 $a_\infty>0$ 与 $P(y)=a_\infty\log_2y+o(1)$，于是 $r(y)=o(1/\log y)$，第二式给出 $\Delta_\psi(y)=o(y)$，即 $\psi(y)\sim y$。第二级因此与素数定理互推。
 
-第三级是 $R_P$ 本身，与黎曼猜想互推。第一级的证明只用有理数运算。第二级还没有这样的证明：比值不等式给出的是 $P_K-a_\infty K$ 有界，不是趋于零。第三级在零公理库里的证明就是第一条红线要的东西。[复算程序](../assets/euler-product-sentence-certificate.py)
+第三级是 $R_P$ 本身，与黎曼猜想互推。第一级的证明只用有理数运算。第二级还没有这样的证明：C.13.4 的比值不等式连同它在细深度上的加强，给出的是 $P_K-a_\infty K$ 有界，不是趋于零。第三级在零公理库里的证明就是第一条红线要的东西。[复算程序](../assets/euler-product-sentence-certificate.py)
 
 两种形式都不涉及狄利克雷 $L$ 函数，后者由下一小节的句子承担。
 
@@ -758,7 +758,72 @@ $$
 
 可行的斜率由此完全确定。对有理数 $a$，下面三条等价：（甲）存在有理数 $b$，使 $\sigma_1(n)/n\le aL+b$ 对全部 $n\ge16$ 成立；（乙）对每个整数 $K\ge6$ 有 $P_K\le a\,\Theta_K$；（丙）$\sigma_1(n)/n<aL+12$ 对全部 $n\ge16$ 成立。（丙）推出（甲）。设（乙）在某个 $K$ 处不成立，记 $a'=P_K/\Theta_K>a$。比值的下侧给出 $K'>K$ 时 $P_{K'}\ge a'(K'+1)$，“回到 $L$”的构造于是对每个 $L\ge K+3$ 给出满足 $c(c(n))=L$ 与 $\sigma_1(n)/n\ge a'(L-1)\bigl(1-2^{-L+1}\bigr)\ge a'(L-2)$ 的 $n$；$a'>a$，所以任何 $b$ 都被超过，（甲）不成立。设（乙）成立。$K\ge7$ 时 $a\,\Theta_K\ge P_K>\frac{2469}{2000}\bigl(K-\frac{173}{28}\bigr)$，而 $\bigl(K-\frac{173}{28}\bigr)/\Theta_K$ 任意接近 $1$，所以 $a\ge\frac{2469}{2000}$。$a\ge\frac54$ 时（丙）来自 $\frac54L+11$。$a<\frac54$ 时，$L\ge40$ 用 $\sigma_1(n)/n<P_{L+1}\cdot\frac L{L-1}\le a\,\Theta_{L+1}\frac L{L-1}<aL+12$，其中 $\Theta_{L+1}\frac L{L-1}-L=\bigl(\Theta_{L+1}-L-1\bigr)\frac L{L-1}+\frac{2L}{L-1}$ 随 $L$ 递减，$L=40$ 时小于 $\frac{48}5$；$L\le39$ 用 $\frac54L+11\le aL+12$。
 
-所以可行的斜率恰好是不小于每个 $P_K/\Theta_K$ 的有理数：$\frac{6173}{5000}$ 与每个 $a_j^+$ 可行，小于某个 $a_j^-$ 的数不可行，可行时加法常数总可以取 $12$。经典分析把这些下界的上确界认作 $e^\gamma\log2$（Mertens 第三定理，文献结果，未在本书形式化）。上面各个加法常数都随 $\delta_*=\frac{145}{28}$ 增减，它是 $\mu_k$ 的上下界之差；复算程序在 $2^{22}$ 以下的素数上给出的余量表明，对 $2\le K<K'\le22$，“比值”一步关于 $T_{K,K'}$ 的结论把 $\delta_*$ 换成 $\frac3{10}$ 仍然成立。把这个差收窄，以及 $K\,\lvert P_{K'}/K'-P_K/K\rvert$ 是否随 $K$ 趋于零，上面的有理证明没有处理；经典分析里后者由素数定理给出（文献结果，未在本书形式化）。
+所以可行的斜率恰好是不小于每个 $P_K/\Theta_K$ 的有理数：$\frac{6173}{5000}$ 与每个 $a_j^+$ 可行，小于某个 $a_j^-$ 的数不可行，可行时加法常数总可以取 $12$。经典分析把这些下界的上确界认作 $e^\gamma\log2$（Mertens 第三定理，文献结果，未在本书形式化）。上面各个加法常数都随 $\delta_*=\frac{145}{28}$ 增减，它是 $\mu_k$ 的上下界之差；复算程序在 $2^{22}$ 以下的素数上给出的余量表明，对 $2\le K<K'\le22$，“比值”一步关于 $T_{K,K'}$ 的结论把 $\delta_*$ 换成 $\frac3{10}$ 仍然成立。下面把这个差收窄到 $\frac{239}{500}$。$K\,\lvert P_{K'}/K'-P_K/K\rvert$ 是否随 $K$ 趋于零，这些有理证明都没有处理；在经典栈里它由素数定理给出，见 [C.13.1](#ou-red-line-one-canonical-sentence) 的第二级。
+
+**手工推导（`ARGUED`）加区间复算（`CERT`）。** $\mu_k$ 的上下界之差可以收窄。Chebyshev 用阶乘的整系数组合估计素数；把组合里的步长取成分数，同一办法给出比“素数和”一步窄得多的界，并且在每个细深度上成立。这里 $q$ 可以是任意正整数，$m_p$ 与 $w(p)$ 的定义照旧。对整数 $M\ge1$ 记 $\Upsilon_M=\sum_{p^q\le2^M}w(p)/(p-1)$，于是 $k\ge1$ 时 $\mu_k=\Upsilon_{q(k+1)}$。对每个正整数 $q$ 与每个整数 $M\ge7q$，
+
+$$
+\frac Mq-\frac{261}{250}\ \le\ \Upsilon_M\ \le\ \Bigl(1+\frac1q\Bigr)\frac Mq-\frac{283}{500}.
+$$
+
+两个常数相差 $\varsigma=\frac{239}{500}$。在 $M=q(k+1)$ 处，这是 $k-\frac{11}{250}\le\mu_k\le\bigl(1+\frac1q\bigr)k+\frac1q+\frac{217}{500}$（$k\ge6$）。由它得到细深度的比值：对 $K'>K\ge7$，
+
+$$
+\Bigl(1-\frac{\varsigma}K\Bigr)\bigl(1-2^{-K}\bigr)\ \le\ \frac{K\,P_{K'}}{K'\,P_K}\ \le\ \frac1{1-\varsigma/K},
+\qquad\text{从而}\qquad
+\bigl\lvert K\,P_{K'}-K'\,P_K\bigr\rvert\ \le\ K'\,P_K\Bigl(\frac{239}{500K-239}+2^{-K}\Bigr).
+$$
+
+用 $P_K<\frac{6173}{5000}K+9$，$\bigl(\frac{6173}{5000}K+9\bigr)\bigl(\frac{239}{500K-239}+2^{-K}\bigr)$ 的两个加项都随 $K$ 递减，$K=12$ 时不超过 $1$，$K=466$ 时不超过 $\frac35$。所以 $K'>K\ge12$ 时 $\lvert K\,P_{K'}-K'\,P_K\rvert\le K'$，$K'>K\ge466$ 时它不超过 $\frac35K'$。前面的收敛速度乘以 $KK'$ 后，$K'$ 的系数是 $\bigl(\frac{6173}{5000}K+9\bigr)\frac{173}{28K-173}$，$K=7$ 时约为 $133$，$K$ 很大时约为 $7.63$。
+
+*归结。* 这里的对数都以 $2$ 为底。对正有理数 $X$ 与有理数 $\frac ab$（$b>0$），“$\log_2X\le\frac ab$”是整数事实 $X^b\le2^a$ 的写法；推导只把这样的不等式相加，或乘以正有理数。取 $N$ 为满足 $N^q\le2^M$ 的最大整数，$M\ge7q$ 时 $N\ge2^7$。$p^q\le2^M$ 当且仅当 $p\le N$，而 $\log_2p\le w(p)<\log_2p+\frac1q$。记 $\mathcal S(N)=\sum_{p\le N}\frac{\log_2p}{p-1}$，则 $\mathcal S(N)\le\Upsilon_M<\mathcal S(N)+\frac1q\sum_{p\le N}\frac1{p-1}$。奇素数 $p$ 的 $p-1$ 是不超过 $N-1$ 的正偶数，而 $H_r\le\log_2r+1$，所以 $N\ge4$ 时 $\sum_{p\le N}\frac1{p-1}\le1+\frac12H_r\le\log_2N$，其中 $r=\lfloor\frac{N-1}2\rfloor\le\frac{N^2}8$。又 $\log_2N\le\frac Mq<\log_2(N+1)$。所以只需证明：对每个整数 $N\ge2^7$，
+
+$$
+\log_2(N+1)-\frac{261}{250}\ \le\ \mathcal S(N)\ \le\ \log_2N-\frac{283}{500}.
+$$
+
+*阶乘。* $\prod_{n=1}^{X-1}\bigl(1+\frac1n\bigr)^n=X^X/X!$。二项式展开给出 $\bigl(1+\frac1n\bigr)^n\le\sum_{i\le16}\frac1{i!}+\frac{18}{17\cdot17!}$。由算术—几何平均不等式，$\bigl(1+\frac1n\bigr)^n$ 随 $n$ 不减，$\bigl(1+\frac1n\bigr)^{n+1}$ 随 $n$ 不增，所以每个 $\bigl(1+\frac1n\bigr)^{n+1}$ 都不小于 $(1+10^{-7})^{10^7}$，后者不小于它的二项式展开的前 $17$ 项之和。取 $\varpi^+=\frac{189097}{131072}$ 与 $\varpi^-=\frac{756387}{524288}$：第一个上界的 $\log_2$ 不超过 $\varpi^+$，那 $17$ 项之和的 $\log_2$ 不小于 $\varpi^-$。把 $n\log_2\bigl(1+\frac1n\bigr)\le\varpi^+$ 与 $n\log_2\bigl(1+\frac1n\bigr)\ge\varpi^--\log_2\frac{n+1}n$ 对 $n<X$ 求和，对整数 $X\ge1$ 得
+
+$$
+X\log_2X-(X-1)\varpi^+\ \le\ \log_2X!\ \le\ X\log_2X-(X-1)\varpi^-+\log_2X .
+$$
+
+对有理数 $y\ge1$ 与 $X=\lfloor y\rfloor$，由此 $y\log_2y-y\varpi^+-\log_2y\le\log_2X!\le y\log_2y-(y-2)\varpi^-+\log_2y$：下侧用 $X\log_2\frac yX\le X\log_2\bigl(1+\frac1X\bigr)\le\varpi^+$ 与 $X>y-1$。
+
+*阶梯。* 取有理数 $\varrho_1,\dots,\varrho_{36}$，满足 $\sum_mm\,\varrho_m=36$，记 $\mathcal H(z)=\sum_m\varrho_m\lfloor mz\rfloor$。于是 $0\le z<\frac1{36}$ 时 $\mathcal H(z)=0$，并且 $\mathcal H(z+1)=\mathcal H(z)+36$。$\mathcal H$ 只在分母不超过 $36$ 的分数处跳变；区间 $[\frac1{36},1)$ 里这样的分数有 $395$ 个，记为 $z_1<\dots<z_{395}$，并置 $z_{396}=1$。下侧用的一组系数 $\varrho^-$ 在每个 $z_i$ 处满足 $\mathcal H(z_i)\le36z_i$，上侧用的一组 $\varrho^+$ 满足 $\mathcal H(z_i)\ge36z_{i+1}$。$\mathcal H$ 在每个 $[z_i,z_{i+1})$ 上不变，所以 $\frac1{36}\le z<1$ 时下侧的阶梯满足 $\mathcal H(z)\le36z$，上侧的阶梯满足 $36z\le\mathcal H(z)$。$z\ge1$ 时用 $\mathcal H(z+1)=\mathcal H(z)+36$ 退到 $z$ 的小数部分：小数部分不小于 $\frac1{36}$ 时两式照旧；小于 $\frac1{36}$ 时 $\mathcal H(z)=36\lfloor z\rfloor$，下侧仍有 $\mathcal H(z)\le36z$，上侧只有 $36z<\mathcal H(z)+1$。Legendre 公式 $\log_2X!=\sum_{p^i\le X}\lfloor X/p^i\rfloor\log_2p$ 与 $\bigl\lfloor\lfloor mN/36\rfloor/p^i\bigr\rfloor=\lfloor mN/(36p^i)\rfloor$ 给出 $\sum_m\varrho_m\log_2\lfloor mN/36\rfloor!=\sum_{p^i\le N}\mathcal H\bigl(\frac N{36p^i}\bigr)\log_2p$，$p^i>N$ 的项为零。记 $\mathcal T(N)=\sum_{p^i\le N}\frac{\log_2p}{p^i}$，则 $N\,\mathcal T(N)=\sum_{p^i\le N}36\cdot\frac N{36p^i}\log_2p$。逐项比较，并注意 $\frac N{36p^i}\ge1$ 就是 $p^i\le\frac N{36}$，
+
+$$
+\sum_m\varrho^-_m\log_2\Bigl\lfloor\frac{mN}{36}\Bigr\rfloor!\ \le\ N\,\mathcal T(N)\ \le\ \sum_m\varrho^+_m\log_2\Bigl\lfloor\frac{mN}{36}\Bigr\rfloor!+\sum_{p^i\le N/36}\log_2p .
+$$
+
+两组系数的分母都整除 $2^{34}$，所以乘以公分母后，这是若干阶乘的整数幂与素数的整数幂之间的比较。
+
+*主项与余项。* 设 $N\ge36$。把阶乘的界代入上式，取 $y=mN/36$，正系数与负系数各用一侧。对一组系数记 $\mathcal C=\sum_m\lvert\varrho_m\rvert$ 与 $\mathcal N=-\sum_{\varrho_m<0}\varrho_m\frac m{36}$，并置
+
+$$
+\eta^-=\sum_m\varrho^-_m\frac m{36}\log_2\frac m{36}-\varpi^+-(\varpi^+-\varpi^-)\,\mathcal N^-,\qquad
+\eta^+=\sum_m\varrho^+_m\frac m{36}\log_2\frac m{36}-\varpi^-+(\varpi^+-\varpi^-)\,\mathcal N^+ .
+$$
+
+由 $\sum_m\varrho_m\frac m{36}=1$ 得 $\mathcal T(N)\ge\log_2N+\eta^--\mathcal C^-(\log_2N+2\varpi^+)/N$，以及 $\mathcal T(N)\le\log_2N+\eta^++\mathcal C^+(\log_2N+2\varpi^+)/N+\frac1N\sum_{p^i\le N/36}\log_2p$。余下三个估计：对 $n$ 归纳，$\prod_{p\le n}p\le4^{n-1}$（$n=2r+1$ 时 $(r+1,2r+1]$ 里的素数都整除 $\binom{2r+1}r\le4^r$），所以 $\sum_{p\le n}\log_2p\le2n$；每个 $p\le\sqrt y$ 至多多出 $\log_2y$，所以 $\sum_{p^i\le y}\log_2p\le2y+\lfloor\sqrt y\rfloor\log_2y$；$\mathcal S(N)-\mathcal T(N)=\sum_{p\le N}\log_2p\sum_{p^i>N}p^{-i}$，按 $p\le\lfloor\sqrt N\rfloor$ 与否分开：前一部分每个素数至多贡献 $\frac2N\log_2p$，合计不超过 $\frac4{\lfloor\sqrt N\rfloor}$；后一部分是 $\sum\frac{\log_2p}{p(p-1)}$，用分部求和与 $\sum_{p\le n}\log_2p\le2n$，不超过 $\frac4{\lfloor\sqrt N\rfloor}+\frac2{N-1}$。所以 $0\le\mathcal S(N)-\mathcal T(N)\le\frac8{\lfloor\sqrt N\rfloor}+\frac2{N-1}$。
+
+*合并。* 设 $N\ge2^{26}$，$2^\nu\le N<2^{\nu+1}$。上面每个余项在这一块上都不超过一个随 $\nu$ 递减的量，取 $\nu=26$：
+
+$$
+\mathcal S(N)-\log_2(N+1)\ \ge\ \eta^--\mathcal E^-,\qquad \mathcal S(N)-\log_2N\ \le\ \eta^++\frac1{18}+\mathcal E^+,
+$$
+
+其中 $\mathcal E^-=\bigl(27\,\mathcal C^-+2\varpi^+\mathcal C^-+\varpi^+\bigr)/2^{26}$，$\mathcal E^+=\bigl(27\,\mathcal C^++2\varpi^+\mathcal C^+\bigr)/2^{26}+\frac{27}{6\cdot2^{13}}+\frac8{2^{13}}+\frac2{2^{26}-1}$；$\frac1{18}$ 来自 $\frac2{36}$。`CERT` 复算程序核对两组系数的斜率与 $395$ 处阶梯条件（精确），核对 $\varpi^\pm$，并得到 $\eta^--\mathcal E^-\ge-\frac{261}{250}$ 与 $\eta^++\frac1{18}+\mathcal E^+\le-\frac{283}{500}$，余量分别约为 $4\times10^{-4}$ 与 $9\times10^{-4}$。$2^7\le N<2^{26}$ 时，$\mathcal S$ 在相邻素数之间不变，程序在全部 $3\,957\,779$ 段上直接核对两侧。条件 $M\ge7q$ 不能放宽成 $M\ge6q$：$q=474$、$M=2934$ 时 $N=73$，上侧不成立，程序精确核对了这一处。
+
+*细深度的比值。* 设 $K'>K\ge7$。素数 $p$ 满足 $2^K\le p<2^{K'}$ 当且仅当 $qK<m_p\le qK'$，而 $\frac1{p-1}=\frac q{m_p}\cdot\frac{w(p)}{p-1}$ 是恒等式，所以 $T_{K,K'}=\sum_{m=qK+1}^{qK'}\frac qm\bigl(\Upsilon_m-\Upsilon_{m-1}\bigr)$，逐层求和不丢因子。对 $m$ 分部求和：$m>qK$ 的 $\Upsilon_m$ 系数为正，$\Upsilon_{qK}$ 的系数为负，各换成相应一侧的界，得
+
+$$
+H_{qK'}-H_{qK}-s\ \le\ T_{K,K'}\ \le\ \Bigl(1+\frac1q\Bigr)\bigl(H_{qK'}-H_{qK}\bigr)+s,\qquad s=\frac{q\varsigma+K}{qK+1}<1 .
+$$
+
+余下照“比值”一步，乘积改取在 $m=qK+1,\dots,qK'$ 上。上侧：$\frac{P_{K'}}{P_K}\le E_\pi(T_{K,K'})\le\frac1{1-s}\prod_m\frac1{1-(1+\frac1q)\frac1m}$，而 $\prod_m\frac m{m-1}=\frac{K'}K$，$qK>K'-K$ 时其余因子的乘积不超过 $1/\bigl(1-\frac{K'-K}{qK}\bigr)$。下侧：记 $G=H_{qK'}-H_{qK}$，则 $E_{q(K'-K)}(G)\ge\prod_m\bigl(1+\frac1m\bigr)=\frac{qK'+1}{qK+1}$，于是 $G\ge s$ 时 $\frac{P_{K'}}{P_K}\ge\bigl(1-2^{-K}\bigr)(1-s)\frac{qK'+1}{qK+1}$；$G<s$ 时右端小于 $1$，不等式照样成立。$P_{K'}/P_K$ 与 $q$ 无关，而 $q$ 可以任意大，这时 $s$ 趋于 $\varsigma/K$，两个界分别趋于所写的两端。程序在真实素数上核对了有限 $q$ 的两步与最后的两端。
+
+同一论证对别的系数表同样适用：每张通过这些有限条件的表给出一个带宽。在经典栈里，对冻结的 [`MediumPNT`](lean:D5/S3/Weil/PrimeNumberTheorem/MediumPNT.MediumPNT) 分部求和可知 $\mathcal S(N)-\log_2N$ 收敛，所以对每一对把极限严格夹在中间的常数，两侧界从某个 $N$ 起都成立，而这样两个常数之差可以任意小。带宽能否用这类证书压到任意小，本书没有证明。[复算程序](../assets/narrow-band-certificate.py)
 
 ## C.13.5 素数阶乘尺 {#ou-primorial-ruler}
 
