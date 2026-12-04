@@ -544,6 +544,8 @@ Morrill 与 Platt 的定理 5 已证 $5040<n\le10^{10^{13.11485}}$ 的余量为�
 
 沿同一射线，绝对余量和相对余量的最低帧有时能直接判定符号。设 $j$ 为 $R(n)$ 首次最低的帧，$i$ 为 $R(n)/(e^\gamma\ln\ln n)$ 首次最低的帧。若 $i<j$，则 $j=i+1$ 且 $R(64^jb)<0$。若 $i>j$，则整条射线均有严格正余量。例如两帧门 $14,50$ 从哨兵写出 $b=5042$，其绝对余量在第 $0$ 帧最低，相对余量在第 $1$ 帧最低。符号推论来自分母 $e^\gamma\ln\ln n$ 沿射线严格增大：将一个负的最小余量除以更大的分母，会使商升高。两下标相同的射线还需检验绝对符号。[首个极值的次序与时差证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7401326838)
 
+若允许两次读数相距多个零门，还可以直接比较两个确定地址。给定 $m>5040$，写 $Y=\ln m$、$e=v_2(m)$，在实数 $Y(Y^{1/(2^{e+1}-1)}-1)/\ln64$ 上方一至三帧内选一个整数 $k$。从 $m$ 到 $64^km$，除数比与 Robin 标尺的比值一定严格下降。若绝对余量也下降，两端都是严格负见证。固定任一原胞前缀，遍历其后代做这项检验，恰在 RH 为假时找到证书。证明用 Robin 振荡留下的严格超额吸收整帧舍入误差。有限试除并包围剩余素因子的贡献，使每个地址的检验耗时至多为地址位数的一个多项式。例如运行 `python3 books/quantum-geometry/replay/robin-two-frame-test.py 5042`会为 $5042$ 选出第 $4$ 帧，此处绝对余量上升（手工推导）。[确定双帧与前缀证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7402270654) · [有限试除界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7402299187)
+
 怎样用相邻帧认证任意严格负余量？取 $n>5040$ 及三帧 $n_j=64^j n$（$j=0,1,2$），把每帧画成点 $(L,D)=(e^\gamma\ln\ln n_j,\sigma(n_j)/n_j)$。一个方案按已知概率在两个帧间选择，其期望点在两帧的连线上。三帧中至少一帧有 $D>L$，当且仅当有两个方案 $A,B$ 使 $L_B>L_A$、$L_B-D_B<L_A-D_A$ 且 $D_B/L_B<D_A/L_A$。每个方案的概率均可取二进有理数。为看出原因，相邻斜率严格下降，故三点构成三角形。若有顶点在对角线 $D=L$ 上方，附近的内点便容许直线 $D=sL+c$ 以 $s>1,c>0$ 切过两边。沿所得弦向右，余量和比值同时下降；严格号允许将端点的混合权重取成有理数。反过来，两期望点之间的斜率严格介于 $1$ 与 $D_A/L_A$ 之间，所以方案 $A$ 选到的整数里至少一个余量为负。对这些整数作区间检验即可指出见证（手工推导）。[精度界与有理校准](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7401562694)
 
 给定任意 $N>5040$，只要 $64\mid N$ 且 $N/64>5040$ 就除以 $64$，直至得到唯一的起点 $b$。这些起点恰为满足 $b>5040$ 且（$64\nmid b$ 或 $b\le64\cdot5040$）的整数。于是全体罗宾不等式等价于每个起点所在列的最小余量都严格为正。这样的起点仍有无穷多个。
@@ -595,7 +597,7 @@ $$
 
 **只从一个指定原胞前缀出发，可以检验整个判据吗？（文献结果与手工推导）** 设 $H$ 是从哨兵 $1$ 写完该前缀的地址。自由追加 $r$ 帧恰好得到区间 $[H64^r,(H+1)64^r)$ 中的所有整数。对每个固定的 $H$，黎曼猜想等价于这个前缀下所有大于 $5040$ 的地址都有严格正余量。正向由罗宾判据给出。反向用 Robin 的振荡定理：若黎曼猜想为假，则有 $c>0$、$0<\beta<1/2$，使无穷多个 $n$ 满足 $D(n)-e^\gamma\ln\ln n\ge c\ln\ln n/(\ln n)^\beta$。[振荡定理的定量表述，Lagarias 定理 3.2](https://websites.umich.edu/lagarias/doc/elementaryrh.pdf)
 
-对这样的 $n$，取首个 $64^r\ge n$，再取 $m=n\lceil H64^r/n\rceil$。区间宽度至少为 $n$，故 $m$ 落在指定前缀内。每个 $n$ 的约数也是 $m$ 的约数，所以 $D(m)\ge D(n)$。由 $m/n<64H+1$，标尺增加量至多是 $e^\gamma\ln(64H+1)/\ln n$，比上面的超额低一个渐近量级。因此同一前缀含任意大的严格负见证。搜索时枚举后代节点，交错加精各节点的有理区间，只在余量上界严格小于零时输出。这个搜索停机当且仅当黎曼猜想为假；单帧的三层选址仍按 $4^3=64$ 个门完成。[前缀搬运与严格停机证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7395936890)
+对这样的 $n$，取首个 $64^r\ge n$，再取 $m=n\lceil H64^r/n\rceil$。区间宽度至少为 $n$，故 $m$ 落在指定前缀内。每个 $n$ 的约数也是 $m$ 的约数，所以 $D(m)\ge D(n)$。由 $m/n<64H+1$，标尺增加量至多是 $e^\gamma\ln(64H+1)/\ln n$，比上面的超额低一个渐近量级。因此同一前缀含任意大的严格负见证。搜索时枚举后代节点，交错加精各节点的有理区间，只在余量上界严格小于零时输出。这个搜索停机当且仅当黎曼猜想为假；单帧的三层选址仍按 $4^3=64$ 个门完成。[前缀搬运与严格停机证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7395936890) 另一种搜索对每个合法地址只构造至多一对二点分布，再用该地址预定的精度检验三个相邻帧。遍历同一前缀时，它也恰在黎曼猜想为假时停机；例如从仓库根目录运行 `python3 books/quantum-geometry/replay/robin-three-frame-certificate.py propose 5042`，该地址的候选未获认证。[逐地址构造与前缀内的完备性](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7402048266)
 
 如果改为在每帧独立、等概率地抽一个门，则几乎每一条路径只有有限个节点可能出现非正余量。这个概率结论不需要假设黎曼猜想。它与上述搜索的差别在于，每一帧的搜索会逐步访问整棵子树，而抽样只沿同一条路径前进。[公平抽样下的除数比上界与取等行为](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7396041687)
 
