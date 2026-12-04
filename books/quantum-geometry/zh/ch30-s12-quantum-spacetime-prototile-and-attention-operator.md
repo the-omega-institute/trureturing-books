@@ -113,11 +113,25 @@ $$
 
 令 $J(t)$ 为通过这一有理比较的最大 $r$，无解时取零。有限枚举即可计算它。由 [@conj-riemann-hypothesis] 和 §22.4 的 Robin 蕴含，本书所钉声明给出每个 $t$ 都有 $J(t)=0$。反向的判据还能读出指数。若 RH 失败，记 $\Theta$ 为非平凡零点实部的上确界，则 $\limsup_{t\to\infty}\ln(1+J(t))/\ln t=\Theta$。因此逐层等待 $J(t)\ge\lceil\sqrt t\rceil$ 的验证器恰在 RH 失败时停机。下界把 Robin 强振荡整数 $n$ 放在 $j=\lceil\log_{64}n\rceil$，再用 $r=\lfloor j^u\rfloor$ 帧容纳前缀。每个固定 $0<u<\Theta$ 都使新增标尺最终小于无穷多个这类整数的超额。上界来自约数比的单侧估计。这一指数衡量一个公共因子所能覆盖的最大前缀深度。[完整推导及第三层穷举](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7406972458)
 
+**追加同一串零门，何时能让整层通过检验？（手工推导）** 设原始深度 $s\ge3$，始址 $q$ 遍历 $[64^s,2\cdot64^s)$ 内的整数。先追加 $t-s$ 个零门（$t\ge s$），再在所有 $q$ 和所有额外零帧数 $k\ge0$ 中取最小余量 $B(s,t)$。只须先求一个有理极值 $M_s=2\max D(m)$，其中 $m$ 遍历小于 $2\cdot64^s$ 的正奇数。每个这样的 $m$ 恰有一个二的幂倍数落在始址层内，而 $2D(m)$ 是该射线上约数比的极限。因此 $0\le B(s,t)-[C\ln(t\ln64)-M_s]\ll\ln(t+2)/t$。从达到最大值的奇部出发，再添 $\lceil2\log_{64}(t+1)\rceil$ 帧，就足以给出这里的另一侧估计。特别地，当 $s\to\infty$ 时，$B(s,t)=C\ln(t/s)+o(1)$ 对所有 $t\ge s$ 一致。
+
+令 $Z(s)$ 为使每个始址及其全部后继都严格为正所需的最少附加零帧数。取 $\exp(M_s/C)/\ln64$ 的有理上端 $U_s$，包围宽度小于 $1/4$，则 $\widehat Z(s)=\max(0,\lfloor U_s\rfloor+1-s)$ 是可计算的安全帧数，超出 $Z(s)$ 至多 $O(\ln(s+2))$。在第 $3$ 至第 $13$ 层，该上界给一帧；第 $14$ 至第 $64$ 层给零帧。§22.4 的逐段证书在整个有限范围给出 $Z(s)=0$。书中所钉 RH 声明和 Robin 蕴含给所有 $s\ge3$ 同一零值。在反向判据中，若 RH 失败，则 $\limsup_s\ln(1+Z(s))/\ln s=\Theta$，与上文公共因子覆盖前缀的指数相同。[统一误差、奇部计算与零点指数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408413398)
+
+还可以看出 $\widehat Z(s)$ 为何在 RH 正分支最终总会给零。置 $Y=s\ln64$，令 $n_s$ 为不超过 $e^Y$ 的最后一个巨大丰数。量 $\sqrt{Y}[B(s,t)-C\ln(t/s)]$ 与 $\sqrt{\ln n_s}\,R(n_s)$ 之差为 $O(\ln Y/\sqrt Y)$，对所有 $t\ge s$ 一致。巨大丰数之间的对数间距为 $O(\ln Y)$，而它们的定义把这段间距内约数比的增量限制为 $O(\ln Y/Y)$。由 Ramanujan–Musin 的界，对每个充分大的起点层及任意 $t\ge s$，共同最小余量都在 $C\ln(t/s)+1.393/\sqrt Y$ 与 $C\ln(t/s)+1.558/\sqrt Y$ 之间。因此仅用奇部的安全截止也终会返回零。[二阶比较、常数与文献](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408557358)固定任意共同零尾长度序列 $t_s-s\ge0$，上述归一化余量的聚点填满一个区间。正分支中，沿无穷多个起点深度可逼近左端 $e^\gamma[2(\sqrt2-1)-(2+\gamma-\ln(4\pi))]\approx1.3932$。右端是否达到约 $1.5578$ 的理论上界仍待确定。若判据失败，Robin 的约数和振荡与 Nicolas 的素数连乘欧拉函数振荡分别给出无界的下、上子列，相邻层的差趋于零使每个实数都成为聚点。 [两支的端点推导与原始文献](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408707623)
+
 **一次方向测量怎样计数？** 若读到深度 $t$ 的胞 $w$，记其八分体面积占比为 $a_w$。当且仅当其地址通过 $D(n)>b_t$ 时读出 $1/a_w$，其余读出零。最大混合态以概率 $a_w$ 命中该胞，故条件于八分体的期望恰等于通过的地址数 $K_t$。令 $N_t$ 为本层严格负原始地址数，$S_t$ 为本层零门射线上存在非正余量的起点数，则 $K_t\le N_t\le S_t$。若 RH 失败，三者有同一增长指数。对 $V_t=K_t,N_t,S_t$ 都有
 $$
 \limsup_{t\to\infty}\frac{\ln(1+\ln(1+V_t))}{\ln t}=\frac{1+\Theta}{2}.
 $$
 任一量子比特输入态的上述条件期望代入 $V_t$ 也给同一指数。上界利用每个射线候选的素因子集合都接近一段初始素数。下界在 Robin 强振荡的巨大丰数上，把临界素数左右两侧的素数配对替换，在保留严格余量时产生许多不同的地址。这些地址可在同一深度送入两个相隔的前缀，每个输入态都在其中至少一个前缀上有统一的正密度下界。这个条件期望描述重复制备时的平均读数。[手工推导、相关文献与测量效应](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7407102586)
+
+**怎样从方向测量的期望读出整层最低余量？（手工推导）** 在深度 $s\ge3$ 读出有序地址 $q$，统一追加 $k_s=\lceil2\log_{64}(s+1)\rceil$ 个零门，记实际端点余量为 $U_s(q)=R(64^{k_s}q)$。为突出较低的余量，给每次读数赋分 $e^{-\lambda U_s(q)}$。设 $E_q$ 为方向胞的测量效应，$B=\sum_qE_q$ 为整个八分球的效应。矩阵 $H_s(\lambda)=\sum_q e^{-\lambda U_s(q)}E_q$ 给出这个分数的期望。对任何输入态 $\rho$，条件期望为 $\operatorname{Tr}(\rho H_s)/\operatorname{Tr}(\rho B)$。每个胞在每个输入态下都有至少 $p_s=2^{-18s}/(256\pi^2)$ 的条件概率。因而取条件期望的负对数并除以 $\lambda$，所得值介于 $\min_q U_s(q)$ 和它加上 $\ln(1/p_s)/\lambda$ 之间。
+
+取 $\lambda_s=s\lceil\sqrt s\rceil$，若 $H_s(\lambda_s)-B$ 严格正定，层内必有 $U_s(q)<0$。在该有限层逐个包围端点余量即可找出相应整数。反过来，若 RH 失败，Robin 的强振荡使这一严格正定比较在无穷多个深度成立。采用 [@conj-riemann-hypothesis] 的冻结声明及 §22.4 的 Robin 正向蕴含时，每个端点余量均严格为正。在 $s=3$ 的全部 $262144$ 个有序地址中，追加一帧零门的最小余量约为 $0.255579$。它由门序列 $1,62,62$ 唯一取得，端点整数是 $17297280$。[矩阵不等式、抽样成本与逐地址核验](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408921745)
+
+若要读出余量随深度的波动，可取更大的权重 $\lambda_s/s^{3/2}\to\infty$。令 $Y=s\ln64$，将上一段的负对数期望除以 $\lambda_s$ 再乘 $\sqrt Y$，所得 $V_s$ 对所有输入态都以 $o(1)$ 误差追踪 $\sqrt Y[C\ln Y-2\max_{m<2\cdot64^s,\ m\text{ 为正奇数}}D(m)]$。在书中所引的 RH 声明下，跟踪正频率 $\nu$ 的对数平均 $(\ln N)^{-1}\sum_{s=3}^N V_se^{-i\nu\ln s}/s$ 在且仅在 $1/2+i\nu$ 是零点时有非零极限，其模为 $C m_\nu/(1/4+\nu^2)$，其中 $m_\nu$ 是重数。取有限窗口时，在精确共振附近，响应取决于频率的偏移量相对于 $1/\ln N$ 的大小。[频率系数与有限窗口的响应](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408816901)
+
+在独立均匀门的测量中，还可以直接取样本中最低的端点余量。在充分大的各深度有放回地抽取 $N_s=\lfloor64^s\exp[-aY^{3/4}/\ln Y]\rfloor$ 次，$a\ge0$ 固定。样本最低余量减去整层最低余量，再乘 $\sqrt Y$，几乎必然趋于 $3Ca^2/(2\pi^2)$。因此这一抽样成本在归一化读数中产生一个已知常数，只移动零频均值，所有正频率的极限系数都保持。 [近极值地址数与抽样阈值](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7409103371)
 
 **持续重复最难命中的门会怎样？（文献结果与手工推导）** 三角字 $010$ 的六种坐标置换给出门值 $g=4,8,17,25,34,38$。固定其中一个门重复写入。从哨兵 $1$ 出发，因 $64\equiv-1\pmod5$，偶数帧地址模 $5$ 余 $1$，奇数帧余 $g-1$。这六个 $g$ 都不模 $5$ 余 $1$。因此每个合法零门后代 $n$ 都避开 $5$。将 Axler 的除数和上界用于 $5n$，由 $D(5n)=6D(n)/5$ 可得 $R(n)>e^\gamma\ln\ln n/16$。对于任意固定门 $g\ne1$，同样利用 $64\equiv-1\pmod{65}$ 可知 $5,13$ 中至少有一个始终缺失，从而整条合法射线严格为正。门 $1$ 的地址为 $(64^{t+1}-1)/63$，每个给定的奇模都有无穷多个深度能通过整除筛。
 
