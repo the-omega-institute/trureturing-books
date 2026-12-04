@@ -841,7 +841,7 @@ After the exact step averaging at $B=T^{1/8}L^K$, the triple term costs $(H+D_3+
 $$
 \sum_{n<m\in I}c(n)c(m)(m-n-r)_+
 =\sum_{j\in\mathbb Z}\left(\sum_{n\in I,\ n\le j}c(n)\right)
-\left(\sum_{m\in I,\ m>j+r}c(m)\right)\qquad(r\ge0).
+\left(\sum_{m\in I,\ m>j+r}c(m)\right)\qquad(r\in\mathbb Z_{\ge0}).
 $$
 
 For $h\ge1$ there are $O(h)$ active cuts and both factors are bounded by the maximal centered increment in the block of length $O(h)$ starting at $\lfloor x\rfloor+1$. Integrating its square by the translated maximal variance bounds the ramp by $Xh^2$ times logarithms before division by $X^3$. The constant coefficient is bounded by the same estimate, using the whole squared sum and its diagonal. Each $F_X$ expands as its initial constant, its initial slope times $d$, and the ramps $(d-r)_+$ with coefficients equal to its discrete second differences. These estimates give $O(\delta^2L^C)$ on either window. For $h<1$ the same direct counting bound gives $O(\delta X^{-1}L^C)$. The exact step average is polylogarithmic. Thus the remaining endpoint estimate may subtract a regular diameter term from the interior coefficient, taking that coefficient to be zero outside its specified region. For example the ramp may start at the total-span cutoff.
