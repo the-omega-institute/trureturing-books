@@ -111,7 +111,7 @@ The upper and lower support endpoints of an independent sum are the sums of the 
 
 ## Calibrating the compact lift with an empty window {#ou-compact-lift-empty-window}
 
-An empty window at $\log6$ measures the pole and Gamma background. Subtracting the calibrated background at $\log4$ distinguishes two routes with equal memory share. Diagonal phase readings can also coincide at different shares, which a calibrated mixing step can distinguish. [Empty-window calibration, truncation error and mixing](appendix-a-prime-weights-at-critical-bandwidth.md#ou-compact-lift-empty-window-calculation)
+In this compactly supported model, the empty window at $v=\log6$ gives $Q_v=(\operatorname{Im}z)B_v$, where $B_v$ is the pole and Gamma background. Scaling the reference reading by the background ratio at $t=\log4$ gives the difference $(B_t/B_v)Q_v-Q_t$, which distinguishes two routes with equal memory share. Diagonal phase readings can also coincide at different shares, which a calibrated mixing step can distinguish. [Empty-window calibration, truncation error and mixing](appendix-a-prime-weights-at-critical-bandwidth.md#ou-compact-lift-empty-window-calculation)
 
 ## C.10.1 Gaussian tails in the Fejér gap {#ou-window-fejer-tails}
 

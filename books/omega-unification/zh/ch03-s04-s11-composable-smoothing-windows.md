@@ -111,7 +111,7 @@ $$
 
 ## 用空窗标定紧致提升的相位 {#ou-compact-lift-empty-window}
 
-以 $\log6$ 为中心的空窗可测出极点与伽马项的背景。将它从 $\log4$ 处的读数中扣除，便能区分具有相同记忆份额的两条路线。对角相位仍可能把两种不同份额混同，一次已标定的混合可以分辨它们。[空窗标定、截尾误差与混合读数](appendix-a-prime-weights-at-critical-bandwidth.md#ou-compact-lift-empty-window-calculation)
+在这个紧支撑模型中，空窗 $v=\log6$ 的读数为 $Q_v=(\operatorname{Im}z)B_v$，其中 $B_v$ 是极点与伽马项的背景。在 $t=\log4$ 处先按背景比缩放空窗读数，再取差 $(B_t/B_v)Q_v-Q_t$，便能区分具有相同记忆份额的两条路线。对角相位仍可能把两种不同份额混同，一次已标定的混合可以分辨它们。[空窗标定、截尾误差与混合读数](appendix-a-prime-weights-at-critical-bandwidth.md#ou-compact-lift-empty-window-calculation)
 
 ## C.10.1 Fejér 缺口中的高斯尾部 {#ou-window-fejer-tails}
 
