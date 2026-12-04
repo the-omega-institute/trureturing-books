@@ -923,3 +923,73 @@ c_a\int_P\min_{\ell\le L}
 $$
 
 Take a smaller fixed interior patch $P'\subset\operatorname{int}P$. If the cosine coordinates of $V$ lie in $P'$, then $U$ lies in $P$ for large $T$. The Lipschitz bound on $\mathcal F$ and $\operatorname{dist}(z,B)^2\ge\frac12\operatorname{dist}(z',B)^2-\|z-z'\|^2$ bound the integral below by $c\int_{P'}\min_\ell\|\mathcal F(v)-b_\ell\|^2\,dh(v)-C_a\rho_T^2$. The preceding Jacobian and disk-covering argument on $P'$ gives $c_a/L$. Thus the pre-sign two-mark lower bound is $c_a/L-C_a\rho_T^2$; exact paired simulation at $L^2$ gives the post-sign bound $c_a/L^2-C_a\rho_T^2$. Every other count contributes a nonnegative gap. Multiplying by the actual $\Pr(J_T=2)$ proves the stated lower bound. Finally, making $\rho_TL^{\alpha_o/2}$ a sufficiently small constant controls both bounds and gives the larger sufficient growth ranges.
+
+## Finite-height proof for the six-prime gate addresses {#ou-six-prime-address-cutoff-proof}
+
+Use the randomized preparation, visible record $Y$, active dimension $d$, and observed count $J_T$ of the six-prime chapter. The active cosine vector is $X(u)$ and the likelihood ratio of one mark is $r_y(X(u))$. The chapter proves the bounded Haar log-likelihood density and the Haar grid upper bound. [Preparation and risk bounds](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-address-rank-risk)
+
+For the two-mark lower bound use convexity. Let $R_2$ be the second full mark's likelihood ratio and $\eta$ the law of $1/R_2$ under $H_1$. Changing measure gives
+
+$$
+\Phi(r)=\mathbb E_0|rR_2-1|=\int|r-t|\,d\eta(t).
+$$
+
+If $R_2$ has density $g$ under $H_0$, then $\eta$ has density $g(1/t)/t^3$, bounded below near $1$. Choose a compact interval $I$ containing $1$ in this neighborhood. Thus $\Phi''\ge c_a>0$ in the distributional sense. The two-mark Bayes risk is $1/2-\mathbb E_0|R_1R_2-1|/4$; replacing the first ratio by its cell mean loses exactly one quarter of the corresponding Jensen gap for $\Phi$.
+
+Choose a sufficiently small central cosine box $P\subset(-1,1)^d$ such that every $r_y(P)$ lies in $\operatorname{int}I$. Reveal the second mark fully and the first mark's membership in $P$. Outside $P$ reveal the first mark fully as well; inside retain its $Y$ and label. This refines the label experiment, so its gap lower bounds the original gap. Before the address, each label's $H_0$ cosine mean $c_\ell$ inside $P$ is independent of $y$. Consequently
+
+$$
+\sum_y\pi_y|r_y(x)-r_y(c_\ell)|^2
+=\beta^2(x-c_\ell)^\top K(x-c_\ell).
+$$
+
+Choose arbitrary centers for empty cells. The least active eigenvalue of $K$ is positive, and the Haar cosine density is bounded below on $P$. Even for randomized encoders, the loss is therefore at least $c_a\int_P\min_{\ell\le L}\|x-c_\ell\|^2\,dx$. The union of $L$ balls of radius $r$ has volume at most $Lv_dr^d$. Set this equal to $|P|/2$; the uncovered half contributes at least $r^2|P|/2$, giving $c_aL^{-2/d}$. After the address, fix one positive-mass first-mark cell $y$ and make the same refinement on a small interval of $r_y$. Its scalar density is bounded below, so the one-dimensional covering argument gives $c_aL^{-2}$. Data processing gives nonnegative loss at every other count. Multiplying by $\Pr(J_T=2)$ proves the Haar lower bound.
+
+**Phase control at finite height.** For the $d=3$ or $6$ active primes let $\mu_T$ be the actual angular law, $h_d$ torus Haar, and $N(T)$ the positive-ordinate count with analytic multiplicity. Use the sup norm of shortest coordinate angular distances as the torus metric. Take $H=\lfloor c_0\log T\rfloor$ with $H\sum\log p_j\le\frac14\log T$. Each nonzero frequency $\|k\|_\infty\le H$ gives a prime product; invert it if necessary to write $z=A_0/B_0>1$ with $A_0,B_0\le T^{1/4}$. Then $\log z\ge1/A_0$. If $Q$ is C.1's nearest prime power and $z\ne Q$,
+
+$$
+|\log(z/Q)|\ge(2A_0)^{-1},\qquad
+\left|\int_0^T e^{it\log(z/Q)}\,dt\right|\le4A_0.
+$$
+
+For every real $z>1$ and $T\ge2$, C.1 gives the uniform remainder $10^6[z\log^2(3zT)+\log(2T)/\log z]$ for the nearest prime power. Here $z\le A_0\le T^{1/4}$ and $1/\log z\le A_0$, so the remainder is $O(T^{1/4}\log^2T)$. Applying RH and dividing by $\sqrt zN(T)$ gives remainder $O(T^{-3/4}\log T)$ per mode. Unique factorization confines resonance to the individual prime axes; the main term on axis $j$ is $-T(\log p_j)p_j^{-|k_j|/2}/(2\pi N(T))$. Absolute summation over $O(H^d)$ remainders and the geometric axial series gives
+
+$$
+O\bigl(H^dT^{-3/4}\log T+1/\log T\bigr)=O(1/\log T).
+$$
+
+Use Appendix G's normalized squared Fejér kernel $k_n=F_n^2/\int F_n^2$, $n=\lfloor H/2\rfloor$, and its $d$-fold product. Its Fourier coefficients have absolute value at most one and support in the frequency box. Hence $f_T=\mu_T*k_n^{\otimes d}$ satisfies $\|f_T-1\|_\infty=O(1/\log T)$. The one-dimensional bounds $k_n(t)\le Cn(1+n|t|)^{-4}$, $k_n(t)\ge cn$ for $|t|\le1/n$, and first moment $O(1/n)$ apply in every coordinate. They give $W_1(\mu_T,h_d)=O(1/\log T)$. The mean of $\cos u_j$ along a fixed prime axis is $-(\log p_j)/(\sqrt{p_j}\log T)+o(1/\log T)$, supplying the matching lower bound.
+
+We also need bounded displacement. The kernel lower bound near zero and $f_T\le2$ bound the mass of every box of side $1/n$ by $C/n^d$. Summing over such boxes bounds the product-kernel convolution tail outside $\|\cdot\|_\infty>M/n$ by
+
+$$
+C\sum_{\max|j_k|>M-2}\prod_{k=1}^d(1+|j_k|)^{-4}\le CM^{-3}.
+$$
+
+Choose fixed $M$ so that $CM^{-3}\le1/4$. Before normalization the truncated convolution lies between $1/4$ and $2$, since $1/2\le f_T\le2$. The mass of the truncated kernel is bounded below by its mass on the cube of radius $1/n$. Normalize this truncated kernel. This couples $(U,V)$ with $U\sim\mu_T$, $V\sim\nu_T$, $c h_d\le\nu_T\le C h_d$, and $\|U-V\|_\infty\le\rho_T$. Lift the coupling under the hypotheses by $r_y(U)$ or $1$. The bounds $r_y\in[1-a,1+a]$ make the resulting marked law at $V$ comparable above and below to the corresponding Haar law.
+
+Put $W_m(U,Y)=\sum_{j=1}^m\log r_{Y_j}(X(U_j))$. For the grids defined in the chapter, actual test disagreement still requires $|W_m(U,Y)|\le C_am\delta$. Jitter changes the log score by at most $C_am\rho_T$, so this event has probability at most $C_a^m m(\delta+\rho_T)$. The excess-risk integrand remains at most $C_a^m m\delta$. Summing with the same binomial exponential moments proves the finite-height upper bound $C_{a,\Lambda}(\delta^2+\rho_T\delta)$.
+
+For the lower bound let $\eta_T$ be the actual second mark's inverse likelihood ratio law under $H_1$. The reciprocal map is Lipschitz; domination of the lifted laws and the positive Haar density give, for every subinterval $B\subset I$,
+
+$$
+\eta_T(B)\ge c_a(|B|-C_a\rho_T)_+.
+$$
+
+Indeed, shrink both endpoints by $C_a\rho_T$. An inverse ratio at $V$ in that smaller interval forces the inverse ratio at $U$ into $B$. Put $\Phi_T(r)=\int|r-t|\,d\eta_T(t)$. For $r,b\in I$ and any supporting slope $d_b\in\partial\Phi_T(b)$, every absolute-value Bregman remainder is nonnegative. Knots in the middle half between $r$ and $b$ contribute at least $|r-b|/2$, giving
+
+$$
+\Phi_T(r)-\Phi_T(b)-(r-b)d_b
+\ge c_a|r-b|^2-C_a\rho_T^2.
+$$
+
+This includes atoms: at $t=b$ choose the corresponding slope in $[-1,1]$, leaving a nonnegative remainder. Take each label's actual $H_0$ cell mean and integrate, cancelling the linear terms. The errors are weighted by cell masses totaling at most one, with no factor $L\rho_T^2$. Before the address use the same $K$ identity. Choose a smaller central box $P'\Subset P$; $X(V)\in P'$ forces $X(U)\in P$ for large $T$. For any center set $\mathcal B$,
+
+$$
+\operatorname{dist}(X(U),\mathcal B)^2
+\ge\tfrac12\operatorname{dist}(X(V),\mathcal B)^2-C_a\rho_T^2.
+$$
+
+The domination $\nu_T\ge c h_d$ and the box-covering lower bound give $c_aL^{-2/d}-C_a\rho_T^2$. After the address fix a positive-mass $y$ and a positive-length interval $I'$ strictly inside the refinement interval. If $Y=y$ and $r_y(X(V))\in I'$, the Lipschitz bound puts $r_y(X(U))$ in the refinement interval for large $T$. Apply the scalar squared-distance bound and the positive Haar ratio density on $I'$, obtaining $c_aL^{-2}-C_a\rho_T^2$. This proves the actual two-mark bound; multiply by the actual $\Pr(J_T=2)$.
+
+Finally, convergence of a fixed encoder does not alone establish convergence of optimal risks. For a phase coupling transport any source encoder to $\overline Q(\ell\mid V)=\mathbb E[Q(\ell\mid U)\mid V]$, separately for each $y$ after the address. This preserves the pre-address constraint. The $H_0$ output laws agree, while the $H_1$ one-mark total-variation error is at most $C_a\mathbb E\|U-V\|$. Full observations can be commonly augmented to $(U,V,Y)$ with the same estimate. Independent tensorization and averaging the count bound each optimal-risk error by $C_a\lambda_T W_1(\mu_T,h_d)$, uniformly in $L$; reverse transport and take infima for both inequalities. The count total variation from $\operatorname{Pois}(\lambda)$ is at most $K_Tp_T^2+|\lambda_T-\lambda|$, changing each risk by at most half this amount. Thus the actual optimal values converge for fixed $L$. Also $\Pr(J_T=2)\to e^{-\lambda}\lambda^2/2>0$; taking $\rho_TL^{q_o/2}$ sufficiently small gives the stated joint ranges.
