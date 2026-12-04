@@ -129,6 +129,16 @@ $$
 
 两项在 $L\asymp t^{-1/2}$ 交叉。两标记损失在原生方向的平方误差权重为 $t$，在其余五个方向为 $t^2$，所得六维失真矩阵的行列式为 $\Theta(t^{11})$。先看 $Y$ 后只需编码一个标量。右侧连同 $C$ 的记录有相同结论，$t=0$ 时风险差精确为零。[附录 G 的保真度混合证明](appendix-g-native-random-mixture.md#ou-native-mixture-fidelity)给出构造性上界、含实际 $\Pr(J=2)$ 的下界及全部依赖。它还对均值有界的独立 Binomial 或 Poisson 计数给出有限高度估计。若两标记质量有正下界，后置 $L\le c\log T$、前置 $L\le c\max\{\log T,t^{5/2}(\log T)^6\}$ 是保留同阶的充分范围。新增结论为本制备模型内的书面证明，算术部分沿用前述冻结 RH 与 Landau 输入。
 
+**任意门址粗化的分界。** 对任意 $Y=f(s)$，在均匀地址上取 $b_y=\mathbb E[s\mid y]$。原生得分 $\beta b_{f(\operatorname{sign}x)}\cdot x$ 在整个余弦立方体非负，当且仅当每个纤维内的每一坐标固定为一个符号或正负恰好各半。不平衡而又变化的坐标允许少数符号的幅度压过其余坐标，产生负原生方向。同一纤维也有正原生小盒。在 Haar 相位和满足 $\Pr(J=2)>0$ 的固定计数律下，这给两种顺序真正的固定预算 $\Theta_L(t)$ 损失，保留一标记符号也不能消去它。
+
+满足非负判据且划分非盲时，令 $V=\operatorname{span}\{b_y\}$、$d=\dim V\ge1$。对任意相位法则，前置预算 $L\ge N(f)$、后置预算 $L\ge2$ 时都有 $O(t^2)$ 上界，其中 $N(f)$ 是 $V$ 中非零行超平面的开腔室数；这正是各自的精确符号门槛。在这些预算下，除精确单比特外，正率 Haar–Poisson 的尖锐阶为前置 $t^2L^{-2/d}$、后置 $t^2L^{-2}$。精确单比特 $f(s)=s_1$ 则两种顺序均为 $\Theta(t^3L^{-2})$，$L\ge2$。它与 $f(s)=(s_1,s_2s_3)$ 具有同一个 $K=e_1e_1^\top$，但后者有正非匹配记录，因而恢复平方系数。仅看奇偶 $s_2s_3$ 完全盲化，$d=0$ 且所有风险差为零。[附录 G 的全划分分类](appendix-g-native-random-mixture.md#ou-native-mixture-partitions)给出精确腔室门槛、有符号类联合阶、依概率分箱证明和有限高度范围。那里逐项保留实际计数因子，不要求全局得分密度有界。
+
+**两个整除标志合读。** 单位种子的模四通行标志单独盲化，但可与同一六素数地址上的固定背景单指令 $[1/D(s)]$ 资格合读。背景 $n=13$ 恰缺其余五枚素数：资格单独只读出五个缺失相位的合方向，合读则再显露素数 $13$ 的方向，秩由一升为二。恰缺一枚素数时，秩仍为一，原生混合风险却从单比特的 $t^3L^{-2}$ 变为联合记录的 $t^2L^{-2}$，$L\ge2$。[附录 G 的整除标志分类](appendix-g-native-random-mixture.md#ou-native-mixture-divisibility-flags)给出全部缺失情形的守卫语义、纤维、得分、符号预算和有限高度条件；各实验均使用自身相同记录的完整基准。
+
+固定非自适应资格列表读取同一完整门址时，多素数探针不能降低最坏纠错预算。允许至多 $e$ 次翻转与 $f$ 个标记擦除，令 $q=2e+f+1=2h+o$、$o\in\{0,1\}$，无奇偶需 $6q$ 次标量读数，额外可靠奇偶使之降为 $6h+5o$ 次，可损坏奇偶也按次计费时最优普通总数为 $7h+6o$。[附录 G 的尖锐读数预算](appendix-g-native-random-mixture.md#ou-native-mixture-probe-budget)证明混合翻转与擦除的全部边界，并给出具体背景整数及只保留解码地址时的原风险比较转移。
+
+根据此前回复自适应选择查询时，无奇偶的精确预算为 $7e+6+f$，额外可靠奇偶的两类各为 $6e+5+f$。可选且可损坏的普通模四读数也逐次计费时，最优总数仍为 $7e+6+f$。[附录 G 的自适应读数证明](appendix-g-native-random-mixture.md#ou-native-mixture-adaptive-probe-budget)给出达到预算的策略与固定真地址的对抗下界，并保留解码后的原相位风险比较。
+
 ## 同一零点制备的一次与两次正交更新 {#ou-one-zero-native-axis-ticks}
 
 `MODEL` 固定非零整数四元数的射线 $[q]$。采用 12 位小端门表，依次以四组三位分别控制左第一拍、左第二拍、右第一拍、右第二拍，置位表示负号。只用原生双拍门址 $450,452,449$，它们的右因子是实单位射线，左因子依次是 $i,j,k$ 的射线。每次更新都把选中的坐标单位乘在当前代表元左边。用一个正零点的素数 2 相位 $x=\{\gamma\log 2/(2\pi)\}$ 制备整条轨迹。将圆分为六个等长半开区间，依字典序选定不同轴的有序对 $(a,b)$。此后每个区间的前一份比例 $r$ 选回上上拍用过的轴，后一份比例 $1-r$ 选第三轴，并在所得子区间继续。均匀相位给出独立的回返决策，其中 $0\le r\le1$。[双侧门址编码](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)[门址、条件区间和乘法约定](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/phase-word-horizon.md)
