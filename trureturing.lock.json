@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "b46be96802c0616c583bb1000b7593628df2d701",
-  "pinned_at": "2026-12-03T23:34:37Z",
+  "pinned_at": "2026-12-04T00:05:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1677,6 +1677,19 @@
       "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 386,
       "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
+      "kind": "theorem",
+      "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
+      "line": 511,
+      "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",

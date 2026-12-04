@@ -181,6 +181,40 @@ $$
 
 [腰部以外的倾斜接合障碍](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-nonwaist-obstruction)也适用于趋近尖点的路线族。
 
+### 隐藏高度时最少需要几组成对点击？ {#ou-waist-indivisible-height-pairs}
+
+`MODEL` 每对曝光共用一个未报告的高度，给定高度和两次门地址后，两次点击独立。各方向的边际概率固定，因此双点击概率差等于协方差之差。把协方差除以平台路必保留时的对应协方差，移动路的目标为 $\rho T_{ij}$，平台路可用的是 $\mathbb E(a_i b_j)$。每个高度只容许一套取值于 $[0,1]$ 的因子。记 $u=t^2/(1+t^2)$、$\mu=\mathbb E u$、$\nu=\mathbb E u^2$。[隐藏高度与成对协方差](appendix-a-waist-equal-time-designs.md#ou-waist-mounting-time-tolerance)
+
+`ARGUED / NUM` 在 $500<\gamma\le1000$ 的 380 个等权高度上取 $\rho=1-500^{-3}$。严格同钟时，或在每个高度都取四分之一全程时标预算内的最早半程读数时，预选的方向对最少都要四组。任取至多三条不同的边，起点和半程方向组成的简单二分图都是森林。每棵树以一为根因子，沿边用 $T_{ij}$ 除以父因子求子因子。由 $1-13\mu\le T_{ij}\le1$ 和树深至多三，将全部因子乘以 $\sqrt\rho$ 后仍在 $[0,1]$ 内，因为两种时标下均有 $\rho\le(1-13\mu)^6$。这同一组因子在每个高度实现三个目标，故三格可以完全同报。
+
+在两端都选 $1,i$ 就闭合一个四格环。两项对角目标为 $A=\rho(1-48\mu/7+136\nu/21)$，两项非对角为 $B=\rho(1-8\nu/3)$。若要求两个非对角均值都至少为 $1-D$，且 $0\le D\le p_1$，其中 $p_1\le p_2$ 是最小的两个高度质量，则两个对角均值的平均值至少为
+
+$$
+L(D)=1-\frac{D}{1+\sqrt{1-D/p_1}}-\frac{D}{1+\sqrt{1-D/p_2}}.
+$$
+
+`ARGUED` 若某高度的非对角积为 $s_h,t_h$，该点两个对角积的平均值至少为 $\sqrt{s_ht_h}$，因为两对角积之积等于 $s_ht_h$。根式对两项缺损各自为凹函数，故可让每份总缺损 $D$ 都集中在一个高度。若两个缺损落在同一高度，对角均值至少为 $1-D$。若分开，在质量 $p$ 的高度造成的降幅 $D/(1+\sqrt{1-D/p})$ 随 $p$ 减小而增大。把两份缺损分别放到最小的两个质量上，再用平方根分配两侧因子，两个对角就同时达到 $L(D)$。等权时在这两个高度分别把一项起点因子及对侧半程因子降至 $1-z$，其余全取一，其中 $z=8-\sqrt{64-380[7(1-A)+(1-B)]}$。所得对角为 $A'=1-2z/380$，非对角为 $B'=1-(2z-z^2)/380$。平台基准协方差分别是 $7/300$ 与 $-1/300$，故两类原始双点击误差相等，都是 $d=7(A'-A)/300=(B-B')/300$。若误差更小，两个非对角须超过 $B'$，两个对角都须小于 $A'$，这与非对角均值升高时对角下界也升高相抵触。`NUM` 严格同钟及四分之一预算下的锐误差分别约为 $7.60377827\times10^{-15}$ 和 $6.36086378\times10^{-16}$，均严格为正。按 $1+\tfrac12\cos(\gamma\log 2)$ 加权时，仍由最小两项质量给出四格下界。加权锐误差与继续放宽时标后的共报边界见所引计算。[等权四格的锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7347204901) · [加权四格](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7347427900) · [时标临界值](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7347609383)
+
+`ARGUED` 若改问全部 144 格何时能精确匹配，起作用的是第十一个最小质量。固定 $N\ge12$ 个不可细分高度的正质量表 $p_1\le\cdots\le p_N$，设前十一项之和 $P_0\le1/2$。当小弧收缩且 $\nu/\mu\le1/10$ 时，最小重抽率 $1-\rho$ 与 $\sqrt{\mu p_{11}}$ 同阶。令 $P$ 投影到全一向量的正交补。在此十一维空间上，未乘保留率的门系数矩阵满足 $\sigma_{\min}(PTP)>\mu$。在基 $e_i-e_{12}$ 中，对称矩阵 $PTP/\mu$ 在谱水平 $\pm1$ 处的两个移位行列式在 $0\le\nu/\mu\le1/10$ 上的 Bernstein 系数都严格为负，两端水平在参数零点的负惯性指数均为三。当保留率 $0<\rho\le1$ 时，移动路的压缩矩阵 $\rho PTP$ 的最小奇异值为 $\rho\,\sigma_{\min}(PTP)>\rho\mu$。若 $\rho=0$，压缩矩阵为零，最小奇异值也为零。令 $\epsilon=1-\rho$、$\delta=\epsilon+8\nu/3$。每个方向有一个控制格，令保留缺损 $x_i=1-a_i$、$y_j=1-b_j$ 的均值均至多为 $\delta$。十个最小质量高度的贡献合计秩至多十。余下高度各有至少 $p_{11}$ 的质量，故 $\sum_{h>10}p_h x_i(h)y_j(h)\le\delta^2/p_{11}$。剩余矩阵的算子范数至多为 $12\delta^2/p_{11}$，必须覆盖第十一个奇异方向，于是 $\delta\ge\sqrt{\rho\mu p_{11}/12}$。上界用十一个小质量高度分别调整十一个起点方向，再用余下质量补足半程均值。当 $\mu$ 充分小时，这一构造的重抽率至多为 $4\sqrt{39P_0\mu}$。[不等质量的秩界与构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346761944)
+
+`ARGUED` 把等权零点窗改为 $H<\gamma\le2H$，在严格同钟下取重抽率 $H^{-3}$，每个零点序号可独立校准，每次重置并保留完整的两位点击记录。此时 $N\asymp H\log H$、$\mu\asymp H^{-4}$。取从零编号的四个方向 $S=\{4,7,9,10\}$。比较 $S\times S$ 的十六格及 $(i,5),(5,i)$（$i\in S$）的八个控制格。若 $d$ 为这些格的最大原始概率差，控制格把相关平均缺损限制在 $H^{-3}+400d$ 以内。对四方向特征向量取二次型得到 $4\rho s\le (288673920/115843)d+8N(H^{-3}+400d)^2$，其中 $s\asymp\mu$ 为该向量对应的门系数特征值。因此至少一格有 $\Omega(H^{-4})$ 的原始概率差，逐格估计即可把两类错误都压到 $\alpha$ 以下。另一方面，取一对方向无关保留率的合法制备，其四个可能结果的概率差绝对值都至多为 $(7/300)\,13\mu$，且平台路每格概率大于 $1/12$。相对熵由 $\chi^2$ 散度控制，每对记录至多贡献 $48(91\mu/300)^2$，即使根据已见记录选择下一组方向，也需 $\Omega(H^8\log(1/\alpha))$ 个成对样本。合并两界，样本数为 $\Theta(H^8\log(1/\alpha))$，$0<\alpha\le1/4$。这里 $H$ 是抽样零点窗的下端。G.6 的同幂次估计用的是整数初态高度、固定频带与点击计数。[隐藏零点的样本界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346946748) · [G.6 的固定频带实验](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates)
+
+### 擦去两次曝光的次序后，三角形端口还能读出什么？ {#ou-waist-unordered-triangle-ports}
+
+`MODEL` 沿用正交终线的有向倍角读数。由经典 RH，零点相位取在单位圆上。每套拟合从首两枚正纵标中选一个 $\gamma_j$，两次曝光共用这个高度、同一安装及同一路线词 $w\in\{0,1\}^3$。运输端口 $6,10,15$ 各自选择一位。先在共同有向标架内读相位，再除以精确且带标签的参考 $A_4$，消去安装。由于 $6\cdot10=4\cdot15$，两次预测以圈为单位写成
+
+$$
+P_j(w,s)=(\alpha_j,\beta_j,\alpha_j+\beta_j+s)+w/2\pmod 1,
+\qquad
+\alpha_j=\gamma_j\log(3/2)/\pi,\quad \beta_j=\gamma_j\log(5/2)/\pi,
+$$
+
+其中 $s=0,\delta$，即第二次只有端口 $15$ 加上已知偏移 $\delta$。报告保留两组三元多重集，擦去端口标签和曝光次序。三条边连接 $2,3,5$。切换一个顶点就翻转两条邻边，这些切换生成全部偶数翻转，故路线词的奇偶性恰好区分两个切换类。G.12.1 的四端口对照保留外侧端口的分组，并给定两个控制位的异或。[@thm-ou-ch03-imported-rh] · [首两枚正纵标的标定](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [保留分组的四端口读数](appendix-g-waist-spin-calibration.md#ou-waist-calibrated-unordered-products)
+
+`ARGUED` 两套预测先配对曝光，再在每对曝光内配对三个相位。对每种配对取最大最短圈距，再在配对中取最小值。将这一距离对 64 对奇偶相反的高度与词组合取最小，记为 $D(\delta)$。若每个相位容许至多 $\varepsilon$ 圈误差，共报的两套预测相距至多 $2\varepsilon$。反过来，逐项取最短弧的中点即可在 $\varepsilon=D(\delta)/2$ 同报。因此低于这个半宽能确定奇偶，等号处已经可能混淆。
+
+`NUM` 令 $C=5/2+\alpha_1-\beta_1$。在固定的 $\delta$ 下，只将圈距小于 $C$ 的两相位连边。两个曝光配对中，只要有一种使两个三元图都满足 Hall 完全匹配条件，该候选对的距离就小于 $C$，反之亦然。把未加偏移的相位差 $x$ 约化为两份 $[0,1)$ 读数之差。边状态只会在 $x+m\delta=k\pm C$ 变化，其中 $m\in\{-1,0,1\}$ 且 $-2\le k\le2$。对随 $\delta$ 变化的边，用有理区间将 46 个分界点排序，计入 0 和 1。对 64 对奇偶相反的候选，逐一检查每个分界点和 45 个相邻开区间的中点，得到 $D(\delta)<C$ 恰发生在闭最优区间 $[C+1/2,\beta_2-2\alpha_1-3/2]$ 之外。区间内，首个纵标上的 $110$ 与 $001$ 可交叉配对两次曝光。将 $110$ 的端口依次按 $6,10,15$ 读取，第一次与 $001$ 第二次曝光的 $15,6,10$ 配对，第二次与其第一次曝光的 $10,15,6$ 配对。两组最大圈距均为 $C$，相应中点给出锐界处的共报。偏移 $5/6$ 圈落在此区间，达到最优半宽 $C/2\approx0.100840866$ 圈。偏移 $1/3$ 圈时半宽为 $(\beta_2-6)/2\approx0.065690274$ 圈，低于只读一次的 $(\beta_2-\alpha_1-\beta_1)/2\approx0.092253301$ 圈。偏移半圈时，$000$ 与 $001$ 的两次曝光恰好互换，因而在零误差下共报。[两层配对、有理区间与共报构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7374654310)
+
 ### 有采集延迟的双端口相干读数 {#ou-waist-delayed-coherent-ports}
 
 `MODEL / ARGUED` 在腰球面上，把角长为 $(3\pi/8,3\pi/8)$ 的一次转弯路线与角长为 $(\pi/8,\pi/2,\pi/8)$ 的同侧两次转弯路线对齐有序端点。两路总角长都是 $3\pi/4$。在超静态乘积时空中以相同恒定亚光速同时出发，坐标时长和固有时长各自相等。沿共用短测地线闭合，在共同有向自旋平面中取正向半转角 $\alpha_1,\alpha_2$。置 $c=\sin(\pi/8)$。由两条路线的旋子分量相除，$\tan\alpha_1=(1-c)/(1+c)$、$\tan\alpha_2=c$，两角均在第一象限。记 $\delta=\alpha_1-\alpha_2>0$。[腰面自旋比较](appendix-a-actual-normal-frame-dynamics.md#thm-ou-waist-spin-angle-order)
