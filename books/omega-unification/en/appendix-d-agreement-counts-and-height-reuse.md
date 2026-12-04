@@ -422,13 +422,31 @@ At $t_j=m_jL$, the identities $H(0)=1$ and $H(dL)=0$ for every nonzero integer $
 Pad any smaller set to $n$ sites before taking its principal submatrix. Translate the integer tuple to start at zero and shorten each successive gap greater than $q+1$ to $q+1$. Every pair crossing a shortened gap stays at distance at least $q+1$, where the coefficient is zero. All other pair distances stay fixed. The tested matrix therefore gives a nonnegative quadratic form on each orbit, and integration over one period gives the required positivity.
 :::
 
-Take $q=2$, $n=3$, $a_0=1$, $a_{\pm1}=1/4$, and $a_{\pm2}=3/4$. At $(0,1,2)$, the quadratic form at $(x,y,z)$ is
+For $q=2$ and three probes, the gap tests give an explicit region for the coefficients. Consecutive sites, sites taken every other step, and sites with mixed gaps each impose one constraint.
+
+::: {.theorem #thm-ou-appa-five-band-triple-positivity title="Three-probe positivity of a five-band autocorrelation" lean="D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity.three_probes_posSemidef_iff"}
+Use the normalized autocorrelation and strict support width $w<L$ from [@thm-ou-appa-multiband-finite-positivity]. Set $q=2$, $a_0=1$, $a_1=a$, and $a_2=b$ for arbitrary complex $a,b$. Negative indices have conjugate coefficients and the out-of-band coefficients vanish. The matrix is positive semidefinite at every triple of real probes exactly when all three inequalities hold.
+
+$$
+|b-a^2|\le 1-|a|^2,\qquad
+2|b|^2\le 1,\qquad
+|a|^2+|b|^2\le 1.
+$$
+:::
+
+::: {.proof}
+Write the integer gaps as $g,h\in\{1,2,3\}$, with $x=a_g$, $y=a_h$, and $z=a_{g+h}$. Move the middle site's unit diagonal entry into the first position. Its Schur complement has diagonal entries $1-|x|^2$ and $1-|y|^2$, with upper entry $z-xy$. This two-by-two Hermitian matrix is positive semidefinite exactly when both diagonal entries and the determinant are nonnegative, including the boundary where a diagonal entry vanishes.
+
+The gaps $(1,1)$ give $x=y=a$ and $z=b$. The two diagonal entries coincide, so the determinant and diagonal conditions give the first inequality. Every other gap pair has $z=0$, making the determinant $1-|x|^2-|y|^2$. The pairs $(2,2)$ and $(1,2)$ give the second and third inequalities. Reversing the mixed gaps gives the same bound. A gap of length three has coefficient zero, and the third inequality already bounds the modulus of the other coefficient by one. The full proof is checked by the Lean kernel.
+:::
+
+Each constraint can fail on its own. The pair $(a,b)=(3/4,-1/2)$ violates only the first, and $(4/5,7/10)$ violates only the third. The independence of the second can be seen directly on the lattice. Take $(a,b)=(1/4,3/4)$. At $(0,1,2)$, the quadratic form at $(x,y,z)$ is
 
 $$
 \tfrac14|x+y|^2+\tfrac14|y+z|^2+\tfrac34|x+z|^2+\tfrac12|y|^2.
 $$
 
-At $(0,2,4)$, the vector $(1,-3/2,1)$ gives $-1/4$. Testing consecutive sites alone misses the loss of positivity at this real probe tuple. The point-process model also requires the occupation and local trace-class conditions above.
+At $(0,2,4)$, the vector $(1,-3/2,1)$ gives $-1/4$. Only the second inequality fails, and testing consecutive sites alone misses the loss of positivity at this real probe tuple. The criterion addresses positivity at order three. Constructing a stationary determinantal point process also requires the occupation and local trace-class conditions above.
 
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
