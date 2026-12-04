@@ -184,6 +184,43 @@ $$
 
 即使增益超过 $1$，读数仍只依赖 $(v_3,n\cdot v)$，所以关于 $\operatorname{span}(e_3,n)$ 的反射保持读数。取 $n=(e_1+e_2)/\sqrt2$，子午弧端点 $(3/5,0,4/5)$ 与继续走四分之一圈正交纬线弧的端点 $(0,3/5,4/5)$ 同读，但固定 $e_1$ 记忆线的平方份额分别是 $9/25$ 和 $0$。 [反射同读与误差模型](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294959295)
 
+## 固定纬度上的四个高斯读数 {#ou-heat-four-gaussian-latitude}
+
+`MODEL / ARGUED` [完整热迹的唯一性](ch03-s04-s04-prime-frequency-clock-filters.md)针对一般增量律。现在固定单位端点 $v_3=4/5$，令 $m=v_1$，仪器耦合到有向坐标 $m$，并精确保留第三坐标。由 [@thm-ou-ch03-imported-rh] 取全部带符号纵坐标，按解析重数计。设 $s=\sqrt{\tau}$、$\alpha(z)=1+2sz/\log4$，在 $\lambda=0,\log4,\log2-s/2,\log2+s/2$ 读取
+
+$$
+S_{s,T}(x)=2\sqrt{\pi}s\sum_{|\gamma|\le T}e^{-s^2\gamma^2}\cos(x\gamma),
+\qquad Y(\lambda)=mS_{s,T}(\alpha\lambda)+bB_s(\alpha\lambda).
+$$
+
+这里 $B_s$ 是同一归一化的完整极点与伽马背景，$\psi$ 为 digamma 函数，
+
+$$
+\begin{aligned}
+B_s(x)&=4\sqrt{\pi}s e^{s^2/4}\cosh(x/2)\\
+&\quad+\frac{s}{\sqrt\pi}\int_{\mathbb R}e^{-s^2u^2}\cos(xu)
+ [\operatorname{Re}\psi(1/4+iu/2)-\log\pi]\,du .
+\end{aligned}
+$$
+
+同组四档共用 $|z|\le4/5$、$|b|\le M$（固定 $M>0$），不同组可各自拟合，两组共享已知的 $s,T$。逐档读数允许任意绝对误差 $\eta$。
+
+记 $C_0=S_{s,T}(0)/B_s(0)$、$U=Y(0)/B_s(0)$。对于三个正时滞，写 $A_j(z)=C_0B_j(z)-S_{s,T}(\alpha\lambda_j)$、$B_j(z)=B_s(\alpha\lambda_j)$，于是 $-Y_j=mA_j(z)-UB_j(z)$。比较漂移 $z,z'$ 时，以 $\log4$ 档消元，从两侧窗的行分别减去该行乘以割线系数 $k_\pm=(B_\pm(z)-B_\pm(z'))/(B_4(z)-B_4(z'))$，同点用导数比。背景差就消失，$U$ 的误差贡献为 $O(\eta)$。
+
+由[陆道主项](appendix-c.md#尖截断的陆道和)和高斯分部求和，除以 $\nu=\log2/\sqrt2$ 后的投影响应在 $C^1([-4/5,4/5])$ 内接近
+
+$$
+f_\pm(u)=e^{-(u/2\pm1/4)^2}-\frac{925}{1958}e^{-u^2}.
+$$
+
+截高包含上端点且 $sT\ge4$ 时，高斯尾及漂移导数的误差贡献至多 $8e^{-16}$，其余误差随 $s\downarrow0$ 一致趋零。两系数在求导期间固定。取半和 $P$ 与半差 $D$（负侧减正侧），极限比值为 $\sinh(u/4)/[\cosh(u/4)-(925/1958)e^{1/16-3u^2/4}]$。极限 $P>1/3$ 且 $(D/P)'>1/16$，在总 $C^1$ 误差至多 $1/4096$ 时仍有 $P>1/4$、$(D/P)'>1/32$。因此 $\lvert P(z)D(z')-D(z)P(z')\rvert\ge |z-z'|/512$。参考行 $B_4'$ 为正且与 $s^2$ 同阶，两个侧行的导数为 $O(s^2)$，割线比因而一致有界，在重合处取导数比。若原四读数相差至多 $\delta$，则 $B_s(0)$ 有正下界给出 $|U-U'|=O(\delta)$。扣除参考行后，与同一 $U$ 相乘的背景差精确消去，剩余背景项也是 $O(\delta)$。因此 $F=(P,D)$ 满足 $\|mF(z)-m'F(z')\|_\infty=O(\delta)$。分别对 $F(z)$ 和 $F(z')$ 取行列式，得 $\max(|m|,|m'|)|z-z'|=O(\delta)$。由半和坐标、$P>1/4$ 及一致有界的 $P'$，再得 $|m-m'|=O(\delta)$。若漂移重合，由半和直接得到后一界。合并可得对所有充分小的 $s$、共同截高 $T\ge4/s$ 一致成立的界
+
+$$
+|m-m'|+\max(|m|,|m'|)|z-z'|\le C\|Y-Y'\|_\infty .
+$$
+
+故两组能共报逐档误差 $\eta$ 的记录时，$m$ 的歧义为 $O(\eta)$，固定纬度的记忆线 $\mathbb Re_1$ 的平方份额 $m^2$ 亦然。起点 $(3/5,0,4/5)$ 与四分之一转后的 $(0,3/5,4/5)$ 可区分，份额从 $9/25$ 变为 $0$。反向四分之一转所得 $(0,-3/5,4/5)$ 在相同漂移与背景下逐档精确同读，故理想记录的端点等价类恰为关于 $v_2=0$ 的反射轨道。反射商上的弦距歧义为 $O(\sqrt{\eta})$，在纬度极端 $m=3/5$ 附近以 $m'=m-\delta$、$b'=b+C_0\delta$ 配平零时滞就达到平方根阶，取 $\delta$ 为充分小的 $\eta$ 的固定倍数。`NUM` 取舍入零点表、$s=1/64,T=256,M=1$，起点 $z=-4/5,b=0$，终点 $z=4/5$ 且配平零时滞，最大读数差约 $0.28835$。充分小的热尺度上界是存在性结论。 [稳定性推导与四档复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288810316)
+
 ## 三层热谱的聚簇读数 {#sec-ou-appf-clustered-three-level-thermal-readings}
 
 设三个合成能级的平方高度等距，基准截止处的归一权为 $p_i$，每层正负通道的对比度为 $a_i$。去掉公共热因子，热迹与带符号比例为 $P(x)=\sum_{i=1}^3p_i x^{i-1}$ 和 $R(x)=\sum_{i=1}^3p_i a_i x^{i-1}/P(x)$，其中 $x$ 是相邻能级的相对热权。仪器只报告 $|R(x)|$ 时，测点间距会影响中间层对比度的辨识。

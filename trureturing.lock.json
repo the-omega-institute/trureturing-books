@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f0699f4160569e3c50cc6a2e5d71adf541736308",
-  "pinned_at": "2026-12-04T06:38:00Z",
+  "commit": "72bc770942d201874b2173c6311f5477fcf8e1fc",
+  "pinned_at": "2026-12-04T07:16:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -5436,6 +5436,84 @@
       "statement_id": "sha256:8290384519fabbb47b99d637a47009c4903ac3ed57f4f1bccfa01c7a1cac221e",
       "line": 77,
       "signature": "theorem circuit_length (n : ℕ) : (circuit n).length = 2 * (n + 2)"
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_one": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.attain_one",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 134,
+      "signature": "theorem attain_one (k : ℕ) : (records k k (k+1)).card = 1+(3*k+1)+(3*k+1)^2/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_two": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.attain_two",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 142,
+      "signature": "theorem attain_two (k : ℕ) : (records k (k+1) (k+1)).card = 1+(3*k+2)+(3*k+2)^2/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_zero": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.attain_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 124,
+      "signature": "theorem attain_zero (k : ℕ) : (records k k k).card = 1+3*k+(3*k)^2/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.balanced_bound": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.balanced_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 115,
+      "signature": "theorem balanced_bound (a b c : ℕ) : (records a b c).card ≤ 1+(a+b+c)+(a+b+c)^2/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.exists_attain": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.exists_attain",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 150,
+      "signature": "theorem exists_attain (m : ℕ) : ∃ a b c : ℕ, a + b + c = m ∧ (records a b c).card = 1 + m + m ^ 2 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.record_count": {
+      "module": "D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity",
+      "name": "D5.S3.Combinatorics.Lattices.RelativePhaseRecordCapacity.record_count",
+      "kind": "theorem",
+      "statement_id": "sha256:a663be77df38dde36d5d8a8e9bb2519a63e618ec8596e29e5e9fa0999e6ba08e",
+      "line": 86,
+      "signature": "theorem record_count (a b c : ℕ) : (records a b c).card = 1+a+b+c+a*b+a*c+b*c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Matroids/AffinePlaneOmissionRefutation.result": {
       "module": "D5/S3/Combinatorics/Matroids/AffinePlaneOmissionRefutation",
@@ -15540,6 +15618,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockExactLimit.minimum_count_exact_limit": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockExactLimit",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockExactLimit.minimum_count_exact_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:ee31973aacf616ed066d7712e8036ba427c7bddaf468bb45bddfb62f277e94db",
+      "line": 767,
+      "signature": "public theorem minimum_count_exact_limit : ∃ z : ℝ, maximizingOffset z ∧ let β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockUnboundedCover.result": {
       "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockUnboundedCover",
       "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockUnboundedCover.result",
@@ -16542,7 +16633,8 @@
       "kind": "theorem",
       "statement_id": "sha256:22c0c023e3be721b225c67597244468f3759b7730272a9209e036ccc853f0261",
       "line": 28,
-      "signature": "theorem policy_change_implies_memory_change {Question : Type u} {Memory : Type v} {Action : Type w} (policy : Question -> Memory -> Action) (question : Question) (holonomy : Memory -> Memory) (memory : Memory) (policyChanges : policy question (holonomy memory) ≠ policy question memory) : holonomy memory ≠ memory"
+      "signature": "theorem policy_change_implies_memory_change {Question : Type u} {Memory : Type v} {Action : Type w} (policy : Question -> Memory -> Action) (question : Question) (holonomy : Memory -> Memory) (memory : Memory) (policyChanges : policy question (holonomy memory) ≠ policy question memory) : holonomy memory ≠ memory",
+      "axioms": []
     },
     "D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification.anchored_phase_classification": {
       "module": "D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification",

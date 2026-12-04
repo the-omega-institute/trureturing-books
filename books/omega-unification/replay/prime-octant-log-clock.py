@@ -3696,6 +3696,36 @@ def verify_purity_gates():
                 return diagonal + (1-eta)**2*(1-diagonal)
             assert purity(probabilities)-purity(attempts) == eta*(2-eta)/30
 
+        def verify_clock_parity():
+            mul, conj = multiply, conjugate
+            signs = tuple(product((-1,1),repeat=3))
+            def parity(x):
+                return x[0]*x[1]*x[2]
+            classes = {p:{x for x in signs if parity(x)==p} for p in (-1,1)}
+            rotations = [tuple(F(c,2) for c in (1,*s)) for s in signs]
+            for x in signs:
+                images = {mul(mul(q,(0,*x)),conj(q))[1:] for q in rotations}
+                assert images == classes[parity(x)]
+            passed = 0
+            for e,f in product(signs,repeat=2):
+                raw = mul((1,*e),conj((1,*f)))
+                integral = all(c%4==0 for c in raw)
+                assert integral==(parity(e)==parity(f))
+                passed += integral
+            assert passed==32
+            probs = [F(25,136)]*4+[F(9,136)]*4
+            assert sum(probs)==1 and sum(probs[:4])-F(1,2)==F(4,17)
+            assert sum(p*p for p in probs)==F(353,2312)
+            for eta in (F(0),F(1,3),F(1)):
+                diagonal=(4-3*eta)/17
+                mixing=-(1-eta)/17
+                assert diagonal**2+mixing**2==((4-3*eta)**2+(1-eta)**2)/289
+                assert diagonal+3*eta/17==F(4,17)
+            print('orbit sizes', [len(c) for c in classes.values()], 'passing pairs',passed,'fast share',sum(probs[:4]),'dephased purity',sum(p*p for p in probs))
+
+
+        verify_clock_parity()
+
         masks = [image(q) for q in rotors]
         assert sorted(Counter(masks).values()) == [2]*4
         tally = Counter()
@@ -3726,6 +3756,232 @@ def verify_purity_gates():
             print(label, count)
         print('changed masks: total variation', tv, 'pure overlap', overlap)
     verify()
+
+
+def verify_two_cuts():
+    from fractions import Fraction as F
+    def rotate(p):
+        x,y,z=p
+        return x,-z,y
+
+
+    def fidelity(p,q):
+        return (1+sum(x*y for x,y in zip(p,q)))/2
+
+
+    def verify():
+        first = tuple(F(a,49) for a in (31,12,36))
+        second = tuple(F(a,49) for a in (41,12,24))
+        assert fidelity(first,first)==fidelity(second,second)==1
+        x,y=first,second
+        for times in range(1,5):
+            x=rotate(x)
+            y=rotate(rotate(y))
+            reads = fidelity(first,x),fidelity(second,y)
+            if times == 1:
+                assert reads == (F(1681,2401),)*2
+            if times == 2:
+                assert reads == (F(961,2401),1)
+            print(times, *reads)
+
+
+    verify()
+
+
+def verify_axis_height():
+    from fractions import Fraction as F
+    from math import gcd, isqrt
+    def best_cuts(bounds):
+        limit=max(bounds)
+        candidates=[]
+        for m in range(2,isqrt(limit)+1):
+            for n in range(1,m):
+                if (m-n)%2==0 or gcd(m,n)>1:
+                    continue
+                leg1,leg2=m*m-n*n,2*m*n
+                q, p=leg1+leg2,abs(leg1-leg2)
+                if q>limit:
+                    continue
+                candidates.append((F(p,q),q,m*m+n*n))
+        candidates.sort()
+        for bound in bounds:
+            for c,q,s in candidates:
+                if q>bound:
+                    continue
+                p=c.numerator
+                assert c.denominator==q and 2*s*s==p*p+q*q
+                residual=q*q-p*p
+                # Order both transverse coordinates to avoid checking a pair twice.
+                for y in range(isqrt(residual//2)+1):
+                    z=isqrt(residual-y*y)
+                    if y*y+z*z!=residual:
+                        continue
+                    assert (y+z)%2==0
+                    first=(p,y,z)
+                    second=(s,(y+z)//2,(z-y)//2)
+                    assert sum(a*a for a in first)==sum(a*a for a in second)==q*q
+                    yield bound,q,first,second
+                    break
+                else:
+                    continue
+                break
+            else:
+                yield bound,1,(1,0,0),(1,0,0)
+
+
+    def verify_axes():
+        for bound,q,first,second in best_cuts((48,49,128,256,512,1024,4096,16384)):
+            c,d=F(first[0],q),F(second[0],q)
+            assert (1+c*c)/2==d*d
+            print('axis height',bound,'q',q,'first',first,'second',second,'e',float(1-c*c))
+
+
+    verify_axes()
+
+
+def verify_two_cycle_power():
+    from flint import acb
+
+    with ctx.workprec(192):
+        edge=(arb(16385)/16384)**4096
+        def H(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        reference=acb.integral(lambda g,analytic:H(g),1,edge).real/(edge-1)
+        def trials(p,q):
+            # Use the Hellinger deficit in noncancelling rationalized form.
+            deficit=(p-q)**2/2*(1/(p.sqrt()+q.sqrt())**2
+                                  +1/((1-p).sqrt()+(1-q).sqrt())**2)
+            log_affinity=(-deficit).log1p()
+            d=arb(1)/20
+            lower=((4*d*(1-d)).log()/(2*log_affinity)).ceil().unique_fmpz()
+            upper=((2*d).log()/log_affinity).ceil().unique_fmpz()
+            assert lower is not None and upper is not None
+            return lower,upper
+        for X in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass+=n*w
+                weighted+=n*w*H(arb(n)/X)
+            target=weighted/mass
+            t=(1+2*target)/4
+            ts=(1+2*reference)/4
+            threshold=(ts-t)/(ts+t)
+            assert 0 < threshold < arb(18769)/18720-1
+            print('differential relative-gain tolerance',X,threshold.str(14))
+            for den,num,A,B in ((49,31,9,5),(49,31,16,0),(137,7,16,0)):
+                e=1-(arb(num)/den)**2
+                p=e*(B+(A-B)*t)/16
+                q=e*(B+(A-B)*ts)/16
+                lower,upper=trials(p,q)
+                assert p<q
+                print('return power',X,den,A,B,'rates',p.str(15),q.str(15),
+                      'signed gap',(p-q).str(13),'necessary/sufficient at .05',lower,upper)
+            for n,d,num,den in ((1440,2401,900,1861),(18720,18769,11700,11749)):
+                eta=arb(n)/d
+                assert (5*eta/(8-3*eta)-arb(num)/den).contains(0)
+                assert eta*(1-t)/(1-eta*t)>arb(num)/den
+            no_loss_lower,no_loss_upper=trials(t,ts)
+            print('direct four-sign benchmark',X,no_loss_lower,no_loss_upper)
+
+
+def verify_binomial_exposure():
+    from flint import acb
+    def binomial_tail(total, cut, prob, tolerance):
+        """Sum from cut up, enclosing the omitted upper tail by a geometric tail."""
+        complement = 1-prob
+        odds = prob/complement
+        remaining = total-cut
+        log_mass = ((arb(total+1).lgamma()-arb(cut+1).lgamma()-arb(remaining+1).lgamma())
+                    + cut*prob.log()+remaining*complement.log())
+        mass = log_mass.exp()
+        result = arb(0)
+        for k in range(cut, total+1):
+            ratio = odds*(total-k)/(k+1)
+            if (k-cut)%256==0:
+                assert ratio < 1
+                remainder = mass/(1-ratio)
+                if remainder < tolerance:
+                    return result.union(result+remainder)
+            result += mass
+            mass *= ratio
+        return result
+
+
+    def bayes_error(total, p, q):
+        assert p<q
+        cut = (total*((1-p)/(1-q)).log()/(q*(1-p)/(p*(1-q))).log()).ceil().unique_fmpz()
+        assert cut is not None
+        cut = int(cut)
+        tolerance = arb(1)/10**20
+        return (binomial_tail(total, cut, p, tolerance)
+                +binomial_tail(total, total-cut+1, 1-q, tolerance))/2
+
+
+    def verify_risk(search=False):
+        with ctx.workprec(256):
+            from fractions import Fraction as F
+            from math import comb
+            for n in (12,19):
+                p0,q0=F(1,4),F(1,2)
+                exact=sum(comb(n,k)*min(p0**k*(1-p0)**(n-k),q0**k*(1-q0)**(n-k))
+                          for k in range(n+1))/2
+                computed=bayes_error(n,arb(1)/4,arb(1)/2)
+                assert computed.contains(arb(exact.numerator)/exact.denominator)
+            edge = (arb(16385)/16384)**4096
+            def mark(g):
+                return (2*g*(g*g-1)/(1+g*g)**2)**2
+            ref = acb.integral(lambda g,analytic: mark(g), 1, edge).real/(edge-1)
+            mass, scored = arb(0), arb(0)
+            X = 4096
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass += n*w
+                scored += n*w*mark(arb(n)/X)
+            efficiency=arb(18720)/18769
+            p,q=[efficiency*(1+2*mean)/4 for mean in (scored/mass,ref)]
+            target=arb(1)/20
+            # Search on demand; the published replay also verifies both boundary counts.
+            low,high=(356000000,357000000) if search else (356451249,356451250)
+            if search:
+                while high-low>1:
+                    mid=(low+high)//2
+                    error=bayes_error(mid,p,q)
+                    if error < target:
+                        high=mid
+                    elif error > target:
+                        low=mid
+                    else:
+                        raise ArithmeticError('undecided comparison at '+str(mid))
+            for number in (low,high):
+                error=bayes_error(number,p,q)
+                print('finite return risk',number,error.str(24),flush=True)
+                assert (number==low and error>target) or (number==high and error<target)
+
+
+    verify_risk()
+
+
+def verify_prime_cut():
+    from flint import acb
+
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        def score(H):
+            plus=arb(3)/4-H/2
+            one=(5*plus+9*(1-plus))/16
+            return 1440*one/2401
+        flat=acb.integral(lambda g,analytic:mark(g),1,G).real/(G-1)
+        for X in (4096,65536):
+            mass,value=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*G)):
+                mass+=n*w
+                value+=n*w*mark(arb(n)/X)
+            mean=value/mass
+            gap=score(mean)-score(flat)
+            assert (gap-180*(mean-flat)/2401).contains(0) and gap<0
+            print('return test',X,'one-cycle gap 0','two-cycle orthogonal',score(mean).str(15),
+                  'reference',score(flat).str(15),'gap',gap.str(15))
 
 
 def verify_prime_port():
@@ -4150,6 +4406,11 @@ def verify_split_rotors():
     verify_corrected_prime()
     verify_purity_gates()
     verify_prime_port()
+    verify_two_cuts()
+    verify_prime_cut()
+    verify_axis_height()
+    verify_two_cycle_power()
+    verify_binomial_exposure()
     certify_acceptance_kernel()
 
 

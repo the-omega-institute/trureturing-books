@@ -34,6 +34,22 @@
 
 `ARGUED / NUM` 完整地址的近直角情形取 $d=1/2-\lambda a$，其中 $0<a<1/24$、$\lambda\ge0$、$(6+\lambda)a<1/4$。固定这些参数升高零点窗，相容率趋于 $a^6D(\lambda)$。在 $\lambda=0$ 时 64 个中心均有贡献，$D(0)=6592/525$。有理截面给出 $D(1/4)=1140366836701/1341204480000$。在半圈中心 $z/2$ 附近写相对钟相为 $z/2+av$，令 $b^{\prime}(h)=b(h)+z\cdot h\bmod2$。第一种闭弧方向要求每对 $b^{\prime}(x)=0$、$b^{\prime}(y)=1$ 的地址满足 $v\cdot(y-x)\le1-\lambda[1-b(y)+b(x)]$，第二种方向交换两类。每个非零中心按 $z\cdot h$ 的奇偶把地址分成两半，在这 126 个半部中，每个都能从两种角色各取一对地址，使两对的逐坐标和相同。相应两条不等式相加给出 $0\le2(1-2\lambda)$。小于 $1/2$ 时局部不等式在中心严格成立，留下正体积邻域。等于 $1/2$ 时等和见证迫使约束取等，只留下零体积截面。此后也只有原点贡献正体积，故 $\lambda\ge1/2$ 时 $D(\lambda)=463/3150$。[近直角的有理见证](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359386214) · [过渡截面的计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7360523842)
 
+### 宽窗内四个素数读数的标定 {#ou-waist-wide-window-prime-share-calibration}
+
+在圆腰面上取总角长度相同且起终点相同的两条路线。一次转向路线走两段 $3\pi/8$，两次转向路线依次走 $\pi/8,\pi/2,\pi/8$。以共同短弧闭合，并选取两条路线使其带符号球面面积均为正。从一次转向的回转角减去两次转向的回转角，记其差为 $\Delta>0$。每次试验从 $(T,2T]$ 按解析重数抽一个正零点纵标 $\gamma$，供四道共用。仪器保留素数标签 $(p_0,p_1,p_2,p_3)=(2347,2791,3319,3947)$，制备指针角 $\theta_j=\beta+\gamma\log p_j+jr\Delta/2$，其中一次转向取 $r=1$，两次取 $r=-1$。安装原点 $\beta$ 在模 $\pi/2$ 意义下均匀，独立于纵标和校准随机量。观察者看不到原点和纵标。[等长腰面路线的平行移动](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+在 $0$ 与 $\pi/8$ 两轴上，各读一对无序互补份额 $\{\cos^2(\theta_j-a),\sin^2(\theta_j-a)\}$。对每对份额 $\{v,w\}$ 求 $2(v-w)^2-1$，就得到 $4\theta_j$ 的余弦和正弦。相位除以第零道的相位即消去原点。若两路在实高度 $\gamma_+,\gamma_-$ 下给出相同相位比，从第 $j$ 道同余式减去第一道同余式的 $j$ 倍。对 $j=2,3$ 得到两个对数频率 $\log(p_2p_0/p_1^2)$ 和 $\log(p_3p_0^2/p_1^3)$。由素因子唯一分解，它们的比值是无理数，故 $\gamma_+=\gamma_-$。此时第一道要求 $4\Delta$ 是 $2\pi$ 的整数倍，而球面面积给出 $0<4\Delta<2\pi$。
+
+现在取 $T=2^y$，整数 $y\ge1{,}152{,}000{,}256$。令 $X_j$ 为 $2\gamma\log(p_j/p_0)/\pi$ 在模 $1$ 意义下的值，其中 $j=1,2,3$。由 [@thm-ou-ch03-imported-rh]，$x^\rho=\sqrt{x}\,e^{i\gamma\log x}$。将两端的含端点陆道和相减，再除以窗中计数，得到 $X$ 在 $0<\max_j|k_j|\le8{,}000{,}000$ 的每个 Fourier 系数模长均小于 $2^{-160}$。独立于纵标抽取各道的小角量 $V_j$。每个分量是 $64$ 个在 $[-h/64,h/64]$ 上独立均匀的量之和，各道独立，取 $h=1/250000$ 圈。令 $U=X+V\bmod1$。令 $D=8{,}000{,}000,\ a=D/3$。单坐标的 Fourier 乘子在非零频率 $k$ 处的模至多为 $\min(1,(a/|k|)^{64})$，全频绝对和至多为 $S=1+128a/63$，在 $|k|>D$ 的尾和至多为 $\tau=2a^{64}/(63D^{63})$。立方内直接数项，立方外按三个坐标求并集界，总误差至多为 $(2D+1)^3\,2^{-160}+3\tau S^2<6.514\times10^{-12}$。因而 $U$ 的密度与均匀密度处处相差小于 $\delta=7\times10^{-12}$。[全谱零点计数](ch12-shared-arithmetic-clock.md)
+
+在 $[0,1)$ 中表示 $U_j$。给定前 $j-1$ 个坐标，将第 $j$ 个坐标的条件分布函数在 $U_j$ 处的值记为 $Y_j$。于是 $Y$ 恰为均匀分布，且每个 $|Y_j-U_j|\le\delta/(1-\delta)$。仪器保持第零道不动，对其余各道的指针角加上下式。
+
+$$
+\frac{\pi}{2}(V_j+Y_j-U_j).
+$$
+
+每个份额的变化小于 $6.3\times10^{-6}$。两条路线使用同一校准规则，规则可使用纵标和窗内分布，各道修正可以相关。两条路线的相对相位都变为均匀分布的平移，第零道的均匀相位与它们独立，故四道的全部报告同分布。独立重复试验也如此，最坏情形的最小误判率为 $1/2$。上述高度是充分界。[推导、数值界与复核代码](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7361004613)
+
 ### 时空 Ricci 曲率区分等时路线的首腿 {#ou-waist-spacetime-ricci-first-legs}
 
 下面在[腰部等时设计的同一组路线](appendix-a-waist-equal-time-designs.md#ou-waist-developed-triple-handedness)上比较一次和两次接合。
@@ -321,6 +337,27 @@ $$
 `ARGUED` 两套预测先配对曝光，再在每对曝光内配对三个相位。对每种配对取最大最短圈距，再在配对中取最小值。将这一距离对 64 对奇偶相反的高度与词组合取最小，记为 $D(\delta)$。若每个相位容许至多 $\varepsilon$ 圈误差，共报的两套预测相距至多 $2\varepsilon$。反过来，逐项取最短弧的中点即可在 $\varepsilon=D(\delta)/2$ 同报。因此低于这个半宽能确定奇偶，等号处已经可能混淆。
 
 `NUM` 令 $C=5/2+\alpha_1-\beta_1$。在固定的 $\delta$ 下，只将圈距小于 $C$ 的两相位连边。两个曝光配对中，只要有一种使两个三元图都满足 Hall 完全匹配条件，该候选对的距离就小于 $C$，反之亦然。把未加偏移的相位差 $x$ 约化为两份 $[0,1)$ 读数之差。边状态只会在 $x+m\delta=k\pm C$ 变化，其中 $m\in\{-1,0,1\}$ 且 $-2\le k\le2$。对随 $\delta$ 变化的边，用有理区间将 46 个分界点排序，计入 0 和 1。对 64 对奇偶相反的候选，逐一检查每个分界点和 45 个相邻开区间的中点，得到 $D(\delta)<C$ 恰发生在闭最优区间 $[C+1/2,\beta_2-2\alpha_1-3/2]$ 之外。区间内，首个纵标上的 $110$ 与 $001$ 可交叉配对两次曝光。将 $110$ 的端口依次按 $6,10,15$ 读取，第一次与 $001$ 第二次曝光的 $15,6,10$ 配对，第二次与其第一次曝光的 $10,15,6$ 配对。两组最大圈距均为 $C$，相应中点给出锐界处的共报。偏移 $5/6$ 圈落在此区间，达到最优半宽 $C/2\approx0.100840866$ 圈。偏移 $1/3$ 圈时半宽为 $(\beta_2-6)/2\approx0.065690274$ 圈，低于只读一次的 $(\beta_2-\alpha_1-\beta_1)/2\approx0.092253301$ 圈。偏移半圈时，$000$ 与 $001$ 的两次曝光恰好互换，因而在零误差下共报。[两层配对、有理区间与共报构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7374654310)
+
+### 四次点击合计与标定阈值 {#ou-four-click-population-and-calibration}
+
+**只保留四次点击的总数（`MODEL / ARGUED`）。** [等长有理腰路](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)在静态乘积时空中以同一恒速同步行进，以二转路注册终点标架。取一转路的相对转角 $J$ 使指针弦距平方为 $1764/48841$，故 $h=\sin^2(J/2)=441/48841$。由 [@thm-ou-ch03-imported-rh]，取 $0<\gamma\le32\log2$ 的正纵坐标，按重数和 $e^{-\gamma^2/32}$ 归一化。窗内恰有两个单零点，概率记为 $p,q$。[首两枚纵标](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [高度 $23$ 内的计数](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+共用制备令 $G_1=G_2$，重抽制备独立抽取 $G_1,G_2$。整组四份探针共用纵标对。在两种安装中相对转动的轴坐标为 $(0,1,\pm1)/\sqrt2$，各用分析相移 $\alpha=0,\pi/2$。每份独立均匀抽取 $\theta\in\{0,2\pi/3,4\pi/3\}$，再以 $\cos(G_1\log4+\theta)$ 与 $\cos(G_2\log4+\theta+\alpha)$ 为均值独立抽取符号 $S,T$。令 $u=(1,S,T)/\sqrt3$，将 $Pu$ 投影到记忆线 $\operatorname{span}(u)$ 的正交补，点击概率为 $1-(u\cdot Pu)^2$。理想点击在给定纵标对后独立，只保留总数 $K$。
+
+设 $X=(G_2-G_1)\log4$、$U=\cos4X$、$b=8h/3-20h^2/9$、$a=(2h/3)(1-4h/3)$、$A=a^4$。四档率为 $b\pm a\cos X,b\pm a\sin X$。以 $t=z-1$ 写计数生成函数
+
+$$
+\mathbb E(z^K\mid G_1,G_2)
+=(1+bt)^4-a^2(1+bt)^2t^2+\frac{A}{8}(1-U)t^4.
+$$
+
+相位项在计数律中为 $A(1-U)W$，其中 $W_k=(-1)^k\binom4k/8$ 的总变差范数（绝对值和的一半）为一，偶数概率正好增加 $A(1-U)$。
+
+要求给定纵标对时每组三次点击的带标签边缘律精确不变。若四位字 $x$ 的概率改变量为 $f(x)$，则翻转任一位必使 $f$ 换号，故 $f(x)=d(G_1,G_2)(-1)^{\sum x_i}/8$。条件总变差为 $|d(G_1,G_2)|$，计数律改变量为 $d(G_1,G_2)W$。共同标定另要求系数只依赖相位 $U$，即 $d(G_1,G_2)=d(U)$，并满足给定的 Lipschitz 界。预算 $|d|\le\epsilon\le A$ 可实现，因为 $0<h\le3/8$ 时每个理想四位字的概率至少为 $a^4$。
+
+令 $D=1-\cos(4(\gamma_2-\gamma_1)\log4)$。重抽时非零位差 $D$ 的概率为 $2pq$，理想总体计数距离为 $G=2pqAD$。若两制备共用同一函数 $d$，且其 Lipschitz 常数至多 $A$，最小总体距离为 $[G-2pq\min(2\epsilon,AD)]_+$。函数 $d(u)=\epsilon-\min(2\epsilon,A(1-u))$ 取到最大抵消量，必要时缩放即可精确配平。各自拟合时用反向常量偏移，锐距离为 $[G-2\epsilon]_+$。因此首次同读的两个条件预算分别为 $AD/2$ 与 $2pqAD/2$。
+
+`NUM` 两界分别位于 $(7.42621,7.42622)\times10^{-11}$ 与 $(7.67634,7.67635)\times10^{-14}$。预算 $10^{-12}$ 允许各自拟合后完全同读，共用校准仍保留理想距离的至少 $98.653\%$。二转路的相对输运为恒等，三次边缘校准迫使 $K=0$，一转路的均值仍为 $4b$，故和二转路的总变差至少为 $b$。保持低阶校准并不意味着保留完整的四次总体计数信息。参见[有序点击的滞后读数](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)及[计数推导与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329379458)。
 
 ### 一次最优的符号位，重复读出时还够用吗？ {#ou-waist-six-click-repeated-test}
 

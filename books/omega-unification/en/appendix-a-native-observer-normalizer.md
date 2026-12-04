@@ -292,3 +292,82 @@ $$
 \end{aligned}
 $$
 The real part tests the centered count in the whole interval. The imaginary part compares the two half-interval counts and cancels the continuous linear background. The even azimuth sector uses the real part at fourth-power centers. The odd sector uses the indicated cosine and sine combination of both counts.
+
+### Removing the entire prime-divisor contribution {#ou-native-prime-normalizer-prime-divisor-reduction}
+
+In either one-sided reciprocal-phase representation above, restrict the divisor sum to prime $d$. Uniformly for retained centers $T^2/L^4\le x\le T^C$, this entire contribution is $O(T^{-1/3}L^4)$ before pairing with the coefficients $a_m$. Deleting the narrow rational neighborhoods still leaves a power saving. Hence the signed fixed-slope estimate reduces to squarefree composite divisors.
+
+Apply the same Poisson identity in reverse to the prime-divisor terms. The Gevrey tails permit restoring the omitted divisors and harmonics, and the zero harmonic is negligible. The resulting coefficient, up to a superpolynomially small error, is
+$$
+ \frac{T}{2\pi N(T)\sqrt{x}}\sum_n K((n-x)/H)\log\operatorname{rad}(n),
+ \qquad H=x/T.
+$$
+Here $\log\operatorname{rad}(n)=\sum_{p\mid n}\log p$ and
+$\log n-\log\operatorname{rad}(n)=\sum_{p^j\mid n,,j\ge2}\log p$ exactly. The test with $\log n$ is itself superpolynomially small. Expand $\log x+\log(1+v/T)$ to a sufficiently high fixed order on the compact window $|v|\le A$. The remainder is negligible since $A/T$ is at most a fixed negative power of $T$ and the absolute integer-window sum of $|K|$ is $O(H\log(2+A))$. For each monomial $v^jK(v)$ apply Poisson summation over all integers. Its Fourier transform is a fixed derivative of $2\pi w(-r)$, and the samples at $r=0$ and $r=2\pi H\ell$ for $\ell\ne0$ are in the Gevrey tails.
+
+For the prime-power remainder, powers $d=p^j\le Y$ are negligible by Poisson on $d\mathbb Z$. Put $D=x/T^{2/3}$. For $Y<d\le D$ the scaled spacing $d/H$ is bounded below, so the absolute $K$ sum on each progression is $O(\log(2+A))$. The total log weight of the powers is $O(\sqrt{D}L^2)$, giving $O(T^{-1/3}L\log(2+A))$ after normalization.
+
+If $d>D$, then $n=d\ell$ in the packet implies $\ell\le2T^{2/3}$. For each $\ell$ and each unit bin of the additive coordinate, count the integer bases of the possible powers in the $d$ interval of relative width $O(1/T)$. This gives $O(L+\sqrt{x/\ell}/T)$ powers per bin, each of log weight $O(L)$. The harmonic envelope of $K$, followed by summation over $\ell$, gives the normalized bound
+$$
+ O\big(\log(2+A)[T^{2/3}L/\sqrt{x}+T^{-2/3}]\big)=O(T^{-1/3}L^4).
+$$
+Thus the prime-divisor contribution is negligible after multiplying by the $O(\log L)$ coefficient sum. The narrow neighborhoods have the previous absolute bound. Every nonsquarefree divisor has zero Möbius weight.
+
+### Removing divisors supported on the smallest primes {#ou-native-prime-normalizer-small-prime-support}
+
+Fix $0<c<e^{-2}$ and set $z=cL^2$. All terms with greatest prime factor of $d$ at most $z$ have total absolute mass $O(\exp(-c_1 L/\log L))$ at each retained center, for some $c_1>0$. To see this, remove reciprocal arguments $2\pi kH/d>2$ by the Gevrey tail. The remaining $O(d/H)$ harmonics give absolute normalized mass $O(x^{-1/2})$ per divisor. For $\sigma=1/2-1/(2\log L)$ the count of squarefree divisors supported on primes at most $z$ is at most $X^\sigma\prod_{p\le z}(1+p^{-\sigma})$.
+
+Since $\log x\ge2L-4\log L$ and $X/x=1+O(A/T)$, the quotient $X^\sigma/\sqrt{x}$ is at most $\exp(-(1+o(1))L/\log L)$. Partial summation with the prime number theorem gives $\sum_{p\le z}p^{-\sigma}=(1+o(1))z^{1-\sigma}/[(1-\sigma)\log z]=(e\sqrt c+o(1))L/\log L$. This bounds the logarithm of the Euler product, and $e\sqrt c<1$ leaves a strict saving. The estimate survives the narrow rational exclusion because it uses absolute values. The squarefree composite remainder may therefore be restricted to divisors with largest prime factor exceeding $cL^2$.
+
+### A signed bilinear sum with small cofactors {#ou-native-prime-normalizer-small-cofactor}
+
+Let $M=\lfloor\min(x^{1/4},T)/L^{18}\rfloor$ and $Z=X/(M+1)$ at a retained center. With the same cutoffs and height weight,
+$$
+ S_x=-\frac{\sqrt{x}}{N(T)}\sum_{m\le M}\frac{\mu(m)}m
+   \sum_{\substack{p\ \mathrm{prime},\ p\le Z\\Y<mp\le X}}
+       \frac{\log p}{p}\sum_{k\le B_*} e^{2\pi i kx/(mp)}w(2\pi kH/(mp))
+   +O(L^{-3}).
+$$
+To prove this, split $\log d$ by its prime factors. For each $p\mid n$, the coefficient $-\sum_{d\mid n,\,p\mid d}\mu(d)$ is one if $n$ is a power of $p$ and zero otherwise. Thus the part of $\log d$ supplied by $p\le Z$ becomes a sum over proper prime powers after reversing Poisson, since $Z<x-AH$. Its normalized contribution is power-small by the same unit-bin count. In the part with $p>Z$, write $d=mp$. Then $m\le M$, $p>m$, and $-\mu(mp)=\mu(m)$. Completing the inner prime sum at each $m$ and subtracting the added terms gives the displayed sign.
+
+For the completion estimate apply the prime-divisor proof at $y=x/m$ with $J=ML^{10}$ and a proper-power split at $y/J$. Its normalized error is
+$$
+ O\big(J^{-1/2} L\log(2+A)+\log(2+A)(JL/\sqrt y+\sqrt J/T)\big).
+$$
+Indeed the high-power multiples number at most $2J$ and their unit-bin count is as above. The rescaled lower divisor cutoff is below the split since $J\le T/L^8$. Multiplying by $m^{-1/2}$ and summing gives respectively $O(L^{-3})$, $O(JML^2/\sqrt{x})$ and $O(\sqrt{JM}L/T)$, which are $O(L^{-3})$ in total. Throughout the completion $Y/M^2$ grows at least as $L^{34}$, so $p>m$ and the product $mp$ determines the pair. The narrow rational neighborhoods therefore have their earlier absolute saving. This equivalence retains the original coefficients $a_m$. The resulting bilinear sum still needs a signed cancellation estimate.
+
+### Discarding exceptionally many prime factors {#ou-native-prime-normalizer-large-factor-count}
+
+For fixed $0<\varepsilon<1/2$, put $J=\lceil(1/2+\varepsilon)\log X/\log\log X\rceil$. Integers up to $X$ with at least $J$ distinct prime factors number at most $X( e\sum_{p\le X}p^{-1}/J)^J$, by counting distinct $J$-prime subsets and their multiples. Mertens' estimate makes this $X^{1/2-\varepsilon+o(1)}$. The absolute normalized bound $O(x^{-1/2})$ per divisor then gives $O(x^{-\varepsilon/2})$ for this entire part, even with the large-prime and rational-arc restrictions. The cutoff is on the number of prime factors of the divisor $d$.
+
+### Factoring the fixed-slope packet on the critical line {#ou-native-prime-normalizer-critical-line-factorization}
+
+Keep $A=L^{12}$, the height trim $a=1/L$, and the kernel $K$ with angular transform $2\pi w(-r)$. Use the exact logarithmic packet on the additive lattice
+$$
+ \widetilde K(v)=(1+v/T)^{-1/2}K(T\log(1+v/T)),\qquad
+ X=\lfloor x e^{A/T}\rfloor .
+$$
+Put $M_0=\lfloor\min(x^{1/4},T)/(4L^{18})\rfloor$. Let $F_0$ be the cumulative distribution of a fixed smooth probability density supported in $(1,2)$. Average the cofactor cut of the preceding proof over $M=\lfloor tM_0\rfloor$ with this density. At an integer product $n=mq\ell$ the conditions $m\le M$, $q\le X/(M+1)$ become $m\le tM_0<\lfloor X/q\rfloor$. For $\ell\ge2$ and $n\le X$ their averaged weight is exactly $F_0(\lfloor X/q\rfloor/M_0)-F_0(m/M_0)$. It vanishes unless $m\le2M_0$ and $q\le X/M_0$. For $\ell=1$ in the packet, $(X-mq)/q=O(AM_0/T)<1$, so $\lfloor X/q\rfloor=m$ and the same difference is zero.
+
+The cofactor completion remains valid with this kernel. On its support $\widetilde K(v)=O((1+|v|)^{-1})$, giving the same absolute count of proper prime powers. For the Poisson exclusions, expand in $T\log(1+v/T)-v$ and the amplitude $(1+v/T)^{-1/2}$. At any fixed derivative order the remainder is smaller than any prescribed inverse power of $T$ after sufficiently many terms since $A$ is polylogarithmic. Each explicit transform is a derivative of a polynomial times $w(-r)$, which has the same tail savings outside the height interval and at zero. These bounds justify the reverse Poisson steps and the smooth $\log n$ subtraction. Including the higher powers in the prime factor costs $O(L^{-3})$ by the same split at $y/J$ for $y=x/m$, since the cutoff weight is independent of $\ell$ on each progression.
+
+Write $M(s)=\sum_{m\le2M_0}\mu(m)m^{-s}$ and $P(s)=\sum_{q\le X/M_0}\Lambda(q)q^{-s}$. Let $M_F(s)$ insert $F_0(m/M_0)$ and $P_F(s)$ insert $F_0(\lfloor X/q\rfloor/M_0)$ into the respective polynomials. The separated arithmetic weight has Dirichlet series $\zeta(s)[M(s)P_F(s)-M_F(s)P(s)]$. The Mellin transform of the test is
+$$
+ \frac{x^s}{T}\int K(u)\exp((s-1/2)u/T)\,du .
+$$
+Its value at the zeta pole is negligible by Taylor expansion and the suppressed zero-frequency derivatives. On $s=1/2+it$ it is exactly $(2\pi x^s/T)w(t/T)$. Thus the normalized fixed-slope coefficient is
+$$
+ S_x=-\frac1{2\pi N(T)}\int_{\mathbb R}x^{it}w(t/T)
+ \zeta(1/2+it)[M(s)P_F(s)-M_F(s)P(s)]\,dt+O(L^{-3}).
+$$
+The contour shift uses the rapid decay of the compact smooth test. The error is $o(V_L)$ after pairing with the original $a_m$. The signed estimate for this integral on the exact centers is the remaining step.
+
+#### One common mollifier
+
+On the packet support put $\nu=n/q=m\ell$. The identity $F_0(\lfloor X/q\rfloor/M_0)=F_0(\nu/M_0)$ holds exactly. When $\nu\le2M_0$, $(X-n)/q=O(AM_0/T)<1$, so the floor is $\nu$. Above that bound both weights are one. Summing over $m\mid\nu$ changes the difference to
+$$
+ \sum_{m\mid\nu}\mu(m)(1-F_0(m/M_0))-1_{\nu=1}.
+$$
+This is zero for $\nu\le M_0$. Hence one may use any fixed smooth prime cutoff $g(q/Q)$ with $g=1$ on $[0,1]$, $g=0$ on $[2,\infty)$, taking $Q=x/M_0$. For every $q>Q$ in the packet, $\nu\le M_0e^{A/T}<M_0+1$ and the added coefficient vanishes.
+
+The single mollifier $M_{\rm sm}(s)=\sum_m\mu(m)(1-F_0(m/M_0))m^{-s}$ and the prime polynomial $P_Q(s)=\sum_q\Lambda(q)q^{-s}g(q/Q)$ give the same critical-line pairing with $[\zeta(s)M_{\rm sm}(s)-1]P_Q(s)$ in place of the difference of products. The $-P_Q(s)$ term pairs to zero exactly, since $q\le2x/M_0$ is outside the compact logarithmic packet. One may use $M_0=\lfloor T^{1/2}/(4L^{20})\rfloor$ for every retained center. The same mollifier therefore serves all the original signed azimuth coefficients.

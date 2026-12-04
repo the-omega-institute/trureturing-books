@@ -106,6 +106,10 @@ $$
 
 [素数频率与时钟筛选中的主结论](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
 
+## 固定纬度上的四个高斯读数 {#ou-four-gaussian-latitude-inverse}
+
+在固定纬度上，已知热尺度 $s$ 充分小时，取共同截止 $T\ge4/s$，并将漂移和背景限制在给定范围内。此时四道高斯谱读数将带符号坐标的误差控制在与读数误差同阶。横向坐标互为反射的两个端点在漂移与背景相同时给出相同的理想读数。[四道热读数的稳定性估计](appendix-f-finite-cap-heat-traces.md#ou-heat-four-gaussian-latitude)
+
 ## 怎样从九圈后的点击奇偶性读出素数幂？ {#ou-waist-odd-count-single-cutoff}
 
 在九圈三槽模型中，点击总数的奇偶保有整条记录的总变差距离。在同一截止高度以空窗标定后，可以从奇数计数的总体概率差估计素数幂权重。[奇偶读数、窗口与截断误差](appendix-g-two-route-arrival-and-proper-time.md#ou-nine-lap-prime-power-contrast)
@@ -128,9 +132,9 @@ $$
 
 `ARGUED` 均匀相位给 $g=0$、$J_0=4/\pi^2$。将实测的 $s$ 代入 $W=[s+(1-s)J_0]G-sH$，均匀参考在全部复用概率下均给零。五站上 $W=c(1-s)[(1-s)gJ_0+s(g+J_0-J)]$。`CERT` 用所引区间包围对两个独立站点求正权和，括号内两个系数分别约为 $0.02502656$ 与 $0.02632536$，均为正。`ARGUED` 因此恰在 $c>0,\ s<1$ 时，这三个总体均值能排除任何复用参数的均匀参考。若 $c=0$，两门位独立公平；若 $s=1$，条件门位分布与同一站点的选择无关。两种边界上，完整的两份带标签信道均相同。[配对干涉、连续参考与五站双重求和](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7332465176)
 
-### 隐去延迟位置后需要几份信号？ {#ou-waist-erased-delay-copies}
+## 隐去延迟位置后需要几份信号？ {#ou-waist-erased-delay-copies}
 
-`MODEL / ARGUED` 五站参考中，首个非零相位矩决定需要几份信号。若四个模各有独立的未知相位，则要看相干项能否沿有向环回到原模。取[两条等钟速腰面路线](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)，将首处分岔的符号编码为[占据计数算例](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count)的同一个四模态 $G_\sigma$。角频率为 $(-\alpha,\alpha,\beta,-\beta)$，取首两枚正纵标及其共轭对。给定谱时刻，各份信号独立制备并演化。全组共用一次均匀的对内置换及一组对角重相位。给定置换和谱时刻表，各模相位仍相互独立且在圆周上均匀。两路采用同一谱时刻表分布，整张时刻表独立于安装置换。保留端口身份和联合态，直到作相干 Born 测量。 [@thm-ou-ch03-imported-rh] · [@ex-ou-first-two-ordinates-prime-certificate]
+`MODEL / ARGUED` 在这个四模实验中，全组信号共用一次安装和四个相互独立的均匀模相位。沿有向环回到原模的相干项可以保留下来。取[两条等钟速腰面路线](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)，将首处分岔的符号编码为[占据计数算例](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count)的同一个四模态 $G_\sigma$。角频率为 $(-\alpha,\alpha,\beta,-\beta)$，取首两枚正纵标及其共轭对。给定谱时刻，各份信号独立制备并演化。全组共用一次均匀的对内置换及一组对角重相位。给定置换和谱时刻表，各模相位仍相互独立且在圆周上均匀。两路采用同一谱时刻表分布，整张时刻表独立于安装置换。保留端口身份和联合态，直到作相干 Born 测量。 [@thm-ou-ch03-imported-rh] · [@ex-ou-first-two-ordinates-prime-certificate]
 
 共同重相位只留下行字与列字中各模出现次数相同的矩阵元。沿方环选定一个方向，令第 $j$ 条边的正反次数为 $p_j,q_j$，对角槽数为 $\ell$。每个顶点进出平衡，故四条边的 $p_j-q_j$ 同为整数 $k$。标记边的总次数与 $k$ 同奇偶，只有奇数 $k$ 能区分路线。槽数满足 $n=4|k|+2\sum_j\min(p_j,q_j)+\ell$。所以三份及以下全态相同。四、五份的带符号项恰走有向方环一圈，另有零个或一个对角槽。四种安装的环频差多重集都是 $\{-S,-D,D,S\}$，其中 $S=\alpha+\beta$、$D=\beta-\alpha$。时刻可交换时，频差的排列给出同一平均相位，两种保向与两种反向安装的路线差抵消，故五份及以下仍全态相同。
 
@@ -143,6 +147,10 @@ $$
 ## 同一批零点怎样支持三槽钟的反馈判路？ {#ou-adaptive-three-slot-prime-tails}
 
 直达和折行路线虽有相同的霍普夫端点，在给定误差范围内，比较标定的三槽时钟上下两个相邻间隙的尾概率，仍能判别路线。对所有可能查询的阈值同时控制误差，就可以重复使用同一批谱样本。[带反馈的阈值估计与样本数](appendix-g-two-route-arrival-and-proper-time.md#ou-three-slot-adaptive-clock-sampling)
+
+## 用一个固定交换设置分辨等时路线 {#ou-fixed-exchange-recurrent-lags}
+
+在给定的全谱三角窗和共用时延扰动范围内，选择回归时滞后，同一个交换分析器保留逾 $99\%$ 的连续锁相间隔。[回归时滞与读数界](appendix-g-two-route-arrival-and-proper-time.md#ou-recurrent-exchange-phase-estimate)
 
 ## 相位孔径下两次谱抽样的联合读数 {#ou-app-prime-fresnel-pairing}
 
@@ -274,19 +282,7 @@ $$
 
 ## 宽窗内四个素数读数的标定 {#ou-wide-window-four-prime-calibration-calculation}
 
-在圆腰面上取总角长度相同且起终点相同的两条路线。一次转向路线走两段 $3\pi/8$，两次转向路线依次走 $\pi/8,\pi/2,\pi/8$。以共同短弧闭合，并选取两条路线使其带符号球面面积均为正。从一次转向的回转角减去两次转向的回转角，记其差为 $\Delta>0$。每次试验从 $(T,2T]$ 按解析重数抽一个正零点纵标 $\gamma$，供四道共用。仪器保留素数标签 $(p_0,p_1,p_2,p_3)=(2347,2791,3319,3947)$，制备指针角 $\theta_j=\beta+\gamma\log p_j+jr\Delta/2$，其中一次转向取 $r=1$，两次取 $r=-1$。安装原点 $\beta$ 在模 $\pi/2$ 意义下均匀，独立于纵标和校准随机量。观察者看不到原点和纵标。[等长腰面路线的平行移动](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
-
-在 $0$ 与 $\pi/8$ 两轴上，各读一对无序互补份额 $\{\cos^2(\theta_j-a),\sin^2(\theta_j-a)\}$。对每对份额 $\{v,w\}$ 求 $2(v-w)^2-1$，就得到 $4\theta_j$ 的余弦和正弦。相位除以第零道的相位即消去原点。若两路在实高度 $\gamma_+,\gamma_-$ 下给出相同相位比，从第 $j$ 道同余式减去第一道同余式的 $j$ 倍。对 $j=2,3$ 得到两个对数频率 $\log(p_2p_0/p_1^2)$ 和 $\log(p_3p_0^2/p_1^3)$。由素因子唯一分解，它们的比值是无理数，故 $\gamma_+=\gamma_-$。此时第一道要求 $4\Delta$ 是 $2\pi$ 的整数倍，而球面面积给出 $0<4\Delta<2\pi$。
-
-现在取 $T=2^y$，整数 $y\ge1{,}152{,}000{,}256$。令 $X_j$ 为 $2\gamma\log(p_j/p_0)/\pi$ 在模 $1$ 意义下的值，其中 $j=1,2,3$。由 [@thm-ou-ch03-imported-rh]，$x^\rho=\sqrt{x}\,e^{i\gamma\log x}$。将两端的含端点陆道和相减，再除以窗中计数，得到 $X$ 在 $0<\max_j|k_j|\le8{,}000{,}000$ 的每个 Fourier 系数模长均小于 $2^{-160}$。独立于纵标抽取各道的小角量 $V_j$。每个分量是 $64$ 个在 $[-h/64,h/64]$ 上独立均匀的量之和，各道独立，取 $h=1/250000$ 圈。令 $U=X+V\bmod1$。令 $D=8{,}000{,}000,\ a=D/3$。单坐标的 Fourier 乘子在非零频率 $k$ 处的模至多为 $\min(1,(a/|k|)^{64})$，全频绝对和至多为 $S=1+128a/63$，在 $|k|>D$ 的尾和至多为 $\tau=2a^{64}/(63D^{63})$。立方内直接数项，立方外按三个坐标求并集界，总误差至多为 $(2D+1)^3\,2^{-160}+3\tau S^2<6.514\times10^{-12}$。因而 $U$ 的密度与均匀密度处处相差小于 $\delta=7\times10^{-12}$。[全谱零点计数](ch12-shared-arithmetic-clock.md)
-
-在 $[0,1)$ 中表示 $U_j$。给定前 $j-1$ 个坐标，将第 $j$ 个坐标的条件分布函数在 $U_j$ 处的值记为 $Y_j$。于是 $Y$ 恰为均匀分布，且每个 $|Y_j-U_j|\le\delta/(1-\delta)$。仪器保持第零道不动，对其余各道的指针角加上下式。
-
-$$
-\frac{\pi}{2}(V_j+Y_j-U_j).
-$$
-
-每个份额的变化小于 $6.3\times10^{-6}$。两条路线使用同一校准规则，规则可使用纵标和窗内分布，各道修正可以相关。两条路线的相对相位都变为均匀分布的平移，第零道的均匀相位与它们独立，故四道的全部报告同分布。独立重复试验也如此，最坏情形的最小误判率为 $1/2$。上述高度是充分界。[推导、数值界与复核代码](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7361004613)
+同端点、等长的两条腰面路线用同一组素数标定四个通道。固定真实高度时，比较不同素数的相位可排除精确碰撞。若仪器按宽窗抽取零点高度并允许规定的相关标定修正，则两路的完整报告可以同分布。[四通道模型、窗宽和修正界](appendix-a-waist-design-corrections.md#ou-waist-wide-window-prime-share-calibration)
 
 ## 三次跨端口功率能否恢复八点制备？ {#ou-eight-ordinate-cross-port-powers}
 
@@ -975,6 +971,8 @@ $$
 若每个可见度读数的绝对误差不超过 $\eta$，高度归一化的测量误差至多为 $4\eta N(X)/(XA^2)$。取 $A=1/\log X$，$N(X)=O(X\log X)$ 给出充分条件 $\eta=o((\log X)^{-3})$。
 
 `CERT` 将高度取为 284、$A=1/4$，以 128 位球算术求首 129 个正零点，验证第 128 和 129 个纵标夹住 284。对前 128 个纵标逐一代入 $Q_\gamma$、求和除以 284，在 $m=2,4,6$ 时分别得到 $-0.01186,-0.02936,-0.06213$（保留五位小数）。这一高度上，含素因子 2 与 3 的 $m=6$ 给出的绝对读数最大，提供了有限高度幅值排序与素数幂极限判据分离的实例。
+
+<a id="ou-four-click-calibration-thresholds"></a> 四次点击只报总数时，固定每个带标签的三点击边缘律仍允许改变四阶奇偶项。共同和各自拟合的标定给出不同的首次重合阈值。[两种标定下的计数律](appendix-a-waist-design-corrections.md#ou-four-click-population-and-calibration)
 
 <a id="mirror-arc-four-route-fourth-order-prime-harmonic"></a>
 
