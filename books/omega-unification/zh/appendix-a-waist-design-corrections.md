@@ -181,6 +181,32 @@ $$
 
 [腰部以外的倾斜接合障碍](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-nonwaist-obstruction)也适用于趋近尖点的路线族。
 
+### 随机安装轴何时保留前两阶矩？ {#ou-waist-three-mount-moments}
+
+`MODEL / ARGUED` 对会合时子午份额为 $p$ 的指针，将子午分量取为 $\sqrt p$，把单位角向分量登记在方位 $\phi$。两路共用同一子午线、标架和续程律。以共轭对称的律抽取实际带符号纵坐标 $\gamma$，在 RH 的临界线上写 $z_\gamma=(\rho-1)/\rho=c_\gamma+i s_\gamma$。假设 $\mathbb E s_\gamma^2>0$。独立抽取无向安装轴 $\alpha\bmod\pi$，在它与子午方向张成的平面内施加凯莱转角。合并安装和纵坐标之后，只记录子午份额 $Y=(\sqrt p\,c_\gamma+\sqrt{1-p}\,s_\gamma\cos(\phi-\alpha))^2$。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [固定轴共用续程](appendix-a-actual-normal-frame-dynamics.md#thm-ou-equal-share-continuation)
+
+前两阶矩对所有入射指针都只依赖 $p$，当且仅当 $\mathbb E e^{2i\alpha}=\mathbb E e^{4i\alpha}=0$。共轭平均消去角向余弦的奇次幂，留下二次和四次谐波。取 $p=0$，两个非零系数分别正比于 $\mathbb E s_\gamma^2$ 和 $\mathbb E s_\gamma^4$，便得到必要性。置 $z=e^{2i\alpha}$，上述条件使 $1,z,z^2$ 在安装律下正交归一，故至少需要三个轴。恰有三轴时，加权取值矩阵的行也正交归一，行范数给出 $1/3$ 的权，行内积给出相邻轴的间隔 $\pi/3$。
+
+取一个轴为方位零。三轴与两共轭符号合并后，六个等距方向上的 $\cos^2,\cos^4,\cos^6$ 均值为 $1/2,3/8,(10+\cos(6\phi))/32$。因此在前三阶矩中，两方位只在第三阶留下差值 $(1-p)^3\mathbb E s_\gamma^6[\cos(6\phi)-\cos(6\psi)]/32$。在固定 $p<1$ 下，三阶矩相同恰当 $\psi\equiv\pm\phi\bmod\pi/3$，这两种变换在每个绝对高度都只重排六个方向，故一个三阶矩即确定合并后的完整读数律。$p=1$ 时无角向依赖。
+
+实际续程从会合点沿子午线到 $r_*=-\arcsin(3/5)/\sqrt2$，在该纬面沿所选大圆方向走带符号角距 $\arg z_\gamma/f'(r_*)$，再沿子午线回腰面，在腰面折返同一角弧。该处 $f'(r_*)=3/5$，纬面一腿在随动标架中给出所需转角，腰面折返只撤去角位移。每次抽取后两路共走这一闭程。 [随动标架的联络](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+
+取 $A=(1,0,0)$、$B=(60,11,0)/61$、$C=(180,33,244)/305$、$D=(2281,-264,2928)/3721$。三条劣大圆弧 $A\to B\to C\to D$ 有两次同向直角转弯，总角长 $L=2\arccos(60/61)+\arccos(3/5)$。取单转路线的两腿角长为 $(L\pm h)/2$，其中 $\cos h=17653/18605$。两腿余弦之积为 $A\cdot D$，在同一转向侧取直角折点即可。两路等长，同速时等时。双转的逐腿累计法向钟比单转高 $\log(2281/2160)$。用同一根初始份额为 $1/2$ 的指针，把单转抵达方位定为零，双转方位差记为 $\vartheta$。闭合回路的球面输运给出 $\tan(\vartheta/2)=(q_1-q_2)/(1+q_1q_2)$，其中 $q_1=(\sqrt{18129}-109)/(\sqrt{18129}+109)$，$q_2=11/122$。
+
+`NUM` 对首对共轭零点等权取样，单转减双转的三阶矩差为 $s_{\gamma_1}^6[1-\cos(6\vartheta)]/256$。用首个正纵坐标区间计算，差值落在 $(7.7,7.9)\times10^{-12}$。若每路的实际安装与带符号高度的联合律偏离指定律的总变差至多 $\eta$，且每个份额的加性误差至多 $e$ 后截到 $[0,1]$，则 $2\eta+6e$ 小于此真实差值时，三阶矩的次序仍保持。 [首个正纵坐标区间](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [安装条件、路线与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326260433)
+
+### 两次凯莱续程需要哪一种符号公平？ {#ou-waist-two-cayley-continuations}
+
+`MODEL / ARGUED` 取 $c_0=\cos(\pi/8),s_0=\sin(\pi/8)$，会合路线的端点为 $A=c_0 i+s_0k$、$D=c_0 j+s_0k$。单转路线 $A\to k\to D$ 与双转路线 $A\to i\to j\to D$ 的总角长均为 $3\pi/4$，各折点均为直角。在腰面输运共同的初始角向指针 $j$，得到正交的 $s_0j-c_0k$ 与 $-i$。两单位指针的和与差分别归一化为共用轴 $a,b$。改用共同初始指针 $(m+j)/\sqrt2$，其中 $m$ 为子午单位方向，两路到达时仍各有 $1/2$ 的子午份额。
+
+在同一个正高度 $h$ 做两次上述闭程，平面依次为 $(m,a)$ 和 $(m,b)$，凯莱相位分别为 $c_h+i\sigma s_h$ 与 $c_h+i\tau s_h$。两路共用同一制备。高度取首两个正纵坐标 $h_i$，各有正权 $p_i$。在每个高度，两符号的边缘各自公平，相关记为 $\kappa_i=\mathbb E(\sigma\tau\mid h_i)$。如需让行程时间也不透露高度，可在共同恒速下补上沿原路折返的无净输运段。只报告末次子午份额，中间份额若要另读，需使用独立副本或无扰读出。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [两正纵坐标区间](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+令 $U=c_h^2,V=c_hs_h/\sqrt2,W=s_h/\sqrt2$。串接后，单转与双转的末份额分别为 $(U+\sigma V\pm\tau W)^2/2$。反射 $b$ 分量交换两根抵达指针，保持第一旋转，并在第二旋转中反转 $\tau$。两段各自单独作用于原指针时，读数律都相同。串接后，每个高度给出四个按递增排列的原子 $y_{--},y_{+-},y_{-+},y_{++}$，其中 $y_{ab}=(U+aV+bW)^2/2$，两路理想概率之差依次为 $(p_i\kappa_i/2)(1,-1,-1,1)$。两高度的八个原子互异，故理想总变差是 $\sum_i p_i|\kappa_i|$。两路同律恰当每个高度的 $\kappa_i$ 均为零，也就是给定高度和首符号时第二符号公平。
+
+给末份额加独立均匀误差 $[-e,e]$，取 $e=1/10$，报告不截断。令 $g_i$ 为 $[y_{--},y_{+-})$ 的指示函数减去 $[y_{-+},y_{++})$ 的指示函数，使用各高度自己的四个端点。两路理想累积分布之差为 $\sum_i p_i\kappa_i g_i/2$。盒噪声的密度差由这个函数的两次平移之差除以 $2e$ 得到。理想支撑的全跨度小于 $2e$，两份平移的内部不相交，于是加噪总变差为 $\|\sum_i p_i\kappa_i g_i\|_1/(4e)$。
+
+`NUM` 用纵坐标区间比较两高度的区间重叠，得到加噪总变差至少为 $G\sum_i p_i|\kappa_i|$，且 $0.08745442<G<0.08745463$。具体地，记 $L_i=\|g_i\|_1$，$O$ 为两个 $g_i$ 取同一非零符号的总重叠长度。区间比较表明 $O$ 大于异号区间的重叠长度，且 $0<(L_1+L_2)/2-O<\min(L_1,L_2)$。反号相关产生较大的抵消，归一化后的 $L^1$ 范数在 $p_1|\kappa_1|=p_2|\kappa_2|$ 的两侧分段仿射，最小值给出 $G=[(L_1+L_2)/2-O]/(4e)$。对等权高度，低处取 $\tau=\sigma$，高处取 $\tau=-\sigma$，恰达此界，末读数总变差约为 $0.08745$，而合并高度后的符号对均匀且独立。若每个理想份额先受至多 $\delta$ 的标定偏移，再叠加同一独立盒噪声，则下界至多下降 $10\delta$。这是盒形密度平移的总变差界，两路各贡献至多 $5\delta$。 [原子次序、区间重叠与锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344189924)
+
 ### 有采集延迟的双端口相干读数 {#ou-waist-delayed-coherent-ports}
 
 `MODEL / ARGUED` 在腰球面上，把角长为 $(3\pi/8,3\pi/8)$ 的一次转弯路线与角长为 $(\pi/8,\pi/2,\pi/8)$ 的同侧两次转弯路线对齐有序端点。两路总角长都是 $3\pi/4$。在超静态乘积时空中以相同恒定亚光速同时出发，坐标时长和固有时长各自相等。沿共用短测地线闭合，在共同有向自旋平面中取正向半转角 $\alpha_1,\alpha_2$。置 $c=\sin(\pi/8)$。由两条路线的旋子分量相除，$\tan\alpha_1=(1-c)/(1+c)$、$\tan\alpha_2=c$，两角均在第一象限。记 $\delta=\alpha_1-\alpha_2>0$。[腰面自旋比较](appendix-a-actual-normal-frame-dynamics.md#thm-ou-waist-spin-angle-order)
