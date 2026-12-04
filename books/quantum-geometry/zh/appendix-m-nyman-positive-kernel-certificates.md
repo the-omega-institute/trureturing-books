@@ -5,7 +5,7 @@
 以下均为**手工推导，未在 Lean 中形式化**。沿用前页逐因子证明的 $P_k,R_k,S_{15},H_{15}^{\pm}$、求积核 $K$ 及多项式 $G^{\pm}$；[完整定义与倒数界](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k14-signed-kernel)是本页的解析输入。每个维数及每种包络都重新定义中点，旧证书与障碍保留各自对象。这些固定维数的估计不证明维数增长时的 Nyman 密度、零点单重性或独立 RH 路线；推导不使用另行冻结的经典 RH 定理。
 
 
-二十一函数中重新出现的点态变号核、仍小于一的整个误差盒锚点界与完整端点障碍，见[积分符号代价的对照](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k21-signed-obstruction)。该对照保留本页各自中点下的全部证明。
+二十一函数中重新出现的点态变号核、仍小于一的整个误差盒锚点界与完整端点障碍，见[积分符号代价的对照](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k21-signed-obstruction)。其[三次倒数修复](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k21-cubic-certificate)保留核的符号变化，却把每个 $M\ge21$ 的完整平方方向误差界压到 $0.98869819$ 以下。两处对照均保留本页各自中点下的全部证明。
 
 ## M.8.7.6 十六函数：在完整逆矩阵夹逼中保留混合项 {#sec-appm-nyman-k16-complete-sandwich}
 

@@ -263,6 +263,16 @@ c_\sigma=\frac{(1/2+i\sigma\gamma,\ -1/2+i\sigma\gamma)}{\sqrt{2(\gamma^2+1/4)}}
 $$
 重叠模为 $|4\gamma^2-1|/(4\gamma^2+1)$。当 $\gamma\ne1/2$ 时，任何有限副本数下它仍为正。由精确通道判据，仅凭这些副本无法写出精确正交指针。另行可读的符号寄存器则提供正交支撑，包括 Cayley 因子重叠的情形。这里的零点谱计算使用书库引用的临界线声明。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+### 共轭符号复用时，同读为何不能逐步复合？ {#ou-waist-pointer-reused-cayley-sign}
+
+`MODEL / ARGUED` 取等长同端点的有理一转与两转路线，从 $(m+j)/\sqrt2$ 出发，其中 $m$ 为单位子午方向，$j$ 为初始单位角向。以共同子午轴及两根末端单位角向指针的归一化和、差为探测轴，编号 $1,2,3$。角向内积为 $47959/48841$，故两路坐标为 $v_\pm=(1,a,\pm b)/\sqrt2$，其中 $a=220/221$、$b=21/221$。三个带标签的结果以坐标平方为概率。装置让同一根指针连续受控，最后才测量。[有理路线与子午份额](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+固定正纵标 $\gamma$。临界线上的 $\rho=1/2+i\gamma$ 给出单位凯莱相位 $(\rho-1)/\rho=C+iS$，其中 $C=(\gamma^2-1/4)/(\gamma^2+1/4)$、$S=\gamma/(\gamma^2+1/4)$。一次调用在选定有向坐标平面内作余弦为 $C$、正弦为 $\sigma S$ 的转动，共轭选择 $\sigma$ 是公平隐藏符号。对一次符号取平均，平方分量中的交叉项消失，平面内两项以对角元 $C^2$、非对角元 $S^2$ 的矩阵混合。固定同一高度也可以逐次独立重抽符号，此时各步可先后平均，两路始终同读。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [凯莱判据](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap)
+
+若两次复用同一个符号，先转 $(1,2)$ 平面，再转 $(2,3)$ 平面。第二坐标为 $(C^2 a+\sigma S(C\mp b))/\sqrt2$，取平方再平均，两路第二项之差为 $-2bCS^2$。第一项相同，第三项抵消第二项之差，所以总变差为 $2b|C|S^2$。这是 36 个有序有向平面对的最大值。同一平面转两次仍可归为一次对称转动。若两平面不同，平均后只有两条非共用轴的输入坐标乘积能给出差别，三个可能的乘积差绝对值为 $0,b,ab$，其最大值为 $b$。 [两次旋转的精确计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7343858045)
+
+`NUM` 首枚正纵标给出 $0.0009464750<2b|C|S^2<0.0009464754$。若每路三个概率各有同一绝对误差半宽，两路在半宽小于 $b|C|S^2$ 时仍可分，等号处以两概率向量的中点精确共报。这里的差别来自同一根未测指针保留的交叉项，另一种共用隐藏量的模型则在独立副本上产生点击。[首枚正纵标的区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [副本之间复用高度](appendix-g-waist-spin-calibration.md#ou-waist-correlated-height-reuse-clicks)
+
 ## Cayley 载体近似读取符号的副本尺度 {#ou-zero-pis-cayley-copy-scale}
 
 给定同一个绝对谱高度 $\gamma$，使用完整复 Cayley 载体的 $n$ 个副本，两种符号的先验各为 $1/2$。从不超过 $T$ 的正零点中按解析重数抽取 $\gamma$。若保留谱高度的绝对值，当 $n/T^2\to\tau\in(0,\infty)$ 时，最优符号总变差趋于

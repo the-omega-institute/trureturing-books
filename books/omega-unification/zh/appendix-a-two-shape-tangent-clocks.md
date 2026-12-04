@@ -4,7 +4,7 @@
 
 ## 各向同性速度、球面输运与正交可加钟时 {#ou-shape-isotropic-speed-transport}
 
-缩小圆弧可以检验计时差与输运差是否按相同阶数消失。在半径 $R$ 的球面上，让两条测地弧各张角 $\epsilon$，在公共顶点成直角。直达弧的张角为 $a_\epsilon=2\arcsin(\sin\epsilon/\sqrt2)$。若两路均以相同的恒定速率 $v$ 行进，用时差为 $R(2\epsilon-a_\epsilon)/v$，首项是 $(2-\sqrt2)R\epsilon/v$。折行用时与直达用时之比趋于 $\sqrt2$。切向量的相对转角大小则为球面角超 $2\arctan(\tan^2(\epsilon/2))$，首项是 $\epsilon^2/2$。这里对两路作比较时尚未把两项时钟读数识别为相等。[极小圆弧体的球面几何](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch34-s04-infinitesimal-trihedron.md)
+缩小圆弧可以检验计时差与输运差是否按相同阶数消失。在半径 $R$ 的球面上，让两条测地弧各张角 $\epsilon$，在公共顶点成直角。直达弧的张角为 $a_\epsilon=2\arcsin(\sin\epsilon/\sqrt2)$。若两路均以相同的恒定速率 $v$ 行进，用时差为 $R(2\epsilon-a_\epsilon)/v$，首项是 $(2-\sqrt2)R\epsilon/v$。折行用时与直达用时之比趋于 $\sqrt2$。切向量的相对转角大小则为球面角超 $2\arctan(\tan^2(\epsilon/2))$，首项是 $\epsilon^2/2$。这里对两路作比较时尚未把两项时钟读数识别为相等。[极小圆弧体的球面几何](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch34-s04-infinitesimal-trihedron.md) 在有理八分球细分中，腿角随深度 $L$ 按 $L^{-1}$ 缩小。固定探针沿轴向时，平方投影差按 $L^{-4}$ 缩小，沿对角线时则按 $L^{-2}$ 缩小。[两种投影的精确读数](appendix-g-octant-path-clock-readouts.md#ou-octant-corner-projection-orders)
 
 在[允许类时运动和等待的静态乘积模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)下，令 $\ell=Ra_\epsilon/c$ 和 $h=2R\epsilon/c$ 为两路的光行时，取 $0<\epsilon\le\pi/2$。两路达到共同抵达时刻和共同固有时的充要条件是 $T>(\ell^2+h^2)/(2\ell)$。这是比较直达固有时下确界 $T-\ell$ 与折行固有时最大值 $\sqrt{T^2-h^2}$ 所得的条件。以直达光行时为单位，门槛在 $\epsilon$ 趋于零时趋于 $3/2$，在八分球面处为 $5/2$。这样可以检验绝对用时差缩小时，相对于局部事件尺度的差异还有多大。
 

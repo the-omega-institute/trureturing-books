@@ -2,6 +2,25 @@
 
 The two atomic strengths in the mixed square lead to tests for resolving a window and calibrating its finite differences.
 
+<a id="ou-fejer-haar-split-detunings"></a>
+
+**Labeled Haar readings with independent fits (MODEL / ARGUED).** Use the calibrated endpoints of §2.3, $(3/5,0,4/5)$ and $(0,3/5,4/5)$, at azimuths $\phi=0$ and $\pi/2$. Count positive ordinates with multiplicity on $H/2<\gamma\le3H$. Let $K$ be $\operatorname{sinc}^{12}(x/12)$ normalized to have integral one, with $\operatorname{sinc}(x)=\sin x/x$ and value one at zero. Weight label $I$ by $W_I=\mathbf1_{HI}*K_{\sqrt H}$, where $K_b(x)=K(x/b)/b$, and normalize by its own total weight $Z_I=\sum_\gamma W_I(\gamma)$. Keep the readings of the two labels separate.
+
+Let $g_2,g_3$ be the unit-mass Fejér smoothings of degrees two and three of the centered circular gate $[-\pi/6,\pi/6)$. Put $\theta_q=(\log 2+\eta_q/H)\gamma/q$ and $X_q(t)=g_2(3\theta_q+\alpha+t+\phi)g_3(2\theta_q+t+\phi)$. The four gates in a cell share one ordinate. For $j,k=0,1,2$, let $J_{jk}^I$ be the within-label mean of $X_6(2\pi j/3)X_5(2\pi k/3)$. If the product is implemented as a coincidence probability, the four gate outcomes can be drawn independently given the ordinate and setting. Calibrate the labels, weights, gain and relative grid origins. Each endpoint fits its own $\alpha$, $\delta=\eta_5-\eta_6$ and $\sigma=(\eta_5+\eta_6)/2$ with $|\alpha|,|\delta|\le4\pi$ and $3\sqrt H/2\le\sigma\le5\sqrt H/2$. Hold each fit fixed across cells and labels.
+
+The mixed coefficient $C_{pq}^I=\frac19\sum_{j,k}J_{jk}^I e^{-2\pi i(pj+qk)/3}$ cancels arbitrary additive row and column offsets. The bins $C_{21}^I,C_{11}^I$ and their conjugates give all the mixed components. Write $F_I(v)=|I|^{-1}\int_I e^{ivx}\,dx$. In the Haar limit,
+
+$$
+\begin{aligned}
+C_{21}^I&=A^2+Be^{i\alpha}F_I(-\delta),\\
+C_{11}^I&=A^2e^{2i\phi-4i\alpha}+Ee^{-i\phi}F_I(2\delta),
+\end{aligned}
+$$
+
+where $A=\sqrt3/(144\pi^2)$, $B=\sqrt3/(576\pi^3)$ and $E=\sqrt3/(4608\pi^4)$. Set $\delta=4\pi$ at both endpoints and raise $\alpha$ by $\pi/4$ at the second. A cut at $3/2$ gives two labels on which $F_I(-4\pi)$ and $F_I(8\pi)$ both vanish. They also vanish on the pooled band $[1,2]$. The remaining constant and phase terms agree across endpoints, producing identical mixed readings. With $[1,4/3]$ and $[4/3,2]$, the modulus of the short-band $C_{21}^I$ difference for these fits is $B(3\sqrt3/(4\pi))\sqrt{2-\sqrt2}$, about $3.06924\times10^{-5}$.
+
+For the cut at $4H/3$, the maximum difference modulus among the four complex readings exceeds $E/20$ in the Haar limit throughout the independent fit ranges. A rational interval cover excludes collisions over the entire detuning square. The frozen critical-line theorem [@thm-ou-ch03-imported-rh] supplies the actual ordinates. The smoothing bandwidth removes the Landau main terms of the nonzero carriers from the full-line integrals, leaving the zero-carrier profiles. The sharp-cutoff estimate and zero count give a maximum difference modulus greater than $E/40>9\times10^{-8}$ for $H\ge2^{4096}$. The finite-height error comes from the spectral sums and truncation. The Fourier projection cancels the row and column offsets exactly. [Landau sum in Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Interval certificate over the continuous fit ranges and finite-height estimate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286749183)
+
 <a id="ou-prime-cube-zero-aperture"></a>
 
 **A zero aperture at a fixed prime-cube center (`MODEL / ARGUED`, rational bounds `CERT`).** In the [raw-reading background formula](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel), can changing only the aperture at $c=\log8$ keep the arithmetic coefficient fixed and make the reading vanish? In a registered Hopf frame, compare the quarter turn from $e_3$ to $e_1$ with the path continuing through a perpendicular quarter turn to $e_2$. The squared shares in the labeled memory line $\mathbb R e_1$ are $1$ and $0$ at the endpoints. Let the instrument report $(v_3,D_T(B)(v_1^2-v_2^2))$ at a unit endpoint $v$, with common aperture $B$. Use the critical-line theorem [@thm-ou-ch03-imported-rh] and include zero ordinates of both signs through $|\gamma|\le T$, with analytic multiplicity. Put

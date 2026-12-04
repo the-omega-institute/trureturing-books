@@ -2,6 +2,25 @@
 
 从混合方格中两个原子的强度出发，可以依次检查窗口、有限差分和标定的边界。
 
+<a id="ou-fejer-haar-split-detunings"></a>
+
+**独立拟合时的分窗哈尔读数（MODEL / ARGUED）。** 沿用 §2.3 的标定端点 $(3/5,0,4/5)$ 与 $(0,3/5,4/5)$，方位 $\phi$ 分别为 $0$ 和 $\pi/2$。在 $H/2<\gamma\le3H$ 内按重数计正零点。取 $K$ 为 $\operatorname{sinc}^{12}(x/12)$ 的单位积分归一化，$\operatorname{sinc}(x)=\sin x/x$ 在零处取一。每个区间标签 $I$ 用权 $W_I=\mathbf1_{HI}*K_{\sqrt H}$，其中 $K_b(x)=K(x/b)/b$。在标签内以总权 $Z_I=\sum_\gamma W_I(\gamma)$ 归一化。两标签保留各自的读数。
+
+设 $g_2,g_3$ 是中心圆周门 $[-\pi/6,\pi/6)$ 的二、三阶单位质量费耶尔平滑。令 $\theta_q=(\log 2+\eta_q/H)\gamma/q$、$X_q(t)=g_2(3\theta_q+\alpha+t+\phi)g_3(2\theta_q+t+\phi)$。同一格的四道门共用一个纵坐标。取 $J_{jk}^I$ 为 $X_6(2\pi j/3)X_5(2\pi k/3)$ 在标签内的平均，$j,k=0,1,2$。若将乘积实现为同时通过的概率，可在给定纵坐标与设置时独立采样四道门。校准标签、权重、增益与两网格的相对原点。每个端点独立拟合 $\alpha$、$\delta=\eta_5-\eta_6$ 和 $\sigma=(\eta_5+\eta_6)/2$，满足 $|\alpha|,|\delta|\le4\pi$ 和 $3\sqrt H/2\le\sigma\le5\sqrt H/2$。各自的拟合在所有格与标签中固定。
+
+混合系数 $C_{pq}^I=\frac19\sum_{j,k}J_{jk}^I e^{-2\pi i(pj+qk)/3}$ 消去任意行、列加性偏移。$C_{21}^I,C_{11}^I$ 及其共轭给出全部混合分量。记 $F_I(v)=|I|^{-1}\int_I e^{ivx}\,dx$。在哈尔极限，
+
+$$
+\begin{aligned}
+C_{21}^I&=A^2+Be^{i\alpha}F_I(-\delta),\\
+C_{11}^I&=A^2e^{2i\phi-4i\alpha}+Ee^{-i\phi}F_I(2\delta),
+\end{aligned}
+$$
+
+其中 $A=\sqrt3/(144\pi^2)$、$B=\sqrt3/(576\pi^3)$、$E=\sqrt3/(4608\pi^4)$。若两端均取 $\delta=4\pi$ 且第二端的 $\alpha$ 比第一端大 $\pi/4$，在 $3/2$ 切分的两个标签上，$F_I(-4\pi)$ 和 $F_I(8\pi)$ 同时为零。合并成 $[1,2]$ 也一样。剩下的常数项和相位项分别相同，故混合读数完全重合。改用 $[1,4/3]$ 与 $[4/3,2]$，这组参数在短标签上的 $C_{21}^I$ 差模为 $B(3\sqrt3/(4\pi))\sqrt{2-\sqrt2}$，约 $3.06924\times10^{-5}$。
+
+对 $4H/3$ 的分窗，在两端的整个独立拟合范围内，四个复读数中至少有一个在哈尔极限相差大于 $E/20$。有理区间覆盖排除了整个失谐方形内的共报。由 [@thm-ou-ch03-imported-rh] 将实际零点写在临界线上。平滑核的频带滤去非零载频在全线积分中的陆道主项，两窗的零载频轮廓保留。用尖截断估计和零点计数比较实际归一化读数与极限，得 $H\ge2^{4096}$ 时最大差模大于 $E/40>9\times10^{-8}$。这里的误差界来自谱和与截断，行列偏移则由傅里叶投影精确消去。[附录 C.1 的陆道和](appendix-c.md#尖截断的陆道和) · [连续参数的区间证书与有限高度估计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286749183)
+
 <a id="ou-prime-cube-zero-aperture"></a>
 
 **固定素数立方窗心的归零孔径（`MODEL / ARGUED`，有理界 `CERT`）。** 在[原始读数的背景公式](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel)中改变窗宽而保持中心 $c=\log8$，能否同时保持算术系数并使读数为零？在已配准的霍普夫标架中，比较从 $e_3$ 转到 $e_1$ 与再正交转到 $e_2$ 的两条路径。带标签的记忆直线 $\mathbb R e_1$ 在两端点的平方份额分别为 $1$、$0$。设单位终点 $v$ 的报告为 $(v_3,D_T(B)(v_1^2-v_2^2))$，两路共用孔径 $B$。用临界线定理 [@thm-ou-ch03-imported-rh]，按解析重数计入 $|\gamma|\le T$ 的正负零点纵标，取

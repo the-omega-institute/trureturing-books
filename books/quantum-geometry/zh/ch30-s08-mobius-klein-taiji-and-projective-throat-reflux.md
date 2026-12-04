@@ -504,6 +504,22 @@ $$
 
 将分量绝对值比规定为尺度 $s$，向上表的喉道读头输入 $F(s)=(1+s)^2/[2(1+s^2)]$，坐标轴按连续延拓取 $1/2$。写 $x,y$ 为两个归一化平方，则 $F=1/2+\sqrt{xy}$，交换它们保持乘积，两条路线都给出 $F_n=1/2+|A_nB_n|/25^n$。例如第一步同为 $49/50$。这个有理数仍能确定步数。由 $A_1=-3,B_1=4$ 及高斯整数乘法，$n\ge1$ 时有 $B_n\equiv2A_n\pmod5$，$A_{n+1}\equiv4A_n\pmod5$，故 $5\nmid A_nB_n$。分子 $25^n+2|A_nB_n|$ 为奇数，所以既约分母恰为 $2\cdot25^n$，在 $n=0$ 也成立。以[下一节的佩尔计数](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#sec-ch30-9-3) $0,1,8,63,496,\ldots$ 指定读数步数时，分母中 5 的指数依次为 $0,2,16,126,992,\ldots$。 [有理读数与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356430763)
 
+<a id="ou-waist-four-phase-replay"></a>
+
+**四档回放中的有序边（MODEL / ARGUED）。** 另取一对端点对齐、等长的单转弯和双转弯腰面路线，采用理想拼接、列维–奇维塔平行移动与共同的有向末端标架。在超静态乘积时空中以同一恒定亚光速运行，两路的到达时刻与固有时都相同。以相对旋子 $s=(180-19\mathbf{i})/181$ 作标定，同次制备共用出发旋量。选单转弯末态射线 $[q]=[1:2:0:0]$，镜像准备为 $[\mathcal{J}(q)]=[2:1:0:0]$。在窗 $\operatorname{span}(1+\mathbf{i})$ 内及其正交补上的归一投影能量均为 $(9/10,1/10)$。 [等长路线与平面旋子标定](https://github.com/the-omega-institute/trureturing-books/blob/6b8ca3ecbf1dfcfa28145cb1202202488245afea/books/omega-unification/zh/appendix-g-waist-spin-calibration.md#L5)
+
+由[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，第四个正零点 $\rho_4=1/2+i\gamma_4$ 的回放相位 $e^{16(\rho_4-1/2)r}$ 为单位复数。仪器可调 $|r|\le\pi/(32\gamma_4)$，按角度递增选 $z_1=-i,\ z_2=(3-4i)/5,\ z_3=(3+4i)/5,\ z_4=i$，并可编程两个时隙的联合分布。以每格概率 $1/16$ 为底表，沿有向环 $1\to2\to4\to3\to1$ 每格加 $1/16$，反向边每格减 $1/16$，得 $P_+$，反转整个环得 $P_-=P_+^{\mathsf T}$。两个时隙各自均匀，两张表的对称部分相同。由于 $\bar z_1z_2=\bar z_3z_4$ 且 $\bar z_1z_3=\bar z_2z_4$，反对称增量在每个相位差处抵消，所以完整的相位差分布相同。任意逐次共用的相位原点都在相位差中消去。
+
+固定门 $G(v)=h v\bar k$，其中 $h=(1-\mathbf{i}-\mathbf{j}-\mathbf{k})/2$、$k=(1-\mathbf{i}+\mathbf{j}+\mathbf{k})/2$，令 $H(v)=v\mathbf{i}v^{-1}$。用 $C(v)=\|H(G(v))-G(H(v))\|^2$ 形成归一化路线对比 $b(v)=181[C(sv)-C(v)]/76$，另作镜像准备以标定奇分量 $A(q)=[b(q)-b(\mathcal{J}(q))]/2$。在子午面 $v=w+x\mathbf i$ 上，四元数乘法给出 $C(v)=2+2(w^2-x^2)/(w^2+x^2)$。代入 $q=1+2\mathbf i$ 得 $A(q)=57/905$，镜像时反号。若仪器记录 $A(q)\mathbb{E}\operatorname{Im}[(\overline{z_J}z_K)^m]$（$J,K$ 是依次抽取的档位），则任意谐波 $m\ge1$ 都无法区分两张表。再让仪器保留第 3、4 档的身份和次序，读出 $A(q)(P_{34}-P_{43})\operatorname{Im}(\bar z_3z_4)$，两张表分别给出 $-171/36200$ 与 $+171/36200$。在已知且固定的 $[1:2]$ 装置上，每项可分别带绝对误差，误差上限严格小于 $171/36200$ 时必可区分，等于该值时两个区间恰在零处相交。在镜像装置上调换联合表的次序则保持全部带符号读数。这一额外通道依赖仪器保存档位标签和先后次序。
+
+对这四个相位，令 $f=P-P^{\mathsf T}$，$x=f_{23},\ y=f_{24},\ z=f_{34}$。两时隙边缘分布相等使 $f$ 的行和为零，其余三个上三角元由这三个元确定。将前两项正弦谐波和有序边读数都除以已知的非零 $A(q)$，分别记为 $L_1,L_2,E$。
+
+$$
+L_1=\frac{24}{25}x+\frac65(y+z),\qquad L_2=\frac{864}{625}x,\qquad E=\frac35z.
+$$
+
+依次由 $L_2,E,L_1$ 求出 $x,z,y$，已知对称表便可重建带次序的两时隙联合表。[回放模型、环流恢复与误差计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7358183420)
+
 **腰球上的两站读数（模型算例）。** 回到端点旋子作用之前。把各路离开 $e_3$ 或 $e_1$ 的时刻取为弧长零点，则中段分别为 $p_1(t)=\sin t\,e_2+\cos t\,e_3$、$p_2(t)=\sin t\,e_2+\cos t\,e_1$。取标称轴方向 $(-h,1,h)$，其中 $h=1/10$。每条候选路线各自拟合一根固定的无向探测轴 $n$ 和一个固定的弧长偏移 $\lvert\delta\rvert\le\kappa$，轴与标称轴的夹角至多为 $\alpha$。取 $\tan\kappa=1/30$。两个带标签的采样站取 $\tan t=1/12,1/7$，各报径向角速度的平方除以四，即 $\tfrac14(\partial_t\arccos(n\cdot p_i(t+\delta)))^2$。
 
 写单位轴的法向分量为 $m$，沿 $e_2$ 和余弦方向的分量为 $c,b$。令 $L=c\cos(t+\delta)-b\sin(t+\delta)$，则读数为 $L^2/[4(m^2+L^2)]$。在本例所比较的帽内，两个采样站均有 $L>0$。若 $m\ne0$，每个读数反解出该站的 $L/\lvert m\rvert$。解两个线性方程并用单位长度约束，便能恢复计入偏移的探测轴，只余法向符号待定。若 $m=0$，两站都读出 $1/4$。

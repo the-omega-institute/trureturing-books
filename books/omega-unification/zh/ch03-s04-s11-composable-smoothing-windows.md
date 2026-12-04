@@ -698,6 +698,22 @@ $$
 
 在静态乘积时空中以相同的亚光速恒速走过[等时腰面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)，对分别制备的时钟，两次读数的共同末端平面旋转在相位差中消去。为两条路线分配不同的时钟核需要分别制备或标定相应的相互作用。对实际正零点纵标，利用[经典黎曼猜想](lean:D5/S3/Zeros/GRH.riemannHypothesis)和[尖截断的陆道估计](appendix-c.md#尖截断的陆道和)，取相位 $4\log(9/8)(\gamma-T)$、高斯窗宽 $\sqrt T$，可以在分开的高度窗内构造上述有限带宽抵消。这是充分大高度处的存在性论证。若要作热力学解释，还需局部细致平衡及指定的热库。[制备时钟的推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7377139794)
 
+<a id="ou-window-masked-detuning-collisions"></a>
+
+**三相位掩码下的独立失谐（MODEL / ARGUED）。** 比较方位 $\phi=0,\pi/2$ 的两条路线。取 $0<a<1$，在 $1+a$ 处分开 $[1,2]$ 为 $I_1,I_2$。沿用带标签混合读数中的 $W_I,Z_I,\theta_q,g_2,g_3$，在每格共用纵坐标与相位 $\psi=\phi+U$，其中 $U$ 等概率取 $0,2\pi/3,4\pi/3$，读数对掩码平均。此处 $X_q(s,\psi)=g_2(3\theta_q+\alpha+s+\psi)g_3(2\theta_q+s+\psi)$。以 $J_{jk}^I(t)$ 记 $X_6(2\pi j/3+t,\psi)X_5(2\pi k/3+2t,\psi)$ 的标签内平均。每条路线可以独立拟合 $\alpha$、$\kappa=\eta_6$ 和 $|\eta_5|\le1$，在两标签和所有设置内固定。四次等权扫相以同一个相位参照标定增益。[分窗权重与未掩码的混合读数](ch03-mixed-prime-power-windows.md#ou-fejer-haar-split-detunings)
+
+令 $\zeta_3=e^{2\pi i/3}$、$t_n=n\pi/6$，取
+
+$$
+S_I=\frac1{36}\sum_{n=0}^{3}\sum_{j,k=0}^{2}J_{jk}^I(t_n)\zeta_3^{-2j-k}e^{-4it_n}.
+$$
+
+格上的混合傅里叶系数逐设置消去行、列加性偏移。若两对门的谐波和为 $s,t$，格点选出 $s\equiv2,\ t\equiv1\pmod3$，掩码保留 $s+t\equiv0\pmod3$，扫相再选出 $s+2t\equiv4\pmod{12}$。留下的门次数中无零载频，唯一整载频来自 $(2,0,-2,3)$，对应 $\log2+\kappa/H$。用 $C=1/(3456\pi^3)$、$A_2=\log2/(2\pi\sqrt2)$ 和已知总权标定 $V_I=-Z_I S_I/(CA_2H)$。在以下有限高度参数范围内，其他载频离开平滑共振带。于是主项为 $e^{3i\phi}F_I(\kappa)$，这里 $F_I(\kappa)=\int_I e^{i\kappa x}\,dx$，按窗长积分。
+
+令 $B_*(a)$ 为两个方位的主项首次共报所需的最小共同上限 $B$，两路各可取 $|\kappa|\le B$。无理 $a$ 给出 $B_*(a)=\infty$。若 $a=p/q$ 既约且 $4\mid q$，则 $B_*(a)=\pi q/2$。其余有理切分给出 $2\pi q/g$，其中 $g$ 是 $p,q-p$ 中可被 $4$ 整除的数与 $12$ 的最大公因数的最大值，空集取 $1$。由窗积分的中心相位可知，两分量及其和均非零时，两路的比值相等迫使失谐相差 $2\pi$ 的整数倍，和的比值因而为实数，无法补偿方位因子 $-i$。对和为零、恰有一分量为零及两窗共零三种情形，分别求相位重合便得上述阈值。若两路共用失谐，只有两窗共零才会重合。[三种退化情形的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290994554)
+
+例如 $a=3/8$ 时，$F_{I_1}(4\pi)=(-1+i)/(4\pi)$，$F_{I_2}(4\pi)=-F_{I_1}(4\pi)$。另一路取 $-4\pi$，乘上 $-i$ 后两项都重合。取 $a=3/10$，首次主项重合则在 $20\pi$ 的两窗共零处。用经典 RH [@thm-ou-ch03-imported-rh] 和尖截断的陆道估计，在 $H=2^{100}$、$|\kappa|\le20\pi$ 时，每窗的标定算术误差小于 $5\times10^{-13}$。另给每个实格独立允许至多 $5\times10^{-13}$ 的绝对误差，按混合系数和标定增益传播。区间证书给出 $|\kappa|\le8\pi$ 时，两方位的实际报告集在两窗复差的最大模下相距大于 $1/1000$。同一实格误差预算也允许两方位在 $20\pi$ 处都报告零对。[附录 C.1 的陆道和](appendix-c.md#尖截断的陆道和) · [有限高度与逐格误差证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290994554)
+
 ## C.10.10 跨正交弧测量三时刻记忆 {#ou-window-three-time-memory}
 
 `ARGUED` 即使两个增益恢复了**所有延时**的转移矩阵，三时刻门序仍可能保留记忆。把三个已选零点标签编号为 $\mathbb Z/3$。第一台钟在双向无限序列的每个位置独立均匀赋值。第二台钟每三个位置为一组，独立均匀抽取 $U,V$，依次写入 $U,V,-U-V$，不同组独立。再独立均匀选取三个可能的组起始偏移，使序列在位置平移下平稳。两台钟均在独立的速率 $\lambda$ 的 Poisson 时刻前进一个位置，每个时刻读当前位置。
