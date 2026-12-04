@@ -346,6 +346,25 @@ $$
 
 在单一时刻平均掉一条均匀臂会使位公平，但平均其整条持久路径仍留下上述时间相关。每次曝光重新抽取一条均匀臂会改变联合律，不能用单时刻平均替代。此处所有时间仍用 $-\log u$ 的原单位，未同步两臂、重置相位或改换时钟。
 
+## 一阶最优扰动何时将质量分配到远层？ {#ou-li-first-reading-support-threshold}
+
+`ARGUED` 采用凯莱相位的实部作轴向坐标 $y=1-2/(1+4g^2)$，固定六个合成层位 $(x,\ell,s_1,s_2,s_3,r)=(-12/13,0.995,0.996,0.997,0.998,0.999)$。给共轭点对非负权重 $a_y$，原始读数为 $L_j=2\sum_y a_y(1-T_j(y))$，$1\le j\le6$，其中 $T_j$ 为第一类切比雪夫多项式。以参考 $M=L_1>0$ 为单位，质量 $2a_y(1-y)/M$ 在 $s_1,s_2,s_3$ 上各为 $1/3$，其余为零。比较时允许全部权重及总质量改变。目标是归一化后 $x,\ell$ 两层的合计质量。[凯莱映射](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) · [轴向记忆的原始 Li 型读数](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+令 $\delta_j=(L'_j-L_j)/M$，采用确定性预算 $\delta_1^2/t+\sum_{j=2}^6\delta_j^2\le\varepsilon^2$，其中 $t=0$ 表示固定第一道。若 $v$ 是以 $M$ 为单位的质量增量，记 $A_{j,y}=(1-T_j(y))/(1-y)$，则 $Av=\delta$。这些多项式次数依次为 $0$ 至 $5$，故在六个不同层位上的取值矩阵可逆。令 $c=(1,1,0,0,0,0)^{\mathsf T}$。由于 $A$ 首行为一，目标质量恰为 $c^{\mathsf T}v/(1+\delta_1)$。在固定 $t$、$\varepsilon\downarrow0$ 时，一阶问题是在椭球内最大化 $c^{\mathsf T}v$，并在三个原为空的层位要求 $v_x,v_\ell,v_r\ge0$。
+
+$$
+\begin{aligned}
+B&=A^{-1},\
+K_t&=B\operatorname{diag}(t,1,1,1,1,1)B^{\mathsf T},\
+F&=K_t c,\
+N&=F-K_te_x F_x/(K_t)_{xx}.
+\end{aligned}
+$$
+
+这里 $e_x$ 是远层的坐标向量。由柯西–施瓦茨，忽略三个非负约束时，最大方向与 $F$ 平行。若 $F_x\le0$，把目标向量改为 $c-e_xF_x/(K_t)_{xx}$，所得线性目标在 $v_x\ge0$ 上给出上界，并在 $v_x=0$ 的方向 $N$ 上取等。这里 $(K_t)_{xx}>0$，包括 $t=0$。有理计算给出 $F_\ell,F_r$ 的截距和斜率都为正，$(K_t)_{xx}N_r$ 的截距和斜率也都为正。后一式为仿射函数，因为 $K_t$ 随 $t$ 改变的部分秩为一，二次项抵消。$N_\ell=c^{\mathsf T}N$ 是在远层为零的截面上的锐斜率平方，其值至少为 $t=0$ 时的正值。
+
+$F_x(t)$ 的截距为负，斜率为正。零点 $t_*=-F_x(0)/(F_x(1)-F_x(0))$ 满足 $2.320889<t_*<2.320890$。故最坏一阶方向在 $t\le t_*$ 时沿 $N$，在 $t>t_*$ 时沿 $F$，仅在后一情形给远层正增量。远层可用时，锐斜率平方在两区间分别为 $c^{\mathsf T}N$ 和 $c^{\mathsf T}F$。强制排除远层则始终为 $c^{\mathsf T}N$，在 $t=16$ 两者之比约为 $1.527946$。原有正质量在足够小的扰动下仍为正，而 $|\delta_1|\le\varepsilon\sqrt t$，故目标的锐上界为 $C_t\varepsilon+O_t(\varepsilon^2)$，其中 $C_t$ 是上述斜率。此阈值针对合成目录和小误差极限。[推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267408939)
+
 ## 与内禀素数钟正目标的对应条件 {#ou-native-finite-channel-positive-target}
 
 [内禀圆弧体的正转移](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-guarded-intrinsic-epoch)使用两腿 epoch 转移 $A_h^2$，观测时间为 $h^2/7$，并得到标量 Friedrichs 算子 $H=-\Delta_F$ 与切向算子 $K=\nabla^*\nabla$。其素数幂随机钟、由已证 RH 提供的有界能量 $O(N^{-1/2})$ 误差，以及正 theta 补偿均保持各自的概率、质量与时钟契约。[素数幂钟](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-positive-prime-power-clock) · [曲率间隙](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-tangent-curvature-clock-gap)
