@@ -737,44 +737,22 @@ H_{26,3}^-&\le1/S_{26}\le H_{26,3}^+.
 \end{aligned}
 $$
 
-Since $0\le z\le1/2$, these residuals prove both the reciprocal bounds and nesting; nesting alone does not control the complete error after changing the midpoint. Substitute $H_{26,3}^{\pm}$ into the preceding quadrature, explicitly:
+Since $0\le z\le1/2$, the residuals prove reciprocal bounds and nesting; nesting alone does not control complete error after changing the midpoint. In this section's preceding quadrature and error-set definitions, replace $H_{26}^{\pm}$ by $H_{26,3}^{\pm}$ and give $L,U,D,m,b,\widehat q,\omega$ subscript $3$, obtaining $\mathcal C_{26}^{(3)},\mathcal B_{26}^{(3)}$. Explicitly,
 
 $$
-\begin{aligned}
-L_3&=\tfrac12t(1+t+2t^2)G^-(t)H_{26,3}^-(t^4),&
-U_3&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{26,3}^+(t^4),\\
-D_3&=(U_3-L_3)/2,&m_3&=(U_3+L_3)/2,\\
-b_3&=\int_0^1 4t^3D_3(t)Q(t^4)\,dt,&
-\widehat q_3&=\int_0^1 4t^3m_3(t)Q(t^4)\,dt,\\
-\omega_{3,i}&=\int_0^1 4t^3D_3(t)\beta_i(t^4)\,dt,&b_3&=Z\omega_3.
-\end{aligned}
+b_3=\int_0^1 4t^3D_3Q(t^4)\,dt,\quad
+\widehat q_3=\int_0^1 4t^3m_3Q(t^4)\,dt,\quad
+\omega_{3,i}=\int_0^1 4t^3D_3\beta_i(t^4)\,dt,\quad b_3=Z\omega_3.
 $$
 
-The reciprocal products now have degrees $2891,3102$, both $D_3,m_3$ have degree $12423$, and all $50$ component integrands have degree at most $13266$. Keep the full Jacobian $4t^3$ and recompute all $25$ midpoint coordinates and $211$ Bernstein masses; the old midpoint is not reused. Define
+The reciprocal products have degrees $2891,3102$, both $D_3,m_3$ have degree $12423$, and all $50$ component integrands have degree at most $13266$. Keep the full Jacobian $4t^3$, recomputing all $25$ midpoint coordinates and $211$ masses without reusing the old midpoint. The same measurable ratio $(K(t^4)/S_{26}(t^4)-m_3)/D_3$, set to zero where the denominator vanishes, proves
 
 $$
-\begin{aligned}
-\mathcal C_{26}^{(3)}&=\left\{\int_0^1 4t^3D_3(t)Q(t^4)\xi(t)\,dt:
- \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
-\mathcal B_{26}^{(3)}&=\{Z\eta:|\eta_i|\le\omega_{3,i}\},&
-q-\widehat q_3&\in\mathcal C_{26}^{(3)}\subseteq\mathcal B_{26}^{(3)},\qquad
+q-\widehat q_3\in\mathcal C_{26}^{(3)}\subseteq\mathcal B_{26}^{(3)},\qquad
 \pm b_3\in\mathcal C_{26}^{(3)}.
-\end{aligned}
 $$
 
-Membership again uses $(K(t^4)/S_{26}(t^4)-m_3)/D_3$, set to zero where the denominator vanishes. Nonnegativity of $D_3\ge0$, its value $D_3(0)=1/16$ and interior Bernstein positivity make every new mass strictly positive. For $y_M^{(3)}=\mathsf J_M\widehat q_3$, square completion gives
-
-$$
-\begin{aligned}
-\mathcal F_M^{(3)}(e)&=(Ay_M^{(3)}-\widehat q_3-e)^{\top}
- A^{-1}(Ay_M^{(3)}-\widehat q_3-e),\\
-\mathcal F_M^{(3)}(q-\widehat q_3)&=
- \left\lVert T(e_1-Z_0y_M^{(3)})-w_*\right\rVert_2^2,&
-w_*&=T(e_1-Z_0A^{-1}q),\\
-e^{\top}Je&\le W_3(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{3,i}\omega_{3,j}
- \quad(e\in\mathcal B_{26}^{(3)}).
-\end{aligned}
-$$
+Nonnegativity $D_3\ge0$, the value $D_3(0)=1/16$ and interior Bernstein positivity make every new mass strictly positive. Reuse the complete squared-error and signed-cost definitions, put $y_M^{(3)}=\mathsf J_M\widehat q_3$, and substitute $\widehat q_3,e,\omega_3$ for $\widehat q,e,\omega$ to obtain $\mathcal F_M^{(3)},W_3$. Still $\mathcal F_M^{(3)}(q-\widehat q_3)=\lVert T(e_1-Z_0y_M^{(3)})-w_*\rVert_2^2$, where $w_*=T(e_1-Z_0A^{-1}q)$.
 
 The first-cutoff kernel is unchanged, retaining $50$ negative ordered entries and minimum $-629274360$; the new rational bounds are $0.93181424<b_3^{\top}\mathsf J_{26}b_3<0.93181425$ and $0.93181430<W_3(\mathsf J_{26})<0.93181431$. These are still only anchor energies. Reuse the complete inverse-order sandwich at $N=4096$ and recompute the endpoints:
 
@@ -797,18 +775,7 @@ $$
 
 Here $R_N$ uses partial sums at phase $N$, whereas $R_{\mathrm{glob}}$ uses the primitive prefix range, invariant under cyclic shifts; both retain the finite Abel boundary term before passing to its zero limit. They give the same forms of Loewner sandwich and phase-uniform tail bound without enumerating the full common period.
 
-**Finite cutoffs retain every mixed term.** Take $N=8192$ and $d_M=y_M^{(3)}-y_N^{(3)}$. The preceding complete expansion applies to the new midpoint and masses:
-
-$$
-\begin{aligned}
-\mathcal F_M^{(3)}(e)&\le e^{\top}\mathsf J_Ne-2d_M^{\top}e
- +d_M^{\top}A_Nd_M+(y_M^{(3)})^{\top}(A-A_N)y_M^{(3)}\\
- &\le W_3(\mathsf J_N)+2\sum_i\omega_{3,i}|(Z^{\top}d_M)_i|
- +d_M^{\top}A_Nd_M\\
- &\qquad+\frac{(y_M^{(3)})^{\top}\mu y_M^{(3)}}N
- +\frac{R_N\lVert y_M^{(3)}\rVert^2}{N(N+1)}.
-\end{aligned}
-$$
+**Finite cutoffs retain every mixed term.** Take $N=8192$ and $d_M=y_M^{(3)}-y_N^{(3)}$. In the [whole-box finite-budget formula](#sec-appm-nyman-k25-seventh-order-certificate), substitute this section's $y_M^{(3)},\omega_3,W_3$ for $y_M,\omega,W$, retaining the full $-2d_M^{\top}e$, Gram displacement and periodic tail.
 
 Exact evaluation of all rational budgets for $26\le M\le511$, $486$ in total, gives a unique maximum at $M=26$, in $(0.99983741,0.99983742)$. The reference kernel has $14$ negative ordered entries, and the tail kernel at $\mathsf J_{512}$ has $16$; the absolute costs above retain them all. The coarse isotropic sufficient budget instead peaks at $M=28$, in $(1.02275613,1.02275614)$, yet a direct complete endpoint sandwich gives $0.99940824<\mathcal F_{28}^{(3)}(-b_3)<0.99949252$. A coarse upper bound above one establishes no obstruction and does not locate the maximum actual error.
 
@@ -867,3 +834,164 @@ Only the two scalar reciprocal factors decrease with $M$; complete-error monoton
 Two exact algorithms match all $50$ component moments, $211$ positive masses, $44521$ first-cutoff kernel entries, every finite budget and the centered inverse-interval inputs. Power-basis integration and rank-one inverse updates agree with cyclotomic recursion, binomial expansion, node interpolation, shifted moments and fresh fraction-free positive LDL solves at every cutoff; all solve residuals are zero. These are two large arithmetic algorithms by the same worker. Separate independent analytic review checked the reciprocal residuals, native rank, CRT/Abel and centered inverse arguments, passing $5026$ small exact assertions; it did not independently replay the large moments, masses, kernels or all numerical budgets, and is not Lean verification. [Derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7446).
 
 The cubic repair preserves the first-order enclosure's original midpoint and failure proof. Since the midpoints differ, enclosure nesting cannot order actual errors; neither synthetic endpoint is identified with the actual error. This bound in a fixed twenty-six-function space proves neither growing-dimensional Nyman density, zero simplicity, Hecke/Dedekind/Artin GRH nor an independent RH proof; the separate frozen classical RH theorem is not used.
+
+## Twenty-seven functions: reciprocal precision separates obstruction from all-cutoff control {#sec-appm-nyman-k27-first-cutoff-classification}
+
+Enlarging the native space changes both Gram displacement and midpoint. First-order, cubic and seventh-order $\Phi_{27}$ enclosures all fail at the first cutoff, yet each admits a limiting center with uniform subunit error; cubic and seventh-order enclosures give sufficient cutoffs $1509$ and $1196$, respectively. The fifteenth-order enclosure bounds the complete squared direction error below $0.99945141$ for every integer $M\ge27$ throughout its new box. This is a **manual derivation, not formalized in Lean**. The index $r=1,3,7,15$ keeps separate midpoints and preserves every preceding conclusion.
+
+Extend the [native model](#sec-appm-nyman-k26-first-cutoff-obstruction) to functions $1\le k\le27$ and coordinates $2\le k\le27$, redefining $T,Z_0,v_j,A_M,A,\mathsf J_M,q,B$ in real $L^2(0,\infty)$ with $\sum_kc_k/k=1$. Coordinate twenty-seven of a row relation gives a vanishing weighted sum; descending elimination for $k=26,\ldots,2$ kills the remaining coefficients, followed by the first row coefficient. Thus the first $26$ rows are independent, $A_M$ is positive definite exactly at integers $M\ge27$, and $0\preceq A-A_N\preceq(B/N)I$.
+
+Retain cubic $\Phi_{26}$, seventh-order $\Phi_{25}$, order-sixty-three $P_{23}$ and every accepted reciprocal factor; vary only the new factor order:
+
+$$
+\begin{aligned}
+\Phi_{27}(x)&=1+x^9+x^{18},&z&=1-\Phi_{27}/3\in[0,2/3],\\
+h_r^-&=\tfrac13\sum_{j=0}^r z^j,&h_r^+&=h_r^-+z^{r+1},\\
+\Phi_{27}h_r^-&=1-z^{r+1},&\Phi_{27}h_r^+-1&=(\Phi_{27}-1)z^{r+1}\ge0,\\
+h_3^--h_1^-&=z^2(1+z)/3,&h_1^+-h_3^+&=z^2(1+z)(2/3-z)\ge0,\\
+h_7^--h_3^-&=z^4(1+z+z^2+z^3)/3,&h_3^+-h_7^+&=z^4(1+z+z^2+z^3)(2/3-z)\ge0,\\
+h_{15}^--h_7^-&=\tfrac13z^8\sum_{j=0}^7z^j,&h_7^+-h_{15}^+&=z^8(2/3-z)\sum_{j=0}^7z^j\ge0,\\
+S_{27}&=S_{26}\Phi_{27}=\prod_{d=2}^{27}\Phi_d,&Q_k&=R_kS_{27}/P_k,\\
+H_{27,r}^{\pm}&=H_{26,3}^{\pm}h_r^{\pm},&H_{27,r}^-&\le1/S_{27}\le H_{27,r}^+.
+\end{aligned}
+$$
+
+On $[0,1]$, $1\le\Phi_{27}\le3$, with nonnegative factors; the residuals prove both reciprocal bounds and nesting. The denominator has degree $229$, each nonnegative $Q_k$ has degree $228$, and $S_{27}(1)=80313433200$. Every $P_k$ divides the denominator without duplicating the cyclotomic factors of $P_4$. The generating series gives $q=\int_0^1QK/S_{27}\,dx$. Using the preceding quadrature factors $G^{\pm}$, rebuild for each $r$
+
+$$
+\begin{aligned}
+L_r&=\tfrac12t(1+t+2t^2)G^-(t)H_{27,r}^-(t^4),&U_r&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{27,r}^+(t^4),\\
+D_r&=(U_r-L_r)/2,&m_r&=(U_r+L_r)/2,\\
+b_r&=\int_0^1 4t^3D_r(t)Q(t^4)\,dt,&
+\widehat q_r&=\int_0^1 4t^3m_r(t)Q(t^4)\,dt.
+\end{aligned}
+$$
+
+The full Jacobian is $4t^3$. Recompute all $52$ component moments for each group: the first-order enclosure changes all $25$ inherited midpoint coordinates, and cubic, seventh-order and fifteenth-order enclosures each change all $26$ coordinates again. The degrees are
+
+| Order $r$ | $H_{27,r}^-,H_{27,r}^+$ | $D_r,m_r$ | Component integrands at most |
+| --- | --- | --- | --- |
+| $1$ | $2909,3138$ | $12567$ | $13482$ |
+| $3$ | $2945,3174$ | $12711$ | $13626$ |
+| $7$ | $3017,3246$ | $12999$ | $13914$ |
+| $15$ | $3161,3390$ | $13575$ | $14490$ |
+
+Write $\beta_i(x)=\binom{228}{i}x^i(1-x)^{228-i}$ and $Q=Z\beta$, and define
+
+$$
+\begin{aligned}
+\omega_{r,i}&=\int_0^1 4t^3D_r(t)\beta_i(t^4)\,dt\quad(0\le i\le228),&b_r&=Z\omega_r,\\
+\mathcal C_{27}^{(r)}&=\left\{\int_0^1 4t^3D_r(t)Q(t^4)\xi(t)\,dt: \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{27}^{(r)}&=\{Z\eta:|\eta_i|\le\omega_{r,i}\},&q-\widehat q_r&\in\mathcal C_{27}^{(r)}\subseteq\mathcal B_{27}^{(r)},\qquad\pm b_r\in\mathcal C_{27}^{(r)}.
+\end{aligned}
+$$
+
+Quadrature and reciprocal bounds give $L_r\le K(t^4)/S_{27}(t^4)\le U_r$. The measurable ratio $(K(t^4)/S_{27}(t^4)-m_r)/D_r$, set to zero where the denominator vanishes, proves membership; constant selections give the synthetic endpoints. Nonnegativity $D_r\ge0$, the value $D_r(0)=1/16$ and interior Bernstein positivity make all $229$ masses in each group strictly positive. Nesting does not order complete errors at different midpoints.
+
+**Compare complete error separately from anchor energy.** For $y_M^{(r)}=\mathsf J_M\widehat q_r$ and $u=\widehat q_r+e$, square completion gives
+
+$$
+\begin{aligned}
+\mathcal F_M^{(r)}(e)&=(Ay_M^{(r)}-u)^{\top}A^{-1}(Ay_M^{(r)}-u)\\ &=(y_M^{(r)})^{\top}Ay_M^{(r)}-2(y_M^{(r)})^{\top}u+u^{\top}A^{-1}u,\\
+e^{\top}Je&\le W_r(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{r,i}\omega_{r,j} \quad(J\succ0,\ e\in\mathcal B_{27}^{(r)}).
+\end{aligned}
+$$
+
+This is the squared distance between $T(e_1-Z_0y_M^{(r)})$ and $T(e_1-Z_0A^{-1}u)$; the latter is the actual affine minimum only at the actual error. The first-cutoff kernel is unchanged between enclosures: its $52441$ ordered entries have minimum $2$, with no negative entries. Thus $W_r(\mathsf J_{27})=b_r^{\top}\mathsf J_{27}b_r$, but this does not bound the complete first-cutoff error.
+
+Reuse the CRT means and finite Abel proof, including its boundary term, for all $351$ residue pairs, with short periods at most $702$. Recomputed phase partial sums give
+
+$$
+\begin{aligned}
+R_{4096}&=\frac{627099354029}{7967602500},&R_{8192}&=\frac{22692416845961}{295699458600},\\
+A_{\pm,N}&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,&0&\prec A_{-,N}\preceq A\preceq A_{+,N}.
+\end{aligned}
+$$
+
+Positive LDL checks and inverse order give complete endpoint sandwiches: for $y=y_{27}^{(r)}$, $u=\widehat q_r+\sigma b_r$, $\sigma\in\{-1,1\}$ and $N=4096,8192$, with seventh-order and fifteenth-order table intervals evaluated at $N=4096$:
+
+$$
+y^{\top}A_{-,N}y-2y^{\top}u+u^{\top}A_{+,N}^{-1}u \le\mathcal F_{27}^{(r)}(\sigma b_r)\le y^{\top}A_{+,N}y-2y^{\top}u+u^{\top}A_{-,N}^{-1}u.
+$$
+
+| Order $r$ | Strict interval for $W_r(\mathsf J_{27})$ | Strict interval for $\mathcal F_{27}^{(r)}(-b_r)$ | Strict interval for $\mathcal F_{27}^{(r)}(b_r)$ |
+| --- | --- | --- | --- |
+| $1$ | $(0.98073308,0.98073309)$ | $(1.05245626,1.05253648)$ | $(0.88120080,0.88142447)$ |
+| $3$ | $(0.94714133,0.94714134)$ | $(1.01617484,1.01625496)$ | $(0.85505813,0.85528120)$ |
+| $7$ | $(0.93336735,0.93336736)$ | $(1.00142131,1.00150130)$ | $(0.84379156,0.84401384)$ |
+| $15$ | $(0.93130696,0.93130697)$ | $(0.99923583,0.99931578)$ | $(0.84203829,0.84226038)$ |
+
+**Native dual witnesses.** Coordinates follow $k=2,\ldots,27$; each witness needs its own accepted moments. First-order and cubic witnesses use $255$ rows; the seventh-order witness uses $1023$ rows and a periodic tail bound. Fix
+
+$$
+\begin{aligned}
+\zeta_1&=\tfrac1{1000}(-6,-7,-5,-16,-4,-8,-5,-37,16,-5,8,-34,-3,27,21,20,30,29,16,33,31,27,29,40,62,197)^{\top},\\
+\zeta_3&=\tfrac1{1000}(-6,-8,-5,-17,-3,-8,-4,-37,19,-3,10,-33,-1,31,23,24,32,34,17,37,34,31,30,44,65,206)^{\top},\\
+\zeta_7&=\tfrac1{100000}(-617,-771,-445,-1531,-94,-627,-295,-3086,1858,55,1037,-3183,503,3108,2547,2555,2951,3372,2068,3539,3228,3349,3000,4147,7877,17844)^{\top}.
+\end{aligned}
+$$
+
+For $r=1,3,7$, put $y=y_{27}^{(r)}$ and $u=\widehat q_r-b_r$. The inequality $u^{\top}A^{-1}u\ge2\zeta_r^{\top}u-\zeta_r^{\top}A\zeta_r$ and the native tail bound retain the full cross term and tail debit, giving
+
+$$
+\begin{aligned}
+\mathcal F_{27}^{(r)}(-b_r)&\ge L_{\mathrm{dual},r} :=\sum_{j=1}^{N_r-1}\frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta_r)^2}{j(j+1)}-2(y-\zeta_r)^{\top}u+\tau_r,\\
+N_1=N_3&=256,&\tau_r&=-\frac B{256}\lVert\zeta_r\rVert^2\quad(r=1,3),\\
+N_7&=1024,&R_{1024}&=\frac{7722234894029}{100391791500},\\
+\tau_7&=\frac{y^{\top}\mu y-\zeta_7^{\top}\mu\zeta_7}{1024} -\frac{R_{1024}(\lVert y\rVert^2+\lVert\zeta_7\rVert^2)}{1024\cdot1025},\\
+1.04158105&<L_{\mathrm{dual},1}<1.04158106,&1.00506057&<L_{\mathrm{dual},3}<1.00506058,\\
+1.00084200&<L_{\mathrm{dual},7}<1.00084201.
+\end{aligned}
+$$
+
+**Limiting-center success differs from first-cutoff success.** For each $r$, take $y_\infty^{(r)}=A^{-1}\widehat q_r$. Then $\mathcal F_\infty^{(r)}(e)=e^{\top}A^{-1}e\le e^{\top}\mathsf J_{27}e\le W_r(\mathsf J_{27})<1$ throughout its own box, excluding an every-candidate obstruction. Inverse continuity and compactness of each fixed box give eventual uniform success; no numerical cutoff is supplied for the first-order enclosure.
+
+**One inverse-interval argument, with precision kept separate.** For $r=3,7,15$, the complete-error identity and inverse intervals are
+
+$$
+\begin{aligned}
+e^{\top}\mathsf J_Me+(y_M^{(r)})^{\top}(A-A_M)y_M^{(r)}-\mathcal F_M^{(r)}(e)&=(\widehat q_r+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q_r+e)\ge0,\\
+N_{0,3}=N_{0,7}&=4096,\quad N_{0,15}=16384,\quad L_{0,r}=(A_{N_{0,r}}+(B/N_{0,r})I)^{-1},\\
+\mathcal D_{0,r}&=\mathsf J_{512}-L_{0,r},\quad R_{0,r}=\max_k\sum_l|\mathcal D_{0,r,kl}|,\quad y_{c,r}=(\mathsf J_{512}-\mathcal D_{0,r}/2)\widehat q_r.
+\end{aligned}
+$$
+
+For $M\ge512$, inverse order gives $L_{0,r}\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512}$. For $r=3,7$, retain $e^{\top}\mathsf J_Me\le e^{\top}\mathsf J_{27}e\le W_r(\mathsf J_{27})$; for order fifteen use $W_{15}(\mathsf J_{512})$, retaining all ordered costs at that cutoff. Scalar polarization in the [centered inverse-interval proof](#sec-appm-nyman-k25-seventh-order-certificate) gives $\lVert y_M^{(r)}-y_{c,r}\rVert^2\le(R_{0,r}/4)\widehat q_r^{\top}\mathcal D_{0,r}\widehat q_r$ without commutation or invertibility of $\mathcal D_{0,r}$. Outward rational bounds satisfy $\widehat q_r^{\top}\mathcal D_{0,r}\widehat q_r<\varepsilon_r$, $\lVert y_{c,r}\rVert<c_r$ and $\sqrt{\overline R_r\varepsilon_r}<d_r$, hence $\lVert y_M^{(r)}\rVert<\nu_r=c_r+d_r/2$, with $R_{0,r}<\overline R_r=1120$ for $r=3,7$ and $R_{0,r}<\overline R_r=719$ for $r=15$. The first two rows retain $W_r(\mathsf J_{27})<\alpha_r$; the last has $W_{15}(\mathsf J_{512})<\alpha_{15}$:
+
+| $r$ | $\alpha_r$ | $\varepsilon_r$ | $c_r$ | $d_r$ | $\nu_r$ |
+| --- | --- | --- | --- | --- | --- |
+| $3$ | $47357067/50000000$ | $185321/12500000$ | $829/500$ | $40749/10000$ | $73909/20000$ |
+| $7$ | $2916773/3125000$ | $737753/50000000$ | $331/200$ | $10163/2500$ | $9219/2500$ |
+| $15$ | $89996121/100000000$ | $579883/100000000$ | $899/500$ | $1021/500$ | $2819/1000$ |
+
+Phase-invariant primitive prefix ranges give the common periodic tail bound $y^{\top}(A-A_M)y\le(U_\mu/M+R_{\mathrm{glob}}/[M(M+1)])\lVert y\rVert^2$. Therefore
+
+$$
+\begin{aligned}
+R_{\mathrm{glob}}&=\frac{5245504131073}{50195895750}<105,&U_\mu&=\frac{2900863474633}{502831929600}<\frac{577}{100},\\
+\mathcal F_M^{(r)}(e)&<\alpha_r+\nu_r^2\left(\frac{577}{100M}+\frac{105}{M(M+1)}\right)\quad(e\in\mathcal B_{27}^{(r)},\ M\ge512).
+\end{aligned}
+$$
+
+| $r$ | Sufficient cutoff $M_r$ | Budget at $M_r$ | Strictly below |
+| --- | --- | --- | --- |
+| $3$ | $1509$ | $9114257558000137/9114360000000000$ | $0.99998877<1$ |
+| $7$ | $1196$ | $14202059866343/14202500000000$ | $0.99996902<1$ |
+| $15$ | $512$ | $8691237116879/8755200000000$ | $0.99269430<1$ |
+
+Only the two scalar reciprocals decrease with $M$; no complete-error monotonicity is asserted. Actual-error membership supplies the same actual-direction guarantee. Throughout each respective box, every integer $M\ge M_r$ obeys the tabulated strict bound. Both $1509$ and $1196$ are sufficient, not proved minimal; integers $28\le M\le1508$ for the cubic group and $28\le M\le1195$ for the seventh-order group remain unclassified. An upper budget above one at $1508$ or $1195$ is not a failure proof. The fifteenth-order row covers the infinite tail from $512$.
+
+**Every finite cutoff at order fifteen.** Two subunit endpoints do not replace a whole-box proof. Put $N=8192$ and $d_M=y_M^{(15)}-y_N^{(15)}$; expand the complete error before applying $A^{-1}\preceq\mathsf J_N$ and $\widehat q_{15}=A_Ny_N^{(15)}$:
+
+$$
+\begin{aligned}
+\mathcal F_M^{(15)}(e)&\le C_M:=W_{15}(\mathsf J_N)+2\sum_i\omega_{15,i}|(Z^{\top}d_M)_i|+d_M^{\top}A_Nd_M\\
+ &\quad+\frac{(y_M^{(15)})^{\top}\mu y_M^{(15)}}N+\frac{R_N\lVert y_M^{(15)}\rVert^2}{N(N+1)}<0.99945141\quad(27\le M\le511,\ e\in\mathcal B_{27}^{(15)}).
+\end{aligned}
+$$
+
+All $485$ budgets have outward enclosures, with a unique largest sufficient budget at $M=28$, in $(0.9994514068,0.9994514069)$; $W_{15}(\mathsf J_{8192})$ lies in $(0.8989284790,0.8989284791)$. Every ordered kernel cost, linear absolute cost and mixed term is retained; this does not locate an actual-error extremum. Combining the infinite tail gives $\mathcal F_M^{(15)}(e)<0.99945141<1$ for every integer $M\ge27$ and every $e\in\mathcal B_{27}^{(15)}$. The new midpoint removes its own first-cutoff obstruction while the old midpoint counterexamples remain valid.
+
+For each group, power-basis integration and direct rational inversion agree with cyclotomic recursion, binomial reciprocals, node interpolation, shifted moments and fraction-free positive LDL solves on all $52$ moments, $229$ positive masses and $52441$ kernel entries; cubic, seventh-order and fifteenth-order groups also match centered inverse inputs. Every solve residual is zero. These are two large algorithms by the same worker. Independent analytic review passed $6974$ small assertions for the first-order group and $10084$ for the cubic group; seventh-order independent analytic and endpoint review passed $16717$ and $1537$ small assertions. Independent conditional witness replays passed $3334$ assertions each for first-order and cubic witnesses, and $3128$ for the seventh-order periodic witness, using accepted large moments; they did not independently reconstruct them. This is not Lean verification. Fifteenth-order independent analytic review passed $19243$ exact assertions. A separate $320$-bit Arb conditional replay reconstructed $S,Q,Z$, built each native Gram and inverse afresh, and enclosed every finite budget and the tail bound. Its large midpoint, width and mass inputs remain conditional producer rationals; it did not independently reconstruct those $52$ moments or $229$ masses. [Fifteenth-order derivation and evidence](https://github.com/the-omega-institute/trureturing-books/issues/7551) · [First-order derivation and evidence](https://github.com/the-omega-institute/trureturing-books/issues/7467) · [Cubic derivation and evidence](https://github.com/the-omega-institute/trureturing-books/issues/7493) · [Seventh-order derivation and evidence](https://github.com/the-omega-institute/trureturing-books/issues/7524).
+
+Each failure witness is a synthetic endpoint in the common measurable-selection enclosure, not a lower bound for the actual moment error; first-cutoff failure cannot be extended to every later cutoff. All four groups retain their original midpoints and conclusions. This fixed-space calculation proves neither growing-dimensional density, an independent RH proof, zero simplicity nor Hecke/Dedekind/Artin GRH; the separate frozen classical RH theorem is unused.

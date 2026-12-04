@@ -2,6 +2,34 @@
 
 ## 继承截面与闭合弧
 
+<a id="mirror-arc-qomega-octarcon-four-state-path-memory"></a>
+
+在[地址配对实验](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-octarcon-registered-graph)中，取四个地址 $0,1,2,3$，每一对至多比较一次。三条边从 $0$ 指向其余顶点，外侧三边定向为 $1\to2\to3\to1$。每份历史记录这六条边各用过没有。终点相位给出各顶点的净流量。独立枚举得到，$38$ 种相位中有 $24$ 种各对应一份记录，$8$ 种各对应两份，$6$ 种各对应四份。例如取直边 $0\to3$、取直边再加外三角的完整一圈、走 $0\to2\to3$、走 $0\to1\to2\to3$ 这四份记录给出同一读数。所以要逐次无误恢复历史，除终端相位之外，至少还需四种可分辨的记忆状态。若 $64$ 份记录等概率，给定终端相位后剩余的条件熵平均为一比特。
+
+取循环四态指针，从零出发。每使用一条定向的外边，指针前进一步；三条辐边不拨动指针。同相位的两份不同记录相减，得到各边系数为 $-1,0,1$ 的非零环流。非零支撑上各顶点度数为偶数，而原图每个顶点的度数仅为三，故支撑只能是一个三角形或一个四边形。经过中心的三角形、外三角形、四边形分别使两指针读数相差 $\pm1,\pm3,\pm2$，模四均非零。这样一个预先设定的指针便达到最小值。
+
+两个常规比特允许进位，足以实现模四指针。若每条边只许触发固定的两位异或掩码，则三维二元循环空间映到两位，必有非零核。核中的无向环定向后，把正、负部分各作一份合法历史，它们的净流量和异或读数都相同。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7422769196)
+
+<a id="mirror-arc-qomega-octarcon-noisy-four-state"></a>
+
+**MODEL · 四态观察者能容忍多大的读数误差？** 在[四地址比较](#mirror-arc-qomega-octarcon-four-state-path-memory)中选取素数帧 $p=2,3,5,7$，依次标为 $0,1,2,3$。各帧继承的角为 $a_p=\arcsin(1/(18p^2+1))$。把六位历史按有向边 $01,02,03,12,23,31$ 排列，使用一条边就累加起点帧角减终点帧角。设四态指针可准确读取，终点角的加性误差至多为 $\epsilon$ 弧度。怎样让全部 $64$ 条历史都能辨认？
+
+将 $64$ 个真角从小到大排列，保留重数。同一指针读数下能保证的最小角间距，至多等于连续五项的最小跨度 $D$，因为其中至少两项共用一种读数。按排序循环标记 $0,1,2,3$ 即可达到此上界。在这四帧上，区间运算给出 $D=a_5-a_7\approx0.00108479364$ 弧度。例如五条历史 $010001,100101,001001,010011,100000$ 落在这样宽的区间内，所有真角的总跨度小于半圈。观察者还能在沿途达到上界。指针从零出发，每使用一条边就按上述边序加上相应权重 $(0,1,0,2,0,1)$，模四计数。穷举 $4^6$ 个加性方案，其中 $128$ 个能在精确读数下区分全部历史，$36$ 个达到 $D$。因此 $\epsilon<D/2\approx0.00054239682$ 弧度时可保证恢复每一条历史；等号处两个真角可读成同一中点。原来的外圈计数器也能区分精确读数，但最小间距只有约 $0.00027137139$ 弧度。这里的误差界取决于选定的四帧、读数及指针更新规则。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7423887814)
+
+<a id="mirror-arc-qomega-octarcon-joint-calibration"></a>
+
+**MODEL · 四帧的校准也有误差时，数步还管用吗？** 沿用[四地址的角度实验](#mirror-arc-qomega-octarcon-noisy-four-state)。在一次实验内，每帧角度有一个固定的未知偏差，四项各在 $[-\beta,\beta]$ 内任取。终点另有 $[-\epsilon,\epsilon]$ 的读数误差。解码者只知标称角及两个误差界，指针只记录所走的边。对一条历史 $h$，记各点出边数减入边数为 $d_h$。它能给出的终点读数恰好构成以 $d_h\cdot a$ 为中心、半径为 $\epsilon+\beta\lVert d_h\rVert_1$ 的区间（角度在同一张展开图内读出）。四帧共有的漂移因 $\sum_i d_{h,i}=0$ 完全抵消。
+
+令 $D=a_5-a_7$，下标指素数帧。精确恢复全部历史的充要条件为 $2\epsilon+10\beta<D$。条件成立时，只需每走一条边就把指针加一，模四计数。对步数模四相同的任意两条不同历史，逐对核验给出真角间距至少为 $D\max\{1,(\lVert d_h\rVert_1+\lVert d_k\rVert_1)/10\}$，足以分开两个读数区间。反向看，四条历史 $011001,101101,110000,110111$ 的散度同为 $(2,-1,-1,0)$，第五条 $110101$ 的散度为 $(2,-1,-2,1)$。两中心相距 $D$，两类区间半径分别为 $\epsilon+4\beta$ 和 $\epsilon+6\beta$。二者之和达到 $D$ 时，同一角读数可对应这五条历史，任意四个指针标签都必有重复。这也说明了系数 $10$ 来自哪两条误差界。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7423992057)
+
+<a id="mirror-arc-qomega-octarcon-crowded-frames"></a>
+
+**MODEL · 哪些路径历史会在一阶线性校准中消失？** 在[四地址比较实验](#mirror-arc-qomega-octarcon-noisy-four-state)中取继承角点深度 $3(X+jt)$，其中 $j=0,1,2,3$，$t$ 是固定正整数。记 $a(x)=\arcsin(1/(18x^2+1))$。六位历史的边序仍为 $01,02,03,12,23,31$。对充分大的整数 $X$，任何四标签观察者能保证的最大同标签角间距恰好等于
+$$D_X=a(X+t)-2a(X+2t)+a(X+3t)\sim\frac{t^2}{3X^4}.$$
+每用一条边把指针加一，模四计数，就能达到这个上界。若将 $a$ 换成任意仿射函数，五条不同历史会给出同一真角，即使终点读数精确，四个标签也不足以恢复历史。
+
+如何看出首先起作用的是二阶差分？记 $d_j$ 为地址 $j$ 上出边数减入边数，置 $m_k=(-1)^k\sum_j d_j j^k$。零阶矩恒为零，前三个矩连同零阶矩能唯一确定四个散度。由于 $(-1)^k a^{(k)}(X)\sim(k+1)!/(18X^{k+2})$，两个角及任意两个有向角差的最终大小顺序，由前三矩中第一个不同的数决定。按矩排序，五条历史 $001001,010011,100000,100111,010101$ 一阶矩相同，两端的矩差为 $(0,2,-12)$。其跨度为 $D_X$，故四标签必有两个相遇。逐对检查又给出，同一步数模四的不同历史都至少相隔 $D_X$；只走边 $23$ 与只走边 $12$ 就取到等号。这里的渐近式适用于固定步长的整数深度。在素数帧 $251,257,263,269$ 上也可直接算出该间距，约为 $2.51035\times10^{-9}$ 弧度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7424172924)
+
 <a id="mirror-arc-qomega-native-mesh-orthogonal-return"></a>
 
 从三个坐标轴出发，作三轮球面三角形四分。每条边的新顶点取两端本原向量之和并约去公因子，将所得正射影网点 $(x,y,z)$ 嵌作纯四元数射线 $[xi+yj+zk]$。两个条件同时成立时画一条有向边：端点垂直，且存在原生门 $q\mapsto u q\bar v$ 将起始射线送到目标射线。$u,v$ 独立取自八个 $(1\pm i\pm j\pm k)/2$。这可以与[有理半脉冲六边形](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-rational-octant-hexagon)的指定路径比较。[§39.11](https://github.com/the-omega-institute/trureturing-books/blob/2313e95b0b9f2d624b55fc82c8d84cb0d11d2248/books/quantum-geometry/zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md?plain=1#L120-L127) · [§38.18](https://github.com/the-omega-institute/trureturing-books/blob/2313e95b0b9f2d624b55fc82c8d84cb0d11d2248/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L245-L258)`ARGUED` 两个非负三元组垂直时支撑不交，故至少一个在坐标轴上。原生门及其逆都置换 $24$ 个 Hurwitz 单位，其中纯虚单位只有 $\pm i,\pm j,\pm k$。因此即使允许任意长的原生门字，正交端点也只能是两个母轴。单门已能实现三个母轴之间的全部六个有向连接，其余 $42$ 个顶点均孤立。若每次还须沿第三级的一条网格边移动，全部 $108$ 条边的两端内积严格为正，原生正交步数为零。
