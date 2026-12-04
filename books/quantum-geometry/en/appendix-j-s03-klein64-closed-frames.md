@@ -557,6 +557,58 @@ $$
 
 which tends to $a/(1-a)$ as $m$ grows and can come arbitrarily close to $c^2$. With only eight slots the challenger has at most seven, and the constant can be slightly smaller: in floating-point computation (`NUM`), the effective weight of the equal-amplitude pure state on seven slots is about $0.1915,\ 0.3314,\ 0.5525,\ 0.8359$ at $c=0.3,\ 0.5,\ 0.7,\ 0.9$, the corresponding boundaries for $(a-b)/w$ are about $0.0567,\ 0.2199,\ 0.4779,\ 0.8086$, while $c^2$ is $0.09,\ 0.25,\ 0.49,\ 0.81$; a random search over eight slots (`NUM`) found no state above these boundaries that still loses.
 
+**A ladder of criteria (manual derivation).** The lead rule can be written as $\rho_{ii}>\mu(R)$, where $R$ is the principal block of $\rho$ on the other slots and $\mu$ is the quantity used above to prove the upper bound. Its proof uses only three properties of $\mu$, so the same argument yields a whole family of criteria. Let $N$ be a continuous function on positive semidefinite matrices such that
+
+1. $N(pR)=pN(R)$ ($p\ge0$) and $N(X+Y)\le N(X)+N(Y)$;
+2. $N(Q(R))\le N(R)^2$;
+3. $N(R)\ge c^2\lambda_{\max}(R)$, and $N(vv^{\!\top})\le\lvert v\rvert^2$ for every vector $v$.
+
+Then as soon as $\rho_{ii}>N(R)$, the orbit settles in slot $i$, and the ratio $\rho_{ii}/N(R)$ does not decrease from beat to beat.
+
+Proof. Write $a=\rho_{ii}$, let $v$ be the vector of coherences between slot $i$ and the other slots, and put $x=c^2\lvert v\rvert^2$. The unnormalized beat turns $a$ into $a^2+x$ and $R$ into $Q(R)+c^2vv^{\!\top}$. By the three properties,
+
+$$
+N\bigl(Q(R)+c^2vv^{\!\top}\bigr)\le N(R)^2+x .
+$$
+
+Positive semidefiniteness of $\rho$ gives $vv^{\!\top}\preceq aR$, so $\lvert v\rvert^2\le a\lambda_{\max}(R)$ and $x\le aN(R)$. When $a>N(R)$ and $x\le aN(R)$,
+
+$$
+\frac{a^2+x}{N(R)^2+x}\ \ge\ \frac a{N(R)} ,
+$$
+
+and normalization does not change the ratio, so it does not decrease from beat to beat. (If $N(R)=0$ at some beat, then 3 gives $R=0$, and $\rho$ is already $E_{ii}$.) Let $r>1$ be its initial value. Take an accumulation point $\rho^*$ of the orbit; it is a closed frame (the section on the quantity that only goes up), and by continuity $\rho^*_{ii}\ge r\,N(R^*)$. On the other hand, properties 2 and 3 give $\operatorname{Tr}Q^n(R)\le\tfrac7{c^2}N(R)^{2^n}$, so $G\le N$. Here $\rho^*_{ii}>0$ (otherwise $N(R^*)=0$, so $R^*=0$, contradicting trace one). And in a closed frame with $R^*\ne0$ one has $\rho^*_{ii}\le G(R^*)$: if slot $i$ is coherent with another slot, that slot has the same diagonal entry, and $G(R^*)$ is at least the largest diagonal entry of $R^*$; if slot $i$ is coherent with no other slot, then $\rho^*=aE_{ii}\oplus R^*$, and the closure condition gives $\tau=a$ and $Q(R^*)=\tau R^*$, so $G(R^*)=\tau=a$. Both cases contradict $\rho^*_{ii}\ge rG(R^*)$, so $R^*=0$ and $\rho^*=E_{ii}$. This is the only accumulation point, so the orbit converges to it.
+
+Three rungs of this ladder are proved.
+
+- $N=\mu$. $\mu$ is a maximum of linear functions, so it satisfies 1; property 2 is the inequality $\mu(Q(R))\le\mu(R)^2$ proved above; and $\mu(R)\ge c^2\operatorname{Tr}R$, $\mu(vv^{\!\top})\le\lvert v\rvert^2$. The condition $\rho_{ii}>\mu(R)$ is $a>c^2(1-a)+(1-c^2)b$, that is, $\ell>0$: this is the lead rule.
+- $N_1(R)=\mu(Q(R))^{1/2}$. Expanded,
+  $$
+  N_1(R)^2=\max_k\Bigl(c^2\sum_{j,l}(D_\eta R)_{jl}^2+(1-c^2)\sum_l(D_\eta R)_{kl}^2\Bigr) .
+  $$
+  The expression in parentheses is a positive semidefinite quadratic form in the entries of $R$, so $N_1$ is a maximum of norms and satisfies 1. $N_1(Q(R))^2=\mu(Q^2(R))\le\mu(Q(R))^2=N_1(R)^4$, so it satisfies 2. $N_1\le\mu$ gives the second half of 3, and $N_1(R)^2\ge c^2\operatorname{Tr}Q(R)\ge c^2\lambda_{\max}(Q(R))\ge c^4\lambda_{\max}(R)^2$ gives the first half. So when $\rho_{ii}>N_1(R)$ the orbit settles in slot $i$. Since $N_1\le\mu$, this criterion contains the lead rule.
+- $N_2(R)=\mu(Q^2(R))^{1/4}$. Write $A=D_\eta R$ and $d_j=c^2+(1-c^2)\delta_{jk}$. Since $Q^2(R)=\bigl(D_\eta(A^2)\bigr)^2$,
+  $$
+  N_2(R)^4=\max_k\sum_{j,l}w^{(k)}_{jl}\,(A^2)_{jl}^2,\qquad w^{(k)}_{jl}=\tfrac12(d_j+d_l)\,c^2\ (j\ne l),\quad w^{(k)}_{jj}=d_j .
+  $$
+  Take the vector $\gamma=c^2\mathbf 1+\tfrac{1-c^2}2e_k$, whose entries are nonnegative. Then $w^{(k)}_{jl}=\gamma_j\gamma_l$ for $j\ne l$, while $w^{(k)}_{jj}-\gamma_j^2\ge0$ (it is $c^2(1-c^2)$ for $j\ne k$ and $\tfrac14(1-c^2)(3+c^2)$ for $j=k$). With $\Gamma=\operatorname{diag}(\gamma)$,
+  $$
+  N_2(R)^4=\max_k\Bigl(\operatorname{Tr}\bigl(\Gamma^{1/2}A^2\Gamma^{1/2}\bigr)^2+\sum_j\bigl(w^{(k)}_{jj}-\gamma_j^2\bigr)\lvert Ae_j\rvert^4\Bigr) .
+  $$
+  The first term is the fourth power of the Schatten 4-norm of $A\Gamma^{1/2}$, and the second is a nonnegative combination of the fourth powers of the column lengths; both are fourth powers of norms of linear functions of $R$, so the fourth root of the expression in parentheses is a norm, and $N_2$ is a maximum of norms, so it satisfies 1. Properties 2 and 3 hold for every $N_n$ (see the next paragraph). So when $\rho_{ii}>N_2(R)$ the orbit settles in slot $i$, and this criterion contains the previous two.
+
+In general put $N_n(R)=\mu(Q^n(R))^{1/2^n}$, with $N_0=\mu$. By $\mu(Q(R))\le\mu(R)^2$, $N_0\ge N_1\ge N_2\ge\cdots$; by $\tfrac18\operatorname{Tr}R\le\mu(R)\le\operatorname{Tr}R$, the limit is $G(R)$. Every $N_n$ satisfies 2 and 3: $N_n(Q(R))=N_{n+1}(R)^2\le N_n(R)^2$, $N_n\ge G\ge c^2\lambda_{\max}$, and $N_n(vv^{\!\top})\le\mu(vv^{\!\top})\le\lvert v\rvert^2$. What is missing is only the subadditivity in 1, which for $n\ge3$ has not been proved (see the end of this page).
+
+Replacing $\mu$ by the largest eigenvalue gives another ladder, $S_n(R)=\lambda_{\max}(Q^n(R))^{1/2^n}$. By $\lambda_{\max}(Q(R))\le\lambda_{\max}(R)^2$ and $\lambda_{\max}\le\operatorname{Tr}\le8\lambda_{\max}$, it too decreases monotonically to $G(R)$; $S_n(Q(R))=S_{n+1}(R)^2\le S_n(R)^2$, $S_n\ge G\ge c^2\lambda_{\max}$ and $S_n(vv^{\!\top})\le\lvert v\rvert^2$, so it too satisfies 2 and 3. Among these, $S_2$ is also a norm: $S_2(R)^2=\lambda_{\max}\bigl(D_\eta(A^2)\bigr)$, and for a unit vector $z$,
+
+$$
+z^{\!\top}D_\eta(A^2)\,z=c\,\lvert Az\rvert^2+(1-c)\sum_kz_k^2\,\lvert Ae_k\rvert^2 ,
+$$
+
+where the right side is a positive semidefinite quadratic form in the entries of $R$, so $S_2$ is a supremum of a family of norms. Neither of $N_2$ and $S_2$ contains the other: when $R$ is diagonal, $S_2(R)$ is the largest diagonal entry, equal to $G(R)$, while $N_2(R)$ is larger; in the example below it is $N_2$ that is smaller. So the criteria proved so far combine into $\rho_{ii}>\min\{N_2(R),\,S_2(R)\}$.
+
+Example: take the three-slot $\rho$ of "Which slot wins depends on the strength" and look at the third slot: $a=\tfrac{10}{23}$ and $R=\tfrac1{23}\bigl(\begin{smallmatrix}9&6\\6&4\end{smallmatrix}\bigr)$. The lead rule reaches $c<\tfrac12$. One finds $23^2N_1(R)^2=81+52c^2+36c^4$, so the criterion for $N_1$ is $36c^4+52c^2<19$, that is, $c<0.5497$. Next, $23^4N_2(R)^4=6561+6088c^2+8532c^4+7380c^6$, so the criterion for $N_2$ is $7380c^6+8532c^4+6088c^2<3439$, that is, $c<0.5885$. The criterion for $S_2$ is $399c^4+309c^2<133$, that is, $c<0.5549$. In floating-point computation (`NUM`), the unproved $N_3$ through $N_5$ give boundaries of about $0.6021$, $0.6053$, $0.6058$, and the limit $G$ gives about $0.6059$; the actual boundary is near $0.6426$.
+
 ## The skeleton: a simplex with the eight slots as vertices
 
 There are many closed frames, each with its own multipliers. Is there an overall map of them? There is. View the eight slots as the eight vertices of a seven-dimensional simplex: every closed frame lives in some face, and its number of unstable directions is at least the dimension of that face; when the dephasing is strong enough, each face holds exactly one closed frame, and its number of unstable directions equals the dimension of the face. In this section an unstable direction means a multiplier greater than $1$, counted with multiplicity; let $0<\eta<1$.
@@ -691,8 +743,8 @@ The part of the address that is read out settles; the part that is not read out 
 
 ## What is not yet proved
 
-- For which slot wins there are only sufficient conditions (the more-than-half test and the lead rule) and an exact rule for direct sums (the effective weight), not a complete rule. In the three-slot example above, the lead rule covers $c<\tfrac12$; in floating-point experiments (`NUM`) the actual switch lies near $c\approx0.6426$: a sixty-digit floating-point iteration ends in the third slot for $c=0.1,\ 0.3,\ 0.5,\ 0.6$ and in the first slot for $c=0.65,\ 0.7,\ 0.9,\ 0.99$. The boundaries between the eight basins of attraction are not characterized; the section above determines only the closed frames on those boundaries with the fewest unstable directions (the saddles on the edges).
-- Whether the effective weight is subadditive, that is, whether $G(X+Y)\le G(X)+G(Y)$ for all positive semidefinite $X$ and $Y$, has not been proved. In floating-point checks (`NUM`), thirty thousand random pairs of positive semidefinite matrices (dimension at most six, various strengths) and sixty hill-climbing searches found no counterexample. It is worth proving, because it would strengthen the lead rule to its strongest form: as soon as $\rho_{ii}$ exceeds the effective weight $G(R)$ of the principal block $R$ on the other slots, the orbit settles in slot $i$. The derivation runs as follows. Write $a=\rho_{ii}$ and let $v$ be the coherence between slot $i$ and the other slots. The unnormalized beat turns $a$ into $a^2+c^2\lvert v\rvert^2$ and $R$ into $Q(R)+c^2vv^{\!\top}$; subadditivity and the upper bound $G\le\lambda_{\max}$ give $G\bigl(Q(R)+c^2vv^{\!\top}\bigr)\le G(R)^2+c^2\lvert v\rvert^2$. Positive semidefiniteness gives $vv^{\!\top}\preceq aR$, and the lower bound $c^2\lambda_{\max}\le G$ then gives $c^2\lvert v\rvert^2\le aG(R)$. Hence the ratio $a/G(R)$ does not decrease from beat to beat, and the limiting closed frame still has $a>G(R)$; but in a closed frame with weighted slots other than $i$ one always has $a\le G(R)$, so the limit is $E_{ii}$. For direct sums, the section on effective weight already shows that this condition is necessary and sufficient; in a direct floating-point check (`NUM`), all $3566$ random states (three to six slots) satisfying the condition settled in slot $i$. With coherence the converse fails: coherence with slot $i$ helps slot $i$, and some states with $\rho_{ii}<G(R)$ are still won by slot $i$.
+- For which slot wins there are only sufficient conditions (the more-than-half test, the lead rule and the ladder of criteria) and an exact rule for direct sums (the effective weight), not a complete rule. In the three-slot example above, the lead rule covers $c<\tfrac12$ and the proved rung $N_2$ of the ladder of criteria covers $c<0.5885$; in floating-point experiments (`NUM`) the actual switch lies near $c\approx0.6426$: a sixty-digit floating-point iteration ends in the third slot for $c=0.1,\ 0.3,\ 0.5,\ 0.6$ and in the first slot for $c=0.65,\ 0.7,\ 0.9,\ 0.99$. The boundaries between the eight basins of attraction are not characterized; the section above determines only the closed frames on those boundaries with the fewest unstable directions (the saddles on the edges).
+- In the ladder of criteria, whether $N_n$ is subadditive for $n\ge3$ has not been proved. In floating-point checks (`NUM`), forty thousand random pairs of positive semidefinite matrices (dimension at most six, various strengths) found no counterexample for $n=3,4,5$; for the limit $G$, thirty thousand random pairs and sixty hill-climbing searches found none either. If every $N_n$ is subadditive, then so is $G$, and the criterion takes its strongest form: as soon as $\rho_{ii}>G(R)$, the orbit settles in slot $i$. For direct sums this condition is already necessary and sufficient (the section on effective weight); in a direct floating-point check (`NUM`), all $3566$ random states (three to six slots) satisfying the condition settled in slot $i$. With coherence the converse fails: coherence with slot $i$ helps slot $i$, and some states with $\rho_{ii}<G(R)$ are still won by slot $i$.
 - For $\eta\le\eta_c(4)$ the census of closed frames has not been done: there are continuous families of closed frames there, and the number of unstable directions has been computed only for equal-amplitude blocks and for $I_S/|S|$.
 - For a general dephasing matrix, the stable closed frames are determined in the previous section, but the full classification of closed frames has not been done.
 - The convergence result does not bound the length of the transient: the closer the initial state is to an unstable closed frame, the more beats the orbit spends near it, and there is no uniform bound. Initial states that satisfy the condition of the lead rule are an exception: an explicit bound is given above. The rate after the transient is known: once a slot has more than half the weight, the more-than-half test gives $1-a_{n+1}\le(1-a_n)\bigl(1-(2a_n-1)(1-c^2)a_n\bigr)$, and the factor in parentheses tends to $c^2$ as $a_n\to1$, so for every $\kappa>c^2$ there is a beat from which on $1-a_{n+1}\le\kappa(1-a_n)$. The exceptional null set (the initial states that end at an unstable closed frame) is not characterized. In floating-point experiments (`NUM`), $2000$ random mixed states (dimension at most eight, at most twenty thousand beats each) all converged to diagonal slots, in agreement with the result that almost every initial state settles in a diagonal slot.
