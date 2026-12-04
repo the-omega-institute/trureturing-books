@@ -1,4 +1,4 @@
-"""No second locator window with half bandwidth B <= 0.222 (Appendix C.14.4).
+"""No second locator window with half bandwidth B <= 0.222 (Appendix C.14.5).
 
 Claim.  Let H be even, integrable, with Fourier support in [-B, B], non-positive on the positive half-line
 outside the open box (L2, U2) and zero at its ends.  If B <= 0.222, the sum S(H) over the positive zeta

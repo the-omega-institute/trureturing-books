@@ -1,6 +1,6 @@
 # C.14 用八个素数幂标定首两枚正纵标 {#sec-ou-appc-eight-prime-power-certificate}
 
-[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-first-two-ordinates-band-lower-bound) 证明半带宽不超过 $0.222$ 时这种认证不可能。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
+[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-four-prime-power-certificate) 改用采样级数作定位窗，把半带宽降到 $15/8<\log7$，素数和只剩 $2,3,4,5$。[C.14.5](#ou-first-two-ordinates-band-lower-bound) 证明半带宽不超过 $0.222$ 时这种认证不可能。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
 
 ## C.14.1 窗、支撑与计数下界 {#ou-eight-prime-power-windows}
 
@@ -72,7 +72,39 @@ $$
 
 第二个框上的余量已经不大：$S(H_2)$ 的误差半径约为中心值的 $4\%$。
 
-## C.14.4 半带宽的一个下界 {#ou-first-two-ordinates-band-lower-bound}
+## C.14.4 四个素数幂：半带宽 $15/8$ {#ou-four-prime-power-certificate}
+
+C.14.3 的定位窗把可调的量放在多项式的根上，核只管衰减。这里反过来：核只留一个很窄的 sinc 立方，可调的量交给一段采样级数的系数，半带宽可以降到 $15/8<\log7$。
+
+`ARGUED` 取 $s=233/250$、$c=11/6000$、$J_1=60$、$J_2=200$，再取复算程序列出的精确十进制有理数 $a_{j,k}$（$j=1,2$，$0\le k\le J_j$）、四个正有理数 $w_1,\dots,w_4$ 与中心 $(t_1,\dots,t_4)=(5/2,7,25/2,37/2)$。定义
+
+$$
+\begin{aligned}
+F_j(u)&=\operatorname{sinc}(cu)^3\Bigl[a_{j,0}\operatorname{sinc}(su)+\sum_{k=1}^{J_j}a_{j,k}\bigl(\operatorname{sinc}(su-k\pi)+\operatorname{sinc}(su+k\pi)\bigr)\Bigr],\\
+H_j(u)&=(u^2-L_j^2)(U_j^2-u^2)\,F_j(u)^2,\qquad j=1,2,\\
+H_C(u)&=\sum_{i=1}^{4}w_i\bigl[\operatorname{sinc}(5(u-t_i)/16)^6+\operatorname{sinc}(5(u+t_i)/16)^6\bigr].
+\end{aligned}
+$$
+
+$F_j$ 是偶的整函数，在实轴上取实值，所以在正半轴，$H_j$ 于开框外非正，在框端点为零。这一点不依赖系数取什么值。$\operatorname{sinc}(su\mp k\pi)$ 是 $\operatorname{sinc}(su)$ 的平移，傅里叶支撑仍在 $[-s,s]$ 内；乘上 $\operatorname{sinc}(cu)^3$ 后，支撑在 $[-(s+3c),s+3c]=[-15/16,15/16]$ 内。平方使支撑加倍，乘多项式不扩大支撑，所以 $\widehat H_j$ 的支撑在 $[-15/8,15/8]$ 内；计数窗有 $6\cdot5/16=15/8$。由 $\log5<15/8<\log7$，素数和只含 $n=2,3,4,5$。
+
+方括号里的级数等于 $\sin(su)\,T(su)$，其中 $T(x)=\sum_{|k|\le J_j}(-1)^ka_{j,|k|}/(x-k\pi)$。它在每个固定水平带内按 $|u|^{-1}$ 衰减，于是 $H_j$ 按 $|u|^{-4}$ 衰减，$H_C$ 按 $|u|^{-6}$ 衰减，三个窗都是引理 5 的合格检验函数。[系数与完整复算程序](../assets/first-two-ordinates-four-prime-power-certificate.py)
+
+计数窗的四个权都为正，指数是偶数，所以它在整个实轴非负。它在 $[0,21.1]$ 上的下界这次直接由球算术给出：把区间分成 $21100$ 个等长小段，逐段取下界，得 $H_C(u)\ge m$，其中 $m>1.00156425$，$3m>3.00469276$。
+
+`CERT` 复算程序用 $256$ 位 Arb/Acb 球算术。梯形和的步长是 $h=1/64$，正半轴截于 $R=4000$（第一定位窗与计数窗）和 $R=8000$（第二定位窗）。误差控制与 C.14.3 相同：素数项并入梯形和，没有混叠误差；伽马项移线到 $|\operatorname{Im}z|=1/4$，混叠因子是 $1/(e^{32\pi}-1)$。$R$ 以外的包络来自 $T$：当 $|x|\ge X_0>J_j\pi$ 时，把每一项展成 $k\pi/x$ 的几何级数，得 $|xT(x)|\le C_T$，其中 $C_T$ 由系数的前 $30$ 个偶次矩与一个余项给出。于是实轴上 $|H_j(u)|\le C_T^2s^{-2}c^{-6}u^{-4}$，带边上再乘一个有界因子。
+
+| 检验和 | 外包区间 |
+| --- | --- |
+| $S(H_1)$ | $[9.96606,9.96627]\times10^{-18}$ |
+| $S(H_2)$ | $[1.20265,1.21728]\times10^{-20}$ |
+| $S(H_C)$ | $[2.06018603,2.06018604]$ |
+
+两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $15/8<\log7$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5$。系数归一到最大绝对值为 $1$；$(u^2-L_j^2)(U_j^2-u^2)$ 在框上不超过 $1.6\times10^{-14}$，定位和的量级也相应地小。证书仍不使用任何零点的数值。[复算程序](../assets/first-two-ordinates-four-prime-power-certificate.py)
+
+`NUM` 作为与证书无关的对照，同一程序还能把三个窗直接在 Arb 给出的前 $20000$ 枚正纵标上求和。部分和依次约为 $9.96615\times10^{-18}$、$1.20952\times10^{-20}$ 与 $2.0601860354$，都落在上表的区间内。第二个框上，$\gamma_2$ 一项约为 $3.850\times10^{-20}$，其余纵标合计约为 $-2.641\times10^{-20}$，两者绝对值之比约为 $1.46$。
+
+## C.14.5 半带宽的一个下界 {#ou-first-two-ordinates-band-lower-bound}
 
 `ARGUED / CERT` 半带宽不能任意小。设 $B\le0.222$，$H$ 是满足第二定位窗全部条件的偶窗：满足引理 5 的检验函数条件，在实轴上取实值，傅里叶支撑在 $[-B,B]$ 内，在正半轴于开框 $(L_2,U_2)$ 外非正，在框端点为零。则 $S(H)\le0$，这个半带宽无法认证第二枚纵标。
 
@@ -94,4 +126,4 @@ $$
 
 数值输入如下。$\Lambda'$ 在原点两侧的间隔是 $2\gamma_1<28.2694503$。由 C.14.2 的证书，$(0,21.1]$ 内只有 $\gamma_1,\gamma_2$，所以 $q_{\min}>10.7$，而 $q_{\max}<1.6\times10^{-14}$。Hardy 的 $Z$ 函数在 $[21.1,1000]$ 上步长 $1/4$ 的格点处有 $647$ 次由球算术判定的变号，相邻两次相距不到 $10.97$。高度 $1000$ 以上的间隔与 $\Phi$ 用零点计数界 $|N(T)-F(T)|<0.137\log T+0.443\log\log T+4.350$（$T\ge2$，$F(T)=\tfrac{T}{2\pi}\log\tfrac{T}{2\pi}-\tfrac{T}{2\pi}+\tfrac78$；Backlund 1918，文献结果，未在本书形式化）控制。于是 $\delta=2\gamma_1$ 是最大间隔，$\Phi<9633$。$B=0.222$ 时 $A'<25700$，不等式左边小于 $2.4\times10^{-8}$，右边大于 $7.2$。[复算程序](../assets/first-two-ordinates-band-lower-bound-certificate.py)
 
-这个论证要求 $\delta B<2\pi$，即 $B<\pi/\gamma_1\approx0.2223$。只有在这个范围内，除去 $\pm\gamma_2$ 的零点集才足够密，带限函数的大小才能由它在这些点上的取值控制。$0.222$ 与 $41/20$ 之间没有结论，见 [@prob-ou-first-two-ordinates-smaller-band]。
+这个论证要求 $\delta B<2\pi$，即 $B<\pi/\gamma_1\approx0.2223$。只有在这个范围内，除去 $\pm\gamma_2$ 的零点集才足够密，带限函数的大小才能由它在这些点上的取值控制。$0.222$ 与 $15/8$ 之间没有结论，见 [@prob-ou-first-two-ordinates-smaller-band]。

@@ -1,6 +1,6 @@
 # C.14 Calibrating the First Two Positive Ordinates with Eight Prime Powers {#sec-ou-appc-eight-prime-power-certificate}
 
-[@ex-ou-first-two-ordinates-prime-certificate] calibrates the first two positive ordinates with three windows of half-bandwidth $68/25$; its prime sum uses nine prime powers, the largest being $13$. Its last row also shows that lowering the half-bandwidth of the second localization window to $2.56$ while keeping the polynomial makes the localization sum negative. This section changes the polynomials and carries out the same certification at half-bandwidth $64/25<\log13$, where the prime sum contains only $2,3,4,5,7,8,9,11$. [C.14.3](#ou-five-prime-power-certificate) then replaces the kernel by a product of several widths and lowers the half-bandwidth to $41/20<\log8$, where only five prime powers remain. [C.14.4](#ou-first-two-ordinates-band-lower-bound) proves that no such certification is possible when the half-bandwidth is at most $0.222$. The notation $S(H)$, $D$, $\widehat H$, the two open boxes $(L_j,U_j)$ and the Guinand–Weil formula are those of that example, and so is the dependence on [@thm-ou-ch03-imported-rh].
+[@ex-ou-first-two-ordinates-prime-certificate] calibrates the first two positive ordinates with three windows of half-bandwidth $68/25$; its prime sum uses nine prime powers, the largest being $13$. Its last row also shows that lowering the half-bandwidth of the second localization window to $2.56$ while keeping the polynomial makes the localization sum negative. This section changes the polynomials and carries out the same certification at half-bandwidth $64/25<\log13$, where the prime sum contains only $2,3,4,5,7,8,9,11$. [C.14.3](#ou-five-prime-power-certificate) then replaces the kernel by a product of several widths and lowers the half-bandwidth to $41/20<\log8$, where only five prime powers remain. [C.14.4](#ou-four-prime-power-certificate) builds the localization windows from a sampling series instead and lowers the half-bandwidth to $15/8<\log7$, where only $2,3,4,5$ remain. [C.14.5](#ou-first-two-ordinates-band-lower-bound) proves that no such certification is possible when the half-bandwidth is at most $0.222$. The notation $S(H)$, $D$, $\widehat H$, the two open boxes $(L_j,U_j)$ and the Guinand–Weil formula are those of that example, and so is the dependence on [@thm-ou-ch03-imported-rh].
 
 ## C.14.1 Windows, Support and the Counting Floor {#ou-eight-prime-power-windows}
 
@@ -72,7 +72,39 @@ Both localization sums are positive, and the counting sum is below $3m$. So the 
 
 The margin on the second box is already small: the error radius of $S(H_2)$ is about $4\%$ of its center.
 
-## C.14.4 A Lower Bound for the Half-Bandwidth {#ou-first-two-ordinates-band-lower-bound}
+## C.14.4 Four Prime Powers: Half-Bandwidth $15/8$ {#ou-four-prime-power-certificate}
+
+The localization windows of C.14.3 put the adjustable quantities into the roots of a polynomial and leave only the decay to the kernel. Here the roles are exchanged: the kernel is a single narrow cubed sinc, the adjustable quantities are the coefficients of a finite sampling series, and the half-bandwidth comes down to $15/8<\log7$.
+
+`ARGUED` Take $s=233/250$, $c=11/6000$, $J_1=60$, $J_2=200$, the exact decimal rationals $a_{j,k}$ ($j=1,2$, $0\le k\le J_j$) listed in the verification program, four positive rationals $w_1,\dots,w_4$ listed there, and the centers $(t_1,\dots,t_4)=(5/2,7,25/2,37/2)$. Define
+
+$$
+\begin{aligned}
+F_j(u)&=\operatorname{sinc}(cu)^3\Bigl[a_{j,0}\operatorname{sinc}(su)+\sum_{k=1}^{J_j}a_{j,k}\bigl(\operatorname{sinc}(su-k\pi)+\operatorname{sinc}(su+k\pi)\bigr)\Bigr],\\
+H_j(u)&=(u^2-L_j^2)(U_j^2-u^2)\,F_j(u)^2,\qquad j=1,2,\\
+H_C(u)&=\sum_{i=1}^{4}w_i\bigl[\operatorname{sinc}(5(u-t_i)/16)^6+\operatorname{sinc}(5(u+t_i)/16)^6\bigr].
+\end{aligned}
+$$
+
+$F_j$ is an even entire function that is real on the real axis, so on the positive half-line $H_j$ is non-positive outside the open box and vanishes at its endpoints. This does not depend on the values of the coefficients. Each $\operatorname{sinc}(su\mp k\pi)$ is a translate of $\operatorname{sinc}(su)$ and keeps its Fourier support in $[-s,s]$; after multiplication by $\operatorname{sinc}(cu)^3$ the support lies in $[-(s+3c),s+3c]=[-15/16,15/16]$. Squaring doubles the support and multiplication by a polynomial does not enlarge it, so $\widehat H_j$ is supported in $[-15/8,15/8]$; for the counting window $6\cdot5/16=15/8$. Since $\log5<15/8<\log7$, the prime sum contains only $n=2,3,4,5$.
+
+The series in square brackets equals $\sin(su)\,T(su)$ with $T(x)=\sum_{|k|\le J_j}(-1)^ka_{j,|k|}/(x-k\pi)$. It decays like $|u|^{-1}$ in every fixed horizontal strip, so $H_j$ decays like $|u|^{-4}$ and $H_C$ like $|u|^{-6}$, and the three windows are admissible test functions for Lemma 5. [Coefficients and the complete verification program](../assets/first-two-ordinates-four-prime-power-certificate.py)
+
+The four weights of the counting window are positive and its exponent is even, so it is non-negative on the whole real axis. Its floor on $[0,21.1]$ is taken directly from ball arithmetic this time: the interval is cut into $21100$ equal pieces and a lower bound is taken on each, which gives $H_C(u)\ge m$ with $m>1.00156425$ and $3m>3.00469276$.
+
+`CERT` The verification program uses $256$-bit Arb/Acb ball arithmetic. The trapezoid sums have step $h=1/64$ and are truncated on the positive half-line at $R=4000$ (first localization window and counting window) and $R=8000$ (second localization window). The error control is that of C.14.3: the prime terms are absorbed into the trapezoid sum and carry no aliasing error, the gamma term is shifted to $|\operatorname{Im}z|=1/4$, and the aliasing factor is $1/(e^{32\pi}-1)$. The envelope beyond $R$ comes from $T$: for $|x|\ge X_0>J_j\pi$ each term is expanded as a geometric series in $k\pi/x$, which gives $|xT(x)|\le C_T$ with $C_T$ computed from the first $30$ even moments of the coefficients and a remainder. Hence $|H_j(u)|\le C_T^2s^{-2}c^{-6}u^{-4}$ on the real axis, with one more bounded factor on the strip edges.
+
+| Test sum | Enclosure |
+| --- | --- |
+| $S(H_1)$ | $[9.96606,9.96627]\times10^{-18}$ |
+| $S(H_2)$ | $[1.20265,1.21728]\times10^{-20}$ |
+| $S(H_C)$ | $[2.06018603,2.06018604]$ |
+
+Both localization sums are positive, and the counting sum is below $3m$. So the same certification holds with all three half-bandwidths equal to $15/8<\log7$. At run time the program checks that the prime powers entering the prime sum are exactly $2,3,4,5$. The coefficients are normalized to largest absolute value $1$; since $(u^2-L_j^2)(U_j^2-u^2)$ is at most $1.6\times10^{-14}$ on the box, the localization sums are correspondingly small. The certificate still uses no numerical value of any zero. [Verification program](../assets/first-two-ordinates-four-prime-power-certificate.py)
+
+`NUM` As a cross-check that is independent of the certificate, the same program can also sum the three windows directly over the first $20000$ positive ordinates supplied by Arb. The partial sums are about $9.96615\times10^{-18}$, $1.20952\times10^{-20}$ and $2.0601860354$, all inside the enclosures above. On the second box the term of $\gamma_2$ is about $3.850\times10^{-20}$ and the other ordinates contribute about $-2.641\times10^{-20}$ in total, a ratio of about $1.46$ in absolute value.
+
+## C.14.5 A Lower Bound for the Half-Bandwidth {#ou-first-two-ordinates-band-lower-bound}
 
 `ARGUED / CERT` The half-bandwidth cannot be arbitrarily small. Let $B\le0.222$ and let $H$ be an even window satisfying all conditions of the second localization window: it meets the test-function hypotheses of Lemma 5, is real-valued on the real axis, has Fourier support in $[-B,B]$, is non-positive on the positive half-line outside the open box $(L_2,U_2)$, and vanishes at its endpoints. Then $S(H)\le0$, so this half-bandwidth cannot certify the second ordinate.
 
@@ -92,4 +124,4 @@ $$
 
 The numerical inputs are as follows. The gap of $\Lambda'$ around the origin is $2\gamma_1<28.2694503$. By the certificate of C.14.2 the interval $(0,21.1]$ contains only $\gamma_1,\gamma_2$, so $q_{\min}>10.7$, while $q_{\max}<1.6\times10^{-14}$. Hardy's $Z$ function has $647$ sign changes, decided in ball arithmetic, at the grid points of step $1/4$ in $[21.1,1000]$, and consecutive ones are less than $10.97$ apart. The gaps above height $1000$ and the sum $\Phi$ are controlled by the zero-counting bound $|N(T)-F(T)|<0.137\log T+0.443\log\log T+4.350$ ($T\ge2$, $F(T)=\tfrac{T}{2\pi}\log\tfrac{T}{2\pi}-\tfrac{T}{2\pi}+\tfrac78$; Backlund 1918, literature result, not formalized in this book). Thus $\delta=2\gamma_1$ is the largest gap and $\Phi<9633$. At $B=0.222$ one has $A'<25700$, the left side of the inequality is below $2.4\times10^{-8}$ and the right side is above $7.2$. [Verification program](../assets/first-two-ordinates-band-lower-bound-certificate.py)
 
-The argument needs $\delta B<2\pi$, that is, $B<\pi/\gamma_1\approx0.2223$. Only in this range is the zero set without $\pm\gamma_2$ dense enough for the size of a band-limited function to be controlled by its values at these points. Nothing is known between $0.222$ and $41/20$; see [@prob-ou-first-two-ordinates-smaller-band].
+The argument needs $\delta B<2\pi$, that is, $B<\pi/\gamma_1\approx0.2223$. Only in this range is the zero set without $\pm\gamma_2$ dense enough for the size of a band-limited function to be controlled by its values at these points. Nothing is known between $0.222$ and $15/8$; see [@prob-ou-first-two-ordinates-smaller-band].

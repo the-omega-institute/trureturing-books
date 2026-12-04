@@ -233,7 +233,7 @@ $$
 :::
 
 ::: {.problem #prob-ou-first-two-ordinates-smaller-band title="认证首两枚正纵标所需的最小半带宽"}
-[附录 C.14](appendix-c-eight-prime-power-certificate.md#sec-ou-appc-eight-prime-power-certificate) 用半带宽都是 $41/20<\log8$ 的两个定位窗和一个计数窗，认证了同样的两个开框以及 $(0,21.1]$ 内恰有两重，素数和只用到 $2,3,4,5,7$；它还证明半带宽不超过 $0.222$ 时第二定位窗不存在。使这一认证成立的半带宽下确界是多少？特别地，三个半带宽能否都严格小于 $\log7$，使素数和只含 $2,3,4,5$？
+[附录 C.14](appendix-c-eight-prime-power-certificate.md#sec-ou-appc-eight-prime-power-certificate) 用半带宽都是 $15/8<\log7$ 的两个定位窗和一个计数窗，认证了同样的两个开框以及 $(0,21.1]$ 内恰有两重，素数和只用到 $2,3,4,5$；它还证明半带宽不超过 $0.222$ 时第二定位窗不存在。使这一认证成立的半带宽下确界是多少？特别地，三个半带宽能否都严格小于 $\log5$，使素数和只含 $2,3,4$？
 :::
 
 ::: {.example #ex-ou-two-zero-window-prime-certificate title="用素数幂读数分辨双计数零点窗"}

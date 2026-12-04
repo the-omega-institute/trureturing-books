@@ -233,7 +233,7 @@ The ternary transport and rational fidelity kernel in *Omega Math* §1.3 have th
 :::
 
 ::: {.problem #prob-ou-first-two-ordinates-smaller-band title="The smallest half-bandwidth that certifies the first two positive ordinates"}
-[Appendix C.14](appendix-c-eight-prime-power-certificate.md#sec-ou-appc-eight-prime-power-certificate) certifies the same two open boxes and exactly two zeros with multiplicity in $(0,21.1]$ with two localization windows and a counting window that all have half-bandwidth $41/20<\log8$; its prime sum uses only $2,3,4,5,7$. It also proves that no second localization window exists when the half-bandwidth is at most $0.222$. What is the infimum of the half-bandwidths for which this certification is possible? In particular, can all three half-bandwidths be strictly below $\log7$, so that the prime sum contains only $2,3,4,5$?
+[Appendix C.14](appendix-c-eight-prime-power-certificate.md#sec-ou-appc-eight-prime-power-certificate) certifies the same two open boxes and exactly two zeros with multiplicity in $(0,21.1]$ with two localization windows and a counting window that all have half-bandwidth $15/8<\log7$; its prime sum uses only $2,3,4,5$. It also proves that no second localization window exists when the half-bandwidth is at most $0.222$. What is the infimum of the half-bandwidths for which this certification is possible? In particular, can all three half-bandwidths be strictly below $\log5$, so that the prime sum contains only $2,3,4$?
 :::
 
 ::: {.example #ex-ou-two-zero-window-prime-certificate title="Distinguishing a double zero from two simple zeros with prime powers"}
