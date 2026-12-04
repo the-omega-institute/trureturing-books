@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "33d63bf19c96043f1aed56c23ba85a9b82a241fe",
-  "pinned_at": "2026-12-04T01:44:53Z",
+  "pinned_at": "2026-12-04T02:04:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15238,6 +15238,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/ClockOffsetHull.attainable_hull_and_uniform_separation": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockOffsetHull",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockOffsetHull.attainable_hull_and_uniform_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:2abd58e94c9cba9eedf5c4c837fc0c9a5082854911a77e2587a31594fb45e0ec",
+      "line": 128,
+      "signature": "theorem attainable_hull_and_uniform_separation (J : ℝ) {d : ℝ} (hd : 0 < d) : let K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/ClockOffsetMidpoint.endpoint_midpoint_pointwise_only": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ClockOffsetMidpoint",
       "name": "D5.S3.Geometry.ProbabilityTransport.ClockOffsetMidpoint.endpoint_midpoint_pointwise_only",
@@ -15715,6 +15728,19 @@
       "statement_id": "sha256:f3727ac218c16c70b66fdafe5f935e4c4b0efb6126710225868664aa385d2e35",
       "line": 502,
       "signature": "theorem triple_margin (a b c : Gate) : ((∀ n : Triple ℝ, margin*(mass n)^2 ≤ calibrated a b c n) ↔ wins (formClass a) (formClass b) (formClass c)=true) ∧ (∃ n : Triple ℝ, 0<mass n ∧ calibrated a b c n ≤ margin*(mass n)^2) ∧ Fintype.card OptimalSchedules=256",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantEdgeSumFrame.result",
+      "kind": "theorem",
+      "statement_id": "sha256:fc122f35f7f6c8ba1c5a6652ddd25df1b3c3dd56356ef5fcc56d97630eaaccd7",
+      "line": 104,
+      "signature": "theorem result : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

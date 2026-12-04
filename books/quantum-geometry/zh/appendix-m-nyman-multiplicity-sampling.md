@@ -323,6 +323,20 @@ $$
 
 对每个 $u>0$，因子 $u^4A(u)$ 从 $[0,1]$ 内趋于一。余项 $H_n$ 被可积函数 $n(n+1)r/2$ 控制，因此间距比 $p/q$ 不必收敛。用 $u^2$ 作变量代换后，$r^{j+1}$ 的积分等于 $\tfrac12 B(\tfrac12,j+\tfrac12)$，即 $(\pi/2)\binom{2j}{j}/4^j$。例如 $k=0$ 时，系数为 $2(3+2/2+3/8)=35/4$。[Beta 积分](https://dlmf.nist.gov/5.12.E3) · [三节点推导](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [零深度积分的冻结定理](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
 
+把间距增至固定的 $L\ge1$ 个，以上因式分解仍然成立。令 $p_i=p_i(\varepsilon)$ 随 $\varepsilon\downarrow0$ 逐个趋零，保留 $n=k+3$。在 $s=u^2$ 处，记 $T_{n,L}(s)=\sum_{h=0}^{L-1}(-1)^h\binom{n+h-1}{h}s^h$，并写 $v=(1+s)^{-1}$。带符号的余项有如下正系数展开
+$$
+(-1)^L\bigl[v^n-T_{n,L}(s)\bigr]
+=s^L H_L(v),\qquad
+H_L(v)=\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}v^{j+1}.
+$$
+$L=1$ 时这是有限几何和。由 Pascal 恒等式和 $sv=1-v$ 可作望远镜求和，得到 $sH_{L+1}+H_L=\binom{n+L-1}{L}$，正好扣去下一个 Taylor 项。令 $A_\varepsilon(u)=\prod_i(u^2+p_i^2)^{-1}$。同一个 $s^L$ 给每个因子分配一个 $u^2$，得到 $0\le u^{2L}A_\varepsilon(u)\le1$。该乘积对每个 $u>0$ 趋于一。$H_L(r(u))$ 是正系数的可积矩之和，所以支配收敛给出
+$$
+\frac4\pi\int_0^\infty u^{2L}A_\varepsilon(u)H_L(r(u))\,du
+\longrightarrow
+2\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}\frac{\binom{2j}{j}}{4^j}.
+$$
+取 $L=2$ 时，首个二项系数就是上文的 $n-j$。取 $L=3$ 与 $k=0$ 时，极限为 $63/4$。这个零深度积分允许间距重合或以各自速率趋零。把积分认作插值余项时，仍须满足所用差商的互异节点条件或给出合流解释。 [有限间距补偿的冻结定理](https://github.com/the-omega-institute/trureturing/blob/f130a87cb8e5ee6630f01e4048962013fce2760b/D5/S3/Analytic/ShiftedXiPoisson/NymanMultipleGapCompensation.lean#L169)
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
