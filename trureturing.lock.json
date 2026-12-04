@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c5cf6da488be96e0dc130da8ec95b3533610cbfc",
-  "pinned_at": "2026-12-04T01:06:58Z",
+  "commit": "cc79bb363f1a6fb35ea597aa419415430412049b",
+  "pinned_at": "2026-12-04T02:39:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2140,7 +2140,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction",
       "kind": "theorem",
-      "statement_id": "sha256:a133eabb2e02950761f74e95b5b0cf016d314d1e0cf8edd33e8fca2d501ae30d",
+      "statement_id": "sha256:bc1c6fb72cf781e7adddc97a353f3d653d23d105f7d34b400f57417032799823",
       "line": 334,
       "signature": "theorem zero_depth_resolvent_second_correction (k : ℕ) : let I",
       "axioms": [
@@ -2416,6 +2416,19 @@
       "statement_id": "sha256:c7c4bc578f5fb32a4b2c5e055da8a3cf37f62b48837932f40d8615540c2874bf",
       "line": 45,
       "signature": "theorem exists_antitone_exponent_form {n : ℕ} (hn : 1 ≤ n) : ∃ m : ℕ, 1 ≤ m ∧ m ≤ n ∧ m.primeFactors.card = n.primeFactors.card ∧ (∀ p q : ℕ, p.Prime → q.Prime → p < q → m.factorization q ≤ m.factorization p) ∧ (ArithmeticFunction.sigma 1 n : ℝ) / n ≤ (ArithmeticFunction.sigma 1 m : ℝ) / m"
+    },
+    "D5/S3/Arith/FunctionField/ReciprocalPowerIndependence.linear_independent_reciprocal_powers": {
+      "module": "D5/S3/Arith/FunctionField/ReciprocalPowerIndependence",
+      "name": "D5.S3.Arith.FunctionField.ReciprocalPowerIndependence.linear_independent_reciprocal_powers",
+      "kind": "theorem",
+      "statement_id": "sha256:eba6bc4cd6021da3a0dfcc438e21edd8eef27db0d80e9a47b87a84ac63ffe290",
+      "line": 24,
+      "signature": "theorem linear_independent_reciprocal_powers (K : Type*) [Field K] : LinearIndependent K (reciprocalPowerTerm K)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/GoldenPell.pell_form_eq_four_mul_norm": {
       "module": "D5/S3/Arith/GoldenPell",
@@ -15180,6 +15193,19 @@
       "statement_id": "sha256:b565049e35ca50352824a2da1ab58bde75213b5108879fbfd3232419e45531f6",
       "line": 132,
       "signature": "theorem adaptive_transcript_collision (coefficient : ℝ → ℝ → Fin n → ℝ) (step : List ℝ → ℝ) (budget : ℕ) (hbudget : budget < n) (p : Fin n → ℝ) (hp : ∀ j, 0 < p j) (hp1 : ∑ j, p j = 1) {b x ε : ℝ} (hb : 0 < b) (hx : |x| ≤ b) (hε : 0 < ε) (hcontinuous : budget + 1 = n → ∀ i < budget, ∀ j, ContinuousAt (fun y => coefficient (step (transcript coefficient step p x i)) y j) x) : ∃ (q : Fin n → ℝ) (y : ℝ), (∑ j, q j) = 1 ∧ |y| ≤ b ∧ |y - x| < ε ∧ (∀ j, 0 < q j ∧ |q j - p j| < ε) ∧ (q ≠ p ∨ y ≠ x) ∧ transcript coefficient step p x budget = transcript coefficient step q y budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockCertificateCover.disjoint_box_has_two_interval_certificates": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockCertificateCover",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockCertificateCover.disjoint_box_has_two_interval_certificates",
+      "kind": "theorem",
+      "statement_id": "sha256:e51cd89af4f0d789907f1077a755dc4e379b5a27aa741705c80a07d4b12d5bcf",
+      "line": 45,
+      "signature": "theorem disjoint_box_has_two_interval_certificates (J d : ℝ) (hJ : 0 < J) (hd : 0 < d) (l u : Fin 2 → ℝ) (hlu : l ≤ u) (hn : Disjoint (Icc l u) (attainable J d)) : let t₀",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
