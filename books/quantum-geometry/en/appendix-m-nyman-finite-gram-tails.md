@@ -572,3 +572,144 @@ Only the two scalar reciprocal factors decrease with cutoff; actual-error monoto
 Two exact algorithms match all $48$ component moments, $199$ power moments and positive masses, $39601$ first-cutoff kernel entries, complete deeper kernels, all $487$ budgets and centered inverse-interval constants. Power-basis integration, rational inversion and rank-one inverse updates agree exactly with cyclotomic recursion, binomial reciprocal sums, interpolation, shifted moments and fresh fraction-free positive LDL solves at every cutoff; every Bareiss division is exact, every pivot positive and every solve residual zero. These are two large arithmetic algorithms by the same worker. Separate independent review checked the smaller periodic arrays, Abel identity, boundary term and all $38682$ primitive shifts; it is not an independent replay of the large moments or matrix inversions, nor Lean verification. [Derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7356).
 
 This certificate separates precision from tail structure. The old first-order enclosure retains its every-candidate obstruction, and the old cubic enclosure retains its first-cutoff failure and eventual control; the seventh-order enclosure controls every invertible cutoff. Their midpoints differ. These fixed-dimensional certificates do not compare actual errors, supply growing-dimensional Nyman density, zero simplicity, Hecke/Dedekind/Artin GRH or an independent RH proof.
+
+## One more direction: subunit anchor energy is still insufficient {#sec-appm-nyman-k26-first-cutoff-obstruction}
+
+The twenty-five-function all-cutoff certificate does not pass directly to a larger space. After adding the twenty-sixth native function, every anchor error in the new box has first-cutoff energy below one, yet the complete direction error can exceed one. The mixed term between Gram displacement and anchor error explains the difference. This section supplies a specific admissible endpoint, using the preceding periodic tail argument. It is a **manual derivation, not formalized in Lean**; the separate frozen classical RH theorem is unused.
+
+### The same native model with a recomputed enclosure
+
+In real $L^2(0,\infty)$ take $\rho_k(u)=\{1/(ku)\}$, $Tc=\sum_{k=1}^{26}c_k\rho_k$, with columns $e_k-e_1/k$ in $Z_0$, $2\le k\le26$. The constraint remains $\sum_kc_k/k=1$, not unit Hilbert norm. On the open cell $1/(j+1)<u<1/j$, $TZ_0=v_j=((j\bmod k)/k)_{k=2}^{26}$; it vanishes above one, and cell endpoints form a null set. Redefine
+
+$$
+\begin{aligned}
+A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&A&=\lim_M A_M,&\mathsf J_M&=A_M^{-1},\\
+q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),&
+B&=\sum_{k=2}^{26}\left(\frac{k-1}{k}\right)^2,&
+0&\preceq A-A_M\preceq(B/M)I.
+\end{aligned}
+$$
+
+The first $25$ rows are independent: coordinate twenty-six of a row relation gives $\sum_{j=1}^{25}jc_j=0$, and the remaining coordinates give $\sum_j\lfloor j/k\rfloor c_j=0$. Descending elimination for $k=25,\ldots,2$, followed by $c_1$, kills every coefficient. Thus invertibility holds exactly at integers $M\ge26$; the tail bound follows from bounded residue norms and telescoping weights.
+
+Reuse $P_k,R_k,K,G^{\pm},H_{25,7}^{\pm}$ from the preceding section, retaining seventh-order $\Phi_{25}$, order-sixty-three $P_{23}$ and cubic $\Phi_{20},\Phi_{21},\Phi_{22}$. On $0\le x\le1$, add only
+
+$$
+\begin{aligned}
+\Phi_{26}(x)&=\sum_{r=0}^{12}(-x)^r=\frac{1+x^{13}}{1+x},&
+S_{26}&=S_{25}\Phi_{26},&Q_k&=R_kS_{26}/P_k,\\
+z_{26}&=1-\Phi_{26}\in[0,1/2],&h_{26}^-&=1+z_{26},&h_{26}^+&=1+z_{26}+2z_{26}^2,\\
+\Phi_{26}h_{26}^-&=1-z_{26}^2,&
+\Phi_{26}h_{26}^+-1&=z_{26}^2(1-2z_{26})\ge0,\\
+H_{26}^{\pm}&=H_{25,7}^{\pm}h_{26}^{\pm},&H_{26}^-&\le1/S_{26}\le H_{26}^+.
+\end{aligned}
+$$
+
+Since $x^{13}\le x$ and $1+x\le2$, $1/2\le\Phi_{26}\le1$. Every $P_k$ divides $S_{26}=\prod_{d=2}^{26}\Phi_d$; its degree is $211$, and each nonnegative $Q_k$ has degree $210$. The period remains $S_{26}(1)=26771144400$; it does not increase. The denominator's $P_4$ already combines $\Phi_2\Phi_4$, without a duplicate $\Phi_2$ or $P_{26}$ factor. The native generating series and Tonelli give $q=\int_0^1Q(x)K(x)/S_{26}(x)\,dx$. Rebuild
+
+$$
+\begin{aligned}
+L&=\tfrac12t(1+t+2t^2)G^-(t)H_{26}^-(t^4),&
+U&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{26}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt.
+\end{aligned}
+$$
+
+The reciprocal products have degrees $2867,3078$; $D,m$ have degree $12327$, and all $50$ component integrands have degree at most $13170$. The full Jacobian is $4t^3$. All $24$ shared midpoint coordinates change, with one new coordinate; earlier certificates keep their own original midpoints.
+
+Put $\beta_i(x)=\binom{210}{i}x^i(1-x)^{210-i}$, $Q=Z\beta$, and define
+
+$$
+\begin{aligned}
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt\quad(0\le i\le210),&b&=Z\omega,\\
+\mathcal C_{26}&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{26}&=\{Z\eta:|\eta_i|\le\omega_i\},&
+q-\widehat q&\in\mathcal C_{26}\subseteq\mathcal B_{26},\qquad\pm b\in\mathcal C_{26}.
+\end{aligned}
+$$
+
+The quadrature and reciprocal residuals give $L\le K(t^4)/S_{26}(t^4)\le U$. The measurable ratio $(K(t^4)/S_{26}(t^4)-m)/D$, set to zero where $D=0$, proves actual-error membership; constant selections give both endpoints. Since $D\ge0$, $D(0)=1/16$ and the Bernstein basis is positive in the interior, all $211$ masses are strictly positive.
+
+### Two endpoints with the mixed term retained
+
+Put $y=\mathsf J_{26}\widehat q$, $u=\widehat q+e$. For this fixed candidate define
+
+$$
+\begin{aligned}
+\mathcal F_{26}(e)&=(Ay-u)^{\top}A^{-1}(Ay-u)
+ =y^{\top}Ay-2y^{\top}u+u^{\top}A^{-1}u,\\
+w_e&=T(e_1-Z_0A^{-1}u),&r&=e_1-Z_0y,&
+\mathcal F_{26}(e)&=\lVert Tr-w_e\rVert_2^2.
+\end{aligned}
+$$
+
+Affine square completion identifies $w_e$ with the actual minimum-norm direction only when $e=q-\widehat q$. Synthetic admissible endpoints are not identified with the actual error. For any positive definite $J$, the complete signed cost is
+
+$$
+e^{\top}Je\le W(J)=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_i\omega_j
+\qquad(e\in\mathcal B_{26}).
+$$
+
+Of the first-cutoff kernel's $44521$ ordered entries, $50$ are negative, with minimum $-629274360$; their cost must be retained. Exact rational bounds give
+
+$$
+\begin{aligned}
+0.99017887&<b^{\top}\mathsf J_{26}b<0.99017888,\\
+0.99017894&<W(\mathsf J_{26})<0.99017895<1,\\
+0.00000007&<W(\mathsf J_{26})-b^{\top}\mathsf J_{26}b<0.00000008.
+\end{aligned}
+$$
+
+This does not yet account for Gram displacement. Apply the preceding CRT mean and finite Abel identity, including its boundary term, to all $325$ new residue pairs, now with $2\le k,l\le26$ and short periods at most $650$. At $N=4096$, fresh computation gives $R_N=1735862757787/23902807500$. Put $A_c=A_N+\mu/N$, $\delta=R_N/[N(N+1)]$, $A_\pm=A_c\pm\delta I$. Exact positive LDL solves give $A_-\succ0$, hence $A_-\preceq A\preceq A_+$ and the reverse inverse order. For $u=\widehat q+\sigma b$, $\sigma\in\{-1,1\}$,
+
+$$
+y^{\top}A_-y-2y^{\top}u+u^{\top}A_+^{-1}u
+ \le\mathcal F_{26}(\sigma b)\le
+y^{\top}A_+y-2y^{\top}u+u^{\top}A_-^{-1}u.
+$$
+
+The two complete calculations give
+
+| Admissible endpoint | Strict lower bound on complete squared error | Strict upper bound |
+| --- | ---: | ---: |
+| $-b$ | $1.06116623$ | $1.06124288$ |
+| $+b$ | $0.88859346$ | $0.88881931$ |
+
+A centered error body need not give a symmetric complete error. Since $A_{26}y=\widehat q$, subtraction gives
+
+$$
+\mathcal F_{26}(-b)-\mathcal F_{26}(b)
+ =4b^{\top}A^{-1}(A-A_{26})y>0.17234692.
+$$
+
+The strict inequality comes from the two complete endpoint bounds, not a guess from coordinate signs. It measures the difference that discarding the mixed term would conceal. Thus the claim of complete error below one for every $M\ge26$ and every allowed error, with this midpoint and enclosure, already fails at the first cutoff.
+
+### A short certificate without the large inverse sandwich
+
+The same exact moments also support a direct native lower bound. Fix $N=256$, $u=\widehat q-b$, and take the following rational vector, with coordinates ordered by $k=2,\ldots,26$:
+
+$$
+\zeta=\frac1{1000}(-8,-8,-2,-19,0,-9,-16,-13,13,0,6,-62,
+ 33,31,32,13,33,29,31,27,37,28,47,41,224)^{\top}.
+$$
+
+Positive square completion gives $u^{\top}A^{-1}u\ge2\zeta^{\top}u-\zeta^{\top}A\zeta$. Combine this with $A_{256}\preceq A\preceq A_{256}+(B/256)I$, retaining the full cross term and tail debit:
+
+$$
+\begin{aligned}
+\mathcal F_{26}(-b)&\ge L_{\mathrm{short}},\\
+L_{\mathrm{short}}&=\sum_{j=1}^{255}
+ \frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta)^2}{j(j+1)}
+ -2(y-\zeta)^{\top}u-\frac B{256}\lVert\zeta\rVert^2,\\
+1.04945557&<L_{\mathrm{short}}<1.04945558.
+\end{aligned}
+$$
+
+This needs only the first-cutoff solve and $255$ native row sums, already proving an excess over one; the finer periodic sandwich supplies the stronger interval in the table. Once the explicit vector is fixed, the bound does not depend on how it was selected.
+
+Power-basis integration and direct rational inversion agree exactly with cyclotomic recursion, binomial reciprocal expansions, interpolation, shifted moments and fraction-free positive LDL solves on all $50$ component moments, $211$ positive masses, $44521$ kernel entries and both complete endpoint sandwiches, with zero solve residuals. These are two large algorithms by the same worker; the short certificate is also by that worker. Separate independent review checked the analytic derivation, all $325$ CRT means, native rank and finite Abel boundary terms, with $358$ small-identity checks; it did not independently replay the large moments, kernel enumeration or numerical endpoints. [Derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7406).
+
+The conclusion excludes only this uniform guarantee for the fixed enclosure, midpoint and first cutoff. It does not lower-bound actual error, exclude every candidate, larger cutoffs or tighter enclosures, or invalidate the preceding twenty-five-function all-cutoff certificate. Growing-dimensional Nyman density needs a further argument; no zero simplicity, Hecke/Dedekind/Artin GRH or independent RH proof follows here.
