@@ -396,6 +396,16 @@ $$
 
 若从互异正黎曼零点高度 $\gamma$ 取钟，经典 RH [@thm-ou-ch03-imported-rh] 给出临界线，使 $z=1-1/(1/2+i\gamma)$ 落在单位圆。它的实部 $(\gamma^2-1/4)/(\gamma^2+1/4)$ 在正高度严格递增。共轭钟合并，同高度的解析重数只计一个独立实部。若两模型的极点都满足 $|t|\le1-\delta$，按 $Q=\prod L_t$ 归一化，则 $\delta^{2m}\le Q\le(2-\delta)^{2m}$。对不同正秩 $m,n\le r$，在 $2r-1$ 个钟位上插值交叉差多项式。设 $\Lambda=\max_{[-1,1]}\sum_i|\ell_i(x)|$，其中 $\ell_i$ 是拉格朗日基。最大范数下，强度差的全圆上界是逐钟最大差乘以 $\Lambda((2-\delta)/\delta)^{2(m+n)}$。这是差值的外推界。上面的同布局构造让新增留数趋零，即使极点远离谱端点，异秩模型仍可在整个圆上一致趋近。
 
+#### 四个带符号零点上的全时强度歧义 {#sec-ou-appd-four-signed-zero-intensity}
+
+**模型算例（ARGUED）。** 若固定谱与端口，连续读取同一个平方模也可能无法分辨两个记忆窗。经典 RH 给出非平凡零点的临界线位置，共轭对称性和 Riemann–von Mangoldt 零点计数允许选取四个实际频率 $(-b,-a,a,b)$，其中 $b>3a>0$。钟的生成元取 $H=\operatorname{diag}(-b,-a,a,b)$，端口取单位向量 $m=(1,1,1,1)/2$。[@thm-ou-ch03-imported-rh]
+
+从极轴倾转到 $(1/5,0,\sqrt{24}/5)$，再绕极轴转四分之一周到 $(0,1/5,\sqrt{24}/5)$。用同一个经标定的实线性等距嵌入，把两端点分别送到 $x=(15,20,36,48)/65$ 与 $y=(20,15,48,36)/65$。两对端点的范数都是一，内积都是 $24/25$，所以两向量的 Gram 矩阵相同，张成平面之间的等距映射可以延拓为所需嵌入。这个标定使用连续球面。在范数五旋子模型中，即便固定记忆读数，实 Gram 秩仍可在同一轨道上改变，也可在不同轨道上相同。[实 Gram 秩与旋子轨道的两个反例](appendix-g-waist-spin-calibration.md#ou-waist-real-gram-rotor-orbits)
+
+写 $f_c(t)=m^*e^{itH}c$，其中 $c=x,y$。令 $z=e^{i(b-a)t}$、$w=e^{i(b+a)t}$，去掉共同因子 $e^{-ibt}/130$ 后，两路振幅分别为 $(3+4z)(5+12w)$ 与 $(4+3z)(5+12w)$。单位圆上 $|3+4z|=|4+3z|$，故所有实数时刻的 $|f_c(t)|^2$ 都相同。若改用共同的时变探针 $e^{-itH}m$，这正是两个秩一记忆窗 $P_c=cc^*$ 的窗内份额，互补份额 $1-|f_c(t)|^2$ 也相同。投影差在两向量张成的平面上有本征值 $\pm\sqrt{1-|\langle x,y\rangle|^2}$，故 $\|P_x-P_y\|_{\rm op}=7/25$。
+
+保留零时刻的共同相位参考，就能补读 $\overline{f_c(0)}f_c(t)$。两路的 $f_c(0)$ 均为 $119/130$。在 $t=\pi/(b-a)$ 时，$z=-1$，两路振幅相反，复数距离为 $|5+12w|/65\ge7/65$。因此相干读数至少相距 $833/8450$。每种候选的复数读数若有小于 $833/16900$ 的绝对误差，两候选的误差圆盘仍不相交。这个误差界以给定的频率、时刻和端口标定为前提。[强度恒等式与相干读数的计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290419650)
+
 ## D.3 三点支撑的纯态半径与连续四站的最小秩 {#sec-ou-appd-three-site-radius}
 
 在 $\mathbb Z_d$ 的三个站点固定正坐标概率 $p_1,p_2,p_3$，其余站点概率为零。在满足这组坐标概率的纯态中，令 $R$ 为 Fourier 概率 $q$ 到均匀概率 $u$ 的最小欧氏距离。沿三角形依次记三条边的长度为 $A=\sqrt{p_1p_2}$、$B=\sqrt{p_2p_3}$、$C=\sqrt{p_3p_1}$。对等差布局，将中点标为第 2 站。记 $T=\max(0,2\max(A,B,C)-A-B-C)$。
@@ -863,3 +873,13 @@ $$
 另有三个模数可排除。模 $224$ 的占位沿 $7,14,28,56,112$ 提升并按仿射类去重，模 $56$ 只剩一类，末级的 $24{,}576$ 个提升全部失败。模 $226$ 只有三种奇偶分组，投到 $\mathbb Z_{113}$ 后，满足内部差条件的 $21{,}328$ 个行对都有跨行差集 $S$ 满足 $S+S=\mathbb Z_{113}$，排除全部相对移位。模 $228$ 逐级投到 $19,38,76$，末级的 $7{,}829{,}504$ 个提升全部失败。[模 224 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237505734) · [模 226 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237532770) · [模 228 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237606610)
 
 更高的三个模数也可排除。模 $232$ 的占位依次投到 $29,58,116$，模 $116$ 无合格占位。模 $234$ 沿 $13,39,78$ 保留九个末级父类，均无法提升。模 $240$ 沿 $15,30,60,120$ 只余一个仿射类，提升时三组重复距离给出矛盾的奇偶条件。[模 232 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237738003) · [模 234 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237977966) · [模 240 复算](https://github.com/the-omega-institute/trureturing-books/issues/1676#issuecomment-7237961827)
+
+## 临界后缀分割中的等距报告 {#ou-critical-grid-finite-suffix}
+
+`ARGUED` [D.9 的二态点击模型](appendix-a-window-cutoffs-and-path-memory.md#ou-post-click-prediction)在 $r=(1+h^2)/2$ 时两幅首层像刚好相接，$0<h<1$，此时 $A=h^2$。写预测概率为 $p=(1+Az)/2$，两种更新在 $[-1,1]$ 上为 $F_t(z)=r(z+t)/(1+tAz)$，$t=\pm1$。它们把全段分成左右两半。深度 $n$ 的后缀像因而分割全段，内部端点恰是从 $0$ 出发经少于 $n$ 次更新所得的点。已知全部历史时，$N$ 个报告的最小最坏绝对误差为 $A/(2N)$。要达到这个值，$N$ 个报告的覆盖区间长度之和恰为 $A$，所以它们只能首尾相接，成为等距网格。有限后缀能达到同一误差，当且仅当每个内切点 $c_j=2j/N-1$ 都是后缀端点。此时每个后缀像都可分给包含它的网格单元。内切点穿过任何后缀像的内部时，该像无法由同一个报告覆盖。
+
+将 $r$ 换成变量 $X$，则端点是从 $0/1$ 出发的 $U(X)/V(X)$。每来一个符号 $t$，分子分母变为 $X(U+tV)$ 与 $V+t(2X-1)U$，故 $U(0)=0,V(0)=1$，次数至多为词长。若 $N\ge3$ 且前两个内切点都命中，由 $c_2-2c_1=1$ 得 $G(r)=0$，其中 $G=U_2V_1-2U_1V_2-V_1V_2$，$G(0)=-1$。反转系数后，$-Y^{\deg G}G(1/Y)$ 是以 $1/r$ 为根的首一整系数多项式。因此 $1/r$ 必为代数整数。有理的 $1/r$ 严格介于一和二之间，所以所有有理校准在 $N\ge3$ 时均无法取等。若长度小于 $n$ 的词命中非零有理切点 $a/b$，由非零多项式 $bU-aV$ 消去 $r$，还可知 $r$ 的代数次数最多为 $n-1$。[整性与记忆深度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351986199)
+
+`ARGUED` 四报告恰需四位的一个校准是 $A=(\sqrt{17}-3)/4$。直接代入有 $F_+\!\circ F_-\!\circ F_+(0)=(1+A)(3+A)/[2(4+A-A^2)]=1/2$，全体符号取反给出 $-1/2$。在深度三及以前，正的内部端点只有 $r,F_+(r),F_+(-r)$，前两个大于 $1/2$，末一个小于 $1/2$。于是含 $0,\pm1/2$ 的四报告等距网格在深度四首次出现。[二次校准的四步见证](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349858347)
+
+三报告和四报告各自在稠密的校准上可用有限后缀取等。同时，倒保留率为三次代数单位且排除所有非零有理内切点的校准也稠密。 [三报告的周期编码](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351792391) · [四报告的解析编码](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351514654) · [三次单位的模二障碍](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353105373)

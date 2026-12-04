@@ -60,6 +60,40 @@ $$
 
 设三次实数读数的绝对误差各至多为 $\delta$，增益、$Z$ 和背景积分已校准。统计量的误差上界为 $(2Z/\eta)[1+\cosh(\eta d)]\delta$。空窗口与中心单原子各自的误差区间严格分离的条件为 $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$。这是该统计量在三个误差可独立取任意符号时的阈值；有限实验还需使三次扫描落在所指定的滞后值上。
 
+### 增益与基线未知时的四道余弦读数 {#ou-mellin-four-affine-lags}
+
+**MODEL.** 设仪器的四道延迟以 $\log 2$ 为标称步距。用有限零点谱联合恢复有效对数伸缩 $x$ 与每步延迟偏差 $h$。记 $s_k=k(\log 2+h)-d+x$（$k=1,2,3,4$），把范围限定在 $|x|\le1/128$、$|h|\le1/1024$。
+
+令 $U_j$ 为 $[-j,j]$ 上的单位质量均匀密度，取 $(a,b,w,d)=(34,1,9,102)/2048$。置 $f(u)=[U_a(u)+U_b(u-d)]/2$、$\check f(u)=f(-u)$，用偶窗 $K=(3/50)(f*\check f)*U_{w/22}^{*22}$。其角频率变换为
+
+$$
+W(\gamma)=\frac{3}{200}
+\big|\operatorname{sinc}(a\gamma)+e^{id\gamma}\operatorname{sinc}(b\gamma)\big|^2
+\operatorname{sinc}^{22}(w\gamma/22)\ge0,
+$$
+
+其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零处取 $1$。由经典 RH，用同一固定截高 $T\ge12544$，对正负纵坐标按解析重数 $m_\gamma$ 求和，得 $Y_T(s)=\sum_{|\gamma|\le T}m_\gamma W(\gamma)\cos(s\gamma)$。设理想读数 $y_k=Y_T(s_k)$，仪器报告 $z_k=g y_k+\beta+e_k$。同一份记录共用正增益 $g$ 和常基线 $\beta$，两者可随记录改变。[@thm-ou-ch03-imported-rh]
+
+**ARGUED.** 取 $D=y_4-y_1$。当 $D>0$ 时，两个比值 $R_i=(y_i-y_1)/D$（$i=2,3$）完整刻画这四个数在正增益和常基线下的等价类。实际报告用 $(z_i-z_1)/(z_4-z_1)$。差分消去常基线，比值消去共同增益。
+
+窗的支撑半径为 $L=146/2048$，且 $K(-d+v)=192/425$ 在 $|v|\le24/2048$ 上恒定。这里 $|x+kh|\le24/2048$。每个平移窗的两端取指数，都介于 $2^k$ 的 $7/8$ 倍与 $17/16$ 倍之间，其中唯一的素数幂是 $2^k$。令 $M(t)=\int K(u)e^{tu}\,du$，对上面的正半轴显式公式取测试函数 $K(u-s_k)$，得到
+
+$$
+Y_\infty(s_k)=2M(1/2)\cosh(s_k/2)
+-\sum_{j\ge0}M(2j+1/2)e^{-(2j+1/2)s_k}
+-\frac{(\log 2)K(-d)}{2^{k/2}}.
+$$
+
+在整个矩形内，素数项对各通道的延迟微分为零。用 $M(t)\le(3/50)e^{Lt}$（$t\ge0$）把伽马级数的截尾及其导数化为几何级数界。零点谱尾则用 $|W(\gamma)|$ 的 sinc 包络和第一李质量 $2+\gamma_{\rm E}-\log(4\pi)<1/16$ 控制。这个较紧的质量界可由调和和给出的欧拉常数上界及对数的有理包围得到。对任一所给截高，省略纵坐标使每道读数改变小于 $10^{-10}$，使其对延迟的导数改变小于 $3\cdot10^{-6}$。[第一李质量的冻结上界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one) · [较紧上界与两项截尾估计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289957313)
+
+**CERT.** 在矩形的 $32\times16$ 个小盒上，保留前 $16$ 项伽马级数，连同两类截尾界作有理区间计算。结果给出 $0.310569\le D\le0.311785$、$0<R_2<R_3<1$，并逐项包围比值映射的雅可比矩阵。连接任意两参数点的线段都在矩形内。沿线积分雅可比矩阵，得到 $\Delta R=\overline{J}(\Delta x,\Delta h)^{\mathsf T}$。每个平均矩阵仍落在同一个逐项区间盒内，其行列式至少为 $0.007951$。用克拉默法则得 $|\Delta x|\le90\|\Delta R\|_\infty$、$|\Delta h|\le31\|\Delta R\|_\infty$。因此无误差时，四道读数的两个比值在整个闭矩形上唯一确定 $x,h$。[区间计算与反演界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289957313)
+
+若每项报告误差满足 $|e_k|\le g\eta$，且 $2\eta<D$，报告分母保持为正。由于 $0<R_i<1$，比值误差至多 $2\eta/(D-2\eta)$。这里误差可以相关。对报告的两个比值在矩形内作最大范数拟合，任一最优解与真实比值的距离至多为该界的两倍。代入 $\eta=1/3000000$，得 $|\hat x-x|<1/2500$、$|\hat h-h|<1/7000$。$h$ 是四道共用的步距偏差，$\eta$ 约束逐道报告值，独立的时间设定误差须另行折算为读数误差。
+
+例如，若独立时钟将两种行程标定为 $c=\pm3/512$，且漂移满足 $|x-c|\le1/1024$，则 $|x|\ge5/1024$，拟合的 $\hat x$ 保留 $c$ 的符号。由读数恢复的是合并漂移后的 $x$，判别行程还用到了这项独立标定。
+
+若漏掉第三道，就只剩 $R_2$。同一区间计算给出 $|\partial_x R_2|<0.131$、$\partial_hR_2<-0.325$。取 $x=\pm1/1024$，分别让 $h$ 在 $[-1/1024,1/1024]$ 内变化。向任一方向移动 $h$ 到端点时，比值变化的幅度都超过从 $(0,0)$ 只移动 $x$ 所造成的变化。因此两个 $x$ 各有一个 $h$ 使 $R_2=R_2(0,0)$。用正增益和常基线对齐第一、第四道后，第二道也完全相同。
+
 <a id="ou-native-rh-area-cosine-inversion"></a>
 
 **只读零点加权余弦，能恢复直角两腿的长度吗？** `MODEL` 在单位布洛赫球上取两条垂直相接的短弧，腿长 $0<a,b<\pi/2$。对两端射线作 §38.18 的比较，令 $q=2\kappa_{\rm ray}-1=\cos a\cos b$。这使用与 64 门读头相同的射线比较，门地址 $11$ 和 $2$ 可给出已标定的坐标参考。令 $E$ 为正的球面盈余，闭路的霍普夫纤维相位幅值为 $\theta=E/2$。设仪器把主值范围内的 $\theta$ 转换为实延迟 $s=g\theta$，$g>0$ 已知，然后用选定的实际零点测余弦。这一增益是额外的仪器标定。单一正纵坐标 $\gamma$ 的读数 $\cos(\gamma s)$ 在 $[0,\pi/\gamma]$ 上严格递减，在此区间取反余弦即可。对支撑在 $0<\gamma\le H$ 的非负归一权重，所有参与的余弦在 $[0,\pi/H]$ 都严格递减，其均值也严格递减。[原生射线比较与地址](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-four-clock-branches-native-readouts)
@@ -959,15 +993,7 @@ $$
 
 <a id="ou-waist-odd-count-single-cutoff"></a>
 
-**只保留点击总数，怎样在同一截高读出素数幂？** `MODEL` 沿用上面的闭路、探测方向和增益 $1,r$，其中 $r=11379757/30460357$。每槽从同一切指针复位，按带号指令 $t=\pm1$ 走 $(3+t)/2$ 圈并测一次，再补走 $(3-t)/2$ 圈。三个槽共九圈。共同恒定亚光速、理想接合与相同辅助耗时使两路的坐标时和固有时分别相同。给定圈数指令，各槽独立点击，带号点击 $Y=2X-1$ 的条件均值为 $gt$，其中 $g=1$ 或 $r$。
-
-每条记录按 $(1+\gamma^2)^{-1}$ 抽取一个 $|\gamma|\le H$ 的带符号零点纵标，计入重数，记总权重为 $Z_H$。取 $d=\log(9/8)$，令 $J$ 为两个独立均匀 $[0,\tfrac12\log(33/32)]$ 变量之和，独立于纵标。在设置 $(m,\sigma)$（$\sigma=\pm1$）取 $s=\log m+\sigma J$。以 $D=\cos(\gamma(s-d))+\cos(\gamma(s+d))-2\cosh(d)\cos(\gamma s)$ 的五分之一作随机符号 $S$ 的条件均值，因为 $|D|<5$。另取两个独立公平符号 $A,B$，令三个圈数指令为 $(A,B,ABS)$。随机平移用于算术滞后，实际总时长由九圈和复位开销决定。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [三点窗与背景](#clock-ou-native-rectangle-prime-slopes)
-
-`ARGUED` 若 $\beta=\mathbb E S$，则 $\Pr_g(Y=y)=(1+g^3\beta y_1y_2y_3)/8$。任一槽和任意两槽的边缘均匀。点击总数 $C$ 为奇数恰在 $y_1y_2y_3=1$ 时成立，故奇数概率差 $G_m^\sigma=(1-r^3)\beta/2$（一转减两转）的绝对值就是原有序记录的全变差。保留计数或只保留奇偶性都达到这个值。合并 $C=k$ 和 $C=3-k$ 时，反号项等权抵消，两路整个读数同分布。
-
-取宽度一的泊松权所对应的窗 $W_d(x)=\sinh(d-|x|)$（$|x|\le d$，窗外为零）。令 $I_m^\sigma=\mathbb E\int W_d(x)B(\log m+\sigma J+x)\,dx$，其中 $B$ 为 G.5.2 的解析背景。记 $C_m^\sigma(H)=\sum_{|\gamma|\le H}\mathbb E_J D/(1+\gamma^2)$，则 $G_m^\sigma=(1-r^3)C_m^\sigma(H)/(10Z_H)$。全谱显式公式给出 $C_m^\sigma(\infty)=A_m^\sigma-I_m^\sigma$，$A_m^\sigma$ 是相应的平移平均素数幂权。两种移向的 $\log6$ 窗都为空，故同一截高、同一移向可用 $Q_m^\sigma=I_m^\sigma-I_6^\sigma G_m^\sigma/G_6^\sigma$ 消去未知 $Z_H$，估计 $A_m^\sigma$。 在下述截高，区间计算给出 $G_6^\sigma<-1/20$。正移时 $3,9$ 各是对应窗口内唯一的素数幂。同一衰减 $\kappa=\mathbb E\sinh(d-J)$ 乘在原权重 $\Lambda(m)/\sqrt m$ 上，故理论比值为 $1/\sqrt3$。反移不改变中心的因子，却在 $\log9$ 窗纳入 $8$，多出 $(\log2/\sqrt8)\mathbb E\sinh J$。
-
-`CERT` 三角平移的特征函数额外衰减 $O(|\gamma|^{-2})$，配合泊松权和单位窗零点计数，未归一化尾和为 $O(H^{-3}\log H)$。在 $H=32768$ 且每项奇数点击概率差的绝对误差至多 $10^{-6}$ 时，正移所得 $9$ 对 $3$ 的权重比落在 $(0.5771,0.5776)$，各衰减权重的误差小于 $0.000002756$。计入背景与尾界后，$\log9$ 处未扣背景的概率差正移小于 $-0.0089$，反移大于 $0.000073$。这些界针对标定模型中的总体概率差及其读数误差。由有限次点击估计总体概率时，须另控制抽样误差。[空窗标定、截断界与概率证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337615074)
+三次点击只保留总数的奇偶性，仍能读出三阶相关。配合空窗扣去背景后，同一截高的前向读数可分辨 $3$ 和 $9$ 的素数幂权重。 [九圈奇偶读数与截尾界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-odd-count-single-cutoff)
 
 ## G.5.9 两条路线的抵达时刻与固有时 {#clock-ou-proper-time-spacetime-routes}
 
