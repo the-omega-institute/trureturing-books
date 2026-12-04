@@ -338,9 +338,23 @@ $$
 
 为使估计对变化的 $x$ 一致，在 $a\ge1/2$ 上取 $B_m=2^m[6+8m+4m(m+1)]$。当 $0<s\le1$，Taylor 定理给出 $0\le H_a(s)\le B_m/2$，因为 $0\le G_a''(s)\le B_m$。当 $s\ge1$，由 $G_a(s)\le G_a(0)$ 得 $H_a(s)\le D_a/s$，且 $2D_a\le B_m$。两段合成 $0\le H_a(u^2)\le B_m/(1+u^2)$。对每个 $u>0$，$u^4A(u)$ 从 $[0,1]$ 内趋于一，支配收敛便可用于任意允许的间距比。 [实际深度的积分极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit)
 
-对奇数阶 $k$ 的实际零点 $z_\varepsilon$，已有首项尺度给出 $z_\varepsilon\to0$，精确平衡给出 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$。把上式中的 $x$ 取为 $z_\varepsilon$，积分换成极点项，两个扣除项仍取实际深度。此时极限积分化为上一段的有限二项和。这给出在零点处读出的二阶系数。要得到零点位置本身的二阶修正，还须比较实际零点与截断平衡方程的根。 [实际零点处的极点平衡](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit)
+对奇数阶 $k$ 的实际零点 $z_\varepsilon$，已有首项尺度给出 $z_\varepsilon\to0$，精确平衡给出 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$。把上式中的 $x$ 取为 $z_\varepsilon$，积分换成极点项，两个扣除项仍取实际深度。此时极限积分化为上一段的有限二项和。这给出在零点处读出的二阶系数。[实际零点处的极点平衡](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit)
 
 若只把首项系数 $D_{1-x}$ 换成 $D_{1-x_0}$，商式增加 $2(D_{1-x_0}-D_{1-x})/(p+q)$。$x\mapsto D_{1-x}$ 在 $x_0$ 的导数为 $2m(1-x_0)^{-m-1}+m(m+1)(1-x_0)^{-m-2}>0$，故保持相同极限恰要求 $x-x_0=o(p+q)$。例如 $x_0=0$、$x=\sqrt q$、$p=q^2$，则改用固定首项系数会使商式趋于负无穷。
+
+**二阶修正把零点移向何处。** 保持间距趋零的条件，固定奇数阶 $k$，取 $d=k+2$、$\lambda=N^{1/d}$ 和 $c=(2m)^{1/d}$。前文的 $P_\varepsilon(x)$ 是重标度前的极点项，写 $\widetilde P_\varepsilon(x)=x^dP_\varepsilon(x)$。保留完整的极点项，并在变化的求值深度保留积分的前两项，
+$$
+B_\varepsilon(x)=2(1-x)^{-m}-2pqD_{1-x},\qquad
+F_\varepsilon(y)=y^dB_\varepsilon(\lambda y)-\widetilde P_\varepsilon(\lambda y).
+$$
+对所有充分小的正 $\varepsilon$，$F_\varepsilon$ 在 $[c/2,3c/2]$ 中恰有一个零点 $w_\varepsilon$。两端的函数值分别趋于 $2(y^d-c^d)$ 在相应端点的值，符号相反。这个区间上，极限导数 $2dy^{d-1}$ 有严格正的统一下界。重标度后的极点项关于 $x$ 是仿射函数。$F_\varepsilon$ 的导数在 $(0,0,0,y)$ 附近关于 $p,q,\lambda,y$ 连续，因此由区间的紧性可得到整个区间上的正下界。 [截断平衡的唯一根](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L225)
+
+若 $z_\varepsilon$ 最终是深度 $1,1-p^2,1-q^2$ 所对应的 $k$ 阶残商导数在 $(0,1-q^2)$ 中的零点，则它相对 $\lambda w_\varepsilon$ 的位移满足
+$$
+\frac{z_\varepsilon-\lambda w_\varepsilon}{\lambda N}
+\longrightarrow -\frac{cC_k}{2d},
+$$
+其中 $C_k$ 为上文的零深度系数。首项尺度给出 $z_\varepsilon/\lambda\to c$。由截断根方程，$w_\varepsilon^d=\widetilde P_\varepsilon(\lambda w_\varepsilon)/B_\varepsilon(\lambda w_\varepsilon)\to2m$，因此 $w_\varepsilon$ 也趋于 $c$。在 $y=z_\varepsilon/\lambda$ 处，中心化修正给出 $F_\varepsilon(y)/N\to-c^dC_k$。对 $F_\varepsilon(y)$ 与 $F_\varepsilon(w_\varepsilon)=0$ 之差应用中值定理，两点之间的导数趋于 $2dc^{d-1}$，相除即得位移。由于 $C_k$ 为正，实际零点最终位于 $\lambda w_\varepsilon$ 下方。这个比较允许间距比 $p/q$ 以任意方式变化。 [奇数阶实际零点的带符号位移](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L343)
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 
