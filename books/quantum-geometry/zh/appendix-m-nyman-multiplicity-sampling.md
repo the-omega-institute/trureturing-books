@@ -354,7 +354,7 @@ $$
 $$
 乘以 $1-Q_p(u)\le\sum_i p_i^2/u^2$ 后，可积上界中的半轴积分为 $\pi/2$，由此得到对所有间距比统一的二次误差界。
 
-对满足 $a+b>0$ 的两个非负间距，部分分式和倒二次幂矩给出 $M(a,b)=(a^2+ab+b^2)/(a+b)$。当 $a=b>0$ 时，乘积的缺量为 $2T-T^2$，其中 $T=a^2/(u^2+a^2)$，积分给出 $3a/2$。若 $a>0$，总和相同的两组间距 $(a,a)$ 与 $(3a/2,a/2)$ 分别给出质量 $3a/2$ 与 $13a/8$，故一阶项随间距形状变化。此估计适用于固定有限 $L$ 和零求值深度，允许间距重合或取零。移动深度积分和插值解释各自需要下文的对应条件。
+对满足 $a+b>0$ 的两个非负间距，部分分式和倒二次幂矩给出 $M(a,b)=(a^2+ab+b^2)/(a+b)$。当 $a=b>0$ 时，乘积的缺量为 $2T-T^2$，其中 $T=a^2/(u^2+a^2)$，积分给出 $3a/2$。若 $a>0$，总和相同的两组间距 $(a,a)$ 与 $(3a/2,a/2)$ 分别给出质量 $3a/2$ 与 $13a/8$，故一阶项随间距形状变化。此估计适用于固定有限 $L$ 和零求值深度，允许间距重合或取零。移动深度积分和插值解释各自需要下文的对应条件。 [二次误差界](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L469) · [质量的界与缩放律](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L493) · [两间距公式](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L352)
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
