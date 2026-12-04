@@ -545,7 +545,7 @@ $$
 \frac{a-b}{w}=\frac{m\,a/(1-a)-1}{m-1} ,
 $$
 
-which tends to $a/(1-a)$ as $m$ grows and can come arbitrarily close to $c^2$. With only eight slots the challenger has at most seven, and the constant can be slightly smaller: in floating-point computation (`NUM`), the effective weight of the equal-amplitude pure state on seven slots is about $0.1915,\ 0.3314,\ 0.5525,\ 0.8359$ at $c=0.3,\ 0.5,\ 0.7,\ 0.9$, the corresponding boundaries for $(a-b)/w$ are about $0.0567,\ 0.2200,\ 0.4780,\ 0.8086$, while $c^2$ is $0.09,\ 0.25,\ 0.49,\ 0.81$; a random search over eight slots (`NUM`) found no state above these boundaries that still loses.
+which tends to $a/(1-a)$ as $m$ grows and can come arbitrarily close to $c^2$. With only eight slots the challenger has at most seven, and the constant can be slightly smaller: in floating-point computation (`NUM`), the effective weight of the equal-amplitude pure state on seven slots is about $0.1915,\ 0.3314,\ 0.5525,\ 0.8359$ at $c=0.3,\ 0.5,\ 0.7,\ 0.9$, the corresponding boundaries for $(a-b)/w$ are about $0.0567,\ 0.2199,\ 0.4779,\ 0.8086$, while $c^2$ is $0.09,\ 0.25,\ 0.49,\ 0.81$; a random search over eight slots (`NUM`) found no state above these boundaries that still loses.
 
 ## The skeleton: a simplex with the eight slots as vertices
 
