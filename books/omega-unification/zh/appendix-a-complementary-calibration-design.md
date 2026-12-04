@@ -67,6 +67,8 @@ $$
 
 这个最弱增益可以用真正的轴线达到。沿 $(i+j)/\sqrt2$、$(i-j)/\sqrt2$ 的两根轴线，其投影矩阵之差只有非对角元，Frobenius 长度为 $\sqrt2$，读数距离恰为 $\sqrt2\lambda_h$。更一般地，$\cos\beta\,i\pm\sin\beta\,j$ 的投影矩阵距离为 $\sqrt2|\sin(2\beta)|$，其读数距离恰为该值乘以 $\lambda_h$。若总测量误差至多为 $\varepsilon$，线性反演所得矩阵误差至多为 $\varepsilon/\lambda_h$。对于读数距离至多 $2\varepsilon$ 的一对轴线，二者的读数中点都可能被观测到。因此在 $h\to0$ 时，一致恢复轴线的充要精度是 $\varepsilon=o(h^5)$。这是十二个实际收缩回路在绝对平方相位误差下的界。
 
+<a id="ou-great-circle-three-point-orders-details"></a><a id="ou-two-settings-round-waist-pointers"></a>沿同一大圆作三点读数后，还可以用两个已知门设置检验圆腰指针的配准。 [大圆三点读数与两设置指针](appendix-a-native-calibration-inversion.md#ou-great-circle-three-point-orders-details)
+
 ## 两圈以后，哪些轴向读数能分辨正交回路的方位？ {#ou-heading-projections-two-laps}
 
 `MODEL` 从 $j$ 出发，每圈读出输运后单位向量在 $j$ 上的有符号投影 $Y_m$。在两种原生正交回路中独立等概率选取回路和正反方向，相当于从 $i,k,-i,-k$ 四个有向轴中抽取一个，转动同一角度，其余弦与正弦分别为 $c=15/17$、$s=8/17$。另设一个对照实验，每次独立地从 $i,k$ 平面整圆上均匀抽取有向轴，约定每步用相同钟时 $\tau$、转过相同角度。两圈后都读到 $2\tau$。对照实验的连续方位是观察模型的选择。[原生回路及其转角](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-corner-decoding)
@@ -437,6 +439,8 @@ $$
 `ARGUED` 相邻顶点 $u,v$ 是正交的单位纯虚四元数。沿短弧的水平提升绕 $u\times v$ 转四分之一圈，对应左乘 $(1+u\times v)/\sqrt2$。旋转轴垂直于弧上的点，故该提升没有绕当前轴的纤维分量。[八面体短弧与水平提升](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-octahedral-phase-readout)
 
 `CERT` 枚举各坐标大圆的四条边中删去哪一条，再取六个带向起点中的任一个，共 $4^3\cdot6$ 种输入。起点和四元数 $1$ 的状态计数置一。每一拍沿每条保留边 $u\to v$，把当前四元数分子 $Q$ 变为 $(1+u\times v)Q$，并将计数加到新状态 $(v,(1+u\times v)Q)$。第 $t$ 拍的公共分母是 $(\sqrt2)^t$，偶数拍用起点处的分子 $-2^{t/2}$ 读取负号返回次数，奇数拍的整数分子无法等于 $-(\sqrt2)^t$。依次迭代到第六拍。按使用相反端点的轴数 $0,1,2,3$ 分组，四组分别有 $48,144,144,48$ 种输入，各组在第六拍的返回次数依次为 $2,2,6,6$，之前均为零。此复算枚举的是每个大圆缺一边的八面体及其带向起点。[删边同异与路线数的对应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363376739)
+
+<a id="ou-noisy-radial-clock-gaps-calculation"></a>若参考谱在某个原子两侧留出空隙，快门读数需要多大的误差才会混淆两个支持？ [径向支持空隙与快门校准](appendix-g-fixed-clock-shutters.md#ou-noisy-radial-clock-gaps-calculation)
 
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
 

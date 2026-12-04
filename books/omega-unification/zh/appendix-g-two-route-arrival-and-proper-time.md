@@ -139,6 +139,34 @@ z(\omega)=2p_+(0,\omega)-1+i[1-2p_+(\pi/2,\omega)]=q e^{i\omega\delta}.
 $$
 若记忆重叠在两次制备间恒定且非零，则 $z(\omega_2)/z(\omega_1)=e^{i(\omega_2-\omega_1)\delta}$。由此能把未知钟差定位到模 $2\pi/|\omega_2-\omega_1|$ 的同余类；事先知道的钟差区间宽度小于该周期时可唯一恢复。若记忆相位随频率漂移，漂移量会进入同一个比值。这个两路模型为“观察者切割”指定了可记录的量、记忆读出的基底和能复算的概率。
 
+## 同一批零点怎样支持三槽钟的反馈判路？ {#ou-three-slot-adaptive-clock-sampling}
+
+`MODEL` 取单位四元数球面上的直达弧 $1\to Q$ 和折路 $1\to(1+i)/\sqrt2\to Q$，其中 $Q=(1+i+j+k)/2$。两路的霍普夫终点读数皆为 $QkQ^{-1}=i$。以 $\mathbb Ri$ 为记忆轴，弦 $Q-1$ 的轴向与余向能量是 $(1/4,3/4)$。另行把三槽钟律标定到两条路线。直达路每槽抽取 $DJ$，折路抽取 $-DJ$，其中 $D=1/128$、$J=2X_1-X_2-X_3$，独立的 $X_i$ 在 $-2,1,3$ 上的概率分别为 $4/10,5/10,1/10$。名义槽和名义块各自独立。每槽可受绝对值至多为 $D(1-h)/2$ 的扰动，$0<h<1$。扰动可以依赖所有名义块，也可以彼此相关。排序后仍保留较低两槽与较高两槽的相邻间距标签，再以当次共用的未知尺幅 $a\in[\alpha,1]$ 缩放，$0<\alpha<1$。每路可有自己的 $a$，记录和尺幅在谱抽样前固定。
+
+`ARGUED` 令 $w=\alpha Dh/2$、$\ell=\log2$、$m_2=\ell/\sqrt2$。把 $[\theta,22D]$ 的指示函数与两个 $[-w/2,w/2]$ 上的均匀概率密度卷积成 $K_\theta$。对缩放后间距 $G$，以 $\varphi(u)=K_\theta(\ell+G-u)$ 测试。支撑在 $[1/2,1]$，只有素数幂地址 $\ell$。由 [@thm-ou-ch03-imported-rh] 和正时延 Guinand–Weil 公式，已知背景积分减去 $2\operatorname{Re}\sum_{\gamma>0}\widehat\varphi(\gamma)$ 即为 $m_2K_\theta(G)$，其中 $\widehat\varphi(\gamma)=\int\varphi(u)e^{i\gamma u}\,du$，按解析重数求和。参考窗取半宽 $D$、中心分别为 $\ell-2D$、$\ell$ 的区间，以相同两次卷积平滑，理想读数为 $0,m_2$。各窗背景均可在保存的记录上计算。[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+在高度档 $(2^j,2^{j+1}]$ 内，单枚正纵标的配对实数项（包括对记录取平均的项）绝对值不超过
+
+$$
+b_j=2\min(1/4,2/2^j)\min(1,4/(w2^j)^2).
+$$
+
+它来自区间指示函数的傅里叶界与两个均匀核的平方 sinc 因子。令 $n_j$ 为按重数计的档内数目。由正纵标大于 $6$，$j<2$ 的档皆空。单位高计数 $64\log(k+3)$（$k\ge4$）给 $n_j\le64\log(2)(j+2)2^j$。截到 $H=2^{J_0}$ 时，令 $K=\max(J_0,2)$。低于第二档的各档为空，故从 $j=K$ 起对 $n_jb_j$ 求和得到绝对尾界
+
+$$
+e_*=\frac{1024\log(2)}{(w2^K)^2}\left[\frac{4(K+2)}3+\frac49\right].
+$$
+
+可以取更大的 $e_*$ 作为尾误差预算。固定该预算时，取足够大的二次幂 $H=O(w^{-1}\sqrt{\log(1/w)})$ 即可。令 $B=\sum_{j<J_0}n_jb_j$，若 $B=0$，截断谱和为零，可直接取该值。若 $B>0$，先以概率 $n_jb_j/B$ 选档，再均匀抽取档内一个按重数编号的位置。每次出现的概率 $p_i=b_j/B$，单次贡献为该项除以 $p_i$，绝对值至多 $B$，条件期望恰为截断后的谱和。每个抽中纵标只须存两种标签各自的经验均值 $\operatorname{avg} e^{i\gamma G}$。改动阈值时给均值换傅里叶系数，沿用同一批抽样。此预算以认证计数、档内索引及相位正交分量可用为前提，计数和相位的取得成本另计。[单位高度计数界](appendix-c.md#尖截断的陆道和)
+
+直达路的上间距是强标签，折路的下间距是强标签。名义强间距至少为 $16D$ 的概率为 $q_s=0.001001088$，名义弱间距至少为 $15D$ 的概率为 $q_w=0.000726528$。两个相邻次序统计量各最多移动一个槽误差。记 $t=15Da$，由于 $aDh\ge2w$，强事件在 $\theta\le t+w$ 时强制 $K_\theta=1$，弱事件之外在 $\theta\ge t-w$ 时强制 $K_\theta=0$。对 $n$ 个独立名义块，单侧 Bernstein 界使这两道经验界 $q_s-d$、$q_w+d$ 同时成立，失败概率至多 $2\exp[-nd^2/(2(q_s+d/3))]$。这两道界容许任意满足槽误差上限的扰动。
+
+令每个输出的加性误差至多为 $\eta g_0$，且所有输出和参考共用增益 $g\ge g_0>0$ 与偏置。以 $(R-R_0)/(R_1-R_0)$ 归一化。若谱抽样误差至多为 $s$，置 $\tau=\eta+e_*+s$，归一化误差至多 $E=2\tau/(m_2-2\tau)$。要求 $m_2>2\tau$ 及 $d+E<(q_s-q_w)/2$。在 $t$ 的当前区间中点 $\theta$，将两项读数与 $(q_s+q_w)/2$ 比较。一高一低时，高者就是强标签。两项都高则把下界改为 $\theta+w$，两项都低则把上界改为 $\theta-w$。区间宽 $W$ 加上 $2w$ 后每次减半，到 $W\le2w$ 时下一读必判。由 $[15D\alpha,15D]$ 起步，至多用 $L=1+\max(0,\lceil\log_2((15D(1-\alpha)+2w)/(4w))\rceil)$ 个阈值。
+
+当 $B=0$ 时，精确的空谱和使谱抽样失败概率为零。当 $B>0$ 时，同一批谱样本上的反馈读数相关。固定钟记录后，对所有可能查询的预定阈值分别应用 Hoeffding 界。整棵二叉树连同两项参考最多有 $Q_0=2^{L+1}$ 个候选标量报告，故 $N$ 次独立有放回谱抽样的失败概率至多 $2Q_0\exp[-Ns^2/(2B^2)]$。与钟块的失败界相加即可控制总失败概率。固定置信度、尺幅范围和可用误差预算时，$L=O(\log(1/h))$，由分档和得 $B=O(\log^2(1/h))$，因此 $O(\log^5(1/h))$ 次谱抽样足够，钟块预算可保持不变。
+
+`NUM` 取 $\alpha=1/2$、$h=2^{-20}$、$\eta=10^{-5}$、$d=1/25000$、$s=10^{-5}$，截高 $H=2^{47}$ 时可用 $e_*=5/2097152$。代入两项失败界，$5\,600\,000$ 个名义块、至多 $24$ 个阈值设置和 $\lceil4.4\times10^{11}B^2\rceil$ 次谱抽样给出至少 $95\%$ 的成功概率。[推导、整数计数与误差预算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305212795)
+
 ## 三次标记能否分辨分别拟合钟速的折行？ {#ou-mellin-fold-independent-scale}
 
 **各自拟合钟倍率时的三标记读数。** `MODEL` 沿用[有理法向的实际直角接头](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)、共同端点与总法线钟量 $L_*$。沿路标记起点、一个中间位置和终点。直路的中标记在 $L_*/2$，折路在接头 $L_*/2-d$，其中 $d=\tfrac12\log(984/575)$，逆行时偏离中点的符号反转。每次三个标记共用一个带符号零点纵标 $\gamma$。相位速率取每单位法线钟量 $\gamma k/2$，每条候选路线可选择自己的 $k\in[k_{\min},1]$，其中 $k_{\min}>0$。
@@ -205,9 +233,21 @@ $$
 
 对一般有限相干制备，按谱权 $p_jp_k$ 汇总各有序模对的上式，去掉等幅双模公式中的因子 $1/2$，把 $\omega$ 换成各自的 $\omega_{jk}=(\gamma_j-\gamma_k)\tau/A$。只要存在非零占据频差，且所有占据频差的绝对值都小于 $\omega_*$，一转路点击更多。在谱直径不超过 $\omega_*$ 的边界上，同报恰在所有非零占据频差的绝对值都等于 $\omega_*$ 时成立（单一占据高度也同报）。若缩放后的直径至多为 $2$，总变差至少为 $(35/3072)(\tau/A)^2\operatorname{Var}_{p}(G)$。这个界用到两路到中点的距离平方之均值相差大于 $1/64$，以及 $|\omega|\le2$ 时 $\mathbb E\cos(\omega J)\ge7/8$。概率本身若另有报告误差，两路误差上界之和须小于用来判别的概率差。
 
+### 怎样从九圈后的点击奇偶性读出素数幂？ {#ou-nine-lap-prime-power-contrast}
+
+**只保留点击总数，怎样在同一截高读出素数幂？** `MODEL` 沿用配对零点读数的[闭路与探测方向](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-unlabeled-native-spectral-probe)，取增益 $1,r$，其中 $r=11379757/30460357$。每槽从同一切指针复位，按带号指令 $t=\pm1$ 走 $(3+t)/2$ 圈并测一次，再补走 $(3-t)/2$ 圈。三个槽共九圈。共同恒定亚光速、理想接合与相同辅助耗时使两路的坐标时和固有时分别相同。给定圈数指令，各槽独立点击，带号点击 $Y=2X-1$ 的条件均值为 $gt$，其中 $g=1$ 或 $r$。
+
+每条记录按 $(1+\gamma^2)^{-1}$ 抽取一个 $|\gamma|\le H$ 的带符号零点纵标，计入重数，记总权重为 $Z_H$。取 $d=\log(9/8)$，令 $J$ 为两个独立均匀 $[0,\tfrac12\log(33/32)]$ 变量之和，独立于纵标。在设置 $(m,\sigma)$（$\sigma=\pm1$）取 $s=\log m+\sigma J$。以 $D=\cos(\gamma(s-d))+\cos(\gamma(s+d))-2\cosh(d)\cos(\gamma s)$ 的五分之一作随机符号 $S$ 的条件均值，因为 $|D|<5$。取两个相互独立的公平符号 $A,B$，且令符号对 $(A,B)$ 独立于 $(\gamma,J,S)$。令三个圈数指令为 $(A,B,ABS)$。随机平移用于算术滞后，实际总时长由九圈和复位开销决定。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [三点窗与背景](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`ARGUED` 若 $\beta=\mathbb E S$，则 $\Pr_g(Y=y)=(1+g^3\beta y_1y_2y_3)/8$。任一槽和任意两槽的边缘均匀。点击总数 $C$ 为奇数恰在 $y_1y_2y_3=1$ 时成立，故奇数概率差 $G_m^\sigma=(1-r^3)\beta/2$（一转减两转）的绝对值就是原有序记录的全变差。保留计数或只保留奇偶性都达到这个值。合并 $C=k$ 和 $C=3-k$ 时，反号项等权抵消，两路整个读数同分布。
+
+取宽度一的泊松权所对应的窗 $W_d(x)=\sinh(d-|x|)$（$|x|\le d$，窗外为零）。令 $I_m^\sigma=\mathbb E\int W_d(x)B(\log m+\sigma J+x)\,dx$，其中 $B$ 为 G.5.2 的解析背景。记 $C_m^\sigma(H)=\sum_{|\gamma|\le H}\mathbb E_J D/(1+\gamma^2)$，则 $G_m^\sigma=(1-r^3)C_m^\sigma(H)/(10Z_H)$。全谱显式公式给出 $C_m^\sigma(\infty)=A_m^\sigma-I_m^\sigma$，$A_m^\sigma$ 是相应的平移平均素数幂权。两种移向的 $\log6$ 窗都为空，故同一截高、同一移向可用 $Q_m^\sigma=I_m^\sigma-I_6^\sigma G_m^\sigma/G_6^\sigma$ 消去未知 $Z_H$，估计 $A_m^\sigma$。 在下述截高，区间计算给出 $G_6^\sigma<-1/20$。正移时 $3,9$ 各是对应窗口内唯一的素数幂。同一衰减 $\kappa=\mathbb E\sinh(d-J)$ 乘在原权重 $\Lambda(m)/\sqrt m$ 上，故理论比值为 $1/\sqrt3$。反移不改变中心的因子，却在 $\log9$ 窗纳入 $8$，多出 $(\log2/\sqrt8)\mathbb E\sinh J$。
+
+`CERT` 三角平移的特征函数额外衰减 $O(|\gamma|^{-2})$，配合泊松权和单位窗零点计数，未归一化尾和为 $O(H^{-3}\log H)$。在 $H=32768$ 且每项奇数点击概率差的绝对误差至多 $10^{-6}$ 时，正移所得 $9$ 对 $3$ 的权重比落在 $(0.5771,0.5776)$，各衰减权重的误差小于 $0.000002756$。计入背景与尾界后，$\log9$ 处未扣背景的概率差正移小于 $-0.0089$，反移大于 $0.000073$。这些界针对标定模型中的总体概率差及其读数误差。由有限次点击估计总体概率时，须另控制抽样误差。[空窗标定、截断界与概率证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337615074)
+
 ### 用三次相干重叠读取素数折点 {#ou-waist-prime-midpoint-overlap}
 
-`MODEL / ARGUED` 保持上述抵达标定，改用第 12.1 节的带符号全谱逆平方制备，每个 $\pm\gamma$ 模的权重为 $m_\gamma/(2Z\gamma^2)$，其中 $m_\gamma$ 是解析重数，$Z=\sum_{\gamma>0}m_\gamma/\gamma^2$。以精确的外时中点 $u_0=1/2$ 为相干参考。一次转弯路线的半等待宽度是 $w=b/g$，选名义读出标签 $u_0+D$，其中 $D=w/2$。把归一化固有时乘以共同尺度 $q=\log 2/(gD)$，则名义相位滞后分别为 $d_1=\log 2$、$d_2=(\log 2)/g$。共用正交记忆保留参考态，因此未归一化的投影重叠等于原始读数 $K(y)=Z^{-1}\sum_{\gamma>0}m_\gamma\cos(\gamma y)/\gamma^2$，其中 $y$ 是相对参考的相位滞后。[第 12.1 节的双时刻读数](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+`MODEL / ARGUED` 沿用[点击率首次相交实验的抵达标定](#ou-waist-click-frequency-crossing)，改用第 12.1 节的带符号全谱逆平方制备，每个 $\pm\gamma$ 模的权重为 $m_\gamma/(2Z\gamma^2)$，其中 $m_\gamma$ 是解析重数，$Z=\sum_{\gamma>0}m_\gamma/\gamma^2$。以精确的外时中点 $u_0=1/2$ 为相干参考。一次转弯路线的半等待宽度是 $w=b/g$，选名义读出标签 $u_0+D$，其中 $D=w/2$。把归一化固有时乘以共同尺度 $q=\log 2/(gD)$，则名义相位滞后分别为 $d_1=\log 2$、$d_2=(\log 2)/g$。共用正交记忆保留参考态，因此未归一化的投影重叠等于原始读数 $K(y)=Z^{-1}\sum_{\gamma>0}m_\gamma\cos(\gamma y)/\gamma^2$，其中 $y$ 是相对参考的相位滞后。[第 12.1 节的双时刻读数](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
 
 在每路以 $u_0+D+\beta_i$ 为中心保留三个标签，间距为 $v>0$。三点共享同一偏移 $\beta_i$，两路可分别偏移，且 $|\beta_i|\le v/4$。记 $\delta=qgv$、$y_1=d_1+qg\beta_1$、$y_2=d_2+q\beta_2$，相位间距分别为 $\delta_1=\delta$、$\delta_2=\delta/g$。读出的中心差商为
 
