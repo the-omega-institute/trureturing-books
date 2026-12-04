@@ -210,7 +210,7 @@ $$
 
 ## 有限次读数能确定多少零点质量？ {#sec-ou-appa-finite-spectral-readings}
 
-固定已知网格的跨度，两端点的权重均严格为正。取已知指数倾斜因子 $\rho>1$，合用倾斜前后的精确滞后概率。从外层滞后逐步消去端点贡献，可以恢复网格权重。[四点算例与任意跨度的反演](appendix-d.md#sec-ou-appd-reweighted-pair-readings)若给实际零点的共轭对配权，[三对零点的短滞后算例](appendix-f-finite-cap-heat-traces.md#ou-short-lag-three-pair-heat)显示，整条短窗功率曲线几乎重合时，二次能量的热读数仍可分辨。
+固定已知网格的跨度，两端点的权重均严格为正。取已知指数倾斜因子 $\rho>1$，合用倾斜前后的精确滞后概率。从外层滞后逐步消去端点贡献，可以恢复网格权重。[四点算例与任意跨度的反演](appendix-d.md#sec-ou-appd-reweighted-pair-readings)若给实际零点的共轭对配权，[三对零点的短滞后算例](appendix-f-finite-cap-heat-traces.md#ou-short-lag-three-pair-heat)显示，整条短窗功率曲线几乎重合时，二次能量的热读数仍可分辨。 对已知迹的十九点接收器，两个乘性档位的总体绝对误差最优阶为 $\varepsilon^{2/3}$，而两种加性负载的精确谱恢复所需的最小共同停止上限为九次。详见[两档迹集中度](appendix-h-randomized-hopf-readout.md#ou-two-setting-resolvent-trace)与[停止上限和尝试预算](appendix-h-randomized-hopf-readout.md#ou-two-load-stopped-trace)。
 
 **共用偏移密度的配对读数（`MODEL / ARGUED / CERT`）。** 配对抽样若允许相关，有限李型读数相同的制备还可能需要很集中的仪器偏移才能达到同报告。由 [@thm-ou-ch03-imported-rh]，取前 $128$ 个互异正零点纵标 $\gamma_i$（假定双四元数钟数据表的逐项误差不超过 $3\times10^{-9}$）。置 $X_i=(1+4\gamma_i^2)^{-1}$，在 $I=\{2,\ldots,126\}$ 上取 $v_i=1/\prod_{j\in I,j\ne i}(X_i-X_j)$，其余取零。令 $s_i=v_i/(24\sum_j|v_j|)$，$p_i=1/128+s_i$，$q_i=1/128-s_i$。两组权重均严格为正。拉格朗日插值的最高次系数给出 $\sum_i s_i P(X_i)=0$，其中 $\deg P\le123$。故两组的制备加权李型均值与共轭对称 Toeplitz 矩阵在 $123$ 阶以内一致。
 
@@ -825,7 +825,7 @@ $$
 
 依次给三个上端谱点权重 $2243/13440,9237/55552,139051/833280$，每个倒数点取本组剩余的权重。预定平方刻度对 $(2,4)$ 和 $(3,5)$，其坐标按 $5/2<10/3<17/4<26/5$ 严格交错。两次校正读数分别为 $147/8388608$ 和 $403/15728640$。
 
-取 $c=805/214$、$R=28215/45796$，则两对坐标均满足 $(w-c)(v-c)=-R$。写 $Q(w)=U+(w-c)V$，两个读数相减先求出 $UV$，再代回求出 $U^2-RV^2$。这两项确定复数平方 $(U+i\sqrt R\,V)^2$，开方后得到 $Q(w)=\pm(1+w)/1024$。在三个相异极点取留数即可恢复各组内的权重差，唯一歧义是所有谱点同时换成各自的倒数。若改用共用刻度的 $(2,3)$ 和 $(3,5)$，在 $w=10/3$ 为零的非零一次多项式可给出与组内均分相同的两次读数。[两臂一致率的推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119)
+取 $c=805/214$、$R=28215/45796$，则两对坐标均满足 $(w-c)(v-c)=-R$。写 $Q(w)=U+(w-c)V$，两个读数相减先求出 $UV$，再代回求出 $U^2-RV^2$。这两项确定复数平方 $(U+i\sqrt R\,V)^2$，开方后得到 $Q(w)=\pm(1+w)/1024$。在三个相异极点取留数即可恢复各组内的权重差，唯一歧义是所有谱点同时换成各自的倒数。若改用共用刻度的 $(2,3)$ 和 $(3,5)$，在 $w=10/3$ 为零的非零一次多项式可给出与组内均分相同的两次读数。[两臂一致率的推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119) 若两臂改读按全部尝试归一的独点率之差，且输入的边缘为实际全谱逆平方律，则可借助首高度占位率与高端容量给出[容许交换偏置的总体分离保证](appendix-h-randomized-hopf-readout.md#ou-full-marginal-biased-switch)。
 
 ### 用有界时延读出第五与第六径向核 {#sec-ou-appa-bounded-radial-clock-readout}
 
