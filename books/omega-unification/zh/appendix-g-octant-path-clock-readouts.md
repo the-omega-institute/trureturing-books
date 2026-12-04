@@ -677,3 +677,9 @@ S=\sqrt{ABV}+(a\cdot b)\sqrt V+(b\cdot v)\sqrt A+(v\cdot a)\sqrt B,\qquad y=\tan
 对任意保持有理范数的原生门词 $U$ 和非零有理起点 $q$，格拉姆保真度是有理数的平方 $(\langle q,Uq\rangle/\|q\|^2)^2$。精确的半步值 $1/2$ 在这个集合之外。用同一枚门重复两次去匹配目标 $(1/2,0)$，两项绝对误差中较大者的最小值恰为 $1/4$。射影平移 $q\mapsto q(1+i)$ 则实现了 $1\to1+i\to i$，两次相对于起点的读数恰为 $1/2,0$，两段有向位移也相等。这个平移的有理代表将模方乘以二。因此，核对一阶与二阶正交关系时，需要指明允许的操作与归一化方式。**ARGUED / CERT** [精确误差下界与射影平移实例](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7417596516)
 
 用[七种观察者询问](#ou-octarcon-observer-parity-memory)还可以测出两类操作的差异。先保存十二态寄存器，问题公布后选择门词，最后使用一个固定的二值探测器。依次允许零枚门、一枚门、同一枚门走两次、两枚独立选择的门时，最难询问所保留的方向信号依次为 1/4, 1/2, 1/2, 3/4。各比例都针对正反方向的同一批样本，也按同一因子缩放中心化素数窗余项。**CERT** [全部探测器枚举与有理数重放](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7417596516)
+
+<a id="ou-octarcon-triple-gram-measurement"></a>
+
+**用三个量子寄存器做一次测量，能多准确地判断[两段有向弧是否等价](#ou-octarcon-same-gate-arc)？** 取两点读数有歧义的 $K=1/4$ 类，并令 $B$ 的两种符号先验等可能。分别制备对应于 $q,Gq,G^2q$ 的三个寄存器。记它们的循环置换为 $C$，用 $(I+C+C^2)/3$ 投影到循环置换的不变子空间。等价弧的命中率为 $1/4$，不等价弧为 $5/12$。命中时判为第二类，单次辨别成功率为 $7/12$。也可以只测全反对称分量；等价弧的命中率为零，另一类为 $1/12$，因此命中一次就能排除等价。**MODEL / CERT** [全部候选三元组的投影概率](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7419849212)
+
+若观察者缺少共同的酉参考标架，在两类先验等可能时，单组三寄存器的最佳成功率就是 $7/12$。重复三组且每组独立随机选取共同基时，保留全部三个置换扇区的读数，成功率可达 $2255/3456$；只保留循环投影是否命中，成功率为 $1057/1728$。这两种统计对应不同的记录成本。若均匀抽取满足条件的 32 枚原生门，两类先验权重也会改变。**ARGUED** [酉不变性、扇区似然与先验权重](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7419849212) · [用置换测量量子态函数的原始研究](https://arxiv.org/abs/quant-ph/0203016)
