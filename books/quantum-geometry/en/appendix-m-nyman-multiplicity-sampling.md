@@ -325,6 +325,20 @@ $$
 
 For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
 
+The same factorization extends to any fixed number $L\ge1$ of gaps. Let each $p_i=p_i(\varepsilon)$ tend to zero as $\varepsilon\downarrow0$ and keep $n=k+3$. For $s=u^2$, write $T_{n,L}(s)=\sum_{h=0}^{L-1}(-1)^h\binom{n+h-1}{h}s^h$ and $v=(1+s)^{-1}$. The signed remainder has a positive expansion
+$$
+(-1)^L\bigl[v^n-T_{n,L}(s)\bigr]
+=s^L H_L(v),\qquad
+H_L(v)=\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}v^{j+1}.
+$$
+For $L=1$ this is a finite geometric sum. Pascal's identity and $sv=1-v$ give the telescoping sum $sH_{L+1}+H_L=\binom{n+L-1}{L}$, which removes the next Taylor term. Put $A_\varepsilon(u)=\prod_i(u^2+p_i^2)^{-1}$. The factor $s^L$ supplies one $u^2$ to each denominator, giving $0\le u^{2L}A_\varepsilon(u)\le1$. This product tends to one for every $u>0$. Since $H_L(r(u))$ is a positive finite combination of integrable inverse powers, dominated convergence gives
+$$
+\frac4\pi\int_0^\infty u^{2L}A_\varepsilon(u)H_L(r(u))\,du
+\longrightarrow
+2\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}\frac{\binom{2j}{j}}{4^j}.
+$$
+For $L=2$ the first binomial coefficient is $n-j$, as above. For $L=3$ and $k=0$ the limit is $63/4$. This zero-depth integral allows repeated gaps and independently varying rates of convergence. Its interpretation as an interpolation remainder requires the distinct-node or confluent conditions of the divided difference in use. [Frozen finite-gap compensation theorem](https://github.com/the-omega-institute/trureturing/blob/f130a87cb8e5ee6630f01e4048962013fce2760b/D5/S3/Analytic/ShiftedXiPoisson/NymanMultipleGapCompensation.lean#L169)
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
@@ -340,9 +354,23 @@ $$
 
 For a bound uniform in the moving depth, take $B_m=2^m[6+8m+4m(m+1)]$ for $a\ge1/2$. When $0<s\le1$, Taylor's theorem gives $0\le H_a(s)\le B_m/2$ from $0\le G_a''(s)\le B_m$. When $s\ge1$, the inequality $G_a(s)\le G_a(0)$ gives $H_a(s)\le D_a/s$, with $2D_a\le B_m$. Thus $0\le H_a(u^2)\le B_m/(1+u^2)$. For each $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. Dominated convergence applies for any admissible gap ratio. [The moving-depth integral limit](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit)
 
-For actual zeros $z_\varepsilon$ at odd order $k$, the leading scale gives $z_\varepsilon\to0$, and the exact balance gives $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. Set $x=z_\varepsilon$ and replace the integral by the pole term, keeping both subtractions at the actual depth. The limiting integral then gives the finite binomial sum above. This is the second coefficient of the balance evaluated at the zero. A second correction for the position itself requires comparing the actual zero with a root of the truncated balance. [The pole balance at the actual zero](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit)
+For actual zeros $z_\varepsilon$ at odd order $k$, the leading scale gives $z_\varepsilon\to0$, and the exact balance gives $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. Set $x=z_\varepsilon$ and replace the integral by the pole term, keeping both subtractions at the actual depth. The limiting integral then gives the finite binomial sum above. This is the second coefficient of the balance evaluated at the zero. [The pole balance at the actual zero](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit)
 
 Replacing just $D_{1-x}$ by $D_{1-x_0}$ adds $2(D_{1-x_0}-D_{1-x})/(p+q)$ to the quotient. At $x_0$, the derivative of $x\mapsto D_{1-x}$ is $2m(1-x_0)^{-m-1}+m(m+1)(1-x_0)^{-m-2}>0$. The replacement preserves the limit exactly when $x-x_0=o(p+q)$. For example, at $x_0=0$ with $x=\sqrt q$ and $p=q^2$, using the fixed first coefficient makes the quotient tend to negative infinity.
+
+**Where the second correction moves the zero.** Keep the same shrinking gaps and fix an odd order $k$. Put $d=k+2$, $\lambda=N^{1/d}$ and $c=(2m)^{1/d}$. Since $P_\varepsilon(x)$ denotes the pole term before rescaling, write $\widetilde P_\varepsilon(x)=x^dP_\varepsilon(x)$. Keep this pole exactly and retain the first two terms of the integral at the moving depth,
+$$
+B_\varepsilon(x)=2(1-x)^{-m}-2pqD_{1-x},\qquad
+F_\varepsilon(y)=y^dB_\varepsilon(\lambda y)-\widetilde P_\varepsilon(\lambda y).
+$$
+For all sufficiently small positive $\varepsilon$, $F_\varepsilon$ has exactly one zero $w_\varepsilon$ in $[c/2,3c/2]$. The endpoint values tend to those of $2(y^d-c^d)$, so they have opposite signs. On this interval the limiting derivative $2dy^{d-1}$ is positive and bounded away from zero. The pole is affine in $x$ after rescaling. The derivative of $F_\varepsilon$ is continuous in $p,q,\lambda,y$ near $(0,0,0,y)$, so compactness supplies one positive lower bound on the whole interval. [Unique root of the truncated balance](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L225)
+
+Taking any eventual family of actual zeros $z_\varepsilon\in(0,1-q^2)$ of the $k$th residual derivative for the depths $1,1-p^2,1-q^2$, the displacement from $\lambda w_\varepsilon$ satisfies
+$$
+\frac{z_\varepsilon-\lambda w_\varepsilon}{\lambda N}
+\longrightarrow -\frac{cC_k}{2d},
+$$
+where $C_k$ is the zero-depth coefficient above. The leading threshold scale gives $z_\varepsilon/\lambda\to c$. The equation for $w_\varepsilon$ gives $w_\varepsilon^d=\widetilde P_\varepsilon(\lambda w_\varepsilon)/B_\varepsilon(\lambda w_\varepsilon)\to 2m$, so $w_\varepsilon\to c$ as well. At $y=z_\varepsilon/\lambda$ the centered correction gives $F_\varepsilon(y)/N\to-c^dC_k$. The mean value theorem gives the difference from $F_\varepsilon(w_\varepsilon)=0$ using a point between the two arguments. The derivative there tends to $2dc^{d-1}$, which yields the displacement. The coefficient $C_k$ is positive, so the actual zero eventually lies below $\lambda w_\varepsilon$. This comparison allows the gap ratio $p/q$ to vary without a limit. [Signed displacement at odd order](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L343)
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 

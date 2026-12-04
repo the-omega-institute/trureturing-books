@@ -69,6 +69,7 @@
     - [C.7.2 Orthogonal Gate Paths and Endpoint Readouts](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)
       - [Midpoint Reports with a Limited Endpoint Label](ch03-s04-s18-s01-midpoint-endpoint-label-budget.md)
     - [C.7.3 Three Exposures, Finite Spectral Windows and Clock Sharing](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md)
+      - [Prime Weights in the Exact Fourth Moment](ch03-s04-s19-prime-four-zero-proper-powers.md)
     - [Reunion readouts for three-state populations](ch03-three-state-population-reunion.md)
   - [C.8 Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
     - [Mixed prime-power windows and their resolution](ch03-mixed-prime-power-windows.md)
@@ -124,6 +125,7 @@
     - [Reading two CKM probabilities with two or three clock harmonics](appendix-a-native-ckm-clock-harmonics.md)
     - [Rotation Cost of Closed Gate Errors](appendix-g-closed-gate-errors.md)
     - [Half-Turn Tori and Proper Time from Hopf Readings](appendix-g-timed-hopf-proper-time.md)
+    - [Coherent Lifts of the Native Gate Quotient](appendix-a-native-quotient-sections.md)
   - [G.8 Timing the Hopf Fiber with Native Gates](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)
       - [Segmented Octant Clocks and Prime Readouts](appendix-g-octant-path-clock-readouts.md)
@@ -162,6 +164,7 @@
 
       - [How much angular curvature do the native-gate Hopf axes measure?](appendix-g-native-hopf-curvature.md)
   - [G.12 Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
+    - [Singular Radial Spectra and Signed Spin Modes](appendix-g-singular-radial-spin.md)
     - [G.12.1 Prime-Shell Calibration and Native Readings of Waist Spins](appendix-g-waist-spin-calibration.md)
       - [Coherent sign pointers on the zero pi S routes](appendix-g-zero-pis-signed-pointer.md)
       - [Recovering the relative rotation from native readings](appendix-g-native-relative-rotation.md)

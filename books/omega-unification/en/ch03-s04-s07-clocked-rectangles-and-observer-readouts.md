@@ -62,6 +62,40 @@ A conjugate pair of height $\gamma$ contributes $-8\cos(c\gamma)\sin^2(d\gamma/2
 
 Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
 
+### Four cosine readings with unknown gain and baseline {#ou-mellin-four-affine-lags}
+
+**MODEL.** Use four labeled delays with nominal step $\log 2$. A finite zero spectrum can recover both the effective log-dilation $x$ and the delay error per step $h$. Write $s_k=k(\log 2+h)-d+x$ for $k=1,2,3,4$ and restrict the parameters to $|x|\le1/128$ and $|h|\le1/1024$.
+
+Let $U_j$ be the uniform probability density on $[-j,j]$ and set $(a,b,w,d)=(34,1,9,102)/2048$. Put $f(u)=[U_a(u)+U_b(u-d)]/2$ and $\check f(u)=f(-u)$. The even window $K=(3/50)(f*\check f)*U_{w/22}^{*22}$ has angular Fourier transform
+
+$$
+W(\gamma)=\frac{3}{200}
+\big|\operatorname{sinc}(a\gamma)+e^{id\gamma}\operatorname{sinc}(b\gamma)\big|^2
+\operatorname{sinc}^{22}(w\gamma/22)\ge0,
+$$
+
+where $\operatorname{sinc}(v)=\sin(v)/v$ takes the value $1$ at zero. By classical RH, use a single fixed cutoff $T\ge12544$ and set $Y_T(s)=\sum_{|\gamma|\le T}m_\gamma W(\gamma)\cos(s\gamma)$, counting both signs with analytic multiplicity $m_\gamma$. The ideal values are $y_k=Y_T(s_k)$ and the instrument reports $z_k=g y_k+\beta+e_k$. The positive gain $g$ and constant baseline $\beta$ are shared across the four channels and may vary from one record to another. [@thm-ou-ch03-imported-rh]
+
+**ARGUED.** Put $D=y_4-y_1$. When $D>0$, the two ratios $R_i=(y_i-y_1)/D$ for $i=2,3$ completely characterize the readings up to a positive gain and constant baseline. For the reported data, form $(z_i-z_1)/(z_4-z_1)$. Subtracting cancels the baseline, and division cancels the common gain.
+
+The support radius is $L=146/2048$, and $K(-d+v)=192/425$ for $|v|\le24/2048$. Here $|x+kh|\le24/2048$. Exponentiating the endpoints of each shifted window puts them between $7/8$ and $17/16$ times $2^k$. The only prime power in that range is $2^k$. Write $M(t)=\int K(u)e^{tu}\,du$. Testing the positive-lag explicit formula above against $K(u-s_k)$ gives
+
+$$
+Y_\infty(s_k)=2M(1/2)\cosh(s_k/2)
+-\sum_{j\ge0}M(2j+1/2)e^{-(2j+1/2)s_k}
+-\frac{(\log 2)K(-d)}{2^{k/2}}.
+$$
+
+The prime term has zero lag derivative throughout the rectangle. The estimate $M(t)\le(3/50)e^{Lt}$ for $t\ge0$ gives geometric bounds for the omitted archimedean terms and their derivatives. To control the zero tail, use the sinc envelope of $|W(\gamma)|$ and the first Li mass $2+\gamma_{\rm E}-\log(4\pi)<1/16$. The tighter mass bound follows from a harmonic-sum bound for Euler's constant and rational enclosures of the logarithms. At any of the specified cutoffs the omitted zeros change each reading by less than $10^{-10}$ and its lag derivative by less than $3\cdot10^{-6}$. [Frozen bound for the first Li mass](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one) · [Tighter bound and both tail estimates](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289957313)
+
+**CERT.** Enclose the first $16$ archimedean terms and both tail bounds by rational interval arithmetic on $32\times16$ subrectangles. This gives $0.310569\le D\le0.311785$, $0<R_2<R_3<1$, and entrywise bounds on the Jacobian of the ratio map. The segment between any two parameter points stays inside the rectangle. Integrating the Jacobian along it gives $\Delta R=\overline{J}(\Delta x,\Delta h)^{\mathsf T}$. Every such average lies in the same entrywise interval box, and its determinant is at least $0.007951$. Cramer's rule gives $|\Delta x|\le90\|\Delta R\|_\infty$ and $|\Delta h|\le31\|\Delta R\|_\infty$. The exact ratios thus determine $x,h$ uniquely on the entire closed rectangle. [Interval calculation and inverse bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289957313)
+
+If each report satisfies $|e_k|\le g\eta$ and $2\eta<D$, the reported denominator stays positive. Since $0<R_i<1$, each ratio changes by at most $2\eta/(D-2\eta)$. The errors may be correlated. Fit the two reported ratios in maximum norm over the rectangle. The ratio vector of any minimizer differs from the true one by at most twice that bound. At $\eta=1/3000000$ this gives $|\hat x-x|<1/2500$ and $|\hat h-h|<1/7000$. The step error $h$ is shared across the delays and $\eta$ bounds individual report errors. Separate timing errors must be converted into reading errors.
+
+For example, let an independent clock assign $c=\pm3/512$ to the two routes, with drift bounded by $|x-c|\le1/1024$. Then $|x|\ge5/1024$, so the fitted $\hat x$ keeps the sign of $c$. The readings recover the effective dilation including drift. Identifying the route also uses the independent calibration.
+
+Dropping the third channel leaves only $R_2$. The same interval calculation gives $|\partial_x R_2|<0.131$ and $\partial_hR_2<-0.325$. Take $x=\pm1/1024$ and vary $h$ over $[-1/1024,1/1024]$ for each choice. Moving $h$ from zero to either end changes the ratio by more than changing $x$ alone from $(0,0)$. Each choice of $x$ therefore admits an $h$ with $R_2=R_2(0,0)$. A positive gain and constant baseline can align the first and fourth channels, at which point the second also agrees exactly.
+
 <a id="ou-native-rh-area-cosine-inversion"></a>
 
 **Can a zero-weighted cosine recover the legs of a right triangle?** `MODEL` On the unit Bloch sphere take two short arcs of lengths $0<a,b<\pi/2$ meeting at right angles. Compare the endpoint rays by the §38.18 rule and set $q=2\kappa_{\rm ray}-1=\cos a\cos b$. This is the ray comparison used by the 64-gate readout, with gate addresses $11$ and $2$ furnishing calibrated coordinate references. Let $E$ be the unsigned spherical excess, so the magnitude of the Hopf fiber phase around the closed triangle is $\theta=E/2$. The instrument converts the principal angle $\theta$ to a real delay $s=g\theta$ at known gain $g>0$, then probes it with the selected zeta ordinates. This gain is a separate instrument calibration. For a single positive ordinate $\gamma$, the reading $\cos(\gamma s)$ decreases strictly on $[0,\pi/\gamma]$ and the principal arccosine recovers $s$ there. For nonnegative weights on a finite band $0<\gamma\le H$, each active cosine decreases on $[0,\pi/H]$, so their normalized mean does as well. [Native ray comparison and gate addresses](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-four-clock-branches-native-readouts)
