@@ -126,13 +126,44 @@ $$
 214990848\,r x^4 z^4(xz+3z^2+3z-4)>0.
 $$
 
-这里用到 $3(4/5)^2+3(4/5)-4=8/25$。读数因此从 $r=1$ 处的三角形值严格上升，恰在至少一条臂为常数时取等。若臂还区分异陪集与同陪集异射线，任意有限强度的方向仍开放。[消元与固定边际后的导数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356321136)
+这里用到 $3(4/5)^2+3(4/5)-4=8/25$。读数因此从 $r=1$ 处的三角形值严格上升，恰在至少一条臂为常数时取等。若臂还区分异陪集与同陪集异射线，三条臂相同时方向由本节末尾“相同的三条臂”判定，三条臂不同时任意有限强度的方向仍开放。[消元与固定边际后的导数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356321136)
 
 同射线奖励也能沿一条三隐藏点链传播。设九条端臂与两条链边均为 $1+u_e\mathbf1_{=}$，$u_e\ge0$。展开各边后，按三端全分、仅指定一对相连及三端全连，将隐藏图的项分别记为 $D,B_{12},B_{13},B_{23},F$，其中每个无端分量可取十二种标签。设 $B=\sum B_{ij}$。在三条端边精确拟合原边际的条件下，裸图的全同概率至多 $9/200$，给出 $191F\le1096D-92B$。上面的全同倍率变为 $r=(D+B+F)D^2/\prod_{i<j}(D+B_{ij})$。将其分子减去分母，可展开成 $H+(6D-F)M$，其中 $H,M$ 是非负整系数多项式。因 $F<6D$，原有单调性给出 $q\ge q_\triangle$。删去三端后，沿正链边连通的每个隐藏分量都未以正端臂邻接全部三端，恰是取等条件。[正系数分解与取等支撑的复算规则](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362649919)
 
 弱端臂使这一比较也适用于含环的有限隐藏图。设 $H$ 是隐藏边数，$A$ 是端臂数，每条边只奖励同射线，置 $C=12^H2^A$。若每条端臂的非负增量都小于 $1/(24C^3)$，则在端边拟合给定边际后仍有 $q\ge q_\triangle$。为看出严格性来自何处，把增量为 $u$ 的隐藏边写成激活参数 $\theta=u/(12+u)$，展开后给每个连通分量独立赋予均匀射线。全同倍率与一之差的分子中，三次项按三个端点各选一臂，加权计数三个接点同属一个分量的概率。每个非零高次项的支撑必须连通三端，因而含有这样一组三臂及至少一枚额外端臂因子。上述强度界保证三次项决定符号。恰在某个正增量隐藏分量通过正端臂邻接全部三端时，有 $q>q_\triangle$。[随机簇展开、余项控制与取等条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364300107)
 
 **相同的三条边界臂。** `ARGUED` 若臂还抑制同陪集异射线，沿 $(1+t,1,1-t)$、$0\le t\le1$ 也能判定方向。求和消去隐藏点，再除以 $12-6t$，六类的因子依次为 $S=(1+3c+2b,1+c,1+c+b,1+b,1,1)$，其中 $c=t^2/3$、$b=t^3/[3(2-t)]$。令 $f_k=S'_k/S_k$、$U=f_0-3f_1$、$V=3f_2-f_0$、$W=f_2-f_1$ 和 $T=f_3$。固定边际后，导数的投影行列式有九个非零子式乘积，其系数分别是 $U+2T,V+T,W+T,3W+2T,T$ 的正倍数。对于 $0<t\le1$，由 $(3-t)(1+c)\ge2t(2-t)$ 得 $U\ge0$；由 $S_0\ge S_2$、$S'_0\le3S'_2$ 得 $V\ge0$。又 $b/(1+c)$ 递增，故 $W\ge0$，而 $T>0$。于是正权拟合的读数随 $t$ 严格递增，有锥内实现时同样成立。[六类因子与全部子式系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357499941)
+
+**相同的三条臂。** `ARGUED` 上一段只走了锥的边界。设三条臂同为 $(x,1,z)$，落在锥内任意位置：$x\ge1\ge z\ge0$，$x+z\ge2$。若有锥内端边精确拟合三张表，则 $q\ge q_\triangle$，等号恰在 $(x,z)=(1,1)$ 即臂为常数时成立。更细地说，$x\ge4$ 时没有锥内拟合；$x\le4$ 时正权拟合的读数总有 $q>q_\triangle$，除非 $(x,z)=(1,1)$，这一半不要求端边在锥内。
+
+由唯一性与端点对称，三条端边同为 $(X,1,Z)$。把上表的六类依次编号为 $0,\dots,5$，求和消去隐藏射线，各类得到因子
+
+$$
+\begin{aligned}
+s_0&=x^3+3z^3+8,& s_1&=x^2z+xz^2+2z^3+8,\\
+s_2&=x^2+x+3z^2+3z+4,& s_3&=3xz^2+z^3+8,\\
+s_4&=2xz+x+2z^2+3z+4,& s_5&=3(x+3z).
+\end{aligned}
+$$
+
+类权是 $w_k=n_ks_kX^iZ^j$，读数 $q$ 是第 $3$ 类的概率。令 $A=s_0s_5^2/s_2^3$、$B=s_1s_5^2/(s_2s_4^2)$、$C=s_3s_5^2/s_4^3$，则 $w_k=s_5\,n_km_k\tilde X^i\tilde Z^j$，其中 $m=(A,B,1,C,1,1)$、$\tilde X=Xs_2/s_5$、$\tilde Z=Zs_4/s_5$。所以拟合出的六类概率只依赖 $(\log A,\log B,\log C)$：它就是把三角形的六类权分别乘以 $m_k$ 再拟合的结果。记这个读数为 $Q(\log A,\log B,\log C)$，则 $Q(0,0,0)=q_\triangle$。固定两个边际时，$Q$ 对 $\log m_k$ 的偏导数是 $p_kR_k$，这里 $p$ 是当前的拟合律，$R$ 是正交事件指示量在这个律下对 $1,i,j$ 投影后的残差。记 $W=\sum_kw_k$，$\Delta>0$ 为 $1,i,j$ 以 $w_k$ 为权的 Gram 行列式，则 $k=0,1,3$ 时 $p_kR_k=N_k/(W\Delta)$，其中
+
+$$
+\begin{aligned}
+N_0&=2w_0w_3(4w_1w_2+4w_1w_4+9w_1w_5-2w_2w_4),\\
+N_1&=-2w_1w_3(12w_0w_2+12w_0w_4+27w_0w_5+2w_2w_4+3w_2w_5),\\
+N_3&=w_3(16w_0w_1w_2+16w_0w_1w_4+36w_0w_1w_5+4w_0w_2w_4+9w_0w_4w_5\\
+&\qquad{}+4w_1w_2w_4+4w_1w_2w_5+w_1w_4w_5+w_2w_4w_5).
+\end{aligned}
+$$
+
+对任意正权都有 $N_1<0<N_3$，并且 $-N_1-3N_0=2w_2w_3(6w_0w_4+2w_1w_4+3w_1w_5)>0$、$3N_3+2N_1=w_3w_4(12w_0w_2+27w_0w_5+4w_1w_2+3w_1w_5+3w_2w_5)>0$。把 $Q$ 对 $\log A,\log B,\log C$ 的偏导数记为 $\rho_0,\rho_1,\rho_3$，就有 $\rho_1<0$、$\rho_0<\frac13\lvert\rho_1\rvert$、$\rho_3>\frac23\lvert\rho_1\rvert$。
+
+`CERT` 在锥内 $x\le4$ 的部分有三条符号事实，其中 $P_a$、$P_b$ 是相除得到的多项式。$s_2s_4^2-s_1s_5^2=(1-z)P_a$ 且 $P_a\ge0$，故 $\log B\le0$。$s_3s_5^2-s_4^3=(1-z)^2P_b$ 且 $P_b\ge0$，故 $\log C\ge0$。$s_0s_3^2-s_1^3=(x-z)^3T$，其中 $T=64+40z^3+24xz^2+5z^6+9xz^5+3x^2z^4-x^3z^3$；$xz\le4$ 时 $T>0$，而锥内 $x=z$ 只在 $(1,1)$ 出现，故除这一点外 $\log A-3\log B+2\log C=\log\frac{s_0s_3^2}{s_1^3}>0$。再有两条：凡 $A>1$ 的臂都满足 $A\le\frac{13}{10}$、$B\ge\frac{17}{20}$、$C\le\frac{13}{10}$；对 $[1,\frac{13}{10}]\times[\frac{17}{20},1]\times[1,\frac{13}{10}]$ 里的每组乘子 $(A,B,C)$，拟合值都满足 $B(\tilde X\tilde Z+3\tilde Z^2+3\tilde Z)-4>\frac35$。把 $w_k=n_km_k\tilde X^i\tilde Z^j$ 代入，$N_0$ 括号里的式子等于 $124416\,\tilde X\tilde Z\,\bigl(B(\tilde X\tilde Z+3\tilde Z^2+3\tilde Z)-4\bigr)$，所以这个盒子里 $\rho_0>0$；它把上文的因子 $xz+3z^2+3z-4$ 推广到带乘子的情形。
+
+`ARGUED` 设 $(x,z)\ne(1,1)$ 在锥内且 $x\le4$，记 $L=(\log A,\log B,\log C)$。沿线段 $tL$（$0\le t\le1$）求导，$\frac d{dt}Q(tL)=\rho_0\log A+\rho_1\log B+\rho_3\log C$，偏导数取在 $tL$ 处。若 $\log A\le0$，由上面三个偏导数的比较与 $\log B\le0\le\log C$，右端不小于 $\frac13\lvert\rho_1\rvert\,(\log A-3\log B+2\log C)>0$。若 $\log A>0$，乘子 $(A^t,B^t,C^t)$ 留在上面的盒子里，$\rho_0>0$，右端三项都不小于零且第一项为正。两种情形导数都为正，积分得 $q=Q(L)>Q(0,0,0)=q_\triangle$。
+
+再看 $x\ge4$。有锥内拟合时 $X\ge1\ge Z$，各类的 $X^iZ^j$ 都不超过 $X^3$，而 $\sum_kn_ks_k=12(x+3z+8)^3$，所以全同类的概率 $p_0\ge s_0/(x+3z+8)^3$；同射线对的边际 $3p_0+p_1+p_2=\frac{69}{200}$ 又给出 $p_0<\frac{23}{200}$。$x\ge11$ 时 $200s_0-23(x+3z+8)^3\ge200x^3-23(x+11)^3>0$，两者矛盾。`CERT` $4\le x\le11$、$0\le z\le1$ 时，把这个矩形分成 $814$ 个盒，每个盒上拟合出的端边都满足 $Z>1$ 或 $X+Z<2$，不在锥内。这里的恒等式、$N_k$ 的展开、$P_a$ 与 $P_b$ 的非负性（Bernstein 系数，有理数运算）、乘子盒（有理数分盒）以及两处对拟合根的包围（带外向舍入的球算术与 Krawczyk 判别）由同一个程序复算。三条臂互不相同且区分三类关系时，方向仍未判定。[对称臂的复算程序](../assets/native-symmetric-arm-certificate.py)
 
 ## 任意有限图的严格界 {#ou-native-radial-three-terminal-bound}
 
@@ -219,7 +250,7 @@ $$
 三条臂同取 $(6,1,1)$ 的裸星已有 $p_1=227/4913>9/200$。端边只能提高或保持全等概率，因此这三条臂也无法补成目标表。[顶点数界与隐藏臂排除条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352876909)
 
 ::: {.problem #prob-ou-native-radial-three-terminal-extrema title="固定三张端点表时的全图锐界"}
-在同一三张联合表下，所有有限无外场径向锥图的 $q$ 的下确界和上确界是多少？特别地，三角值能否被含三个非恒定隐藏臂且另有三条端点边的四点图进一步降低？
+在同一三张联合表下，所有有限无外场径向锥图的 $q$ 的下确界和上确界是多少？特别地，三角值能否被含三个非恒定隐藏臂且另有三条端点边的四点图进一步降低？三条臂相同时不能，见[同边缘的三角形](#ou-native-radial-three-terminal-triangle)一节；三条臂不同时未定。
 :::
 
 ## 把正交事件接到平滑素数读数 {#ou-native-radial-three-terminal-prime-switch}
