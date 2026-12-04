@@ -153,6 +153,7 @@
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
       - [六段路径的内部观测](appendix-g-six-segment-interior-observers.md)
       - [八拍回路的素数相位与路径顺序](appendix-g-eight-pulse-return-readouts.md)
+    - [一般轴的范数五 Hopf 碰撞](appendix-g-norm-five-general-axis.md)
     - [由正交路径复合读数标定时间](appendix-a-observed-clock-composition.md)
     - [三维钟的子午截面与正交路径读数](appendix-a-meridian-clock-tomography.md)
       - [由子午路线恢复洛伦兹钟率](appendix-a-lorentz-clock-recovery.md)
