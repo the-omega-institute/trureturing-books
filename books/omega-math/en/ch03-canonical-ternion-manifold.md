@@ -655,6 +655,68 @@ This is impossible. Clear denominators to obtain integers $A=2Da$, $B=2Db$ and a
 
 Since $f_2$ is strictly increasing on $[-1,1]$, any unit states realizing the same $f_2$ inner-product formula with table $Y$ must have the original matrix $C$; another inverse branch cannot avoid the obstruction. Thus this entirely rational reading table has separate rational pair witnesses and a joint real witness, but no joint rational four-dimensional witness. Among symmetric unit-diagonal correlation arrays that are pairwise realizable in $\mathbb Q^4$ and jointly realizable in $\mathbb R^4$, the least number of states at which joint realization in $\mathbb Q^4$ can fail is exactly three: one unit state is realized by $e_1$, while for two states the pairwise hypothesis already supplies the joint realization.
 
+**Near-coincident corollary (ARGUMENT; not Lean verified).** The preceding three-state obstruction persists arbitrarily close to coincidence, even when every pair separately has a realization on the rational unit circle. For any rational $\varepsilon>0$, set
+
+$$
+\begin{aligned}
+t&=\frac{\varepsilon}{4(1+\varepsilon)},\\
+D&=1-t^2+t^4,\\
+(a,b)&=\left(\frac{1-3t^2+t^4}{D},\frac{2t(1-t^2)}D\right),\\
+(c,p)&=\left(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\right).
+\end{aligned}
+$$
+
+The identities $a^2+b^2=c^2+p^2=1$ and $ac+bp/2=c$ hold over the rationals. Define the correlation table
+
+$$
+G=\begin{pmatrix}1&a&c\\a&1&c\\c&c&1\end{pmatrix}.
+$$
+
+Here $0<t<1/4$, so $D>15/16$. Together with $(1+\varepsilon)^2\ge4\varepsilon$, this gives
+
+$$
+\begin{aligned}
+0<1-a&=\frac{2t^2}D<4t^2,\\
+0<1-c&=\frac{2t^2}{1+t^2}<4t^2,\\
+4t^2&=\frac{\varepsilon^2}{4(1+\varepsilon)^2}
+\le\frac{\varepsilon}{16}<\varepsilon.
+\end{aligned}
+$$
+
+Thus all three off-diagonal entries lie strictly in $(1-\varepsilon,1)$. Each pair has an explicit witness on the rational unit circle: use $(1,0)$ paired with $(a,b)$ for correlation $a$, and $(1,0)$ paired with $(c,p)$ for either occurrence of $c$. Padding by zeros gives witnesses with four rational coordinates for the individual pairs.
+
+The table has a joint realization with four real coordinates:
+
+$$
+\begin{aligned}
+x_0&=(1,0,0,0),\\
+x_1&=(a,b,0,0),\\
+x_2&=(c,p/2,\sqrt3\,p/2,0).
+\end{aligned}
+$$
+
+Their inner products give $G$. Its determinant is $3b^2p^2/4>0$, so its rank is three. To preserve the arithmetic obstruction, use the preceding matrix $C$ and the rational change of rows
+
+$$
+\begin{aligned}
+R&=\begin{pmatrix}1&0&0\\a&b&0\\c&0&p\end{pmatrix},\\
+G&=RCR^{\mathsf T},\\
+\det R&=bp\ne0.
+\end{aligned}
+$$
+
+A rational factor $G=XX^{\mathsf T}$ with four columns would make $R^{-1}X$ a rational factor of $C$, contradicting the preceding modulo-three argument covering every denominator. The displayed identities ensure that the transformed rows have unit length, without irrational normalization.
+
+In five rational coordinates, pad $x_0,x_1$ with a zero and replace the third vector by
+
+$$
+\widetilde x_2=(c,p/2,p/2,p/2,p/2).
+$$
+
+This still has Gram table $G$. The [general five-coordinate criterion](lean:D5/S3/Quantum/AURICOmega/RationalUnitTripleGram.rationalFiveCoordinateUnitTriple) also gives this existence: the first-anchor products are $a,c$, and $3b^2p^2/4$ is a sum of three rational squares. The least rational coordinate dimension for this finite table is exactly five: every smaller realization would embed in $\mathbb Q^4$.
+
+Closeness to coincidence therefore does not turn separate rational pair witnesses into a common realization with four rational coordinates. The same obstruction persists for the fixed affine and $f_2$ readings, since either determines $G$; their off-diagonal readings also approach one. These triples have rank three and lie outside the domain of a joint realization on one real unit circle. This coordinate statement supplies no native constructor, identification with an actual zero catalogue, or physical interpretation.
+
 Finally, this is the signed reading: antipodes have $K_\Phi(q,-q)=0$. The projective reading $(q\cdot r)^2=(2K_\Phi-1)^2$ identifies antipodes and is a different kernel.
 
 The film below walks through the chapter from the dimension lock to the real-shadow boundary.
