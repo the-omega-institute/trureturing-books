@@ -20,6 +20,10 @@ $$
 
 `ARGUED` 等号已经可达。取八分球的 $h=2\ell$ 与速度上限 $3c/5$，有 $k=1/3$。最早共同到达时间是 $37\ell/6$。短路先等 $9\ell/2$，再以 $3c/5$ 行走；长路以 $12c/37$ 匀速行走。两钟都记录 $35\ell/6$。速限和等待许可在此是物理模型的输入。耦合到共同固有时的黎曼零点相位钟在此阈值处逐条给出相同相位。
 
+<a id="ou-mirrored-routes-synchronous-clock"></a>
+
+对[三处霍普夫采样重合的镜像折路](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)，取直弧圆心角 $\pi/3$、正交折路的两腿各为 $\pi/4$。以直路的光行时为单位，$\ell=1,h=3/2$。限速 $3c/5$ 给出 $k=1/3$，故三路最早同到为 $85/24$，共同固有时为 $77/24$。直路先等待 $15/8$，再以 $3c/5$ 行进，两条折路均以 $36c/85$ 匀速行进。沿圆球 Levi-Civita 联络输运的标架相对于直路仍各转过 $\pm E$，其中 $\tan(E/2)=\tan^2(\pi/8)$。若把标架差另行校准成相位滞后，同步乘积会保留折路差的平方。[同步锚点读数](ch03-s04-s04-prime-frequency-clock-filters.md#ou-synchronous-anchor-product)
+
 **合用完整速度钟读数。** 保持八分体折路，令归一速率区间为 $[a,b_*]$，其中 $0\le a<1<b_*$。速度响应 $F$ 给出累计读数 $P_F(t)=\int_0^t F(u(s))\,ds$。仅限制速率范围时，有限族连续响应能一致稳定地恢复注册，当且仅当恒等函数 $u$ 属于它们与常数的线性张成。表示式 $u=c_0+\sum_jc_jF_j(u)$ 中的 $\sum_j|c_j|$ 取最小值，给出锐 Lipschitz 常数。若无这种表示，可找到钟均值相同、平均速率不同的两份有限分布。在短格内实现并光滑拼接，能使所有累计钟曲线任意接近，同时让最坏轴位置分离量保有正差。对统一有界且等度连续的钟族，判据改用一致闭线性张成。 [张成判据与有限钟族的锐常数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296969548)
 
 取全部 $0\le\beta\le\beta_*$ 的响应 $F_\beta(u)=\sqrt{1-\beta^2u^2}$，其中 $0<\beta_* b_*<1$。由偶性与解析唯一性，任意有限子族均不满足张成判据。完整钟族的闭张成含 $u$ 的所有偶次幂，在非负速率区间上足以一致逼近 $u$。记 $\mathcal M(\delta)$ 为累计钟误差至多 $\delta$ 时的最大注册误差。若 $a=0$，锐阶为 $\mathcal M(\delta)=\Theta(1/\log(1/\delta))$。上界用解析延拓恢复有限个偶矩，再在速率平方区间上逼近平方根。下界用调制的 Fejér 核消去这些矩，并保留与截断次数成反比的平均速率差。
@@ -176,7 +180,7 @@ $$
 S_i=\frac{K(y_i-\delta_i)-2K(y_i)+K(y_i+\delta_i)}{2\delta}.
 $$
 
-积分显式公式在 $d=\log 2$ 给出局部绝对值项。令 $A_2=\log 2/(4\sqrt2)$，则 $ZK(y)-A_2|y-d|$ 在 $[1/2,3/4]$ 上的一阶导数具有 Lipschitz 界 $4$。从积分公式的 $(\gamma^2+1/4)^{-1}$ 权换回 $\gamma^{-2}$ 权只增加一个二阶导数有界的光滑项。$d_2\in(0.539,0.541)$，其附近没有素数幂折点。无时偏时，$S_1\to A_2/Z$ 而 $S_2\to0$。共同偏移把一转路的首项乘以 $1-|\beta_1|/v\ge3/4$。对 $0<\delta\le2^{-12}$，三次采样都留在等待时段，两路滞后都在上述区间，且 $Z(S_1-S_2)\ge3A_2/4-4\delta>0.09$（有理误差界，`NUM`）。各项重叠若另有确定性绝对误差上界 $\epsilon$，差商间隔最多改变 $4\epsilon/\delta$。用原权保留有限高度 $H$ 则另有 $O(\log H/(H\delta))$ 的间隔误差。[素数幂斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [冻结的积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) · [推导与误差核验](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333287240)
+积分显式公式在 $d=\log 2$ 给出局部绝对值项。令 $A_2=\log 2/(4\sqrt2)$，则 $ZK(y)-A_2|y-d|$ 在 $[1/2,3/4]$ 上的一阶导数具有 Lipschitz 界 $4$。从积分公式的 $(\gamma^2+1/4)^{-1}$ 权换回 $\gamma^{-2}$ 权增加的修正项为 $C^2$，二阶导数有界。其系数为两个谱权之差，逐项求两次导数后仍绝对可和。$d_2\in(0.539,0.541)$，其附近没有素数幂折点。无时偏时，$S_1\to A_2/Z$ 而 $S_2\to0$。共同偏移把一转路的首项乘以 $1-|\beta_1|/v\ge3/4$。对 $0<\delta\le2^{-12}$，三次采样都留在等待时段，两路滞后都在上述区间，且 $Z(S_1-S_2)\ge3A_2/4-4\delta>0.09$（有理误差界，`NUM`）。各项重叠若另有确定性绝对误差上界 $\epsilon$，差商间隔最多改变 $4\epsilon/\delta$。用原权保留有限高度 $H$ 则另有 $O(\log H/(H\delta))$ 的间隔误差。[素数幂斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [冻结的积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) · [推导与误差核验](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333287240)
 
 在参考态与滞后 $\log 2$ 的钟态张成的平面上，对生成元先截取 $|\gamma|\le H$ 再压缩。在这对生成态上，带符号谱的对角项相消，非对角项是固定滞后的 $\sin(\gamma\log 2)/\gamma$ 加权和乘以 $i/Z$。兰道零点和的线性主项为实数，故其虚部经分部求和给出 $O(\log^2 H/H)$ 的尾界，截断矩阵在算子范数下收敛。该极限生成元的矩阵指数在这两个滞后处光滑，代入同一差商所得读数都趋于零。极限保留了奇的一阶部分，素数折点来自偶的绝对值项。对于固有时曲线处处相同的等速腰球面路线，这一纯钟协议在相同的实际标签给出相同读数，若要利用指针输运则须另作相位编码。[带高度截断的兰道零点和](appendix-c.md#尖截断的陆道和) · [共同标架中的指针相位](appendix-a-waist-design-corrections.md#ou-waist-two-arm-memory-switch)
 
@@ -354,7 +358,7 @@ $$
 
 <a id="mirror-arc-clifford-clock-quadratic-invisibility"></a>
 
-**共端点时钟与相位能唯一辨认时程时，有限精度能否统一保证辨认？** `MODEL` 对连续非恒定时程，上文已用相位和钟的联合读数证明精确观测的单射性。对于常值时程，读数保留正负歧义。 在[同一霍普夫纤维的联合读数](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history)中取 $u(t)=\cos(2\pi t/T)$。固定 $0<c<1$，比较两个光滑、非常数的度规时程 $d_\pm(t)=\pm c+\epsilon u(t)$，其中 $0<\epsilon<1-c$。仍用第一轴占半个总时长的所有有限区间并 $S$。记 $a=1-s^2$、$g(x)=\sqrt{a-s^2x}-\sqrt{a+s^2x}$，用钟读数的上确界差比较两种制备。
+**共端点时钟与相位能唯一辨认时程时，有限精度能否统一保证辨认？** `MODEL` 对连续非恒定时程，钟与霍普夫相位的联合精确读数唯一确定时程。对于常值时程，读数保留正负歧义。 在[同一霍普夫纤维的联合读数](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history)中取 $u(t)=\cos(2\pi t/T)$。固定 $0<c<1$，比较两个光滑、非常数的度规时程 $d_\pm(t)=\pm c+\epsilon u(t)$，其中 $0<\epsilon<1-c$。仍用第一轴占半个总时长的所有有限区间并 $S$。记 $a=1-s^2$、$g(x)=\sqrt{a-s^2x}-\sqrt{a+s^2x}$，用钟读数的上确界差比较两种制备。
 
 `ARGUED` 所有度规联络的末端相位在这两种制备间逐条相同，因为 $\int_0^T(2\mathbf1_S-1)\,dt=0$ 消掉了恒定差 $2c$。两轴钟率之和是 $d$ 的偶函数。由 $u(t+T/2)=-u(t)$，两制备的钟率之和在整个周期上的积分精确相等。因而每条路线的钟差等于 $\int_0^T(\mathbf1_S-1/2)[g(c+\epsilon u)+g(c-\epsilon u)]\,dt$。固定 $c,s,T$ 并令 $\epsilon\downarrow0$，方括号内的函数一致展开为 $2g(c)+g''(c)\epsilon^2 u^2+O(\epsilon^4)$。常数项被权函数消去；又因 $u^2=(1+\cos(4\pi t/T))/2$，有
 
