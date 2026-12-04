@@ -289,6 +289,27 @@ $$
 
 在 $x=pq$ 处，$x^{k+2}/N\to0$，所以导数最终为正。在每个固定的 $x\in(0,1/2)$ 处，$N I_\varepsilon(x)$ 趋于严格正的极限，导数最终为负。严格递减性迫使零点趋于零。在零点处，极点与积分的归一化极限分别为 $4(k+1)$ 和 $2$，二者的比给出所求尺度。将该尺度用于自由节点的聚拢律时，聚拢估计仍对每个固定的 $B_\varepsilon$ 使用其对应的误差常数。
 
+**变化间距积分的首项修正。** 仍令 $N=pq(p+q)$，假定 $q\to0$ 且最终有 $0<p<q$。对固定自然阶数 $k$ 和趋于 $\xi<1/2$ 的深度 $x=x(\varepsilon)$，有
+$$
+\frac{2(1-x)^{-(k+1)}-NI_\varepsilon(x)}{pq}
+\longrightarrow
+2\left[2(1-\xi)^{-(k+1)}+(k+1)(1-\xi)^{-(k+2)}\right].
+$$
+这里的 $I_\varepsilon(x)$ 包含原残商积分的系数 $4/\pi$。 [归一化积分的首项修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction)
+
+从光滑谱因子在 $u=0$ 的值中减去它在 $u$ 处的值，所得差可写成 $u^2$ 乘一个在零处连续的因子。把两个倒数幂的差写成有限几何和，得到该连续因子在零处的值 $2(1-x)^{-(k+1)}+(k+1)(1-x)^{-(k+2)}$。令 $u=qw$，并继续记 $r=p/q$。除去 $pq$ 后，积分的带权核为
+$$
+\frac{(1+r)w^2}{(r^2+w^2)(1+w^2)}.
+$$
+它的半轴积分仍是 $\pi/2$。部分分式把它写成两个可积倒二次项之差除以 $1-r$。对所有 $0<r<1$，它都不超过 $2/(1+w^2)$。从连续因子中减去其极限值后，可以用这个共同的可积界取极限，因而允许 $r$ 趋零、趋一或在区间内振荡。
+
+在区间 $(0,1-q^2)$ 内取任意最终存在的导数零点族 $z_\varepsilon$。偶数阶导数在该区间严格为负，所以存在这样的零点已推出 $k$ 为奇数。首项尺度使 $z_\varepsilon\to0$，而 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$ 给出
+$$
+\frac{2(1-z_\varepsilon)^{-(k+1)}-NP_\varepsilon(z_\varepsilon)}{pq}
+\longrightarrow 2(k+3).
+$$
+这个修正保留零点处的实际深度和极点项。 [零点处的极点平衡修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction)
+
 **零深度积分的下一阶系数。** 取三个上部深度 $1,1-p^2,1-q^2$，令 $q\to0$ 且最终 $0<p<q$。固定自然阶 $k$，写 $n=k+3$、$N=pq(p+q)$。在求值深度 $x=0$，设 $A(u)=[(u^2+p^2)(u^2+q^2)]^{-1}$、$r(u)=(1+u^2)^{-1}$。实际预解核积分是 $I(0)=(4/\pi)\int_0^\infty A(u)r(u)^n\,du$。
 
 半轴上 $A$ 的质量为 $\pi/(2N)$。代换 $u=pq/v$ 给出 $u^2A(u)$ 的质量为 $\pi/[2(p+q)]$。令 $H_n(u)=\sum_{j=1}^n(n+1-j)r(u)^j$。恒等式 $r(u)^n=1-nu^2+u^4H_n(u)$ 把前两项精确分离。于是
@@ -300,7 +321,40 @@ $$
 2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
 $$
 
-对每个 $u>0$，因子 $u^4A(u)$ 从 $[0,1]$ 内趋于一。余项 $H_n$ 被可积函数 $n(n+1)r/2$ 控制，因此间距比 $p/q$ 不必收敛。用 $u^2$ 作变量代换后，$r^{j+1}$ 的积分等于 $\tfrac12 B(\tfrac12,j+\tfrac12)$，即 $(\pi/2)\binom{2j}{j}/4^j$。例如 $k=0$ 时，系数为 $2(3+2/2+3/8)=35/4$。若要把这个系数用到移动零点，仍须在 $N$ 的尺度上控制求值深度变化带来的差。 [Beta 积分](https://dlmf.nist.gov/5.12.E3) · [三节点推导](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [零深度积分的冻结定理](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+对每个 $u>0$，因子 $u^4A(u)$ 从 $[0,1]$ 内趋于一。余项 $H_n$ 被可积函数 $n(n+1)r/2$ 控制，因此间距比 $p/q$ 不必收敛。用 $u^2$ 作变量代换后，$r^{j+1}$ 的积分等于 $\tfrac12 B(\tfrac12,j+\tfrac12)$，即 $(\pi/2)\binom{2j}{j}/4^j$。例如 $k=0$ 时，系数为 $2(3+2/2+3/8)=35/4$。[Beta 积分](https://dlmf.nist.gov/5.12.E3) · [三节点推导](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [零深度积分的冻结定理](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+
+**在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
+$$
+G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
+D_a=2a^{-m}+ma^{-m-1},\qquad
+H_a(s)=\frac{G_a(s)-G_a(0)+sD_a}{s^2}\quad(s>0).
+$$
+$D_a=-G'_a(0)$。把 $G_a(u^2)=G_a(0)-u^2D_a+u^4H_a(u^2)$ 代入实际积分 $I_\varepsilon(x)$，前两项分别用 $A$ 和 $u^2A$ 的半轴积分消去，得到
+$$
+\frac{NI_\varepsilon(x)-2(1-x)^{-m}+2pqD_{1-x}}{N}
+=\frac4\pi\int_0^\infty u^4 A(u)H_{1-x}(u^2)\,du
+\longrightarrow \frac4\pi\int_0^\infty H_{1-x_0}(u^2)\,du.
+$$
+
+为使估计对变化的 $x$ 一致，在 $a\ge1/2$ 上取 $B_m=2^m[6+8m+4m(m+1)]$。当 $0<s\le1$，Taylor 定理给出 $0\le H_a(s)\le B_m/2$，因为 $0\le G_a''(s)\le B_m$。当 $s\ge1$，由 $G_a(s)\le G_a(0)$ 得 $H_a(s)\le D_a/s$，且 $2D_a\le B_m$。两段合成 $0\le H_a(u^2)\le B_m/(1+u^2)$。对每个 $u>0$，$u^4A(u)$ 从 $[0,1]$ 内趋于一，支配收敛便可用于任意允许的间距比。 [实际深度的积分极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit)
+
+对奇数阶 $k$ 的实际零点 $z_\varepsilon$，已有首项尺度给出 $z_\varepsilon\to0$，精确平衡给出 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$。把上式中的 $x$ 取为 $z_\varepsilon$，积分换成极点项，两个扣除项仍取实际深度。此时极限积分化为上一段的有限二项和。这给出在零点处读出的二阶系数。[实际零点处的极点平衡](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit)
+
+若只把首项系数 $D_{1-x}$ 换成 $D_{1-x_0}$，商式增加 $2(D_{1-x_0}-D_{1-x})/(p+q)$。$x\mapsto D_{1-x}$ 在 $x_0$ 的导数为 $2m(1-x_0)^{-m-1}+m(m+1)(1-x_0)^{-m-2}>0$，故保持相同极限恰要求 $x-x_0=o(p+q)$。例如 $x_0=0$、$x=\sqrt q$、$p=q^2$，则改用固定首项系数会使商式趋于负无穷。
+
+**二阶修正把零点移向何处。** 保持间距趋零的条件，固定奇数阶 $k$，取 $d=k+2$、$\lambda=N^{1/d}$ 和 $c=(2m)^{1/d}$。前文的 $P_\varepsilon(x)$ 是重标度前的极点项，写 $\widetilde P_\varepsilon(x)=x^dP_\varepsilon(x)$。保留完整的极点项，并在变化的求值深度保留积分的前两项，
+$$
+B_\varepsilon(x)=2(1-x)^{-m}-2pqD_{1-x},\qquad
+F_\varepsilon(y)=y^dB_\varepsilon(\lambda y)-\widetilde P_\varepsilon(\lambda y).
+$$
+对所有充分小的正 $\varepsilon$，$F_\varepsilon$ 在 $[c/2,3c/2]$ 中恰有一个零点 $w_\varepsilon$。两端的函数值分别趋于 $2(y^d-c^d)$ 在相应端点的值，符号相反。这个区间上，极限导数 $2dy^{d-1}$ 有严格正的统一下界。重标度后的极点项关于 $x$ 是仿射函数。$F_\varepsilon$ 的导数在 $(0,0,0,y)$ 附近关于 $p,q,\lambda,y$ 连续，因此由区间的紧性可得到整个区间上的正下界。 [截断平衡的唯一根](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L225)
+
+若 $z_\varepsilon$ 最终是深度 $1,1-p^2,1-q^2$ 所对应的 $k$ 阶残商导数在 $(0,1-q^2)$ 中的零点，则它相对 $\lambda w_\varepsilon$ 的位移满足
+$$
+\frac{z_\varepsilon-\lambda w_\varepsilon}{\lambda N}
+\longrightarrow -\frac{cC_k}{2d},
+$$
+其中 $C_k$ 为上文的零深度系数。首项尺度给出 $z_\varepsilon/\lambda\to c$。由截断根方程，$w_\varepsilon^d=\widetilde P_\varepsilon(\lambda w_\varepsilon)/B_\varepsilon(\lambda w_\varepsilon)\to2m$，因此 $w_\varepsilon$ 也趋于 $c$。在 $y=z_\varepsilon/\lambda$ 处，中心化修正给出 $F_\varepsilon(y)/N\to-c^dC_k$。对 $F_\varepsilon(y)$ 与 $F_\varepsilon(w_\varepsilon)=0$ 之差应用中值定理，两点之间的导数趋于 $2dc^{d-1}$，相除即得位移。由于 $C_k$ 为正，实际零点最终位于 $\lambda w_\varepsilon$ 下方。这个比较允许间距比 $p/q$ 以任意方式变化。 [奇数阶实际零点的带符号位移](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L343)
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 

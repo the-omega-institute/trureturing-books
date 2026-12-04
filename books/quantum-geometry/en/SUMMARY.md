@@ -261,6 +261,7 @@
   - [39.8 OmegaMath Zero-Axiom De-Approximation Recompilation and Self-Referential Monograph Atlas Closure: Six-Pillar Rational Reduction, d⁸ Quadrupole Slicing, Hecke–Ramanujan Positivity, and Twelve-Node Fixed-Point Closure](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)
   - [39.9 Positivity as Outward Circular-Arc Convexity, Base-64 Klein Throat Flip Renormalization, and the Seven-Ring Monograph Synthesis](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)
   - [39.10 Geometric Grand Unification of General Relativity and Quantum Mechanics on the Quantum Prototile Q_Ω: 64 = 56 + 8 Dual Projection, the Purity–Curvature Master Identity, and the Singularity-Free Klein Horizon](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)
+  - [39.11 Master Blueprint of the Octarcon ($\mathcal{Q}_\Omega$ / Klein64): Six-Tier Boundaryless Geometry–Quantum–Gravity Closure, Four-Context Nomenclature, and Holographic Dissection](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)
 
 # Coda and Appendices
 

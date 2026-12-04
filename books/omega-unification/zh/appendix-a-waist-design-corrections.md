@@ -14,6 +14,42 @@
 
 借助这个法向，把四阶曲率张量投到 $n^\perp$。由于初始外曲率为零，高斯方程给出的正是空间内禀曲率。双腰点上写 $q=4+2\sqrt2$，空间 Ricci 在两个经向上取 $2q$，在四个球面方向上取 $q+q^2/2$。令 $P_m$ 投到经向本征平面。两次接合的首腿沿腰球，单位切向满足 $|P_m v_2|=0$。一次接合的首腿 $AK$ 长为 $\ell$，终点离腰面的子午距离为 $d$。短测地线留在腰面一侧，该距离沿程是凹函数，故 $|P_m v_1|\ge d/\ell$。在本族中 $d/\ell$ 趋于 $1/(6+\sqrt{15})$。所以两首腿在同一张曲率确定的空间切片上的 Ricci 读数极限相差 $0.1691218\ldots$。若首腿按非零速率提升成类时路线，把四速度投到上述空间并归一化，即可测同一读数。这项区分在初始自由落体短尺加速度已调成各向同性时依然存在。[时空法向、有限弧长下界与推动容差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356292406)
 
+### 首拐角之间的快门与调制开关 {#ou-waist-shutter-modulation-switch}
+
+`MODEL / ARGUED` 沿用对称同侧腰球路线，取 $0<\epsilon\le\pi/8$、$\beta=\arctan((1+\sqrt2)\tan\epsilon)$。一转、两转的角长分别为 $(\epsilon+\beta,\epsilon+\beta)$ 和 $(\epsilon,2\beta,\epsilon)$，总角长都是 $L=2(\epsilon+\beta)$。按共同恒速行进，转弯处无停留。把总用时归一为一，名义快门放在两路首拐角时刻 $\epsilon/L$、$1/2$ 的正中点，到两角的距离都是 $\delta_*=\beta/(2L)$。每份副本允许用任意固定端点的严格递增时标移动快门，最大位移为 $\delta$。[同一路线的全程调时界](appendix-a-waist-equal-time-designs.md#ou-waist-mounting-time-tolerance)
+
+以短测地线闭合快门前的路径，共用旋子标架取参考 $1$。当 $\delta<\delta_*$，一转的前缀都在首腿，旋子仍为单位元。两转的前缀已进入中腿，旋子为 $(1+ti)/\sqrt{1+t^2}$。若已走过中腿角长 $v$，由两腿的旋子乘积取径向与实部分量之比，得到 $t=\tan(\epsilon/2)\tan(v/2)$。因此每份两转副本都有
+
+$$
+t\ge t_*=\tan(\epsilon/2)\tan\bigl(L(\delta_*-\delta)/2\bigr)>0.
+$$
+
+时标达到 $\delta_*$ 时，两转快门可落在首角，一转快门仍可留在首腿，两路都能读到单位前缀旋子。
+
+每条记录制备同一路线的两份副本。它们共用按解析重数 $m_\gamma$ 加权的正纵标 $\gamma$，质量为 $m_\gamma/[\lambda_1(\gamma^2+1/4)]$，其中 $\lambda_1$ 为第一 Li 系数。临界线上的共轭两侧质量相等，故冻结恒等式给出的全质量 $2\lambda_1$ 在正侧恰取一半。写 $Z=200/(\gamma^2+1/4)$、$X=Z-\mathbb E Z$、$V=\operatorname{Var}Z>0$。从上式制备中独立抽公平开关 $B\in\{0,1\}$ 和公平符号 $S\in\{-1,1\}$，二者也相互独立。第 $\ell$ 份副本选地址 $2$ 的概率为 $p_\ell+BSA X$，否则选 $0$，其中 $A>0$ 是共用增益。两个符号下概率都须合法。先抽取包含高度、两份基准与两份调时的完整向量。这些量可在两份之间相关。给定整个向量后，$(B,S)$ 在四个设置上仍均匀。给定上述控制量后，各副本的门址和点击各自抽取，两份的抽样相互独立。只保留 $B$ 与点击总数 $K$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [第一 Li 质量的冻结求和恒等式](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum)
+
+在斜率 $t$ 处，地址 $0,2$ 的平方内积依次为 $1/(1+t^2)$、$(1-t)^2/[4(1+t^2)]$。用点击函数 $H(u)=8(1-u)(1+4u)/15$，记两地址响应依次为 $a(t)$、$a(t)+s(t)$。允许的斜率小于 $1/2$，在此范围 $s(t)>0$ 且从 $s(0)=4/5$ 严格递减。每份的点击均值为 $a(t_\ell)+s(t_\ell)(p_\ell+BSA X)$。取两均值的乘积，对 $S$ 平均，再用开关相减，基准双击率与一次项都消去：
+
+$$
+C=\Pr(K=2\mid B=1)-\Pr(K=2\mid B=0)
+=A^2\mathbb E[s(t_1)s(t_2)X^2].
+$$
+
+两组的平均计数相等，三格概率差因而是 $(C,-2C,C)$。取值域长为一的读头 $(2B-1)(1/2-\mathbf 1_{\{K=1\}})$ 的期望正是 $C$。所以对两路各自可选的调时和基准，$(B,K)$ 的总变差至少为 $A^2V[s(0)^2-s(t_*)^2]$。取 $A=1/40$，这项双击对比的系数就是 $1/1600$。到 $\delta_*$ 可共用单位前缀和同一基准，整张联合律精确重合，故快门位移阈值是锐的。
+
+`NUM` 取 $\tan\epsilon=1/3$、$\delta=4/25$、$A=1/40$，快门区间的斜率端点约为 $0.00154266,0.05545826$。用前八枚正纵标的区间对全谱方差作下界，得到保留 $B$ 的总变差大于 $1.68\times10^{-8}$。 [正纵标区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)若上报的两张联合律还分别有总变差误差 $\eta_1,\eta_2$，可从保证间隔中扣除 $\eta_1+\eta_2$。这个读数误差预算独立于前面的快门位移预算。
+
+`ARGUED / NUM` 擦去 $B$ 即可精确同报。一转取基准 $1/2$。两转让两份共用斜率 $l=1/500$ 或 $h=1/20$，取后者的概率为 $w$，混合独立于纵标。以 $\bar a=(1-w)a(l)+wa(h)$、$\bar s=(1-w)s(l)+ws(h)$ 记混合响应的基准与增量。选固定基准 $p(w)=(2/5-\bar a)/\bar s\in(0.50,0.51)$，使每次点击均值保持 $2/5$。擦去开关后，两转减一转的双击率差为
+
+$$
+\begin{aligned}
+D(w)={}&w(1-w)\bigl[a(h)-a(l)+(s(h)-s(l))p(w)\bigr]^2\\
+&-\tfrac12 A^2 V\bigl[s(0)^2-(1-w)s(l)^2-ws(h)^2\bigr].
+\end{aligned}
+$$
+
+方差下界给 $D(0)<0$，由 $0<Z<1$ 得到的 $V\le1/4$ 给 $D(1/2)>0$。连续性遂给出对完整 Li 律适用的精确碰撞，同均值、同双击率固定了全部三格概率。若另将末端旋子投影到一转旋子直线上，两路份额仍相差大于 $0.00163386$。[快门几何、开关对比与精确同报计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346185181)
+
 ### 腰部最优设计的区间界 {#ou-body-intrinsic-waist-global-enclosure}
 
 `ARGUED` 对曲率校准分析器，满足全程乘积、在腰部附近等时的设计，其 Cayley 首项系数上确界位于 $(0.02032502,0.02032510)$。严格可行的下界使用中央纬向腿。把较短的外侧法向腿长归一为一，令较长者为 $c\ge1$，中央腿长为 $b>0$。置 $x=\cos\theta$、$s=\sin\theta$ 且 $x,s\ge0$，并写 $h=1/\sqrt2$、$R=h-1/2$、$e=R/h$。按反射与交换外腿，两种经向符号选择有同一三腿总长
@@ -275,6 +311,36 @@ $$
 1-2s+(s-2)s^4+e^2(1+s)(1-s)^4=0.
 $$
 对极限长度上限上的纯腿系数微分，导数符号由该多项式给出。如腰部经向中腿情形，其导数严格为负，在零和一两端的函数值异号。锐首项值是在 $s=s_e$ 和 $m=(1-s_e)^2$ 处的系数，可由严格设计逼近。系数沿 $e$ 严格增大，而 $R_{\mathrm{eff}}=h-1/(2\cos\lambda_0)$ 随 $|\lambda_0|$ 增大而减小，故锐值随绝对纬度严格降低。非零纬度趋近零时，极限为腰部经向中腿值 $(0.00209484,0.00209486)$ 内的数。零纬度使倾斜支可行，较大值落在 $(0.02032509493820270,0.02032509493820285)$。这些都是趋于正则点的路线族极限。
+
+## 用定向极投影区分八条同钟路线 {#ou-waist-signed-latitude-readout}
+
+`MODEL / ARGUED` 固定有序端点 $A,E$（$-1<A\cdot E<1$）、总角长 $L$ 和从 $E$ 沿劣大圆弧回到 $A$ 的闭路输运角 $\phi\in(-\pi,\pi)$，以绕 $A$ 的右手方向为正。考虑三条开路腿 $(a,b,c)\in(0,\pi/2)^3$ 及两个带符号直角 $\epsilon,\eta\in\{-1,1\}$。这是[腰面四支反演](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)的有向读数。令 $B=b/2$、$U=(L-b)/2$、$d=-\epsilon\eta$、$D=(a+dc)/2$、$J=(a-dc)/2$。在起点径向为 $i$、首腿切向为 $j$ 的标架中，记 $Z(x)=\cos(x/2)+k\sin(x/2)$。开路输运的正标量提升是 $Z(a)(\cos B-\epsilon j\sin B)Z(dc)$。去掉直接劣弧的旋转，可从端点和闭路角读出其标量分量 $w$ 和径向分量 $s$：
+
+$$
+\begin{aligned}
+w&=\cos B\cos D=\sqrt{(1+A\cdot E)/2}\,\cos(\phi/2),\\
+s&=\epsilon\sin B\sin J=\sqrt{(1+A\cdot E)/2}\,\sin(\phi/2).
+\end{aligned}
+$$
+
+设 $\kappa=\cos(L/2)$。异向转弯时 $D=U$，故 $\cos(b-L/2)=2w-\kappa$，外腿是 $U\pm J$，其中 $\sin J=s/(\epsilon\sin B)$。同向转弯时 $J=U$，故 $\cos(b-L/2)=\kappa+2|s|$，两转均取 $\operatorname{sgn}s$，外腿是 $U\pm D$，其中 $\cos D=w/\cos B$。只保留正锐角解并按有序路线计数。给定一个合格解，绕 $A$ 的旋转把原始终点唯一配准到 $E$。
+
+在同一个正则纬面 $u$ 重走角向顶点。采用度量 $du^2+f(u)^2g_{S^2}$，其中 $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$、$|u|<\pi/(4\sqrt2)$。令 $\lambda=-f'(u)$，从有向单位子午向量出发，把该方向在每点与角向径矢作等距识别。沿一段角长 $\ell$ 的大圆方向，单位子午向量 $m$、角向切向 $T$ 满足 $\nabla m=f'T$、$\nabla T=-f'm$（按角弧长求导），大圆极平行。平行向量在移动标架中转过 $\lambda\ell$，标架转过 $\ell$，故识别后的开路输运 $P_\lambda$ 逐腿绕其大圆极转过 $(1+\lambda)\ell$。在拐点连续携带向量。令 $K=(A\times E)/\lVert A\times E\rVert$，读末端的子午投影 $R=E\cdot P_\lambda A$，另沿腰面开路输运后的定向极读取 $S=(P_0K)\cdot P_\lambda A$。同一组有向闭路数据给出同一根探测轴 $P_0K$。
+
+把每腿的额外旋转拉回起点，可将 $P_0^{-1}P_\lambda$ 提升为 $Z(dc\lambda)[\cos(\lambda B)-\epsilon j\sin(\lambda B)]Z(a\lambda)$。若标量与径向分量为 $v_0,v_i$，则 $R=2(v_0^2+v_i^2)-1$，其中 $v_0=\cos(\lambda B)\cos(\lambda D)$、$v_i=-\epsilon\sin(\lambda B)\sin(\lambda J)$。因此固定中腿时，同向分支的外腿交换和异向分支的首转改号均不改变 $R$。
+
+`NUM` 取 $L=120^\circ$、$A\cdot E=73/625$、$\phi=2\arctan(5/18)$，即 $(w,s)=(18/25,1/5)$。两种转法的中腿余弦方程右端分别为 $47/50,9/10$。四根约为 $34.158067^\circ,40.051556^\circ,79.948444^\circ,85.841933^\circ$，每根有两条合格的有序路线。取 $\lambda=1/2$，区间计算给出四种中腿的子午投影最小间隔大于 $0.000114$，八条路线的定向投影最小间隔大于 $0.001166$。在目录、纬面与探测轴都精确时，确定性标量误差严格小于相应最小间隔的一半即可唯一识别。达到一半时，最近两项可以报告同一个中点。
+
+`ARGUED / NUM` 取相同 $L$ 而令 $A\cdot E=23/625$、$\phi=0$。正腿只允许异向转弯且 $a=c=U$，两根 $b,L-b$ 交换 $B,U$。此时 $R=2\cos^2(\lambda B)\cos^2(\lambda U)-1$，故四路在每个正则纬面的子午投影都相同。在 $\lambda=1/2$，四路定向投影分别落在下列四个区间中，每组对应一条路线。
+
+$$
+(-4073814,-4073813),\quad (-2752307,-2752306),\quad
+(2752306,2752307),\quad (4073813,4073814)
+$$
+
+区间端点以 $10^{-8}$ 为单位。这四路的腰面闭路输运均为零，带符号的纬面投影仍逐路有别。[有向反演、输运乘积与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324894376)
+
+在超静态模型 $-dt^2+g_B$ 中取光速为一，理想转弯瞬时完成且无停留。每个纬面内各路等长，按共同恒定亚光速 $0<v<1$ 行进，固有时均为 $f(u)L\sqrt{1-v^2}/v$，其中 $L$ 用弧度。用同一批由 [@thm-ou-ch03-imported-rh] 给出的临界线纵标编码这只钟时，$e^{i\gamma\tau}$ 在各路逐零点相等。
 
 ## 腰球面连续两次直角所需的最小素数幂分母 {#ou-prime-power-waist-turns}
 
