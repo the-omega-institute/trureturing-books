@@ -1,6 +1,6 @@
 # C.14 用八个素数幂标定首两枚正纵标 {#sec-ou-appc-eight-prime-power-certificate}
 
-[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-four-prime-power-certificate) 改用采样级数作定位窗，把半带宽降到 $15/8<\log7$，素数和只剩 $2,3,4,5$。[C.14.5](#ou-first-two-ordinates-band-lower-bound) 证明半带宽不超过 $0.222$ 时这种认证不可能。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
+[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-four-prime-power-certificate) 改用采样级数作定位窗，把半带宽降到 $15/8<\log7$，素数和只剩 $2,3,4,5$。[C.14.5](#ou-first-two-ordinates-band-lower-bound) 证明半带宽不超过 $0.802$ 时这种认证不可能，所以第二定位窗的支撑必须越过 $\log2$。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
 
 ## C.14.1 窗、支撑与计数下界 {#ou-eight-prime-power-windows}
 
@@ -102,28 +102,34 @@ $F_j$ 是偶的整函数，在实轴上取实值，所以在正半轴，$H_j$ �
 
 两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $15/8<\log7$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5$。系数归一到最大绝对值为 $1$；$(u^2-L_j^2)(U_j^2-u^2)$ 在框上不超过 $1.6\times10^{-14}$，定位和的量级也相应地小。证书仍不使用任何零点的数值。[复算程序](../assets/first-two-ordinates-four-prime-power-certificate.py)
 
-`NUM` 作为与证书无关的对照，同一程序还能把三个窗直接在 Arb 给出的前 $20000$ 枚正纵标上求和。部分和依次约为 $9.96615\times10^{-18}$、$1.20952\times10^{-20}$ 与 $2.0601860354$，都落在上表的区间内。第二个框上，$\gamma_2$ 一项约为 $3.850\times10^{-20}$，其余纵标合计约为 $-2.641\times10^{-20}$，两者绝对值之比约为 $1.46$。
+`NUM` 作为与证书无关的对照，同一程序还能把三个窗直接在 Arb 给出的前 $20000$ 枚正纵标上求和。部分和依次约为 $9.96615\times10^{-18}$、$1.20952\times10^{-20}$ 与 $2.060186035$，都落在上表的区间内。第二个框上，$\gamma_2$ 一项约为 $3.850\times10^{-20}$，其余纵标合计约为 $-2.641\times10^{-20}$，两者绝对值之比约为 $1.46$。
 
 ## C.14.5 半带宽的一个下界 {#ou-first-two-ordinates-band-lower-bound}
 
-`ARGUED / CERT` 半带宽不能任意小。设 $B\le0.222$，$H$ 是满足第二定位窗全部条件的偶窗：满足引理 5 的检验函数条件，在实轴上取实值，傅里叶支撑在 $[-B,B]$ 内，在正半轴于开框 $(L_2,U_2)$ 外非正，在框端点为零。则 $S(H)\le0$，这个半带宽无法认证第二枚纵标。
+`ARGUED / CERT` 半带宽不能任意小。设 $B\le0.802$，$H$ 是满足第二定位窗全部条件的偶窗：满足引理 5 的检验函数条件，在实轴上取实值，傅里叶支撑在 $[-B,B]$ 内，在正半轴于开框 $(L_2,U_2)$ 外非正，在框端点为零。则 $S(H)\le0$，这个半带宽无法认证第二枚纵标。因为 $0.802>\log2$，第二定位窗的傅里叶支撑必须越过 $\log2$：公式里 $n=2$ 的素数项不能靠支撑条件去掉。
 
-记 $q(u)=(u^2-L_2^2)(U_2^2-u^2)$、$w=U_2-L_2$。$K=H/q$ 是指数型至多为 $B$ 的偶整函数，在实轴上有界可积，在两个框 $\pm(L_2,U_2)$ 之外非负。令 $\eta=\sup_{\mathbb R}|K|$。由 Bernstein 不等式 $|K'|\le B\eta$，而 $K$ 在框端点非负，所以框内 $K\ge-wB\eta$。取框中点 $m_2$ 与 $c_0=1.000001$，令 $\varphi(u)=c_0[\operatorname{sinc}(B(u-m_2)/4)^4+\operatorname{sinc}(B(u+m_2)/4)^4]$。它非负，指数型为 $B$，在两个框上不小于 $1$，所以 $\widetilde K=K+wB\eta\varphi$ 在整个实轴非负。由 Akhiezer 的分解定理（文献结果，未在本书形式化），$\widetilde K=|F|^2$，其中 $F$ 是平方可积、指数型至多为 $B/2$ 的整函数。
-
-令 $\Lambda'$ 为除 $\pm\gamma_2$ 外的全体零点纵标，$\delta$ 为其相邻点的最大间隔，$w_\lambda\le\delta$ 为各点的 Voronoi 胞长。在每个胞的两半上用 Wirtinger 不等式，再用 $\|F'\|_2\le(B/2)\|F\|_2$，得 $(1-\delta B/2\pi)^2\|F\|_2^2\le\sum_{\lambda\in\Lambda'}w_\lambda|F(\lambda)|^2$。又有 $|F(x)|^2\le(B/2\pi)\|F\|_2^2$。记 $A'=(B/2\pi)(1-\delta B/2\pi)^{-2}$ 与 $\Phi=\sum_{\lambda\in\Lambda'}w_\lambda\varphi(\lambda)$。因为 $K\ge-wB\eta$ 且 $wB<1$，有 $\eta=\sup K\le\sup\widetilde K\le A'\sum_{\lambda\in\Lambda'}w_\lambda\widetilde K(\lambda)$。$\Lambda'$ 的点都在框外，那里 $K\ge0$，再用 $w_\lambda\le\delta$ 与 $K$ 的偶性，得
+记 $q(u)=(u^2-L_2^2)(U_2^2-u^2)$、$w=U_2-L_2$。$K=H/q$ 是指数型至多为 $B$ 的偶整函数，在两个框 $\pm(L_2,U_2)$ 之外非负。去掉 $\pm\gamma_2$ 后，零点纵标在 $-\gamma_1$ 与 $\gamma_1$ 之间、$\gamma_1$ 与 $\gamma_3$ 之间各留下一段空隙。为了补上它们，取 $a=7$、$b=39/2$、$\varepsilon=1/1600$，令
 
 $$
-\eta\,(1-A'wB\Phi)\le2A'\delta\sum_{k\ne2}K(\gamma_k).
+\Theta(u)=u^2(u^2-a^2)^2(u^2-b^2)^2\operatorname{sinc}(\varepsilon u)^6 .
 $$
 
-另一方面，$\gamma_2$ 在框内，其余正纵标都在框外，那里 $q<0$ 而 $K\ge0$。记 $q_{\max}$ 为 $q$ 在框上的最大值，$q_{\min}=\min_{k\ne2}|q(\gamma_k)|$，则 $S(H)\le q_{\max}\eta-q_{\min}\sum_{k\ne2}K(\gamma_k)$。所以只要
+$\Theta$ 在实轴非负，指数型为 $6\varepsilon$，在 $0,\pm a,\pm b$ 处为零，当 $|u|\ge b$ 时不超过 $\varepsilon^{-6}u^4$。令 $K_\Theta=K\Theta$、$B_\Theta=B+6\varepsilon$。由引理 5 的衰减条件，$K_\Theta$ 在实轴上有界可积；它的指数型至多为 $B_\Theta$，在两个框之外非负。令 $\eta=\sup_{\mathbb R}|K_\Theta|$。由 Bernstein 不等式 $|K_\Theta'|\le B_\Theta\eta$，而 $K_\Theta$ 在框端点非负，所以框内 $K_\Theta\ge-wB_\Theta\eta$。取框中点 $m_2$ 与 $c_0=1.000001$，令 $\varphi(u)=c_0[\operatorname{sinc}(B_\Theta(u-m_2)/4)^4+\operatorname{sinc}(B_\Theta(u+m_2)/4)^4]$。它非负，指数型为 $B_\Theta$，在两个框上不小于 $1$，所以 $\widetilde K=K_\Theta+wB_\Theta\eta\varphi$ 在整个实轴非负。由 Akhiezer 的分解定理（文献结果，未在本书形式化），$\widetilde K=|F|^2$，其中 $F$ 是平方可积、指数型至多为 $B_\Theta/2$ 的整函数。
+
+令 $\Lambda$ 为除 $\pm\gamma_2$ 外的全体零点纵标再添上 $0,\pm a,\pm b$，$\delta$ 为其相邻点间隔的一个上界，$w_\lambda\le\delta$ 为各点的 Voronoi 胞长。在每个胞的两半上用 Wirtinger 不等式，再用 $\|F'\|_2\le(B_\Theta/2)\|F\|_2$，得 $(1-\delta B_\Theta/2\pi)^2\|F\|_2^2\le\sum_{\lambda\in\Lambda}w_\lambda|F(\lambda)|^2$。又有 $|F(x)|^2\le(B_\Theta/2\pi)\|F\|_2^2$。记 $A'=(B_\Theta/2\pi)(1-\delta B_\Theta/2\pi)^{-2}$ 与 $\Phi=\sum_{\lambda\in\Lambda}w_\lambda\varphi(\lambda)$。因为 $K_\Theta\ge-wB_\Theta\eta$ 且 $wB_\Theta<1$，有 $\eta=\sup K_\Theta\le\sup\widetilde K\le A'\sum_{\lambda\in\Lambda}w_\lambda\widetilde K(\lambda)$。添上的五个点处 $K_\Theta=0$，其余的点都在框外，那里 $K_\Theta\ge0$。再用 $w_\lambda\le\delta$ 与偶性，得
 
 $$
-q_{\max}\cdot2A'\delta\le q_{\min}\,(1-A'wB\Phi),
+\eta\,(1-A'wB_\Theta\Phi)\le2A'\delta\sum_{k\ne2}K(\gamma_k)\Theta(\gamma_k).
+$$
+
+另一方面，$\gamma_2$ 在框内，其余正纵标都在框外，那里 $q<0$ 而 $K\ge0$。记 $q_{\max}$ 为 $q$ 在框上的最大值，$\Theta_{\min}$ 为 $\Theta$ 在框上的最小值，$\rho$ 为 $\Theta/|q|$ 在其余正纵标上的一个上界。则 $K(\gamma_2)\le\eta/\Theta_{\min}$，而 $k\ne2$ 时 $|q(\gamma_k)|K(\gamma_k)\ge K(\gamma_k)\Theta(\gamma_k)/\rho$，于是 $S(H)\le q_{\max}\eta/\Theta_{\min}-\rho^{-1}\sum_{k\ne2}K(\gamma_k)\Theta(\gamma_k)$。所以只要
+
+$$
+q_{\max}\cdot2A'\delta\rho\le\Theta_{\min}\,(1-A'wB_\Theta\Phi),
 $$
 
 就有 $S(H)\le0$。
 
-数值输入如下。$\Lambda'$ 在原点两侧的间隔是 $2\gamma_1<28.2694503$。由 C.14.2 的证书，$(0,21.1]$ 内只有 $\gamma_1,\gamma_2$，所以 $q_{\min}>10.7$，而 $q_{\max}<1.6\times10^{-14}$。Hardy 的 $Z$ 函数在 $[21.1,1000]$ 上步长 $1/4$ 的格点处有 $647$ 次由球算术判定的变号，相邻两次相距不到 $10.97$。高度 $1000$ 以上的间隔与 $\Phi$ 用零点计数界 $|N(T)-F(T)|<0.137\log T+0.443\log\log T+4.350$（$T\ge2$，$F(T)=\tfrac{T}{2\pi}\log\tfrac{T}{2\pi}-\tfrac{T}{2\pi}+\tfrac78$；Backlund 1918，文献结果，未在本书形式化）控制。于是 $\delta=2\gamma_1$ 是最大间隔，$\Phi<9633$。$B=0.222$ 时 $A'<25700$，不等式左边小于 $2.4\times10^{-8}$，右边大于 $7.2$。[复算程序](../assets/first-two-ordinates-band-lower-bound-certificate.py)
+数值输入如下。由 C.14.2 的证书，$(0,21.1]$ 内只有 $\gamma_1,\gamma_2$，所以其余正纵标都在第一个框与 $[21.1,\infty)$ 的并集内，$\rho$ 取 $\Theta/|q|$ 在这个并集上的上界：$[21.1,6400]$ 按宽 $1/20$ 的小段用球算术取界，$6400$ 以外用 $\Theta\le u^{10}(\varepsilon u)^{-6}$ 与 $|q|\ge u^4(1-U_2^2/u^2)^2$，得 $\rho<1.6782\times10^{19}$。另有 $\Theta_{\min}>2.594\times10^{11}$ 与 $q_{\max}<1.6\times10^{-14}$。$\Lambda$ 在正半轴上最低的四个间隔依次不超过 $7$、$7.135$、$5.366$、$5.6$。Hardy 的 $Z$ 函数在 $[21.1,1020000]$ 上步长 $1/4$ 的格点处有 $1718425$ 次由球算术判定的变号，相邻两次相距不到 $5.75$，最后一次在高度 $1019999.6$ 以上。更高处的间隔用零点计数界 $|N(T)-F(T)|<0.137\log T+0.443\log\log T+4.350$（$T\ge200$，$F(T)=\tfrac{T}{2\pi}\log\tfrac{T}{2\pi}-\tfrac{T}{2\pi}+\tfrac78$；Backlund 1918，文献结果，未在本书形式化）控制：左端点不低于 $1019999.6$、长为 $389/50$ 的区间必含零点纵标。于是可取 $\delta=389/50$。胞长不超过 $\delta$，而 $\varphi$ 不超过两个单峰函数 $c_0\min\{1,(4/(B_\Theta|u\mp m_2|))^4\}$ 之和，所以 $\Phi\le2c_0(2\delta+32/(3B_\Theta))<57.6$。$B=0.802$ 时 $\delta B_\Theta/2\pi<0.99771$，$A'<24246$，不等式左边小于 $1.01\times10^{11}$，右边大于 $2.57\times10^{11}$。[复算程序](../assets/first-two-ordinates-band-lower-bound-certificate.py)
 
-这个论证要求 $\delta B<2\pi$，即 $B<\pi/\gamma_1\approx0.2223$。只有在这个范围内，除去 $\pm\gamma_2$ 的零点集才足够密，带限函数的大小才能由它在这些点上的取值控制。$0.222$ 与 $15/8$ 之间没有结论，见 [@prob-ou-first-two-ordinates-smaller-band]。
+这个论证要求 $\delta B_\Theta<2\pi$。$\delta$ 受两处限制。低处的空隙可以靠给 $\Theta$ 添零点补上，但每添一对零点，$\Theta$ 的次数加四，$\rho/\Theta_{\min}$ 随之变大，而不等式的余量只有 $q_{\max}^{-1}$ 那么多。高处的间隔由零点计数界控制，在高度 $10^6$ 附近它只能给出 $389/50$。$0.802$ 与 $15/8$ 之间没有结论，见 [@prob-ou-first-two-ordinates-smaller-band]。
