@@ -16270,6 +16270,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/TerminalBearingProjectiveObstruction.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TerminalBearingProjectiveObstruction",
+      "name": "D5.S3.Geometry.UnitQuaternions.TerminalBearingProjectiveObstruction.result",
+      "kind": "theorem",
+      "statement_id": "sha256:98d1130d4b47800add76ad7d7dafa8fd17194f6c8601252d32b4d276b177f807",
+      "line": 45,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/TerminalTangentBearing.terminal_tangent_bearing": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TerminalTangentBearing",
+      "name": "D5.S3.Geometry.UnitQuaternions.TerminalTangentBearing.terminal_tangent_bearing",
+      "kind": "theorem",
+      "statement_id": "sha256:8d4a4ed0b25585116cca756339f43c64f78dcf1eb9aab56ab39b8122ba435789",
+      "line": 86,
+      "signature": "theorem terminal_tangent_bearing : BearingLaw comparison",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration.line_calibration_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration",
       "name": "D5.S3.Geometry.UnitQuaternions.TetrahedralLineCalibration.line_calibration_law",
