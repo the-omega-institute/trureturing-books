@@ -24,6 +24,35 @@ $$
 
 这两次曝光的洁净功率在该标定下约为 $(0.90110951,0.36899916)$ 和 $(0.36901226,0.90107751)$。相位随延迟扫过整周期，两种符号的极值都能取到。在 $\varepsilon_*$ 处，各曝光的增益比区间均包含 $1$，任意有限个到达后读数便可共报。区间计算给出 $0.41893404<\varepsilon_*<0.41893405$。因而共钟标定下，即使再选更多曝光时刻，能保证分离的误差上限也只能略高于上述两次曝光的保证。[比值判据、区间界与双模标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7303462251)
 
+## 右闭带与开带的相干端点读数 {#ou-coherent-landau-endpoint-multiplicity}
+
+`MODEL` 沿用[登记高度箱](appendix-a-window-cutoffs-and-path-memory.md#ou-registered-height-four-shutters)的共端点直达、折线路线，分别独立标定为升权 $f_+(u)=2u$ 和降权 $f_-(u)=2(1-u)$。现在取 $H\ge2^{40}$ 的高度带，令 $u=(\gamma-H)/H$、$\ell=\log2$、$a_2=\ell/(2\pi\sqrt2)$。在载频 $\ell+t/H$（$|t|\le1$）下制备复场。$C=(H,2H]$ 为右闭带，$O=(H,2H)$ 为开带。两臂用同一零点目录、解析重数 $m_\gamma$ 和中心相位约定，在校准相对相位后以单位系数相减：
+
+$$
+A_{I,f}(t)=-\frac{1}{a_2H}\sum_{\gamma\in I}m_\gamma f(u)e^{i\ell\gamma+it(u-1/2)},
+\qquad D=A_{C,f}(t)-A_{O,f}(t).
+$$
+
+`ARGUED` 共同载频使所有带内项抵消。令 $m$ 为 $2H$ 处的解析重数（无零点时为零），$\kappa=2/a_2$、$\phi=2H\ell$。升权场差精确等于 $-(\kappa m/H)e^{i(\phi+t/2)}$，降权场差为零。参考场 $P=A_{C,f_P}(t)$ 取三角权 $f_P(u)=2-4|u-1/2|$，两端皆为零。
+
+四个相位的干涉功率为 $Y_k=g|P+i^kD|^2+b$（$k=0,1,2,3$），另读参考 $Y_P=g|P|^2+b$ 与暗场 $Y_\varnothing=b$。$g>0$、$b$ 在一组内固定，可随路线变化。四个交叉项给出 $gD\overline P$，参考减暗场给出 $g|P|^2$，所以
+
+$$
+ Z=-\frac{He^{-i\phi}}{\kappa}\,
+ \frac{Y_0-Y_2+i(Y_3-Y_1)}{4(Y_P-Y_\varnothing)}
+ =-\frac{He^{-i\phi}}{\kappa}\frac{D}{P}.
+$$
+
+公共场相位、增益和偏置均消去。理想报告在 $P\ne0$ 时完整保留 $D/P$，两路无误差报告等价恰在 $m=0$ 时成立。
+
+把临界线定理 [@thm-ou-ch03-imported-rh] 代入带符号陆道和，取 $x=2e^{t/H}$、$L=\log(16H)$。对 $H\le V\le2H$，从 $-(2\pi/H\ell)\sum_{0<\gamma\le V}m_\gamma x^\rho$ 扣除共振主项 $H^{-1}\int_0^V e^{ity/H}\,dy$，余差不超过 $5000L^2/H$，这里使用系数 $216,180$ 的显式界。分部求和使参考窗的余差由总变差 $4$ 控制。于是 $|P-F(t)|\le\varepsilon=21000L^2/H<1/50000$，其中 $F(t)=\operatorname{sinc}^2(t/4)$、$\operatorname{sinc}(y)=\sin(y)/y$（零处取一）。在 $|t|\le1$ 时 $0.97<F(t)\le1$、$0.97<|P|<1.001$，且 $|F'|\le1/24$。单位高度计数给出 $m\le50L$。[尖截断公式](appendix-c.md#尖截断的陆道和) · [显式误差常数](appendix-c.md#带限夹逼和求和常数)
+
+设六次功率的加性误差向量满足 $r=\|e\|_2/(\sqrt8\,g)\le1/(4H)$，以带误差功率所得报告记为 $\widehat Z$。把 $\arg\widehat Z$ 截到 $[-1/2,1/2]$ 后乘二得到 $\widehat t$（$\arg0=0$），再取 $\widehat m=F(\widehat t)|\widehat Z|$。升权的连续参考目标是 $Z_*=me^{it/2}/F(t)$，降权的目标是零。参考峰形误差使匹配载频的 $Z$ 离其目标不到 $0.032$。功率误差对复交叉项除以 $g$ 的扰动至多为 $r$，对分母除以 $g$ 的扰动至多为 $4r$。比值扰动因此不到 $0.012$，分母仍为正。若 $|\widehat Z-Z_*|\le\eta\le0.06$，则有原子时 $|\widehat t-t|\le2\arcsin(\eta/m)\le3\eta/m$，从而质量误差至多 $\eta(1+1/(8\cdot0.97))$。零目标时估计至多为 $\eta$。两臂匹配时误差不到 $0.06$，取最近整数便读出升权的 $m$ 或降权的零。
+
+两臂可以各有 $|t_C|,|t_O|\le1$ 的失谐，参考跟随右闭臂。差场还包含 $\int_{t_O}^{t_C}A'_{O,f}(s)\,ds$。对导数权 $(u-1/2)f(u)$ 应用同一分部求和界，再扣除开带所略去的上端点，得 $|A'_{O,f}(s)-F_f'(s)|\le\varepsilon$，其中 $F_f(s)=\int_0^1 f(u)e^{is(u-1/2)}\,du$ 且 $|F_f'|\le1/4$。若 $|t_C-t_O|\le1/H$，包括该失配后的重数误差不到 $0.07$，仍可精确取整。共同频偏可达 $1/H$，两臂频差的此项保证对应 $1/H^2$。
+
+若 $m=0$，取升权、$t_O=0$、$t_C=120/H$。在这段扫频中，由 $F_{f_+}'(0)=i/6$ 和导数余差可得 $\operatorname{Im}A'_{O,f_+}>4/25$。即使功率无误差，残留带内场也使 $|Z|>0.70$、估计重数大于 $0.68$，并被取整为非零。这个反例给出此解码器对两臂频差的限制。[一般重数的误差界与反例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7308263520)
+
 ## 同端点等长腰面路线的径向快门 {#ou-waist-radial-shutters}
 
 在圆形全测地腰球上，等长路线还可用一个固定门沿途读出。取 $\tan e=1/5$、$w=\arctan((1+\sqrt2)\tan e)$、$P=e+w$。两转路线的中腿沿赤道走过角长 $2w$，两端各接一条同侧经弧，角长均为 $e$。端点内积为 $1-2\cos^2e\sin^2w=\cos^2 P$，因此可在同一对端点间构造两腿角长均为 $P$ 的直角折线。两路总角长都是 $2P$，按理想瞬时直角转向、同一恒定亚光速行进，在超静态乘积时空中具有相同的坐标历时与固有历时。[腰面的末端输运读数](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
@@ -371,6 +400,27 @@ $$
 折叠读数在 $\Phi\mapsto-\Phi$ 下不变，故先将圆周分布对称化。抖动的傅里叶系数为 $j_m=\operatorname{sinc}^8(m/8)$，实系数差为 $-2\sin(2mJ)j_m\Im C_m$。令其为 $d_m$，则 $|d_m|\le8E_m|j_m|/W_0$（$m\le74$），其余 $|d_m|\le2|j_m|$。对称化密度平方可积，由 Parseval 与 Cauchy–Schwarz 不等式，折叠律的总变差平方至多 $\frac12\sum_{m\ge1}|d_m|^2$。取 $|j_m|\le\min(1,(8/m)^8)$，尾和 $\sum_{m>74}m^{-16}\le1/(15(74+1/2)^{15})$ 来自凸函数的中点积分界。置 $s_m=2\pi m/L$，用 $\sqrt{x_m}\le2^{\lceil m/2\rceil}/(1-s_m/2)$、$\log x_m\ge m\log2-s_m$、$\log(3x_m(H+L))\le(m+99)\log2+s_m$ 夹住 $E_m$，并用 $\log(2(H+L))<68$。前 $74$ 项与计数下界的有理复算给出整个固定失谐带内 $\operatorname{TV}<7\times10^{-8}$。两路先验各半且已知该固定失谐的概率律时，一次读数的最佳判别成功率低于 $0.500000035$。
 
 一个有限圆周上的精确类比是模 $45$ 的九个等权相位 $0,5,\ldots,40$ 和它们统一平移 $2$ 后的相位，折叠到距圆周原点的距离后支撑互斥。两组各加独立的离散均匀偏移 $\{-2,-1,0,1,2\}$，折叠之前就都成为圆周上的均匀分布。实际零点窗的结论由上述陆道余项和相位抖动界给出。[折叠律推导与有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342876938)
+
+## 保留带符号快门读数的正求积 {#ou-weil-signed-shutter-quadrature}
+
+`MODEL` 在超静态乘积时空中，沿用半径为 $(\sqrt2-1)/2$ 的圆形腰球上的等时一转与两转路线，腿角分别为 $(3\pi/8,3\pi/8)$ 与 $(\pi/8,\pi/2,\pi/8)$。选相反的有向面积分支，以同一恒定亚光速沿路输运初始线，端点按保定向旋转对齐。两条到达线在共同标架下相差 $\pi/2$。分析角 $0,\pi/8$ 的两次带标签平方份额读数恢复 $D(\phi)=e^{4i\phi}$，因为份额之差 $d_\alpha$ 满足 $2d_\alpha^2-1=\cos(4(\phi-\alpha))$。两路终端的 $D$ 相同。 [等时构造、终端同读与参考零点律](appendix-g-waist-spin-calibration.md#ou-waist-affine-preparation-moments)
+
+由经典 RH，按不同的正纵标 $\gamma_i$ 递增编号，记解析重数为 $n_i$。令 $X(t)=t^2/(1251.085994+t^2)$、$x_i=X(\gamma_i)$、$H(t)=(1-X(t))^{19}$。参考律 $p_i$ 与 $n_iH(\gamma_i)$ 成正比。把短测地线闭合的路径前缀的输运相角记为 $\phi_r(x)$，其中 $x$ 是已过固有时的比例。先将各路的 $D(\phi_r(x))$ 除以同路在 $x_1$ 的参考值，再比较两路的相位，从而消去各路固定的安装原点。只在前半程打开快门。反射将相位差变号，故保留 $(0.30,0.33)$、$(0.48,0.52)$ 弧度及各自镜像，并按正负格作有符号计数。 [@thm-ou-ch03-imported-rh]
+
+`NUM` 前半程的一转闭合前缀面积为零。令 $b_0=\pi/8$，两转前缀跨过第一折点后形成球面直角三角形，四倍相角的绝对值为 $8\arctan(\tan(b_0/2)\tan((6b_0x-b_0)/2))$。区间证书允许每路曝光时刻偏移总时长的 $0.001$，每项份额偏差 $0.0000185$，每次分析角间距偏差 $0.0001$ 弧度。给定下述目录条件，第一格只含节点 $3$，第二格只含节点 $4$，节点 $6$ 起在允许的时间偏差内也不会开窗。因此重配权重 $q_i$ 下，两种手性比较的总体读数为 $\pm(q_3,q_4)$，一转对照为 $(0,0)$。 [相位分格及仪器误差证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
+
+`ARGUED / NUM` 取有限支撑的非负权 $q_i$，归一为 $\sum_i q_i=1$，并精确保留 $m_2=E_p[x^2]=E_q[x^2]$。设 $c(x)=(x^2-x_1^2)(x^2-x_2^2)$。约束 $E_q[c]\le\epsilon=10^{-6}$，即第四矩至多为 $(x_1^2+x_2^2)m_2-x_1^2x_2^2+\epsilon$，只容许在头两个节点的精确拟合之上增加 $\epsilon$。它约束的是求积矩，前述三种仪器误差约束的是分格。以所有非零实多项式 $P$（次数至多为二）的平方读数衡量求积误差。
+
+$$
+\tau(q)=\sup_{\substack{P\ne0\\\deg P\le2}}
+\frac{|E_q[P^2]-E_p[P^2]|}{E_p[P^2]}.
+$$
+
+带权偶测试 $H(t)P(X(t))^2$ 在 $|\operatorname{Im}t|<\sqrt{1251.085994}$ 内全纯，并在较窄带内按 $O((1+|t|)^{-38})$ 衰减。显式公式的零点侧就是 $E_p[P^2]$ 乘以共同正归一化因子。目录条件是前 $94$ 个正零点均为单根、穷尽 $225$ 以下的正纵标，并与所列纵标相差至多 $3\times10^{-9}$。用配对 Li 和 $\sum_{\gamma>0}n_\gamma/(\gamma^2+1/4)<1/2$，可将未归一化的目录尾质量界为 $(225^2+1/4)H(225)/2$，并将尾界传递到矩阵各项。 [显式公式的归一化](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [零点目录](https://github.com/the-omega-institute/trureturing-books/blob/c833345e991ab2ab13cbfe6f862f9e5ae4b63960/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [完整 Li 和](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum) · [Li 和上界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one) · [最优性证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
+
+由于 $c$ 在前两点为零且 $c(x_4)>c(x_3)>0$，可见度 $V=q_3+q_4$ 的最大值为 $v_{\max}=\epsilon/c(x_3)\approx0.00025252$。要求 $V\ge v$，其中 $0\le v\le v_{\max}$。在前 $94$ 个节点的唯一最优规则取 $q_3=v$、$q_4=0$、$q_{94}=(\epsilon-vc(x_3))/c(x_{94})$，余下两权重由归一化及二阶矩确定。要求保留可见度上限的一半时，最小 $\tau$ 在 $(0.91993,0.91995)$ 内。放开高度限制，可令最远节点趋向 $x=1$，得到 $(0.91846,0.91848)$ 内的下确界。只在 $v=v_{\max}$ 时可用实际有限节点取得该下确界，此时只用前三点，两种范围的最小误差同在 $(0.98315,0.98316)$ 内。
+
+最优性的证书比较 $p,q$ 在二次多项式空间上的平方读数矩阵。对候选规则，最小广义特征值 $\lambda$ 决定误差 $1-\lambda$，另一端特征值小于 $2-\lambda$。取最小特征向量对应的平方多项式 $P^2$，用 $L(x)=\alpha+\beta x^2+kc(x)$ 在 $x_1,x_2$ 及远节点 $u$ 插值，其中 $u=x_{94}$ 或 $1$。证书给出 $k>0$ 与剩余量 $R=L-P^2$ 在其余允许节点为正，并有 $R(x_4)>R(x_3)>0$。取期望后，超过要求的可见度每单位至少增加 $R(x_3)/E_p[P^2]$ 的误差下界，放进第二格的权重还须再付 $(R(x_4)-R(x_3))/E_p[P^2]$。这给出第二格为空的严格理由。 [广义特征值与插值证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
 
 ## 擦去组内校准相位后的成对计数 {#ou-waist-erased-calibration-pair-counts}
 

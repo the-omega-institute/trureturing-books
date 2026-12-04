@@ -62,7 +62,7 @@ $$
 
 前者的到达时刻为 $5\ell/4+W=\ell(h^2+1/4)=T$，固有时为 $3\ell/4+W=\ell(h^2-1/4)$。后者的行程时间也为 $T$，固有时 $\sqrt{T^2-(L_2/c)^2}$ 恰等于前者。
 
-若两路都匀速且不停留，同时抵达将给出不同的 $\sqrt{T^2-(L_i/c)^2}$。这里的等价涵盖端点、到达事件、总固有时及用相同端点输入计算的 AXIOM-Ω 输出（例如端点堆平移）。太极 S 分界弧的恒速律有其自己的弧长标定。[S 弧的恒速标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)
+若两路都匀速且不停留，同时抵达将给出不同的 $\sqrt{T^2-(L_i/c)^2}$。这里的等价涵盖端点、到达事件、总固有时及用相同端点输入计算的 AXIOM-Ω 输出（例如端点堆平移）。太极 S 分界弧的恒速律有其自己的弧长标定。[S 弧的恒速标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration) 沿途钟速仍可通过[随机双时标的窗外点击](appendix-g-two-route-arrival-and-proper-time.md#ou-waist-click-frequency-crossing)或[中点参照的三次相干重叠](appendix-g-two-route-arrival-and-proper-time.md#ou-waist-prime-midpoint-overlap)比较。
 
 令 $t=\sqrt2\,a$、$x=b/2$。端点法线给出 $N_A\cdot N_C=N_C\cdot N_B=\cos t\cos x$ 及 $N_A\cdot N_B=\sin^2 t+\cos^2 t\cos(2x)$，故 $N_A\cdot N_B-(N_A\cdot N_C)(N_C\cdot N_B)=\sin^2 t-\cos^2 t\sin^2 x.$
 
@@ -79,7 +79,7 @@ $$
 
 **在 64 个门地址上读取该转角。** 把 $A$ 处的 $(e_1,e_2,e_3)$ 依次对准门立方体的 $(i,j,k)$，以 $H$ 的提升 $\cos(J/2)+k\sin(J/2)$ 作种子，对照种子为 $1$。记 $d=\cos J,\ s=\sin J$。遍历源、靶单位体对角线 $v=-u_b,\ w=u_a$，在隐去标签前记录 $w\cdot Hv$。展开前两坐标，若两对坐标的符号乘积相同，余弦项贡献 $\pm2d/3$，反之正弦项贡献 $\pm2s/3$。第三坐标贡献 $\pm1/3$。由此八个值 $(\pm2d\pm1)/3,\ (\pm2s\pm1)/3$ 各出现八次。恒等种子的分数 $1,1/3,-1/3,-1$ 的重数依次为 $8,24,24,8$。[无标签转角谱](appendix-a-hopf-fiber-clocks.md#ou-anonymous-gate-turn-spectrum)
 
-按序匹配这两个谱，最大逐项差为 $2s/3$，最高八项均值差为 $2(1-d)/3$。两种种子允许相同的确定性闭误差半径时，完整余弦谱能保证区分当且仅当逐项误差半径小于 $s/3=1/30000$，单读均值时则须小于 $(1-d)/3$。在各自临界值，两份精确报告的中点可由任一种子产生。固定转角容差 $\delta=1/10$ 弧度，自身匹配的转角至多为 $J$，其余至少为 $\arccos(1/3)-J$。两种种子恰好通过同一组八个 $u_a=-u_b$ 标签，在任一共用地址分布下通过率都精确相等。
+按序匹配这两个谱，最大逐项差为 $2s/3$，最高八项均值差为 $2(1-d)/3$。两种种子允许相同的确定性闭误差半径时，完整余弦谱能保证区分当且仅当逐项误差半径小于 $s/3=1/30000$，单读均值时则须小于 $(1-d)/3$。在各自临界值，两份精确报告的中点可由任一种子产生。固定转角容差 $\delta=1/10$ 弧度，自身匹配的转角至多为 $J$，其余至少为 $\arccos(1/3)-J$。两种种子恰好通过同一组八个 $u_a=-u_b$ 标签，在任一共用地址分布下通过率都精确相等。 如果比较的是两份加噪后的总体律，[闭支撑噪声的共报预算](appendix-a-waist-design-corrections.md#ou-route-closed-noise-overlap)可由路线的往返读数求出。
 
 冻结定理 [@thm-ou-ch03-imported-rh] 给出实际非平凡零点的 $\operatorname{Re}\rho=1/2$，从而提供固定深度六素数估计所用的经典 RH 输入。先固定种子与容差，再按解析重数在高度 $Z$ 以内抽取正零点纵坐标，深度一时每个固定标签的权重为 $(1+O(1/\log Z))/64$。这个权重仅用于按地址抽样。完整谱要求在同一种子上遍历所有地址，单个零点只选出一个地址。要让 64 门原生执行这两条实际路线，还须给出端点制备、沿各段的门指令及其空间轨迹和时序。在原环境坐标中还有一个精确障碍：$e_2(A)=j$，而 $Hj$ 的 $j$ 分量是 $\cos J=\sqrt{99999999}/10000$，为无理数。原生双边门的四元数因子均为半整坐标，任何有限门词都会把 $j$ 送到有理坐标。[固定门词的六素数地址律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
@@ -93,7 +93,7 @@ $$
 
 沿实际走过的每一腿平行输运出发单位切向，再与抵达单位切向取内积。一转路线在拐角处正交，读数为零。三腿路线上，输运向量到 $B$ 时为 $-k$，沿中腿保持不变，最后一腿从 $C$ 沿 $\sigma k$ 出发，故读数为 $-\sigma$。即使只读取绝对值，闭加性误差半径小于 $1/2$ 时仍能辨别两条路线。若腰球面切平面中每个直角的角误差至多为 $\epsilon$，且各腿仍是测地线，则在 $0\le\epsilon\le\pi/4$ 时，一转读数绝对值至多为 $\sin\epsilon$，二转至少为 $\cos(2\epsilon)$。在平行标架中相加各次有向转角即得这两个界。当 $\epsilon<\pi/6$ 时，两类读数分离。仪器若改读沿途的径向法线，可在另一对同端点等长路线中比较[单个阈值位被抹去的界](appendix-g-fixed-clock-shutters.md#ou-waist-radial-bit-erasure)与[五次曝光解除配对后的判别界](appendix-g-fixed-clock-shutters.md#ou-waist-radial-unpaired-five-shutters)。
 
-还可以让两次实验从同一根指针出发。在腰球面的同一起始切平面中选定一个单位向量，比较它沿两路抵达同一端点后的方向。将每条路线沿同一条直达测地线闭合，按 Gauss–Bonnet 公式，围成的有向球面面积除以 $r_0^2$ 就是指针的额外转角。更一般地，设二转路三腿的角长 $A_1,B_1,C_1$ 均正，总和 $L<\pi$，并且存在同端点、同总长的一转路。依次记一转、二转路额外转角的绝对值为 $E_1,E_2$，则严格有 $E_1>E_2$。记端点张角为 $D$，取 $F(E)=\cos(D/2)[\cos(E/2)-\sin(E/2)]$。两腿的旋子乘积给出 $F(E_1)=\cos(L/2)$。三腿乘积给出的差 $F(E_2)-\cos(L/2)$ 有两种取值，分别是 $2\cos(B_1/2)\sin(A_1/2)\sin(C_1/2)$ 和 $\sin(B_1/2)[\sin((A_1+C_1)/2)-|\sin((A_1-C_1)/2)|]$。两式均严格为正，而 $F$ 在这些转角的范围内严格递减。将一转路取镜像，指针可得的两种夹角为 $E_1-E_2$ 与 $E_1+E_2$。在上例中，较小夹角在 $\sigma=+1$ 时为 $b^2+O(b^4)$，在 $\sigma=-1$ 时为 $5b^2+O(b^4)$。[旋子乘积推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313026427) · [独立球面面积计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313113855)
+还可以让两次实验从同一根指针出发。在腰球面的同一起始切平面中选定一个单位向量，比较它沿两路抵达同一端点后的方向。将每条路线沿同一条直达测地线闭合，按 Gauss–Bonnet 公式，围成的有向球面面积除以 $r_0^2$ 就是指针的额外转角。更一般地，设二转路三腿的角长 $A_1,B_1,C_1$ 均正，总和 $L<\pi$，并且存在同端点、同总长的一转路。依次记一转、二转路额外转角的绝对值为 $E_1,E_2$，则严格有 $E_1>E_2$。记端点张角为 $D$，取 $F(E)=\cos(D/2)[\cos(E/2)-\sin(E/2)]$。两腿的旋子乘积给出 $F(E_1)=\cos(L/2)$。三腿乘积给出的差 $F(E_2)-\cos(L/2)$ 有两种取值，分别是 $2\cos(B_1/2)\sin(A_1/2)\sin(C_1/2)$ 和 $\sin(B_1/2)[\sin((A_1+C_1)/2)-|\sin((A_1-C_1)/2)|]$。两式均严格为正，而 $F$ 在这些转角的范围内严格递减。将一转路取镜像，指针可得的两种夹角为 $E_1-E_2$ 与 $E_1+E_2$。在上例中，较小夹角在 $\sigma=+1$ 时为 $b^2+O(b^4)$，在 $\sigma=-1$ 时为 $5b^2+O(b^4)$。[旋子乘积推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313026427) · [独立球面面积计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313113855) 将这一夹角写入相干谱相位后，[二维记忆的切换阈值](appendix-a-waist-design-corrections.md#ou-waist-two-arm-memory-switch)决定路线差首项出现在哪个通道。
 
 把每段角长除以二，可把上述转角比较写成两个实分量的不等式。记 $\Phi(x,y)=2\arctan(y/x)$，$S=(\cos p\cos q,\sin p\sin q)$。二转路同向转弯时取 $\sigma=+1$、$T=(\cos b\cos(a-c),\sin b|\sin(a+c)|)$，异向转弯时取 $\sigma=-1$、$T=(\cos b\cos(a+c),\sin b|\sin(a-c)|)$。
 
@@ -123,7 +123,7 @@ $$
 
 `MODEL / ARGUED` **共用续程上的子午份额。** 起点把指针改为 $(m+j)/\sqrt2$，其中 $m$ 是沿带符号子午弧长 $r$ 增大的单位方向。腰面上 $f'(0)=0$，两路都保持子午分量，故会合时子午分量的平方同为 $1/2$。若要实际记录该读数，可用相同制备另做一轮，让用于续程的全指针保持完整。以单转路线到达时的单位角向分量定一次共用方向 $a$。两路从会合点沿子午线到 $r=-\arcsin(3/5)/\sqrt2$，沿 $a$ 指定的大圆方向在该纬面走过角距 $5\pi/12$，再沿子午线回腰面。[弧体联络](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
 
-该纬面上 $f'(r)=3/5$，故 $(m,a)$ 平面内的平行输运转角为 $-\pi/4$。终点取同一条子午记忆直线，读数为 $(x_m+x_a)^2/2$，其中 $x_m,x_a$ 是会合时在共用标架中的分量。代入两路的 $x_m=1/\sqrt2$ 和各自的 $x_a=1/\sqrt2,c/\sqrt2$，得到子午份额 $1$ 和 $(48400/48841)^2$。按同一恒定实际速率通过原路线和共用续程时，两路仍同时到达。在静态乘积时空中，取共同速率低于光速，两路固有时也相等。`NUM` 若把共用方位从单转路线的角向指针改到两路角向指针内角平分线朝二者之差偏转约 $60.05006^\circ$ 的方向，在原纬面上走过相同角距，这对固定指针的份额差就从约 $0.01797707$ 增到约 $0.12325192$。这是固定角距下该对指针的最大差。对共用等距续程 $T$，取会合时的子午直线为第一条线，把终点子午直线用 $T^{-1}$ 拉回为第二条线。在上述纬面算例中，两线夹角是 $\pi/4$。若在会合点制备 $(m+a)/\sqrt2$ 与 $(m-a)/\sqrt2$，两者初始份额同为 $1/2$，终点份额恰为 $1$ 和 $0$，达到了上界。[共用方位标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333204833) · [续程推导与有理数复核](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329961579)
+该纬面上 $f'(r)=3/5$，故 $(m,a)$ 平面内的平行输运转角为 $-\pi/4$。终点取同一条子午记忆直线，读数为 $(x_m+x_a)^2/2$，其中 $x_m,x_a$ 是会合时在共用标架中的分量。代入两路的 $x_m=1/\sqrt2$ 和各自的 $x_a=1/\sqrt2,c/\sqrt2$，得到子午份额 $1$ 和 $(48400/48841)^2$。按同一恒定实际速率通过原路线和共用续程时，两路仍同时到达。在静态乘积时空中，取共同速率低于光速，两路固有时也相等。`NUM` 若把共用方位从单转路线的角向指针改到两路角向指针内角平分线朝二者之差偏转约 $60.05006^\circ$ 的方向，在原纬面上走过相同角距，这对固定指针的份额差就从约 $0.01797707$ 增到约 $0.12325192$。这是固定角距下该对指针的最大差。对共用等距续程 $T$，取会合时的子午直线为第一条线，把终点子午直线用 $T^{-1}$ 拉回为第二条线。在上述纬面算例中，两线夹角是 $\pi/4$。若在会合点制备 $(m+a)/\sqrt2$ 与 $(m-a)/\sqrt2$，两者初始份额同为 $1/2$，终点份额恰为 $1$ 和 $0$，达到了上界。[共用方位标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333204833) · [续程推导与有理数复核](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329961579) 同一对路线也能比较[附带完整路长或中点位的投影读数](appendix-a-waist-design-corrections.md#ou-waist-noisy-length-midpoint)。
 
 ::: {.theorem #thm-ou-equal-share-continuation title="同读指针在共用续程后的最大份额差" lean="D5/S3/Geometry/ProjectionRange/EqualShareContinuation.equal_share_gap"}
 在三维实欧氏空间中，单位指针在线上的份额是其正交投影的平方范数。取两条直线，无向夹角为 $\beta\in[0,\pi/2]$。在第一条线上份额相同的所有单位指针对中，第二条线上份额之差的绝对值有可达最大值。当 $0\le\beta\le\pi/4$ 时为 $\sin(2\beta)$，当 $\pi/4\le\beta\le\pi/2$ 时为 $1$。每对同读指针都保持同读，当且仅当 $\beta=0$。
@@ -155,7 +155,7 @@ $\tan(P/2)=1/3$、$\tan(Q/2)=1/8$、$\delta=E_1/500$ 时，按递增次序得到
 四个带号和平方相加，混合项消去。由对角元和为零可得 $D\le2P^2$，四个带号读数则给出 $|a|+|b|+|c|\le2P$，故 $H=D+2(a^2+b^2+c^2)\le10P^2$。追踪两处等号得到上述排列，代入给定矩阵即可达到界。完整证明由 Lean 内核检查。
 :::
 
-若安装方向也未知，让八个地址对同一对探针与指针各提供一个精确的有符号实数。由这些读数可同时恢复两者，保留共同改号的歧义。记 $n,P$ 为两个单位纯虚四元数，$M=nP^\mathsf T$。按符号三元组 $(+,+,+),(+,+,-),\ldots,(-,-,-)$ 依次将八个单位门旋子 $(1\pm i\pm j\pm k)/2$ 编为 $0,\ldots,7$，让 $(a,b)$ 号门报告 $\langle n,h_aP\bar h_b\rangle$。[联合观测的物理制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7325631799)
+若两端共用门和随机阈值，[配对点击](appendix-a-waist-design-corrections.md#ou-waist-shared-threshold-catalogue)在擦去门址后仍可读出输运差。 若安装方向也未知，让八个地址对同一对探针与指针各提供一个精确的有符号实数。由这些读数可同时恢复两者，保留共同改号的歧义。记 $n,P$ 为两个单位纯虚四元数，$M=nP^\mathsf T$。按符号三元组 $(+,+,+),(+,+,-),\ldots,(-,-,-)$ 依次将八个单位门旋子 $(1\pm i\pm j\pm k)/2$ 编为 $0,\ldots,7$，让 $(a,b)$ 号门报告 $\langle n,h_aP\bar h_b\rangle$。[联合观测的物理制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7325631799)
 
 ::: {.theorem #thm-ou-hopf-joint-unknown-probe title="未知探针与指针的八个联合读数" lean="D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law"}
 取地址 $(0,3),(2,7),(5,0),(5,2),(6,1),(6,6),(7,5),(7,6)$。两对单位向量的八个读数全部相等，当且仅当其外积矩阵相等，也当且仅当两对相同或同时改号。这八个线性读数在所有实 $3\times3$ 矩阵上的核由行向量依次为 $(-1,1,1),(1,1,-1),(1,0,1)$ 的矩阵张成，其行列式为 $-4$。一般地，任意 $m$ 个实双线性标量读数能分辨所有单位外积，当且仅当其矩阵线性映射的核仅含零这一个奇异矩阵。若 $m<8$，必有两个不同的单位外积得到相同读数。
@@ -165,7 +165,7 @@ $\tan(P/2)=1/3$、$\tan(Q/2)=1/8$、$\delta=E_1/500$ 时，按递增次序得到
 若两个观测相同，两个外积之差落在核内。两个秩一矩阵之差的秩至多为二，而此核的每个非零矩阵均可逆，所以两个外积相等。单位长度将其因子的不确定性缩为共同改号。反向判据利用任意非零奇异三阶实矩阵都与两个单位外积之差成比例。少于八个读数时，核至少二维；在核中取一个二维平面的单位圆，三阶行列式在对径点取相反数，故有非零奇异矩阵。完整证明已经过 Lean 内核检查。
 :::
 
-逐腿相加的时钟给出更小的信号。令 $P=c^2\cos(5b)$，三腿累加钟减端点钟为 $\log(H/P)=\log(1+\sigma\tan^2 b/\cos(5b))=\sigma b^2+O(b^4)$。当这项钟差趋于零时，随路输运的切向读数绝对值仍相差一。[路线构造与有限高度校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311543372)
+逐腿相加的时钟给出更小的信号。令 $P=c^2\cos(5b)$，三腿累加钟减端点钟为 $\log(H/P)=\log(1+\sigma\tan^2 b/\cos(5b))=\sigma b^2+O(b^4)$。当这项钟差趋于零时，随路输运的切向读数绝对值仍相差一。[路线构造与有限高度校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311543372) 若另行保留带噪辅助钟与排序分数，[共报临界处的总变差跃变](appendix-a-waist-design-corrections.md#ou-waist-auxiliary-clock-tv-jump)来自钟值切片中的端点质量。
 
 **共用采样步长的圆角路线。** 逐腿读数也可改为每隔同一段角长 $h$ 读一次。用分别与入、出大圆相切的小圆弧修去直角。在两弯路线的两个角各截去角长 $d$，在单弯路线选另一截长以保持两路等长。后者为 $2d+O(d^3)$。两路以同一速度行进时连续钟仍同读数。离散钟把相邻采样方向 $n,m$ 的 $-\log(n\cdot m)$ 相加。两路都从共同起点起算并包含末端，故相同步长的直弧基准和末尾不足一步的读数在求差时抵消。固定 $\lambda=h/d>0$，让 $d$ 趋零。把两弯钟减单弯钟再除以 $h^2$，极限只取决于三个圆角中心在网格内的位置。
 
@@ -626,7 +626,7 @@ $$
 
 其中 Hilbert–Schmidt 范数平方除以 $d$。该不等式仅保留截至 $Q$ 的正纵坐标出现。固定数估计保证对每个固定有限时间集总有某有限 $Q$ 使方括号为正。再由每组输运列映射单独验明的最小非零奇异值可得对应系数空间界，将时钟分离与标架校准条件数量化。
 
-若截断完整带符号零点律并重新归一，遗漏概率为 $\epsilon_Q$，任一 Gram 元改变至多 $2\epsilon_Q$，因为各被积量的模至多为一。截断矩阵作为有限特征和仍半正定。由零点计数及分部求和，固定 Poisson 宽度下带权尾为 $O(\log Q/Q)$。在等时钟实时直达／折行实例中，每个保留零点的谱因子精确为一，故归一后的谱截断不会改变 $1565/1577$。路径到制备的映射、共同校准及携带标记规定所测量的谱或几何比较。
+若截断完整带符号零点律并重新归一，遗漏概率为 $\epsilon_Q$，任一 Gram 元改变至多 $2\epsilon_Q$，因为各被积量的模至多为一。截断矩阵作为有限特征和仍半正定。由零点计数及分部求和，固定 Poisson 宽度下带权尾为 $O(\log Q/Q)$。在等时钟实时直达／折行实例中，每个保留零点的谱因子精确为一，故归一后的谱截断不会改变 $1565/1577$。路径到制备的映射、共同校准及携带标记规定所测量的谱或几何比较。 沿用第 12.1 节的逆平方制备时，[有限带宽的最优记忆与中点弦长](appendix-a-waist-design-corrections.md#ou-normal-clock-bandwidth-and-memory-rank)刻画窗口内标量钟读数的损失。
 
 原始出现律上的实时分离还有锐的统一首项系数。对跨度至多为固定 $B$ 的 $j\ge2$ 个不同有效时钟 $b_i=\kappa t_i$，令 $\delta=\min_{i\ne k}|b_i-b_k|\downarrow0$，保持 $j,B$ 固定。定义 $\beta(u)=(\sin(u/2)/(u/2))^2$、$\tau(x)=(1-|x|)_+$。则 $\beta(u)=\int_{-1}^1\tau(x)e^{iux}dx$ 且 $0\le\beta\le1$、$u^2\beta(u)\le4$。令 $Q_H(\nu)=\sum_\gamma\beta(\gamma/H)\cos(\nu\gamma)$。逐出现比较权重，得到正形式不等式 $[C(b_i-b_k)]\succeq A[Q_H(b_i-b_k)]/(b^2+4H^2)$：所需标量界为 $\beta(\gamma/H)(b^2+\gamma^2)\le b^2+4H^2$，它由刚给出的两个界直接相加得出。因此比较对标量和 Hilbert 值分组系数均成立。
 
