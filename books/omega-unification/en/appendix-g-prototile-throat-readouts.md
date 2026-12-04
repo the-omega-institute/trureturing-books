@@ -104,6 +104,26 @@ The preceding identities make the overlap strictly increasing in $H/|d|$, where 
 
 Successive heights $h,h'$ satisfy $h'<3h$ since $3(p^2+q^2)-[q^2+(p+q)^2]=p^2+(p-q)^2>0$. Whenever $h\le B<h'$, a probe with $|d|\ge4$ has $H/|d|\le B/4<h$, whereas the address of height $h$ attains $h$. The reading therefore changes precisely at $1,2,5,13,34,89,\dots$. This budget measures the size of integer probe coordinates. Relating it to elapsed time calls for a separate clock protocol.
 
+<a id="mirror-arc-qomega-corner-prime-gates"></a>
+
+**Which primes can detect departure from an optimal corner address?** `MODEL / ARGUED` Take coprime probe coordinates $p,q$ in the [rational depth-three frame](#mirror-arc-qomega-corner-fibonacci-height). For a modulus $m\ge1$ let the detector record $m\mid d$, where $d=p^2+pq-q^2$. Whenever the detector fires, $q$ is coprime to $m$, since any common prime factor would divide $p$ as well. The event is therefore equivalent to $r=pq^{-1}\pmod m$ satisfying $r^2+r-1=0\pmod m$. Conversely, each root is realized by $(p,q)=(r,1)$. Write $a(m)$ for the number of admissible slope residues and put $a(1)=1$. For example, $(3,1)$ and $(14,1)$ give the same root modulo $11$, with integer defects $11$ and $209$. Allowing nonprimitive coordinates gives defect $4$ at $(2,2)$, while $a(4)=0$.
+
+For primes $\ell\ne2,5$, the identity $4(r^2+r-1)=(2r+1)^2-5$ and quadratic reciprocity give two cases. Primes $\ell\equiv1,4\pmod5$ have two simple roots. Each lifts uniquely to every higher prime power since $2r+1$ is invertible. Primes $\ell\equiv2,3\pmod5$ have no root. Direct substitution also rules out $2$. The only root modulo $5$ is $2$, and $r=2+5k$ gives $r^2+r-1\equiv5\pmod{25}$, excluding all higher powers of $5$. The Chinese remainder theorem gives multiplicativity on coprime arguments. If $m$ is a product of positive powers of $k$ distinct primes congruent to $1$ or $4$ modulo $5$, optionally multiplied by a single factor $5$, then $a(m)=2^k$. All remaining moduli have $a(m)=0$. For all $m,n$ this yields
+
+$$
+a(mn)\le a(m)a(n).
+$$
+
+When $a(m)$ and $a(n)$ are positive, independently chosen roots must agree at every shared split prime. Each such prime contributes an extra factor of two on the right. If both moduli contain $5$, the combined count vanishes.
+
+Let $\chi_5$ be the real quadratic character modulo $5$ and put $x=\ell^{-s}$. The local series for split, inert and ramified primes are $(1+x)/(1-x),\,1,\,1+x$, respectively. In the half-plane of absolute convergence $\Re s>1$ their product gives
+
+$$
+D(s)=\sum_{m\ge1}\frac{a(m)}{m^s}=\frac{\zeta(s)L(s,\chi_5)}{\zeta(2s)} .
+$$
+
+This spectral function with nonnegative coefficients comes from a specified divisibility measurement. It counts slope residues. Individual finite addresses in the same residue class can still have different heights and overlaps.
+
 <a id="mirror-arc-qomega-corner-finite-heat-signs"></a>
 
 **Can the divisibility readout cross its linear term at finite scales?** `CERT` For the [corner slope counts](#mirror-arc-qomega-corner-prime-gates) $a(m)$, take $E(X)=\sum_{m\ge1}a(m)\exp(-m/X)-cX$, with $c=L(1,\chi_5)/\zeta(2)$. Grouping the character series modulo $5$ gives $L(1,\chi_5)=-\sum_{j=1}^4\chi_5(j)\psi(j/5)/5$, where $\psi(z)=\Gamma'(z)/\Gamma(z)$ is the digamma function. The constant terms cancel because the character values sum to zero. Interval evaluation gives $0.26165726009230781751<c<0.26165726009230781752$.
@@ -151,26 +171,6 @@ c_n=\frac{4^n k_\parallel-k_\perp}{4^n k_\parallel+2k_\perp},\qquad
 $$
 
 Using the same zero window and oriented corner representatives before and after a frame of three central steps gives an exact quotient of $64$. This calibration follows from the transfer matrix and the chosen positive spectral kernel. For these oriented representatives $4^n k_\parallel>k_\perp$ for every integer $n\ge0$, so $c_n>0$. An instrument measuring squared fidelity $f_n=c_n^2$ recovers the overlap as $c_n=\sqrt{f_n}$. This construction supplies an inner product from the spectrum. Identifying a clock or a field equation requires a corresponding dynamical law.
-
-<a id="mirror-arc-qomega-corner-prime-gates"></a>
-
-**Which primes can detect departure from an optimal corner address?** `MODEL / ARGUED` Take coprime probe coordinates $p,q$ in the [rational depth-three frame](#mirror-arc-qomega-corner-fibonacci-height). For a modulus $m\ge1$ let the detector record $m\mid d$, where $d=p^2+pq-q^2$. Whenever the detector fires, $q$ is coprime to $m$, since any common prime factor would divide $p$ as well. The event is therefore equivalent to $r=pq^{-1}\pmod m$ satisfying $r^2+r-1=0\pmod m$. Conversely, each root is realized by $(p,q)=(r,1)$. Write $a(m)$ for the number of admissible slope residues and put $a(1)=1$. For example, $(3,1)$ and $(14,1)$ give the same root modulo $11$, with integer defects $11$ and $209$. Allowing nonprimitive coordinates gives defect $4$ at $(2,2)$, while $a(4)=0$.
-
-For primes $\ell\ne2,5$, the identity $4(r^2+r-1)=(2r+1)^2-5$ and quadratic reciprocity give two cases. Primes $\ell\equiv1,4\pmod5$ have two simple roots. Each lifts uniquely to every higher prime power since $2r+1$ is invertible. Primes $\ell\equiv2,3\pmod5$ have no root. Direct substitution also rules out $2$. The only root modulo $5$ is $2$, and $r=2+5k$ gives $r^2+r-1\equiv5\pmod{25}$, excluding all higher powers of $5$. The Chinese remainder theorem gives multiplicativity on coprime arguments. If $m$ is a product of positive powers of $k$ distinct primes congruent to $1$ or $4$ modulo $5$, optionally multiplied by a single factor $5$, then $a(m)=2^k$. All remaining moduli have $a(m)=0$. For all $m,n$ this yields
-
-$$
-a(mn)\le a(m)a(n).
-$$
-
-When $a(m)$ and $a(n)$ are positive, independently chosen roots must agree at every shared split prime. Each such prime contributes an extra factor of two on the right. If both moduli contain $5$, the combined count vanishes.
-
-Let $\chi_5$ be the real quadratic character modulo $5$ and put $x=\ell^{-s}$. The local series for split, inert and ramified primes are $(1+x)/(1-x),\,1,\,1+x$, respectively. In the half-plane of absolute convergence $\Re s>1$ their product gives
-
-$$
-D(s)=\sum_{m\ge1}\frac{a(m)}{m^s}=\frac{\zeta(s)L(s,\chi_5)}{\zeta(2s)} .
-$$
-
-This spectral function with nonnegative coefficients comes from a specified divisibility measurement. It counts slope residues. Individual finite addresses in the same residue class can still have different heights and overlaps.
 
 ## Rational spin holonomy and the transport field
 
