@@ -193,6 +193,8 @@ $$
 
 当每个读数允许独立的绝对误差 $\delta$ 时，保证区分的精确条件是 $\delta<E/2$。达到等号时，两条极端曲线的逐点中值在整个窗口都同时符合两种模型。固定窗口总宽时，$\coth$ 在正半轴上严格凸，故 $a=b=d$ 提供最高的容许误差 $J\tanh(\eta d/2)/(4\eta)$，正好是上面的三点阈值。这里的观测模型只校准局部背景，窗外的全局谱信息还可约束两个自由系数。
 
+若允许两路各自拟合原点分布，可用[两条带标签的有限谱读数](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height)控制辨路余量所需的截高。
+
 **用三次 Mellin 读数辨认正交折行。** `MODEL` 取法向内积为 $24/25$ 和 $23/41$ 的两条正交弧腿。折行与直达弧共用终点和法向对数钟总量 $L_*=\log(1025/552)$。第一条弧腿在 $\ell=\log(25/24)$ 处结束，直达弧则在累计钟读数为 $L_*/2$ 处取标记。将两处钟读数之差的十分之一校准为滞后步长 $s=(L_*/2-\ell)/10=\log(984/575)/20$。以 $\sigma=0$ 表示直达，以 $\sigma=\pm1$ 表示两种折行编码。[正交接合的有理法向](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
 
 由 [@thm-ou-ch03-imported-rh]，用临界线上的纵坐标组成 $X(t)=\sum_{|\gamma|\le8192}\operatorname{sinc}^{6}(\gamma/40)\cos(\gamma t)$，取两种符号并计重数，$\operatorname{sinc} x=\sin(x)/x$ 在零点连续延拓。令 $Z=X(0)$。预设 $c_0=\log 2-1/1000$，依次读取 $X(c_0+\sigma s+e+js)/Z$（$j=-1,0,1$）。每份记录可有独立的原点误差 $e$（$|e|\le1/100$）、常偏置与增益向量，三次读数共用这组参数，增益向量的欧氏范数至少为 $g_0>0$。
@@ -991,9 +993,7 @@ $$
 
 取 $H=2^{40}$、$\beta_H=H/(4\pi Z_H)$。应用[附录 C.1 的带符号 Landau 估计](appendix-c.md#尖截断的陆道和)，对高度积分得到三角加权均值。在 $m=4$ 时 $|M/\beta_H+\log(2)/2|<1/40$，在 $m=6$ 时 $|M/\beta_H|<1/25$。若每路每档的同号频率误差至多 $D\kappa\beta_H/100$，反演后的 $\Re(M/\beta_H)$ 误差至多 $3/100$，阈值 $-1/5$ 足以区分这两个地址。这里零点制备、时钟与检测标定均为模型输入，有限高度界使用附录中的书面估计。
 
-<a id="ou-waist-odd-count-single-cutoff"></a>
-
-三次点击只保留总数的奇偶性，仍能读出三阶相关。配合空窗扣去背景后，同一截高的前向读数可分辨 $3$ 和 $9$ 的素数幂权重。 [九圈奇偶读数与截尾界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-odd-count-single-cutoff)
+<a id="ou-waist-odd-count-single-cutoff"></a> 三次点击只保留总数的奇偶性，仍能读出三阶相关。配合空窗扣去背景后，同一截高的前向读数可分辨 $3$ 和 $9$ 的素数幂权重。 [九圈奇偶读数与截尾界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-odd-count-single-cutoff)
 
 ## G.5.9 两条路线的抵达时刻与固有时 {#clock-ou-proper-time-spacetime-routes}
 

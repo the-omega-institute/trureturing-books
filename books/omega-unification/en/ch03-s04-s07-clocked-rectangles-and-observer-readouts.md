@@ -193,6 +193,8 @@ To construct an extremal difference $f$, assign the values $E,-E,E$ at $-a,0,b$ 
 
 With independently bounded absolute error $\delta$ per reading, guaranteed discrimination holds precisely for $\delta<E/2$. At equality the midpoint of the two extremal curves is consistent with both models throughout the window. For fixed total width, strict convexity of $\coth$ on the positive half-line gives the greatest noise tolerance at $a=b=d$, namely $J\tanh(\eta d/2)/(4\eta)$, the three-point threshold above. This observation model calibrates the local background. Additional global spectral information can constrain the two free coefficients.
 
+When each route can fit its own origin law, [two labeled finite-spectrum readings](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height) give a cutoff bound for a prescribed order of separation.
+
 **Distinguishing an orthogonal fold with three Mellin readings.** `MODEL` Use the two orthogonal legs with respective unit-normal overlaps $24/25$ and $23/41$. The fold and the direct arc share an endpoint and the same total normal log-clock reading $L_*=\log(1025/552)$. The first leg ends at $\ell=\log(25/24)$, and the direct arc is marked at the accumulated clock reading $L_*/2$. Calibrate the lag step to one tenth of the difference, $s=(L_*/2-\ell)/10=\log(984/575)/20$. Use $\sigma=0$ for the direct arc and $\sigma=\pm1$ for the two encodings of the fold. [Rational normals for the orthogonal join](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
 
 By [@thm-ou-ch03-imported-rh], all nontrivial zeros lie on the critical line. Form $X(t)=\sum_{|\gamma|\le8192}\operatorname{sinc}^{6}(\gamma/40)\cos(\gamma t)$. Include both signs with multiplicity and extend $\operatorname{sinc} x=\sin(x)/x$ continuously at zero. Put $Z=X(0)$. Preset $c_0=\log 2-1/1000$ and read $X(c_0+\sigma s+e+js)/Z$ in order for $j=-1,0,1$. Each record can have its own origin error $e$ with $|e|\le1/100$, constant offset, and gain vector of Euclidean norm at least $g_0>0$. The three readings share those parameters within the record.
@@ -991,9 +993,7 @@ The probability-weighted sum of squared differences is $(D\kappa)^2(x^2+y^2)/3$,
 
 Take $H=2^{40}$ and $\beta_H=H/(4\pi Z_H)$. Integrate the [signed Landau estimate of Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) over height to obtain the triangularly weighted mean. At $m=4$, $|M/\beta_H+\log(2)/2|<1/40$, while at $m=6$, $|M/\beta_H|<1/25$. If the same-sign frequency in each tag on each route has error at most $D\kappa\beta_H/100$, the recovered $\Re(M/\beta_H)$ has error at most $3/100$. The threshold $-1/5$ separates the two addresses. The ordinate preparation, clock and detector calibration are model inputs, and the finite-height bound uses the written estimate in the appendix.
 
-<a id="ou-waist-odd-count-single-cutoff"></a>
-
-The parity of three clicks retains their third-order correlation. After calibration against an empty window, the forward readings at a single cutoff distinguish the prime-power weights at $3$ and $9$. [Nine-lap parity readout and cutoff bound](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-odd-count-single-cutoff)
+<a id="ou-waist-odd-count-single-cutoff"></a> The parity of three clicks retains their third-order correlation. After calibration against an empty window, the forward readings at a single cutoff distinguish the prime-power weights at $3$ and $9$. [Nine-lap parity readout and cutoff bound](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-odd-count-single-cutoff)
 
 ## G.5.9 Arrival time and proper time along two routes {#clock-ou-proper-time-spacetime-routes}
 
