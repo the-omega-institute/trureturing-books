@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5575cfe1b1621dd6ee2aa8f2d75a9455635f8565",
-  "pinned_at": "2026-12-04T15:11:00Z",
+  "commit": "c7a67b64047cd1df1349d9c817197a0b54069757",
+  "pinned_at": "2026-12-04T15:38:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2020,7 +2020,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
       "kind": "theorem",
-      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
       "line": 547,
       "signature": "theorem depth_remainder_expansion (m : ℕ) : let R",
       "axioms": [
@@ -2033,7 +2033,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
       "kind": "theorem",
-      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
       "line": 489,
       "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J",
       "axioms": [
@@ -2046,7 +2046,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
       "line": 465,
       "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
       "axioms": [
@@ -2163,8 +2163,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexGapMass.mass_eq_simplex_integral",
       "kind": "theorem",
-      "statement_id": "sha256:aac3662dbf8b112af15725ad0948d949d35c91d715fa7b4e3d799127df32c667",
-      "line": 379,
+      "statement_id": "sha256:5ffe81b327325077ae5a4730ab52d4d325251e8804f56343489bf19a98d61493",
+      "line": 426,
       "signature": "theorem mass_eq_simplex_integral (n : ℕ) : let M",
       "axioms": [
         "Classical.choice",
@@ -15658,6 +15658,19 @@
       "statement_id": "sha256:c1b905bea83f3f54ddd2be9838c861df5c79c9b55c9c36e1b299e62c2bdaf8ac",
       "line": 99,
       "signature": "public theorem lower_boundary {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a * t₀) (hhi : b * (t₁ + d) ≤ log 3) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeTwoIntervalCertificate.exactly_two": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeTwoIntervalCertificate",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeTwoIntervalCertificate.exactly_two",
+      "kind": "theorem",
+      "statement_id": "sha256:7196af63d93c5f920546ac2c9fd09178444420789b15053974a33d6ec08a3fb2",
+      "line": 60,
+      "signature": "public theorem exactly_two {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : convexHull ℝ (sweptVertices rates d t₀ t₁) \\ commonOffsetSet rates d t₀ t₁ = certificateRegion rates b d t₀ t₁",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
