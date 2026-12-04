@@ -12251,16 +12251,16 @@
       ],
       "preset_titles": {
         "positivity-convex-dome-vs-hyperbolic-saddle": {
-          "zh": "正定外凸穹顶与双曲内凹鞍面",
-          "en": "Positive convex dome against the hyperbolic saddle"
+          "zh": "三条射线的格拉姆行列式",
+          "en": "Gram determinants of three rays"
         },
         "hecke-riemann-arithmetic-convexity-shield": {
           "zh": "赫克—黎曼算术凸盾",
           "en": "The Hecke-Riemann arithmetic convexity shield"
         },
         "liebmann-euclidean-saddle-vs-projective-convexity": {
-          "zh": "欧氏克莱因瓶的鞍颈对射影常曲率",
-          "en": "The Euclidean saddle neck against projective constant curvature"
+          "zh": "克莱因瓶与射影平面的总曲率",
+          "en": "Total curvature on the Klein bottle and the projective plane"
         },
         "klein-sixty-four-two-generation-flip-drilling": {
           "zh": "六十四块补片两代穿喉翻面钻探",
