@@ -3111,6 +3111,103 @@ def certify_stability():
 
 
 
+def verify_commuting_clock_ports():
+    """Read the four compatible pairs from the original signed quaternion gates."""
+    from fractions import Fraction
+    from itertools import product
+    from math import lcm
+
+    def gate(word, ray):
+        digits = tuple(map(int, word))
+        left = (1, *(2*(d//2)-1 for d in digits))
+        right = (1, *(1-2*(d%2) for d in digits))
+        return tuple(Fraction(x,4) for x in hamilton(hamilton(left,ray),right))
+
+    def outcome(word, ray, sign, used):
+        def follow(words, state):
+            for w in words:
+                state = gate(w,state)
+                used.append(state)
+            return state
+        u = follow(('000',word),ray)
+        v = follow((word,'000'),ray)
+        joint = tuple((x+sign*y)/2 for x,y in zip(u,v))
+        used.append(joint)
+        return follow((word,word,'000','000'),joint)
+
+    def squared(ray):
+        return sum(x*x for x in ray)
+
+    for d,c in ((2,1),(5,2),(12,5),(29,12)):
+        ray = (d+c,c-d,d+c,d-c)
+        scores = []
+        used = []
+        for a,b in product(('003','012'),('120','300')):
+            expectation = 0
+            mass = 0
+            for s,t in product((1,-1),repeat=2):
+                ab = outcome(b,outcome(a,ray,s,used),t,used)
+                ba = outcome(a,outcome(b,ray,t,used),s,used)
+                assert ab == ba
+                probability = squared(ab)/squared(ray)
+                mass += probability
+                expectation += s*t*probability
+            assert mass == 1
+            scores.append(expectation)
+        total = sum(scores[:3])-scores[3]
+        assert total == Fraction(2*(d*d-c*c+2*d*c),d*d+c*c)
+        guard = lcm(*(x.denominator for state in used for x in state))
+        assert guard == 2
+        print('joint native clock ports',ray,'correlations',*(str(q) for q in scores),
+              'CHSH',total,'integer scale',guard)
+
+    def signed(word, ray):
+        plus = outcome(word,ray,1,[])
+        minus = outcome(word,ray,-1,[])
+        return tuple(p-m for p,m in zip(plus,minus))
+
+    def controlled(control,target,ray):
+        positive = outcome(control,ray,1,[])
+        negative = signed(target,outcome(control,ray,-1,[]))
+        return tuple(p+n for p,n in zip(positive,negative))
+
+    def swap(ray):
+        first = controlled('003','300',ray)
+        second = controlled('120','012',first)
+        return controlled('003','300',second)
+
+    normal = (1,-1,-1,-1)
+    for i in range(4):
+        axis = tuple(int(i==j) for j in range(4))
+        expected = tuple(x-Fraction(normal[i]*h,2) for x,h in zip(axis,normal))
+        assert swap(axis)==expected
+    origin = (1,-1,0,0)
+    endpoint = swap(origin)
+    midpoint = tuple(i+j for i,j in zip(origin,endpoint))
+    conjugate = (origin[0], *(-i for i in origin[1:]))
+    double = hamilton(hamilton(midpoint,conjugate),midpoint)
+    assert midpoint==(1,-1,1,1) and endpoint==(0,0,1,1)
+    assert double==tuple(squared(midpoint)*j for j in endpoint)
+    print('observer swap midpoint',*(int(i) for i in midpoint),'ternary double',*(int(i) for i in double))
+
+    from flint import acb
+    G = (arb(16385)/16384)**4096
+    length = G.log()
+    slope = 4*(1+2*G-G*G)/(1+G*G)**2
+    def excess_transform(s):
+        def integrand(v, analytic):
+            g = v.exp()
+            return (s*v).exp()*4*(g-1)/(1+g*g)
+        return acb.integral(integrand,0,length)
+    for index in (1,10,100,1000):
+        root = acb.zeta_zeros(index,1)[0]
+        gamma = root.imag
+        lower = slope*(length-(gamma*length).sin()/gamma)/gamma
+        response = abs(excess_transform(root))
+        assert response > lower > 0
+        print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
+
+
 def verify_clock_sheets():
     """Compare two rational clocks on the same labelled eight-slot cell."""
     from fractions import Fraction
@@ -3157,6 +3254,7 @@ def verify_clock_sheets():
     from flint import arb_mat
     from math import prod
     certify_stability()
+    verify_commuting_clock_ports()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
@@ -3179,6 +3277,7 @@ def verify_clock_sheets():
         nmax=int((x*G).floor().unique_fmpz())
         zsum,vsum,psum,mass=[arb(0) for i in range(4)]
         z2sum, vzsum = arb(0), arb(0)
+        pass_mass, pass_score = arb(0), arb(0)
         edges = [int((x*(1+width*i/5)).floor().unique_fmpz()) for i in range(6)]
         groups = [arb(0) for _ in range(3)]
         count=0
@@ -3192,6 +3291,9 @@ def verify_clock_sheets():
                     v=arb(n*n-x*x)/denom
                     weight=arb(p).log()
                     z2sum += weight*z*z
+                    success = (1+v)/2
+                    pass_mass += weight*success
+                    pass_score += weight*success*2*(z+v)
                     vzsum += weight*v*z
                     for j in range(3):
                         if edges[2*j] < n <= edges[2*j+1]:
@@ -3214,6 +3316,13 @@ def verify_clock_sheets():
         assert rho.det() > rank_floor > 0 and actual < bound
         print('prime density',x,'determinant',rho.det().str(12),'three-interval lower',rank_floor.str(12),
               'Frobenius error',actual.str(12),'RH upper',bound.str(12),'purity',(frobenius(rho)**2).str(12))
+        score = 2*(vsum+zsum)/mass
+        smooth = 2*(vbar+zbar)
+        span = 4*width/(1+G*G)
+        assert 2 < score < pass_score/pass_mass and abs(score-smooth) < 2*span*E/mass
+        print('intrinsic prime clock',x,'CHSH',score.str(13),'limit',smooth.str(13),
+              'RH error bound',(2*span*E/mass).str(12),'pass fraction',(pass_mass/mass).str(12),
+              'pooled successful CHSH',(pass_score/pass_mass).str(13))
 
 
 def verify_rational_window():
