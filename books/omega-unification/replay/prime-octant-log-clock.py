@@ -3241,6 +3241,66 @@ def verify_commuting_clock_ports():
         print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
 
 
+def verify_hidden_arc_readout():
+    """Verify the identical direction laws and their relational singlet probabilities."""
+    from collections import Counter
+    endpoints = ((1,0,0,0),(1,1,0,0),(0,1,0,0))
+    probes = [Counter() for q in endpoints]
+    for word in product(range(4), repeat=3):
+        left = (1, *(2*(k//2)-1 for k in word))
+        right = (1, *(1-2*(k%2) for k in word))
+        images = []
+        for counts,q in zip(probes,endpoints):
+            v = hamilton(hamilton(left,q),right)
+            norm = sum(x*x for x in v)
+            h = hamilton(hamilton(v,(0,1,0,0)),(v[0],-v[1],-v[2],-v[3]))
+            unit = tuple(Fraction(x,norm) for x in h[1:])
+            counts[unit] += 1
+            images.append(unit)
+        def singlet(i,j):
+            return (1-sum(x*y for x,y in zip(images[i],images[j])))/4
+        assert (singlet(0,0),singlet(0,1),singlet(1,2),singlet(0,2)) == (
+            0,Fraction(1,4),Fraction(1,4),Fraction(1,2))
+    assert probes[0] == probes[1] == probes[2]
+    print('hidden arc: equal laws on',len(probes[0]),'directions; paired singlet probabilities 0 1/4 1/4 1/2')
+    aperture = (arb(16385)/16384)**4096
+    marks = sorted({Fraction(a,b) for b in range(1,17) for a in range(b,floor_certified(aperture*b)+1)})
+    def parameter(g):
+        return (2*g*(g*g-1)/(1+g*g)**2)**2
+    def eigenvalues(t):
+        return ((5-2*t)/16,Fraction(1,4),(1+2*t)/8,(1+2*t)/8,(3-6*t)/16)
+    def as_ball(q):
+        return arb(q.numerator)/q.denominator
+    gap, a, b = min((parameter(y)-parameter(x), x, y) for x,y in zip(marks, marks[1:])
+                    if (x.numerator*x.denominator-y.numerator*y.denominator)%2)
+    assert (a,b) == (Fraction(13,11), Fraction(19,16))
+    first,second = eigenvalues(parameter(a)),eigenvalues(parameter(b))
+    loss = sum((as_ball(x).sqrt()-as_ball(y).sqrt())**2 for x,y in zip(first,second))/2
+    lower = ((arb(19)/100).log()/(2*(-loss).log1p())).ceil().unique_fmpz()
+    upper = (8*arb(40).log()/as_ball(gap)**2).ceil().unique_fmpz()
+    assert (lower,upper) == (1700308,13536668)
+    print('four-copy hidden blocks at height 16',a,b,'necessary',lower,'sufficient',upper)
+    # The three cells share a single gate. Trace the cyclic Bargmann invariant
+    # using the scalar products and scalar triple product of the Hopf vectors.
+    for a,b in ((1,1),(17,15),(9,8)):
+        pairs = Counter()
+        for word in product(range(4),repeat=3):
+            left = (1,*(2*(k//2)-1 for k in word))
+            right = (1,*(1-2*(k%2) for k in word))
+            vectors = []
+            for source in ((1,0,0,0),(1,1,1,1),(a,-b,a,b)):
+                q = hamilton(hamilton(left,source),right)
+                imaginary = hamilton(hamilton(q,(0,1,0,0)),(q[0],-q[1],-q[2],-q[3]))
+                vectors.append(tuple(Fraction(x,sum(y*y for y in q)) for x in imaginary[1:]))
+            x,y,z = vectors
+            pair_sum = sum(x[i]*y[i]+y[i]*z[i]+z[i]*x[i] for i in range(3))
+            volume = sum(x[i]*(y[(i+1)%3]*z[(i+2)%3]-y[(i+2)%3]*z[(i+1)%3]) for i in range(3))
+            pairs[((1+pair_sum)/4,volume/4)] += 1
+        real = Fraction(a*a,2*(a*a+b*b))
+        imag = Fraction(a*b,2*(a*a+b*b))
+        assert pairs == {(real,imag):32,(real,-imag):32}
+
+
 def verify_transverse_window():
     """Compare a terminal Hopf read, a finite mark grid and two adjacent sources."""
     from collections import Counter
@@ -3433,6 +3493,42 @@ def verify_dephased_arc_readout():
         assert sum(p*p for p in slot) == (3+v*v+2*z*z)/16
 
 
+def verify_four_copy_mellin():
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        L=G.log()
+        def score(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        def slope(t):
+            v=t.tanh()
+            return 2*v*(1-2*v*v)*(1-v*v)
+        mean=acb.integral(lambda g,analytic:score(g),1,G).real/(G-1)
+        A,B=-mean,score(G)-mean
+        delta=G.sqrt()*B-abs(A)
+        assert 0<L<arb(1)/4 and L.tanh()<arb(1)/4 and delta>0
+        T=int((2*G*slope(L)/delta).ceil().unique_fmpz())+1
+        lip=G*L*(abs(B)+score(G))
+        def value(s):
+            return (s*L).exp()*B-A-acb.integral(lambda t,analytic:(s*t).exp()*slope(t),0,L)
+        def cover(x0,x1,y0,y1,depth=0):
+            x=(x0+x1)/2
+            y=(y0+y1)/2
+            radius=(arb(x1-x0)**2+arb(y1-y0)**2).sqrt()/2
+            lower=abs(value(acb(x,y)))-lip*radius
+            if lower>0:
+                return (1,lower.lower(),depth)
+            assert depth<22,(x0,x1,y0,y1)
+            if x1-x0>y1-y0:
+                first,second=cover(x0,x,y0,y1,depth+1),cover(x,x1,y0,y1,depth+1)
+            else:
+                first,second=cover(x0,x1,y0,y,depth+1),cover(x0,x1,y,y1,depth+1)
+            return first[0]+second[0],min(first[1],second[1]),max(first[2],second[2])
+        boxes=[cover(.5,1.,float(y),float(min(y+2,T))) for y in range(12,T,2)]
+        print('mean',mean.str(14),'positive endpoint gap',delta.str(14),'high cutoff',T,'Lipschitz',lip.str(10))
+        print('middle rectangles',sum(e[0] for e in boxes),'minimum lower',min(e[1] for e in boxes).str(14),'max depth',max(e[2] for e in boxes))
+
+
 def certify_single_native_port():
     """Exclude every off-line zero of each sensor multiplier on the closed half strip."""
     from flint import acb
@@ -3556,6 +3652,24 @@ def verify_integer_clock_signs():
         for byprime,t in zip(values,(F(2*n*x,n*n+x*x),F(n*n-x*x,n*n+x*x))):
             byprime.setdefault(p,[]).append(t)
     logs={p:log_interval(p) for p in values[0]}
+    # Compare the fourth-moment prime average to the smooth one across a rational separator.
+    def four_score(g):
+        return (2*g*(g*g-1)/(1+g*g)**2)**2
+
+    separator = F(207,10000)
+    coordinates = {}
+    for prime, mark in atoms(x,top0):
+        coordinates.setdefault(prime,[]).append(four_score(F(mark,x)))
+    witness = row_evidence(coordinates, separator)
+    assert witness[0] == -1
+    cells = 1024
+    lower_grid_sum = sum(floor_scaled(four_score(1+(g0-1)*k/cells),grid) for k in range(cells))
+    smooth_lower = F(lower_grid_sum,grid*cells)
+    assert smooth_lower > separator
+    print('four-copy valuation witness, separator',separator,'raw sign',witness[0],
+          'common-denominator bits',witness[3],'maximum exponent bits',witness[4],
+          'rational lower bound on smooth score',smooth_lower)
+
     s0,s1=smooth(g0),smooth(g1)
     bounds=[(s1[0][0],s0[0][1]),(s0[1][0],s1[1][1])]
     print('aperture brackets',str(g0),str(g1),'last integer',top0,'prime powers',count,'distinct bases',len(logs))
@@ -3649,10 +3763,12 @@ def verify_clock_sheets():
     verify_commuting_clock_ports()
     verify_centered_clock_residues(G,zbar,vbar)
     certify_single_native_port()
+    verify_four_copy_mellin()
     verify_integer_clock_signs()
     verify_dephased_arc_readout()
     verify_native_endpoint_orbit()
     verify_transverse_window()
+    verify_hidden_arc_readout()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
