@@ -2,7 +2,7 @@
 
 [§39.11.3](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3) 把一拍定义为先去相干、再穿喉。哪些态一拍之后回到自身？回到自身以后，一点小偏差是被抹平，还是被放大？这两个问题决定了那里的平衡闭合帧 $\rho^*$ 能不能当作回路的稳定归宿。
 
-答案可以先用一句话说出：闭合帧很多，但除了八个对角槽，没有一个经得起任意小的扰动；有一个只用有理运算的量每拍严格上升，由此每条轨道都收敛到单独一个闭合帧，而且按勒贝格测度几乎所有初态都落进八个对角槽之一，领先够多的槽一定胜出；闭合帧排成一个以八个槽为顶点的单纯形骨架，带 $m$ 个槽权重的闭合帧至少有 $m-1$ 个失稳方向；一组彼此相干、与外面没有相干的槽，凭一个介于最大对角元与最大本征值之间的有效权重参加竞争；平衡闭合帧只在对称保护下才稳定，保护它的恰是在八个槽上可迁的置换群；去相干强过一个临界强度，带相干的闭合帧整个消失。换成任意的去相干矩阵，结论的形状不变：稳定的闭合帧恰是去相干分不开的那一类槽里的纯态，几乎所有初态落到其中之一。一拍映射本身是 `MODEL`，本页的结论都是由它出发的手工推导，其中收敛一节用到一条文献结果，即 Łojasiewicz 梯度不等式；最后一节列出只有浮点证据（`NUM`）或尚未证明的部分。
+答案可以先用一句话说出：闭合帧很多，但除了八个对角槽，没有一个经得起任意小的扰动；有一个只用有理运算的量每拍严格上升，由此每条轨道都收敛到单独一个闭合帧，而且按勒贝格测度几乎所有初态都落进八个对角槽之一，领先够多的槽一定胜出；闭合帧排成一个以八个槽为顶点的单纯形骨架，带 $m$ 个槽权重的闭合帧至少有 $m-1$ 个失稳方向；一组彼此相干、与外面没有相干的槽，凭一个介于最大对角元与最大本征值之间的有效权重参加竞争；两个槽的吸引域的界面在棱上的鞍点处与“两个对角元相等”的超平面相切，偏离由它们与第三方的相干的平方定出；平衡闭合帧只在对称保护下才稳定，保护它的恰是在八个槽上可迁的置换群；去相干强过一个临界强度，带相干的闭合帧整个消失。换成任意的去相干矩阵，结论的形状不变：稳定的闭合帧恰是去相干分不开的那一类槽里的纯态，几乎所有初态落到其中之一。一拍映射本身是 `MODEL`，本页的结论都是由它出发的手工推导，其中用到两条文献结果：收敛一节的 Łojasiewicz 梯度不等式，和带符号的计数里布劳威尔度的性质；最后一节列出只有浮点证据（`NUM`）或尚未证明的部分。
 
 全页记号如下。$\rho$ 是 $8\times8$ 有理实对称半正定、迹为一的矩阵。$D_\eta$ 把计算基下每个非对角元乘以 $c=1-\eta$，$c$ 称为保留率。$\Theta(R)=R^2/\operatorname{Tr}(R^2)$，一拍是 $T_\eta=\Theta\circ D_\eta$。拍中态记为 $\sigma=D_\eta\rho$，$\tau=\operatorname{Tr}\sigma^2$，所以一拍把 $\rho$ 送到 $\sigma^2/\tau$。闭合帧是 $T_\eta$ 的不动点。$J$ 是全一矩阵；对角槽 $E_{ii}$ 是只有一个对角元为 $1$ 的态；视界态是 $I_8/8$。
 
@@ -535,6 +535,22 @@ $$
 - 记 $\Delta_R$ 为 $R$ 的对角部分，$D_\eta R=cR+\eta\Delta_R$。由 $0\preceq\Delta_R\preceq\lambda_{\max}(R)I$，$c\lambda_{\max}(R)\le\lambda_{\max}(D_\eta R)\le\lambda_{\max}(R)$，平方得 $c^2\lambda_{\max}(R)^2\le\lambda_{\max}(Q(R))\le\lambda_{\max}(R)^2$。迭代 $n$ 次，$c^{2(2^n-1)}\lambda_{\max}^{2^n}\le\lambda_{\max}(Q^n(\rho))\le\lambda_{\max}^{2^n}$；再用 $\lambda_{\max}\le\operatorname{Tr}\le8\lambda_{\max}$ 开 $2^n$ 次方，得 $c^2\lambda_{\max}\le G\le\lambda_{\max}$。
 - 记 $\mu(R)=c^2\operatorname{Tr}R+(1-c^2)\max_kR_{kk}$，$t=\operatorname{Tr}R$，$b=\max_kR_{kk}$。由 $R_{kl}^2\le R_{kk}R_{ll}$，$\operatorname{Tr}Q(R)\le c^2t^2+(1-c^2)bt$，$Q(R)_{kk}\le c^2tR_{kk}+(1-c^2)R_{kk}^2\le c^2tb+(1-c^2)b^2$。两式合起来正好是 $\mu(Q(R))\le\bigl(c^2t+(1-c^2)b\bigr)^2=\mu(R)^2$。又 $\operatorname{Tr}R\le8\mu(R)$，所以 $G(\rho)\le\mu(\rho)=c^2+(1-c^2)\beta$。
 
+**主导槽附近的展开（手工推导）。** 设 $R$ 的第一个对角元是 $a>0$，其余各元相对它都小：第一行的非对角元排成向量 $u$，其余各槽上的主子块记为 $\tilde R$，$\lvert u\rvert\le\varepsilon a$，$\operatorname{Tr}\tilde R\le\varepsilon a$。则对固定的 $c$，
+
+$$
+G(R)=a+\frac{c^2}{2-c^2}\,\frac{\lvert u\rvert^2}{a}+O(\varepsilon^3a) .
+$$
+
+同一个 $R$ 的最大对角元是 $a$，最大本征值是 $a+\lvert u\rvert^2/a+O(\varepsilon^3a)$：相干项的系数从 $0$ 到 $1$，$G$ 取的是 $c^2/(2-c^2)$。
+
+证明。记 $g(R)=a+\kappa_0\lvert u\rvert^2/a$。不归一化的一拍把 $a$ 变成 $a^2+c^2\lvert u\rvert^2$，把 $u$ 变成 $c\bigl(au+(D_\eta\tilde R)u\bigr)$，把 $\tilde R$ 变成 $Q(\tilde R)+c^2uu^{\!\top}$。所以 $g(Q(R))=a^2+(1+\kappa_0)c^2\lvert u\rvert^2+O(\varepsilon^3a^2)$，而 $g(R)^2=a^2+2\kappa_0\lvert u\rvert^2+O(\varepsilon^4a^2)$。取 $\kappa_0=c^2/(2-c^2)$，两者只差 $O(\varepsilon^3a^2)$。一拍之后，相干与主导元之比从至多 $\varepsilon$ 变成至多 $c\varepsilon+O(\varepsilon^2)$，其余各槽的权重与主导元之比变成 $O(\varepsilon^2)$，所以沿着 $Q$ 的迭代，这个 $\varepsilon$ 按几何级数缩小。由 $G(Q(R))=G(R)^2$，
+
+$$
+\log G(R)=\log g(R)+\sum_{n\ge0}2^{-(n+1)}\Bigl(\log g\bigl(Q^{n+1}(R)\bigr)-2\log g\bigl(Q^n(R)\bigr)\Bigr) ,
+$$
+
+右边级数的各项依次是 $O(\varepsilon^3)$ 乘以一个几何级数，和是 $O(\varepsilon^3)$。
+
 **直和的胜负（手工推导）。** 把槽分成几组，设各组之间没有相干：$\rho=\bigoplus_kR_k$，$R_k$ 是第 $k$ 组上的块，不必归一。各组各自演化，因为 $Q(\rho)=\bigoplus_kQ(R_k)$；$n$ 拍后第 $k$ 组的权重正比于 $\operatorname{Tr}Q^n(R_k)$，而
 
 $$
@@ -629,6 +645,38 @@ $$
 所以恰有一个失稳方向的闭合帧，$\eta>\tfrac12$ 时是 $28$ 个 $(E_{ii}+E_{jj})/2$，$\eta<\tfrac12$ 时是 $56$ 个带相干的两槽帧（$\eta=\tfrac12$ 时两者重合，有一个乘子恰为 $1$）。它们是两个槽之间的鞍点。在这条棱上，领先必胜说对角元大的一方胜出；两边相等时对角元一直相等，轨道收敛到这条棱上对角元相等的闭合帧。
 
 两槽闭合帧的推导：记对角元 $a,b$（$a+b=1$）。两个对角方程相减得 $(a-b)(\tau-1)=0$。$\tau=1$ 要求 $c^2r^2=ab$，而 $r^2\le ab$、$c<1$，只能 $ab=0$，那是对角槽。所以 $a=b=\tfrac12$；非对角方程 $r\tau=cr$ 给出 $r=0$ 或 $\tau=\tfrac12+2c^2r^2=c$。
+
+**界面在鞍点处的形状（手工推导）。** 设 $\eta\ne\tfrac12$，$p$ 是槽 $1$、$2$ 这条棱上恰有一个失稳方向的闭合帧（上表）：$c<\tfrac12$ 时是 $(E_{11}+E_{22})/2$，$c>\tfrac12$ 时是带相干的两个之一。记 $d=\rho_{11}-\rho_{22}$，$u_k=\rho_{1k}$，$v_k=\rho_{2k}$（$k\ge3$），
+
+$$
+\Psi(\rho)=d+\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr),\qquad \kappa=\frac{2c^2}{2-c^2}\quad\bigl(c<\tfrac12\bigr),\qquad \kappa=\frac{2c^2}{2-c+c^2}\quad\bigl(c>\tfrac12\bigr) .
+$$
+
+则有常数 $\delta>0$ 和 $K$：$\rho$ 与 $p$ 的各元之差都不超过 $\varepsilon<\delta$ 时，$\Psi(\rho)>K\varepsilon^3$ 的态落进槽 $1$，$\Psi(\rho)<-K\varepsilon^3$ 的态落进槽 $2$。
+
+所以槽 $1$ 与槽 $2$ 的吸引域的界面在 $p$ 处与超平面 $\rho_{11}=\rho_{22}$ 相切，到二阶是 $\Psi=0$：在鞍点附近，一个槽与第三方的相干按其平方的 $\kappa$ 倍折算成对角元。$\kappa$ 随 $c$ 从 $0$ 增到 $1$，两个式子在 $c=\tfrac12$ 处都等于 $\tfrac27$。$c<\tfrac12$ 时 $\kappa$ 就是有效权重在主导槽附近的展开里的系数（那里 $a=\tfrac12$）：到二阶，$\Psi$ 是去掉槽 $2$ 的主子块的有效权重减去去掉槽 $1$ 的主子块的有效权重，鞍点附近比的是两个槽各自连同第三方的有效权重。
+
+证明。一拍的精确式是
+
+$$
+d'=\frac{d\,(\rho_{11}+\rho_{22})+c^2\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)}{\tau} .
+$$
+
+在 $p$ 处 $\rho_{11}+\rho_{22}=1$，$\tau=\tfrac12$（$c<\tfrac12$）或 $\tau=c$（$c>\tfrac12$）；$\lambda=1/\tau$ 是上表里大于 $1$ 的那个乘子。$u'$ 与 $v'$ 的每一项都带一个 $u$ 或 $v$ 的因子；在 $p$ 处的系数，$c<\tfrac12$ 时给出 $u'=cu$、$v'=cv$，$c>\tfrac12$ 时给出 $u'=\tfrac12u+\beta v$、$v'=\tfrac12v+\beta u$，其中 $\beta=c\rho_{12}$，$\beta^2=\tfrac14(2c-1)$。两种情形都有 $\lvert u'\rvert^2-\lvert v'\rvert^2=s\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)+O(\varepsilon^3)$，$s=c^2$ 或 $s=\tfrac14-\beta^2=\tfrac12(1-c)$。$\kappa$ 是方程 $c^2\lambda+\kappa s=\lambda\kappa$ 的解，所以
+
+$$
+\Psi'=\lambda\Psi+O\bigl(\varepsilon\lvert\Psi\rvert+\varepsilon^3\bigr) .
+$$
+
+记 $w$ 为第三方各槽的权重之和。第三方的对角元一拍之后是相干与第三方块的元的平方和除以 $\tau$，所以 $w'\le C\bigl(\lvert u\rvert^2+\lvert v\rvert^2+w^2\bigr)$。先走一拍：$w$ 变成 $O(\varepsilon^2)$，其余坐标仍是 $O(\varepsilon)$，而 $\Psi>K\varepsilon^3$ 在 $K$ 大、$\delta$ 小时保持（常数换一个）。此后用
+
+$$
+Y=\max\bigl\{\lvert\rho_{12}-p_{12}\rvert,\ \lvert u\rvert,\ \lvert v\rvert,\ \zeta\sqrt w\bigr\}
+$$
+
+量其余坐标的大小。$\rho_{12}$ 的偏差、$u$、$v$ 的乘子的模都小于 $1$（上表），$\zeta$ 取小，就有 $Y'\le\theta Y+C(Y^2+\Psi^2)$，$\theta<1$；又 $\lvert d-\Psi\rvert\le\kappa Y^2$。记 $M=\kappa+c^2/\zeta^2$，设 $\Psi>KY^3$。只要 $\Psi\le MY^2$，就有 $\Psi'\ge\lambda_1\Psi$、$Y'\le\theta_1Y$，$\lambda_1>1>\theta_1$：于是 $\Psi'>KY'^3$ 仍然成立，而 $\Psi/Y^2$ 每拍至少乘以 $\lambda_1/\theta_1^2>1$。所以有限拍之后 $\Psi>MY^2$，这时 $d\ge\Psi-\kappa Y^2>c^2Y^2/\zeta^2\ge c^2w$。这正是领先必胜的条件（$a=\rho_{11}$，$b=\rho_{22}$），轨道落进槽 $1$。$\Psi<-K\varepsilon^3$ 时交换两个槽。
+
+浮点检验（`NUM`）：在 $c=0.2,\ 0.4,\ 0.6,\ 0.8$ 各取五个随机的偏离方向，用二分法定出界面上的 $d$，它与 $-\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)$ 之比在 $\varepsilon=3\times10^{-3}$ 时与 $1$ 相差不到百分之一，并随 $\varepsilon$ 减小而趋于 $1$。
 
 **强去相干：骨架就是单纯形本身（手工推导）。** $\eta>\eta_c(8)$ 时，闭合帧恰是 $255$ 个 $I_S/|S|$（$S$ 取遍槽的非空子集，$I_S$ 是 $S$ 上的单位阵补零），每个面一个，位于面的重心。$I_S/|S|$ 恰有 $|S|-1$ 个失稳方向，等于面的维数。按面的维数从零到七，它们有 $8,\ 28,\ 56,\ 70,\ 56,\ 28,\ 8,\ 1$ 个：八个槽是汇，视界 $I_8/8$ 是源。等号 $\eta=\eta_c(8)$ 处多出 $128$ 个：$x=\tfrac37$ 的八槽等幅闭合帧及其对角符号共轭，它们各有一个乘子恰为 $1$。
 
@@ -743,7 +791,7 @@ $$
 
 ## 尚未证明的部分
 
-- 落进哪一个槽，只有充分条件（过半必胜、领先必胜和判据的阶梯）和直和态的精确规则（有效权重），没有完整的规则。上文三个槽的例子里，领先必胜管到 $c<\tfrac12$，判据的阶梯里已经证明的 $N_2$ 管到 $c<0.5885$；浮点实验（`NUM`）里真正的分界约在 $c\approx0.6426$：六十位浮点迭代在 $c=0.1,\ 0.3,\ 0.5,\ 0.6$ 落到第三槽，在 $c=0.65,\ 0.7,\ 0.9,\ 0.99$ 落到第一槽。八个吸引域之间的界面没有刻画；上文只定出了界面上失稳方向最少的闭合帧（棱上的鞍点）。
+- 落进哪一个槽，只有充分条件（过半必胜、领先必胜和判据的阶梯）和直和态的精确规则（有效权重），没有完整的规则。上文三个槽的例子里，领先必胜管到 $c<\tfrac12$，判据的阶梯里已经证明的 $N_2$ 管到 $c<0.5885$；浮点实验（`NUM`）里真正的分界约在 $c\approx0.6426$：六十位浮点迭代在 $c=0.1,\ 0.3,\ 0.5,\ 0.6$ 落到第三槽，在 $c=0.65,\ 0.7,\ 0.9,\ 0.99$ 落到第一槽。八个吸引域之间的界面只在棱上的鞍点附近定到了二阶（骨架一节），整体的形状没有刻画。
 - 判据的阶梯里，$N_n$ 在 $n\ge3$ 时是否次可加，没有证明。浮点检验（`NUM`）里，四万对随机取的半正定矩阵（维数至多六，各种强度）对 $n=3,4,5$ 都没有找到反例；对极限 $G$，三万对随机矩阵和六十次爬山搜索也没有。如果每个 $N_n$ 都次可加，$G$ 就次可加，判据取到最强的形式：只要 $\rho_{ii}>G(R)$，轨道就落进槽 $i$。对直和态这个条件已经是充要的（有效权重一节）；直接的浮点检验（`NUM`）里，$3566$ 个满足条件的随机态（三到六个槽）全部落进槽 $i$。有相干时反过来不成立：与槽 $i$ 的相干对槽 $i$ 有利，有的态 $\rho_{ii}<G(R)$ 而槽 $i$ 仍然胜出。
 - $\eta\le\eta_c(4)$ 时闭合帧的普查没有做：那里有连续的闭合帧族，失稳方向数只对等幅块与 $I_S/|S|$ 算出。
 - 一般的去相干矩阵下，稳定的闭合帧已在上一节定出，但闭合帧的完整分类没有做。
