@@ -47,6 +47,20 @@ $$
 
 按单位半球面积选路且采用饱和的三事件钟率时，$X$ 在 $[0,1]$ 均匀。反序配对使有效速率恒为 $1/2$，在整个首个素数窗口内响应为零。同序配对的响应为 $[\cosh(t-L)-1]/t$。若两腿独立，有效速率在 $s\ge1/2$ 处的密度为 $4(1-s)$。从 $s=L/t$ 积至一，响应为 $4[\sinh(t-L)-(t-L)]/t^2$。此处三个数都采用同一素数项单位 $J$。[三种圆弧制备](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-arc-mixture-moments)
 
+<a id="ou-zero-difference-two-clock-steps"></a>
+
+**素数平方附近的两段标定。** `MODEL` 由经典 RH [@thm-ou-ch03-imported-rh] 取临界线上的全部带符号纵标 $|\gamma|\le T$，其中 $T\ge4096$，计入重数与截高端点。置 $r=1/64$，按 $3r\operatorname{sinc}^4(r\gamma)$ 加权并归一化，$\operatorname{sinc} x=\sin x/x$ 在零处取一。记偶分布为 $\mu_T$。两次独立抽样的完整差分律 $D_T$ 包含重合抽样，由偶性得 $D_T=\mu_T*\mu_T$。[§3.2 的差分与对角项](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+在固定 Hopf 标架中，直路把 $e_3$ 绕 $e_2$ 转四分之一圈到 $e_1$，折路再绕 $e_3$ 反转四分之一圈到 $-e_2$。两条终端方向的 $e_3$ 投影均为零。另行标定两路总时长为一，折路两腿各占一半。令直路抽一次实线位移 $D_T$，折路每腿独立抽取 $\mu_T$，则两路的完整终端位移律相同。
+
+令 $Y_T(c)$ 为上述权重乘 $\cos(c\gamma)$ 的未归一化和，$\Phi_T(c)=[Y_T(c)/Y_T(0)]^2$ 为 $D_T$ 的特征函数。四重均匀卷积在对数频率上给出支撑于 $[-4r,4r]$ 的样条核。在 $I=[\log4-5r/2,\log4-3r/2]$ 内，显式公式的素数幂项只遇到 $4$。`NUM` 控制光滑项与截高尾项后，$Y_T$ 在左端大于 $0.05364$、右端小于 $-0.07280$，在整个 $I$ 上 $Y_T'<-4.55$。因此 $Y_T$ 有一个简单零点，$\Phi_T$ 在该点恰有二阶零点。[Guinand–Weil 显式公式](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) · [样条及有理尾界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287930435)
+
+`ARGUED` 若概率律 $\nu^{*n}=D_T$，其支撑中每个 $x$ 都使 $nx$ 落入 $D_T$ 的支撑，因此 $\nu$ 有界支撑，特征函数为整函数。零点阶数必须是 $n$ 的倍数，故 $n$ 只能取一或二。在零频率附近，卷积平方根因特征函数在零处取一而唯一，整函数恒等定理再把唯一性延伸到全部频率。半段律就是 $\mu_T$。独立性是此分类的前提。若全程共用 $X\sim D_T$，取时刻 $t$ 的位移为 $tX$，则任意分段都可相加。[实线钟律的延拓判据](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-identification)
+
+`ARGUED` 若终端特征函数 $\Psi$ 来自任意时长的平稳独立增量钟，其每阶卷积根都存在。对根所对应的单位复数随机变量 $W$，有 $|\mathbb E W^2-(\mathbb E W)^2|\le 1-|\mathbb E W|^2$。应用于 $n$ 阶根得 $|\Psi(2c)|\ge[2|\Psi(c)|^{2/n}-1]_+^n$，令 $n$ 趋于无穷得到 $|\Psi(2c)|\ge|\Psi(c)|^4$。
+
+`NUM` 设 $b=\log4-(196983/100000)r$。允许 $|b'-b|\le1/200000$，在联动频率 $b'/2,b'$ 处读取模值。区间界给出 $\Phi_T(b'/2)>0.02051764495$、$\Phi_T(b')<2.86175358\times10^{-9}$。取下界为 $a$、上界为 $d$，令 $\eta=2^{-23}$，有 $(a-\eta)^4>d+\eta$。所以任意平稳独立增量延拓在两处至少有一个模值与 $D_T$ 相差超过 $\eta$。等时段数的精确分类用的是完整实线律。双频检验用的是两处模值及其逐项误差预算。[双频区间与误差界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287930435)
+
 <a id="ou-paired-cycle-parity-rank"></a>
 
 **从同环奇偶读出两阶段的残余秩。** `MODEL / ARGUED` 在等端点、等时、等回返迹的两腿与三腿闭路上，用同一个有向端点轴和共同回程。单位四元数的轴坐标平方分别为 $0$ 和 $1/95626$。控制器把两者的中点用作制备阈值。两段都采用宽度 $1/2$ 的完整带符号中心泊松律。由经典 RH [@thm-ou-ch03-imported-rh]，在每个带符号纵标 $\gamma$ 上质量为 $m_\gamma/[2\lambda_1(1/4+\gamma^2)]$，其中 $m_\gamma$ 是解析重数，$\lambda_1$ 是第一 Li 系数。[等时闭路和端点配准](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) · [零点区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
@@ -237,6 +251,18 @@ $$
 在内部分点情形，写 $V(t_0)=(x_h,y_0)$，则 $y_0<y_l$。在前段内，第二响应随偏移递增，任一允许质量给出的第二均值至多为 $y_0$，可取权重 $(0,1)$。在后段内，两条响应之比至多为 $y_0/x_h$，可取权重 $(-y_0/x_h,1)$。这时每个可达均值的带符号和都非正，而矩形中每点的带符号和至少为 $y_l-y_0>0$。公式适用于首格正钟率、正偏移半径、固定首对命令、一个共同偏移和一张非负单位质量表。每个后续激活都至少晚 $4b$，且至少有一个休眠格。若使用抽样读数，须在经核验覆盖两条扣除背景后的精确总体均值的矩形上应用检验。
 
 三角形判据决定能否统一成一组权重。不可拟合的矩形与三角形相交时，需要两段证据。 [两段分离证据](lean:D5/S3/Geometry/ProbabilityTransport/ClockCertificateCover.disjoint_box_has_two_interval_certificates)
+
+**已有两个格子激活时，两段证书还够吗？** 取钟率 $6$ 与 $1$、单位增益，两个命令相隔 $h=\log(5/4)$。用 $z=e^{T+u}$ 表示共用偏移。取 $L=201/100$、$U=83/40$、$R=47/20$，再置 $T=(\log R+\log L)/2$、$b=(\log R-\log L)/2$。于是 $z$ 遍历 $[L,R]$。由于 $L>2$，慢格在第一个命令处已经激活。对于钟率 $n$，置 $f_n(z)=z^n/4-z^{-n}$、$V_n(z)=(f_n(z),f_n(5z/4))$。另有一格休眠时，同一张单位质量表给出固定偏移三角形 $\operatorname{conv}\{0,V_1(z),V_6(z)\}$。
+
+置 $M=(5/4)^6$，观测矩形取单点 $r=(16,16M+3/40)$。在坐标 $(x,y-Mx)$ 中，每个固定偏移的三角形在 $x=16$ 处的竖截面都低于 $r$。慢格顶点一直在截面左侧，快格顶点一直在右侧。快格射线在截面处的高度小于 $3/40$。连接两个顶点的弦与 $r$ 的高度差，清去正分母并按 $t=z-2$ 展开后，由 $160-1800t+19000t^2>0$ 从下方约束。该不等式在整个闭窗内成立。
+
+允许顶点取自不同偏移时，截面会改变。点 $r$ 同时属于
+$$
+\operatorname{conv}\{0,V_1(L),V_6(U)\},
+\qquad
+\operatorname{conv}\{0,V_1(U),V_6(R)\}.
+$$
+两个三角形都可以在 $x=16$ 处用有理算术比较高度。点 $r$ 位于快格射线之上、弦之下。坐标 $U$ 对应的偏移是 $u_*=\log U-T$。分点在 $u_*$ 处或右侧时，左段包含第一个三角形的各顶点。分点在 $u_*$ 左侧时，右段包含第二个三角形的各顶点。若有一个线性泛函能在相应整段上严格分离 $r$，它也必须严格分离该三角形与 $r$，与凸包归属矛盾。这组钟率和命令适用于抽象双活跃格模型。若要应用到指定素数窗，须核对两个活跃响应及承接余量的休眠格。[双活跃格反例](lean:D5/S3/Geometry/ProbabilityTransport/TwoActiveClockCertificateRefutation.result)
 
 首素数窗口中，每个配对系数随偏移的变化量至多为偏移差的两倍。把判据中的 $\tau$ 换成 $\tau+2h$，同一组权重便排除所有满足 $|v|\le 10^{-10}$ 且 $|v-u|\le h$ 的偏移 $v$，其中 $|u|\le 10^{-10}$ 且 $h\ge0$。若中心无相容表，取原不等式的最小严格余量 $g>0$，可用 $h=g/(1+2\sum_i|y_i|)$。这里允许零格和允许区间的端点。有限样本读数须满足前述均值误差事件。要对具体历史计算排除区间，还需对系数和读数有足以核对严格不等式的数值界。 [偏移排除](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.separates_excludes_near) · [正半径](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_has_radius) · [配对系数界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.paired_command_bounds) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/be8512baba27d9f8e25fe03e0a50b884775c5661/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.md)
 

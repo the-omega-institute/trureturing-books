@@ -3288,6 +3288,367 @@ def certify_axis_volume():
         return mean
 
 
+def octant_native_three_slots(ham, word):
+    def conj(q):
+        return (q[0],*(-v for v in q[1:]))
+    def signed_axis(q):
+        r=ham(ham(q,(0,1,0,0)),conj(q))
+        n=sum(a*a for a in q)
+        hits=[(j,r[j]//n) for j in range(1,4) if r[j]]
+        assert len(hits)==1 and abs(hits[0][1])==1 and abs(r[hits[0][0]])==n
+        return hits[0]
+    h=(1,1,1,1)
+    left=(1,*(2*(j//2)-1 for j in word))
+    right=(1,*(1-2*(j%2) for j in word))
+    return [signed_axis(ham(ham(left,q),right)) for q in ((1,0,0,0),h,conj(h))]
+
+
+def octant_dense_paulis(table):
+    from flint import fmpz_mat
+    raw=[[0]*64 for _ in range(64)]
+    for key,coeff in table.items():
+        if not coeff:continue
+        phase=key.count(2)%4
+        assert phase in (0,2)
+        for col in range(64):
+            row=col
+            sign=1 if phase==0 else -1
+            for i,k in enumerate(key):
+                bit=1<<(5-i)
+                if k in (1,2):row^=bit
+                if k in (2,3) and (col&bit):sign=-sign
+            raw[row][col]+=sign*coeff
+    return fmpz_mat(raw)
+
+
+def certify_two_native(ham):
+    from collections import Counter
+    from fractions import Fraction as F
+    from itertools import product
+    from flint import fmpz_mat
+
+    paulis=[Counter(),Counter()]
+    for word in product(range(4),repeat=3):
+        a,b,c=octant_native_three_slots(ham,word)
+        for tag,rays in enumerate(((a,b,c),(a,c,b))):
+            for choice in product((0,1),repeat=6):
+                key=tuple(r[0]*v for r,v in zip(rays*2,choice))
+                val=1
+                for r,v in zip(rays*2,choice):
+                    if v:val*=r[1]
+                paulis[tag][key]+=val
+    f,r=map(octant_dense_paulis,paulis)
+    assert f.transpose()==f and r.transpose()==r
+    assert sum(int(f[i,i]) for i in range(64))==sum(int(r[i,i]) for i in range(64))==4096
+    poly=(f-r).charpoly().factor()
+    print('native two-triple scale 4096 difference factors',poly)
+    identity=fmpz_mat([[int(i==j) for j in range(64)] for i in range(64)])
+    eigen=(0,128,256,384)
+    assert f*r==r*f
+    def spectral(matrix,value):
+        poly=identity
+        denom=1
+        for u in eigen:
+            if u!=value:
+                poly=poly*(matrix-u*identity)
+                denom*=value-u
+        return poly,denom
+    for state in (f,r):
+        polynomial=identity
+        for val in eigen:
+            polynomial=polynomial*(state-val*identity)
+        assert polynomial==0*identity
+    left=[spectral(f,v) for v in eigen]
+    right=[spectral(r,v) for v in eigen]
+    joint={}
+    for e,(a,da) in zip(eigen,left):
+        for v,(b,db) in zip(eigen,right):
+            block=a*b
+            tr=F(sum(int(block[k,k]) for k in range(64)),da*db)
+            assert tr.denominator==1 and tr>=0
+            if tr:joint[e,v]=int(tr)
+    norm=sum(n*abs(x-y) for (x,y),n in joint.items())
+    success=F(1,2)+F(norm,4*4096)
+    conclusive=F(sum(n*(x+y) for (x,y),n in joint.items() if not x*y),2*4096)
+    assert sum(joint.values())==64 and success==F(11,16) and conclusive==F(1,4)
+    print('native joint multiplicities',joint)
+    print('native two-triple optimized accuracy',success,'unambiguous conclusive',conclusive)
+    return f,r
+
+
+def tetrahedral_test():
+    from collections import defaultdict
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+
+    outcomes=[a for a in product((-1,1),repeat=3) if prod(a)==-1]
+    def cycle(a):return a[2],a[0],a[1]
+    def law(direction):
+        return [F(1+sum(b*x*x for b,x in zip(bell,direction)),4) for bell in outcomes]
+    def distribution(u,reverse):
+        v,w=cycle(u),cycle(cycle(u))
+        if reverse:v,w=w,v
+        result=defaultdict(F)
+        for a,pa in zip(outcomes,law(u)):
+            for b,pb in zip(outcomes,law(v)):
+                for c,pc in zip(outcomes,law(w)):
+                    val=sum(a[i]*(b[(i+1)%3]-c[(i+1)%3]) for i in range(3))
+                    result[val]+=pa*pb*pc
+        assert set(result)=={-4,0,4} and sum(result.values())==1
+        return dict(sorted(result.items()))
+    for a,b,c,d in ((1,0,0,1),(2,2,1,3),(6,6,7,11),(12,-5,0,13)):
+        u=tuple(F(v,d) for v in (a,b,c))
+        law_f,law_r=distribution(u,False),distribution(u,True)
+        r=[x*x for x in u]
+        J=sum((r[i]-r[(i+1)%3])**2 for i in range(3))/2
+        assert J>=F(1,4*d*d)
+        assert sum(k*p for k,p in law_f.items())==J
+        assert all(law_r[-k]==p for k,p in law_f.items())
+        print('tetrahedral Bell readout',a,b,c,d,'signed mean',J,'positive/negative',law_f[4],law_f[-4])
+
+def certify_program_window():
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        L=G.log()
+        def f(g):
+            return 2*g*(g*g-1)/(1+g*g)**2
+        mean=(((G*G+1)/2).log()+2/(G*G+1)-1)/(G-1)
+        B=f(G)-mean
+        sigma=(mean/B).log()/L
+        radius=arb(1)/100
+        assert sigma-radius>arb(1)/2 and sigma+radius<1
+        infimum=mean*(1+2*radius*L-(radius*L).exp())
+        tail=G+1+5*G*L/4
+        height=1001*arb.pi()/L
+        assert infimum>tail/(height-radius)
+        print('program kernel column',sigma.str(16),'first certified center height',height.str(16),
+              'disk radius 1/100, endpoint lower',infimum.str(11),'tail upper',(tail/(height-radius)).str(11))
+        return mean
+
+
+def calibrate_split_rotors():
+    from fractions import Fraction as F
+    left, right, both, neither = F(1,3), F(1,4), F(1,6), F(1,4)
+    intercept = both + left/2
+    slope = 3*both + left/2
+    cycle = right + both
+    g = F(5,4)
+    z = 2*g/(1+g*g)
+    v = (g*g-1)/(1+g*g)
+    H = (z*v)**2
+    assert H == F(129600,2825761)
+    # Bernoulli's lower bound is exactly 5/4, with strict inequality at order 2.
+    assert 1 + 4096*F(1,16384) == g
+    w_reference = intercept
+    w_second = intercept-slope*H
+    recovered_slope = (w_reference-w_second)/H
+    p_both = (recovered_slope-w_reference)/2
+    p_left = 3*w_reference-recovered_slope
+    assert (p_left, cycle-p_both, p_both, 1-cycle-p_left) == (left,right,both,neither)
+    print('side calibration H, W(0), W(H), T(0), slope', H,w_reference,w_second,cycle,recovered_slope)
+    print('worst absolute slope error per unit mean error',2/H)
+    print('prime contrast ratio T/W',3*cycle/slope)
+
+def verify_dephased_observer(designs, spectral_blocks):
+    """Apply local Z dephasing and verify fixed joint decisions on each visibility interval."""
+    from flint import fmpz_mat
+    from itertools import product
+
+    def trace(matrix):
+        return sum(int(matrix[i,i]) for i in range(64))
+
+    scale = 262144
+    shell_weights = ((0,0,0),(0,10,5),(0,0,5),(2,26,24))
+    for (forward,reverse),expected in zip(designs,shell_weights):
+        delta = forward - reverse
+        support = {i for i in range(64) if forward[i,i] != 0}
+        assert support == {i for i in range(64) if reverse[i,i] != 0}
+        assert len(support) == (56 if expected[0] else 64)
+        shells = [fmpz_mat([[int(delta[i,j]) if bin(i^j).count('1') == distance else 0
+                             for j in range(64)] for i in range(64)]) for distance in (0,2,4)]
+        assert sum(shells,0*delta) == delta
+        norms = [Fraction(1024*trace(m*m),scale**2) for m in shells]
+        assert tuple(norms) == expected
+    # The last design reuses the whole word. Its three Hamming shells commute.
+    A,B,C = (matrix/2048 for matrix in shells)
+    assert A*B == B*A and A*C == C*A and B*C == C*B
+    x_blocks,y_blocks,z_blocks = map(spectral_blocks,(A,B,C))
+    joint = {}
+    for (a,(P,p)),(b,(Q,q)) in product(x_blocks.items(),y_blocks.items()):
+        PQ = P*Q
+        for c,(R,r) in z_blocks.items():
+            multiplicity = Fraction(trace(PQ*R),p*q*r)
+            assert multiplicity.denominator == 1 and multiplicity >= 0
+            if multiplicity:
+                joint[a,b,c] = int(multiplicity)
+    assert sum(joint.values()) == 64 and joint[0,0,0] == 24
+    totals = [[0,0,0],[0,0,0]]
+    crossers = {(1,-6,5),(1,-4,-5)}
+    for key,k in joint.items():
+        if next((x for x in key if x),0) <= 0:
+            continue
+        a,b,c = key
+        assert joint[-a,-b,-c] == k
+        if key in crossers:
+            assert k == 1
+        else:
+            endpoints = [a,a+b+c]
+            if c>0 and 0<Fraction(-b,2*c)<1:
+                endpoints.append(Fraction(4*a*c-b*b,4*c))
+            assert min(endpoints)>=0
+        for j,coefficient in enumerate(key):
+            totals[0][j] += k*coefficient
+            totals[1][j] += (-1 if key in crossers else 1)*k*coefficient
+    assert totals == [[16,16,0],[12,36,0]]
+    print('whole gate accuracy in squared visibility u: (9+u)/16, (35+9u)/64; threshold 1/5')
+    with ctx.workprec(144):
+        from flint import acb
+        G = (arb(16385)/16384)**4096
+        assert G.log().tanh() < arb(1)/4
+        def score(g):
+            t = 2*g*(g*g-1)/(1+g*g)**2
+            return (9+t*t)/16
+        flat = acb.integral(lambda g,analytic: score(g),1,G).real/(G-1)
+        for X in (4096,65536):
+            mass = arb(0)
+            total = arb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                mass += k*w
+                total += k*w*score(arb(k)/X)
+            print('dephased shared gate accuracy',X,(total/mass).str(18),flat.str(18))
+
+
+def verify_split_rotors():
+    """Distinguish traversal orders for four allocations of a bilateral gate."""
+    from collections import Counter, defaultdict
+    from flint import fmpz_mat
+    from math import prod
+
+    scale = 262144
+    identity = fmpz_mat([[int(i == j) for j in range(64)] for i in range(64)])
+    def trace(matrix):
+        return sum(int(matrix[j, j]) for j in range(64))
+
+    def spectral_blocks(state, *, positive=False):
+        factors = state.charpoly().factor()[1]
+        assert all(poly.degree() == 1 and poly[1] == 1 for poly, _ in factors)
+        values = [-int(poly[0]) for poly, _ in factors]
+        if positive:
+            assert min(values) >= 0
+        blocks = {}
+        for value in values:
+            numerator = identity
+            denominator = 1
+            for other in values:
+                if other != value:
+                    numerator = numerator * (state - other*identity)
+                    denominator *= value - other
+            assert state*numerator == value*numerator
+            blocks[value] = numerator, denominator
+        return blocks
+
+    def three_slot_terms(rays):
+        terms = {}
+        for enabled in product((0, 1), repeat=3):
+            key = tuple(axis*use for (axis, sign), use in zip(rays, enabled))
+            terms[key] = prod(sign for (_, sign), use in zip(rays, enabled) if use)
+        return terms
+
+    words = []
+    for word in product(range(4), repeat=3):
+        left = tuple(digit//2 for digit in word)
+        right = tuple(digit%2 for digit in word)
+        a, b, c = octant_native_three_slots(hamilton, word)
+        words.append((left, right, three_slot_terms((a,b,c)), three_slot_terms((a,c,b))))
+
+    designs = (('none', False, False), ('L', True, False),
+               ('R', False, True), ('LR', True, True))
+    expected = ((Fraction(1,2),0), (Fraction(85,128),Fraction(1,8)),
+                (Fraction(39,64),0), (Fraction(11,16),Fraction(1,4)))
+    differences = []
+    designs_and_densities = []
+    for (name, use_left, use_right), target in zip(designs, expected):
+        groups = defaultdict(lambda: (Counter(), Counter()))
+        for left, right, forward, reverse in words:
+            key = (left if use_left else None, right if use_right else None)
+            groups[key][0].update(forward)
+            groups[key][1].update(reverse)
+        states = []
+        for traversal in (0,1):
+            paired = Counter()
+            for factors in groups.values():
+                terms = factors[traversal]
+                for first, a in terms.items():
+                    for second, b in terms.items():
+                        paired[first+second] += len(groups)*a*b
+            matrix = octant_dense_paulis(paired)
+            assert matrix == matrix.transpose() and trace(matrix) == scale
+            for i,j in product(range(8),repeat=2):
+                target_entry = scale//8 if i == j else 0
+                assert sum(matrix[8*i+k,8*j+k] for k in range(8)) == target_entry
+                assert sum(matrix[8*k+i,8*k+j] for k in range(8)) == target_entry
+            states.append(matrix)
+        forward, reverse = states
+        designs_and_densities.append((forward,reverse))
+        assert forward*reverse == reverse*forward
+        forward_blocks, reverse_blocks = (spectral_blocks(m,positive=True) for m in states)
+        dimension = norm = unambiguous_mass = 0
+        for x,(u,du) in forward_blocks.items():
+            for y,(v,dv) in reverse_blocks.items():
+                multiplicity = Fraction(trace(u*v),du*dv)
+                assert multiplicity >= 0 and multiplicity.denominator == 1
+                dimension += multiplicity
+                norm += multiplicity*abs(x-y)
+                if x*y == 0:
+                    unambiguous_mass += multiplicity*(x+y)
+        accuracy = Fraction(1,2) + norm/(4*scale)
+        success = unambiguous_mass/(2*scale)
+        assert dimension == 64 and (accuracy,success) == target
+        print('shared rotor',name,'optimal accuracy',accuracy,'zero-error conclusive',success)
+        purity = Fraction(trace(forward*forward), scale**2)
+        distance = Fraction(trace((forward-reverse)*(forward-reverse)),scale**2)
+        assert trace(forward*forward) == trace(reverse*reverse)
+        print('joint purity and squared traversal distance',name,purity,distance)
+        differences.append(forward-reverse)
+    delta_l,delta_r = differences[1:3]
+    assert (delta_l*delta_r - delta_r*delta_l).rank() == 40
+    with ctx.workprec(144):
+        norm = arb(0)
+        for factor,multiplicity in (delta_l+delta_r).charpoly().factor()[1]:
+            for root,order in factor.complex_roots():
+                assert root.imag.contains(0)
+                norm += abs(root.real)*order*multiplicity
+        hidden = arb(1)/2 + norm/(8*scale)
+        assert arb('0.586041313594800464') < hidden < arb('0.586041313594800466')
+        print('unreported fair choice of L or R',hidden.str(18))
+    calibrate_split_rotors()
+    verify_dephased_observer(designs_and_densities, spectral_blocks)
+
+
+def verify_native_compass():
+    """Resolve the two-triple native spectrum and both calibrated prime readouts."""
+    from flint import acb
+    certify_two_native(hamilton)
+    tetrahedral_test()
+    mean=certify_program_window()
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        def f(g):
+            return 2*g*(g*g-1)/(1+g*g)**2
+        sq_mean=acb.integral(lambda g,analytic:f(g)**2,1,G).real/(G-1)
+        for X in (4096,5000,65536):
+            m=arb(0);one=arb(0);two=arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*G)):
+                term=n*w
+                x=f(arb(n)/X)
+                m+=term
+                one+=term*x
+                two+=term*x*x
+            print('scale',X,'program prime',((1+one/m)/6).str(15),'flat',((1+mean)/6).str(15),
+                  'tetra Bell prime',(1-3*two/m).str(15),'flat',(1-3*sq_mean).str(15))
+
+
 def verify_calibrated_octant_window():
     """Check the signed-volume window, its arithmetic counts, and two retry caps."""
     mean=certify_axis_volume()
@@ -3939,6 +4300,8 @@ def verify_clock_sheets():
     verify_hidden_arc_readout()
     verify_octant_orientation_bit()
     verify_calibrated_octant_window()
+    verify_native_compass()
+    verify_split_rotors()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width

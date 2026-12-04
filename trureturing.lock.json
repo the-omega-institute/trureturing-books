@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cc79bb363f1a6fb35ea597aa419415430412049b",
-  "pinned_at": "2026-12-04T02:39:38Z",
+  "commit": "3a6f7f0177fd104b4092f977f3c7b294699b7a38",
+  "pinned_at": "2026-12-04T03:45:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15475,6 +15475,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockCertificateRefutation.result": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockCertificateRefutation",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockCertificateRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:6e32b2a228d77cf027ffa012cd23923be17fb036cabf413dd0c28054bc12cdb7",
+      "line": 334,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.exists_three_clock_scan": {
       "module": "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget",
       "name": "D5.S3.Geometry.ProbabilityTransport.WindowAdaptiveBudget.exists_three_clock_scan",
@@ -15676,6 +15689,19 @@
       "statement_id": "sha256:e50fedff70b25f3a51247ce8f7a3cab7e8e464cf6e428bd12a3e87c83b4a3084",
       "line": 305,
       "signature": "theorem joint_readout_law (u v : State) : JointLaw u v (profile v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/HurwitzAxisCovariance.coordinate_moments": {
+      "module": "D5/S3/Geometry/UnitQuaternions/HurwitzAxisCovariance",
+      "name": "D5.S3.Geometry.UnitQuaternions.HurwitzAxisCovariance.coordinate_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:0a07a3ecc751492cfde8e910ed5c794b3e3157ccf415e2256eb315c953904de7",
+      "line": 78,
+      "signature": "theorem coordinate_moments (v : Axis) (i j : Fin 3) : iterate 1 (fun x => x i*x j) v = (if i=j then transfer (fun k => v k^2) i else 0) ∧ iterate 2 (fun x => x i*x j) v = (if i=j then ((∑ k, v k^2)+v i^2)/4 else 0)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
