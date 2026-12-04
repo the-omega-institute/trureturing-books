@@ -171,10 +171,10 @@ Combining the two ratios, $K_{n+1}$ lies in the cone with scale $t\min\{\sqrt{1+
 
 **An example.** For $\psi=(2,1,1,1,1,1,1,1)$ and $\eta=\tfrac12$, the weight of the first slot runs $\tfrac4{11},\ \tfrac{46}{95},\ \tfrac{20512}{30389},\dots\to1$. Here $q_j=\tfrac34$ and $\varepsilon_j=\sqrt{137/128}-1\approx0.0346$.
 
-**Tied largest amplitudes (manual derivation).** Let $0<\eta<1$, and suppose the largest $\lvert\psi_i\rvert$ is attained on exactly $m\ge2$ slots; call this set of slots $M$. Then the orbit converges to the equal-amplitude block supported on $M$,
+**Tied largest amplitudes (manual derivation).** Let $0<\eta<1$, and suppose the largest $\lvert\psi_i\rvert$ is attained on exactly $m\ge2$ slots; call this set of slots $M$. Then the orbit converges to the equal-amplitude block supported on $M$ (with zero entries outside $M$),
 
 $$
-\rho_\infty=\frac{(1-x_*)I_m+x_*J_m}{m}\quad(\text{on }M,\ \text{zero elsewhere}),
+\rho_\infty=\frac{(1-x_*)I_m+x_*J_m}{m},
 $$
 
 where $x_*$ is the largest fixed point of $\Phi_m$ in $[0,1]$: the larger root of the quadratic of the first section when $\eta\le\eta_c(m)$, and $0$ otherwise. If the initial state carries signs, the $(i,j)$ entry of $\rho_\infty$ is further multiplied by the sign of $\psi_i\psi_j$.
