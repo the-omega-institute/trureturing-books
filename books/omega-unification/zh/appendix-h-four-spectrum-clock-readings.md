@@ -68,6 +68,14 @@ $$
 
 `ARGUED` 滤波前，两条路线的重叠互为复共轭。固定符号标定，所读的成功输出归一化重叠模平方为 $F_r(h)=C(h)^2+b_r^2S(h)^2$，其中 $b_r=(r-(1-r)/4)/p_r$，故 $b_{9/25}=5/13$、$b_{16/25}=55/73$。共同起始时刻在重叠中抵消。
 
+<a id="ou-unfiltered-three-time-zero-cycle"></a>**滤波前的三时刻环积。** `ARGUED` 沿用同一组谱权，从共同的计时零点相干制备 $x_r(0),x_r(h),x_r(2h)$，模态相位为 $e^{\pm i\gamma t}$。取内积对第二变量线性，则时滞 $t$ 的重叠为 $C(t)+imS(t)$，$m=2r-1$。两个 $m=\pm7/25$ 给出互为共轭的重叠，故全部成对模平方相同。以 $K_{ij}=\langle x_r(ih),x_r(jh)\rangle$ 组成定向环积 $B=K_{01}K_{12}K_{20}$，各制备态的整体相位沿环抵消。小 $h$ 时各重叠非零，因此 $\operatorname{Im}B\ne0$ 也排除了用整体相位把这组三态的 Gram 矩阵化为实矩阵的可能。[重相位的实矩阵判据](lean:D5/S3/Quantum/PureState/BargmannRealRephasing.exists_real_rephasing_iff_triple_products_real)
+
+令 $L=\log(1/h)$。[按重数的零点计数](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)给出 $1-C(h)=O(hL)$、$S(h)=hL^2/(4\pi Z)+O(hL)$。环积虚部的一次项是 $m[2S(h)-S(2h)]$，其余项为 $O(h^2L^4)$。对正纵坐标用黎曼–冯·曼戈尔特公式分部求和，正弦组合给出积分 $\int_0^\infty(2\sin u-\sin(2u))\,du/u^2=2\log 2$，故 $\operatorname{Im}B=m(\log 2)hL/(\pi Z)+O(h)$。充分短的时滞下，两路虚部异号。若直接给这个有向标量加绝对误差，两路在误差半径严格小于 $|\operatorname{Im}B|$ 时分离。若逐条复重叠的误差至多 $\varepsilon$ 且报告值留在单位圆盘内，逐因子替换给出环积误差至多 $3\varepsilon$。
+
+把三态投到固定有限维子空间后，用未归一化重叠组成环积 $B_P$。全谱态的增量范数为 $O(\sqrt{hL})$，除以 $\sqrt{hL}$ 后逐谱坐标趋零，故弱收敛到零。固定有限秩投影将其变为范数收敛，且环积的一次增量之和为实数，于是 $\operatorname{Im}B_P=o(hL)$。若只保留正、负频初始单位态所张成的平面，两路的初态都完整通过。令 $\alpha=\arg(C(h)+iS(h))$，$\beta=\arg(C(2h)+iS(2h))-\alpha$。虚部含因子 $(m^3-m)\sin\alpha\sin\beta\sin(\alpha+\beta)$，从而渐近于 $-2m(1-m^2)[hL^2/(4\pi Z)]^3$，与全谱首项反号。
+
+`NUM` 若改用前两个正纵坐标并重新归一化，$h=1/50$、$r=16/25$ 时，投影前的虚部落在 $(-0.015739266,-0.015739264)$，投影后落在 $(-0.015660052,-0.015660049)$。这个有限谱算例的两个虚部同号。以下成功输出的两时刻功率采用共同符号滤波和条件归一化，并按时滞与标量功率分别计误差。[全谱推导与两点区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7384621541)
+
 `CERT` 仅取首两个正零点纵坐标（两者均为单重），在这两点内将逆平方权重归一化，令 $h=1/100$。差值满足 $0.011013117<F_{16/25}(h)-F_{9/25}(h)<0.011013118$。[前两个纵坐标的区间与单重性](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [两点差值的有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376999584)
 
 `ARGUED` 在全谱上，令 $h\downarrow0$，记 $L=\log(1/h)$、$K=(378000/900601)/(16\pi^2Z^2)$。两条路线的保真度亏量均渐近于 $hL/(2Z)$，差值则渐近于 $Kh^2L^4$。若两条路线的拟合可各自选择半径 $Bh^2L^3$ 内的时滞偏移及半径 $Eh^2L^4$ 内的加性标量误差，其中 $B,E\ge0$ 固定，则最小有符号间隔为 $(K-B/Z-2E+o(1))h^2L^4$。若共用同一个时滞偏移、标量误差仍可各自选择，系数变为 $K-2E$。对这两种情形，各自的系数严格为正时，所有充分小的正时滞下都可辨路。系数严格为负时，所有充分小的正时滞下都有允许的误差使读数重合。渐近比较尚不能判定系数为零的边界，并要求相干制备以及相位与时滞标定稳定。[全谱书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376999584)
