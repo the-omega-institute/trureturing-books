@@ -581,7 +581,52 @@ Proof. The quadratic $k\mu^2-m\mu+(m-k)\eta^2/c^2=0$ of the first section has re
 
 For $\eta\ge\tfrac12$ only the first row exceeds $1$ (at $\eta=\tfrac12$ the second row equals $1$ exactly).
 
-**As the dephasing weakens.** When $\eta$ drops below $\eta_c(m)$, closed frames with coherence appear in the faces of $m$ slots; when it drops below $\tfrac12$, $2c>1$ and $I_S/|S|$ gains $m(m-1)/2$ unstable directions. The role of the frame with exactly $m-1$ unstable directions then passes to the equal-amplitude frames with coherence: the closed frame of an equal-amplitude block at the larger root, together with its diagonal sign conjugates ($2^{m-1}$ in all), has exactly $m-1$ unstable directions for $\eta<\eta_c(m)$. The reason: of the three classes of directions in the section on symmetry protection, only the $m-1$ directions of the second class are unstable; the coherent directions between the block and the rest have multipliers $c\lambda_\pm/(c\lambda_\pm+\eta\delta)$, which are less than $1$. For $m=8$ and $\eta=\tfrac12$ these are the seven unstable directions of $\rho^*$. For $\tfrac12<\eta<\eta_c(m)$ the equal-amplitude line also has a smaller positive root, and the closed frame it gives has $m$ unstable directions, the extra one along the equal-amplitude line.
+**The signed count (manual derivation, using one literature result).** Let $0<\eta<1$, and suppose no closed frame has a multiplier equal to $1$. Then there are only finitely many closed frames, and if each closed frame with $u$ unstable directions is counted as $(-1)^u$, the total is
+
+$$
+\sum_{\rho}(-1)^{u(\rho)}=1 .
+$$
+
+Under strong dephasing this is $8-28+56-70+56-28+8-1=1$. It shows that closed frames cannot appear or disappear one at a time as $\eta$ varies: new closed frames can only be born in pairs, and the numbers of unstable directions within a pair differ by an odd number.
+
+Proof. One beat is defined for every real symmetric matrix $X$ of trace one, positive semidefinite or not: $\sigma=D_\eta X$ has trace $1$, so $\tau=\operatorname{Tr}\sigma^2\ge\tfrac18$, and $\sigma^2/\tau$ is always a state. So $T_\eta$ maps the $35$-dimensional affine space of real symmetric matrices of trace one smoothly into the set $K$ of states, and all fixed points lie in $K$. Take a closed ball $B$ centered at $I_8/8$ that contains $K$ in its interior. For $0\le s\le1$, the map $X\mapsto X-\tfrac18I_8-s\bigl(T_\eta X-\tfrac18I_8\bigr)$ has no zero on the boundary of $B$, because $\tfrac18I_8+s\bigl(T_\eta X-\tfrac18I_8\bigr)$ lies in $K$. By homotopy invariance, the Brouwer degree of $X\mapsto X-T_\eta X$ on $B$ equals the degree at $s=0$, which is $1$. The zeros are exactly the closed frames; when no multiplier equals $1$, every zero is a regular zero and hence isolated, and $K$ is compact, so there are finitely many, and the degree is the sum of the signs of $\det(I-DT)$ at the zeros. All multipliers are nonnegative reals, so the sign of $\det(I-DT)=\prod_i(1-\lambda_i)$ is $(-1)^u$.
+
+The two properties of the Brouwer degree used here (homotopy invariance; when all zeros are regular, the degree equals the sum of the signs of the Jacobian determinants at the zeros) are a literature result, not formalized in this book. Its source is K. Deimling, *Nonlinear Functional Analysis* (1985), Chapter 1, Sections 1 to 3, [10.1007/978-3-662-00547-7_1](https://doi.org/10.1007/978-3-662-00547-7_1).
+
+**Closed frames are born in pairs (manual derivation).** Let $\eta_c(4)<\eta<\eta_c(8)$, with $\eta$ different from $\eta_c(5)$, $\eta_c(6)$ and $\eta_c(7)$; here $\eta_c(4)=2/(2+\sqrt3)\approx0.536$. Then all closed frames can be listed. Apart from the $255$ states $I_S/|S|$, each one is assembled from an equal-amplitude block with coherence and a flat part: on $m$ slots (with $m\ge5$ and $\eta<\eta_c(m)$) take an equal-amplitude block, with $x$ one of the two positive roots $x_+>x_-$, followed by a diagonal sign conjugation; among the remaining $8-m$ slots choose any $f$ for the flat part, where $f$ may be zero; the diagonal entries of the two parts are fixed by $\delta=\tau\mu/(c\mu+\eta)^2$ from the first section and by $\tau$. The number of closed frames is
+
+$$
+255+256\sum_{m\ge5,\ \eta<\eta_c(m)}\binom8m
+$$
+
+and the number of unstable directions is
+
+$$
+u=m-1+2f\quad(x=x_+),\qquad u=m+2f\quad(x=x_-).
+$$
+
+| Range of $\eta$ | Number of closed frames |
+|---|---|
+| $\eta>\eta_c(8)\approx0.602$ | $255$ |
+| $\eta_c(7)<\eta<\eta_c(8)$, $\eta_c(7)\approx0.588$ | $511$ |
+| $\eta_c(6)<\eta<\eta_c(7)$, $\eta_c(6)\approx0.573$ | $2559$ |
+| $\eta_c(5)<\eta<\eta_c(6)$, $\eta_c(5)=\tfrac59$ | $9727$ |
+| $\eta_c(4)<\eta<\eta_c(5)$ | $24063$ |
+
+At each critical strength $\eta_c(m)$, the branches $x_+$ and $x_-$ separate from the double root $x=(m-2)/\bigl(2(m-1)\bigr)$; their numbers of unstable directions differ by one, so they cancel in the signed count, and the total stays $1$, as the previous paragraph requires.
+
+Proof. First, which blocks occur. $\eta>\eta_c(4)$ means $\eta/c>2/\sqrt3$. The quadratic of the first section, for multiplicity $k$ of the larger eigenvalue and block size $m$, has real roots if and only if $\eta/c\le m/\bigl(2\sqrt{k(m-k)}\bigr)$; for $m\le8$ and $2\le k\le m-2$ the right side is at most $2/\sqrt3$ (attained at $m=8$ with $k=2$ or $6$), so such blocks do not occur. A block with $k=m-1$ requires the ratio of the larger eigenvalue to the diagonal value to satisfy $\mu>\eta/c$, but for $\eta>\tfrac12$ both roots of $(m-1)\mu^2-m\mu+\eta^2/c^2=0$ are less than $\eta/c$, so these do not occur either. What remains is $k=1$, the equal-amplitude blocks, which require $\eta\le\eta_c(m)$; for $\eta>\eta_c(4)$ only $m\ge5$ is possible, and two such blocks do not fit into eight slots. Flat blocks and single slots all have diagonal entry $\tau$, and together they form one flat part. The count is $\binom8m\cdot2\cdot2^{m-1}\cdot2^{8-m}=256\binom8m$: choose the slots, the root, the signs and the flat part.
+
+Next, count the unstable directions. $L$ preserves each of the following classes of directions; take them one at a time.
+
+- Inside the equal-amplitude block: the second class of the section on symmetry protection gives $m-1$ multipliers greater than $1$; the direction along the equal-amplitude line has multiplier less than $1$ at $x_+$ and greater than $1$ at $x_-$; the third class has multipliers less than $1$.
+- Moving weight within the flat part and between the two parts: on these directions $L$ has the eigenvalue $2$ with multiplicity $f+1$ (the $\rho_B$ of the equal-amplitude block, the identity of the flat part, and the traceless diagonal directions inside the flat part); removing the one belonging to $\rho$ itself leaves $f$ when $f\ge1$. The coherent directions inside the flat part have multiplier $2c<1$.
+- Coherence between a flat slot and the equal-amplitude block: if $u$ is an eigenvector of $\sigma$ in the block with eigenvalue $s$, the direction $e_ku^{\!\top}+ue_k^{\!\top}$ has multiplier $c(1+s/\tau)$. For $u$ along the equal-amplitude direction this equals $c\bigl(1+\mu/(c\mu+\eta)\bigr)$, which exceeds $1$ if and only if $\mu>\eta^2/c^2$; for $\eta>\tfrac12$ both roots satisfy this, giving $f$ such multipliers. For $u$ orthogonal to the equal-amplitude direction it equals $c+\eta/(c\mu+\eta)$, which is less than $1$ because $\mu>1$.
+- Directions involving slots without weight: the multipliers are $c$, $c\lambda_\pm/(c\lambda_\pm+\eta\delta)$ or $0$, all less than $1$.
+
+The total is $m-1+2f$, with one more at $x_-$. None of these multipliers equals $1$ for the $\eta$ assumed here, so the condition of the previous paragraph holds.
+
+**As the dephasing weakens.** When $\eta$ drops below $\eta_c(m)$, closed frames with coherence appear in the faces of $m$ slots; when it drops below $\tfrac12$, $2c>1$ and $I_S/|S|$ gains $m(m-1)/2$ unstable directions. The role of the frame with exactly $m-1$ unstable directions then passes to the equal-amplitude frames with coherence: the closed frame of an equal-amplitude block at the larger root, together with its diagonal sign conjugates ($2^{m-1}$ in all), has exactly $m-1$ unstable directions for $\eta<\eta_c(m)$. The reason: of the three classes of directions in the section on symmetry protection, only the $m-1$ directions of the second class are unstable; the coherent directions between the block and the rest have multipliers $c\lambda_\pm/(c\lambda_\pm+\eta\delta)$, which are less than $1$. For $m=8$ and $\eta=\tfrac12$ these are the seven unstable directions of $\rho^*$. For $\tfrac12<\eta<\eta_c(m)$ the equal-amplitude line also has a smaller positive root, and the closed frame it gives has $m$ unstable directions, the extra one along the equal-amplitude line. When $\eta$ drops below $\eta_c(4)$, continuous families of closed frames appear (for example those given by rank-two projections on eight slots with constant diagonal $\tfrac14$), so the closed frames are no longer finite in number, and the signed count above has to be replaced by a form that holds for continuous families; this page does not do that.
 
 ## General dephasing: coherence survives only between slots that cannot be told apart
 
@@ -637,6 +682,7 @@ The part of the address that is read out settles; the part that is not read out 
 ## What is not yet proved
 
 - For which slot wins there are only sufficient conditions (the more-than-half test and the lead rule) and an exact rule for direct sums (the effective weight), not a complete rule. In the three-slot example above, the lead rule covers $c<\tfrac12$; in floating-point experiments (`NUM`) the actual switch lies near $c\approx0.6426$: a sixty-digit floating-point iteration ends in the third slot for $c=0.1,\ 0.3,\ 0.5,\ 0.6$ and in the first slot for $c=0.65,\ 0.7,\ 0.9,\ 0.99$. The boundaries between the eight basins of attraction are not characterized; the section above determines only the closed frames on those boundaries with the fewest unstable directions (the saddles on the edges).
+- For $\eta\le\eta_c(4)$ the census of closed frames has not been done: there are continuous families of closed frames there, and the number of unstable directions has been computed only for equal-amplitude blocks and for $I_S/|S|$.
 - For a general dephasing matrix, the stable closed frames are determined in the previous section, but the full classification of closed frames has not been done.
 - The convergence result does not bound the length of the transient: the closer the initial state is to an unstable closed frame, the more beats the orbit spends near it, and there is no uniform bound. Initial states that satisfy the condition of the lead rule are an exception: an explicit bound is given above. The rate after the transient is known: once a slot has more than half the weight, the more-than-half test gives $1-a_{n+1}\le(1-a_n)\bigl(1-(2a_n-1)(1-c^2)a_n\bigr)$, and the factor in parentheses tends to $c^2$ as $a_n\to1$, so for every $\kappa>c^2$ there is a beat from which on $1-a_{n+1}\le\kappa(1-a_n)$. The exceptional null set (the initial states that end at an unstable closed frame) is not characterized. In floating-point experiments (`NUM`), $2000$ random mixed states (dimension at most eight, at most twenty thousand beats each) all converged to diagonal slots, in agreement with the result that almost every initial state settles in a diagonal slot.
 - $\Theta$ cannot be implemented exactly by measurements on finitely many copies of an unknown input, for the same reason as the selection law of [§39.11.2](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2); reading one beat as a physical process needs separate grounds.
