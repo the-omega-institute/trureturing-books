@@ -124,6 +124,58 @@ For a registered route return $R_i$ use the two squared half-time readouts at ea
 
 For the small actual one-join and two-join family at path scale $h$, the common closing chord gives a rotation gap of order $h^2$. Thus the raw difference of the two calibrated preparations has matrix norm of order $X^{-3/2}h^{-1}$. In particular errors $o(X^{-3/2}h^{-1})$ preserve the order-$h^2$ distinction after calibration. The preparation can use a registered tangent frame or a coherent signed spin frame, with its corresponding connection operator. [Actual closed-frame separation](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-paired-theta-frame-orbits)
 
+### Recovering the rotation from the route matrix {#ou-actual-theta-clock-polar-return}
+
+Write $A=A_{X,h}$ and $B_i=AR_i$ for the polarized matrix of either actual equal-clock route. When $A$ is positive definite, the full matrix for one route determines its registered return directly. In the left polar decomposition,
+$$
+ (B_i B_i^*)^{1/2}=A,qquad (B_i B_i^*)^{-1/2}B_i=R_i .
+$$
+This uses the same clock and polarizations as above and dispenses with the separate identity exposure. Use a common orthonormal frame for the two route matrices. A common change of frame conjugates the recovered returns and preserves their operator norm gap. Signed spin returns use the full coherent signed spin frame, in which the two lifts give opposite matrices.
+
+For an operator norm error at most $\eta<a=\lambda_{\min}(A)$, let $\widetilde B=H\widetilde R$ be the left polar decomposition of the reported matrix. Then $\lambda_{\min}(H)\ge a-\eta$. Set $U=\widetilde R R_i^*$ and $E=(\widetilde B-B_i)R_i^*=HU-A$. Subtracting $UE^*$ from $E$ gives
+$$
+ H(U-I)+(U-I)A=E-UE^*,\qquad
+ \|\widetilde R-R_i\|\le\frac{2\eta}{2a-\eta}.
+$$
+Indeed, the solution for $U-I$ is the integral of $e^{-sH}(E-UE^*)e^{-sA}$ over $s\ge0$. The two exponential norms give the denominator. The result applies at every scale where the measured response is positive definite. In the regime $h\sqrt X\to\infty$, the preceding lower bound on $a$ yields an error $o(h^2)$ for $\eta=o(X^{-3/2}h^{-1})$, preserving the closed-frame gap of the actual paths.
+
+For equality testing of tangent returns, two independent input directions already suffice when the two routes share $A$. Let $P:\mathbb R^2\to\mathbb R^3$ be any isometry onto their input plane. Any difference of two proper rotations in three dimensions has singular values $d,d,0$ with $d=\|R_1-R_2\|$, by writing the difference as $R_1(I-R_1^*R_2)$. The input plane meets the plane perpendicular to the relative rotation axis in at least one dimension. Thus $\|(R_1-R_2)P\|=d$, so
+$$
+ a d\le\|(B_1-B_2)P\|\le\|A\|d .
+$$
+With additive error at most $\eta$ on each reported restriction, the differential readout changes by at most $2\eta$. When $ad>4\eta$, the resulting range is disjoint from that of equal returns. A one-dimensional input can miss a relative rotation fixing that input. In the four-real-dimensional model of a coherent left-quaternion return, multiplication by the difference of the two unit quaternions scales every input norm by the quaternion distance. In that model a single nonzero coherent input suffices for the same comparison under a common positive response.
+
+In oriented three-dimensional frames, a separate scalar model $B=gR$, $R\in SO(3)$, also needs only the full route matrix. For any real $g\ne0$,
+$$
+ g=\sqrt[3]{\det B},\qquad R=\operatorname{sgn}(\det B)(BB^*)^{-1/2}B .
+$$
+If $\|\widetilde B-B\|\le\eta<|g|$, every matrix on the segment to $\widetilde B$ is invertible. Its determinant sign is therefore constant, and the same polar estimate with $a=|g|$ bounds the error after correcting the sign. At a gain node $B=0$ every rotation gives the same data. In the four-real-dimensional coherent spin representation, an unknown signed scalar gives identical matrices for $(g,R)$ and $(-g,-R)$. The positive response of the two-mesh protocol removes that ambiguity.
+
+#### Two input directions with unequal positive responses
+
+Suppose the two tangent matrices are $B_i=A_iR_i$ in the same registered orthonormal frame, with $R_i\in SO(3)$, $aI\preceq A_i\preceq bI$ for $0<a\le b$, and $\|A_1-A_2\|\le\delta$. For a two-dimensional isometry $P$ and a prescribed rotation gap $d=\|R_1-R_2\|$, the smallest possible $\|(B_1-B_2)P\|$ over this response class is
+$$
+ \left[\min_{0\le t\le w}\left{d(a+t)-c\min\bigl(\delta,2\sqrt{t(w-t)}\bigr)\right}\right]_+,
+ \qquad w=b-a,\qquad c=\sqrt{1-d^2/4},
+$$
+where $[z]_+=\max(0,z)$. This gives a sharp bound from the two spectral bounds and the drift bound alone. Applying it to a pair of separate graph responses requires bounds on those actual matrices.
+
+For $0<d<2$, choose a unit input $v$ in the observed plane perpendicular to the relative rotation axis. Write $\xi=R_1v$, $\zeta=R_2v$, and use the orthogonal unit vectors $n=(\xi-\zeta)/d$ and $m=(\xi+\zeta)/(2c)$. The component of $B_1v-B_2v$ along $n$ is
+$$
+ d\,n^*\tfrac12(A_1+A_2)n+c\,n^*(A_1-A_2)m.
+$$
+Put $t_i=n^*A_i n-a$. The positive operator $(A_i-aI)(bI-A_i)$ implies $|n^*A_i m|^2\le t_i(w-t_i)$ by looking at its quadratic form on $n$ and separating the component of $A_i n$ parallel to $n$. Concavity of $\sqrt{t(w-t)}$ bounds the difference of the cross entries by $2\sqrt{t(w-t)}$ with $t=(t_1+t_2)/2$. Its magnitude is also bounded by $\delta$. The component bound gives the stated minimum after taking its positive part.
+
+To attain the minimum for any fixed input plane, choose the relative axis in that plane and let $v$ be the other orthonormal input. Set both responses to $a$ on the common image of the axis. On $\operatorname{span}(n,m)$ use the same diagonal entries $a+t,b-t$ and cross entries $-q/2,+q/2$ respectively. Here $q=\min(\delta,2\sqrt{t(w-t)})$, reduced to $d(a+t)/c$ if the displayed component would be negative. The two spectral bounds follow from the determinants of the lower and upper shifted blocks, and the response difference has norm $q$. The two inputs give a zero difference along the axis and the stated difference along $n$ on $v$. At $d=0$ equal responses attain zero. At $d=2$ take $\zeta=-\xi$ in the lower bound and use $A_1=A_2=aI$ for equality.
+
+The expression inside the positive part is $d(a+b)/2-w$ if $\delta\ge wc$. Otherwise it is
+$$
+ d\left(a+\frac{w-\sqrt{w^2-\delta^2}}{2}\right)-c\delta .
+$$
+In the branch without the drift cap, the minimizing $t$ is $w(1-d/2)/2$, where $2\sqrt{t(w-t)}=wc$. If the cap is smaller, the first intersection with the cap minimizes the objective. Before that intersection the uncapped objective decreases, and from the intersection onward the linear objective with the cap is a lower bound and increases. In particular unrestricted response drift can hide any prescribed gap $d\le 2(b-a)/(a+b)$ in two columns. With full route matrices, each left polar factor still recovers its own return for all positive responses in this class.
+
+If the observed plane is instead fixed perpendicular to the relative axis, its sharp lower bound is $ad$ even with response drift. In transverse output coordinates the two rotations on that plane have matrices $cI\pm(d/2)J$, where $J$ is a planar quarter turn. The transverse projection of the readout difference is $d S J+cD$, with $S$ the symmetric compression of $(A_1+A_2)/2$ and $D$ that of $A_1-A_2$. Pairing with $J$ by the trace kills the symmetric $D$ term and gives $d\operatorname{tr} S\ge2ad$. The magnitude of the trace pairing is at most twice the operator norm. The responses $A_i=aI$ attain the bound.
+
 ### The leading calibration constant
 
 Let $\phi$ denote the unit-norm Euclidean bump in orthonormal normal coordinates, and use the unitary Fourier transform. The matrix bound has the exact limit
@@ -241,30 +293,30 @@ The error follows by integrating a uniform kernel remainder against the absolute
 
 #### Relative accuracy on the sampled short-arc graph {#ou-actual-theta-clock-fixed-submesh-graph}
 
-Use the same finite graph weights, connection transports and stationary inner product as in the joint refinement above. The fixed-time coefficient also holds for its normalized bump injection if
+On a compact regular patch the radial cap gives a second-order consistency bound for the same finite graph weights, transports and stationary inner product. The fixed-time coefficient also holds for its normalized bump injection if
 $$
- \frac{\delta}{h}+\frac{\epsilon h}{\delta^2}=o(r^{3/2}).
+ \left(\frac{\delta}{h}\right)^2+\frac{\epsilon h}{\delta^2}=o(r^{3/2}).
 $$
 The proof compares the two short heat evolutions at times $s_Y\asymp h^2/r$ before reinstating the arithmetic multiplier.
 
 Let $\widetilde L$ be the smooth compact extension used for the continuum calculation. For a unit fiber vector $v$ set $f=J_hv$ and $u_s=\chi e^{-s\widetilde L}f$, where the cutoff $\chi$ is one near the target and is supported inside the agreement chart. Write $S$ for evaluation at the representatives. Rows acting nontrivially on $Su_s$ lie strictly inside the regular chart once $\delta$ and $\epsilon$ are small. The Taylor and cell estimates for the same graph give the following bound on each such row:
 $$
  \big|[L_{\delta,\epsilon}Su_s-S(Lu_s)]_i\big|
- \le C\delta\|u_s\|_{C^3(B(x_i,C\delta))}
+ \le C\delta^2\|u_s\|_{C^4(B(x_i,C\delta))}
        +C\frac{\epsilon}{\delta^2}\|u_s\|_{C^1(B(x_i,C\delta))}.
 $$
-For the first term, use a parallel frame along a short physical geodesic. The established first-order connection term gives the edge matrix $U(a,a+z)=I+C(a)z^2+O(z^3)$ in this frame. Orthogonality makes $C(a)^*=-C(a)$. Reversing the edge and expanding from $a+z$ gives both $C(a)^*$ and $C(a+z)=C(a)+O(z)$ as the quadratic coefficient, so $C(a)=0$. Thus the edge transport agrees with geodesic parallel transport through second order. Covariant Taylor expansion then gives the connection Laplacian with the stated cubic row remainder before scaling. [Actual short-arc transport](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-positive-connection-transfer)
+For the first term, use a parallel frame along a short physical geodesic. The established first-order connection term gives the edge matrix $U(a,a+z)=I+C(a)z^2+O(z^3)$ in this frame. Orthogonality makes $C(a)^*=-C(a)$. Reversing the edge and expanding from $a+z$ gives both $C(a)^*$ and $C(a+z)=C(a)+O(z)$ as the quadratic coefficient, so $C(a)=0$. Thus the edge transport agrees with geodesic parallel transport through second order. Write $y=\exp_x(v)$ in normal coordinates about the row center. The guard is inactive, so the cap is exactly radial in $v$. Expand $f(x)-U_{xy}f(y)$ through cubic degree in a synchronous frame. Its quadratic part is $-\nabla^2_{v,v}f(x)/2$, by the second-order transport agreement. The volume density has no linear part and has expansion $1+J_2(v)+O(|v|^3)$, where $J_2$ is quadratic. All degree-one and degree-three terms, including the product of the linear term with $J_2$, integrate to zero over the radial cap. The normalized quadratic integral is $-\delta^2\sum_i\nabla^2_{e_i,e_i}f(x)/14$ up to $O(\delta^4\|f\|_{C^4})$, using covariance $\delta^2I/7$ and the relative $O(\delta^2)$ volume correction to the row mass. The generator scaling yields the stated second-order row error. [Actual short-arc transport](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-positive-connection-transfer)
 
 In the cell estimate the transported difference is bounded by $C\delta\|u_s\|_{C^1}$ and its derivative by $C\|u_s\|_{C^1}$. Together with the cap-weight bounds these give the second term after row normalization and generator scaling. The cutoff equation adds $S[L,\chi]e^{-s\widetilde L}f$, bounded in the sampled norm by $O(e^{-c_0/s})$ because the cutoff derivatives and the bump support are a fixed distance apart.
 
-For $0\le s\le\max_Y s_Y$ put $a_s=h+\sqrt s$. For each $0\le j\le3$, derivatives of $u_s$ in the chart satisfy the bound
+For $0\le s\le\max_Y s_Y$ put $a_s=h+\sqrt s$. For each $0\le j\le4$, derivatives of $u_s$ in the chart satisfy the bound
 $$
  |\nabla^j u_s(x)|\le C_j h^{3/2}a_s^{-3-j}
       e^{-c_1{\rm dist}(x,p)^2/a_s^2},
 $$
 where $p$ here denotes the target point. For $s\ge h^2$ apply the derivative Gaussian bound for the smooth heat kernel to the input of $L^1$ norm $O(h^{3/2})$. For $s<h^2$ within distance $2h$ of the input center, use the uniform short-time $C^j$ bound $O(h^{-3/2-j})$ from the heat equation with smooth coefficients. Outside distance $2h$, the derivative Gaussian estimate has distance to the input support comparable to the distance to the center. Part of its exponential absorbs the factor $(h/\sqrt{s})^{3+j}$, giving the same bound. Derivatives of the fixed cutoff satisfy it as well.
 
-Since $\delta=o(h)$ and $\epsilon=o(\delta)$, taking the row-local supremum enlarges only the constant and weakens the Gaussian exponent by a fixed factor. On the regular chart the stationary row weights are bounded by a constant times cell volumes. Replacing each representative by any point of its cell in the Gaussian bound and integrating gives a sampled norm of at most $C_j h^{3/2}a_s^{-3/2-j}$ for each derivative envelope. For $j=1,3$,
+Since $\delta=o(h)$ and $\epsilon=o(\delta)$, taking the row-local supremum enlarges only the constant and weakens the Gaussian exponent by a fixed factor. On the regular chart the stationary row weights are bounded by a constant times cell volumes. Replacing each representative by any point of its cell in the Gaussian bound and integrating gives a sampled norm of at most $C_j h^{3/2}a_s^{-3/2-j}$ for each derivative envelope. For $j=1,4$,
 $$
  \int_0^{s_Y} h^{3/2}(h+\sqrt s)^{-3/2-j}\,ds
  \ \ll\ h^{2-j}.
@@ -272,11 +324,28 @@ $$
 This follows by $s=h^2u^2$ and integrability of $u(1+u)^{-3/2-j}$. Lower derivatives in each row norm obey the upper envelope of its highest derivative since $a_s$ is small. Duhamel's formula for the contractive sampled heat operator now gives
 $$
  \big\|e^{-s_Y L_{\delta,\epsilon}}Sf-Su_{s_Y}\big\|_{\delta,\epsilon}
- \ll \frac{\delta}{h}+\frac{\epsilon h}{\delta^2}
+ \ll \left(\frac{\delta}{h}\right)^2+\frac{\epsilon h}{\delta^2}
       + e^{-c_2/s_Y}=o(r^{3/2}).
 $$
 
 The sampled normalization differs from one by $O(\delta^2+\epsilon/\delta+\epsilon/h)$, using the row weights and cell quadrature on the bump squared. At time $s_Y$, the heat derivative bound gives $O(h^{-3/2}r^{3/2})$ for the sup norm of $u_{s_Y}$ and $O(h^{-5/2}r^{3/2})$ for its first derivative on the bump. The product with an input bump has sup norm $O(h^{-3}r^{3/2})$, first derivative $O(h^{-4}r^{3/2})$ and support volume $O(h^3)$. Therefore the row-weight and quadrature error in its inner product is $O(r^{3/2}(\delta^2+\epsilon/\delta+\epsilon/h))$. This is $o(r^{3/2})$, as is the normalization error relative to the terminal matrix. The cutoff equals one on this support, so the matrix is the compact-extension heat matrix. Consequently each sampled heat term has the same leading constant as the continuum. The operator order bound for replacing the heat term by the arithmetic transfer holds for the nonnegative graph operator too, and its compressed error is $O(r^{5/2})$. Subtraction gives the same $C_{\phi,c}$ and the same order of raw route separation.
+
+For prescribed cell diameter bound $\epsilon$, balancing the two refinement terms gives $\delta=(\epsilon h^3)^{1/4}$. The condition $\epsilon/h=o(r^3)$ is sufficient with this choice.
+
+If the cells in the regular chart are coordinate-convex, choose their representatives to be their coordinate centroids for the physical volume measure. Use these cells on the cutoff support and in a fixed regular buffer around it. Their first coordinate moments about the representative vanish. This improves the cell error for the same cap weights and edge transports.
+
+For a cell wholly inside the cap, the centroid rule bounds the numerator error by its volume times $C\epsilon^2(\delta\|f\|_{C^1}+\delta^2\|f\|_{C^2})$, with both derivative norms local to the row. Indeed the cap weight has size $O(\delta^2)$, first derivatives $O(\delta)$ and second derivatives $O(1)$. The transported difference has size $O(\delta\|f\|_{C^1})$, first derivatives $O(\|f\|_{C^1})$ and second derivatives $O(\|f\|_{C^2})$. These are bounds in one fixed smooth coordinate chart. The cells crossing the cap boundary lie in a shell of volume $O(\delta^2\epsilon)$. There continuity of the cap weight and the Lipschitz bound $O(\delta^2\|f\|_{C^1})$ for its product with the transported difference give total error $O(\epsilon^2\delta^4\|f\|_{C^1})$. This is bounded by the same estimate summed over the interior volume $O(\delta^3)$. The denominator estimate uses the same argument for the cap weight alone, giving $O(\epsilon^2\delta^3)$. Its relative error is $O(\epsilon^2/\delta^2)$ and multiplies the row defect $O(\delta\|f\|_{C^1})$.
+
+After scaling the row, the cell error is bounded by
+$$
+ C\frac{\epsilon^2}{\delta^3}\|f\|_{C^1}
+ + C\frac{\epsilon^2}{\delta^2}\|f\|_{C^2}.
+$$
+The sampled heat envelopes applied to $j=1,2$ show that the two time integrals of these terms are $O(\epsilon^2 h/\delta^3)$ and $O(\epsilon^2/\delta^2)$. The latter is smaller since $\delta=o(h)$. The preceding terminal pairing estimate still applies. Thus the same fixed-time readout coefficient follows under
+$$
+ \left(\frac{\delta}{h}\right)^2+\frac{\epsilon^2h}{\delta^3}=o(r^{3/2}).
+$$
+Taking $\delta/h\asymp(\epsilon/h)^{2/5}$ makes $\epsilon/h=o(r^{15/8})$ sufficient for these cells.
 
 ## The same prime-window calibration on the signed zeros {#ou-actual-full-prime-signed-zero-transport}
 
@@ -358,7 +427,7 @@ $$
 $$
 uniformly in $H\ge0$. The constants below may depend on the compact range of $\beta$. In particular, if $H\sqrt v$ converges to any positive finite value, the calibration stays bounded below in units of $A_v$. With the finite-height identity preparation, the signed raw gap of the original two routes is still of order $h$ when $v\asymp h^2$.
 
-Under RH, the fixed-frequency Landau formula at $2$ gives
+Combining the critical-line location from [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) with the fixed-frequency Landau formula at $2$ gives
 $$
  S(t)=\sum_{0<\gamma\le t}m_\gamma\cos(\gamma\log 2)
      =-a t+E(t),

@@ -144,6 +144,7 @@
       - [Section measurements and Berry phase at the prototile throat](appendix-g-prototile-throat-readouts.md)
         - [Finite Li Estimation and Phase Access](appendix-g-finite-li-phase-access.md)
         - [Phase Production on Fixed Instruction Loops](appendix-g-fixed-loop-phase-production.md)
+        - [Conditional Li Scores and Reusable Memory](appendix-g-conditional-li-history.md)
         - [Observer settings for the bilateral prototile register](appendix-g-prototile-observer-readouts.md)
         - [Reference frames, memory and rational clocks](appendix-g-prototile-reference-clocks.md)
     - [Recovering axial budgets from native transverse probes](appendix-a-native-calibration-inversion.md)

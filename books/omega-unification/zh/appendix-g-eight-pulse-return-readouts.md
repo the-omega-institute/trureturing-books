@@ -28,6 +28,21 @@ $$
 
 [可执行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/coherent_return.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
+<a id="mirror-arc-eight-pulse-spin-abscissa-smoothed-cutoff"></a>
+
+**带符号的迹在实临界点消去极点之后，按素数乘积截断时会读到什么？** `MODEL / ARGUED` 沿用[八段环的素数寄存器与临界指数](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-positive-spin-divisor)，记 $z=e^{i\alpha}$、$\operatorname{Re}z=137/150$。令 $p=2^{-\sigma},q=3^{-\sigma}$，故 $p+q=1$。在第 $m$ 轮有一个二项概率 $\binom mb p^{m-b}q^b\ge1/(m+1)$。又有无穷多个 $m$ 使 $|\cos(m\alpha)|\ge1/2$。对实点 $s=\sigma-\eta$、$\eta>0$，取上述模态对应的 $N=2^{m-b}3^b$，该项的绝对值至少为 $2^{\eta m}/[2(m+1)]$。素因子分解保证不同轮数得到不同的 $N$。因此左侧的通项甚至不能趋零，按 $N$ 排列的普通收敛与绝对收敛横坐标都仍为 $\sigma$。
+
+在边界处将对数高度记为 $T>0$。独立地以概率 $p,q$ 取步长 $\log2,\log3$，和记为 $S_m$（$S_0=0$），$\tau(t)=\min\{m:S_m>t\}$。把临界权重乘在字上恰给这些路径的概率。于是按 $N\le e^t$ 截断的复迹和为 $\mathbb E[(1-z^{\tau(t)})/(1-z)]$，模至多 $2/|1-z|$。实部即为所求带符号迹。若在 $0\le t\le T$ 上均匀平均，等价于在乘积 $N$ 上使用权重 $(1-\log N/T)_+$。令 $\mu=p\log2+q\log3$，则平滑后的实数 $M(T)$ 满足
+
+$$
+\left|M(T)-\tfrac12\right|\le
+\frac{2\mu/|1-z|+\log3}{T|1-z|}.
+$$
+
+为证此界，在每个 $[S_{m-1},S_m)$ 上，$z^{\tau(t)}=z^m$。先取全步至 $\tau(T)$；是否包含第 $m$ 步只由 $S_{m-1}\le T$ 决定，因此取期望后可把该步长度换成 $\mu$。剩下的几何和绝对值至多 $2/|1-z|$，最后越过 $T$ 的长度至多 $\log3$。再用 $\operatorname{Re}(1/(1-z))=1/2$ 即得。这个论证给出对实际乘积截断的均值界，适用于任意有限 $T$。
+
+`CERT / NUM` 取 $e^T=2^{100}$，用整数检查 $2^a3^b\le2^{100}$，包含空字在内得到 $3237$ 个不同乘积。128 位区间算术逐项相加，裸截断的实部约为 $1.765488687$，三角权平滑后约为 $0.601766807$，上述有限误差界小于 $0.181857$。
+
 <a id="mirror-arc-eight-pulse-landau-register-bank"></a>
 
 **端点旋子相同的多轮拼接，能用几个黎曼零点符号读出正交次数？** `MODEL / ARGUED` 对[两个八段闭路的素数寄存器](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-positive-spin-divisor)固定 $m=63$ 轮，设一次正交的 $A$ 环走了 $a$ 次，两次正交的 $B$ 环走了 $63-a$ 次。各路线都以旋子 $H^{63}$ 返回同一起点。附加寄存器为 $N_a=2^a3^{63-a}$，累计正交次数为 $126-a$。有 $64$ 个可能的计数标签。这里的标签描述整段历史的计数，同一标签下仍有 $\binom{63}{a}$ 种排列。假定端口能比较真实寄存器与已知参考寄存器 $N_r$ 的对数相位，只向接收者交付六个二值符号。

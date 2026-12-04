@@ -16,7 +16,7 @@
 
 取 $\lambda=76801/90801$，两路各自的全正票、全负票概率均为 $87049/604160$。另一种报告只在分票时记多数票的符号，将两种全票都记为零。由零报告可等概率还原两种全票，由非零报告可等概率还原少数票的三个位置。这一还原规则对两路相同，故分票报告保留完整三票分布的总变差 $3/160$。
 
-改用经典 RH 下的实际零点 $\rho=1/2+i\gamma$，在 $|\gamma|\le T$ 内按重数给两侧纵标赋归一化权重，权重正比于 $e^{-s^2\gamma^2/T}$。用同一相位参照，取 $X=\frac{3}{5\sqrt2}\sum_{j=1}^6 w_j\cos(j\gamma\log 2)$，其中 $w=(1200849,18670,-279858,129,79009,-18799)/1000003$。在 $\sqrt{\log 2}/4\le s\le\sqrt{\log 2}$ 内，随 $T$ 增大，高斯窗的素数幂项使 $\mu$ 为负且按 $1/\log T$ 趋零，$\mathbb E X^3$ 则趋于正的傅里叶常数项。按实际 $s$ 标定共用概率，仍可使 $3\mu+\nu=0$。这一概率一致渐近于 $\kappa/\log T$，其中 $\kappa\approx2812.619548$，此时分票报告仍可还原三票分布。[高斯显式公式](ch03-s04-s04-prime-frequency-clock-filters.md) · [热谱标定的推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298025312)
+使用[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)定位的实际零点 $\rho=1/2+i\gamma$，在 $|\gamma|\le T$ 内按重数给两侧纵标赋归一化权重，权重正比于 $e^{-s^2\gamma^2/T}$。用同一相位参照，取 $X=\frac{3}{5\sqrt2}\sum_{j=1}^6 w_j\cos(j\gamma\log 2)$，其中 $w=(1200849,18670,-279858,129,79009,-18799)/1000003$。在 $\sqrt{\log 2}/4\le s\le\sqrt{\log 2}$ 内，随 $T$ 增大，高斯窗的素数幂项使 $\mu$ 为负且按 $1/\log T$ 趋零，$\mathbb E X^3$ 则趋于正的傅里叶常数项。按实际 $s$ 标定共用概率，仍可使 $3\mu+\nu=0$。这一概率一致渐近于 $\kappa/\log T$，其中 $\kappa\approx2812.619548$，此时分票报告仍可还原三票分布。[高斯显式公式](ch03-s04-s04-prime-frequency-clock-filters.md) · [热谱标定的推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298025312)
 
 <a id="ou-shared-clock-six-records"></a>
 

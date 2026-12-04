@@ -28,6 +28,21 @@ Count positive ordinates with multiplicity and extend $\Lambda$ by zero away fro
 
 [Executable calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/coherent_return.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
+<a id="mirror-arc-eight-pulse-spin-abscissa-smoothed-cutoff"></a>
+
+**After the signed trace cancels the real pole, what does a cutoff by prime product measure?** `MODEL / ARGUED` Use the [eight-segment prime register and its critical exponent](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-positive-spin-divisor). Write $z=e^{i\alpha}$ with $\operatorname{Re}z=137/150$, and set $p=2^{-\sigma},q=3^{-\sigma}$, so $p+q=1$. At each depth $m$, some binomial mass $\binom mb p^{m-b}q^b$ is at least $1/(m+1)$. Infinitely many $m$ have $|\cos(m\alpha)|\ge1/2$. At a real point $s=\sigma-\eta$, $\eta>0$, the individual term at the corresponding mode $N=2^{m-b}3^b$ has magnitude at least $2^{\eta m}/[2(m+1)]$. Unique factorization gives distinct products at distinct depths. Thus individual terms fail to tend to zero to the left, and both the ordinary and absolute abscissas of convergence in product order are $\sigma$.
+
+On the boundary let $T>0$ denote log height. Draw independent increments $\log2,\log3$ with probabilities $p,q$. Write $S_m$ for their sum, $S_0=0$, and $\tau(t)=\min\{m:S_m>t\}$. The critical weight of each word is exactly its path probability. The complex trace sum cut off at $N\le e^t$ is therefore $\mathbb E[(1-z^{\tau(t)})/(1-z)]$, whose magnitude is at most $2/|1-z|$. Its real part is the signed trace. Uniform averaging over $0\le t\le T$ weights each product by $(1-\log N/T)_+$. For $\mu=p\log2+q\log3$, the smoothed real sum $M(T)$ satisfies
+
+$$
+\left|M(T)-\tfrac12\right|\le
+\frac{2\mu/|1-z|+\log3}{T|1-z|}.
+$$
+
+Indeed, $z^{\tau(t)}=z^m$ on $[S_{m-1},S_m)$. First include full increments through $\tau(T)$. Inclusion of step $m$ depends only on $S_{m-1}\le T$, so in expectation its length can be replaced by $\mu$. The remaining geometric sum has magnitude at most $2/|1-z|$, and the final overshoot is at most $\log3$. Taking $\operatorname{Re}(1/(1-z))=1/2$ gives the bound at each finite $T$.
+
+`CERT / NUM` For $e^T=2^{100}$, the integer test $2^a3^b\le2^{100}$ admits $3237$ distinct products including the empty word. Termwise 128-bit interval evaluation gives a raw real cutoff about $1.765488687$ and triangularly smoothed value about $0.601766807$. The finite error bound above is below $0.181857$.
+
 <a id="mirror-arc-eight-pulse-landau-register-bank"></a>
 
 **How many signs from paired zeta zeros recover the orthogonal-turn count in concatenations with the same endpoint rotor?** `MODEL / ARGUED` Fix $m=63$ rounds of the [two eight-edge loops with the prime register](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-positive-spin-divisor). Let $a$ count uses of the one-turn loop $A$ and $63-a$ the uses of the two-turn loop $B$. Every route returns to the same starting point with rotor $H^{63}$. The auxiliary register is $N_a=2^a3^{63-a}$, and the total turn count is $126-a$. There are $64$ possible count labels for the full history, with $\binom{63}{a}$ orderings at a given label. Assume a port can compare the log phase of the actual register with that of a known reference $N_r$ and deliver six binary signs to the receiver.
