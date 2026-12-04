@@ -2511,6 +2511,19 @@
       "line": 18,
       "signature": "theorem prime_axis_escape (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Prime p) : (∀ p ∈ S, Nat.ModEq p (S.prod id + 1) 1) ∧ ∃ q, Nat.Prime q ∧ q ∣ S.prod id + 1 ∧ q ∉ S"
     },
+    "D5/S3/CharacterSums/CompleteWeightEnumerator.dualWeightEnumeratorTransform_eq": {
+      "module": "D5/S3/CharacterSums/CompleteWeightEnumerator",
+      "name": "D5.S3.CharacterSums.CompleteWeightEnumerator.dualWeightEnumeratorTransform_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:1deb20abbac890c5895cfe400c643e3b9ba647353034559c3afe98098a6c3d6c",
+      "line": 101,
+      "signature": "theorem dualWeightEnumeratorTransform_eq (C : Submodule A (ι → A)) (ψ : AddChar A K) (hψ : ψ ≠ 1) : dualWeightEnumeratorTransform C ψ = MvPolynomial.C (Fintype.card (dotProductDual C) : K) * completeWeightEnumerator C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/CharacterSums/DirichletRampEndpoint.logDerivative_le_ramp_tail": {
       "module": "D5/S3/CharacterSums/DirichletRampEndpoint",
       "name": "D5.S3.CharacterSums.DirichletRampEndpoint.logDerivative_le_ramp_tail",
