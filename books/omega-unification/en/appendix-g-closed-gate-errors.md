@@ -759,6 +759,115 @@ $$
  \frac{3\kappa |dN_p(e_1)|^2 h_0^2}{Z}\,L^6\log(1/L).
 $$
 
+#### Separation near a collapsed middle leg with the same leg order {#ou-actual-geodesic-one-two-middle-collapse}
+
+Fix an oriented frame and an initial fraction $A\in(0,1)$ bounded away from $0,1,1/2$. In the normalized Euclidean triple put $u=Ae_1$, $v=Be_2$, and $w=C(qe_1+\sqrt{1-q^2}e_3)$ with $C=1-A-B$. Take $B,q$ near zero, allowing signed $B$ in the smooth extension. The ordered collapsed configuration at $B=q=0$ is $Ae_1,(1-A)e_3$. Consider actual path pairs near that same configuration, with the first and second legs of the pair in that order. For all sufficiently small $L$ and positive sufficiently small $B$, the two-join and one-join paths with equal endpoints and physical lengths in this neighborhood have relative signed rotation angle at least $cL^2 B$, with $c>0$.
+
+To parametrize the candidate pairs, as above set $M=(1-|d|^2)/2$, $Z=2A_3$, $Z_\perp=Z-(Z\cdot\widehat d)\widehat d$. Use the root of $s(1-s)=M$ that equals $A$ at $B=q=0$, and rotate the aligned pair area about $\widehat d$ by angle $\tau$. The pair direction formula is smooth since $A\ne1/2$ and $Z_\perp\ne0$ at the limiting configuration. Transport the geodesic frame and solve the endpoint equations for the pair fraction and two frame tilts. The Euclidean derivative is invertible: the length-fraction derivative is $e_1-e_3$, whose projection on $Ae_1+(1-A)e_3$ is $2A-1$, and the tilt derivatives span the plane perpendicular to the endpoint direction. Together with the remaining twist parameter this chart includes all nearby ordered pairs. The actual signed rotation difference divided by $L^2$ and corrected by the base curvature is then smooth in $(L,B,q,\tau)$.
+
+Use its two transverse components perpendicular to the *fixed* limiting chord $d_*=Ae_1+(1-A)e_3$. Their Jacobian in $(q,\tau)$ at $L=B=q=\tau=0$ is invertible. At $B=0$, the comparator gap is $\tfrac12 AC(\sqrt{1-q^2}-(1-q))$ in the aligned positive area direction, giving derivative $AC/2$. Twisting the nonzero pair area gives an independent transverse direction. Thus the transverse equations have a unique smooth solution $(q_*(L,B),\tau_*(L,B))$. At $B=0$ the original triple and pair with $q=\tau=0$ are the identical ordered actual path, with the zero middle motion removed, so $q_*(L,0)=\tau_*(L,0)=0$ and its rotation difference also vanishes.
+
+The remaining axial component on this solution is divisible by $B$. Its coefficient at $L=B=0$ is $A(1-A)/(2|d_*|)$, from the exact Euclidean determinant formula. In fact $A_2\cdot d=0$ and $A_3\cdot d=ABC\sqrt{1-q^2}/2$. Replacing $\widehat d$ by $\widehat d_*$ costs $O(B^2)$ along the transverse solution at $L=0$, since both the rotation difference and the change of the direction are $O(B)$ there. The coefficient stays strictly positive by continuity. A uniform inverse bound for the two transverse components and a Lipschitz bound for the axial component in $(q,\tau)$ imply that the norm of the full corrected vector is at least a positive constant times $B$ throughout a smaller fixed neighborhood, as in the waist reflection argument. Invertibility of the curvature map gives the claimed signed angle. The opposite leg ordering and the balanced split $A=1/2$ require separate arguments.
+
+#### Exact equivalence including the additive overlap clock {#ou-actual-geodesic-one-two-all-clock-equivalence}
+
+At every fixed regular base $p$ off the waist there are arbitrarily short induced-geodesic route pairs with one and two right joins, each leg positive. The routes have common endpoints, equal physical total length, equal signed spin transport and equal accumulated negative-log endpoint-normal overlap. In this construction the minimum triple fraction is asymptotic to a positive constant times $L$.
+
+Use normalized Euclidean data $u=Ae_1$, $v=Be_2$, $w=C(qe_1+\sqrt{1-q^2}e_3)$, $C=1-A-B$, with $A\in(0,1)$ fixed and $A\ne1/2$. The parameters $B,q$ are near zero. At $B=q=0$ write $C_*=1-A$, $d_*=Ae_1+C_*e_3$, $D=|d_*|$, $h=d_*/D$, $k=(C_*e_1-Ae_3)/D$ and $n=e_1\times e_3=-e_2$. At collapse the triple has first displacement $u_*=Ae_1$. Choose the Euclidean pair with the same oriented area and the *other* length root, so its first displacement is
+$$
+ X_*=\frac{C_*^2}{D}h+z,\qquad
+ u_*=\frac{A^2}{D}h+z,\qquad z=\frac{AC_*}{D}k.
+$$
+Both polygons have oriented area $T_0=(AC_*/2)n$, and their joining points differ since $A\ne C_*$. For nearby $B,q$, rotate the aligned pair area through angle $\tau$ about its current Euclidean chord and choose its first length by the smooth root equaling $C_*$ at the center.
+
+Develop both paths along successively parallel-transported frames in the induced metric. The actual pair uses its first length fraction and two additional frame tilts to match the actual triple endpoint, as before. Here the two tilt generators are chosen so their action on $d_*$ spans $h^\perp$. The fraction derivative has nonzero chord component since $C_*\ne A$, and the tilt derivatives span the perpendicular plane, giving an invertible endpoint derivative at $L=0$. The scaled endpoint maps extend smoothly through $L=0$, and their geometric corrections start at order $L^2$ in normal coordinates. Thus the pair fraction and tilts change from their Euclidean values by $O(L^2)$. Both paths have length $L$ and exact right joins. We initially extend smoothly through signed $B=0$ to solve the equations and establish positivity afterward.
+
+Let $D_{\rm spin}$ denote the relative full rotation vector divided by $L^2$ and corrected by the inverse base curvature operator, with sign triple minus pair. Let $D_{\rm clock}=(C_3-C_2)/L^2$ use the actual additive normal-overlap clock. These functions are smooth through $L=0$. For the clock this follows from the unit-normal identity and the quadratic vanishing of each leg cost. Vary a mounting parameter $\theta$ that rotates $h,k$ in their plane and fixes $n$. Choose their initial physical mounting so the meridian unit vector $U$ satisfies
+$$
+ \langle U,h\rangle=0,\qquad \langle U,k\rangle\ne0,\qquad
+ \langle U,n\rangle\ne0 .
+$$
+The derivative of $\langle U,h\rangle$ with respect to $\theta$ at zero is $\langle U,k\rangle$. Resolve $D_{\rm spin}$ into two components transverse to the mounted $h$ and one along it. The transverse derivative in $(q,\tau)$ is invertible at $L=B=q=\tau=\theta=0$. At $B=0$ the triple area magnitude minus the aligned pair magnitude is $AC_*(\sqrt{1-q^2}-1+q)/2$ and hence has nonzero $q$ derivative, while the twist rotates the nonzero area into the independent transverse direction. The axial component has $B$ derivative $AC_* /(2D)>0$ from the Euclidean determinant. Its derivatives in $q,\tau,\theta$ vanish there: at $B=0$ the determinant vanishes and both Euclidean areas are perpendicular to the common chord, with zero area difference at the centered parameters.
+
+Let $S=(dN_p)^{\mathsf T} dN_p=K_t I+(2-K_t)U\otimes U$ be the normal metric on displacement vectors. At $L=B=q=\tau=0$ use $\tfrac12\langle Sx,x\rangle$ for the scaled log-overlap of each Euclidean leg $x$. In the chord decomposition the two paths interchange the chord components of their first and second legs and keep the perpendicular offsets $+z,-z$. Their resulting clock difference is
+$$
+ D_{\rm clock}=\frac{2(A^2-C_*^2)}{D}\langle S h,z\rangle
+ =\frac{2(2-K_t)AC_*(A^2-C_*^2)}{D^2}
+    \langle U,h\rangle\langle U,k\rangle.
+$$
+It vanishes at the chosen mounting and its $\theta$ derivative is nonzero. At the center the transverse spin derivatives in $\theta$ vanish because the Euclidean areas coincide identically for every mounting. In the variable order $(B,q,\tau,\theta)$, use the axial equation, the two transverse equations and the clock equation in that order. The Jacobian is block lower triangular with diagonal blocks $AC_* /(2D)$, the invertible two-dimensional transverse derivative, and the nonzero clock derivative. The implicit function theorem makes all four conditions hold exactly as smooth functions of $L$.
+
+It remains to determine the sign of the actual middle-leg fraction. At the centered planar configuration the first-moment difference between the two Euclidean triangles is $(u_*-X_*)\otimes T_0/3$. The cubic connection term used earlier therefore gives
+$$
+ \partial_L (h\cdot D_{\rm spin})
+  =\frac{(A-C_*)AC_*}{6D}
+    \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle
+  =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
+$$
+where $G=K_m$, $\Delta=K_t-K_m$ and $\lambda=f'/f$. The second equality uses $h\perp U$ and $\nabla_h U=\lambda h$. Since the other variable derivatives of this axial row vanish, the exact solution satisfies
+$$
+ \frac{B(L)}{L}\longrightarrow
+ -\frac{(A-C_*)\Delta\lambda}{3G}\langle U,n\rangle .
+$$
+Choose the sign of $\langle U,n\rangle$ opposite that of $(A-C_*)\lambda$. This makes the limit positive. The outer triple and both pair fractions have positive limits. For every sufficiently small positive $L$, all lengths are therefore positive and the four equality conditions hold. The paths are distinct because their first joining vertices differ at leading order. Near-identity registration ensures equality of the signed lifts.
+
+Under the common-ordinate phase rule, the matched clocks give pointwise equality of the total auxiliary phases for every signed ordinate $\gamma$ and every common gain. This identifies an exact equivalence for the combined endpoint, physical length, signed transport and accumulated overlap observables. Its proof is geometric. The RH-based ordinate law can be applied afterward to either member of this class and gives the same terminal phase law. The earlier off-waist family with $m$ of order $L^2$ has unequal clocks and is separated by that same phase observation.
+
+For example take $A=2/3$, $\langle U,k\rangle=1/\sqrt2$ and $\langle U,n\rangle=-\operatorname{sgn}(\lambda)/\sqrt2$. Then $B(L)/L\to\Delta|\lambda|/(9\sqrt2G)$.
+
+The terminal tuple does not determine the set of right continuations. In the common endpoint frame the incoming unit tangents of the triple and pair tend respectively to $(C_*h-Ak)/D$ and $(Ah-C_*k)/D$. Their mutual angle has limiting cosine $2AC_*/D^2$ and sine $|A^2-C_*^2|/D^2>0$. Project the actual pair tangent onto the plane orthogonal to the actual triple tangent and normalize. A short geodesic in that direction gives an exact right continuation for the triple, while the absolute continuation cosine for the pair tends to $|A^2-C_*^2|/D^2$, equal to $3/5$ for $A=2/3$. For any two positive incoming legs at the same point, all right-continuation predicates coincide precisely when their incoming tangent lines coincide, because those predicates are membership in the great circle perpendicular to the line.
+
+The continuous reset clock determines the number of joins on sufficiently short positive-leg routes in a compact regular patch. At a physical arclength $s$ within a leg that started at $s_j$, its contribution to the accumulated clock is
+$$
+ -\log\langle N(x(s_j)),N(x(s))\rangle.
+$$
+Previous legs contribute constants. The derivative of the partial cost with respect to its own arclength $\ell$ is $\ell|dN(e)|^2+O(\ell^2)$, uniformly on the patch and for all initial directions $e$. The shape operator has a positive lower singular value there. Hence at each join the left derivative is strictly positive and the right derivative is zero, whereas the clock is smooth inside a leg. The number of interior derivative jumps is exactly the number of joins. The result also holds for elapsed time at a common constant positive speed. For the full RH phase readout against the zero-exposure reference, $F(\kappa C(s))$ determines $C(s)$ on these short paths. Indeed $F$ is strictly decreasing on a small positive interval, since differentiation of the exact small-delay formula gives $F'(x)=[\log x+\gamma_{\rm E}+\log(2\pi)]/(4Z)+O(x)$. It extends continuously at zero.
+
+A single common elapsed fraction distinguishes the exact terminal-matched family constructed here. Fix $s\in(0,\min(A,C_*))$ so both first legs are active at physical arclength $sL$. The triple's initial direction and the pair's initial direction tend to $e_1$ and $X_*/C_*$. Their meridional components tend to $(C_*/D)\langle U,k\rangle$ and $(A/D)\langle U,k\rangle$. The initial partial-clock difference is therefore
+$$
+ C_3(sL)-C_2(sL)
+ =b_s L^2+O(L^3),\qquad
+ b_s=\frac{s^2(2-K_t)(C_*^2-A^2)\langle U,k\rangle^2}{2D^2}\ne0.
+$$
+Both paths use the prescribed common signed ordinate. The mean real comparison of the two prefix phases has deficit asymptotic to $\kappa|b_s|L^2\log(1/L)/(2Z)$ under the full Poisson law. At the full terminal length their auxiliary phases agree for each ordinate.
+
+A finite uniform grid can recover all join counts under a quantitative noise bound. On each sufficiently short leg of a fixed compact regular patch, the reset clock has $0<C''\le M$ in the physical arclength parameter, and the downward derivative jump at its end is at least $c$ times the leg length. Both assertions follow by differentiating the smooth local leg cost at zero and using the uniform positive lower bound on $|dN(e)|^2$. Denote the minimum physical leg length by $\ell_{\min}$, and choose a grid of spacing $h=L/N\le\ell_{\min}/4$, including both endpoints. If each clock reading has error at most $\varepsilon$ and
+$$
+ \frac{c\ell_{\min}h}{2}>Mh^2+8\varepsilon,
+$$
+flag every interior grid point whose measured second difference is less than $-4\varepsilon$. The number of contiguous clusters of flagged points is exactly the number of right joins.
+
+Indeed a second difference at $s_i$ integrates the distributional second derivative against the tent $(h-|s-s_i|)_+$. The regular part is nonnegative and at most $Mh^2$. A join at $s_j$ contributes minus its derivative jump times the tent value there. A center with no join within distance $h$ cannot be flagged, even with second-difference error at most $4\varepsilon$. The nearest grid point to each join is interior and is within $h/2$, so the displayed condition guarantees a flag there. A single join affects at most two consecutive grid points. The spacing between distinct joins leaves a gap between their affected sets, by $\ell_{\min}\ge4h$.
+
+For the family with $B(L)\sim b L>0$, the minimum physical length is $\ell_{\min}\sim bL^2$. A grid with $h\sim \alpha L^2$ and clock error at most $\epsilon_0 L^4$ satisfies the criterion for sufficiently small positive constants $\alpha,\epsilon_0$. The same count can be recovered from separate common-zero-reference Poisson phase means on that grid. The cumulative clock obeys $0\le C\le K L^2$ for a patch constant $K$. At fixed gain $\kappa$ the exact derivative formula gives $|\frac{d}{dC}F(\kappa C)|\ge c_\kappa\log(1/L)$ on $0<C\le KL^2$. Clip measured phase means to the corresponding interval $[F(\kappa K L^2),1]$ before inverting. A uniform phase error bounded by a sufficiently small constant times $L^4\log(1/L)$ then gives the required uniform clock error.
+
+Suppose the full-law means are estimated from independent trials, with a single signed ordinate shared by all grid locations in each trial. For $K_{\mathrm{grid}}=O(L^{-1})$ locations, the ordinate's deficit $Y_i=1-\cos(\kappa\gamma C_i)$ lies in $[0,2]$ and has $\operatorname{Var}(Y_i)\le 2\mathbb E[Y_i]\le V L^2\log(1/L)$ uniformly at small $L$. The last inequality follows from the exact small-delay formula and $C_i\le K L^2$. With target error $e=a_0L^4\log(1/L)$ at each location, Bernstein's inequality and a union bound give a sufficient common trial count
+$$
+ n\ge
+ \frac{2(V+2a_0/3)}{a_0^2}\,
+ L^{-6}\frac{\log(2K_{\mathrm{grid}}/\eta)}{\log(1/L)}
+$$
+for joint failure probability at most $\eta$. Thus at fixed confidence $O(L^{-6})$ shared ordinate draws suffice. Independence is used across trials. The count of individual grid evaluations is $K_{\mathrm{grid}}n$ if each location is read separately.
+
+#### Join recovery within one shared ordinate trial {#ou-actual-geodesic-one-two-one-draw}
+
+Sample one signed ordinate from the full width-$1/2$ Poisson law and keep it through all ordered analog cosine readings. Each reading is against the same zero-exposure reference. The values of the ordinate and the route label can both be erased. Write $q=\kappa|\gamma|$ for the unknown positive factor at fixed gain $\kappa$. The classical RH input and the bound for each actual zero give $q>10\kappa$. Since $0\le C(s)\le K L^2$, the event $qK L^2\le\pi/2$ has probability $1-O(L^2\log(1/L))$ by the full Poisson tail. On that event the principal inverse cosine returns $qC(s)$ at every grid point. Its unknown scale is the same throughout the trial, so the signs of its noiseless second differences recover the joins by the preceding grid criterion. [Actual zero frequency bound](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten)
+
+For the terminal-matched middle-leg family, a single trial also recovers the join count with sufficiently small constant times $L^6$ bounded error in each cosine. Use the raw deficit $Y(s)=1-\cos(qC(s))$ on the same event. On each smooth leg $0\le Y''\le M_1 q^2 L^2$, since $C'=O(L)$, $C''$ is positive and bounded, and $0\le\sin(qC)\le qC$. The derivative drop at a join is $q\sin(qC)J$, where $J$ is the drop in $C'$. Each join has $C\ge c_0L^2$ from the first physical leg, whose fraction has a positive limit. Also $J\ge c_1 L^2$ from the physical minimum leg length. The inequality $\sin x\ge 2x/\pi$ on $[0,\pi/2]$ gives a drop at least $c_2 q^2 L^4$ in $Y'$. In the tent formula a center at distance at most $h/2$ from a join has a negative contribution of magnitude at least $c_2 q^2 L^4h/2$, and the positive contribution is at most $M_1 q^2 L^2h^2$. Choose $h\sim\alpha L^2$ with sufficiently small $\alpha>0$. The nearest-center difference is then at most $-c_3q^2L^6$ for a fixed $c_3>0$. The original flagging and clustering rule applies directly to the measured deficits, using $q>10\kappa$ for the uniform error tolerance.
+
+#### Sharp trial order with bounded cosine errors for the two calibrated paths {#ou-actual-geodesic-one-two-cosine-trial-order}
+
+Consider the binary experiment in which one of the two exact terminal-matched paths is chosen with equal prior probabilities. The candidate paths and the fixed gain are calibrated. Each independent draw is shared between the ordered prefix at physical length $sL$ and the terminal reading at length $L$, for one fixed $s<\min(A,C_*)$. The ordinate is hidden. Allow adversarial analog errors of magnitude at most $\varepsilon$ on each reading, possibly depending on the actual ordinate. Suppose $\varepsilon\to0$ and $\varepsilon/L^4\to\infty$, and put $H_\varepsilon=\sqrt{\varepsilon}/L^2$. Then the minimax number of draws for success probability at least $1-\eta$, for fixed $0<\eta<1/2$, is
+$$
+ \Theta_\eta\!\left(\frac{H_\varepsilon}{\log H_\varepsilon}\right).
+$$
+
+To see necessity, couple the two hypotheses by the same signed ordinates. For $|\gamma|\le cH_\varepsilon$ with a sufficiently small fixed $c>0$, every true analog deficit lies in $[0,q^2K^2 L^4/2]\subset[0,2\varepsilon]$, by $1-\cos x\le x^2/2$. The adversary can report the midpoint of the two true deficits at every requested time. All queries in that draw then agree, even if their times are chosen adaptively. With $p=\Pr(|\gamma|>cH_\varepsilon)$, the total variation distance between the two corrupted records is at most $1-(1-p)^n$ after $n$ draws. The Poisson tail gives $p\asymp\log H_\varepsilon/H_\varepsilon$. Bayes success under these two corruption rules is at most $1-(1-p)^n/2$, giving the lower bound.
+
+For sufficiency let $C_T$ be the common terminal clock and $r_i=C_i(sL)/C_T$ the respective calibrated prefix ratios. The leading quadratic clock form gives $C_T/L^2\to c_T>0$. The explicit prefix clock gap gives two distinct limits for $r_i\in[0,1]$. Write $\theta=qC_T$. In a draw without aliasing, $\theta\le\pi/2$, the true terminal and prefix deficits are $T=1-\cos\theta$ and $P=1-\cos(r_i\theta)$. Accept a draw when its measured terminal deficit lies in $[D_0\varepsilon,10D_0\varepsilon]$, with a sufficiently large fixed $D_0\ge1$. At any such unaliased draw $\theta^2=O_{D_0}(\varepsilon)$ and $0\le P\le T$. The measured ratio differs from $P/T$ by at most $2/D_0$ using the individual error bounds and the measured denominator lower bound. Taylor expansion gives $P/T=r_i^2+O_{D_0}(\varepsilon)$. Thus classification by the nearest of the two squared ratios is correct on every unaliased accepted draw for sufficiently small $L$.
+
+Every ordinate with $\theta\in[3,4]\sqrt{D_0\varepsilon}$ guarantees acceptance for either path, since the true terminal deficit is between $(9/2)D_0\varepsilon+O_{D_0}(\varepsilon^2)$ and $8D_0\varepsilon+O_{D_0}(\varepsilon^2)$. Its probability is $\asymp\log H_\varepsilon/H_\varepsilon$ by subtracting Poisson tails at positive multiples of $H_\varepsilon$, whose normalized endpoints tend to distinct constants. A draw with $\theta>\pi/2$ has probability $O(L^2\log(1/L))$. Over $O_\eta(H_\varepsilon/\log H_\varepsilon)$ draws this latter probability is $o(1)$. Indeed for $H_\varepsilon\le L^{-1}$ the product is $O(L\log(1/L))$, and for $H_\varepsilon>L^{-1}$ it is $O(\sqrt\varepsilon)$. With a sufficiently large constant in the trial count, a guaranteed accepted draw occurs with probability at least $1-\eta/2$. Use the first accepted draw and charge aliased draws to the remaining failure allowance. The upper procedure needs two time-addressed readings per draw.
+
 ## The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
 
 `ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
