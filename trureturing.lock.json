@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e957e5d9b71cc7003e7d15f482b06f9dcad9843b",
-  "pinned_at": "2026-12-04T04:45:26Z",
+  "commit": "f0699f4160569e3c50cc6a2e5d71adf541736308",
+  "pinned_at": "2026-12-04T06:18:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1922,6 +1922,45 @@
       "statement_id": "sha256:217640ef2ef264595c6a2f62e63f54604bc52f6a44fa37eb3869ca65f31e8b16",
       "line": 335,
       "signature": "theorem eventually_unique_endpoint_threshold (k : ℕ) (hk : Even k) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_barycentric_sum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanExactGapMass.mass_eq_barycentric_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
+      "line": 116,
+      "signature": "theorem mass_eq_barycentric_sum (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_equal_gap_sum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanExactGapMass.mass_eq_equal_gap_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
+      "line": 190,
+      "signature": "theorem mass_eq_equal_gap_sum (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanExactGapMass.mass_eq_reduce_pair",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
+      "line": 205,
+      "signature": "theorem mass_eq_reduce_pair (r : ℕ) : let M",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

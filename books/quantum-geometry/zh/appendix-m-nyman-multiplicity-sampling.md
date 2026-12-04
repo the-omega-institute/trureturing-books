@@ -360,16 +360,19 @@ $$
 $$
 M(p)=\sum_i\frac{x_i^{L-1}|p_i|}{\prod_{j\ne i}(x_i-x_j)}.
 $$
-每个留数按单间距公式积分。如果某一节点为零，其贡献为零，其中 $L=1$ 时采用 $x^0=1$。若所有间距的幅值都等于 $|a|$，先对单位间距展开几何和，再作换元 $u=1/v$，便可使用倒二次幂矩。由齐次性得到
+每个留数按单间距公式积分。如果某一节点为零，其贡献为零，其中 $L=1$ 时采用 $x^0=1$。[平方节点互异的公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_barycentric_sum)
+
+若所有间距的幅值都等于 $|a|$，先对单位间距展开几何和，再作换元 $u=1/v$，便可使用倒二次幂矩。由齐次性得到
 $$
 M(a,\ldots,a)=|a|\sum_{j=0}^{L-1}\frac{\binom{2j}{j}}{4^j}.
 $$
+[等幅值公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_equal_gap_sum)
 
 取满足 $a^2\ne b^2$ 的间距 $a,b$，记 $q$ 为全部其余坐标。在 $s=u^2$ 处，两个有理因子的恒等式给出递推
 $$
 M(a,b,q)=\frac{a^2M(a,q)-b^2M(b,q)}{a^2-b^2}.
 $$
-右侧两个较短间距族都保留 $q$。由于坐标置换保持原乘积，只要平方间距存在不同值，就可选取一对递推。每次减少一个间距，直至使用等幅值公式。例如 $M(1,2,1)=[M(1,1)-4M(2,1)]/(1-4)=47/18$。这些公式用于零深度一阶系数的求值。统一的单纯形表示仍有待形式化。
+右侧两个较短间距族都保留 $q$。由于坐标置换保持原乘积，只要平方间距存在不同值，就可选取一对递推。每次减少一个间距，直至使用等幅值公式。例如 $M(1,2,1)=[M(1,1)-4M(2,1)]/(1-4)=47/18$。这些公式用于零深度一阶系数的求值。统一的单纯形表示仍有待形式化。[两点递推](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair) · [形式化问题](https://github.com/the-omega-institute/trureturing/issues/39509)
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$

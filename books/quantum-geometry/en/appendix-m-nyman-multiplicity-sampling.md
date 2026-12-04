@@ -362,16 +362,19 @@ For two nonnegative gaps with $a+b>0$, partial fractions and the inverse-quadrat
 $$
 M(p)=\sum_i\frac{x_i^{L-1}|p_i|}{\prod_{j\ne i}(x_i-x_j)}.
 $$
-Each residue integrates by the one-gap formula. If one knot is zero, its term is zero, with $x^0=1$ when $L=1$. For all gaps equal in magnitude to $|a|$, the geometric sum of the unit-gap defect and the substitution $u=1/v$ reduce the integral to the inverse-quadratic moments. Homogeneity then gives
+Each residue integrates by the one-gap formula. If one knot is zero, its term is zero, with $x^0=1$ when $L=1$. [Distinct-knot formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_barycentric_sum)
+
+For all gaps equal in magnitude to $|a|$, the geometric sum of the unit-gap defect and the substitution $u=1/v$ reduce the integral to the inverse-quadratic moments. Homogeneity then gives
 $$
 M(a,\ldots,a)=|a|\sum_{j=0}^{L-1}\frac{\binom{2j}{j}}{4^j}.
 $$
+[Equal-magnitude formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_equal_gap_sum)
 
 For a pair $a,b$ with $a^2\ne b^2$, let $q$ denote all remaining coordinates. The identity for the two rational factors at $s=u^2$ gives the recursion
 $$
 M(a,b,q)=\frac{a^2M(a,q)-b^2M(b,q)}{a^2-b^2}.
 $$
-Both smaller masses retain $q$. Permuting the coordinates preserves the original product, so an unequal pair can be chosen whenever the squared gaps are not all equal. Each step reduces the number of gaps, and the equal-magnitude formula supplies the terminal cases. For example, $M(1,2,1)=[M(1,1)-4M(2,1)]/(1-4)=47/18$. These formulas evaluate the first-order coefficient at zero depth. The uniform simplex representation of the mass is a separate formalization question.
+Both smaller masses retain $q$. Permuting the coordinates preserves the original product, so an unequal pair can be chosen whenever the squared gaps are not all equal. Each step reduces the number of gaps, and the equal-magnitude formula supplies the terminal cases. For example, $M(1,2,1)=[M(1,1)-4M(2,1)]/(1-4)=47/18$. These formulas evaluate the first-order coefficient at zero depth. The uniform simplex representation of the mass remains open for formalization. [Pair reduction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair) · [Formalization question](https://github.com/the-omega-institute/trureturing/issues/39509)
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
