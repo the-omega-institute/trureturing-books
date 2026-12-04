@@ -61,6 +61,22 @@ $$
 
 在等角 Cayley 标定 $a=b=c=2\arctan(1/(2\gamma))$ 下，令 $t=1/(2\gamma)$。由 $\cos d=\cos^3a$ 得轴向分量绝对值 $t^2/\sqrt{3+t^4}$，实部为 $1/\sqrt{1+3t^4}$。因此 $|k|=4t^2/\sqrt{(3+t^4)(1+3t^4)}\sim1/(\sqrt3\,\gamma^2)$。经典 RH [@thm-ou-ch03-imported-rh] 给出该标定的临界线纵坐标。符号式和有理样例可用 `books/omega-unification/replay/right-join-axial-frame-certificate.py` 复算。
 
+## 谱截止何时使一次与两次检查的留存率相等？ {#ou-tapered-survival-crossing}
+
+比较 [G.7 的两种检查日程](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details)时，取[单位尺度二次预解式钟](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)的正纵标参考权重，施加下述截止。为测量留存率，再标定相干演化，使每枚纵标的正负两模分别获得相位 $e^{\pm it\gamma}$。两路登记同一端点，另行标定总时长为 $2h$，折路两段各用 $h$。两路共用相干制备和投回制备线的理想秩一探测。中途通过便回到原制备态，失败即终止，留存率以全部试次为分母。写 $C(t)$ 为制备态在时滞 $t$ 上的实重叠，直路留存率为 $C(2h)^2$，折路留存率为 $C(h)^4$。结论适用于端点位置与成败位联合读数。若还保留末端切向，两路即使在留存率相等时也可区分。
+
+`ARGUED` 用临界线定理 [@thm-ou-ch03-imported-rh] 取实纵坐标。对每个正纵坐标 $\gamma$，把 $m_\gamma\Pr(X\ge h(\gamma-H))/\gamma^2$ 平分给 $\pm\gamma$，再归一化，$m_\gamma$ 为解析重数，$H\ge0$ 为截止中心。$C(t)$ 就是 $\cos(t\gamma)$ 在该权重下的均值。取半径为 $\pi/12$ 的光滑偶概率密度，把它平移到 $\pm\pi/2$ 后等权混合，作为 $X$ 的密度。高度渐消宽度为 $7\pi/(6h)$。第一傅里叶矩消失，第二矩为 $-r$，其中 $r$ 是原密度下 $\cos(2x)$ 的均值，$0<r<1$。
+
+记 $Z_{H,h}$ 为归一化前的总质量，$D=1-C(h)$，$S$ 为用未归一化权重求和的 $k(h\gamma)$，其中 $k(u)=1-2\cos u+\cos 2u$。充分小的 $h$ 下两率之差与 $S/Z_{H,h}-D^2$ 同号。对截止求导时，[按重数的黎曼–冯·曼戈尔特计数](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)及其 $O(\log(2+H))$ 余项给出
+
+$$
+\partial_H S=\frac{\log(H/(2\pi))}{2\pi H^2}\left[1-r\cos(2hH)+O((hH)^{-1}+h+(\log H)^{-1})\right].
+$$
+
+固定充分大的 $M$，取 $H\ge M/h$。微分后的截止核支撑于 $t=H+O_f(1/h)$，其上 $\log(t/(2\pi))/t^2$ 的相对变化为 $O_f(1/(hH))$。记渐消密度为 $f$，核 $hf(h(t-H))k(ht)/t^2$ 的总变差为 $O_f(h/H^2)$，对 $O(\log H)$ 的计数余项分部积分，得到绝对误差 $O_f(h\log H/H^2)$。主因子至少为 $1-r$，归一化与 $D^2$ 的导数修正相对为 $O(h\log(1/h))$，所以 $S/Z_{H,h}-D^2$ 在这段严格递增。在 $0\le H\le M/h$，对渐消窗内各硬截止的核积分求平均，首项为负，因为对每个 $v>0$ 有 $\int_0^v k(u)\,du/u^2=-2\int_v^{2v}(1-\cos u)\,du/u^2<0$。全谱极限的生存差则以 $h\log 2/Z>0$ 为首项，其中 $Z=\sum_{\gamma>0}m_\gamma/\gamma^2$。因此低截止处直路留存率较小，随截止升高恰好反超一次。剩余的第二谐波会移动交点。
+
+在上述居中偶窗类中，使导数主因子在所有相位都严格为正的高度窗宽下确界是 $\pi/h$。一般窗的导数主因子是 $G(\phi)=\mathbb E[k(\phi+X)]$。若相位窗半宽至多 $\pi/2$，则 $G(0)=2\mathbb E[\cos X(\cos X-1)]\le0$。反之，把两峰移窄到任意小的共同半径，并保持中心在 $\pm\pi/2$，仍有严格正裕量。这个下确界针对全相位正裕量。若要求第一、第二谐波同时消失，所需宽度的下确界是 $4\pi/(3h)$。[全高度符号控制与窗宽推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292792405)
+
 ## 带时间的 Hopf 投影与固有时 {#ou-native-timed-projection-proper-time}
 
 `MODEL` 在度量为 $-dT^2+ds_{S^3}^2$ 的静态乘积时空，取单位空间球面和恒定速率上限 $v\in(0,1)$。令 $A=(i+k)/\sqrt2$、$p(\alpha,\beta)=A e^{-k\alpha}e^{i\beta}$，取 $a,b\in(0,\arctan(1/28)]$。两次连续正交的路线经过 $(a,-b)$、$(a,b)$、$(-a,b)$、$(-a,-b)$。直弧保持 $\beta=-b$。所有移动弧以速率 $v$ 行进，直弧在首尾各等候 $2b/v$。两路的带符号起终点相同，实验室总时同为 $(2a+4b)/v$。由于投影仅依赖 $\alpha$，两路每一时刻的 $i$ 轴 Hopf 读数均相同。
@@ -101,7 +117,7 @@ $$
 
 ## 端点纤维静止时的喉道反演钟率差 {#ou-s-arc-throat-rest-lapse-gap}
 
-**MODEL / ARGUED。** 取[同钟的单位 S 弧和外半圆](appendix-g-s-arc-common-native-readout.md#s-arc-ordered-base-tracks)，共用有号初旋子和弧长站位 $s\in[0,\pi]$，取 $t=s/v$。在静态 Berger 积度规 $-dt^2+g_{a,b}$ 中固定 $av=1/13$、$(b/a)^2=3$，光速为一。主动施加 $J(q)=\bar q i$ 前后都用原度规。S 弧与外路的右纤维速率（每单位 $s$）分别为 $w,o$，满足 $|w|\le1$、$0\le o\le1$，关于 $s$ 均为 $1$-Lipschitz，始末归零。静止条件只施于纤维，末相位自由。极小极大比较仅取反演前在每个同步站位具有相同固有时历史的控制对。极小极大比较仅取反演前在每个同步站位具有相同固有时历史的控制对。经典 RH 提供单位半径，钟率比较只用这项半径标定。
+**MODEL / ARGUED。** 取[同钟的单位 S 弧和外半圆](appendix-g-s-arc-common-native-readout.md#s-arc-ordered-base-tracks)，共用有号初旋子和弧长站位 $s\in[0,\pi]$，取 $t=s/v$。在静态 Berger 积度规 $-dt^2+g_{a,b}$ 中固定 $av=1/13$、$(b/a)^2=3$，光速为一。主动施加 $J(q)=\bar q i$ 前后都用原度规。S 弧与外路的右纤维速率（每单位 $s$）分别为 $w,o$，满足 $|w|\le1$、$0\le o\le1$，关于 $s$ 均为 $1$-Lipschitz，始末归零。静止条件只施于纤维，末相位自由。极小极大比较仅取反演前在每个同步站位具有相同固有时历史的控制对。经典 RH 提供单位半径，钟率比较只用这项半径标定。
 
 令 $u=\cos^2s$、$C=(1-u)/(1+u)$、$B=1-C^2$、$H=(1+u)^{-2}$、$D=H-1/4$。取 $\sigma=1$ 于 S 弧前半程、$-1$ 于后半程。截面 $q=(1+jz)e^{i\psi}/\sqrt{1+|z|^2}$ 的水平速率平方为 $|z'|^2/(1+|z|^2)^2$，将 $q'$ 投到 $iq$ 得两路的左轴速率 $A=Cw+\sigma B/2$ 与 $1/2$。由于 $J(iq)=-J(q)i$，施加 $J$ 后左轴速率的平方进入原度规的竖直项。以 $(av)^2$ 为单位，反演前两路的速率平方分别为 $H+3w^2$ 与 $1/4+3o^2$，反演后分别为
 
