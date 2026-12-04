@@ -750,6 +750,18 @@ $$
 
 要检验遗漏的相位，可把任意候选循环 Gram 矩阵的第一行写成 $g_j e^{i\phi_j}$。若 $1\le j\le32$ 的三态组 $(0,1,j+1)$ 都有原来的正实巴格曼乘积，就有 $\phi_{j+1}=\phi_1+\phi_j\bmod2\pi$。由 $\phi_{33}=-\phi_{32}$ 得 $65\phi_1=0\bmod2\pi$。于是所有相位都可由逐态调整整体相位消去，秩必须为 $65$。这给出两类观察任务的具体界限：全套两两保真度已有较小复空间的实现，补测这 $32$ 个三态相位则可排除该压缩。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407137045)
 
+<a id="mirror-arc-qomega-native-three-phase-entanglement"></a>
+
+给[三路读数实验](appendix-g-prototile-reference-clocks.md#mirror-arc-qomega-native-third-fringe)的每个地址配一个可控相位操作 $\operatorname{diag}(1,e^{i\theta})$，在八槽寄存器中并行各用一次。这是在原生门的素数地址上加设的观测协议。三路共用高度时，槽 $x=(x_1,x_2,x_3)$ 的相位为 $(x_1+x_3)A+(x_2+x_3)B$。八槽中只有 $a=110,b=001$ 这一对不同的槽给出相同的两个整数系数。至少一路独立重抽后，不同槽的系数向量全部可分。由上述高度等分布，两种极限平均通道之差只保留矩阵的 $ab,ba$ 两块。
+
+取等先验，允许辅助寄存器和联合读出。写 $p_x=\operatorname{Tr}\rho_{xx}$，两种输出之差的迹范数为 $2\|\rho_{ab}\|_1\le2\sqrt{p_ap_b}$，该界由输入纯化及迹范数对偶性得到。把三个相位查询的输入量子比特分作 $k$ 组，允许的输入为各组乘积态的凸混合，每组内可纠缠并携带私有参照。对每个乘积态，各组的互补子串使该几何平均逐组至多 $1/2$。凸性把迹范数上界延伸到混合态，每组对两条互补子串作等幅叠加即可取等。于是同一高度与重抽高度的最优成功率为 $1/2+2^{-k-1}$。三组分别制备时为 $9/16$，一对联合制备时为 $5/8$，三路联合制备时为 $3/4$。最后一种制备在槽 $110,001$ 上的齐次整数坐标为 $(1,1)$，其余为零，共用高度在每个纵坐标上都精确保存它们的相对相位。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7413264731)
+
+<a id="mirror-arc-qomega-klein64-exact-denominator"></a>
+
+[八槽穿喉递推](appendix-g-prototile-reference-clocks.md#mirror-arc-qomega-rational-throat-nonattainment)给出的第 $n$ 拍帧有 $64$ 个固定矩阵位置，而精确寄存器的位数还可单独算出。记 $x_n=p/q$ 为既约分数。下一拍的分子分母在约分前分别为 $P=12p(q+2p)$ 与 $Q=9q^2+28p^2$。从 $x_1=36/37$ 起，$p$ 偶、$q$ 奇，故 $Q$ 奇。若异于 $2,3$ 的公共素因子整除 $p$，则由 $Q$ 知它也整除 $q$；若它整除 $q+2p$，代入 $Q$ 得 $64p^2$，仍矛盾。若 $3\nmid p$，则 $3\nmid Q$；若 $p=3s$，则 $Q/9=q^2+28s^2$ 模 $3$ 为 $1$ 或 $2$，且 $9\mid P$。因此公因数恰为 $1$ 或 $9$，约分保持上述奇偶性。
+
+由于 $24/25<x_n\le1$，既约分母满足 $3q_n^2<q_{n+1}\le37q_n^2$（$n\ge1$）。取二进制对数并迭代，得到分母位数为 $\Theta(2^n)$。前七拍分母需 $6,13,27,59,120,244,490$ 位。同一序列到实不动点的误差逐拍几何收缩，但要把每一拍作为准确有理数保存，位数支出按指数增长。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7412696532)
+
 ## 对照黎曼零点的校准
 
 [已冻结的黎曼猜想定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)给出非平凡零点的临界线位置。下面的闭弧测量指定如何将这些零点用于滤波。

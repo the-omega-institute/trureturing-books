@@ -15578,6 +15578,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization": {
+      "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
+      "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelity.characterization",
+      "kind": "theorem",
+      "statement_id": "sha256:50616cd44630b681df7720edb30ccae913d8e1b898106a7821d2dfae4f12267b",
+      "line": 301,
+      "signature": "theorem characterization : HalfFidelityLaw (quadraticProbe (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Orthogonality/RationalSixAxisCover.rational_six_axis_open_cover": {
       "module": "D5/S3/Geometry/Orthogonality/RationalSixAxisCover",
       "name": "D5.S3.Geometry.Orthogonality.RationalSixAxisCover.rational_six_axis_open_cover",
