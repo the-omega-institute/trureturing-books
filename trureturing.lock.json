@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "33d63bf19c96043f1aed56c23ba85a9b82a241fe",
-  "pinned_at": "2026-12-04T02:04:50Z",
+  "commit": "cc79bb363f1a6fb35ea597aa419415430412049b",
+  "pinned_at": "2026-12-04T02:39:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2140,7 +2140,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction",
       "kind": "theorem",
-      "statement_id": "sha256:a133eabb2e02950761f74e95b5b0cf016d314d1e0cf8edd33e8fca2d501ae30d",
+      "statement_id": "sha256:bc1c6fb72cf781e7adddc97a353f3d653d23d105f7d34b400f57417032799823",
       "line": 334,
       "signature": "theorem zero_depth_resolvent_second_correction (k : ℕ) : let I",
       "axioms": [
@@ -15186,6 +15186,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/ClockCertificateCover.disjoint_box_has_two_interval_certificates": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockCertificateCover",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockCertificateCover.disjoint_box_has_two_interval_certificates",
+      "kind": "theorem",
+      "statement_id": "sha256:e51cd89af4f0d789907f1077a755dc4e379b5a27aa741705c80a07d4b12d5bcf",
+      "line": 45,
+      "signature": "theorem disjoint_box_has_two_interval_certificates (J d : ℝ) (hJ : 0 < J) (hd : 0 < d) (l u : Fin 2 → ℝ) (hlu : l ≤ u) (hn : Disjoint (Icc l u) (attainable J d)) : let t₀",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
       "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance",
@@ -15656,6 +15669,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/CentralOctantHamiltonLaw.integerBoundary_eq": {
+      "module": "D5/S3/Geometry/UnitQuaternions/CentralOctantHamiltonLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.CentralOctantHamiltonLaw.integerBoundary_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:98f65a8f0e5e7a63a9a87a7589643f1561020e90de23facc3b3a5f54aa06c34c",
+      "line": 215,
+      "signature": "theorem integerBoundary_eq (n : ℕ) : integerBoundary n = (2 * (1 + gramOffset n)) • representative n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/CentralOctantHamiltonLaw.phaseSq_integerBoundary": {
+      "module": "D5/S3/Geometry/UnitQuaternions/CentralOctantHamiltonLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.CentralOctantHamiltonLaw.phaseSq_integerBoundary",
+      "kind": "theorem",
+      "statement_id": "sha256:98f65a8f0e5e7a63a9a87a7589643f1561020e90de23facc3b3a5f54aa06c34c",
+      "line": 288,
+      "signature": "theorem phaseSq_integerBoundary (n : ℕ) : let h : ℚ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
       "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",
@@ -15754,6 +15793,45 @@
       "statement_id": "sha256:fc122f35f7f6c8ba1c5a6652ddd25df1b3c3dd56356ef5fcc56d97630eaaccd7",
       "line": 104,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_common_shortestBoundary_field": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin",
+      "name": "D5.S3.Geometry.UnitQuaternions.OrientedShortestEdgeSpin.frame_common_shortestBoundary_field",
+      "kind": "theorem",
+      "statement_id": "sha256:e143f083eb32d1bc8312d5f3109001157263f4c657389117ac2c277dda787115",
+      "line": 373,
+      "signature": "theorem frame_common_shortestBoundary_field : (∀ F : IntermediateField ℚ ℝ, sixPrimeField ≤ F ↔ ∀ t ∈ frame, HasProjectiveCoefficients F (frameShortestBoundary t)) ∧ Module.finrank ℚ sixPrimeField = 64",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin",
+      "name": "D5.S3.Geometry.UnitQuaternions.OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram",
+      "kind": "theorem",
+      "statement_id": "sha256:e143f083eb32d1bc8312d5f3109001157263f4c657389117ac2c277dda787115",
+      "line": 362,
+      "signature": "theorem frame_shortestBoundary_field_histogram : (∀ t ∈ frame, ∀ F : IntermediateField ℚ ℝ, faceField t ≤ F ↔ HasProjectiveCoefficients F (frameShortestBoundary t)) ∧ frame.length = 64 ∧ ([1, 2, 4].map fun d => (frame.filter fun t => Module.finrank ℚ (faceField t) == d).length) = [1, 21, 42]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.shortestSpin_spec": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin",
+      "name": "D5.S3.Geometry.UnitQuaternions.OrientedShortestEdgeSpin.shortestSpin_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:e143f083eb32d1bc8312d5f3109001157263f4c657389117ac2c277dda787115",
+      "line": 206,
+      "signature": "theorem shortestSpin_spec {p q : Fin 3 → ℝ} (hp : p ≠ 0) (hq : q ≠ 0) (hpq : 0 ≤ p ⬝ᵥ q) : let u",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
