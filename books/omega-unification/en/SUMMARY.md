@@ -131,6 +131,7 @@
   - [G.8 Timing the Hopf Fiber with Native Gates](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)
       - [Segmented Octant Clocks and Prime Readouts](appendix-g-octant-path-clock-readouts.md)
+      - [Exact Calibration at the S-Arc Junction](appendix-g-s-arc-junction-calibration.md)
     - [G.8.2 Stability of native population calibration](appendix-a-native-population-stability.md)
       - [Paired Tolerance on the Full Observer Quotient](appendix-a-native-observer-normalizer.md)
     - [G.8.3 Calibrating Native Clock Gain and Weights from Population Records](appendix-g-native-population-clock-calibration.md)

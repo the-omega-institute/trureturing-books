@@ -2,6 +2,7 @@
 
 Run from this directory:
   python3 robin-three-frame-certificate.py verify 5042 --a 0 2 78/4096 --b 0 1 145/4096
+  python3 robin-three-frame-certificate.py propose 5042
   python3 robin-three-frame-certificate.py calibration --bits 32
 
 Each edge gives its left index, right index and probability of the right index.
@@ -9,6 +10,7 @@ The three printed intervals enclose L_B-L_A, (D_B-D_A)-(L_B-L_A) and
 D_A*L_B-D_B*L_A. Their signs give certified (all positive), false
 (at least one nonpositive) or inconclusive at the given precision.
 The calibration uses the excluded boundary n=5040.
+The proposal command constructs at most one pair and checks it at fixed precision.
 """
 
 import argparse
@@ -83,19 +85,18 @@ def linear_bounds(coefficients, intervals):
     return lower, upper
 
 
-def _compare(n, edge_a, edge_b, bits):
-    if type(bits) is not int or bits < 1:
-        raise ValueError("expected a positive integer precision in bits")
-    weights_a, weights_b = edge_weights(*edge_a), edge_weights(*edge_b)
-    ratios = divisor_ratios(n)
-    d_a = sum(w * d for w, d in zip(weights_a, ratios))
-    d_b = sum(w * d for w, d in zip(weights_b, ratios))
-    precision = bits + 8
+def ruler_bounds(n, precision):
     c_lo, c_hi = robin_constant(precision)
     rulers = []
     for j in range(3):
         lo, hi = log_bounds(Fraction(n * 64**j), precision)
         rulers.append((c_lo * log_bounds(lo, precision)[0], c_hi * log_bounds(hi, precision)[1]))
+    return rulers
+
+
+def check_comparisons(ratios, rulers, weights_a, weights_b, bits):
+    d_a = sum(w * d for w, d in zip(weights_a, ratios))
+    d_b = sum(w * d for w, d in zip(weights_b, ratios))
 
     # Combine shared frame coefficients exactly before enclosing each linear form.
     delta = [b - a for a, b in zip(weights_a, weights_b)]
@@ -113,11 +114,70 @@ def _compare(n, edge_a, edge_b, bits):
     return "inconclusive", bounds
 
 
-def verify(n, edge_a, edge_b, bits=32):
-    """Classify a proposed certificate for a legal integer n > 5040."""
+def _compare(n, edge_a, edge_b, bits):
+    if type(bits) is not int or bits < 1:
+        raise ValueError("expected a positive integer precision in bits")
+    weights_a, weights_b = edge_weights(*edge_a), edge_weights(*edge_b)
+    return check_comparisons(
+        divisor_ratios(n), ruler_bounds(n, bits + 8), weights_a, weights_b, bits
+    )
+
+
+def require_legal_base(n):
     if type(n) is not int or n <= 5040:
         raise ValueError("the base integer n must exceed 5040")
+
+
+def verify(n, edge_a, edge_b, bits=32):
+    """Classify a proposed certificate for a legal integer n > 5040."""
+    require_legal_base(n)
     return _compare(n, edge_a, edge_b, bits)
+
+
+def chord_edges(ratios, midpoints, slope, grid):
+    """Intersect the triangle with the mid-level line D - slope*L = level."""
+    offsets = [d - slope * x for d, x in zip(ratios, midpoints)]
+    bottom, other, top = sorted(range(3), key=offsets.__getitem__)
+    if offsets[bottom] == offsets[top]:
+        return None
+    level = (offsets[bottom] + offsets[top]) / 2
+    left, right = (bottom, other) if offsets[other] >= level else (other, top)
+    # Order the second edge by index before computing its right-hand weight.
+    left, right = sorted((left, right))
+    weight = (level - offsets[left]) / (offsets[right] - offsets[left])
+    first_x = (midpoints[bottom] + midpoints[top]) / 2
+    rounded_weight = Fraction(round(grid * weight), grid)
+    second_x = midpoints[left] + rounded_weight * (midpoints[right] - midpoints[left])
+    if first_x == second_x:
+        return None
+    midpoint_edge = (*sorted((bottom, top)), Fraction(1, 2))
+    rounded_edge = (left, right, rounded_weight)
+    if first_x < second_x:
+        return midpoint_edge, rounded_edge
+    return rounded_edge, midpoint_edge
+
+
+def propose(n):
+    """Return at most one pair of dyadic edges and its directed comparison."""
+    require_legal_base(n)
+    t = n.bit_length().bit_length()
+    grid = 1 << ((t + 1) // 2)
+    slope = 1 + Fraction(t * t, grid)
+    bits = 2 * t + 64
+    precision = bits + 8
+    tolerance = Fraction(1, 1 << bits)
+    rulers = ruler_bounds(n, precision)
+    while any(hi - lo > tolerance for lo, hi in rulers):
+        precision *= 2
+        rulers = ruler_bounds(n, precision)
+    ratios = divisor_ratios(n)
+    midpoints = [(lo + hi) / 2 for lo, hi in rulers]
+    edges = chord_edges(ratios, midpoints, slope, grid)
+    if edges is None:
+        return None, "uncertified", []
+    weights_a, weights_b = (edge_weights(*edge) for edge in edges)
+    status, bounds = check_comparisons(ratios, rulers, weights_a, weights_b, bits)
+    return edges, status, bounds
 
 
 def main():
@@ -129,6 +189,8 @@ def main():
     reader.add_argument("n", type=int)
     for option in ("--a", "--b"):
         reader.add_argument(option, nargs=3, required=True, metavar=("LEFT", "RIGHT", "WEIGHT"))
+    proposal = modes.add_parser("propose", help="construct and verify one pair of dyadic edges")
+    proposal.add_argument("n", type=int)
     calibration = modes.add_parser("calibration", help="replay the fixed boundary example at n=5040")
     for mode in (reader, calibration):
         mode.add_argument(
@@ -141,6 +203,15 @@ def main():
             edge_b = (0, 1, Fraction(145, 4096))
             status, bounds = _compare(5040, edge_a, edge_b, args.bits)
             print("Out-of-domain calibration at n=5040")
+        elif args.mode == "propose":
+            edges, status, bounds = propose(args.n)
+            if edges is None:
+                print("uncertified (degenerate chord)")
+                return
+            for label, (left, right, weight) in zip(("a", "b"), edges):
+                print(f"--{label} {left} {right} {weight}")
+            if status != "certified":
+                status = f"uncertified (candidate {status})"
         else:
             edges = [(int(left), int(right), Fraction(w)) for left, right, w in (args.a, args.b)]
             status, bounds = verify(args.n, *edges, args.bits)

@@ -131,6 +131,7 @@
   - [G.8 霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 S 弧与外半圆的同耗时原生读数](appendix-g-s-arc-common-native-readout.md)
       - [八分球路径的分段时钟与素数读数](appendix-g-octant-path-clock-readouts.md)
+      - [零 π S 弧接点的精确校准](appendix-g-s-arc-junction-calibration.md)
     - [G.8.2 原生总体校准的稳定性](appendix-a-native-population-stability.md)
       - [完整观察者商上的配对锐容差](appendix-a-native-observer-normalizer.md)
     - [G.8.3 从总体记录标定原生钟的增益与权重](appendix-g-native-population-clock-calibration.md)
