@@ -47,7 +47,7 @@ $$
 
 <a id="mirror-arc-qomega-zero-phase-density"></a>
 
-**把配对黎曼零点作为观察轴的方位，哪一种读数保留素数幂信号？** `MODEL / ARGUED` 沿用[有理弧的二槽切割](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-arc-purity-clock)。由经典 RH [@thm-ou-ch03-imported-rh] 的[冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)，配对非平凡零点可写为 $\rho=1/2\pm i\gamma$。固定 $x>1$，在 $0<\gamma\le Y$ 的 $N=N(Y)>0$ 个正纵标中按重数均匀抽取，再等概率选正负号。令 $\phi=\pm\gamma\log x$。于是 $x^{\rho-1/2}=e^{i\phi}$ 的模恰为一。第二切面的布洛赫轴取为 $(R\cos\phi,R\sin\phi,c)$，仍从坐标纯态出发。记 $M_k=N^{-1}\sum_\gamma\cos(k\gamma\log x)$。丢弃测量读数与相位标签后，二槽平均态的布洛赫向量为 $(cRM_1,0,c^2)$。于是
+**把配对黎曼零点作为观察轴的方位，哪一种读数保留素数幂信号？** `MODEL / ARGUED` 沿用[有理弧的二槽切割](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-arc-purity-clock)，以书中引用的经典 RH 为输入。固定 $x>1$，在 $0<\gamma\le Y$ 的 $N=N(Y)>0$ 个正纵标中按重数均匀抽取，再等概率选正负号。令 $\phi=\pm\gamma\log x$。此时 $x^{\rho-1/2}$ 在单位圆上。第二切面的布洛赫轴取为 $(R\cos\phi,R\sin\phi,c)$，仍从坐标纯态出发。记 $M_k=N^{-1}\sum_\gamma\cos(k\gamma\log x)$。丢弃测量读数与相位标签后，二槽平均态的布洛赫向量为 $(cRM_1,0,c^2)$。于是
 
 $$
 \langle X\rangle=cRM_1,\qquad \mathcal P=\tfrac12(1+c^4+c^2R^2M_1^2).
