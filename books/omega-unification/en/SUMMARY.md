@@ -142,6 +142,7 @@
     - [Octant gate addresses, spherical area and Landau boundaries](appendix-g-octant-gate-area.md)
       - [Section measurements and Berry phase at the prototile throat](appendix-g-prototile-throat-readouts.md)
         - [Observer settings for the bilateral prototile register](appendix-g-prototile-observer-readouts.md)
+        - [Reference frames, memory and rational clocks](appendix-g-prototile-reference-clocks.md)
     - [Recovering axial budgets from native transverse probes](appendix-a-native-calibration-inversion.md)
   - [G.9 Actual Arc-Body Registration and Tangent Transport](appendix-a-actual-body-transport.md)
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)
