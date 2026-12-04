@@ -78,6 +78,8 @@ $$
 
 <a name="prop-klein64-half-retention-field"></a><a name="pf-klein64-half-retention-field"></a><a name="prop-klein64-seven-slot-hasse"></a><a name="pf-klein64-seven-slot-hasse"></a>在半保留率下，给每个带标号实分支取上述投影分组确定的有理代数模型。按闭点次数的最大公约数计，**672 个模型的算术指数为二，49,937 个为一**。在这些实分支中有有理代表的数目是 $49\,905$ 或 $49\,921$，取决于无对称限制的七槽秩三投影是否有有理点。有三循环对称的固定层在每个完备化上都有点，却无有理点。[指数公式、代表域与局部到整体反例](appendix-j-s03-s01-klein64-arithmetic-index.md#sec-klein64-arithmetic-index)
 
+一般七槽问题还可化为一个固定的整数度量。标准三维点积只容许特定槽数，七槽需要考察平方长度 $x^2+7y^2+7z^2$。[三维整数紧标架与七槽归约](appendix-j-s03-s02-ternary-integer-tight-frames.md#sec-ternary-integer-tight-frames)
+
 ### 六种读法共用的闭合帧 {#klein64-common-readout-fixed-points}
 
 以 $A$ 表示六种行列读法共用的实密度表。先取 $\eta=0$，闭合帧 $A=P/k$，其中 $P$ 是秩 $k$ 的正交投影。共读条件 $A_{0i}=A_{ii}$ 给出 $\sum_i P_{0i}=k$。记 $s=\sum_{i=0}^7 e_i$，由于 $2P-I$ 是正交矩阵，$2k-1=\langle s,(2P-I)e_0\rangle\le\sqrt8$，故 $k=1$。十六个子空间等幅纯态都在平方归一化下不变。[子空间纯态的分类](ch14-s02-pauli-syndromes.md#sec-pauli-syndrome-parity)

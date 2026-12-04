@@ -305,7 +305,7 @@ $$
 
 <a id="mirror-arc-qomega-octarcon-fixed-diagonal"></a>
 
-[八槽喉道模型](#mirror-arc-qomega-klein64-exact-denominator)中，给定各槽非负布居 $d_i$，假定至少一项为正，并限制在正布居支撑上。令 $K$ 的对角元为 $1$、非对角元为 $0<c\le1$，一拍为 $Q(X)=(K\circ X)^2$。《量子计算的几何直觉》附录 J.3“有效权重”一节定义的有效权重 $G(X)=\lim_n(\operatorname{Tr}Q^n(X))^{1/2^n}$ 决定不相干直和块的胜负。对固定布居的所有实半正定矩阵，权重恰好取遍 $[\max_i d_i,G(H)]$，其中 $H=vv^\top$，$v_i=\sqrt{d_i}$。达到上端的恰是秩一补全，可对每个槽独立改变符号。
+`MODEL` [八槽喉道模型](#mirror-arc-qomega-klein64-exact-denominator)中，给定各槽非负布居 $d_i$，假定至少一项为正，并限制在正布居支撑上。令 $K$ 的对角元为 $1$、非对角元为 $0<c\le1$，一拍为 $Q(X)=(K\circ X)^2$。《量子计算的几何直觉》附录 J.3“有效权重”一节定义的有效权重 $G(X)=\lim_n(\operatorname{Tr}Q^n(X))^{1/2^n}$ 决定不相干直和块的胜负。`ARGUED` 对固定布居的所有实半正定矩阵，权重恰好取遍 $[\max_i d_i,G(H)]$，其中 $H=vv^\top$，$v_i=\sqrt{d_i}$。达到上端的恰是秩一补全，可对每个槽独立改变符号。
 
 二阶主子式给出逐项界 $|X_{ij}|\le H_{ij}$。乘积的三角不等式将上界传到每一拍。若 $X$ 的秩大于一，至少一对格拉姆向量不共线，该位置的不等式严格。由于 $K\circ H$ 在支撑上各项为正，第一次平方使一整行和一整列出现严格差距，第二次平方使所有项出现差距。因此对某个 $\alpha<1$ 有 $|Q^2(X)|\le\alpha Q^2(H)$，由齐次性得 $G(X)\le\alpha^{1/4}G(H)$。对角矩阵给出下端。这个迹乘积在对数尺度上有一致尾界 $2^{-n}\log m$（$m$ 为支撑大小，状态先归一），故沿连接两端的线段能取得中间每个值。
 
@@ -313,7 +313,7 @@ $$
 
 <a id="mirror-arc-qomega-octarcon-first-refresh-position"></a>
 
-在[共用与重抽的原胞实验](#mirror-arc-qomega-octarcon-spectral-basin-switch)中，用归一的等幅纯态初始化双槽。设共用高度的乘子为 $1$，独立重抽时为固定的 $0\le r<1$。在相同的采样顺序上改变单槽参照权重，胜负切换时的初始质量比就是双槽有效权重 $W$。设最初连续 $k$ 拍共用，下一拍首次重抽。令 $A=g(r)$ 为从纯态起每拍重抽的权重，$B=(1+r)/2$。则
+`MODEL` 在[共用与重抽的原胞实验](#mirror-arc-qomega-octarcon-spectral-basin-switch)中，用归一的等幅纯态初始化双槽。设共用高度的乘子为 $1$，独立重抽时为固定的 $0\le r<1$。在相同的采样顺序上改变单槽参照权重，胜负切换时，单槽初始质量与双槽初始总质量之比就是双槽有效权重 $W$。设最初连续 $k$ 拍共用，下一拍首次重抽。令 $A=g(r)$ 为从纯态起每拍重抽的权重，$B=(1+r)/2$。`ARGUED` 则
 $$A^{2^{-k}}\le W\le B^{2^{-k}}.$$
 每个共用前缀拍把纯态投影平方成自身，后续权重取一次平方根。首次重抽之后，全重抽的尾序给下端，因为每拍的双槽质量及未归一相干量都随乘子非减；全共用的尾序由连续矩阵平方选取最大本征值，给上端。全程共用时 $W=1$。
 
@@ -423,8 +423,8 @@ $$9+\#\left\{S\subseteq\{1,\ldots,6\}:\sum_{i\in S}w_i=W/3\right\}$$
 
 <a id="mirror-arc-qomega-octarcon-three-loop-readout"></a>
 
-在[《量子几何》§30.10 的整数射线细分](https://github.com/the-omega-institute/trureturing-books/blob/6e8f6d79fb/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)中，沿同一角点 $(1,0,0)$，在前三层分别取其余两个顶点方向为 $(k,1,0),(k,0,1)$ 的球面三角形，$k=1,2,3$。沿短大圆弧正向平行移动切向标架。顶角为直角，另两角 $\psi$ 满足 $\cos\psi=k/\sqrt{2k^2+1}$。球面角盈给出旋转因子 $z_k=(2k\sqrt{k^2+1}+i)/(2k^2+1)$。顺走或逆走这些闭路，终点均相同。有向终端标架却精确读回各层的净绕数 $n_k$，因为测得的相位 $Z=\prod_k z_k^{n_k}$ 能分别解出每个指数。
+`MODEL` 在[《量子几何》§30.10 的整数射线细分](https://github.com/the-omega-institute/trureturing-books/blob/6e8f6d79fb/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)中，沿同一角点 $(1,0,0)$，在前三层分别取其余两个顶点方向为 $(k,1,0),(k,0,1)$ 的球面三角形，$k=1,2,3$。沿短大圆弧正向平行移动切向标架。`ARGUED` 顶角为直角，另两角 $\psi$ 满足 $\cos\psi=k/\sqrt{2k^2+1}$。球面角盈给出旋转因子 $z_k=(2k\sqrt{k^2+1}+i)/(2k^2+1)$。顺走或逆走这些闭路，终点均相同。有向终端标架却精确读回各层的净绕数 $n_k$，因为测得的相位 $Z=\prod_k z_k^{n_k}$ 能分别解出每个指数。
 
 令 $K=\mathbb Q(i,\sqrt2,\sqrt5)$，$F_k=\mathbb Q(i\sqrt{k^2+1})$，$w_k=z_k^2\in F_k$。固定 $F_k$ 的四个自同构对其余每一 $w_j$ 恰有两个保持、两个取倒数，故 $N_{K/F_k}(Z^2)=w_k^{4n_k}$。在 $p=3,3,19$（分别对应 $k=1,2,3$）处选取 $i\sqrt{k^2+1}\equiv k\bmod p$ 的分裂素理想，赋值按 $v(p)=1$ 归一。$w_k$ 的分母为 $(2k^2+1)^2$，分子在该处余 $-4$；三个范数的赋值因而分别是 $-8n_1,-16n_2,-8n_3$。这说明净绕数不同必然得到不同的精确标架；净绕数相同的不同顺序则给出同一标架。
 
-如果两条候选路线的绕数差是 $h\ne0$，记 $D=3^{|h_1|}9^{|h_2|}19^{|h_3|}$，$U=\prod z_k^{h_k}$。$D(U-1)$ 为非零代数整数，$U$ 的八个共轭的模均为一。把 $U$ 与复共轭的一对从范数中提出，得到弦距 $|U-1|\ge1/(8D^4)$。对于这对候选路线，弦距误差严格小于 $1/(16D^4)$ 即可辨别；无界绕数之间没有统一的正间距。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7419310976)
+如果两条候选路线的绕数差是 $h\ne0$，记 $D=3^{|h_1|}9^{|h_2|}19^{|h_3|}$，$U=\prod z_k^{h_k}$。$D(U-1)$ 为非零代数整数，$U$ 在 $K$ 的八个嵌入下的像都具有单位模。把 $U$ 与复共轭的一对从范数中提出，得到弦距 $|U-1|\ge1/(8D^4)$。对于这对候选路线，弦距误差严格小于 $1/(16D^4)$ 即可辨别；无界绕数之间没有统一的正间距。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7419310976)
