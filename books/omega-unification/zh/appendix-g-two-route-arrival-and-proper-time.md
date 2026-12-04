@@ -218,6 +218,16 @@ $$
 $$
 一段时为 $1$，两段和三段时均为 $3/4$。普通双侧共轭使 $q$ 与 $-q$ 给出相同的指针变换，只有另行标定的提升及其参考才定义这里要推测的正负。
 
+<a id="ou-ordered-three-packet-cycle"></a>
+
+**等时比较环上的有向三包读数。** `MODEL` 沿用实际边界上的折行路线 $\Gamma_1,\Gamma_2$ 和双钟标定，另取 $f(a)=181r/199$。余弦界给出 $0<a<1/5$，在实际积分区间 $[-a,0]$ 上 $f\ge181r/199>0.9r$，故方位角被积函数至多为 $100/(9r\sqrt{62})<7$，故 $b<14/5<\pi$。由输运公式得 $e^{iJ}=(32039+6840i)/32761$。先给两路接上逆行的 $\Gamma_1$，再共同走一圈 $\Gamma_2$ 去、逆 $\Gamma_1$ 回。两条复合路线每圈的到达时刻与累积固有时分别相等，标架转角分别为 $J$ 与 $2J$。以经典 RH 为输入，按重数等权抽取不超过 $23$ 的正零点纵标，取整数部分为圈数 $n$。前两个单零点给出等权的 $14,21$ 圈。[实际边界的双钟和比较环](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [低零点计数与包围](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+在 Rallis 单射性适用的共同等级取两条独立提升，按 Petersson 内积正交归一为 $e_0,e_1$。假设可相干制备三个有序包位、将输运转角传给相位，并按玻恩规则测量。令 $a_z=(e_0+ze_1)/\sqrt2$，制备 $e_0\otimes a_\alpha\otimes a_{\alpha\beta_k}$。两个相位臂共用抽样和单位相位 $\alpha$，后者可随纵标变化。第 $k$ 路的参考臂、信号臂每圈分别施加 $J$ 与 $k(J+\epsilon)$，所以 $\beta_1=e^{in\epsilon}$、$\beta_2=e^{in(J+2\epsilon)}$。$\epsilon$ 是两路共用的固定每圈失谐。测量只读包态，纵标、圈数和可推断圈数的累计钟读数都隐去。[theta 提升及 Rallis 内积](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
+
+`ARGUED` 记 $D=\mathbb E(\beta_1-\beta_2)$。对共同对角相位取平均，只留下 $|001\rangle$、$|010\rangle$ 间的两个共轭非对角差，系数为 $D/4$ 及其共轭。再对相位臂交换取平均，系数变成 $\operatorname{Re}D/4$。此时若 $\operatorname{Re}D=0$，所有同时对共同酉标架与两臂交换不变的测量都给出同一分布。保留臂序时，测量 $C(x\otimes y\otimes z)=y\otimes z\otimes x$ 的谱投影。$C$ 的期望为 $(1+\beta_k)/4$，故特征值 $e^{2\pi i/3}$ 的结果概率在两路的差为 $(\sqrt3\,\operatorname{Im}D-\operatorname{Re}D)/12$。
+
+令 $t=\tan(\epsilon/2)$，以 $e^{i\epsilon}=(1+it)^2/(1+t^2)$ 计算相位。$\operatorname{Re}D$ 在 $t=0.0347$ 为正，在 $t=0.0349$ 为负，连续性给出区间内的精确相消点。上述循环概率差在整个区间大于 $0.13$，在相消点约为 $0.13963$（`NUM`）。若保留圈数，两个条件实部差异号，交换读数也能辨路。在具体自守等级实现相位传递和循环测量仍是仪器模型的条件。[相消区间、谱投影和数值界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330742678)
+
 接续阅读[固定耗时下的闭合门字](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops)。
 
 先由终点读数反演两段推进，再从瞬时转向过渡到光滑操纵的时限。 [重逢中的标架输运与光滑转向](ch03-lorentz-reunion-and-smooth-steering.md)
