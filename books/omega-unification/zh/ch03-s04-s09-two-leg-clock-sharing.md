@@ -226,6 +226,30 @@ $$
 
 上文的端点中点位于 $K$ 内，又在单个偏移和一张表的可达均值集之外。它的单点矩形因而无法精确拟合，也不存在能统一严格分离的权重。判据适用于固定的首对命令，且每个非首格的激活时刻都至少晚 $4b$。这些格在整个偏移窗口内休眠，其中至少一格可承接剩余质量。若读数来自有限抽样，矩形须在经核验的误差事件上同时包含两条扣除背景后的总体均值。 [端点凸包与统一分离](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetHull.attainable_hull_and_uniform_separation)
 
+**矩形无法拟合时，多少段证据就够？** 沿用同一个首对命令，令 $x_h$ 为第一均值的观测上限。取分点
+$$
+t_0=\min\!\left(3d,\max\!\left(d,\operatorname{arsinh}(x_h/J)\right)\right).
+$$
+在 $[d,t_0]$ 和 $[t_0,3d]$ 上各用一个带符号权重向量即可，两段都包含分点。
+
+第一坐标范围不相交时，第一坐标加上合适的符号即可分离全窗。若在第一坐标重叠区上，矩形位于下方射线之下，则可用带符号的第二坐标或下方射线斜率做统一检验。余下情形中，矩形严格高于截取后的第一上限处的可达第二均值上界。如果 $x_h$ 达到或超过最后一个满质量第一读数，只需检验第二坐标。如果 $x_h$ 不超过首个满质量第一读数，只需采用首端点射线的斜率。
+
+在内部分点情形，写 $V(t_0)=(x_h,y_0)$，则 $y_0<y_l$。在前段内，第二响应随偏移递增，任一允许质量给出的第二均值至多为 $y_0$，可取权重 $(0,1)$。在后段内，两条响应之比至多为 $y_0/x_h$，可取权重 $(-y_0/x_h,1)$。这时每个可达均值的带符号和都非正，而矩形中每点的带符号和至少为 $y_l-y_0>0$。公式适用于首格正钟率、正偏移半径、固定首对命令、一个共同偏移和一张非负单位质量表。每个后续激活都至少晚 $4b$，且至少有一个休眠格。若使用抽样读数，须在经核验覆盖两条扣除背景后的精确总体均值的矩形上应用检验。
+
+三角形判据决定能否统一成一组权重。不可拟合的矩形与三角形相交时，需要两段证据。 [两段分离证据](lean:D5/S3/Geometry/ProbabilityTransport/ClockCertificateCover.disjoint_box_has_two_interval_certificates)
+
+**已有两个格子激活时，两段证书还够吗？** 取钟率 $6$ 与 $1$、单位增益，两个命令相隔 $h=\log(5/4)$。用 $z=e^{T+u}$ 表示共用偏移。取 $L=201/100$、$U=83/40$、$R=47/20$，再置 $T=(\log R+\log L)/2$、$b=(\log R-\log L)/2$。于是 $z$ 遍历 $[L,R]$。由于 $L>2$，慢格在第一个命令处已经激活。对于钟率 $n$，置 $f_n(z)=z^n/4-z^{-n}$、$V_n(z)=(f_n(z),f_n(5z/4))$。另有一格休眠时，同一张单位质量表给出固定偏移三角形 $\operatorname{conv}\{0,V_1(z),V_6(z)\}$。
+
+置 $M=(5/4)^6$，观测矩形取单点 $r=(16,16M+3/40)$。在坐标 $(x,y-Mx)$ 中，每个固定偏移的三角形在 $x=16$ 处的竖截面都低于 $r$。慢格顶点一直在截面左侧，快格顶点一直在右侧。快格射线在截面处的高度小于 $3/40$。连接两个顶点的弦与 $r$ 的高度差，清去正分母并按 $t=z-2$ 展开后，由 $160-1800t+19000t^2>0$ 从下方约束。该不等式在整个闭窗内成立。
+
+允许顶点取自不同偏移时，截面会改变。点 $r$ 同时属于
+$$
+\operatorname{conv}\{0,V_1(L),V_6(U)\},
+\qquad
+\operatorname{conv}\{0,V_1(U),V_6(R)\}.
+$$
+两个三角形都可以在 $x=16$ 处用有理算术比较高度。点 $r$ 位于快格射线之上、弦之下。坐标 $U$ 对应的偏移是 $u_*=\log U-T$。分点在 $u_*$ 处或右侧时，左段包含第一个三角形的各顶点。分点在 $u_*$ 左侧时，右段包含第二个三角形的各顶点。若有一个线性泛函能在相应整段上严格分离 $r$，它也必须严格分离该三角形与 $r$，与凸包归属矛盾。这组钟率和命令适用于抽象双活跃格模型。若要应用到指定素数窗，须核对两个活跃响应及承接余量的休眠格。[双活跃格反例](lean:D5/S3/Geometry/ProbabilityTransport/TwoActiveClockCertificateRefutation.result)
+
 首素数窗口中，每个配对系数随偏移的变化量至多为偏移差的两倍。把判据中的 $\tau$ 换成 $\tau+2h$，同一组权重便排除所有满足 $|v|\le 10^{-10}$ 且 $|v-u|\le h$ 的偏移 $v$，其中 $|u|\le 10^{-10}$ 且 $h\ge0$。若中心无相容表，取原不等式的最小严格余量 $g>0$，可用 $h=g/(1+2\sum_i|y_i|)$。这里允许零格和允许区间的端点。有限样本读数须满足前述均值误差事件。要对具体历史计算排除区间，还需对系数和读数有足以核对严格不等式的数值界。 [偏移排除](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.separates_excludes_near) · [正半径](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_has_radius) · [配对系数界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.paired_command_bounds) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/be8512baba27d9f8e25fe03e0a50b884775c5661/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.md)
 
 **能否用同一组权重直接检验整个区间？** 固定各配对命令与权重。对某格 $j$，每条命令在整个允许窗口内要么始终激活该格，要么恒给零。把激活项的双曲正弦展开后，该格的带符号总响应是 $A_j e^{s_j u}+B_j e^{-s_j u}$，其中系数由命令与权重确定。要在闭区间上验证同一证据，逐格检查两端点。若 $A_j,B_j<0$，且 $\log(B_j/A_j)/(2s_j)$ 在区间内，还要检查该驻点。这些候选点包含该格的最大响应，因此逐格最大值加上误差盒项小于带符号观测，就是这组权重在整个区间严格分离的充要条件。 [指数响应的最大值](lean:D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.exp_score_has_endpoint_or_stationary_max) · [整段判据](lean:D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.paired_certificate_iff_candidates)

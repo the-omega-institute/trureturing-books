@@ -193,6 +193,8 @@ $$
 
 当每个读数允许独立的绝对误差 $\delta$ 时，保证区分的精确条件是 $\delta<E/2$。达到等号时，两条极端曲线的逐点中值在整个窗口都同时符合两种模型。固定窗口总宽时，$\coth$ 在正半轴上严格凸，故 $a=b=d$ 提供最高的容许误差 $J\tanh(\eta d/2)/(4\eta)$，正好是上面的三点阈值。这里的观测模型只校准局部背景，窗外的全局谱信息还可约束两个自由系数。
 
+若允许两路各自拟合原点分布，可用[两条带标签的有限谱读数](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height)控制辨路余量所需的截高。
+
 **用三次 Mellin 读数辨认正交折行。** `MODEL` 取法向内积为 $24/25$ 和 $23/41$ 的两条正交弧腿。折行与直达弧共用终点和法向对数钟总量 $L_*=\log(1025/552)$。第一条弧腿在 $\ell=\log(25/24)$ 处结束，直达弧则在累计钟读数为 $L_*/2$ 处取标记。将两处钟读数之差的十分之一校准为滞后步长 $s=(L_*/2-\ell)/10=\log(984/575)/20$。以 $\sigma=0$ 表示直达，以 $\sigma=\pm1$ 表示两种折行编码。[正交接合的有理法向](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
 
 由 [@thm-ou-ch03-imported-rh]，用临界线上的纵坐标组成 $X(t)=\sum_{|\gamma|\le8192}\operatorname{sinc}^{6}(\gamma/40)\cos(\gamma t)$，取两种符号并计重数，$\operatorname{sinc} x=\sin(x)/x$ 在零点连续延拓。令 $Z=X(0)$。预设 $c_0=\log 2-1/1000$，依次读取 $X(c_0+\sigma s+e+js)/Z$（$j=-1,0,1$）。每份记录可有独立的原点误差 $e$（$|e|\le1/100$）、常偏置与增益向量，三次读数共用这组参数，增益向量的欧氏范数至少为 $g_0>0$。
@@ -449,9 +451,7 @@ $$
 
 `ARGUED` 取误差上限 $7\pi/(2Z_T)$。三份计数的分布相同要求消去一次和三次余弦矩，五份计数还要求消去五次。一次矩的目标为零时，归一化的三次和五次抵消量 $(z_3,z_5)$ 在极限中须满足 $|z_5|\le 1-z_3^2$。由[显式公式](#clock-ou-native-rectangle-prime-slopes)得到此处的目标 $z_j=(2^j-1/[2^j(2^{4j}-1)])/(7j)$。两个目标约为 $0.38095$ 和 $0.91429$，各自都小于一，但 $z_3^2+z_5\approx1.05941$。因此 $T$ 充分大时，三份计数可完全重合，五份计数仍能分辨路线。使五份计数重合的最小误差上限乘以 $Z_T/\pi$ 趋于 $3.68273\ldots$。[素数幂校准与计数证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332242932)
 
-<a id="ou-waist-six-click-sign-compression"></a>
-
-在等长腰面路线的六次点击实验中，计数和有向标签给出一个符号位。两路具有相同正相位矩 $m=\mathbb E\cos(4\pi d)$ 时，此位保留单组的全部总变差。当允许制备的矩下确界 $m_0>0$ 时，两组的相同位串已可能支持相反的最优判决。在 $m_0\downarrow0$、$nm_0^2\to\lambda\in(0,\infty)$ 的极限，达到相同最坏判错率所需的独立组数 $n$ 用完整读数可少约 29%。[制备、似然比与样本数推导](appendix-a-waist-design-corrections.md#ou-waist-six-click-repeated-test)
+<a id="ou-waist-six-click-sign-compression"></a> 在等长腰面路线的六次点击实验中，计数和有向标签给出一个符号位。两路具有相同正相位矩 $m=\mathbb E\cos(4\pi d)$ 时，此位保留单组的全部总变差。当允许制备的矩下确界 $m_0>0$ 时，两组的相同位串已可能支持相反的最优判决。在 $m_0\downarrow0$、$nm_0^2\to\lambda\in(0,\infty)$ 的极限，达到相同最坏判错率所需的独立组数 $n$ 用完整读数可少约 29%。[制备、似然比与样本数推导](appendix-a-waist-design-corrections.md#ou-waist-six-click-repeated-test)
 
 也可以用一次交换实验辨认中点是否重抽纵坐标。两臂各走两种闭路一次，顺序相反，所以总钟时相等。两种闭路各自的钟时不同，产生的半程点击概率为 $p$。在共享半程参考、独立重抽概率为 $r$ 且仪器无额外相位漂移时，完整交换的点击概率为 $2r p(1-p)$。一旦 $0<p<1$，这两个读数便确定 $r$。 [交换两半程后测量中点重抽概率](appendix-g-native-phase-readouts.md#ou-midpoint-ordinate-redraw-echo)
 

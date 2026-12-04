@@ -105,6 +105,8 @@ $$
 
 若精确取 $Hh=L/(\pi\log2)$，首项相消。将 $\log H=L+\log L-\log(\pi\log2)$ 代回带外质量，可得 $L^2\rho_H/\log L\to\log2$，故临界设定最终也给出锐角。这些比较共用相同的采集时长和滤波前的终点相位律，增量夹角测出了选择不同零点高度的效应。
 
+当每条路径都能拟合自己的原点分布时，两条标定读数仍可用差值的符号区分路径。所需的截断高度由要保证的增益前裕量决定。[两行读数的高度界与构造](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height)
+
 从仪器读数反推钟速分布，需要测多少种截断？在任意开区间内精确扫描 $C(\lambda)=\mathbb E[UK(\lambda U)]$，即可由其导数恢复速率的余弦变换，进而确定有界正速率的分布。只在预先选定的有限多个截断处取值，仍有不同的均值为一的速率分布给出相同读数。[反演推导与四速率算例](appendix-c.md#sec-ou-cutoff-rate-inversion)
 
 ## 共用纵标与独立重抽 {#cutoff-shared-ordinate}
@@ -187,6 +189,18 @@ $$
 $$
 
 下界常数依赖标记分配。例如在三维标记空间中，把某个高度以上的标记全放在与有限前缀正交的同一射线上，极限系数就按该尾部的质量缩小。若两个名义时延各偏离至多 $\eta q$ 且 $2\eta<1-r$，单调性保留至少 $P((1-\eta)q)-P((r+\eta)q)$ 的概率差。若每个总体概率的报告还有绝对误差半径 $e$，两个闭报告区间恰在实际概率差大于 $2e$ 时分离。有限样本的抽样误差另计。[计重零点计数](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [有限算例与全谱推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315154145)
+
+### 加权余数报告怎样恢复带符号谱权？ {#ou-twelve-bin-signed-spectral-weights}
+
+**模型与手工推导（`MODEL / ARGUED`）。** 一条记录中的路线比特和参考比特分别有 $R$、$F$ 次成功。例如 $(R,F)=(5,4)$ 和 $(7,2)$ 的总数同为九，加权总数 $R+2F$ 模十二却分别为一和十一。对三块共用一个纵标的制备，这样区分两类计数足以恢复十个带符号权重。
+
+由经典黎曼猜想 [@thm-ou-ch03-imported-rh] 和凯莱判据 [@thm-ou-ch03-fejer-gap]，取 $Z=4\gamma^2/(1+4\gamma^2)$。按已知概率 $\mu_\gamma=m_\gamma/[\lambda_1(\gamma^2+1/4)]$ 抽取互异正纵标 $\gamma$，其中 $m_\gamma$ 是解析重数，$\lambda_1$ 是第一 Li 系数。控制量 $c(Z)$ 的绝对值至多为一，支撑在大于 $14$ 的前十个互异正纵标上，不要求单根。待恢复的是 $w_i=\mu_{\gamma_i}c(Z_i)$。[Li 权的归一化](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
+
+每条记录的三个六位块共用 $Z$、均匀抖动 $J\in[-1,1]$ 和离散钟变量 $Y$，三者独立。置 $b=1/1000$、$d=9/250000$、$r=\sqrt3/2$、$M=4r-2$，并令 $p=Z(b+dJ)$、$e=dZ$。每块的两个参考比特均值为 $p\pm\sqrt{1+r}\,e$。一次转弯模型的两个路线比特对都取均值 $p$ 和协方差 $-re^2$。两次转弯模型的两对均值分别为 $p+e,p-e$，协方差分别为 $(r-M)e^2,re^2$，当块符号 $\sigma_i=-1$ 时互换这两个协方差。三块符号的条件概率为 $(1+c(Z)\sigma_1\sigma_2\sigma_3)/8$。给定共用变量和符号，各比特对和各参考比特独立。这些探测律可以赋给等长、同速的腰球面路线。[腰球面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+钟变量 $Y$ 取 $-1/2,2$，概率分别为 $4/5,1/5$。记 $s=1-2b$、$T=2h/s$、$a=b+s(TY+KT^2)/2$。以概率 $f=a(1-Z)/(1-2aZ)$ 条件独立地翻转每位。在充分小的已知 $h>0$ 下，这给出合法的翻转概率。令 $x_i=sZ_i/(1-2bZ_i)$、$K_*=35-18\sum_i x_i$，限制 $|K-K_*|\le1$。报告保留翻转后的总体均值 $\mathbb E[(R+F)/18]$ 和 $(R+2F)\bmod 12$ 的总体分布。均值与 $c$ 无关，对 $K$ 的导数为正且为 $\Theta(h^2)$，所以反求 $K$ 的最坏误差增益为 $\Theta(h^{-2})$。
+
+取 $R+2F$ 模十二，归一化后的直方图在整个钟标定区间都能区分十个谱权。至多十档时缺少独立坐标，若保留同一均值，十一档的每种固定整数线性余数编码都在区间内某个标定值失秩。[十二档加权余数的秩与误差](appendix-d-agreement-counts-and-height-reuse.md#ou-twelve-bin-signed-spectral-weights-rank)
 
 ## 三次曝光能否消去随时间漂移的相位零点？ {#ou-exposure-affine-phase-calibration}
 
@@ -300,6 +314,22 @@ $$
 <a id="ou-exposure-double-delay"></a>
 
 `CERT` 这个方差可由素数侧核算。令 $t=2s_*=\log 64+v$，其中 $0.04178<v<0.04180$。窗内仅有两个素数幂 $64$ 与 $67$。取[三角窗 $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，则 $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$。取 $\eta=1/20$、$H(i/2)=8(\cosh(\eta/2)-1)/\eta$，用 $\eta A(t+\eta)$ 与 $\eta A(t-\eta)$ 夹住背景的积分项，再用上面的截断质量及尾界夹住 $Z$，得到 $-0.0471<F(t)<-0.0466$。故方差分子小于 $1.000005$。例如做 $100$ 次独立试验，若以 $U_{100}\ge0.04382$ 判定有复用，单侧切比雪夫不等式给出纯重抽下误报概率至多 $5\%$。这个判据使用准确的窗零点以及三次曝光的理想复读数。
+
+### 同一零位的两次折叠曝光 {#ou-two-folded-exposures-independent-origin}
+
+**模型与手工推导（`MODEL / ARGUED`）。** 直接读取短弧距离会消去两臂的共用零位。若每臂先读相对于零位的无向夹角，两次曝光能否分离两种制备就取决于零位怎样选取。[共用零位的短弧距离](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+由 [@thm-ou-ch03-imported-rh]，取前五个互异正纵标 $\gamma_j$，以 $14.134725142,21.022039639,25.010857580,30.424876126,32.935061588$ 为中心、半宽 $3\times10^{-9}$ 的包围区间为输入。令 $\theta_j=2\arctan(1/(2\gamma_j))$、$X_j=(1+4\gamma_j^2)^{-1}$。取 $v_1=0$，其余 $v_j=1/\prod_{2\le k\le5,\ k\ne j}(X_j-X_k)$，再令 $p_j,q_j=1/5\pm v_j/(24\sum_k|v_k|)$。插值使两种制备的 $X_j$ 矩至二阶一致，因而前两阶 Li 型均值 $2(1-\mathbb E\cos(n\theta))$ 一致。可将这两种制备分别赋给等长同端点的一转、两转腰球面路线。[正纵标的区间证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [腰球面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+独立抽四个带公平符号的相位 $\pm\theta_j$，前两抽之差为 $a$，后两抽之差为 $b$。两臂均加上零位 $\phi$，第一曝光用 $F(t)=\arccos(\cos t)$ 折叠角度。第二曝光给两臂再加同一固定倾角后折叠。置 $\eta=0.001895$ 弧度、$r=4\eta$、$m=2\theta_1+\theta_2+\theta_3$、$J=3\theta_1+\theta_2$。在 $p,q$ 下的固定倾角分别为 $m,J-r$，均不写进报告。每个标量允许绝对值至多为 $\eta$ 的误差，可依赖抽样与零位。将每次曝光的含误差读数排序，保留两次曝光的先后。
+
+一组洁净曝光的排序读数记为 $(u,v)$。由它可得到未标记的两数 $v-u$ 与 $\min(u+v,2\pi-u-v)$，它们正是间距 $\ell=|a-b|$ 和中心 $\phi+(a+b)/2$ 到 $\pi\mathbb Z$ 距离的两倍。要使两个洁净记录的误差盒相交，对应标量至多相差 $2\eta$。因此这两数在排序后总共至多变化 $r$。两种间距若相差超过 $r$，就只能同对方的倍中心距离交换。在两次曝光中作此交换，要求 $|\ell-(J-r)|+|k-m|\le r$，其中 $k$ 是 $q$ 侧间距。特别地，$\ell=J$ 能在误差盒恰接触时匹配 $k=m$。
+
+两边都能看过抽样再选零位时，报告可同律。令 $A=(p_2-q_2)/250>0$、$H=2\theta_1+2\theta_2$、$K_j=3\theta_1+\theta_j$。从 $p$ 到 $q$，给 $J\to m$ 配质量 $A$，给 $H\to K_5\to K_4\to K_3\to m$ 的每个配对各配 $2A$。前三个相邻差小于 $r$，$K_3\to m$ 可用上述交换。剩余质量用间距差至多 $r$ 的分位数耦合。对每对记录，选使误差盒相交的零位，再取两个洁净读数的逐项中点，即得共同报告。
+
+若只要求 $p$ 的零位独立于四次抽样，情况就变了。$p$ 在间距 $J$ 上比 $q$ 多出质量 $A$。区间检验表明 $J$ 只能与自身或不超过 $m$ 的间距匹配。作后一种匹配时，因臂中点 $(a+b)/2$ 等概率为 $\pm(\theta_1-\theta_2)/2$，零位须落在相应的两个窄带之一。两带在模 $\pi$ 意义下以 $-m/2\mp(\theta_1-\theta_2)/2$ 为中心，半宽均为 $r/2$。若带并集的零位概率为 $s$，最多有 $\beta s$ 的质量可如此转移，其中 $\beta=p_1^3p_2/4$。对最大间距 $4\theta_1$，臂中点为零，独立性给出同样的入带概率 $s$。区间界给出 $4\theta_1-J>2r$，且 $q$ 的倾角低于 $4\theta_1-r$，排除了与较小间距的匹配。在这些带内，$p$ 的两个中心跨过折点或与之相切，到折点的距离之和为 $m$。相同间距若能匹配，$q$ 的两项距离之和至多为 $m+r$，但其倾角 $J-r>m+r$，也排除了同间距匹配。该事件贡献的未配质量为 $p_1^4s/8$。
+
+于是总体总变差至少为 $p_1^4s/8+\max(A-\beta s,0)\ge A p_1/(2p_2)$。**区间复算（`NUM`）。** 用纵标区间传播相位，可得 $A p_1/(2p_2)>6.975697\times10^{-6}$，并核对上述耦合的剩余累计质量。下界允许 $p$ 的零位为点质量，也允许 $q$ 侧按抽样选零位。它约束总体分布，独立零位下的锐值与有限样本的判别误差仍需另行确定。[误差盒、概率下界与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7384366207)
 
 ## 按零点纵标抽样原生门词 {#ou-poisson-ordinate-gate-sampling}
 
