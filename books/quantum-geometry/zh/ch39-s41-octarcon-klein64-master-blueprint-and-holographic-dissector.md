@@ -136,11 +136,9 @@ $$
 
 **折半以后，地址的等概率还能代表弧长吗？** 把母胞中的射线写成 $x+y+z=1$ 的非负三元组。在镜面 $x=y$ 上用 $t=z\in[0,1]$ 定位。采用逐位成对的行列地址，一个对角帧 $(i,i)$ 依次给出三个二位字，每个字为中心 $00$ 或第三角 $11$。中心把 $(x,y,z)$ 送到 $(y+z,x+z,x+y)$，第三角把它送到 $(x,y,x+y+z)$。除以坐标和，镜面上的两个映射便是 $f_0(t)=(1-t)/2$ 和 $f_1(t)=1/(2-t)$。帧尾交换 $x,y$ 固定这条镜面上的每一点。按矩阵右乘，新字作用在复合的最内侧。首层两格各占区间的一半；若先走右格，下一层的分点在 $f_1(1/2)=2/3$，把 $[1/2,1]$ 分成 $1:2$。[逐胞列标与采样约定](https://github.com/the-omega-institute/trureturing-books/issues/7349#issuecomment-7410661532)
 
-::: {.proposition #prop-ch39-klein64-mirror-law title="公平地址在镜面上的极限分布" status="written-proof" proof="pf-ch39-klein64-mirror-law" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7411257602" request="https://github.com/the-omega-institute/trureturing-requests/issues/1449"}
-独立地以相等概率选择 $f_0,f_1$，每个前缀将 $[0,1]$ 映成一个闭区间。这些嵌套区间几乎必然确定唯一一点。其分布在一个 Hausdorff 维数至多为 $1/(1-\log_2\kappa)<0.997024$ 的集合上取概率一，其中 $\kappa=1-[1-(\sqrt2+\sqrt3)/\sqrt{10}]/\sqrt6$。特别地，该分布关于长度测度奇异。
-:::
+::: {.example #ex-ch39-klein64-mirror-law title="公平地址在镜面上的极限分布（手工推导）"}
+独立地以相等概率选择 $f_0,f_1$，每个前缀将 $[0,1]$ 映成一个闭区间。这些嵌套区间几乎必然确定唯一一点。其分布在一个 Hausdorff 维数至多为 $1/(1-\log_2\kappa)<0.997024$ 的集合上取概率一，其中 $\kappa=1-[1-(\sqrt2+\sqrt3)/\sqrt{10}]/\sqrt6$。特别地，该分布关于长度测度奇异。 [推导原文](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7411257602) · [形式化请求 #1449](https://github.com/the-omega-institute/trureturing-requests/issues/1449)
 
-::: {.proof #pf-ch39-klein64-mirror-law}
 将已有复合写作 $F(t)=(at+b)/(ct+d)$，取正的端点分母 $D=d, E=c+d$，记 $v=E/D$。子区间以 $F(1/2)$ 为共端点。由分式相减，两个子区间分别占父区间长度的 $p=v/(1+v)$ 与 $1-p$。在内侧复合 $f_0,f_1$ 得到的新分母对分别为 $(D+E,2D)$ 和 $(D+E,E)$。因此新比值是 $v_0=2/(1+v)$ 与 $v_1=v/(1+v)$。初值 $v=1$，逐层都有 $0<v\le2$。
 
 一个公平位给出的长度比乘 2 再开方，其期望 $H(v)=(\sqrt p+\sqrt{1-p})/\sqrt2\le1$。走右格后 $v_1\le2/3$，下次左格占比至多 $2/5$，故 $H(v_1)\le(\sqrt2+\sqrt3)/\sqrt{10}$。又因 $1-p\ge1/3$，连续两位的期望因子满足
