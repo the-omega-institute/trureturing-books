@@ -24,7 +24,7 @@ $$
 
 这个比值消去这两项标定量，对角核值互换也给出同一读数。
 
-在包围区间中心，取 $t=2.17530$、$\eta=0$、$L=662\delta^2$、$z=1/4$，两路的无误差读数约为 $7.388000629$ 和 $89.972139858$。在整个参数盒内，实测分母保持为正。增益后每项绝对误差至多为 $0.0015429\,g_{\min}$ 时，$P$ 的实测比值低于 $55.4815$，$Q$ 的高于该阈值。保持两个混合核值的深度不变，把对角均值移到深度 $5$，在中心例中固定 $z_P=1/1000$，可使无误差读数精确重合，所需的 $z_Q$ 约为 $0.244941098$。[误差界与深度对比的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7387700652)
+在包围区间中心，取 $t=2.17530$、$\eta=0$、$L=662\delta^2$、$z=1/4$，两路的无误差读数约为 $7.388000629$ 和 $89.972139858$。在整个参数盒内，实测分母保持为正。增益后每项绝对误差至多为 $0.0015429\,g_{\min}$ 时，$P$ 的实测比值低于 $55.4815$，$Q$ 的高于该阈值。保持两个混合核值的深度不变，把对角均值移到深度 $5$，在中心例中固定 $z_P=1/1000$，可使无误差读数精确重合，所需的 $z_Q$ 约为 $0.244941098$。[误差界与深度对比的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7387700652) [四端口核亏量的比值](appendix-g-native-relative-rotation.md#ou-four-port-deficit-ratio-collision)给出了另一个有限谱的校准例子。
 
 ## 三个原生直角回路的相位怎样确定同一根 Hopf 轴？ {#calibration-three-scale-corner-axis}
 
@@ -66,6 +66,8 @@ $$
 三列相互正交，也与全部对角列正交。因此对于所有充分小的 $h>0$，最小奇异值恰为 $\lambda_h$。十二个读数确定 $nn^\mathsf T$，其正负两种单位代表给出同一记录。
 
 这个最弱增益可以用真正的轴线达到。沿 $(i+j)/\sqrt2$、$(i-j)/\sqrt2$ 的两根轴线，其投影矩阵之差只有非对角元，Frobenius 长度为 $\sqrt2$，读数距离恰为 $\sqrt2\lambda_h$。更一般地，$\cos\beta\,i\pm\sin\beta\,j$ 的投影矩阵距离为 $\sqrt2|\sin(2\beta)|$，其读数距离恰为该值乘以 $\lambda_h$。若总测量误差至多为 $\varepsilon$，线性反演所得矩阵误差至多为 $\varepsilon/\lambda_h$。对于读数距离至多 $2\varepsilon$ 的一对轴线，二者的读数中点都可能被观测到。因此在 $h\to0$ 时，一致恢复轴线的充要精度是 $\varepsilon=o(h^5)$。这是十二个实际收缩回路在绝对平方相位误差下的界。
+
+<a id="ou-great-circle-three-point-orders-details"></a><a id="ou-two-settings-round-waist-pointers"></a>沿同一大圆作三点读数后，还可以用两个已知门设置检验圆腰指针的配准。 [大圆三点读数与两设置指针](appendix-a-native-calibration-inversion.md#ou-great-circle-three-point-orders-details)
 
 ## 两圈以后，哪些轴向读数能分辨正交回路的方位？ {#ou-heading-projections-two-laps}
 
@@ -437,6 +439,8 @@ $$
 `ARGUED` 相邻顶点 $u,v$ 是正交的单位纯虚四元数。沿短弧的水平提升绕 $u\times v$ 转四分之一圈，对应左乘 $(1+u\times v)/\sqrt2$。旋转轴垂直于弧上的点，故该提升没有绕当前轴的纤维分量。[八面体短弧与水平提升](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-octahedral-phase-readout)
 
 `CERT` 枚举各坐标大圆的四条边中删去哪一条，再取六个带向起点中的任一个，共 $4^3\cdot6$ 种输入。起点和四元数 $1$ 的状态计数置一。每一拍沿每条保留边 $u\to v$，把当前四元数分子 $Q$ 变为 $(1+u\times v)Q$，并将计数加到新状态 $(v,(1+u\times v)Q)$。第 $t$ 拍的公共分母是 $(\sqrt2)^t$，偶数拍用起点处的分子 $-2^{t/2}$ 读取负号返回次数，奇数拍的整数分子无法等于 $-(\sqrt2)^t$。依次迭代到第六拍。按使用相反端点的轴数 $0,1,2,3$ 分组，四组分别有 $48,144,144,48$ 种输入，各组在第六拍的返回次数依次为 $2,2,6,6$，之前均为零。此复算枚举的是每个大圆缺一边的八面体及其带向起点。[删边同异与路线数的对应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363376739)
+
+<a id="ou-noisy-radial-clock-gaps-calculation"></a>若参考谱在某个原子两侧留出空隙，快门读数需要多大的误差才会混淆两个支持？ [径向支持空隙与快门校准](appendix-g-fixed-clock-shutters.md#ou-noisy-radial-clock-gaps-calculation)
 
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
 

@@ -82,7 +82,9 @@ $$
 B_\pm=\frac{\sqrt w(A+C)\pm A\times C}{1+w}.
 $$
 
-在 $\operatorname{span}(A,C)$ 中的投影固定两个内积，单位模长条件确定方向相反的两个法向分量。直达角 $c$ 和腿角 $a$ 满足球面直角三角形恒等式 $\cos c=\cos^2 a=w$，故时钟 $T(a)=-K\log\cos a$（$K>0$）的读数相等。容许不等腿时，余弦对比仍能恢复固定总钟时的无序分配，其反演误差在等分附近按读数误差的平方根增长。[不等腿的相位与反演误差](appendix-c.md#ou-unequal-fold-clock-minimax)
+在 $\operatorname{span}(A,C)$ 中的投影固定两个内积，单位模长条件确定方向相反的两个法向分量。直达角 $c$ 和腿角 $a$ 满足球面直角三角形恒等式 $\cos c=\cos^2 a=w$，故时钟 $T(a)=-K\log\cos a$（$K>0$）的读数相等。
+
+容许不等腿时，余弦对比仍能恢复固定总钟时的无序分配，其反演误差在等分附近按读数误差的平方根增长。[不等腿的相位与反演误差](appendix-c.md#ou-unequal-fold-clock-minimax) [共同总时长下的弦距推导](appendix-a-arc-body-taiji-subarc-clocks.md#ou-fold-common-duration-chord)
 
 `ARGUED` 按登记标架中的相位符号标记两个弯点。从共同起点水平提升，相对于直达路线的两个折线旋子端点相位为 $\pm\theta$，有向球面超角公式给出
 
@@ -371,7 +373,9 @@ $$
 
 `ARGUED` 在保留或重抽模型中，可用一个比特读取原来的谐波，条件点击概率取 $(1-\Re(\overline Z_1Z_2))/2$。在全带宽中心泊松谱下令 $s=c_\eta t\log(1/t)$。当 $t\downarrow0$，共用与独立两端的点击概率分别渐近于 $s/2$、$3s/2$。在固定对称带宽下令 $s=\mu_2t^2$，其二阶矩 $\mu_2>0$，此时两种概率分别渐近于 $s/4$、$5s/4$。这是由共用时两相位相减后只剩 $t\Gamma$，独立时两个谐波的期望相乘得到的。
 
-对这两种频带，在等先验下要使任一固定目标成功率严格介于 $1/2$ 和一之间，只用上述独立试次的点击比特，最小份数均为 $\Theta(1/s)$。在两概率中点判决时，样本均值的方差是 $O(s/M)$，而两均值之差与 $s$ 同阶，故取足够大的 $M$ 与 $1/s$ 成比例即可。反过来，若 $Ms\to0$，两候选都以趋于一的概率给出全零记录。更定量地，成功率至多为 $1/2$ 加两候选至少一次点击概率之和的一半，故固定成功优势也迫使 $M$ 至少与 $1/s$ 同阶。
+对这两种频带，在等先验下达到 $(1/2,1)$ 内任一固定的目标成功率，需要 $\Theta(1/s)$ 次独立的二值读数。中点判决利用的是与 $s$ 同阶的均值差和 $O(s/M)$ 的样本均值方差。成功率超过 $1/2$ 的部分至多是两候选至少点击一次的概率之和的一半，而在 $Ms\to0$ 时两概率都趋于零。
+
+`MODEL / ARGUED` 在两条等时腰面路线的模型中，只记录两批点击计数之差的绝对值，就能在探测时钟偏移至多为全程的 $1/12$、每张直方图的总变差误差至多为 $4.45\times10^{-8}$ 时区分两路。若允许时钟偏移达到全程的 $1/6$，并把第一批固定在起点，两路的五格直方图随探测时刻的变化可以完全相同。 [探测器标定与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-waist-paired-count-difference)
 
 <a id="readout-native-real-echo-blind-order"></a>
 
@@ -407,7 +411,7 @@ $$
 C_+(t)-C_-(t)=-4\epsilon(b-a)(c-a)(c-b)(a+b+c)t^4+O(t^6).
 $$
 
-因此这些正谱路径在所有单段读数和所有等增益回声上完全一致，但在充分小的非零滞后上，二倍增益就能辨出顺序。该构造保留了零点配对；新增的可观测量来自两段的不同权重。 若只擦去两次抽取的共同阶段方向，[同环奇偶](ch03-s04-s09-two-leg-clock-sharing.md#ou-paired-cycle-parity-rank)仍可分辨单次无序律相同的秩 $9$ 与秩 $8$ 制备。
+因此这些正谱路径在所有单段读数和所有等增益回声上完全一致，但在充分小的非零滞后上，二倍增益就能辨出顺序。该构造保留了零点配对；新增的可观测量来自两段的不同权重。[无标签的四门相位配对算例](appendix-d-agreement-counts-and-height-reuse.md#ou-waist-paired-jitter-report)若只擦去两次抽取的共同阶段方向，[同环奇偶](ch03-s04-s09-two-leg-clock-sharing.md#ou-paired-cycle-parity-rank)仍可分辨单次无序律相同的秩 $9$ 与秩 $8$ 制备。
 
 `ARGUED` 完整的联合律在什么观测条件下可辨？设两段的可能纵标都是已知可数集 $\mathcal Z$ 中的元素，联合律在 $(x,y)\mapsto(-x,-y)$ 下不变。选择增益 $g>0$，记 $\omega_{xy}=gy-x$。任意两个不同的有序纵标对至多在一个 $g$ 处有相同频率，故除去一个可数的例外集，其余每个增益都把所有有序对单射到实频率。对这样的 $g$，记录一个实函数 $C_g(t)=\mathbb E\cos(t\omega_{xy})$ 即可。反号对称使它等于复特征函数，因而
 
@@ -421,15 +425,7 @@ $$
 
 `ARGUED` 已知有限纵标表时，增益和读数可以预先选定。设 $\mathcal S$ 为所有候选有序对，允许增益落在长度为 $L>0$ 的区间。对于 $y\ne y'$ 的每一对不同候选 $(x,y),(x',y')$，使频率差小于 $\delta$ 的增益区间长度至多为 $2\delta/|y-y'|$。对每对候选只计一次。只要 $\delta$ 小于所有相同 $y$ 情形下的非零 $|x-x'|$，且 $2\delta\sum_{y\ne y'}1/|y-y'|<L$，便可在这些区间的并集以外选一个增益。此时全表的不同频率至少相隔 $\delta$。
 
-若制备支撑完全位于表内且联合律同时反号对称，将频率按绝对值合并为 $K$ 个不同的 $\nu_\ell\geq0$，质量记为 $w_\ell$。在 $\max_\ell\nu_\ell>0$ 时取 $0<\Delta<\pi/\max_\ell\nu_\ell$，令 $x_\ell=\cos(\Delta\nu_\ell)$。取 $T_j$ 为第一类 Chebyshev 多项式，记录
-
-$$
-C_g(j\Delta)=\sum_{\ell=1}^K w_\ell T_j(x_\ell),\qquad 0\leq j<K .
-$$
-
-节点互异，前 $K$ 个多项式张成所有次数小于 $K$ 的多项式。把基数多项式 $\prod_{\ell\ne i}(x-x_\ell)/(x_i-x_\ell)$ 写成 $\sum_j a_{ij}T_j(x)$，便有 $w_i=\sum_j a_{ij} C_g(j\Delta)$。零时刻的归一化已知，故需 $K-1$ 个额外实数读数。如果只知支撑及归一化、各质量可在单纯形内部自由变化，则少于 $K-1$ 个固定线性读数会留下非零零和核向量。另知边缘质量时，有效未知量可能更少。
-
-若每个非零时刻的绝对读数误差至多为 $\epsilon$，估计 $w_i$ 的误差至多为 $\epsilon\sum_{j=1}^{K-1}|a_{ij}|$。若读数误差可独立取号，这一界可以取到。误差放大倍数取决于增益和采样间距给出的节点。
+若制备支撑完全位于表内且联合律同时反号对称，将频率按绝对值合并为 $K$ 个不同的 $\nu_\ell\geq0$，质量记为 $w_\ell$。在 $\max_\ell\nu_\ell>0$ 时取 $0<\Delta<\pi/\max_\ell\nu_\ell$，令 $x_\ell=\cos(\Delta\nu_\ell)$。节点互异，第一类 Chebyshev 读数为 $C_g(j\Delta)=\sum_\ell w_\ell T_j(x_\ell)$，其中 $0\le j<K$。把基数多项式 $\prod_{\ell\ne i}(x-x_\ell)/(x_i-x_\ell)$ 展开为 $\sum_j a_{ij}T_j(x)$，即得 $w_i=\sum_j a_{ij}C_g(j\Delta)$。归一化给出零时刻读数。若质量可以在单纯形内部自由变化，由维数知至少需要 $K-1$ 个固定线性读数。已知边缘质量时，所需读数可以更少。若各读数误差可独立取号且绝对值至多为 $\epsilon$，该反演的精确最坏误差为 $\epsilon\sum_{j=1}^{K-1}|a_{ij}|$。[有序零点对的标定算例](appendix-d-agreement-counts-and-height-reuse.md#ou-ordered-ordinate-pair-calibration) 误差放大倍数取决于增益和采样间隔，它们共同决定插值节点。
 
 下面几个实验共用同一个折叠读数。对每个端口，分析器在 $0,\pi/8$ 两个设置下将角度为 $\phi_j$ 的输运线的无序平方份额转成 $e^{4i\phi_j}=z_j^2$，其中 $z_j=e^{2i\phi_j}$。假定两端口共用安装相位及输运线因子，平方比 $X=(z_i\overline{z_j})^2$ 消去这两项。在制备和分析器设置匹配时，反射腰球的一转与两转路径的正交到达线给出相同的折叠读数。[腰球路径与端口角色](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)
 
@@ -455,7 +451,7 @@ $$
 
 掩码 $7$ 的两个三槽组各用一次不同的抽取，掩码 $63$ 的两组共用一次抽取。末槽在两种掩码下都用 $\Gamma_0$。取前两组各自的首槽之积，记 $\varphi_T(t)=\mathbb E e^{it\Gamma_0}$。掩码 $7$ 给出 $\varphi_T(4\log(p/q))\varphi_T(4\log(q/r))$，掩码 $63$ 给出 $\varphi_T(4\log(p/r))$。当单次抽取的两条边相位在二维环面上取 Haar 均匀分布时，二者的整条记录同分布。
 
-由经典 RH 给出的临界线和尖截断兰道估计，对任一种擦除，若报告总次数至多为 $\lfloor\log T/(4\log 35)\rfloor$ 的全部 Laurent 矩，两种掩码的逐项矩差均为 $O(T^{-1/2}\log T)$，常数对该次数范围内的所有矩一致。两个掩码的点质量在最大范数下相差 $1$，而两份矩报告的中点到各自报告的距离至多为上述上界的一半。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断兰道估计](appendix-c.md#尖截断的陆道和) · [次数界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365674776)
+由经典 RH 给出的临界线和尖截断兰道估计，对任一种擦除，若报告总次数至多为 $\lfloor\log T/(4\log 35)\rfloor$ 的全部 Laurent 矩，两种掩码的逐项矩差均为 $O(T^{-1/2}\log T)$，常数对该次数范围内的所有矩一致。两个掩码的点质量在最大范数下相差 $1$，而两份矩报告的中点到各自报告的距离至多为上述上界的一半。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断兰道估计](appendix-c.md#尖截断的陆道和) · [次数界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365674776) 以实际带符号纵坐标准备四次点击时，[三份滞后分布可完全相同](appendix-d-agreement-counts-and-height-reuse.md#ou-actual-zeros-three-lag-match)，即便两路的末端投影份额不同。第四个正滞后可区分所给总体分布。
 
 ## C.9.4 每条较短子路径都已标定，整段拼接还有自由度吗？ {#readout-ou-native-proper-route-marginals}
 
@@ -473,6 +469,8 @@ $$
 
 `ARGUED` 此差在 $t\downarrow0$ 时的首个非零阶为 $2\lceil m/2\rceil$，这是有限支撑扰动、所有真边缘相同及全体反号对称时能出现的最低阶。遗漏某个坐标的单项式由真边缘决定，因而相消。其余单项式总次数至少为 $m$，反号对称又使奇总次数消失。上式达到下界。若预先知道纵标沿路径构成一阶 Markov 链，则起点分布和相邻两段的联合律已足以恢复全程，因为转移概率是相邻联合质量除以其正的起始状态质量。
 
+一个四格算例保留全部三格边缘；均匀抽取两个读数作参考后，合格的四阶符号却有条件均值 $u$。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-unlabeled-quartet-reference-pairs)
+
 共用振荡钟的符号若按两态 Markov 链切换，固定偏移和线性漂移会在多次曝光中留下三个干扰项。在留态概率为 $5/16$ 的算例中，四个曝光序号的带符号权重足以同时消去三项，保留超过理想均值差的 $99.4\%$。 [转移递推与读数权重](appendix-a-transfer-spectrum.md#ou-transfer-anti-persistent-clock-drift)
 
 **参考点漂移下的折叠时钟。** `MODEL / ARGUED / CERT` 对[腰球面上的等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)，假设理想测地接合、静态乘积度量、相同的恒定亚光速及共同初始指针的平行输运。以两条不同终端指针的角平分线注册切平面，两路指针的平方分量相同。另设带符号探测器，将相反的横向分量标定为制备 $Re^{\pm ia}$。由引入的临界线定理 [@thm-ou-ch03-imported-rh]，非平凡零点为 $1/2+i\gamma$。取 [@ex-ou-first-two-ordinates-prime-certificate] 中的首两枚正纵标，设 $a=\gamma_1/24$、$b=\gamma_2/22$。用对称 theta 尾部积分 $M(z)=\int_1^\infty\sum_{n\ge1}e^{-\pi n^2t}(t^{z/2}+t^{(1-z)/2})\,dt/t$，记 $Q(t)=M(1/2+it)/M(1/2)$、$R=Q(a)$、$u=R\cos(2a)$、$v=R\sin(2a)$、$k=Q(b)\sin b$。$M$ 的反射对称性由 [Mellin 重构](lean:D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction) 给出。
@@ -481,7 +479,7 @@ $$
 
 保留共用时钟符号，求两种相位下表距的平均值，并允许每份报告独立地在非负排序表内移动，$\ell^1$ 误差半径为 $\epsilon$。此标定下最坏情形的平均距离为 $2(E-\epsilon)_+$。保持镜像的漂移给出 $E=2v(k-\eta)-(R-u)\eta$，任意共同漂移给出 $E=2v(k-\eta)-(3R-u)\eta$。由纵标区间和 $1-4t^2/121\le Q(t)\le1$，分别得 $1.32<E<1.40$ 和 $1.22<E<1.302$。达到锐阈值时两种相位下的配对报告均可取中点重合。非镜像漂移可能使单个相位更早失去分辨力。
 
-有理算例取 $(R,u,v,k)=(1,5/13,12/13,4/5)$，$A=0$、$B=(1/20,k)$、$C=(-1/20,-k)$。参考点的质心为零，三张表的弦长平方和均为 $407/50$，但以排序表的 $\ell^1$ 距离为代价，两路各自的精确报告律之间的 Wasserstein-1 距离为 $1/13$。估计报告律需要独立试验。探测器、振子和 Mellin 传递均为该几何实验的额外仪器假设。[推导与有理数精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336413437)
+有理算例取 $(R,u,v,k)=(1,5/13,12/13,4/5)$，$A=0$、$B=(1/20,k)$、$C=(-1/20,-k)$。参考点的质心为零，三张表的弦长平方和均为 $407/50$，但以排序表的 $\ell^1$ 距离为代价，两路各自的精确报告律之间的 Wasserstein-1 距离为 $1/13$。估计报告律需要独立试验。探测器、振子和 Mellin 传递均为该几何实验的额外仪器假设。[推导与有理数精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336413437) 若只保存无标号四格记录的六个特征函数读数，两路即使使用相同的逐格输入标签边缘分布，各按本路线的确定性读数函数校准并加噪后，六项报告也可完全相同。测得的单格边缘允许有差别。附录给出两套制备与误差分布，在同一解上逐项核算。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
 
 ## C.9.5 已验证的 RH 对平滑后的素数余项给出什么？ {#readout-ou-rh-prime-smoothing-window}
 
