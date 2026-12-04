@@ -63,6 +63,12 @@ $$
 
 这个比特还可用同态重制的两个设置读出。条件于方向落在正八分球，分别只擦去三帧蓝图地址的中帧或末帧，各记录一次“可补成 Robin 余量低于 $17/100$ 的射线”。两种设置的精确条件概率唯一确定 $(x,z)$，因为恢复矩阵相应的两行与 $x,z$ 两列的子行列式在 $(6.3811,6.3813)\times10^{-11}$ 内。[两种擦除设置及其积分界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410868081)
 
+**每帧重新取一个方向（手工推导）。** 上面的多帧记录来自同一方向在相继子胞中的位置。若每帧都在根八分球重新做一次方向测量，制备的 Bloch 向量还可依赖此前的全部门。将 64 个胞各自的测量效应与八分球总效应比较，最大的单门条件概率约为 $0.10708946653515287442558$。它由算术四进位 $000,111,222$ 的三个同角胞达到，其余 61 胞均低于 $0.05785$。因此在任何历史之后，指定连续 $r$ 个门的条件概率至多为 $0.10709^r$。
+
+令 $q_i$ 为第 $i$ 帧后的哨兵地址。若其零门射线上某个 $n=64^kq_i>5040$ 的 Robin 余量非正，则 $5$ 至 $300000$ 的每个素数都必须整除 $q_i$。这些素数的乘积 $M$ 有 $431431$ 个二进位，取 $r=\lfloor\log_{64} M\rfloor=71905$。固定前缀后，长度 $r$ 的后缀中至多一个能使地址成为 $M$ 的倍数。因此每个固定深度出现这类射线的概率都小于 $10^{-69765}$；深度不足 $r$ 时地址小于 $M$。将模数改为 $\operatorname{lcm}(1,\ldots,\lfloor(\ln i)^3\rfloor)$ 的奇部，则存在常数 $c>0$，使足够大的 $i$ 上，某个合法零门后继的余量未超过 $e^\gamma/(4\ln^2 i)$ 的概率至多为 $\exp[-c(\ln i)^3]$。最后一次这样的异常深度几乎必然有限，且所有正阶矩有限。把深度分成三段求和，整条无限记录中出现任一非正端点的概率小于 $10^{-69736}$，也覆盖根据既往记录选择停止时刻和补零数的情形。独立选取有限词典中的块时，两个不能交换的块在末段的出现次序也给出可求和的界；若块两两可交换，它们都是同一词的幂，最终周期判据给出确定的有限截止。[概率界、词典证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7412720852)
+
+若仅在根八分球测一次方向，此后一直细分包含该方向的胞，则对所有固定 Bloch 输入，第 $i$ 层有合法补零端点的余量未超过 $e^\gamma/(4\ln^2 i)$ 的概率一致为 $O((\ln i)^{-3})$。原因是每个父胞至多有一个满足整除条件的指定后缀，而这些后缀的面积总和可由父胞三个列高的比值控制。于是沿同一方向，发生这类例外的深度几乎必然占自然密度零。[同一方向的面积界与逐路径密度](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7412872390)
+
 顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
 
 1. **第一层——几何底座：有理射影空间 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$、$\mathcal{E}_{1/8}$ 极小圆弧原胞与外凸正性**：$\mathcal{Q}_\Omega$ 摒弃平直欧氏连续统 $\mathbb{R}^n$ 与无穷远容器边界，立于三条零无理数、零实无穷的几何约束之上：
@@ -141,6 +147,12 @@ $$
 
    将穿喉在四元数载荷上建模为 $J(q)=\bar q i$。共轭 $C(q)=\bar q$ 把 $T_{u,v}$ 变为 $T_{v,u}$，而 $J=T_{1,-i}C$。$C$ 翻转三个虚轴，故 $\det J=-1$。两次穿喉给出 $J^2(q)=-iqi=T_{i,i}(q)$，回到双侧门群。加入 $J$ 后，闭包由原来的 $288$ 个保定向算子及其反定向陪集组成，共 $576$ 个带符号算子，或 $288$ 个射影算子。$J^2$ 在子午平面 $\operatorname{span}_{\mathbb{R}}(1,i)$ 上恒等，而 $J^2(1+j)=1-j$，与 $1+j$ 的射影方向也不同。
 
+   **哪些水平回路与一次穿喉相容？**（模型内手工推导）共轭 $C$ 的平方为恒等，且它交换左右因子。因此带符号门群是 $((H\times H)/\{(1,1),(-1,-1)\})\rtimes C_2$，其中 $C_2$ 由 $C$ 生成。射影化后可独立改变两因子的符号。因 $H/\{\pm1\}$ 是正四面体旋转群 $A_4$，射影门群为 $(A_4\times A_4)\rtimes C_2$。用反定向门 $A=T_{x,y}C$ 表示竖直回路 $a$，用 $B=T_{u,v}$ 表示水平回路 $b$，其中 $x,y,u,v\in H$。曲面的关系 $aba^{-1}=b^{-1}$ 要求这两个门满足同一关系。这一步选取的是基本群在载荷上的一个有限像，曲面上的水平绕数仍可取任意整数。
+
+   由于 $ABA^{-1}=T_{xvx^{-1},yuy^{-1}}$，比较 $B^{-1}=T_{u^{-1},v^{-1}}$ 的两因子即可判定。保留符号时，两对因子须相差同一符号，等价于 $v=\pm x^{-1}u^{-1}x$ 且 $u(xy)=(xy)u$。在射影群中，第二项放宽为 $(xy)u(xy)^{-1}=\pm u$。固定 $A$，依次统计带符号的 $B$、射影的 $B$、其中能提升为带符号解的射影 $B$。当 $xy$ 为中心元 $\pm1$、纯虚坐标单位 $\pm i,\pm j,\pm k$、半整数单位时，这三个数分别为 $(24,12,12)$、$(4,4,2)$、$(6,3,3)$。带符号解数等于 $H$ 中与 $xy$ 交换的单位数。对非中心元，交换条件要求两者的虚部共线。射影解数等于 $A_4$ 中对应的中心化子阶。后者对恒等元、两对换之积、三循环依次为 $12,4,3$。一对相反的带符号解给出一个可提升的射影解。
+
+   现在把水平门 $B$ 限于单步原生门，即 $u,v\in S\subset H$，其中 $S$ 由实部为 $1/2$ 的八个单位组成。取 $A=C$ 时，$v=\pm u^{-1}$ 中只有 $v=u^{-1}$ 属于 $S$，故恰有八个水平门 $B=T_{u,u^{-1}}$。由 $u^3=-1$ 得 $B^3=T_{-1,-1}=I$，而 $B(1)=u^2\ne1$。因此每个门的阶都是三，反向绕行给出不同的门 $B^{-1}$。取 $A=J$ 时，$xy=-i$ 的共轭翻转 $u\in S$ 的 $j,k$ 分量，同时保留其实部，故没有原生单门满足射影关系。在闭包中则可取 $B=T_{j,j}$，此时 $JBJ^{-1}=-B^{-1}$。它的射影类满足回路关系，两种带符号提升都保留这个负号。
+
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="taiji-klein-waist-parity-and-throat-reflux" height="540"}
 **太极克莱因单侧流形 $\mathcal{K}_\Omega$、$\frac{1}{2}$ 腰环奇偶自旋门与 `64 → 64` 穿喉回流实验卡（`taiji-klein-waist-parity-and-throat-reflux`）。** 三维舞台开启第二图层「`太极克莱因流形与喉道`」并叠合八分球线框：阴阳双莫比乌斯带沿青色 $\kappa^* = 1/2$ 赤道 S 腰环无折痕缝合（$\chi = 0$），喉道流线展示 `[1:k] ↔ [k:1]` 与 `64 → 64` 翻面回流；拖动舞台琥珀色手柄遍历穿喉世代 $p_{\mathrm{throat}} \in \{1, 2, 3, 4\}$，奇数次（$360^\circ$，相位 $-1$）显现紫色费米泡利相消与 $30{,}030$ 无平方因子物质晶格，偶数次（$720^\circ$，相位 $+1$）显现青色玻色同相倍增 $2^6 = 64$（绿色 `LEAN ✓` 锚定 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) 与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
 :::
@@ -213,6 +225,12 @@ $$\sqrt{p/2}\,H(v_0)+\sqrt{(1-p)/2}\,H(v_1)\le\kappa<1.$$
    $$
 
    在等权叠加态视界极限 $\eta = 1$ 处，$S_\Omega(1)$ 饱和于 $S_{\max} = \frac{56}{64} = \mathbf{\frac{7}{8}}$，残余纯度永不跌入奇点 $0$，而是停靠在硬底线 **$\mathcal{P}_{\min} = \mathbf{\frac{1}{8}} \equiv \varepsilon_{\mathrm{self}}$** 触发穿喉回流，消解黑洞 $r = 0$ 奇点；同时时间与熵严格相对于观察者投影基（如零 $\sqrt{2}$ 整沃尔什—阿达马共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$，对照二阶原型 [`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff) 与有限指标沃尔什矩 [`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments)）及维格纳朋友嵌套包络（对照 [`objective_claim_requires_invariant_common_factor`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor)）——面对同一本体态，基对齐或外层包络观察者读出 $(S = 0, \Delta\tau = 0)$，正交旋转切面观察者读出满额 $(S = \frac{7}{8}, \Delta\tau = \frac{7}{8})$；
+
+   这个 $1/8$ 在一套给定的行列坐标中取到。若固定每个胞上的实系数，让三面镜各自选行列，同一张表还能有多混合？将三级地址写成三个三位二进制数 $(x,y,z)$，其中 $z=x\mathbin{\oplus}y$。任取两个坐标作行列。要使每种读法都是实密度矩阵，交换任意两个坐标就必须保持胞的系数，因而六种读法给出同一个数值矩阵 $A$。例如 $I_8/8$ 的八个权重都在 $x=y$ 上，改用 $y,z$ 读时就全在第零列，这张表失去了对称性。
+
+   在这项附加条件下，纯度的下界为 $(47-24\sqrt2)/42\approx0.31093$（手工推导）。对三个指标同时作可逆的二进制线性换标并取平均，保持相容性且不会增大纯度。平均后只剩三个数：原点系数 $a$，三元组 $(0,i,i)$ 及其置换的系数 $b$，以及三个指标互异时的系数 $c$。其中 $a+7b=1$。若 $b=0$，态集中在原点。若 $b>0$，记 $u=a/b$、$v=c/b$，正半定性要求 $v\le1$、$u>0$ 和 $u(1+6v)\ge7$。在这一范围内极小化 $(u^2+21+42v^2)/(u+7)^2$，得到 $u=1+\sqrt8$、$v=(7/u-1)/6$。这给出一个秩七的实密度矩阵。取有理数 $u$ 趋近此值可以任意逼近下界。有理矩阵的纯度本身有理，故对一般相容有理密度表，它是下确界。
+
+   对蓝图给定的制备方式，还要从整数振幅 $\psi$ 出发，以 $r=1-\eta$ 保留非对角系数。同一胞可读作 $(i,i,0)$ 或 $(i,0,i)$，故每个非零指标上的振幅满足 $\psi_i^2=r\psi_i\psi_0$。当 $r>0$ 时，非零振幅的支撑在异或下闭合，构成子空间，其上除原点外的振幅都等于 $r\psi_0$。适当选择这些整数振幅，纯度最低可逼近 $0.37680616$。具体取 $r=p/q$ 和振幅 $(q,p,p,p,p,p,p,p)$，让 $r^2$ 趋近 $21t^3+9t^2+3t-1=0$ 的唯一正根即可。[推导与相容整数纯态的分类](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7412341309)
 
    **穿喉之后，密度态怎样回到下一拍？**（`MODEL` / 手工推导）设 $\rho$ 为 $8\times8$ 有理实对称半正定、迹为一的矩阵，记 $D_\eta$ 为把八维计算基下每个非对角元乘以 $1-\eta$ 的去相干。只施 $D_\eta$ 时纯度从不上升，视界态 $I_8/8$ 原地不动，所以在密度态上回路尚未闭合。[§39.11.2](#sec-ch39-11-2) 的平方模选胞律把 $R$ 的 $64$ 个矩阵元读作 $64$ 个有序矩阵槽 $(i,j)$ 上的振幅，抽中概率为 $q_{ij}$。若抽中一槽后只留下行标 $i$，列标留在镜像一侧，则行标上剩下的态是
 
