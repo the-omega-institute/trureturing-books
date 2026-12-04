@@ -353,6 +353,78 @@ Take the embedding of [@thm-ch03-rank-five-embedding] and left-multiply by $u(o)
 Both rank-five theorems start with a real-valued comparison structure. Completeness makes the injective image closed, which yields surjectivity under the shared hypotheses. For the signed rational unit subgroup here, the chord-distance completion is the real unit sphere. Canonical integer ternions use the squared reading of rank $10$ and identify antipodes. Chapter 4 gives the quadratic relation between the two readings on rational unit spinors.
 :::
 
+**A uniform chord bound for rational-circle readings.**
+
+**Paper argument (ARGUMENT; not Lean verified).** How does a reading close to $1$ control the chord between two points? The following finite formula gives a complete comparison on $S^1=\{\rho\in\mathbb C:|\rho|=1\}$. For an integer $k\ge2$, put
+
+$$
+m=k-1,\qquad C_k=\binom{2k}{k}-1,\qquad
+ e_k=\frac1{4C_k},\qquad A_k=2m+2e_k,\qquad D_k=4m,
+$$
+
+and define the real-valued reading
+
+$$
+F_k(\rho)=\frac{A_k+\sum_{h=1}^{m}(\rho^h+\rho^{-h})
+-e_k(\rho^k+\rho^{-k})}{D_k}.
+$$
+
+When both coordinates of $\rho$ are rational, this is the rational value formula of the [native normalized Laurent kernel](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentNormalizedKernel.lean#L33), at parameter $n=k-2$ and relative point $\rho=\bar z w$. Here the same finite expression is extended to the whole complex unit circle; the classical analysis below is outside the native kernel verification.
+
+Write $d=|1-\rho|^2$ and $B_k=(4m)^{-1}\sum_{h=1}^{m}h^2=k(2k-1)/24$. For every $\rho\in S^1$ and every $k\ge2$, the uniform comparison is
+
+$$
+\frac{75}{608}\,d\ \le\ 1-F_k(\rho)\ \le\ B_kd.
+$$
+
+Equality on the left holds exactly when $\rho=1$ (for any $k$), or when $k=3$ and $\rho=-1$. Thus, after excluding the diagonal point $\rho=1$, the minimum of $(1-F_k(\rho))/d$ over the entire family is $75/608$, attained only at $(k,\rho)=(3,-1)$.
+
+First suppose $\rho\ne1$. Set $d_h=|1-\rho^h|^2$, $L_h=d_h/d$ and $R_k=(1-F_k(\rho))/d$. The choice $A_k=2m+2e_k$ gives directly
+
+$$
+1-F_k(\rho)=\frac{\sum_{h=1}^{m}d_h-e_kd_k}{4m},\qquad
+R_k=\frac{\sum_{h=1}^{m}L_h-e_kL_k}{4m}.
+$$
+
+Since $1-\rho^k=(1-\rho)\sum_{j=0}^{k-1}\rho^j$, the triangle inequality gives $L_k\le k^2$. We also need $\sum_{h=1}^{m}L_h\ge m/2$ for every $m\ge1$. After conjugating if necessary, write $\rho=e^{i\theta}$ with $0<\theta\le\pi$. Put $Q=\sum_{h=1}^{m}\cos(h\theta)$; the required estimate is equivalent to $Q\le m(1+\cos\theta)/2$.
+
+If $\theta\le\pi/m$, each $h\theta$ lies in $[\theta,\pi]$, so $Q\le m\cos\theta\le m(1+\cos\theta)/2$. If $\theta>\pi/m$, put $s=\sin(\theta/2)$. Concavity of sine gives $s\ge\sin(\pi/(2m))\ge1/m$, while the finite geometric sum gives
+
+$$
+1+2Q=\frac{\sin((m+\tfrac12)\theta)}s\le\frac1s,
+\qquad \frac{1/s-1}{2}\le m(1-s^2).
+$$
+
+Multiplying the second inequality by $2s$ makes it equivalent to $(1-s)[2ms(1+s)-1]\ge0$, which follows from $1/m\le s\le1$. Since $1-s^2=(1+\cos\theta)/2$, both cases establish the cosine-sum bound. Consequently,
+
+$$
+R_k\ge\frac18-b_k,\qquad b_k=\frac{k^2}{16(k-1)C_k}.
+$$
+
+The central binomial coefficients satisfy $\binom{2k+2}{k+1}/\binom{2k}{k}=4-2/(k+1)>3$. Hence $C_{k+1}>3C_k$, and therefore
+
+$$
+\frac{b_{k+1}}{b_k}<\frac{(k+1)^2(k-1)}{3k^3}<1\qquad(k\ge2).
+$$
+
+This controls the entire infinite tail: for $k\ge5$, we have $b_k\le b_5=25/16064$, so
+
+$$
+R_k\ge\frac{1983}{16064}=\frac{75}{608}+\frac{27}{305216}>\frac{75}{608}.
+$$
+
+The remaining three indices admit direct calculation. Let $c=\operatorname{Re}\rho<1$. For $k=2$, $R_2=(9-c)/40>1/5$. For $k=4$, we have $e_4=1/276$, $\sum_{h=1}^{3}L_h=4(c+3/4)^2+7/4$ and $L_4\le16$, giving $R_4\ge(7/4-16/276)/12=467/3312>1/8$. For $k=3$, direct factorization gives
+
+$$
+R_3-\frac{75}{608}=\frac{(c+1)(38-c)}{152}\ge0.
+$$
+
+For $-1\le c<1$, this vanishes only at $c=-1$, namely $\rho=-1$. The minimum is therefore attained at a rational unit point. Finally restore $\rho=1$: normalization gives $F_k(1)=1$, so equality in the undivided lower bound holds there for every $k$.
+
+For the upper bound, discard the nonpositive term $-e_kd_k$ in the defect identity and use $d_h\le h^2d$. The coefficient $B_k$ is the same one used by the [native kernel's existing finite-square-sum bound](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentKernelRange.lean#L265). The two-sided comparison and sharp lower bound here remain supported by this paper argument.
+
+For any sequence $(z_j)$ on $S^1$ and each fixed $k$, substituting $\rho=\bar z_jz_\ell$ shows that $1-F_k(\bar z_jz_\ell)\to0$ exactly when $|z_j-z_\ell|\to0$ as $j,\ell\to\infty$. Thus the reading-Cauchy and chord-Cauchy conditions agree. This comparison grants neither positive semidefiniteness of Gram matrices of every finite size nor completeness of the rational unit circle: a chord-Cauchy sequence of rational unit points can still approach an irrational unit point.
+
 The film below walks through the chapter from the dimension lock to the real-shadow boundary.
 
 ::: {.film src="four-integers-one-turn"}

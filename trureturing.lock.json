@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cc79bb363f1a6fb35ea597aa419415430412049b",
-  "pinned_at": "2026-12-04T02:39:38Z",
+  "commit": "3a6f7f0177fd104b4092f977f3c7b294699b7a38",
+  "pinned_at": "2026-12-04T03:45:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15469,6 +15469,19 @@
       "statement_id": "sha256:6e765b8821c95ad47951f58fbee777a22ee52c977271fd845ef02bd91ae3f9ce",
       "line": 86,
       "signature": "theorem adaptive_readings_not_injective (step : List ℝ → ClockTable) (n : ℕ) (hn : n ≤ 53) (p : ClockTable) (hp : Legal p) (hpositive : ∀ x, 0 < p x) (ε : ℝ) (hε : 0 < ε) : ∃ q : ClockTable, Legal q ∧ p ≠ q ∧ (∀ x, 0 < q x ∧ |q x - p x| < ε) ∧ transcript step p n = transcript step q n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockCertificateRefutation.result": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockCertificateRefutation",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockCertificateRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:6e32b2a228d77cf027ffa012cd23923be17fb036cabf413dd0c28054bc12cdb7",
+      "line": 334,
+      "signature": "theorem result : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -109,6 +109,10 @@ The upper and lower support endpoints of an independent sum are the sums of the 
 
 `ARGUED` Independent identically distributed short legs thus cannot combine nonzero resolution width, a deterministic finite window for the full duration, and arbitrary equal-time subdivision. Inter-stage memory admits a different clock. Draw one fair sign, and on every segment of duration $s$ use the same sign times $As$. The cumulative shift then agrees with the direct shift in each trial under any subdivision, with bounded support throughout. The preceding Gaussian construction allows independent subdivision and has unbounded tails at positive variance. Applying the earlier bounded-window Fejér remainder estimate to it requires additional control of the tail contribution.
 
+## Calibrating the compact lift with an empty window {#ou-compact-lift-empty-window}
+
+In this compactly supported model, the empty window at $v=\log6$ gives $Q_v=(\operatorname{Im}z)B_v$, where $B_v$ is the pole and Gamma background. Scaling the reference reading by the background ratio at $t=\log4$ gives the difference $(B_t/B_v)Q_v-Q_t$, which distinguishes two routes with equal memory share. Diagonal phase readings can also coincide at different shares, which a calibrated mixing step can distinguish. [Empty-window calibration, truncation error and mixing](appendix-a-prime-weights-at-critical-bandwidth.md#ou-compact-lift-empty-window-calculation)
+
 ## C.10.1 Gaussian tails in the Fejér gap {#ou-window-fejer-tails}
 
 For the independently composable Gaussian clock, the definition of $U$ supplies the missing tail control. Let $Y=L+\sqrt v\,Z$ with $Z$ standard normal and $v=v(L)>0$. If $v=o(L^2)$, then for every $0<c<1/48$ and all sufficiently large $L$,
@@ -646,11 +650,7 @@ If each spectrum's report on each reading can incur an independently chosen addi
 
 `CERT` For $a=1/2,h=1$ throughout $24.08\le u\le24.11$, one has $J_u(1)>0.45$, including at the exact cancellation center where $\Delta_{u_*}(1)=0$. At the midpoint $u_0=24.095$, the first $128$ zero pairs alone contribute more than $0.4783$ with full-spectrum normalization, and all omitted terms are nonnegative. Each unnormalized Poisson kernel satisfies $|\partial_u\log K|\le1/a=2$. Its sum $Z$ obeys the same logarithmic slope bound. Hence each label's normalized weight across this interval is at least its midpoint weight times $e^{-4(0.015)}$, giving the claimed lower bound.
 
-`ARGUED` At small gain this shared-label comparison has its own observable scale. Put $t=\pi h/3$ and expand $(\cos(2x)-\cos x)^6/16$ as $\sum_{k=0}^{12}q_k\cos(kx)$. The coefficients sum to zero and satisfy $\sum kq_k=-15/64$. The latter identity follows by squaring the earlier cubic cosine expansion and collecting the sum and difference frequencies. The same full-spectrum short-delay expansion gives
-
-$$
-J_u(h)=\frac{15A}{128}|t|\log(1/|t|)+O(|t|).
-$$
+`ARGUED` At small gain this shared-label comparison has its own observable scale. Put $t=\pi h/3$ and expand $(\cos(2x)-\cos x)^6/16$ as $\sum_{k=0}^{12}q_k\cos(kx)$. The coefficients sum to zero and satisfy $\sum kq_k=-15/64$. The latter identity follows by squaring the earlier cubic cosine expansion and collecting the sum and difference frequencies. The same full-spectrum short-delay expansion gives $J_u(h)=\frac{15A}{128}|t|\log(1/|t|)+O(|t|)$.
 
 Sharing the label retains a first-order term with a logarithm, whereas separately drawn labels give the square of the mean contrast. Relating label memory to a one-step and two-step orthogonal experiment requires specifying whether its two stages share the spectral preparation.
 
