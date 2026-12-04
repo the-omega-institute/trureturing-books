@@ -47,7 +47,7 @@ At the coordinate axis $e=i$, arbitrary reconstruction from raw native reference
 
 The exact finite classification uses the following geometric test. Put $E=\operatorname{span}\{1,i\}$ and divide the references into two sets with orthogonal complements $U,W$. For two unit lifts with equal reports, their difference and sum are orthogonal and lie in such a pair $U,W$. Conversely any two nonzero orthogonal vectors in the complements can be rescaled together and used as the difference and sum of two unit lifts with equal reports. Their endpoint-axis classes differ exactly when both vectors have nonzero projections onto $E$. This follows because the projected lifts are identified up to common sign, and their difference and sum are the two projected vectors.
 
-If either projection rank is zero, the split has no such ambiguity. If both ranks are positive and one is two, there is an ambiguity. Fix a vector with nonzero projection in the other complement. The kernel of its inner product functional has codimension at most one and cannot lie in the kernel of the rank-two projection. With both ranks one, let $\alpha,\beta$ be nonzero linear coordinates for the projections of $U,W$. There is no ambiguity exactly when the inner product on $U\times W$ is a nonzero scalar multiple of $\alpha\otimes\beta$. To see necessity, for each $u$ with $\alpha(u)\ne0$, the functional $\langle u,\cdot\rangle$ on $W$ must be a nonzero multiple of $\beta$. Otherwise its kernel contains a vector with nonzero $\beta$. Linearity extends the proportionality to all $u$, and the coefficient functional must itself be a nonzero multiple of $\alpha$. The converse follows by evaluating the product. From the repository root, run `python3 books/omega-unification/replay/native-endpoint-quotient-certificate.py` to check all subsets through size seven with this test. The seven-reference sets that succeed are the one-reference extensions of the four minimum sets, and the sets that use the same four half-units with coordinate references $1,j,k$ or $i,j,k$.
+If either projection rank is zero, the split has no such ambiguity. If both ranks are positive and one is two, there is an ambiguity. Fix a vector with nonzero projection in the other complement. The kernel of its inner product functional has codimension at most one and cannot lie in the kernel of the rank-two projection. With both ranks one, let $\alpha,\beta$ be nonzero linear coordinates for the projections of $U,W$. There is no ambiguity exactly when the inner product on $U\times W$ is a nonzero scalar multiple of $\alpha\otimes\beta$. To see necessity, for each $u$ with $\alpha(u)\ne0$, the functional $\langle u,\cdot\rangle$ on $W$ must be a nonzero multiple of $\beta$. Otherwise its kernel contains a vector with nonzero $\beta$. Linearity extends the proportionality to all $u$, and the coefficient functional must itself be a nonzero multiple of $\alpha$. The converse follows by evaluating the product. From the experiment repository root, run `python3 experiments/ch39-omega-research/replay/native-endpoint-quotient-certificate.py` to check all subsets through size seven with this test. The seven-reference sets that succeed are the one-reference extensions of the four minimum sets, and the sets that use the same four half-units with coordinate references $1,j,k$ or $i,j,k$.
 
 For the noise lower bound, perturb a unit lift in $E$ by a transverse direction of magnitude $t$, multiplying its plane component by $\sqrt{1-t^2}$. All coordinate references change only at order $t^2$. For a half-unit group of fixed $s_1$, choose the lift in $E$ perpendicular to the common projected reference. If there is an additional half-unit reference, choose a transverse direction perpendicular to its transverse projection. For a group of fixed $s_2s_3$, choose a transverse direction perpendicular to the common transverse line. Any additional half-unit reference can be handled by choosing the initial lift perpendicular to its projection onto $E$. In either case every first-order term of the reports is zero, while the quotient chord is at least $t$. This proves the lower order $\sqrt\eta$ even when using the separate raw values. The four affine designs above still give the corresponding upper order, since the missing plane square in a seven-reference set is recovered from the known norm.
 
@@ -871,10 +871,10 @@ Choose a prime ideal $\mathfrak p$ above five and a positive power $\mathfrak p^
 
 In the larger normal form the projection to the trailing Hurwitz unit is a homomorphism, since the native conjugations permute signed axes. Raise $q_0$ to its $24$th power to clear that unit. Let the resulting free word be $w=a u a^{-1}$ with $u$ cyclically reduced. If $u$ has several axis runs, the two exterior merges and each interior $u$-to-$u$ seam have the same form for all powers $w^k$ with $k\ge2$. If $u$ consists of a single signed axis, the reduced exterior word has no seam merge and only the central run length is multiplied by $k$. Therefore if any positive power has all runs even, either $w$ or $w^2$ has all runs even. Testing these two words and then squaring a successful result to obtain even bilateral parity decides whether the circle admits non-torsion preparations. A successful word yields powers dense in that fixed circle. In the obstructed split example $r/s=2$, the norm equation admits the unit $(1,2,4,-2)/5$, yet the first connector test already excludes its entire non-torsion circle. Indeed $5\nmid D$, so the imaginary integer coefficient of $v$ is a unit modulo five in every primitive lift of positive five exponent. Its components perpendicular to $\eta$ after multiplication by $3-4\eta$ must vanish modulo $25$. For $\eta=\pm j$ this requires $s\equiv0\pmod{25}$. For $\eta=\pm i,\pm k$ it requires $r\equiv7s$ or $18s\pmod{25}$. The stated slope meets none of these conditions.
 
-The exact replay checks the norm-five reduction, ordinary connector reduction, optimal bilateral splitting and the finite power test on explicit samples. Run from the repository root.
+The exact replay checks the norm-five reduction, ordinary connector reduction, optimal bilateral splitting and the finite power test on explicit samples. Run from the experiment repository root.
 
 ```sh
-python3 books/omega-unification/replay/two-sided-connector-normal-form.py
+python3 experiments/ch39-omega-research/replay/two-sided-connector-normal-form.py
 ```
 
 ### Exact gate depth on an attainable axial circle {#ou-body-fixed-axis-minimal-depth}
@@ -905,7 +905,7 @@ There is an explicit distinct slope at every depth. Write $(3+4i)^m=A_m+B_m i$. 
 The exact integer replay checks all $56{,}232$ wall spinors through depth five and the explicit slope formula through depth thirty-two.
 
 ```bash
-python3 books/omega-unification/replay/fixed-wall-axis-depth-spectrum.py
+python3 experiments/ch39-omega-research/replay/fixed-wall-axis-depth-spectrum.py
 ```
 
 ### Physical routes realize both arithmetic outcomes at one ordinate {#ou-body-intrinsic-tip-physical-axis-slopes}
@@ -966,10 +966,10 @@ $$
 $$
 For two states compatible with the same noisy reports, the signed-pair differences give $\|\Delta V/2\|_1\le\eta$, while $\|\Delta V/2\|_2\le1$. The midpoint of the feasible contrast range gives the upper bound. Conversely every vector in the displayed intersection is the skew vector of a unit lift whose opposite imaginary lift has skew $-v$ at the same scalar part. The coordinate-reference traces agree and half-unit trace differences are $2s\cdot v$. Their shared midpoints have errors at most $\eta$, yielding the matching lower bound. For $0\le\eta\le1$, the value is $\|\ell\|_\infty\eta$ and the minimum-size designs above already attain it.
 
-Run the collision-space enumeration from the repository root.
+Run the collision-space enumeration from the experiment repository root.
 
 ```sh
-python3 books/omega-unification/replay/native-skew-collision-spaces.py
+python3 experiments/ch39-omega-research/replay/native-skew-collision-spaces.py
 ```
 
 ### Noisy traces cannot decide exact axial gate preparation {#ou-body-native-arithmetic-observation}

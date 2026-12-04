@@ -208,7 +208,7 @@ $$
 A+BT_4(x)+FT_5(x)-x=(1-x)(x-t)^2(Ux^2+Vx+W),
 $$
 
-with $U=-16F$, $V=(1+2t)U-8B$, and $W=(A+B)/t^2$. The interval bounds give $U>0$ and $V^2-4UW<-2.89$. The two angular constraints cancel the two Chebyshev means on the left. The retained proportion of the second-mode quadratic form is at most $A^2=0.7733184030943\ldots$. Weight $0$ by $h/(1+h)$ and each of $\pm\pi/9$ by $1/[2(1+h)]$ to satisfy both constraints and attain the bound. The other angular modes still require separate tests. [Interval certificate](../assets/hopf-paired-ring-certificate.py)
+with $U=-16F$, $V=(1+2t)U-8B$, and $W=(A+B)/t^2$. The interval bounds give $U>0$ and $V^2-4UW<-2.89$. The two angular constraints cancel the two Chebyshev means on the left. The retained proportion of the second-mode quadratic form is at most $A^2=0.7733184030943\ldots$. Weight $0$ by $h/(1+h)$ and each of $\pm\pi/9$ by $1/[2(1+h)]$ to satisfy both constraints and attain the bound. The other angular modes still require separate tests. [Interval certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/931ae465d626bbb0ab098250eecdbbe4afaa32a2/experiments/ch39-omega-research/replay/hopf-paired-ring-certificate.py)
 
 Look closely at the commutator defect $E = 1 + 2xyz - x^2 - y^2 - z^2$: it is no ad hoc polynomial, but the $3 \times 3$ Bargmann–Gram determinant of the three comparison anchors $(1, U, V)$. Whenever the two imaginary axes pull apart from collinearity, $E > 0$ registers the non-vanishing squared bivector area and the constant unit sectional curvature $K \equiv +1$ of $S^3$. The following Lean 4 frozen theorem establishes both geometric laws directly in exact integer and rational arithmetic:
 

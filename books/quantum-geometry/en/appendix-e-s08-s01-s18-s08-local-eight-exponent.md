@@ -185,6 +185,6 @@ $$
 
 The same finite turn works for any arc whose normalized centers converge to these limiting centers. Whether the global optimization attains $11/3$, or whether any global supercubic arc exists, remains open.
 
-Run the following command from the repository root to check the two positive dependences, the roll gap, the closed cap, the triangle support, and the finite turn. Interval endpoints are rounded outwards in units of $10^{-14}$. [Exact interval replay](../replay/two-page-quaternion-check.py)
+Run the following command from the experiment repository root to check the two positive dependences, the roll gap, the closed cap, the triangle support, and the finite turn. Interval endpoints are rounded outwards in units of $10^{-14}$. [Exact interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/two-page-quaternion-check.py)
 
-    python3 books/quantum-geometry/replay/two-page-quaternion-check.py --local-eight-exponent
+    python3 experiments/quantum-geometry/replay/two-page-quaternion-check.py --local-eight-exponent

@@ -180,7 +180,7 @@ $$
  A=Q(0,0,559674646),\quad B=Q(140944875,0,1794074670),\quad
  C=Q(15384930454,0,-1143172749),
 $$
-反向取逆。三角面余弦只有 $A^2\cdot B,AB\cdot C,BA\cdot C$ 三种。它们的最小值 $d_*$ 小于一，且超过 $\cos E$ 的八次 Taylor 上界 $1-E^2/2+E^4/24-E^6/720+E^8/40320$，故 $0<e<E$。乘积为 $U=CA^{-3}$ 的回路从零出发。将它平移一个顶点，再用边 $01$ 往返，可在同一基点实现 $AUA^{-1}$。证书检验两个虚部的叉积模方大于 $.00059925$，故两个回路乘积不交换。[有理数证书](../replay/cubic-path-quaternion-bound.py)
+反向取逆。三角面余弦只有 $A^2\cdot B,AB\cdot C,BA\cdot C$ 三种。它们的最小值 $d_*$ 小于一，且超过 $\cos E$ 的八次 Taylor 上界 $1-E^2/2+E^4/24-E^6/720+E^8/40320$，故 $0<e<E$。乘积为 $U=CA^{-3}$ 的回路从零出发。将它平移一个顶点，再用边 $01$ 往返，可在同一基点实现 $AUA^{-1}$。证书检验两个虚部的叉积模方大于 $.00059925$，故两个回路乘积不交换。[有理数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/cubic-path-quaternion-bound.py)
 
 对任意有限支撑的四元数序列 $f_i$，取 $w=.02201776238$，并考察
 $$

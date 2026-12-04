@@ -192,7 +192,7 @@ $$
 m\in M=[-5/16,-9/32],\qquad p\in T=[7/32,9/32],
 $$
 
-where $m$ denotes the neck section and $p$ the wall section. Save the certificate as `klein-bottle-crossing-gap.py` and run `python3 klein-bottle-crossing-gap.py` with Python 3.7 or newer to replay the cover and the bounds below. [Exact interval certificate at a fixed revision](https://github.com/the-omega-institute/trureturing-books/blob/286d735e24b32677ee77043d1ebcf59cb0a9f9e3/books/quantum-geometry/replay/klein-bottle-crossing-gap.py)
+where $m$ denotes the neck section and $p$ the wall section. Save the certificate as `klein-bottle-crossing-gap.py` and run `python3 klein-bottle-crossing-gap.py` with Python 3.7 or newer to replay the cover and the bounds below. [Exact interval certificate at a fixed revision](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/klein-bottle-crossing-gap.py)
 
 **Matching the two sheets.** On $M\times T$ the certificate bounds the whole neck ellipse at $x<0$, the wall center at $x>0$, and $h_x(p)<0$. Thus the wall angle must have positive cosine. The certificate also checks $R(p)^2>R(m)^2$. With signed neck angle $v_-$ and $k=\cos v_-$, matching the raw $z$ coordinates leaves two horizontal equations in $(m,p)$:
 
@@ -271,7 +271,7 @@ $$
 V(k)=(X(k),Y(k))=(W(k),\cos(2u_+)-\cos(2u_-)).
 $$
 
-Its projection $L_\phi(k)=X(k)\cos\phi+Y(k)\sin\phi$ along $(\cos\phi,\sin\phi)$ gives the signed wall-minus-neck gap at unit amplitude. Implicit differentiation of the matching equation and exact interval bounds give $X,Y>0$, $X'<0<Y'$ and $\det(V',V'')<0$ throughout the cosine interval. The arc is therefore strictly convex as a graph over $X$, since $d^2Y/dX^2=\det(V',V'')/(X')^3>0$. [Exact interval certificate at a fixed revision](https://github.com/the-omega-institute/trureturing-books/blob/4ae84fc8bd41df3584f185e1f5f71e13407935a6/books/quantum-geometry/replay/klein-bottle-crossing-gap.py)
+Its projection $L_\phi(k)=X(k)\cos\phi+Y(k)\sin\phi$ along $(\cos\phi,\sin\phi)$ gives the signed wall-minus-neck gap at unit amplitude. Implicit differentiation of the matching equation and exact interval bounds give $X,Y>0$, $X'<0<Y'$ and $\det(V',V'')<0$ throughout the cosine interval. The arc is therefore strictly convex as a graph over $X$, since $d^2Y/dX^2=\det(V',V'')/(X')^3>0$. [Exact interval certificate at a fixed revision](https://github.com/the-omega-institute/trureturing-experiments/blob/eb02cb182f78402636dee9a7f0d646702d929cbb/experiments/quantum-geometry/replay/klein-bottle-crossing-gap.py)
 
 Slide lines perpendicular to the projection direction in from either side. Their first contacts give the signed extrema. Write $X_\pm=X(\pm1)$ and $Y_\pm=Y(\pm1)$, and set $r=Y'/(-X')$. Since $r'=-\det(V',V'')/(X')^2>0$, the derivative $L_\phi'=(-X')\sin\phi\,(r-\cot\phi)$ can change sign only once, from negative to positive, for $0<\phi<\pi$. At $\phi=0$, $L_0=X$ decreases strictly. The endpoint tangents and the endpoint chord give the angles
 
