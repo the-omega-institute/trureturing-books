@@ -279,7 +279,8 @@ If the first three weights have no common positive lower bound, two sequences of
 
 ### Power readings at a registered height bin and phase readings near prime 2 {#ou-registered-height-four-shutters}
 
-[Four power readings in a registered height bin and the halfway phase near prime $2$](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-height-four-shutters-details) To read the multiplicity exactly at the upper endpoint, [coherently subtract the open band from the right-closed band at a matched carrier](appendix-g-fixed-clock-shutters.md#ou-coherent-landau-endpoint-multiplicity), then recover the multiplicity from six powers on the rising taper under classical RH. This uses separately prepared right-closed and open bands with the target as their common upper endpoint, registered cutoffs, a known endpoint phase and the stated bounds on the reference field, power error and carrier mismatch.
+A registered absolute height lets two pairs of power readings distinguish rising and falling weights. A half-integer frequency shift near prime $2$ also gives a phase reading. The difference between two crossing-pair midpoints also cancels a common detuning offset. [Measurement conditions and error bounds](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-height-four-shutters-details) To read the multiplicity exactly at the upper endpoint, [coherently subtract the open band from the right-closed band at a matched carrier](appendix-g-fixed-clock-shutters.md#ou-coherent-landau-endpoint-multiplicity), then recover the multiplicity from six powers on the rising taper under classical RH. This uses separately prepared right-closed and open bands with the target as their common upper endpoint, registered cutoffs, a known endpoint phase and the stated bounds on the reference field, power error and carrier mismatch.
+
 
 ## Two-axis readings with positive-ordinate Li weights {#ou-app-li-two-axis}
 

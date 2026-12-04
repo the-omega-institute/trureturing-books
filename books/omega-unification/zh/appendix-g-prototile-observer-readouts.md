@@ -60,6 +60,26 @@ $$
 
 例如坐标基纯态只有 $Z$ 部分携带超出 $1/8$ 的纯度；沃尔什基纯态则由 $H$ 携带。这解释了相同的 $8+56$ 位置表如何在给定注意力方向后产生不同的衰减率。
 
+<a id="mirror-arc-qomega-eight-slot-purification"></a>
+
+**八个卦限去相干后，有理纯化需要几维环境？** `MODEL` 取 §30.12 的八个非零有理态幅 $\psi_i$。用有理矩阵 $X$ 表示系统与环境的联合射影纯态，丢弃环境后得到 $XX^\top/\operatorname{Tr}(XX^\top)$。环境维数是 $X$ 的列数。对有理的 $0<\eta\le1$，令 $s=(8-7\eta)/\eta$。 `ARGUED` 当 $s$ 为有理平方时最少需要八维，其余情形最少九维。除去两侧可逆的态幅对角矩阵后，需分解的是 $G=\eta I+(1-\eta)J$，其中 $J$ 为全一矩阵。八列分解要求 $\det G=\eta^7(8-7\eta)$ 为平方。有理沃尔什矩阵把问题化为为 $\operatorname{diag}(s,1,\ldots,1)$ 找正比例的有理格拉姆分解。若 $s$ 非平方，以四平方定理取模方为 $s$ 的有理四元数，用其左乘矩阵的两块构造七个正交行，各有模方 $s$；余下一行放在第九坐标，模方为 $s^2$。取 $\eta=1/2$，一次去相干只需八维。连续两次独立施加同一通道，非对角项只余四分之一，等效 $\eta=3/4$，此时 $s=11/3$，最小环境升至九维。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403300780)
+
+<a id="mirror-arc-qomega-rational-dephasing-echo"></a>
+
+**两次切割之间保留环境，会看到什么？** `MODEL` 从初始环境向量 $e=(1,0,\ldots,0)$ 出发，给八个卦限各配一个有理单位向量 $v_i=(3,h_{i1},\ldots,h_{i7})/4$，其中七个符号是八阶沃尔什矩阵第 $i$ 行的非常数列。 `ARGUED` 不同向量的内积均为 $1/2$。令 $R_i$ 为以 $e-v_i$ 为法向的正交反射，便有 $R_ie=v_i$、$R_iv_i=e$。以卦限控制相应反射，一次作用后的系统约化密度中，全部非对角项保留一半。第二次使用新环境时，全部非对角项只余四分之一；若两次之间保留同一环境和系统的关联，同一反射再次作用便完全恢复初态。对于均匀输入，把系统投影回原始射线，就能以最优等先验正确率 $53/64$ 区分这两种两次切割。两次反射之间不实施测量；在独立制备的单次对照实验中，两种方案具有相同的约化密度。第二次的差异记录了环境是否穿过中间切面。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403419176)
+
+<a id="mirror-arc-qomega-second-cut-range"></a>
+
+**一次切割能约束第二次返回到什么程度？** `MODEL` 实环境的初态是单位向量 $e$。在卦限 $i$ 上两次使用同一个正交门 $U_i$，下述端点构造均有有理矩阵，中途保存环境，不作测量。置 $v_i=U_i e,\ w_i=U_i^2e$。给系统均匀初态，以第一次切割的全部非对角项保留一半作为校准条件。 `ARGUED` 第二次返回原射线的概率为 $P_2=\|\sum_iw_i/8\|^2$。 若还测知每个 $\langle e,v_i\rangle=3/4$，则 $\langle v_i,w_i\rangle=3/4$，由垂直于 $v_i$ 的分量得 $\langle e,w_i\rangle\ge1/8$，故 $P_2\ge1/64$。[八维沃尔什向量](#mirror-arc-qomega-rational-dephasing-echo)取 $w_i=(3/2)v_i-e$ 达到下界，取 $w_i=e$ 达到 $1$。也可把同样的首步向量全部放在与 $e$ 垂直的子空间，再将第二步向量置于其正交补；选和为零的八个有理正则单形向量，便达到 $P_2=0$。相继作以 $e-v_i$ 和 $e-w_i$ 为法向的两次反射，（零法向量时取恒等操作），就能实现所需的同一个门 $U_i$。两个不同下界衡量了环境校准比单次系统密度多给出多少信息。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403578191)
+
+<a id="mirror-arc-qomega-double-dephase-curve"></a>
+
+**两次同强度的部分去相干。** `MODEL` 对由八个非零有理态幅构成的射影纯态，设一次操作保留各非对角项的有理比例 $0<t<1$。 `ARGUED` 独立执行两次后保留 $t^2$，其有理射影纯化总是需要九维环境。若八维足够，前述判据要求 $(1+7t^2)/(1-t^2)$ 为有理平方，从而 $y^2=(1-t^2)(1+7t^2)$ 有非零有理解。置 $X=-7t^2,Y=7ty$，即得 $Y^2=X(X-1)(X+7)$ 的一个 $Y\ne0$ 的点。此曲线仅有无穷远点和三个二阶点。二同源下降的一个检验是 $-u^4+6u^2v^2+7v^4$ 在 $u,v$ 互素时模 $16$ 只取 $7,12,15$，由此排除平方类 $-1$；对偶曲线的下降像至多含 $1,2$，因此秩为零。模 $3,5$ 的良约化各有四点，限定了有理挠点。对均匀初态，投影回原射线即可区分一次与两次操作，先验各半时最优成功率为 $1/2+7t(1-t)/16$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403362544)
+
+<a id="mirror-arc-qomega-prime-threshold-width"></a>
+
+**用素数相位选择一次操作。** `MODEL` 从前十万个正零点纵坐标中均匀择 $\gamma$，若 $\cos(\gamma\log p)>0$ 则保留系统态，其余情形在八个卦限中作完全去相干。这样实际的非对角保留率是正号次数除以 $100000$。 `CERT` 对 $p=2,3,5,7,11,13$，经区间计算逐项确定的正号次数为 $46742,45608,44877,44664,44602,44733$。六个有理保留率的 $(1+7t)/(1-t)$ 都不是平方。 `ARGUED` 将八个非零有理坐标表示的射影纯态输入各通道，依照[有理射影纯化判据](#mirror-arc-qomega-eight-slot-purification)，输出的有理射影纯化最小环境维数均为九。 `ARGUED` 对固定 $p$，[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 与[附录 C.1](appendix-c.md)的固定频率公式给出各余弦谐波平均趋零；在两个符号边界之外用偶三角多项式逼近，得 $t\to1/2$。极限通道一次作用的平方比恰为 $9$，对同一类有理输入，输出的最小有理射影纯化维数为八。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403488378)
+
 ## 地址因子之间的共相位
 
 <a id="mirror-arc-qomega-minimal-phase-ports"></a>
