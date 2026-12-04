@@ -193,11 +193,15 @@ $$
 
 当每个读数允许独立的绝对误差 $\delta$ 时，保证区分的精确条件是 $\delta<E/2$。达到等号时，两条极端曲线的逐点中值在整个窗口都同时符合两种模型。固定窗口总宽时，$\coth$ 在正半轴上严格凸，故 $a=b=d$ 提供最高的容许误差 $J\tanh(\eta d/2)/(4\eta)$，正好是上面的三点阈值。这里的观测模型只校准局部背景，窗外的全局谱信息还可约束两个自由系数。
 
+若允许两路各自拟合原点分布，可用[两条带标签的有限谱读数](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height)控制辨路余量所需的截高。
+
 **用三次 Mellin 读数辨认正交折行。** `MODEL` 取法向内积为 $24/25$ 和 $23/41$ 的两条正交弧腿。折行与直达弧共用终点和法向对数钟总量 $L_*=\log(1025/552)$。第一条弧腿在 $\ell=\log(25/24)$ 处结束，直达弧则在累计钟读数为 $L_*/2$ 处取标记。将两处钟读数之差的十分之一校准为滞后步长 $s=(L_*/2-\ell)/10=\log(984/575)/20$。以 $\sigma=0$ 表示直达，以 $\sigma=\pm1$ 表示两种折行编码。[正交接合的有理法向](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
 
 由 [@thm-ou-ch03-imported-rh]，用临界线上的纵坐标组成 $X(t)=\sum_{|\gamma|\le8192}\operatorname{sinc}^{6}(\gamma/40)\cos(\gamma t)$，取两种符号并计重数，$\operatorname{sinc} x=\sin(x)/x$ 在零点连续延拓。令 $Z=X(0)$。预设 $c_0=\log 2-1/1000$，依次读取 $X(c_0+\sigma s+e+js)/Z$（$j=-1,0,1$）。每份记录可有独立的原点误差 $e$（$|e|\le1/100$）、常偏置与增益向量，三次读数共用这组参数，增益向量的欧氏范数至少为 $g_0>0$。
 
 将首尾读数的距离减去两段相邻距离中的较大者。素数 $2$ 对应的局部凹谷使直达记录的这个差为负，两种折行记录的差为正。即使每次读数的欧氏误差达到 $g_0/(200Z)$，符号也保持。若改用满足 $X(m+s/2)=X(m-s/2)$ 的校准中心 $m\in(\log 2-1/500,\log 2)$，无噪声时任何小于 $s/2$ 的原点误差预算都可辨路。预算达到 $s/2$ 时，直达和正向折行分别取原点误差 $s/2$ 和 $-s/2$，所有滞后上的读数就相同。[割线界与有限谱复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320148533)
+
+<a id="ou-mellin-fold-independent-scale"></a> 三次相位标记的二阶乘积消去线性相位漂移。若两路独立拟合钟速，则折返点造成的最小滞后 $k_{\min}d$ 超过 $2h$ 时，误差半径 $h$ 内仍可辨路。 [三次标记能否分辨分别拟合钟速的折行？](appendix-g-two-route-arrival-and-proper-time.md#ou-mellin-fold-independent-scale)
 
 另一个实验同时读取相位均值的两个正交分量。若共同的未知滞后满足 $t=\log 2+x/16$ 且 $29/64\le x\le37/64$，三次读数采用相同的截高（含端点的 $T\ge8192$ 或完整谱 $T=\infty$）并共用保定向的仿射探测器，两个带标签的参考读数和路线读数形成的有向面积就可辨路。[同一滞后的参考读数与误差界](appendix-a-window-cutoffs-and-path-memory.md#ou-app-labelled-common-delay-area)
 
@@ -448,6 +452,8 @@ $$
 临界线定理 [@thm-ou-ch03-imported-rh] 将非平凡零点写成 $1/2+i\gamma$。按比例权重 $\operatorname{sinc}^4(\gamma/T)$ 抽取带符号的纵坐标 $\gamma$，计入解析重数。这里 $\operatorname{sinc}x=\sin x/x$ 在零点取值一，$Z_T$ 为权重之和。令 $Y=u_T\gamma\bmod 2\pi$，在 $\log 4$ 窗口的右缘附近选取滞后 $u_T$ 使 $\mathbb E\cos Y=0$。每批三份或五份同步副本共用 $Y$ 和误差 $D$。误差可依赖 $Y$，两条路线采用相同的条件误差律。给定 $(Y,D)$，各副本独立地以 $(1-\cos(Y+D))/2$ 的概率走两圈。校准后只保留正比特的总数。
 
 `ARGUED` 取误差上限 $7\pi/(2Z_T)$。三份计数的分布相同要求消去一次和三次余弦矩，五份计数还要求消去五次。一次矩的目标为零时，归一化的三次和五次抵消量 $(z_3,z_5)$ 在极限中须满足 $|z_5|\le 1-z_3^2$。由[显式公式](#clock-ou-native-rectangle-prime-slopes)得到此处的目标 $z_j=(2^j-1/[2^j(2^{4j}-1)])/(7j)$。两个目标约为 $0.38095$ 和 $0.91429$，各自都小于一，但 $z_3^2+z_5\approx1.05941$。因此 $T$ 充分大时，三份计数可完全重合，五份计数仍能分辨路线。使五份计数重合的最小误差上限乘以 $Z_T/\pi$ 趋于 $3.68273\ldots$。[素数幂校准与计数证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332242932)
+
+<a id="ou-waist-six-click-sign-compression"></a> 在等长腰面路线的六次点击实验中，计数和有向标签给出一个符号位。两路具有相同正相位矩 $m=\mathbb E\cos(4\pi d)$ 时，此位保留单组的全部总变差。当允许制备的矩下确界 $m_0>0$ 时，两组的相同位串已可能支持相反的最优判决。在 $m_0\downarrow0$、$nm_0^2\to\lambda\in(0,\infty)$ 的极限，达到相同最坏判错率所需的独立组数 $n$ 用完整读数可少约 29%。[制备、似然比与样本数推导](appendix-a-waist-design-corrections.md#ou-waist-six-click-repeated-test)
 
 也可以用一次交换实验辨认中点是否重抽纵坐标。两臂各走两种闭路一次，顺序相反，所以总钟时相等。两种闭路各自的钟时不同，产生的半程点击概率为 $p$。在共享半程参考、独立重抽概率为 $r$ 且仪器无额外相位漂移时，完整交换的点击概率为 $2r p(1-p)$。一旦 $0<p<1$，这两个读数便确定 $r$。 [交换两半程后测量中点重抽概率](appendix-g-native-phase-readouts.md#ou-midpoint-ordinate-redraw-echo)
 
@@ -845,9 +851,7 @@ $$
 
 固定处于量程内部的 $g,m$，令 $x=\log m/g$。逆钟时展开为 $T_m=4Kx+2Kx^3/(3N^2)+O(N^{-4})$。增益为一时，三个适当计时的回程即可在 $\log 23$ 两侧取样，而 $\log29>\pi$，任何回程次数都达不到这个延迟。这个边界来自仪器采用的主转角读出。 [经典 RH 的冻结声明](https://github.com/the-omega-institute/trureturing/blob/8a5f3e72049ce3567c5f61062104bf531ddaeecd/D5/S3/Zeros/GRH.lean#L18)
 
-<a id="clock-ou-finite-loop-orientation-loss"></a>
-
-`MODEL / ARGUED` 净转角还能读出回路朝向造成的损失。设 $U=N\arctan(\sinh(T/(4KN)))\le\pi$，使累计角度保持在主转角量程内。在同一标架中，记第 $j$ 圈的实测转角为 $\beta_j$，前 $j$ 圈拼接后的净转角为 $\alpha_j$，取 $\alpha_0=0$。令 $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$。由三角不等式，各 $\delta_j$ 均非负，它们之和为 $\sum_j\beta_j-\alpha_N\le U-\alpha_N$。因此各圈的钟时分配和三角形形状也可占用同一份总亏量。
+<a id="clock-ou-finite-loop-orientation-loss"></a> `MODEL / ARGUED` 净转角还能读出回路朝向造成的损失。设 $U=N\arctan(\sinh(T/(4KN)))\le\pi$，使累计角度保持在主转角量程内。在同一标架中，记第 $j$ 圈的实测转角为 $\beta_j$，前 $j$ 圈拼接后的净转角为 $\alpha_j$，取 $\alpha_0=0$。令 $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$。由三角不等式，各 $\delta_j$ 均非负，它们之和为 $\sum_j\beta_j-\alpha_N\le U-\alpha_N$。因此各圈的钟时分配和三角形形状也可占用同一份总亏量。
 
 若 $\alpha_{j-1}>0$，记此前各圈之积的有向转轴为 $u$，下一圈的有向转轴为 $v$。在同一标架中，它们的加权偏离由三个转角精确给出，
 $$
@@ -989,7 +993,7 @@ $$
 
 三档差值的概率加权平方和为 $(D\kappa)^2(x^2+y^2)/3$，因此能反演任意谱方向，反演范数为 $\sqrt3/(D\kappa)$。在四等概率标签到三个输出的所有随机信道中，该例的最小方向平方增益最大。确定性合并相邻两标签只给归一化平方增益 $1/4$，合并相对两标签则丢失一个方向。[随机压缩的最优界与等号情形](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341494691)
 
-取 $H=2^{40}$、$\beta_H=H/(4\pi Z_H)$。应用[附录 C.1 的带符号 Landau 估计](appendix-c.md#尖截断的陆道和)，对高度积分得到三角加权均值。在 $m=4$ 时 $|M/\beta_H+\log(2)/2|<1/40$，在 $m=6$ 时 $|M/\beta_H|<1/25$。若每路每档的同号频率误差至多 $D\kappa\beta_H/100$，反演后的 $\Re(M/\beta_H)$ 误差至多 $3/100$，阈值 $-1/5$ 足以区分这两个地址。这里零点制备、时钟与检测标定均为模型输入，有限高度界使用附录中的书面估计。
+取 $H=2^{40}$、$\beta_H=H/(4\pi Z_H)$。应用[附录 C.1 的带符号 Landau 估计](appendix-c.md#尖截断的陆道和)，对高度积分得到三角加权均值。在 $m=4$ 时 $|M/\beta_H+\log(2)/2|<1/40$，在 $m=6$ 时 $|M/\beta_H|<1/25$。若每路每档的同号频率误差至多 $D\kappa\beta_H/100$，反演后的 $\Re(M/\beta_H)$ 误差至多 $3/100$，阈值 $-1/5$ 足以区分这两个地址。这里零点制备、时钟与检测标定均为模型输入，有限高度界使用附录中的书面估计。 <a id="ou-waist-odd-count-single-cutoff"></a> 另取三次点击，只保留总数的奇偶性便能读出三阶相关。这套九圈实验取截高 $H=32768$；用同一截高的空窗扣去背景后，前向读数可分辨 $3$ 和 $9$ 的素数幂权重。 [九圈奇偶读数与截尾界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-odd-count-single-cutoff)
 
 ## G.5.9 两条路线的抵达时刻与固有时 {#clock-ou-proper-time-spacetime-routes}
 
