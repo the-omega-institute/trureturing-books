@@ -291,6 +291,19 @@ F_\epsilon(t)=\frac{1}{\sqrt{\epsilon}}\arctan\!\left(\frac{t-z_*}{\sqrt{\epsilo
 $$
 其导数为 $1/(\epsilon+(t-z_*)^2)$。用固定步长上限等分这个坐标的值域，便使每一段的长度小到足以将该段内的所有混合弦压在观测下方。快格射线也在观测下方，因此可选一个对慢格、快格和零顶点均严格分离的斜率。坐标值域的长度至多为 $\pi/\sqrt{\epsilon}$，给出所需段数的上界。常数适用于上述固定响应，应用到指定素数窗时须核对两条响应曲线和休眠格。[最小证书数的平方根界](lean:D5/S3/Geometry/ProbabilityTransport/TwoActiveClockClearanceScaling.minimum_count_sqrt_bounds)
 
+**平方根界的领先常数是多少？** 令 $h(t)=H(t,t)$，仍用同一模型、窗口和观测点。记
+$$
+\beta=\partial_2 H(z_*,z_*),\qquad \kappa=-\frac{h''(z_*)}{2}.
+$$
+两者均严格为正。最少证书数满足
+$$
+\lim_{\epsilon\downarrow0}\sqrt{\epsilon}\,N(\epsilon)=\frac{\pi\beta}{\sqrt{\kappa}}.
+$$
+
+在 $z_*$ 的一个小邻域内，慢格参数使弦高下降，快格参数使弦高上升。子区间 $[a,b]$ 的最高混合弦因此是 $H(a,b)$。快格射线已有严格余量，所以整段可严格分离的条件恰是 $H(a,b)<q+\epsilon$。这个条件把每段长度与起点处的余量联系起来。用 $\kappa\pm\eta$ 夹住对角落差的二次系数，再用 $\beta\pm\eta$ 夹住快格偏导，可以分别用两套反正切坐标控制下界和上界。覆盖允许重叠。下界把各段裁到同一邻域后相加其坐标长度，仍须达到邻域总宽。
+
+固定邻域后，剩余窗口只需与 $\epsilon$ 无关的有界段数。邻域在二次系数为 $k$ 的反正切坐标中的宽度乘以 $\sqrt{\epsilon}$ 后，趋于 $\pi/\sqrt{k}$。令 $\eta$ 趋于零，所得常数仍只用于上述固定响应。指定素数窗的应用须核对两条响应和休眠格。[最少证书数的精确极限](lean:D5/S3/Geometry/ProbabilityTransport/TwoActiveClockExactLimit.minimum_count_exact_limit)
+
 **抽象截断双曲正弦模型最少需要多少次读数？** 对任意有限组 $n$ 个互异的正钟率 $s_i$ 和给定的偏移上界 $b$，在抽象的 $F$ 公式中，取足够晚的 $T$，用 $0\le j<n$ 的 $n$ 个命令 $T+j$ 即可同时稳定恢复表和偏移。两张表的总和均为一，允许零格，比较表还可以含负数。若第一张表非负、两偏移的绝对值至多为 $b$，且最大的均值差为 $\eta$，则偏移差及每格的误差都至多为 $C\eta$，其中 $C$ 取决于所选命令和偏移上界。
 
 晚时刻的各钟率均已激活。记 $A_i^\pm=p_i e^{\pm s_i\Delta}$、$V^\pm_{ji}=e^{\pm j s_i}$、$D_T=\operatorname{diag}(e^{-Ts_i})$。用 $(4/J)D_T(V^+)^{-1}$ 乘均值向量，得到 $A^+-4D_T(V^+)^{-1}V^-D_T A^-$。各正钟率互异，保证 $V^+$ 可逆。对正指数振幅，在比较偏移处计算 $\sum_i A_i^+e^{-s_i\Delta'}-1$，各项同号，因而在允许区间内有一个与 $|\Delta-\Delta'|$ 成正比的下界。控制偏移后即可控制逐格误差。负指数振幅对偏移和单格质量满足 Lipschitz 界，乘矩阵后的贡献随 $e^{-2T\min_i s_i}$ 衰减。选取足够晚的 $T$，就能将这一项吸收到误差估计中。
