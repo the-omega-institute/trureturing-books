@@ -28,7 +28,7 @@ $$
 -\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}\,\delta_{\log m}(s)\right].
 $$
 
-取支撑紧含于正半轴的光滑测试函数 $\varphi$，代入 $h(z)=\int\varphi(s)e^{izs}\,ds$。微分算子先消去泊松权的分母。显式公式的极点给出 $2\cosh(s/2)$，Gamma 因子的对数导数积分给出 $-e^{-s/2}/(1-e^{-2s})$，角频率约定使每个正素数幂对应一个位于 $\log m$ 的原子。原点的分布项在此测试范围内消失。[Carneiro & Milinovich, Lemma 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf)
+取支撑紧含于正半轴的光滑测试函数 $\varphi$，代入 $h(z)=\int\varphi(s)e^{izs}\,ds$。微分算子消去泊松分母。显式公式给出极点项 $2\cosh(s/2)$、伽马因子项 $-e^{-s/2}/(1-e^{-2s})$，以及每个正素数幂在 $\log m$ 处的原子。原点的分布项在此测试范围内消失。原子之间的同一密度也决定了腰面高斯钟的窄窗读数。[Carneiro & Milinovich, Lemma 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf) 若每路允许一个素数通道失效，三个素数对中仍有一对可比较。第一谐波在三对上给出的均值间距都大于第二谐波。 [高斯钟的三个素数对](appendix-g-waist-spin-calibration.md#ou-waist-gaussian-clock-prime-pairs)
 
 由于泊松权可求和，$F_\eta$ 连续。在任一正素数幂位置 $s_0=\log m$ 将恒等式局部积分，得到 $F_\eta'(s_0+)-F_\eta'(s_0-)=(\eta/Z)\Lambda(m)/\sqrt m$；相邻原子之间读数光滑。对矩形比例的理想连续扫描，可达的内部跳跃恰为 $0<\log m<L$ 的素数幂，每个跳跃对 $r$ 的导数还要乘以 $2L(1-r^2)/(1+r^2)^2$。若 $L\leq\log2$，内部没有素数幂跳跃。连续扫描的分辨率与重复实验的噪声由仪器给定。这个实数读数还可以配合一项带符号的谱制备，考察相位和报告顺序的作用。
 

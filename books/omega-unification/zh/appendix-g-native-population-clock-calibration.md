@@ -224,100 +224,15 @@ $$
 
 在 $\kappa=0$，完整行 $b_j/\sum_i b_i$ 仍识别权重比，任意 $a,u$ 则完全不可见。$m\ge2$ 时 $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ 在正增益严格正、零增益为零，故两者被精确总体律区分。$m=1$ 时每步在唯一时长类中均匀选择，任何增益和制备都不可见。任意有限组实际合法记录在每组允许参数下仍有正似然，故全域分类或紧盒有限总体识别都不给出普遍零错误的有限随机数据证书。物理制备、增益及钟单位的选择仍是独立问题；这里的新分类是既定 `MODEL` 中的 `ARGUED` 数学，不是新的 Lean 验证或完整统一。
 
-## 仿射制备反演的精确误差增益 {#ou-waist-affine-exact-gain-details}
+## 仿射制备反演的精确误差增益
 
-[腰面曝光模型](appendix-g-waist-spin-calibration.md#ou-waist-affine-preparation-moments)由完整记录辨认制备矩。以下误差界量化报告误差如何传到这些矩。
+各项增益的推导按制备模型排列。 <a id="ou-waist-affine-exact-gain-details"></a>[仿射制备反演的精确误差增益](appendix-a-native-calibration-inversion.md#ou-waist-affine-exact-gain-derivation)
 
-`ARGUED` 令制备参数 $t$ 取在 $\mathbb R^d$ 中一个含内点的区域。若单次报告的概率向量为 $p(t)=b+At$，并且 $A$ 满列秩，便可用奇异值标定反演。整轮保持同一 $t$，条件独立曝光 $n\ge1$ 次。比较两份制备，假设其次数低于 $n$ 的各矩都相等。记最高矩的差为 $\Delta M_n$，完整 $n$ 次记录概率张量的差为 $\Delta R_n$。展开条件概率乘积，所有低次项抵消，故
-
-$$
-\Delta R_n=A^{\otimes n}\Delta M_n,\qquad
-\|\Delta M_n\|_F\le\sigma_{\min}(A)^{-n}\|\Delta R_n\|_F .
-$$
-
-这个增益可由两组合法制备精确达到。取对应最小奇异值的单位右奇异向量 $v$，在制备域内选 $n+1$ 个等距点 $t_j=t_*+jh v$，$0\le j\le n$。按 $(-1)^{n-j}$ 的正负，把权重 $\binom nj/2^{n-1}$ 分给两组。每组权重和都是一。$n$ 阶前向差分消去所有低次矩，最高矩差为 $(n!h^n/2^{n-1})v^{\otimes n}$，正好达到上述范数比。
-
-`CERT` 取四个报告，$b=(1,1,1,1)/4$，两个斜率列分别为 $(1,-1,0,0)/8$ 与 $(0,0,1,-1)/16$，参数在 $[-1,1]^2$。两次曝光的精确增益是 $128$。若仅报告第一个结果是否出现，单次比特率只依赖第一参数。四角等权和同符号对角两点等权具有相同的第一参数分布，因而给出任意长度的相同比特律。它们的二阶混合矩分别为零与一，两次完整报告中“先第一结果、再第三结果”的概率差为 $1/128$。[有限差分构造与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346619912)
-
-### 固定制备表上的精确增益 {#ou-waist-catalogue-exact-gain-details}
-
-`ARGUED` 若参数只能从非空表 $\{t_1,\ldots,t_N\}$ 选取，由低阶矩相同的两份制备所能产生的最高矩差，其方向恰由子空间
-
-$$
-S_n=\left\{\sum_j c_j t_j^{\otimes n}:
-          \sum_j c_j t_j^{\otimes k}=0\text{ 对所有 }0\le k<n\right\}
-$$
-
-给出。约定 $t_j^{\otimes0}=1$。非零矩差的系数 $c$ 具有相等的正负总质量，分别归一化便得到两份制备，产生同方向的矩差。若 $S_n=\{0\}$，低阶矩已经确定第 $n$ 阶矩。否则把 $A^{\otimes n}$ 限制在 $S_n$ 上。该限制为单射时，最坏反演增益是其最小奇异值的倒数，由一对归一化制备达到。有非零核时，某两份制备的完整记录相同，其最高矩不同。这里允许 $A$ 本身降秩，因为实际制备表决定了需要辨认的方向。
-
-对同一直线上的 $n+1$ 个不同参数点，用标量坐标 $s_j$ 表示其在线上的位置。取系数 $c_j=1/\prod_{k\ne j}(s_j-s_k)$。这是 Lagrange 基多项式的最高次系数，所以 $\sum_jc_j s_j^k=0$ 对 $k<n$ 成立，而 $\sum_jc_j s_j^n=1$。再分开归一化正负权重便得到等低阶矩的两份准备。
-
-`CERT` 沿用上述四报告模型，若制备表只有 $(0,0),(1/3,0),(1,0)$，一份在两个端点以 $2/3,1/3$ 取样，另一份只取表中的 $(1/3,0)$。第一参数的二阶矩差为 $2/9$，而可达差空间仅由该轴的平方张量张成。固定表的精确增益为 $32$。把同一三点表放在第二参数轴上，完整报告的精确增益为 $128$。只记录第一个结果是否发生时，整张第二参数轴制备表给出同一个比特律。[固定表与非等距制备的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346881922)
-
-### 低阶矩同时变化时的最高矩增益 {#ou-waist-affine-unmatched-moment-gain-details}
-
-`ARGUED` 对标量制备参数，令单次概率列向量为 $p(t)=b+ta$，其中 $a\ne0$、$\sum_x b_x=1$、$\sum_x a_x=0$。一次选定 $t$，随后条件独立地曝光 $n\ge1$ 次。假设制备域至少含 $n+1$ 个不同参数。现在比较两份任意制备，允许所有低阶矩同时变化。写 $r=(a\cdot b)^2/(\|a\|^2\|b\|^2)$，则从完整有序概率张量恢复第 $n$ 阶矩的精确 Frobenius 增益为
-
-$$
-\sup_{\Delta R_n\ne0}
-\frac{|\Delta m_n|}{\|\Delta R_n\|_F}
-=\frac{\sqrt{1-r^n}}{\|a\|^n(1-r)^{n/2}} .
-$$
-
-设 $S=\operatorname{span}\{a,b\}$，取 $f\in S$ 垂直于 $b$ 的单位向量并令 $f\cdot a>0$。由质量约束，$a,b$ 线性无关，故 $r<1$。投影全一向量到 $S$ 后归一化为 $w$，它垂直于 $a$，且 $(f\cdot w)^2=r$。所有对称的记录差都位于 $\operatorname{Sym}^n S$ 中与 $w^{\otimes n}$ 正交的超平面，因为记录差的概率总和为零。展开 $(b+ta)^{\otimes n}$，各次幂的系数构成 $\operatorname{Sym}^n S$ 的一组基。常数矩在两份制备间抵消，其余系数恰好张成上述超平面。
-
-在该超平面上，$\langle f^{\otimes n},\Delta R_n\rangle=(f\cdot a)^n\Delta m_n$。把 $f^{\otimes n}$ 投影到超平面后，其范数为 $\sqrt{1-r^n}$，由此得到精确的泛函范数。任取制备域中的 $n+1$ 个不同点，Vandermonde 系统可解出实现任意矩差方向的零总量系数。把正负系数各自归一化后即可由两份制备达到取等方向。
-
-`CERT` 取 $b=(3/4,1/4)$、$a=(1/8,-1/8)$、$t\in[-1,1]$。一般 $n$ 的增益平方为 $40^n-8^n$。两次曝光时，一份在 $-1,1$ 处取权 $13/24,11/24$，另一份取 $0$。矩差为 $(-1/12,1)$，完整记录差为 $(0,-1/96,-1/96,1/48)$，精确增益为 $16\sqrt6$。若两份制备的一阶矩匹配，同一仪器的精确二阶增益为 $32$。[两次曝光的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7347644026)
-
-### 多参数制备的误差增益 {#ou-waist-multivariate-free-moment-gain-details}
-
-`ARGUED` 令 $p(t)=b+At$，其中 $\mathbf1^\top b=1$、$\mathbf1^\top A=0$，$A$ 满列秩，参数域有内点。整轮保持同一个 $t$，给定它后独立曝光 $n\ge1$ 次。比较两份制备，允许所有低阶矩变化。设 $S=\operatorname{span}(\{b\}\cup\operatorname{im} A)$，$w$ 为全一向量在 $S$ 上投影的单位方向，并令
-
-$$
-D=(I-bb^\top/\|b\|^2)A,\qquad L=D^+,\qquad u=(Lw)^{\otimes n},
-$$
-
-其中 $D^+$ 是 Moore–Penrose 伪逆。由质量条件，$b$ 与 $A$ 的列线性无关，故 $D$ 仍满列秩。因 $Lb=0$、$LA=I$，$L^{\otimes n}$ 将完整记录差送到第 $n$ 阶矩差。
-
-记录差位于 $\operatorname{Sym}^n S$ 中与 $w^{\otimes n}$ 正交的超平面。在有内点的参数域上，次数至多 $n$ 的非零多项式不能处处消失，因此概率张量 $p(t)^{\otimes n}$ 张成整个 $\operatorname{Sym}^n S$。这些张量都具有单位总质量，所以超平面的任一方向可以写成它们的有限线性组合，系数和为零。将系数的正负部分分别归一化，就能以两份合法制备实现该方向。在对称参数张量空间上取下列算子的最大特征值，便得到精确 Frobenius 增益的平方。
-
-$$
-\lambda_{\max}\!\left(\bigl((D^\top D)^{-1}\bigr)^{\otimes n}-u u^\top\right).
-$$
-
-投影到零质量超平面产生的这一项秩至多为一。单参数时，上式退回前一节的闭式。
-
-`CERT` 取 $b=(1/4,1/4,3/8,1/8)$，$A$ 的两列分别为 $(1,-1,0,0)/8$ 与 $(0,0,1,-1)/16$，参数在 $[-1,1]^2$。此时 $D^\top D=\operatorname{diag}(1/32,1/144)$，$Lw=(0,-4)$。两次曝光的三个对称方向的特征值为 $1024,4608,20480$，故精确增益为 $64\sqrt5$。一份制备在第二参数轴的 $-1,1$ 处取权 $21/40,19/40$，另一份取原点。其二阶矩差的范数为一，有序记录差的范数平方为 $1/20480$，恰好达到上界。[多参数推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348107619)
-
-### 基准概率何时提高反演增益？ {#ou-waist-affine-gain-growth-details}
-
-`ARGUED` 记 $G_0=(A^\top A)^{-1}$、$z=G_0 A^\top b$、$b_\perp=b-Az$，并令 $v=z/\|b_\perp\|$。质量条件给出 $b_\perp\ne0$。由秩一求逆公式，$(D^\top D)^{-1}=G_0+vv^\top$。质量方向为 $w=b_\perp/\|b_\perp\|$，而 $Lw=-v$，所以低阶矩可变化时的平方增益算子为
-
-$$
-K_n=(G_0+vv^\top)^{\otimes n}-(vv^\top)^{\otimes n}.
-$$
-
-记 $\lambda=\lambda_{\max}(G_0)$、$\Lambda=\lambda_{\max}(G_0+vv^\top)$、$\beta=\|v\|^2$。匹配低阶矩时的平方增益为 $\lambda^n$。在对称张量空间上，$\Lambda^n-\beta^n\le\lambda_{\max}(K_n)\le\Lambda^n$。上界来自减去半正定项，下界用 $G_0+vv^\top$ 的最高单位特征向量的 $n$ 次张量取 Rayleigh 商。因 $G_0$ 正定而 $\Lambda>\beta$，增益的 $n$ 次根趋于 $\sqrt{\Lambda}$。
-
-对每个 $n\ge2$，自由低阶矩严格提高增益恰当 $\Lambda>\lambda$。令 $E$ 为 $G_0$ 的最高特征空间。若 $v$ 在 $E$ 上有非零投影，取单位 $x\in E$ 使 $\gamma=(v\cdot x)^2>0$。$x^{\otimes n}$ 的 Rayleigh 商为 $(\lambda+\gamma)^n-\gamma^n>\lambda^n$。若 $v\perp E$ 且 $\Lambda>\lambda$，取单位 $x\in E$ 和对应 $\Lambda$ 的单位特征向量 $y$，将一个 $x$ 与 $n-1$ 个 $y$ 对称张量化。修正项在这个向量上为零，得到特征值 $\lambda\Lambda^{n-1}>\lambda^n$。若 $\Lambda=\lambda$，则 $v\perp E$，任取单位 $x\in E$ 即由 $x^{\otimes n}$ 达到上界 $\lambda^n$。单次曝光时 $K_1=G_0$。
-
-若 $v\perp E$，可直接用原仪器的 $G_0$ 判定是否越过阈值。$\Lambda>\lambda$ 当且仅当 $v^\top(\lambda I-G_0)^+v>1$。在 $E^\perp$ 上，$\lambda I-G_0$ 正定，用其逆平方根作合同变换后，减去的秩一项的唯一可能非零特征值正是这个量。
-
-`CERT` 取斜率列 $(1,-1,0,0)/8$、$(0,0,1,-1)/9$，参数域为 $[-1/4,1/4]^2$，则 $G_0=\operatorname{diag}(32,81/2)$。两组基准 $(1/2,1/8,3/16,3/16)$ 和 $(9/16,1/16,3/16,3/16)$ 都仅沿第一参数轴偏移。其 $\beta$ 分别为 $144/17$ 和 $256/17$，处于阈值 $17/2$ 的两侧。后一组在每个 $n\ge2$ 都提高增益，前一组保持原增益。[阈值推导和有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348484908)
-
-### 秩一修正造成多大的谱缺口？ {#ou-waist-affine-spectral-deficit-details}
-
-`ARGUED` 记 $H=G_0+vv^\top$，$\kappa_n=\lambda_{\max}(K_n)$，并沿用 $\Lambda=\lambda_{\max}(H)$、$\beta=\|v\|^2$。若 $H$ 的最高特征空间中有单位向量 $y\perp v$，则 $y^{\otimes n}$ 恰好达到上界 $\kappa_n=\Lambda^n$。否则最高特征值简单。取其单位向量 $y$，令 $a=|\langle v,y\rangle|^2>0$，则 $\kappa_n<\Lambda^n$，因为 $y^{\otimes n}$ 是 $H^{\otimes n}$ 唯一的最高特征方向，而修正项在这个方向上为正。
-
-在对称张量空间中，写 $e=y^{\otimes n}$、$u=v^{\otimes n}$，记 $w$ 为 $u$ 在 $e^\perp$ 上的投影，$B$ 为 $H^{\otimes n}$ 在 $e^\perp$ 上的限制。至少有两个参数时，记 $H$ 的次大特征值为 $\Lambda_2$。上一节的下界给出 $d_n=\Lambda^{n-1}(\Lambda-\Lambda_2)-\beta^n>0$ 时，$\kappa_n$ 严格超过 $\lambda_{\max}(B)=\Lambda^{n-1}\Lambda_2$。在此区间，秩一特征值方程 $1=\langle u,(H^{\otimes n}-\kappa_n I)^{-1}u\rangle$ 可沿 $e$ 与 $e^\perp$ 分解，得到
-
-$$
-\Lambda^n-\kappa_n
-=\frac{a^n}{1+\langle w,(\kappa_n I-B)^{-1}w\rangle}.
-$$
-
-因 $\|w\|^2=\beta^n-a^n$，右侧介于 $a^n/[1+(\beta^n-a^n)/d_n]$ 与 $a^n$ 之间。由 $\beta<\Lambda$，条件 $d_n>0$ 对充分大的 $n$ 成立，且两界除以 $a^n$ 后都趋于一。因此缺口渐近于 $a^n$，相对缺口渐近于 $(a/\Lambda)^n$。在单参数情形，补空间为空，缺口恒为 $a^n$。[秩一谱缺口推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351563736)
+- <a id="ou-waist-catalogue-exact-gain-details"></a>[固定制备表上的精确增益](appendix-a-native-calibration-inversion.md#ou-waist-catalogue-exact-gain-derivation)
+- <a id="ou-waist-affine-unmatched-moment-gain-details"></a>[低阶矩同时变化时的最高矩增益](appendix-a-native-calibration-inversion.md#ou-waist-affine-unmatched-moment-gain-derivation)
+- <a id="ou-waist-multivariate-free-moment-gain-details"></a>[多参数制备的误差增益](appendix-a-native-calibration-inversion.md#ou-waist-multivariate-free-moment-gain-derivation)
+- <a id="ou-waist-affine-gain-growth-details"></a>[基准概率何时提高反演增益？](appendix-a-native-calibration-inversion.md#ou-waist-affine-gain-growth-derivation)
+- <a id="ou-waist-affine-spectral-deficit-details"></a>[秩一修正造成多大的谱缺口？](appendix-a-native-calibration-inversion.md#ou-waist-affine-spectral-deficit-derivation)
 
 ## 起始原生轨道未知时，原始时长能分辨什么？ {#ou-population-unknown-native-orbit}
 
@@ -379,9 +294,9 @@ $$
 
 ### 若不标顶点，组内共用的装架还能辨别镜像吗？ {#ou-population-tetrahedral-orbits}
 
-保留左右两臂的六位符号，允许十二个保向四面体旋转同时改变每次试验的坐标。令 $P_T$ 是实际零点的地址律，$S_T$ 是各段从实际零点纵标起扫、按总长归一的[连续扫描地址律](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365477663)。记地址为 $a\in\{-1,1\}^6$，两臂系数为 $c=(x,y)$。经典 RH [@thm-ou-ch03-imported-rh] 将 $p^{\rho-1/2}$ 化为纯相位。给定纵标，各位置按相应素数相位余弦作均值独立抽样。固定频率的 Landau 公式给出 $\log T\,[P_T(a)-S_T(a)]\to-a\cdot c/64$。以下对固定的有界报告取独立试次的归一化乘积差极限。单次观测把未标方向的系数平均为零。同一装架上独立取样两次，左右臂符号向量的内积却是可报告的量。对两次各选逐点或扫描，以乘积差取四种均值的交替和，再乘以 $(\log T)^2$，得到 $x\cdot y$ 的极限。同理，$k$ 个试次的乘积差乘以 $(-\log T)^k$，可读出 $c$ 的每个四面体不变的 $k$ 次齐次多项式。对每个单项式，把坐标符号分给不同试次，再对十二个共同旋转平均即可。
+`MODEL` 保留左右两臂的六位符号，允许十二个保向四面体旋转同时改变每次试验的坐标。在窗口 $[T,2T]$ 内按解析重数对正零点纵标等权抽样，所得地址律记为 $P_T$，$S_T$ 是各段从实际零点纵标起扫、按总长归一的[连续扫描地址律](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365477663)。每段长度与该纵标到下一纵标的间距相差一致的 $O(1/T)$。按总长归一后，与连续窗口均匀测度比较，有界报告的均值误差是 $O(\log T/T)$。记地址为 $a\in\{-1,1\}^6$，两臂系数为 $c=(x,y)$。经典 RH [@thm-ou-ch03-imported-rh] 将 $p^{\rho-1/2}$ 化为纯相位。给定纵标，各位置按相应素数相位余弦作均值独立抽样。`ARGUED` 固定频率的 Landau 公式给出 $\log T\,[P_T(a)-S_T(a)]\to-a\cdot c/64$。以下对固定的有界报告取独立试次的归一化乘积差极限。单次观测把未标方向的系数平均为零。同一装架上独立取样两次，左右臂符号向量的内积却是可报告的量。对两次各选逐点或扫描，以乘积差取四种均值的交替和，再乘以 $(\log T)^2$，得到 $x\cdot y$ 的极限。同理，$k$ 个试次的乘积差乘以 $(-\log T)^k$，可读出 $c$ 的每个四面体不变的 $k$ 次齐次多项式。对每个单项式，把坐标符号分给不同试次，再对十二个共同旋转平均即可。
 
-取 $L_i=sx_i+ty_i$。二、三、四次观测给出 $\sum_i L_i^2$、$\prod_i L_i$、$\sum_i L_i^4$，从而可求出以三个 $L_i^2$ 为根的多项式。分解它可将两臂恢复到坐标置换及偶数次共同轴翻转。要决定剩余的镜像，把各坐标对表示为点 $(x_i^2,x_i y_i,y_i^2)$。两臂线性独立且三点互异时，三点必不共线，其在至少一个坐标平面上的有向面积给出非零四次读数，交换两轴便变号。若有两点重合，交换它们已与保向装架等价。对实际六素数 $(2,3,5;7,11,13)$，区间计算判定一个四次有向行列式约为 $-0.00269085187961$。在一至三次试验中，这些共同装架报告的归一化乘积差极限与镜像相同。[实际系数的镜像与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366186423)
+取 $L_i=sx_i+ty_i$。二、三、四次观测给出 $\sum_i L_i^2$、$\prod_i L_i$、$\sum_i L_i^4$，从而可求出以三个 $L_i^2$ 为根的多项式。分解它可将两臂恢复到坐标置换及偶数次共同轴翻转。要决定剩余的镜像，把各坐标对表示为点 $(x_i^2,x_i y_i,y_i^2)$。两臂线性独立且三点互异时，三点必不共线，其在至少一个坐标平面上的有向面积给出非零四次读数，交换两轴便变号。若有两点重合，交换它们已与保向装架等价。`CERT` 对实际六素数 $(2,3,5;7,11,13)$，区间计算判定一个四次有向行列式约为 $-0.00269085187961$。在一至三次试验中，这些共同装架报告的归一化乘积差极限与镜像相同。[实际系数的镜像与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366186423)
 
 对退化输入也可给出统一界。若三个平方形式互异，再读 $(L_1^2-L_2^2)(L_2^2-L_3^2)(L_3^2-L_1^2)$ 即可决定镜像。这项六次读数在 $x=(1,2,3),y=0$ 与交换前两轴的输入上分别为 $120,-120$，而五次以内的归一化乘积差极限均相同。因此至多四次足以覆盖两臂线性独立的情形，对全体实系数对的统一最坏情形界恰为六次。这里计算的是同一组内的独立试次数，估计每个均值仍需重复实验。[一般因式分解、四次面积与六次反例](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366251920)
 
@@ -526,6 +441,66 @@ $$
 若每组 $B$ 发共用同一未标记的四面体标架，组间独立重装，则前三次的联合项在镜像间精确抵消。第一项可辨信号出现于四发。令 $a=(\log T)^2$。在 $4\le B=o(a)$ 时，达到固定错误率的总发数为 $\Theta(Ba^4/\binom B4)$。每四发重装时，发数随 $(\log T)^8$ 增长；装架保持到 $B\asymp\log T$ 时，降为 $(\log T)^5$。若装架能保持到 $B\asymp a$，则 $\Theta(a)$ 发足够且必要。[成组读数的二项式展开与高斯极限](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366485711)
 
 回到只保留一个均匀随机位置符号的单坐标电路。用一对有限零点就能比较它的两种装架方式。等概率取第 6709、6710 个零点作逐点制备，从首个零点起扫描长度 $\ell=M/2$，其中 $M$ 是两路线的归一角差。用区间相位积分包住许可的全部扫描长度。若每四发重装，在已知实际长度时，将等先验错误率降至 $10\%$ 需要至少 $1.98\times10^{36}$ 个独立组。若整场保持装架，比较六个样本均值与两个候选轨道，至多 $1.23\times10^{12}$ 发便已足够，即使只知道扫描长度的区间。[实际零点、角差及有限样本界](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366547480)
+
+## 擦去安装标签后的重复读数 {#ou-waist-erased-angle-risk-details}
+
+`ARGUED` 在[等时腰球路线的零点窗](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint)中，固定随机选角和逐角翻转方案，每次只留下一个比特。令 $p$ 为第一路对允许高度的最小输出一概率，$q$ 为第二路的最大输出一概率，并设 $0<q<p<1$。每次的高度可以依赖此前的输出，先选高度，再独立抽取本次安装。给定高度后重新抽门地址与点击。因此即使洗牌规则逐次变化，第一路给定过去的输出一概率仍至少为 $p$，第二路至多为 $q$。独立重复取得两个极端概率的高度也属于允许的制备。
+
+等先验下，$n$ 次曝光的最小最坏误判率为
+
+$$
+\mathcal R_n=\frac12\sum_{k=0}^n
+  \min\!\left\{\binom nk p^k(1-p)^{n-k},
+               \binom nk q^k(1-q)^{n-k}\right\}.
+$$
+
+独立重复的两个极端制备给出下界。它们的似然比随输出一的总数严格递增，故最优判决是计数阈值。对每次曝光用一个新的均匀数生成其条件比特，同一个均匀数也可生成参数为 $p$ 或 $q$ 的独立基准比特。逐次比较，第一路计数至少为参数 $p$ 的基准计数，第二路至多为参数 $q$ 的基准计数，故同一阈值也达到上界。若两路存在相同的单比特制备，独立重复该制备即给出任意 $n$ 下的误判率 $1/2$。
+
+`CERT` 对只含第 593 至 706 枚正零点的窗口，已有证书给出 $p>0.45535933942314$ 和 $q<0.45464121639550$。取 $n=5210000$，计数达到 $2370552$ 就判为第一路。把两项端点概率替换成上述有理界后，两个错误尾概率的平均值仍小于 $0.0499$。复算时把二项分布众数 $\lfloor(n+1)p\rfloor$ 或 $\lfloor(n+1)q\rfloor$ 的相对权重置一，按相邻权重比在两侧各算 $12000$ 项，用 $10^{-32}$ 的步长向外取整。每侧余项由最后一个权重和下一项比值的几何级数界住。以总权重的下界和错误权重的上界相除，得到上述保证。[安装权重与零点窗的概率界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344589641)
+
+`ARGUED` 对一对固定且独立重复的制备，还能判定擦去标签何时严格损失错误指数。设安装 $j$ 的抽样权重为 $\lambda_j$，翻转后的输出一概率为 $p_j,q_j$，且在正权重的安装上两概率都在 $(0,1)$。令 $\bar p=\sum_j\lambda_jp_j$、$\bar q=\sum_j\lambda_jq_j$。对 $0<s<1$，分别对两个输出值应用 Hölder 不等式可知，擦去标签把 Chernoff 系数
+$\sum_j\lambda_j[p_j^s q_j^{1-s}+(1-p_j)^s(1-q_j)^{1-s}]$
+增至 $\bar p^s\bar q^{1-s}+(1-\bar p)^s(1-\bar q)^{1-s}$ 或保持原值。若 $\bar p\ne\bar q$，擦去标签后的系数在内部 $s$ 取到最小值。因此只有 $p_j/q_j$ 与 $(1-p_j)/(1-q_j)$ 各自在所有正权重安装上恒定时，两种记录的最优错误指数才相等。任一比值随安装变化，保留标签的指数就严格更大。
+
+## 保留安装标签时的最坏错误指数 {#ou-waist-retained-angle-exponent-details}
+
+`ARGUED` 沿用[零点窗内的等时路线与随机安装](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint)，每次记录安装及翻转后的比特。每路都可根据全部旧记录选本次高度，再独立抽取本次安装，按所选高度重抽门址并发射点击。记两路可用的单次联合分布凸包为 $\mathcal P,\mathcal Q$。下面取有限观测字母表，并假定两个紧凸包中的每个分布逐项为正。可由擦去标签后的读数分开时，这两个凸包也相离。
+
+定义 $\rho_s(P,Q)=\sum_x P(x)^sQ(x)^{1-s}$。对 $P,Q$ 联合凹，对 $s$ 凸，因此极小极大等式给出
+
+$$
+\rho_*=\min_{0\le s\le1}\max_{P\in\mathcal P,Q\in\mathcal Q}\rho_s(P,Q)
+       =\max_{P\in\mathcal P,Q\in\mathcal Q}\min_{0\le s\le1}\rho_s(P,Q).
+$$
+
+相离时 $\rho_*<1$，可选取鞍点 $(P_*,Q_*,s_*)$ 且 $0<s_*<1$。在最大点沿可行线段求导，得到对任意 $P\in\mathcal P$ 与 $Q\in\mathcal Q$ 的界
+
+$$
+\sum_x P(x)\!\left(\frac{Q_*(x)}{P_*(x)}\right)^{1-s_*}\le\rho_*,
+\qquad
+\sum_x Q(x)\!\left(\frac{P_*(x)}{Q_*(x)}\right)^{s_*}\le\rho_*.
+$$
+
+把两式逐步用于给定历史的条件分布，再用 Markov 不等式。比较 $\prod_{i=1}^n P_*(X_i)/Q_*(X_i)$ 与一，两个方向的错误概率均至多为 $\rho_*^n$。反向取每次独立重复制备 $P_*,Q_*$。这对简单假设的 Chernoff 错误指数等于 $-\log\rho_*$，所以这也是允许历史依赖时的精确最坏错误指数。
+
+对每个 $s\in(0,1)$，Hölder 不等式使保留标签的系数至多等于擦去标签后的系数。若两路的擦除后概率区间严格分离，擦除模型的最小化参数 $s$ 在内部。在该参数处，若每对制备至少有一项输出的似然比随安装变化，紧性便使保留标签的最大系数严格更小。甚至只需第一路在任意可行制备下都有两个不同的安装读数。因为两个输出的似然比若都是常数 $K,L$，则 $(K-L)q_j=1-L$ 对每个正权安装成立。擦除后概率不同使 $K\ne L$，因此两路的逐安装概率都必须恒定。
+
+`CERT` 对只含第 593 至 706 枚正零点的窗口，取原单比特方案的正权安装 $(1,0,0,-1)/\sqrt2$ 和 $(0,1,-1,0)/\sqrt2$，前者保留点击，后者翻转。把第一路线的 64 个地址逐一代入，前者输出一概率减去后者的最小值为 $611156544289/4972510936815$。复算时设未归一化门态和安装向量为 $f,h$，令 $u=(f\cdot h)^2/(\|f\|^2\|h\|^2)$，代入 $8(1-u)(1+4u)/15$。同一有理枚举给出两路在 20 个正权安装、64 个地址上的原始点击概率均严格介于零与一。故严格性对每种高度混合都成立。保留安装标签在该实际零点窗中严格提高最坏错误指数，允许两路各自根据旧记录选高度时亦如此。[实际路径与四次仪器](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339459547) · [安装抽样、翻转和擦除后分隔](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344589641)
+
+### 保留标签后的有限样本风险 {#ou-waist-retained-angle-finite-risk-details}
+
+`ARGUED / CERT` 对上述有限字母表的实验，可逐步求出等先验下的精确最坏误判率。记 $a,b$ 为两路走到同一记录前缀的未归一化概率。令 $V_0(a,b)=\min(a,b)$，并递推
+
+$$
+V_{m+1}(a,b)=\max_{P\in\mathcal P,\,Q\in\mathcal Q}
+       \sum_x V_m(aP(x),bQ(x)).
+$$
+
+$n$ 次的最坏误判率是 $V_n(1,1)/2$。两路各自可生成的完整记录律均为紧凸集。混合两份记录律时，每条前缀上的条件律按各自的混合系数乘各自的前缀概率重新加权，因此留在该路线的单次凸包中。对完整记录律和随机判决应用有限维极小极大等式。固定两路记录律时，对每个完整记录选概率较大的路线，误判质量为较小的概率。把对记录律的最大化按前缀逐层展开，就得到上式。
+
+一个有理算例可以看到根据历史选制备对两次曝光的影响。设两个安装等概率抽取，结果 $0,1,2,3$ 依次对应 $(1,1),(1,0),(2,1),(2,0)$，每对是安装和比特。第一路可取 $P(t)=(1/10+t/5,\,2/5-t/5,\,2/5-t/10,\,1/10+t/10)$，$0\le t\le1$，第二路固定为 $Q=(1/10,2/5,1/10,2/5)$。两次都使用同一个固定 $P(t)$ 时，可以在排序后的结果对属于 $\{(0,0),(0,1),(0,2),(1,2),(2,2),(2,3)\}$ 时判第一路。结果对为 $(0,3)$ 时以 $1/10$ 的概率判第一路。其余情况判第二路。两路错误概率之和为 $139/250+(23/500)(t^2-t)$，最大值为 $139/250$。反向以概率 $2/5,3/5$ 在整轮开始时选定 $t=0,1$，随后两次独立曝光。得到的混合记录律与 $Q^{\otimes2}$ 的共同概率质量为 $139/250$，因此固定制备的精确极小极大误判率为 $139/500$。[固定制备的上下界证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346006313)
+
+允许按首轮结果选制备时，精确值为 $227/800$，比固定制备高 $23/4000$。第一路首轮取 $t=1/2$，再按四个结果依次取 $1,1/6,1,5/6$，两路共同质量便达到 $227/400$。为求上界，在每个首轮结果下把第二轮参数写为 $u=a t_2$。最大值可在 $u=0,a$ 或某项满足 $aP(0)(x)+u[P(1)(x)-P(0)(x)]=bQ(x)$ 时取得。这些候选随首轮参数仿射变化，次序仅在 $0,1/3,1/2,1$ 处变化。在相邻断点之间，各合法候选的共同质量为仿射函数，取最大后为凸，所以只需比较两端。四个断点的最坏误判率依次为 $11/40,17/60,227/800,27/100$。[有理递推与两次曝光的算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7345863179)
 
 ## 用素数跳跃标定三通道共用比例 {#ou-population-prime-jump-sharing}
 

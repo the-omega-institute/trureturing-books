@@ -4462,7 +4462,187 @@ def verify_native_cycles():
         print('rotated sign-slot mass, joint event pairs, link forms at lags 1 and 2',mu,joint,c1,c2)
         print('minimal two-step fraction for this single witness',-c1/(c2-c1))
 
+    def verify_matched():
+        H=[tuple(F(v,2) for v in (1,*s)) for s in product((1,-1),repeat=3)]
+        axes=[tuple(F(a==j+1) for a in range(4)) for j in range(3)]
+        def push(h,u):
+            return mul(mul(h,u),conj(h))
+        def determinant(a,b,c):
+            return dot(mul(a,b),c)
+        for g in H:
+            splits=[]
+            for h,k in product(H,repeat=2):
+                p=mul(k,h)
+                sign=2*int(p==g)-1
+                if p==tuple(sign*a for a in g):
+                    splits.append((h,k,sign))
+            assert len(splits)==4 and sorted(s for _,_,s in splits)==[-1,1,1,1]
+            for u in axes:
+                v=push(g,u)
+                entries=Counter()
+                for h,k,s in splits:
+                    z=push(h,u)
+                    assert push(k,z)==v
+                    assert dot(u,v)==dot(v,z)==dot(z,u)==0
+                    orientation=determinant(u,z,v)
+                    assert abs(orientation)==1
+                    entries[orientation,s]+=1
+                if g==H[0]:
+                    print('direct',g,'initial axis',u[1:],'detour orientation and lift sign',
+                          sorted(entries.items()))
+                unique=next((h,k) for h,k,s in splits if s==-1)
+                assert unique==(conj(g),conj(g))
+                distinguished=determinant(u,push(conj(g),u),v)
+                assert entries=={(distinguished,-1):1,(distinguished,1):1,(-distinguished,1):2}
+        basis=[(1,0,0,0)]+axes
+        seed=(1,2,4,9)
+        sides=[(h,k,1 if mul(k,h)==H[0] else -1) for h,k in product(H,repeat=2) if mul(k,h) in (H[0],tuple(-x for x in H[0]))]
+        pairs=Counter()
+        for (h,k,sl),(a,b,sr) in product(sides,repeat=2):
+            first=mul(mul(h,seed),conj(a))
+            target=mul(mul(H[0],seed),conj(H[0]))
+            last=mul(mul(k,first),conj(b))
+            assert last==tuple(sl*sr*t for t in target)
+            assert all(z.denominator==1 for z in first+last)
+            pairs[sl*sr]+=1
+        assert pairs=={1:10,-1:6}
+        print('bilateral exact central signs per fixed target',pairs,'dark event',F(pairs[-1],16))
+
+    def verify_axis_twists():
+        trigrams=[tuple(F(v,2) for v in (1,*s)) for s in product((1,-1),repeat=3)]
+        axes=[tuple(s*int(j==i+1) for j in range(4)) for i,s in product(range(3),(1,-1))]
+        def push(h,x):
+            return mul(mul(h,x),conj(h))
+        def turn(t,sgn=1):
+            return (1,*(sgn*c for c in t[1:]))
+        def cross(u,v):
+            vec=mul(u,v)
+            assert vec[0]==0
+            return vec
+        def scaled(q,s):
+            return tuple(s*x for x in q)
+        def decompose(h,u):
+            v=push(h,u)
+            assert dot(u,v)==0
+            s=2*dot(h,u)
+            Fnum=turn(cross(u,v))
+            assert s in (-1,1) and mul(Fnum,turn(u,s))==scaled(h,2)
+            return v,s,Fnum
+        hist=Counter()
+        for g,u in product(trigrams,axes):
+            v,sg,Fdirect=decompose(g,u)
+            for h,k in product(trigrams,repeat=2):
+                kh=mul(k,h)
+                if kh not in (g,scaled(g,-1)):continue
+                z,s1,F1=decompose(h,u)
+                final,s2,F2=decompose(k,z)
+                assert final==v
+                sig=dot(cross(u,z),v)
+                assert sig in (-1,1)
+                assert mul(conj(Fdirect),mul(F2,F1))==scaled(turn(u,sig),2)
+                winding=sig+s1+s2-sg
+                sign=1 if kh==g else -1
+                assert winding in (-4,0,4) and sign==(1 if winding==0 else -1)
+                hist[int(winding),sign]+=1
+        assert sum(hist.values())==8*6*4
+        print('four quarter-spinor angles, exponent and sign over all targets and initial directions',sorted(hist.items()))
+
+    def verify_gate_gauge():
+        H=[tuple(F(v,2) for v in (1,*s)) for s in product((1,-1),repeat=3)]
+        signwords=[]
+        for i,h in enumerate(H):
+            for j,k in enumerate(H):
+                val=mul(k,h)
+                for s in (1,-1):
+                    g=tuple(s*x for x in val)
+                    if g in H:signwords.append((i,j,H.index(g),s))
+        assert len(signwords)==32
+        weights=Counter()
+        strat=Counter()
+        for eps in product((1,-1),repeat=8):
+            neg=sum(s*eps[i]*eps[j]*eps[k]<0 for i,j,k,s in signwords)
+            weights[neg]+=1
+            by=[sum(s*eps[i]*eps[j]*eps[k]<0 for i,j,k,s in signwords if k==dest) for dest in range(8)]
+            strat[tuple(sorted(by))]+=1
+        print('negative signs among 32 matched factorizations, global lift counts',sorted(weights.items()))
+        print('target histograms',sorted(strat.items()))
+
+    def verify_matched_visibility():
+        H=[tuple(F(v,2) for v in (1,*s)) for s in product((1,-1),repeat=3)]
+        blocks=[[h for h in H if (h[1]*h[2]*h[3]>0)==p] for p in (False,True)]
+        def inner(a,b):
+            return sum(x*y for x,y in zip(a,b))
+        basis=[tuple(int(j==k) for j in range(4)) for k in range(4)]
+        def operator(l,r):
+            return [mul(mul(l,q),conj(r)) for q in basis]
+        def flat(M):
+            return [v for col in M for v in col]
+        for left,right in product(range(2),repeat=2):
+            letters=list(product(blocks[left],blocks[right]))
+            targets=list(product(blocks[1-left],blocks[1-right]))
+            operators=[flat(operator(l,r)) for l,r in letters]
+            assert all(inner(a,b)==4*int(i==j) for i,a in enumerate(operators) for j,b in enumerate(operators))
+            for case,phases in enumerate((
+                    [1]*16,
+                    [(1 if j//4<2 else 1j)*(1 if j%4<2 else 1j) for j in range(16)],
+                    [(1,-1,1j,-1j)[j//4] for j in range(16)])):
+                # Use integer-valued Gaussian numerators. Only small dyadic intermediates occur.
+                totals=[0j]*16
+                lifts=[[] for _ in range(16)]
+                for i,(l,r) in enumerate(letters):
+                    for j,(a,b) in enumerate(letters):
+                        u,v=mul(a,l),mul(b,r)
+                        eps=(1 if u[0]>0 else -1)*(1 if v[0]>0 else -1)
+                        dest=(tuple(x if u[0]>0 else -x for x in u),tuple(x if v[0]>0 else -x for x in v))
+                        k=targets.index(dest)
+                        phase=eps*phases[i]*phases[j]
+                        lifts[k].append(phase)
+                        totals[k]+=phase
+                squares=[F(int(z.real)**2+int(z.imag)**2,16**2) for z in totals]
+                assert sum(squares)<=4
+                assert all(len(group)==16 for group in lifts)
+                dark=sum(F(1-int((u*v.conjugate()).real),2)
+                         for group in lifts for u in group for v in group)/(16**3)
+                assert dark==(1-sum(squares)/16)/2 and dark==(F(15,32),F(3,8),F(1,2))[case]
+                if case==1:
+                    assert set(squares)=={F(1,4)}
+                else:
+                    assert set(totals)==({4+0j} if case==0 else {0j})
+        print('four target blocks, each 16 orthogonal gates; canonical mean sign 1/4')
+        print('arbitrary stable per-gate U(1) phases: average visibility at most 1/2; attained for all targets with a factorized phase table')
+
+    def verify_matched_commutator():
+        H=[tuple(F(c,2) for c in (1,*s)) for s in product((1,-1),repeat=3)]
+        I=(1,0,0,0)
+        left=[]
+        for target in [(0,1,0,0),(0,0,1,0)]:
+            pair=next((h,k) for h,k in product(H,repeat=2) if mul(k,h)==target)
+            left.append(pair)
+        def word(pair):
+            return ((pair[0],H[0]),(pair[1],conj(H[0])))
+        A,B=map(word,left)
+        def sides(path):
+            l=r=I
+            for k,h in path:
+                l,r=mul(k,l),mul(h,r)
+            return l,r
+        r1,r2=sides(A+B),sides(B+A)
+        assert r1[1]==r2[1]==I and r1[0]==tuple(-v for v in r2[0])
+        assert sorted(A+B)==sorted(B+A)
+        print('two native two-letter blocks as left/right trigram indices',
+              [[(H.index(l),H.index(r)) for l,r in path] for path in (A,B)])
+        print('four-step words give relative sign -1 independent of per-letter scalar phases')
+        for U,V in product(left,repeat=2):
+            paths=word(U)+word(V),word(V)+word(U)
+            s,t=map(sides,paths)
+            assert s[0]==tuple((1 if U==V else -1)*c for c in t[0])
+
     verify_native_word()
+    verify_matched()
+    verify_axis_twists()
+    verify_gate_gauge()
+    verify_matched_visibility()
+    verify_matched_commutator()
     verify_reflection_orbits()
     verify_holding()
     verify_positive_pell()
@@ -4562,6 +4742,374 @@ def verify_octant_source():
                 assert (x-a)/8<0<(flat-a)/8
             print('eight-slot prime',X,'lag one',cp[0].str(16),'reference',cf[0].str(16),
                   'gap',(cp[0]-cf[0]).str(12),'lag two gap',(cp[1]-cf[1]).str(12))
+
+def verify_stationary_clock():
+    from fractions import Fraction as F
+    states=list(product(range(3),repeat=2))
+    def tr(f):
+        return {a:sum(f[b] for b in states if b[0]!=a[0] and b[1]!=a[1])/4 for a in states}
+    u={a:F(3*(a[0]==0)-1) for a in states}
+    v={a:F(3*(a[0]==a[1])-1) for a in states}
+    f={a:(u[a]+2*v[a])/6 for a in states}
+    def inner(f,h):
+        return sum(f[a]*h[a] for a in states)/9
+    assert inner(u,v)==0 and inner(u,u)==inner(v,v)==2
+    assert all(tr(u)[a]==-u[a]/2 and tr(v)[a]==v[a]/4 for a in states)
+    assert set(f.values())=={F(-1,2),F(0),F(1,2),F(1)}
+    assert sum(f.values())==0
+    h=f.copy();cs=[]
+    for depth in range(1,5):
+        h=tr(h);cs.append(inner(f,h))
+    assert cs[0]==cs[1]==F(1,36) and cs[3]==F(5,1152)
+    assert cs[1]-cs[3]==F(3,128)
+    for power in (1,2,4):
+        h=f.copy()
+        for _ in range(power):h=tr(h)
+        for L,R in product((-1,1),repeat=2):
+            mass=sum((1+L*f[a])*(1+R*h[a]) for a in states)/36
+            assert mass==(1+L*R*cs[power-1])/4
+    print('bounded clock correlations at 1,2,4 gates',cs[0],cs[1],cs[3])
+    print('second-interval all-trial same-bit gap',(cs[1]-cs[3])/2)
+
+def verify_optimal_stationary():
+    from fractions import Fraction as F
+    from collections import Counter
+    cells=list(product(range(3),repeat=2))
+    def tr(f):
+        return [sum(y for (a,b),y in zip(cells,f) if i!=a and j!=b)/4 for i,j in cells]
+    freq=Counter()
+    top=[]
+    for mask in range(512):
+        f=[F((mask>>i)&1) for i in range(9)]
+        m=sum(f)/9
+        row=[sum(f[3*i+r] for r in range(3))/3 for i in range(3)]
+        col=[sum(f[3*r+j] for r in range(3))/3 for j in range(3)]
+        u=[row[i]+col[j]-2*m for i,j in cells]
+        A=sum(v*v for v in u)/9
+        B=sum((v-m-w)**2 for v,w in zip(f,u))/9
+        if B!=4*A: continue
+        h=f[:]
+        joint=[]
+        for t in range(4):
+            h=tr(h)
+            joint.append(sum((1-p)*(1-q)+p*q for p,q in zip(f,h))/9)
+        assert joint[0]==joint[1]
+        gap=joint[1]-joint[3]
+        assert gap==F(27,32)*A and gap<=F(1,24)
+        if gap==F(1,24): top.append(mask)
+        freq[int(9*m),gap]+=1
+    witness=sum(1<<k for k in (0,1,3,8))
+    assert witness in top and max(g for _,g in freq)==F(1,24)
+    k=F(5,9);b=F(37,72)
+    assert k-b==F(1,24)
+    print('qualifying patterns by count and same-bit gap',sorted(freq.items()))
+    print('optimal 3x3 bit mask',witness,'all optimal labeled masks',len(top),
+          'common first interval',k,'double clock at second interval',b)
+
+def verify_stationary_clock_prime():
+    from flint import acb
+    with ctx.workprec(144):
+        edge=(arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        flat=acb.integral(lambda g,analytic:mark(g),1,edge).real/(edge-1)
+        for X in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass+=n*w
+                weighted+=n*w*mark(arb(n)/X)
+            x=weighted/mass
+            def same(x):
+                t=(1+2*x)/4
+                direct=(1-t)*arb(5)/9+t*arb(37)/72
+                assert (direct-(arb(157)/288-x/48)).contains(0)
+                return direct
+            observed=same(x)-same(flat)
+            assert (observed-(flat-x)/48).contains(0) and observed>0
+            print('stationary clock prime',X,'same bit',same(x).str(15),'reference',same(flat).str(15),'gap',observed.str(12))
+
+def verify_matched_prime():
+    from flint import acb
+    with ctx.workprec(144):
+        edge=(arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        flat=acb.integral(lambda g,analytic:mark(g),1,edge).real/(edge-1)
+        for X in (4096,65536):
+            norm,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                norm+=n*w
+                weighted+=n*w*mark(arb(n)/X)
+            prime=weighted/norm
+            gap=flat-prime
+            assert gap>0
+            def tag(z):
+                return arb(1)/4+z/2
+            direct=(tag(flat)-tag(prime))*3/8
+            paired=(tag(flat)-tag(prime))*15/32
+            assert (direct-3*gap/16).contains(0) and (paired-15*gap/64).contains(0)
+            assert 3*gap/16<paired<gap/4
+            print('matched perpendicular prime',X,'paired dark',(15*tag(prime)/32).str(15),
+                  'smooth',(15*tag(flat)/32).str(15),'smooth minus prime',paired.str(13),
+                  'all-phase gap range', (3*gap/16).str(12),(gap/4).str(12))
+
+def verify_rational_clock_refinements():
+    # Pairs are (speed, local clock), in units of one fifth.
+    alphabet = ((0, 5), (3, 4), (4, 3), (5, 0))
+    assert all(speed**2 + clock**2 == 25 for speed, clock in alphabet)
+
+    def totals(counts):
+        return tuple(sum(n * pair[k] for n, pair in zip(counts, alphabet))
+                     for k in (0, 1))
+
+    direct = (39, 0, 0, 25)
+    first_leg = (0, 4, 27, 1)
+    other_leg = (0, 3, 29, 0)
+    assert sum(direct) == 64 and sum(first_leg) == sum(other_leg) == 32
+    assert totals(direct) == (125, 195)
+    assert totals(first_leg) == (125, 97) and totals(other_leg) == (125, 99)
+    displacements = (totals(first_leg)[0], totals(other_leg)[0])
+    assert displacements == (125, 125)
+    for blocks in (1, 2, 3, 4, 17, 64, 257):
+        ticks = 64 * blocks
+        for high in {blocks // 2, (blocks + 1) // 2}:
+            low = blocks - high
+            direct_clock = totals(direct)[1] * blocks
+            detour_clock = totals(first_leg)[1] * blocks + totals(first_leg)[1] * low + totals(other_leg)[1] * high
+            deficit = Fraction(detour_clock - direct_clock, 5 * ticks)
+            assert deficit == Fraction(2 * high - blocks, 5 * ticks)
+            assert abs(deficit) == Fraction(blocks % 2, 5 * ticks)
+    print('64 ticks, detour minus direct = -1/320 or +1/320; 128 ticks = 0; odd J gives 1/(320 J) in the denominator-five alphabet.')
+
+
+def clock_curve_add(p, q):
+    if p is None:
+        return q
+    if q is None:
+        return p
+    x, y = p
+    u, v = q
+    if x == u:
+        if y == -v:
+            return None
+        slope = (3*x*x + 4*x - 2499)/(2*y)
+    else:
+        slope = (v-y)/(u-x)
+    w = slope*slope-2-x-u
+    return w, slope*(x-w)-y
+
+
+def clock_curve_speeds(point):
+    x, y = point
+    assert y*y == x*(x-49)*(x+51) and x < 0
+    square = -x/49
+    k = Fraction(isqrt(square.numerator),isqrt(square.denominator))
+    assert k*k == square and k != 0
+    t = abs(y/(49*k))/(5*(1+k*k))
+    s = Fraction(7,5)
+    pair = (((s+t*k)/2, (t-s*k)/2), ((s-t*k)/2, (t+s*k)/2))
+    assert sum(v for v,c in pair) == s and sum(c for v,c in pair) == t
+    assert all(v*v+c*c == 1 for v,c in pair)
+    return t, pair
+
+
+def verify_clock_elliptic_curve():
+    p = (Fraction(-1),Fraction(-50))
+    twice = clock_curve_add(p,p)
+    four = clock_curve_add(twice,twice)
+    assert twice == (625,-15600)
+    assert (9*four[0]+6).denominator != 1
+    target=Fraction(57,40)
+    assert (4-Fraction(7,5)**2-target**2)/(Fraction(7,5)**2+target**2)==Fraction(3,1277)
+    # Eight identical adjustable pairs, four inside each of the two detour legs.
+    q = p
+    samples = []
+    for n in range(1,40,2):
+        t,pair=clock_curve_speeds(q)
+        if all(0<=v<=1 and 0<=c<=1 for v,c in pair):
+            difference=(8*t-8*target)/64
+            samples.append((n,float(difference)))
+        q = clock_curve_add(q,twice)
+    print('2P',twice,'4P short-form X',9*four[0]+6)
+    print('target pair clock sum 57/40; irrational slope squared 3/1277; sample odd multiples',samples)
+
+
+def verify_rational_clock_prime_window(prime_power_atoms, floor_certified):
+    with ctx.workprec(148):
+        ratio = (arb(16385) / 16384) ** 4096
+        threshold = arb(207) / 10000
+        for scale in (4096, 65536):
+            mass, marked, signed = arb(0), arb(0), arb(0)
+            for atom, source in prime_power_atoms(scale, floor_certified(scale * ratio)):
+                weight = atom * source
+                t = arb(atom) / scale
+                marker = (2 * t * (t*t - 1) / (1 + t*t)**2)**2
+                higher_clock = (1 + (marker - threshold) / 2) / 2
+                assert 0 < higher_clock < 1
+                mass += weight
+                marked += weight * marker
+                signed += weight * (higher_clock - (1 - higher_clock)) / 320
+            clock = signed / mass
+            delta = clock - (marked / mass - threshold) / 640
+            assert delta.contains(0) and delta.abs_upper() < arb('1e-38')
+            assert (clock < 0 if scale == 4096 else clock > 0)
+            print('Rational detour signed clock',scale,clock.str(13),'absolute discrepancy 1/320')
+
+
+def verify_octarcon_purity_settings():
+    labels = [8*a+b for a in range(8) for b in range(8)
+              if bin(a & b).count('1') % 2 == 0]
+    def transform(label, x):
+        a, b = divmod(label, 8)
+        return x ^ a, (-1) ** bin(b & x).count('1')
+
+    def signal(label, matrix):
+        return sum(sign * matrix[x][target] for x in range(8)
+                   for target, sign in [transform(label, x)])
+
+    def purity(matrix):
+        return sum(value**2 for row in matrix for value in row)
+
+    for eta in (Fraction(0), Fraction(2, 5), Fraction(1)):
+        matrix = [[(1 if i == j else 1-eta) / Fraction(8)
+                   for i in range(8)] for j in range(8)]
+        clocks = [signal(label, matrix) / 320 for label in labels if label]
+        assert (1+320**2*sum(value**2 for value in clocks))/8 == purity(matrix)
+        assert purity(matrix) == (1+7*(1-eta)**2)/8
+    for label in labels[1:]:
+        matrix = [[Fraction(i == j, 8) for i in range(8)] for j in range(8)]
+        for x in range(8):
+            target, sign = transform(label,x)
+            matrix[target][x] += Fraction(sign,16)
+        assert purity(matrix) == Fraction(5,32)
+        assert all(signal(other,matrix)==Fraction(label==other,2) for other in labels[1:])
+
+    from itertools import combinations
+    bits = {label: 1 << i for i,label in enumerate(labels[1:])}
+    contexts = set()
+    for x,y,z in combinations(bits,3):
+        span = tuple(sorted({x,y,z,x^y,x^z,y^z,x^y^z}))
+        if len(span) == 7 and all(v in bits for v in span):
+            contexts.add(span)
+    contexts = sorted(contexts)
+    masks = [sum(bits[v] for v in context) for context in contexts]
+    assert len(contexts) == 30 and len(bits) == 35
+    coverage = max(bin(a|b|c|d|e).count('1') for a,b,c,d,e in combinations(masks,5))
+    chosen = [contexts[i] for i in (0,4,8,13,27,29)]
+    assert coverage == 31 and set().union(*chosen) == set(bits)
+    print('Octarcon real purity: 35 clock means, 7 diagonal and 28 off-diagonal. Within 30 Pauli contexts, five cover at most 31; six cover all 35.')
+
+
+def verify_octarcon_five_rational_bases():
+    from itertools import combinations
+    path = (0,7,1,6,2,5,3,4)
+    pairs = tuple(combinations(range(8), 2))
+    rows = []
+    edges = set()
+    for shift in range(4):
+        order = [(label + shift) % 8 for label in path]
+        basis = [[Fraction(i==j) for j in range(8)] for i in range(8)]
+        for i,j in zip(order,order[1:]):
+            edges.add(tuple(sorted((i,j))))
+            row_i,row_j = basis[i],basis[j]
+            basis[i] = [(3*x-4*y)/5 for x,y in zip(row_i,row_j)]
+            basis[j] = [(4*x+3*y)/5 for x,y in zip(row_i,row_j)]
+        columns = list(zip(*basis))
+        assert all(sum(x*y for x,y in zip(columns[i],columns[j])) == (i==j)
+                   for i in range(8) for j in range(8))
+        rows.extend([[2*col[i]*col[j] for i,j in pairs] for col in columns[:7]])
+    assert edges == set(pairs)
+    prime = 101
+    table = [[v.numerator*pow(v.denominator,-1,prime)%prime for v in row] for row in rows]
+    det = 1
+    for i in range(len(table)):
+        pivot = next(j for j in range(i,len(table)) if table[j][i])
+        if pivot != i:
+            table[i],table[pivot] = table[pivot],table[i]
+            det = -det
+        value = table[i][i]
+        det = det*value%prime
+        for j in range(i+1,len(table)):
+            factor = table[j][i]*pow(value,-1,prime)%prime
+            table[j] = [(x-factor*y)%prime for x,y in zip(table[j],table[i])]
+    assert det == 5
+    print('Five real rational bases: the standard axes and 4 rotated paths give full rank; off-diagonal determinant mod',prime,'=',det)
+
+
+def verify_crt_window():
+    from math import gcd
+    from fractions import Fraction as F
+    units=[i for i in range(1,40) if gcd(i,40)==1]
+
+
+    def predicate(u):
+        return int((u%5==1)!=(u%8==1))
+
+
+    def bank():
+        return [[predicate(a*u) for u in units] for a in units]
+
+
+    def verify_crt_bank():
+        A=bank()
+        dot=lambda x,y:sum(a*b for a,b in zip(x,y))
+        H=[[1-2*w for w in row] for row in A]
+        assert len(units)==16
+        assert {u for u in units if predicate(u)}=={i for i in units if (i-1)%5==0 and (i-1)%8!=0 or (i-1)%5!=0 and (i-1)%8==0}
+        for i,j in product(range(16),repeat=2):
+            assert dot(A[i],A[j])==2+4*(i==j)
+            assert dot(H[i],H[j])==16*(i==j)
+        samples=[[int(i==j) for j in range(16)] for i in range(16)]+[list(range(16))]
+        for w in samples:
+            D=[dot(row,w) for row in A]
+            M=sum(w)
+            assert sum(D)==6*M
+            for j in range(16):
+                assert sum(row[j]*p for row,p in zip(A,D))-2*M==4*w[j]
+        # The normalized Fourier expansion of an indicator of one residue on either four-element factor is 1/4 on each factor character.
+        print('six residues giving a dark port',[u for u in units if predicate(u)])
+        print('all 16 setting rows: row size 6, distinct-row intersections 2, signed Hadamard Gram 16I')
+
+
+    verify_crt_bank()
+    A=bank()
+    with ctx.workprec(148):
+        edge=(arb(16385)/16384)**4096
+        for X in (4096,65536):
+            w=[arb(0) for _ in units]
+            marked=[arb(0) for _ in units]
+            exceptional,total=arb(0),arb(0)
+            excl_mark,all_mark=arb(0),arb(0)
+            for k,mu in prime_power_atoms(X,floor_certified(X*edge)):
+                weight=k*mu
+                total+=weight
+                v=arb(k)/X
+                H=(2*v*(v*v-1)/(1+v*v)**2)**2
+                all_mark+=weight*H
+                if gcd(k,40)==1:
+                    j=units.index(k%40)
+                    w[j]+=weight
+                    marked[j]+=weight*H
+                else:
+                    exceptional+=weight
+                    excl_mark+=weight*H
+            mass=sum(w)
+            assert (total-mass-exceptional).contains(0)
+            D=[sum(val*t for val,t in zip(row,w)) for row in A]
+            errs=[]
+            for i,value in enumerate(w):
+                rec=(sum(row[i]*d for row,d in zip(A,D))-2*mass)/4
+                errs.append((rec-value).abs_upper())
+                assert (rec-value).contains(0) and (rec-value).abs_upper()<arb('1e-33')
+            marked_ports=[sum(val*t for val,t in zip(row,marked)) for row in A]
+            recovered=(sum(marked_ports)/6+excl_mark)/total
+            assert (recovered-all_mark/total).contains(0) and (recovered-all_mark/total).abs_upper()<arb('1e-36')
+            print('CRT classical pooled mark',X,recovered.str(16),'unit-only pooled dark mark',(sum(marked_ports)/(16*mass)).str(16))
+            prob=D[0]/mass
+            print('CRT matched detour',X,'unit-weight dark probability',prob.str(16),
+                  'minus 3/8',(prob-arb(3)/8).str(12),'exceptional mass',exceptional.str(10))
+            print('CRT max progression bias',max(abs(t/mass-arb(1)/16) for t in w).str(12),
+                  'max certified absolute reconstruction error',max(errs).str(7))
 
 def verify_native_cycle_prime():
     from flint import acb
@@ -5114,6 +5662,16 @@ def verify_split_rotors():
     verify_binomial_exposure()
     verify_native_cycles()
     verify_native_cycle_prime()
+    verify_crt_window()
+    verify_rational_clock_refinements()
+    verify_clock_elliptic_curve()
+    verify_octarcon_purity_settings()
+    verify_octarcon_five_rational_bases()
+    verify_rational_clock_prime_window(prime_power_atoms, floor_certified)
+    verify_matched_prime()
+    verify_stationary_clock()
+    verify_optimal_stationary()
+    verify_stationary_clock_prime()
     verify_reflection_prime()
     verify_octant_source()
     verify_hidden_prime()
