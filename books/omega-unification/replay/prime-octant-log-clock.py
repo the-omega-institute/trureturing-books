@@ -8883,6 +8883,124 @@ def verify_registered_ray_gaps(children):
           "with equal signed output", len(same_gate), "sharp error radius", minimum/2)
 
 
+def verify_rational_whole_frames():
+    from fractions import Fraction as Q
+
+    # A suffix of r repeats of corner 2 transports the symmetric anchor pair together.
+    X,H=17,7
+    Y,W=22,9
+    for j in range(12):
+        r=(X-17)//6
+        assert 6*r+17==X and X*X-6*H*H==-5 and Y*Y-6*W*W==-2
+        assert H*H==6*r*r+34*r+49
+        t=Q(Y-X,3)
+        s=2*r+t
+        assert t>0 and 6*s*s+68*s+194==(2*W)**2
+        a=(r+2,r+3,2*r+6)
+        b=(r+3,r+2,2*r+6)
+        v=(5+s,5+s,12+2*s)
+        dot=lambda z,k:sum(i*l for i,l in zip(z,k))
+        assert dot(a,b)==H*H-1 and dot(v,v)==(2*W)**2
+        denominator=(H*H+dot(a,b))*2*W+H*(dot(a,v)+dot(b,v))
+        slope=2*t/denominator
+        success=(1+slope)**2/(2*(1+slope*slope))
+        assert Q(1,2)<success<1
+        assert (4+r)%3==[1,1,0][j%3]
+        if j in (0,2):
+            print('Pell inherited rational Berry pivot','depth',4+r,'t',t,'slope',slope,'success',success)
+        X,H=49*X+120*H,20*X+49*H
+        Y,W=49*Y+120*W,20*Y+49*W
+    print('Pell residue cycle: indefinitely many completed three-cut frames recover exact rational inherited Berry data.')
+
+
+def verify_pell_aperture():
+    from fractions import Fraction as Q
+    from math import isqrt
+
+    def point(r,precision):
+        at=2*r+Q(6,5)
+        S=6*at*at+68*at+194
+        unit=1<<precision
+        below=Q(isqrt(S.numerator*unit*unit//S.denominator),unit)
+        slope=(below-18)/(at-Q(5,3))
+        if slope*slope==6:
+            return None
+        s=Q(5,3)+(88-36*slope)/(slope*slope-6)
+        z=18+slope*(s-Q(5,3))
+        assert z*z==6*s*s+68*s+194
+        return s-2*r,z
+
+    for r in [0,276,27320]:
+        precision=4
+        while True:
+            answer=point(r,precision)
+            if answer and Q(119,100)<answer[0]<Q(121,100):
+                break
+            precision*=2
+        t,z=answer
+        H=isqrt(6*r*r+34*r+49)
+        assert H*H==6*r*r+34*r+49
+        v=(5+2*r+t,5+2*r+t,12+4*r+2*t)
+        a=(r+2,r+3,2*r+6)
+        dot=sum(x*y for x,y in zip(a,v))
+        y=2*t/((2*H*H-1)*z+2*H*dot)
+        assert 0<y<1
+        print('Complete-frame rational aperture sample: depth',4+r,'sqrt bits',precision,'pivot',t,'success-bias decimal',float(y/(1+y*y)))
+    assert (1+Q(1,16384))**8>1+Q(8,16384)
+    assert 1+Q(4096,16384)>Q(121,100)
+
+
+def verify_first_whole_frame_density():
+    from fractions import Fraction
+    # A column norm increases by at most a factor two per cut.
+    squares={i*i for i in range(2**12+1)}
+    checked={3:0,6:0,9:0,12:0}
+    def visit(level,A,B,C,X,Y,Z):
+        ab=A+B+2*X
+        bc=B+C+2*Y
+        ac=A+C+2*Z
+        if level in checked:
+            # First two anchor norms squared in the four ordered children.
+            assert not ((A in squares and ab in squares) or
+                        (ab in squares and B in squares) or
+                        (ac in squares and bc in squares))
+            checked[level]+=4
+        if level==12:
+            return
+        mixed=X+Y+Z
+        visit(level+1,A,ab,ac,A+X,A+mixed,A+Z)
+        visit(level+1,ab,B,bc,B+X,B+Y,B+mixed)
+        visit(level+1,ac,bc,C,C+mixed,C+Y,C+Z)
+        visit(level+1,bc,ac,ab,C+mixed,A+mixed,B+mixed)
+    visit(1,1,1,1,0,0,0)
+    assert checked=={i:4**i for i in (3,6,9,12)}
+    a,b,c=(1,0,0),(0,1,0),(0,0,1)
+    for letter in '232322222233222':
+        ab=tuple(i+j for i,j in zip(a,b))
+        ac=tuple(i+j for i,j in zip(a,c))
+        bc=tuple(i+j for i,j in zip(b,c))
+        a,b,c=[(a,ab,ac),(ab,b,bc),(ac,bc,c),(bc,ac,ab)][int(letter)]
+    assert a==(206,205,542) and b==(205,206,542) and c==(47,47,124)
+    def dot(x,y):
+        return sum(i*j for i,j in zip(x,y))
+    point=tuple(15*(x+y)+1253*z for x,y,z in zip(a,b,c))
+    cross=tuple(a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3] for i in range(3))
+    assert dot(a,a)==dot(b,b)==615**2 and dot(point,point)==194736**2
+    scale=(615**2+dot(a,b))*194736+615*(dot(a,point)+dot(b,point))
+    assert Fraction(dot(cross,point),scale)==Fraction(1253,18413487579)
+    from math import isqrt
+    atom,scale=193261,180007
+    assert all(atom%p for p in range(2,isqrt(atom)+1))
+    assert scale<atom and 4*atom<5*scale
+    v=tuple(scale*(i+j)+atom*k for i,j,k in zip(a,b,c))
+    length=isqrt(dot(v,v))
+    assert length*length==dot(v,v)
+    den=(615**2+dot(a,b))*length+615*(dot(a,v)+dot(b,v))
+    y=Fraction(dot(cross,v),den)
+    print('Depth-15 aperture hits prime',atom,'at integer X',scale,'pivot length',length,'exact tangent',y)
+    print('First positive whole-frame rational density at depth 15: 232 322 222 233 222, t=1253/15. Exhaustive lower-depth counts:',sorted(checked.items()))
+
+
 def verify_hidden_pivot_readout(children,prime_power_atoms,floor_certified):
     from fractions import Fraction as Q
     from math import comb
@@ -9259,6 +9377,9 @@ def verify_frame_signals():
     verify_octant_rational_probabilities(children)
     verify_inherited_prime_direction(children, prime_power_atoms, floor_certified)
     verify_hidden_pivot_readout(children, prime_power_atoms, floor_certified)
+    verify_rational_whole_frames()
+    verify_pell_aperture()
+    verify_first_whole_frame_density()
     counts = Counter()
     mixed_minors = {}
     for word in product(range(4), repeat=3):
