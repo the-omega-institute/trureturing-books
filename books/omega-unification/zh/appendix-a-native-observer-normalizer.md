@@ -337,3 +337,35 @@ $$
 ### 去除素因子数特别多的因子 {#ou-native-prime-normalizer-large-factor-count}
 
 固定 $0<\varepsilon<1/2$，令 $J=\lceil(1/2+\varepsilon)\log X/\log\log X\rceil$。数出由 $J$ 个互异素数组成的子集及其倍数，得到不超过 $X$ 且至少含 $J$ 个互异素因子的整数至多有 $X(e\sum_{p\le X}p^{-1}/J)^J$ 个。Mertens 估计给出 $X^{1/2-\varepsilon+o(1)}$。由每个因子的归一化绝对贡献为 $O(x^{-1/2})$，这部分合计为 $O(x^{-\varepsilon/2})$。大素因子和窄有理邻域限制均可保留。这里截断的是因子 $d$ 的素因子个数。
+
+### 在临界线上分解固定斜率素数窗 {#ou-native-prime-normalizer-critical-line-factorization}
+
+保留 $A=L^{12}$、起始高度 $a=1/L$ 及角频率变换为 $2\pi w(-r)$ 的核 $K$。在加法格上用精确的对数窗
+$$
+ \widetilde K(v)=(1+v/T)^{-1/2}K(T\log(1+v/T)),\qquad
+ X=\lfloor x e^{A/T}\rfloor .
+$$
+令 $M_0=\lfloor\min(x^{1/4},T)/(4L^{18})\rfloor$。取支撑于 $(1,2)$ 的固定光滑概率密度，其累积分布为 $F_0$。按这一密度对上节的余因子截断 $M=\lfloor tM_0\rfloor$ 平均。对整数乘积 $n=mq\ell$，条件 $m\le M$、$q\le X/(M+1)$ 等价于 $m\le tM_0<\lfloor X/q\rfloor$。若 $\ell\ge2$ 且 $n\le X$，平均权重恰为 $F_0(\lfloor X/q\rfloor/M_0)-F_0(m/M_0)$，只有 $m\le2M_0$、$q\le X/M_0$ 时才可能非零。若窗内 $\ell=1$，则 $(X-mq)/q=O(AM_0/T)<1$，故 $\lfloor X/q\rfloor=m$，同一权重差为零。
+
+补全余因子截断的证明对这个核仍成立。支撑内 $\widetilde K(v)=O((1+|v|)^{-1})$，所以完全幂的绝对计数照用。为验证 Poisson 尾界，在 $T\log(1+v/T)-v$ 及振幅 $(1+v/T)^{-1/2}$ 中作 Taylor 展开。由于 $A$ 为多对数尺度，对任意固定求导阶数，取足够长的展开即得小于指定负幂的余项。显式项的变换是多项式乘 $w(-r)$ 的导数，故高度区间外及零频率仍有同样节省，允许逆用 Poisson 并减去光滑的 $\log n$ 项。在素数因子中补入完全幂的代价为 $O(L^{-3})$，因为每条等差数列上的截断权重与 $\ell$ 无关，可沿用 $y=x/m$ 处以 $y/J$ 分割完全幂的估计。
+
+记 $M(s)=\sum_{m\le2M_0}\mu(m)m^{-s}$、$P(s)=\sum_{q\le X/M_0}\Lambda(q)q^{-s}$。分别在相应多项式中插入 $F_0(m/M_0)$ 和 $F_0(\lfloor X/q\rfloor/M_0)$，得到 $M_F(s)$、$P_F(s)$。分离后的算术权重，其 Dirichlet 级数为 $\zeta(s)[M(s)P_F(s)-M_F(s)P(s)]$。测试函数的 Mellin 变换为
+$$
+ \frac{x^s}{T}\int K(u)\exp((s-1/2)u/T)\,du .
+$$
+利用 Taylor 展开与受抑制的零频导数，知 zeta 极点处的值可忽略。在 $s=1/2+it$ 上恰为 $(2\pi x^s/T)w(t/T)$，所以固定斜率系数为
+$$
+ S_x=-\frac1{2\pi N(T)}\int_{\mathbb R}x^{it}w(t/T)
+ \zeta(1/2+it)[M(s)P_F(s)-M_F(s)P(s)]\,dt+O(L^{-3}).
+$$
+紧支撑光滑测试的快速衰减允许移动积分线。与原系数 $a_m$ 配对后，余项为 $o(V_L)$。剩下的是在精确保留中心上证明该积分的带符号估计。
+
+#### 共用一个莫比乌斯多项式
+
+在窗内令 $\nu=n/q=m\ell$。恒有 $F_0(\lfloor X/q\rfloor/M_0)=F_0(\nu/M_0)$。当 $\nu\le2M_0$ 时，$(X-n)/q=O(AM_0/T)<1$，故取整后为 $\nu$。超过此界时两个权重均为一。对 $m\mid\nu$ 求和，权重差化为
+$$
+ \sum_{m\mid\nu}\mu(m)(1-F_0(m/M_0))-1_{\nu=1}.
+$$
+当 $\nu\le M_0$ 时为零。因此可以使用任一固定光滑截断 $g(q/Q)$，其中 $g$ 在 $[0,1]$ 上为一、在 $[2,\infty)$ 上为零，并取 $Q=x/M_0$。若窗中的 $q>Q$，则 $\nu\le M_0e^{A/T}<M_0+1$，补入的系数为零。
+
+令 $M_{\rm sm}(s)=\sum_m\mu(m)(1-F_0(m/M_0))m^{-s}$、$P_Q(s)=\sum_q\Lambda(q)q^{-s}g(q/Q)$。临界线积分中的多项式乘积之差可换为 $[\zeta(s)M_{\rm sm}(s)-1]P_Q(s)$。其中 $-P_Q(s)$ 的配对精确为零，因为 $q\le2x/M_0$ 落在紧对数窗外。所有保留中心均可取 $M_0=\lfloor T^{1/2}/(4L^{20})\rfloor$，从而共用一个莫比乌斯多项式，保留原有方位系数。
