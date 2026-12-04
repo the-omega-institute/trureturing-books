@@ -81,7 +81,7 @@ $$
 
 已经看到原胞的 $d$ 帧后，余下的每条射线至少还有多少正余量？固定实际前缀 $P$ 和一个标号。在总深度 $s$，令 $B_P(s)$ 为全部相容原始地址 $q$ 及其补零端点 $64^kq$（$k\ge0$）上的最小 Robin 余量，令 $B_s$ 为整个深度层的最小值。当 $d=o(\sqrt s)$ 时，$0\le B_P(s)-B_s=o(s^{-1/2})$，误差对这些前缀和标号一致。令 $r=s-d-1$，$H$ 为已见前缀的地址。在深度 $r$ 取达到全层最小值的 $64^kb$。把 $b$ 换成不小于 $H64^{s-d}$ 的最小倍数，就落入指定前缀。保留同一个 $k$，约数比只增不减，参考项增加至多 $e^\gamma\ln((s+1)/r)$。
 
-按本书采用的 RH 声明，整层极小余量的上下界给出了读数需要的绝对精度。设某条射线的真实最小余量为 $m_*$，仪器报告 $u$ 并保证 $|u-m_*|\le2^{-p}$，只在 $u-2^{-p}>0$ 时签发正号。要使每条相容射线、每个允许的读数都能签发，恰需 $B_P(s)>2^{1-p}$。对所有充分大的整数 $m$，以下精度同时适用于三个标号和每一个长度 $d\le\lfloor\sqrt{s}/1000\rfloor$ 的实际前缀。
+按本书采用的 RH 声明，整层极小余量的上下界给出了读数需要的绝对精度。设某条射线的真实最小余量为 $m_*$，仪器报告 $u$ 并保证 $|u-m_*|\le2^{-p}$，只在 $u-2^{-p}>0$ 时签发正号。要使每条相容射线、每个允许的读数都能签发，恰需 $B_P(s)>2^{1-p}$。对每个整数 $m\ge72$，以下精度同时适用于三个标号和每一个长度 $d\le\lfloor\sqrt{s}/1000\rfloor$ 的实际前缀。
 
 | 总深度 $s$ | 保证签发的最小 $p$ |
 | --- | --- |
@@ -89,7 +89,9 @@ $$
 | $2\cdot4^m$ | $m+2$ 或 $m+3$ |
 | $3\cdot4^m$ | $m+3$ |
 
-中间一行的两个值各自在一组间隔有界的 $m$ 上出现，同一组 $m$ 对所有上述前缀和标号有效。证明用前 $1000$ 个非平凡零点的正纵标及剩余项的严格上界，把两组相位的余量分别定在签发门槛的两侧。[前缀极小值和读数精度](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425837582)。在每个起点充分大的连续 $10^{20}$ 个指数 $m$ 中，超过 $80\%$ 的指数对所有上述前缀和标号都恰需 $m+2$ 位，超过 $10^{-8}$ 的指数都恰需 $m+3$ 位。[窗口界推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7426001025) · [区间计算](https://github.com/the-omega-institute/trureturing-experiments/pull/742)。
+中间一行在 $m=212$ 时恰需 $214$ 位，到了 $m=213$ 就恰需 $216$ 位。对每一个允许的前缀和标号，这两个深度的 $2^m B_P(s)$ 分别落在 $(0.50242,0.51138)$ 和 $(0.48896,0.49790)$，位于 $1/2$ 两侧。证明以 Nicolas 的显式约数和估计、前 $1000$ 个非平凡零点的正纵标及其余项界包住两次读数。[前缀极小值推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425837582) · [显式界与数值证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7426225850)。
+
+从任意非负指数开始，在连续 $10^{20}$ 个指数中，超过 $80\%$ 的指数对所有这些前缀和标号都恰需 $m+2$ 位，超过 $10^{-8}$ 的指数对它们都恰需 $m+3$ 位。[窗口界推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7426001025) · [区间计算](https://github.com/the-omega-institute/trureturing-experiments/pull/742)。
 
 **一段实测记录要验几个整数？** 让三种初始循环标号各自解读同一份蓝图。记 $Q=106\cdot31^3=3157846$，$M$ 为 $\operatorname{lcm}(1,\ldots,Q)$ 的奇部。若 $M\nmid q$，从 $q$ 补任意个算术零门得到的合法整数 $n=64^kq>5040$ 都满足 Robin 严格不等式。因为补零保持奇素数的赋值，而任何非正端点必须含 $Q$ 以内的每个奇素数幂。这个整除筛由已验证的初段和 Axler 对约数和的显式上界得到。[Morrill–Platt 定理 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6) · [Axler 定理 2](https://doi.org/10.1007/s11139-022-00683-0)
 
