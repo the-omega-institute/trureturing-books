@@ -119,6 +119,14 @@ $$
 
 还可以看出 $\widehat Z(s)$ 为何在 RH 正分支最终总会给零。置 $Y=s\ln64$，令 $n_s$ 为不超过 $e^Y$ 的最后一个巨大丰数。量 $\sqrt{Y}[B(s,t)-C\ln(t/s)]$ 与 $\sqrt{\ln n_s}\,R(n_s)$ 之差为 $O(\ln Y/\sqrt Y)$，对所有 $t\ge s$ 一致。巨大丰数之间的对数间距为 $O(\ln Y)$，而它们的定义把这段间距内约数比的增量限制为 $O(\ln Y/Y)$。由 Ramanujan–Musin 的界，对每个充分大的起点层及任意 $t\ge s$，共同最小余量都在 $C\ln(t/s)+1.393/\sqrt Y$ 与 $C\ln(t/s)+1.558/\sqrt Y$ 之间。因此仅用奇部的安全截止也终会返回零。[二阶比较、常数与文献](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408557358)固定任意共同零尾长度序列 $t_s-s\ge0$，上述归一化余量的聚点填满一个区间。正分支中，沿无穷多个起点深度可逼近左端 $e^\gamma[2(\sqrt2-1)-(2+\gamma-\ln(4\pi))]\approx1.3932$。右端是否达到约 $1.5578$ 的理论上界仍待确定。若判据失败，Robin 的约数和振荡与 Nicolas 的素数连乘欧拉函数振荡分别给出无界的下、上子列，相邻层的差趋于零使每个实数都成为聚点。 [两支的端点推导与原始文献](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408707623)
 
+**方向记录中间少了一段，还能判断整条零门射线吗？（手工推导）** 一帧记录原胞中连续三次四分的分支。已知首段 $P$（含哨兵）与末 $j$ 帧的值 $T$，中间缺 $w$ 帧，可能的完整地址恰为 $q=(P64^w+x)64^j+T$，其中 $0\le x\le Z=64^w-1$。取 $n$ 为不超过 $64^s$ 的最大奇素数连乘 $1,3,15,105,\ldots$，令 $L=(P64^w+T64^{-j})\bmod n$。把 $(L+x)/n$ 约成 $a/b$，则 $b=n/\gcd(q,n)$。若 $Zb^2<n$，这个分数距中点 $(2L+Z)/(2n)$ 小于 $1/(2b^2)$，所以出现在中点的连分数收敛分数中。两个通过的分数之间所需的间距大于整个窗口，故至多恢复一个通过者。三帧记录 $34\mid ?\mid 29$ 取 $n=255255$，收敛分数 $6/17$ 给出中帧 $62$，恢复本层奇部约数比最大的地址 $405405$。[整数恢复与唯一性](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410120209)
+
+剩余补全满足 $\gcd(q,n)\le\sqrt{nZ}$。将 $q$ 和 $n$ 的奇素因子按最大公因数与最小公倍数重组，就能用奇素数连乘表给这些地址的 $2\sigma(\operatorname{odd}q)/\operatorname{odd}q$ 算出统一有理上界。若上界低于 $e^\gamma\ln(s\ln64)$，每个剩余地址的所有允许零门端点都有正余量。例如在 $64$ 帧中读到前 $43$ 帧全零，末 $21$ 帧缺失，此上界小于 $9.944$，参考值大于 $9.945$，连分数也排除了公因子较大的补全。这个几何胞内 $2^{126}$ 个细胞的每条零门射线都由此排除。若仍留一个地址，它的严格负证书须给出具体端点及其余量的严格负上界。任意量子输入态都可使用同一算术核验，输入态决定观测到该胞的概率。[有限筛查、可运行算例与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410182186)
+
+这个筛法自身最少要保留多少帧，也与整层射线的最低余量有关。记这个帧数为 $J_s$，$Y=s\ln64$，$C=e^\gamma$，令 $M_s$ 为本层最大的奇部饱和得分 $2\sigma(\operatorname{odd}q)/\operatorname{odd}q$。以 [@conj-riemann-hypothesis] 的经典 RH 声明代入 Nicolas 的两个二阶公式，筛选阈值和层余量中的零点振荡相消，得到
+$$\left(\frac{J_s\ln64}{2Y^{3/4}}\right)^2+\frac{\sqrt Y(C\ln Y-M_s)}{C}\longrightarrow 2\sqrt2.$$
+这给出两种读数的共同尺度。第一项来自缺帧时对所有小公因子补全的严格排除，第二项由零门射线在整层所能逼近的极值确定。[两种读数与消去振荡的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410310237)
+
 **一次方向测量怎样计数？** 若读到深度 $t$ 的胞 $w$，记其八分体面积占比为 $a_w$。当且仅当其地址通过 $D(n)>b_t$ 时读出 $1/a_w$，其余读出零。最大混合态以概率 $a_w$ 命中该胞，故条件于八分体的期望恰等于通过的地址数 $K_t$。令 $N_t$ 为本层严格负原始地址数，$S_t$ 为本层零门射线上存在非正余量的起点数，则 $K_t\le N_t\le S_t$。若 RH 失败，三者有同一增长指数。对 $V_t=K_t,N_t,S_t$ 都有
 $$
 \limsup_{t\to\infty}\frac{\ln(1+\ln(1+V_t))}{\ln t}=\frac{1+\Theta}{2}.
