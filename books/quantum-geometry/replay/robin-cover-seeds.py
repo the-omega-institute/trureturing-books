@@ -3,6 +3,7 @@
 Run python3 robin-cover-seeds.py 64 for the support bound, or append
 --exhaustive to visit every integer with nonincreasing prime exponents.
 Use --ray-bound 1/12 to certify a margin for all rays starting at depths 3..64.
+Run python3 robin-cover-seeds.py 64 --ray-minimum to certify their unique minimum.
 All threshold and divisor-ratio comparisons use rational arithmetic.
 """
 
@@ -121,14 +122,67 @@ def ray_bound(depth, requested, exhaustive):
     return worst > requested
 
 
+def ray_minimum(exhaustive=False):
+    """Certify the minimum over 3 <= t <= 64 and every zero extension k >= 0."""
+    bits = 64
+    # Use the least maximizer on the raw level 63 as the candidate witness.
+    level = 63
+    start = 64**level
+    _, witness, ratio, _ = scan(2 * start - 1, exhaustive=exhaustive)
+    if witness < start:
+        raise ValueError("the candidate is outside the raw level")
+    low, high = intervals["ruler_bounds"](witness, bits)[0]
+    low, high = intervals["dyadic_enclosure"](low - ratio, high - ratio, bits)
+    if low <= Fraction(9, 100):
+        raise ValueError("the witness margin does not certify 9/100")
+
+    # Every odd part stays fixed under a zero extension and is < 2 * 64**64.
+    # At all total depths d >= 66, the ruler increases and D(n) < 2 D(odd(n)).
+    _, _, odd_max, _ = scan(2 * 64**64 - 1, exhaustive=exhaustive, odd_only=True)
+    tail_gap = ruler_enclosure(6 * 66, bits)[0] - 2 * odd_max
+    if tail_gap <= high:
+        raise ValueError("the infinite tail is not separated from the witness")
+
+    for depth in range(3, 66):
+        first = 64**depth
+        cap = 2 * first - 1
+        while cap >= first:
+            _, record, ratio, _ = scan(cap, exhaustive=exhaustive)
+            left = max(first, record)
+            # Throughout [left, cap], D(n) <= D(record). The ruler increases
+            # strictly, so in the witness block only its left endpoint can tie.
+            if record != witness:
+                (ruler_low, _), *_ = intervals["ruler_bounds"](left, bits)
+                if ruler_low - ratio <= high:
+                    raise ValueError(f"the block starting at {left} is not separated")
+            cap = left - 1
+
+    extensions = []
+    for k in range(level - 3 + 1):
+        if witness % 64**k:
+            break
+        extensions.append((level - k, k))
+    print(f"starting_depths=3..64  unique_minimizer={witness}  (t,k)={extensions}")
+    print(f"margin_enclosure=[{low}, {high}]  requested=9/100  certified=True")
+    print(f"infinite_tail_from=66  tail_lower_gap={tail_gap}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("depth", type=int)
     parser.add_argument("--exhaustive", action="store_true", help="visit every normal form")
-    parser.add_argument("--ray-bound", type=Fraction, help="verify a rational all-ray margin")
+    rays = parser.add_mutually_exclusive_group()
+    rays.add_argument("--ray-bound", type=Fraction, help="verify a rational all-ray margin")
+    rays.add_argument("--ray-minimum", action="store_true",
+                      help="certify the unique minimum for starting depths 3..64")
     args = parser.parse_args()
     if args.depth < 3:
         parser.error("depth must be at least 3")
+    if args.ray_minimum:
+        if args.depth != 64:
+            parser.error("the minimum certificate covers starting depths 3..64")
+        ray_minimum(args.exhaustive)
+        return
     if args.ray_bound is not None:
         if args.ray_bound < 0:
             parser.error("ray bound must be nonnegative")
