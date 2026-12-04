@@ -1,6 +1,6 @@
 # M.8.7 Integrated absolute-coefficient certificates for signed Nyman kernels {#sec-appm-nyman-k14-signed-kernel}
 
-[The thirteen-function precision repair](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction) controls complete direction error by tightening the reciprocal enclosure. Adding the fourteenth function makes the shared kernel genuinely change sign at the first invertible cutoff. Geometrically, two local error directions can form an obtuse angle in the inverse Gram metric; a constant error sign need not maximize the energy. Integrating the mass of each nonnegative Bernstein basis function before taking absolute coefficient values retains the full cost of this sign change. The resulting certificate bounds squared direction error below $9991/10000<1$ for every integer $M\ge14$. Everything below is a **manual derivation, not formalized in Lean**. The fifteen-function extension recomputes the midpoint and explains why budgets beyond the first cutoff must also be checked. The sixteen- to nineteen-function positive kernels, precision obstructions and complete inverse sandwiches are developed in the [positive-kernel study](appendix-m-nyman-positive-kernel-certificates.md); this page retains the fourteen- and fifteen-function signed-kernel proofs and compares the twenty-one-function complete endpoint obstruction and cubic reciprocal repair with the new twenty-two-function endpoint obstruction within the integrated signed-cost discussion.
+[The thirteen-function precision repair](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction) controls complete direction error by tightening the reciprocal enclosure. Adding the fourteenth function makes the shared kernel genuinely change sign at the first invertible cutoff. Geometrically, two local error directions can form an obtuse angle in the inverse Gram metric; a constant error sign need not maximize the energy. Integrating the mass of each nonnegative Bernstein basis function before taking absolute coefficient values retains the full cost of this sign change. The resulting certificate bounds squared direction error below $9991/10000<1$ for every integer $M\ge14$. Everything below is a **manual derivation, not formalized in Lean**. The fifteen-function extension recomputes the midpoint and explains why budgets beyond the first cutoff must also be checked. The sixteen- to nineteen-function positive kernels, precision obstructions and complete inverse sandwiches are developed in the [positive-kernel study](appendix-m-nyman-positive-kernel-certificates.md); this page retains the fourteen- and fifteen-function signed-kernel proofs and compares the twenty-one-function complete endpoint obstruction and cubic reciprocal repair with the twenty-two-function endpoint obstruction and cubic repair within the integrated signed-cost discussion.
 
 ## M.8.7.1 The actual Gram form and complete error
 
@@ -648,8 +648,63 @@ At $N=256$ the right side lies in $(1.02633467,1.02633468)$, already above $41/4
 
 Two exact algorithms checked all forty-two moments, one hundred forty-nine power moments and positive masses, all $22201$ kernel coefficients and both complete endpoint sandwiches. Power-basis integration, native rational Gram sums and inversion agree with cyclotomic recursion, binomial reciprocal sums, rational-node interpolation, shifted moment integration, common-denominator Gram sums and fraction-free positive LDL solves. Every Bareiss division is exact, every pivot positive and every solve residual zero. Signed costs, interior negativity, the short vector and finite Moebius inversion were replayed separately. These are two algorithms by the same worker, neither independent arithmetic review nor Lean verification; the analytic identities, measurable membership and matrix inequalities are supplied by the manual proof above.
 
-The synthetic endpoint is not the actual analytic error. This supplies no actual-error lower bound, optimal endpoint, comparison of actual errors across midpoints, growing-dimensional Nyman density, zero simplicity or independent RH proof. The derivation does not use the separate frozen classical RH theorem. We now return to the fourteen-function objects to finish their finite-budget and infinite-tail argument.
+The synthetic endpoint is not the actual analytic error. This supplies no actual-error lower bound, optimal endpoint, comparison of actual errors across midpoints, growing-dimensional Nyman density, zero simplicity or independent RH proof. The derivation does not use the separate frozen classical RH theorem.
 
+
+### M.8.7.3.8 Cubic reciprocals: complete error control with the same signed kernel {#sec-appm-nyman-k22-cubic-certificate}
+
+A deeper Gram cutoff cannot remove the original midpoint's endpoint obstruction, but a tighter reciprocal enclosure can redefine the midpoint. Replace only the reciprocal for $\Phi_{22}$ by its cubic version, retaining cubic $\Phi_{20},\Phi_{21}$. The following **manual derivation, not formalized in Lean**, bounds complete squared direction error throughout the new Bernstein box by $98619361/100000000<99/100$ for every integer $M\ge22$. The preceding first-order enclosure and its obstruction remain valid at their own midpoint.
+
+Retain $z=1-\Phi_{22}$, with $0<z<1/2$ in the open interval. Define
+
+$$
+\begin{aligned}
+h_{22,3}^-&=1+z+z^2+z^3,&h_{22,3}^+&=h_{22,3}^-+2z^4,\\
+\Phi_{22}h_{22,3}^-&=1-z^4,&\Phi_{22}h_{22,3}^+-1&=z^4(1-2z)\ge0,\\
+H_{22,3}^{\pm}&=H_{21,3}^{\pm}h_{22,3}^{\pm},&
+H_{22,3}^-&\le1/S_{22}\le H_{22,3}^+.
+\end{aligned}
+$$
+
+The factor differences are $h_{22,3}^--h_{22}^-=z^2(1+z)>0$ and $h_{22}^+-h_{22,3}^+=z^2(1+z)(1-2z)>0$, so the product enclosure strictly tightens on $(0,1)$. The new product degrees are $1321,1470$; in particular, the $\Phi_{21}$ coefficient remains $11/5$.
+
+Within this subsection only, replace $H_{22}^{\pm}$ by $H_{22,3}^{\pm}$ in the preceding twenty-two-function integrals, redefining $L,U,D,m,\widehat q,b,\omega,\mathcal C_{22},\mathcal B_{22},y_M,r_M,\mathcal F_M$; retain $A_M,A,\mathsf J_M,B,Q,Z,q,w_*$. Both $D,m$ have degree $5895$, and the forty-two component moment integrands have degree at most $6490$. Retain the Jacobian $4t^3$ and integrate termwise exactly: all twenty-one midpoint coordinates change, and every component interval is strictly nested in its predecessor. Center movement is checked separately by arithmetic, rather than inferred from nesting.
+
+The new width strictly decreases in the open interval, with $D(0)>0$. The same measurable ratio and Bernstein nonnegativity prove $q-\widehat q\in\mathcal C_{22}\subseteq\mathcal B_{22}$, $\pm b\in\mathcal C_{22}$, and $0<\omega_{\mathrm{new},i}<\omega_{\mathrm{old},i}$ for all $149$ masses. Retain the cubic repair's signed definition $W(J)=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_i\omega_j$, giving $e^{\top}Je\le W(J)$. The $94$ negative first-cutoff coefficients and corner $-14751528$ are unchanged. Strictly smaller masses lower $W(J)$ for fixed $J$, without comparing actual errors across midpoints.
+
+Use the finite-budget and centered-inverse inequalities proved in the [twenty-one-function cubic repair](#sec-appm-nyman-k21-cubic-certificate), now computing everything in twenty-one coordinates. Take the same $N=8192$, inverse-interval anchor $512$ and lower-bound cutoff $16384$, redefining $L_0,\mathcal D_0,R_0,y_c$ by those formulas. Exact outward comparisons give:
+
+| Quantity | Strict rational upper bound |
+| --- | --- |
+| $W(\mathsf J_{22})$ | $1397953/1562500$ |
+| $W(\mathsf J_{8192})$ | $21328173/25000000$ |
+| $W(\mathsf J_{512})$ | $21356349/25000000$ |
+| $B$ | $16218871/1000000$ |
+| $R_0$ | $314$ |
+| $\widehat q^{\top}\mathcal D_0\widehat q$ | $121653/25000000$ |
+| $\lVert y_c\rVert$ | $1747/1000$ |
+| $\sqrt{314\cdot121653/25000000}$ | $6181/5000$ |
+| $\lVert y_M\rVert\ (M\ge512)$ | $23651/10000$ |
+
+Every coefficient of the latter two deeper kernels exceeds $47/25$, by direct computation rather than Gram positivity. The finite budgets retain the complete mixed term $-2d_M^{\top}e$ for $d_M=y_M-y_N$, using its absolute linear cost $2\sum_i\omega_i|(Z^{\top}d_M)_i|$ individually. Check all $490$ budgets for $22\le M\le511$. After rounding only $W(\mathsf J_N)$ upward to its tabulated bound, the unique maximum occurs at $M=22$ and lies strictly in $(0.98619360,0.98619361)$. This maximizes sufficient budgets, not actual errors or shared endpoints.
+
+The centered-inverse proof is independent of dimension and requires no matrix commutation; the last table entry follows from $1747/1000+(6181/5000)/2=23651/10000$. Using this uniform norm directly from $512$ gives only a sufficient upper bound in $(1.03144823,1.03144824)$, which cannot certify an endpoint obstruction. Keep the same midpoint and inverse interval, and compute $W(\mathsf J_{512})+(B/M)\lVert\mathsf J_M\widehat q\rVert^2$ individually for $512\le M\le703$. All $192$ budgets remain below $0.95885265$ even after rounding the anchor bound upward to its table entry. The remaining infinite tail satisfies
+
+$$
+\begin{aligned}
+\mathcal F_M(e)&<\frac{21356349}{25000000}
+ +\frac{16218871}{1000000M}\left(\frac{23651}{10000}\right)^2\\
+ &\le\frac{69211825427714671}{70400000000000000}
+ <0.98312253<\frac{98619361}{100000000}\\
+ &\hspace{28mm}(M\ge704,\ e\in\mathcal B_{22}).
+\end{aligned}
+$$
+
+Thus $490+192=682$ finite comparisons and the infinite tail cover every integer $M\ge22$. Substitute actual-error membership into the completed-square identity to obtain the same bound $\lVert Tr_M-w_*\rVert_2^2<98619361/100000000$. No cutoff monotonicity is assumed and no mixed term is dropped.
+
+Power-basis integration, rational inversion and rank-one inverse updates agree with cyclotomic recursion, binomial reciprocal sums, interpolation and shifted moments, common-denominator Gram sums and fresh fraction-free positive LDL solves at every cutoff. They check all $42$ moments, $149$ power moments and positive masses, all $22201$ first-cutoff kernel coefficients, both complete deeper kernels, $682$ finite budgets and the centered tail inputs. Every Bareiss division is exact, every pivot positive and every solve residual zero. These are two algorithms by the same worker, neither independent arithmetic review nor Lean verification; measurable membership and matrix inequalities are supplied by the manual argument above.
+
+This certificate in a fixed twenty-two-function space supplies no growing-dimensional density limit, zero simplicity, ordering of actual errors across midpoints or independent RH proof. It does not use the separate frozen classical RH theorem. We now return to the fourteen-function objects to finish their finite-budget and infinite-tail argument.
 
 ## M.8.7.4 Finite Gram blocks and the entire infinite tail
 

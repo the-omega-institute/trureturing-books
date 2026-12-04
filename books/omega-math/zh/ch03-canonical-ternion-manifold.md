@@ -353,6 +353,78 @@ $$
 两条秩五定理都在实值比较结构上起步。完备性补上的是单射之像闭合这一步，在全部共同假设下由此得到满射。对这里的有号有理单位子群，其弦距完备化是实单位球面。规范整三元数用的是秩 $10$ 的平方读数，且会识别对径点。第四章的二次核桥给出二者在有理单位旋量上的读数关系。
 :::
 
+**有理圆读数的统一弦距界。**
+
+**书面论证（ARGUMENT，未经 Lean 验证）。** 读数接近 $1$ 能否定量控制两点的弦距？下面在 $S^1=\{\rho\in\mathbb C:|\rho|=1\}$ 上给出一个有限公式的完整比较。对整数 $k\ge2$，令
+
+$$
+m=k-1,\qquad C_k=\binom{2k}{k}-1,\qquad
+ e_k=\frac1{4C_k},\qquad A_k=2m+2e_k,\qquad D_k=4m,
+$$
+
+并定义实值读数
+
+$$
+F_k(\rho)=\frac{A_k+\sum_{h=1}^{m}(\rho^h+\rho^{-h})
+-e_k(\rho^k+\rho^{-k})}{D_k}.
+$$
+
+当 $\rho$ 的实部、虚部均为有理数时，这就是[原生归一化 Laurent 核](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentNormalizedKernel.lean#L33)在参数 $n=k-2$、两点相对值 $\rho=\bar z w$ 处的有理值公式。这里把同一个有限式延伸到整个复单位圆，所用的经典分析论证不属于原生内核验证。
+
+写 $d=|1-\rho|^2$，并令 $B_k=(4m)^{-1}\sum_{h=1}^{m}h^2=k(2k-1)/24$。对所有 $\rho\in S^1$ 与所有 $k\ge2$，有统一比较
+
+$$
+\frac{75}{608}\,d\ \le\ 1-F_k(\rho)\ \le\ B_kd.
+$$
+
+左侧等号恰在以下情形成立：$\rho=1$（任意 $k$），或者 $k=3$ 且 $\rho=-1$。因此，除去对角点 $\rho=1$ 后，商 $(1-F_k(\rho))/d$ 的全族最小值为 $75/608$，仅在 $(k,\rho)=(3,-1)$ 取得。
+
+先设 $\rho\ne1$。记 $d_h=|1-\rho^h|^2$、$L_h=d_h/d$ 及 $R_k=(1-F_k(\rho))/d$。由 $A_k=2m+2e_k$ 直接得到
+
+$$
+1-F_k(\rho)=\frac{\sum_{h=1}^{m}d_h-e_kd_k}{4m},\qquad
+R_k=\frac{\sum_{h=1}^{m}L_h-e_kL_k}{4m}.
+$$
+
+因 $1-\rho^k=(1-\rho)\sum_{j=0}^{k-1}\rho^j$，三角不等式给出 $L_k\le k^2$。还需要对任意 $m\ge1$ 都成立的估计 $\sum_{h=1}^{m}L_h\ge m/2$。取共轭后可写 $\rho=e^{i\theta}$，其中 $0<\theta\le\pi$。令 $Q=\sum_{h=1}^{m}\cos(h\theta)$；所需估计等价于 $Q\le m(1+\cos\theta)/2$。
+
+若 $\theta\le\pi/m$，则每个 $h\theta\in[\theta,\pi]$，故 $Q\le m\cos\theta\le m(1+\cos\theta)/2$。若 $\theta>\pi/m$，置 $s=\sin(\theta/2)$。正弦的凹性给出 $s\ge\sin(\pi/(2m))\ge1/m$，而有限几何和给出
+
+$$
+1+2Q=\frac{\sin((m+\tfrac12)\theta)}s\le\frac1s,
+\qquad \frac{1/s-1}{2}\le m(1-s^2).
+$$
+
+第二个不等式乘以 $2s$ 后等价于 $(1-s)[2ms(1+s)-1]\ge0$，由 $1/m\le s\le1$ 成立。因 $1-s^2=(1+\cos\theta)/2$，两种情形都得到所需的余弦和界。于是
+
+$$
+R_k\ge\frac18-b_k,\qquad b_k=\frac{k^2}{16(k-1)C_k}.
+$$
+
+中心二项式满足 $\binom{2k+2}{k+1}/\binom{2k}{k}=4-2/(k+1)>3$，故 $C_{k+1}>3C_k$，进而
+
+$$
+\frac{b_{k+1}}{b_k}<\frac{(k+1)^2(k-1)}{3k^3}<1\qquad(k\ge2).
+$$
+
+这控制了全部无限尾部：当 $k\ge5$ 时，$b_k\le b_5=25/16064$，所以
+
+$$
+R_k\ge\frac{1983}{16064}=\frac{75}{608}+\frac{27}{305216}>\frac{75}{608}.
+$$
+
+余下三个指标可逐项手算。令 $c=\operatorname{Re}\rho<1$。当 $k=2$ 时，$R_2=(9-c)/40>1/5$。当 $k=4$ 时，$e_4=1/276$、$\sum_{h=1}^{3}L_h=4(c+3/4)^2+7/4$ 且 $L_4\le16$，故 $R_4\ge(7/4-16/276)/12=467/3312>1/8$。当 $k=3$ 时，直接因式分解得到
+
+$$
+R_3-\frac{75}{608}=\frac{(c+1)(38-c)}{152}\ge0.
+$$
+
+在 $-1\le c<1$ 上，此式仅于 $c=-1$ 为零，即 $\rho=-1$。这也说明最小值由一枚有理单位点取得。最后补回 $\rho=1$：归一化给出 $F_k(1)=1$，未除以 $d$ 的左侧等号对所有 $k$ 都成立。
+
+上界只需在亏量恒等式中舍去非正项 $-e_kd_k$，并用 $d_h\le h^2d$；它与[原生核已有的有限平方和上界](https://github.com/the-omega-institute/omegamath/blob/8198d9e54de369d04754f4ceb3c72960398305c8/src/OmegaMath/Matrix/LagrangeSchur/RationalLaurentKernelRange.lean#L265)使用同一系数 $B_k$。这里的两侧比较及锐下界仍以本段书面论证为依据。
+
+对任意单位圆点列 $(z_j)$ 与每个固定 $k$，代入 $\rho=\bar z_jz_\ell$ 可知：$1-F_k(\bar z_jz_\ell)\to0$ 当且仅当 $|z_j-z_\ell|\to0$（$j,\ell\to\infty$）。因此，该读数的柯西条件与弦距柯西条件相同。这项比较不赋予核任意有限阶格拉姆半正定性，也不使有理单位圆成为完备空间；有理单位点的弦距柯西列仍可趋向无理单位点。
+
 下面的影片把本章从维数锁定一路走到实阴影边界。
 
 ::: {.film src="four-integers-one-turn"}

@@ -150,6 +150,40 @@ g_X=\frac{\log2}{d_X},\qquad J_X=-\frac{d_X\log2}{2Z\sqrt2}.
 $$
 故 $g_t/g_\tau=J_\tau/J_t=7/5$，且两个通道都满足 $g_XJ_X=-(\log2)^2/(2Z\sqrt2)$。固有时通道给出 $m=12\log2/(7g_\tau)$，两个镜像站位 $x,L-x$ 仍给出相同读数。若仪器只在开区间 $0<g<G$ 记录尖点，须有 $m>12\log2/(7G)$ 才能检出这个素数折点。弧长中点最早可检出，条件为 $G>24\log2/(7L)$。有限零点截断给出的光滑曲线需要另行规定有限精度下的检测程序。
 
+### 随机双时标下的首次点击率重合 {#ou-waist-click-frequency-crossing}
+
+`MODEL / ARGUED` 取[实际边界上同时抵达、总固有时相同的一转与二转路线](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)，深度 $0<a\le1/100$。记 $g=T/\tau$，在行进腿上，$z=r^2/(2f(u)^2)\in[1/2,501/1000)$，$L_2/L_1$ 是 $\sqrt{1-z}+\sqrt2\,z$ 按一转路弧长加权的平均。因此 $2\le (L_2/L_1)^2<201/100$，从而 $113/88<g\le9/7$。以 $x_i(u)$ 表示外时 $uT$ 时的累计固有时除以 $\tau$。$\Gamma_2$ 有 $x_2(u)=u$，$\Gamma_1$ 的居中等待段斜率为 $g$，两侧行进段为 $3g/5$。令 $b=(5-3g)/4$，则等待段在归一化固有时上的像为 $[1/2-b,1/2+b]$。
+
+从实际共轭零点 $1/2\pm i\gamma$ 制备两个正交模的等幅相干叠加，以该初态直线为记忆窗。两路共用独立均匀的外时标签 $U,V\in[0,1]$，并加上同一个与标签独立且满足 $|J|\le1/4$ 的归一化时差误差。以 $U$ 为制备参考，用共同尺度 $A>0$ 将 $d_i=x_i(V)-x_i(U)+J$ 转为相对相位 $\omega d_i$，其中 $\omega=2\gamma\tau/A$。窗外点击率为 $p_i=\mathbb E\sin^2(\omega d_i/2)$，仪器只保存该二值结果。这个读数需要可重复的相干制备和已标定的投影测量。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [带符号谱的泄漏读数](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+设 $\phi_i(\omega)=\mathbb E\cos(\omega(x_i(U)-1/2))$。分段积分与两标签的独立性给出
+
+$$
+\begin{aligned}
+\phi_2(\omega)&=\frac{2\sin(\omega/2)}{\omega},\\
+\phi_1(\omega)&=\frac{2[5\sin(\omega/2)-2\sin(b\omega)]}{3g\omega},\\
+p_1-p_2&=\tfrac12\mathbb E\cos(\omega J)\,[\phi_2(\omega)^2-\phi_1(\omega)^2].
+\end{aligned}
+$$
+
+两条钟曲线以中点为对称中心，且同一内部标签到固有时中点的距离在一转路上更大（中心标签除外）。所以 $0<\omega\le2\pi$ 时 $\phi_1<\phi_2$，而 $\phi_1+\phi_2$ 从 $2$ 严降到负值。独立时差误差在 $|\omega|<2\pi$ 只乘以正因子。首个正重合频率 $\omega_*$ 是 $\phi_1+\phi_2$ 的唯一零点（在 $(0,2\pi)$ 内），满足 $(5+3g)\sin(\omega_*/2)=2\sin(b\omega_*)$。有理界给出 $5.80<\omega_*<5.85$。在 $\omega=2$，两 Bernoulli 律的总变差 $|p_1-p_2|$ 至少为 $35/3072$。在 $\omega=6$，二转路反而点击更多。故取 $A=2\gamma\tau/\omega_*$ 可得到精确同报，尽管此时 $G=\operatorname{diag}(-\gamma,\gamma)$ 将初态完全送入记忆的正交补。[推导与有理频率界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330237640)
+
+对一般有限相干制备，按谱权 $p_jp_k$ 汇总各有序模对的上式，去掉等幅双模公式中的因子 $1/2$，把 $\omega$ 换成各自的 $\omega_{jk}=(\gamma_j-\gamma_k)\tau/A$。只要存在非零占据频差，且所有占据频差的绝对值都小于 $\omega_*$，一转路点击更多。在谱直径不超过 $\omega_*$ 的边界上，同报恰在所有非零占据频差的绝对值都等于 $\omega_*$ 时成立（单一占据高度也同报）。若缩放后的直径至多为 $2$，总变差至少为 $(35/3072)(\tau/A)^2\operatorname{Var}_{p}(G)$。这个界用到两路到中点的距离平方之均值相差大于 $1/64$，以及 $|\omega|\le2$ 时 $\mathbb E\cos(\omega J)\ge7/8$。概率本身若另有报告误差，两路误差上界之和须小于用来判别的概率差。
+
+### 用三次相干重叠读取素数折点 {#ou-waist-prime-midpoint-overlap}
+
+`MODEL / ARGUED` 保持上述抵达标定，改用第 12.1 节的带符号全谱逆平方制备，每个 $\pm\gamma$ 模的权重为 $m_\gamma/(2Z\gamma^2)$，其中 $m_\gamma$ 是解析重数，$Z=\sum_{\gamma>0}m_\gamma/\gamma^2$。以精确的外时中点 $u_0=1/2$ 为相干参考。一次转弯路线的半等待宽度是 $w=b/g$，选名义读出标签 $u_0+D$，其中 $D=w/2$。把归一化固有时乘以共同尺度 $q=\log 2/(gD)$，则名义相位滞后分别为 $d_1=\log 2$、$d_2=(\log 2)/g$。共用正交记忆保留参考态，因此未归一化的投影重叠等于原始读数 $K(y)=Z^{-1}\sum_{\gamma>0}m_\gamma\cos(\gamma y)/\gamma^2$，其中 $y$ 是相对参考的相位滞后。[第 12.1 节的双时刻读数](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+在每路以 $u_0+D+\beta_i$ 为中心保留三个标签，间距为 $v>0$。三点共享同一偏移 $\beta_i$，两路可分别偏移，且 $|\beta_i|\le v/4$。记 $\delta=qgv$、$y_1=d_1+qg\beta_1$、$y_2=d_2+q\beta_2$，相位间距分别为 $\delta_1=\delta$、$\delta_2=\delta/g$。读出的中心差商为
+
+$$
+S_i=\frac{K(y_i-\delta_i)-2K(y_i)+K(y_i+\delta_i)}{2\delta}.
+$$
+
+积分显式公式在 $d=\log 2$ 给出局部绝对值项。令 $A_2=\log 2/(4\sqrt2)$，则 $ZK(y)-A_2|y-d|$ 在 $[1/2,3/4]$ 上的一阶导数具有 Lipschitz 界 $4$。从积分公式的 $(\gamma^2+1/4)^{-1}$ 权换回 $\gamma^{-2}$ 权增加的修正项为 $C^2$，二阶导数有界。其系数为两个谱权之差，逐项求两次导数后仍绝对可和。$d_2\in(0.539,0.541)$，其附近没有素数幂折点。无时偏时，$S_1\to A_2/Z$ 而 $S_2\to0$。共同偏移把一转路的首项乘以 $1-|\beta_1|/v\ge3/4$。对 $0<\delta\le2^{-12}$，三次采样都留在等待时段，两路滞后都在上述区间，且 $Z(S_1-S_2)\ge3A_2/4-4\delta>0.09$（有理误差界，`NUM`）。各项重叠若另有确定性绝对误差上界 $\epsilon$，差商间隔最多改变 $4\epsilon/\delta$。用原权保留有限高度 $H$ 则另有 $O(\log H/(H\delta))$ 的间隔误差。[素数幂斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [冻结的积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) · [推导与误差核验](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333287240)
+
+在参考态与滞后 $\log 2$ 的钟态张成的平面上，对生成元先截取 $|\gamma|\le H$ 再压缩。在这对生成态上，带符号谱的对角项相消，非对角项是固定滞后的 $\sin(\gamma\log 2)/\gamma$ 加权和乘以 $i/Z$。兰道零点和的线性主项为实数，故其虚部经分部求和给出 $O(\log^2 H/H)$ 的尾界，截断矩阵在算子范数下收敛。该极限生成元的矩阵指数在这两个滞后处光滑，代入同一差商所得读数都趋于零。极限保留了奇的一阶部分，素数折点来自偶的绝对值项。对于固有时曲线处处相同的等速腰球面路线，这一纯钟协议在相同的实际标签给出相同读数，若要利用指针输运则须另作相位编码。[带高度截断的兰道零点和](appendix-c.md#尖截断的陆道和) · [共同标架中的指针相位](appendix-a-waist-design-corrections.md#ou-waist-two-arm-memory-switch)
+
 ## 以卦门和带符号自旋保存次序
 
 <a id="mirror-arc-clock-schedule-hexagram-parity"></a>
@@ -167,6 +201,16 @@ $$
 \frac12+2^{-\lfloor N/2\rfloor-1},\qquad N\ge1 .
 $$
 一段时为 $1$，两段和三段时均为 $3/4$。普通双侧共轭使 $q$ 与 $-q$ 给出相同的指针变换，只有另行标定的提升及其参考才定义这里要推测的正负。
+
+<a id="ou-ordered-three-packet-cycle"></a>
+
+**等时比较环上的有向三包读数。** `MODEL` 沿用实际边界上的折行路线 $\Gamma_1,\Gamma_2$ 和双钟标定，另取 $f(a)=181r/199$。余弦界给出 $0<a<1/5$，在实际积分区间 $[-a,0]$ 上 $f\ge181r/199>0.9r$，故方位角被积函数至多为 $100/(9r\sqrt{62})<7$，故 $b<14/5<\pi$。由输运公式得 $e^{iJ}=(32039+6840i)/32761$。先给两路接上逆行的 $\Gamma_1$，再共同走一圈 $\Gamma_2$ 去、逆 $\Gamma_1$ 回。两条复合路线每圈的到达时刻与累积固有时分别相等，标架转角分别为 $J$ 与 $2J$。以经典 RH 为输入，按重数等权抽取不超过 $23$ 的正零点纵标，取整数部分为圈数 $n$。前两个单零点给出等权的 $14,21$ 圈。[实际边界的双钟和比较环](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [低零点计数与包围](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+在 Rallis 单射性适用的共同等级取两条独立提升，按 Petersson 内积正交归一为 $e_0,e_1$。假设可相干制备三个有序包位、将输运转角传给相位，并按玻恩规则测量。令 $a_z=(e_0+ze_1)/\sqrt2$，制备 $e_0\otimes a_\alpha\otimes a_{\alpha\beta_k}$。两个相位臂共用抽样和单位相位 $\alpha$，后者可随纵标变化。第 $k$ 路的参考臂、信号臂每圈分别施加 $J$ 与 $k(J+\epsilon)$，所以 $\beta_1=e^{in\epsilon}$、$\beta_2=e^{in(J+2\epsilon)}$。$\epsilon$ 是两路共用的固定每圈失谐。测量只读包态，纵标、圈数和可推断圈数的累计钟读数都隐去。[theta 提升及 Rallis 内积](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
+
+`ARGUED` 记 $D=\mathbb E(\beta_1-\beta_2)$。对共同对角相位取平均，只留下 $|001\rangle$、$|010\rangle$ 间的两个共轭非对角差，系数为 $D/4$ 及其共轭。再对相位臂交换取平均，系数变成 $\operatorname{Re}D/4$。此时若 $\operatorname{Re}D=0$，所有同时对共同酉标架与两臂交换不变的测量都给出同一分布。保留臂序时，测量 $C(x\otimes y\otimes z)=y\otimes z\otimes x$ 的谱投影。$C$ 的期望为 $(1+\beta_k)/4$，故特征值 $e^{2\pi i/3}$ 的结果概率在两路的差为 $(\sqrt3\,\operatorname{Im}D-\operatorname{Re}D)/12$。
+
+令 $t=\tan(\epsilon/2)$，以 $e^{i\epsilon}=(1+it)^2/(1+t^2)$ 计算相位。$\operatorname{Re}D$ 在 $t=0.0347$ 为正，在 $t=0.0349$ 为负，连续性给出区间内的精确相消点。上述循环概率差在整个区间大于 $0.13$，在相消点约为 $0.13963$（`NUM`）。若保留圈数，两个条件实部差异号，交换读数也能辨路。在具体自守等级实现相位传递和循环测量仍是仪器模型的条件。[相消区间、谱投影和数值界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330742678)
 
 接续阅读[固定耗时下的闭合门字](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops)。
 
