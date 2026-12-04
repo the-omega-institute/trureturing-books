@@ -649,12 +649,12 @@ Derivation of the two-slot closed frames: write the diagonal entries as $a,b$ ($
 **The shape of the boundary at a saddle (manual derivation).** Let $\eta\ne\tfrac12$, and let $p$ be the closed frame with exactly one unstable direction on the edge of slots $1$ and $2$ (the table above): $(E_{11}+E_{22})/2$ for $c<\tfrac12$, and one of the two with coherence for $c>\tfrac12$. Write $d=\rho_{11}-\rho_{22}$, $u_k=\rho_{1k}$ and $v_k=\rho_{2k}$ ($k\ge3$), and put
 
 $$
-\Phi(\rho)=d+\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr),\qquad \kappa=\frac{2c^2}{2-c^2}\quad\bigl(c<\tfrac12\bigr),\qquad \kappa=\frac{2c^2}{2-c+c^2}\quad\bigl(c>\tfrac12\bigr) .
+\Psi(\rho)=d+\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr),\qquad \kappa=\frac{2c^2}{2-c^2}\quad\bigl(c<\tfrac12\bigr),\qquad \kappa=\frac{2c^2}{2-c+c^2}\quad\bigl(c>\tfrac12\bigr) .
 $$
 
-Then there are constants $\delta>0$ and $K$ such that, when every entry of $\rho-p$ is at most $\varepsilon<\delta$ in absolute value, states with $\Phi(\rho)>K\varepsilon^3$ settle in slot $1$ and states with $\Phi(\rho)<-K\varepsilon^3$ settle in slot $2$.
+Then there are constants $\delta>0$ and $K$ such that, when every entry of $\rho-p$ is at most $\varepsilon<\delta$ in absolute value, states with $\Psi(\rho)>K\varepsilon^3$ settle in slot $1$ and states with $\Psi(\rho)<-K\varepsilon^3$ settle in slot $2$.
 
-So the boundary between the basins of attraction of slots $1$ and $2$ is tangent at $p$ to the hyperplane $\rho_{11}=\rho_{22}$, and to second order it is $\Phi=0$: near the saddle, the coherence of a slot with the remaining slots is converted into diagonal weight at $\kappa$ times its square. As $c$ goes from $0$ to $1$, $\kappa$ increases from $0$ to $1$, and both expressions equal $\tfrac27$ at $c=\tfrac12$. For $c<\tfrac12$, $\kappa$ is exactly the coefficient in the expansion of the effective weight near a dominant slot (with $a=\tfrac12$ there): to second order, $\Phi$ is the effective weight of the principal block without slot $2$ minus that of the principal block without slot $1$, so near the saddle what is compared is the effective weight of each of the two slots together with the remaining slots.
+So the boundary between the basins of attraction of slots $1$ and $2$ is tangent at $p$ to the hyperplane $\rho_{11}=\rho_{22}$, and to second order it is $\Psi=0$: near the saddle, the coherence of a slot with the remaining slots is converted into diagonal weight at $\kappa$ times its square. As $c$ goes from $0$ to $1$, $\kappa$ increases from $0$ to $1$, and both expressions equal $\tfrac27$ at $c=\tfrac12$. For $c<\tfrac12$, $\kappa$ is exactly the coefficient in the expansion of the effective weight near a dominant slot (with $a=\tfrac12$ there): to second order, $\Psi$ is the effective weight of the principal block without slot $2$ minus that of the principal block without slot $1$, so near the saddle what is compared is the effective weight of each of the two slots together with the remaining slots.
 
 Proof. One beat gives exactly
 
@@ -665,16 +665,16 @@ $$
 At $p$ we have $\rho_{11}+\rho_{22}=1$ and $\tau=\tfrac12$ ($c<\tfrac12$) or $\tau=c$ ($c>\tfrac12$); $\lambda=1/\tau$ is the multiplier greater than $1$ in the table above. Every term of $u'$ and $v'$ carries a factor $u$ or $v$; the coefficients at $p$ give $u'=cu$ and $v'=cv$ for $c<\tfrac12$, and $u'=\tfrac12u+\beta v$, $v'=\tfrac12v+\beta u$ for $c>\tfrac12$, where $\beta=c\rho_{12}$ and $\beta^2=\tfrac14(2c-1)$. In both cases $\lvert u'\rvert^2-\lvert v'\rvert^2=s\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)+O(\varepsilon^3)$, with $s=c^2$ or $s=\tfrac14-\beta^2=\tfrac12(1-c)$. $\kappa$ solves the equation $c^2\lambda+\kappa s=\lambda\kappa$, so
 
 $$
-\Phi'=\lambda\Phi+O\bigl(\varepsilon\lvert\Phi\rvert+\varepsilon^3\bigr) .
+\Psi'=\lambda\Psi+O\bigl(\varepsilon\lvert\Psi\rvert+\varepsilon^3\bigr) .
 $$
 
-Let $w$ be the total weight of the remaining slots. After one beat, a diagonal entry of the remaining slots is a sum of squares of coherences and of entries of the block on the remaining slots, divided by $\tau$, so $w'\le C\bigl(\lvert u\rvert^2+\lvert v\rvert^2+w^2\bigr)$. Take one beat first: $w$ becomes $O(\varepsilon^2)$, the other coordinates stay $O(\varepsilon)$, and $\Phi>K\varepsilon^3$ persists for large $K$ and small $\delta$ (with a different constant). From then on, measure the size of the other coordinates by
+Let $w$ be the total weight of the remaining slots. After one beat, a diagonal entry of the remaining slots is a sum of squares of coherences and of entries of the block on the remaining slots, divided by $\tau$, so $w'\le C\bigl(\lvert u\rvert^2+\lvert v\rvert^2+w^2\bigr)$. Take one beat first: $w$ becomes $O(\varepsilon^2)$, the other coordinates stay $O(\varepsilon)$, and $\Psi>K\varepsilon^3$ persists for large $K$ and small $\delta$ (with a different constant). From then on, measure the size of the other coordinates by
 
 $$
 Y=\max\bigl\{\lvert\rho_{12}-p_{12}\rvert,\ \lvert u\rvert,\ \lvert v\rvert,\ \zeta\sqrt w\bigr\} .
 $$
 
-The multipliers of the deviation of $\rho_{12}$ and of $u$ and $v$ have modulus less than $1$ (the table above), so with $\zeta$ small we get $Y'\le\theta Y+C(Y^2+\Phi^2)$ with $\theta<1$; also $\lvert d-\Phi\rvert\le\kappa Y^2$. Put $M=\kappa+c^2/\zeta^2$ and suppose $\Phi>KY^3$. As long as $\Phi\le MY^2$, we have $\Phi'\ge\lambda_1\Phi$ and $Y'\le\theta_1Y$ with $\lambda_1>1>\theta_1$: hence $\Phi'>KY'^3$ still holds, while $\Phi/Y^2$ is multiplied at every beat by at least $\lambda_1/\theta_1^2>1$. So after finitely many beats $\Phi>MY^2$, and then $d\ge\Phi-\kappa Y^2>c^2Y^2/\zeta^2\ge c^2w$. This is exactly the condition of the lead rule (with $a=\rho_{11}$ and $b=\rho_{22}$), and the orbit settles in slot $1$. For $\Phi<-K\varepsilon^3$, exchange the two slots.
+The multipliers of the deviation of $\rho_{12}$ and of $u$ and $v$ have modulus less than $1$ (the table above), so with $\zeta$ small we get $Y'\le\theta Y+C(Y^2+\Psi^2)$ with $\theta<1$; also $\lvert d-\Psi\rvert\le\kappa Y^2$. Put $M=\kappa+c^2/\zeta^2$ and suppose $\Psi>KY^3$. As long as $\Psi\le MY^2$, we have $\Psi'\ge\lambda_1\Psi$ and $Y'\le\theta_1Y$ with $\lambda_1>1>\theta_1$: hence $\Psi'>KY'^3$ still holds, while $\Psi/Y^2$ is multiplied at every beat by at least $\lambda_1/\theta_1^2>1$. So after finitely many beats $\Psi>MY^2$, and then $d\ge\Psi-\kappa Y^2>c^2Y^2/\zeta^2\ge c^2w$. This is exactly the condition of the lead rule (with $a=\rho_{11}$ and $b=\rho_{22}$), and the orbit settles in slot $1$. For $\Psi<-K\varepsilon^3$, exchange the two slots.
 
 Numerical check (`NUM`): at $c=0.2,\ 0.4,\ 0.6,\ 0.8$, five random directions of deviation were taken for each, and bisection located the value of $d$ on the boundary; its ratio to $-\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)$ differs from $1$ by less than one percent at $\varepsilon=3\times10^{-3}$ and tends to $1$ as $\varepsilon$ decreases.
 
