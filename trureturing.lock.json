@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c6c2d5cf7021beebbbeac44f2e7e3ed7e13e037c",
-  "pinned_at": "2026-12-04T08:19:32Z",
+  "commit": "89f4968e847ce66ac9cf71ce82223319b938491c",
+  "pinned_at": "2026-12-04T08:54:49Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15511,6 +15511,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity.derivative_neg": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeChordMonotonicity.derivative_neg",
+      "kind": "theorem",
+      "statement_id": "sha256:6a1613a624111127291cea70d51d61b5b0bcd31802267b4557d87e92be283ebf",
+      "line": 145,
+      "signature": "public theorem derivative_neg {a b d t x : ℝ} (ha : 0 < a) (hab : a < b) (hd : 0 < d) (ht : 0 < t) (hlo : log 2 < a*t) (hhi : b*(t+d) < log 3) (hxa : sinh (a*t-log 2) < x) (hxb : x < sinh (b*t-log 2)) : let read",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.exists_late_uniform_stable_schedule": {
       "module": "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability",
       "name": "D5.S3.Geometry.ProbabilityTransport.LateRateDelayStability.exists_late_uniform_stable_schedule",
@@ -15975,6 +15988,70 @@
       "statement_id": "sha256:fc122f35f7f6c8ba1c5a6652ddd25df1b3c3dd56356ef5fcc56d97630eaaccd7",
       "line": 104,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap.every_budget": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantThirdCornerOverlap.every_budget",
+      "kind": "theorem",
+      "statement_id": "sha256:97c8871943f8a1e44d8d07f0b0591f6804952f255a455c8aa7cc2b995ee993e8",
+      "line": 398,
+      "signature": "theorem every_budget (B : Nat) (hb : 0 < B) : ∃ n : Nat, fibHeight n ≤ B ∧ B < fibHeight (n + 1) ∧ 0 < fibHeight n ∧ (∀ d : Nat, d ∣ Nat.fib n → d ∣ Nat.fib (n + 1) → d = 1) ∧ (∀ p q : Int, (p ≠ 0 ∨ q ≠ 0) → height p q ≤ (B : Int) → 0 < overlapDen p q ∧ overlapNum p q * (81 * (fibHeight n : Int) ^ 2 - 64) ≤ (80 * (fibHeight n : Int) ^ 2 - 64) * overlapDen p q) ∧ (let p : Int",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.faces_length": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantVertexCensus.faces_length",
+      "kind": "theorem",
+      "statement_id": "sha256:6235e2e0e76c9cc37177c18ee5a11cab7b9c53d96ab793230a97135c219178ac",
+      "line": 49,
+      "signature": "theorem faces_length (n : ℕ) (t : Triangle) : (faces n t).length = 4 ^ n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.positive_ray_representative_unique": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantVertexCensus.positive_ray_representative_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:6235e2e0e76c9cc37177c18ee5a11cab7b9c53d96ab793230a97135c219178ac",
+      "line": 870,
+      "signature": "theorem positive_ray_representative_unique {m n : ℕ} {u v : Vertex} (hu : u ∈ verticesAtDepth m) (hv : v ∈ verticesAtDepth n) (h : SamePositiveRay u v) : u = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.verticesAtDepth_card": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantVertexCensus.verticesAtDepth_card",
+      "kind": "theorem",
+      "statement_id": "sha256:6235e2e0e76c9cc37177c18ee5a11cab7b9c53d96ab793230a97135c219178ac",
+      "line": 664,
+      "signature": "theorem verticesAtDepth_card (n : ℕ) : (verticesAtDepth n).card = (2 ^ n + 1) * (2 ^ n + 2) / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus.verticesAtDepth_primitive": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantVertexCensus",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantVertexCensus.verticesAtDepth_primitive",
+      "kind": "theorem",
+      "statement_id": "sha256:6235e2e0e76c9cc37177c18ee5a11cab7b9c53d96ab793230a97135c219178ac",
+      "line": 934,
+      "signature": "theorem verticesAtDepth_primitive (n : ℕ) (v : Vertex) (hv : v ∈ verticesAtDepth n) (d : ℕ) (hx : d ∣ v.x) (hy : d ∣ v.y) (hz : d ∣ v.z) : d = 1",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

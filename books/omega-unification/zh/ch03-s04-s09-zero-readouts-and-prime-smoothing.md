@@ -451,7 +451,7 @@ $$
 
 掩码 $7$ 的两个三槽组各用一次不同的抽取，掩码 $63$ 的两组共用一次抽取。末槽在两种掩码下都用 $\Gamma_0$。取前两组各自的首槽之积，记 $\varphi_T(t)=\mathbb E e^{it\Gamma_0}$。掩码 $7$ 给出 $\varphi_T(4\log(p/q))\varphi_T(4\log(q/r))$，掩码 $63$ 给出 $\varphi_T(4\log(p/r))$。当单次抽取的两条边相位在二维环面上取 Haar 均匀分布时，二者的整条记录同分布。
 
-由经典 RH 给出的临界线和尖截断兰道估计，对任一种擦除，若报告总次数至多为 $\lfloor\log T/(4\log 35)\rfloor$ 的全部 Laurent 矩，两种掩码的逐项矩差均为 $O(T^{-1/2}\log T)$，常数对该次数范围内的所有矩一致。两个掩码的点质量在最大范数下相差 $1$，而两份矩报告的中点到各自报告的距离至多为上述上界的一半。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断兰道估计](appendix-c.md#尖截断的陆道和) · [次数界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365674776)
+由经典 RH 给出的临界线和尖截断兰道估计，对任一种擦除，若报告总次数至多为 $\lfloor\log T/(4\log 35)\rfloor$ 的全部 Laurent 矩，两种掩码的逐项矩差均为 $O(T^{-1/2}\log T)$，常数对该次数范围内的所有矩一致。两个掩码的点质量在最大范数下相差 $1$，而两份矩报告的中点到各自报告的距离至多为上述上界的一半。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断兰道估计](appendix-c.md#尖截断的陆道和) · [次数界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365674776) 以实际带符号纵坐标准备四次点击时，[三份滞后分布可完全相同](appendix-d-agreement-counts-and-height-reuse.md#ou-actual-zeros-three-lag-match)，即便两路的末端投影份额不同。第四个正滞后可区分所给总体分布。
 
 ## C.9.4 每条较短子路径都已标定，整段拼接还有自由度吗？ {#readout-ou-native-proper-route-marginals}
 
@@ -479,7 +479,7 @@ $$
 
 保留共用时钟符号，求两种相位下表距的平均值，并允许每份报告独立地在非负排序表内移动，$\ell^1$ 误差半径为 $\epsilon$。此标定下最坏情形的平均距离为 $2(E-\epsilon)_+$。保持镜像的漂移给出 $E=2v(k-\eta)-(R-u)\eta$，任意共同漂移给出 $E=2v(k-\eta)-(3R-u)\eta$。由纵标区间和 $1-4t^2/121\le Q(t)\le1$，分别得 $1.32<E<1.40$ 和 $1.22<E<1.302$。达到锐阈值时两种相位下的配对报告均可取中点重合。非镜像漂移可能使单个相位更早失去分辨力。
 
-有理算例取 $(R,u,v,k)=(1,5/13,12/13,4/5)$，$A=0$、$B=(1/20,k)$、$C=(-1/20,-k)$。参考点的质心为零，三张表的弦长平方和均为 $407/50$，但以排序表的 $\ell^1$ 距离为代价，两路各自的精确报告律之间的 Wasserstein-1 距离为 $1/13$。估计报告律需要独立试验。探测器、振子和 Mellin 传递均为该几何实验的额外仪器假设。[推导与有理数精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336413437)
+有理算例取 $(R,u,v,k)=(1,5/13,12/13,4/5)$，$A=0$、$B=(1/20,k)$、$C=(-1/20,-k)$。参考点的质心为零，三张表的弦长平方和均为 $407/50$，但以排序表的 $\ell^1$ 距离为代价，两路各自的精确报告律之间的 Wasserstein-1 距离为 $1/13$。估计报告律需要独立试验。探测器、振子和 Mellin 传递均为该几何实验的额外仪器假设。[推导与有理数精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336413437) 若只保存无标号四格记录的六个特征函数读数，两路即使使用相同的逐格输入标签边缘分布，各按本路线的确定性读数函数校准并加噪后，六项报告也可完全相同。测得的单格边缘允许有差别。附录给出两套制备与误差分布，在同一解上逐项核算。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
 
 ## C.9.5 已验证的 RH 对平滑后的素数余项给出什么？ {#readout-ou-rh-prime-smoothing-window}
 

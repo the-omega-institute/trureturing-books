@@ -60,6 +60,20 @@ $$
 
 保留符号时，两个整行就决定 $R$。在前两行各读三个坐标轴，第三行由前两行的有向叉积给出。在指针限于三个坐标方向的固定实验中，五种标量设置无法分辨全部旋转。按固定指针 $p=e_j$ 给五个设置分组。已知非零门方向 $\alpha$ 时，由 $D=-2p^\mathsf T(R-I)\alpha$ 标定得到 $p\cdot\alpha-D/2=p^\mathsf T R\alpha$，所以门方向探测的是 $R$ 的第 $j$ 行。按组大小递减排列并记住原有行号，第二组至多有两个方向，第三组至多一个。让第二组对应的行垂直于本组方向，第三组对应的行垂直于第二组所选的行和本组已有的方向。两行均取单位长度，再按原有行序补成正定向标架。同时翻转所选的两行即得另一旋转，五个读数全都相同。若 $P$ 为两行的投影，两个不同旋转 $R,S$ 满足 $\|P(R-S)\|_F^2/\|R-S\|_F^2\in[1/2,1]$，因为 $(R-S)(R-S)^\mathsf T$ 是相对转轴正交补上投影的标量倍数。两端均可取到，故按 Frobenius 距离衡量，已标定两行读数的最坏反演因子为 $\sqrt2$。相应旋子仍有整体符号歧义。[有符号原生门的测量设计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327640147)
 
+## 第一正零点的三站有向读数 {#ou-oriented-three-station-reading}
+
+**首个正纵标上的有向三站读数（`MODEL / ARGUED / CERT`）。** 取 $\gamma\in[14.134724,14.134726]$。在有序谱模 $(-\gamma,+\gamma)$ 上，将腰面两条等时路线平行移动所得的正交切线外部标定为 $u_+=(4,3)/5$、$u_-=(-3,4)/5$ 所张的射线。令 $H=\operatorname{diag}(-\gamma,\gamma)$，$P_\pm(t)=x_\pm(t)x_\pm(t)^*$，其中 $x_\pm(t)=e^{itH}u_\pm$。[腰面路线与平行移动](https://github.com/the-omega-institute/trureturing-books/blob/dd24bf8517ff21ca6310334989b9d9e740fb0238/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#sec-ch30-8-3) · [正零点纵标证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+在时刻 $s$ 的两个互补端口 $P_+(s),P_-(s)$ 上测量时刻 $t$ 的制备。两路的有序概率分别为 $(r,1-r)$ 和 $(1-r,r)$，其中 $r=1-(576/625)\sin^2(\gamma(t-s))$。抹去端口次序后，每对时刻的读数都相同。保留测站次序，从同一路取三份相干制备，令 $C_\pm=\operatorname{Tr}(P_\pm(t_1)P_\pm(t_2)P_\pm(t_3))$。展开三个内积的乘积，得到 $C_-=\overline{C_+}$ 和
+
+$$
+\operatorname{Im} C_+=\frac{4032}{15625}\sin\bigl(\gamma(t_2-t_1)\bigr)\sin\bigl(\gamma(t_3-t_2)\bigr)\sin\bigl(\gamma(t_3-t_1)\bigr).
+$$
+
+在布洛赫球上，该虚部也是三个布洛赫向量的有向体积的四分之一。[三投影迹的布洛赫公式](lean:D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch)
+
+以 $t_p=R+\log(p)/8$ 布置 $2,3,5,7$ 四站。每次三站读数共用同一个 $R$，同时平移三个时刻只会把投影作共同酉共轭。任失一站且知道失去哪一站时，按余下素数次序读取 $\operatorname{Im}C_\pm$。正路的最小理想读数由 $(3,5,7)$ 取得，介于 $0.113134$ 与 $0.113135$ 之间。每站定时误差至多 $10^{-4}$ 时，三个内积各变动至多 $2\gamma\,10^{-4}$，乘积误差至多 $6\gamma\,10^{-4}$。若有向均值的报告误差另至多 $0.01$，两路报告仍分别为正、为负，绝对值均大于 $0.094653$。 [独立区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7360564813)
+
 ## 用一条保存的边界核射线辨认两条路线 {#ou-waist-stored-boundary-ray}
 
 `MODEL / ARGUED` 取[同端点、同长度的两枚腰面自旋](appendix-g-waist-spin-calibration.md)，其斜率 $t$ 分别为 $144/745,65/756$。把终端单位自旋 $A+Bi$ 标定为失谐幅值 $x=A^2(1-A^2)=t^2/(1+t^2)^2$。两路在静态乘积时空中用相同恒定亚光速行进，坐标时和固有时分别相同。沿腰面平行输运初始指针时，子午线及其正交补上的平方份额 $16/25,9/25$ 也分别相同。
