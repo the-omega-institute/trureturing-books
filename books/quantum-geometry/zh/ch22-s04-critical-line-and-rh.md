@@ -597,7 +597,7 @@ $$
 
 对这样的 $n$，取首个 $64^r\ge n$，再取 $m=n\lceil H64^r/n\rceil$。区间宽度至少为 $n$，故 $m$ 落在指定前缀内。每个 $n$ 的约数也是 $m$ 的约数，所以 $D(m)\ge D(n)$。由 $m/n<64H+1$，标尺增加量至多是 $e^\gamma\ln(64H+1)/\ln n$，比上面的超额低一个渐近量级。因此同一前缀含任意大的严格负见证。搜索时枚举后代节点，交错加精各节点的有理区间，只在余量上界严格小于零时输出。这个搜索停机当且仅当黎曼猜想为假；单帧的三层选址仍按 $4^3=64$ 个门完成。[前缀搬运与严格停机证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7395936890) 另一种搜索对每个合法地址只构造至多一对二点分布，再用该地址预定的精度检验三个相邻帧。遍历同一前缀时，它也恰在黎曼猜想为假时停机；例如从仓库根目录运行 `python3 books/quantum-geometry/replay/robin-three-frame-certificate.py propose 5042`，该地址的候选未获认证。[逐地址构造与前缀内的完备性](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7402048266)
 
-若每帧独立、等概率地抽取一个有序门，深度 $t$ 的整数 $h_t$ 均匀分布在 $[64^t,2\cdot64^t)$。沿这条路径读到哪一帧以后，连追加零门也遇不到非正余量？令 $E_t$ 表示存在 $k\ge0$ 使 $64^kh_t>5040$ 且 $R(64^kh_t)\le0$，$W$ 为最后发生 $E_t$ 的深度，无此深度时取 $0$，无穷多次发生时取 $\infty$。写 $Y=t\ln64$。在这一层，[Weingartner 的欧拉乘积矩估计（引理 5）](https://arxiv.org/pdf/1011.4262#page=6)给出无条件上界
+若每帧独立、等概率地抽取一个有序门，深度 $t$ 的整数 $h_t$ 均匀分布在 $[64^t,2\cdot64^t)$。沿这条路径读到哪一帧以后，连追加零门也遇不到非正余量？令 $E_t$ 表示存在 $k\ge0$ 使 $64^kh_t>5040$ 且 $R(64^kh_t)\le0$，$W$ 为最后发生 $E_t$ 的深度，无此深度时取 $0$，无穷多次发生时取 $\infty$。写 $Y=t\ln64$。若 $E_t$ 发生，则 $Z_t=2D(\mathrm{odd}(h_t))\ge e^\gamma\ln Y$。在这一层，每个正整数 $d$ 都满足 $\Pr(d\mid h_t)\le2/d$。按奇平方自由约数展开可得 $\mathbb E[Z_t^s]\le4M(s)$，其中 $M(s)=\prod_p[1+((1-1/p)^{-s}-1)/p]$。取 $s=Y\ln Y$，由 Markov 不等式和 [Weingartner 的矩估计（引理 5）](https://arxiv.org/pdf/1011.4262#page=6)得到无条件上界
 $$
 \Pr(E_t)\le\exp\!\left(-Y+\frac{\pi^2Y}{6(\ln Y)^2}+O\!\left(\frac{Y}{(\ln Y)^3}\right)\right)\qquad(t\to\infty).
 $$
