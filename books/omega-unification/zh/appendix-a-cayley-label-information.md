@@ -54,7 +54,7 @@ $$
 
 在模 $72$ 的标签中均匀抽取出发标签，再独立地以概率 $f$ 选择错配。把循环位移加到出发标签上，得到到达标签。匹配和错配时，直达路线分别用位移 $-1,-9$，折行路线分别用 $19,3$。各个位移都置换全体标签，混合后两站的边际律仍均匀，错配质量恰为 $f$。在这个配对律下，两路的矩分别为 $x-iy$、$y-ix$，其中 $x+y=(1-f)\sqrt6/2$、$x-y=(1-3f)/\sqrt2$。取 $f=1/10$ 得 $|m|^2=73/100$，所以 $g=4/5$ 时，每对行列式的均值 $((1+g)^2-g^2|m|^2-1/16)/4$ 均为 $27103/40000$，两路的半极差则交换位置。两份排序记录的逐项中点距各自的原始子式恰为 $7\sqrt2/400$，各轴按排序对应端口赋值即可达到。把错配质量改为 $1/3$，这四个位移给出完全相同的无误差记录。[配对构造与锐界推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304373282)
 
-另一组等时腰球实验把分析器标签也擦去，量化了共用曝光时钟下仍可辨路的误差范围。[四次曝光合并后的托普利茨读数](appendix-g-native-relative-rotation.md#ou-waist-pooled-toeplitz-clock)
+另一组等时腰球实验把分析器标签也擦去，量化了共用曝光时钟下仍可辨路的误差范围。[四次曝光合并后的托普利茨读数](appendix-g-native-relative-rotation.md#ou-waist-pooled-toeplitz-clock)若改用固定标记，可问[单个设置至少需要几个标记点](appendix-d.md#ou-cayley-four-atom-marker)，也可[分别保留两站子式](appendix-d.md#ou-cayley-two-station-tangency)。还可[用对角元恢复共轭采集的增益](appendix-d.md#ou-cayley-conjugate-gain-collision)，[用第四谐波补足连续抖动下的读数](appendix-d.md#ou-cayley-jitter-fourth-harmonic)，或[只给一次腰面曝光保留正标记](appendix-d.md#ou-cayley-single-tag-contacts)。
 
 `MODEL` 回到前两个共轭对的四标签实验。若能独立调节第二段的相位增益，可读出 $X+tY$，其中 $0\le t\le1$。这一调节要求额外标定。对前两对零点的四个主值半角 $X,Y\in\{-A,-B,B,A\}$，记 $D=A-B$。增益 $t=1/2$ 给出全部 $16$ 个不同的有序读数，它们的最小间隙恰为 $D/2$，在允许增益中最大。因而每条记录的绝对角误差严格小于 $D/4\approx0.00289476$ 弧度即可解出两个依次出现的标签。重复实验可据此估计整个联合概率表。
 
