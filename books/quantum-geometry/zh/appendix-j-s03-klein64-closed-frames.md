@@ -74,7 +74,7 @@ $$
 
 右式随 $t>1$ 严格递减。即使一条路径上相干图的分量分裂或合并，同谱比的槽始终共用一个等对角实投影。每个槽的 $\delta/\tau$ 只取有限个值，所以沿路径它的分组不变。给八个标签分配空槽、平谱槽或允许的谱比，每个谱比组须满足 $k=mp$ 为整数。给定这样的分配，非空支撑上的闭合帧空间是各谱比组投影空间的乘积。秩 $1$ 与余秩 $1$ 时，向量的符号给出 $2^{m-1}$ 个孤点。其余各秩 $2\le k\le m-2$ 的投影空间道路连通。[Cahill、Mixon 与 Strawn，推论 1.3](https://arxiv.org/abs/1311.4748)
 
-半保留率 $c=1/2$ 时只须分配 $t=(1-p)/p$、$p<1/2$ 的类型。将各组的分支数相乘，再对带标号分配求和并排除全空，得到 **49,791 个孤点和 818 个正维道路分支，共 50,609 个道路连通分支**。每个正维分支包含连续无穷多个实矩阵。有理密度矩阵在各族中的分布是另一个算术问题。[一般实分支的计数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424190366) · [固定族的局部切锥](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424169445)
+半保留率 $c=1/2$ 时只须分配 $t=(1-p)/p$、$p<1/2$ 的类型。将各组的分支数相乘，再对带标号分配求和并排除全空，得到 **49,791 个孤点和 818 个正维道路分支，共 50,609 个道路连通分支**。每个正维分支包含连续无穷多个实矩阵。在这个保留率下，所有孤点均为有理帧，672 个二维分支和 16 个四维分支均无有理帧。[一般实分支的计数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424190366) · [秩二块的有理障碍](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424294380) · [固定族的局部切锥](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424169445)
 
 ### 六种读法共用的闭合帧 {#klein64-common-readout-fixed-points}
 
