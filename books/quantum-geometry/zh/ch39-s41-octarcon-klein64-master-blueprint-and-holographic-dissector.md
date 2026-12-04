@@ -185,6 +185,26 @@ $$
 
      若 $c$ 也未知，这组基的读数分布与 $c$ 无关。仅给定任意固定有限数目 $n$ 份 $R$，即使允许联合测量和后选择，也无法对所有这类输入以正成功率精确实现这条律。记 $E$ 为“成功且报出 $(0,1)$”的测量效应。均匀初态在 $c=0$ 时给出忠实态 $R=I_8/8$，此时 $q_{01}=0$，故 $\operatorname{Tr}((I_8/8)^{\otimes n}E)=0$。若正定矩阵与半正定效应的乘积迹为零，则该效应为零（[`faithfulTraceZero`](lean:D5/S3/Quantum/FixedPointProjection.faithfulTraceZero)）。于是 $E=0$，但同一初态在 $c=1/2$ 时给出 $R=(I_8+J_8)/16$（$J_8$ 是全一矩阵），正成功率与 $q_{01}=1/88$ 要求该事件有正概率。这个采样构造和反例均为手工推导。多拍独立读数在什么条件下仍能逼近整条理想历史，见[附录 J.2](appendix-j-s02-klein64-path-sampling.md)。
 
+   - **细分后还能读回同一张密度表吗？** 把母地址 $(i,j)$ 的末尾各添一位，四个子地址就是 $(2i+u,2j+v)$，其中 $u,v\in\{0,1\}$。要求细层态经过一次部分迹就能恢复任意未知母态。下面的全态域赋值定理说明新增比特能携带什么信息。
+
+::: {.theorem #thm-klein64-consistent-assignment title="保持所有母态的线性赋值" status="written-proof" proof="pf-klein64-consistent-assignment" doi="10.1103/PhysRevA.81.012313" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/1460"}
+设 $S,E$ 为非零有限维复希尔伯特空间。复线性映射 $\Lambda:\mathcal L(S)\to\mathcal L(S\otimes E)$ 在所有密度矩阵 $R$ 上均满足 $\Lambda(R)\succeq0$ 与 $\operatorname{Tr}_E\Lambda(R)=R$，当且仅当存在同一个 $E$ 上的密度矩阵 $\tau$，使每个 $X\in\mathcal L(S)$ 都满足 $\Lambda(X)=X\otimes\tau$。
+:::
+
+::: {.proof #pf-klein64-consistent-assignment}
+若边际是纯投影 $P$，已冻结的纯边际分解给出 $\Lambda(P)=P\otimes\tau_P$，其中 $\tau_P=\operatorname{Tr}_S\Lambda(P)$ 是密度矩阵。[纯边际因式分解](lean:D5/S3/Quantum/Decoherence/LabelResetSupport.pure_marginal_factors)
+
+取任意两个正交基向量 $e_i,e_j$，将它们的投影和另写为归一化的和、差向量的投影和。线性性给出两种展开相等。在 $(i,j)$ 块上，左边为零，右边为两个和、差辅助态之差的一半，故两辅助态相等。再比较 $(i,i)$、$(j,j)$ 块，就得到原来两个基投影也具有这一辅助态。于是所有基投影共享某个 $\tau$。把 $e_j$ 换为 $i e_j$ 重做一次，两种相对相位的投影差就分别确定 $E_{ij}+E_{ji}$ 和 $i(E_{ij}-E_{ji})$ 的像，复线性性给出所有矩阵单位的像 $E_{ij}\otimes\tau$。一维时唯一基投影已张成全空间。反向只需用 $\tau\succeq0$ 和 $\operatorname{tr}\tau=1$。[Rodríguez-Rosario、Modi 与 Aspuru-Guzik，定理 1](https://doi.org/10.1103/PhysRevA.81.012313)
+:::
+
+纯度在张量积上相乘，故 $q_{2i+u,2j+v}(R\otimes\tau)=q_{ij}(R)\,q_{uv}(\tau)$，四个子概率之和恰为母胞概率。条件在任一正概率母胞上，按 $00,01,10,11$ 排列，四子律恰是满足 $a,b,c\ge0$、$a+2b+c=1$、$b^2\le ac$ 的 $(a,b,b,c)$。反向构造只需取 $\tau=(\sqrt a+\sqrt c)^{-1}\bigl(\begin{smallmatrix}\sqrt a&\sqrt b\\\sqrt b&\sqrt c\end{smallmatrix}\bigr)$，行列式条件正是正性。逐层添上预先选定的辅助态，这个乘积分解可一直迭代。制备细层态用一份母态和一枚独立辅助比特；从未知细层态实际抽取平方模地址仍受前述测量条件约束。
+
+若还要求同一映射是矩阵代数的保 $*$ 同态 $\pi$ 的固定正倍数 $\Lambda=c_0\pi$，乘法要求 $\tau^2=c_0\tau$，所以 $\tau$ 只能是某个非零投影除以它的秩。保幺的 $\pi$ 给 $\tau=I_2/2$、$c_0=1/2$，在两个对角子地址上各分一半。若四子都要等权，可取 $\tau=|+\rangle\langle+|$，其中 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$；这时 $X\mapsto X\otimes\tau$ 自身保持乘法，单位的像是 $I\otimes\tau$。这两个分配都能保留母态和母胞概率。
+
+若实验只合计每个母胞的四个子概率，还能从读数判断哪些变化？设设备是同一个完全正保迹信道。可以将母标签受控复制到初始为 $|0\rangle$ 的辅助位。例如对二元母态，复制把母格 $(i,j)$ 的全部质量送到末位 $(u,v)=(i,j)$。直接丢弃这枚比特会消去母态的相干；先反演复制再取部分迹，则能恢复整个母态。
+
+对 $d=8$，八个基态和一个等幅纯态的精确母胞读数足以判定全部输入。基态 $|i\rangle$ 只给出母胞 $(i,i)$，所以每个 Kraus 算子 $K_\alpha$ 都须把它送到 $|i\rangle\otimes\xi_{\alpha i}$。令 $B_i$ 以这些 $\xi_{\alpha i}$ 为列，$G_i=B_i^*B_i$。母格 $(i,j)$ 的输出块为 $R_{ij} B_i B_j^*$，块的平方模之和为 $|R_{ij}|^2\operatorname{tr}(G_iG_j)$。等幅纯态要求所有块等重，包含对角块在内的迹都相等，故 $\|G_i-G_j\|_F=0$。相同的 Gram 矩阵给出二维幺正 $U_i$ 使 $B_i=U_iB_0$。于是全部可行信道恰为 $R\mapsto U(R\otimes\tau)U^*$，其中 $\tau=B_0B_0^*$，$U=\sum_i |i\rangle\langle i|\otimes U_i$。反过来每个块 $U_i\tau U_j^*$ 的 Frobenius 范数相同，四个子概率确实对所有输入加回母胞概率。这个九态判据采用精确概率。[受控细分的推导与反向恢复](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7414107604)
+
    - **三种镜面读出至少需要多少共同噪声？** 也可以先选一面坐标镜，再尝试保留它固定的八个槽。记 $H_a$ 为该镜固定槽的 $0$–$1$ 掩码，$\Phi_a(X)=H_a\circ X$ 为逐项乘法。对三面镜选同一个完全正保迹信道 $N$，使每个 $(1-t)\Phi_a+tN$ 都能充当所选实验的成功分支，即完全正、迹不增。在三级树上，允许任意共同叶编址时，噪声的最小混合权重是 $1/4$。保持前缀时则是 $1$（手工推导）。对等幅纯态，在对称掩码中优化后三个输出最坏的负本征值幅度为 $(\sqrt{3}-1)/8$。这里的成功分支还须适用于与辅助系统纠缠的输入。三面镜的固定槽见[§30.7.3](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-3)。
 
      为看出下界，设 $t<1$。成功分支和 $N$ 都保持厄米性，故三张掩码都对称。它们两两只交于全中心胞，转置必固定这个公共槽。每面镜的八个槽中，非对角槽成对，故对角槽有正偶数个。若每面都有至少四个，就需要 $1+3(4-1)=10$ 个不同的对角槽。因此有一张 $H$ 只有两个对角槽。两个指标围出的方块仅容四个槽，故某个保留对 $H_{ij}=H_{ji}=1$ 满足 $H_{jj}=0$。以 $\Phi(E_{ij})$ 为第 $(i,j)$ 块构成未归一化 Choi 矩阵。在基向量 $|ii\rangle,|jj\rangle$ 上，原操作的主块为 $\bigl(\begin{smallmatrix}H_{ii}&1\\1&0\end{smallmatrix}\bigr)$。向量 $v=|ii\rangle-2|jj\rangle$ 在此给出 $H_{ii}-4\le-3$。噪声的 Choi 矩阵 $J_N$ 半正定，且保迹使这两个对角元各至多为 $1$，故相应非对角元的模也至多为 $1$。于是 $\langle v,J_Nv\rangle\le(1+2)^2=9$。混合后的 Choi 矩阵须半正定，故 $0\le-3(1-t)+9t$。
