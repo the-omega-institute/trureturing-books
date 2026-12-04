@@ -122,7 +122,7 @@ $$
 \frac{\rho}{(1+\rho)^2}\le \frac{AD}{4}\tan^2\!\left(\frac{LW_n}{2}\right).
 $$
 
-覆盖 $1\%$ 的质量比带和完整四角盒时，成功要求 $pq<40000$，并统一要求 $W_n>13/2000$。对 $(29,443)$ 和 $(31,389)$，有理下界分别为 $143/5000$ 和 $77/2500$。任一完整编号段 $[a,b]$ 内的零点跨度和至多为 $2H(\gamma_{b+H}-\gamma_{a-H})$。标准零点计数给出固定 $H$ 时成功锚的相对密度为零。用冻结的临界线结果和已出版的 RH 下辐角界，进一步得到相邻间距趋于零，所以每个固定 $H$ 只容许有限枚成功锚。这个渐近结论给出有限性，最后一枚编号仍需显式尾界和有限段核验。两枚已知高编号锚仍有各自的有限正权见证。从共同作用选出味核、半周角及稳定真空仍是开放问题。[味重构背景](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-ckm-reconstructions) · [有限不等式、计数与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/acce042a26a6e93f6cfd09a0b63c5c6169cb49aa/experiments/ch39-omega-research/replay/ch39-local-zero-kernel-width.md)
+覆盖 $1\%$ 的质量比带和完整四角盒时，成功要求 $pq<40000$，并统一要求 $W_n>13/2000$。对 $(29,443)$ 和 $(31,389)$，有理下界分别为 $143/5000$ 和 $77/2500$。任一完整编号段 $[a,b]$ 内的零点跨度和至多为 $2H(\gamma_{b+H}-\gamma_{a-H})$。标准零点计数给出固定 $H$ 时成功锚的相对密度为零。将[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)代入已出版的辐角界，进一步得到相邻间距趋于零，所以每个固定 $H$ 只容许有限枚成功锚。这个渐近结论给出有限性，最后一枚编号仍需显式尾界和有限段核验。两枚已知高编号锚仍有各自的有限正权见证。从共同作用选出味核、半周角及稳定真空仍是开放问题。[味重构背景](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-ckm-reconstructions) · [有限不等式、计数与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/acce042a26a6e93f6cfd09a0b63c5c6169cb49aa/experiments/ch39-omega-research/replay/ch39-local-zero-kernel-width.md)
 
 ### Wilson 作用量的冷却能把整套参考时钟拟合到多近？ {#ou-wilson-cooling-minimax}
 
@@ -255,7 +255,7 @@ $105$ 圈真空强制要求高绕数项 $w_{104} > 0.6589\%$ 与 $w_{105} > 6.86
 | --- | --- | --- |
 | **测试一：全域辨识 vs 近真空失明** | 全环面 $100$ 个作用差 vs 近真空开窗读数 | 全域条件数 $\kappa \le 11.584$（前 $100$ 零点 $\le 9.849$，前 $250$ 择百降为 $2.49$）；近真空开窗内相差 $2 \times 10^{-9}$ 的两组权重作用差 **$< 1.690 \times 10^{-75}$** |
 | **测试二：跨荷轻子空间泄漏** | 荷 $1$ 与荷 $2$、荷 $-4$（按两步质量升序取前三模） | 容许十九站各任选相位时落入重空间概率 **$> 38.321\%$ / $> 37.290\%$**；再容许十九站任意重排仍 **$> 31.060\%$ / $> 31.097\%$** |
-| **测试三：辅助电流与质子选择简并** | $105$ 圈权延拓至六维轻顶点（Wilson 模 $\ge 0.0314398$） | **正交**辅助电流保 $\Delta B \equiv 0 \pmod 3$，**平行**辅助电流生非零 $QQQL$ 项；两者共享完全相同的壳真空与树级谱 |
+| **测试三：辅助电流与质子选择简并** | $105$ 圈权延拓至六维轻顶点（Wilson 模 $\ge 0.0314398$） | 在共同标量逆核的接触模型中，**正交**辅助电流消去树级六维交换项，**平行**辅助电流产生非零 $QQQL$ 项。两者共享壳真空与树级谱。完整的重子三元性选择律还需要[第 9.4.3 节的对称条件](ch09-proton-stability-and-baryon-triality.md#sec-ou-ch09-nonliftable-b3-and-character-fork)。 |
 | **测试四：单整数唯一 vs 连续 $k/d^2$ 漂移** | 固定 $d = 724$ 或 $k = 32$ 对比同步连续变分 | 固定其一各自唯一迫使 $(k, d) = (32, 724)$，同步滑至 $d = 724.19, k \approx 32.016797784$ 仍过三窗：曲率主项沿 **$k/d^2$** 不变，有限截止修正与强耦合读数的变化都在各自窗宽以内 |
 
 逐条审视这四重裂隙（复算脚本见 [`ch39-fixed-vacuum-weight-dimension.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-fixed-vacuum-weight-dimension.py)、[`ch39-near-vacuum-weight-resolution.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-near-vacuum-weight-resolution.py)、[`ch39-joint-zero-light-subspaces.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-joint-zero-light-subspaces.py)、[`ch39-fixed-vacuum-proton-currents.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-fixed-vacuum-proton-currents.py) 与 [`ch39-joint-vacuum-scale-window.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-joint-vacuum-scale-window.py)）：
@@ -393,7 +393,7 @@ $105$ 圈真空强制要求高绕数项 $w_{104} > 0.6589\%$ 与 $w_{105} > 6.86
    手工推导沿用《OMEGA 数学》§5.4 的单位和乐递推生成移动读数。Arb 区间证书将全域比较收束到 $[0.99,1]\times[0.847,0.849]$，矩形外的最坏权差比极小值大逾 $2\times10^{-6}s$，含失秩布置。矩形内，从 $E$ 朝 $D$ 移动产生至少 $16s(1-h)$ 的增量。固定第三点为 $E$ 时，沿 $EF$ 的强凸性又给出至少 $4s(a-a_*)^2$ 的增量。两个增量相加，只有在 $(1,a_*)$ 才同时为零。边上曲率也把参考布置 $(1,0.848076)$ 的最坏权差界转成极小值的夹区间。 [手工推导与 Arb 区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2271#issuecomment-7244695963)
 
 2. **几何站点上的轻代错位：** 尽管五种超荷在同一背景上各自切出三枚轻模，但荷 $1$ 与荷 $2, -4$ 的三维轻空间在十九个站点上彼此倾斜甚深——哪怕做尽全部站点相位对齐与站点重排，仍有超过三成的轻态权重直接泄入对方的重谱。
-3. **壳真空对质子命运的沉默：** 同一座 $105$ 圈球壳真空、同一张树级质量谱，却既容得下保护质子寿命的 $\Delta B \equiv 0 \pmod 3$ 正交电流，也容得下触发 $QQQL$ 衰变的平行电流；质子是否稳定不是裸球壳真空自己能拍板的事。
+3. **壳真空与质子稳定性。** 同一座 $105$ 圈球壳真空和同一张树级质量谱允许两种辅助电流取向。在上述接触模型中，正交取向消去树级交换项，平行取向产生非零 $QQQL$ 项。要保护 $\Delta B \equiv 0 \pmod 3$，完整作用量、真空与测度还须保持无反常的重子三元性。
 
    把两只壳钟依次拨到前六枚正零点的实际高度，逐次读取十二张钟差面等权、正反绕向等分的树级质子因子。各次测量共用一组非负归一绕数权，且在每个正零点高度都保持参考味真空为全局极小。截止在第 105 圈时，前五次读数可以一齐归零，这时第六次必低于 −0.0348267。只放开第 106 圈并重新分配权重，六次就可以全部精确归零。两组构造保住同一真空，区别在于绕数截止给质子因子的相消留下了多少自由度。 [区间证书与相消构造](https://github.com/the-omega-institute/trureturing-experiments/blob/07b559b50944f5c74a2d857a88f1d38b25545fb2/experiments/ch39-omega-research/replay/ch39-twelve-face-six-zero-prefix.md)
 

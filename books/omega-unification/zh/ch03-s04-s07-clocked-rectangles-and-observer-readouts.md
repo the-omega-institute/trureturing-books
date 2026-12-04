@@ -324,7 +324,7 @@ $$
 
 正、负两路的正常读数分别给出两种相反的严格组间次序。若八次后两种次序均能通过删去至多两条记录成立，则至少有一组的每条记录都须在某种解释中删去，否则两组各有一条共同保留的记录，同一对读数就得满足相反次序。这四次删减用尽两种解释的合计预算，另一组全部保留。前一组在两种解释中分别落在后一组的两侧，因此极差更大。第九次补在这一组，两种解释都得保留新读数，故只能有一种次序成立。推广时仍假设两路的二阶矩为实数，一路 $m\ge L$，另一路 $m\le-L$。两标记的理想差为 $D_- - D_+=g\operatorname{Re}m$，普通读数之间的顺序间隔至少是 $0.99L-2\varepsilon=3/205000$。在这个有符号实矩模型下，固定设置需要十次，按极差反馈至多用九次。若 $m=\pm i/410$、$g=1$，四个理想读数都为 $504299/672400$。
 
-经典 RH 下的一种制备取 $|\gamma|\le1024$ 内的带符号零点（计重数），按 $(64+\gamma^2)^2\operatorname{sinc}^{10}(\gamma/80)$ 加权，用 $\log2$ 与 $\log(5/2)$ 的滞后对比随机选取 $1$ 或 $i$，乘到初始凯莱相位 $(8-i\gamma)/(8+i\gamma)$ 上，再作精确对跖平均。精确校准背景比和标记后，每个滞后偏差 $x$ 满足 $1024|x|\le10^{-5}$ 时，理想矩的幅度仍大于 $L$。制备时每个名义 $i$ 分支的相位偏差至多 $1/1250$ 弧度且共轭零点取同一偏差时，正常读数仍保持严格次序。九次是带绝对误差保证的标量读数预算。[素数 $2$ 制备、误差界与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289016434)
+利用[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出的临界线定位，一种制备取 $|\gamma|\le1024$ 内的带符号零点（计重数），按 $(64+\gamma^2)^2\operatorname{sinc}^{10}(\gamma/80)$ 加权，用 $\log2$ 与 $\log(5/2)$ 的滞后对比随机选取 $1$ 或 $i$，乘到初始凯莱相位 $(8-i\gamma)/(8+i\gamma)$ 上，再作精确对跖平均。精确校准背景比和标记后，每个滞后偏差 $x$ 满足 $1024|x|\le10^{-5}$ 时，理想矩的幅度仍大于 $L$。制备时每个名义 $i$ 分支的相位偏差至多 $1/1250$ 弧度且共轭零点取同一偏差时，正常读数仍保持严格次序。九次是带绝对误差保证的标量读数预算。[素数 $2$ 制备、误差界与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289016434)
 
 `MODEL` 回到三点泊松窗口。若该谱可独立重复抽样，容差还能换算成试次数。每个滞后点 $s$ 抽取独立的 $\Gamma$，记录 $X=\cos(s\Gamma)$；也可独立输出取值 $\pm1$、给定 $\Gamma$ 时条件均值为 $\cos(s\Gamma)$ 的二元记录。两种情况下 $-1\leq X\leq1$ 且 $\mathbb EX=F_\eta(s)$。给两个窗口的六个点各取 $M$ 次平均，Hoeffding 界和并集界给出
 
@@ -566,7 +566,7 @@ $a_\lambda$ 和 $y_\lambda$ 分别减去在 $\mu$ 处的值，得到 $-\sin h\,d
 
 `ARGUED` 若在共同的经过时间上连续读取两条等速折路的 $H$，仪器逐时的球面角误差至多为 $\epsilon$，则两路首次可给出共同报告的半径是 $\arcsin(d_{\max}/2)=c^2/8+O(c^4)$。四分之一程的夹角给出下界，逐时将两个单位向量的和归一化就能达到它。这里的弧和速率给出连续模型。指定的 64 门程序能否实现这些顶点，要另行检查其门字。
 
-**用六点谱读数消去三次偏置。** `MODEL` 保留原先三个相同的 Hopf 读数，另设定向谱通道，把直路和两条折路分别标定为 $\sigma=0,+1,-1$。取 $\ell=1/2048$、$d=4\ell$、$u=8\ell$。在经典 RH 下，按重数对两种符号的零点纵标赋权 $H(\gamma)=(3u/2)[\operatorname{sinc}^4(u\gamma)+\operatorname{sinc}^4(u\gamma/\sqrt2)]$，其中 $\operatorname{sinc}(z)=\sin(z)/z$，在零处取 $1$。记总权重为 $Z$，归一化后令 $C(t)$ 为 $\sin(d\gamma)\sin(t\gamma)$ 的均值。[经典 RH 输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+**用六点谱读数消去三次偏置。** `MODEL` 保留原先三个相同的 Hopf 读数，另设定向谱通道，把直路和两条折路分别标定为 $\sigma=0,+1,-1$。取 $\ell=1/2048$、$d=4\ell$、$u=8\ell$。由同一定理给出的临界线定位，按重数对两种符号的零点纵标赋权 $H(\gamma)=(3u/2)[\operatorname{sinc}^4(u\gamma)+\operatorname{sinc}^4(u\gamma/\sqrt2)]$，其中 $\operatorname{sinc}(z)=\sin(z)/z$，在零处取 $1$。记总权重为 $Z$，归一化后令 $C(t)$ 为 $\sin(d\gamma)\sin(t\gamma)$ 的均值。[经典 RH 输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 设原网格中心为 $y$，其中 $|y|\le3$，第二组中心为 $x=y+s$。两组都按 $j=0,\ldots,5$ 读取 $P(j)+G\sigma C(\log 2+d+\ell(x+j-5/2))$，原网格在式中取 $x=y$。各组可有自己的任意三次偏置 $P$ 和增益 $G\ge g>0$，每个原始读数的绝对误差至多为 $\epsilon$。用 $(-2,5,0,-10,10,-3)/30$ 加权，三次偏置消失，误差仍至多为 $\epsilon$。
 

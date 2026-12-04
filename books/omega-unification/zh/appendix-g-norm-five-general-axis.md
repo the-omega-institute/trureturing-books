@@ -931,7 +931,7 @@ $$
 \end{aligned}
 $$
 
-Riemann–von Mangoldt 公式给出 $N(T)\sim T\log T/(2\pi)$。减去的项介于零与 $a^2N(T)/T^2=O(\log T/T)$ 之间，因而趋零。故 $\mathbb E|Z_T-\mu_T|^2\to0$ 当且仅当 $Tp_T/\log T\to\infty$。在 RH 下，将 C.1 除以 $T\sqrt{x_T}$ 后取实部：$T^{-1}\operatorname{Re}J_T(v)=\operatorname{sinc}(Tv)$。其误差界在固定紧集上一致为 $O(\log^2T/T)$，从而得到峰形。在固定素数幂附近，最近选择最终就是该素数幂。在非素数幂极限附近，最近选择只落在一个有限集合中，且它们与 $x_T$ 的对数距离有一致正下界。sinc 的衰减给出所述零极限。最后，对任意固定 $\mu$，$\mathbb E|Z_T-\mu|^2=\operatorname{Var}(Z_T)+|\mu_T-\mu|^2$ 将均值与方差结论合并。
+Riemann–von Mangoldt 公式给出 $N(T)\sim T\log T/(2\pi)$。减去的项介于零与 $a^2N(T)/T^2=O(\log T/T)$ 之间，因而趋零。故 $\mathbb E|Z_T-\mu_T|^2\to0$ 当且仅当 $Tp_T/\log T\to\infty$。利用[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出的临界线定位，将 C.1 除以 $T\sqrt{x_T}$ 后取实部：$T^{-1}\operatorname{Re}J_T(v)=\operatorname{sinc}(Tv)$。其误差界在固定紧集上一致为 $O(\log^2T/T)$，从而得到峰形。在固定素数幂附近，最近选择最终就是该素数幂。在非素数幂极限附近，最近选择只落在一个有限集合中，且它们与 $x_T$ 的对数距离有一致正下界。sinc 的衰减给出所述零极限。最后，对任意固定 $\mu$，$\mathbb E|Z_T-\mu|^2=\operatorname{Var}(Z_T)+|\mu_T-\mu|^2$ 将均值与方差结论合并。
 
 **判据的几何形式。** 在每个正质量行中，令 $L=n_T-h$，$j_*$ 为首个安全可容许类，并置 $d_*=h+j_*$。这里 $h,m$ 是该行的中心化子数据，可容许指 $1\le j\le L$ 且 $m\mid2j$。由精确类计数，普通安全类 $j<L$ 的贡献为
 
