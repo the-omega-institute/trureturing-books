@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "122b406f7b109494b5a4d1e1f95150bfc9c429f6",
-  "pinned_at": "2026-12-04T00:21:03Z",
+  "commit": "33d63bf19c96043f1aed56c23ba85a9b82a241fe",
+  "pinned_at": "2026-12-04T01:44:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2416,6 +2416,19 @@
       "statement_id": "sha256:c7c4bc578f5fb32a4b2c5e055da8a3cf37f62b48837932f40d8615540c2874bf",
       "line": 45,
       "signature": "theorem exists_antitone_exponent_form {n : ℕ} (hn : 1 ≤ n) : ∃ m : ℕ, 1 ≤ m ∧ m ≤ n ∧ m.primeFactors.card = n.primeFactors.card ∧ (∀ p q : ℕ, p.Prime → q.Prime → p < q → m.factorization q ≤ m.factorization p) ∧ (ArithmeticFunction.sigma 1 n : ℝ) / n ≤ (ArithmeticFunction.sigma 1 m : ℝ) / m"
+    },
+    "D5/S3/Arith/FunctionField/ReciprocalPowerIndependence.linear_independent_reciprocal_powers": {
+      "module": "D5/S3/Arith/FunctionField/ReciprocalPowerIndependence",
+      "name": "D5.S3.Arith.FunctionField.ReciprocalPowerIndependence.linear_independent_reciprocal_powers",
+      "kind": "theorem",
+      "statement_id": "sha256:eba6bc4cd6021da3a0dfcc438e21edd8eef27db0d80e9a47b87a84ac63ffe290",
+      "line": 24,
+      "signature": "theorem linear_independent_reciprocal_powers (K : Type*) [Field K] : LinearIndependent K (reciprocalPowerTerm K)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/GoldenPell.pell_form_eq_four_mul_norm": {
       "module": "D5/S3/Arith/GoldenPell",
