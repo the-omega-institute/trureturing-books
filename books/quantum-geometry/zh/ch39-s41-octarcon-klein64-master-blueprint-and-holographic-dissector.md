@@ -249,6 +249,33 @@ $$
 闭路作用的核给出 $24$ 层覆盖。任何允许单值展开的连通覆盖，其闭路都属于这个核，故必经由该覆盖分解。每个锥点附近的小圈的作用阶为 $2$，所以补点时原来每点上方有 $12$ 点，到克莱因瓶的局部次数为 $2$，新锥角为 $6\pi$。补齐的曲面有 $48$ 个顶点、$288$ 条边、$192$ 个面，球面展开诱导的定向延伸过补点。由 $2-2g=48-288+192=-48$ 得 $g=25$。到球面的映射在补点处局部绕三周，在其余处是局部等距。用总面积 $192(\pi/2)$ 除以 $4\pi$ 得到次数 $24$。六个有符号的轴端点构成群的同一轨道，各有八个局部次数为三的原像。
 :::
 
+::: {.proposition #prop-klein64-spherical-factorization title="球面展开的阿贝尔分解" status="written-proof" proof="pf-klein64-spherical-factorization" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Abelian factorization of the spherical development" request="https://github.com/the-omega-institute/trureturing-requests/issues/1490"}
+上述亏格 $25$ 曲面 $X$ 到球面的 $24$ 次展开分成两步。第一步是到亏格 $4$ 曲面 $Y$ 的八重无分歧覆盖，球面展开的全部覆盖变换组成 $C_4\times C_2$，其轨道正是这一步的纤维。第二步是 $Y$ 到球面的三重循环覆盖。在把六个坐标轴端点送到 $0,\infty,\pm1,\pm i$ 的保向立体投影坐标中，$Y$ 是 $w^3=z(z^4-1)$ 的光滑紧化，第二步取 $z$ 坐标。Swinarski 的亏格四曲线表亦给出了该方程。[原论文](https://arxiv.org/abs/1607.04778) · [作者的曲线条目](https://faculty.fordham.edu/dswinarski/RiemannSurfaceAutomorphisms/Genus-4/Genus-4-72-42.htm)
+:::
+
+::: {.proof #pf-klein64-spherical-factorization}
+以正卦限的面心为基点。其上方 $24$ 张来自四个小正方形的下三角形，各有六种正轴排列。记方格左下角 $(x,y)\in\{0,1\}^2$，下三角形的西南、东南、东北顶点对应轴号 $(s,t,c)$。取 $j=3-c\bmod3$、$h=[s>t]$、$u=y+2h\bmod4$、$v=x+h+y[j=1]\bmod2$。从 $j,u$ 可恢复 $c,y,h$，再由 $v$ 恢复 $x$，故 $(j,u,v)$ 是纤维坐标。
+
+记字母 $a$ 为跨过垂直于第 $a$ 轴的大圆。对 $(1,2,3)$ 的循环排列 $(a,b,c)$，绕 $+e_c$ 的正向小圈读作 $abab$，绕 $-e_c$ 的读作 $cbabac$。后者先跨第 $c$ 面，反端的切平面定向使中间四步逆序，最后循原侧返回。由面心到六个端点的最短弧仅在基点相交，以这些弧引回的小圈生成六穿孔球面的基本群。它们都使 $j\mapsto j-1$，同时按下表给原第 $j$ 栏的 $(u,v)$ 加一个平移量，两个坐标分别模 $4,2$。
+
+| 正向绕行 | $j=0$ | $j=1$ | $j=2$ |
+|---|---|---|---|
+| $+e_1$ | $(3,1)$ | $(2,0)$ | $(3,1)$ |
+| $-e_1$ | $(2,0)$ | $(2,1)$ | $(0,1)$ |
+| $+e_2$ | $(0,1)$ | $(3,1)$ | $(1,0)$ |
+| $-e_2$ | $(0,0)$ | $(0,1)$ | $(0,1)$ |
+| $+e_3$ | $(1,0)$ | $(1,0)$ | $(2,0)$ |
+| $-e_3$ | $(2,0)$ | $(0,1)$ | $(2,1)$ |
+
+每步循共享边匹配其两端的带号轴，对顶轴换号。为了手算，逐行从下往上、每行从左往右给方格编号，格内先下三角再上三角，八个面的编号从零起。上三角顶点按西南、东北、西北排列。例如从面 $0$ 的 $(1,2,3)$ 出发，沿 $1212$ 绕 $+e_3$，依次到面 $3,6,7,4$，轴序依次为 $(2,-1,3),(3,-1,-2),(3,-2,1),(2,3,1)$。于是 $(j,u,v)$ 从 $(0,0,0)$ 到 $(2,1,0)$。其余格用同一换边规则与方格边界识别计算。[完整的有限证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425215841)
+
+八个统一平移 $(u,v)\mapsto(u+d,v+e)$ 都与表中六个置换交换，所以给出覆盖变换。先绕 $-e_1$，再逆绕 $-e_3$，两行同栏相减，所得闭路只在第 $0$ 栏固定各点，在其余两栏均平移 $(2,0)$。因此任何覆盖变换都把所选第 $0$ 栏点送到同栏八点之一。连通覆盖上的变换由一个正常纤维点的像确定，故全部变换恰为这八个。它们延拓至紧化。在局部次数为三的分歧点，稳定子忠实作用于局部坐标的三次单位根旋转，阶数又整除八，因而平凡。商映射处处无分歧，$\chi(Y)=-48/8=-6$，得到亏格四。
+
+商上的全部六个正向小圈都作同一个三循环 $j\mapsto j-1$。函数 $z(z^4-1)$ 有五个单零点，在无穷远的阶为 $-5\equiv1\bmod3$，开三次根在六处的正向单值化置换因此也都相同。选择循环群生成元后，两者的穿孔球面覆盖有相同单值化表示，故同构，此同构在六个三重分歧点延拓。于是得到所写曲线及其球面映射。
+:::
+
+同一张表还能读出球面闭路作用在 $24$ 张片上的单值群。把表的一行记为偏移 $(a_j,b_j)$。各行的 $\sum_j a_j=0\bmod4$，而 $(b_j-a_{j-1})_j=(0,1,1)\bmod2$。乘法使偏移相加并循环移栏。每个小圈阶为三，上述差向量的三个循环移位之和为零，故固定栏号的任何字均满足 $b_j=a_{j-1}\bmod2$。这样的字至多有 $16$ 个。先走 $+e_1$ 再逆走 $-e_1$ 得首坐标位移 $(1,0,-1)$，与其循环移位生成所有和为零的三元组。因此球面单值群是 $C_4^2\rtimes C_3$，阶为 $48$。正则闭包在六个分歧值处的局部次数仍为三，故它到 $X$ 的二重覆盖无分歧，亏格为 $1+2(25-1)=49$。瓶侧的 $24$ 个标架变换、球面上的 $8$ 个覆盖变换以及球面闭路诱导的 $48$ 个置换由此各有具体的作用对象。[正则闭包的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425285496)
+
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="taiji-klein-waist-parity-and-throat-reflux" height="540"}
 **太极克莱因单侧流形 $\mathcal{K}_\Omega$、$\frac{1}{2}$ 腰环奇偶自旋门与 `64 → 64` 穿喉回流实验卡（`taiji-klein-waist-parity-and-throat-reflux`）。** 三维舞台开启第二图层「`太极克莱因流形与喉道`」并叠合八分球线框：阴阳双莫比乌斯带沿青色 $\kappa^* = 1/2$ 赤道 S 腰环无折痕缝合（$\chi = 0$），喉道流线展示 `[1:k] ↔ [k:1]` 与 `64 → 64` 翻面回流；拖动舞台琥珀色手柄遍历穿喉世代 $p_{\mathrm{throat}} \in \{1, 2, 3, 4\}$，奇数次（$360^\circ$，相位 $-1$）显现紫色费米泡利相消与 $30{,}030$ 无平方因子物质晶格，偶数次（$720^\circ$，相位 $+1$）显现青色玻色同相倍增 $2^6 = 64$（绿色 `LEAN ✓` 锚定 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) 与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
 :::
