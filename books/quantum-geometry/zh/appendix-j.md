@@ -4,3 +4,4 @@
 
 - [J.1 有限环境的历史实现与饱和障碍](ch04-s02-s02-finite-environment-histories.md)
 - [J.2 独立选胞的整条历史与副本预算](appendix-j-s02-klein64-path-sampling.md)
+- [J.3 逐拍穿喉的闭合帧：分类、失稳与对称保护](appendix-j-s03-klein64-closed-frames.md)
