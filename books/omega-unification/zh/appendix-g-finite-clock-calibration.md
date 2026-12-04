@@ -39,7 +39,7 @@ $$
 E_L=\frac{\sqrt{2L}}v\left[\frac{s}{2}+\frac{s^2}{12}L+O(L^2)\right].
 $$
 
-代入 $x=tL$ 并展开 $\arccos(e^{-x})$，首项目标是 $(\sqrt t-t)/(1+t)$，在 $t=s^2$ 取得非退化最大值。该处的第一修正项系数为 $s^2/12$。又因 $\varepsilon_L\sim s\sqrt{2L}/v$，故 $E_L/\varepsilon_L$ 趋于二分之一。 [取等斜率与渐近系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291074910)
+代入 $x=tL$ 并展开 $\arccos(e^{-x})$，首项目标是 $(\sqrt t-t)/(1+t)$，在 $t=s^2$ 取得非退化最大值。该处的第一修正项系数为 $s^2/12$。又因 $\varepsilon_L\sim s\sqrt{2L}/v$，故 $E_L/\varepsilon_L$ 趋于二分之一。 [取等斜率与渐近系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291074910) <a id="ou-waist-signed-batch-calibration-details"></a>在[带标签参考批次的标定](appendix-g-waist-spin-calibration.md#ou-waist-signed-batch-calibration)中，共用参考高度还可给出钟速绕回的阈值。
 
 ## 圆周快门的增益与曝光分布
 
@@ -53,7 +53,7 @@ $$
 在分别读到 $0$ 和 $1$ 的两处切开圆周，两段都经过整个读数区间。每段上 $L$ 乘以 $E$ 的原像长度都至少为 $|E|$。取 $E=[0,1]$ 得 $L\ge2$。在增益 $2$ 处，两段都只能以恒定斜率走过半圈。反向构造从 $\mu$ 的广义分位函数出发。测度下界使分位函数的 Lipschitz 常数至多为 $L/2$。先用三角快门得到均匀参数，再作用分位函数便实现 $\mu$，其中原子对应分位函数的常值段。完整证明由 Lean 内核检查。
 :::
 
-例如 $L>2$ 时，以权重 $2/L$ 取均匀律、以其余权重停在零读数上，便得到允许的含原子输出。有限目录产生的相位及其经验曝光分布仍要由该目录的标定来确定。
+例如 $L>2$ 时，以权重 $2/L$ 取均匀律、以其余权重停在零读数上，便得到允许的含原子输出。有限目录产生的相位及其经验曝光分布仍要由该目录的标定来确定。 [非均匀照明下的快门](appendix-g-fixed-clock-shutters.md#ou-weighted-critical-shutter)从给定的入射相位密度推出折叠后的输出密度，并给出双谐波的最优安装角。
 
 ## 未知噪声律下的参考读数 {#ou-orthogonal-unknown-noise-reference}
 
