@@ -308,6 +308,52 @@ For a common report at $R$, set $q=e_R(1)$ and $w=q-\kappa/2$, and center the ac
 
 `NUM` The eight actual ordinate intervals bound the maximum of the concave function $\Theta(s)-e_r(1)-e_r(s)$ over continuous $s$. They give $s_*\in(0.445,0.447)$ and $R\in(0.02201786,0.02201788)$. The setting $s=0.446$ already guarantees separation at $r=0.02201786$. The simultaneous pairing $s=0$ has threshold about $0.02197152$, and the endpoint pairing $s=1$ has threshold about $0.02194539$. If the ports can shift their carrier origins separately, multiplying the two swapped carriers by $e^{2i\delta t}$ and $e^{-2i\delta t}$ cancels the change in spin slopes. It preserves each port's own difference law and produces identical complex readings even at zero error. [Sharp construction and rational interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346490048)
 
+### Two-time memory after a height cutoff {#ou-normal-clock-bandwidth-and-memory-rank}
+
+`MODEL / ARGUED` Start with the scalar clock factor of the normal-path Gram. Use the coherent inverse-square preparation of §12.1 with real ordinates supplied by classical RH. Remove modes with $|\gamma|>T$ before normalizing. The weight of each signed mode is $m_\gamma/(2Z_T\gamma^2)$, where $\gamma>0$, $Z_T=\sum_{0<\gamma\le T}m_\gamma/\gamma^2$ and $Z=\lim Z_T$. Let $H$ be diagonal in the signed heights and put $x_s=e^{iqsH}x_0$, with $q>0$ the total spectral time. Compare the unnormalized complex readings $\langle Px_s,Px_t\rangle$ of a shared rank-$r$ orthogonal projector with the full Gram of this cutoff source. The loss $E(P)$ is the RMS residual over independent uniform tags $s,t\in[0,1]$, including the diagonal in the Gram readout. The detector can be calibrated for $q,T$ and uses the same projector at every tag. [Normal-path Gram](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram) · [Coherent inverse-square preparation](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+Set $B(q)=q\log(1/q)/(2Z)$. As $q\to0^+$ at fixed $R=qT$, count the ordinates with multiplicity and use partial summation. Write $D_R(d)=(2/\pi)\int_0^R(1-\cos(ud))u^{-2}du$. The full reading is $G(s,t)=1-B(q)D_R(|s-t|)/2+O(q)$. Subtracting $G(s,0)G(0,t)$ gives a residual Gram whose leading term is $B(q)C_R$, where
+
+$$
+C_R(s,t)=\frac{1}{\pi}\int_0^R\operatorname{Re}\!\left[F_u(s)\overline{F_u(t)}\right]du,
+\qquad F_u(s)=\int_0^s e^{iuv}\,dv .
+$$
+
+If the first memory direction is free, removing the leading singular direction gives $QC_RQ$ in place of $C_R$, where $Q$ subtracts the time mean. The leading direction of the full kernel tends to the constant, and rotating to that direction affects the complementary block by $O(B(q)^2)$. In either case the remaining $r-1$ directions retain the largest eigenvalues of the corresponding kernel. With its eigenvalues $\mu_j$ in descending order, the minimum error is $B(q)(\sum_{j\ge r}\mu_j^2)^{1/2}+O(q)$. Exact whole-window preservation at finite height requires memory to contain all occupied signed modes, since exponentials with distinct frequencies are linearly independent on the tag interval. `NUM` At $R=1$, rational matrix inertia and Taylor remainder bounds enclose the limit of $\pi E_{\min}/B(q)$ as follows.
+
+| Memory rank | Contains the initial state | Free choice |
+| --- | --- | --- |
+| 1 | $(0.326840,0.326843)$ | $(0.081963,0.081966)$ |
+| 2 | $(0.001014,0.001017)$ | $(0.000452,0.000455)$ |
+
+At the rational right join with equal legs, the consecutive normal overlaps are $a,a$ and the direct overlap is $a^2$, with $a=4745/4777$. Use constant angular speed of the normals and a common positive conversion to spectral time. Add the negative logarithms of the normal overlaps for completed legs and the current partial leg. Both routes agree on the initial and arrival clock readings. Halfway through each traversal, the folded route is at the join, while the direct route has overlap $\sqrt{(1+a^2)/2}$ with the initial normal. [Rational equal-leg right join](appendix-a-actual-normal-frame-dynamics.md#ou-normal-mark-persistence)
+
+The difference of the accumulated clocks, as a fraction of the common terminal time, is
+
+$$
+d=\frac12-\frac{\log((1+a^2)/2)}{4\log a}\in(0.250839,0.250841).
+$$
+
+The unprojected squared midpoint chord has leading term $B(q)D_R(d)$. The full-spectrum leading term is $B(q)d$. At $R=1$ the cutoff source retains $7.96\%$ to $7.99\%$ of the leading squared chord (`NUM`). A memory plane containing the initial state and the midpoint difference vector preserves the entire available chord. That plane is chosen for a specified vector, while the eigenvalue tail measures optimal error over the whole window. Recovering the full leading squared chord as $q\to0$ is equivalent to $qT\to\infty$. [Derivation and interval computation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318646798)
+
+### When does two-dimensional memory retain the waist pointer difference? {#ou-waist-two-arm-memory-switch}
+
+`MODEL / ARGUED` Start with the same pointer on the two waist-sphere routes of equal length and common endpoints. Read the terminal angles $\phi_i$ in a shared oriented frame. Restore the full-spectrum preparation, normalized by $Z$. In the common short readout window, assume shared time and phase origins and encode the angles coherently in the signed factors $e^{\pm i(\phi_i+q\gamma t)}$. Use one rank-two orthogonal projector $P$ for the unnormalized Gram of both arms, calibrated for the window and the chosen pair. Retain arm pairing and both ordered tags, and score the RMS defect with equal arm weights and independent uniform $s,t\in[0,1]$. Reading the complementary channel requires access to the identified $I-P$ output. [Equal-length waist-sphere routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+Let $\Delta=\phi_2-\phi_1$ and $\lambda(q)=\sin^2(\Delta/2)/B(q)$. As $q\to0^+$ with bounded $\lambda(q)$, the first singular direction retains the constant shared by the arms. The leading residual Gram has two blocks. The common-arm block has the time-centered kernel $\min(s,t)$, with eigenfunctions $\sqrt2\cos(n\pi t)$ and eigenvalues $1/(n\pi)^2$ for $n\ge1$. The other block has eigenvalue $\lambda(q)$ on the time-constant arm difference. Both blocks carry the factor $B(q)$. The second memory direction retains the larger eigenvalue, so the minimum whole-window error is
+
+$$
+E_2=B(q)\sqrt{1/90+\lambda(q)^2-\max\{\lambda(q),1/\pi^2\}^2}+O(q).
+$$
+
+The full-spectrum cosine kernel is $1-B(q)|s-t|/2+O(q)$. Counting with multiplicity and splitting the sum at $1/q$ bounds the signed sine term, which is $o(q)$ after multiplication by $\sin\Delta=O(\sqrt{B(q)})$. The symmetric and antisymmetric arm combinations have cosine factors $1-B(q)\lambda(q)$ and $B(q)\lambda(q)$, respectively. Removing the top eigenvector changes the other blocks by $O(B(q)^2)$. Double centering in time turns $-|s-t|/2$ into the doubly centered $\min(s,t)$ kernel. On mean-zero functions it inverts the negative second derivative with Neumann boundary conditions, and the sum of its squared eigenvalues is $1/90$.
+
+Write $m_i=\int_0^1 x_i(t)\,dt$ and $R_Q=\|Q(m_1-m_2)/2\|^2$, with $Q=P$ or $I-P$. If $\lambda(q)\to\lambda_0<1/\pi^2$, the second direction keeps the first time harmonic and $(R_P,R_{I-P})/B(q)\to(0,\lambda_0)$. Above the threshold it keeps the route difference, giving $(\lambda_0,0)$. At the threshold the leading terms tie, and the finite-window direction depends on higher-order terms. Repeating one route gives zero route contrast in both channels exactly. Since $R_Q$ is the quadratic form of the unit constant arm-difference function, an additional RMS report error on a channel bounds the absolute error it causes in $R_Q$.
+
+Choose the leg angles $(b,5b,b)$ with $\sigma=+1$ and the one-turn mirror with the smaller pointer gap. Then $|\Delta|=b^2+O(b^4)$. With $b^4=B(q)/4$, $\lambda_0=1/16$. The complement carries the leading route contrast, and the leading RMS coefficient lies in $(0.06893,0.06894)$ (`NUM`). With $b^4=B(q)/2$, $\lambda_0=1/8$. The memory carries the leading route contrast and the leading RMS coefficient is $1/\sqrt{90}$. [Spherical rotation comparison](appendix-a-actual-normal-frame-dynamics.md#thm-ou-waist-spin-angle-order) · [Short-window derivation and interval computation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7338546297)
+
+A synthetic two-tag example has an exact tie (`ARGUED / NUM`). Split total weights $1/5,4/5$ equally between signs in the pairs at $\pm1,\pm4$, use equal weights on $-\pi/2,\pi/2$ and set $\cos\Delta=3/5$. In the even and odd combinations of arm and time, the normalized Gram operator has eigenvalues $16/25,4/25,4/25,1/25$ for the common constant, constant arm difference, common time difference and arm-time difference, respectively. Two optimal planes have the same squared RMS defect $17/625$ yet retain route contrasts of $4/25$ and zero. The rank here is the dimension of the clock-state projection. With a fixed real memory line, pointers can have different real Gram ranks in the same discrete rotor orbit, or the same real Gram rank in different orbits. [Two exact real Gram and rotor examples](appendix-g-waist-spin-calibration.md#ou-waist-real-gram-rotor-orbits) · [Synthetic Gram calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7338546297)
+
 ### The middle leg lies exactly on the waist {#ou-body-intrinsic-waist-middle-rigid}
 
 `ARGUED` For a shrinking tilted family satisfying the two pairs of right joins above, both vertices of its angular middle leg have latitude zero at every sufficiently small scale. Here both leading outer legs have nonzero meridional components, and the middle angular length is nonzero at leading order. Full normal orthogonality then gives nonzero leading angular components for both outer legs as well.
