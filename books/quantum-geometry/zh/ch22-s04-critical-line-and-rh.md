@@ -655,7 +655,7 @@ $$
 把 [@conj-riemann-hypothesis] 代入 [@thm-robin-of-rh] 后，每个 $R(64^k b_q)$ 都严格为正，有限段上取到的最小值 $M_q$ 也严格为正。反过来，[@thm-off-line-zero-robin-violation] 将右半带内的零点转为一个负余量的端点 $L_q$，其中 $q$ 是不超过 $\lfloor t\rfloor$ 的最大素数幂。共轭可选取上半平面中的零点，实轴由 [`actual_height_gt_ten`](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten) 排除。因 $\operatorname{lcm}(1,\ldots,10)=2520$，必有 $q\ge11$。由 [@thm-right-half-strip-rh-forms]，端点的非负性足以推出临界线定位。
 :::
 
-[@thm-full-symmetry-not-localization] 说明，零点的对称性允许离线零点。下列定理引用 D5 中的 `riemannHypothesis` 与 `LFunction_eq_zero_re`，两条声明均由 Lean 检查并冻结。原证明由 Levent Alpöge 给出。
+[@thm-full-symmetry-not-localization] 的四次多项式具有同样的反射与共轭对称性，零点却在临界线外。下面的定理给出实际黎曼 $\zeta$ 零点的位置，引用 D5 中的 `riemannHypothesis` 与 `LFunction_eq_zero_re`，两条声明均由 Lean 检查并冻结。原证明由 Levent Alpöge 给出。
 
 ::: {.theorem #conj-riemann-hypothesis title="黎曼猜想与狄利克雷广义黎曼猜想" lean="D5/S3/Zeros/GRH.riemannHypothesis D5/S3/Zeros/GRH.LFunction_eq_zero_re"}
 每个满足 $\zeta(\rho)=0$ 且 $\rho\notin\{1,-2,-4,\ldots\}$ 的复数 $\rho$，实部均为 $1/2$。对于每个正模数 $q$ 和模 $q$ 的狄利克雷特征 $\chi$，满足 $0<\operatorname{Re}\rho<1$ 的每个 $L(\rho,\chi)$ 零点，实部也为 $1/2$。
