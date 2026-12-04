@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "c5cf6da488be96e0dc130da8ec95b3533610cbfc",
-  "pinned_at": "2026-12-04T00:58:26Z",
+  "pinned_at": "2026-12-04T01:06:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2321,6 +2321,32 @@
       "statement_id": "sha256:9253e2b863db0dac4dbd6deccbcec201ace84620d3cbd413467d1290ce2ee6e7",
       "line": 24,
       "signature": "theorem rational_absolute_value_classification (f : AbsoluteValue ℚ ℝ) (hf : f.IsNontrivial) : f ≈ Rat.AbsoluteValue.real ∨ ∃! p : ℕ, ∃ (_ : Fact p.Prime), f ≈ Rat.AbsoluteValue.padic p"
+    },
+    "D5/S3/Arith/Abundancy/ReducedProgressionMean.divisor_ratio_sum_le": {
+      "module": "D5/S3/Arith/Abundancy/ReducedProgressionMean",
+      "name": "D5.S3.Arith.Abundancy.ReducedProgressionMean.divisor_ratio_sum_le",
+      "kind": "theorem",
+      "statement_id": "sha256:6c433b3e8646ddc0b8e3add1c87b681fee3a396311ffe3d7c01b258b69592cea",
+      "line": 41,
+      "signature": "theorem divisor_ratio_sum_le {a b N Y : ℕ} (ha : 0 < a) (hab : a.Coprime b) (hY : ∀ i < N, a + b * i ≤ Y) : ∑ i ∈ range N, divisorRatio (a + b * i) ≤ (N : ℝ) * ∑ d ∈ Icc 1 Y, ((d : ℝ)⁻¹) ^ 2 + ∑ d ∈ Icc 1 Y, (d : ℝ)⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Abundancy/ReducedProgressionMean.exists_divisor_ratio_lt_two": {
+      "module": "D5/S3/Arith/Abundancy/ReducedProgressionMean",
+      "name": "D5.S3.Arith.Abundancy.ReducedProgressionMean.exists_divisor_ratio_lt_two",
+      "kind": "theorem",
+      "statement_id": "sha256:6c433b3e8646ddc0b8e3add1c87b681fee3a396311ffe3d7c01b258b69592cea",
+      "line": 76,
+      "signature": "theorem exists_divisor_ratio_lt_two {a b N Y : ℕ} (ha : 0 < a) (hab : a.Coprime b) (hY : ∀ i < N, a + b * i ≤ Y) (hbound : (N : ℝ) * ∑ d ∈ Icc 1 Y, ((d : ℝ)⁻¹) ^ 2 + ∑ d ∈ Icc 1 Y, (d : ℝ)⁻¹ < 2 * N) : ∃ i < N, divisorRatio (a + b * i) < 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective": {
       "module": "D5/S3/Arith/ChineseRemainder",
