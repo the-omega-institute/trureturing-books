@@ -12776,6 +12776,152 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "octarcon-klein64-holographic-blueprint-dissector",
+      "code": "OMEGA//OCTARCON-64",
+      "title": "八分弧元 Octarcon（Klein64）全息结构蓝图解剖仪",
+      "title_en": "Octarcon (Klein64) Holographic Blueprint Dissector",
+      "summary": "逐层剖开同一个八分球原胞，在 64 个外凸胞中追踪六素数停机锁，再穿过克莱因喉观察翻面与自旋奇偶。用 Chair44 的 56 个载体胞与 8 个角槽胞读取密度矩阵，沿凯莱圆核对视界纯度下限和能量凭证，最后逐站检查九层规格与四种定名的共同因子。",
+      "summary_en": "Dissect one octant cell in three layers. Trace the six-prime halting lock on the 64-cell convex mesh and follow the orientation reversal and spin parity through the Klein throat. Read the density matrix across the 56 carrier cells and eight socket cells of Chair44, use the Cayley circle to check the horizon purity floor and energy voucher, then follow nine specification stations to the invariant shared by four names.",
+      "path": "octarcon-klein64-holographic-blueprint-dissector/",
+      "thumbnail": "octarcon-klein64-holographic-blueprint-dissector/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-04",
+      "chapter": 39,
+      "section": "39.11",
+      "presets": [
+        "octant-convex-64-mesh-and-six-prime-lock",
+        "taiji-klein-waist-parity-and-throat-reflux",
+        "chair44-density-matrix-and-unimodular-clock",
+        "coupled-metric-horizon-and-theta-voucher-flow",
+        "nine-tier-octarcon-klein64-master-blueprint"
+      ],
+      "preset_titles": {
+        "octant-convex-64-mesh-and-six-prime-lock": {
+          "zh": "八分球 64 胞外凸网与六素数停机锁",
+          "en": "Octant 64-Cell Convex Mesh and Six-Prime Halting Lock"
+        },
+        "taiji-klein-waist-parity-and-throat-reflux": {
+          "zh": "太极克莱因腰环、奇偶自旋门与穿喉回流",
+          "en": "Taiji Klein Waist, Spin-Parity Gate, and Throat Reflux"
+        },
+        "chair44-density-matrix-and-unimodular-clock": {
+          "zh": "Chair44 密度分账与幺模非周期生时核",
+          "en": "Chair44 Density Split and Unimodular Aperiodic Clock"
+        },
+        "coupled-metric-horizon-and-theta-voucher-flow": {
+          "zh": "度规弯曲、视界无奇点回流与 θ* 能量凭证",
+          "en": "Metric Bending, Horizon Reflux, and Theta* Energy Voucher"
+        },
+        "nine-tier-octarcon-klein64-master-blueprint": {
+          "zh": "八分弧元九层全规格蓝图与四维定名合龙",
+          "en": "Nine-Tier Octarcon (Klein64) Master Blueprint Synthesis"
+        }
+      },
+      "tags": [
+        "八分球剖分",
+        "素数停机",
+        "克莱因喉",
+        "Chair44 密度矩阵",
+        "凯莱圆"
+      ],
+      "tags_en": [
+        "Octant subdivision",
+        "Prime halting",
+        "Klein throat",
+        "Chair44 density matrix",
+        "Cayley circle"
+      ],
+      "theory": [
+        {
+          "label": "§39.11 · 八分弧元 Octarcon（Klein64）总蓝图与全息解剖",
+          "label_en": "39.11 - Octarcon (Klein64) Master Blueprint and Holographic Dissector",
+          "href": "../zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.html#sec-ch39-octarcon-klein64-master-blueprint-and-holographic-dissector",
+          "href_en": "../en/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.html#sec-ch39-octarcon-klein64-master-blueprint-and-holographic-dissector"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff"
+        },
+        {
+          "gid": "D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

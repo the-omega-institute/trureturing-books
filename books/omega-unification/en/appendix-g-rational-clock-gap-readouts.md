@@ -97,7 +97,9 @@ $$
 \le\frac{14N(T)}{TQ^2}+\frac8{TQ}.
 $$
 
-This guarantee uses calibrated endpoint responses and grid locations and weights set by external zero ordinates. If $Q/\sqrt{\log T}\to\infty$, then $N(T)=O(T\log T)$ gives the same prime-power limit as the ideal readings. For the 128 zeros through $T=284$ and $Q=16$, the height-normalized readings for $m=2,4,6$ are approximately $-0.072603,-0.054323,0.000619$. The absolute discrepancies from the corresponding ideal finite sums are approximately $0.001240,0.000933,0.000241$.
+This guarantee uses calibrated endpoint responses and grid locations and weights set by external zero ordinates. If $Q/\sqrt{\log T}\to\infty$, then $N(T)=O(T\log T)$ gives the same prime-power limit as the ideal readings.
+
+`CERT` For the 128 zeros through $T=284$ and $Q=16$, the height-normalized readings for $m=2,4,6$ are approximately $-0.072603,-0.054323,0.000619$. The absolute discrepancies from the corresponding ideal finite sums are approximately $0.001240,0.000933,0.000241$.
 
 <a id="mirror-arc-cubic-clock-sharp-axial-trough"></a>
 

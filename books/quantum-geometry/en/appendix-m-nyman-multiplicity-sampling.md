@@ -140,7 +140,22 @@ Use the same deterministic error model for linear inversion of three readings, w
 Fix $r=x/y$ and write the cost as a numerator divided by $(1-r)y^3$. The numerator depends on the physical outer depth $ty$ and separates into the anchor, inner-reading and outer-reading terms. The earlier radial comparison with zero anchor tolerance controls the last two terms. Rationalizing the square root differences in the anchor term gives a uniform bound proportional to $1-r$ on the difference between the reciprocal root sums, provided both outer depths are at most $1/2$. This gives the required decrease of the anchor term and preserves the strict comparison for the whole objective. The full proof is checked by the Lean kernel.
 :::
 
-The interval $0<t\le1/2$ is a uniform sufficient range. The exact transition for a tighter outer tolerance remains open.
+The interval $0<t\le1/2$ is a uniform sufficient range.
+
+::: {.theorem #thm-app-m-nyman-weighted-outer-transition title="Uniqueness and the outer-depth transition" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition"}
+In the same three-reading inversion problem, assume $\alpha,\gamma\ge0$ and $\beta>0$. For each $0<t\le1$, the cost has a unique minimizer over $0<x<y\le1$. Let $v_*$ be the actual outer depth at the scale-one optimum. Then the actual outer depth at scale $t$ satisfies
+$$
+ty=\min(t,v_*).
+$$
+:::
+
+::: proof
+Write the two actual positive depths as $tx=a(2-a)$ and $ty=b(2-b)$, where $0<a<b\le1$. The gap between them factors as $(b-a)(2-a-b)$. After dividing by the common positive factor $t^3$ at each scale, the terms of the cost are nonnegative tolerances times positive quotients. Each quotient has a convex logarithm. The denominator of the inner-reading term contains both $a$ and $b-a$. At least one of them changes between any two distinct designs. Its negative logarithm gives a strict convexity inequality along the segment joining those designs. Since $\beta>0$, the total cost is strictly convex.
+
+In the new coordinates, the scale imposes only an upper bound on $b$. If the scale-one optimum satisfies this bound, it remains the unique optimum. If it exceeds the bound, any candidate strictly below the bound can move along the line toward the scale-one optimum until it reaches the bound, strictly lowering the cost. The optimal outer depth is therefore the smaller of the available depth and $v_*$. The full proof is checked by the Lean kernel.
+:::
+
+When $\alpha\le\gamma$, $v_*=1$. When $\gamma<\alpha$, the half-scale theorem and the exclusion of the endpoint at scale one give $1/2\le v_*<1$. In this case, the optimum uses the largest available outer depth through $t=v_*$. At larger scales, both actual sampling depths stay at those of the scale-one optimum. An explicit expression for $v_*$ in terms of the tolerances remains open.
 
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -275,6 +290,40 @@ $$
 For each $0<r<1$, the partial-fraction integral above with $a=1$ and $b=1/r$ gives $\int_0^\infty K_r(v)\,dv=\pi/2$. Set $C_k=2^{k+2}(k+2)$. For $x\le1/2$, comparing the two inverse powers bounds $(1-x)^{-(k+1)}-F_{p,x}(v)$ between zero and $C_k(pv)^2/(1+(pv)^2)$. Since $K_r(v)\le2/(1+v^2)$, the error in the integrand is bounded by $2C_kp^2/(1+(pv)^2)$. Integration bounds the error by $\pi C_kp$ uniformly for $0<r<1$.
 
 At $x=pq$, the ratio $x^{k+2}/N$ tends to zero, so the derivative is eventually positive. At each fixed $x\in(0,1/2)$, $N I_\varepsilon(x)$ has a strictly positive limit and the derivative is eventually negative. Strict decrease forces the zero to tend to zero. At the zero, the normalized pole and integral tend to $4(k+1)$ and $2$, respectively. Their ratio gives the scale. Applying it to the coalescence law for the free nodes uses the error constant for each fixed $B_\varepsilon$.
+
+**First correction to the moving-gap integral.** Keep $N=pq(p+q)$ and assume $q\to0$ with $0<p<q$ eventually. Fix a natural order $k$ and let the evaluation depth $x=x(\varepsilon)$ tend to $\xi<1/2$. Then
+$$
+\frac{2(1-x)^{-(k+1)}-NI_\varepsilon(x)}{pq}
+\longrightarrow
+2\left[2(1-\xi)^{-(k+1)}+(k+1)(1-\xi)^{-(k+2)}\right].
+$$
+Here $I_\varepsilon(x)$ includes the factor $4/\pi$ in the original residual integral. [First correction to the normalized integral](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction)
+
+Subtract the smooth spectral factor at $u$ from its value at $u=0$. The difference is $u^2$ times a factor continuous at zero. A finite geometric sum for the difference of inverse powers gives the value of that factor at zero as $2(1-x)^{-(k+1)}+(k+1)(1-x)^{-(k+2)}$. Substitute $u=qw$ and keep $r=p/q$. After dividing by $pq$, the weighted kernel becomes
+$$
+\frac{(1+r)w^2}{(r^2+w^2)(1+w^2)}.
+$$
+Its half-line integral is again $\pi/2$. Partial fractions express it as the difference of two integrable inverse quadratics divided by $1-r$. For every $0<r<1$, the kernel is bounded by $2/(1+w^2)$. Subtract the limiting value of the continuous factor and use this common integrable bound to pass to the limit. The ratio $r$ can tend to zero or one, or oscillate in the interval.
+
+Take any eventual family of derivative zeros $z_\varepsilon$ in $(0,1-q^2)$. Even-order derivatives are strictly negative throughout this interval, so the existence of a zero forces $k$ to be odd. The leading scale gives $z_\varepsilon\to0$. The equality $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$ yields
+$$
+\frac{2(1-z_\varepsilon)^{-(k+1)}-NP_\varepsilon(z_\varepsilon)}{pq}
+\longrightarrow 2(k+3).
+$$
+The correction retains the actual evaluation depth and pole term at the zero. [First correction to the pole balance](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction)
+
+**The next coefficient of the zero-depth integral.** Take upper depths $1,1-p^2,1-q^2$, where $q\to0$ and eventually $0<p<q$. Fix a natural order $k$ and put $n=k+3$ and $N=pq(p+q)$. At evaluation depth $x=0$, write $A(u)=[(u^2+p^2)(u^2+q^2)]^{-1}$ and $r(u)=(1+u^2)^{-1}$. The resolvent integral is $I(0)=(4/\pi)\int_0^\infty A(u)r(u)^n\,du$.
+
+The half-line mass of $A$ is $\pi/(2N)$. The substitution $u=pq/v$ gives the mass of $u^2A(u)$ as $\pi/[2(p+q)]$. With $H_n(u)=\sum_{j=1}^n(n+1-j)r(u)^j$, the identity $r(u)^n=1-nu^2+u^4H_n(u)$ separates the first two terms exactly. It follows that
+
+$$
+\frac{NI(0)-2+2npq}{N}
+=\frac4\pi\int_0^\infty u^4A(u)H_n(u)\,du
+\longrightarrow
+2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
+$$
+
+For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. Using this coefficient at a moving zero requires an additional estimate for the changing evaluation depth at scale $N$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 

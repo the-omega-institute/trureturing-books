@@ -60,6 +60,16 @@ $$
 
 回到给定复用掩码后各门独立的极限实验，保留六个门的标签。有限截高时应把逐门翻转施加在前面标定的联合信道上。设第 $i$ 门的相符位独立地以标定概率 $\eta_i\in[0,1]$ 翻转，翻转也与掩码和相位独立。新抽样门报告相符的概率仍为 $1/2$，复用门则为 $3/4-\eta_i/2$。当 $\eta_i=1/2$ 时两列相同，无法恢复此门的复用状态。当 $\eta_i>1/2$ 时将报告位取反，所得误报率为 $1-\eta_i$。在处理后的各率均小于 $1/2$ 时，令 $t_i=2/(1-2\eta_i)$、$w_i=1+2t_i$。按不符、相符排列两列，单门逆矩阵的新抽样行为 $(1+t_i,1-t_i)$，复用行为 $(-t_i,t_i)$。取达到最高误报率的一门 $j$，乘积逆矩阵对零和误差的锐总变差放大倍数为 $\prod_i w_i-\prod_{i\ne j}w_i$。全不符与仅在门 $j$ 相符的两份记录达到此界。若每门均有一成误报，放大倍数由 $12500$ 增至 $6^6-6^5=38880$。[冻结的单门反演](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.inverse_gate_cancels_flips) · [冻结的锐增益](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain)
 
+## 十二档加权余数的秩与误差 {#ou-twelve-bin-signed-spectral-weights-rank}
+
+在[共用谱高度的三块实验](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-twelve-bin-signed-spectral-weights)中，目标是从路线与参考成功次数的加权余数恢复前十项带符号谱权。下面沿用该实验的翻转率与时钟标定，计算各权重在报告直方图中的响应。
+
+用 $1+u,1+v$ 分别作路线与参考计数的生成变量。翻转后以 $m=f+(1-2f)p$、$e'=(1-2f)e$ 代替 $p,e$。一个均值为 $m$、协方差为 $\nu$ 的比特对给出 $(1+mu)^2+\nu u^2$。两种协方差排列的路线多项式的半差为 $2M(1+mu)(e'u)^3$，其平均等于一次转弯的多项式。对三个符号取平均后，控制量只乘在三个半差与参考多项式的乘积上。取 $u=t-1$、$v=t^2-1$，再模 $t^{12}-1$ 归并系数，得到直方图对 $w_i$ 的线性映射。
+
+十个互异的 $x_i$ 允许把列变换到插值多项式基。五个偶次方向在 $h=0$ 时即有响应，四个低次奇方向从 $h^2$ 起有独立响应。余下方向的二次项正比于 $K_*-K$，在 $K=K_*$ 处消失。对模十二、参考系数为二的读数，精确证书把一个三次行列式在 $[-146,-143]$ 上的四个 Bernstein 系数都夹在 $(-7\cdot10^{27},-6\cdot10^{27})$ 内。这个区间覆盖 $|K-K_*|\le1$。行列式处处非零，结合 $\mathbb E Y^3=3/2$ 即得独立的三次响应。最小奇异值在整个标定区间内为 $\Theta(h^2(|K-K_*|+h))$。直方图对 $K$ 的导数为 $O(h^2)$，所以用均值校准后，权重在总体报告的欧氏误差下仍有最坏逆增益 $\Theta(h^{-3})$。
+
+至多十档的直方图在归一化后至多给出九个线性坐标。十一档时，路线系数或参考系数为零会使响应降秩。其余情形可重排档号，使路线系数为一而参考系数为 $1$ 至 $10$。这十种选择的五个奇次列各除以 $T^2$ 后，行列式的极限都有一个随 $K$ 穿过 $K_*$ 变号的因子，故充分小的正 $h$ 下，区间内各有一个精确的秩损失。把核向量缩放到 $|w_i|\le\mu_{\gamma_i}$，便得到非零控制量与零控制量的共同报告。十二是保留同一均值时固定整数线性余数的最少档数。零控制量下两条路线依然可以同报，即使将共同记忆线取为一次转弯的末端指针，且两末端指针的弦距平方取 $1764/48841$，使正交补份额相差 $85377600/2385443281$。[多项式、Bernstein 系数的精确符号与合成高度复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7338262119)
+
 ## 只保留相符总数时
 
 若只记录六门中共有多少门相符，记 $p_k$ 为恰有 $k$ 门相符的概率。在同质、给定掩码后各门独立且逐门误报率 $\eta_i=0$ 的极限实验中，求出多项式 $\sum_{k=0}^6 p_k(3-2X)^{6-k}(2X-1)^k$ 即得复用数的分布，其 $X^j$ 系数为恰好复用 $j$ 门的概率。每个新抽样门平均给因子 $1$，每个复用门平均给因子 $X$，所以这条反演允许任意带标签掩码的初始分布。两个只在不同素数处复用一门的掩码有相同的计数读数。对计数分布的零和误差，逆变换的锐总变差放大仍为 $4\cdot5^5=12500$，在零个与一个相符两列的差上达到。有限截高共用纵坐标的实验须沿用其标定信道。[计数分布的冻结反演](lean:D5/S3/TotalVariation/HeightReuseCountReadout.count_law_reconstruction) · [计数误差的冻结锐增益](lean:D5/S3/TotalVariation/HeightReuseCountReadout.count_inverse_gain)
@@ -131,6 +141,25 @@ $$
 `ARGUED` 一般地，令 $n\ge1$ 个时钟各有标签。经过 $k$ 次试验，每组得到一个均匀的高度序列，共有 $m=q^k$ 种可能。给定一张具体的记录阵列，将序列完全相同的时钟归在一起，得到分组 $Q$。若 $P$ 细分 $Q$，则在 $P$ 下得到该阵列的条件概率为 $m^{-|P|}$，否则为零。每个至多有 $m$ 组的相等模式给出一个不同的矩阵行。每种模式取一行，同时取这些分组所对应的列，两者均按组数递减排序。各列乘以正数后得到对角元全为一的三角矩阵。它与完整观测矩阵的秩都是 $\sum_{j=1}^{\min(n,m)} S(n,j)$，其中 $S(n,j)$ 是把 $n$ 个标签分为 $j$ 组的方法数。若 $m\ge n$，在细分偏序上反演可得整个混合律。若 $m<n$，则存在非零零空间向量。由于各列所给的阵列概率之和为一，该向量各项之和为零。把它的正负部分分别归一化，即得两个产生相同观测分布的不同概率律。[四时钟的反演与非等概率高度的影响](appendix-a-window-cutoffs-and-path-memory.md#ou-app-three-heights-clock-partitions)
 
 `CERT` 对六个时钟和两个等概率高度，做一、二、三次试验时的秩依次为 $32,187,203$。两次试验有一对概率律在每张阵列上都相同。固定一个把六个标签分为五组的分组 $U$，给每个比它粗的分组 $P$（含 $U$ 自身）赋有符号权 $4^{|P|}\mu(U,P)$，其中 $\mu$ 是分组格的莫比乌斯函数。每个可观测的 $Q$ 都给出零加权行和。若 $U$ 细分 $Q$，它是区间 $[U,Q]$ 上 $\mu(U,P)$ 之和，而 $|Q|\le4$ 保证 $Q\ne U$。其余情形区间为空。正负两侧的支撑分别有 27 和 25 个分组，权的绝对值各合计 3360。第三次试验使 $Q=U$ 成为可观测模式，两个支撑中只有 $P=U$ 能产生这个模式。若每次试验连分组也重新独立抽取，得到的只是单次边缘分布的独立重复。[Loning 的精确整数复算 `main()`](https://github.com/the-omega-institute/trureturing-experiments/blob/d95be1e5b6f913048679c7a537e34c5ceb48fd50/experiments/ch39-omega-research/replay/native-axis-order/repeated-height-partition-laws.py#L44-L67) · [推导与同分布实例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356094547)
+
+## 同一复乘积可以同均值而异分布 {#ou-waist-harmonic-product-law}
+
+`MODEL / ARGUED` 取实际边界上一转与二转的路线。沿用其静态乘积度规、速度和等待日程，使两路的端点、到达时刻与固有时相同。选深度使 $J=2\arctan(1/20000)$。这样的深度存在，因为 $\sin J=r^2/f(a)^2-1$ 随深度连续严格递增，且这个转角小于已有的 $\arcsin(1/10000)$。两路都从 $e_1$ 制备指针，将有向终点标架的第一轴装在两根输运指针的角平分线上。两路相对该轴的有符号角依次为 $\psi=-\theta,+\theta$，$\theta=J/2$。两项带标签的平方投影同为 $(400000000,1)/400000001$。[两钟与实际边界标架的标定](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)
+
+取两对实际零点纵标 $\pm\gamma_a,\pm\gamma_b$，其中 $0<\gamma_a<\gamma_b$，由 [@thm-ou-ch03-imported-rh] 知都位于临界线。完成 ζ 函数的梅林重构给出 $\xi(1-s)=\xi(s)$，在该线上配对 $\gamma$ 与 $-\gamma$。两路线共用谱权，每对的总质量依次为 $1/4,3/4$，正负平分。每次抽取谱对 $(\Gamma,\Gamma')$ 时，以概率 $1/3$ 保留 $\Gamma'=\Gamma$，其余独立重抽。置 $X=\sin(\pi\Gamma/\gamma_b)$、$X'=\sin(\pi\Gamma'/\gamma_b)$ 和 $W=XX'/\mathbb E X^2$。较高的一对纵标落在正弦零位，所以 $W=0,4,-4$ 的概率依次为 $7/8,5/48,1/48$。[完成 ζ 函数的梅林重构](lean:D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction)
+
+读头在第 $n$ 次谐波上给出 $A_n(W)=We^{in(\phi+\psi\operatorname{sgn}W)}$。对乘积 $V=A_1A'_1\overline{A_2}$，三个相位系数之和为零，故每组的公共原点 $\phi$ 逐组抵消。反转 $\psi$ 使 $V$ 共轭。令 $a=\mathbb E W=1/3$、$b=\mathbb E|W|=1/2$，记 $Z(q)=a\cos q+ib\sin q$、$Z_2(q)=4(b\cos q+ia\sin q)$。在 $+\theta$ 路线上，三份谱对全新独立时，均值为 $Z(\theta)^2\overline{Z(2\theta)}$。仅前两个因子复用同一谱对时，均值为 $Z_2(2\theta)\overline{Z(2\theta)}$。二者的虚部分别为
+
+$$
+\begin{aligned}
+F&=2b(b^2-a^2)\cos\theta\sin^3\theta,\
+P&=-4(b^2-a^2)\cos(2\theta)\sin(2\theta).
+\end{aligned}
+$$
+
+两项在小正角下分别以三阶正项和一阶负项起头。两路线逐组独立采用同一日程，以概率 $F/(F-P)=1/3199999993$ 选部分复用，其余三份独立。此时虚部均值为零，故两路复均值完全相同。在 $+\theta$ 路线的全新抽样中，符号组 $(+,-,-)$ 与 $(-,+,-)$ 都给出 $64e^{2i\theta}$，有正概率。在 $-\theta$ 路线上，各相位偏移的绝对值至多为 $4\theta<\pi/4$，故要得到这个原子需正振幅与相位乘数 $-2$。全新抽样中乘数为 $-2$ 时，前两符号相反、第三个为正，振幅为负。部分复用只给出 $0,\pm4$ 的相位乘数，故该原子的概率为零。三个因子全复用时，逐组读数为实数 $W^3$，两路完整分布相等。
+
+在任何固定日程中，若两路虚部总体均值为 $\pm I$，有界绝对误差 $E$ 下的两个闭报告区间恰在 $E<|I|$ 时分离。上述混合日程有 $I=0$，可改估独有原子的频率。单组也可能在任一路上报零，频率判别需要重复独立制备。[乘积推导与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324591873)
 
 ## 多少个正交比特可以恢复随机分组律？ {#ou-repeat-orthogonality-partitions}
 
