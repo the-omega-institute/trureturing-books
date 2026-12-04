@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "ed9ac2374e25366ad8f2b57799c6f05492a96e5e",
-  "pinned_at": "2026-12-04T23:12:17Z",
+  "pinned_at": "2026-12-04T23:20:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1140,6 +1140,19 @@
       "statement_id": "sha256:2f5a10953902fab9ca33b0aab23e65a8f9ab83cebaa6eba8879ecdbd10dad122",
       "line": 114,
       "signature": "theorem critical_window_off_mass {a : ℝ} (ha : 1 ≤ a) {g : ℝ → ℝ} (hg : Measurable g) {M : ℝ} (hM : ∀ u, 0 ≤ u → |g u| ≤ M * exp (2*u)) : let k"
+    },
+    "D5/S3/Analytic/MomentMinors/FiveBandFiveProbeSharpSymbol.sharp_five_probe_symbol_floor": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandFiveProbeSharpSymbol",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandFiveProbeSharpSymbol.sharp_five_probe_symbol_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:62846eb4d66a62a9357a889b18c7740d6221f9a6ead9e84de0e2f40c3908ef56",
+      "line": 229,
+      "signature": "theorem sharp_five_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol.sharp_four_probe_symbol_floor": {
       "module": "D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol",
@@ -15617,6 +15630,32 @@
       "statement_id": "sha256:50616cd44630b681df7720edb30ccae913d8e1b898106a7821d2dfae4f12267b",
       "line": 301,
       "signature": "theorem characterization : HalfFidelityLaw (quadraticProbe (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/RationalHalfFidelityPlanarOptimality.optimality": {
+      "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelityPlanarOptimality",
+      "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelityPlanarOptimality.optimality",
+      "kind": "theorem",
+      "statement_id": "sha256:19c28772dc4d673d6e903f0b6e59bfed31cfcc2515ec47442cece3bf70406414",
+      "line": 308,
+      "signature": "theorem optimality : PlanarProbeLaw (quadraticProbe (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/RationalHalfFidelityProbeSlopes.finite_test": {
+      "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelityProbeSlopes",
+      "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelityProbeSlopes.finite_test",
+      "kind": "theorem",
+      "statement_id": "sha256:349b1535984eec95af0c07ee079a806a3eaf4142e148c1e82ad5f8f2cc99249e",
+      "line": 176,
+      "signature": "theorem finite_test : ProbeSlopeLaw (quadraticProbe (ι",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
