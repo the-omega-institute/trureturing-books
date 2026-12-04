@@ -973,6 +973,8 @@ Every positive mass is then at most half this target (bands $d\ge r+1$), or at l
 
 In fact every $c>0$ is attainable on subsequences for any fixed nontrivial axis with the centralizer data above. Set $b=m/\gcd(m,2)$, so admissible $j$ are the positive multiples of $b$. If $\phi/\pi$ were rational, $g$ would have finite rotation order, contrary to freeness. Irrational rotation therefore makes the half-chords $|\sin(2j\phi/m)|$ have infinitely many strict records approaching one. At successive record indices $j_r$, take $n_r=h+j_r$ and let $\epsilon_r$ be the maximum earlier admissible half-chord (zero if none). The strict safety inequality selects only the terminal class, so $p_r=(5/3)5^{-n_r}$. Choose $T_r\to\infty$ solving $T_rp_r/\log T_r=c$, optionally rounding to integers. The centered Gaussian limit follows; a limiting mean may be added whenever it exists, for example at a fixed base.
 
+[Testing two spectral preparations with hidden or disclosed ordinates](appendix-g-norm-five-zero-testing.md#ou-general-axis-hidden-zero-testing).
+
 ## Sources and scope {#ou-general-axis-sources}
 
 The six-letter tree structure belongs to the norm-prime quaternion method of Lubotzky, Phillips, and Sarnak; see [*Ramanujan graphs*](https://doi.org/10.1007/BF02126799). The norm-five factorization needed here has been proved above and uses no spectral-gap result from that paper. Proper ideal classes of quadratic orders supply existence of the period; the normalization modulo two, lengths of powers, and fixed-depth counts are proved on this page.

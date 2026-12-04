@@ -256,3 +256,39 @@ For $v=T(d-x)/x$ the phase is exactly $e^{-irv}$ on the mesh of step $2\pi x/(Td
 Use the same reduction with initial height $a_0=L^{-6}$. Take $A=L^{12}$ with the first harmonic margin above, or retain the power width with the smaller margin. The initial trimming costs $o(V_L)$ and the Gevrey tail remains superpolynomial because $\sqrt{Aa_0}/L\to\infty$. Put $U=L^4$ and restrict the prime block to $d\in (x+UH/8,x+UH/4]$ and $T/(4\pi U)\le k\le T/(3\pi U)$. In the variables $v=(d-x)/(UH)$ and $r=2\pi kUx/(Td)$, the phase is exactly $e^{-irv}$ with $1/8<v\le1/4$ and the mesh endpoints tending to $1/2,2/3$. The weight $w(r/U)$ tends uniformly to one there. The same Mellin argument with $UH$ in place of $H$ gives convergence of the prime measure uniformly over the retained centers, because $UH/(\sqrt{x}L)\ge L$ even at $x=T^2/L^4$. After scaling by $2\pi N(T)/\sqrt{x}$, the new coherent block tends to $\int_{1/8}^{1/4}\int_{1/2}^{2/3}e^{-irv}\,dr\,dv$. The thin-arc deletion remains negligible, with at most $O(T/U)$ choices for $k$ in the prime divisor count.
 
 Now use the low height weight $w_{\rm lo}=1_{(a_0,L^{-7/2}]}*(A\phi(A\,\cdot))$ in the complete reciprocal sum at one retained center. The same Poisson cutoffs and explicit formula express that sum, up to sign and a power-saving error, as the normalized zero sum with weight $w_{\rm lo}(\gamma/T)$. Its absolute value is $O(L^{-7/2})$ by the zero count and integrable smoothing tails. The low height weight still tends uniformly to one on the new block's reciprocal arguments. Thus the complementary terms of this low-height sum compensate that block pointwise, with absolute error $O(L^{-7/2})$. In the original weighted aggregate the frozen positive majorant gives an $O(L^{-7/2}V_L)$ contribution from this height range. The fixed-slope cancellation question remains for the upper height range.
+
+### Azimuth parity of the transverse frequencies {#ou-native-prime-normalizer-azimuth-parity}
+
+Choose the same dyadic cutoff and convolution kernels for the corners, spinors, and opposite half-axes within each long-axis family. Both outer Fourier indices are then multiples of four. The azimuth index $j$ splits the coefficients into the shear average at $j\equiv0\pmod4$, a vanishing sector at $j\equiv2\pmod4$, and the shear difference at odd $j$. The odd sector requires both outer indices to be nonzero. A translation by $\pi/4$ in the azimuth makes all the Fourier coefficients real.
+
+Let $U$ be the two-variable Fourier transform of $F_0$, which is real and even in each variable. Write $\xi=m_{\rm short}/L$, $\eta=j/(Lt)$, and let $\ell=m_{\rm long}$. The positive and negative long signs give, for the spinor of positive-long shear $\kappa_H$,
+$$
+ \cos(\ell t)[U(\xi+\eta,\eta)+U(\xi-\eta,\eta)]
+ -i\kappa_H\sin(\ell t)[U(\xi+\eta,\eta)-U(\xi-\eta,\eta)].
+$$
+The two quarter-turn sums over outer centers vanish off the indicated multiples of four. The four azimuth centers give $\sum_H e^{-ijb_H}=4\,1_{j\equiv0\pmod4}$, and in both long-axis families
+$$
+ D_j=\sum_H\kappa_H e^{-ijb_H}=(-1)^j-1-i^j+(-i)^j.
+$$
+This vanishes at even $j$. For odd $j$, the sine vanishes at $\ell=0$, and the transform difference vanishes at $\xi=0$. Both $e^{ij\pi/4}1_{j\equiv0\pmod4}$ and $e^{ij\pi/4}(-iD_j)$ are real. Thus the real contribution of an actual logarithmic mode is a real amplitude times $\Re(e^{-ij\pi/4}A_T(\lambda_m))$, where $A_T$ counts the positive zeros through $T$ with multiplicity. The even-sector prime-window centers are fourth powers of rational numbers supported on the three fixed primes.
+
+For fixed $\varepsilon>0$, the odd sector can moreover be confined, per dyadic scale $s$, to $|\ell|\ge c\varepsilon/s$ and $|j|\ge c\varepsilon Ls$, at cost $O(\varepsilon V_L)$ in both expectations. To prove this, project by the difference under azimuth translation by $\pi$. This pairs opposite shears at each center. Joining opposite long signs then yields a constant times
+$$
+ \operatorname{sgn}(u)\chi_s(|u|)
+ [F_+(Ly,L|u|\beta)-F_-(Ly,L|u|\beta)]
+$$
+in each chart. It has mean zero in the long variable $u$ by oddness and in $\beta$ because the two shears differ by translation. A long primitive is supported in $|u|\le2s$ and bounded by $O(s)$ times the dyadic transverse decay envelope. The azimuth primitive has the same envelope with prefactor $O((Ls)^{-1})$, using the zero integral to write it as a decaying tail. Uniform translated envelope estimates give their absolute expected sizes $O(sL^{-2})$ and $O((Ls)^{-1}L^{-2})$.
+
+Take the difference of twice the normalized Fejér kernel of degree parameter $2M$ and the one of parameter $M$. Its multiplier is one on $|q|\le M$ and zero on $|q|\ge2M$. Its $L^1$ norm is bounded, and its derivative has $L^1$ norm $O(M)$ by Bernstein's inequality. Moving the derivative from each primitive to this kernel shows that the low-pass parts for $M=\lfloor\varepsilon/s\rfloor$ and $M=\lfloor\varepsilon Ls\rfloor$ each cost $O(\varepsilon L^{-2})$ per scale. The product of the two complementary multipliers removes both low ranges at the summed cost, since the other bounded $L^1$ cutoff and the original convolution preserve the translated estimates. The odd-sector arithmetic can therefore be restricted to broad pairs satisfying $|\ell j|\ge c\varepsilon^2 L$.
+
+In the additive prime windows, write $K_A=E_A-iO_A$, where $E_A(v)=F(v/A)\sin(v)/v$ is even and $O_A(v)=F(v/A)(1-\cos(v))/v$ is odd. Pairing $v$ and $-v$ gives
+$$
+\begin{aligned}
+\Re R_A &=-C\int_0^A E_A'(v)
+ [\Theta(x_0+h_v)-\Theta(x_0-h_v)-2h_v]\,dv,\\
+\Im R_A &= C\int_0^A O_A'(v)
+ [\Theta(x_0+h_v)+\Theta(x_0-h_v)-2\Theta(x_0)]\,dv,
+\qquad C=\frac{T}{2\pi N(T)\sqrt{x_0}},\quad h_v=\frac{x_0v}{T}.
+\end{aligned}
+$$
+The real part tests the centered count in the whole interval. The imaginary part compares the two half-interval counts and cancels the continuous linear background. The even azimuth sector uses the real part at fourth-power centers. The odd sector uses the indicated cosine and sine combination of both counts.
