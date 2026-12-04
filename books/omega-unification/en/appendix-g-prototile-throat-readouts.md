@@ -383,6 +383,123 @@ Each deficit is nonnegative and is $O_n(|\operatorname{Im}\rho|^{-2})$ at large 
 
 `NUM` The first harmonic where swapping labels improves any reading is $n=23$. For positive ordinates the phase $\theta_j=2\arctan(1/(2\gamma_j))$ decreases with height, and $\pi/(2\theta_1)=22.2120321\ldots$. At $n=23$ we have $23\theta_1<\pi$ and $23\theta_2<\pi/2$, so only the lowest conjugate pair switches. With two copies $g_2=1/8$. The two summed deficits agree at $1.31233102\ldots$ for $n=22$. At $n=23$ they are $1.42627148\ldots$ and $1.39842403\ldots$, using an independent evaluation of the coefficients of $\log\xi(1/(1-u))$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397473720)
 
+<a id="mirror-arc-qomega-route-fejer-estimator"></a>
+
+**Can bounded native readings estimate the same Li coefficient under the original persistent zero-occurrence law?** `MODEL / ARGUED` Yes, provided one can independently select the required finite harmonic preparations and retain the setting label and true route record for later scoring. The preceding Li identity is an unweighted sum across calibrations; sampling the same-harmonic deficit by probability instead gives a weighted mean. A finite Fejer expansion absorbs that weight into known coefficients. Each batch prepares one harmonic and uses one fixed binary detector.
+
+Fix integers $n\ge1,t\ge2$ and width $b>0$. Let $o$ index every signed analytic occurrence of a nontrivial zero, retaining each occurrence at a multiple zero. By the RH result imported above, write $\rho_o=1/2+i\gamma_o$ and draw $O$ from the original full persistent law
+
+$$
+\begin{aligned}
+p_o&=\Pr(O=o)=\frac{A}{b^2+\gamma_o^2},\qquad
+A=\frac{b}{Z_b(0)}>0,\qquad \sum_o p_o=1,\\
+\theta_o&=2\arctan\frac1{2\gamma_o},\qquad
+C_j(o)=\cos(j\theta_o),\qquad d_j(o)=1-C_j(o).
+\end{aligned}
+$$
+
+Here $A$ is the known original normalizing constant. Neither signs nor multiplicities are merged. The preceding real Li convention is $\lambda_n=\sum_o d_n(o)$, twice the positive-ordinate sum with multiplicity; convergence of this real series is proved below.
+
+State the preparation access as $H_{\rm fin}$: choose one setting $J$ by a finite lottery independent of $O$. Given $O=o,J=j$, choose tangent $e_2$ with probability $(1+C_j(o))/2$, and $e_3$ otherwise. Draw this tangent once, use the same preparation law for either route with equal route priors, and share both the tangent choice and one independent uniform eight-octant rotor across all $t$ spins. The preparation side can read the occurrence to set this coin. The fixed detector receives neither $O,J$ nor the true route and first guesses the route. Only afterward is the retained true route used to form the success bit $U\in\{0,1\}$, and the retained $J$ used to score it. Unselected harmonics have no outcomes; no benchmark trial or coupling between harmonics is supplied.
+
+Put $\delta=b^2-1/4$ and define the entirely known coefficients
+
+$$
+\begin{aligned}
+a_0&=n+2\delta,\qquad
+a_j=2(n-j)\quad(1\le j<n),\qquad a_n=-2\delta,\\
+S_n&=\sum_{j=1}^n|a_j|=n(n-1)+2|\delta|,\qquad
+c=\frac{g_t a_0}{2A}.
+\end{aligned}
+$$
+
+When $S_n>0$, select $J$ with probability $|a_j|/S_n$ among settings with $a_j\ne0$. Using exactly the $g_t$ of the [original octant route experiment](#mirror-arc-qomega-route-copy-count), the actual payoff and conclusions are
+
+$$
+\begin{aligned}
+X&=c+\frac{S_n}{2A}\operatorname{sgn}(a_J)(U-1/2),\\
+X&\in\left\{c-\frac{S_n}{4A},\ c+\frac{S_n}{4A}\right\},\\
+\mathbb E[X\mid O=o]&=\frac{g_t d_n(o)}{p_o},\qquad
+\mathbb E X=g_t\lambda_n,\qquad
+\operatorname{Var}X\le\frac{S_n^2}{16A^2}.
+\end{aligned}
+$$
+
+Thus $X/g_t$ estimates $\lambda_n$ with variance at most $S_n^2/(16A^2g_t^2)$. No coefficient uses the unknown $\lambda_n$. The payoff may be negative and is not a success probability. Its bound is uniform in height for fixed $n,t$.
+
+**How does a fixed detector supply the scored bit?** Reuse the projections $P_a$ of the octant experiment. Label the two routes so their axial-input mixtures are $\sigma_0=(P_y+P_z)/4$ and $\sigma_1=(P_x+P_y)/4$. Put $D_t=\sigma_0-\sigma_1=(P_z-P_x)/4$. The complete overlap singular-value calculation above gives $\|D_t\|_1=4g_t$, including odd and even copy counts and overlaps zero or one, with the same rotor distribution. After the shared tangent coin, the route states are $\tau_0(C)=(\sigma_0+\sigma_1)/2+CD_t/2$ and $\tau_1(C)=(\sigma_0+\sigma_1)/2-CD_t/2$. Set $Q_t=\operatorname{sgn}D_t$, zero on its kernel. Measure the effect $M=(I+Q_t)/2$ to guess route zero and $I-M$ to guess route one. Kernel ties are fair. Since $\operatorname{Tr}D_t=0$ and $\operatorname{Tr}(Q_tD_t)=\|D_t\|_1$,
+
+$$
+\begin{aligned}
+q(C)&=\frac{\operatorname{Tr}(M\tau_0(C))+\operatorname{Tr}((I-M)\tau_1(C))}{2}\\
+&=\frac12+\frac C2\operatorname{Tr}(MD_t)=\frac12+g_t C.
+\end{aligned}
+$$
+
+Consequently $\mathbb E[U\mid o,J=j]=q(C_j(o))$. To include the scoring record in the state, put $Z=\operatorname{diag}(1,-1)$ and $\omega_t(C)=\tfrac12\sum_{r=0}^1|r\rangle\langle r|\otimes\tau_r(C)$. Its success effect is $F_t=(I+Z\otimes Q_t)/2$. This is bookkeeping for a spin guess followed by comparison with the classical route, without disclosing that route to the detector. If the scoring record is also discarded, the equal-prior state $(\tau_0(C)+\tau_1(C))/2$ is independent of $C$; an unlabeled guess bit cannot serve as $U$.
+
+**Why does the finite expansion cancel the inverse-square weight exactly?** Direct division gives $z_o=(\gamma_o^2-1/4+i\gamma_o)/(\gamma_o^2+1/4)=e^{i\theta_o}$ and $d_1(o)=1/[2(\gamma_o^2+1/4)]$. From $1-z^n=(1-z)\sum_{r=0}^{n-1}z^r$ and $d_n=|1-z^n|^2/2$, obtain $d_n=d_1F_n$, where the unnormalized Fejer polynomial is
+
+$$
+\begin{aligned}
+F_n(\theta)&=\left|\sum_{r=0}^{n-1}e^{ir\theta}\right|^2
+=n+2\sum_{j=1}^{n-1}(n-j)\cos(j\theta),\\
+\frac{d_n(o)}{p_o}
+&=\frac{F_n(\theta_o)+2\delta d_n(o)}{2A}
+=\frac{a_0+\sum_{j=1}^n a_jC_j(o)}{2A}.
+\end{aligned}
+$$
+
+In the expanded double sum, there are $n$ terms with exponent difference zero and $n-j$ each with differences $+j$ and $-j$. The usual normalized Fejer kernel is $F_n/n$. The second identity uses $b^2+\gamma_o^2=(\gamma_o^2+1/4)+\delta$. These are finite occurrencewise identities, with no exchange of infinite sums. Averaging the single selected setting now gives
+
+$$
+\begin{aligned}
+\mathbb E[X\mid o]
+&=c+\frac{S_n}{2A}\sum_{j:a_j\ne0}\frac{|a_j|}{S_n}
+ \operatorname{sgn}(a_j)g_tC_j(o)\\
+&=\frac{g_t}{2A}\left(a_0+\sum_{j=1}^n a_jC_j(o)\right).
+\end{aligned}
+$$
+
+This proves the conditional mean. With $r=S_n/(4A)$, the literal binary outcomes satisfy $(X-c)^2=r^2$. Hence the conditional variance is $r^2-(g_td_n(o)/p_o-c)^2$ and the full-law variance is $r^2-(\mathbb EX-c)^2$, both at most $r^2$. Both endpoints actually occur because $0<q(C_j)<1$ at every selected setting. In particular, $F_t$ is not a projection on fair ties; squaring a first-moment operator cannot replace the actual second payoff moment. The variance here follows directly from the two numerical endpoints.
+
+**Passing from finite occurrences to the original full law.** Riemann--von Mangoldt counting for signed occurrences with multiplicity, $N(R)=\#\{o:0<|\gamma_o|\le R\}$, gives $N(R)=O(R\log(2+R))$ and $N(2R)-N(R)\sim R\log R/\pi$. The modulus bound in the finite factorization gives $0\le d_n\le n^2/[2(\gamma_o^2+1/4)]$. On a shell $2^\ell R<|\gamma_o|\le2^{\ell+1}R$, both $p_o$ and fixed-$n$ $d_n(o)$ are $O((2^\ell R)^{-2})$, and the occurrence count is $O(2^\ell R\log(2+2^\ell R))$. Summing $2^{-\ell}\log(2+2^\ell R)/R$ gives omitted probability $\epsilon_R=O(\log(2+R)/R)$ and omitted real Li sum $\sum_{|\gamma_o|>R}d_n(o)=O_n(\log(2+R)/R)$.
+
+Let $\mathcal O_R=\{o:|\gamma_o|\le R\}$, $m_R=\sum_{\mathcal O_R}p_o=1-\epsilon_R$ and $\bar C_{j,R}=\sum_{\mathcal O_R}p_oC_j(o)$, keeping the original weights. The finite identity is
+
+$$
+\begin{aligned}
+\mathbb E[X\mathbf1_{\{O\in\mathcal O_R\}}]
+&=\frac{g_t}{2A}\left(a_0m_R+\sum_{j=1}^n a_j\bar C_{j,R}\right)\\
+&=g_t\sum_{o\in\mathcal O_R}d_n(o).
+\end{aligned}
+$$
+
+The constant term is $a_0m_R$. Since $a_0>0$, put $B=c+r$; then $|X|\le B$. The omitted first moment has absolute value at most $B\epsilon_R$, and the omitted second moment is at most $B^2\epsilon_R$. Letting $R\to\infty$ proves the full mean and finite variance. This cutoff is a proof device, with neither sampler renormalization nor a required occurrence filter at the instrument.
+
+**Boundaries.** Precisely $n=1,b=1/2$ gives $S_n=0$. No harmonic lottery is needed: take the constant $X=g_t/(2A)$. The identity $d_1/p_o=1/(2A)$ and original normalization already imply $\lambda_1=1/(2A)$, using the known normalizer. At $n=1,b\ne1/2$ there is only $J=1$, and the payoff is $g_t(1+2\delta)/(2A)-(\delta/A)(U-1/2)$. At $b=1/2,n\ge2$, the top coefficient $a_n$ vanishes and only settings $1,\ldots,n-1$ are needed. For $t=1$, all $P_a=I$, $D_1=0$ and $g_1=0$; choose $X=0$ for the zero native target, without division by $g_1$. If $d_n(o)=0$, the conditional target $g_td_n(o)/p_o$ vanishes but the stochastic $X$ need not vanish on each trial. At $C_n=-1$ the fixed-label deficit is $2g_t$, whereas relabeling gives zero deficit. This construction always uses $C_j$, rather than $|C_j|$. All bounds fix $n,t$ and give no bound uniform over every harmonic order.
+
+**Why not amplify the same-harmonic common readout?** Apply the same self-adjoint score operator $W_o$ to the benchmark and calibrated states at the same $n$, even allowing dependence on the occurrence. Their difference is $\omega_t(1)-\omega_t(C_n)=d_n Z\otimes D_t/4$, of trace zero and trace norm $2g_td_n$. If $W_o$ has spectral diameter $\ell_o$, subtracting its spectral midpoint leaves norm $\ell_o/2$. Trace duality gives
+
+$$
+\left|\operatorname{Tr}W_o[\omega_t(1)-\omega_t(C_n)]\right|
+\le \ell_o g_td_n.
+$$
+
+At $d_n>0$, obtaining $g_td_n/p_o$ therefore requires $\ell_o\ge1/p_o$. The operator $(F_t-I/2)/p_o$ attains this diameter and target contrast. At high height $\theta_o=1/\gamma_o+O(\gamma_o^{-3})$, so $d_n/p_o\to n^2/(2A)>0$, with $d_n>0$ eventually and $p_o\to0$. Thus no family of common score operators with uniformly bounded spectral diameters can realize the prescribed contrast at every occurrence. The finite harmonic construction uses a known baseline and separately selected preparation, without imposing that common contrast.
+
+**What changes for actual inverse-weighted noise?** Given the same $o$, let benchmark and same-harmonic success bits $U_B,U_C$ have means $q(1),q(C_n(o))$. For any binary coupling write $\alpha_o=\Pr(U_B=1,U_C=0\mid o)$, $\beta_o=\Pr(U_B=0,U_C=1\mid o)$ and $r_o=\alpha_o+\beta_o$. Their marginals give $\alpha_o-\beta_o=g_td_n$, hence $r_o\ge g_td_n$. Nonnegative summation for $Y=(U_B-U_C)/p_o$ gives exactly
+
+$$
+\mathbb E|Y|=\sum_o r_o,\qquad
+\mathbb E Y^2=\sum_o\frac{r_o}{p_o}
+\ge g_t\sum_o\frac{d_n(o)}{p_o}=\infty.
+$$
+
+The last step uses the positive limit above and infinitely many distinct heights. With conditionally independent shots, $\alpha_o=q(1)[1-q(C_n)]$ and $\beta_o=[1-q(1)]q(C_n)$ both tend to $q(1)[1-q(1)]>0$. Thus $\mathbb EY_+=\sum_o\alpha_o=\infty$ and $\mathbb EY_-=\sum_o\beta_o=\infty$; the full signed mean is undefined. A general coupling is integrable exactly when $\sum_o r_o<\infty$, and only then may its conditional means be summed to give $\mathbb EY=g_t\lambda_n$. An extra abstract coupling using $V\sim\operatorname{Unif}[0,1]$ independently of $O$, $U_B=\mathbf1_{\{V\le q(1)\}}$, $U_C=\mathbf1_{\{V\le q(C_n)\}}$ attains $r_o=g_td_n$ and is integrable, still with infinite second moment. The native protocol does not automatically supply this coupling.
+
+**The exact single-harmonic boundary.** With only the original $\omega_t(C_n(o))$ preparation, every fixed bounded measurement with numerical scores independent of the occurrence has mean $\alpha+\beta C_n(o)$, because the state is affine in $C_n$. For $n\ge2,t\ge2$ it cannot equal $g_td_n(o)/p_o$ at every actual occurrence. Otherwise the finite expansion makes their difference a trigonometric polynomial vanishing at infinitely many distinct positive phases tending to zero. Analyticity forces it to vanish identically, contradicting cosine orthogonality: its $\cos((n-1)\theta)$ coefficient is $g_t/A\ne0$. The affine one-setting or constant construction at $n=1$ is exactly the exception above. This boundary concerns occurrencewise structural representation by one preparation. It does not exclude an accidental single aggregate equality, arithmetic on a recorded occurrence, or finite harmonic access. The result proved here is manual mathematics under $H_{\rm fin}$; preparation and scoring remain `MODEL`, with their physical selection undetermined by RH.
+
 <a id="mirror-arc-qomega-walsh-centroid-entropy"></a>
 
 **Which subcell can an observer recover after complete dephasing?** `MODEL / ARGUED` Apply three levels of the integer edge-sum subdivision and take the vertex-sum ray $v=a+b+c$ in each triangle. To connect the ray to the eight sign slots, choose a Walsh encoding with amplitude proportional to $\epsilon\cdot v$ in slot $\epsilon\in\{\pm1\}^3$. Complete dephasing leaves populations $p_\epsilon=(\epsilon\cdot v)^2/(8\|v\|^2)$. The fourth sign moment gives linear entropy $S=1-\sum_\epsilon p_\epsilon^2=5/8+\sum_i v_i^4/(4\|v\|^4)$. A boundary axis attains $7/8$, and the central direction $[1:1:1]$ gives $17/24$.

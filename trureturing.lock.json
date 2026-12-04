@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "f0699f4160569e3c50cc6a2e5d71adf541736308",
-  "pinned_at": "2026-12-04T06:18:40Z",
+  "pinned_at": "2026-12-04T06:38:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15521,6 +15521,19 @@
       "statement_id": "sha256:6e32b2a228d77cf027ffa012cd23923be17fb036cabf413dd0c28054bc12cdb7",
       "line": 334,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockClearanceScaling.minimum_count_sqrt_bounds": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockClearanceScaling",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockClearanceScaling.minimum_count_sqrt_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:c20c0c80619232c0b7ea48385e2d143b08a93dcbc0f75dd0df74c5cbd0a14a5d",
+      "line": 757,
+      "signature": "public theorem minimum_count_sqrt_bounds : ∃ z : ℝ, maximizingOffset z ∧ ∃ c Cmax ε₀ : ℝ, 0 < c ∧ 0 < Cmax ∧ 0 < ε₀ ∧ ∀ ε ∈ Ioo 0 ε₀, let N",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
