@@ -15682,6 +15682,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/HurwitzAxisCovariance.coordinate_moments": {
+      "module": "D5/S3/Geometry/UnitQuaternions/HurwitzAxisCovariance",
+      "name": "D5.S3.Geometry.UnitQuaternions.HurwitzAxisCovariance.coordinate_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:0a07a3ecc751492cfde8e910ed5c794b3e3157ccf415e2256eb315c953904de7",
+      "line": 78,
+      "signature": "theorem coordinate_moments (v : Axis) (i j : Fin 3) : iterate 1 (fun x => x i*x j) v = (if i=j then transfer (fun k => v k^2) i else 0) ∧ iterate 2 (fun x => x i*x j) v = (if i=j then ((∑ k, v k^2)+v i^2)/4 else 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment.native_coincidence_iff": {
       "module": "D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment",
       "name": "D5.S3.Geometry.UnitQuaternions.HurwitzEndpointMoment.native_coincidence_iff",

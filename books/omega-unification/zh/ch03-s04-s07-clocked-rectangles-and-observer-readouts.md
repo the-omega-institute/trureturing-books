@@ -193,6 +193,8 @@ $$
 
 当每个读数允许独立的绝对误差 $\delta$ 时，保证区分的精确条件是 $\delta<E/2$。达到等号时，两条极端曲线的逐点中值在整个窗口都同时符合两种模型。固定窗口总宽时，$\coth$ 在正半轴上严格凸，故 $a=b=d$ 提供最高的容许误差 $J\tanh(\eta d/2)/(4\eta)$，正好是上面的三点阈值。这里的观测模型只校准局部背景，窗外的全局谱信息还可约束两个自由系数。
 
+若允许两路各自拟合原点分布，可用[两条带标签的有限谱读数](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height)控制辨路余量所需的截高。
+
 **用三次 Mellin 读数辨认正交折行。** `MODEL` 取法向内积为 $24/25$ 和 $23/41$ 的两条正交弧腿。折行与直达弧共用终点和法向对数钟总量 $L_*=\log(1025/552)$。第一条弧腿在 $\ell=\log(25/24)$ 处结束，直达弧则在累计钟读数为 $L_*/2$ 处取标记。将两处钟读数之差的十分之一校准为滞后步长 $s=(L_*/2-\ell)/10=\log(984/575)/20$。以 $\sigma=0$ 表示直达，以 $\sigma=\pm1$ 表示两种折行编码。[正交接合的有理法向](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
 
 由 [@thm-ou-ch03-imported-rh]，用临界线上的纵坐标组成 $X(t)=\sum_{|\gamma|\le8192}\operatorname{sinc}^{6}(\gamma/40)\cos(\gamma t)$，取两种符号并计重数，$\operatorname{sinc} x=\sin(x)/x$ 在零点连续延拓。令 $Z=X(0)$。预设 $c_0=\log 2-1/1000$，依次读取 $X(c_0+\sigma s+e+js)/Z$（$j=-1,0,1$）。每份记录可有独立的原点误差 $e$（$|e|\le1/100$）、常偏置与增益向量，三次读数共用这组参数，增益向量的欧氏范数至少为 $g_0>0$。
@@ -365,9 +367,7 @@ $$
 
 为何这三次读数足够？令 $X=e^{\eta(x-L)},Y=e^{\eta(y-L)},E=e^{\eta d}$，设 $U=pX,V=p/X,J=(1-p)Y,Z=(1-p)/Y$。在两个内点，令 $k=e^{\eta(c-L)}$ 或 $e^{\eta(c'-L)}$，对应的 $2\eta O$ 都形如 $Ak+B/k$，其中 $A=EZ-V/E,B=EU-J/E$。两内点不同，故能解出 $A,B$。端点读数再给出 $V-U=(2\eta O(L)-A-B)/(E+1/E)$。以 $V$ 为自变量，$U,J,Z$ 都是正斜率的仿射函数。在四者均为正的区间内，$\sqrt{UV}+\sqrt{JZ}=1$ 的左边严格递增，输入模型保证有根。于是 $p=\sqrt{UV},X=\sqrt{U/V},Y=\sqrt{J/Z}$ 确定时移与概率。
 
-两个按读数选取的中心不足以覆盖所有双原子分布。固定首个读数，在两个互不相交的开区间各取一个原子，让两处的单点响应分居该读数两侧。权重可连续调整以保持首读数相同，所以第二个中心也固定。第二个读数是这两个位置的连续函数。在位置对的小圆上，沿直径比较两端的读数，差值走过半圈后变号，必有一对不同位置产生同一读数。若首个单点响应为常数，取等权即可。这里的最少读数指能按精确总体读数确定性反馈的装置。[重建、两次读数的下界及有误差时的中心选择](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286493397)
-
-素数窗也可以读取排序后的上下间距。在[反射三槽钟](appendix-a-prime-weights-at-critical-bandwidth.md#ou-adaptive-three-slot-prime-tails)中，两路共用端点，但交换两项尾概率的标签。用两道参考窗校准输出后，可以在未知尺幅下二分选窗，并在每轮复用同一批零点抽样。
+两个按读数选取的中心不足以覆盖所有双原子分布。固定首个读数，在两个互不相交的开区间各取一个原子，让两处的单点响应分居该读数两侧。权重可连续调整以保持首读数相同，所以第二个中心也固定。第二个读数是这两个位置的连续函数。在位置对的小圆上，沿直径比较两端的读数，差值走过半圈后变号，必有一对不同位置产生同一读数。若首个单点响应为常数，取等权即可。这里的最少读数指能按精确总体读数确定性反馈的装置。[重建、两次读数的下界及有误差时的中心选择](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286493397) 素数窗也可以读取排序后的上下间距。在[反射三槽钟](appendix-a-prime-weights-at-critical-bandwidth.md#ou-adaptive-three-slot-prime-tails)中，两路共用端点，但交换两项尾概率的标签。用两道参考窗校准输出后，可以在未知尺幅下二分选窗，并在每轮复用同一批零点抽样。
 
 `ARGUED` 在同一校准网格 $s_j=s_0+jd$（$j=0,\ldots,5$，$0<s_0<s_5<L_N$）上，分别以谱宽 $k=\eta,2\eta$ 取得六个读数 $Y_j=g_kF_k(s_j)+b_k$。每组各有未知的正增益和常偏置。设两组都满足上面的局部泊松公式，背景 $B$ 已知，且共享支撑在 $[s_2,s_3]$ 内的有限非零正源 $\mu$。以 $s_i$ 为中心取谱宽为 $k$、半宽为 $d$ 的帽 $W_i$，记 $I_i=\int W_iB$、$r_i=\int W_i\,d\mu$。$F_k$ 的三点对比等于 $(k/Z_k)(r_i-I_i)$。[三点帽积分与背景扣除](https://github.com/the-omega-institute/trureturing-books/blob/90a828d62e23e2b53cf6f4f97ab65919e39688f1/books/omega-unification/zh/ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
 
