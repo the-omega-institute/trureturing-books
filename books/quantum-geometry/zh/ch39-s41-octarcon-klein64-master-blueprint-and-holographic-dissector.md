@@ -188,6 +188,14 @@ $$
 
    这里的纯度属于无条件态。例如在 $\eta=0$ 时，单叶基向量在每条给定门序列下始终是纯态，而平均态的纯度从第一步起就是 $1/4$。有限步达到 $1/8$ 与渐近趋于 $1/8$ 都要求 $a=1/2$。在此条件下，有限步达到下界当且仅当 $c=0$ 或 $\eta=1$，渐近趋于下界当且仅当 $c=0$ 或 $\eta>0$。两叶首坐标等幅同相的纯态有 $a=c=1/2$，读数为 $[1+(1-\eta)^{2n}]/8$。它在 $\eta=1$ 时一步达底，在 $0<\eta<1$ 时只在极限达底，在 $\eta=0$ 时停在 $1/4$。
 
+   **一步纯度需要多少种门？**（手工推导）在 $64$ 个地址上取固定的概率分布，要求同一分布对每个有理实密度矩阵都给出上述 $\mathcal P_1$。令 $E$ 将输出 $\rho'$ 的每个四阶块 $X$ 替换为 $\operatorname{Tr}(X)I_4/4$。这是 Frobenius 内积下的正交投影。各块的迹经换叶、$J$ 和退相干后的值与选门无关，故 $E\rho'$ 就是均匀选门的输出。实际纯度比 $\mathcal P_1$ 恰好多出 $\|\rho'-E\rho'\|_F^2$。
+
+   当 $0\le\eta<1$ 时，$D_\eta$ 可逆，一步纯度处处相等当且仅当门平均在每个四阶块上都实现完全去极化。为检验任意有理矩阵 $X$，可在 $I_8/8$ 的跨叶块中放入 $\epsilon X$，在转置位置放入 $\epsilon X^\top$。取充分小的正有理数 $\epsilon$ 即得正定输入。完全去极化的归一化 Choi 矩阵是 $I_{16}/16$，每个门只贡献一个秩一投影，故至少需要 $16$ 个门。用 $u_x,u_y$ 表示三符号分别为 $x,y$ 的左右旋子。在一组正交坐标中，门的 Choi 向量为 $u_x\otimes u_y$。固定三符号乘积的四个旋子成正交基，因此固定左右各自的符号乘积，等概率抽取十六对，即达到下界。也可令 $\prod_i x_i=1$、$\prod_i y_i=x_1$，让右侧奇偶取决于左标签。这十六个张量仍成正交基。[附录 G 的单次调用与奇偶基](https://github.com/the-omega-institute/trureturing-books/blob/29cd2c14cb4349bbf82657b4cc4dc4f15f293a03/books/omega-unification/zh/appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-hidden-in-one-query)
+
+   对一般权重，可直接检验这项条件。取每边七个函数 $1,x_i,x_ix_j$（$i<j$，右侧用 $y$），两两跨边相乘得到 $49$ 个函数。Choi 向量外积的对角元都是 $1/16$，非对角元恰好遍历其余 $48$ 个非常数乘积的 $1/16$ 倍。因此所求分布恰是使这 $48$ 个期望全部为零的概率分布。
+
+   当 $\eta=1$ 时，只剩各叶的四个对角读数。取一个叶内输出坐标 $e$，令 $w=T_{u,v}^\top J^\top e$。该坐标对输入块 $X$ 的读数是 $\mathbb E[w^\top Xw]$。它对每个单叶输入都等于 $\operatorname{Tr}(X)/4$ 当且仅当 $\mathbb E[ww^\top]=I_4/4$。右边的秩为四，故至少需要四个门。固定 $u$，等概率抽取同一符号乘积的四个 $v$。对每个 $e$，四个向量 $w=\bar u(J^\top e)v$ 都是将这四个 $v$ 同时左乘一个单位四元数所得，仍成正交基。故同样的四个门就能复现全部对角读数。
+
 3. **本源时间引力核 $\theta^*$ 与高阶注意力能量借用凭证**：至大无外的最顶层根注意力（$\partial\mathcal{S} = \emptyset$）无外部维度可借，施控者与受控态对角重合（[`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed)），锁定于零参数**自指不动点 $\theta^*$**（[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）并统摄跨 `[1:1:1]` 角槽的**能量借用凭证**复式账本：
 
    $$
