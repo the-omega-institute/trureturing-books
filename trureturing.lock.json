@@ -15841,6 +15841,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeRectangleCertificate.exactly_two_uniform": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeRectangleCertificate",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeRectangleCertificate.exactly_two_uniform",
+      "kind": "theorem",
+      "statement_id": "sha256:897154f7e8b4d2c3c4963049aac1919170bd5ceabd53e065f2391f3a568a690b",
+      "line": 66,
+      "signature": "public theorem exactly_two_uniform {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) (l r : ℝ × ℝ) : (Disjoint (Icc l r) (commonOffsetSet rates d t₀ t₁) ∧ ¬ Disjoint (Icc l r) (convexHull ℝ (sweptVertices rates d t₀ t₁))) ↔ TwoUniformCertificates rates b d t₀ t₁ l r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptHull.endpoint_hull": {
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptHull",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeSweptHull.endpoint_hull",
