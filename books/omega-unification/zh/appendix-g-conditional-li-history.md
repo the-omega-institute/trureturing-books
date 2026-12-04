@@ -1,0 +1,536 @@
+# 条件李评分与复用记忆
+
+校准随历史改变、装置被重复使用时，什么条件可以替代完整批次的独立性？对[有限李系数估计](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fixed-radius-score)的同一个评分，只要在每个实际可达历史上校准其条件均值，就有有限确定时域的 RMS 与置信保证。误差分为可预测漂移与鞅噪声；后来的漂移可以依赖先前噪声，因此一般情形保留两者的交叉项。另一条充分路线是对一个完整指定的理想过程证明联合记忆返回，再以全时域累积距离转移风险。单批边缘正确和参考边缘不变均不足以提供这些条件。
+
+具体地，固定评分的端点为 $c\pm R$，原生增益为 $g>0$，令 $K\ge1$ 为确定的有限批数。若实际条件均值满足 $|\mathbb E[X_k\mid\mathcal F_{k-1}]/g-\lambda_n|\le\mathfrak b_k$，且 $K^{-1}\sum_k\mathfrak b_k\le\mathfrak b_*$ 几乎处处，则 $\widehat\lambda_K=(gK)^{-1}\sum_kX_k$ 满足
+
+$$
+\begin{aligned}
+\operatorname{RMS}(\widehat\lambda_K-\lambda_n)
+&\le\mathfrak b_*+\frac R{g\sqrt K},\\
+\Pr\!\left\{|\widehat\lambda_K-\lambda_n|>
+\mathfrak b_*+\frac Rg\sqrt{\frac{2\log(2/\alpha)}K}\right\}
+&\le\alpha,\qquad 0<\alpha<1.
+\end{aligned}
+$$
+
+下面从原抽样律和实际辨路实验导出 $\mathfrak b_k$，证明这两个界及充分批数，并保留独立同分布（iid）完整批次的更强公式。有限原生例子分别展示持续参考的方差地板、每批新鲜配置位下的 iid 恢复，以及实际条件预算下不能删去的自适应交叉项。
+
+本页的统计结论和反例是 `ARGUED` 书面推导。算术输入沿用[有限 Fejér 估计器所引的经典 RH 冻结声明](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fejer-estimator)；制备、实际条件校准、原生接口、参考过程及其费用均须各自满足明确的 `MODEL` 合同。这里没有实例化物理装置。相位生产的数学与来源继续由[固定指令环的相位制备](appendix-g-fixed-loop-phase-production.md)给出。
+
+## 原条目、原生读数与不变评分
+
+<a id="conditional-li-score"></a>
+
+固定 $n\ge1,b>0,t\ge2$。每个带符号解析零点条目有独立标签 $o$，重数不合并。沿用原律、已知归一化常数及实李约定：
+
+$$
+\begin{aligned}
+\rho_o&=\tfrac12+i\gamma_o,\quad \gamma_o\ne0,\quad
+p_o=\frac A{b^2+\gamma_o^2},\quad A=\frac b{Z_b(0)}>0,\quad \sum_op_o=1,\\
+Z_b(0)&=\sum_o\frac b{b^2+\gamma_o^2},\quad
+\theta_o=2\arctan\frac1{2\gamma_o},\quad C_j(o)=\cos(j\theta_o),\\
+d_n(o)&=1-C_n(o),\qquad \lambda_n=\sum_od_n(o).
+\end{aligned}
+\tag{1}
+$$
+
+正负共轭条目及每个重数都参与最后的实和。取 $\delta=b^2-1/4$，并记
+
+$$
+\begin{aligned}
+a_0&=n+2\delta>0,\quad a_j=2(n-j)\ (1\le j<n),\quad a_n=-2\delta,\\
+I_n&=\{1\le j\le n:a_j\ne0\},\quad
+S_n=\sum_{I_n}|a_j|=n(n-1)+2|\delta|,\quad L_n=\sum_{I_n}j|a_j|.
+\end{aligned}
+\tag{2}
+$$
+
+先设 $I_n\ne\varnothing$，空集在末节处理。[有限 Fejér 证明](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fejer-estimator)从 $d_n=d_1|\sum_{r=0}^{n-1}e^{ir\theta_o}|^2$ 出发：双重和中零差出现 $n$ 次，$\pm j$ 各出现 $n-j$ 次，再乘 $b^2+\gamma_o^2=(\gamma_o^2+1/4)+\delta$，得到
+
+$$
+\frac{d_n(o)}{p_o}=\frac{a_0+\sum_{I_n}a_jC_j(o)}{2A}.
+\tag{3}
+$$
+
+因此
+
+$$
+0\le d_n(o)\le p_o\frac{a_0+S_n}{2A}.
+\tag{4}
+$$
+
+归一化直接保证实李和收敛；对有界有限谐波求原律平均得
+
+$$
+\lambda_n=\frac{a_0+\sum_{I_n}a_j\mathbb E_p C_j(O)}{2A},\qquad
+\left|\lambda_n-\frac{a_0}{2A}\right|\le\frac{S_n}{2A}.
+\tag{5}
+$$
+
+原生增益保持为
+
+$$
+g=g_t=\begin{cases}
+\tfrac14\sqrt{1-2^{1-t}},&t\text{ 为奇数},\\
+\tfrac18(1+\sqrt{1-2^{2-t}}),&t\text{ 为偶数},
+\end{cases}
+\qquad 0<g<\tfrac14,\quad g_2=\tfrac18.
+\tag{6}
+$$
+
+其[固定探测器证明](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fejer-estimator)取轴态投影 $P_a$、$\sigma_0=(P_y+P_z)/4$、$\sigma_1=(P_x+P_y)/4$ 及 $D_t=\sigma_0-\sigma_1$。两组轴态重叠矩阵为 $2^{-t/2}\left(\begin{smallmatrix}1&1\\1&(-1)^t\end{smallmatrix}\right)$，主角平面上的投影差本征值为 $\pm\sqrt{1-s^2}$，故 $\|D_t\|_1=4g$。取 $Q_t=\operatorname{sgn}D_t$，核上为零，效应 $M=(I+Q_t)/2$ 在核上公平猜测。均值为 $s$ 的切向符号给两路 $\tau_{0,1}=(\sigma_0+\sigma_1)/2\pm sD_t/2$，所以
+
+$$
+q(s)=\tfrac12[\operatorname{Tr}(M\tau_0)+\operatorname{Tr}((I-M)\tau_1)]
+=\tfrac12+gs.
+\tag{7}
+$$
+
+一次符号选择供全部 $t$ 份探针共享同一切向，一枚新鲜独立均匀八卦旋子也由整批共享，两路线先验各半。探测器不接收 $O,J$、相位副本、符号、计数、选择记录或路线真值。猜测后才用保留真值形成 $U\in\{0,1\}$，再用保留 $J$ 评分，每次运行均保留；丢弃路线真值便不能形成这个正确性位。
+
+固定已知标称表 $0<v_j\le1$，整个时域不变。保持原补偿评分
+
+$$
+\begin{aligned}
+T_v&=\sum_{I_n}\frac{|a_j|}{v_j},\quad w_j=\frac{|a_j|}{v_jT_v},\quad
+c=\frac{ga_0}{2A},\quad R=\frac{T_v}{4A},\\
+X_k&=c+\frac{T_v\operatorname{sgn}(a_{J_k})}{2A}(U_k-\tfrac12)
+\in\{c-R,c+R\}.
+\end{aligned}
+\tag{8}
+$$
+
+逐次 $(X_k-c)^2=R^2$，包括仍返回二值 $U_k$ 的故障运行。这是可为负的数值收益，不是概率。准备系数和策略输入均不使用未知李答案。
+
+## 实际历史上的校准合同
+
+<a id="conditional-li-calibration"></a>
+
+取确定有限 $K\ge1$。嵌套经典过滤 $\mathcal F_0\subseteq\cdots\subseteq\mathcal F_K$ 包含完整已保留历史及下一批已选定的装置配置；批前历史不包含该批新抽的 $O,J$ 或批内随机性。策略的私有随机配置可提前揭示并纳入过滤，$X_k$ 对 $\mathcal F_k$ 可测。分析历史寄存器不增加探测器权限；未观测量子记忆用其实际条件态描述，不给它虚构的同时经典取值。
+
+对每个 $k$、几乎每个实际可达批前历史 $h$、每个原条目 $o$ 及活动 $j$，要求：
+
+1. 实际条件律为 $\Pr(O_k=o,J_k=j\mid h)=p_ow_j$，批内持续同一条目，正负与重数标签均保留，每次都有事后评分记录。若用式 (7) 导出正确率，共享旋子、等先验路线、公平平局必须是该历史下的新鲜条件核；偏离部分须计入下面的 $\xi$。
+2. 以实际 $q_{k,j}(o,h)=\Pr(U_k=1\mid h,o,j)$ 定义 $y_{k,j}=(q_{k,j}-1/2)/(gv_j)$。存在可预测非负证书 $e_{k,j}(o,h)$ 使 $|y_{k,j}-C_j(o)|\le e_{k,j}$，并满足下文使用的有限性或可积性。
+
+第二项是足够的直接标量合同，必须校准该历史的实际后验装置，不能以跨历史平均代替。允许输入为已知参数、条目记录、精度与校准证书、过去数据；未知李答案既不能作为常数，也不能编码入初态。若断言对策略类一致成立，就须对其中每个策略及其预算验证这些条件。
+
+**怎样由操作证书得到标量合同？** 沿用[未知混合半径的有限效应及完整证明](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-mixed-radius-effect)。对有理 $0<r_*<1$、$0<\epsilon_j<1$，它用 $k_j=\lceil4j^2/(r_*^2\epsilon_j)\rceil$、$N_j=2k_j$，及严格大于 $N_j+j$ 的最小二次幂 $Q_j$。设置 $\alpha=2\pi\ell/Q_j$ 下，两组 $k_j$ 份分别测 $X_\alpha,Y_\alpha$；正号计数 $a,b$ 给 $W=(2a-k_j+i(2b-k_j))/k_j$、$u(W)=W/|W|$、$u(0)=1$，正号输出概率为 $(1+\operatorname{Re}[e^{ij\alpha}u(W)^j])/2$。
+
+这里须按已选设置解释已有证明：对条件乘积 $\rho(r,\phi)^{\otimes N_j}$，$\rho(r,\phi)=(I+r\cos\phi X+r\sin\phi Y)/2$，中心为 $re^{i(\phi-\alpha)}$，条件均方偏差为 $(2-r^2)/k_j$。在 $r=1,\phi=0,\alpha=\pi$ 处中心是 $-1$，偏差为 $1/k_j$；用 $+1$ 作中心会得 $4+1/k_j$。所引证明的计数多项式次数至多 $N_j$，反射使 Fourier 系数为实数，且 $|j-d|\le N_j+j<Q_j$ 排除别名，精确留下 $h_j(r)\cos(j\phi)$。单位向量幂差和上述条件矩给
+
+$$
+0\le1-h_j(r)\le\frac{2j^2(2-r^2)}{k_jr^2}\le\epsilon_j
+\quad(r\ge r_*).
+$$
+
+这些效应是全副本空间上的固定收缩，谐波结论针对所述乘积输入；没有任意非乘积输入上的协变性断言。
+
+在历史 $h$，设目标同条目乘积为 $\rho(r_{k,o,h},\phi_{k,o,h})^{\otimes N_j}$，其中 $r_{k,o,h}\ge r_*$，圆周相位误差至多 $\delta_{\phi,k}(o,h)$；[有限生产者](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-radius-argument-certificate)实际给更严格的 $r>r_*$。实际联合输入 $\widehat\rho_{k,o,j,h}$ 到目标的迹距离 $D=\|\cdot\|_1/2$ 至多 $\Gamma_{k,j}$。标称衰减以概率 $v_j$ 保留读数，其余公平输出。设实际衰减符号均值 $s_{k,j}$ 满足
+
+$$
+|s_{k,j}-v_j\operatorname{Tr}(B_j^{\rm mix}\widehat\rho_{k,o,j,h})|\le\nu_{k,j},
+\qquad |q_{k,j}-(\tfrac12+gs_{k,j})|\le\xi_{k,j}.
+$$
+
+$\nu$ 必须覆盖复用读出装置的实际作用，只有约化副本态正确不能认证该测量。迹对偶性给符号误差 $2\Gamma$，最短圆周提升上的余弦导数界给 $j\delta_\phi$，跨切口亦有效。除以已知 $gv_j$ 得
+
+$$
+\begin{aligned}
+e_{k,j}&=\epsilon_j+j\delta_{\phi,k}+2\Gamma_{k,j}
++\frac{\nu_{k,j}}{v_j}+\frac{\xi_{k,j}}{gv_j},\\
+\mathfrak b_k(h)&=\frac1{2A}\sum_{I_n}|a_j|\sum_op_oe_{k,j}(o,h).
+\end{aligned}
+\tag{9}
+$$
+
+直接标量合同也用同一 $\mathfrak b_k$ 定义，无须先有此操作证书。补偿从未除以未知半径或 $h_j(r)$。
+
+## 条件均值、漂移与有限风险
+
+<a id="conditional-li-risk"></a>
+
+令 $\mu_{k,o}(h)=\mathbb E[X_k\mid h,O_k=o]$、$\mu_k=\mathbb E[X_k\mid\mathcal F_{k-1}]$。实际条件 $J$ 律及 $T_vw_jv_j=|a_j|$ 给
+
+$$
+\begin{aligned}
+\mu_{k,o}&=\frac g{2A}\left(a_0+\sum_{I_n}a_jy_{k,j}\right),\\
+\mu_k&=\sum_op_o\mu_{k,o},\qquad |\mu_k/g-\lambda_n|\le\mathfrak b_k.
+\end{aligned}
+\tag{10}
+$$
+
+最后一步从式 (5) 相减并求和标量误差，使用的是实际 $q$。对任意有限原条目集 $F$，$m_F=\sum_Fp_o$，精确有
+
+$$
+\mathbb E[X_k\mathbf1_{\{O_k\in F\}}\mid h]
+=\frac g{2A}\left(a_0m_F+\sum_{I_n}a_j\sum_{o\in F}p_oy_{k,j}(o,h)\right).
+\tag{11}
+$$
+
+常数项保留 $a_0m_F$。$c>0$、$|X_k|\le c+R$，遗漏绝对一阶矩与二阶矩至多 $(c+R)(1-m_F)$、$(c+R)^2(1-m_F)$；式 (4) 给遗漏李和至多 $(a_0+S_n)(1-m_F)/(2A)$。有限穷尽中 $m_F\to1$，从而在每个历史上合法取得完整原律公式。这些有限集只服务证明，没有操作性截尾、过滤或重新归一化。
+
+逐次端点恒等式还给实际条件矩
+
+$$
+\mathbb E[X_k^2\mid\mathcal F_{k-1}]=R^2+2c\mu_k-c^2,\qquad
+V_k=\operatorname{Var}(X_k\mid\mathcal F_{k-1})=R^2-(\mu_k-c)^2\le R^2.
+\tag{12}
+$$
+
+再条件于 $O_k=o$ 用 $\mu_{k,o}$，无条件单批用 $\mathbb EX_k$。各方差上界取等恰在对应实际均值为 $c$。理想原生正确率在 $[1/2-g,1/2+g]\subset(0,1)$，故两个端点均发生；含故障时 $\xi_{k,j}<1/2-g$ 足以保留此正性。某端点消失也不破坏矩恒等式。
+
+保持完整漂移与噪声分解：
+
+$$
+\begin{aligned}
+\widehat\lambda_K&=(gK)^{-1}\sum_kX_k,\quad d_k=\mu_k-g\lambda_n,\quad D_k=X_k-\mu_k,\\
+H_K&=\sum_kd_k,\quad M_K=\sum_kD_k,\quad
+\overline{\mathfrak b}_K=K^{-1}\sum_k\mathfrak b_k.
+\end{aligned}
+\tag{13}
+$$
+
+于是
+
+$$
+\begin{aligned}
+\widehat\lambda_K-\lambda_n&=\frac{H_K+M_K}{gK},\qquad |H_K|\le gK\overline{\mathfrak b}_K,\\
+\mathbb EM_K^2&=\mathcal V_K:=\sum_k\mathbb EV_k\le KR^2.
+\end{aligned}
+\tag{14}
+$$
+
+因为 $i<j$ 时 $D_i\in\mathcal F_{j-1}$、$\mathbb E[D_j\mid\mathcal F_{j-1}]=0$，噪声两两正交。精确均方误差为
+
+$$
+\mathbb E(\widehat\lambda_K-\lambda_n)^2
+=\frac{\mathbb EH_K^2+\mathcal V_K+2\sum_{i<j}\mathbb E[D_id_j]}{g^2K^2}.
+\tag{15}
+$$
+
+在 $\mathbb E[M_KH_K]$ 中，$j\le i$ 的 $d_j$ 对 $\mathcal F_{i-1}$ 可测，故与 $D_i$ 的项为零；$j>i$ 的后续校准却能依赖已经完成的评分，不能删项。$L^2$ 三角不等式给
+
+$$
+\sqrt{\mathbb E(\widehat\lambda_K-\lambda_n)^2}
+\le\left\|\frac{H_K}{gK}\right\|_2+\frac{\sqrt{\mathcal V_K}}{gK}
+\le\|\overline{\mathfrak b}_K\|_2+\frac R{g\sqrt K},
+\tag{16}
+$$
+
+右侧有限时成立；实际漂移和噪声有界，可能不在 $L^2$ 的只是宽松预算。若同一确定时域满足 $\overline{\mathfrak b}_K\le\mathfrak b_*$ 几乎处处，则 RMS 至多 $\mathfrak b_*+R/(g\sqrt K)$。对 $\beta>\mathfrak b_*$，充分批数为
+
+$$
+K\ge\max\left(1,\left\lceil\frac{R^2}{g^2(\beta-\mathfrak b_*)^2}\right\rceil\right).
+\tag{17}
+$$
+
+预算若依赖 $K$，它与批数是联合要求，不能据此断言增大 $K$ 必然改善装置。
+
+**固定时域的置信界。** 即使预算随机，对每个 $u>0$ 也有
+
+$$
+\Pr\{|\widehat\lambda_K-\lambda_n|>\overline{\mathfrak b}_K+u\}
+\le2\exp\left(-\frac{g^2Ku^2}{2R^2}\right).
+\tag{18}
+$$
+
+证明常数时，条件于过去，置 $\ell(s)=\log\mathbb E[e^{sD_k}\mid\mathcal F_{k-1}]$。条件律有界，允许微分，$\ell(0)=\ell'(0)=0$，$\ell''(s)$ 是指数倾斜后的方差。两端相距 $2R$，倾斜后仍为二点律，故方差 $4R^2p(1-p)\le R^2$。对任意正负 $s$ 积分两次得 $\ell(s)\le s^2R^2/2$；迭代条件期望得 $\mathbb Ee^{sM_K}\le e^{Ks^2R^2/2}$。Markov 不等式在 $s=z/(KR^2)$ 优化，分别界定 $M_K$ 的两尾为 $e^{-z^2/(2KR^2)}$。式 (14) 逐点给事件包含于 $\{|M_K|>gKu\}$，故得式 (18)。
+
+在确定预算下，置信度至少 $1-\alpha$ 的半径为 $\mathfrak b_*+(R/g)\sqrt{2\log(2/\alpha)/K}$。要使其至多 $\beta>\mathfrak b_*$，充分取
+
+$$
+K\ge\max\left(1,\left\lceil\frac{2R^2\log(2/\alpha)}{g^2(\beta-\mathfrak b_*)^2}\right\rceil\right).
+\tag{19}
+$$
+
+这些是确定有限 $K$ 的结论，没有停时或同时对所有 $K$ 的保证。
+
+### 独立完整批次的原强度恢复
+
+<a id="conditional-li-iid"></a>
+
+若完整批次 iid，评分也 iid。取无条件 $\mu=\mathbb EX_1$，以 $\mathfrak b$ 界定 $|\mu/g-\lambda_n|$；例如 $\mathbb E\mathfrak b_k\le\mathfrak b$ 时式 (10) 的塔式法则给此界。端点恒等式的无条件平均给 $\operatorname{Var}X_1=R^2-(\mu-c)^2$，独立性给总方差为 $K$ 倍。因此直接由偏差—方差恒等式，
+
+$$
+\mathbb E(\widehat\lambda_K-\lambda_n)^2
+=\left(\frac\mu g-\lambda_n\right)^2+\frac{R^2-(\mu-c)^2}{g^2K}
+\le\mathfrak b^2+\frac{R^2}{g^2K}.
+\tag{20}
+$$
+
+这个无条件证明不要求任意允许的扩充过滤都有 $\mu_k=\mu$ 或确定 $H_K$。提前揭示每批独立配置可以使两者随机，下面给出原生实例。取 $v_j=1$，$R=S_n/(4A)$，便完整恢复[已有 iid 保证](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fixed-radius-score)，包括 $\beta>\mathfrak b$ 时更强的充分批数 $\max(1,\lceil R^2/[g^2(\beta^2-\mathfrak b^2)]\rceil)$。
+
+原来的具体分配也保持：正有理共同 $\epsilon,\delta_\phi$ 分别选在 $\min(1/2,A\beta/(2S_n))$、$\min(1/2,A\beta/(2L_n))$ 的一半至本身之间。上界给理想偏差至多 $\beta/2$，下界保留已有充分费用阶。令 $\zeta=\min(1,A\beta/(8S_n))$，统一 $\Gamma_j,\nu_j,\xi_j/g\le\zeta$ 在 $v_j=1$ 时增加偏差至多 $4\zeta S_n/(2A)\le\beta/4$。故
+
+$$
+K\ge\max\left(1,\left\lceil\frac{S_n^2}{4A^2g^2\beta^2}\right\rceil\right)
+\quad\Longrightarrow\quad
+\mathbb E(\widehat\lambda_K-\lambda_n)^2\le13\beta^2/16.
+\tag{21}
+$$
+
+此处 $\xi_j\le g\zeta\le g<1/2-g$ 保留端点正性。一般条件预算 $3\beta/4$ 则须用式 (17) 的安全选择 $K\ge16R^2/(g^2\beta^2)$，不能沿用式 (21)。若总带符号漂移确定，或另证 $\mathbb E[M_KH_K]=0$，式 (15) 恢复可加形式；随机但正交的漂移贡献是 $\mathbb EH_K^2$，不是 $(\mathbb EH_K)^2$。条件无偏 $d_k=0$ 时，无须独立性就有 MSE $\mathcal V_K/(g^2K^2)\le R^2/(g^2K)$；可预测性本身不给这些额外消去。
+
+## 全时域联合返回与风险转移
+
+<a id="conditional-li-process"></a>
+
+另行完整指定理想有限过程 $Q$：策略、条件原律 $p_ow_j$ 抽样、相位制备、读出与衰减随机性、批内共享旋子、路线先验、固定探测器及平局、保留真值和事后评分均是它的一部分。先说明 $Q$ 是 iid 还是自适应。实际过程 $P_{\rm act}$ 在自己的历史上执行同一策略。
+
+沿用[生产者的联合返回合同](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary)，但现在覆盖完整 $K$ 批。$R_{\rm mem}$ 列全复用装置、参考、随机源状态及可能反馈的浴；理想协议本来保留的控制器、系统和相关旁观系统则显式留在理想输入输出中。额外记忆的理想态固定为 $\eta$，$\mathcal I_\eta(\sigma)=\sigma\otimes\eta$。实际初始联合态到 $\mathcal I_\eta(\sigma_0^Q)$ 的距离至多 $e_0$。
+
+全电路有确定有限基本槽上限 $L_{\rm proc}$，有界变长字可用恒等槽补齐。每个理想可达槽前历史 $h$ 上，要求
+
+$$
+\frac12\|\widehat{\mathcal G}_{a,h}\circ\mathcal I_\eta
+-\mathcal I_\eta\circ\mathcal G_{a,h}\|_\diamond\le e_a(h).
+\tag{22}
+$$
+
+所有映射均完全正、迹保持，并在每个允许控制历史上有定义。实际映射包括对应记忆作用，理想映射包括所需制备、替换及保留输出。定义域包含完整历史与任意保留旁观关联。全 diamond 域足够；受限域也可用，但须先证明不变域包含全部相关可达输入、控制及旁观关联。仅可迹掉永不反馈的环境。保留旗标历史或其他记录时，须比较含这些输出的联合仪器；约化生产信道或正确记录边缘不能代替它。
+
+抽样、读出、旋子、路线、平局和评分的每个操作都在比较范围内。某项可记零误差，须有其完整保留系统／记忆／旁观域上的联合零误差证明；例如真正独立于所有这些系统的外部新鲜随机性。条件经典输出概率相等并不排除与隐藏记忆相关。采用有限或可数记录字母表，包含原条目和有限有理／整数证书；有限时域的历史值域仍可数无穷，以下都是全律和，不是截尾计算。有限槽上限不提供无界高度记录的一致获取时间。
+
+**混合过程的误差累积。** 迹距离在完全正迹保持映射下收缩：其变分式对效应 $0\le E\le I$ 取上确界，而伴随的保单位正映射把效应送到效应。这也证明测量数据处理，旁观系统可一起保留。对实际前态 $\widehat\sigma_{a-1}$ 和 $\mathcal I_\eta(\sigma_{a-1}^Q)$ 先施加同一个实际受控信道，误差不增；再用式 (22) 比较后者与 $\mathcal I_\eta(\sigma_a^Q)$。经典历史块正交，块对角算子的迹范数是各块迹范数之和，故本步增加至多 $\sum_hQ(h)e_a(h)$。归纳得
+
+$$
+D(\widehat\sigma_{L_{\rm proc}},\mathcal I_\eta(\sigma_{L_{\rm proc}}^Q))
+\le e_0+\sum_{a=1}^{L_{\rm proc}}\mathbb E_Q e_a(H_{a-1}).
+\tag{23}
+$$
+
+这不假定有误差后的实际记忆仍为乘积，也不假定逐步误差独立。控制策略是保留历史上的信道，故自适应情形也包含在内。测量完整经典记录给
+
+$$
+\operatorname{TV}(P_{\rm act},Q)\le
+\Delta:=\min\left(1,e_0+\sum_a\mathbb E_Qe_a(H_{a-1})\right).
+\tag{24}
+$$
+
+记录包括 $O,J$、保留的制备／读出／控制记录、旋子、路线、猜测、用到的平局、$U$ 和评分。供分析保留不等于向探测器披露；确定性的总误差上界也可直接界定 $\Delta$。
+
+若 $0\le f\le C$，由 $\mathbb Ef=\int_0^C\Pr(f>s)\,ds$，两律期望差至多 $C\Delta$。式 (5)、(8) 对每条可能评分记录给
+
+$$
+|\widehat\lambda_K-\lambda_n|\le L_{\rm loss}:=\frac Rg+\frac{S_n}{2A}.
+\tag{25}
+$$
+
+因此
+
+$$
+\mathbb E_{P_{\rm act}}(\widehat\lambda_K-\lambda_n)^2
+\le\mathbb E_Q(\widehat\lambda_K-\lambda_n)^2+\Delta L_{\rm loss}^2,
+\tag{26}
+$$
+
+每个失败事件的概率至多增加 $\Delta$。若 $Q$ 是已校准 iid 过程，实际均值为 $\mu_Q$、偏差界为 $\mathfrak b_0$，则保留精确方差项：
+
+$$
+\mathbb E_{P_{\rm act}}(\widehat\lambda_K-\lambda_n)^2
+\le\mathfrak b_0^2+\frac{R^2-(\mu_Q-c)^2}{g^2K}+\Delta L_{\rm loss}^2.
+\tag{27}
+$$
+
+当 $\Delta<\alpha<1$，置信度至少 $1-\alpha$ 的误差半径为
+
+$$
+\mathfrak b_0+\frac Rg\sqrt{\frac{2\log(2/(\alpha-\Delta))}{K}}.
+\tag{28}
+$$
+
+对 $\beta>\mathfrak b_0$，充分批数是 $\max(1,\lceil2R^2\log(2/(\alpha-\Delta))/[g^2(\beta-\mathfrak b_0)^2]\rceil)$。要 MSE 至多 $\beta^2$，较粗的充分条件为 $\beta^2>\mathfrak b_0^2+\Delta L_{\rm loss}^2$ 及 $K\ge\max(1,\lceil R^2/[g^2(\beta^2-\mathfrak b_0^2-\Delta L_{\rm loss}^2)]\rceil)$。$\Delta$ 必须认证同一 $K$ 时域；固定逐次误差可以随 $K$ 累积。自适应 $Q$ 若满足实际历史合同，则用它的式 (16)、(18)；未校准比较过程不给风险界。$Q$ 自身的有限相位和读出偏差属于其内在偏差，实际到 $Q$ 的偏离属于 $\Delta$。
+
+**全局接近不能直接条件化为一致保证。** 对两律下概率均正的历史事件 $H$，只能保证
+
+$$
+\operatorname{TV}(P_{\rm act}(\text{未来}\mid H),Q(\text{未来}\mid H))
+\le\min(1,2\Delta/P_{\rm act}(H)).
+\tag{29}
+$$
+
+对事件 $E$，分别以 $\Delta$ 界定 $E\cap H$ 的概率差和两个归一化概率之差，再用三角不等式即得。例若两律给 $H$ 质量 $\varepsilon$，$Q$ 的未来位总为零、实际位仅在 $H$ 上为一，则联合 TV 是 $\varepsilon$，$H$ 下条件 TV 却为一。这是概率论的条件化例子，不另冒充原生实验。$\Delta=0$ 时共同记录律的条件核几乎处处相同；$\Delta>0$ 时使用无条件转移，或另证实际历史校准。
+
+## 持续参考与新鲜配置的原生对照
+
+<a id="conditional-li-memory-witness"></a>
+
+要反驳的精确断言是：**“完整单批原生边缘正确、批内相位输入是真乘积、每批新鲜抽取原律条目、参考边缘不变，足以给出 iid 均方误差界。”** 单批边缘在这里指迹掉复用参考后，连同全部保留记录的约化实验；缺失的恰是它与参考的联合关系。
+
+取 $n=2,b=1/2,t=2,v_1=1/2$。此时 $a_0=a_1=2,a_2=0$，$J=1$，$g=1/8$、$T_v=4$、$c=g/A$、$R=1/A$。固定有限混合构造 $r_*=1/2$、$\epsilon_1=\delta_\phi=1/20$，则
+
+$$
+k_1=320,\quad N_1=640,\quad Q_1=1024,\quad
+B_\phi=1280,\quad M_\phi=33716,\quad Q_\phi=43156480.
+$$
+
+这里 $M_\phi=\lceil[4(22/7)^2/3]B_\phi/(1/2)\rceil$，每份 $P(o)=m(o)M_\phi<Q_\phi$。每批按同一生产模型给新鲜真乘积副本，混合读数 $Z_k$ 的均值为 $f(o)=h_1(r_o)\cos\phi_o$，$|f-C_1|\le e=1/10$、$|f|\le1$；数学模型内没有其他源或原生残余误差。
+
+先抽一枚公平参考位 $B\in\{-1,+1\}$ 并保持不变。$O_k$ 按完整原 $p$ 相互独立地新抽，且独立于 $B$；其余相位制备、局部设置／输出硬币、保留硬币、原生旋子、路线和平局均新鲜。标称衰减以概率 $1/2$ 保留 $Z_k$，替换分支则输出 $B$。单批中替换符号公平且独立于该批副本／读出／保留记录，所以整个约化单批实验仍精确标称，参考边缘也保持公平；$B$ 与输出符号均不向探测器披露。只缺跨次替换符号的新鲜／解耦承诺，没有丢弃、合并、重加权或批内重抽条目，也没有使用 $\lambda_2$。
+
+令 $\bar f=\mathbb E_pf(O)$、$\mu=g(1+\bar f)/A$。条件于 $B$ 完整批次 iid，式 (7)、(8) 给
+
+$$
+\mathbb E[X_k\mid B]=\mu+\frac gA B,\qquad
+\operatorname{Cov}(X_i,X_j)=\frac{g^2}{A^2}\quad(i\ne j).
+\tag{30}
+$$
+
+条件均值相乘并减去 $\mu^2$ 即得协方差。置 $\sigma_B^2=\operatorname{Var}(X_1\mid B)$，全方差公式给每个有限 $K\ge1$ 的精确结果
+
+$$
+\begin{aligned}
+\operatorname{Var}(\widehat\lambda_K)&=\frac1{A^2}+\frac{\mathbb E\sigma_B^2}{g^2K},\\
+\mathbb E(\widehat\lambda_K-\lambda_2)^2
+&=(\mu/g-\lambda_2)^2+\frac1{A^2}+\frac{\mathbb E\sigma_B^2}{g^2K}.
+\end{aligned}
+\tag{31}
+$$
+
+方差至少 $1/A^2$，极限恰为 $1/A^2$。每批边缘偏差至多 $\mathfrak b_0=1/(10A)$。取有限 $K=256=4/g^2$，无依据的边缘 iid 上界将给
+
+$$
+\mathfrak b_0^2+\frac{R^2}{g^2K}=\frac{13}{50A^2}<\frac1{A^2}
+\le\mathbb E(\widehat\lambda_K-\lambda_2)^2.
+\tag{32}
+$$
+
+这是严格有限反例，不反驳要求独立完整批次的式 (20)。联合返回甚至在原生阶段之前就失败：若输出切向符号为 $S_k$，则 $\mathbb E[BS_k]=1/2$，而同一符号边缘与公平参考的乘积给零。测试范数一可观测量 $BS_k$，联合迹距离至少 $1/4$。将 $B$ 放入分析历史，标称条件衰减立即失败；不观测它，过去输出会更新其后验。此为原衰减接口和原生辨路仪器中的随机参考模型，没有提供硬件端口。
+
+**每批新鲜配置位则不同。** 改用相互独立公平 $B_k$，每批前抽取，仅向校准策略披露；其他完整批次随机性与完整原律 $O_k$ 都独立于它们并跨批独立。包含各自 $B_k$ 的完整批记录 iid。取 $\mathcal F_{k-1}$ 包含先前完整记录和已选 $B_k$；$\mathcal F_k$ 再包含第 $k$ 批记录，若 $k<K$ 还含独立的下一配置 $B_{k+1}$。过滤嵌套且排除本批新鲜条目和批内随机性，但
+
+$$
+\mu_k=\mu+\frac gA B_k,\quad
+H_K=K(\mu-g\lambda_2)+\frac gA\sum_{k=1}^KB_k,\quad
+\operatorname{Var}H_K=\frac{Kg^2}{A^2}>0.
+$$
+
+实际条件衰减误差 $\nu_k=1/2$，$\Gamma=\xi=0$，式 (9) 给一致条件预算 $(1/10+(1/2)/(1/2))/A=11/(10A)$，所以该过滤符合合同。无条件单批偏差仍至多 $1/(10A)$，独立性直接恢复式 (20)，方差用 $R^2-(\mu-c)^2$；没有持续参考地板。此对照每批另用一枚新鲜公平配置位并保留于策略记录，与保留硬币分别计费。
+
+## 实际条件预算下的自适应反例
+
+<a id="conditional-li-adaptive-witness"></a>
+
+沿用上一节有限的 $n=2,b=1/2,t=2,v_1=1/2$ 生产与原生接口。设
+
+$$
+Y_k=(X_k-c)/R=2U_k-1,\quad
+x=g\mathbb E_pf,\quad \vartheta=(g\lambda_2-c)/R=g\mathbb E_pC_1,\quad z=x-\vartheta.
+$$
+
+由 $|f|\le1$、$|f-C_1|\le1/10$，有 $|x|\le1/8$、$|z|\le1/80$；$\vartheta$ 的算术等式只用于分析。第一批用标称新鲜公平替换。保留第一批路线真值和评分后，第二批仍独立抽保留硬币，替换分支的符号均值改为 $(4/5)Y_1$，即正号概率依已知过去评分取 $9/10$ 或 $1/10$。其他条目、制备、读出及原生随机性都新鲜，探测器权限和原标签不变。
+
+给定完整过去及 $O_2=o$，实际切向均值 $s_2=f(o)/2+(2/5)Y_1$，故 $\nu_2=2/5$、$\nu_1=0$、$\Gamma=\xi=0$。两批均可用实际一致预算
+
+$$
+\mathfrak b=\frac{\epsilon_1+\delta_\phi+\nu_2/v_1}{A}
+=\frac9{10A}=\frac9{10}R.
+\tag{33}
+$$
+
+第一批预算较宽，但没有漏计符号偏差。原生式 (7) 给
+
+$$
+\mathbb EY_1=x,\quad \mathbb E[Y_2\mid\mathcal F_1]=x+Y_1/10,\quad
+\mathbb EY_1Y_2=x^2+1/10,\quad \mathbb EY_2=11x/10.
+$$
+
+因 $(g/R)(\widehat\lambda_2-\lambda_2)=(Y_1+Y_2)/2-\vartheta$，展开平方得
+
+$$
+\frac{g^2}{R^2}\mathbb E(\widehat\lambda_2-\lambda_2)^2
+=\frac{11}{20}-\frac35x^2+\frac{xz}{10}+z^2\ge\frac{3459}{6400}.
+\tag{34}
+$$
+
+下界逐项用 $3x^2/5\le3/320=60/6400$、$|xz|/10\le1/6400$、$z^2\ge0$ 和 $11/20=3520/6400$。反之，同一实际预算的 iid 形状会给
+
+$$
+\frac{g^2}{R^2}\left(\mathfrak b^2+\frac{R^2}{2g^2}\right)
+=\frac{81}{6400}+\frac12=\frac{3281}{6400}<\frac{3459}{6400}.
+\tag{35}
+$$
+
+差至少 $89/3200$。这里符号经过实际原生探测器，并非另造任意端点硬币。反馈只用已完成评分，不披露隐藏记录，也不以未知均值选硬币；原条件 $p_ow_j$ 抽样和真乘积副本均成立。故式 (16)–(19) 适用，失败的是删去式 (15) 未来漂移交叉项的 iid 替代：$d_2$ 正依赖 $Y_1$。
+
+**抽样新鲜性仍是独立义务。** 另取 $O_*\sim p$ 只抽一次，所有批次复用它，其余制备／读出／原生随机性条件于该条目新鲜。单批边缘仍是 $p$，条件抽样承诺却失败。取 $v_1=1$ 的同一一阶原生消费者，足够准确的有限表给
+
+$$
+\operatorname{Var}(\widehat\lambda_K)
+=\frac{\operatorname{Var}_pf(O_*)}{A^2}
++\frac{\mathbb E_p\operatorname{Var}(X_1\mid O_*)}{g^2K}.
+$$
+
+选两个绝对高度不同的实际正条目；[实际零点支撑](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-finite-phase-access)的无界性保证存在。$C_1=(\gamma^2-1/4)/(\gamma^2+1/4)$ 在 $\gamma>0$ 严格递增，故二者差为正。取正有限 $\epsilon_1,\delta_\phi$，其和小于此差的四分之一，则两个 $f$ 值相差至少该差的一半。由有界性合法展开的 $\operatorname{Var}_pf=\tfrac12\sum_{o,o'}p_op_{o'}(f(o)-f(o'))^2$，这一对给严格正地板。这个例子只隔离抽样义务，不另宣称严格有限误差界违反或数值高度证书。
+
+## 有限时域的资源、误差与边界
+
+<a id="conditional-li-costs"></a>
+
+固定 $n,b,t,A,r_*,\epsilon_j,v_j$ 及确定有限 $K$，策略可以随历史改变认证的生产选择，但不改变评分和标称抽签。取共同 $0<\delta_\phi\le1$，沿用[分离模长、辐角的完整证明](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-radius-argument-certificate)：
+
+$$
+B_\phi=\lceil64/\delta_\phi\rceil,\quad
+M_\phi=\left\lceil\frac{4(22/7)^2B_\phi}{3(1-r_*)}\right\rceil,\quad
+Q_\phi=B_\phi M_\phi,\quad P_k(o,h)=m_k(o,h)M_\phi<Q_\phi.
+$$
+
+该生产者的精确坐标为 $z_{m,M}=(\cos(2\pi/M)+i\sin(2\pi/M)/\sqrt3)^{mM}$，认证 $r>r_*$、圆周相位误差小于 $\delta_\phi$，且 $Q_\phi\le[4225(4(22/7)^2/3)/(1-r_*)+65]\delta_\phi^{-2}$。先界定所选 $m<B_\phi$，再考虑精度极限；带符号高度证书的充分误差为 $\delta_\phi/128$，取得它另计费用。此处显示的期望因式分解要求选择独立于 $j$。
+
+对实际选定日程，精确逻辑总数为
+
+$$
+\begin{aligned}
+N_{\rm copies}=N_{\rm local}&=\sum_{k=1}^KN_{J_k},\\
+N_{\rm calls}=N_{\rm clean}&=\sum_{k=1}^KN_{J_k}P_k(O_k,\mathcal F_{k-1}),\\
+N_{\rm native}&=Kt.
+\end{aligned}
+\tag{36}
+$$
+
+清洁数计旗标输入，字面替换数另计如下。$N_{\max}=\max_{I_n}N_j$、$\overline N=\sum_jw_jN_j$ 时，最坏上界依次为 $KN_{\max}$、$KN_{\max}Q_\phi$、$Kt$。只用实际条件 $p_ow_j$，无须时间独立性，即得
+
+$$
+\mathbb EN_{\rm copies}=K\overline N,\qquad
+\mathbb EN_{\rm calls}=\overline N\sum_{k=1}^K
+\mathbb E\left[\sum_op_oP_k(o,\mathcal F_{k-1})\right].
+\tag{37}
+$$
+
+证明是先在抽 $O,J$ 前条件化，再使用与 $j$ 无关的选择。若选择依赖 $j$，改为 $\sum_k\mathbb E\sum_{o,j}p_ow_jN_jP_{k,j}(o,h)$。固定平稳选择则还原为 $K\overline N M_\phi\mathbb E_pm(O)$。只知过程 TV 的实现必须用实际律求期望，或为有界总费用加上其值域宽度乘 $\Delta$ 的转移项，不能代入理想期望。若实际装置服从路径上限，上限仍有效。逻辑调用有界不保证实际获取／运行费用可积；条目、校准和参考费用的可积性是尚未提供的额外输入。
+
+[原有限消费者的完整费用](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fixed-radius-score)在本时域逐次保留，具体如下。
+
+- $N_j\le8j^2/(r_*^2\epsilon_j)+2$、$Q_j\le2(N_j+j)$。设置位总数 $\sum_k\log_2Q_{J_k}$；每批两个各 $\lceil\log_2(k_J+1)\rceil$ 位的计数器、$N_J$ 次计数更新及一枚输出硬币，共 $K$ 枚。静态表至多 $\sum_{I_n}Q_j(k_j+1)^2$ 个概率、$2\sum_{I_n}Q_j$ 个轴，共同生产日程有 $M_\phi$ 项。代数概率有有限表达式，校准位复杂度未给。
+- 分母 $2^D$ 的最近二进有理舍入每枚输出用 $D$ 枚公平位，符号均值误差至多 $2^{-D}$，计入 $\nu$；舍入后不宣称精确单 Fourier 模。可选衰减的保留／替换硬币另计。持续参考例用一枚跨次位，新鲜配置例每批另用一枚配置位；自适应例还用实际 $9/10$ 或 $1/10$ 符号硬币。其校准和随机位费用仍须给出。
+- 原旋子和路线每批用 $3+1$ 枚公平位，至多一枚核平局硬币。完整原 $O$ 抽样器和可能非二进有理 $J$ 抽签各有声明费用；有限逻辑硬币数不是它们的有限最坏随机位或运行时间保证。
+- 每份生产初始化信号、探针并用 $P$ 个清洁输入。$P>0$ 时复用旗标需一次初始准备及 $P-1$ 次无条件替换；清洁归还再加一次；$P=0$ 无旗标。流式生产测量并迹掉旧旗标，至多需三枚生产比特，含原生探针为 $t+3$ 枚数据比特，装置、参考及经典空间另计。先存输出需 $N_J$ 枚输出比特，保留全部扩张可占 $N_J(P+2)$ 枚、原生探针另计；这是不同记忆模型。再次反馈的浴须认证，永久弃用的浴可丢弃。
+- 经典空间保留设置、谐波、路线、旋子、符号、猜测及生产循环记录；设置索引为 $\lceil\log_2Q_J\rceil$ 位；循环计数器为 $\lceil\log_2B_\phi\rceil$ 和 $\lceil\log_2M_\phi\rceil$ 位，谐波标签为 $\lceil\log_2|I_n|\rceil$ 位。Pell 整数为 $O(\log(1/\delta_\phi))$ 位，两端点评分计数另用 $O(\log(K+1))$ 位及已知实系数的表示／证书。条目与精度证书长度无一致上界；任意自适应策略或旁观证书可能须保存各记录长度之和，流式评分计数不能代替完整历史。静态表、工作寄存器、保留记录和复用记忆分别计费。
+- 在声明的串行时钟上，调用／清洁输入项为 $\sum_kN_{J_k}P_k(O_k,h)(\tau_U+\tau_E)$，另加信号／探针初始化、所需旗标归还、末端对齐、局部读数、计数、硬币、原生制备／探测和事后评分。$C_{\rm occ},C_{\rm select},C_{\rm sample},C_{\rm cal},C_{\rm reference}$ 按实际取得和维持支付；只有认证可复用才共享。固定耦合与信号转动的分解替代完整调用时钟，不重复相加。另行执行原生骨架则每份计 $3m$ 地址或原始弧时钟的 $2\pi m/w$，两者为替代计时，不能替额外联合操作计费；正对数时钟不能为负重叠弧计时。
+
+源误差保持为
+
+$$
+d_\ell\le d_{0,\ell}+P(o)(e_{\rm flag}+\nu_{\rm gate}+2d_P)+d_{f,\ell}.
+\tag{38}
+$$
+
+这是[原信道误差证明](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fixed-radius-score)的旁观有效初态／旗标／门／对齐合同：$\|W_P-W_{\widetilde P}\|\le2d_P$，酉共轭差、收缩和三角不等式给逐次和。真乘积的张量伸缩及密度因子迹范数一给 $\Gamma_j\le\min(1,\sum_{\ell=1}^{N_j}d_\ell)$；复用量子记忆须有联合／旁观证据，不能只用单份边缘。原 iid 分配 $d_{0,\ell}+d_{f,\ell}\le\zeta/(2N_{\max})$、$e_{\rm flag}+\nu_{\rm gate}+2d_P\le\zeta/(2N_{\max}Q_\phi)$ 仍给 $d_\ell\le\zeta/N_{\max}$，取得证书的装置费用另计。
+
+全时域须累加同一 $K$ 内每次计费的基本误差，包括全部 $N_JP_k$ 次调用及相关读出、抽样、参考操作。$M$ 次使用各误差至多 $e$，只给 $\Delta\le\min(1,e_0+Me)$；单份边缘或单批返回不够。已有[局部替换证明](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary)由被替换系统矩阵单位展开给 $(\operatorname{id}\otimes\mathcal R_0)(\omega_{AE})=\operatorname{Tr}_E\omega_{AE}\otimes|0\rangle\langle0|$，其中 $\mathcal R_0(A)=\operatorname{Tr}(A)|0\rangle\langle0|$。它精确解耦该端口，却不重置另一个相关参考。
+
+<a id="conditional-li-boundaries"></a>
+
+有限原质量穷尽在任何精度极限之前由式 (11) 完成。固定 $n,b,t,A,v_j$，在指定历史逐点 $y_{k,j}(o,h)\to C_j(o)$，由 $|y_{k,j}|\le1/(2gv_j)$、有限活动集和支配收敛得完整条件均值收敛，端点恒等式再给二阶矩与方差收敛。实际均值和 $g\lambda_n$ 均在 $[c-R,c+R]$，后者用式 (5) 的 $|g\lambda_n-c|\le gS_n/(2A)\le R$；平方差故给 $|\operatorname{Var}X-\operatorname{Var}X_{\rm ideal}|\le2R|\mathbb EX-g\lambda_n|$。历史律随参数移动时，分别命名历史上的逐点极限不给积分或一致结论，须用明确时域平均预算或过程证书。
+
+- $K=1$ 已包含且无未来交叉项；$K=0$ 没有平均结论。
+- 恰在 $n=1,b=1/2$ 活动集为空：归一化与 $d_1/p_o=1/(2A)$ 给 $\lambda_1=1/(2A)$，用常数 $X=g/(2A)$，无需抽签、生产、原生猜测或方差。$R>0$ 的公式无须使用。
+- $t=1$ 时 $P_a=I,D_1=0,g_1=0$，零原生目标用零评分，不除以 $g_1$，此程序不给李估计。
+- $n=1,b\ne1/2$ 只用一阶；$b=1/2,n\ge2$ 只略去零顶阶系数。活动 $v_j=0$ 不能求逆；任意小正 $v_j$ 允许，但半径和费用随之增加。负可见度可先反号，$|v|>1$ 不是符号可见度。只略零系数，不略不便条目或失败。
+- 理想逐条目目标为零，不迫使每次收益或有偏条件均值为零。始终保留 $C_j$，不按相位事后改成 $|C_j|$。零相位是无限高度极限，不是有限解析条目。
+- 混合读数要求已知正半径下界及正有限容差。半径零的输入与相位无关，有限效应在此连续，故包含零或无正下界的趋零半径时，一致谐波误差不能小于一。$r_*=1$ 属于不同的纯态接口，有限非空非混叠生产输出半径小于一；$\epsilon_j=0$ 或零角容差不在此有限保证内。
+- 没有同时对所有 $n,t$ 的一致断言，不从量子生产者返回推出新鲜经典抽样，也不从逻辑操作数推出物理运行时间或硬件加速。
+
+实际原生张量端口、相位固定的联合耦合／联合 READ、参考获取与维护、条件经典随机性及无界高度记录获取，仍是已有来源中明确的 `MODEL` 义务。尚无装置证明本页的实际历史校准或全记忆时域比较；这些有限统计结果与记忆边界并不以该物理实例化已经完成为前提。

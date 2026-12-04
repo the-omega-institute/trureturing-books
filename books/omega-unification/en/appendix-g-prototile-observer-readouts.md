@@ -30,9 +30,22 @@ A single fixed monomial setting $T$ can still be ambiguous at full rank. Write $
 
 <a id="mirror-arc-qomega-uniform-half-gate"></a>
 
-Give the self-dual reading $\kappa^*=1/2$ an operational meaning. Require the same invertible rational linear gate $A$ to satisfy $\kappa(x,Ax)=1/2$ on every nonzero rational ray. Put $q=x^\top x,\ h=x^\top Ax,\ k=x^\top A^\top Ax$. The requirement gives the polynomial identity $2h^2=qk$. In dimension $n\ge2$, the positive definite $q$ has no rational linear factor, so it is irreducible. Hence $q$ divides $h$ and $h=\lambda q$. Polarization gives $A+A^\top=2\lambda I$ and $A^\top A=2\lambda^2I$. All solutions thus have the form $A=\lambda(I+J)$ with $\lambda\in\mathbb Q^\times,\ J^\top=-J,\ J^2=-I$. Substitution proves the converse.
+The self-dual reading $\kappa^*=1/2$ gives an operational question. Can a single invertible rational matrix send every nonzero rational ray to a ray with squared overlap exactly one half?
 
-Such gates exist exactly in even dimension. Diagonal blocks of rational planar quarter-turns give $J$, whereas every odd-dimensional skew matrix has zero determinant. After two steps $A^2=2\lambda^2J$, so the output is orthogonal to the starting ray. For example, $[1:0]\to[1:1]\to[0:1]$. With a positive lift and short-arc interpolation the two segments trace the same oriented arc as the direct quarter-turn. Length and transport agree, as does duration at the same speed. Requiring a midpoint orthogonal to both endpoints instead gives two complete quarter-circle edges and doubles the length. The eight-mode cell admits the all-rays gate. Extending the $65$-dimensional rectangular clock to $66$ dimensions suffices if this gate is also required on every state. The fidelity reading supplies a gate specification. A gravitational interpretation requires a dynamical law. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407542713)
+::: {.theorem #thm-ou-rational-half-fidelity-law title="Gates of half fidelity on every rational input" lean="D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization"}
+Equip a nonempty finite rational coordinate space with the ordinary dot product and choose a coordinate $o$. For a rational square matrix $A$, set $r_A(x)=(x\cdot Ax,\|Ax\|^2)$ and write $H_A(x)$ for $2(x\cdot Ax)^2=\|x\|^2\|Ax\|^2$. The following four statements hold.
+
+1. For invertible $A$, every rational $x$ satisfies $H_A(x)$ if and only if there are $\lambda\in\mathbb Q\setminus\{0\}$ and a rational matrix $J$ with $A=\lambda(I+J)$, $J^\top=-J$ and $J^2=-I$.
+2. Choose any total ordering of the coordinates and put $\ell=A_{oo}$. For any $A$, the identity $H_A$ holds on every $e_i$ and every $e_i+t e_j$ with $i<j$ and $t\in\{1,-1,2\}$ if and only if the following three identities hold simultaneously, namely $A+A^\top=2\ell I$, $A^\top A=2\ell^2I$, and $r_A(x)=(\ell\|x\|^2,2\ell^2\|x\|^2)$ for every rational $x$.
+3. If $A$ is invertible and every rational input satisfies $H_A$, then $x\cdot A^2x=0$ for every rational $x$, and $A^4=-4(A_{oo})^4I$.
+4. There exists an invertible rational matrix satisfying $H_A$ on every rational input if and only if the dimension is even.
+:::
+
+::: proof
+Each axis test relates the squared norm of its column to the diagonal entry of that column. The three slopes in each coordinate plane force the two corresponding diagonal entries of $A$ to agree and give zero off-diagonal entries in both its symmetric part and its column Gram matrix. This gives the three identities in the second clause. Invertibility implies $\ell\ne0$, so $J=A/\ell-I$ is skew and squares to $-I$. Substitution gives the converse on all inputs. Applying the gate twice gives $A^2=2\ell^2J$ and hence orthogonality to the input. Squaring again gives the fourth power. An odd-dimensional skew matrix has zero determinant. In even dimensions, planar quarter-turns on diagonal blocks construct $J$. The full proof is checked by the Lean kernel.
+:::
+
+For example, $[1:0]\to[1:1]\to[0:1]$. With a positive lift and short-arc interpolation the two segments trace the same oriented arc as the direct quarter-turn. Length and transport agree, as does duration at the same speed. Requiring a midpoint orthogonal to both endpoints instead gives two complete quarter-circle edges and doubles the length. The eight-mode cell admits the all-rays gate. Extending the $65$-dimensional rectangular clock to $66$ dimensions suffices if this gate is also required on every state. The fidelity reading supplies a gate specification. A gravitational interpretation requires a dynamical law. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407542713)
 
 <a id="mirror-arc-qomega-native-half-gap"></a>
 

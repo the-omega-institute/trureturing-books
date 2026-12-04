@@ -15578,6 +15578,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization": {
+      "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
+      "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelity.characterization",
+      "kind": "theorem",
+      "statement_id": "sha256:50616cd44630b681df7720edb30ccae913d8e1b898106a7821d2dfae4f12267b",
+      "line": 301,
+      "signature": "theorem characterization : HalfFidelityLaw (quadraticProbe (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Orthogonality/RationalSixAxisCover.rational_six_axis_open_cover": {
       "module": "D5/S3/Geometry/Orthogonality/RationalSixAxisCover",
       "name": "D5.S3.Geometry.Orthogonality.RationalSixAxisCover.rational_six_axis_open_cover",
@@ -18354,6 +18367,32 @@
       "line": 214,
       "signature": "public theorem mixed_gram_ratio_gap_eq_iff_overlaps (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) : let N",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_purity",
+      "kind": "theorem",
+      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
+      "line": 144,
+      "signature": "theorem two_sheet_purity (r : ℚ) (M : State) (k : ℕ) : let N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.uniform_gate_twirl": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.uniform_gate_twirl",
+      "kind": "theorem",
+      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
+      "line": 42,
+      "signature": "theorem uniform_gate_twirl (X : Mat) : gateMean X = (X.trace / 4) • (1 : Mat)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ]
     },

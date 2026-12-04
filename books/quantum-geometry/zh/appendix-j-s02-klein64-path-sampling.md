@@ -33,6 +33,10 @@ $$
 
 若各拍强度预定，则 $m_j=1$，故须 $L=3\cdot2^k-2$ 份。取只占两个对角槽的纯化，振幅正比于 $x,y>0$。第 $j$ 拍的振幅正比于 $x^{2^j},y^{2^j}$。把交付的末帧也测一次，整批成功且全部读数同在第一槽或同在第二槽的概率之比就是 $(x/y)^{2L}$。若至多用 $n$ 份，把两事件的概率乘以 $(x^2+y^2)^n$，得到两个 $2n$ 次齐次多项式 $f_0,f_1$。由 $y^{2L}f_0=x^{2L}f_1$，非零的 $f_0$ 须被 $x^{2L}$ 整除，故 $n\ge L$。两拍时，预定强度需 $10$ 份。若首拍保留部分相干，其地址可在两种不同的次拍强度之间作选择，则 $m_2=2$，须 $18$ 份。一般反馈树上，不同有效序列的帧范数平方两两互素，每个可达序列都给共同成功概率的多项式带来相应的次数下界。[固定强度的两槽推导](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7419786676) · [一般反馈树的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7420232067)
 
+备足最小批次，一次成功的机会有多大？以预定强度的两拍为例，三帧共用十份输入。记 $s_j=\|P_j\|_F^2$。在这个最小批次上，每台精确仪器的成功概率都是 $\gamma s_1s_2^2$，常数 $\gamma$ 与输入无关。单槽纯化 $B=E_{00}$ 给出 $s_1=s_2=1$。八槽平坦纯化 $B_0=I/\sqrt8$ 则给出 $s_1=1/8$、$s_2=1/8^3$，故它的成功率只有单槽的 $1/8^7$。[最小批次上的成功概率](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423397791)
+
+若可保存已成功的帧和读数，就能沿已走到的地址只重试当前制备，直至交付完整记录与末帧。设 $T$ 为总共调用初始纯化源的次数，要求在每个实输入上几乎必然交付。考虑 $B_0$ 附近的小对角扰动，第 $j$ 拍的振幅正比于各对角元的 $2^j$ 次方。沿单位切向将一槽调高、另一槽调低，读数分布的导数放大 $2^j$ 倍，Fisher 信息便放大 $4^j$ 倍。把 $k$ 个地址和末帧的一次读数相加，得到 $\mathbb E_{B_0}T\ge\sum_{j=1}^k4^j+4^k$。沿实际地址路径用先导测量选择滤波器，能在保留率只取 $0,1$ 时达到同一量级。因此在深度 $k$ 的二值反馈树上，最坏输入的最优期望调用数为 $\Theta(4^k)$。允许中间保留率时，已证的一般界为 $\Omega(4^k)$ 和 $O(32^k)$，其间的最优增长率仍开放。[对角灵敏度与下界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423588634) · [沿实际路径的上界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423412366)
+
 ## 保留精确的对角读数
 
 以下手工推导固定实验资源。每次尝试最多取得 $n$ 份**原始态** $R$ 的独立拷贝，允许联合测量，并要求每个输入、每一拍的接受率都至少为同一常数 $a>0$。拒绝后可用新拷贝重新尝试。各拍独立使用随机数和制备，设备可读取拍号与保留率，跨拍不保存测量结果。比较的是各拍接受后输出的路径分布，用总变差 $\sup_A|\Pr(A)-\widetilde{\Pr}(A)|$ 衡量。
@@ -74,11 +78,44 @@ $$
 
 将此式用于等幅态，并用其逐胞概率界，得 $|\operatorname{tr}(G_aG_b)-p|\le C'_d(s^2+e_U)$。所以对任意态，实际未归一化的块权重与 $p|R_{ab}|^2$ 相差至多 $C''_d(s^2+e_U)$。对两个非负向量归一化，其总变差至多为未归一化的 $\ell^1$ 差除以第一个向量的总和。本处该总和是输出纯度，至少为 $1/(dh)$。对 $d^2$ 个块求和即得所述上界。
 
-**两种误差分别能达到什么量级？** 令 $|-\rangle=(|0\rangle-|1\rangle)/\sqrt2$，以 $W_t=\exp(it|-\rangle\langle-|)$ 共轭并附加纯子态。等幅态完全不变，最大基态误差是 $1-\cos^4(t/2)$。输入 $(|0\rangle+i|1\rangle)/\sqrt2$ 时，纯态的平方模地址律在行上的边缘分布就是基底布居。第零行事件的概率差绝对值为 $|\sin t|/2$。小 $t$ 时它与基态误差的平方根同阶。另一方面，取 $(1-\lambda)R+\lambda\operatorname{diag}(R)$ 再附加纯子态。所有基态读数完全精确，$\lambda$ 从零增至一时，等幅态误差连续地从零走到 $1-1/d$。所以对每个足够小的 $e_U$ 都能使该态的误差恰为 $e_U$。在满足同一对预算的信道中分别取这两组例子，取两条下界的较大者，即得与上界同阶的下界。[双误差的推导与数值见证](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7421108132)
+**两种误差分别能达到什么量级？** 令 $|-\rangle=(|0\rangle-|1\rangle)/\sqrt2$，以 $W_t=\exp(it|-\rangle\langle-|)$ 共轭并附加纯子态。等幅态完全不变，最大基态误差是 $1-\cos^4(t/2)$。输入 $(|0\rangle+i|1\rangle)/\sqrt2$ 时，纯态的平方模地址律在行上的边缘分布就是基底布居。第零行事件的概率差绝对值为 $|\sin t|/2$。小 $t$ 时它与基态误差的平方根同阶。另一方面，取 $(1-\lambda)R+\lambda\operatorname{diag}(R)$ 再附加纯子态。所有基态读数完全精确，$\lambda$ 从零增至一时，等幅态误差连续地从零走到 $1-1/d$。所以对每个足够小的 $e_U$ 都能使该态的误差恰为 $e_U$。在满足同一对预算的信道中分别取这两组例子，取两条下界的较大者，即得与上界同阶的下界。[双误差的推导与数值见证](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7421108132) · [九设置误差界的形式化请求](https://github.com/the-omega-institute/trureturing-requests/issues/1479)
 
 **实验需要多少次信道调用？** 预先选定独立制备的九种探针，每次取得一份 $16$ 维量子输出。区分全部母胞读数精确与某个输入误差至少为 $\delta$，当 $0<\delta$ 足够小、两类错判概率各至多 $0<\alpha\le1/4$ 时，所需调用数的量级是 $\delta^{-2}\log(1/\alpha)$。对九个输出分别测量四比特 Pauli 基，由样本均值重建矩阵并作 Frobenius 最近密度矩阵投影。Pauli 系数个数固定，由 Hoeffding 不等式与联合界，用常数倍的上述次数，就能以概率至少 $1-\alpha$ 把九个 Frobenius 误差都控制在 $c\delta$ 以内。对任一输出 $\sigma$ 写 $V=\sigma/\|\sigma\|_F$，因 $\|\sigma\|_F\ge1/\sqrt{16}$，归一化映射是 $2\sqrt{16}$-Lipschitz 的。对基态 $i$，将 $V$ 的 $(i,i)$ 块置零后的范数就是 $\sqrt{E_\Phi(|i\rangle\langle i|)}$。等幅态的误差也有同一 Lipschitz 常数，因为两个单位矩阵向量的块平方范数分布的总变差至多为它们的 Frobenius 距离。取足够小的 $c$，用上界中的常数 $C$，便能以阈值 $\delta/(2C)$ 对估计的 $\sqrt{e_B}+e_U$ 作出判别。[Pauli 测量与投影最小二乘层析](https://arxiv.org/abs/1809.11162)
 
 为证此数量级必要，比较恒等信道附加纯子态与上面的 $W_t$ 旋转附加同一子态。取 $|\sin t|/2=\delta$ 且 $t=O(\delta)$。在每个允许的探针上，两种纯输出的重叠模至少为 $\cos(t/2)$。对任意预定的 $N$ 次乘积输入，两种联合输出的迹距离至多 $\sqrt{1-\cos^{2N}(t/2)}$。最终即使允许集体测量，两种错判各至多 $\alpha$ 仍要求迹距离至少为 $1-2\alpha$。于是 $N\ge\log(1/[4\alpha(1-\alpha)])/[-2\log\cos(t/2)]$，给出同阶下界。
+
+**第八个基态为何值得另测？** 在完全精确的概率下，只取七个基态和一个等幅态，八种预定纯态设置就已足够。若这七个基态完全准确，而等幅态的母胞分布误差至多为 $e$，这组特定设置能保证的最坏全态误差为 $\Theta(e^{1/4})$。上面的九设置估计说明，补测第八个基态且它也完全准确时，最坏误差降至 $\Theta(e)$。两处比较的都是母胞分布的总变差。
+
+设 $m$ 是省略的标签，把 Stinespring 等距嵌入的子槽与环境联合振幅写成矩阵，用 Frobenius 范数度量。七个精确基态只能留在各自的母标签，于是 $V|i\rangle=|i\rangle u_i$（$i\ne m$），而 $V|m\rangle=\sum_a|a\rangle w_a$。有 $\|u_i\|_F=1$ 和 $\langle u_i,w_i\rangle_F=0$。等幅输入的各行振幅略去 $1/\sqrt d$ 后为 $X_i=u_i+w_i$、$X_m=w_m$。沿用 $H_a=X_a^*X_a$，上面的逐胞估计给出 $\|H_a-H_b\|_F\le2d\sqrt e$。差矩阵的秩至多为 $2h$，且 $\sum_a\operatorname{tr}(H_a)=d$。对每个已测标签，将其迹与平均迹比较，就有 $\|w_i\|_F^2=\operatorname{tr}(H_i)-1\le2d\sqrt{2he}$。在 $e=0$ 时漏测的基态也必留在母标签 $m$，原九态精确判据遂适用。
+
+对一般输入，用 $R_{ab}X_aX_b^*$ 近似输出块 $Y_{ab}(R)$。唯一可能错位的输入是 $m$，每个错位因子 $w_i$ 的范数均为 $O_{d,h}(e^{1/4})$。主对角振幅与 $X_a$ 也至多相差同一量，且 $\sum_{ij}|R_{ij}|\le d$。因此块的范数误差及其平方范数误差均为 $O_{d,h}(e^{1/4})$。等幅读数又给出 $|\|X_aX_b^*\|_F^2-p|\le d^2e$，其中 $p$ 是等幅输出的纯度。用输出纯度下界 $1/(dh)$ 归一化，即得四次根上界。
+
+精确检验所需的八种设置也是最少的。少于八个预定纯态都包含在某个非零真子空间 $S$ 中。按 $S\oplus S^\perp$ 捏合并附固定纯子态，保持所有这些探针，却将跨两个子空间的叠加纯态送成混态。在全态都精确的受控幺正表示中，若子态恒为同一纯态，每个受控幺正只能在占用的子射线之间引入相位，母态因而按对角幺正共轭并保持纯度。这就排除了较少设置的可能。[精确最小性推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7421583728)
+
+下面的等距嵌入说明四次根确实能达到。以 $m=7$，把实二向量 $x$ 表示为子槽与环境的联合向量 $x_1|00\rangle+x_2|11\rangle$。取 $H=\operatorname{diag}(4/5,1/5)$、$K=\operatorname{diag}(-1/3,4/3)$，故 $\operatorname{tr}(HK)=0$ 且 $\operatorname{tr}K=1$。令 $s_0=1$、$s_m=-1$，其余 $s_a=0$。对小 $t>0$，令 $x_a$ 的分量为 $H+s_at^2K$ 对角元的正平方根。取 $n_0=(-x_{0,2},x_{0,1})$，$f=(t^2x_0+tn_0)/(1+t^2)$。因 $\|x_0\|^2=1+t^2$，有 $\|f\|^2=x_0\cdot f=t^2$。将 $|0\rangle$ 送到 $|0\rangle(x_0-f)$，将 $|m\rangle$ 送到 $|0\rangle f+|m\rangle x_m$，其余 $|i\rangle$ 送到 $|i\rangle x_i$。这些像两两正交、范数为一。丢弃环境后，七个基态的母胞分布完全精确。
+
+等幅输入的行 Gram 矩阵为 $H+s_at^2K$。因 $\sum_a s_a=0$，归一化母胞概率恰为 $[\,\operatorname{tr}(H^2)+s_as_bt^4\operatorname{tr}(K^2)\,]/[d^2\operatorname{tr}(H^2)]$。只有四格偏离均匀律，总变差为 $e=25t^4/288$。将等幅输入的第 $m$ 个相位反转，理想母胞律仍均匀。第零行的振幅变为 $x_0-2f$，故其 Gram 矩阵在 $t=0$ 处的导数为 $D=\operatorname{diag}(8/5,-8/5)$，其余行的一阶导数为零。写 $L=\operatorname{tr}(HD)=24/25$，$h_0=\operatorname{tr}(H^2)=17/25$。第零行概率的分子 $\sum_b\operatorname{tr}(H_0H_b)$ 与总归一化分母在零点的导数分别为 $(d+1)L$ 和 $2dL$。该行概率与 $1/d$ 的差为 $(21/136)t+O(t^2)$，单独这一行事件就给出匹配的下界。[精确见证与独立核对](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7421908041)
+
+**用这八种输入读出完整量子输出，需要多少次调用？** 仍区分全态精确与某态误差至少 $\delta$，预先独立制备这八种输入，反复使用同一无记忆信道。两类错判各至多 $\alpha\le1/4$ 时，对充分小的 $\delta>0$，所需调用数为 $\Theta(\delta^{-4}\log(1/\alpha))$。实验可直接测量输出的母标签布居。记 $p$ 为七个基态中测到错误母标签的最大普通概率，$u$ 为等幅输入上各母标签布居与 $1/d$ 的最大差的绝对值，$q$ 为此输入的母胞平方模读数总变差。全态精确时三者均为零。
+
+沿用行振幅 $B_{ai}$，每个已测输入 $i$ 有 $\sum_{a\ne i}\|B_{ai}\|_F^2\le p$。对已测行 $i$，写 $D_i=B_{ii}$、$w_i=B_{im}$、$F_i=\sum_{j\ne i,m}B_{ij}$，则 $\|D_i\|_F^2\ge1-p$ 且 $\|F_i\|_F\le(d-2)\sqrt p$。输入列 $i,m$ 正交，将其余行的内积用柯西–施瓦茨估计，得 $|\langle D_i,w_i\rangle_F|\le\sqrt p$。展开 $\|D_i+w_i+F_i\|_F^2=d\Pr(i\mid+)$，得 $\|w_i\|_F^2\le du+p+C_d\sqrt p$。因此每个错位因子的范数均至多 $C_d(p^{1/4}+\sqrt u)$。用前述块近似与等幅态逐胞误差界再归一化，得到全态误差至多 $C_{d,h}(p^{1/4}+\sqrt u+q)$。
+
+对七个基态分别测母标签，见到一次错标即拒绝。若 $p>c\delta^4$，每个设置取 $O(\delta^{-4}\log(1/\alpha))$ 次调用就可将漏检概率压到 $\alpha/2$。对等幅输入用前述 Pauli 层析把 Frobenius 误差控制在 $c'\delta^2$ 以内，失败概率至多 $\alpha/2$。布居是输出的线性函数，平方模读数有上面的 Lipschitz 界，因此可将 $u,q$ 的估计与常数倍 $\delta^2$ 的阈值比较。适当选择小常数，使通过时 $p^{1/4}+\sqrt u+q<\delta/C_{d,h}$，即得上界。
+
+**换一组八种纯态，能否达到九设置的检验效率？** 预先固定一张至多含八种纯态的列表，随后减小容许误差 $\delta$。若列表不张成八维空间，前述子空间捏合在所有探针上产生与恒等信道相同的完整输出。若列表只给出计算基的重排和相位变换，则在计算基上捏合也无法被察觉。其余情形中列表必为一组基。选取其中一个不沿计算坐标轴的探针，令 $L$ 为沿其余基向量向它作的投影。因此 $L^2=L$，列表中每个探针 $v$ 满足 $Lv=\ell v$，$\ell=0$ 或 $1$。$L$ 的矩阵有非零的非对角元。构造下界的常数及充分小的 $\delta$ 范围都允许依赖这张固定列表。
+
+引入两个可读的子标签 $s$。令 $\lambda=(2/3,1/3)$、$k=(1,-2)$、$\mu=\sum_s\lambda_s k_s^2=2$，以及
+
+$$
+ B=(I+\mu t^2L^*L)^{-1/2},\qquad A_s=\sqrt{\lambda_s}(I+ik_stL)B,\qquad
+ \Phi_t(R)=\sum_s A_s R A_s^*\otimes |s\rangle\langle s|.
+$$
+
+因 $\sum_s\lambda_s k_s=0$，有 $\sum_s A_s^*A_s=I$，而 $\Phi_0(R)=R\otimes\operatorname{diag}(\lambda)$ 精确保持母胞律。对列表中的单位特征向量 $v$ 有 $Bv=v+O_L(t^2)$。在净化的环境中对第 $s$ 个分量乘相位 $e^{-ik_st\ell}$，可使该分量与 $\sqrt{\lambda_s}v$ 只差 $O_L(t^2)$。两个单位净化向量的内积实部因此至少为 $1-C_Lt^4$。取 $N$ 次预定乘积输入，丢弃净化环境后，两种完整输出的迹距离至多 $\sqrt{1-(1-C_Lt^4)^{2N}}$。
+
+为找出一条明显不同的母胞读数，对纯态 $\psi$ 写 $p_a=|\psi_a|^2$ 及 $g_a=-2\operatorname{Im}(\bar\psi_a(L\psi)_a)$。第 $s$ 支内去掉 $\sqrt{\lambda_s}$ 的振幅给出未归一化布居 $p_{s,a}=p_a+tk_sg_a+O_L(t^2)$。母胞 $(a,b)$ 的平方权重为 $\sum_s\lambda_s^2p_{s,a}p_{s,b}$。先对 $b$ 求和再除以总权重，第 $a$ 行概率在 $t=0$ 的导数为 $\frac25(g_a-p_a\sum_b g_b)$，其中 $2/5=\sum_s\lambda_s^2k_s/\sum_s\lambda_s^2$。取 $L_{ab}\ne0$ 且 $a\ne b$，置 $\psi_a=\rho$、$\psi_b=e^{i\varphi}\sqrt{1-\rho^2}$，其余分量为零。选 $\varphi$ 使 $\operatorname{Im}(L_{ab}e^{i\varphi})=|L_{ab}|$。此时 $g_a=-2\rho |L_{ab}|+O_L(\rho^2)$ 而 $p_a\sum_b g_b=O_L(\rho^2)$。固定充分小的正 $\rho$ 即得非零导数。特别地，对七个基态加等幅态取 $L=(\sum_a|a\rangle)\langle m|$。将等幅输入的第 $m$ 个相位改为 $i$，有 $g_a=-2/d$（$a\ne m$）、$g_m=0$，第 $m$ 行导数正是 $7/80$。
+
+取 $t$ 为 $\delta$ 的适当固定倍数，上述输入就有至少 $\delta$ 的误差。若两类错判各至多 $\alpha$，两种联合输出的迹距离须至少为 $1-2\alpha$。代入净化重叠界，得到对每张这样的固定列表均须 $\Omega_L(\delta^{-4}\log(1/\alpha))$ 次调用。前述七个基态加等幅态达到了这一阶，而能以 $\delta^{-2}\log(1/\alpha)$ 阶调用数检验的预定纯态设置数最少为九。[固定列表下界与独立核对](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423500378)
 
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
 
