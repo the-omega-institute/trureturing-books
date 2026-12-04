@@ -382,7 +382,7 @@ $$
 
 对于 $t\ge0$，$f^{(d)}(t)=2\Gamma(d+3/2)\sqrt{t}/\sqrt{\pi}$，零点也满足该式。令 $Y=\sum_{i=1}^L p_i^2 X_i$，其中 $X_i$ 为相互独立、速率为 $1$ 的指数变量。有理乘积是 $Q_p(u)=\mathbb E[e^{-Y/u^2}]$。沿半轴积分 $1-Q_p(u)$ 给出 $M(p)=(2/\sqrt{\pi})\mathbb E[\sqrt Y]$。径向换元将这个矩分成伽马矩与单纯形平均。节点可以任意重合或取零。$L=1$ 时单纯形积分在唯一节点求值，得 $|p_1|$。将所得 $M(p)$ 乘以上文的 $2\binom{n+L-1}{L}$，即得零求值深度的一阶项。 [单纯形公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral) · [Carl de Boor，*Divided Differences*（2005），式 (52)](https://arxiv.org/pdf/math/0502036v1)
 
-**变化深度下任意有限间距的二次系数。** 固定非负整数 $m$ 和间距数 $L\ge1$，令 $a=1-x>0$。对核 $G_a(s)=(1+s)^{-2}(a+s)^{-m}$，取带符号的余项 $R_j$ 与系数 $C_j(a)=R_j(a,0)$，使
+**变化深度下任意有限间距的二次系数。** 固定非负整数 $m$ 和间距数 $L\ge1$，令 $a=1-x>0$。在 $s\ge0$ 上，对核 $G_a(s)=(1+s)^{-2}(a+s)^{-m}$ 取带符号的余项 $R_j$ 与系数 $C_j(a)=R_j(a,0)$，使
 $$
 G_a(s)=\sum_{j<L}(-s)^j C_j(a)+(-s)^L R_L(a,s),
 \qquad C_L(a)-R_L(a,s)=sR_{L+1}(a,s).

@@ -384,7 +384,7 @@ $$
 
 For $t\ge0$, the derivative is $f^{(d)}(t)=2\Gamma(d+3/2)\sqrt{t}/\sqrt{\pi}$, including at zero. For $Y=\sum_{i=1}^L p_i^2 X_i$, where the $X_i$ are independent rate-one exponentials, the rational product is $Q_p(u)=\mathbb E[e^{-Y/u^2}]$. Integrating $1-Q_p(u)$ gives $M(p)=(2/\sqrt{\pi})\mathbb E[\sqrt Y]$. The radial change of variables separates this moment into a Gamma moment and a simplex average. The squared knots may coincide or vanish. For $L=1$, the simplex integral evaluates at the sole knot and gives $|p_1|$. Multiplying this value of $M(p)$ by $2\binom{n+L-1}{L}$ gives the first-order term at zero depth. [Simplex formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral) · [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1)
 
-**The quadratic coefficient for arbitrary finite gaps at moving depth.** Fix a nonnegative integer $m$ and a gap count $L\ge1$, and put $a=1-x>0$. For the kernel $G_a(s)=(1+s)^{-2}(a+s)^{-m}$, let $R_j$ be the signed remainder and $C_j(a)=R_j(a,0)$, so that
+**The quadratic coefficient for arbitrary finite gaps at moving depth.** Fix a nonnegative integer $m$ and a gap count $L\ge1$, and put $a=1-x>0$. For the kernel $G_a(s)=(1+s)^{-2}(a+s)^{-m}$ on $s\ge0$, let $R_j$ be the signed remainder and $C_j(a)=R_j(a,0)$, so that
 $$
 G_a(s)=\sum_{j<L}(-s)^j C_j(a)+(-s)^L R_L(a,s),
 \qquad C_L(a)-R_L(a,s)=sR_{L+1}(a,s).
