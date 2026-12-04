@@ -453,6 +453,8 @@ $$
 
 `ARGUED` 取误差上限 $7\pi/(2Z_T)$。三份计数的分布相同要求消去一次和三次余弦矩，五份计数还要求消去五次。一次矩的目标为零时，归一化的三次和五次抵消量 $(z_3,z_5)$ 在极限中须满足 $|z_5|\le 1-z_3^2$。由[显式公式](#clock-ou-native-rectangle-prime-slopes)得到此处的目标 $z_j=(2^j-1/[2^j(2^{4j}-1)])/(7j)$。两个目标约为 $0.38095$ 和 $0.91429$，各自都小于一，但 $z_3^2+z_5\approx1.05941$。因此 $T$ 充分大时，三份计数可完全重合，五份计数仍能分辨路线。使五份计数重合的最小误差上限乘以 $Z_T/\pi$ 趋于 $3.68273\ldots$。[素数幂校准与计数证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332242932)
 
+<a id="ou-waist-six-click-sign-compression"></a> 在等长腰面路线的六次点击实验中，计数和有向标签给出一个符号位。两路具有相同正相位矩 $m=\mathbb E\cos(4\pi d)$ 时，此位保留单组的全部总变差。当允许制备的矩下确界 $m_0>0$ 时，两组的相同位串已可能支持相反的最优判决。在 $m_0\downarrow0$、$nm_0^2\to\lambda\in(0,\infty)$ 的极限，达到相同最坏判错率所需的独立组数 $n$ 用完整读数可少约 29%。[制备、似然比与样本数推导](appendix-a-waist-design-corrections.md#ou-waist-six-click-repeated-test)
+
 也可以用一次交换实验辨认中点是否重抽纵坐标。两臂各走两种闭路一次，顺序相反，所以总钟时相等。两种闭路各自的钟时不同，产生的半程点击概率为 $p$。在共享半程参考、独立重抽概率为 $r$ 且仪器无额外相位漂移时，完整交换的点击概率为 $2r p(1-p)$。一旦 $0<p<1$，这两个读数便确定 $r$。 [交换两半程后测量中点重抽概率](appendix-g-native-phase-readouts.md#ou-midpoint-ordinate-redraw-echo)
 
 两段交换得到 $\mathbb E\cos(t(X-Y))$，故它在平稳转移与时间反向之间取同一值。比较两种三段回波可以辨向。在前三对零点构成的循环转移算例中，第三段独立重抽，两种设置的理想点击概率相差超过 $0.025$。 [三段回波能辨认平稳转移的方向吗？](appendix-g-native-phase-readouts.md#ou-midpoint-stationary-direction-echo)
@@ -849,9 +851,7 @@ $$
 
 固定处于量程内部的 $g,m$，令 $x=\log m/g$。逆钟时展开为 $T_m=4Kx+2Kx^3/(3N^2)+O(N^{-4})$。增益为一时，三个适当计时的回程即可在 $\log 23$ 两侧取样，而 $\log29>\pi$，任何回程次数都达不到这个延迟。这个边界来自仪器采用的主转角读出。 [经典 RH 的冻结声明](https://github.com/the-omega-institute/trureturing/blob/8a5f3e72049ce3567c5f61062104bf531ddaeecd/D5/S3/Zeros/GRH.lean#L18)
 
-<a id="clock-ou-finite-loop-orientation-loss"></a>
-
-`MODEL / ARGUED` 净转角还能读出回路朝向造成的损失。设 $U=N\arctan(\sinh(T/(4KN)))\le\pi$，使累计角度保持在主转角量程内。在同一标架中，记第 $j$ 圈的实测转角为 $\beta_j$，前 $j$ 圈拼接后的净转角为 $\alpha_j$，取 $\alpha_0=0$。令 $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$。由三角不等式，各 $\delta_j$ 均非负，它们之和为 $\sum_j\beta_j-\alpha_N\le U-\alpha_N$。因此各圈的钟时分配和三角形形状也可占用同一份总亏量。
+<a id="clock-ou-finite-loop-orientation-loss"></a> `MODEL / ARGUED` 净转角还能读出回路朝向造成的损失。设 $U=N\arctan(\sinh(T/(4KN)))\le\pi$，使累计角度保持在主转角量程内。在同一标架中，记第 $j$ 圈的实测转角为 $\beta_j$，前 $j$ 圈拼接后的净转角为 $\alpha_j$，取 $\alpha_0=0$。令 $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$。由三角不等式，各 $\delta_j$ 均非负，它们之和为 $\sum_j\beta_j-\alpha_N\le U-\alpha_N$。因此各圈的钟时分配和三角形形状也可占用同一份总亏量。
 
 若 $\alpha_{j-1}>0$，记此前各圈之积的有向转轴为 $u$，下一圈的有向转轴为 $v$。在同一标架中，它们的加权偏离由三个转角精确给出，
 $$
