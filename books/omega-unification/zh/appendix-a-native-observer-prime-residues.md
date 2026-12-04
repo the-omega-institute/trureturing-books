@@ -321,3 +321,74 @@ $$
 可能的 $\log Q$ 位于对数中心区间与选定窗口的 Minkowski 差，外加固定长度的扩张。以 $\log2$ 为网格步长，分别用总跨度和各扩张窗口的总长度估计，得到 $O(R_*)$ 个区间。冻结模块 `D5.S3.Zeros.GRH` 中的 `riemannHypothesis` 提供 `ConjectureMachines.Semantics.Riemann.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le` 的 RH 前提。扣除素数幂后有 $\vartheta(x)=x+O(\sqrt{x}\log^2 x)$。分部求和给出对数区间 $[z,z+\delta]$ 上 $(\log p)/p$ 之和为 $\delta+O((1+z^2)e^{-z/2})$。由于 $J$ 与 $W^{-1}$ 都受 $L$ 的多项式所界，故 $H_2(\mathcal P)\ll BW$。指数误差也可吸收，从而得到所列窗口估计。
 
 例如取 $J=\lfloor\sqrt L\rfloor$，每个区间长 $L^{-1}$，左端点为 $\sqrt L+j$，其中整数 $0\le j<J$。同一 $\vartheta$ 估计保证每个区间内都有素数的对数。此时 $B\asymp\sqrt L$、$R_*\ll\sqrt L$ 且 $W\asymp L^{-1/2}$。在 $UL\ll(\log L)^{1+\kappa}$ 下，这些分散窗口的贡献为 $O(V_LL^{-1/4}(\log L)^{1+\kappa})=o(V_L)$。
+
+#### 对长因子的均方取联合平均
+
+在 RH 下，Montgomery 的单位带内定理足以对整个对数范围中的长因子均方取平均。按重数计零点。取一个支撑在 $(-1,1)$ 的光滑测试函数，由非负且非零的光滑函数与其反射卷积得到。其 Fourier 变换非负，且在原点附近有正下界。用此函数测试 Montgomery 的加权配对统计，得到
+$$
+ \sum_{\substack{0<\gamma,\gamma'\le H\\|\gamma-\gamma'|\le c/\log H}}
+ m_\gamma m_{\gamma'}\ll H\log H ,
+$$
+其中 $c>0$ 固定。所计配对的权 $4/(4+(\gamma-\gamma')^2)$ 有正下界。测试只用已证频带内的 Dirac 质量和密度 $|\alpha|$。[Montgomery 单位带内定理](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+令 $s=c_0/T$，其中 $c_0>0$ 足够小且固定。对 $y\in[0,3L]$，中心乘法增量的零点项除以 $e^{y/2}$ 后，除整体符号外为
+$$
+ A_T(y)=\sum_\gamma m_\gamma e^{i\gamma y}
+          \frac{e^{s(1/2+i\gamma)}-e^{-s(1/2+i\gamma)}}{1/2+i\gamma}.
+$$
+其平方积分为 $O(L^2/T)$。对上端为 $H$ 且系数为 $O(H^{-1})$ 的高度段，用宽度 $O(L)$ 的光滑函数控制 $[0,3L]$。其 Fourier 核为 $O(L(1+L|\gamma-\gamma'|)^{-2})$。把高度按长度 $1/L$ 分箱，记各箱带重数计数为 $n_j$。借助 $(1+|j-k|)^{-2}$ 的可求和性，核的总贡献至多 $O(LH^{-2}\sum_j n_j^2)$。再把每箱分为至多 $O(1+\log H/L)$ 个长度不超过 $c/\log H$ 的小箱。近配对界给出 $\sum_j n_j^2\ll (1+\log H/L)H\log H$。两个高度符号分别应用此界，再用 $L^2$ 三角不等式合并。到 $T$ 的首段系数为 $O(T^{-1})$，之后二进制高度段取 $H=2^kT$，系数为 $O(H^{-1})$。对各段的平方根求和得到 $O(L/\sqrt T)$，同时证明级数在 $L^2$ 中收敛。
+
+记 $B_Q(t)=\sum_{Q\le n<2Q}\Lambda(n)n^{-it}$，其中二进制区间互不相交，且 $T e^W/L^4\ll Q\ll T^2L^C e^{-W}$。则
+$$
+ \sum_Q\frac1Q\int_{\mathbb R}w(t/T)|B_Q(t)|^2\,dt\ll TL^2 .
+$$
+把有号测度 $d\psi(e^y)-e^y\,dy$ 限制到每个 $y=\log n$ 区间，再与 $\mathbf1_{[-s,s]}$ 卷积。在 $|t|\le3T$，Fourier 乘子的模为 $\gg T^{-1}$，故 Plancherel 损失 $O(T^2)$。远离每盒的两个端点时，增量除以 $e^{y/2}$ 为 $-A_T(y)$ 加可忽略的平凡零点项。除以 $Q$ 后，互不相交的内部合计花费 $O(T^2\int_0^{3L}|A_T(y)|^2dy)$。每个裁切端点的宽度为 $O(T^{-1})$，计入所有整数后质量为 $O(L(1+Q/T))$，故每盒端点花费 $O(L^2(T/Q+1+Q/T))$，可对指定区间求和。恢复到 $B_Q$ 的密度项变换为 $O(Q/(1+|t|))$。在有效高度区间 $a_0T/2\le t\le2T$，除以 $Q$ 后贡献 $O(Q/(a_0T))$。因 $W/\log L\to\infty$，这些贡献总和为 $O(TL^2)$。有效高度区间外的 Gevrey 尾吸收平凡多项式界，其中包括 Plancherel 比较之外的 $|t|>3T$。
+
+对每个长盒 $Q$ 联合处理所有原中心。在中心 $x_m$，令 $M_m=x_m/Q$，并取 $M_m$ 固定常数倍区间内属于 $\mathcal P$ 的短素数。该区间覆盖 $K$ 支撑内的所有乘积。令 $R_{mQ}$ 为其短因子权绝对值的上界。对角项由素数上界给出 $O(M_m/\log M_m)$。不同中心之间，前面的混合近频估计给出 $O(M_m e^{-cW})$，在 $M_n/M_m$ 及其倒数有 $L$ 的固定幂界时一致成立。计入 $x_m^{-1/2}x_n^{-1/2}$ 后，近频项只带来 $Q^{-1}e^{-cW}$ 乘以 $L$ 的一个幂。对加权系数 $|a_m|R_{mQ}$ 的乘积使用 $2uv\le u^2+v^2$，指数衰减可吸收中心个数和 $\log M_m$。因此短因子的加权均方为
+$$
+ O\!\left(\frac{T}{Q}\sum_m \frac{|a_m|^2R_{mQ}^2}{\log M_m}\right),
+$$
+其中只对短素数区间非空的中心求和。计入高度积分的 $1/T$，依次在高度和 $Q$ 上用 Cauchy–Schwarz，算术和的界为
+$$
+ O\!\left(L\left(\sum_m |a_m|^2\sum_Q \frac{R_{mQ}^2}{\log M_m}\right)^{1/2}\right).
+$$
+全中心带的对数宽度为 $O(\log L)$，所以 $\sigma_{\rm all}^2=\sum_m|a_m|^2\ll(\log L)^2/L^3$。对 $h_{mp}-h_0(p)$ 使用一阶导数界，得到 $R_{mQ}\ll L^{-1}(\log L)^C$。固定 $m$ 时，二进制 $Q$ 给出 $\sum_Q1/\log M_m=O(\log L)$。算术侧的差为 $O(L^{-3/2}(\log L)^{C'})=o(\log L/L)$。转回零点侧后，只需保留 $j=0$ 的乘积即可达到 $o(T\log L/L)$ 的精度。
+
+实际保留区间的中点乘子为 $\eta(u)=\widehat\phi(hu)$。它的上确界和总变差均为 $O(1)$，因为区间内 $|h\widehat\phi'(hu)|$ 的积分为 $O(hU)$。额外乘以一致有界变差的截断也保持此界。对实数 $v$，Dirichlet 积分给出 $\sin(vu)/u$ 在任意正区间上的原函数一致界。分部积分即得 $\int_{u_0}^U\eta(u)\sin(vu)\,du/u$ 一致有界。用和差正弦恒等式得 $|\partial_a c_\eta|+|\partial_b c_\eta|\ll1$，再由 $c_\eta(0,b)=0$ 得 $|c_\eta(a,b)|\ll a$。由连续性，$u_0=0$ 时同样成立。
+
+因此，在原中心带 $T^2/L^4\le x_m\le T^2L^{2-\epsilon}$ 内，保持原移位时可删除 $\log p\le Z$，其中 $Z=o(\sqrt L)$，$0<\epsilon<2$ 固定。已有的小端估计在此中心带删除 $\log p\le W=(\log L)^2$。对 $W$ 以上的部分，在全带 $T^2/L^4\le x_m\le T^2L^C$ 内，中点界给出 $R_{mQ}\ll\log M_m/L$。固定 $m$ 时，有贡献的二进制盒满足 $\sum_Q\log M_m=O(Z^2)$。算术和因而为 $O(Z\log L/L^{3/2})$，按原归一化给出 $o(V_L)$。剩余 $j=0$ 乘积的有号实部使用实际中心和原乘子。
+
+同一界也适用于小端以外的平移区间。对 $Z\le\log p\le Z+H$，其中 $W\le Z$、$Z+H\le L-W$，每个固定中心只有 $O(H+1)$ 个非空长因子盒，且其中 $\log M_m\ll Z+H$。取 $R_{mQ}\ll\log M_m/L$，归一化贡献为
+$$
+ O\!\left(V_L\sqrt{\frac{(Z+H)(H+1)}{L}}\right).
+$$
+例如 $Z=L^{2/3}$、$H=L^{1/6}$ 给出 $O(V_LL^{-1/12})$，而且该非空区间位于小端删除范围之外。估计保留实际中心、方位系数和原移位。尚需控制更宽的中间区间或它们的有号总和。
+
+#### 所选短素数的加权质量
+
+设 $L=\log T$，$V_L=L^{-2}\log L$。使用原始中心 $x_m$、角系数 $a_m$、有向核及实际截断乘子 $\eta$。对固定的短素数集 $\mathcal P$，假设 $e^W\le p\le T e^{-W}$，其中 $W/\log L\to\infty$、$W=o(L)$。记 $H_2(\mathcal P)=\sum_{p\in\mathcal P}(\log p)^2/p$。对每个固定 $N>0$，物理贡献满足
+$$
+ |E_\eta|\ll V_L\sqrt{H_2(\mathcal P)/L}+O_N(L^{-N}).
+$$
+有向零点统计满足 $|Z_\eta|\ll (T\log L/L)\sqrt{H_2(\mathcal P)/L}+O_N(TL^{-N})$。
+
+使用长因子转移中的系数 $h_{mp}=c_\eta(\log p,\log(x_m/p))/\log(x_m/p)$。如前所述，实际截断乘子的总变差有界，故 $|c_\eta(a,b)|\ll a$，从而 $|h_{mp}|\ll(\log p)/L$。在核的支撑上把中点系数替换成 $h_{mp}\log q$，使用已有的 $O_N(L^{-N})$ 误差。对每个绝对二进长素数区间 $[Q,2Q)$，置
+$$
+ F_Q(t)=\sum_m \frac{a_m}{\sqrt{x_m}}\sum_{p\in\mathcal P_m(Q)}h_{mp}e^{it\log(x_m/p)},\qquad
+ G_Q(t)=\sum_{Q\le q<2Q\atop q\ {\rm prime}}(\log q)q^{-it},
+$$
+其中 $\mathcal P_m(Q)$ 为所选集合与 $[x_m e^{-A/T}/(2Q),x_m e^{A/T}/Q]$ 的交集。在上述误差内，算术包为 $T^{-1}\sum_Q\int w(t/T)F_Q(t)G_Q(t)\,dt$。
+
+记 $\|f\|_w^2=\int w(t/T)|f(t)|^2dt$。在 $Q\|F_Q\|_w^2$ 的对角项中，固定 $(m,p)$ 只能出现在有界数目的区间内，因为可用 $\log Q$ 的跨度为 $\log 2+2A/T$。在这些区间内 $Q/x_m\ll1/p$。对所有区间求和，对角项为 $O(TL^{-2}\sigma_{\rm all}^2 H_2(\mathcal P))$。这些随中心而变的素数区间，其尺度比受 $L$ 的固定幂控制，故原有混合中心估计仍适用。结合 $|h_{mp}|\ll1$，求和并吸收 $O(L)$ 个区间和其他多项式因子后，非对角项为 $O(T\sigma_{\rm all}^2e^{-cW})$。故以 $Q$ 加权的短因子均方和为 $O(TL^{-2}\sigma_{\rm all}^2(H_2(\mathcal P)+e^{-c'W}))$。
+
+平均长因子估计给出 $\sum_Q Q^{-1}\|G_Q\|_w^2\ll TL^2$。从 $\Lambda$ 改为素数时，素数幂部分逐点为 $O(\sqrt Q)$，除以 $Q$ 后每个区间贡献 $O(T)$，合计 $O(TL)$。对两个带权均方和使用柯西不等式，复数算术包得到 $O(\sigma_{\rm all}\sqrt{H_2(\mathcal P)})+O_N(L^{-N})$。代入 $\sigma_{\rm all}^2\ll(\log L)^2/L^3$，再用原始归一化 $T/(\pi N(T))$ 和有向长因子转移，即得两个估计。
+
+同一计算还允许每个中心有自己的短素数集 $\mathcal P_m$，每个集合遵守共同的素数范围，且与长素数无关。分别对实际集合使用对角估计，非对角项仍用所在区间的混合中心计数。所得物理界为
+$$
+ |E_\eta|\ll L^{-1}\left(\sum_m |a_m|^2 H_2(\mathcal P_m)\right)^{1/2}+O_N(L^{-N}).
+$$
+长因子转移对中心与短素数逐项估计，故同样适用于这些集合的和。
+
+冻结模块 `D5.S3.Zeros.GRH` 中的 `riemannHypothesis` 提供 `ConjectureMachines.Semantics.Riemann.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le` 的 RH 前提。扣除素数幂后有 $\vartheta(x)=x+O(\sqrt x\log^2 x)$。分部求和得到，对数区间 $[z,z+\delta]$ 上 $(\log p)/p$ 之和为 $\delta+O((1+z^2)e^{-z/2})$。
+
+固定 $\delta>0$。取 $J=\lfloor L/3\rfloor$ 个互不相交的窗口，每个宽 $L^{-1-\delta}$，左端点为 $L/3+j$，其中 $0\le j<J$。其对应的素数尺度从 $T^{1/3}$ 分散到 $T^{2/3}$。上述估计给出每个窗口内的正素数质量，并有 $H_2(\mathcal P)\ll L^{1-\delta}$。这些窗口的总物理贡献为 $O(V_LL^{-\delta/2})$。

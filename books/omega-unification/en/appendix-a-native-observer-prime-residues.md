@@ -321,3 +321,74 @@ Here each bin uses the long-prime mean square $O(TQL^2)$ and the exact two-sine 
 The possible $\log Q$ lie in the Minkowski difference of the log-center interval and the selected windows, enlarged by a fixed constant. Counting the grid of spacing $\log2$ gives $O(R_*)$ bins, using either the whole span or the sum of the enlarged window lengths. The frozen theorem `riemannHypothesis` in `D5.S3.Zeros.GRH` supplies the RH hypothesis of `ConjectureMachines.Semantics.Riemann.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le`. Removing prime powers gives $\vartheta(x)=x+O(\sqrt{x}\log^2 x)$. Partial summation shows that the sum of $(\log p)/p$ over a log interval $[z,z+\delta]$ is $\delta+O((1+z^2)e^{-z/2})$. Consequently $H_2(\mathcal P)\ll BW$, since $J$ and $W^{-1}$ are polynomial in $L$. The exponential error is absorbed as well, giving the claimed window bound.
 
 For example, take $J=\lfloor\sqrt L\rfloor$ disjoint intervals of length $L^{-1}$ starting at $\sqrt L+j$ for integers $0\le j<J$. Each contains the logarithm of a prime by the same $\vartheta$ estimate. Here $B\asymp\sqrt L$, $R_*\ll\sqrt L$, and $W\asymp L^{-1/2}$. This dispersed selection contributes $O(V_LL^{-1/4}(\log L)^{1+\kappa})=o(V_L)$ when $UL\ll(\log L)^{1+\kappa}$.
+
+#### Averaging the long-factor mean squares
+
+Montgomery's restricted-band theorem under RH suffices to average the long-factor squares over the full logarithmic range. Count zeros with multiplicity. Choose a smooth function supported in $(-1,1)$ that is the convolution of a nonzero nonnegative smooth function with its reflection. Its Fourier transform is nonnegative and bounded away from zero near the origin. Testing Montgomery's weighted pair statistic against this function gives
+$$
+ \sum_{\substack{0<\gamma,\gamma'\le H\\|\gamma-\gamma'|\le c/\log H}}
+ m_\gamma m_{\gamma'}\ll H\log H
+$$
+for a fixed $c>0$. The factor $4/(4+(\gamma-\gamma')^2)$ is bounded below on the counted pairs. The test uses the Dirac mass and the density $|\alpha|$ inside the proved band. [Montgomery's restricted-band theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+Put $s=c_0/T$ for a fixed sufficiently small $c_0>0$. For $y\in[0,3L]$ the zero term of the centered multiplicative increment, divided by $e^{y/2}$, is up to sign
+$$
+ A_T(y)=\sum_\gamma m_\gamma e^{i\gamma y}
+          \frac{e^{s(1/2+i\gamma)}-e^{-s(1/2+i\gamma)}}{1/2+i\gamma}.
+$$
+Its squared integral is $O(L^2/T)$. For a height block bounded by $H$ with coefficients $O(H^{-1})$, majorize $[0,3L]$ by a smooth bump of width $O(L)$. Its Fourier kernel is $O(L(1+L|\gamma-\gamma'|)^{-2})$. Group ordinates in bins of length $1/L$. If $n_j$ are the multiplicity counts, summing the kernel costs at most $O(LH^{-2}\sum_j n_j^2)$ by the summability of $(1+|j-k|)^{-2}$. Split each bin further into at most $O(1+\log H/L)$ intervals of length at most $c/\log H$. The close-pair bound gives $\sum_j n_j^2\ll (1+\log H/L)H\log H$. This argument applies to each sign, with the two signs joined by the triangle inequality in $L^2$. The first height block up to $T$ has coefficients $O(T^{-1})$. For the remaining dyadic blocks the coefficients are $O(H^{-1})$ with $H=2^kT$. Summing the square roots gives $O(L/\sqrt T)$ and justifies the series in $L^2$.
+
+Let $B_Q(t)=\sum_{Q\le n<2Q}\Lambda(n)n^{-it}$ for disjoint dyadic intervals with $T e^W/L^4\ll Q\ll T^2L^C e^{-W}$. Then
+$$
+ \sum_Q\frac1Q\int_{\mathbb R}w(t/T)|B_Q(t)|^2\,dt\ll TL^2 .
+$$
+To prove this, restrict the signed measure $d\psi(e^y)-e^y\,dy$ to each interval in $y=\log n$ and convolve with $\mathbf1_{[-s,s]}$. The Fourier multiplier has modulus $\gg T^{-1}$ on $|t|\le3T$, so Plancherel costs $O(T^2)$. Away from the two ends of a box, the increment divided by $e^{y/2}$ is $-A_T(y)$ plus the negligible trivial-zero term. After division by $Q$, the disjoint interiors therefore cost $O(T^2\int_0^{3L}|A_T(y)|^2dy)$. Each clipped end has width $O(T^{-1})$ and mass $O(L(1+Q/T))$ by counting all integers. Its total cost per box is $O(L^2(T/Q+1+Q/T))$, summable over the indicated boxes. The density term restored in $B_Q$ has transform $O(Q/(1+|t|))$. On the effective height range $a_0T/2\le t\le2T$ it contributes $O(Q/(a_0T))$ after division by $Q$. Summing these costs is $O(TL^2)$ since $W/\log L\to\infty$. The Gevrey tails outside this height range, including $|t|>3T$ in the Plancherel comparison, absorb the trivial polynomial bounds.
+
+For a long box $Q$, keep all original centers together. At center $x_m$, put $M_m=x_m/Q$ and retain the short primes in a fixed constant-factor interval about $M_m$, intersected with $\mathcal P$. This covers all products supported by $K$. Let $R_{mQ}$ bound the absolute short weight on that interval. The diagonal short count is $O(M_m/\log M_m)$ by the elementary prime upper bound. For distinct centers, the mixed collision estimate above gives $O(M_m e^{-cW})$, uniformly when $M_n/M_m$ is a fixed power of $L$ in either direction. After the factors $x_m^{-1/2}x_n^{-1/2}$, this costs $Q^{-1}e^{-cW}$ times a power of $L$. Use $2uv\le u^2+v^2$ on the products of the weighted coefficients $|a_m|R_{mQ}$ and absorb the polynomial number of centers and the factor $\log M_m$ in that exponential. Thus the weighted short square is bounded by
+$$
+ O\!\left(\frac{T}{Q}\sum_m \frac{|a_m|^2R_{mQ}^2}{\log M_m}\right),
+$$
+where the sum runs over nonempty short intervals. Cauchy–Schwarz in height and then in $Q$, including the factor $1/T$ from the height integral, bounds the arithmetic packet by
+$$
+ O\!\left(L\left(\sum_m |a_m|^2\sum_Q \frac{R_{mQ}^2}{\log M_m}\right)^{1/2}\right).
+$$
+The full center band has logarithmic width $O(\log L)$, so $\sigma_{\rm all}^2=\sum_m|a_m|^2\ll(\log L)^2/L^3$. Using the first derivative bound for $h_{mp}-h_0(p)$ gives $R_{mQ}\ll L^{-1}(\log L)^C$. For each $m$, the dyadic $Q$ give $\sum_Q1/\log M_m=O(\log L)$. The difference is $O(L^{-3/2}(\log L)^{C'})=o(\log L/L)$ on the arithmetic side. Transferring back, only the $j=0$ product is needed at precision $o(T\log L/L)$.
+
+The actual retained midpoint multiplier is $\eta(u)=\widehat\phi(hu)$ on its interval. Its supremum and total variation are $O(1)$, since the integral of $|h\widehat\phi'(hu)|$ there is $O(hU)$. The same bound holds with an additional cutoff of uniformly bounded variation. For real $v$, the primitive of $\sin(vu)/u$ on a positive interval is uniformly bounded by the Dirichlet integral. Integration by parts therefore bounds $\int_{u_0}^U\eta(u)\sin(vu)\,du/u$ uniformly. The sum-and-difference sine identities give $|\partial_a c_\eta|+|\partial_b c_\eta|\ll1$, and $c_\eta(0,b)=0$ gives $|c_\eta(a,b)|\ll a$. These formulas also hold at $u_0=0$ by continuity.
+
+The original retained shifts admit deletion of $\log p\le Z$ for every $Z=o(\sqrt L)$ on $T^2/L^4\le x_m\le T^2L^{2-\epsilon}$, with fixed $0<\epsilon<2$. On this band the established small-end estimate removes $\log p\le W=(\log L)^2$. For the part above $W$, in the full band $T^2/L^4\le x_m\le T^2L^C$, the midpoint bound gives $R_{mQ}\ll\log M_m/L$, and for each $m$ the sum of $\log M_m$ over contributing dyadic boxes is $O(Z^2)$. The arithmetic packet is therefore $O(Z\log L/L^{3/2})$, which contributes $o(V_L)$ after the original normalization. The remaining signed real part of the $j=0$ product uses the actual centers and the original multiplier.
+
+The same bound also treats translated bands beyond the small end. On $Z\le\log p\le Z+H$, with $W\le Z$ and $Z+H\le L-W$, each fixed center has $O(H+1)$ nonempty long boxes and $\log M_m\ll Z+H$ there. With $R_{mQ}\ll\log M_m/L$, the normalized contribution is
+$$
+ O\!\left(V_L\sqrt{\frac{(Z+H)(H+1)}{L}}\right).
+$$
+For example, $Z=L^{2/3}$ and $H=L^{1/6}$ give $O(V_LL^{-1/12})$ on a nonempty band beyond the small-end deletion. The actual centers, azimuthal coefficients and retained shifts enter the estimate. The remaining open bound must control wider intermediate ranges or their signed aggregate.
+
+#### The weighted mass of selected short primes
+
+Let $L=\log T$ and $V_L=L^{-2}\log L$. Use the original centers $x_m$, angular coefficients $a_m$, directed kernel, and retained midpoint multiplier $\eta$. For a fixed selection $\mathcal P$ of short primes with $e^W\le p\le T e^{-W}$, where $W/\log L\to\infty$ and $W=o(L)$, write $H_2(\mathcal P)=\sum_{p\in\mathcal P}(\log p)^2/p$. The physical contribution satisfies
+$$
+ |E_\eta|\ll V_L\sqrt{H_2(\mathcal P)/L}+O_N(L^{-N})
+$$
+for every fixed $N>0$. The directed zero statistic satisfies $|Z_\eta|\ll (T\log L/L)\sqrt{H_2(\mathcal P)/L}+O_N(TL^{-N})$.
+
+Use the long-factor transfer's coefficient $h_{mp}=c_\eta(\log p,\log(x_m/p))/\log(x_m/p)$. The bounded variation of the actual retained multiplier gives $|c_\eta(a,b)|\ll a$, as above, so $|h_{mp}|\ll(\log p)/L$. Replace the midpoint coefficient on the support of the kernel by $h_{mp}\log q$, with the already estimated $O_N(L^{-N})$ packet error. For each absolute dyadic long bin $[Q,2Q)$ put
+$$
+ F_Q(t)=\sum_m \frac{a_m}{\sqrt{x_m}}\sum_{p\in\mathcal P_m(Q)}h_{mp}e^{it\log(x_m/p)},\qquad
+ G_Q(t)=\sum_{Q\le q<2Q\atop q\ {\rm prime}}(\log q)q^{-it},
+$$
+where $\mathcal P_m(Q)$ intersects the selection with $[x_m e^{-A/T}/(2Q),x_m e^{A/T}/Q]$. The packet is $T^{-1}\sum_Q\int w(t/T)F_Q(t)G_Q(t)\,dt$ up to that error.
+
+Write $\|f\|_w^2=\int w(t/T)|f(t)|^2dt$. On the diagonal of $Q\|F_Q\|_w^2$, each fixed pair $(m,p)$ occurs in boundedly many bins, since the allowable $\log Q$ span $\log 2+2A/T$. In each such bin $Q/x_m\ll1/p$. The total diagonal over bins is therefore $O(TL^{-2}\sigma_{\rm all}^2 H_2(\mathcal P))$. The mixed-center estimate applies uniformly to these center-dependent prime intervals, since their scale ratios are bounded by powers of $L$. With $|h_{mp}|\ll1$ it costs $O(T\sigma_{\rm all}^2 e^{-cW})$ after summing the $O(L)$ bins and absorbing powers of $L$. Hence the sum of the short-factor squares, weighted by $Q$, is $O(TL^{-2}\sigma_{\rm all}^2(H_2(\mathcal P)+e^{-c'W}))$.
+
+The averaged long-factor estimate gives $\sum_Q Q^{-1}\|G_Q\|_w^2\ll TL^2$. In passing from $\Lambda$ to primes, the prime-power part is $O(\sqrt Q)$ pointwise and costs $O(T)$ per bin after division by $Q$, hence $O(TL)$ in total. Applying Cauchy–Schwarz to the two weighted sums of squares bounds the complex packet by $O(\sigma_{\rm all}\sqrt{H_2(\mathcal P)})+O_N(L^{-N})$. Apply $\sigma_{\rm all}^2\ll(\log L)^2/L^3$, the original $T/(\pi N(T))$ normalization, and the directed long-factor transfer. These give the two stated estimates.
+
+The same calculation allows a separate set $\mathcal P_m$ at each center, with the common prime bounds and independent of the long prime. Apply the diagonal estimate to each actual set and use the mixed-pair count for their ambient intervals. The resulting physical bound is
+$$
+ |E_\eta|\ll L^{-1}\left(\sum_m |a_m|^2 H_2(\mathcal P_m)\right)^{1/2}+O_N(L^{-N}).
+$$
+The long-factor transfer applies to the sum with these sets because its estimates hold termwise in the center and short prime.
+
+For the Chebyshev estimate, the frozen theorem `riemannHypothesis` in `D5.S3.Zeros.GRH` supplies the RH hypothesis of `ConjectureMachines.Semantics.Riemann.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le`. Removing prime powers gives $\vartheta(x)=x+O(\sqrt x\log^2 x)$. Partial summation gives mass $\delta+O((1+z^2)e^{-z/2})$ for the sum of $(\log p)/p$ over a log interval $[z,z+\delta]$.
+
+Fix $\delta>0$ and select primes whose logarithms lie in $J=\lfloor L/3\rfloor$ disjoint intervals of width $L^{-1-\delta}$, with left endpoints $L/3+j$ for $0\le j<J$. The intervals span the scales from $T^{1/3}$ to $T^{2/3}$. The Chebyshev estimate gives positive prime mass in each interval and $H_2(\mathcal P)\ll L^{1-\delta}$. Their total physical contribution is $O(V_LL^{-\delta/2})$.
