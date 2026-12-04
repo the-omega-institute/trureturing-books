@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4e827108d8f4fcb2fbca6bf185033fbbaf87930b",
-  "pinned_at": "2026-12-04T14:05:55Z",
+  "commit": "497dfde301a16bafa79f03c8b4316bd535108d73",
+  "pinned_at": "2026-12-04T15:22:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1847,6 +1847,58 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubicGapMass_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 348,
+      "signature": "theorem cubicGapMass_bound {L : ℕ} : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_fractional_moment": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubicGapMass_eq_fractional_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 219,
+      "signature": "theorem cubicGapMass_eq_fractional_moment (n : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_simplex_integral": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubicGapMass_eq_simplex_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 296,
+      "signature": "theorem cubicGapMass_eq_simplex_integral (n : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubic_quartic_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubic_quartic_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 383,
+      "signature": "theorem cubic_quartic_bound (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.early_threshold_derivative_pos": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.early_threshold_derivative_pos",
@@ -2007,7 +2059,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
       "kind": "theorem",
-      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
       "line": 547,
       "signature": "theorem depth_remainder_expansion (m : ℕ) : let R",
       "axioms": [
@@ -2020,7 +2072,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
       "kind": "theorem",
-      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
       "line": 489,
       "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J",
       "axioms": [
@@ -2033,7 +2085,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
       "line": 465,
       "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
       "axioms": [
@@ -2150,8 +2202,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexGapMass.mass_eq_simplex_integral",
       "kind": "theorem",
-      "statement_id": "sha256:aac3662dbf8b112af15725ad0948d949d35c91d715fa7b4e3d799127df32c667",
-      "line": 379,
+      "statement_id": "sha256:5ffe81b327325077ae5a4730ab52d4d325251e8804f56343489bf19a98d61493",
+      "line": 426,
       "signature": "theorem mass_eq_simplex_integral (n : ℕ) : let M",
       "axioms": [
         "Classical.choice",
