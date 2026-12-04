@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c7a67b64047cd1df1349d9c817197a0b54069757",
-  "pinned_at": "2026-12-04T16:08:39Z",
+  "commit": "2c3d54d03766411aea1aa0b43b5759c028db7c25",
+  "pinned_at": "2026-12-04T17:11:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1476,6 +1476,32 @@
       "line": 348,
       "signature": "theorem parity_conditioned_probability_form (k : ℕ) : ((∑ x, parityLaw (k + 1) (-1) x) = 1 ∧ (∑ x, parityLaw (k + 1) 1 x) = 1) ∧ (∀ A : Finset (Fin (k + 1)), A.Nonempty → A ≠ Finset.univ → (∑ x, parityLaw (k + 1) (-1) x * ((∏ i ∈ A, paritySign (x i)) : ℚ)) = 0 ∧ (∑ x, parityLaw (k + 1) 1 x * ((∏ i ∈ A, paritySign (x i)) : ℚ)) = 0) ∧ (∑ x, parityLaw (k + 1) (-1) x * ((∏ i : Fin (k + 1), paritySign (x i)) : ℚ)) = -1 ∧ (∑ x, parityLaw (k + 1) 1 x * ((∏ i : Fin (k + 1), paritySign (x i)) : ℚ)) = 1 ∧ (∀ A : Finset (Fin (k + 1)), A ≠ Finset.univ → ∀ y : Fin (k + 1) → Fin 2, parityMarginalMass (k + 1"
     },
+    "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation.degree_elevation": {
+      "module": "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation",
+      "name": "D5.S3.Analytic.SeriesInequalities.OccilBernsteinDegreeElevation.degree_elevation",
+      "kind": "theorem",
+      "statement_id": "sha256:b25c1dfc7769b440ceace9953e5c0f9ea3f47b4acfe6ee1ee88cd4483c6e7258",
+      "line": 50,
+      "signature": "theorem degree_elevation (n d : ℕ) (f : ℝ → ℝ) : B n f = realization (n + d) (fun k => elevate n d (fun i => f ((i : ℝ) / n)) k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation.factorial_moments": {
+      "module": "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation",
+      "name": "D5.S3.Analytic.SeriesInequalities.OccilBernsteinDegreeElevation.factorial_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:b25c1dfc7769b440ceace9953e5c0f9ea3f47b4acfe6ee1ee88cd4483c6e7258",
+      "line": 159,
+      "signature": "theorem factorial_moments (n d k : ℕ) (hk : k ≤ n + d) (hdegree : 2 ≤ n + d) : elevate n d (fun _ => 1) k = 1 ∧ elevate n d (fun i => i) k = (n : ℝ) * k / ((n : ℝ) + d) ∧ elevate n d (fun i => (i : ℝ) * ((i : ℝ) - 1)) k = (n : ℝ) * ((n : ℝ) - 1) * k * ((k : ℝ) - 1) / (((n : ℝ) + d) * ((n : ℝ) + d - 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualMultiplicityMoments.actual_multiplicity_moment",
@@ -2114,6 +2140,32 @@
       "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
       "line": 465,
       "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.higher_gap_recurrence",
+      "kind": "theorem",
+      "statement_id": "sha256:cef0f0f1b09554e2e20bb08fdb5d680ff1e31de18d5163d24609196306390810",
+      "line": 789,
+      "signature": "theorem higher_gap_recurrence (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.quartic_quintic_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:cef0f0f1b09554e2e20bb08fdb5d680ff1e31de18d5163d24609196306390810",
+      "line": 811,
+      "signature": "theorem quartic_quintic_correction (m : ℕ) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

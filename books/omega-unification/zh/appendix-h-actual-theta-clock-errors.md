@@ -340,3 +340,110 @@ $$
  2^{1-m}(L_b^m f)(x_0)\,a^\mathsf{T}R_i u .
 $$
 固定 $m$，取 $b\asymp h$ 与 $v\asymp h^2$，带符号路径差在原始单位中仍为 $h$ 阶。完整零点与完整素数增益相对于素数峰的偏差，提高到 $O_m(h^{2m+1})$。各项权重均由所示正条件延迟律实现。
+
+### 素数二峰处的带符号高度截断 {#ou-actual-signed-zero-landau-cutoff}
+
+在匹配尺度 $b=\beta\sqrt v$，令 $\beta$ 属于 $(0,\infty)$ 中一个固定紧区间，且 $m$ 固定。设 $R=H\sqrt v$，记
+$$
+ G_m(R,\beta)=\mathbb E\!\left[(1-\cos(\beta Z))^m{\bf1}_{\{|Z|\le R\}}\right],
+ \qquad Z\sim N(0,1).
+$$
+按重数计入上端点的有限高度带符号零点校准满足
+$$
+ \frac{(L_b^m R_{v,H})(\log 2)}{A_v}
+ =G_m(R,\beta)+O_m\!\big(\sqrt v\log(2+1/v)\big),
+$$
+对 $H\ge0$ 一致。以下常数允许依赖 $\beta$ 的紧区间。特别地，若 $H\sqrt v$ 趋于任意正的有限值，校准相对于 $A_v$ 保持正常数下界。以相同有限高度的恒等制备校准，原两条路径在 $v\asymp h^2$ 下的未归一化带符号读数差仍为 $h$ 阶。
+
+在 RH 下，对固定频率 $\log 2$ 使用 Landau 公式，得到
+$$
+ S(t)=\sum_{0<\gamma\le t}m_\gamma\cos(\gamma\log 2)
+     =-a t+E(t),
+ \qquad a=\frac{\log 2}{2\pi\sqrt2},\qquad E(t)=O(\log(2+t)).
+$$
+[Landau 固定频率公式，式（1）](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1) · [冻结的临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+令 $W(t)=e^{-vt^2/2}(1-\cos(bt))^m$。有限零点增益为 $-2\int_{(0,H]} W\,dS$。分部求和后主项为 $2a\int_0^H W(t)\,dt$，误差至多为
+$$
+ 2|E(H)W(H)|+2\int_0^H |E(t)W'(t)|\,dt .
+$$
+换元 $u=t\sqrt v$ 并除以 $A_v$，主项在正半轴上的系数为 $\sqrt{2/\pi}$。缩放权重由 $C_m e^{-u^2/2}$ 控制，其导数由 $C_m(1+u)e^{-u^2/2}$ 控制。积分和端点两项给出上述一致误差。
+
+若 $H\to\infty$ 且 $R\to0$，同一区间给出更精细的相对估计
+$$
+ \frac{(L_b^m R_{v,H})(\log 2)}{A_v}
+ =\frac{\sqrt{2/\pi}\,\beta^{2m}R^{2m+1}}{2^m(2m+1)}
+ \left[1+O_m\!\left(R^2+\frac{\log(2+H)}{H}\right)\right].
+$$
+在 $[0,H]$ 上，权重为 $2^{-m}(bt)^{2m}(1+O_m(R^2))$，导数的绝对值至多为 $C_m b^{2m}(t^{2m-1}+vt^{2m+1})$。故 Landau 余项的相对误差为 $O_m(\log(2+H)/H)$。有限校准仍为正，匹配几何下的原始路径差为 $hR^{2m+1}$ 阶。
+
+对 $R\ge1$，在 $(H,\infty)$ 上分部求和，得到完整零点与有限零点增益相对于峰值的差
+$$
+ \sqrt{\frac2\pi}\int_R^\infty e^{-u^2/2}(1-\cos(\beta u))^m\,du
+  +O_m\!\left(\sqrt v\,\log(2+H)e^{-R^2/2}\right).
+$$
+当 $u\ge R$，Landau 余项中的对数可由 $\log(2+H)+(u^2-R^2)/(2R^2)$ 控制。在导数积分中代换 $(u^2-R^2)/2$ 即得该界。主项为 $O_m(e^{-R^2/2}/R)$。因此 $H\sqrt v\to\infty$ 足以让有限截断恢复完整增益，相对误差为 $o(1)$。记 $\ell=\log(1/v)$，固定 $\varepsilon>0$，取 $R^2=2\ell-(1-\varepsilon)\log\ell$ 即得相对 $o(v)$。完整素数幂增益与完整零点增益之差相对于 $A_v$ 已为 $o(v)$。
+
+调节延时可进一步降低第二个截断高度。令 $\beta R\in2\pi\mathbb Z$，并使 $\beta$ 与任一给定正极限值仅相差 $O(R^{-1})$。在上端点之后，余弦权的 $m$ 次幂由 $C_m(u-R)^{2m}$ 控制，且 $e^{-u^2/2}\le e^{-R^2/2}e^{-R(u-R)}$。主项因此为 $O_m(e^{-R^2/2}R^{-(2m+1)})$。调节后的高度取
+$$
+ R^2=2\ell-(2m+1-\varepsilon)\log\ell
+$$
+即可在任意固定 $\varepsilon>0$ 下给出相对 $o(v)$。此范围内 Landau 余项为更小量。
+
+延时保持在紧的匹配范围时，系数 $2m+1$ 在上述对数阶上是尖锐的。在 $[R,R+1/R]$ 上，高斯权仍至少为 $e^{-R^2/2}$ 的常数倍。相位区间长度与 $1/R$ 同阶，其中至少固定比例与 $2\pi\mathbb Z$ 的距离不小于 $1/R$ 的常数倍。因而主尾项一致地至少为 $e^{-R^2/2}R^{-(2m+1)}$ 阶。若 $R^2=2\ell-\alpha\log\ell+O(1)$，Landau 尾项误差小于该下界。当 $\alpha\ge2m+1$ 时，该高度上的有限增益无法以相对 $o(v)$ 逼近完整素数幂增益。
+
+在过渡范围 $R^2=2\ell+O(\log\ell)$ 还可求尾项的最小首项系数。固定延时的极限 $\beta_*>0$，令 $d_R\in[-\pi,\pi]$ 为 $\beta R$ 模 $2\pi$ 的主相位，并设 $c_R=-Rd_R/\beta$。若 $c_R\to c$、$\beta\to\beta_*$，换元 $z=R(u-R)$ 后，上述主积分在乘 $\sqrt{2/\pi}$ 之前等价于
+$$
+ \frac{\beta_*^{2m}}{2^m}e^{-R^2/2}R^{-(2m+1)}
+ J_m(c),\qquad
+ J_m(c)=\int_0^\infty (z-c)^{2m}e^{-z}\,dz.
+$$
+在 $c_R$ 有界时，由 $e^{-z}$ 乘 $z$ 的固定多项式控制被积函数并取极限。若 $|c_R|\to\infty$，该积分除以 $e^{-R^2/2}R^{-(2m+1)}$ 后趋于无穷。在 $0\le z\le1$ 上，距最近 $2\pi$ 整数倍的距离至少为 $|d_R|-\beta/R$，比相位尺度 $R^{-1}$ 大出趋于无穷的倍数。
+
+严格凸的多项式 $J_m$ 有唯一极小点 $c_m>0$，满足 $\int_0^\infty (z-c_m)^{2m-1}e^{-z}\,dz=0$。分部积分给出 $J_m(c_m)=c_m^{2m}$。选 $\beta=2\pi k/(R+c_m/R)$，将 $k$ 舍入使 $\beta\to\beta_*$，即可达到这一系数。$m=1$ 时，最近的相位零点位于 $R+1/R$。该范围内 Landau 余项低于共同尾项尺度，故同一个最小系数适用于带符号有限高度的增益损失。
+
+### 在素数二峰内移动观测窗 {#ou-actual-signed-zero-moving-window}
+
+将公共观测窗的中心从 $\log2$ 移到 $\log2+\alpha\sqrt v$，使用同一正延时制备。在 $b=\beta\sqrt v$ 下，以 $A_v$ 计的有限零点增益变为
+$$
+ \mathbb E\!\left[(1-\cos(\beta Z))^m\cos(\alpha Z)
+                      {\bf1}_{\{|Z|\le R\}}\right]
+       +O_m\!\big(\sqrt v\log(2+1/v)\big).
+$$
+在 $\alpha,\beta$ 的紧范围内，误差及其对 $\alpha$ 的一阶导数均满足此界，对 $H\ge0$ 一致。用 $\log2$ 处的复 Landau 和，将 $e^{i\alpha t\sqrt v}$ 乘入分部求和的权重。对 $\alpha$ 求导引入一个因子 $u=t\sqrt v$。新的缩放权重及其导数仍由高斯乘固定多项式控制。
+
+完整素数幂与完整零点共有的极限增益是
+$$
+ F_m(\alpha,\beta)
+ =\mathbb E[(1-\cos(\beta Z))^m\cos(\alpha Z)]
+ =L_\beta^m e^{-\alpha^2/2}.
+$$
+对每个固定的 $\beta>0$，它恰有 $2m$ 个实零点，且均为单零点。将平移高斯的组合乘以 $e^{\alpha^2/2}$，可写成 $2m+1$ 个实指数互异且系数非零的指数函数之和。除以首个指数函数后求导，反复用 Rolle 定理，可得计重数的零点至多有 $2m$ 个。另一方面，平移组合在 Lebesgue 积分下自伴，其 $m$ 次幂消去所有次数小于 $2m$ 的多项式。故对 $j<2m$ 有 $\int_{\mathbb R}\alpha^jF_m(\alpha,\beta)\,d\alpha=0$。若变号点少于 $2m$，以这些点为根构造多项式并选择整体符号，它与 $F_m$ 乘积的积分非零，与上述矩条件矛盾。由对称性，中心两侧各有 $m$ 个零点。$m=1$ 时正零点为 $\beta^{-1}\operatorname{arcosh}(e^{\beta^2/2})$。
+
+离峰高斯与显式公式光滑背景的估计也适用于对 $\alpha$ 的一阶导数。在紧区间内，完整素数幂增益对上述剖面的误差指数小，完整零点增益的误差为 $O_m(v^{m+1/2})$。在每个极限零点附近，两种实际增益均有一个相邻单零点，其移动量由各自误差控制。在避开零点的紧区间内，匹配几何下的原始带符号路径差仍为 $h$ 阶。观测窗通过零点时使用同一对已登记旋转。
+
+上述相邻零点的差也有可计算的首项。令 $B_v=P_v-R_v$。在 $\log2$ 附近的固定区间内，由前述伽马项分解，$B_v$ 连同各固定阶导数收敛到
+$$
+ B_0(t)=2\cosh(t/2)-\frac{e^{-t/2}}{1-e^{-2t}}.
+$$
+平滑的伽马项中，靠近频率零点的部分、镜像高斯和以零为中心的高斯在该固定区间均指数小。余下积分是上述密度乘光滑截断后的高斯卷积。[显式公式的背景密度](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel)
+
+因此在 $\alpha$ 的紧区间上，归一化的素数幂增益减完整零点增益为 $K_m(\beta)v^{m+1/2}+o(v^{m+1/2})$，其中
+$$
+ K_m(\beta)=\frac{2\sqrt\pi}{\log 2}\left(-\frac{\beta^2}{2}\right)^m
+                    B_0^{(2m)}(\log 2).
+$$
+迭代中心差分的积分式在收缩的延时支集上对该导数积分，给出这个极限。将密度展开为指数级数，得
+$$
+ B_0^{(2m)}(\log 2)
+  =\frac{2^{-2m}}{\sqrt2}\left[3-\sum_{k\ge0}(4k+1)^{2m}4^{-k}\right]<0.
+$$
+当 $m\ge1$ 时，仅 $k=0,1$ 两项之和已大于 $3$。在极限单零点 $\alpha_*$ 附近，$\alpha_{\rm zero}-\alpha_{\rm prime}$ 因此等价于 $K_m(\beta)v^{m+1/2}/\partial_\alpha F_m(\alpha_*,\beta)$。在精确的素数幂零点处，完整零点增益的符号为 $(-1)^m$，归一化前为 $v^m$ 阶。当 $v\asymp h^2$ 时，公共登记标架中的原始路径差为 $h^{2m+2}$ 阶。
+
+有限高度也可保住完整素数幂零点处的符号。当 $\alpha$ 有界时，Landau 权重中的移动相位在缩放变量中的导数有界，尾项余界与中心处相同。含 $\cos(\alpha u)$ 的主尾项由无相位的主尾项控制。令 $\beta R\in2\pi\mathbb Z$ 且 $\beta$ 趋于固定正值，固定 $\varepsilon>0$ 并取 $R^2=(2m+1)\ell-(2m+1-\varepsilon)\log\ell$。于是以 $A_v$ 为单位，截断在素数幂零点处带来的误差为 $o(v^{m+1/2})$。有限零点读数保留完整零点增益的符号 $(-1)^m$ 和 $h^{2m+2}$ 阶实际路径差。
+
+固定 $0<R<\infty$ 时，有限截断的极限剖面随 $\alpha$ 有无穷多次变号。将其写为 $\sqrt{2/\pi}\int_0^R w(u)\cos(\alpha u)\,du$，其中 $w(u)=e^{-u^2/2}(1-\cos(\beta u))^m$。若 $\beta R\notin2\pi\mathbb Z$ 令 $j=0$，否则令 $j=2m$。此时 $w^{(j)}(R)>0$，且在 $j=2m$ 的情形，端点的低阶导数均为零。由 $w$ 在零点处为偶函数，反复分部积分，首项为 $\sqrt{2/\pi}(-1)^{j/2}w^{(j)}(R)\sin(\alpha R)/\alpha^{j+1}$，误差为 $O(\alpha^{-j-2})$。因此截断高度的硬边界改变了校准剖面的零点。
+
+固定 $0<R<\infty$，两个延时足以在任意紧中心区间内始终保有共同可用的校准。先固定缩放延时 $\beta_1>0$。完整与截断极限增益作为 $\alpha$ 的整函数在 $\alpha=0$ 处均为正，故在紧区间内，两者的零点并集有限。对其中每个 $\alpha$，两种增益作为 $\beta$ 的函数均不恒为零。对完整剖面，在有限个平移高斯的组合中令 $\beta\to\infty$，只留下非零的中心项。对截断剖面，$(1-\cos z)^m$ 在每个偶数次数 $2k\ge2m$ 上的系数均非零。代入 $z=iy$ 后，$(\cosh y-1)^m$ 在所有偶数次数 $2k\ge2m$ 上的系数严格为正。若截断增益恒为零，则对所有 $k\ge m$ 都有 $\int_0^R u^{2k}e^{-u^2/2}\cos(\alpha u)\,du=0$。以 $u^{2m}e^{-u^2/2}$ 为密度，对 $u^2$ 用多项式逼近，即迫使 $\cos(\alpha u)$ 在 $(0,R)$ 上为零，矛盾。
+
+第二个延时 $\beta_2$ 可任意接近 $\beta_1$，只需避开两种剖面在上述有限中心各自的离散异常集合。在每个中心，两个延时中至少有一个使两种极限增益均非零。对每个延时取两种增益绝对值的较小者，再在两个延时中取较大者。这个量在紧区间上有正的统一下界。由一致收敛，$v$ 充分小时，实际的完整素数幂、完整零点和有限零点读数也有共同可用的延时。两次恒等制备可共用中心和登记标架。
