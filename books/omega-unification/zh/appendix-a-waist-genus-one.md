@@ -90,7 +90,7 @@ $$
 
 由 [@thm-ou-ch03-imported-rh] 取临界线全谱，在全部带符号纵坐标上按解析重数乘以 $h\operatorname{sinc}^2(h\gamma/2)$ 归一化，其中 $h=1/128$。两包相位为 $A+\theta_R+\xi$ 与 $B+\xi$，其中 $A=\Gamma\log5$、$B=\Gamma'\log10$，$\xi$ 是共用原点。概率 $q$ 的指定分支共用一次抽样 $\Gamma'=\Gamma$，其余分支允许任意保持两个边缘的耦合，其中也可偶然复用。两路使用同一个联合律，抽样与分支标签均隐藏。
 
-`ARGUED` 对共同相位旋转平均后，四个积基态 $00,01,10,11$ 的布居均为 $1/4$。只有总激发数相同的 $10$ 与 $01$ 间保留非对角元 $Ve^{i\theta_R}K/4$ 及其共轭，其中 $K=\mathbb E e^{i(A-B)}$。共同抽样给 $-s$，$s=-\mathbb E\cos(\Gamma\log2)>0$，故 $K=-qs+(1-q)K_f$，$K_f$ 为其余分支的相干。所有不变测量同读当且仅当 $K=0$。取 $\lambda=\arg(1-e^{-i})$，对两路均投影到 $(\lvert10\rangle+e^{-i\lambda}\lvert01\rangle)/\sqrt2$，所得二值总变差为 $V\sin(1/2)|\operatorname{Re}K|/2$。
+`ARGUED` 对共同 $U(1)$ 作用不变的测量，可用该作用按归一化圆周测度平均后的密度矩阵计算。其四个积基态 $00,01,10,11$ 的布居均为 $1/4$。只有总激发数相同的 $10$ 与 $01$ 间保留非对角元 $Ve^{i\theta_R}K/4$ 及其共轭，其中 $K=\mathbb E e^{i(A-B)}$。共同抽样给 $-s$，$s=-\mathbb E\cos(\Gamma\log2)>0$，故 $K=-qs+(1-q)K_f$，$K_f$ 为其余分支的相干。所有不变测量同读当且仅当 $K=0$。取 $\lambda=\arg(1-e^{-i})$，对两路均投影到 $(\lvert10\rangle+e^{-i\lambda}\lvert01\rangle)/\sqrt2$，所得二值总变差为 $V\sin(1/2)|\operatorname{Re}K|/2$。
 
 在 $q=7/10$，混合两种其余分支的抽样即可令 $K=0$。一法独立取两个纵标。另一法独立取绝对值，再用同一个公平随机符号使两个相位的正弦同号。后一法保持边缘，因为给定任何绝对值，每侧符号仍公平。两种相干皆实，且分居 $7s/3$ 的两侧。反过来，分开对中心化余弦及正弦用 Cauchy–Schwarz，可用边缘矩给出适用于任意耦合的 $\operatorname{Re}K_f$ 上界。
 
