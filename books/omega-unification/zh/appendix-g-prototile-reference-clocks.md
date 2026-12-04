@@ -378,3 +378,35 @@ $$9+\#\left\{S\subseteq\{1,\ldots,6\}:\sum_{i\in S}w_i=W/3\right\}$$
 [半程时钟](#mirror-arc-qomega-minimum-clock-pointer)的四次校准读数为 $\pm mh,\pm nh$，其中 $m=2863,n=1203,N=m+n=4066$。在这些路线和段序中取最坏情形。`ARGUED` 齐次二态指针的最小判错率为 $\sin^2(\pi/(2N))$。为取下界，给直路和绕路分别分配先验 $n/N,m/N$，各自平均两种段序。写 $x=\omega h$ 为两本征角频率之差乘以 $h$。对每条路，任意纯化后的平均指针态都可先以 $(1\pm\cos(kx))/2$ 抽一个符号，再按符号制备两谱分量的叠加，$k=m,n$。因此连同辅助系统做测量也无法超越该符号读数。令 $\alpha=mx-a\pi,\ \beta=nx-b\pi$ 为一种解码下到最近异奇偶目标的有号偏差。因 $mb-na$ 为奇数，$n|\alpha|+m|\beta|\ge\pi$。若两个偏差的绝对值都在 $[0,\pi/2]$ 内，对判错函数 $\sin^2(t/2)$ 用凸性即得下界。任一偏差越过此区间或恒猜一条路，平均误差已经更大。取等幅制备及 $x=605\pi/N$，由于 $605m\equiv-1\bmod N$，两种偏差分别为 $\mp\pi/N$，四次读数均达到此界。
 
 完美三态钟的最小占据角频带宽为 $2\pi/(mh)$。两路输出的张成空间互相正交，而纯化后的轨道至多由三个谱分量张成。因此某条路的两种段序必须给出同一射线；其读数为 $\pm kh$ 时，三条不同谱线均落在间距 $\pi/(kh)$ 的平移格上。取 $-\omega,0,\omega$ 且 $\omega=\pi/(mh)$，令 $\gamma=(m-n)\pi/m$、中心谱权 $p=-\cos\gamma/(1-\cos\gamma)$，其余两权相等。两个跨路钟差的重叠均为 $p+(1-p)\cos\gamma=0$，实现下界。若内部钟时有至多 $\delta$ 的加性偏差，三态钟的错误率至多 $\sin^2(\omega\delta)$（$\omega\delta\le\pi/2$），因为任何未扰动态与扰动后自身的重叠实部至少为 $\cos(\omega\delta)$。故在 $0\le\delta<mh/(2N)$，这一读数优于所有二态钟的最坏误差。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7418746354)
+
+<a id="mirror-arc-qomega-octarcon-fixed-diagonal"></a>
+
+[八槽喉道模型](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-klein64-exact-denominator)中，给定各槽非负布居 $d_i$，假定至少一项为正，并限制在正布居支撑上。令 $K$ 的对角元为 $1$、非对角元为 $0<c\le1$，一拍为 $Q(X)=(K\circ X)^2$。附录 J.3 的有效权重 $G(X)=\lim_n(\operatorname{Tr}Q^n(X))^{1/2^n}$ 决定不相干直和块的胜负。对固定布居的所有实半正定矩阵，权重恰好取遍 $[\max_i d_i,G(H)]$，其中 $H=vv^\top$，$v_i=\sqrt{d_i}$。达到上端的恰是秩一补全，可对每个槽独立改变符号。
+
+二阶主子式给出逐项界 $|X_{ij}|\le H_{ij}$。乘积的三角不等式将上界传到每一拍。若 $X$ 的秩大于一，至少一对格拉姆向量不共线，该位置的不等式严格。由于 $K\circ H$ 在支撑上各项为正，第一次平方使一整行和一整列出现严格差距，第二次平方使所有项出现差距。因此对某个 $\alpha<1$ 有 $|Q^2(X)|\le\alpha Q^2(H)$，由齐次性得 $G(X)\le\alpha^{1/4}G(H)$。对角矩阵给出下端。J.3 的迹乘积在对数尺度上有一致尾界 $2^{-n}\log m$（$m$ 为支撑大小，状态先归一），故沿连接两端的线段能取得中间每个值。
+
+对有理布居、仅容许有理帧时，上端可达当且仅当支撑上所有 $d_i/d_j$ 均为有理数的平方。否则该端点是上确界：在支撑内先混入少量正对角帧，再有理逼近非对角元，就能保持正定并任意靠近。即使 $H$ 含根号，给定有理 $c$ 时也能检验严格的权重比较。取 $A_0$ 为全一矩阵，迭代 $A_{n+1}=(K\circ A_n)\operatorname{diag}(d)(K\circ A_n)$。$G(H)^{2^n}$ 在 $\max_i d_i(A_n)_{ii}$ 与 $\sum_i d_i(A_n)_{ii}$ 两个有理数之间。因而与竞争块无相干的单槽，在权重严格超过 $G(H)$ 时必胜；在等号处，实秩一补全可打平，若上端不能由有理帧达到，单槽对每个有理补全仍胜。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7418749075)
+
+<a id="mirror-arc-qomega-octarcon-first-refresh-position"></a>
+
+在[共用与重抽的原胞实验](#mirror-arc-qomega-octarcon-spectral-basin-switch)中，用归一的等幅纯态初始化双槽。设共用高度的乘子为 $1$，独立重抽时为固定的 $0\le r<1$。在相同的采样顺序上改变单槽参照权重，胜负切换时的初始质量比就是双槽有效权重 $W$。设最初连续 $k$ 拍共用，下一拍首次重抽。令 $A=g(r)$ 为从纯态起每拍重抽的权重，$B=(1+r)/2$。则
+$$A^{2^{-k}}\le W\le B^{2^{-k}}.$$
+每个共用前缀拍把纯态投影平方成自身，后续权重取一次平方根。首次重抽之后，全重抽的尾序给下端，因为每拍的双槽质量及未归一相干量都随乘子非减；全共用的尾序由连续矩阵平方选取最大本征值，给上端。全程共用时 $W=1$。
+
+这些区间严格分开。若 $r\le1/4$，则 $B^2\le25/64<1/2\le A$。若 $1/4<r<1$，记 $\tau_0=(1+r^2)/2$、$x_1=2r/(1+r^2)$、$\tau_1=(1+r^2x_1^2)/2$。全重抽时此后的单拍迹因子均至少为 $r$，故 $A^4\ge\tau_0^2\tau_1r$。直接展开得到 $256(\tau_0^2\tau_1r-B^8)=(1-r)^3(r^5+11r^4+58r^3+38r^2+21r-1)>0$。因此精确的竞争阈值能确定首次重抽的拍数。若对数阈值的误差至多 $\epsilon$，对所有尾序稳定区分 $k$ 与 $k+1$ 的充要条件是 $2\epsilon<2^{-(k+1)}\log(A/B^2)$。当 $r=0$，首次重抽后的所有操作在这个读数上给出同一结果。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7419156922)
+
+<a id="mirror-arc-qomega-octarcon-acquisition-order"></a>
+
+[零点取样实验](#mirror-arc-qomega-octarcon-spectral-basin-switch)每拍先平均相位信道，再将矩阵平方、归一化。写未归一化双槽块为 $(bI+yX)/2$，其中 $b$ 是块质量，$x=y/b$ 是归一化块内相干度。系数 $u$ 的一拍给出 $(b',y')=((b^2+u^2y^2)/2,uby)$。`ARGUED` 若先用 $u$、后用 $v$，则两拍后
+$$b_{uv}=\tfrac{b^4}{8}[(1+u^2x^2)^2+4u^2v^2x^2],\qquad y_{uv}=\tfrac{b^4}{2}uvx(1+u^2x^2).$$
+对 $u\ge v$，先用 $u$ 所得两项均较大或相等。后续每拍对这两个非负量单调，因此在给定有限操作清单上，按系数从大到小排序使最终块质量和未归一化相干量同时最大。刚交换的两拍之后，归一化相干度 $y_{uv}/b_{uv}$ 的不等号方向相反，因为 $t/(t^2+4u^2v^2x^2)$ 在 $t=1+u^2x^2\ge2uvx$ 的区间递减。
+
+令 $S$ 表示三门共用零点高度（系数 $1$），$F$ 表示固定一门独立重抽（系数 $0\le r<10^{-3}$）。初始单槽质量 $a=2/5$、双槽质量 $b=3/5$、$x=1$。分别用前缀 $SF$ 和 $FS$，随后接同一无限尾串 $(SF)^\infty$。两拍后的双槽与单槽质量比分别为 $81(1+r^2)/32>2$ 和 $81(1+6r^2+r^4)/128<1$。此后质量比每拍满足 $z^2/2\le z'\le z^2$，所以前者双槽胜，后者单槽胜。从第二拍起，两种调度的累计共抽、拆分次数逐拍相同。两拍尾周期使块内相干度至多乘 $4r$，故两种调度的归一化双槽都趋于 $I/2$，最终质量的归属仍然相反。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7419118260)
+
+<a id="mirror-arc-qomega-octarcon-three-loop-readout"></a>
+
+在[《量子几何》§30.10 的整数射线细分](https://github.com/the-omega-institute/trureturing-books/blob/6e8f6d79fb/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)中，沿同一角点 $(1,0,0)$，在前三层分别取其余两个顶点方向为 $(k,1,0),(k,0,1)$ 的球面三角形，$k=1,2,3$。沿短大圆弧正向平行移动切向标架。顶角为直角，另两角 $\psi$ 满足 $\cos\psi=k/\sqrt{2k^2+1}$。球面角盈给出旋转因子 $z_k=(2k\sqrt{k^2+1}+i)/(2k^2+1)$。顺走或逆走这些闭路，终点均相同。有向终端标架却精确读回各层的净绕数 $n_k$，因为测得的相位 $Z=\prod_k z_k^{n_k}$ 能分别解出每个指数。
+
+令 $K=\mathbb Q(i,\sqrt2,\sqrt5)$，$F_k=\mathbb Q(i\sqrt{k^2+1})$，$w_k=z_k^2\in F_k$。固定 $F_k$ 的四个自同构对其余每一 $w_j$ 恰有两个保持、两个取倒数，故 $N_{K/F_k}(Z^2)=w_k^{4n_k}$。在 $p=3,3,19$（分别对应 $k=1,2,3$）处选取 $i\sqrt{k^2+1}\equiv k\bmod p$ 的分裂素理想，赋值按 $v(p)=1$ 归一。$w_k$ 的分母为 $(2k^2+1)^2$，分子在该处余 $-4$；三个范数的赋值因而分别是 $-8n_1,-16n_2,-8n_3$。这说明净绕数不同必然得到不同的精确标架；净绕数相同的不同顺序则给出同一标架。
+
+如果两条候选路线的绕数差是 $h\ne0$，记 $D=3^{|h_1|}9^{|h_2|}19^{|h_3|}$，$U=\prod z_k^{h_k}$。$D(U-1)$ 为非零代数整数，$U$ 的八个共轭的模均为一。把 $U$ 与复共轭的一对从范数中提出，得到弦距 $|U-1|\ge1/(8D^4)$。对于这对候选路线，弦距误差严格小于 $1/(16D^4)$ 即可辨别；无界绕数之间没有统一的正间距。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7419310976)
