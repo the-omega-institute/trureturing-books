@@ -672,135 +672,77 @@ A missing harmonic still has a finite-height response. For an absent prime $\ell
 
 `ARGUED` Exact isometry would give zero for all 63 nonconstant cosine moments and hence zero mean for the polynomial, contradicting its pointwise positivity. This threshold concerns arbitrary inputs of 64 independent coefficients. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
 
-## Measuring the route deficit from its Fejér spectrum
+## Readouts of the six-block register
 
-<a id="mirror-arc-qomega-route-li-deficit"></a>
+<a id="mirror-arc-qomega-six-block-records"></a>
 
-**What does zero positivity measure in the two-arc experiment?** `MODEL / ARGUED` Use the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and write $z_\rho=1-1/\rho$ for each nontrivial zero. Its modulus is one, so $C=\operatorname{Re}z_\rho^n$ lies in $[-1,1]$. In the [tangent-probe experiment](#mirror-arc-qomega-route-copy-count) choose the initial tangent $e_2$ with probability $(1+C)/2$, and $e_3$ otherwise. The copies share both this choice and the hidden rotor. Switching the initial tangent interchanges the two output axes, so the route density difference is multiplied by $C$. Keeping the original interpretation of the outcomes gives success $1/2+g_t C$. An observer who knows the calibration and can swap labels attains $1/2+g_t|C|$.
+**How many final register readings do 64 six-block paths produce?** `MODEL / ARGUED` Use the observer register of the [two-block order experiment](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-native-cut-order-bracket). Apply $F(p,q)=(q,p+q)$ after each block. The final update is common and invertible. On projective coordinates, blocks $A,B$ together with the update act by $FJ,F$, respectively. Since $JFJ^{-1}=-F^{-1}$, each word of length $n\ge1$ acts projectively by $F^kJ^e$. Write $a_i=1$ for $A$ and $a_i=0$ for $B$. Let $s_j=\sum_{i>j}a_i\bmod2$ for $0\le j\le n$ be the suffix parities. Then $e=s_0$ and $s_n=0$. Moving the quarter turns through the successive updates gives $k=n-2m$ where $m=s_1+\cdots+s_{n-1}$. Since $a_i=s_{i-1}\mathbin{\mathrm{xor}}s_i$, each pair $(m,e)$ represents exactly $\binom{n-1}{m}$ words.
 
-Relative to the axial benchmark $1/2+g_t$, sum the fixed rule's deficits over conjugate zero pairs with multiplicity. The result is
+All $2n$ endpoint rays are distinct for every nonzero rational input ray. For the same $e$, equality at different exponents would give a rational eigenline of a nonzero power of $F$. Its eigenvalues have distinct absolute values, and both eigenlines have irrational slopes. For different $e$, the exponents differ by an even integer. Equality would require a real eigenline of $F^{2j}J$, whose square equals $-I$.
 
-$$
- \sum_{\rho} g_t(1-\operatorname{Re}z_\rho^n)=g_t\lambda_n .
-$$
+At $n=6$ all 64 paths have 48 native edges and signed transport $H^6$. The register has 12 rational projective endpoints. A signed representative can acquire a word-dependent overall sign. For each parity the six projective multiplicities are $1,5,10,10,5,1$. Restricting to three $A$ blocks leaves 20 paths with the same nine right turns. Now $s_0=1,s_6=0$, and the suffix string has two runs of ones and two runs of zeros. For $m=1,2,3,4$, splitting the $m+1$ ones and $6-m$ zeros into two nonempty runs each gives $m(5-m)$ choices. The four multiplicities are $4,6,6,4$. Under the uniform prior on these 20 paths, a single final reading gives optimal success $4/20$ for guessing the entire word. The 64 paths here are six-letter words. A correspondence with the bilateral gates of §38.18 would require an explicit encoding.
 
-Each deficit is nonnegative and is $O_n(|\operatorname{Im}\rho|^{-2})$ at large height. Here $\lambda_n$ is the classical Li coefficient. The sum is across calibrations. Assigning the arithmetic phase to the preparation coin is part of the experiment.
+<a id="mirror-arc-qomega-six-native-reading-cost"></a>
 
-`NUM` The first harmonic where swapping labels improves any reading is $n=23$. For positive ordinates the phase $\theta_j=2\arctan(1/(2\gamma_j))$ decreases with height, and $\pi/(2\theta_1)=22.2120321\ldots$. At $n=23$ we have $23\theta_1<\pi$ and $23\theta_2<\pi/2$, so only the lowest conjugate pair switches. With two copies $g_2=1/8$. The two summed deficits agree at $1.31233102\ldots$ for $n=22$. At $n=23$ they are $1.42627148\ldots$ and $1.39842403\ldots$, using an independent evaluation of the coefficients of $\log\xi(1/(1-u))$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397473720)
+**How many join updates recover the order of six blocks from a single endpoint?** `MODEL / ARGUED / CERT` In the [six-block register](#mirror-arc-qomega-six-block-records), apply $F$ a positive integer number $c_j$ of times at join $j$, for $j=1,\dots,5$. Use the same schedule for every candidate path and read the register immediately after the last block. Put $C=\sum_jc_j$ and $M=\sum_jc_js_j$, where $s_j$ is the parity of the number of $A$ blocks after join $j$. The endpoint ray is $F^{C-2M}J^{s_0}[v]$. On a nonzero rational input, two endpoint rays agree exactly when $(M,s_0)$ agrees. The five suffix bits vary independently, so recovery of all 64 words requires 32 distinct subset sums at either parity. Those integer sums lie between $0$ and $C$, forcing at least 31 updates. The schedule $(1,2,4,8,16)$ attains 31.
 
-<a id="mirror-arc-qomega-route-fejer-estimator"></a>
+If exactly three blocks are $A$, all native readings give 48 edges, signed transport $H^6$, and nine right turns. The minimum cost to distinguish all 20 routes falls to 26 updates. For example, $(1,2,4,12,7)$ gives the 20 distinct scores $2,4,5,6,7,8,10,12,13,14,15,16,17,18,19,20,22,23,24,25$. For a finite check of the lower bound, subtract one from each positive weight. Cost at most 25 corresponds to five nonnegative integers summing to at most 20, giving $\binom{25}{5}=53130$ schedules. List the 20 words with three $A$ blocks in lexicographic order and compute the scores from their suffix parities. Each schedule in the bounded search has a repeated score. The Lean kernel checked the exhaustion, its relation to the twenty scores, and the witness of cost 26. This cost counts updates to the observer register. [Score list and kernel replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396754336)
 
-**Can bounded native readings estimate the same Li coefficient under the original persistent zero-occurrence law?** `MODEL / ARGUED` Yes, provided one can independently select the required finite harmonic preparations and retain the setting label and true route record for later scoring. The preceding Li identity is an unweighted sum across calibrations; sampling the same-harmonic deficit by probability instead gives a weighted mean. A finite Fejer expansion absorbs that weight into known coefficients. Each batch prepares one harmonic and uses one fixed binary detector.
+<a id="mirror-arc-qomega-six-finite-resolution"></a>
 
-Fix integers $n\ge1,t\ge2$ and width $b>0$. Let $o$ index every signed analytic occurrence of a nontrivial zero, retaining each occurrence at a multiple zero. By the RH result imported above, write $\rho_o=1/2+i\gamma_o$ and draw $O$ from the original full persistent law
+**Can a finite register still distinguish the same paths?** `MODEL / ARGUED / CERT` Use the [six-block update schedules](#mirror-arc-qomega-six-native-reading-cost) and read a primitive integer endpoint projectively modulo $m$, up to multiplication by a unit. Two endpoint readings agree exactly when $m$ divides their determinant. Indeed, complete the first vector to an integral unimodular basis. The second coordinate of the other vector in this basis is the determinant. If this coordinate vanishes modulo $m$, primitivity makes the first coordinate invertible.
 
-$$
-\begin{aligned}
-p_o&=\Pr(O=o)=\frac{A}{b^2+\gamma_o^2},\qquad
-A=\frac{b}{Z_b(0)}>0,\qquad \sum_o p_o=1,\\
-\theta_o&=2\arctan\frac1{2\gamma_o},\qquad
-C_j(o)=\cos(j\theta_o),\qquad d_j(o)=1-C_j(o).
-\end{aligned}
-$$
+For preparation $v=(p,q)$ put $d=p^2+pq-q^2$. Two words of matching $A$-count parity and seam scores $M,M'$ have determinant of magnitude $|d|f_{2|M-M'|}$, with $f_k$ the Fibonacci numbers. This follows from $\det(v,F^kv)=d f_k$ and $\det F=-1$. On $Jv$ the defect changes only in sign. Put $u=m/\gcd(m,d)$. If $u=1$, all scores of that parity coincide. Otherwise let $z(u)$ be the smallest positive index with $u\mid f_z$. Since $F^k=f_kF+f_{k-1}I$, the zero residues occur precisely when $F^k$ is scalar modulo $u$. These indices are the multiples of $z(u)$. The reading therefore retains the score modulo $z(u)/\gcd(2,z(u))$.
 
-Here $A$ is the known original normalizing constant. Neither signs nor multiplicities are merged. The preceding real Li convention is $\lambda_n=\sum_o d_n(o)$, twice the positive-ordinate sum with multiplicity; convergence of this real series is proved below.
+| Candidate paths | Updates | Smallest integer modulus | Smallest prime |
+| --- | ---: | ---: | ---: |
+| 20 with nine right turns | 26 | 25, seed $(3,1)$ | 53, same seed |
+| All 64 | 31 | 50, seed $(0,1)$ | 67, every primitive seed |
 
-State the preparation access as $H_{\rm fin}$: choose one setting $J$ by a finite lottery independent of $O$. Given $O=o,J=j$, choose tangent $e_2$ with probability $(1+C_j(o))/2$, and $e_3$ otherwise. Draw this tangent once, use the same preparation law for either route with equal route priors, and share both the tangent choice and one independent uniform eight-octant rotor across all $t$ spins. The preparation side can read the occurrence to set this coin. The fixed detector receives neither $O,J$ nor the true route and first guesses the route. Only afterward is the retained true route used to form the success bit $U\in\{0,1\}$, and the retained $J$ used to score it. Unselected harmonics have no outcomes; no benchmark trial or coupling between harmonics is supplied.
+For the 20 paths, every modulus below 25 has score period below 20. Modulo 25 the scores of $(1,2,4,12,7)$ are all distinct. Among primes below 53 only 43 has a score period of at least 20. Its period is 22, and enumerating five weights in that cyclic group forces two scores to coincide. Modulo 53 the period is 27. For all 64 paths each parity needs 32 scores, beyond the period of every modulus below 50. Modulo 50 the seed $(0,1)$ and weights $1,2,4,8,16$ give 64 different endpoints. The projective line of a prime below 67 has at most 62 points. Modulo 67 the score period is 34 and $(F^{2j}J)^2=-I$. Since $-1$ is a nonsquare there, the two parities have disjoint rays. These minima concern one final projective reading with a chosen preparation. [Periods, enumeration and witnesses](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396970189)
 
-Put $\delta=b^2-1/4$ and define the entirely known coefficients
+<a id="mirror-arc-qomega-six-prime-preparation-cost"></a>
+
+**How much does changing the incident direction cost when identifying the same paths?** `MODEL / ARGUED` Take the $N=20$ nine-turn paths of the [finite-modulus experiment](#mirror-arc-qomega-six-finite-resolution), with equal path probabilities and the same five join weights $(1,2,4,12,7)$. For a fixed primitive preparation $v=(p,q)$, let $b_m(v)$ count the different projective endpoints modulo $m$. Each distinct reading permits one correct guess among its words, giving optimal error $1-b_m(v)/N$. Take $v_*=(0,1)$ as reference and set $b_1=1$. For a prime $\ell$ and $h=v_\ell(|p^2+pq-q^2|)$, every $j\ge1$ satisfies
 
 $$
-\begin{aligned}
-a_0&=n+2\delta,\qquad
-a_j=2(n-j)\quad(1\le j<n),\qquad a_n=-2\delta,\\
-S_n&=\sum_{j=1}^n|a_j|=n(n-1)+2|\delta|,\qquad
-c=\frac{g_t a_0}{2A}.
-\end{aligned}
+b_{\ell^j}(v)=b_{\ell^{\max(0,j-h)}}(v_*).
 $$
 
-When $S_n>0$, select $J$ with probability $|a_j|/S_n$ among settings with $a_j\ne0$. Using exactly the $g_t$ of the [original octant route experiment](#mirror-arc-qomega-route-copy-count), the actual payoff and conclusions are
+This follows from the pairwise collision criterion. All determinants for these words of the same parity carry the same defect factor. For $j\le h$ the words fall in a single class. Above those $h$ levels the entire partition reproduces the successive reference partitions.
+
+Choose the modulus independently with weight $\Lambda(m)e^{-m/X}$, where $\Lambda$ is the von Mangoldt function. The prime number theorem and partial summation give total weight asymptotic to $X$. The nonzero integer determinant of two different rational rays has finitely many divisors, so only finitely many moduli contribute to the error numerator. The optimal error $P_v(X)$ in this sampling protocol therefore satisfies
 
 $$
-\begin{aligned}
-X&=c+\frac{S_n}{2A}\operatorname{sgn}(a_J)(U-1/2),\\
-X&\in\left\{c-\frac{S_n}{4A},\ c+\frac{S_n}{4A}\right\},\\
-\mathbb E[X\mid O=o]&=\frac{g_t d_n(o)}{p_o},\qquad
-\mathbb E X=g_t\lambda_n,\qquad
-\operatorname{Var}X\le\frac{S_n^2}{16A^2}.
-\end{aligned}
+\lim_{X\to\infty}XP_v(X)=K(v)
+=\frac1N\sum_\ell\log\ell\sum_{j\ge1}\bigl(N-b_{\ell^j}(v)\bigr)
+=K(v_*)+\frac{N-1}{N}\log|p^2+pq-q^2|.
 $$
 
-Thus $X/g_t$ estimates $\lambda_n$ with variance at most $S_n^2/(16A^2g_t^2)$. No coefficient uses the unknown $\lambda_n$. The payoff may be negative and is not a success probability. Its bound is uniform in height for fixed $n,t$.
+The last equality counts $h$ additional full-collision levels at each prime, each contributing $N-1$. For example, $K(0,1)\simeq47.84723987$ and $K(3,1)\simeq50.12524038$ differ by exactly $(19/20)\log11$. All unit-defect preparations minimize the error at each modulus and hence under every nonnegative weighting of the moduli. The logarithmic term measures a loss of route information due to the incident frame. [Counts and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397086134)
 
-**How does a fixed detector supply the scored bit?** Reuse the projections $P_a$ of the octant experiment. Label the two routes so their axial-input mixtures are $\sigma_0=(P_y+P_z)/4$ and $\sigma_1=(P_x+P_y)/4$. Put $D_t=\sigma_0-\sigma_1=(P_z-P_x)/4$. The complete overlap singular-value calculation above gives $\|D_t\|_1=4g_t$, including odd and even copy counts and overlaps zero or one, with the same rotor distribution. After the shared tangent coin, the route states are $\tau_0(C)=(\sigma_0+\sigma_1)/2+CD_t/2$ and $\tau_1(C)=(\sigma_0+\sigma_1)/2-CD_t/2$. Set $Q_t=\operatorname{sgn}D_t$, zero on its kernel. Measure the effect $M=(I+Q_t)/2$ to guess route zero and $I-M$ to guess route one. Kernel ties are fair. Since $\operatorname{Tr}D_t=0$ and $\operatorname{Tr}(Q_tD_t)=\|D_t\|_1$,
+<a id="mirror-arc-qomega-six-octant-cut"></a>
 
-$$
-\begin{aligned}
-q(C)&=\frac{\operatorname{Tr}(M\tau_0(C))+\operatorname{Tr}((I-M)\tau_1(C))}{2}\\
-&=\frac12+\frac C2\operatorname{Tr}(MD_t)=\frac12+g_t C.
-\end{aligned}
-$$
-
-Consequently $\mathbb E[U\mid o,J=j]=q(C_j(o))$. To include the scoring record in the state, put $Z=\operatorname{diag}(1,-1)$ and $\omega_t(C)=\tfrac12\sum_{r=0}^1|r\rangle\langle r|\otimes\tau_r(C)$. Its success effect is $F_t=(I+Z\otimes Q_t)/2$. This is bookkeeping for a spin guess followed by comparison with the classical route, without disclosing that route to the detector. If the scoring record is also discarded, the equal-prior state $(\tau_0(C)+\tau_1(C))/2$ is independent of $C$; an unlabeled guess bit cannot serve as $U$.
-
-**Why does the finite expansion cancel the inverse-square weight exactly?** Direct division gives $z_o=(\gamma_o^2-1/4+i\gamma_o)/(\gamma_o^2+1/4)=e^{i\theta_o}$ and $d_1(o)=1/[2(\gamma_o^2+1/4)]$. From $1-z^n=(1-z)\sum_{r=0}^{n-1}z^r$ and $d_n=|1-z^n|^2/2$, obtain $d_n=d_1F_n$, where the unnormalized Fejer polynomial is
+**Which bits survive when the observer splits a six-block path in half?** `MODEL / ARGUED` In the [six-block register](#mirror-arc-qomega-six-finite-resolution), prepare $(0,1)$ and apply $1,2,4,8,16$ updates at successive seams. Write the six chronological choices as $(x_1x_2x_3,y_1y_2y_3)$ and read the projective endpoint modulo seven. The recorded address is exactly
 
 $$
-\begin{aligned}
-F_n(\theta)&=\left|\sum_{r=0}^{n-1}e^{ir\theta}\right|^2
-=n+2\sum_{j=1}^{n-1}(n-j)\cos(j\theta),\\
-\frac{d_n(o)}{p_o}
-&=\frac{F_n(\theta_o)+2\delta d_n(o)}{2A}
-=\frac{a_0+\sum_{j=1}^n a_jC_j(o)}{2A}.
-\end{aligned}
+(x_1,\ x_2,\ x_3\mathbin\oplus y_1\mathbin\oplus y_2\mathbin\oplus y_3).
 $$
 
-In the expanded double sum, there are $n$ terms with exponent difference zero and $n-j$ each with differences $+j$ and $-j$. The usual normalized Fejer kernel is $F_n/n$. The second identity uses $b^2+\gamma_o^2=(\gamma_o^2+1/4)+\delta$. These are finite occurrencewise identities, with no exchange of infinite sums. Averaging the single selected setting now gives
+`CERT` Exhaust the 64 six-bit addresses for the stated seed and seam schedule. In binary order the eight three-bit readings correspond to slopes $\infty,0,2,3,6,1,5,4$. Indeed $F^8=-I\bmod7$, so the last two seams are scalar in the projective reading. The parity of the last three blocks decides whether to apply one extra quarter-turn. Evaluating the eight prefixes gives the listed slopes.
+
+With a known prefix the eight suffixes split into two parity classes of four. With a known suffix the eight prefixes give distinct readings. Prepare an equal superposition of the eight alternatives, copy the terminal label into orthogonal records, and discard the records. Each class of size $k$ contributes one eigenvalue $k/8$. In the first cut the purity is $1/2$ and the best guessing probability is $1/4$. In the second they are $1/8$ and one. Both experiments use the same native loops and the same terminal instrument. Assigning the six chronological bits to two octant labels is a coding choice, and the readout depends on the stated seam operations. [Reproducible finite certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397220615)
+
+<a id="mirror-arc-qomega-six-prime-smoothing-crossings"></a>
+
+**In which direction does linear normalization bias the prime-weighted observation?** `MODEL / ARGUED` Take the twenty paths of the [nine-turn experiment](#mirror-arc-qomega-six-prime-preparation-cost) with seed $(3,1)$. Give modulus $m$ weight $\Lambda(m)g(m/X)$, with $g(t)=t^4e^{-t}/24$. Write $b_m$ for the number of distinguishable classes and set
 
 $$
-\begin{aligned}
-\mathbb E[X\mid o]
-&=c+\frac{S_n}{2A}\sum_{j:a_j\ne0}\frac{|a_j|}{S_n}
- \operatorname{sgn}(a_j)g_tC_j(o)\\
-&=\frac{g_t}{2A}\left(a_0+\sum_{j=1}^n a_jC_j(o)\right).
-\end{aligned}
+ A(X)=\sum_m(1-b_m/20)\Lambda(m)g(m/X),\qquad Z(X)=\sum_m\Lambda(m)g(m/X).
 $$
 
-This proves the conditional mean. With $r=S_n/(4A)$, the literal binary outcomes satisfy $(X-c)^2=r^2$. Hence the conditional variance is $r^2-(g_td_n(o)/p_o-c)^2$ and the full-law variance is $r^2-(\mathbb EX-c)^2$, both at most $r^2$. Both endpoints actually occur because $0<q(C_j)<1$ at every selected setting. In particular, $F_t$ is not a projection on fair ties; squaring a first-moment operator cannot replace the actual second payoff moment. The variance here follows directly from the two numerical endpoints.
+Distinct rational rays can collide at only finitely many moduli, so the numerator is a finite sum. The exact error probability is $A/Z$. Replacing the normalizer with its prime-number-theorem main term gives $A/X$.
 
-**Passing from finite occurrences to the original full law.** Riemann--von Mangoldt counting for signed occurrences with multiplicity, $N(R)=\#\{o:0<|\gamma_o|\le R\}$, gives $N(R)=O(R\log(2+R))$ and $N(2R)-N(R)\sim R\log R/\pi$. The modulus bound in the finite factorization gives $0\le d_n\le n^2/[2(\gamma_o^2+1/4)]$. On a shell $2^\ell R<|\gamma_o|\le2^{\ell+1}R$, both $p_o$ and fixed-$n$ $d_n(o)$ are $O((2^\ell R)^{-2})$, and the occurrence count is $O(2^\ell R\log(2+2^\ell R))$. Summing $2^{-\ell}\log(2+2^\ell R)/R$ gives omitted probability $\epsilon_R=O(\log(2+R)/R)$ and omitted real Li sum $\sum_{|\gamma_o|>R}d_n(o)=O_n(\log(2+R)/R)$.
+`CERT` Fix these twenty paths, the seed and the smoothing kernel. At $X=70,80,90$ the exact probability minus the linear estimate is approximately $+5.87\cdot10^{-9},-2.98\cdot10^{-9},+8.50\cdot10^{-10}$, respectively. Interval arithmetic sums the prime powers and bounds the omitted terms by a positive geometric tail. All three intervals exclude zero, so the bias changes sign at least once in each of $(70,80)$ and $(80,90)$.
 
-Let $\mathcal O_R=\{o:|\gamma_o|\le R\}$, $m_R=\sum_{\mathcal O_R}p_o=1-\epsilon_R$ and $\bar C_{j,R}=\sum_{\mathcal O_R}p_oC_j(o)$, keeping the original weights. The finite identity is
-
-$$
-\begin{aligned}
-\mathbb E[X\mathbf1_{\{O\in\mathcal O_R\}}]
-&=\frac{g_t}{2A}\left(a_0m_R+\sum_{j=1}^n a_j\bar C_{j,R}\right)\\
-&=g_t\sum_{o\in\mathcal O_R}d_n(o).
-\end{aligned}
-$$
-
-The constant term is $a_0m_R$. Since $a_0>0$, put $B=c+r$; then $|X|\le B$. The omitted first moment has absolute value at most $B\epsilon_R$, and the omitted second moment is at most $B^2\epsilon_R$. Letting $R\to\infty$ proves the full mean and finite variance. This cutoff is a proof device, with neither sampler renormalization nor a required occurrence filter at the instrument.
-
-**Boundaries.** Precisely $n=1,b=1/2$ gives $S_n=0$. No harmonic lottery is needed: take the constant $X=g_t/(2A)$. The identity $d_1/p_o=1/(2A)$ and original normalization already imply $\lambda_1=1/(2A)$, using the known normalizer. At $n=1,b\ne1/2$ there is only $J=1$, and the payoff is $g_t(1+2\delta)/(2A)-(\delta/A)(U-1/2)$. At $b=1/2,n\ge2$, the top coefficient $a_n$ vanishes and only settings $1,\ldots,n-1$ are needed. For $t=1$, all $P_a=I$, $D_1=0$ and $g_1=0$; choose $X=0$ for the zero native target, without division by $g_1$. If $d_n(o)=0$, the conditional target $g_td_n(o)/p_o$ vanishes but the stochastic $X$ need not vanish on each trial. At $C_n=-1$ the fixed-label deficit is $2g_t$, whereas relabeling gives zero deficit. This construction always uses $C_j$, rather than $|C_j|$. All bounds fix $n,t$ and give no bound uniform over every harmonic order.
-
-**Why not amplify the same-harmonic common readout?** Apply the same self-adjoint score operator $W_o$ to the benchmark and calibrated states at the same $n$, even allowing dependence on the occurrence. Their difference is $\omega_t(1)-\omega_t(C_n)=d_n Z\otimes D_t/4$, of trace zero and trace norm $2g_td_n$. If $W_o$ has spectral diameter $\ell_o$, subtracting its spectral midpoint leaves norm $\ell_o/2$. Trace duality gives
-
-$$
-\left|\operatorname{Tr}W_o[\omega_t(1)-\omega_t(C_n)]\right|
-\le \ell_o g_td_n.
-$$
-
-At $d_n>0$, obtaining $g_td_n/p_o$ therefore requires $\ell_o\ge1/p_o$. The operator $(F_t-I/2)/p_o$ attains this diameter and target contrast. At high height $\theta_o=1/\gamma_o+O(\gamma_o^{-3})$, so $d_n/p_o\to n^2/(2A)>0$, with $d_n>0$ eventually and $p_o\to0$. Thus no family of common score operators with uniformly bounded spectral diameters can realize the prescribed contrast at every occurrence. The finite harmonic construction uses a known baseline and separately selected preparation, without imposing that common contrast.
-
-**What changes for actual inverse-weighted noise?** Given the same $o$, let benchmark and same-harmonic success bits $U_B,U_C$ have means $q(1),q(C_n(o))$. For any binary coupling write $\alpha_o=\Pr(U_B=1,U_C=0\mid o)$, $\beta_o=\Pr(U_B=0,U_C=1\mid o)$ and $r_o=\alpha_o+\beta_o$. Their marginals give $\alpha_o-\beta_o=g_td_n$, hence $r_o\ge g_td_n$. Nonnegative summation for $Y=(U_B-U_C)/p_o$ gives exactly
-
-$$
-\mathbb E|Y|=\sum_o r_o,\qquad
-\mathbb E Y^2=\sum_o\frac{r_o}{p_o}
-\ge g_t\sum_o\frac{d_n(o)}{p_o}=\infty.
-$$
-
-The last step uses the positive limit above and infinitely many distinct heights. With conditionally independent shots, $\alpha_o=q(1)[1-q(C_n)]$ and $\beta_o=[1-q(1)]q(C_n)$ both tend to $q(1)[1-q(1)]>0$. Thus $\mathbb EY_+=\sum_o\alpha_o=\infty$ and $\mathbb EY_-=\sum_o\beta_o=\infty$; the full signed mean is undefined. A general coupling is integrable exactly when $\sum_o r_o<\infty$, and only then may its conditional means be summed to give $\mathbb EY=g_t\lambda_n$. An extra abstract coupling using $V\sim\operatorname{Unif}[0,1]$ independently of $O$, $U_B=\mathbf1_{\{V\le q(1)\}}$, $U_C=\mathbf1_{\{V\le q(C_n)\}}$ attains $r_o=g_td_n$ and is integrable, still with infinite second moment. The native protocol does not automatically supply this coupling.
-
-**The exact single-harmonic boundary.** With only the original $\omega_t(C_n(o))$ preparation, every fixed bounded measurement with numerical scores independent of the occurrence has mean $\alpha+\beta C_n(o)$, because the state is affine in $C_n$. For $n\ge2,t\ge2$ it cannot equal $g_td_n(o)/p_o$ at every actual occurrence. Otherwise the finite expansion makes their difference a trigonometric polynomial vanishing at infinitely many distinct positive phases tending to zero. Analyticity forces it to vanish identically, contradicting cosine orthogonality: its $\cos((n-1)\theta)$ coefficient is $g_t/A\ne0$. The affine one-setting or constant construction at $n=1$ is exactly the exception above. This boundary concerns occurrencewise structural representation by one preparation. It does not exclude an accidental single aggregate equality, arithmetic on a recorded occurrence, or finite harmonic access. The result proved here is manual mathematics under $H_{\rm fin}$; preparation and scoring remain `MODEL`, with their physical selection undetermined by RH.
+The geometry determines which moduli can confuse two paths. The arithmetic assigns the weights. The Mellin inversion factor for $Z(X)$ is $-\Gamma(s+4)\zeta'(s)/(24\zeta(s))$. The book's frozen [critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) locates the poles corresponding to nontrivial zeros on $\operatorname{Re}s=1/2$. The interval computation determines the signs at these three finite scales. [Exact replay and tail bound](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397309042)

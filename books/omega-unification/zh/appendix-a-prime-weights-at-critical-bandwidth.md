@@ -110,6 +110,10 @@ $$
 
 在固定纬度上，已知热尺度 $s$ 充分小时，取共同截止 $T\ge4/s$，并将漂移和背景限制在给定范围内。此时四道高斯谱读数将带符号坐标的误差控制在与读数误差同阶。横向坐标互为反射的两个端点在漂移与背景相同时给出相同的理想读数。[四道热读数的稳定性估计](appendix-f-finite-cap-heat-traces.md#ou-heat-four-gaussian-latitude)
 
+## 高斯钟的三个素数对 {#ou-waist-gaussian-clock-prime-pairs}
+
+[三对素数的高斯钟读数](appendix-g-waist-spin-calibration.md#ou-waist-gaussian-clock-prime-pairs)给出每份制备各有一只素数钟可能失效时，区分两条等长路线的共同误差半径。
+
 ## 怎样从九圈后的点击奇偶性读出素数幂？ {#ou-waist-odd-count-single-cutoff}
 
 在九圈三槽模型中，点击总数的奇偶保有整条记录的总变差距离。在同一截止高度以空窗标定后，可以从奇数计数的总体概率差估计素数幂权重。[奇偶读数、窗口与截断误差](appendix-g-two-route-arrival-and-proper-time.md#ou-nine-lap-prime-power-contrast)

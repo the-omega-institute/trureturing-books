@@ -440,7 +440,7 @@ $$
 
 `CERT` 枚举各坐标大圆的四条边中删去哪一条，再取六个带向起点中的任一个，共 $4^3\cdot6$ 种输入。起点和四元数 $1$ 的状态计数置一。每一拍沿每条保留边 $u\to v$，把当前四元数分子 $Q$ 变为 $(1+u\times v)Q$，并将计数加到新状态 $(v,(1+u\times v)Q)$。第 $t$ 拍的公共分母是 $(\sqrt2)^t$，偶数拍用起点处的分子 $-2^{t/2}$ 读取负号返回次数，奇数拍的整数分子无法等于 $-(\sqrt2)^t$。依次迭代到第六拍。按使用相反端点的轴数 $0,1,2,3$ 分组，四组分别有 $48,144,144,48$ 种输入，各组在第六拍的返回次数依次为 $2,2,6,6$，之前均为零。此复算枚举的是每个大圆缺一边的八面体及其带向起点。[删边同异与路线数的对应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363376739)
 
-<a id="ou-noisy-radial-clock-gaps-calculation"></a>若参考谱在某个原子两侧留出空隙，快门读数需要多大的误差才会混淆两个支持？ [径向支持空隙与快门校准](appendix-g-fixed-clock-shutters.md#ou-noisy-radial-clock-gaps-calculation)
+<a id="ou-noisy-radial-clock-gaps-calculation"></a>若参考谱在某个原子两侧留出空隙，快门读数需要多大的误差才会混淆两个支持？ [径向支持空隙与快门校准](appendix-g-fixed-clock-shutters.md#ou-noisy-radial-clock-gaps-calculation) <a id="ou-reference-click-scale-efficiency"></a><a id="ou-waist-cubic-slip-reading-details"></a><a id="ou-waist-four-origin-free-chords"></a><a id="ou-folded-clock-drifting-references"></a>已知谱目录时，两臂参考点击可校准效率。下列算例比较三次滑移、缺少原点的弦长与参考漂移怎样影响识别。 [两个参考臂如何分别标定尺度与效率？](appendix-a-waist-design-corrections.md#ou-reference-click-scale-efficiency) · [均值重合时还能辨路吗？](appendix-a-waist-design-corrections.md#ou-waist-cubic-slip-reading-details) · [失去读数原点的四通道算例](appendix-a-waist-design-corrections.md#ou-waist-four-origin-free-chords) · [参考点漂移下的折叠时钟](appendix-a-waist-design-corrections.md#ou-folded-clock-drifting-references)
 
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
 
@@ -507,7 +507,7 @@ $$
 
 令三个测地线间隔分别逼近 $0,s,t_*$，即可在极限中达到该下界。两端点权重之和为 $(1/c_b-X)/(1-C)$，右端权重减左端权重为 $Y/S_s$。中点权重为 $(X-C/c_b)/(1-C)$。同一组有理区间给出两个正端点权重和一个负中点权重，与测试函数的符号一致。在这些极限测地线节点，$u,v$ 的共同系数乘以 $a_0$ 后等于 $C/[2(1-C)]+1/(2c_b)$，小于 $e$ 系数。该下界对 $h$ 的导数在 996 个区间严格为负。再优化平衡间隔后，下确界落在 $(46.15693,46.15694)/a_0$。
 
-逐个固定正测地线间隔计算时，所列 $P$ 导数随间隔趋零而趋向 $-2a_0$。实际零间隔设置的可行集合已相交，其读数对三个预算的导数均为零。两种设置由此给出不同的极限误差系数。
+逐个固定正测地线间隔计算时，所列 $P$ 导数随间隔趋零而趋向 $-2a_0$。实际零间隔设置的可行集合已相交，其读数对三个预算的导数均为零。两种设置由此给出不同的极限误差系数。 <a id="ou-waist-affine-exact-gain-derivation"></a><a id="ou-waist-catalogue-exact-gain-derivation"></a><a id="ou-waist-affine-unmatched-moment-gain-derivation"></a><a id="ou-waist-multivariate-free-moment-gain-derivation"></a><a id="ou-waist-affine-gain-growth-derivation"></a><a id="ou-waist-affine-spectral-deficit-derivation"></a>对有限制备表，仿射反演的误差放大取决于可变的谱矩和探针方向。 [仿射制备反演的精确误差增益](appendix-a-native-calibration-inversion.md#ou-waist-affine-exact-gain-derivation) · [固定制备表上的精确增益](appendix-a-native-calibration-inversion.md#ou-waist-catalogue-exact-gain-derivation) · [低阶矩同时变化时的最高矩增益](appendix-a-native-calibration-inversion.md#ou-waist-affine-unmatched-moment-gain-derivation) · [多参数制备的误差增益](appendix-a-native-calibration-inversion.md#ou-waist-multivariate-free-moment-gain-derivation) · [基准概率何时提高反演增益？](appendix-a-native-calibration-inversion.md#ou-waist-affine-gain-growth-derivation) · [秩一修正造成多大的谱缺口？](appendix-a-native-calibration-inversion.md#ou-waist-affine-spectral-deficit-derivation)
 
 ## 观测轴与门读数的依赖段落
 

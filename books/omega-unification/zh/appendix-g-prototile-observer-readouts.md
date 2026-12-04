@@ -672,135 +672,77 @@ $$
 
 `ARGUED` 若存在等距的正权采样，六十三个非恒定余弦矩应全为零，故多项式均值为零，与逐点正性冲突。这一门槛针对任意六十四个独立系数。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
 
-## 从费耶尔谱测量路径亏量
+## 六区块寄存器的读数
 
-<a id="mirror-arc-qomega-route-li-deficit"></a>
+<a id="mirror-arc-qomega-six-block-records"></a>
 
-**在两条原生弧上，可以把黎曼零点的正性具体读成什么？** `MODEL / ARGUED` 采用书中核验的[经典黎曼猜想](lean:D5/S3/Zeros/GRH.riemannHypothesis)，对每个非平凡零点取 $z_\rho=1-1/\rho$。它的模为一，所以 $C=\operatorname{Re}z_\rho^n$ 落在 $[-1,1]$。在[切向探针辨路实验](#mirror-arc-qomega-route-copy-count)开始前，以概率 $(1+C)/2$ 取切向 $e_2$，其余取 $e_3$。同一组副本共用这一次选择和那一枚隐藏旋子。两种初始切向对交换两路的输出轴，因此两路密度矩阵之差恰乘上 $C$。固定原有结果标签，辨路成功率为 $1/2+g_t C$；若知道标定值并可对调结果标签，最佳值为 $1/2+g_t|C|$。
+**六个原生闭路拼成的 $64$ 条路线，末端能读出几种？** `MODEL / ARGUED` 沿用[两块换序实验](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-native-cut-order-bracket)的观察寄存器。每块之后都施行一次 $F(p,q)=(q,p+q)$；末块之后的这一步对所有路线相同，且可逆。在射影坐标中，块 $A,B$ 连同更新分别施行 $FJ,F$。由 $JFJ^{-1}=-F^{-1}$，每个长 $n\ge1$ 的词作用为 $F^kJ^e$，差一个公共符号。记 $a_i=1$ 表示 $A$，$a_i=0$ 表示 $B$，并取后缀奇偶 $s_j=\sum_{i>j}a_i\bmod2$，$0\le j\le n$。则 $e=s_0,\ s_n=0$。令 $m=s_1+\cdots+s_{n-1}$，从右向左把 $J$ 移过各个 $F$，得到 $k=n-2m$。又因 $a_i=s_{i-1}\mathbin{\mathrm{xor}}s_i$，每对 $(m,e)$ 恰对应 $\binom{n-1}{m}$ 个词。
 
-以确定切向时的 $1/2+g_t$ 为基准，把固定读法的成功率亏额按共轭零点成对、计重数相加，得到
+这 $2n$ 种末端在任一非零有理输入射线上均可区分。固定 $e$ 时，两个不同指数若给出同一条射线，就会产生 $F$ 的某个非零幂的有理特征线。$F$ 的两个特征值绝对值不同，其两条特征线的斜率均为无理数，故无此可能。若 $e$ 不同，两指数之差为偶数，重合就要求 $F^{2j}J$ 有实特征线，而 $(F^{2j}J)^2=-I$。
 
-$$
- \sum_{\rho} g_t(1-\operatorname{Re}z_\rho^n)=g_t\lambda_n .
-$$
+取 $n=6$，全部 $64$ 条路径均有 $48$ 条原生边和带符号输运 $H^6$。寄存器给出 $12$ 种有理射影末端。带符号代表的整体符号可随路径词而变。每个奇偶类中六种射影末端的重数为 $1,5,10,10,5,1$。再固定恰有三块 $A$，留下 $20$ 条总直角数同为九的路径。此时 $s_0=1,s_6=0$，后缀串恰有两段连续的 $1$ 和两段连续的 $0$。对 $m=1,2,3,4$，把 $m+1$ 个 $1$ 和 $6-m$ 个 $0$ 各拆成两段正长度，给出 $m(5-m)$ 种，重数依次为 $4,6,6,4$。若这 $20$ 条等概率，只读一次末端来猜整条路径，最优成功率为 $4/20$。这里的 $64$ 计长为六的路径词，与 §38.18 的双侧门之间若要逐门对应，须另给编码。
 
-每个亏额非负，远处衰减为 $O_n(|\operatorname{Im}\rho|^{-2})$。等式右侧的 $\lambda_n$ 是经典李系数，左侧是跨标定的总和。这里把算术相位写进制备概率，是实验明定的输入。
+<a id="mirror-arc-qomega-six-native-reading-cost"></a>
 
-`NUM` 固定读法第一次值得交换标签发生在 $n=23$。正零点的相位 $\theta_j=2\arctan(1/(2\gamma_j))$ 随高度递减，首个相位满足 $\pi/(2\theta_1)=22.2120321\ldots$。在 $n=23$ 时 $23\theta_1<\pi$ 且 $23\theta_2<\pi/2$，故恰有最低的共轭一对要对换。取两份态，$g_2=1/8$。第 $22$ 阶两种总亏额同为 $1.31233102\ldots$，第 $23$ 阶分别为 $1.42627148\ldots$ 和 $1.39842403\ldots$。这些总量由 $\log\xi(1/(1-u))$ 的系数独立算得。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397473720)
+**只在五个接缝更新，怎样从一个末端读出六块的先后？** `MODEL / ARGUED / CERT` 在[六块闭路的次序读数](#mirror-arc-qomega-six-block-records)中，让五个接缝分别执行 $c_1,\dots,c_5$ 次 $F$。每个 $c_j$ 都是正整数，且所有候选路线使用同一日程。读数在末块结束时取得。记 $C=\sum_j c_j$，$M=\sum_j c_js_j$，其中 $s_j$ 是第 $j$ 个接缝以后的 $A$ 块数奇偶。则末端射线为 $F^{C-2M}J^{s_0}[v]$。沿用非零有理输入，两条末端射线相同恰在 $(M,s_0)$ 相同。五个后缀位独立，所以要找回全部 $64$ 个词，每种奇偶下都须有 $32$ 个不同的子集和。子集和是 $0$ 至 $C$ 内的整数，故至少需要 $31$ 次更新。取 $(1,2,4,8,16)$ 恰好达到。
 
-<a id="mirror-arc-qomega-route-fejer-estimator"></a>
+若已知恰有三块 $A$，则共同的原生读数为 $48$ 条边、输运 $H^6$、九个直角。要把这 $20$ 条路线全部分开，最少只需 $26$ 次更新。例如 $(1,2,4,12,7)$ 给出不同的 $20$ 个 $M$，依次为 $2,4,5,6,7,8,10,12,13,14,15,16,17,18,19,20,22,23,24,25$。下界可有限核验：将五个正权重各减一，费用至多 $25$ 对应五个非负数之和至多 $20$，共有 $\binom{25}{5}=53130$ 种日程。按六位词的字典序取恰有三块 $A$ 的 $20$ 项，再由后缀奇偶计算分数，核验每个日程中至少有两个分数相同。Lean 内核已检查穷举、它与二十个分数的联系，以及费用为 $26$ 的见证。这项费用计量观察寄存器的更新次数。[逐项分数与内核复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396754336)
 
-**按原来的持续零点条目分布抽样，能否用有界的原生读数估计同一个李系数？** `MODEL / ARGUED` 可以，条件是能独立选择所需的有限谐波制备，并保留设置标签和事后评分的真实路线记录。前段的李恒等式是跨标定的无权总和；按概率抽读同阶亏额，则得到带权均值。有限 Fejér 展开将这个权重精确吸收到已知系数中，每批只需制备一个谐波、读取一次固定的二值探测器。
+<a id="mirror-arc-qomega-six-finite-resolution"></a>
 
-固定整数 $n\ge1,t\ge2$ 和宽度 $b>0$。以 $o$ 标记每一个非平凡零点的带符号解析条目，重零点按重数逐项保留。由前段引入的 RH，写 $\rho_o=1/2+i\gamma_o$，令随机条目 $O$ 服从原来的完整持续分布
+**有限位宽的读数还能分开同样的路径吗？** `MODEL / ARGUED / CERT` 沿用[六块路径的更新日程](#mirror-arc-qomega-six-native-reading-cost)，把末端的互素整数向量模 $m$ 读作射影点，即忽略可逆标量。两末端的模 $m$ 射影读数相同，恰在其行列式被 $m$ 整除。事实上，第一向量可以补成整数幺模基，在此基中第二向量的横向坐标就是行列式；横向坐标模 $m$ 消失时，由于第二向量也本原，其纵坐标必可逆。
 
-$$
-\begin{aligned}
-p_o&=\Pr(O=o)=\frac{A}{b^2+\gamma_o^2},\qquad
-A=\frac{b}{Z_b(0)}>0,\qquad \sum_o p_o=1,\\
-\theta_o&=2\arctan\frac1{2\gamma_o},\qquad
-C_j(o)=\cos(j\theta_o),\qquad d_j(o)=1-C_j(o).
-\end{aligned}
-$$
+取制备 $v=(p,q)$、缺额 $d=p^2+pq-q^2$。两词总 $A$ 数奇偶相同，接缝分数为 $M,M'$ 时，行列式的绝对值为 $|d|f_{2|M-M'|}$，其中 $f_k$ 是斐波那契数。这由 $\det(v,F^kv)=d f_k$ 及 $\det F=-1$ 得到；对 $Jv$ 缺额只变号。令 $u=m/\gcd(m,d)$。若 $u=1$，所有同奇偶的分数均重合；否则令 $z(u)$ 为首个满足 $u\mid f_z$ 的正整数。由于 $F^k=f_kF+f_{k-1}I$，零余数恰在 $F^k$ 模 $u$ 为标量时出现，所有这样的指数构成 $z(u)$ 的倍数。故读数只保留 $M$ 模 $z(u)/\gcd(2,z(u))$ 的信息。
 
-这里 $A$ 是已知的原归一化常数，正负纵标及每个重数都不合并。$\lambda_n=\sum_o d_n(o)$ 沿用前段的实李系数约定，即正纵标计重数之和的两倍；下文证明此实级数收敛。
+| 候选路径 | 更新次数 | 最小可用整数模数 | 最小可用素数 |
+| --- | ---: | ---: | ---: |
+| $20$ 条，总直角均为九 | $26$ | $25$，制备 $(3,1)$ | $53$，同一制备 |
+| 全部 $64$ 条 | $31$ | $50$，制备 $(0,1)$ | $67$，任意本原制备 |
 
-把制备权限明确记为 $H_{\rm fin}$：从与 $O$ 独立的有限抽签中选一个设置 $J$；给定 $O=o,J=j$，以概率 $(1+C_j(o))/2$ 取切向 $e_2$，否则取 $e_3$。这一切向只抽一次，两路用同一制备律、先验各半；一枚独立均匀八卦旋子与切向选择一起由全部 $t$ 份自旋共享。制备侧可读取条目来设置这枚硬币。探测器固定，不获知 $O,J$ 或真实路线，先给出路线猜测；之后才用保留的真实路线计算正确性位 $U\in\{0,1\}$，用保留的 $J$ 评分。未选谐波没有测量结果，也不抽样基准路线或假定跨谐波耦合。
+对 $20$ 条路径，小于 $25$ 的模数均容不下同奇偶的 $20$ 个分数。取模 $25$，更新日程 $(1,2,4,12,7)$ 的分数逐个不同。小于 $53$ 的素数中只有 $43$ 的分数周期达到 $20$，实际为 $22$；在循环群中枚举五个权重，仍有两个分数必然重合。模 $53$ 的分数周期为 $27$。对全部 $64$ 条，每种奇偶各需 $32$ 个分数；小于 $50$ 的模数均不足。模 $50$ 以 $(0,1)$ 制备，五个权重 $1,2,4,8,16$ 给出 $64$ 个不同的末端。小于 $67$ 的素数射影直线至多有 $62$ 个点。模 $67$ 时同奇偶的分数周期为 $34$，且 $F^{2j}J$ 的平方为 $-I$，因 $-1$ 模 $67$ 不是平方，异奇偶的射线不能相等。这里比较的是同一套单次末端读数允许的模数和制备。[周期、枚举与见证](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396970189)
 
-令 $\delta=b^2-1/4$，定义完全已知的系数
+<a id="mirror-arc-qomega-six-prime-preparation-cost"></a>
+
+**同一条路线换一个初始方向，要多付多少辨认代价？** `MODEL / ARGUED` 取[有限模数读数](#mirror-arc-qomega-six-finite-resolution)中的 $N=20$ 条九直角路径，等概率选择路径，五个接缝仍用 $(1,2,4,12,7)$。对固定制备 $v=(p,q)$，记 $b_m(v)$ 为不同的模 $m$ 末端射影读数个数。每个读数最多能正确辨认其所在类中的一条路径，故最优误判率恰为 $1-b_m(v)/N$。取参照制备 $v_*=(0,1)$，令 $b_1=1$。若 $\ell$ 为素数、$h=v_\ell(|p^2+pq-q^2|)$，则对所有 $j\ge1$，
 
 $$
-\begin{aligned}
-a_0&=n+2\delta,\qquad
-a_j=2(n-j)\quad(1\le j<n),\qquad a_n=-2\delta,\\
-S_n&=\sum_{j=1}^n|a_j|=n(n-1)+2|\delta|,\qquad
-c=\frac{g_t a_0}{2A}.
-\end{aligned}
+b_{\ell^j}(v)=b_{\ell^{\max(0,j-h)}}(v_*).
 $$
 
-当 $S_n>0$ 时，只在 $a_j\ne0$ 的设置中以概率 $|a_j|/S_n$ 抽取 $J$。用[原八卦辨路实验](#mirror-arc-qomega-route-copy-count)的同一个 $g_t$，实际收益和结论是
+这是逐对碰撞判据的直接结果：同奇偶词的每个行列式都含同一个缺额因子。若 $j\le h$，所有词在模 $\ell^j$ 下合为一类；超过这 $h$ 级，整张分类表才开始重现参照制备的精度层级。
+
+现在独立抽取模数：给 $m$ 的权重为 $\Lambda(m)e^{-m/X}$，其中 $\Lambda$ 为冯·曼戈尔特函数。素数定理与分部求和给出总权重渐近于 $X$。两条不同有理射线的非零整数行列式只有有限个因子，故有误判贡献的模数只有有限多个。记抽样后的最优误判率为 $P_v(X)$，则
 
 $$
-\begin{aligned}
-X&=c+\frac{S_n}{2A}\operatorname{sgn}(a_J)(U-1/2),\\
-X&\in\left\{c-\frac{S_n}{4A},\ c+\frac{S_n}{4A}\right\},\\
-\mathbb E[X\mid O=o]&=\frac{g_t d_n(o)}{p_o},\qquad
-\mathbb E X=g_t\lambda_n,\qquad
-\operatorname{Var}X\le\frac{S_n^2}{16A^2}.
-\end{aligned}
+\lim_{X\to\infty}XP_v(X)=K(v)
+=\frac1N\sum_\ell\log\ell\sum_{j\ge1}\bigl(N-b_{\ell^j}(v)\bigr)
+=K(v_*)+\frac{N-1}{N}\log|p^2+pq-q^2|.
 $$
 
-所以 $X/g_t$ 估计 $\lambda_n$，方差至多 $S_n^2/(16A^2g_t^2)$。系数不使用未知的 $\lambda_n$，收益可以为负，并非成功概率。这个高度一致的界针对固定的 $n,t$。
+最后一式来自每颗素数额外的 $h$ 个全碰撞层，每层增加 $N-1$。例如 $K(0,1)\simeq47.84723987$，$K(3,1)\simeq50.12524038$，差恰为 $(19/20)\log11$。所有单位缺额制备均在每个给定模数达到最小误判率，故在任意非负模数权重下也达到最小值。这个对数项度量初始标架对辨路造成的损失。[逐层计数与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397086134)
 
-**固定探测器怎样产生评分位？** 沿用上述八卦实验的投影 $P_a$。给两条路线选定标签，使轴向输入的平均态为 $\sigma_0=(P_y+P_z)/4$、$\sigma_1=(P_x+P_y)/4$。令 $D_t=\sigma_0-\sigma_1=(P_z-P_x)/4$。前段完整的重叠奇异值计算给出 $\|D_t\|_1=4g_t$，包含奇偶份数和重叠为零或一的情形，不改变旋子分布。共享切向硬币后，两路为 $\tau_0(C)=(\sigma_0+\sigma_1)/2+CD_t/2$、$\tau_1(C)=(\sigma_0+\sigma_1)/2-CD_t/2$。取 $Q_t=\operatorname{sgn}D_t$，在核上取零；测量效应 $M=(I+Q_t)/2$ 猜路线零，$I-M$ 猜路线一。在核上这就是公平抽签。由 $\operatorname{Tr}D_t=0$ 和 $\operatorname{Tr}(Q_tD_t)=\|D_t\|_1$，
+<a id="mirror-arc-qomega-six-octant-cut"></a>
 
-$$
-\begin{aligned}
-q(C)&=\frac{\operatorname{Tr}(M\tau_0(C))+\operatorname{Tr}((I-M)\tau_1(C))}{2}\\
-&=\frac12+\frac C2\operatorname{Tr}(MD_t)=\frac12+g_t C.
-\end{aligned}
-$$
-
-因此 $\mathbb E[U\mid o,J=j]=q(C_j(o))$。若把评分记录也写进状态，令 $Z=\operatorname{diag}(1,-1)$，$\omega_t(C)=\tfrac12\sum_{r=0}^1|r\rangle\langle r|\otimes\tau_r(C)$，则成功效应为 $F_t=(I+Z\otimes Q_t)/2$。这是自旋猜测后再与经典路线比较的记账方式；真实路线没有提前交给探测器。若连评分记录也丢弃，等先验平均态 $(\tau_0(C)+\tau_1(C))/2$ 与 $C$ 无关，未标记的猜测位不能当作 $U$。
-
-**有限展开为什么恰好消去逆平方权重？** 直接相除得 $z_o=(\gamma_o^2-1/4+i\gamma_o)/(\gamma_o^2+1/4)=e^{i\theta_o}$，且 $d_1(o)=1/[2(\gamma_o^2+1/4)]$。因 $1-z^n=(1-z)\sum_{r=0}^{n-1}z^r$、$d_n=|1-z^n|^2/2$，有 $d_n=d_1 F_n$，其中未归一化的 Fejér 多项式为
+**把六拍切成前后三拍，仪器留下哪几个比特？** `MODEL / ARGUED` 在[六块路径标记](#mirror-arc-qomega-six-finite-resolution)中，取初始列 $(0,1)$，五处接缝依次作 $1,2,4,8,16$ 次更新。把六位地址写作 $(x_1x_2x_3,y_1y_2y_3)$，沿模 $7$ 射影直线读取末端。仪器恰好看见
 
 $$
-\begin{aligned}
-F_n(\theta)&=\left|\sum_{r=0}^{n-1}e^{ir\theta}\right|^2
-=n+2\sum_{j=1}^{n-1}(n-j)\cos(j\theta),\\
-\frac{d_n(o)}{p_o}
-&=\frac{F_n(\theta_o)+2\delta d_n(o)}{2A}
-=\frac{a_0+\sum_{j=1}^n a_jC_j(o)}{2A}.
-\end{aligned}
+(x_1,\ x_2,\ x_3\mathbin\oplus y_1\mathbin\oplus y_2\mathbin\oplus y_3).
 $$
 
-第一式展开双重和后，差为零的项有 $n$ 个，差为 $\pm j$ 的项各有 $n-j$ 个；通常归一化的 Fejér 核是 $F_n/n$。第二式用 $b^2+\gamma_o^2=(\gamma_o^2+1/4)+\delta$。它是逐条目的有限恒等式，未交换任何无穷求和。再对唯一选中的设置平均，
+`CERT` 对上述初始列和接缝次序穷举全部 $64$ 个六位地址。八种三位读数按二进次序对应斜率 $\infty,0,2,3,6,1,5,4$。可先手算 $F^8=-I\bmod 7$，最后两处接缝遂在射影读数中消失。末三拍只按奇偶决定是否多作一次直角转动。逐项代入八种前三拍便得到上表。
+
+固定前三位，八个后缀按奇偶分为两个四元类。固定后三位，八个前缀各自单独成类。若均匀叠加这八个候选，将末端读数复制到正交的环境记录后忽略环境，则每个大小为 $k$ 的类贡献一个本征值 $k/8$。前一种切片给出纯度 $1/2$、最优猜中率 $1/4$，后一种给出纯度 $1/8$、猜中率 $1$。这两次实验使用同一组原生闭路和同一台仪器。六位字与两个卦限的对应属于所选编码，寄存器的等读关系依赖指定的接缝操作。[可重放的有限验证](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397220615)
+
+<a id="mirror-arc-qomega-six-prime-smoothing-crossings"></a>
+
+**按素数幂抽读时，线性归一化会朝哪个方向偏？** `MODEL / ARGUED` 沿用[九直角路径实验](#mirror-arc-qomega-six-prime-preparation-cost)的二十条路径，制备取 $(3,1)$。用 $g(t)=t^4e^{-t}/24$ 调节观察尺度，模 $m$ 的抽样权重为 $\Lambda(m)g(m/X)$。令 $b_m$ 为可辨类别数，记
 
 $$
-\begin{aligned}
-\mathbb E[X\mid o]
-&=c+\frac{S_n}{2A}\sum_{j:a_j\ne0}\frac{|a_j|}{S_n}
- \operatorname{sgn}(a_j)g_tC_j(o)\\
-&=\frac{g_t}{2A}\left(a_0+\sum_{j=1}^n a_jC_j(o)\right).
-\end{aligned}
+ A(X)=\sum_m(1-b_m/20)\Lambda(m)g(m/X),\qquad Z(X)=\sum_m\Lambda(m)g(m/X).
 $$
 
-这证明条件均值。令 $r=S_n/(4A)$，真实的二值结果满足 $(X-c)^2=r^2$，所以条件方差等于 $r^2-(g_td_n(o)/p_o-c)^2$，全分布方差等于 $r^2-(\mathbb EX-c)^2$，均不超过 $r^2$。两个端点都实际可取，因为每个已选设置都有 $0<q(C_j)<1$。特别地，$F_t$ 在公平平局处并非投影；第一矩算子的平方不能代替实际收益的第二矩。这里的方差直接来自两个数值端点。
+每对不同射线只有有限个可碰撞的模数，因此分子是有限和。精确误判率为 $A/Z$。把归一化换成素数定理给出的线性主项 $X$，即得 $A/X$。
 
-**从有限条目到完整原分布。** 黎曼—冯·曼戈尔特计数对带符号计重数的 $N(R)=\#\{o:0<|\gamma_o|\le R\}$ 给出 $N(R)=O(R\log(2+R))$，以及 $N(2R)-N(R)\sim R\log R/\pi$。有限展开的模长界给 $0\le d_n\le n^2/[2(\gamma_o^2+1/4)]$。在每个壳层 $2^\ell R<|\gamma_o|\le2^{\ell+1}R$，$p_o$ 和固定 $n$ 的 $d_n(o)$ 均为 $O((2^\ell R)^{-2})$，条目数为 $O(2^\ell R\log(2+2^\ell R))$。累加 $2^{-\ell}\log(2+2^\ell R)/R$，得到遗漏概率 $\epsilon_R=O(\log(2+R)/R)$ 及遗漏实李和 $\sum_{|\gamma_o|>R}d_n(o)=O_n(\log(2+R)/R)$。
+`CERT` 固定这二十条路径、制备和核函数。在 $X=70,80,90$，精确误判率减去线性估计依次约为 $+5.87\cdot10^{-9},-2.98\cdot10^{-9},+8.50\cdot10^{-10}$。区间计算逐项累加素数幂，并用正项几何上界控制尾和。三个区间均排除零，故误差在 $(70,80)$ 和 $(80,90)$ 中各至少换号一次。
 
-令 $\mathcal O_R=\{o:|\gamma_o|\le R\}$、$m_R=\sum_{\mathcal O_R}p_o=1-\epsilon_R$、$\bar C_{j,R}=\sum_{\mathcal O_R}p_oC_j(o)$，均保留原权重。有限等式是
-
-$$
-\begin{aligned}
-\mathbb E[X\mathbf1_{\{O\in\mathcal O_R\}}]
-&=\frac{g_t}{2A}\left(a_0m_R+\sum_{j=1}^n a_j\bar C_{j,R}\right)\\
-&=g_t\sum_{o\in\mathcal O_R}d_n(o).
-\end{aligned}
-$$
-
-常数项是 $a_0m_R$。因 $a_0>0$，令 $B=c+r$，则 $|X|\le B$，遗漏一阶矩的绝对值至多 $B\epsilon_R$，遗漏二阶矩至多 $B^2\epsilon_R$。令 $R\to\infty$ 即得完整均值与有限方差。这一截断只用于证明，既不重新归一化抽样，也不要求仪器有条目筛选器。
-
-**边界。** $S_n=0$ 恰在 $n=1,b=1/2$。此时不用抽谐波，取常数 $X=g_t/(2A)$；恒等式 $d_1/p_o=1/(2A)$ 和原分布归一化已给出 $\lambda_1=1/(2A)$，信息来自已知归一化常数。当 $n=1,b\ne1/2$ 时只用 $J=1$，收益为 $g_t(1+2\delta)/(2A)-(\delta/A)(U-1/2)$。当 $b=1/2,n\ge2$ 时顶阶系数 $a_n$ 消失，只需 $1,\ldots,n-1$ 阶。若 $t=1$，各 $P_a=I$、$D_1=0$、$g_1=0$；取 $X=0$ 表示零原生目标，不除以 $g_1$。若 $d_n(o)=0$，只是条件目标 $g_td_n(o)/p_o=0$，随机 $X$ 不必逐次为零。在 $C_n=-1$ 处固定标签的亏额为 $2g_t$，交换标签的亏额则为零；本构造始终用 $C_j$ 而非 $|C_j|$。所有界都固定 $n,t$，不提供同时对所有阶的一致界。
-
-**为何不能直接放大同阶共同读数？** 在同一 $n$ 的基准态和标定态上使用同一个自伴评分算子 $W_o$，即便容许它依赖条目，仍有 $\omega_t(1)-\omega_t(C_n)=d_n Z\otimes D_t/4$，迹为零、迹范数为 $2g_td_n$。若 $W_o$ 的谱直径为 $\ell_o$，减去谱中点后范数为 $\ell_o/2$，迹对偶性遂给
-
-$$
-\left|\operatorname{Tr}W_o[\omega_t(1)-\omega_t(C_n)]\right|
-\le \ell_o g_td_n.
-$$
-
-当 $d_n>0$，要得到 $g_td_n/p_o$，必有 $\ell_o\ge1/p_o$；$(F_t-I/2)/p_o$ 达到此谱直径与目标差。高处 $\theta_o=1/\gamma_o+O(\gamma_o^{-3})$，故 $d_n/p_o\to n^2/(2A)>0$，且充分高处 $d_n>0$、$p_o\to0$。因而，谱直径一致有界的共同评分算子族无法在每个条目上实现规定的读数差。有限谐波构造使用已知基线和另行抽取的制备，不要求这一共同读数差。
-
-**逆权的实际噪声有什么不同？** 给定同一 $o$，设基准正确性位 $U_B$、同阶位 $U_C$ 的均值分别为 $q(1)$、$q(C_n(o))$。对任意二值耦合，记 $\alpha_o=\Pr(U_B=1,U_C=0\mid o)$、$\beta_o=\Pr(U_B=0,U_C=1\mid o)$、$r_o=\alpha_o+\beta_o$。由边缘均值 $\alpha_o-\beta_o=g_td_n$，故 $r_o\ge g_td_n$。对 $Y=(U_B-U_C)/p_o$，非负求和精确给出
-
-$$
-\mathbb E|Y|=\sum_o r_o,\qquad
-\mathbb E Y^2=\sum_o\frac{r_o}{p_o}
-\ge g_t\sum_o\frac{d_n(o)}{p_o}=\infty.
-$$
-
-末式用上面的正极限及无穷多个不同高度。条件独立时，$\alpha_o=q(1)[1-q(C_n)]$、$\beta_o=[1-q(1)]q(C_n)$ 均趋于 $q(1)[1-q(1)]>0$，所以 $\mathbb EY_+=\sum_o\alpha_o=\infty$、$\mathbb EY_-=\sum_o\beta_o=\infty$，全分布带符号均值未定义。一般耦合恰在 $\sum_o r_o<\infty$ 时可积，此时才能求和条件均值而得 $\mathbb EY=g_t\lambda_n$。额外取与 $O$ 独立的 $V\sim\operatorname{Unif}[0,1]$，抽象耦合 $U_B=\mathbf1_{\{V\le q(1)\}}$、$U_C=\mathbf1_{\{V\le q(C_n)\}}$ 达到 $r_o=g_td_n$，可积但二阶矩仍无穷；原生协议没有自动提供这种耦合。
-
-**单一谐波的精确边界。** 若只制备原来的 $\omega_t(C_n(o))$，固定有界测量和数值评分不依赖条目，任何均值都因状态对 $C_n$ 仿射而形如 $\alpha+\beta C_n(o)$。当 $n\ge2,t\ge2$ 时，它不能在每个实际条目上等于 $g_td_n(o)/p_o$：否则由有限展开，两者之差这个三角多项式在无穷多个趋于零的不同正相位上消失，解析性迫使它恒为零；但其 $\cos((n-1)\theta)$ 系数为 $g_t/A\ne0$，与余弦正交性矛盾。$n=1$ 正是上面的仿射单设置或常数例外。此结论限定逐条目、单一制备的结构表示，不排除单个总体数值巧合、直接使用已记录条目的算术或有限谐波权限。这里证明的是 $H_{\rm fin}$ 下的手工数学；制备与评分仍属 `MODEL`，其物理选择并不由 RH 决定。
+这项观察里，几何决定哪些模数会混淆路径，算术决定这些模数获得多少权重。将 $Z(X)$ 作梅林反演，其因子为 $-\Gamma(s+4)\zeta'(s)/(24\zeta(s))$。书中冻结的[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)将非平凡零点对应的极点定位在 $\operatorname{Re}s=1/2$；具体三个尺度的符号由上述有限区间计算给出。[逐项核算与尾界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397309042)

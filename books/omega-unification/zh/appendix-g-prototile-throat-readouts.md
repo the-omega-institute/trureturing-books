@@ -256,78 +256,7 @@ $$
 
 更一般地，取互素输入与任意素数 $\ell$。因 $F,J$ 幺模，两条输出向量模 $\ell$ 均非零。故两条模 $\ell$ 射线重合恰在 $\ell\mid f_{2n}d$。带符号坐标模 $\ell$ 逐项相等，当且仅当 $\ell\mid f_n\gcd(5,d)$。为看清这一点，$x-y$ 中的两个线性因子 $2p+q,p-2q$ 的公因子必同时整除 $5p,5q$，从而只可能为 $1$ 或 $5$。二者都被 $5$ 整除恰在 $p\equiv2q\pmod5$，也恰在 $5\mid d$，因为 $(2p+q)^2=4d+5q^2$。
 
-<a id="mirror-arc-qomega-six-block-records"></a>
-
-**六个原生闭路拼成的 $64$ 条路线，末端能读出几种？** `MODEL / ARGUED` 沿用[两块换序实验](#mirror-arc-qomega-native-cut-order-bracket)的观察寄存器。每块之后都施行一次 $F(p,q)=(q,p+q)$；末块之后的这一步对所有路线相同，且可逆。在射影坐标中，块 $A,B$ 连同更新分别施行 $FJ,F$。由 $JFJ^{-1}=-F^{-1}$，每个长 $n\ge1$ 的词作用为 $F^kJ^e$，差一个公共符号。记 $a_i=1$ 表示 $A$，$a_i=0$ 表示 $B$，并取后缀奇偶 $s_j=\sum_{i>j}a_i\bmod2$，$0\le j\le n$。则 $e=s_0,\ s_n=0$。令 $m=s_1+\cdots+s_{n-1}$，从右向左把 $J$ 移过各个 $F$，得到 $k=n-2m$。又因 $a_i=s_{i-1}\mathbin{\mathrm{xor}}s_i$，每对 $(m,e)$ 恰对应 $\binom{n-1}{m}$ 个词。
-
-这 $2n$ 种末端在任一非零有理输入射线上均可区分。固定 $e$ 时，两个不同指数若给出同一条射线，就会产生 $F$ 的某个非零幂的有理特征线。$F$ 的两个特征值绝对值不同，其两条特征线的斜率均为无理数，故无此可能。若 $e$ 不同，两指数之差为偶数，重合就要求 $F^{2j}J$ 有实特征线，而 $(F^{2j}J)^2=-I$。
-
-取 $n=6$，全部 $64$ 条路径均有 $48$ 条原生边和带符号输运 $H^6$。寄存器给出 $12$ 种有理射影末端。带符号代表的整体符号可随路径词而变。每个奇偶类中六种射影末端的重数为 $1,5,10,10,5,1$。再固定恰有三块 $A$，留下 $20$ 条总直角数同为九的路径。此时 $s_0=1,s_6=0$，后缀串恰有两段连续的 $1$ 和两段连续的 $0$。对 $m=1,2,3,4$，把 $m+1$ 个 $1$ 和 $6-m$ 个 $0$ 各拆成两段正长度，给出 $m(5-m)$ 种，重数依次为 $4,6,6,4$。若这 $20$ 条等概率，只读一次末端来猜整条路径，最优成功率为 $4/20$。这里的 $64$ 计长为六的路径词，与 §38.18 的双侧门之间若要逐门对应，须另给编码。
-
-<a id="mirror-arc-qomega-six-native-reading-cost"></a>
-
-**只在五个接缝更新，怎样从一个末端读出六块的先后？** `MODEL / ARGUED / CERT` 在[六块闭路的次序读数](#mirror-arc-qomega-six-block-records)中，让五个接缝分别执行 $c_1,\dots,c_5$ 次 $F$。每个 $c_j$ 都是正整数，且所有候选路线使用同一日程。读数在末块结束时取得。记 $C=\sum_j c_j$，$M=\sum_j c_js_j$，其中 $s_j$ 是第 $j$ 个接缝以后的 $A$ 块数奇偶。则末端射线为 $F^{C-2M}J^{s_0}[v]$。沿用非零有理输入，两条末端射线相同恰在 $(M,s_0)$ 相同。五个后缀位独立，所以要找回全部 $64$ 个词，每种奇偶下都须有 $32$ 个不同的子集和。子集和是 $0$ 至 $C$ 内的整数，故至少需要 $31$ 次更新。取 $(1,2,4,8,16)$ 恰好达到。
-
-若已知恰有三块 $A$，则共同的原生读数为 $48$ 条边、输运 $H^6$、九个直角。要把这 $20$ 条路线全部分开，最少只需 $26$ 次更新。例如 $(1,2,4,12,7)$ 给出不同的 $20$ 个 $M$，依次为 $2,4,5,6,7,8,10,12,13,14,15,16,17,18,19,20,22,23,24,25$。下界可有限核验：将五个正权重各减一，费用至多 $25$ 对应五个非负数之和至多 $20$，共有 $\binom{25}{5}=53130$ 种日程。按六位词的字典序取恰有三块 $A$ 的 $20$ 项，再由后缀奇偶计算分数，核验每个日程中至少有两个分数相同。Lean 内核已检查穷举、它与二十个分数的联系，以及费用为 $26$ 的见证。这项费用计量观察寄存器的更新次数。[逐项分数与内核复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396754336)
-
-<a id="mirror-arc-qomega-six-finite-resolution"></a>
-
-**有限位宽的读数还能分开同样的路径吗？** `MODEL / ARGUED / CERT` 沿用[六块路径的更新日程](#mirror-arc-qomega-six-native-reading-cost)，把末端的互素整数向量模 $m$ 读作射影点，即忽略可逆标量。两末端的模 $m$ 射影读数相同，恰在其行列式被 $m$ 整除。事实上，第一向量可以补成整数幺模基，在此基中第二向量的横向坐标就是行列式；横向坐标模 $m$ 消失时，由于第二向量也本原，其纵坐标必可逆。
-
-取制备 $v=(p,q)$、缺额 $d=p^2+pq-q^2$。两词总 $A$ 数奇偶相同，接缝分数为 $M,M'$ 时，行列式的绝对值为 $|d|f_{2|M-M'|}$，其中 $f_k$ 是斐波那契数。这由 $\det(v,F^kv)=d f_k$ 及 $\det F=-1$ 得到；对 $Jv$ 缺额只变号。令 $u=m/\gcd(m,d)$。若 $u=1$，所有同奇偶的分数均重合；否则令 $z(u)$ 为首个满足 $u\mid f_z$ 的正整数。由于 $F^k=f_kF+f_{k-1}I$，零余数恰在 $F^k$ 模 $u$ 为标量时出现，所有这样的指数构成 $z(u)$ 的倍数。故读数只保留 $M$ 模 $z(u)/\gcd(2,z(u))$ 的信息。
-
-| 候选路径 | 更新次数 | 最小可用整数模数 | 最小可用素数 |
-| --- | ---: | ---: | ---: |
-| $20$ 条，总直角均为九 | $26$ | $25$，制备 $(3,1)$ | $53$，同一制备 |
-| 全部 $64$ 条 | $31$ | $50$，制备 $(0,1)$ | $67$，任意本原制备 |
-
-对 $20$ 条路径，小于 $25$ 的模数均容不下同奇偶的 $20$ 个分数。取模 $25$，更新日程 $(1,2,4,12,7)$ 的分数逐个不同。小于 $53$ 的素数中只有 $43$ 的分数周期达到 $20$，实际为 $22$；在循环群中枚举五个权重，仍有两个分数必然重合。模 $53$ 的分数周期为 $27$。对全部 $64$ 条，每种奇偶各需 $32$ 个分数；小于 $50$ 的模数均不足。模 $50$ 以 $(0,1)$ 制备，五个权重 $1,2,4,8,16$ 给出 $64$ 个不同的末端。小于 $67$ 的素数射影直线至多有 $62$ 个点。模 $67$ 时同奇偶的分数周期为 $34$，且 $F^{2j}J$ 的平方为 $-I$，因 $-1$ 模 $67$ 不是平方，异奇偶的射线不能相等。这里比较的是同一套单次末端读数允许的模数和制备。[周期、枚举与见证](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396970189)
-
-<a id="mirror-arc-qomega-six-prime-preparation-cost"></a>
-
-**同一条路线换一个初始方向，要多付多少辨认代价？** `MODEL / ARGUED` 取[有限模数读数](#mirror-arc-qomega-six-finite-resolution)中的 $N=20$ 条九直角路径，等概率选择路径，五个接缝仍用 $(1,2,4,12,7)$。对固定制备 $v=(p,q)$，记 $b_m(v)$ 为不同的模 $m$ 末端射影读数个数。每个读数最多能正确辨认其所在类中的一条路径，故最优误判率恰为 $1-b_m(v)/N$。取参照制备 $v_*=(0,1)$，令 $b_1=1$。若 $\ell$ 为素数、$h=v_\ell(|p^2+pq-q^2|)$，则对所有 $j\ge1$，
-
-$$
-b_{\ell^j}(v)=b_{\ell^{\max(0,j-h)}}(v_*).
-$$
-
-这是逐对碰撞判据的直接结果：同奇偶词的每个行列式都含同一个缺额因子。若 $j\le h$，所有词在模 $\ell^j$ 下合为一类；超过这 $h$ 级，整张分类表才开始重现参照制备的精度层级。
-
-现在独立抽取模数：给 $m$ 的权重为 $\Lambda(m)e^{-m/X}$，其中 $\Lambda$ 为冯·曼戈尔特函数。素数定理与分部求和给出总权重渐近于 $X$。两条不同有理射线的非零整数行列式只有有限个因子，故有误判贡献的模数只有有限多个。记抽样后的最优误判率为 $P_v(X)$，则
-
-$$
-\lim_{X\to\infty}XP_v(X)=K(v)
-=\frac1N\sum_\ell\log\ell\sum_{j\ge1}\bigl(N-b_{\ell^j}(v)\bigr)
-=K(v_*)+\frac{N-1}{N}\log|p^2+pq-q^2|.
-$$
-
-最后一式来自每颗素数额外的 $h$ 个全碰撞层，每层增加 $N-1$。例如 $K(0,1)\simeq47.84723987$，$K(3,1)\simeq50.12524038$，差恰为 $(19/20)\log11$。所有单位缺额制备均在每个给定模数达到最小误判率，故在任意非负模数权重下也达到最小值。这个对数项度量初始标架对辨路造成的损失。[逐层计数与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397086134)
-
-<a id="mirror-arc-qomega-six-octant-cut"></a>
-
-**把六拍切成前后三拍，仪器留下哪几个比特？** `MODEL / ARGUED` 在[六块路径标记](#mirror-arc-qomega-six-finite-resolution)中，取初始列 $(0,1)$，五处接缝依次作 $1,2,4,8,16$ 次更新。把六位地址写作 $(x_1x_2x_3,y_1y_2y_3)$，沿模 $7$ 射影直线读取末端。仪器恰好看见
-
-$$
-(x_1,\ x_2,\ x_3\mathbin\oplus y_1\mathbin\oplus y_2\mathbin\oplus y_3).
-$$
-
-`CERT` 对上述初始列和接缝次序穷举全部 $64$ 个六位地址。八种三位读数按二进次序对应斜率 $\infty,0,2,3,6,1,5,4$。可先手算 $F^8=-I\bmod 7$，最后两处接缝遂在射影读数中消失。末三拍只按奇偶决定是否多作一次直角转动。逐项代入八种前三拍便得到上表。
-
-固定前三位，八个后缀按奇偶分为两个四元类。固定后三位，八个前缀各自单独成类。若均匀叠加这八个候选，将末端读数复制到正交的环境记录后忽略环境，则每个大小为 $k$ 的类贡献一个本征值 $k/8$。前一种切片给出纯度 $1/2$、最优猜中率 $1/4$，后一种给出纯度 $1/8$、猜中率 $1$。这两次实验使用同一组原生闭路和同一台仪器。六位字与两个卦限的对应属于所选编码，寄存器的等读关系依赖指定的接缝操作。[可重放的有限验证](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397220615)
-
-<a id="mirror-arc-qomega-six-prime-smoothing-crossings"></a>
-
-**按素数幂抽读时，线性归一化会朝哪个方向偏？** `MODEL / ARGUED` 沿用[九直角路径实验](#mirror-arc-qomega-six-prime-preparation-cost)的二十条路径，制备取 $(3,1)$。用 $g(t)=t^4e^{-t}/24$ 调节观察尺度，模 $m$ 的抽样权重为 $\Lambda(m)g(m/X)$。令 $b_m$ 为可辨类别数，记
-
-$$
- A(X)=\sum_m(1-b_m/20)\Lambda(m)g(m/X),\qquad Z(X)=\sum_m\Lambda(m)g(m/X).
-$$
-
-每对不同射线只有有限个可碰撞的模数，因此分子是有限和。精确误判率为 $A/Z$。把归一化换成素数定理给出的线性主项 $X$，即得 $A/X$。
-
-`CERT` 固定这二十条路径、制备和核函数。在 $X=70,80,90$，精确误判率减去线性估计依次约为 $+5.87\cdot10^{-9},-2.98\cdot10^{-9},+8.50\cdot10^{-10}$。区间计算逐项累加素数幂，并用正项几何上界控制尾和。三个区间均排除零，故误差在 $(70,80)$ 和 $(80,90)$ 中各至少换号一次。
-
-这项观察里，几何决定哪些模数会混淆路径，算术决定这些模数获得多少权重。将 $Z(X)$ 作梅林反演，其因子为 $-\Gamma(s+4)\zeta'(s)/(24\zeta(s))$。书中冻结的[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)将非平凡零点对应的极点定位在 $\operatorname{Re}s=1/2$；具体三个尺度的符号由上述有限区间计算给出。[逐项核算与尾界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397309042)
+- <a id="mirror-arc-qomega-six-block-records"></a> [六个原生闭路拼成的 $64$ 条路线，末端能读出几种？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-six-block-records) · [六区块寄存器的读数](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-six-block-records) <details><summary>逐项链接</summary><a id="mirror-arc-qomega-six-native-reading-cost"></a> [只在五个接缝更新，怎样从一个末端读出六块的先后？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-six-native-reading-cost) · <a id="mirror-arc-qomega-six-finite-resolution"></a> [有限位宽的读数还能分开同样的路径吗？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-six-finite-resolution) · <a id="mirror-arc-qomega-six-prime-preparation-cost"></a> [同一条路线换一个初始方向，要多付多少辨认代价？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-six-prime-preparation-cost) · <a id="mirror-arc-qomega-six-octant-cut"></a> [把六拍切成前后三拍，仪器留下哪几个比特？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-six-octant-cut) · <a id="mirror-arc-qomega-six-prime-smoothing-crossings"></a> [按素数幂抽读时，线性归一化会朝哪个方向偏？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-six-prime-smoothing-crossings)</details>
 
 - <a id="mirror-arc-qomega-bilateral-hopf-cuts"></a> [同一原胞，固定左卦与固定右卦各能看见多少？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bilateral-hopf-cuts) · [副本数与方向信息](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bilateral-hopf-cuts) <details><summary>逐项链接</summary><a id="mirror-arc-qomega-bilateral-ray-readout"></a> [探头若也服从对径认同，会丢失哪些地址？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bilateral-ray-readout) · <a id="mirror-arc-qomega-bilateral-single-qubit"></a> [只交给观察者一份量子比特，他能猜中哪一卦？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bilateral-single-qubit) · <a id="mirror-arc-qomega-octant-second-copy"></a> [哪一份量子态开始显出左右切片的差别？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-octant-second-copy) · <a id="mirror-arc-qomega-route-copy-count"></a> [同到 $e_2$ 的一段弧和两段弧，几份量子态能辨出所走的路？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-copy-count) · <a id="mirror-arc-qomega-many-copy-arc-error"></a> [第六份态显出差异以后，增加份数能把误判率压到多少？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-many-copy-arc-error) · <a id="mirror-arc-qomega-hidden-tangent-onset"></a> [观察者只知道切向的分布，几份态还能看出两条弧的差异？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-hidden-tangent-onset)</details>
 
@@ -339,7 +268,11 @@ $$
 
 六份的最优辨路率为 $1/2+\sqrt{15}|W|/16$。在六次张量积展开中，所有变化的矩都正比于 $W$。代入 $(3/5,4/5)$，在七维对称空间把密度矩阵之差除以 $W$，其特征多项式为 $x(x^2-5/192)^3$，于是由迹范数得到上式。能达到的最大值是 $1/2+\sqrt5/96$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397635848)
 
-- <a id="mirror-arc-qomega-route-li-deficit"></a> [在两条原生弧上，可以把黎曼零点的正性具体读成什么？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-li-deficit) · [从费耶尔谱测量路径亏量](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-li-deficit) <details><summary>逐项链接</summary><a id="mirror-arc-qomega-route-fejer-estimator"></a> [按原来的持续零点条目分布抽样，能否用有界的原生读数估计同一个李系数？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-fejer-estimator)</details>
+**李系数的有界读数。** 固定探测器的跨零点亏额给出李系数；按原持续出现律抽样时，有限谐波展开和可见度补偿给出有限方差评分。完整论证与制备条件见下列专题入口。
+
+- <a id="mirror-arc-qomega-route-li-deficit"></a>[双弧亏额与李系数](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-li-deficit)
+- <a id="mirror-arc-qomega-route-fejer-estimator"></a>[原出现律下的有限 Fejér 估计器](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fejer-estimator)
+- <a id="mirror-arc-qomega-route-finite-phase-access"></a>[有限相位副本、查询与原生制备义务](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-finite-phase-access)
 
 <a id="mirror-arc-qomega-walsh-centroid-entropy"></a>
 
@@ -431,7 +364,7 @@ $$
 
 <a id="mirror-arc-qomega-adaptive-li-asymptotic"></a>
 
-**如果每个零点都用最佳标签，整项李系数还留下多少？** `MODEL / ARGUED` 在[双弧标定](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-li-deficit)中取 $t\ge2$，把固定和最佳读法的总亏额均除以 $g_t$。固定读法给出 $\lambda_n$。令 $\theta_\gamma=2\arctan(1/(2\gamma))$，最佳读法给出
+**如果每个零点都用最佳标签，整项李系数还留下多少？** `MODEL / ARGUED` 在[双弧标定](#mirror-arc-qomega-route-li-deficit)中取 $t\ge2$，把固定和最佳读法的总亏额均除以 $g_t$。固定读法给出 $\lambda_n$。令 $\theta_\gamma=2\arctan(1/(2\gamma))$，最佳读法给出
 
 $$
 B_n=\lambda_n+4\sum_{\gamma>0:\,\cos(n\theta_\gamma)<0}\cos(n\theta_\gamma).
@@ -554,9 +487,9 @@ $$
 
 <a id="mirror-arc-qomega-orthogonal-clock-match"></a>
 
-**同一对事件之间，一次与两次正交能否积累相同固有时？** 对[上述射影圆弧](#mirror-arc-qomega-native-orthogonal-lift)另选静态乘积度规 $ds^2=-dt^2+d\ell^2$，取光速为一。以一段正交短弧的长度为单位，直达路长 $1$，经第三条射线的折线路长 $2$。允许停留与分段匀速运动。把原胞的有理读数 $\dot\tau(\nu)=(1-\nu^2)/(1+\nu^2)$、$v(\nu)=2\nu/(1+\nu^2)$ 分别作为钟速与空间速度。两只钟可以同时从同一处出发、同时在同一处抵达，读数也一致。直达者先静止 $3$，再以速度 $4/5$ 行走 $5/4$，其钟走过 $3+(5/4)(3/5)=15/4$。绕行者两段各花 $17/8$，速度 $8/17$，其钟走过 $2(17/8)(15/17)=15/4$。共同坐标时长为 $17/4$。
+**同一对事件之间，一次与两次正交能否积累相同固有时？** `MODEL` 对[上述射影圆弧](#mirror-arc-qomega-native-orthogonal-lift)另选静态乘积度规 $ds^2=-dt^2+d\ell^2$，取光速为一。以一段正交短弧的长度为单位，直达路长 $1$，经第三条射线的折线路长 $2$。允许停留与分段匀速运动。把原胞的有理读数 $\dot\tau(\nu)=(1-\nu^2)/(1+\nu^2)$、$v(\nu)=2\nu/(1+\nu^2)$ 分别作为钟速与空间速度。`ARGUED` 两只钟可以同时从同一处出发、同时在同一处抵达，读数也一致。直达者先静止 $3$，再以速度 $4/5$ 行走 $5/4$，其钟走过 $3+(5/4)(3/5)=15/4$。绕行者两段各花 $17/8$，速度 $8/17$，其钟走过 $2(17/8)(15/17)=15/4$。共同坐标时长为 $17/4$。
 
-一般地，设速度上限 $r=v(h)$，$0<h<1$，总时长 $T$，路程 $L\le rT$。钟速函数 $\sqrt{1-v^2}$ 的凹性给出上界 $\tau\le\sqrt{T^2-L^2}$，连接 $v=0,r$ 两端的弦给出下界 $\tau\ge T-hL$。匀速达到上界，满速加停留达到下界，按任意比例在相应路段上组合这两种日程可取得中间各值。故长度 $1$ 与 $2$ 的两条路径能对钟，当且仅当 $T\ge(4+h^2)/(2h)$。临界时绕行者取 $\nu=h/2$；上例取 $h=1/2$。沿原路改变速度仍保留射影提升终点及圆度规的空间平行输运。把这些钟用于物理测量，需要单独给定上述度规与运动规则。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403904091)
+`ARGUED` 一般地，设速度上限 $r=v(h)$，$0<h<1$，总时长 $T$，路程 $L\le rT$。钟速函数 $\sqrt{1-v^2}$ 的凹性给出上界 $\tau\le\sqrt{T^2-L^2}$，连接 $v=0,r$ 两端的弦给出下界 $\tau\ge T-hL$。匀速达到上界，满速加停留达到下界，按任意比例在相应路段上组合这两种日程可取得中间各值。故长度 $1$ 与 $2$ 的两条路径能对钟，当且仅当 $T\ge(4+h^2)/(2h)$。临界时绕行者取 $\nu=h/2$；上例取 $h=1/2$。沿原路改变速度仍保留射影提升终点及圆度规的空间平行输运。把这些钟用于物理测量，需要单独给定上述度规与运动规则。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403904091)
 
 <a id="mirror-arc-qomega-octant-arc-interpolations"></a>
 
@@ -572,9 +505,9 @@ $$
 
 <a id="mirror-arc-qomega-full-frame"></a>
 
-**一次门和两次门能把整副标架送到同一方向吗？** 从 $x=1$ 出发，直达用一枚 §38.18 门，绕行用两枚依次选择的门，允许重复与静止段。相邻带符号单位端点按覆盖球面短弧连接，输运三根有方向的相互正交切向量。在 $64^3=262144$ 个有序地址组合中，射影终点相同的有 $22528$ 个。用对径映射的微分 $-I$ 把标架放回同一终点比较，完整标架相同的恰有 $4960$ 个。若要求起点、中间点和终点三者两两正交，射影同端点的组合有 $3072$ 个，全部给出不同的完整标架。
+**一次门和两次门能把整副标架送到同一方向吗？** `MODEL` 从 $x=1$ 出发，直达用一枚 §38.18 门，绕行用两枚依次选择的门，允许重复与静止段。相邻带符号单位端点按覆盖球面短弧连接，输运三根有方向的相互正交切向量。`CERT` 在 $64^3=262144$ 个有序地址组合中，射影终点相同的有 $22528$ 个。用对径映射的微分 $-I$ 把标架放回同一终点比较，完整标架相同的恰有 $4960$ 个。若要求起点、中间点和终点三者两两正交，射影同端点的组合有 $3072$ 个，全部给出不同的完整标架。
 
-这个计数有几何判据。设绕行经 $m$ 到达直达路的同一带符号终点 $y$。若三提升张成至多二维子空间，两路沿同一大圆，额外绕行整圈后标架复原；静止段也保持标架。若三提升独立，置 $p=x\cdot m,q=m\cdot y,c=x\cdot y$，则直达与绕行的纵向切向量夹角余弦 $A$ 满足 $1-A=\det G(x,m,y)/[(1+p)(1+q)(1+c)]>0$。若绕行到达 $-y$，取垂直于 $x,m,y$ 的一个有向法矢，各段输运均保留它，到终点作对径识别时它反向。三维有向标架的相对转动于是恰为半圈。全部 $10560$ 个异号终点组合如此，同号终点中也有 $288$ 个半圈。只记录转角，仍可能丢失提升的奇偶信息。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404248731)
+`ARGUED` 这个计数有几何判据。设绕行经 $m$ 到达直达路的同一带符号终点 $y$。若三提升张成至多二维子空间，两路沿同一大圆，额外绕行整圈后标架复原；静止段也保持标架。若三提升独立，置 $p=x\cdot m,q=m\cdot y,c=x\cdot y$，取 $T_xS^3\cap\operatorname{span}(x,m,y)$ 内同一个初始单位切向量，沿两条路径分别平行输运。其两个终点像的夹角余弦 $A$ 满足 $1-A=\det G(x,m,y)/[(1+p)(1+q)(1+c)]>0$。若绕行到达 $-y$，取垂直于 $x,m,y$ 的一个有向法矢，各段输运均保留它，到终点作对径识别时它反向。三维有向标架的相对转动于是恰为半圈。全部 $10560$ 个异号终点组合如此，同号终点中也有 $288$ 个半圈。只记录转角，仍可能丢失提升的奇偶信息。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404248731)
 
 <a id="mirror-arc-qomega-terminal-tangent"></a>
 
@@ -873,7 +806,7 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 <a id="mirror-arc-qomega-native-prime-probe"></a>
 
-**素数输入怎样改变一拍与两拍的返回率？** 沿用[一拍与两拍实验](#mirror-arc-qomega-native-second-cut)的固定双射 $b=\pi(a)$，各标签共享正实部旋量的相位约定。制备各卦概率 $p_a=(1+\lambda a_1)/8$ 的纯态，在同一受控门相干作用一次或两次后，把系统投影回其制备射线。写 $D=\sum p_a(a-b)$、$C=\sum p_a(a\times b)$，两次实验的返回概率之差为 $\Delta=P_1-P_2=-D\cdot C/4$。均匀时 $D=0$，故每种配对都有 $\Delta=\lambda(A+B\lambda)$。在两个端点 $\lambda=\pm1$，概率之差的绝对值至多为一，于是整个区间都有 $|\Delta|\le|\lambda|$。配对 $(x,y,z)\mapsto(-x,-z,y)$ 在每一点都取到上界，两种返回率分别是 $(1-\lambda)^2/4,(1+\lambda)^2/4$。由书中引用的[经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点在临界线上。固定素数 $p$，令 $\lambda=\lambda_p(T)=N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log p)$，其中零点按重数计，$N(T)>0$ 为所计零点数。由[固定频率兰道公式](appendix-c.md)，当 $T\to\infty$ 时带符号的平均值渐近于 $-(\log p)/(\sqrt p\log T)$，最优绝对差为其绝对值。这里允许实数制备。前十万正纵坐标给出的最大差异在 $p=2$ 时约为 $0.058418$，在 $p=13$ 时约为 $0.084813$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403716103)
+**素数输入怎样改变一拍与两拍的返回率？** `MODEL` 沿用[一拍与两拍实验](#mirror-arc-qomega-native-second-cut)的固定双射 $b=\pi(a)$，各标签共享正实部旋量的相位约定。制备各卦概率 $p_a=(1+\lambda a_1)/8$ 的纯态，在同一受控门相干作用一次或两次后，把系统投影回其制备射线。写 $D=\sum p_a(a-b)$、$C=\sum p_a(a\times b)$。`ARGUED` 两次实验的返回概率之差为 $\Delta=P_1-P_2=-D\cdot C/4$。均匀时 $D=0$，故每种配对都有 $\Delta=\lambda(A+B\lambda)$。在两个端点 $\lambda=\pm1$，概率之差的绝对值至多为一，于是整个区间都有 $|\Delta|\le|\lambda|$。配对 $(x,y,z)\mapsto(-x,-z,y)$ 在每一点都取到上界，两种返回率分别是 $(1-\lambda)^2/4,(1+\lambda)^2/4$。由书中引用的[经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点在临界线上。固定素数 $p$，令 $\lambda=\lambda_p(T)=N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log p)$，其中零点按重数计，$N(T)>0$ 为所计零点数。由[固定频率兰道公式](appendix-c.md)，当 $T\to\infty$ 时带符号的平均值渐近于 $-(\log p)/(\sqrt p\log T)$，最优绝对差为其绝对值。`MODEL` 这里允许实数制备。`NUM` 前十万正纵坐标给出的最大差异在 $p=2$ 时约为 $0.058418$，在 $p=13$ 时约为 $0.084813$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403716103)
 
 <a id="mirror-arc-qomega-frame-prime-squares"></a>
 
