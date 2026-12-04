@@ -61,25 +61,57 @@ def endpoint_index(address, depth):
     return None
 
 
-def read(slots):
-    """Return the exact set of possible first indices, or None to abstain."""
-    minimum = maximum = 1
-    depth = 0
-    for first, second in slots:
-        if not all(type(i) is int and 0 <= i < 8 for i in (first, second)):
-            raise ValueError("An octant index must be an integer from 0 through 7")
-        small, large = sorted((first, second))
-        minimum = 64 * minimum + 8 * small + large
-        maximum = 64 * maximum + 8 * large + small
-        depth += 1
+def extend(minimum, maximum, slot):
+    first, second = slot
+    if not all(type(i) is int and 0 <= i < 8 for i in (first, second)):
+        raise ValueError("An octant index must be an integer from 0 through 7")
+    small, large = sorted((first, second))
+    return 64 * minimum + 8 * small + large, 64 * maximum + 8 * large + small
 
-    left = endpoint_index(minimum, depth)
-    right = endpoint_index(maximum, depth)
+
+def attainable(left, right):
     if left is None or right is None:
         return None
     # Both addresses occur. Within one dyadic layer the index is
     # nondecreasing and can take only two consecutive values.
     return tuple(range(left, right + 1))
+
+
+def read(slots):
+    """Return the exact set of possible first indices, or None to abstain."""
+    minimum = maximum = 1
+    depth = 0
+    for slot in slots:
+        minimum, maximum = extend(minimum, maximum, slot)
+        depth += 1
+    return attainable(endpoint_index(minimum, depth), endpoint_index(maximum, depth))
+
+
+def read_until_fixed(slots, depth):
+    """For a valid stream of known length, return (full-reader answer, slots consumed)."""
+    if type(depth) is not int or depth < 0:
+        raise ValueError("Expected a nonnegative integer frame count")
+    stream = iter(slots)
+    minimum = maximum = 1
+    remaining = 64**depth
+    consumed = 0
+    while True:
+        # Every completion of a prefix lies between its zero and all-63 suffixes.
+        # In the order lower index, inconclusive, upper index, the test is monotone.
+        left = endpoint_index(minimum * remaining, depth)
+        left_last = endpoint_index((minimum + 1) * remaining - 1, depth)
+        right = endpoint_index(maximum * remaining, depth)
+        right_last = endpoint_index((maximum + 1) * remaining - 1, depth)
+        if left == left_last and right == right_last:
+            return attainable(left, right), consumed
+
+        try:
+            slot = next(stream)
+        except StopIteration as exc:
+            raise ValueError("The stream ended before its answer was fixed") from exc
+        minimum, maximum = extend(minimum, maximum, slot)
+        consumed += 1
+        remaining //= 64
 
 
 def main():
@@ -93,6 +125,9 @@ def main():
         result = read(slots)
         assert result == expected
         print(f"{first} then {depth - 1} copies of {repeated} gives {result}")
+
+    # After its first slot, every possible suffix gives this same two-index answer.
+    assert read_until_fixed([(1, 6)], depth) == ((1, 2), 1)
 
     # This single integer address lies inside the transition guard.
     # Its lower digits come from bisection in the 85-frame layer.
