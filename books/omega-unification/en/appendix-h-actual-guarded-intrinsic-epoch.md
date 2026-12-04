@@ -429,10 +429,10 @@ $$
 $$
 At the same four-vertex settings, the crossed difference at the root, including the same normalization, is enclosed in $(0.13284409178549,0.13284409178551)$ at $N=35$, $(0.13053346376326,0.13053346376328)$ at $N=207$, and $(0.12510277136495,0.12510277136498)$ at $N=1222$. Each product is composed on the full graph before root compression.
 
-The interval replay uses SymPy, mpmath and python-flint. Run it from the repository root.
+The interval replay uses SymPy, mpmath and python-flint. Run it from the experiment repository root.
 
 ~~~sh
-python3 books/omega-unification/replay/rational-spin-resonant-clock.py
+python3 experiments/ch39-omega-research/replay/rational-spin-resonant-clock.py
 ~~~
 
 ## Directed word clusters and a prime clock on the same native generator {#ou-original-prime-directed-clusters}
@@ -776,10 +776,10 @@ On a prepared eigenspace of known energy $E>0$, the two log transfers differ by 
 
 On the actual four-vertex graph take $m=1$, $t=1/4$, $\varepsilon=1/2$ and $N=35$. Arb gives zero positive ordinates below $14$ and one below $15$. Using all prime powers through each squared mesh and 1024 closed frequency cells, the replay encloses the difference between the complex root response and the first-ordinate template, extended across $[14,15]$, by $0.074573$ in modulus. On the whole interval $|Z_{35}|>0.6657$, so the threshold $1/2$ retains the entire interval. The derivative of $\Im Z_{35}$ lies between $-1.027$ and $-0.1249$. Its unique crossing is in $(14.1247859813,14.1247859815)$. The certified first ordinate lies higher by $(0.0099391602,0.0099391605)$. The phase crossing supplies a finite candidate with a measured center bias.
 
-Run the interval replay with SymPy and python-flint from the repository root.
+Run the interval replay with SymPy and python-flint from the experiment repository root.
 
 ~~~sh
-python3 books/omega-unification/replay/rh-resonant-scan-finite-arb.py
+python3 experiments/ch39-omega-research/replay/rh-resonant-scan-finite-arb.py
 ~~~
 
 ## Equal-clock continuations recover the composable transport class {#ou-actual-composable-transport}
@@ -807,7 +807,7 @@ The crossed resonant clock supplies these signed scalar reports on the four-vert
 The exact rational products and positive Gram pivots are checked by the following replay.
 
 ~~~sh
-python3 books/omega-unification/replay/rational-spin-context.py
+python3 experiments/ch39-omega-research/replay/rational-spin-context.py
 ~~~
 
 ### Six equal-clock traces determine tangent transport {#ou-actual-six-tangent-traces}
@@ -838,7 +838,7 @@ Twelve forward triangles per control give a stronger bound with the same six sca
 For integer quaternions $X,Y\ne0$, the same observations give a direct ray test. Their equalities take the form $(D_i\cdot X)^2N(Y)=(D_i\cdot Y)^2N(X)$, using conjugated rows in the observation convention and squared norm $N$. Pick a row with $\beta=D_i\cdot X\ne0$ and let $\alpha=D_i\cdot Y$. Then $\alpha^2N(X)=\beta^2N(Y)$ and $\alpha\ne0$. The integer vectors $\alpha X-\beta Y$ and $\alpha X+\beta Y$ are orthogonal. Each row evaluates to zero on one of them by the same difference-of-squares identity. The complementary row proof implies one vector vanishes, giving integer ray multipliers. The converse follows by quadratic scaling.
 
 ~~~sh
-python3 books/omega-unification/replay/rational-six-tangent-traces.py
+python3 experiments/ch39-omega-research/replay/rational-six-tangent-traces.py
 ~~~
 
 ## Exact aggregate clocks for rational marked closures {#ou-actual-rational-swapped-closure}
@@ -878,5 +878,5 @@ Here $v_l-v_s=O(\varepsilon^2)$, so $a_{\min}=O(\varepsilon)$. For instance, the
 The rational arc readouts can be reproduced by the following replay.
 
 ~~~sh
-python3 books/omega-unification/replay/rational-swapped-arc-replay.py
+python3 experiments/ch39-omega-research/replay/rational-swapped-arc-replay.py
 ~~~

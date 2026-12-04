@@ -130,3 +130,21 @@ $$
 From the first block $J_*$ above the threshold onward, $N_j\theta^2>4\ell_{J_*}2^{j-J_*}$, where $N_j=K2^j$. The sum of the first terms is $O(C/K)$. The sum of the second terms is $O((C/K)^2\sum_jt_j^2)$, finite because $t_j=(1+j\log 2)^{-1}$. This is the step that uses square summability. Independence across blocks gives $1+\chi^2=\prod_j(1+\chi_j^2)$ on every finite collection. Its TV distance is at most half the square root of $\exp[O(C/K+(C/K)^2\sum_jt_j^2)]-1$. The bound passes to infinite paths because their TV distance is the supremum over finite prefixes.
 
 **Choosing the copy budget.** First choose $C$ so the summed exhaustion probabilities are below $\epsilon/3$. Next choose $A$ to make the threshold-crossing and truncation tails across all 112 coordinates total less than $\epsilon/3$. Finally choose $K$ to satisfy the moment bound and make the remaining small- and large-coherence errors together smaller than $\epsilon/3$ across all coordinates. Each choice is uniform in $R$. Since the next block is twice as long, its independent inventory can be gathered during the current block at two unit budgets per step. The first step also prepares its own block of length one. A unit budget uses $112K$ coordinate measurements and $2C$ basis labels, so $3(112K+2C)$ fresh copies per step suffice.
+
+### A copy lower bound at iterated-logarithm decay
+
+Suppose the retention at step $k$ satisfies $r_k^2\sim\kappa/\log\log k$ for some $\kappa>0$. Even with arbitrary quantum memory, a device required to output at each step using at most $n$ fresh copies has supremum path error at least $1-\exp(-8\kappa/n)$ over mixed inputs. For example, when $\kappa=1$, a device seeking at most 1% error on every input needs a budget of at least **796 copies per step**. A sufficient budget at this accuracy remains open. All logarithms here are natural.
+
+Split the eight basis labels into two groups of four. Let $u,v$ be the uniform unit vectors on their respective groups, each with four nonzero entries equal to $1/2$. Use the inputs
+
+$$
+R_h=\tfrac12\bigl(uu^*+vv^*+h(uv^*+vu^*)\bigr),\qquad 0\le h<1 .
+$$
+
+Call an address a crossing if its labels belong to different groups. Every population equals $1/8$. The squared moduli sum to $h^2/2$ on crossings and to $3/8$ on off-diagonal addresses within a group. Thus the ideal crossing probability is $b_k(h)=4h^2r_k^2/[1+(3+4h^2)r_k^2]$. The input $R_0$ allows off-diagonal reports within a group and gives crossing probability zero.
+
+Set $T_j=j!$. The retention asymptotic gives $S_T\sim\kappa T/\log\log T$ by taking the ratio of the successive differences of $S_T$ and $T/\log\log T$. Hence $S_{T_{j-1}}/S_{T_j}\to0$ and $T_j/S_{T_j}\sim(\log j)/\kappa$. For fixed $s>0$ put $h_j^2=s/(4S_{T_j})$, discarding finitely many initial terms. The crossing probabilities up to $T_j$ sum to $s+o(1)$ since $r_k^2\to0$ gives $\sum_{k\le T}r_k^4=o(S_T)$. Their sum up to $T_{j-1}$ tends to zero, as does the largest single-step probability. The ideal draws are independent. Taking logarithms in the no-crossing probability $\prod_k(1-b_k(h_j))$ shows that the first crossing falls in $(T_{j-1},T_j]$ with probability tending to $1-e^{-s}$.
+
+Write $E_j$ for this window event. The simulator assigns total probability at most one to the disjoint events on $R_0$, so along a subsequence $u_0(E_j)\le1/j$. All $R_h$ share the eigenvectors $(u\pm v)/\sqrt2$, with weights $(1\pm h)/2$. Every simulated event through $N=nT_j$ copies assigns an acceptance probability in $[0,1]$ to each length-$N$ sign string, given by the diagonal of its measurement effect in the product eigenbasis. Let $L_j$ be the likelihood ratio of those strings under $R_{h_j}$ relative to $R_0$. Under $R_{h_j}$, its logarithm is a sum of $N$ independent values $\log(1\pm h_j)$. Its mean is $N(h_j^2/2+O(h_j^4))\sim (ns/(8\kappa))\log j$ and its variance is $O(Nh_j^2)=O(\log j)$.
+
+For $ns<8\kappa$ choose $ns/(8\kappa)<a<1$. Chebyshev's inequality gives $\Pr_{h_j}(L_j>j^a)\to0$. Along the selected subsequence the simulated event probability is at most $j^a u_0(E_j)+\Pr_{h_j}(L_j>j^a)\to0$. Subtract this from the ideal window probability and let $s$ increase to $8\kappa/n$ to obtain the bound. Rational matrices also suffice as witnesses by choosing rational $h_j$ with $4h_j^2S_{T_j}\to s$.
