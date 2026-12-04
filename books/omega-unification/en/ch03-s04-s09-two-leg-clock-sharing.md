@@ -291,6 +291,19 @@ F_\epsilon(t)=\frac{1}{\sqrt{\epsilon}}\arctan\!\left(\frac{t-z_*}{\sqrt{\epsilo
 $$
 It has derivative $1/(\epsilon+(t-z_*)^2)$. Partition its range into equal steps below a fixed upper bound. This makes each resulting interval short enough to keep all mixed chords on it below the observation. The fast rays also lie below it, so one slope separates strictly from the slow vertices, fast vertices and zero. The coordinate range has length at most $\pi/\sqrt{\epsilon}$, giving the count bound. The constants apply to the fixed responses above. An application to a specified prime window requires matching both response curves and the dormant cell. [Square-root bounds for the minimum count](lean:D5/S3/Geometry/ProbabilityTransport/TwoActiveClockClearanceScaling.minimum_count_sqrt_bounds)
 
+**What is the leading constant in the square-root bounds?** Let $h(t)=H(t,t)$ and keep the same model, window and observation. Set
+$$
+\beta=\partial_2 H(z_*,z_*),\qquad \kappa=-\frac{h''(z_*)}{2}.
+$$
+Both are strictly positive. The least count satisfies
+$$
+\lim_{\epsilon\downarrow0}\sqrt{\epsilon}\,N(\epsilon)=\frac{\pi\beta}{\sqrt{\kappa}}.
+$$
+
+Near $z_*$ the slow parameter decreases the chord height and the fast parameter increases it. On a subinterval $[a,b]$ the highest mixed chord is therefore $H(a,b)$. The fast rays already have strict clearance, so a strict separator on the whole interval exists exactly when $H(a,b)<q+\epsilon$. This condition relates the allowable interval length to the clearance at its left endpoint. Bounding the quadratic coefficient of the diagonal deficit by $\kappa\pm\eta$ and the fast derivative by $\beta\pm\eta$ gives an arctangent coordinate for each bound. For the lower bound, clip the cover to the neighborhood and sum its coordinate lengths. This sum covers the full neighborhood width even if intervals overlap.
+
+For a fixed neighborhood, the rest of the window admits a cover with a bounded count independent of $\epsilon$. The neighborhood width in the arctangent coordinate with quadratic coefficient $k$, multiplied by $\sqrt{\epsilon}$, tends to $\pi/\sqrt{k}$. Letting $\eta$ decrease to zero gives the stated constant for the fixed responses. An application to a specified prime window requires matching both response curves and the dormant cell. [Exact limit of the least certificate count](lean:D5/S3/Geometry/ProbabilityTransport/TwoActiveClockExactLimit.minimum_count_exact_limit)
+
 **How many readings does the abstract clipped-sinh model require?** For any finite set of $n$ distinct positive rates $s_i$ and any fixed offset bound $b$, the abstract formula for $F$ admits a uniform joint inverse from the $n$ commands $T+j$ with $0\le j<n$ and sufficiently large $T$. Take two tables of total mass one, allowing zero cells and allowing the comparison table to have negative entries. If the first table is nonnegative, both offsets have magnitude at most $b$, and the largest mean discrepancy is $\eta$, the offset and each cellwise discrepancy are at most $C\eta$, where $C$ depends on the design and the bound.
 
 At late times all the rates have activated. With $A_i^\pm=p_i e^{\pm s_i\Delta}$, set $V^\pm_{ji}=e^{\pm j s_i}$ and $D_T=\operatorname{diag}(e^{-Ts_i})$. Multiplying the mean vector by $(4/J) D_T(V^+)^{-1}$ gives $A^+-4D_T(V^+)^{-1}V^-D_T A^-$. Distinct positive rates make $V^+$ invertible. For the positive amplitudes, evaluating $\sum_i A_i^+e^{-s_i\Delta'}-1$ at the comparison offset gives terms of one sign, with a lower bound proportional to $|\Delta-\Delta'|$ over the allowed interval. The recovered offset then controls the cell errors. The negative amplitudes are Lipschitz in the offset and the cell masses, and their contribution after the matrix multiplication shrinks with $e^{-2T\min_i s_i}$. Choosing $T$ sufficiently late absorbs that term into the estimate.

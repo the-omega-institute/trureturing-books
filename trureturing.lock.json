@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f0699f4160569e3c50cc6a2e5d71adf541736308",
-  "pinned_at": "2026-12-04T06:38:00Z",
+  "commit": "72bc770942d201874b2173c6311f5477fcf8e1fc",
+  "pinned_at": "2026-12-04T07:16:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15618,6 +15618,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockExactLimit.minimum_count_exact_limit": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockExactLimit",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockExactLimit.minimum_count_exact_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:ee31973aacf616ed066d7712e8036ba427c7bddaf468bb45bddfb62f277e94db",
+      "line": 767,
+      "signature": "public theorem minimum_count_exact_limit : ∃ z : ℝ, maximizingOffset z ∧ let β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockUnboundedCover.result": {
       "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockUnboundedCover",
       "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockUnboundedCover.result",
@@ -16620,7 +16633,8 @@
       "kind": "theorem",
       "statement_id": "sha256:22c0c023e3be721b225c67597244468f3759b7730272a9209e036ccc853f0261",
       "line": 28,
-      "signature": "theorem policy_change_implies_memory_change {Question : Type u} {Memory : Type v} {Action : Type w} (policy : Question -> Memory -> Action) (question : Question) (holonomy : Memory -> Memory) (memory : Memory) (policyChanges : policy question (holonomy memory) ≠ policy question memory) : holonomy memory ≠ memory"
+      "signature": "theorem policy_change_implies_memory_change {Question : Type u} {Memory : Type v} {Action : Type w} (policy : Question -> Memory -> Action) (question : Question) (holonomy : Memory -> Memory) (memory : Memory) (policyChanges : policy question (holonomy memory) ≠ policy question memory) : holonomy memory ≠ memory",
+      "axioms": []
     },
     "D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification.anchored_phase_classification": {
       "module": "D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification",
