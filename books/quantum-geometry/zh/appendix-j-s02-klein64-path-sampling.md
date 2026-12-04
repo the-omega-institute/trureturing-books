@@ -102,15 +102,13 @@ $$
 
 对七个基态分别测母标签，见到一次错标即拒绝。若 $p>c\delta^4$，每个设置取 $O(\delta^{-4}\log(1/\alpha))$ 次调用就可将漏检概率压到 $\alpha/2$。对等幅输入用前述 Pauli 层析把 Frobenius 误差控制在 $c'\delta^2$ 以内，失败概率至多 $\alpha/2$。布居是输出的线性函数，平方模读数有上面的 Lipschitz 界，因此可将 $u,q$ 的估计与常数倍 $\delta^2$ 的阈值比较。适当选择小常数，使通过时 $p^{1/4}+\sqrt u+q<\delta/C_{d,h}$，即得上界。
 
-**随精度重选至多八种纯态，能否赶上九设置？** 每档 $\delta$ 均可预先重选列表，随后独立制备各个探针，最终允许集体测量。下面对所有列表给出一致的 $\Omega_d(\delta^{-5/2}\log(1/\alpha))$ 调用数下界。一个已知八设置方案的上界为 $O_d(\delta^{-4}\log(1/\alpha))$。八设置最佳精度指数在 $[5/2,4]$ 内，确值仍待确定。九设置仍是达到二次精度指数的最小数目。
+**随精度重选至多八种纯态，能否赶上九设置？** 每档 $\delta$ 均可预先重选列表，随后独立制备各个探针，最终允许集体测量。下面对所有列表给出一致的 $\Omega_d(\delta^{-3}\log(1/\alpha))$ 调用数下界。一个已知八设置方案的上界为 $O_d(\delta^{-4}\log(1/\alpha))$。八设置最佳精度指数在 $[3,4]$ 内，确值仍待确定。九设置仍是达到二次精度指数的最小数目。
 
 若探针张成真子空间，前述捏合给出完全相同的探针输出。其全态误差在子空间的选择上有一致正下界：固定非平凡秩的正交投影构成紧集，归一化读数的分母有一致正下界，故全态误差是投影的连续函数。它在每个投影上为正，且非平凡秩只有有限种。空列表可任选一个这样的投影。其余情形取列表中的 $d=8$ 个独立单位向量 $v_i$。沿其余向量向 $v_i$ 作投影，再除以算子范数，写成 $L_i=v_i u_i^*$，其中 $u_i$ 是单位向量、$\operatorname{tr}(L_i)>0$，每个探针都是每个 $L_i$ 的实特征向量。记 $m=\max_{i,a\ne b}|(L_i)_{ab}|$。下文 $m$ 衡量投影偏离计算坐标轴的程度。
 
 若 $m$ 小，选 $a$ 使 $|(v_i)_a|\ge1/\sqrt d$，则其余 $|(u_i)_b|\le\sqrt d\,m$，所以 $|(u_i)_a|\ge1/2$，继而其余 $|(v_i)_b|\le2m$。因迹为实数，第 $a$ 个对角元的虚部绝对值至多为其余对角元绝对值之和，即 $O_d(m^2)$。每个 $L_i$ 因此距实对角矩阵 $\operatorname{Re}\operatorname{diag}(L_i)$ 至多 $C_dm$，增大常数即可覆盖所有 $m$。若 $m=0$，计算基捏合对探针完全不可见。
 
-第一种扰动是对母态施加 $(1-w)R+w\operatorname{diag}(R)$ 后附相同子态。与精确设备相比，等幅态的对角母胞总概率从 $1/d$ 变为 $1/[1+(d-1)(1-w)^2]$，零点导数为 $2(d-1)/d^2$。取 $w$ 为适当常数倍的 $\delta$。每个探针与其原态的保真度平方为 $1-w(1-\sum_a|(v_i)_a|^4)\ge1-C_d\delta m^2$。用前述乘积输出迹距离判别界，所需调用数至少为常数倍的 $(\delta m^2)^{-1}\log(1/\alpha)$。
-
-第二种扰动用达到 $m$ 的 $L=L_i$ 与两个子标签。取 $\lambda=(2/3,1/3)$、$k=(1,-2)$，定义
+用同一组分支做两种实验。先保留子标签，选达到 $m$ 的 $L=L_i$。取 $\lambda=(2/3,1/3)$、$k=(1,-2)$，定义
 
 $$
  J_s=e^{ik_stL},\qquad B=\Bigl(\sum_s\lambda_sJ_s^*J_s\Bigr)^{-1/2},
@@ -121,7 +119,15 @@ $$
 
 量化这种扰动在其他输入上的行误差。对纯态 $\psi$ 写 $p_a=|\psi_a|^2$、$g_a=-2\operatorname{Im}(\bar\psi_a(L\psi)_a)$ 及 $z_a=g_a-p_a\sum_b g_b$。因为 $B'(0)=0$，去除标签权重后的布居为 $p_a+k_stg_a+O_d(t^2)$。将各支的布居乘积按 $\lambda_s^2$ 加权，再除以总权重，得第 $a$ 行概率导数为 $(2/5)z_a$，其中 $2/5=\sum_s\lambda_s^2k_s/\sum_s\lambda_s^2$。量 $P(L)=\max_{a,\psi}|z_a|$ 是矩阵实向量空间上的半范数。若它为零，取 $\psi_a=\rho$、$\psi_b=e^{i\varphi}\sqrt{1-\rho^2}$，令正 $\rho$ 趋零，则 $z_a/\rho\to-2\operatorname{Im}(L_{ab}e^{i\varphi})$。取遍相位便知每个非对角元为零。在商空间上用有限维范数等价性，遂有 $P(L)\ge c_d m$。行概率的二阶 $t$ 导数对 $\|L\|\le1$ 一致 Lipschitz 于 $L$，因为矩阵指数、$I$ 附近的逆平方根与纯度至少 $1/(2d)$ 的归一化均在此处光滑有界。与实对角 $D$ 的精确概率作比较，泰勒余项至多为 $C_dm t^2$。故取 $t_0$ 充分小时，全态误差至少为 $c'_dm t$。
 
-当 $m\ge C_d\delta$，取 $t=\delta/(c'_dm)$。每个探针的净化重叠至少为 $1-C_d\delta^4/m^2$，故调用数至少为常数倍的 $m^2\delta^{-4}\log(1/\alpha)$。这同时给出每张非退化固定列表的四次方下界。与第一种扰动的下界取几何平均即得一致的精度因子 $\delta^{-5/2}$。当 $0<m<C_d\delta$，第一种扰动已给出 $\delta^{-3}$ 阶下界。七个基态加等幅态的导数实例也可用同一公式核算：先取未归一化的投影 $L=(\sum_a|a\rangle)\langle7|$，给等幅输入的标签 $7$ 乘相位 $i$，有 $g_a=-2/d$（$a\ne7$）、$g_7=0$，行 $7$ 概率的导数为 $7/80$。[固定列表的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423500378) · [允许重选列表的一致下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423971945)
+当 $m\ge C_d\delta$，取 $t=\delta/(c'_dm)$。每个探针的净化重叠至少为 $1-C_d\delta^4/m^2$，故调用数至少为常数倍的 $m^2\delta^{-4}\log(1/\alpha)$。这同时给出每张非退化固定列表的四次方下界。
+
+再丢弃 $\Phi_t$ 的子标签，附上固定的纯子态。作为对照，精确设备给原样输入附上同一子态。丢弃标签只会提高根保真度，因此每个已选探针的根保真度仍至少为 $1-C_dm^2t^4$。为寻找误差大的输入，取前面给 $L$ 选出的坐标 $a$。当 $m$ 充分小时，$L=vu^*$ 的两个单位向量在轴外的分量均为 $O_d(m)$。对角元 $v_a\bar u_a$ 的模为 $1-O_d(m^2)$，虚部是 $O_d(m^2)$，而 $\operatorname{tr}L>0$ 保证其实部为正。因此 $\|L-E_{aa}\|\le C_dm$，其中 $E_{aa}$ 投影到第 $a$ 个坐标。
+
+任取 $b\ne a$，输入 $(|a\rangle+|b\rangle)/\sqrt2$。在 $L=E_{aa}$ 处，非对角相干元乘上 $\phi=\sum_s\lambda_s e^{ik_st}$。对角母胞的总概率从 $1/2$ 升至 $1/(1+|\phi|^2)$。因 $1-|\phi|^2=(4/9)(1-\cos 3t)$，增量为 $t^2/2+O(t^4)$。对每个 $L$，丢弃标签后的信道在零点的一阶导数都因 $\sum_s\lambda_s k_s=0$ 消失。由上述有界导数估计，归一化对角概率的二阶导数对 $L$ 一致 Lipschitz。积分两次，与坐标投影处的计算相差至多 $C_dm t^2$。固定充分小的 $m_*>0$，当 $m\le m_*$ 时取 $t$ 为 $\sqrt\delta$ 的适当常数倍，即得到至少 $\delta$ 的误差。这种设备需要 $\Omega_d(\delta^{-2}m^{-2}\log(1/\alpha))$ 次调用。
+
+在 $C_d\delta\le m\le m_*$ 区间，两种下界的几何平均给出 $\Omega_d(\delta^{-3}\log(1/\alpha))$。对 $0<m<C_d\delta$，只用丢弃标签的下界即可。对 $m>m_*$，只用保留标签的下界即可。[三次方下界的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425516461)
+
+七个基态加等幅态的导数实例也可用同一公式核算：先取未归一化的投影 $L=(\sum_a|a\rangle)\langle7|$，给等幅输入的标签 $7$ 乘相位 $i$，有 $g_a=-2/d$（$a\ne7$）、$g_7=0$，行 $7$ 概率的导数为 $7/80$。[固定列表的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423500378) · [允许重选列表的一致下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423971945)
 
 ### 保留参考寄存器时，一种探针够不够？ {#sec-klein64-reference-probe}
 
