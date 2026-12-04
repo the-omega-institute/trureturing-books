@@ -3190,6 +3190,39 @@ def verify_commuting_clock_ports():
     assert double==tuple(squared(midpoint)*j for j in endpoint)
     print('observer swap midpoint',*(int(i) for i in midpoint),'ternary double',*(int(i) for i in double))
 
+    def transport(a, b, c):
+        inv = (b[0], *(-v for v in b[1:]))
+        return hamilton(hamilton(a, inv), c)
+
+    start, anchor, direction = (1,1,0,0), (1,0,0,0), (0,0,1,0)
+    transported = swap(transport(start, anchor, direction))
+    reverse = transport(swap(direction), swap(anchor), swap(start))
+    forward = transport(swap(start), swap(anchor), swap(direction))
+    def dot4(a, b):
+        return sum(x*y for x,y in zip(a,b))
+    assert dot4(transported,reverse)**2 == squared(transported)*squared(reverse) > 0
+    assert squared(forward) > 0 and dot4(transported,forward) == 0
+
+    def pair_statistics(scale):
+        ray = (scale,-1,scale,1)
+        assert all(dot4(ray,signed(word,ray)) == 0 for word in ('003','012','120','300'))
+        def correlation(word):
+            return dot4(ray,signed('003',signed(word,ray)))/squared(ray)
+        agreement = (1+correlation('300'))/2
+        assert agreement == scale**2/(1+scale**2)
+        return agreement,correlation('120')
+
+    marks = tuple(map(Fraction,(1,'9/8','5/4')))
+    (p0,z0),(pm,zm),(p1,z1) = map(pair_statistics,marks)
+    mix = (pm-p0)/(p1-p0)
+    assert (1-mix)*z0+mix*z1 < zm
+    a,b = marks[0],marks[-1]
+    fidelity = (1+a*b)**2/((1+a*a)*(1+b*b))
+    assert fidelity == (1+a*b)**2*(1-p0)*(1-p1) == Fraction(81,82)
+    print('observer parity agreements',p0,pm,p1,'fidelity',fidelity,
+          'mixture and single-mark second correlation',(1-mix)*z0+mix*z1,zm)
+
+
     from flint import acb
     G = (arb(16385)/16384)**4096
     length = G.log()
