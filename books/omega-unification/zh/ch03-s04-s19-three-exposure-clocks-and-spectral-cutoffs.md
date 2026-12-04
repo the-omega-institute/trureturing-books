@@ -206,6 +206,18 @@ $$
 
 下界常数依赖标记分配。例如在三维标记空间中，把某个高度以上的标记全放在与有限前缀正交的同一射线上，极限系数就按该尾部的质量缩小。若两个名义时延各偏离至多 $\eta q$ 且 $2\eta<1-r$，单调性保留至少 $P((1-\eta)q)-P((r+\eta)q)$ 的概率差。若每个总体概率的报告还有绝对误差半径 $e$，两个闭报告区间恰在实际概率差大于 $2e$ 时分离。有限样本的抽样误差另计。[计重零点计数](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [有限算例与全谱推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315154145)
 
+### 加权余数报告怎样恢复带符号谱权？ {#ou-twelve-bin-signed-spectral-weights}
+
+**模型与手工推导（`MODEL / ARGUED`）。** 一条记录中的路线比特和参考比特分别有 $R$、$F$ 次成功。例如 $(R,F)=(5,4)$ 和 $(7,2)$ 的总数同为九，加权总数 $R+2F$ 模十二却分别为一和十一。对三块共用一个纵标的制备，这样区分两类计数足以恢复十个带符号权重。
+
+由经典黎曼猜想 [@thm-ou-ch03-imported-rh] 和凯莱判据 [@thm-ou-ch03-fejer-gap]，取 $Z=4\gamma^2/(1+4\gamma^2)$。按已知概率 $\mu_\gamma=m_\gamma/[\lambda_1(\gamma^2+1/4)]$ 抽取互异正纵标 $\gamma$，其中 $m_\gamma$ 是解析重数，$\lambda_1$ 是第一 Li 系数。控制量 $c(Z)$ 的绝对值至多为一，支撑在大于 $14$ 的前十个互异正纵标上，不要求单根。待恢复的是 $w_i=\mu_{\gamma_i}c(Z_i)$。[Li 权的归一化](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
+
+每条记录的三个六位块共用 $Z$、均匀抖动 $J\in[-1,1]$ 和离散钟变量 $Y$，三者独立。置 $b=1/1000$、$d=9/250000$、$r=\sqrt3/2$、$M=4r-2$，并令 $p=Z(b+dJ)$、$e=dZ$。每块的两个参考比特均值为 $p\pm\sqrt{1+r}\,e$。一次转弯模型的两个路线比特对都取均值 $p$ 和协方差 $-re^2$。两次转弯模型的两对均值分别为 $p+e,p-e$，协方差分别为 $(r-M)e^2,re^2$，当块符号 $\sigma_i=-1$ 时互换这两个协方差。三块符号的条件概率为 $(1+c(Z)\sigma_1\sigma_2\sigma_3)/8$。给定共用变量和符号，各比特对和各参考比特独立。这些探测律可以赋给等长、同速的腰球面路线。[腰球面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+钟变量 $Y$ 取 $-1/2,2$，概率分别为 $4/5,1/5$。记 $s=1-2b$、$T=2h/s$、$a=b+s(TY+KT^2)/2$。以概率 $f=a(1-Z)/(1-2aZ)$ 条件独立地翻转每位。在充分小的已知 $h>0$ 下，这给出合法的翻转概率。令 $x_i=sZ_i/(1-2bZ_i)$、$K_*=35-18\sum_i x_i$，限制 $|K-K_*|\le1$。报告保留翻转后的总体均值 $\mathbb E[(R+F)/18]$ 和 $(R+2F)\bmod 12$ 的总体分布。均值与 $c$ 无关，对 $K$ 的导数为正且为 $\Theta(h^2)$，所以反求 $K$ 的最坏误差增益为 $\Theta(h^{-2})$。
+
+取 $R+2F$ 模十二，归一化后的直方图在整个钟标定区间都能区分十个谱权。至多十档时缺少独立坐标，若保留同一均值，十一档的每种固定整数线性余数编码都在区间内某个标定值失秩。[十二档加权余数的秩与误差](appendix-d-agreement-counts-and-height-reuse.md#ou-twelve-bin-signed-spectral-weights-rank)
+
 ## 三次曝光能否消去随时间漂移的相位零点？ {#ou-exposure-affine-phase-calibration}
 
 `MODEL` 对同一种联络重复制备三次正交折路，首段方向依次取 $+i,-i,+i$，角长均为 $h$，第二段角长相同。设 $\theta=(1-2\lambda)h$。对于曝光时刻 $0,rT,T$，其中 $0<r<1$，仪器的理想单位相位 $z_0,z_1,z_2$ 分别有几何相位 $\theta,-\theta,\theta$，另叠加零点漂移 $\chi(t)$。先让 $\chi(t)=\alpha+vt$，截距和斜率都未知，拟合每个候选联络时均可选取。
@@ -318,6 +330,8 @@ $$
 <a id="ou-exposure-double-delay"></a>
 
 `CERT` 这个方差可由素数侧核算。令 $t=2s_*=\log 64+v$，其中 $0.04178<v<0.04180$。窗内仅有两个素数幂 $64$ 与 $67$。取[三角窗 $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，则 $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$。取 $\eta=1/20$、$H(i/2)=8(\cosh(\eta/2)-1)/\eta$，用 $\eta A(t+\eta)$ 与 $\eta A(t-\eta)$ 夹住背景的积分项，再用上面的截断质量及尾界夹住 $Z$，得到 $-0.0471<F(t)<-0.0466$。故方差分子小于 $1.000005$。例如做 $100$ 次独立试验，若以 $U_{100}\ge0.04382$ 判定有复用，单侧切比雪夫不等式给出纯重抽下误报概率至多 $5\%$。这个判据使用准确的窗零点以及三次曝光的理想复读数。
+
+<a id="ou-two-folded-exposures-independent-origin"></a>[同一零位下的两次折叠曝光及误差界](appendix-g-fixed-clock-shutters.md#ou-two-folded-exposures-independent-origin)
 
 ## 按零点纵标抽样原生门词 {#ou-poisson-ordinate-gate-sampling}
 
@@ -946,7 +960,7 @@ $$
 \left(\sum_{m\in I,\ m>j+r}c(m)\right)\qquad(r\in\mathbb Z_{\ge0}).
 $$
 
-当 $h\ge1$ 时，至多 $O(h)$ 个切分产生非零贡献。两因子都由从 $\lfloor x\rfloor+1$ 开始、长度 $O(h)$ 的块内最大中心化和控制。用平移后的最大方差对其平方积分，除以 $X^3$ 前，斜坡项至多为 $Xh^2$ 乘对数因子。常数项由整个窗口和的平方与对角平方和给出同一上界。将 $F_X(d)$ 展开为初始常数、初始斜率乘 $d$ 及斜坡 $(d-r)_+$，后者的系数为离散二阶差分。在两个窗口中分别得到 $O(\delta^2L^C)$。当 $h<1$ 时直接计数给出 $O(\delta X^{-1}L^C)$。经精确步长权重平均，贡献至多为对数的固定次幂。这一估计适用于端点二重和：当已归组的端点系数含有上述 $F_X(m-n)$ 时，可扣去这一项。对四个互异的指标按端点 $n,m$ 归组，内层还要对满足间距限制的 $n<u<v<m$ 求和，带标号时因子为 $24\sum c(u)c(v)$。若在归组前从四元核中减去跨度项，尚需控制带此因子的端点和。
+当 $h\ge1$ 时，至多 $O(h)$ 个切分产生非零贡献。两因子都由从 $\lfloor x\rfloor+1$ 开始、长度 $O(h)$ 的块内最大中心化和控制。用平移后的最大方差对其平方积分，除以 $X^3$ 前，斜坡项至多为 $Xh^2$ 乘对数因子。常数项由整个窗口和的平方与对角平方和给出同一上界。将 $F_X(d)$ 展开为初始常数、初始斜率乘 $d$ 及斜坡 $(d-r)_+$，后者的系数为离散二阶差分。在两个窗口中分别得到 $O(\delta^2L^C)$。当 $h<1$ 时直接计数给出 $O(\delta X^{-1}L^C)$。经精确步长权重平均，贡献至多为对数的固定次幂。这一估计适用于端点二重和：当已归组的端点系数含有上述 $F_X(m-n)$ 时，可扣去这一项。对四个互异的指标按端点 $n,m$ 归组，内层还要对满足间距限制的 $n<u<v<m$ 求和，带标号时因子为 $24\sum c(u)c(v)$。若在归组前从四元核中减去跨度项，带此内点因子的四元估计仍是开放问题。
 
 ### Montgomery 低频带仍允许三个素数轴的高频聚集 {#ou-three-clock-infinite-small-alpha-obstruction}
 

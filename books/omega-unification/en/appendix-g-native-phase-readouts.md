@@ -257,6 +257,8 @@ At $\epsilon=L/8$, the first report $(0,5L/8,5L/8)$ admits four gates. The two e
 
 Eight thresholds for marked collisions can separate two ranges of spectral weights. [Spectral weight intervals and coherent score readout](appendix-d-agreement-counts-and-height-reuse.md#ou-eight-marked-spectral-weights-calculation)
 
+<a id="ou-fiber-three-right-bit-means"></a>[Recovering oriented phase from three right-trigram means](appendix-g-native-clock-angles.md#ou-fiber-three-right-bit-means)
+
 ## One binary agreement reading isolates a shared prime phase {#ou-shared-phase-cycle-agreement}
 
 `MODEL` Apply the same depth-two bilateral word twice. Let $[x]$ be one of the twelve starting rays represented by $1,i,j,k$ and $1\pm i\pm j\pm k$ with independent signs. Let $Y_x$ record mutual orthogonality of this ray and its two successive images. Draw the six offsets with density $1+\epsilon\cos(v_2+v_3-v_7-v_{11}-\phi)$ relative to normalized Haar measure on the six-torus, $0<\epsilon\le1$. All six clocks share a positive zero ordinate $g$ on each trial. Set $A=g\log(77/6)$. For the carrier phases $\theta_p=g\log p$, the signed sum $\theta_2+\theta_3-\theta_7-\theta_{11}$ equals $-A$. The gate uses the total phases $t_p=\theta_p+v_p$. Substituting $v=t-\theta$ into the density gives $\cos(t_2+t_3-t_7-t_{11}+A-\phi)$. The event is even in each actual phase. The constant and first Fourier terms therefore give

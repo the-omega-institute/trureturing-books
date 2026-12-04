@@ -8,57 +8,6 @@ For any three fixed times, $\Gamma(S)<0.118459$. On the grid $j/500$, round each
 
 **Every finite fixed schedule has a strict loss.** At a whole-trajectory minimizing axis, at most two shutter times attain $\Gamma$. The finite polar certificate confines every such axis to four small boxes related by sign and reflection. On one representative box the quartic derivative numerator has one root per half, and the midpoint has smaller absolute discrepancy. For a finite schedule that contains active times, sign their rows so that $n\cdot\Delta(t)$ becomes $\Gamma$. There is a unit direction in the two-dimensional tangent plane with nonpositive dot product against the at most two signed rows. Rotating $n$ slightly in this direction reduces those readings strictly, while continuity keeps the other finitely many readings below $\Gamma$. Hence $\Gamma(S)<\Gamma$ for every finite $S$. The optimum for any fixed number of shutters also has a strict gap, since the design space is compact. [Rational certificate and tangent-plane argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295093901)
 
-## Reading error from a gap in radial support {#ou-noisy-radial-clock-gaps-calculation}
-
-**`ARGUED`** A gap at a reference atom also gives an explicit lower bound on **nonzero reading error**. Let the reference law $\nu$ and the candidate $\mu$ be probability measures on $[0,\infty)$, and write $D_\lambda(n)=\int_{[0,\infty)} n^2/(n^2+u^2)\,d\lambda(u)$ for the deficit. Suppose $\nu$ gives mass $w>0$ to $r>0$ and, for some $\delta>0$, $\mu$ gives the open interval $(r-\delta,r+\delta)$ zero mass. Set $\epsilon=\min(1,\delta\sqrt w/2)$, $z_0=\epsilon+ir$, and
-
-$$
- B_N(z)=\prod_{n=1}^N\frac{z-n}{z+n},\qquad
- b_n=\frac{2(n!)^2(N-n)!}{(N+n)!},\qquad C_N=\sum_{n=1}^N\frac{2}{nb_n}.
-$$
-
-Whenever $|B_N(z_0)|<w/16$, the maximum error in the first $N$ clocks satisfies
-
-$$
- \max_{n\le N}|D_\mu(n)-D_\nu(n)|
- \ \ge\ \frac{w/16-|B_N(z_0)|}{\epsilon C_N(1+|B_N(z_0)|)} .
-$$
-
-To see this, take $F_\lambda(z)=\tfrac12\int((z-iu)^{-1}+(z+iu)^{-1})\,d\lambda(u)$ in the right half-plane. Its real part is positive and $nF_\lambda(n)=D_\lambda(n)$. At $z_0$ the reference real part is at least $w/(2\epsilon)$, while the candidate real part is at most $\epsilon/\delta^2$. Both $|\epsilon F_\lambda(z_0)|$ are at most one. For $S_\lambda=(\epsilon F_\lambda-1)/(\epsilon F_\lambda+1)$ the function $g=(S_\nu-S_\mu)/2$ thus has norm at most one and $|g(z_0)|\ge w/16$. At the integers $|g(n)|\le\epsilon E/n$ for maximum deficit error $E$. Let $B^{(n)}$ omit the $n$th factor of $B_N$. Interpolating $g(n)$ with the functions $2n B^{(n)}(z)/((z+n)B^{(n)}(n))$ costs supremum norm at most $\epsilon E C_N$, since $|B^{(n)}(n)|=b_n$. The interpolation remainder vanishes at all $N$ integers. Iterated Schwarz bounds its modulus at $z_0$ by $(1+\epsilon E C_N)|B_N(z_0)|$, giving the inequality. The test terminates at every fixed positive $\delta$ because $|B_N(z_0)|=O_{z_0}(N^{-2\epsilon})$. [Noisy finite-clock separation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
-
-Chapter 12's unit-scale inverse-square $\xi$ reference law gives mass $m_\gamma/(S_2\gamma^2)$ to each distinct positive ordinate $\gamma$, where $m_\gamma$ is the analytic multiplicity and $S_2=\sum_{\gamma>0}m_\gamma/\gamma^2$. The frozen classical RH theorem places the zeros on the critical line, and the positive-ordinate certificate gives $\gamma>14$. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Chapter 12 reference law and normalization](ch12-shared-arithmetic-clock.md#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening) · [Positive-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
-
-**Exposure calibration at three settings (model example).** Draw $x=\gamma^2$ from this full reference law. Let the exposure be $E\in[1,6]$ and measure the mean click probabilities $p_z$ at the three settings $z=a,b,c$ given by $25/4,49/4,81/4$ in that order. Conditional on $x$, the click probability is $q(x)+\eta Ez/(x+Ez)\in[0,1]$. The offset $q(x)$ may vary with $x$, and all three settings use the same offset function and sampling law. The gain $\eta>0$ is fixed across heights and settings. At each setting keep only the numbers of clicks and trials.
-
-Subtracting the means at adjacent settings cancels the average offset. Write $\Delta_{uv}=(p_v-p_u)/(v-u)$ and $A_J(E)=\sum_\gamma m_\gamma/\prod_{z\in J}(\gamma^2+Ez)$. Then $\Delta_{ab}=\eta E A_{\{a,b\}}/S_2$ and $\Delta_{bc}=\eta E A_{\{b,c\}}/S_2$. Taking the ratio of the two slopes cancels the gain, giving
-
-$$
-D(E)=1-\frac{\Delta_{bc}}{\Delta_{ab}}
-     =(c-a)E\frac{A_{\{a,b,c\}}(E)}{A_{\{a,b\}}(E)}.
-$$
-
-Since $\gamma^2\ge196$, the logarithmic derivative $d\log A_{\{a,b,c\}}/d\log E$ of the three-factor sum is at least $-\sum_{z\in\{a,b,c\}}zE/(196+zE)$, and the denominator's logarithmic derivative is nonpositive. Hence $d\log D/d\log E\ge600194/3261995$, so the three population means uniquely determine $E$ on this interval. At $E=1$, the paired $\xi$ product relates the resolvent at $25/4,49/4,81/4$ to $\xi'/\xi$ at $3,4,5$ on the real axis. Bounding the series tails gives $0.04906233<D(1)<0.04906235$. For a two-setting comparison, take synthetic squared heights $196,289,400$ with multiplicities $1,2,1$, again with masses proportional to $m/x$. Fitting the gains and constant offsets separately allows exposures $2$ and $4$ to give identical means at the first two settings. With both gain and offset set to $1/4$ at exposure $2$, the third-setting means differ by between $0.0009$ and $0.001$. [Three-setting derivation and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320808786)
-
-**`CERT`** For this same reference law, if a candidate probability law on $[0,\infty)$ gives the open interval in a row zero mass, at least one of that row's ticks has absolute deficit error strictly above the stated floor. For an ordinate law at scale $A>0$, the interval refers to the scaled radius $u=\gamma/A$. Chapter 12's reading is $1-D_\lambda(n)$, so the absolute errors agree.
-
-| Excluded open interval | Integer ticks | Error exceeds |
-|---|---|---:|
-| $(12,18)$ | $3,6,\ldots,45$ | $3.5\times10^{-8}$ |
-| $(13,16)$ | $3,5,\ldots,31$ | $1.5\times10^{-10}$ |
-| $(14,15)$ | $3,4,\ldots,19$ | $1.5\times10^{-16}$ |
-
-The positive-ordinate certificate gives $\gamma_1\in[14.134724,14.134726]$ and $\gamma_2\in[21.022039,21.022041]$ for the first two simple zeros and $N(23)=2$ counting analytic multiplicity. Thus $14.13<\gamma_1<14.14$ and the next distinct ordinate satisfies $\gamma_2>21$. In Chapter 12's critical-line convention, $S_2=\xi''(1/2)/(2\xi(1/2))<0.024$ (128-bit FLINT Taylor evaluation through degree two of $\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ at $s=1/2$), so the first weight $w_1=1/(S_2\gamma_1^2)>1/5$. [Positive-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [Two-ordinate window enclosures](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
-
-Square the two interval endpoints to get $a,b$, let $S$ be its listed schedule and put $Q(x)=\prod_{n\in S}(x+n^2)$. For nonnegative radii $u$ outside the listed interval, the rational separator $R(x)=(x-a)(b-x)/Q(x)$ is nonpositive at $x=u^2$. The coefficient of $n^2/(n^2+x)$ in its partial fractions is $c_n=(-n^2-a)(b+n^2)/(n^2\prod_{j\ne n}(j^2-n^2))$, with $j\in S$. Put $x_-=14.13^2$, $x_+=14.14^2$ and $X=441$. At the first atom $R\ge P=(x_--a)(b-x_+)/Q(x_+)$. At the other atoms $R\ge-T$ with $T=X^2/Q(X)$, since $\sum_{n\in S}X/(X+n^2)\ge2$ makes $x^2/Q(x)$ decreasing above $X$. Thus $\mathbb E_\nu R(u^2)-\mathbb E_\mu R(u^2)\ge w_1P-(1-w_1)T>(P-4T)/5$, and this expectation difference is at most $E\sum_{n\in S}|c_n|$, where $E=\max_{n\in S}|D_\nu(n)-D_\mu(n)|$. Exact rational substitution gives $(P-4T)/(5\sum|c_n|)$ greater than the three rounded floors in the table. At scale one, omitting the first positive ordinate suffices for all three gap hypotheses. [Rational certificates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
-
-**Two-command calibration on the waist (model calculation).** Keep the full inverse-square law from the preceding calculation, taking classical RH as input [@thm-ou-ch03-imported-rh]. At squared height $x=\gamma^2$, a route of exposure $H$ has conditional click probability $q_H(x)+g_H(x)z\lambda H/(x+z\lambda H)$ at command $z$. An independent reference has calibrated exposure $P$ and uses the same law and unknown scale $\lambda\in[1/2,2]$ within each preparation. On each arm $i$ the profiles are fixed across commands, with $1/4\le g_i\le3/4$, $0\le q_i\le1-g_i$, and $|g_H/g_P-1|\le\eta$ at every height. The observer keeps the two labelled means on each arm and the signed endpoint and elapsed-time record.
-
-On the round waist of the induced body metric, put $\beta=\arctan(1/10)$, $\chi=2\arctan((1+\sqrt2)/10)$, and $\alpha=\beta+\chi/2$. Compare great-circle legs $(\alpha,\alpha)$ and $(\beta,\chi,\beta)$ with same-handed right turns. Their lengths agree, and a rotation fixing the start registers their endpoints. With simultaneous departure at a common constant subluminal speed in the ultrastatic metric, the coordinate and proper times agree. Use the initial unit tangent of the direct short arc joining the registered endpoints as the pointer. To obtain it, project the finish vector onto the tangent plane at the start and normalize. Parallel transport this same pointer along each route. In the angular tangent plane at the finish, let $h$ be the square of the transported pointer's component perpendicular to the direct arc. The prescribed calibration $H=16(1+64h)$ gives exposures $E\approx19.40611147$ and $G\approx18.36096121$ in turn-count order. [Induced body metric](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
-
-Set $\eta=(E-G)/(E+G)-10^{-4}$ and take commands $0,0.0096$ with reference $P=2EG/(E+G)\approx18.86907481$. Subtract the means within each arm, then subtract the reference increment from the route increment. The command-independent offsets cancel. Each spectral atom contributes with the same sign, and the first atom alone gives a magnitude above $8\times10^{-10}$. The contrast is positive for one turn and negative for two. Errors of at most $2\times10^{-10}$ in each of the four original means therefore preserve the sign.
-
-At this drift allowance, every two-command design in $[0,1]$ has a pair of admissible reports whose coordinatewise midpoint lies less than $3.1\times10^{-8}$ from both in maximum norm. If both commands lie in $[1/2,1]$, an allowance of $2.62\%$ already permits equality for any calibrated $P>0$. At scale $\lambda=2$, constant route gains can equalize the increments, and constant offsets can center both pairs of means at $1/4$. The same reference means then complete an identical record, while the two angular overflow readings still differ. [Two-command bounds and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324898444)
-
 ## Three signs after a common continuation {#ou-three-signs-common-continuation}
 
 **Three signs after a common continuation (`MODEL`).** On the unit Hopf sphere, both routes follow a meridian from $e_3$ to $(3/5,0,4/5)$. The broken route then turns at a right angle and follows the latitude to $(0,3/5,4/5)$. Apply the native gates $30030,6$ from §38.18.3 of *Quantum Geometry* in that order. Their composition is $q\mapsto iq$. Both axial coordinates become $-4/5$, and the shared detector axis $(e_1+e_2)/\sqrt2$ gives projections $\pm 3/(5\sqrt2)$. In the registered memory window $\mathbb R e_1$, the squared projection shares are $9/25$ and $0$, respectively.
@@ -68,6 +17,30 @@ Start with a two-point model for the conditional sign mean $X$ on the first rout
 Set $\lambda=76801/90801$. On either route, each of the two unanimous outcomes then has probability $87049/604160$. A second report gives the majority sign on a split vote and zero on a unanimous vote. From zero, choose either unanimous outcome with equal probability. From a nonzero report, choose the position of the minority sign uniformly. This reconstruction applies to both routes, so the split-vote report preserves the full sign record's total variation of $3/160$.
 
 Now use the actual zeros $\rho=1/2+i\gamma$ under classical RH, with both signs and multiplicities included up to $|\gamma|\le T$. Normalize weights proportional to $e^{-s^2\gamma^2/T}$. With a common phase reference take $X=\frac{3}{5\sqrt2}\sum_{j=1}^6 w_j\cos(j\gamma\log 2)$, where $w=(1200849,18670,-279858,129,79009,-18799)/1000003$. For $\sqrt{\log 2}/4\le s\le\sqrt{\log 2}$ and large $T$, the Gaussian prime-power term makes $\mu$ negative and of order $1/\log T$, while $\mathbb E X^3$ tends to a positive constant Fourier coefficient. Calibrating the sharing probability at the actual $s$ again gives $3\mu+\nu=0$. The probability is uniformly asymptotic to $\kappa/\log T$ with $\kappa\approx2812.619548$, and the split-vote report again recovers the full law. [Gaussian explicit formula](ch03-s04-s04-prime-frequency-clock-filters.md) · [Heat calibration derivation and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298025312)
+
+## Erasing adverse swap readings by prime phase {#ou-prime-phase-signed-exchange-shutter}
+
+`MODEL` Compare the direct octant arc with the two right-angle legs. Coherently prepare matched theta-lift packets at the same signed zero ordinate $\gamma$, compensate the known difference in travel times, and use a common calibrated swap measurement. Work in a level window satisfying the sharp Rallis hypotheses. Assume a Petersson-unitary $\mathrm{SU}(2)$ action on the source with weights $\pm1$ about the input axis, intertwined by the lift with a unitary target action. Normalize the injective lift $L$ to the isometry $L(L^*L)^{-1/2}$. Let $+,-$ denote the two normalized weight vectors and prepare the joint packet state $(\lvert +,-\rangle+e^{i\gamma t}\lvert -,+\rangle)/\sqrt2$ at lag $t$. The broken arc has relative rotor $(1+i)/\sqrt2$. Applying this rotor and its inverse to the two packets gives phases $i,-i$ on the exchanged components. With these controls and Born measurements, the symmetric swap has probability $(1+b\cos(\gamma t))/2$ at lag $t$, with $b=1$ for the direct arc and $b=-1$ for the broken arc. [Theta lifts and their inner-product hypotheses](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
+
+Independently of the route and ordinate, choose nominal lags $0,s,-s$ with probabilities $1/2,1/4,1/4$, where $s=\log 2$. The actual lags are $e,s+e+d_+,-s+e+d_-$. The common slip satisfies $|e|\le\varepsilon$, and the two side settings have additional slips $|d_\pm|\le\kappa$. The slips can vary arbitrarily with the ordinate and are shared by both routes. Flip the score bit at the side settings, then pool the retained scores. The acceptance probability $\alpha(\gamma)$ depends only on the calibrated ordinate. Each rejection gives an erasure, counted alongside scores $0$ and $1$ in the population law.
+
+`ARGUED` Put $x=\varepsilon|\gamma|$ and $\delta=\kappa/\varepsilon$, and reduce $q=s\gamma$ to $[-\pi,\pi]$. Write $M_a(v)=\cos((\operatorname{dist}(v,2\pi\mathbb Z)-a)_+)$ with $y_+=\max(y,0)$. This is the largest cosine attainable within phase distance $a$ of $v$. The minimum difference in score-one probabilities, direct minus broken, is
+
+$$
+r_\delta(x,q)=\min_{|u|\le x}
+\left\{\tfrac12\cos u-\tfrac14\bigl[M_{\delta x}(u+q)+M_{\delta x}(u-q)\bigr]\right\}.
+$$
+
+Both routes have the same erasure probability, so total variation is the absolute pooled signed gap. The minima at each ordinate can be attained simultaneously, the signed gap is nonnegative at zero slip, and continuous variation of the slips gives the intermediate values. For a sampling law $\mu$, worst-case total variation is therefore $(\sum_\gamma\mu_\gamma\alpha(\gamma)r_\delta(x,q))_+$. The optimal shutter accepts where $r_\delta>0$, with either choice at zero. For $x\ge\pi/2$, a common phase slip of $\pi/2$ and no extra side slips give a gap of zero, so $r_\delta\le0$. In the local rescaled plane fix $x=\pi/4$ and set $q=\sqrt\delta\,z$. As $\delta\downarrow0$, $r_\delta/\delta$ tends to $(\sqrt2/8)(z^2-\pi/2)$. Thus for sufficiently small $\delta$ the shutter erases at $z=6/5$ and accepts at $z=3/2$. In the local rescaled plane, one hard cutoff gives the same decision at a fixed $x$. On the zero catalogue, the signed ordinate determines $q$ and $r_\delta$ is even in $q$, so a rule with arbitrary dependence on absolute height can realize the phase shutter itself.
+
+Use classical RH to write the full spectrum as $1/2+i\gamma$. Fix the triangular window width $h=2^{-24}$ and count both signs with analytic multiplicity $m_\gamma$. Put $H_h(\gamma)=2(1-\cos(h\gamma))/(h\gamma^2)$, $Z=\sum_\gamma m_\gamma H_h(\gamma)$, and $\mu_\gamma=m_\gamma H_h(\gamma)/Z$. Let $\ell=\log(1/\varepsilon)$. In the joint limit $\varepsilon\downarrow0$, $\ell\delta\to\lambda\in(0,\infty)$, the optimal phase shutter improves worst-case total variation over the best hard height cutoff by
+
+$$
+(C_*+o(1))\frac{\varepsilon\ell\delta^{3/2}}{hZ},\qquad
+C_*=\frac{2}{3\pi^2}\int_0^{\pi/2}\frac{\sin x}{x}\sqrt{2x\tan x}\,dx.
+$$
+
+The zero count and uniform Landau estimate control phase layers of width $\sqrt\delta$. In the comparison region $0<x<\pi/2$, the negative gap is $O(\delta)$ in depth. Its local profile after division by $\delta$ is $z^2\cos x/4-x\sin x/2$, whose negative part supplies the coefficient when summed over $0<x<\pi/2$. An optimal height cutoff can be chosen within $O(\delta)$ below $\pi/2$. This adjustment recovers only $O(\varepsilon\ell\delta^2/(hZ))$. Rational interval bounds give $0.16640043<C_*<0.16642902$. The population gain assumes coherent preparation and shared calibration. [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [The Landau sum with a sharp height cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Optimal rule, spectral estimates, and integral bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311310719)
 
 ## Two post-arrival power readings on a shared clock {#ou-common-clock-two-power-readings}
 
@@ -135,6 +108,138 @@ Slightly larger budgets allow a common full record. Put $v=F_1^{-1}(q-4\delta)$ 
 
 Set $g=(1-v)/(1-a)$ and use clean timestamps $y_1=\phi(s)-1/2$ and $y_2=g(s-1/2)$. On the first half their difference attains its extrema $-(1-g)/2$ and $(1-g)/2$ at $0,a$, respectively. The signs reverse on the second half. The common timestamp $(g y_1+y_2)/(1+g)$ needs input-equivalent error of at most $(v-a)/(2(2-a-v))$ on either route. Thus $R=0.28970170552$ and $J=0.10307395103$ already permit identical reports entry by entry, even with the full pairing and ordinate labels retained. For the exact reference phases $0,a,1/2,1-a,1$, setting $\eta=0$ in the separation bounds shows that a collision requires $R\ge v-a$ and $J\ge(v-a)/(2(2-a-v))$. The common record attains both bounds. For the actual zero windows the separation guarantee and the common-record construction bound the exact collision thresholds. [Paired version and common-record construction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353348737)
 
+## Reading error from a gap in radial support {#ou-noisy-radial-clock-gaps-calculation}
+
+**`ARGUED`** A gap at a reference atom also gives an explicit lower bound on **nonzero reading error**. Let the reference law $\nu$ and the candidate $\mu$ be probability measures on $[0,\infty)$, and write $D_\lambda(n)=\int_{[0,\infty)} n^2/(n^2+u^2)\,d\lambda(u)$ for the deficit. Suppose $\nu$ gives mass $w>0$ to $r>0$ and, for some $\delta>0$, $\mu$ gives the open interval $(r-\delta,r+\delta)$ zero mass. Set $\epsilon=\min(1,\delta\sqrt w/2)$, $z_0=\epsilon+ir$, and
+
+$$
+ B_N(z)=\prod_{n=1}^N\frac{z-n}{z+n},\qquad
+ b_n=\frac{2(n!)^2(N-n)!}{(N+n)!},\qquad C_N=\sum_{n=1}^N\frac{2}{nb_n}.
+$$
+
+Whenever $|B_N(z_0)|<w/16$, the maximum error in the first $N$ clocks satisfies
+
+$$
+ \max_{n\le N}|D_\mu(n)-D_\nu(n)|
+ \ \ge\ \frac{w/16-|B_N(z_0)|}{\epsilon C_N(1+|B_N(z_0)|)} .
+$$
+
+To see this, take $F_\lambda(z)=\tfrac12\int((z-iu)^{-1}+(z+iu)^{-1})\,d\lambda(u)$ in the right half-plane. Its real part is positive and $nF_\lambda(n)=D_\lambda(n)$. At $z_0$ the reference real part is at least $w/(2\epsilon)$, while the candidate real part is at most $\epsilon/\delta^2$. Both $|\epsilon F_\lambda(z_0)|$ are at most one. For $S_\lambda=(\epsilon F_\lambda-1)/(\epsilon F_\lambda+1)$ the function $g=(S_\nu-S_\mu)/2$ thus has norm at most one and $|g(z_0)|\ge w/16$. At the integers $|g(n)|\le\epsilon E/n$ for maximum deficit error $E$. Let $B^{(n)}$ omit the $n$th factor of $B_N$. Interpolating $g(n)$ with the functions $2n B^{(n)}(z)/((z+n)B^{(n)}(n))$ costs supremum norm at most $\epsilon E C_N$, since $|B^{(n)}(n)|=b_n$. The interpolation remainder vanishes at all $N$ integers. Iterated Schwarz bounds its modulus at $z_0$ by $(1+\epsilon E C_N)|B_N(z_0)|$, giving the inequality. The test terminates at every fixed positive $\delta$ because $|B_N(z_0)|=O_{z_0}(N^{-2\epsilon})$. [Noisy finite-clock separation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
+Chapter 12's unit-scale inverse-square $\xi$ reference law gives mass $m_\gamma/(S_2\gamma^2)$ to each distinct positive ordinate $\gamma$, where $m_\gamma$ is the analytic multiplicity and $S_2=\sum_{\gamma>0}m_\gamma/\gamma^2$. The frozen classical RH theorem places the zeros on the critical line, and the positive-ordinate certificate gives $\gamma>14$. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Chapter 12 reference law and normalization](ch12-shared-arithmetic-clock.md#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening) · [Positive-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+**Exposure calibration at three settings (model example).** Draw $x=\gamma^2$ from this full reference law. Let the exposure be $E\in[1,6]$ and measure the mean click probabilities $p_z$ at the three settings $z=a,b,c$ given by $25/4,49/4,81/4$ in that order. Conditional on $x$, the click probability is $q(x)+\eta Ez/(x+Ez)\in[0,1]$. The offset $q(x)$ may vary with $x$, and all three settings use the same offset function and sampling law. The gain $\eta>0$ is fixed across heights and settings. At each setting keep only the numbers of clicks and trials.
+
+Subtracting the means at adjacent settings cancels the average offset. Write $\Delta_{uv}=(p_v-p_u)/(v-u)$ and $A_J(E)=\sum_\gamma m_\gamma/\prod_{z\in J}(\gamma^2+Ez)$. Then $\Delta_{ab}=\eta E A_{\{a,b\}}/S_2$ and $\Delta_{bc}=\eta E A_{\{b,c\}}/S_2$. Taking the ratio of the two slopes cancels the gain, giving
+
+$$
+D(E)=1-\frac{\Delta_{bc}}{\Delta_{ab}}
+     =(c-a)E\frac{A_{\{a,b,c\}}(E)}{A_{\{a,b\}}(E)}.
+$$
+
+Since $\gamma^2\ge196$, the logarithmic derivative $d\log A_{\{a,b,c\}}/d\log E$ of the three-factor sum is at least $-\sum_{z\in\{a,b,c\}}zE/(196+zE)$, and the denominator's logarithmic derivative is nonpositive. Hence $d\log D/d\log E\ge600194/3261995$, so the three population means uniquely determine $E$ on this interval. At $E=1$, the paired $\xi$ product relates the resolvent at $25/4,49/4,81/4$ to $\xi'/\xi$ at $3,4,5$ on the real axis. Bounding the series tails gives $0.04906233<D(1)<0.04906235$. For a two-setting comparison, take synthetic squared heights $196,289,400$ with multiplicities $1,2,1$, again with masses proportional to $m/x$. Fitting the gains and constant offsets separately allows exposures $2$ and $4$ to give identical means at the first two settings. With both gain and offset set to $1/4$ at exposure $2$, the third-setting means differ by between $0.0009$ and $0.001$. [Three-setting derivation and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320808786)
+
+**`CERT`** For this same reference law, if a candidate probability law on $[0,\infty)$ gives the open interval in a row zero mass, at least one of that row's ticks has absolute deficit error strictly above the stated floor. For an ordinate law at scale $A>0$, the interval refers to the scaled radius $u=\gamma/A$. Chapter 12's reading is $1-D_\lambda(n)$, so the absolute errors agree.
+
+| Excluded open interval | Integer ticks | Error exceeds |
+|---|---|---:|
+| $(12,18)$ | $3,6,\ldots,45$ | $3.5\times10^{-8}$ |
+| $(13,16)$ | $3,5,\ldots,31$ | $1.5\times10^{-10}$ |
+| $(14,15)$ | $3,4,\ldots,19$ | $1.5\times10^{-16}$ |
+
+The positive-ordinate certificate gives $\gamma_1\in[14.134724,14.134726]$ and $\gamma_2\in[21.022039,21.022041]$ for the first two simple zeros and $N(23)=2$ counting analytic multiplicity. Thus $14.13<\gamma_1<14.14$ and the next distinct ordinate satisfies $\gamma_2>21$. In Chapter 12's critical-line convention, $S_2=\xi''(1/2)/(2\xi(1/2))<0.024$ (128-bit FLINT Taylor evaluation through degree two of $\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ at $s=1/2$), so the first weight $w_1=1/(S_2\gamma_1^2)>1/5$. [Positive-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [Two-ordinate window enclosures](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+Square the two interval endpoints to get $a,b$, let $S$ be its listed schedule and put $Q(x)=\prod_{n\in S}(x+n^2)$. For nonnegative radii $u$ outside the listed interval, the rational separator $R(x)=(x-a)(b-x)/Q(x)$ is nonpositive at $x=u^2$. The coefficient of $n^2/(n^2+x)$ in its partial fractions is $c_n=(-n^2-a)(b+n^2)/(n^2\prod_{j\ne n}(j^2-n^2))$, with $j\in S$. Put $x_-=14.13^2$, $x_+=14.14^2$ and $X=441$. At the first atom $R\ge P=(x_--a)(b-x_+)/Q(x_+)$. At the other atoms $R\ge-T$ with $T=X^2/Q(X)$, since $\sum_{n\in S}X/(X+n^2)\ge2$ makes $x^2/Q(x)$ decreasing above $X$. Thus $\mathbb E_\nu R(u^2)-\mathbb E_\mu R(u^2)\ge w_1P-(1-w_1)T>(P-4T)/5$, and this expectation difference is at most $E\sum_{n\in S}|c_n|$, where $E=\max_{n\in S}|D_\nu(n)-D_\mu(n)|$. Exact rational substitution gives $(P-4T)/(5\sum|c_n|)$ greater than the three rounded floors in the table. At scale one, omitting the first positive ordinate suffices for all three gap hypotheses. [Rational certificates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
+**Two-command calibration on the waist (model calculation).** Keep the full inverse-square law from the preceding calculation, taking classical RH as input [@thm-ou-ch03-imported-rh]. At squared height $x=\gamma^2$, a route of exposure $H$ has conditional click probability $q_H(x)+g_H(x)z\lambda H/(x+z\lambda H)$ at command $z$. An independent reference has calibrated exposure $P$ and uses the same law and unknown scale $\lambda\in[1/2,2]$ within each preparation. On each arm $i$ the profiles are fixed across commands, with $1/4\le g_i\le3/4$, $0\le q_i\le1-g_i$, and $|g_H/g_P-1|\le\eta$ at every height. The observer keeps the two labelled means on each arm and the signed endpoint and elapsed-time record.
+
+On the round waist of the induced body metric, put $\beta=\arctan(1/10)$, $\chi=2\arctan((1+\sqrt2)/10)$, and $\alpha=\beta+\chi/2$. Compare great-circle legs $(\alpha,\alpha)$ and $(\beta,\chi,\beta)$ with same-handed right turns. Their lengths agree, and a rotation fixing the start registers their endpoints. With simultaneous departure at a common constant subluminal speed in the ultrastatic metric, the coordinate and proper times agree. Use the initial unit tangent of the direct short arc joining the registered endpoints as the pointer. To obtain it, project the finish vector onto the tangent plane at the start and normalize. Parallel transport this same pointer along each route. In the angular tangent plane at the finish, let $h$ be the square of the transported pointer's component perpendicular to the direct arc. The prescribed calibration $H=16(1+64h)$ gives exposures $E\approx19.40611147$ and $G\approx18.36096121$ in turn-count order. [Induced body metric](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+
+Set $\eta=(E-G)/(E+G)-10^{-4}$ and take commands $0,0.0096$ with reference $P=2EG/(E+G)\approx18.86907481$. Subtract the means within each arm, then subtract the reference increment from the route increment. The command-independent offsets cancel. Each spectral atom contributes with the same sign, and the first atom alone gives a magnitude above $8\times10^{-10}$. The contrast is positive for one turn and negative for two. Errors of at most $2\times10^{-10}$ in each of the four original means therefore preserve the sign.
+
+At this drift allowance, every two-command design in $[0,1]$ has a pair of admissible reports whose coordinatewise midpoint lies less than $3.1\times10^{-8}$ from both in maximum norm. If both commands lie in $[1/2,1]$, an allowance of $2.62\%$ already permits equality for any calibrated $P>0$. At scale $\lambda=2$, constant route gains can equalize the increments, and constant offsets can center both pairs of means at $1/4$. The same reference means then complete an identical record, while the two angular overflow readings still differ. [Two-command bounds and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324898444)
+
+## Exposure design for prime clocks at two heights
+
+The labeled four-ray readout compares the terminal pointers of the two waist routes. The fixed and rotating groups have squared transverse lengths $u$ and $v$, respectively, and the difference of the pointer projectors has squared Frobenius norm $2s^2$ with $s=6840/32761$. The six clocks use primes $2,3,5,7,11,13$. [Ray geometry and normalized gain](appendix-g-finite-clock-calibration.md#ou-two-height-prime-intensity)
+
+<a id="ou-two-height-exposure-weights"></a>
+
+**Which clock still leads with unequal exposure at the two heights?** `ARGUED` Use the same labeled four-ray groups and compare the two reports at the same mounting. Let $\gamma_1,\gamma_2$ be the first two positive zero ordinates and $D_0=\gamma_2-\gamma_1$ their gap. All six clocks use the same actual heights $a,b$ with gap $D=b-a$. At prime $p$ give the two heights weights $w_p,1-w_p$, keeping equal exposure between the groups and among the rays within each group. Adding the two fourth-harmonic terms gives
+
+$$
+|\nu_p|^2=1-4w_p(1-w_p)S_p(D),\qquad S_p(D)=\sin^2(2D\log p).
+$$
+
+The uniform squared gain $(1-|\nu_p|)/8$ increases strictly with $4w_p(1-w_p)S_p(D)$. For the specified pointers on the equatorial design, the fixed group adds the same constant at every prime, so the two comparisons give the same ranking. When the clocks all use one weight $0<w<1$, the ranking at a given gap is preserved. At $w=0$ or $1$, every clock sees a single height and its clock contribution vanishes.
+
+`CERT` Suppose each clock can independently take $|w_p-1/2|\le\eta$, with $0\le\eta\le1/2$. Clock $11$ is weakest at an endpoint of the weight interval, while a competitor is strongest at equal exposure. At $D_0$ the strongest competitor is clock $7$. Thus $11$ leads uniquely for every admissible assignment exactly when $(1-4\eta^2)S_{11}(D_0)>S_7(D_0)$, or $\eta<r(D_0)$, where
+
+$$
+r(D)=\tfrac12\sqrt{1-S_7(D)/S_{11}(D)},\qquad r(D_0)\approx0.045360708.
+$$
+
+At equality, $w_{11}=1/2+r(D_0)$ and $w_7=1/2$ give an exact tie. A larger radius allows $7$ to overtake $11$. If each height may also depart from its true value by $0.005$, the shared gap lies in $[D_0-0.01,D_0+0.01]$. Throughout that interval $11$ leads at equal exposure, $7$ remains the strongest competitor, and $S_7/S_{11}$ strictly decreases. The sharp radius is therefore $r(D_0-0.01)\approx0.030763532$. The tie is attained by taking $a=\gamma_1+0.005$ and $b=\gamma_2-0.005$, with an endpoint weight for $11$ and equal exposure for $7$ at this gap. These bounds concern exposure fractions and heights. The weighted Euclidean radius in the ray calibration concerns errors on the raw intensities. [Equal-exposure gap certificate](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389119850) · [Weight thresholds and 32 Arb intervals covering the gap range](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7389433954) · [Pinned source of the interval calculation](https://github.com/the-omega-institute/trureturing-books/blob/8619709aecd330cef470e3327aaa768146062518/books/omega-unification/en/appendix-g-fixed-clock-shutters.md#ou-two-height-exposure-weight-arb)
+
+<a id="ou-two-height-exposure-weight-arb"></a>
+
+**Interval calculation for the two exposure-weight radii.** The calculation uses python-flint with 192-bit Arb balls for the first two positive ordinates. Its 32 closed intervals cover the allowed height gaps. On each interval it compares all six strengths and checks that the numerator of the derivative of $S_7/S_{11}$ is negative. The two printed radii are evaluated at the measured gap and at the left endpoint of the allowed range.
+
+```python
+from flint import acb, arb, ctx
+
+ctx.prec = 192
+primes = (2, 3, 5, 7, 11, 13)
+first, second = acb.zeta_zeros(1, 2)
+gap = second.imag - first.imag
+frequency = {p: 2 * arb(p).log() for p in primes}
+
+
+def strength(p, d):
+    return (frequency[p] * d).sin() ** 2
+
+
+def slope(p, d):
+    return frequency[p] * (2 * frequency[p] * d).sin()
+
+
+def radius(d):
+    return (1 - strength(7, d) / strength(11, d)).sqrt() / 2
+
+
+for index in range(32):
+    center = gap + arb(2 * index + 1 - 32) / 3200
+    cell = center + arb(0, arb(1) / 3200)
+    assert strength(11, cell) > strength(7, cell)
+    assert all(strength(7, cell) > strength(p, cell)
+               for p in primes if p not in (7, 11))
+    numerator = slope(7, cell) * strength(11, cell) - strength(7, cell) * slope(11, cell)
+    assert numerator < 0
+
+for d in (gap, gap - arb(1) / 100):
+    print(radius(d).str(27))
+```
+
+<a id="ou-two-height-exposure-allocation"></a>
+
+**How should exposure be allocated before the heights are known more precisely?** `MODEL / ARGUED` Now allow $|a-\gamma_1|,|b-\gamma_2|\le1/5$, with the same actual pair of heights for all six clocks. Before observing the heights choose fractions $\lambda_p\ge0$ with $\sum_p\lambda_p=1$, and give the heights equal exposure within each clock. Compare the two specified pointers at the same mounting, retain the prime, height, group and ray labels, and square each intensity difference before averaging by exposure. With independent azimuths each clock can reach its own worst angle simultaneously. The least normalized mean-square separation over the mounting angles is $u^2s^2/4+v^2F$, where
+
+$$
+F=\sum_p\lambda_p\frac{1-|\cos(2D\log p)|}{8},\qquad |D-D_0|\le 2/5.
+$$
+
+`CERT` For each prime take the integer $k$ nearest to $2D_0\log p/\pi$. The gap $D=k\pi/(2\log p)$ is admissible and makes that clock's contribution exactly zero. With a single clock the rotating group contributes zero at that gap. The fixed group still distinguishes the two pointers if $u>0$. Optimizing continuous fractions for the worst gap gives a guaranteed clock contribution in $(0.03240013833,0.03240013834)$. In prime order $2,3,5,7,11,13$, the allocation $(0,0.18934906477122,0.38615841660452,0.33785240277245,0,0.08664011585181)$ certifies the lower bound. Outward-rounded bounds cover 66 closed intervals, using tangent bounds from convexity where needed on intervals of fixed cosine sign. For the upper bound a weighted average over two admissible gaps lies below the upper endpoint for every prime, hence so does the worst-gap value for any allocation. [Interval certificate for continuous allocations](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389463439)
+
+`CERT` If each selected clock gets one equal exposure block, the six clocks offer $63$ nonempty subsets. The unique optimum is $\{3,5,7,13\}$ with a quarter of the exposure each, and its worst clock contribution lies in $(0.02874892758,0.02874892759)$. The lower bound covers 37 closed intervals. Each of the other $62$ subsets has an admissible rational gap offset at which its contribution falls below $0.025918$. Each clock uses two heights and two groups of four rays per height, so four clocks require $64$ labeled scalar intensity readings per route. [Interval certificate for equal exposure blocks](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7389677782)
+
+`ARGUED` If all clocks share one unknown azimuth, all fourth harmonics rotate together. Sum the weighted complex phases first and then minimize over that azimuth to get the clock contribution $(1-|M|)/8$, where
+
+$$
+M=\sum_p\frac{\lambda_p}{2}\bigl(e^{4ia\log p}+e^{4ib\log p}\bigr).
+$$
+
+The complex phases can cancel, making $|M|$ smaller than the weighted sum of the individual magnitudes. Relative phases between primes depend on both absolute heights, so the minimum now ranges over the full square of height errors. `CERT` The best guarantee over continuous allocations lies in $(0.12016313,0.12016315)$. In the same prime order, the allocation $(0.24796724,0.35690844,0.09734771,0.20235850,0,0.09541811)$ certifies the lower bound. The certificate encloses $|M|^2$ for that allocation over rectangles and uses five weighted projections at four admissible height pairs to give an upper bound valid for every allocation. Two distinct unit projection directions are used at the height-error pair $(1/5,1/5)$. All three intervals measure the normalized clock contribution for these two pointers. To recover the full mean-square separation, multiply the contribution by $v^2$, add the fixed term $u^2s^2/4$, and multiply by $2s^2$. [Rectangular enclosures and projection certificate for a common azimuth](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389590743)
+
 ## Paired phases after erasing one prime label {#ou-prime-erasure-paired-window-phases}
 
 **MODEL / ARGUED / CERT.** Draw one height per record and use it for both a positive and a negative exposure. The two preparations share the same eight actual positive zero ordinates, initially with equal weights. Each window has lower and upper edges $\ell,u$ within $10^{-6}$ of the nominal $14.134038,37.586865$. Write $C(x)=\max(0,\min(1,x))$ and $h=0.001$. The transmission is $C((\gamma-\ell+h)/(2h))C((u-\gamma+h)/(2h))$. Hold the settings fixed within each preparation. Normalize the single transmission and the pointwise product of three to get the height laws $P,Q$. Random shutters implement the product when they are conditionally independent given the height. Zeros $2$ through $5$ pass fully, $7$ and $8$ are rejected, and the ramps weight $1$ and $6$. [Eight zero enclosures](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [@thm-ou-ch03-imported-rh]
@@ -152,6 +257,22 @@ $$
 For $0.12\le D<D_*$ the bound is attained for any fixed window settings. Write $a=Q_3-P_3$. The four interior heights each lack mass $a$, and the two edges have total surplus $4a$. Each edge retains its mass in $Q$ and sends its surplus to heights $2,4,5$ in proportions $1:2:1$. Each transfer can report a symmetric phase pair chosen in the overlap of the two bands. Height $4$ sends mass $a$ of its own to height $3$. Below contact only this transfer requires different reports, making the minimum total variation exactly $a\ge0.01629951$. At contact it too can use a common report, and the one-window and three-window preparations first admit the same population law on a fixed route. The threshold $D_*$ is about $0.15419766$ at $\eta=0$ and $0.14711808$ at $\eta=0.01$. The respective bounds over the entire ordinate box are $(0.15419755,0.15419777)$ and $(0.14711798,0.14711817)$. If $5$ or $13$ is erased, the band for the third zero stays isolated through $D=0.155$.
 
 With the registered external reference, the route centers differ by $4\delta\in(0.76,0.77)$ radians. Through $D=0.155$, both phases at the third zero are within $0.27$ radians of their own center. For a report from the other route to put both opposite signed deviations in this neighborhood, one deviation would have to wrap by an amount exceeding $2\pi-0.77-0.27$, above the allowed magnitude bound $3.6$. The two routes therefore still have distinct population laws. A reference transported with each route cancels the transport angle difference at common clock settings. [Phase-band contact, mass coupling, and rational enclosures](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359692392)
+
+## Two folded exposures with one angular origin {#ou-two-folded-exposures-independent-origin}
+
+**Model and hand derivation (`MODEL / ARGUED`).** Measuring the shorter-arc distance directly cancels the common origin of both arms. If each arm instead gives its unsigned angle from that origin, whether two exposures separate the preparations depends on how the origin is chosen. [Shorter-arc distance with a common origin](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+Use [@thm-ou-ch03-imported-rh] and take the first five distinct positive ordinates $\gamma_j$, with input intervals of radius $3\times10^{-9}$ centered at $14.134725142,21.022039639,25.010857580,30.424876126,32.935061588$. Set $\theta_j=2\arctan(1/(2\gamma_j))$ and $X_j=(1+4\gamma_j^2)^{-1}$. Let $v_1=0$ and $v_j=1/\prod_{2\le k\le5,\ k\ne j}(X_j-X_k)$ for the other ordinates. Take $p_j,q_j=1/5\pm v_j/(24\sum_k|v_k|)$. Interpolation gives equal moments of $X_j$ through degree two, hence equal first and second Li-type means $2(1-\mathbb E\cos(n\theta))$. The two preparations can be assigned to the one-turn and two-turn waist routes with equal length and common endpoints. [Interval certificate for the positive ordinates](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [Routes on the waist sphere](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+Draw four independent phases $\pm\theta_j$ with fair signs. Write $a$ for the difference of the first two draws and $b$ for the difference of the last two. Add the same origin $\phi$ to both arms and fold with $F(t)=\arccos(\cos t)$ at the first exposure. At the second exposure add a fixed tilt to both arms before folding. Set $\eta=0.001895$ radians, $r=4\eta$, $m=2\theta_1+\theta_2+\theta_3$, and $J=3\theta_1+\theta_2$. Use fixed unreported tilts $m$ for $p$ and $J-r$ for $q$. Each scalar error is bounded in absolute value by $\eta$ and may depend on the draws and origin. Sort the noisy readings within each exposure and retain the exposure order.
+
+For one clean exposure with sorted readings $(u,v)$, the two unlabeled numbers $v-u$ and $\min(u+v,2\pi-u-v)$ are the lag $\ell=|a-b|$ and twice the distance of the center $\phi+(a+b)/2$ from $\pi\mathbb Z$. If two clean records have intersecting error boxes, corresponding scalars differ by at most $2\eta$. Thus the total change in the two sorted statistics is at most $r$. Lags differing by more than $r$ can match only by exchanging roles with the other preparation's doubled center distance. Making this exchange at both exposures requires $|\ell-(J-r)|+|k-m|\le r$, where $k$ is the lag under $q$. In particular $\ell=J$ can match $k=m$ at the point of contact of the error boxes.
+
+If both preparations choose the origin after the draws, their report laws can coincide. Put $A=(p_2-q_2)/250>0$, $H=2\theta_1+2\theta_2$, and $K_j=3\theta_1+\theta_j$. From $p$ to $q$, match mass $A$ on $J\to m$ and mass $2A$ on each edge of $H\to K_5\to K_4\to K_3\to m$. The first three adjacent differences are smaller than $r$, and $K_3\to m$ can use the exchange above. A quantile coupling matches the residual mass with lag differences at most $r$. For each coupled pair, choose origins with intersecting error boxes and report the coordinatewise midpoint of the clean readings.
+
+Requiring the origin for $p$ to be independent of the four draws changes the set of report laws. There is an excess mass $A$ at lag $J$ under $p$. The interval calculation allows $J$ to match itself or a lag at most $m$. For a match of the latter kind, the origin must lie in one of two narrow bands according to which of the equally likely arm midpoints $\pm(\theta_1-\theta_2)/2$ occurs. The bands are centered at $-m/2\mp(\theta_1-\theta_2)/2$ modulo $\pi$ and each has radius $r/2$. If their union has origin probability $s$, at most $\beta s$ of the mass at $J$ can make this match, where $\beta=p_1^3p_2/4$. Independence gives the same probability $s$ of entering those bands at the largest lag $4\theta_1$, where the arm midpoint is zero. The interval bounds give $4\theta_1-J>2r$, and the $q$ tilt is below $4\theta_1-r$, ruling out smaller lags. In the bands the two $p$ centers straddle or touch the fold and their distances to it sum to $m$. A match at the same lag would require the two $q$ distances to sum to at most $m+r$, yet its tilt is $J-r>m+r$. The unmatched mass from this event is $p_1^4s/8$.
+
+Population total variation is therefore at least $p_1^4s/8+\max(A-\beta s,0)\ge A p_1/(2p_2)$. **Interval calculation (`NUM`).** Propagating the ordinate intervals through the phase formula gives $A p_1/(2p_2)>6.975697\times10^{-6}$ and verifies the residual cumulative masses for the coupling above. The bound allows a point mass for the $p$ origin and a draw-dependent origin for $q$. It concerns the population laws. The sharp bound under independence and the error of a finite-sample decision require separate analysis. [Error boxes, probability bound, and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7384366207)
 
 ## Height-independent angle errors and shared window edges {#ou-shared-edge-paired-phase-laws}
 
@@ -432,6 +553,27 @@ The inclusive $F_m(H)$ assigns any central zero to the zero-lap branch. Both out
 Folding is invariant under $\Phi\mapsto-\Phi$, so symmetrize the circle laws first. The jitter has Fourier coefficients $j_m=\operatorname{sinc}^8(m/8)$. The difference of real coefficients is $-2\sin(2mJ)j_m\Im C_m$. Denote it by $d_m$. Then $|d_m|\le8E_m|j_m|/W_0$ for $m\le74$ and $|d_m|\le2|j_m|$ thereafter. The symmetrized densities are square integrable, so Parseval and Cauchy–Schwarz bound the squared total variation of the folded laws by $\frac12\sum_{m\ge1}|d_m|^2$. Use $|j_m|\le\min(1,(8/m)^8)$ and the convex-function midpoint integral bound $\sum_{m>74}m^{-16}\le1/(15(74+1/2)^{15})$. With $s_m=2\pi m/L$, enclose $E_m$ using $\sqrt{x_m}\le2^{\lceil m/2\rceil}/(1-s_m/2)$, $\log x_m\ge m\log2-s_m$, $\log(3x_m(H+L))\le(m+99)\log2+s_m$ and $\log(2(H+L))<68$. Rational bounds for the first $74$ terms and the counting lower bound yield $\operatorname{TV}<7\times10^{-8}$ throughout the fixed-detuning band. With equal priors and known laws at that detuning, the best single-report success probability is below $0.500000035$.
 
 An exact analogue on a finite circle uses nine equally weighted phases $0,5,\ldots,40$ modulo $45$ and the same phases shifted by $2$. Folding to circular distance from zero gives disjoint supports. Add an independent discrete uniform offset from $\{-2,-1,0,1,2\}$ to each population, and both become uniform on the circle even before folding. For the actual zero window the result follows from the Landau remainder and jitter bounds above. [Folded-law derivation and rational certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342876938)
+
+## Positive quadrature that retains a signed shutter reading {#ou-weil-signed-shutter-quadrature}
+
+`MODEL` In the ultrastatic product, use the equal-time one- and two-turn routes on the round waist of radius $(\sqrt2-1)/2$, with leg angles $(3\pi/8,3\pi/8)$ and $(\pi/8,\pi/2,\pi/8)$. Choose branches of opposite signed area, transport the same initial line at the same constant subluminal speed, and align the ordered endpoints by rotations preserving orientation. In the common frame the arrival lines differ by $\pi/2$. Two labelled analyzers at angles $0,\pi/8$ reconstruct $D(\phi)=e^{4i\phi}$ from the squared shares, since their share difference $d_\alpha$ satisfies $2d_\alpha^2-1=\cos(4(\phi-\alpha))$. The terminal $D$ is the same for both routes. [Equal-time construction, common terminal reading, and reference zero law](appendix-g-waist-spin-calibration.md#ou-waist-affine-preparation-moments)
+
+By classical RH, index distinct positive ordinates $\gamma_i$ in increasing order, with analytic multiplicities $n_i$. Let $X(t)=t^2/(1251.085994+t^2)$, $x_i=X(\gamma_i)$, and $H(t)=(1-X(t))^{19}$. The reference probabilities $p_i$ are proportional to $n_iH(\gamma_i)$. Write $\phi_r(x)$ for the transport angle of the prefix closed by the shortest geodesic, where $x$ is the elapsed fraction of proper time. For each route divide $D(\phi_r(x))$ by its own reference at $x_1$, then compare the two phases. This cancels the fixed installation origin of each route. Open the shutter only in the first half. Reflection reverses the phase difference, so record signed counts in $(0.30,0.33)$ and $(0.48,0.52)$ radians and the corresponding reflected cells. [@thm-ou-ch03-imported-rh]
+
+`NUM` In the first half the closed one-turn prefix has zero area. Put $b_0=\pi/8$. After the first turn the closed two-turn prefix forms a right spherical triangle, with fourth-angle magnitude $8\arctan(\tan(b_0/2)\tan((6b_0x-b_0)/2))$. The interval certificate allows a timing error of $0.001$ of the total duration per route, an absolute error of $0.0000185$ per share, and an analyzer-separation error of $0.0001$ radians per reading. Under the catalogue conditions below, only node $3$ enters the first cell, only node $4$ enters the second, and from node $6$ on the shutter stays closed even with the timing error. With reweighted probabilities $q_i$, the two handed comparisons therefore yield population readings $\pm(q_3,q_4)$, and the one-turn control gives $(0,0)$. [Phase cells and instrument error certificate](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
+
+`ARGUED / NUM` Choose finitely supported nonnegative weights $q_i$ with $\sum_i q_i=1$ and keep $m_2=E_p[x^2]=E_q[x^2]$ exactly. Define $c(x)=(x^2-x_1^2)(x^2-x_2^2)$. Impose $E_q[c]\le\epsilon=10^{-6}$. The fourth moment can then be at most $(x_1^2+x_2^2)m_2-x_1^2x_2^2+\epsilon$, which allows only $\epsilon$ above the exact fit on the first two nodes. This budget constrains the quadrature moments. The three instrument errors above govern cell assignment. Measure the quadrature error by the worst relative change in the squared reading of any nonzero real polynomial $P$ of degree at most two.
+
+$$
+\tau(q)=\sup_{\substack{P\ne0\\\deg P\le2}}
+\frac{|E_q[P^2]-E_p[P^2]|}{E_p[P^2]}.
+$$
+
+The even weighted test $H(t)P(X(t))^2$ is holomorphic on $|\operatorname{Im}t|<\sqrt{1251.085994}$ and decays as $O((1+|t|)^{-38})$ on narrower strips. Its zero side in the explicit formula is $E_p[P^2]$ times a common positive normalization. The catalogue conditions are that the first $94$ positive zeros are simple, exhaust the positive ordinates below $225$, and lie within $3\times10^{-9}$ of their tabulated ordinates. The paired Li sum $\sum_{\gamma>0}n_\gamma/(\gamma^2+1/4)<1/2$ bounds the unnormalized catalogue tail by $(225^2+1/4)H(225)/2$. This bound propagates to each moment matrix entry. [Explicit-formula normalization](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [Zero catalogue](https://github.com/the-omega-institute/trureturing-books/blob/c833345e991ab2ab13cbfe6f862f9e5ae4b63960/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [Full Li sum](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum) · [Li sum bound](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one) · [Optimality certificate](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
+
+Because $c$ vanishes at the first two nodes and $c(x_4)>c(x_3)>0$, the maximum visibility $V=q_3+q_4$ is $v_{\max}=\epsilon/c(x_3)\approx0.00025252$. Require $V\ge v$, with $0\le v\le v_{\max}$. On the first $94$ nodes the unique optimum has $q_3=v$, $q_4=0$, and $q_{94}=(\epsilon-vc(x_3))/c(x_{94})$. Normalization and the second moment fix the other two weights. At half the visibility ceiling the minimum $\tau$ lies in $(0.91993,0.91995)$. Without a height cap, moving the farthest node towards $x=1$ gives an infimum in $(0.91846,0.91848)$. A finite rule on actual nodes attains the infimum only at $v=v_{\max}$. Then the first three nodes suffice and both minima lie in $(0.98315,0.98316)$.
+
+The optimality certificate compares the $p$ and $q$ square-reading matrices on the space of quadratic polynomials. For the candidate rule the least generalized eigenvalue $\lambda$ gives the error $1-\lambda$, and the largest is below $2-\lambda$. For the square $P^2$ corresponding to the least eigenvector, interpolate it by $L(x)=\alpha+\beta x^2+kc(x)$ at $x_1,x_2$ and the farthest node $u$, where $u=x_{94}$ or $1$. The certificate gives $k>0$ and a positive remainder $R=L-P^2$ at all other admissible nodes, with $R(x_4)>R(x_3)>0$. Taking expectations raises the error lower bound by at least $R(x_3)/E_p[P^2]$ per unit of visibility above the requirement, with an additional $(R(x_4)-R(x_3))/E_p[P^2]$ per unit assigned to the second cell. The second cell is therefore empty at the optimum. [Generalized eigenvalue and interpolation certificate](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
 
 ## Paired counts after erasing a block's calibration phase {#ou-waist-erased-calibration-pair-counts}
 

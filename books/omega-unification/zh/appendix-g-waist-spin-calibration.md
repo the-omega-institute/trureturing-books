@@ -396,7 +396,7 @@ $$
 
 若把同一组十二个受扰读数进一步压缩为经验方差，临界半径降至约 $7.42704\times10^{-6}$。在这一区间，每个读数偏离本组均值的符号固定。沿这些符号向内、向外各取误差盒一角，分别达到较大方差的最小值与较小方差的最大值，求二者第一次相等即可。小角极限给出同一差别的尺度。在上述固定轴和参考线下，完整读数的临界半径是 $(99/343)h+O(h^2)$，只看方差则是 $(46656000/763894957)h^2+O(h^3)$。实际腰球对上保留十二个实数可将容许误差放大约 $422.57$ 倍。[两个方差区间的精确相交条件](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7328911587)
 
-在共同的终点标架中，将等速腰面路线的末端指针登记为 $j$ 与 $(32039j-6840k)/32761$。两根指针在共同法线 $i$ 上的投影平方都为零。以同一组射线比较两根指针的强度时，可用两个零点高度的素数钟设定安装方位。在六个候选素数中，$p=11$ 对这对指针给出最大的最坏安装分辨率。[射线、曝光与误差半径](appendix-g-finite-clock-calibration.md#ou-two-height-prime-intensity)
+在共同的终点标架中，将等速腰面路线的末端指针登记为 $j$ 与 $(32039j-6840k)/32761$。两根指针在共同法线 $i$ 上的投影平方都为零。以同一组射线比较两根指针的强度时，可用两个零点高度的素数钟设定安装方位。在六个候选素数中，$p=11$ 对这对指针给出最大的最坏安装分辨率。[射线、曝光与误差半径](appendix-g-finite-clock-calibration.md#ou-two-height-prime-intensity)若两高度曝光不等，或须在读高度前分配多只钟的曝光，可保证的分辨率取决于哪些权重和安装方位由各钟共用。[两高度的曝光误差与配额](appendix-g-fixed-clock-shutters.md#ou-two-height-exposure-weights)
 
 <a id="ou-waist-gram-rank-and-rotor-orbits"></a><a id="ou-waist-real-gram-rotor-orbits"></a>
 `MODEL / ARGUED` 固定记忆线 $\mathbb Ri$，并以同一对 $i,j$ 为实 Gram 秩的参照。对单位指针 $v=(a,b,c)$，记忆报告是 $(a^2,1-a^2)$，而 $(i,j,v)$ 的 Gram 行列式是 $c^2$。$j$、$u=(0,-3,4)/5$ 与 $w=(0,32039,-6840)/181^2$ 的报告均为 $(0,1)$，行列式依次为 $0,16/25,46785600/1073283121$，秩依次为 $2,3,3$。用 $1+2i$ 共轭一步就从 $j$ 到 $u$，故同轨可以异秩。这套门用 $1\pm2i,1\pm2j,1\pm2k$ 作共轭，每次只在分母引入因子 $5$，从坐标极点出发的任意有限门词分母都整除某个 $5^n$。$w$ 的最简分母为 $181^2$，故 $u,w$ 同秩却异轨。固定记忆时，实 Gram 秩与这套旋子门的轨道等价不可比。[模方五的冻结恒等式](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five) · [两个精确反例](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320)

@@ -205,6 +205,8 @@ $$
 
 在圆腰面上，直路 $e_3\to e_2$ 与折路 $e_3\to e_1\to e_2$ 的端点和计数相同。平行输运把共同初始切向 $e_2$ 分别送到 $-e_3$ 和 $-e_1$，沿 $2e_1+e_3$ 所在直线的平方投影分别为 $1/5$ 和 $4/5$。两路共用快门、探测器、曝光量和参考增益，模型把参考读数的模乘以该投影作为记忆读数的模。曝光量与参考增益模都为一时，每项记忆读数的绝对误差至多为 $0.00128140$ 仍可辨路。若把记忆线改为 $e_1+e_3$ 所在直线，两路的平方投影都是 $1/2$。 [腰面的平行输运](appendix-a-actual-body-transport.md#ou-waist-central-refinement) · [有限维证书与误差单位](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7321716265)
 
+若以每次制备的交换总变差衡量辨路能力，局部相位还可用来[擦除最坏有符号差为负的记录](appendix-g-fixed-clock-shutters.md#ou-prime-phase-signed-exchange-shutter)。反过来，固定读数函数并改变两次抽样的相关性，可以从协方差追溯各高度的概率。
+
 ## 有限曝光如何辨认斜时钟的反射负值？ {#ou-tilted-zero-reflection-shutters}
 
 取[斜时钟上的零点读数](appendix-a-transfer-spectrum.md#ou-same-tilt-zero-reflection) $G_r(t)=\sum_j p_j e^{-h_jt}\cos(rh_jt)$，其中 $h_j$ 是按升序排列的不同绝对零点高度，$p_j$ 是相应概率。反射矩阵把两次曝光时间之和代入同一只钟。

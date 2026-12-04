@@ -173,6 +173,22 @@ The rotation endpoints match for all $m$, while the signed words differ by a min
 
 A squared overlap erases this sign. Supply an equal-amplitude, phase-locked reference arm in the identity state and prescribe bright intensity $\|(1+h)/2\|^2=(1+\Re h)/2$. The two readings are $3/4,1/4$ at $m=1$ and $0,1$ at $m=3$. This measurement requires the relative sign and reference arm. Observing conjugation alone or observing a projective direction gives the endpoints aligned in the $J$ frame.
 
+### Recovering an oriented phase from three right-trigram means {#ou-fiber-three-right-bit-means}
+
+Which labels from the square law suffice to distinguish the direction of a turn with a scalar detector? [The square law with labels erased](appendix-a-hopf-fiber-clocks.md#ou-fiber-hidden-native-phase) **MODEL / ARGUED.** Use classical RH [@thm-ou-ch03-imported-rh] to take zeros on the critical line. Draw a positive ordinate $\gamma$ uniformly with analytic multiplicity from $(T,2T]$. Load the signs of $\cos(\gamma\log p)$ into the left and right trigrams in order $p=2,3,5\mid 7,11,13$, treating ties as positive. Use the product Haar limit of the six bits. The direct arc runs from $i$ to $k$. The two folded arcs through $\pm j$ add a positive or negative quarter turn at the same endpoint. Write the terminal spinor as $q_\phi=(1-j)e^{i\phi/2}/\sqrt2$ in an oriented frame shared by both routes, with an unknown common reference phase. On each shot use the newly drawn left trigram $a=(x,y,z)$ and right trigram $b=(u,v,w)$ to apply $L_a q_\phi\bar R_b$, where $L_a=(1+xi+yj+zk)/2$ and $R_b$ has the same form. Read the signed component of $H_i$ along $zj$, set by the left bit at prime $5$. Both routes and all bins share an unknown offset $o$ and positive gain $g$. [Six-prime gate-word law](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+The pulled-back axis $V=\bar R_b iR_b$ has $j,k$ components $(uv-w)/2$ and $(uw+v)/2$. The phase rotation changes the $k$ component to $V_k\cos\phi+V_j\sin\phi$. Conjugation by $(1-j)/\sqrt2$ sends $k$ to $-i$ and fixes $j$. After conjugation by $L_a$, the $j$ components of the images of $i,j$ are $(xy+z)/2$ and zero, respectively. The geometric score is therefore $-(1+xyz)(V_k\cos\phi+V_j\sin\phi)/2$. Put $U=g(\cos\phi,\sin\phi)$. Averaging over the left trigram and $u$ gives the mean $o+(-vU_x+wU_y)/4$ conditional on bits $(v,w)$ at primes $11,13$.
+
+Use the bins $v=-1$, $(v,w)=(1,1)$ and $(v,w)=(1,-1)$, with masses $1/2,1/4,1/4$. The means $Y_1,Y_2,Y_3$ are $o+U_x/4$, $o-U_x/4+U_y/4$ and $o-U_x/4-U_y/4$, so
+
+$$
+U_x=2Y_1-Y_2-Y_3,\qquad U_y=2(Y_2-Y_3).
+$$
+
+The oriented angle from the direct vector to the folded vector cancels the common reference phase. For $o=1/2$, $g=1/8$ and direct phase zero, the direct, positive-fold and negative-fold means are $(17,15,15)/32$, $(16,17,15)/32$ and $(16,15,17)/32$, respectively. Merging the last two bins gives the same pair $(1/2,1/2)$ for both folds. For any exhaustive partition of the right trigrams into two bins, the two coefficient vectors have weighted sum zero and lie on a line through the origin. Reflecting both route vectors $U$ across that line preserves the means, offset and gain and reverses the direction of the quarter turn.
+
+The $Y_j$ are limiting population means. Finite-height address weights and finite-sample errors in the means require separate bounds. Active vector queries on a fixed gate word instead use a per-query Euclidean error. [Exact bin calculation and quaternion arithmetic](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295446229)
+
 ## Finite calibration and stability of native path clocks
 
 <a id="native-clock-hurwitz-finite-path-clock-condition"></a>
