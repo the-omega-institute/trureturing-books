@@ -60,6 +60,23 @@ $$
 
 要让余弦取到任一符号，可在 $1$ 的相应一侧选一个远离 $0,2$ 的小区间，要求其中恰有一个跳幅，并且没有别的跳幅超过 $\delta$。这一事件概率为正。其余小跳的总和与该事件独立，其期望随 $\delta$ 趋于零，故总和也以正概率足够小。当 $\tau\downarrow0$ 时，最大跳幅依概率趋于零，由 $S_2/S_1\le\max w$ 得 $R_\tau\to1$。当 $\tau\to\infty$ 时，$\sqrt{2C\tau}\,R_\tau$ 依分布趋于标准正态。事实上，$S_1/(C\tau)$ 依概率趋于一，中心化泊松和 $2(S_1-S_2)$ 的方差为 $2C\tau$。其跳幅有界，对特征指数作展开即得正态极限。这两个极限量化了独立制备的实验之间读数的波动。
 
+### 固定导频与四分之一转的误判率 {#ou-quarter-turn-pilot-bias}
+
+`MODEL / ARGUED` 两列同乘一个单位复数时，任意样本上的 Gram 矩阵都相同。用一列固定导频与它们作交叉读数，可以比较已标定的方位 $w_0$ 与 $iw_0$，两者等先验且 $r=|w_0|>0$。由 [@thm-ou-ch03-imported-rh] 取临界线上的正纵坐标 $0<\gamma\le T$，将第 3.2 节含重数的调和权 $w_\gamma$ 乘 $1-x^2$ 后归一化，其中 $x=\gamma/T$。独立有放回抽取 $n$ 次，两档和投影使用同一批样本。用样本平均定义复内积 $\langle v,z\rangle_n=n^{-1}\sum_j\overline{v_j}z_j$。置 $h=\sin x$、$f=e^{i\gamma\log 2}$，令 $Q$ 为 $\operatorname{span}\{1,f\}$ 的正交补投影，固定导频为 $Qh$。[倒高度时标的相位 Gram 矩阵](appendix-a-core-replay-certificates.md#sec-ou-appa-reciprocal-three-times) · [第 3.2 节的调和权](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+$$
+Y_\pm=\Re\langle Qh,wQ(hfe^{\pm iax})\rangle_n+\eta_\pm,\qquad
+a=a_T>0,\quad a_T\to0 .
+$$
+
+两种方位共用同一对固定偏差 $|\eta_\pm|\le\delta_T$。取 $L=\log T$、$A=-\log 2/\sqrt2$、$d\nu=(1-x^2)dx/x$，记 $I_j=\int_0^1 x^jh^2\,d\nu$ 及 $J_j=\int_0^1 x^jh^4\,d\nu$。对两档均值与差分 $(Y_+-Y_-)/(2a)$ 乘 $L^2$。尖截断陆道和在 $2$ 处给出均值，在 $4$ 处控制二次谐波。投影造成的修正为 $o_{\mathbb P}(L^{-2})$，有界抽样量的中心极限定理给出当 $n/L^3\to\tau>0$ 时的高斯均值 $(2AI_0\Re w,-2AI_1\Im w)$ 和协方差 $(r^2/\tau)\operatorname{diag}(J_0,J_2)$，另在第二坐标加上差分偏差。均值通道的偏差趋于零，因为 $L^2\delta_T/a_T$ 有界。[尖截断的陆道和](appendix-c.md#尖截断的陆道和)
+
+取 $\tau=J_2/(2A^2I_1^2)\approx4.34935$、$\sigma=r\sqrt{J_2/\tau}$，并令 $L^2\delta_T/a_T\to B\sigma$。区间计算给出 $I_0^2/J_0>I_1^2/J_2$，所以把噪声变为单位方差后，最短的半弦长为 $1$，在方位弦平行于差分轴时达到。对任意其他已知方位，可投影到弦方向，再缩小并补入独立高斯噪声，使半间距与噪声方差恢复到 $1$，同时偏差幅度至多为 $B$。最坏方位的极小极大误判率于是等于标量读数 $X=\pm1+b+Z$ 的值，其中 $Z$ 为标准正态变量。先等权平均两种误判概率，再对同一个 $|b|\le B$ 取最坏值。
+
+以 $\Phi$ 记标准正态分布函数，中点判别的风险为 $[\Phi(b-1)+\Phi(-b-1)]/2$，随 $|b|$ 递增。若两种假设允许各自选偏差，$B=1$ 时可给 $+1$ 加 $-1$、给 $-1$ 加 $+1$，使两种读数的分布完全相同。将 $b=\pm B$ 等权混合可给出贝叶斯风险下界。对 $B>1$，两种混合密度在 $x>0$ 的差号由 $\sinh((B+1)x)-e^{2B}\sinh((B-1)x)$ 决定。两项双曲正弦的比从 $(B+1)/(B-1)$ 严格递增。因此中点规则恰在 $B\le B_c$ 时最优，其中 $B_c$ 是 $\log[(B_c+1)/(B_c-1)]=2B_c$ 的唯一 $B_c>1$ 解。超过 $B_c$ 时，在零点两侧的小区间反判能严格降低两个端点的风险，与原规则以足够小的正概率混用即可降低最坏风险。
+
+`NUM` 当 $B=1$，最优风险为 $1/4+\Phi(-2)/2\approx26.14\%$。临界值 $B_c\approx1.19967864$。当 $B=1.2$，端点混合的贝叶斯规则在 $0<|X|<0.05130336\ldots$ 反判。区间半宽 $t$ 满足 $2t<e^{-(1+B^2)/2}$，故成对风险在 $[0,B]$ 上仍递增。端点的最坏风险约为 $0.2965814703$，略低于中点规则的 $0.2965815785$。这里的最优性针对极限高斯实验。有限样本中，这些规则的风险可取极限，要比较所有有限样本规则则还需更强的收敛论证。[极限推导、密度界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267431462)
+
 ## 分辨短时延尖点所需的截断 {#cutoff-cusp-bandwidth}
 
 若仪器只保留有限高度的零点，缩短时延后还能读到上述尖点吗？在同一泊松混合中，只接收 $|\Gamma|\le H$ 的记录并重新归一化。设实际时延为 $tU$，速率 $U$ 与纵坐标独立，分布固定，满足 $0<m\le U\le M$ 和 $\mathbb E U=1$。记 $D_H^U(t)=\mathbb E[1-\cos(tU\Gamma)\mid |\Gamma|\le H]$。固定一个能接收到记录的 $H$，则首项为 $t^2\mathbb E[U^2]\mathbb E[\Gamma^2\mid |\Gamma|\le H]/2$。若 $t\to0$ 且 $H|t|\to\lambda\in(0,\infty)$，主系数随可见频带而变，
@@ -92,19 +109,7 @@ $$
 
 ## 宽窗内四个素数读数的标定 {#ou-wide-window-four-prime-calibration}
 
-在圆腰面上取总角长度相同且起终点相同的两条路线。一次转向路线走两段 $3\pi/8$，两次转向路线依次走 $\pi/8,\pi/2,\pi/8$。以共同短弧闭合，并选取两条路线使其带符号球面面积均为正。从一次转向的回转角减去两次转向的回转角，记其差为 $\Delta>0$。每次试验从 $(T,2T]$ 按解析重数抽一个正零点纵标 $\gamma$，供四道共用。仪器保留素数标签 $(p_0,p_1,p_2,p_3)=(2347,2791,3319,3947)$，制备指针角 $\theta_j=\beta+\gamma\log p_j+jr\Delta/2$，其中一次转向取 $r=1$，两次取 $r=-1$。安装原点 $\beta$ 在模 $\pi/2$ 意义下均匀，独立于纵标和校准随机量。观察者看不到原点和纵标。[等长腰面路线的平行移动](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
-
-在 $0$ 与 $\pi/8$ 两轴上，各读一对无序互补份额 $\{\cos^2(\theta_j-a),\sin^2(\theta_j-a)\}$。对每对份额 $\{v,w\}$ 求 $2(v-w)^2-1$，就得到 $4\theta_j$ 的余弦和正弦。相位除以第零道的相位即消去原点。若两路在实高度 $\gamma_+,\gamma_-$ 下给出相同相位比，从第 $j$ 道同余式减去第一道同余式的 $j$ 倍。对 $j=2,3$ 得到两个对数频率 $\log(p_2p_0/p_1^2)$ 和 $\log(p_3p_0^2/p_1^3)$。由素因子唯一分解，它们的比值是无理数，故 $\gamma_+=\gamma_-$。此时第一道要求 $4\Delta$ 是 $2\pi$ 的整数倍，而球面面积给出 $0<4\Delta<2\pi$。
-
-现在取 $T=2^y$，整数 $y\ge1{,}152{,}000{,}256$。令 $X_j$ 为 $2\gamma\log(p_j/p_0)/\pi$ 在模 $1$ 意义下的值，其中 $j=1,2,3$。由 [@thm-ou-ch03-imported-rh]，$x^\rho=\sqrt{x}\,e^{i\gamma\log x}$。将两端的含端点陆道和相减，再除以窗中计数，得到 $X$ 在 $0<\max_j|k_j|\le8{,}000{,}000$ 的每个 Fourier 系数模长均小于 $2^{-160}$。独立于纵标抽取各道的小角量 $V_j$。每个分量是 $64$ 个在 $[-h/64,h/64]$ 上独立均匀的量之和，各道独立，取 $h=1/250000$ 圈。令 $U=X+V\bmod1$。令 $D=8{,}000{,}000,\ a=D/3$。单坐标的 Fourier 乘子在非零频率 $k$ 处的模至多为 $\min(1,(a/|k|)^{64})$，全频绝对和至多为 $S=1+128a/63$，在 $|k|>D$ 的尾和至多为 $\tau=2a^{64}/(63D^{63})$。立方内直接数项，立方外按三个坐标求并集界，总误差至多为 $(2D+1)^3\,2^{-160}+3\tau S^2<6.514\times10^{-12}$。因而 $U$ 的密度与均匀密度处处相差小于 $\delta=7\times10^{-12}$。[全谱零点计数](ch12-shared-arithmetic-clock.md)
-
-在 $[0,1)$ 中表示 $U_j$。给定前 $j-1$ 个坐标，将第 $j$ 个坐标的条件分布函数在 $U_j$ 处的值记为 $Y_j$。于是 $Y$ 恰为均匀分布，且每个 $|Y_j-U_j|\le\delta/(1-\delta)$。仪器保持第零道不动，对其余各道的指针角加上下式。
-
-$$
-\frac{\pi}{2}(V_j+Y_j-U_j).
-$$
-
-每个份额的变化小于 $6.3\times10^{-6}$。两条路线使用同一校准规则，规则可使用纵标和窗内分布，各道修正可以相关。两条路线的相对相位都变为均匀分布的平移，第零道的均匀相位与它们独立，故四道的全部报告同分布。独立重复试验也如此，最坏情形的最小误判率为 $1/2$。上述高度是充分界。[推导、数值界与复核代码](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7361004613)
+四个素数地址的读数可能在同一标定规则下给出相同的路线分布。取共同的大高度窗，先展开三个相对相位，再把它们的条件分布依次映到均匀分布，即可估计每档平方份额所需的改动。[四素数条件分布构造与误差界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-wide-window-four-prime-calibration-calculation)
 
 ## 共用纵标与独立重抽 {#cutoff-shared-ordinate}
 
@@ -214,6 +219,22 @@ M=G_{12}-G_{02}G_{10}=\frac{y^2}{2}+\mathrm i\,\frac{y(x-1)}{2}.
 $$
 
 `CERT` 保留 $K_T$ 为奇数的三元组，删去 $(3,5,11),(3,7,19),(3,11,13)$，共报告十二项，每项保留实部与虚部。每个候选允许一个素数通道故障，触及该素数的子式可任意失真。取前两个正零点及其共轭零点，两条路线共八个标签。若两个候选分别把故障归于 $7$ 和 $13$，双方共同无故障的三元组仅有 $(3,5,19)$ 和 $(3,11,19)$。一次转向路线在 $+\gamma_2$ 的两项读数分别约为 $0.00263+0.00010\mathrm i$ 和 $0.10038-0.02375\mathrm i$。改取 $-\gamma_2$ 时，两项读数各自取共轭，因此只保留实部会把这两个标签合在一起。允许每项有复模误差时，两个候选可以各自移到这两对读数的中点。较宽的一对决定首次共同报告的容差。用[前两个正纵标的区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)遍历八个标签的配对及共同无故障的四素数组，得到最小容差 $0.02374824<R<0.02374826$，由这对候选达到。[子式公式、故障模型与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7360304699)
+
+### 未知高度截断下的三次实读数 {#ou-three-exposure-hidden-height-cutoff}
+
+`MODEL` 等时距三读数也可消去实值报告上的加性仿射项。在[共用首弧的八分体标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294833904)中，比较 $e_3\to e_1$ 的四分之一大圆与续行到 $e_2$ 的两段大圆。两路等速，在拐点不停留。按同一比例把用时标成延迟 $s=0.29635$ 与 $t=0.59270$。由 [@thm-ou-ch03-imported-rh] 取临界线，并以目录区间、单性及前六枚的计数完备性为独立输入。截断高度 $32.9$ 和 $37$ 分别保留前四、五对共轭零点。对正纵坐标 $\gamma_j$ 取 $w_j=2\operatorname{sinc}^4(0.062\gamma_j)\operatorname{sinc}^4(0.005\gamma_j)$，其中 $\operatorname{sinc}(u)=\sin(u)/u$。截断后保留原权重，定义 $F_n(x)=\sum_{j\le n}w_j\cos(\gamma_j x)$。同样的窗权也可用于归一化的功率读数。[纵坐标区间与三窗功率](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [Platt 的有限高度计数与单性](https://research-information.bris.ac.uk/ws/files/78836669/platt_zeta_submitted.pdf#page=9)
+
+取相邻读数间距 $a=0.006$，公用的指令平移为 $|q|\le a$。在偏移 $u=-a,0,a$ 处，名义延迟 $x=s$ 或 $t$ 的原始报告为 $F_n(x+q+d+u)+A+Bu+e_u$。每个候选拟合可独立选 $n\in\{4,5\}$、整组共用的漂移 $|d|\le h=0.001$ 以及任意实数 $A,B$。各项绝对误差 $|e_u|\le\varepsilon=0.0001$。
+
+`ARGUED` 二阶差分 $C(y)=y_--2y_0+y_+$ 的核恰是仿射项的三点取值，故它给出完整的仿射商。若两组无误差记录的差分相差 $c$，从两记录之差减去 $(c/4)(1,-1,1)$ 便只余仿射项。让两组各承担一半修正，每项只需 $|c|/8$ 的误差。反过来，每组差分最多移动 $4\varepsilon$，所以两组共报恰在其无误差差分区间相距至多 $8\varepsilon$ 时可行。
+
+`NUM` 把无误差差分写成 $D_n(x)=-4\sum_{j\le n}w_j\sin^2(\gamma_j a/2)\cos(\gamma_j x)$。有理区间给出两个延迟带内 $D_n'>0$，因而差分区间的端点是 $D_n(x+q\pm h)$。两种共用截断在整个 $[-a,a]$ 内都可分；直达选五对、折路选四对时，在 $[-a,0]$ 内也可分。直达选四对、折路选五对时，差分之差的下端
+
+$$
+G(q)=D_4(s+q-h)-D_5(t+q+h)
+$$
+
+严格递减，且其上端在整个区间为正。故允许各自拟合截断时，恰在 $q<q_*$ 两路可分，其中 $G(q_*)=8\varepsilon$，且 $-0.004491<q_*<-0.004488$。等号处用上述半修正可构造同一份原始报告。$q=0$ 时，直达四对与折路五对即使都取 $d=0$，差分之差也小于 $8\varepsilon$。$q=-a$ 时，折路五对、直达四对、折路四对、直达五对的差分区间依次排列，计入误差后的两路间隔仍大于 $0.00011245$。$q=a$ 时，允许的漂移可使差分完全相等，仿射项就足以对齐报告。这是有限谱的确定性辨识界。[单调性、区间界与共报构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294833904)
 
 <a id="ou-exposure-signed-window"></a>
 
@@ -835,7 +856,7 @@ $$
 $$
 \sum_{n<m\in I}c(n)c(m)(m-n-r)_+
 =\sum_{j\in\mathbb Z}\left(\sum_{n\in I,\ n\le j}c(n)\right)
-\left(\sum_{m\in I,\ m>j+r}c(m)\right)\qquad(r\ge0).
+\left(\sum_{m\in I,\ m>j+r}c(m)\right)\qquad(r\in\mathbb Z_{\ge0}).
 $$
 
 当 $h\ge1$ 时，至多 $O(h)$ 个切分产生非零贡献。两因子都由从 $\lfloor x\rfloor+1$ 开始、长度 $O(h)$ 的块内最大中心化和控制。用平移后的最大方差对其平方积分，除以 $X^3$ 前，斜坡项至多为 $Xh^2$ 乘对数因子。常数项由整个窗口和的平方与对角平方和给出同一上界。将 $F_X(d)$ 展开为初始常数、初始斜率乘 $d$ 及斜坡 $(d-r)_+$，后者的系数为离散二阶差分。在两个窗口中分别得到 $O(\delta^2L^C)$。当 $h<1$ 时直接计数给出 $O(\delta X^{-1}L^C)$。经精确步长权重平均，贡献至多为对数的固定次幂。因此可从剩余端点和的内部系数中减去这种规则的跨度项，内部系数在原区域外取零。例如可在总跨度截断处开始斜坡。

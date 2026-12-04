@@ -2959,6 +2959,120 @@ def summarize_edge_returns(orbits):
               "scaled error", (height*error).str(14))
 
 
+def verify_native_address_controls(labels, prime_bins):
+    """Measure six-bit gate addresses using bounded reversible classical controls."""
+    from collections import Counter
+    from flint import arb, fmpz_mat
+    def contrasts(labels, raw):
+        return [[int((group, ray) == (basis, slot)) - int((group, ray) == (basis, 3))
+                 for group, ray in labels] for basis in range(int(raw), 3) for slot in range(3)]
+    def parity(x):
+        return (-1)**x.bit_count()
+    def frequencies(rows):
+        return {s for s in range(1,64)
+                if any(sum(v*parity(a&s) for a,v in enumerate(row)) for row in rows)}
+    def covered_by_degree(support):
+        weights={s.bit_count() for s in support}
+        return {s for s in range(1,64) if s.bit_count() in weights}
+    def next_reach(previous):
+        # Pulling back a Walsh character toggles the control index if its target is present.
+        return previous | {m^(1<<c) for m in previous for t in range(6) if m&(1<<t)
+                           for c in range(6) if c!=t}
+    def readdress(index, circuit):
+        wires, flip, xors = circuit
+        result=sum(((index>>w)&1)<<k for k,w in enumerate(wires))
+        for c,t in xors:
+            result ^= ((result>>c)&1)<<t
+        return result^flip
+    def control_matrix(labels, raw, circuits):
+        matrix=[[1]*64]
+        for circuit in circuits:
+            matrix.extend(contrasts([labels[readdress(j,circuit)] for j in range(64)], raw))
+        return matrix
+    def report_geometry(labels):
+        for raw in (False,True):
+            rows=contrasts(labels,raw)
+            support=frequencies(rows)
+            reachable=covered_by_degree(support)
+            sizes=[len(reachable)]
+            for _ in range(2):
+                reachable=next_reach(reachable)
+                sizes.append(len(reachable))
+            assert sizes==[50,62,63]
+            print('raw',raw,'flips alone',len(support),'Walsh degrees',sorted(Counter(m.bit_count() for m in support).items()),'ranks',sizes)
+        cols=lambda j: sum(((j>>(2*k))&1)<<k for k in range(3))
+        rows=lambda j: cols(j>>1)
+        for raw in (False,True):
+            for row in contrasts(labels,raw):
+                assert all(sum(x for j,x in enumerate(row) if f(j)==outer)==0 for outer in range(8) for f in (cols,rows))
+    def report_prime(prime_bins):
+        for x in (64,4096,65536):
+            mass=prime_bins(x)
+            total=sum(mass)
+            weight=[v/total for v in mass]
+            parity_mean=sum(parity(j)*v for j,v in enumerate(weight))
+            lower=parity_mean-64*min(v for j,v in enumerate(weight) if parity(j)==1)
+            upper=parity_mean+64*min(v for j,v in enumerate(weight) if parity(j)==-1)
+            empty=[sum(v.is_zero() for j,v in enumerate(weight) if parity(j)==sign) for sign in (1,-1)]
+            expected={64:([25,22],'-0.231656555444','0'), 4096:([0,0],'0.0134601146747','1.15883130576'), 65536:([0,0],'-0.00939734446345','1.82277558989')}
+            zero_counts,center,width=expected[x]
+            assert empty==zero_counts
+            assert abs(parity_mean-arb(center))<arb("1e-11") and abs((upper-lower)-arb(width))<arb("1e-11")
+            print('dyadic start',x,'parity',parity_mean.str(12),'zeros (+,-)',empty,'eligible parity interval',lower.str(12),upper.str(12),'width',(upper-lower).str(12))
+
+
+    def verify_circuits(labels):
+        controls = (
+            (False, -135182755611803648, [
+                ((1, 5, 2, 4, 0, 3), 44, ((5, 4), (4, 0))),
+                ((2, 3, 4, 1, 5, 0), 2, ((5, 4), (3, 0))),
+                ((4, 3, 5, 1, 2, 0), 35, ((0, 2), (2, 1))),
+                ((2, 0, 1, 5, 4, 3), 23, ((2, 4), (4, 2))),
+                ((2, 1, 0, 3, 5, 4), 27, ((0, 5), (3, 5))),
+                ((5, 4, 1, 3, 0, 2), 6, ((3, 2), (2, 4))),
+                ((0, 4, 1, 5, 3, 2), 46, ((0, 2), (1, 2))),
+            ]),
+            (True, 138678525293224519631865118720, [
+                ((1, 4, 0, 5, 3, 2), 56, ((2, 3), (1, 4))),
+                ((3, 5, 2, 4, 0, 1), 26, ((2, 3), (5, 0))),
+                ((3, 4, 2, 5, 0, 1), 53, ((2, 0), (2, 5))),
+                ((1, 3, 2, 4, 0, 5), 3, ((3, 2), (4, 5))),
+                ((3, 0, 1, 2, 5, 4), 21, ((1, 0), (1, 2))),
+                ((0, 3, 1, 5, 4, 2), 55, ((2, 0), (5, 2))),
+                ((3, 0, 2, 1, 4, 5), 27, ((1, 5), (1, 0))),
+                ((5, 4, 3, 1, 0, 2), 4, ((3, 0), (2, 4))),
+                ((3, 2, 0, 1, 4, 5), 30, ((2, 1), (5, 2))),
+                ((0, 4, 2, 3, 1, 5), 13, ((3, 0), (0, 4))),
+                ((5, 0, 2, 1, 3, 4), 36, ((0, 5), (1, 2))),
+            ]),
+        )
+        for raw,determinant,circuits in controls:
+            for wires,flip,operations in circuits:
+                assert sorted(wires) == list(range(6)) and 0 <= flip < 64
+                assert len(operations) <= 2 and all(0 <= c < 6 and 0 <= t < 6 and c != t for c,t in operations)
+            matrix=fmpz_mat(control_matrix(labels,raw,circuits))
+            product=matrix.transpose()*matrix if raw else matrix
+            assert product.det()==determinant and determinant!=0
+            print("Controlled-XOR address settings",len(circuits),"certificate",determinant)
+        # Extract only the missing six-way parity from four settings of the raw instrument.
+        # Bit numbers run from the least significant bit at zero.
+        coefficients=[0]*64
+        for offset in range(4):
+            circuit=(range(6),offset,((2,0),(5,1)))
+            decoded=[labels[readdress(j,circuit)] for j in range(64)]
+            first,second,third=contrasts(decoded,True)[:3]
+            for j in range(64):
+                coefficients[j]+=parity(offset)*(first[j]-second[j]-third[j])
+        assert coefficients==[parity(j) for j in range(64)]
+        changes=sum(a!=b for a,b in zip(coefficients,coefficients[1:]))
+        assert changes==42 and 2+2*changes==86
+        print("Four raw settings return all 64 parity coefficients exactly; endpoint error factor",2+2*changes)
+
+    report_geometry(labels)
+    verify_circuits(labels)
+    report_prime(prime_bins)
+
+
 def verify_gate_tomography(spectral):
     """Compare Hurwitz frames and recover prime-power bins from scheduled gate readings."""
     from collections import Counter
@@ -3120,6 +3234,8 @@ def verify_gate_tomography(spectral):
 
     maps=gates()
     labels=[r[2] for r in maps]
+    if not spectral:
+        verify_native_address_controls(labels, prime_bins)
     word=endpoint_extrema()
     assert word=="000101121222"
     if not spectral:

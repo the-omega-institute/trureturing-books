@@ -818,7 +818,7 @@ $$
 
 由临界线定理 [@thm-ou-ch03-imported-rh]，非平凡零点具有形式 $1/2+i\gamma$。若允许自由选取正权重，并给每对共轭零点等重，足够小的共同间距 $t>0$ 下也可在同一组实际零点上用 $z=e^{it\gamma}$ 实现这两组矩。`MODEL` 若仪器用两组权重分别标定两条路线，第四滞后的符号就区分这两个标签。这个读法可以直接取得内积本身。若逐对只记录无序的端口概率，可用三站的有向环读取符号。[投影复算与实际零点制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288687483)
 
-在第一个正零点处，四个已知素数测站即使有一个已标明的故障，余下三站的有序重叠乘积仍可通过虚部符号分辨路线。 [设置与推导](appendix-g-native-phase-readouts.md#ou-oriented-three-station-reading)
+在第一个正零点处，四个已知素数测站即使有一个已标明的故障，余下三站的有序重叠乘积仍可通过虚部符号分辨路线。 [设置与推导](appendix-g-native-relative-rotation.md#ou-oriented-three-station-reading)
 
 **用时延干涉比较等时路线（模型内算例）。** 取同端点、同到达时刻且固有时相等的一次与两次直角折行。两条输运线的夹角是 $J=\arcsin(1/10000)$。取首两枚正零点纵标 $a,b$ 及其相反数，令 $G=\operatorname{diag}(a,b,-a,-b)$、$U_v=e^{ivG}$，其中 $v$ 是经标定的无量纲时延。假定仪器将方位为 $\beta$ 的输运线编码为两个谱块内各一条实直线，线的方位分别为 $\beta/2$ 和 $\pi/4-\beta/2$。两线张成端口 $P$，正交补为另一端口。[实际边界路线](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration) · [首两枚纵标的包围](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
