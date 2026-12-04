@@ -124,6 +124,58 @@ For a registered route return $R_i$ use the two squared half-time readouts at ea
 
 For the small actual one-join and two-join family at path scale $h$, the common closing chord gives a rotation gap of order $h^2$. Thus the raw difference of the two calibrated preparations has matrix norm of order $X^{-3/2}h^{-1}$. In particular errors $o(X^{-3/2}h^{-1})$ preserve the order-$h^2$ distinction after calibration. The preparation can use a registered tangent frame or a coherent signed spin frame, with its corresponding connection operator. [Actual closed-frame separation](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-paired-theta-frame-orbits)
 
+### Recovering the rotation from the route matrix {#ou-actual-theta-clock-polar-return}
+
+Write $A=A_{X,h}$ and $B_i=AR_i$ for the polarized matrix of either actual equal-clock route. When $A$ is positive definite, the full matrix for one route determines its registered return directly. In the left polar decomposition,
+$$
+ (B_i B_i^*)^{1/2}=A,qquad (B_i B_i^*)^{-1/2}B_i=R_i .
+$$
+This uses the same clock and polarizations as above and dispenses with the separate identity exposure. Use a common orthonormal frame for the two route matrices. A common change of frame conjugates the recovered returns and preserves their operator norm gap. Signed spin returns use the full coherent signed spin frame, in which the two lifts give opposite matrices.
+
+For an operator norm error at most $\eta<a=\lambda_{\min}(A)$, let $\widetilde B=H\widetilde R$ be the left polar decomposition of the reported matrix. Then $\lambda_{\min}(H)\ge a-\eta$. Set $U=\widetilde R R_i^*$ and $E=(\widetilde B-B_i)R_i^*=HU-A$. Subtracting $UE^*$ from $E$ gives
+$$
+ H(U-I)+(U-I)A=E-UE^*,\qquad
+ \|\widetilde R-R_i\|\le\frac{2\eta}{2a-\eta}.
+$$
+Indeed, the solution for $U-I$ is the integral of $e^{-sH}(E-UE^*)e^{-sA}$ over $s\ge0$. The two exponential norms give the denominator. The result applies at every scale where the measured response is positive definite. In the regime $h\sqrt X\to\infty$, the preceding lower bound on $a$ yields an error $o(h^2)$ for $\eta=o(X^{-3/2}h^{-1})$, preserving the closed-frame gap of the actual paths.
+
+For equality testing of tangent returns, two independent input directions already suffice when the two routes share $A$. Let $P:\mathbb R^2\to\mathbb R^3$ be any isometry onto their input plane. Any difference of two proper rotations in three dimensions has singular values $d,d,0$ with $d=\|R_1-R_2\|$, by writing the difference as $R_1(I-R_1^*R_2)$. The input plane meets the plane perpendicular to the relative rotation axis in at least one dimension. Thus $\|(R_1-R_2)P\|=d$, so
+$$
+ a d\le\|(B_1-B_2)P\|\le\|A\|d .
+$$
+With additive error at most $\eta$ on each reported restriction, the differential readout changes by at most $2\eta$. When $ad>4\eta$, the resulting range is disjoint from that of equal returns. A one-dimensional input can miss a relative rotation fixing that input. In the four-real-dimensional model of a coherent left-quaternion return, multiplication by the difference of the two unit quaternions scales every input norm by the quaternion distance. In that model a single nonzero coherent input suffices for the same comparison under a common positive response.
+
+In oriented three-dimensional frames, a separate scalar model $B=gR$, $R\in SO(3)$, also needs only the full route matrix. For any real $g\ne0$,
+$$
+ g=\sqrt[3]{\det B},\qquad R=\operatorname{sgn}(\det B)(BB^*)^{-1/2}B .
+$$
+If $\|\widetilde B-B\|\le\eta<|g|$, every matrix on the segment to $\widetilde B$ is invertible. Its determinant sign is therefore constant, and the same polar estimate with $a=|g|$ bounds the error after correcting the sign. At a gain node $B=0$ every rotation gives the same data. In the four-real-dimensional coherent spin representation, an unknown signed scalar gives identical matrices for $(g,R)$ and $(-g,-R)$. The positive response of the two-mesh protocol removes that ambiguity.
+
+#### Two input directions with unequal positive responses
+
+Suppose the two tangent matrices are $B_i=A_iR_i$ in the same registered orthonormal frame, with $R_i\in SO(3)$, $aI\preceq A_i\preceq bI$ for $0<a\le b$, and $\|A_1-A_2\|\le\delta$. For a two-dimensional isometry $P$ and a prescribed rotation gap $d=\|R_1-R_2\|$, the smallest possible $\|(B_1-B_2)P\|$ over this response class is
+$$
+ \left[\min_{0\le t\le w}\left{d(a+t)-c\min\bigl(\delta,2\sqrt{t(w-t)}\bigr)\right}\right]_+,
+ \qquad w=b-a,\qquad c=\sqrt{1-d^2/4},
+$$
+where $[z]_+=\max(0,z)$. This gives a sharp bound from the two spectral bounds and the drift bound alone. Applying it to a pair of separate graph responses requires bounds on those actual matrices.
+
+For $0<d<2$, choose a unit input $v$ in the observed plane perpendicular to the relative rotation axis. Write $\xi=R_1v$, $\zeta=R_2v$, and use the orthogonal unit vectors $n=(\xi-\zeta)/d$ and $m=(\xi+\zeta)/(2c)$. The component of $B_1v-B_2v$ along $n$ is
+$$
+ d\,n^*\tfrac12(A_1+A_2)n+c\,n^*(A_1-A_2)m.
+$$
+Put $t_i=n^*A_i n-a$. The positive operator $(A_i-aI)(bI-A_i)$ implies $|n^*A_i m|^2\le t_i(w-t_i)$ by looking at its quadratic form on $n$ and separating the component of $A_i n$ parallel to $n$. Concavity of $\sqrt{t(w-t)}$ bounds the difference of the cross entries by $2\sqrt{t(w-t)}$ with $t=(t_1+t_2)/2$. Its magnitude is also bounded by $\delta$. The component bound gives the stated minimum after taking its positive part.
+
+To attain the minimum for any fixed input plane, choose the relative axis in that plane and let $v$ be the other orthonormal input. Set both responses to $a$ on the common image of the axis. On $\operatorname{span}(n,m)$ use the same diagonal entries $a+t,b-t$ and cross entries $-q/2,+q/2$ respectively. Here $q=\min(\delta,2\sqrt{t(w-t)})$, reduced to $d(a+t)/c$ if the displayed component would be negative. The two spectral bounds follow from the determinants of the lower and upper shifted blocks, and the response difference has norm $q$. The two inputs give a zero difference along the axis and the stated difference along $n$ on $v$. At $d=0$ equal responses attain zero. At $d=2$ take $\zeta=-\xi$ in the lower bound and use $A_1=A_2=aI$ for equality.
+
+The expression inside the positive part is $d(a+b)/2-w$ if $\delta\ge wc$. Otherwise it is
+$$
+ d\left(a+\frac{w-\sqrt{w^2-\delta^2}}{2}\right)-c\delta .
+$$
+In the branch without the drift cap, the minimizing $t$ is $w(1-d/2)/2$, where $2\sqrt{t(w-t)}=wc$. If the cap is smaller, the first intersection with the cap minimizes the objective. Before that intersection the uncapped objective decreases, and from the intersection onward the linear objective with the cap is a lower bound and increases. In particular unrestricted response drift can hide any prescribed gap $d\le 2(b-a)/(a+b)$ in two columns. With full route matrices, each left polar factor still recovers its own return for all positive responses in this class.
+
+If the observed plane is instead fixed perpendicular to the relative axis, its sharp lower bound is $ad$ even with response drift. In transverse output coordinates the two rotations on that plane have matrices $cI\pm(d/2)J$, where $J$ is a planar quarter turn. The transverse projection of the readout difference is $d S J+cD$, with $S$ the symmetric compression of $(A_1+A_2)/2$ and $D$ that of $A_1-A_2$. Pairing with $J$ by the trace kills the symmetric $D$ term and gives $d\operatorname{tr} S\ge2ad$. The magnitude of the trace pairing is at most twice the operator norm. The responses $A_i=aI$ attain the bound.
+
 ### The leading calibration constant
 
 Let $\phi$ denote the unit-norm Euclidean bump in orthonormal normal coordinates, and use the unitary Fourier transform. The matrix bound has the exact limit
