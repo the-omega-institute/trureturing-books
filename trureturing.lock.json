@@ -15708,6 +15708,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantEdgeSumFrame.result",
+      "kind": "theorem",
+      "statement_id": "sha256:fc122f35f7f6c8ba1c5a6652ddd25df1b3c3dd56356ef5fcc56d97630eaaccd7",
+      "line": 104,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination.balanced_obstruction": {
       "module": "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination",
       "name": "D5.S3.Geometry.UnitQuaternions.PairedApertureElimination.balanced_obstruction",
