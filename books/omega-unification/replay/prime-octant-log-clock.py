@@ -3190,6 +3190,39 @@ def verify_commuting_clock_ports():
     assert double==tuple(squared(midpoint)*j for j in endpoint)
     print('observer swap midpoint',*(int(i) for i in midpoint),'ternary double',*(int(i) for i in double))
 
+    def transport(a, b, c):
+        inv = (b[0], *(-v for v in b[1:]))
+        return hamilton(hamilton(a, inv), c)
+
+    start, anchor, direction = (1,1,0,0), (1,0,0,0), (0,0,1,0)
+    transported = swap(transport(start, anchor, direction))
+    reverse = transport(swap(direction), swap(anchor), swap(start))
+    forward = transport(swap(start), swap(anchor), swap(direction))
+    def dot4(a, b):
+        return sum(x*y for x,y in zip(a,b))
+    assert dot4(transported,reverse)**2 == squared(transported)*squared(reverse) > 0
+    assert squared(forward) > 0 and dot4(transported,forward) == 0
+
+    def pair_statistics(scale):
+        ray = (scale,-1,scale,1)
+        assert all(dot4(ray,signed(word,ray)) == 0 for word in ('003','012','120','300'))
+        def correlation(word):
+            return dot4(ray,signed('003',signed(word,ray)))/squared(ray)
+        agreement = (1+correlation('300'))/2
+        assert agreement == scale**2/(1+scale**2)
+        return agreement,correlation('120')
+
+    marks = tuple(map(Fraction,(1,'9/8','5/4')))
+    (p0,z0),(pm,zm),(p1,z1) = map(pair_statistics,marks)
+    mix = (pm-p0)/(p1-p0)
+    assert (1-mix)*z0+mix*z1 < zm
+    a,b = marks[0],marks[-1]
+    fidelity = (1+a*b)**2/((1+a*a)*(1+b*b))
+    assert fidelity == (1+a*b)**2*(1-p0)*(1-p1) == Fraction(81,82)
+    print('observer parity agreements',p0,pm,p1,'fidelity',fidelity,
+          'mixture and single-mark second correlation',(1-mix)*z0+mix*z1,zm)
+
+
     from flint import acb
     G = (arb(16385)/16384)**4096
     length = G.log()
@@ -3206,6 +3239,193 @@ def verify_commuting_clock_ports():
         response = abs(excess_transform(root))
         assert response > lower > 0
         print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
+
+
+def verify_dephased_arc_readout():
+    """Read both half legs and the doubled endpoint in the sign-slot basis."""
+    rows = [(1, a, b, c) for a, b, c in product((-1, 1), repeat=3)]
+    def dot(a, b):
+        return sum(x*y for x, y in zip(a, b))
+    def slot_fidelity(a, b):
+        overlap = sum(abs(dot(row, a)*dot(row, b)) for row in rows)
+        return Fraction(overlap**2, 64*dot(a,a)*dot(b,b))
+    q, m, r = (1,0,0,0), (1,1,0,0), (0,1,0,0)
+    scores = [slot_fidelity(i,j) for i,j in ((q,m),(m,r),(q,r))]
+    assert scores == [Fraction(1,2), Fraction(1,2), 1]
+    print('dephased doubling, slot leg and endpoint fidelities', *scores)
+    for g in (Fraction(1), Fraction(9,8), Fraction(5,4), Fraction(2)):
+        ray = (g,-1,g,1)
+        slot = [dot(row,ray)**2/(8*dot(ray,ray)) for row in rows]
+        z, v = 2*g/(1+g*g), (g*g-1)/(1+g*g)
+        assert sorted(slot) == sorted([0,0,(1+v)/8,(1+v)/8,(1-v)/8,(1-v)/8,(1+z)/4,(1-z)/4])
+        assert sum(p*p for p in slot) == (3+v*v+2*z*z)/16
+
+
+def certify_single_native_port():
+    """Exclude every off-line zero of each sensor multiplier on the closed half strip."""
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        L=G.log()
+        W=G-1
+        for tag,mean,a,b in [('z',((1+G**2)/2).log()/W,1,2*G/(1+G*G)),
+                              ('v',1-2*(W/(G+1)).atan()/W,0,(G*G-1)/(G*G+1))]:
+            A,B=a-mean,b-mean
+            delta=G.sqrt()*abs(B)-abs(A)
+            assert delta>0
+            T=int((2*G/delta).ceil().unique_fmpz())+1
+            slope=G*L*abs(B)+G*L**2/2
+            def response(s):
+                def diff(t,analytic):
+                    z,v=1/t.cosh(),t.tanh()
+                    return (s*t).exp()*(-z*v if tag=='z' else z*z)
+                return (s*L).exp()*B-A-acb.integral(diff,0,L)
+            def check(a,b,c,d,level=0):
+                mid,ht=(a+b)/2,(c+d)/2
+                radius=(arb(b-a)**2+arb(d-c)**2).sqrt()/2
+                lower=abs(response(acb(mid,ht)))-slope*radius
+                if lower>0:
+                    return 1,lower.lower(),level
+                if level>=26: raise ValueError((tag,a,b,c,d))
+                if b-a>d-c:
+                    left,right=check(a,mid,c,d,level+1),check(mid,b,c,d,level+1)
+                else:
+                    left,right=check(a,b,c,ht,level+1),check(a,b,ht,d,level+1)
+                return left[0]+right[0],min(left[1],right[1]),max(left[2],right[2])
+            stats=[check(0.5,1.0,float(start),float(min(T,start+2))) for start in range(12,T,2)]
+            print(tag,'gap',delta.str(10),'high cutoff',T,'leaves',sum(v[0] for v in stats),
+                  'min lower',min(v[1] for v in stats).str(10),'max depth',max(v[2] for v in stats),flush=True)
+
+
+def verify_integer_clock_signs():
+    """Clear prime valuation denominators and certify both clock readings by rational bounds."""
+    from fractions import Fraction as F
+    from math import lcm
+
+
+    def floor_scaled(value, grid):
+        return value.numerator*grid//value.denominator
+
+
+    def enclose(value, grid):
+        a=floor_scaled(value,grid)
+        return F(a,grid),F(-floor_scaled(-value,grid),grid)
+
+
+    def aperture(grid):
+        lo=hi=F(16385,16384)
+        for _ in range(12):
+            lo=enclose(lo*lo,grid)[0]
+            hi=enclose(hi*hi,grid)[1]
+        return lo,hi
+
+
+    def log_small(q, terms=22):
+        t=(q-1)/(q+1)
+        assert 0<=t<=F(1,3)
+        lo=2*sum((t**(2*i+1)/(2*i+1) for i in range(terms)), F(0))
+        return lo, lo+2*t**(2*terms+1)/((2*terms+1)*(1-t*t))
+
+
+    def angle(q,terms=9):
+        lo=sum(((-1)**i*q**(2*i+1)/(2*i+1) for i in range(terms)),F(0))
+        other=lo+(-1)**terms*q**(2*terms+1)/(2*terms+1)
+        return min(lo,other),max(lo,other)
+
+
+    def smooth(g):
+        l,h=log_small((1+g*g)/2)
+        a,b=angle((g-1)/(g+1))
+        return ((l/(g-1),h/(g-1)),(1-2*b/(g-1),1-2*a/(g-1)))
+
+
+    def atoms(x,upper):
+        sieve=bytearray([1])*(upper+1)
+        for p in range(2,upper+1):
+            if not sieve[p]:
+                continue
+            sieve[p*p:upper+1:p]=bytes(len(range(p*p,upper+1,p)))
+            power=p
+            while power<=upper:
+                if power>x:yield p,power
+                power*=p
+
+
+    def log_interval(p):
+        base=p.bit_length()-1
+        u,v=log_small(F(p,1<<base))
+        return enclose(base*log2[0]+u,grid)[0],enclose(base*log2[1]+v,grid)[1]
+
+
+    def row_evidence(values,anchor):
+        coeff={p:sum((c-anchor for c in vals),F(0)) for p,vals in values.items()}
+        common=lcm(*(q.denominator for q in coeff.values()))
+        exps={p:int(q*common) for p,q in coeff.items() if q}
+        lo,hi=0,0
+        for p,e in exps.items():
+            left,right=logs[p]
+            lnum,rnum=int(left*grid),int(right*grid)
+            lo+=min(e*lnum,e*rnum)
+            hi+=max(e*lnum,e*rnum)
+        lo,hi=F(lo,grid*common),F(hi,grid*common)
+        sign=1 if lo>0 else -1 if hi<0 else 0
+        return sign,lo,hi,common.bit_length(),max(abs(e).bit_length() for e in exps.values())
+
+    grid=1<<48
+    x=4096
+    g0,g1=aperture(grid)
+    top0,top1=floor_scaled(x*g0,1),floor_scaled(x*g1,1)
+    assert top0==top1
+    log2=log_small(F(2))
+    values=[{},{}]
+    count=0
+    for p,n in atoms(x,top0):
+        count+=1
+        for byprime,t in zip(values,(F(2*n*x,n*n+x*x),F(n*n-x*x,n*n+x*x))):
+            byprime.setdefault(p,[]).append(t)
+    logs={p:log_interval(p) for p in values[0]}
+    s0,s1=smooth(g0),smooth(g1)
+    bounds=[(s1[0][0],s0[0][1]),(s0[1][0],s1[1][1])]
+    print('aperture brackets',str(g0),str(g1),'last integer',top0,'prime powers',count,'distinct bases',len(logs))
+    for byprime,endpoints,expected in zip(values,bounds,(1,-1)):
+        lower=enclose(endpoints[0],grid)[0]
+        upper=enclose(endpoints[1],grid)[1]
+        proof=[row_evidence(byprime,v) for v in (lower,upper)]
+        assert all(row[0]==expected for row in proof)
+        print('reference endpoints',lower,upper,'sign',expected,'raw score bounds',
+              enclose(proof[1][1],grid)[0],enclose(proof[0][2],grid)[1],
+              'maximum common-denominator bits',max(row[3] for row in proof),
+              'maximum exponent bits',max(row[4] for row in proof))
+
+
+def verify_centered_clock_residues(aperture, zmean, vmean):
+    """Certify residues of the same centered means used by the decision test."""
+    from flint import acb
+    width = aperture-1
+    log_end = aperture.log()
+    def integrate(root):
+        def component(t, real_axis):
+            g=t.exp()
+            coordinate=2*g/(1+g*g) if real_axis else (g*g-1)/(1+g*g)
+            return (root*t).exp()*(coordinate-(zmean if real_axis else vmean))
+        return tuple(acb.integral(lambda t, analytic: component(t,axis),0,log_end)
+                     for axis in (True,False))
+
+    assert all(value.contains(0) for value in integrate(acb(1)))
+    squared_norm=arb(0)
+    last_ordinate=arb(0)
+    for index,root in enumerate(acb.zeta_zeros(1,16),1):
+        assert root.imag > last_ordinate
+        last_ordinate=root.imag
+        kz,kv=integrate(root)
+        squared_norm += 2*(abs(kz)**2+abs(kv)**2)
+        if index==1:
+            determinant=kz.real*kv.imag-kz.imag*kv.real
+            assert abs(determinant)>arb('0.00000313678')
+            print('first centered clock response determinant',determinant.str(14))
+    lower=squared_norm.sqrt()/(2*width)
+    assert lower>arb('0.0637483')
+    print('32 centered zero modes, limsup of sqrt(X) times trace distance exceeds',lower.lower().str(14))
 
 
 def verify_clock_sheets():
@@ -3255,6 +3475,10 @@ def verify_clock_sheets():
     from math import prod
     certify_stability()
     verify_commuting_clock_ports()
+    verify_centered_clock_residues(G,zbar,vbar)
+    certify_single_native_port()
+    verify_integer_clock_signs()
+    verify_dephased_arc_readout()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
@@ -3312,6 +3536,22 @@ def verify_clock_sheets():
         rho = arc_density(vsum/mass,zsum/mass,z2sum/mass,vzsum/mass)
         actual = frobenius(rho-limit)
         bound = 2*turn*E/mass
+        delta_z,delta_v=zsum/mass-zbar,vsum/mass-vbar
+        mean_z,mean_v=zsum/mass,vsum/mass
+        walsh=(1+mean_v**2)/4
+        smooth_walsh=(1+vbar**2)/4
+        same_mark=(2-z2sum/mass)/4
+        octant=(3+mean_v**2+2*mean_z**2)/16
+        assert (8*octant+2*walsh-2-mean_z**2-mean_v**2).contains(0)
+        assert same_mark>walsh and (walsh-smooth_walsh-(mean_v+vbar)*delta_v/4).contains(0)
+        print('dephased clock collisions',x,'independent Walsh',walsh.str(14),
+              'smooth Walsh',smooth_walsh.str(14),'same mark',same_mark.str(14),'octant',octant.str(14))
+        distance=(delta_z**2+delta_v**2).sqrt()/2
+        native_success=arb(1)/2+max(abs(delta_z),abs(delta_v))/4
+        assert 0 < distance < turn*E/mass and native_success < (1+distance)/2
+        print('source discrimination',x,'trace distance',distance.str(13),
+              'explicit RH upper',(turn*E/mass).str(13),'single native success',native_success.str(13),
+              'one-bit calibrated success',((1+distance)/2).str(14))
         rank_floor = 18*(width/(5*(1+G*G)))**6 * prod(y/mass for y in groups)
         assert rho.det() > rank_floor > 0 and actual < bound
         print('prime density',x,'determinant',rho.det().str(12),'three-interval lower',rank_floor.str(12),
