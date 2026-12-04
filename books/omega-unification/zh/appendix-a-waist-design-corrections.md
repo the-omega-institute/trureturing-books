@@ -308,6 +308,50 @@ $$
 
 `NUM` 用八枚实际纵标的区间，对连续变量 $s$ 上的凹函数 $\Theta(s)-e_r(1)-e_r(s)$ 夹住其极大点，得到 $s_*\in(0.445,0.447)$、$R\in(0.02201786,0.02201788)$。固定 $s=0.446$ 即可在 $r=0.02201786$ 保证区分。$s=0$ 给出同刻配对的阈值约 $0.02197152$，$s=1$ 给出端点配对的阈值约 $0.02194539$。若两端口可各自平移载波频率原点，给交换后的两载波分别乘 $e^{2i\delta t}$ 与 $e^{-2i\delta t}$，便能抵消交换造成的斜率变化。各端口自身的差值律照旧，精确复读数也可共报。[锐界构造与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346490048)
 
+### 高度截断后的双时刻记忆 {#ou-normal-clock-bandwidth-and-memory-rank}
+
+`MODEL / ARGUED` 先看[法线路径 Gram](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram)的标量钟因子。沿用[第 12.1 节的相干逆平方制备](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)，以经典 RH 给出的实纵坐标为谱。先截去 $|\gamma|>T$ 的模，再归一。每个符号模的权重为 $m_\gamma/(2Z_T\gamma^2)$，其中 $\gamma>0$、$Z_T=\sum_{0<\gamma\le T}m_\gamma/\gamma^2$，$Z=\lim Z_T$。记 $H$ 为带符号高度的对角算子，$x_s=e^{iqsH}x_0$，$q>0$ 是总谱时间。比较一个共用秩 $r$ 正交投影 $P$ 的未归一化复 Gram 读数 $\langle Px_s,Px_t\rangle$ 与截断源的完整读数。误差 $E(P)$ 是两独立均匀标签 $s,t\in[0,1]$ 上的残余均方根，读数包含对角线。投影可随 $q,T$ 标定，对每个标签保持相同。
+
+取 $B(q)=q\log(1/q)/(2Z)$。当 $q\to0^+$ 且 $R=qT$ 固定时，按重数计数并分部求和。记 $D_R(d)=(2/\pi)\int_0^R(1-\cos(ud))u^{-2}du$，则完整读数为 $G(s,t)=1-B(q)D_R(|s-t|)/2+O(q)$。减去 $G(s,0)G(0,t)$ 后，残余 Gram 的首项为 $B(q)C_R$，其中
+
+$$
+C_R(s,t)=\frac{1}{\pi}\int_0^R\operatorname{Re}\!\left[F_u(s)\overline{F_u(t)}\right]du,
+\qquad F_u(s)=\int_0^s e^{iuv}\,dv .
+$$
+
+若首个记忆方向也可自由选择，去掉首个奇异方向后，首项改为 $QC_RQ$，其中 $Q$ 从时间函数中减去均值。全核的首个方向趋于常数，转动到该方向对其正交补的影响为 $O(B(q)^2)$。两种情形都用余下 $r-1$ 个方向保留对应核的最大特征值。若以 $\mu_j$ 表示所用核的降序特征值，则最小误差为 $B(q)(\sum_{j\ge r}\mu_j^2)^{1/2}+O(q)$。在有限高度恰好保存全窗，要求记忆包含全部已占据的带符号模，因为不同频率的指数在标签区间内线性独立。`NUM` 在 $R=1$，有理矩阵惯性与泰勒余项给出以下 $\pi E_{\min}/B(q)$ 极限包围。
+
+| 记忆秩 | 包含初态 | 自由选取 |
+| --- | --- | --- |
+| 1 | $(0.326840,0.326843)$ | $(0.081963,0.081966)$ |
+| 2 | $(0.001014,0.001017)$ | $(0.000452,0.000455)$ |
+
+在[有理等腿直角接头](appendix-a-actual-normal-frame-dynamics.md#ou-normal-mark-persistence)，相邻法线内积为 $a,a$，直达内积为 $a^2$，$a=4745/4777$。取匀速法线角和共同的正比例谱时标，把已走各腿的负对数法线重叠相加，并计入当前腿的部分重叠。两路在起点与抵达时的标量钟读数分别相同。各走过一半行程时，折路到达接头，直路与初始法线的重叠为 $\sqrt{(1+a^2)/2}$。两路累计钟差占共同终点钟时的比例为
+
+$$
+d=\frac12-\frac{\log((1+a^2)/2)}{4\log a}\in(0.250839,0.250841).
+$$
+
+投影前的中点平方弦长首项为 $B(q)D_R(d)$。全谱的首项为 $B(q)d$。当 $R=1$，截断源保留首项平方弦长的 $7.96\%$ 至 $7.99\%$（`NUM`）。含初态与中点态差向量的平面完整保留截断后可用的弦长。这一平面针对指定向量选取，前述特征值尾则衡量整窗最优误差。当 $q\to0$，完整恢复全谱平方弦长的首项当且仅当 $qT\to\infty$。[推导与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318646798)
+
+### 二维记忆何时保留两条腰面路线的指针差？ {#ou-waist-two-arm-memory-switch}
+
+`MODEL / ARGUED` 在[同端点、等长的腰球面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)上从同一指针出发，以共同定向的抵达标架读取两路转角 $\phi_i$。恢复全谱制备，以 $Z$ 作归一。在共同读出短窗里，假设两路共用时间零点和相位基准，角度相干写入两符号模的因子 $e^{\pm i(\phi_i+q\gamma t)}$。以一个可随窗和路线对标定的秩二正交投影 $P$ 读取两臂未归一化的 Gram。保留臂的配对和两个有序标签，对等权臂与独立均匀的 $s,t\in[0,1]$ 计算 RMS 缺差。若另读补通道，要求能识别 $I-P$ 的报告。
+
+令 $\Delta=\phi_2-\phi_1$，$\lambda(q)=\sin^2(\Delta/2)/B(q)$。当 $q\to0^+$ 且 $\lambda(q)$ 有界，最大奇异方向保留两臂共有的常量。去掉它后，Gram 的首项由两块组成。一块是共同臂上时间去均值的 $\min(s,t)$ 核，其特征函数 $\sqrt2\cos(n\pi t)$ 的特征值为 $1/(n\pi)^2$，$n\ge1$。另一块是臂间差在时间常量方向上的特征值 $\lambda(q)$。两块均乘以 $B(q)$。第二个记忆方向保留两者中的最大特征值，故最小全窗缺差为
+
+$$
+E_2=B(q)\sqrt{1/90+\lambda(q)^2-\max\{\lambda(q),1/\pi^2\}^2}+O(q).
+$$
+
+这里全谱余弦核为 $1-B(q)|s-t|/2+O(q)$。按重数计数并在 $1/q$ 处分开求和，带符号的正弦项在乘上 $\sin\Delta=O(\sqrt{B(q)})$ 后是 $o(q)$。在臂的对称与反对称组合中，余弦两块的因子分别为 $1-B(q)\lambda(q)$、$B(q)\lambda(q)$。去掉首个特征方向，对其余块只引入 $O(B(q)^2)$ 的变化。对共同臂双重去均值，将 $-|s-t|/2$ 化为同样去均值的 $\min(s,t)$。它是零均值空间上带 Neumann 边界的负二阶导数的逆，故特征值的平方和为 $1/90$。
+
+写 $m_i=\int_0^1 x_i(t)\,dt$，$R_Q=\|Q(m_1-m_2)/2\|^2$（$Q=P$ 或 $I-P$）。若 $\lambda(q)\to\lambda_0<1/\pi^2$，第二个方向保留首个时间谐波，$(R_P,R_{I-P})/B(q)\to(0,\lambda_0)$。高于阈值时保留路线差，极限为 $(\lambda_0,0)$。等于阈值时首项并列，有限短窗的选向还取决于高阶项。重复同一路线时两通道的路线差读数都精确为零。$R_Q$ 是臂差常量的单位二次型，因此通道 Gram 的额外 RMS 报告误差至多以同样的幅度传入 $R_Q$。
+
+取腿角 $(b,5b,b)$、$\sigma=+1$ 与较小夹角的一转镜像。指针差 $\Delta$ 的绝对值为 $b^2+O(b^4)$。取 $b^4=B(q)/4$ 得 $\lambda_0=1/16$，路线差首项落在正交补，RMS 首项系数在 $(0.06893,0.06894)$ 内（`NUM`）。改取 $b^4=B(q)/2$ 得 $\lambda_0=1/8$，路线差首项留在记忆内，RMS 首项系数为 $1/\sqrt{90}$。[球面转角比较](appendix-a-actual-normal-frame-dynamics.md#thm-ou-waist-spin-angle-order) · [短窗推导与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7338546297)
+
+精确并列可以在合成双时标算例中看到（`ARGUED / NUM`）。在高度 $\pm1,\pm4$ 两对上分别平分总权重 $1/5,4/5$，等权读取 $-\pi/2,\pi/2$，取 $\cos\Delta=3/5$。按臂与时间的偶奇组合，归一化 Gram 算子的特征值依次为 $16/25,4/25,4/25,1/25$（共同常量、臂差常量、共同时间差、臂差时间差）。两个最优平面有同样的平方 RMS 缺差 $17/625$，却可分别保留 $4/25$ 或零的路线差。这里的秩是钟态投影的维数。固定实记忆线后，同一离散旋子轨道上的指针可以有不同实 Gram 秩，实 Gram 秩相同的指针也可以分属不同轨道。[实 Gram 秩与旋子轨道](appendix-g-waist-spin-calibration.md#ou-waist-real-gram-rotor-orbits) · [合成 Gram 计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7338546297)
+
 ### 中腿精确落在腰部 {#ou-body-intrinsic-waist-middle-rigid}
 
 `ARGUED` 对满足前述两组正交接合的收缩倾斜构造，充分小尺度下，角向中腿的两个顶点纬度都精确为零。这里两条首阶外腿的经向分量非零，且中腿有非零的首阶角向长度。全程法向正交也使两条外腿各有非零的首阶角向分量。
