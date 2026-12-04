@@ -61,6 +61,19 @@ The transverse measurement gives a signed response. Purity retains its square. L
 
 Two of the three factors distinguish the finite-window protocols whenever $B>0$ and $|M_1|<1$. Measure the Pauli observable $(X\otimes X+Y\otimes Y)\otimes I_2$ on $b_1,b_2$, with the identity on $b_3$. Exchangeability gives the same result for either other pair. For this measurement, the shared-minus-independent expectation is $B(1-M_1^2)$. Take $\nu=1/2$ and the first $100\,000$ positive ordinates with their negative partners. At $128$-bit ball precision and input radius $3\cdot10^{-9}$ per ordinate, the eight-slot purity differences for $x=2,6,13$ lie in $(0.01126638,0.01126639)$, $(0.01124322,0.01124323)$ and $(0.01125650,0.01125652)$, respectively. The common draw produces a classical mixture of product states. This gives a joint phase record that coexists with identical local readings. [Parameters, input table and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394170778)
 
+<a id="mirror-arc-qomega-three-corner-fixed-metric"></a>
+
+**After three returns through one corner, can a fixed observer still recognize an orthogonal pair?** `MODEL / ARGUED` In the [integer edge-sum subdivision](#mirror-arc-qomega-prototile-inherited-cut), retaining the vertex $e_i$ a total of $n$ times takes child coordinates to parent coordinates by $U_i=I+n e_i u_i^\top$, where $\mathbf1=(1,1,1)^\top$ and $u_i=\mathbf1-e_i$. Give all three branches the same symmetric positive definite metric $G$. The overlap of two rays is $\kappa_G(x,y)=(x^\top G y)^2/[(x^\top Gx)(y^\top Gy)]$. For branch $i$ choose the frame directions $x_i=e_i$ and $y_i=G^{-1}u_i$. These probes can have signed coordinates. Each pair begins orthogonal. The worst overlap among the three pairs has a sharp lower bound,
+
+$$
+\min_{G\succ0}\ \max_{i=1,2,3}\ \kappa_G(U_ix_i,U_i y_i)
+=\frac{16n^2}{9+16n^2}.
+$$
+
+Put $a_i=e_i^\top G e_i$ and $b_i=u_i^\top G^{-1}u_i$. Since $U_i x_i=x_i$ and $U_i y_i=y_i+n b_i x_i$, the overlap is $n^2a_ib_i/(1+n^2a_ib_i)$. To compare the three branches, take the half-turn about $\mathbf1$ in the metric $G$, namely $H=2\mathbf1\mathbf1^\top G/(\mathbf1^\top G\mathbf1)-I$. It fixes $\mathbf1$, has trace $-1$, and preserves the $G$-norm. Thus $\sum_i u_i^\top H e_i=\mathbf1^\top H\mathbf1-\operatorname{Tr}H=4$. Cauchy's inequality gives $u_i^\top H e_i\le\sqrt{a_i b_i}$, so at least one product reaches $16/9$ or more. The rational metric with diagonal entries $1$ and off-diagonal entries $1/4$ gives $a_i b_i=16/9$ for every branch and attains the bound.
+
+Among the 64 depth-three addresses this test uses the three words that always retain the same corner. For the minimizing metric, the first probe pair has representatives $e_1$ and $(-1,2,2)$. The latter becomes $(11,2,2)$ under $U_1$, changing the overlap from $0$ to $16/17$ in the fixed metric. An observer carrying the metric $U_i^{-\top}GU_i^{-1}$ into parent coordinates reads exactly the original angle. These measurements concern frame directions. Relating them to proper time or gravity requires a clock dynamics.
+
 ## Calibration against the Riemann zeros
 
 The [frozen Riemann hypothesis](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) places each nontrivial zero on the critical line. The closed-arc measurement below specifies how those zeros enter the filter.
