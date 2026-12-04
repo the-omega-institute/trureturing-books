@@ -160,6 +160,30 @@ $$
 
 也可让校准上限随预算变化。记 $D/2$ 为校准上限足够大时的锐半径，$C_{\rm crit}(D)$ 为达到这个半径的最小上限。将 $C$ 设为 $C_{\rm crit}(D)-0.1D^3$，锐半径变为 $D/2-0.1D^2+O(D^3)$。这时五接触点方案失去最优性。可保留右端倍率 $32$，至少一个内部探针的位置需要调整。[推导与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266026497)
 
+## 七对高斯热迹的标定阈值 {#ou-seven-heat-pair-calibration}
+
+`MODEL / ARGUED` 若尺度有一个共同的未知倍率，可以在每个尺度先读一对热迹。由经典 RH 取实际零点 $1/2+i\gamma$。令 $L=\log2$、$W(\theta)=\sum_{j=1}^6c_j\cos(j\theta)$，其中 $c=(1200849,18670,-279858,129,79009,-18799)/1000003$。有理 Bernstein 界给出 $|W|\le1$。取单位球端点 $v$ 与固定水平单位探测轴 $n$。两通道以 $e^{-t^2\gamma^2}[1\pm(n\cdot v)W(L\gamma)]/2$ 为非负权，按解析重数对 $|\gamma|\le T$ 的正负纵标求和，再乘 $2\sqrt\pi t$。取两通道之差除以 $\sqrt2$，对内共同的加性漂移即消失，余下 $(n\cdot v)D_T(t)/\sqrt2$。 [@thm-ou-ch03-imported-rh]
+
+七个互异标签 $b_j\in[1,2]$ 给出尺度 $t_j=sb_j/\sqrt T$，共用标定 $L/16\le s^2\le L$、$s>0$。记 $z=2^{-1/2}$。显式公式在 $2^j$ 上的精确共振给出常数项 $-A$，极点与 Gamma 项给出斜率 $B$。
+
+$$
+\begin{aligned}
+D_T(t)&=2\sqrt\pi t\sum_{|\gamma|\le T} e^{-t^2\gamma^2}W(L\gamma),\\
+A&=L\sum_{j=1}^6c_j z^j,\qquad
+B=2\sqrt\pi\sum_{j=1}^6c_j\left(z^{-j}-\frac{z^j}{4^j-1}\right).
+\end{aligned}
+$$
+
+在上述尺度及 $T\ge10^8$ 上，$|D_T(t)+A-Bt|\le100t^2$。逐谐波估计 Gamma 项、极点与非共振素数幂的余项，再用双侧 Li 和小于 $1$ 控制截高以上的高斯尾。令 $D=(D_T(t_j))_j$。实线性后处理 $C$ 采用欧氏算子范数，满足 $\|C\|\le1$ 及 $\|Cb\|\le r\|b\|$，其中 $0\le r\le1$，同一个 $C$ 必须用于全部 $s$。仪器报告 $(v_3,(n\cdot v)CD/\sqrt2)$，横向增益为 $\|CD\|/\sqrt2$。 [Li 和上界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one) · [高斯余项与阈值推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294959295)
+
+令 $e=b/\|b\|$、$p=\mathbf1\cdot e$、$q=\|\mathbf1-pe\|$。当 $r=0$，最优做法是正交投影到 $b^\perp$，将常数响应变为 $-A(\mathbf1-pe)$。计入余项后，七对读数仍无法严格放大。对一般 $r$，将 $-D$ 近似为 $A\mathbf1-Bsb/\sqrt T$，欧氏误差至多 $400L\sqrt7/T$。在 $s=\sqrt L$，近似向量沿 $e$ 的分量为 $a=Ap-B\|b\|\sqrt{L/T}$，垂直分量长为 $h=Aq$。取任意允许的收缩，其沿输出方向拉回的行向量范数至多为一，沿 $e$ 的分量绝对值至多为 $r$。当上限起约束时，最佳行向量给出 $ra+\sqrt{1-r^2}\,h$，否则给出 $\sqrt{a^2+h^2}$。选定该行后，仿射近似的最小增益也出现在最大的 $s$。
+
+使 $p^2=(\sum b_j)^2/\sum b_j^2$ 最小的极限布局是五个 $1$ 和两个 $2$，互异标签可逼近它。令 $p_*=9/\sqrt{13}$、$q_*=\sqrt{10/13}$、$R=\sqrt2/A$。锐阈值为 $r_*=(p_*R-q_*\sqrt{7-R^2})/7$，有理区间给出 $0.94153065579<r_*<0.94153065581$。在临界值，$T^{-1/2}$ 级的标定损失严格大于 $T^{-1}$ 级的余项。因此 $r\le r_*$ 时，对每个 $T\ge10^8$ 与任意允许的布局和算子，至少一种标定使横向增益严格小于 $1$。若 $r>r_*$，可选一组固定的互异标签和一个固定算子，使所有充分大的 $T$ 上每种标定的增益都严格大于 $1$。 [锐阈值与特定布局的有限高度夹逼](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294959295)
+
+此增益衡量无读数误差时的横向响应。在已知标定、轴向坐标精确的情形，每个原始通道的额外绝对误差若至多为 $\eta$，恢复 $n\cdot v$ 的误差至多为 $\sqrt{14}\eta/(\|CD\|/\sqrt2)$，前提是增益非零。若改为允许任意替换一对通道，单行读数在该对的系数非零时可被强制为任意值。
+
+即使增益超过 $1$，读数仍只依赖 $(v_3,n\cdot v)$，所以关于 $\operatorname{span}(e_3,n)$ 的反射保持读数。取 $n=(e_1+e_2)/\sqrt2$，子午弧端点 $(3/5,0,4/5)$ 与继续走四分之一圈正交纬线弧的端点 $(0,3/5,4/5)$ 同读，但固定 $e_1$ 记忆线的平方份额分别是 $9/25$ 和 $0$。 [反射同读与误差模型](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294959295)
+
 ## 三层热谱的聚簇读数 {#sec-ou-appf-clustered-three-level-thermal-readings}
 
 设三个合成能级的平方高度等距，基准截止处的归一权为 $p_i$，每层正负通道的对比度为 $a_i$。去掉公共热因子，热迹与带符号比例为 $P(x)=\sum_{i=1}^3p_i x^{i-1}$ 和 $R(x)=\sum_{i=1}^3p_i a_i x^{i-1}/P(x)$，其中 $x$ 是相邻能级的相对热权。仪器只报告 $|R(x)|$ 时，测点间距会影响中间层对比度的辨识。

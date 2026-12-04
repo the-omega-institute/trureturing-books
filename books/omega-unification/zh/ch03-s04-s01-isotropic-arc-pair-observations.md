@@ -201,7 +201,7 @@ $$
 
 取 $t\approx0.05512084$，精确定义为区间 $(0.05,0.06)$ 内使 $(w_1+w_2)/2=1/3$ 的唯一延时。擦去高度后，两种制备的 $u$ 都均匀分布。从同一高度、同一实现的终点制备任意多对读数态，每对独立均匀选取霍普夫坐标轴作单态测量，条件点击率均为 $(1-u^2)/3$。因此整组点击次数的分布完全相同。若保留高度，仅看第一个高度的样本，正号制备减去负号制备的单次点击率就是 $-2\epsilon(3w_1-1)/45\approx-0.02306\epsilon$。[两高度的区间计算与读数推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272810541)
 
-若谱高始终隐藏，两处方位的标签仍可帮助辨认同端点的直达与折行。[末段平面的匿名快门](appendix-g-fixed-clock-shutters.md#ou-anonymous-plane-shutter-counts)给出曝光比的锐阈值，[独立重抽校准](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-reset-calibration-hidden-height)则用参考通道辨认共用一个谱高的批次。
+若谱高始终隐藏，两处方位的标签仍可帮助辨认同端点的直达与折行。[末段平面的匿名快门](appendix-g-fixed-clock-shutters.md#ou-anonymous-plane-shutter-counts)给出曝光比的锐阈值，[独立重抽校准](appendix-d-agreement-counts-and-height-reuse.md#ou-reset-calibration-hidden-height)则用参考通道辨认共用一个谱高的批次。
 
 ## 两个方位下的平行输运比较 {#ou-right-route-variance}
 
