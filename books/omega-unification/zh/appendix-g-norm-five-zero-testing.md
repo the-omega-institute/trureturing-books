@@ -1,6 +1,6 @@
 # 隐藏或披露纵坐标时检验两种谱制备 {#ou-general-axis-hidden-zero-testing}
 
-`MODEL / ARGUED` 区分两种已知谱制备需要多少次全新观测？隐藏纵坐标时，精确实验化为带擦除的三元符号实验，其临界风险在 $K_Tp_T/\log^2T$ 尺度上服从高斯极限。记录纵坐标后，一致检验的尺度变为 $K_Tp_T$。在下文的[稀疏保留极限](#ou-general-axis-zero-poisson-risks)中，我们给出披露纵坐标与指定比较位的精确 Poisson 风险级数，并证明对不同素数上的固定素数幂，当 $a>0$、$p_T\to0$、$K_Tp_T\to\lambda>0$ 时，每个固定有限字母表相对完整纵坐标都有一致的正渐近风险差距。标签逐次独立编码，允许随 $T$ 变化及使用独立私有随机性。对固定 $0<a<1$、$0<\lambda<\infty$，在观察稳健符号之前编码的[尖锐字母表速率](#ou-general-axis-zero-label-rate)为 $L^{-1}$；[先观察符号再编码](#ou-general-axis-zero-sign-aware-labels)将最优差距降为 $L^{-2}$，并给出两种实验的实际固定 $L$ 极限及符号条件下的确定性区间最优解。[端点扩展](#ou-general-axis-zero-sign-aware-endpoint)将这两个速率延至 $a=1$。极限次序始终先固定标签数 $L$，再令截断 $T\to\infty$。[附录 A 的素数校准](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran)已给出隐藏纵坐标的符号风险，[增长素数集校准](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration)则给出其制备类中的尖锐调用常数。这里结合[伴轴噪声一节](appendix-g-norm-five-general-axis.md#ou-general-axis-companion-noise)的范数五纤维与[变设置一节](appendix-g-norm-five-general-axis.md#ou-general-axis-varying-sampler)的 Landau 轮廓，在同一固定观测约定下比较两个底数。
+`MODEL / ARGUED` 区分两种已知谱制备需要多少次全新观测？隐藏纵坐标时，精确实验化为带擦除的三元符号实验，其临界风险在 $K_Tp_T/\log^2T$ 尺度上服从高斯极限。记录纵坐标后，一致检验的尺度变为 $K_Tp_T$。在下文的[稀疏保留极限](#ou-general-axis-zero-poisson-risks)中，我们给出披露纵坐标与指定比较位的精确 Poisson 风险级数，并证明对不同素数上的固定素数幂，当 $a>0$、$p_T\to0$、$K_Tp_T\to\lambda>0$ 时，每个固定有限字母表相对完整纵坐标都有一致的正渐近风险差距。标签逐次独立编码，允许随 $T$ 变化及使用独立私有随机性。对固定 $0<a<1$、$0<\lambda<\infty$，在观察稳健符号之前编码的[尖锐字母表速率](#ou-general-axis-zero-label-rate)为 $L^{-1}$；[先观察符号再编码](#ou-general-axis-zero-sign-aware-labels)将最优差距降为 $L^{-2}$，并给出两种实验的实际固定 $L$ 极限及符号条件下的确定性区间最优解。[端点扩展](#ou-general-axis-zero-sign-aware-endpoint)将这两个速率延至 $a=1$。这些结论先固定 $L$；末节的[一致截断比较](#ou-general-axis-zero-joint-cutoff)证明相位输运的尖锐速率为 $1/\log T$，并给出 $L$ 随 $T$ 增长时仍保持风险阶的充分范围。[附录 A 的素数校准](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran)已给出隐藏纵坐标的符号风险，[增长素数集校准](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration)则给出其制备类中的尖锐调用常数。这里结合[伴轴噪声一节](appendix-g-norm-five-general-axis.md#ou-general-axis-companion-noise)的范数五纤维与[变设置一节](appendix-g-norm-five-general-axis.md#ou-general-axis-varying-sampler)的 Landau 轮廓，在同一固定观测约定下比较两个底数。
 
 **采样与仪器记录。** 固定满足 $N(T)>0$ 的 $T$；$N(T)$ 按解析重数计数高度不超过 $T$ 的正零点纵坐标。未知假设 $i\in\{0,1\}$ 在全部 $K\ge0$ 次试验中保持不变，两种假设的先验概率相等。两个已知假设仅在 $x_{i,T}>1$ 上不同，共用本原轴、深度 $n\ge1$、伴轴、已配准接收坐标架、闭噪声半径 $\epsilon$ 及耦合 $a\in[0,1]$。记
 
@@ -744,3 +744,182 @@ $$
 $m=2$ 时，若两个 $|Z_j|\le3$，总宽度为 $O(1/n)$，用完整 $W_2$ 的有界密度得到 $O(n^{-2})$。若某个 $|Z_j|>3$，不一致及 $d\le1$ 推出 $|W_2|\le2$，从而两个 $|Z_j|>1$。在上述两个候选带中，给定一个标记，另一个标记限制在 $|Z|>1$ 的密度有界；同样积分 $|W_2|$，再用宽度平方期望，仍得 $O(n^{-2})$。终端事件的超额风险至多为两假设事件概率之和的一半，即至多 $Cm e^{-M/2}$。$m=0,1$ 因符号保持而无损失。由于 $M$ 与 $\sqrt n$ 可比，Poisson 求和后得到 $d_L^{\rm post}\le C_\lambda/L^2$。再以 $\lfloor\sqrt L\rfloor$ 个后符号标签作成对模拟，得到 $d_L^{\rm pre}\le C_\lambda/L$。
 
 最后，固定 $L$ 的紧性与恢复证明只用了有界连续的 $g_i$，故在 $a=1$ 完全保留。Haar 下比率为零或无穷的集合为零测集；名册上可用 $g_1-e^t g_0$ 的符号定义有限阈值单元，比率为无穷时归入相应终端单元，两个密度同时为零时任意赋标签。相位单元的边界为 Haar 零测集，所以无须对名册上的奇异对数作有界性假设。区间重排证明只需可积的正比率及其均值，因而仍适用；将阈值改用累积分位概率表示，参数域为紧单纯形，$g_i$ 的可积性使单元质量连续，故阈值最优解也取到。$a=0$ 或 $\lambda=0$ 时仍为前文的零差距退化情形。
+
+## 一致截断比较与增长字母表 {#ou-general-axis-zero-joint-cutoff}
+
+`MODEL / ARGUED` 现在允许标签数随名册截断增长。仍固定 $q_i=p_i^{e_i}>1$，其中 $p_0\ne p_1$ 为素数、$e_i\ge1$ 为整数，且 $x_{i,T}=q_i$；沿用本页的范数五原始噪声约定、共同逐次独立随机编码及稳健符号。记 $\lambda_T=K_Tp_T$、$J_T\sim\operatorname{Bin}(K_T,p_T)$。以下比较始终让截断实验与 Haar 实验使用**同一个实际二项计数**。以 $\mathsf H_{T,L}^{\rm pre},\mathsf H_{T,L}^{\rm post},\mathsf H_T^{\rm full}$ 表示将保留相位律 $\mu_T$ 换成 $h$ 后的三种最优风险；截断侧记为 $\mathsf P_{T,L},\mathsf A_{T,L},\mathsf G_T=R^{*,\gamma}_{T,K_T}$。对 $o\in\{\mathrm{pre},\mathrm{post}\}$，分别令 $\mathsf R_{T,L}^{o}=\mathsf P_{T,L},\mathsf A_{T,L}$，并定义
+
+$$
+\Delta_{T,L}^{o}=\mathsf R_{T,L}^{o}-\mathsf G_T,\qquad
+\Delta_{h,T,L}^{o}=\mathsf H_{T,L}^{o}-\mathsf H_T^{\rm full},\qquad
+\alpha_{\rm pre}=1,\quad\alpha_{\rm post}=2.
+$$
+
+环面距离 $d$ 取以弧度计的最短角距离之 $\ell^1$ 或上确界范数，$W_1$ 为相应的最小期望距离。下文常数可依赖这两个固定素数幂及距离选择。由冻结的[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)与 [C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)，有
+
+$$
+w_T:=W_1(\mu_T,h)=\Theta_{q_0,q_1}(1/\log T).
+$$
+
+对每个 $L\ge1$、$K_T\ge0$、$a\in[0,1]$ 及两种编码次序，一致成立
+
+$$
+\begin{aligned}
+|\mathsf R_{T,L}^{o}-\mathsf H_{T,L}^{o}|&\le a\lambda_Tw_T/2,&
+|\mathsf G_T-\mathsf H_T^{\rm full}|&\le a\lambda_Tw_T/2,\\
+|\Delta_{T,L}^{o}-\Delta_{h,T,L}^{o}|&\le a\lambda_Tw_T.
+\end{aligned}
+$$
+
+若 $0<p_T\to0$、$\lambda_T\to\lambda\in(0,\infty)$，则对固定 $a\in(0,1]$，两种差距在 $L^{\alpha_o}=o(\log T)$ 时均为 $\Theta_{a,\lambda}(L^{-\alpha_o})$；$L^{\alpha_o}\le c\log T$ 的充分小固定倍数也足够。这里不要求 $p_T$ 或 $\lambda_T$ 有定量收敛速率。对固定 $0<a<1$，还有更强的有限分辨率估计：存在 $\rho_T=C_{q_0,q_1}/\log T$，使得对每个有限 $\Lambda$、$\lambda_T\le\Lambda$ 及充分大 $L,T$，
+
+$$
+\begin{aligned}
+\Delta_{T,L}^{o}&\le C_{a,\Lambda}
+ \left(L^{-\alpha_o}+\rho_TL^{-\alpha_o/2}\right),\\
+\Delta_{T,L}^{o}&\ge\Pr(J_T=2)
+ \left(c_aL^{-\alpha_o}-C_a\rho_T^2\right).
+\end{aligned}
+$$
+
+因此在上述稀疏保留极限中，$0<a<1$ 时符号前 $L\le c(\log T)^2$、符号后 $L\le c\log T$ 均保持尖锐风险阶，其中 $c>0$ 足够小。相位的 $1/\log T$ 阶是尖锐结论；这两个字母表范围是充分条件，未断言其必要性。$a=1$ 使用前一个输运比较及其较小增长范围；$a=0$ 时所有风险恰为 $1/2$，差距为零。
+
+**频率盒内的 Landau 估计及求和。** 取 $H=\lfloor c_0\log T\rfloor$，其中 $c_0>0$ 足够小，使 $H(\log q_0+\log q_1)\le\frac14\log T$。对 $0<\|k\|_\infty\le H$，将 $q_0^{k_0}q_1^{k_1}$ 必要时取倒数，写成既约分数 $x=A/B>1$；于是整数 $A,B\le T^{1/4}$，且 $\log x\ge(A-B)/A\ge1/A$。某个 $2$ 的正整数次幂位于 $[x,2x]$，故最近素数幂 $Q\le2x$。记 C.1 的振荡积分为 $\mathcal J_T(v)=\int_0^T e^{ivt}\,dt$。若 $x\ne Q$，则
+
+$$
+|\log(x/Q)|\ge\frac{|A-QB|}{\max(A,QB)}\ge\frac1{2A},\qquad
+|\mathcal J_T(\log(x/Q))|\le4A.
+$$
+
+对任意实数 $x>1$、$T\ge2$，C.1 以最近素数幂 $Q$ 为主项的和式误差至多为 $10^6[x\log^2(3xT)+\log(2T)/\log x]$。这里 $x\le A\le T^{1/4}$ 且 $1/\log x\le A$，故该误差为 $O(T^{1/4}\log^2T)$。上述非共振积分为 $O(A)$，且 $\Lambda(Q)\le\log(2x)$。应用 RH 并除以 $\sqrt xN(T)$，得到整个频率盒上一致的逐特征标公式。
+
+$$
+\widehat\mu_T(k)=
+-\frac{T}{2\pi N(T)}
+\begin{cases}
+(\log p_0)q_0^{-|k_0|/2},&k_1=0,\\
+(\log p_1)q_1^{-|k_1|/2},&k_0=0,\\
+0,&k_0k_1\ne0
+\end{cases}
++O_{q_0,q_1}(T^{-3/4}\log T).
+$$
+
+唯一分解保证精确素数幂共振只出现在两条坐标轴。对取倒数的频率使用复共轭。这里 $\widehat\mu_T(k)=\int e^{ik\cdot u}\,d\mu_T(u)$。不能仅凭逐项趋零控制密度：盒内有 $O(H^2)$ 项，其余项绝对值之和为 $O(H^2T^{-3/4}\log T)$；两轴主项则由 $\sum_{j\ge1}q_i^{-j/2}<\infty$ 给出 $O(T/N(T))$。
+
+**平滑与尖锐的 $W_1$ 阶。** 对圆周 Haar 测度，设
+
+$$
+F_n(t)=\frac1n\left|\sum_{j=0}^{n-1}e^{ijt}\right|^2,\qquad
+k_n=F_n^2/\int F_n^2,\qquad n=\lfloor H/2\rfloor.
+$$
+
+用 $F_n(t)=\sin^2(nt/2)/(n\sin^2(t/2))$、$|\sin(t/2)|\ge d(t,0)/\pi$ 及 $F_n\le n$，得到 $F_n\le Cn(1+nd(t,0))^{-2}$；当 $d(t,0)\le1/n$ 时又有 $F_n\ge cn$。积分得 $cn\le\int F_n^2\le Cn$，因此
+
+$$
+k_n(t)\le Cn(1+nd(t,0))^{-4},\qquad
+k_n(t)\ge cn\ (d(t,0)\le1/n),\qquad
+\int d(t,0)k_n(t)\,dt/(2\pi)\le C/n.
+$$
+
+乘积核 $\mathcal K_n(u)=k_n(u_0)k_n(u_1)$ 非负、积分为一，频谱支撑在 $\|k\|_\infty\le2(n-1)\le H$，每个 Fourier 系数绝对值不超过一。前述绝对求和直接给出平滑密度
+
+$$
+f_T=\mu_T*\mathcal K_n,\qquad
+\|f_T-1\|_\infty
+\le C\left(T/N(T)+H^2T^{-3/4}\log T\right)=O(1/\log T).
+$$
+
+给 $U\sim\mu_T$ 添加独立的乘积核抖动，期望距离为 $O(1/n)$；再将密度 $f_T$ 与 Haar 的共同部分配对，其余质量的运输成本至多环面直径乘以 $\operatorname{TV}(f_Th,h)\le\|f_T-1\|_\infty/2$。这构造了成本 $O(1/\log T)$ 的耦合。反向下界使用在这两种距离下均为 $1$-Lipschitz 的 $\cos u_0$：固定频率的公式及零点计数给出
+
+$$
+\int\cos u_0\,d\mu_T
+=-\frac{\log p_0}{\sqrt{q_0}\log T}+o(1/\log T),\qquad
+\int\cos u_0\,dh=0.
+$$
+
+任意耦合的成本都至少为这两个期望之差的绝对值，故下界匹配。
+
+**不依赖标签预算的风险输运。** 先按相位条件平均任意纵坐标编码器，得到 $Q_s(\ell\mid u)$；由于 $g_i$ 只依赖相位与符号，这不改变实验。符号前的约束为 $Q_+=Q_-$。在任意两个相位律的耦合 $(U,V)$ 下，定义共同目标编码器 $\overline Q_s(\ell\mid V)=\mathbb E[Q_s(\ell\mid U)\mid V]$，它保留该约束。在 $H_i$ 下，一标记输出律的总变差至多
+
+$$
+\frac12\mathbb E\sum_{s,\ell}
+|g_i(U,s)-g_i(V,s)|Q_s(\ell\mid U)
+=\frac a2\mathbb E|\cos U_i-\cos V_i|
+\le\frac a2\mathbb E d(U,V).
+$$
+
+完整披露时，按已披露相位的耦合条件核补出另一相位，得到 $(U,V,S)$，这一步以独立于符号的方式进行。扩充前后的实验可用共用核相互生成，故风险相同。两套扩充后的律相对于耦合与符号计数测度的乘积，分别有密度 $g_i(U,s)$ 和 $g_i(V,s)$。对密度差的绝对值积分，得到相同的界。给定观察到的共同计数 $m$，独立张量化至多乘以 $m$；平均得到 $a\lambda_T\mathbb E d(U,V)/2$。等先验风险的变动不超过两个假设总变差的平均值。反向使用同一耦合的条件核，再分别取编码器与耦合的下确界，证明三种风险的界；相减得到差距界。每个截断都适用[前文的原始记录约化](#ou-general-axis-zero-sign-aware-labels)。约化决策规则通过稳健解码读取符号。在可容许的中点映射下，给定安全符号，原始报告在对应的 $R$ 个代表上均匀分布，这对每个纵坐标和两个假设都成立。进一步给定任一种标签时，这个条件分布仍相同。擦除的条件报告律共用，故擦除不提供假设信息。这些约化给出所述等先验原始极小极大风险。
+
+若另外与固定 $\operatorname{Pois}(\lambda)$ 计数比较，每种风险再增加至多 $\frac12\operatorname{TV}(\operatorname{Bin}(K_T,p_T),\operatorname{Pois}(\lambda))$，且
+
+$$
+\operatorname{TV}(\operatorname{Bin}(K_T,p_T),\operatorname{Pois}(\lambda))
+\le K_Tp_T^2+|\lambda_T-\lambda|.
+$$
+
+第一项由逐次 Bernoulli 与 Poisson 耦合并张量化得到；第二项在较小均值的 Poisson 数上添加独立的均值差 Poisson 数。风险条件值在 $[0,1/2]$，故有因子 $1/2$。增长字母表的证明无需这一步：前文的 Haar 条件上界对同一个编码器同时成立，且实际二项计数满足
+
+$$
+\mathbb E e^{tJ_T}=(1+p_T(e^t-1))^{K_T}
+\le\exp(\lambda_T(e^t-1))\quad(t\ge0).
+$$
+
+所以前文的 $m$ 的多项式乘指数上界仍可求和，给出 $CL^{-\alpha_o}$；两标记下界为 $c_a\Pr(J_T=2)L^{-\alpha_o}$。$a=1$ 的非均匀网格也满足这一求和条件。稀疏保留且均值趋于正有限值时，$\Pr(J_T=2)\to e^{-\lambda}\lambda^2/2>0$。再用风险输运界即得全部 $a\in(0,1]$ 的较小增长范围，包括充分小固定倍数。
+
+**有界位移的有限分辨率律。** 以下固定 $0<a<1$。由 $\mathcal K_n$ 在原点附近的下界及 $f_T\le2$，每个边长 $1/n$ 的小方格都有 $\mu_T$ 质量至多 $C/n^2$：在其中心计算卷积即可。对任意中心 $v$，以相对 $v$ 的这种方格覆盖环面，在接缝处缩短边界格，再用乘积衰减界，可得
+
+$$
+\int_{\|u-v\|_\infty>K_0/n}\mathcal K_n(v-u)\,d\mu_T(u)
+\le C\sum_{\max(|j_0|,|j_1|)>K_0-2}
+\prod_{i=0}^1(1+|j_i|)^{-4}\le CK_0^{-3}.
+$$
+
+取足够大的固定 $K_0$，截断核至 $\|u\|_\infty\le K_0/n$ 并重新归一化。核的归一化质量有正的常数下界，而 $f_T\ge1/2$ 与尾界保证截断卷积密度上下均被正常数夹住。因此给 $U$ 添加这个独立截断抖动得到 $V$，其律 $\nu_T$ 满足
+
+$$
+c h\le\nu_T\le C h,\qquad d(U,V)\le\rho_T=C_{q_0,q_1}/\log T.
+$$
+
+由于 $g_i\ge(1-a)/2$，给耦合乘以 $g_i(U,s)$ 以得到 $H_i$ 下的联合律后，$(V,S)$ 的边缘律上下均受 Haar 标记律 $g_i(v,s)h(dv)$ 的正常数倍控制。对数比值 $Z_s$ 及倒数比值 $1/R_s$ 在环面上全局 Lipschitz。
+
+**有限分辨率上界。** 符号后用前文在零处分界的均匀 $Z_s$ 网格，单标记误差至多 $C_a/L$；$m=0,1$ 无损失。令 $W_m(U,S)=\sum_jZ_{s_j}(U_j)$。当 $m\ge2$ 时，代表值检验与完整检验不同时，$|W_m(U,S)|\le C_am/L$，且 $|W_m(V,S)-W_m(U,S)|\le C_am\rho_T$。这一联合律至多为 Haar $H_0$ 标记乘积律的 $C_a^m$ 倍。该乘积律下，[前文的对数似然密度界](#ou-general-axis-zero-label-rate) 对所有 $m\ge2$ 以同一常数 $B_a$ 成立，其中包括 $m=2$。因此
+
+$$
+\Pr_0\{|W_m(U,S)|\le C_am/L\}
+\le C_a^m B_a C_am(\rho_T+L^{-1}).
+$$
+
+在误判带上，超额风险的被积量 $|e^{W_m(U,S)}-1|/2$ 至多为 $C_amL^{-1}e^{C_am/L}$。两式相乘并用二项指数矩求和，得到符号后上界 $C_{a,\Lambda}(L^{-2}+\rho_T/L)$。用 $\lfloor\sqrt L\rfloor$ 个符号后标签的精确成对模拟，得到符号前上界 $C_{a,\Lambda}(L^{-1}+\rho_T/\sqrt L)$。
+
+**离散两标记的曲率。** 取前文 Jacobian 非零的固定内部余弦坐标小块 $P$，远离 $x=y$。仍完整披露第二标记，并对第一标记披露是否在 $P$；在 $P$ 外完整披露，在其内只保留符号和标签。令 $V_2=R_{S_2}(U_2)$ 为第二标记的似然比，在 $H_1$ 下令 $\eta_T$ 为 $1/V_2$ 的律。由于换测度 $dP_1=V_2dP_0$，凸函数恰为
+
+$$
+\Phi_T(r)=\mathbb E_0|rV_2-1|=\int|r-t|\,d\eta_T(t).
+$$
+
+选择紧区间 $I\subset(e^{-D},e^D)$，包含两个 $R_s(P)$ 的范围和所有单元均值，且端点留有余量。在 Haar $H_1$ 下交换两个相位坐标，会把倒数似然比变为 Haar $H_0$ 下的似然比。前文 $Z_S$ 在 $H_0$ 下的密度在紧集 $\log I\subset(-D,D)$ 上有正下界，取指数后便得到 $I$ 上的正密度下界。结合 Lipschitz 界和对 Haar 标记律的下界，对每个子区间 $A\subset I$ 有
+
+$$
+\eta_T(A)\ge c_a(|A|-C_a\rho_T)_+.
+$$
+
+具体地，将 $A$ 两端各缩去 $C_a\rho_T$ 后，$V$ 相位的倒数比值落在缩小区间内就保证 $U$ 相位的倒数比值落在 $A$；对缩小区间积分 Haar 密度下界即可。
+
+对 $r,b\in I$，取任意支撑斜率 $d_b\in\partial\Phi_T(b)$。每个绝对值的 Bregman 余项均非负；在 $r,b$ 之间中间一半的结点 $t$ 上，余项至少为 $|r-b|/2$。上式给出
+
+$$
+\Phi_T(r)-\Phi_T(b)-(r-b)d_b
+\ge c_a|r-b|^2-C_a\rho_T^2.
+$$
+
+在 $t=b$ 有原子时也成立：支撑斜率由该原子处 $[-1,1]$ 内的斜率选择给出，其余项仍非负。具体下界先为 $c|r-b|(|r-b|/2-C\rho_T)_+$，再配方得到所示估计。
+
+对每个符号和标签，按截断 $H_0$ 子测度 $d\nu_{s,\ell}=g_0(u,s)Q(\ell\mid u)\boldsymbol1_P\,d\mu_T$ 取均值 $b_{s,\ell}$；零质量单元任取 $I$ 内的值。积分时线性项消失，误差按单元质量求和，总质量至多一，故不产生 $L\rho_T^2$。由前文的精确风险差公式及 $g_0\ge(1-a)/2$，符号前两标记的差距至少为
+
+$$
+c_a\int_P\min_{\ell\le L}
+\|\mathcal F(u)-b_\ell\|^2\,d\mu_T(u)-C_a\rho_T^2,
+\quad \mathcal F=(R_+,R_-),\quad b_\ell=(b_{+,\ell},b_{-,\ell}).
+$$
+
+取 $P'\subset\operatorname{int}P$ 为更小的固定内部块；当 $V$ 的余弦坐标在 $P'$ 内时，充分大 $T$ 下 $U$ 在 $P$ 内。$\mathcal F$ 的 Lipschitz 界及 $\operatorname{dist}(z,B)^2\ge\frac12\operatorname{dist}(z',B)^2-\|z-z'\|^2$，将上式中的积分下界为 $c\int_{P'}\min_\ell\|\mathcal F(v)-b_\ell\|^2\,dh(v)-C_a\rho_T^2$。前文的 Jacobian 与圆盘覆盖论证在 $P'$ 上给出 $c_a/L$。故符号前两标记下界为 $c_a/L-C_a\rho_T^2$；精确成对模拟在 $L^2$ 处给出符号后下界 $c_a/L^2-C_a\rho_T^2$。所有其他计数的差距非负，乘以实际 $\Pr(J_T=2)$ 即得所述下界。最后令 $\rho_TL^{\alpha_o/2}$ 小于充分小常数，同时控制上下界，即得更大的充分增长范围。
