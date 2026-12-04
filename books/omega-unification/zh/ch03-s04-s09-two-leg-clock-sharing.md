@@ -224,7 +224,7 @@ T(x)=\min\!\left(c_1x,\ y_1+\frac{y_3-y_1}{x_3-x_1}(x-x_1)\right).
 $$
 上下界都单调不减。沿用精确拟合判据中的 $a,q,U$，非空矩形与三角形相交当且仅当 $a\le q$、$c_3a\le y_h$ 且 $y_l\le T(q)$。取 $x=\min(q,y_h/c_3)$ 的构造也适用于该三角形。因此，矩形与三角形相交而无法精确拟合，当且仅当 $a\le q$、$c_3a\le y_h$ 且 $U(q)<y_l\le T(q)$。
 
-上文的端点中点位于 (K) 内，又在单个偏移和一张表的可达均值集之外。它的单点矩形因而无法精确拟合，也不存在能统一严格分离的权重。判据适用于固定的首对命令，且每个非首格的激活时刻都至少晚 $4b$。这些格在整个偏移窗口内休眠，其中至少一格可承接剩余质量。若读数来自有限抽样，矩形须在经核验的误差事件上同时包含两条扣除背景后的总体均值。 [端点凸包与统一分离](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetHull.attainable_hull_and_uniform_separation)
+上文的端点中点位于 $K$ 内，又在单个偏移和一张表的可达均值集之外。它的单点矩形因而无法精确拟合，也不存在能统一严格分离的权重。判据适用于固定的首对命令，且每个非首格的激活时刻都至少晚 $4b$。这些格在整个偏移窗口内休眠，其中至少一格可承接剩余质量。若读数来自有限抽样，矩形须在经核验的误差事件上同时包含两条扣除背景后的总体均值。 [端点凸包与统一分离](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetHull.attainable_hull_and_uniform_separation)
 
 首素数窗口中，每个配对系数随偏移的变化量至多为偏移差的两倍。把判据中的 $\tau$ 换成 $\tau+2h$，同一组权重便排除所有满足 $|v|\le 10^{-10}$ 且 $|v-u|\le h$ 的偏移 $v$，其中 $|u|\le 10^{-10}$ 且 $h\ge0$。若中心无相容表，取原不等式的最小严格余量 $g>0$，可用 $h=g/(1+2\sum_i|y_i|)$。这里允许零格和允许区间的端点。有限样本读数须满足前述均值误差事件。要对具体历史计算排除区间，还需对系数和读数有足以核对严格不等式的数值界。 [偏移排除](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.separates_excludes_near) · [正半径](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_has_radius) · [配对系数界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.paired_command_bounds) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/be8512baba27d9f8e25fe03e0a50b884775c5661/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.md)
 
