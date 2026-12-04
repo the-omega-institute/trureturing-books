@@ -1,6 +1,6 @@
 # Testing two spectral preparations with hidden or disclosed ordinates {#ou-general-axis-hidden-zero-testing}
 
-`MODEL / ARGUED` How many fresh observations distinguish two known spectral preparations? With the ordinate hidden, the exact experiment is a ternary sign experiment with erasures; its critical risk is Gaussian on the scale $K_Tp_T/\log^2T$. Recording the ordinate changes the consistency scale to $K_Tp_T$. In the [rare-retention limit below](#ou-general-axis-zero-poisson-risks), we give exact Poisson risk series for the disclosed ordinate and the specified comparison bit. For fixed prime powers over different primes, $a>0$, $p_T\to0$ and $K_Tp_T\to\lambda>0$, every fixed finite alphabet has a uniform positive asymptotic risk gap from the full ordinate, even for encoders varying with $T$ and using independent private randomness on each trial. The [prime calibration in Appendix A](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran) already gives the hidden-ordinate sign risk, and [growing-prime calibration](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration) gives sharp call constants in its preparation class. Here we use the norm-five fibers of the [companion-noise section](appendix-g-norm-five-general-axis.md#ou-general-axis-companion-noise) and the Landau profile of the [varying-settings section](appendix-g-norm-five-general-axis.md#ou-general-axis-varying-sampler) to compare two bases in one fixed observation contract.
+`MODEL / ARGUED` How many fresh observations distinguish two known spectral preparations? With the ordinate hidden, the exact experiment is a ternary sign experiment with erasures; its critical risk is Gaussian on the scale $K_Tp_T/\log^2T$. Recording the ordinate changes the consistency scale to $K_Tp_T$. In the [rare-retention limit below](#ou-general-axis-zero-poisson-risks), we give exact Poisson risk series for the disclosed ordinate and the specified comparison bit. For fixed prime powers over different primes, $a>0$, $p_T\to0$ and $K_Tp_T\to\lambda>0$, every fixed finite alphabet has a uniform positive asymptotic risk gap from the full ordinate, even for encoders varying with $T$ and using independent private randomness on each trial. For fixed $0<a<1$ and $0<\lambda<\infty$, the [sharp alphabet rate](#ou-general-axis-zero-label-rate) further identifies the optimal gap as order $L^{-1}$, with the label count $L$ fixed before the cutoff $T\to\infty$. The [prime calibration in Appendix A](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran) already gives the hidden-ordinate sign risk, and [growing-prime calibration](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration) gives sharp call constants in its preparation class. Here we use the norm-five fibers of the [companion-noise section](appendix-g-norm-five-general-axis.md#ou-general-axis-companion-noise) and the Landau profile of the [varying-settings section](appendix-g-norm-five-general-axis.md#ou-general-axis-varying-sampler) to compare two bases in one fixed observation contract.
 
 **Sampling and recorded data.** Fix $T$ with $N(T)>0$, where $N(T)$ counts positive zero ordinates through $T$ with analytic multiplicity. One unknown hypothesis $i\in\{0,1\}$ is fixed for all $K\ge0$ trials, with equal prior probabilities. The two known hypotheses differ only in $x_{i,T}>1$. They share the primitive axis, depth $n\ge1$, companion, registered receiving frame, closed noise radius $\epsilon$, and coupling $a\in[0,1]$. Write
 
@@ -429,3 +429,163 @@ $$
 Taking $L=2$ gives the specified comparison bit's strict Poisson gap without a separate strictness proof. This bit does mix different magnitudes in the same cell $B_1=B_2=1$, $S_1=+,S_2=-$. At $m=0$ the risk is $1/2$. At $a=0$ all $g_i$ agree, which proves the remaining degenerate cases as well.
 
 **Geometric realization with positive retention.** The [terminal-class construction in the varying-settings section](appendix-g-norm-five-general-axis.md#ou-general-axis-varying-sampler) retains only the terminal class at successive strict sine records, giving $p_T=(5/3)5^{-n_T}$. Along a fixed nontrivial axis, choose increasing record depths $n_T\to\infty$ and take the maximum earlier half-chord as the radius. This gives positive $p_T\to0$. For any finite $\lambda>0$, choose $K_T=\operatorname{round}(\lambda/p_T)$. Rounding changes $K_Tp_T$ by at most $p_T/2$. For $\lambda=0$, take $K_T=0$. Here the adjustable trial budget realizes the target, without requiring the geometric masses themselves to approximate an arbitrary continuous target.
+
+## Sharp risk rate for finite-label observations {#ou-general-axis-zero-label-rate}
+
+`MODEL / ARGUED` **Proposition (sharp finite-alphabet rate).** Keep the observation experiment of the [preceding section](#ou-general-axis-zero-poisson-risks), fix two prime powers over distinct base primes, $0<a<1$ and $0<\lambda<\infty$, and let $0<p_T\to0$ and $K_Tp_T\to\lambda$. Frozen classical RH is used here only through the cutoff phase limit $\mu_T\Rightarrow h$ already established there. At each cutoff, take the infimum over common $L$-label encoding kernels applied independently on each trial before the robust sign is observed, and define
+
+$$
+\Delta_{T,L}=\inf_Q\left(R^{*,Q}_{T,K_T}-R^{*,\gamma}_{T,K_T}\right).
+$$
+
+There are constants $0<c(a,\lambda)\le C(a,\lambda)<\infty$ such that all sufficiently large fixed integers $L$ satisfy
+
+$$
+\frac{c(a,\lambda)}L
+\le\liminf_{T\to\infty}\Delta_{T,L}
+\le\limsup_{T\to\infty}\Delta_{T,L}
+\le\frac{C(a,\lambda)}L.
+$$
+
+A deterministic phase partition fixed across cutoffs achieves the upper estimate. The lower bound allows encoders varying with $T$ and independent private randomness on each trial. The order of limits fixes $L$ before $T\to\infty$ and then compares these bounds as $L$ increases. A budget of order $\varepsilon^{-1}$ is necessary and sufficient to make the limiting superior of the optimal risk gap at most $\varepsilon$ as $\varepsilon\downarrow0$, with constants depending on $a,\lambda$. The sharp rate at $a=1$ lies outside this proposition; the preceding positive-gap result still covers that endpoint.
+
+**Proof. Limit transfer at fixed alphabet size.** Reuse the preceding common-midpoint minimax reduction and retained-count decomposition. Write $r_{m,T}^{Q_T}$ and $r_{m,T}^{\gamma}$ for the label and full risks conditional on $J_T=m$. Data processing makes the gap nonnegative at every count, so
+
+$$
+R^{*,Q_T}_{T,K_T}-R^{*,\gamma}_{T,K_T}
+\ge\Pr(J_T=2)\left(r_{2,T}^{Q_T}-r_{2,T}^{\gamma}\right),
+\qquad
+\Pr(J_T=2)\longrightarrow e^{-\lambda}\frac{\lambda^2}{2}.
+$$
+
+Along any sequence of cutoffs and encoders, consider the preceding section's $L$ phase submeasures $\mu_{\ell,T}$. Weak compactness of finite measures on the compact torus gives a common subsequence on which each converges to $\mu_\ell$. Since $\sum_\ell\mu_{\ell,T}=\mu_T\Rightarrow h$, we have $\sum_\ell\mu_\ell=h$, hence
+
+$$
+d\mu_\ell=q_\ell\,dh,\qquad q_\ell\ge0,\qquad
+\sum_{\ell=1}^Lq_\ell=1\quad h\text{-almost everywhere}.
+$$
+
+The one-mark label/sign masses are $\int g_i(u,s)\,d\mu_{\ell,T}(u)$ and converge because $g_i$ is continuous. Independent encoding makes the two-mark masses their products; finite sums and minima therefore give convergence of the label two-mark risk. The full two-mark risk converges by the preceding proof. It consequently suffices to prove a uniform two-mark lower bound for all such Haar kernels. For the infimum, along cutoffs realizing $\liminf_T\Delta_{T,L}$ choose encoders within $o_T(1)$ of it and then extract this subsequence. For the fixed deterministic partition below, cell boundaries are Haar null, so each fixed-count risk converges; the preceding tail bound for binomial counts with bounded means then permits Poisson summation.
+
+**Density of the log likelihood.** Work henceforth under $H_0$ in the Haar limit. Put $x=\cos u_0$ and $y=\cos u_1$. The sign $S$ is fair. Conditional on $S=s$, $x$ has density $(1+sax)$ times the arcsine density $[\pi\sqrt{1-x^2}]^{-1}$, while $y$ is an independent arcsine variable. Define
+
+$$
+R_s(x,y)=\frac{1+say}{1+sax},\qquad Z=\log R_S(x,y),
+\qquad D=\log\frac{1+a}{1-a}.
+$$
+
+For $s=+$, the density of $\log(1+ay)$ is
+
+$$
+p(t)=\frac{e^t}{a\pi\sqrt{1-((e^t-1)/a)^2}},
+\qquad \log(1-a)<t<\log(1+a),
+$$
+
+extended by zero outside this interval; the tilted density of $\log(1+ax)$ is $k(t)=e^tp(t)$. For $s=-$, reflecting both $x,y$ gives the same law of $Z$. Because $a<1$, both endpoints are finite and the endpoint singularities of $p,k$ are inverse square roots, so both belong to $L^{4/3}(\mathbb R)$. Young's convolution inequality gives
+
+$$
+f_Z=p*\check k\in L^2(\mathbb R),\qquad \check k(t)=k(-t).
+$$
+
+On every compact subinterval of the support interior $(-D,D)$, $f_Z$ has a uniform positive lower bound: $p,k$ are bounded below by positive constants on their support interiors, and the two intervals in the convolution have uniformly positive overlap length on that compact subinterval. For the log-likelihood sum $W_m=Z_1+\cdots+Z_m$ of $m\ge2$ independent marks, Cauchy--Schwarz yields
+
+$$
+\|f_{W_m}\|_\infty\le\|f_Z*f_Z\|_\infty
+\le\|f_Z\|_2^2=:B_a<\infty,
+$$
+
+since convolving with further probability distributions cannot increase the $L^\infty$ norm.
+
+**Deterministic upper bound and low counts.** Take $n=\lfloor\sqrt{L/2}\rfloor$, divide $[-1,1]^2$ into $n^2$ equal squares, and split cells along the comparison diagonal $x=y$. Use half-open cells with a fixed boundary convention. This requires at most $2n^2\le L$ labels; leave unused labels empty. Each label records the sign of $y-x$ up to the fixed tie convention. At $m=0$ the risk is exactly $1/2$. At $m=1$ the optimal likelihood decision has sign $\operatorname{sign}(S(y-x))$, which the label and observed sign retain, so its risk equals the full risk exactly.
+
+Fix a representative in the closure of each nonempty cell. Since
+
+$$
+\left|\frac{d}{dz}\log(1\pm az)\right|\le\frac{a}{1-a}
+\qquad(-1\le z\le1),
+$$
+
+each possible signed log ratio differs between the true point and its representative by at most $C_a/n$, with $C_a$ depending only on $a$. For $m\ge2$, sum the log ratios evaluated at the label representatives with the actual signs, and threshold at zero. A disagreement with the full likelihood test requires $|W_m|\le C_am/n$. For any event $E$ of disagreement with the full optimal test, the equal-prior excess risk is exactly
+
+$$
+\frac12\mathbb E_0\left[|e^{W_m}-1|\boldsymbol1_E\right].
+$$
+
+Integrate using $|e^w-1|\le |w|e^{|w|}$ and the density bound above. The optimal label decision performs at least as well as this representative test, so
+
+$$
+0\le r_m^Q-r_m^\gamma
+\le C_a'\left(\frac mn\right)^2e^{C_am/n}
+\le\frac{C_a'}{n^2}m^2e^{C_am}\qquad(m\ge2).
+$$
+
+The series $\sum_{m\ge2}e^{-\lambda}\lambda^m m^2e^{C_am}/m!$ is finite, and $n$ is comparable to $\sqrt L$. This gives the Haar Poisson risk gap an upper bound $C(a,\lambda)/L$. Fixed-count convergence for this fixed partition and the binomial tail bound transfer it to $\limsup_T\Delta_{T,L}$.
+
+**Positive curvature for the two-mark lower bound.** Take any Haar kernel $q_1,\ldots,q_L$. Choose a small closed rectangle $P\subset(-1,1)^2$ separated from $x=y$. Refine the experiment by disclosing the second mark in full and the first mark's patch-membership bit; disclose the first mark in full outside $P$, and retain its sign and label inside $P$. Here phase membership in $P$ means membership of its cosine coordinates. This experiment is more informative than two labels: at disclosed phases, missing labels can be sampled from $q_\ell$ with independent private draws. It can also be generated from two full marks. Its gap from full observation therefore lower bounds the two-label gap.
+
+For every sign and label, define the $H_0$ submeasure on $P$, its mass, and its mean by
+
+$$
+d\nu_{s,\ell}(u)=g_0(u,s)q_\ell(u)\boldsymbol1_P(u)\,dh(u),
+\qquad w_{s,\ell}=\nu_{s,\ell}(\mathbb T^2),\qquad
+b_{s,\ell}=\frac1{w_{s,\ell}}\int R_s\,d\nu_{s,\ell}
+\quad(w_{s,\ell}>0).
+$$
+
+For zero mass choose any fixed $b_{s,\ell}$ in the same compact interval specified below. Let $V$ be the likelihood ratio of the independent second full mark under $H_0$, so $V=e^Z$. After refinement, the conditional likelihood ratio inside $P$ given $(s,\ell)$ is $b_{s,\ell}V$. Put $\Phi(t)=\mathbb E_0|tV-1|$. The equal-prior risk formula gives the refined experiment's gap from the full experiment exactly as
+
+$$
+\frac14\sum_{s,\ell}\left[
+\int\Phi(R_s)\,d\nu_{s,\ell}
+-w_{s,\ell}\Phi(b_{s,\ell})\right].
+$$
+
+The density lower bound gives $f_V(v)=f_Z(\log v)/v$ a uniform positive lower bound on every compact subinterval of $(e^{-D},e^D)$. Since $P$ lies inside the coordinate square, a compact interval $I\subset(e^{-D},e^D)$ contains both ranges $R_s(P)$ and all their means. Differentiating the threshold integral gives, almost everywhere,
+
+$$
+\Phi''(t)=\frac{2f_V(1/t)}{t^3}\ge\kappa_a>0\qquad(t\in I).
+$$
+
+Here $1/I$ is also a compact subinterval of $(e^{-D},e^D)$; the same integral formula makes $\Phi'$ locally absolutely continuous, so the bound indeed gives uniform strong convexity on $I$. Apply strong convexity about each mean; the linear term integrates to zero. The gap is thus at least
+
+$$
+c_a\sum_{s,\ell}\int(R_s-b_{s,\ell})^2\,d\nu_{s,\ell}.
+$$
+
+Since $g_0\ge(1-a)/2$, both sign weights dominate the same $q_\ell h$. Write $\mathcal F=(R_+,R_-)$ and $b_\ell=(b_{+,\ell},b_{-,\ell})$. Using $\sum_\ell q_\ell=1$ further bounds the gap below by
+
+$$
+c_a'\int_P\sum_{\ell=1}^Lq_\ell(u)
+\|\mathcal F(x,y)-b_\ell\|^2\,dh(u)
+\ge c_a'\int_P\min_{1\le\ell\le L}
+\|\mathcal F(x,y)-b_\ell\|^2\,dh(u).
+$$
+
+**Two-dimensional area and the uniform lower bound.** Direct differentiation gives
+
+$$
+\det\frac{\partial(R_+,R_-)}{\partial(x,y)}
+=\frac{2a^3(y-x)}{(1-a^2x^2)^2}.
+$$
+
+Around any interior point off the diagonal, choose the preceding $P$ small enough that the map and its inverse are smooth on this closed patch and the absolute Jacobian has positive lower and finite upper bounds. The Haar cosine-coordinate density is
+
+$$
+\frac1{\pi^2\sqrt{1-x^2}\sqrt{1-y^2}},
+$$
+
+which also has a positive lower bound on $P$. By change of variables, the pushforward under $\mathcal F$ of Haar measure restricted to $P$ dominates a positive constant times area on some disk $D_0$ inside the image. Fix $P,D_0$ depending only on $a$, and write $A=|D_0|>0$. For any $L$ reconstruction points $b_\ell$, the $L$ disks centered at them with radius $\rho=\sqrt{A/(2\pi L)}$ cover at most $A/2$ of $D_0$. At least $A/2$ of its area therefore remains at distance at least $\rho$ from every reconstruction point, giving
+
+$$
+\int_{D_0}\min_\ell\|z-b_\ell\|^2\,dz
+\ge\frac A2\rho^2=\frac{A^2}{4\pi L}.
+$$
+
+Consequently $r_2^Q-r_2^\gamma\ge\widetilde c_a/L$ uniformly over all stochastic kernels, including zero-mass labels. The fixed-$L$ weak-limit transfer and nonnegative contributions of the other counts yield
+
+$$
+\liminf_{T\to\infty}\Delta_{T,L}
+\ge e^{-\lambda}\frac{\lambda^2}{2}\frac{\widetilde c_a}{L}.
+$$
+
+Together with the deterministic upper bound, this proves the stated rate.
