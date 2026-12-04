@@ -80,6 +80,66 @@ $$
 
 **用素数相位选择一次操作。** `MODEL` 从前十万个正零点纵坐标中均匀择 $\gamma$，若 $\cos(\gamma\log p)>0$ 则保留系统态，其余情形在八个卦限中作完全去相干。这样实际的非对角保留率是正号次数除以 $100000$。 `CERT` 对 $p=2,3,5,7,11,13$，经区间计算逐项确定的正号次数为 $46742,45608,44877,44664,44602,44733$。六个有理保留率的 $(1+7t)/(1-t)$ 都不是平方。 `ARGUED` 将八个非零有理坐标表示的射影纯态输入各通道，依照[有理射影纯化判据](#mirror-arc-qomega-eight-slot-purification)，输出的有理射影纯化最小环境维数均为九。 `ARGUED` 对固定 $p$，[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 与[附录 C.1](appendix-c.md)的固定频率公式给出各余弦谐波平均趋零；在两个符号边界之外用偶三角多项式逼近，得 $t\to1/2$。极限通道一次作用的平方比恰为 $9$，对同一类有理输入，输出的最小有理射影纯化维数为八。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403488378)
 
+<a id="mirror-arc-qomega-walsh-frame-decoding"></a>
+
+**把三根测量轴写入八个卦限，抹去标签间的相干后还能读回多少？** 以八个符号三元组 $a$ 作行，置 $S_{ai}=a_i$。三列互相正交且平方长度皆为 $8$，故 $V=S/\sqrt8$ 给出一种等距编码。三维实对称偏振密度 $X$ 写成 $\rho=SXS^\top/8$，编码子空间的投影为 $SS^\top/8$；有理输入得到有理矩阵。让八标签去相干操作以强度 $\eta\in[0,1]$ 抑制全部 $56$ 个非对角位置，得到 $\rho_\eta=(1-\eta)\rho+\eta\,\mathrm{diag}(\rho)$。然后投影到编码子空间，成功时解码。
+
+对迹一输入写 $X=I/3+D+O$，其中 $D$ 为无迹对角部分，$O$ 为非对角部分。对八个符号逐项求和得 $V^\top\mathrm{diag}(\rho)V=I/8+O/4$。成功率因此恒为 $p_\eta=1-5\eta/8$，成功后的读数为 $I/3+[(1-\eta)/p_\eta]D+[(1-3\eta/4)/p_\eta]O$。完全去相干时，只用 $3/8$ 的概率回到编码空间；三维偏振中的对角差消失，非对角部分仍保留 $2/3$。例如沿第一轴或第二轴制备的两种纯偏振，此时均给出相同的八标签态 $I_8/8$。若取模型参数 $\eta=1/8$，成功率为 $59/64$，两种保留因子分别为 $56/59,58/59$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404601711)
+
+<a id="mirror-arc-qomega-two-octant-observers"></a>
+
+**从两个角度观察八分体，能否恢复同一偏振的全部五个参数？** `MODEL` 在共同空间标架中重复制备同一实对称迹一偏振矩阵 $X$。第一套仪器沿四条无向卦限对角线 $a=(1,\pm1,\pm1)$ 读 $q_a=a^\top Xa/3$。第二套仪器按已记录的圆弧输运转动，另作相同制备。两套仪器的相对朝向已知，在[固定基去相干](#mirror-arc-qomega-walsh-frame-decoding)抹去信息之前各自测量新制备的同一 $X$。若态本身经历一次未记录的旋转，或只能取得抹去信息后的样本，原态的五个分量仍可能有歧义。
+
+`ARGUED` 第一套读数给出 $X_{ij}=(3/8)\sum_a a_i a_j q_a$（$i\ne j$），无迹对角扰动对它完全不可见。在第二套坐标中仍然不可见的扰动须在两套坐标中都对角化。非零实对称无迹矩阵至少有一个简单特征值，所以这样的扰动必有一条公共坐标轴。反过来，若 $v$ 是一条共有单位轴，$vv^\top-I/3$ 便是两套读数都看不到的扰动。故两套坐标轴没有一条重合时，才可恢复全部参数。
+
+`ARGUED` 选[两拍闭路](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-closure-conditioning)绕 $(1,1,1)$ 半转，一条体对角线保持原方向，另三条成为 $v_i$，即把 $5$ 放在位置 $i$、其余位置放 $-1$ 的射线。已知非对角部分 $O$ 后，有 $X_{ii}=(27q_{v_i}-1-v_i^\top O v_i)/24$，其中 $q_{v_i}=v_i^\top Xv_i/27$。首套四个强度之和为 $4/3$，所以取其中三个即可，再测第二套中的两个 $v_i$，用迹一补足第三个对角元。五个标量强度正好与实对称迹一输入内部的维数相等。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404833556)
+
+<a id="mirror-arc-qomega-octant-phase-observer"></a>
+
+**沿用实观察切面时，相位的哪一部分仍无法分辨？** `MODEL` 写三轴复密度为 $\rho=S+iA$，其中 $S$ 实对称、$A$ 实反对称。实方向概率只依赖 $S$。要读取 $A_{ij}$，给两轴加一个经校准的相对四分之一圈相位，用 $(e_i+i e_j)/\sqrt2$ 测量。八个强度均在同一已登记标架内对新制备的相同输入估计，分析器的相对相位 $\pm\pi/2$ 以制备相位为参考。
+
+`ARGUED` 该概率为 $(S_{ii}+S_{jj})/2-A_{ij}$。对三对坐标各测一个这样的强度，再配合[两套实观察标架](#mirror-arc-qomega-two-octant-observers)的五个强度，便可恢复迹一厄米密度的八个实参数。
+
+`MODEL` 固定素数 $p$，选定一个调谐量 $\omega_\pm=\log p\pm\pi/T$ 并令 $x_\pm=e^{\omega_\pm}$。在 $0<\gamma\le T$ 的正非平凡零点纵坐标上按重数均匀抽样，两种等先验假设在同一调谐下分别直接制备相对相位为 $+\gamma\omega_\pm$ 与 $-\gamma\omega_\pm$ 的两轴等幅态。接收者看不到抽出的纵坐标或相位。记 $M_\pm=N(T)^{-1}\sum_{0<\gamma\le T}e^{i\gamma\omega_\pm}$，其中 $N(T)>0$。
+
+`ARGUED` 两个共轭假设对实方向给出相同读数。以同一相位参考测 $(e_1\pm i e_2)/\sqrt2$ 可达到最优的单次判准率 $(1+|\Im M_\pm|)/2$。充分大的 $T$ 使 $x_\pm>1$ 且最近的素数幂为 $p$。由[经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)和[附录 C.1 的兰道界](appendix-c.md#尖截断的陆道和)，$J_T(\pm\pi/T)=\pm 2iT/\pi$ 给出 $M_\pm=\mp iT\log p/(\pi^2\sqrt{x_\pm}\,N(T))+O_p(\log^2 T/N(T))$。两个调谐的虚部主项符号相反，实部均落在余项内。
+
+`NUM` 取表中前十万条正纵坐标，按最后一条表值设 $T$。在 $p=13$ 的正调谐 $\omega_+$ 上得 $\Im M_+\approx-0.0540072$，相应单次判准率约 $0.527004$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404910416)
+
+<a id="mirror-arc-qomega-relative-phase-zero"></a>
+
+**实仪器怎样读出两路的相对相位？** `MODEL` 一路相位 $\theta$ 表示制备 $(e_1+e^{i\theta}e_2)/\sqrt2$。等概率比较 $(\theta,\varphi)$ 与 $(\theta,-\varphi)$ 两种制备，抽出的相位标签对观察者不可见。令 $Y$ 为泡利矩阵 $\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$。算子 $Y\otimes Y$ 有实矩阵元，两种结果的投影 $(I\pm Y\otimes Y)/2$ 均为有理矩阵。
+
+`ARGUED` 记 $U=\mathbb E[\sin\theta\sin\varphi]$。用 $(I+\cos\theta\,X+\sin\theta\,Y)/2$ 展开单路密度，其中 $X$ 为泡利翻转矩阵。两个联合态之差在实测量可见的部分为 $(U/2)Y\otimes Y$，所以最优单次判准率为 $(1+|U|)/2$，测量上述两个投影即可达到。取 $\theta=\gamma\log p$，在 $0<\gamma\le T$ 的非平凡零点上按重数抽取，其中 $p$ 是固定素数。两路独立抽取时 $U=(\mathbb E\sin\theta)^2$；共享同一个零点时 $U=\mathbb E\sin^2\theta$。后一种判准率为 $3/4-\mathbb E[\cos(\gamma\log(p^2))]/4$。由[书中冻结的经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)与[尖截断兰道和](appendix-c.md#尖截断的陆道和)，其渐近值为 $3/4+(\log p)/(4p\log T)+o_p(1/\log T)$。两种采样的判准率之差恰为 $\operatorname{Var}(\sin\theta)/2$。
+
+`NUM` 在表列的前十万个正纵坐标上，$p=2$ 时独立与共享两种判准率分别约为 $0.50000000$ 和 $0.76032617$；$p=13$ 时分别约为 $0.50000000$ 和 $0.75586367$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404979520)
+
+<a id="mirror-arc-qomega-native-query-parity"></a>
+
+**同一隐藏卦门的一次与两次调用分别能读出什么？** `MODEL` 在有序基 $(1,\mathbf i,\mathbf j,\mathbf k)$ 中，令 $a,b\in\{-1,1\}^3$ 为按 $(\mathbf i,\mathbf j,\mathbf k)$ 排列的左右卦符号，采用[本章的门](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-native-second-cut) $H(q)=u_a q\bar u_b$。记 $\epsilon=\prod_{t=1}^3a_tb_t$，六个符号中的负号有偶数个时为 $+1$，有奇数个时为 $-1$。两类等先验，每类内均匀抽取地址。每次试验只抽一次，两个并行寄存器调用同一个地址。观察者只可相干调用四维寄存器上的信道，可自带辅助参考寄存器。
+
+`ARGUED` 约定 $\mathrm{vec}(M)=\sum_{r,s}M_{rs}|r,s\rangle$。对 $|\Phi_4\rangle=\sum_{t=0}^3|t,t\rangle/2$ 的第一半使用信道，一枚门对归一化 Choi 矩阵的贡献是 $|\mathrm{vec}(H)\rangle\langle\mathrm{vec}(H)|/4$。门矩阵元对左右符号各至多一次，信道项对每侧各至多二次。乘以六符号的积后在全部地址上平均，每项都因有符号未成对而消去。两类平均信道完全相同，逐项复算其 Choi 矩阵均为 $I_{16}/16$。即便带参考寄存器，一次输出也相同，最优判准率为 $1/2$。若每次都在同一奇偶类内独立重抽地址，任意多次调用这个退极化信道的判准率仍为 $1/2$。
+
+`ARGUED` 写 $M_{r,s}(q)=r q\bar s$，$v_{r,s}=\mathrm{vec}(M_{r,s})/2$。制备 $v_{\mathbf i,\mathbf i}$，其中 $M_{\mathbf i,\mathbf i}=\mathrm{diag}(1,1,-1,-1)$。两个寄存器各作用一次相同的 $H$，输出 $\mathrm{vec}(HM_{\mathbf i,\mathbf i}H^\top)/2$。因 $HM_{\mathbf i,\mathbf i}H^\top=M_{u_a\mathbf i\bar u_a,u_b\mathbf i\bar u_b}$，左符号积为正时第一轴到带符号的 $\mathbf j$，为负时到带符号的 $\mathbf k$；右侧同理。四条 $v_{r,s}$（$r,s\in\{\mathbf j,\mathbf k\}$）两两正交。测量它们各自的秩一投影及十六维空间中余下的正交补，每条射线对应 $16$ 个地址，补空间概率为零。两轴相同给偶、不同给奇，所有地址均可判准。每个单独寄存器的边缘密度都是 $I_4/4$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405115791)
+
+<a id="mirror-arc-qomega-minimal-pair-probe"></a>
+
+**这两次调用可以用多简单的仪器判读？** `MODEL` 沿用[隐藏门实验](#mirror-arc-qomega-native-query-parity)，以 $(0,1,2,3)$ 标记四元数坐标 $(1,\mathbf i,\mathbf j,\mathbf k)$。在两个寄存器制备 $(|00\rangle-|33\rangle)/\sqrt2$，各通过一次同一隐藏地址，两台检测器分别读出坐标编号。
+
+`ARGUED` 偶地址给带符号的置换矩阵，奇地址给每项绝对值皆为 $1/2$ 的实正交矩阵。对标量输入，这从两组三个符号的差异位数直接得到。其余坐标列只需用四元数坐标单位共轭右旋量，翻转偶数个符号，故同一判据适用于每列。一般地，给实系数 $s,t\ge0$ 且 $s^2+t^2=1$，态 $s|00\rangle-t|33\rangle$ 的输出系数矩阵是 $H\operatorname{diag}(s,0,0,-t)H^\top$。偶地址使两个坐标必然相同。奇地址使四个对角系数皆为 $(s-t)/4$。猜相同为偶、不同为奇，等先验成功率为 $1-(s-t)^2/8$。取 $s=t=1/\sqrt2$，全部 $64$ 个地址判准。
+
+`ARGUED` 若跨两次调用只制备乘积态，把每个偶地址和只翻转第一个左符号的奇地址配成一对。其相对门 $W$ 满足 $(W+W^\top)/2=I/2$，因相应左旋量内积为 $1/2$。任何单次纯输入的两个可能输出的内积实部皆为 $1/2$，加局部参考寄存器也如此。两次乘积输入的输出重叠幅绝对值至少 $1/4$，两态不正交。故纯并行输入达到确定判别所需的最小施密特秩为二。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405253149)
+
+<a id="mirror-arc-qomega-serial-three-query"></a>
+
+**只有一个持续演化的寄存器，几次调用能判准卦门奇偶？** `MODEL` 保留[隐藏门实验](#mirror-arc-qomega-native-query-parity)的等先验和类内均匀选址，每轮保持同一地址。给观察者一个四维寄存器，可制备任意初态、在调用之间施行已知的幺正控制、最后作任意测量。本实验中没有额外的量子存储或中途测量记录。
+
+`ARGUED` 两次串行调用之间插入任一复幺正矩阵 $C$。对单位初态 $x$，终态向量为 $HCHx$。[一次调用隐藏门实验中各奇偶类的归一化 Choi 恒等式](#mirror-arc-qomega-native-query-parity)给出，两个奇偶类分别都满足 $\mathbb E[H_{ik}H_{\ell j}\mid\epsilon]=\delta_{i\ell}\delta_{kj}/4$。逐项收缩后，两个终态系综有相同的向量均值 $v=C^\top x/4$，平方长度为 $1/16$。由于协方差半正定，两个平均密度都含有公共正半定部分 $vv^\dagger$。各自减去它后，剩余迹均为 $15/16$，故等先验时两次串行调用的判准率至多 $1/2+(15/16)/2=31/32$。混合初态按纯态分解也满足此界。
+
+`ARGUED` 三次调用足够。从标量坐标 $1$ 出发，先施 $H$ 两次，再施已知门 $M_{\mathbf i,\mathbf i}(q)=\mathbf i q\bar{\mathbf i}$，最后再施 $H$。两侧旋量均有三次方 $-1$，故 $H^3=I$，前两次合成 $H^\top$。终态为 $(HM_{\mathbf i,\mathbf i}H^\top)(1)$。两条转后坐标轴相同时终态在 $[1]$，相异时在 $[\mathbf i]$。测坐标即可逐地址确定奇偶，因此在这个单寄存器可逆模型中，最少调用次数恰为三。
+
+`CERT` 逐一生成 $64$ 个 $4\times4$ 有理门矩阵。对每组 $32$ 个矩阵，把归一化向量 $\operatorname{vec}(H)/2$ 的外积取平均，均得 $I_{16}/16$。再逐个作用上述三次调用，全部 $32$ 个偶地址到达 $[1]$，全部 $32$ 个奇地址到达 $[\mathbf i]$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405472241)
+
 ## 地址因子之间的共相位
 
 <a id="mirror-arc-qomega-minimal-phase-ports"></a>

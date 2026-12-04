@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "3699dd5d35836d7b431635fc006b505c9639c167",
-  "pinned_at": "2026-12-04T12:31:55Z",
+  "pinned_at": "2026-12-04T12:29:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1997,6 +1997,45 @@
       "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
       "line": 205,
       "signature": "theorem mass_eq_reduce_pair (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.depth_remainder_expansion": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
+      "kind": "theorem",
+      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "line": 547,
+      "signature": "theorem depth_remainder_expansion (m : ℕ) : let R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "line": 489,
+      "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "line": 465,
+      "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -16288,6 +16327,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/TerminalBearingProjectiveObstruction.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TerminalBearingProjectiveObstruction",
+      "name": "D5.S3.Geometry.UnitQuaternions.TerminalBearingProjectiveObstruction.result",
+      "kind": "theorem",
+      "statement_id": "sha256:98d1130d4b47800add76ad7d7dafa8fd17194f6c8601252d32b4d276b177f807",
+      "line": 45,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/TerminalTangentBearing.terminal_tangent_bearing": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TerminalTangentBearing",
+      "name": "D5.S3.Geometry.UnitQuaternions.TerminalTangentBearing.terminal_tangent_bearing",
+      "kind": "theorem",
+      "statement_id": "sha256:8d4a4ed0b25585116cca756339f43c64f78dcf1eb9aab56ab39b8122ba435789",
+      "line": 86,
+      "signature": "theorem terminal_tangent_bearing : BearingLaw comparison",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration.line_calibration_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration",
       "name": "D5.S3.Geometry.UnitQuaternions.TetrahedralLineCalibration.line_calibration_law",
@@ -26415,6 +26480,14 @@
       "statement_id": "sha256:8448b6959a48d5c232600cbaa512d3eae6aadd57de71f1e30aad67fde1d1b63d",
       "line": 24,
       "signature": "theorem qubit_weyl_star : qubitZ * qubitX = -(qubitX * qubitZ) ∧ star qubitX = qubitX ∧ star qubitZ = qubitZ ∧ qubitX ^ 2 = 1 ∧ qubitZ ^ 2 = 1"
+    },
+    "D5/S3/Quantum/FixedPointProjection.faithfulTraceZero": {
+      "module": "D5/S3/Quantum/FixedPointProjection",
+      "name": "D5.S3.Quantum.FixedPointProjection.Faithful.faithfulTraceZero",
+      "kind": "theorem",
+      "statement_id": "sha256:3682bd2f8e44f2dc9b8a4e24da8e83f64981410ee35d8b1d08cc31f046990afd",
+      "line": 203,
+      "signature": "lemma faithfulTraceZero (σ D : Matrix n n ℂ) (hσ : σ.PosDef) (hD : D.PosSemidef) (hz : (σ * D).trace = 0) : D = 0"
     },
     "D5/S3/Quantum/Foundation/BinaryCenterGeometry.repeated_block_finite_compatibility": {
       "module": "D5/S3/Quantum/Foundation/BinaryCenterGeometry",

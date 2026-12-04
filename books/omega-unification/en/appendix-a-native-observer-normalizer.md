@@ -889,3 +889,40 @@ There is at most one prime factor of $r$ counted with multiplicity in this incom
 The term $\Lambda(v)$ can be deleted in every incomplete group to power precision on the whole shortened range. Its support is $v=p^j>B_x$ with $j\ge2$. When $r=P$ is prime, count multiples of these $v$ in the compact window of length $O(xL^{12}/T)$ with $v\ll x/B_x$. The elementary prime-power count gives a weighted total
 $$\ll_\epsilon \frac{x L^{12}}T B_x^{-1/2+\epsilon}+(x/B_x)^{1/2+\epsilon}.$$
 The first term sums $\log p/v$ and the second sums the integer endpoint errors. Dividing by $\sqrt x$ gives a power saving since $B_x\ge x^{2/5}T^\xi$ and $\sqrt{x}/T\le T^{1/6}$. When $r=1$, counting $j$th roots of the window gives $O(1+x^{1/j}L^{12}/T)$ per exponent and hence also power precision after normalization. The remaining incomplete groups retain the exact product and the complement divisor sum displayed above.
+
+#### Products with a prime above the cofactor cutoff
+
+Let $D=x/B$ be the strengthened cutoff and keep the same compact kernel. The restricted short sum
+$$
+\sum_{\substack{P>B,\ P\ \text{prime}\\d\ge1,\ Pd\le D}}
+  \mu(d)\sum_{k\ge1}\log(k/B)K(T\log(Pdk/x))
+$$
+saves a fixed power after the original normalization. The same estimate holds with unit weight in $k$.
+
+Apply the earlier Poisson step in $k$ with $m=Pd$. The initial nonstationary range is removed before summing $m$. On the remaining dyadic scales $P\asymp P_0$, $d\asymp E$, $M\asymp P_0 E$, the reciprocal phase has height parameter $Y\asymp T$ up to powers of $L$. The existing Poisson error bound applies to $\log(k/B)$ by linearity from $\log k$ and unit weight. Replace the prime indicator by $\Lambda(P)/\log P$. On the retained scales each pair $(P,d)$ has at most polylogarithmically many integer $k$ in the compact window. Consequently the extra prime powers cost at most $T^{o(1)}M/\sqrt{xP_0}$ after normalization, which saves a power since $M\ll x^{3/5}T^{-\xi}$ and $P_0\gg B\ge x^{2/5}T^\xi$.
+
+Put $W_0=M^2/x$ and fix $0<\eta<\min(\xi,1/30)$. If $E\ge W_0T^\eta$, distinguish $d$ in the weighted trilinear estimate. Its upper threshold is satisfied with room because
+$$
+ \frac{E}{xT/M^2}\ll\frac{M^3}{BxT}
+       \ll\frac{D^4}{x^2T}\le\frac{x^{2/5}}{T}T^{-4\xi}.
+$$
+The other three terms save by the lower bound on $E$ and the published cap on $M$. If $E<W_0T^\eta$, set $U=W_0T^\eta/E$ and $V=W_0T^\eta$. Use the exact Vaughan decomposition
+$$\Lambda=\mu_{\le U}*\log+\Lambda_{\le V}
+             -\mu_{\le U}*1*\Lambda_{\le V}
+             +(\mu_{>U}*1)*\Lambda_{>V},$$
+where a subscript restricts an arithmetic function to the indicated range. The term $\Lambda_{\le V}$ is absent because $V/B\ll x^{-1/5}T^{-3\xi+\eta}$.
+
+In the two terms with an unrestricted inner variable, write $P=ab$ with $a\le UV$. The variable $b$ has unit weight or weight $\log b$ and length $\gg x^2 M^{-3}T^{-2\eta}$. This exceeds $W_0T^\eta$ by a power because $M^5\ll x^3T^{-5\xi}$. Group $ad$ together and distinguish $b$ in the unweighted estimate. For each representation of $ad$ and each outer harmonic, the product cutoffs give an interval in $b$. The maximum over subintervals lets one restore $\log b$, $1/\log(ab)$ and the smooth Poisson amplitude by partial summation before summing the divisor-bounded representations of $ad$. In the last term $a>U$, $b>V$, so both $ad$ and $b$ are $\gg W_0T^\eta$. Distinguish the smaller one in the weighted estimate. Its size is at most $O(\sqrt M)$, within the upper threshold since $M^{5/2}\ll xTT^{-5\xi/2}$. Separate the hard bounds on $ab$ and $abd$ by truncated Perron at half-integers and the smooth $1/\log(ab)$ by the same log-Fourier expansion as before. The resulting characters separate among $a,d,b$ before grouping. These estimates prove the restricted short sum. [Robert–Sargos, unweighted form as restated by Karras–Li–Stucky](https://arxiv.org/html/2212.05443#S2.Thmtheorem3)
+
+On the compact support, $n<B^3$. If exactly one prime factor of $n=Pv$ exceeds $B$, with multiplicity counted, its coefficient is
+$$
+-\Lambda(v)+\log B\,\mathbf1_{v=1}
+       +\sum_{d\mid v,\ v/d>B}\mu(d)\log(v/(dB)).
+$$
+The last expression summed over this family is the restricted short sum with $k=v/d>B$ and with all prime factors of $k$ at most $B$. Indeed $d\ll x/B^2<B$. The cutoff $k>B$ may be exchanged for $Pd\le D$ for the centered logarithm. The discrepancy lies within relative $O(L^{12}/T)$ of both endpoints, where the logarithm is $O(L^{12}/T)$ and absolute counting gives a power saving.
+
+To restore the restriction on $k$, subtract the excluded $k=Qh$ with $Q>B$ prime. The large factor $Q$ is unique in $k$ because $k<B^2$ here. At $n=PQu$, $u<B$, all divisors $d\mid u$ occur for each ordered $(P,Q)$. Their exact contribution before subtraction is
+$$
+  \sum_{d\mid u}\mu(d)\log(Qu/(dB))=\Lambda(u)+\log(Q/B)\mathbf1_{u=1}.
+$$
+Adding the original complete coefficient at $PQu$ gives the following representation, up to the proved power-small error. On $n=Pv$ with one large prime, the weight is $-\Lambda(v)+\log B\,\mathbf1_{v=1}$. On $n=PQu$ with distinct large primes counted as an unordered pair, it is $\log(B/(PQ))$ for $u=1$ and $-\Lambda(u)$ for $u>1$. For $P=Q$ the corresponding weights are $\log(B/P)$ and $-\Lambda(u)$. The repeated case is power-small since counting $P$ in the square-root window for each $u\ll x/B^2$ gives $O(x/B^2 + L^{12}x/(BT))$ possible pairs. Thus the remaining divisor sum with actual Möbius coefficients occurs on wholly $B$-smooth products. Products carrying a larger prime have explicit prime-product weights at the original centers.
