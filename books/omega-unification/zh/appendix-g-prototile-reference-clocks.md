@@ -223,7 +223,7 @@ $$
 
 <a id="mirror-arc-qomega-native-prime-cube"></a>
 
-**八分弧元的两刀比较读出全部 $64$ 个原生地址时，算术修正先出现在哪些地址对上？** `MODEL` 用 [《量子几何》§38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/b75a873078247f3fb765f8100e8a645887f9c25a/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) 的六个素数 $P=\{2,3,5,7,11,13\}$ 标记地址 $d_S=\prod_{p\in S}p$，其中 $S\subseteq P$。令每个地址驱动一只相位为 $\gamma\log d_S$ 的时钟，两钟共享同一带符号零点。把上文余弦组与正弦组的和乘以 $8/5$，所得实格拉姆矩阵为 $G_T(S,R)=C_{d_S/d_R}$。这里 $C_x$ 是在完整的 $0<\gamma\le T$ 多重集上的余弦均值。对实权 $c_S$，其二次型就是 $|\sum_S c_S d_S^{i\gamma}|^2$ 的平均，因而任意有限截断都非负。
+**八分弧元的两刀比较读出全部 $64$ 个原生地址时，算术修正先出现在哪些地址对上？** `MODEL` 用 [《量子几何》§38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/b75a873078247f3fb765f8100e8a645887f9c25a/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L510-L518) 的六个素数 $P=\{2,3,5,7,11,13\}$ 标记地址 $d_S=\prod_{p\in S}p$，其中 $S\subseteq P$。令每个地址驱动一只相位为 $\gamma\log d_S$ 的时钟，两钟共享同一带符号零点。把上文余弦组与正弦组的和乘以 $8/5$，所得实格拉姆矩阵为 $G_T(S,R)=C_{d_S/d_R}$。这里 $C_x$ 是在完整的 $0<\gamma\le T$ 多重集上的余弦均值。对实权 $c_S$，其二次型就是 $|\sum_S c_S d_S^{i\gamma}|^2$ 的平均，因而任意有限截断都非负。
 
 `ARGUED` 对不同地址，把小于一的比值倒过来。所得数是素数幂，当且仅当两个地址只相差一个素因子 $p$，此时比值就是 $p$。取冻结的[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)和[兰道公式](appendix-c.md)，写 $N=N(T)$ 为多重集大小，$F_p$ 为翻转第 $p$ 位的置换矩阵。在这组固定地址上有
 $$G_T=I_{64}-\frac{T}{2\pi N}\sum_{p\in P}\frac{\log p}{\sqrt p}F_p+O_P\big(\log^2(3T)/N\big).$$

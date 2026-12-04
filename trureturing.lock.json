@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ca27137ebef5f4e74d48b0d38b0a2e883c7da4e1",
-  "pinned_at": "2026-12-04T11:47:44Z",
+  "commit": "3699dd5d35836d7b431635fc006b505c9639c167",
+  "pinned_at": "2026-12-04T12:29:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1147,7 +1147,12 @@
       "kind": "theorem",
       "statement_id": "sha256:39b76ec35ea47f81a886d20c73c4fabb3b717e12aa0e921aa61761c81269b9d0",
       "line": 790,
-      "signature": "theorem relative_gram_sharp {n : ℕ} (hn : 2 ≤ n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b r : ℝ} (hL : 0 < L) (hw : w < L) (hr : 0 ≤ r) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) (phase : ℂ) (hphase : ‖phase‖ = 1) : let γ"
+      "signature": "theorem relative_gram_sharp {n : ℕ} (hn : 2 ≤ n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b r : ℝ} (hL : 0 < L) (hw : w < L) (hr : 0 ≤ r) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) (phase : ℂ) (hphase : ‖phase‖ = 1) : let γ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/OriginalHalfBinomialIntegral.b_le_one": {
       "module": "D5/S3/Analytic/OriginalHalfBinomialIntegral",
@@ -1979,6 +1984,45 @@
       "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
       "line": 205,
       "signature": "theorem mass_eq_reduce_pair (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.depth_remainder_expansion": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
+      "kind": "theorem",
+      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "line": 547,
+      "signature": "theorem depth_remainder_expansion (m : ℕ) : let R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "line": 489,
+      "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "line": 465,
+      "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -16921,7 +16965,12 @@
       "kind": "theorem",
       "statement_id": "sha256:54510d39cca680833b9e9afdac044d7ea7bc354f9e3ee4e84d88341f7c11efa9",
       "line": 34,
-      "signature": "theorem prefix_constrained_greedy_optimality {Channel : Type u} [Finite Channel] (depth budget : Nat) (gain : Channel → Fin depth → Real) (gain_antitone : ∀ channel, Antitone (gain channel)) (top : Finset (Channel × Fin depth)) (top_card : top.card = budget) (top_dominates : ∀ inside ∈ top, ∀ outside ∉ top, gain outside.1 outside.2 ≤ gain inside.1 inside.2) : ∃ adjusted : Finset (Channel × Fin depth), adjusted.card = budget ∧ (∀ channel level, (channel, level) ∈ adjusted → ∀ earlier, earlier < level → (channel, earlier) ∈ adjusted) ∧ (∑ cell ∈ top, gain cell.1 cell.2) ≤ ∑ cell ∈ adjusted, gain"
+      "signature": "theorem prefix_constrained_greedy_optimality {Channel : Type u} [Finite Channel] (depth budget : Nat) (gain : Channel → Fin depth → Real) (gain_antitone : ∀ channel, Antitone (gain channel)) (top : Finset (Channel × Fin depth)) (top_card : top.card = budget) (top_dominates : ∀ inside ∈ top, ∀ outside ∉ top, gain outside.1 outside.2 ≤ gain inside.1 inside.2) : ∃ adjusted : Finset (Channel × Fin depth), adjusted.card = budget ∧ (∀ channel level, (channel, level) ∈ adjusted → ∀ earlier, earlier < level → (channel, earlier) ∈ adjusted) ∧ (∑ cell ∈ top, gain cell.1 cell.2) ≤ ∑ cell ∈ adjusted, gain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction": {
       "module": "D5/S3/Observer/BornReduction",
@@ -26496,6 +26545,14 @@
       "statement_id": "sha256:8448b6959a48d5c232600cbaa512d3eae6aadd57de71f1e30aad67fde1d1b63d",
       "line": 24,
       "signature": "theorem qubit_weyl_star : qubitZ * qubitX = -(qubitX * qubitZ) ∧ star qubitX = qubitX ∧ star qubitZ = qubitZ ∧ qubitX ^ 2 = 1 ∧ qubitZ ^ 2 = 1"
+    },
+    "D5/S3/Quantum/FixedPointProjection.faithfulTraceZero": {
+      "module": "D5/S3/Quantum/FixedPointProjection",
+      "name": "D5.S3.Quantum.FixedPointProjection.Faithful.faithfulTraceZero",
+      "kind": "theorem",
+      "statement_id": "sha256:3682bd2f8e44f2dc9b8a4e24da8e83f64981410ee35d8b1d08cc31f046990afd",
+      "line": 203,
+      "signature": "lemma faithfulTraceZero (σ D : Matrix n n ℂ) (hσ : σ.PosDef) (hD : D.PosSemidef) (hz : (σ * D).trace = 0) : D = 0"
     },
     "D5/S3/Quantum/Foundation/BinaryCenterGeometry.repeated_block_finite_compatibility": {
       "module": "D5/S3/Quantum/Foundation/BinaryCenterGeometry",
