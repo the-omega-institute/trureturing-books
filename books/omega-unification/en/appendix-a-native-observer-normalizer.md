@@ -511,3 +511,71 @@ $$
 The $1$ absorbs proper powers and the suppressed pole terms. Chebyshev's bound gives $\sum_p|c_p|^2\ll1$. With $k=\lfloor bL/8\rfloor$, the polynomial $P_b^k$ has length at most $T^{1/4}$. Its squared coefficients sum to at most $k!(\sum_p|c_p|^2)^k$ by unique prime factorization. The Dirichlet polynomial mean-value theorem and Markov's inequality give the set $N_b(y)>C b L$ measure $O_A(T L^{-A})$ for every fixed $A$, with sufficiently large fixed $C$.
 
 If a selected zero has more than $C_*rL$ zeros within $4r$, then every $h$ within $2r$ of it has that count in radius $6r$. The exceptional set thus covers all those $h$. The local quotient $F_T(t)/(s_t-\rho)$ is bounded by $V_T(t)=\sup_{|y-t|\le3r}|F_T'(y)|$. The fourth-moment bound $\|F_T\|_2\ll\sqrt T L^2$, frequency compression, and $\|V_T\|_2\le\|F_T'\|_2+6r\|F_T''\|_2$ give $\|V_T\|_2\ll\sqrt T L^3\log L$. The other denominator is at least $\eta$ in modulus, and the unit-interval zero count is $O(L)$. Cauchy–Schwarz over the exceptional $h$ region therefore bounds its entire normalized contribution by $O_D(L^{-D})$. The retained neighborhoods contain $O_D(\log L)$ zeros counted with multiplicity.
+
+### The common integer product and the centered slope bound
+
+Keep the exact packet center $T^2/(\log T)^4\le x\le T^{2+\delta}$, with fixed $0\le\delta<1/2$, and write $L=\log T$ and $e(u)=\exp(2\pi i u)$. The estimates act on each actual mode and retain its azimuth coefficient. The Möbius tail and short-interval prime variance use the frozen classical Riemann hypothesis theorem [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis).
+
+#### The two weights on one product
+
+In the two half-length sums put $y=x/(mq)$ and let $\chi_T$ be the smooth height cutoff. Keep any common set of $(m,q)$ indices. Poisson summation in the complementary dual index $\ell$, followed by $t=2\pi y\ell$, changes the leading stationary term to
+
+$$-\frac{1}{2\pi N\sqrt{x}}\sum_{m,q}\mu(m)\bigl(1-F(m/M_0)\bigr)\Lambda(q)g(q/Q)
+  \sum_{k\in\mathbb Z}\int \chi_T(t) w(t/T)V_{1/2-it}\!\left(\frac{t}{2\pi y}\right)e^{it(1-k/y)}\,dt.$$
+
+The smooth $\ell$ weight extends by zero through $\ell=0$. The integrand amplitude has fixed scaled $t$ derivatives bounded by powers of $L$. Repeated integration by parts restricts to $|1-k/y|\ll T^{-1+\epsilon}$ with arbitrary power precision. The direct term can use the same window. There $k>0$, and
+
+$$1-k/y=\log(y/k)+O(T^{-2+2\epsilon}),
+\qquad \frac{t}{2\pi y}=\frac{t}{2\pi k}\bigl(1+O(T^{-1+\epsilon})\bigr).$$
+
+The phase replacement costs $O(T^{-1+2\epsilon})$ per term and the weight replacement costs $O(T^{-1+\epsilon})$. Count actual integer products $mqk$ in an interval of length $O(xT^{-1+\epsilon})$. Each has at most $d_3(mqk)$ factorizations, so the normalized absolute mass is at most $T^{o(1)}(x^{-1/2}+x^{1/2}T^{-1+\epsilon})$. This also permits replacing the direct square-root normalization of $mqk$ by $\sqrt{x}$.
+
+For $u=k/\sqrt{t/(2\pi)}$, Stirling reduces the two weights to the Mellin integrals with kernels $e^{z^2+i\pi z/4}u^{-z}/z$ and $e^{z^2-i\pi z/4}u^z/z$. Their sum is one by reflection of $z$ and the residue at zero. The weight error is $O(t^{-1})$ uniformly, using the line $\Re z=1$ for an argument at least one and the line $\Re z=-1$ with its residue for an argument below one. The preceding product count absorbs it, as well as the phase and direct normalization errors, with power savings for fixed sufficiently small $\epsilon$. The higher stationary coefficients already have a power saving on this range of $x$. Consequently both leading terms have the same exact integer product and phase $e^{it\log(y/k)}$, and the direct and dual weights add to one to power precision.
+
+#### Reduced phase displacement
+
+At the square-root corner $A,B=T^{1/2+o(1)}$ let $a\asymp A$, $b\asymp B$ and $q,q'\asymp P$ in the reciprocal dual block. Put $x=A_0/B_0$ in lowest terms, $d_b=(A_0,b)$, and $M_b=B_0b/d_b$. For distinct ordinary primes $q,q'$ outside the fixed prime set the difference of the two phases modulo the integers has numerator
+
+$$h=(A_0/d_b)(a q'-a' q)-j M_bqq'$$
+
+over $M_bqq'$ for some integer $j$. This numerator is nonzero because reduction of $h=0$ modulo $q$ is impossible for $0<a<q$. If $0<|h|\le T^{1/2-\eta}$ with fixed $\eta>0$, fixing $b,a,q,h$ determines $q'$ modulo $q$, hence gives $O(1)$ possibilities in its dyadic interval. Reduction modulo $q'$ then determines $a'$, since $0<a'<q'$. The full pair contribution is bounded in absolute value by $B T^{-\delta_x-\eta+o(1)}$ in the $b$ second moment, with $x=T^{2+\delta_x}$ and $P=T^{1+\delta_x+o(1)}$. Indeed the count is $O(BAP T^{1/2-\eta})$, the two prime weights divided by $q,q'$ cost $O(L^2/P^2)$, and both complete harmonic amplitudes are $T^{o(1)}$.
+
+#### Joint control away from the square-root edges
+
+For a general dyadic slope block set $U=A/B$, $Y=x/P$, and
+
+$$R=\min\left\{\frac{M_0}{2B},\frac{\sqrt{T/(4L)}}{2A}\right\}.$$
+
+An occupied block has $UY=T$ up to fixed powers of $L$. Expand the smooth amplitude in a Fourier series in $q/(4P)$ after smooth extension off the dyadic block, keeping $\Lambda(q)/(bq)$ outside. For coefficient $j$ the Möbius tail for the complete harmonic in the reduced slope gives the bound
+
+$$L^C(1+R)^{-1/2+\epsilon}(1+|j|)^{-4}
+  K(b),\qquad K(b)=\prod_{p\mid b}(1-p^{-1/2-\epsilon})^{-1}.$$
+
+The same tail applies to four scaled derivatives because derivatives of the constant Mellin residue vanish. The bound for $R<2$ follows from the absolute harmonic sum. Expanding $K(b)^2$ in squarefree divisors gives $\sum_{b\asymp B}K(b)^2\ll_\epsilon B$. Indeed the divisor coefficient at $p$ is $O_\epsilon(p^{-1/2-\epsilon})$, so its sum with weight $1/d$ converges.
+
+For each Fourier mode put $S(z)=\sum_{q\asymp P}\beta_q e(zx/q)$, with $\beta_q=\Lambda(q)e(jq/(4P))/q$. Sample $S$ at the distinct reduced fractions $a/b$. Their spacing is $\gg B^{-2}$. The local Sobolev inequality on disjoint intervals of radius $d\asymp\min(B^{-2},Y^{-1})$ bounds the sampled norm squared by the integral of $d^{-1}|S|^2+d|S'|^2$ on an interval of length $O(U)$. For $P\le C_0T$, a scaled squared sinc majorant restricts frequency pairs to $|x/q-x/q'|\ll 1/U$. Each index has at most $O(1+P/(UY))$ neighbors. The corresponding integral bounds for $S$ and $S'$ are $\ll L^C U/P$ and $\ll L^C UY^2/P$, using $\sum_{q\asymp P}\Lambda(q)^2\ll PL$.
+
+For $P>C_0T$ with a sufficiently large fixed $C_0$, replace $\Lambda(q)$ by $\Lambda(q)-1$. The normalized unit-density term is power-small because the reciprocal phase derivative is monotone with magnitude between $cT/(PL)$ and $1/2$ on a nonempty dyadic slope. First derivatives and partial summation bound its $q$ sum by $O(L^C/T)$ for each slope. The sum over $a$ costs at most $T^{1/2+o(1)}$, and $\sqrt{x}/N$ costs at most $T^{\delta/2+o(1)}$.
+
+For the centered coefficients let $H=P^2/(Ux)$, with $H$ increased to one when necessary. Convolve the atoms at $x/q$ with an interval of length a small constant times $1/U$. Its Fourier transform is bounded below by $c/U$ over the sampling interval. Plancherel bounds the $z$ integral of $|S|^2$ by $O(U^2)$ times the squared integral of short sums of the atoms. In the variable $y=x/v$ these are centered prime sums over intervals of length $O(H)$, with measure comparable to $(x/P^2)\,dy$.
+
+On RH the short-interval bound is $\int|\psi(y+h)-\psi(y)-h|^2\,dy\ll PhL^2$ for $1\le h\ll P$ on the enlarged dyadic interval. In the explicit formula, for $|\gamma|\le P/h$ integrate $u^{-1/2+i\gamma}$ over the interval of length $h$. The mean square in $\log u$ of the low-ordinate exponential sum is $\ll (P/h)L^2$, using a smooth majorant and the unit-interval zero count with multiplicities. For a higher dyadic shell of ordinate scale $Z$, use the two endpoint sums with coefficients $1/\rho$. The same argument bounds its squared norm by $O(P^2\log^2(2Z)/Z)$. Summing the norms of these geometric shells yields the same $\sqrt{Ph}L$ bound. Taking the supremum over initial integer intervals of length at most $O(H)$ costs two logarithms in the squared bound by dyadic decomposition and Cauchy–Schwarz.
+
+Partial summation restores the smooth coefficient factors at cost $O((1+|j|)/P)$ and an additional $O(Y)$ for $S'$. A sharp lower block endpoint can pin the starting point over a set in $y$ of length $O(H+1)$. Its trivial unweighted squared integral is $O((H+1)^3L^2)$, absorbed because $H^2\ll P$ with a power margin for $\delta<1/2$. The resulting integral bounds for $S$ and $S'$ are $\ll (1+|j|)^2 L^C U/P$ and $\ll (1+|j|)^2 L^C UY^2/P$. Here $U^2 x(H+1)/P^3\ll L^C U/P$. Thus centering removes the growing neighbor factor for large $P$.
+
+Combine sampling with Cauchy–Schwarz in $(a,b)$, the bounded dyadic mean of $K(b)^2$, and the summable Fourier coefficients. The normalization uses $(Y+B^2)U=UY+AB$ and $(\sqrt x/N)\sqrt{TA/(BP)}\ll L^C$. The leading dual block therefore satisfies
+
+$$|U_x(A,B,P)|\ll_\epsilon L^C(1+R)^{-1/2+\epsilon}\sqrt{1+AB/T}+T^{-c}$$
+
+for fixed $c>0$. This gives a power saving for every contributing $P$ when $A,B\le T^{1/2-\epsilon_0}$ with fixed $\epsilon_0>0$. The remaining square-root edges, where the complete harmonic may be short, require further signed cancellation.
+
+#### A logarithmic saving on part of the denominator edge
+
+Write $Z=UY$ and $D_B=1+\log(2+2M_0/B)$. The amplitude sup norm and variation in $q/P$ are $O(D_B)$ for the original cutoff. The height weight $w$ has bounded variation by its positive smoothing of an interval indicator. The cutoff and Gamma factors also have bounded variation after monotone composition, and the absolute harmonic sum costs $D_B$. The second amplitude derivative costs at most $D_BL^C$. Thus the Fourier coefficients have a common absolute majorant $O(D_B)\min(1,1/|j|,L^C/|j|^2)$ for $j\ne0$ and $O(D_B)$ at zero. The sum of this majorant is $O(D_B\log(2L))$.
+
+Keep $1+P/Z$ in the uncentered frequency-pair bound. With the original normalizer, the square of its scale factor is
+
+$$\frac{x}{N^2}\frac AB (Z+AB)(1+P/Z)\frac{\log(2P)}P
+=\frac{(Z+AB)(Z+P)\log(2P)}{N^2}.$$
+
+Consequently $|U_x(A,B,P)|\ll D_B\log(2L)\sqrt{(Z+AB)(Z+P)\log(2P)}/N$. For fixed $K,C_0>0$ and $0<\eta\le1$, if $B\ge M_0/L^K$, $AB\le C_0T$ and $P\le C_0TL^{1-\eta}$, this is $O_{K,C_0,\eta}((\log(2L))^2 L^{-\eta/2})$. In particular, it tends to zero on the occupied blocks with $x\asymp T^2$, $A,B\asymp M_0$ and $P\asymp T$, where $R$ can stay bounded. The signed aggregate with the original azimuth coefficients still needs an estimate at the scale of the second-order law.
