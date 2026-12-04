@@ -189,11 +189,7 @@ $$
 
 `ARGUED` 如果只能读一根霍普夫轴，仍能辨认转角分布吗？固定起点和轴 $n$，令 $X=1-(x\cdot v)^2$，直路上 $X=X_0=1-\cos^2 c$。记 $q=\bar x v$，测 $Y=(1-n\cdot(qn\bar q))/2$。写 $q=(x\cdot v)+\sqrt X\,U$，四元数乘法给出 $Y=X(1-(U\cdot n)^2)$。在各向同性制备中，给定 $X$ 的任一正值后 $U$ 在单位二球上均匀，因此括号中的因子 $S$ 独立于 $X$，尾概率为 $\Pr(S>s)=\sqrt{1-s}$（$0\le s\le1$）。每阶矩都乘以正数 $\mathbb E S^j$，所以完整的 $Y$ 律确定 $X$ 律。若 $a+b<\pi/2$，正的径向坐标由 $X$ 恢复，故两种读数确定同一个转角分布。沿 $q=\exp(tn)$ 改变 $t$ 时，单次霍普夫方向恒定，$X=\sin^2t$ 却会改变。
 
-用一阶 Wasserstein 距离比较这些分布，地面距离取绝对值。令 $d=\mathbb E|X-X_0|$，令 $\epsilon$ 为 $XS$ 与 $X_0S$ 两个读数律之间的距离。对两种制备用同一个随机因子 $S$，得到 $\epsilon\le2d/3$，两种固定径向值达到等号。反演可用两个斜率绝对值至多为一的测试函数。$y$ 的均值差控制 $|\mathbb E(X-X_0)|$，上界为 $3\epsilon/2$。对 $(y-X_0)_+$，直路的均值为零。折路在 $X>X_0$ 的条件期望为 $2(X-X_0)^{3/2}/(3\sqrt X)$。由 $X\le1$ 和 Jensen 不等式得到 $\mathbb E[(X-X_0)_+]\le(3\epsilon/2)^{2/3}$，所以
-
-$$
-d\le 2(3\epsilon/2)^{2/3}+3\epsilon/2 .
-$$
+用一阶 Wasserstein 距离比较这些分布，地面距离取绝对值。令 $d=\mathbb E|X-X_0|$，令 $\epsilon$ 为 $XS$ 与 $X_0S$ 两个读数律之间的距离。对两种制备用同一个随机因子 $S$，得到 $\epsilon\le2d/3$，两种固定径向值达到等号。反演可用两个斜率绝对值至多为一的测试函数。$y$ 的均值差控制 $|\mathbb E(X-X_0)|$，上界为 $3\epsilon/2$。对 $(y-X_0)_+$，直路的均值为零。折路在 $X>X_0$ 的条件期望为 $2(X-X_0)^{3/2}/(3\sqrt X)$。由 $X\le1$ 和 Jensen 不等式得到 $\mathbb E[(X-X_0)_+]\le(3\epsilon/2)^{2/3}$，所以 $d\le 2(3\epsilon/2)^{2/3}+3\epsilon/2$。
 
 等概率取 $X=X_0\pm h$，令 $h>0$ 足够小以留在同一对腿长容许的径向区间。两个尾概率之差在 $y_*=3X_0(X_0+h)/(3X_0+4h)$ 处由负转正。两者均值相同，故距离为 $y_*$ 以上的尾概率差积分的两倍，得到 $\epsilon=4h^{3/2}/(3\sqrt{3X_0+4h})$。例如 $X_0=1/4$、$h=1/16$ 时，径向距离为 $1/16$，霍普夫读数距离为 $1/48$。令 $h$ 趋零可见，围绕固定直路反演时，$2/3$ 的指数已经最优。
 
@@ -202,6 +198,8 @@ $$
 取 $t\approx0.05512084$，精确定义为区间 $(0.05,0.06)$ 内使 $(w_1+w_2)/2=1/3$ 的唯一延时。擦去高度后，两种制备的 $u$ 都均匀分布。从同一高度、同一实现的终点制备任意多对读数态，每对独立均匀选取霍普夫坐标轴作单态测量。给定 $u$，每对的点击率均为 $(1-u^2)/3$，故两种制备的整组点击次数同分布。若保留高度，仅看第一个高度的样本，正号制备减去负号制备的单次点击率就是 $-2\epsilon(3w_1-1)/45\approx-0.02306\epsilon$。[两高度的区间计算与读数推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272810541)
 
 同一仪器在共同续接后读出三个符号。把一致票记零、分裂票记多数的符号，在所构造的两点制备中仍保留全部总变差距离 $3/160$。 [共同续接后的三票读数](appendix-g-fixed-clock-shutters.md#ou-three-signs-common-continuation)
+
+若谱高始终隐藏，两处方位的标签仍可帮助辨认同端点的直达与折行。[末段平面的匿名快门](appendix-g-fixed-clock-shutters.md#ou-anonymous-plane-shutter-counts)给出曝光比的锐阈值，[独立重抽校准](appendix-d-agreement-counts-and-height-reuse.md#ou-reset-calibration-hidden-height)则用参考通道辨认共用一个谱高的批次。
 
 ## 两个方位下的平行输运比较 {#ou-right-route-variance}
 

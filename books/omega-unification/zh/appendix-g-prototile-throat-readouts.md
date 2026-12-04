@@ -645,6 +645,16 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 `NUM` 取 $p=2$ 和前十万个正零点，两种修正之比约 $4.040395$，极限约 $3.828427$。这些计时值依赖所选单位速度。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
 
+<a id="mirror-arc-qomega-clock-transport-inverse"></a>
+
+**只看钟差和输运，能找回原胞的度量吗？** `MODEL` 对[三通道零点相位度量](#mirror-arc-qomega-spectral-centroid-map)，记相邻轴的点积为 $a$，首尾两轴的点积为 $b$，并取正定情形。
+
+`ARGUED` 绕行与直达的单位速度用时之差为 $\ell=\arccos b$。按三轴正向绕行，取闭路有向转角的球面面积代表 $\Omega\in(0,2\pi)$。置 $k=\cos(\ell/2)$、$t=a/k$，立体角公式化为 $\cos(\Omega/2)=(k+t)/(1+kt)$。因此令 $h=\cos(\Omega/2)$ 就能反解 $a=k(h-k)/(1-kh)$、$b=\cos\ell$，恢复全部点积。若观察者仅保留无向切线，两个相差 $\pi$ 的转角作用相同。
+
+`ARGUED` 例如在 $\ell=\pi/2$ 时，$(a,b)=(0,0)$ 与 $(-2/3,0)$ 的格拉姆行列式分别为 $1$ 与 $1/9$，有向输运分别转 $\pi/2$ 与 $3\pi/2$。它们在每条无向起始切线上给出完全相同的末线。记住切向箭头或单独记录直达时长就能分辨。
+
+`CERT` 底数 $2$ 时，这两个度量均可用真零点上的正权重实现，分别用第 $1,2,6$ 和第 $1,2,4$ 个正零点。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399233171)
+
 <a id="mirror-arc-qomega-zero-phase-coherent-sampling"></a>
 
 **正零点的相位能采样多少个实振幅？** `MODEL` 给观测装置配备共同相位参照，在每个 $z=2^{i\gamma}$ 处记录实系数多项式 $P(z)=\sum_{j=0}^{d-1}v_jz^j$ 的实部与虚部。
@@ -686,6 +696,64 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 `CERT` 取底数 $2$，前三十二个正零点足以区分任意两个输入。若要求同一套归一化非负权重精确保留所有输入的点积，最早可用的前缀则止于第 $301$ 个正零点。上界来自在此前缀中选出的 $64$ 个节点，对零至六十三阶余弦矩列方程；用零点区间解线性系统，每个权重都严格为正。下界由一组公开的整数系数给出：相应的余弦多项式无常数项，在前 $300$ 个采样点均大于 $9985$。
 
 `ARGUED` 若存在等距的正权采样，六十三个非恒定余弦矩应全为零，故多项式均值为零，与逐点正性冲突。这一门槛针对任意六十四个独立系数。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
+
+<a id="mirror-arc-qomega-klein-eight-octant-curvature"></a>
+
+**八枚球面八分胞能把正曲率一直带过克莱因接缝吗？** `MODEL` 取单位球面上的八个三直角三角形，将完整边两两等距缝合，要求所得闭曲面为克莱因瓶。
+
+`ARGUED` 每面有三个角，每边由两面侧关联计数，故有八个面、十二条边。欧拉示性数为零，给出四个顶点。若顶点 $v$ 会合了 $q_v$ 个直角，按重数计数，则 $\sum_v q_v=24$，顶点角亏为 $d_v=2\pi-q_v\pi/2$。八个面的球面角盈合计 $4\pi$，四个顶点的角亏合计 $-4\pi$，至少一处 $d_v\le-\pi$。这个上界可以达到。
+
+`MODEL` 在夹角为 $60^\circ$ 的整数格基下，按 $(u,v)\mapsto(u+2,v)$ 和滑移反射 $(u,v)\mapsto(-u-v,v+2)$ 识别三角网格，再把每个三角面赋成同样的球面八分胞。
+
+`ARGUED` 四个顶点周围各成一圈六个直角，每处角亏恰为 $-\pi$。用原度量在每面细分出 $64$ 胞，旧顶点的角亏仍在。绕这些顶点之一收缩一条小圈，有向切矢的平行输运趋向半圈旋转；若只保留无向切线，这个半圈读成恒等。面内满秩三点的格拉姆行列式为正，与顶点有负角亏可以同时成立。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400027640)
+
+<a id="mirror-arc-qomega-klein-three-axis-cover"></a>
+
+**在每个八分胞都能轮换的三根轴，沿接缝走完还能轮换吗？** `MODEL` 对[四个六角顶点的克莱因拼接](#mirror-arc-qomega-klein-eight-octant-curvature)，在三角格坐标中，滑移的线性部分为 $J(u,v)=(-u-v,v)$，所有覆盖变换的线性部分只有 $I,J$。一个面内轮换三角点的旋转，其线性部分为 $R(u,v)=(-u-v,u)$ 或 $R^{-1}$。
+
+`ARGUED` 面上三点的像确定相邻三角面的像，逐边延拓就确定整个提升。旋转若能作用于全局网格，就必须把覆盖变换共轭为覆盖变换。然而 $RJR^{-1}(u,v)=(v,u)$，不在上述两者之内。沿反向滑移缝追踪三族无向格边，会发现它固定水平方向而对换另外两族。这里读的是组合边标记。
+
+再问一个连通有限覆盖至少要记住几份原网格，才允许固定一面并轮换其三角点。带滑移的覆盖仍有上述障碍。去掉滑移得到定向双覆盖，其平移格为 $L=2\mathbb Z\times4\mathbb Z$。若子格 $L'\subseteq L$ 在 $R$ 下稳定，每个 $(u,v)\in L'$ 的 $v$ 被四整除，转过一次后纵坐标变为 $u$，也被四整除。因此 $L'\subseteq4\mathbb Z^2$。取等号即可，仿射旋转 $z\mapsto Rz+(1,0)$ 确实循环标准三角形的三个顶点。此格在定向双覆盖的平移格内指数为二，故最小覆盖次数为四，共含 $32$ 个球面三角形。这个最小值属于给定拼接以及保持面网的作用。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400112884)
+
+<a id="mirror-arc-qomega-rational-cone-polygon"></a>
+
+**只读有限个有理态，也能识别接缝吗？** `MODEL` 在[四个六角顶点的拼接](#mirror-arc-qomega-klein-eight-octant-curvature)中，沿顶点每条出边在同一半径处取点，取 $\cos r=24/25$、$\sin r=7/25$。用短大圆弧连接相邻取样点。在面内普通点分四个直角扇区作同样的操作，得到四边形；在接缝顶点得到六边形。
+
+`ARGUED` 每边的端点点积均为 $(24/25)^2$，以相同弧速走一周，六边形和四边形用时之比为 $3:2$。每个顶角为直角的小三角形面积 $\omega$ 满足 $\tan(\omega/2)=(1-\cos r)/(1+\cos r)=1/49$，故切矢转动的相位为 $z=(1200+49i)/1201$。四边形的输运为 $z^4$，六边形加上接缝的负半圈角亏后为 $-z^6$。两者相对输运为 $-z^2=(-1437599-117600i)/1442401$。即使最后把切矢视作无向直线，相对相位的平方仍与 $1$ 有别。
+
+`CERT` 逐边以有理旋转矩阵实施平行输运，再缝回初始坐标片，可独立复算此数。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400027640)
+
+<a id="mirror-arc-qomega-klein-clock-cone"></a>
+
+**保留一条无向切线的观察者，在有限半径还能看见接缝吗？** `MODEL` 在[八胞拼接](#mirror-arc-qomega-klein-eight-octant-curvature)中，围住 $q$ 个直角相会的顶点，取完全落在该锥形坐标片内的等距圆，半径为 $r$。选定圆盘的局部定向，沿圆盘的正向边界绕行。令 $k=q/4$，把周长、所围面内曲率积分及有向输运角都除以 $2\pi$，分别记为 $\ell,a,h$。
+
+`ARGUED` 圆周方向的角域宽度为 $2\pi k$，故 $\ell=k\sin r$、$a=k(1-\cos r)$。加上接缝角亏 $1-k$，得到输运角的实数代表 $h=1-k\cos r$。若记住这一提升，恒等式 $\ell^2+(1-h)^2=k^2$ 可从两个读数恢复 $q$。以单位弧速绕行时，周长亦给出用时。
+
+`ARGUED` 选 $\cos r=24/25$、$\sin r=7/25$，在面内普通点周围测得 $(\ell,a,h)=(7/25,1/25,1/25)$；在六角会合处测得 $(21/50,3/50,-11/25)$。同半径的两只钟用时之比为 $3:2$（接缝比普通点）。有向切矢的输运相差 $-12/25$ 圈，读无向切线取模半圈后仍差 $1/50$ 圈。随圆收缩，这项无向差异才趋于零。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400027640)
+
+<a id="mirror-arc-qomega-prime-cube-density-clocks"></a>
+
+**八个卦限共享一个零点时钟，与三轴各用一个时钟，能分辨吗？** `MODEL` 给八个三位标签 $u$ 配地址 $a_u=2^{u_1}3^{u_2}5^{u_3}$，先等幅叠加。
+
+`ARGUED` 用本书的经典 RH [@thm-ou-ch03-imported-rh] 取得单位相位。记 $C_T(x)=N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log x)$，正纵坐标按重数计。
+
+`MODEL` 共享时钟从带正负号的配对纵坐标中均匀独立抽取 $\gamma,\gamma'$，给振幅乘上 $a_u^{i(\gamma-\gamma')}$。独立时钟对每根素数轴重新抽取一对。
+
+`ARGUED` 平均后，两种制备的八个对角元均为 $1/8$。若两标签相差一个、两个、三个位，分别有 $24,24,8$ 个有序非对角元。相差一位时，两种实验给出同一个元。相差多位时，共享时钟保留系数为 $C_T(a_u/a_v)^2$，独立时钟为各变动位 $C_T(p)^2$ 的乘积。定底数兰道公式只给素数幂留下首项；多位变动的地址比及其倒数都不可能是正整数素数幂。两种密度矩阵的纯度余量 $\operatorname{Tr}(\rho_T^2)-1/8$ 乘以 $(N(T)/T)^4$，因而均趋于 $\frac18\sum_{p\in\{2,3,5\}}(\log p/(2\pi\sqrt p))^4$。
+
+`MODEL` 若改制备两个标签 $000,110$ 的等幅叠加并投影回初态。
+
+`NUM` 前十万个零点给出的计算返回率约为 $0.500000000131$ 和 $0.50000975946$。
+
+`CERT` 对同一份有限零点表作区间计算，两项返回率的区间互不相交。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400031705)
+
+<a id="mirror-arc-qomega-joint-seam-zero-detector"></a>
+
+**若只交付一个末态，素数时钟还能分辨接缝吗？** `MODEL` 把[有理多边形](#mirror-arc-qomega-rational-cone-polygon)的有向切矢输运相位写入[八卦限密度矩阵](#mirror-arc-qomega-prime-cube-density-clocks)的一个相干分支，以另一个分支作参考。取等幅的两地址 $000,110$，以相等先验选择普通点四边形或接缝六边形，不把边数和用时交给观察者。
+
+`ARGUED` 两条路线的末态仅在非对角元的相位上有别。该元的模为 $r/2$，相位分别为 $U_4=z^4$、$U_6=-z^6$，其中 $z=(1200+49i)/1201$。两末态之差的特征值为 $\pm r|U_4-U_6|/2$。沿正负特征空间测量，单次最优辨路率为 $1/2+r|1+z^2|/4=1/2+600r/1201$。共享零点时钟给 $r=C_T(6)^2$，两素数独立取样则给 $r=C_T(2)^2C_T(3)^2$。用经典 RH [@thm-ou-ch03-imported-rh] 和定底数兰道公式，前者超出随机猜测的部分为 $O(T^{-2})$，后者乘以 $(N(T)/T)^4$ 后趋于正数 $600(\log 2\,\log 3)^2/(1201\cdot6(2\pi)^4)$。
+
+`NUM` 前十万个零点给出的计算辨路率分别约为 $0.500000000131$ 和 $0.50000975134$。把切矢输运写成地址相位是本次实验指定的耦合。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400222711)
 
 ## 有理自旋和乐与输运数域
 
@@ -764,6 +832,36 @@ $$
 `ARGUED` 仅在最后投影回初始贝尔态，成功率为 $\cos^2((\sum_f\Omega_f)/2)=1/2$。若每走完一面就作一次二元投影并要求每次都通过，成功率变为 $\prod_f\kappa_f\approx0.9883737138$，其中 $\kappa_f=\cos^2(\Omega_f/2)$。若同样逐面测量，但只保留最后一次的结果，则最终通过率为 $(1+\prod_f(2\kappa_f-1))/2\approx0.9884391838$。`NUM` 所列两个小数由两个有限乘积求得。
 
 `ARGUED` 原因是可达的两个正交贝尔态在每次未读测量后，以概率 $1-\kappa_f$ 交换占据。前一种事件要求全程通过，后一种还计入中途离开又返回的记录。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399682045)
+
+<a id="mirror-arc-qomega-blind-cut-inverse"></a>
+
+**切口在哪里、切得有多强，能用同一组终点读数反推吗？** `MODEL` 取总转角为 $\pi/2$ 的共轴贝尔输运。在 $m$ 个内点可分别开启未读测量，累积角 $0<t_1<\cdots<t_m<\pi/2$ 和每点可重复的去相干强度 $0<s_i\le1$ 都未知。开启时非对角元乘以 $1-s_i$，关闭时相干穿过。对开启点集 $T$，只记录终点返回概率 $P_T$，记 $Z_T=2P_T-1$。置 $x_i=\tan t_i$。
+
+`ARGUED` 只开一处给出 $G_i=Z_{\{i\}}=s_ix_i/(1+x_i^2)$。同时开启 $i<j$ 两处，利用完整投影与相干直通的概率混合可得 $H_{ij}=(G_i+G_j-Z_{\{i,j\}})/(G_iG_j)=x_i+1/x_j$，未知强度恰好约去。若 $m\ge4$，从 $H_{3m}-H_{2m}$ 得到 $x_3-x_2$，从 $H_{12}-H_{13}$ 得到 $1/x_2-1/x_3$。两者之比为 $x_2x_3$，于是两个有序正数都已确定。回代再得其余位置和 $s_i=G_i(x_i+1/x_i)$，合计只需 $m$ 次单点设置及 $m$ 次双点设置，每种设置的概率可用重复制备估计。
+
+`CERT` 三个内点时已经存在两组不同的有理切向坐标和强度，在全部八种终点设置下完全重合。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399847080)
+
+<a id="mirror-arc-qomega-partial-bell-order"></a>
+
+**绕同一根轴的三个闭路，交换前两圈能读出来吗？** `MODEL` 仍取有向面积为 $A,B,C$ 的三条共基点正向闭路，先制备前述返回实验中的贝尔对。每两圈之间在可达的两个贝尔态基底内作部分去相干：保持两个对角元，令非对角元乘以相同的 $r\in[0,1]$。最后投影回初态，记命中率为 $P$。
+
+`ARGUED` 在此二维子空间里，每一圈对应一个平面旋转，每次切割把横向分量压为原来的 $r$ 倍；相乘得
+
+$$
+P(A,B,C;r)-P(B,A,C;r)=\tfrac12r(1-r)\sin(A-B)\sin C.
+$$
+
+当 $r=0,1$ 时，两种次序的读数相同；在八分球网格的中间保留率下，只要 $A\ne B$ 就可辨。
+
+`MODEL` 用底数 $x>1$ 的黎曼零点相位作校准时，每次切割都从共轭配对的非平凡零点 $0<|\operatorname{Im}\rho|\le T$ 中按重数独立抽取两个相位，将相对相位施于第二个贝尔态，并丢弃抽样记录。各切割独立。
+
+`ARGUED` 本书的经典 RH [@thm-ou-ch03-imported-rh] 给出单位相位，故 $r=(N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log x))^2$。固定 $x=p$ 为素数时，定底数兰道公式表明两种次序的命中率之差乘以 $(N(T)/T)^2$ 后趋于 $(\log p)^2\sin(A-B)\sin C/(8\pi^2p)$。该算术系数依赖这里指定的独立抽样方式。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399682045)
+
+<a id="mirror-arc-qomega-hidden-station-order"></a>
+
+**如果连站点的先后也忘了，终点读数还保留什么？** `MODEL` 在[四分之一圈的贝尔实验](#mirror-arc-qomega-bell-composed-monitoring)中，给每个中途切割站保留一个可开关的标签。各站的损耗固定且严格为正。设第 $i$ 个标签处的累积转角为 $t_i\in(0,\pi/2)$，各角互异，置 $x_i=\tan t_i$。
+
+`ARGUED` 由单站与双站的终点概率算出的量满足 $H_{ij}=\min(x_i,x_j)+1/\max(x_i,x_j)$。从任一标签出发，向左或向右走远时，这个量各自严格减小。因此取其最小值就能找到一个端站，并列时两个都是端站。从选出的端站按 $H$ 递减排列其余标签，便得到沿途次序。设共有 $m\ge4$ 站，取齐 $m$ 个单站读数后，用至多 $2m-3$ 个双站设置排序。按新次序编号，端站与其余各站的配对已在手，再取 $(2,m),(3,m)$，即可恢复[各段转角和切割强度](#mirror-arc-qomega-blind-cut-inverse)。把所有 $t_i$ 同时换成 $\pi/2-t_i$ 则留下相同的单站读数，且每条混合差分中的相邻配对乘积只会倒序。故就算逐一查询所有开关组合，仍保留整条路线反向的自由。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399968570)
 
 <a id="mirror-arc-qomega-bilateral-register"></a>
 

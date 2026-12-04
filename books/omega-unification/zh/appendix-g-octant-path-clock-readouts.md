@@ -106,6 +106,26 @@ $$
 
 两帧地址的联合奇偶差仍可直接从最后的八槽布居读出，在 $(4096,8192]$ 为 $-0.04418831$。按整数顺序，4096 个地址的符号翻转 2730 次，把冻结的经典 RH 对切比雪夫函数的端点界逐项求和，即得该差值随尺度按 $O(x^{-1/2}\log^2 x)$ 趋零。这里传递的是同一四元数状态，几何子胞的夹角另由继承的格拉姆矩阵确定。[两帧门作用、空槽证书与算术复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7395993763)
 
+## 登记高度箱的功率读数与素数 2 附近的相位读数 {#ou-octant-registered-height-prime-phase}
+
+**从登记高度箱读取四次功率（算例）。** 直达弧 $e_3\to e_2$ 与折线 $e_3\to e_1\to e_2$ 在极轴及其正交补上的端点投影权重均为 $(0,1)$。独立标定两条路线，分别配上升权重 $w_+(u)=2u$ 与下降权重 $w_-(u)=2(1-u)$。取 $H=2^{64}$。在素数 $2$ 处，$2H$ 与 $5H/2$ 的带符号和之差的主项大于两项余差之和。因此，高于 $2H$ 的第一枚零点纵坐标落在该段内。取它的向上取整值为 $b$，登记高度箱 $(a,b]=(b-5,b]$ 的绝对高度。令 $U=b+1/2$、$L=U-H$、$m=(a+b)/2$、$\alpha=\log 2$、$a_2=\alpha/(2\pi\sqrt2)$。 [素数 $2$ 的尖截断陆道和](appendix-c.md#尖截断的陆道和)
+
+让 $q$ 分别在 $[a-1/2,a]$、$[m-1/4,m+1/4]$、$[b,U]$ 上均匀变化，对含端点的截断 $\mathbf1_{\gamma\le q}$ 取平均，得到三道快门 $G_0,G_1,G_2$。令 $u_\gamma=(\gamma-H)/L$，对正零点纵坐标按解析重数 $m_\gamma$ 计，读取功率
+$$
+P_{w,k}(z)=\left|-\frac{1}{a_2L}\sum_{H<\gamma\le U}m_\gamma w(u_\gamma)G_k(\gamma)e^{i\alpha\gamma+iz(u_\gamma-1/2)}\right|^2 .
+$$
+
+两段快门增量的支撑中心为 $c_1=m-11/8$、$c_2=m+11/8$，半宽均为 $13/8$。对 $j=1,2$，在 $[-2\pi,2\pi]$ 上选 $z_j^*$，使 $C(z_j^*)e^{i\alpha c_j}$ 为实数，其中 $C(z)=\int_0^1 2(1-t)e^{izt}\,dt$。这样一来，每段增量内各零点的实部投影同号，并留有角度余量。若两个失谐绝对值相差小于 $1/4$，将较大的绝对值增大 $1/4$，相等时任选一档。记所得设置为 $z_1,z_2$，令 $D_0=\big||C(z_1)|^2-|C(z_2)|^2\big|$。在第 $j$ 档仅读快门 $j-1,j$，记报告为 $Y_{j,-},Y_{j,+}$。
+
+每种候选解释的四份报告共用正增益 $g$ 和加性背景。每一对报告共用实际失谐，与标称值相差至多 $1/64$。每份报告还可有至多 $d$ 的额外失谐漂移和至多 $g\eta$ 的加性误差。两对报告同时给出快门差和增益标尺。
+$$
+S=D_0L\,\frac{\max_j|Y_{j,+}-Y_{j,-}|}{|Y_{1,-}-Y_{2,-}|}.
+$$
+
+在误差预算 $\eta+(101/100)d\le1/(5L)$ 下，由经典临界线结果 [@thm-ou-ch03-imported-rh] 与上面的带符号截断估计，实测分母非零。此时上升权重给出 $S>8/13$，下降权重给出 $S<41/74$。即使两种解释各自拟合标定参数，阈值 $3/5$ 也能区分两条路线。快门差只涉及六单位高的支撑区间，上升权重在那里接近 $2$，下降权重则至多为 $12/L$。[有限高度估计与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299824208)
+
+**半档频率的相位读数（算例）。** 沿用两条路线的权重。取 $H\ge2^{64}$，按解析重数 $m_\gamma$ 对 $H<\gamma\le2H$ 的正零点求和，记 $\sum_{H<\gamma\le2H}m_\gamma w((\gamma-H)/H)e^{i\gamma[\log 2+(d+2\pi j)/H]}$ 的有向相位为 $\theta_j$，其中 $|d|\le2\pi$，$j=0,1/2,1,2$。在 $d=2\pi$ 的素数 $2$ 连续主项中，三个整数档的相位只需平移一个常数就能重合。加入半档后，$\theta_0-2\theta_{1/2}+\theta_1$ 在直达路线上约为 $-0.41821$ 弧度，在折线路线上约为 $+0.41821$ 弧度。将它与 $2\theta_1-\theta_0-\theta_2$ 一起按模 $2\pi$ 读取。取经典 RH 为输入，即使两种解释各自拟合失谐 $d$、仿射相位零点 $a+bj$ 及各路正增益，且每路允许至多 $1.8$ 毫弧度的圆周误差，这两项组合仍能在整个失谐范围内区分路线。[带符号陆道估计与相位分离的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7312075312)
+
 <a id="ou-tent-two-labelled-powers-calculation"></a>
 
 **未知共同增益下的两项带标签功率（`MODEL`）。** 沿用第三章标定的四臂、$E=0,\pi/2$ 和帐篷窗。令 $a=d/3\in[a_-,a_+]$，端点由 $3a_-=d_-$、$3a_+=\log4+3/80$ 给出。两路可独立拟合 $a$ 及各臂在至少二维的共同复正交补内的分量。一次报告任选两条不同的边，读 $P_{jk}=|C_{a_j,a_k}|^2=|\kappa((k-j)a)|^2|\langle u_{a_j},u_{a_k}\rangle|^2$，两项乘以同一个任意正增益。若和非零，两项各除以和即可消去增益。 [原帐篷窗与路线制备](ch03-s04-s04-prime-frequency-clock-filters.md#ou-tent-two-labelled-powers)
@@ -334,3 +354,21 @@ $$\operatorname{Re}(\mathbb E y/\xi)=\frac{3(P_++P_-)-2}{2\cos\gamma},\qquad
 两个概率各有至多 $\varepsilon$ 的误差时，这两个坐标的误差分别至多为 $3.25\varepsilon$ 和 $7.8\varepsilon$。两批需要使用同一标记分布。[入选偏差、成对计数与校准](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402815076)
 
 只保留最优中心的成功标志也能作一次标量素数检验。中心化成功概率的两个端点相等，窗口内先升后降。将其梅林核在 $s=1$ 的归一化零点除去后，低频证书在 $16$ 个矩形上验证非零。中频使用 $1536$ 个矩形，高频从 $|\operatorname{Im}s|=859$ 起由端点界控制。冻结经典 RH 给出该成功率对平滑参照的正向平方根余项。固定窗口内，任一固定侧的平方根界乘固定对数幂若在所有充分大的整数尺度成立，相应的兰道论证也能从这一个计数传回临界线判据。此处读数依赖标记窗口与指定的量子操作。[成功计数的独立梅林证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402815076)
+
+<a id="ou-octant-clock-exposure"></a>
+
+**钟走慢了，还是某些标记比较容易入选？** `MODEL / ARGUED` 为 [§30.10 的时钟解释](https://github.com/the-omega-institute/trureturing-books/blob/a649d8cc7c5cd35968a34542256dc94e3d2b897a/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) 指定一次曝光实验。设实验室每单位固有时可供应 $\lambda$ 次已制备好的逻辑输入，固有时与坐标曝光之比为 $a$，于是每单位坐标时间的尝试率为 $D=\lambda a$。上一节的成功标志有方向依赖。对均值 $u+iv=\mathbb E y/\xi$，仪器参照为 $\xi e_j$ 时，每单位坐标曝光的期望成功数满足 $3r_j=D(1+u\operatorname{Re}e_j+v\operatorname{Im}e_j)$。这个实验只能辨认乘积 $D$。比较两地的 $D$ 来估计钟速比，需要独立校准两地的 $\lambda$ 及制备效率。[曝光模型与可辨认量](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+以下只使用成功计数。若另有完整尝试计数，可直接测 $D$。若只读 $D$，两个相反方向即可；若同时要读 $D,u,v$，一般混合源需要三个不同方向。取 $e_0=1$、$e_\pm=(-3\pm4i)/5$。它们按 $w=(3/8,5/16,5/16)$ 加权之和为零，故 $D=3\sum w_jr_j$。三项率各带至多 $\varepsilon$ 的绝对误差时，最坏误差为 $3\varepsilon$，达到所有精确线性估计器的下界。若用三个较亮而相近的设置 $1,(12\pm5i)/13$，同一误差会放大到 $75\varepsilon$。这是对指定绝对误差的比较。在 $a(\nu)=(1-\nu^2)/(1+\nu^2)$ 的路径模型内，$\nu=1/3$ 与 $1/2$ 的单站速率分别为 $4/5$ 与 $3/5$，等本地尝试频率时两站计数给出钟速比 $3/4$。[有理设置、路径算例与精确误差界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+**一批事件可以同时测曝光和素数源吗？** 假定尝试服从齐次泊松过程，各次尝试独立抽取路径和算术标记，并与按 $w$ 随机分派的设置独立，每次只记录成功事件及其设置。曝光 $T$ 内的总数 $N$ 服从均值 $DT/3$ 的泊松分布。若 $N=n>0$，按三种设置分别得到 $n_0,n_+,n_-$ 个事件，则 $8n_0/(3n)-1$ 与 $2(n_+-n_-)/n$ 分别是 $u,v$ 的条件无偏估计。$n=0$ 的试验仍提供曝光信息。在相同 $D,T$ 下，素数源与平滑源的总数分布相同。两源留下的设置标签比例不同，例如 $X=4096$ 时零号标签在两个源中的条件概率分别约为 $0.73515997$ 与 $0.73480645$。在入射均值与坐标源均值相等时，两项坐标经标定旋转后承接前文冻结经典 RH 的余项界。[条件计数及其方差](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+**观察路径与算术标记相关时，读到的是哪一种平均？** 若局部尝试率随路径改变，入射源变成 $\mathbb E(ay)/\mathbb E a$。一个有理反例取标记 A、B 分别为 $g=1,5/4$。第一种制备所有路径取 $a=4/5$，两个标记各占一半坐标曝光。第二种制备一半曝光取 $a=1$，其中五分之一用 B；另一半取 $a=3/5$，全部用 B。两种制备中两个标记的尝试强度都各为 $2\lambda/5$。到达仪器的有标记泊松记录完全同分布，而 B 占坐标曝光的份额分别为 $1/2$ 和 $3/5$。要把冻结 RH 所控制的坐标源余项传给路径钟，需要给出路径曝光或标记与钟速的独立性。[不可辨认的两种路径制备](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+<a id="ou-octant-inverse-path-exposure"></a>
+
+**沿原路返回，能抵消时钟对素数记录的取样偏差吗？** 在[八分弧元的路径模型](https://github.com/the-omega-institute/trureturing-books/blob/df5f44cf93c50c005c1d2d8f1d6d40dfb0bffec8/books/quantum-geometry/zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)中，时间与横向分量为 $a=(1-\nu^2)/(1+\nu^2)$、$b=2\nu/(1+\nu^2)$。沿弧反向时 $b$ 变号，$a$ 保持原值。若仪器以路径钟速 $a$ 取样，反向再测仍会偏重快钟。即便另设两个已校准的通道，分别测同一标记的累计时间分量 $T$ 与横向分量 $S$，当 $0\le\nu\le1/2$ 时，原标记总量 $M$ 也只能限定在 $\sqrt{T^2+S^2}\le M\le T+S/2$。例如 $20$ 份 $(4/5,3/5)$ 和由 $7$ 份 $(1,0)$ 加 $15$ 份 $(3/5,4/5)$ 组成的混合，都给出 $(T,S)=(16,12)$。下界来自三角不等式，上界来自 $a+b/2\ge1$，两种制备各达到一端。**ARGUED** [两端可达的条件与互易曝光实验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403485650)
+
+**什么额外读数能恢复坐标源的均值？** 对每个已到达的事件，若制备器能在同一个潜在路径上独立重制 $a|T\rangle+b|S\rangle$，可逐次测量直至首次读出时间端口。设此前共读到 $N$ 次横向端口，给事件的算术标记乘以 $w_N=\sum_{j=0}^N\binom{2j}{j}/4^j$。由于 $\Pr(N\ge j\mid a)=(1-a^2)^j$，二项级数给出 $\mathbb E(w_N\mid a)=1/a$。在已知总曝光且算术标记的测量与辅助制备在给定路径后独立时，期望加权总数正好补偿入射事件率中的 $a$。每次事件平均用 $1/a^2$ 个辅助态。在本孔径 $a\ge3/5$ 时，最多为 $25/9$ 个。**MODEL / ARGUED** [停止规则、二阶矩与标记的方差](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403485650)
+
+给 $g=n/X$ 指定 $\nu=(g-1)/(g+1)$，在前文同一素数幂窗口测四副本奇偶标志。所测符号积 $Z$ 的条件均值为 $1/2-H$，其中 $H=(ab)^2$。标定后从 $1/2$ 减去符号均值便得到算术读数。这四个标记副本另计，且与各次辅助测量在给定路径后独立。$X=4096$ 时，路径钟加权均值约为 $0.02048646$，坐标源均值约为 $0.02064093$。每次至多测四个辅助态，连同达到上限的事件一起计分，在期望总量的比值上得到 $0.02064092707$，与坐标目标相差约 $-4.87\times10^{-10}$。若需在所有容许路径上控制截断偏差，可取 $m=\lceil\log X/(2\log(25/16))\rceil$。这样传到理想算术标记的额外偏差为 $O(X^{-1/2})$，可与冻结经典 RH 给该标记的余项合并。对单次实验还须计入有限曝光的统计误差。**CERT / ARGUED** [素数幂全枚举、截断上界与曝光成本](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403485650)
