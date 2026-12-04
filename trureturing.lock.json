@@ -26393,6 +26393,14 @@
       "line": 24,
       "signature": "theorem qubit_weyl_star : qubitZ * qubitX = -(qubitX * qubitZ) ∧ star qubitX = qubitX ∧ star qubitZ = qubitZ ∧ qubitX ^ 2 = 1 ∧ qubitZ ^ 2 = 1"
     },
+    "D5/S3/Quantum/FixedPointProjection.faithfulTraceZero": {
+      "module": "D5/S3/Quantum/FixedPointProjection",
+      "name": "D5.S3.Quantum.FixedPointProjection.Faithful.faithfulTraceZero",
+      "kind": "theorem",
+      "statement_id": "sha256:3682bd2f8e44f2dc9b8a4e24da8e83f64981410ee35d8b1d08cc31f046990afd",
+      "line": 203,
+      "signature": "lemma faithfulTraceZero (σ D : Matrix n n ℂ) (hσ : σ.PosDef) (hD : D.PosSemidef) (hz : (σ * D).trace = 0) : D = 0"
+    },
     "D5/S3/Quantum/Foundation/BinaryCenterGeometry.repeated_block_finite_compatibility": {
       "module": "D5/S3/Quantum/Foundation/BinaryCenterGeometry",
       "name": "D5.S3.Quantum.Foundation.BinaryCenterGeometry.repeated_block_finite_compatibility",
