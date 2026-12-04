@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "661d70a2901da2c417e6c930384dd132fcbdb710",
-  "pinned_at": "2026-12-04T17:55:12Z",
+  "commit": "6ddd885066e4dd32ef807d57e2387a9b4b66193d",
+  "pinned_at": "2026-12-04T19:14:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1154,6 +1154,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/MomentMinors/MultibandExactSine.exact_error_comparison": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandExactSine",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandExactSine.exact_error_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:6db48a5cf5bb486f75a282f2f236de61f5e19f08749f5e472857cd1fbbfee965",
+      "line": 343,
+      "signature": "theorem exact_error_comparison {n q : ℕ} (hnq : q < n) (a : ℤ → ℂ) : let exactError",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandExactSine.symbol_lower_exact": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandExactSine",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandExactSine.symbol_lower_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:6db48a5cf5bb486f75a282f2f236de61f5e19f08749f5e472857cd1fbbfee965",
+      "line": 296,
+      "signature": "theorem symbol_lower_exact {n q : ℕ} (hnq : q < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (ha : ∀ d, (q : ℤ) < |d| → a d = 0) (hc : ∀ d, a (-d) = conj (a d)) (hPSD : ∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) (z : ℂ) (hz : ‖z‖ = 1) : -2 * (∑ j ∈ Finset.Icc 1 q, (1 - sineLagWeight n j) * ‖a j‖) ≤ (a 0).re + 2 * ∑ j ∈ Finset.Icc 1 q, (a j * z ^ j).re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/MomentMinors/MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns": {
       "module": "D5/S3/Analytic/MomentMinors/MultibandProbePositivity",
       "name": "D5.S3.Analytic.MomentMinors.MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns",
@@ -1171,14 +1197,9 @@
       "module": "D5/S3/Analytic/MomentMinors/MultibandSymbolLowerBound",
       "name": "D5.S3.Analytic.MomentMinors.MultibandSymbolLowerBound.symbol_lower_of_all_probes",
       "kind": "theorem",
-      "statement_id": "sha256:98300fa7440648a3336fc1fdd4b736698fb2ea3cb4a8f37651a5aee4b0dd7248",
+      "statement_id": "sha256:987992e9ad6dec6e0fd5cdac1f4900e42001e080be0b1b2ea712a10fb1dce5c3",
       "line": 394,
-      "signature": "theorem symbol_lower_of_all_probes {n q : ℕ} (hnq : q < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (ha : ∀ d, (q : ℤ) < |d| → a d = 0) (hc : ∀ d, a (-d) = conj (a d)) (hPSD : ∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) (z : ℂ) (hz : ‖z‖ = 1) : -2 * (1 - Real.cos (Real.pi / (n + 1 : ℝ))) * (∑ j ∈ Finset.Icc 1 q, (j : ℝ) ^ 2 * ‖a j‖) ≤ (a 0).re + 2 * ∑ j ∈ Finset.Icc 1 q, (a j * z ^ j).re",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem symbol_lower_of_all_probes {n q : ℕ} (hnq : q < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (ha : ∀ d, (q : ℤ) < |d| → a d = 0) (hc : ∀ d, a (-d) = conj (a d)) (hPSD : ∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) (z : ℂ) (hz : ‖z‖ = 1) : -2 * (1 - Real.cos (Real.pi / (n + 1 : ℝ))) * (∑ j ∈ Finset.Icc 1 q, (j : ℝ) ^ 2 * ‖a j‖) ≤ (a 0).re + 2 * ∑ j ∈ Finset.Icc 1 q, (a j * z ^ j).re"
     },
     "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity.relative_gram_sharp": {
       "module": "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity",
@@ -1475,6 +1496,32 @@
       "statement_id": "sha256:145a16fe0fb9c7528aeda1d07edab368615bbd37cbbc48aeea913b1a518a809a",
       "line": 348,
       "signature": "theorem parity_conditioned_probability_form (k : ℕ) : ((∑ x, parityLaw (k + 1) (-1) x) = 1 ∧ (∑ x, parityLaw (k + 1) 1 x) = 1) ∧ (∀ A : Finset (Fin (k + 1)), A.Nonempty → A ≠ Finset.univ → (∑ x, parityLaw (k + 1) (-1) x * ((∏ i ∈ A, paritySign (x i)) : ℚ)) = 0 ∧ (∑ x, parityLaw (k + 1) 1 x * ((∏ i ∈ A, paritySign (x i)) : ℚ)) = 0) ∧ (∑ x, parityLaw (k + 1) (-1) x * ((∏ i : Fin (k + 1), paritySign (x i)) : ℚ)) = -1 ∧ (∑ x, parityLaw (k + 1) 1 x * ((∏ i : Fin (k + 1), paritySign (x i)) : ℚ)) = 1 ∧ (∀ A : Finset (Fin (k + 1)), A ≠ Finset.univ → ∀ y : Fin (k + 1) → Fin 2, parityMarginalMass (k + 1"
+    },
+    "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation.degree_elevation": {
+      "module": "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation",
+      "name": "D5.S3.Analytic.SeriesInequalities.OccilBernsteinDegreeElevation.degree_elevation",
+      "kind": "theorem",
+      "statement_id": "sha256:b25c1dfc7769b440ceace9953e5c0f9ea3f47b4acfe6ee1ee88cd4483c6e7258",
+      "line": 50,
+      "signature": "theorem degree_elevation (n d : ℕ) (f : ℝ → ℝ) : B n f = realization (n + d) (fun k => elevate n d (fun i => f ((i : ℝ) / n)) k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation.factorial_moments": {
+      "module": "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation",
+      "name": "D5.S3.Analytic.SeriesInequalities.OccilBernsteinDegreeElevation.factorial_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:b25c1dfc7769b440ceace9953e5c0f9ea3f47b4acfe6ee1ee88cd4483c6e7258",
+      "line": 159,
+      "signature": "theorem factorial_moments (n d k : ℕ) (hk : k ≤ n + d) (hdegree : 2 ≤ n + d) : elevate n d (fun _ => 1) k = 1 ∧ elevate n d (fun i => i) k = (n : ℝ) * k / ((n : ℝ) + d) ∧ elevate n d (fun i => (i : ℝ) * ((i : ℝ) - 1)) k = (n : ℝ) * ((n : ℝ) - 1) * k * ((k : ℝ) - 1) / (((n : ℝ) + d) * ((n : ℝ) + d - 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments",
