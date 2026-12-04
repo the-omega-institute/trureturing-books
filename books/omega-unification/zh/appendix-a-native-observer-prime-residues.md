@@ -557,3 +557,28 @@ $$
 冻结模块 `D5.S3.Zeros.GRH` 中的 `riemannHypothesis` 提供 `ConjectureMachines.Semantics.Riemann.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le` 的 RH 前提。扣除素数幂后有 $\vartheta(x)=x+O(\sqrt x\log^2 x)$。分部求和得到，对数区间 $[z,z+\delta]$ 上 $(\log p)/p$ 之和为 $\delta+O((1+z^2)e^{-z/2})$。
 
 固定 $\delta>0$。取 $J=\lfloor L/3\rfloor$ 个互不相交的窗口，每个宽 $L^{-1-\delta}$，左端点为 $L/3+j$，其中 $0\le j<J$。其对应的素数尺度从 $T^{1/3}$ 分散到 $T^{2/3}$。上述估计给出每个窗口内的正素数质量，并有 $H_2(\mathcal P)\ll L^{1-\delta}$。这些窗口的总物理贡献为 $O(V_LL^{-\delta/2})$。
+
+#### 精确中心上的完整短素数块 {#ou-native-prime-fixed-center-good-blocks}
+
+固定 $0<\kappa_1<\kappa_2<1$ 与 $0<\varepsilon<1/2$。将 $[\kappa_1L,\kappa_2L]$ 分成对数宽度 $H=L^{1/2-\varepsilon}$ 的完整块 $I_j$ 及可能的尾段。每个完整块取其中全部短素数，并保留原中心、原有向核和原角系数。除 $O(L^{-\varepsilon})$ 比例的完整块外，各块在精确中心的物理贡献为 $O(V_LL^{-\varepsilon/2})$，其中 $V_L=(\log L)/L^2$。此界对大小至多为 $c/T$ 的共同位移也一致成立。对转移所得的零点包，在物理归一化前，同一界适用于除以 $T$ 的导数。
+
+对 $I_j$，令 $J_j$ 包含 $\log p\in I_j$ 的全部地址 $y_{ip}=\log(x_i/p)$ 及其至多 $(c+1)/T$ 的位移。先从对数中心区间减去 $I_j$ 再扩张上述宽度即可。中心区间宽度为 $O(\log L)=o(H)$，故这些 $J_j$ 的重叠数有统一界。对原正高度和 $F$，令
+$$
+ M_j=\frac1{TL^2}\int_{J_j} (|F(y)|^2+T^{-2}|F'(y)|^2+T^{-4}|F''(y)|^2)\,dy.
+$$
+全区间估计给出 $\sum_jM_j\ll1$。相同的光滑控制与局部配对计数也适用于二阶导数，因为转移中使用的原傅里叶高度满足 $0<\gamma\le2T$，所以谱系数的二阶导数代价至多为 $(2T)^2$。
+
+在每个固定短轴族内，用半径为 $1/T$ 的小常数倍且互不相交的区间作点值估计，得
+$$
+ \frac1{T^2}\sum_{i,p}|F(y_{ip}+u)|^2+
+ \frac1{T^4}\sum_{i,p}|F'(y_{ip}+u)|^2\ll L^2 M_j
+ \qquad (|u|\le c/T).
+$$
+这里固定的中央素数区间内，每族的有理分离远大于 $1/T$。对有限多个族求和，保留原复角权重。零点转移的乘子满足 $|h_{ip}|\ll\log p/L$。它的一阶导数有 $L$ 的固定次幂上界，因此在该位移内可冻结在 $u=0$。用初等零点计数及 $\sum_{p\le T}p^{-1/2}=O(\sqrt T)$ 求和，冻结误差为 $O(T^{-1/2}L^C)$。由同一计数及 $|\gamma|\le2T$，精确转移的导数除以 $T$ 后也有同阶冻结误差。
+
+再用 Cauchy–Schwarz，转移零点包除以 $T$，或对 $Tu$ 的一阶导数除以 $T$，均满足
+$$
+ \ll \sigma_a\sqrt{M_j H_2(I_j)}+O_N(L^{-N}),\qquad
+ H_2(I_j)=\sum_{\log p\in I_j}(\log p)^2/p\ll LH .
+$$
+最后一个上界由对各二进区间用 Chebyshev 素数界作分部求和得到。完整块数为 $\asymp L/H$，所以由总能量上界，除 $O(L^{-\varepsilon})$ 比例的块外均有 $M_j\ll L^\varepsilon H/L$。代入 $\sigma_a\ll (\log L)/L^{3/2}$ 与将零点包除以 $T$ 后的 $L^{-1}$ 阶物理归一化。相对上界为 $O(L^{\varepsilon/2}H/\sqrt L)=O(L^{-\varepsilon/2})$。例外块由实际零点能量决定，整个中央区间的带号和仍待估计。
