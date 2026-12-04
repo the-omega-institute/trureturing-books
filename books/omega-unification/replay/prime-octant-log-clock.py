@@ -3624,6 +3624,66 @@ def check_conditional_counts():
         assert n*(moments[4]-v*v)==F(5,2)-F(3,2)*u-v*v
         assert n*(moments[5]-u*v)==-(1+u)*v
         print('conditional clock label moments exact',n)
+def verify_path_exposure():
+    from fractions import Fraction as F
+    from math import comb
+
+    for amps in (((F(4,5),F(3,5),20),),((F(1),F(0),7),(F(3,5),F(4,5),15))):
+        temporal=sum(a*m for a,b,m in amps)
+        transverse=sum(b*m for a,b,m in amps)
+        assert (temporal,transverse)==(16,12)
+        mass=sum(m for a,b,m in amps)
+        assert temporal**2+transverse**2<=mass**2 and mass<=temporal+transverse/2
+        print('arc exposure M,T,S',mass,temporal,transverse)
+    l,h=F(3,5),F(1)
+    for law in (((F(4,5),64),),((l,27),(h,35))):
+        plus=sum(a*m for a,m in law);minus=sum(m/a for a,m in law)
+        mass=sum(m for a,m in law)
+        assert (plus,minus)==(F(256,5),80)
+        assert (plus+l*h*minus)/(l+h)<=mass and mass**2<=plus*minus
+        print('reciprocal exposure M,+,-',mass,plus,minus)
+    for m in (0,1,4,10):
+        t=1-l*l
+        c=[F(comb(2*j,j),4**j) for j in range(m+2)]
+        for j in range(m+1):
+            assert sum(c[:j+1])==(2*j+1)*c[j] and (2*j+1)*c[j]**2<=1
+        capped=sum(c[j]*t**j for j in range(m+1))
+        direct=sum(l*l*t**j*sum(c[:j+1]) for j in range(m))+t**m*sum(c[:m+1])
+        assert direct==capped
+        d=1-l*capped
+        assert l*c[m+1]*t**(m+1)<=d<=c[m+1]*t**(m+1)/l
+        print('cap',m,'worst residual',str(d) if m<=4 else float(d))
+def verify_corrected_prime():
+    from flint import acb
+
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        def scores(g):
+            z=2*g/(1+g*g)
+            v=(g*g-1)/(g*g+1)
+            H=(z*v)**2
+            return z,H
+        flat=acb.integral(lambda g,analytic:scores(g)[1],1,G).real/(G-1)
+        for X in (4096,65536):
+            mass,clock,raw,total,copies=[arb(0) for _ in range(5)]
+            capMass={m:arb(0) for m in (1,4)}
+            capTotal=dict(capMass)
+            for n,w in prime_power_atoms(X,floor_certified(X*G)):
+                g=arb(n)/X
+                a,f=scores(g);weight=n*w
+                mass+=weight;clock+=weight*a
+                raw+=weight*a*f;total+=weight*f;copies+=weight/a
+                t=1-a*a;power=arb(1);inverse=arb(1);c=arb(1)
+                for m in range(1,5):
+                    c*=arb(2*m-1)/(2*m);power*=t;inverse+=c*power
+                    if m in capMass:
+                        capMass[m]+=weight*a*inverse
+                        capTotal[m]+=weight*a*inverse*f
+            assert 1<copies/clock<arb(25)/9
+            print('inverse path',X,'clock', (raw/clock).str(16),'coordinate',(total/mass).str(16),'flat',flat.str(16),
+                  'conditional probe cost',(copies/clock).str(14))
+            for m in capMass:
+                print('capped path',X,m,(capTotal[m]/capMass[m]).str(16),'coordinate bias',(capTotal[m]/capMass[m]-total/mass).str(12))
 def verify_clock_prime():
     from flint import acb
     with ctx.workprec(144):
@@ -3974,6 +4034,8 @@ def verify_split_rotors():
     verify_exposure()
     check_conditional_counts()
     verify_clock_prime()
+    verify_path_exposure()
+    verify_corrected_prime()
     certify_acceptance_kernel()
 
 
