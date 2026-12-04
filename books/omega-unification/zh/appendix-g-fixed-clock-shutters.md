@@ -8,6 +8,30 @@
 
 **任意有限个固定快门都有严格损失。** 在全程最坏轴上，至多两个快门时刻达到 $\Gamma$。有限极体证书将所有全程最坏轴限制在由整体变号与反射联系的四个小盒内。在代表性盒中，两段各自的四次导数分子恰有一个零点，且中间折点的绝对读数较小。若有限时刻集包含达到 $\Gamma$ 的时刻，按读数符号给这些位置差行取正，使它们与轴 $n$ 的内积为 $\Gamma$。二维切平面中总有一个单位方向，与至多两条取正的行内积均非正。沿该方向稍微转动轴，这些读数严格下降，其余有限个读数由连续性保持低于 $\Gamma$。故任意有限 $S$ 都有 $\Gamma(S)<\Gamma$。给定快门数的全部时刻组构成紧集，最佳设计也有严格损失。 [有理证书与切平面证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295093901)
 
+## 按素数相位擦除不利的交换读数 {#ou-prime-phase-signed-exchange-shutter}
+
+`MODEL` 沿用八分球面的直达弧与两段直角折弧。在同一带符号零点纵标 $\gamma$ 上相干制备匹配的 theta 提升包，补偿两路的已知行时差，再用同一校准的交换测量。设在满足 Rallis 尖锐数据条件的等级窗口中，源空间有关于输入轴权重为 $\pm1$ 的 Petersson 幺正 $\mathrm{SU}(2)$ 作用，提升与目标上的幺正作用交织。把单射提升 $L$ 归一为等距映射 $L(L^*L)^{-1/2}$。以 $+,-$ 表示两个归一化的权向量，时滞 $t$ 的双包制备态为 $(\lvert +,-\rangle+e^{i\gamma t}\lvert -,+\rangle)/\sqrt2$。折弧的相对旋子为 $(1+i)/\sqrt2$，对两包分别施加它与它的逆，使交换的两分量获得相位 $i,-i$。在此控制及玻恩读出下，时滞 $t$ 的对称交换概率为 $(1+b\cos(\gamma t))/2$，直达取 $b=1$，折弧取 $b=-1$。[theta 提升及内积条件](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
+
+独立于路线和纵标，以概率 $1/2,1/4,1/4$ 选择名义时滞 $0,s,-s$，其中 $s=\log 2$。实际时滞为 $e,s+e+d_+,-s+e+d_-$，共同误差满足 $|e|\le\varepsilon$，两侧档各自的额外误差满足 $|d_\pm|\le\kappa$。这些误差可随纵标任意变化，两路共用同一组误差。在两个侧档翻转得分位，再合并保留的得分。接受概率 $\alpha(\gamma)$ 只依赖校准过的纵标。每次拒绝记作擦除，与得分 $0,1$ 一同计入总体概率。
+
+`ARGUED` 令 $x=\varepsilon|\gamma|$、$\delta=\kappa/\varepsilon$，并把 $q=s\gamma$ 折入 $[-\pi,\pi]$。设 $M_a(v)=\cos((\operatorname{dist}(v,2\pi\mathbb Z)-a)_+)$，其中 $y_+=\max(y,0)$。这是相位 $v$ 在半径 $a$ 内能达到的最大余弦。最坏的得分一概率差（直达减折弧）为
+
+$$
+r_\delta(x,q)=\min_{|u|\le x}
+\left\{\tfrac12\cos u-\tfrac14\bigl[M_{\delta x}(u+q)+M_{\delta x}(u-q)\bigr]\right\}.
+$$
+
+两路擦除概率相同，总变差便是合并后有符号差的绝对值。各纵标的最小值可以同时取得，零误差时有符号差非负，连续改变误差可达到中间值。故在抽样律 $\mu$ 下，最坏总变差为 $(\sum_\gamma\mu_\gamma\alpha(\gamma)r_\delta(x,q))_+$。最优快门接收 $r_\delta>0$ 的记录，零值处任取。对 $x\ge\pi/2$，取共同相移 $\pi/2$、两侧附加相移为零，即知 $r_\delta\le0$。在局部缩放平面上固定 $x=\pi/4$，令 $q=\sqrt\delta\,z$。当 $\delta\downarrow0$ 时，$r_\delta/\delta$ 趋于 $(\sqrt2/8)(z^2-\pi/2)$。所以充分小的 $\delta$ 下，$z=6/5$ 处应擦除，$z=3/2$ 处应接收。在局部缩放平面中，单一硬截止在相同 $x$ 处只给一种决定。在实际零点目录上，$q$ 由带符号纵标确定，且 $r_\delta$ 关于 $q$ 是偶函数，故允许任意依赖绝对高度的规则即可实现相位快门。
+
+用经典 RH 将全谱写成 $1/2+i\gamma$。固定三角窗宽 $h=2^{-24}$，以解析重数 $m_\gamma$ 计两侧零点，令 $H_h(\gamma)=2(1-\cos(h\gamma))/(h\gamma^2)$、$Z=\sum_\gamma m_\gamma H_h(\gamma)$、$\mu_\gamma=m_\gamma H_h(\gamma)/Z$。取 $\ell=\log(1/\varepsilon)$，在 $\varepsilon\downarrow0$、$\ell\delta\to\lambda\in(0,\infty)$ 的联合极限下，相位快门比最佳纯高度硬截断多保留的最坏总变差为
+
+$$
+(C_*+o(1))\frac{\varepsilon\ell\delta^{3/2}}{hZ},\qquad
+C_*=\frac{2}{3\pi^2}\int_0^{\pi/2}\frac{\sin x}{x}\sqrt{2x\tan x}\,dx.
+$$
+
+零点计数与一致陆道估计控制宽度为 $\sqrt\delta$ 的相位层。在 $0<x<\pi/2$ 的比较区域内，负差的深度为 $O(\delta)$，其局部极限除以 $\delta$ 为 $z^2\cos x/4-x\sin x/2$，在 $0<x<\pi/2$ 上对负部求和给出系数。最佳高度截止点可取在 $\pi/2$ 之下 $O(\delta)$ 以内，这一调整只挽回 $O(\varepsilon\ell\delta^2/(hZ))$。有理区间计算给出 $0.16640043<C_*<0.16642902$。总体概率增益以相干制备和共同校准为前提。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [尖截断的陆道和](appendix-c.md#尖截断的陆道和) · [最优规则、谱估计与积分界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311310719)
+
 ## 共钟条件下的两次到达后功率读数 {#ou-common-clock-two-power-readings}
 
 **MODEL / ARGUED / CERT。** 沿用直达与折行八分体路线。两路等角速且不在拐点停留，历时分别为 $T_0,2T_0$。到达后等待 $cT_0$ 时，第 $q$ 路的谱钟滞后为 $(q+c)v+b$，其中 $q=1,2$，$v\in[0.29585,0.29685]$，$|b|\le10^{-5}$。两种拟合共享同一组高度、同一窗制备与同一 $v,b$。沿用八枚正零点的包围区间及三窗的原始权重、硬下缘和逐窗遗漏预算，固定上缘斜坡半宽 $h=0.001$，各端点的最大位移取 $r=24.9773000641$。临界线结论给出纯相位，包围区间另给纵坐标数据。标定允许拟合高度取包围盒中的任意值。[三窗制备与八枚零点](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [@thm-ou-ch03-imported-rh]

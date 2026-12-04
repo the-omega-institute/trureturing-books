@@ -396,6 +396,30 @@ Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. A
 
 
 
+<a id="ou-three-phase-positive-bandwidth"></a>
+
+**Positive reweighting for three phases over a lag band.** `ARGUED` Keep the same $\operatorname{sinc}^4$ window, with $u=1/256$ and $H(\gamma)=3u\operatorname{sinc}^4(u\gamma)$. Classical RH supplies the signed ordinates on the critical line. Count them with analytic multiplicity and normalize by $Z=\sum_\gamma H(\gamma)$ to obtain the probability law $\mu$. Let $M=\mathbb E_\mu\gamma^2$. A preparation $\nu$ with bandwidth $B$ may redistribute probability over actual conjugate zero pairs with $|\gamma|\le B$ and $H(\gamma)>0$. Split each pair's probability evenly between signs and preserve the second moment $M$ exactly. The three phases $e^{ijt\gamma}$, $j=-1,0,1$, use the same draw. One set of weights serves all lags $h\le t\le2h$, and the error is the maximum relative deviation of the smallest Gram eigenvalue from its full-spectrum value. [Three-phase Gram readouts](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram) · [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+Write $D_\nu(t)=\mathbb E_\nu(1-\cos(t\gamma))^2$. The second moment keeps at least half the mass below a fixed height, and the positive heights are bounded away from zero. Thus the odd eigenvalue $2\mathbb E_\nu\sin^2(t\gamma)$ has a positive lower bound of order $h^2$ throughout the band. The even block has determinant $2\operatorname{Var}_\nu(\cos(t\gamma))$ and larger eigenvalue $3+O(h^2)$, so its smaller eigenvalue is $2D_\nu(t)/3+O(h^4)$. The $\sin^4(u\gamma)$-weighted full count through height $Y$ is $3Y\log Y/(8\pi)+O(Y)$ by the zero count and Landau bounds at frequencies $2u,4u$. Partial summation and $\int_0^\infty(1-\cos x)^2/x^4\,dx=\pi/6$ give a full-spectrum minimum asymptotic to $Kt^3\log(1/t)$, where $K=1/(8u^3Z)$. The smaller even eigenvalue also governs any preparation with bounded relative error. [Frozen Landau envelope](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope)
+
+Put $x=t/h$. The contribution of an absolute ordinate of scaled height $y=h|\gamma|$ to $D_\nu(xh)/x^3$, relative to its contribution at the first lag, is
+
+$$
+q_y(x)=\frac1{x^3}\left(\frac{\sin(xy/2)}{\sin(y/2)}\right)^4 .
+$$
+
+For $1<x\le2$ and $0<y<\pi$, $q_y(x)$ decreases with $y$ because $z\cot z$ decreases on $(0,\pi)$. The normalized curve of any positive mixture therefore lies at or above the band-edge curve. If $hB\to b\in(0,2\arccos(2^{-1/4})]$, the minimum of $q_b$ is $1$. Its maximum $r_b$ occurs at $x=\min(2,2z_0/b)$, where $4z_0\cot z_0=3$ and $0<z_0<\pi/2$. The first lag and this peak force a limiting maximum relative error of at least $(r_b-1)/(r_b+1)$.
+
+Three actual zero pairs attain the limit. Choose two fixed active ordinates whose squares straddle $M$ and one ordinate $g_h$ near the cutoff with $hg_h\to b$. The weighted count ensures that every fixed relative interval at the band edge eventually contains an ordinate with positive window weight. Give the near-edge pair total probability
+
+$$
+p_h=\frac{3Kh^3\log(1/h)}{(1+r_b)(1-\cos(hg_h))^2}.
+$$
+
+Its contribution to the second moment is only $O(h\log(1/h))$. Solve the unit-mass and second-moment equations for the two fixed weights, which are both positive for sufficiently small $h$. The fixed pairs contribute only $O(h^4)$ to $D_\nu$. The eigenvalue ratio tends uniformly to $2q_b(x)/(1+r_b)$.
+
+The band-edge peak strictly decreases with $b$, and widening the band keeps all previously feasible weights. Bracketing the target with fixed scaled bandwidths on either side shows that at a whole-band tolerance of $20\%$, the least bandwidth is asymptotic to $2\arccos((3/4)^{1/4})/h\approx0.7494688654/h$. Here the band-edge profile rises from $1$ to its peak $3/2$ at $x=2$. When $hB\to1$, checking only the endpoints gives a limiting optimum of about $8.52\%$. The whole-band optimum tends to about $10.21\%$, with the peak at $t/h\approx1.68946$ (`NUM`). At this bandwidth the two endpoints can meet a $9\%$ tolerance, while the interior prevents meeting it throughout the band. These thresholds describe the limit $h\downarrow0$. Error at a fixed $h$ depends on the finite spectrum and its weights. [Positive-mixture bound, three-pair construction, and numerical thresholds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294155176)
+
 <a id="ou-five-phase-exact-zero-pair-compression"></a>
 
 **Exact reweighting for five phases and a second moment (`ARGUED`).** Use the full-spectrum weights $H(\gamma)=3u\,\operatorname{sinc}^4(u\gamma)$ above, with $u=1/256$. By the critical-line theorem [@thm-ou-ch03-imported-rh], sum over both signs of the real ordinates with analytic multiplicity and write $Z=\sum_\gamma H(\gamma)$ for the normalizing constant. The zero count $O(T\log T)$ and decay $H(\gamma)=O(|\gamma|^{-4})$ give a finite total weight and second moment. The alternating $\eta(1/2)$ series also gives $\zeta(1/2)\ne0$. For the normalized ordinate $\Gamma$, set $F(s)=\mathbb E\cos(s\Gamma)$ and $\mu_2=\mathbb E\Gamma^2$. The five-phase Gram has entries $G_{jk}=F((j-k)t)$, $0\le j,k\le4$.
