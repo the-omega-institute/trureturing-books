@@ -35,7 +35,7 @@ $$
 =1-\prod_{k=1}^{T}\left(1+\frac{d(d-1)r_k^2}{n_k-1}\right)^{-1}.
 $$
 
-For countably many steps, the same coupling and the event of ever reporting an off-diagonal cell give the infinite product. Its associated error is strictly below one exactly when $\sum_k r_k^2/(n_k-1)<\infty$. For a fixed budget $n_k=n$ and square-summable retention, the entire path error is bounded by $d(d-1)\sum_k r_k^2/(n-1)$. For example, at $n=57$ and $r_k=1$ the worst-case error is $1-2^{-T}$.
+For countably many steps, the same coupling and the event of ever reporting an off-diagonal cell give the infinite product. Its associated error is strictly below one exactly when $\sum_k r_k^2/(n_k-1)<\infty$. For a fixed budget $n_k=n$ and square-summable retention, the entire path error is bounded by $d(d-1)\sum_k r_k^2/(n-1)$. For example, with $n=57$, full retention ($r_k=1$) gives worst-case error $1-2^{-T}$. Retaining half the coherence at each step gives $r_k=2^{-k}$, starting at $k=1$. Even on the infinite path the error is then at most $\sum_{k\ge1}4^{-k}=1/3$.
 
 ## When every memoryless sampler is distinguishable
 
