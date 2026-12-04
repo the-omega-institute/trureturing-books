@@ -86,7 +86,7 @@ Fix $n\ge1$, an ordering of the coordinates and any rational $n\times n$ matrix 
 :::
 
 ::: {.proof}
-The two axis readings determine the squared norms of the corresponding columns. Substitute the two mixed readings into the residual polynomial on their coordinate plane. If the off-diagonal entry of the symmetric part were nonzero, elimination would give a rational square root of $(1+p^2)(1+q^2)$. The entry therefore vanishes and every slope on that plane passes. The earlier three-slope criterion then applies. At $p=1,q=2$ the product is $10$, and the test uses $n+2\binom n2=n^2$ directions.
+The two axis readings determine the squared norms of the corresponding columns. Substitute the two mixed readings into the residual polynomial on their coordinate plane. If the off-diagonal entry of the symmetric part were nonzero, elimination would give a rational square root of $(1+p^2)(1+q^2)$. The entry therefore vanishes and every slope on that plane passes. The earlier three-slope criterion then applies. At $p=1,q=2$ the product is $10$, and the test uses $n+2\binom n2=n^2$ directions. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-ou-rational-planar-probe-minimum title="Four predetermined directions are necessary and sufficient in the rational plane" lean="D5/S3/Geometry/Orthogonality/RationalHalfFidelityPlanarOptimality.optimality"}
@@ -94,7 +94,7 @@ For any rational $2\times2$ matrix, the residual vanishes at $(1,0),(0,1),(1,1),
 :::
 
 ::: {.proof}
-The preceding theorem supplies four sufficient directions. For three distinct rays, order their representatives $u,v,w$ so that $w$ has nonzero dot product with both $u$ and $v$. In the basis $u,v$, choose a diagonal map $D$ with distinct nonzero rational eigenvalues so that $w\cdot Dw=0$. If $J$ is a planar quarter turn, then $A=(I+J)D$ is invertible. Its residual factors as a constant times $(x\cdot Dx)\det(x,Dx)$. The determinant vanishes at $u,v$ and the dot product vanishes at $w$. At $u+tv$ for $t=1,2,3$ the determinant is nonzero, while the dot product is a quadratic in $t$ with nonzero constant term. At least one of these inputs fails. Every smaller family extends to three distinct rays.
+The preceding theorem supplies four sufficient directions. For three distinct rays, order their representatives $u,v,w$ so that $w$ has nonzero dot product with both $u$ and $v$. In the basis $u,v$, choose a diagonal map $D$ with distinct nonzero rational eigenvalues so that $w\cdot Dw=0$. If $J$ is a planar quarter turn, then $A=(I+J)D$ is invertible. Its residual factors as a constant times $(x\cdot Dx)\det(x,Dx)$. The determinant vanishes at $u,v$ and the dot product vanishes at $w$. At $u+tv$ for $t=1,2,3$ the determinant is nonzero, while the dot product is a quadratic in $t$ with nonzero constant term. At least one of these inputs fails. Every smaller family extends to three distinct rays. The full proof is checked by the Lean kernel.
 :::
 
 `ARGUED` Put $a=A_{ii}, b=A_{jj}, s=A_{ij}+A_{ji}, g=(A^\top A)_{ij}$. After the axes pass, the coefficients of $t,t^2,t^3$ in $F_A(e_i+t e_j)$ are $4as-2g,2(s^2-(a-b)^2),4bs-2g$. Substituting $t=1,2$ gives $s=(-3\pm\sqrt{10})(a-b)$ and $g=(4b-2a)s$. The full residual on this coordinate line is then $4(a-b)s\,t(t-1)(t-2)$. Retaining the negative slope $t=-1$ also eliminates every branch with $a\ne b$.

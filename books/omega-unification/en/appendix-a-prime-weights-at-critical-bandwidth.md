@@ -29,7 +29,7 @@ $$
 
 `ARGUED` Write $Pw=(w_9,w_8)^{\mathsf T}$. The response matrix above gives $Y(w)-Y(Pw)=(4/7)(w_8-w_9)(1,-1)^{\mathsf T}$. The centers are $(4/7)|w_8-w_9|$ apart in each coordinate, so the boxes are disjoint exactly when $2\eta<(4/7)|w_8-w_9|$. When the distance is positive and equals $2\eta$, they meet only at the midpoint of the centers. For error-free readings, $Y_L+Y_R=(6/7)(w_8+w_9)$ and $|Y_L-Y_R|=(4/7)|w_8-w_9|$. Once the window labels are dropped, the unordered readings and these two quantities determine each other.
 
-`ARGUED` Now use the actual zeta zeros under classical RH [@thm-ou-ch03-imported-rh]. The projection $\rho\mapsto\gamma$ can be inverted by $\rho=1/2+i\gamma$ and counts each occurrence with its analytic multiplicity. An even test folds together the conjugate halves, and $\zeta(1/2)\ne0$ excludes ordinate $0$. With the angular-frequency convention $V_{k,c}(s)=\int_{\mathbb R}h_{k,c}(t)e^{-ist}\,dt$, use
+`ARGUED` Now use the actual zeta zeros with their critical-line location from [@thm-ou-ch03-imported-rh]. The projection $\rho\mapsto\gamma$ can be inverted by $\rho=1/2+i\gamma$ and counts each occurrence with its analytic multiplicity. An even test folds together the conjugate halves, and $\zeta(1/2)\ne0$ excludes ordinate $0$. With the angular-frequency convention $V_{k,c}(s)=\int_{\mathbb R}h_{k,c}(t)e^{-ist}\,dt$, use
 
 $$
 \begin{aligned}
