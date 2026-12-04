@@ -162,6 +162,32 @@ $$
 
 `CERT` 取 $H=20$ 时，$512$ 个相邻间距中最小的是第 $453$、$454$ 个高度之间的间距，满足 $0.31043070452<s<0.31043070454$，给出 $d>0.8962177$。再由 $\tau<0.04896728$，若总体读数经核验满足 $M_{20}\le0.01$，则 $p<0.06013$。[增益平均与间距计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342051020) · [完整边际分布的尾质量计算](https://github.com/the-omega-institute/trureturing-experiments/blob/c194e86aaf7e10f6ee4ba2bd1e9bbef14ce5c41b/experiments/ch39-omega-research/replay/native-axis-order/equal-gain-magnitude-mismatch.py)
 
+<a id="ou-marked-swap-lag"></a>
+
+**用随机增益分辨两份相干样本的时延。** `MODEL` 上面的增益扫描统计抽到不同幅值的概率。若要辨认相干样本之间的时延，可在每份样本上把纵坐标模与单位标记 $\chi_\gamma$ 耦合，再丢弃各自的标记寄存器。两份样本从同一制备出发，各有一半权重在正模。令 $p_\gamma$ 为给定正模后的高度概率。两份样本的相位时间为 $s$ 和 $s+Gq$，其中 $q$ 是名义时延。每对样本共用一次增益 $G$，取三次 $[0,4]$ 均匀独立抽样的最小值，独立于路线、制备与标记。仅当两份样本都落在正模且换位测量给出反对称结果才记一次点击。
+
+`ARGUED` 对不同正高度 $\gamma,\mu$，交换两模的振幅有相同的总起始相位，故 $s$ 在干涉项中消去。丢弃标记只留下重叠因子 $K_{\gamma\mu}=|\langle\chi_\gamma,\chi_\mu\rangle|^2$。以全部记录为分母，点击率为
+
+$$
+P(q)=\frac{1-\sum_{\gamma,\mu>0}p_\gamma p_\mu K_{\gamma\mu}\,\phi(q(\gamma-\mu))}{8},
+\qquad \phi(x)=\mathbb E\cos(Gx).
+$$
+
+最小值的密度为 $(3/4)(1-g/4)^2$，积分给出 $\phi(x)=6(y-\sin y)/y^3$，其中 $y=4x$，且 $\phi(0)=1$。对 $y>0$，导数的符号与 $y(2+\cos y)-3\sin y$ 相反。该表达式从零开始，在 $0<y\le3$ 上严格递增，因为其导数为 $4\sin(y/2)[\sin(y/2)-(y/2)\cos(y/2)]>0$。在 $y>3$ 时它至少为 $y-3$。因此只要有一对不同的带权高度的标记不正交，$P(q)$ 就随 $|q|$ 严格递增。若给每个高度各配一条互相正交的标记射线，点击率恒定。
+
+`ARGUED / NUM` 取等权合成谱 $\pm1,\pm2,\pm3$，令高度 $1,3$ 共用标记，高度 $2$ 用正交标记。一段弧的光行时记为 $b$。在坐标时刻 $5b/3$，直达路仍在等待，折路已到转角，两路的固有时为 $5b/3,4b/3$。以 $\pi/(3b)$ 共用标定，名义时延为 $5\pi/9,4\pi/9$。固定 $G=1$ 时，唯一随时延变化的交换项来自高度 $1,3$，而 $\cos(10\pi/9)=\cos(8\pi/9)$，两路精确同报。改用随机增益后，直达减折路的平均点击率为 $[\phi(8\pi/9)-\phi(10\pi/9)]/36$，介于 $0.00065894$ 与 $0.00065895$ 之间。共同终点的固有时都是 $8b/3$，所以终点仍同读。[固有时与速度安排](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
+
+`ARGUED` 对实际全谱，经典 RH 定理 [@thm-ou-ch03-imported-rh] 给出正负纵坐标，取 $p_\gamma=m_\gamma/(Z\gamma^2)$，其中 $m_\gamma$ 为解析重数，$Z=\sum_{\gamma>0}m_\gamma/\gamma^2$。无限多个高度在有限维标记空间内必有一对标记不正交，因此总体点击率可辨认绝对时延。固定 $0<r<1$，令 $k_r(v)=\phi(rv)-\phi(v)$。由计重零点计数律，$\sum_\gamma p_\gamma k_r(q\gamma)\sim (1-r)q\log(1/q)/(4Z)$。其积分常数来自 $\int_0^\infty k_r(v)\,dv/v^2=\pi(1-r)/2$ 和 $\mathbb E G=1$。在成对求和中，用 $k_r(q\gamma)+k_r(q\mu)$ 替换 $k_r(q(\gamma-\mu))$ 的总误差为 $O(q^2\log^4(1/q))$。于是标记的作用是以 $\langle\chi_\gamma,M\chi_\gamma\rangle$ 加权该单和，其中 $M=\sum_\mu p_\mu\chi_\mu\chi_\mu^*$。在固定标记的张成空间上，$M$ 的最小特征值 $\lambda_{\min}$ 为正，因此
+
+$$
+\frac{\lambda_{\min}(1-r)}{16Z}
+\le\liminf_{q\downarrow0}\frac{P(q)-P(rq)}{q\log(1/q)}
+\le\limsup_{q\downarrow0}\frac{P(q)-P(rq)}{q\log(1/q)}
+\le\frac{1-r}{16Z}.
+$$
+
+下界常数依赖标记分配。例如在三维标记空间中，把某个高度以上的标记全放在与有限前缀正交的同一射线上，极限系数就按该尾部的质量缩小。若两个名义时延各偏离至多 $\eta q$ 且 $2\eta<1-r$，单调性保留至少 $P((1-\eta)q)-P((r+\eta)q)$ 的概率差。若每个总体概率的报告还有绝对误差半径 $e$，两个闭报告区间恰在实际概率差大于 $2e$ 时分离。有限样本的抽样误差另计。[计重零点计数](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [有限算例与全谱推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315154145)
+
 ## 三次曝光能否消去随时间漂移的相位零点？ {#ou-exposure-affine-phase-calibration}
 
 `MODEL` 对同一种联络重复制备三次正交折路，首段方向依次取 $+i,-i,+i$，角长均为 $h$，第二段角长相同。设 $\theta=(1-2\lambda)h$。对于曝光时刻 $0,rT,T$，其中 $0<r<1$，仪器的理想单位相位 $z_0,z_1,z_2$ 分别有几何相位 $\theta,-\theta,\theta$，另叠加零点漂移 $\chi(t)$。先让 $\chi(t)=\alpha+vt$，截距和斜率都未知，拟合每个候选联络时均可选取。
@@ -445,6 +471,14 @@ H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
 $$
 [双倍延迟的区间界](#ou-exposure-double-delay)给出 $f<0.00223$。在这个制备模型中，三份成对均值与一份联合均值可恢复全部五个概率，独立抽取偶然得到相同纵坐标的情形也已计入。
 
+<a id="ou-four-sign-shared-draw"></a>
+
+**只记录正负号时，第四次该复用哪一枚？（`MODEL`）** 取同一霍普夫端点的直达弧 $i\to k$ 和折路 $i\to j\to k$。采用 [@thm-ou-ch03-imported-rh]，将带符号纵坐标按重数以 $H_h(\gamma)=h\operatorname{sinc}^2(h\gamma/2)$ 加权，再除以全谱总权 $N$，其中三角窗半宽 $h=2^{-24}$。令 $C(t)=\mathbb E\cos(t\Gamma)$，取 $\log2,\log3$ 右窗沿的消零延迟 $\delta,\tau$。前三次按与纵坐标独立的随机分组抽样，每组独立抽一枚，用同一延迟 $\delta$。第四次用 $\tau$，且复用第一次的抽取。探测器增益 $0<L\le1$ 已知，同一路线的带符号可见度 $g=\pm2\sqrt{w(1-w)}$ 固定，路线符号另经标定。给定抽取和路线，四个符号 $X_i$ 独立，延迟 $t$ 下的条件均值为 $Lg\cos(t\Gamma)$。
+
+`ARGUED` 记 $z=\cos(\delta\Gamma)$、$y=\cos(\tau\Gamma)$，令 $A=\mathbb Ez^2$、$B=\mathbb Ez^3$、$K=\mathbb Ezy$、$J=\mathbb Ez^2y$。四个边缘符号各自公平，而乘积均值 $m_{14}=L^2g^2K$ 给出 $|g|$。令 $p_{ij}$ 为前三次中对应两次同组的概率，$q$ 为三次全同组的概率。可见度非零时，由 $m_{ij}=(Lg)^2 A p_{ij}$（$i,j\le3$）和 $|m_{123}|=|Lg|^3 B q$ 恢复分组。五份概率为 $q$、三项 $p_{ij}-q$ 和 $1-\sum_{i<j\le3}p_{ij}+2q$。又有 $m_{124}=(Lg)^3Jp_{12}$、$m_{134}=(Lg)^3Jp_{13}$，故当且仅当 $p_{12}+p_{13}>0$ 时能辨认非零 $g$ 的符号。若两项都为零，$q=0$，所有奇阶矩消失。若 $g=0$，四符号联合律均匀。
+
+`CERT` 右窗沿上唯一素数幂项移出窗口时，正的平滑项给出两个消零点；$2\delta,3\delta$ 的窗不含素数幂，故 $A>1/2,B>0$。在四个混合频率 $|\tau-\delta|,\tau+\delta,|2\delta-\tau|,2\delta+\tau$ 的窗内用平滑密度的端点界，得到 $1.504686<NK/h<1.504687$ 与 $0.875830<NJ/h<0.875831$。例如在单位可见度下，半数试验仅 $1,2$ 共用，其余独立。两路线的前三符号分布完全相同，四符号分布的总变差距离为 $L^3J/2$。把共用的一对改为 $2,3$，四符号分布也完全相同，$m_{14}$ 仍能读出可见度。固定同一个路线符号，可见度 $3/5$ 且前三次总共用的制备，也与单位可见度下分组质量 $(44,18,18,18,27)/125$ 的制备给出相同前三符号。这里依次列各自独立、三种仅一对共用、三次全共用。第四次加入后，两者的 $m_{14}$ 分别是 $(9/25)L^2K$ 与 $L^2K$。这些是已标定模型中的总体矩。[矩公式与窗口端点证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301812852)
+
 ### 各对零点的比较能否来自同一次联合制备？ {#ou-signed-ordinate-joint-partitions}
 
 `MODEL` 令 $n\ge2$ 个通道具有同一带符号零点高度分布 $\mu$，以 $p_{ij}$ 表示第 $i,j$ 个通道读到不同带符号值的总体概率。若各对通道分别测量，需要判断能否构造一个联合分布，使整个元组同时满足给定的配对概率与边缘分布。对通道位置的任一分割，同块的配对记零，异块的配对记一。记这些向量的凸包为 $P_n$，即用不相等指标表示的团分割多面体。上一小节的模型中，同块通道共用一次抽取，各块独立抽取。这里允许任意联合分布，并按每份记录中带符号读数是否相等来分块。只要一对通道的联合分布在改变延迟时保持固定，三次曝光归一化相位因子的均值实部对延迟取平均便趋于 $1-p_{ij}$。这一恒等式适用于先前三角窗实验的边缘分布，也适用于下文的中心泊松边缘分布。[用三次曝光得到带符号高度的重合信息](#ou-exposure-signed-window)
@@ -482,6 +516,64 @@ $$
 `CERT` 对半宽 $1/2$ 的中心泊松分布，144 位 Arb 区间分离了前 2,049 个按重数编号的正高度。第 2,048 个正高度以外，每个符号的全部遗漏质量小于 $0.009416$，这也给出了单个遗漏值计入重数后的质量上界。程序对每个 $2\le n\le48$ 检验取到最小值的 $k$。至多九个通道时，最小碰撞概率为零。10、24、32 个通道时分别约为 $0.02055831$、$0.17807500$、$0.24130000$。48 个通道时，最小碰撞概率位于 $(0.33449181,0.33449182)$。质量最大的十二个带符号值的边缘质量均严格大于 $s/48$。在全部读数互异的子测度中，它们各占 $s/48$。因此，在最优耦合下，条件于读数全部互异，这十二个值几乎必然各出现一次。[区间复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/f621c1e0b4fa88f7dd34a87ef0de8467692c75b3/experiments/ch39-omega-research/replay/native-axis-order/signed-channel-collision.py)
 
 [返回泊松钟制备。](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+### 对数分辨尺度上的配对原生距离 {#ou-native-paired-critical-smooth-detector}
+
+对[同一零点的 XYZ 与 XYX 标架](appendix-a-native-population-stability.md#ou-native-prime-paired-orbit-tolerance)，令 $D$ 为原生双侧作用下的最小转角距离，$D_I$ 为只用右作用的最小距离。置 $L=\log T$。取任意实径向 Schwartz 函数 $K(z)=k(|z|)$，令其傅里叶支撑在 $\mathbb R^2$ 内充分小的固定球中。对含重数的实际正零点及精确截止，冻结的临界线输入给出
+
+$$
+\mathbb E_T k(LD)
+=\frac{\sqrt2}{\pi L}\int_{\mathbb R} k(|v|)\,dv
++\frac{\sqrt2\log L}{\pi^3L^2}\int_{\mathbb R^2} K(z)\,dz
++o(L^{-2}\log L).
+$$
+
+右作用项来自四个末端四分之一转。距每个中心角偏移 $\delta$ 时，$D_I=\sqrt2|\delta|+O(|\delta|^3)$。周期化轮廓 $k(\sqrt2 L|\delta|)$ 位于 Landau 盒内，因为 $K$ 的一维限制的傅里叶支撑在原支撑的投影内。利用 Schwartz 衰减及长度 $1/L$ 的任意区间的 $O(1/L)$ 质量界，距离误差在期望中代价为 $O(L^{-3})$。记 $a_T=T/(2\pi N(T))$。末端角的素数幂密度为 $1+a_T\log p_3(1-P_{p_3^{-1/2}}(c))$，其中 $P$ 为圆周 Poisson 核。四个四分之一转处的平均只保留四的倍数频率。故 $k(LD_I)$ 的期望等于首项乘以 $1-2a_T\log p_3/(p_3^2-1)$，误差为 $O(L^{-3})$。
+
+为控制两项限制的交集，记 $E=\{d_{UV}\le r,\ c\in J\}$，其中 $J$ 是任意末端区间或区间并。取 $M\asymp L$ 在可用盒内，以 $K_M$ 表示三个次数 $M$ 的归一化 Fejér 核之积。它在半径 $1/(M+1)$ 的立方体内有固定的正质量 $b_0$。令 $E^+=\{d_{UV}\le r+C/(M+1),\ \operatorname{dist}(c,J)\le1/(M+1)\}$。由 $d_{UV}$ 的 Lipschitz 性，$b_0^{-1}1_{E^+}*K_M$ 逐点给出非负上界。其傅里叶支撑在盒内，Haar 积分及每个系数均为 $O(m(E^+))$。修正密度有界，总系数误差为 $O(M^3T^{-3/4}m(E^+))$，故实际零点积分为 $O(m(E^+))$。对相切情形，令 $R=r+C/(M+1)$，在扩大后的每个 $c\in J^+$ 上应用均匀球冠界，得 $m(E^+)\ll\int_{J^+\cap\{|\delta|\ll\sqrt R\}}R^2/(|\delta|+R)\,dc$。
+
+另一项来自配对距离的八个半转相切情形。其余作用的均匀角体积为 $O(r^2)$，故用 $J$ 为整圆的上界得到实际质量 $O((r+1/L)^2)$。按二进半径求和，它们对光滑读数的影响为 $O(L^{-2})$。对一个相切情形，记 $\delta=c-c_0$，目标轴距相应极点的极角为 $\alpha(c)$。其实部为 $O(\delta^2)$，且 $\sin\alpha=|\delta|/\sqrt2+O(|\delta|^3)$。固定 $0<\eta<1/4$，在两侧分别取支撑于 $L^{-1+\eta}\le|\delta|\le L^{-1/2-\eta}$ 的光滑截断 $\chi$，离两端相差固定倍数时取一。对二进半径 $r=2^j/L$，在扩大后的上、下略去区间上积分上述联合界，得到 $O(r^2[1+\eta\log L+j])$。固定 $\eta$ 并取充分大的 $L$ 时，边界扩大 $1/(M+1)$ 至多改变固定倍数。按 Schwartz 权重求和给出 $O((1+\eta\log L)/L^2)$，常数对 $\eta$ 一致。
+
+在 $c_0=0,\pi/2,\pi,3\pi/2$ 处，$V^{-1}$ 的提升分别取 $j,(1+i+j-k)/2,1,(1-i+j+k)/2$。左乘 $\cos(c/2)+i\sin(c/2)$ 再右乘 $\cos(c/2)-k\sin(c/2)$，四处都得到同一形式的目标四元数
+
+$$q=\left(\sin^2(\delta/2),-\tfrac12\sin\delta,\cos^2(\delta/2),\tfrac12\sin\delta\right).$$
+
+对一般的 $w$，乘积按实部在前的顺序具有四个分量
+
+$$
+\begin{aligned}
+(x^2w_0+y^2w_2)+xy(w_3-w_1),&\quad (x^2w_1+y^2w_3)+xy(w_0-w_2),\\
+(x^2w_2+y^2w_0)+xy(w_1-w_3),&\quad (x^2w_3+y^2w_1)+xy(w_2-w_0),
+\end{aligned}
+$$
+
+其中 $x=\cos(c/2)$、$y=\sin(c/2)$。特别地，$ik=-j$ 给出 $w=1$ 时的乘积 $x^2+xyi+y^2j-xyk$。
+
+记其实部为 $h$，单位虚轴为 $\widehat q$。共轭后的两个左轴为 $W_j(a,b)=\cos(a)j+\sin(a)(\sin(b)i-\cos(b)k)$ 与 $W_k(a,b)=W_j(a-\pi/2,b)$。两者绕 $j$ 的极角均匀，给定极角后方位角也均匀。判据 $\left|W\cdot\widehat q\right|\sqrt{1-h^2}\ge\cos(R/2)$ 给出 $|\delta|\ll\sqrt R$，并将 $W$ 限制在以 $\widehat q$ 的两个符号为中心、角半径 $R/2$ 的球冠中。每个球冠内的极角区间长 $O(R)$。当 $\alpha\ge2R$ 时，球面弦长将方位角区间限制在 $O(R/\sin\alpha)$。当 $\alpha<2R$ 时可取整个方位角圆。由此得到上文所用的固定 $c$ 球冠界 $O(R^2/(|\delta|+R))$。
+
+每个目标符号对应两个原像，因为内点极角给出两个 $a$ 值，且各自唯一确定模 $2\pi$ 的方位角参数 $b$。每个原像满足 $a=a_*(c)$、$b=b_*$，其中 $a_*$ 为常数加或减 $\alpha(c)$，$b_*$ 在选定的 $c_0$ 一侧恒定。记 $u=a-a_*(c)$、$v=b-b_*$。局部坐标范围取 $|u|<\alpha/4$、$|v|<v_0$，其中 $v_0>0$ 为固定小常数。同号原像的 $a$ 相隔 $2\alpha$，异号原像分属相反的极点。两条左轴分别要求 $|\cos a|$ 或 $|\sin a|$ 接近一，对应的 $a$ 区间互不相交。其他相切右作用的实部在此远离零。在保留区间中，只用右作用的距离为 $\gg L^{-1+\eta}$。因此减掉只用右作用的读数后，各相切局部轮廓可相加。
+
+在一个坐标范围内，记到带符号的目标轴的球面弦长为 $s$。两个精确恒等式为
+
+$$
+s^2=4\sin^2(u/2)+4\sin\alpha\sin(\alpha\pm u)\sin^2(v/2),\qquad
+4\sin^2(d_{UV}/4)=2(1-\sqrt{1-h^2})+\sqrt{1-h^2}\,s^2 .
+$$
+
+坐标范围外，极角误差至少为 $\alpha/4$，或方位角项给出弦长至少为常数乘 $\alpha$。在坐标范围内，$d_{UV}$ 与 $\sqrt{h^2+u^2+\sin^2\alpha\,v^2}$ 一致可比。置 $z=(2Lu,2L\sin\alpha\,v)$。当 $|z|\le L^{\eta/4}$ 时，$|u|/\alpha$ 与 $|v|$ 均为 $O(L^{-3\eta/4})$，且 $L|h|=O(L^{-2\eta})$。对两个恒等式作带一致余项的正弦展开，得到 $|Ld_{UV}-|z||\ll L^{-\eta/2}(1+|z|)^3$。结合其余坐标范围内的距离比较和 Schwartz 衰减，局部轮廓 $K(z)$ 的误差为 $O_{N,\eta}(L^{-c_1\eta}(1+|z|)^{-N})$，其中 $c_1>0$ 为绝对常数。实际相切次水平集的界给出期望误差 $o(L^{-2}\log L)$。
+
+将局部轮廓在 $(a,b)$ 上周期化。固定 $c$ 的 $(k_1,k_2)$ 系数为
+
+$$
+\frac{\chi(c)e^{-i(k_1 a_*(c)+k_2 b_*)}}{(2\pi)^2\,4L^2\sin\alpha(c)}
+\widehat K\!\left(\frac{k_1}{2L},\frac{k_2}{2L\sin\alpha(c)}\right).
+$$
+
+小支撑使这两个频率在半宽 $M\asymp L$ 的 Landau 盒内，且 $|k_1a_*'(c)|\le M/2$。第三频率 $|n|>M$ 时，相位 $nc+k_1a_*(c)$ 的导数绝对值至少为 $|n|/2$。振幅的 $m$ 阶导数为 $O_m(L^{-2}|\delta|^{-1-m})$。分部积分 $A$ 次后，系数至多为 $O_A(L^{-2}\log L\,|n|^{-A}L^{A(1-\eta)})$。对盒外频率求和为 $O_A(L^{1-A\eta}\log L)$，取充分大的固定 $A$ 即可忽略。盒内利用轮廓的 $L^1$ 范数 $O(L^{-2}\log L)$，Landau 系数误差与密度修正都为 $o(L^{-2}\log L)$。
+
+每个均匀角积分等于 $(2\pi)^{-3}(4L^2)^{-1}\int K\int \chi/\sin\alpha$。末项积分为 $\sqrt2(1/2-2\eta)\log L+O(1)$。四个中心、两侧、两个左半转及四个角原像给出 $L^{-2}\log L$ 的系数 $(1-4\eta)(\sqrt2/\pi^3)\int K$。先取高度极限，再用略去范围的界令 $\eta$ 趋于零，得到 $\mathbb E_T[k(LD)-k(LD_I)]$ 的二阶项。
+
+半径 $\lambda/L$ 的硬区间需要同一傅里叶盒之外的信息。取充分小的固定 $b>0$ 和 $m_L\sim\omega L$，使 $4m_L>M$，对修正后的均匀密度加上 $\pm b\cos(4m_Lc)$。两密度保留盒内全部系数。扰动在四个只用右作用的区间上的积分为 $\sin(4m_Lw_L)/(\pi m_L)$，其中 $w_L=\lambda/(\sqrt2L)+O(L^{-3})$。取 $\sin(2\sqrt2\omega\lambda)\ne0$，两个硬区间计数相差 $1/L$ 同阶。在两个有界密度下，其他作用对计数的影响都至多为 $O(L^{-2}\log L)$。因而盒内数据足以处理上述光滑读数，同尺度的实际零点硬计数仍需更强输入。
 
 ## 下偏差事件与剩余混合能量估计 {#ou-three-clock-residual-mixed-energy}
 

@@ -2,6 +2,16 @@
 
 给定四谱共同的截止点与带符号权重，以总变差归一作为时钟的输入。哪些两拍读数可由同一单调映射实现？若允许探测效率随节点变化，达到给定读数需要多大效率比？
 
+## 由三拍原始读数恢复尺度与谱权 {#ou-three-raw-ticks-common-scale}
+
+`ARGUED` 沿用[第 12.1 节的三个目录点](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)。由 [@thm-ou-ch03-imported-rh] 取通过分界 $9$ 三窗的正零点第 $8359,30419,48067$ 枚，按高度计重数编号，两种制备共用这些确切纵坐标。三拍共用一个单位质量制备，未知尺度 $7200\le A\le8800$，各谱权 $w_i\ge1/5$。刻度、探测器增益和偏置均已校准，报告的是 $F_A(1),F_A(2),F_A(3)$ 的原始值。试取一个尺度，先由第一、第三拍及总质量求权，再用第二拍检验。这里若让平方半径与平方刻度同比缩放，读数不变，故绝对尺度依赖刻度校准。
+
+记 $h_i=(\gamma_i/8000)^2$、$\alpha=(8000/A)^2$、$D(y)=(y+1)(y+4)(y+9)$。比较两个尺度 $\alpha<\beta$ 时，取 $R(y)=\prod_i(y-\alpha h_i)/D(y)$。部分分式展开把其期望写成三拍与总质量的线性组合。在第一组节点上期望为零。在第二组节点上的期望为 $(\beta-\alpha)\sum_i v_i c_i$，其中 $v_i$ 是第二组权重，$c_i=h_i\prod_{k\ne i}(\beta h_i-\alpha h_k)/D(\beta h_i)$。写 $v_i=1/5+u_i$，剩余质量 $2/5$ 的最坏贡献用三个系数的最小值控制。有理区间界在整个尺度先验内给出 $\sum_i v_i c_i$ 的严格正下界，由此排除两个尺度的三拍完全相同。
+
+`CERT` 若每拍报告的绝对误差至多 $10^{-6}$，任何满足先验且落在各报告误差区间内的拟合，与真实制备的各拍差至多 $2\times10^{-6}$。有理区间计算给出 $|\Delta A|\le4.136$ 和 $\max_i|\Delta w_i|\le0.00592$。这里比较同一目录上的两份原始记录，三拍可分别受扰。第 12.1 节固定 $A$ 时的 $877$ 界适用于归一化互易读数。
+
+`ARGUED` 两拍即使可自适应选取也不够。在先验内部保持第一拍不变便固定第二拍的选择，随后可微调尺度，以总质量及两个互异刻度重新解权，权重连续且仍在先验内部。若第二拍重复第一拍，可用任一不同刻度来构造同读。若撤去 $1/5$ 的下限，取 $\alpha=1,\beta=101/100$。这两组实际目录节点严格交错。对六个有序节点 $y_n$，置 $P(y)=\prod_n(y-y_n)$。留数 $D(y_n)/P'(y_n)$ 交替变号且和为零。把正负两部各自归一为一，得到两种尺度的严格正权制备。部分分式给出两制备在平方刻度 $B$ 的原始差与 $BD(-B)/P(-B)$ 成正比，于是前三拍严格相同，第四拍不同。[有理区间与实际目录同读构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7274385592)
+
 ## 固定四谱截止的有序两拍矩像 {#sec-ou-appa-ordered-gravity-clock-derivation}
 
 **手工推导（ARGUED）。** 固定[第十一章四谱共同标定](ch11-induced-gravity-and-dark-energy.md#sec-ch11-uv-cliff-gram)的一组可行有符号测度，零裸项、无隐场、$c=10^{-122}$，节点 $0<X_1<\cdots<X_N=1$（$N\ge3$，$X=Q^2/M_P^2$）及非零权 $w_i$ 均固定。记 $a_i=|w_i|/\sum_j|w_j|$，$S_k=\sum_{i=1}^k a_i$，$S_0=0$，$d=S_{N-1}$。另设单位效率的确定性桥，将归一变差经非减保端 Lipschitz 映射 $y=\phi(X)$ 送到第十二章的径向坐标，$\phi(0)=0,\phi(1)=1$。桥可随目标重选，不预设共同斜率上限。写 $r_i=1-\phi(X_i)$，$f(r)=r/(4-3r)$，前两拍为 $m=\sum_i a_i r_i$、$n=\sum_i a_i f(r_i)$。有 $1\ge r_1\ge\cdots\ge r_{N-1}\ge r_N=0$。任意这样的向量均由保端折线实现。
@@ -57,6 +67,14 @@ $$
 **等时路线的共同符号滤波。** `MODEL` 等时腰部路线的第一步给出 $(9/25,16/25)$ 与 $(16/25,9/25)$，无序读数相同，喉道保真度也同为 $49/50$。将有序份额的第一项 $r$ 校准为每个高度上的正频概率。取 [@thm-ou-ch03-imported-rh] 中的经典 RH 为输入，令频率 $\pm\gamma$ 的权重分别为 $rw_\gamma,(1-r)w_\gamma$，其中 $w_\gamma=m_\gamma/(Z\gamma^2)$，$m_\gamma$ 为解析重数，$Z=\sum_{\gamma>0}m_\gamma/\gamma^2$。对相隔无量纲时滞 $h$ 的两份可重复相干制备，记 $C(h)+iS(h)=\sum_{\gamma>0}w_\gamma e^{i\gamma h}$。对两份制备施加同一个相干滤波器。其成功臂将正、负频振幅分别乘以 $1$ 和 $1/2$，相应的通过概率为 $1$ 和 $1/4$。令 $p_r=r+(1-r)/4$，则绝对频率 $\gamma$ 上未归一化的成功质量为 $p_rw_\gamma$，两条路线的总通过概率分别为 $p_{9/25}=13/25$ 与 $p_{16/25}=73/100$。条件于滤波成功后，各自除以 $p_r$，绝对频率 $\gamma$ 上的质量恢复为 $w_\gamma$。
 
 `ARGUED` 滤波前，两条路线的重叠互为复共轭。固定符号标定，所读的成功输出归一化重叠模平方为 $F_r(h)=C(h)^2+b_r^2S(h)^2$，其中 $b_r=(r-(1-r)/4)/p_r$，故 $b_{9/25}=5/13$、$b_{16/25}=55/73$。共同起始时刻在重叠中抵消。
+
+<a id="ou-unfiltered-three-time-zero-cycle"></a>**滤波前的三时刻环积。** `ARGUED` 沿用同一组谱权，从共同的计时零点相干制备 $x_r(0),x_r(h),x_r(2h)$，模态相位为 $e^{\pm i\gamma t}$。取内积对第二变量线性，则时滞 $t$ 的重叠为 $C(t)+imS(t)$，$m=2r-1$。两个 $m=\pm7/25$ 给出互为共轭的重叠，故全部成对模平方相同。以 $K_{ij}=\langle x_r(ih),x_r(jh)\rangle$ 组成定向环积 $B=K_{01}K_{12}K_{20}$，各制备态的整体相位沿环抵消。小 $h$ 时各重叠非零，因此 $\operatorname{Im}B\ne0$ 也排除了用整体相位把这组三态的 Gram 矩阵化为实矩阵的可能。[重相位的实矩阵判据](lean:D5/S3/Quantum/PureState/BargmannRealRephasing.exists_real_rephasing_iff_triple_products_real)
+
+令 $L=\log(1/h)$。[按重数的零点计数](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)给出 $1-C(h)=O(hL)$、$S(h)=hL^2/(4\pi Z)+O(hL)$。环积虚部的一次项是 $m[2S(h)-S(2h)]$，其余项为 $O(h^2L^4)$。对正纵坐标用黎曼–冯·曼戈尔特公式分部求和，正弦组合给出积分 $\int_0^\infty(2\sin u-\sin(2u))\,du/u^2=2\log 2$，故 $\operatorname{Im}B=m(\log 2)hL/(\pi Z)+O(h)$。充分短的时滞下，两路虚部异号。若直接给这个有向标量加绝对误差，两路在误差半径严格小于 $|\operatorname{Im}B|$ 时分离。若逐条复重叠的误差至多 $\varepsilon$ 且报告值留在单位圆盘内，逐因子替换给出环积误差至多 $3\varepsilon$。
+
+把三态投到固定有限维子空间后，用未归一化重叠组成环积 $B_P$。全谱态的增量范数为 $O(\sqrt{hL})$，除以 $\sqrt{hL}$ 后逐谱坐标趋零，故弱收敛到零。固定有限秩投影将其变为范数收敛，且环积的一次增量之和为实数，于是 $\operatorname{Im}B_P=o(hL)$。若只保留正、负频初始单位态所张成的平面，两路的初态都完整通过。令 $\alpha=\arg(C(h)+iS(h))$，$\beta=\arg(C(2h)+iS(2h))-\alpha$。虚部含因子 $(m^3-m)\sin\alpha\sin\beta\sin(\alpha+\beta)$，从而渐近于 $-2m(1-m^2)[hL^2/(4\pi Z)]^3$，与全谱首项反号。
+
+`NUM` 若改用前两个正纵坐标并重新归一化，$h=1/50$、$r=16/25$ 时，投影前的虚部落在 $(-0.015739266,-0.015739264)$，投影后落在 $(-0.015660052,-0.015660049)$。这个有限谱算例的两个虚部同号。以下成功输出的两时刻功率采用共同符号滤波和条件归一化，并按时滞与标量功率分别计误差。[全谱推导与两点区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7384621541)
 
 `CERT` 仅取首两个正零点纵坐标（两者均为单重），在这两点内将逆平方权重归一化，令 $h=1/100$。差值满足 $0.011013117<F_{16/25}(h)-F_{9/25}(h)<0.011013118$。[前两个纵坐标的区间与单重性](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [两点差值的有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376999584)
 
