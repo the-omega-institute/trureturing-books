@@ -981,16 +981,10 @@ $$
 
 当正零点纵坐标充分大时，两条短腿均为正长，分别是 $\gamma^{-3}$ 和 $\gamma^{-5}$ 阶，长腿是 $\gamma^{-1}$ 阶。两路线共享端点、实际弧长、恒速时长、端点法向乘积、带符号轴量与闭环共轭类。角先闭环位于经线与端点角方向所张的反射固定面，该面全测地且包含 $u$。闭环旋转轴垂直于此面，所以端点轴虚分量恒零。正标量 lift 的精确反对称向量同报又使另一闭环的轴虚分量为零。因此两条闭环对任意 $s_\theta=(\cos\theta,\sin\theta u)$ 的概率严格相同。在同一物理标架内，两虚向量除以 $xg$ 后趋于正交轴，因此完整输运差仍为 $g^2=\gamma^{-4}$ 阶。
 
+另取八分球面路线 $e_3\to e_1$、$e_3\to e_1\to e_2$，长度分别为 $\pi/2$ 和 $\pi$。每路各自拟合固定终端标架时，四个 Fejér 门的每次读数若容许 $1.10975192\times10^{-7}$ 的绝对误差，逐次共报中点便能产生相同的反馈记录。 [测量设置与推导](appendix-g-native-phase-readouts.md#ou-waist-separate-frame-four-gates)
+
 ### 共同物理标架中的相对输运 {#ou-body-waist-double-null-relative}
 
-`ARGUED` 在半径和轴量同时同报的分支，$x/g\to(\sqrt2-1)/24$，$z/g^2\to(2\sqrt2-1)/576$。两虚半径各为 $(\sqrt2/384)g^2+O(g^3)$，方向趋正交。在已登记的共同标架中，两 lift 的夹角为
-$$
-\delta=\arccos\langle q_1,q_3\rangle
-=\frac{\sqrt2 h}{16R}\frac{C_*q}{1-q}g^2+O(g^3)
-=\frac{g^2}{192}+O(g^3).
-$$
-相对闭环 $q_3\bar q_1$ 的标量部是 $\cos\delta$，在两条路线共享的任意标架下保持。它记录两输运之间的关系，而两个单闭环的共轭类在这里相同。若仅能分别调用普通自旋信道，[共同隐藏标架下的单态比较](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-shared-frame-ordinary-pair)给出每条路线各一次调用的精确最优风险，以及每对独立刷新标架时的锐固定错误率预算。
+两条已登记提升的相对角为 $\delta=g^2/192+O(g^3)$。共同标架中的 Hurwitz 探针给出 $\sin\delta$ 阶的概率差，端点轴平面内的参照则仍同报。 [角度展开与探针样本阶](appendix-a-waist-design-corrections.md#ou-waist-double-null-fixed-frame-expansion) 若仅能分别调用普通自旋信道，[共同隐藏标架下的单态比较](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-shared-frame-ordinary-pair)给出每条路线各一次调用的精确最优风险，以及每对独立刷新标架时的锐固定错误率预算。
 
-共同标架已登记时，按上面的角增量作 $e_m\times$ 旋转，得到 $v_1/|v_1|\to-e_z$、$v_3/|v_3|\to e_a$。在 $e_a,e_z$ 坐标同取正号的 Hurwitz 半单位上，翻位前概率差为 $\sin\delta$ 阶。公共翻位率已校准且与 $1/2$ 分离，并取 $0<\rho\le1/4$，最优固定样本阶为 $\Theta(\gamma^8\log(1/\rho))$，下界涵盖任意自适应单位探针。端点轴平面的所有参照在此分支都严格同报。
-
-若实验可运行相对闭环，标量参照比较它与恒等输运，原始稀有失败率分别为零与 $\sin^2\delta=g^4/36864+O(g^5)$。公共独立翻位率 $b_\gamma$ 已校准时，记增益 $c_\gamma=1-2b_\gamma>0$。两观测失败率分别是 $b_\gamma$ 与 $b_\gamma+c_\gamma\sin^2\delta$。当 $0\le b_\gamma<1/2$ 时，$b_\gamma+c_\gamma\sin^2\delta=b_\gamma(1-2\sin^2\delta)+\sin^2\delta$ 与 $b_\gamma+\sin^2\delta$ 一致可比。用两失败率平方根之和作差商的分母，得到 Bernoulli 亲和度亏损为 $c_\gamma^2g^8/(b_\gamma+g^4)$ 阶。因此标量协议需要 $\Theta(c_\gamma^{-2}(\gamma^8+b_\gamma\gamma^{16})\log(1/\rho))$ 报告。若参考标架未知而翻位率同样已校准，虚方向独立的三个原生半单位恢复相对闭环的小虚部，需要 $\Theta(c_\gamma^{-2}\gamma^8\log(1/\rho))$ 报告。$b_\gamma=1/2$ 时，两种情况的全部报告概率均为 $1/2$。
+若实验可运行相对闭环，可用一个比特记录它与恒等输运的标量比较。两种情形的原始稀有失败率分别为零与 $\sin^2\delta=g^4/36864+O(g^5)$。公共独立翻位率 $b_\gamma$ 已校准时，记增益 $c_\gamma=1-2b_\gamma>0$。两观测失败率分别是 $b_\gamma$ 与 $b_\gamma+c_\gamma\sin^2\delta$。当 $0\le b_\gamma<1/2$ 时，$b_\gamma+c_\gamma\sin^2\delta=b_\gamma(1-2\sin^2\delta)+\sin^2\delta$ 与 $b_\gamma+\sin^2\delta$ 一致可比。用两失败率平方根之和作差商的分母，得到 Bernoulli 亲和度亏损为 $c_\gamma^2g^8/(b_\gamma+g^4)$ 阶。因此标量协议需要 $\Theta(c_\gamma^{-2}(\gamma^8+b_\gamma\gamma^{16})\log(1/\rho))$ 报告。若参考标架未知而翻位率同样已校准，虚方向独立的三个原生半单位恢复相对闭环的小虚部，需要 $\Theta(c_\gamma^{-2}\gamma^8\log(1/\rho))$ 报告。$b_\gamma=1/2$ 时，两种情况都只报告公平比特。 若在等长有理路线的三次点击中先保存准确总数，再以概率 $p$ 翻转末位副本，$p=1/4$ 使最小总变差减半。 [测量设置与区间计算](appendix-d-agreement-counts-and-height-reuse.md#ou-waist-count-and-noisy-last-bit)

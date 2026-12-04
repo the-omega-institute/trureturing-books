@@ -201,7 +201,11 @@ $$
 
 `ARGUED` 素数 $3$ 给出极限 $-\pi A\approx-0.3662041$。若用积分归一的平方费耶尔核并取 $0<c<1/\log p$，极限相同，余项为 $O_{p,c}(1/\log T)$。差别来自符号函数的奇次谐波。普通核将第 $m$ 项乘以 $(1-m/(M+1))_+$，其中 $x_+=\max(x,0)$。对下端为 $V$ 的每个倍频程（含截于 $T$ 的末段），在 $p^m$ 处用一致陆道公式，素数项带有 $r^m$ 因子。谐波至多取到 $M$（普通核）或 $2M$（平方核）。给定的 $c$ 使 $p^{m/2}$ 连同对数因子可由 $O_{p,c}(V^{1-\eta})$ 控制，取某一 $\eta>0$ 即可对该段全部谐波求和。由 $\sum_{m\ {\rm odd}}(-1)^{(m-1)/2}r^m/m=\arctan r$ 得主项，乘子的线性损失给出 $D$。令 $n=M+1$、$u_j=(1-|j|/n)_+$。平方核的乘子是归一化自相关 $J_m=\sum_j u_j u_{j-m}/\sum_j u_j^2$。把 $u_j-u_{j-m}$ 写作 $m$ 个一阶差分之和，应用柯西不等式，再代入 $\sum_j(u_{j+1}-u_j)^2=2/n$ 与 $\sum_j u_j^2=(2n^2+1)/(3n)$，得到 $0\le1-J_m\le3m^2/(2(M+1)^2+1)$，因此这一次损失从二阶起算。再按 $b_\gamma$ 分部求和就得到上述两个误差阶。[一致陆道公式，引理 1](https://arxiv.org/abs/math/0405459) · [两个符号噪声模型的钟差推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297275307)
 
-快门的宽度决定哪些谐波进入平均值。若以每次制备的交换总变差衡量辨路能力，局部相位还可用来[擦除最坏有符号差为负的记录](appendix-g-fixed-clock-shutters.md#ou-prime-phase-signed-exchange-shutter)。反过来，固定读数函数并改变两次抽样的相关性，可以从协方差追溯各高度的概率。
+快门的宽度决定哪些谐波进入平均值。取素数 $2$ 的一个固定带宽算例，设 $H=2^{208}$，对 $H<\gamma\le2H$ 的正零点纵坐标按解析重数计数，每次出现的权重为 $2\pi/H$。在相位 $\phi=4\gamma\log2\bmod 2\pi$ 上，未知快门 $f$ 非负，阶数至多 $22$，哈尔均值为一。只用一个固定位置，第一谐波读数可以为零。让同一快门在位移 $0$ 和 $\pi$ 处等量曝光，各通道保持同一复增益和相位原点，先平均按 $e^{i\phi}$ 读出的复数再取模。这样只保留 $f$ 的偶次系数。沿用经典 RH，用尖截断陆道和控制各谐波，再把平均后的快门分解成 $e^{2i\phi}$ 的多项式的模平方。所得 $12\times12$ 托普利茨矩阵给出下界，乘增益与曝光量之前，第一谐波读数的模总大于 $0.00427134$。与同尺度下的未加权计数相比，计数的最坏绝对偏差从约 $0.454$ 降至约 $0.0893$。 [尖截断陆道估计](appendix-c.md#尖截断的陆道和)
+
+在圆腰面上，直路 $e_3\to e_2$ 与折路 $e_3\to e_1\to e_2$ 的端点和计数相同。平行输运把共同初始切向 $e_2$ 分别送到 $-e_3$ 和 $-e_1$，沿 $2e_1+e_3$ 所在直线的平方投影分别为 $1/5$ 和 $4/5$。两路共用快门、探测器、曝光量和参考增益，模型把参考读数的模乘以该投影作为记忆读数的模。曝光量与参考增益模都为一时，每项记忆读数的绝对误差至多为 $0.00128140$ 仍可辨路。若把记忆线改为 $e_1+e_3$ 所在直线，两路的平方投影都是 $1/2$。 [腰面的平行输运](appendix-a-actual-body-transport.md#ou-waist-central-refinement) · [有限维证书与误差单位](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7321716265)
+
+若以每次制备的交换总变差衡量辨路能力，局部相位还可用来[擦除最坏有符号差为负的记录](appendix-g-fixed-clock-shutters.md#ou-prime-phase-signed-exchange-shutter)。在已知的正零点高度上，若最初三个不同高度的概率都为正，比较共用高度与独立重抽所得的正弦、余弦读数，则任一开延迟区间上的精确有向协方差都能[确定各高度的概率](#ou-app-two-axis-weight-recovery)。
 
 ## 有限曝光如何辨认斜时钟的反射负值？ {#ou-tilted-zero-reflection-shutters}
 
@@ -273,9 +277,10 @@ $$
 
 若前三个权重没有共同的正下界，就能找到两列制备，使读数越来越近而概率律仍相距很远。取只占前两个高度、质量分别为 $q,1-q$ 的概率律，其中 $0<q<1/2$。交换两权，所有有向协方差仍相同，因为两点律的协方差块等于 $q(1-q)$ 乘两读数之差向量的外积。将两律各乘 $1-\delta$，分别补上同一份质量为 $\delta$ 且在其余每个高度都为正的尾部。因正弦和余弦有界，两组协方差曲线之差随 $\delta\downarrow0$ 一致趋于零，而两概率律的总变差距离趋于 $1-2q$。 即使单对读数在某一时延失去方向，两个探头共用高度仍可通过正弦方差分辨两路。[盲时延处的定向参照](appendix-d-agreement-counts-and-height-reuse.md#ou-blind-delay-shared-reference)
 
-### 登记高度箱的四次功率 {#ou-registered-height-four-shutters}
+### 登记高度箱的功率读数与素数 2 附近的相位读数 {#ou-registered-height-four-shutters}
 
-绝对高度登记使两组功率读数能区分上升与下降权重。两对交点中点之差还能消去共同的失谐偏置。 [测量条件与误差界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-height-four-shutters-details) 若只问零点是否恰在右端，以及在那里有多少重，可以把[同频的右闭与开带相干相减](appendix-g-fixed-clock-shutters.md#ou-coherent-landau-endpoint-multiplicity)，若取经典 RH，采用上升锥窗并分别制备以上段右端为共同上端的右闭带与开带，在截断配准、端点相位已知且参考场、功率误差、载波失配都满足所引计算的条件时，六项功率便可恢复端点重数。
+绝对高度登记使两组功率读数能区分上升与下降权重。 素数 $2$ 附近的半档偏移提供相位读数。两对交点中点之差还能消去共同的失谐偏置。 [测量条件与误差界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-height-four-shutters-details) 若只问零点是否恰在右端，以及在那里有多少重，可以把[同频的右闭与开带相干相减](appendix-g-fixed-clock-shutters.md#ou-coherent-landau-endpoint-multiplicity)，若取经典 RH，采用上升锥窗并分别制备以上段右端为共同上端的右闭带与开带，在截断配准、端点相位已知且参考场、功率误差、载波失配都满足所引计算的条件时，六项功率便可恢复端点重数。
+
 
 ## 正高度 Li 权的双轴读数 {#ou-app-li-two-axis}
 

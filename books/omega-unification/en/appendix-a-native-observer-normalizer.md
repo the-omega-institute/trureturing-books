@@ -339,3 +339,91 @@ Indeed the high-power multiples number at most $2J$ and their unit-bin count is 
 ### Discarding exceptionally many prime factors {#ou-native-prime-normalizer-large-factor-count}
 
 For fixed $0<\varepsilon<1/2$, put $J=\lceil(1/2+\varepsilon)\log X/\log\log X\rceil$. Integers up to $X$ with at least $J$ distinct prime factors number at most $X( e\sum_{p\le X}p^{-1}/J)^J$, by counting distinct $J$-prime subsets and their multiples. Mertens' estimate makes this $X^{1/2-\varepsilon+o(1)}$. The absolute normalized bound $O(x^{-1/2})$ per divisor then gives $O(x^{-\varepsilon/2})$ for this entire part, even with the large-prime and rational-arc restrictions. The cutoff is on the number of prime factors of the divisor $d$.
+
+### Factoring the fixed-slope packet on the critical line {#ou-native-prime-normalizer-critical-line-factorization}
+
+Keep $A=L^{12}$, the height trim $a=1/L$, and the kernel $K$ with angular transform $2\pi w(-r)$. Use the exact logarithmic packet on the additive lattice
+$$
+ \widetilde K(v)=(1+v/T)^{-1/2}K(T\log(1+v/T)),\qquad
+ X=\lfloor x e^{A/T}\rfloor .
+$$
+Put $M_0=\lfloor\min(x^{1/4},T)/(4L^{18})\rfloor$. Let $F_0$ be the cumulative distribution of a fixed smooth probability density supported in $(1,2)$. Average the cofactor cut of the preceding proof over $M=\lfloor tM_0\rfloor$ with this density. At an integer product $n=mq\ell$ the conditions $m\le M$, $q\le X/(M+1)$ become $m\le tM_0<\lfloor X/q\rfloor$. For $\ell\ge2$ and $n\le X$ their averaged weight is exactly $F_0(\lfloor X/q\rfloor/M_0)-F_0(m/M_0)$. It vanishes unless $m\le2M_0$ and $q\le X/M_0$. For $\ell=1$ in the packet, $(X-mq)/q=O(AM_0/T)<1$, so $\lfloor X/q\rfloor=m$ and the same difference is zero.
+
+The cofactor completion remains valid with this kernel. On its support $\widetilde K(v)=O((1+|v|)^{-1})$, giving the same absolute count of proper prime powers. For the Poisson exclusions, expand in $T\log(1+v/T)-v$ and the amplitude $(1+v/T)^{-1/2}$. At any fixed derivative order the remainder is smaller than any prescribed inverse power of $T$ after sufficiently many terms since $A$ is polylogarithmic. Each explicit transform is a derivative of a polynomial times $w(-r)$, which has the same tail savings outside the height interval and at zero. These bounds justify the reverse Poisson steps and the smooth $\log n$ subtraction. Including the higher powers in the prime factor costs $O(L^{-3})$ by the same split at $y/J$ for $y=x/m$, since the cutoff weight is independent of $\ell$ on each progression.
+
+Write $M(s)=\sum_{m\le2M_0}\mu(m)m^{-s}$ and $P(s)=\sum_{q\le X/M_0}\Lambda(q)q^{-s}$. Let $M_F(s)$ insert $F_0(m/M_0)$ and $P_F(s)$ insert $F_0(\lfloor X/q\rfloor/M_0)$ into the respective polynomials. The separated arithmetic weight has Dirichlet series $\zeta(s)[M(s)P_F(s)-M_F(s)P(s)]$. The Mellin transform of the test is
+$$
+ \frac{x^s}{T}\int K(u)\exp((s-1/2)u/T)\,du .
+$$
+Its value at the zeta pole is negligible by Taylor expansion and the suppressed zero-frequency derivatives. On $s=1/2+it$ it is exactly $(2\pi x^s/T)w(t/T)$. Thus the normalized fixed-slope coefficient is
+$$
+ S_x=-\frac1{2\pi N(T)}\int_{\mathbb R}x^{it}w(t/T)
+ \zeta(1/2+it)[M(s)P_F(s)-M_F(s)P(s)]\,dt+O(L^{-3}).
+$$
+The contour shift uses the rapid decay of the compact smooth test. The error is $o(V_L)$ after pairing with the original $a_m$. The signed estimate for this integral on the exact centers is the remaining step.
+
+#### One common mollifier
+
+On the packet support put $\nu=n/q=m\ell$. The identity $F_0(\lfloor X/q\rfloor/M_0)=F_0(\nu/M_0)$ holds exactly. When $\nu\le2M_0$, $(X-n)/q=O(AM_0/T)<1$, so the floor is $\nu$. Above that bound both weights are one. Summing over $m\mid\nu$ changes the difference to
+$$
+ \sum_{m\mid\nu}\mu(m)(1-F_0(m/M_0))-1_{\nu=1}.
+$$
+This is zero for $\nu\le M_0$. Hence one may use any fixed smooth prime cutoff $g(q/Q)$ with $g=1$ on $[0,1]$, $g=0$ on $[2,\infty)$, taking $Q=x/M_0$. For every $q>Q$ in the packet, $\nu\le M_0e^{A/T}<M_0+1$ and the added coefficient vanishes.
+
+The single mollifier $M_{\rm sm}(s)=\sum_m\mu(m)(1-F_0(m/M_0))m^{-s}$ and the prime polynomial $P_Q(s)=\sum_q\Lambda(q)q^{-s}g(q/Q)$ give the same critical-line pairing with $[\zeta(s)M_{\rm sm}(s)-1]P_Q(s)$ in place of the difference of products. The $-P_Q(s)$ term pairs to zero exactly, since $q\le2x/M_0$ is outside the compact logarithmic packet. One may use $M_0=\lfloor T^{1/2}/(4L^{20})\rfloor$ for every retained center. The same mollifier therefore serves all the original signed azimuth coefficients.
+
+#### A smaller dual range at centers near $T^2$ {#ou-native-prime-normalizer-dual-slopes}
+
+Fix $0\le\delta<1/2$ and $0<\kappa<1/2-\delta$. For the part of the fixed-prime pairing with $T^2/L^4\le x\le T^{2+\delta}$, apply the balanced smooth approximate functional equation to the zeta factor. It gives a direct sum and a dual sum, both with complementary index $\ell\le T^{1/2+\epsilon}$ for fixed sufficiently small $\epsilon>0$. The free phase on the direct side is $t\log(x/(mq\ell))$. On the dual side the saddle is $t_*=2\pi x\ell/(mq)$. In the leading dual sum every reduced slope $\ell/m=a/b$ satisfying
+$$
+ \max(a^2 b,a^3)\le T^{1/2-\delta-\kappa}
+$$
+can be removed with separate error $O_\eta(T^{-\kappa/2+\eta})$ for each fixed $\eta>0$ before pairing with the original $a_m$. Here the sum over common multiples of $a,b$ is taken before applying the bound.
+
+For the functional equation, use the completed-zeta weight
+$$
+ V_s(\ell)=\frac1{2\pi i}\int_{(3)}
+ e^{z^2}\pi^{-z/2}\frac{\Gamma((s+z)/2)}{\Gamma(s/2)}
+ \ell^{-z}\frac{dz}{z}.
+$$
+Shifting this integral with zeta inserted and using the functional equation gives the weights $V_s(\ell)$ and $V_{1-s}(\ell)$. The crossed poles of the completed function contribute exponentially small terms in the supported height range. Stirling gives arbitrarily rapid decay beyond $\ell/\sqrt t\gg1$, including fixed derivatives of these weights with respect to $t$. Smoothly cutting to $T/(2L)\le t\le2T$ costs less than any power of $T^{-1}$ by the Gevrey tails. On the direct side integration by parts removes $|\log(x/(mq\ell))|>T^{-1+\epsilon}$. When $\nu=m\ell\le T^{1/2-\epsilon}$, the mollifier is on its plateau and a negative-line shift in $V_s$ makes $V_s(\nu/m)=1$ to arbitrary power precision. The sum over $m\mid\nu$ then vanishes except at $\nu=1$. That term is outside the compact logarithmic packet.
+
+On the dual side the phase is $t(1+\log(t_*/t))+\pi/4$ by Stirling. Its derivative is $\log(t_*/t)$ and its Hessian at the saddle is $-1/t_*$. The stationary factor is $\sqrt{2\pi t_*}e^{it_*}$ after the Hessian phase cancels $\pi/4$. The leading sum is
+$$
+ -\frac{\sqrt{x}}{N(T)}
+ \sum_{m,q,\ell}\frac{\mu(m)(1-F_0(m/M_0))\Lambda(q)g(qM_0/x)}{mq}
+ e^{it_*} w(t_*/T)V_{1/2-it_*}(\ell).
+$$
+Here a smooth height cutoff is understood and $t_*$ is restricted to $[T/(4L),4T]$. Integrating by parts removes other saddles. Each successive stationary coefficient costs $T^{-1}$ times powers of $L$. The total absolute prefactor after the $\ell$ cutoff is at most $(\sqrt{x}/N(T))T^{1/2+\epsilon}O(L^3)$. Hence the corrections are power-small in the displayed $x$ range for sufficiently small $\epsilon$.
+
+Write $m=br,\ \ell=ar$ with $(a,b)=1$. The phase and height now depend on $a,b,q$ only. For squarefree $b$, the sum over $r$ after factoring out $1/b$ is
+$$
+ \sum_r\frac{\mu(br)}r(1-F_0(br/M_0))V_{1/2-it_*}(ar).
+$$
+Set $R_0=\min(M_0/b,\sqrt{t_*}/a)$. Under RH this is $O_\rho(b^\rho R_0^{-1/2+\rho})$ for $R_0\ge2$ and every fixed $0<\rho<1/2$. To see this, convolve $\mu$ with the indicator of integers supported on the primes of $b$, obtaining $\mu(r)1_{(r,b)=1}$. The RH Mertens estimate bounds its partial sums by $O_\rho(b^\rho u^{1/2+\rho})$, since $\prod_{p\mid b}(1-p^{-1/2-\rho})^{-1}\ll_\rho b^\rho$. Its harmonic series converges to zero by the Euler product. Subtract this zero series and use partial summation. The smooth weight differs from one below $R_0$ by $O_D((r/R_0)^D)$ with corresponding derivative bounds, and has uniformly bounded total variation above $R_0$. These follow from the plateau of $F_0$, shifting $V_s$ left and right, and Gaussian suppression of the distant gamma poles. If $b$ is not squarefree, every summand is zero.
+
+For $a\in[U,2U)$, $b\in[B,2B)$, one has $R_0\gg T^{1/2}/(L^{20}\max(U,B))$. The sum over $a$ costs $O(U)$, the harmonic sum over $b$ is $O(1)$, and $\sum_q\Lambda(q)/q=O(L^2)$ on the finite support. The full bound for the block is therefore
+$$
+ T^{\delta/2-1/4+o(1)}(U\sqrt B+U^{3/2}).
+$$
+A block meeting the excluded set satisfies $U^2 B,U^3\le T^{1/2-\delta-\kappa}$; summing over the $O(L^2)$ blocks proves the claim. The signed pairing of the surviving slopes and direct terms is the remaining estimate.
+
+On dyadic prime blocks $q\asymp P$, write $Y=xa/(bP)=P^\beta$. Put $e(y)=e^{2\pi i y}$. If $1/2\le\beta\le7/6$, Vaughan's identity and second derivatives bound each subinterval sum of $\Lambda(q)e(xa/(bq))$ by $P^{1-\eta_2(\beta)+o(1)}$, where
+$$
+ \eta_2(\beta)=
+ \begin{cases}
+  \beta/10 & 1/2\le\beta\le5/7,\\
+  (2-\beta)/18 & 5/7\le\beta\le7/8,\\
+  (6-5\beta)/26 & 7/8\le\beta\le7/6 .
+ \end{cases}
+$$
+Take Vaughan's two cutoffs to be $P^v$ and the differencing length to be $P^h$, with a sufficiently small constant factor in the latter. The Type I phase is $C/(mn)$, $C=xa/b$, and its second derivative in $n$ is of size $Y/(P/m)^2$. For Type II first use Cauchy–Schwarz in a block $m\asymp M$ and difference with shift $j$ in $n\asymp N$, where $MN\asymp P$. The second derivative of $(C/m)(1/(n+j)-1/n)$ has size $(Yj/N)/M^2$. Summing the derivative-test bounds gives the five savings
+$$
+ 1-2v-\beta/2,\quad \beta/2,\quad h/2,\quad
+ (1+v-\beta-h)/4,\quad(v+\beta+h-1)/4.
+$$
+On the three $\beta$ intervals take respectively $(v,h)=((5-3\beta)/10,(5-3\beta)/10)$, $((4-2\beta)/9,1-\beta)$ and $((5-2\beta)/13,(6-5\beta)/13)$. Their minima give $\eta_2$.
+
+For $15/14\le\beta<3/2$, third derivatives give saving $\eta_3(\beta)=(3-2\beta)/24$. A phase with third derivative of size $Z/N^3$ on an interval of length at most $N$ has sum $O(N^{1/2}Z^{1/6}+NZ^{-1/6})$, by differencing and the second derivative test. In Type I use $Z=Y$ and $N=P/m$, which gives savings $1/2-v-\beta/6$ and $\beta/6$. In the differenced Type II sum use length $M$ and $Z=Yj/N$, giving $h/2$, $(1+2v-\beta-h)/12$ and $(v+\beta+h-1)/12$. The choice $v=3/8-\beta/12$, $h=1/4-\beta/6$ gives $\eta_3$.
+
+For a contributing block with $P=T^s$, the saddle condition gives $\beta=1/s+O(\log L/L)$. The original amplitude in $q$, after removing $1/(bq)$, has sup norm and total variation bounded by the harmonic Möbius bound above, up to powers of $L$. This follows by the same Mellin shifts after one scaled height derivative, since the derivative of the constant term vanishes. Partial summation gains the prime saving without altering the cofactor or azimuth weights. For $T^{29/30}\le q\le T^{31/30}$ the saving in $T$ is at least $2/65-o(1)$ by $\eta_2$. For any fixed $0<\sigma\le1/6$ and $q\ge T^{2/3+\sigma}$ it is at least $\sigma/8-o(1)$, using $\eta_3$ up to $s=14/15$ and $\eta_2$ above it. A gain $T^{-d+o(1)}$ enlarges the excluded slope range to $\max(a^2b,a^3)\le T^{1/2-\delta+2d-\kappa}$ by the same dyadic estimate. All common multiples stay in the amplitude.

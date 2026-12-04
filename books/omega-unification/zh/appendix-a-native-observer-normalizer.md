@@ -337,3 +337,91 @@ $$
 ### 去除素因子数特别多的因子 {#ou-native-prime-normalizer-large-factor-count}
 
 固定 $0<\varepsilon<1/2$，令 $J=\lceil(1/2+\varepsilon)\log X/\log\log X\rceil$。数出由 $J$ 个互异素数组成的子集及其倍数，得到不超过 $X$ 且至少含 $J$ 个互异素因子的整数至多有 $X(e\sum_{p\le X}p^{-1}/J)^J$ 个。Mertens 估计给出 $X^{1/2-\varepsilon+o(1)}$。由每个因子的归一化绝对贡献为 $O(x^{-1/2})$，这部分合计为 $O(x^{-\varepsilon/2})$。大素因子和窄有理邻域限制均可保留。这里截断的是因子 $d$ 的素因子个数。
+
+### 在临界线上分解固定斜率素数窗 {#ou-native-prime-normalizer-critical-line-factorization}
+
+保留 $A=L^{12}$、起始高度 $a=1/L$ 及角频率变换为 $2\pi w(-r)$ 的核 $K$。在加法格上用精确的对数窗
+$$
+ \widetilde K(v)=(1+v/T)^{-1/2}K(T\log(1+v/T)),\qquad
+ X=\lfloor x e^{A/T}\rfloor .
+$$
+令 $M_0=\lfloor\min(x^{1/4},T)/(4L^{18})\rfloor$。取支撑于 $(1,2)$ 的固定光滑概率密度，其累积分布为 $F_0$。按这一密度对上节的余因子截断 $M=\lfloor tM_0\rfloor$ 平均。对整数乘积 $n=mq\ell$，条件 $m\le M$、$q\le X/(M+1)$ 等价于 $m\le tM_0<\lfloor X/q\rfloor$。若 $\ell\ge2$ 且 $n\le X$，平均权重恰为 $F_0(\lfloor X/q\rfloor/M_0)-F_0(m/M_0)$，只有 $m\le2M_0$、$q\le X/M_0$ 时才可能非零。若窗内 $\ell=1$，则 $(X-mq)/q=O(AM_0/T)<1$，故 $\lfloor X/q\rfloor=m$，同一权重差为零。
+
+补全余因子截断的证明对这个核仍成立。支撑内 $\widetilde K(v)=O((1+|v|)^{-1})$，所以完全幂的绝对计数照用。为验证 Poisson 尾界，在 $T\log(1+v/T)-v$ 及振幅 $(1+v/T)^{-1/2}$ 中作 Taylor 展开。由于 $A$ 为多对数尺度，对任意固定求导阶数，取足够长的展开即得小于指定负幂的余项。显式项的变换是多项式乘 $w(-r)$ 的导数，故高度区间外及零频率仍有同样节省，允许逆用 Poisson 并减去光滑的 $\log n$ 项。在素数因子中补入完全幂的代价为 $O(L^{-3})$，因为每条等差数列上的截断权重与 $\ell$ 无关，可沿用 $y=x/m$ 处以 $y/J$ 分割完全幂的估计。
+
+记 $M(s)=\sum_{m\le2M_0}\mu(m)m^{-s}$、$P(s)=\sum_{q\le X/M_0}\Lambda(q)q^{-s}$。分别在相应多项式中插入 $F_0(m/M_0)$ 和 $F_0(\lfloor X/q\rfloor/M_0)$，得到 $M_F(s)$、$P_F(s)$。分离后的算术权重，其 Dirichlet 级数为 $\zeta(s)[M(s)P_F(s)-M_F(s)P(s)]$。测试函数的 Mellin 变换为
+$$
+ \frac{x^s}{T}\int K(u)\exp((s-1/2)u/T)\,du .
+$$
+利用 Taylor 展开与受抑制的零频导数，知 zeta 极点处的值可忽略。在 $s=1/2+it$ 上恰为 $(2\pi x^s/T)w(t/T)$，所以固定斜率系数为
+$$
+ S_x=-\frac1{2\pi N(T)}\int_{\mathbb R}x^{it}w(t/T)
+ \zeta(1/2+it)[M(s)P_F(s)-M_F(s)P(s)]\,dt+O(L^{-3}).
+$$
+紧支撑光滑测试的快速衰减允许移动积分线。与原系数 $a_m$ 配对后，余项为 $o(V_L)$。剩下的是在精确保留中心上证明该积分的带符号估计。
+
+#### 共用一个莫比乌斯多项式
+
+在窗内令 $\nu=n/q=m\ell$。恒有 $F_0(\lfloor X/q\rfloor/M_0)=F_0(\nu/M_0)$。当 $\nu\le2M_0$ 时，$(X-n)/q=O(AM_0/T)<1$，故取整后为 $\nu$。超过此界时两个权重均为一。对 $m\mid\nu$ 求和，权重差化为
+$$
+ \sum_{m\mid\nu}\mu(m)(1-F_0(m/M_0))-1_{\nu=1}.
+$$
+当 $\nu\le M_0$ 时为零。因此可以使用任一固定光滑截断 $g(q/Q)$，其中 $g$ 在 $[0,1]$ 上为一、在 $[2,\infty)$ 上为零，并取 $Q=x/M_0$。若窗中的 $q>Q$，则 $\nu\le M_0e^{A/T}<M_0+1$，补入的系数为零。
+
+令 $M_{\rm sm}(s)=\sum_m\mu(m)(1-F_0(m/M_0))m^{-s}$、$P_Q(s)=\sum_q\Lambda(q)q^{-s}g(q/Q)$。临界线积分中的多项式乘积之差可换为 $[\zeta(s)M_{\rm sm}(s)-1]P_Q(s)$。其中 $-P_Q(s)$ 的配对精确为零，因为 $q\le2x/M_0$ 落在紧对数窗外。所有保留中心均可取 $M_0=\lfloor T^{1/2}/(4L^{20})\rfloor$，从而共用一个莫比乌斯多项式，保留原有方位系数。
+
+#### 接近 $T^2$ 的中心可缩小对偶斜率范围 {#ou-native-prime-normalizer-dual-slopes}
+
+固定 $0\le\delta<1/2$ 和 $0<\kappa<1/2-\delta$。在定素数配对的 $T^2/L^4\le x\le T^{2+\delta}$ 部分，对 zeta 因子使用平衡的光滑近似函数方程。所得直接和与对偶和都可把补指标限制在 $\ell\le T^{1/2+\epsilon}$，其中 $\epsilon>0$ 固定且充分小。直接和的相位为 $t\log(x/(mq\ell))$，对偶和的驻点为 $t_*=2\pi x\ell/(mq)$。在对偶主项中，每个满足
+$$
+ \max(a^2 b,a^3)\le T^{1/2-\delta-\kappa}
+$$
+的既约斜率 $\ell/m=a/b$ 都可以截去。在乘原有系数 $a_m$ 之前，截去部分的总误差对任意固定 $\eta>0$ 为 $O_\eta(T^{-\kappa/2+\eta})$。估计时先求 $a,b$ 的公共倍数之和。
+
+函数方程的权重取为
+$$
+ V_s(\ell)=\frac1{2\pi i}\int_{(3)}
+ e^{z^2}\pi^{-z/2}\frac{\Gamma((s+z)/2)}{\Gamma(s/2)}
+ \ell^{-z}\frac{dz}{z}.
+$$
+在完成 zeta 函数插入后移线，再用函数方程得到权重 $V_s(\ell)$ 和 $V_{1-s}(\ell)$。跨过的完成函数极点在所用高度区间产生指数小的项。由 Stirling 公式，$\ell/\sqrt t$ 大时权重及其任意固定阶 $t$ 导数均快速衰减。利用 Gevrey 尾界，光滑限制到 $T/(2L)\le t\le2T$ 的代价小于 $T^{-1}$ 的任意固定次幂。直接和中，分部积分可去掉 $|\log(x/(mq\ell))|>T^{-1+\epsilon}$ 的部分。当 $\nu=m\ell\le T^{1/2-\epsilon}$ 时，Möbius 截断权重等于一。对 $V_s$ 向左移线给出 $V_s(\nu/m)=1$ 加任意固定幂次精度的误差。于是按 $m\mid\nu$ 求和仅保留 $\nu=1$，该项位于紧支撑对数窗以外。
+
+对偶侧的 Stirling 相位为 $t(1+\log(t_*/t))+\pi/4$，其导数为 $\log(t_*/t)$，驻点处二阶导数为 $-1/t_*$。Hessian 相位与 $\pi/4$ 抵消，留下驻相因子 $\sqrt{2\pi t_*}e^{it_*}$。主项为
+$$
+ -\frac{\sqrt{x}}{N(T)}
+ \sum_{m,q,\ell}\frac{\mu(m)(1-F_0(m/M_0))\Lambda(q)g(qM_0/x)}{mq}
+ e^{it_*} w(t_*/T)V_{1/2-it_*}(\ell).
+$$
+这里包含光滑的高度截断，并限制 $t_*\in[T/(4L),4T]$。其余项由非驻相分部积分去掉。每个后续驻相系数额外带有 $T^{-1}$ 乘以 $L$ 的固定次幂。截断 $\ell$ 后，绝对前因子至多为 $(\sqrt{x}/N(T))T^{1/2+\epsilon}O(L^3)$。故在上述 $x$ 范围取充分小的 $\epsilon$ 时，修正项有幂次节省。
+
+写 $m=br,\ \ell=ar$，且 $(a,b)=1$。相位和高度只依赖 $a,b,q$。若 $b$ 无平方因子，提出 $1/b$ 后，$r$ 和为
+$$
+ \sum_r\frac{\mu(br)}r(1-F_0(br/M_0))V_{1/2-it_*}(ar).
+$$
+令 $R_0=\min(M_0/b,\sqrt{t_*}/a)$。在 RH 下，若 $R_0\ge2$，上式对每个固定 $0<\rho<1/2$ 为 $O_\rho(b^\rho R_0^{-1/2+\rho})$。将 $\mu$ 与仅由 $b$ 的素因子生成的整数之示性函数卷积，得到 $\mu(r)1_{(r,b)=1}$。RH 的 Mertens 界及 $\prod_{p\mid b}(1-p^{-1/2-\rho})^{-1}\ll_\rho b^\rho$ 给出部分和界 $O_\rho(b^\rho u^{1/2+\rho})$，其调和级数由 Euler 乘积收敛到零。减去这个零级数后作分部求和。光滑权重在 $R_0$ 以下与一相差 $O_D((r/R_0)^D)$ 并具有相应的导数界，在 $R_0$ 以上的总变差一致有界。这些性质来自 $F_0$ 的常值区间、$V_s$ 的左右移线和高斯因子对远处 Gamma 极点的抑制。若 $b$ 含平方因子，各项均为零。
+
+对 $a\in[U,2U)$、$b\in[B,2B)$，有 $R_0\gg T^{1/2}/(L^{20}\max(U,B))$。$a$ 的计数为 $O(U)$，$b$ 的调和和为 $O(1)$，在有限支撑上 $\sum_q\Lambda(q)/q=O(L^2)$。因此每块的总界为
+$$
+ T^{\delta/2-1/4+o(1)}(U\sqrt B+U^{3/2}).
+$$
+凡与截去集合相交的块都满足 $U^2 B,U^3\le T^{1/2-\delta-\kappa}$，求和至多 $O(L^2)$ 块即得所述界。保留的对偶斜率与直接项的带符号配对仍需估计。
+
+在 $q\asymp P$ 的倍增区间上，写 $Y=xa/(bP)=P^\beta$，令 $e(y)=e^{2\pi i y}$。若 $1/2\le\beta\le7/6$，Vaughan 恒等式与二阶导数界把任意子区间中 $\Lambda(q)e(xa/(bq))$ 的和控制为 $P^{1-\eta_2(\beta)+o(1)}$，其中
+$$
+ \eta_2(\beta)=
+ \begin{cases}
+  \beta/10 & 1/2\le\beta\le5/7,\\
+  (2-\beta)/18 & 5/7\le\beta\le7/8,\\
+  (6-5\beta)/26 & 7/8\le\beta\le7/6 .
+ \end{cases}
+$$
+将 Vaughan 的两个截断取为 $P^v$，差分长度取为 $P^h$ 的充分小固定倍数。第一类和的相位为 $C/(mn)$，其中 $C=xa/b$，对 $n$ 的二阶导数量级为 $Y/(P/m)^2$。第二类和先在 $m\asymp M$ 中用柯西不等式，再在 $n\asymp N$ 中按差分步长 $j$ 展开，其中 $MN\asymp P$。相位 $(C/m)(1/(n+j)-1/n)$ 的二阶导数量级为 $(Yj/N)/M^2$。求和得到五个幂次节省
+$$
+ 1-2v-\beta/2,\quad \beta/2,\quad h/2,\quad
+ (1+v-\beta-h)/4,\quad(v+\beta+h-1)/4.
+$$
+在三个 $\beta$ 区间分别取 $(v,h)=((5-3\beta)/10,(5-3\beta)/10)$、$((4-2\beta)/9,1-\beta)$ 和 $((5-2\beta)/13,(6-5\beta)/13)$，其最小值给出 $\eta_2$。
+
+对 $15/14\le\beta<3/2$，三阶导数给出节省 $\eta_3(\beta)=(3-2\beta)/24$。在长度至多为 $N$ 的区间上，若相位三阶导数量级为 $Z/N^3$，差分和二阶导数界给出 $O(N^{1/2}Z^{1/6}+NZ^{-1/6})$。第一类和取 $Z=Y$、$N=P/m$，给出 $1/2-v-\beta/6$ 与 $\beta/6$。第二类差分和取长度 $M$、$Z=Yj/N$，得 $h/2$、$(1+2v-\beta-h)/12$ 与 $(v+\beta+h-1)/12$。取 $v=3/8-\beta/12$、$h=1/4-\beta/6$ 得到 $\eta_3$。
+
+有贡献的区间写作 $P=T^s$ 时，驻点条件给出 $\beta=1/s+O(\log L/L)$。提出 $1/(bq)$ 后，原 $q$ 权重的上界和总变差都受上述 Möbius 调和界控制，另乘 $L$ 的固定次幂。对高度取一次缩放导数后可用同一组 Mellin 移线，因为常数项的导数为零。作分部求和可获得素数和的节省，并保留原余因子与方位角权重。在 $T^{29/30}\le q\le T^{31/30}$ 上，$\eta_2$ 给出关于 $T$ 至少 $2/65-o(1)$ 的节省。对任意固定 $0<\sigma\le1/6$，在 $q\ge T^{2/3+\sigma}$ 上，$s$ 至多为 $14/15$ 时用 $\eta_3$，以上用 $\eta_2$，给出至少 $\sigma/8-o(1)$。若节省为 $T^{-d+o(1)}$，同样的倍增估计便把截去的斜率范围扩为 $\max(a^2b,a^3)\le T^{1/2-\delta+2d-\kappa}$。所有公共倍数仍计入权重。

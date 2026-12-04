@@ -3788,6 +3788,321 @@ def verify_two_cuts():
     verify()
 
 
+def verify_axis_height():
+    from fractions import Fraction as F
+    from math import gcd, isqrt
+    def best_cuts(bounds):
+        limit=max(bounds)
+        candidates=[]
+        for m in range(2,isqrt(limit)+1):
+            for n in range(1,m):
+                if (m-n)%2==0 or gcd(m,n)>1:
+                    continue
+                leg1,leg2=m*m-n*n,2*m*n
+                q, p=leg1+leg2,abs(leg1-leg2)
+                if q>limit:
+                    continue
+                candidates.append((F(p,q),q,m*m+n*n))
+        candidates.sort()
+        for bound in bounds:
+            for c,q,s in candidates:
+                if q>bound:
+                    continue
+                p=c.numerator
+                assert c.denominator==q and 2*s*s==p*p+q*q
+                residual=q*q-p*p
+                # Order both transverse coordinates to avoid checking a pair twice.
+                for y in range(isqrt(residual//2)+1):
+                    z=isqrt(residual-y*y)
+                    if y*y+z*z!=residual:
+                        continue
+                    assert (y+z)%2==0
+                    first=(p,y,z)
+                    second=(s,(y+z)//2,(z-y)//2)
+                    assert sum(a*a for a in first)==sum(a*a for a in second)==q*q
+                    yield bound,q,first,second
+                    break
+                else:
+                    continue
+                break
+            else:
+                yield bound,1,(1,0,0),(1,0,0)
+
+
+    def verify_axes():
+        for bound,q,first,second in best_cuts((48,49,128,256,512,1024,4096,16384)):
+            c,d=F(first[0],q),F(second[0],q)
+            assert (1+c*c)/2==d*d
+            print('axis height',bound,'q',q,'first',first,'second',second,'e',float(1-c*c))
+
+
+    verify_axes()
+
+
+def verify_two_cycle_power():
+    from flint import acb
+
+    with ctx.workprec(192):
+        edge=(arb(16385)/16384)**4096
+        def H(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        reference=acb.integral(lambda g,analytic:H(g),1,edge).real/(edge-1)
+        def trials(p,q):
+            # Use the Hellinger deficit in noncancelling rationalized form.
+            deficit=(p-q)**2/2*(1/(p.sqrt()+q.sqrt())**2
+                                  +1/((1-p).sqrt()+(1-q).sqrt())**2)
+            log_affinity=(-deficit).log1p()
+            d=arb(1)/20
+            lower=((4*d*(1-d)).log()/(2*log_affinity)).ceil().unique_fmpz()
+            upper=((2*d).log()/log_affinity).ceil().unique_fmpz()
+            assert lower is not None and upper is not None
+            return lower,upper
+        for X in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass+=n*w
+                weighted+=n*w*H(arb(n)/X)
+            target=weighted/mass
+            t=(1+2*target)/4
+            ts=(1+2*reference)/4
+            threshold=(ts-t)/(ts+t)
+            assert 0 < threshold < arb(18769)/18720-1
+            print('differential relative-gain tolerance',X,threshold.str(14))
+            for den,num,A,B in ((49,31,9,5),(49,31,16,0),(137,7,16,0)):
+                e=1-(arb(num)/den)**2
+                p=e*(B+(A-B)*t)/16
+                q=e*(B+(A-B)*ts)/16
+                lower,upper=trials(p,q)
+                assert p<q
+                print('return power',X,den,A,B,'rates',p.str(15),q.str(15),
+                      'signed gap',(p-q).str(13),'necessary/sufficient at .05',lower,upper)
+            for n,d,num,den in ((1440,2401,900,1861),(18720,18769,11700,11749)):
+                eta=arb(n)/d
+                assert (5*eta/(8-3*eta)-arb(num)/den).contains(0)
+                assert eta*(1-t)/(1-eta*t)>arb(num)/den
+            no_loss_lower,no_loss_upper=trials(t,ts)
+            print('direct four-sign benchmark',X,no_loss_lower,no_loss_upper)
+
+
+def verify_native_cycles():
+    from fractions import Fraction as F
+    from itertools import product
+    from collections import Counter
+    def mul(p, q):
+        a,b,c,d=p
+        w,x,y,z=q
+        return (a*w-b*x-c*y-d*z, a*x+b*w+c*z-d*y,
+                a*y-b*z+c*w+d*x, a*z+b*y-c*x+d*w)
+
+
+    def conj(q):
+        return (q[0],-q[1],-q[2],-q[3])
+
+
+    def dot(p,q):
+        return sum(a*b for a,b in zip(p,q))
+
+
+    def verify_native_word():
+        signs=list(product((1,-1),repeat=3))
+        H=[tuple(F(x,2) for x in (1,*t)) for t in signs]
+        one=(F(1),F(0),F(0),F(0))
+        # Pick the first native word with left pure coordinate and right nonreal scalar-half rotor.
+        for a,b in product(range(8),repeat=2):
+            L=mul(H[a],H[b])
+            if L[0]==0:
+                break
+        R=mul(H[0],H[0])
+        assert abs(R[0])==F(1,2)
+        def apply(q):
+            return mul(mul(L,q),conj(R))
+        q1=apply(one)
+        q2=apply(q1)
+        q4=apply(apply(q2))
+        c=dot(q1,q2)
+        b4=dot(q2,q4)
+        assert dot(q1,q4)==0 and abs(c)==abs(b4)==F(1,2)
+        # Residual of q4 after removing the components along q1 and q2.
+        v=tuple(x-b4*(z-c*y)/(1-c*c) for x,y,z in zip(q4,q1,q2))
+        assert dot(v,q1)==dot(v,q2)==0 and dot(v,v)==F(2,3)
+        assert dot(v,q4)**2/dot(v,v)==F(2,3)
+        print('native left pair indices, in + then - lexicographic order',a,b,'right',0,0)
+        print('word rotors',tuple(map(str,L)),tuple(map(str,R)))
+        for name,vector in [('q1',q1),('q2',q2),('q4',q4),('analyzer ray',v)]:
+            print(name,' '.join(map(str,vector)))
+        print('return-bit probabilities 0 0 0',F(2,3))
+
+
+
+    def verify_orbits():
+        H=[tuple(F(x,2) for x in (1,*s)) for s in product((1,-1),repeat=3)]
+        one=(F(1),F(0),F(0),F(0))
+        word=Counter(mul(L,R) for L,R in product(H,repeat=2))
+        def strength(L,R,q):
+            states=[q]
+            for _ in range(4):
+                states.append(mul(mul(L,states[-1]),conj(R)))
+            q1,q2,q4=states[1],states[2],states[4]
+            norm=dot(q,q)
+            x,y,z=dot(q1,q2)/norm,dot(q2,q4)/norm,dot(q1,q4)/norm
+            if abs(x)==1:
+                return 1-z*z
+            return 1-(z*z+y*y-2*x*y*z)/(1-x*x)
+        counts=Counter()
+        for L,w1 in word.items():
+            for R,w2 in word.items():
+                counts[strength(L,R,one)]+=w1*w2
+        assert set(counts)=={0,F(2,3)} and sum(counts.values())==4096
+        print('native words, unit-seed null probability',sorted(counts.items()))
+        L,R=mul(H[0],H[1]),mul(H[0],H[0])
+        C,A=1,0
+        for _ in range(6):
+            C,A=3*C+4*A,2*C+3*A
+            q=tuple(map(F,(A,0,0,A+C)))
+            S=dot(q,q)
+            value=strength(L,R,q)
+            assert F(3,4)-value==1/(16*S*S-4)
+            print('native word seed',int(A),int(A+C),'squared norm',S,'positive',value)
+
+
+
+    def verify_integral():
+        H=[(1,*v) for v in product((1,-1),repeat=3)]
+        def push(L,R,state):
+            raw=mul(mul(L,state),conj(R))
+            assert all(q%4==0 for q in raw)
+            return tuple(q//4 for q in raw)
+        for seed in [(1,0,1,0),(2,5,2,5),(12,29,12,29)]:
+            from math import gcd
+            S=dot(seed,seed)
+            assert S%4==2 and gcd(*seed)==1
+            for L,R in product(H,repeat=2):
+                out=push(L,R,seed)
+                assert dot(out,out)==S and gcd(*out)==1
+            record=[seed]
+            for _ in range(4):
+                q=push(H[1],H[0],record[-1])
+                q=push(H[0],H[0],q)
+                assert dot(q,q)==S and gcd(*q)==1
+                record.append(q)
+            q1,q2,q4=record[1],record[2],record[4]
+            if S==2:
+                analyzer=(1,1,3,-1)
+                assert dot(analyzer,q1)==dot(analyzer,q2)==0
+                value=F(dot(analyzer,q4)**2,S*dot(analyzer,analyzer))
+                assert value==F(2,3)
+            else:
+                c=F(dot(q1,q2),S)
+                assert abs(c)==F(1,S) and dot(q1,q4)==0
+                value=1-F(dot(q2,q4)**2,S**2)/(1-c*c)
+                assert F(3,4)-value==F(1,4*(S*S-1))
+            print('integrally admitted seed',seed,'S',S,'two-cycle positive',value)
+
+
+
+    verify_native_word()
+    verify_orbits()
+    verify_integral()
+
+
+def verify_native_cycle_prime():
+    from flint import acb
+
+    with ctx.workprec(144):
+        edge=(arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        flat=acb.integral(lambda g,analytic:mark(g),1,edge).real/(edge-1)
+        for scale in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(scale,floor_certified(scale*edge)):
+                mass+=n*w
+                weighted+=n*w*mark(arb(n)/scale)
+            mean=weighted/mass
+            for size,strength in ((2,arb(2)/3),(58,arb(2522)/3363)):
+                prime=strength*(1+2*mean)/4
+                smooth=strength*(1+2*flat)/4
+                assert prime<smooth and (prime-smooth-strength*(mean-flat)/2).contains(0)
+                print('native two-letter frame',scale,size,prime.str(15),smooth.str(15),
+                      'gap',(prime-smooth).str(13))
+
+
+def verify_binomial_exposure():
+    from flint import acb
+    def binomial_tail(total, cut, prob, tolerance):
+        """Sum from cut up, enclosing the omitted upper tail by a geometric tail."""
+        complement = 1-prob
+        odds = prob/complement
+        remaining = total-cut
+        log_mass = ((arb(total+1).lgamma()-arb(cut+1).lgamma()-arb(remaining+1).lgamma())
+                    + cut*prob.log()+remaining*complement.log())
+        mass = log_mass.exp()
+        result = arb(0)
+        for k in range(cut, total+1):
+            ratio = odds*(total-k)/(k+1)
+            if (k-cut)%256==0:
+                assert ratio < 1
+                remainder = mass/(1-ratio)
+                if remainder < tolerance:
+                    return result.union(result+remainder)
+            result += mass
+            mass *= ratio
+        return result
+
+
+    def bayes_error(total, p, q):
+        assert p<q
+        cut = (total*((1-p)/(1-q)).log()/(q*(1-p)/(p*(1-q))).log()).ceil().unique_fmpz()
+        assert cut is not None
+        cut = int(cut)
+        tolerance = arb(1)/10**20
+        return (binomial_tail(total, cut, p, tolerance)
+                +binomial_tail(total, total-cut+1, 1-q, tolerance))/2
+
+
+    def verify_risk(search=False):
+        with ctx.workprec(256):
+            from fractions import Fraction as F
+            from math import comb
+            for n in (12,19):
+                p0,q0=F(1,4),F(1,2)
+                exact=sum(comb(n,k)*min(p0**k*(1-p0)**(n-k),q0**k*(1-q0)**(n-k))
+                          for k in range(n+1))/2
+                computed=bayes_error(n,arb(1)/4,arb(1)/2)
+                assert computed.contains(arb(exact.numerator)/exact.denominator)
+            edge = (arb(16385)/16384)**4096
+            def mark(g):
+                return (2*g*(g*g-1)/(1+g*g)**2)**2
+            ref = acb.integral(lambda g,analytic: mark(g), 1, edge).real/(edge-1)
+            mass, scored = arb(0), arb(0)
+            X = 4096
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass += n*w
+                scored += n*w*mark(arb(n)/X)
+            efficiency=arb(18720)/18769
+            p,q=[efficiency*(1+2*mean)/4 for mean in (scored/mass,ref)]
+            target=arb(1)/20
+            # Search on demand; the published replay also verifies both boundary counts.
+            low,high=(356000000,357000000) if search else (356451249,356451250)
+            if search:
+                while high-low>1:
+                    mid=(low+high)//2
+                    error=bayes_error(mid,p,q)
+                    if error < target:
+                        high=mid
+                    elif error > target:
+                        low=mid
+                    else:
+                        raise ArithmeticError('undecided comparison at '+str(mid))
+            for number in (low,high):
+                error=bayes_error(number,p,q)
+                print('finite return risk',number,error.str(24),flush=True)
+                assert (number==low and error>target) or (number==high and error<target)
+
+
+    verify_risk()
+
+
 def verify_prime_cut():
     from flint import acb
 
@@ -4236,6 +4551,11 @@ def verify_split_rotors():
     verify_prime_port()
     verify_two_cuts()
     verify_prime_cut()
+    verify_axis_height()
+    verify_two_cycle_power()
+    verify_binomial_exposure()
+    verify_native_cycles()
+    verify_native_cycle_prime()
     certify_acceptance_kernel()
 
 
