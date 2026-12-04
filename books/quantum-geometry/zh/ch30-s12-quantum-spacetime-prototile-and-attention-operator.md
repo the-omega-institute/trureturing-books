@@ -141,6 +141,8 @@ $$
 
 用首帧概率极小门 $4,8$ 填写同一条射线的起点，约数比能多接近 Robin 标尺？令 $C=e^\gamma$，指定最后一门 $e\in\{4,8\}$，写 $a=v_2(e)$。总深度 $t$ 充分大时，可保留任意前 $t-\lfloor t/\ln t\rfloor$ 帧，仅用这两个门填完并使 $M\mid h$、$3M\nmid h$。这些起点的整条补零射线严格为正。对任意固定 $k$，可使 $D(64^kh)/(C\ln\ln(64^kh))$ 趋于该末门所容许的最大渐近值 $1-2^{-(6k+a+1)}$。原始末门 $4$ 与 $8$ 的常数分别是 $7/8$ 与 $15/16$。让 $k=\lceil\ln\ln t\rceil$ 随深度增大，这个比值便趋于 $1$。真正的射线最小点在 $k_*=\log_{64}(t\ln t)+O(1)$ 处，余量介于 $C/(16(\ln t)^2)$ 与 $3C\ln\ln t+O(1)$ 之间。
 
+若自由后缀缩短为 $s=t^{\alpha+o(1)}$ 帧，$0<\alpha<1$，则在每个前缀中选择通过上述正号检验的最佳两门后缀，再在其射线上取最小余量。将它除以 $C\ln t$，最不利前缀的结果恰趋于 $1-\alpha$；在独立均匀的 $64$ 门流上，几乎每条流的前缀也达到同一极限。例如只留 $\lfloor\sqrt t\rfloor$ 帧可选时，这个比例是 $1/2$。[短后缀的最优界及均匀前缀的高矩证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7406177944)
+
 为得到这些地址，对奇模数 $q$ 将频率按长 $\lceil\log_{64}q\rceil$ 的区块分组。在每块中，中心余数 $r_j$ 的整数差 $64r_j-r_{j+1}$ 记录了哪些余弦因子有统一收缩。按非零差的个数计数并用 Hölder 不等式，便将两门的余数覆盖长度降至 $O(\ln q\,\ln\ln(3q))$。取 $x=\lfloor t/(\ln t)^3\rfloor$，用此界令 $h$ 含有截至 $x$ 的奇素数幂，同时把 $3$ 的赋值恰截在 $v_3(M)$。Mertens 乘积给出奇部约数比的下界 $(C/2)\ln x+O(1)$；[§22.4 的 Gronwall 上界](ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature)给出相应的最大渐近系数。比较相邻两帧的约数比增量与标尺增量，就得到上面的极小位置。[两门覆盖、约数比极值与射线极小点的完整推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7406053953)
 
 原始地址还可以直接从无序记录挑选。设 $u$ 是末尾连续 $\{0,0\}$ 槽的个数，则每个相容整数 $n$ 都满足 $64^u\le2^{v_2(n)}\le32\cdot64^u$，因为删去这些零门后，末个非零门数介于 $1$ 与 $63$ 之间；全零记录给出左端等号。固定有理数 $a=r/s\in(0,1/2]$，只把满足 $64^{su}\le t^r$ 且 $n>5040$ 的实际地址交给 §22.4 的确定双帧验证。若非平凡零点实部的上确界 $\Theta\le1-a$，全树通过此筛的非正原始地址只有有限个。若 $\Theta>1-a$，每个固定有序前缀下都有无穷多个通过筛选且获严格负证书的地址。例如 $a=1/2$ 时，读者只须比较 $4096^u\le t$ 再决定是否送检。[无序末零筛与闭半平面的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7403299482)
