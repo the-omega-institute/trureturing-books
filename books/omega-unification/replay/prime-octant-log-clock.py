@@ -3884,6 +3884,149 @@ def verify_two_cycle_power():
             print('direct four-sign benchmark',X,no_loss_lower,no_loss_upper)
 
 
+def verify_native_cycles():
+    from fractions import Fraction as F
+    from itertools import product
+    from collections import Counter
+    def mul(p, q):
+        a,b,c,d=p
+        w,x,y,z=q
+        return (a*w-b*x-c*y-d*z, a*x+b*w+c*z-d*y,
+                a*y-b*z+c*w+d*x, a*z+b*y-c*x+d*w)
+
+
+    def conj(q):
+        return (q[0],-q[1],-q[2],-q[3])
+
+
+    def dot(p,q):
+        return sum(a*b for a,b in zip(p,q))
+
+
+    def verify_native_word():
+        signs=list(product((1,-1),repeat=3))
+        H=[tuple(F(x,2) for x in (1,*t)) for t in signs]
+        one=(F(1),F(0),F(0),F(0))
+        # Pick the first native word with left pure coordinate and right nonreal scalar-half rotor.
+        for a,b in product(range(8),repeat=2):
+            L=mul(H[a],H[b])
+            if L[0]==0:
+                break
+        R=mul(H[0],H[0])
+        assert abs(R[0])==F(1,2)
+        def apply(q):
+            return mul(mul(L,q),conj(R))
+        q1=apply(one)
+        q2=apply(q1)
+        q4=apply(apply(q2))
+        c=dot(q1,q2)
+        b4=dot(q2,q4)
+        assert dot(q1,q4)==0 and abs(c)==abs(b4)==F(1,2)
+        # Residual of q4 after removing the components along q1 and q2.
+        v=tuple(x-b4*(z-c*y)/(1-c*c) for x,y,z in zip(q4,q1,q2))
+        assert dot(v,q1)==dot(v,q2)==0 and dot(v,v)==F(2,3)
+        assert dot(v,q4)**2/dot(v,v)==F(2,3)
+        print('native left pair indices, in + then - lexicographic order',a,b,'right',0,0)
+        print('word rotors',tuple(map(str,L)),tuple(map(str,R)))
+        for name,vector in [('q1',q1),('q2',q2),('q4',q4),('analyzer ray',v)]:
+            print(name,' '.join(map(str,vector)))
+        print('return-bit probabilities 0 0 0',F(2,3))
+
+
+
+    def verify_orbits():
+        H=[tuple(F(x,2) for x in (1,*s)) for s in product((1,-1),repeat=3)]
+        one=(F(1),F(0),F(0),F(0))
+        word=Counter(mul(L,R) for L,R in product(H,repeat=2))
+        def strength(L,R,q):
+            states=[q]
+            for _ in range(4):
+                states.append(mul(mul(L,states[-1]),conj(R)))
+            q1,q2,q4=states[1],states[2],states[4]
+            norm=dot(q,q)
+            x,y,z=dot(q1,q2)/norm,dot(q2,q4)/norm,dot(q1,q4)/norm
+            if abs(x)==1:
+                return 1-z*z
+            return 1-(z*z+y*y-2*x*y*z)/(1-x*x)
+        counts=Counter()
+        for L,w1 in word.items():
+            for R,w2 in word.items():
+                counts[strength(L,R,one)]+=w1*w2
+        assert set(counts)=={0,F(2,3)} and sum(counts.values())==4096
+        print('native words, unit-seed null probability',sorted(counts.items()))
+        L,R=mul(H[0],H[1]),mul(H[0],H[0])
+        C,A=1,0
+        for _ in range(6):
+            C,A=3*C+4*A,2*C+3*A
+            q=tuple(map(F,(A,0,0,A+C)))
+            S=dot(q,q)
+            value=strength(L,R,q)
+            assert F(3,4)-value==1/(16*S*S-4)
+            print('native word seed',int(A),int(A+C),'squared norm',S,'positive',value)
+
+
+
+    def verify_integral():
+        H=[(1,*v) for v in product((1,-1),repeat=3)]
+        def push(L,R,state):
+            raw=mul(mul(L,state),conj(R))
+            assert all(q%4==0 for q in raw)
+            return tuple(q//4 for q in raw)
+        for seed in [(1,0,1,0),(2,5,2,5),(12,29,12,29)]:
+            from math import gcd
+            S=dot(seed,seed)
+            assert S%4==2 and gcd(*seed)==1
+            for L,R in product(H,repeat=2):
+                out=push(L,R,seed)
+                assert dot(out,out)==S and gcd(*out)==1
+            record=[seed]
+            for _ in range(4):
+                q=push(H[1],H[0],record[-1])
+                q=push(H[0],H[0],q)
+                assert dot(q,q)==S and gcd(*q)==1
+                record.append(q)
+            q1,q2,q4=record[1],record[2],record[4]
+            if S==2:
+                analyzer=(1,1,3,-1)
+                assert dot(analyzer,q1)==dot(analyzer,q2)==0
+                value=F(dot(analyzer,q4)**2,S*dot(analyzer,analyzer))
+                assert value==F(2,3)
+            else:
+                c=F(dot(q1,q2),S)
+                assert abs(c)==F(1,S) and dot(q1,q4)==0
+                value=1-F(dot(q2,q4)**2,S**2)/(1-c*c)
+                assert F(3,4)-value==F(1,4*(S*S-1))
+            print('integrally admitted seed',seed,'S',S,'two-cycle positive',value)
+
+
+
+    verify_native_word()
+    verify_orbits()
+    verify_integral()
+
+
+def verify_native_cycle_prime():
+    from flint import acb
+
+    with ctx.workprec(144):
+        edge=(arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        flat=acb.integral(lambda g,analytic:mark(g),1,edge).real/(edge-1)
+        for scale in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(scale,floor_certified(scale*edge)):
+                mass+=n*w
+                weighted+=n*w*mark(arb(n)/scale)
+            mean=weighted/mass
+            for size,strength in ((2,arb(2)/3),(58,arb(2522)/3363)):
+                prime=strength*(1+2*mean)/4
+                smooth=strength*(1+2*flat)/4
+                assert prime<smooth and (prime-smooth-strength*(mean-flat)/2).contains(0)
+                print('native two-letter frame',scale,size,prime.str(15),smooth.str(15),
+                      'gap',(prime-smooth).str(13))
+
+
 def verify_binomial_exposure():
     from flint import acb
     def binomial_tail(total, cut, prob, tolerance):
@@ -4411,6 +4554,8 @@ def verify_split_rotors():
     verify_axis_height()
     verify_two_cycle_power()
     verify_binomial_exposure()
+    verify_native_cycles()
+    verify_native_cycle_prime()
     certify_acceptance_kernel()
 
 

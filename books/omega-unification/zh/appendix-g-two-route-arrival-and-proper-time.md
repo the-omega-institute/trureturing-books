@@ -247,7 +247,7 @@ $$
 
 ### 用三次相干重叠读取素数折点 {#ou-waist-prime-midpoint-overlap}
 
-`MODEL / ARGUED` 保持上述抵达标定，改用第 12.1 节的带符号全谱逆平方制备，每个 $\pm\gamma$ 模的权重为 $m_\gamma/(2Z\gamma^2)$，其中 $m_\gamma$ 是解析重数，$Z=\sum_{\gamma>0}m_\gamma/\gamma^2$。以精确的外时中点 $u_0=1/2$ 为相干参考。一次转弯路线的半等待宽度是 $w=b/g$，选名义读出标签 $u_0+D$，其中 $D=w/2$。把归一化固有时乘以共同尺度 $q=\log 2/(gD)$，则名义相位滞后分别为 $d_1=\log 2$、$d_2=(\log 2)/g$。共用正交记忆保留参考态，因此未归一化的投影重叠等于原始读数 $K(y)=Z^{-1}\sum_{\gamma>0}m_\gamma\cos(\gamma y)/\gamma^2$，其中 $y$ 是相对参考的相位滞后。[第 12.1 节的双时刻读数](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+`MODEL / ARGUED` 沿用[点击率首次相交实验的抵达标定](#ou-waist-click-frequency-crossing)，改用第 12.1 节的带符号全谱逆平方制备，每个 $\pm\gamma$ 模的权重为 $m_\gamma/(2Z\gamma^2)$，其中 $m_\gamma$ 是解析重数，$Z=\sum_{\gamma>0}m_\gamma/\gamma^2$。以精确的外时中点 $u_0=1/2$ 为相干参考。一次转弯路线的半等待宽度是 $w=b/g$，选名义读出标签 $u_0+D$，其中 $D=w/2$。把归一化固有时乘以共同尺度 $q=\log 2/(gD)$，则名义相位滞后分别为 $d_1=\log 2$、$d_2=(\log 2)/g$。共用正交记忆保留参考态，因此未归一化的投影重叠等于原始读数 $K(y)=Z^{-1}\sum_{\gamma>0}m_\gamma\cos(\gamma y)/\gamma^2$，其中 $y$ 是相对参考的相位滞后。[第 12.1 节的双时刻读数](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
 
 在每路以 $u_0+D+\beta_i$ 为中心保留三个标签，间距为 $v>0$。三点共享同一偏移 $\beta_i$，两路可分别偏移，且 $|\beta_i|\le v/4$。记 $\delta=qgv$、$y_1=d_1+qg\beta_1$、$y_2=d_2+q\beta_2$，相位间距分别为 $\delta_1=\delta$、$\delta_2=\delta/g$。读出的中心差商为
 

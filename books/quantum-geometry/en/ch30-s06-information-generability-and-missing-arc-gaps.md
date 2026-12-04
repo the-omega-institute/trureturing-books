@@ -434,6 +434,20 @@ $$
 **Worst-direction asymptotic question (OPEN).** Each covering radius is at least the distance at any fixed target, so neither radius is $O(5^{-L/2})$. The sharp decay exponents for both covering radii and an all-budget formula for the single-seed radius and its farthest directions remain open here.
 :::
 
+Quarter-turns alone keep a pointer at the six octahedral poles. To test the mixed gate set, use two equal-length waist routes with aligned endpoints as the target. In the endpoint transport model, calibrate the one-turn pointer to $j$ and take $i$ as the common axis. The relative spin of the two-turn route is $(180-19i)/181$, which sends $j$ by conjugation to $P=(0,32039,-6840)/32761$. For whichever second pointer $Q$ is presented, the observer reads the axial component $A=i\cdot Q$ and the paired cosine $C=j\cdot Q$.
+
+Give the second arm the entire gate budget. Quarter-turns act by signed coordinate permutations, and each $p=5$ gate introduces at most one factor of $5$ into the denominator. So the target cosine, whose reduced denominator contains $181$, cannot occur at the endpoint of a finite word. With free quarter-turns and at most four $p=5$ gates, write candidate pointers as $(X,Y,Z)/625$. Enumerate $X^2+Y^2+Z^2=625^2$ and minimize $|32761Y-625\cdot32039|$ under each axial bound. Allowed words attain all three listed triples. For the last row, take a free quarter-turn from $j$ to $i$, then apply $1-2j,1+2i,1-2j,1+2k$ in that order.
+
+| Axial bound $\tau$ ($\lvert A\rvert\le\tau$) | Minimizing $(X,Y,Z)$ | Minimum cosine gap |
+| --- | --- | --- |
+| $0\le\tau<12/625$ | $(0,600,-175)$ | $14711/819025$ |
+| $12/625\le\tau<41/625$ | $(12,609,-140)$ | $72926/20475625$ |
+| $41/625\le\tau$ | $(41,612,-120)$ | $25357/20475625$ |
+
+If each hypothesis allows the reported $A,C$ to shift independently by at most $\epsilon_A,\epsilon_C$, read the table at $\tau=2\epsilon_A$. Separation is guaranteed exactly when $2\epsilon_C$ is below the listed gap. Erasing $A$ lets the reports coincide at a cosine error of $25357/40951250$. Keeping $A$ exact multiplies that threshold by $367775/25357$. The target and the last listed pointer each form a rank-three real Gram matrix with $i,j$ because their $k$ components are nonzero. [Integer sphere enumeration and witness words](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7357088967)
+
+`MODEL` In either hypothesis, let the two pointers receive a common post-transport roll about $i$ driven by a zero ordinate. Classical RH gives $\rho=1/2+i\gamma$, so $2^{\rho-1/2}$ is a unit phase with angle $\gamma\log 2$. The common roll preserves $A,C$, so the paired thresholds still apply after erasing the height label. [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
 The dashed ink arc reaches $t=(3,4,12)/13$ in one turn of the squared-norm-$13$ rotor above. With free Clifford rotations, can that one gate reach every point of least denominator $13$? First consider what the full alphabet for a given prime can reach.
 
 **The denominator law for odd primes** (manual derivation). For any odd prime $p$, take the integral quaternions of squared norm $p$ up to sign. Require all three imaginary coordinates to be even if $p\equiv1\pmod4$ and odd if $p\equiv3\pmod4$. This full alphabet $A_p$ has $p+1$ letters. Starting at $\mathbf e_1$ with free Clifford rotations and unit cost per letter, a rational unit vector of least denominator $D=p^L$ costs exactly $L$ gates for $L\in\mathbb Z_{\ge0}$. Points with other denominators are exactly unreachable. With $\chi=\left(\frac{-1}{p}\right)$ the number of points at depth $L\ge1$ is

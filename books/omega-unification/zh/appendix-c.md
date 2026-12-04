@@ -20,6 +20,8 @@ $$
 
 证明用到下文也会用的单位高度计数界。以 $u$ 为中心的任一单位区间内，正负高度合计的零点数按重数计至多为 $50\log(3+|u|)$。[C.7.3 的逐项证明](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-appc-landau-sharp-cutoff-proof)
 
+**用 23 个相位设置计数（推导与有理证书）。** 取 $t=159035961673643793910/13^{40}$、$H=2\pi\cdot2^{124}/\log(1+t)$。对 $(H,2H]$ 内的零点纵坐标按重数计数。在相位 $\phi$ 处，纵坐标 $\gamma$ 的权重为 $P(4\gamma\log2+\phi)$，其中 $P$ 是始终固定的、次数至多为 $22$ 且哈尔均值为一的非负三角多项式。对 23 个等距相位取等权平均，所有非常数模式都抵消，即使相位一起转过一个角度也是如此。若各相位误差未测量且各自可在 $[-\eta,\eta]$ 内变化，对权重作循环平均可知，在此网格的固定概率权重中，等权使最坏绝对计数误差最小。以 $H/(2\pi)$ 为单位，记这个对快门和相位误差取最大值的误差为 $B(\eta)$。用经典 RH 的冻结定理将 $x^\rho$ 写成 $\sqrt{x}\,e^{i\gamma\log x}$，再在 $x=2^{4k}$ 处将上式的两个截断相减。所得归一化模式的主项为 $-(\log2)4^{-k}$，当 $1\le k\le22$ 时余项小于 $2^{-123}$。半径 $1/4$ 的泊松核给出所有快门的角导数上界，一个显式多项式的模平方给出下界。取 $\eta=1/200$，得到 $0.23306<200B(1/200)<0.23892$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [计数界与可复算证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318442908)
+
 **MODEL / CERT.** 四个素数读数给出一个宽窗算例：在所列高度与共同参考标定下，对每个端口施加小于 $6.3\times10^{-6}$ 的校正，就能使两条等时腰面路线的相对相位律相同。 [宽窗内四个素数读数的标定](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-wide-window-four-prime-calibration)
 
 由经典 RH [@thm-ou-ch03-imported-rh]，两端高度的陆道和相减，可控制 $2^{207}<\gamma\le2^{208}$ 内的复相位矩。固定未知的非负快门，其圆周均值为一、次数至多为 $22$，每次查询取三个等距平移的平均。若各实计数共用一个未知零偏，每次计数误差至多为 $\xi$，则八个相位给出的载波虚部估计误差小于 $3.11\times10^{-35}+3.465\xi$。[三等分快门的相位读数](appendix-g-fixed-clock-shutters.md#ou-three-shift-carrier)
@@ -70,7 +72,7 @@ $p_m(v)=\frac{m}{2(m-1)!}\sum_{k=0}^m(-1)^k\binom mk[m(1+v)/2-k]_+^{m-1}$。于�
 
 校准矩阵仍对称，两行取 $(a_H,b_H)$、$(b_H,a_H)$。设 $J_2=-2g'(H/2)$、$J_4=2g'''(H/2)$。对 $v=1/4,3/4$，相应矩阵项为 $\sum_{0\le 2k<m}F_m^{(2k)}(v)J_{2k}/((2k)!B^{2k})$。这是对未跨样条结点的卷积作有限展开，偶次频谱矩由 Fourier 反演给出。对 $H\ge4096$，两项均为正，行差相对 $a-b$ 的改变量小于 $1/101$。可将 $x=\delta H/8\ge32/9$ 代入 $1-J_0\le1/(\pi x^3)$，对 $J_2,J_4$ 用 $g$ 的显式导数逐项取绝对值。最大范数下正向增益为 $a_H+b_H$，逆增益为 $G_{m,H}=1/(a_H-b_H)\le1.01G_m$，反相误差达到逆增益。带标签两路区分两质量，擦去标签后只确定交换轨道。
 
-对同一逐路误差 $\eta$，改用 $G_{m,H}(\eta+\lambda_HD_m)$ 比较两核。$H=4096$ 时，$\lambda_H\approx0.00142912$，四、六次逆增益约为 $1.45871,1.69144$。只计截断的质量误差上界分别约为 $3.71138\times10^{-6},2.43885\times10^{-9}$。两条上界在 $\eta\approx1.59368\times10^{-5}$ 相交，六次核在交点以下给出较紧的保证，四次核在以上给出较紧的保证。
+固定逐路误差 $\eta$，用 $G_{m,H}(\eta+\lambda_HD_m)$ 比较两核。$H=4096$ 时，$\lambda_H\approx0.00142912$，四、六次逆增益约为 $1.45871$ 和 $1.69144$，仅截断造成的质量误差上界分别约为 $3.71138\times10^{-6}$ 和 $2.43885\times10^{-9}$。两条上界在 $\eta\approx1.59368\times10^{-5}$ 相交，交点以下六次核的界较紧，以上四次核的界较紧。 [两条高度带的正交分量](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-two-height-band-quadratures)
 
 <a id="ou-prime-two-short-arc-calibration"></a>
 
@@ -242,11 +244,11 @@ $$
 
 在实模型中，先测横向霍普夫向量 $v$ 的直线，设角度误差上界为 $\epsilon\in[0,\pi/2]$。取报告直线的单位代表 $w$，以共用标架中的有符号内积 $v\cdot w$ 标定第二次素数得分，设其绝对误差至多为 $\delta$。两类符号的最近得分为 $R_Q(\pm\cos\epsilon)$，用两者的中点作阈值即可给直线定向。两次报告能保证判别的充要条件是 $\epsilon<G/2$ 且 $\delta<[R_Q(\cos\epsilon)-R_Q(-\cos\epsilon)]/2$。达到角度界时，$\eta,u$ 对应的向量中点给出同一条线和相同得分。达到得分界时，$\pm\pi/2$ 两向量共报一条偏转 $\epsilon$ 的线，并共报两得分的中点。第二次测量要求能对所选的实内积标定时延。 [纤维、误差阈值与等号见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300193677)
 
-**素数 $2$ 共振附近的高度权重（手工推导）。** 先在固定的霍普夫标架中，把从极轴 $e_3$ 转到赤道点 $e_1$ 的四分之一大圆弧，与继续沿正交方向转到 $e_2$ 的折线相比。两个终点的极轴及其正交补投影权重都是 $(0,1)$。若仪器独立标定赤道方位 $\phi$ 的标称失谐为 $z_0=2\pi+4\phi$，两条路径便分别对应 $2\pi$ 与 $4\pi$。[第 3.1 节的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+**素数 $2$ 共振附近的高度权重（手工推导）。** 先在固定的霍普夫标架中，比较四分之一大圆弧 $e_3\to e_1$ 与连续两次正交四分之一转 $e_3\to e_1\to e_2$。两个终点的极轴及其正交补投影权重都是 $(0,1)$。独立标定赤道方位 $\phi$ 的标称失谐 $z_0=2\pi+4\phi$。取 $H=2^{60}$，在实际失谐 $z$ 处置 $u=(\gamma-H)/H$、$x=2e^{z/H}$、$A_f=-2\pi\sum_{H<\gamma\le2H}m_\gamma f(u)x^\rho/(H\log 2)$，其中 $\rho=1/2+i\gamma$，$m_\gamma$ 为解析重数。有符号读数为 $\Re(e^{-3iz/2}A_f)$。对最近素数幂 $2$ 的主项分部求和，单位积分的矩形窗 $f=1$ 与三角窗 $f=2-4|u-1/2|$ 分别给出连续峰形 $\operatorname{sinc}(z/2)$ 与 $\operatorname{sinc}^2(z/4)$，其中 $\operatorname{sinc}(v)=\sin(v)/v$ 在零处取一。余项分别由两个端点项和总变差 $4$ 控制。在标称失谐 $2\pi,4\pi$ 处，矩形峰形均为零，三角峰形分别为 $4/\pi^2,0$。若 $|z-z_0|\le1/4$，矩形读数的绝对值小于 $0.042$，故在绝对误差至多 $1/8$ 时两路都可报零。相同误差下，三角窗的一转报告大于 $0.248$，两转报告小于 $0.127$，用阈值 $1/5$ 即可区分。[第 3.1 节的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断传递与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278568401)若两条路线共用失谐且允许少量配对交换，总体矩的比较会反转，见[矩形与三角窗的奇次矩](appendix-g-fixed-clock-shutters.md#ou-shared-detuning-box-tent-moments)。
 
-取 $H=2^{60}$、$c=3H/2$，在 $(H,2H]$ 上用矩形权 $w_B(t)=1$ 或三角权 $w_T(t)=2-4|t-c|/H$，带外权重为零。两者的高度积分均为 $H$。令 $z$ 为实际失谐，$x=\exp(\log 2+z/H)$。对正零点按重数相干加权，读出 $R_w(z)=-2\pi\,\Re(e^{-izc/H}\sum_{\gamma>0}m_\gamma w(\gamma)x^{1/2+i\gamma})/(H\log 2)$。这一有符号读数的中心相位参考跟随实际失谐。
+**同一高度带上的三道无标签功率读数（算例）。** 取 $H=2^{64}$，比较直达弧 $e_3\to e_2$ 和折线 $e_3\to e_1\to e_2$。两路终点相同，投影权重也相同。给两路分别指定单位积分的制备权 $p(u)=2u$ 和 $p(u)=2(1-u)$。对每道透射函数 $m\in\{u,1-u,h\}$ 读取功率 $|e^{-z/(2H)}A_{pm}|^2$。去掉标签，保留三个数及其重复次数。两种路线的拟合可以各自选取 $|z|\le1$、正增益 $g$ 与加性背景，每次拟合的三道读数共用这些参数。施加增益和背景后，每道读数的绝对误差至多为 $g\epsilon$。
 
-在这两档设置附近，最近的素数幂为 $2$。将上面的估计分部求和，矩形窗由两个端点项控制，三角窗由总变差 $4$ 控制。相应连续峰形为 $\operatorname{sinc}(z/2)$ 与 $\operatorname{sinc}^2(z/4)$，其中 $\operatorname{sinc}(u)=\sin(u)/u$。两档标称失谐处，矩形峰形均为零，三角峰形分别为 $4/\pi^2$ 和 $0$。若 $|z-z_0|\le1/4$，矩形读数的绝对值小于 $0.042$，两条路径在探测器绝对误差至多 $1/8$ 时都可报告零。相同误差下，三角窗的一转报告大于 $0.248$，两转报告小于 $0.127$，故阈值 $1/5$ 可区分两条路径。[尖截断传递与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278568401) 若两条路线共用失谐且允许少量配对交换，总体矩的比较会反转，见[矩形与三角窗的奇次矩](appendix-g-fixed-clock-shutters.md#ou-shared-detuning-box-tent-moments)。
+置 $\beta=u^5(1-u)^5$、$h=u+(\partial_u^2+1)^2\beta/120$。这个透射函数取值在 $[0,1]$，Lipschitz 常数至多为 $2$，与前两道的 $L^1$ 距离各至少为 $1/60$。$h-u$ 的傅里叶变换含有因子 $(1-z^2)^2$。它在 $z=\pm1$ 的二重零点使两种线性制备权下的复振幅均与重复使用 $u$ 时相同。设 $a=|\int_0^1 2u(1-u)e^{iu}\,du|^2$、$b=|\int_0^1 2u^2e^{iu}\,du|^2$。在失谐边界，连续模型的两个排序三元组为 $(a,b,b)$ 和 $(a,a,b)$。首次可共报的误差为 $\epsilon=(b-a)/4\approx0.080604612$，也是两个失谐量独立拟合时的最小值。在边界取单位增益，把第二组的背景上移 $(b-a)/2$，再取两组逐项中点，即得到共同报告。若只保留集合，两组读数便相同。尖截断界将这个透射函数在实际零点高度带上的同报半径限制在 $0.080604597$ 与 $0.080604626$ 之间。[推导与数值证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302262556)
 
 复均值给出了另一种利用高度权重的办法，此时两条路线共用同一失谐。在圆腰球面上，取一转路线的弧段角 $3\pi/8,3\pi/8$，两转路线的弧段角 $\pi/8,\pi/2,\pi/8$。每次均转直角，两转路线的两次转弯同向。对齐有序端点，沿同一条最短测地线闭合。选取两条闭路的有向面积同号的构型，记一转路线减去两转路线的有向输运角差为 $\Delta$。令 $v=\sin(\pi/8)$，两块面积的大小为 $A=2\arctan((1-v)/(1+v))$ 与 $B=2\arctan v$，故 $|\Delta|=|A-B|$。若沿端点张成的平面反射其中一条路线，两面积异号，$|\Delta|=A+B=\pi/2$。此时 $e^{12i\Delta}=e^{-12i\Delta}=1$，下述复均值的两路间隙消失。[圆腰球面上的输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 

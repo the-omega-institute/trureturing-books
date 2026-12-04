@@ -82,7 +82,9 @@ $$
 B_\pm=\frac{\sqrt w(A+C)\pm A\times C}{1+w}.
 $$
 
-Their projection onto $\operatorname{span}(A,C)$ fixes both inner products, and the unit-norm condition determines the two opposite normal components. The right triangle identity $\cos c=\cos^2 a=w$ for the direct angle $c$ and leg angle $a$ gives equality for the clock $T(a)=-K\log\cos a$, $K>0$. For unequal legs at known total clock time, the cosine contrast recovers the unordered split. Near an equal split the inverse error scales as the square root of the reporting error. [Unequal legs and inverse error](appendix-c.md#ou-unequal-fold-clock-minimax)
+Their projection onto $\operatorname{span}(A,C)$ fixes both inner products, and the unit-norm condition determines the two opposite normal components. The right triangle identity $\cos c=\cos^2 a=w$ for the direct angle $c$ and leg angle $a$ gives equality for the clock $T(a)=-K\log\cos a$, $K>0$.
+
+For unequal legs at known total clock time, the cosine contrast recovers the unordered split. Near an equal split the inverse error scales as the square root of the reporting error. [Unequal legs and inverse error](appendix-c.md#ou-unequal-fold-clock-minimax) [Chord error over a common duration](appendix-a-arc-body-taiji-subarc-clocks.md#ou-fold-common-duration-chord)
 
 `ARGUED` Label the bends by the signed phase in the registered frame. The two folded spinor endpoints, relative to the direct lift from a common start, have phases $\pm\theta$, where the oriented spherical excess formula gives
 
@@ -371,7 +373,9 @@ Thresholding the mean of $VW$ at the midpoint between the two route means works 
 
 `ARGUED` In the retain-or-redraw model, a binary detector can read the original harmonic with conditional click probability $(1-\Re(\overline Z_1Z_2))/2$. For the full centered Poisson spectrum put $s=c_\eta t\log(1/t)$. As $t\downarrow0$, the shared and independent click probabilities are asymptotic to $s/2$ and $3s/2$, respectively. In a fixed symmetric band put $s=\mu_2t^2$ with second moment $\mu_2>0$. The probabilities are then asymptotic to $s/4$ and $5s/4$. Sharing leaves a phase difference of $t\Gamma$, while independent draws multiply the two harmonic means.
 
-For either band, under equal priors and for any fixed target success strictly between $1/2$ and one, the minimum number of independent binary readings has order $\Theta(1/s)$. Thresholding at the midpoint of the probabilities uses a sample mean of variance $O(s/M)$ and a mean gap of order $s$. A sufficiently large constant times $1/s$ therefore suffices. Conversely, if $Ms\to0$, both candidates produce an all-zero record with probability tending to one. Quantitatively, success is at most $1/2$ plus half the sum of the two probabilities of any click, so a fixed success advantage also requires $M$ of at least order $1/s$.
+For either band and equal priors, reaching any fixed success probability in $(1/2,1)$ takes $\Theta(1/s)$ independent binary readings. The midpoint test uses a mean gap of order $s$ and sample-mean variance $O(s/M)$. The success advantage over $1/2$ is at most half the sum of the two chances of seeing any click, and both chances tend to zero if $Ms\to0$.
+
+`MODEL / ARGUED` In a model of two equal-time waist routes, the histogram of the absolute difference between two batch counts distinguishes the routes with probe-clock shifts of up to $1/12$ of the trip and total variation error of up to $4.45\times10^{-8}$ per histogram. With shifts of up to $1/6$ and the first batch fixed at departure, the two five-bin histogram traces can coincide. [Detector calibration and derivation](appendix-d-agreement-counts-and-height-reuse.md#ou-waist-paired-count-difference)
 
 <a id="readout-native-real-echo-blind-order"></a>
 
@@ -407,7 +411,7 @@ $$
 C_+(t)-C_-(t)=-4\epsilon(b-a)(c-a)(c-b)(a+b+c)t^4+O(t^6).
 $$
 
-These positive spectral path laws agree on every single-stage observation and every equal-gain echo. Doubling the second gain distinguishes the order at sufficiently small nonzero lags. Zero pairing is preserved throughout. The additional observable comes from weighting the two stages differently. If just the common stage orientation of two draws is erased, [parity on the same cycle](ch03-s04-s09-two-leg-clock-sharing.md#ou-paired-cycle-parity-rank) can distinguish rank-$9$ and rank-$8$ preparations with the same unordered single-draw law.
+These positive spectral path laws agree on every single-stage observation and every equal-gain echo. Doubling the second gain distinguishes the order at sufficiently small nonzero lags. Zero pairing is preserved throughout. The additional observable comes from weighting the two stages differently. [Four-gate example with unlabelled phase collections](appendix-d-agreement-counts-and-height-reuse.md#ou-waist-paired-jitter-report) If just the common stage orientation of two draws is erased, [parity on the same cycle](ch03-s04-s09-two-leg-clock-sharing.md#ou-paired-cycle-parity-rank) can distinguish rank-$9$ and rank-$8$ preparations with the same unordered single-draw law.
 
 `ARGUED` Which observations determine the entire joint law? Suppose both ordinates lie in a known countable set $\mathcal Z$ and the joint law is invariant under $(x,y)\mapsto(-x,-y)$. Choose a gain $g>0$ and put $\omega_{xy}=gy-x$. Two distinct ordered pairs have the same frequency for at most one $g$. Outside a countable exceptional set, every gain therefore maps all ordered pairs to distinct real frequencies. For such a gain record the single real function $C_g(t)=\mathbb E\cos(t\omega_{xy})$. Sign reversal symmetry makes it equal to the complex characteristic function, giving
 
@@ -421,15 +425,7 @@ Conversely, any prescribed finite list of cosine readings, even together with al
 
 `ARGUED` For a known finite table the gain and readings can be chosen in advance. Let $\mathcal S$ be the candidate ordered pairs and allow a gain interval of length $L>0$. For each distinct pair of candidates $(x,y),(x',y')$ with $y\ne y'$, the gains making their frequencies differ by less than $\delta$ occupy an interval of length at most $2\delta/|y-y'|$. Count each unordered pair of candidates once. If $\delta$ is below every nonzero $|x-x'|$ for equal $y$ and $2\delta\sum_{y\ne y'}1/|y-y'|<L$, a gain can be chosen outside the union of these intervals. The distinct frequencies in the table are then at least $\delta$ apart.
 
-If the preparation is supported entirely on the table and its law is invariant under simultaneous sign reversal, group the frequencies by absolute value into $K$ distinct $\nu_\ell\geq0$ with masses $w_\ell$. For $\max_\ell\nu_\ell>0$ take $0<\Delta<\pi/\max_\ell\nu_\ell$ and put $x_\ell=\cos(\Delta\nu_\ell)$. With $T_j$ the Chebyshev polynomials of the first kind, record
-
-$$
-C_g(j\Delta)=\sum_{\ell=1}^K w_\ell T_j(x_\ell),\qquad 0\leq j<K .
-$$
-
-The nodes are distinct and the first $K$ polynomials span the polynomials of degree less than $K$. Expand the cardinal polynomial $\prod_{\ell\ne i}(x-x_\ell)/(x_i-x_\ell)$ as $\sum_j a_{ij}T_j(x)$. Then $w_i=\sum_j a_{ij}C_g(j\Delta)$. Normalization supplies the zero-time reading, leaving $K-1$ additional real readings. If only the support and normalization are known and the masses can vary throughout the simplex interior, fewer than $K-1$ fixed linear readings leave a nonzero zero-sum null vector. Additional known marginals may reduce the effective dimension.
-
-If the absolute error in each nonzero-time reading is at most $\epsilon$, the error in $w_i$ is at most $\epsilon\sum_{j=1}^{K-1}|a_{ij}|$. Independent choices of the error signs attain this bound. The gain and sample spacing set the nodes and hence the error amplification.
+For support confined to that table and a law invariant under simultaneous sign reversal, group frequencies by absolute value into $K$ distinct $\nu_\ell\geq0$ with masses $w_\ell$. If $\max_\ell\nu_\ell>0$, take $0<\Delta<\pi/\max_\ell\nu_\ell$ and $x_\ell=\cos(\Delta\nu_\ell)$. The distinct nodes give first-kind Chebyshev readings $C_g(j\Delta)=\sum_\ell w_\ell T_j(x_\ell)$ for $0\le j<K$. Expanding the cardinal polynomial $\prod_{\ell\ne i}(x-x_\ell)/(x_i-x_\ell)$ as $\sum_j a_{ij}T_j(x)$ yields $w_i=\sum_j a_{ij}C_g(j\Delta)$. Normalization supplies the zero-time reading. For masses free to vary in the simplex interior, $K-1$ fixed linear readings are necessary by dimension. Known marginals can reduce this count. The exact worst-case error of this inversion for independently signed reading errors bounded by $\epsilon$ is $\epsilon\sum_{j=1}^{K-1}|a_{ij}|$. [Calibrated example for ordered ordinate pairs](appendix-d-agreement-counts-and-height-reuse.md#ou-ordered-ordinate-pair-calibration) The gain and sample spacing determine the nodes and the resulting error amplification.
 
 The following experiments use the same folded readout. At each port, analyzer settings $0,\pi/8$ turn the unordered squared shares of a line at angle $\phi_j$ into $e^{4i\phi_j}=z_j^2$, where $z_j=e^{2i\phi_j}$. Assume the ports share a mounting phase and a transported line factor, so the squared port ratio $X=(z_i\overline{z_j})^2$ cancels both. With matched preparations and analyzer settings, the orthogonal arrivals on the reflected one-turn and two-turn waist routes give the same folded readings. [Waist routes and port roles](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)
 
@@ -472,6 +468,8 @@ $$
 $$
 
 `ARGUED` The first nonzero order as $t\downarrow0$ is $2\lceil m/2\rceil$, the lowest possible for a finite perturbation with all proper marginals equal and simultaneous sign reversal symmetry. Every monomial missing a coordinate cancels by the proper marginals. The other monomials have degree at least $m$, and sign reversal removes odd degrees. The construction attains this bound. If the ordinate path is known to be a first-order Markov chain, the initial law and adjacent pair laws recover it by dividing each joint pair mass by its positive starting-state mass.
+
+A four-slot example preserves every three-slot marginal. Two uniformly selected references recover a fourth-order sign whose conditional mean on acceptance is $u$. [Measurement and derivation](appendix-d-agreement-counts-and-height-reuse.md#ou-unlabeled-quartet-reference-pairs)
 
 When the sign of a shared oscillator switches according to a two-state Markov chain, offsets and linear drift introduce three nuisance terms across the exposures. At stay probability $5/16$, signed weights on four exposure indices cancel all three while retaining more than $99.4\%$ of the ideal mean gap. [Transfer recurrence and readout weights](appendix-a-transfer-spectrum.md#ou-transfer-anti-persistent-clock-drift)
 
