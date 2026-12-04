@@ -235,10 +235,10 @@ $$
 
 半占空比在 $k=5$ 时最少需要 $48$ 个时隙。整除条件把小于 $48$ 的候选缩到 $8,16,24,32,40$。对每个候选，精确计算把编号分成两半。每个子集用零阶到五阶的六个整数幂和表示，完整枚举并排序右半子集和，再逐一查找每个左半子集所需的补量。五个候选均无匹配。$48$ 个时隙的正中心编号取 $1,3,\ldots,47$，激活 $\{1,3,9,11,13,19,31,33,37,39,41,43\}$ 及其负镜像。奇阶矩由对称性相消，正半部的零、二、四阶和分别为 $12,9212,12721772$，恰为该半部总和的一半。
 
-可从仓库根目录复算整数排除与构造。
+可从实验仓库根目录复算整数排除与构造。
 
 ```sh
-c++ -std=c++20 -O2 books/omega-unification/replay/half-duty-five-moment-certificate.cpp -o /tmp/half-duty-five-moment
+c++ -std=c++20 -O2 experiments/ch39-omega-research/replay/half-duty-five-moment-certificate.cpp -o /tmp/half-duty-five-moment
 /tmp/half-duty-five-moment
 ```
 

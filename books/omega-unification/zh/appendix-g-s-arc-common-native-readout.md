@@ -241,7 +241,7 @@ $$
 $$
 从可达侧趋近任一阈值时，它按对数发散。在特殊中点 $p=1$，两步可达词的最大重叠积为 $4/9$。三步到达对称射线可得 $(5/6)(2/3)(5/6)=25/54$。在 24 个平面内有符号端点上的精确有限搜索确认后者为最优值。[原生词轨道计数](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7308552755)
 
-可用本书的复演脚本原样重跑精确有限时钟搜索 `books/omega-unification/replay/s-arc-confined-acute.py`。
+可用实验仓的复算脚本原样重跑精确有限时钟搜索 `experiments/ch39-omega-research/replay/s-arc-confined-acute.py`。
 
 直达旋子重叠为 $d=(a^2-b^2-c^2)/N$。在较小实参数可达支上，它等于最优词重叠积的条件为 $p^8+5p^6+8p^4+4p^2-1=0$。此式从 $-1$ 严格递增并在分支阈值处为正，唯一正根为 $p_*\approx0.4227578221$。由有理根定理，可能的有理根只有 $\pm1$，二者均非根，故精确有理取样取不到该交点。较大参数可达支对应的多项式 $p^8+3p^6+4p^4+2p^3+4p^2+2p+1$ 始终为正。中点直达重叠为 $1/3$。所以最短词钟仅在实参数 $p_*$ 与直达旋子钟相等。
 
@@ -262,7 +262,7 @@ $$
 
 对任一重叠比 $r=v/u\in(0,1)$，实参数 $p>0$ 的低、高两支各有一点实现该比值。低支的 $(1-r)/(1+r)=S/M$ 为 $p+p/(1+p^2)$，从零增至一。高支的同一量为 $1/p+1/(1+p^2)$，从一减至零。两点在各指数下的归一化谱相同，实际球极投影半径 $1/\sqrt{1+p^2}$ 则不同。未归一化平均 $(u+v)/2=M/N$ 能区分两支。低支阈值小于 $2/3$，故平均大于 $9/22$。高支由 $M/N=p/(2+p^2)$ 给出上界 $1/(2\sqrt2)$。[谱与分支计算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7308518705)
 
-脚本 `books/omega-unification/replay/s-arc-acute-kernel-spectrum.py` 在多组对权下核对前十二阶精确迹。
+脚本 `experiments/ch39-omega-research/replay/s-arc-acute-kernel-spectrum.py` 在多组对权下核对前十二阶精确迹。
 
 ### S 弧中点保留旋子符号后，门谱如何改变？ {#ou-s-arc-midpoint-signed-spectrum}
 

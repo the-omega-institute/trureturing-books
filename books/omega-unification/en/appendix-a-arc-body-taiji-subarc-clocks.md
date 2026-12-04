@@ -757,7 +757,7 @@ $$
 F_{a_1},F_{a_2},F_{a_3},G_{a_3},G_{a_4}>0,\qquad
 G_{a_i}F_{a_3}-G_{a_3}F_{a_i}<0\quad(i=1,2).
 $$
-The integer interval calculation and the derivative enclosures replay with Python 3 using the source file books/omega-unification/replay/short-orthogonal-clock-minimax.py.
+The integer interval calculation and the derivative enclosures replay with Python 3 using the source file experiments/ch39-omega-research/replay/short-orthogonal-clock-minimax.py.
 
 `ARGUED` Any competitor with objective at most $e_*$ lies in that box. Lower $a_4$ to $-e_*$, decreasing $G$ while leaving $F$ fixed. At the given first two coordinates the value of $F$ at $a_3=x_*$ is at most $-e_*$, where $x_*$ is the displayed root coordinate. The starting $F$ is at least $-e_*$. Thus lowering $a_3$ reaches $F=-e_*$ within the box and decreases $G$. Raise $a_1,a_2$ to $e_*$ along this level. At every increase, $F$ at the current $a_3$ is at least $-e_*$ and $F$ at $x_*$ is at most $-e_*$. Strict increase in $a_3$ fixes the next coordinate between $x_*$ and its current value. The constrained derivatives decrease $G$ during both increases. At the final point $(e_*,e_*,x_*,-e_*)$ one has $G=e_*$. The competitor therefore has $G\ge e_*$. Strictness of the derivative bounds also determines the minimizing coefficients up to reversal and simultaneous reversal of the $b_i$.
 

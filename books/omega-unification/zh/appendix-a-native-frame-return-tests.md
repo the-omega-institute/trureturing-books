@@ -583,15 +583,15 @@ $O$ 的每个非零条目都给出非零傅里叶系数。哪些线性观测 $H=
 
 `ARGUED` 假设 $N(M)\le11\sqrt2-3$，则 $D/12<4$。将每个实际分数换成相同序位的奇整数。原来每个支撑的四个分数之和为零，替换后的和为绝对值小于四的偶整数，且三组总和为零。故排序后的三个组和只有 $(0,0,0)$ 和 $(-2,0,2)$ 两种可能。对 $u,v\in S$，实符号试验 $u^TMv$ 是三个分数之和，在支撑 $k$ 上取标签 $s_i=u_i v_{i+k}$。它与相应三个整数之和的偏差至多为 $D/12$。
 
-`CERT` 将 $\{-11,-9,\ldots,11\}$ 分成三个无序四元组，取上述两种组和。每次把尚未使用的最小整数放入下一组，分别得到 32 和 155 个分割。将每个分割的三组对应到三个支撑，再按上文 $S$ 的次序分配组内四个整数。循环移列以及同时反转行列的编号能实现三个支撑的全部置换。行列变号可任意指定头两个支撑的标签，因为 $(u,v)\mapsto((u_i v_i)_i,(u_i v_{i+1})_i)$ 在 $S^2$ 上的核平凡，因而是双射。故可让头两组各自的最小整数占据首标签。每个分割只需检查 $6\cdot6\cdot24$ 个组内排列，分别在 16 对 $(u,v)\in S^2$ 上取三个对应整数之和的最大绝对值。两种组和中，此最大值的最小值都为 15。由此 $N(M)\ge15-D/12>15-(N(M)^2-143)/6$，即 $(N(M)+3)^2>242$，与假设矛盾，给出所述上界。若分数构成等差数列，则所有 $e_i=0$，同样的实符号试验直接给出 $N(M)\ge15$ 和 $\Delta\le2/15$。`OPEN` 一般带符号权重的精确最优间距仍待确定。 [整数间距证书](https://github.com/the-omega-institute/trureturing-books/blob/39c7a04ebcce1f8200bb569592b5f5fb29eab037/books/omega-unification/replay/signed-frame-spacing.py)
+`CERT` 将 $\{-11,-9,\ldots,11\}$ 分成三个无序四元组，取上述两种组和。每次把尚未使用的最小整数放入下一组，分别得到 32 和 155 个分割。将每个分割的三组对应到三个支撑，再按上文 $S$ 的次序分配组内四个整数。循环移列以及同时反转行列的编号能实现三个支撑的全部置换。行列变号可任意指定头两个支撑的标签，因为 $(u,v)\mapsto((u_i v_i)_i,(u_i v_{i+1})_i)$ 在 $S^2$ 上的核平凡，因而是双射。故可让头两组各自的最小整数占据首标签。每个分割只需检查 $6\cdot6\cdot24$ 个组内排列，分别在 16 对 $(u,v)\in S^2$ 上取三个对应整数之和的最大绝对值。两种组和中，此最大值的最小值都为 15。由此 $N(M)\ge15-D/12>15-(N(M)^2-143)/6$，即 $(N(M)+3)^2>242$，与假设矛盾，给出所述上界。若分数构成等差数列，则所有 $e_i=0$，同样的实符号试验直接给出 $N(M)\ge15$ 和 $\Delta\le2/15$。`OPEN` 一般带符号权重的精确最优间距仍待确定。 [整数间距证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/signed-frame-spacing.py)
 
 ### 等间距与重复二元观测 {#ou-signed-frame-chernoff}
 
-`CERT` 复相位试验将等差上界收紧到 $\Delta<2000/17247$。对上述 32 个零和分割及其标签排列，从每个四元组的有序分数 $(v_0,v_1,v_2,v_3)$ 恢复 $M_{i,i+k}=(v_0+v_{i+1})/2$。保留实符号试验最大值至多为 17 的排列，余下 540 个。对每个余下矩阵及其转置取 $z=(1,(x+iy)/u,(v+iw)/t)$，两个有理单位点各自从 $(1,0,1),(3,4,5),(5,12,13),(9,40,41),(273,136,305)$ 中选取，允许前两坐标互换及分别变号。置 $L=ut$、$Q_i=|(LMz)_i|^2$。对每个矩阵均有试验满足 $1000\sum_i\lfloor\sqrt{4096^2Q_i}\rfloor>17247\cdot4096L$。相位范数的双线性表示表明转置保范，筛去的整数最大值均至少为 18，故每个等差构型均有 $N(M)>17.247$。 [整数间距证书](https://github.com/the-omega-institute/trureturing-books/blob/39c7a04ebcce1f8200bb569592b5f5fb29eab037/books/omega-unification/replay/signed-frame-spacing.py)
+`CERT` 复相位试验将等差上界收紧到 $\Delta<2000/17247$。对上述 32 个零和分割及其标签排列，从每个四元组的有序分数 $(v_0,v_1,v_2,v_3)$ 恢复 $M_{i,i+k}=(v_0+v_{i+1})/2$。保留实符号试验最大值至多为 17 的排列，余下 540 个。对每个余下矩阵及其转置取 $z=(1,(x+iy)/u,(v+iw)/t)$，两个有理单位点各自从 $(1,0,1),(3,4,5),(5,12,13),(9,40,41),(273,136,305)$ 中选取，允许前两坐标互换及分别变号。置 $L=ut$、$Q_i=|(LMz)_i|^2$。对每个矩阵均有试验满足 $1000\sum_i\lfloor\sqrt{4096^2Q_i}\rfloor>17247\cdot4096L$。相位范数的双线性表示表明转置保范，筛去的整数最大值均至少为 18，故每个等差构型均有 $N(M)>17.247$。 [整数间距证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/signed-frame-spacing.py)
 
 `MODEL` 在深度一时，将前 128 个正零点纵标按解析重数列出，对这 128 项等概率抽样。不同试验之间独立重抽纵标和六个偏移，在一次试验的门字及其重复中保持同一抽样。取 $A=4M_0/69$，其中 $M_0$ 的三行为 $(-10,-3,1),(0,0,0),(-4,4,-1)$。十二个伯努利事件概率为 $P+hm$，其中 $m$ 遍历上述奇数，$P=3/8$，$h=-2C_7/(69\pi^2)>0$。`ARGUED` 在固定且全正的类别先验下，最小的两两 Chernoff 信息就是有限类判别的渐近误判指数。限制到最难的一对给出指数上界，对最大似然判别的各竞争类用并集界给出下界。对 $p<q$，置 $a=\log(q/p)$、$b=\log((1-p)/(1-q))$、$r=b/(a+b)$。对数似然比在样本频率 $r$ 处为零，从而 $C(p,q)=r\log(r/p)+(1-r)\log((1-r)/(1-p))$。[Chernoff 的二元误判指数](https://doi.org/10.1214/aoms/1177729330)
 
-`CERT` 在 python-flint 0.9.0 中取 160 位 Arb 精度，用 `acb.zeta_zeros(1,128)` 所得零点的虚部 $\gamma_n$ 计算 $C_7=\frac1{128}\sum_{n=1}^{128}\cos(\gamma_n\log7)$。由各分数算出 $P+hm$，对全部 66 个无序对按 $p<q$ 代入 $C(p,q)$，比较所得区间的端点。以每次试验 $10^{-6}$ 奈特为单位，唯一最小指数位于分数 $(9,11)$，严格介于 $1.21291473$ 与 $1.21291475$ 之间。将 $(M_0)_{00}$ 增加 $1/2000$，$(M_0)_{22}$ 减少 $1/2000$。由带符号密度证书，扰动后的矩阵范数至多为 $403619/23400+1/1000<69/4$。其最小概率间距从 $2h$ 减至 $1.999h$，而最小指数现位于 $(7,8.999)$，严格介于 $1.21354110$ 与 $1.21354111$ 之间。所有等差设计的概率都可写成 $P+h'm$，其中 $0\le h'<h\,17250/17247$。若以一定概率用独立的 $\operatorname{Ber}(P)$ 替换观测位，则 $h'$ 收缩，Chernoff 信息亦不会增加。在该上端点仅计算分数 $(9,11)$ 就得到小于 $1.21333515$ 的界。因此在同一单位下，扰动设计的最坏配对指数严格超过所有等差设计。[带符号密度和有限零点样本](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples) [概率区间证书](https://github.com/the-omega-institute/trureturing-books/blob/39c7a04ebcce1f8200bb569592b5f5fb29eab037/books/omega-unification/replay/signed-frame-readouts.py)
+`CERT` 在 python-flint 0.9.0 中取 160 位 Arb 精度，用 `acb.zeta_zeros(1,128)` 所得零点的虚部 $\gamma_n$ 计算 $C_7=\frac1{128}\sum_{n=1}^{128}\cos(\gamma_n\log7)$。由各分数算出 $P+hm$，对全部 66 个无序对按 $p<q$ 代入 $C(p,q)$，比较所得区间的端点。以每次试验 $10^{-6}$ 奈特为单位，唯一最小指数位于分数 $(9,11)$，严格介于 $1.21291473$ 与 $1.21291475$ 之间。将 $(M_0)_{00}$ 增加 $1/2000$，$(M_0)_{22}$ 减少 $1/2000$。由带符号密度证书，扰动后的矩阵范数至多为 $403619/23400+1/1000<69/4$。其最小概率间距从 $2h$ 减至 $1.999h$，而最小指数现位于 $(7,8.999)$，严格介于 $1.21354110$ 与 $1.21354111$ 之间。所有等差设计的概率都可写成 $P+h'm$，其中 $0\le h'<h\,17250/17247$。若以一定概率用独立的 $\operatorname{Ber}(P)$ 替换观测位，则 $h'$ 收缩，Chernoff 信息亦不会增加。在该上端点仅计算分数 $(9,11)$ 就得到小于 $1.21333515$ 的界。因此在同一单位下，扰动设计的最坏配对指数严格超过所有等差设计。[带符号密度和有限零点样本](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples) [概率区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/signed-frame-readouts.py)
 
 ### 有一个未知载波相位时的两次概率读出 {#ou-signed-frame-two-quadratures}
 
@@ -599,7 +599,7 @@ $O$ 的每个非零条目都给出非零傅里叶系数。哪些线性观测 $H=
 
 `ARGUED` 写 $M_7=\mathbb E e^{i\gamma\log7}$、$s_W=\sum_{ji}W_{ji}O_{ji}$。余弦符号的混合一阶模式在两个正交分量上都贡献因子 $(2/\pi)^2$。将偏移平移到实际入射相位，得到 $Z=(P-p_{\cos})+i(P-p_{\sin})=s_W M_7 e^{i\phi}/(2\pi^2)$。在支撑 $k$ 上，整数 $45s_W$ 为 $(4+8k)s_0+2s_1+s_2$，其中 $s_0s_1s_2=1$。十二个绝对值为 $1,3,\ldots,23$，故当 $M_7\ne0$ 已知时，半径决定射影标架，$2\pi^2Z/(s_WM_7)$ 恢复 $e^{i\phi}$。即使标架已知，单个固定制备的连续实概率也无法在相位圆周上单射。这两种带标签的总体概率读数已经足够，且制备数不能再减。原先含绝对分数碰撞的权重可在相位已知时辨认标架；若两标架分数相反，再使相位相差 $\pi$，两个正交分量就都相同。
 
-`CERT` 对前两个正零点纵标等权抽样，有 $0.9139<|M_7|<0.9140$。相邻半径之差为 $|M_7|/(45\pi^2)>0.00204$，故两项报告概率的欧氏误差小于 $0.00102$ 足以恢复标架。在正确半径 $R$ 上，若 $E<R$，圆周相位误差至多为 $\arcsin(E/R)$，由半径为 $E$ 的误差圆盘的切线得到。[前两个纵标的区间证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) [概率区间证书](https://github.com/the-omega-institute/trureturing-books/blob/39c7a04ebcce1f8200bb569592b5f5fb29eab037/books/omega-unification/replay/signed-frame-readouts.py)
+`CERT` 对前两个正零点纵标等权抽样，有 $0.9139<|M_7|<0.9140$。相邻半径之差为 $|M_7|/(45\pi^2)>0.00204$，故两项报告概率的欧氏误差小于 $0.00102$ 足以恢复标架。在正确半径 $R$ 上，若 $E<R$，圆周相位误差至多为 $\arcsin(E/R)$，由半径为 $E$ 的误差圆盘的切线得到。[前两个纵标的区间证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) [概率区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/signed-frame-readouts.py)
 
 ## 两个球心的独立校准误差与共同轴向漂移 {#frame-ou-native-independent-and-shared-calibration}
 
@@ -663,10 +663,10 @@ $$
 
 令两个起点到恒等元的弦距离均小于 $1/2$，且三个虚坐标均非零。两者的轨道都避开坍缩尖点。对实部非零的 Hurwitz 单位，起点与它的内积相对恒等元的内积变化小于 $1/2$。对纯虚 Hurwitz 单位，内积是带符号的坐标。若 Hurwitz 单位 $L,R$ 满足 $Lq\bar R=q'$，则 $L\bar R$ 到恒等元的距离小于 $1$，所以 $L=R$。这种共轭只作偶数个坐标换号和循环置换，保持 $xyz$。反射使这个非零乘积反号，因此登记后两个起点属于不同原生类。[原生轨道登记](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)
 
-`CERT` 取 $h=(g_i^2)^{61}(g_j^2)^{61}$，其中 $g_j=(3+4j)/5$。精确复算核对两个长壁起点、全部 64 个实际端点和全部 576 个 Hurwitz 因子对。从仓库根目录运行下列命令。
+`CERT` 取 $h=(g_i^2)^{61}(g_j^2)^{61}$，其中 $g_j=(3+4j)/5$。精确复算核对两个长壁起点、全部 64 个实际端点和全部 576 个 Hurwitz 因子对。从实验仓库根目录运行下列命令。
 
 ```sh
-python3 books/omega-unification/replay/native-long-wall-word-certificate.py
+python3 experiments/ch39-omega-research/replay/native-long-wall-word-certificate.py
 ```
 
 ### 两壁交圆上的精确制备 {#ou-native-rational-wall-intersections}
@@ -690,10 +690,10 @@ python3 books/omega-unification/replay/native-long-wall-word-certificate.py
 
 $g$ 有无限阶，因此 $B_2$ 端点稠密。字长至多为 $L$ 时，分母指数至多为 $2L$，故精确交圆上至多有 $O(L)$ 个点。以这些点为心的弦半径 $\delta$ 邻域覆盖的弧长至多为 $O(L\delta)$。所以在该圆上一致地精确制备需要 $\Omega(1/\delta)$ 字长。
 
-`CERT` 从仓库根目录复算法平面与算术检验。
+`CERT` 从实验仓库根目录复算法平面与算术检验。
 
 ~~~sh
-python3 books/omega-unification/replay/native-wall-intersection-certificate.py
+python3 experiments/ch39-omega-research/replay/native-wall-intersection-certificate.py
 ~~~
 
 ### 保留全部卦门对称，有限次检验还能决定全局平坦性吗？ {#ou-app-native-finite-frame-symmetry}
