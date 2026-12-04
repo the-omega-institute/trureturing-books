@@ -190,6 +190,18 @@ $$
 
 对五帧以内的周期，欠缺一个至多 $300000$ 的素数幂就足以认证所有早期端点。Morrill 与 Platt 已验证 $\ln\ln n\le30$ 的范围，而在更大的 $n$ 上，乘入这个素数所得的增长超过 Axler 上界的误差。一至三帧的 $M$ 本身只含这样的素数幂。四、五帧在一块恢复偏移时也可直接处理。若须三块才恢复，取 $M$ 的因子 $S_4=9680454209$ 或 $S_5=1693044841138414829$。把词切为两半，按相位对首半贡献的余数制表，后半查找能使 $x$ 或 $U-1$ 被 $S_h$ 整除的互补余数。两种周期均无匹配。这样一次有限的模运算就覆盖了所有前缀及任意多次补零。[两半核验与因式分解（手工推导及有限计算）](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7411888002) · [整数重放](https://github.com/the-omega-institute/trureturing-experiments/blob/a1f3c66b2a04cd6e06a66bf3ae6d194184de2b1b/experiments/quantum-geometry/replay/robin-blueprint-period-halves.py) · [Morrill–Platt，定理 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
 
+::: {.theorem #thm-klein64-slot-symmetry title="坐标对称何时保持矩阵单位的乘法" status="written-proof" proof="pf-klein64-slot-symmetry" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Coordinate symmetry of matrix-unit addresses" request="https://github.com/the-omega-institute/trureturing-requests/issues/1495"}
+深度 $L\ge1$ 的一个八分球有 $4^L$ 个细面。设 $n=2^L$，把这些面双射到 $n$ 个对象之间的全部有向箭头。要求每个坐标置换都保持箭头复合或反转复合顺序。允许重选编号时，这件事恰在 $L$ 为偶数时可行。三级的 $64$ 个面至多能在同一编号下实现由一个坐标镜面生成的子群。如果还指定一个镜面必须恰好交换箭头端点，任一正深度都无法延拓到全部坐标置换。
+:::
+
+::: {.proof #pf-klein64-slot-symmetry}
+用 $*$ 记中央子面，用 $1,2,3$ 记三个角。给中央子面的每个边中点贴上原边缺少的顶点号。对留住角 $i$ 的子面，把从 $i$ 通往 $j$ 的边中点贴上 $j$。这样，坐标置换逐位作用在地址上。轮换三个坐标只固定全取中央的一个词。另一方面，保持复合的双射必把恒等箭头置换为恒等箭头。若对象置换为 $\sigma$，唯一的箭头 $i\to j$ 就须变成 $\sigma(i)\to\sigma(j)$；反序时再交换端点。三阶轮换必保持复合，因为它在二阶的顺序符号上作用平凡。若它固定 $f$ 个对象，便固定 $f^2$ 个槽。于是 $f=1$，其余对象三个一组，故 $2^L\equiv1\pmod3$。三级有八个对象，可能的 $f$ 是 $2,5,8$，固定槽最少四个。
+
+偶深度可以两位一组编码。取对象字母表 $A=\{*,1,2,3\}$。在 $A\times A$ 上同时重排两端，奇置换再反转箭头。相同的两位原样输出。若 $(i,j,k)$ 为循环顺序，把 $(*,i)$ 编成 $(j,k)$，把 $(i,*)$ 编成 $(k,j)$。对两个不同的角 $(i,j)$，令 $k$ 为余下的角。若 $(i,j,k)$ 为循环顺序就输出 $(*,k)$，否则输出 $(k,*)$。这给出十六个槽的双射。偶置换保循环顺序，奇置换倒转它，故各项均满足所需对称性。逐组拼接箭头两端便得到任意偶深度的编号。
+
+最后，单纯的转置 $(i,j)\mapsto(j,i)$ 与同时重排两端以及反转箭头都可交换。若指定一个镜面恰为转置，三个共轭镜面便只能给出同一个变换，两镜面之积就固定全部槽。但相应三阶转动会移动角子面。单个镜面仍可单独取作转置：它在每个不变父面内固定中央和一个角，因此在深度 $L$ 固定 $2^L$ 个面，恰与转置固定的对角槽数相等。其余面和槽都两两交换，可逐对编号。
+:::
+
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="octant-convex-64-mesh-and-six-prime-lock" height="540"}
 **八分弧元 $\mathcal{E}_{1/8}$ 的 $64$ 胞严格外凸细分网与六素数停机锁实验卡（`octant-convex-64-mesh-and-six-prime-lock`）。** 三维舞台聚焦第一图层「`E1/8 64 胞外凸网`」：青色与紫色球面圆弧补片在正卦限上展开 $L = 0 \to 1 \to 2 \to 3$ 整数中点四叉细分，高亮中央倒置鱼眼 `0` 分支子胞、三条 $\frac{1}{4}$ 圈边界弧与连续点亮的六素数顶点模方标记 `{2, 3, 5, 7, 11, 13}`（`64/64` 满足 $\det\mathbf{G}_3 > 0$，总角盈恒为 $\frac{1}{4}$ 圈）；拖动舞台琥珀色手柄踏入反事实 $L = 4$ 档位，舞台即刻标示 `{31, 37, 47}` 素数谱断口，直观印证 $L_{\max} = 3$ 停机锁（蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）。
 :::
