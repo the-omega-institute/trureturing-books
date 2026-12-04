@@ -184,6 +184,43 @@ The gain measures the transverse response in the absence of readout errors. At k
 
 Even above unit gain, the report depends only on $(v_3,n\cdot v)$, so reflection across $\operatorname{span}(e_3,n)$ preserves it. With $n=(e_1+e_2)/\sqrt2$, the meridian endpoint $(3/5,0,4/5)$ and the endpoint $(0,3/5,4/5)$ after a further orthogonal quarter-latitude arc give the same report. Their squared shares on the fixed $e_1$ memory line are $9/25$ and $0$, respectively. [Reflection ambiguity and error model](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294959295)
 
+## Four Gaussian readings at a fixed latitude {#ou-heat-four-gaussian-latitude}
+
+`MODEL / ARGUED` [Full heat-trace uniqueness](ch03-s04-s04-prime-frequency-clock-filters.md) concerns general displacement laws. Now fix the unit endpoint's third coordinate at $v_3=4/5$, set $m=v_1$, and couple the detector to the signed coordinate $m$ while retaining the third coordinate exactly. By [@thm-ou-ch03-imported-rh], use both signs of each ordinate with analytic multiplicity. Put $s=\sqrt{\tau}$ and $\alpha(z)=1+2sz/\log4$. At $\lambda=0,\log4,\log2-s/2,\log2+s/2$ read
+
+$$
+S_{s,T}(x)=2\sqrt{\pi}s\sum_{|\gamma|\le T}e^{-s^2\gamma^2}\cos(x\gamma),
+\qquad Y(\lambda)=mS_{s,T}(\alpha\lambda)+bB_s(\alpha\lambda).
+$$
+
+Here $B_s$ is the full pole and gamma background in the same normalization, with $\psi$ the digamma function,
+
+$$
+\begin{aligned}
+B_s(x)&=4\sqrt{\pi}s e^{s^2/4}\cosh(x/2)\\
+&\quad+\frac{s}{\sqrt\pi}\int_{\mathbb R}e^{-s^2u^2}\cos(xu)
+ [\operatorname{Re}\psi(1/4+iu/2)-\log\pi]\,du .
+\end{aligned}
+$$
+
+The four channels share $|z|\le4/5$ and $|b|\le M$ (fixed $M>0$) within each record. Competing records can fit them separately and share known $s,T$. Each reading permits arbitrary absolute error $\eta$.
+
+Write $C_0=S_{s,T}(0)/B_s(0)$ and $U=Y(0)/B_s(0)$. At the three positive lags put $A_j(z)=C_0B_j(z)-S_{s,T}(\alpha\lambda_j)$ and $B_j(z)=B_s(\alpha\lambda_j)$, so $-Y_j=mA_j(z)-UB_j(z)$. To compare drifts $z,z'$, subtract the $\log4$ row from each flank row with secant coefficient $k_\pm=(B_\pm(z)-B_\pm(z'))/(B_4(z)-B_4(z'))$, using the derivative ratio at coinciding drifts. This cancels the background difference and the contribution of the error in $U$ is $O(\eta)$.
+
+The [Landau main term](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) and Gaussian partial summation approximate the projected responses divided by $\nu=\log2/\sqrt2$ in $C^1([-4/5,4/5])$ by
+
+$$
+f_\pm(u)=e^{-(u/2\pm1/4)^2}-\frac{925}{1958}e^{-u^2}.
+$$
+
+With an inclusive cutoff and $sT\ge4$, the Gaussian tail and drift derivative contribute error at most $8e^{-16}$. The other errors tend uniformly to zero as $s\downarrow0$. Hold the two secant coefficients fixed during differentiation. For the half-sum $P$ and half-difference $D$ (minus flank minus plus flank), the limiting ratio is $\sinh(u/4)/[\cosh(u/4)-(925/1958)e^{1/16-3u^2/4}]$. In the limit $P>1/3$ and $(D/P)'>1/16$. With total $C^1$ error at most $1/4096$, one still has $P>1/4$ and $(D/P)'>1/32$. Hence $\lvert P(z)D(z')-D(z)P(z')\rvert\ge |z-z'|/512$. The reference derivative $B_4'$ is positive and comparable to $s^2$, while each flank derivative is $O(s^2)$. The secant ratios are uniformly bounded, including their derivative values on the diagonal. If the four raw readings differ by at most $\delta$, the lower bound on $B_s(0)$ gives $|U-U'|=O(\delta)$. Subtracting the reference row cancels the background difference multiplied by a common $U$. The remaining background error is $O(\delta)$, giving $\|mF(z)-m'F(z')\|_\infty=O(\delta)$ for $F=(P,D)$. Taking determinants against $F(z)$ and $F(z')$ bounds $\max(|m|,|m'|)|z-z'|$ by $O(\delta)$. The mean coordinate, $P>1/4$, and the bounded derivative of $P$ then give $|m-m'|=O(\delta)$. At coincident drifts the mean coordinate gives this last bound directly. Together these give, uniformly for sufficiently small $s$ and common $T\ge4/s$,
+
+$$
+|m-m'|+\max(|m|,|m'|)|z-z'|\le C\|Y-Y'\|_\infty .
+$$
+
+Two explanations of a report with per-channel error $\eta$ thus have $O(\eta)$ ambiguity in $m$ and in the squared share $m^2$ of the labeled memory line $\mathbb Re_1$. The starting point $(3/5,0,4/5)$ and the quarter-turn endpoint $(0,3/5,4/5)$ are distinguishable, with shares $9/25$ and $0$. The opposite quarter turn ends at $(0,-3/5,4/5)$ and agrees exactly at matching drift and background, so ideal endpoint equivalence is precisely the orbit under reflection across $v_2=0$. Chord-distance ambiguity modulo reflection is $O(\sqrt{\eta})$. Near the latitude extremum $m=3/5$, take $m'=m-\delta$ and $b'=b+C_0\delta$ to match the zero lag. A sufficiently small fixed multiple $\delta$ of $\eta$ attains the square-root order. `NUM` Using rounded zeros at $s=1/64,T=256,M=1$, choose $z=-4/5,b=0$ at the start and $z=4/5$ at the endpoint with background adjusted to match zero lag. The maximum reading difference is about $0.28835$. The upper bound on sufficiently small heat scales is existential. [Stability derivation and four-channel calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288810316)
+
 ## Clustered readings of a three-level thermal spectrum {#sec-ou-appf-clustered-three-level-thermal-readings}
 
 Take three equally spaced synthetic squared heights. At the reference cutoff, let $p_i$ be the normalized weight and $a_i$ the signed channel contrast of level $i$. After removing the common heat factor, the trace and signed fraction are $P(x)=\sum_{i=1}^3p_i x^{i-1}$ and $R(x)=\sum_{i=1}^3p_i a_i x^{i-1}/P(x)$, where $x$ is the relative heat weight of adjacent levels. When the detector reports only $|R(x)|$, the spacing of the cutoffs affects how well the middle contrast can be recovered.

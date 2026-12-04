@@ -527,6 +527,46 @@ The existing [large-height zero-window theorem](https://github.com/the-omega-ins
 
 The general $2k$-point Lagrange-interpolation witness belongs to the [original construction](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370494500). The local three-point criterion above uses the displayed determinant identity. It concerns the original reading, without entrywise squaring, and supplies no physical identification.
 
+**Paper argument (ARGUMENT; not Lean verified).** A fixed correction on the state diagonal gives another positive kernel on the actual-zero catalogue, with different geometric consequences. Under the separate RH input, put $\rho=1/2+i\gamma$ and $z_\gamma=(\rho-1)/\rho$ for distinct positive actual ordinates. Then
+
+$$
+D=\sum_{\gamma>0}|z_\gamma-1|^2
+=\sum_{\gamma>0}\frac1{1/4+\gamma^2}<\infty.
+$$
+
+Here each distinct height occurs once. The [existing weighted inverse-square summability theorem](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L268) supplies finiteness: each multiplicity is at least one, and $1/(1/4+\gamma^2)\le1/\gamma^2$. The preceding window theorem makes this catalogue infinite; its positive summands also give $D>0$. No rationality of the zero images or value for this sum is assumed. The following [catalogue repair calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402177328) concerns the same real-circle extension of $F_k$.
+
+For $k\ge2$, set $m=k-1$, $a=e_k/(2m)$ and $b=1/(2m)$. For finitely supported real weights indexed by distinct catalogue states, put $s=\sum_iw_i$, $M_h=\sum_iw_iz_i^h$ and $U=M_k-s$. Expanding the finite Fourier formula gives
+
+$$
+\begin{aligned}
+E_k&=\sum_{i,j}w_iw_jF_k(\bar z_i z_j)\\
+&=\frac12|s-2aU|^2+b\sum_{h=1}^{m}|M_h|^2-(a+2a^2)|U|^2.
+\end{aligned}
+$$
+
+The geometric-sum bound $|z^k-1|\le k|z-1|$ and Cauchy--Schwarz imply $|U|^2\le k^2D\sum_iw_i^2$. Writing $C_k=\binom{2k}{k}-1$, we have $C_{k+1}>3C_k$ for $k\ge2$, so $e_kk^2\le1/5$ and $a\le1/40$. Consequently
+
+$$
+(a+2a^2)k^2D\le\frac{21D}{200m}\le\frac{21D}{200}.
+$$
+
+Thus the single shift $\lambda=21D/200$ works simultaneously for every $k\ge2$. On this catalogue define
+
+$$
+R_{k,\lambda}(x,y)=\frac{F_k(\bar x y)+\lambda\mathbf1_{x=y}}{1+\lambda}.
+$$
+
+This kernel has unit diagonal and positive semidefinite Gram matrices of every finite size. Repeated samples are handled by first summing their weights at each actual state: before normalization, the added energy is $\lambda\sum_x|\sum_{i:x_i=x}w_i|^2$. The indicator is equality of states. The shift is a sufficient bound; no least-shift assertion is made.
+
+There is a cost for the geometry. Fix $k$ and take $N$ distinct catalogue states. The original finite Fourier matrix has rank at most $2k+1$, hence the repaired matrix has rank at least $N-(2k+1)$. The infinite catalogue therefore gives unbounded feature rank. Moreover, for distinct $x,y$,
+
+$$
+1-R_{k,\lambda}(x,y)\ge\frac{\lambda}{1+\lambda}>0.
+$$
+
+Since $D<\infty$, any injective enumeration tends to $1$ and is chord-Cauchy, whereas repaired-reading-Cauchy sequences are exactly the eventually constant sequences. This changes the Cauchy structure; the original catalogue can already be a discrete topological subspace. The result is a finite-support PSD certificate on the stated catalogue. It supplies neither a bounded infinite Gram operator on $\ell^2$ nor a finite-rank circle or quaternion completion. The combined repair and these limits remain paper arguments.
+
 **Paper argument (ARGUMENT; not Lean verified).** The obstruction concerns the original reading. A nonlinear change of its scalar output recovers an existing positive reading. The following [paper calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402474701) independently verifies the recovery of this existing reading; it introduces no new model. This changes the Gram entries; the preceding negative determinant still applies to the unchanged original reading. For unit vectors $q,r\in\mathbb R^d$, put $c=q\cdot r\in[-1,1]$ and $y=f_2(c)$. Then
 
 $$
@@ -566,6 +606,54 @@ Thus pairwise readings approach one exactly when the chords approach zero. The o
 On a circle the features reduce to $(1,\operatorname{Re}z,\operatorname{Im}z)/\sqrt2$. Any three distinct circle points are noncollinear, so their recovered Gram rank is exactly three; a catalogue containing them also has exact rank three. Here exact rank means the largest rank of its finite Gram matrices, rather than merely an upper bound from a feature map. The [existing signed quaternion model](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L54) on the full unit-quaternion sphere has the [five-coordinate feature realization](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L166). Its five states $1,-1,i,j,k$ give Gram determinant $1/8$, hence exact rank five. This is the classical real-quaternion model. Under the separate RH input, actual zero images $(\rho-1)/\rho$ remain in one complex circle: three distinct images give rank three. They do not supply the full sphere, a new action, catalogue closure or a physical identification.
 
 For native rational arithmetic, decode only the certified actual image. On that certified image, the recovered value is the unique rational $u\in[0,1]$ satisfying $5y=u(6-u)$ on this branch. The input must come from the actual rational carrier's image; rationality and membership in the interval alone do not supply that certificate. This graph does not provide a general rational square-root operation: for example, $\Phi(3/5)=3-\sqrt6$ is irrational. Actual RH ordinates need not be rational.
+
+**Paper argument (ARGUMENT; not Lean verified).** Certification of a rational image also has a joint aspect: realizing every pair of readings by rational-coordinate unit quaternions does not guarantee one shared assignment of such states to all labels. This can fail even when the whole table is compatible over the reals. Write $e_1,e_2,e_3,e_4$ for the coordinate unit vectors. For three labels $0,1,2$, prescribe the inner-product matrix $C$ and put $Y_{ij}=f_2(C_{ij})$:
+
+$$
+\begin{aligned}
+C&=\begin{pmatrix}1&0&0\\0&1&1/2\\0&1/2&1\end{pmatrix},\\
+Y_{01}=Y_{02}&=\frac{11}{20},\\
+Y_{12}&=\frac{63}{80},\\
+Y_{ii}&=1.
+\end{aligned}
+$$
+
+Pairwise realizations choose their witnesses separately, without assuming a shared state assignment. Each zero inner product is realized by $e_1,e_2$; the inner product $1/2$ is realized by $e_1$ and $(1,1,1,1)/2$. These are rational unit vectors. The whole table also has a simultaneous real realization:
+
+$$
+\begin{aligned}
+q_0&=e_1,\\
+q_1&=e_2,\\
+q_2&=(0,1/2,\sqrt3/2,0).
+\end{aligned}
+$$
+
+The three vectors are linearly independent, so $C$ is positive definite and $\det C=3/4$. That determinant alone does not exclude a rational $3\times4$ Gram factor: a rectangular factor imposes no requirement that the determinant be a rational square.
+
+The obstruction lies in the two remaining coordinates. Suppose rational unit vectors $q_0,q_1,q_2\in\mathbb Q^4$ jointly realize $C$. If $q_0=e_1$, keep the coordinates. Otherwise use the rational Householder reflection
+
+$$
+\begin{aligned}
+v&=q_0-e_1,\\
+H&=I-\frac{2vv^{\mathsf T}}{v^{\mathsf T}v},\\
+v^{\mathsf T}q_0&=1-q_{0,1},\\
+v^{\mathsf T}v&=2(1-q_{0,1})>0.
+\end{aligned}
+$$
+
+It satisfies $H^{\mathsf T}H=I$ and $Hq_0=e_1$, preserving all inner products and rational coordinates. The transformed $q_1$ is orthogonal to $e_1$. Within the three coordinates of $e_1^\perp$, the same rational reflection fixes $e_1$ and sends $q_1$ to $e_2$, again using the identity if it already equals $e_2$. The third vector must then have the form
+
+$$
+\begin{aligned}
+q_2&=(0,1/2,a,b),\\
+a,b&\in\mathbb Q,\\
+a^2+b^2&=\frac34.
+\end{aligned}
+$$
+
+This is impossible. Clear denominators to obtain integers $A=2Da$, $B=2Db$ and a positive integer $D$ with $A^2+B^2=3D^2$. Choose such a solution with least $D$. Squares modulo three are zero or one, so both $A$ and $B$ are divisible by three; the equation then forces $D$ to be divisible by three as well. Dividing all three by three gives a smaller positive $D$, a contradiction. The rational reflections are proof coordinates; they need not be supplied quaternion gates.
+
+Since $f_2$ is strictly increasing on $[-1,1]$, any unit states realizing the same $f_2$ inner-product formula with table $Y$ must have the original matrix $C$; another inverse branch cannot avoid the obstruction. Thus this entirely rational reading table has separate rational pair witnesses and a joint real witness, but no joint rational four-dimensional witness. Among symmetric unit-diagonal correlation arrays that are pairwise realizable in $\mathbb Q^4$ and jointly realizable in $\mathbb R^4$, the least number of states at which joint realization in $\mathbb Q^4$ can fail is exactly three: one unit state is realized by $e_1$, while for two states the pairwise hypothesis already supplies the joint realization.
 
 Finally, this is the signed reading: antipodes have $K_\Phi(q,-q)=0$. The projective reading $(q\cdot r)^2=(2K_\Phi-1)^2$ identifies antipodes and is a different kernel.
 

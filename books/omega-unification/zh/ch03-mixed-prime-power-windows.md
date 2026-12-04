@@ -53,6 +53,33 @@ $$
 
 两个端点报告分别为 $(0,D_T(B))$、$(0,-D_T(B))$，在 $B_T$ 恰相等，即使带标签记忆份额相差一。在上述区间内的其余孔径处，两个闭欧氏误差球在 $\eta<|D_T(B)|$ 时且仅在此时分离。对任意单位终点，若记 $a=v_1^2-v_2^2$，则记忆份额为 $(1-v_3^2+a)/2$。在已知的非零读数增益下，第二坐标的误差 $\eta$ 在反演 $a$ 时放大为至多 $\eta/|D_T(B)|$。另一个独立的精确盲点是 $v=(2/3,2/3,1/3)$ 与其绕第三轴转过直角后的端点，二者的 $v_3$ 相同，$a=0$，所以任何孔径都给出相同报告。这里的结论来自模型内的端点报告和显式公式的手工推导。[归零孔径、截尾界与有理区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290690592)
 
+## 素数余量相同的延迟制备 {#ou-prime-matched-short-lag}
+
+`MODEL / ARGUED` 用实际 $\zeta$ 零点的正负纵标并计重，沿用半宽 $\eta=1/20$ 的帐篷谱权 $H$。设延迟律 $\nu$ 支撑于 $[0,1]$，取 $\delta=1/1000$、$\widehat\nu(a)=\int e^{iav}\,d\nu(v)$，把 $H(\gamma)|\widehat\nu(\delta\gamma)|^2$ 归一化为抽样概率。两臂独立有放回抽取 $\Gamma_1,\Gamma_2$。每臂在相隔 $w$ 的两拍保留自己的纵标，以标定的速率取相位增量。各臂的加性时钟原点在各自的差分中消去。设 $S_\nu(w)$ 为未归一化加权余弦和，$Z_\nu=S_\nu(0)$。相对增量的余弦均值是 $P_\nu(w)=\mathbb E\cos(w(\Gamma_1-\Gamma_2))=[S_\nu(w)/Z_\nu]^2$。这里取的是独立抽样律的总体均值。[帐篷余量](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+取 $\nu$ 为均匀律，或取 $\nu_*=m(\delta_0+\delta_1+q(x)\,dx)$，其中 $\delta_j$ 为点质量、$m=(2+\int_0^1q)^{-1}$。令 $p(x)=1/[\pi(1+x^2)]$，由 $q(x)=p(x)+p(1-x)+\int_0^1p(x-y)q(y)\,dy$ 确定密度。积分算子在一致范数下是压缩，所得 $q$ 非负。取曝光 $s=\delta$，并记两次独立谱抽样的频差为 $X=|\Gamma_1-\Gamma_2|$。当 $\delta\downarrow0$ 时，$\nu_*$ 使拉普拉斯亏损比 $(1-\mathbb E e^{-sX})/s$ 展开中依赖延迟律的对数项系数取最小值。独立取 $V,V^\prime\sim\nu$、$d=|V-V^\prime|$，对数项中随延迟律变化的量为 $C_1(\nu)=\mathbb E[-\tfrac12\log(1+d^2)-d\arctan(1/d)]$，在 $d=0$ 取连续值。均匀律的 $|\widehat\nu(\delta\gamma)|\le2/(\delta|\gamma|)$ 给出频差二阶矩小于 $2^{30}$。对 $\nu_*$，两次延迟之差在零处有原子，使平均后的读数仍受到帐篷零点和的 $|w|\log|w|$ 尖点影响。记 $F$ 为未加延迟的余弦和，令 $K_w(t)=[2F(t)-F(t-w)-F(t+w)]/w^2$。尖点展开的余项满足 $\operatorname{Lip}(R')\le29/\eta$，对 $|t|\le\delta$、$0<w\le1/1000$ 给出 $\eta w K_w(t)\ge 2(\log(1/w)-5)(1-|t|/w)_+-3/2$。取 $t=\delta(V-V')$，两端原子保证帐篷项均值至少为 $2m^2$。归一化后的 $2(1-P_{\nu_*})/w^2=(1+S_{\nu_*}/Z_{\nu_*})\,\mathbb E K_w(t)/Z_{\nu_*}$，其中 $S_{\nu_*}$ 与 $P_{\nu_*}$ 均在 $w$ 取值。首对零点、$Z_{\nu_*}\le Z=F(0)<7$ 给出右端至少为 $0.09\,\mathbb E K_w(t)/Z^2$。于是差分随 $w\downarrow0$ 无界，而 $2(1-\cos wx)/w^2\le x^2$，故频差二阶矩发散。在 $w=2^{-40}$，这一差分大于 $1/(18w)$，因此 $P_{\rm unif}(w)-P_{\nu_*}(w)>w/40$。精确设定时距时，每路总体余弦的独立绝对误差小于 $w/80$ 仍可辨别两制备。[端点原子、局部余项和常数界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315209140)
+
+尽管短时距可分，扣背景的三个未归一化素数余量却完全相同。取 $\alpha=(1+\sqrt5)/2$，在 $\log2$ 乘以 $22-13\alpha,13\alpha-20,2-\alpha$ 的三个时距测量。来自独立延迟 $V,V'\sim\nu$ 的平移 $\delta(V-V')$ 模长至多 $\delta$、均值为零。前两处在整个平移范围分别停在素数 $2$ 帐篷的两条仿射边上，第三处的窗不含素数幂。对窗和相应背景一同作平移平均，便得到与制备无关的三个余量。归一化后的余弦还包含制备各自的总质量 $Z_\nu$。
+
+可将两制备分别配给实际弧体的直达弧与直角折路。在静态乘积时空中令光速为一，记两路长 $\ell_D<\ell_F$。给定共同到站时刻 $T>(\ell_D^2+\ell_F^2)/(2\ell_D)$，折路匀速的固有时是 $\sqrt{T^2-\ell_F^2}$。直路等待 $T-u$ 再匀速走 $u\in(\ell_D,T)$，固有时 $T-u+\sqrt{u^2-\ell_D^2}$ 可取同值。两路的终点 Hopf 值相同，沿共用法线与各自输运切向的平方份额可同取 $(9/25,16/25)$。短时距余弦辨别所配制备。若两路共用制备，余弦同读，共用有向切标架中的输运角差仍可分辨路径。[弧体测地线与终点输运](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+
+## 四个固定读数与连续的素数幂扫描 {#ou-four-point-prime-clock-scan}
+
+`MODEL / ARGUED` 在宽度 $\eta=1/2$ 的全谱泊松读数 $F_\eta$ 中，取 $s>0$、$t=e^s$。直达路线增益为一，延迟路线取 $s+\log r$ 并乘 $g\sqrt r$，其中 $79/40\le r\le160/79$、$g>0$ 在扫描期间固定。每个通道以自己的总权重 $Z$ 归一化，按实际滞后与增益扣除解析背景。具体地，令 $f=ZF_\eta/(\eta\log 2)-U$，其中 $U''-U/4=-B/\log 2$，$B$ 是该通道的极点与伽马背景。两路可分别拟合 $e^{s/2},e^{-s/2}$ 两个边界项。对校正读数乘 $\sqrt t$ 后，边界项变成仿射函数。由显式公式和正向核 $2\sinh((s-\log m)/2)$，素数幂 $m=p^j$ 给出铰链 $c_m(t-m)_+$，其中 $c_m=\chi(p)^j\log p/(m\log 2)$。延迟路线把折点移到 $m/r$，斜率乘 $gr$。$\zeta$ 的欧拉系数取 $\chi(p)=1$，本原实非主狄利克雷通道采用自身的完备化背景及独立的临界线输入。[正滞后显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [狄利克雷临界线定理](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)
+
+在窗 $[15/4,21/4]$ 内，直达路线的折点只可能来自 $4,5$，延迟路线的折点只可能来自 $8,9$。取 $(a,u,v,w)=(15/4,39/10,5,21/4)$，对连续两组三点各取右割线斜率减左割线斜率。两项差分的共同核恰是仿射读数。对一个铰链，每项差分是三点外端之间的帐篷响应，在中点取一。记 $L=\log3/\log2$、$K=\log5/\log2$、$V=\chi(2)$、$H=\chi(3)^2$、$S=\chi(5)$、$b=9/r$。直接代入得到两路的差分向量分别为
+
+$$
+\begin{aligned}
+p&=(5V^2/22,\ V^2/44+SK/5),\\
+g(A,D)&=\frac{g}{v-u}\bigl(v(9V/8+LH)/b-(V+LH),\ (V+LH)-u(9V/8+LH)/b\bigr).
+\end{aligned}
+$$
+
+当 $V=-1$，$A<0$，而 $p_1>0$。当 $V=0$，首坐标相等要求 $H=0$，第二坐标再要求 $S=0$。此时窗内所有铰链都消失，任意容许的 $r$ 和 $g>0$ 均给出重合。当 $V=1$，延迟向量的斜率 $D/A$ 随 $b$ 递增，$H=0$ 时介于 $0$ 与 $1/3$ 之间，$H=1$ 时介于 $1/3$ 与 $3/4$ 之间。直达向量的斜率随 $S=-1,0,1$ 分别为负、$1/10$、超过 $2$。因此这一支同读恰要求 $H=S=0$、$r=2$、$g=1$。两种同读情形的铰链在全窗也相同，故四个精确读数与连续扫描保留同样的重合。模 $105$ 的三个勒让德特征的乘积给出 $(V,H,S)=(1,0,0)$，在 $r=2,g=1$ 时，两路都是 $(t-4)_+/4$ 加仿射项。任取三个节点，若 $4$ 在两外端之间，只剩一个正差分，可移折点再调整正增益使它相同。若 $4$ 在外端或窗外，可把折点移到采样区间外的同侧，使差分同为零。这些三点同读均可取 $r\ne2$，所以在上述可调正增益与延迟的扫描模型中，统一保留全窗重合至少需要四个固定读数。
+
+`ARGUED / NUM` 误差作用于乘 $\sqrt t$ 之前的四个校正值，各自绝对值至多 $\epsilon$。记两项差分在这组原坐标中的行向量为 $C_1,C_2$，令 $N_j=\|C_j\|_1$。对 $\zeta$，以 $k=D/A$ 消去延迟读数，两个无误差读数类的距离为 $(p_2-kp_1)/(N_2+kN_1)$，可由四个交替符号的误差达到。距离随 $k$ 减小而增大，最小值在 $b=360/79$ 取得。在 $r=79/40$ 取 $k_*=D/A$，锐半径为 $(1/44+K/5-5k_*/22)/(2(N_2+k_*N_1))$。用有理数包住四个平方根与两个对数比，可将它夹在 $0.0039122057583492$ 与 $0.0039122057583493$ 之间。达到该半径时两类可共同报告中点。模 $33$ 的两个勒让德特征的乘积给出 $(1,0,-1)$，直达第二差分为负，延迟第二差分随 $g>0$ 为正。距离的下确界 $-p_2/N_2$ 只在 $g$ 趋于零时逼近，故锐半径 $(K/5-1/44)/(2N_2)$ 处仍可分离。用同一组包围得其值严格介于 $0.0100662765096633$ 与 $0.0100662765096634$ 之间。这些锐半径针对指定四点，且比较的是有界读数误差下的全扫描模型。[四点分类、三点反例与误差证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292673738)
+
 <a id="reunion-readout-two-delay-prime-noncancellation"></a>
 
 **在内部素数幂交点，未平移的两个贡献能否严格抵消？** `ARGUED` 对共享、宽度为一的谱律和非平行转轴，在[四角混合读数](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-inverse-leg-prime-diagonals)中令 $u=\log n$、$|v|=\log m$，其中 $n=p^a$、$m=q^b$ 都为素数幂。因 $s,t>0$ 有 $u>|v|$，故 $n>m$。两个原子强度必不相等。若 $p=q$，这是因为 $\log p/\sqrt{p^a}$ 随 $a$ 严格递减。若底数是不同的素数，强度相等将给出 $\alpha=\log p/\log q=\sqrt{p^a/q^b}$。由整数唯一分解，对数之比为无理数，而右侧的平方根又将使它成为代数数。由 Gelfond–Schneider 定理，$q^\alpha$ 应为超越数，但按定义 $q^\alpha=p$。因此，在每个这样的交点，有符号总体极限 $J(u)-J(v)$ 均非零。[Schneider，幂的超越性](https://doi.org/10.1515/crll.1935.172.65)
@@ -131,6 +158,14 @@ $$
 这个突变指出了连续素数主项会抹去的结构。对一个绝对中心为 $f>B$ 的频带，记 $\Psi(x)=\sum_{q\le x}\Lambda(q)$，其中 $\Lambda(p^k)=\log p$，其余整数权重为零。用 $dx$ 代替 $d\Psi(x)$ 时，原读数减去平滑读数恰为线性泛函 $\int_1^\infty x^{-1/2}W_B(\log x-f)\,d(\Psi(x)-x)$。平滑项在整个带内贡献质量，离散测度则在碰到素数幂后才开始给该原子加权。连续观测半宽 $B$ 时，第 $16,17$ 列子式乘以 $B^3$ 后，三阶导数在 $B_1$ 处跳跃。首带证书排除了同距离及半距离处的其他原子，故将跳跃除以已知因子即可读出素数 $19$ 的权重 $\log(19)/\sqrt{19}$。局部可积密度的相应三阶导数连续。只取指定的四点或五点样本时，若固定第 $16$ 列且不限制比较读数的导数，正光滑密度可以精确复现样本。 这里的秩属于完整的校正读数。若用平滑零点网格逐点线性近似，还要计入网格背景与泰勒余项。[原始环、显式公式与书面推导](https://github.com/the-omega-institute/trureturing-experiments/blob/8b3f0ebe09d665fafe6e0cea43c0bf418d35c50b/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.md) · [固定复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/757457c599b0a4725955d6bb06cbae95f526b45e/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.py) · [带宽反演的书面推导与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ab9ce1fb5ab1465922bf905e537b5f092c0acb4e/experiments/ch39-omega-research/replay/ch39-two-wilson-bandwidth-inverse.md)
 
 若加权子式中的背景是带宽 $B$ 的三次以下多项式，五次读数应取在哪里？在以 $B_1$ 为中心、半径为 $R$ 的区间内，令 $x=(B-B_1)/R$，并取 $R$ 使整个区间处于首个原子的外侧样条段。加权子式的信号形如 $\alpha R^3\max(x,0)^3$，其中 $\alpha>0$。在 $x=-1,-2/3,0,2/3,1$ 取样，按 $(4,-9,10,-9,4)/36$ 加权就能消去三次背景。信号与三次多项式在这五点上的最小最大绝对误差为 $\alpha R^3/27$，已经达到观测整个区间所能取得的分离度。[最佳取样位置的推导](https://github.com/the-omega-institute/trureturing-experiments/blob/96d2db6c20f2117f27b65e85d450d6de5aec7f39/experiments/ch39-omega-research/replay/ch39-prime19-optimal-bandwidths.md)
+
+## 素数窗读数的标签擦除 {#ou-erased-prime-window-labels}
+
+**两组无序素数读数对（`MODEL / ARGUED`）。** 以 [@thm-ou-ch03-imported-rh] 的经典 RH 为输入，保留 $|\gamma|\le3600$ 的全部带符号纵坐标并计重。本例用平滑帐篷窗权重 $H_*(\gamma)=\tfrac1{16}\operatorname{sinc}^2(\gamma/32)\operatorname{sinc}^8(\gamma/1280)$，原始读数为 $S_*(t)=\sum_{|\gamma|\le3600}H_*(\gamma)\cos(t\gamma)$。每条路线的装置把登记进度 $u\in[0,1]$ 编入延迟 $t_\pm=\log p+\delta\pm(1/64+u/32)$，其中 $|\delta|\le1/128$，且素数 $p=2,3$ 共用同一偏移。保留素数标签与绝对增益，但丢失各对读数内部的曝光次序。两个背景经归一化后的斜率不同，因而在下述读数误差内可排除两对读数同时反序的歧义。在圆球腰面上取端点 $\cos(\pi/8)e_j+\sin(\pi/8)e_3$（$j=1,2$），比较经过 $e_3$ 的一次转向路线与经过 $e_1,e_2$ 的两次转向路线，两路总弧角均为 $3\pi/4$。两路以相同的恒定亚光速行进。另用缓冲登记时钟，令两路在时刻 $5/12$ 的进度依次为 $7/18,5/18$。若八项读数的逐项绝对误差至多为 $1/13000$，所有相容拟合的进度差与 $1/9$ 相差至多 $16/11375$。若另由装置把进度编为角度 $(o+u)/2$ 的直线且共用原点 $o$，并以第一条直线作为记忆窗，则该时刻的真实记忆窗外份额为 $\sin^2(1/18)$。若允许各素数独立拟合偏移，进度 $1/2$ 和 $1/2+1/156250$ 可给出完全相同的无序读数对。 [条件推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359186266)
+
+**擦去差值标签的四次读数。** `MODEL` 取外腿角为 $\pi/8$ 的反射等时腰部路线，把秩一窗口对准一转路线的抵达切线。一转与两转的带标签份额 $\kappa$ 分别为 $1$ 与 $0$。先用该份额设定延迟，再擦去差值的标签。置 $\eta=1/20$，用谱权重 $H_*(y)=\eta\operatorname{sinc}^2(\eta y/2)\operatorname{sinc}^6(y/1600)$，其中 $\operatorname{sinc}(z)=\sin z/z$、$\operatorname{sinc}(0)=1$，取 $T=2^{22}$，对带符号的零点纵标按重数求和，记 $S_{*,T}(t)=\sum_{|\gamma|\le T}H_*(\gamma)\cos(t\gamma)$。在 $j=0,1,2,3$ 读取 $Y_j=u+vj+G S_{*,T}(t_j)+e_j$，其中 $t_j=\log4+\eta(1-\kappa)+\delta-\eta/2+(j-3/2)9/160$，共用时偏满足 $|\delta|\le1/200$，增益满足 $G\ge g_{\min}>0$，读数误差满足 $|e_j|\le\varepsilon$。从两个内点读数中分别减去端点连线在该处的值，再按从小到大报告两项差值的绝对值。两路即使分别拟合漂移，$u+vj$ 也会被消去。[反射腰部路线](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+`ARGUED / CERT` 只取 $\log4$ 的素数幂项时，$\delta=0$ 处的两项内点读数恰好互换，共用增益时，无噪声的排序结果相同。完整公式的背景曲率随四档延迟递增。计入截断尾项后，若共用增益，两路首次可能给出相同报告时，单次原始读数的误差半宽介于 $2.58\times10^{-6}g_{\min}$ 与 $2.62\times10^{-6}g_{\min}$ 之间。若分别拟合增益，则存在介于 $1/2000$ 与 $1/800$ 之间的共用时偏，使两路无噪声报告相同。两个排序向量的行列式在该区间两端异号，过零时向量成比例，此时一转路线的增益高 $2\%$ 至 $6\%$。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369265084)
 
 <a id="reunion-readout-four-head-prime-shares"></a>
 

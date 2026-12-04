@@ -106,6 +106,14 @@ For trace-one input write $X=I/3+D+O$, with traceless diagonal part $D$ and off-
 
 `NUM` On the first 100000 tabulated positive ordinates with $T$ set to the last table entry, positive detuning at $p=13$ gives $\Im M_+\approx-0.0540072$, or about $0.527004$ success per trial. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404910416)
 
+<a id="mirror-arc-qomega-relative-phase-zero"></a>
+
+**How can a real joint instrument read relative phase?** `MODEL` In one arm phase $\theta$ prepares $(e_1+e^{i\theta}e_2)/\sqrt2$. With equal priors compare preparations $(\theta,\varphi)$ and $(\theta,-\varphi)$, hiding the sampled phase labels from the observer. Write $Y$ for the Pauli matrix $\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$. The observable $Y\otimes Y$ is real and both outcome projectors $(I\pm Y\otimes Y)/2$ are rational matrices.
+
+`ARGUED` Set $U=\mathbb E[\sin\theta\sin\varphi]$. Expand each one-arm density as $(I+\cos\theta\,X+\sin\theta\,Y)/2$ with $X$ the Pauli flip. The part of the joint density difference visible to real measurements is $(U/2)Y\otimes Y$. The best single-trial success is therefore $(1+|U|)/2$, attained by the displayed projectors. Set $\theta=\gamma\log p$ with fixed prime $p$ and sample nontrivial zero ordinates $0<\gamma\le T$ with multiplicity. Independent draws give $U=(\mathbb E\sin\theta)^2$. Sharing the same zero gives $U=\mathbb E\sin^2\theta$ and success $3/4-\mathbb E[\cos(\gamma\log(p^2))]/4$. The book's [frozen classical Riemann hypothesis theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and [sharp-cutoff Landau sum](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) give the expansion $3/4+(\log p)/(4p\log T)+o_p(1/\log T)$. The success-rate difference between the two sampling laws is exactly $\operatorname{Var}(\sin\theta)/2$.
+
+`NUM` On the first 100000 tabulated positive ordinates, the empirical independent and shared success rates at $p=2$ are about $0.50000000$ and $0.76032617$. At $p=13$ they are about $0.50000000$ and $0.75586367$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404979520)
+
 <a id="mirror-arc-qomega-native-query-parity"></a>
 
 **What can one and two calls reveal about the same hidden gate?** `MODEL` In the ordered basis $(1,\mathbf i,\mathbf j,\mathbf k)$ take $a,b\in\{-1,1\}^3$ as the left and right trigram signs in $(\mathbf i,\mathbf j,\mathbf k)$ order. Use [the chapter's gate](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-native-second-cut) $H(q)=u_a q\bar u_b$. Define $\epsilon=\prod_{t=1}^3a_tb_t$, positive for an even number of minus signs and negative for an odd number. With equal class priors draw uniformly within the class, once per trial. Hold the same address fixed for both parallel calls. Access is through the ordinary coherent channel on an arbitrary four-dimensional register, with a private reference allowed.
@@ -113,6 +121,24 @@ For trace-one input write $X=I/3+D+O$, with traceless diagonal part $D$ and off-
 `ARGUED` Use $\mathrm{vec}(M)=\sum_{r,s}M_{rs}|r,s\rangle$. Apply the channel to the first half of $|\Phi_4\rangle=\sum_{t=0}^3|t,t\rangle/2$. Each gate contributes $|\mathrm{vec}(H)\rangle\langle\mathrm{vec}(H)|/4$ to the normalized Choi matrix. A gate entry has degree at most one in each side's signs, so a channel entry has degree at most two on each side. Multiplying by six-sign parity and averaging leaves an unpaired sign in every term. The conditional channels agree, and direct evaluation gives $I_{16}/16$ for both Choi matrices. Their one-call output densities agree even with a reference, giving optimal success $1/2$. If each call independently redraws the address within the same hidden parity class, any number of uses of the resulting depolarizing channel still gives success $1/2$.
 
 `ARGUED` Write $M_{r,s}(q)=r q\bar s$ and $v_{r,s}=\mathrm{vec}(M_{r,s})/2$. Prepare $v_{\mathbf i,\mathbf i}$, where $M_{\mathbf i,\mathbf i}=\mathrm{diag}(1,1,-1,-1)$. One use of the same $H$ on each register yields $\mathrm{vec}(HM_{\mathbf i,\mathbf i}H^\top)/2$. Here $HM_{\mathbf i,\mathbf i}H^\top=M_{u_a\mathbf i\bar u_a,u_b\mathbf i\bar u_b}$. Positive left sign product sends the first axis to a signed $\mathbf j$, negative to a signed $\mathbf k$, and likewise on the right. The four $v_{r,s}$ for $r,s\in\{\mathbf j,\mathbf k\}$ are orthonormal. Measure their four rank-one projectors and the complementary projector in the sixteen-dimensional joint space. Each ray occurs for sixteen addresses and the complement has probability zero. Matching axes identify even parity and distinct axes identify odd parity with certainty. Either register individually has marginal $I_4/4$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405115791)
+
+<a id="mirror-arc-qomega-minimal-pair-probe"></a>
+
+**How simple can the two-call detector be?** `MODEL` Keep the [hidden-gate experiment](#mirror-arc-qomega-native-query-parity), labeling quaternion coordinates $(1,\mathbf i,\mathbf j,\mathbf k)$ by $(0,1,2,3)$. Prepare $(|00\rangle-|33\rangle)/\sqrt2$ on two registers. Send each through one use of the same fixed address and read each detector in the coordinate basis.
+
+`ARGUED` An even address gives a signed permutation matrix. An odd address gives a real orthogonal matrix whose entries all have absolute value $1/2$. For the scalar input this follows from the Hamming distance of the sign triples. For any other coordinate column, conjugating the right rotor by a coordinate unit flips an even number of signs and preserves the parity test. For real $s,t\ge0$ with $s^2+t^2=1$, input $s|00\rangle-t|33\rangle$ gives output coefficient matrix $H\operatorname{diag}(s,0,0,-t)H^\top$. On an even address the two reported coordinates always agree. On an odd address all four diagonal amplitudes are $(s-t)/4$. Guessing even for agreement gives equal-prior success $1-(s-t)^2/8$. Taking $s=t=1/\sqrt2$ identifies every one of the $64$ addresses' parities.
+
+`ARGUED` For a product preparation across calls, pair every even address with the odd address obtained by flipping its first left sign. The relative gate $W$ satisfies $(W+W^\top)/2=I/2$ because the two left rotors have dot product $1/2$. For any single pure input the two possible outputs have overlap with real part $1/2$, including a private local reference. On a two-call product input the magnitude of the output overlap is at least $1/4$, precluding exact discrimination. Thus the minimum Schmidt rank for certainty with a pure parallel input is two. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405253149)
+
+<a id="mirror-arc-qomega-serial-three-query"></a>
+
+**How many calls suffice with one evolving register?** `MODEL` Keep the equal priors and uniform within-class draws of the [hidden-gate experiment](#mirror-arc-qomega-native-query-parity), fixing the same address throughout each trial. Allow one four-dimensional register, arbitrary input, known unitary controls between calls and an arbitrary final measurement. The register holds the entire quantum memory, and there are no intermediate measurement records.
+
+`ARGUED` Interpose any complex unitary $C$ between two serial calls. For a unit input $x$ the output vector is $HCHx$. The [normalized Choi identity for each parity class in the one-call hidden-gate experiment](#mirror-arc-qomega-native-query-parity) gives $\mathbb E[H_{ik}H_{\ell j}\mid\epsilon]=\delta_{i\ell}\delta_{kj}/4$ for each parity class separately. Contracting indices gives the same vector mean $v=C^\top x/4$ in both ensembles, with squared norm $1/16$. Positivity of covariance means that each averaged output density dominates $vv^\dagger$. Subtracting that common positive operator leaves trace $15/16$ on each side, so equal-prior success after two serial calls is at most $1/2+(15/16)/2=31/32$. Convex decomposition gives the same bound for mixed inputs.
+
+`ARGUED` Three calls suffice. Launch the scalar coordinate $1$, use $H$ twice, apply the known gate $M_{\mathbf i,\mathbf i}(q)=\mathbf i q\bar{\mathbf i}$ and use $H$ once more. Each side rotor cubes to $-1$, so $H^3=I$ and the first two uses give $H^\top$. The output is $(HM_{\mathbf i,\mathbf i}H^\top)(1)$. When the two transformed coordinate axes agree the terminal ray is $[1]$; when they differ it is $[\mathbf i]$. A coordinate measurement determines parity for every address. Three is therefore the exact minimum in this reversible single-register model.
+
+`CERT` Enumerate the $64$ rational $4\times4$ gate matrices. In each class of $32$, averaging the outer products of $\operatorname{vec}(H)/2$ gives $I_{16}/16$. Applying the three-call sequence to each address sends all $32$ even addresses to $[1]$ and all $32$ odd addresses to $[\mathbf i]$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405472241)
 
 ## Shared phases across address factors
 
@@ -625,3 +651,136 @@ A missing harmonic still has a finite-height response. For an absent prime $\ell
 `CERT` At base two the first 32 positive ordinates identify every input. If one normalized nonnegative weight rule must preserve all input dot products exactly, the earliest available prefix ends at the 301st positive ordinate. For the upper bound, select 64 nodes in this prefix and solve for the cosine moments of orders zero through 63. An interval solve at the published ordinate errors certifies strictly positive weights. For the lower bound, the published integer coefficients give a cosine polynomial with zero constant term whose value exceeds 9985 on each of the first 300 nodes.
 
 `ARGUED` Exact isometry would give zero for all 63 nonconstant cosine moments and hence zero mean for the polynomial, contradicting its pointwise positivity. This threshold concerns arbitrary inputs of 64 independent coefficients. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
+
+## Measuring the route deficit from its Fejér spectrum
+
+<a id="mirror-arc-qomega-route-li-deficit"></a>
+
+**What does zero positivity measure in the two-arc experiment?** `MODEL / ARGUED` Use the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and write $z_\rho=1-1/\rho$ for each nontrivial zero. Its modulus is one, so $C=\operatorname{Re}z_\rho^n$ lies in $[-1,1]$. In the [tangent-probe experiment](#mirror-arc-qomega-route-copy-count) choose the initial tangent $e_2$ with probability $(1+C)/2$, and $e_3$ otherwise. The copies share both this choice and the hidden rotor. Switching the initial tangent interchanges the two output axes, so the route density difference is multiplied by $C$. Keeping the original interpretation of the outcomes gives success $1/2+g_t C$. An observer who knows the calibration and can swap labels attains $1/2+g_t|C|$.
+
+Relative to the axial benchmark $1/2+g_t$, sum the fixed rule's deficits over conjugate zero pairs with multiplicity. The result is
+
+$$
+ \sum_{\rho} g_t(1-\operatorname{Re}z_\rho^n)=g_t\lambda_n .
+$$
+
+Each deficit is nonnegative and is $O_n(|\operatorname{Im}\rho|^{-2})$ at large height. Here $\lambda_n$ is the classical Li coefficient. The sum is across calibrations. Assigning the arithmetic phase to the preparation coin is part of the experiment.
+
+`NUM` The first harmonic where swapping labels improves any reading is $n=23$. For positive ordinates the phase $\theta_j=2\arctan(1/(2\gamma_j))$ decreases with height, and $\pi/(2\theta_1)=22.2120321\ldots$. At $n=23$ we have $23\theta_1<\pi$ and $23\theta_2<\pi/2$, so only the lowest conjugate pair switches. With two copies $g_2=1/8$. The two summed deficits agree at $1.31233102\ldots$ for $n=22$. At $n=23$ they are $1.42627148\ldots$ and $1.39842403\ldots$, using an independent evaluation of the coefficients of $\log\xi(1/(1-u))$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397473720)
+
+<a id="mirror-arc-qomega-route-fejer-estimator"></a>
+
+**Can bounded native readings estimate the same Li coefficient under the original persistent zero-occurrence law?** `MODEL / ARGUED` Yes, provided one can independently select the required finite harmonic preparations and retain the setting label and true route record for later scoring. The preceding Li identity is an unweighted sum across calibrations; sampling the same-harmonic deficit by probability instead gives a weighted mean. A finite Fejer expansion absorbs that weight into known coefficients. Each batch prepares one harmonic and uses one fixed binary detector.
+
+Fix integers $n\ge1,t\ge2$ and width $b>0$. Let $o$ index every signed analytic occurrence of a nontrivial zero, retaining each occurrence at a multiple zero. By the RH result imported above, write $\rho_o=1/2+i\gamma_o$ and draw $O$ from the original full persistent law
+
+$$
+\begin{aligned}
+p_o&=\Pr(O=o)=\frac{A}{b^2+\gamma_o^2},\qquad
+A=\frac{b}{Z_b(0)}>0,\qquad \sum_o p_o=1,\\
+\theta_o&=2\arctan\frac1{2\gamma_o},\qquad
+C_j(o)=\cos(j\theta_o),\qquad d_j(o)=1-C_j(o).
+\end{aligned}
+$$
+
+Here $A$ is the known original normalizing constant. Neither signs nor multiplicities are merged. The preceding real Li convention is $\lambda_n=\sum_o d_n(o)$, twice the positive-ordinate sum with multiplicity; convergence of this real series is proved below.
+
+State the preparation access as $H_{\rm fin}$: choose one setting $J$ by a finite lottery independent of $O$. Given $O=o,J=j$, choose tangent $e_2$ with probability $(1+C_j(o))/2$, and $e_3$ otherwise. Draw this tangent once, use the same preparation law for either route with equal route priors, and share both the tangent choice and one independent uniform eight-octant rotor across all $t$ spins. The preparation side can read the occurrence to set this coin. The fixed detector receives neither $O,J$ nor the true route and first guesses the route. Only afterward is the retained true route used to form the success bit $U\in\{0,1\}$, and the retained $J$ used to score it. Unselected harmonics have no outcomes; no benchmark trial or coupling between harmonics is supplied.
+
+Put $\delta=b^2-1/4$ and define the entirely known coefficients
+
+$$
+\begin{aligned}
+a_0&=n+2\delta,\qquad
+a_j=2(n-j)\quad(1\le j<n),\qquad a_n=-2\delta,\\
+S_n&=\sum_{j=1}^n|a_j|=n(n-1)+2|\delta|,\qquad
+c=\frac{g_t a_0}{2A}.
+\end{aligned}
+$$
+
+When $S_n>0$, select $J$ with probability $|a_j|/S_n$ among settings with $a_j\ne0$. Using exactly the $g_t$ of the [original octant route experiment](#mirror-arc-qomega-route-copy-count), the actual payoff and conclusions are
+
+$$
+\begin{aligned}
+X&=c+\frac{S_n}{2A}\operatorname{sgn}(a_J)(U-1/2),\\
+X&\in\left\{c-\frac{S_n}{4A},\ c+\frac{S_n}{4A}\right\},\\
+\mathbb E[X\mid O=o]&=\frac{g_t d_n(o)}{p_o},\qquad
+\mathbb E X=g_t\lambda_n,\qquad
+\operatorname{Var}X\le\frac{S_n^2}{16A^2}.
+\end{aligned}
+$$
+
+Thus $X/g_t$ estimates $\lambda_n$ with variance at most $S_n^2/(16A^2g_t^2)$. No coefficient uses the unknown $\lambda_n$. The payoff may be negative and is not a success probability. Its bound is uniform in height for fixed $n,t$.
+
+**How does a fixed detector supply the scored bit?** Reuse the projections $P_a$ of the octant experiment. Label the two routes so their axial-input mixtures are $\sigma_0=(P_y+P_z)/4$ and $\sigma_1=(P_x+P_y)/4$. Put $D_t=\sigma_0-\sigma_1=(P_z-P_x)/4$. The complete overlap singular-value calculation above gives $\|D_t\|_1=4g_t$, including odd and even copy counts and overlaps zero or one, with the same rotor distribution. After the shared tangent coin, the route states are $\tau_0(C)=(\sigma_0+\sigma_1)/2+CD_t/2$ and $\tau_1(C)=(\sigma_0+\sigma_1)/2-CD_t/2$. Set $Q_t=\operatorname{sgn}D_t$, zero on its kernel. Measure the effect $M=(I+Q_t)/2$ to guess route zero and $I-M$ to guess route one. Kernel ties are fair. Since $\operatorname{Tr}D_t=0$ and $\operatorname{Tr}(Q_tD_t)=\|D_t\|_1$,
+
+$$
+\begin{aligned}
+q(C)&=\frac{\operatorname{Tr}(M\tau_0(C))+\operatorname{Tr}((I-M)\tau_1(C))}{2}\\
+&=\frac12+\frac C2\operatorname{Tr}(MD_t)=\frac12+g_t C.
+\end{aligned}
+$$
+
+Consequently $\mathbb E[U\mid o,J=j]=q(C_j(o))$. To include the scoring record in the state, put $Z=\operatorname{diag}(1,-1)$ and $\omega_t(C)=\tfrac12\sum_{r=0}^1|r\rangle\langle r|\otimes\tau_r(C)$. Its success effect is $F_t=(I+Z\otimes Q_t)/2$. This is bookkeeping for a spin guess followed by comparison with the classical route, without disclosing that route to the detector. If the scoring record is also discarded, the equal-prior state $(\tau_0(C)+\tau_1(C))/2$ is independent of $C$; an unlabeled guess bit cannot serve as $U$.
+
+**Why does the finite expansion cancel the inverse-square weight exactly?** Direct division gives $z_o=(\gamma_o^2-1/4+i\gamma_o)/(\gamma_o^2+1/4)=e^{i\theta_o}$ and $d_1(o)=1/[2(\gamma_o^2+1/4)]$. From $1-z^n=(1-z)\sum_{r=0}^{n-1}z^r$ and $d_n=|1-z^n|^2/2$, obtain $d_n=d_1F_n$, where the unnormalized Fejer polynomial is
+
+$$
+\begin{aligned}
+F_n(\theta)&=\left|\sum_{r=0}^{n-1}e^{ir\theta}\right|^2
+=n+2\sum_{j=1}^{n-1}(n-j)\cos(j\theta),\\
+\frac{d_n(o)}{p_o}
+&=\frac{F_n(\theta_o)+2\delta d_n(o)}{2A}
+=\frac{a_0+\sum_{j=1}^n a_jC_j(o)}{2A}.
+\end{aligned}
+$$
+
+In the expanded double sum, there are $n$ terms with exponent difference zero and $n-j$ each with differences $+j$ and $-j$. The usual normalized Fejer kernel is $F_n/n$. The second identity uses $b^2+\gamma_o^2=(\gamma_o^2+1/4)+\delta$. These are finite occurrencewise identities, with no exchange of infinite sums. Averaging the single selected setting now gives
+
+$$
+\begin{aligned}
+\mathbb E[X\mid o]
+&=c+\frac{S_n}{2A}\sum_{j:a_j\ne0}\frac{|a_j|}{S_n}
+ \operatorname{sgn}(a_j)g_tC_j(o)\\
+&=\frac{g_t}{2A}\left(a_0+\sum_{j=1}^n a_jC_j(o)\right).
+\end{aligned}
+$$
+
+This proves the conditional mean. With $r=S_n/(4A)$, the literal binary outcomes satisfy $(X-c)^2=r^2$. Hence the conditional variance is $r^2-(g_td_n(o)/p_o-c)^2$ and the full-law variance is $r^2-(\mathbb EX-c)^2$, both at most $r^2$. Both endpoints actually occur because $0<q(C_j)<1$ at every selected setting. In particular, $F_t$ is not a projection on fair ties; squaring a first-moment operator cannot replace the actual second payoff moment. The variance here follows directly from the two numerical endpoints.
+
+**Passing from finite occurrences to the original full law.** Riemann--von Mangoldt counting for signed occurrences with multiplicity, $N(R)=\#\{o:0<|\gamma_o|\le R\}$, gives $N(R)=O(R\log(2+R))$ and $N(2R)-N(R)\sim R\log R/\pi$. The modulus bound in the finite factorization gives $0\le d_n\le n^2/[2(\gamma_o^2+1/4)]$. On a shell $2^\ell R<|\gamma_o|\le2^{\ell+1}R$, both $p_o$ and fixed-$n$ $d_n(o)$ are $O((2^\ell R)^{-2})$, and the occurrence count is $O(2^\ell R\log(2+2^\ell R))$. Summing $2^{-\ell}\log(2+2^\ell R)/R$ gives omitted probability $\epsilon_R=O(\log(2+R)/R)$ and omitted real Li sum $\sum_{|\gamma_o|>R}d_n(o)=O_n(\log(2+R)/R)$.
+
+Let $\mathcal O_R=\{o:|\gamma_o|\le R\}$, $m_R=\sum_{\mathcal O_R}p_o=1-\epsilon_R$ and $\bar C_{j,R}=\sum_{\mathcal O_R}p_oC_j(o)$, keeping the original weights. The finite identity is
+
+$$
+\begin{aligned}
+\mathbb E[X\mathbf1_{\{O\in\mathcal O_R\}}]
+&=\frac{g_t}{2A}\left(a_0m_R+\sum_{j=1}^n a_j\bar C_{j,R}\right)\\
+&=g_t\sum_{o\in\mathcal O_R}d_n(o).
+\end{aligned}
+$$
+
+The constant term is $a_0m_R$. Since $a_0>0$, put $B=c+r$; then $|X|\le B$. The omitted first moment has absolute value at most $B\epsilon_R$, and the omitted second moment is at most $B^2\epsilon_R$. Letting $R\to\infty$ proves the full mean and finite variance. This cutoff is a proof device, with neither sampler renormalization nor a required occurrence filter at the instrument.
+
+**Boundaries.** Precisely $n=1,b=1/2$ gives $S_n=0$. No harmonic lottery is needed: take the constant $X=g_t/(2A)$. The identity $d_1/p_o=1/(2A)$ and original normalization already imply $\lambda_1=1/(2A)$, using the known normalizer. At $n=1,b\ne1/2$ there is only $J=1$, and the payoff is $g_t(1+2\delta)/(2A)-(\delta/A)(U-1/2)$. At $b=1/2,n\ge2$, the top coefficient $a_n$ vanishes and only settings $1,\ldots,n-1$ are needed. For $t=1$, all $P_a=I$, $D_1=0$ and $g_1=0$; choose $X=0$ for the zero native target, without division by $g_1$. If $d_n(o)=0$, the conditional target $g_td_n(o)/p_o$ vanishes but the stochastic $X$ need not vanish on each trial. At $C_n=-1$ the fixed-label deficit is $2g_t$, whereas relabeling gives zero deficit. This construction always uses $C_j$, rather than $|C_j|$. All bounds fix $n,t$ and give no bound uniform over every harmonic order.
+
+**Why not amplify the same-harmonic common readout?** Apply the same self-adjoint score operator $W_o$ to the benchmark and calibrated states at the same $n$, even allowing dependence on the occurrence. Their difference is $\omega_t(1)-\omega_t(C_n)=d_n Z\otimes D_t/4$, of trace zero and trace norm $2g_td_n$. If $W_o$ has spectral diameter $\ell_o$, subtracting its spectral midpoint leaves norm $\ell_o/2$. Trace duality gives
+
+$$
+\left|\operatorname{Tr}W_o[\omega_t(1)-\omega_t(C_n)]\right|
+\le \ell_o g_td_n.
+$$
+
+At $d_n>0$, obtaining $g_td_n/p_o$ therefore requires $\ell_o\ge1/p_o$. The operator $(F_t-I/2)/p_o$ attains this diameter and target contrast. At high height $\theta_o=1/\gamma_o+O(\gamma_o^{-3})$, so $d_n/p_o\to n^2/(2A)>0$, with $d_n>0$ eventually and $p_o\to0$. Thus no family of common score operators with uniformly bounded spectral diameters can realize the prescribed contrast at every occurrence. The finite harmonic construction uses a known baseline and separately selected preparation, without imposing that common contrast.
+
+**What changes for actual inverse-weighted noise?** Given the same $o$, let benchmark and same-harmonic success bits $U_B,U_C$ have means $q(1),q(C_n(o))$. For any binary coupling write $\alpha_o=\Pr(U_B=1,U_C=0\mid o)$, $\beta_o=\Pr(U_B=0,U_C=1\mid o)$ and $r_o=\alpha_o+\beta_o$. Their marginals give $\alpha_o-\beta_o=g_td_n$, hence $r_o\ge g_td_n$. Nonnegative summation for $Y=(U_B-U_C)/p_o$ gives exactly
+
+$$
+\mathbb E|Y|=\sum_o r_o,\qquad
+\mathbb E Y^2=\sum_o\frac{r_o}{p_o}
+\ge g_t\sum_o\frac{d_n(o)}{p_o}=\infty.
+$$
+
+The last step uses the positive limit above and infinitely many distinct heights. With conditionally independent shots, $\alpha_o=q(1)[1-q(C_n)]$ and $\beta_o=[1-q(1)]q(C_n)$ both tend to $q(1)[1-q(1)]>0$. Thus $\mathbb EY_+=\sum_o\alpha_o=\infty$ and $\mathbb EY_-=\sum_o\beta_o=\infty$; the full signed mean is undefined. A general coupling is integrable exactly when $\sum_o r_o<\infty$, and only then may its conditional means be summed to give $\mathbb EY=g_t\lambda_n$. An extra abstract coupling using $V\sim\operatorname{Unif}[0,1]$ independently of $O$, $U_B=\mathbf1_{\{V\le q(1)\}}$, $U_C=\mathbf1_{\{V\le q(C_n)\}}$ attains $r_o=g_td_n$ and is integrable, still with infinite second moment. The native protocol does not automatically supply this coupling.
+
+**The exact single-harmonic boundary.** With only the original $\omega_t(C_n(o))$ preparation, every fixed bounded measurement with numerical scores independent of the occurrence has mean $\alpha+\beta C_n(o)$, because the state is affine in $C_n$. For $n\ge2,t\ge2$ it cannot equal $g_td_n(o)/p_o$ at every actual occurrence. Otherwise the finite expansion makes their difference a trigonometric polynomial vanishing at infinitely many distinct positive phases tending to zero. Analyticity forces it to vanish identically, contradicting cosine orthogonality: its $\cos((n-1)\theta)$ coefficient is $g_t/A\ne0$. The affine one-setting or constant construction at $n=1$ is exactly the exception above. This boundary concerns occurrencewise structural representation by one preparation. It does not exclude an accidental single aggregate equality, arithmetic on a recorded occurrence, or finite harmonic access. The result proved here is manual mathematics under $H_{\rm fin}$; preparation and scoring remain `MODEL`, with their physical selection undetermined by RH.

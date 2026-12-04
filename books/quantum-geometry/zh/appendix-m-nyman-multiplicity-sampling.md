@@ -356,6 +356,32 @@ $$
 
 对满足 $a+b>0$ 的两个非负间距，部分分式和倒二次幂矩给出 $M(a,b)=(a^2+ab+b^2)/(a+b)$。当 $a=b>0$ 时，乘积的缺量为 $2T-T^2$，其中 $T=a^2/(u^2+a^2)$，积分给出 $3a/2$。若 $a>0$，总和相同的两组间距 $(a,a)$ 与 $(3a/2,a/2)$ 分别给出质量 $3a/2$ 与 $13a/8$，故一阶项随间距形状变化。此估计适用于固定有限 $L$ 和零求值深度，允许间距重合或取零。移动深度积分和插值解释各自需要下文的对应条件。 [二次误差界](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L469) · [质量的界与缩放律](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L493) · [两间距公式](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L352)
 
+**间距质量的精确计算。** 对长度为 $L\ge1$ 的间距族置 $x_i=p_i^2$。当各 $x_i$ 两两互异时，分子 $\prod_i(s+x_i)-s^L$ 的次数至多为 $L-1$。在 $s=-x_i$ 取仿射分母的留数，得到
+$$
+M(p)=\sum_i\frac{x_i^{L-1}|p_i|}{\prod_{j\ne i}(x_i-x_j)}.
+$$
+每个留数按单间距公式积分。如果某一节点为零，其贡献为零，其中 $L=1$ 时采用 $x^0=1$。[平方节点互异的公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_barycentric_sum)
+
+若所有间距的幅值都等于 $|a|$，先对单位间距展开几何和，再作换元 $u=1/v$，便可使用倒二次幂矩。由齐次性得到
+$$
+M(a,\ldots,a)=|a|\sum_{j=0}^{L-1}\frac{\binom{2j}{j}}{4^j}.
+$$
+[等幅值公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_equal_gap_sum)
+
+取满足 $a^2\ne b^2$ 的间距 $a,b$，记 $q$ 为全部其余坐标。在 $s=u^2$ 处，两个有理因子的恒等式给出递推
+$$
+M(a,b,q)=\frac{a^2M(a,q)-b^2M(b,q)}{a^2-b^2}.
+$$
+右侧两个较短间距族都保留 $q$。由于坐标置换保持原乘积，只要平方间距存在不同值，就可选取一对递推。每次减少一个间距，直至使用等幅值公式。例如 $M(1,2,1)=[M(1,1)-4M(2,1)]/(1-4)=47/18$。这些公式用于零深度一阶系数的求值。[两点递推](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair)
+
+**覆盖节点重合的单纯形公式。** 令 $d=L-1$，$w_1,\ldots,w_L$ 为概率单纯形的重心坐标，$dw$ 为前 $d$ 个坐标的勒贝格体积，总质量为 $1/d!$。取 $f(t)=\max(t,0)^{d+1/2}$，则
+
+$$
+M(p)=\int_{\Delta_d} f^{(d)}\!\left(\sum_{i=1}^L w_i p_i^2\right)\,dw.
+$$
+
+对于 $t\ge0$，$f^{(d)}(t)=2\Gamma(d+3/2)\sqrt{t}/\sqrt{\pi}$，零点也满足该式。令 $Y=\sum_{i=1}^L p_i^2 X_i$，其中 $X_i$ 为相互独立、速率为 $1$ 的指数变量。有理乘积是 $Q_p(u)=\mathbb E[e^{-Y/u^2}]$。沿半轴积分 $1-Q_p(u)$ 给出 $M(p)=(2/\sqrt{\pi})\mathbb E[\sqrt Y]$。径向换元将这个矩分成伽马矩与单纯形平均。节点可以任意重合或取零。$L=1$ 时单纯形积分在唯一节点求值，得 $|p_1|$。将所得 $M(p)$ 乘以上文的 $2\binom{n+L-1}{L}$，即得零求值深度的一阶项。 [单纯形公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral) · [Carl de Boor，*Divided Differences*（2005），式 (52)](https://arxiv.org/pdf/math/0502036v1)
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

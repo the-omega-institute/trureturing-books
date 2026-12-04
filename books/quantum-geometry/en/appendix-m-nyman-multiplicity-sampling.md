@@ -358,6 +358,32 @@ Multiplying this by $1-Q_p(u)\le\sum_i p_i^2/u^2$ leaves an integrable bound wit
 
 For two nonnegative gaps with $a+b>0$, partial fractions and the inverse-quadratic moments give $M(a,b)=(a^2+ab+b^2)/(a+b)$. At $a=b>0$, the deficit is $2T-T^2$ with $T=a^2/(u^2+a^2)$, which gives $3a/2$. The equal-sum pairs $(a,a)$ and $(3a/2,a/2)$ have masses $3a/2$ and $13a/8$ for $a>0$, so the linear term depends on gap shape. The estimate is for fixed finite $L$ and evaluation depth zero, including repeated or zero gaps. The moving-depth integral and interpolation interpretations carry the separate hypotheses given below. [Quadratic error bound](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L469) · [Mass bounds and scaling](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L493) · [Exact two-gap formula](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L352)
 
+**Exact evaluation of the gap mass.** Put $x_i=p_i^2$ for a family of length $L\ge1$. When the $x_i$ are pairwise distinct, the numerator $\prod_i(s+x_i)-s^L$ has degree at most $L-1$. Its affine residues at $s=-x_i$ give
+$$
+M(p)=\sum_i\frac{x_i^{L-1}|p_i|}{\prod_{j\ne i}(x_i-x_j)}.
+$$
+Each residue integrates by the one-gap formula. If one knot is zero, its term is zero, with $x^0=1$ when $L=1$. [Distinct-knot formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_barycentric_sum)
+
+For all gaps equal in magnitude to $|a|$, the geometric sum of the unit-gap defect and the substitution $u=1/v$ reduce the integral to the inverse-quadratic moments. Homogeneity then gives
+$$
+M(a,\ldots,a)=|a|\sum_{j=0}^{L-1}\frac{\binom{2j}{j}}{4^j}.
+$$
+[Equal-magnitude formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_equal_gap_sum)
+
+For a pair $a,b$ with $a^2\ne b^2$, let $q$ denote all remaining coordinates. The identity for the two rational factors at $s=u^2$ gives the recursion
+$$
+M(a,b,q)=\frac{a^2M(a,q)-b^2M(b,q)}{a^2-b^2}.
+$$
+Both smaller masses retain $q$. Permuting the coordinates preserves the original product, so an unequal pair can be chosen whenever the squared gaps are not all equal. Each step reduces the number of gaps, and the equal-magnitude formula supplies the terminal cases. For example, $M(1,2,1)=[M(1,1)-4M(2,1)]/(1-4)=47/18$. These formulas evaluate the first-order coefficient at zero depth. [Pair reduction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair)
+
+**A simplex formula that includes coalescing knots.** Put $d=L-1$ and let $w_1,\ldots,w_L$ be the barycentric coordinates on the probability simplex. Use Lebesgue volume $dw$ in the first $d$ coordinates, with total mass $1/d!$. For $f(t)=\max(t,0)^{d+1/2}$ the mass is
+
+$$
+M(p)=\int_{\Delta_d} f^{(d)}\!\left(\sum_{i=1}^L w_i p_i^2\right)\,dw.
+$$
+
+For $t\ge0$, the derivative is $f^{(d)}(t)=2\Gamma(d+3/2)\sqrt{t}/\sqrt{\pi}$, including at zero. For $Y=\sum_{i=1}^L p_i^2 X_i$, where the $X_i$ are independent rate-one exponentials, the rational product is $Q_p(u)=\mathbb E[e^{-Y/u^2}]$. Integrating $1-Q_p(u)$ gives $M(p)=(2/\sqrt{\pi})\mathbb E[\sqrt Y]$. The radial change of variables separates this moment into a Gamma moment and a simplex average. The squared knots may coincide or vanish. For $L=1$, the simplex integral evaluates at the sole knot and gives $|p_1|$. Multiplying this value of $M(p)$ by $2\binom{n+L-1}{L}$ gives the first-order term at zero depth. [Simplex formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral) · [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1)
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
