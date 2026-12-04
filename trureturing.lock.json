@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6ddd885066e4dd32ef807d57e2387a9b4b66193d",
-  "pinned_at": "2026-12-04T18:29:10Z",
+  "commit": "fb1a471a64c076de46bb0b3279692b8d5df770e4",
+  "pinned_at": "2026-12-04T19:28:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2132,7 +2132,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
       "kind": "theorem",
-      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
+      "statement_id": "sha256:0922d9d3400ece7775e4dc81f47aa20e6fea6716b4ed4df53a1ae91129cad2e6",
       "line": 547,
       "signature": "theorem depth_remainder_expansion (m : ℕ) : let R",
       "axioms": [
@@ -2145,7 +2145,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
       "kind": "theorem",
-      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
+      "statement_id": "sha256:0922d9d3400ece7775e4dc81f47aa20e6fea6716b4ed4df53a1ae91129cad2e6",
       "line": 489,
       "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J",
       "axioms": [
@@ -2158,7 +2158,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
+      "statement_id": "sha256:0922d9d3400ece7775e4dc81f47aa20e6fea6716b4ed4df53a1ae91129cad2e6",
       "line": 465,
       "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
       "axioms": [
@@ -2197,7 +2197,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_integral_limit",
       "kind": "theorem",
-      "statement_id": "sha256:06b197b2cb7253965d32cf3e30bd33b04d202635bc4a8b8d2b819b5ca14832c4",
+      "statement_id": "sha256:b5d5d74cf040859a48743cafa10a08d30f3d2cbe33714249683d84839fc808ab",
       "line": 365,
       "signature": "theorem moving_depth_integral_limit (k : ℕ) : let I",
       "axioms": [
@@ -2210,7 +2210,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_pole_limit",
       "kind": "theorem",
-      "statement_id": "sha256:06b197b2cb7253965d32cf3e30bd33b04d202635bc4a8b8d2b819b5ca14832c4",
+      "statement_id": "sha256:b5d5d74cf040859a48743cafa10a08d30f3d2cbe33714249683d84839fc808ab",
       "line": 412,
       "signature": "theorem moving_depth_pole_limit (k : ℕ) : let P",
       "axioms": [
@@ -2366,7 +2366,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "statement_id": "sha256:595e716b687e42bf4011d40abe4e9b42237cbc40d353bcdb792fa7b0814e364e",
       "line": 412,
       "signature": "theorem pole_balance_first_correction (k : ℕ) : let P",
       "axioms": [
@@ -2379,7 +2379,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "statement_id": "sha256:595e716b687e42bf4011d40abe4e9b42237cbc40d353bcdb792fa7b0814e364e",
       "line": 351,
       "signature": "theorem scaled_integral_first_correction (k : ℕ) : let I",
       "axioms": [
@@ -18276,6 +18276,32 @@
       "line": 214,
       "signature": "public theorem mixed_gram_ratio_gap_eq_iff_overlaps (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) : let N",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_purity",
+      "kind": "theorem",
+      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
+      "line": 144,
+      "signature": "theorem two_sheet_purity (r : ℚ) (M : State) (k : ℕ) : let N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.uniform_gate_twirl": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.uniform_gate_twirl",
+      "kind": "theorem",
+      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
+      "line": 42,
+      "signature": "theorem uniform_gate_twirl (X : Mat) : gateMean X = (X.trace / 4) • (1 : Mat)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ]
     },
