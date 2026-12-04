@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "97be6150ea27d5693f8c9d93a1d5976565afedad",
-  "pinned_at": "2026-12-03T22:15:54Z",
+  "commit": "48af2df4e1dc906a51ae67e149fa3fc2d8bc9d31",
+  "pinned_at": "2026-12-03T23:02:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1666,7 +1666,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
       "kind": "theorem",
-      "statement_id": "sha256:50a6ef84c4161ba38842b724c1c595b9d7d83b6e0d23966d1c5d6f2ffc483637",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 619,
       "signature": "theorem weighted_outer_early_scale {α β γ t : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (ht : t ∈ Ioc 0 (1/2 : ℝ)) : let cost"
     },
@@ -1674,9 +1674,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion",
       "kind": "theorem",
-      "statement_id": "sha256:50a6ef84c4161ba38842b724c1c595b9d7d83b6e0d23966d1c5d6f2ffc483637",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 386,
       "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
+      "kind": "theorem",
+      "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
+      "line": 511,
+      "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
@@ -2045,6 +2058,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "line": 412,
+      "signature": "theorem pole_balance_first_correction (k : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "line": 351,
+      "signature": "theorem scaled_integral_first_correction (k : ℕ) : let I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold",
@@ -2065,6 +2104,19 @@
       "statement_id": "sha256:9b65343506449c454c7957cbf7631617f675112ad94a75d1da64d321d8d8e7b0",
       "line": 493,
       "signature": "theorem varying_threshold_scale (k : ℕ) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:7cce17002fc0bb31c627e6b15fdee96ca4b9cf7a8e934940c666a7bbc1707de1",
+      "line": 334,
+      "signature": "theorem zero_depth_resolvent_second_correction (k : ℕ) : let I",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

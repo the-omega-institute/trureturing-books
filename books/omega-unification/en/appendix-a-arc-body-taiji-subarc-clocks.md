@@ -328,6 +328,42 @@ Consequently $|cA-B|\le(1+c)\epsilon$. Any nonidentity short-window centre in th
 
 If the pointer's absolute angular speed is at most $\pi/T$, finitely many preassigned starts suffice. A window passes if the angular distance of its report from the chosen centre plus the calibrated bound on instrumental angular error is at most $0.004$ radians. This bounds the total deviation of the true increment from that centre. Start at $t=7/10$. If $t<c$, record a short window and set $t\gets t+1$. Otherwise record the forward long window starting at $t-c$ and set $t\gets t-c$. Take $169$ steps in all. Adjacent starts for each duration are close enough for the speed bound to keep the selected centre fixed. Adding the increments of the $99$ short windows and subtracting those of the $70$ long windows on this single record leaves endpoints only $|99-70c|T$ apart. Accounting for the speed and readout bounds gives $|cA-B|<0.010111$. A nonidentity short-window centre requires a mismatch of at least $0.0126637$, so if every window passes this total-error test, all the short windows must read near the identity. [Finite sampling times and the error calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334635918)
 
+### Recovering the marked station from phase and reversal timing {#ou-taiji-reversal-phase-station}
+
+On the registered arm $z=R(e^{i\pi x}-1)/2$ with $R>0$ known, put $g=\sqrt{1+R^2}$. The normalized round clock is $q_R(x)=2\arctan(g\tan(\pi x/2))/\pi$, with continuous endpoint values. This follows by integrating the round length density proportional to $(1+R^2\sin^2(\pi x/2))^{-1}$. Measure the forward-minus-reverse reading $d_R(x)=q_R(x)+q_R(1-x)-1$ at the same marked station. The [registered radial-return phase](#ou-taiji-join-phase-scale-inverse) is $\Phi_R(x)=\pi x/2-\pi q_R(x)/(2g)$. Their combination satisfies
+
+$$
+f_R(x)=\Phi_R(x)+\frac{\pi}{4g}d_R(x)
+      =\frac{\Phi_R(x)+\Phi_R(1)-\Phi_R(1-x)}2.
+$$
+
+Set $A=1+R^2/2$, $B=R^2/2$ and $t=\cos(\pi x)$. Differentiating gives
+
+$$
+f_R'(x)=\frac{\pi B}{2}\frac{A-Bt^2}{A^2-B^2t^2},
+\qquad
+\frac{\pi R^2}{4(1+R^2)}\le f_R'(x)\le\frac{\pi R^2}{2(2+R^2)}.
+$$
+
+The fraction decreases with $t^2$ since $A-B=1$. The lower bound is attained at the endpoints and the upper at the midpoint. It follows that the station recovered from $f_R$ is uniformly Lipschitz, including the join. Among $\Phi_R+\lambda d_R$, the coefficient $\pi/(4g)$ uniquely maximizes the minimum slope. The endpoint slopes are $a\lambda$ and $b-a\lambda$, where $a=R^2/g$ and $b=\pi R^2/[2(1+R^2)]$. Their minimum is at most $b/2$. For this coefficient both endpoints attain $b/2$ and every interior slope exceeds it.
+
+For the unit Cayley radius selected by the critical-line input, clip the combined reading to $[0,\Phi_1(1)]$ and invert. Errors bounded by $\epsilon_\phi$ and $\epsilon_d$ in the registered phase and reversal reading give station error at most $(8/\pi)\epsilon_\phi+\sqrt2\,\epsilon_d$. The doubled native phase runs along a known arc of width $\pi(1-1/\sqrt2)<\pi$, so its argument has a unique lift there. For small angular errors, projecting the phase to the registered arc and halving the angle supplies the phase reading.
+
+**Unknown radius at an interior station.** Write $\theta=\pi x$ and $t=\tan(\theta/2)$. Arctangent addition, with the sum of the two positive arctangents in $(\pi/2,\pi)$, gives $d_R=(2/\pi)\arctan((g-1/g)\sin\theta/2)$. At a fixed report $d\in(0,1)$, the radius candidate follows from $g-1/g=2\tan(\pi d/2)/\sin\theta$, and $g'=-g(g^2-1)\cot\theta/(g^2+1)$ along that curve.
+
+For the phase $\Phi(\theta,g)=\theta/2-\arctan(gt)/g$, the partial derivatives are
+
+$$
+\Phi_\theta=\frac{(g^2-1)t^2}{2(1+g^2t^2)},\qquad
+\Phi_g=\frac{\arctan(gt)-gt/(1+g^2t^2)}{g^2}.
+$$
+
+Both are positive. For $\theta\ge\pi/2$ the derivative along the fixed-$d$ curve is positive because $g'\ge0$. For $\theta<\pi/2$, use $\arctan u-u/(1+u^2)<u^3/(1+u^2)$ at $u=gt$ and $\cot\theta=(1-t^2)/(2t)$. The negative term $\Phi_g g'$ has magnitude smaller than $\Phi_\theta g^2(1-t^2)/(g^2+1)<\Phi_\theta$. Thus the phase is strictly increasing along the entire fixed-$d$ curve. At either endpoint $g\to\infty$, so the phase tends to $0$ and $\pi/2$, respectively. Every report in $(0,1)\times(0,\pi/2)$ therefore gives exactly one interior station and positive radius. The partial derivative of $d$ in $g$ at fixed $\theta$ is positive, as is the phase derivative along fixed $d$. This gives smooth inversion and a uniform Lipschitz bound on each compact rectangle of interior reports.
+
+For $g$ in a compact subinterval of $(1,\infty)$ the join expansions are $d=(g-1/g)\theta/\pi+O(\theta^3)$ and $\Phi=(g^2-1)\theta^3/24+O(\theta^5)$. The determinant of $\partial(d,\Phi)/\partial(\theta,g)$ is $-(g^2-1)(1+3/g^2)\theta^3/(24\pi)+O(\theta^5)$. Thus with $d$ fixed the local phase-to-angle gain has sharp order $\theta^{-2}$ and the phase-to-radius gain has sharp order $\theta^{-3}$.
+
+The [native self-return formula](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration) for the registered rotor $e^{-i\Phi}$ makes a single address sufficient. Address $30030$ gives $(3+\cos(2\Phi))/4$, which gives a unique phase on $2\Phi\in(0,\pi)$ for every positive radius and every interior station. At fixed $d$ the resulting probability-to-angle and probability-to-radius gains near the join have orders $\theta^{-5}$ and $\theta^{-6}$, since the cosine readout adds a gain of order $\theta^{-3}$. For the known unit radius use address $6006$ for the sine. Here $2\Phi\in[0,M]$ with $M=\pi(1-1/\sqrt2)<\pi/2$. After clipping the sine report to its calibrated range and taking half the arcsine, a probability error of $\epsilon_b$ gives a phase error at most $2\epsilon_b/\cos M$. The station bound on the entire arm is $16\epsilon_b/(\pi\cos M)+\sqrt2\,\epsilon_d$.
+
 ### When a direct horizontal arc keeps the endpoint or the clock {#ou-hopf-right-join-one-horizontal-leg}
 
 `ARGUED` Consider two acute round legs of lengths $\alpha_1,\alpha_2$ in the horizontal distribution of $q\mapsto qK\bar q$, with a right join. Start at $1$ and use body axes $I,J$ with $IJ=\epsilon K$, $\epsilon=\pm1$. Write $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, $m=c_1c_2$, $V=s_1s_2$, and $H=\sqrt{c_2^2s_1^2+c_1^2s_2^2}$. Ordered multiplication gives

@@ -4,7 +4,7 @@
 
 ## 截断零点谱在临界带宽附近的误差 {#ou-app-window-tail}
 
-[临界谱带宽上的素数幂权重](appendix-a-prime-weights-at-critical-bandwidth.md)。
+[临界谱带宽上的素数幂权重](appendix-a-prime-weights-at-critical-bandwidth.md)。时钟的顺序投影也受截高影响，见[只保留末次通过的腰面读数](appendix-a-prime-weights-at-critical-bandwidth.md#ou-unread-waist-terminal-pass)和[二值记录同报时的到达滤波](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-binary-tie-arrival-filter)。
 
 <a id="ou-appc-pooled-direction-bins"></a>
 
