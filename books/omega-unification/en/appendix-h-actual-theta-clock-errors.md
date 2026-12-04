@@ -92,3 +92,188 @@ $$
 The exact residue gives this limit uniformly on bounded energy intervals. On such intervals the mesh interpolation error is $O(X^{-2}\log X)$: the first two summand derivatives multiplied by the corresponding powers of the argument are now $O(s_0^{-1/2}e^{-m^2s_0/2})$ in their argument $s_0$, giving a second mesh derivative of order $Y^{-2}\log(2Y)$ by summation. The drift term is smaller. Along any escaping sequence $\lambda\to\infty$ with $\lambda/X\to0$, the contour remainder is relatively $o(1)$ and $b/a\to1$. The mean value estimate bounds the scaled weighted error by $(\kappa T+o(1))a^{3-2s}$. When $\lambda$ is bounded below by a positive multiple of $X$, monotonicity of $B_X$ and the inverse energy amplitudes give $O(X^{1-s})$. At the boundary $s=3/2$, the right-hand supremum already includes the accumulation value $\kappa T$. Indeed take spectral values tending to infinity and choose $t$ to be the largest multiple of $\pi/a$ at most $T$.
 
 In particular a smooth unit input supported on spatial scale $h$ in a fixed regular chart, obtained by rescaling a fixed smooth bump, has $\|\Omega^3f_h\|=O(h^{-3})$. Applying $(m^2+H)^2$ in the chart gives the bound $O(h^{-4})$, and spectral interpolation gives the claimed third-order bound. The propagated error against any unit output probe is therefore $O_T(X^{-3/2}h^{-3})$. For a continuum signal with a verified gap of order $h^2$, this error is smaller than the gap if $hX^{3/10}\to\infty$.
+
+## Local signed transport readout with the positive theta clock {#ou-actual-theta-clock-local-transport}
+
+Take the actual equal-clock routes with one and two right joins and their common registered target frame. Let $L$ be the nonnegative intrinsic connection Friedrichs operator. In a regular target chart choose a fixed nonconstant smooth bump supported in the unit ball. Scale it to radius $h$ and normalize it to unit $L^2$ norm. Multiplying each vector of the target fiber by this bump in the same orthonormal frame gives an isometry $J_h$. Use the original compensated theta exponents $B_X$ at meshes $X$ and $2X$. Suppose $h\to0$ and $h\sqrt X\to\infty$. Let $t=ch$ for a fixed $c>0$ and define
+$$
+ A_{X,h}=J_h^*\big[e^{-tB_{2X}(L)}-e^{-tB_X(L)}\big]J_h.
+$$
+There are positive constants $C_1,C_2$ such that for all sufficiently large $X$,
+$$
+ C_1 X^{-3/2}h^{-3} I\preceq A_{X,h}\preceq C_2 X^{-3/2}h^{-3} I .
+$$
+[The registered two-scale polarization and actual right joins](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-paired-theta-transport)
+
+For a unit vector $v$ of the target fiber, write $\nu_{h,v}$ for the spectral measure of $L$ on $J_hv$. The first moment is at least $c_0h^{-2}$ and the second moment is at most $C_0h^{-4}$, with constants uniform in $v$. For the first bound, the connection energy has leading term from differentiating the rescaled bump, while derivatives of the frame and variation of the metric have lower order. For the second bound apply the second-order connection operator to the bump. The smooth sections have compact support in the regular chart and are in its Friedrichs operator domain. With $q=h^2\lambda$, these estimates imply $\int q\,d\nu\ge c_0$ and $\int q^2\,d\nu\le C_0$. The portion $q<c_0/2$ contributes at most $c_0/2$ to the first moment. Cauchy–Schwarz then gives mass at least $c_0^2/(4C_0)$ on $q\ge c_0/2$. The second moment bounds the mass above a large fixed $q$ by $C_0/q^2$. Thus there is a uniform positive mass in a fixed interval $a\le h^2\lambda\le b$ with $a>0$.
+
+In that interval $\lambda\to\infty$ and $\lambda/X\to0$. The exact residue and the finite-mesh remainder of the [theta clock estimate](#ou-actual-theta-clock-sharp-errors) give
+$$
+ B_X(\lambda)-B_{2X}(\lambda)
+ =\big(\kappa(1-2^{-3/2})+o(1)\big)\lambda^2 X^{-3/2}.
+$$
+The two energies are comparable to $\sqrt{\lambda}$ there. Applying the mean value theorem to the exponentials gives a positive lower bound of order $t\lambda^2X^{-3/2}\asymp X^{-3/2}h^{-3}$ on this spectral interval.
+
+There is no cancellation of comparable size in the remaining spectrum. Fix a sufficiently large $\Lambda$ and a sufficiently small $b_0>0$. The residue dominates both remainders on $\Lambda\le\lambda\le b_0X$, so the transfer difference is nonnegative there. Below $\Lambda$ its absolute value is $O(tX^{-3/2})$. Above $b_0X$, monotonicity bounds both transfers by $e^{-c_1 h\sqrt X}$ for some $c_1>0$. Both latter estimates are $o(X^{-3/2}h^{-3})$. For the upper bound, on $\lambda\le b_0X$ both energies are at least a fixed positive multiple of $\sqrt{1+\lambda}$, and the difference of transfers is bounded by
+$$
+ C t X^{-3/2}(1+\lambda)^2 e^{-c_2t\sqrt{1+\lambda}},
+$$
+whose supremum is $O(X^{-3/2}t^{-3})$. These estimates prove the matrix bounds by integration against $\nu_{h,v}$.
+
+For a registered route return $R_i$ use the two squared half-time readouts at each mesh, with preparations $J_h(a+R_i b)$ and $J_h(a-R_i b)$. Their polarized difference, followed by the comparison of the two meshes, is the entry $a^T A_{X,h}R_i b$. The identity route in the same preparation reads $A_{X,h}$, so calibration recovers $R_i$ from the finite-scale matrices. If the errors of the formed calibration and route matrices are at most $\eta<\sigma_{\min}(A_{X,h})$, then the error of the recovered return is at most $2\eta/(\sigma_{\min}(A_{X,h})-\eta)$.
+
+For the small actual one-join and two-join family at path scale $h$, the common closing chord gives a rotation gap of order $h^2$. Thus the raw difference of the two calibrated preparations has matrix norm of order $X^{-3/2}h^{-1}$. In particular errors $o(X^{-3/2}h^{-1})$ preserve the order-$h^2$ distinction after calibration. The preparation can use a registered tangent frame or a coherent signed spin frame, with its corresponding connection operator. [Actual closed-frame separation](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-paired-theta-frame-orbits)
+
+### The leading calibration constant
+
+Let $\phi$ denote the unit-norm Euclidean bump in orthonormal normal coordinates, and use the unitary Fourier transform. The matrix bound has the exact limit
+$$
+ X^{3/2}h^3 A_{X,h}\longrightarrow C_\phi(c)I,\qquad
+ C_\phi(c)=c\kappa(1-2^{-3/2})
+     \int_{\mathbb R^3}|\xi|^4e^{-c|\xi|}|\widehat\phi(\xi)|^2\,d\xi>0 .
+$$
+To see this, regard $q=h^2\lambda$ as the spectral variable. The scaled transfer difference converges uniformly for $q\ge0$ to
+$$
+ F(q)=c\kappa(1-2^{-3/2})q^2e^{-c\sqrt q}.
+$$
+The residue gives convergence on compact positive $q$ intervals, and the preceding upper estimates after scaling give $C(q+h^2)^2 e^{-c_3\sqrt{q+h^2}}$ on $\lambda\le b_0X$. The part above $b_0X$ is $O((h\sqrt X)^3 e^{-c_1h\sqrt X})$. These bounds control the two tails and give uniform convergence.
+
+The local spectral limit follows from resolvents. For an input supported in a fixed Euclidean ball, let $U_h$ rescale the ball about the target point and include the volume Jacobian to make the map isometric. In the local frame, for every compactly supported smooth input $u$,
+$$
+ \|(\alpha+h^2L)U_hu-U_h(\alpha-\Delta_{\mathbb R^3})u\|_2\longrightarrow0
+ \qquad(\alpha>0).
+$$
+The principal coefficients converge with their derivatives on the fixed ball to the Euclidean coefficients, and the rescaled lower-order terms vanish. For $f=\phi v$, approximate $(\alpha-\Delta_{\mathbb R^3})^{-1}f$ in $H^2$ by compactly supported smooth functions. The isometry of $U_h$ on each fixed support and the resolvent bound $1/\alpha$ give convergence of the matrix elements of $(\alpha+h^2L)^{-1}$ between $U_h\phi v$ and $U_h\phi w$ to their Euclidean counterparts. The linear span of the functions $(\alpha+q)^{-1}$ is dense in $C_0([0,\infty))$. Its uniform closure is an algebra by partial fractions and limits in $\alpha$, and the functions separate points and vanish nowhere simultaneously. This extends the matrix convergence to $F$. The normalized chart bump of $J_h$ differs by $o(1)$ in norm from the density-corrected bump, so it gives the same limit. Fourier transformation yields the displayed constant for every pair of fibre vectors, hence in matrix norm. The integral is strictly positive because $\phi$ is nonzero and the multiplier is positive away from the zero frequency.
+
+The resulting raw route gap satisfies $\|A_{X,h}(R_1-R_2)\|/[X^{-3/2}h^{-3}\|R_1-R_2\|]\to C_\phi(c)$. This limit is uniform in the direction of the route difference.
+
+### Readout at the arithmetic mesh scale
+
+The same positive protocol also works at $h\sqrt X\to r\in(0,\infty)$. For total time $t=ch$ the local spectral limit now gives $A_{X,h}\to a_{r,c}I$, where
+$$
+ a_{r,c}=\int_{\mathbb R^3}
+ \left[
+ e^{-c\sqrt2\,r Q(|\xi|^2/(2r^2))}
+ -e^{-cr Q(|\xi|^2/r^2)}
+ \right]|\widehat\phi(\xi)|^2\,d\xi .
+$$
+At fixed $q=h^2\lambda>0$, apply the compact convergence of $B_X(Xy)/\sqrt X$ at $y=q/r^2$. The drift lower bound makes the exponentials uniformly small at large $q$. At small $q$, monotonicity and $Q(y)\to0$ put both transfers near one. The convergence of the multiplier is therefore uniform, so the preceding resolvent proof applies.
+
+Choose a nonnegative nonzero bump $\phi$. For each $r>0$, there is a sufficiently large fixed $c$ with $a_{r,c}>0$. In fact the small-$y$ contour bound gives $Q(y)=\sqrt y+\kappa y^2+O(y^{9/4})$. With $\eta=c\xi$, expand both exponentials at fixed $\eta$ to obtain
+$$
+ \lim_{c\to\infty} c^6 a_{r,c}
+ =\kappa(1-2^{-3/2})r^{-3}|\widehat\phi(0)|^2
+       \int_{\mathbb R^3}|\eta|^4e^{-|\eta|}\,d\eta>0 .
+$$
+On $|\xi|^2\le\delta r^2$, the mean value bound on the transfer difference is $C c r^{-3}|\xi|^4 e^{-c_0 c|\xi|}$. After substitution this bounds the scaled integrand by an integrable function. On $|\xi|^2>\delta r^2$, monotonicity of $Q$ gives an exponentially small contribution in $c$. The estimates can be made uniform on compact positive $r$ intervals. Thus at $h\asymp X^{-1/2}$, choosing such a time makes the calibration uniformly invertible and leaves a raw route gap of order $h^2\asymp X^{-1}$ for the same actual pair.
+
+### Joint refinement of the short-arc graph
+
+The local spectral limit also holds on finite samples of the guarded arc walk with a quantitative sufficient refinement. Let $\delta$ be the short-arc step and partition the completed body into positive-volume cells of diameter at most $\epsilon$, with a regular representative $x_i$ and mass $\mu_i$ in each cell. Use the actual symmetric weights $W_\delta(x_i,x_j)$ and the actual inverse-edge transports $U_{x_i x_j}$. Include the diagonal weight with identity transport. Put
+$$
+ d_i=\sum_j\mu_jW_\delta(x_i,x_j),\qquad
+ A_{\delta,\epsilon} f(x_i)=d_i^{-1}\sum_j\mu_jW_\delta(x_i,x_j)U_{x_i x_j}f(x_j),
+ \qquad L_{\delta,\epsilon}=14\delta^{-2}(I-A_{\delta,\epsilon}).
+$$
+The stationary inner product can use weights $\mu_i d_i/(c_\mu\delta^5)$, where $c_\mu$ is the leading local row constant for the chosen volume measure. Symmetry and inverse-edge transport make $A_{\delta,\epsilon}$ a self-adjoint contraction and $L_{\delta,\epsilon}$ nonnegative. Suppose
+$$
+ \frac{\delta}{h}\to0,\qquad \frac{\epsilon h}{\delta^2}\to0.
+$$
+These conditions imply $\epsilon/\delta\to0$ and $\epsilon/h\to0$. All nonzero rows acting on a rescaled compactly supported input lie in a compact regular chart for small $h$. There the Gauss guard is inactive and the local row sums are $c_\mu\delta^5(1+O(\delta^2+\epsilon/\delta))$. This follows from the normal volume expansion and the Lipschitz bound $O(\delta)$ for the cap weight on the $\delta$ ball.
+
+Let $f_h=U_hu$ for smooth compactly supported $u$ in the Euclidean coordinates of the local resolvent proof. Evaluate $f_h$ at the representatives. Its $j$-th chart derivatives have sup norm $O_u(h^{-3/2-j})$ on the local support. In the exact integral walk the Taylor expansion of the row has covariance $\delta^2I/7$ in normal coordinates. The odd linear term averages to zero to leading order. The transport and smooth coordinate changes contribute only first- and zeroth-order terms after dividing by $\delta^2$. The cubic remainder before that division is $O_u(\delta^3h^{-9/2})$ pointwise. Multiplying by $h^2$, then using the $O(h^3)$ support volume and the smooth principal coefficients, gives a discrete norm bound $O_u(h+\delta/h)$ for the difference between the integral generator at the representatives and $U_h(-\Delta_{\mathbb R^3})u$.
+
+For the sampling error, compare the numerator of $I-A$ using the integrand
+$$
+ W_\delta(x_i,y)\,[f_h(x_i)-U_{x_i y}f_h(y)].
+$$
+Its Lipschitz constant on the cap and neighboring cells is $O_u(\delta^2 h^{-5/2})$. In fact the bracket is $O_u(\delta h^{-5/2})$ there, and the weight has sup norm $O(\delta^2)$ and Lipschitz constant $O(\delta)$. The total volume of cells meeting the cap is $O(\delta^3)$ because $\epsilon=o(\delta)$. The numerator error is $O_u(\epsilon\delta^5h^{-5/2})$. The relative row normalization error is $O(\epsilon/\delta)$, multiplied by a row defect bounded by $O_u(\delta h^{-5/2})$. Thus the normalized pointwise error for $I-A$ is $O_u(\epsilon h^{-5/2})$. Its discrete norm has an extra factor $O(h^{3/2})$, since the mass of local rows is $O(h^3)$. With the generator scaling this costs $O_u(\epsilon h/\delta^2)$.
+
+Consequently the sampled version of the local resolvent comparison has error $O_u(h+\delta/h+\epsilon h/\delta^2)$ on each compact test function. Discrete inner products of those test functions converge to their Euclidean inner products by the row-sum limit and $\epsilon/h\to0$. Resolvent contraction, compact approximation in $H^2$, and uniform approximation by scalar resolvents give the same local spectral limit. Normalizing the sampled bump gives the required isometry on the finite-dimensional target fiber. The arithmetic multiplier convergence is uniform on the whole spectral half-line, so it applies with these graph generators in both scale regimes above. In particular the exact local prefactor and the positive mesh-scale calibration hold along this joint graph refinement.
+
+### A shorter readout time below the arithmetic mesh scale
+
+Suppose $h\sqrt X\to0$. Keep the same path comparison and choose the total observation time $t=c\sqrt X\,h^2$ with fixed $c>0$. Use the decomposition $B_X(\lambda)=m+d_X\lambda/\sqrt X+R_X(\lambda)$. The positive mesh average gives $d_X\to d=(\zeta'/\zeta)(1/2)\xi(1/2)/(2\sqrt\pi\,\xi(1))>0$ by the theta moment of the heat drift. The prime sum is bounded uniformly in $\lambda$ by $C\sqrt X$, using $1-e^{-n\lambda/N}\le1$ and the theta moment of the mesh factor $\sqrt N$. Thus $0\le R_X(\lambda)\le C\sqrt X$. For $q=h^2\lambda$ this gives
+$$
+ tB_X(\lambda)=cd_Xq+O(Xh^2)+mt,\qquad
+ tB_{2X}(\lambda)=cd_{2X}q/\sqrt2+O(Xh^2)+mt .
+$$
+The same bound holds for every $\lambda\ge0$. Because $Xh^2\to0$ and $t\to0$, the transfer multipliers converge uniformly on compact $q$ sets. The positive drift bounds their tails by a fixed decreasing exponential in $q$, so convergence is uniform on the full half-line. The local resolvent proof gives
+$$
+ A_{X,h}\longrightarrow
+ \left(\int_{\mathbb R^3}
+   \big[e^{-cd|\xi|^2/\sqrt2}-e^{-cd|\xi|^2}\big]
+   |\widehat\phi(\xi)|^2\,d\xi\right)I .
+$$
+The coefficient is positive for every nonzero unit bump. The same conclusion holds for the jointly refined finite samples. In this observation window the raw gap is again of order $h^2$ and the calibration is uniformly invertible.
+
+### The fixed observation time below the arithmetic mesh {#ou-actual-theta-clock-fixed-submesh}
+
+Set $r=h\sqrt X\to0$ and keep $t=ch$ with $c>0$ fixed. Use the same regular-chart injection $J_h$ for the common target frame of the actual one-join and two-join routes. Let $\phi$ be the real Euclidean profile of unit $L^2$ norm in orthonormal coordinates. For the continuum connection Friedrichs operator $L$, the compressed two-scale transfer satisfies
+$$
+ r^{-3/2}A_{X,h}\longrightarrow
+ C_{\phi,c}I,\qquad
+ C_{\phi,c}=\left|\int_{\mathbb R^3}\phi(z)\,dz\right|^2
+ (4\pi cd)^{-3/2}(2^{3/4}-1).
+$$
+Here $d>0$ is the limiting heat drift in the shorter observation window. In particular a nonnegative, nonzero profile has $C_{\phi,c}>0$. For that preparation,
+$$
+ \frac{\|A_{X,h}(R_1-R_2)\|}{r^{3/2}\|R_1-R_2\|}\longrightarrow C_{\phi,c}.
+$$
+The actual rotation difference is of order $h^2$, so the raw readout gap is of order $h^2r^{3/2}$. A profile of zero integral has vanishing coefficient at this order. [Actual closed-frame separation](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-paired-theta-frame-orbits)
+
+Write $B_Y(\lambda)=m+d_Y\lambda/\sqrt Y+R_Y(\lambda)$ as in the shorter-time calculation, with $d_Y\to d$ and $0\le R_Y(\lambda)\le C\sqrt Y$. For $Y=X,2X$ put $s_Y=td_Y/\sqrt Y$. Scalar functional calculus gives
+$$
+ 0\preceq e^{-s_Y L}-e^{tm}e^{-t B_Y(L)}
+ \preceq C' r\, e^{-s_Y L}.
+$$
+This follows from $1-e^{-tR_Y(\lambda)}\le tR_Y(\lambda)$. Compression therefore bounds the replacement error by $C'r$ times the norm of the compressed heat transfer.
+
+To evaluate that norm and its leading matrix, extend the metric and connection in a fixed regular neighborhood of the target to a smooth compact manifold. The two cosine-wave matrix elements on the bump agree for $|u|<D$ with a fixed $D>0$, by local uniqueness and finite propagation for the wave equation. The bump supports stay a fixed distance from the edge of the shared neighborhood. The Gaussian cosine representation of $e^{-sL}$ and the cosine operator-norm bound of one now make the difference of the compressed heat transfers $O(e^{-D^2/(C s)})$. For both $s=s_Y$ we have $s\asymp h^2/r=r/X$, and this error is $o(r^{3/2})$.
+
+The smooth short-time heat parametrix on the compact extension is uniform for $x,y$ in the two bump supports. In an orthonormal frame its leading term is $(4\pi s)^{-3/2}I(1+o(1))$ in matrix norm, since the squared distance divided by $s$ is $O(h^2/s)=O(r)$ and the parallel transport tends to the identity. The kernel here uses Riemannian volume. If the Hilbert space uses volume multiplied by a constant, the kernel has its inverse factor and the normalized injection has the inverse square root factor. Integrating the kernel against both normalized chart bumps in coordinates gives
+$$
+ J_h^*e^{-s_Y L}J_h
+ =h^3(4\pi s_Y)^{-3/2}
+ \left(\left|\int_{\mathbb R^3}\phi(z)\,dz\right|^2 I+o(1)\right).
+$$
+The error follows by integrating a uniform kernel remainder against the absolute values of the two profiles. In particular each compressed heat transfer has norm $O(r^{3/2})$. The bound from functional calculus then makes the prime-power remainder $O(r^{5/2})$. The common mass factor is $e^{-tm}=1+o(1)$. Finally $s_X=cd_Xh^2/r$ and $s_{2X}=cd_{2X}h^2/(\sqrt2 r)$, which give the displayed coefficient by subtracting the two heat terms.
+
+#### Relative accuracy on the sampled short-arc graph {#ou-actual-theta-clock-fixed-submesh-graph}
+
+Use the same finite graph weights, connection transports and stationary inner product as in the joint refinement above. The fixed-time coefficient also holds for its normalized bump injection if
+$$
+ \frac{\delta}{h}+\frac{\epsilon h}{\delta^2}=o(r^{3/2}).
+$$
+The proof compares the two short heat evolutions at times $s_Y\asymp h^2/r$ before reinstating the arithmetic multiplier.
+
+Let $\widetilde L$ be the smooth compact extension used for the continuum calculation. For a unit fiber vector $v$ set $f=J_hv$ and $u_s=\chi e^{-s\widetilde L}f$, where the cutoff $\chi$ is one near the target and is supported inside the agreement chart. Write $S$ for evaluation at the representatives. Rows acting nontrivially on $Su_s$ lie strictly inside the regular chart once $\delta$ and $\epsilon$ are small. The Taylor and cell estimates for the same graph give the following bound on each such row:
+$$
+ \big|[L_{\delta,\epsilon}Su_s-S(Lu_s)]_i\big|
+ \le C\delta\|u_s\|_{C^3(B(x_i,C\delta))}
+       +C\frac{\epsilon}{\delta^2}\|u_s\|_{C^1(B(x_i,C\delta))}.
+$$
+For the first term, use a parallel frame along a short physical geodesic. The established first-order connection term gives the edge matrix $U(a,a+z)=I+C(a)z^2+O(z^3)$ in this frame. Orthogonality makes $C(a)^*=-C(a)$. Reversing the edge and expanding from $a+z$ gives both $C(a)^*$ and $C(a+z)=C(a)+O(z)$ as the quadratic coefficient, so $C(a)=0$. Thus the edge transport agrees with geodesic parallel transport through second order. Covariant Taylor expansion then gives the connection Laplacian with the stated cubic row remainder before scaling. [Actual short-arc transport](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-positive-connection-transfer)
+
+In the cell estimate the transported difference is bounded by $C\delta\|u_s\|_{C^1}$ and its derivative by $C\|u_s\|_{C^1}$. Together with the cap-weight bounds these give the second term after row normalization and generator scaling. The cutoff equation adds $S[L,\chi]e^{-s\widetilde L}f$, bounded in the sampled norm by $O(e^{-c_0/s})$ because the cutoff derivatives and the bump support are a fixed distance apart.
+
+For $0\le s\le\max_Y s_Y$ put $a_s=h+\sqrt s$. For each $0\le j\le3$, derivatives of $u_s$ in the chart satisfy the bound
+$$
+ |\nabla^j u_s(x)|\le C_j h^{3/2}a_s^{-3-j}
+      e^{-c_1{\rm dist}(x,p)^2/a_s^2},
+$$
+where $p$ here denotes the target point. For $s\ge h^2$ apply the derivative Gaussian bound for the smooth heat kernel to the input of $L^1$ norm $O(h^{3/2})$. For $s<h^2$ within distance $2h$ of the input center, use the uniform short-time $C^j$ bound $O(h^{-3/2-j})$ from the heat equation with smooth coefficients. Outside distance $2h$, the derivative Gaussian estimate has distance to the input support comparable to the distance to the center. Part of its exponential absorbs the factor $(h/\sqrt{s})^{3+j}$, giving the same bound. Derivatives of the fixed cutoff satisfy it as well.
+
+Since $\delta=o(h)$ and $\epsilon=o(\delta)$, taking the row-local supremum enlarges only the constant and weakens the Gaussian exponent by a fixed factor. On the regular chart the stationary row weights are bounded by a constant times cell volumes. Replacing each representative by any point of its cell in the Gaussian bound and integrating gives a sampled norm of at most $C_j h^{3/2}a_s^{-3/2-j}$ for each derivative envelope. For $j=1,3$,
+$$
+ \int_0^{s_Y} h^{3/2}(h+\sqrt s)^{-3/2-j}\,ds
+ \ \ll\ h^{2-j}.
+$$
+This follows by $s=h^2u^2$ and integrability of $u(1+u)^{-3/2-j}$. Lower derivatives in each row norm obey the upper envelope of its highest derivative since $a_s$ is small. Duhamel's formula for the contractive sampled heat operator now gives
+$$
+ \big\|e^{-s_Y L_{\delta,\epsilon}}Sf-Su_{s_Y}\big\|_{\delta,\epsilon}
+ \ll \frac{\delta}{h}+\frac{\epsilon h}{\delta^2}
+      + e^{-c_2/s_Y}=o(r^{3/2}).
+$$
+
+The sampled normalization differs from one by $O(\delta^2+\epsilon/\delta+\epsilon/h)$, using the row weights and cell quadrature on the bump squared. At time $s_Y$, the heat derivative bound gives $O(h^{-3/2}r^{3/2})$ for the sup norm of $u_{s_Y}$ and $O(h^{-5/2}r^{3/2})$ for its first derivative on the bump. The product with an input bump has sup norm $O(h^{-3}r^{3/2})$, first derivative $O(h^{-4}r^{3/2})$ and support volume $O(h^3)$. Therefore the row-weight and quadrature error in its inner product is $O(r^{3/2}(\delta^2+\epsilon/\delta+\epsilon/h))$. This is $o(r^{3/2})$, as is the normalization error relative to the terminal matrix. The cutoff equals one on this support, so the matrix is the compact-extension heat matrix. Consequently each sampled heat term has the same leading constant as the continuum. The operator order bound for replacing the heat term by the arithmetic transfer holds for the nonnegative graph operator too, and its compressed error is $O(r^{5/2})$. Subtraction gives the same $C_{\phi,c}$ and the same order of raw route separation.
