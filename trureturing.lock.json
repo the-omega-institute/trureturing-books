@@ -31581,6 +31581,14 @@
       "line": 90,
       "signature": "theorem complete_quantum_channel (K : s → Matrix b a ℂ) (P : Matrix a a ℂ) (v : b) (hP : Pᴴ = P) (hPP : P * P = P) (hK : (∑ i, (K i)ᴴ * K i) = P) : ∃ channel : QuantumChannel a b, ∀ X : Matrix a a ℂ, CStarMatrix.ofMatrix.symm (channel.toCompletelyPositiveMap (CStarMatrix.ofMatrix X)) = (∑ i, K i * X * (K i)ᴴ) + Matrix.trace ((1 - P) * X) • Matrix.single v v (1 : ℂ)"
     },
+    "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity.identity_kraus_scalar": {
+      "module": "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity",
+      "name": "D5.S3.Quantum.Recovery.KrausLeftInverseNecessity.identity_kraus_scalar",
+      "kind": "theorem",
+      "statement_id": "sha256:ad0ec123207d221a4ca3d555d32acce658cfd96f65ea766e3462b4e6a81dd41a",
+      "line": 64,
+      "signature": "theorem identity_kraus_scalar (F : s → Matrix d d ℂ) (hF : ∀ X : Matrix d d ℂ, (∑ a, F a * X * (F a)ᴴ) = X) (j₀ : d) (a : s) : F a = F a j₀ j₀ • (1 : Matrix d d ℂ)"
+    },
     "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity.left_inverse_error_products": {
       "module": "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity",
       "name": "D5.S3.Quantum.Recovery.KrausLeftInverseNecessity.left_inverse_error_products",
