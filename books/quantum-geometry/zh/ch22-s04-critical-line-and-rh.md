@@ -575,6 +575,12 @@ $$
 
 定理中的界是显式的，却大得无法用来搜索。把 [@ex-cayley-unit-circle-zeros] 里的试验点 $0.6 + 14i$ 的坐标代入公式看量级（并不假定那里有零点）：$\delta = 0.1$，$D = 24$，$m_0 = 5760000$，$m_1 = 1.65888\times10^{10}$；峰的位置 $A \ge e^{23040000}$，以十进制写出要一千万位以上；$N$ 的上界 $\exp(B_0\ln B_0)$ 中 $\ln B_0 = 4(28m_1 + 20)^2 \approx 8.62990\times10^{23}$。若有这样的离线零点，定理保证存在违反者，但给出的上界太大，无法用于实际检验。
 
+**只从一个指定原胞前缀出发，可以检验整个判据吗？（文献结果与手工推导）** 设 $H$ 是从哨兵 $1$ 写完该前缀的地址。自由追加 $r$ 帧恰好得到区间 $[H64^r,(H+1)64^r)$ 中的所有整数。对每个固定的 $H$，黎曼猜想等价于这个前缀下所有大于 $5040$ 的地址都有严格正余量。正向由罗宾判据给出。反向用 Robin 的振荡定理：若黎曼猜想为假，则有 $c>0$、$0<\beta<1/2$，使无穷多个 $n$ 满足 $D(n)-e^\gamma\ln\ln n\ge c\ln\ln n/(\ln n)^\beta$。[振荡定理的定量表述，Lagarias 定理 3.2](https://websites.umich.edu/lagarias/doc/elementaryrh.pdf)
+
+对这样的 $n$，取首个 $64^r\ge n$，再取 $m=n\lceil H64^r/n\rceil$。区间宽度至少为 $n$，故 $m$ 落在指定前缀内。每个 $n$ 的约数也是 $m$ 的约数，所以 $D(m)\ge D(n)$。由 $m/n<64H+1$，标尺增加量至多是 $e^\gamma\ln(64H+1)/\ln n$，比上面的超额低一个渐近量级。因此同一前缀含任意大的严格负见证。搜索时枚举后代节点，交错加精各节点的有理区间，只在余量上界严格小于零时输出。这个搜索停机当且仅当黎曼猜想为假；单帧的三层选址仍按 $4^3=64$ 个门完成。[前缀搬运与严格停机证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7395936890)
+
+如果改为在每帧独立、等概率地抽一个门，则几乎每一条路径只有有限个节点可能出现非正余量。这个概率结论不需要假设黎曼猜想。它与上述搜索的差别在于，每一帧的搜索会逐步访问整棵子树，而抽样只沿同一条路径前进。[公平抽样下的除数比上界与取等行为](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7396041687)
+
 **尺子从哪里来。** 罗宾尺子 $e^{\gamma}\ln\ln n$ 的形状与常数，在所钉仓库中也有冻结的依据。格朗沃尔定理（T. H. Gronwall, 1913）的两条包络冻结为 [`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes)：对每个实数 $\varepsilon > 0$，
 
 1. 存在 $N$，使一切自然数 $n \ge N$ 都满足 $\dfrac{\sigma(n)}{e^{\gamma}\,n\ln\ln n} \le 1 + \varepsilon$；
