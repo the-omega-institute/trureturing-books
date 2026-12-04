@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2c3d54d03766411aea1aa0b43b5759c028db7c25",
-  "pinned_at": "2026-12-04T17:11:20Z",
+  "commit": "661d70a2901da2c417e6c930384dd132fcbdb710",
+  "pinned_at": "2026-12-04T17:55:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15694,7 +15694,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeChordMonotonicity.derivative_neg",
       "kind": "theorem",
-      "statement_id": "sha256:412f6154d402851461babbbeb1cda40611a60f0a200cedfaa2f8fe30f6c9f6ee",
+      "statement_id": "sha256:d7937cb183d9f0a644f68f8e6de69ec9dbc4f09ac03f1c9e910e5f970736195f",
       "line": 146,
       "signature": "public theorem derivative_neg {a b d t x : ℝ} (ha : 0 < a) (hab : a < b) (hd : 0 < d) (ht : 0 < t) (hlo : log 2 < a*t) (hhi : b*(t+d) < log 3) (hxa : sinh (a*t-log 2) < x) (hxb : x < sinh (b*t-log 2)) : let read",
       "axioms": [
@@ -15707,7 +15707,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeChordMonotonicity.upper_boundary",
       "kind": "theorem",
-      "statement_id": "sha256:412f6154d402851461babbbeb1cda40611a60f0a200cedfaa2f8fe30f6c9f6ee",
+      "statement_id": "sha256:d7937cb183d9f0a644f68f8e6de69ec9dbc4f09ac03f1c9e910e5f970736195f",
       "line": 335,
       "signature": "public theorem upper_boundary {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hab : a < b) (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d)<log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : let A",
       "axioms": [
@@ -15720,9 +15720,22 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeCommonOffset",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeCommonOffset.common_offset_eq",
       "kind": "theorem",
-      "statement_id": "sha256:3574a09c06c2afca2c6f89b1a26673397496d55df5407ffaf8259c8fffb56336",
+      "statement_id": "sha256:a53674842e9a82fbeb85bc3b2178d3506fd99c4aac03178dfb4a7193bc79e2e3",
       "line": 100,
       "signature": "public theorem common_offset_eq {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : commonOffsetSet rates d t₀ t₁ = commonOffsetRegion a b d t₀ t₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeRectangleCertificate.exactly_two_uniform": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeRectangleCertificate",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeRectangleCertificate.exactly_two_uniform",
+      "kind": "theorem",
+      "statement_id": "sha256:897154f7e8b4d2c3c4963049aac1919170bd5ceabd53e065f2391f3a568a690b",
+      "line": 66,
+      "signature": "public theorem exactly_two_uniform {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) (l r : ℝ × ℝ) : (Disjoint (Icc l r) (commonOffsetSet rates d t₀ t₁) ∧ ¬ Disjoint (Icc l r) (convexHull ℝ (sweptVertices rates d t₀ t₁))) ↔ TwoUniformCertificates rates b d t₀ t₁ l r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15733,7 +15746,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptHull",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeSweptHull.endpoint_hull",
       "kind": "theorem",
-      "statement_id": "sha256:08e3c74ddbfd477102117e8941074cc5872d439caf21e9b7835b026eb24ce4c0",
+      "statement_id": "sha256:8cc616d6d07a997455114097a4de9e3e9abfc8af947fd2d6a11c20e541cda2af",
       "line": 129,
       "signature": "public theorem endpoint_hull {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : convexHull ℝ (sweptVertices rates d t₀ t₁) = endpointHull a b d t₀ t₁",
       "axioms": [
@@ -15746,7 +15759,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptLowerBoundary",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeSweptLowerBoundary.lower_boundary",
       "kind": "theorem",
-      "statement_id": "sha256:c1b905bea83f3f54ddd2be9838c861df5c79c9b55c9c36e1b299e62c2bdaf8ac",
+      "statement_id": "sha256:2ac1fb80095a283fb5c9d0f07cb6d6d6efcd904dc3ed9c1684cb72a13ae1fac1",
       "line": 99,
       "signature": "public theorem lower_boundary {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a * t₀) (hhi : b * (t₁ + d) ≤ log 3) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : let F",
       "axioms": [
