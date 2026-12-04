@@ -2,6 +2,38 @@
 
 The two atomic strengths in the mixed square lead to tests for resolving a window and calibrating its finite differences.
 
+<a id="ou-prime-cube-zero-aperture"></a>
+
+**A zero aperture at a fixed prime-cube center (`MODEL / ARGUED`, rational bounds `CERT`).** In the [raw-reading background formula](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel), can changing only the aperture at $c=\log8$ keep the arithmetic coefficient fixed and make the reading vanish? In a registered Hopf frame, compare the quarter turn from $e_3$ to $e_1$ with the path continuing through a perpendicular quarter turn to $e_2$. The squared shares in the labeled memory line $\mathbb R e_1$ are $1$ and $0$ at the endpoints. Let the instrument report $(v_3,D_T(B)(v_1^2-v_2^2))$ at a unit endpoint $v$, with common aperture $B$. Use the critical-line theorem [@thm-ou-ch03-imported-rh] and include zero ordinates of both signs through $|\gamma|\le T$, with analytic multiplicity. Put
+
+$$
+D_T(B)=\frac{3B}{4}\sum_{|\gamma|\le T}
+m_\gamma\operatorname{sinc}^4(B\gamma/4)\cos(\gamma c),
+$$
+
+where $\operatorname{sinc}(x)=\sin(x)/x$ and $\operatorname{sinc}(0)=1$. The spectral weights and endpoint coupling are instrument assumptions. One implementation samples from the normalized nonnegative spectral weights, takes a sign report with conditional mean $(v_1^2-v_2^2)\cos(\gamma c)$, and multiplies its population mean by the known total weight.
+
+Let $X$ be the sum of four independent uniform $[-1/4,1/4]$ variables. Its density at zero is $4/3$ and its variance is $1/12$. Divide the density of $BX$ by its peak to obtain an even kernel $k_B$ supported on $[-B,B]$ with $k_B(0)=1$ and Fourier transform $(3B/4)\operatorname{sinc}^4(Bt/4)$. For $0.1155\le B\le0.116$, $B<\log(9/8)<\log(8/7)$, so the shifted, even test kernel $[k_B(u-c)+k_B(u+c)]/2$ samples only $8=2^3$ on the positive side and its negative-frequency mirror. Each sign of the frequency contributes half the peak value, so the normalized arithmetic term stays fixed at $-\log2/\sqrt8$. By the [Weil explicit formula](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) and the background kernel expression, the full-spectrum reading is
+
+$$
+D_\infty(B)=\frac{3B}{4}\mathbb E[f(c+BX)]-\frac{\log2}{\sqrt8},
+\quad f(u)=e^{u/2}-\sum_{m\ge1}e^{-(2m+1/2)u}.
+$$
+
+The first term combines the pole and gamma background. The shifted test kernel vanishes around zero frequency, so the constant background term vanishes. For $\log7<u<\log9$, $0<f''(u)<3/4$, by termwise differentiation and a geometric bound on the exponential tail. Symmetry and the variance of $X$ give $f(c)\le\mathbb E f(c+BX)\le f(c)+B^2/32$ and $0\le\mathbb E[X f'(c+BX)]\le B/16$, where $f(c)=\sqrt8-1/(63\sqrt8)$. The full-spectrum reading therefore increases strictly with aperture.
+
+Control the finite cutoff with the [explicit zero count](https://doi.org/10.1016/j.jnt.2021.06.032). Put $T_0=8192$. Group the tails of both signs into unit intervals using the count bound $24\log(3+|u|)$ and bound the decreasing tail by an integral. For $r=3,4$ this gives
+
+$$
+\sum_{|\gamma|>T_0}m_\gamma|\gamma|^{-r}\le
+48\left[\frac{\log(2T_0)}{T_0^r}
++\frac{\log(2T_0)/(r-1)+1/(r-1)^2}{T_0^{r-1}}\right].
+$$
+
+The spectral weight has modulus at most $192B^{-3}|\gamma|^{-4}$ and its aperture derivative has modulus at most $576B^{-4}|\gamma|^{-4}+192B^{-3}|\gamma|^{-3}$. Apply the tail bounds and enclose the background exponential moments $\mathbb E e^{aBX}=(\sinh(aB/4)/(aB/4))^4$ by rational Taylor bounds. For every $T\ge8192$, throughout the aperture interval one obtains $|D_\infty-D_T|<0.00003642$, $1.66<D_T'(B)<2.58$, $D_T(0.1155)<-0.00046$ and $D_T(0.116)>0.00051$, with opposite signs still at $0.1157$ and $0.1158$. Thus the interval has a unique zero aperture $B_T\in(0.1157,0.1158)$.
+
+The endpoints report $(0,D_T(B))$ and $(0,-D_T(B))$. These coincide exactly at $B_T$ even though the labeled memory shares differ by one. At other apertures in this interval the closed Euclidean error balls are disjoint exactly when $\eta<|D_T(B)|$. For any unit endpoint write $a=v_1^2-v_2^2$, so the memory share is $(1-v_3^2+a)/2$. With known nonzero response, error $\eta$ in the second coordinate gives error at most $\eta/|D_T(B)|$ in the recovered $a$. A separate exact blind spot consists of $v=(2/3,2/3,1/3)$ and its quarter turn about the third axis. Both have the same $v_3$ and $a=0$, so their reports agree at every aperture. These results follow from the model's endpoint report and the hand derivation using the explicit formula. [Zero aperture, cutoff bound and rational enclosures](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290690592)
+
 <a id="reunion-readout-two-delay-prime-noncancellation"></a>
 
 **Can the unshifted response cancel exactly at an interior prime-power crossing?** `ARGUED` For the shared, width-one law and nonparallel axes let $u=\log n$, $|v|=\log m$ in the [mixed square](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-inverse-leg-prime-diagonals), with $n=p^a$ and $m=q^b$ prime powers. Positive $s,t$ imply $u>|v|$, hence $n>m$. The two atom strengths are distinct. For $p=q$ this follows from the strict decrease of $\log p/\sqrt{p^a}$ in $a$. For distinct primes, equality would give $\alpha=\log p/\log q=\sqrt{p^a/q^b}$. The logarithm ratio is irrational by unique prime factorization. The square root would make it algebraic, so the Gelfond–Schneider theorem would make $q^\alpha$ transcendental, whereas $q^\alpha=p$. Thus the signed population limit $J(u)-J(v)$ is nonzero at every such crossing. [Schneider, *Transzendenz von Potenzen*](https://doi.org/10.1515/crll.1935.172.65)
@@ -109,6 +141,20 @@ The tail term gains a factor $1/(1+\rho)$ compared with treating both reference 
 `CERT` Enumerate the $2055$ conductors. At $q=20\,809$, the only different coefficients through $31$ occur at $2,7,31$. With primes through $29$, each fit can use its fault to cover one of the two differences. Among primes through $31$, exactly three smallest menus work uniformly, each with ten primes, omitting $5$, $17$ or $29$. Each retains at least three unramified noncube channels at every conductor, so at least one is good in both fits.
 
 `ARGUED` The gamma term satisfies $0<U_p<1/20$, and its oscillation $w_p=U_p(-d)-U_p(d)$ satisfies $0<w_p\le w_2<1/8000$. On a noncube channel that is good in both fits the two predictions have opposite signs. The first common report occurs at error radius $3a_0/4$ if the fits share a displacement and at $a_0(3/4-w_2/2)>11999a_0/16000$ if they fit displacements independently. At $q=20\,809$, assign $7$ and $31$ to different fault sets, take gain $a_0$ for both, and use equal displacements or the respective endpoints $-d$ and $d$. Report the midpoint on channels good in both fits and the good prediction on each faulty channel. The error reaches the radius at prime $2$. The example uses full spectral sums. A finite-height reading requires a separate truncation bound. [Derivation and independent computation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369668139)
+
+<a id="ou-signed-prime-square-flat-top"></a>
+
+**A prime square distinguishes the routes first.**
+
+`MODEL / ARGUED` In the round metric on the unit quaternions, the one-leg route goes from $1$ in direction $j$ to $q_1=(3+j)/\sqrt{10}$. The two-leg route continues for $\pi/4$ in direction $kq_1$, perpendicular to the incoming tangent $jq_1$, and reaches $q_2=(1+k)q_1/\sqrt2$. The terminal Hopf vectors $q_i k\bar q_i$ are $(3/5,0,4/5)$ and $(0,3/5,4/5)$. Both have axial projection $(4/5)e_3$. The routes can share the same signed $\zeta$ zero reference under classical RH. The instrument prepares $L(s,\chi_6)L(s,\chi_{30})$ for the first route and the product of the conjugate characters for the second. [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+Write $\omega=e^{2\pi i/96}$ and use $5$, a generator of the units modulo $97$, to define $\chi_r(5)=\omega^r$. The characters are nonprincipal, primitive and even. Conjugation sends an auxiliary zero $\beta+i\gamma$ to $\beta-i\gamma$, so folding to $(|\gamma|,(\beta-1/2)^2)$ gives identical records with multiplicities. Write $A(p^k)=\chi_6(p)^k+\chi_{30}(p)^k$. At $2=5^{34}$ and $3=5^{70}$ modulo $97$, the two terms cancel. At $4=2^2$ both squared values are $i$. The coefficients of the two preparations first differ at $4$, where they are $2i,-2i$. The first ordinary prime that separates them is $5$. Single-character preparations that agree at $p$ also agree at $p^2$.
+
+Let $K$ be the convolution of the indicator of $[-7/64,7/64]$ with three uniform probability densities each supported on $[-5/192,5/192]$. It equals one on $[-1/32,1/32]$ and vanishes outside $[-3/16,3/16]$. At the realized center $c=\log4+D$, use the odd test $F_D(u)=K(u-c)-K(u+c)$. For $|D|\le1/32$, $F_D(\log4)=1$ and the positive support lies within $7/32$ of $\log4$, strictly between $\log3$ and $\log5$.
+
+Use the full critical strip for the auxiliary zeros, retaining the sign of $\gamma$ and $d=(\beta-1/2)^2$. With $h_D(z)=\int F_D(u)e^{izu}\,du$ and $z=(\rho-1/2)/i$, the sign of $\Im z$ drops out of $\Im h_D(z)=\int F_D(u)\sin(\gamma u)\cosh(u\sqrt d)\,du$. The conductor and gamma terms in the Guinand–Weil formula vanish for the odd test. The two prime terms together give $-(\log2)/2$ times $A(4)-\overline{A(4)}$ at $4$, so the two routes give imaginary traces $-2\log2$ and $+2\log2$.
+
+Divide the population mean trace by $2\log2$ to obtain $x$. The two-leg fraction is $(1+x)/2$. The exact reading is constant at every allowed center, which permits arbitrary dependence between $D$ and the route. With a complete, exact catalogue for $|\gamma|\le1024$, including multiplicities and exact cutoff membership, fourth-order transform decay and a unit-height zero count bound give a fraction error of at most $729/51200$. A further absolute error $\eta$ in the reported mean trace contributes up to $\eta/(4\log2)$ to the fraction error. Estimating the mean from a finite sample requires an error bound under the sampling law. [Explicit formula, tail bound and coefficient calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289363062)
 
 <a id="ou-prime-mixture-uncertain-phase-optimum"></a>
 
