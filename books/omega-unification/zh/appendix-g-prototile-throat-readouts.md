@@ -618,7 +618,7 @@ $$P=\frac{1+\sqrt{1-\prod_B\cos^2(s_B/2)}}2.$$
 
 <a id="mirror-arc-qomega-signed-tangent-blind"></a>
 
-**给定射影样点和正格拉姆行列式，能确定终点的切线读数吗？** 取普通四维欧氏点积。给定带符号的有理单位四元数 $a,b$，沿指定的提升短弧将切向量 $u$ 输运为 $T_{ab}u=u-(u\cdot b)(a+b)/(1+a\cdot b)$。分母为正时该式有定义。
+**给定射影样点和正格拉姆行列式，能确定终点的切线读数吗？** `MODEL` 沿用[终点切线实验](#mirror-arc-qomega-terminal-tangent)的普通四维欧氏点积。给定带符号的有理单位四元数 $a,b$，沿指定的提升短弧将切向量 $u$ 输运为 $T_{ab}u=u-(u\cdot b)(a+b)/(1+a\cdot b)$。分母为正时该式有定义。
 
 ::: {.theorem #thm-ou-terminal-bearing-law title="正交端点的有向切向比较与无向切线判据" lean="D5/S3/Geometry/UnitQuaternions/TerminalTangentBearing.terminal_tangent_bearing"}
 设 $x,m,y$ 是有理单位四元数，$x\cdot y=0$，$p=x\cdot m>-1$，$q=m\cdot y>-1$。从切向量 $y$ 出发，分别沿直达弧和经 $m$ 的两段弧输运，记终端点积为 $A=(T_{xy}y)\cdot(T_{my}T_{xm}y)$，$D=(1+p)(1+q)$。三向量的格拉姆行列式 $G=1-p^2-q^2$ 满足
@@ -645,7 +645,7 @@ $$
 取 $x=1$、$y=\mathbf j$、$m=(-1,1,-1,1)/2$，坐标顺序为 $(1,\mathbf i,\mathbf j,\mathbf k)$。门地址 $(21,52)$ 经 $m$，门地址 $(59,41)$ 经 $-m$。代入双侧门作用可核对这两组带符号端点。第一条路有 $p=q=-1/2$，第二条有 $p=q=1/2$，故两者均有 $G=1/2$。代入 $A=1-G/D$，分别得有向读数 $-1$、$7/9$，平方后为 $1$、$49/81$。完整证明由 Lean 内核检查。
 :::
 
-在覆盖球面上，第一条路每段转 $120^\circ$，第二条路每段转 $60^\circ$。若额外要求每段在实射影空间也最短，便选中第二条路。离散样点之外还须记录门之间选取的提升短弧。[两组门地址的左右卦符号与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404025436)
+`ARGUED` 门字的中间输出是第一枚门送出的 $m$ 或 $-m$，也是两段输运的接点。对接点 $w$，第二段短弧 $w\to y$ 的几何中点是归一化的 $w+y$。在覆盖球面上，第一条路每段转 $120^\circ$，第二条路每段转 $60^\circ$。若额外要求每段在实射影空间也最短，便选中第二条路。离散样点之外还须记录门之间选取的提升短弧。[两组门地址的左右卦符号与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404025436)
 
 <a id="mirror-arc-qomega-closure-conditioning"></a>
 
@@ -874,7 +874,7 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 <a id="mirror-arc-qomega-frame-prime-squares"></a>
 
-**素数一次项能看出闭路标架的转动吗？** 取[闭路平均](#mirror-arc-qomega-closed-transport-spectrum)中的 $t_k=\operatorname{Tr}K^k=6/2^k+12/8^k$、$r_k=\operatorname{Tr}P^k=1+2/4^k$。定义一个算术观测：在每个素数 $p$ 放同一局部因子 $\det(I-p^{-s}K)^{-1}$，在 $\Re s>1$ 将所有因子相乘得到 $F_K$，对终点算子同样定义 $F_P$。把三个方向与三次终点读数相较，素数幂 $p^k$ 的迹权差为 $d_k=t_k-3r_k=(6\,2^{-k}-3)r_k$。于是 $d_1=0$，$d_2=-27/16$，以后每项都严格为负。写 $\Delta\Psi(X)=\sum_{p^k\le X}d_k\log p$。由书中引用的[经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)和素数计数的标准误差界，平方项给出 $-(27/16)\sqrt X$，三次及更高幂合计为 $O(X^{1/3}\log^2 X)$。故全部误差亦在此界内。
+**素数一次项能看出闭路标架的转动吗？** 取[闭路平均](#mirror-arc-qomega-closed-transport-spectrum)中的 $t_k=\operatorname{Tr}K^k=6/2^k+12/8^k$、$r_k=\operatorname{Tr}P^k=1+2/4^k$。定义一个算术观测：在每个素数 $p$ 放同一局部因子 $\det(I-p^{-s}K)^{-1}$，在 $\Re s>1$ 将所有因子相乘得到 $F_K$，对终点算子同样定义 $F_P$。把三个方向与三次终点读数相较，素数幂 $p^k$ 的迹权差为 $d_k=t_k-3r_k=(6\,2^{-k}-3)r_k$。于是 $d_1=0$，$d_2=-27/16$，以后每项都严格为负。写 $\Delta\Psi(X)=\sum_{p^k\le X}d_k\log p$。第 15 章引用的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给[冻结的 Schoenfeld 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)提供参数 `hRH`。对实数 $y\ge5000$，该界给出 $|\psi(y)-y|\le(7/8)\sqrt y\log^2 y$。 `ARGUED` 定义 $\theta(y)=\sum_{p\le y}\log p$。在 $\psi(y)$ 中减去 $j\ge2$ 的素数幂，每个 $j$ 的和至多为 $y^{1/j}\log y$，指数个数至多为 $\log_2 y$，故 $\theta(y)=y+O(\sqrt y\log^2 y)$。取 $y=\sqrt X$，平方项是 $-(27/16)\theta(\sqrt X)$，其误差为 $O(X^{1/4}\log^2X)$。权重 $d_k$ 一致有界，用同一计数从 $k=3$ 起求和得尾项 $O(X^{1/3}\log^2X)$。于是 $\Delta\Psi(X)=-(27/16)\sqrt X+O(X^{1/3}\log^2X)$。 [第 15 章的两步引用](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47)
 
 这项消去还可直接在零点上检验。因 $t_1=9/2,\ t_2=27/16$，欧拉乘积的对数逐项给出
 
@@ -886,7 +886,7 @@ $$F_K^{32}=\zeta(s)^{144}\zeta(2s)^{-45}E_K(s),\qquad (F_K/F_P^3)^{32}=\zeta(2s)
 
 **能构造一个在素数与素数平方上都读零的标架观测吗？** 沿用上述门与素数幂的对应。令 $P,K,Q$ 分别输运端点质量、三维切向量、五维实对称无迹偏振张量，张量沿闭路按 $X\mapsto R X R^\top$ 变换。记 $h_k=\operatorname{Tr}Q^k-\operatorname{Tr}K^k-2\operatorname{Tr}P^k$。若一条闭路的标架转角为 $\phi$，三个表示的迹之差逐路便是 $(1+2\cos\phi+2\cos2\phi)-(1+2\cos\phi)-2=-4\sin^2\phi$。一拍或两拍返回时只能转零圈或半圈，因此 $h_1=h_2=0$。三拍已有四分之一圈，之后可在起点追加静止门，故所有 $k\ge3$ 都有 $h_k<0$。
 
-对三拍闭路，记 $z=\operatorname{tr}R$。此路的差为 $(z+1)(z-3)$。逐项累加[一门与双门的标架计数](#mirror-arc-qomega-full-frame)，反转直达门即闭合第三条边。固定起点的 $22528$ 个返回字按十二个起点与门权重乘 $12/64^3$，给出 $h_3=-157/192$。在[经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出的素数计数误差下，$\sum_{p^k\le X}h_k\log p=-(157/192)X^{1/3}+O(X^{1/4}\log^2 X)$。符号由每条闭路的几何量决定；误差使用的是对素数立方及更高幂的计数。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404542689)
+对三拍闭路，记 $z=\operatorname{tr}R$。此路的差为 $(z+1)(z-3)$。逐项累加[一门与双门的标架计数](#mirror-arc-qomega-full-frame)，反转直达门即闭合第三条边。固定起点的 $22528$ 个返回字按十二个起点与门权重乘 $12/64^3$，给出 $h_3=-157/192$。第 15 章引用的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给[冻结的 Schoenfeld 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)提供参数 `hRH`。对 $y\ge5000$，$|\psi(y)-y|\le(7/8)\sqrt y\log^2y$。 `ARGUED` 在 $\psi(y)$ 中减去 $j\ge2$ 的素数幂，它们合计为 $O(\sqrt y\log^2y)$，故 $\theta(y)=\sum_{p\le y}\log p=y+O(\sqrt y\log^2y)$。取 $y=X^{1/3}$，立方项 $h_3\theta(X^{1/3})$ 的误差为 $O(X^{1/6}\log^2X)$。各 $h_k$ 一致有界，逐指数用 $X^{1/k}\log X$ 估计从 $k=4$ 开始的尾和，得 $O(X^{1/4}\log^2 X)$。因此 $\sum_{p^k\le X}h_k\log p=-(157/192)X^{1/3}+O(X^{1/4}\log^2 X)$。系数的符号来自各闭路的几何量。 [第 15 章的两步引用](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47) [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404542689)
 
 ## 有理自旋和乐与输运数域
 
