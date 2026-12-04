@@ -500,6 +500,135 @@ The last step uses the positive limit above and infinitely many distinct heights
 
 **The exact single-harmonic boundary.** With only the original $\omega_t(C_n(o))$ preparation, every fixed bounded measurement with numerical scores independent of the occurrence has mean $\alpha+\beta C_n(o)$, because the state is affine in $C_n$. For $n\ge2,t\ge2$ it cannot equal $g_td_n(o)/p_o$ at every actual occurrence. Otherwise the finite expansion makes their difference a trigonometric polynomial vanishing at infinitely many distinct positive phases tending to zero. Analyticity forces it to vanish identically, contradicting cosine orthogonality: its $\cos((n-1)\theta)$ coefficient is $g_t/A\ne0$. The affine one-setting or constant construction at $n=1$ is exactly the exception above. This boundary concerns occurrencewise structural representation by one preparation. It does not exclude an accidental single aggregate equality, arithmetic on a recorded occurrence, or finite harmonic access. The result proved here is manual mathematics under $H_{\rm fin}$; preparation and scoring remain `MODEL`, with their physical selection undetermined by RH.
 
+<a id="mirror-arc-qomega-route-finite-phase-access"></a>
+
+**Can finitely many phase states supply the estimator's harmonics?** `MODEL / ARGUED` They supply attenuated harmonics, and an explicitly larger bounded score preserves the same conditional Li mean. For harmonic $j$, the greatest visibility with exactly $j$ phase-state copies is $2^{1-j}$. For $j\ge2$, no finite number of unknown phase-state copies deterministically supplies the full-visibility coin. A separately supplied repeatable phase gate instead needs exactly $j$ calls. We connect these two access conditions to the [finite Fejer estimator](#mirror-arc-qomega-route-fejer-estimator), keeping the same occurrence $O$, original law $p_o$, coefficients $a_j$, fixed detector and $g_t$. The arguments below are written deductions; physical preparation remains `MODEL`.
+
+**Two phase inputs.** The copy interface $S$ supplies, before the hidden rotor acts, at most $N$ conditional tensor copies for one persistent occurrence $o$,
+
+$$
+|\psi(\theta_o)\rangle^{\otimes N},\qquad
+|\psi(\theta)\rangle=\frac{|0\rangle+e^{i\theta}|1\rangle}{\sqrt2}.
+$$
+
+All copies share a calibrated $X,Y$ phase reference. Finite instruments, ancillas and classical randomness are independent of $\theta$, and every run returns a sign and is retained. The producer owns the correlation between occurrence and phase; the processing instrument neither reads the occurrence nor adjusts gates to the unknown phase. These are fresh supplied copies, not clones of one unknown state. The query interface $Q$ separately supplies a repeatable gate $V(\theta)=\operatorname{diag}(1,e^{i\theta})$ for that same unknown phase, with each ordinary call to $V$ or $V^\dagger$ counted once, and fixed calibrated preparation and readout. This grants neither a free coherent direct-sum selection between $V$ and $V^\dagger$ nor a controlled version of the unknown gate.
+
+**Why does the actual RH support suffice?** Positive ordinates give $\theta_\gamma=2\arctan(1/(2\gamma))$. Riemann--von Mangoldt counting makes the positive zero heights unbounded. Analytic zeros are isolated on compact sets and have finite multiplicities, so infinitely many distinct heights give distinct phases tending to zero. Every original occurrence has $p_o>0$, so an almost-sure occurrencewise identity holds at each occurrence. If a finite Laurent polynomial vanishes at all these $z_o=e^{i\theta_o}$, multiplication by a sufficient power of $z$ gives an ordinary polynomial with infinitely many distinct roots. It is identically zero. This algebraic extension licenses testing the fixed effect's formula at $0$ and $\pi/j$ below; those test angles are not asserted to be available arithmetic preparations.
+
+Any event in a finite $N$-copy instrument pulls back to an input effect $0\le E\le I$. Normalized symmetric weight states $|D_k\rangle$ write the input as
+
+$$
+|\Psi_N(\theta)\rangle
+=\sum_{k=0}^N\sqrt{\binom Nk/2^N}\,e^{ik\theta}|D_k\rangle.
+$$
+
+Thus the event probability $\langle\Psi_N|E|\Psi_N\rangle$ has trigonometric degree at most $N$. Fixed ancillas, finite feedforward and classical mixtures are included in this pullback. Bounded numerical scores similarly pull back to bounded self-adjoint operators. The actual-support extension therefore applies to conditional means of both probabilities and scores.
+
+**Exact visibility at the least copy count.** Suppose the output sign must satisfy $\mathbb E[B_j\mid o]=v\cos(j\theta_o)$, $j\ge1$. Nonzero $v$ requires $N\ge j$. At full visibility $v=1$, the extended effect has expectation one on $|\Psi_N(0)\rangle$ and zero on $|\Psi_N(\pi/j)\rangle$. Positivity forces the effect to fix the first vector and kill the second, so they must be orthogonal. Their overlap magnitude is $\cos(\pi/(2j))^N$, strictly positive for $j\ge2$ and finite $N$, a contradiction. For $j=1$, one $X$ measurement suffices; $N=0$ gives constants only.
+
+When $N=j$, put $B=2E-I$, so $\|B\|\le1$. The $e^{ij\theta}$ coefficient of its mean has just one term, $2^{-j}\langle0^j|B|1^j\rangle$. Comparing with $v/2$ gives $|v|\le2^{1-j}$. Define
+
+$$
+A_j=|0^j\rangle\langle1^j|+|1^j\rangle\langle0^j|,
+\qquad E_\pm=(I\pm A_j)/2.
+$$
+
+$A_j$ swaps these two vectors and vanishes on their orthogonal complement, so it is a norm-one self-adjoint operator. These are valid binary effects with mean exactly $2^{1-j}\cos(j\theta)$. Mixing in a fair sign or reversing the output realizes every smaller absolute visibility. At $N>j$ the same visibility remains attainable by ignoring extra copies, and the finite-copy full-visibility obstruction still holds. No optimal visibility for general $N>j$ is computed here.
+
+The least-copy construction needs only local measurements. Choose uniformly an even-cardinality subset $S\subseteq\{1,\ldots,j\}$. Measure $Y$ on $S$ and $X$ elsewhere, multiply the measured signs, then multiply by $(-1)^{|S|/2}$. Tensor independence conditional on the same $o$ gives mean
+
+$$
+\frac1{2^{j-1}}\sum_{|S|\ {\rm even}}(-1)^{|S|/2}
+ (\sin\theta)^{|S|}(\cos\theta)^{j-|S|}
+=2^{1-j}\operatorname{Re}(\cos\theta+i\sin\theta)^j
+=2^{1-j}\cos(j\theta).
+$$
+
+Use $j-1$ fair bits for the first positions and set the last bit to enforce even parity. Every run returns $\pm1$, without an entangling gate or successful-branch selection. Fresh conditionally independent first-harmonic bits obtained by measuring only $X$ are different records: their $j$-fold product has mean $\cos^j\theta$, generally not $\cos(j\theta)$. Redrawing the occurrence independently for each input further replaces that conditional power with products of separate occurrence averages.
+
+**A successful branch cannot be normalized for free.** Suppose a finite-copy instrument returns successful plus and minus outcomes or failure. Let total success be $s(\theta_o)>0$ and the successful conditional sign mean be exactly $\cos(j\theta_o)$. Write $h$ for the unnormalized plus-minus probability difference. Both $s,h$ have degree at most $N$, and actual-support extension gives $h=s\cos(j\theta)$. If the nonzero real trigonometric polynomial $s$ has highest degree $d$, the product's highest coefficient is $s_d/2$ and cannot cancel. Hence $d+j\le N$. In particular, $N=j$ forces success probability to be constant. The successful sign operator is also a contraction, and its top Fourier coefficient again gives
+
+$$
+0<s\le2^{1-j}.
+$$
+
+Projecting onto $|G_\pm\rangle=(|0^j\rangle\pm|1^j\rangle)/\sqrt2$ as the two successful effects gives unnormalized probabilities $2^{-j}(1\pm\cos(j\theta))$ and attains this bound. Retaining failure and returning a fair sign restores the all-run effects $(I\pm A_j)/2$, with visibility $2^{1-j}$. Trying at most $K$ fresh $j$-copy blocks, stopping at the first success and returning a fair sign if all fail, gives visibility $1-(1-2^{1-j})^K$ using at most $jK$ copies. For $j\ge2$ this stays below one at every finite $K$. Unlimited retry has mean copy count $j2^{j-1}$ and unbounded worst-case count. General success $s(o,J)$ changes the retained original joint weight $p_ow_J$ to a weight proportional to $p_ow_Js(o,J)$. Even though this example's success is independent of the occurrence, redrawing $J$ after each failure reweights the harmonic lottery by $2^{1-J}$. The all-run score below makes neither change.
+
+**How does the same detector remove attenuation?** On the active set $I_n=\{1\le j\le n:a_j\ne0\}$ it suffices to have known $0<v_j\le1$ and retained signs of mean $v_jC_j(o)$. Put
+
+$$
+T_v=\sum_{j\in I_n}\frac{|a_j|}{v_j},\qquad
+w_j=\frac{|a_j|}{v_jT_v},\qquad
+X_v=c+\frac{T_v\operatorname{sgn}(a_J)}{2A}(U-1/2).
+$$
+
+For $T_v>0$, draw $J$ independently of $O$ with law $w_j$, and use one sign to select $e_2$ or $e_3$ for the whole $t$-spin batch. Keep one independent uniform octant rotor shared across the batch, equal route priors, the original detector, labels and fair kernel ties. The detector receives neither the occurrence, $J$, phase copies nor the preparation sign. Only after its guess do $J$ and the true route enter scoring. The original affine calculation $q(C)=1/2+g_tC$ then gives
+
+$$
+\begin{aligned}
+\mathbb E[U\mid o,J=j]&=1/2+g_tv_jC_j(o),\\
+\mathbb E[X_v\mid o]
+&=c+\frac{g_tT_v}{2A}\sum_{j\in I_n}w_j\operatorname{sgn}(a_j)v_jC_j(o)\\
+&=\frac{g_t}{2A}\left(a_0+\sum_{j=1}^na_jC_j(o)\right)
+=\frac{g_td_n(o)}{p_o}.
+\end{aligned}
+$$
+
+This holds at every original occurrence. Coefficients use only $n,b,A$ and known visibilities, without $\lambda_n$. With $r_v=T_v/(4A)$, the literal payoff and variances are
+
+$$
+\begin{aligned}
+X_v&\in\{c-r_v,c+r_v\},\qquad \mathbb EX_v=g_t\lambda_n,\\
+\operatorname{Var}(X_v\mid o)&=r_v^2-(g_td_n(o)/p_o-c)^2,\\
+\operatorname{Var}X_v&=r_v^2-(g_t\lambda_n-c)^2\le r_v^2.
+\end{aligned}
+$$
+
+Since $0<g_t<1/4$, both correctness values have positive probability at every $o,J$, so both endpoints actually occur. The identity $(X_v-c)^2=r_v^2$ gives the variances directly; the upper bound is attained exactly when its corresponding squared term vanishes. These are signed scores, not probabilities. Within the same single-harmonic lottery class $c+a_J(U-1/2)/(2Aw_Jv_J)$, the radius is $\max_j|a_j|/(4Aw_jv_j)$. If it is at most $L/(4A)$, then $w_j\ge|a_j|/(Lv_j)$, so summation gives $L\ge T_v$. Equality holds precisely at the displayed active-set allocation. This optimality is confined to that score class.
+
+**Copies, probes and score cost.** For the local construction $v_j=2^{1-j}$,
+
+$$
+\begin{aligned}
+T_n&=\sum_{j=1}^{n-1}(n-j)2^j+|\delta|2^n
+=2^n(2+|\delta|)-2n-2,\\
+m&=\begin{cases}n,&\delta\ne0,\\n-1,&\delta=0,\ n\ge2,\\0,&\delta=0,\ n=1.\end{cases}
+\end{aligned}
+$$
+
+The finite-sum identity is $\sum_{j=1}^{n-1}(n-j)2^j=2^{n+1}-2n-2$: both sides vanish at $n=1$, and incrementing $n$ increases both by $\sum_{j=1}^{n}2^j=2^{n+1}-2$. A batch needs at most $m$ original phase states and $t$ separately prepared native route spins. At $J=j$ it measures only $j$ copies and uses $j-1$ fair selector bits. The expected consumed copy count is $\sum_jjw_j\le m$. The score radius is $T_n/(4A)$ and its variance bound is $T_n^2/(16A^2)$. This local construction at the least copy count has explicit exponential score cost; it is not a universal cost lower bound when more copies are allowed. General-copy visibility optimization and compilation of collective measurements are separate questions.
+
+When $m>0$, the conditional target has highest nonzero harmonic exactly $m$. If $N$ copies in $S$ are the only phase-bearing input, any bounded occurrence-independent processing and scoring has conditional degree at most $N$. Actual-support extension forces $N\ge m$, attained by the local construction as a worst-case copy count. This requires the identity at every occurrence; it is not an unconditional estimation problem permitting the unknown aggregate answer as a preassigned constant. If $M$ independent complete batches are separately supplied, their average score has variance at most $r_v^2/M$. Estimating $\lambda_n$ divides by $g_t$ only for $t\ge2$. This is no temporal-average assertion and assigns no physical preparation time to the phase source.
+
+**Alternative cost with a repeatable phase gate.** In $Q$, prepare $|+\rangle$, call $V(\theta)$ exactly $j$ times on the same qubit, and measure $X$, giving full mean $\cos(j\theta)$. Each query conjugates a density matrix and increases Fourier degree by at most one. Phase-independent channels, measurements and sums of classical branches preserve the bound. Thus a bounded output from at most $q$ queries has degree at most $q$. Actual-support extension gives $q\ge j$, or $q\ge m$ for the conditional Li target, and the constructions attain both bounds. Taking $v_j=1$ restores the original score with $T_v=S_n$, at most $m$ queries and $t$ probes. The $\mathrm{SU}(2)$ representative $e^{-i\theta Z/2}$ of $V$ differs by a scalar phase, irrelevant to an ordinary uncontrolled call; relative phases under coherent control require a further interface specification. The copy source and repeatable-query source are separately declared resources.
+
+**Original-mass limit and degeneracies.** Retain every signed analytic occurrence with multiplicity, without filtering or redrawing the mark. With the same $m_R,\bar C_{j,R},\epsilon_R$, the conditional identity gives
+
+$$
+\mathbb E[X_v\mathbf1_{\{O\in\mathcal O_R\}}]
+=\frac{g_t}{2A}\left(a_0m_R+\sum_ja_j\bar C_{j,R}\right)
+=g_t\sum_{o\in\mathcal O_R}d_n(o).
+$$
+
+The preceding shell argument gives $\epsilon_R=O(\log(2+R)/R)$ and real Li tail $O_n(\log(2+R)/R)$. The bound $|X_v|\le c+r_v$ controls omitted first and second moments by $(c+r_v)\epsilon_R$ and $(c+r_v)^2\epsilon_R$, respectively. This proves the full mean and variance, always keeping constant term $a_0m_R$. Truncation serves only the proof and does not change sampling. At $n=1,b=1/2$ the active set is empty: take $X_v=g_t/(2A)$ with no phase input. At $t=1$ take zero score, without division by $g_1$. An active coefficient with $v_j=0$ cannot be inverted in this lottery; omit only truly zero coefficients. If a finite occurrence has $d_n(o)=0$, only its conditional mean vanishes. The phase $\theta=0$ is instead the high-height accumulation point, not a finite occurrence, and the continuously extended $d_n/p$ there equals $n^2/(2A)$.
+
+**Which preparation step does the native $q_\gamma$ provide?** The [critical-line preparation and two-gate readouts in *Quantum Geometry* §38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/c3c9f5f716c67f98bdbe7d5cfca5973a2fc68e58/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) specify $q_h=(s+hi+sj+hk)/\sqrt{2(s^2+h^2)}$. Set its scale $\lambda=1$, hence $s=1/2$, and $h=\gamma_o$. Direct quaternion multiplication gives
+
+$$
+\begin{aligned}
+q_\gamma&=\frac{1/2+\gamma i+(1/2)j+\gamma k}{\sqrt{2(\gamma^2+1/4)}},\\
+q_\gamma i\bar q_\gamma
+&=\frac{\gamma}{\gamma^2+1/4}j+\frac{\gamma^2-1/4}{\gamma^2+1/4}k\\
+&=\sin\theta_\gamma\,j+\cos\theta_\gamma\,k.
+\end{aligned}
+$$
+
+In the oriented Pauli frame $X=k,Y=j,Z=-i$, this is exactly the Bloch vector of $|\psi(\theta_\gamma)\rangle$. A common right phase $q_\gamma e^{i\alpha}$ leaves $H_i(q)=qi\bar q$ unchanged. Put $u=(1+i+j+k)/2$. The native addresses give $H_1(q)=\bar uqu$, $H_{1001}(q)=\bar uq\bar u$, $H_{30030}(q)=uq\bar u$ and $H_{30}(q)=uqu$. In execution order, $1\to1001$ therefore composes to $\bar u^2q=-uq$ and $30030\to30$ to $u^2q$, with right factors cancelling exactly. Since $\operatorname{Ad}_u$ cycles $i\to j\to k\to i$, a final laboratory $i$ analyzer reads $\cos\theta_\gamma$ and $\sin\theta_\gamma$, respectively. Given a calibrated binary spin analyzer, these pure-left words or the existing chiral instructions implement the local $X/Y$ measurements with at most two chiral $u$ operations per copy. This does not identify general intermediate bilateral four-dimensional maps with qubit channels.
+
+These fixed gates do not generate the unknown arithmetic phase source. Indeed, put $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. From $u^3=-1$ and its cyclic conjugation of the axes, $Q_8\cup Q_8u\cup Q_8u^2$ is a closed 24-element Hurwitz group containing every octant unit. The kernel of bilateral action consists only of $(1,1),(-1,-1)$: evaluation at $q=1$ forces the two factors to agree, and commutation with $i,j,k$ makes them real central units. These words therefore give at most $24^2/2=288$ signed real four-dimensional actions. The identities $g_1g_2=j,g_2g_1=i$ and $g_1=u$ in §38.18.4 also show that its chiral generators attain this group. Finiteness follows from these actual matrices, not merely a finite alphabet; separately supplied parameterized microloops lie outside this closure statement. Fixed words cannot create the infinitely many unknown Cayley phase gates $V(\theta_o)$ from an occurrence-independent reset.
+
+The native chapter specifies $q_h$ as a preparation and separately assumes fresh copies. The physical obligation here is to supply conditional tensor copies of the exact $q_{\gamma_o}$ for one original analytic occurrence, with a common reference before the hidden rotor, or separately to supply repeatable $V(\theta_o)$. A rational height proxy is not automatically the actual $\gamma_o$. This coupling, repeatability and calibration follow from neither RH, $\mathrm{AXIOM}$-$\Omega$, the equal-length S-arc law nor gate names. Independently redrawing the octant rotor turns each phase state into $I/2$ because $\sum_\sigma R_\sigma=0$, giving $(I/2)^{\otimes N}$ for multiple copies; subsequent processing cannot recover phase. A shared rotor instead gives an average of tensor powers and can retain correlations, but it is not the conditional pure product input in $S$. The resource composition thus keeps the native route experiment while locating the phase-source obligation on its preparation side.
+
 <a id="mirror-arc-qomega-walsh-centroid-entropy"></a>
 
 **Which subcell can an observer recover after complete dephasing?** `MODEL / ARGUED` Apply three levels of the integer edge-sum subdivision and take the vertex-sum ray $v=a+b+c$ in each triangle. To connect the ray to the eight sign slots, choose a Walsh encoding with amplitude proportional to $\epsilon\cdot v$ in slot $\epsilon\in\{\pm1\}^3$. Complete dephasing leaves populations $p_\epsilon=(\epsilon\cdot v)^2/(8\|v\|^2)$. The fourth sign moment gives linear entropy $S=1-\sum_\epsilon p_\epsilon^2=5/8+\sum_i v_i^4/(4\|v\|^4)$. A boundary axis attains $7/8$, and the central direction $[1:1:1]$ gives $17/24$.
