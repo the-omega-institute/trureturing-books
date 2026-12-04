@@ -132,6 +132,7 @@
       - [零 π S 弧接点的精确校准](appendix-g-s-arc-junction-calibration.md)
     - [G.8.2 原生总体校准的稳定性](appendix-a-native-population-stability.md)
       - [完整观察者商上的配对锐容差](appendix-a-native-observer-normalizer.md)
+      - [观察者商的素数留数](appendix-a-native-observer-prime-residues.md)
     - [G.8.3 从总体记录标定原生钟的增益与权重](appendix-g-native-population-clock-calibration.md)
       - [有理钟差的分母、出现频率与带符号读数](appendix-g-rational-clock-gap-readouts.md)
     - [G.8.4 原生门间相位与有限目录读数](appendix-g-native-phase-readouts.md)
