@@ -323,6 +323,20 @@ $$
 
 对每个 $u>0$，因子 $u^4A(u)$ 从 $[0,1]$ 内趋于一。余项 $H_n$ 被可积函数 $n(n+1)r/2$ 控制，因此间距比 $p/q$ 不必收敛。用 $u^2$ 作变量代换后，$r^{j+1}$ 的积分等于 $\tfrac12 B(\tfrac12,j+\tfrac12)$，即 $(\pi/2)\binom{2j}{j}/4^j$。例如 $k=0$ 时，系数为 $2(3+2/2+3/8)=35/4$。[Beta 积分](https://dlmf.nist.gov/5.12.E3) · [三节点推导](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [零深度积分的冻结定理](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
 
+把间距增至固定的 $L\ge1$ 个，以上因式分解仍然成立。令 $p_i=p_i(\varepsilon)$ 随 $\varepsilon\downarrow0$ 逐个趋零，保留 $n=k+3$。在 $s=u^2$ 处，记 $T_{n,L}(s)=\sum_{h=0}^{L-1}(-1)^h\binom{n+h-1}{h}s^h$，并写 $v=(1+s)^{-1}$。带符号的余项有如下正系数展开
+$$
+(-1)^L\bigl[v^n-T_{n,L}(s)\bigr]
+=s^L H_L(v),\qquad
+H_L(v)=\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}v^{j+1}.
+$$
+$L=1$ 时这是有限几何和。由 Pascal 恒等式和 $sv=1-v$ 可作望远镜求和，得到 $sH_{L+1}+H_L=\binom{n+L-1}{L}$，正好扣去下一个 Taylor 项。令 $A_\varepsilon(u)=\prod_i(u^2+p_i^2)^{-1}$。同一个 $s^L$ 给每个因子分配一个 $u^2$，得到 $0\le u^{2L}A_\varepsilon(u)\le1$。该乘积对每个 $u>0$ 趋于一。$H_L(r(u))$ 是正系数的可积矩之和，所以支配收敛给出
+$$
+\frac4\pi\int_0^\infty u^{2L}A_\varepsilon(u)H_L(r(u))\,du
+\longrightarrow
+2\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}\frac{\binom{2j}{j}}{4^j}.
+$$
+取 $L=2$ 时，首个二项系数就是上文的 $n-j$。取 $L=3$ 与 $k=0$ 时，极限为 $63/4$。这个零深度积分允许间距重合或以各自速率趋零。把积分认作插值余项时，仍须满足所用差商的互异节点条件或给出合流解释。 [有限间距补偿的冻结定理](https://github.com/the-omega-institute/trureturing/blob/f130a87cb8e5ee6630f01e4048962013fce2760b/D5/S3/Analytic/ShiftedXiPoisson/NymanMultipleGapCompensation.lean#L169)
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
@@ -338,9 +352,23 @@ $$
 
 为使估计对变化的 $x$ 一致，在 $a\ge1/2$ 上取 $B_m=2^m[6+8m+4m(m+1)]$。当 $0<s\le1$，Taylor 定理给出 $0\le H_a(s)\le B_m/2$，因为 $0\le G_a''(s)\le B_m$。当 $s\ge1$，由 $G_a(s)\le G_a(0)$ 得 $H_a(s)\le D_a/s$，且 $2D_a\le B_m$。两段合成 $0\le H_a(u^2)\le B_m/(1+u^2)$。对每个 $u>0$，$u^4A(u)$ 从 $[0,1]$ 内趋于一，支配收敛便可用于任意允许的间距比。 [实际深度的积分极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit)
 
-对奇数阶 $k$ 的实际零点 $z_\varepsilon$，已有首项尺度给出 $z_\varepsilon\to0$，精确平衡给出 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$。把上式中的 $x$ 取为 $z_\varepsilon$，积分换成极点项，两个扣除项仍取实际深度。此时极限积分化为上一段的有限二项和。这给出在零点处读出的二阶系数。要得到零点位置本身的二阶修正，还须比较实际零点与截断平衡方程的根。 [实际零点处的极点平衡](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit)
+对奇数阶 $k$ 的实际零点 $z_\varepsilon$，已有首项尺度给出 $z_\varepsilon\to0$，精确平衡给出 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$。把上式中的 $x$ 取为 $z_\varepsilon$，积分换成极点项，两个扣除项仍取实际深度。此时极限积分化为上一段的有限二项和。这给出在零点处读出的二阶系数。[实际零点处的极点平衡](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit)
 
 若只把首项系数 $D_{1-x}$ 换成 $D_{1-x_0}$，商式增加 $2(D_{1-x_0}-D_{1-x})/(p+q)$。$x\mapsto D_{1-x}$ 在 $x_0$ 的导数为 $2m(1-x_0)^{-m-1}+m(m+1)(1-x_0)^{-m-2}>0$，故保持相同极限恰要求 $x-x_0=o(p+q)$。例如 $x_0=0$、$x=\sqrt q$、$p=q^2$，则改用固定首项系数会使商式趋于负无穷。
+
+**二阶修正把零点移向何处。** 保持间距趋零的条件，固定奇数阶 $k$，取 $d=k+2$、$\lambda=N^{1/d}$ 和 $c=(2m)^{1/d}$。前文的 $P_\varepsilon(x)$ 是重标度前的极点项，写 $\widetilde P_\varepsilon(x)=x^dP_\varepsilon(x)$。保留完整的极点项，并在变化的求值深度保留积分的前两项，
+$$
+B_\varepsilon(x)=2(1-x)^{-m}-2pqD_{1-x},\qquad
+F_\varepsilon(y)=y^dB_\varepsilon(\lambda y)-\widetilde P_\varepsilon(\lambda y).
+$$
+对所有充分小的正 $\varepsilon$，$F_\varepsilon$ 在 $[c/2,3c/2]$ 中恰有一个零点 $w_\varepsilon$。两端的函数值分别趋于 $2(y^d-c^d)$ 在相应端点的值，符号相反。这个区间上，极限导数 $2dy^{d-1}$ 有严格正的统一下界。重标度后的极点项关于 $x$ 是仿射函数。$F_\varepsilon$ 的导数在 $(0,0,0,y)$ 附近关于 $p,q,\lambda,y$ 连续，因此由区间的紧性可得到整个区间上的正下界。 [截断平衡的唯一根](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L225)
+
+若 $z_\varepsilon$ 最终是深度 $1,1-p^2,1-q^2$ 所对应的 $k$ 阶残商导数在 $(0,1-q^2)$ 中的零点，则它相对 $\lambda w_\varepsilon$ 的位移满足
+$$
+\frac{z_\varepsilon-\lambda w_\varepsilon}{\lambda N}
+\longrightarrow -\frac{cC_k}{2d},
+$$
+其中 $C_k$ 为上文的零深度系数。首项尺度给出 $z_\varepsilon/\lambda\to c$。由截断根方程，$w_\varepsilon^d=\widetilde P_\varepsilon(\lambda w_\varepsilon)/B_\varepsilon(\lambda w_\varepsilon)\to2m$，因此 $w_\varepsilon$ 也趋于 $c$。在 $y=z_\varepsilon/\lambda$ 处，中心化修正给出 $F_\varepsilon(y)/N\to-c^dC_k$。对 $F_\varepsilon(y)$ 与 $F_\varepsilon(w_\varepsilon)=0$ 之差应用中值定理，两点之间的导数趋于 $2dc^{d-1}$，相除即得位移。由于 $C_k$ 为正，实际零点最终位于 $\lambda w_\varepsilon$ 下方。这个比较允许间距比 $p/q$ 以任意方式变化。 [奇数阶实际零点的带符号位移](https://github.com/the-omega-institute/trureturing/blob/a2e6d386f442c0ce110ffbb738c576d8fba75b90/D5/S3/Analytic/ShiftedXiPoisson/NymanTruncatedBalanceDisplacement.lean#L343)
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 
