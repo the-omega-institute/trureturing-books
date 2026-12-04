@@ -245,9 +245,7 @@ $$
 
 ## 从三组右卦均值恢复有向相位 {#ou-fiber-three-right-bit-means}
 
-在[擦去标签的方形分布](appendix-a-hopf-fiber-clocks.md#ou-fiber-hidden-native-phase)中，保留哪几个标签便能用一个标量读头辨别转向？
-
-**MODEL / ARGUED。** 由经典 RH [@thm-ou-ch03-imported-rh] 取临界线零点，在 $(T,2T]$ 内按解析重数等权抽取正纵坐标 $\gamma$，把 $\cos(\gamma\log p)$ 的符号依 $p=2,3,5\mid 7,11,13$ 写入左右卦，零值记正。以下用六位的乘积 Haar 极限。直达弧从 $i$ 到 $k$，经 $\pm j$ 的折行弧在同一末端分别多出正、负四分之一转。写末端旋子为 $q_\phi=(1-j)e^{i\phi/2}/\sqrt2$，两路共用有向标架和一个未知的参考相位。每次用新抽取的左卦 $a=(x,y,z)$、右卦 $b=(u,v,w)$ 施加 $L_a q_\phi\bar R_b$，其中 $L_a=(1+xi+yj+zk)/2$，$R_b$ 同式。沿素数 $5$ 的左位选定的 $zj$ 读取 $H_i$ 的有号分量。两路和各组共用未知偏置 $o$ 和正增益 $g$。[六素数门词律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+在[擦去标签的方形分布](appendix-a-hopf-fiber-clocks.md#ou-fiber-hidden-native-phase)中，保留哪几个标签便能用一个标量读头辨别转向？**MODEL / ARGUED。** 由经典 RH [@thm-ou-ch03-imported-rh] 取临界线零点，在 $(T,2T]$ 内按解析重数等权抽取正纵坐标 $\gamma$，把 $\cos(\gamma\log p)$ 的符号依 $p=2,3,5\mid 7,11,13$ 写入左右卦，零值记正。以下用六位的乘积 Haar 极限。直达弧从 $i$ 到 $k$，经 $\pm j$ 的折行弧在同一末端分别多出正、负四分之一转。写末端旋子为 $q_\phi=(1-j)e^{i\phi/2}/\sqrt2$，两路共用有向标架和一个未知的参考相位。每次用新抽取的左卦 $a=(x,y,z)$、右卦 $b=(u,v,w)$ 施加 $L_a q_\phi\bar R_b$，其中 $L_a=(1+xi+yj+zk)/2$，$R_b$ 同式。沿素数 $5$ 的左位选定的 $zj$ 读取 $H_i$ 的有号分量。两路和各组共用未知偏置 $o$ 和正增益 $g$。[六素数门词律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
 拉回的轴 $V=\bar R_b iR_b$ 的 $j,k$ 分量分别为 $(uv-w)/2$ 和 $(uw+v)/2$。相位转动后，$k$ 分量变为 $V_k\cos\phi+V_j\sin\phi$。接着 $(1-j)/\sqrt2$ 的共轭作用将 $k$ 送到 $-i$，保持 $j$。在 $L_a$ 的共轭作用下，$i,j$ 的 $j$ 分量分别是 $(xy+z)/2$ 和零。因此几何分数为 $-(1+xyz)(V_k\cos\phi+V_j\sin\phi)/2$。置 $U=g(\cos\phi,\sin\phi)$，平均左卦和 $u$ 后，给定素数 $11,13$ 的两位 $(v,w)$，读数均值为 $o+(-vU_x+wU_y)/4$。
 
@@ -295,6 +293,24 @@ $$
 固定取 $\phi=0$ 时，附录 D 的失谐标架概率差还含有 $\epsilon D\cos(g\log(5929/18))/2$，因为 $2(77/6)^2=5929/18$。对共用的设定角求平均，$m_2=0$ 在每个高度都消去这一项。固定设定角再对高度求平均时，因 $5929/18$ 严格介于整数 $329$ 与 $330$ 之间，这一项只贡献陆道余项。两种读数因此有相同的素数二首项。[固定设定角的比较](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)
 
 `NUM` 取 $T=284$、$\epsilon=1$，目录中 128 个舍入纵标的匹配和失谐概率差分别为 $0.000880682046370391$ 和 $-0.000142560778390712$。固定设定角的失谐概率差为 $-0.000168862902638948$。这些数值对应指定重复门读出的概率差。要由它们推出两条物理路线的用时相等，仍需建立实测时钟之间的关系。[冻结的 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [尖截断估计](appendix-c.md#尖截断的陆道和) · [舍入输入](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [推导与有限窗口读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353560898)
+
+### 素数二双击读数的相对滑移 {#ou-prime-two-coincidence-slip}
+
+`MODEL` 同样取一、二阶随机相位矩为零，用信号和参考的带标签双击读出谱的取向。比较固定 Hopf 球面上的直达路 $e_1\to e_3$ 与折路 $e_1\to e_2\to e_3$，每段都是四分之一大圆。两条路线的带符号端点相同，在标定记忆轴 $(3,0,4)/5$ 上的投影为 $4/5$，两平方份额为 $(16/25,9/25)$。仪器另为两路指定互为反射的谱制备 $\beta=\pm1/2$。[带符号零点与梅林读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
+
+由 [@thm-ou-ch03-imported-rh] 取临界线上的带符号纵坐标 $\gamma$，计解析重数。令 $Z$ 为三个独立的中心均匀变量之和，半宽依次为 $d,d/2,d/2$，其中 $d=960^{-1/3}$。将 $\pi/2+Z$ 的密度偶延拓为 $W$。在 $T\ge10^{18}$ 时把 $W(\gamma/T)(1+(\beta/32)\sin(\gamma/T))$ 归一化为谱权，写 $F(t)=\mathbb E e^{it\gamma}$。完成 $\zeta$ 的反射交换纵坐标的符号并保持零点阶数。故两种制备的 $|\gamma|$ 律和单臂强度 $|F(t)|^2$ 都相同，复振幅互为共轭。[冻结的反射恒等式](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)
+
+取 $t_\pm=\log 2+(a\pm1/2)/T$，其中 $|a|\le1$。信号探测器相干混合 $F_\pm=F(t_\pm)$，参考探测器混合两个单位振幅。信号端口概率为 $g_s|F_-\pm e^{i\Theta}F_+|^2/4$，参考端口为 $g_r|1\pm e^{i(\Theta+\lambda+\Delta)}|^2/4$。各自的两端口共用正效率 $g_s,g_r\le1$，总点击率与共同相位 $\Theta$ 无关。给定相位，两探测器的输出条件独立。$\Theta$ 是残余相位加上一次独立的等权抽取 $0,2\pi/3,4\pi/3$。失谐 $a$、相对滑移 $\Delta$、残余相位和标称参考相位 $\lambda$ 均在抽取前确定。两个候选制备可分别选 $a,\Delta$。
+
+`ARGUED` 令 $w=2\overline F_-F_+/(|F_-|^2+|F_+|^2)$ 为正偏置的归一化交叉项。对共同相位平均会消去一、二次谐波。双击条件下，端口符号 $s,j\in\{-1,1\}$ 的概率为 $(1+sjc)/4$，其中 $c=\Re(we^{-i(\lambda+\Delta)})/2$。负偏置用相应失谐下的 $\bar w$。设 $\alpha(a)$ 为 $w(a)$ 到实轴的角距离，$\epsilon_*=\min_{|a|\le1}\alpha(a)$。允许 $|\Delta|\le\epsilon<\epsilon_*$ 时，正偏置的最小剩余虚部为
+
+$$
+M=\min_{|a|\le1}\bigl(\Im w(a)\cos\epsilon-|\Re w(a)|\sin\epsilon\bigr)>0 .
+$$
+
+负偏置的剩余虚部至多为 $-M$。取正交参考 $\lambda=\pi/2$，最坏条件总变差间隔为 $M/2$。在使 $M$ 最小的同一失谐处选相反的极限滑移，两交叉项互为共轭且虚部为 $\pm M$，任一参考设置下这对的间隔为 $(M/2)|\sin\lambda|$。故正交参考达到最优。达到 $\epsilon_*$ 时，选使 $\alpha(a)$ 最小的同一个失谐和两次相反滑移，把两个交叉项转到同一个实值。总点击率也相同，单击时端口符号无偏。因此含无点击在内的九项概率在任意参考设置下逐项相同。
+
+`NUM` 在素数 $2$ 处对尖截断陆道和分部求和，窗的正半轴支撑落在 $(1,2)$ 内且无边界项。将归一化前的振幅按素数主项缩放，实余弦与奇权正弦的两个连续轮廓各有不超过 $1.1\times10^{-6}$ 的误差。有理矩与三角级数界给出 $0.03116<\epsilon_*<0.03118$ 弧度。取 $\epsilon=0.03$ 时，$M/2>1/2000$。这些界约束给定探测律下的双击分布，双击发生率另由两探测器的点击总率决定。[尖截断的陆道和](appendix-c.md#尖截断的陆道和) · [双击律、相位界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288433435)
 
 ## 多个中途相位边界保留什么？ {#ou-fiber-checkpoint-report-equivalence}
 
