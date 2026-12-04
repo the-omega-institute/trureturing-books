@@ -163,7 +163,7 @@ P=B'(0)=5g_5(1/18+5\delta/9-\delta^2/3)-(10/9)dg_3\delta .
 $$
 Since $g_5=(1+3/(2k))g_3\ge g_3\ge1$ and $g_5\le g_6<2$, we have $5g_5/18\le P<5/2$.
 
-The following rational comparisons cover the full window $0\le u\le U=192/12500$. Write $p_n(d)=[w^n](2e^{-w-w^2}+e^{2w-(1+d)w^2})/3$ in powers of $z=2d$ with coefficients $c_{nj}$, and let $N_n=\lfloor n/2\rfloor$. Set $A_0=A_1=0$ and, for $2\le n\le18$, set
+The following rational comparisons cover the full window $0\le u\le U=192/12500$. Write $p_n(d)=[w^n]\bigl(2e^{-w-w^2}+e^{2w-(1+d)w^2}\bigr)/3$ in powers of $z=2d$ with coefficients $c_{nj}$, and let $N_n=\lfloor n/2\rfloor$. Set $A_0=A_1=0$ and, for $2\le n\le18$, set
 $$
 A_n=\left(\prod_{j=0}^{(n+(n\bmod2))/2-1}(1+j/k)\right)
 \max_{0\le i\le N_n}\left|\sum_{j=0}^i c_{nj}\binom{i}{j}/\binom{N_n}{j}\right|.
@@ -180,7 +180,7 @@ Thus $F-(89/450)kh^2s^p$ is convex, so the chord gap gives $\mathcal LD\ge(89/45
 
 The chord gap is smallest at $x_1=5$. Write $J$ as $(s_1-s_2)(s_2-s_3)$ times the second divided difference of $s^p$. That divided difference is the integral of $p(p-1)(\sum_i\omega_i s_i)^{p-2}$ over the standard two-dimensional simplex. As $x_1$ increases, each $s_i'=-(5/2)s_i^p$, so the logarithmic derivative of the integrand is at most $(3/2)s_1^{p-1}$. The logarithmic derivative of $s_1-s_2$ is at most $-(5/2)s_1^{p-1}$ because $(s_1^p-s_2^p)/(s_1-s_2)\ge s_1^{p-1}$. The other spacing also decreases. At $x_1=5$, enclosing the three square roots $\sqrt{b_i+5}$ and $\sqrt k$ in rational intervals of width $10^{-15}$ gives $(89/900)k^{5/2}J(5)>9700$. With absolute error below $4850h^5$ per reading, a single observation cannot fit both signs.
 
-For this layout the worst-case separation divided by $h^5$ tends to $P_0J(5)/2\approx13681.417836$ as $h\downarrow0$, with $P_0=(5/18)\Gamma(k+5/2)/\Gamma(k)$. The coefficient bounds give $B'+(2/7)uB''\ge5g_5/18-O(h^2)$, yielding the lower limit. Take $x_1=5-h^2/2$ and $d=1/2-\theta h^2$, where $\theta=P_0(s_1^p-s_3^p)/(2[\Gamma(k+3/2)/\Gamma(k)](s_1-s_3))>0$ and the $s_i$ on the right are evaluated at $x_1=5$. The limiting outer values of $D_i/h^5$ then coincide and differ from the middle value by $P_0J(5)$. This attains the lower limit. Both signs share one preparation. Radial homogeneity supplies $k=1920$, while the two shape probabilities and the conditional rates enter as model inputs.
+For this layout the worst-case separation divided by $h^5$ tends to $P_0J(5)/2\approx13681.417836$ as $h\downarrow0$, with $P_0=(5/18)\Gamma(k+5/2)/\Gamma(k)$. The coefficient bounds give $B'+(2/7)uB''\ge5g_5/18-O(h^2)$, yielding the lower limit. Take $x_1=5-h^2/2$ and $d=1/2-\theta h^2$, where $\theta=P_0(s_1^p-s_3^p)/(2[\Gamma(k+3/2)/\Gamma(k)]\bigl(s_1-s_3\bigr))>0$ and the $s_i$ on the right are evaluated at $x_1=5$. The limiting outer values of $D_i/h^5$ then coincide and differ from the middle value by $P_0J(5)$. This attains the lower limit. Both signs share one preparation. Radial homogeneity supplies $k=1920$, while the two shape probabilities and the conditional rates enter as model inputs.
 
 ## Two fixed volume means near the rate threshold {#ou-regge-two-fixed-means}
 

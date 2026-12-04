@@ -360,7 +360,7 @@ $$
 \{80,180,288\}.
 $$
 
-Each candidate pair falls in distinct sets, as checked on every shared boundary class. Other classes determine the turn count from the boundary report alone. One exact tick-three fidelity and two stored bits therefore suffice on this Hopf quotient. The earlier real-amplitude bit at tick two used information within the fibre. Applying it to a two-level system requires an experimentally accessible reference for that phase.
+Each candidate pair falls in distinct sets, as checked on every shared boundary class. Other classes determine the turn count from the boundary report alone. One exact tick-three fidelity and two stored bits therefore suffice on this Hopf quotient. The [denominator-five real-amplitude bit at tick two](#mirror-arc-six-segment-denominator-five-one-bit-probe) used information within the fibre. Applying it to a two-level system requires an experimentally accessible reference for that phase.
 
 <a id="mirror-arc-six-segment-hopf-exceptional-fibres"></a>
 
@@ -726,6 +726,8 @@ $$
 
 If the word draws are independent conditional on the ordinates, the variance of $T^{-1}\sum Y_\gamma$ is at most $N(T)/(3T^2)=O(\log T/T)$, where $N(T)$ counts positive ordinates with multiplicity. The variance tends to zero, and convergence of the expectation to the displayed limit gives the same limit in mean square. In particular, the signed record yields $-a\log5/(6\pi\sqrt5)$ at $x=5$ and zero at $x=6$, with identical direction laws at the two settings. The word probabilities and angular coupling specify the `MODEL`; fiber decoding and the limit are written deductions, `ARGUED`. Executing this sampler with the [native 64-rule list](appendix-a-arc-body-transport.md#ou-short-waist-native-replay) remains a separate compilation claim; [clock matching on one arc and two orthogonal arcs](#mirror-arc-orthogonal-octant-clock-matching) retains its own geometric routes and timing assumptions.
 
+For the stabilizer, first collision, and exact fibers at every depth for any primitive integral axis, see [General axes and norm-five Hopf collisions](appendix-g-norm-five-general-axis.md#ou-general-axis-classification).
+
 <a id="mirror-arc-two-prime-gate-positive-cubature"></a>
 
 **If the observer wants only the mean clock rate over the sphere, which degrees can the same two prime gates measure?** `MODEL` On the [150 clock sites reachable in two steps](appendix-g-finite-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography), sample uniformly within each signed-permutation class and assign fixed positive probabilities to the classes. The target is integration against normalized area on the unit sphere. Using the transmitter clock as unit makes the integrand the receiver period ratio.
@@ -985,16 +987,4 @@ A shutter succeeds for all errors exactly when $u\in(s+\eta,s+b-\eta)$. Its true
 
 <a id="mirror-arc-zero-index-at-shutter-threshold"></a>
 
-**How accurate must the shutters be to guarantee at least 100 detour detections in the first 128 zeros?** `MODEL` Use the [two prime-clock shutters](#mirror-arc-proper-time-prime-snapshot-probability) with time measured in runs. Write $b=5/9$ and $u_{n,p}=\{\gamma_n\log p/(2\pi)\}$ for $p=2,3$. Timing errors of size up to $e$ are allowed independently at each shutter on each row. A hit requires a reading in the open transit interval. The better shutter on row $n$ has signed clearance
-
-$$
-m_n(s)=\max_{p=2,3}\min\{u_{n,p}-s,\ s+b-u_{n,p}\}.
-$$
-
-Write $m_{(k)}(s)$ for the $k$-th largest value. Every start retains at least $k$ rows under all allowed errors exactly when $e<e_k$, where $e_k=\min_{0\le s\le1-b}m_{(k)}(s)$. A shutter that reaches the boundary can miss the interior, which explains the strict inequality.
-
-`CERT` For the first 128 actual zeros both limiting rows occur at $s=0$. The threshold for retaining 101 rows is $e_{101}=b-u_{108,2}$, about $2.313516\%$ of a run. For 100 rows it is $e_{100}=b-u_{25,3}$, about $2.732009\%$. At the latter threshold the prime-three shutter for zero 25 can fire just as the detour ends. Its prime-two shutter is already outside the window.
-
-`ARGUED` Each $m_n$ and each order statistic is piecewise one of the lines $u_i-s$ and $s+b-u_j$, where $i,j$ span the 256 phases. A minimum occurs at a domain endpoint or at a crossing $s=(u_i+u_j-b)/2$ in the domain. Lines with the same slope have no isolated crossing.
-
-`CERT` Enclose the positive zeros with 128-bit interval arithmetic, certify $h_i=\lfloor10^{10}u_i\rfloor$ separately for each phase, and use $(h_i+1/2)/10^{10}$ as its midpoint. In units of $1/(36\cdot10^{10})$, each phase and each candidate start has midpoint error at most 18. The order statistic at a candidate has error at most 36 because minimum, maximum and order statistics are all 1-Lipschitz under uniform perturbations. Keep every candidate within 18 units of the domain. For both $k=101$ and $k=100$, all candidate midpoint readings other than that at the fixed start zero exceed its reading by at least $37354544$ units. The two midpoint readings at zero are $8328656522$ and $9835232690$ units respectively. Both are separated from their neighboring ranks by over $32000000$ units. Comparing the two shutters and the two boundaries on each limiting row yields the zero indices and right-boundary formulas above. [Zero enclosure routine](https://python-flint.readthedocs.io/en/latest/acb.html#flint.acb.zeta_zeros)
+[Shutter tolerances and limiting rows for the first 128 zeros](appendix-g-fixed-clock-shutters.md#mirror-arc-zero-index-at-shutter-threshold).
