@@ -44,6 +44,30 @@ $$
 
 三阶混合矩的作用可在两点制备中手算。以概率 $(1-4\delta)/3$ 取增益 $1/2$，其余取 $-1/4$，故单个增益的均值为 $-\delta$。在 $\delta=0$ 的极限，设 $d$ 是三个两两乘积的期望的平均，$c$ 是三个增益乘积的期望。对任意耦合做坐标置换平均，两个矩都不变。再按取到 $1/2$ 的个数枚举，$(d,c)$ 的三个顶点为 $(-1/16,1/32)$、$(1/32,-5/128)$ 和 $(1/8,1/32)$。令 $c=0$，最大 $d$ 为 $1/12$，由增益 $1/2$ 的计数律 $(16,0,6,5)/27$ 达到。此时两路都给出原始正号数分布 $(5,11,11,5)/32$。计数为 $2$ 时以概率 $1/2+(45/52)\delta$ 报 $3$，得到锐利的渐近判错指数 $(12/13)\delta^2$。此处最难区分的一对极限报告的分数方差为 $39/32$，而公平编码下两路可共有的最大分数方差为 $321/256$。 [两点耦合与三标签上界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301072086)
 
+## 按素数相位擦除不利的交换读数 {#ou-prime-phase-signed-exchange-shutter}
+
+`MODEL` 沿用八分球面的直达弧与两段直角折弧。在同一带符号零点纵标 $\gamma$ 上相干制备匹配的 theta 提升包，补偿两路的已知行时差，再用同一校准的交换测量。设在满足 Rallis 尖锐数据条件的等级窗口中，源空间有关于输入轴权重为 $\pm1$ 的 Petersson 幺正 $\mathrm{SU}(2)$ 作用，提升与目标上的幺正作用交织。把单射提升 $L$ 归一为等距映射 $L(L^*L)^{-1/2}$。以 $+,-$ 表示两个归一化的权向量，时滞 $t$ 的双包制备态为 $(\lvert +,-\rangle+e^{i\gamma t}\lvert -,+\rangle)/\sqrt2$。折弧的相对旋子为 $(1+i)/\sqrt2$，对两包分别施加它与它的逆，使交换的两分量获得相位 $i,-i$。在此控制及玻恩读出下，时滞 $t$ 的对称交换概率为 $(1+b\cos(\gamma t))/2$，直达取 $b=1$，折弧取 $b=-1$。[theta 提升及内积条件](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
+
+独立于路线和纵标，以概率 $1/2,1/4,1/4$ 选择名义时滞 $0,s,-s$，其中 $s=\log 2$。实际时滞为 $e,s+e+d_+,-s+e+d_-$，共同误差满足 $|e|\le\varepsilon$，两侧档各自的额外误差满足 $|d_\pm|\le\kappa$。这些误差可随纵标任意变化，两路共用同一组误差。在两个侧档翻转得分位，再合并保留的得分。接受概率 $\alpha(\gamma)$ 只依赖校准过的纵标。每次拒绝记作擦除，与得分 $0,1$ 一同计入总体概率。
+
+`ARGUED` 令 $x=\varepsilon|\gamma|$、$\delta=\kappa/\varepsilon$，并把 $q=s\gamma$ 折入 $[-\pi,\pi]$。设 $M_a(v)=\cos((\operatorname{dist}(v,2\pi\mathbb Z)-a)_+)$，其中 $y_+=\max(y,0)$。这是相位 $v$ 在半径 $a$ 内能达到的最大余弦。最坏的得分一概率差（直达减折弧）为
+
+$$
+r_\delta(x,q)=\min_{|u|\le x}
+\left\{\tfrac12\cos u-\tfrac14\bigl[M_{\delta x}(u+q)+M_{\delta x}(u-q)\bigr]\right\}.
+$$
+
+两路擦除概率相同，总变差便是合并后有符号差的绝对值。各纵标的最小值可以同时取得，零误差时有符号差非负，连续改变误差可达到中间值。故在抽样律 $\mu$ 下，最坏总变差为 $(\sum_\gamma\mu_\gamma\alpha(\gamma)r_\delta(x,q))_+$。最优快门接收 $r_\delta>0$ 的记录，零值处任取。对 $x\ge\pi/2$，取共同相移 $\pi/2$、两侧附加相移为零，即知 $r_\delta\le0$。在局部缩放平面上固定 $x=\pi/4$，令 $q=\sqrt\delta\,z$。当 $\delta\downarrow0$ 时，$r_\delta/\delta$ 趋于 $(\sqrt2/8)(z^2-\pi/2)$。所以充分小的 $\delta$ 下，$z=6/5$ 处应擦除，$z=3/2$ 处应接收。在局部缩放平面中，单一硬截止在相同 $x$ 处只给一种决定。在实际零点目录上，$q$ 由带符号纵标确定，且 $r_\delta$ 关于 $q$ 是偶函数，故允许任意依赖绝对高度的规则即可实现相位快门。
+
+用经典 RH 将全谱写成 $1/2+i\gamma$。固定三角窗宽 $h=2^{-24}$，以解析重数 $m_\gamma$ 计两侧零点，令 $H_h(\gamma)=2(1-\cos(h\gamma))/(h\gamma^2)$、$Z=\sum_\gamma m_\gamma H_h(\gamma)$、$\mu_\gamma=m_\gamma H_h(\gamma)/Z$。取 $\ell=\log(1/\varepsilon)$，在 $\varepsilon\downarrow0$、$\ell\delta\to\lambda\in(0,\infty)$ 的联合极限下，相位快门比最佳纯高度硬截断多保留的最坏总变差为
+
+$$
+(C_*+o(1))\frac{\varepsilon\ell\delta^{3/2}}{hZ},\qquad
+C_*=\frac{2}{3\pi^2}\int_0^{\pi/2}\frac{\sin x}{x}\sqrt{2x\tan x}\,dx.
+$$
+
+零点计数与一致陆道估计控制宽度为 $\sqrt\delta$ 的相位层。在 $0<x<\pi/2$ 的比较区域内，负差的深度为 $O(\delta)$，其局部极限除以 $\delta$ 为 $z^2\cos x/4-x\sin x/2$，在 $0<x<\pi/2$ 上对负部求和给出系数。最佳高度截止点可取在 $\pi/2$ 之下 $O(\delta)$ 以内，这一调整只挽回 $O(\varepsilon\ell\delta^2/(hZ))$。有理区间计算给出 $0.16640043<C_*<0.16642902$。总体概率增益以相干制备和共同校准为前提。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [尖截断的陆道和](appendix-c.md#尖截断的陆道和) · [最优规则、谱估计与积分界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311310719)
+
 ## 共钟条件下的两次到达后功率读数 {#ou-common-clock-two-power-readings}
 
 **MODEL / ARGUED / CERT。** 沿用直达与折行八分体路线。两路等角速且不在拐点停留，历时分别为 $T_0,2T_0$。到达后等待 $cT_0$ 时，第 $q$ 路的谱钟滞后为 $(q+c)v+b$，其中 $q=1,2$，$v\in[0.29585,0.29685]$，$|b|\le10^{-5}$。两种拟合共享同一组高度、同一窗制备与同一 $v,b$。沿用八枚正零点的包围区间及三窗的原始权重、硬下缘和逐窗遗漏预算，固定上缘斜坡半宽 $h=0.001$，各端点的最大位移取 $r=24.9773000641$。临界线结论给出纯相位，包围区间另给纵坐标数据。标定允许拟合高度取包围盒中的任意值。[三窗制备与八枚零点](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [@thm-ou-ch03-imported-rh]
@@ -109,6 +133,87 @@ $$
 稍放宽预算即可构造共同的完整记录。令 $v=F_1^{-1}(q-4\delta)$，在前半程取 $\phi(t)=\max(t,F_1^{-1}(\max(0,F_2(t)-4\delta)))$，后半程关于中点反射。外腿上逆函数复合的活跃分支斜率介于 $1$ 与 $8$ 之间，中腿上的斜率至多为 $0.61$，所以该快门满足保序和 Lipschitz 条件，最大位移为 $v-a$。此时两转份额减去一转份额在 $[0,4\delta]$ 内。将两转份额的响应平移 $-2\delta$，取两条响应曲线的逐点中值，双方各只需至多 $\delta$ 的误差。
 
 取 $g=(1-v)/(1-a)$，让两路的无扰动时间戳分别为 $y_1=\phi(s)-1/2$ 与 $y_2=g(s-1/2)$。差值在前半程的极值出现在 $0,a$，分别为 $-(1-g)/2,(1-g)/2$，后半程反号。共同时间戳 $(g y_1+y_2)/(1+g)$ 所需的响应前误差至多为 $(v-a)/(2(2-a-v))$。于是 $R=0.28970170552$、$J=0.10307395103$ 已容许两路逐项同报，即使保留完整配对和纵标也一样。对理想参考相位 $0,a,1/2,1-a,1$，在判别界中取 $\eta=0$，可知同报必须满足 $R\ge v-a$ 与 $J\ge(v-a)/(2(2-a-v))$，共同记录同时达到这两个下界。实际零点窗的精确临界值夹在判别保证与共同记录所给的界之间。[配对版本与共同记录构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353348737)
+
+## 双高度素数钟的曝光设计
+
+带标签的四射线读数用来比较腰面路线的两根末端指针。固定组与旋转组的横向长度平方分别为 $u$ 与 $v$，两根指针的投影矩阵之差的 Frobenius 范数平方为 $2s^2$，其中 $s=6840/32761$。六只钟分别使用素数 $2,3,5,7,11,13$。 [射线几何与归一化增益](appendix-g-finite-clock-calibration.md#ou-two-height-prime-intensity)
+
+<a id="ou-two-height-exposure-weights"></a>
+
+**两高度的曝光不等时，哪只钟仍然领先？** `ARGUED` 沿用带标签的四射线阵列与同一安装下的比较。记前两个正零点纵标为 $\gamma_1,\gamma_2$，标准间距为 $D_0=\gamma_2-\gamma_1$。六只钟共用实际高度 $a,b$，记 $D=b-a$。给钟 $p$ 的两个高度分配权重 $w_p,1-w_p$，两组及组内曝光仍相等。第四谐波的两项相加给出
+
+$$
+|\nu_p|^2=1-4w_p(1-w_p)S_p(D),\qquad S_p(D)=\sin^2(2D\log p).
+$$
+
+统一平方增益 $(1-|\nu_p|)/8$ 随乘积 $4w_p(1-w_p)S_p(D)$ 严格递增。指定的两根指针在赤道设计下只多出固定组的常数项，因而两种比较给出同样的排名。各钟采用同一个 $0<w<1$ 时，给定间距上的排名完全保留。若 $w=0$ 或 $1$，每只钟都只见一个高度，时钟项同时归零。
+
+`CERT` 若每只钟可独立取 $|w_p-1/2|\le\eta$，其中 $0\le\eta\le1/2$，则钟 $11$ 在权重区间端点最弱，竞争者在等曝光时最强。在 $D_0$ 处钟 $7$ 是最强的竞争者。因此 $11$ 对所有允许权重唯一领先的条件为 $(1-4\eta^2)S_{11}(D_0)>S_7(D_0)$，即 $\eta<r(D_0)$，其中
+
+$$
+r(D)=\tfrac12\sqrt{1-S_7(D)/S_{11}(D)},\qquad r(D_0)\approx0.045360708.
+$$
+
+在等号处取 $w_{11}=1/2+r(D_0)$、$w_7=1/2$，两钟恰好打平。更大的误差半径允许 $7$ 反超 $11$。若两个高度还可各偏离真值 $0.005$，则共同间距落在 $[D_0-0.01,D_0+0.01]$。在这个区间内，$11$ 保持等曝光首位，$7$ 仍是最强的竞争者，且 $S_7/S_{11}$ 严格递减。锐半径因此为 $r(D_0-0.01)\approx0.030763532$。取 $a=\gamma_1+0.005$、$b=\gamma_2-0.005$，再让 $11$ 取这一间距的端点权重、$7$ 保持等曝光，两钟恰好打平。这里限制的是曝光比例和高度的误差，射线标定中的加权欧氏半径则约束原始强度误差。[等曝光的间距证书](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389119850) · [权重阈值与覆盖全区间的 32 个 Arb 区间](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7389433954) · [权重阈值区间代码的固定版本](https://github.com/the-omega-institute/trureturing-books/blob/8619709aecd330cef470e3327aaa768146062518/books/omega-unification/zh/appendix-g-fixed-clock-shutters.md#ou-two-height-exposure-weight-arb)
+
+<a id="ou-two-height-exposure-weight-arb"></a>
+
+**两个曝光权重半径的区间复算。** 以下用 python-flint 的 192 位 Arb 球区间计算前两个正纵标。32 个闭区间覆盖允许的高度差。在每个区间上比较六只钟的强度，并检查 $S_7/S_{11}$ 的导数分子为负。末两行分别给出实测高度差及允许的左端点处的半径。
+
+```python
+from flint import acb, arb, ctx
+
+ctx.prec = 192
+primes = (2, 3, 5, 7, 11, 13)
+first, second = acb.zeta_zeros(1, 2)
+gap = second.imag - first.imag
+frequency = {p: 2 * arb(p).log() for p in primes}
+
+
+def strength(p, d):
+    return (frequency[p] * d).sin() ** 2
+
+
+def slope(p, d):
+    return frequency[p] * (2 * frequency[p] * d).sin()
+
+
+def radius(d):
+    return (1 - strength(7, d) / strength(11, d)).sqrt() / 2
+
+
+for index in range(32):
+    center = gap + arb(2 * index + 1 - 32) / 3200
+    cell = center + arb(0, arb(1) / 3200)
+    assert strength(11, cell) > strength(7, cell)
+    assert all(strength(7, cell) > strength(p, cell)
+               for p in primes if p not in (7, 11))
+    numerator = slope(7, cell) * strength(11, cell) - strength(7, cell) * slope(11, cell)
+    assert numerator < 0
+
+for d in (gap, gap - arb(1) / 100):
+    print(radius(d).str(27))
+```
+
+<a id="ou-two-height-exposure-allocation"></a>
+
+**高度误差较大时，怎样在读数前分配曝光？** `MODEL / ARGUED` 现在 $|a-\gamma_1|,|b-\gamma_2|\le1/5$，六只钟仍共用这一对实际高度。读高度前选定配额 $\lambda_p\ge0$、$\sum_p\lambda_p=1$，每只钟内两高度等曝光。比较同一安装下的两根指定指针，保留素数、高度、组与射线标签，对强度差先平方再按曝光求和。各钟方位独立时，每只钟的最坏方位可同时实现。对各钟方位取最小后，归一化均方读数差为 $u^2s^2/4+v^2F$，其中
+
+$$
+F=\sum_p\lambda_p\frac{1-|\cos(2D\log p)|}{8},\qquad |D-D_0|\le 2/5.
+$$
+
+`CERT` 对每个素数，取最接近 $2D_0\log p/\pi$ 的整数 $k$，间距 $D=k\pi/(2\log p)$ 在允许区间内，且恰使该钟的时钟项为零。只用一只钟时，旋转组在这个间距上的贡献恰为零。若 $u>0$，固定组仍能分辨两根指针。先选连续配额再对间距取最小，最佳时钟项保证落在 $(0.03240013833,0.03240013834)$。按 $2,3,5,7,11,13$ 的顺序，配额 $(0,0.18934906477122,0.38615841660452,0.33785240277245,0,0.08664011585181)$ 给出下界。向外舍入的区间运算覆盖 66 个闭区间，必要时用固定余弦符号区间上的凸性取切线下界。上界来自两个允许间距上的加权平均，该平均逐钟都低于上端点，故任何配额的最坏值也低于上端点。[连续配额的区间证书](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389463439)
+
+`CERT` 若入选的钟各用一个等曝光块，六只钟给出 $63$ 个非空菜单。唯一最优菜单是 $\{3,5,7,13\}$，每钟分得四分之一，最坏时钟项落在 $(0.02874892758,0.02874892759)$。下界覆盖 37 个闭区间，其余 $62$ 个菜单各有一个允许的有理间距偏移，使其值低于 $0.025918$。每钟有两个高度、每高度两组各四条射线，四钟共需每条路线 $64$ 个带标签的标量强度读数。[等曝光块的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7389677782)
+
+`ARGUED` 若各钟共用一个未知方位，全部四次谐波一起转动。先将复相位加权相加，再对这个方位取最小，时钟项为 $(1-|M|)/8$，其中
+
+$$
+M=\sum_p\frac{\lambda_p}{2}\bigl(e^{4ia\log p}+e^{4ib\log p}\bigr).
+$$
+
+复相位可以相消，使 $|M|$ 小于各钟模长的加权和。素数之间的相对相位取决于两个绝对高度，因此此时要在整个高度误差方形上取最坏值。`CERT` 最佳连续配额的保证落在 $(0.12016313,0.12016315)$。同一素数顺序下，配额 $(0.24796724,0.35690844,0.09734771,0.20235850,0,0.09541811)$ 给出下界。证书用矩形区间包围该配额的 $|M|^2$，并在四个允许高度对上取五项加权投影，给出适用于所有配额的上界。高度误差对 $(1/5,1/5)$ 用了两个不同的单位投影方向。三个区间都量的是这两根指针的归一化时钟项。要得到完整的均方读数差，须将时钟项乘以 $v^2$、加上固定项 $u^2s^2/4$，再乘回 $2s^2$。[共用方位的矩形包围与投影证书](https://github.com/the-omega-institute/trureturing/issues/39171#issuecomment-7389590743)
 
 ## 擦除一个素数标签后的成对相位 {#ou-prime-erasure-paired-window-phases}
 
@@ -437,6 +542,27 @@ $$
 折叠读数在 $\Phi\mapsto-\Phi$ 下不变，故先将圆周分布对称化。抖动的傅里叶系数为 $j_m=\operatorname{sinc}^8(m/8)$，实系数差为 $-2\sin(2mJ)j_m\Im C_m$。令其为 $d_m$，则 $|d_m|\le8E_m|j_m|/W_0$（$m\le74$），其余 $|d_m|\le2|j_m|$。对称化密度平方可积，由 Parseval 与 Cauchy–Schwarz 不等式，折叠律的总变差平方至多 $\frac12\sum_{m\ge1}|d_m|^2$。取 $|j_m|\le\min(1,(8/m)^8)$，尾和 $\sum_{m>74}m^{-16}\le1/(15(74+1/2)^{15})$ 来自凸函数的中点积分界。置 $s_m=2\pi m/L$，用 $\sqrt{x_m}\le2^{\lceil m/2\rceil}/(1-s_m/2)$、$\log x_m\ge m\log2-s_m$、$\log(3x_m(H+L))\le(m+99)\log2+s_m$ 夹住 $E_m$，并用 $\log(2(H+L))<68$。前 $74$ 项与计数下界的有理复算给出整个固定失谐带内 $\operatorname{TV}<7\times10^{-8}$。两路先验各半且已知该固定失谐的概率律时，一次读数的最佳判别成功率低于 $0.500000035$。
 
 一个有限圆周上的精确类比是模 $45$ 的九个等权相位 $0,5,\ldots,40$ 和它们统一平移 $2$ 后的相位，折叠到距圆周原点的距离后支撑互斥。两组各加独立的离散均匀偏移 $\{-2,-1,0,1,2\}$，折叠之前就都成为圆周上的均匀分布。实际零点窗的结论由上述陆道余项和相位抖动界给出。[折叠律推导与有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342876938)
+
+## 保留带符号快门读数的正求积 {#ou-weil-signed-shutter-quadrature}
+
+`MODEL` 在超静态乘积时空中，沿用半径为 $(\sqrt2-1)/2$ 的圆形腰球上的等时一转与两转路线，腿角分别为 $(3\pi/8,3\pi/8)$ 与 $(\pi/8,\pi/2,\pi/8)$。选相反的有向面积分支，以同一恒定亚光速沿路输运初始线，端点按保定向旋转对齐。两条到达线在共同标架下相差 $\pi/2$。分析角 $0,\pi/8$ 的两次带标签平方份额读数恢复 $D(\phi)=e^{4i\phi}$，因为份额之差 $d_\alpha$ 满足 $2d_\alpha^2-1=\cos(4(\phi-\alpha))$。两路终端的 $D$ 相同。 [等时构造、终端同读与参考零点律](appendix-g-waist-spin-calibration.md#ou-waist-affine-preparation-moments)
+
+由经典 RH，按不同的正纵标 $\gamma_i$ 递增编号，记解析重数为 $n_i$。令 $X(t)=t^2/(1251.085994+t^2)$、$x_i=X(\gamma_i)$、$H(t)=(1-X(t))^{19}$。参考律 $p_i$ 与 $n_iH(\gamma_i)$ 成正比。把短测地线闭合的路径前缀的输运相角记为 $\phi_r(x)$，其中 $x$ 是已过固有时的比例。先将各路的 $D(\phi_r(x))$ 除以同路在 $x_1$ 的参考值，再比较两路的相位，从而消去各路固定的安装原点。只在前半程打开快门。反射将相位差变号，故保留 $(0.30,0.33)$、$(0.48,0.52)$ 弧度及各自镜像，并按正负格作有符号计数。 [@thm-ou-ch03-imported-rh]
+
+`NUM` 前半程的一转闭合前缀面积为零。令 $b_0=\pi/8$，两转前缀跨过第一折点后形成球面直角三角形，四倍相角的绝对值为 $8\arctan(\tan(b_0/2)\tan((6b_0x-b_0)/2))$。区间证书允许每路曝光时刻偏移总时长的 $0.001$，每项份额偏差 $0.0000185$，每次分析角间距偏差 $0.0001$ 弧度。给定下述目录条件，第一格只含节点 $3$，第二格只含节点 $4$，节点 $6$ 起在允许的时间偏差内也不会开窗。因此重配权重 $q_i$ 下，两种手性比较的总体读数为 $\pm(q_3,q_4)$，一转对照为 $(0,0)$。 [相位分格及仪器误差证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
+
+`ARGUED / NUM` 取有限支撑的非负权 $q_i$，归一为 $\sum_i q_i=1$，并精确保留 $m_2=E_p[x^2]=E_q[x^2]$。设 $c(x)=(x^2-x_1^2)(x^2-x_2^2)$。约束 $E_q[c]\le\epsilon=10^{-6}$，即第四矩至多为 $(x_1^2+x_2^2)m_2-x_1^2x_2^2+\epsilon$，只容许在头两个节点的精确拟合之上增加 $\epsilon$。它约束的是求积矩，前述三种仪器误差约束的是分格。以所有非零实多项式 $P$（次数至多为二）的平方读数衡量求积误差。
+
+$$
+\tau(q)=\sup_{\substack{P\ne0\\\deg P\le2}}
+\frac{|E_q[P^2]-E_p[P^2]|}{E_p[P^2]}.
+$$
+
+带权偶测试 $H(t)P(X(t))^2$ 在 $|\operatorname{Im}t|<\sqrt{1251.085994}$ 内全纯，并在较窄带内按 $O((1+|t|)^{-38})$ 衰减。显式公式的零点侧就是 $E_p[P^2]$ 乘以共同正归一化因子。目录条件是前 $94$ 个正零点均为单根、穷尽 $225$ 以下的正纵标，并与所列纵标相差至多 $3\times10^{-9}$。用配对 Li 和 $\sum_{\gamma>0}n_\gamma/(\gamma^2+1/4)<1/2$，可将未归一化的目录尾质量界为 $(225^2+1/4)H(225)/2$，并将尾界传递到矩阵各项。 [显式公式的归一化](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [零点目录](https://github.com/the-omega-institute/trureturing-books/blob/c833345e991ab2ab13cbfe6f862f9e5ae4b63960/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [完整 Li 和](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum) · [Li 和上界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one) · [最优性证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
+
+由于 $c$ 在前两点为零且 $c(x_4)>c(x_3)>0$，可见度 $V=q_3+q_4$ 的最大值为 $v_{\max}=\epsilon/c(x_3)\approx0.00025252$。要求 $V\ge v$，其中 $0\le v\le v_{\max}$。在前 $94$ 个节点的唯一最优规则取 $q_3=v$、$q_4=0$、$q_{94}=(\epsilon-vc(x_3))/c(x_{94})$，余下两权重由归一化及二阶矩确定。要求保留可见度上限的一半时，最小 $\tau$ 在 $(0.91993,0.91995)$ 内。放开高度限制，可令最远节点趋向 $x=1$，得到 $(0.91846,0.91848)$ 内的下确界。只在 $v=v_{\max}$ 时可用实际有限节点取得该下确界，此时只用前三点，两种范围的最小误差同在 $(0.98315,0.98316)$ 内。
+
+最优性的证书比较 $p,q$ 在二次多项式空间上的平方读数矩阵。对候选规则，最小广义特征值 $\lambda$ 决定误差 $1-\lambda$，另一端特征值小于 $2-\lambda$。取最小特征向量对应的平方多项式 $P^2$，用 $L(x)=\alpha+\beta x^2+kc(x)$ 在 $x_1,x_2$ 及远节点 $u$ 插值，其中 $u=x_{94}$ 或 $1$。证书给出 $k>0$ 与剩余量 $R=L-P^2$ 在其余允许节点为正，并有 $R(x_4)>R(x_3)>0$。取期望后，超过要求的可见度每单位至少增加 $R(x_3)/E_p[P^2]$ 的误差下界，放进第二格的权重还须再付 $(R(x_4)-R(x_3))/E_p[P^2]$。这给出第二格为空的严格理由。 [广义特征值与插值证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370532469)
 
 ## 擦去组内校准相位后的成对计数 {#ou-waist-erased-calibration-pair-counts}
 

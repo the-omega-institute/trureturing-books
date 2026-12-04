@@ -1,8 +1,6 @@
 # G.8.4 原生门间相位与有限目录读数
 
-<a id="ou-shared-clock-six-records"></a><a id="ou-two-detuned-registers"></a><a id="ou-five-probe-clock-origin"></a>
-
-共用谱钟时，六笔联合记录、两个失谐寄存器和五个探针分别约束钟的尺度与原点。 [共用钟的记录与原点](appendix-g-fixed-clock-shutters.md#ou-shared-clock-six-records)
+<a id="ou-shared-clock-six-records"></a><a id="ou-two-detuned-registers"></a><a id="ou-five-probe-clock-origin"></a> 共用谱钟时，六笔联合记录、两个失谐寄存器和五个探针分别约束钟的尺度与原点。 [共用钟的记录与原点](appendix-g-fixed-clock-shutters.md#ou-shared-clock-six-records)
 
 ## 两道门之间的相位误差会留下什么读数？ {#ou-fiber-intergate-phase-drift-details}
 
@@ -31,9 +29,7 @@ $$
 
 若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
-<a id="ou-oriented-three-station-reading"></a>
-
-擦去端口次序会抹平两条腰面路线的双站读数。保留三站的次序后，三重投影迹的虚部可以区分路线。[第一正零点的三站有向读数](appendix-g-native-relative-rotation.md#ou-oriented-three-station-reading)
+<a id="ou-oriented-three-station-reading"></a> 擦去端口次序会抹平两条腰面路线的双站读数。保留三站的次序后，三重投影迹的虚部可以区分路线。[第一正零点的三站有向读数](appendix-g-native-relative-rotation.md#ou-oriented-three-station-reading)
 
 ## 分界种子上的同纤维复测 {#ou-divider-hopf-fiber-repeat-timing}
 
@@ -250,6 +246,22 @@ $$
 先取 $p=012$ 和平方权重 $(0,1/4,3/4)$。以 $L$ 为单位，三条读数带 $\{0\},[1/4,1/2],[3/4,2]$ 依次标为 $0,1,2$。若 $\epsilon<L/8$，逐项误差不会使这些带混同。第一组得到粗码 $022$ 时，候选为 $012,021,102$。第二组沿用分析器，改取 $p=201$，于是三个候选的作用成为 $201,102,210$。若读出粗码 $102$，原门即为 $021$，解码后的门可用 $[x,y,z]=xy^{-1}z$ 复合。
 
 达到 $\epsilon=L/8$ 时，首组报告 $(0,5L/8,5L/8)$ 同时容许四个门。末地址为 $2$ 的两个门可保留地址序列 $022$ 并取 $A=L$，末地址为 $1$ 的两个门可保留 $011$ 并取 $A=2L$。无论第二组如何选择右续接，四个候选中至少两个会落到同一个末地址。保留 $M$ 和末尾两项，取相同的 $A=L$，就能让这两个门再次同读。对每个固定门，两条路线的折叠报告始终相同。 [精确误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7378103259)
+
+## 从三组右卦均值恢复有向相位 {#ou-fiber-three-right-bit-means}
+
+在[擦去标签的方形分布](appendix-a-hopf-fiber-clocks.md#ou-fiber-hidden-native-phase)中，保留哪几个标签便能用一个标量读头辨别转向？**MODEL / ARGUED。** 由经典 RH [@thm-ou-ch03-imported-rh] 取临界线零点，在 $(T,2T]$ 内按解析重数等权抽取正纵坐标 $\gamma$，把 $\cos(\gamma\log p)$ 的符号依 $p=2,3,5\mid 7,11,13$ 写入左右卦，零值记正。以下用六位的乘积 Haar 极限。直达弧从 $i$ 到 $k$，经 $\pm j$ 的折行弧在同一末端分别多出正、负四分之一转。写末端旋子为 $q_\phi=(1-j)e^{i\phi/2}/\sqrt2$，两路共用有向标架和一个未知的参考相位。每次用新抽取的左卦 $a=(x,y,z)$、右卦 $b=(u,v,w)$ 施加 $L_a q_\phi\bar R_b$，其中 $L_a=(1+xi+yj+zk)/2$，$R_b$ 同式。沿素数 $5$ 的左位选定的 $zj$ 读取 $H_i$ 的有号分量。两路和各组共用未知偏置 $o$ 和正增益 $g$。[六素数门词律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+拉回的轴 $V=\bar R_b iR_b$ 的 $j,k$ 分量分别为 $(uv-w)/2$ 和 $(uw+v)/2$。相位转动后，$k$ 分量变为 $V_k\cos\phi+V_j\sin\phi$。接着 $(1-j)/\sqrt2$ 的共轭作用将 $k$ 送到 $-i$，保持 $j$。在 $L_a$ 的共轭作用下，$i,j$ 的 $j$ 分量分别是 $(xy+z)/2$ 和零。因此几何分数为 $-(1+xyz)(V_k\cos\phi+V_j\sin\phi)/2$。置 $U=g(\cos\phi,\sin\phi)$，平均左卦和 $u$ 后，给定素数 $11,13$ 的两位 $(v,w)$，读数均值为 $o+(-vU_x+wU_y)/4$。
+
+把 $v=-1$、$(v,w)=(1,1)$、$(v,w)=(1,-1)$ 分为三组，质量依次为 $1/2,1/4,1/4$。三组均值 $Y_1,Y_2,Y_3$ 依次为 $o+U_x/4$、$o-U_x/4+U_y/4$、$o-U_x/4-U_y/4$，所以
+
+$$
+U_x=2Y_1-Y_2-Y_3,\qquad U_y=2(Y_2-Y_3).
+$$
+
+取从直达向量到折行向量的有向夹角，共同参考相位随之消去。以 $o=1/2$、$g=1/8$、直达相位为零为例，直达、正折行、负折行的均值分别为 $(17,15,15)/32$、$(16,17,15)/32$、$(16,15,17)/32$。合并后两组，正负折行所得两组均值同为 $(1/2,1/2)$。任意穷尽右卦的两组划分，其两个系数向量的加权和均为零，因而同在一条过原点的直线上。将两路的 $U$ 同时关于这条线反射，均值、偏置与增益保持，四分之一转的方向颠倒。
+
+这里的 $Y_j$ 是极限总体均值。有限高度的地址权重和有限抽样的均值误差须另行计入。固定门字的主动向量查询采用逐次欧氏误差，属于另一种仪器。[精确分组推导与四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295446229)
 
 ## 用一次符号比较读出共同素数相位 {#ou-shared-phase-cycle-agreement}
 
@@ -575,19 +587,7 @@ $$
 
 以 $w$ 加权求和时，第二处的效应在矩阵元 $(2,0)$ 留下 $-u^2$。得分还带一个 $u$，第一处效应的三次加权和为零，恰好消去这一项。留下的期望得分为 $\sigma\sin\phi_\sigma/8$。该谱制备的显式公式在这组磨光窗中只采到素数 $2$，结合截断尾界给出 $\sin\phi_\sigma>0.99999$，所以两路的判对概率都超过 $0.562499$。在两路共用一对使 $\sin\phi$ 最小的截断、等概率选路线且对仿射钟角均匀平均时，联合最优判对率为 $1/2+\min\sin\phi/16$。这给出允许两路独立选截断时的最坏情形上界，局域得分对每一路都达到这个保证。第二处限为三个报告时，第一处要达到该值至少需要六个。 [局域效应、相位围界与报告数下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296782089)
 
-## 只测两端会错过哪一段素数相位？ {#ou-four-multiple-endpoint-only}
-
-`MODEL` 固定一个素数 $p$，从黎曼 $\zeta$ 函数的非平凡零点高度 $0<\gamma\le T$ 中按重数均匀取样，读出相位 $x=\{\gamma\log p/(2\pi)\}$。当 $|mx-j|>t$ 对 $m=1,2,3,4$ 和所有整数 $j$ 都成立时，相位才通过。仪器把同一个起始相位向前平移预设的 $d$ 圈。比较两端都通过与闭线段上每一点都通过。若 $x+d>1$，两种实验都判未通过，分母始终为按重数计的 $N(T)$。[上游 `clearance_volume` 的连续扫描及零位移长度](https://github.com/the-omega-institute/trureturing/blob/7e4de48a511d408669e5e0ffe7256794091e932f/D5/S3/Observer/Conditioning/FourMultiplePhaseClearance.lean#L196-L203)
-
-`ARGUED` 当 $0<t<1/7$ 且 $0\le d\le t/2+\min(t/6,(1-7t)/12)$，两端通过而整段未通过的起点总长度为 $2\max(0,d-t/2)$。把 $j/m$ 化为既约分数 $a/q$ 后，同心禁区中最宽的一条半宽为 $t/q$。四阶 Farey 邻点 $a/q,b/r$ 之间便留下长度 $(1-(q+r)t)/(qr)$ 的开放窗口。六个窗口的最短长度是 $(1-7t)/12$。内部禁区中，只有 $1/4$ 和 $3/4$ 附近的两条宽为 $t/2$，其余宽至少 $2t/3$，所以 $d\le2t/3$ 时跨不过它们。跨过闭禁区 $[u,v]$ 要有 $v-d<x<u$。相邻窗口各长至少 $d-t/2$，所以在所给步长范围内，这两条窄带各贡献 $\max(0,d-t/2)$，对应起点互不相交。于是步长不超过 $t/2$ 时两种判定一致，刚超过便会在正测度的起点上分歧。[原始区间推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7377421891) · [有理参数复算](#ou-four-multiple-endpoint-only-exact)
-
-`ARGUED` 固定 $p,t,d$。由冻结定理 [@thm-ou-ch03-imported-rh]，非平凡零点写成 $\rho=1/2+i\gamma$。对每个固定整数 $k>0$，在尖截断的 Landau 公式中取底数 $p^k$，再除以 $p^{k/2}$，得到 $\sum_{0<\gamma\le T}e^{ik\gamma\log p}=O_{p,k}(T)$。负频取共轭。按重数计的 $N(T)\sim T\log T/(2\pi)$ 使每个非零频率的平均趋零。Weyl 判据将这些边界有限的通过集及漏检集的长度转为以所有 $N(T)$ 为分母的极限频率。[附录 C.1 的尖截断公式](appendix-c.md#尖截断的陆道和) · [固定频率推导](https://github.com/the-omega-institute/trureturing/issues/38714#issuecomment-7361978540)
-
-### 指定步长的有理复算 {#ou-four-multiple-endpoint-only-exact}
-
-`CERT` 取 $t=1/40$、$d=1/64$ 圈。六个开放窗口的长度按对称性成对，分别是 $7/32$、$11/160$、$7/48$。每个窗口都长于 $d$，整段通过的长度为 $2(7/32+11/160+7/48)-6/64=371/480$。两条窄带各增加 $1/64-1/80=1/320$ 的端点通过起点，所以两端均通过的长度是 $371/480+1/160=187/240$。三个数都以一整圈为分母，适用于这组容差和步长。
-
-`ARGUED` 用同一组参数和任一固定素数 $p$，由上面的 Landau 与 Weyl 推导，按重数计的正零点上，两端和整段通过比例分别趋于 $187/240$ 和 $371/480$，漏检比例趋于 $1/160$。
+<a id="ou-four-multiple-endpoint-only"></a><a id="ou-four-multiple-endpoint-only-exact"></a> 对一个素数相位同时检查前四个倍角时，两个端点均通过，区段内部仍可能越界。[端点与整段的判据和精确步长](appendix-a-prime-weights-at-critical-bandwidth.md#ou-four-multiple-endpoint-only)
 
 ## 有限零点高度下的两次对称相位测量 {#ou-native-two-symmetric-finite-phase-tests-detail}
 

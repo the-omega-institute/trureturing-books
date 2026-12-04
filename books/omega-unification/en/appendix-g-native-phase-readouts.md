@@ -1,8 +1,6 @@
 # G.8.4 Intermediate Native Phases and Finite-Catalogue Readouts
 
-<a id="ou-shared-clock-six-records"></a><a id="ou-two-detuned-registers"></a><a id="ou-five-probe-clock-origin"></a>
-
-With a shared spectral clock, six joint records, two detuned registers and five probes give different controls on the clock scale and origin. [Record counts and the origin of a shared clock](appendix-g-fixed-clock-shutters.md#ou-shared-clock-six-records)
+<a id="ou-shared-clock-six-records"></a><a id="ou-two-detuned-registers"></a><a id="ou-five-probe-clock-origin"></a> With a shared spectral clock, six joint records, two detuned registers and five probes give different controls on the clock scale and origin. [Record counts and the origin of a shared clock](appendix-g-fixed-clock-shutters.md#ou-shared-clock-six-records)
 
 ## What does phase error between two gates leave in the report? {#ou-fiber-intergate-phase-drift-details}
 
@@ -31,9 +29,7 @@ For a native gate word, write $R^{(m)}=R_m\cdots R_1$. Pulling a right phase ins
 
 For two boundaries whose pulled-back transverse axes are perpendicular, let $\eta_1,\eta_2$ bound the phase magnitudes. The allowed transverse angle in the relative spinor is $\Gamma=\arccos(\cos D\cos V)$, where $D=\min(2\eta_1,\pi/2)$ and $V=\min(2\eta_2,\pi/2)$. The minimum complete spinor chord is $2\sin(\max\{0,\gamma-\Gamma\}/2)$. With aligned axes, the phase angles can add directly. For small perpendicular budgets, the leading term is $2\sqrt{\eta_1^2+\eta_2^2}$. [Exact angle for two perpendicular transverse axes](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
-<a id="ou-oriented-three-station-reading"></a>
-
-Erasing port order makes the two waist routes agree at two stations. With three ordered stations, the imaginary part of the triple projection trace can distinguish them. [Oriented three-station reading at the first positive ordinate](appendix-g-native-relative-rotation.md#ou-oriented-three-station-reading)
+<a id="ou-oriented-three-station-reading"></a> Erasing port order makes the two waist routes agree at two stations. With three ordered stations, the imaginary part of the triple projection trace can distinguish them. [Oriented three-station reading at the first positive ordinate](appendix-g-native-relative-rotation.md#ou-oriented-three-station-reading)
 
 ## Repeat timing on the Hopf fiber of the divider seed {#ou-divider-hopf-fiber-repeat-timing}
 
@@ -250,6 +246,22 @@ Write the fixed unknown gate $g\in S_3$ as its three images. Use only earlier re
 Start with $p=012$ and squared weights $(0,1/4,3/4)$. In units of $L$ the bands $\{0\},[1/4,1/2],[3/4,2]$ have coarse labels $0,1,2$, respectively. Errors $\epsilon<L/8$ leave the bands distinguishable. If the first coarse word is $022$, the possible gates are $012,021,102$. Keep the same analyzer and take $p=201$ for the second block, so the three candidates act as $201,102,210$. A second coarse word $102$ identifies the original gate $021$. Decoded gates can be composed by $[x,y,z]=xy^{-1}z$.
 
 At $\epsilon=L/8$, the first report $(0,5L/8,5L/8)$ admits four gates. The two ending in $2$ can retain the address sequence $022$ at $A=L$, and the two ending in $1$ can retain $011$ at $A=2L$. For any second continuation, at least two candidates share the last address. Keeping $M$ and the final two slots at the same gain $A=L$ gives those two gates identical second reports. At each fixed gate the two routes give identical folded reports throughout. [Exact error thresholds and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7378103259)
+
+## Recovering an oriented phase from three right-trigram means {#ou-fiber-three-right-bit-means}
+
+Which labels from the square law suffice to distinguish the direction of a turn with a scalar detector? [The square law with labels erased](appendix-a-hopf-fiber-clocks.md#ou-fiber-hidden-native-phase) **MODEL / ARGUED.** Use classical RH [@thm-ou-ch03-imported-rh] to take zeros on the critical line. Draw a positive ordinate $\gamma$ uniformly with analytic multiplicity from $(T,2T]$. Load the signs of $\cos(\gamma\log p)$ into the left and right trigrams in order $p=2,3,5\mid 7,11,13$, treating ties as positive. Use the product Haar limit of the six bits. The direct arc runs from $i$ to $k$. The two folded arcs through $\pm j$ add a positive or negative quarter turn at the same endpoint. Write the terminal spinor as $q_\phi=(1-j)e^{i\phi/2}/\sqrt2$ in an oriented frame shared by both routes, with an unknown common reference phase. On each shot use the newly drawn left trigram $a=(x,y,z)$ and right trigram $b=(u,v,w)$ to apply $L_a q_\phi\bar R_b$, where $L_a=(1+xi+yj+zk)/2$ and $R_b$ has the same form. Read the signed component of $H_i$ along $zj$, set by the left bit at prime $5$. Both routes and all bins share an unknown offset $o$ and positive gain $g$. [Six-prime gate-word law](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+The pulled-back axis $V=\bar R_b iR_b$ has $j,k$ components $(uv-w)/2$ and $(uw+v)/2$. The phase rotation changes the $k$ component to $V_k\cos\phi+V_j\sin\phi$. Conjugation by $(1-j)/\sqrt2$ sends $k$ to $-i$ and fixes $j$. After conjugation by $L_a$, the $j$ components of the images of $i,j$ are $(xy+z)/2$ and zero, respectively. The geometric score is therefore $-(1+xyz)(V_k\cos\phi+V_j\sin\phi)/2$. Put $U=g(\cos\phi,\sin\phi)$. Averaging over the left trigram and $u$ gives the mean $o+(-vU_x+wU_y)/4$ conditional on bits $(v,w)$ at primes $11,13$.
+
+Use the bins $v=-1$, $(v,w)=(1,1)$ and $(v,w)=(1,-1)$, with masses $1/2,1/4,1/4$. The means $Y_1,Y_2,Y_3$ are $o+U_x/4$, $o-U_x/4+U_y/4$ and $o-U_x/4-U_y/4$, so
+
+$$
+U_x=2Y_1-Y_2-Y_3,\qquad U_y=2(Y_2-Y_3).
+$$
+
+The oriented angle from the direct vector to the folded vector cancels the common reference phase. For $o=1/2$, $g=1/8$ and direct phase zero, the direct, positive-fold and negative-fold means are $(17,15,15)/32$, $(16,17,15)/32$ and $(16,15,17)/32$, respectively. Merging the last two bins gives the same pair $(1/2,1/2)$ for both folds. For any exhaustive partition of the right trigrams into two bins, the two coefficient vectors have weighted sum zero and lie on a line through the origin. Reflecting both route vectors $U$ across that line preserves the means, offset and gain and reverses the direction of the quarter turn.
+
+The $Y_j$ are limiting population means. Finite-height address weights and finite-sample errors in the means require separate bounds. Active vector queries on a fixed gate word instead use a per-query Euclidean error. [Exact bin calculation and quaternion arithmetic](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295446229)
 
 ## One binary agreement reading isolates a shared prime phase {#ou-shared-phase-cycle-agreement}
 
@@ -575,19 +587,7 @@ Write $v_r(z)=(1,z,rz^2)^{\mathsf T}$ and $J=\lvert2\rangle\langle0\rvert$. The 
 
 Weighting the second set of effects by $w$ leaves $-u^2$ in matrix entry $(2,0)$. The score carries a further factor $u$, and the first set of effects has zero third weighted moment, so that entry cancels. The remaining expected score is $\sigma\sin\phi_\sigma/8$. The smoothed explicit formula for this preparation samples only the prime $2$ in these windows. With the cutoff tail bound it gives $\sin\phi_\sigma>0.99999$, so the probability of a correct decision exceeds $0.562499$ on either route. Give the routes equal priors and a common cutoff pair minimizing $\sin\phi$, and average over the affine clock angles. The joint optimal success for this ensemble is $1/2+\min\sin\phi/16$. It bounds worst-case success even when the cutoffs may be fitted separately, and the local score guarantees that value on either route. Under the second laboratory's three-report cap, the first needs at least six possible reports to reach that value. [Local effects, phase enclosure, and report lower bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296782089)
 
-## Which prime phases escape an endpoint-only test? {#ou-four-multiple-endpoint-only}
-
-`MODEL` Fix a prime $p$ and sample uniformly from the ordinates $0<\gamma\le T$ of nontrivial Riemann zeta zeros, counting multiplicities. The phase in turns is $x=\{\gamma\log p/(2\pi)\}$. A phase passes when $|mx-j|>t$ for $m=1,2,3,4$ and every integer $j$. The instrument applies a prescribed forward displacement of $d$ turns to the same starting phase. Compare testing both endpoints with testing every point of the closed segment. Both readings fail when $x+d>1$. The denominator is the total count $N(T)$ with multiplicity. [Continuous-scan and zero-displacement lengths in `clearance_volume`](https://github.com/the-omega-institute/trureturing/blob/7e4de48a511d408669e5e0ffe7256794091e932f/D5/S3/Observer/Conditioning/FourMultiplePhaseClearance.lean#L196-L203)
-
-`ARGUED` For $0<t<1/7$ and $0\le d\le t/2+\min(t/6,(1-7t)/12)$, the starts that pass both endpoint tests and fail the whole-segment test have total length $2\max(0,d-t/2)$. Reduce $j/m$ to $a/q$. The widest forbidden interval with this center has radius $t/q$. Between neighbors $a/q,b/r$ of the Farey sequence of order four, this leaves an open window of length $(1-(q+r)t)/(qr)$. The shortest of the six windows has length $(1-7t)/12$. The gaps around $1/4$ and $3/4$ have width $t/2$. Every other interior gap is at least $2t/3$ wide and cannot be crossed at $d\le2t/3$. Crossing a closed gap $[u,v]$ requires $v-d<x<u$. The neighboring windows each have length at least $d-t/2$, so in the stated step range each narrow gap contributes a disjoint length $\max(0,d-t/2)$ of starts. The two tests agree through $d=t/2$ and disagree on a set of positive measure just above it. [Original interval derivation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7377421891) · [Exact check at rational parameters](#ou-four-multiple-endpoint-only-exact)
-
-`ARGUED` Fix $p,t,d$. By the frozen theorem [@thm-ou-ch03-imported-rh], the nontrivial zeros have the form $\rho=1/2+i\gamma$. At each fixed integer $k>0$, take the base $p^k$ in the sharp-cutoff Landau formula and divide by $p^{k/2}$. This gives $\sum_{0<\gamma\le T}e^{ik\gamma\log p}=O_{p,k}(T)$. Negative frequencies follow by conjugation. The multiplicity count $N(T)\sim T\log T/(2\pi)$ makes the average at every nonzero frequency tend to zero. By Weyl’s criterion the lengths of these acceptance and missed-crossing sets, each with finite boundary, are their limiting frequencies among all $N(T)$ ordinates. [Sharp-cutoff formula in Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Fixed-frequency argument](https://github.com/the-omega-institute/trureturing/issues/38714#issuecomment-7361978540)
-
-### Exact arithmetic at the chosen step {#ou-four-multiple-endpoint-only-exact}
-
-`CERT` Take $t=1/40$ and $d=1/64$ of a turn. The six open windows have lengths $7/32$, $11/160$, and $7/48$, each appearing twice by reflection. Every window is longer than $d$, so the whole-segment acceptance length is $2(7/32+11/160+7/48)-6/64=371/480$. Each narrow gap adds $1/64-1/80=1/320$ of starts that pass both endpoint tests. The endpoint acceptance length is therefore $371/480+1/160=187/240$. All three fractions use a whole turn as the denominator and apply to this tolerance and step.
-
-`ARGUED` At the same parameters and for any fixed prime $p$, the Landau and Weyl argument above gives limiting acceptance fractions $187/240$ for the endpoints and $371/480$ for the whole segment. The limiting missed-crossing fraction is $1/160$ among the positive zero ordinates counted with multiplicity.
+<a id="ou-four-multiple-endpoint-only"></a><a id="ou-four-multiple-endpoint-only-exact"></a> When the first four multiples of a prime phase are tested together, both endpoints can pass while an interior phase fails. [Endpoint and segment criteria with the exact step calculation](appendix-a-prime-weights-at-critical-bandwidth.md#ou-four-multiple-endpoint-only)
 
 ## Two symmetric phase tests at a finite zero height {#ou-native-two-symmetric-finite-phase-tests-detail}
 
