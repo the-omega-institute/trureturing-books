@@ -590,6 +590,90 @@ $$
 
 This bound is not claimed optimal; it holds at every fixed depth. The RH inference here always uses one fixed depth for all ordinates in the cutoff. Choosing depth as a function of the cutoff would require a separate normalization and limiting argument. A physical interpretation still requires constructed paths, transport, registration, and noisy readings. Executing the sampler also requires a compilation into the [native 64 dual-sided rules](appendix-a-arc-body-transport.md#ou-short-waist-native-replay); the alphabet and spacing do not supply that construction.
 
+## Inverse-mass sampling with varying settings {#ou-general-axis-varying-sampler}
+
+`MODEL` For each cutoff $T\ge2$, choose deterministic depth $n_T\ge1$, noise bound $\epsilon_T\ge0$, base $x_T$ in a fixed compact subset of $(1,\infty)$, and a primitive axis $v_T$ with positive safe mass
+
+$$
+p_T=\frac{2R_{n_T,\epsilon_T}}{M_{n_T}}>0.
+$$
+
+Fix the same coupling $a\in[0,1]$ throughout. All settings are shared by one cutoff row: draw words independently conditional on the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity, using the [companion-noise model](#ou-general-axis-companion-noise). Put $Y_{T,\gamma}=f_{n_T,\epsilon_T}(A_{T,\gamma})\in\{-1,0,1\}$, with the axis understood in $f$. The deterministic decoder preserves both moments and within-row independence even when the allowed noises correlate. No independence between different rows is required. Define
+
+$$
+Z_T=\frac1{Tp_T}\sum_{0<\gamma\le T}Y_{T,\gamma},\qquad \mu_T=\mathbb E Z_T.
+$$
+
+`ARGUED` **Inverse-mass theorem and Landau profile.** For this statistic, mean-square error about its true mean tends to zero exactly when $Tp_T/\log T\to\infty$. Under the same [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis), the mean has the uniform profile
+
+$$
+\mu_T=-\frac{a\Lambda(q_T)}{2\pi\sqrt{x_T}}
+\operatorname{sinc}\!\left(T\log\frac{x_T}{q_T}\right)
++O\!\left(\frac{\log^2T}{T}\right),\qquad
+\operatorname{sinc}(u)=\begin{cases}\sin u/u,&u\ne0,\\1,&u=0.\end{cases}
+$$
+
+Here $q_T$ is the nearest prime power to $x_T$ in ordinary distance, with either choice allowed at a tie, as in [C.1's sharp Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). In particular, for a fixed prime power $q$ and $x_T=q\exp(u_T/T)$ with $u_T\to u\in\mathbb R$,
+
+$$
+\mu_T\longrightarrow-\frac{a\Lambda(q)}{2\pi\sqrt q}\operatorname{sinc}(u).
+$$
+
+The mean tends to zero if $x_T\to q$ but $|T\log(x_T/q)|\to\infty$, or if $x_T$ tends to a non-prime-power greater than one. In each of these cases, under $Tp_T/\log T\to\infty$, $Z_T$ converges in mean square to the stated mean limit.
+
+**Proof of the moments and limits.** The companion decoder gives $\mathbb E Y_{T,\gamma}=ap_T\cos(\gamma\log x_T)$ and $\mathbb E Y_{T,\gamma}^2=p_T$. Independence within a row therefore gives the exact identities
+
+$$
+\begin{aligned}
+\mu_T&=\frac aT\sum_{0<\gamma\le T}\cos(\gamma\log x_T),\\
+\operatorname{Var}(Z_T)&=\frac{N(T)}{T^2p_T}
+-\frac{a^2}{T^2}\sum_{0<\gamma\le T}\cos^2(\gamma\log x_T).
+\end{aligned}
+$$
+
+Riemann–von Mangoldt gives $N(T)\sim T\log T/(2\pi)$. The subtracted term is between zero and $a^2N(T)/T^2=O(\log T/T)$ and hence tends to zero. Thus $\mathbb E|Z_T-\mu_T|^2\to0$ if and only if $Tp_T/\log T\to\infty$. Under RH, divide C.1 by $T\sqrt{x_T}$ and take real parts: $T^{-1}\operatorname{Re}J_T(v)=\operatorname{sinc}(Tv)$. Its bound is $O(\log^2T/T)$ uniformly on the fixed compact set, proving the profile. Near a fixed prime power the nearest choice is eventually that power. Near a non-prime-power limit, the nearest choices lie in a finite set and their logarithmic distances from $x_T$ are bounded away from zero. The decay of sinc proves the asserted zero limits. Finally, for any fixed $\mu$, $\mathbb E|Z_T-\mu|^2=\operatorname{Var}(Z_T)+|\mu_T-\mu|^2$ combines the mean and variance conclusions.
+
+**Geometric form of the criterion.** In each positive row let $L=n_T-h$, let $j_*$ be the first safe admissible class, and put $d_*=h+j_*$. Here $h,m$ are the row's centralizer data, and admissibility means $1\le j\le L$ and $m\mid2j$. From the exact class counts, an ordinary safe class $j<L$ contributes
+
+$$
+\frac{2a_{L-j}}{M_{n_T}}=\frac43\,5^{-(h+j)},
+\qquad
+\frac{2a_0}{M_{n_T}}=\frac53\,5^{-n_T}
+\quad\text{at the terminal class }j=L.
+$$
+
+The first safe class alone gives the lower bound below, also when terminal. For the upper bound include every class from $j_*$ through $L$, whether admissible or safe or not. The full geometric tail, including its terminal term, gives
+
+$$
+\frac43\,5^{-d_*}\le p_T\le
+\frac43\,5^{-h}\sum_{j=j_*}^{L-1}5^{-j}+\frac53\,5^{-n_T}
+=\frac53\,5^{-d_*}.
+$$
+
+Consequently the exact consistency condition is
+
+$$
+\log_5(T/\log T)-d_*\longrightarrow+\infty.
+$$
+
+**Gaussian boundary and its attainable scope.** Along any sequence of positive rows with $Tp_T/\log T\to c\in(0,\infty)$, the variance identity gives $\operatorname{Var}(Z_T)\to1/(2\pi c)$. Each centered summand in $Z_T$ has absolute value at most $2/(Tp_T)\to0$. For every fixed positive Lindeberg threshold all summands are therefore eventually below it; since the total variance tends to a positive constant, the triangular-array Lindeberg theorem yields
+
+$$
+Z_T-\mu_T\ \xrightarrow{\mathrm d}\ \mathcal N\!\left(0,\frac1{2\pi c}\right).
+$$
+
+If $\mu_T\to\mu$ along this sequence, we may add that mean limit to obtain $Z_T\xrightarrow{\mathrm d}\mathcal N(\mu,1/(2\pi c))$.
+
+A positive critical ratio cannot hold across **all sufficiently large heights**, even if axes vary. Indeed all positive masses lie in the bands $[\frac43 5^{-d},\frac53 5^{-d}]$ with integer $d$. For any $c>0$, choose increasing $T_r\to\infty$ solving
+
+$$
+c\frac{\log T_r}{T_r}=\frac23\,5^{-r}.
+$$
+
+Every positive mass is then at most half this target (bands $d\ge r+1$), or at least twice it (bands $d\le r$). Hence the ratio cannot converge to $c$ over all heights. Rounding $T_r$ to integer cutoffs preserves the obstruction, since the relative change of $\log T_r/T_r$ tends to zero. This assertion assumes positive rows at every sufficiently large cutoff; it does not exclude a critical limit on a selected subsequence of positive rows.
+
+In fact every $c>0$ is attainable on subsequences for any fixed nontrivial axis with the centralizer data above. Set $b=m/\gcd(m,2)$, so admissible $j$ are the positive multiples of $b$. If $\phi/\pi$ were rational, $g$ would have finite rotation order, contrary to freeness. Irrational rotation therefore makes the half-chords $|\sin(2j\phi/m)|$ have infinitely many strict records approaching one. At successive record indices $j_r$, take $n_r=h+j_r$ and let $\epsilon_r$ be the maximum earlier admissible half-chord (zero if none). The strict safety inequality selects only the terminal class, so $p_r=(5/3)5^{-n_r}$. Choose $T_r\to\infty$ solving $T_rp_r/\log T_r=c$, optionally rounding to integers. The centered Gaussian limit follows; a limiting mean may be added whenever it exists, for example at a fixed base.
+
 ## Sources and scope {#ou-general-axis-sources}
 
 The six-letter tree structure belongs to the norm-prime quaternion method of Lubotzky, Phillips, and Sarnak; see [*Ramanujan graphs*](https://doi.org/10.1007/BF02126799). The norm-five factorization needed here has been proved above and uses no spectral-gap result from that paper. Proper ideal classes of quadratic orders supply existence of the period; the normalization modulo two, lengths of powers, and fixed-depth counts are proved on this page.
