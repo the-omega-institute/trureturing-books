@@ -89,7 +89,7 @@ $$
 | $2\cdot4^m$ | $m+2$ 或 $m+3$ |
 | $3\cdot4^m$ | $m+3$ |
 
-中间一行的两个值各自在一组间隔有界的 $m$ 上出现，同一组 $m$ 对所有上述前缀和标号有效。证明用前 $1000$ 个非平凡零点的正纵标及剩余项的严格上界，把两组相位的余量分别定在签发门槛的两侧。[前缀极小值和读数精度](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425837582)。
+中间一行的两个值各自在一组间隔有界的 $m$ 上出现，同一组 $m$ 对所有上述前缀和标号有效。证明用前 $1000$ 个非平凡零点的正纵标及剩余项的严格上界，把两组相位的余量分别定在签发门槛的两侧。[前缀极小值和读数精度](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425837582)。在每个起点充分大的连续 $10^{20}$ 个指数 $m$ 中，超过 $80\%$ 的指数对所有上述前缀和标号都恰需 $m+2$ 位，超过 $10^{-8}$ 的指数都恰需 $m+3$ 位。[窗口界推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7426001025) · [区间计算](https://github.com/the-omega-institute/trureturing-experiments/pull/742)。
 
 **一段实测记录要验几个整数？** 让三种初始循环标号各自解读同一份蓝图。记 $Q=106\cdot31^3=3157846$，$M$ 为 $\operatorname{lcm}(1,\ldots,Q)$ 的奇部。若 $M\nmid q$，从 $q$ 补任意个算术零门得到的合法整数 $n=64^kq>5040$ 都满足 Robin 严格不等式。因为补零保持奇素数的赋值，而任何非正端点必须含 $Q$ 以内的每个奇素数幂。这个整除筛由已验证的初段和 Axler 对约数和的显式上界得到。[Morrill–Platt 定理 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6) · [Axler 定理 2](https://doi.org/10.1007/s11139-022-00683-0)
 
