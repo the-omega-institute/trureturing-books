@@ -324,7 +324,7 @@ $$
 
 <a id="mirror-arc-clifford-clock-quadratic-invisibility"></a>
 
-**共端点时钟与相位能唯一辨认时程时，有限精度能否统一保证辨认？** `MODEL` 对连续非恒定时程，上文已用相位和钟的联合读数证明精确观测的单射性。对于常值时程，读数保留正负歧义。 在[同一霍普夫纤维的联合读数](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history)中取 $u(t)=\cos(2\pi t/T)$。固定 $0<c<1$，比较两个光滑、非常数的度规时程 $d_\pm(t)=\pm c+\epsilon u(t)$，其中 $0<\epsilon<1-c$。仍用第一轴占半个总时长的所有有限区间并 $S$。记 $a=1-s^2$、$g(x)=\sqrt{a-s^2x}-\sqrt{a+s^2x}$，用钟读数的上确界差比较两种制备。
+**共端点时钟与相位能唯一辨认时程时，有限精度能否统一保证辨认？** `MODEL` 对连续非恒定时程，钟与霍普夫相位的联合精确读数唯一确定时程。对于常值时程，读数保留正负歧义。 在[同一霍普夫纤维的联合读数](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history)中取 $u(t)=\cos(2\pi t/T)$。固定 $0<c<1$，比较两个光滑、非常数的度规时程 $d_\pm(t)=\pm c+\epsilon u(t)$，其中 $0<\epsilon<1-c$。仍用第一轴占半个总时长的所有有限区间并 $S$。记 $a=1-s^2$、$g(x)=\sqrt{a-s^2x}-\sqrt{a+s^2x}$，用钟读数的上确界差比较两种制备。
 
 `ARGUED` 所有度规联络的末端相位在这两种制备间逐条相同，因为 $\int_0^T(2\mathbf1_S-1)\,dt=0$ 消掉了恒定差 $2c$。两轴钟率之和是 $d$ 的偶函数。由 $u(t+T/2)=-u(t)$，两制备的钟率之和在整个周期上的积分精确相等。因而每条路线的钟差等于 $\int_0^T(\mathbf1_S-1/2)[g(c+\epsilon u)+g(c-\epsilon u)]\,dt$。固定 $c,s,T$ 并令 $\epsilon\downarrow0$，方括号内的函数一致展开为 $2g(c)+g''(c)\epsilon^2 u^2+O(\epsilon^4)$。常数项被权函数消去；又因 $u^2=(1+\cos(4\pi t/T))/2$，有
 
