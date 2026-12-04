@@ -2,7 +2,7 @@
 
 [§39.11.3](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3) defines one beat as dephasing followed by passage through the throat. Which states return to themselves after one beat? And once a state returns, is a small deviation smoothed out or amplified? These two questions decide whether the balanced closed frame $\rho^*$ found there can serve as a stable resting point of the loop.
 
-The answer fits in one sentence. There are many closed frames, but apart from the eight diagonal slots none survives every small perturbation; a quantity built from rational operations alone rises strictly at every beat, so orbits cannot cycle and all their accumulation points are closed frames; the balanced closed frames are stable only under the protection of the translation symmetry of the three-bit addresses; and once the dephasing exceeds a critical strength, the closed frames carrying coherence disappear altogether. The one-beat map itself is a `MODEL`; every conclusion on this page is a manual derivation from it. The last section lists what rests only on floating-point evidence (`NUM`) or is not proved.
+The answer fits in one sentence. There are many closed frames, but apart from the eight diagonal slots none survives every small perturbation; a quantity built from rational operations alone rises strictly at every beat, and from this every orbit converges to a single closed frame, and almost every initial state, in the sense of Lebesgue measure, settles in one of the eight diagonal slots; the balanced closed frames are stable only under symmetry protection, and the groups that protect them are exactly the permutation groups acting transitively on the eight slots; and once the dephasing exceeds a critical strength, the closed frames carrying coherence disappear altogether. The one-beat map itself is a `MODEL`; every conclusion on this page is a manual derivation from it, and the section on convergence uses one literature result, the Łojasiewicz gradient inequality. The last section lists what rests only on floating-point evidence (`NUM`) or is not proved.
 
 Notation for the whole page. $\rho$ is an $8\times8$ rational real symmetric positive semidefinite matrix of trace one. $D_\eta$ multiplies every off-diagonal entry in the computational basis by $c=1-\eta$, the retention rate. $\Theta(R)=R^2/\operatorname{Tr}(R^2)$, and one beat is $T_\eta=\Theta\circ D_\eta$. The mid-beat state is $\sigma=D_\eta\rho$ and $\tau=\operatorname{Tr}\sigma^2$, so one beat sends $\rho$ to $\sigma^2/\tau$. A closed frame is a fixed point of $T_\eta$. $J$ is the all-ones matrix; a diagonal slot $E_{ii}$ is a state with a single diagonal entry equal to $1$; the horizon state is $I_8/8$.
 
@@ -40,7 +40,7 @@ $$
 \lambda_+=\frac{8-k}{8k},\qquad \lambda_-=\frac{k}{8(8-k)},\qquad k=1,2,3 .
 $$
 
-The $k$-dimensional subspace carries total weight $(8-k)/8$ and its complement carries $k/8$: dimension and weight trade places. The three cases are $\tfrac78,\ \tfrac1{56}$ for $k=1$; $\tfrac38,\ \tfrac1{24}$ for $k=2$; and $\tfrac5{24},\ \tfrac3{40}$ for $k=3$. A projection with constant diagonal $k/8$ can be taken to be the sum of the projections onto $k$ Walsh characters (see the section on the translation-invariant sector below). With $k=1$ and the trivial character this is the state $\rho^*=(I_8+6J_8)/56$ of the main text.
+The $k$-dimensional subspace carries total weight $(8-k)/8$ and its complement carries $k/8$: dimension and weight trade places. The three cases are $\tfrac78,\ \tfrac1{56}$ for $k=1$; $\tfrac38,\ \tfrac1{24}$ for $k=2$; and $\tfrac5{24},\ \tfrac3{40}$ for $k=3$. A projection with constant diagonal $k/8$ can be taken to be the sum of the projections onto $k$ Walsh characters (see the section on symmetry protection below). With $k=1$ and the trivial character this is the state $\rho^*=(I_8+6J_8)/56$ of the main text.
 
 **Equal-amplitude blocks.** On $m$ slots take $\rho=(1-x)I_m/m+xJ_m/m$, with all other entries zero. One beat preserves this shape:
 
@@ -173,11 +173,17 @@ Combining the two ratios, $K_{n+1}$ lies in the cone with scale $t\min\{\sqrt{1+
 
 When the largest amplitude is tied, the orbit does not pick a side: swapping the tied coordinates commutes with the beat, so their diagonal entries stay equal and the gain above no longer applies. A pure state with equal amplitudes on $m$ slots and zeros elsewhere stays on the equal-amplitude line of the first section; its fate is described in the section on the critical strength below.
 
-## Symmetry protection: the translation-invariant sector
+## Symmetry protection: transitive permutation groups
 
-In the full space $\rho^*$ is a saddle. What do its seven unstable directions have in common? They all break the translation symmetry of the three-bit addresses; as long as that symmetry is kept, $\rho^*$ is attracting.
+In the full space $\rho^*$ is a saddle. What do its seven unstable directions have in common? They all treat some slots differently from others; as long as a symmetry group distinguishes no slot from any other, $\rho^*$ is attracting among the states that group preserves. The translation group of the three-bit addresses is the handiest such group. Below we first give the general criterion, and then compute one beat in full within the translation group.
 
 **Covariance.** One beat commutes with conjugation by signed permutation matrices. A permutation moves diagonal entries to diagonal entries, and a sign matrix multiplies entry $(i,j)$ by $s_is_j$ while fixing the diagonal, so both commute with $D_\eta$; and $\Theta$ commutes with every orthogonal conjugation. Hence the states invariant under any subgroup of signed permutations form an invariant set of the beat. A closed frame that attracts within the invariant set is stable against perturbations preserving that symmetry.
+
+**The exact condition for protection (manual derivation).** Let $G$ be a permutation group of the eight slots, let $0<\eta<\eta_c(8)$, and let $\rho_+$ be the closed frame at the larger root on the equal-amplitude line (at $\eta=\tfrac12$ this is $\rho^*$). Then among $G$-invariant states, $\rho_+$ has exactly as many unstable directions as $G$ has orbits on the slots, minus one. Hence $\rho_+$ is attracting among $G$-invariant states if and only if $G$ acts transitively on the eight slots.
+
+Here is the proof. Under the full permutation group, symmetric matrices split into three classes: the two-dimensional span of $I$ and $J$; the matrices $Y_1(v)=\operatorname{diag}(v)$ and $Y_2(v)=v\mathbf 1^{\!\top}+\mathbf 1v^{\!\top}-2\operatorname{diag}(v)$ built from vectors $v$ with entries summing to zero, $7+7$ dimensions in all; and the matrices with zero diagonal and zero row sums, $20$ dimensions. $L$ preserves each class, so the multipliers can be read off class by class. In the first class the traceless direction is the equal-amplitude line, and at the larger root its multiplier is less than $1$ (strictly, for $\eta<\eta_c$). A matrix $Z$ in the third class satisfies $Z\mathbf 1=0$, so it maps into and out of the eigenspace of $\lambda_-$, and its multiplier is $2c\lambda_-/(c\lambda_-+\eta/8)$, which is less than $1$. In the second class, for each $v$, $L$ acts on $Y_1(v),Y_2(v)$ by one and the same $2\times2$ matrix, the one in the fourth case of the instability conclusion above. It has one eigenvalue greater than $1$ and one less than $1$, and the eigendirection for the eigenvalue greater than $1$ is $aY_1(v)+bY_2(v)$ with coefficients $a,b$ independent of $v$. A permutation $g$ sends it to $aY_1(gv)+bY_2(gv)$, so it is $G$-invariant if and only if $v$ is. The $G$-invariant vectors with entries summing to zero are those constant on each orbit of $G$ with total sum zero; they form a space whose dimension is the number of orbits minus one.
+
+For example, the translation group of the three-bit addresses and the cyclic group of order eight are both transitive, so both protect $\rho_+$. The four-element group that translates only the last two bits has two orbits on the slots (the four slots with first bit $0$ and the four with first bit $1$), and it leaves one unstable direction: the difference in weight between the two groups of slots grows at every beat, by a factor of about $1.304$ at $\eta=\tfrac12$.
 
 **Walsh diagonalization.** Take the translation group $\mathbb Z_2^3$ of three-bit addresses, $x\mapsto x\oplus a$. The invariant symmetric matrices have the form $\rho_{xy}=f(x\oplus y)$ and are diagonalized by the Walsh characters $\chi_a(x)=(-1)^{a\cdot x}$:
 
@@ -197,7 +203,7 @@ The second formula is a gap law: order and ties are preserved, and the ratio of 
 
 **Closed frames in the sector.** The spectrum of a closed frame has two levels (with $k$ characters in the upper level) or is flat (the horizon). Those with $k\ge2$ are unstable even within the sector: a perturbation that splits the upper level has multiplier $2c\lambda_+/(c\lambda_++\eta/8)>1$. The one with a single upper character and the larger root of the equal-amplitude line is attracting within the sector: its multiplier along the equal-amplitude line is less than $1$, and a perturbation that splits the lower level has multiplier $2c\lambda_-/(c\lambda_-+\eta/8)<1$. Within the sector the horizon has multiplier $2c$ (the seven diagonal directions lie outside the sector), so it is attracting exactly when $\eta>\tfrac12$.
 
-At $\eta=\tfrac12$, the multipliers of $\rho^*$ within the sector are $\tfrac7{16}$ (once) and $\tfrac14$ (six times). The seven unstable directions (multiplier about $1.304$) form the seven-dimensional standard representation of the permutation group, which contains no translation-invariant vector; so every unstable direction breaks the translation symmetry. Closure is held in place by symmetry.
+At $\eta=\tfrac12$, the multipliers of $\rho^*$ within the sector are $\tfrac7{16}$ (once) and $\tfrac14$ (six times). By the criterion above, the translation group is transitive, so none of the seven unstable directions (multiplier about $1.304$) lies in the sector. Closure is held in place by symmetry.
 
 **Convergence (manual derivation).** Suppose the largest Walsh weight of a translation-invariant state is unique. Then the orbit converges, and the limit is either the horizon or the two-level closed frame with that character as its upper level; for $\eta\le\tfrac12$ the limit is not the horizon.
 
@@ -245,7 +251,7 @@ and the double root at the critical point is $x_c=\frac{m-2}{2(m-1)}$ (the two r
 
 ## A quantity that only goes up
 
-The largest diagonal entry and the purity can both drop in a single beat. Could the orbit of a general initial state then keep circling and never settle? It cannot: one quantity rises at every beat and stops rising only at closed frames.
+The largest diagonal entry and the purity can both drop in a single beat, and so can the diagonal purity. Could the orbit of a general initial state then keep circling and never settle? It cannot: one quantity rises at every beat and stops rising only at closed frames.
 
 **Definition.** For a state $\rho$, with $\sigma=D_\eta\rho$, put
 
@@ -287,20 +293,111 @@ where the last step is the Cauchy–Schwarz inequality. Hence $\operatorname{Tr}
 
 - There is no orbit of period greater than one.
 - Relabeling does not help either. Conjugation by a signed permutation commutes with $D_\eta$ and preserves traces, so $\Lambda$ is invariant under it. If one beat returns the state up to a reordering of the slots or a change of signs, then $\Lambda$ has not risen, so the state is already a closed frame and the beat returns it exactly.
-- Every accumulation point of an orbit is a closed frame, and the difference between consecutive beats tends to zero. The reason is that $\Lambda$ is continuous, bounded, and monotone along the orbit, and it stops rising at an accumulation point.
+- Every accumulation point of an orbit is a closed frame, and the difference between consecutive beats tends to zero. The reason is that $\Lambda$ is continuous, bounded, and monotone along the orbit, and it stops rising at an accumulation point. The next section strengthens this to convergence.
 - $\Lambda\le1$, with equality only at the eight diagonal slots. The reason is that $\operatorname{Tr}\rho\sigma-\operatorname{Tr}\sigma^2=c\eta\bigl(\operatorname{Tr}\rho^2-\sum_i\rho_{ii}^2\bigr)\ge0$ and $\operatorname{Tr}\sigma^3\le(\operatorname{Tr}\sigma^2)^{3/2}$.
+- $\Lambda\ge c^3/8$. The reason is that Hölder's inequality gives $(\operatorname{Tr}\sigma^2)^3\le 8(\operatorname{Tr}\sigma^3)^2$, while $\operatorname{Tr}\sigma^2\ge c\operatorname{Tr}\rho\sigma$, because $\operatorname{Tr}\sigma^2-c\operatorname{Tr}\rho\sigma=\eta\sum_i\rho_{ii}^2\ge0$.
 - Some values: the flat state $I_m/m$ on $m$ slots gives $1/m$, independently of $\eta$; the horizon gives $\tfrac18$; $\rho^*$ at $\eta=\tfrac12$ gives $\tfrac{32}{175}$; a diagonal slot gives $1$.
 
 **One way to read it.** One beat is a power iteration of the cubic form $\operatorname{Tr}\sigma^3$ on the ellipsoid $\lVert\sigma\rVert_\eta=1$: take the gradient $\sigma^2$, turn it into the gradient for this inner product with $D_\eta$, and normalize. The closed frames are exactly the critical points of this cubic form on the ellipsoid (within positive semidefinite matrices), and the diagonal slots are its maximum points.
 
+**Values at closed frames (manual derivation).** A closed frame satisfies $\sigma^3=\tau\rho\sigma$, so at a closed frame
+
+$$
+\Lambda=\frac{\tau^2}{\operatorname{Tr}\rho\sigma}=\frac{(\operatorname{Tr}\sigma^2)^3}{\operatorname{Tr}\sigma^3}.
+$$
+
+If a closed frame is a direct sum of blocks, $\rho=\bigoplus_bw_b\rho_b$, with the blocks on disjoint sets of slots and each $\rho_b$ of trace one, then each $\rho_b$ is itself a closed frame, the weights are $w_b=\tau/\tau_b$, and
+
+$$
+\frac1{\Lambda(\rho)}=\sum_b\frac1{\Lambda(\rho_b)} .
+$$
+
+The derivation takes two steps. Comparing $\tau\rho=\sigma^2$ block by block gives $\tau w_b\rho_b=w_b^2\sigma_b^2$, and taking traces gives $w_b=\tau/\tau_b$; then substitute $\operatorname{Tr}\rho\sigma=\sum_bw_b^2\operatorname{Tr}\rho_b\sigma_b=\tau^2\sum_b1/\Lambda(\rho_b)$. The flat state $I_m/m$ is the direct sum of $m$ single slots, so it gives $1/m$.
+
+This yields the largest value of $\Lambda$ over the closed frames other than the diagonal slots:
+
+$$
+\Lambda_{\max}(\eta)=\begin{cases}\dfrac{2c^3}{3c-1},&\eta\le\tfrac12,\\[2ex]\dfrac12,&\eta\ge\tfrac12,\end{cases}
+$$
+
+attained in the first case by the coherent closed frame on two slots and in the second by $I_2/2$; at $\eta=\tfrac12$ both expressions equal $\tfrac12$. The proof has three cases.
+
+- A direct sum of two or more blocks: $1/\Lambda\ge2$.
+- A single flat block: $1/m\le\tfrac12$.
+- A single block with two eigenvalues. Let the larger eigenvalue have multiplicity $k$ and the smaller one $m-k$, and let $\nu>1$ be the ratio of the two eigenvalues of $\sigma$. Then the eigenvalues of $\sigma$ are $\nu/(k\nu+m-k)$ and $1/(k\nu+m-k)$, and
+  $$
+  \Lambda=\frac{c^3(1+\nu)^3}{k\nu^3+m-k},\qquad c=\frac{k\nu^2+m-k}{(k\nu+m-k)(\nu+1)} .
+  $$
+  On the one hand, $\Lambda\le\tau=c\,\frac{\nu+1}{k\nu+m-k}\le c$, where the first step is the Cauchy–Schwarz inequality $(\operatorname{Tr}\sigma^2)^2\le\operatorname{Tr}\sigma^3$; so $\Lambda<\tfrac12$ for $\eta>\tfrac12$. On the other hand, with $a=k$ and $b=m-k$, direct expansion gives
+  $$
+  2(a\nu^3+b)(a\nu+b)-\bigl(2a\nu^2-(a+b)\nu+2b\bigr)(1+\nu)^2=2a(a-1)\nu^4+(2ab-3a+b)\nu^3+(2ab-3b+a)\nu+2b(b-1),
+  $$
+  and the right side is nonnegative for $a,b\ge1$ and $\nu>1$, vanishing only when $a=b=1$: for $b=1$ the first two terms combine to $(a-1)\nu^3(2a\nu-1)$; for $a=1$ the last three combine to $(b-1)(3\nu^3-\nu+2b)$; and for $a,b\ge2$ every coefficient is positive. The bracket in the second term on the left equals $(3c-1)(k\nu+m-k)(\nu+1)$, so the inequality says exactly $\Lambda\le2c^3/(3c-1)$, with equality only for $m=2$.
+
 **Example.** Take $c=\tfrac9{10}$ and $\rho=\tfrac25E_{11}\oplus\tfrac35J_7/7$. After one beat the largest diagonal entry drops from $\tfrac25$ to $\tfrac{1400}{4037}$, while $\Lambda$ runs approximately $0.448,\ 0.488,\ 0.592,\ 0.724$ beat by beat, rising throughout.
+
+## Every orbit settles, and almost every one settles in a slot
+
+The previous section only says that accumulation points are closed frames. Closed frames can form continuous families; could an orbit keep sliding along such a family? It cannot. A second question: since every closed frame other than a diagonal slot is unstable, must a generic initial state end in a diagonal slot? Almost surely, yes.
+
+**Every orbit converges (manual derivation, using one literature result).** Let $0<\eta<1$. From any state, $T_\eta^n\rho$ converges to a single closed frame.
+
+Proof. Keep the notation of the previous section: $X_n=\sigma_n/\lVert\sigma_n\rVert_\eta$ is a positive semidefinite point on the ellipsoid $\lVert X\rVert_\eta=1$, $G_n=D_\eta(X_n^2)$, $X_{n+1}=G_n/\lVert G_n\rVert_\eta$, and $f(X)=\operatorname{Tr}X^3$. There are three steps.
+
+1. The rising quantity controls the step length. The identity of the previous section, together with $\operatorname{Tr}(X_n^2X_{n+1})=\lVert G_n\rVert_\eta$ and $\operatorname{Tr}X_n^3=\langle G_n,X_n\rangle_\eta$, gives
+   $$
+   f(X_{n+1})-f(X_n)\ \ge\ 3\lVert G_n\rVert_\eta\bigl(1-\langle X_{n+1},X_n\rangle_\eta\bigr)=\tfrac32\lVert G_n\rVert_\eta\,\lVert X_{n+1}-X_n\rVert_\eta^2 ,
+   $$
+   and $\lVert G_n\rVert_\eta\ge\langle G_n,X_n\rangle_\eta=f(X_n)\ge f(X_0)>0$. Put $\kappa=\tfrac32f(X_0)$.
+2. The step length controls the gradient. Extend $f$ to the function $F(X)=\operatorname{Tr}X^3/\lVert X\rVert_\eta^3$, homogeneous of degree zero. It is real analytic away from the origin and equals $f$ on the ellipsoid. Its gradient at a point of the ellipsoid, with respect to the inner product $\langle\cdot,\cdot\rangle_\eta$, is $3\bigl(G-\langle G,X\rangle_\eta X\bigr)$, of norm $3\lVert G\rVert_\eta\sin\theta$, where $\theta$ is the angle between $G$ and $X$. Moreover $\lVert X_{n+1}-X_n\rVert_\eta=2\sin(\theta/2)\ge\sin\theta$, and $\lVert G\rVert_\eta\le1$, because $\lVert G\rVert_\eta^2=\operatorname{Tr}\bigl(X^2D_\eta(X^2)\bigr)\le\lVert X^2\rVert^2\le\lVert X\rVert^4\le\lVert X\rVert_\eta^4$, where the norm without subscript is the square root of the sum of squared entries. Hence $\lVert\nabla F(X_n)\rVert_\eta\le3\lVert X_{n+1}-X_n\rVert_\eta$.
+3. Finite length. Take an accumulation point $X^*$ of $X_n$. By the previous section it is a fixed point, and $f(X_n)$ increases monotonically to $f^*=f(X^*)$. If $f(X_n)=f^*$ at some beat, then by step 1 the sequence stays put from then on. Otherwise put $r_n=f^*-f(X_n)>0$. The Łojasiewicz gradient inequality (a literature result) says that the real analytic function $F$ satisfies $\lvert F(X)-F(X^*)\rvert^{1-\vartheta}\le C\lVert\nabla F(X)\rVert_\eta$ near $X^*$, for constants $C>0$ and $\vartheta\in(0,1)$; a different inner product only changes $C$. As long as $X_n$ lies in this neighborhood, concavity of $t\mapsto t^\vartheta$ and the first two steps give
+   $$
+   r_n^\vartheta-r_{n+1}^\vartheta\ \ge\ \vartheta\,r_n^{\vartheta-1}\bigl(f(X_{n+1})-f(X_n)\bigr)\ \ge\ \frac{\vartheta\kappa\lVert X_{n+1}-X_n\rVert_\eta^2}{C\lVert\nabla F(X_n)\rVert_\eta}\ \ge\ \frac{\vartheta\kappa}{3C}\lVert X_{n+1}-X_n\rVert_\eta .
+   $$
+   Choose $N$ with $X_N$ close enough to $X^*$ and $r_N$ small enough that $\lVert X_N-X^*\rVert_\eta+\tfrac{3C}{\vartheta\kappa}r_N^\vartheta$ is less than the radius of the neighborhood. By induction the orbit never leaves the neighborhood after that, and $\sum_{n\ge N}\lVert X_{n+1}-X_n\rVert_\eta\le\tfrac{3C}{\vartheta\kappa}r_N^\vartheta<\infty$. So $X_n$ converges to $X^*$, hence $\rho_{n+1}=X_n^2/\operatorname{Tr}X_n^2$ converges too, and the limit is a closed frame.
+
+The Łojasiewicz gradient inequality used here is a literature result, not formalized in this book. Its source is S. Łojasiewicz, *Sur la géométrie semi- et sous-analytique* (1993), Section IV, item 9 (p. 1592), [10.5802/aif.1384](https://doi.org/10.5802/aif.1384); the form with the constant $C$ is stated in K. Kurdyka, *On gradients of functions definable in o-minimal structures* (1998), Section 2 (p. 775), [10.5802/aif.1638](https://doi.org/10.5802/aif.1638). For its use in proving that a power iteration converges to a single point, see A. Uschmajew, *A new convergence proof for the higher-order power method and generalizations* (2015), Section 3.1, inequality (15), [arXiv:1407.4586v2](https://arxiv.org/abs/1407.4586v2).
+
+The argument gives no rate; the exponent $\vartheta$ depends on the shape of the closed frames near the limit point. Orbits that settle in a diagonal slot eventually converge geometrically, with multiplier $c$.
+
+**More than half wins (manual derivation).** Let $0<\eta<1$. If the weight $a=\rho_{ii}$ of some slot exceeds $\tfrac12$, then it increases at every subsequent beat and tends to $1$ geometrically:
+
+$$
+\rho'_{ii}-a\ \ge\ (2a-1)(1-c^2)\,a(1-a),\qquad 1-a_n\le(1-a_0)\bigl(1-(2a_0-1)(1-c^2)a_0\bigr)^n .
+$$
+
+Proof. Put $\beta=\sum_{k\ne i}\rho_{ik}^2$. Positive semidefiniteness gives $\rho_{ik}^2\le a\rho_{kk}$, so $\beta\le a(1-a)$; after deleting row $i$ and column $i$, the remaining block has trace $1-a$, so the sum of its squared entries is at most $(1-a)^2$. Hence $(\sigma^2)_{ii}=a^2+c^2\beta$ and $\tau\le a^2+2c^2\beta+(1-a)^2\le1$, and
+
+$$
+\rho'_{ii}-a\ \ge\ \frac{(a^2+c^2\beta)-a\bigl(a^2+2c^2\beta+(1-a)^2\bigr)}{\tau}=\frac{(2a-1)\bigl(a(1-a)-c^2\beta\bigr)}{\tau}\ \ge\ (2a-1)(1-c^2)a(1-a).
+$$
+
+As $a$ increases, $(2a-1)a$ does not decrease, so $1-a_{n+1}\le(1-a_n)\bigl(1-(2a_0-1)(1-c^2)a_0\bigr)$.
+
+The threshold $\tfrac12$ cannot be lowered: each of the two slots of $I_2/2$ holds $\tfrac12$, and it is a closed frame. The test is easy to use: iterate a rational initial state exactly, and as soon as one diagonal entry exceeds $\tfrac12$, this proves that the orbit settles in that slot.
+
+**Which slot wins depends on the strength (manual derivation).** On three slots take $\rho=\tfrac1{23}\bigl(\begin{smallmatrix}9&6&3\\6&4&2\\3&2&10\end{smallmatrix}\bigr)$. At $\eta=\tfrac12$ the diagonal after two beats is $\tfrac{146691}{341344},\ \tfrac{9373}{170672},\ \tfrac{175907}{341344}$; the third slot holds more than half, so the orbit settles in the third slot. At $\eta=\tfrac3{10}$ the diagonal after four beats is approximately $0.5168,\ 0.0605,\ 0.4227$ (computed in exact fractions); the first slot holds more than half, so the orbit settles in the first slot. Same initial state, different strengths, different fates. Intuitively, under strong dephasing a beat sees almost only the diagonal, and the largest diagonal entry (the third slot, $\tfrac{10}{23}$) wins; under weak dephasing the orbit first approaches the pure state of the top eigenvector, and its largest component (the first slot) decides.
+
+**Almost every initial state settles in a diagonal slot (manual derivation, relying on the convergence result above).** Let $0<\eta<1$. For Lebesgue measure on the state space, the orbit of almost every initial state converges to one of the eight diagonal slots; here the state space is the positive semidefinite part of the $35$-dimensional affine space of symmetric matrices of trace one. The eight basins of attraction are open, and their union is an open set of full measure.
+
+The proof has four steps.
+
+1. A lemma that needs no invertibility. Let $g$ be a continuously differentiable map from an open subset of $\mathbb R^n$ to $\mathbb R^n$, let $p$ be a fixed point, and suppose $Dg(p)$ has an eigenvalue of modulus greater than $1$. Then there is $\delta>0$ such that the points whose orbits stay in the ball $B_\delta(p)$ forever form a null set.
+
+   Proof: split the space as $E_u\oplus E_{cs}$, where the first summand is the sum of the generalized eigenspaces for eigenvalues of modulus greater than $1$ and the second collects the rest; $Dg(p)=B\oplus A$. Choose adapted norms with $\lvert Bv\rvert\ge\mu\lvert v\rvert$ and $\lvert Au\rvert\le(1+\gamma)\lvert u\rvert$, where $\mu>1+\gamma$, and take the larger of the two component norms as the norm on the whole space. Choose $\varepsilon$ with $\mu-\varepsilon>1+\gamma+\varepsilon$, then $\delta$ so that the remainder $g(x)-p-Dg(p)(x-p)$ has Lipschitz constant at most $\varepsilon$ on $B_\delta(p)$. For two points $x,y$ of the ball, put $w=x-y$ and $w'=g(x)-g(y)$; then $\lvert w'_u\rvert\ge\mu\lvert w_u\rvert-\varepsilon\lVert w\rVert$ and $\lvert w'_{cs}\rvert\le(1+\gamma)\lvert w_{cs}\rvert+\varepsilon\lVert w\rVert$. If $\lvert w_u\rvert\ge\lvert w_{cs}\rvert$, then $\lvert w'_u\rvert\ge(\mu-\varepsilon)\lvert w_u\rvert$ and $\lvert w'_{cs}\rvert<\lvert w'_u\rvert$: this cone is mapped into itself, and the $u$-component grows by a factor of at least $\mu-\varepsilon>1$ at every step. So the initial points of two different orbits that stay in the ball forever cannot satisfy $\lvert w_u\rvert\ge\lvert w_{cs}\rvert$, or their distance would be unbounded. Hence these points lie in a $1$-Lipschitz graph over a subset of $E_{cs}$. Since $E_{cs}$ has dimension less than $n$, such a graph is a null set.
+2. On states with positive diagonal, one beat is a local diffeomorphism. Let $\mathcal X$ be the set of symmetric matrices of trace one with $D_\eta\rho$ positive definite. It is open, contains every state whose diagonal entries are all positive, and satisfies $T_\eta\mathcal X\subset\mathcal X$. At every point of $\mathcal X$, $DT(Y)=L(Y)-\operatorname{Tr}(L(Y))\,T_\eta\rho$. If $DT(Y)=0$, then $Z=D_\eta Y$ satisfies $\sigma Z+Z\sigma=\kappa\sigma^2$; for positive definite $\sigma$ the only solution is $Z=\kappa\sigma/2$, that is $Y=\kappa\rho/2$, and since $Y$ is traceless, $Y=0$. So $T_\eta^n$ is a local diffeomorphism at every point of $\mathcal X$, and preimages of null sets are null sets. The states with some diagonal entry equal to zero lie in eight hyperplanes and form a null set themselves.
+3. Covering. The diagonal slots are attracting isolated fixed points, so the remaining closed frames form a compact set $\mathcal F'$. Each of them has a multiplier greater than $1$ (by the instability conclusion above). Apply step 1 to it, with the map $T_\eta$ defined on the open set $\{\operatorname{Tr}(D_\eta\rho)^2\ne0\}$, which contains every state; this gives a ball and a null set. Finitely many such balls $B_1,\dots,B_M$ cover $\mathcal F'$; call the corresponding null sets $K_1,\dots,K_M$.
+4. Conclusion. Suppose the orbit of an initial state $\rho_0$ with all diagonal entries positive does not converge to a diagonal slot. By the convergence result, it converges to a point of $\mathcal F'$. That point lies in some $B_i$, so from some beat $n_0$ on the orbit stays in $B_i$, that is, $T_\eta^{n_0}\rho_0\in K_i$. Such a $\rho_0$ lies in the union of the countably many null sets $(T_\eta^{n})^{-1}(K_i)$.
+
+The lemma in step 1 has to be proved here. At closed frames with a zero diagonal entry (for instance $I_2/2$ padded with zeros) the linearization has a zero multiplier, so one beat is not a local diffeomorphism there; the usual statements of the center-stable manifold theorem require a local diffeomorphism and cannot be quoted directly. The lemma above keeps only the half of that theorem that concerns measure, and it needs no invertibility.
+
+**A rational certificate (manual derivation).** By the convergence result and the monotonicity of $\Lambda$, the limit $\rho_\infty$ of an orbit satisfies $\Lambda(\rho_\infty)\ge\Lambda(\rho_n)$. So as soon as $\Lambda(\rho_n)>\Lambda_{\max}(\eta)$ at some beat, the limit can only be a diagonal slot. Example: at $\eta=\tfrac12$ we have $\Lambda_{\max}=\tfrac12$, and the three-slot example above has $\Lambda$ approximately $0.368,\ 0.424,\ 0.477,\ 0.526$ beat by beat, crossing $\tfrac12$ after the third beat. This certificate does not say which slot; the more-than-half test does.
 
 ## What is not yet proved
 
-- Convergence of mixed initial states in general position to a diagonal slot is not proved. We know that every accumulation point of an orbit is a closed frame, and that every closed frame other than a diagonal slot is linearly unstable. Two steps are missing. First, closed frames can form continuous families, and convergence of an orbit to a single member of such a family is not proved. Second, an initial state in general position should not fall into the attracting set of an unstable closed frame; this needs an argument of center-stable-manifold type, and no claim is made here. In floating-point experiments (`NUM`), random mixed initial states all converged to diagonal slots: besides the $1800$ random states of the main text, a further $2000$ random mixed states (dimension at most eight, at most twenty thousand beats each) all converged to diagonal slots, and no periodic orbit was seen.
-- No general rule has been found for which slot wins, and the answer changes with the strength (`NUM`). Each extreme has a heuristic answer: under very strong dephasing a beat sees almost only the diagonal, and the largest diagonal entry wins; under very weak dephasing the orbit first approaches the pure state of the top eigenvector, and the largest component then decides, as in the section on pure states above. The two can point to different slots. On three slots, $\rho=\tfrac1{23}\bigl(\begin{smallmatrix}9&6&3\\6&4&2\\3&2&10\end{smallmatrix}\bigr)$ has its largest diagonal entry in the third slot and the largest component of its top eigenvector in the first. In a sixty-digit floating-point iteration it ends in the third slot for $c=0.1,\ 0.3,\ 0.5,\ 0.6$ and in the first slot for $c=0.65,\ 0.7,\ 0.9,\ 0.99$; bisection puts the switch near $c\approx0.6426$.
-- The largest diagonal entry, the purity, and the diagonal purity are all non-monotone; the example of the previous section shows the largest diagonal entry dropping. What is monotone is $\Lambda$.
-- When the largest amplitude is tied, other smaller components are present, and $\eta$ lies in the hysteresis window, it is not proved which closed frame is the limit.
+- No general rule has been found for which slot wins. The example in the previous section shows that the answer changes with the strength; in floating-point experiments (`NUM`) the switch lies near $c\approx0.6426$: a sixty-digit floating-point iteration ends in the third slot for $c=0.1,\ 0.3,\ 0.5,\ 0.6$ and in the first slot for $c=0.65,\ 0.7,\ 0.9,\ 0.99$.
+- The convergence result gives no rate, and the exceptional null set (the initial states that end at an unstable closed frame) is not characterized. In floating-point experiments (`NUM`), a further $2000$ random mixed states beyond those of the main text (dimension at most eight, at most twenty thousand beats each) all converged to diagonal slots, in agreement with the result of the previous section.
+- When the largest amplitude is tied, other smaller components are present, and $\eta$ lies in the hysteresis window, the orbit converges, but it is not proved which closed frame is the limit.
 - $\Theta$ cannot be implemented exactly by measurements on finitely many copies of an unknown input, for the same reason as the selection law of [§39.11.2](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2); reading one beat as a physical process needs separate grounds.
 
 [Derivation and verification record](https://github.com/the-omega-institute/trureturing-books/issues/7381)
