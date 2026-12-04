@@ -83,6 +83,8 @@ $$
 
 若 $z/\ln t\to\infty$，绝对误差逐层趋零。严格负停机所需的证据则是一个具体的 $n=64^kq_t>5040$，以及其 Robin 余量严格小于零的可复核上界。[临界绝对误差、素数环带与两侧证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413243734) · [最小胞面积给出的短窗口下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413407181)
 
+大量小因子与很长的零尾可以同时出现在一条可认证为正的射线上。以同一根方向和固定的初始标号为例，取 $y=\ln(2T)/8$，把 $y<p\le2y$ 的素数相乘得 $P$。对几乎每个方向，每个充分大的整数 $T$ 都有至少 $T^{0.42}$ 个帧深 $t\in[T,2T]$，其地址 $q_t$ 同时含有 $L_y$ 的全部奇因子和至少 $\lceil t^{1/4}\rceil$ 个末尾四进位零，并且与 $P$ 互素。每个补零端点 $n=64^k q_t$ 也与 $P$ 互素。乘回这批缺失素数会把 $D(n)$ 提高到 $D(nP)=D(n)\prod_{p\mid P}(1+1/p)$，而 $\ln\ln(nP)-\ln\ln n=O(\ln T/T)$ 对全部 $k\ge0$ 一致。将 Axler 的约数比上界用于 $nP$，便得到整条射线的最低余量 $m_t>1.2\,\ln t/\ln\ln t$。[同时命中的计数与整射线正余量推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421368802)
+
 顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
 
 1. **第一层——几何底座：有理射影空间 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$、$\mathcal{E}_{1/8}$ 极小圆弧原胞与外凸正性**：$\mathcal{Q}_\Omega$ 摒弃平直欧氏连续统 $\mathbb{R}^n$ 与无穷远容器边界，立于三条零无理数、零实无穷的几何约束之上：
