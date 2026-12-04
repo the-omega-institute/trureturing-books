@@ -129,6 +129,16 @@ $$
 
 The terms cross at $L\asymp t^{-1/2}$. The two-mark loss weights squared error in the native direction by $t$ and in the other five directions by $t^2$, giving a six-dimensional distortion matrix of determinant $\Theta(t^{11})$. After seeing $Y$, only a scalar needs encoding. The right side together with $C$ has the same rates, and the gap at $t=0$ is exactly zero. The [fidelity-mixture proof in Appendix G](appendix-g-native-random-mixture.md#ou-native-mixture-fidelity) gives constructive upper bounds, lower bounds with the actual $\Pr(J=2)$, and all proof dependencies. It also gives finite-height estimates for independent Binomial or Poisson counts with bounded mean. With two-mark mass bounded below, sufficient ranges preserving the orders are $L\le c\log T$ after the address and $L\le c\max\{\log T,t^{5/2}(\log T)^6\}$ before it. These additional results are written proofs within the preparation model, using the preceding frozen RH and Landau inputs for the arithmetic part.
 
+**The distinction for arbitrary address coarsenings.** For any $Y=f(s)$, take $b_y=\mathbb E[s\mid y]$ under uniform addresses. The native score $\beta b_{f(\operatorname{sign}x)}\cdot x$ is nonnegative throughout the cosine cube exactly when each coordinate in every fiber is fixed to one sign or exactly balanced. A coordinate that varies without balancing lets its minority sign dominate in magnitude, producing a negative native direction. The same fiber also has a positive native patch. Under Haar phases and a fixed count law with $\Pr(J=2)>0$, these give a genuine fixed-budget $\Theta_L(t)$ loss in both orders, even after preserving one-mark signs.
+
+When the nonnegative criterion holds and the partition is informative, put $V=\operatorname{span}\{b_y\}$ and $d=\dim V\ge1$. Every phase law has an $O(t^2)$ upper bound for $L\ge N(f)$ before the address and $L\ge2$ after it, where $N(f)$ counts the open chambers of the nonzero-row hyperplanes in $V$; these are the respective exact sign thresholds. At these budgets, apart from exact one bit, the sharp positive-rate Haar–Poisson orders are $t^2L^{-2/d}$ before the address and $t^2L^{-2}$ after it. Exact one bit $f(s)=s_1$ instead has $\Theta(t^3L^{-2})$ in both orders for $L\ge2$. It has the same $K=e_1e_1^\top$ as $f(s)=(s_1,s_2s_3)$, but the latter has positive nonmatches and recovers the quadratic coefficient. Parity $s_2s_3$ alone is completely blind, with $d=0$ and every risk gap zero. [Appendix G's classification of all partitions](appendix-g-native-random-mixture.md#ou-native-mixture-partitions) gives exact chamber thresholds, joint signed rates, the probability-aware binning proof, and finite-height ranges. It retains the actual count factors and requires no globally bounded score density.
+
+**Reading two divisibility flags together.** The unit-seed mod-four passage flag is blind on its own, but it can be paired with eligibility of the fixed-background singleton instruction $[1/D(s)]$ on the same six-prime address. At background $n=13$, the other five primes are missing: eligibility alone reads their combined phase direction, while the joint record also reveals the prime-$13$ direction, raising the rank from one to two. With exactly one missing prime the rank stays one, but native mixture risk changes from the single bit's $t^3L^{-2}$ to the joint record's $t^2L^{-2}$ for $L\ge2$. The [divisibility-flag classification in Appendix G](appendix-g-native-random-mixture.md#ou-native-mixture-divisibility-flags) gives guard semantics, fibers, scores, sign budgets and finite-height conditions for every missing-prime case; each experiment uses its full benchmark with the same record.
+
+For a fixed nonadaptive eligibility list reading one full address, multi-prime probes cannot reduce the worst-case correction budget. Allow at most $e$ flips and $f$ marked erasures, and put $q=2e+f+1=2h+o$ with $o\in\{0,1\}$. The minimum is $6q$ scalar reads without parity, $6h+5o$ with an extra reliable parity flag, and $7h+6o$ total ordinary reads when corruptible parity copies can be chosen and each is counted. [Appendix G's sharp readout budgets](appendix-g-native-random-mixture.md#ou-native-mixture-probe-budget) proves all mixed flip and erasure boundaries, gives concrete background integers, and transfers the original risk comparison when only the decoded address is retained.
+
+Choosing queries adaptively from earlier replies gives the exact budget $7e+6+f$ without parity and $6e+5+f$ in each class with extra reliable parity. Optional corruptible mod-four reads, each counted, leave the optimal total at $7e+6+f$. The [adaptive readout proof in Appendix G](appendix-g-native-random-mixture.md#ou-native-mixture-adaptive-probe-budget) gives attaining schedules and adversarial lower bounds with a fixed true address, preserving the original phase-risk comparison after decoding.
+
 ## One and two orthogonal updates prepared from the same zero {#ou-one-zero-native-axis-ticks}
 
 `MODEL` Fix the ray $[q]$ of a nonzero integer quaternion. In the 12-bit little-endian catalogue, the consecutive three-bit blocks control left beat one, left beat two, right beat one and right beat two. A set bit selects a minus sign. Use the depth-two native addresses $450,452,449$. Their right factors are the real-unit ray and their left factors are the rays of $i,j,k$, respectively. At each update multiply the current representative on the left by the chosen coordinate unit. One positive ordinate supplies the prime-2 phase $x=\{\gamma\log 2/(2\pi)\}$ for a whole trajectory. Divide the circle into six equal half-open intervals to choose an ordered distinct pair $(a,b)$ in lexicographic order. At each subsequent decision the first fraction $r$ of the current interval returns to the axis used two positions ago, and the remaining fraction $1-r$ selects the third axis. Continue within the chosen subinterval. Under uniform phase the return decisions are independent, with $0\le r\le1$. [Bilateral address encoding](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py) [Gate addresses, conditional intervals and product convention](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/phase-word-horizon.md)
@@ -140,3 +150,563 @@ The terms cross at $L\asymp t^{-1/2}$. The two-mark loss weights squared error i
 `ARGUED` Next record the whole sequence of ticks. Write $A_j$ for the single-update axis and $C_j=A_{2j-1}\oplus A_{2j}$ for the projective product of two updates, with $\oplus$ the Klein four-group operation on the four coordinate rays. Compare the first $m$ recorded increments at each clock speed. At $r=0$ the fine record repeats $(a,b,c)$ and the coarse record repeats $(c,b,a)$, so the uniform initial ordered pair gives equal record laws at every length. At $r>0$ a coarse increment repeats its predecessor with probability $r^2$, while successive fine increments always differ. On the rare-return scale $r\to0$, $mr\to\lambda>0$, adjacent repeats have vanishing probability, whereas triples with matching outer labels and a different middle label occur on a nonvanishing scale. When $r\to0$ and $mr\to\lambda<\infty$, the full-record distance tends to $\|\operatorname{Pois}(\lambda)-\operatorname{Pois}(2\lambda)\|_{\mathrm{TV}}$. The coarse record admits a coupling to a single-update word with return probability $2r-r^2$. For $m\ge2$, the fine and auxiliary return counts have laws $\operatorname{Bin}(m-2,r)$ and $\operatorname{Bin}(m-2,2r-r^2)$. The difference between the full-record distance and the distance between these two binomial laws is at most $(7m-13)r^2$ for $m\ge2$. When $mr\to\infty$, the record distance tends to one. Each coarse increment consumes two selected coordinate updates, hence four primitive bilateral beats. [Full-path coupling and finite examples](https://github.com/the-omega-institute/trureturing-experiments/blob/b3129a201144976bb4c7156e0ded26a6da74418a/experiments/ch39-omega-research/replay/native-axis-order/time-decimation.md)
 
 For the actual ordinate sample, the critical-line input used in this section and the explicit formula give prime-2 circular interval discrepancy $O(1/\log T)$. As $T\to\infty$, take $0<r=r_T\to0$ and compare $m=m_T$ increments at each clock speed. If $\log(1/r)=o(\log\log T)$, the critical limit and the limit of one both hold for the empirical comparison. For the former, retain only the prepared fine-axis words with at most $K$ returns. When $m=1$, each observation depends only on the initial cell. Both laws are uniform on the three axes under Haar phase. Writing $D_T$ for the circular interval discrepancy of the prime-2 phase, the empirical law of the six cells lies within $3D_T$ of the uniform cell law in total variation. Its two observed laws therefore lie within $6D_T$ of each other. For $m\ge2$, words of lengths $m$ and $2m$ use $m-2$ and $2m-2$ decisions, respectively. Each retained word occupies one interval. Sum the interval errors on these words and bound the remaining deficit in empirical mass by the corresponding Haar binomial upper tail. For the second clock, take the products of successive disjoint pairs in the length-$2m$ words. This map of the empirical and Haar laws cannot increase their total variation. Let $T\to\infty$ and then $K\to\infty$. For the latter, first restrict to a prefix at a fixed critical parameter and then take a limit. Each record is prepared using one and the same ordinate throughout. [Growing records and the quantitative transfer condition](https://github.com/the-omega-institute/trureturing-experiments/blob/2ba228875a8b5ecd17f3e1a711a8d6dca0d2ef1b/experiments/ch39-omega-research/replay/native-axis-order/rare-phase-resolution.md)
+
+## Predictive memory after doubling the clock {#ou-one-zero-axis-predictive-memory}
+
+`ARGUED` Uniform endpoints at one tick do not ensure equivalence when the observation history is used to predict the next tick. Keep the [native axis clocks](#ou-one-zero-native-axis-ticks), with their six initial cells in lexicographic order, fixed return probability and two-update projective product. Under uniform phase the fine record has finite Markov order, whereas the coarse record has no finite Markov order at every return probability strictly between zero and one. Order $k$ here means that the next-label law conditional on any positive-probability finite history of length at least $k$ depends only on its last $k$ labels. Write $m_A,m_C$ for the least orders of the fine and coarse records, using infinity when no finite order exists. Write $h_C$ for the minimum number of hidden states needed to generate the coarse record, allowing labels on hidden-state transitions, that is, an edge-emitting hidden Markov model. The exact classification is
+
+$$
+\begin{array}{c|c|c|c}
+r&m_A&m_C&h_C\\ \hline
+0&2&2&6\\
+1/2&1&\infty&3\\
+0<r<1,\ r\ne1/2&2&\infty&6\\
+1&2&1&3
+\end{array}
+$$
+
+The two native records have equal laws at every finite length if and only if $r=0$. In the interior, the distinction goes beyond the failure of any one fixed order: finite histories yield infinitely many different next-label laws. We give a written proof of these claims, then transfer one observable prediction gap to the finite-height ordinate sample.
+
+Put $s=1-r$ and use two consecutive fine axes and their third axis as the hidden state:
+
+$$
+X_n=(A_n,A_{n+1},A_n\oplus A_{n+1})=(a,b,c),\qquad
+P((a,b,c),(b,a,c))=r,\quad
+P((a,b,c),(b,c,a))=s.
+$$
+
+Each fine transition permutes the six triples of distinct axes, so the uniform initial law $\pi=(1,1,1,1,1,1)/6$ supplied by the six cells is stationary. The coarse label is the third coordinate of $X_{2j-1}$, with hidden transition matrix $T=P^2$. Denoting return and third-axis decisions by $\mathrm R$ and $\mathrm T$, the two-decision table is
+
+$$
+\begin{array}{c|cccc}
+&RR&RT&TR&TT\\ \hline
+X'&(a,b,c)&(a,c,b)&(c,b,a)&(c,a,b)\\
+T(X,X')&r^2&rs&rs&s^2
+\end{array}
+$$
+
+Thus at hidden state $(a,b,c)$ the next coarse label is $a,b,c$ with probabilities $rs,s,r^2$, respectively. The fine record instead returns to its penultimate axis with probability $r$ and takes the third axis with probability $s$. The two-axis histories $ab$ and $cb$ predict the next axis $a$ with probabilities $r$ and $s$, so its least order is two when $r\ne1/2$. At $r=1/2$, given the current axis, the next axis is uniform on the other two independently of the earlier history, giving least order one; the prohibition of adjacent equal labels rules out order zero.
+
+### A common suffix preserves an observable gap
+
+Fix $0<r<1$, distinct labels $x,y,z$ and an integer $k\ge1$. After observing $xz$, the unnormalized weights of the final hidden states $(x,y,z),(y,x,z)$ are $(s,rs)/6$. The first receives the $TT$ and $TR$ paths, with mass $(s^2+rs)/6$; the second receives $RT$. A coarse label can remain unchanged only through $RR$, which preserves the hidden state, so each hold multiplies both weights by $r^2$. Consequently the two histories have equal mass, and
+
+$$
+\begin{aligned}
+\mu_k
+&=\Pr(C_1\cdots C_{k+1}=xz^k)
+=\Pr(C_1\cdots C_{k+1}=yz^k)
+=\frac{(1-r^2)r^{2k-2}}6,\\
+\Pr(C_{k+2}=x\mid C_1\cdots C_{k+1}=xz^k)
+&=\frac{2rs}{1+r},\\
+\Pr(C_{k+2}=x\mid C_1\cdots C_{k+1}=yz^k)
+&=\frac{s(1+r^2)}{1+r},\\
+\delta&=\frac{s(1+r^2)-2rs}{1+r}=\frac{s^3}{1+r}>0.
+\end{aligned}
+$$
+
+These histories have the same suffix of length $k$ and positive mass, yet their predictions differ by $\delta$. This rules out every finite Markov order. At the fair point $r=1/2$, it gives a direct finite test: the two predictions are $1/3$ and $5/12$, with gap $1/12$, for every $k\ge1$.
+
+To obtain infinitely many predictions, take a history alternating between two fixed labels, of length $n+2$. Let $p_n$ be the posterior probability that the first coordinate of the final hidden triple equals the penultimate observed label. The first two labels give $p_0=1/(1+r)$. On one more alternation, the table gives
+
+$$
+\begin{aligned}
+p_{n+1}&=\frac{rp_n+s(1-p_n)}{r+s(1-p_n)},\\
+\frac{p_{n+1}}{1-p_{n+1}}
+&=\frac{p_n}{1-p_n}+\frac{s}{r},\qquad
+p_n=\frac{1+ns}{1+r+ns}.
+\end{aligned}
+$$
+
+The probability that the next label returns to the penultimate label is $s(1-sp_n)$. Fixing the parity of $n$ fixes the last two labels, while $p_n$ strictly increases, so these next-label laws are distinct.
+
+The endpoints follow directly from the transition table. At $r=0$, the coarse record is a uniform mixture of the two orientations of a three-cycle; the last two labels determine the orientation and one label does not, giving least order two. The fine record has the same uniform mixture of directed cycles, so the two records agree at every finite length. At $r=1$, the coarse record chooses a uniform label and remains constant, giving least order one. For every $r>0$, two consecutive coarse labels agree with probability $r^2$, whereas fine labels never agree, so two ticks already distinguish the clocks.
+
+### A sharp lower bound on hidden states
+
+For finite label words $u,v$, including the empty word, define the word-probability matrix $H(u,v)=\Pr(C_1\cdots C_{|uv|}=uv)$. Its rank is the supremum of the ranks of its finite submatrices. If an edge-emitting model has $n$ states, initial row vector $\alpha$ and nonnegative label matrices $E_c$, then $H(u,v)=\alpha E_uE_v\mathbf1$, with the identity matrix for the empty word, so $\operatorname{rank}H\le n$.
+
+For the present six-state model, let $R_u$ be the unnormalized distribution of the last hidden state after word $u$, and let $O_v$ be the column of probabilities of emitting $v$ starting immediately at a given hidden state. Set $R_{\varnothing}=\pi$ and $O_{\varnothing}=\mathbf1$. One hidden transition separates the words, giving
+
+$$
+H(u,v)=R_uTO_v.
+$$
+
+This also covers empty words because $\pi T=\pi$ and $T\mathbf1=\mathbf1$. Now label the axes $0,1,2$. For each $c$, take $d=c+1\pmod3$ and let $e$ be the third label. Select the six rows $(c,dc)_{c=0,1,2}$ and the six columns $(c,cd)_{c=0,1,2}$. Grouping hidden states into blocks $((d,e,c),(e,d,c))$, the row and column matrices are each direct sums of three two-dimensional blocks, respectively
+
+$$
+B_R=\frac16\begin{pmatrix}1&1\\s&rs\end{pmatrix},\qquad
+B_O=\begin{pmatrix}1&rs\\1&s\end{pmatrix},\qquad
+\det B_R=-\frac{s^2}{36},\quad \det B_O=s^2.
+$$
+
+Both six-dimensional matrices are invertible when $r<1$. Independently group the rows of $P$ by the second coordinate of the source and the columns by the first coordinate of the target. Ordering the two possibilities within each group gives three identical blocks
+
+$$
+\begin{pmatrix}r&s\\s&r\end{pmatrix},\qquad
+r^2-s^2=2r-1.
+$$
+
+Thus when $r\ne1/2$, both $P$ and $T$ are invertible, and the selected six-dimensional submatrix of $H$ is invertible as well. This proves the six-state lower bound for $r<1$, $r\ne1/2$, attained by the original six-state model. At $r=1/2$, the rank of $P$ is three, so the factorization gives $\operatorname{rank}H\le3$; the one-letter submatrix gives the matching lower bound:
+
+$$
+\bigl(H(c,d)\bigr)_{c,d=0}^2
+=\begin{pmatrix}
+1/12&1/8&1/8\\
+1/8&1/12&1/8\\
+1/8&1/8&1/12
+\end{pmatrix},\qquad
+\det\bigl(H(c,d)\bigr)_{c,d=0}^2=\frac1{1728}.
+$$
+
+There is an explicit three-state realization at the fair point. The hidden state $b$ is the boundary axis immediately before a new pair of fine axes, and $d$ is the second axis in that pair; the transition emits their projective product $c$. The first axis must be the third of $c,d$, and it differs from $b$ precisely when $b\in\{c,d\}$. The fair fine clock chooses uniformly between the other two axes at every step, so
+
+$$
+E_c(b,d)=\frac14\mathbf1_{\{c\ne d,\ b\in\{c,d\}\}}.
+$$
+
+The sum of these matrices is stochastic. Starting with a uniform boundary, each ordered pair of distinct axes has two possible preceding boundaries, with probability $2(1/3)(1/4)=1/6$, matching the six initial cells. This model therefore generates the same coarse record and attains the three-state lower bound. At $r=1$, three absorbing states each emitting their own label suffice; the one-letter submatrix is $(1/3)I_3$, of rank three, so no further reduction is possible.
+
+### Transfer from phase intervals to finite height
+
+Let $\widehat{\Pr}_T$ be empirical probability over positive ordinates of height at most $T$, counted with analytic multiplicity, each still preparing a whole record. This is where we use the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), [C.1's Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) and the [preceding phase-interval estimate](#ou-one-zero-native-axis-ticks), with circular interval discrepancy $D_T=O(1/\log T)$.
+
+Each history $xz^k$ or $yz^k$ occupies at most three phase intervals: the first coarse-label change has the three fine-decision paths $TR,RT,TT$, each including its determined first pair of fine axes, and each later hold has the unique extension $RR$. Requiring the next label to be $x$ allows at most two extensions of each path, so each joint event occupies at most six intervals. The empirical error in the history mass is therefore at most $3D_T$, and that in the joint mass is at most $6D_T$. If $\mu_k>3D_T$, then for $h\in\{xz^k,yz^k\}$,
+
+$$
+\left|
+\widehat{\Pr}_T(C_{k+2}=x\mid C_1\cdots C_{k+1}=h)
+-\Pr(C_{k+2}=x\mid C_1\cdots C_{k+1}=h)
+\right|
+\le\frac{9D_T}{\mu_k-3D_T}.
+$$
+
+Indeed, divide the difference in joint masses by the empirical history mass and add the denominator error, giving numerator bound $6D_T+3D_T$. Subtracting the first empirical prediction from the second gives a gap whose error relative to $\delta$ is at most $18D_T/(\mu_k-3D_T)$. This is also a finite-sample criterion: whenever this bound is less than $\delta$, the empirical predictions remain strictly different.
+
+Fix any $0<r<1$. If the growing integer history length $k=k_T\ge1$ satisfies
+
+$$
+r^{2k_T-2}\log T\longrightarrow\infty,
+$$
+
+the empirical prediction gap converges to $s^3/(1+r)$. For example, for fixed $0<\varepsilon<1$, it suffices to take
+
+$$
+1\le k_T\le
+\frac{(1-\varepsilon)\log\log T}{2\log(1/r)}
+$$
+
+This transfer compares the phase-interval counts of the initial histories directly and requires no stationarity assumption on the finite ordinate sample. The predictive-memory distinction at a fixed interior return rate therefore remains observable in finite histories growing with height.
+
+## One orientation bit recovers the two-update record {#ou-one-zero-axis-order-bit}
+
+`MODEL / ARGUED` Keep the native gates, preparation from one zero phase and unsigned axis labels above. Adding one orientation bit to each paired projective product recovers all $2m$ consumed fine axes from $m$ readings, pointwise and conversely. This adds a readout channel. The existing ordered preparation controller can compute the bit without more phases; we give geometric realizations using an intermediate Hopf reading and a prescribed minimizing circular arc.
+
+First fix the signs of the representatives. The [pinned address encoding](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py) groups the twelve bits into three-bit blocks $L_1,L_2,R_1,R_2$, with a set bit selecting a minus sign. Put
+
+$$
+h_t=(1,1-2\operatorname{bit}_0(t),1-2\operatorname{bit}_1(t),1-2\operatorname{bit}_2(t)).
+$$
+
+Under the [bilateral gate convention](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3), two beats compose as
+
+$$
+q\longmapsto\frac{(h_{L_2}h_{L_1})q\,\overline{h_{R_2}h_{R_1}}}{16},\qquad
+\overline{h_{R_2}h_{R_1}}=\bar h_{R_1}\bar h_{R_2}.
+$$
+
+Direct integer multiplication gives $h_0h_2=4i$, $h_0h_4=4j$, $h_0h_1=4k$ and $h_0h_7=4$. Thus the blocks $(2,0,7,0)$, $(4,0,7,0)$, $(1,0,7,0)$, at addresses $450,452,449$, act after positive normalization by left multiplication by positive $i,j,k$, respectively. Each such axis update still consumes two beats; a pair consumes four.
+
+Represent the three unsigned axes by positive $i,j,k$. Let $B_j=A_{2j}A_{2j-1}$ be the signed product and $C_j$ its unsigned axis label. The complete inverse table is
+
+$$
+\begin{array}{c|rrrrrr}
+(a,b)&(i,j)&(i,k)&(j,i)&(j,k)&(k,i)&(k,j)\\ \hline
+ba&-k&+j&+k&-i&-j&+i
+\end{array}
+$$
+
+Each fiber $C_j=c$ contains exactly two opposite orders, and $ab=-ba$. Writing $B_j=\epsilon_j C_j$, the sign $\epsilon_j\in\{-1,1\}$ is the required bit. The six outputs are distinct, so decoding each pair recovers all $2m$ fine axes; pairwise multiplication gives the inverse map. This holds for every prepared phase and every $r\in[0,1]$, including finite actual-zero samples.
+
+The endpoint projective quaternion ray satisfies $[baQ]=[abQ]$. For every purely imaginary unit pole $p$, the terminal Hopf reading $H_p(u)=up\bar u/\lVert u\rVert^2$ satisfies $H_p(-u)=H_p(u)$; retaining any number of poles simultaneously still cannot distinguish these endpoint representatives. Independently chosen lifts of the incoming and outgoing rays leave the relative sign ambiguous. If coherent representatives satisfying $Q_{\rm out}=B Q_{\rm in}$ are supplied, then
+
+$$
+B=\frac{Q_{\rm out}\overline{Q_{\rm in}}}{\lVert Q_{\rm in}\rVert^2}.
+$$
+
+Flipping both representatives leaves $B$ unchanged, whereas flipping just one reverses it. This coherence is the additional readout information being used.
+
+In the Haar-phase model fix $0<r<1$ and put $s=1-r$. The current $B_j=ba$ determines the ordered hidden pair $(a,b)$ and its third axis $c$. The preceding two-decision table gives the next coarse label's probability vector on $(a,b,c)$ as $p_+=(rs,s,r^2)$; exchanging $a,b$ gives $p_-=(s,rs,r^2)$. Hence
+
+$$
+\lVert p_+-p_-\rVert_{\rm TV}=s^2,\qquad
+\inf_{q\in\mathcal P(\{a,b,c\})}\max_{\sigma\in\{+,-\}}
+\lVert q-p_\sigma\rVert_{\rm TV}=\frac{s^2}{2}.
+$$
+
+The triangle inequality gives the second lower bound, and $q=(p_++p_-)/2$ attains equality. This is the controlled worst-case error over the two orientations in one fiber when the predictor receives only the fiber label. Any deterministic instantaneous extra symbol sufficient for next-coarse-label prediction under every prior on that fiber must distinguish the orientations: sufficiency here means that the next coarse label and the hidden pair are conditionally independent given the current readout. Take a prior positive on both orientations. If their readouts coincided, its conditional prediction would have to equal both distinct vectors $p_+,p_-$. One bit suffices. Since the current signed product identifies the hidden pair, whose Haar transition is $T=P^2$, the process $(B_j)$ is first-order Markov.
+
+`MODEL / ARGUED` The first geometric realization reads the Hopf direction between the two axis updates. Normalize the incoming quaternion to $\lVert Q\rVert=1$, fix a purely imaginary unit probe pole $p$, and independently calibrate the incoming direction $n=Qp\bar Q$. In the fiber with known coarse label $c$, the first axis is one of the other two axes $a,b$. The directions after the first update and their separation are
+
+$$
+\begin{aligned}
+h_a=R_an&=2(n\cdot a)a-n,\qquad h_b=R_bn=2(n\cdot b)b-n,\\
+\Delta_c=\lVert h_a-h_b\rVert
+&=2\sqrt{(n\cdot a)^2+(n\cdot b)^2}
+=2\sqrt{1-(n\cdot c)^2}.
+\end{aligned}
+$$
+
+Thus the noiseless reading distinguishes the order exactly when $n\ne\pm c$. Classify an observation $z$ as $a$ or $b$ according to the positive or negative sign of $(h_a-h_b)\cdot(z-(h_a+h_b)/2)$. Allow arbitrary error in ambient Euclidean space, with $\lVert z-h_a\rVert\le\eta$ or $\lVert z-h_b\rVert\le\eta$, where $\eta\ge0$. A single reading guarantees strict correctness for both orientations and every such error if and only if
+
+$$
+\eta<\frac{\Delta_c}{2}=\sqrt{1-(n\cdot c)^2}.
+$$
+
+Indeed, the error's projection onto the unit separation direction is at most $\eta$, and both centers are at distance $\Delta_c/2$ from the midpoint hyperplane. At equality the common midpoint belongs to both closed error balls, so no classifier can guarantee distinction; the same obstruction holds for larger errors. When $\Delta_c=0$, the noiseless centers already coincide.
+
+A known initial or independently calibrated $n$ can be tracked from earlier unsigned coarse labels alone, since $\operatorname{Ad}(\epsilon c)=\operatorname{Ad}(c)$. These coordinate half-turns change only component signs. Writing $n_c=n\cdot c$, we have
+
+$$
+\min_{c\in\{i,j,k\}}(1-n_c^2)=1-\max_c n_c^2\le\frac23,
+$$
+
+because $n_i^2+n_j^2+n_k^2=1$, with equality exactly when all three squares equal $1/3$. A body diagonal is therefore maximin over the three coarse axes and retains this property under tracking: its worst separation is $2\sqrt{2/3}$ and its strict error threshold is $\sqrt{2/3}$.
+
+`MODEL / ARGUED` The second realization explicitly prescribes the unit round spinor paths
+
+$$
+Q_\pm(t)=(\cos t\pm c\sin t)Q,\qquad 0\le t\le\pi/2.
+$$
+
+This is a separate prescription for arc observation; it does not specify interpolation between primitive native beats. On $S^3$, the unit vectors $Q,cQ$ are orthogonal, so both paths traverse great-circle arcs at unit speed, of length $\pi/2$, minimizing between their respective endpoint representatives $Q,\pm cQ$. In the projective quotient they join the same rays, with
+
+$$
+d_{\mathbb{RP}^3}([Q],[cQ])=\arccos|\langle Q,cQ\rangle|=\pi/2.
+$$
+
+Both projected arcs attain this distance. Their interior points have positive $Q$ component and opposite signs of the $cQ$ component, so the arcs are distinct. Expanding $(\cos t\pm c\sin t)n(\cos t\mp c\sin t)$ gives
+
+$$
+H_p(Q_\pm(t))=n\cos(2t)+c(n\cdot c)(1-\cos(2t))
+\pm(c\times n)\sin(2t).
+$$
+
+This is the quaternion half-angle rotation formula. At $t=\pi/4$ the two images under the fixed Hopf pole $p$ are
+
+$$
+h_\pm=c(n\cdot c)\pm c\times n,\qquad
+(c\times n)\cdot h_\pm=\pm\lVert c\times n\rVert^2.
+$$
+
+The sign of this scalar recovers the orientation bit. The images have separation $2\lVert c\times n\rVert=\Delta_c$, so the blind set is again exactly $n=\pm c$ and the strict one-sample guarantee against arbitrary ambient Euclidean error is again exactly $\eta<\sqrt{1-(n\cdot c)^2}$, with the same common-midpoint obstruction at equality.
+
+Finally, let $F$ be the displayed bijection from fine-axis words to signed-product words, restricted to their attainable records. For any phase law or family of phase laws $\Pr_\theta$ and every attainable fine word $w$,
+
+$$
+\Pr_\theta(B_{1:m}=F(w))=\Pr_\theta(A_{1:2m}=w).
+$$
+
+Thus, at the same $2m$ consumed axis updates, the full records have identical event probabilities and likelihood ratios wherever defined; the empirical law of actual zeros at finite height satisfies this equivalence pointwise as well. There is no arithmetic transfer error here. The frozen classical RH theorem continues to supply the arithmetic source for the existing zero-phase catalogue and its discrepancy estimates. The first-order Markov assertion and prediction minimax value above belong to the Haar-phase model; under the actual finite-height phase law, the record bijection alone does not supply those conditional prediction laws.
+
+## Exact read counts for native orientations from coherent interval signs {#ou-one-zero-axis-interval-signs}
+
+`MODEL / ARGUED` Once the coarse axis word is known, shared fine-axis boundary constraints can reduce the reads needed to recover its orientations. Fix $0<r<1$ and keep the [preparation from one zero phase](#ou-one-zero-native-axis-ticks). A read gives the coherent sign of any prescribed nonempty contiguous coarse interval relative to its known ordered reference product; repeated reads count separately. Recovery must work for every legal native path, with at most $e$ sign flips and $f$ erasures whose positions are marked. Here $e,f$ are nonnegative integers, and the queries are fixed after learning the coarse word, before the orientations and noise are known. Write $R(C;e,f)$ for the minimum read count. For a coarse word with $k\ge1$ constant runs, the worst case and the alternating two-axis word without holds satisfy, respectively,
+
+$$
+\begin{aligned}
+q&=2e+f+1,\\
+R_{\rm worst}(k;e,f)
+&=\max\left\{k,\left\lceil\frac{(k+1)q}{2}\right\rceil\right\},\\
+R_{\rm alt}(k;e,f)
+&=\left\lceil\frac{(k+1)q}{2}\right\rceil.
+\end{aligned}
+$$
+
+The first worst case ranges over coarse words with $k$ runs and arbitrary positive integer run lengths. In fact, a word whose run labels cycle through three axes attains it for every prescribed list of positive run lengths. In the second formula every run has length one. Without noise, $q=1$, the counts are $k$ and $\lceil(k+1)/2\rceil$, strictly different from $k=3$ onward; for $q\ge2$ the two expressions coincide. We give a written proof of these exact bounds.
+
+### What the interval read reveals, and which paths are legal
+
+All bit operations are in $\mathbb F_2$. Keep the positive coordinate representatives and inverse table of the preceding section, and write
+
+$$
+\begin{aligned}
+B_j&=A_{2j}A_{2j-1}=(-1)^{x_j}C_j,\qquad C_j\in\{i,j,k\},\\
+b_t&=\sum_{j=1}^t x_j,\qquad b_0=0,\\
+P_{uv}&=B_v\cdots B_{u+1}
+=(-1)^{b_u+b_v}D_{uv},\qquad
+D_{uv}=C_v\cdots C_{u+1},\quad 0\le u<v\le m.
+\end{aligned}
+$$
+
+The interval oracle returns $b_u+b_v$. The identity moves the central element $-1$ past the factors while preserving the order of every noncentral factor. The physical readout assumption supplies coherent lifts in the same gauge at the cuts, satisfying $Q_j=B_jQ_{j-1}$ with $Q_0\ne0$; then $P_{uv}=Q_v\overline{Q_u}/\lVert Q_u\rVert^2$. Arbitrary independent endpoint lifts do not supply this coherence. The [preceding section](#ou-one-zero-axis-order-bit) shows that terminal Hopf observations remain blind to the sign even with several poles.
+
+A native fine word consists exactly of adjacent unequal axes: the two axes within each pair differ, and no axis repeats across a pair boundary. If $C_j=C_{j+1}$, the two ordered pairs must have the same order, since reversing it would repeat the boundary axis. Thus $B_j=B_{j+1}$, leaving one bit per constant run. For distinct neighboring coarse labels, their two fine-axis sets share just one axis, the third axis different from both coarse labels. Exactly one of the four orientation combinations makes the previous pair's second axis equal the next pair's first axis, and is forbidden. Conversely, excluding this combination at every boundary makes the inverse-table fine word adjacent unequal. Each next fine axis is either a return or the third axis; both decisions have positive phase intervals for $0<r<1$. The local constraints therefore suffice for attainability as well.
+
+Write the run bits as $h_1,\ldots,h_k$ and their legal set as $S_C\subseteq\mathbb F_2^k$. Two particular coarse words determine the lower bound and the saving. If the run labels cycle through three distinct axes, the first axis excluded by a run's incoming boundary differs from the second axis excluded by its outgoing boundary. They therefore describe the same forbidden orientation of that run. Complementing bits according to the known labels and positions makes every edge forbid $(1,1)$, so the legal bit strings are the independent sets of a path. Split the support of any vector into its odd and even positions; both parts are independent sets. Hence
+
+$$
+S_C+S_C=\mathbb F_2^k
+\qquad\text{(three-axis cyclic run labels)}.
+$$
+
+Known bit complements do not change pairwise differences. When the coarse word alternates between two axes, the same missing axis causes the exclusions on both sides of an interior run: one excludes it as the first axis, the other as the second. These are opposite orientations. We can complement bits to make every edge forbid $(1,0)$. The legal strings are then exactly $0^t1^{k-t}$, $0\le t\le k$, whose nonzero pairwise differences are exactly the indicators of single nonempty contiguous blocks.
+
+### The prefix graph and distance under flips and erasures
+
+View each raw prefix parity $b_t$ as a linear form in $h$. At the start of run $i$, denote the form by $v_i$. Within that run the forms alternate between $v_i$ and $v_i+\mathbf e_i$, where $\mathbf e_i$ is the $i$th standard basis vector. The next run starts at one of these two, according to the parity of the current run length. The new vector $v_i+\mathbf e_i$ has a nonzero $i$th coordinate, absent from every earlier vector, so it differs from all previous forms. Thus the cuts visit exactly $k+1$ distinct forms. Each run attaches one new vertex by an edge, producing a tree rooted at the zero form. Its edge differences are all the $\mathbf e_i$. Consequently arbitrary parity potentials on the other vertices, with root potential zero, correspond to unique run bits $h_i$, recovered by the tree-edge differences.
+
+Every pair of distinct forms occurs at two actual cuts. Ordering these cuts in time gives an allowed nonempty interval. Queries therefore form a multigraph on these $N=k+1$ vertices, with parallel edges for repeated reads. Two cuts with the same form give a constant zero row and can be omitted. For legal histories $h,h'$, let $U$ consist of the vertices where their prefix potentials differ. The Hamming distance between their noiseless answer strings is exactly the number of queried edges crossing $U$. The minimum distance of the legal answer code is
+
+$$
+\delta_C=\min_{\substack{h,h'\in S_C\\h\ne h'}}
+\bigl|\partial_G U(h+h')\bigr|.
+$$
+
+Correction of at most $e$ flips and $f$ marked erasures is equivalent to $\delta_C\ge q$. If two codewords differ in at most $2e+f$ positions, erase at most $f$ of those positions and split the remaining at most $2e$ differences between the two codewords, at most $e$ for each. This gives a common received record. Conversely, two legal explanations of one received record can differ in at most $f$ erased positions and, by the triangle inequality, at most $2e$ unerased positions, a contradiction. The proof also supplies a decoder: choose the unique legal history within distance $e$ of the unerased answers.
+
+For cyclic three-axis run labels the difference set is the full space, so the tree-potential correspondence realizes every nontrivial cut, choosing its complement when necessary to exclude the root. Every cut must have at least $q$ edges. The query graph must therefore be connected and every vertex must have degree at least $q$. Counting tree edges and edge ends gives
+
+$$
+|E(G)|\ge k,\qquad
+2|E(G)|\ge(k+1)q.
+$$
+
+### A uniform upper bound for every coarse word
+
+For any coarse word, a query graph with at least $q$ edges across every nontrivial cut recovers all paths. The following constructions have exactly $\max\{k,\lceil(k+1)q/2\rceil\}$ edges, independently of the run lengths. For $q=1$, use any spanning tree; for $N=2$, use $q$ parallel edges. Now suppose $N\ge3$.
+
+For even $q$, use a cycle through all $N$ vertices and take $q/2$ parallel copies. Every nontrivial cut crosses at least two cycle edges, so its size is at least $q$, with $Nq/2$ edges in total. For odd $q\ge3$, start with $(q-1)/2$ copies of the cycle. If $N$ is even, add a perfect matching of antipodal vertices. If $N=2L+1$ is odd, number the cycle vertices $0,\ldots,2L$ and add
+
+$$
+(i,i+L)\pmod N,\qquad i=0,\ldots,L.
+$$
+
+Every vertex has added degree at least one, and every added edge has cyclic endpoint distance $\lfloor N/2\rfloor$. A cut crossing at least four cycle edges already has at least $2(q-1)\ge q$ edges. If it crosses exactly two, both sides are contiguous circular arcs. The smaller side has at most $\lfloor N/2\rfloor$ vertices, so it cannot contain both endpoints of an added edge. Every vertex on that side has an added neighbor, giving at least one added crossing and again at least $q$ edges. The total edge counts for even and odd $N$ are, respectively,
+
+$$
+\frac{N(q-1)}2+\frac N2=\frac{Nq}2,
+\qquad
+\frac{N(q-1)}2+\frac{N+1}2
+=\left\lceil\frac{Nq}2\right\rceil.
+$$
+
+This is an explicit Harary-style construction with its cut proof. Every edge is realizable by actual cuts. Combined with the cyclic three-axis lower bound, it proves the first exact formula, including attainment for every prescribed list of positive run lengths.
+
+### Smaller query graphs for alternating two-axis words
+
+There are now no holds, and the cuts are $0,\ldots,k$. For a singleton vertex cut, take the side excluding cut $0$ as the set of differing prefix potentials. Their successive differences occupy one position at an endpoint or two adjacent positions in the interior. Both are allowed contiguous-block differences. Thus every vertex still needs degree at least $q$, giving $|E(G)|\ge\lceil(k+1)q/2\rceil$. But only contiguous-block differences need detection, so the graph may be disconnected.
+
+For odd $k$, take $q$ copies of $(0,k)$; for each edge $(1,2),(3,4),\ldots,(k-2,k-1)$, take $q$ copies. For even $k$, use edges $(1,2),(3,4),\ldots,(k-3,k-2)$ with $q$ copies each and a weighted triangle on the remaining three vertices:
+
+$$
+w(0,k-1)=w(0,k)=\left\lceil\frac q2\right\rceil,
+\qquad
+w(k-1,k)=\left\lfloor\frac q2\right\rfloor.
+$$
+
+Weights count parallel reads; omit an edge of weight zero. Every matching component has minimum cut $q$. The triangle's three singleton cuts have sizes $2\lceil q/2\rceil,q,q$, so its minimum cut is also $q$. Suppose a nonzero contiguous-block difference crosses no component. Its prefix potentials must then be constant on each component. Matching edges force the differences at all matched even positions to vanish; for even $k$, the triangle also forces the difference at position $k$ to vanish. All even positions are therefore zero, leaving only a single odd position as a possible nonempty contiguous block. Both constructions, however, connect cuts $0,k$ in one component, requiring total parity zero and excluding that last possibility. Every allowed nonzero difference consequently splits a component and has distance at least $q$. The edge counts are
+
+$$
+\frac{k+1}{2}q\quad(k\text{ odd}),\qquad
+\frac{k-2}{2}q+2\left\lceil\frac q2\right\rceil
++\left\lfloor\frac q2\right\rfloor
+=\left\lceil\frac{(k+1)q}{2}\right\rceil
+\quad(k\text{ even}).
+$$
+
+This proves the second formula. For $k=1$ it repeats the same interval $q$ times; $k=2$ gives the triangle above. At $q=1$ the triangle becomes a two-edge path and the proof still applies. The empty record lies outside $k\ge1$ and needs zero reads. At $r=0,1$, one type of fine decision disappears, so lower bounds must be recalculated on the smaller actual legal support.
+
+### Two reads for three increments, and the TFT central action
+
+The shortest strict saving occurs at $C=(i,j,i)$. The positive-representative inverse table gives the following four legal paths and their two interval answers:
+
+$$
+\begin{array}{c|c|c|c}
+(x_1,x_2,x_3)&(A_1,\ldots,A_6)&x_1+x_2+x_3&x_2\\ \hline
+001&(k,j,i,k,j,k)&1&0\\
+010&(k,j,k,i,k,j)&1&1\\
+011&(k,j,k,i,j,k)&0&1\\
+101&(j,k,i,k,j,k)&0&0
+\end{array}
+$$
+
+Here $D_{03}=D_{12}=j$. The coherent signs of the whole interval and the middle increment distinguish all four paths, so two reads suffice; four possibilities also rule out one read. The query matrix has rows $111,010$ and kernel $\{000,101\}$, but its nonzero kernel vector $101$ is absent from the legal pairwise differences. This is the precise mechanism by which boundary constraints remove a residual sign ambiguity. In contrast, $C=(i,j,k)$ has five legal paths, requiring at least three binary answers, attained by the three singleton reads. Direct inverse-table enumeration also gives, for $iii,iij,iji,ijk$, path counts $2,3,4,5$, respectively.
+
+This calibration uses the same central action as [TFT's Central ambiguity theorem](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1011). For fixed projective factors and representatives, any ordered word $w$ satisfies
+
+$$
+P_w(x)=(-1)^{a_w\cdot x}P_w(C),
+$$
+
+where $a_w$ counts occurrences of each indexed factor modulo two, and the reference product keeps the order of $w$. Here $x\in\mathbb F_2^m$ is the bit string expanded to individual increment positions. Let $\widetilde S_C$ be the expansion of legal run bits to those positions, let $M$ be the matrix of read interval rows, and let $y$ be the noiseless answers. On the actual fiber $F_y=\{x\in\widetilde S_C:Mx=y\}$, the target product is identifiable exactly when
+
+$$
+a_w\cdot(x+x')=0\quad\text{for all }x,x'\in F_y.
+$$
+
+All fine axes are identifiable exactly when $|F_y|=1$; uniform recovery is equivalent to $\ker M\cap(\widetilde S_C+\widetilde S_C)=\{0\}$. In the separate full-space model without native constraints, the target condition becomes $a_w\in\operatorname{rowspan}M$, and complete recovery requires $\operatorname{rank}M=m$.
+
+In TFT each token has its own fixed lift sign $z_t$. The six permutations of three indexed lifts have different ordered reference products, but their signs relative to those references all give the same row $z_1+z_2+z_3$. They therefore impose one central parity constraint. Write these rows as a triple incidence matrix $H$. After expressing additional read rows $M$ in the same token variables, the unrestricted binary central residual is $\ker\begin{pmatrix}H\\M\end{pmatrix}$, and a target is fixed exactly when its occurrence-count row belongs to the stacked matrix's row space. A native record instead has a separate $x_j$ at each occurrence: a repeated unsigned label need not be the same signed token, as the first and third $i$ in the table can have opposite signs. All six permutations still read just $111$, leaving two legal paths for either full-product answer in that table; the middle singleton supplies the distinction.
+
+For generic compact connected Lie-group assignments, TFT also proves that the entire observation fiber consists of central translates. The coordinate-axis assignments here are nongeneric, and the coarse record directly supplies their projective factors. The connection uses the universal central action and the actual legal fibers, without importing that generic converse.
+
+### From Haar support to the actual zero catalogue
+
+Each allowed fine word of length $2m$ occupies exactly one half-open phase interval in the six-cell preparation. Of its $2m-2$ decisions, let $a$ be returns; its interval then has length
+
+$$
+\frac16r^a(1-r)^{2m-2-a}
+\ge\frac16\min(r,1-r)^{2m-2}.
+$$
+
+This first establishes the full legal support under Haar phase. The actual finite catalogue still uses each positive zero's prime-2 phase to prepare one whole record; it does not automatically meet every interval of positive length. The [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), [C.1's Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) and the [native clock's interval discrepancy](#ou-one-zero-native-axis-ticks) bound the difference between each such interval's empirical mass and length by $D_T=O(1/\log T)$. If a half-open arc of length less than one is empty, its included left endpoint is outside the finite support. Extending the arc slightly to the left gives a longer empty arc, so its original length is strictly less than the circular interval discrepancy. It follows that whenever
+
+$$
+D_T\le\frac16\min(r,1-r)^{2m-2},
+$$
+
+every legal fine word occurs in the catalogue, and the exact lower bounds and matching constructions apply to its actual support. This holds for each fixed $m$ at sufficiently large $T$, and also for $m=m_T$ satisfying the same inequality, including equality. Without the support condition, the upper constructions still work pointwise for every actual sample, while lower bounds must be recomputed on the paths that occur. The central sign identity itself has no arithmetic error; the arithmetic input that transfers these worst-case lower bounds to finite height is precisely this interval-support criterion.
+
+## Per-word budgets, arbitrary holds and adaptive calibration {#ou-one-zero-axis-per-word-budgets}
+
+`ARGUED` Every known coarse word has the same fixed budget once noise is allowed: if a nonempty record has $k$ constant runs and $q=2e+f+1\ge2$, then
+
+$$
+\boxed{R(C;e,f)=\left\lceil\frac{(k+1)q}{2}\right\rceil.}
+$$
+
+Here $q\ge2$ means that at least one flip or erasure is allowed; the actual number of errors may still be zero. Keep the model, notation and fixed coherent cut gauge of the [preceding section](#ou-one-zero-axis-interval-signs): $0<r<1$, a known unsigned coarse word, support containing all its legal native paths, and one coherent sign read per nonempty contiguous coarse interval, with repetitions charged separately, at most $e$ flips and $f$ marked erasures. The queries defining $R$ are still fixed before any answers. Write $c_1,\ldots,c_k$ for the compressed run labels and $L_1,\ldots,L_k$ for their positive integer lengths, with neighboring labels distinct. Without noise, $R(C;0,0)\ge\lceil(k+1)/2\rceil$ always holds, but the per-word answer depends on the boundary constraints. Alternating two-axis labels, even with arbitrary holds, satisfy the exact formulas
+
+$$
+\begin{aligned}
+R_{\rm alt}(C;e,f)&=\left\lceil\frac{(k+1)(2e+f+1)}2\right\rceil,\\
+R_{\rm adapt,alt}(C;0,f)&=\left\lceil\log_2(k+1)\right\rceil+f.
+\end{aligned}
+$$
+
+The second line allows deterministic queries to depend on earlier answers and covers no flips and at most $f$ marked erasures. This strengthens the worst-case fixed budget in [Books #7608](https://github.com/the-omega-institute/trureturing-books/pull/7608) to a per-word noisy budget, and extends its alternating two-axis result without holds to arbitrary positive integer run lengths. The proofs below are written arguments given here; their evidence level remains `ARGUED`.
+
+### Legal pairwise differences are exactly the order-convex sets
+
+Each neighboring-run edge has one forbidden bit pair. Choose known bit complements from left to right: after fixing the first complement, the next can always be chosen so that the forbidden pair is $(1,0)$ or $(0,1)$. Denote the transformed bits by $y_i$. Forbidding $(1,0)$ imposes $y_i\le y_{i+1}$, directed as $i\to i+1$; forbidding $(0,1)$ imposes $y_{i+1}\le y_i$, directed as $i+1\to i$. The path has no directed cycle, and its transitive closure defines a partial order on the run positions. The zero sets of legal strings are exactly its order ideals, that is, downward-closed sets.
+
+A set $K$ is order-convex if $x,z\in K$ and $x\le u\le z$ imply $u\in K$. The symmetric difference of two order ideals $I,J$ is order-convex. Comparable endpoints cannot lie on opposite sides $I\setminus J$ and $J\setminus I$: downward closure of the ideal containing the upper endpoint would put the lower endpoint in that ideal too. Thus both endpoints lie on the same side, say $I\setminus J$. Each point between them belongs to $I$ by the upper endpoint, and cannot belong to $J$, since that would put the lower endpoint in $J$. All intermediate points remain in the same difference.
+
+Conversely, for an order-convex $K$, put $I=\mathord\downarrow K$ and $J=I\setminus K$. The set $I$ is an order ideal, and so is $J$: if $z\in J$ and $x\le z$, then $x\in I$; if also $x\in K$, membership $z\in\mathord\downarrow K$ supplies $w\in K$ with $x\le z\le w$. Convexity would force $z\in K$, a contradiction. Hence $x\in J$, and $I\mathbin\triangle J=K$. Known bit complements leave pairwise differences unchanged, giving
+
+$$
+S_C+S_C=\{\mathbf1_K:K\text{ is order-convex in the directed-path order}\}.
+$$
+
+Every interval of run indices is order-convex: the unique directed path between two comparable positions passes through all successive indices between them.
+
+### Singleton-cut lower bounds for each word and the noiseless boundary
+
+Denote the preceding prefix-parity tree by $\mathcal T$, retaining its $k$ edges with run labels $1,\ldots,k$. At each vertex the incident edge labels form a nonempty interval of indices. Indeed, each new vertex first attaches along one run edge. If that run has even length, the vertex remains a leaf. If its length is odd, the vertex becomes active for the next run; successive even-length runs attach leaves there, until an odd-length run departs from it, after which it never returns. The root likewise remains active from the first edge until the first odd-length run departs. Thus incident labels are consecutive at every vertex.
+
+The singleton potential difference at a nonroot vertex has tree-edge derivative equal to the indicator of its incident labels. For the root singleton cut, take its complementary side to keep root potential zero; the tree-edge derivative is the same. Convexity of these intervals supplies a pair of legal paths for every such cut. Every vertex of a successful query multigraph $G$ must therefore have degree at least $q$, counting repeated edges with multiplicity. By the preceding distance criterion,
+
+$$
+2|E(G)|=\sum_{v\in V(\mathcal T)}\deg_G(v)\ge(k+1)q.
+$$
+
+This holds also at $q=1$. For $q\ge2$, $\lceil(k+1)q/2\rceil\ge k$, and the preceding universal construction for all nontrivial cuts attains this lower bound. This proves the opening per-word theorem.
+
+Without noise, the full $k$ reads are necessary and sufficient exactly when the compressed labels have no return, meaning $c_{i-1}\ne c_{i+1}$ at every interior position. To check the direction explicitly, if the two edges forbid opposite values at their shared center, their directions are $i-1\to i\to i+1$ or the reverse: an arrow forbidding $(1,0)$ forbids $1$ at its tail and $0$ at its head. If the forbidden center values coincide, both arrows point into the center or both point out. In the native inverse table, $c_{i-1}=c_{i+1}$ makes the two forbidden center orientations opposite; three distinct labels make them equal. Complementing the center bit preserves this distinction.
+
+Thus no return is equivalent to no directed chain of length two. In that case the order has no strict chain of three distinct elements, every subset is order-convex, and legal differences fill the whole space. A successful query graph must be connected, requiring at least $k$ edges, attained by a spanning tree. If a chain $a\to b\to c$ exists, take $D=\mathbf1_{\{a,c\}}$, which is not order-convex. The unique potential with root zero and tree-edge derivative $D$ is nonconstant, splitting the vertices into nonempty zero and one sides. Choose a query spanning tree on each side, using $k-1$ edges in total. Its kernel consists of zero and $D$, and $D$ is not a legal difference, so all legal paths are distinguished. This proves both directions of the boundary; $k=1,2$ have no interior return and still require $k$ reads.
+
+An exact finite partition formula also describes the noiseless minimum for every word. For $U\subseteq V(\mathcal T)$, let $\partial_{\mathcal T}U$ be the set of run-edge labels crossing this cut. Then
+
+$$
+R(C;0,0)=k+1-\max_{\mathcal P}|\mathcal P|,
+$$
+
+where $\mathcal P$ ranges over vertex partitions such that every nonempty proper union $U$ of blocks has nonconvex $\partial_{\mathcal T}U$. The condition is vacuous for a single block. To prove the formula, the kernel of a query graph consists exactly of potentials constant on each connected component, so its component partition must satisfy this condition; each component needs at least its vertex count minus one edges. Conversely, a spanning tree within every block of an admissible partition attains that count. Every pair of distinct prefix types is realizable by a read interval, so all these edges are available.
+
+### A fixed construction for alternating axes with arbitrary holds
+
+For alternating two-axis labels, known complements make the legal strings $0^t1^{k-t}$, $0\le t\le k$, and their nonzero differences are exactly the indicators of single contiguous run intervals $[a,b]$. Holds change the shape of the prefix tree, but leave this legal difference set unchanged.
+
+Label the root $0$, and for run $j$ label its newly attached vertex $j$. These are vertex labels and do not redefine the starting prefix type $v_j$ in the preceding section. Put
+
+$$
+p_j=\sum_{i<j}L_i\pmod2,\qquad 1\le j\le k+1.
+$$
+
+For the legal difference $\mathbf1_{[a,b]}$, the potential at new vertex $j$ is
+
+$$
+\phi_0=0,\qquad
+\phi_j=
+\begin{cases}
+0,&j<a,\\
+1+p_j+p_a,&a\le j\le b,\\
+p_{b+1}+p_a,&j>b.
+\end{cases}
+$$
+
+This follows term by term because the new vertex's prefix type is the active prefix plus $\mathbf e_j$, and every earlier run contributes its length parity. Order all $N=k+1$ vertices cyclically: root first, then, in increasing $j$, the vertices with $p_j=0$, then, in decreasing $j$, those with $p_j=1$. Every potential-one set above is a nonempty contiguous arc avoiding the root. If $p_{b+1}+p_a=0$, it is just the slice in the parity group $p_j=p_a$ restricted to $[a,b]$. If that value is $1$, all vertices $j>b$ form an arc across the join of the two parity groups, extended along the corresponding group by the slice of $[a,b]$ with $p_j=p_a$. The nonzero tree-edge derivative ensures that the arc is nonempty.
+
+Put $\ell=\lfloor N/2\rfloor$ and choose query edges between positions in this cyclic order as
+
+$$
+(i,i+\ell),\qquad 0\le i<\lceil N/2\rceil.
+$$
+
+These positions lie in $0,\ldots,N-1$, the edges cover every vertex, and each has circular distance $\ell$. The smaller side of any nontrivial contiguous arc cut has at most $\ell$ consecutive vertices and therefore cannot contain both endpoints of a chosen edge. Any vertex on that side has an incident edge, so at least one edge crosses the cut. Thus $\lceil N/2\rceil$ reads detect every nonzero legal difference, attaining the degree lower bound at $q=1$. For $q\ge2$, use the universal construction already proved, completing the fixed-budget formula for arbitrary holds.
+
+### The exact adaptive comparison budget without flips
+
+An alternating word has exactly $k+1$ legal threshold strings. Every deterministic noiseless adaptive binary decision tree has worst-case depth at least $\lceil\log_2(k+1)\rceil$. A singleton coarse-increment interval within run $j$, followed by the known bit complement, returns $y_j=\mathbf1_{\{t<j\}}$. Balanced binary search for the threshold $t$ therefore attains this depth, independently of the hold lengths.
+
+With marked erasures, repeat an erased comparison unchanged. Each erasure costs at most one additional read, giving the upper bound with $f$ added. For the lower bound, an adversary erases the first $f$ answers; stopping before then cannot distinguish all thresholds. The remaining binary decision tree must still distinguish $k+1$ thresholds, requiring at least another $\lceil\log_2(k+1)\rceil$ reads. Thus the addition is exact. Fixed queries, threshold support and permission to adapt jointly determine the distinction between the two budgets; no adaptive formula with flips is asserted here.
+
+### Transfer to finite height using a small set of witness cylinders
+
+The per-word noisy lower bound used just the $k+1$ singleton vertex cuts. For any coarse word, choose a pair of legal fine paths realizing the tree-edge derivative of each cut, using at most two phase cylinders per cut. Let $\lambda>0$ be the smallest Haar length of these selected half-open cylinder intervals. The preceding empty-arc lemma gives directly
+
+$$
+D_T\le\lambda
+\quad\Longrightarrow\quad
+R_T(C;e,f)=\left\lceil\frac{(k+1)q}{2}\right\rceil
+\quad(q\ge2),
+$$
+
+where $R_T$ requires recovery only on paths in the actual finite catalogue conditional on this same coarse word. Each selected witness occurs, preserving the lower bound, and the universal construction supplies the upper bound. Coverage of all remaining legal paths is unnecessary.
+
+For a three-axis cycle of $k\ge3$ runs without holds, with $0<r\le1/2$, there is an explicit choice
+
+$$
+\lambda=\frac16r^2(1-r)^{2k-4}.
+$$
+
+Take the preceding independent-set gauge, whose forbidden pair is $11$. In this gauge $00$ is exactly two third-axis choices; the inverse table gives the complete legal two-decision table
+
+$$
+\begin{array}{c|ccc}
+\text{neighboring gauge bits}&00&01&10\\ \hline
+\text{fine decisions}&TT&RT&TR
+\end{array}
+$$
+
+Here $R$ is a return and $T$ a third-axis choice. The empty independent set gives the all-zero string. For a singleton tree-edge derivative, pair the empty set with that singleton. For two adjacent tree edges, pair the two singleton independent sets. Without holds the prefix tree is a path, so these are exactly the two types of witness needed. Every selected history has at most two returns; all other edges give $TT$. Its cylinder length therefore satisfies
+
+$$
+\frac16r^a(1-r)^{2k-2-a}
+\ge\frac16r^2(1-r)^{2k-4},
+\qquad 0\le a\le2.
+$$
+
+The inequality follows from $r/(1-r)\le1$. For $k\ge3$, a selected interior-singleton history has exactly two returns, so the minimum length is indeed $\lambda$.
+
+For fixed $k,r$, sufficiently large $T$ meets this support condition. In the rare-return limit $r=r_T\to0$, $k=k_T\ge3$ and $k_Tr_T=O(1)$, the factor $(1-r_T)^{2k_T-4}$ is bounded below by a positive constant. The original $D_T=O(1/\log T)$ therefore makes
+
+$$
+r_T^2\log T\longrightarrow\infty
+$$
+
+a sufficient condition. This transfers the sharp budget for $q\ge2$: these witnesses do not imply occurrence of every catalogue path, and do not automatically transfer arbitrary-word noiseless minima or the alternating adaptive lower bound. Those require the corresponding legal-difference or threshold witnesses in the support. The empty word has no unknown orientations and costs zero in both models; the degenerate supports at $r=0,1$ remain subject to the preceding separate treatment.
+
+These budgets sharpen the condition for observation equivalence. In the fixed coherent gauge, interval-sign records attaining distance $q$ recover the fine-axis word within the specified noise budget. For a single target ordered product, the preceding target-parity criterion on the actual observation fiber still applies. Arithmetic enters only through the original frozen RH, Landau estimate and $D_T$ for support transfer; it changes neither the central sign identity nor the observation model.

@@ -4,6 +4,8 @@
 
 固定原生 $30^3$ 环怎样提供输入？明定的全分支受控投影模型在同一路径上给有限混合副本，分离模长与辐角后，在固定半径下界上每份相位误差 $\delta_\phi$ 的充分调用数为 $O(\delta_\phi^{-2})$。原有近纯坐标证书及其三次调用预算仍有效。另一条路线若另有保留共同参考的完整水平四元数载体，则任意圆周目标的角误差小于 $\varepsilon/2$，所需环数小于 $672/\varepsilon$，再用两个固定原生地址转换到相位态。两种制备的[完整证明与来源边界](appendix-g-fixed-loop-phase-production.md)单列成同一专题；原始端点、单个霍普夫射线、普通 READ 与经典 WRITE 各自保留其实际权限。数学推导标为 `ARGUED`，实际制备、参考与读出保留 `MODEL` 身份。
 
+校准或装置随历史复用时，[条件李评分与复用记忆](appendix-g-conditional-li-history.md)在同一评分上证明确定有限时域的漂移—鞅界，并用完整过程距离转移风险；实际条件校准和全记忆返回各有明确合同。
+
 ## 李系数与原生辨路亏额
 
 <a id="mirror-arc-qomega-route-li-deficit"></a>
@@ -693,6 +695,8 @@ K\ge\max\left(1,\left\lceil\frac{S_n^2}{4A^2g^2\beta^2}\right\rceil\right)
 $$
 
 即使含这些残余误差，均方误差也至多 $13\beta^2/16<\beta^2$。此处 $\xi_j\le g<1/2-g$，故两个端点仍有正概率。设 $N_{\max}=\max_jN_j$，一个充分乘积实施预算是 $d_{0,\ell}+d_{f,\ell}\le\zeta/(2N_{\max})$、$e_{\rm flag}+\nu_{\rm gate}+2d_P\le\zeta/(2N_{\max}Q_\phi)$；上式给 $d_\ell\le\zeta/N_{\max}$，再给所需联合界。取得这些实际证书仍须计费。
+
+[条件历史的完整论证](appendix-g-conditional-li-history.md#conditional-li-iid)保留此 iid 公式的原强度，并说明自适应漂移为何需要交叉项。
 
 **逐项计资源，而不把每份调用数当作全批费用。** 令 $\overline N=\sum_jw_jN_j$。每个选中批次恰耗 $N_J$ 份混合副本与 $N_J$ 次局部测量；每份的理想生产调用数为 $P(O)=m(O)M_\phi$，故精确生产调用总数为 $N_JP(O)$。由于 $J,O$ 独立，其期望为 $\overline N M_\phi\mathbb E_pm(O)\le\overline NQ_\phi$。$K$ 批的最坏上界为
 

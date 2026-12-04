@@ -470,6 +470,94 @@ Let $T$ shift an integer-indexed sequence by one site. This shift preserves the 
 
 For fixed coefficients, $2(1-\cos\theta)\le\theta^2$, so the error is at most a constant times $(n+1)^{-2}$. If the tests pass at every finite order, taking $n$ to infinity gives $S(z)\ge0$. The finite-order bound can be attained. Take $n=2$, $q=1$, $a_0=1$, and $a_{\pm1}=-1$. The three-band threshold above permits a side coefficient of modulus $1$. Both sides equal $-1$ at $z=1$. Under the convention $k(s)=\int f(p)e^{2\pi i ps}\,dp$, shifting $H$ to $H(s-jL)$ contributes the factor $e^{-2\pi i pjL}$. Thus $f(p)=|\widehat u(p)|^2 S(e^{-2\pi i pL})/\|u\|_2^2$. The tests at all orders give nonnegativity of this density. A stationary determinantal point process also requires $f\le1$ almost everywhere and the local trace-class condition. [Classical Toeplitz spectral bounds and limits, Gray, Section 4](https://ee.stanford.edu/~gray/toeplitz.pdf)
 
+The lag pairings of the normalized sine vector can be evaluated exactly. Write $\theta=\pi/(n+1)$. For $0\le j<n$ set
+
+$$
+\rho_{n,j}=\frac{(n-j)\cos(j\theta)+\sin((j+1)\theta)/\sin\theta}{n+1},
+\qquad
+E_{\mathrm{exact}}=2\sum_{j=1}^q(1-\rho_{n,j})|a_j|.
+$$
+
+::: {.theorem #thm-ou-appa-multiband-symbol-exact title="The multiband symbol bound with exact sine weights" lean="D5/S3/Analytic/MomentMinors/MultibandExactSine.symbol_lower_exact"}
+Use the generator, kernel, coefficients, and probes from [@thm-ou-appa-multiband-symbol-lower]. If $q<n$ and every real $n$-probe Gram matrix is positive semidefinite, then $S(z)\ge-E_{\mathrm{exact}}$ for every $|z|=1$.
+:::
+
+::: {.proof}
+Write each product of two sines as half a difference of cosines. Summing over the $n-j$ overlapping sites gives a constant term and an arithmetic progression of cosine arguments centered at $\pi$. Its sum gives half the numerator in $\rho_{n,j}$. At $j=0$ this calculation gives the unnormalized squared norm $(n+1)/2$. Normalizing therefore gives exactly $\rho_{n,j}$ for the lag pairing. Substitute these weights in the phase-modulated quadratic form and use $|a_j|$ to bound the loss from removing each weight. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-appa-multiband-exact-error title="Strict improvement for higher bands" lean="D5/S3/Analytic/MomentMinors/MultibandExactSine.exact_error_comparison"}
+For any complex coefficients and $0\le q<n$, let $E_{\mathrm{quad}}=2(1-\cos\theta)\sum_{j=1}^q j^2|a_j|$. Then $0\le E_{\mathrm{exact}}\le E_{\mathrm{quad}}$. The inequality is strict exactly when some $a_j$ with $2\le j\le q$ is nonzero.
+:::
+
+::: {.proof}
+Pad the normalized sine vector with zeros in a cycle of length $2n$. Its first displacement and the translate of that displacement differ at a padding boundary coordinate. The parallelogram identity gives a two-step displacement of norm strictly below twice the one-step norm. Applying the triangle inequality one step at a time preserves strictness for every lag $2\le j<n$. The first-lag pairing is $\cos\theta$, so both errors have the same first-band weight. Multiplication by the nonnegative coefficient moduli gives strictness exactly when a higher band is present. The full proof is checked by the Lean kernel.
+:::
+
+At $n=2$, $a_0=1$, and $a_{\pm1}=-1$, both bounds still equal $-1$ at $z=1$. For $q=0$ both errors vanish.
+
+At $n=3$ and $q=2$, the five-band criterion [@thm-ou-appa-five-band-triple-positivity] gives the full domain of feasible coefficients. The consecutive and doubled-gap probes together determine the best uniform lower bound.
+
+::: {.theorem #thm-ou-appa-five-band-sharp-symbol title="The sharp five-band symbol floor at three probes" lean="D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol.sharp_symbol_floor"}
+Fix a nonzero square-integrable generator and a band period $L>0$ satisfying the support condition above. Take coefficients with $a_0=1$, $a_{-j}=\overline{a_j}$, and $a_j=0$ for $|j|>2$. Suppose every real three-probe Gram matrix is positive semidefinite. With $r=1/\sqrt{2}$ and $s=\sqrt{(1-r)/2}$, every $|z|=1$ satisfies
+
+$$
+S(z)=1+2\operatorname{Re}(a_1z+a_2z^2)\ \ge\ 1-2(r+s).
+$$
+
+For the same generator and period, the coefficients $a_1=-s$ and $a_2=-r$ satisfy the three-probe condition and attain equality at $z=1$.
+:::
+
+::: {.proof}
+Put $x=a_1z$ and $y=a_2z^2$. The unit phase preserves $|x|$ and $|y-x^2|$, so the consecutive-probe constraint gives $|y-x^2|\le 1-|x|^2$. The identity $\operatorname{Re}(x^2)+|x|^2=2(\operatorname{Re}x)^2$ yields $\operatorname{Re}y\ge 2(\operatorname{Re}x)^2-1$. The doubled-gap probes also give $\operatorname{Re}y\ge -r$.
+
+If $\operatorname{Re}x\ge -s$, adding the two lower bounds suffices. If $p=-\operatorname{Re}x>s$, the consecutive probes raise the lower bound on $\operatorname{Re}y$ above $-r$ by $2(p-s)(p+s)$. Since $s\ge 1/4$, this gain covers the shortfall $p-s$. The real attaining coefficients make the consecutive and doubled-gap constraints equalities. The mixed-gap constraint is $s^2+r^2\le 1$. The full proof is checked by the Lean kernel.
+:::
+
+The sharp floor at three probes is negative. A stationary determinantal point process also requires the full spectral occupation to lie in $[0,1]$ almost everywhere and the local trace-class condition.
+
+At four probes the consecutive and doubled-gap constraints still control the optimal value. A symmetric vector reads the joint restriction on the two bands in the consecutive section, and the mixed patterns must admit the same attaining coefficients.
+
+::: {.theorem #thm-ou-appa-five-band-four-probe-sharp-symbol title="The sharp five-band symbol floor at four probes" lean="D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol.sharp_four_probe_symbol_floor"}
+Fix a nonzero complex square-integrable generator and a band period $L>0$ satisfying the support condition above. Take coefficients with $a_0=1$, $a_{-j}=\overline{a_j}$, and $a_j=0$ for $|j|>2$. Suppose every real four-probe Gram matrix is positive semidefinite. Set
+
+$$
+r=\frac{\sqrt{5}-1}{2},\qquad m=\frac{\sqrt{5+4r}-1}{2}.
+$$
+
+For every $|z|=1$, $S(z)=1+2\operatorname{Re}(a_1z+a_2z^2)\ge 1-2m$. For the same generator and period, the coefficients $a_1=-(m-r)$ and $a_2=-r$ satisfy the four-probe condition and attain equality at $z=1$.
+:::
+
+::: {.proof}
+Write $x=\operatorname{Re}(a_1z)$ and $y=\operatorname{Re}(a_2z^2)$. In the consecutive section, modulating $(p,1,1,p)$ by the unit phase gives the quadratic-form inequality $p^2+1+(2p+1)x+2py\ge0$. The doubled-gap section retains only the second band. The same test with $p=r$ and $r^2+r=1$ gives $y\ge-r$. With $p=-(x+y)$ in the consecutive inequality, this gives $p^2+p\le1+r=m^2+m$, hence $p\le m$.
+
+For attainment, the bounded lattice reduction leaves the 27 gap patterns in $\{1,2,3\}^3$. Each candidate section has the form $I-A$ with $A$ symmetric and entrywise nonnegative. A strictly positive weight vector $v$ with $Av\le v$ gives positivity by applying $2ab\le a^2+b^2$ to the scaled variables. The consecutive and doubled-gap sections use $(m,1,1,m)$ and $(r,1,1,r)$, respectively. Integer weights certify the remaining patterns even with the entries in the first and second bands bounded above by $1/4$ and $5/8$. The full proof is checked by the Lean kernel.
+:::
+
+The sharp floor remains negative. A stationary determinantal point process requires the full spectral occupation to lie in $[0,1]$ almost everywhere and the local trace-class condition.
+
+**Five probes.** The next probe changes both the optimal coefficients and the positive weight vector in the consecutive section.
+
+::: {.theorem #thm-ou-appa-five-band-five-probe-sharp-symbol title="The sharp five-band symbol floor at five probes" lean="D5/S3/Analytic/MomentMinors/FiveBandFiveProbeSharpSymbol.sharp_five_probe_symbol_floor"}
+Under the same generator, support, and coefficient hypotheses, suppose every real five-probe Gram matrix is positive semidefinite. Set
+
+$$
+r=\frac{1}{\sqrt{3}},\qquad
+p=\frac{1+2r}{2(1+r)},\qquad
+x=\sqrt{\frac{(p-r)(1-r)}{p+1}}.
+$$
+
+Then $S(z)\ge 1-2(x+r)$ for every $|z|=1$. For each fixed generator and period, the coefficients $a_1=-x$ and $a_2=-r$ pass the five-probe tests and attain equality at $z=1$.
+:::
+
+::: {.proof}
+Write $X=\operatorname{Re}(a_1z)$, $Y=\operatorname{Re}(a_2z^2)$, and $q=\sqrt{p+1}/2$. At the doubled sites, test the vector $(r,1,2r,1,r)$ modulated by $z^2$. Only the second band contributes off the diagonal. Dividing the quadratic form by two gives $2+6rY\ge0$, hence $Y+r\ge0$. At the consecutive sites, test $(p,q,1,q,p)$ modulated by $z$. Half of this quadratic form vanishes at $(X,Y)=(-x,-r)$, the values at the attaining coefficients and $z=1$. Thus its nonnegativity gives $A(X+x)+B(Y+r)\ge0$, where $A=2q(p+1)$ and $B=2p+q^2$. Since $A\ge B$ and $A>0$, the two tests imply $X+Y\ge-(x+r)$.
+
+For attainment, the same vectors give exact weighted row equalities in their respective sections. In the reduction to gaps in $\{1,2,3\}$, retain every unit gap that belongs to a pair of consecutive unit gaps and set every other gap to two. Because $x\le r$, this only increases the entries of the nonnegative matrix subtracted from the identity. Up to reversing the sites, the resulting mixed sections have gap words $(1,1,1,2)$, $(1,1,2,2)$, and $(2,1,1,2)$. Their positive row weights are $(5,7,6,8,5)$, $(7,3,11,10,6)$, and $(3,5,2,5,3)$, respectively. The row inequalities hold using the upper bounds $x\le 1/6$ and $r\le 7/12$. Entrywise comparison extends these inequalities to every original gap word. The full proof is checked by the Lean kernel.
+:::
+
+The five-probe bound is still negative. A stationary determinantal point process requires spectral occupation in $[0,1]$ almost everywhere and local trace class.
+
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
 ## Four clicks distinguish short-window models with identical pair statistics {#ou-homometric-four-click-window}
