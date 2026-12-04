@@ -45,13 +45,11 @@ def ray_screen(depth, window, modulus):
 
     gcd_cap = min(modulus, isqrt((64**window - 1) * modulus))
     upper = Fraction(0)
-    for i, first in enumerate(primorials):
-        if first > gcd_cap:
-            break
-        # For first <= gcd(q,n) < next primorial, lcm(q,n) <= product_cap / first.
-        last = bisect_right(primorials, product_cap // first) - 1
-        upper = max(upper, euler_products[i] * euler_products[last])
-    upper /= euler_products[support_index]
+    if gcd_cap:
+        # Increasing the first primorial loses at most one, larger, prime at the other end.
+        first = bisect_right(primorials, gcd_cap) - 1
+        last = bisect_right(primorials, product_cap // primorials[first]) - 1
+        upper = euler_products[first] * euler_products[last] / euler_products[support_index]
     lower, _ = seeds["ruler_enclosure"](6 * depth, 16 + 2 * depth.bit_length())
     return {"status": "excluded" if upper < lower else "unresolved", "gcd_cap": gcd_cap,
             "euler_upper": str(upper), "ruler_lower": str(lower)}

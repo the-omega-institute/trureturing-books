@@ -123,6 +123,10 @@ $$
 
 剩余补全满足 $\gcd(q,n)\le\sqrt{nZ}$。将 $q$ 和 $n$ 的奇素因子按最大公因数与最小公倍数重组，就能用奇素数连乘表给这些地址的 $2\sigma(\operatorname{odd}q)/\operatorname{odd}q$ 算出统一有理上界。若上界低于 $e^\gamma\ln(s\ln64)$，每个剩余地址的所有允许零门端点都有正余量。例如在 $64$ 帧中读到前 $43$ 帧全零，末 $21$ 帧缺失，此上界小于 $9.944$，参考值大于 $9.945$，连分数也排除了公因子较大的补全。这个几何胞内 $2^{126}$ 个细胞的每条零门射线都由此排除。若仍留一个地址，它的严格负证书须给出具体端点及其余量的严格负上界。任意量子输入态都可使用同一算术核验，输入态决定观测到该胞的概率。[有限筛查、可运行算例与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410182186)
 
+这个筛法自身最少要保留多少帧，也与整层射线的最低余量有关。记这个帧数为 $J_s$，$Y=s\ln64$，$C=e^\gamma$，令 $M_s$ 为本层最大的奇部饱和得分 $2\sigma(\operatorname{odd}q)/\operatorname{odd}q$。以 [@conj-riemann-hypothesis] 的经典 RH 声明代入 Nicolas 的两个二阶公式，筛选阈值和层余量中的零点振荡相消，得到
+$$\left(\frac{J_s\ln64}{2Y^{3/4}}\right)^2+\frac{\sqrt Y(C\ln Y-M_s)}{C}\longrightarrow 2\sqrt2.$$
+这给出两种读数的共同尺度。第一项来自缺帧时对所有小公因子补全的严格排除，第二项由零门射线在整层所能逼近的极值确定。[两种读数与消去振荡的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410310237)
+
 **一次方向测量怎样计数？** 若读到深度 $t$ 的胞 $w$，记其八分体面积占比为 $a_w$。当且仅当其地址通过 $D(n)>b_t$ 时读出 $1/a_w$，其余读出零。最大混合态以概率 $a_w$ 命中该胞，故条件于八分体的期望恰等于通过的地址数 $K_t$。令 $N_t$ 为本层严格负原始地址数，$S_t$ 为本层零门射线上存在非正余量的起点数，则 $K_t\le N_t\le S_t$。若 RH 失败，三者有同一增长指数。对 $V_t=K_t,N_t,S_t$ 都有
 $$
 \limsup_{t\to\infty}\frac{\ln(1+\ln(1+V_t))}{\ln t}=\frac{1+\Theta}{2}.
