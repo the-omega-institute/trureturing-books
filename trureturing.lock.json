@@ -15994,6 +15994,31 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/OctantLaunchLabelCollision.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantLaunchLabelCollision",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantLaunchLabelCollision.result",
+      "kind": "theorem",
+      "statement_id": "sha256:568f656f2b2fab547071470695517ed2bb1b044038d8bf381bb2bd8033fbe8ef",
+      "line": 54,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantLaunchSlopeBinaryObstruction.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantLaunchSlopeBinaryObstruction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantLaunchSlopeBinaryObstruction.result",
+      "kind": "theorem",
+      "statement_id": "sha256:11395fa356b85e1be733e7694575f250392fadab8071fb8af0f3d1681e7b83b5",
+      "line": 34,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap.every_budget": {
       "module": "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap",
       "name": "D5.S3.Geometry.UnitQuaternions.OctantThirdCornerOverlap.every_budget",
