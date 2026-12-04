@@ -3073,6 +3073,113 @@ def verify_native_address_controls(labels, prime_bins):
     report_prime(prime_bins)
 
 
+def verify_rational_window():
+    """Read a rational S arc and a fixed Chebyshev window on the same register."""
+    from bisect import bisect_left
+    from fractions import Fraction
+    from flint import acb
+
+    span = 4096
+    denominator = 16384
+    step = Fraction(denominator + 1, denominator)
+    ratio = arb(step.numerator) / step.denominator
+    parity = [(-1) ** j.bit_count() for j in range(span)]
+    assert 2 + 2 * sum(a != b for a, b in zip(parity, parity[1:])) == 5462
+
+    def decimal(value):
+        return arb(value.numerator) / value.denominator
+
+    def gate(word, q):
+        left = (1, *(2 * (digit // 2) - 1 for digit in word))
+        right = (1, *(1 - 2 * (digit % 2) for digit in word))
+        return hamilton(hamilton(left, q), right)
+
+    inverse = 1 / step
+    a, b = (step + inverse)/2, (step - inverse)/2
+    assert a*a - b*b == 1
+    complement = [Fraction(k, step.numerator) for k in (128, 128, 1)]
+    assert sum(v*v for v in complement) == 1 - inverse**2
+    for j in (0, 1, 2, 3, 16, 64, 512, 4096):
+        g = step**j
+        height, radius = (g-1/g)/2, (g+1/g)/2
+        assert a*height+b*radius == (g*step-1/(g*step))/2
+        assert b*height+a*radius == (g*step+1/(g*step))/2
+        # Integer homogeneous coordinates avoid repeated gcds on large fractions.
+        top, bottom = g.numerator, g.denominator
+        ray = (top*top-bottom*bottom, 0, top*top+bottom*bottom, 2*top*bottom)
+        norm = sum(v*v for v in ray)
+        def read(word):
+            first = gate(word, gate((0,0,0), ray))
+            second = gate((0,0,0), gate(word, ray))
+            return Fraction(sum(x*y for x,y in zip(first,second)), 256*norm)
+        u = (1 + read((3,0,0)))/2
+        y = -read((2,1,0))/2
+        sine, cosine = read((2,0,1)), read((0,2,1))
+        assert (1+sine)/cosine == g and (u-Fraction(1,4))**2+y*y == Fraction(1,16)
+        assert u == Fraction(ray[0]**2, norm) and y == Fraction(ray[0]*ray[3], norm)
+        joint = (1+1/g**2)**2/4
+        if j in (0,1,4096):
+            speed = 1/(2*radius)
+            print('S-arc step', j, 'scale', decimal(g).str(14), 'port', decimal(u).str(14),
+                  'ordinate', decimal(y).str(14), 'joint pass', decimal(joint).str(14),
+                  'arclength per log scale', decimal(speed).str(14))
+
+    def kernel(s):
+        z = (s*ratio.log()).exp()
+        value = z - 1
+        for _ in range(12):
+            value *= 1 - z
+            z *= z
+        return value
+
+    with ctx.workprec(384):
+        main = kernel(arb(1))
+        floor = abs(kernel(acb(arb(1)/2)))
+        print('center coefficient', main.str(14), 'sharp critical-line multiplier floor', floor.str(15))
+        for index in (1,10,100,1000):
+            zero = acb.zeta_zeros(index,1)[0]
+            gain = abs(kernel(zero))
+            assert gain > floor > 0
+            print('zero', index, 'absolute multiplier', gain.str(14))
+
+    def read_bins(x, endpoints, prime_flags):
+        masses = [arb(0) for _ in parity]
+        for prime, is_prime in enumerate(prime_flags):
+            if not is_prime:
+                continue
+            power = prime
+            while power <= endpoints[-1]:
+                if power > x:
+                    slot = bisect_left(endpoints, power) - 1
+                    masses[slot] += arb(prime).log()
+                power *= prime
+        total = sum(masses, arb(0))
+        raw = sum((h*y for h,y in zip(parity,masses)), arb(0))
+        assert abs(raw) <= total
+        return total, raw, sum(not mass.is_zero() for mass in masses)
+
+    for x in (4096,65536,1048576):
+        # floor(x (16385/16384)^j) by integer multiplication and binary shifts.
+        endpoints = [x]
+        numerator = x
+        for j in range(1, span+1):
+            numerator *= step.numerator
+            endpoints.append(numerator >> (14*j))
+        flags = prime_table(endpoints[-1])
+        total, raw, occupied = read_bins(x, endpoints, flags)
+        print('multiplicative window', x, 'last integer', endpoints[-1], 'occupied', occupied,
+              'total', total.str(12), 'raw', raw.str(12), 'contrast', (raw/total).str(12))
+        if x == 4096:
+            linear = [x*(denominator+j)//denominator for j in range(span+1)]
+            lt, lr, _ = read_bins(x, linear, flags)
+            print('linearized window', x, 'last integer', linear[-1], 'raw', lr.str(12),
+                  'contrast', (lr/lt).str(12))
+    defect = ratio**span - 1 - arb(span)/denominator
+    lower = arb(span*(span-1))/(2*denominator**2)
+    assert lower < defect < lower*(arb(span)/denominator).exp()
+    print('window endpoint truncation', defect.str(14))
+
+
 def verify_coherent_order(walsh):
     """Compare the two gate orders with an explicit phase reference."""
     from flint import arb_mat
@@ -3300,6 +3407,7 @@ def verify_coherent_order(walsh):
             print('cross-state calibrated fidelity',calibrated.str(12))
 
     report(hamilton,walsh,prime_table,comparison)
+    verify_rational_window()
     keys=[classify(l,r) for l,r in labels(hamilton)]
     basis={(i,j): entry(hamilton,i,j) for i in range(1,4) for j in range(1,4)}
     bridge(hamilton,keys,basis,prime_table)

@@ -15604,6 +15604,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport",
+      "name": "D5.S3.Geometry.UnitQuaternions.NativeEightLoopTransport.result",
+      "kind": "theorem",
+      "statement_id": "sha256:b172435f8d96cf30eb92273d861e6eb4687a2d7485374c987cc30142b0a51268",
+      "line": 230,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.word_correctness": {
+      "module": "D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport",
+      "name": "D5.S3.Geometry.UnitQuaternions.NativeEightLoopTransport.word_correctness",
+      "kind": "theorem",
+      "statement_id": "sha256:b172435f8d96cf30eb92273d861e6eb4687a2d7485374c987cc30142b0a51268",
+      "line": 210,
+      "signature": "theorem word_correctness (word : List Bool) : NativeWalk p p (wordEdges word) ∧ (wordEdges word).length = 8 * word.length ∧ signedSpin (wordEdges word) = H ^ word.length ∧ cyclicRightTurns (wordEdges word) = word.length + word.count true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin.pair_blind": {
       "module": "D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin",
       "name": "D5.S3.Geometry.UnitQuaternions.NativeQuarticMargin.pair_blind",

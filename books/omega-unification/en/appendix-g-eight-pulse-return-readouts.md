@@ -226,3 +226,37 @@ $$
 An orientation-preserving orthogonal transformation preserves $P$. With known handedness, this scalar gives $a=(P/(96m)+4m)/13$ and hence the turn count $2m-a$. If the frame may also be reflected, $P$ can change sign while $N,|P|$ remain invariant. Two distinct counts $a,a'$ with equal $N$ must satisfy $a+a'=23m/30$. Equal $|P|$ instead requires $a+a'=8m/13$. For $m>0$ both cannot hold at once. The two scalars therefore identify every count even under an arbitrary change of orthonormal frame. At $m=63$ the first right-hand side is nonintegral, so the squared area norm alone suffices. The readout uses the whole path on the three-sphere embedded in Euclidean four-space, with a consistent frame along that path.
 
 For fixed positive length $m$, subtraction factors as $N_m(a)-N_m(a')=64(a-a')[30(a+a')-23m]$. Distinct counts have equal squared norms precisely if $a+a'=23m/30$. A collision therefore occurs precisely at $m=30k$ for a positive integer $k$. The complete list of unordered collision pairs is $\{a,23k-a\}$ for integers $0\le a<23k/2$, and both entries lie in $[0,m]$.
+
+<a id="mirror-arc-eight-pulse-frozen-transport"></a>
+
+Use the integer coordinates of the [eight-edge loops](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word). The base $p=(-2,4,4,0)$ is given in units of one sixth. Each valid edge comes from the specified bilateral gate, with squared endpoint norms $36$ and adjacent dot product $24$. Each normalized signed spin factor acts on the left in chronological order. The last-to-first join contributes to the cyclic right-turn count, and the empty walk has count zero.
+
+::: {.theorem #thm-ou-eight-loop-native-word title="Arbitrary concatenations of the two native eight-edge loops" lean="D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.word_correctness"}
+For every finite Boolean word $w$, replace its false and true letters by the prescribed loops $A,B$, respectively. The resulting edge list is a native walk from $p$ back to $p$ with $8|w|$ edges, signed transport $H^{|w|}$ and cyclic right-turn count $|w|+\#\{i:w_i=\mathrm{true}\}$, where $H=(137,51,13,-31)/150$.
+:::
+
+::: proof
+Check the eight edges and the signed product for each of $A$ and $B$. Both blocks run from $p$ to $p$ and have product $H$. They share their first and last edges, so the turn entering an appended block agrees with the initial turn in its cyclic count. Induction on word length adds eight edges and one factor of $H$ per block. The count increases by one for $A$ and two for $B$. The empty word has product $1$ and count zero. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-eight-loop-transport-counterexample title="Equal edge counts and signed transport with different cyclic right-turn counts" lean="D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.result"}
+There exist two closed native walks at the same signed base vertex with equal edge counts and equal signed transport but different cyclic right-turn counts.
+:::
+
+::: proof
+Apply the preceding theorem to the one-letter words $[\mathrm{false}]$ and $[\mathrm{true}]$. Both native loops have the same base vertex, eight edges and signed transport $H$. Their cyclic right-turn counts are $1$ and $2$, so the edge count and signed transport together cannot determine that count. The full proof is checked by the Lean kernel.
+:::
+
+The one-letter words give eight-edge witnesses with one and two turns. Converting edge count to a clock duration in the constant-speed arc model or assigning coherent amplitudes to paths requires additional timing and readout rules.
+
+<a id="mirror-arc-eight-pulse-angle-clock"></a>
+
+**Does an additional right turn necessarily delay a spherical clock?** `MODEL / ARGUED` Follow the [two native eight-edge loops](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word) at unit speed on each short arc of the round unit sphere. Every edge has length $\theta=\arccos(2/3)$. At each join, including the closing seam, dwell for $f(\alpha)\ge0$, where $\alpha$ is the angle from the incoming to the outgoing forward tangent. Three successive integer vertices $x,y,z$ have norm $6$ and adjacent dot product $24$. Projecting the directions onto the tangent space at $y$ and normalizing gives $\cos\alpha=(16-x\cdot z)/20$. In traversal order, the values of $5\cos\alpha$ are $(-3,-2,4,0,-2,3,1,-4)$ for loop $A$ and $(-3,4,-2,0,4,0,1,-4)$ for loop $B$.
+
+Cancel the common entries. The remaining cosines are $-2/5,3/5$ in $A$ and $0,4/5$ in $B$. Write $\alpha_c=\arccos c$. The total time difference is
+
+$$
+T_A-T_B=f(\alpha_{-2/5})-f(\alpha_0)+f(\alpha_{3/5})-f(\alpha_{4/5}).
+$$
+
+A constant dwell yields equal arrival times. For any nondecreasing angular dwell both differences are nonnegative. The arrivals coincide precisely when $f$ is constant on each of $[\alpha_0,\alpha_{-2/5}]$ and $[\alpha_{4/5},\alpha_{3/5}]$. For $f(\alpha)=\alpha$, loop $A$, with one right turn, takes about $0.695311$ time units longer than loop $B$, with two right turns. A detector that charges $\tau>0$ only at an exact right turn instead makes $B$ take $\tau$ longer. These two calibrated instruments give opposite arrival orders. Both letters share their first and last edges, so dwell and flight times add letter by letter in every concatenation of complete loops.
