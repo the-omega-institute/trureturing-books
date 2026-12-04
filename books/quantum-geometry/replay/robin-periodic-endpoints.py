@@ -4,6 +4,7 @@ Run this file with Python 3 to replay the uniform two-frame-period example.
 exceptional_depths(prefix, period) accepts base-64 digits in reading order.
 """
 
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 from runpy import run_path
@@ -85,7 +86,9 @@ def main():
     for depth in range(6, 18):
         start = 64**depth
         assert endpoint_index(start, depth) == endpoint_index(2 * start - 1, depth) == 1
-    assert exceptional_depths([], [0, 0]) == [1, 2, 3, 4, 5]
+    outcomes = Counter(tuple(exceptional_depths([], divmod(word, 64))) for word in range(4096))
+    assert outcomes == {(1, 2, 3, 4, 5): 2312, (1, 2, 3, 4): 1784}
+    print("2312 cycles abstain at depths 1 to 5, and 1784 abstain at depths 1 to 4.")
     print("All 4096 two-digit cycles are decided from depth 6. The zero cycle needs depth 6.")
     print("The single digit [31] with tail [63] gives the same rational limit")
     print("as [32] with tail [0]. Each expansion is replayed using its own digits:")
