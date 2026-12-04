@@ -731,6 +731,14 @@ $$
 
 ### B.2.2 Theta 链：首步 Gram、整体体积与最弱方向 {#sec-ou-appb-theta-chain-volume}
 
+**高斯标记包的绝对范数（`MODEL`）。** 取 $\mathbb Q(i)$ 上标准定号的 $U(1)$ 与 $U(3)$，将高斯格正包的混合坐标移到第二位，实处用 $L^2$ 单位化的 $t_2e^{-\pi\|t\|^2}$，有限处也取单位向量。固定紧子群补偿和商测度。参考作用在无穷处取权重一，在 $2$ 处取高斯单位剩余类特征的逆，奇素数处的极大紧子群固定真空。源特征抵消紧子群作用，Petersson 范数为一。有理点用计数测度，记 $V=\operatorname{vol}([U(3)])\operatorname{vol}(K)$，其中 $K$ 是源群各处极大紧子群之积。源紧商的体积为 $\operatorname{vol}(K)/4$。求标记向量的紧周期并取矩阵系数平均，得范数平方 $N$ 的区间 $0.848243130873<N/V<0.848243130874$（`NUM`）。[高斯格的归一化读数](appendix-b-hecke-frontier.md#ou-aux-theta-mixed-gram)
+
+固定这份紧子群补偿。假设相对于参考伸缩的分裂处标量取自高斯范数一环面的自守酉特征，且它在无穷处、奇素数处的极大紧子群和模 $64$ 同余于 $1$ 的二进范数一单位上均平凡。二进范数一单位模 $64$ 后再商去高斯单位，得到由 $g=(-3+4i)/5$ 生成的 $16$ 阶循环群。对每个分裂素数 $p=a^2+b^2$（$a$ 奇、$b$ 偶），以 $q_p=(a+ib)/(a-ib)$ 定向分裂赋值，记 $q_p\equiv g^{\ell_p}\pmod{64}$。由特征在有理点上平凡，分裂标量只能取 $\nu_p=e^{-2\pi i j\ell_p/16}$，所有 $p$ 共用一个 $j\in\{0,\ldots,15\}$（`ARGUED`）。
+
+令 $r_p=p^{-3/2}$。分裂处的真空配对在赋值 $k$ 上为 $r_p^{|k|}$，对各赋值求和得到因子 $(1-r_p^2)/|1-r_pq_p\nu_p|^2$。对不超过 $65537$ 的 $3258$ 个分裂素数作向外舍入的有理区间乘积，再计入整个尾积的界 $[374/375,375/374]$。十六个候选归一化范数平方与紧周期区间的距离全都超过 $9/10000$，最接近的候选落在 $(0.849967,0.854520)$（`NUM`）。若要用 Rallis 公式识别两边，须给出相容的整体 Weil 数据与自守分裂特征，沿用同一测度及局部配对，并核对 $2\cdot1<3$、`IsClean` 与源形式快速衰减。区间差排除了在这些识别条件下采用该类特征。若变动紧子群作用，则须重新计算源特征的补偿。[@thm-ou-ch03-rallis-bridge] · [紧周期、剩余类与有理区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272125824)
+
+在标量 Gram 模型中，若两项测量具有共同的绝对校准，互补投影的质量为 $N(1+Z)/2$ 与 $N(1-Z)/2$，相加即得与方位无关的 $N$。若每种模型的总质量报告的绝对误差小于 $9V/20000$，紧周期的报告区间与十六种乘积各自的报告区间都分开。区间乘积的舍入与无限尾项已计入范数差界。
+
 单次提升的 Gram 配对可以因局部对称性而消失。以二进高斯格 $L=\mathbb Z_2[i]^3$ 为例，令 $K_j$ 为模 $(1+i)^j$ 的主同余子群，并在 $K_2/K_3$ 上记 $A=(g-I)/2\bmod(1+i)$。在前两个坐标上取酉变换 $(z_1,z_2)\mapsto((1-2i)z_1-2z_2,\,2z_1+(1+2i)z_2)/3$，固定第三个坐标。它属于 $K_2$，所得 $A$ 仅在 $A_{12}=A_{21}=1$ 处非零。在格模型的回拉作用下，八条 $K_3$ 不变陪集线均受它以 $+1$ 作用。特征 $\chi(g)=(-1)^{A_{11}+A_{12}}$ 在此取 $-1$。因此，若 theta 提升为 $K_3$ 不变并与这一局部 Weil 作用相容，其 $\chi$ 投影的 Petersson 范数为零。在 Rallis 公式的假设下，将投影提升与原提升的配对代入该公式便可计算这个范数平方。紧凑证明把提升与回落排成三角形，加权方块交换律让长链的 Gram 计算递归到各行首步，归一化代价则由同一个分级谓词记录。 [第三章 §3.1.1 的 Rallis 公式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) · [二进高斯格算例的手工推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265063481)
 
 ::: {.theorem #thm-ou-appb-theta-chain-gram title="加权三角链的首步 Gram 因子化" lean="D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.inner_weightedChain_eq D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.eq_zero_of_weightedChain"}
