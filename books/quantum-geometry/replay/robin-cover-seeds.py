@@ -4,12 +4,13 @@ Run python3 robin-cover-seeds.py 64 for the support bound, or append
 --exhaustive to visit every integer with nonincreasing prime exponents.
 Use --ray-bound 1/12 to certify a margin for all rays starting at depths 3..64.
 Run python3 robin-cover-seeds.py 64 --ray-minimum to certify their unique minimum.
+Use --zero-cutoff for a safe number of common zero frames at the given depth.
 All threshold and divisor-ratio comparisons use rational arithmetic.
 """
 
 import argparse
 from fractions import Fraction
-from math import isqrt
+from math import floor, isqrt
 from pathlib import Path
 from runpy import run_path
 
@@ -122,6 +123,33 @@ def ray_bound(depth, requested, exhaustive):
     return worst > requested
 
 
+def zero_cutoff(depth, exhaustive=False):
+    """Enclose exp(M_s/C)/ln(64) and return a safe additional frame count."""
+    _, _, odd_max, _ = scan(2 * 64**depth - 1, exhaustive=exhaustive, odd_only=True)
+    maximum = 2 * odd_max
+    bits = 32
+    while True:
+        c_lo, c_hi = intervals["robin_constant"](bits)
+        h_lo, h_hi = intervals["log_bounds"](Fraction(64), bits)
+        x_lo, x_hi = intervals["dyadic_enclosure"](maximum / c_hi, maximum / c_lo, bits)
+        term_lo = term_hi = sum_lo = sum_hi = Fraction(1)
+        order = 0
+        while True:
+            order += 1
+            term_lo *= x_lo / order
+            term_hi *= x_hi / order
+            sum_lo += term_lo
+            sum_hi += term_hi
+            # After the first omitted term all successive ratios are at most 1/2.
+            tail = 2 * term_hi * x_hi / (order + 1)
+            if 2 * x_hi <= order + 2 and tail < Fraction(1, 1 << bits):
+                break
+        lo, hi = intervals["dyadic_enclosure"](sum_lo / h_hi, (sum_hi + tail) / h_lo, bits)
+        if hi - lo < Fraction(1, 4):
+            return lo, hi, max(0, floor(hi) + 1 - depth)
+        bits *= 2
+
+
 def ray_minimum(exhaustive=False):
     """Certify the minimum over 3 <= t <= 64 and every zero extension k >= 0."""
     bits = 64
@@ -173,11 +201,17 @@ def main():
     parser.add_argument("--exhaustive", action="store_true", help="visit every normal form")
     rays = parser.add_mutually_exclusive_group()
     rays.add_argument("--ray-bound", type=Fraction, help="verify a rational all-ray margin")
+    rays.add_argument("--zero-cutoff", action="store_true",
+                      help="certify a common zero suffix after which all rays are positive")
     rays.add_argument("--ray-minimum", action="store_true",
                       help="certify the unique minimum for starting depths 3..64")
     args = parser.parse_args()
     if args.depth < 3:
         parser.error("depth must be at least 3")
+    if args.zero_cutoff:
+        lo, hi, cutoff = zero_cutoff(args.depth, args.exhaustive)
+        print(f"depth={args.depth}  transition_enclosure=[{lo}, {hi}]  safe_zero_frames={cutoff}")
+        return
     if args.ray_minimum:
         if args.depth != 64:
             parser.error("the minimum certificate covers starting depths 3..64")
