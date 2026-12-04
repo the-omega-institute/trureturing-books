@@ -372,7 +372,15 @@ $$
 $$
 M(a,b,q)=\frac{a^2M(a,q)-b^2M(b,q)}{a^2-b^2}.
 $$
-右侧两个较短间距族都保留 $q$。由于坐标置换保持原乘积，只要平方间距存在不同值，就可选取一对递推。每次减少一个间距，直至使用等幅值公式。例如 $M(1,2,1)=[M(1,1)-4M(2,1)]/(1-4)=47/18$。这些公式用于零深度一阶系数的求值。统一的单纯形表示仍有待形式化。[两点递推](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair) · [形式化问题](https://github.com/the-omega-institute/trureturing/issues/39509)
+右侧两个较短间距族都保留 $q$。由于坐标置换保持原乘积，只要平方间距存在不同值，就可选取一对递推。每次减少一个间距，直至使用等幅值公式。例如 $M(1,2,1)=[M(1,1)-4M(2,1)]/(1-4)=47/18$。这些公式用于零深度一阶系数的求值。[两点递推](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair)
+
+**覆盖节点重合的单纯形公式。** 令 $d=L-1$，$w_0,\ldots,w_d$ 为概率单纯形的重心坐标，$dw$ 为前 $d$ 个坐标的勒贝格体积，总质量为 $1/d!$。取 $f(t)=\max(t,0)^{d+1/2}$，则
+
+$$
+M(p)=\int_{\Delta_d} f^{(d)}\!\left(\sum_i w_i p_i^2\right)\,dw.
+$$
+
+对于 $t\ge0$，$f^{(d)}(t)=2\Gamma(d+3/2)\sqrt{t}/\sqrt{\pi}$，零点也满足该式。证明先把有理乘积写为独立单位指数变量的加权和的拉普拉斯变换，再对积分中出现的差量求半阶矩。径向换元将这个矩分成伽马矩与单纯形平均。节点可以任意重合或取零。$L=1$ 时单纯形积分在唯一节点求值。将所得 $M(p)$ 乘以上文的 $2\binom{n+L-1}{L}$，即得零求值深度的一阶项。 [单纯形公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral) · [de Boor，式 (52)](https://arxiv.org/pdf/math/0502036v1)
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$

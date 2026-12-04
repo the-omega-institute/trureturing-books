@@ -374,7 +374,15 @@ For a pair $a,b$ with $a^2\ne b^2$, let $q$ denote all remaining coordinates. Th
 $$
 M(a,b,q)=\frac{a^2M(a,q)-b^2M(b,q)}{a^2-b^2}.
 $$
-Both smaller masses retain $q$. Permuting the coordinates preserves the original product, so an unequal pair can be chosen whenever the squared gaps are not all equal. Each step reduces the number of gaps, and the equal-magnitude formula supplies the terminal cases. For example, $M(1,2,1)=[M(1,1)-4M(2,1)]/(1-4)=47/18$. These formulas evaluate the first-order coefficient at zero depth. The uniform simplex representation of the mass remains open for formalization. [Pair reduction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair) · [Formalization question](https://github.com/the-omega-institute/trureturing/issues/39509)
+Both smaller masses retain $q$. Permuting the coordinates preserves the original product, so an unequal pair can be chosen whenever the squared gaps are not all equal. Each step reduces the number of gaps, and the equal-magnitude formula supplies the terminal cases. For example, $M(1,2,1)=[M(1,1)-4M(2,1)]/(1-4)=47/18$. These formulas evaluate the first-order coefficient at zero depth. [Pair reduction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair)
+
+**A simplex formula that includes coalescing knots.** Put $d=L-1$ and let $w_0,\ldots,w_d$ be the barycentric coordinates on the probability simplex. Use Lebesgue volume $dw$ in the first $d$ coordinates, with total mass $1/d!$. For $f(t)=\max(t,0)^{d+1/2}$ the mass is
+
+$$
+M(p)=\int_{\Delta_d} f^{(d)}\!\left(\sum_i w_i p_i^2\right)\,dw.
+$$
+
+For $t\ge0$, the derivative is $f^{(d)}(t)=2\Gamma(d+3/2)\sqrt{t}/\sqrt{\pi}$, including at zero. The rational product is the Laplace transform of a weighted sum of independent rate-one exponentials. Integrating the deficit gives a square-root moment, and the radial change of variables separates it into a Gamma moment and a simplex average. The squared knots may coincide or vanish. For $L=1$, the simplex integral evaluates at the sole knot. Multiplying this value of $M(p)$ by $2\binom{n+L-1}{L}$ gives the first-order term at zero depth. [Simplex formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral) · [de Boor, equation (52)](https://arxiv.org/pdf/math/0502036v1)
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
