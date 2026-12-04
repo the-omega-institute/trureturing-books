@@ -35,6 +35,44 @@ $m$ 为偶数时取 $m/2$ 组平面标准正交基，把 Gram 矩阵乘 $2/m$ �
 半保留率的谱比与特征值有理，只需求各等对角投影的代表。把单位紧标架的 Gram 矩阵乘 $k/m$ 即得投影。五槽和七槽秩二用正三角形与一组或两组正交基，六槽和八槽秩二用正交基的并。七槽秩三用三维标准基与正四面体的四个单位顶点 $(\pm1,\pm1,\pm1)/\sqrt3$（符号乘积为正）。八槽秩三用八阶 Walsh 矩阵任取三列的列空间投影。这覆盖所有正维类型。五槽秩二的有理障碍排除次数一。带标号计数中，$49\,791$ 个孤点和 $114$ 个正维分支已含有理帧，$688$ 个正维分支无有理帧。剩下 $16$ 个只差七个槽的支撑及第八槽取空或平谱，共用同一个七槽秩三存在性问题。[代表构造与带标号计数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424594861)
 :::
 
+## 哪些保留率允许有理相干固定帧？
+
+半保留率普查中的最后十六个分支也控制着另一个动力学问题。让保留率 $c$ 连续变化，问哪些拍映射有矩阵元全有理、且至少一个非对角元非零的固定密度矩阵。
+
+::: {.proposition #prop-klein64-rational-retention title="有理相干固定帧的保留率判据" status="written-proof" proof="pf-klein64-rational-retention" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426422082" request="https://github.com/the-omega-institute/trureturing-requests/issues/1502"}
+令 $0<c<1$，$q=(c^{-1}-1)^2$。当 $c>1/2$ 时，存在有理相干固定帧当且仅当 $q\in\mathbb Q$。当 $c<1/2$ 时，还须且只须有一组整数 $2\le m\le8$、$1\le k<m/2$，使 $p=k/m$ 为某个 $m$ 阶有理秩 $k$ 正交投影的常对角元，且 $1-4p(1-p)q$ 是有理平方（可为零）。特别地，$c=97/195$ 时存在这样的帧，当且仅当七槽秩三有理等对角投影存在。在 $\sqrt7/(4+\sqrt7)<c<1/2$ 内，有理相干固定帧存在的有理保留率与所有有理固定帧均对角的有理保留率各自稠密。
+:::
+
+::: {.proof #pf-klein64-rational-retention}
+取一个含非零非对角元的连通块。[固定帧谱方程](appendix-j-s03-klein64-closed-frames.md#sec-klein64-closed-frames) 使块内布居相同。把该块除以其迹得到 $(I+H)/m$，其中 $H$ 有理、对称、对角为零。令 $b=\operatorname{tr}(H^2)/m>0$。归一化后的固定条件为 $(I+cH)^2=(1+c^2b)(I+H)$，即 $H^2=aH+bI$。取任一 $H_{ij}\ne0$ 的非对角位置可得 $a=(H^2)_{ij}/H_{ij}\in\mathbb Q$，比较系数得 $q=1+a-b$。当 $0<q<1$ 且 $q$ 有理时，四平方定理给范数为 $1-q$ 的有理四元数。其左乘矩阵 $L$ 满足 $LL^{\mathsf T}=L^{\mathsf T}L=(1-q)I_4$。以 $L,L^{\mathsf T}$ 为两块非对角块、其余为零构成八阶 $H$，则 $(I+H)/8$ 正定，并由 $1+c^2(1-q)=2c$ 满足固定方程。
+
+若 $q>1$，则 $a>b>0$。$H$ 迹为零，两特征值异号，较大者的重数 $k<m/2$。有理矩阵的共轭特征值重数相同，故此处两根均有理。写 $H=u(P-pI)$，其中 $u>0$ 为谱隙，$P$ 为常对角 $p$ 的有理上谱投影。于是
+$$q=1+(1-2p)u-p(1-p)u^2.$$
+关于 $u$ 的判别式恰为 $1-4p(1-p)q$。反之，若它是有理平方，两根都满足 $0<u<1/p$；$(I+u(P-pI))/m$ 正定且固定，将它补零到八阶即可。
+
+取 $c=97/195$。十个可能的既约分数 $p$ 中，只有 $3/7$ 使 $(97m)^2-4k(m-k)98^2$ 为平方，其值是 $49$。这就把七槽存在性还原为该保留率下的一拍固定问题。在上述开区间，令 $y=c^{-1}-1$。有理秩一投影 $J_8/8$ 给 $p=1/8$，其判别式为平方正是 $x^2+7y^2/16=1$。过 $(1,0)$ 的有理斜率直线给出实弧上稠密的有理解。另一方面，取有理 $y\equiv24\pmod{281}$，分母与 $281$ 互素。十个既约类型的 $m^2-4k(m-k)y^2$ 模 $281$ 的 $140$ 次幂都为 $-1$，故全部非平方。这个同余类在每个实开区间均稠密。[十项平方检验与同余证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426422082)
+:::
+
+若要在指定实分支中找到有理帧，还须考察各块能否以有理质量拼在一起。沿用实分类，把布居相等的所有槽归入同一个最大组。同一布居上的相干图可以不连通。
+
+::: {.proposition #prop-klein64-rational-fixed-components title="指定固定帧分支的有理代表" status="written-proof" proof="pf-klein64-rational-fixed-components" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426608733" request="https://github.com/the-omega-institute/trureturing-requests/issues/1504"}
+若 $q$ 无理，含有有理帧的实分支只有非空支撑上的 $255$ 个均匀对角态。设 $q$ 有理。在每个非平谱组内沿用上式的 $p,u$。对 $p\ne1/2$，所给正谱隙 $u$ 须为有理数，且该组的投影分支须含有有理矩阵。对 $p=1/2$，须有 $d=1-q>0$。二槽要求 $d$ 为有理平方，四槽或六槽要求 $d$ 为两个有理平方之和，八槽允许任意正有理 $d$。平谱组总能取到有理代表。当 $c$ 有理时，逐组满足条件即充分。当 $c$ 无理时，还要求整个活跃支撑只有一个布居值。上述条件对每个带标号的实道路分支均为充要条件。
+:::
+
+::: {.proof #pf-klein64-rational-fixed-components}
+非平衡组的判据来自两种特征值的重数不等。平衡组则满足 $H^2=dI_m$。二槽的两个符号给出非对角元 $\pm\sqrt d$。四槽时，若一行的三个非对角元 $a,b,h$ 均非零，以 $x,y,z$ 表示其余三条边，行正交给 $bx+hy=ax+hz=ay+bz=0$。系数行列式非零，故这三条边都为零，与其余行正交矛盾。因此一行的平方长 $d$ 至多为两平方和。六槽时 $H^{\mathsf T}H=dI_6$ 给出有理二次型 $I_6\simeq dI_6$。四元数乘法给 $I_4\simeq dI_4$，Witt 消去给 $I_2\simeq dI_2$，故 $d$ 是两平方和。反之若 $d=a^2+b^2$，在 $m=2r$、$r=2,3$ 时取分块矩阵 $\left(\begin{smallmatrix}aI&bI\\bI&-aI\end{smallmatrix}\right)$，以 $(e_i\pm f_{i+1})/\sqrt2$ 作正交基（下标循环）。所得矩阵有理、对角为零、平方为 $dI_m$。八槽已有四元数构造。四、六、八槽的平衡投影空间均道路连通。
+
+当 $c$ 有理时，令归一块 $B$ 的质量与 $1/\operatorname{tr}(D_c(B)^2)$ 成正比。这样每个质量均有理，且一拍后恢复。若 $c$ 无理而 $q$ 有理，则 $c^2$ 无理。对于有理固定帧 $R$，把对角固定等式按 $1,c^2$ 分开，有 $(\sum_jR_{jj}^2)R_{ii}=R_{ii}^2$，故全部活跃槽布居相同。任何通过检验的单组均可按迹归一并补零。[分组证明与带标号计数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426608733)
+:::
+
+下表统计含有有理代表的实道路分支。除 $255$ 个对角态外，在 $c=3/4$ 时，四、六、八槽的平衡组分别贡献 $\binom84 2^4$、$\binom86 2^2$、$1$ 个分支。$c=5/8$ 时两槽也通过检验，两个符号另贡献 $2\binom82 2^6$。每个剩余槽可以为空，也可承载平谱布居。
+
+| 保留率 $c$ | $4/5$ | $2/3$ | $3/4$ | $5/8$ | $8/13$ | $97/195$ |
+|---|---:|---:|---:|---:|---:|---:|
+| 含有理代表的实分支数 | 256 | 258 | 1,488 | 5,072 | 256 或 288 | 255 或 287 |
+
+后两列同取较大数，当且仅当七槽秩三有理等对角投影存在。$8/13$ 有两个不同的高根重数比例 $3/7,4/7$；$97/195$ 则有 $3/7$ 的两个不同谱隙。两种情形均多出 $2\cdot8\cdot2=32$ 个分支。
+
 ## 七槽秩三的对称限制
 
 ::: {.proposition #prop-klein64-seven-slot-hasse title="七槽秩三的三循环固定层" status="written-proof" proof="pf-klein64-seven-slot-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7424813453" request="https://github.com/the-omega-institute/trureturing-requests/issues/1483"}
@@ -50,3 +88,25 @@ $m$ 为偶数时取 $m/2$ 组平面标准正交基，把 Gram 矩阵乘 $2/m$ �
 :::
 
 在这个三循环固定层，四元数的局部不变量迫使每个闭点的次数为偶，$\mathbb Q(\sqrt5)$ 给出二次点。因此固定层指数为二。上表中无对称限制的空间指数为一，其有理点的存在性仍开放。[闭点次数与完备化的论证](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425138574)
+
+一个有理例若能避开三循环，能否靠重复某些槽或保留镜面对称来构造？带符号置换既可交换重合的槽直线，也可使像空间中的整组直线发生运动。这两种简化受到同一个算术约束。
+
+::: {.proposition #prop-klein64-seven-slot-stabilizer title="七槽有理投影的重复直线与稳定子" status="written-proof" proof="pf-klein64-seven-slot-stabilizer" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426033988" request="https://github.com/the-omega-institute/trureturing-requests/issues/1496"}
+若 $P\in X(\mathbb Q)$，则 $Pe_i$ 张成至少六条不同的槽直线，且这组带重数的直线在三维射影正交群中的稳定子平凡。七线互异时，所有满足 $UPU^{\mathsf T}=P$ 的带符号置换矩阵恰组成共同换号群 $C_2$。若恰有一对重合，选该对向量同向后，稳定子为共同换号与这对标签的交换生成的 $C_2\times C_2$。
+:::
+
+::: {.proof #pf-klein64-seven-slot-stabilizer}
+把像空间的内积乘 $7/3$，七个槽向量便是单位向量，帧算子为 $(7/3)I$。同一直线上三个槽的贡献已经超过 $7/3$。若有两对重复，换号后可设前两对分别相等。令 $R$ 为到满足这两对坐标相等的五维子空间的正交投影。$R-P$ 是有理秩二投影，两对槽的平方范数均为 $1/14$，其余三个均为 $4/7$。把平面内积乘十四，写成虚二次域的范数 $N$。两对中的代表 $u,v$ 与三个剩余向量的一半 $w_j$ 满足
+$$
+N(u)=N(v)=1,\qquad N(w_j)=2,\qquad u^2+v^2+2\sum_{j=1}^3w_j^2=0.
+$$
+末式给出平面两方向二阶矩相等、混合矩为零。奇分歧素数处有 $z^2\equiv N(z)$，故该素数必须整除 $14$。只剩 $\mathbb Q(\sqrt{-D})$ 的 $D=1,2,7,14$ 四种可能。当 $D=1,2,14$ 时，素数二分歧，分别由模八或模四排除。$D=7$ 时，两个二进嵌入给 $u,v$ 相反的赋值，给每个 $w_j$ 之赋值 $c_j$ 与 $1-c_j$。两式最低赋值处的奇单位平方模四均为一，抵消所需的奇偶条件彼此矛盾。[四种二进计算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425785342)
+
+若有非平凡射影对称，排除奇阶后，稳定子在七个标签上必有固定槽。占用轴上的半转与该轴方向的紧帧二阶矩及有理平方和的局部条件矛盾。在固定槽的垂面内，任何非平凡旋转子群都会含有这样的半转，故平面行列式忠实区分射影像。于是只须考察一个镜面反射，其法线上没有槽。法向二阶矩为 $7/3$，每对镜像槽贡献至多二。由此得到两种轨型。[射影像与占用轴](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424901893)
+
+若面内一槽、面外三对，沿面内单位槽取三对的坐标 $x_i$，沿另一个面内方向和法向的两行取本原有理方向 $y,v$。写 $d_i(y)=2y_i^2/\sum y_j^2$。紧性与单位长度给出 $\sum x_i^2=2/3$、$x\cdot y=0$ 及 $7(d_i(y)+d_i(v))=12(1-x_i^2)$。在二进处重排后 $x_1,x_2$ 为奇单位，$x_3$ 为二乘奇单位，故 $d(y)+d(v)\equiv(0,0,4)\pmod{32}$。枚举三个平方模 $64$ 的余数，其中至少一个为奇，得到 $d$ 的 $88$ 种模 $32$ 余数。唯一能与另一种相加得到目标的为 $(0,0,2)$。于是 $4\mid y_1,y_2$ 且 $y_3$ 为奇，推出 $x\cdot y\equiv2\pmod4$。[模 32 证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425995530)
+
+若面内三槽、面外两对，将有理镜面写成 $E=\mathbb Q(\sqrt{-D})$ 的范数平面。三个单位槽记为 $z_1=1,z_2,z_3$，两对的面内分量记为 $w_1,w_2$。置 $C=\sum z_j^2$，令 $q$ 为 $w_1,w_2$ 在基 $1,\sqrt{-D}$ 下的坐标行列式。水平紧性给出 $C+2(w_1^2+w_2^2)=0$ 与 $25-9N(C)=144Dq^2$。奇分歧素数 $p$ 处有 $N(C)\equiv9\pmod p$，故 $p\mid56$。只剩 $D=1,2,7,14$。两对高度的比为互素整数 $v_1,v_2$ 之比，故 $N(w_i)=1-7v_i^2/[6(v_1^2+v_2^2)]$。在三进处至少一项有赋值 $-1$，排除惰性的 $D=1,7$。对 $D=2,14$，单位范数给 $N(C)\equiv9\pmod{32}$。行列式等式除八后，左端模四余一，右端为 $9(D/2)(2q)^2$ 且 $2q$ 是奇单位，排除 $D=14$。
+
+最后，在 $D=2$ 的七进惰性处，七个面内分量都约化为 $\mathbb F_{49}$ 的范数一元素。其平方落在 $\{1,-1,i,-i\}$ 中且总和为零。因 $i\notin\mathbb F_7$，两对相反元素的个数之差都被七整除。七项数量为奇数，且 $z_1^2=1$，故七项平方全为一。各分量沿 $\sqrt{-2}$ 的坐标都被七整除，而水平紧性给这些坐标的平方和为 $7/6$，其七进赋值仅一。至此两种镜面都已排除。射影作用平凡时，带符号稳定子只剩共同换号与同线标签的交换，得到所述两种群。[镜面内的范数与七进矛盾](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426033988)
+:::

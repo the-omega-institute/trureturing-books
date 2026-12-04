@@ -122,7 +122,7 @@ $$
 \frac{\rho}{(1+\rho)^2}\le \frac{AD}{4}\tan^2\!\left(\frac{LW_n}{2}\right).
 $$
 
-覆盖 $1\%$ 的质量比带和完整四角盒时，成功要求 $pq<40000$，并统一要求 $W_n>13/2000$。对 $(29,443)$ 和 $(31,389)$，有理下界分别为 $143/5000$ 和 $77/2500$。任一完整编号段 $[a,b]$ 内的零点跨度和至多为 $2H(\gamma_{b+H}-\gamma_{a-H})$。标准零点计数给出固定 $H$ 时成功锚的相对密度为零。用冻结的临界线结果和已出版的 RH 下辐角界，进一步得到相邻间距趋于零，所以每个固定 $H$ 只容许有限枚成功锚。这个渐近结论给出有限性，最后一枚编号仍需显式尾界和有限段核验。两枚已知高编号锚仍有各自的有限正权见证。从共同作用选出味核、半周角及稳定真空仍是开放问题。[味重构背景](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-ckm-reconstructions) · [有限不等式、计数与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/acce042a26a6e93f6cfd09a0b63c5c6169cb49aa/experiments/ch39-omega-research/replay/ch39-local-zero-kernel-width.md)
+覆盖 $1\%$ 的质量比带和完整四角盒时，成功要求 $pq<40000$，并统一要求 $W_n>13/2000$。对 $(29,443)$ 和 $(31,389)$，有理下界分别为 $143/5000$ 和 $77/2500$。任一完整编号段 $[a,b]$ 内的零点跨度和至多为 $2H(\gamma_{b+H}-\gamma_{a-H})$。标准零点计数给出固定 $H$ 时成功锚的相对密度为零。将[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)代入已出版的辐角界，进一步得到相邻间距趋于零，所以每个固定 $H$ 只容许有限枚成功锚。这个渐近结论给出有限性，最后一枚编号仍需显式尾界和有限段核验。两枚已知高编号锚仍有各自的有限正权见证。从共同作用选出味核、半周角及稳定真空仍是开放问题。[味重构背景](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-ckm-reconstructions) · [有限不等式、计数与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/acce042a26a6e93f6cfd09a0b63c5c6169cb49aa/experiments/ch39-omega-research/replay/ch39-local-zero-kernel-width.md)
 
 ### Wilson 作用量的冷却能把整套参考时钟拟合到多近？ {#ou-wilson-cooling-minimax}
 

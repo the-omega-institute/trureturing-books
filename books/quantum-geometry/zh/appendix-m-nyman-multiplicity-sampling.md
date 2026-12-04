@@ -513,6 +513,33 @@ $$
 $$
 当 $a=1$ 时，核为 $(1+s)^{-(m+2)}$，带符号的三次系数是 $C_3(1)=\binom{m+4}{3}>0$。因此在原坐标中，实际零点最终位于二次截断根的上方。比较适用于三个采样深度 $1,1-p^2,1-q^2$，以及 $q\to0$ 且最终 $0<p<q$ 的任意路径，包括 $p/q$ 不收敛的路径。[二次截断的唯一根](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root) · [三次位移极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement) · [上游 Blueprint](https://github.com/the-omega-institute/trureturing/blob/090ab3ae3aa0e1b0279acaa16811ba108acb69b3/Blueprint/D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.md)
 
+**三次截断后的四次位移。** 继续固定导数阶数 $k$ 和 $m=k+1$，沿同一族三节点深度令 $q\to0$ 且最终 $0<p<q$。取 $a=1-x$，从二次近似中减去三次项，定义
+
+$$
+B_{3,\varepsilon}(x)=B_{2,\varepsilon}(x)-N C_3(a)K(p,q),
+\qquad
+F_{3,\varepsilon}(y)=y^d B_{3,\varepsilon}(\lambda y)-\widetilde P_\varepsilon(\lambda y).
+$$
+
+极点项仍取精确值。对 $y\in[c/2,3c/2]$，新增项乘上 $N$ 后对割线斜率的影响趋于零，端点符号最终相反。因此 $F_{3,\varepsilon}$ 最终在开区间 $(c/2,3c/2)$ 内有一根 $w_{3,\varepsilon}$，且在闭区间上唯一。[三次截断的唯一根](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.eventually_unique_cubic_gap_root)
+
+令 $h_2=p^4+p^2q^2+q^4$。亏量 $h_2-H_2(u)$ 非负，其正半轴积分乘 $4/\pi$ 等于 $K_2=2(q^7-p^7)/(q^2-p^2)$。因为 $h_2(q^2-p^2)=q^6-p^6$，对 $x^{7/6}$ 应用中值定理给出 $K_2/h_2\le 7q/3$。用 $0\le R_4(a,u^2)\le C_4(a)$ 控制带权积分，得到
+
+$$
+0\le J_4(a)-\frac{A_2}{h_2}\le \frac{7q}{3}C_4(a).
+$$
+
+这个界在两间距的比例趋于零、趋于一或持续振荡时都成立。固定 $m$，沿任意共同滤子取 $a\to a_0>0$、$q\to0$ 且最终 $0\le p<q$。此时 $C_4(a)$ 最终有界且 $J_4(a)\to J_4(a_0)$，于是 $A_2/h_2\to J_4(a_0)$。[归一化四次余项](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto)
+
+回到最终 $0<p<q$ 的三节点路径。在合格的实际零点 $z_\varepsilon\in(0,1-q^2)$，三次近似与精确极点平衡之差为 $-N A_2$，其中 $A_2$ 取深度 $a=1-z_\varepsilon$。两根在缩放坐标中都趋于 $c$。乘上 $(z_\varepsilon/\lambda)^d$ 后，归一化的平衡差趋于 $-c^d J_4(1)$，相应割线斜率趋于 $2dc^{d-1}$。因此
+
+$$
+\frac{z_\varepsilon-\lambda w_{3,\varepsilon}}{\lambda N h_2}
+\longrightarrow -\frac{c J_4(1)}{2d}.
+$$
+
+其中 $J_4(1)$ 是核 $(1+s)^{-(m+2)}$ 的正四阶余项在半轴上的积分质量。故实际零点最终位于原坐标中的三次截断根 $\lambda w_{3,\varepsilon}$ 下方。两个零点对应同一组三节点深度和同一固定导数阶数。[四次位移极限](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.quartic_gap_root_displacement)
+
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 
 上面的合流公式此时只有一个其余节点。令 $s=\sqrt{1-a}$，合流极限等于 $(3s-1-s^2)/(s^3(1-s)^3)$。分母为正，分子在 $0<s<1$ 的唯一零点是 $(3-\sqrt5)/2$。在阈值处，重合极限为零，互异节点的系数仍由固定尾部判据保持严格为正。这个阈值适用于恰好三个取样深度且最深处为一的设计。 [三节点精确阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)

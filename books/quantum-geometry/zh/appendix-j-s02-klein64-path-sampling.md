@@ -102,7 +102,7 @@ $$
 
 对七个基态分别测母标签，见到一次错标即拒绝。若 $p>c\delta^4$，每个设置取 $O(\delta^{-4}\log(1/\alpha))$ 次调用就可将漏检概率压到 $\alpha/2$。对等幅输入用前述 Pauli 层析把 Frobenius 误差控制在 $c'\delta^2$ 以内，失败概率至多 $\alpha/2$。布居是输出的线性函数，平方模读数有上面的 Lipschitz 界，因此可将 $u,q$ 的估计与常数倍 $\delta^2$ 的阈值比较。适当选择小常数，使通过时 $p^{1/4}+\sqrt u+q<\delta/C_{d,h}$，即得上界。
 
-**随精度重选至多八种纯态，能否赶上九设置？** 每档 $\delta$ 均可预先重选列表，随后独立制备各个探针，最终允许集体测量。下面对所有列表给出一致的 $\Omega_d(\delta^{-3}\log(1/\alpha))$ 调用数下界。一个已知八设置方案的上界为 $O_d(\delta^{-4}\log(1/\alpha))$。八设置最佳精度指数在 $[3,4]$ 内，确值仍待确定。九设置仍是达到二次精度指数的最小数目。
+**随精度重选至多八种纯态，能否赶上九设置？** 每档 $\delta$ 均可预先重选列表，随后独立制备各个探针，最终允许集体测量。下面对所有列表给出一致的 $\Omega_d(\delta^{-3}\log(1/\alpha))$ 调用数下界。下文的七个基态与一个随精度倾斜的探针达到三次方下界。九设置仍是达到二次精度指数的最小数目。
 
 若探针张成真子空间，前述捏合给出完全相同的探针输出。其全态误差在子空间的选择上有一致正下界：固定非平凡秩的正交投影构成紧集，归一化读数的分母有一致正下界，故全态误差是投影的连续函数。它在每个投影上为正，且非平凡秩只有有限种。空列表可任选一个这样的投影。其余情形取列表中的 $d=8$ 个独立单位向量 $v_i$。沿其余向量向 $v_i$ 作投影，再除以算子范数，写成 $L_i=v_i u_i^*$，其中 $u_i$ 是单位向量、$\operatorname{tr}(L_i)>0$，每个探针都是每个 $L_i$ 的实特征向量。记 $m=\max_{i,a\ne b}|(L_i)_{ab}|$。下文 $m$ 衡量投影偏离计算坐标轴的程度。
 
@@ -126,6 +126,32 @@ $$
 任取 $b\ne a$，输入 $(|a\rangle+|b\rangle)/\sqrt2$。在 $L=E_{aa}$ 处，非对角相干元乘上 $\phi=\sum_s\lambda_s e^{ik_st}$。对角母胞的总概率从 $1/2$ 升至 $1/(1+|\phi|^2)$。因 $1-|\phi|^2=(4/9)(1-\cos 3t)$，增量为 $t^2/2+O(t^4)$。对每个 $L$，丢弃标签后的信道在零点的一阶导数都因 $\sum_s\lambda_s k_s=0$ 消失。由上述有界导数估计，归一化对角概率的二阶导数对 $L$ 一致 Lipschitz。积分两次，与坐标投影处的计算相差至多 $C_dm t^2$。固定充分小的 $m_*>0$，当 $m\le m_*$ 时取 $t$ 为 $\sqrt\delta$ 的适当常数倍，即得到至少 $\delta$ 的误差。这种设备需要 $\Omega_d(\delta^{-2}m^{-2}\log(1/\alpha))$ 次调用。
 
 在 $C_d\delta\le m\le m_*$ 区间，两种下界的几何平均给出 $\Omega_d(\delta^{-3}\log(1/\alpha))$。对 $0<m<C_d\delta$，只用丢弃标签的下界即可。对 $m>m_*$，只用保留标签的下界即可。[三次方下界的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425516461)
+
+::: {.theorem #thm-klein64-sharp-eight-probe-redesign title="八种重设计探针的最优校准代价" status="written-proof" proof="pf-klein64-sharp-eight-probe-redesign" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Sharp calibration cost with eight redesigned probes" request="https://github.com/the-omega-institute/trureturing-requests/issues/1494"}
+固定八维系统、二维子槽和同一无记忆信道。每档精度 $\delta$ 可事先重选至多八种系统纯态，每次独立制备并取得完整量子输出。在全态母胞读数精确与某个输入的总变差误差至少为 $\delta$ 之间作判别。对充分小的 $\delta>0$ 及 $0<\alpha\le1/4$，使两类错判各至多 $\alpha$ 所需的最少调用数为 $\Theta_d(\delta^{-3}\log(1/\alpha))$。
+:::
+
+::: {.proof #pf-klein64-sharp-eight-probe-redesign}
+前述两个扰动已经给出对设置表一致的三次方下界。为达到它，置 $d=8$，保留 $d-1$ 个基态 $|i\rangle$，最后一种输入取 $w=r\sum_{i<d}|i\rangle+s|d\rangle$，其中 $s=\sqrt{1-(d-1)r^2}\ge1/2$。本段基底编号从 $1$ 到 $d$。记 $d_B$ 为 Bures 距离，其平方等于 $2-2\|\sqrt\rho\sqrt\sigma\|_1$。若在八个输入上均与同一母胞读数精确的信道相距至多 $e$（以完整输出的 $d_B$ 衡量），我们先证全态误差至多 $C_d(e+\sqrt{er}+e/r)$。
+
+把比较的精确信道写成受控幺正形式 $R\mapsto U(R\otimes\tau)U^*$。对两个设备的输出都施以 $U^*$，每块的 Frobenius 范数保持。固定待测信道的一个 Stinespring 等距嵌入 $V$，将其环境补到足够大。由净化重叠表征，可在同一环境中分别选取 $\tau$ 的单位净化 $a_i,a$，满足 $\|V|i\rangle-|i\rangle a_i\|\le e$ 和 $\|Vw-wa\|\le e$。由等距性 $\langle V e_i,Vw\rangle=r$，故 $|r-r\langle a_i,a\rangle|\le2e$，于是 $\|a_i-a\|\le2\sqrt{e/r}$。设 $a_d=a$，以 $W|i\rangle=|i\rangle a_i$ 定义等距嵌入。在表达式 $V|d\rangle=(Vw-r\sum_{i<d}V|i\rangle)/s$ 中代入上述误差，有 $\|(V-W)|d\rangle\|\le[e+(d-1)re+2(d-1)\sqrt{er}]/s$。因维数固定，$\|V-W\|\le C_d(e+\sqrt{er})$。作用到密度矩阵再取部分迹，输出的迹范数差至多为 $2\|V-W\|$。归一化的平方块读数对输出是 Lipschitz 的，因为纯度至少为 $1/(2d)$。
+
+把 $a_i$ 写成子槽乘环境的矩阵 $A_i$。有 $A_iA_i^*=\tau$，故 $G_i=A_i^*A_i$ 都满足 $\operatorname{tr}(G_i^2)=\operatorname{tr}(\tau^2)$。又有 $\|G_i-G_j\|_F\le C\sqrt{e/r}$。$W$ 的 $(i,j)$ 块的平方权重为 $|R_{ij}|^2\operatorname{tr}(G_iG_j)$。恒等式
+
+$$
+ \operatorname{tr}(\tau^2)-\operatorname{tr}(G_iG_j)=\tfrac12\|G_i-G_j\|_F^2
+$$
+
+把权重误差降至 $O(e/r)|R_{ij}|^2$。归一化并加上用 $W$ 替换 $V$ 的误差即得所要的界。取 $r=\sqrt\delta$ 和 $e=c_d\delta^{3/2}$，其中 $c_d$ 足够小，便使全态误差严格小于 $\delta$。
+
+为核算调用数，先证固定维数 $D$ 下，$n$ 份相同态的估计可在全体密度矩阵上一致达到 $\mathbb E\,d_B^2(\rho,\widehat\rho)\le C_D/(n+1)$。按 $D$ 归纳，$D=1$ 时显然，有限个小 $n$ 用距离的直径界。用约半数拷贝分别测固定 Hermitian 基，对系数反演后投影到最近密度矩阵，得 $H$ 满足 $\mathbb E\|\rho-H\|_F^2\le C_D/n$。若 $\lambda_{\min}(H)\ge1/(2D)$，输出 $H$。除概率 $O_D(1/n)$ 的 $\|\rho-H\|_F\ge1/(4D)$ 事件外，两谱都有固定正下界，平方根在该区域为 Lipschitz，且 $d_B(\rho,H)\le\|\sqrt\rho-\sqrt H\|_F$。故此分支的风险贡献为 $O_D(1/n)$。
+
+否则 $H$ 的最大特征值至少为 $1/D$，存在宽度 $\gamma\ge1/[2D(D-1)]$ 的相邻谱隙。令 $P$ 投影到该隙上方。除概率 $O_D(1/n)$ 的事件外，$\|\rho-H\|_F<\gamma/4$。谱投影扰动界表明，$\rho$ 的相同维数顶端谱投影与 $P$ 的算子范数差为 $O_D(\|\rho-H\|_F)$。按主角逐平面旋转得到幺正 $T$，将前者送到 $P$，且 $\|T-I\|$ 也满足该界。$T\rho T^*$ 已与 $P$ 交换。由净化、捏合的收缩性及三角不等式，$d_B(\rho,\operatorname{pinch}_P\rho)\le2\|T-I\|$。坏事件用直径界即可。
+
+用余下 $m$ 份测二分投影 $\{P,I-P\}$。条件于先导记录，各块概率为 $p_j$、计数 $n_j$，其条件态可用各自的 $n_j$ 份拷贝递归估计，空计数时任选态。先以真权重 $p_j$ 拼合估计，正交块的平方 Bures 误差按 $p_j$ 加权求和。二项式恒等式给出 $p_j\mathbb E[1/(n_j+1)]\le1/(m+1)$。再把权重换为 $n_j/m$，额外的平方距离为 $\sum_j(\sqrt{p_j}-\sqrt{n_j/m})^2$，其期望至多 $2/m$，这由正质量项上 $(\sqrt p-\sqrt q)^2\le(p-q)^2/p$ 可得。三角不等式的平方完成归纳，零特征值也已包括在内。
+
+对八种输出分别用 $O_d(e^{-2})$ 份拷贝，Markov 不等式与联合界使它们的 Bures 估计误差同时至多 $e/3$ 的概率至少为 $3/4$。在同一个精确信道参数族上拟合全部八个估计，若存在共同参数使最大距离至多 $e/3$ 就接受。该参数族紧，极小值存在。在好事件上精确设备通过。若另有输入误差至少 $\delta$，通过将意味着待测输出与某一共同精确设备处处相距至多 $2e/3$，与上面的稳定界矛盾。独立重复并取多数，$O(\log(1/\alpha))$ 批即可把两类错判各降至 $\alpha$。因 $e^{-2}=O_d(\delta^{-3})$，得到匹配的上界。[推导与独立核对](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425692245)
+:::
 
 七个基态加等幅态的导数实例也可用同一公式核算：先取未归一化的投影 $L=(\sum_a|a\rangle)\langle7|$，给等幅输入的标签 $7$ 乘相位 $i$，有 $g_a=-2/d$（$a\ne7$）、$g_7=0$，行 $7$ 概率的导数为 $7/80$。[固定列表的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423500378) · [允许重选列表的一致下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423971945)
 

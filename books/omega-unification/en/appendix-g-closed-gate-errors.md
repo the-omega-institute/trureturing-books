@@ -552,6 +552,213 @@ $$
 $$
 This supplies a sharp-exponent family on the actual curved regular body. In particular the degenerating area obstruction describes physical geodesic paths with exactly matched lengths and endpoints, in addition to their Euclidean limits.
 
+#### Exact signed equivalence at the collapsing scale away from the waist {#ou-actual-geodesic-one-two-offwaist-equivalence}
+
+At any fixed regular point off the waist, there are arbitrarily short positive-length induced-geodesic routes with one and two right joins, common endpoints, the same physical length, and exactly the same signed spin transport. Their short triple legs collapse at a specific quadratic fraction of the total physical length. The variation of the curvature operator supplies the additional term needed at this scale.
+
+Let $e_1,e_2$ be angular unit vectors in an oriented frame with $e_3=U=\partial_u$ the meridian unit vector at the chosen point. Write $\lambda=f'(u)/f(u)\ne0$, $\Delta=K_t-K_m>0$, and define the local curvature map in oriented vector coordinates by $\mathcal R=K_mI+\Delta U\otimes U$, with the common overall sign fixed by the preceding holonomy convention. We construct paths with shortest triple-leg fraction $m$ satisfying
+$$
+ \frac{m}{L^2}\longrightarrow\left(\frac{\Delta\lambda}{3K_m}\right)^2.
+$$
+
+Use $m=t^2$ and vary the preceding Euclidean paths as follows. Take lengths $(A,B,C)=(1-3t^2,t^2,2t^2)$, use $\sin\gamma=gt$, $\cos\gamma=\sqrt{1-g^2t^2}$ for the outer-leg angle, with $g$ near either $2$ or $-2$. Let $Z=2A_3$, $M=BP+AC(1-\cos\gamma)$, $d=u+v+w$, and let $a,b$ be the larger and smaller roots of $s^2-s+M=0$. Rotate the pair's oriented area away from the aligned choice through angle $\tau t^2$ about $\widehat d$ by the right-hand convention. Its area vector is half of the rotated vector $MZ_\perp/|Z_\perp|$. Use this rotated vector in the preceding formula for $X$. Its second displacement is $Y=d-X$. Smoothness through $t=0$ follows from $Z_\perp/t^2\to e_3$ and $b/t^2\to1$.
+
+For these nearby parameters one still has
+$$
+ a=1-t^2+O(t^4),\qquad X/a=e_1+O(t^4),\qquad Y/b=e_2+2gt e_3+O(t^2).
+$$
+The same endpoint jet and implicit-function arguments construct exactly matched actual curved pairs for the prescribed actual triples, smoothly in $(L,t,g,\tau)$. Their matching corrections have size $O(L^2t^4)$. As before both rotation logarithms coincide through degree three in $t$ for every small $L$, because their short tails have the same displacement transverse to the radial direction to this order. This gives a smooth relative rotation vector corrected by the base curvature,
+$$
+ D(L,t,g,\tau)=\mathcal R_p^{-1}\frac{\omega_{\mathrm{rel}}(L,t,g,\tau)}{L^2},
+$$
+which is smoothly divisible by $t^4$. Here $\omega_{\mathrm{rel}}$ denotes the full rotation logarithm of the relative signed spin lift. At $L=0$, $D=A_3-A_2$ for the normalized Euclidean polygons.
+
+The leading Euclidean terms are explicit. With the untwisted direction, $M=t^2+(g^2-1)t^4+O(t^6)$ and $|Z_\perp|=t^2+(2g^2-5)t^4+O(t^6)$. Twisting through $\tau t^2$ sends $e_3$ to $e_3-\tau t^2e_2+O(t^4)$ at leading order. The determinant identity gives the component of $A_3$ along $\widehat d$ as $gt^5+O(t^7)$, while $A_2$ is perpendicular to $d$. Since $\widehat d-e_1=O(t^2)$ and $A_3-A_2=O(t^4)$, we obtain
+$$
+ \begin{aligned}
+ (D(0,t,g,\tau))_2&=\tfrac12\tau t^4+O(t^5),\\
+ (D(0,t,g,\tau))_3&=\tfrac12(g^2-4)t^4+O(t^5),\\
+ (D(0,t,g,\tau))_1&=gt^5+O(t^6).
+ \end{aligned}
+$$
+
+We next compute the $L$ derivative of the axial component of $D/t^4$ at $L=t=0$, $g=\pm2$, $\tau=0$. In normal coordinates with a radial frame, the cubic-in-$L$ curvature contribution to the rotation of a geodesic polygon is the integral of the linear spatial variation of curvature over its Euclidean polygonal fan. In the radial frame the connection has expansion $A_j(x)=\tfrac12 x^iR_{ij}(p)+\tfrac13 x^ix^k(\nabla_kR_{ij})(p)+O(|x|^3)$. On a triangle with vertices $0,P,Q$, the radial sides contribute zero. On the oriented side from $P$ to $Q$, the vector $x\times dx$ equals $(P\times Q)\,ds$ for the linear position parameter $s$. The constant term in curvature gives the vector area and the spatial derivative is evaluated at the triangle centroid. Commutator contributions to the holonomy begin at order $L^4$. Normal-coordinate geodesic and frame corrections to the polygon also begin at order $L^4$ in the rotation, as do the smooth curved endpoint matching corrections. The first moment of an oriented Euclidean triangle with vertices $0,P,Q$ and vector area $T$ is $(P+Q)\otimes T/3$.
+
+For the triple let $P=u$, $Q=u+v$, $T_1=u\times v/2$, $T_2=(u+v)\times w/2$. The triple fan and the pair triangle use the common endpoint $d$. Their first-moment difference is
+$$
+ J_3-J_2=\frac13\big[(P+Q-X-d)\otimes T_1+(Q-X)\otimes T_2+(X+d)\otimes(A_3-A_2)\big].
+$$
+At $g=\pm2,\tau=0$, the vector area difference is $O(t^5)$. Moreover $P+Q-X-d=-4t^2e_1+O(t^3)$, $T_1=t^2e_3/2+O(t^4)$, $Q-X=O(t^2)$ and $T_2=O(t^3)$. Consequently
+$$
+ J_3-J_2=-\frac23t^4e_1\otimes e_3+O(t^5).
+$$
+In particular the desired derivative coefficient is
+$$
+ c_p=-\frac23\left\langle e_1,\mathcal R_p^{-1}(\nabla_{e_1}\mathcal R)_pe_3\right\rangle
+     =-\frac{2\Delta\lambda}{3K_m}.
+$$
+The second equality follows from $\nabla_{e_1}U=\lambda e_1$ for an angular direction of the warped-product metric, with $K_m,K_t$ constant to first order in that direction. Thus the derivative of the principal direction contributes $(\nabla_{e_1}\mathcal R)e_3=\Delta\lambda e_1$, with the same overall convention sign as $\mathcal R$.
+
+Set $L=ht$ and consider three functions
+$$
+ \mathcal F_2=\frac{D_2(ht,t,g,\tau)}{t^4},\qquad
+ \mathcal F_3=\frac{D_3(ht,t,g,\tau)}{t^4},\qquad
+ \mathcal F_1=\frac{D_1(ht,t,g,\tau)}{t^5}.
+$$
+All extend smoothly through $t=0$. For the last one, first divide $D_1$ by $t^4$ using the tail cancellation. Its value at $L=t=0$ is zero for every nearby $(g,\tau)$ by the Euclidean expansion, hence after $L=ht$ it has the additional factor $t$. At $t=0$ the first two displayed functions are $\tau/2$ and $(g^2-4)/2$. At $g=\pm2,\tau=0$, the last is $g+hc_p$. Choose $g_0\in\{2,-2\}$ with $g_0/c_p<0$ and set $h_0=-g_0/c_p>0$. At $(g_0,0,h_0)$ all three vanish. Their Jacobian in $(\tau,g,h)$ is lower triangular with diagonal entries $1/2,g_0,c_p$, all nonzero.
+
+The implicit function theorem now gives smooth $\tau(t),g(t),h(t)$ solving the three exact equations for all sufficiently small $t>0$. The physical length is $L=h(t)t>0$, and the actual triple's three lengths are positive. The corrected pair's smaller fraction is $t^2+O(t^4)$, also strictly positive. They have common endpoints and exact right joins by their construction. All three components of the relative signed rotation vector vanish. Since the lifts used here are continuous from the identity inside a common spin chart, their signed spin transports are equal exactly. Finally $m/L^2=1/h(t)^2\to1/h_0^2=(\Delta\lambda/(3K_m))^2$ as claimed. The construction uses physical arclength and physical right angles on the regular induced metric.
+
+The additive logarithmic normal-overlap clock distinguishes the two paths in this exact signed equivalence family. Let $C_i$ denote the sum of $-\log(N(x)\cdot N(y))$ over consecutive vertices of the respective open route, using the actual body's outward unit normal $N$. Then
+$$
+ C_3-C_2=-2|dN_p(e_1)|^2L^2m+O(L^3m+L^2m^2).
+$$
+For a single leg starting at $p$, put $B(\ell,e)=-\log(N(p)\cdot N(\exp_p(\ell e)))$. The unit-normal identity $1-N(p)\cdot N(q)=|N(q)-N(p)|^2/2$ gives $\partial_\ell B=\ell |dN_p(e)|^2+O(\ell^2)$ and $\partial_e B=O(\ell^2)$ in a smooth angular chart. The triple's first leg has length $(1-3m)L$ and the pair's first leg has length $(1-m+O(m^2))L$ and initial direction $e_1+O(m^2)$. Comparing the two lengths along the same direction by integrating $\partial_\ell B$ preserves the factor $m$ in the cubic remainder. The angular change costs $O(L^2m^2)$. All remaining legs have length $O(Lm)$, so their combined clock cost is $O(L^2m^2)$. These bounds give the formula and strict separation for sufficiently short members of the family, since $|dN_p(e_1)|^2=K_t(p)>0$ here. Any common closing leg contributes the same amount to both readings.
+
+#### Waist reflection prevents cancellation in the angular mounting {#ou-actual-geodesic-one-two-waist-reflection}
+
+At a waist base point, keep the angular directions $e_1,e_2$ and the meridional direction $e_3$ used in the collapsing family. In neighborhoods of $(g,\tau)=(2,0)$ and $(-2,0)$, the family has a uniform bound $\Psi\ge cL^2m^{5/2}$ for some $c>0$ and all sufficiently small $L,m>0$. In this mounting there is no restriction on the ratio of $L$ and $\sqrt m$.
+
+The waist reflection is an isometry fixing the base point, and its tangent map is $S=\operatorname{diag}(1,1,-1)$. It maps the triple at $t$ to the triple at $-t$. Its action on oriented area and rotation vectors is $-S=\operatorname{diag}(-1,-1,1)$. In the Euclidean pair the area twist about the endpoint accordingly changes from $\tau t^2$ to $-\tau t^2$. The pair formula using cross products then maps both leg vectors by $S$. Choose the physical pair's two tilt coordinates using the exponential of the sum of the infinitesimal rotations in the planes $(e_1,e_2)$ and $(e_1,e_3)$. Under reflection the first parameter stays fixed and the second changes sign. Uniqueness in the physical endpoint implicit-function theorem therefore makes the exactly matched pair at $(-t,g,-\tau)$ the reflected pair at $(t,g,\tau)$. The waist curvature operator commutes with $-S$. For the smooth corrected vector $H=D/t^4$ this gives
+$$
+ H(L,-t,g,-\tau)=(-S)H(L,t,g,\tau).
+$$
+
+Solve the two transverse component equations $H_2=H_3=0$ near either choice $g_0=2,-2$, using the parameters $(\tau,g)$ and keeping $L,t$ free. At $L=t=0$ their Jacobian is diagonal with entries $1/2,g_0$. The local solutions $\tau_*(L,t),g_*(L,t)$ exist smoothly. By reflection and uniqueness, $\tau_*$ is odd in $t$ and $g_*$ is even. The axial component on this solution is odd in $t$, so it is $t$ times a smooth coefficient. At $L=t=0$ that coefficient is $g_0$ by the Euclidean axial expansion. Its magnitude therefore stays bounded below for independent small $L,t$.
+
+For a uniform estimate near each branch let $w=(\tau,g)$, $w_*=(\tau_*,g_*)$ and $H_\perp=(H_2,H_3)$. On a small convex parameter ball the transverse derivative is uniformly within half the smallest singular value of its limiting matrix $\operatorname{diag}(1/2,g_0)$. Integrating on the segment from $w_*$ to $w$ gives $|w-w_*|\le C|H_\perp(L,t,w)|$. The axial component is uniformly Lipschitz in $w$. Thus
+$$
+ c_0|t|\le |H_1(L,t,w_*)|
+ le |H_1(L,t,w)|+C'|H_\perp(L,t,w)|
+$$
+with $c_0>0$. Multiplication by $L^2t^4$ and the smallest singular value of the waist curvature map gives the stated signed angle bound. The reflection acts on this mounted family because $e_1,e_2$ are angular. Other initial directions at the waist still require a separate analysis.
+
+#### The same signed-ordinate phase detects the remaining clock difference {#ou-actual-geodesic-one-two-rh-phase}
+
+Use the exact off-waist family and set
+$$
+ \beta_p=\left(\frac{(K_t-K_m)f'}{3K_m f}\right)^2_p>0.
+$$
+The construction gives $m/L^2\to\beta_p$ and $C_2-C_3\sim 2K_t(p)\beta_p L^4$ for the accumulated normal-overlap leg clocks.
+
+For the observer, use the book's critical-line phase preparation with the following exposure rule. Each leg multiplies an auxiliary phase by $\exp(i\kappa\gamma B)$, where $B$ is its negative log endpoint-normal overlap, $\kappa>0$ is the calibrated gain, and the same signed ordinate $\gamma$ is retained throughout both routes in each comparison. The two auxiliary phases are then $\exp(i\kappa\gamma C_2)$ and $\exp(i\kappa\gamma C_3)$. This rule resets the reference normal at each join when measuring the next leg's overlap and preserves the accumulated phase. [Additive logarithmic clock](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-rational-tangent) · [Critical-line phase readout on an actual leg](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-physical-leg-interior-clock)
+
+At Poisson width $1/2$, put $Z=(2+\gamma_{\rm E}-\log(4\pi))/2$. With $\delta=\kappa(C_2-C_3)>0$, the mean real comparison of the phases is
+$$
+ F(\delta)=\mathbb E\cos(\delta\gamma).
+$$
+For $0<\delta<\log2$ the RH-normalized integrated explicit formula has no active Mangoldt ramp. The constant term and the summation of the trivial-zero terms give
+$$
+ F(\delta)=
+ \frac{e^{-\delta/2}}{2Z}
+ \left[e^\delta(1+\gamma_{\rm E}-\delta)-\log(2\pi)+1+
+ \frac{e^\delta-1}{2}\log(1-e^{-\delta})-
+ \frac{e^\delta+1}{2}\log(1+e^{-\delta})\right].
+$$
+The exact expansion is
+$$
+ F(\delta)=1+
+ \frac{\delta}{4Z}\bigl(\log\delta+\gamma_{\rm E}+\log(2\pi)-1\bigr)
+ +O(\delta^2).
+$$
+In particular the logarithmic term comes from
+$\sinh(\delta/2)\log(1-e^{-\delta})=(\delta/2)\log\delta+O(\delta^2)$ after the common exponential factor. The other terms are smooth from the right and yield the displayed constant and linear term. [Integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)
+
+Substituting the actual clock difference gives the quantitative phase comparison
+$$
+ 1-\mathbb E\cos\!\bigl(\kappa\gamma(C_2-C_3)\bigr)
+ \sim \frac{2\kappa K_t(p)\beta_p}{Z}\,L^4\log(1/L).
+$$
+It is strictly positive for sufficiently small $L$. The loop's relative geometric signed spin is the identity by construction. Thus the accumulated overlap exposure gives a prime-spectrum observable that distinguishes these two members of a single signed transport class, at common endpoints and physical length.
+
+Writing $a=2\kappa K_t(p)\beta_p$, the smooth implicit-function construction gives $\delta=a L^4+O(L^5)$ in fixed length units. The same formula gives the second term
+$$
+ 1-F(\delta)=\frac{a}{Z}L^4\log(1/L)
+ +\frac{a}{4Z}\bigl(1-\gamma_{\rm E}-\log(2\pi a)\bigr)L^4
+ +O(L^5\log(1/L)).
+$$
+At a fixed finite height $H$ with positive retained mass, writing $\mathbb E_H$ for the conditioned expectation, the comparison instead has the expansion
+$$
+ 1-\mathbb E_H\cos(\delta\gamma)
+ =\frac{a^2}{2}\mathbb E_H[\gamma^2]L^8+O_H(L^9).
+$$
+For a growing cutoff, the retained mass $q_H$ gives an absolute difference at most $2(1-q_H)$ between the full and conditioned deficits, since both average a variable in $[0,2]$. The resolvent bound $1-q_H=O(\log H/H)$ shows that $H L^4\to\infty$ recovers the full leading coefficient. The positive-delay interval here lies below the first prime-power atom.
+
+More precisely, writing $H L^4\to h\in(0,\infty)$, the transition coefficient is
+$$
+ \frac{1-\mathbb E_H\cos(\delta\gamma)}{L^4\log(1/L)}
+ \longrightarrow \frac{2a}{\pi Z}\int_0^{ah}\frac{1-\cos y}{y^2}\,dy.
+$$
+The Riemann–von Mangoldt count for positive ordinates, with multiplicity, and the Poisson weight give $\Pr(|\gamma|>T)\sim (\log T)/(2\pi Z T)$ by summation by parts. Indeed the two signs combine to the positive-ordinate weight $1/[Z(1/4+\gamma^2)]$. Thus the law of $\delta|\gamma|$ divided by $\delta\log(1/\delta)$ converges on compact subsets of $(0,\infty)$ to $dy/(2\pi Z y^2)$, as follows by subtracting the scaled tails at each pair of positive endpoints. The contribution from $y<\varepsilon$ is $O(\varepsilon)$ in this normalization, by $1-\cos y\le y^2/2$ and the truncated ordinate second-moment bound $O(T\log T)$. These are the same cutoff estimates as for a single-leg overlap phase. The moving upper endpoint tends to $ah$, where the limit measure has no atom, and $q_H\to1$. Substituting $\delta\sim aL^4$ gives the displayed factor. If $H\to\infty$ and $HL^4\to0$, the deficit instead is asymptotic to $a^2 L^8 H\log H/(4\pi Z)$ by the uniform small-phase Taylor expansion and the truncated second-moment asymptotic.
+
+The same construction allows general departure frames at an off-waist base. Put $G=K_m(p)$, let $U$ be the meridian unit direction, and define $a_1=\langle e_1,U\rangle$, $a_3=\langle e_3,U\rangle$ for an arbitrary oriented orthonormal frame. The endpoint jets and the area moments are Euclidean frame statements and are unchanged. The curvature coefficient in the scaled axial equation is
+$$
+ c_p(e_1,e_3)=-\frac{(G-2)\lambda}{3}\,
+ a_3\left(1-\left(1+\frac4G\right)a_1^2\right).
+$$
+In particular the same exact signed equivalence exists for every such frame with $a_3\ne0$ and $a_1^2\ne G/(G+4)$, and its collapsing length fraction satisfies $m/L^2\to c_p(e_1,e_3)^2/4$.
+
+To compute the coefficient, write $T=K_t$, $\Delta=T-G$ and let primes differentiate along $U$. Since $\nabla_{e_1}U=\lambda(e_1-a_1U)$, the curvature derivative of $\mathcal R=GI+\Delta U\otimes U$ satisfies
+$$
+ (\nabla_{e_1}\mathcal R)e_3
+ =G'a_1e_3+\Delta\lambda a_3e_1
+   +(\Delta'-2\Delta\lambda)a_1a_3U.
+$$
+Pairing after multiplication by $\mathcal R^{-1}$ against $e_1$ gives
+$$
+ a_3\left[\frac{\Delta\lambda}{G}
+  +a_1^2\left(\frac{T'}{T}-\frac{G'}G
+                 -\Delta\lambda\left(\frac1G+\frac1T\right)\right)\right].
+$$
+Now $T=G^2/2$, $G'=-(G-2)\lambda$ and $\Delta=G(G-2)/2$. Substitution followed by multiplication by $-2/3$ from the same fan moment gives the stated coefficient. The diagonal entries of the scaled implicit-function Jacobian are $1/2$, $g_0$ and this coefficient, with $g_0=\pm2$ chosen as before. The logarithmic overlap clock difference has the same leading term $-2|dN_p(e_1)|^2L^2m$ for triple minus pair. In this frame $|dN_p(e_1)|^2=2a_1^2+T(1-a_1^2)$ from the principal curvatures.
+
+#### Exact signed equivalence at the waist with an oblique departure {#ou-actual-geodesic-one-two-waist-oblique}
+
+At the waist, choose an oriented starting frame with meridional components $a_1=\langle e_1,U\rangle$ and $a_3=\langle e_3,U\rangle$ satisfying
+$$
+ a_1 a_3\left(1-(1+4/G)a_1^2\right)\ne0,\qquad G=K_m(p).
+$$
+There are arbitrarily short one-join and two-join induced-geodesic routes with positive legs, common endpoints, equal physical length and exactly the same signed spin transport. For this construction the shortest triple fraction satisfies $m/L^4\to h_0^2>0$.
+
+Use the same family and notation $t=\sqrt m$, $g,\tau$ and curvature-corrected $H=D/t^4$ from the ordinary endpoint construction. We compute $H(L,0,g,\tau)$ for every small fixed $L>0$. Extend the first legs of the pair and triple separately to length $L$. Let $p_L=\exp_p(Le_1)$ be the triple extension endpoint and $p'_L$ the pair extension endpoint. Use the parallel frame of the triple radial geodesic $p_s=\exp_p(se_1)$ and write its curvature operator as $\mathcal R_s$ in that frame. Let $J(s)$ be the normal Jacobi matrix with $J(0)=0$, $J'(0)=I$. The pair's first unit direction has expansion $e_1+t^4v+O(t^5)$ after the exact endpoint matching, for a transverse vector $v$. Its first length fraction is $a(t)+\sigma t^4+O(t^5)$, where $a(t)$ is the Euclidean pair fraction before matching. The nearby $\mathcal R_s$, $v$ and $\sigma$ have their smooth parameter dependence understood.
+
+The Euclidean pair direction expands as $e_1+t^4z+O(t^5)$ with $z=g^2e_2-\tau e_3$. This follows by expanding the pair formula for $X/a$ with the twisted transverse area. In normal coordinates based at $p_L$, the actual pair-minus-triple endpoint difference at order $t^4$ is
+$$
+ J(L)v-Lz+L\sigma(e_1-e_2).
+$$
+Indeed the tails have size $O(t^2)$ at fixed $L$. The geodesic flow differs from the Euclidean tail displacements by $O(t^6)$ in these coordinates, since the Christoffel symbols are $O(t^2)$ and the segment displacements are $O(t^2)$. The frame parallel along a first radial extension is the registered frame at its unshifted point. The difference arising from the tilt of that extension is $O(t^4)$, and parallel motion on the short tails changes frame components by $O(t^4)$. Both frame changes affect the tail displacements by $O(t^6)$. The first-leg length correction changes the radial and second-leg displacements by $\sigma L(e_1-e_2)t^4$. At order $t^4$ the radial Jacobi displacement of the first-leg direction is $J(L)v\,t^4$, in place of the Euclidean $Lz\,t^4$. This proves the endpoint formula. Matching the $e_1$ component gives $\sigma=0$, and then $J(L)v=Lz$.
+
+For the relative signed holonomy, traverse the triple and the reversed pair. Split this loop into the narrow strip along the extended first legs and the polygon in the short tail neighborhood, using the connecting short chord from $p_L$ to $p'_L$. The strip is traversed as $p\to p_L\to p'_L\to p$. The curvature variation formula for parallel transport gives its $t^4$ rotation coefficient as
+$$
+ \int_0^L \mathcal R_s\left(e_1\times J(s)J(L)^{-1}Lz\right)\,ds.
+$$
+The variation field is $J(s)v$ in the radial parallel frame, and the strip orientation is the one for which its Euclidean signed area has positive coefficient of $e_1\times z$. The short tail polygon, closed using the same chord in the opposite direction, has leading vertices $0,-3e_1,-3e_1+e_2,-e_1+e_2,-e_1,0$ in units $Lt^2$ in the $p_L$ normal coordinates. Its vector area there is $-2e_3$. Its $t^4$ rotation contribution, brought back along the radial frame, is therefore $-2L^2\mathcal R_Le_3$. Both loops have holonomy logarithms of order $t^4$ at fixed $L$, so their product contributes the sum at this order. Consequently
+$$
+ H(L,0,g,\tau)=\mathcal R_p^{-1}\left[
+  L^{-2}\int_0^L \mathcal R_s\left(e_1\times J(s)J(L)^{-1}Lz\right)\,ds
+  -2\mathcal R_Le_3\right].
+$$
+
+At the waist the geodesic symmetry is an isometry. It is the product of the meridian reflection and the rotation of the angular sphere through $\pi$ about the angular base point. It acts on $T_pM$ by $-I$. In particular $\nabla\mathcal R=0$ there and $\mathcal R_s$ is even. Let $\mathcal R_2=(\nabla_{e_1}^2\mathcal R)_p$ and let $\mathcal B$ be the Jacobi operator at $p$ along $e_1$. Then $\mathcal R_s=\mathcal R_p+s^2\mathcal R_2/2+O(s^4)$ and $J(s)=s(I-s^2\mathcal B/6+O(s^4))$. At $g=\pm2,\tau=0$, use $z=4e_2$ and expand the strip, after division by $L^2$, as
+$$
+ 2\mathcal R_pe_3+L^2\left(\tfrac12\mathcal R_2e_3+
+                    \tfrac1{24}\mathcal R_p(e_1\times\mathcal B z)\right)+O(L^4).
+$$
+The local polygon term is $-2\mathcal R_pe_3-L^2\mathcal R_2e_3+O(L^4)$. After applying $\mathcal R_p^{-1}$ the Jacobi correction is transverse. The axial $L^2$ coefficient is thus
+$$
+ b_0=-\tfrac12\langle e_1,\mathcal R_p^{-1}\mathcal R_2e_3\rangle
+ =-\frac{(G-2)(U\lambda)}4\,
+         a_1a_3\left(1-(1+4/G)a_1^2\right).
+$$
+For the second identity differentiate the first curvature derivative in the tilted frame along the radial geodesic, taking $e_1,e_3$ parallel. At the waist $\lambda=f'/f=0$, and its derivative along the radial geodesic is $a_1 U\lambda$. The derivative of the inverse curvature map contributes zero because $\nabla\mathcal R=0$. At the waist $U\lambda=f''/f=-G$, so the displayed condition gives $b_0\ne0$.
+
+Set $t=h L^2$ with $h$ to be determined. Keep the transverse equations $H_2=H_3=0$, and divide the axial equation by $L^2$. The divided equation extends smoothly: for all nearby $g,\tau$, the formula for $H(L,0,g,\tau)$ has axial component zero at $L=0$ and zero first $L$ derivative because $\nabla\mathcal R=0$. The difference $H_1(L,t,g,\tau)-H_1(L,0,g,\tau)$ is smoothly divisible by $t$. At $L=0$, the transverse equations are $\tau/2$ and $(g^2-4)/2$. At $g=\pm2,\tau=0$ the divided axial equation is $b_0+hg$. Choose $g_0$ with sign opposite to $b_0$, so $h_0=-b_0/g_0>0$. The Jacobian in $(\tau,g,h)$ is triangular with diagonal $1/2,g_0,g_0$. The smooth solution for positive small $L$ gives $m=t^2=h(L)^2 L^4$ and makes the full relative rotation vector zero. Each leg is positive and both endpoints and lengths match by the same initial construction.
+
+For example $a_1=a_3=1/\sqrt2$ gives $b_0=(2+\sqrt2)/4$ and $h_0=(2+\sqrt2)/8$. The overlap clock estimate gives $C_2-C_3\sim 2|dN_p(e_1)|^2h_0^2L^6$. Under the same registered common-ordinate exposure, the full-law cosine deficit is asymptotic to
+$$
+ \frac{3\kappa |dN_p(e_1)|^2 h_0^2}{Z}\,L^6\log(1/L).
+$$
+
 ## The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
 
 `ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
