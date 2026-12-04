@@ -162,3 +162,39 @@ The exact chord expansion and azimuth error give a distance error $O(L^{-\epsilo
 The envelope $(1+|Ly|+|Lt(b-b_0)|)^{-N}$, restricted to the trim or its fixed-factor enlargement, has expectation $O(V_L)$ for $N>3$. This also holds for every translate. Its level box with scaled widths $2^j$ has Haar volume $O(2^{2j}V_L)$. Translation by $O(1/L)$ enlarges both scaled widths by at most a fixed factor, so a positive Fejér majorant in the frozen box transfers the same upper bound to the actual angles. Sum the levels with their decay weights.
 
 The local profile is continuous across the boundary $|z-\kappa x|=|x|$, where it vanishes. Its first weak derivatives decay rapidly. Convolve its periodic version with positive normalized trigonometric kernels of the three stated degrees. Shifts of size $(L\sqrt R)^{-1}$ in the short angle and $L^{-1+\epsilon/2}$ in the other two change the scaled coordinates by $O(R^{-1/2})$ and $O(L^{-\epsilon/2}(1+|z|))$, respectively. The cutoff changes by $O(L^{-\epsilon/2})$. The translated envelope bound controls the error both inside these shift ranges and outside them, where the kernel mass is $O_A(R^{-A/2}+L^{-A\epsilon/4})$ by choosing a fixed higher power of Fejér. This proves the approximation with the azimuth coupling intact. Each polynomial has $L^1$ norm $O(V_L)$, so its coefficient errors below $2L-6\log L$ contribute $o(V_L)$ by the short-axis Landau progression estimate. It suffices to control the single signed Fourier pairing of each retained polynomial on the remaining finite band for fixed $\epsilon,R$, then remove both truncations.
+
+### Dyadic frequencies of the moving-azimuth correction {#ou-native-prime-normalizer-dyadic-transverse}
+
+Write $V_L=L^{-2}\log L$, with $L=\log T$. The moving-azimuth correction above can be approximated by a single real trigonometric polynomial $P$. For fixed trim $0<h<1/2$ and $R\ge2$, the error in each of the empirical and model expectations is $O((h+R^{-1/2})V_L)+o_{h,R}(V_L)$. Its support is a union of boxes with degrees
+$$
+  |m_{\rm short}|\le CRL,\qquad |m_{\rm long}|\le CR/s,\qquad |m_b|\le CRLs,
+$$
+where $s$ ranges over dyadic scales in the retained interval up to fixed factors. The union contains $O_R(L^2\log L)$ modes and $\lVert P\rVert_2^2=O(V_L)$ for normalized Haar measure.
+
+To see this, partition the smooth long cutoff into terms $\chi_s$ supported where $t\asymp s$, with derivative $O(1/s)$. For each half-axis convolve $\chi_s(t)F_\kappa(Ly,Lt(b-b_0))$ with a product of positive normalized trigonometric kernels of the displayed degrees. Before convolution its absolute value is bounded by a constant times
+$$
+  1_{\operatorname{supp}\chi_s}(t)(1+L\,d_y+Ls\,d_b)^{-N},
+$$
+where $d_y,d_b$ are the angular distances from the transverse centers. The sublevels of $L\,d_y+Ls\,d_b$ up to $2^j$ have volume $O(2^{2j}L^{-2})$, also after enlargement by the frozen Fejér width $O(1/L)$. The translated envelope therefore has empirical and model expectations $O(L^{-2})$ for $N>3$. On shifts bounded by $R^{-1/2}(s,L^{-1},(Ls)^{-1})$, the rapid weak derivative bounds give a loss $O(R^{-1/2}L^{-2})$. The long shift is relative to $s$, so the rescaled azimuth changes by $O(R^{-1/2}(1+Ls\,d_b))$. In the kernel complement use the uniform translated envelope and the rapid kernel tails. Summing the errors over the scales gives the stated approximation.
+
+After convolution the bound holds with the long indicator replaced by $D_s(t)=(1+\operatorname{dist}(t,\operatorname{supp}\chi_s)/s)^{-N}$. This follows from the polynomial moments of the transverse kernels and the decay of the long kernel. One has $\int D_s=O(s)$ and $D_s\le1$. For $s\le v$ in one chart, use $D_s$ for long integration and the narrower transverse envelope at scale $v$. The absolute inner product is $O(s/(L^2v))$. Summing the dyadic ratios and then using the finite number of charts gives the claimed squared norm. Each box has $O_R(L)$ broad frequency pairs, which gives the support count.
+
+Outside the frozen box but in one such box, a mode can escape only in the short angle and satisfies $|\lambda_m|\gg L$, where $\lambda_m=\sum_j m_j\log p_j$. At each broad pair and each sign, the $|\lambda_m|$ form a progression of step $\log p_{\rm short}$. Hence summing the Landau remainder up to $B$ gives $O(L e^{B/2}/T)$ per progression, plus an exponentially small error. Put $B=2L-4\log L-D_L$, with $D_L\to\infty$ and $D_L=o(L)$. The total coefficient error on the added strip is $O_R(e^{-D_L/2})+o(1)$ per slab. Each slab polynomial has Haar $L^1$ norm $O(L^{-2})$, so the whole strip contributes $o(V_L)$. The frozen moments treat the interior. It remains to bound
+$$
+ \sum_{\substack{m\in\operatorname{supp}P\\|\lambda_m|>B}}\widehat P(m)
+ \left(\frac{1}{N(T)}\sum_{0<\gamma\le T}m_\gamma e^{i\gamma\lambda_m}
+       -\widehat\nu_L(-m)\right)=o_{h,R}(V_L).
+$$
+Here $\widehat\nu_L(m)=\int e^{-im\cdot\theta}\,d\nu_L$, and $m_\gamma$ is the exact analytic multiplicity. A sum of squared coefficient errors of size $o_{h,R}(V_L)$ over the same unique modes suffices by Cauchy–Schwarz.
+
+Even the enlarged coefficient bounds leave an error of this order possible for positive torus laws. For a nonzero even profile $k$ with smooth compact Fourier support, integrate $F_\kappa(x,z)$ in $z$, obtaining
+$$
+ H(x)=|x|\int_{-1}^1 [k(|x|\sqrt{1+u^2})-k(\sqrt2|x|)]\,du.
+$$
+The shear disappears in this integral by translation in $z$. If $x^{2q}$ is the first nonconstant Taylor term of $k$, $H$ has a nonzero $|x|^{2q+1}$ term. Hence $\widehat H$ has unbounded support. Choose $\xi>2/\log p_c$ with $\widehat H(\xi)\ne0$, and $n_L\in4\mathbb Z$ with $n_L/L\to\xi$. The 128 $c$-short half-axes have quarter-turn centers, whose phases then all equal one. The $c$-long half-axes are outside their long band at $n_L$. With a common short kernel of sufficiently large fixed $R$, its multiplier at $n_L$ is bounded below by $1/2$. Integrating the $c$-short charts gives
+$$
+ \int P\cos(n_L c)\,dm
+   =\frac{16}{\pi^3}A_{R,L}(n_L)\widehat H(n_L/L)
+      L^{-2}\int\chi(t)\,\frac{dt}{t}.
+$$
+The integral in $t$ equals $(1-2h)\log L+O(1)$, giving magnitude $\gg V_L$. Add the finite Fourier polynomial of the actual frozen coefficient errors to the model density. Its sup norm is $o(1)$. Perturb the resulting density by $\pm\eta\cos(n_Lc)$ for small fixed $\eta>0$. Both positive laws have the actual frozen coefficients and satisfy the Landau bounds throughout the union, because the only new modes have $|\lambda_m|>2L+\varepsilon L$ for some $\varepsilon>0$. Their $P$ expectations differ by order $V_L$. This shows precisely where the actual zero-specific estimate is needed.
