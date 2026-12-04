@@ -277,3 +277,69 @@ $$
 $$
 
 The sampled normalization differs from one by $O(\delta^2+\epsilon/\delta+\epsilon/h)$, using the row weights and cell quadrature on the bump squared. At time $s_Y$, the heat derivative bound gives $O(h^{-3/2}r^{3/2})$ for the sup norm of $u_{s_Y}$ and $O(h^{-5/2}r^{3/2})$ for its first derivative on the bump. The product with an input bump has sup norm $O(h^{-3}r^{3/2})$, first derivative $O(h^{-4}r^{3/2})$ and support volume $O(h^3)$. Therefore the row-weight and quadrature error in its inner product is $O(r^{3/2}(\delta^2+\epsilon/\delta+\epsilon/h))$. This is $o(r^{3/2})$, as is the normalization error relative to the terminal matrix. The cutoff equals one on this support, so the matrix is the compact-extension heat matrix. Consequently each sampled heat term has the same leading constant as the continuum. The operator order bound for replacing the heat term by the arithmetic transfer holds for the nonnegative graph operator too, and its compressed error is $O(r^{5/2})$. Subtraction gives the same $C_{\phi,c}$ and the same order of raw route separation.
+
+## The same prime-window calibration on the signed zeros {#ou-actual-full-prime-signed-zero-transport}
+
+Put $x_0=\log 2$, $d=\log(3/2)$, and take $0<b\le d/4$. Write $G_v$ for the normalized Gaussian of variance $v$, $P_v$ for the full bilateral prime-power window, and $R_v=-2\sum_{\gamma>0}m_\gamma e^{-v\gamma^2/2}\cos(\gamma\,\cdot)$ for the signed zero residual. The frozen RH theorem supplies the real zero ordinates. Define the centered linear combination and peak scale by
+$$
+ D_b f=f(x_0)-\tfrac12[f(x_0+b)+f(x_0-b)],\qquad
+ A_v=\frac{\log 2}{\sqrt{4\pi v}},\qquad g=1-e^{-b^2/(2v)}.
+$$
+Uniformly in this range of $b$, as $v\downarrow0$,
+$$
+ \frac{D_b P_v}{A_v g}=1+O(e^{-c/v}),\qquad
+ \frac{D_b R_v}{A_v g}=1+O\big(\sqrt v\,(v+b^2)\big)+O(e^{-c/v}).
+$$
+Both statements apply at the same prime center. [Full prime window and signed residual](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+The positive atom at $x_0$ gives $A_vg$ exactly. Every other prime-power atom and mirror is separated by at least $3d/4$ from the interval of the centered difference. Their combined second derivative there is $O(v^{-M}e^{-c_1/v})$ for a fixed $M$. Indeed the bilateral measure has mass $O((1+s)e^{s/2})$ in $[-s,s]$, by bounding $\Lambda(n)$ by $\log n$ and summing $n^{-1/2}$. Gaussian derivatives are a polynomial times the Gaussian, so summing on unit intervals in the logarithmic address proves the bound. The centered difference costs at most $b^2/2$ times the supremum of the second derivative. The ratio $b^2/g$ is at most $C(v+b^2)$ by the elementary bound $1-e^{-u}\asymp\min(u,1)$.
+
+Write $B_v=P_v-R_v$ in the explicit formula. The pole part $2e^{v/8}\cosh(t/2)$ has a bounded second derivative on the interval of interest. For the gamma part, use the angular Fourier convention and the digamma difference
+$$
+ \operatorname{Re}\psi(1/4+iu/2)-\psi(1/4)
+ =2\int_0^\infty \frac{e^{-s/2}}{1-e^{-2s}}\,[1-\cos(us)]\,ds .
+$$
+Its Gaussian-smoothed inverse transform is a multiple of $G_v(t)$ plus the weighted integral of $2G_v(t)-G_v(t-s)-G_v(t+s)$. To bound its first two derivatives on the peak interval, split the weight smoothly at a fixed distance smaller than half the distance of that interval from zero. The small-$s$ integrand has a second difference of order $s^2$ times Gaussian derivatives evaluated away from zero. This part and the multiple of $G_v$ are bounded uniformly as $v\downarrow0$. In the large-$s$ part the cut weight is smooth with bounded derivatives and integrable. Move derivatives of the translated Gaussians onto that weight. This gives a uniform second derivative bound for the full background. Thus $|D_b B_v|\ll b^2$, which after normalization gives the stated transfer error. [Angular explicit formula convention](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
+
+The signed-zero calibration remains effective with an actual finite height cutoff. For a fixed $\varepsilon>0$ let
+$$
+ H(v)=v^{-1/2}\sqrt{2(1+\varepsilon)\log\log(1/v)}
+$$
+for sufficiently small $v$, and let $R_{v,H}$ sum the positive ordinates through $H$, with their multiplicities. Then $D_b R_{v,H}/(A_vg)\to1$ uniformly in $0<b\le d/4$. Indeed $|1-\cos(b\gamma)|\le C\min(1,b^2/v)(1+v\gamma^2)$ and the first factor is comparable to $g$. For every fixed $0<\theta<1$ the unit-interval zero count bounds the relative tail by
+$$
+ C_\theta\sqrt v\,e^{-(1-\theta)vH^2/2}
+     \sum_{\gamma>0}m_\gamma(1+v\gamma^2)e^{-\theta v\gamma^2/2}
+ \ \ll_\theta\ \log(2+1/v)e^{-(1-\theta)vH^2/2}.
+$$
+To bound the sum, group ordinates in unit intervals with count $O(\log(2+t))$, then rescale $t$ by $\sqrt v$. Choose $\theta$ so that $(1-\theta)(1+\varepsilon)>1$.
+
+For the actual registered one-join and two-join paths, use their common elapsed time $T_h$ and common closing chord. Let $R_i$ now denote the tangent rotation of path $i$. Prepare a unit input axis $u$ and analyze the terminal spin along a unit axis $a$. The binary spin measurement has positive-outcome probability $(1+a^\mathsf{T}R_i u)/2$. Use the outcome to select the probe delay after arrival. For a positive result add delay $b$. For a negative result choose the added delays $0,2b$ with equal probability. Center the observer at $T_h+b+x_0$. The delay mean is $b$ in either outcome, and all added delays are nonnegative. Subtract the expectation for analyzer $-a$ from that for $a$. For each of the three kernels $P_v,R_v,R_{v,H}$ the result is exactly $(D_b f)a^\mathsf{T}R_i u$. This is a registered spin measurement followed by a specified delay probe. [Registered actual route and closed-frame comparison](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-paired-theta-frame-orbits)
+
+The matrix of these signed contrasts is a common scalar times $R_i$. The identity preparation calibrates that scalar. For the actual small equal-clock pair, $\|R_1-R_2\|\asymp h^2$. Hence all three matrices have a raw route gap of order $A_vg h^2$, and at $v\asymp h^2$ and $b\asymp h$ this is of order $h$. Before identity calibration the raw prime and full zero gains differ relatively by $O(h^3)$ at those scales. The specified finite-zero truncation gives a relative $o(1)$ error.
+
+### High-order calibration using positive delay laws
+
+For an integer $m\ge1$, let $L_b=I-(T_b+T_{-b})/2$, where $T_a f(x)=f(x+a)$. Use $(L_b^m f)(x_0)$ as the signed calibration. Assume $0<mb\le d/4$. The contribution of the positive prime-two atom is $A_v g_m$ with
+$$
+ g_m=\mathbb E\!\left[(1-\cos((b/\sqrt v)Z))^m\right],
+ \qquad Z\sim N(0,1).
+$$
+This follows from the Fourier transform of the Gaussian. Jensen's inequality gives $g_m\ge(1-e^{-b^2/(2v)})^m$. For the upper bound use $1-\cos x\le\min(2,x^2/2)$ and the finite Gaussian moment $\mathbb E Z^{2m}$. Thus $g_m\asymp_m\min(1,(b^2/v)^m)$.
+
+Each $L_b$ is minus half a centered second difference. Iterating the integral formula for that difference bounds its $m$th power by $2^{-m}b^{2m}$ times the supremum of the $2m$th derivative on the enlarged interval. The preceding gamma decomposition yields a uniform derivative bound to this order, since its small-$s$ term gains $s^2$ with Gaussian derivatives away from zero. The off-peak Gaussians still give an exponentially small bound. Consequently
+$$
+ \frac{(L_b^m P_v)(x_0)}{A_vg_m}=1+O_m(e^{-c_m/v}),\qquad
+ \frac{(L_b^m R_v)(x_0)}{A_vg_m}
+ =1+O_m\big(\sqrt v\,(v+b^2)^m\big)+O_m(e^{-c_m/v}).
+$$
+In the zero sum $L_b^m$ multiplies each cosine by $(1-\cos(b\gamma))^m$. Use the earlier cutoff argument with $1+v\gamma^2$ replaced by $(1+v\gamma^2)^m$. Its weighted zero count is still $O_m(v^{-1/2}\log(2+1/v))$ for a fixed Gaussian factor in the tail bound. Thus the same $H(v)$ is sufficient. At the matched scale $b\asymp\sqrt v$, the full-zero gain differs relatively from $A_vg_m$ by $O_m(v^{m+1/2})$. In this regime the cosine multiplier is bounded by $2^m$ and $g_m$ is bounded below. For $vH^2\ge1$ and $vH\le1$, the unit-interval zero count gives the sharper relative tail
+$$
+ O_m\!\left(\frac{\log(2+H)}{\sqrt v\,H}e^{-vH^2/2}\right).
+$$
+Indeed, group ordinates in intervals starting at $H+j$, $j\ge0$. After factoring out $e^{-vH^2/2}$, bound each weight by $e^{-vHj}$ and use $\log(2+H+j)\le\log(2+H)+j/(2+H)$. The resulting two geometric sums give $O(\log(2+H)/(vH))$ before multiplication by $\sqrt v$. Write $\ell=\log(1/v)$. One can take $H=v^{-1/2}\sqrt{2\log\ell}$ for relative $o(1)$ error. To use the isolated peak as a direct calibration with relative $o(v)$ error for each path, take $H=v^{-1/2}\sqrt{2\ell+(1+\varepsilon)\log\ell}$ for fixed $\varepsilon>0$. The relative truncation error is then $O_m(v\ell^{-\varepsilon/2})$, and the full-zero gain error is also $o(v)$.
+
+The delays can still be nonnegative and drawn from positive probability laws. Let $J$ be binomial with parameters $(2m,1/2)$. After a positive analyzer outcome draw $J$ conditional on $J-m$ even. After a negative outcome draw it conditional on $J-m$ odd. Use the added delay $Jb$ and center $T_h+mb+x_0$. Reflection $J\mapsto2m-J$ preserves each conditional law, so both means are $mb$. The coefficients of $L_b^m$ at displacements $kb$ are $(-1)^k2^{-m}\binom{2m}{m+k}$. Each parity has half the binomial mass, so subtracting the two opposite-analyzer readings gives
+$$
+ 2^{1-m}(L_b^m f)(x_0)\,a^\mathsf{T}R_i u .
+$$
+For fixed $m$, $b\asymp h$ and $v\asymp h^2$, the original signed route gap is still of order $h$ in the raw units. The full-zero and full-prime gain mismatch relative to the prime peak improves to $O_m(h^{2m+1})$. Every coefficient arises from the displayed positive conditional delay laws.

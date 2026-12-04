@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c7a67b64047cd1df1349d9c817197a0b54069757",
-  "pinned_at": "2026-12-04T16:08:39Z",
+  "commit": "2c3d54d03766411aea1aa0b43b5759c028db7c25",
+  "pinned_at": "2026-12-04T17:11:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2114,6 +2114,32 @@
       "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
       "line": 465,
       "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.higher_gap_recurrence",
+      "kind": "theorem",
+      "statement_id": "sha256:cef0f0f1b09554e2e20bb08fdb5d680ff1e31de18d5163d24609196306390810",
+      "line": 789,
+      "signature": "theorem higher_gap_recurrence (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.quartic_quintic_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:cef0f0f1b09554e2e20bb08fdb5d680ff1e31de18d5163d24609196306390810",
+      "line": 811,
+      "signature": "theorem quartic_quintic_correction (m : ℕ) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -25969,6 +25995,14 @@
       "statement_id": "sha256:db9e9bb4430d3e35135dc296dee377f026345059326d011ef77987478f8eeea8",
       "line": 32,
       "signature": "theorem environment_marginal_channel {d e : Nat} (record : Fin d -> Fin e -> ℂ) (rho : Matrix (Fin d) (Fin d) ℂ) : let recording : Matrix (Fin d × Fin e) (Fin d) ℂ"
+    },
+    "D5/S3/Quantum/Decoherence/LabelResetSupport.pure_marginal_factors": {
+      "module": "D5/S3/Quantum/Decoherence/LabelResetSupport",
+      "name": "LabelResetBandwidth.pure_marginal_factors",
+      "kind": "theorem",
+      "statement_id": "sha256:ae35e6ed97b8c5808fd7d986c30729825be35e0fe9497de55f574347391e753f",
+      "line": 232,
+      "signature": "theorem pure_marginal_factors (w : X → ℂ) (hw : star w ⬝ᵥ w = 1) {A : Matrix (X × D) (X × D) ℂ} (hA : A.PosSemidef) (hwA : partialTraceRight A = pure w) : A = pure w ⊗ₖ partialTraceLeft A"
     },
     "D5/S3/Quantum/Decoherence/NonselectiveMarginalization.nonselective_recording_marginal": {
       "module": "D5/S3/Quantum/Decoherence/NonselectiveMarginalization",
