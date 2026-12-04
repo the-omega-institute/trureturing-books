@@ -110,6 +110,8 @@ $$
 
 模 $9$ 的 $81$ 个可达三元组中，$57$ 个的三个坐标都不被 $9$ 整除。它们沿几乎每个固定方向等频出现，所以从根八分球只测一次方向再逐层细分时，在自然密度为 $19/27$ 的深度上，仅用这个筛就能认证全部三条射线。具体地，写 $R(n)=e^\gamma\ln\ln n-\sigma(n)/n$，每条由模 $9$ 认证的射线上的所有合法端点均有 $R(n)>e^\gamma\ln\ln n/100$。[逐方向频率与端点余量下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419040196)
 
+还可以问，在第 $t$ 帧读数时，三种标号中余量最好的一条，能保证多大的最低余量？记 $m(q)=\min_{k\ge0,\,64^kq>5040}R(64^kq)$。对长度为 $t$ 的每个蓝图词 $w$，先取三条射线中最大的 $m(q_j(w))$，再对所有 $w$ 取最小值。所得量与 $e^\gamma\ln(t\ln64)$ 的比值趋于 $1/9$。常数来自因子 $3$ 的亏损：至少一个地址至多含一个因子 $3$，其约数比来自 $3$ 的乘数至多为 $4/3$，即饱和值 $3/2$ 的 $8/9$。反向可选同一蓝图词并共同补零，使另两个地址含有全部规定的小素数幂，并使第三个地址只在 $3$ 上欠缺高幂。[三个射线极小值的极限与构造](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419084911)
+
 蓝图的末门还给出一个无条件的算术筛。若写完这帧的整数 $m=64q+g>5040$ 具有非正 Robin 余量，则末门必须为 $21$，且入门偏移 $c=0$。确实，$g\ne0$ 时 $m$ 中因子 $2$ 的指数至多为 $5$；$g=0$ 而 $c\ne0$ 时，前缀最后一次选择的角是 $1$ 或 $2$，其后只可能选中央 $3$，所以 $q$ 中因子 $2$ 的指数至多为 $1$，$m$ 中至多为 $7$。Hertlein 对指数至多 $19$ 的整数已证明 Robin 严格不等式，剩余情形只有从 $c=0$ 写 $111_4$。同一文献界还要求非正端点末尾至少有十个四进零；第一次选角 $0$ 后偏移归零，故末三个完整蓝图帧必为 $21\mid21\mid21$。实际触发严格负停机仍需对端点的余量给出负上界。[Hertlein，定理 1](https://math.colgate.edu/~integers/s71/s71.pdf) · [末门筛的量词与证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410945139)
 
 从哨兵 $1$、偏移 $0$ 开始，重复任意至多五帧的蓝图词。在任意一帧截断，再接任意多个算术零门，每个大于 $5040$ 的端点都严格满足 Robin 不等式。只看原始地址时，可以用末尾的 $21\mid21\mid21$ 缩小范围，四、五帧分别只须考察 $253$ 与 $20{,}161$ 个带起点的词。要证明整条射线上的结论，需要补零后仍然有效的奇因子。[原始端点计数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7411493936) · [短周期的奇素数轨道核验](https://github.com/the-omega-institute/trureturing-experiments/blob/a1f3c66b2a04cd6e06a66bf3ae6d194184de2b1b/experiments/quantum-geometry/replay/robin-blueprint-period-sieve.py)
