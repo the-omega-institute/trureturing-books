@@ -366,6 +366,34 @@ $C>0$ 来自 $g$ 的严格凹性和 $g(0)=0$。在 $\kappa=DA/(2\pi C)$ 与 $2DA
 
 
 
+<a id="ou-five-phase-exact-zero-pair-compression"></a>
+
+**五相位与二阶矩的精确配重（`ARGUED`）。** 沿用上面的全谱权重 $H(\gamma)=3u\,\operatorname{sinc}^4(u\gamma)$，其中 $u=1/256$。由临界线定理 [@thm-ou-ch03-imported-rh]，对实纵标的两个符号按解析重数求和，记归一化常数为 $Z=\sum_\gamma H(\gamma)$。零点计数 $O(T\log T)$ 和 $H(\gamma)=O(|\gamma|^{-4})$ 保证总权重及二阶矩收敛。$\zeta(1/2)\ne0$，这也可由交错 $\eta(1/2)$ 级数看出。设归一化纵标为 $\Gamma$，记 $F(s)=\mathbb E\cos(s\Gamma)$、$\mu_2=\mathbb E\Gamma^2$。五相位 Gram 的条目为 $G_{jk}=F((j-k)t)$，$0\le j,k\le4$。
+
+在每个 $0<t<1/512$，从 $H(x)>0$ 的实际共轭对 $\pm x$（$x>0$）中选点。非负对权之和为一，每对平分给两符号，选点与配权均可随 $t$ 改变。报告向量 $(x^2,\cos(tx),\cos(2tx),\cos(3tx),\cos(4tx))$ 的期望落在实际取值的凸包。由五维 Carathéodory 定理，至多六对即可精确保持 $G$ 与 $\mu_2$。[积分落在实际凸包的冻结声明](https://github.com/the-omega-institute/trureturing/blob/d5c400a96791976b4bef6048c6db3339564687db/D5/S3/Analytic/Convexity/MeasurableFiniteMoments.lean#L108)
+
+五对的障碍来自伽马项。取变换约定 $\widehat g(\gamma)=\int g(v)e^{i\gamma v}\,dv$。$H$ 的逆变换是四重盒卷积 $g=3u(\mathbf1_{[-u,u]}/(2u))^{*4}$，也即
+
+$$
+g(v)=\frac1{32u^3}\sum_{j=0}^4(-1)^j\binom4j(v-(2j-4)u)_+^3 .
+$$
+
+用 $g_s(v)=[g(v+s)+g(v-s)]/2$ 代入显式公式。下文的分段多项式测试也可先以光滑偶概率密度卷积，再取极限。其变换至少二阶衰减，足以控制零点和及伽马积分。$0<s<2u$ 时支集半径 $4u+s<\log2$，素数项消失。极点项是 $2H(i/2)\cosh(s/2)$。伽马背景的积分核为 $K(v)=2e^{-v/2}/(1-e^{-2v})$，在正半轴积分 $K(v)[g_s(0)-g_s(v)]$，另有乘 $g_s(0)$ 的常数项。对任一内部 $s$，靠近 $v=0$ 的积分可在同一三次多项式片内展开，差量含因子 $v^2$。其余部分对每个平移项分别在移动结点处分段积分，此时核在正半轴解析，且尾部指数衰减。这给出 $F$ 在 $0<s<2u$ 的实解析性。[经典显式公式的冻结声明](https://github.com/the-omega-institute/trureturing/blob/d5c400a96791976b4bef6048c6db3339564687db/D5/S3/Weil/ZetaBridge/ClassicExplicitFormula.lean#L138)
+
+对余项 $r_s=g_s-g-s^2g''/2$，每个截断三次项在其结点 $\kappa$ 贡献 $(s-|v-\kappa|)_+^3/2$，仍乘原系数。所以近零时 $r_s(0)=c s^3$，$c=3/(32u^3)$。由于 $K(v)=1/v+O(1)$，从 $v=s$ 积起的常数差量给出 $c s^3\log(1/s)$，而 $0<v<s$ 的差量和常数背景合计为 $O(s^3)$，远离零的凸起和极点余项均为 $O(s^4)$。有限个有效零点对只能给出 $O(s^4)$，因此有效支撑无限且 $Z>0$。于是
+
+$$
+F(s)=1-\frac{\mu_2s^2}{2}+a s^3\log(1/s)+O(s^3),\qquad a=c/Z>0 .
+$$
+
+给各报告添上质量坐标，令 $\Delta(t)$ 为五个不同候选对的列 $(1,x_i^2,\cos(tx_i),\ldots,\cos(4tx_i))^{\mathsf T}$ 后接全谱列 $(1,\mu_2,F(t),\ldots,F(4t))^{\mathsf T}$ 的行列式。从四个余弦行消去常数和二次项。按全谱列展开，候选列的首项取互异的偶次数 $4,6,8$，给出 $t^{18}$ 和平方纵标的 Vandermonde 因子。全谱列给出 $t^3\log(1/t)$，频率系数是行 $(k^4/4!,-k^6/6!,k^8/8!,k^3)$（$k=1,2,3,4$）组成的行列式，等于 $1/14$。直接从质量和二阶矩两行取全谱项则为 $O(t^{28})$。因此
+
+$$
+\Delta(t)\sim \frac{a}{14}t^{21}\log(1/t)\prod_{i<j}(x_j^2-x_i^2).
+$$
+
+每组五对只能在该非零解析行列式的孤立零点处匹配，即使允许有符号权重也是如此。用零权补足更小支撑，遍历可数个五元组，就得到除至多可数个滞后外恰需六对。每个固定有限目录在区间内部的紧子区间上只有有限个候选例外。若某组五对的 $\Delta(t)\ne0$，全谱列到该组候选列所张空间的欧氏距离为 $|\Delta(t)|/\|n\|_2$，其中 $n$ 是按全谱列展开所得的带符号余子式向量。固定有限目录在例外之外可对这些距离取正的最小值。若要在无界目录上统一控制近似误差，须另证误差下界。[样条推导、行列式及复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296361411)
+
 返回[截断谱的实验](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)。
 
 <a id="grouped-prime-power-tail-proof"></a>

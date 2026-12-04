@@ -366,6 +366,34 @@ Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. A
 
 
 
+<a id="ou-five-phase-exact-zero-pair-compression"></a>
+
+**Exact reweighting for five phases and a second moment (`ARGUED`).** Use the full-spectrum weights $H(\gamma)=3u\,\operatorname{sinc}^4(u\gamma)$ above, with $u=1/256$. By the critical-line theorem [@thm-ou-ch03-imported-rh], sum over both signs of the real ordinates with analytic multiplicity and write $Z=\sum_\gamma H(\gamma)$ for the normalizing constant. The zero count $O(T\log T)$ and decay $H(\gamma)=O(|\gamma|^{-4})$ give a finite total weight and second moment. The alternating $\eta(1/2)$ series also gives $\zeta(1/2)\ne0$. For the normalized ordinate $\Gamma$, set $F(s)=\mathbb E\cos(s\Gamma)$ and $\mu_2=\mathbb E\Gamma^2$. The five-phase Gram has entries $G_{jk}=F((j-k)t)$, $0\le j,k\le4$.
+
+At each $0<t<1/512$, choose actual conjugate pairs $\pm x$ with $x>0$ and $H(x)>0$. The nonnegative pair masses sum to one, with each mass split evenly between the signs. Both the pairs and their masses may depend on $t$. The expectation of the report vector $(x^2,\cos(tx),\cos(2tx),\cos(3tx),\cos(4tx))$ belongs to the convex hull of its actual values. Carathéodory's theorem in five dimensions thus gives at most six pairs reproducing $G$ and $\mu_2$ exactly. [Frozen theorem on integrals in the actual convex hull](https://github.com/the-omega-institute/trureturing/blob/d5c400a96791976b4bef6048c6db3339564687db/D5/S3/Analytic/Convexity/MeasurableFiniteMoments.lean#L108)
+
+The gamma term gives the obstruction to using five pairs. With the convention $\widehat g(\gamma)=\int g(v)e^{i\gamma v}\,dv$, the inverse transform of $H$ is the fourfold box convolution $g=3u(\mathbf1_{[-u,u]}/(2u))^{*4}$, or
+
+$$
+g(v)=\frac1{32u^3}\sum_{j=0}^4(-1)^j\binom4j(v-(2j-4)u)_+^3 .
+$$
+
+Apply the explicit formula to $g_s(v)=[g(v+s)+g(v-s)]/2$. For the piecewise polynomial tests here, first convolve with a smooth even probability density and then take the limit. At least quadratic transform decay controls the zero sum and the gamma integral. For $0<s<2u$ the support radius is $4u+s<\log2$, so the prime term vanishes. The pole term is $2H(i/2)\cosh(s/2)$. The gamma term integrates $K(v)[g_s(0)-g_s(v)]$ over the positive half-line, with $K(v)=2e^{-v/2}/(1-e^{-2v})$, and has a constant multiple of $g_s(0)$. Locally at each interior $s$, the integral near $v=0$ uses a single cubic piece, and the difference contains a factor $v^2$. Away from zero, integrate each translate on its own intervals between moving knots. The kernel there is analytic with an exponentially decaying tail. This gives real analyticity of $F$ on $0<s<2u$. [Frozen classical explicit formula](https://github.com/the-omega-institute/trureturing/blob/d5c400a96791976b4bef6048c6db3339564687db/D5/S3/Weil/ZetaBridge/ClassicExplicitFormula.lean#L138)
+
+For the remainder $r_s=g_s-g-s^2g''/2$, each truncated cubic at a knot $\kappa$ contributes $(s-|v-\kappa|)_+^3/2$ with its original coefficient. Thus $r_s(0)=c s^3$ near zero, with $c=3/(32u^3)$. Since $K(v)=1/v+O(1)$, integrating the constant difference from $v=s$ gives $c s^3\log(1/s)$. The difference on $0<v<s$ and the constant gamma contribution give $O(s^3)$. The bumps away from zero and the pole remainder are $O(s^4)$. A finite active spectrum would give an $O(s^4)$ remainder, so there are infinitely many active pairs and $Z>0$. It follows that
+
+$$
+F(s)=1-\frac{\mu_2s^2}{2}+a s^3\log(1/s)+O(s^3),\qquad a=c/Z>0 .
+$$
+
+Include the mass coordinate. Let $\Delta(t)$ be the determinant with five distinct candidate columns $(1,x_i^2,\cos(tx_i),\ldots,\cos(4tx_i))^{\mathsf T}$ followed by the target column $(1,\mu_2,F(t),\ldots,F(4t))^{\mathsf T}$. Subtract the constant and quadratic terms from the four cosine rows. Expanding by the target column, the leading candidate minor uses the distinct even degrees $4,6,8$. This gives $t^{18}$ and the Vandermonde factor in the squared ordinates. The target column supplies $t^3\log(1/t)$. The determinant of the frequency rows $(k^4/4!,-k^6/6!,k^8/8!,k^3)$ for $k=1,2,3,4$ equals $1/14$. The contributions from the target's mass and second-moment entries are $O(t^{28})$. Hence
+
+$$
+\Delta(t)\sim \frac{a}{14}t^{21}\log(1/t)\prod_{i<j}(x_j^2-x_i^2).
+$$
+
+Each five-pair selection can match only at isolated zeros of this nonzero analytic determinant, even with signed weights. Extend smaller supports by zero weights and take the union over the countable set of five-tuples. Six pairs are therefore necessary and sufficient outside at most countably many lags. For a fixed finite catalogue there are only finitely many candidate exceptions in each compact interior subinterval. If a five-pair tuple has $\Delta(t)\ne0$, the Euclidean distance from the target column to the span of its candidate columns is $|\Delta(t)|/\|n\|_2$, where $n$ is the vector of signed cofactors along the target column. For a fixed finite catalogue the minimum of these distances is positive outside the candidate exceptions. Uniform approximate separation over unbounded catalogues would require a separate bound. [Spline derivation, determinant and calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296361411)
+
 Return to the [spectral cutoff experiments](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail).
 
 <a id="grouped-prime-power-tail-proof"></a>
