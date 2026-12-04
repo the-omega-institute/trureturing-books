@@ -34458,6 +34458,19 @@
       "line": 162,
       "signature": "theorem negIndex_conj_le {Q : Matrix m m K} (hQ : Q.IsHermitian) (B : Matrix m d K) : negIndex (isHermitian_conjTranspose_mul_mul B hQ) ≤ negIndex hQ"
     },
+    "D5/S3/Weil/ZetaPntBounds/FiniteDyadicMobiusEnergy.riemannHypothesis_iff_cofinal_energy_pow": {
+      "module": "D5/S3/Weil/ZetaPntBounds/FiniteDyadicMobiusEnergy",
+      "name": "D5.S3.Weil.ZetaPntBounds.FiniteDyadicMobiusEnergy.riemannHypothesis_iff_cofinal_energy_pow",
+      "kind": "theorem",
+      "statement_id": "sha256:8214785131a702723c1f24ae74ec8b8f83fdce95af4c1d9385ad2cbac2089839",
+      "line": 450,
+      "signature": "theorem riemannHypothesis_iff_cofinal_energy_pow : RiemannHypothesis ↔ ∀ k : ℕ, 0 < k → ∀ N : ℕ, ∃ P : ℕ, N ≤ P ∧ (energy P)^k ≤ (P : ℚ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Weil/ZetaPntBounds/MobiusEnergyPointwise.unweighted_mobius_prefix_power_bound": {
       "module": "D5/S3/Weil/ZetaPntBounds/MobiusEnergyPointwise",
       "name": "D5.S3.Weil.ZetaPntBounds.MobiusPartialSumL2Divergence.unweighted_mobius_prefix_power_bound",
