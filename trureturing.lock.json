@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cc79bb363f1a6fb35ea597aa419415430412049b",
-  "pinned_at": "2026-12-04T02:39:38Z",
+  "commit": "e957e5d9b71cc7003e7d15f482b06f9dcad9843b",
+  "pinned_at": "2026-12-04T04:32:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15469,6 +15469,19 @@
       "statement_id": "sha256:6e765b8821c95ad47951f58fbee777a22ee52c977271fd845ef02bd91ae3f9ce",
       "line": 86,
       "signature": "theorem adaptive_readings_not_injective (step : List ℝ → ClockTable) (n : ℕ) (hn : n ≤ 53) (p : ClockTable) (hp : Legal p) (hpositive : ∀ x, 0 < p x) (ε : ℝ) (hε : 0 < ε) : ∃ q : ClockTable, Legal q ∧ p ≠ q ∧ (∀ x, 0 < q x ∧ |q x - p x| < ε) ∧ transcript step p n = transcript step q n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockUnboundedCover.result": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockUnboundedCover",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockUnboundedCover.result",
+      "kind": "theorem",
+      "statement_id": "sha256:edf5cdde37ad2f3f63f1cfb10b05c5f127413740937361d0e10781850bfa5dd3",
+      "line": 586,
+      "signature": "public theorem result : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
