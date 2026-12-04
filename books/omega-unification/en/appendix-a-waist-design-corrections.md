@@ -14,6 +14,42 @@ Compare the one- and two-join paths in the same [equal-time waist family](append
 
 Use this normal to project all four slots of the curvature tensor onto $n^\perp$. The Gauss equation gives the intrinsic spatial curvature because the initial extrinsic curvature vanishes. At the double waist put $q=4+2\sqrt2$. The spatial Ricci eigenvalues are $2q$ in the two meridional directions and $q+q^2/2$ in the four angular directions. Let $P_m$ project onto the meridional eigenplane. The outgoing leg of the two-join route lies on the waist sphere, so its unit tangent satisfies $|P_m v_2|=0$. The one-join route starts with a leg $AK$ of length $\ell$ ending at meridional distance $d$ from the waist. This short geodesic stays on one side of the waist. Its distance from the waist is concave along the leg, giving $|P_m v_1|\ge d/\ell$. In this family $d/\ell$ tends to $1/(6+\sqrt{15})$. The limiting spatial Ricci readings for the two tangents consequently differ by $0.1691218\ldots$ in the slice identified by curvature. For timelike lifts moving at nonzero speed, project each four-velocity into this space and normalize to obtain the same reading. The distinction persists when the initial relative accelerations of free-fall rulers have been tuned to isotropy. [Spacetime normal, finite-arclength bound and boost tolerance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356292406)
 
+### A shutter between the first corners and a modulation switch {#ou-waist-shutter-modulation-switch}
+
+`MODEL / ARGUED` On the symmetric same-side waist routes take $0<\epsilon\le\pi/8$ and $\beta=\arctan((1+\sqrt2)\tan\epsilon)$. The one-turn and two-turn leg angles are $(\epsilon+\beta,\epsilon+\beta)$ and $(\epsilon,2\beta,\epsilon)$, both of total angular length $L=2(\epsilon+\beta)$. Travel at a common constant speed with no dwell at the corners. Normalize the duration to one and put the nominal shutter halfway between the first corners at $\epsilon/L$ and $1/2$. Its distance to either corner is $\delta_*=\beta/(2L)$. Each copy may move the shutter by at most $\delta$ using any strictly increasing clock that fixes the endpoints. [Full-trajectory retiming bounds on the same routes](appendix-a-waist-equal-time-designs.md#ou-waist-mounting-time-tolerance)
+
+Close the path before the shutter by its short geodesic, using $1$ as the reference in a common spin frame. For $\delta<\delta_*$, the one-turn prefix stays on the first leg and has identity spin. The two-turn prefix has entered the middle leg and its spin is $(1+ti)/\sqrt{1+t^2}$. If it has traversed middle-leg angle $v$, the ratio of the radial and scalar components of the two-leg spin product gives $t=\tan(\epsilon/2)\tan(v/2)$. Each two-turn copy therefore has
+
+$$
+t\ge t_*=\tan(\epsilon/2)\tan\bigl(L(\delta_*-\delta)/2\bigr)>0.
+$$
+
+At displacement $\delta_*$ the two-turn shutter can land on its first corner and the one-turn shutter can stay on its first leg. Both prefixes can then give the identity spin.
+
+Make each record from two copies of the same route. They share a positive ordinate $\gamma$ with mass $m_\gamma/[\lambda_1(\gamma^2+1/4)]$, weighted by analytic multiplicity $m_\gamma$, where $\lambda_1$ is the first Li coefficient. The two conjugate halves have equal mass, so the positive side contributes half of the frozen sum $2\lambda_1$. Put $Z=200/(\gamma^2+1/4)$, $X=Z-\mathbb E Z$ and $V=\operatorname{Var}Z>0$. Independently of this preparation and of each other, draw a fair switch $B\in\{0,1\}$ and a fair sign $S\in\{-1,1\}$. On copy $\ell$ use address $2$ with probability $p_\ell+BSA X$ and address $0$ otherwise, with common gain $A>0$. The probabilities must be valid for either sign. First draw the full vector consisting of the ordinate, both baselines and both retimings, allowing dependence across copies. Conditional on this entire vector, $(B,S)$ remains uniform on its four settings. Conditional on these controls, the two copies draw their addresses and clicks independently of one another. Keep only $B$ and the click count $K$. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Frozen sum identity for the first Li mass](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum)
+
+At slope $t$ the squared overlaps for addresses $0,2$ are $1/(1+t^2)$ and $(1-t)^2/[4(1+t^2)]$. With click response $H(u)=8(1-u)(1+4u)/15$, call the two responses $a(t)$ and $a(t)+s(t)$. The allowed slopes are below $1/2$. On this range $s(t)$ stays positive and decreases strictly from $s(0)=4/5$. Each click has mean $a(t_\ell)+s(t_\ell)(p_\ell+BSA X)$ given the controls. Multiply the two means, average over $S$, and subtract the switch settings. The baseline double-click rate and the linear terms cancel, giving
+
+$$
+C=\Pr(K=2\mid B=1)-\Pr(K=2\mid B=0)
+=A^2\mathbb E[s(t_1)s(t_2)X^2].
+$$
+
+The expected count is the same in both settings, so their three cell probabilities differ by $(C,-2C,C)$. The score $(2B-1)(1/2-\mathbf 1_{\{K=1\}})$ has range length one and expectation $C$. Thus for independently fitted retimings and baselines the total variation of the two $(B,K)$ laws is at least $A^2V[s(0)^2-s(t_*)^2]$. For $A=1/40$ the coefficient in the double-click contrast is $1/1600$. At $\delta_*$ the two routes can use identity prefixes and identical baselines, making the entire joint law agree. This gives the sharp shutter displacement threshold.
+
+`NUM` At $\tan\epsilon=1/3$, $\delta=4/25$ and $A=1/40$, the attainable slope interval has endpoints about $0.00154266,0.05545826$. Enclosures for the first eight positive ordinates give a lower bound on the full-spectrum variance and a tagged total variation greater than $1.68\times10^{-8}$. [Ordinate enclosures](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) If the two reported joint laws themselves have total variation errors at most $\eta_1,\eta_2$, subtract $\eta_1+\eta_2$ from the guaranteed gap. This report error budget is separate from the shutter displacement budget.
+
+`ARGUED / NUM` Erasing $B$ permits an exact collision. Use baseline $1/2$ on the one-turn route. On the two-turn route both copies share slope $l=1/500$ or $h=1/20$, with probability $w$ for the latter, independently of the ordinate. Write $\bar a=(1-w)a(l)+wa(h)$ and $\bar s=(1-w)s(l)+ws(h)$ for the baseline and increment of the mixed response. The fixed address baseline $p(w)=(2/5-\bar a)/\bar s\in(0.50,0.51)$ keeps the mean per click at $2/5$. After erasing the switch, the two-turn minus one-turn double-click rate is
+
+$$
+\begin{aligned}
+D(w)={}&w(1-w)\bigl[a(h)-a(l)+(s(h)-s(l))p(w)\bigr]^2\\
+&-\tfrac12 A^2 V\bigl[s(0)^2-(1-w)s(l)^2-ws(h)^2\bigr].
+\end{aligned}
+$$
+
+The variance lower bound gives $D(0)<0$. Since $0<Z<1$, the upper bound $V\le1/4$ gives $D(1/2)>0$. Continuity gives an exact collision for the full Li law. Equal means and double-click rates fix all three count probabilities. A separate projection of the terminal spin onto the one-turn spin line still gives a share difference greater than $0.00163386$. [Shutter geometry, switch contrast and exact collision calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346185181)
+
 ### An enclosure for the best waist design {#ou-body-intrinsic-waist-global-enclosure}
 
 `ARGUED` For the curvature-calibrated analyzer, the supremum of the leading Cayley coefficient over the fully multiplicative near-waist equal-time designs lies in $(0.02032502,0.02032510)$. The strict feasible lower bound uses the angular middle leg. Normalize the shorter outer normal length to one, and call the longer one $c\ge1$ and the middle one $b>0$. Put $x=\cos\theta$, $s=\sin\theta$ with $x,s\ge0$, and write $h=1/\sqrt2$, $R=h-1/2$, and $e=R/h$. Up to reflections and exchanging outer legs, the two meridian sign choices give the same three-leg length
@@ -275,6 +311,36 @@ $$
 1-2s+(s-2)s^4+e^2(1+s)(1-s)^4=0.
 $$
 Differentiating the pure-leg coefficient on the limiting length cap gives this polynomial as its derivative sign. As in the waist meridian case, its derivative is strictly negative, and its values at zero and one have opposite signs. The sharp leading value is the coefficient at $s=s_e$ and $m=(1-s_e)^2$, approached by strict designs. It decreases strictly as $|\lambda_0|$ increases because the coefficient increases strictly with $e$ and $R_{\mathrm{eff}}=h-1/(2\cos\lambda_0)$ decreases. The limit as nonzero latitudes tend to zero is the meridian-middle waist value in $(0.00209484,0.00209486)$. At zero latitude the tilted branch is feasible and gives the larger value in $(0.02032509493820270,0.02032509493820285)$. These are limits of families approaching regular points.
+
+## A signed pole projection separates eight equal-clock routes {#ou-waist-signed-latitude-readout}
+
+`MODEL / ARGUED` Fix ordered endpoints $A,E$ with $-1<A\cdot E<1$, total angular length $L$, and the closed-loop transport angle $\phi\in(-\pi,\pi)$ measured after returning from $E$ to $A$ along the minor great-circle arc. Take the right-hand direction about $A$ as positive. Consider three open-route legs $(a,b,c)\in(0,\pi/2)^3$ and two signed right turns $\epsilon,\eta\in\{-1,1\}$. This is a signed version of the [four-branch waist inversion](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport). Put $B=b/2$, $U=(L-b)/2$, $d=-\epsilon\eta$, $D=(a+dc)/2$, and $J=(a-dc)/2$. In the starting frame with radial direction $i$ and first tangent $j$, write $Z(x)=\cos(x/2)+k\sin(x/2)$. The positive-scalar lift of open transport is $Z(a)(\cos B-\epsilon j\sin B)Z(dc)$. Factoring out the direct minor-arc rotation gives its scalar and radial components $w,s$ from the endpoint and closed-loop data.
+
+$$
+\begin{aligned}
+w&=\cos B\cos D=\sqrt{(1+A\cdot E)/2}\,\cos(\phi/2),\\
+s&=\epsilon\sin B\sin J=\sqrt{(1+A\cdot E)/2}\,\sin(\phi/2).
+\end{aligned}
+$$
+
+Put $\kappa=\cos(L/2)$. Opposite turns give $D=U$ and hence $\cos(b-L/2)=2w-\kappa$. The outer legs are $U\pm J$, with $\sin J=s/(\epsilon\sin B)$. Same-sign turns give $J=U$ and hence $\cos(b-L/2)=\kappa+2|s|$. Both turns have sign $\operatorname{sgn}s$ and the outer legs are $U\pm D$, with $\cos D=w/\cos B$. Keep only positive acute solutions and count ordered routes. For each admissible solution, a unique rotation fixing $A$ aligns the raw endpoint with $E$.
+
+Replay the angular vertices at a common regular latitude $u$. Use the metric $du^2+f(u)^2g_{S^2}$ with $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$ and $|u|<\pi/(4\sqrt2)$. Set $\lambda=-f'(u)$ and start with the oriented unit meridian. Identify this direction isometrically with the angular radius at each point. Along a great-circle leg of angular length $\ell$, the unit meridian $m$ and angular tangent $T$ satisfy $\nabla m=f'T$, $\nabla T=-f'm$ per unit angular length, and the great-circle pole is parallel. The parallel vector turns by $\lambda\ell$ in the moving frame, which itself turns by $\ell$. Thus the identified open transport $P_\lambda$ rotates by $(1+\lambda)\ell$ about each leg's pole. Carry the vector continuously through the turns. Put $K=(A\times E)/\lVert A\times E\rVert$. Read the final meridian projection $R=E\cdot P_\lambda A$ and the signed projection $S=(P_0K)\cdot P_\lambda A$ onto the pole carried by the open waist transport. The same signed loop data give a common analyzer $P_0K$.
+
+Pulling each extra leg rotation back to the start gives the lift $Z(dc\lambda)[\cos(\lambda B)-\epsilon j\sin(\lambda B)]Z(a\lambda)$ of $P_0^{-1}P_\lambda$. If $v_0,v_i$ are its scalar and radial components, then $R=2(v_0^2+v_i^2)-1$, with $v_0=\cos(\lambda B)\cos(\lambda D)$ and $v_i=-\epsilon\sin(\lambda B)\sin(\lambda J)$. At a fixed middle angle, exchanging the same-sign outer legs or reversing the first sign of the opposite-turn branch therefore preserves $R$.
+
+`NUM` Take $L=120^\circ$, $A\cdot E=73/625$, and $\phi=2\arctan(5/18)$, so $(w,s)=(18/25,1/5)$. The two middle-angle equations have right-hand sides $47/50$ and $9/10$. The four roots are approximately $34.158067^\circ,40.051556^\circ,79.948444^\circ,85.841933^\circ$, each with two admissible ordered routes. At $\lambda=1/2$, interval arithmetic gives a minimum meridian gap above $0.000114$ between middle angles and a minimum signed gap above $0.001166$ between the eight routes. With an exact route catalogue, latitude and analyzer, a deterministic scalar error strictly below half the respective minimum gap permits unique identification. At half the gap the closest pair can report the same midpoint.
+
+`ARGUED / NUM` Keep $L$ and set $A\cdot E=23/625$, $\phi=0$. Positive legs require opposite turns and $a=c=U$. The roots $b,L-b$ exchange $B,U$, so $R=2\cos^2(\lambda B)\cos^2(\lambda U)-1$ is identical on all four routes at every regular latitude. At $\lambda=1/2$, their four signed projections lie in separate intervals, one per route.
+
+$$
+(-4073814,-4073813),\quad (-2752307,-2752306),\quad
+(2752306,2752307),\quad (4073813,4073814)
+$$
+
+The interval endpoints are in units of $10^{-8}$. All four waist loops have zero transport angle, and the signed latitude projections distinguish the four routes. [Signed inversion, transport products and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324894376)
+
+In the ultrastatic model $-dt^2+g_B$, set light speed to one and use ideal instantaneous turns without pauses. In each latitude the routes have equal length. At a common constant subluminal speed $0<v<1$, their proper times are all $f(u)L\sqrt{1-v^2}/v$, with $L$ in radians. Encoding this clock with the same critical-line ordinates from [@thm-ou-ch03-imported-rh] gives identical $e^{i\gamma\tau}$ on all routes at each zero.
 
 ## The least prime-power shell for two consecutive waist turns {#ou-prime-power-waist-turns}
 
