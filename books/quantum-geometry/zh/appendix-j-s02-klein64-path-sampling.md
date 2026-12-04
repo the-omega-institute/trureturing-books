@@ -92,6 +92,16 @@ $$
 
 等幅输入的行 Gram 矩阵为 $H+s_at^2K$。因 $\sum_a s_a=0$，归一化母胞概率恰为 $[\,\operatorname{tr}(H^2)+s_as_bt^4\operatorname{tr}(K^2)\,]/[d^2\operatorname{tr}(H^2)]$。只有四格偏离均匀律，总变差为 $e=25t^4/288$。将等幅输入的第 $m$ 个相位反转，理想母胞律仍均匀。第零行的振幅变为 $x_0-2f$，故其 Gram 矩阵在 $t=0$ 处的导数为 $D=\operatorname{diag}(8/5,-8/5)$，其余行的一阶导数为零。写 $L=\operatorname{tr}(HD)=24/25$，$h_0=\operatorname{tr}(H^2)=17/25$。第零行概率的分子 $\sum_b\operatorname{tr}(H_0H_b)$ 与总归一化分母在零点的导数分别为 $(d+1)L$ 和 $2dL$。该行概率与 $1/d$ 的差为 $(21/136)t+O(t^2)$，单独这一行事件就给出匹配的下界。[精确见证与独立核对](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7421908041)
 
+**用这八种输入读出完整量子输出，需要多少次调用？** 仍区分全态精确与某态误差至少 $\delta$，预先独立制备这八种输入，反复使用同一无记忆信道。两类错判各至多 $\alpha\le1/4$ 时，对充分小的 $\delta>0$，所需调用数为 $\Theta(\delta^{-4}\log(1/\alpha))$。实验可直接测量输出的母标签布居。记 $p$ 为七个基态中测到错误母标签的最大普通概率，$u$ 为等幅输入上各母标签布居与 $1/d$ 的最大差的绝对值，$q$ 为此输入的母胞平方模读数总变差。全态精确时三者均为零。
+
+沿用行振幅 $B_{ai}$，每个已测输入 $i$ 有 $\sum_{a\ne i}\|B_{ai}\|_F^2\le p$。对已测行 $i$，写 $D_i=B_{ii}$、$w_i=B_{im}$、$F_i=\sum_{j\ne i,m}B_{ij}$，则 $\|D_i\|_F^2\ge1-p$ 且 $\|F_i\|_F\le(d-2)\sqrt p$。输入列 $i,m$ 正交，将其余行的内积用柯西–施瓦茨估计，得 $|\langle D_i,w_i\rangle_F|\le\sqrt p$。展开 $\|D_i+w_i+F_i\|_F^2=d\Pr(i\mid+)$，得 $\|w_i\|_F^2\le du+p+C_d\sqrt p$。因此每个错位因子的范数均至多 $C_d(p^{1/4}+\sqrt u)$。用前述块近似与等幅态逐胞误差界再归一化，得到全态误差至多 $C_{d,h}(p^{1/4}+\sqrt u+q)$。
+
+对七个基态分别测母标签，见到一次错标即拒绝。若 $p>c\delta^4$，每个设置取 $O(\delta^{-4}\log(1/\alpha))$ 次调用就可将漏检概率压到 $\alpha/2$。对等幅输入用前述 Pauli 层析把 Frobenius 误差控制在 $c'\delta^2$ 以内，失败概率至多 $\alpha/2$。布居是输出的线性函数，平方模读数有上面的 Lipschitz 界，因此可将 $u,q$ 的估计与常数倍 $\delta^2$ 的阈值比较。适当选择小常数，使通过时 $p^{1/4}+\sqrt u+q<\delta/C_{d,h}$，即得上界。
+
+下界需要让七个基态的**整个输出**都无法区分。用前述二分量的子槽与环境表示，取 $\lambda=(2/3,1/3)$、$x_s=\sqrt{\lambda_s}$、$k=(1,-2)$ 和 $z_s=x_s(\sqrt{1-k_s^2t^2}+ik_st)$。因 $\sum_s\lambda_s k_s=0$，$\langle z,x\rangle$ 为正实数。设 $c=1/\langle z,x\rangle$、$f=cx-z$、$b=\sqrt{2-c^2}$。有 $z\perp f$ 和 $\|f\|^2=c^2-1$。等距嵌入将 $|0\rangle$ 送到 $|0\rangle z$，将 $|m\rangle$ 送到 $|0\rangle f+|m\rangle b x$，其余 $|i\rangle$ 送到 $|i\rangle x$。弃去环境后，七个基态的输出与精确信道 $R\mapsto R\otimes\operatorname{diag}(\lambda)$ 完全相同。等幅输出的子态也相同，母态纯振幅却在 $0,m$ 处分别由 $1/\sqrt d$ 变为 $c/\sqrt d,b/\sqrt d$。两种母态的重叠为 $\gamma=(d-2+c+b)/d$，且 $1-\gamma=((c-1)^2+(b-1)^2)/(2d)=\Theta(t^4)$，因为 $c=1+t^2+O(t^4)$。
+
+将均匀输入的第 $m$ 个振幅乘 $i$，理想读数仍均匀。第零行向量变为 $z+if$，其导数为 $((1+i)k_sx_s)_s$。该行 Gram 矩阵导数是 $D=\operatorname{diag}(2k_s\lambda_s)$，其余行的一阶导数均为零。代入前面的行概率求导式，以 $H=\operatorname{diag}\lambda$ 得 $(d-1)\operatorname{tr}(HD)/(d^2\operatorname{tr}(H^2))=7/80$。故可取 $t$ 为 $\delta$ 的固定常数倍，使此输入的误差至少为 $\delta$。对任何 $N$ 次预定乘积输入，两种量子输出的迹距离至多 $\sqrt{1-\gamma^{2N}}$。要使两类错判各至多 $\alpha$，任何最终的集体测量都需要此数至少为 $1-2\alpha$，这给出相同的调用数下界。
+
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
 
 上述相等检验还可用来比较两个输入寄存器的制备。先确定每个寄存器单独容许哪些实密度表，再看它们合在一起可以产生怎样的读数。
