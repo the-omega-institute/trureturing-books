@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "648ee39f5fcc5d1106b5d333d0bd7e912d084983",
-  "pinned_at": "2026-12-03T23:39:06Z",
+  "commit": "33d63bf19c96043f1aed56c23ba85a9b82a241fe",
+  "pinned_at": "2026-12-04T02:04:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1928,6 +1928,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_integral_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:06b197b2cb7253965d32cf3e30bd33b04d202635bc4a8b8d2b819b5ca14832c4",
+      "line": 365,
+      "signature": "theorem moving_depth_integral_limit (k : ℕ) : let I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_pole_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:06b197b2cb7253965d32cf3e30bd33b04d202635bc4a8b8d2b819b5ca14832c4",
+      "line": 412,
+      "signature": "theorem moving_depth_pole_limit (k : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.kernel_even_unique_root": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridAsymptotic.kernel_even_unique_root",
@@ -2296,6 +2322,32 @@
       "line": 24,
       "signature": "theorem rational_absolute_value_classification (f : AbsoluteValue ℚ ℝ) (hf : f.IsNontrivial) : f ≈ Rat.AbsoluteValue.real ∨ ∃! p : ℕ, ∃ (_ : Fact p.Prime), f ≈ Rat.AbsoluteValue.padic p"
     },
+    "D5/S3/Arith/Abundancy/ReducedProgressionMean.divisor_ratio_sum_le": {
+      "module": "D5/S3/Arith/Abundancy/ReducedProgressionMean",
+      "name": "D5.S3.Arith.Abundancy.ReducedProgressionMean.divisor_ratio_sum_le",
+      "kind": "theorem",
+      "statement_id": "sha256:6c433b3e8646ddc0b8e3add1c87b681fee3a396311ffe3d7c01b258b69592cea",
+      "line": 41,
+      "signature": "theorem divisor_ratio_sum_le {a b N Y : ℕ} (ha : 0 < a) (hab : a.Coprime b) (hY : ∀ i < N, a + b * i ≤ Y) : ∑ i ∈ range N, divisorRatio (a + b * i) ≤ (N : ℝ) * ∑ d ∈ Icc 1 Y, ((d : ℝ)⁻¹) ^ 2 + ∑ d ∈ Icc 1 Y, (d : ℝ)⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Abundancy/ReducedProgressionMean.exists_divisor_ratio_lt_two": {
+      "module": "D5/S3/Arith/Abundancy/ReducedProgressionMean",
+      "name": "D5.S3.Arith.Abundancy.ReducedProgressionMean.exists_divisor_ratio_lt_two",
+      "kind": "theorem",
+      "statement_id": "sha256:6c433b3e8646ddc0b8e3add1c87b681fee3a396311ffe3d7c01b258b69592cea",
+      "line": 76,
+      "signature": "theorem exists_divisor_ratio_lt_two {a b N Y : ℕ} (ha : 0 < a) (hab : a.Coprime b) (hY : ∀ i < N, a + b * i ≤ Y) (hbound : (N : ℝ) * ∑ d ∈ Icc 1 Y, ((d : ℝ)⁻¹) ^ 2 + ∑ d ∈ Icc 1 Y, (d : ℝ)⁻¹ < 2 * N) : ∃ i < N, divisorRatio (a + b * i) < 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective": {
       "module": "D5/S3/Arith/ChineseRemainder",
       "name": "D5.S3.Arith.ChineseRemainder.chinese_remainder_bijective",
@@ -2364,6 +2416,19 @@
       "statement_id": "sha256:c7c4bc578f5fb32a4b2c5e055da8a3cf37f62b48837932f40d8615540c2874bf",
       "line": 45,
       "signature": "theorem exists_antitone_exponent_form {n : ℕ} (hn : 1 ≤ n) : ∃ m : ℕ, 1 ≤ m ∧ m ≤ n ∧ m.primeFactors.card = n.primeFactors.card ∧ (∀ p q : ℕ, p.Prime → q.Prime → p < q → m.factorization q ≤ m.factorization p) ∧ (ArithmeticFunction.sigma 1 n : ℝ) / n ≤ (ArithmeticFunction.sigma 1 m : ℝ) / m"
+    },
+    "D5/S3/Arith/FunctionField/ReciprocalPowerIndependence.linear_independent_reciprocal_powers": {
+      "module": "D5/S3/Arith/FunctionField/ReciprocalPowerIndependence",
+      "name": "D5.S3.Arith.FunctionField.ReciprocalPowerIndependence.linear_independent_reciprocal_powers",
+      "kind": "theorem",
+      "statement_id": "sha256:eba6bc4cd6021da3a0dfcc438e21edd8eef27db0d80e9a47b87a84ac63ffe290",
+      "line": 24,
+      "signature": "theorem linear_independent_reciprocal_powers (K : Type*) [Field K] : LinearIndependent K (reciprocalPowerTerm K)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/GoldenPell.pell_form_eq_four_mul_norm": {
       "module": "D5/S3/Arith/GoldenPell",
@@ -15167,6 +15232,19 @@
       "statement_id": "sha256:8f1614a17c6d315b4b8206edf73f3170d86df6a930d684d5338eb42cbeaf69b5",
       "line": 200,
       "signature": "theorem endpoint_midpoint_sharp_tolerance {n : ℕ} (rate : Fin (n + 1) → ℝ) (b : ℝ) (hb : 0 < b) (hr : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockOffsetHull.attainable_hull_and_uniform_separation": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockOffsetHull",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockOffsetHull.attainable_hull_and_uniform_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:2abd58e94c9cba9eedf5c4c837fc0c9a5082854911a77e2587a31594fb45e0ec",
+      "line": 128,
+      "signature": "theorem attainable_hull_and_uniform_separation (J : ℝ) {d : ℝ} (hd : 0 < d) : let K",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

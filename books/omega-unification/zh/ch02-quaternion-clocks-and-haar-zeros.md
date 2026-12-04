@@ -844,7 +844,7 @@ $$
 
 在这个失谐处，尖截断公式的主项正比于 $\int_1^{1+a}e^{2\pi iv}\,dv$。单位宽度的积分为零，宽度为 $\sqrt2$ 的积分模为 $\lvert\sin(\pi\sqrt2)\rvert/\pi>1/4$。将尖截断误差换为 $B_a$ 的尺度时，两项误差之和还要乘 $2\pi/(Y\sqrt{x})$，其中 $x=e^\omega$。由 $3/2<x<5/2$，附录 C.1 给出的误差界为 $14\cdot10^6[(5/2)\log^2(32Y)+4\log(8Y)]/Y<1/512$，所以 $|B_1|<1/512$ 而 $|B_{\sqrt2}|>1/10$。 [附录 C.1](appendix-c.md#尖截断的陆道和) · [冻结的窗积分模长公式](lean:D5/S3/Fourier/WindowDiffraction.window_fourier_amplitude)
 
-取得两路最高复系数后，取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。每个窗内的乘积等于 $|B_a|^2 e^{i\phi}$，即使两路同乘一个单位复数也一样。先从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，两次端点读数分别为 $1$ 和 $i$。若以端点为单位状态，已知记忆窗为 $\mathbf e_1$ 张成的直线，则两个端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
+取得两路最高复系数后，取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。每个窗内的乘积等于 $|B_a|^2 e^{i\phi}$，即使两路同乘一个单位复数也一样。先从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，两次端点读数分别为 $1$ 和 $i$。若以端点为单位状态，已知记忆窗为 $\mathbf e_1$ 张成的直线，则两个端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999) 若两个方位各自拟合失谐，分窗读数即使都非零也会重合。例如在 $11H/8$ 分窗，三相位掩码下两路分别取 $4\pi$ 和 $-4\pi$ 就给出同一对复主项。[首次重合阈值与有限高度的误差界](ch03-s04-s11-composable-smoothing-windows.md#ou-window-masked-detuning-collisions)
 
 **未知权重下的三设置读数（ARGUED）。** 若共同谱权未知，提取最高复系数也需要付出设置代价。另在 $(Y,2Y]$ 内按重数计入正零点纵坐标，令 $z_\gamma=e^{i\gamma\log 2/6}$。两路以 $(\log 2)\gamma/d+t+\phi$ 入同一个宽为 $\pi/3$ 的中心门，仍用二阶与三阶费耶尔核平滑。记 $M_k=\langle w z_\gamma^k\rangle$，其中未知正权 $w$ 的均值为一，每次准备后在两路及所有设置中保持固定。令 $Q_d$ 为归一化计数，$U=Q_2-1/6$、$V=\sqrt3(Q_3-1/6)$，并记 $a_0=\alpha_2/9600$。
 
@@ -888,7 +888,7 @@ $$
 
 正负符号各占一半，每个符号下再等概率选取 $(\alpha,\beta)=(\pi/8,\pi/6)$ 与 $(5\pi/8,\pi/2)$，共四组设置。差值的首项计数误差来自第 $6$ 和第 $12$ 模态，对应素数幂 $2$ 和 $4$。两组相位使素数幂 $2$ 的系数在各自的符号内抵消，并留下相同的纯虚数作为素数幂 $4$ 的系数。素数幂 $4$ 的两个失谐首项 $F(2\delta)$、$F(-2\delta)$ 互为共轭，其中 $F(v)=\int_1^2 e^{ivs}\,ds$，因此对实数差值的首阶贡献抵消。在有限 $H$ 下，陆道主项还分别带有实因子 $e^{\mp\delta/H}$，所余的归一化贡献为 $O_D(1/(H\log H))$。因此在整个区间内，$R_0-R_{\pi/2}=G_9+O(\log H/H)$。[附录 C.1](appendix-c.md#尖截断的陆道和)
 
-三组设置也能达到同一哈尔差值。一个失谐符号用两组相位，另一个只用一组。双相位一侧的总概率为 $1/(1+s)=0.6348784368\ldots$，其中 $s$ 是 $2s^3+147s^2-49=0$ 在 $(0,1)$ 内的根。两个圆周矩确定两组相位及各自的概率。[两种扫描的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272482958)
+三组设置也能达到同一哈尔差值。一个失谐符号用两组相位，另一个只用一组。双相位一侧的总概率为 $1/(1+s)=0.6348784368\ldots$，其中 $s$ 是 $2s^3+147s^2-49=0$ 在 $(0,1)$ 内的根。两个圆周矩确定两组相位及各自的概率。[两种扫描的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272482958) 若两个端点分别拟合相位原点与失谐，等分窗与合并窗都可能给出相同的混合哈尔读数。取两路的失谐差均为 $4\pi$、相位原点相差 $\pi/4$ 就会重合。改在 $4H/3$ 分窗可在整个标定范围内一致分离两路。[混合读数与有限高度界](ch03-mixed-prime-power-windows.md#ou-fejer-haar-split-detunings)
 
 把同一对零点用于两份记录，还能用四个相位设置比较配对奇偶性。差相位与和相位的正交分量分别平方相加后，零点耦合从两项和的比值中消去。在 D.7 指定的探测器法向及四分之一大圆路线下，直路与折路得到的平方根分别约为 $0.31665$ 与 $0.999997$。[四个设置与误差界](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-shared-haar-parity-quadratures)
 
