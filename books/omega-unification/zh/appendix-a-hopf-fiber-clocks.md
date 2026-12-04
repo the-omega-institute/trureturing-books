@@ -382,6 +382,8 @@ $$
 
 单个续接门里，哪一侧的标签保留了素数钟？固定 Hopf 读数 $H_i(q)=qi\bar q$，令右卦 $b=(1+si+tj+uk)/2$。在左旋转可撤销的标架内，拉回的轴 $\bar b i b=((st-u)j+(su+t)k)/2$ 落在 $j,k,-j,-k$ 四个顶点，每个顶点对应两个右卦。右卦等权且标签擦除时，八分体两路的横向四分之一转保持整个方形分布。若用右侧三个素数 $7,11,13$ 的余弦符号在前十万个表列正零点上产生标签，四分之一转前后分布的总变差为 $5447/100000$。[方形枚举与零点表复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294007564)
 
+若读头只报告带符号的标量均值，保留右卦的两位也能恢复转向。把它们分成三组，便可在共同偏置和增益未知时恢复两路的有向相位差。[三组右卦均值](appendix-g-native-phase-readouts.md#ou-fiber-three-right-bit-means)
+
 要从首矩中提取单独的素数项，可在给定正纵坐标 $\gamma$ 后独立抽取六个符号，各位的条件均值为 $\cos(\gamma\log p)$，其中 $p=2,3,5,7,11,13$。取 [@thm-ou-ch03-imported-rh] 的临界线零点并按解析重数计数。给定高度的右轴均值含有右侧三个素数的单频项与乘积项。由 Landau 固定参数公式，乘积项在 $2\pi/T$ 缩放的高度和中消失，余项趋于 $w=(\log13)j/(2\sqrt{13})-(\log11)k/(2\sqrt{11})$。这里 $N(T)$ 是截至 $T$ 的正零点总数，按重数计。相同的缩放用于均匀抽取这 $N(T)$ 个高度时的总体均值，乘数为 $L_T=2\pi N(T)/T$，下文每个标签条件下的总体均值也用 $L_T$ 缩放。若擦去左卦，其八个旋转之和为零，这一阶向量随之消失。只记录左卦是否为指定的 $a_0$，对是与否分别赋 $+1,-1$，带符号的缩放首矩趋于 $R_{a_0}R_qw/4$。若将两个类别的缩放条件均值的极限分别取模平方，再按类别概率加权，所得为 $\|R_qw\|^2/7$，因为另外七个左旋转之和恰为 $-R_{a_0}$。记录左卦前两位可使同一平方指标达到 $\|R_qw\|^2/2$。[素数项和带符号首矩](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294007564) · [条件均值的平方增益](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294081712)
 
 ### 四个锐角地址足以读取横向 Hopf 方向 {#ou-acute-transverse-hopf-menu}
