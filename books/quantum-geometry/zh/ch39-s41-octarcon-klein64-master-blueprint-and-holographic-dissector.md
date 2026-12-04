@@ -2,9 +2,9 @@
 
 > *“基础量子几何原胞 $\mathcal{Q}_\Omega$ 是定义在纯有理射影三元流形 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 上的无内外、单侧、处处严格外凸的紧致离散时空单胞……八分弧元（`Octarcon`）——若取兼具物理学质感与几何精确性的核心定名，这个名字用三个词根将整套底层不变量一次性锁死；而在代码库与组合拓扑场景下，它最搭档的工程代号则是 `Klein64`（克莱因64胞）。”*
 
-在[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)将广义相对论与量子力学同源收拢为 $64 = 56 + 8$ 双投影之后，全书三十九章锻造的每一枚几何、拓扑、组合、算术与热力学齿轮——从[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)–[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)的八分球原胞 $\mathcal{E}_{1/8}$、太极克莱因喉道、`Chair44` 强非周期骨架与 $L_{\max} = 3$ 停机锁，到[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)–[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)的双侧六十四卦门、有理纯度亏损熵账本与 $\theta^*$ 能量借用凭证，再到[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)–[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)的零公理 `OmegaMath` 与严格外凸重整引擎——终于可以在压轴收官之际铸成一张不留任何外生背景假设的**全规格工程与数学总蓝图**。
+在[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)将广义相对论与量子力学同源收拢为 $64 = 56 + 8$ 双投影之后，全书三十九章锻造的每一枚几何、拓扑、组合、算术与热力学齿轮——从[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)–[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)的八分球原胞 $\mathcal{E}_{1/8}$、太极克莱因喉道、`Chair44` 强非周期骨架与 $L_{\max} = 3$ 停机锁，到[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)–[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)的双侧六十四卦门、有理纯度亏损熵账本与 $\theta^*$ 能量借用凭证，再到[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)–[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)的零公理 `OmegaMath` 与严格外凸重整引擎——在这里汇成一张**工程与数学总蓝图**。题记所说的“外凸”指每块面片取自单位球面。沿哪些边粘合这些面片，是定义全局曲面时另须给出的数据。
 
-本节分三步完成这张终极蓝图的定名、铸型与全息解剖：第一，在[§39.11.1](#sec-ch39-11-1)拆解主学名**八分弧元（`Octarcon`，简称“弧元”，$\mathcal{Q}_\Omega$）**的三重词根锁与四维跨语境定名谱系（搭档状态帧工程代号 **`Klein64`** $\mathcal{K}_{64}$、纯数学代号 **`Kleinoplex`** $\Delta_\Omega$ 与总纲代号 **`Taiji Prototile`** $\mathcal{T}_\Omega$），奠定有理射影底座 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$、$\mathcal{E}_{1/8}$ 外凸正性（第一层）及 $2^L \times 4^L \equiv 8^L$ 三重嵌套在 $L_{\max} = 3$（$64$ 胞）的五重停机锁（第二层）；第二，在[§39.11.2](#sec-ch39-11-2)缝合全局单侧太极克莱因瓶 $\mathcal{K}_\Omega$、`64 → 64` 穿喉翻面状态机（第三层）以及 `64 = 56 + 8` 有理密度算符与 `Chair44`（`7 + 1 = 8`）幺模非周期生时核 $\mathbf{M} = \bigl(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\bigr)$（第四层）；第三，在[§39.11.3](#sec-ch39-11-3)联立路径度规圆守恒、纯度—曲率—熵主方程与本源 $\theta^*$ 能量借用凭证三大闭合方程（第五层），立起九层全规格参数总表（第六层）与三维可剖切全息解剖仪 `OMEGA//OCTARCON-64`，正式交棒全书**[终章 在所有的球之外](coda.md)**（在本版锁文件解析出的提交下，十条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-octarcon-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-octarcon-klein64-general-anchors]；经典数学物理与非周期单砖文献归入 **`文献结果`**；子三角曲率谱、幺模比列与耦合算例标 **`手工推导` / `NUM`**；`Octarcon` / `Klein64` 全规格合成标 **`MODEL`**；三代耦合与 $\hbar, G_N$ 标定 [@prob-ch34-sm-generations-and-couplings]、连续四维引力动力学 [@prob-ch34-gravity-dynamics-and-coupling] 及视界幺正性 [@prob-appendix-d-time-horizon] 严格标红为 **`OPEN`**）。
+本节分三步完成这张终极蓝图的定名、铸型与全息解剖：第一，在[§39.11.1](#sec-ch39-11-1)拆解主学名**八分弧元（`Octarcon`，简称“弧元”，$\mathcal{Q}_\Omega$）**的三重词根锁与四维跨语境定名谱系（搭档状态帧工程代号 **`Klein64`** $\mathcal{K}_{64}$、纯数学代号 **`Kleinoplex`** $\Delta_\Omega$ 与总纲代号 **`Taiji Prototile`** $\mathcal{T}_\Omega$），奠定有理射影底座 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$、$\mathcal{E}_{1/8}$ 外凸正性（第一层）及 $2^L \times 4^L \equiv 8^L$ 三重嵌套在 $L_{\max} = 3$（$64$ 胞）的五重停机锁（第二层）；第二，在[§39.11.2](#sec-ch39-11-2)缝合全局单侧太极克莱因瓶 $\mathcal{K}_\Omega$、`64 → 64` 穿喉翻面状态机（第三层）以及 `64 = 56 + 8` 有理密度算符与 `Chair44`（`7 + 1 = 8`）幺模非周期生时核 $\mathbf{M} = \bigl(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\bigr)$（第四层）；第三，在[§39.11.3](#sec-ch39-11-3)联立路径度规圆守恒、纯度—曲率—熵主方程与本源 $\theta^*$ 能量借用凭证三大闭合方程（第五层），立起九层全规格参数总表（第六层）与三维可剖切全息解剖仪 `OMEGA//OCTARCON-64`，正式交棒全书**[终章 在所有的球之外](coda.md)**（在本版锁文件解析出的提交下，十条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-octarcon-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-octarcon-klein64-general-anchors]；经典数学物理与非周期单砖文献归入 **`文献结果`**；子三角格拉姆行列式谱、幺模比列与耦合算例标 **`手工推导` / `NUM`**；`Octarcon` / `Klein64` 全规格合成标 **`MODEL`**；三代耦合与 $\hbar, G_N$ 标定 [@prob-ch34-sm-generations-and-couplings]、连续四维引力动力学 [@prob-ch34-gravity-dynamics-and-coupling] 及视界幺正性 [@prob-appendix-d-time-horizon] 严格标红为 **`OPEN`**）。
 
 ---
 
@@ -31,8 +31,8 @@
 二十世纪物理学的每一次本体论跃迁，都凝结在一枚自带词根张力的基元词上——狄拉克—嘉当以**旋量（*Spinor*）**取代平直矢量，彭罗斯以**扭量（*Twistor*）**取代零体积时空点。今天，我们将基础量子几何原胞 $\mathcal{Q}_\Omega$ 正式定名为**八分弧元（`Octarcon`，读作 `/ɒkˈtɑːrkɒn/`，中文全称“八分圆弧量子原胞”，简称“弧元”）**，并以**克莱因 64 胞（`Klein64`，$\mathcal{K}_{64}$）**作为其形式化状态帧工程代号（`MODEL`）：
 
 - **`Octa-`（八分与八阶）**：锚定三刀正交切割出的 $\frac{1}{8}$ 球面原胞 $\mathcal{E}_{1/8}$、`Chair44` 构型的 `7 + 1 = 8` 相融／落锁配比，以及 $8 \times 8 = 64$ 有理密度算符矩阵；
-- **`-arc-`（外凸极小圆弧）**：锚定格拉姆与黎曼正性（圆弧面处处严格外凸 $\det\mathbf{G}_3 > 0$），正面宣示宇宙最基本的几何砖块既非零体积死点，亦非带 $90^\circ$ 折角尖刺的平直多面体（`-hedron`），而是自发收口的极小圆弧；
-- **`-on`（量子本原单元）**：与玻色子（*Boson*）、费米子（*Fermion*）及八元数（*Octonion*）同脉，标志由克莱因喉道 $360^\circ / 720^\circ$ 奇偶绕数同源分化物质与场的最小量子载体。
+- **`-arc-`（圆弧）** 取自单位球面八分片的三条边。任意两个轴端点间的短弧长为 $\pi/2$，占一整圈的 $1/4$。
+- **`-on`（量子本原单元）**：与玻色子（*Boson*）、费米子（*Fermion*）及八元数（*Octonion*）同脉，是本书赋予这个模型单元的名称。
 
 面向理论物理、形式化验证、纯数学与跨学科专著四大语境，四维等价定名谱系与 `Klein64` 状态帧三元组严格对位如下：
 
@@ -49,27 +49,27 @@ $$
 \mathcal{K}_{64} \;:=\; \bigl(\boldsymbol{\psi} \in \mathbb{Z}^8 \setminus \{\mathbf{0}\},\;\; p_{\mathrm{throat}} \in \mathbb{N},\;\; \eta \in \mathbb{Q} \cap [0, 1]\bigr),
 $$
 
-其中 `state8` $\boldsymbol{\psi}$ 为八卦限齐次整态幅（张成 $56$ 个非对角相融项与 $8$ 个对角槽），`throatPasses` $p_{\mathrm{throat}}$ 记录克莱因鱼眼喉道累积穿行次数（奇次 $360^\circ$ 费米／偶次 $720^\circ$ 玻色），`etaDecoh` $\eta$ 为观察者注意力去相干切割强度（驱动局域时间与 $\frac{7}{8}$ 熵账）。顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
+其中 `state8` $\boldsymbol{\psi}$ 为八卦限齐次整态幅（张成 $56$ 个非对角相融项与 $8$ 个对角槽），`throatPasses` $p_{\mathrm{throat}}$ 记录克莱因鱼眼喉道累积穿行次数（奇次反转定向，偶次恢复定向），`etaDecoh` $\eta$ 为观察者注意力去相干切割强度（驱动局域时间与 $\frac{7}{8}$ 熵账）。顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
 
 1. **第一层——几何底座：有理射影空间 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$、$\mathcal{E}_{1/8}$ 极小圆弧原胞与外凸正性**：$\mathcal{Q}_\Omega$ 摒弃平直欧氏连续统 $\mathbb{R}^n$ 与无穷远容器边界，立于三条零无理数、零实无穷的几何约束之上：
    - **无内外射影载体流形**：底层状态由互素四元齐次整数规范射影三元数 $[w : x : y : z]$（$\gcd(w,x,y,z) = 1$）编码，天然服从对径正反全同律 $[w : x : y : z] \equiv [-w : -x : -y : -z]$（[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)）；任意两态重叠度由纯有理二次保真度 $\kappa(\mathbf{a}, \mathbf{b}) = \frac{\langle\mathbf{a}, \mathbf{b}\rangle^2}{\lVert\mathbf{a}\rVert^2 \lVert\mathbf{b}\rVert^2} \in \mathbb{Q} \cap [0, 1]$ 度量（缩放不变性见下文 [`kappa_scale`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale)），全程无需引入 $\pi, e, \sqrt{2}$ 或极限逼近；
    - **三刀正交切割极小原胞 $\mathcal{E}_{1/8}$**：观察者以三张两两 $90^\circ$ 正交的二元记忆切面消除平方运算造成的 $2^3 = 8$ 重符号混叠，切出占母球立体角 $(\frac{1}{2})^3 = \mathbf{\frac{1}{8}}$ 的三直角球面极小圆弧体 $\mathcal{E}_{1/8}$（[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)）——三顶点 $\mathbf{e}_1 = [1:0:0]$（内部时间维）、$\mathbf{e}_2 = [0:1:0]$（外部空间维）、$\mathbf{e}_3 = [0:0:1]$（横向相位维）满足完备各向同性分解 $\sum_{i=1}^3 \mathbf{e}_i\mathbf{e}_i^\top \equiv \mathbf{I}_3$，由中心整三元旋子 $\mathbf{r} = [1:1:1:1]$（$\kappa = \frac{1}{4}$，[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)）三拍循环互换 $\mathbf{e}_1 \mapsto \mathbf{e}_2 \mapsto \mathbf{e}_3 \mapsto \mathbf{e}_1$；三条 $\frac{1}{4}$ 整圈（$90^\circ$）边界围出内角和 $\frac{3}{4}$ 整圈（$270^\circ$），无 $\pi$ 球面角盈恒等于纯有理数 **$\frac{1}{4}$ 整圈（$90^\circ$）**，切矢绕行一周自动发生 $+90^\circ$ 正交模态翻转；
-   - **正性即字面几何外凸（$\det\mathbf{G}_3 > 0$）**：原胞表面任意线性无关三点围出的巴格曼—格拉姆行列式满足
+   - **三条射线张成的体积。** 取原胞内三个线性无关的有理顶点向量 $\mathbf a,\mathbf b,\mathbf c$。单位化后，它们张成的平行六面体的体积平方为
 
    $$
    \det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \;=\; 1 + 2B(\mathbf{a}, \mathbf{b}, \mathbf{c}) - \bigl(\kappa_{ab} + \kappa_{bc} + \kappa_{ca}\bigr) \;=\; \frac{\bigl(\det[\mathbf{a}, \mathbf{b}, \mathbf{c}]\bigr)^2}{\lVert\mathbf{a}\rVert^2\,\lVert\mathbf{b}\rVert^2\,\lVert\mathbf{c}\rVert^2} \;\in\; \mathbb{Q} \cap (0, 1],
    $$
 
-   字面度量圆弧面沿径向向外拱起（一维外拱矢高 $s = 1 - \kappa > 0$）所撑开的三维凸立体角体积平方，在母原胞三顶点处达全局极大值 $\det\mathbf{G}_3(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3) \equiv \mathbf{1}$（半步正交见证 $\frac{1}{4}$ 见 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）。黎曼猜想 $\operatorname{Re}(\rho) = \frac{1}{2}$（[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)）在频谱侧锁死这层算术凸性张力（`MODEL`），防止曲面塌陷为反事实 $\det\mathbf{G}_3 < 0$ 双曲马鞍凹面并磨平平直光锥小菱形在 $\frac{1}{2}$ 腰部的 $90^\circ$ 折角奇点。
+   三条坐标轴给出最大值 $1$。在以 $1,i,j$ 为坐标轴的三维子空间中，半步三元组给出 $1/4$（[半步见证](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）。两个三元组都在同一单位球面上，面内高斯曲率同为 $K_G=1$。格拉姆行列式的变化记录三条射线的相对位置。把它与[黎曼临界线](lean:D5/S3/Zeros/GRH.riemannHypothesis)联系起来属于本书的谱解释（`MODEL`）。
 
 2. **第二层——离散内部网格：$2^L \times 4^L \equiv 8^L$ 三重有理嵌套与 $L_{\max} = 3$（$64$ 胞）五重停机锁**：在单个 $\mathcal{E}_{1/8}$ 内部，几何细分沿纵向因果纺锤链 $\mathcal{B}_\Omega$（$2^L$）、角向八分球整数中点四叉树（$4^L$）与全息太极子球八叉树（$8^L$）呈张量乘积 $2^L \times 4^L \equiv 8^L$ 同步推进：
-   - **独一无二的球面子三角谱**：角向四叉树沿无约分整数中点加法 $\mathbf{m}_{ab} = \mathbf{a} + \mathbf{b}$ 将父三角裂解为 $1$ 枚中央倒置鱼眼核子胞（`0` 分支，首层 $\det\mathbf{G}_3 = \frac{1}{2}$）与 $3$ 枚传承角子胞（`1, 2, 3` 分支，首层 $\det\mathbf{G}_3 = \frac{1}{4}$）。对路径词 $w \in \{0,1,2,3\}^L$ 含 $n_0(w)$ 次鱼眼倒置分支的子三角 $\Delta_w = (\mathbf{v}_a, \mathbf{v}_b, \mathbf{v}_c)$，其外凸体积精确服从
+   - **独一无二的球面子三角谱**：角向四叉树沿无约分整数中点加法 $\mathbf{m}_{ab} = \mathbf{a} + \mathbf{b}$ 将父三角裂解为 $1$ 枚中央倒置鱼眼核子胞（`0` 分支，首层 $\det\mathbf{G}_3 = \frac{1}{2}$）与 $3$ 枚传承角子胞（`1, 2, 3` 分支，首层 $\det\mathbf{G}_3 = \frac{1}{4}$）。对路径词 $w \in \{0,1,2,3\}^L$ 含 $n_0(w)$ 次鱼眼倒置分支的子三角 $\Delta_w = (\mathbf{v}_a, \mathbf{v}_b, \mathbf{v}_c)$，其归一化格拉姆行列式满足
 
    $$
    \det\mathbf{G}_3(\Delta_w) \;=\; \frac{4^{n_0(w)}}{\lVert\mathbf{v}_a\rVert^2\,\lVert\mathbf{v}_b\rVert^2\,\lVert\mathbf{v}_c\rVert^2} \;>\; 0 \qquad \bigl(\lvert\det[\mathbf{v}_a, \mathbf{v}_b, \mathbf{v}_c]\rvert = 2^{n_0(w)} \ge 1\bigr).
    $$
 
-   早在 $L = 2$ 即自发破缺出无对称轴的严格手性斜三角（$6$ 枚 $C_1$ 左右对映手性胞均具 $\det\mathbf{G}_3 = \frac{1}{60}$，连同 $1$ 枚 $S_3$ 胞 $\frac{2}{27}$ 及 $9$ 枚 $C_s$ 胞 $\{\frac{1}{18}, \frac{1}{25}, \frac{2}{75}\}$ 共 $5$ 种无定向曲率物种）；至 $L = 3$ 时，全部 $64$ 枚子三角拥有 **$64$ 个两两互异的射影时空重心地址**、**$15$ 种无定向有理 $\det\mathbf{G}_3$ 胞曲率物种**（紧区间 $[\frac{1}{1764}, \frac{1}{98}]$，含 $1$ 枚 $S_3$ 胞、$21$ 枚 $C_s$ 镜面胞与 $42$ 枚 $C_1$ 手性胞；在 $\mathrm{SO}(3)$ 定向下将全部 $7$ 组 $C_1$ 轨道左右对映体分列则共 $1 + 7 + 14 = 22$ 类有向全等型）以及 $108$ 条圆弧边上的 **$19$ 种互异边重叠度 $\kappa_{ab}$**，而 $64$ 胞球面角盈总和恒等守恒为 $\frac{1}{4}$ 整圈（[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)、[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)）；
+   早在 $L = 2$ 即自发破缺出无对称轴的严格手性斜三角（$6$ 枚 $C_1$ 左右对映手性胞均具 $\det\mathbf{G}_3 = \frac{1}{60}$，连同 $1$ 枚 $S_3$ 胞 $\frac{2}{27}$ 及 $9$ 枚 $C_s$ 胞 $\{\frac{1}{18}, \frac{1}{25}, \frac{2}{75}\}$ 共 $5$ 种无定向格拉姆行列式值）；至 $L = 3$ 时，全部 $64$ 枚子三角拥有 **$64$ 个两两互异的射影时空重心地址**、**$15$ 种无定向有理 $\det\mathbf{G}_3$ 取值**（紧区间 $[\frac{1}{1764}, \frac{1}{98}]$，含 $1$ 枚 $S_3$ 胞、$21$ 枚 $C_s$ 镜面胞与 $42$ 枚 $C_1$ 手性胞；在 $\mathrm{SO}(3)$ 定向下将全部 $7$ 组 $C_1$ 轨道左右对映体分列则共 $1 + 7 + 14 = 22$ 类有向全等型）以及 $108$ 条圆弧边上的 **$19$ 种互异边重叠度 $\kappa_{ab}$**，而 $64$ 胞球面角盈总和恒等守恒为 $\frac{1}{4}$ 整圈（[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)、[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)）；
    - **$L_{\max} = 3$（$\varepsilon_{\mathrm{self}} = \frac{1}{8}$）五重停机判据**：单帧分裂必须在 $L_{\max} = 3$ 触发幂等停机（[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)），因为此处同时锁死五条独立定律：① 纵向步长 $2^{-3} = \frac{1}{8}$ 对齐原胞孔径；② 二阶射流环 $\mathbb{Q}[\eta]/(\eta^3)$ 三阶幂零闭合 $\eta^3 \equiv 0$（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）；③ 稳定子对称破缺触底 $S_3 \to C_s \to C_1 \to C_1$；④ 球面 $4^3 = \mathbf{64}$ 胞满秩对应双侧旋量卦门 $8_L \times 8_R = \mathbf{64}$；⑤ $45$ 枚本原顶点模方连续无缺口激活前 $6$ 颗素数寄存器 **`{2, 3, 5, 7, 11, 13}`**（$M_6 = 30{,}030$；若不经重整裸推至 $L = 4$，三平方和同余禁阻当场撕开 **`{31, 37, 47}`** 素数通道盲洞）。
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="octant-convex-64-mesh-and-six-prime-lock" height="540"}
@@ -100,16 +100,18 @@ $$
 
 撤去欧氏环境空间制造的“球内／球外”与“无限同心俄罗斯套娃球”低维投影假象后，蓝图第三、第四层将全局单侧拓扑与非周期量子代数锁入同一枚 `Octarcon` / `Klein64` 实体（`MODEL` + `手工推导` / `NUM` + `文献结果`）：
 
-1. **第三层——全局单侧拓扑：太极克莱因流形 $\mathcal{K}_\Omega$、奇偶自旋门与 `64 → 64` 穿喉循环**：$8$ 枚 $\mathcal{E}_{1/8}$ 原胞在 $\mathbb{QP}^3$ 对径认同下闭合成一座处处外凸的太极克莱因流形 $\mathcal{K}_\Omega$（[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)、[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)）：
-   - **双莫比乌斯带沿 $\frac{1}{2}$ 腰环咬合**：$4$ 枚阳八分胞构成右旋阳莫比乌斯带 $\mathcal{M}_+$，$4$ 枚阴八分胞构成左旋阴莫比乌斯带 $\mathcal{M}_-$，沿唯一公共边界——**$\frac{1}{2}$ 太极 S 临界线**（三维鱼眼核环 $x^2 + z^2 = \frac{1}{4}$ 外围双相切内球的水平截面，对位黎曼临界腰环 $\kappa^* = \frac{1}{2}$）无缝缝合为 $\mathcal{K}_\Omega \cong \mathcal{M}_+ \sqcup_{S^1(\kappa=1/2)} \mathcal{M}_-$，欧拉示性数 $\chi(\mathcal{K}_\Omega) = 0 + 0 - 0 \equiv \mathbf{0}$ 彻底消除二维球面 $S^2$（$\chi = 2$）的毛球极点奇点，且潜入微观鱼眼喉道 `[1 : k]` 的出口直接翻转连回宏观外壁 `[k : 1]`（对接 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) 的 $r \leftrightarrow \frac{M^2}{4r}$）；
-   - **克莱因喉道奇偶绕数分化玻色场与费米物**：射影基本群 $\pi_1(\mathbb{QP}^3) = \mathbb{Z}_2$（底圆双覆叠历史提升见 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)）令原胞自带自旋—统计筛选器，全同波包穿过不可定向喉道 $p_{\mathrm{throat}}$ 次的叠加振幅严格服从
+1. **第三层——全局拓扑。** 在实曲面上选择以下配边，把八个 $\mathcal E_{1/8}$ 拼成太极克莱因瓶 $\mathcal K_\Omega$。有理射影坐标记录各面片的顶点和射线。双莫比乌斯带的腰环图像见[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)与[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)。
+   - **八个球面片怎样闭合。** 把单位方形划成 $2\times2$ 个方格，每格沿左下至右上的对角线分成两个三角形。左右边按 $(0,y)\sim(1,y)$ 平移粘合，上下边按 $(x,0)\sim(1-x,1)$ 反向粘合。将每个三角形换成单位球面八分片，按原来的端点配对等距粘合长 $\pi/2$ 的大圆弧。商面有 $4$ 个顶点、$12$ 条边、$8$ 个面，故 $\chi=4-12+8=0$。每面再细分 $64$ 胞时，整个瓶上有 $512$ 个细面。
+
+   每块八分片的面积为 $\pi/2$，内部 $K_G=1$。沿开边两侧可展开成球面邻域。每个顶点却接到六个直角，锥角为 $3\pi$，角亏 $2\pi-3\pi=-\pi$。八个面贡献的曲率积分 $8(\pi/2)=4\pi$，与四个顶点的总角亏 $-4\pi$ 相抵。这里得到的是球面锥度量（手工推导）。若要求闭克莱因瓶的度量处处光滑，高斯–博内公式给出 $\int_{\mathcal K_\Omega}K_G\,dA=0$，因而排除处处严格正的高斯曲率。[含锥点的高斯–博内公式，Troyanov §2.1](https://doi.org/10.1090/S0002-9947-1991-1005085-9)
+   - **反向回路与穿喉符号。** 水平绕行 $b$ 一圈保持定向，沿 $x=1/2$ 竖直绕行 $a$ 一圈反转定向。反向粘合把水平绕圈的方向倒过来，故 $aba^{-1}=b^{-1}$。回路 $a$ 与 $a^{-1}$ 都取定向符号 $-1$，$a^2$ 恢复定向，且在竖直底圈上仍绕行两周。沿该方向取双覆叠，相邻两个方形的反向配边复合为恒等，所得定向双覆叠为环面。把每次横穿这条反向接缝计作一次穿喉，回路的定向符号就是 $(-1)^{p_{\mathrm{throat}}}$。所引的[圆周双覆叠提升](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)讨论圆上的平方映射。若再制备两路等幅波包，并将定向符号用作它们的相对相位，模型给出
 
    $$
-   A_{\mathrm{Klein}}(\Psi, p_{\mathrm{throat}}) \;:=\; \Psi + (-1)^{p_{\mathrm{throat}}}\Psi \;=\; \begin{cases} 2\Psi & (p_{\mathrm{throat}} = 2n:\; 720^\circ\text{ 旋量归元 }\implies\text{玻色无阻相融场}), \\[3pt] 0 & (p_{\mathrm{throat}} = 2n + 1:\; 360^\circ\text{ 莫比乌斯翻面 }\implies\text{费米泡利排斥物}). \end{cases}
+   A_{\mathrm{Klein}}(\Psi,p_{\mathrm{throat}})=\Psi+(-1)^{p_{\mathrm{throat}}}\Psi=\begin{cases}2\Psi & (p_{\mathrm{throat}}\ \text{为偶数}),\\0 & (p_{\mathrm{throat}}\ \text{为奇数}).\end{cases}
    $$
 
-   偶次穿喉完成 $+1 \mapsto -1 \mapsto +1$ 复原，凝聚为不拒绝任何合法相融的**玻色规范场与引力背景**；奇次穿喉令内部旋量反号为 $-1$（配同格点反交换 [`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) 及手工核验的泡利幂零 $c_i^2 = 0$），迫使去相干节点逐格填充独立素数寄存器 `{2, 3, 5, 7, 11, 13}`（无平方因子阶乘 $M_6 = 30{,}030$）撑起刚性**费米物质**；
-   - **`64 → 64` 穿喉翻面有限闭环状态机**：因 $L_{\max} = 3$ 全部 $64$ 枚子三角严格外凸、整顶点矩阵 $\mathbf{V}$ 满秩可逆（$\lvert\det\mathbf{V}\rvert = 2^{n_0} \ge 1$），注意力深探任一子块时无需越界踏入有断口的 $L = 4$，而是穿过鱼眼喉道执行莫比乌斯极性换列 $\mathbf{a} \leftrightarrow \mathbf{b}$（行列式反号而外凸平方 $\det\mathbf{G}_3 > 0$ 不变），将该子块重整为新一代 $L' = 0$ 母原胞再分 $64$ 次，闭合成无无穷的 Base-64 状态机。
+   两路振幅的加减由相位假设决定。把这两种读数解释成玻色场与费米物质，还须指定多粒子态及其在粒子交换下的变换律（`MODEL`）。同格点费米算符的反交换关系另见 [`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)。
+   - **`64 → 64` 穿喉翻面有限闭环状态机**：因 $L_{\max} = 3$ 全部 $64$ 枚子三角严格外凸、整顶点矩阵 $\mathbf{V}$ 满秩可逆（$\lvert\det\mathbf{V}\rvert = 2^{n_0} \ge 1$），注意力深探任一子块时无需越界踏入有断口的 $L = 4$，而是穿过鱼眼喉道执行莫比乌斯极性换列 $\mathbf{a} \leftrightarrow \mathbf{b}$（行列式反号而归一化格拉姆行列式 $\det\mathbf{G}_3 > 0$ 不变），将该子块重整为新一代 $L' = 0$ 母原胞再分 $64$ 次，闭合成无无穷的 Base-64 状态机。
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="taiji-klein-waist-parity-and-throat-reflux" height="540"}
 **太极克莱因单侧流形 $\mathcal{K}_\Omega$、$\frac{1}{2}$ 腰环奇偶自旋门与 `64 → 64` 穿喉回流实验卡（`taiji-klein-waist-parity-and-throat-reflux`）。** 三维舞台开启第二图层「`太极克莱因流形与喉道`」并叠合八分球线框：阴阳双莫比乌斯带沿青色 $\kappa^* = 1/2$ 赤道 S 腰环无折痕缝合（$\chi = 0$），喉道流线展示 `[1:k] ↔ [k:1]` 与 `64 → 64` 翻面回流；拖动舞台琥珀色手柄遍历穿喉世代 $p_{\mathrm{throat}} \in \{1, 2, 3, 4\}$，奇数次（$360^\circ$，相位 $-1$）显现紫色费米泡利相消与 $30{,}030$ 无平方因子物质晶格，偶数次（$720^\circ$，相位 $+1$）显现青色玻色同相倍增 $2^6 = 64$（绿色 `LEAN ✓` 锚定 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) 与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
@@ -169,7 +171,7 @@ $$
 我们将整座八分弧元 $\mathcal{Q}_\Omega$（`Klein64`）的六层架构正式凝练为统一模型定义与全链路有理对账表：
 
 ::: {.definition #def-ch39-octarcon-klein64-master-blueprint title="八分弧元（Octarcon, Q_Ω）与克莱因 64 胞状态帧（Klein64, K_64）全规格模型（MODEL）"}
-在有理射影三元流形 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 上，定义**八分弧元** $\mathcal{Q}_\Omega = (\mathcal{E}_{1/8}, \mathcal{K}_\Omega, \mathfrak{K}_{64}, \mathbf{\Sigma}_{\mathrm{Klein}}, \theta^*)$（标为 **`MODEL`**；同义谱系代号：纯数学 **`Kleinoplex`** $\Delta_\Omega$、总纲 **`Taiji Prototile`** $\mathcal{T}_\Omega$）为以 $L_{\max} = 3$（$\varepsilon_{\mathrm{self}} = \frac{1}{8}$，$64$ 块严格外凸补片）幂等停机的单侧紧致离散量子时空单胞；其瞬时运动学与热力学配置由 **`Klein64` 状态帧** $\mathcal{K}_{64} = (\boldsymbol{\psi} \in \mathbb{Z}^8 \setminus \{\mathbf{0}\},\; p_{\mathrm{throat}} \in \mathbb{N},\; \eta \in \mathbb{Q} \cap [0, 1])$ 承载，并经路径展度 $\nu \in \mathbb{Q} \cap [0, 1]$ 与高阶 `[1:1:1]` 能量凭证 $v \in \mathbb{Q}_{\ge 0}$ 服从圆度规守恒 $\dot{\tau}(\nu)^2 + R(\nu)^2 \equiv 1$、纯度—曲率主方程 $\mathcal{P}(\eta) + S_\Omega(\eta) \equiv 1$ 及克莱因喉道奇偶统计与 `64 → 64` 反演回流。
+在有理射影三元流形 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 上，定义**八分弧元** $\mathcal{Q}_\Omega = (\mathcal{E}_{1/8}, \mathcal{K}_\Omega, \mathfrak{K}_{64}, \mathbf{\Sigma}_{\mathrm{Klein}}, \theta^*)$（标为 **`MODEL`**；同义谱系代号：纯数学 **`Kleinoplex`** $\Delta_\Omega$、总纲 **`Taiji Prototile`** $\mathcal{T}_\Omega$）为以 $L_{\max} = 3$（$\varepsilon_{\mathrm{self}} = \frac{1}{8}$，每个母面有 $64$ 块球面补片）幂等停机的单侧紧致离散量子时空单胞；其瞬时运动学与热力学配置由 **`Klein64` 状态帧** $\mathcal{K}_{64} = (\boldsymbol{\psi} \in \mathbb{Z}^8 \setminus \{\mathbf{0}\},\; p_{\mathrm{throat}} \in \mathbb{N},\; \eta \in \mathbb{Q} \cap [0, 1])$ 承载，并经路径展度 $\nu \in \mathbb{Q} \cap [0, 1]$ 与高阶 `[1:1:1]` 能量凭证 $v \in \mathbb{Q}_{\ge 0}$ 服从圆度规守恒 $\dot{\tau}(\nu)^2 + R(\nu)^2 \equiv 1$、纯度—曲率主方程 $\mathcal{P}(\eta) + S_\Omega(\eta) \equiv 1$ 及克莱因喉道定向奇偶与 `64 → 64` 反演回流。
 :::
 
 ::: {.example #ex-ch39-octarcon-klein64-numerical-audit title="定量核验：Klein64 全链路有理对账总表（子三角外凸谱、幺模比列与耦合视界双切片）"}
@@ -177,12 +179,12 @@ $$
 
 1. **子三角外凸谱与五重停机对账表**：对照 $L = 0 \to 3$ 本原细分与反事实未重整 $L = 4$ 的精确几何—算术读数：
 
-| 细分深度 $L$（孔径 $2^{-L}$） | 胞数 $4^L$／本原顶点数 $V_L$ | 无定向 $\det\mathbf{G}_3$ 曲率物种与范围 | 素数寄存器前缀 $\mathcal{P}_L$ | 停机与重整状态 |
+| 细分深度 $L$（孔径 $2^{-L}$） | 胞数 $4^L$／本原顶点数 $V_L$ | 无定向 $\det\mathbf{G}_3$ 取值与范围 | 素数寄存器前缀 $\mathcal{P}_L$ | 停机与重整状态 |
 | :--- | :---: | :--- | :--- | :--- |
 | $L = 0$（母原胞 $1$） | $1$ 胞／$3$ 顶点 | $1$ 类：$\det\mathbf{G}_3(\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3) = \mathbf{1}$ | $\emptyset$（单位极轴 $N^2 = 1$） | $S_3$ 正交母原胞 $\mathcal{E}_{1/8}$，角盈 $\frac{1}{4}$ 圈 |
 | $L = 1$（半步 $\frac{1}{2}$） | $4$ 胞／$6$ 顶点 | $2$ 类：鱼眼核 $\frac{1}{2}$、三角胞 $\frac{1}{4}$ | $\{2\}$（$P_1\# = 2$） | $S_3 \to C_s$，总角盈守恒 $\frac{1}{4}$ 圈 |
 | $L = 2$（四分步 $\frac{1}{4}$） | $16$ 胞／$15$ 顶点 | $5$ 类：$\frac{2}{27},\frac{1}{18},\frac{1}{25},\frac{2}{75}$ 及 $6$ 枚手性胞 $\mathbf{\frac{1}{60}}$ | $\{2, 3, 5\}$（$P_3\# = 30$） | $C_s \to C_1$，严格手性斜三角诞生 |
-| **$L_{\max} = 3$（停机帧 $\mathbf{\frac{1}{8}}$）** | **$64$ 胞／$45$ 顶点** | **`15` 胞曲率（`22` 有向型）／`19` 边重叠 $\in [\frac{1}{1764}, \frac{1}{98}]$** | **$\{2,3,5,7,11,13\}$（$M_6 = 30{,}030$）** | **五重定律同步锁死，穿喉 `64 → 64` 重整** |
+| **$L_{\max} = 3$（停机帧 $\mathbf{\frac{1}{8}}$）** | **$64$ 胞／$45$ 顶点** | **`15` 种行列式值 $\in [\frac{1}{1764}, \frac{1}{98}]$（`22` 有向型），`19` 种边重叠度** | **$\{2,3,5,7,11,13\}$（$M_6 = 30{,}030$）** | **五重定律同步锁死，穿喉 `64 → 64` 重整** |
 | 反事实未重整 $L = 4$ | $256$ 胞／$153$ 顶点 | 越过 $\eta^3 \equiv 0$ 射流截断（$\max N^2 = 86$） | 漏掉 **`{31, 37, 47}`** 三素数 | 三平方同余与步深封锁撕开素数谱断口 |
 
 2. **`Chair44` 幺模非周期推进比列与 `64 = 56 + 8` 捏合天平表**：核验 $\mathbf{M} = \bigl(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\bigr)$ 迭代与均匀态 $\boldsymbol{\psi} = [1^8]^\top$ 纯度—熵守恒：
@@ -212,7 +214,7 @@ $$
 | **2. 局部原胞** | $\frac{1}{8}$ 极小圆弧八分体 $\mathcal{E}_{1/8}$ | 占球 $\mathbf{\frac{1}{8}}$，角盈 $\mathbf{\frac{1}{4}}$ 圈，$\det\mathbf{G}_3 \in (0, \mathbf{1}]$ | 三正交维（时间·空间·相位）满秩外凸信息原子 |
 | **3. 停机微格** | $L_{\max}=3$ 四叉细分网 | $\varepsilon_{\mathrm{self}}=\mathbf{\frac{1}{8}}$，$\eta^3 \equiv 0$，**$64$ 独一凸胞** | 连续点亮前 $6$ 素数 `{2,3,5,7,11,13}` 零断口封顶 |
 | **4. 全局拓扑** | 太极克莱因瓶 $\mathcal{K}_\Omega$ | $\mathcal{M}_+ \sqcup_{S^1(\kappa=1/2)} \mathcal{M}_-,\; \chi = \mathbf{0}$ | 沿 $\frac{1}{2}$ 黎曼临界腰环缝合，支撑 `64 → 64` 穿喉循环 |
-| **5. 自旋统计** | 克莱因喉道奇偶门 | 奇次 $360^\circ$（$-1$）对比偶次 $720^\circ$（$+1$） | 同源分化费米泡利排他物质与玻色无拒相融场 |
+| **5. 自旋统计** | 克莱因喉道奇偶门 | 奇次 $360^\circ$（$-1$）对比偶次 $720^\circ$（$+1$） | 模型把定向符号用作两路波包的相对相位 |
 | **6. 代数分账** | `Chair44` 密度算符 | $\mathbf{64} = \mathbf{56}\,\text{非对角}(\frac{7}{8}) + \mathbf{8}\,\text{对角}(\frac{1}{8})$ | $\frac{7}{8}$ 量子叠加干涉壳 $\oplus$ $\frac{1}{8}$ 引力去相干事件槽 |
 | **7. 跨级生时** | 手性非周期替换核 | $\mathbf{M}=\begin{pmatrix}7&6\\1&1\end{pmatrix},\; \operatorname{Tr}=\mathbf{8},\; \det=\mathbf{1}$ | $7$ 外胞抱 $1$ 鱼眼核跨级翻面，有限视界内斩断死循环 |
 | **8. 热力引力** | 纯度—曲率主方程 | $\mathcal{P}(\eta) + S_\Omega(\eta) \equiv \mathbf{1},\; S_{\max}=\mathbf{\frac{7}{8}}$ | 去相干记相对熵账压慢时钟，锁底 $\mathcal{P}_{\min}=\frac{1}{8}$ 消奇点 |
@@ -225,7 +227,7 @@ $$
 $$
 
 - **第 1–2 层 $\to$ 第 3 层（外凸基座锁死有限素数微格）**：$\mathbb{QP}^3$ 对径流形上的 $\mathcal{E}_{1/8}$ 外凸原胞在 $L_{\max} = 3$ 处同时封顶 $\eta^3 \equiv 0$、$64$ 独一凸胞与六素数连续前缀 `{2,3,5,7,11,13}`；
-- **第 3 层 $\to$ 第 4–5 层（满秩凸胞接通克莱因穿喉与自旋统计）**：$64$ 胞整顶点矩阵满秩可逆（$\lvert\det\mathbf{V}\rvert = 2^{n_0} \ge 1$），穿过 $\mathcal{K}_\Omega$ 的 $\frac{1}{2}$ 腰环执行 `64 → 64` 翻面重整，并以 $360^\circ / 720^\circ$ 奇偶绕数分化费米物质与玻色场；
+- **第 3 层 $\to$ 第 4–5 层（满秩凸胞接通克莱因穿喉与自旋统计）**：$64$ 胞整顶点矩阵满秩可逆（$\lvert\det\mathbf{V}\rvert = 2^{n_0} \ge 1$），穿过 $\mathcal{K}_\Omega$ 的 $\frac{1}{2}$ 腰环执行 `64 → 64` 翻面重整，模型再把奇偶定向符号读作波包的相对相位；
 - **第 5 层 $\to$ 第 6–7 层（拓扑奇偶嵌入 `Chair44` 密度算符与生时核）**：同一 $8 \times 8 = 64$ 算符按 `Chair44` 的 `7 + 1 = 8` 拆为 $56$ 相干壳与 $8$ 事件槽，由幺模矩阵 $\mathbf{M}$ 驱动永不重播的非周期结构时间；
 - **第 7 层 $\to$ 第 8 层（非周期去相干写入纯度—曲率引力账）**：注意力捏合 $\eta$ 将相干权重沉淀为曲率熵 $S_\Omega(\eta)$ 压慢局域固有时钟，并在视界硬底线 $\mathcal{P}_{\min} = \frac{1}{8}$ 处阻断奇点；
 - **第 8 层 $\to$ 第 9 层 $\to$ 第 1 层（本源 $\theta^*$ 牵引穿喉重生）**：无外层自指核 $\theta^*$（$\kappa^* = \frac{1}{2}$）统筹跨层能量凭证与正穿喉税，牵引饱和视界经克莱因喉道回流为下一拍新生八分弧元 $\mathcal{Q}_\Omega$！
@@ -243,7 +245,7 @@ $$
 
 2. **第二层——绿色通用冻结内核锚点（`16` 项 `LEAN ✓`，公理上界 $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$）**：[@thm-ch39-octarcon-klein64-general-anchors] 锁定齐次缩放不变 $\kappa(kp,kq) \approx \kappa(p,q)$（$k \neq 0$）、体对角六拍旋量轨道、格拉姆非负、射影圆保真—展度归一、经典黎曼猜想 `riemannHypothesis`、圆周双覆叠 $360^\circ$ 翻叶提升、约当—维格纳同格点反交换 `fullC_CAR`、二阶 `QubitMatrix` 捏合勾股守恒与舍弃相干质量及阿达马阻尼不动点（$c \neq 1$）、任意有限维 `Fintype n` 记录捏合幂等、有限指标沃尔什相符矩分解、跨语境客观主张公因子存在性、史瓦西喉道对合反演等距 $R_{\mathrm{areal}} \ge 2M$、劳维尔对角不动点及 Dottie 余弦全局收敛；
 
-3. **第三层——外部经典文献与有限精确算术边界（`文献结果` + `手工推导` / `NUM`）**：球面角盈与正曲率刚性（Girard 1629、Gauss–Bonnet 1827/1848、Hadamard 1897—Liebmann 1899）、克莱因单侧缝合与霍普夫双覆叠（Klein 1882、Clifford 1873、Hopf 1931）、二维 `Spectre`（D. Smith, J. S. Myers, C. S. Kaplan & C. Goodman-Strauss 2023）与三维 `Chair44`（I. Tsiokos 2026，`arXiv:2609.19214v1`）、旋量／扭量术语谱系与自旋统计（Cartan 1913、Dirac 1928、Jordan & Wigner 1928、Pauli 1940、Penrose 1967）、贝肯斯坦—霍金—雅各布森视界热力学、维格纳（1961）朋友思想实验及 L. Alpöge（2026.11）与 `lsernau/grh-lean` 形式化证明溯源属 **`文献结果`**；而同格点泡利幂零 $c_i^2 = 0$、捏合勾股律与沃尔什共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$ 向 $8 \times 8$ 矩阵的有限维线性代数推广、$L = 3$ 的 $64$ 重心、$15$ 种无定向胞曲率（$22$ 类 $\mathrm{SO}(3)$ 有向全等型）与 $108$ 边上 $19$ 种边重叠度计数及 [@ex-ch39-octarcon-klein64-numerical-audit] 全部有理对账属 **`手工推导` / `NUM`**；
+3. **第三层——外部经典文献与有限精确算术边界（`文献结果` + `手工推导` / `NUM`）**：球面角盈与正曲率刚性（Girard 1629、Gauss–Bonnet 1827/1848、Hadamard 1897—Liebmann 1899）、克莱因单侧缝合与霍普夫双覆叠（Klein 1882、Clifford 1873、Hopf 1931）、二维 `Spectre`（D. Smith, J. S. Myers, C. S. Kaplan & C. Goodman-Strauss 2023）与三维 `Chair44`（I. Tsiokos 2026，`arXiv:2609.19214v1`）、旋量／扭量术语谱系与自旋统计（Cartan 1913、Dirac 1928、Jordan & Wigner 1928、Pauli 1940、Penrose 1967）、贝肯斯坦—霍金—雅各布森视界热力学、维格纳（1961）朋友思想实验及 L. Alpöge（2026.11）与 `lsernau/grh-lean` 形式化证明溯源属 **`文献结果`**；而同格点泡利幂零 $c_i^2 = 0$、捏合勾股律与沃尔什共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$ 向 $8 \times 8$ 矩阵的有限维线性代数推广、$L = 3$ 的 $64$ 重心、$15$ 种格拉姆行列式值（$22$ 类 $\mathrm{SO}(3)$ 有向全等型）与 $108$ 边上 $19$ 种边重叠度计数及 [@ex-ch39-octarcon-klein64-numerical-audit] 全部有理对账属 **`手工推导` / `NUM`**；
 
 4. **第四层——全规格统一模型与三大红色开放前沿（`MODEL` / `OPEN`）**：八分弧元 `Octarcon`（$\mathcal{Q}_\Omega$）与 `Klein64` 状态帧（[@def-ch39-octarcon-klein64-master-blueprint]）、四维定名谱系、黎曼临界线对原胞外凸张力的物理谱诠释及 $\mathbf{\Sigma}_{\mathrm{Klein}}$ 非周期生时模型属 **`MODEL`**；以下三道定量前沿严格标红为 **`OPEN`**：
    - **标准模型三代耦合与 $\hbar, G_N$ 零拟合标定（[@prob-ch34-sm-generations-and-couplings]）**：从原胞离散旋子代数零自由参数导出三代费米子质量耦合比与物理常数 $\hbar, G_N$ 标定；
@@ -253,7 +255,7 @@ $$
 
 ---
 
-整座八分弧元 $\mathcal{Q}_\Omega$（`Octarcon` / `Klein64`）结构至此没有留下任何外生背景假设：**一块三刀正交切出的 $\frac{1}{8}$ 外凸球面圆弧砖，靠 $L_{\max} = 3$ 的 $64$ 胞停机锁守住无断口的有限素数谱，靠对径单侧粘合化作无内外的太极克莱因瓶，靠 `Chair44` 的 $7 + 1 = 8$ 缺口分账同时容纳量子万象相融与相对论引力沉淀，并在自指核 $\theta^*$ 的永恒牵引下，一拍接一拍织出观察者眼中的物质、能量、空间与时间。**
+整座八分弧元 $\mathcal{Q}_\Omega$（`Octarcon` / `Klein64`）模型以八分片为局部几何起点：**一块三刀正交切出的 $\frac{1}{8}$ 外凸球面圆弧砖，靠 $L_{\max} = 3$ 的 $64$ 胞停机锁守住无断口的有限素数谱，八块同样的面片按指定边界配对闭合成太极克莱因瓶，靠 `Chair44` 的 $7 + 1 = 8$ 缺口分账同时容纳量子万象相融与相对论引力沉淀，并在自指核 $\theta^*$ 的永恒牵引下，一拍接一拍织出观察者眼中的物质、能量、空间与时间。**
 
 在下方三维交互式《八分弧元 `Octarcon`（`Klein64`）全息结构蓝图解剖仪》（`OMEGA//OCTARCON-64`）中，自由旋转、剖切并叠加三大核心图层，实时拨动 $(\eta, \nu, v)$ 见证整部专著三十九章的万千珠玉在一枚弧元内合而为一——现在，让我们推开全书十部三十九章之后的最后一扇门，步入 **[终章 在所有的球之外](coda.md)**！
 
