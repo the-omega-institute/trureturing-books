@@ -111,17 +111,7 @@ $$
 
 ## 用空窗标定紧致提升的相位 {#ou-compact-lift-empty-window}
 
-`MODEL / ARGUED` 空窗也能校准紧致提升的背景。沿用第三章的 $L$，在固定霍普夫标架中把 $v_3i+v_1j+v_2k$ 编成单位向量 $y=(v_3,v_1+iv_2)$，以第一坐标线为记忆窗。若能给第二坐标施加已标定相位 $\alpha$，提升范数平方为 $N_\alpha(y)=1+\operatorname{Re}(e^{i\alpha}z)$，其中 $z=\bar y_1y_2$。一次倾转及其后再转四分之一圈方位的端点分别为 $(4i+3j)/5$、$(4i+3k)/5$。二者的记忆份额同为 $16/25$，在 $\alpha=-\pi/4$ 的读数 $\sqrt2(N_\alpha-1)$ 也同为 $12/25$。 [紧致提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
-
-取 $\delta=1/20$，将四份 $[-1/80,1/80]$ 上的均匀概率密度卷积，再除以卷积在零处的值，得半宽为 $\delta$ 的偶窗 $g$，其余弦变换为 $H(\gamma)=(3\delta/4)\operatorname{sinc}^4(\delta\gamma/4)$，这里 $\operatorname{sinc}(x)=\sin(x)/x$。由经典 RH，零点写为 $1/2+i\gamma$。在每个纵标将相位 $-\pi/2\pm t\gamma$ 的两次范数平方取平均后减去 $1$，以 $H(\gamma)$ 加权，对正负纵标按解析重数求和，得 $Q_t=(\operatorname{Im}z)\sum_\gamma H(\gamma)\cos(t\gamma)$。 [@thm-ou-ch03-imported-rh]
-
-对 $t>\delta$，显式公式给出 $Q_t=(\operatorname{Im}z)(B_t-A_t)$。这里 $A_t=\sum_{n\ge2}\Lambda(n)g(\log n-t)/\sqrt n$，而 $B_t$ 是极点与 Gamma 背景，即在正半轴上将 $2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$ 对 $g(u-t)\,\mathrm du$ 积分。参照窗 $v=\log6$ 没有素数幂且 $B_v>0$，故 $(B_t/B_v)Q_v-Q_t=A_t\operatorname{Im}z$。 [紧支撑二阶连续可微测试的显式公式](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) · [归一化](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-在 $t=\log4$，窗只采到 $2^2$，后一个端点的完整读数比前一个大 $6\log(2)/25$。由 $H(\gamma)\le192\delta^{-3}|\gamma|^{-4}$ 与双侧 Li 和 $\sum_\gamma(\gamma^2+1/4)^{-1}=2+\gamma_{\rm E}-\log(4\pi)<1/20$，两窗共用截高 $|\gamma|\le2500$ 时，乘在 $\operatorname{Im}z$ 上的系数偏差小于 $1/40$，端点差仍大于 $37/250$。在 $t=\log10$，完整读数相同，同一截高的绝对差小于 $9/500$。这里的误差来自遗漏谱项，平衡系数使用完整背景。 [完整 Li 和](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum) · [Li 和上界](https://github.com/the-omega-institute/trureturing/blob/97be6150ea27d5693f8c9d93a1d5976565afedad/D5/S3/Weil/Mertens/IntegratedExplicit/RobinActualWeightedBound.lean#L277) · [平衡推导与尾界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290684048)
-
-相位 $0,-\pi/2$ 已足以恢复 $z$。所有对角相位的范数仍只给出 $z$，而记忆份额 $p=|y_1|^2$ 满足 $p(1-p)=|z|^2$。单位射线上的同读由 $[y_1,y_2]\mapsto[\bar y_2,\bar y_1]$ 给出。例如 $(4/5,3i/5)$ 与 $(3/5,4i/5)$ 同读，份额分别为 $16/25$、$9/25$。若可先作已标定的 Hadamard 混合 $(y_1,y_2)\mapsto(y_1+y_2,y_1-y_2)/\sqrt2$，范数平方变成 $1/2+p$，这两态分别给出 $57/50$、$43/50$。
-
-把算例用于自守提升时，须核定所选窗口的 Petersson Gram 矩阵，并实现相干制备、相位驱动与混合。这里的 Hermitian Gram 矩阵决定提升范数。对另一个问题，固定实参照下的 Gram 秩即使在同一旋子轨道内也可改变，同秩的指针也可分属不同轨道。 [两种方向的精确反例](appendix-g-waist-spin-calibration.md#ou-waist-real-gram-rotor-orbits)
+以 $\log6$ 为中心的空窗可测出极点与伽马项的背景。将它从 $\log4$ 处的读数中扣除，便能区分具有相同记忆份额的两条路线。对角相位仍可能把两种不同份额混同，一次已标定的混合可以分辨它们。[空窗标定、截尾误差与混合读数](appendix-a-prime-weights-at-critical-bandwidth.md#ou-compact-lift-empty-window-calculation)
 
 ## C.10.1 Fejér 缺口中的高斯尾部 {#ou-window-fejer-tails}
 
@@ -660,11 +650,7 @@ $$
 
 `CERT` 对 $a=1/2,h=1$ 和整个 $24.08\le u\le24.11$，有 $J_u(1)>0.45$，因此该下界也适用于 $\Delta_{u_*}(1)=0$ 的精确抵消中心。取中点 $u_0=24.095$，仅前 $128$ 对零点在全谱归一化下的平方贡献已大于 $0.4783$，所有未列项非负。每个泊松权的未归一化核满足 $|\partial_u\log K|\le1/a=2$，分母 $Z$ 也满足同一个对数斜率界。因此任一标签的归一化权重在所给区间内至少为中点权重乘以 $e^{-4(0.015)}$，即得严格下界。
 
-`ARGUED` 小增益下，这个共用标签的二次比较有不同的可测尺度。用 $t=\pi h/3$，将 $(\cos(2x)-\cos x)^6/16$ 写成 $\sum_{k=0}^{12}q_k\cos(kx)$。其系数之和为零，且 $\sum kq_k=-15/64$。后一等式可将前段的三次余弦展开自乘，再按和、差频率归并验证。由同一全谱短延迟展开，
-
-$$
-J_u(h)=\frac{15A}{128}|t|\log(1/|t|)+O(|t|).
-$$
+`ARGUED` 小增益下，这个共用标签的二次比较有不同的可测尺度。用 $t=\pi h/3$，将 $(\cos(2x)-\cos x)^6/16$ 写成 $\sum_{k=0}^{12}q_k\cos(kx)$。其系数之和为零，且 $\sum kq_k=-15/64$。后一等式可将前段的三次余弦展开自乘，再按和、差频率归并验证。由同一全谱短延迟展开，$J_u(h)=\frac{15A}{128}|t|\log(1/|t|)+O(|t|)$。
 
 与两次独立抽标签所得的平方均值相比，共用标签保留了带对数的一阶读数。把标签记忆归于一次与两次正交的实验，须明确两段是否共享这次谱制备。
 
@@ -711,6 +697,22 @@ $$
 平稳跃迁熵产生把每个有序通量 $F_{xy}=(1+K_\lambda(x,y))/64^2$ 乘以 $\log(F_{xy}/F_{yx})$ 后求和，标签在时间反演下为偶。后两组的贡献为 $(\lambda/8)\log((1+\lambda)/(1-\lambda))$，可无界增长。在 $\lambda=1-2^{-64}$ 时，这个增量超过每单位时钟时间 $3$ 纳特。若相对于均匀分布制备初始密度 $1+\delta a$（$0<\delta\le1$），在延时 $s>0$ 读取 $d$，则均值除以 $\delta$ 等于 $e^{-s}\sin(s\lambda/4)/4$。在 $\lambda=7/8$ 时，其初始斜率为 $7/128$。这个附加探针读取了原探测器平均掉的方向。
 
 在静态乘积时空中以相同的亚光速恒速走过[等时腰面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)，对分别制备的时钟，两次读数的共同末端平面旋转在相位差中消去。为两条路线分配不同的时钟核需要分别制备或标定相应的相互作用。对实际正零点纵标，利用[经典黎曼猜想](lean:D5/S3/Zeros/GRH.riemannHypothesis)和[尖截断的陆道估计](appendix-c.md#尖截断的陆道和)，取相位 $4\log(9/8)(\gamma-T)$、高斯窗宽 $\sqrt T$，可以在分开的高度窗内构造上述有限带宽抵消。这是充分大高度处的存在性论证。若要作热力学解释，还需局部细致平衡及指定的热库。[制备时钟的推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7377139794)
+
+<a id="ou-window-masked-detuning-collisions"></a>
+
+**三相位掩码下的独立失谐（MODEL / ARGUED）。** 比较方位 $\phi=0,\pi/2$ 的两条路线。取 $0<a<1$，在 $1+a$ 处分开 $[1,2]$ 为 $I_1,I_2$。沿用带标签混合读数中的 $W_I,Z_I,\theta_q,g_2,g_3$，在每格共用纵坐标与相位 $\psi=\phi+U$，其中 $U$ 等概率取 $0,2\pi/3,4\pi/3$，读数对掩码平均。此处 $X_q(s,\psi)=g_2(3\theta_q+\alpha+s+\psi)g_3(2\theta_q+s+\psi)$。以 $J_{jk}^I(t)$ 记 $X_6(2\pi j/3+t,\psi)X_5(2\pi k/3+2t,\psi)$ 的标签内平均。每条路线可以独立拟合 $\alpha$、$\kappa=\eta_6$ 和 $|\eta_5|\le1$，在两标签和所有设置内固定。四次等权扫相以同一个相位参照标定增益。[分窗权重与未掩码的混合读数](ch03-mixed-prime-power-windows.md#ou-fejer-haar-split-detunings)
+
+令 $\zeta_3=e^{2\pi i/3}$、$t_n=n\pi/6$，取
+
+$$
+S_I=\frac1{36}\sum_{n=0}^{3}\sum_{j,k=0}^{2}J_{jk}^I(t_n)\zeta_3^{-2j-k}e^{-4it_n}.
+$$
+
+格上的混合傅里叶系数逐设置消去行、列加性偏移。若两对门的谐波和为 $s,t$，格点选出 $s\equiv2,\ t\equiv1\pmod3$，掩码保留 $s+t\equiv0\pmod3$，扫相再选出 $s+2t\equiv4\pmod{12}$。留下的门次数中无零载频，唯一整载频来自 $(2,0,-2,3)$，对应 $\log2+\kappa/H$。用 $C=1/(3456\pi^3)$、$A_2=\log2/(2\pi\sqrt2)$ 和已知总权标定 $V_I=-Z_I S_I/(CA_2H)$。在以下有限高度参数范围内，其他载频离开平滑共振带。于是主项为 $e^{3i\phi}F_I(\kappa)$，这里 $F_I(\kappa)=\int_I e^{i\kappa x}\,dx$，按窗长积分。
+
+令 $B_*(a)$ 为两个方位的主项首次共报所需的最小共同上限 $B$，两路各可取 $|\kappa|\le B$。无理 $a$ 给出 $B_*(a)=\infty$。若 $a=p/q$ 既约且 $4\mid q$，则 $B_*(a)=\pi q/2$。其余有理切分给出 $2\pi q/g$，其中 $g$ 是 $p,q-p$ 中可被 $4$ 整除的数与 $12$ 的最大公因数的最大值，空集取 $1$。由窗积分的中心相位可知，两分量及其和均非零时，两路的比值相等迫使失谐相差 $2\pi$ 的整数倍，和的比值因而为实数，无法补偿方位因子 $-i$。对和为零、恰有一分量为零及两窗共零三种情形，分别求相位重合便得上述阈值。若两路共用失谐，只有两窗共零才会重合。[三种退化情形的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290994554)
+
+例如 $a=3/8$ 时，$F_{I_1}(4\pi)=(-1+i)/(4\pi)$，$F_{I_2}(4\pi)=-F_{I_1}(4\pi)$。另一路取 $-4\pi$，乘上 $-i$ 后两项都重合。取 $a=3/10$，首次主项重合则在 $20\pi$ 的两窗共零处。用经典 RH [@thm-ou-ch03-imported-rh] 和尖截断的陆道估计，在 $H=2^{100}$、$|\kappa|\le20\pi$ 时，每窗的标定算术误差小于 $5\times10^{-13}$。另给每个实格独立允许至多 $5\times10^{-13}$ 的绝对误差，按混合系数和标定增益传播。区间证书给出 $|\kappa|\le8\pi$ 时，两方位的实际报告集在两窗复差的最大模下相距大于 $1/1000$。同一实格误差预算也允许两方位在 $20\pi$ 处都报告零对。[附录 C.1 的陆道和](appendix-c.md#尖截断的陆道和) · [有限高度与逐格误差证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290994554)
 
 ## C.10.10 跨正交弧测量三时刻记忆 {#ou-window-three-time-memory}
 

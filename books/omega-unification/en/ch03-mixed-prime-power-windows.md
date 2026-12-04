@@ -2,6 +2,25 @@
 
 The two atomic strengths in the mixed square lead to tests for resolving a window and calibrating its finite differences.
 
+<a id="ou-fejer-haar-split-detunings"></a>
+
+**Labeled Haar readings with independent fits (MODEL / ARGUED).** Use the calibrated endpoints of §2.3, $(3/5,0,4/5)$ and $(0,3/5,4/5)$, at azimuths $\phi=0$ and $\pi/2$. Count positive ordinates with multiplicity on $H/2<\gamma\le3H$. Let $K$ be $\operatorname{sinc}^{12}(x/12)$ normalized to have integral one, with $\operatorname{sinc}(x)=\sin x/x$ and value one at zero. Weight label $I$ by $W_I=\mathbf1_{HI}*K_{\sqrt H}$, where $K_b(x)=K(x/b)/b$, and normalize by its own total weight $Z_I=\sum_\gamma W_I(\gamma)$. Keep the readings of the two labels separate.
+
+Let $g_2,g_3$ be the unit-mass Fejér smoothings of degrees two and three of the centered circular gate $[-\pi/6,\pi/6)$. Put $\theta_q=(\log 2+\eta_q/H)\gamma/q$ and $X_q(t)=g_2(3\theta_q+\alpha+t+\phi)g_3(2\theta_q+t+\phi)$. The four gates in a cell share one ordinate. For $j,k=0,1,2$, let $J_{jk}^I$ be the within-label mean of $X_6(2\pi j/3)X_5(2\pi k/3)$. If the product is implemented as a coincidence probability, the four gate outcomes can be drawn independently given the ordinate and setting. Calibrate the labels, weights, gain and relative grid origins. Each endpoint fits its own $\alpha$, $\delta=\eta_5-\eta_6$ and $\sigma=(\eta_5+\eta_6)/2$ with $|\alpha|,|\delta|\le4\pi$ and $3\sqrt H/2\le\sigma\le5\sqrt H/2$. Hold each fit fixed across cells and labels.
+
+The mixed coefficient $C_{pq}^I=\frac19\sum_{j,k}J_{jk}^I e^{-2\pi i(pj+qk)/3}$ cancels arbitrary additive row and column offsets. The bins $C_{21}^I,C_{11}^I$ and their conjugates give all the mixed components. Write $F_I(v)=|I|^{-1}\int_I e^{ivx}\,dx$. In the Haar limit,
+
+$$
+\begin{aligned}
+C_{21}^I&=A^2+Be^{i\alpha}F_I(-\delta),\\
+C_{11}^I&=A^2e^{2i\phi-4i\alpha}+Ee^{-i\phi}F_I(2\delta),
+\end{aligned}
+$$
+
+where $A=\sqrt3/(144\pi^2)$, $B=\sqrt3/(576\pi^3)$ and $E=\sqrt3/(4608\pi^4)$. Set $\delta=4\pi$ at both endpoints and raise $\alpha$ by $\pi/4$ at the second. A cut at $3/2$ gives two labels on which $F_I(-4\pi)$ and $F_I(8\pi)$ both vanish. They also vanish on the pooled band $[1,2]$. The remaining constant and phase terms agree across endpoints, producing identical mixed readings. With $[1,4/3]$ and $[4/3,2]$, the modulus of the short-band $C_{21}^I$ difference for these fits is $B(3\sqrt3/(4\pi))\sqrt{2-\sqrt2}$, about $3.06924\times10^{-5}$.
+
+For the cut at $4H/3$, the maximum difference modulus among the four complex readings exceeds $E/20$ in the Haar limit throughout the independent fit ranges. A rational interval cover excludes collisions over the entire detuning square. The frozen critical-line theorem [@thm-ou-ch03-imported-rh] supplies the actual ordinates. The smoothing bandwidth removes the Landau main terms of the nonzero carriers from the full-line integrals, leaving the zero-carrier profiles. The sharp-cutoff estimate and zero count give a maximum difference modulus greater than $E/40>9\times10^{-8}$ for $H\ge2^{4096}$. The finite-height error comes from the spectral sums and truncation. The Fourier projection cancels the row and column offsets exactly. [Landau sum in Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Interval certificate over the continuous fit ranges and finite-height estimate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286749183)
+
 <a id="ou-prime-cube-zero-aperture"></a>
 
 **A zero aperture at a fixed prime-cube center (`MODEL / ARGUED`, rational bounds `CERT`).** In the [raw-reading background formula](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel), can changing only the aperture at $c=\log8$ keep the arithmetic coefficient fixed and make the reading vanish? In a registered Hopf frame, compare the quarter turn from $e_3$ to $e_1$ with the path continuing through a perpendicular quarter turn to $e_2$. The squared shares in the labeled memory line $\mathbb R e_1$ are $1$ and $0$ at the endpoints. Let the instrument report $(v_3,D_T(B)(v_1^2-v_2^2))$ at a unit endpoint $v$, with common aperture $B$. Use the critical-line theorem [@thm-ou-ch03-imported-rh] and include zero ordinates of both signs through $|\gamma|\le T$, with analytic multiplicity. Put
@@ -141,6 +160,20 @@ The tail term gains a factor $1/(1+\rho)$ compared with treating both reference 
 `CERT` Enumerate the $2055$ conductors. At $q=20\,809$, the only different coefficients through $31$ occur at $2,7,31$. With primes through $29$, each fit can use its fault to cover one of the two differences. Among primes through $31$, exactly three smallest menus work uniformly, each with ten primes, omitting $5$, $17$ or $29$. Each retains at least three unramified noncube channels at every conductor, so at least one is good in both fits.
 
 `ARGUED` The gamma term satisfies $0<U_p<1/20$, and its oscillation $w_p=U_p(-d)-U_p(d)$ satisfies $0<w_p\le w_2<1/8000$. On a noncube channel that is good in both fits the two predictions have opposite signs. The first common report occurs at error radius $3a_0/4$ if the fits share a displacement and at $a_0(3/4-w_2/2)>11999a_0/16000$ if they fit displacements independently. At $q=20\,809$, assign $7$ and $31$ to different fault sets, take gain $a_0$ for both, and use equal displacements or the respective endpoints $-d$ and $d$. Report the midpoint on channels good in both fits and the good prediction on each faulty channel. The error reaches the radius at prime $2$. The example uses full spectral sums. A finite-height reading requires a separate truncation bound. [Derivation and independent computation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369668139)
+
+<a id="ou-signed-prime-square-flat-top"></a>
+
+**A prime square distinguishes the routes first.**
+
+`MODEL / ARGUED` In the round metric on the unit quaternions, the one-leg route goes from $1$ in direction $j$ to $q_1=(3+j)/\sqrt{10}$. The two-leg route continues for $\pi/4$ in direction $kq_1$, perpendicular to the incoming tangent $jq_1$, and reaches $q_2=(1+k)q_1/\sqrt2$. The terminal Hopf vectors $q_i k\bar q_i$ are $(3/5,0,4/5)$ and $(0,3/5,4/5)$. Both have axial projection $(4/5)e_3$. The routes can share the same signed $\zeta$ zero reference under classical RH. The instrument prepares $L(s,\chi_6)L(s,\chi_{30})$ for the first route and the product of the conjugate characters for the second. [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+Write $\omega=e^{2\pi i/96}$ and use $5$, a generator of the units modulo $97$, to define $\chi_r(5)=\omega^r$. The characters are nonprincipal, primitive and even. Conjugation sends an auxiliary zero $\beta+i\gamma$ to $\beta-i\gamma$, so folding to $(|\gamma|,(\beta-1/2)^2)$ gives identical records with multiplicities. Write $A(p^k)=\chi_6(p)^k+\chi_{30}(p)^k$. At $2=5^{34}$ and $3=5^{70}$ modulo $97$, the two terms cancel. At $4=2^2$ both squared values are $i$. The coefficients of the two preparations first differ at $4$, where they are $2i,-2i$. The first ordinary prime that separates them is $5$. Single-character preparations that agree at $p$ also agree at $p^2$.
+
+Let $K$ be the convolution of the indicator of $[-7/64,7/64]$ with three uniform probability densities each supported on $[-5/192,5/192]$. It equals one on $[-1/32,1/32]$ and vanishes outside $[-3/16,3/16]$. At the realized center $c=\log4+D$, use the odd test $F_D(u)=K(u-c)-K(u+c)$. For $|D|\le1/32$, $F_D(\log4)=1$ and the positive support lies within $7/32$ of $\log4$, strictly between $\log3$ and $\log5$.
+
+Use the full critical strip for the auxiliary zeros, retaining the sign of $\gamma$ and $d=(\beta-1/2)^2$. With $h_D(z)=\int F_D(u)e^{izu}\,du$ and $z=(\rho-1/2)/i$, the sign of $\Im z$ drops out of $\Im h_D(z)=\int F_D(u)\sin(\gamma u)\cosh(u\sqrt d)\,du$. The conductor and gamma terms in the Guinand–Weil formula vanish for the odd test. The two prime terms together give $-(\log2)/2$ times $A(4)-\overline{A(4)}$ at $4$, so the two routes give imaginary traces $-2\log2$ and $+2\log2$.
+
+Divide the population mean trace by $2\log2$ to obtain $x$. The two-leg fraction is $(1+x)/2$. The exact reading is constant at every allowed center, which permits arbitrary dependence between $D$ and the route. With a complete, exact catalogue for $|\gamma|\le1024$, including multiplicities and exact cutoff membership, fourth-order transform decay and a unit-height zero count bound give a fraction error of at most $729/51200$. A further absolute error $\eta$ in the reported mean trace contributes up to $\eta/(4\log2)$ to the fraction error. Estimating the mean from a finite sample requires an error bound under the sampling law. [Explicit formula, tail bound and coefficient calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289363062)
 
 <a id="ou-prime-mixture-uncertain-phase-optimum"></a>
 
