@@ -599,7 +599,7 @@ $$
 
 ## 擦去组内校准相位后的成对计数 {#ou-waist-erased-calibration-pair-counts}
 
-`MODEL` 沿用上节同向转弯的等长路线及共同短弧闭合。平行子午方向的初始分量为 $4/5$ 时，两路的子午平方份额均为 $16/25$。以两末端旋子相位的中点标定，记半球面超额之差为 $\delta=(E_1-E_2)/2>0$。各路允许固定旋子相位偏移至多 $r=0.001$ 弧度，故末端四倍相位 $\theta_\pm$ 落在 $[v,X]$ 与 $[-X,-v]$，其中 $v=2\delta-4r$、$X=2\delta+4r$。
+`MODEL` 取[半周期曝光中的两条等长腰面路线](#ou-half-aperture-signed-zero-tags)，同向转弯，沿同一条短弧闭合。平行子午方向的初始分量为 $4/5$ 时，两路的子午平方份额均为 $16/25$。以两末端旋子相位的中点标定，记半球面超额之差为 $\delta=(E_1-E_2)/2>0$。各路允许固定旋子相位偏移至多 $r=0.001$ 弧度，故末端四倍相位 $\theta_\pm$ 落在 $[v,X]$ 与 $[-X,-v]$，其中 $v=2\delta-4r$、$X=2\delta+4r$。
 
 每对从首两枚正纵标及其共轭的四个零点标签中等概率抽取一个，以单位凯莱因子乘旋子。写 $\phi_j=8\arctan(1/(2\gamma_j))$，该因子的四倍相位为 $\sigma\phi_j$，$\sigma=\pm1$。同一标签与同一个原生门址在对内的起、终点重放。各路可选自己的四张条件门址表，各表距 64 地址均匀律的总变差至多 $d=0.1$，四表平均恰为均匀律。此处的平方内积取施门后旋子的实部平方。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [凯莱判据](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) · [首两枚正纵标](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
