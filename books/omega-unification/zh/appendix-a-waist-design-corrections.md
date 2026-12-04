@@ -325,6 +325,22 @@ $$
 
 `NUM` 用八枚实际纵标的区间，对连续变量 $s$ 上的凹函数 $\Theta(s)-e_r(1)-e_r(s)$ 夹住其极大点，得到 $s_*\in(0.445,0.447)$、$R\in(0.02201786,0.02201788)$。固定 $s=0.446$ 即可在 $r=0.02201786$ 保证区分。$s=0$ 给出同刻配对的阈值约 $0.02197152$，$s=1$ 给出端点配对的阈值约 $0.02194539$。若两端口可各自平移载波频率原点，给交换后的两载波分别乘 $e^{2i\delta t}$ 与 $e^{-2i\delta t}$，便能抵消交换造成的斜率变化。各端口自身的差值律照旧，精确复读数也可共报。[锐界构造与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346490048)
 
+### 双延迟混合的共报阈值 {#ou-waist-blended-delay-contact}
+
+`MODEL` 在[圆腰球面](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)取 $\varepsilon=\arctan(1/4)$、$b=2\arctan((1+\sqrt2)/4)$、$P=\varepsilon+b/2$。一转路线的两腿为 $(P,P)$，同向两转路线的三腿为 $(\varepsilon,b,\varepsilon)$。由 $\cos^2P=\cos^2\varepsilon\cos b+\sin^2\varepsilon$，两路可对齐有序端点并用同一短测地线闭合。在超静态时空中以同一恒定亚光速走完两条等长路线，坐标时和固有时分别相等。共同有向装架中，两路的出发旋子都是 $1$。闭合输运给出抵达旋子 $(1+t_i i)/\sqrt{1+t_i^2}$，其中半角正切依次为 $t_1=\tan^2(P/2)$、$t_2=\sin\varepsilon\tan(b/2)$。转角次序见 [@thm-ou-waist-spin-angle-order]。
+
+在地址 $n=0,6,2$，以 $u_\ell q\bar u_r$ 变换旋子 $q$，其中 $n=8\ell+r$，$u_j$ 的标量部为 $1/2$、三个虚部分量为 $\pm1/2$，按三个符号的字典序、正号在前、从零编号。若 $z$ 为变换后标量部的平方，取[原生地址的哈密顿响应](appendix-g-waist-spin-calibration.md) $8(1-z)(1+4z)/15$。记出发三元组为 $f^0=(0,8/15,4/5)$，两路的抵达三元组为 $f_1,f_2$。
+
+由经典 RH [@thm-ou-ch03-imported-rh]，沿用[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)的带重零点权重 $H(\gamma)/Z$。探测器把各地址的哈密顿响应乘 $\cos(t\gamma)$ 后取总体均值。负档延迟 $t_-=\log4-0.02+v+e_-$ 取权 $w=0.503925$，正档延迟 $t_+=\log4+0.02+v+e_+$ 取权 $1-w$。每个端点的三个地址共用 $|v|\le0.02$ 与各自受限的 $|e_\pm|\le s$，两端和两路可独立拟合。每路增益 $\lambda\ge\lambda_0>0$ 共用于全部档位、地址和端点。出发均值减抵达均值，消去固定的档位与地址偏置，再将只差共同常数的两个三元组视为同一报告。
+
+`ARGUED` 写 $S(t)=\sum_\gamma H(\gamma)\cos(t\gamma)$，令 $m_-,m_+$ 为混合响应 $W=wS(t_-)+(1-w)S(t_+)$ 在首次共报附近的最小、最大幅值。这里 $W<0$，连续的偏移盒让其幅值取遍 $[m_-,m_+]$。令 $K=m_+/m_-$。在商空间中，第 $i$ 路的报告为 $a_i(f_i-z_i f^0)$，$a_i=\lambda_i m_{\rm arr}/Z$，$z_i=m_{\rm dep}/m_{\rm arr}\in[1/K,K]$。取坐标 $A(x)=15(x_6-x_0)/8$、$J(x)=(-x_0+3x_6-2x_2)/4$，则 $(A,J)(f^0)=(1,0)$。置 $\alpha_i=A(f_i)$、$\beta_i=J(f_i)$、$R=\beta_1/\beta_2$、$C=\alpha_1-R\alpha_2$。代入两抵达旋子给出 $\beta_2>0$、$R>1$、$\alpha_2<1$、$0<C+R<1$。同报要求 $a_2=Ra_1$ 且 $z_1-Rz_2=C$。后式左侧的最小值 $1/K-RK$ 初次降至 $C$ 时，两路共报。此时一转路线在出发端取 $m_-$、抵达端取 $m_+$，两转路线交换二者，再选足够大的增益使 $a_2=Ra_1$。
+
+`NUM` 由[三角窗的背景公式](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel)，在 $4$ 附近的全谱读数由严格凸的平滑背景与绝对值尖点组成。混合最大值在控制盒顶点取得，最小值由两档分别向尖点靠拢后的一维凸极小给出。区间复算得到临界比值约 $1.002293165622869$，全谱的首次共报在 $0.0000178579<s<0.0000178580$。截在 $|\gamma|\le10^9$ 并重新归一化，余弦和的统一尾界 $6\times10^{-7}$ 夹住有限谱的极值，首次共报在 $0.00001776<s<0.00001796$。
+
+`ARGUED` 若 $K$ 小于临界比值，记 $\Delta=1/K-RK-C>0$、$p=(K-\alpha_2)/\beta_2$。线性泛函 $A+pJ$ 的系数符号为 $(-,+,-)$，对商空间的半极差范数，其对偶范数为 $15/4+3p/2$。它在两转路线上的值非负，在一转路线不大于 $-\lambda_0m_+\Delta/Z$。两路的最小商空间距离因而至少为 $D=\lambda_0m_+\Delta/[Z(15/4+3p/2)]$。一转路线取增益下界及上述两端极值，两转路线取 $z_2=K$ 并调幅使两路差的坐标 $J$ 为 $-3D/2$，即得到差类 $D(1,-1,1)$，达到该距离。
+
+`NUM` 若原始均值各有半径 $r$ 的独立闭误差区间，混合后每端仍可偏移 $r$，作差后每路可偏移 $2r$。无地址偏置漂移时，两路可共报恰当 $4r\ge D$，等号由达到距离的两份理想报告取中点实现。全谱在 $s=0.000010$ 时，临界 $r$ 严格介于 $0.0000110647\,\lambda_0/Z$ 与 $0.0000110648\,\lambda_0/Z$ 之间。 [共报判据、达到构造与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348916745)
+
 ### 高度截断后的双时刻记忆 {#ou-normal-clock-bandwidth-and-memory-rank}
 
 `MODEL / ARGUED` 先看[法线路径 Gram](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram)的标量钟因子。沿用[第 12.1 节的相干逆平方制备](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)，以经典 RH 给出的实纵坐标为谱。先截去 $|\gamma|>T$ 的模，再归一。每个符号模的权重为 $m_\gamma/(2Z_T\gamma^2)$，其中 $\gamma>0$、$Z_T=\sum_{0<\gamma\le T}m_\gamma/\gamma^2$，$Z=\lim Z_T$。记 $H$ 为带符号高度的对角算子，$x_s=e^{iqsH}x_0$，$q>0$ 是总谱时间。比较一个共用秩 $r$ 正交投影 $P$ 的未归一化复 Gram 读数 $\langle Px_s,Px_t\rangle$ 与截断源的完整读数。误差 $E(P)$ 是两独立均匀标签 $s,t\in[0,1]$ 上的残余均方根，读数包含对角线。投影可随 $q,T$ 标定，对每个标签保持相同。
