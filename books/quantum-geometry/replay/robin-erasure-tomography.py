@@ -126,6 +126,12 @@ if __name__ == "__main__":
     assert recode(64 * blueprint + 21, from_blueprint=True) == 64 * 332640
     assert recode(64 * blueprint, from_blueprint=True) == 64 * 332640 + 63
     certify_readout([blueprint], "-1.173e-16", "-1.172e-16", blueprint=True)
+    # A prefix ending at corner 0, 1 or 2 represents each possible incoming offset.
+    for offset in range(3):
+        prefix = recode(4 + offset, from_blueprint=False)
+        zero_gates = [gate for gate in range(64)
+                      if recode(64 * prefix + gate, from_blueprint=True) % 64 == 0]
+        assert zero_gates == [(21, 53, 37)[offset]]
     print("large common divisor")
     modulus = 3 * 5 * 7 * 11 * 13 * 17
     passing = [q for q in range(start, 2 * start) if 63 * (modulus // gcd(q, modulus))**2 < modulus]
