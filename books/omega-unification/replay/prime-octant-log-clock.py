@@ -3506,6 +3506,129 @@ def power(pair,n):
         x,y=a*x-b*y,b*x+a*y
     return x,y
 
+def certify_acceptance_kernel():
+    import math
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096; L=G.log()
+        zg=2*G/(1+G*G);vg=(G*G-1)/(1+G*G)
+        C=zg*zg-vg*vg;S=2*zg*vg
+        def angle_data(z,v):
+            return 1-8*(z*v)**2,4*z*v*(z*z-v*v)
+        def accept(g):
+            z=2*g/(1+g*g);v=(g*g-1)/(1+g*g)
+            cp,sp=angle_data(z,v)
+            return (1+C*cp+S*sp)/3
+        mean=acb.integral(lambda g,a:accept(g),1,G).real/(G-1)
+        endpoint=(1+C)/3-mean
+        assert endpoint<0 and 0<L<arb(1)/4 and C>arb(4)/5
+        spread=(1-C)/3
+        gap=(G.sqrt()-1)*abs(endpoint)
+        deriv0=4*S/3; absolute_end=deriv0*zg
+        cutoff=int(((deriv0+G*absolute_end+G*(deriv0+absolute_end))/gap).ceil().unique_fmpz())+1
+        lip=G*L*(abs(endpoint)+2*spread)
+        # For low frequencies remove the exact zero analytically before enclosing the strip.
+        degree=20
+        coef=[acb.integral(lambda g,a:(accept(g)-mean)*g.log()**(j+1),1,G).real/math.factorial(j+1) for j in range(degree+1)]
+        abs_w=arb(13)
+        remainder=(G-1)*spread*L*(abs_w*L)**(degree+1)*(abs_w*L).exp()/math.factorial(degree+2)
+        def low_bound(a,b,c,d):
+            w=acb(arb((a+b)/2,(b-a)/2)-1,arb((c+d)/2,(d-c)/2))
+            val=acb(coef[-1])
+            for x in reversed(coef[:-1]):
+                val=val*w+x
+            return abs(val)-remainder
+        def middle_bound(a,b,c,d):
+            w=acb((a+b)/2,(c+d)/2)
+            def fun(t,analytic):
+                z,v=1/t.cosh(),t.tanh()
+                cp,sp=angle_data(z,v)
+                return (t*w).exp()*4*z*(S*cp-C*sp)/3
+            value=((L*w).exp()-1)*endpoint-acb.integral(fun,0,L)
+            radius=(arb(b-a)**2+arb(d-c)**2).sqrt()/2
+            return abs(value)-lip*radius
+        def box(a,b,c,d,depth,bound):
+            lo=bound(a,b,c,d)
+            if lo>0:return 1,lo.lower(),depth
+            assert depth<23,(a,b,c,d)
+            if b-a>d-c:
+                m=(a+b)/2
+                left,right=box(a,m,c,d,depth+1,bound),box(m,b,c,d,depth+1,bound)
+            else:
+                m=(c+d)/2
+                left,right=box(a,b,c,m,depth+1,bound),box(a,b,m,d,depth+1,bound)
+            return left[0]+right[0],min(left[1],right[1]),max(left[2],right[2])
+        low=box(.5,1.,0.,12.,0,low_bound)
+        print('low J boxes',low[0],'minimum',low[1].str(14),'depth',low[2],'Taylor remainder',remainder.str(12),flush=True)
+        boxes=[box(.5,1.,float(y),float(min(y+2,cutoff)),0,middle_bound) for y in range(12,cutoff,2)]
+        print('acceptance gap',gap.str(14),'high cutoff',cutoff,'middle boxes',sum(b[0] for b in boxes),
+              'minimum',min(b[1] for b in boxes).str(14),'max depth',max(b[2] for b in boxes),flush=True)
+        return mean
+
+def verify_program_rates():
+    from math import comb
+    for m in range(1,13):
+        masses=[Fraction(comb(m,j),2**m) for j in range(m+1)]
+        rate=sum(min(a,b) for a,b in zip(masses,masses[1:]))
+        assert rate==1-max(masses)
+        if m<=4:
+            print('identical programs, uniform success',m,rate)
+    for depth in range(1,9):
+        failed=0
+        for k in range(depth):
+            assert failed+2**k==1
+            failed-=2**k
+        assert failed==1-2**depth
+    print('binary-power program all-failure exponent at depth 8',failed)
+
+def verify_program_counters():
+    """Check mark selection, inversion from paired flags and the exact success instrument."""
+    from flint import acb
+    with ctx.workprec(144):
+        G = (arb(16385)/16384)**4096
+        def rotor(g):
+            return (2*g+acb(0,1)*(g*g-1))/(1+g*g)
+        center = rotor(acb(G))**2
+        shift = acb(arb(12)/13,arb(5)/13)
+        minimum = (1+center.real)/3
+        paired_minimum = (1+(center*shift).real)/3
+        assert arb('0.62667890') < minimum < arb('0.62667892')
+        assert arb('0.54322852') < paired_minimum < arb('0.54322854')
+        print('single and shifted guarantees',minimum.str(15),paired_minimum.str(15))
+        # The two rows are normalized and supported on disjoint signal sectors.
+        assert (abs(center)**2-1).contains(0)
+        for mark in (1,arb(5)/4,G):
+            y = rotor(acb(mark))**4
+            ket0 = 2+2*y/center
+            ket1 = 2*y+2*y*y/center
+            assert (ket1-y*ket0).contains(0)
+            assert (abs(ket0)**2/24-(1+(y/center).real)/3).contains(0)
+        flat = [acb.integral(lambda g,analytic:rotor(g)**(4*q),1,G)/(G-1) for q in (1,2)]
+        for X in (4096,65536):
+            mass,success = arb(0),arb(0)
+            first,second,retained = acb(0),acb(0),acb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                y = rotor(acb(arb(k)/X))**4
+                weight = k*w
+                p = (1+(y/center).real)/3
+                mass += weight
+                success += weight*p
+                first += weight*y
+                second += weight*y*y
+                retained += weight*p*y
+            for label,(a,b) in (('prime',(first/mass,second/mass)),('smooth',flat)):
+                rate = (1+(a/center).real)/3
+                biased = (a+(b/center+center)/2)/(3*rate)
+                if label == 'prime':
+                    assert (rate-success/mass).contains(0) and (biased-retained/success).contains(0)
+                plus = (1+(a/(center*shift)).real)/3
+                minus = (1+(a*shift/center).real)/3
+                recovered = acb((3*(plus+minus)-2)/(2*shift.real),3*(plus-minus)/(2*shift.imag))*center
+                assert (recovered-a).contains(0)
+                print('program flags',X,label,'rate',rate.str(15),'postselected real',biased.real.str(15),
+                      'raw real',a.real.str(15),'shifted',plus.str(15),minus.str(15))
+
+
 def certify_handoff():
     with ctx.workprec(192):
         G=(arb(16385)/16384)**4096
@@ -3784,6 +3907,9 @@ def verify_split_rotors():
     verify_phase_origin(designs_and_densities)
     certify_handoff()
     verify_prime_fusion()
+    verify_program_rates()
+    verify_program_counters()
+    certify_acceptance_kernel()
 
 
 def verify_native_compass():

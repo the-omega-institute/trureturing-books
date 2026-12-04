@@ -94,9 +94,7 @@ $$
 
 若漏掉第三道，就只剩 $R_2$。同一区间计算给出 $|\partial_x R_2|<0.131$、$\partial_hR_2<-0.325$。取 $x=\pm1/1024$，分别让 $h$ 在 $[-1/1024,1/1024]$ 内变化。向任一方向移动 $h$ 到端点时，比值变化的幅度都超过从 $(0,0)$ 只移动 $x$ 所造成的变化。因此两个 $x$ 各有一个 $h$ 使 $R_2=R_2(0,0)$。用正增益和常基线对齐第一、第四道后，第二道也完全相同。
 
-<a id="ou-native-rh-area-cosine-inversion"></a>
-
-**只读零点加权余弦，能恢复直角两腿的长度吗？** `MODEL` 在单位布洛赫球上取两条垂直相接的短弧，腿长 $0<a,b<\pi/2$。对两端射线作 §38.18 的比较，令 $q=2\kappa_{\rm ray}-1=\cos a\cos b$。这使用与 64 门读头相同的射线比较，门地址 $11$ 和 $2$ 可给出已标定的坐标参考。令 $E$ 为正的球面盈余，闭路的霍普夫纤维相位幅值为 $\theta=E/2$。设仪器把主值范围内的 $\theta$ 转换为实延迟 $s=g\theta$，$g>0$ 已知，然后用选定的实际零点测余弦。这一增益是额外的仪器标定。单一正纵坐标 $\gamma$ 的读数 $\cos(\gamma s)$ 在 $[0,\pi/\gamma]$ 上严格递减，在此区间取反余弦即可。对支撑在 $0<\gamma\le H$ 的非负归一权重，所有参与的余弦在 $[0,\pi/H]$ 都严格递减，其均值也严格递减。[原生射线比较与地址](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-four-clock-branches-native-readouts)
+<a id="ou-native-rh-area-cosine-inversion"></a> **只读零点加权余弦，能恢复直角两腿的长度吗？** `MODEL` 在单位布洛赫球上取两条垂直相接的短弧，腿长 $0<a,b<\pi/2$。对两端射线作 §38.18 的比较，令 $q=2\kappa_{\rm ray}-1=\cos a\cos b$。这使用与 64 门读头相同的射线比较，门地址 $11$ 和 $2$ 可给出已标定的坐标参考。令 $E$ 为正的球面盈余，闭路的霍普夫纤维相位幅值为 $\theta=E/2$。设仪器把主值范围内的 $\theta$ 转换为实延迟 $s=g\theta$，$g>0$ 已知，然后用选定的实际零点测余弦。这一增益是额外的仪器标定。单一正纵坐标 $\gamma$ 的读数 $\cos(\gamma s)$ 在 $[0,\pi/\gamma]$ 上严格递减，在此区间取反余弦即可。对支撑在 $0<\gamma\le H$ 的非负归一权重，所有参与的余弦在 $[0,\pi/H]$ 都严格递减，其均值也严格递减。[原生射线比较与地址](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-four-clock-branches-native-readouts)
 
 `ARGUED` 直角恒等式 $\tan(E/2)=\tan(a/2)\tan(b/2)$ 给出 $(1+q)\cos E=\cos a+\cos b$。因此一旦从读数确定 $E$，$\cos a,\cos b$ 就是 $X^2-(1+q)\cos(E)X+q=0$ 的两根，可恢复无序腿长。镜像和交换两腿均保留这些观测。
 
@@ -117,9 +115,7 @@ $$
 
 在 $(0.10,0.15)$ 与 $(0.15,0.25)$ 内分别至少有一个延迟给出 $Y=-0.008$。取 $q=1/4,\ g=1$。在该端点内积下，令 $\cos b=q/\cos a$ 连续变化，$\theta$ 的可达值从趋近零到等腿时的 $\arctan[(1-\sqrt q)/(1+\sqrt q)]=\arctan(1/3)>0.25$。两段延迟因而都可由连续的底球直角三角形实现，端点读数和归一余弦均相同，而无序腿长不同。这个反例的连续制备范围与给定门字可达的离散轨道须分别核验。
 
-<a id="ou-native-rh-area-hurwitz-orbit"></a>
-
-**六十四门能制备哪一种直角三角形？** `CERT` 从 §38.18 的初态 $p=1$ 出发，每条地址施行 $p\mapsto u_\alpha p\bar u_\beta$，其中 $u_\alpha=(1+\alpha_1 i+\alpha_2j+\alpha_3 k)/2$，三符号独立取 $\pm1$。一条地址可达除 $-1$ 外的全部 $23$ 个有符号 Hurwitz 单位。按两卦的汉明距离 $0,1,2,3$，像分别为 $1$、八个 $u_\alpha$、六个纯虚坐标单位及八个 $-u_\alpha$。从某个 $u_\alpha$ 再用同卦左因子和反号卦右因子便得到 $u_\alpha^3=-1$，而 Hurwitz 单位对乘法封闭。因此任意门字的霍普夫方向 $H(p)=pi\bar p$ 恰为 $S=\{\pm i,\pm j,\pm k\}$。其球心夹角只有 $0,\pi/2,\pi$，射线读数 $\kappa_{\rm ray}=(1+q)/2$ 只有 $1,1/2,0$。上文反例的目标读数 $5/8$ 距最近值 $1/8$。[§38.18 的汉明距离分层](https://github.com/the-omega-institute/trureturing-books/blob/20f9753ab890b93f730eaf55e4c30022eba1658d/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+<a id="ou-native-rh-area-hurwitz-orbit"></a> **六十四门能制备哪一种直角三角形？** `CERT` 从 §38.18 的初态 $p=1$ 出发，每条地址施行 $p\mapsto u_\alpha p\bar u_\beta$，其中 $u_\alpha=(1+\alpha_1 i+\alpha_2j+\alpha_3 k)/2$，三符号独立取 $\pm1$。一条地址可达除 $-1$ 外的全部 $23$ 个有符号 Hurwitz 单位。按两卦的汉明距离 $0,1,2,3$，像分别为 $1$、八个 $u_\alpha$、六个纯虚坐标单位及八个 $-u_\alpha$。从某个 $u_\alpha$ 再用同卦左因子和反号卦右因子便得到 $u_\alpha^3=-1$，而 Hurwitz 单位对乘法封闭。因此任意门字的霍普夫方向 $H(p)=pi\bar p$ 恰为 $S=\{\pm i,\pm j,\pm k\}$。其球心夹角只有 $0,\pi/2,\pi$，射线读数 $\kappa_{\rm ray}=(1+q)/2$ 只有 $1,1/2,0$。上文反例的目标读数 $5/8$ 距最近值 $1/8$。[§38.18 的汉明距离分层](https://github.com/the-omega-institute/trureturing-books/blob/20f9753ab890b93f730eaf55e4c30022eba1658d/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
 
 寄存器 $42=2\cdot3\cdot7$ 对应 $(++-\mid+--)$。重复三次的旋量依次为 $1,(1+i+j+k)/2,(1+i-j+k)/2,1$，霍普夫方向为 $i,j,k,i$。将这三个方向沿最短大圆弧连接，得到面积 $E=\pi/2$ 的八分球面三角形，水平提升的返回相位幅角绝对值为 $\pi/4$。实际的三次门操作精确返回有符号单位 $+1$。从 $1$ 出发的门字在方向 $i$ 上方只能取 $\{1,i,-1,-i\}$，故这里的水平提升需要另行实施。[寄存器编码与四元数乘法](https://github.com/the-omega-institute/trureturing-books/blob/20f9753ab890b93f730eaf55e4c30022eba1658d/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js#L419)
 
@@ -454,6 +450,8 @@ $$
 临界线定理 [@thm-ou-ch03-imported-rh] 将非平凡零点写成 $1/2+i\gamma$。按比例权重 $\operatorname{sinc}^4(\gamma/T)$ 抽取带符号的纵坐标 $\gamma$，计入解析重数。这里 $\operatorname{sinc}x=\sin x/x$ 在零点取值一，$Z_T$ 为权重之和。令 $Y=u_T\gamma\bmod 2\pi$，在 $\log 4$ 窗口的右缘附近选取滞后 $u_T$ 使 $\mathbb E\cos Y=0$。每批三份或五份同步副本共用 $Y$ 和误差 $D$。误差可依赖 $Y$，两条路线采用相同的条件误差律。给定 $(Y,D)$，各副本独立地以 $(1-\cos(Y+D))/2$ 的概率走两圈。校准后只保留正比特的总数。
 
 `ARGUED` 取误差上限 $7\pi/(2Z_T)$。三份计数的分布相同要求消去一次和三次余弦矩，五份计数还要求消去五次。一次矩的目标为零时，归一化的三次和五次抵消量 $(z_3,z_5)$ 在极限中须满足 $|z_5|\le 1-z_3^2$。由[显式公式](#clock-ou-native-rectangle-prime-slopes)得到此处的目标 $z_j=(2^j-1/[2^j(2^{4j}-1)])/(7j)$。两个目标约为 $0.38095$ 和 $0.91429$，各自都小于一，但 $z_3^2+z_5\approx1.05941$。因此 $T$ 充分大时，三份计数可完全重合，五份计数仍能分辨路线。使五份计数重合的最小误差上限乘以 $Z_T/\pi$ 趋于 $3.68273\ldots$。[素数幂校准与计数证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332242932)
+
+<a id="ou-waist-six-click-sign-compression"></a> 在等长腰面路线的六次点击实验中，计数和有向标签给出一个符号位。两路具有相同正相位矩 $m=\mathbb E\cos(4\pi d)$ 时，此位保留单组的全部总变差。当允许制备的矩下确界 $m_0>0$ 时，两组的相同位串已可能支持相反的最优判决。在 $m_0\downarrow0$、$nm_0^2\to\lambda\in(0,\infty)$ 的极限，达到相同最坏判错率所需的独立组数 $n$ 用完整读数可少约 29%。[制备、似然比与样本数推导](appendix-a-waist-design-corrections.md#ou-waist-six-click-repeated-test)
 
 也可以用一次交换实验辨认中点是否重抽纵坐标。两臂各走两种闭路一次，顺序相反，所以总钟时相等。两种闭路各自的钟时不同，产生的半程点击概率为 $p$。在共享半程参考、独立重抽概率为 $r$ 且仪器无额外相位漂移时，完整交换的点击概率为 $2r p(1-p)$。一旦 $0<p<1$，这两个读数便确定 $r$。 [交换两半程后测量中点重抽概率](appendix-g-native-phase-readouts.md#ou-midpoint-ordinate-redraw-echo)
 
