@@ -218,3 +218,106 @@ For a nonempty interval put $M_m=x_m/Q$. The mixed matching condition for distin
 Abel summation by $1/\log q$ and the RH long-factor bound on every subinterval of $[Q,2Q)$ give the unweighted prime polynomial norm $O(\sqrt{TQ})$, since $\log Q\asymp L$. Each $Q$ box therefore costs $O((T/N(T))\sqrt Z\,\sigma_{\rm all})$ in the actual signed sum. The logarithmic center band has width $O(\log L)$, so the angular square estimate gives $\sigma_{\rm all}^2\ll(\log L)^2/L^3$. There are $O(Z+\log L)$ absolute $Q$ boxes. If $Z\ge W$, the resulting total is $O(V_L Z^{3/2}/\sqrt L)=o(V_L)$. The case $Z<W$ is already covered by the preceding Shiu bound.
 
 This deletion also applies to the smoothly retained shift representation on this subfamily. Each of the four divisor arguments $\log(d^2/n)$ has modulus $\gg L$, so convolution by the even midpoint density supported in $[-h,h]$ preserves the complete sharp absolute value there. On a dyadic upper-tail scale $U_j\ge U\asymp L^{-1}(\log L)^{1+\kappa}$, the original uniform Gevrey estimate of order $1<s<1+\kappa$ gives error $O(U_j^{-1}e^{-c(U_jL)^{1/s}})$ for each cosine. Summing gives arbitrary inverse-logarithmic accuracy, including the original center and angular sum. If the lower end is truncated at $u_0$, the pointwise bound by $O(u_0 L\log p)$ for the integrated omitted weight gives total $O(V_L R_X u_0 Z\log L)$ by Shiu. This is $o(V_L)$ at the prescribed lower cutoff $u_0\le L^{-2+\epsilon/2-\nu}$ for every fixed $\nu>0$.
+
+#### Transfer of the long prime factor to the zeros
+
+Keep the original centers $T^2L^{-4}\le x_m\le T^2L^C$, their complex angular coefficients $a_m$, and the directed height kernel $K(v)=\int w(r)e^{-irv}\,dr$ supported on $[-A,A]$, where $A=L^{12}$ and $L=\log T$. Let $\mathcal P$ be any subset of the surviving smaller primes with $p\le M\le T e^{-W}$, where $W/\log L\to\infty$ and $W=o(L)$. On the supported product window, $q>p$ because $x_m/p^2\ge e^{2W}L^{-4}$. Each selected semiprime is counted once.
+
+Let $\eta(u)$ be the actual midpoint multiplier on the retained positive interval $[u_0,U]$. Write
+$$
+ c_\eta(a,b)=-\frac{2}{\pi}\int_{u_0}^U\eta(u)\sin(ua)\sin(ub)\frac{du}{u^2},
+ \qquad Y_{mp}=\frac{x_m}{p},\qquad
+ h_{mp}=\frac{c_\eta(\log p,\log Y_{mp})}{\log Y_{mp}} .
+$$
+The local coefficient is $c_\eta$ because $b_u(pq)=-4\sin(u\log p)\sin(u\log q)$ and the midpoint multiplies its real part by $du/(2\pi u^2)$. Pairing both shift signs gives the same coefficient with $du/(4\pi u^2)$. With the full unsmoothed positive interval it recovers $-\log p$ for $p<q$. In the transfer we keep $\eta$ and both endpoints.
+
+Let
+$$
+ S_\eta=\sum_m \frac{a_m}{\sqrt{x_m}}\sum_{p\in\mathcal P}\sum_{q\ {\rm prime}}
+       K(T\log(pq/x_m))\,c_\eta(\log p,\log q).
+$$
+On the support, $|\log q-\log Y_{mp}|\le A/T$ and $\log Y_{mp}\asymp L$. The bounds $|c_\eta(a,b)|\ll Uab$ and $|\partial_b c_\eta(a,b)|\ll Ua$ follow from the two sines and $|\eta|\le1$. Thus replacing $c_\eta(\log p,\log q)$ by $h_{mp}\log q$ makes an error $O(A L^D/T)$ per term for a fixed $D$. For fixed $m,p$ there are $O(1+AY_{mp}/T)$ integers in the window. After the center normalization and summation the replacement costs $T^{-1}$ times a fixed power of $L$, since $\sum_m|a_m|$ is bounded by a power of $L$.
+
+Now extend the long-prime logarithmic sum to all integers weighted by $\Lambda$. For each exponent $k\ge2$, its extra terms number $O(1+AY_{mp}^{1/k}/T)$ by counting all integer roots. There are $O(L)$ exponents, and $\sum_{p\le M}p^{-1/2}\ll\sqrt M$. The total extra contribution is bounded by a power of $L$ times $M/\sqrt{\min_m x_m}+\sqrt M/T$. This is $O_B(L^{-B})$ for any fixed $B$.
+
+For $H_T(s)=T^{-1}\int_{-A}^A K(v)e^{sv/T}\,dv$, Mellin inversion gives
+$$
+ \sum_n\Lambda(n) K(T\log(n/Y))
+ =YH_T(1)-\sum_\rho m_\rho Y^\rho H_T(\rho)
+         -\sum_{k\ge1}Y^{-2k}H_T(-2k).
+$$
+The compact smooth test has Mellin transform $Y^sH_T(s)$, rapidly decreasing on vertical lines. The residues of $-\zeta'/\zeta$ give the displayed signs and multiplicities. The test is supported above $1$, which makes the trivial-zero series geometrically convergent. That series is bounded by $O((A/T)Y^{-2}e^{2A/T})$ here. The pole at $1$ is negligible because $K$ uses the original Gevrey height window beginning at $a_0=L^{-6}$. On scaling $v=Az$ in $H_T(1)$, the Fourier transform of the compact envelope times $e^{Az/T}$ is bounded at frequencies $Ar\ge Aa_0$ by a power of $L$ times $\exp(-c\sqrt{Aa_0})=\exp(-cL^3)$. Both terms remain $O_B(L^{-B})$ after summation.
+
+Under the classical RH theorem used above, $\rho=1/2+i\gamma$. Fourier inversion gives
+$$
+ H_T(1/2+i\gamma)=\frac{2\pi}{T}w(\gamma/T)
+       +O\!\left(\frac{L^{D'}}{T^2}(1+|\gamma|/T)^{-2}\right)
+$$
+for some fixed $D'$. The error is the Fourier transform of $K(v)(e^{v/(2T)}-1)/T$. Two integrations by parts give the decay, and the local zero count $O(\log(2+|\gamma|))$ makes its sum $O(L^{D'+1}/T)$. Multiplying by the absolute inner bound of a power of $L$ times $\sqrt M$ preserves arbitrary inverse-logarithmic accuracy. The Gevrey tails of $w$ for $\gamma\le0$ and $\gamma>2T$ are negligible by the same local zero count. The directed kernel selects the positive-height weight $w(\gamma/T)$.
+
+It follows that $S_\eta=-(2\pi/T)Z_\eta+O_B(L^{-B})$, where
+$$
+ Z_\eta=\sum_{0<\gamma\le2T}m_\gamma w(\gamma/T)
+       \sum_m a_m e^{i\gamma\log x_m}
+       \sum_{p\in\mathcal P} h_{mp}p^{-1/2-i\gamma}.
+$$
+The physical contribution, with the original sharp multiplicity-counted $N(T)$, is $-T\,\Re S_\eta/(\pi N(T))=2\Re Z_\eta/N(T)+O_B(L^{-B})$. For this semiprime family the estimate still needed at the scale $V_L=L^{-2}\log L$ is $\Re Z_\eta=o(T\log L/L)$. It concerns the signed aggregate at the actual frequencies $\log(x_m/p)$ with their original azimuthal phases.
+
+#### Separating the center and short-prime coefficients
+
+For any fixed $D>0$ the last zero sum is, up to $O_D(TL^{-D})$, a sum of finitely many products of a center polynomial and a short-prime polynomial, evaluated at the same zero. To see this, set
+$$
+ d_m=\log(x_m/T^2),\qquad b_p=2L-\log p,\qquad
+ h_j(p)=\left.\frac{1}{j!}\partial_b^j
+   \frac{c_\eta(\log p,b)}{b}\right|_{b=b_p}.
+$$
+Here $d_m=O(\log L)$, and the interval between $b_p$ and $b_p+d_m$ has $b\asymp L$. For $j\ge1$, differentiating under the integral and using $|\sin(ua)|\le ua$ gives $|\partial_b^j c_\eta(a,b)|\ll_j aU^j$. Together with $|c_\eta(a,b)|\ll Uab$, this bounds the $j$th derivative of the ratio by $O_j(L^{-j}(1+UL)^{j+1})$ for $0<a\le L$. The order-$J$ Taylor remainder $r_{mp}=h_{mp}-\sum_{j<J}d_m^j h_j(p)$ is $O_J(L^{-J}(\log L)^{C_J})$ for a fixed $C_J$.
+
+Estimate this remainder first on the arithmetic side with the long factor weighted by $\Lambda$. For any array $(r_{mp})$ the absolute value of its centered packet is bounded by
+$$
+ O\!\left(\max_{m,p}|r_{mp}|\,L\sum_m\frac{|a_m|}{\sqrt{x_m}}
+        \left(M+\frac{Ax_m}{T}\sum_{p\le M}\frac1p\right)\right).
+$$
+This counts all integers in the kernel window and uses $\Lambda(n)\le\log n=O(L)$ there. The factor after the maximum is bounded by a fixed power of $L$, independently of $J$. Taking $J$ large enough gives $O_D(L^{-D})$. The explicit formula and the directed height estimate above apply to this same bounded array. Transferring back gives
+$$
+ Z_\eta=\sum_{j<J}\sum_{0<\gamma\le2T} m_\gamma w(\gamma/T)
+     \left(\sum_m a_m d_m^j e^{i\gamma\log x_m}\right)
+     \left(\sum_{p\in\mathcal P} h_j(p)p^{-1/2-i\gamma}\right)
+       +O_D(TL^{-D}).
+$$
+The Taylor order depends on the fixed desired precision and band constants. The center polynomials retain the complex azimuthal coefficients. The remaining signed estimate concerns the resulting products with the same physical ordinates in both factors.
+
+For $e^W\le p\le Te^{-W}$, retaining $j=0,1$ suffices at the scale of interest. The first-order remainder $r_{mp}=h_{mp}-h_0(p)-d_mh_1(p)$ has uniform size $R\ll L^{-2}(\log L)^{C_2}$. In each center shell $[X,2X)$ and long-factor interval $[Q,2Q)$, take the short primes in a fixed constant-factor interval about $M=X/Q$ intersected with $\mathcal P$. This retains every product supported by $K$. The joint short-factor mean-square estimate applies to the coefficients $a_m r_{mp}/\sqrt{x_m}$ since its count of close frequencies is independent of the coefficients. Its bound is $O((TM/X)R^2\sigma_X^2)$ for $\sigma_X^2=\sum_{X\le x_m<2X}|a_m|^2$. The long $\Lambda$ mean square is $O(TQL^2)$ by the same RH estimate before prime powers were removed. Every contributing interval satisfies $Q/T^2\ll L^C e^{-W}$, as required for that estimate.
+
+The physical-height integral includes a factor $1/T$, so Cauchy–Schwarz costs $O(LR\sigma_X)$ for one arithmetic box. There are $O(L\log L)$ boxes and $\sigma_X^2\ll\log L/L^3$. The total is $O(L^{-3/2}(\log L)^{C_3})=o(\log L/L)$. The explicit formula transfers this to $o(T\log L/L)$ in $Z_\eta$. The remaining signed estimate uses the real part of the sum of the two products with $j=0,1$ at the shared ordinates.
+
+#### Dispersed short-prime windows
+
+Keep the original centers, angular coefficients, kernel and retained multiplier in the long-factor transfer. Let $L=\log T$ and $V_L=L^{-2}\log L$. Select short primes with logarithms in a union of $J$ disjoint intervals in $[Z,B]$, of total length $W$. Assume $Z/\log L\to\infty$, $B=o(L)$, $J\le L^D$ and $W\ge L^{-D}$ for a fixed $D$. The selection can also be a fixed subset of these primes. Define
+$$
+ R_*=\min\{B-Z+1+\log L,\;W+J(1+\log L)\}.
+$$
+The retained physical contribution satisfies
+$$
+ |E_\eta|\ll V_L(UL)\sqrt{B/L}\sqrt{R_*W}.
+$$
+The same bound before taking the real part gives $|Z_\eta|\ll(T\log L/L)(UL)\sqrt{B/L}\sqrt{R_*W}+O_N(TL^{-N})$ after the directed transfer, for every fixed $N>0$.
+
+The short-prime norm also gives a bound directly in terms of the selected prime set $\mathcal P$. Let $R$ be the number of active absolute long-prime bins $[Q,2Q)$ and put $H_2(\mathcal P)=\sum_{p\in\mathcal P}(\log p)^2/p$. For center $x_m$, the contributing short primes lie in
+$$
+ \mathcal P_m(Q)=\mathcal P\cap[x_m e^{-A/T}/(2Q),x_m e^{A/T}/Q].
+$$
+The diagonal in the short-factor squared norm is bounded by
+$$
+ \frac{T}{Q}\sum_m|a_m|^2D_{mQ},\qquad
+ D_{mQ}=\frac Q{x_m}\sum_{p\in\mathcal P_m(Q)}(\log p)^2.
+$$
+For fixed $m,p$, the allowable $\log Q$ span $\log2+2A/T$, so $p$ occurs in boundedly many bins. There $Q/x_m\ll1/p$, and thus $\sum_Q D_{mQ}\ll H_2(\mathcal P)$. The whole-strip off-diagonal estimate applies to the selected primes by the same absolute close-pair count. It contributes at most $(T/Q)e^{-cZ}\sigma_{\rm all}^2$, absorbing the polynomial factors into the exponential. Taking Cauchy–Schwarz over the long-prime bins gives
+$$
+ |E_\eta|\ll V_L(UL)\sqrt{\frac{R\bigl(H_2(\mathcal P)+R e^{-cZ}\bigr)}{L}}.
+$$
+Here each bin uses the long-prime mean square $O(TQL^2)$ and the exact two-sine integral against the retained multiplier. The normalization uses $\sigma_{\rm all}^2\ll(\log L)^2/L^3$ and the original sharp zero count. Throughout, $p\le e^B=T^{o(1)}$, and the original directed long-factor transfer applies with gap parameter $Z/4$.
+
+The possible $\log Q$ lie in the Minkowski difference of the log-center interval and the selected windows, enlarged by a fixed constant. Counting the grid of spacing $\log2$ gives $O(R_*)$ bins, using either the whole span or the sum of the enlarged window lengths. The frozen theorem `riemannHypothesis` in `D5.S3.Zeros.GRH` supplies the RH hypothesis of `ConjectureMachines.Semantics.Riemann.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le`. Removing prime powers gives $\vartheta(x)=x+O(\sqrt{x}\log^2 x)$. Partial summation shows that the sum of $(\log p)/p$ over a log interval $[z,z+\delta]$ is $\delta+O((1+z^2)e^{-z/2})$. Consequently $H_2(\mathcal P)\ll BW$, since $J$ and $W^{-1}$ are polynomial in $L$. The exponential error is absorbed as well, giving the claimed window bound.
+
+For example, take $J=\lfloor\sqrt L\rfloor$ disjoint intervals of length $L^{-1}$ starting at $\sqrt L+j$ for integers $0\le j<J$. Each contains the logarithm of a prime by the same $\vartheta$ estimate. Here $B\asymp\sqrt L$, $R_*\ll\sqrt L$, and $W\asymp L^{-1/2}$. This dispersed selection contributes $O(V_LL^{-1/4}(\log L)^{1+\kappa})=o(V_L)$ when $UL\ll(\log L)^{1+\kappa}$.
