@@ -916,3 +916,63 @@ The exact condition gives the sharper proportion $O(1/\log T)$ for actual ordina
 For normalized Haar measure $m$ on the angle torus, $m\{|F|\le\epsilon\}=O(\epsilon(1+\log(1/\epsilon))^2)$. At fixed $b,c$, the bracket in $F$ has the form $r\sin(2a+\phi)$ with $r\sin\phi=(2+st)c_c$. The inequality $|\sin\phi|\le |\sin(2a)|+|\sin(2a+\phi)|$ bounds the conditional $a$-measure by $C\min(1,\epsilon/(|t-s|\,|s_c c_c|))$ at every nonzero denominator. Both denominator factors have simple zeros and involve independent angles. The region where either factor is at most $\epsilon$ has measure $O(\epsilon)$, and integrating each truncated reciprocal gives one logarithm. The corresponding lower order is attained locally near $a=c=0$, $b=\pi/4$, where exactly the three exterior factors vanish simply and the bracket stays away from zero.
 
 With the critical-line input, use the actual phase law with multiplicity and inclusive cutoff $(0,T]$. For $M=\lfloor(\log T)/(8\sum_j\log p_j)\rfloor$, the Fourier coefficients in $|k|_\infty\le M$ agree up to $O(T^{-3/4})$ with those of the bounded prime-power-corrected density. The product Fejér kernel of bandwidth $M$ has a fixed positive mass on the cube of radius $1/M$, so the convolution of $1_{\{|F|\le \epsilon+C/M\}}$ with this kernel, multiplied by a fixed constant, majorizes $1_{\{|F|\le\epsilon\}}$. Summing the coefficient errors costs $O(M^3T^{-3/4})$. The resulting tolerance bound has order $(\epsilon+1/\log T)(1+\log(1/(\epsilon+1/\log T)))^2$. [Uniform Landau cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+### Sharp tolerance for paired native-orbit distance {#ou-native-prime-paired-orbit-tolerance}
+
+Keep the same paired frames $AR_k(c),AR_i(c)$ with $A=R_i(a)R_j(b)$. Let $d_{\mathrm{nat}}$ be their minimum rotation-angle distance over native left and right actions $U,V$ on the first frame. For uniform torus angles,
+
+$$
+m\{d_{\mathrm{nat}}<\varepsilon\}=\frac{2\sqrt2}{\pi}\varepsilon+
+\frac{\sqrt2}{\pi^2}\varepsilon^2\log(1/\varepsilon)+o(\varepsilon^2\log(1/\varepsilon)).
+$$
+
+With $U=I$, the distance is from $Q(c)=R_k(-c)R_i(c)$ to the native spatial group. Its lift $(x^2,xy,-y^2,-xy)$, $x=\cos(c/2)$ and $y=\sin(c/2)$, is a Hurwitz unit exactly at the four quarter-turn residues $c_0$. The four values of $Q(c_0)$ are distinct. For small $\varepsilon$, compactness and discreteness reduce this event to the distance to $Q(c_0)$ in each of four neighborhoods. The relative frame is conjugate to $R_k(-\delta)R_i(\delta)$ with $\delta=c-c_0$, of angle $2\arccos(\cos^2(\delta/2))=\sqrt2|\delta|+O(|\delta|^3)$. The four intervals have half-width $\varepsilon/\sqrt2+O(\varepsilon^3)$ and give the displayed coefficient.
+
+For fixed $U\ne I,V$, compare $A^{-1}UA$ with $R_i(c)V^{-1}R_k(-c)$. With a Hurwitz lift $w$ of $V^{-1}$, the second quaternion's scalar is
+
+$$
+h(c)=\tfrac12(w_0+w_2)+\tfrac12(w_0-w_2)\cos c+\tfrac12(w_3-w_1)\sin c.
+$$
+
+Angle distance less than $\varepsilon$ forces quaternion distance $O(\varepsilon)$ up to sign. Thus $h(c)$ lies within $O(\varepsilon)$ of either sign of the scalar of the lift of $U$. The first quaternion's unit imaginary direction $W=R_j(-b)R_i(-a)v$ must lie in one of two caps of radius $O(\varepsilon)$ about the signed unit imaginary directions of the second. Here $v$ is the axis of the fixed lift of $U$, whose imaginary part has norm at least $\sqrt3/2$.
+
+For a regular level of a nonconstant $h$, its scalar condition costs $O(\varepsilon)$ in $c$. The cap at each $c$ costs $O(\varepsilon)$ in $(a,b)$. If $v$ is not parallel to $i$, the $a$ path at fixed $b$ is a circle of fixed positive radius. If $v$ is parallel to $i$, the $b$ path is a great circle. In either case the parameter length meeting the cap is at most its diameter times a fixed constant, giving $O(\varepsilon^2)$ overall.
+
+If $h$ is constant, $w_0=w_2$ and $w_3=w_1$, so $w$ and the lift of $U$ are half-units. The target axis has constant $j$ component $\pm1/\sqrt3$. This is a regular level of the first axis's $j$ component, which has sinusoidal amplitude $\sqrt{2/3}$ in $a$. The projection therefore costs $O(\varepsilon)$ in $a$ and the $b$ circle, whose radius is at least $1/\sqrt3$, costs $O(\varepsilon)$ in $b$. At a tangent scalar level for a half-unit lift of $U$, the $j$ projection can cost $O(\sqrt\varepsilon)$ in $a$. The $b$ cost remains $O(\varepsilon)$ and the tangent scalar condition costs $O(\sqrt\varepsilon)$ in $c$. These cases also give $O(\varepsilon^2)$.
+
+For a half-turn lift of $U$, the remaining tangent scalar level is $h=0$. The equality $w_0w_2=(w_3-w_1)^2/4$ holds here, with $h$ nonconstant. The Hurwitz unit list gives $w=\pm1$, $w=\pm j$, or a half-unit with $w_0=w_2$, $w_1=-w_3$. The scalar has its zero at a quarter-turn $c_0$. The target's axis is then $\pm j$, and its transverse component has size comparable to $|\delta|$ near $c_0$, where $\delta=c-c_0$. The first two cases have opposite $i,k$ components proportional to $\sin c$. The half-unit case has components $\pm w_1\cos c$. The scalar condition restricts $|\delta|\ll\sqrt\varepsilon$. If $U$ is about $i$, its conjugated axis has zero $j$ component and misses the cap. If $U$ is about $j$ or $k$, the polar angle about $j$ is uniform on $[0,\pi]$ and azimuth is conditionally uniform by $b$. A cap at polar distance comparable to $|\delta|$ from its pole costs $O(\varepsilon)$ in polar angle and $O(\min(1,\varepsilon/|\delta|))$ in azimuth. Integration over $\delta$ gives $O(\varepsilon^2\log(1/\varepsilon))$.
+
+Each quarter-turn $c_0$ has exactly one such $V$. Up to sign, its inverse lift is $j$ at $0$, $1$ at $\pi$, and the half-unit with $w_1\sin c_0=w_0$ at the other two. The left half-turns about $j,k$ have disjoint $a$ ranges near the poles because they require $|\cos a|$ or $|\sin a|$ near one. Thus the eight contributions add. The target polar distance from the pole is $\alpha=|\delta|/\sqrt2+O(|\delta|^3)$. Fix $0<\eta<1/4$. On $\varepsilon^{1-\eta}\le|\delta|\le\varepsilon^{1/2+\eta}$ the scalar is $o(\varepsilon)$, so the quaternion distance condition gives two caps of angular radius $(1+o(1))\varepsilon/2$. The density inside them relative to sphere area is $(1+o(1))/(2\pi^2\sin\alpha)$, because both the polar angle and azimuth are uniform. Their combined conditional measure is $(1+o(1))\varepsilon^2/(4\pi\alpha)$. Integrating on both sides of each $c_0$ with density $1/(2\pi)$ gives $(1-4\eta)(\sqrt2/\pi^2)\varepsilon^2\log(1/\varepsilon)$ after summing the eight contributions, up to lower order. This range is outside the four identity-left intervals. The earlier cap bound on the omitted part gives $O(\eta\varepsilon^2\log(1/\varepsilon)+\varepsilon^2)$. Sending $\eta$ to zero gives the coefficient. The same argument permits multiplying the identity-left exclusion threshold by any fixed positive constant.
+
+For actual positive zeros with multiplicity, use the same sharp Landau box with $M\asymp\log T$. Each fixed-action distance is Lipschitz in the angles. The Fejér majorant of its enlarged radius $\varepsilon+C/M$ bounds the nonidentity contribution by $O((\varepsilon+1/M)^2\log(2/(\varepsilon+1/M)))$. Each coefficient is bounded by a constant times the enlarged event's volume, and the sum of low-mode errors is bounded by $O(M^3T^{-3/4})$ times that volume. The four $U=I$ intervals use one-dimensional trigonometric majorants and minorants with volume error $O(1/M)$. The prime-power density correction is $O((\varepsilon+1/M)/\log T)$ there. Hence the actual fraction is asymptotic to $(2\sqrt2/\pi)\varepsilon$ when $\varepsilon\to0$ and $\varepsilon\log T\to\infty$. Uniformly at smaller tolerances the same estimates give the upper bound $O(\varepsilon+1/\log T)$.
+
+The second coefficient transfers when $\varepsilon^2\log(1/\varepsilon)\log T\to\infty$. The identity-left interval error $O(1/\log T)$ is then below the second term. The extra event has two Lipschitz conditions, nonidentity distance below $\varepsilon$ and identity-left distance at least $\varepsilon$. Move both boundaries outwards or inwards by $Ch$, where $h=\varepsilon(\log T)^{-1/4}$, and convolve the resulting indicators with a smooth nonnegative probability bump of support radius $h$. The tests sandwich the event and have the same second-order mean. Their Fourier coefficients are $O_A(m(E)(1+h|k|)^{-A})$, where $E$ is the unsmoothed event. In the Landau box the error is $o(m(E))$. Outside it the bound is $O_A(m(E)h^{-3}(hM)^{3-A})$. The scale condition gives $\varepsilon>(\log T)^{-3/5}$ eventually, so taking $A$ sufficiently large makes this error $o(m(E))$.
+
+### A middle-prime observable on the observer quotient {#ou-native-prime-middle-normalizer}
+
+Keep the [paired XYZ and XYX schedules at the same ordinate](#ou-native-prime-paired-noncoincidence), with three distinct fixed primes, analytic multiplicities, and the cutoff $(0,T]$. For a rotation matrix $R$, write $P(R)=\operatorname{per}(R)$ and $J_4(R)=\sum_{r,s}R_{rs}^4$. Set
+
+$$
+M(R)=512\left(P(R)^2-\frac5{14}J_4(R)+\frac{109}{224}\right).
+$$
+
+This reading is invariant under the full orthogonal normalizer of the bilateral Hurwitz action on spinors. In the orientation-preserving normalizer the two Spin factors belong to the binary octahedral group, since conjugation must preserve the three imaginary coordinate axes distinguished by the Hurwitz elements of order four. On rotation matrices the two factors act by left and right proper signed permutations. A signed permutation changes the permanent by at most a sign and preserves $J_4$. Quaternion conjugation supplies the orientation-reversing part and transposes the rotation matrix.
+
+Put $\sigma=-1$ for XYZ and $\sigma=+1$ for XYX. The normalized Haar mean of $M$ on the angle torus is zero. Its marginal projections onto $a$ and $c$ vanish identically. Its projection onto $b$ is
+
+$$
+24\cos(4b)+\sigma\bigl(15\cos(2b)+9\cos(6b)\bigr).
+$$
+
+To obtain this projection, $P^2$ has Haar mean $49/256$, outer-axis projections after centering $(15/256)\cos(4t)$, and middle projection after centering $(47/256)\cos(4b)+\sigma[(55/512)\cos(2b)+(9/512)\cos(6b)]$. These coefficients follow from the sextic $P=e_1^3-8e_1 e_2+48e_3$, with $e_\ell$ the elementary symmetric polynomials in the squares of the four spinor coordinates. For an exact expansion use variables $X=A,B,C$ for the three half-angles and lift an axis $v$ by the numerator $(X^2+1)-iv(X^2-1)$ over $2X$, where $i$ in the coefficient denotes the complex scalar. Hamilton-multiply the three numerator quaternions and evaluate the square of the sextic. In the denominator $8^{12}(ABC)^{12}$, the constant numerator is $13153337344$. The pure positive-frequency coefficients use exponent $12+2m$ at the chosen axis and $12$ at the other two. At each outer axis only $m=4$ is nonzero, with numerator $2013265920$. At the middle axis the numerators for $m=2,4,6$ are $\sigma\,3690987520$, $6308233216$, and $\sigma\,603979776$. The negative modes match them. The known $J_4$ constant is $243/128$, its centered outer projections are $(21/128)\cos(4t)$, and its centered middle projection is $(49/128)\cos(4b)+\sigma(7/32)\cos(2b)$. [Fourth-power projections](appendix-a-native-haar-moment-denominators.md#ou-native-frame-prime-order)
+
+Let $a_T=T/(2\pi N(T))$. The frozen critical-line input and the sharp Landau box now give
+
+$$
+\mathbb E_T M
+=-a_T\log(p_2)\left[\frac{24}{p_2^2}+
+                 \sigma\left(\frac{15}{p_2}+\frac9{p_2^3}\right)\right]
+  +O(T^{-3/4}).
+$$
+
+The frequencies are fixed and mixed Fourier coefficients have zero first arithmetic term. For XYZ the bracket is $-3(5p_2-3)(p_2-1)/p_2^3<0$, while for XYX it is positive. Consequently the single actual mean has opposite signs for these routes for all sufficiently large $T$, and its leading coefficient depends only on $p_2$. The native observer quotient therefore retains an arithmetic difference between the two paired schedules. [Sharp height Landau input](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
