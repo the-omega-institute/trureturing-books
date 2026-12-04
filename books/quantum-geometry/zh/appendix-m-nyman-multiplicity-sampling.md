@@ -523,15 +523,15 @@ $$
 
 极点项仍取精确值。对 $y\in[c/2,3c/2]$，新增项乘上 $N$ 后对割线斜率的影响趋于零，端点符号最终相反。因此 $F_{3,\varepsilon}$ 最终在开区间 $(c/2,3c/2)$ 内有一根 $w_{3,\varepsilon}$，且在闭区间上唯一。[三次截断的唯一根](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.eventually_unique_cubic_gap_root)
 
-令 $h_2=p^4+p^2q^2+q^4$。二次间距余项 $H_2(u)$ 与 $h_2$ 的差非负，其半轴积分乘 $4/\pi$ 等于 $K_2=2(q^7-p^7)/(q^2-p^2)$。因为 $h_2(q^2-p^2)=q^6-p^6$，对 $x^{7/6}$ 应用中值定理给出 $K_2/h_2\le 7q/3$。用 $0\le R_4(a,u^2)\le C_4(a)$ 控制带权积分，得到
+令 $h_2=p^4+p^2q^2+q^4$。亏量 $h_2-H_2(u)$ 非负，其正半轴积分乘 $4/\pi$ 等于 $K_2=2(q^7-p^7)/(q^2-p^2)$。因为 $h_2(q^2-p^2)=q^6-p^6$，对 $x^{7/6}$ 应用中值定理给出 $K_2/h_2\le 7q/3$。用 $0\le R_4(a,u^2)\le C_4(a)$ 控制带权积分，得到
 
 $$
 0\le J_4(a)-\frac{A_2}{h_2}\le \frac{7q}{3}C_4(a).
 $$
 
-这个界在两间距的比例趋于零、趋于一或持续振荡时都成立。对任何正的极限深度 $a_0$，$C_4(a)$ 在其附近有界且 $J_4(a)\to J_4(a_0)$，于是 $A_2/h_2\to J_4(a_0)$。[归一化四次余项](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto)
+这个界在两间距的比例趋于零、趋于一或持续振荡时都成立。固定 $m$，沿任意共同滤子取 $a\to a_0>0$、$q\to0$ 且最终 $0\le p<q$。此时 $C_4(a)$ 最终有界且 $J_4(a)\to J_4(a_0)$，于是 $A_2/h_2\to J_4(a_0)$。[归一化四次余项](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto)
 
-在合格的实际零点 $z_\varepsilon\in(0,1-q^2)$，三次近似与精确极点平衡之差为 $-N A_2$，其中 $A_2$ 取深度 $a=1-z_\varepsilon$。两根在缩放坐标中都趋于 $c$。乘上 $(z_\varepsilon/\lambda)^d$ 后，归一化的平衡差趋于 $-c^d J_4(1)$，相应割线斜率趋于 $2dc^{d-1}$。因此
+回到最终 $0<p<q$ 的三节点路径。在合格的实际零点 $z_\varepsilon\in(0,1-q^2)$，三次近似与精确极点平衡之差为 $-N A_2$，其中 $A_2$ 取深度 $a=1-z_\varepsilon$。两根在缩放坐标中都趋于 $c$。乘上 $(z_\varepsilon/\lambda)^d$ 后，归一化的平衡差趋于 $-c^d J_4(1)$，相应割线斜率趋于 $2dc^{d-1}$。因此
 
 $$
 \frac{z_\varepsilon-\lambda w_{3,\varepsilon}}{\lambda N h_2}

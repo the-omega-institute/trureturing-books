@@ -525,15 +525,15 @@ $$
 
 The pole is retained exactly. On $[c/2,3c/2]$, multiplication by $N$ makes the added term's contribution to the secant slope tend to zero, and the endpoint signs are eventually opposite. The balance $F_{3,\varepsilon}$ therefore eventually has a root $w_{3,\varepsilon}$ in the open band $(c/2,3c/2)$, unique on the closed band. [Unique cubic-truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.eventually_unique_cubic_gap_root)
 
-Put $h_2=p^4+p^2q^2+q^4$. The deficit of the second gap remainder $H_2(u)$ from $h_2$ is nonnegative, and its half-line integral with prefactor $4/\pi$ equals $K_2=2(q^7-p^7)/(q^2-p^2)$. Since $h_2(q^2-p^2)=q^6-p^6$, the mean value theorem for $x^{7/6}$ gives $K_2/h_2\le 7q/3$. The bound $0\le R_4(a,u^2)\le C_4(a)$ then controls the weighted integral.
+Put $h_2=p^4+p^2q^2+q^4$. The deficit $h_2-H_2(u)$ is nonnegative, and its half-line integral with prefactor $4/\pi$ equals $K_2=2(q^7-p^7)/(q^2-p^2)$. Since $h_2(q^2-p^2)=q^6-p^6$, the mean value theorem for $x^{7/6}$ gives $K_2/h_2\le 7q/3$. The bound $0\le R_4(a,u^2)\le C_4(a)$ then controls the weighted integral.
 
 $$
 0\le J_4(a)-\frac{A_2}{h_2}\le \frac{7q}{3}C_4(a).
 $$
 
-This bound holds along paths with gap ratio tending to zero, tending to one, or oscillating. Near any positive limiting depth $a_0$, the coefficient $C_4(a)$ stays bounded and $J_4(a)$ tends to $J_4(a_0)$, so $A_2/h_2\to J_4(a_0)$. [Normalized fourth-order remainder](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto)
+This bound holds when the gap ratio tends to zero, tends to one, or oscillates. Fix $m$ and take $a\to a_0>0$ and $q\to0$ along any common filter with eventually $0\le p<q$. The coefficient $C_4(a)$ is eventually bounded and $J_4(a)\to J_4(a_0)$, so $A_2/h_2\to J_4(a_0)$. [Normalized fourth-order remainder](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto)
 
-At an eligible actual zero $z_\varepsilon\in(0,1-q^2)$, the cubic approximation minus the exact pole balance is $-N A_2$, with $A_2$ evaluated at depth $a=1-z_\varepsilon$. Both roots tend to $c$ in rescaled coordinates. Multiplication by $(z_\varepsilon/\lambda)^d$ gives the normalized balance limit $-c^d J_4(1)$, while the secant slope tends to $2dc^{d-1}$. Therefore
+Return to the three-node path with eventually $0<p<q$. At an eligible actual zero $z_\varepsilon\in(0,1-q^2)$, the cubic approximation minus the exact pole balance is $-N A_2$, with $A_2$ evaluated at depth $a=1-z_\varepsilon$. Both roots tend to $c$ in rescaled coordinates. Multiplication by $(z_\varepsilon/\lambda)^d$ gives the normalized balance limit $-c^d J_4(1)$, while the secant slope tends to $2dc^{d-1}$. Therefore
 
 $$
 \frac{z_\varepsilon-\lambda w_{3,\varepsilon}}{\lambda N h_2}
