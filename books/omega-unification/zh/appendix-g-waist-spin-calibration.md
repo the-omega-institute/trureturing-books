@@ -366,14 +366,14 @@ $$
 
 再问两种参考线能否区分。将同一对路线共同旋转，使相对转轴在仪器中为 $a=(2,3,6)/7$。固定参考线为 $n=(1,2,3)/\sqrt{14}$ 或交换其前两坐标得到的 $n'$，各读十二个安装。这两个假设的均值相同。保留重复值的重数，容许各坐标误差由对手任意联合选取。若每个损失都有绝对值至多 $\eta$ 的未知误差，而仪器保存全部十二个实数、擦去安装标签，将两组无扰值分别排序为 $x_i,y_i$。首次出现共同观测的半径为 $\max_i|x_i-y_i|/2$。排序匹配使最大配对距离最小，逐对中点给出临界时的共同读数。在这里它是 $792581765877/252541371805058\approx0.00313842$。[十二项读数的无标签比较](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7328636415)
 
-方差为何能检出坐标的交换？令 $D(v)=(v_1^2-v_2^2)(v_1^2-v_3^2)(v_2^2-v_3^2)$。对十二种安装的有符号内积 $p=a\cdot gn$，将 $n$ 换成 $n'$ 前后，六次幂**总和**之差为 $60D(a)D(n)$，八次幂总和之差为 $112D(a)D(n)$，这里 $a,n$ 都是单位向量。把损失 $1-(1-2h+2hp^2)^2$ 代入。均值相同，将平方损失总和之差除以十二，就得到方差差 $(2h)^3(20-64h/3)D(a)D(n)$。在 $h=15/16$ 时这一统计量对所有方向都失去区分力。冻结的五通道证书验证了所用轨道和与测量多项式的整系数恒等式。[镜像轨道的冻结多项式](lean:D5/S3/Geometry/UnitQuaternions/TetrahedralMirrorVariance.mirror_variance_law) · [在单位方向上的代入](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7328422647)
+方差为何能检出坐标的交换？令 $D(v)=(v_1^2-v_2^2)(v_1^2-v_3^2)(v_2^2-v_3^2)$。对十二种安装的有符号内积 $p=a\cdot gn$，将 $n$ 换成 $n'$ 前后，六次幂**总和**之差为 $60D(a)D(n)$，八次幂总和之差为 $112D(a)D(n)$，这里 $a,n$ 都是单位向量。把损失 $1-(1-2h+2hp^2)^2$ 代入。均值相同，将平方损失总和之差除以十二，就得到方差差 $(2h)^3(20-64h/3)D(a)D(n)$。在 $h=15/16$ 时这一统计量对所有方向都失去区分力。冻结的五通道证书验证了所用轨道和与测量多项式的整系数恒等式。[镜像轨道的冻结多项式](lean:D5/S3/Geometry/UnitQuaternions/TetrahedralMirrorVariance.mirror_variance_law) · [在单位方向上的代入](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7328422647) 在有理方向且两个坐标幅值三元组各自互异的情形，十二个读数即使擦去互补端口的标签，也能在这个角度恢复镜像类。见[较小份额的有理反演](appendix-g-native-relative-rotation.md#ou-waist-folded-tetrahedral-shares)。
 
 若把同一组十二个受扰读数进一步压缩为经验方差，临界半径降至约 $7.42704\times10^{-6}$。在这一区间，每个读数偏离本组均值的符号固定。沿这些符号向内、向外各取误差盒一角，分别达到较大方差的最小值与较小方差的最大值，求二者第一次相等即可。小角极限给出同一差别的尺度。在上述固定轴和参考线下，完整读数的临界半径是 $(99/343)h+O(h^2)$，只看方差则是 $(46656000/763894957)h^2+O(h^3)$。实际腰球对上保留十二个实数可将容许误差放大约 $422.57$ 倍。[两个方差区间的精确相交条件](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7328911587)
 
 在共同的终点标架中，将等速腰面路线的末端指针登记为 $j$ 与 $(32039j-6840k)/32761$。两根指针在共同法线 $i$ 上的投影平方都为零。以同一组射线比较两根指针的强度时，可用两个零点高度的素数钟设定安装方位。在六个候选素数中，$p=11$ 对这对指针给出最大的最坏安装分辨率。[射线、曝光与误差半径](appendix-g-finite-clock-calibration.md#ou-two-height-prime-intensity)若两高度曝光不等，或须在读高度前分配多只钟的曝光，可保证的分辨率取决于哪些权重和安装方位由各钟共用。[两高度的曝光误差与配额](appendix-g-fixed-clock-shutters.md#ou-two-height-exposure-weights)
 
-<a id="ou-waist-gram-rank-rotor-orbit"></a><a id="ou-waist-gram-rank-and-rotor-orbits"></a><a id="ou-waist-real-gram-rotor-orbits"></a>
-`MODEL / ARGUED` 固定记忆线 $\mathbb Ri$，并以同一对 $i,j$ 为实 Gram 秩的参照。对单位指针 $v=(a,b,c)$，记忆报告是 $(a^2,1-a^2)$，而 $(i,j,v)$ 的 Gram 行列式是 $c^2$。$j$、$u=(0,-3,4)/5$ 与 $w=(0,32039,-6840)/181^2$ 的报告均为 $(0,1)$，行列式依次为 $0,16/25,46785600/1073283121$，秩依次为 $2,3,3$。用 $1+2i$ 共轭一步就从 $j$ 到 $u$，故同轨可以异秩。这套门用 $1\pm2i,1\pm2j,1\pm2k$ 作共轭，每次只在分母引入因子 $5$，从坐标极点出发的任意有限门词分母都整除某个 $5^n$。$w$ 的最简分母为 $181^2$，故 $u,w$ 同秩却异轨。固定记忆时，实 Gram 秩与这套旋子门的轨道等价不可比。[模方五的冻结恒等式](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five) · [两个精确反例](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320)
+<a id="ou-waist-gram-rank-rotor-orbit"></a><a id="ou-waist-gram-rank-and-rotor-orbits"></a><a id="ou-waist-real-gram-rotor-orbits"></a><a id="ou-waist-memory-gram-orbits"></a>
+`MODEL / ARGUED` 固定记忆线 $\mathbb Ri$，并以同一对 $i,j$ 为实 Gram 秩的参照。对单位指针 $v=(a,b,c)$，记忆报告是 $(a^2,1-a^2)$，而 $(i,j,v)$ 的 Gram 行列式是 $c^2$。$j$、$u=(0,-3,4)/5$ 与 $w=(0,32039,-6840)/181^2$ 的报告均为 $(0,1)$，行列式依次为 $0,16/25,46785600/1073283121$，秩依次为 $2,3,3$。用 $1+2i$ 共轭一步就从 $j$ 到 $u$，故同轨可以异秩。这套门用 $1\pm2i,1\pm2j,1\pm2k$ 作共轭，每次只在分母引入因子 $5$，从坐标极点出发的任意有限门词分母都整除某个 $5^n$。$w$ 的最简分母为 $181^2$，故 $u,w$ 同秩却异轨。固定记忆时，实 Gram 秩与这套旋子门的轨道等价不可比。[模方五的冻结恒等式](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five) · [两个精确反例](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320) 具体地，$(1+2i)j(1-2i)/5=u$。
 
 **用成对曝光匹配四次相位（`MODEL / ARGUED`）。** 将第二根指针记为 $w$。对单位指针 $u=(a,b,c)$，每次曝光沿 $j,k,(3j+4k)/5$ 读取三个带标签的投影平方，由此恢复复横坐标 $b+ic$ 的平方。将同一指针的两个副本绕 $i$ 分别转过 $\alpha+\gamma_1\log181$ 与 $-(\alpha+\gamma_2\log181)$。半数曝光对共用同一次零点出现，其余允许任意可交换配对，两臂各自都从截至高度 $T$ 的正零点按解析重数均匀抽取。先将同一对恢复出的平方相乘，再取总体均值。共同原点 $\alpha$ 消去，读数为 $g(b+ic)^4$，其中 $g=(1+\mathbb E\cos(2(\gamma_1-\gamma_2)\log181))/2$，期望取在可自由配对的那一半。 [经典 RH 输入 $\rho=1/2+i\gamma$](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
@@ -439,7 +439,7 @@ $$
 
 ## 擦去安装标签后的重复读数 {#ou-waist-erased-angle-risk}
 
-`ARGUED` 在[等时腰球路线的零点窗](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint)中，固定随机选角和逐角翻转方案，每次只留下一个比特。令 $p$ 为第一路对允许高度的最小输出一概率，$q$ 为第二路的最大输出一概率，并设 $0<q<p<1$。每次的高度可以依赖此前的输出，先选高度，再独立抽取本次安装。给定高度后重新抽门地址与点击。因此即使洗牌规则逐次变化，第一路给定过去的输出一概率仍至少为 $p$，第二路至多为 $q$。独立重复取得两个极端概率的高度也属于允许的制备。
+`ARGUED` 在[等时腰球路线的零点窗](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint)中，固定随机选角和逐角翻转方案，每次只留下一个比特。令 $p$ 为第一路对允许高度的最小输出一概率，$q$ 为第二路的最大输出一概率，并设 $0<q<p<1$。每次的高度可以依赖此前的输出，先选高度，再独立抽取本次安装。给定高度后重新抽门地址与点击。因此即使洗牌规则逐次变化，第一路给定过去的输出一概率仍至少为 $p$，第二路至多为 $q$。独立重复取得两个极端概率的高度也属于允许的制备。 若每次保存的是共用一个时钟偏置的两项有序功率，则可反演带符号重叠的总体分布。见[擦去安装标签的配对功率](appendix-g-native-relative-rotation.md#ou-waist-shared-clock-paired-powers)。
 
 等先验下，$n$ 次曝光的最小最坏误判率为
 
@@ -515,7 +515,7 @@ $$
 
 换一只只读强度的探头。允许两条路线各选未知单位转轴，控制器知道门地址，在同一坐标半转轨道中任选三个不同地址，分别用同一固定实秩一窗 $v=(i+j+k)/\sqrt3$ 读出 $|\langle v,q\rangle|^2$。`ARGUED` 在半角只可能是 $s,t$ 的条件下，三个强度足以分辨路线。把窗移回零角标架后，若窗的实部为零，三次强度之和介于 $\sin^2\theta/3$ 与 $4\sin^2\theta/3$ 之间，而 $144>2\cdot65$ 使两候选的区间分离。其余标架可取正幅度平方根，由两行的平均值或输入空间中两个不相交的球面判别半角。在三类标架中，两候选理想强度向量的最大坐标差都超过 $0.00074$，故每次绝对误差至多 $0.00037$ 时仍可判别。精确读数还决定三个标架的无标签距离。[三地址探测的推导与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7383639006)
 
-能容忍多大的逐次误差？实部为零时，将三幅度写成 $a=Sr$，其中 $S$ 取 $(+++),(+--),(-+-),(--+)$ 中的任意三行，$r$ 的长度为 $65$ 或 $144$，所读强度是 $a_j^2/(3\cdot575761)$。恒等式 $4\|r\|^2=\sum a_j^2+(\sum a_j)^2$ 把两路输入化成两个椭球。将小角度端幅度绝对值之比写成 $1:u:v$，其中 $0\le v\le u\le1$。在整个三角域上用`NUM` 整数平方根作区间界，可得任意两路强度向量的最大坐标差大于 $0.0009201$。取 $u=v=9/16$ 则可小于 $0.0009203$。另外两类中心的下界均大于 $0.0009761$。取两份报告的中点时，两路各需承担差值的一半，故所有设置共同容许的逐次误差上确界严格位于 $(0.00046005,0.00046015)$。[椭球界与碰撞输入](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7384247055)[四个带标签的强度](appendix-g-s-arc-common-native-readout.md#ou-four-labeled-waist-intensities)还能读出窗方向对判别裕量的影响，并限制连续半角的可能值。
+能容忍多大的逐次误差？实部为零时，将三幅度写成 $a=Sr$，其中 $S$ 取 $(+++),(+--),(-+-),(--+)$ 中的任意三行，$r$ 的长度为 $65$ 或 $144$，所读强度是 $a_j^2/(3\cdot575761)$。恒等式 $4\|r\|^2=\sum a_j^2+(\sum a_j)^2$ 把两路输入化成两个椭球。将小角度端幅度绝对值之比写成 $1:u:v$，其中 $0\le v\le u\le1$。在整个三角域上用`NUM` 整数平方根作区间界，可得任意两路强度向量的最大坐标差大于 $0.0009201$。取 $u=v=9/16$ 则可小于 $0.0009203$。另外两类中心的下界均大于 $0.0009761$。取两份报告的中点时，两路各需承担差值的一半，故所有设置共同容许的逐次误差上确界严格位于 $(0.00046005,0.00046015)$。[椭球界与碰撞输入](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7384247055) 换用[四个带标签的强度](appendix-g-s-arc-common-native-readout.md#ou-four-labeled-waist-intensities)还能读出窗方向对判别裕量的影响，并限制连续半角的可能值。 若连地址也擦去，实窗和 Hopf 窗可留下不同的半角歧义。见[匿名实窗与 Hopf 读数](appendix-g-native-relative-rotation.md#ou-waist-anonymous-radius-readouts)。
 
 回到只读最近标准的仪器，两条路线每个地址仍给出同一标准，重复曝光能读出的是门地址随时钟改变的规律。
 
