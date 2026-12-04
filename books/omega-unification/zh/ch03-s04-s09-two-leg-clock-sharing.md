@@ -47,6 +47,20 @@ $$
 
 按单位半球面积选路且采用饱和的三事件钟率时，$X$ 在 $[0,1]$ 均匀。反序配对使有效速率恒为 $1/2$，在整个首个素数窗口内响应为零。同序配对的响应为 $[\cosh(t-L)-1]/t$。若两腿独立，有效速率在 $s\ge1/2$ 处的密度为 $4(1-s)$。从 $s=L/t$ 积至一，响应为 $4[\sinh(t-L)-(t-L)]/t^2$。此处三个数都采用同一素数项单位 $J$。[三种圆弧制备](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-arc-mixture-moments)
 
+<a id="ou-zero-difference-two-clock-steps"></a>
+
+**素数平方附近的两段标定。** `MODEL` 由经典 RH [@thm-ou-ch03-imported-rh] 取临界线上的全部带符号纵标 $|\gamma|\le T$，其中 $T\ge4096$，计入重数与截高端点。置 $r=1/64$，按 $3r\operatorname{sinc}^4(r\gamma)$ 加权并归一化，$\operatorname{sinc} x=\sin x/x$ 在零处取一。记偶分布为 $\mu_T$。两次独立抽样的完整差分律 $D_T$ 包含重合抽样，由偶性得 $D_T=\mu_T*\mu_T$。[§3.2 的差分与对角项](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+在固定 Hopf 标架中，直路把 $e_3$ 绕 $e_2$ 转四分之一圈到 $e_1$，折路再绕 $e_3$ 反转四分之一圈到 $-e_2$。两条终端方向的 $e_3$ 投影均为零。另行标定两路总时长为一，折路两腿各占一半。令直路抽一次实线位移 $D_T$，折路每腿独立抽取 $\mu_T$，则两路的完整终端位移律相同。
+
+令 $Y_T(c)$ 为上述权重乘 $\cos(c\gamma)$ 的未归一化和，$\Phi_T(c)=[Y_T(c)/Y_T(0)]^2$ 为 $D_T$ 的特征函数。四重均匀卷积在对数频率上给出支撑于 $[-4r,4r]$ 的样条核。在 $I=[\log4-5r/2,\log4-3r/2]$ 内，显式公式的素数幂项只遇到 $4$。`NUM` 控制光滑项与截高尾项后，$Y_T$ 在左端大于 $0.05364$、右端小于 $-0.07280$，在整个 $I$ 上 $Y_T'<-4.55$。因此 $Y_T$ 有一个简单零点，$\Phi_T$ 在该点恰有二阶零点。[Guinand–Weil 显式公式](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) · [样条及有理尾界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287930435)
+
+`ARGUED` 若概率律 $\nu^{*n}=D_T$，其支撑中每个 $x$ 都使 $nx$ 落入 $D_T$ 的支撑，因此 $\nu$ 有界支撑，特征函数为整函数。零点阶数必须是 $n$ 的倍数，故 $n$ 只能取一或二。在零频率附近，卷积平方根因特征函数在零处取一而唯一，整函数恒等定理再把唯一性延伸到全部频率。半段律就是 $\mu_T$。独立性是此分类的前提。若全程共用 $X\sim D_T$，取时刻 $t$ 的位移为 $tX$，则任意分段都可相加。[实线钟律的延拓判据](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-identification)
+
+`ARGUED` 若终端特征函数 $\Psi$ 来自任意时长的平稳独立增量钟，其每阶卷积根都存在。对根所对应的单位复数随机变量 $W$，有 $|\mathbb E W^2-(\mathbb E W)^2|\le 1-|\mathbb E W|^2$。应用于 $n$ 阶根得 $|\Psi(2c)|\ge[2|\Psi(c)|^{2/n}-1]_+^n$，令 $n$ 趋于无穷得到 $|\Psi(2c)|\ge|\Psi(c)|^4$。
+
+`NUM` 设 $b=\log4-(196983/100000)r$。允许 $|b'-b|\le1/200000$，在联动频率 $b'/2,b'$ 处读取模值。区间界给出 $\Phi_T(b'/2)>0.02051764495$、$\Phi_T(b')<2.86175358\times10^{-9}$。取下界为 $a$、上界为 $d$，令 $\eta=2^{-23}$，有 $(a-\eta)^4>d+\eta$。所以任意平稳独立增量延拓在两处至少有一个模值与 $D_T$ 相差超过 $\eta$。等时段数的精确分类用的是完整实线律。双频检验用的是两处模值及其逐项误差预算。[双频区间与误差界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287930435)
+
 <a id="ou-paired-cycle-parity-rank"></a>
 
 **从同环奇偶读出两阶段的残余秩。** `MODEL / ARGUED` 在等端点、等时、等回返迹的两腿与三腿闭路上，用同一个有向端点轴和共同回程。单位四元数的轴坐标平方分别为 $0$ 和 $1/95626$。控制器把两者的中点用作制备阈值。两段都采用宽度 $1/2$ 的完整带符号中心泊松律。由经典 RH [@thm-ou-ch03-imported-rh]，在每个带符号纵标 $\gamma$ 上质量为 $m_\gamma/[2\lambda_1(1/4+\gamma^2)]$，其中 $m_\gamma$ 是解析重数，$\lambda_1$ 是第一 Li 系数。[等时闭路和端点配准](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) · [零点区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)

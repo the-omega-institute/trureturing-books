@@ -139,6 +139,22 @@ z(\omega)=2p_+(0,\omega)-1+i[1-2p_+(\pi/2,\omega)]=q e^{i\omega\delta}.
 $$
 If the memory overlap stays constant and nonzero, then $z(\omega_2)/z(\omega_1)=e^{i(\omega_2-\omega_1)\delta}$. Two distinct frequencies determine the unknown delay modulo $2\pi/|\omega_2-\omega_1|$. A prior interval narrower than that period identifies it uniquely. A frequency-dependent memory phase enters the same ratio as a clock delay. This two-history model specifies a measurable record, a basis for reading the memory and the port probabilities associated with each observation.
 
+## Separating folded routes with three phase marks and independently fitted clock rates {#ou-mellin-fold-independent-scale}
+
+**Three phase marks with independently fitted clock scales.** `MODEL` Keep the [actual right join with rational normals](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport), the common endpoints, and the total normal clock $L_*$. Mark the start, an intermediate point, and the end. The middle mark is at $L_*/2$ on the direct arc and at the join $L_*/2-d$ on the fold, where $d=\tfrac12\log(984/575)$. Reversing the route reverses the middle mark's offset. Each triple uses one signed zero ordinate $\gamma$. The phase rate per unit of normal clock is $\gamma k/2$. Each route can fit its own $k\in[k_{\min},1]$, with $k_{\min}>0$.
+
+`ARGUED` For the three unit phases $z_j$, the second-order product $I_\gamma=z_0z_2\overline{z_1}^{\,2}$ cancels any phase origin affine in the mark index. Let the effective lag error be $|e|\le h=1/128$. A record uses the same $k,e$ across its spectral average. Then $I_\gamma=e^{i\gamma s}$, with $s=e$ on the direct arc and $s=\pm kd+e$ on the fold. If $k_{\min}d\le2h$, set $k=k_{\min}$ on both routes, $e=kd/2$ on the direct arc, and $e=-kd/2$ on the forward fold. Applying each error at the middle mark as a phase correction of $-\gamma e/2$ makes the entire triple agree at every ordinate simultaneously.
+
+If $k_{\min}d>2h$, use the critical-line ordinates from [@thm-ou-ch03-imported-rh] to form a finite spectrum. Include both signs with multiplicity through $|\gamma|\le2048$. Set $w(\gamma)=\operatorname{sinc}^6(\gamma/120)$ and $Z=\sum_\gamma w(\gamma)$. The real reading is
+
+$$
+R(s)=Z^{-1}\sum_\gamma w(\gamma)\cos(\gamma\log2)\Re I_\gamma.
+$$
+
+`NUM` The sixfold uniform convolution isolates the prime $2$ in the positive-frequency explicit formula. Bounds on the smooth term and spectral tail show that $R$ increases on $[0,1/80]$, with $R'(s)>0.3558$ for $h\le s\le1/80$ and $R(s)-R(h)>0.00225$ for $1/80\le|s|\le d+h$. By evenness, the direct reading is at most $R(h)$. A folded reading exceeds it by at least $\min\{(k_{\min}d-2h)/3,1/500\}$. Thus $k_{\min}d=2h$ is the exact boundary for common reports in this model. [Prime window, cutoff, and interval bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316345692)
+
+`ARGUED` Take $k_{\min}=1/16$, for which a gap of $1/3072$ suffices. Calibrate $\tau=R(h)+1/6144$ and set the three levels to $-1$, $1/2+(R(s)-\tau)/8$, and $1$. Each record applies one unknown offset and one scalar gain $g$ with $|g|\ge g_0>0$ to the three levels. Even when the labels are lost, sorting the measurements as $y_1\le y_2\le y_3$ gives the statistic $D=|2y_2-y_1-y_3|-(y_3-y_1)/2$, whose ideal value is $|g|(R(s)-\tau)/4$. Angular error of at most $\kappa$ radians per mark moves the second-order phase by at most $4\kappa$. Absolute error of at most $\epsilon$ per level moves the sorted statistic by at most $4\epsilon$. Thus $\kappa+4\epsilon/g_0<1/24576$ keeps $D$ negative for the direct arc and positive for the fold. This bound uses calibrated reference levels and a spectral mean. A sampled mean requires its estimation error in the budget. [Unlabelled levels and error bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316345692)
+
 ## Distinguishing speed order with stations and prime clocks
 
 <a id="mirror-clock-stations-invisible-speed-orders"></a>
