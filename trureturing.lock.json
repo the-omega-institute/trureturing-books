@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "090ab3ae3aa0e1b0279acaa16811ba108acb69b3",
-  "pinned_at": "2026-12-04T18:42:22Z",
+  "pinned_at": "2026-12-04T18:59:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1148,6 +1148,32 @@
       "statement_id": "sha256:9deff441c27684e251d732ac3aa79abeb094eaa59f813f88e8efabc761a8f095",
       "line": 148,
       "signature": "theorem three_probes_posSemidef_iff {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (h0 : a 0 = 1) (ha : ∀ j, 2 < |j| → a j = 0) (hconj : ∀ j, a (-j) = conj (a j)) : (∀ t : Fin 3 → ℝ, (gram u L 2 a t).PosSemidef) ↔ ‖a 2 - (a 1) ^ 2‖ ≤ 1 - ‖a 1‖ ^ 2 ∧ 2 * ‖a 2‖ ^ 2 ≤ 1 ∧ ‖a 1‖ ^ 2 + ‖a 2‖ ^ 2 ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandExactSine.exact_error_comparison": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandExactSine",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandExactSine.exact_error_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:6db48a5cf5bb486f75a282f2f236de61f5e19f08749f5e472857cd1fbbfee965",
+      "line": 343,
+      "signature": "theorem exact_error_comparison {n q : ℕ} (hnq : q < n) (a : ℤ → ℂ) : let exactError",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandExactSine.symbol_lower_exact": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandExactSine",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandExactSine.symbol_lower_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:6db48a5cf5bb486f75a282f2f236de61f5e19f08749f5e472857cd1fbbfee965",
+      "line": 296,
+      "signature": "theorem symbol_lower_exact {n q : ℕ} (hnq : q < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (ha : ∀ d, (q : ℤ) < |d| → a d = 0) (hc : ∀ d, a (-d) = conj (a d)) (hPSD : ∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) (z : ℂ) (hz : ‖z‖ = 1) : -2 * (∑ j ∈ Finset.Icc 1 q, (1 - sineLagWeight n j) * ‖a j‖) ≤ (a 0).re + 2 * ∑ j ∈ Finset.Icc 1 q, (a j * z ^ j).re",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -241,30 +241,30 @@ The error follows by integrating a uniform kernel remainder against the absolute
 
 #### Relative accuracy on the sampled short-arc graph {#ou-actual-theta-clock-fixed-submesh-graph}
 
-Use the same finite graph weights, connection transports and stationary inner product as in the joint refinement above. The fixed-time coefficient also holds for its normalized bump injection if
+On a compact regular patch the radial cap gives a second-order consistency bound for the same finite graph weights, transports and stationary inner product. The fixed-time coefficient also holds for its normalized bump injection if
 $$
- \frac{\delta}{h}+\frac{\epsilon h}{\delta^2}=o(r^{3/2}).
+ \left(\frac{\delta}{h}\right)^2+\frac{\epsilon h}{\delta^2}=o(r^{3/2}).
 $$
 The proof compares the two short heat evolutions at times $s_Y\asymp h^2/r$ before reinstating the arithmetic multiplier.
 
 Let $\widetilde L$ be the smooth compact extension used for the continuum calculation. For a unit fiber vector $v$ set $f=J_hv$ and $u_s=\chi e^{-s\widetilde L}f$, where the cutoff $\chi$ is one near the target and is supported inside the agreement chart. Write $S$ for evaluation at the representatives. Rows acting nontrivially on $Su_s$ lie strictly inside the regular chart once $\delta$ and $\epsilon$ are small. The Taylor and cell estimates for the same graph give the following bound on each such row:
 $$
  \big|[L_{\delta,\epsilon}Su_s-S(Lu_s)]_i\big|
- \le C\delta\|u_s\|_{C^3(B(x_i,C\delta))}
+ \le C\delta^2\|u_s\|_{C^4(B(x_i,C\delta))}
        +C\frac{\epsilon}{\delta^2}\|u_s\|_{C^1(B(x_i,C\delta))}.
 $$
-For the first term, use a parallel frame along a short physical geodesic. The established first-order connection term gives the edge matrix $U(a,a+z)=I+C(a)z^2+O(z^3)$ in this frame. Orthogonality makes $C(a)^*=-C(a)$. Reversing the edge and expanding from $a+z$ gives both $C(a)^*$ and $C(a+z)=C(a)+O(z)$ as the quadratic coefficient, so $C(a)=0$. Thus the edge transport agrees with geodesic parallel transport through second order. Covariant Taylor expansion then gives the connection Laplacian with the stated cubic row remainder before scaling. [Actual short-arc transport](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-positive-connection-transfer)
+For the first term, use a parallel frame along a short physical geodesic. The established first-order connection term gives the edge matrix $U(a,a+z)=I+C(a)z^2+O(z^3)$ in this frame. Orthogonality makes $C(a)^*=-C(a)$. Reversing the edge and expanding from $a+z$ gives both $C(a)^*$ and $C(a+z)=C(a)+O(z)$ as the quadratic coefficient, so $C(a)=0$. Thus the edge transport agrees with geodesic parallel transport through second order. Write $y=\exp_x(v)$ in normal coordinates about the row center. The guard is inactive, so the cap is exactly radial in $v$. Expand $f(x)-U_{xy}f(y)$ through cubic degree in a synchronous frame. Its quadratic part is $-\nabla^2_{v,v}f(x)/2$, by the second-order transport agreement. The volume density has no linear part and has expansion $1+J_2(v)+O(|v|^3)$, where $J_2$ is quadratic. All degree-one and degree-three terms, including the product of the linear term with $J_2$, integrate to zero over the radial cap. The normalized quadratic integral is $-\delta^2\sum_i\nabla^2_{e_i,e_i}f(x)/14$ up to $O(\delta^4\|f\|_{C^4})$, using covariance $\delta^2I/7$ and the relative $O(\delta^2)$ volume correction to the row mass. The generator scaling yields the stated second-order row error. [Actual short-arc transport](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-positive-connection-transfer)
 
 In the cell estimate the transported difference is bounded by $C\delta\|u_s\|_{C^1}$ and its derivative by $C\|u_s\|_{C^1}$. Together with the cap-weight bounds these give the second term after row normalization and generator scaling. The cutoff equation adds $S[L,\chi]e^{-s\widetilde L}f$, bounded in the sampled norm by $O(e^{-c_0/s})$ because the cutoff derivatives and the bump support are a fixed distance apart.
 
-For $0\le s\le\max_Y s_Y$ put $a_s=h+\sqrt s$. For each $0\le j\le3$, derivatives of $u_s$ in the chart satisfy the bound
+For $0\le s\le\max_Y s_Y$ put $a_s=h+\sqrt s$. For each $0\le j\le4$, derivatives of $u_s$ in the chart satisfy the bound
 $$
  |\nabla^j u_s(x)|\le C_j h^{3/2}a_s^{-3-j}
       e^{-c_1{\rm dist}(x,p)^2/a_s^2},
 $$
 where $p$ here denotes the target point. For $s\ge h^2$ apply the derivative Gaussian bound for the smooth heat kernel to the input of $L^1$ norm $O(h^{3/2})$. For $s<h^2$ within distance $2h$ of the input center, use the uniform short-time $C^j$ bound $O(h^{-3/2-j})$ from the heat equation with smooth coefficients. Outside distance $2h$, the derivative Gaussian estimate has distance to the input support comparable to the distance to the center. Part of its exponential absorbs the factor $(h/\sqrt{s})^{3+j}$, giving the same bound. Derivatives of the fixed cutoff satisfy it as well.
 
-Since $\delta=o(h)$ and $\epsilon=o(\delta)$, taking the row-local supremum enlarges only the constant and weakens the Gaussian exponent by a fixed factor. On the regular chart the stationary row weights are bounded by a constant times cell volumes. Replacing each representative by any point of its cell in the Gaussian bound and integrating gives a sampled norm of at most $C_j h^{3/2}a_s^{-3/2-j}$ for each derivative envelope. For $j=1,3$,
+Since $\delta=o(h)$ and $\epsilon=o(\delta)$, taking the row-local supremum enlarges only the constant and weakens the Gaussian exponent by a fixed factor. On the regular chart the stationary row weights are bounded by a constant times cell volumes. Replacing each representative by any point of its cell in the Gaussian bound and integrating gives a sampled norm of at most $C_j h^{3/2}a_s^{-3/2-j}$ for each derivative envelope. For $j=1,4$,
 $$
  \int_0^{s_Y} h^{3/2}(h+\sqrt s)^{-3/2-j}\,ds
  \ \ll\ h^{2-j}.
@@ -272,11 +272,28 @@ $$
 This follows by $s=h^2u^2$ and integrability of $u(1+u)^{-3/2-j}$. Lower derivatives in each row norm obey the upper envelope of its highest derivative since $a_s$ is small. Duhamel's formula for the contractive sampled heat operator now gives
 $$
  \big\|e^{-s_Y L_{\delta,\epsilon}}Sf-Su_{s_Y}\big\|_{\delta,\epsilon}
- \ll \frac{\delta}{h}+\frac{\epsilon h}{\delta^2}
+ \ll \left(\frac{\delta}{h}\right)^2+\frac{\epsilon h}{\delta^2}
       + e^{-c_2/s_Y}=o(r^{3/2}).
 $$
 
 The sampled normalization differs from one by $O(\delta^2+\epsilon/\delta+\epsilon/h)$, using the row weights and cell quadrature on the bump squared. At time $s_Y$, the heat derivative bound gives $O(h^{-3/2}r^{3/2})$ for the sup norm of $u_{s_Y}$ and $O(h^{-5/2}r^{3/2})$ for its first derivative on the bump. The product with an input bump has sup norm $O(h^{-3}r^{3/2})$, first derivative $O(h^{-4}r^{3/2})$ and support volume $O(h^3)$. Therefore the row-weight and quadrature error in its inner product is $O(r^{3/2}(\delta^2+\epsilon/\delta+\epsilon/h))$. This is $o(r^{3/2})$, as is the normalization error relative to the terminal matrix. The cutoff equals one on this support, so the matrix is the compact-extension heat matrix. Consequently each sampled heat term has the same leading constant as the continuum. The operator order bound for replacing the heat term by the arithmetic transfer holds for the nonnegative graph operator too, and its compressed error is $O(r^{5/2})$. Subtraction gives the same $C_{\phi,c}$ and the same order of raw route separation.
+
+For prescribed cell diameter bound $\epsilon$, balancing the two refinement terms gives $\delta=(\epsilon h^3)^{1/4}$. The condition $\epsilon/h=o(r^3)$ is sufficient with this choice.
+
+If the cells in the regular chart are coordinate-convex, choose their representatives to be their coordinate centroids for the physical volume measure. Use these cells on the cutoff support and in a fixed regular buffer around it. Their first coordinate moments about the representative vanish. This improves the cell error for the same cap weights and edge transports.
+
+For a cell wholly inside the cap, the centroid rule bounds the numerator error by its volume times $C\epsilon^2(\delta\|f\|_{C^1}+\delta^2\|f\|_{C^2})$, with both derivative norms local to the row. Indeed the cap weight has size $O(\delta^2)$, first derivatives $O(\delta)$ and second derivatives $O(1)$. The transported difference has size $O(\delta\|f\|_{C^1})$, first derivatives $O(\|f\|_{C^1})$ and second derivatives $O(\|f\|_{C^2})$. These are bounds in one fixed smooth coordinate chart. The cells crossing the cap boundary lie in a shell of volume $O(\delta^2\epsilon)$. There continuity of the cap weight and the Lipschitz bound $O(\delta^2\|f\|_{C^1})$ for its product with the transported difference give total error $O(\epsilon^2\delta^4\|f\|_{C^1})$. This is bounded by the same estimate summed over the interior volume $O(\delta^3)$. The denominator estimate uses the same argument for the cap weight alone, giving $O(\epsilon^2\delta^3)$. Its relative error is $O(\epsilon^2/\delta^2)$ and multiplies the row defect $O(\delta\|f\|_{C^1})$.
+
+After scaling the row, the cell error is bounded by
+$$
+ C\frac{\epsilon^2}{\delta^3}\|f\|_{C^1}
+ + C\frac{\epsilon^2}{\delta^2}\|f\|_{C^2}.
+$$
+The sampled heat envelopes applied to $j=1,2$ show that the two time integrals of these terms are $O(\epsilon^2 h/\delta^3)$ and $O(\epsilon^2/\delta^2)$. The latter is smaller since $\delta=o(h)$. The preceding terminal pairing estimate still applies. Thus the same fixed-time readout coefficient follows under
+$$
+ \left(\frac{\delta}{h}\right)^2+\frac{\epsilon^2h}{\delta^3}=o(r^{3/2}).
+$$
+Taking $\delta/h\asymp(\epsilon/h)^{2/5}$ makes $\epsilon/h=o(r^{15/8})$ sufficient for these cells.
 
 ## The same prime-window calibration on the signed zeros {#ou-actual-full-prime-signed-zero-transport}
 
