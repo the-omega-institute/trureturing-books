@@ -44,4 +44,27 @@ If $q$ is anisotropic at an odd prime $p$, diagonalize it locally into a unit bl
 The even Clifford quaternion algebra determines the similarity class of a ternary form and ramifies exactly where the form is anisotropic. Positive definiteness and parity of the ramification set leave $\{\infty,2\}$ and $\{\infty,7\}$. The corresponding quaternion algebras are $(-1,-1)$ and $(-1,-7)$, with pure quaternion norms $I_3$ and $Q$, respectively. Change rational basis by this similarity and clear one common denominator for all columns. The scale enters the common squared norm $n$. The preceding theorem excludes the standard metric for seven columns. Conversely, substitution in the displayed formula gives $P^{\mathsf T}=P$, $P^2=P$, and diagonal entries $3/7$. [Ternary forms and quaternions](https://doi.org/10.1007/978-3-030-56694-4_5) · [Ramification classification](https://doi.org/10.1007/978-3-030-56694-4_14) · [Reduction to integer frames](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426116584)
 :::
 
-The reduction allows arbitrary angles and labels for the seven slots. Constructing integer columns for $Q$, or proving that none exist, will determine how many real components at half retention have rational representatives. [Real components and rational representatives](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-half-retention-field)
+### Which frame sizes occur at one fixed squared length?
+
+Extending the seven columns to $m$ gives the tightness equation $3UU^{\mathsf T}=mnQ^{-1}$. The coefficient seven in the metric also constrains the size of the frame.
+
+::: {.proposition #prop-twisted-ternary-frame-cardinalities title="Frame sizes for the twisted metric at squared norm 4032" status="written-proof" proof="pf-twisted-ternary-frame-cardinalities" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426771064" request="https://github.com/the-omega-institute/trureturing-requests/issues/1506"}
+For $m\ge1$ and $Q=\operatorname{diag}(1,7,7)$, the existence of an integer tight frame of $m$ columns of equal positive squared length implies $7\mid m$. At squared length $n=4032$, such a frame exists if and only if $7\mid m$ and $m\ge14$.
+:::
+
+::: {.proof #pf-twisted-ternary-frame-cardinalities}
+Divide out any common factor of all entries. If $49\mid n$, then $x^2+7(y^2+z^2)=n$ first gives $7\mid x$. Since $-1$ is a nonsquare modulo seven it also gives $7\mid y,z$, a contradiction. If $7\nmid n$, the equation $21\sum y_j^2=mn$ gives $7\mid m$. If $v_7(n)=1$, every $x_j$ is divisible by seven, so $3\sum x_j^2=mn$ again gives $7\mid m$.
+
+In the table $(t,y,z)$ denotes the column $(7t,y,z)$. Take all independent sign changes, retaining one of each pair of opposite columns. Multiplicities apply to the entire orbit. Finally multiply every column of the fourteen-slot frame by four.
+
+| Slots | Generating triples $(t,y,z)$ with multiplicities | Diagonal of $UU^{\mathsf T}$ |
+|---|---|---|
+| $14$ | $(0,6,0),(0,0,6),(2,2,2),(1,5,2),(1,2,5)$ | $(18816,2688,2688)$ |
+| $21$ | $2\times(9,0,3),(6,0,18),(5,20,1),(4,20,8),(2,8,22),(0,24,0),2\times(0,0,24)$ | $(28224,4032,4032)$ |
+
+A triple with $e$ nonzero coordinates contributes $2^{e-1}$ columns and its cross terms cancel in pairs. The values of $7t^2+y^2+z^2$ are $36$ in the first row and $576$ in the second, giving $n=4032$ in both frames after scaling. These frames can therefore be concatenated. Every integer $r\ge2$ has the form $2a+3b$ for nonnegative integers $a,b$, so this realizes every $m=7r$ in the stated range.
+
+It remains to exclude seven slots at this squared length. Since $v_7(4032)=1$, every $x_j$ is divisible by seven and the $y_j^2+z_j^2$ have one common nonzero residue. In $\mathbb F_{49}=\mathbb F_7[i]$ with $i^2=-1$, divide the seven elements $y_j+iz_j$ by the first. The resulting norm-one elements have squares in $\{1,-1,i,-i\}$. Their squares sum to zero by orthogonality and equal length of the two planar rows. For both coefficients the positive and negative counts differ by a multiple of seven. If both differences were zero the total number of terms would be even. Thus all seven squares coincide and the first makes them one. The planar columns lie on one line modulo seven, so all $s_j=-z_1y_j+y_1z_j$ are divisible by seven. Yet $\sum s_j^2=(n/3)(y_1^2+z_1^2)$ has valuation one, a contradiction. [Proof for the fixed norm shell](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426771064)
+:::
+
+When the squared length may vary, seven is the sole remaining frame size. Its rational solvability determines the number of real components at half retention with rational representatives. [Real components and rational representatives](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-half-retention-field)
