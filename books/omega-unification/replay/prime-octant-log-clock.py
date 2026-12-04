@@ -3241,6 +3241,71 @@ def verify_commuting_clock_ports():
         print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
 
 
+def axis_volume(g):
+    s=(1+2*g-g*g)/(1+g*g)
+    return s*(3-s*s)/2
+
+def certify_axis_volume():
+    with ctx.workprec(144):
+        from flint import acb
+        G=(arb(16385)/16384)**4096
+        L=G.log()
+        assert L < arb(1)/4 and G < arb(13)/10
+        mean=acb.integral(lambda g,analytic:axis_volume(g),1,G).real/(G-1)
+        A=1-mean
+        B=axis_volume(G)-mean
+        delta=G.sqrt()*abs(B)-abs(A)
+        assert A>0 and B<0 and delta>0
+        # Twice integrate in log g. |f′|≤3, f′(0)=0 and |f′′|≤18.
+        tail=3*G+18*G*L
+        T=int((tail/delta).ceil().unique_fmpz())+1
+        slope=G*L*abs(B)+3*G*L*L/2
+        def response(s):
+            def derivative(t,analytic):
+                z=1/t.cosh()
+                v=t.tanh()
+                S=z-v
+                return (s*t).exp()*(-3*(1-S*S)*z*(v+z)/2)
+            return (s*L).exp()*B-A-acb.integral(derivative,0,L)
+        def box(a,b,c,d,depth):
+            radius=(arb(b-a)**2+arb(d-c)**2).sqrt()/2
+            lower=abs(response(acb((a+b)/2,(c+d)/2)))-slope*radius
+            if lower>0:
+                return 1,lower.lower(),depth
+            if depth==24:
+                raise ArithmeticError((a,b,c,d))
+            if b-a>d-c:
+                m=(a+b)/2
+                one,two=box(a,m,c,d,depth+1),box(m,b,c,d,depth+1)
+            else:
+                m=(c+d)/2
+                one,two=box(a,b,c,m,depth+1),box(a,b,m,d,depth+1)
+            return one[0]+two[0],min(one[1],two[1]),max(one[2],two[2])
+        parts=[box(.5,1.,float(a),float(min(a+2,T)),0) for a in range(12,T,2)]
+        print('signed Hopf volume gap',delta.str(14),'high cutoff',T,
+              'accepted boxes',sum(p[0] for p in parts),'minimum lower bound',
+              min(p[1] for p in parts).str(14),'maximum depth',max(p[2] for p in parts),flush=True)
+        return mean
+
+
+def verify_calibrated_octant_window():
+    """Check the signed-volume window, its arithmetic counts, and two retry caps."""
+    mean=certify_axis_volume()
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        for X in (4096,5000,65536,1048576):
+            mass=arb(0)
+            total=arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*G)):
+                g=arb(n)/X
+                mass+=n*w
+                total+=n*w*axis_volume(g)
+            print('scale',X,'prime ordered imaginary',(total/mass/4).str(18),
+                  'smooth ordered imaginary',(mean/4).str(18),'difference',((total/mass-mean)/4).str(12),flush=True)
+
+    assert 4096*9**15<=16**15 and 4096*9**14>16**14
+
+
 def verify_octant_orientation_bit():
     """Certify the best binary gate record using swap-antisymmetric columns."""
     from collections import defaultdict
@@ -3873,6 +3938,7 @@ def verify_clock_sheets():
     verify_transverse_window()
     verify_hidden_arc_readout()
     verify_octant_orientation_bit()
+    verify_calibrated_octant_window()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
