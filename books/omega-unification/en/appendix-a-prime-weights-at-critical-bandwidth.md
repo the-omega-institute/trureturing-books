@@ -294,7 +294,7 @@ Calibrate the eight frequencies as $x_j=\gamma_j/44$ from the first eight positi
 
 ## How much coherent phase do three-point correlations recover? {#ou-determinantal-phase-recovery}
 
-In the stationary scalar determinantal model, two-point readings give the squared modulus of the kernel. The curvature as two of three probes coalesce also constrains its phase. If all absolute moments are finite, the local readings determine the moments up to a common reflection. If the moment sequence determines the distribution, they also recover the centered distribution up to that reflection. A three-band construction illustrates when more probes are needed. [Phase recovery, three-band examples and probe spacings](appendix-d-agreement-counts-and-height-reuse.md#ou-determinantal-phase-recovery-derivation)
+In the stationary scalar determinantal model, two-point readings give the squared modulus of the kernel. The curvature as two of three probes coalesce also constrains its phase. Suppose every candidate law has finite absolute moments of all orders. The local readings determine the centered moments up to a single reflection common to all orders. If the moment sequence is determinate, the readings recover the centered law up to that reflection. Recovering the original mean requires a separate location reading. A three-band construction illustrates when more probes are needed. [Phase recovery, three-band examples and probe spacings](appendix-d-agreement-counts-and-height-reuse.md#ou-determinantal-phase-recovery-derivation)
 
 ## Euler factors and zero-height cutoffs
 

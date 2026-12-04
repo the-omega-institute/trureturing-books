@@ -294,7 +294,7 @@ $$
 
 ## 三点相关能恢复多少相干相位？ {#ou-determinantal-phase-recovery}
 
-在平稳标量行列式模型中，二点读数给出核的模方。三个探针中的两个靠拢时，得到的曲率又约束核的相位。在各阶绝对矩有限时，局部读数可以恢复各阶矩，至多相差一次整体反射。若矩列确定分布，便进一步恢复中心化的分布。三频带构造给出了需要更多探针的例子。[相位恢复、三频带反例与探针间距](appendix-d-agreement-counts-and-height-reuse.md#ou-determinantal-phase-recovery-derivation)
+在平稳标量行列式模型中，二点读数给出核的模方。三个探针中的两个靠拢时，得到的曲率又约束核的相位。设各候选分布的各阶绝对矩均有限。局部读数给出各阶中心矩，所有阶共用一次反射选择。若该矩列唯一确定分布，则中心化分布也确定到同一次反射。恢复原分布的均值还需要一项独立的位置读数。三频带构造给出了需要更多探针的例子。[相位恢复、三频带反例与探针间距](appendix-d-agreement-counts-and-height-reuse.md#ou-determinantal-phase-recovery-derivation)
 
 ## 欧拉因子与零点高度截断
 
