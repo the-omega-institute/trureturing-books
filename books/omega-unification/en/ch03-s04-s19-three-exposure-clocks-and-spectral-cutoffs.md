@@ -105,6 +105,8 @@ For $j=1,2$, the smooth tail integral with factor $\cos(jh x)$ is $O(\log H/(hH^
 
 At the exact choice $Hh=L/(\pi\log2)$ the leading coefficients cancel. Keeping $\log H=L+\log L-\log(\pi\log2)$ in the rejected mass then gives $L^2\rho_H/\log L\to\log2$. Thus the critical setting is eventually acute. The acquisition time and the terminal phase law before filtering are common to these comparisons. The angle measures the effect of admitting different zero heights.
 
+When each route can fit its own origin law, the sign of the difference between two calibrated readings can still distinguish the routes. The required cutoff depends on the margin guaranteed before gain. [Height bound and construction for two readings](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height)
+
 How many cutoff settings determine the clock-rate distribution? An exact scan of $C(\lambda)=\mathbb E[UK(\lambda U)]$ on any open interval gives the cosine transform of the rate through its derivative and hence identifies the bounded positive rate law. At any finite set of prescribed cutoffs, distinct mean-one rate laws can still agree. [Inverse calculation and four-rate example](appendix-c.md#sec-ou-cutoff-rate-inversion)
 
 ## Shared and independently redrawn ordinates {#cutoff-shared-ordinate}
