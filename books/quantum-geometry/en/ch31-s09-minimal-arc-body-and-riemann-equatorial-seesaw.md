@@ -226,7 +226,7 @@ Let $\eta_n$ be the least uniform lag-error budget that permits a real symmetric
 
 ### Noise confined to the final Cayley lag {#sec-ch31-9-cayley-final-lag}
 
-`ARGUED` Under the same classical RH input, let $T_n=(m_{j-k})_{0\le j,k<n}$, with $n\ge2$. Suppose the first $n-1$ lags are exact and only the final real lag may change by $\delta$. Set $A=(T_n^{-1})_{00}=(T_n^{-1})_{n-1,n-1}$ and $B=(T_n^{-1})_{0,n-1}$. The two inverse diagonal entries agree because reversal commutes with $T_n$. Its inverse is positive definite, so $A>|B|$.
+`ARGUED` Using the same critical-line location, let $T_n=(m_{j-k})_{0\le j,k<n}$, with $n\ge2$. Suppose the first $n-1$ lags are exact and only the final real lag may change by $\delta$. Set $A=(T_n^{-1})_{00}=(T_n^{-1})_{n-1,n-1}$ and $B=(T_n^{-1})_{0,n-1}$. The two inverse diagonal entries agree because reversal commutes with $T_n$. Its inverse is positive definite, so $A>|B|$.
 
 The corner update is $\delta(e_0e_{n-1}^{\mathsf T}+e_{n-1}e_0^{\mathsf T})$. Congruence by $T_n^{-1/2}$ takes the unperturbed block to the identity. The update with unit coefficient has eigenvalues $A+B$ and $B-A$ on $T_n^{-1/2}(e_0+e_{n-1})$ and $T_n^{-1/2}(e_0-e_{n-1})$, respectively. It is zero on their orthogonal complement. Thus strict positive definiteness holds exactly for
 $$
@@ -242,7 +242,7 @@ Thus the same first two logarithmic terms govern the error budget even when all 
 
 ### The exact weighted Cayley lag-error budget {#sec-ch31-9-cayley-weighted-lag-budget}
 
-`ARGUED` Under the same classical RH input, use the fourth-weight Cayley moments. Every node $z_\rho=(\rho-1)/\rho$ lies in the open right half-plane. Indeed, at $s=1/2+it$ with $|t|\le1/2$, the alternating Dirichlet eta series gives $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$. The cosine is nonnegative through $x=e^\pi$, the real contribution from $[1,2]$ exceeds $(7/4)(1-1/\sqrt2)>1/2$, and the absolute tail is at most $2e^{-\pi/2}<1/2$. Thus no critical-line zero has $|t|\le1/2$. On the critical line $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$, positive for every zero ordinate.
+`ARGUED` Using the same critical-line location, use the fourth-weight Cayley moments. Every node $z_\rho=(\rho-1)/\rho$ lies in the open right half-plane. Indeed, at $s=1/2+it$ with $|t|\le1/2$, the alternating Dirichlet eta series gives $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$. The cosine is nonnegative through $x=e^\pi$, the real contribution from $[1,2]$ exceeds $(7/4)(1-1/\sqrt2)>1/2$, and the absolute tail is at most $2e^{-\pi/2}<1/2$. Thus no critical-line zero has $|t|\le1/2$. On the critical line $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$, positive for every zero ordinate.
 
 Let $T_n=(m_{j-k})_{0\le j,k<n}$ and $D=\operatorname{diag}(1,-1,\ldots,(-1)^{n-1})$. Put $S=DT_nD$. For the real monic orthogonal polynomials of the positive conjugation-symmetric node measure, a root $a$ of $P_j=(z-a)Q$ satisfies $a=\int z|Q|^2\,d\mu/\int|Q|^2\,d\mu$ by orthogonality to $Q$. It has positive real part. Each real root and each conjugate pair then contributes a factor with strict alternating coefficient signs. If $C$ lists the normalized orthogonal polynomial coefficients in ascending order, $CT_nC^\top=I$ and $T_n^{-1}=C^\top C$. Nonzero products contributing to entry $(i,k)$ have sign $(-1)^{i+k}$ and the last row contributes at every entry. Hence $S^{-1}$ is strictly positive entrywise.
 
@@ -282,7 +282,7 @@ Measure optical distance by the maximum of the two Euclidean chords. In the Clif
 
 ### Entrywise lag errors and the least Cayley eigenvalue {#sec-ch31-9-cayley-lag-eigenvalue-ratio}
 
-`ARGUED` Under the same classical RH input, write $\mu_n$ for the least eigenvalue of $T_n$ and $\eta_n=1/K_n(-1,-1)$ for its uniform real-lag budget. Then
+`ARGUED` Using the same critical-line location, write $\mu_n$ for the least eigenvalue of $T_n$ and $\eta_n=1/K_n(-1,-1)$ for its uniform real-lag budget. Then
 
 $$
 \frac{\mu_n}{\eta_n}\sim\sqrt{\pi n}.

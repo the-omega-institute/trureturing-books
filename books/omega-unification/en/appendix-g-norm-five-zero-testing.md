@@ -35,7 +35,7 @@ $$
 
 Conditionally on $J=j$, the number $S$ of positive signs has law $\operatorname{Bin}(j,b_i)$. This count formula includes $p=0$, $K=0$, and equal finite biases $\theta_{0,T}=\theta_{1,T}$, each giving risk $1/2$. Zero-probability counts are handled by their masses, without undefined log likelihoods.
 
-For the asymptotic assertion assume the same [classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and [C.1 estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) as above. Allow common geometry to vary with $T$, giving $p_T$, while $a$ stays fixed. For fixed prime powers $q_i>1$, take $x_{i,T}=q_i\exp(u_{i,T}/T)$ with $u_{i,T}\to u_i$. Then
+For the asymptotic assertion combine the critical-line location from [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) with the [C.1 estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) as above. Allow common geometry to vary with $T$, giving $p_T$, while $a$ stays fixed. For fixed prime powers $q_i>1$, take $x_{i,T}=q_i\exp(u_{i,T}/T)$ with $u_{i,T}\to u_i$. Then
 
 $$
 \theta_{i,T}\log T\longrightarrow\beta_i
@@ -189,7 +189,7 @@ $$
 
 This includes zero weights, $p=0$, $K=0$, and equal conditional biases. Erased bin labels carry no hypothesis information; conditional on erasure they have the common probabilities $\pi_j$.
 
-Assume the same RH and [C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). For fixed prime powers $q_i$, take $x_{i,T}=q_i\exp(u_{i,T}/T)$ with $u_{i,T}\to u_i$, and put $A_i=a\Lambda(q_i)/\sqrt{q_i}$. A candidate with a fixed non-prime-power base has $A_i=0$ instead. In that case its $u_i$ may be set to zero. Then
+Use the same critical-line location and [C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). For fixed prime powers $q_i$, take $x_{i,T}=q_i\exp(u_{i,T}/T)$ with $u_{i,T}\to u_i$, and put $A_i=a\Lambda(q_i)/\sqrt{q_i}$. A candidate with a fixed non-prime-power base has $A_i=0$ instead. In that case its $u_i$ may be set to zero. Then
 
 $$
 \log T\,\theta_{i,j}\longrightarrow
@@ -319,7 +319,7 @@ The bit encoder uses both known candidate curves and the phase roster. Unlike a 
 
 ## Poisson risks under rare retention and the finite-alphabet gap {#ou-general-axis-zero-poisson-risks}
 
-`MODEL / ARGUED` **Theorem.** Fix prime powers $q_0,q_1>1$ over different primes, take $x_{i,T}=q_i$ and fix $a\in(0,1]$. Keep this page's registered exact first axis, common geometry, ambient adversarial companion radius, and fresh independent sampling with replacement. Geometry may vary with $T$, but the two hypotheses in a row share the depth, frame and noise bound, without an additional shared unknown nuisance parameter. Assume the [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and [C.1's fixed-real-$x$ estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff), and suppose
+`MODEL / ARGUED` **Theorem.** Fix prime powers $q_0,q_1>1$ over different primes, take $x_{i,T}=q_i$ and fix $a\in(0,1]$. Keep this page's registered exact first axis, common geometry, ambient adversarial companion radius, and fresh independent sampling with replacement. Geometry may vary with $T$, but the two hypotheses in a row share the depth, frame and noise bound, without an additional shared unknown nuisance parameter. Combine the critical-line location from [the frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) with [C.1's fixed-real-$x$ estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). Suppose
 
 $$
 p_T\longrightarrow0,\qquad K_Tp_T\longrightarrow\lambda\in[0,\infty).
