@@ -165,6 +165,20 @@ $$
 **`Chair44`（`7 + 1 = 8`）组合骨架、`64 = 56 + 8` 密度矩阵与幺模非周期生时核实验卡（`chair44-density-matrix-and-unimodular-clock`）。** 三维舞台聚焦第三图层「`Chair44 与 8×8 密度场`」：$4\times 4\times 4$ `Superchair44` 外围 $56$ 枚青色相干子块环抱沿 `[1:1:1]` 嵌入的 $8$ 枚紫色对角角槽子块，联动左侧 $8\times 8 = 64$ 有理密度柱阵 $\boldsymbol{\rho}_\eta$（品红色虚柱标示被剥离的非对角退相干份额）与 $\mathbf{M} = \bigl(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\bigr)$ 幺模推进比 `[7:1] → [55:8] → [433:63]`；拖动舞台琥珀色手柄在默认 $\eta = 1/2$ 处直读 $\mathcal{P} = 11/32,\; S_\Omega = 21/32,\; \operatorname{Tr}\boldsymbol{\rho}_\eta = 1$（绿色 `LEAN ✓` 锚定 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) 与 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）。
 :::
 
+**折半以后，地址的等概率还能代表弧长吗？** 把母胞中的射线写成 $x+y+z=1$ 的非负三元组。在镜面 $x=y$ 上用 $t=z\in[0,1]$ 定位。采用逐位成对的行列地址，一个对角帧 $(i,i)$ 依次给出三个二位字，每个字为中心 $00$ 或第三角 $11$。中心把 $(x,y,z)$ 送到 $(y+z,x+z,x+y)$，第三角把它送到 $(x,y,x+y+z)$。除以坐标和，镜面上的两个映射便是 $f_0(t)=(1-t)/2$ 和 $f_1(t)=1/(2-t)$。帧尾交换 $x,y$ 固定这条镜面上的每一点。按矩阵右乘，新字作用在复合的最内侧。首层两格各占区间的一半；若先走右格，下一层的分点在 $f_1(1/2)=2/3$，把 $[1/2,1]$ 分成 $1:2$。[逐胞列标与采样约定](https://github.com/the-omega-institute/trureturing-books/issues/7349#issuecomment-7410661532)
+
+::: {.example #ex-ch39-klein64-mirror-law title="公平地址在镜面上的极限分布（手工推导）"}
+独立地以相等概率选择 $f_0,f_1$，每个前缀将 $[0,1]$ 映成一个闭区间。这些嵌套区间几乎必然确定唯一一点。其分布在一个 Hausdorff 维数至多为 $1/(1-\log_2\kappa)<0.997024$ 的集合上取概率一，其中 $\kappa=1-[1-(\sqrt2+\sqrt3)/\sqrt{10}]/\sqrt6$。特别地，该分布关于长度测度奇异。 [推导原文](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7411257602) · [形式化请求 #1449](https://github.com/the-omega-institute/trureturing-requests/issues/1449)
+
+将已有复合写作 $F(t)=(at+b)/(ct+d)$，取正的端点分母 $D=d, E=c+d$，记 $v=E/D$。子区间以 $F(1/2)$ 为共端点。由分式相减，两个子区间分别占父区间长度的 $p=v/(1+v)$ 与 $1-p$。在内侧复合 $f_0,f_1$ 得到的新分母对分别为 $(D+E,2D)$ 和 $(D+E,E)$。因此新比值是 $v_0=2/(1+v)$ 与 $v_1=v/(1+v)$。初值 $v=1$，逐层都有 $0<v\le2$。
+
+一个公平位给出的长度比乘 2 再开方，其期望 $H(v)=(\sqrt p+\sqrt{1-p})/\sqrt2\le1$。走右格后 $v_1\le2/3$，下次左格占比至多 $2/5$，故 $H(v_1)\le(\sqrt2+\sqrt3)/\sqrt{10}$。又因 $1-p\ge1/3$，连续两位的期望因子满足
+$$\sqrt{p/2}\,H(v_0)+\sqrt{(1-p)/2}\,H(v_1)\le\kappa<1.$$
+记 $I_{2m}$ 为随机前 $2m$ 位给出的区间。迭代条件期望，得 $\mathbb E\sqrt{4^m |I_{2m}|}\le\kappa^m$。任取 $\kappa<\eta<1$，长度超过 $4^{-m}\eta^{2m}$ 的概率至多 $(\kappa/\eta)^m$。因其和有限，几乎每条路径都从某一层起满足此长度界，嵌套闭区间遂缩为一点。固定起始层后，任一更深的第 $2m$ 层至多用 $4^m$ 个这样的小区间覆盖这些点。若 $s>1/(1-\log_2\eta)$，则 $4^m(4^{-m}\eta^{2m})^s\to0$。对起始层取可数并，再沿可数序列令 $\eta\downarrow\kappa$ 并取满测度集的交，即得维数界。
+:::
+
+在等幅 Klein64 模型中，若累计相干保留率 $r_n$ 是给定的，且每帧独立按 $|R_{ij}|^2/\operatorname{tr}(R^2)$ 选胞，第 $n$ 帧选到非对角胞的概率为 $7r_n^2/(1+7r_n^2)$。若 $\sum_n r_n^2<\infty$，并集界保证几乎必然只有有限个非对角帧。先抽每帧属于哪一类，再抽类内地址；对角类的八个地址等概率，因此给定最后一个非对角帧及其前缀后，尾部仍由独立公平位组成。中心使横向坐标 $|x-y|$ 减半，第三角与帧尾翻面都不增大它。公平尾部几乎必然含无限多个中心，故整胞与镜面段收敛于同一点。每个有限前缀归一化后在闭镜面段上光滑且 Lipschitz，对其像施用上述维数界，再对可数种前缀取并，得到球面上一个一维 Hausdorff 测度为零的满概率集。[嵌套标架与非对角尾概率](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7411169776)
+
 ---
 
 ## 39.11.3 三大闭合动力学方程、九层全规格蓝图总表与第三十九章压轴交棒 {#sec-ch39-11-3}
