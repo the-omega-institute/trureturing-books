@@ -3450,6 +3450,286 @@ def calibrate_split_rotors():
     print('worst absolute slope error per unit mean error',2/H)
     print('prime contrast ratio T/W',3*cycle/slope)
 
+def signed_quadrature(g):
+    z=2*g/(1+g*g)
+    v=(g*g-1)/(1+g*g)
+    return 4*z*v*(z*z-v*v)
+
+def certify_quadrature():
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        L=G.log()
+        assert L<arb(1)/4
+        mean=acb.integral(lambda g,analytic:signed_quadrature(g),1,G).real/(G-1)
+        end=signed_quadrature(G)-mean
+        gap=mean-G*end
+        assert gap>0 and end>0
+        cutoff=int((4*(1+G)/gap).ceil().unique_fmpz())+1
+        lip=G*L*(end+signed_quadrature(G))
+        def response(s):
+            def integrand(t,analytic):
+                z=1/t.cosh()
+                v=t.tanh()
+                return (s*t).exp()*4*z*(1-8*(z*v)**2)
+            return (s*L).exp()*end+mean-acb.integral(integrand,0,L)
+        def cover(x1,x2,y1,y2,depth):
+            x=(x1+x2)/2
+            y=(y1+y2)/2
+            radius=(arb(x2-x1)**2+arb(y2-y1)**2).sqrt()/2
+            lo=abs(response(acb(x,y)))-lip*radius
+            if lo>0:
+                return 1,lo.lower(),depth
+            assert depth<22,(x1,x2,y1,y2)
+            if x2-x1 >= y2-y1:
+                left,right=cover(x1,x,y1,y2,depth+1),cover(x,x2,y1,y2,depth+1)
+            else:
+                left,right=cover(x1,x2,y1,y,depth+1),cover(x1,x2,y,y2,depth+1)
+            return left[0]+right[0],min(left[1],right[1]),max(left[2],right[2])
+        boxes=[cover(.5,1.,float(a),float(min(a+2,cutoff)),0) for a in range(12,cutoff,2)]
+        assert boxes and min(o[1] for o in boxes)>0
+        print('imaginary-quadrature gap',gap.str(14),'cutoff',cutoff,'boxes',sum(o[0] for o in boxes),
+              'minimum lower',min(o[1] for o in boxes).str(14),'max depth',max(o[2] for o in boxes),flush=True)
+        return mean
+
+def rational_phase(g):
+    z=2*g/(1+g*g);v=(g*g-1)/(1+g*g)
+    def square(pair):
+        a,b=pair
+        return a*a-b*b,2*a*b
+    return square(square((z,v)))
+
+def power(pair,n):
+    a,b=pair
+    x,y=Fraction(1),Fraction(0)
+    for _ in range(n):
+        x,y=a*x-b*y,b*x+a*y
+    return x,y
+
+def certify_acceptance_kernel():
+    import math
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096; L=G.log()
+        zg=2*G/(1+G*G);vg=(G*G-1)/(1+G*G)
+        C=zg*zg-vg*vg;S=2*zg*vg
+        def angle_data(z,v):
+            return 1-8*(z*v)**2,4*z*v*(z*z-v*v)
+        def accept(g):
+            z=2*g/(1+g*g);v=(g*g-1)/(1+g*g)
+            cp,sp=angle_data(z,v)
+            return (1+C*cp+S*sp)/3
+        mean=acb.integral(lambda g,a:accept(g),1,G).real/(G-1)
+        endpoint=(1+C)/3-mean
+        assert endpoint<0 and 0<L<arb(1)/4 and C>arb(4)/5
+        spread=(1-C)/3
+        gap=(G.sqrt()-1)*abs(endpoint)
+        deriv0=4*S/3; absolute_end=deriv0*zg
+        cutoff=int(((deriv0+G*absolute_end+G*(deriv0+absolute_end))/gap).ceil().unique_fmpz())+1
+        lip=G*L*(abs(endpoint)+2*spread)
+        # For low frequencies remove the exact zero analytically before enclosing the strip.
+        degree=20
+        coef=[acb.integral(lambda g,a:(accept(g)-mean)*g.log()**(j+1),1,G).real/math.factorial(j+1) for j in range(degree+1)]
+        abs_w=arb(13)
+        remainder=(G-1)*spread*L*(abs_w*L)**(degree+1)*(abs_w*L).exp()/math.factorial(degree+2)
+        def low_bound(a,b,c,d):
+            w=acb(arb((a+b)/2,(b-a)/2)-1,arb((c+d)/2,(d-c)/2))
+            val=acb(coef[-1])
+            for x in reversed(coef[:-1]):
+                val=val*w+x
+            return abs(val)-remainder
+        def middle_bound(a,b,c,d):
+            w=acb((a+b)/2,(c+d)/2)
+            def fun(t,analytic):
+                z,v=1/t.cosh(),t.tanh()
+                cp,sp=angle_data(z,v)
+                return (t*w).exp()*4*z*(S*cp-C*sp)/3
+            value=((L*w).exp()-1)*endpoint-acb.integral(fun,0,L)
+            radius=(arb(b-a)**2+arb(d-c)**2).sqrt()/2
+            return abs(value)-lip*radius
+        def box(a,b,c,d,depth,bound):
+            lo=bound(a,b,c,d)
+            if lo>0:return 1,lo.lower(),depth
+            assert depth<23,(a,b,c,d)
+            if b-a>d-c:
+                m=(a+b)/2
+                left,right=box(a,m,c,d,depth+1,bound),box(m,b,c,d,depth+1,bound)
+            else:
+                m=(c+d)/2
+                left,right=box(a,b,c,m,depth+1,bound),box(a,b,m,d,depth+1,bound)
+            return left[0]+right[0],min(left[1],right[1]),max(left[2],right[2])
+        low=box(.5,1.,0.,12.,0,low_bound)
+        print('low J boxes',low[0],'minimum',low[1].str(14),'depth',low[2],'Taylor remainder',remainder.str(12),flush=True)
+        boxes=[box(.5,1.,float(y),float(min(y+2,cutoff)),0,middle_bound) for y in range(12,cutoff,2)]
+        print('acceptance gap',gap.str(14),'high cutoff',cutoff,'middle boxes',sum(b[0] for b in boxes),
+              'minimum',min(b[1] for b in boxes).str(14),'max depth',max(b[2] for b in boxes),flush=True)
+        return mean
+
+def verify_program_rates():
+    from math import comb
+    for m in range(1,13):
+        masses=[Fraction(comb(m,j),2**m) for j in range(m+1)]
+        rate=sum(min(a,b) for a,b in zip(masses,masses[1:]))
+        assert rate==1-max(masses)
+        if m<=4:
+            print('identical programs, uniform success',m,rate)
+    for depth in range(1,9):
+        failed=0
+        for k in range(depth):
+            assert failed+2**k==1
+            failed-=2**k
+        assert failed==1-2**depth
+    print('binary-power program all-failure exponent at depth 8',failed)
+
+def verify_program_counters():
+    """Check mark selection, inversion from paired flags and the exact success instrument."""
+    from flint import acb
+    with ctx.workprec(144):
+        G = (arb(16385)/16384)**4096
+        def rotor(g):
+            return (2*g+acb(0,1)*(g*g-1))/(1+g*g)
+        center = rotor(acb(G))**2
+        shift = acb(arb(12)/13,arb(5)/13)
+        minimum = (1+center.real)/3
+        paired_minimum = (1+(center*shift).real)/3
+        assert arb('0.62667890') < minimum < arb('0.62667892')
+        assert arb('0.54322852') < paired_minimum < arb('0.54322854')
+        print('single and shifted guarantees',minimum.str(15),paired_minimum.str(15))
+        # The two rows are normalized and supported on disjoint signal sectors.
+        assert (abs(center)**2-1).contains(0)
+        for mark in (1,arb(5)/4,G):
+            y = rotor(acb(mark))**4
+            ket0 = 2+2*y/center
+            ket1 = 2*y+2*y*y/center
+            assert (ket1-y*ket0).contains(0)
+            assert (abs(ket0)**2/24-(1+(y/center).real)/3).contains(0)
+        flat = [acb.integral(lambda g,analytic:rotor(g)**(4*q),1,G)/(G-1) for q in (1,2)]
+        for X in (4096,65536):
+            mass,success = arb(0),arb(0)
+            first,second,retained = acb(0),acb(0),acb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                y = rotor(acb(arb(k)/X))**4
+                weight = k*w
+                p = (1+(y/center).real)/3
+                mass += weight
+                success += weight*p
+                first += weight*y
+                second += weight*y*y
+                retained += weight*p*y
+            for label,(a,b) in (('prime',(first/mass,second/mass)),('smooth',flat)):
+                rate = (1+(a/center).real)/3
+                biased = (a+(b/center+center)/2)/(3*rate)
+                if label == 'prime':
+                    assert (rate-success/mass).contains(0) and (biased-retained/success).contains(0)
+                plus = (1+(a/(center*shift)).real)/3
+                minus = (1+(a*shift/center).real)/3
+                recovered = acb((3*(plus+minus)-2)/(2*shift.real),3*(plus-minus)/(2*shift.imag))*center
+                assert (recovered-a).contains(0)
+                print('program flags',X,label,'rate',rate.str(15),'postselected real',biased.real.str(15),
+                      'raw real',a.real.str(15),'shifted',plus.str(15),minus.str(15))
+
+
+def certify_handoff():
+    with ctx.workprec(192):
+        G=(arb(16385)/16384)**4096
+        A=4*(2*G.atan()-arb.pi()/2)
+        assert 2*arb.pi()/7 < A < 2*arb.pi()/6
+        gstar=(arb.pi()/4+arb.pi()/28).tan()
+        assert 1 < gstar < G
+        print('aggregate phase aperture',A.str(17),'sevenfold alias center',gstar.str(17))
+        for lev in (4,8,12):
+            unit=10**lev
+            num=int((unit*gstar).floor().unique_fmpz())
+            u,v=rational_phase(Fraction(num,unit))
+            r,s=power((u,v),7)
+            def to_ball(x):
+                return arb(x.numerator)/x.denominator
+            inc=to_ball((1-u)**2+v*v).sqrt()
+            outc=to_ball((1-r)**2+s*s).sqrt()
+            print('mark',Fraction(num,unit),'input/output chord',inc.str(12),outc.str(12))
+    assert Fraction(1,32)**2/2==Fraction(1,2048)
+    print('selected-pair and raw-forward two-frame aligned success',Fraction(1,2),Fraction(1,2048))
+
+def verify_prime_fusion():
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        def phase(g):
+            z=2*g/(1+g*g)
+            v=(g*g-1)/(1+g*g)
+            return (z+acb(0,1)*v)**4
+        mean=acb.integral(lambda g,analytic:phase(g),1,G)/(G-1)
+        assert 0<abs(mean)<arb(63)/64
+        print('uniform phase visibility modulus',abs(mean).str(16))
+        for X in (4096,65536):
+            mass=arb(0)
+            total=acb(0)
+            repeated=acb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                value=phase(arb(k)/X)
+                mass+=k*w
+                total+=k*w*value
+                repeated+=k*w*value**2
+            mu=total/mass
+            print(X,'prime modulus',abs(mu).str(14),'independent two-frame real',(mu**2).real.str(14),
+                  'repeated mark real',(repeated/mass).real.str(14),'real covariance',(repeated/mass-mu**2).real.str(14))
+            for J in (2,7):
+                assert ((mu**J-mean**J)-(mu-mean)*sum(mu**j*mean**(J-1-j) for j in range(J))).contains(0)
+                print('fixed-depth complex discrepancy',X,J,abs(mu**J-mean**J).str(14))
+
+def verify_phase_origin(designs):
+    """Compare a shared Z phase with independent origins for the two triples."""
+    from flint import fmpz_mat
+
+    def weight(i):
+        return bin(i).count('1')
+
+    forward,reverse = designs[-1]
+    delta = forward - reverse
+    scale = 262144
+    common = [weight(i) for i in range(64)]
+    triples = [(weight(i>>3),weight(i&7)) for i in range(64)]
+    for groups,rank,linear in ((common,26,{32:2,16:4}),(triples,50,{16:2,8:12})):
+        def project(m):
+            return fmpz_mat([[m[i,j] if groups[i] == groups[j] else 0 for j in range(64)] for i in range(64)])
+        A,B = project(forward),project(reverse)
+        assert A.rank() == B.rank() == (A+B).rank() == rank
+        factors = (project(delta)/256).charpoly().factor()[1]
+        nonzero = {tuple(map(int,poly.coeffs())):n for poly,n in factors if int(poly[0])}
+        expected = {(-128,0,1):2}
+        for val,n in linear.items():
+            expected.update({(-val,1):n,(val,1):n})
+        assert nonzero == expected
+        print('uniform phase sectors',rank,'accuracy 9/16+sqrt(2)/128')
+    a,b = int('110000',2),int('000110',2)
+    assert common[a] == common[b] == 2 and triples[a] == (2,0) and triples[b] == (0,2)
+    assert Fraction(int(forward[a,b]),scale) == Fraction(1,64)
+    assert Fraction(int(reverse[a,b]),scale) == Fraction(1,128)
+    for matrix,hit in ((forward,Fraction(1,32)),(reverse,Fraction(1,64))):
+        assert all(Fraction(int(matrix[i,j]),scale) == hit/2 for i in (a,b) for j in (a,b))
+    print('two-word hit probabilities forward/reverse 1/32, 1/64; conditional plus (1+Re(s^4))/2')
+    z,v = Fraction(3,5),Fraction(4,5)
+    assert (2*z*z-1)**2 == Fraction(49,625)
+    assert 1-8*(z*v)**2 == 2*(2*z*z-1)**2-1 == Fraction(-527,625)
+    print('paired simultaneous reference contrast coefficient',2*Fraction(1,128)*Fraction(1,64))
+    mean_imag = certify_quadrature()
+    with ctx.workprec(144):
+        from flint import acb
+        G = (arb(16385)/16384)**4096
+        def real_response(g):
+            return (1-8*(2*g*(g*g-1)/(1+g*g)**2)**2)/64
+        real_flat = acb.integral(lambda g,analytic: real_response(g),1,G).real/(G-1)
+        for X in (4096,65536):
+            mass,real_total,imag_total = arb(0),arb(0),arb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                g = arb(k)/X
+                mass += k*w
+                real_total += k*w*real_response(g)
+                imag_total += k*w*signed_quadrature(g)/64
+            print('relative-phase contrast',X,'real prime/flat',(real_total/mass).str(16),real_flat.str(16),
+                  'imaginary prime/flat',(imag_total/mass).str(16),(mean_imag/64).str(16))
+
+
 def verify_dephased_observer(designs, spectral_blocks):
     """Apply local Z dephasing and verify fixed joint decisions on each visibility interval."""
     from flint import fmpz_mat
@@ -3624,6 +3904,12 @@ def verify_split_rotors():
         print('unreported fair choice of L or R',hidden.str(18))
     calibrate_split_rotors()
     verify_dephased_observer(designs_and_densities, spectral_blocks)
+    verify_phase_origin(designs_and_densities)
+    certify_handoff()
+    verify_prime_fusion()
+    verify_program_rates()
+    verify_program_counters()
+    certify_acceptance_kernel()
 
 
 def verify_native_compass():

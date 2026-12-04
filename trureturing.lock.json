@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3a6f7f0177fd104b4092f977f3c7b294699b7a38",
-  "pinned_at": "2026-12-04T03:45:06Z",
+  "commit": "e957e5d9b71cc7003e7d15f482b06f9dcad9843b",
+  "pinned_at": "2026-12-04T04:45:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15488,6 +15488,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockUnboundedCover.result": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockUnboundedCover",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockUnboundedCover.result",
+      "kind": "theorem",
+      "statement_id": "sha256:edf5cdde37ad2f3f63f1cfb10b05c5f127413740937361d0e10781850bfa5dd3",
+      "line": 586,
+      "signature": "public theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.exists_three_clock_scan": {
       "module": "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget",
       "name": "D5.S3.Geometry.ProbabilityTransport.WindowAdaptiveBudget.exists_three_clock_scan",
@@ -15682,6 +15695,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/CentralOctantHamiltonLaw.integerBoundary_eq": {
+      "module": "D5/S3/Geometry/UnitQuaternions/CentralOctantHamiltonLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.CentralOctantHamiltonLaw.integerBoundary_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:98f65a8f0e5e7a63a9a87a7589643f1561020e90de23facc3b3a5f54aa06c34c",
+      "line": 215,
+      "signature": "theorem integerBoundary_eq (n : ℕ) : integerBoundary n = (2 * (1 + gramOffset n)) • representative n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/CentralOctantHamiltonLaw.phaseSq_integerBoundary": {
+      "module": "D5/S3/Geometry/UnitQuaternions/CentralOctantHamiltonLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.CentralOctantHamiltonLaw.phaseSq_integerBoundary",
+      "kind": "theorem",
+      "statement_id": "sha256:98f65a8f0e5e7a63a9a87a7589643f1561020e90de23facc3b3a5f54aa06c34c",
+      "line": 288,
+      "signature": "theorem phaseSq_integerBoundary (n : ℕ) : let h : ℚ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
       "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",
@@ -15780,6 +15819,45 @@
       "statement_id": "sha256:fc122f35f7f6c8ba1c5a6652ddd25df1b3c3dd56356ef5fcc56d97630eaaccd7",
       "line": 104,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_common_shortestBoundary_field": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin",
+      "name": "D5.S3.Geometry.UnitQuaternions.OrientedShortestEdgeSpin.frame_common_shortestBoundary_field",
+      "kind": "theorem",
+      "statement_id": "sha256:e143f083eb32d1bc8312d5f3109001157263f4c657389117ac2c277dda787115",
+      "line": 373,
+      "signature": "theorem frame_common_shortestBoundary_field : (∀ F : IntermediateField ℚ ℝ, sixPrimeField ≤ F ↔ ∀ t ∈ frame, HasProjectiveCoefficients F (frameShortestBoundary t)) ∧ Module.finrank ℚ sixPrimeField = 64",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin",
+      "name": "D5.S3.Geometry.UnitQuaternions.OrientedShortestEdgeSpin.frame_shortestBoundary_field_histogram",
+      "kind": "theorem",
+      "statement_id": "sha256:e143f083eb32d1bc8312d5f3109001157263f4c657389117ac2c277dda787115",
+      "line": 362,
+      "signature": "theorem frame_shortestBoundary_field_histogram : (∀ t ∈ frame, ∀ F : IntermediateField ℚ ℝ, faceField t ≤ F ↔ HasProjectiveCoefficients F (frameShortestBoundary t)) ∧ frame.length = 64 ∧ ([1, 2, 4].map fun d => (frame.filter fun t => Module.finrank ℚ (faceField t) == d).length) = [1, 21, 42]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin.shortestSpin_spec": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OrientedShortestEdgeSpin",
+      "name": "D5.S3.Geometry.UnitQuaternions.OrientedShortestEdgeSpin.shortestSpin_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:e143f083eb32d1bc8312d5f3109001157263f4c657389117ac2c277dda787115",
+      "line": 206,
+      "signature": "theorem shortestSpin_spec {p q : Fin 3 → ℝ} (hp : p ≠ 0) (hq : q ≠ 0) (hpq : 0 ≤ p ⬝ᵥ q) : let u",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
