@@ -1,6 +1,6 @@
 # C.13 第一条红线的规范句子与纯有理证书 {#sec-ou-appc-red-line-one-rational}
 
-[@prob-ou-ch15-three-unclosed-red-lines] 的第一条红线要求在 `axioms = []` 的库里陈述并证明一条与经典黎曼猜想同强度的纯算术句子。[第 15.5.4 节](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound)给出了对任意素数秩成立的有理除数和界，[附录 C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision) 给出了 Robin 判官的预定成功索引。本节补上四件事：一条只含自然数的规范句子，它在经典栈里与黎曼猜想互推；它对全部狄利克雷 $L$ 函数的推广，连同推广所需的、对一切模一致的等差数列显式界；任意素数秩界的更小常数与一把不含常数的素数阶乘尺；有界素数秩时不含实数的 Robin 型句子及其有限证书。四者都是手工推导（`ARGUED`）加精确复算或区间复算（`CERT`），都还没有进入零公理库。
+[@prob-ou-ch15-three-unclosed-red-lines] 的第一条红线要求在 `axioms = []` 的库里陈述并证明一条与经典黎曼猜想同强度的纯算术句子。[第 15.5.4 节](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound)给出了对任意素数秩成立的有理除数和界，[附录 C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision) 给出了 Robin 判官的预定成功索引。本节补上四件事：一条只含自然数的规范句子，它在经典栈里与黎曼猜想互推，并有一个用素数乘积 $\prod_pp/(p-1)$ 写出的等价形式；它对全部狄利克雷 $L$ 函数的推广，连同推广所需的、对一切模一致的等差数列显式界；任意素数秩界的更小常数与一把不含常数的素数阶乘尺；有界素数秩时不含实数的 Robin 型句子及其有限证书。四者都是手工推导（`ARGUED`）加精确复算或区间复算（`CERT`），都还没有进入零公理库。
 
 ## C.13.1 只含自然数的规范句子 {#ou-red-line-one-canonical-sentence}
 
@@ -40,7 +40,55 @@ $$
 
 所以 $\sum_{j\le2E}E^j/j!>e^E/2\ge\operatorname{lcm}(1,\dots,m)$，即 $R_\psi(m)$。余下的 $1\le m<5000$ 是有限的整数检查。右端求和中 $j=E$ 的一项是 $E^E(2E)!/E!$，而由 $(1+1/E)^E\ge2$ 归纳得 $E!\cdot2^{E-1}\le E^E$，所以只要 $\operatorname{lcm}(1,\dots,m)\le2^{E(m)-1}$ 就有 $R_\psi(m)$。这一整数不等式对 $1\le m\le6000$ 逐个验证成立；$1\le m\le200$ 另按原式逐项判定，全部成立。
 
-在经典栈里临界线定理已经冻结，规范句子因此是定理，上面第二段就是它的证明。第一段说明它没有丢掉内容：在零公理库里证明这条句子，再搬回经典栈，就重新得到黎曼猜想。这条句子不涉及 Robin 不等式的锐常数 $e^\gamma$，逐点的 Robin 陈述仍由[附录 C.1 的判官](appendix-c.md#sec-ou-appc-robin-explicit-precision)承担；它也不涉及狄利克雷 $L$ 函数，后者由下一小节的句子承担。
+在经典栈里临界线定理已经冻结，规范句子因此是定理，上面第二段就是它的证明。第一段说明它没有丢掉内容：在零公理库里证明这条句子，再搬回经典栈，就重新得到黎曼猜想。这条句子不涉及 Robin 不等式的锐常数 $e^\gamma$，逐点的 Robin 陈述仍由[附录 C.1 的判官](appendix-c.md#sec-ou-appc-robin-explicit-precision)承担。
+
+**欧拉乘积形式。** 规范句子可以改用 [C.13.4](#ou-arbitrary-rank-sharper-constant) 估计的那个量来写；这样，C.13.4 只用有理数运算证明的界与红线要的界，是同一个量的两个右端。以下记号只在本小节余下部分使用。对实数 $y\ge1$ 记 $P(y)=\prod_{p\le y}\frac p{p-1}$（空积为 $1$），对整数 $K\ge1$ 记 $P_K=P(2^K-1)$，即 C.13.4 的 $\prod_{p<2^K}p/(p-1)$。对整数 $x\ge2$ 取 $q=2^{b(x)}$，记 $\ell(x)=m/q$，其中 $m$ 是满足 $x^q\le2^m$ 的最小整数；于是 $\log_2x\le\ell(x)<\log_2x+\frac1x$，且 $b(x)-1\le\ell(x)\le b(x)$。欧拉乘积形式是“对每个整数 $x\ge2$ 与每个满足 $2^K>x$ 的整数 $K$，$R_P(x,K)$ 成立”，其中
+
+$$
+R_P(x,K):\qquad \lfloor\sqrt x\rfloor\cdot\bigl\lvert\ell(x)\,P_K-K\,P(x)\bigr\rvert\ \le\ K\,b(x)^3 .
+$$
+
+两边都是有理数，通分后是自然数之间的比较。式中没有对数、指数与阶乘，也没有 Mertens 乘积定理里的常数 $e^\gamma$：$P(x)$ 与 $\log_2x$ 之间的比例由第二个深度 $K$ 上的同一个乘积给出。记 $D_P(x,K)=\lvert\ell(x)P_K-K\,P(x)\rvert/K$，$R_P(x,K)$ 就是 $D_P(x,K)\le b(x)^3/\lfloor\sqrt x\rfloor$，右端与 $K$ 无关。这条句子在经典栈里同样与黎曼猜想互推。
+
+**手工推导（`ARGUED`）加区间复算（`CERT`）。** 两个方向都经过 $A(y)=\sum_{p^k\le y}\frac1{k\,p^k}$。$\log P(y)-A(y)$ 是满足 $p\le y<p^k$ 的各项 $\frac1{k\,p^k}$ 之和。$p>\sqrt y$ 的素数各贡献不超过 $\frac1{2p(p-1)}$，而对整数 $n>\sqrt y$ 求和 $\frac1{n(n-1)}$ 得 $\frac1{\lfloor\sqrt y\rfloor}$；$p\le\sqrt y$ 的素数各贡献不超过 $\frac2{3y}$，这样的素数在 $y\ge81$ 时不超过 $\frac{\sqrt y}2$ 个。所以 $y\ge81$ 时
+
+$$
+0\ \le\ \log P(y)-A(y)\ \le\ \frac1{2\lfloor\sqrt y\rfloor}+\frac1{3\sqrt y}\ \le\ \frac1{\sqrt y}.
+$$
+
+$A$ 在素数幂 $n$ 处的跳跃是 $\Lambda(n)/(n\log n)$，$\psi$ 在同一处的跳跃是 $\Lambda(n)$。记 $\Delta_\psi(t)=\psi(t)-t$，并对常数 $c_0$ 记 $r(t)=A(t)-\log\log t-c_0$；$c_0$ 的值在两个方向里各自指定。分部求和给出，对 $y>y_0\ge2$，
+
+$$
+\begin{aligned}
+r(y)-r(y_0)&=\Bigl[\frac{\Delta_\psi(t)}{t\log t}\Bigr]_{y_0}^{y}+\int_{y_0}^{y}\Delta_\psi(t)\,\frac{\log t+1}{t^2\log^2t}\,dt,\\
+\Delta_\psi(y)-\Delta_\psi(y_0)&=\Bigl[t\log t\;r(t)\Bigr]_{y_0}^{y}-\int_{y_0}^{y}r(t)\,(\log t+1)\,dt .
+\end{aligned}
+$$
+
+*由黎曼猜想推出欧拉乘积形式。* 与上面一样，冻结的临界线定理与 Schoenfeld 型界给出 $\lvert\Delta_\psi(t)\rvert\le\frac78\sqrt t\log^2t$（$t\ge5000$）。第一式的被积函数于是不超过 $\frac78(\log t+1)\,t^{-3/2}$，积分收敛，可以取 $c_0$ 使 $r(y)\to0$，并且 $y\ge5000$ 时
+
+$$
+\lvert r(y)\rvert\le\frac78\cdot\frac{\log y}{\sqrt y}+\frac78\cdot\frac{2\log y+6}{\sqrt y},\qquad
+\bigl\lvert\log P(y)-\log\log y-c_0\bigr\rvert\le\epsilon(y)=\frac{21\log y+50}{8\sqrt y}.
+$$
+
+$\epsilon$ 递减，$\epsilon(5000)<\frac{41}{100}$。记 $a_\infty=e^{c_0}\log2$，上式就是：$y\ge5000$ 时 $P(y)/(a_\infty\log_2y)$ 落在 $e^{-\epsilon(y)}$ 与 $e^{\epsilon(y)}$ 之间。$P_K$ 等于 $y$ 从下方趋于 $2^K$ 时的 $P(y)$，所以 $K\ge13$ 时 $P_K/(a_\infty K)$ 落在 $e^{-\epsilon(2^K)}$ 与 $e^{\epsilon(2^K)}$ 之间。取 $K=22$ 直接算出 $P_{22}/22=1.23458\ldots$，由此 $\frac65<a_\infty<\frac{13}{10}$。设 $x\ge5000$、$2^K>x$，记 $v=\log_2x$ 与 $\epsilon=\epsilon(x)$。这时 $\epsilon(2^K)<\epsilon$，而 $0\le\ell(x)-v<\frac1x$，所以
+
+$$
+\Bigl\lvert\ell(x)\frac{P_K}K-P(x)\Bigr\rvert\ \le\ a_\infty\Bigl(v\,(e^{\epsilon}-e^{-\epsilon})+\frac{e^{\epsilon}}x\Bigr)\ \le\ a_\infty\Bigl(\frac{21}{10}v\,\epsilon+\frac8{5x}\Bigr),
+$$
+
+后一步用 $\epsilon\le\frac{41}{100}$。乘以 $\sqrt x$，代入 $\epsilon$ 与 $a_\infty<\frac{13}{10}$，并用 $x\ge5000$ 时 $\frac8{5\sqrt x}<\frac1{40}$，右端不超过 $\frac{13}{10}\bigl(\frac{21}{80}v(21\log2\cdot v+50)+\frac1{40}\bigr)<5v^2+18v$，而 $v>12$ 时 $5v^2+18v<v^3<b(x)^3$。所以 $x\ge5000$ 时 $R_P(x,K)$ 成立。余下 $2\le x<5000$。$K\le22$ 时逐对计算。$K\ge23$ 时 $P_K/K$ 落在 $\frac{P_{22}}{22}\,e^{-\epsilon(2^{22})-\epsilon(2^{23})}$ 与 $\frac{P_{22}}{22}\,e^{\epsilon(2^{22})+\epsilon(2^{23})}$ 之间，即 $(1.187,\,1.284)$ 之内；$D_P(x,K)=\bigl\lvert\ell(x)\frac{P_K}K-P(x)\bigr\rvert$ 是 $P_K/K$ 的凸函数，要比较的 $b(x)^3/\lfloor\sqrt x\rfloor$ 与 $K$ 无关，所以只需在区间两端核对。全部成立；$D_P(x,K)$ 与 $b(x)^3/\lfloor\sqrt x\rfloor$ 之比都小于 $0.116$，最大处在 $x=3$。
+
+*由欧拉乘积形式推出黎曼猜想。* 设句子成立。对满足 $2^K>x$、$2^{K'}>x$ 的两个深度各用一次 $R_P$，再用 $\ell(x)\ge1$，得 $\bigl\lvert\frac{P_K}K-\frac{P_{K'}}{K'}\bigr\rvert\le\frac{2\,b(x)^3}{\lfloor\sqrt x\rfloor}$。对整数 $n\ge2$ 取 $x=2^{n-1}$，则 $b(x)=n$，每一对 $K,K'\ge n$ 都合格，右端是 $2n^3/\lfloor2^{(n-1)/2}\rfloor$，随 $n$ 趋于零。所以 $P_K/K$ 是柯西列，记极限为 $a_\infty$。固定 $x$ 并令 $K$ 增大，得 $\lvert a_\infty\,\ell(x)-P(x)\rvert\le b(x)^3/\lfloor\sqrt x\rfloor$（$x\ge2$）。取 $x=2^{30}$，右端是 $31^3/2^{15}<1$，而 $P(x)\ge2$，故 $a_\infty>0$。对实数 $y\ge2$ 取 $x=\lfloor y\rfloor$，则 $P(y)=P(x)$，$\lvert\ell(x)-\log_2y\rvert\le\frac3x$，于是 $P(y)=a_\infty\log_2y+O(\log^3y/\sqrt y)$，$\log P(y)=\log\log y+\log\frac{a_\infty}{\log2}+O(\log^2y/\sqrt y)$。取 $c_0=\log\frac{a_\infty}{\log2}$，由 $\log P-A$ 的界得 $r(y)=O(\log^2y/\sqrt y)$，第二式给出 $\Delta_\psi(y)=O(\sqrt y\log^3y)$。若 $\zeta$ 有零点 $\rho$ 满足 $1/2<\operatorname{Re}\rho<1$，取 $\sigma=(1/2+\operatorname{Re}\rho)/2$；上面用过的冻结偏离定理给出任意大的 $u$ 使 $\psi(u)-u>u^\sigma$，而 $\sqrt u\log^3u$ 除以 $u^\sigma$ 趋于零，矛盾。右半临界带内因此没有零点，同一条 [`golden_right_half_strip_implies_rh`](lean:D5/S3/Weil/ZetaBridge/RightHalfStripRiemannReduction.golden_right_half_strip_implies_rh) 给出黎曼猜想。这一方向没有用到 $a_\infty$ 的数值，也没有用到 C.13.4。
+
+*同一个量的三级。* $D_P(x,K)$ 的三个右端对应三级结论。第一级是有界：对每个整数 $x\ge2$ 与每个 $2^K>x$，$D_P(x,K)<27$；它只用 C.13.4 的两条直线与比值不等式。比值不等式里 $1+\delta_*=\frac{173}{28}$，它给出：$K'>K\ge7$ 时 $\frac{P_{K'}}{K'}$ 与 $\frac{P_K}K$ 之差的绝对值小于 $\frac{P_K}K\cdot\frac{173}{28K-173}$；上侧用 $\frac{K^2}{(K-1)(K-\delta_*)}-1<\frac{173}{28K-173}$，下侧用 $\frac K{K+1}\bigl(1-\frac{\delta_*}{K+1}\bigr)\bigl(1-2^{-K}\bigr)>1-\frac{173}{28K-173}$，两者都是 $K$ 的有理函数的直接比较。记 $b=b(x)$，则 $P_{b-1}\le P(x)\le P_b$，$b-1\le\ell(x)\le b$，$K\ge b$。设 $b\ge14$。上侧以 $b-1$ 为参照深度，$\ell(x)\frac{P_K}K-P(x)\le b\,\frac{P_K}K-P_{b-1}$ 小于 $\bigl(\frac{6173}{5000}+\frac9{b-1}\bigr)\bigl(1+\frac{173\,b}{28b-201}\bigr)$。下侧以 $b$ 为参照深度，$K>b$ 时 $P(x)-\ell(x)\frac{P_K}K\le P_b-(b-1)\frac{P_K}K$ 小于 $\bigl(\frac{6173}{5000}+\frac9b\bigr)\bigl(1+\frac{173(b-1)}{28b-173}\bigr)$，$K=b$ 时它不超过 $P_b/b$，仍在这个界内。两个界都随 $b$ 递减，$b=14$ 时小于 $27$，$b\to\infty$ 时趋于 $\frac{6173}{5000}\cdot\frac{201}{28}<9$。$b\le13$ 时对 $K\le22$ 逐对计算，对 $K\ge23$ 用两条直线把 $P_K/K$ 夹在 $\frac{2469}{2000}-\frac8{23}$ 与 $\frac{6173}{5000}+\frac9{23}$ 之间，再在两端核对，得 $D_P<6$。
+
+第二级是趋于零：$x\to\infty$ 时 $D_P(x,K)\to0$，对 $K$ 一致。冻结的 [`MediumPNT`](lean:D5/S3/Weil/PrimeNumberTheorem/MediumPNT.MediumPNT) 给出常数 $c_\ast>0$ 使 $\Delta_\psi(t)=O\bigl(t\,e^{-c_\ast(\log t)^{1/10}}\bigr)$。代入第一式并换元 $w=\log t$，被积函数成为 $O\bigl(e^{-c_\ast w^{1/10}}(w+1)/w^2\bigr)$，而 $e^{-c_\ast w^{1/10}}=O(w^{-2})$，所以积分收敛，可以取 $c_0$ 使 $r(y)\to0$，并且边界项与尾部积分都是 $o(1/\log y)$。于是 $r(y)=o(1/\log y)$，$P(y)=a_\infty\log_2y+o(1)$，$P_K=a_\infty K+o(1)$；再用 $\ell(x)\le b(x)\le K$ 就得到 $D_P(x,K)\to0$。反过来，设 $x\to\infty$ 时 $D_P(x,K)\to0$ 对 $K$ 一致。上一段的柯西论证照样给出极限 $a_\infty>0$ 与 $P(y)=a_\infty\log_2y+o(1)$，于是 $r(y)=o(1/\log y)$，第二式给出 $\Delta_\psi(y)=o(y)$，即 $\psi(y)\sim y$。第二级因此与素数定理互推。
+
+第三级是 $R_P$ 本身，与黎曼猜想互推。第一级的证明只用有理数运算。第二级还没有这样的证明：比值不等式给出的是 $P_K-a_\infty K$ 有界，不是趋于零。第三级在零公理库里的证明就是第一条红线要的东西。[复算程序](../assets/euler-product-sentence-certificate.py)
+
+两种形式都不涉及狄利克雷 $L$ 函数，后者由下一小节的句子承担。
 
 ## C.13.2 狄利克雷 GRH 的规范句子 {#ou-dirichlet-grh-canonical-sentence}
 
