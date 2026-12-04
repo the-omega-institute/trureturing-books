@@ -810,6 +810,10 @@ $$
 
 允许两路各自在 $I$ 中拟合 $d$。因 $\kappa(d/3)$ 为正且递增，虚部差至少为 $m^2|\kappa(d_-/3)|^2$，其中 $d_-=\log4+27/800$。两路都取 $d_-$ 并沿用上述余项时，唯一的功率差是闭边的 $(13/80)|\kappa(d_-)|^2$。区间界 $|S(d)|<1/50$ 与 $S(d/3)>1/40$ 使该功率差小于虚部差。若报告的十三项均值同时具有闭误差界，各项绝对误差至多为 $\varepsilon$，两路首次可给出同一记录的误差半径便是 $m^2|\kappa(d_-/3)|^2/2$，由两组记录的逐项中点达到。[显式公式界、锐界推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301620208)
 
+<a id="ou-tent-two-labelled-powers"></a>
+
+在共同未知正增益下，三条滞后一边与两条滞后二边形成六种可辨的两边组合。将功率按总和归一化，可计算直接路线与折路的误差半径。[双边功率与环积取向](appendix-g-octant-path-clock-readouts.md#ou-tent-two-labelled-powers-calculation)
+
 **三档相干核读数辨路（`MODEL / ARGUED / CERT`）。** 在单位球面的八分球面路线中，沿两路平行输运起点切向 $e_2$。直达的终点切向为 $e_2$，经 $e_2$ 折行的终点切向为 $-e_1$。与同一经标定的有向探头 $-(e_1+e_2)$ 取内积，依次得到中心 $c=-1,+1$。取 [@thm-ou-ch03-imported-rh] 的临界线结论为输入，取正纵坐标 $g_1,g_3$ 分别位于以 $14.134725,25.010858$ 为中心、半径 $10^{-6}$ 的区间内的零点对。两路可分别选取概率 $p_{g_1},p_{g_3}=1-p_{g_1}$ 和增益 $\mu>0$，各自给 $t=\pm g$ 赋权 $w_t=\mu p_g g^2/2$，并在三个探针上保持权重不变。权重为零的零点对贡献为零，至少有一对使三个对角元都严格为正。[八分球面路线与切向输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
 共同标定有序宽度 $(b_1,b_2,b_3)=(1,16,64)$ 与复相位的取向，只读归一化的相干内积。对 $z_j=c+ib_j$，取柯西向量 $f_j(t)=\sqrt{w_t}/(t-z_j)$。内积对第一项取共轭，记
@@ -881,9 +885,7 @@ $$
 
 `CERT` 对端点积分和第六对纵坐标区间向外取整，得到 $0.5677<P_*<0.5680$。在两个端点代入前八个表列纵坐标，除第六对在正端点外，其余 $-C_j$ 均小于 $0.068$。第九个正纵坐标大于 $48$，从此 $|C_j|\le160/48^2<0.070$。负端点的全谱读数至多为 $S_8(d)$，任何允许的分配至多把它提高 $0.070P$。正端点唯一最大的增量系数是 $-C_6>0.07353$，因此该端点的最大增量恰为 $-P C_6$。该分配取到阈值。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-<a id="ou-waist-tent-delay-contact"></a>
-
-在等时的两条腰面路线上，分别取前八对零点与全谱，用帐篷窗比较两个带独立时延偏差的档位。取偏差半径 $0.009$ 时，前八对可给出同读，全谱的两个报告区间仍分离。[首次相接与全谱误差](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-tent-delay-contact-calculation)
+<a id="ou-waist-tent-delay-contact"></a> 在等时的两条腰面路线上，分别取前八对零点与全谱，用帐篷窗比较两个带独立时延偏差的档位。取偏差半径 $0.009$ 时，前八对可给出同读，全谱的两个报告区间仍分离。[首次相接与全谱误差](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-tent-delay-contact-calculation)
 
 接续阅读[正交弧与标架输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)。
 
