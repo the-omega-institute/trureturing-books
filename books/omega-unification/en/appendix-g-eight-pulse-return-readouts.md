@@ -235,8 +235,16 @@ Use the integer coordinates of the [eight-edge loops](appendix-g-finite-clock-ca
 For every finite Boolean word $w$, replace its false and true letters by the prescribed loops $A,B$, respectively. The resulting edge list is a native walk from $p$ back to $p$ with $8|w|$ edges, signed transport $H^{|w|}$ and cyclic right-turn count $|w|+\#\{i:w_i=\mathrm{true}\}$, where $H=(137,51,13,-31)/150$.
 :::
 
+::: proof
+Check the eight edges and the signed product for each of $A$ and $B$. Both blocks run from $p$ to $p$ and have product $H$. They share their first and last edges, so the turn entering an appended block agrees with the initial turn in its cyclic count. Induction on word length adds eight edges and one factor of $H$ per block. The count increases by one for $A$ and two for $B$. The empty word has product $1$ and count zero. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.theorem #thm-ou-eight-loop-transport-counterexample title="Equal edge counts and signed transport with different cyclic right-turn counts" lean="D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.result"}
 There exist two closed native walks at the same signed base vertex with equal edge counts and equal signed transport but different cyclic right-turn counts.
+:::
+
+::: proof
+Apply the preceding theorem to the one-letter words $[\mathrm{false}]$ and $[\mathrm{true}]$. Both native loops have the same base vertex, eight edges and signed transport $H$. Their cyclic right-turn counts are $1$ and $2$, so the edge count and signed transport together cannot determine that count. The full proof is checked by the Lean kernel.
 :::
 
 The one-letter words give eight-edge witnesses with one and two turns. Converting edge count to a clock duration in the constant-speed arc model or assigning coherent amplitudes to paths requires additional timing and readout rules.
