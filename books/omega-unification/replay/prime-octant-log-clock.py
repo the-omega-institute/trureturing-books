@@ -3241,6 +3241,329 @@ def verify_commuting_clock_ports():
         print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
 
 
+def axis_volume(g):
+    s=(1+2*g-g*g)/(1+g*g)
+    return s*(3-s*s)/2
+
+def certify_axis_volume():
+    with ctx.workprec(144):
+        from flint import acb
+        G=(arb(16385)/16384)**4096
+        L=G.log()
+        assert L < arb(1)/4 and G < arb(13)/10
+        mean=acb.integral(lambda g,analytic:axis_volume(g),1,G).real/(G-1)
+        A=1-mean
+        B=axis_volume(G)-mean
+        delta=G.sqrt()*abs(B)-abs(A)
+        assert A>0 and B<0 and delta>0
+        # Twice integrate in log g. |f′|≤3, f′(0)=0 and |f′′|≤18.
+        tail=3*G+18*G*L
+        T=int((tail/delta).ceil().unique_fmpz())+1
+        slope=G*L*abs(B)+3*G*L*L/2
+        def response(s):
+            def derivative(t,analytic):
+                z=1/t.cosh()
+                v=t.tanh()
+                S=z-v
+                return (s*t).exp()*(-3*(1-S*S)*z*(v+z)/2)
+            return (s*L).exp()*B-A-acb.integral(derivative,0,L)
+        def box(a,b,c,d,depth):
+            radius=(arb(b-a)**2+arb(d-c)**2).sqrt()/2
+            lower=abs(response(acb((a+b)/2,(c+d)/2)))-slope*radius
+            if lower>0:
+                return 1,lower.lower(),depth
+            if depth==24:
+                raise ArithmeticError((a,b,c,d))
+            if b-a>d-c:
+                m=(a+b)/2
+                one,two=box(a,m,c,d,depth+1),box(m,b,c,d,depth+1)
+            else:
+                m=(c+d)/2
+                one,two=box(a,b,c,m,depth+1),box(a,b,m,d,depth+1)
+            return one[0]+two[0],min(one[1],two[1]),max(one[2],two[2])
+        parts=[box(.5,1.,float(a),float(min(a+2,T)),0) for a in range(12,T,2)]
+        print('signed Hopf volume gap',delta.str(14),'high cutoff',T,
+              'accepted boxes',sum(p[0] for p in parts),'minimum lower bound',
+              min(p[1] for p in parts).str(14),'maximum depth',max(p[2] for p in parts),flush=True)
+        return mean
+
+
+def certify_two_native(ham):
+    from collections import Counter
+    from fractions import Fraction as F
+    from itertools import product
+    from flint import fmpz_mat
+
+    def conj(q):
+        return (q[0],*(-v for v in q[1:]))
+    def signed_axis(q):
+        r=ham(ham(q,(0,1,0,0)),conj(q))
+        n=sum(a*a for a in q)
+        hits=[(j,r[j]//n) for j in range(1,4) if r[j]]
+        assert len(hits)==1 and abs(hits[0][1])==1 and abs(r[hits[0][0]])==n
+        return hits[0]
+    h=(1,1,1,1)
+    paulis=[Counter(),Counter()]
+    for word in product(range(4),repeat=3):
+        left=(1,*(2*(j//2)-1 for j in word))
+        right=(1,*(1-2*(j%2) for j in word))
+        a,b,c=[signed_axis(ham(ham(left,q),right)) for q in ((1,0,0,0),h,conj(h))]
+        for tag,rays in enumerate(((a,b,c),(a,c,b))):
+            for choice in product((0,1),repeat=6):
+                key=tuple(r[0]*v for r,v in zip(rays*2,choice))
+                val=1
+                for r,v in zip(rays*2,choice):
+                    if v:val*=r[1]
+                paulis[tag][key]+=val
+    def dense(table):
+        raw=[[0]*64 for _ in range(64)]
+        for key,coeff in table.items():
+            if not coeff:continue
+            phase=key.count(2)%4
+            assert phase in (0,2)
+            for col in range(64):
+                row=col
+                sign=1 if phase==0 else -1
+                for i,k in enumerate(key):
+                    bit=1<<(5-i)
+                    if k in (1,2):row^=bit
+                    if k in (2,3) and (col&bit):sign=-sign
+                raw[row][col]+=sign*coeff
+        return fmpz_mat(raw)
+    f,r=map(dense,paulis)
+    assert f.transpose()==f and r.transpose()==r
+    assert sum(int(f[i,i]) for i in range(64))==sum(int(r[i,i]) for i in range(64))==4096
+    poly=(f-r).charpoly().factor()
+    print('native two-triple scale 4096 difference factors',poly)
+    identity=fmpz_mat([[int(i==j) for j in range(64)] for i in range(64)])
+    eigen=(0,128,256,384)
+    assert f*r==r*f
+    def spectral(matrix,value):
+        poly=identity
+        denom=1
+        for u in eigen:
+            if u!=value:
+                poly=poly*(matrix-u*identity)
+                denom*=value-u
+        return poly,denom
+    for state in (f,r):
+        polynomial=identity
+        for val in eigen:
+            polynomial=polynomial*(state-val*identity)
+        assert polynomial==0*identity
+    left=[spectral(f,v) for v in eigen]
+    right=[spectral(r,v) for v in eigen]
+    joint={}
+    for e,(a,da) in zip(eigen,left):
+        for v,(b,db) in zip(eigen,right):
+            block=a*b
+            tr=F(sum(int(block[k,k]) for k in range(64)),da*db)
+            assert tr.denominator==1 and tr>=0
+            if tr:joint[e,v]=int(tr)
+    norm=sum(n*abs(x-y) for (x,y),n in joint.items())
+    success=F(1,2)+F(norm,4*4096)
+    conclusive=F(sum(n*(x+y) for (x,y),n in joint.items() if not x*y),2*4096)
+    assert sum(joint.values())==64 and success==F(11,16) and conclusive==F(1,4)
+    print('native joint multiplicities',joint)
+    print('native two-triple optimized accuracy',success,'unambiguous conclusive',conclusive)
+    return f,r
+
+
+def tetrahedral_test():
+    from collections import defaultdict
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+
+    outcomes=[a for a in product((-1,1),repeat=3) if prod(a)==-1]
+    def cycle(a):return a[2],a[0],a[1]
+    def law(direction):
+        return [F(1+sum(b*x*x for b,x in zip(bell,direction)),4) for bell in outcomes]
+    def distribution(u,reverse):
+        v,w=cycle(u),cycle(cycle(u))
+        if reverse:v,w=w,v
+        result=defaultdict(F)
+        for a,pa in zip(outcomes,law(u)):
+            for b,pb in zip(outcomes,law(v)):
+                for c,pc in zip(outcomes,law(w)):
+                    val=sum(a[i]*(b[(i+1)%3]-c[(i+1)%3]) for i in range(3))
+                    result[val]+=pa*pb*pc
+        assert set(result)=={-4,0,4} and sum(result.values())==1
+        return dict(sorted(result.items()))
+    for a,b,c,d in ((1,0,0,1),(2,2,1,3),(6,6,7,11),(12,-5,0,13)):
+        u=tuple(F(v,d) for v in (a,b,c))
+        law_f,law_r=distribution(u,False),distribution(u,True)
+        r=[x*x for x in u]
+        J=sum((r[i]-r[(i+1)%3])**2 for i in range(3))/2
+        assert J>=F(1,4*d*d)
+        assert sum(k*p for k,p in law_f.items())==J
+        assert all(law_r[-k]==p for k,p in law_f.items())
+        print('tetrahedral Bell readout',a,b,c,d,'signed mean',J,'positive/negative',law_f[4],law_f[-4])
+
+def certify_program_window():
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        L=G.log()
+        def f(g):
+            return 2*g*(g*g-1)/(1+g*g)**2
+        mean=(((G*G+1)/2).log()+2/(G*G+1)-1)/(G-1)
+        B=f(G)-mean
+        sigma=(mean/B).log()/L
+        radius=arb(1)/100
+        assert sigma-radius>arb(1)/2 and sigma+radius<1
+        infimum=mean*(1+2*radius*L-(radius*L).exp())
+        tail=G+1+5*G*L/4
+        height=1001*arb.pi()/L
+        assert infimum>tail/(height-radius)
+        print('program kernel column',sigma.str(16),'first certified center height',height.str(16),
+              'disk radius 1/100, endpoint lower',infimum.str(11),'tail upper',(tail/(height-radius)).str(11))
+        return mean
+
+
+def verify_native_compass():
+    """Resolve the two-triple native spectrum and both calibrated prime readouts."""
+    from flint import acb
+    certify_two_native(hamilton)
+    tetrahedral_test()
+    mean=certify_program_window()
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        def f(g):
+            return 2*g*(g*g-1)/(1+g*g)**2
+        sq_mean=acb.integral(lambda g,analytic:f(g)**2,1,G).real/(G-1)
+        for X in (4096,5000,65536):
+            m=arb(0);one=arb(0);two=arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*G)):
+                term=n*w
+                x=f(arb(n)/X)
+                m+=term
+                one+=term*x
+                two+=term*x*x
+            print('scale',X,'program prime',((1+one/m)/6).str(15),'flat',((1+mean)/6).str(15),
+                  'tetra Bell prime',(1-3*two/m).str(15),'flat',(1-3*sq_mean).str(15))
+
+
+def verify_calibrated_octant_window():
+    """Check the signed-volume window, its arithmetic counts, and two retry caps."""
+    mean=certify_axis_volume()
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        for X in (4096,5000,65536,1048576):
+            mass=arb(0)
+            total=arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*G)):
+                g=arb(n)/X
+                mass+=n*w
+                total+=n*w*axis_volume(g)
+            print('scale',X,'prime ordered imaginary',(total/mass/4).str(18),
+                  'smooth ordered imaginary',(mean/4).str(18),'difference',((total/mass-mean)/4).str(12),flush=True)
+
+    assert 4096*9**15<=16**15 and 4096*9**14>16**14
+
+
+def verify_octant_orientation_bit():
+    """Certify the best binary gate record using swap-antisymmetric columns."""
+    from collections import defaultdict
+
+    def dot(a,b):
+        return sum(x*y for x,y in zip(a,b))
+
+    axis_i = (0,1,0,0)
+    triangle = ((1,0,0,0),(1,1,1,1),(1,-1,-1,-1))
+    def hopf(q):
+        value = hamilton(hamilton(q,axis_i),(q[0],-q[1],-q[2],-q[3]))
+        norm = dot(q,q)
+        assert all(x%norm == 0 for x in value)
+        return tuple(x//norm for x in value[1:])
+
+    def columns(rays):
+        # Integer coefficients of 8 times the forward/reverse density difference,
+        # applied to |first> times the unnormalized antisymmetric qubit pair.
+        a,b,c = [(1,*ray) for ray in rays]
+        column = [0]*32
+        for key in product(range(4),repeat=3):
+            i,j,k = key
+            coefficient = a[i]*(b[j]*c[k]-c[j]*b[k])
+            if coefficient == 0:
+                continue
+            phase = key.count(2)%4
+            for first,last in product((0,1),(1,2)):
+                source = 4*first+last
+                target = source
+                sign = 1 if last==1 else -1
+                for pos,pauli in enumerate(key):
+                    bit = 1<<(2-pos)
+                    if pauli in (1,2):
+                        target ^= bit
+                    if pauli in (2,3) and source&bit:
+                        sign = -sign
+                column[16*first+2*target+phase%2] += sign*coefficient*(1 if phase<2 else -1)
+        return tuple(column)
+
+    best_addresses = {2,4,5,6,7,8,10,11,12,17,19,21,22,23,26,28,
+                      29,30,32,33,38,39,40,41,43,48,51,52,55,56,58,60}
+    groups = defaultdict(list)
+    diag_signs = []
+    witness = [0]*32
+    for address, word in enumerate(product(range(4),repeat=3)):
+        left = (1,*(2*(k//2)-1 for k in word))
+        right = (1,*(1-2*(k%2) for k in word))
+        rays = [hopf(hamilton(hamilton(left,q),right)) for q in triangle]
+        diagonal = rays[1][2]-rays[2][2]
+        diag_signs.append(diagonal)
+        block = columns(rays)
+        groups[block].append(address)
+        if address in best_addresses:
+            witness = [a+b for a,b in zip(witness,block)]
+    a,b = witness[:16],witness[16:]
+    assert dot(a,a)==dot(b,b)==5120 and dot(a,b)==0
+    assert sum(a[k]*b[k+1]-a[k+1]*b[k] for k in range(0,16,2))==0
+
+
+    # Each diagonal difference is sign * (IZI-IIZ)/8 in this three-qubit basis.
+    assert [diag_signs.count(k) for k in (-1,0,1)] == [24,16,24]
+    diag_weight = sum(diag_signs[k] for k in best_addresses)
+    assert diag_weight == 24
+    populations = [0]*32
+    for first in (0,1):
+        for pair in (1,2):
+            populations[16*first+2*(4*first+pair)] = 2*diag_weight
+    coherence = [x-y for x,y in zip(witness,populations)]
+    # Real and imaginary parts alternate. Check the constant and quadratic
+    # Gram coefficients and that all mixed terms vanish for every real t.
+    def inner(left,right):
+        real = dot(left,right)
+        imag = sum(left[k]*right[k+1]-left[k+1]*right[k] for k in range(0,16,2))
+        return real,imag
+    for j,k in product(range(2),repeat=2):
+        pj,pk = populations[16*j:16*j+16],populations[16*k:16*k+16]
+        cj,ck = coherence[16*j:16*j+16],coherence[16*k:16*k+16]
+        assert inner(pj,pk) == ((4608 if j==k else 0),0)
+        assert inner(cj,ck) == ((512 if j==k else 0),0)
+        assert all(x+y==0 for x,y in zip(inner(pj,ck),inner(cj,pk)))
+    print('eight-slot pinching: population classes 24 16 24; attaining Gram 4608 + 512 t^2')
+
+    rows = [tuple(len(addresses)*x for x in block) for block,addresses in groups.items()]
+    rows.sort(key=lambda row:-dot(row,row))
+    assert len(rows)==24 and all(sum(c)==0 for c in zip(*rows))
+    gram = [[dot(a,b) for b in rows] for a in rows]
+    diagonal = sum(gram[i][i] for i in range(24))
+    threshold = (4*10240-diagonal)//2
+    rest = [sum(abs(gram[i][j]) for i in range(k,24) for j in range(i+1,24)) for k in range(25)]
+    def certify(k,assigned,bias):
+        if assigned+sum(map(abs,bias))+rest[k] <= threshold:
+            return 1
+        assert k<24, 'a feasible address partition exceeds the claimed bound'
+        closed = 0
+        for sign in ((1,) if k==0 else (-1,1)):
+            tail = [x+sign*gram[k][j] for j,x in enumerate(bias[1:],start=k+1)]
+            closed += certify(k+1,assigned+sign*bias[0],tail)
+        return closed
+    leaves = certify(0,0,[0]*24)
+    print('one-bit octant orientation, closed branches',leaves,'trace upper bound',10240,
+          'attained Gram eigenvalues',5120,5120)
+
+
 def verify_hidden_arc_readout():
     """Verify the identical direction laws and their relational singlet probabilities."""
     from collections import Counter
@@ -3769,6 +4092,9 @@ def verify_clock_sheets():
     verify_native_endpoint_orbit()
     verify_transverse_window()
     verify_hidden_arc_readout()
+    verify_octant_orientation_bit()
+    verify_calibrated_octant_window()
+    verify_native_compass()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
