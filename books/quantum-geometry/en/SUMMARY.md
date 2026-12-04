@@ -332,6 +332,7 @@
   - [J.2 Independent cell draws over an infinite history](appendix-j-s02-klein64-path-sampling.md)
   - [J.3 Closed frames of the throat beat: classification, instability, and symmetry protection](appendix-j-s03-klein64-closed-frames.md)
     - [J.3.1 Arithmetic indices and rational representatives of closed frames](appendix-j-s03-s01-klein64-arithmetic-index.md)
+    - [J.3.2 Three-dimensional integer tight frames and seven-slot rational projections](appendix-j-s03-s02-ternary-integer-tight-frames.md)
   - [J.4 Mixed frames: after realignment, one beat on sixty-four slots](appendix-j-s04-klein64-mixed-frames.md)
   - [J.5 The Beat behind the Two-Sheet Channel: Two Sheets, Twenty-Four Vertices and One Threshold](appendix-j-s05-klein64-two-sheet-beat.md)
 - [Appendix K Shor Finite-Period Sampling, Continued-Fraction Events, and Executable Order Certificates](appendix-k.md)

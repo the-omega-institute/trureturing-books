@@ -750,13 +750,13 @@ $$
 
 要检验遗漏的相位，可把任意候选循环 Gram 矩阵的第一行写成 $g_j e^{i\phi_j}$。若 $1\le j\le32$ 的三态组 $(0,1,j+1)$ 都有原来的正实巴格曼乘积，就有 $\phi_{j+1}=\phi_1+\phi_j\bmod2\pi$。由 $\phi_{33}=-\phi_{32}$ 得 $65\phi_1=0\bmod2\pi$。于是所有相位都可由逐态调整整体相位消去，秩必须为 $65$。这给出两类观察任务的具体界限：全套两两保真度已有较小复空间的实现，补测这 $32$ 个三态相位则可排除该压缩。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407137045)
 
-<a id="mirror-arc-qomega-octarcon-registered-graph"></a>
+<a id="mirror-arc-qomega-native-mesh-orthogonal-return"></a>
 
-在[原度规的独立角胞相位](appendix-g-prototile-reference-clocks.md#mirror-arc-qomega-octarcon-all-corner-depths)上，选有限个地址作顶点。每条有向边 $e:u\to v$ 表示一次配对观测，贡献相位比 $z_u/z_v$，使用次数 $k_e$ 是 $0$ 到正整数 $m_e$ 之间的整数。终点积中 $z_u$ 的指数等于该地址的出流减入流。各地址相位乘法独立，所以两份记录给出同一精确读数当且仅当它们在每个地址的净流量相同。直接比较 $u,w$ 与先比较 $u,v$、再比较 $v,w$ 正好相等。在只有这三条边且各可用一次的三角形中，八种选择产生七种终点读数。
+从三个坐标轴出发，作三轮球面三角形四分。每条边的新顶点取两端本原向量之和并约去公因子，将所得正射影网点 $(x,y,z)$ 嵌作纯四元数射线 $[xi+yj+zk]$。两个条件同时成立时画一条有向边：端点垂直，且存在原生门 $q\mapsto u q\bar v$ 将起始射线送到目标射线。$u,v$ 独立取自八个 $(1\pm i\pm j\pm k)/2$。这可以与[有理半脉冲六边形](#mirror-arc-qomega-rational-octant-hexagon)的指定路径比较。[§39.11](https://github.com/the-omega-institute/trureturing-books/blob/2313e95b0b9f2d624b55fc82c8d84cb0d11d2248/books/quantum-geometry/zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md?plain=1#L120-L127) · [§38.18](https://github.com/the-omega-institute/trureturing-books/blob/2313e95b0b9f2d624b55fc82c8d84cb0d11d2248/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L245-L258)`ARGUED` 两个非负三元组垂直时支撑不交，故至少一个在坐标轴上。原生门及其逆都置换 $24$ 个 Hurwitz 单位，其中纯虚单位只有 $\pm i,\pm j,\pm k$。因此即使允许任意长的原生门字，正交端点也只能是两个母轴。单门已能实现三个母轴之间的全部六个有向连接，其余 $42$ 个顶点均孤立。若每次还须沿第三级的一条网格边移动，全部 $108$ 条边的两端内积严格为正，原生正交步数为零。
 
-所有不同读数的数目是 $\sum_F\prod_{e\in F}m_e$，其中 $F$ 遍历底层无向多重图的所有森林，允许孤立顶点；自环及成对的平行边均不能同属森林。删去一条非自环边 $e:u\to v$，把删除后可达的流量按合并 $u,v$ 后的值分组。每组的 $u$ 坐标连续取遍一个整数区间：将两份记录的差按实际可改变的方向分解为连接 $u,v$ 的单位路径和环；逐条改变这些路径即可得到中间的每个值，且各边仍在容量范围内。加回 $e$ 使每组恰增加 $m_e$ 个值。收缩时删去 $e$，保留其余各边的身份与容量，即使出现新的自环或平行边。合并顶点后的净流量恰好是收缩图的可达净流量，因为剩余边的同一组次数在两图中逐项对应。于是计数满足删除和收缩递推 $N(G)=N(G-e)+m_eN(G/e)$，自环不起作用。上面的森林和具有同一递推和无边初值 $1$。
+取 $A,B$ 分别为 $(1-i-j-k)/2$、$(1-i+j-k)/2$ 的共轭作用，两者都是左右卦相同的原生门。两种次序给出 $i\to k\to i$ 与 $i\to-j\to-i$，各两步正交，末态是同一射影点 $[i]$。在 $i$ 点取切向量 $V=j+k$，其方向也是网格已有的边中点。按门的微分推动，第一种次序在 $i$ 得 $-j-k$，第二种在 $-i$ 得 $-j+k$。对径投影 $\pi$ 满足 $d\pi_{-i}(v)=d\pi_i(-v)$。统一在 $i$ 代表元比较，两个切向量为 $-j-k$ 和 $j-k$，恰好正交。
 
-在知道输入历史和终端读数之前固定一组被监测的边，若要从这些边的实际次数及终点读数恢复整个边次数向量，至少要监测 $|E|-|V|+c$ 条边，$c$ 是连通分量数。沿一个未监测的无向环绕行一次，按每条边的固定方向取带符号环流，其正负部分是净流量相同的两份合法二元记录。此法也涵盖自环和平行边围成的二边环；未监测边若构成生成森林，则从叶子递推即可恢复。由此下界能达到。四个地址两两比较、各可用一次时，$64$ 份比较记录给出 $38$ 种终点相位，另记三条合适边的次数就能恢复整份记录。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7421819622)
+另一种终点读法可预先制备独立的探针态 $[j+k]$，对它执行同一门字。固定有向坐标轴，测 $h_j(u)=uju^{-1}$，两个探针输出分别为 $+k,-k$。若仪器只记无向轴，这两个 Hopf 输出重合。只测基本态的 $h_j(\pm i)$，两路均得 $-j$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7424182730)
 
 ## 对照黎曼零点的校准
 
