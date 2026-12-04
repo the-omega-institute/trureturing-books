@@ -149,6 +149,10 @@ $$
 
 若自由后缀缩短为 $s=t^{\alpha+o(1)}$ 帧，$0<\alpha<1$，则在每个前缀中选择通过上述正号检验的最佳两门后缀，再在其射线上取最小余量。将它除以 $C\ln t$，最不利前缀的结果恰趋于 $1-\alpha$；在独立均匀的 $64$ 门流上，几乎每条流的前缀也达到同一极限。例如只留 $\lfloor\sqrt t\rfloor$ 帧可选时，这个比例是 $1/2$。[短后缀的最优界及均匀前缀的高矩证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7406177944)
 
+当自由帧数缩短到 $s=(\ln t)^{a+o(1)}\ge1$，$a\ge0$，还可以量出相对于主标尺节省的第二项。仍从同一单比特测量方向读前 $t-s$ 帧，用门 $4,8$ 填写末段并指定最后一门。这次在全部这些续写和所有补零数中取最小余量 $m_t$。令 $A_t=e^\gamma\ln(t\ln64)$。对几乎每个方向，$(A_t-m_t)/(e^\gamma\ln\ln t)$ 的下极限为 $a$，上极限为 $\max(1,a)$。例如留下 $\lfloor\sqrt{\ln t}\rfloor$ 帧时，每层可达到的第二项与偶尔出现的峰值分别给出 $1/2$ 和 $1$；留下 $\lfloor(\ln t)^2\rfloor$ 帧时，该比值趋于 $2$。不留自由帧、只在实际地址上补零时，下、上极限分别为 $0,1$。
+
+这个尺度来自地址奇部的约数比。写 $D(n)=\sigma(n)/n$，则 $A_t-m_t=2\max_h D(\operatorname{odd}(h))+O((\ln t)/t)$；取约 $\log_{64}(t\ln t)$ 个零帧已足以达到此精度。在非空后缀中固定末门 $e$ 而只读原始地址，第二项的系数还要乘 $1-2^{-(v_2(e)+1)}$。上界把[§30.7 的面积论证](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)中的素数区间从 $(\ln t)^\eta$ 开始。在列权平衡的深度，短距离内反复出现命中奇最小公倍数的机会，给出上极限中的 $1$。[双对数尺度、稀疏层与峰值命中证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7406732561)
+
 为得到这些地址，对奇模数 $q$ 将频率按长 $\lceil\log_{64}q\rceil$ 的区块分组。在每块中，中心余数 $r_j$ 的整数差 $64r_j-r_{j+1}$ 记录了哪些余弦因子有统一收缩。按非零差的个数计数并用 Hölder 不等式，便将两门的余数覆盖长度降至 $O(\ln q\,\ln\ln(3q))$。取 $x=\lfloor t/(\ln t)^3\rfloor$，用此界令 $h$ 含有截至 $x$ 的奇素数幂，同时把 $3$ 的赋值恰截在 $v_3(M)$。Mertens 乘积给出奇部约数比的下界 $(C/2)\ln x+O(1)$；[§22.4 的 Gronwall 上界](ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature)给出相应的最大渐近系数。比较相邻两帧的约数比增量与标尺增量，就得到上面的极小位置。[两门覆盖、约数比极值与射线极小点的完整推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7406053953)
 
 原始地址还可以直接从无序记录挑选。设 $u$ 是末尾连续 $\{0,0\}$ 槽的个数，则每个相容整数 $n$ 都满足 $64^u\le2^{v_2(n)}\le32\cdot64^u$，因为删去这些零门后，末个非零门数介于 $1$ 与 $63$ 之间；全零记录给出左端等号。固定有理数 $a=r/s\in(0,1/2]$，只把满足 $64^{su}\le t^r$ 且 $n>5040$ 的实际地址交给 §22.4 的确定双帧验证。若非平凡零点实部的上确界 $\Theta\le1-a$，全树通过此筛的非正原始地址只有有限个。若 $\Theta>1-a$，每个固定有序前缀下都有无穷多个通过筛选且获严格负证书的地址。例如 $a=1/2$ 时，读者只须比较 $4096^u\le t$ 再决定是否送检。[无序末零筛与闭半平面的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7403299482)
