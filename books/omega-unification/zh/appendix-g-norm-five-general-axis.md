@@ -419,7 +419,7 @@ $$
 \end{aligned}
 $$
 
-已有的[冻结经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)在这里用于 $x^\rho=\sqrt{x}e^{i\gamma\log x}$。将[固定 $x$ 的 Landau 估计](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)除以 $T\sqrt{x}$ 后取实部，得到 $T^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log x)\to-\Lambda(x)/(2\pi\sqrt{x})$。所以在固定 $n,x,\epsilon$ 下，按解析重数抽词，
+已有的[冻结经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)在这里用于 $x^\rho=\sqrt{x}e^{i\gamma\log x}$。将[固定 $x$ 的 Landau 估计](appendix-c.md#尖截断的陆道和)除以 $T\sqrt{x}$ 后取实部，得到 $T^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log x)\to-\Lambda(x)/(2\pi\sqrt{x})$。所以在固定 $n,x,\epsilon$ 下，按解析重数抽词，
 
 $$
 \begin{aligned}
