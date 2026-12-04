@@ -1,23 +1,29 @@
 """Certify the first two positive zeta ordinates with wider boxes and fewer prime powers (Appendix C.14.6).
 
-Same statement shape and same three conditions as Appendix C.14.4 (two locator windows, one counting window,
-Fourier support of every window inside [-B, B]); uses the frozen theorem D5/S3/Zeros/GRH.riemannHypothesis
-and the Guinand-Weil formula for even windows
+Sets A, B and C have the statement shape and the three conditions of Appendix C.14.4 (two locator windows,
+one counting window).  Every window has Fourier support inside [-B, B].  The program uses the frozen theorem
+D5/S3/Zeros/GRH.riemannHypothesis and the Guinand-Weil formula for even windows
     S(H) = H(i/2) + (1/4 pi) int_R H(u) G(u) du,
     G(u) = D(u) - 2 sum_{log n < B} Lambda(n) n^(-1/2) cos(u log n),   D(u) = Re psi(1/4 + iu/2) - log pi.
 Four data sets.  A, B and C each prove: (0, 21.1] holds exactly two ordinates, both simple, one in each box.
-D has an empty prime sum and proves less: each box holds at least one ordinate, and (0, 22] holds at most two
-with multiplicity (its second box reaches beyond the counting interval).
-  A   B = 8/5 < log 5,      prime powers 2, 3, 4,   boxes (14.1346, 14.1348) and (21.0219, 21.0221);
-  B   B = 11/8 < log 4,     prime powers 2, 3,      boxes (14.12, 14.14) and (21.01, 21.03);
-  C   B = 549/500 < log 3,  prime power 2 only,     boxes (13.5, 14.5) and (20, 21.1);
-  D   B = 69/100 < log 2,   no prime power,         boxes (12, 15.5) and (15.6, 24), counting interval (0, 22].
+D has an empty prime sum and another shape (one locator, two counting windows, one lower-count window).  It
+proves: (0, 15.5] holds exactly one ordinate, it is simple and lies in (12, 15.5); (15.5, 22.7] holds exactly
+one ordinate, and it is simple.
+  A   B = 8/5 < log 5,          prime powers 2, 3, 4,   boxes (14.1346, 14.1348) and (21.0219, 21.0221);
+  B   B = 11/8 < log 4,         prime powers 2, 3,      boxes (14.12, 14.14) and (21.01, 21.03);
+  C   B = 549/500 < log 3,      prime power 2 only,     boxes (13.5, 14.5) and (20, 21.1);
+  D   B <= 693/1000 < log 2,    no prime power,         box (12, 15.5), counting intervals (0, 15.5], (0, 22.7].
 Windows (exact rational data below):
   locators  H_j(u) = (u^2 - L_j^2)(U_j^2 - u^2) F_j(u)^2,   j = 1, 2,
             F_j(u) = sinc(c u)^3 [a_0 sinc(s u) + sum_{k=1}^{J} a_k (sinc(s u - k pi) + sinc(s u + k pi))],
             c = 11/6000, s = B/2 - 3c, J = 60 for j = 1 and J = 100 for j = 2;
   counter   H_C(u) = sum_k w_k [g(u - k/2) + g(u + k/2)] (k = 0 counted once), g = sinc(B u / M)^M, w_k >= 0,
-            M = 6 for A, B, C and M = 4 for D.
+            M = 6 for A, B, C and M = 4 for D.  H_C >= 0 on the real line, so S(H_C) < (n + 1) m with
+            m <= min of H_C on [0, X] proves that (0, X] holds at most n ordinates with multiplicity;
+  lower counter (set D)
+            H_L(u) = (X^2 - u^2) w [g(u - t) + g(u + t)], g(u) = sinc(c1 u)^4 sinc(c2 u)^2, 4 c1 + 2 c2 = B,
+            w > 0.  H_L <= 0 on [X, infinity), so S(H_L) <= N max of H_L on [0, X], N the number of ordinates
+            in (0, X] with multiplicity; S(H_L) > max of H_L on [0, X] >= 0 therefore proves N >= 2.
 F_j is real on the real axis, so H_j <= 0 on the positive half-line outside the open box (L_j, U_j) and
 H_j = 0 at its ends.  The coefficients come from a least-squares design that used numerical zeros; the proof
 below does not use any zero of zeta.
@@ -27,15 +33,16 @@ with step h over the whole line.  The prime part has no error: H(u) cos(u log n)
 (-2 pi/h, 2 pi/h), so by Poisson summation its untruncated trapezoid sum equals the integral.  The D part has
 aliasing error at most 2 Lline / (e^(2 pi (1/4)/h) - 1), Lline = int_R |H D|(x + i/4) dx, bounded by Acb balls
 on unit cells up to R and by envelopes beyond R, with |D(z)| <= 12 + |Re z| on |Im z| <= 1/4 where Arb's
-digamma ball is not finite.  The grid is cut at R with the envelopes |H_j(u)| <= E u^(-4), |H_C(u)| <= E u^(-M).
+digamma ball is not finite.  The grid is cut at R with the envelopes |H_j(u)| <= E u^(-4), |H_C(u)| <= E u^(-M),
+|H_L(u)| <= E u^(-4).
 Envelope of a locator: with x = s u and b_k = (-1)^k a_|k|, F_j(u) = sinc(c u)^3 sin(x) T(x),
 T(x) = sum_{|k| <= J} b_k / (x - k pi), and for |x| >= X0 > J pi the geometric expansion bounds |x T(x)| by
-the even moments of b_k and a remainder.  The floor m of H_C on the counting interval is taken from ball
-evaluation on cells of width 1/1000; the counting condition is S(H_C) < 3m.
+the even moments of b_k and a remainder.  The floor m of H_C and the ceiling of H_L on the counting interval
+are taken from ball evaluation on cells of width 1/1000.
 
 Run with Python and python-flint 0.9.0:
     python first-two-ordinates-box-width-ladder-certificate.py [A|B|C|D|all]
-Default all; it takes about thirteen minutes on one core.
+Default all; it takes about fourteen minutes on one core.
 """
 import sys
 import time
@@ -241,6 +248,65 @@ class Counter:
         return lo
 
 
+class LowerCount:
+    """H(u) = (X^2 - u^2) sum_k w_k [g(u - k t) + g(u + k t)] (k = 0 counted once), w_k >= 0,
+    g(u) = sinc(c1 u)^4 sinc(c2 u)^2 with 4 c1 + 2 c2 = B.  Then H <= 0 on [X, inf) and H = O(u^-4)."""
+
+    def __init__(self, d):
+        self.t, self.top = rat(d['step']), decimal(d['top'])
+        band = rat(d['B'])
+        self.c2 = rat(d['c2'])
+        self.c1 = (band - 2 * self.c2) / 4
+        assert self.c1 > 0 and self.c2 > 0
+        self.half_band = band / 2
+        self.w = [rat(x) for x in d['a']]
+        assert all(x >= 0 for x in self.w)                          # the sum is >= 0 on R
+        self.p = 4
+        self.a1, self.a2, self.X2 = arb(self.c1), arb(self.c2), arb(self.top ** 2)
+        self.cent = [(arb(self.t * k), arb(x)) for k, x in enumerate(self.w) if x != 0]
+        self.smax = max(self.t * k for k, x in enumerate(self.w) if x != 0)
+        self.wsum = 2 * sum(self.w, fmpq(0))
+
+    def _sum(self, u, one):
+        g = lambda v: (one * self.a1 * v).sinc() ** 4 * (one * self.a2 * v).sinc() ** 2
+        tot = one * 0
+        for s, x in self.cent:
+            tot += x * g(u) if s == 0 else x * (g(u - s) + g(u + s))
+        return tot
+
+    def real(self, u):
+        return (self.X2 - u * u) * self._sum(u, arb(1))
+
+    def line(self, z):
+        return (acb(self.X2) - z * z) * self._sum(z, acb(1))
+
+    def at_half_i(self):
+        return self.line(acb(0, arb(1) / 2)).real
+
+    def env_real(self, R):
+        """|H(u)| <= E u^(-4) for u >= R, from |sinc(x)| <= 1/|x| and |X^2 - u^2| <= u^2."""
+        R = arb(R); sm = arb(self.smax)
+        assert R > sm and R * R > self.X2
+        return arb(self.wsum) * self.a1 ** (-4) * self.a2 ** (-2) * (R / (R - sm)) ** 6
+
+    def env_line(self, R):
+        """on Im z = 1/4: |sinc(c w)| <= e^(c/4) / (c |Re w|) and |X^2 - z^2| <= (Re z)^2 (1 + (X^2 + 1/16)/R^2)."""
+        R = arb(R)
+        return self.env_real(R) * (2 * arb(self.half_band) * TAU).exp() * (1 + (self.X2 + TAU ** 2) / R ** 2)
+
+    def ceiling(self):
+        """rigorous upper bound of H on [0, X] from ball evaluation on cells of width 1/1000."""
+        hi = None
+        n = int(self.top * 1000)
+        assert fmpq(n, 1000) == self.top
+        width = self.top / n
+        for k in range(n):
+            u = arb(width * k + width / 2, width / 2)
+            v = self.real(u).upper()
+            hi = v if hi is None or v > hi else hi
+        return hi
+
+
 def certify(win, h_inv, R, log=None):
     band = arb(2 * win.half_band)
     pp = prime_powers(band)
@@ -288,11 +354,11 @@ def certify(win, h_inv, R, log=None):
     return center + arb(0, err.upper()), [n for n, _ in pp], dict(alias=alias, trunc=trunc, line=line, center=center)
 
 
-# rung -> (half bandwidth B, prime powers that must enter, windows, grids (R, 1/h))
+# rung -> (prime powers that must enter, windows, grids (R, 1/h))
 RUNGS = {
     "A": dict(
         primes=[2, 3, 4],
-        H1=dict(target=1, box=('14.1346', '14.1348'), sp="1589/2000", c="11/6000", m=3, J=60,
+        H1=dict(target=1, box=('14.1346', '14.1348'), B="8/5", sp="1589/2000", c="11/6000", m=3, J=60,
                 grid=(4000, 32), a="""
 1.00000000000000000000000 0.804689428016829869317722 0.411395570172688958003441 0.124686474763692966651976
 0.0186208603469217220658877 0.000593471921882675090349817 -3.86597406849174829395192e-5 7.94885701917489522531162e-6
@@ -311,7 +377,7 @@ RUNGS = {
 5.38925070411737467018360e-13 -5.03312596402607865350182e-13 5.66413654559689211069306e-13 -4.19660561659914332276983e-13
 4.02647685535172705942998e-13
 """.split()),
-        H2=dict(target=2, box=('21.0219', '21.0221'), sp="1589/2000", c="11/6000", m=3, J=100,
+        H2=dict(target=2, box=('21.0219', '21.0221'), B="8/5", sp="1589/2000", c="11/6000", m=3, J=100,
                 grid=(8000, 64), a="""
 -1.00000000000000000000000 -0.768933115555366846105735 -0.329225858017867549995518 -0.0540971736314763854944527
 0.0108240138685263381588317 0.00491745146082761437291358 0.000256888573190938332742868 -3.07454451594708760974984e-5
@@ -340,12 +406,12 @@ RUNGS = {
 1.05678355250732606706960e-13 -4.71617383241668552154269e-14 2.13636542098141795116132e-13 3.81424337387842711141662e-14
 2.89724747473367714727193e-14
 """.split()),
-        HC=dict(B="8/5", M=6, step="1/2", top="21.1", grid=(4000, 32),
+        HC=dict(B="8/5", M=6, step="1/2", top="21.1", n=2, grid=(4000, 32),
                 weights={0: '804826183/1000000000', 15: '2786022529/250000000', 35: '5562387/100000000', 36: '4934133/2500000'}),
     ),
     "B": dict(
         primes=[2, 3],
-        H1=dict(target=1, box=('14.12', '14.14'), sp="341/500", c="11/6000", m=3, J=60,
+        H1=dict(target=1, box=('14.12', '14.14'), B="11/8", sp="341/500", c="11/6000", m=3, J=60,
                 grid=(4000, 32), a="""
 1.00000000000000000000000 0.763079699400385751530550 0.327261840658343055648211 0.0684512310991408424503071
 0.00411288729524517110372937 -0.000133076386728073184218701 2.22971753443577081992720e-5 -7.44826149742971788834216e-7
@@ -364,7 +430,7 @@ RUNGS = {
 3.31456031688042823850319e-11 4.54178949294399980113309e-12 -1.12481649769195020661339e-11 1.97181621813577449900894e-12
 1.87709253937060981252332e-11
 """.split()),
-        H2=dict(target=2, box=('21.01', '21.03'), sp="341/500", c="11/6000", m=3, J=100,
+        H2=dict(target=2, box=('21.01', '21.03'), B="11/8", sp="341/500", c="11/6000", m=3, J=100,
                 grid=(8000, 32), a="""
 -1.00000000000000000000000 -0.716464077631350085796449 -0.233016791204887214098787 -0.00532176214435598010174051
 0.0124211235648973650864877 0.00110088850907598819302614 -8.66535630303588704252003e-5 2.32925476602452904515572e-6
@@ -393,12 +459,12 @@ RUNGS = {
 4.65159130667831906466356e-11 -4.20079973016773956876807e-11 6.80049377353498081531337e-11 -4.77478919274636503311291e-11
 5.57994415481045548151090e-11
 """.split()),
-        HC=dict(B="11/8", M=6, step="1/2", top="21.1", grid=(4000, 32),
+        HC=dict(B="11/8", M=6, step="1/2", top="21.1", n=2, grid=(4000, 32),
                 weights={0: '869918586597/125000000', 13: '1442869187/200000000', 34: '598648801/500000000'}),
     ),
     "C": dict(
         primes=[2],
-        H1=dict(target=1, box=('13.5', '14.5'), sp="1087/2000", c="11/6000", m=3, J=60,
+        H1=dict(target=1, box=('13.5', '14.5'), B="549/500", sp="1087/2000", c="11/6000", m=3, J=60,
                 grid=(4000, 32), a="""
 1.00000000000000000000000 0.696120045235801414996006 0.214985763871686105151913 0.0183445228412218894708737
 -0.000443690659250525125371568 0.000103896997539800810870401 -1.76677319137869372877899e-6 -3.80897957548677081265019e-6
@@ -417,7 +483,7 @@ RUNGS = {
 -7.27417423854354415214264e-9 3.96770365023895270314741e-9 -6.49437379725905065879590e-9 6.20530501907810708564940e-9
 -3.51868992545894562133788e-9
 """.split()),
-        H2=dict(target=2, box=('20.0', '21.1'), sp="1087/2000", c="11/6000", m=3, J=100,
+        H2=dict(target=2, box=('20.0', '21.1'), B="549/500", sp="1087/2000", c="11/6000", m=3, J=100,
                 grid=(8000, 32), a="""
 -1.00000000000000000000000 -0.627664447785778669295658 -0.102416990494756382796263 0.0292836297448834589828085
 0.00368950810064467068968696 -0.000394080849861952501554733 1.29436163818760123897687e-5 7.77145619486930599816416e-6
@@ -446,12 +512,12 @@ RUNGS = {
 5.98457818478895606153153e-9 -6.20038432094523257661370e-9 4.97861614762100446042426e-9 -5.72457089993024352998867e-9
 5.71138071476475629419842e-9
 """.split()),
-        HC=dict(B="549/500", M=6, step="1/2", top="21.1", grid=(4000, 32),
+        HC=dict(B="549/500", M=6, step="1/2", top="21.1", n=2, grid=(4000, 32),
                 weights={5: '40168782567/1000000000', 35: '9088593/100000000', 36: '81309713/62500000'}),
     ),
     "D": dict(
         primes=[],
-        H1=dict(target=1, box=('12', '15.5'), sp="679/2000", c="11/6000", m=3, J=60,
+        H1=dict(target=1, box=('12', '15.5'), B="69/100", sp="679/2000", c="11/6000", m=3, J=60,
                 grid=(4000, 32), a="""
 1.00000000000000000000000 0.585330641458219588911357 0.0757267700548679869204731 -0.00680178767179835005643506
 0.00172531126166762218709862 -0.000625399781567976063524701 0.000274113605835618809484365 -0.000134918698087473526291017
@@ -470,39 +536,20 @@ RUNGS = {
 -3.59104478571168667474491e-7 3.41607675821839439256570e-7 -3.24853111441515157279306e-7 3.08796247979519722346177e-7
 -2.93395391465668140653591e-7
 """.split()),
-        H2=dict(target=2, box=('15.6', '24'), sp="679/2000", c="11/6000", m=3, J=100,
-                grid=(8000, 32), a="""
--1.00000000000000000000000 -0.382962031850191185623248 0.178518025154127982136458 0.0509967668952535684453115
--0.00688892827650164355908709 0.00213051521959654595488470 -0.000871774056603877331862384 0.000414130443170744598985165
--0.000215422638000291345408114 0.000118595697604669881413646 -6.74412177124492202747982e-5 3.87733301635386989087621e-5
--2.19875291607564574163816e-5 1.18354814085654496102520e-5 -5.55260455102795530625460e-6 1.60725345913695118108333e-6
-8.85175820655920071350395e-7 -2.45363360277007078803735e-6 3.42378826004345744015944e-6 -4.00117327031795885084255e-6
-4.31825320698041842339006e-6 -4.46192746517932103169630e-6 4.49005664265793610710346e-6 -4.44163972004214133520615e-6
-4.34321910769516436019401e-6 -4.21299040942324454558159e-6 4.06348531269108246430989e-6 -3.90335020329289785095344e-6
-3.73854164688594225467542e-6 -3.57313986534429487486245e-6 3.40990836822891498427475e-6 -3.25068270307345204280062e-6
-3.09664281177426334650092e-6 -2.94850525525686480829912e-6 2.80665973474327992893084e-6 -2.67126655092034278510913e-6
-2.54232645463711855104291e-6 -2.41973084706072765759526e-6 2.30329790657144678047261e-6 -2.19279858239142809278429e-6
-2.08797525858144649867795e-6 -1.98855509664277572002533e-6 1.89425950383205962965968e-6 -1.80481077554640999008616e-6
-1.71993667486230360216587e-6 -1.63937350695163431013566e-6 1.56286809742050506498691e-6 -1.49017897541382049460182e-6
-1.42107698320980838872778e-6 -1.35534547592993418593926e-6 1.29278023216599595149307e-6 -1.23318916465834482038092e-6
-1.17639189667657733670628e-6 -1.12221925230261809446226e-6 1.07051269582580812074512e-6 -1.02112374578055380452666e-6
-9.73913381943324400181410e-7 -9.28751458232363019839601e-7 8.85516130456926286226155e-7 -8.44093304898256052382559e-7
-8.04376111514265573295386e-7 -7.66264403951232576843984e-7 7.29664287373838906809768e-7 -6.94487674280728048894371e-7
-6.60651867874228148553266e-7 -6.28079172137988419578874e-7 5.96696527498117837759405e-7 -5.66435170766530310067680e-7
-5.37230317962752807143759e-7 -5.09020868562138680566566e-7 4.81749129708898212219011e-7 -4.55360558950023344623994e-7
-4.29803524082310118727974e-7 -4.05029078752705602193386e-7 3.80990752507206243530524e-7 -3.57644354041837875180598e-7
-3.34947786468121019958965e-7 -3.12860873462842532972891e-7 2.91345195226416713551409e-7 -2.70363933224514942961784e-7
-2.49881722733142659938138e-7 -2.29864512247313323521787e-7 2.10279428847409605518534e-7 -1.91094648644810100435691e-7
-1.72279271449009551689110e-7 -1.53803198811887326498108e-7 1.35637014610568689672582e-7 -1.17751867328005778618111e-7
-1.00119353179427198668451e-7 -8.27113992125062223333403e-8 6.55001454786829667945571e-8 -4.84578253315883652140245e-8
-3.15566428548056904877938e-8 -1.47686463538867792940184e-8 -1.93440323503975035560095e-9 1.85811702675490093069905e-8
--3.52008900109840054575283e-8 5.18235234710183366677484e-8 -6.84799231010034696680345e-8 8.52020112676924708187037e-8
--1.02022973578716713168619e-7
-""".split()),
-        HC=dict(B="69/100", M=4, step="1/2", top="22", grid=(4000, 32),
-                weights={6: '3509969479/1000000000', 37: '723342131/1000000000', 38: '32105531/62500000'}),
+        HC1=dict(B="693/1000", M=4, step="1/2", top="15.5", n=1, grid=(4000, 32),
+                weights={0: '440183223/500000000', 23: '1382555903/1000000000'}),
+        HC2=dict(B="693/1000", M=4, step="1/2", top="22.7", n=2, grid=(4000, 32),
+                weights={8: '70479253/25000000', 38: '498087419/1000000000', 39: '190174737/250000000'}),
+        HL=dict(B="693/1000", c2="1/500", step="1/8", top="22.7", grid=(4000, 32),
+                weights={130: '216275539/62500000000'}),
     ),
 }
+
+
+def expand(d):
+    d = dict(d)
+    d["a"] = [d["weights"].get(k, "0") for k in range(max(d["weights"]) + 1)]
+    return d
 
 
 def main():
@@ -510,27 +557,34 @@ def main():
     for name, rung in RUNGS.items():
         if which not in ("all", name):
             continue
-        for key in ("H1", "H2"):
+        for key, data in rung.items():
+            if key == "primes":
+                continue
             t = time.time()
-            win = Locator(rung[key])
-            value, used, info = certify(win, rung[key]["grid"][1], rung[key]["grid"][0])
+            if key in ("H1", "H2"):
+                win = Locator(data)
+                value, used, info = certify(win, data["grid"][1], data["grid"][0])
+                assert value > 0
+                line = (f"box {data['box']}  S({key}) in "
+                        f"[{value.lower().str(8, radius=False)}, {value.upper().str(8, radius=False)}] > 0")
+            elif key == "HL":
+                win = LowerCount(expand(data))
+                value, used, info = certify(win, data["grid"][1], data["grid"][0])
+                ceiling = win.ceiling()
+                assert value > ceiling
+                line = (f"interval (0, {data['top']}]  S(HL) in "
+                        f"[{value.lower().str(10, radius=False)}, {value.upper().str(10, radius=False)}] > max, "
+                        f"max <= {ceiling.str(10)}: count >= 2")
+            else:
+                win = Counter(expand(data))
+                value, used, info = certify(win, data["grid"][1], data["grid"][0])
+                floor, n = win.floor(), data["n"]
+                assert value < (n + 1) * floor
+                line = (f"interval (0, {data['top']}]  S({key}) in "
+                        f"[{value.lower().str(10, radius=False)}, {value.upper().str(10, radius=False)}] < {n + 1}m, "
+                        f"m >= {floor.str(10)}: count <= {n}")
             assert used == rung["primes"], used
-            assert value > 0
-            print(f"{name}  B = {2 * win.half_band}  box {rung[key]['box']}  S({key}) in "
-                  f"[{value.lower().str(8, radius=False)}, {value.upper().str(8, radius=False)}]  "
-                  f"prime powers {used}  {time.time() - t:.0f} s", flush=True)
-        t = time.time()
-        d = dict(rung["HC"])
-        top = max(d["weights"])
-        d["a"] = [d["weights"].get(k, "0") for k in range(top + 1)]
-        win = Counter(d)
-        value, used, info = certify(win, d["grid"][1], d["grid"][0])
-        assert used == rung["primes"], used
-        floor = win.floor()
-        assert value < 3 * floor
-        print(f"{name}  B = {2 * win.half_band}  counting interval (0, {d['top']}]  S(HC) in "
-              f"[{value.lower().str(10, radius=False)}, {value.upper().str(10, radius=False)}] < 3m, m >= {floor.str(10)}  "
-              f"prime powers {used}  {time.time() - t:.0f} s", flush=True)
+            print(f"{name}  B = {2 * win.half_band}  {line}  prime powers {used}  {time.time() - t:.0f} s", flush=True)
 
 
 if __name__ == "__main__":
