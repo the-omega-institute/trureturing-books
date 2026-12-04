@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2c3d54d03766411aea1aa0b43b5759c028db7c25",
-  "pinned_at": "2026-12-04T17:11:20Z",
+  "commit": "6ddd885066e4dd32ef807d57e2387a9b4b66193d",
+  "pinned_at": "2026-12-04T18:29:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1154,6 +1154,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/MomentMinors/MultibandExactSine.exact_error_comparison": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandExactSine",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandExactSine.exact_error_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:6db48a5cf5bb486f75a282f2f236de61f5e19f08749f5e472857cd1fbbfee965",
+      "line": 343,
+      "signature": "theorem exact_error_comparison {n q : ℕ} (hnq : q < n) (a : ℤ → ℂ) : let exactError",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandExactSine.symbol_lower_exact": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandExactSine",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandExactSine.symbol_lower_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:6db48a5cf5bb486f75a282f2f236de61f5e19f08749f5e472857cd1fbbfee965",
+      "line": 296,
+      "signature": "theorem symbol_lower_exact {n q : ℕ} (hnq : q < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (ha : ∀ d, (q : ℤ) < |d| → a d = 0) (hc : ∀ d, a (-d) = conj (a d)) (hPSD : ∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) (z : ℂ) (hz : ‖z‖ = 1) : -2 * (∑ j ∈ Finset.Icc 1 q, (1 - sineLagWeight n j) * ‖a j‖) ≤ (a 0).re + 2 * ∑ j ∈ Finset.Icc 1 q, (a j * z ^ j).re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/MomentMinors/MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns": {
       "module": "D5/S3/Analytic/MomentMinors/MultibandProbePositivity",
       "name": "D5.S3.Analytic.MomentMinors.MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns",
@@ -1171,14 +1197,9 @@
       "module": "D5/S3/Analytic/MomentMinors/MultibandSymbolLowerBound",
       "name": "D5.S3.Analytic.MomentMinors.MultibandSymbolLowerBound.symbol_lower_of_all_probes",
       "kind": "theorem",
-      "statement_id": "sha256:98300fa7440648a3336fc1fdd4b736698fb2ea3cb4a8f37651a5aee4b0dd7248",
+      "statement_id": "sha256:987992e9ad6dec6e0fd5cdac1f4900e42001e080be0b1b2ea712a10fb1dce5c3",
       "line": 394,
-      "signature": "theorem symbol_lower_of_all_probes {n q : ℕ} (hnq : q < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (ha : ∀ d, (q : ℤ) < |d| → a d = 0) (hc : ∀ d, a (-d) = conj (a d)) (hPSD : ∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) (z : ℂ) (hz : ‖z‖ = 1) : -2 * (1 - Real.cos (Real.pi / (n + 1 : ℝ))) * (∑ j ∈ Finset.Icc 1 q, (j : ℝ) ^ 2 * ‖a j‖) ≤ (a 0).re + 2 * ∑ j ∈ Finset.Icc 1 q, (a j * z ^ j).re",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem symbol_lower_of_all_probes {n q : ℕ} (hnq : q < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (ha : ∀ d, (q : ℤ) < |d| → a d = 0) (hc : ∀ d, a (-d) = conj (a d)) (hPSD : ∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) (z : ℂ) (hz : ‖z‖ = 1) : -2 * (1 - Real.cos (Real.pi / (n + 1 : ℝ))) * (∑ j ∈ Finset.Icc 1 q, (j : ℝ) ^ 2 * ‖a j‖) ≤ (a 0).re + 2 * ∑ j ∈ Finset.Icc 1 q, (a j * z ^ j).re"
     },
     "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity.relative_gram_sharp": {
       "module": "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity",
@@ -15720,7 +15741,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeChordMonotonicity.derivative_neg",
       "kind": "theorem",
-      "statement_id": "sha256:412f6154d402851461babbbeb1cda40611a60f0a200cedfaa2f8fe30f6c9f6ee",
+      "statement_id": "sha256:d7937cb183d9f0a644f68f8e6de69ec9dbc4f09ac03f1c9e910e5f970736195f",
       "line": 146,
       "signature": "public theorem derivative_neg {a b d t x : ℝ} (ha : 0 < a) (hab : a < b) (hd : 0 < d) (ht : 0 < t) (hlo : log 2 < a*t) (hhi : b*(t+d) < log 3) (hxa : sinh (a*t-log 2) < x) (hxb : x < sinh (b*t-log 2)) : let read",
       "axioms": [
@@ -15733,7 +15754,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeChordMonotonicity.upper_boundary",
       "kind": "theorem",
-      "statement_id": "sha256:412f6154d402851461babbbeb1cda40611a60f0a200cedfaa2f8fe30f6c9f6ee",
+      "statement_id": "sha256:d7937cb183d9f0a644f68f8e6de69ec9dbc4f09ac03f1c9e910e5f970736195f",
       "line": 335,
       "signature": "public theorem upper_boundary {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hab : a < b) (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d)<log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : let A",
       "axioms": [
@@ -15746,7 +15767,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeCommonOffset",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeCommonOffset.common_offset_eq",
       "kind": "theorem",
-      "statement_id": "sha256:3574a09c06c2afca2c6f89b1a26673397496d55df5407ffaf8259c8fffb56336",
+      "statement_id": "sha256:a53674842e9a82fbeb85bc3b2178d3506fd99c4aac03178dfb4a7193bc79e2e3",
       "line": 100,
       "signature": "public theorem common_offset_eq {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : commonOffsetSet rates d t₀ t₁ = commonOffsetRegion a b d t₀ t₁",
       "axioms": [
@@ -15759,7 +15780,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptHull",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeSweptHull.endpoint_hull",
       "kind": "theorem",
-      "statement_id": "sha256:08e3c74ddbfd477102117e8941074cc5872d439caf21e9b7835b026eb24ce4c0",
+      "statement_id": "sha256:8cc616d6d07a997455114097a4de9e3e9abfc8af947fd2d6a11c20e541cda2af",
       "line": 129,
       "signature": "public theorem endpoint_hull {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : convexHull ℝ (sweptVertices rates d t₀ t₁) = endpointHull a b d t₀ t₁",
       "axioms": [
@@ -15772,7 +15793,7 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptLowerBoundary",
       "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeSweptLowerBoundary.lower_boundary",
       "kind": "theorem",
-      "statement_id": "sha256:c1b905bea83f3f54ddd2be9838c861df5c79c9b55c9c36e1b299e62c2bdaf8ac",
+      "statement_id": "sha256:2ac1fb80095a283fb5c9d0f07cb6d6d6efcd904dc3ed9c1684cb72a13ae1fac1",
       "line": 99,
       "signature": "public theorem lower_boundary {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a * t₀) (hhi : b * (t₁ + d) ≤ log 3) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : let F",
       "axioms": [
