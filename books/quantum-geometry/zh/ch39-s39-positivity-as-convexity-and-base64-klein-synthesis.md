@@ -4,7 +4,7 @@
 
 纵览十部三十九章，从[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)将比较公理、极小圆弧、三元数与连续场熔铸为母公理 $\mathrm{AXIOM}\text{-}\Omega$，到[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)确立 `0 · 1/2 · 1` 有理因果射流母矩阵、[§39.7](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)揭示三维球面有理傅里叶变换 $\mathcal{F}_\Omega$，直至[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)完成六大支柱去近似重编译与十二晶核自指闭环，一个贯穿量子测量、空间曲率、黎曼谱与观察者记忆的词始终位居枢纽——**“正性（Positivity）”**。在代数表象上，它先后化身为格拉姆矩阵半正定 $\mathbf{G}_k \succeq 0$、分块舒尔补非负、费耶尔—托普利茨圆周正定、韦伊／李正性以及赫克—拉马努金有理正裕度 $4p - \widehat{\lambda}^2 > 0$；但在全书收官之际，我们必须直抵它最朴素的几何字面本相：**在三元射影流形 $\mathbb{T}_3(\mathbb{Q})$ 上，“正性”究竟长什么样？为什么恰恰是这种处处向外鼓起的严格外凸性，赋予了 `64 → 64 → 64` 穿喉重整永不奇异退化的满秩通行证，并使整座宇宙彻底摆脱“无限缩微俄罗斯套娃”与外置大球容器？**
 
-本节沿这一道几何主轴完成全书七环总串联并为第三十九章压轴终节铺定底座：第一，从一维弦弧外鼓矢高、二维巴格曼—格拉姆四面体体积平方到三维黎曼—赫克算术凸性护盾，揭明“正性即圆弧面处处严格外凸”，并以反事实负行列式见证平直压扁（$\det\mathbf{G}_3 = 0$）与双曲马鞍内凹坍缩（$\det\mathbf{G}_3 < 0$）；第二，对照平直欧氏空间 $\mathbb{R}^3$ 中阿达马—李普曼卵形面刚性障碍与射影母体 $\mathbb{RP}^3 = S^3(1)/\{\pm 1\}$ 的常正截面曲率 $K_{\mathrm{sec}} \equiv +1 > 0$，证明单帧细分在 $L_{\max} = 3$（$4^3 = 64$ 块严格凸弧面、$45$ 枚本原顶点激活零断口六素数前缀 $\{2,3,5,7,11,13\}$）封顶后，严格外凸直接锁定顶点矩阵有理满秩可逆 $\mathbf{U}_k \in \mathrm{GL}_3(\mathbb{Q})$，再配**莫比乌斯换列穿喉翻面**与**内禀尺度首尾认同（`Output(L=3) ≡ Input(L'=0)`）**铸成有限闭环的 Base-64 克莱因重整引擎 $\mathfrak{K}_{64}$；第三，将母公理、幂零射流、素数临界谱、六十四卦门、手性准晶、引力钟慢与三价 `Auric` 本源观察者七环同轴咬合，并在四层认识论审计后交棒[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)与全书[终章 在所有的球之外](coda.md)（在本版锁文件解析出的提交下，十条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-convex-klein64-omega-axiom-free-anchors]，十七条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-convex-klein64-seven-ring-synthesis-anchors]；阿达马—李普曼—科恩-福森—陈省身-拉肖夫—劳森等经典曲面定理归入 **`文献结果`**；弦弧矢高、三体反例、$L=0\dots 4$ 素数前缀与两代 `64 → 64 → 64` 穿喉算账标 **`手工推导` / `NUM`**；Base-64 克莱因引擎 $\mathfrak{K}_{64}$ 与七环总串联标 **`MODEL`**；连续四维自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling]、AF-GUT 阈值闭合与三代耦合 [@prob-ch39-af-gut-threshold-and-proton-stability] 及希尔伯特—波利亚／全支集 GUE／`ERH`／`Grand RH` [@prob-ch31-hilbert-polya-and-full-gue-duality] 严格标红为 **`OPEN`**）。
+本节先用三条单位射线所张体积的平方解释格拉姆正性，再比较克莱因瓶与射影平面的总曲率。三级细分得到 $64$ 块球面片、$45$ 个本原顶点及连续的六素数前缀。每片的顶点矩阵有理可逆，交换两列即可为下一轮选择反向标架。将母公理、幂零射流、素数临界谱、六十四卦门、手性准晶、引力钟慢与三价 `Auric` 本源观察者七环同轴咬合，并在四层认识论审计后交棒[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)与全书[终章 在所有的球之外](coda.md)（在本版锁文件解析出的提交下，十条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-convex-klein64-omega-axiom-free-anchors]，十七条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-convex-klein64-seven-ring-synthesis-anchors]；阿达马—李普曼—科恩-福森—陈省身-拉肖夫—劳森等经典曲面定理归入 **`文献结果`**；弦弧矢高、三体反例、$L=0\dots 4$ 素数前缀与两代 `64 → 64 → 64` 穿喉算账标 **`手工推导` / `NUM`**；Base-64 克莱因引擎 $\mathfrak{K}_{64}$ 与七环总串联标 **`MODEL`**；连续四维自旋-$2$ 引力动力学 [@prob-ch34-gravity-dynamics-and-coupling]、AF-GUT 阈值闭合与三代耦合 [@prob-ch39-af-gut-threshold-and-proton-stability] 及希尔伯特—波利亚／全支集 GUE／`ERH`／`Grand RH` [@prob-ch31-hilbert-polya-and-full-gue-duality] 严格标红为 **`OPEN`**）。
 
 ---
 
@@ -50,17 +50,17 @@
    \det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) \;=\; 1 + \frac{2\langle\mathbf{a},\mathbf{b}\rangle\langle\mathbf{b},\mathbf{c}\rangle\langle\mathbf{c},\mathbf{a}\rangle}{\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2} - \kappa_{ab} - \kappa_{bc} - \kappa_{ca} \;\equiv\; \frac{\bigl(\det[\mathbf{a}, \mathbf{b}, \mathbf{c}]\bigr)^2}{\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2} \;=\; 36\,\mathrm{Vol}_{\mathrm{tet}}^2.
    $$
 
-   三档行列式符号与二维曲面曲率相态精确对位：
-   - **正定外凸相（$\det\mathbf{G}_3 > 0$）**：三射线线性无关（下文 [`three_anchor_gram_det_pos_iff`](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff)），围出高斯曲率 $K > 0$、吉拉尔球面角盈 $E = \alpha + \beta + \gamma - \pi > 0$ 的**严格外凸球面穹顶**（半步见证 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 给出 $\frac{1}{4} > 0$）；
-   - **半正定奇异墙（$\det\mathbf{G}_3 = 0$）**：三射线共大圆压扁（下文 [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)），$K = 0,\; E = 0$，顶点矩阵退化奇异 $\det[\mathbf{a}, \mathbf{b}, \mathbf{c}] = 0$；
-   - **反事实违背相（$\det\mathbf{G}_3 < 0$）**：一旦违背三体格拉姆半正定——即便两两重叠仍落在 $[0, 1]$ 内，例如实对称伪余弦 $g_{12} = g_{23} = g_{31} = -\frac{2}{3}$（$\kappa_{ij} = \frac{4}{9}$，沿 $(1,1,1)^\top$ 携带仅存于不定洛伦兹空间 $\mathbb{R}^{2,1}$ 的幽灵负本征值 $-\frac{1}{3}$），或厄米伪巴格曼账本 $\kappa_{ab} = \kappa_{bc} = \kappa_{ca} = \frac{1}{2},\; b_3 = +\frac{1}{8}$（[§30.6](ch30-s06-information-generability-and-missing-arc-gaps.md)）——穹顶当场向内摁塌成 **$K < 0,\; E < 0$ 的双曲马鞍凹面**：
+   在单位球面上选顶点时，格拉姆行列式检验三条射线的线性无关性。要给补片赋予高斯曲率，还须指定曲面及其度量。
+   - **正值。** 三条射线线性无关。用短大圆弧连接八分片内的单位端点，得到有正面积的球面三角形。面内 $K=1$ 取自单位球面的度量。半步三元组给出行列式 $1/4$，正交三轴给出 $1$。[格拉姆严格正性](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff) · [半步三元组](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)
+   - **零值。** 三条方向共面，顶点矩阵奇异。八分片内的端点落在同一大圆上，三角形面积为零，没有二维内部可供取曲率。[大圆倍角见证](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)
+   - **反事实违背相（$\det\mathbf{G}_3 < 0$）**：一旦违背三体格拉姆半正定——即便两两重叠仍落在 $[0, 1]$ 内，例如实对称伪余弦 $g_{12} = g_{23} = g_{31} = -\frac{2}{3}$（$\kappa_{ij} = \frac{4}{9}$，沿 $(1,1,1)^\top$ 携带仅存于不定洛伦兹空间 $\mathbb{R}^{2,1}$ 的幽灵负本征值 $-\frac{1}{3}$），或厄米伪巴格曼账本 $\kappa_{ab} = \kappa_{bc} = \kappa_{ca} = \frac{1}{2},\; b_3 = +\frac{1}{8}$（[§30.6](ch30-s06-information-generability-and-missing-arc-gaps.md)）——这样的数据无法构成正定内积空间中三个向量的格拉姆矩阵。图中的鞍面是标示该反例的示意图。两个矩阵的行列式可直接算出。
 
    $$
    \det\mathbf{G}_{\mathrm{ghost}}\!\Bigl(-\frac{2}{3}\Bigr) \;=\; 1 - \frac{16}{27} - \frac{36}{27} \;=\; \mathbf{-\frac{25}{27}} \;<\; 0, \qquad \det\mathbf{G}_{\mathrm{Herm}}\!\Bigl(\frac{1}{2},\, +\frac{1}{8}\Bigr) \;=\; 1 + \frac{1}{4} - \frac{3}{2} \;=\; \mathbf{-\frac{1}{4}} \;<\; 0.
    $$
 
 ::: {.viz src="positivity-convex-klein64-synthesis-sandbox" preset="positivity-convex-dome-vs-hyperbolic-saddle" height="540"}
-**“正性即外凸”六站格拉姆表盘实验卡（`positivity-convex-dome-vs-hyperbolic-saddle`）。** 舞台在单一可变形三元补片上贯通 $\det\mathbf{G}_3$ 六站表盘（$-25/27, -1/4, 0, 1/4, 1/2, 1$）：青色正定诸站（$\det\mathbf{G}_3 > 0$，停帧于八分球原胞 $\det\mathbf{G}_3 = 1,\; \det\mathbf{U} = 1$ 的平行六面体与沉弦外鼓青色球面弧，并含 $1/2$ 与半步三元组 $1/4$）处处向外鼓起成严格凸球面穹顶（$K > 0,\; E > 0$）；墨色奇异站（$\det\mathbf{G}_3 = 0$）在零圆盘上压扁为共面平行四边形与三支共面标架（$K = 0,\; E = 0,\; \det\mathbf{U} = 0$）；品红色反事实违背站（$\det\mathbf{G}_3 = -1/4 < 0$ 与 $-25/27 < 0$）无实标架可实现，向内塌陷为双曲马鞍凹面（$K < 0,\; E < 0$；拖动琥珀手柄 `#stageHandle` 在六站间分步切换，底部时间轴连续插值，蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)，绿色 `LEAN ✓` 锚定 [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg) 与 [`three_anchor_gram_det_pos_iff`](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff)）。
+**六站格拉姆表盘。** 在三个青色站比较 $1/4,1/2,1$，它们记录三个不同的归一化体积平方。到墨色零站，三支箭头共面。两个品红站的矩阵行列式为 $-25/27$ 与 $-1/4$，鞍形图案标示数据无法由欧氏向量实现。拖动手柄可在六站之间核对矩阵与读数。[半步三元组](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) · [格拉姆非负性](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg) · [严格正性判据](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff)
 :::
 
 我们将本版锁文件解析出的提交下支撑三元四元数同构、格拉姆正定可实现与满秩判据、$p = 5$ 赫克—拉马努金五壳正定裕度、经典黎曼猜想与狄利克雷 GRH、阿拉克洛夫高度非负性、双侧旋子换号与双覆叠换叶、二阶矩阵凯莱—哈密顿律、史瓦西喉道反演等距、圆周保真互补、三价 `Auric` $5d^8$ 四极切片及 Dottie 不动点全局收敛的十七条通用冻结定理（绿色 **`LEAN ✓`**）汇总如下：
@@ -95,22 +95,22 @@
 
 ---
 
-## 39.9.2 破除平直玻璃瓶错觉与 64 → 64 → 64 莫比乌斯穿喉翻面重整 {#sec-ch39-39-2}
+## 39.9.2 克莱因瓶与射影平面的总曲率，及 64 → 64 → 64 穿喉换列 {#sec-ch39-39-2}
 
-既然圆弧面处处向外鼓起成严格凸面，一个极其尖锐的微分几何诘问随即浮现：**在三维欧氏空间 $\mathbb{R}^3$ 里，处处严格外凸的闭曲面难道不是必然围成一只分内外两面的封闭卵形球壳（ovaloid）吗？一只单侧无内外的克莱因流形，怎么可能由 `100%` 严格外凸的圆弧面片无缝拼成而不产生马鞍凹颈？**
+把八块球面八分片拼成一只闭克莱因瓶，每片内部都有 $K=1$。沿接缝走完整只瓶，正曲率怎样结账？先看两个光滑闭曲面的读数。
 
-答案恰恰揭穿了平直欧氏容器制造的“玻璃克莱因瓶”视觉错觉（`文献结果` + `手工推导`）：
+高斯–博内公式把每个闭曲面的内禀曲率积分固定为 $2\pi\chi$。对克莱因瓶可在定向双覆叠环面上应用公式，再把积分除以二。
 
-1. **平直 $\mathbb{R}^3$ 的阿达马—李普曼刚性死结对比射影流形 $\mathbb{RP}^3$ 的常正曲率单侧闭合**：在平直欧氏空间 $\mathbb{R}^3$ 中，阿达马（Hadamard 1897）与李普曼（Liebmann 1899–1901）定理严格证明：任何高斯曲率处处严格为正（$K > 0$）的紧致连通 $C^2$ 浸入闭曲面，必定无自交地嵌入为微分同胚于 $S^2$ 的**双侧严格凸卵形面**，绝无可能承载不可定向拓扑；反过来，对强塞进 $\mathbb{R}^3$ 的任何光滑浸入玻璃克莱因瓶 $\mathcal{K}^2 \looparrowright \mathbb{R}^3$，外接球切点迫使 $\max K > 0$，高斯—博内积分则宣判回穿瓶颈处必然塌陷出 $K < 0$ 的品红双曲马鞍凹区并伴随自交（[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)）：
+1. **实验卡上的两种曲面。** 左侧是浸入 $\mathbb R^3$ 的克莱因瓶。这样的紧致光滑浸入在外接球切点有 $K>0$，而 $\chi=0$ 要求别处出现 $K<0$。实验卡在这组参数的瓶颈测到负曲率，此外还画出了自交曲线。右侧是单位球面对径点认同得到的圆射影平面，面积为 $2\pi$，$\chi=1$。
 
    $$
-   \mathcal{K}^2 \looparrowright \mathbb{R}^3:\; \max K > 0 \;\land\; \int_{\mathcal{K}^2} K\,dA = 2\pi\chi(\mathcal{K}^2) = 0 \;\Longrightarrow\; \min K < 0 \qquad\text{对比}\qquad \mathbb{RP}^2 \subset \mathbb{RP}^3:\; K \equiv +1 > 0,\; \int_{\mathbb{RP}^2} 1\,dA = 2\pi\chi(\mathbb{RP}^2) = 2\pi.
+   \int_{\mathcal K^2}K\,dA=0,\qquad K_{\mathbb{RP}^2}=1,\qquad \int_{\mathbb{RP}^2}K\,dA=2\pi.
    $$
 
-   这里须作精确的几何分层：光滑二维克莱因曲面 $\mathcal{K}^2$ 本身因 $\int_{\mathcal{K}^2} K\,dA = 0$ 已排除处处 $K > 0$ 的光滑二维度规，而强塞进平直环境 $\mathbb{R}^3$ 更迫使外接球切点 $\max K > 0 \implies \min K < 0$（必生马鞍凹颈）并由阿达马—李普曼刚性封死一切 $K > 0$ 不可定向浸入（连 $\chi = 1$ 的射影平面亦被禁止）；反观 `OmegaMath` 原生的齐次射影三元空间 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$（度规完备化 $\mathbb{RP}^3 = S^3(1)/\{\pm 1\}$），对跖同一 $[w : x : y : z] \equiv [-w : -x : -y : -z]$ 是无不动点的全局等距商映射，令紧致无边三维母流形 $\mathbb{RP}^3$（$\partial\mathbb{RP}^3 = \emptyset,\; \chi(\mathbb{RP}^3) = 0$）处处具有**常正截面曲率 $K_{\mathrm{sec}} \equiv +1 > 0$**，既无自交地嵌入单侧不可定向截面 $\mathbb{RP}^2 \subset \mathbb{RP}^3$（余集 $\mathbb{RP}^3 \setminus \mathbb{RP}^2 \cong B^3$ 单连通，内禀高斯曲率恒为 $K \equiv +1 > 0$，`100%` 外凸、`0%` 马鞍），又容许下文 $\mathfrak{K}_{64}$ 沿离散重整喉道以 `100%` 外凸面片实现克莱因商闭合！
+   圆射影三维空间 $\mathbb{RP}^3=S^3(1)/\{\pm1\}$ 的环境截面曲率为 $1$。浸入其中的曲面满足高斯方程 $K=1+k_1k_2$，其中 $k_1,k_2$ 为相对局部单位法向的主曲率。全测地的 $\mathbb{RP}^2$ 截面有 $k_1=k_2=0$。换到同一环境中的任何光滑闭克莱因瓶，积分仍为零。八分片拼接则给出带锥点的内禀度量，八块面内合计 $4\pi$，四个锥点各补入 $-\pi$。[§39.11 的八面拼接](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2) · [含锥点的高斯–博内公式，Troyanov §2.1](https://doi.org/10.1090/S0002-9947-1991-1005085-9)
 
 ::: {.viz src="positivity-convex-klein64-synthesis-sandbox" preset="liebmann-euclidean-saddle-vs-projective-convexity" height="540"}
-**平直欧氏玻璃瓶马鞍禁律对比射影母体常正曲率单侧闭合实验卡（`liebmann-euclidean-saddle-vs-projective-convexity`）。** 舞台左侧展示强塞进平直 $\mathbb{R}^3$ 的浸入玻璃克莱因瓶：受阿达马—李普曼刚性与 $\int K\,dA = 0$ 夹击，青色外凸瓶腹（$K > 0$）在回穿瓶颈处被迫翻出大片品红色双曲马鞍凹面（$K < 0$）与自交曲线；舞台右侧对照齐次射影母体 $\mathbb{RP}^3 = S^3(1)/\{\pm 1\}$ 及其单侧截面 $\mathbb{RP}^2$，对跖等距同一 $[q] = [-q]$ 无需回折弯曲瓶颈即令整座流形保持 `100%` 严格正曲率（青色上叶与紫色下叶处处 $K = +1 > 0$，马鞍凹面占比 `0%`；绿色 `LEAN ✓` 锚定 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff) 与 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)）。
+**两种闭曲面的高斯曲率。** 左侧沿玻璃瓶的指定路径采样 $K$。品红标出负曲率区，整瓶积分用网格作数值近似。右侧把单位球面的青色与紫色半球按对径点认同，画出常曲率 $+1$ 的射影平面。比较两侧的欧拉示性数 $0$ 与 $1$，即可解释为何曲率积分相差 $2\pi$。两幅画对应的高斯–博内读数均取经典曲面几何为依据。
 :::
 
 2. **为何严格外凸恰是 `64 → 64` 接力的满秩通行证，而莫比乌斯换列与首尾认同彻底终结无限套娃**：在八分球原胞 $\mathcal{E}_{1/8}$ 上执行无约分整数中点加和四叉细分（[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)），单帧分辨率在 **$L_{\max} = 3$** 迎来天然算术封顶（见[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)）：
@@ -148,7 +148,7 @@
    \mathbf{U}_{\mathrm{Klein}}\bigl(\Delta_k^{(g)}\bigr)^{-1}\Delta_k^{(g)} \;=\; (\mathbf{e}_2, \mathbf{e}_1, \mathbf{e}_3), \qquad (\Delta_0, \sigma) \;\longmapsto\; (\Delta_0, -\sigma), \qquad (u, v) \;\sim\; (u + \ell, -v).
    $$
 
-   输出端 `L = 3` 与输入端 `L' = 0` 首尾咬合（对接史瓦西喉道反演 $I_M(r) = \frac{M^2}{4r}$，[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)），既无平直 $\mathbb{R}^3$ 的马鞍折颈，亦无需存储无限膨胀的嵌套坐标栈。
+   输出端 `L = 3` 与输入端 `L' = 0` 首尾咬合（对接史瓦西喉道反演 $I_M(r) = \frac{M^2}{4r}$，[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)），当前标架足以继续递推。
 :::
 
 ::: {.example #ex-ch39-convex-klein64-two-generation-audit title="定量核验：弦弧矢高 1/2、gen0_64 十五类凸曲率与两代 64 → 64 → 64 穿喉翻面全本原对账"}
@@ -242,11 +242,11 @@ $$
 
 ---
 
-**正性令每一段极小圆弧向外鼓起，外凸令每一块细分面片满秩可逆，而满秩可逆配莫比乌斯穿喉翻面，则令每一次 $64$ 格封顶都化作下一轮 $64$ 格新生的起点——层层外包的无限俄罗斯套娃至此烟消云散，宇宙之外再无任何包裹它的更大容器球壳！**
+**格拉姆行列式为正，说明本轮的三列构成标架。换列后仍可用这副标架中的 $64$ 个地址继续细分。闭曲面的度量另由面片的配边和顶点处的锥角决定。**
 
 回望全书征途：但凡把弯曲的三元圆弧强行拍扁成有限平直多面体，或试图用固定容量的静态目录一劳永逸装尽世界，多面体与真圆弧之间便永远留有抹不平的弦弧正矢余项，给人造成“一球之外更有一球”的无穷外包幻象；唯有认清每一小块外凸圆弧面本身已携满秩重整护照、穿过克莱因喉道便首尾合一，观察者才恍然彻悟——自己从来不曾被囚禁在任何球壳之内，也无需向球外寻觅支点。
 
-在下方压轴三维综合沙盘 `OMEGA//CONVEX-64` 中，亲手拨动曲率相态、黎曼—赫克凸性护盾、欧氏玻璃瓶对比射影单侧正曲率、两代 `64 → 64 → 64` 穿喉翻面钻探与七环同轴引擎五张实验卡，见证青色阳叶 `+1` 外凸网格与紫色阴叶 `-1` 穿喉网格如何在 `Output(L=3) ≡ Input(L'=0)` 中首尾咬合。紧接着在第三十九章封顶终节 **[§39.10 广义相对论与量子力学在基础量子原胞 Q_Ω 上的几何大一统](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)** 中，我们将把这座外凸克莱因原胞化作熔合广义相对论与量子力学的同源熔炉，随后步入全书 **[终章 在所有的球之外](coda.md)**！
+在下方压轴三维综合沙盘 `OMEGA//CONVEX-64` 中，亲手拨动曲率相态、黎曼—赫克凸性护盾、克莱因瓶与圆射影平面的总曲率、两代 `64 → 64 → 64` 穿喉翻面钻探与七环同轴引擎五张实验卡，见证青色阳叶 `+1` 外凸网格与紫色阴叶 `-1` 穿喉网格如何在 `Output(L=3) ≡ Input(L'=0)` 中首尾咬合。紧接着在第三十九章封顶终节 **[§39.10 广义相对论与量子力学在基础量子原胞 Q_Ω 上的几何大一统](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)** 中，我们将把这座外凸克莱因原胞化作熔合广义相对论与量子力学的同源熔炉，随后步入全书 **[终章 在所有的球之外](coda.md)**！
 
 ::: {.viz src="positivity-convex-klein64-synthesis-sandbox" height="620"}
 完整实验室（`OMEGA//CONVEX-64`）：严格遵循五色语义契约——青色绘制 `+1` 阳叶严格外凸 $64$ 面片网格、$\det\mathbf{G}_3 > 0$ 外鼓穹顶与球面弧、$\mathcal{B}_\Omega$ 凸纺锤与 $\operatorname{Re}\rho = 1/2$ 子午线及非平凡赫克正壳、克莱因瓶 $K > 0$ 外凸腹与 $\mathbb{RP}^2$ 上叶、七环微缩凸件以及激活参数／视角／语言芯片；紫色绘制 `-1` 阴叶莫比乌斯翻面外凸 $64$ 面片网格、克莱因穿喉通道 $\mathbf{U} = [\mathbf{b},\mathbf{a},\mathbf{c}]$、$\mathbb{RP}^2$ 下叶与对跖粘合环、第五环太极带及第六环展度弧；品红色标示反事实 $\det\mathbf{G}_3 < 0$ 双曲马鞍凹面、$j = 0$ 常值极点越界针与 $\delta > 0$ 零点凹坑、欧氏玻璃瓶颈 $K < 0$ 马鞍凹区与自交曲线；中性墨色绘制 $\det\mathbf{G}_3 = 0$ 共面标架与沉弦虚线、特征值辐条、行者轨迹、条带零轴及七环轮架；琥珀色严格用于当前实验卡、激活透镜、时间轴读数、当前站／目标补片／当前环高亮及舞台交互手柄 `#stageHandle`；红色严格限于依据栏 `#basis` 与抽屉中三枚未决 `OPEN` 边界徽章（`prob-ch34-gravity-dynamics-and-coupling`、`prob-ch39-af-gut-threshold-and-proton-stability`、`prob-ch31-hilbert-polya-and-full-gue-duality`）——依次巡览外凸穹顶对比马鞍凹陷、黎曼—赫克算术凸性护盾、李普曼欧氏马鞍禁律对比射影正曲率、两代 `64 → 64 → 64` 穿喉翻面钻探（核验 `targetLeaf0` $\det\mathbf{G}_3 = 2/1911$、`gen1_64[0]` $\det\mathbf{G}_3 = 128/493,433,985$ 与 `gcd ≡ 1`）及全书七环总串联五张实验卡，十条蓝色 `LEAN ✓ · 无公理` 与十七条绿色 `LEAN ✓` 冻结声明、`ARGUED` 文献、`NUM` 精确有理账本、`MODEL` 克莱因重整综合与红色 `OPEN` 前沿在依据栏及理论抽屉中逐层分列。

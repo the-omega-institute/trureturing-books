@@ -94,6 +94,18 @@ $$
 
 这条充分性结果比 [@prop-orthogonal-syndrome-recovery] 多做了三件事：系数矩阵 $c$ 可以先有非对角相干，再由谱旋转变成正交房间；零谱权重被明确移除，而不是假设每个错误分支都有正概率；恢复族在物理空间的剩余正交补上补齐，因此归一式确实覆盖整个物理输入。它仍然只是一族**有限** Kraus 矩阵的结论，不声称一般捆绑量子信道都有有限 Kraus 表示，也不给出恢复时间或噪声鲁棒性界。
 
+**把镜面相关量写入一个标记比特后，能以多大概率取回原态？（手算）** 给八维系统添一个标记比特。用 $P=E_{00}$ 选中基态 $|0\rangle$，记 $Q=I-P$。八分球的三面镜在同一套逐位地址上分别保留对角线、第零行和第零列。把输入矩阵 $X$ 的缩小副本 $pX$ 放进输出的标记 $00$ 块，把第零列 $cXP$ 放进 $01$ 块，能取多大的 $|c|$？输入 $P$ 时，输出在 $|0,0\rangle,|1,0\rangle$ 上的主块是 $\left(\begin{smallmatrix}p&c\\\bar c&b\end{smallmatrix}\right)$。迹一给出 $b\le1-p$，正半定性给出 $|c|^2\le p(1-p)\le1/4$。[三面镜的逐位地址](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-3)
+
+在 $p=c=1/2$ 时取两个有理 Kraus 算子 $K_+=\tfrac12\binom{I}{I}$、$K_-=\tfrac12\binom{I}{2P-I}$。各自的 $K_\pm^* K_\pm=I/2$，因此它们给出保迹信道。按标记位排列的四个输出块为
+
+$$
+\mathcal E(X)=\frac12\begin{pmatrix}X&XP\\PX&PXP+QXQ\end{pmatrix}.
+$$
+
+对密度态 $\rho$，在计算基测得标记 $0$ 和系统 $i$ 的联合概率是 $\rho_{ii}/2$。若要读出 $\rho_{i0}$（$i>0$），在重复制备的输出上测量标记的 Pauli $X$ 与系统可观测量的乘积。系统端选 $E_{0i}+E_{i0}$ 或 $-\mathrm i E_{0i}+\mathrm i E_{i0}$，乘积的期望值分别给出 $\operatorname{Re}\rho_{i0}$ 和 $\operatorname{Im}\rho_{i0}$。取共轭便得到第零行。
+
+若目的是取回整个输入态，测到标记 $0$ 即可，成功概率为 $1/2$。对任何实现上述两个块、取 $p=c=1/2$ 的信道，这一成功率都是最优的。其上块子信道 $X\mapsto X/2$ 的 Choi 秩为一，故可将 Kraus 族换基，使唯一非零上块为 $I/\sqrt2$。输出的 $01$ 块随即确定对应的下块为 $P/\sqrt2$，即 $L_0=\tfrac1{\sqrt2}\binom{I}{P}$。保迹条件给出 $\sum_{j>0}L_j^*L_j=Q/2$，所以每个 $L_{j>0}$ 都在 $P$ 的像上消失。设成功分支的算子满足 $\sum_\ell T_\ell^*T_\ell\le I$，合成后对所有 $X$ 输出 $sX$，其中 $s>0$。则 $T_\ell L_j/\sqrt{s}$ 构成恒等信道的 Kraus 族，每个都是标量单位阵（见 [`identity_kraus_scalar`](lean:D5/S3/Quantum/Recovery/KrausLeftInverseNecessity.identity_kraus_scalar)）。对 $j>0$，这些标量单位阵在 $P$ 的像上为零，故 $T_\ell L_j=0$。故 $sI=\sum_\ell L_0^*T_\ell^*T_\ell L_0\le L_0^*L_0=P+Q/2$。在 $Q$ 的像中取单位向量便得 $s\le1/2$。[标记信道与成功概率的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7411978902)
+
 **普通编码记号下的纸面代入（应用推导，不是新增的 Lean 专门检查）。** 设物理维数 $n$ 与逻辑维数 $d$ 都是有限正整数，误差指标集 $s$ 有限。令 $V\in M_{n\times d}(\mathbb{C})$ 满足 $V^*V=I_d$，令物理误差族 $(E_i)_{i\in s}$ 中的 $E_i\in M_n(\mathbb{C})$ 满足 $\sum_iE_i^*E_i=I_n$，并设 $F_i=E_iV\in M_{n\times d}(\mathbb{C})$。若逻辑 Knill–Laflamme 条件为
 
 $$

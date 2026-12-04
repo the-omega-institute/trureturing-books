@@ -1,6 +1,6 @@
 # Finite Li Estimation and Phase Access
 
-A bounded score estimates each fixed Li coefficient under the finite harmonic preparation conditions below, retaining the original persistent zero-occurrence law and sharing one signed occurrence across each native two-arc batch. A finite harmonic expansion cancels the inverse-square sampling weight exactly. Finitely many phase states supply attenuated harmonics, and the score compensates for their attenuation. We derive the fixed detector and full-law mean first, then account for copies, queries and score range, quantify preparation error and finite-table approximation, and identify the preparation needed for the exact native phase. Mathematical deductions are `ARGUED`; experimental preparation and readout remain `MODEL`.
+A bounded score estimates each fixed Li coefficient under the finite harmonic preparation conditions below, retaining the original persistent zero-occurrence law and sharing one signed occurrence across each native two-arc batch. A finite harmonic expansion cancels the inverse-square sampling weight exactly. Finitely many phase states supply attenuated harmonics, and the score compensates for their attenuation. Can the fixed native $30^3$ loop supply these copies? Given an additional full horizontal quaternion carrier with a preserved common reference, we construct a finite positive-count compiler: any circle target has angular error below $\varepsilon/2$ using fewer than $672/\varepsilon$ loops, followed by two fixed native addresses converting the carrier into the required phase state. Raw endpoints and a single Hopf ray do not supply that carrier. We first prove the estimator, quantify preparation error and finite-table approximation, then prove the compiler bound and locate the carrier, reset and calibration obligations. Mathematical deductions are `ARGUED`; experimental preparation and readout remain `MODEL`.
 
 ## Li coefficients and native route deficits
 
@@ -511,3 +511,117 @@ In the oriented Pauli frame $X=k,Y=j,Z=-i$, this is exactly the Bloch vector of 
 These fixed gates do not generate the unknown arithmetic phase source. Indeed, put $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. From $u^3=-1$ and its cyclic conjugation of the axes, $Q_8\cup Q_8u\cup Q_8u^2$ is a closed 24-element Hurwitz group containing every octant unit. The kernel of bilateral action consists only of $(1,1),(-1,-1)$: evaluation at $q=1$ forces the two factors to agree, and commutation with $i,j,k$ makes them real central units. These words therefore give at most $24^2/2=288$ signed real four-dimensional actions. The identities $g_1g_2=j,g_2g_1=i$ and $g_1=u$ in §38.18.4 also show that its chiral generators attain this group. Finiteness follows from these actual matrices, not merely a finite alphabet; separately supplied parameterized microloops lie outside this closure statement. Fixed words cannot create the infinitely many unknown Cayley phase gates $V(\theta_o)$ from an occurrence-independent reset.
 
 The native chapter specifies $q_h$ as a preparation and separately assumes fresh copies. The physical obligation here is to supply conditional tensor copies of the exact $q_{\gamma_o}$ for one original analytic occurrence, with a common reference before the hidden rotor, or separately to supply repeatable $V(\theta_o)$. A rational height proxy is not automatically the actual $\gamma_o$. This coupling, repeatability and calibration follow from neither RH, $\mathrm{AXIOM}$-$\Omega$, the equal-length S-arc law nor gate names. Independently redrawing the octant rotor turns each phase state into $I/2$ because $\sum_\sigma R_\sigma=0$, giving $(I/2)^{\otimes N}$ for multiple copies; subsequent processing cannot recover phase. A shared rotor instead gives an average of tensor powers and can retain correlations, but it is not the conditional pure product input in $S$. The resource composition thus keeps the native route experiment while locating the phase-source obligation on its preparation side.
+
+## Fixed instruction loops and referenced phase states
+
+<a id="mirror-arc-qomega-route-fixed-loop-compiler"></a>
+
+**What does the fixed loop supply, and what does finite compilation still require?** `ARGUED / MODEL` The word in [native fixed-time loops §G.3.2](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops) consists of three individually executed addresses $30$. Its instruction arcs are not replaced by the constant arc joining the whole word's endpoints. Retain its $L=(1+i+j+k)/2$, $H_{30}(q)=LqL$ and connection $\alpha=\langle q^{-1}dq,i\rangle$. Put $v=(i+j+k)/\sqrt3$. Since $L=e^{\pi v/3}$ and $L^3=-1$, the vertices from $1$ are $1,L^2,L^4,1$; the three shortest directed arcs concatenate to
+
+$$
+q(s)=e^{sv},\quad 0\le s\le2\pi,\qquad
+\alpha(q'(s))=\frac1{\sqrt3},\qquad J=\frac{2\pi}{\sqrt3}.
+$$
+
+Each leg has angular length $2\pi/3$ and endpoint overlap $-1/2$. The raw endpoint is still $1$, and the word acts identically on every input. The right fiber action is $q\mapsto qe^{i\phi}$, so the horizontal lift is $\widetilde q(s)=q(s)e^{-is/\sqrt3}$: its connection value is $1/\sqrt3-1/\sqrt3=0$. Retaining this lift through $N$ consecutive traversals of the base path gives
+
+$$
+h_N=e^{-iNJ},\qquad H_i(h_N)=h_Ni\bar h_N=i.
+$$
+
+These are four different objects: the connection integral $NJ$, the full horizontal carrier $h_N$, the constant terminal ray $i$, and parallel transport of tangent vectors. Round $S^3$ Levi-Civita transport around this complete great circle is the identity: the unit tangent along the circle returns to itself, and the two constant vectors perpendicular to its plane remain parallel. Tangent transport on the projected sphere belongs to another tangent bundle; its reading does not automatically supply an executable full quaternion. Repeatedly reading the numerical value $J$ supplies neither copies nor a phase gate.
+
+**An existing fixed word converts the full carrier.** Given $h_N$, execute addresses $1\to30$. The preceding address formulas and $L^2=-\bar L$ give the full endpoint map
+
+$$
+\begin{aligned}
+K(q)&=H_{30}(H_1(q))=qL^2=-q\bar L,\\
+H_i(K(h_N))&=h_N(\bar L iL)\bar h_N
+ =h_Nk\bar h_N\\
+&=\cos(2NJ)k+\sin(2NJ)j.
+\end{aligned}
+$$
+
+Thus, in the same $X=k,Y=j,Z=-i$ frame, the converted pure state is $\tau_{2NJ}$, rather than $\tau_{-NJ}$. The conversion uses two fixed endpoint actions, without a variable slope, reversed loop or arbitrary-angle control. One existing chiral right gate $q\mapsto q\bar L$ gives the same ray; we consistently charge two addresses below. This conversion must act on the full carrier: $h_N$ and $h_Ne^{i\chi}$ have the same input Hopf ray but output phases differing by $-2\chi$. For example, $1,i$ both have input ray $i$ and convert to $k,-k$, respectively. Consequently $K$ does not descend to a map depending only on the input Hopf ray; its four-dimensional formula does not automatically define a qubit channel. The allowed overall sign $h_N\mapsto-h_N$ leaves the output unchanged. Without a retained horizontal carrier, raw $30^{3N}$ followed by $K$ always gives $H_i(K(1))=k$, independently of $N$.
+
+**Finite positive-index compilation with explicit constants.** Given a rational tolerance $0<\varepsilon\le1$ and target $e^{i\theta}$, suppose the selector supplies a rational number of turns $\widehat y$ with $2\pi d_{\mathbb T}(\widehat y,\theta/(2\pi))\le\varepsilon/4$, where $d_{\mathbb T}(x,y)=\min_{a\in\mathbb Z}|x-y-a|$. A finite computation produces a positive integer $N\le Q<672/\varepsilon$ such that
+
+$$
+d_{\rm ang}(2NJ,\theta)<\frac\varepsilon2,
+\qquad |e^{2iNJ}-e^{i\theta}|<\frac\varepsilon2,
+\qquad d_{\rm ang}(a,b)=2\pi d_{\mathbb T}(a/(2\pi),b/(2\pi)).
+$$
+
+Here is the complete construction. Starting from $(U_0,V_0)=(1,0)$, iterate
+
+$$
+U_{r+1}=7U_r+12V_r,\qquad V_{r+1}=4U_r+7V_r.
+$$
+
+Choose the first $U_r\ge48/\varepsilon$ and set $Q=U_r,P=2V_r$. The recurrence preserves $U_r^2-3V_r^2=1$, odd $U_r$ and even $V_r$, hence $\gcd(P,Q)=1$. For $r\ge1$, $1/2<V_r/U_r<1/\sqrt3$, so consecutive $U$ values have ratio below $7+4\sqrt3<14$. First crossing therefore gives $48/\varepsilon\le Q<672/\varepsilon$. Put $\beta=2/\sqrt3$. The strict estimate is
+
+$$
+0<\beta-\frac PQ
+=\frac{2}{\sqrt3 Q(Q+\sqrt3 V_r)}<\frac1{Q^2}.
+$$
+
+The last inequality follows from $V_r>Q/2$. Round the rational $Q\widehat y$ to a nearest integer $k$, allowing either choice at a tie, and reduce $k$ modulo $Q$. Solve $PN\equiv k\pmod Q$ by the Euclidean algorithm, choosing $1\le N\le Q$; residue zero corresponds to $N=Q$. Then
+
+$$
+\begin{aligned}
+d_{\mathbb T}(N\beta,\widehat y)
+&\le N|\beta-P/Q|+\frac1{2Q}<\frac3{2Q},\\
+d_{\rm ang}(2NJ,\theta)
+&<\frac{3\pi}{Q}+\frac\varepsilon4
+\le\left(\frac\pi{16}+\frac14\right)\varepsilon
+<\frac\varepsilon2.
+\end{aligned}
+$$
+
+Here $2NJ=2\pi N\beta$. Chord length is bounded by the shorter arc length, proving the second conclusion. All comparisons, rounding and modular inversion use finite rational or integer arithmetic. Each recurrence step multiplies $U$ by at least seven, so threshold search terminates too. This proves the $O(1/\varepsilon)$ loop count under the declared fixed-loop controls; density alone supplies no such bound. For comparison, if the $M+1$ candidate angles from at most $M$ loops cover the entire circle with angular radius $a<\pi$, interval length forces $M+1\ge\pi/a$. This is a full-circle covering lower bound; it is not a worst-case lower bound on the actual discrete RH phase support.
+
+**Signed occurrences, ties and limits.** The selector receives the batch's retained original occurrence $o$, without redrawing it. Decode the target through the circle value
+
+$$
+z(\gamma)=\frac{\gamma^2-1/4+i\gamma}{\gamma^2+1/4},
+$$
+
+which has no branch jump. For nonzero $\gamma$ this is $e^{i\theta_o}$; a negative sign takes its conjugate, and multiplicity labels remain separate. Its speed along the real $\gamma$ axis is $|z'(\gamma)|=1/(\gamma^2+1/4)\le4$. A signed height certificate of error at most $\varepsilon/32$, followed by a rational-turn circle approximation of angular error at most $\varepsilon/8$, therefore supplies the compiler's $\varepsilon/4$ input certificate. Rounding acts only on the obtained rational $\widehat y$; no decision whether the true phase lies exactly on a grid boundary is required. At $\gamma=0$ the circle formula extends continuously to $-1$, represented by $\theta=\pi$; no actual nontrivial zero has this ordinate. As $|\gamma|\to\infty$, $z\to1$. A certificate $|\gamma|\ge8/\varepsilon$ permits target approximation zero since $|\theta|\le1/|\gamma|\le\varepsilon/8$. Every original occurrence still retains its mass and record.
+
+The turn computation after a rational height proxy can also be made fully finite. Put $B=\lceil128/\varepsilon\rceil$ and approximate $\arctan x$ on $|x|\le1$ by $S_B(x)=\sum_{a=0}^B(-1)^a x^{2a+1}/(2a+1)$, whose alternating-series remainder is at most $1/(2B+3)$. Take rational $\widehat\pi=4S_B(1)>3$; the lower bound follows from $S_7(1)>3/4$ and increasing odd partial sums. For $|x|>1$ use $\arctan x=\operatorname{sgn}(x)\pi/2-\arctan(1/x)$, where $x=1/(2\widehat\gamma)$. Substitute $S_B$ and $\widehat\pi$, then multiply by two. The resulting rational angle $\widehat\theta$ has error at most $3\varepsilon/128$, and $|\widehat\pi-\pi|\le\varepsilon/64$. Thus $\widehat y=\widehat\theta/(2\widehat\pi)$ has angular error relative to the proxy target at most $\varepsilon/32+\varepsilon/48=5\varepsilon/96<\varepsilon/8$. We used $|\theta|\le\pi<4$ and $\widehat\pi>3$; a zero proxy instead gives $\widehat y=1/2$ directly. This is one explicit algorithm for the required rational-turn certificate, with no exact real comparison.
+
+Compilation also covers the target $\theta=0$. Since $N\beta$ is never an integer for positive integer $N$, that target is not hit exactly. If zero loops are allowed, $N=0$ gives it exactly. Tolerance $\varepsilon=0$ is outside the finite compilation result; finite exact hits at other actual targets have not been established either. An occurrence label, RH and a formal real expression do not themselves supply a height certificate. Denote its acquisition cost by $C_{\rm occ}(o,\varepsilon)$; no uniform time or bit-complexity bound over unbounded heights has been supplied.
+
+**Clocks, drift and cost.** Ideal compilation specifies $3N$ raw-path addresses and two conversion addresses per copy, totaling $3N+2<2016/\varepsilon+2$. A declared clock of $\tau$ per address gives $(3N+2)\tau$. This is the path-instruction schedule; any additional time for horizontal tracking, resets and certificates must be charged separately. If the raw round $S^3$ instruction arcs run at angular speed $w>0$, the loop portion takes $2\pi N/w$, with conversion time charged separately. The horizontal path has speed $|v-i/\sqrt3|=\sqrt{2/3}$ in the unit parameter, hence length $2\pi N\sqrt{2/3}$; speeds on different paths cannot silently be identified as one physical clock. The negative overlaps lie outside the positive-overlap domain of $-c\log\cos a$, so its small-arc estimates cannot price this fixed loop.
+
+One explicit noise model adds a right fiber-angle error $\Delta_r$, with $|\Delta_r|\le\eta$, to the ideal horizontal terminal on each loop. Let the common reference's fiber-angle error be at most $\sigma_0$, and conversion and final-state calibration contribute complex Bloch-coordinate error at most $\kappa$. If these certificates hold for the emitted states, triangle inequalities and phase doubling give, per copy,
+
+$$
+|z_{\rm out}-e^{i\theta_o}|
+\le E:=\min\left(2,\frac\varepsilon2+2Q\eta+2\sigma_0+\kappa\right).
+$$
+
+Coherent drift of one sign can accumulate as $N\eta$. Independent centered random errors obey a different bound: if each $\Delta_r$ has mean zero and variance at most $\sigma^2$, then $\mathbb E|\sum_r\Delta_r|\le\sigma\sqrt N$, giving mean coordinate error at most $\varepsilon/2+2\sigma\sqrt Q+2\sigma_0+\kappa$, capped at two. This conclusion requires the declared independence; noise in other directions needs a separate state certificate. For example, $\eta\le\varepsilon/(8Q)$ and $2\sigma_0+\kappa\le\varepsilon/4$ give the deterministic bound $E\le\varepsilon$. The required per-loop accuracy tightens as $Q$ grows. Calibration cost $C_{\rm cal}(\eta,\sigma_0,\kappa)$ and the horizontal device's cost are charged separately. No noise floor, optimality or physical speedup has been proved here.
+
+**Composition with the full original-law consumer.** The remaining `MODEL` producer map is precisely
+
+$$
+(o,\varepsilon,\text{common reference},\text{fresh reset})
+\longmapsto N(o,\varepsilon)
+\longmapsto h_{N(o,\varepsilon)}
+\mathrel{\mathop{\longmapsto}^{K}}\rho_{o,j,\ell}.
+$$
+
+The middle step must track the horizontal lift along the same base loop, preserve the full terminal carrier and reference, and retain fiber phase between loops. It cannot relabel the raw gate endpoint as the horizontal endpoint. Since $H_{30}(qe^{i\chi})$ generally differs from $H_{30}(q)e^{i\chi}$, applying the same addresses directly to the previous horizontal terminal does not ensure the same base loop. Each local copy reruns the whole process from the same calibrated initial fiber, uses the same original occurrence, and is delivered before the hidden rotor. Cloning or reusing an unknown state after readout is not part of this contract; a conversion that consumes the carrier requires fresh preparation. Conditional on the occurrence and any declared common calibration variable, resets must give a product state, or use the [joint-error certificate for correlated inputs](#mirror-arc-qomega-route-correlated-precision) instead. A ray, a measured integral or ordinary endpoint gates alone do not implement this middle producer map.
+
+For $t\ge2$ and a nonempty active set, if every copy has the uniform certificate $E$ and the stated conditional product property, the [preparation-precision result](#mirror-arc-qomega-route-preparation-precision) gives directly
+
+$$
+\left|\frac{\mathbb EX_{\rm p}}{g_t}-\lambda_n\right|
+\le\frac{L_n E}{2A},\qquad
+X_{\rm p}\in\left\{c-\frac{T_n}{4A},c+\frac{T_n}{4A}\right\}.
+$$
+
+Each active harmonic $j$ uses $j$ fresh processes, hence at most $j(3Q+2)$ production addresses, in addition to the existing local readout and $t$ route probes. $C_{\rm occ}$, finite selection arithmetic, each reset, reference preservation, horizontal tracking and $C_{\rm cal}$ are distinct costs; address count cannot replace them. Both literal payoff endpoints still occur, and variance remains $T_n^2/(16A^2)-(\mathbb EX_{\rm p}-c)^2$. The finite-original-mass formula still contains $a_0m_R+\sum_j a_j\sum_{\mathcal O_R}p_oh_j(o)$. Thus first letting $R\to\infty$, then $E\to0$ at fixed $n,b,t,A$, the preceding omitted-moment bounds and bounded convergence give the ideal first and second moments. No tail deletion, postselection, operational reweighting or target-value coefficient enters. Empty active sets and $t=1$ retain the preceding constant or zero scores.
+
+The smallest remaining question is implementation of the middle arrow: beyond the registered endpoint controls, supply one full horizontal-carrier device with a preserved common reference and repeatable reset, prove that its output after the same fixed $K$ meets the two-coordinate and conditional product certificates, and charge $C_{\rm cal}$ and its actual clock. Finite compilation has settled how many ideal fixed loops approximate a decoded target. The next step is to verify this one producer map or prove the obstruction for the chosen device, rather than assume phase copies as its input.
