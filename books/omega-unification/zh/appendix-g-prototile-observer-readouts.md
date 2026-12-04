@@ -28,6 +28,18 @@ $$
 
 单个固定单项式设置 $T$ 在满秩类中仍有歧义。令 $D_T=\operatorname{diag}(\prod_{p\in T}p^{2j_p})$。对非空 $T$ 取 $X=D_T^{-1/2}$ 与 $X'=UD_T^{-1/2}$，其中 $U$ 交换一对不同 $D_T$ 权重的行。两次 $T$ 设置得到同一 $I/8$ 与同一成功率，空设置的行分布不同。对空设置本身，取 $I$ 和交换相邻行的置换矩阵，再用右素数 $7$ 即有不同读数。这些表都可用公共分母化为整振幅。因此在此有限设置族、满秩纯制备和精确层析的条件下，两种设置已达最小值。接近奇异时还要核算层析噪声经 $\rho_0^{-1}$ 和谱投影后的误差。
 
+<a id="mirror-arc-qomega-uniform-half-gate"></a>
+
+给自对偶读数 $\kappa^*=1/2$ 一个可检验的含义。要求同一个可逆有理线性门 $A$ 对每条非零有理射线都满足 $\kappa(x,Ax)=1/2$。令 $q=x^\top x,\ h=x^\top Ax,\ k=x^\top A^\top Ax$，条件成为多项式恒等式 $2h^2=qk$。在 $n\ge2$ 维，正定的 $q$ 没有有理线性因子，因而不可约。故 $q\mid h$，即 $h=\lambda q$。极化后得到 $A+A^\top=2\lambda I,\ A^\top A=2\lambda^2 I$。因此全部解为 $A=\lambda(I+J)$，其中 $\lambda\in\mathbb Q^\times,\ J^\top=-J,\ J^2=-I$。反向代入即得原条件。
+
+这类门恰在偶数维存在。可将有理平面四分之一圈旋转沿对角分块排列来构造 $J$；奇数维反对称矩阵的行列式为零。两步后 $A^2=2\lambda^2J$，故终态与初态正交。例如 $[1:0]\to[1:1]\to[0:1]$。取正的提升和短弧插值，两小段走过的正是直接正交转动的同一条有向弧，长度与输运一致，按同一速率行走也等时。若指定中点同时垂直于两端，则两段各走四分之一圈，路径长度加倍。八模原胞可容纳上述全态门。$65$ 维的矩形时钟若也要求对每条射线执行这个门，添一个坐标进入 $66$ 维即足够。该计算给出保真度 $1/2$ 的可执行含义；将它映射为引力仍需动力学规律。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407542713)
+
+<a id="mirror-arc-qomega-native-half-gap"></a>
+
+§38.18 的指令作用为 $H(x)=u x\bar v$，任意指令串的左右因子都在 $24$ 个 Hurwitz 单位中。原生门保范，故有理输入 $x$ 与 $Hx$ 的保真度等于有理数 $x^\top Hx/(x^\top x)$ 的平方，不能精确取到 $1/2$。章中两个坐标平面各占一半的读数仍可直接得到。若只要求 $H^2x$ 对所有 $x$ 都与 $x$ 正交，极化给出 $H^2$ 反对称，从而 $H^4=-I$。两因子的阶均整除 $12$，所以 $H^{12}=I$，与此条件矛盾。
+
+以所有有理输入上的保真度绝对误差上确界评价单个固定指令串，最小值为 $1/4$。输入 $1$ 的输出是 Hurwitz 单位，保真度只有 $0,1/4,1$。仅作左乘或右乘且乘子的实部为 $\pm1/2$ 时，每个输入都达到 $1/4$。若两因子的实部分别是 $\alpha,\beta$，在实单位球上有向重叠度的值域以 $\alpha\beta$ 为中心、半宽为 $\sqrt{(1-\alpha^2)(1-\beta^2)}$。两个因子都非中心时区间包含零，由有理射线稠密性，误差上确界为 $1/2$。达到最优的 $32$ 个带号算符均恰需两条指令；按整体正负认同后剩 $16$ 个。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407651273)
+
 ## 连续测量与未读取的结果
 
 <a id="mirror-arc-qomega-simultaneous-cuts"></a>
@@ -746,3 +758,21 @@ $$
 `CERT` 固定这二十条路径、制备和核函数。在 $X=70,80,90$，精确误判率减去线性估计依次约为 $+5.87\cdot10^{-9},-2.98\cdot10^{-9},+8.50\cdot10^{-10}$。区间计算逐项累加素数幂，并用正项几何上界控制尾和。三个区间均排除零，故误差在 $(70,80)$ 和 $(80,90)$ 中各至少换号一次。
 
 这项观察里，几何决定哪些模数会混淆路径，算术决定这些模数获得多少权重。将 $Z(X)$ 作梅林反演，其因子为 $-\Gamma(s+4)\zeta'(s)/(24\zeta(s))$。书中冻结的[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)将非平凡零点对应的极点定位在 $\operatorname{Re}s=1/2$；具体三个尺度的符号由上述有限区间计算给出。[逐项核算与尾界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397309042)
+
+## 同一标架中的素数幂
+
+<a id="mirror-arc-qomega-frame-prime-squares"></a>
+
+**素数一次项能看出闭路标架的转动吗？** 取[闭路平均](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-closed-transport-spectrum)中的 $t_k=\operatorname{Tr}K^k=6/2^k+12/8^k$、$r_k=\operatorname{Tr}P^k=1+2/4^k$。定义一个算术观测：在每个素数 $p$ 放同一局部因子 $\det(I-p^{-s}K)^{-1}$，在 $\Re s>1$ 将所有因子相乘得到 $F_K$，对终点算子同样定义 $F_P$。把三个方向与三次终点读数相较，素数幂 $p^k$ 的迹权差为 $d_k=t_k-3r_k=(6\,2^{-k}-3)r_k$。于是 $d_1=0$，$d_2=-27/16$，以后每项都严格为负。写 $\Delta\Psi(X)=\sum_{p^k\le X}d_k\log p$。第 15 章引用的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给[冻结的 Schoenfeld 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)提供参数 `hRH`。对实数 $y\ge5000$，该界给出 $|\psi(y)-y|\le(7/8)\sqrt y\log^2 y$。 `ARGUED` 定义 $\theta(y)=\sum_{p\le y}\log p$。在 $\psi(y)$ 中减去 $j\ge2$ 的素数幂，每个 $j$ 的和至多为 $y^{1/j}\log y$，指数个数至多为 $\log_2 y$，故 $\theta(y)=y+O(\sqrt y\log^2 y)$。取 $y=\sqrt X$，平方项是 $-(27/16)\theta(\sqrt X)$，其误差为 $O(X^{1/4}\log^2X)$。权重 $d_k$ 一致有界，用同一计数从 $k=3$ 起求和得尾项 $O(X^{1/3}\log^2X)$。于是 $\Delta\Psi(X)=-(27/16)\sqrt X+O(X^{1/3}\log^2X)$。 [第 15 章的两步引用](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47)
+
+这项消去还可直接在零点上检验。因 $t_1=9/2,\ t_2=27/16$，欧拉乘积的对数逐项给出
+
+$$F_K^{32}=\zeta(s)^{144}\zeta(2s)^{-45}E_K(s),\qquad (F_K/F_P^3)^{32}=\zeta(2s)^{-27}E_\Delta(s).$$
+
+余因子的对数均从 $p^{-3s}$ 起，系数有界，所以 $E_K,E_\Delta$ 在 $\Re s>1/3$ 全纯且无零点。由上述冻结定理，$\zeta(2s)$ 的非平凡零点实部为 $1/4$，故在 $\Re s>1/3$ 的所有有限值均非零。第一式中每个重数为 $m$ 的非实经典零点具有重数 $144m$，第二式中这些零点全部消去。因 $\zeta(1/2)\ne0$，$\zeta(2s)$ 在 $s=1/2$ 的一阶极点分别在 $F_K^{32}$ 与 $(F_K/F_P^3)^{32}$ 留下 $45$ 阶和 $27$ 阶实零点。给每个素数配置同一输运算子，是这项比较所选的定义。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404367955)
+
+<a id="mirror-arc-qomega-prime-cube-frame"></a>
+
+**能构造一个在素数与素数平方上都读零的标架观测吗？** 沿用上述门与素数幂的对应。令 $P,K,Q$ 分别输运端点质量、三维切向量、五维实对称无迹偏振张量，张量沿闭路按 $X\mapsto R X R^\top$ 变换。记 $h_k=\operatorname{Tr}Q^k-\operatorname{Tr}K^k-2\operatorname{Tr}P^k$。若一条闭路的标架转角为 $\phi$，三个表示的迹之差逐路便是 $(1+2\cos\phi+2\cos2\phi)-(1+2\cos\phi)-2=-4\sin^2\phi$。一拍或两拍返回时只能转零圈或半圈，因此 $h_1=h_2=0$。三拍已有四分之一圈，之后可在起点追加静止门，故所有 $k\ge3$ 都有 $h_k<0$。
+
+对三拍闭路，记 $z=\operatorname{tr}R$。此路的差为 $(z+1)(z-3)$。逐项累加[一门与双门的标架计数](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-full-frame)，反转直达门即闭合第三条边。固定起点的 $22528$ 个返回字按十二个起点与门权重乘 $12/64^3$，给出 $h_3=-157/192$。第 15 章引用的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给[冻结的 Schoenfeld 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)提供参数 `hRH`。对 $y\ge5000$，$|\psi(y)-y|\le(7/8)\sqrt y\log^2y$。 `ARGUED` 在 $\psi(y)$ 中减去 $j\ge2$ 的素数幂，它们合计为 $O(\sqrt y\log^2y)$，故 $\theta(y)=\sum_{p\le y}\log p=y+O(\sqrt y\log^2y)$。取 $y=X^{1/3}$，立方项 $h_3\theta(X^{1/3})$ 的误差为 $O(X^{1/6}\log^2X)$。各 $h_k$ 一致有界，逐指数用 $X^{1/k}\log X$ 估计从 $k=4$ 开始的尾和，得 $O(X^{1/4}\log^2 X)$。因此 $\sum_{p^k\le X}h_k\log p=-(157/192)X^{1/3}+O(X^{1/4}\log^2 X)$。系数的符号来自各闭路的几何量。 [第 15 章的两步引用](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47) [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404542689)
