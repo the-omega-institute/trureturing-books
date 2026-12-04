@@ -203,6 +203,7 @@
       - [The four-mass-pole threshold in the one-singlet lift](appendix-h-light-spectrum-cp-window.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
+    - [I.1.1 Common prefactors and absolute scales in theta chains](appendix-i-common-prefactor-composites.md)
   - [I.2 Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
     - [I.2.1 Chosen-Level Central Characters and Hecke Projections](appendix-b-hecke-central-characters.md)
     - [I.2.2 Comparison-Family First Exit and Conditional Hybrid Hecke Bounds](appendix-b-hecke-hybrid-and-exit.md)

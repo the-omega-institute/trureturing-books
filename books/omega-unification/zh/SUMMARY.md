@@ -203,6 +203,7 @@
       - [单态提升中四条质量极点的门槛](appendix-h-light-spectrum-cp-window.md)
 - [附录 I 自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书](appendix-i.md)
   - [I.1 惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
+    - [I.1.1 Theta 链的公共前因子与绝对尺度](appendix-i-common-prefactor-composites.md)
   - [I.2 Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
     - [I.2.1 所选级别的中心特征与 Hecke 投影](appendix-b-hecke-central-characters.md)
     - [I.2.2 比较族零点首次离带与条件性混合 Hecke 高度界](appendix-b-hecke-hybrid-and-exit.md)
