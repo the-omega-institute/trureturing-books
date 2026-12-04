@@ -225,7 +225,7 @@ $$
 
 两个定位和都为正，计数和小于 $3m$（$3m>10.52584804$）。所以 $(0,21.1]$ 内按解析重数恰有两枚零点，两个开框各占一重，依次是首枚和第二枚正纵标。将第二定位窗的半带宽降至 $2.56<\log13$ 而保留多项式和指数，定位和严格为负。这一组参数无法用正和判据认证第二框。
 
-`MODEL` 在同一右手标架中固定单位源 $v$、单位分析轴 $n$ 与两根旋转轴。规定先绕 $x$ 轴转 $\alpha(\gamma_1)$，再绕 $y$ 轴转 $\alpha(\gamma_2)$，其中 $\alpha(\gamma)=2\arctan(1/(2\gamma))$。仪器所对应的模型读数为 $n\cdot R_y(\alpha(\gamma_2))R_x(\alpha(\gamma_1))v$。用框中点 $14.134725142$、$21.022039639$ 替代真实纵标时，$|\alpha'(\gamma)|=1/(\gamma^2+1/4)$。把各框下端代入分母并乘半宽 $3\times10^{-9}$，两个误差分别小于 $1.50\times10^{-11}$ 和 $6.79\times10^{-12}$ 弧度。同轴旋转相差 $\delta$ 时，其算子范数差为 $2|\sin(\delta/2)|\le|\delta|$，因为两次旋转像在垂直平面内相差一条弦。逐项替换两个因子，其余因子范数为一，故有向投影的绝对误差小于 $2.18\times10^{-11}$。[共轭标签所用的同一角度约定](appendix-a-cayley-label-information.md#ou-cayley-four-label-information)
+`MODEL` 在同一右手标架中固定单位源 $v$、单位分析轴 $n$ 与两根旋转轴。规定先绕 $x$ 轴转 $\alpha(\gamma_1)$，再绕 $y$ 轴转 $\alpha(\gamma_2)$，其中 $\alpha(\gamma)=2\arctan(1/(2\gamma))$。仪器所对应的模型读数为 $n\cdot R_y(\alpha(\gamma_2))R_x(\alpha(\gamma_1))v$。用框中点 $14.134725142$、$21.022039639$ 替代真实纵标时，$|\alpha'(\gamma)|=1/(\gamma^2+1/4)$。把各框下端代入分母并乘半宽 $3\times10^{-9}$，两个误差分别小于 $1.50\times10^{-11}$ 和 $6.79\times10^{-12}$ 弧度。同轴旋转相差 $\delta$ 时，其算子范数差为 $2|\sin(\delta/2)|\le|\delta|$，因为两次旋转像在垂直平面内相差一条弦。逐项替换两个因子，其余因子范数为一，故有向投影的绝对误差小于 $2.18\times10^{-11}$。[共轭标签所用的同一角度约定](appendix-a-cayley-label-information.md#ou-cayley-four-label-information) 在同一对已标定的零点上，即使擦去两组记录的纵标标签，只要保留各组内的快门次序，[五次等距曝光](appendix-g-fixed-clock-shutters.md#ou-untagged-ordinate-five-shutters) 就能消去各组仿射基线，从恢复的射影相位确定共同时滞。
 
 这个预算只计纵标替代。取附录半转算例中的 $v=n=e_z$，沿 $e_z$ 的有向读数分别为 $+1$ 和 $-1$。对应的纯虚四元数 $k$ 与 $-k$ 在允许有符号整比例的 `RayEquiv` 中属于同一类。[半转算例的四种选择与射影读出](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
@@ -786,7 +786,7 @@ $$
 
 `ARGUED` 延迟误差多大时还能保住三个三角窗的原始读数符号？允许 $m=4,6,8$ 的设置各有自己的加性误差 $|\Delta_m|\le d$。记 $S_m(v)=S(\log m+v)$，仍取 $\eta=1/20$。符号序列 $(-,+,-)$ 的锐界半径 $d_*$ 是 $S_8$ 的最小正根，且 $0.02089<d_*<0.02090$。当 $d<d_*$ 时，所有允许的误差都保持这三个符号。当 $d=d_*$ 时，取 $\Delta_8=d_*$ 即可使 $8$ 窗的读数为零。在此误差范围，扣除各自背景后，$4$ 窗与 $8$ 窗的余量之比恰为 $\sqrt2$ 当且仅当 $|\Delta_4|=|\Delta_8|$。共用时偏和等幅反向时偏都满足条件。
 
-对 $t>\eta$，背景 $B(t)$ 随极点项递增及被减积分递减而严格递增。当 $|v|\le0.02090$ 时，$m=4,8$ 的素数幂减项只依赖 $|v|$，故 $S_m(-v)\le S_m(v)$（$v\ge0$），且 $S_m$ 在区间的正半轴上严格递增。$6$ 的对照值在整个区间上递增。端点界为 $S_4(0.02090)<-0.102$、$S_6(-0.02090)>0.120$、$S_8(0.02089)<-0.000021$、$S_8(0.02090)>0.000012$。复算时把帐篷函数的每半边等分成 $32$ 段，以每段的精确质量 $(r-l)g((l+r)/2)$ 乘上 $\cosh(x/2)$ 与 $A(\log m+v+x)$ 的端点界。提出 $\sqrt m$ 和 $m^{-2}$ 后，指数自变量的绝对值小于 $0.15$。对 $z\ge0$，十次泰勒和的余项至多为 $z^{11}/[11!(1-z/12)]$，负自变量用倒数处理。 固定中心 $\log8$ 而仅调节孔径也可使原始读数归零，此时算术项始终不变，见[素数立方的归零孔径](ch03-mixed-prime-power-windows.md#ou-prime-cube-zero-aperture)。
+对 $t>\eta$，背景 $B(t)$ 随极点项递增及被减积分递减而严格递增。当 $|v|\le0.02090$ 时，$m=4,8$ 的素数幂减项只依赖 $|v|$，故 $S_m(-v)\le S_m(v)$（$v\ge0$），且 $S_m$ 在区间的正半轴上严格递增。$6$ 的对照值在整个区间上递增。端点界为 $S_4(0.02090)<-0.102$、$S_6(-0.02090)>0.120$、$S_8(0.02089)<-0.000021$、$S_8(0.02090)>0.000012$。复算时把帐篷函数的每半边等分成 $32$ 段，以每段的精确质量 $(r-l)g((l+r)/2)$ 乘上 $\cosh(x/2)$ 与 $A(\log m+v+x)$ 的端点界。提出 $\sqrt m$ 和 $m^{-2}$ 后，指数自变量的绝对值小于 $0.15$。对 $z\ge0$，十次泰勒和的余项至多为 $z^{11}/[11!(1-z/12)]$，负自变量用倒数处理。 固定中心 $\log8$ 而仅调节孔径也可使原始读数归零，此时算术项始终不变，见[素数立方的归零孔径](ch03-mixed-prime-power-windows.md#ou-prime-cube-zero-aperture)。 对平顶窗，时偏与所抽纵标的耦合可以抹去单比特区分。保留带标签的实读数时，增加中点曝光能否扩大分辨半径取决于允许的重定时范围。[单比特反例](appendix-g-fixed-clock-shutters.md#ou-flat-top-bit-jitter) · [中点曝光的分辨界](appendix-g-fixed-clock-shutters.md#ou-prime-window-midpoint-retiming)
 
 `MODEL / CERT` 还可以让两个等时腰面读数分别采用 $\zeta^2$ 与本原三阶特征共轭乘积的零点谱。容许每个候选各有一个任意误报的素数通道后，导子不超过 $39\,199$ 时，素数取到 $31$ 已足以在两组保留读数中找到系数不同的通道。 [一个素数通道误报时的谱辨识](ch03-mixed-prime-power-windows.md#ou-cubic-prime-channel-fault)
 
@@ -887,7 +887,7 @@ $$
 
 `CERT` 对端点积分和第六对纵坐标区间向外取整，得到 $0.5677<P_*<0.5680$。在两个端点代入前八个表列纵坐标，除第六对在正端点外，其余 $-C_j$ 均小于 $0.068$。第九个正纵坐标大于 $48$，从此 $|C_j|\le160/48^2<0.070$。负端点的全谱读数至多为 $S_8(d)$，任何允许的分配至多把它提高 $0.070P$。正端点唯一最大的增量系数是 $-C_6>0.07353$，因此该端点的最大增量恰为 $-P C_6$。该分配取到阈值。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-接续阅读[正交弧与标架输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)。
+<a id="ou-waist-tent-delay-contact"></a> 在等时的两条腰面路线上，分别取前八对零点与全谱，用帐篷窗比较两个带独立时延偏差的档位。取偏差半径 $0.009$ 时，前八对可给出同读，全谱的两个报告区间仍分离。[首次相接与全谱误差](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-tent-delay-contact-calculation) [等长腰面路线的构造与输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
 ## 直角接缝上的相位输运 {#filter-phase-at-right-junction}
 

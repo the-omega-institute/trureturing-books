@@ -104,3 +104,65 @@ $$
 用已占的位标记重量一的地址、空缺的位标记重量二的地址。在每类地址的零和子空间，差矩阵另给出两份 $\bigl(\begin{smallmatrix}-\alpha&g\\g&-\delta\end{smallmatrix}\bigr)$，均为负半定，因为 $ad\ge b^2m^2$。所以加标尺后的最优成功率为 $1/2+\operatorname{Tr}(S_+)/2$；相对无标尺对称测量的增益为 $\operatorname{Tr}(S_-)/2$，其中 $S_-$ 取负谱的绝对值。在 $0<c,R<1,\ w>0$ 时，增益为零恰在 $u=v=0$。半正定矩阵中为零的对角元要求整行全零，而当 $u=v=0$ 时剩余的中央二阶块为正定。
 
 将端点行移到前两行，把矩阵写作 $\bigl(\begin{smallmatrix}E&T\\T^\top&H\end{smallmatrix}\bigr)$，其中 $E$ 对角为零、非对角为 $j$。在 $b\ne0$、$w>0$ 的非退化制备中，中央块为 $H=b^2w\bigl(\begin{smallmatrix}2a&bm\\bm&2d\end{smallmatrix}\bigr)$，且 $a,d>0$。由 $ad\ge b^2m^2$ 得 $\det H=b^4w^2(4ad-b^2m^2)>0$，故 $H$ 正定。若 $b=0$，所有横向记录都消失；若 $w=0$，则 $|M_1|=1$，成对相位集中于 $0$ 或 $\pi$，从而 $M_2=M_1^2,\ M_3=M_1^3$。两种边界情形中共同与独立制备均一致，标尺增益为零。回到非退化情形，令 $D=TH^{-1}T^\top$。只取端点负谱得到下界；从矩阵减去端点块 $E-D$ 后剩下半正定矩阵，给出上界。于是标尺增益介于 $|j|/2$ 与 $(|j|+\operatorname{Tr}D)/2$ 之间。对固定素数 $p$，取 $x=p^{1/3}$，由兰道公式 $u=o(Y/N)$，$Nv/Y\to-\log p/(2\pi\sqrt p)$，并且 $D=O(u^2)$。所以将增益乘以 $N/Y$ 后，极限为 $b^3\log p/(4\pi\sqrt p)$。例如 $\nu=1/2$，前十万个正纵标给底数 $2^{1/3}$ 的增益 $(0.0004037831,0.0004037833)$，给 $13^{1/3}$ 的增益 $(0.0005862267,0.0005862269)$。这些数字是判断制备协议时增加的成功概率。[矩阵系数、区间和输入表](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394465865)
+
+<a id="mirror-arc-qomega-relative-word-capacity"></a>
+
+**三个内部探针能区分多少种一次、两次正交闭路的拼接记录？** 在每个时隙，输入字选择 [@thm-ou-eight-loop-native-word] 中的闭路 $A$ 或 $B$。两条路等长，有相同的带符号输运，循环直角数分别为一和二。预先为每个时隙 $t$ 指定掩码 $(s_{1,t},s_{2,t},s_{3,t})\in\{0,1\}^3$，对所有输入字使用相同的排程。掩码指定哪些探针在该拍采样相位门，其余探针保留记忆。固定内部弧参数，使相关振幅为正。相位门只改变相位。设三因子共享同一个初相位，读出对共同方位旋转不变，且两种闭路的相位差满足 $\delta/(2\pi)\notin\mathbb Q$。将末态密度算符对共同方位旋转取平均，得到旋转不变末态。以全 $A$ 字为基线、第三个探针为参照，第 $t$ 拍的 $B$ 增加一列 $(s_{1,t}-s_{3,t},s_{2,t}-s_{3,t})$。重量一子空间的非零相干项读出两个相对相位，整数乘以 $\delta$ 后在模整圈意义下仍可区分。在这些实验条件下，两条字产生相同的旋转不变末态恰在两个相对整数计数都相同。一次制备能以多大概率区分这些末态，还取决于测量。[内部参考协议](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394540935)
+
+零列对相对计数没有贡献。每个非零列可取 $(1,0),(0,1),(1,1)$ 或其相反数。把负列上的二进制选择取补，相当于对记录集作固定平移。记三种无向列的重数为 $a,b,c\in\mathbb N$，允许重数为零。平移后的记录集为
+
+$$
+R(a,b,c)=\{(i+k,j+k):i,j,k\in\mathbb N,\ i\le a,\ j\le b,\ k\le c\}.
+$$
+
+::: {.theorem #thm-ou-relative-record-count title="整数记录的准确数目" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.record_count"}
+对任意 $a,b,c\in\mathbb N$，$|R(a,b,c)|=1+a+b+c+ab+ac+bc$。
+:::
+
+::: proof
+把 $(a+1)\times(b+1)$ 的矩形点阵依次平移 $(k,k)$，$0\le k\le c$。每次平移增加一条有 $a+1$ 个点的上边和一条有 $b+1$ 个点的右边，两边共用一个角点。此前的点阵都达不到这两条新边，而上一层点阵覆盖了本层的其余部分。初始点阵有 $(a+1)(b+1)$ 个点，故总数为 $(a+1)(b+1)+c(a+b+1)$。当 $a=b=0$ 时，两条新边合为同一个点。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-relative-record-bound title="给定有效时隙数的容量上界" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.balanced_bound"}
+记 $m=a+b+c$ 为有效时隙数，$M(m)=1+m+\lfloor m^2/3\rfloor$。对任意三种重数，$|R(a,b,c)|\le M(m)$。
+:::
+
+::: proof
+$m^2-3(ab+ac+bc)=\big((a-b)^2+(a-c)^2+(b-c)^2\big)/2\ge0$。对整数 $ab+ac+bc$ 取上界即得。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-relative-record-zero title="有效时隙数为 $3q$ 时的达成" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_zero"}
+每个 $q\in\mathbb N$ 都满足 $|R(q,q,q)|=M(3q)$。
+:::
+
+::: proof
+取 $(a,b,c)=(q,q,q)$。三组两两乘积都是 $q^2$，其和为 $3q^2=(3q)^2/3$。代入准确计数式得到 $1+3q+3q^2=M(3q)$。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-relative-record-one title="有效时隙数为 $3q+1$ 时的达成" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_one"}
+每个 $q\in\mathbb N$ 都满足 $|R(q,q,q+1)|=M(3q+1)$。
+:::
+
+::: proof
+取 $(a,b,c)=(q,q,q+1)$。两两乘积和为 $q^2+2q(q+1)=3q^2+2q$，而 $(3q+1)^2=3(3q^2+2q)+1$。因此该和等于 $\lfloor(3q+1)^2/3\rfloor$，代入准确计数式便达到 $M(3q+1)$。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-relative-record-two title="有效时隙数为 $3q+2$ 时的达成" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_two"}
+每个 $q\in\mathbb N$ 都满足 $|R(q,q+1,q+1)|=M(3q+2)$。
+:::
+
+::: proof
+取 $(a,b,c)=(q,q+1,q+1)$。两两乘积和为 $2q(q+1)+(q+1)^2=3q^2+4q+1$。由 $(3q+2)^2=3(3q^2+4q+1)+1$ 得到所需的整数商，准确计数式给出 $M(3q+2)$。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-relative-record-exist title="每个有效时隙数的容量都能达到" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.exists_attain"}
+每个 $m\in\mathbb N$ 都存在 $a,b,c\in\mathbb N$，使 $a+b+c=m$ 且 $|R(a,b,c)|=M(m)$。
+:::
+
+::: proof
+按 $m$ 除以三的余数选取上面的重数组合。三者的两两乘积和依次为 $3q^2$、$3q^2+2q$、$3q^2+4q+1$，恰为各自的 $\lfloor m^2/3\rfloor$。 完整证明由 Lean 内核检查。
+:::
+
+例如 $M(12)=61$，$M(13)=70$。六位地址足以逐一登记第一种最优排程中的全部记录，第二种最优排程需要更多地址。
+
+`ARGUED` 设完整输入字有 $D$ 个时隙，其中 $m$ 个有效。若还要求从记录恢复 $B$ 的总数，也就恢复了循环直角数 $D+\#B$，约束会进一步收紧。零列可隐藏一个 $B$；一对反向列可隐藏两个 $B$；三种无向列各出现一次时，三列间必有系数均为 $\pm1$ 的零和关系，关系两侧所选位数奇偶不同。反之，若只用至多两种独立方向且每类朝向固定，可以从两个坐标解出各类的 $B$ 数。在这样的掩码排程中，容量的最大值为 $(1+\lfloor D/2\rfloor)(1+\lceil D/2\rceil)$。$D=14$ 可恰好填满 $64$ 个地址，并对每个记录保留总直角数。 [整数掩码模型](https://github.com/the-omega-institute/trureturing-requests/issues/1391)

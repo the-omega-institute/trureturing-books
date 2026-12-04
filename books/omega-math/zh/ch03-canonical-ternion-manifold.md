@@ -527,6 +527,46 @@ $$
 
 一般的 $2k$ 点拉格朗日插值见证属于[原构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370494500)。这里的局部三点判据只用上面显示的行列式恒等式。它讨论未经逐项平方的原读数，不给出物理识别。
 
+**书面论证（ARGUMENT，未经 Lean 验证）。** 在状态对角线上加入固定修正，还能在实际零点目录上得到一个正核，但几何后果有所不同。另以 RH 为输入，对不同的实际正纵坐标令 $\rho=1/2+i\gamma$、$z_\gamma=(\rho-1)/\rho$，则
+
+$$
+D=\sum_{\gamma>0}|z_\gamma-1|^2
+=\sum_{\gamma>0}\frac1{1/4+\gamma^2}<\infty.
+$$
+
+这里每个不同高度只计一次。现有的[带重数逆平方可和定理](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L268)供应有限性：每个重数至少为一，且 $1/(1/4+\gamma^2)\le1/\gamma^2$。前面的窗口定理保证目录无限，各求和项为正还给出 $D>0$。不要求零点像为有理数，也不假定这个和的数值。下面的[目录修正计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402177328)仍讨论 $F_k$ 的同一个实圆周延拓。
+
+对 $k\ge2$，令 $m=k-1$、$a=e_k/(2m)$、$b=1/(2m)$。对以不同目录状态为指标的有限支撑实权重，记 $s=\sum_iw_i$、$M_h=\sum_iw_iz_i^h$、$U=M_k-s$。展开有限傅里叶公式得
+
+$$
+\begin{aligned}
+E_k&=\sum_{i,j}w_iw_jF_k(\bar z_i z_j)\\
+&=\frac12|s-2aU|^2+b\sum_{h=1}^{m}|M_h|^2-(a+2a^2)|U|^2.
+\end{aligned}
+$$
+
+由几何级数界 $|z^k-1|\le k|z-1|$ 及柯西--施瓦茨不等式，$|U|^2\le k^2D\sum_iw_i^2$。记 $C_k=\binom{2k}{k}-1$，则 $k\ge2$ 时 $C_{k+1}>3C_k$，所以 $e_kk^2\le1/5$、$a\le1/40$。因此
+
+$$
+(a+2a^2)k^2D\le\frac{21D}{200m}\le\frac{21D}{200}.
+$$
+
+故同一个修正量 $\lambda=21D/200$ 同时适用于全部 $k\ge2$。在这个目录上定义
+
+$$
+R_{k,\lambda}(x,y)=\frac{F_k(\bar x y)+\lambda\mathbf1_{x=y}}{1+\lambda}.
+$$
+
+这个核的对角线为一，任意有限大小的格拉姆矩阵都半正定。重复采样时，先按实际状态合并权重：归一化前新增能量是 $\lambda\sum_x|\sum_{i:x_i=x}w_i|^2$。指示函数判断的是状态相等。上述修正量只是充分界，不声称是最小修正。
+
+几何上存在代价。固定 $k$，取 $N$ 个不同目录状态。原有限傅里叶矩阵的秩至多为 $2k+1$，故修正后的矩阵秩至少为 $N-(2k+1)$。无限目录因而给出无界的特征秩。此外，对不同的 $x,y$，
+
+$$
+1-R_{k,\lambda}(x,y)\ge\frac{\lambda}{1+\lambda}>0.
+$$
+
+由于 $D<\infty$，任何无重复枚举都趋于一，是弦距柯西序列；而修正后读数的柯西序列恰好是最终常值的序列。改变的是柯西结构；原目录作为拓扑子空间本来就可能离散。这里得到的是指定目录上的有限支撑半正定证书，不供应 $\ell^2$ 上有界的无限格拉姆算子，也不供应有限秩的圆周或四元数完备化。修正及这些限制的组合结论仍由书面论证负责。
+
 **书面论证（ARGUMENT，未经 Lean 验证）。** 之前的障碍针对原读数。对其标量输出作非线性变换，可以恢复一个已有的正读数。下面的[书面计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402474701)独立核验这一已有读数的恢复，不引入新模型。这里改变了格拉姆矩阵的条目；先前的负行列式仍适用于未改变的原读数。对单位向量 $q,r\in\mathbb R^d$，令 $c=q\cdot r\in[-1,1]$、$y=f_2(c)$，则
 
 $$

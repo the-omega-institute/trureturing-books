@@ -106,6 +106,38 @@ $$
 
 两帧地址的联合奇偶差仍可直接从最后的八槽布居读出，在 $(4096,8192]$ 为 $-0.04418831$。按整数顺序，4096 个地址的符号翻转 2730 次，把冻结的经典 RH 对切比雪夫函数的端点界逐项求和，即得该差值随尺度按 $O(x^{-1/2}\log^2 x)$ 趋零。这里传递的是同一四元数状态，几何子胞的夹角另由继承的格拉姆矩阵确定。[两帧门作用、空槽证书与算术复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7395993763)
 
+<a id="ou-paired-fejer-four-apertures-calculation"></a>
+
+**两路各自拟合时滞时，四个孔径怎样辨路？** `MODEL` 在四元数标架 $(e_1,e_2,e_3)=(j,k,i)$ 中从 $e_3$ 出发。直达路绕 $-e_1$ 转 $\pi/2+h\gamma V$，折路先绕 $e_2$ 转相同角度，再绕 $e_3$ 转 $\pi/2+h\gamma W$。快门 $V,W$ 在 $-1/2,0,1/2$ 上的概率为 $1/4,1/2,1/4$。两路共用第一道快门值时，轴向坐标都等于 $\cos(\pi/2+h\gamma V)$。仪器另读两个横向坐标之和 $v_1+v_2$，再乘各自的时钟余弦。
+
+`ARGUED` 由 [@thm-ou-ch03-imported-rh]，按解析重数给每次出现的带符号零点纵标 $\gamma$ 赋第一 Li 权 $w_\gamma=1/[M(\gamma^2+1/4)]$，其中 $M=2+\gamma_{\rm E}-\log(4\pi)$。取 $h=c/T$、$0<c\le3$，截断 $|\gamma|\le T$ 须留有非零纵标，带外抽样记零。每项读数取同一路线两副本的两倍协方差。它们共用纵标，也共用独立于纵标和快门的均匀四分相位 $0,\pi/2,\pi,3\pi/2$。所有快门在给定纵标后独立。给定纵标，$v_1+v_2$ 的两种均值分别为 $\cos^2(h\gamma/4)$ 及其平方，每个独立快门给出一个这样的因子。相位平均消去共同滞后并留下相位差的余弦。两路可各自拟合一个差分时滞 $x\in[-\delta,\delta]$ 以及一个跨孔径固定的背景 $\alpha e^{hs/2}+\beta e^{-hs/2}$，其中 $s$ 是相对参考孔径 $9/8$ 的偏移。令 $q=h|\gamma|$、$A=\cos^4(q/4)$，则无背景读数为 $\sum_{|\gamma|\le T}w_\gamma A^m\cos(q(s+x))$，直达取 $m=1$，折路取 $m=2$。若两副本改用独立的均匀相位，这个协方差恰为零。
+
+取 $0<d\le1/4$，记 $H_d=\cosh(hd/2)$。三个孔径 $(-d,0,d)$ 消去背景后只剩权重为 $(1,-2H_d,1)$ 的偶对比。当 $\delta=1/2$，改变直达时滞会经过折路的零时滞对比。逐频比较时，直达在零时滞处有 $A>A^2$，在半时滞处有 $\cos(q/2)-A=-\sin^4(q/4)$。两端严格异号，所以两个可独立拟合背景的模型能给出完全相同的三项报告。
+
+四个孔径 $(-3d,-d,d,3d)$ 同时留住奇、偶对比。取 $\kappa_d=4H_d^2-3$、$\eta_d=4H_d^2-1$，两行权重分别为 $(-1,\kappa_d,\kappa_d,-1)$ 与 $(-1,\eta_d,-\eta_d,1)$，各除以自身的 $\ell^1$ 范数。三倍角公式使两行共同核恰为采样背景空间。记 $B(q)=4[H_d^2-\cos^2(qd)]$，归一对比为
+
+$$
+\begin{aligned}
+E_m(x)&=\sum_{|\gamma|\le T}w_\gamma A^m B(q)\cos(qd)\cos(qx)/(1+\kappa_d),\\
+O_m(x)&=\sum_{|\gamma|\le T}w_\gamma A^m B(q)\sin(qd)\sin(qx)/(1+\eta_d).
+\end{aligned}
+$$
+
+若 $c\delta\le\pi/2$，$E_m$ 随 $|x|$ 严减，$|O_m|$ 随 $|x|$ 严增。若偶对比相同，直达时滞的绝对值至少等于折路的值，且直达时滞非零。端点允许两者相等。由于每个保留频率上 $0<A^2<A$，直达奇对比的绝对值仍严格较大。四项报告因此精确分离。
+
+若两路都允许每项原始报告有绝对误差 $R$，首次可共报的 $R_{T,d}$ 是两路在背景商空间中最小 $\ell^\infty$ 距离的一半。对比差 $(u,v)$ 的商范数为
+
+$$
+\max\!\left\{\frac{1+\kappa_d}{1+\eta_d}|u|+|v|,\quad
+|u|+\frac{\kappa_d(1+\eta_d)}{\eta_d(1+\kappa_d)}|v|\right\}.
+$$
+
+这是把原始误差立方体投影到奇偶平面所得的两个菱形的和。令 $n_T$ 按重数数出保留的纵标，$K_T=h^2n_T/M$。收窄孔距时，偶、奇对比分别按 $K_Td^2$、$K_Td^3$ 缩小。因为 $B(q)=4[\sinh^2(hd/2)+\sin^2(qd)]$ 的首项消去 Li 权的分母，归一化极限只需对保留的频率等权平均。令 $\mu$ 为该经验频率律，并置 $F_m(x)=\int A^m\cos(qx)\,d\mu$、$J_m=-F_m^\prime$。偶、奇首项分别为 $2F_m$、$J_m$。对 $\delta=1/2$，首项半径是偶匹配 $F_1(a)=F_2(b)$ 上最小奇差的一半。该分支上 $J_1(a)-J_2(b)$ 随非负直达时滞 $a$ 递减，所以在 $a=1/2$ 处取最小。
+
+零点计数的主项使 $\mu$ 随 $T\to\infty$ 趋于 $[0,c]$ 上的均匀律。在 $c=2.56027707$、$T\to\infty$ 且 $d\to0$ 的联合极限下，`NUM` 折路的对应时滞绝对值约为 $0.188988587$，$R_{T,d}/(K_Td^3)$ 的极限落在 $(0.2076653731,0.2076653735)$。[有限截断分离、商范数与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293148674)
+
+轴向坐标的纤维是绕轴的连续旋转轨道。若改用模方五的算术旋子字母 $1\pm2i,1\pm2j,1\pm2k$，其共轭轨道与“同记忆功率且同实 Gram 秩”的等价关系不可比。以 $i$ 为记忆轴，在 $(i,j,v)$ 上取秩。`ARGUED` $j$ 和 $u=(0,-3,4)/5$ 都给出记忆功率 $(0,1)$，且 $1+2i$ 把 $j$ 共轭到 $u$，实秩却从 $2$ 变成 $3$。另一方面，$u$ 与 $w=(0,32039,-6840)/32761$ 的记忆功率相同，实秩皆为 $3$，Gram 行列式等于第三坐标的平方，在 $j,u,w$ 处依次为 $0,16/25,46785600/1073283121$。从 $j$ 出发，模方五的整数旋子每一步最多给分母添一个因子 $5$。$w$ 的既约分母为 $181^2$，所以 $u,w$ 分属不同轨道。[两个有理反例](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320)
+
 <a id="ou-tent-two-labelled-powers-calculation"></a>
 
 **未知共同增益下的两项带标签功率（`MODEL`）。** 沿用第三章标定的四臂、$E=0,\pi/2$ 和帐篷窗。令 $a=d/3\in[a_-,a_+]$，端点由 $3a_-=d_-$、$3a_+=\log4+3/80$ 给出。两路可独立拟合 $a$ 及各臂在至少二维的共同复正交补内的分量。一次报告任选两条不同的边，读 $P_{jk}=|C_{a_j,a_k}|^2=|\kappa((k-j)a)|^2|\langle u_{a_j},u_{a_k}\rangle|^2$，两项乘以同一个任意正增益。若和非零，两项各除以和即可消去增益。 [原帐篷窗与路线制备](ch03-s04-s04-prime-frequency-clock-filters.md#ou-tent-two-labelled-powers)
@@ -334,3 +366,31 @@ $$\operatorname{Re}(\mathbb E y/\xi)=\frac{3(P_++P_-)-2}{2\cos\gamma},\qquad
 两个概率各有至多 $\varepsilon$ 的误差时，这两个坐标的误差分别至多为 $3.25\varepsilon$ 和 $7.8\varepsilon$。两批需要使用同一标记分布。[入选偏差、成对计数与校准](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402815076)
 
 只保留最优中心的成功标志也能作一次标量素数检验。中心化成功概率的两个端点相等，窗口内先升后降。将其梅林核在 $s=1$ 的归一化零点除去后，低频证书在 $16$ 个矩形上验证非零。中频使用 $1536$ 个矩形，高频从 $|\operatorname{Im}s|=859$ 起由端点界控制。冻结经典 RH 给出该成功率对平滑参照的正向平方根余项。固定窗口内，任一固定侧的平方根界乘固定对数幂若在所有充分大的整数尺度成立，相应的兰道论证也能从这一个计数传回临界线判据。此处读数依赖标记窗口与指定的量子操作。[成功计数的独立梅林证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402815076)
+
+<a id="ou-octant-clock-exposure"></a>
+
+**钟走慢了，还是某些标记比较容易入选？** `MODEL / ARGUED` 为 [§30.10 的时钟解释](https://github.com/the-omega-institute/trureturing-books/blob/a649d8cc7c5cd35968a34542256dc94e3d2b897a/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) 指定一次曝光实验。设实验室每单位固有时可供应 $\lambda$ 次已制备好的逻辑输入，固有时与坐标曝光之比为 $a$，于是每单位坐标时间的尝试率为 $D=\lambda a$。上一节的成功标志有方向依赖。对均值 $u+iv=\mathbb E y/\xi$，仪器参照为 $\xi e_j$ 时，每单位坐标曝光的期望成功数满足 $3r_j=D(1+u\operatorname{Re}e_j+v\operatorname{Im}e_j)$。这个实验只能辨认乘积 $D$。比较两地的 $D$ 来估计钟速比，需要独立校准两地的 $\lambda$ 及制备效率。[曝光模型与可辨认量](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+以下只使用成功计数。若另有完整尝试计数，可直接测 $D$。若只读 $D$，两个相反方向即可；若同时要读 $D,u,v$，一般混合源需要三个不同方向。取 $e_0=1$、$e_\pm=(-3\pm4i)/5$。它们按 $w=(3/8,5/16,5/16)$ 加权之和为零，故 $D=3\sum w_jr_j$。三项率各带至多 $\varepsilon$ 的绝对误差时，最坏误差为 $3\varepsilon$，达到所有精确线性估计器的下界。若用三个较亮而相近的设置 $1,(12\pm5i)/13$，同一误差会放大到 $75\varepsilon$。这是对指定绝对误差的比较。在 $a(\nu)=(1-\nu^2)/(1+\nu^2)$ 的路径模型内，$\nu=1/3$ 与 $1/2$ 的单站速率分别为 $4/5$ 与 $3/5$，等本地尝试频率时两站计数给出钟速比 $3/4$。[有理设置、路径算例与精确误差界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+**一批事件可以同时测曝光和素数源吗？** 假定尝试服从齐次泊松过程，各次尝试独立抽取路径和算术标记，并与按 $w$ 随机分派的设置独立，每次只记录成功事件及其设置。曝光 $T$ 内的总数 $N$ 服从均值 $DT/3$ 的泊松分布。若 $N=n>0$，按三种设置分别得到 $n_0,n_+,n_-$ 个事件，则 $8n_0/(3n)-1$ 与 $2(n_+-n_-)/n$ 分别是 $u,v$ 的条件无偏估计。$n=0$ 的试验仍提供曝光信息。在相同 $D,T$ 下，素数源与平滑源的总数分布相同。两源留下的设置标签比例不同，例如 $X=4096$ 时零号标签在两个源中的条件概率分别约为 $0.73515997$ 与 $0.73480645$。在入射均值与坐标源均值相等时，两项坐标经标定旋转后承接前文冻结经典 RH 的余项界。[条件计数及其方差](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+**观察路径与算术标记相关时，读到的是哪一种平均？** 若局部尝试率随路径改变，入射源变成 $\mathbb E(ay)/\mathbb E a$。一个有理反例取标记 A、B 分别为 $g=1,5/4$。第一种制备所有路径取 $a=4/5$，两个标记各占一半坐标曝光。第二种制备一半曝光取 $a=1$，其中五分之一用 B；另一半取 $a=3/5$，全部用 B。两种制备中两个标记的尝试强度都各为 $2\lambda/5$。到达仪器的有标记泊松记录完全同分布，而 B 占坐标曝光的份额分别为 $1/2$ 和 $3/5$。要把冻结 RH 所控制的坐标源余项传给路径钟，需要给出路径曝光或标记与钟速的独立性。[不可辨认的两种路径制备](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+<a id="ou-octant-inverse-path-exposure"></a>
+
+**沿原路返回，能抵消时钟对素数记录的取样偏差吗？** 在[八分弧元的路径模型](https://github.com/the-omega-institute/trureturing-books/blob/df5f44cf93c50c005c1d2d8f1d6d40dfb0bffec8/books/quantum-geometry/zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)中，时间与横向分量为 $a=(1-\nu^2)/(1+\nu^2)$、$b=2\nu/(1+\nu^2)$。沿弧反向时 $b$ 变号，$a$ 保持原值。若仪器以路径钟速 $a$ 取样，反向再测仍会偏重快钟。即便另设两个已校准的通道，分别测同一标记的累计时间分量 $T$ 与横向分量 $S$，当 $0\le\nu\le1/2$ 时，原标记总量 $M$ 也只能限定在 $\sqrt{T^2+S^2}\le M\le T+S/2$。例如 $20$ 份 $(4/5,3/5)$ 和由 $7$ 份 $(1,0)$ 加 $15$ 份 $(3/5,4/5)$ 组成的混合，都给出 $(T,S)=(16,12)$。下界来自三角不等式，上界来自 $a+b/2\ge1$，两种制备各达到一端。**ARGUED** [两端可达的条件与互易曝光实验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403485650)
+
+**什么额外读数能恢复坐标源的均值？** 对每个已到达的事件，若制备器能在同一个潜在路径上独立重制 $a|T\rangle+b|S\rangle$，可逐次测量直至首次读出时间端口。设此前共读到 $N$ 次横向端口，给事件的算术标记乘以 $w_N=\sum_{j=0}^N\binom{2j}{j}/4^j$。由于 $\Pr(N\ge j\mid a)=(1-a^2)^j$，二项级数给出 $\mathbb E(w_N\mid a)=1/a$。在已知总曝光且算术标记的测量与辅助制备在给定路径后独立时，期望加权总数正好补偿入射事件率中的 $a$。每次事件平均用 $1/a^2$ 个辅助态。在本孔径 $a\ge3/5$ 时，最多为 $25/9$ 个。**MODEL / ARGUED** [停止规则、二阶矩与标记的方差](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403485650)
+
+给 $g=n/X$ 指定 $\nu=(g-1)/(g+1)$，在前文同一素数幂窗口测四副本奇偶标志。所测符号积 $Z$ 的条件均值为 $1/2-H$，其中 $H=(ab)^2$。标定后从 $1/2$ 减去符号均值便得到算术读数。这四个标记副本另计，且与各次辅助测量在给定路径后独立。$X=4096$ 时，路径钟加权均值约为 $0.02048646$，坐标源均值约为 $0.02064093$。每次至多测四个辅助态，连同达到上限的事件一起计分，在期望总量的比值上得到 $0.02064092707$，与坐标目标相差约 $-4.87\times10^{-10}$。若需在所有容许路径上控制截断偏差，可取 $m=\lceil\log X/(2\log(25/16))\rceil$。这样传到理想算术标记的额外偏差为 $O(X^{-1/2})$，可与冻结经典 RH 给该标记的余项合并。对单次实验还须计入有限曝光的统计误差。**CERT / ARGUED** [素数幂全枚举、截断上界与曝光成本](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403485650)
+
+<a id="ou-octant-clock-purity"></a>
+
+**只记录时间端口，会把八分弧元的纯度读数改变多少？** [§39.11 的八分弧元](https://github.com/the-omega-institute/trureturing-books/blob/f4eb3468fe5bff08100682897d9fb28c865ce423/books/quantum-geometry/zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)给出八个卦限和一个 $8\times8$ 密度矩阵。令第 $i$ 个地址控制路径态 $a_i|T\rangle+b_i|S\rangle$，其中 $a_i^2+b_i^2=1$。记录时间端口后只保留成功事件，得到 $K\rho K/\operatorname{tr}(\rho K^2)$，其中 $K=\operatorname{diag}(a_i)$。若 $0<l\le a_i\le h$，任一测量事件的概率相对原态最多改变 $(h-l)/(h+l)$。对纯态，写 $s=\langle K^2\rangle$。由 $s+lh\le(l+h)\langle K\rangle$ 和 $s+lh\ge2\sqrt{lhs}$ 即得迹距离上界。对混态，在纯化后使用同一计算。**MODEL / ARGUED** [上界、取等条件与测量协议](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403852033)
+
+取八个等振幅地址。把符号三元组中恰有一个负号的三个地址指定为快钟，取 $a_i=1$，其余五个取 $a_i=3/5$。时间端口的成功率为 $3/5$。快钟组的份额从 $3/8$ 上升至 $5/8$，一个分组计数就读足迹距离上界 $1/4$。在同一组地址上完全去相干，原态的纯度为 $1/8$，条件态的纯度为 $3(5/24)^2+5(3/40)^2=19/120$。对强度为 $\eta$ 的部分去相干，纯度差为 $\eta(2-\eta)/30$。八个对角位置与五十六个非对角位置的计数给定后，实际读到的线性熵仍取决于选择了哪些事件。**ARGUED** [分账与其他观察基的检验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403852033)
+
+[§38.18 的双侧门](https://github.com/the-omega-institute/trureturing-books/blob/f4eb3468fe5bff08100682897d9fb28c865ce423/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)给出另一项检验。在原四元数坐标内，六十四门中八门保留纯虚三维切面，其中两门还保留上述快钟组三个标签。若改在输出锚点 $u=LR^{-1}$ 重置标架，从左乘 $u^{-1}$ 后得到 $RxR^{-1}$，有十六门保留快钟组。从右乘 $u^{-1}$ 则得到 $LxL^{-1}$。两种约定同时保留原快钟组的有四门。**CERT / ARGUED** [全部 64 门的有理枚举](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403852033)
+
+要把这个切面接到冻结经典 RH 控制的算术量，使用前文四副本符号积 $Z$，记 $H=(zv)^2$，则 $\mathbb E(Z\mid g)=1/2-H(g)$。读到 $+1$ 时以 $5/16$ 的概率分派至快钟组，读到 $-1$ 时用 $9/16$。这是一次经典随机制备。经时间端口选择后，成功事件中快钟组的概率为 $Q(x)=25(3+x)/(120+16x)$，其中 $x=\mathbb E H$。因 $Q(x)-Q(y)=1800(x-y)/[(120+16x)(120+16y)]$ 且 $0\le x,y\le1/4$，素数源与平滑源之差的符号以及原有余项的量级均可从该读数恢复。$X=4096$ 时两源分别给出 $0.62757303$ 与 $0.62759208$。这个实验指定的是无量纲的概率分派，实际钟速和引力场还需要独立标定。**CERT / ARGUED** [两处算术窗口与逆公式](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403852033)

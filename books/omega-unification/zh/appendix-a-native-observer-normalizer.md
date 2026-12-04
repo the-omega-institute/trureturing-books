@@ -255,3 +255,85 @@ $$
 将起始高度改为 $a_0=L^{-6}$。选第一种谐波余量时取 $A=L^{12}$，选较小余量时沿用幂次窗宽。初始裁剪的代价为 $o(V_L)$，且 $\sqrt{Aa_0}/L\to\infty$，故 Gevrey 尾部仍小于任意固定负幂。令 $U=L^4$，把相干素数块限制为 $d\in(x+UH/8,x+UH/4]$ 及 $T/(4\pi U)\le k\le T/(3\pi U)$。置 $v=(d-x)/(UH)$、$r=2\pi kUx/(Td)$，相位恰为 $e^{-irv}$，其中 $1/8<v\le1/4$，谐波网格端点趋于 $1/2,2/3$。对应的 $w(r/U)$ 一致趋于一。以 $UH$ 取代 $H$ 应用同一 Mellin 估计。即使在 $x=T^2/L^4$，也有 $UH/(\sqrt{x}L)\ge L$，故保留窗中心的素数测度一致收敛。乘上 $2\pi N(T)/\sqrt{x}$ 后，新相干块趋于 $\int_{1/8}^{1/4}\int_{1/2}^{2/3}e^{-irv}\,dr\,dv$。该素因子计数只有 $O(T/U)$ 种 $k$，所以删去窄小分母邻域仍无碍此极限。
 
 再对每个保留中心的完整倒数相位和使用低高度权重 $w_{\rm lo}=1_{(a_0,L^{-7/2}]}*(A\phi(A\,\cdot))$。沿用 Poisson 截断和显式公式，除整体符号和幂次小误差外，该和等于用 $w_{\rm lo}(\gamma/T)$ 加权的归一化零点和。零点计数及光滑核的可积尾部给出 $O(L^{-7/2})$ 的绝对上界。低高度权重在新素数块的倒数参数上一致趋于一。因此这个低高度和中的其余项会逐中心补偿新块，绝对误差为 $O(L^{-7/2})$。在原带权和中，冻结盒正上界给出该高度区间的贡献为 $O(L^{-7/2}V_L)$。固定斜率的剩余相消问题集中在较高的高度区间。
+
+### 横向频率的方位奇偶性 {#ou-native-prime-normalizer-azimuth-parity}
+
+在每个长轴族内，为各角点、旋子及正负半轴选用相同的二进截止和卷积核。两个外角 Fourier 指数必为四的倍数。方位指数 $j$ 将系数分为 $j\equiv0\pmod4$ 的剪切平均、$j\equiv2\pmod4$ 的零项，以及奇数 $j$ 的剪切差。奇方位必须同时具有两个非零外角指数。将方位平移 $\pi/4$ 后，全部 Fourier 系数为实数。
+
+记 $U$ 为 $F_0$ 的二元 Fourier 变换，它为实函数且分别对两个自变量为偶。写 $\xi=m_{\rm short}/L$、$\eta=j/(Lt)$、$\ell=m_{\rm long}$。对正长半轴的剪切符号为 $\kappa_H$ 的旋子，相加正负长半轴给出
+$$
+ \cos(\ell t)[U(\xi+\eta,\eta)+U(\xi-\eta,\eta)]
+ -i\kappa_H\sin(\ell t)[U(\xi+\eta,\eta)-U(\xi-\eta,\eta)].
+$$
+两个外角中心的四分之一转求和，在指数超出所列四倍数时为零。四个方位中心满足 $\sum_H e^{-ijb_H}=4\,1_{j\equiv0\pmod4}$，且两个长轴族都有
+$$
+ D_j=\sum_H\kappa_H e^{-ijb_H}=(-1)^j-1-i^j+(-i)^j.
+$$
+偶数 $j$ 时 $D_j=0$。奇数 $j$ 时，$\ell=0$ 消去正弦项，$\xi=0$ 消去变换差。$e^{ij\pi/4}1_{j\equiv0\pmod4}$ 与 $e^{ij\pi/4}(-iD_j)$ 都是实数。故一个实际对数模态的贡献为实幅值乘 $\Re(e^{-ij\pi/4}A_T(\lambda_m))$，其中 $A_T$ 计至 $T$ 的正纵坐标零点并保留重数。偶方位对应的素数窗中心是仅含三个固定素因子的有理数的四次幂。
+
+固定 $\varepsilon>0$，每个二进尺度 $s$ 上还可将奇方位限制为 $|\ell|\ge c\varepsilon/s$ 且 $|j|\ge c\varepsilon Ls$，在两种测度下的期望代价均为 $O(\varepsilon V_L)$。用方位平移 $\pi$ 前后的差投影，在每个中心配对相反剪切。相加正负长半轴后，每图得到下式的常数倍
+$$
+ \operatorname{sgn}(u)\chi_s(|u|)
+ [F_+(Ly,L|u|\beta)-F_-(Ly,L|u|\beta)].
+$$
+长变量 $u$ 的积分因奇性为零，$\beta$ 的积分因两剪切只相差平移而为零。长变量原函数支撑于 $|u|\le2s$，可由 $O(s)$ 倍的二进横向衰减包络控制。方位原函数用零积分写成衰减尾，在同一包络下的系数为 $O((Ls)^{-1})$。任意平移的包络估计将两个原函数的绝对期望分别控制在 $O(sL^{-2})$ 与 $O((Ls)^{-1}L^{-2})$。
+
+用两倍次数参数 $2M$ 的归一化 Fejér 核减去参数 $M$ 的核。该乘子在 $|q|\le M$ 时为一，在 $|q|\ge2M$ 时为零。其 $L^1$ 范数有界，由 Bernstein 不等式，其导数的 $L^1$ 范数为 $O(M)$。把导数从原函数移到核上，可知 $M=\lfloor\varepsilon/s\rfloor$ 与 $M=\lfloor\varepsilon Ls\rfloor$ 的低通部分，每个尺度代价均为 $O(\varepsilon L^{-2})$。使用两个互补乘子的乘积并对尺度求和，即可去掉两个低频范围。另一有界 $L^1$ 截止和原卷积都保持平移估计。因此奇方位的算术估计可限于 $|\ell j|\ge c\varepsilon^2 L$ 的宽角频率对。
+
+在加性素数窗中写 $K_A=E_A-iO_A$，其中 $E_A(v)=F(v/A)\sin(v)/v$ 为偶函数，$O_A(v)=F(v/A)(1-\cos(v))/v$ 为奇函数。配对 $v$ 和 $-v$ 可得
+$$
+\begin{aligned}
+\Re R_A &=-C\int_0^A E_A'(v)
+ [\Theta(x_0+h_v)-\Theta(x_0-h_v)-2h_v]\,dv,\\
+\Im R_A &= C\int_0^A O_A'(v)
+ [\Theta(x_0+h_v)+\Theta(x_0-h_v)-2\Theta(x_0)]\,dv,
+\qquad C=\frac{T}{2\pi N(T)\sqrt{x_0}},\quad h_v=\frac{x_0v}{T}.
+\end{aligned}
+$$
+实部测量全区间的中心化计数，虚部比较左右半区间的计数并消去连续线性背景。偶方位只在四次幂中心取实部，奇方位按上述余弦和正弦相位组合两项。
+
+### 去除全部素因子贡献 {#ou-native-prime-normalizer-prime-divisor-reduction}
+
+在上面的任一种单侧倒数相位表示中，将因子 $d$ 限为素数。对保留中心 $T^2/L^4\le x\le T^C$，这整类项在与 $a_m$ 配对前一致为 $O(T^{-1/3}L^4)$。删去窄小分母邻域后仍有幂次节省。因此固定斜率的带符号估计可化到无平方因子的合数。
+
+对素因子项逆用同一 Poisson 恒等式。Gevrey 尾界允许恢复删去的因子和谐波，零谐波仍可忽略。除小于任意固定负幂的误差外，所得系数为
+$$
+ \frac{T}{2\pi N(T)\sqrt{x}}\sum_n K((n-x)/H)\log\operatorname{rad}(n),
+ \qquad H=x/T.
+$$
+这里 $\log\operatorname{rad}(n)=\sum_{p\mid n}\log p$，且 $\log n-\log\operatorname{rad}(n)=\sum_{p^j\mid n,\,j\ge2}\log p$。带 $\log n$ 的测试本身小于任意固定负幂。在紧窗 $|v|\le A$ 中把 $\log x+\log(1+v/T)$ 展开到足够高的固定阶。由于 $A/T$ 至多为某个固定负幂，且整数窗上 $|K|$ 之和为 $O(H\log(2+A))$，余项可忽略。对每项 $v^jK(v)$ 在所有整数上用 Poisson 求和。其变换是 $2\pi w(-r)$ 的固定阶导数，在 $r=0$ 和非零 $r=2\pi H\ell$ 的读数都落入 Gevrey 尾部。
+
+对完全幂余项，先在 $d\mathbb Z$ 上用 Poisson 求和去除 $d=p^j\le Y$。令 $D=x/T^{2/3}$。在 $Y<d\le D$ 时，归一化步长 $d/H$ 有正下界，每条等差数列上 $|K|$ 之和为 $O(\log(2+A))$。这些幂的总对数权重为 $O(\sqrt{D}L^2)$，归一化后为 $O(T^{-1/3}L\log(2+A))$。
+
+若 $d>D$，窗中的 $n=d\ell$ 满足 $\ell\le2T^{2/3}$。固定 $\ell$，对加法坐标的每个单位格统计相对宽度 $O(1/T)$ 的 $d$ 区间中各指数对应的整数底数。每格有 $O(L+\sqrt{x/\ell}/T)$ 个完全幂，每个对数权重为 $O(L)$。使用 $K$ 的调和包络再对 $\ell$ 求和，归一化上界为
+$$
+ O\big(\log(2+A)[T^{2/3}L/\sqrt{x}+T^{-2/3}]\big)=O(T^{-1/3}L^4).
+$$
+乘上 $O(\log L)$ 的系数绝对和后，素因子项仍可忽略。窄小分母邻域沿用此前的绝对界。含平方因子的 $d$ 的 Möbius 权重均为零。
+
+### 去除仅含最小素数的因子 {#ou-native-prime-normalizer-small-prime-support}
+
+固定 $0<c<e^{-2}$，令 $z=cL^2$。每个保留中心处，最大素因子不超过 $z$ 的全部因子项的绝对和为 $O(\exp(-c_1 L/\log L))$，其中 $c_1>0$。先利用 Gevrey 尾界删去倒数参数 $2\pi kH/d>2$ 的谐波。余下的 $O(d/H)$ 个谐波使每个因子的归一化绝对贡献为 $O(x^{-1/2})$。取 $\sigma=1/2-1/(2\log L)$，仅由不超过 $z$ 的素因子组成的平方自由因子数至多为 $X^\sigma\prod_{p\le z}(1+p^{-\sigma})$。
+
+由 $\log x\ge2L-4\log L$、$X/x=1+O(A/T)$，商 $X^\sigma/\sqrt{x}$ 至多为 $\exp(-(1+o(1))L/\log L)$。素数定理和分部求和给出 $\sum_{p\le z}p^{-\sigma}=(1+o(1))z^{1-\sigma}/[(1-\sigma)\log z]=(e\sqrt c+o(1))L/\log L$。这上界控制欧拉乘积的对数，且 $e\sqrt c<1$，故得到严格节省。由于用了绝对值，窄有理邻域排除后仍成立。平方自由合数余项可进一步限制为最大素因子超过 $cL^2$ 的因子。
+
+### 小余因子的带符号双线性和 {#ou-native-prime-normalizer-small-cofactor}
+
+对每个保留中心令 $M=\lfloor\min(x^{1/4},T)/L^{18}\rfloor$、$Z=X/(M+1)$。沿用相同的截断和高度权重，
+$$
+ S_x=-\frac{\sqrt{x}}{N(T)}\sum_{m\le M}\frac{\mu(m)}m
+   \sum_{\substack{p\ \mathrm{为素数},\ p\le Z\\Y<mp\le X}}
+       \frac{\log p}{p}\sum_{k\le B_*} e^{2\pi i kx/(mp)}w(2\pi kH/(mp))
+   +O(L^{-3}).
+$$
+按素因子拆开 $\log d$。对 $p\mid n$，系数 $-\sum_{d\mid n,\,p\mid d}\mu(d)$ 在 $n$ 是 $p$ 的幂时为一，其余时为零。因此逆用 Poisson 后，来自 $p\le Z$ 的对数只出现在完全幂上，因为 $Z<x-AH$。用同一单位格计数，其归一化贡献有幂次节省。对 $p>Z$ 的部分写 $d=mp$，则 $m\le M$，$p>m$，且 $-\mu(mp)=\mu(m)$。固定 $m$ 补全内层素数和，再扣回加入的项，得到上式的符号。
+
+为估计补全误差，在 $y=x/m$ 使用素因子证明，并令 $J=ML^{10}$，以 $y/J$ 切开完全幂。归一化误差为
+$$
+ O\big(J^{-1/2} L\log(2+A)+\log(2+A)(JL/\sqrt y+\sqrt J/T)\big).
+$$
+大完全幂的互补因子至多为 $2J$，单位格计数沿用上文。由 $J\le T/L^8$，缩放后的下截断低于切点。乘 $m^{-1/2}$ 后求和，三项分别为 $O(L^{-3})$、$O(JML^2/\sqrt{x})$ 和 $O(\sqrt{JM}L/T)$，合计 $O(L^{-3})$。补全时 $Y/M^2$ 至少为 $L^{34}$ 阶，所以 $p>m$ 且乘积 $mp$ 唯一确定这一对。窄有理邻域沿用原绝对界。这个等价式保留原系数 $a_m$，剩余双线性和仍需带符号相消估计。
+
+### 去除素因子数特别多的因子 {#ou-native-prime-normalizer-large-factor-count}
+
+固定 $0<\varepsilon<1/2$，令 $J=\lceil(1/2+\varepsilon)\log X/\log\log X\rceil$。数出由 $J$ 个互异素数组成的子集及其倍数，得到不超过 $X$ 且至少含 $J$ 个互异素因子的整数至多有 $X(e\sum_{p\le X}p^{-1}/J)^J$ 个。Mertens 估计给出 $X^{1/2-\varepsilon+o(1)}$。由每个因子的归一化绝对贡献为 $O(x^{-1/2})$，这部分合计为 $O(x^{-\varepsilon/2})$。大素因子和窄有理邻域限制均可保留。这里截断的是因子 $d$ 的素因子个数。
