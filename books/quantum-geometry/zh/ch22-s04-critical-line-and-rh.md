@@ -633,6 +633,10 @@ $$
 
 要检验一个实际负见证，可直接用截点 $z$ 与帧号 $k$ 指定整数 $N=64^kL_z$。先核实 $N>5040$，再用有理区间包住 $S=\ln((\sigma(N)/N)/(e^\gamma\ln\ln N))$。下界大于零即认证 $R(N)<0$，上界小于零即认证 $R(N)>0$。整数商上的素数幂和可将区间算到任意指定精度；工作量对二进制帧号的位数及精度位数均为多项式。例如 $z=4153$ 时，追加一帧使余量下降，两个绝对分数 $S$ 依次约为 $-0.00218408$ 和 $-0.00218366$。两个区间上界均小于零，所以这一步的两端都严格满足 Robin 不等式。[绝对符号的书面证明与有理证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400564541)
 
+固定零门帧数 $k$，截点向右移一步时，分数 $S$ 怎样变化？每遇奇素数的高次幂 $p^a$（$a\ge2$），$S$ 严格上升且 $R$ 严格下降。若截点首次遇到素数 $p\ge13$，则从 $N=64^kL_{p-1}$ 到 $pN$ 的除数比乘以 $1+1/p$。写 $Y=\ln N$，两端相比，$S$ 严格上升恰在 $Y(Y^{1/p}-1)>\ln p$ 时发生。左侧随 $k$ 严格递增。以 $K(p)$ 表示首次严格上升的帧号，例如 $K(97)=2$。在该帧，截点从 $96$ 移到 $97$ 时 $S$ 和 $R$ 同时上升。[素数高次幂的证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400739852) · [素数的临界帧与有理算例](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400902448)
+
+这些帧号随素数增长的速度保留了 ζ 零点的位置。令 $\Theta$ 为所有非平凡零点实部的上确界，则 $\limsup_{p\to\infty}\ln(1+K(p))/\ln p=\Theta$，其中 $p$ 只取素数。其原因是 $K(p)$ 与 $(p-\ln L_{p-1})_+/\ln64$ 只差 $O(\ln p)$。显式公式给出增长上界，反方向由素数误差的单侧界排除相应半平面内的零点。还可只检验一个预先指定的帧。取 $b$ 为 $p$ 的二进制位数，$k_*=\lceil\lceil\sqrt p\rceil b^2/200\rceil$，置 $M=64^{k_*}L_{p-1}$。RH 等价于每个素数 $p\ge13$ 都满足 $M p^{p^2+1}>(p+1)^{p^2}$。若 RH 为假，会有无穷多个素数严格反向。依次做整数比较，首次反向即停机。要确定该处 $R(M)$ 的符号，还须使用上面的绝对分数。以上为手工推导。[增长指数证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400902448) · [指定帧的界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400914436) · [整数检验与原胞输入](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400946378)
+
 下式中的 $q$ 遍历上述素数幂，$N$ 遍历整数。
 
 $$

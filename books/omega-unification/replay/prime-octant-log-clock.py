@@ -3288,6 +3288,161 @@ def certify_axis_volume():
         return mean
 
 
+def certify_two_native(ham):
+    from collections import Counter
+    from fractions import Fraction as F
+    from itertools import product
+    from flint import fmpz_mat
+
+    def conj(q):
+        return (q[0],*(-v for v in q[1:]))
+    def signed_axis(q):
+        r=ham(ham(q,(0,1,0,0)),conj(q))
+        n=sum(a*a for a in q)
+        hits=[(j,r[j]//n) for j in range(1,4) if r[j]]
+        assert len(hits)==1 and abs(hits[0][1])==1 and abs(r[hits[0][0]])==n
+        return hits[0]
+    h=(1,1,1,1)
+    paulis=[Counter(),Counter()]
+    for word in product(range(4),repeat=3):
+        left=(1,*(2*(j//2)-1 for j in word))
+        right=(1,*(1-2*(j%2) for j in word))
+        a,b,c=[signed_axis(ham(ham(left,q),right)) for q in ((1,0,0,0),h,conj(h))]
+        for tag,rays in enumerate(((a,b,c),(a,c,b))):
+            for choice in product((0,1),repeat=6):
+                key=tuple(r[0]*v for r,v in zip(rays*2,choice))
+                val=1
+                for r,v in zip(rays*2,choice):
+                    if v:val*=r[1]
+                paulis[tag][key]+=val
+    def dense(table):
+        raw=[[0]*64 for _ in range(64)]
+        for key,coeff in table.items():
+            if not coeff:continue
+            phase=key.count(2)%4
+            assert phase in (0,2)
+            for col in range(64):
+                row=col
+                sign=1 if phase==0 else -1
+                for i,k in enumerate(key):
+                    bit=1<<(5-i)
+                    if k in (1,2):row^=bit
+                    if k in (2,3) and (col&bit):sign=-sign
+                raw[row][col]+=sign*coeff
+        return fmpz_mat(raw)
+    f,r=map(dense,paulis)
+    assert f.transpose()==f and r.transpose()==r
+    assert sum(int(f[i,i]) for i in range(64))==sum(int(r[i,i]) for i in range(64))==4096
+    poly=(f-r).charpoly().factor()
+    print('native two-triple scale 4096 difference factors',poly)
+    identity=fmpz_mat([[int(i==j) for j in range(64)] for i in range(64)])
+    eigen=(0,128,256,384)
+    assert f*r==r*f
+    def spectral(matrix,value):
+        poly=identity
+        denom=1
+        for u in eigen:
+            if u!=value:
+                poly=poly*(matrix-u*identity)
+                denom*=value-u
+        return poly,denom
+    for state in (f,r):
+        polynomial=identity
+        for val in eigen:
+            polynomial=polynomial*(state-val*identity)
+        assert polynomial==0*identity
+    left=[spectral(f,v) for v in eigen]
+    right=[spectral(r,v) for v in eigen]
+    joint={}
+    for e,(a,da) in zip(eigen,left):
+        for v,(b,db) in zip(eigen,right):
+            block=a*b
+            tr=F(sum(int(block[k,k]) for k in range(64)),da*db)
+            assert tr.denominator==1 and tr>=0
+            if tr:joint[e,v]=int(tr)
+    norm=sum(n*abs(x-y) for (x,y),n in joint.items())
+    success=F(1,2)+F(norm,4*4096)
+    conclusive=F(sum(n*(x+y) for (x,y),n in joint.items() if not x*y),2*4096)
+    assert sum(joint.values())==64 and success==F(11,16) and conclusive==F(1,4)
+    print('native joint multiplicities',joint)
+    print('native two-triple optimized accuracy',success,'unambiguous conclusive',conclusive)
+    return f,r
+
+
+def tetrahedral_test():
+    from collections import defaultdict
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+
+    outcomes=[a for a in product((-1,1),repeat=3) if prod(a)==-1]
+    def cycle(a):return a[2],a[0],a[1]
+    def law(direction):
+        return [F(1+sum(b*x*x for b,x in zip(bell,direction)),4) for bell in outcomes]
+    def distribution(u,reverse):
+        v,w=cycle(u),cycle(cycle(u))
+        if reverse:v,w=w,v
+        result=defaultdict(F)
+        for a,pa in zip(outcomes,law(u)):
+            for b,pb in zip(outcomes,law(v)):
+                for c,pc in zip(outcomes,law(w)):
+                    val=sum(a[i]*(b[(i+1)%3]-c[(i+1)%3]) for i in range(3))
+                    result[val]+=pa*pb*pc
+        assert set(result)=={-4,0,4} and sum(result.values())==1
+        return dict(sorted(result.items()))
+    for a,b,c,d in ((1,0,0,1),(2,2,1,3),(6,6,7,11),(12,-5,0,13)):
+        u=tuple(F(v,d) for v in (a,b,c))
+        law_f,law_r=distribution(u,False),distribution(u,True)
+        r=[x*x for x in u]
+        J=sum((r[i]-r[(i+1)%3])**2 for i in range(3))/2
+        assert J>=F(1,4*d*d)
+        assert sum(k*p for k,p in law_f.items())==J
+        assert all(law_r[-k]==p for k,p in law_f.items())
+        print('tetrahedral Bell readout',a,b,c,d,'signed mean',J,'positive/negative',law_f[4],law_f[-4])
+
+def certify_program_window():
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        L=G.log()
+        def f(g):
+            return 2*g*(g*g-1)/(1+g*g)**2
+        mean=(((G*G+1)/2).log()+2/(G*G+1)-1)/(G-1)
+        B=f(G)-mean
+        sigma=(mean/B).log()/L
+        radius=arb(1)/100
+        assert sigma-radius>arb(1)/2 and sigma+radius<1
+        infimum=mean*(1+2*radius*L-(radius*L).exp())
+        tail=G+1+5*G*L/4
+        height=1001*arb.pi()/L
+        assert infimum>tail/(height-radius)
+        print('program kernel column',sigma.str(16),'first certified center height',height.str(16),
+              'disk radius 1/100, endpoint lower',infimum.str(11),'tail upper',(tail/(height-radius)).str(11))
+        return mean
+
+
+def verify_native_compass():
+    """Resolve the two-triple native spectrum and both calibrated prime readouts."""
+    from flint import acb
+    certify_two_native(hamilton)
+    tetrahedral_test()
+    mean=certify_program_window()
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        def f(g):
+            return 2*g*(g*g-1)/(1+g*g)**2
+        sq_mean=acb.integral(lambda g,analytic:f(g)**2,1,G).real/(G-1)
+        for X in (4096,5000,65536):
+            m=arb(0);one=arb(0);two=arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*G)):
+                term=n*w
+                x=f(arb(n)/X)
+                m+=term
+                one+=term*x
+                two+=term*x*x
+            print('scale',X,'program prime',((1+one/m)/6).str(15),'flat',((1+mean)/6).str(15),
+                  'tetra Bell prime',(1-3*two/m).str(15),'flat',(1-3*sq_mean).str(15))
+
+
 def verify_calibrated_octant_window():
     """Check the signed-volume window, its arithmetic counts, and two retry caps."""
     mean=certify_axis_volume()
@@ -3939,6 +4094,7 @@ def verify_clock_sheets():
     verify_hidden_arc_readout()
     verify_octant_orientation_bit()
     verify_calibrated_octant_window()
+    verify_native_compass()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
