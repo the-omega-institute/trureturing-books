@@ -4853,6 +4853,751 @@ def verify_matched_prime():
                   'smooth',(15*tag(flat)/32).str(15),'smooth minus prime',paired.str(13),
                   'all-phase gap range', (3*gap/16).str(12),(gap/4).str(12))
 
+def verify_rational_clock_refinements():
+    # Pairs are (speed, local clock), in units of one fifth.
+    alphabet = ((0, 5), (3, 4), (4, 3), (5, 0))
+    assert all(speed**2 + clock**2 == 25 for speed, clock in alphabet)
+
+    def totals(counts):
+        return tuple(sum(n * pair[k] for n, pair in zip(counts, alphabet))
+                     for k in (0, 1))
+
+    direct = (39, 0, 0, 25)
+    first_leg = (0, 4, 27, 1)
+    other_leg = (0, 3, 29, 0)
+    assert sum(direct) == 64 and sum(first_leg) == sum(other_leg) == 32
+    assert totals(direct) == (125, 195)
+    assert totals(first_leg) == (125, 97) and totals(other_leg) == (125, 99)
+    displacements = (totals(first_leg)[0], totals(other_leg)[0])
+    assert displacements == (125, 125)
+    for blocks in (1, 2, 3, 4, 17, 64, 257):
+        ticks = 64 * blocks
+        for high in {blocks // 2, (blocks + 1) // 2}:
+            low = blocks - high
+            direct_clock = totals(direct)[1] * blocks
+            detour_clock = totals(first_leg)[1] * blocks + totals(first_leg)[1] * low + totals(other_leg)[1] * high
+            deficit = Fraction(detour_clock - direct_clock, 5 * ticks)
+            assert deficit == Fraction(2 * high - blocks, 5 * ticks)
+            assert abs(deficit) == Fraction(blocks % 2, 5 * ticks)
+    print('64 ticks, detour minus direct = -1/320 or +1/320; 128 ticks = 0; odd J gives 1/(320 J) in the denominator-five alphabet.')
+
+
+def clock_curve_add(p, q):
+    if p is None:
+        return q
+    if q is None:
+        return p
+    x, y = p
+    u, v = q
+    if x == u:
+        if y == -v:
+            return None
+        slope = (3*x*x + 4*x - 2499)/(2*y)
+    else:
+        slope = (v-y)/(u-x)
+    w = slope*slope-2-x-u
+    return w, slope*(x-w)-y
+
+
+def clock_curve_speeds(point):
+    x, y = point
+    assert y*y == x*(x-49)*(x+51) and x < 0
+    square = -x/49
+    k = Fraction(isqrt(square.numerator),isqrt(square.denominator))
+    assert k*k == square and k != 0
+    t = abs(y/(49*k))/(5*(1+k*k))
+    s = Fraction(7,5)
+    pair = (((s+t*k)/2, (t-s*k)/2), ((s-t*k)/2, (t+s*k)/2))
+    assert sum(v for v,c in pair) == s and sum(c for v,c in pair) == t
+    assert all(v*v+c*c == 1 for v,c in pair)
+    return t, pair
+
+
+def verify_clock_elliptic_curve():
+    p = (Fraction(-1),Fraction(-50))
+    twice = clock_curve_add(p,p)
+    four = clock_curve_add(twice,twice)
+    assert twice == (625,-15600)
+    assert (9*four[0]+6).denominator != 1
+    target=Fraction(57,40)
+    assert (4-Fraction(7,5)**2-target**2)/(Fraction(7,5)**2+target**2)==Fraction(3,1277)
+    # Eight identical adjustable pairs, four inside each of the two detour legs.
+    q = p
+    samples = []
+    for n in range(1,40,2):
+        t,pair=clock_curve_speeds(q)
+        if all(0<=v<=1 and 0<=c<=1 for v,c in pair):
+            difference=(8*t-8*target)/64
+            samples.append((n,float(difference)))
+        q = clock_curve_add(q,twice)
+    print('2P',twice,'4P short-form X',9*four[0]+6)
+    print('target pair clock sum 57/40; irrational slope squared 3/1277; sample odd multiples',samples)
+
+
+def verify_rational_clock_prime_window(prime_power_atoms, floor_certified):
+    with ctx.workprec(148):
+        ratio = (arb(16385) / 16384) ** 4096
+        threshold = arb(207) / 10000
+        for scale in (4096, 65536):
+            mass, marked, signed = arb(0), arb(0), arb(0)
+            for atom, source in prime_power_atoms(scale, floor_certified(scale * ratio)):
+                weight = atom * source
+                t = arb(atom) / scale
+                marker = (2 * t * (t*t - 1) / (1 + t*t)**2)**2
+                higher_clock = (1 + (marker - threshold) / 2) / 2
+                assert 0 < higher_clock < 1
+                mass += weight
+                marked += weight * marker
+                signed += weight * (higher_clock - (1 - higher_clock)) / 320
+            clock = signed / mass
+            delta = clock - (marked / mass - threshold) / 640
+            assert delta.contains(0) and delta.abs_upper() < arb('1e-38')
+            assert (clock < 0 if scale == 4096 else clock > 0)
+            print('Rational detour signed clock',scale,clock.str(13),'absolute discrepancy 1/320')
+
+
+def verify_octarcon_purity_settings():
+    labels = [8*a+b for a in range(8) for b in range(8)
+              if bin(a & b).count('1') % 2 == 0]
+    def transform(label, x):
+        a, b = divmod(label, 8)
+        return x ^ a, (-1) ** bin(b & x).count('1')
+
+    def signal(label, matrix):
+        return sum(sign * matrix[x][target] for x in range(8)
+                   for target, sign in [transform(label, x)])
+
+    def purity(matrix):
+        return sum(value**2 for row in matrix for value in row)
+
+    for eta in (Fraction(0), Fraction(2, 5), Fraction(1)):
+        matrix = [[(1 if i == j else 1-eta) / Fraction(8)
+                   for i in range(8)] for j in range(8)]
+        clocks = [signal(label, matrix) / 320 for label in labels if label]
+        assert (1+320**2*sum(value**2 for value in clocks))/8 == purity(matrix)
+        assert purity(matrix) == (1+7*(1-eta)**2)/8
+    for label in labels[1:]:
+        matrix = [[Fraction(i == j, 8) for i in range(8)] for j in range(8)]
+        for x in range(8):
+            target, sign = transform(label,x)
+            matrix[target][x] += Fraction(sign,16)
+        assert purity(matrix) == Fraction(5,32)
+        assert all(signal(other,matrix)==Fraction(label==other,2) for other in labels[1:])
+
+    from itertools import combinations
+    bits = {label: 1 << i for i,label in enumerate(labels[1:])}
+    contexts = set()
+    for x,y,z in combinations(bits,3):
+        span = tuple(sorted({x,y,z,x^y,x^z,y^z,x^y^z}))
+        if len(span) == 7 and all(v in bits for v in span):
+            contexts.add(span)
+    contexts = sorted(contexts)
+    masks = [sum(bits[v] for v in context) for context in contexts]
+    assert len(contexts) == 30 and len(bits) == 35
+    coverage = max(bin(a|b|c|d|e).count('1') for a,b,c,d,e in combinations(masks,5))
+    chosen = [contexts[i] for i in (0,4,8,13,27,29)]
+    assert coverage == 31 and set().union(*chosen) == set(bits)
+    print('Octarcon real purity: 35 clock means, 7 diagonal and 28 off-diagonal. Within 30 Pauli contexts, five cover at most 31; six cover all 35.')
+
+
+def verify_octant_dephasing():
+    from fractions import Fraction as Q
+    from itertools import product
+    from flint import fmpq_mat
+
+    signs=[(1,)+v for v in product((-1,1),repeat=3)]
+    frame=fmpq_mat(signs)
+    proj=frame*frame.transpose()/8
+    assert proj*proj==proj
+    def diagonal(v):
+        return fmpq_mat([[t if i==j else 0 for j in range(len(v))] for i,t in enumerate(v)])
+    def trace(m):
+        return sum(m[i,i] for i in range(m.nrows()))
+    def test_symmetric(sigma):
+        rho=frame*sigma*frame.transpose()/8
+        diag=diagonal([rho[i,i] for i in range(8)])
+        compressed=frame.transpose()*diag*frame/8
+        expected=fmpq_mat([[trace(sigma)/8 if i==j else sigma[i,j]/4 for j in range(4)] for i in range(4)])
+        assert compressed==expected and trace(compressed)==trace(sigma)/2
+        assert trace(proj*diag)==trace(sigma)/2 and trace(proj*rho)==trace(sigma)
+        d=trace(diag*diag)
+        assert d==trace(sigma)**2/8+sum(sigma[i,j]**2 for i in range(4) for j in range(i))/2
+        return diag,d
+    # An oriented rational Berry pivot [2:2:1] gives quaternion rays [7:±1:0:0].
+    from math import gcd
+    for a in range(2,65):
+        for b in range(1,a):
+            if gcd(a,b)!=1:
+                continue
+            norm=a*a+b*b
+            odd=norm//2 if norm%2==0 else norm
+            excess=Q(2*a*a*b*b*(a*a-b*b)**2,norm**4)
+            probability=Q(1,8)+excess
+            assert excess.denominator==odd**4 and excess.numerator%8==0
+            assert probability.denominator==8*odd**4
+    assert Q(1,8)+Q(64800,41**4)==Q(3344161,22606088)
+    populations=[]
+    for rotation in (-1,1):
+        ray=fmpq_mat([[7],[rotation],[0],[0]])
+        diag,_=test_symmetric(ray*ray.transpose()/50)
+        populations.append([diag[s,s] for s in range(8)])
+    tv=sum(abs(a-b) for a,b in zip(*populations))/2
+    assert str((1+tv)/2)=='16/25'
+    assert str((1+tv*(1-1))/2)=='1/2'
+    for i in range(4):
+        for j in range(i+1):
+            basis=fmpq_mat([[int((k,l) in {(i,j),(j,i)}) for l in range(4)] for k in range(4)])
+            test_symmetric(basis)
+    for i in range(4):
+        for j in range(i):
+            skew=fmpq_mat([[int((k,l)==(i,j))-int((k,l)==(j,i)) for l in range(4)] for k in range(4)])
+            matrix=frame*skew*frame.transpose()
+            assert all(matrix[k,k]==0 for k in range(8))
+    for v,wanted in [((1,0,0,0),Q(1,8)),((1,1,1,1),Q(5,16)),((3,-4,0,0),Q(1,8)+Q(72,625))]:
+        col=fmpq_mat([[a] for a in v])
+        sigma=col*col.transpose()/sum(a*a for a in v)
+        diag,value=test_symmetric(sigma)
+        assert str(value)==str(wanted)
+        if v==(1,1,1,1):
+            assert sorted([8*diag[k,k] for k in range(8)])==[0,0,0,1,1,1,1,4]
+    print('Octarcon dephasing: exact compression on 16 operator directions, leakage eta/2, extreme label purities 1/8 and 5/16.')
+
+
+def verify_octant_label_collisions(prime_power_atoms,floor_certified):
+    from flint import arb,ctx
+
+    with ctx.workprec(156):
+        aperture=(arb(16385)/16384)**4096
+        for scale in (4096,65536):
+            mass=moment=quadratic=collision=lossy=arb(0)
+            for atom,form in prime_power_atoms(scale,floor_certified(scale*aperture)):
+                weight=atom*form
+                t=arb(atom)/scale
+                c=(1-t*t)/(1+t*t)
+                v=2*t/(1+t*t)
+                m=c*v
+                h=m*m
+                high=(1+2*m)/8
+                low=(1-2*m)/8
+                d=4*(high*high+low*low)
+                assert (d-(arb(1)/8+h/2)).contains(0)
+                mass+=weight
+                moment+=weight*m
+                quadratic+=weight*h
+                collision+=weight*d
+                lossy+=weight*(arb(1)/8+arb(9)/25*h/2)
+            same=collision/mass
+            redrawn=arb(1)/8+(moment/mass)**2/2
+            upstream=lossy/mass
+            assert (same-redrawn-(quadratic/mass-(moment/mass)**2)/2).contains(0)
+            assert upstream<redrawn<same
+            print('Octarcon equality probability',scale,'same atom',same.str(13),'resampled',redrawn.str(13),'upstream coherence 3/5',upstream.str(13),'raw positive total',collision.str(13))
+
+
+def verify_octant_orientation():
+    from flint import fmpz_mat
+
+    signs=[1]*4+[-1]*4
+    # Build the realification of the two output densities' difference.
+    # Coordinates below are divided by 8*k*f in physical normalization.
+    for e,k in [(0,1),(1,3),(1,1)]:
+        for a,c,f in [(1,0,1),(3,4,5),(0,1,1)]:
+            real=[[((k-e)*(x+y)+2*e*x*int(i==j))*a for j,y in enumerate(signs)] for i,x in enumerate(signs)]
+            imaginary=[[(k-e)*(x-y)*c for y in signs] for x in signs]
+            block=fmpz_mat([row+[-v for v in other] for row,other in zip(real,imaginary)]+
+                           [row+other for row,other in zip(imaginary,real)])
+            # Normalization for b=1 is 8*k*f. The realification repeats every eigenvalue twice.
+            from flint import fmpz_poly
+            x=fmpz_poly([0,1])
+            main=((8*k-6*e)*a)**2+((8*k-8*e)*c)**2
+            transverse=(2*e*a)**2
+            assert block.charpoly()==(x*x-main)**2*(x*x-transverse)**6
+    print('Octarcon orientation: signed real coherence survives all downstream pinching; imaginary coherence decays by 1-eta. Block spectra checked at three phases and strengths.')
+
+
+def verify_octarcon_quaternion_frame(hamilton):
+    from collections import Counter
+    from flint import fmpz_mat
+    from itertools import combinations, product
+
+    labels = tuple((1,)+s for s in product((-1,1), repeat=3))
+    edges = tuple(combinations(range(4),2))
+    def conjugate(q):
+        return (q[0],-q[1],-q[2],-q[3])
+
+    def symmetric_entries(a,b):
+        return [a[k]*b[k] for k in range(4)] + [a[k]*b[l]+a[l]*b[k] for k,l in edges]
+
+    def observations(ordered_rows, phase=(3,4)):
+        records=[]
+        for a,b in ordered_rows:
+            diagonal = [x+y for x,y in zip(symmetric_entries(a,a),symmetric_entries(b,b))]
+            fringe = [phase[0]*x for x in symmetric_entries(a,b)] + [-phase[1]*(a[k]*b[l]-a[l]*b[k]) for k,l in edges]
+            records.extend((diagonal+[0]*6,fringe))
+        return records
+
+    def rank(rows,real=False):
+        return fmpz_mat([row[:10] for row in rows] if real else rows).rank()
+
+    assert all(sum(a[i]*a[j] for a in labels)==8*(i==j)
+               for i in range(4) for j in range(4))
+    before={}
+    after={}
+    second_phase={}
+    integral=[]
+    coordinates=[tuple(int(i==j) for j in range(4)) for i in range(4)]
+    for l,r in product(range(8),repeat=2):
+        left,right=labels[l],labels[r]
+        original=[tuple(4*x for x in a) for a in labels]
+        rotated=[hamilton(hamilton(conjugate(left),a),right) for a in labels]
+        before[l,r]=observations(zip(original,rotated))
+        integer_gate=all(all(x%4==0 for x in hamilton(hamilton(left,e),conjugate(right))) for e in coordinates)
+        if integer_gate:
+            integral.append((l,r))
+        if l==r:
+            signed_rows=[]
+            for a in labels:
+                moved=hamilton(hamilton(conjugate(left),(0,)+a[1:]),right)
+                signed_rows.append((a,(1,)+tuple(x//4 for x in moved[1:])))
+            after[l]=observations(signed_rows)
+            second_phase[l]=observations(signed_rows,(5,12))
+            assert rank(after[l]+before[l,l])==rank(after[l])
+    native_ranks=Counter((rank(rows,True),rank(rows)) for rows in before.values())
+    assert native_ranks=={(10,12):32,(8,13):32}
+    assert len(integral)==32 and all(rank(before[g],True)==10 for g in integral)
+    strict_pair_ranks=Counter(rank(before[a]+before[b]) for a,b in combinations(integral,2))
+    assert strict_pair_ranks=={14:144,15:256,16:96}
+    assert rank(before[0,0]+before[1,2])==16
+    assert [rank(after[i],True) for i in after]==[10]*8
+    assert max(rank(after[a]+after[b]) for a,b in combinations(after,2))==15
+    assert rank(after[3]+after[5]+after[6])==16
+    assert rank(after[0]+second_phase[1])==16
+    print('At different calibrated phases, label settings 0 and 1 already have rank 16.')
+    print('At the same fixed phase, four quaternion coordinates: 1 resolved native setting for real states; complex states require 2 before encoding or 3 after encoding.')
+    print('Among 496 pairs of universally integral coordinate-first gates the rank histogram is',sorted(strict_pair_ranks.items()))
+
+
+def verify_frame_coherence():
+    from fractions import Fraction as F
+    from itertools import combinations, product
+    signs=list(product((-1,1), repeat=3))
+    # Establish the operator identity on every independent symmetric input.
+    for k,l in [(i,j) for i in range(4) for j in range(i,4)]:
+        sigma=[[F(int((i==k and j==l) or (i==l and j==k))) for j in range(4)] for i in range(4)]
+        states=[(1,)+s for s in signs]
+        perm=[signs.index((s[2],s[0],s[1])) for s in signs]
+        rho=[[sum(x*m*y for x,row in zip(a,sigma) for m,y in zip(row,b))/8
+               for b in states] for a in states]
+        sums=[(rho[i][i]+rho[j][j])/2 for i,j in enumerate(perm)]
+        diag=[sums[i]-sums[perm[i]]+sums[perm[perm[i]]] for i in range(8)]
+        assert diag==[rho[i][i] for i in range(8)]
+        output=[[F(0) for _ in range(4)] for _ in range(4)]
+        for i,j in combinations(range(4),2):
+            output[i][j]=output[j][i]=sum(v*a[i]*a[j] for a,v in zip(states,diag))/2
+        leftovers=[]
+        for i,j in enumerate(perm):
+            a,b=states[i],states[j]
+            leftovers.append(8*rho[i][j]-sum(x*d*y for x,row in zip(a,output) for d,y in zip(row,b)))
+        for k in range(4):
+            output[k][k]=sum(value*states[i][k]*states[j][k] for i,(j,value) in enumerate(zip(perm,leftovers)))/8
+        assert output==sigma
+    print('One cyclic native control reconstructs every real quaternion-state entry on all ten symmetric test operators.')
+
+
+def verify_frame_phase_scores():
+    from fractions import Fraction as F
+    from itertools import product
+
+    for t in (F(1),F(6,5),F(5,4),F(9,7)):
+        c=(1-t*t)/(1+t*t)
+        v=2*t/(1+t*t)
+        j=c*c
+        h=j*(1-j)
+        for rz,iz in ((c*v,F(0)),(c*v/2,c*v/2),(F(0),c*v)):
+            assert rz**2+iz**2<=h
+            def port(sign1,sign2,a,b):
+                diag1=F(1,8)*(1+2*sign1*rz)
+                diag2=F(1,8)*(1+2*sign2*rz)
+                cross=(j+sign1*sign2*(1-j)+(sign1+sign2)*rz)/8
+                imaginary=(sign2-sign1)*iz/8
+                total=(diag1+diag2)/2
+                return total,(total+a*cross-b*imaginary)/2
+            def marginal(a,b,class_):
+                total=bright=F(0)
+                for s in product((-1,1),repeat=3):
+                    if (s[0]!=s[2])==class_:
+                        m,p=port(s[0],s[2],a,b)
+                        assert 0<=p<=m
+                        total+=m
+                        bright+=p
+                assert total==F(1,2)
+                return bright,total-bright
+            for a,b in ((F(1),F(0)),(F(3,5),F(4,5)),(F(0),F(1))):
+                for u,w in ((a,b),(-b,a),(a,-b)):
+                    registers=[]
+                    for class_ in (True,False):
+                        discord=[]
+                        for a1,b1,a2,b2 in ((a,b,u,w),(-b,a,-w,u)):
+                            r1,k1=marginal(a1,b1,class_)
+                            r2,k2=marginal(a2,b2,class_)
+                            discord.append(2*(r1*k2+k1*r2))
+                        registers.append(sum(discord)-F(1,4))
+                    B,R=registers
+                    assert R==(1-a*u-b*w)/4
+                    assert B==h+(1-2*j)**2*R and B-R<=h<=B
+                    assert rz*rz<=h
+                    if R!=F(1,4):
+                        assert (B-R)/(1-4*R)==h
+    print('Octant frame: both paired-phase scores bracket the same mark, with exact recovery at zero relative drift and a singular mixed-phase reference at 1/4.')
+
+
+def verify_one_copy_aperture():
+    from flint import arb, ctx
+
+    with ctx.workprec(160):
+        dilation = (arb(16385)/16384)**4096
+        endpoint = ((1-dilation**2)/(1+dilation**2))**2
+        scale = 2*(1-endpoint)/(2-endpoint)
+        error = endpoint/(2-endpoint)
+        assert 0 < endpoint < 1 and 0 < scale < 1
+        assert ((1-scale)-error).contains(0)
+        assert (scale/(1-endpoint)-1-error).contains(0)
+        print('Positive single-copy readout on the full aperture: optimal scale',scale.str(13),'unavoidable relative error',error.str(13))
+
+
+def verify_quaternion_prime_bracket(prime_power_atoms,floor_certified):
+    with ctx.workprec(148):
+        dilation=(arb(16385)/16384)**4096
+        for scale in (4096,65536):
+            mass=lower=upper=mark=reference=loss=arb(0)
+            recovered=arb(0)
+            for atom,weight_per_atom in prime_power_atoms(scale,floor_certified(scale*dilation)):
+                weight=atom*weight_per_atom
+                t=arb(atom)/scale
+                j=((1-t*t)/(1+t*t))**2
+                h=j*(1-j)
+                # Copy one has phase zero. The second has cosine 1-2j.
+                # The state has real coherence 3*CV/5 and unchanged populations.
+                r=j/2
+                b=h+(1-4*h)*r
+                assert b-r<=h<=b and h>=arb(9)*h/25
+                mass+=weight
+                mark+=weight*h
+                lower+=weight*arb(9)*h/25
+                reference+=weight*r
+                upper+=weight*b
+                loss+=weight*h*r
+                recovered+=weight*(b-r)/(1-4*r)
+            h,lo,hi,r,hr=[value/mass for value in (mark,lower,upper,reference,loss)]
+            naive=(hi-r)/(1-4*r)
+            assert (recovered/mass-h).contains(0)
+            assert ((h-naive)-4*(hr-h*r)/(1-4*r)).contains(0)
+            assert lo<hi-r<h<hi and naive<h
+            print('Quaternion frame common-mark bounds',scale,'self-reference lower',(hi-r).str(13),'ideal',h.str(13),'upper',hi.str(13))
+            print('Quaternion frame pooled ratio systematic underestimate',scale,(h-naive).str(13),'raw coherence lower',lo.str(13))
+
+
+def verify_octarcon_native_returns(hamilton):
+    from collections import Counter
+    from itertools import combinations, product
+    signs = tuple(product((-1,1), repeat=3))
+    vertices = tuple((0,)+tuple(2*s for s in triple) for triple in signs)
+    gates = tuple((1,)+triple for triple in signs)
+    identity = (2,0,0,0)
+    def conjugate(q):
+        return (q[0],-q[1],-q[2],-q[3])
+    def step(q,left,right):
+        raw = hamilton(hamilton(left,q),conjugate(right))
+        assert all(x % 4 == 0 for x in raw)
+        return tuple(x//4 for x in raw)
+    def side_product(left,right):
+        raw=hamilton(left,right)
+        assert all(x%2==0 for x in raw)
+        return tuple(x//2 for x in raw)
+    side_two = {side_product(l,r) for l,r in product(gates,repeat=2)}
+    group = side_two | {(-2,0,0,0)}
+    assert len(side_two)==23 and len(group)==24
+    assert {side_product(l,r) for l,r in product(group,repeat=2)}==group
+    def images(side):
+        return {tuple(step(q,l,r) for q in vertices) for l,r in product(side,repeat=2)}
+    one,two,all_words = (images(side) for side in (gates,side_two,group))
+    assert len(all_words) == 288 and len({m[0] for m in all_words})==96
+    def returns(collection):
+        histogram=Counter(sum(q in vertices for q in m) for m in collection)
+        assert set(histogram)=={0,8}
+        kept={tuple(vertices.index(q) for q in m) for m in collection if m[0] in vertices}
+        return histogram,kept
+    assert returns(one)[0]=={0:56,8:8} and returns(two)[0]=={0:264,8:23}
+    assert returns(all_words)[0]=={0:264,8:24}
+    intermediate={m for m in one if all(all(x%2==0 for x in q) for q in m)}
+    integral={}
+    for first in intermediate:
+        for li,left in enumerate(gates):
+            for ri,right in enumerate(gates):
+                m=tuple(step(q,left,right) for q in first)
+                if m[0] in vertices:
+                    assert all(q in vertices for q in m)
+                    integral[tuple(vertices.index(q) for q in m)]=(first,li,ri)
+    assert len(intermediate)==32 and len(integral)==23
+    def compose(perm,other):
+        return tuple(perm[x] for x in other)
+    zero=tuple(range(8))
+    opposite=tuple(vertices.index(tuple(-s for s in q)) for q in vertices)
+    side=[a*b*c for a,b,c in signs]
+    klein={p for p in integral if compose(p,p)==zero and all(side[x]==side[p[x]] for x in zero)}
+    assert len(klein)==4
+    rot=min(returns(one)[1])
+    coset={compose(rot,p) for p in klein}
+    assert len(coset)==4 and coset<=returns(one)[1]
+    design=sorted((klein-{zero}) | {compose(opposite,p) for p in coset})
+    assert len(design)==7 and all(p in integral for p in design)
+    exposures=Counter((i,j) for p in design for i,j in enumerate(p))
+    assert exposures=={(i,j):1 for i in zero for j in zero if i!=j}
+    one_masks={frozenset(tuple(sorted((i,j))) for i,j in enumerate(p) if i!=j) for p in returns(one)[1]}
+    all_pairs=set().union(*one_masks)
+    assert len(all_pairs)==12
+    assert max(len(a|b) for a,b in combinations(one_masks,2))<12
+    assert max(len(a|b|c) for a,b,c in combinations(one_masks,3))==12
+    masks={frozenset(tuple(sorted((i,j))) for i,j in enumerate(p) if i!=j) for p in returns(all_words)[1]}
+    assert max(len(set().union(*combo)) for combo in combinations(masks,6))<28
+    fg,sg = (7,1),(7,4)
+    first = tuple(step(q,gates[fg[0]],gates[fg[1]]) for q in vertices)
+    assert first in intermediate
+    second = tuple(step(q,gates[sg[0]],gates[sg[1]]) for q in first)
+    assert second[0]==vertices[7] and second[7]==vertices[0] and all(q in vertices for q in second)
+    print('Octarcon return directions: 64 single gates, 8 full returns; 23 two-step full returns, all 23 have integral witnesses.')
+    print('Seven integral two-step settings cover each ordered off-diagonal exactly once; antipode pair 0,7 uses native index pairs',fg,sg)
+    print('3 resolved one-step settings cover the 12 real within-tetrahedron pairs; even six unrestricted return words miss at least one of the 28 pairs.')
+    return design
+
+
+def verify_octarcon_directed_phase(design):
+    from fractions import Fraction as F
+    phase_real,phase_imag = F(3,5),F(4,5)
+    # An exact Hermitian sample from two rational integer vectors, normalized by its trace.
+    amplitudes = [(i-3,(-1)**i*(i+1)) for i in range(8)]
+    norm = sum(a*a+b*b for a,b in amplitudes)
+    matrix = [[(F(a*c+b*d,norm),F(b*c-a*d,norm)) for c,d in amplitudes] for a,b in amplitudes]
+    differences,sums={},{}
+    for p in design:
+        for i,j in enumerate(p):
+            real,imag=matrix[i][j]
+            differences[i,j] = phase_real*real-phase_imag*imag
+            sums[i,j] = (matrix[i][i][0]+matrix[j][j][0])/2
+    for i in range(8):
+        j,k=(i+1)%8,(i+2)%8
+        assert sums[i,j]+sums[i,k]-sums[j,k] == matrix[i][i][0]
+        for j in range(i):
+            u,w=differences[i,j],differences[j,i]
+            assert ((u+w)/(2*phase_real),(w-u)/(2*phase_imag))==matrix[i][j]
+    m,height=7,5
+    for _ in range(6):
+        k=(m-1)//2
+        assert m*m-2*height*height == -1 and k*k+(k+1)**2==height*height
+        m,height=3*m+4*height,2*m+3*height
+    print('Seven calibrated native settings recovered every complex entry; sharp 3:4-reference worst error factor 5/3.')
+
+
+def verify_octarcon_unresolved_purity():
+    from fractions import Fraction as F
+    from itertools import permutations, product
+    axes=list(range(4))
+    signs=[1,1,-1,-1]
+    state=[1]*4+signs
+    rho=[[F(a*b,8) for b in state] for a in state]
+    mixture=[[value if (i<4)==(j<4) else F(0) for j,value in enumerate(row)] for i,row in enumerate(rho)]
+    def purity(matrix):
+        return sum(x*x for row in matrix for x in row)
+    assert purity(rho)==1 and purity(mixture)==F(1,2)
+    for perm in permutations(axes):
+        if sum(perm[i]>perm[j] for i in axes for j in axes if i<j)%2:
+            continue
+        for flip in (0,1):
+            action=[4*(e^flip)+perm[i] for e in range(2) for i in axes]
+            assert sum(rho[i][j]-mixture[i][j] for i,j in enumerate(action))==0
+    # On |00>,|01>,|10>,|11>, check 2SWAP=I+XX+YY+ZZ without any floats.
+    for i,j in product(range(2),repeat=2):
+        for k,l in product(range(2),repeat=2):
+            same = int((k,l)==(i,j))
+            exchanged = int((k,l)==(j,i))
+            flipped = int((k,l)==(1-i,1-j))
+            xx, yy = flipped,-((-1)**(i+j))*flipped
+            zz = (-1)**(i+j)*same
+            assert 2*exchanged == same+xx+yy+zz
+    print('Max hidden purity 1/2 despite all pooled return words; calibrated opposite-label two-copy identity verified.')
+
+
+def verify_octarcon_native_prime(prime_power_atoms, floor_certified):
+    with ctx.workprec(148):
+        dilation = (arb(16385)/16384)**4096
+        for scale in (4096,65536):
+            mass,linear,squared=arb(0),arb(0),arb(0)
+            for n,source in prime_power_atoms(scale,floor_certified(scale*dilation)):
+                w=n*source
+                t=arb(n)/scale
+                c=(1-t*t)/(1+t*t)
+                v=2*t/(1+t*t)
+                assert (c*c+v*v-1).contains(0)
+                mass+=w
+                linear+=w*c*v
+                squared+=w*c*c*v*v
+            mean=linear/mass
+            x=squared/mass
+            variance=x-mean*mean
+            assert variance>0
+            for eta in (arb(0),arb(1)/2,arb(1)):
+                product=4*(1-eta)**2*x
+                purity_loss=2*eta*(2-eta)*x
+                assert (purity_loss+product/2-2*x).contains(0)
+            print('Native octant clock at X',scale,'common atom',(x/80).str(13),
+                  'independent atoms',(mean*mean/80).str(13),'pairing difference',(variance/80).str(13))
+            print('Window average of the linear signed amplitude',scale,mean.str(14))
+
+
+def verify_octarcon_prime_heights():
+    from fractions import Fraction as F
+    from math import gcd
+    candidates = equalities = 0
+    for b in range(1,130):
+        for a in range(b+1,(4*b)//3+1):
+            if gcd(a,b)!=1:
+                continue
+            g=gcd(a*a+b*b,2)
+            h=(a*a+b*b)//g
+            u,v=(a*a-b*b)//g,2*a*b//g
+            single=F(2*u*v,h*h)
+            double=single**2
+            bound=F(4*(h-1)**2*(2*h-1),h**4)
+            assert single.denominator==h*h and double.denominator==h**4
+            assert double.numerator%64==0 and double>=bound
+            assert (double==bound)==(a==b+1)
+            candidates+=1
+            equalities+=int(double==bound)
+    assert min(candidates,equalities)>0
+    print('Exact prime-clock heights:',candidates,'primitive rational inputs checked,',equalities,'sharp consecutive-numerator equality cases.')
+
+
+def verify_octarcon_preserved_hopf(hamilton):
+    from itertools import product
+    signs = tuple(product((-1,1),repeat=3))
+    gates = tuple((1,)+s for s in signs)
+    vertices = tuple((0,)+tuple(2*x for x in s) for s in signs)
+    identity = (2,0,0,0)
+    axis = (0,2,0,0)
+    def conjugate(p):
+        return (p[0],-p[1],-p[2],-p[3])
+    def mult(p,q):
+        out=hamilton(p,q)
+        assert all(x%2==0 for x in out)
+        return tuple(x//2 for x in out)
+    def rotate(l,p,r):
+        return mult(mult(l,p),conjugate(r))
+    def observer(r):
+        return rotate(conjugate(r),axis,conjugate(r))
+    def away(p):
+        return tuple(-x for x in p)
+    nat=[(l,r) for l in gates for r in gates]
+    assert all(observer(r) not in (axis,away(axis)) for r in gates)
+    assert sum(observer(mult(l,r)) in (axis,away(axis)) for l,r in nat)==32
+    start=(identity,identity)
+    frontier={start:()}
+    antipode=tuple(map(away,vertices))
+    best=None
+    for depth in range(1,4):
+        nxt={}
+        for (left,right),word in frontier.items():
+            for li,ri in product(range(8),repeat=2):
+                x,y=mult(gates[li],left),mult(gates[ri],right)
+                if x[0]<0 or (x[0]==0 and next(t for t in x if t)<0):
+                    x,y=away(x),away(y)
+                if (x,y) in nxt: continue
+                image=tuple(rotate(x,p,y) for p in vertices)
+                if any(t%2 for q in image for t in q): continue
+                nxt[x,y]=word+((li,ri),)
+        frontier=nxt
+        perms=set()
+        for (x,y),word in frontier.items():
+            if observer(y) not in (axis,away(axis)):continue
+            image=tuple(rotate(x,p,y) for p in vertices)
+            if all(q in vertices for q in image):
+                perms.add(tuple(vertices.index(q) for q in image))
+                if image==antipode and best is None: best=word
+        edges={(i,j) for p in perms for i,j in enumerate(p) if i<j}
+        assert (len(perms),len(edges))==((0,0),(7,24),(8,28))[depth-1]
+        print('Octarcon cube-return settings preserving the fixed Hopf fiber, depth',depth,'maps',len(perms),'pairs',len(edges))
+    assert len(best)==3
+    print('Strictly integral global antipode word',best)
+
+
+def verify_octarcon_positive_loss(prime_power_atoms, floor_certified):
+    with ctx.workprec(148):
+        dilation = (arb(16385)/16384)**4096
+        for scale in (4096,65536):
+            atoms=[]
+            for n,source in sorted(prime_power_atoms(scale,floor_certified(scale*dilation)),key=lambda entry:entry[0]):
+                weight=n*source
+                t=arb(n)/scale
+                mark=(2*t*(t*t-1)/(1+t*t)**2)**2
+                if atoms: assert mark>atoms[-1][2]
+                atoms.append((n,weight,mark))
+            mass=sum(w for _,w,_ in atoms)
+            raw=sum(w*h for _,w,h in atoms)
+            budget=raw/100
+            used=hidden=arb(0)
+            for n,weight,mark in atoms:
+                if used+weight*mark<budget:
+                    used+=weight*mark
+                    hidden+=weight
+                    continue
+                fraction=(budget-used)/(weight*mark)
+                assert 0<fraction<1
+                lost=(hidden+weight*fraction)/mass
+                assert ((used+weight*mark*fraction)/raw-arb(1)/100).contains(0)
+                # Dual certificate: 1/h_* prices a unit of the weighted loss.
+                dual=(budget/mark+sum(w*(1-h/mark) for k,w,h in atoms if k<n))/mass
+                assert (lost-dual).contains(0) and (lost-dual).abs_upper()<arb('1e-35')
+                print('One percent of the native mark may hide this source-mass fraction',scale,lost.str(13),'boundary atom',n,'fraction',fraction.str(12))
+                break
+            else:
+                raise AssertionError('Window budget had no interior boundary atom')
+
+
+def verify_octarcon_five_rational_bases():
+    from itertools import combinations
+    path = (0,7,1,6,2,5,3,4)
+    pairs = tuple(combinations(range(8), 2))
+    rows = []
+    edges = set()
+    for shift in range(4):
+        order = [(label + shift) % 8 for label in path]
+        basis = [[Fraction(i==j) for j in range(8)] for i in range(8)]
+        for i,j in zip(order,order[1:]):
+            edges.add(tuple(sorted((i,j))))
+            row_i,row_j = basis[i],basis[j]
+            basis[i] = [(3*x-4*y)/5 for x,y in zip(row_i,row_j)]
+            basis[j] = [(4*x+3*y)/5 for x,y in zip(row_i,row_j)]
+        columns = list(zip(*basis))
+        assert all(sum(x*y for x,y in zip(columns[i],columns[j])) == (i==j)
+                   for i in range(8) for j in range(8))
+        rows.extend([[2*col[i]*col[j] for i,j in pairs] for col in columns[:7]])
+    assert edges == set(pairs)
+    prime = 101
+    table = [[v.numerator*pow(v.denominator,-1,prime)%prime for v in row] for row in rows]
+    det = 1
+    for i in range(len(table)):
+        pivot = next(j for j in range(i,len(table)) if table[j][i])
+        if pivot != i:
+            table[i],table[pivot] = table[pivot],table[i]
+            det = -det
+        value = table[i][i]
+        det = det*value%prime
+        for j in range(i+1,len(table)):
+            factor = table[j][i]*pow(value,-1,prime)%prime
+            table[j] = [(x-factor*y)%prime for x,y in zip(table[j],table[i])]
+    assert det == 5
+    print('Five real rational bases: the standard axes and 4 rotated paths give full rank; off-diagonal determinant mod',prime,'=',det)
+
+
 def verify_crt_window():
     from math import gcd
     from fractions import Fraction as F
@@ -5480,6 +6225,26 @@ def verify_split_rotors():
     verify_native_cycles()
     verify_native_cycle_prime()
     verify_crt_window()
+    verify_rational_clock_refinements()
+    verify_clock_elliptic_curve()
+    verify_octarcon_purity_settings()
+    verify_octarcon_five_rational_bases()
+    octant_settings = verify_octarcon_native_returns(hamilton)
+    verify_octarcon_directed_phase(octant_settings)
+    verify_octarcon_unresolved_purity()
+    verify_octarcon_prime_heights()
+    verify_octarcon_preserved_hopf(hamilton)
+    verify_octarcon_native_prime(prime_power_atoms, floor_certified)
+    verify_octarcon_positive_loss(prime_power_atoms, floor_certified)
+    verify_octarcon_quaternion_frame(hamilton)
+    verify_frame_coherence()
+    verify_frame_phase_scores()
+    verify_one_copy_aperture()
+    verify_quaternion_prime_bracket(prime_power_atoms, floor_certified)
+    verify_octant_dephasing()
+    verify_octant_orientation()
+    verify_octant_label_collisions(prime_power_atoms, floor_certified)
+    verify_rational_clock_prime_window(prime_power_atoms, floor_certified)
     verify_matched_prime()
     verify_stationary_clock()
     verify_optimal_stationary()
@@ -8118,6 +8883,265 @@ def verify_registered_ray_gaps(children):
           "with equal signed output", len(same_gate), "sharp error radius", minimum/2)
 
 
+def verify_inherited_berry_density(children):
+    from collections import Counter
+    from fractions import Fraction
+    from itertools import product
+    from math import gcd,isqrt
+    from flint import arb,ctx
+
+    def squarefree(number):
+        outside=1
+        prime=2
+        while prime*prime<=number:
+            while number%(prime*prime)==0:
+                outside*=prime
+                number//=prime*prime
+            prime+=1
+        return outside,number
+
+    def dot(left,right):
+        return sum(x*y for x,y in zip(left,right))
+
+    def profile(matrix,n,m):
+        a,b,c=[tuple(int(matrix[i,j]) for i in range(3)) for j in range(3)]
+        point=tuple(m*(x+y)+n*z for x,y,z in zip(a,b,c))
+        aa,bb,vv=[dot(v,v) for v in (a,b,point)]
+        scalar=n*int(matrix.det())
+        coeff=Counter()
+        for factor,weight in [(aa*bb*vv,1),(vv,dot(a,b)),(aa,dot(b,point)),(bb,dot(point,a))]:
+            outside,inside=squarefree(factor)
+            coeff[inside]+=weight*outside
+        coeff=+coeff
+        # Both the density and its scalar observer probabilities have exact tests.
+        # The vectors are the coefficients of 2 det S and S^2 + det^2.
+        denominator=Counter({1:scalar**2})
+        for u,cu in coeff.items():
+            for v,cv in coeff.items():
+                g=gcd(u,v)
+                denominator[(u//g)*(v//g)]+=cu*cv*g
+        numerator={key:2*scalar*val for key,val in coeff.items()}
+        rational=all(numerator.get(u,0)*denominator[1]==numerator.get(1,0)*val for u,val in denominator.items()) and set(numerator)<=set(denominator)
+        s=sum(value*arb(key).sqrt() for key,value in coeff.items())
+        half_tangent=scalar/s
+        success=arb(1)/2+half_tangent/(1+half_tangent**2)
+        return coeff,rational,success
+
+    with ctx.workprec(140):
+        deeper=children[2]*children[3]*children[2]*children[2]
+        coeff,rational,probability=profile(deeper,5,3)
+        assert coeff=={1:10502} and rational and int(deeper.det())==2
+        slope=Fraction(5*int(deeper.det()),coeff[1])
+        assert slope==Fraction(5,5251) and (1+slope)**2/(2*(1+slope*slope))==Fraction(6906384,13786513)
+        print('Inherited rational density returns one split into the next frame: word 2322, pivot 5/3, slope 5/5251.')
+        matrices={w:children[w[0]]*children[w[1]]*children[w[2]] for w in product(range(4),repeat=3)}
+        all_pairs=Counter()
+        for matrix in matrices.values():
+            a,b,c=[tuple(int(matrix[i,j]) for i in range(3)) for j in range(3)]
+            assert min(dot(a,b),dot(b,c),dot(c,a))>0
+            aa,bb=dot(a,a),dot(b,b)
+            all_pairs[(isqrt(aa)**2==aa)+(isqrt(bb)**2==bb)]+=1
+        assert all_pairs[2]==0
+        print('Three-step Berry inherited frame: rational norm counts for the first two rays',sorted(all_pairs.items()))
+        for n,m in [(1,2),(1,1),(2,1)]:
+            outputs={w:profile(matrix,n,m) for w,matrix in matrices.items()}
+            assert not any(len(c)==1 and 1 in c for c,r,v in outputs.values())
+            rational=[w for w,(c,r,v) in outputs.items() if r]
+            scores=[v for _,_,v in outputs.values()]
+            # Prove the complete range by comparing interval enclosures.
+            low=outputs[(0,1,2)][2]
+            high=outputs[(0,0,0)][2]
+            amin=[w for w,(_,_,x) in outputs.items() if (x-low).contains(0)]
+            amax=[w for w,(_,_,x) in outputs.items() if (x-high).contains(0)]
+            assert all((x-low).contains(0) or x>low for x in scores)
+            assert all((x-high).contains(0) or x<high for x in scores)
+            # Certify ties by exact equality of S/det coefficient vectors separately below.
+            def exact_tie(words):
+                base=None
+                for w in words:
+                    vals=outputs[w][0]
+                    volume=n*int(matrices[w].det())
+                    ratios={i:Fraction(c,volume) for i,c in vals.items()}
+                    if base is None:
+                        base=ratios
+                    assert base==ratios
+            exact_tie(amin)
+            exact_tie(amax)
+            print('Rational pivot',str(Fraction(n,m)),'rational direction probabilities',len(rational),'min and max success',low.str(13),high.str(13),'multiplicities',len(amin),len(amax))
+            assert not rational
+
+
+def verify_octant_rational_probabilities(children):
+    from collections import Counter
+    from itertools import product
+    from math import isqrt
+    from flint import fmpz_poly
+
+    def dot(a,b):
+        return sum(x*y for x,y in zip(a,b))
+
+    def square(n):
+        return isqrt(n)**2==n
+
+    def positive_rational_roots(p):
+        assert p!=0
+        return [(-int(f[0]),int(f[1])) for f,e in p.factor()[1] if f.degree()==1 and int(f[0])*int(f[1])<0]
+
+    counts=Counter()
+    t=fmpz_poly([0,1])
+    for word in product(range(4),repeat=3):
+        M=children[word[0]]*children[word[1]]*children[word[2]]
+        a,b,c=[tuple(int(M[i,j]) for i in range(3)) for j in range(3)]
+        A,B=dot(a,a),dot(b,b)
+        if not square(A) and not square(B) and not square(A*B):
+            counts['independent']+=1
+            continue
+        v=tuple(x+y+t*z for x,y,z in zip(a,b,c))
+        V=dot(v,v)
+        if not square(A) and not square(B):
+            # A and B have the same nonsquare class. Only V square can give a mixed conjugate.
+            poly=dot(a,b)*V-dot(a,v)*dot(b,v)
+            roots=positive_rational_roots(poly)
+            print('Shared nonsquare pair',''.join(map(str,word)),poly,roots)
+            assert not roots
+            counts['equal']+=1
+            continue
+        if not square(A):
+            a,b=b,a
+            A,B=B,A
+        assert square(A) and not square(B)
+        d,e,f=dot(a,b),dot(b,v),dot(v,a)
+        # If V has the square class B the conjugation negates both sqrt(B) and sqrt(V).
+        same=e*A-d*f
+        # If V is square the conjugation negates sqrt(B) alone.
+        isolated=(A*V)*(d*e-f*B)**2-(A*B*V-V*d*d-A*e*e+f*d*e)**2
+        for case,p in [('matching',same),('isolated',isolated)]:
+            print('One rational anchor',''.join(map(str,word)),case,p,positive_rational_roots(p))
+            assert not positive_rational_roots(p)
+        counts['one rational']+=1
+    print('All positive rational pivots: irrational oriented outcome probabilities, by square class', sorted(counts.items()))
+    assert counts=={'independent':54,'equal':8,'one rational':2}
+
+
+def verify_inherited_prime_direction(children, prime_power_atoms, floor_certified):
+    from fractions import Fraction as Q
+    from math import gcd, isqrt
+    from flint import arb, ctx
+
+    def dot(a,b):
+        return sum(v*w for v,w in zip(a,b))
+
+    def first_bins(matrix,n,m,bits):
+        a,b,c=[tuple(int(matrix[i,j]) for i in range(3)) for j in range(3)]
+        point=tuple(m*(x+y)+n*z for x,y,z in zip(a,b,c))
+        A,B,V=[dot(v,v) for v in (a,b,point)]
+        D=n*int(matrix.det())
+        terms=[(1,A*B*V),(dot(a,b),V),(dot(b,point),A),(dot(point,a),B)]
+        # Integer inequalities enclose all radicals. Refine until both endpoints
+        # choose one tangent bin, using the fixed-pair irrationality proof.
+        scale=1<<bits
+        precision=bits
+        while True:
+            unit=1<<precision
+            low=high=0
+            for weight,rad in terms:
+                k=isqrt(rad*unit*unit)
+                low+=weight*k
+                high+=weight*(k+(k*k!=rad*unit*unit))
+            lower=scale*D*unit//high
+            upper=scale*D*unit//low
+            if lower==upper:
+                break
+            precision*=2
+        bounds=[Q(lower,scale),Q(lower+1,scale)]
+        def probability(z):
+            aa,bb=z.numerator,z.denominator
+            value=(1+z)**2/(2*(1+z*z))
+            expected=(aa*aa+bb*bb)//2 if aa%2==bb%2 else 2*(aa*aa+bb*bb)
+            assert value.denominator==expected
+            return value
+        left,right=map(probability,bounds)
+        assert 0<right-left<=Q(1,scale) and bounds[-1]<=1
+        mass=sum(arb(norm).sqrt()*w for w,norm in terms)
+        y=D/mass
+        success=(1+y)**2/(2*(1+y**2))
+        return left,right,success
+
+    with ctx.workprec(148):
+        win=(arb(16385)/16384)**4096
+        for X in (4096,65536):
+            atoms=list(prime_power_atoms(X,floor_certified(win*X)))
+            for w in [(0,0,0),(0,1,2)]:
+                matrix=children[w[0]]*children[w[1]]*children[w[2]]
+                for bits in [8,12]:
+                    total=lo=hi=ideal=arb(0)
+                    for n,weight_per_n in atoms:
+                        scale=gcd(n,X)
+                        left,right,prob=first_bins(matrix,n//scale,X//scale,bits)
+                        left=arb(left.numerator)/left.denominator
+                        right=arb(right.numerator)/right.denominator
+                        assert left<prob<right
+                        weight=n*weight_per_n
+                        total+=weight
+                        lo+=weight*left
+                        hi+=weight*right
+                        ideal+=weight*prob
+                    assert (hi-lo)/total<arb(1)/(2**bits)
+                    print('Inherited Berry prime calibration',X,''.join(map(str,w)),bits,'mean lower',(lo/total).str(12),'ideal',(ideal/total).str(12),'upper',(hi/total).str(12),'raw ideal',ideal.str(13))
+
+
+def verify_octant_base64_sampler(children):
+    from fractions import Fraction as Q
+    from math import isqrt
+
+    def prefix_floor(matrix,n,m,depth):
+        a,b,c=[tuple(int(matrix[i,j]) for i in range(3)) for j in range(3)]
+        v=tuple(m*(x+y)+n*z for x,y,z in zip(a,b,c))
+        def dot(x,y):
+            return sum(i*j for i,j in zip(x,y))
+        aa,bb,vv=dot(a,a),dot(b,b),dot(v,v)
+        radical_terms=((1,aa*bb*vv),(dot(a,b),vv),(dot(b,v),aa),(dot(v,a),bb))
+        scalar=n*int(matrix.det())
+        count=64**depth
+        precision=max(4,6*depth)
+        while True:
+            unit=1<<precision
+            sl=su=0
+            for weight,norm in radical_terms:
+                floor=isqrt(norm*unit*unit)
+                sl+=weight*floor
+                su+=weight*(floor+(floor*floor!=norm*unit*unit))
+            def index(den):
+                num=scalar*unit
+                return count*(den+num)**2//(2*(den*den+num*num))
+            low,high=index(su),index(sl)
+            if low==high:
+                return low
+            precision*=2
+
+    for word in [(0,0,0),(0,1,2),(3,3,3)]:
+        matrix=children[word[0]]*children[word[1]]*children[word[2]]
+        previous=0
+        digits=[]
+        for depth in range(1,9):
+            current=prefix_floor(matrix,1,2,depth)
+            digit=current-64*previous
+            assert 0<=digit<64
+            digits.append(digit)
+            # Of all equally likely prefixes, the preceding accepted ones have
+            # 64 continuations; the one undecided prefix contributes digit more.
+            assert Q(current,64**depth)-Q(previous,64**(depth-1))==Q(digit,64**depth)
+            assert current+1+(64**depth-current-1)==64**depth
+            previous=current
+        print('Inherited scalar comparison: eight base-64 digits at pivot [2:2:1] in',''.join(map(str,word)),digits)
+    assert Q(6*64,63)/(1-Q(1,8))==Q(1024,147)
+    assert Q(6*64,63)/(1-Q(5,16))==Q(2048,231)
+    for counts in [(1,)*8,(4,1,1,1,1,0,0,0)]:
+        collision=sum(Q(x*x,64) for x in counts)
+        less=sum(Q(x*y,64) for i,x in enumerate(counts) for y in counts[i+1:])
+        assert less==(1-collision)/2
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -8130,6 +9154,10 @@ def verify_frame_signals():
     children = corners + [center]
     verify_registered_ray_gaps(children)
     verify_inherited_apertures(children)
+    verify_octant_base64_sampler(children)
+    verify_inherited_berry_density(children)
+    verify_octant_rational_probabilities(children)
+    verify_inherited_prime_direction(children, prime_power_atoms, floor_certified)
     counts = Counter()
     mixed_minors = {}
     for word in product(range(4), repeat=3):
