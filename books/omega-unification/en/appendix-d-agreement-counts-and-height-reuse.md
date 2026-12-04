@@ -405,6 +405,31 @@ At $t_j=jL$, the central Gram matrix is the identity. The three-band matrix has 
 
 The thresholds $1/(2c_n)$ decrease strictly from $1$ to $1/2$. Positive semidefiniteness at every finite order is therefore equivalent to $r\le1/2$. A stationary determinantal point process also requires an occupation bounded above by $1$ almost everywhere and the local trace-class condition. The example above has all-order positivity at $r=1/4$ and separately satisfies $f_\phi\le3/4$. [Finite tridiagonal Toeplitz spectrum, Eq. (4)](https://doi.org/10.1002/nla.1811) · [Determinantal existence criterion, Soshnikov, Theorem 3](https://doi.org/10.1070/RM2000v055n05ABEH000321)
 
+With several side bands, integer lattice probes still suffice, but the distances between their sites enter the test. For example, when the positive side bands are at $L$ and $2L$, three consecutive sites and three sites sampled every other step use different coefficients.
+
+::: {.theorem #thm-ou-appa-multiband-finite-positivity title="Finite positivity test for a multiband autocorrelation" lean="D5/S3/Analytic/MomentMinors/MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns"}
+Let $L>0$ and let $u\in L^2(\mathbb R;\mathbb C)$ be nonzero and vanish almost everywhere outside an interval of width $w<L$. Use the normalized autocorrelation $H$ from above. For an integer $q\ge0$, let $a_{-\ell}=\overline{a_\ell}$ and $a_\ell=0$ when $|\ell|>q$. Put $k(s)=\sum_{\ell=-q}^{q}a_\ell H(s-\ell L)$. For each fixed integer $n\ge1$, the following conditions are equivalent.
+
+- The matrix $[k(t_j-t_i)]_{i,j}$ is positive semidefinite for every tuple of $n$ real probes, including repeated positions.
+- The matrix $[a_{m_j-m_i}]_{i,j}$ is positive semidefinite for every strictly increasing integer tuple $m_0,\ldots,m_{n-1}$ starting at $m_0=0$ with successive gaps in $\{1,\ldots,q+1\}$.
+
+The normalized kernel has $a_0=1$. The equivalence allows any real $a_0$.
+:::
+
+::: {.proof}
+At $t_j=m_jL$, the identities $H(0)=1$ and $H(dL)=0$ for every nonzero integer $d$ make the real probe matrix equal to the integer matrix. For the converse, assign the probes coefficients $v_j$ and write $F(x)=\sum_jv_ju(x+t_j)$. Split the integral by the residue of $x$ modulo $L$. On almost every orbit, each shifted generator occupies at most one integer site, so $F$ occupies at most $n$ sites. Its quadratic form on that orbit uses $a_{m_i-m_j}$, the transpose of the integer test matrix. Transposition preserves positive semidefiniteness.
+
+Pad any smaller set to $n$ sites before taking its principal submatrix. Translate the integer tuple to start at zero and shorten each successive gap greater than $q+1$ to $q+1$. Every pair crossing a shortened gap stays at distance at least $q+1$, where the coefficient is zero. All other pair distances stay fixed. The tested matrix therefore gives a nonnegative quadratic form on each orbit, and integration over one period gives the required positivity.
+:::
+
+Take $q=2$, $n=3$, $a_0=1$, $a_{\pm1}=1/4$, and $a_{\pm2}=3/4$. At $(0,1,2)$, the quadratic form at $(x,y,z)$ is
+
+$$
+\tfrac14|x+y|^2+\tfrac14|y+z|^2+\tfrac34|x+z|^2+\tfrac12|y|^2.
+$$
+
+At $(0,2,4)$, the vector $(1,-3/2,1)$ gives $-1/4$. Testing consecutive sites alone misses the loss of positivity at this real probe tuple. The point-process model also requires the occupation and local trace-class conditions above.
+
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
 ## Four clicks distinguish short-window models with identical pair statistics {#ou-homometric-four-click-window}

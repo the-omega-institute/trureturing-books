@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3699dd5d35836d7b431635fc006b505c9639c167",
-  "pinned_at": "2026-12-04T12:29:02Z",
+  "commit": "e256b01e7fed3a415777acf28c113c26e0d3971b",
+  "pinned_at": "2026-12-04T12:58:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1140,6 +1140,19 @@
       "statement_id": "sha256:2f5a10953902fab9ca33b0aab23e65a8f9ab83cebaa6eba8879ecdbd10dad122",
       "line": 114,
       "signature": "theorem critical_window_off_mass {a : ℝ} (ha : 1 ≤ a) {g : ℝ → ℝ} (hg : Measurable g) {M : ℝ} (hM : ∀ u, 0 ≤ u → |g u| ≤ M * exp (2*u)) : let k"
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandProbePositivity",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns",
+      "kind": "theorem",
+      "statement_id": "sha256:6e64a82e3312473e76bb8977e45e578582501e030bc748254fdc6658c06e7561",
+      "line": 444,
+      "signature": "theorem all_probes_posSemidef_iff_bounded_patterns {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (q : ℕ) (a : ℤ → ℂ) (ha : ∀ j, (q : ℤ) < |j| → a j = 0) (hconj : ∀ j, a (-j) = conj (a j)) : (∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) ↔ (∀ p : Fin n → ℤ, p ⟨0, hn⟩ = 0 → StrictMono p → (∀ i j : Fin n, j.val = i.val + 1 → p j - p i ≤ (q : ℤ) + 1) → (sectionMatrix a p).PosSemidef)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity.relative_gram_sharp": {
       "module": "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity",
@@ -15593,6 +15606,19 @@
       "statement_id": "sha256:412f6154d402851461babbbeb1cda40611a60f0a200cedfaa2f8fe30f6c9f6ee",
       "line": 335,
       "signature": "public theorem upper_boundary {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hab : a < b) (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d)<log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptHull.endpoint_hull": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptHull",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeSweptHull.endpoint_hull",
+      "kind": "theorem",
+      "statement_id": "sha256:08e3c74ddbfd477102117e8941074cc5872d439caf21e9b7835b026eb24ce4c0",
+      "line": 129,
+      "signature": "public theorem endpoint_hull {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : convexHull ℝ (sweptVertices rates d t₀ t₁) = endpointHull a b d t₀ t₁",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -31580,6 +31606,14 @@
       "statement_id": "sha256:2909ef65010735ed4ca29ba011f64369fe2438d906d77a2deab5a2e1fba79a09",
       "line": 90,
       "signature": "theorem complete_quantum_channel (K : s → Matrix b a ℂ) (P : Matrix a a ℂ) (v : b) (hP : Pᴴ = P) (hPP : P * P = P) (hK : (∑ i, (K i)ᴴ * K i) = P) : ∃ channel : QuantumChannel a b, ∀ X : Matrix a a ℂ, CStarMatrix.ofMatrix.symm (channel.toCompletelyPositiveMap (CStarMatrix.ofMatrix X)) = (∑ i, K i * X * (K i)ᴴ) + Matrix.trace ((1 - P) * X) • Matrix.single v v (1 : ℂ)"
+    },
+    "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity.identity_kraus_scalar": {
+      "module": "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity",
+      "name": "D5.S3.Quantum.Recovery.KrausLeftInverseNecessity.identity_kraus_scalar",
+      "kind": "theorem",
+      "statement_id": "sha256:ad0ec123207d221a4ca3d555d32acce658cfd96f65ea766e3462b4e6a81dd41a",
+      "line": 64,
+      "signature": "theorem identity_kraus_scalar (F : s → Matrix d d ℂ) (hF : ∀ X : Matrix d d ℂ, (∑ a, F a * X * (F a)ᴴ) = X) (j₀ : d) (a : s) : F a = F a j₀ j₀ • (1 : Matrix d d ℂ)"
     },
     "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity.left_inverse_error_products": {
       "module": "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity",
