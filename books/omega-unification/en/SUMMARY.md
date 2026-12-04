@@ -153,6 +153,7 @@
     - [Calibrating a Clock from Splits and Angular Speed](appendix-g-finite-clock-calibration.md)
       - [Interior observations on six-segment routes](appendix-g-six-segment-interior-observers.md)
       - [Prime phases and path order in eight-pulse returns](appendix-g-eight-pulse-return-readouts.md)
+    - [General axes and norm-five Hopf collisions](appendix-g-norm-five-general-axis.md)
     - [Calibrating Time from Orthogonal Path Composition](appendix-a-observed-clock-composition.md)
     - [Meridian Sections and Orthogonal Path Readings of a Three-Dimensional Clock](appendix-a-meridian-clock-tomography.md)
       - [Lorentzian Clock Recovery from Meridian Paths](appendix-a-lorentz-clock-recovery.md)
