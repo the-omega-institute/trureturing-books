@@ -139,6 +139,22 @@ z(\omega)=2p_+(0,\omega)-1+i[1-2p_+(\pi/2,\omega)]=q e^{i\omega\delta}.
 $$
 若记忆重叠在两次制备间恒定且非零，则 $z(\omega_2)/z(\omega_1)=e^{i(\omega_2-\omega_1)\delta}$。由此能把未知钟差定位到模 $2\pi/|\omega_2-\omega_1|$ 的同余类；事先知道的钟差区间宽度小于该周期时可唯一恢复。若记忆相位随频率漂移，漂移量会进入同一个比值。这个两路模型为“观察者切割”指定了可记录的量、记忆读出的基底和能复算的概率。
 
+## 三次标记能否分辨分别拟合钟速的折行？ {#ou-mellin-fold-independent-scale}
+
+**各自拟合钟倍率时的三标记读数。** `MODEL` 沿用[有理法向的实际直角接头](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)、共同端点与总法线钟量 $L_*$。沿路标记起点、一个中间位置和终点。直路的中标记在 $L_*/2$，折路在接头 $L_*/2-d$，其中 $d=\tfrac12\log(984/575)$，逆行时偏离中点的符号反转。每次三个标记共用一个带符号零点纵标 $\gamma$。相位速率取每单位法线钟量 $\gamma k/2$，每条候选路线可选择自己的 $k\in[k_{\min},1]$，其中 $k_{\min}>0$。
+
+`ARGUED` 三个单位相位 $z_j$ 的二阶乘积 $I_\gamma=z_0z_2\overline{z_1}^{\,2}$ 消去随标记序号仿射变化的任意相位原点。令有效滞后误差 $|e|\le h=1/128$，每份记录中的 $k,e$ 都在整次谱平均中固定。于是 $I_\gamma=e^{i\gamma s}$，直路有 $s=e$，折路有 $s=\pm kd+e$。若 $k_{\min}d\le 2h$，给两路同取 $k=k_{\min}$，直路取 $e=kd/2$，正向折路取 $e=-kd/2$。将误差施在中标记，相位校正为 $-\gamma e/2$，便使两路的三个相位逐个相等，对每个 $\gamma$ 同时成立。
+
+若 $k_{\min}d>2h$，用 [@thm-ou-ch03-imported-rh] 给出的临界线纵标构成有限谱。在 $|\gamma|\le2048$ 内计入正负号、重数与端点，取 $w(\gamma)=\operatorname{sinc}^6(\gamma/120)$、$Z=\sum_\gamma w(\gamma)$。读取
+
+$$
+R(s)=Z^{-1}\sum_\gamma w(\gamma)\cos(\gamma\log2)\Re I_\gamma.
+$$
+
+`NUM` 六重均匀卷积在正频率的显式公式中隔离素数 $2$，用光滑项与谱尾界可知 $R$ 在 $[0,1/80]$ 递增，在 $h\le s\le1/80$ 有 $R'(s)>0.3558$，在 $1/80\le |s|\le d+h$ 有 $R(s)-R(h)>0.00225$。由偶性，直路读数至多为 $R(h)$。折路至少高出 $\min\{(k_{\min}d-2h)/3,1/500\}$。因此 $k_{\min}d=2h$ 是这个模型的精确相交边界。[素数窗、截高与区间界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316345692)
+
+`ARGUED` 取 $k_{\min}=1/16$，此时可用间距 $1/3072$。标定 $\tau=R(h)+1/6144$，设置三个电平 $-1$、$1/2+(R(s)-\tau)/8$、$1$。每份记录给三档施加同一未知偏置与同一标量增益 $g$，且 $|g|\ge g_0>0$。即使擦去标签，把实测值排序为 $y_1\le y_2\le y_3$，量 $D=|2y_2-y_1-y_3|-(y_3-y_1)/2$ 的理想值仍为 $|g|(R(s)-\tau)/4$。每标记角误差至多 $\kappa$ 弧度时，二阶相位至多移 $4\kappa$。每电平绝对误差至多 $\epsilon$ 时，排序后的 $D$ 至多变动 $4\epsilon$。因此在 $\kappa+4\epsilon/g_0<1/24576$ 下，直路的 $D$ 为负，折路的 $D$ 为正。此界使用已标定的参考电平与谱均值，抽样实现须将均值的估计误差计入预算。[无标签电平与误差界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316345692)
+
 ## 由中途站与素数钟辨别速度次序
 
 <a id="mirror-clock-stations-invisible-speed-orders"></a>

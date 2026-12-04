@@ -198,3 +198,144 @@ $$
       L^{-2}\int\chi(t)\,\frac{dt}{t}.
 $$
 The integral in $t$ equals $(1-2h)\log L+O(1)$, giving magnitude $\gg V_L$. Add the finite Fourier polynomial of the actual frozen coefficient errors to the model density. Its sup norm is $o(1)$. Perturb the resulting density by $\pm\eta\cos(n_Lc)$ for small fixed $\eta>0$. Both positive laws have the actual frozen coefficients and satisfy the Landau bounds throughout the union, because the only new modes have $|\lambda_m|>2L+\varepsilon L$ for some $\varepsilon>0$. Their $P$ expectations differ by order $V_L$. This shows precisely where the actual zero-specific estimate is needed.
+
+### Prime intervals for the transverse Fourier pairing {#ou-native-prime-normalizer-microscopic-prime}
+
+Let $P=\sum_ma_m e^{im\cdot\theta}$ be the real dyadic polynomial in the preceding section. Fix its trim and degree parameters. Write $L=\log T$, $V_L=L^{-2}\log L$, and take $D_L\to\infty$ with $D_L=o(L)$. Put $A=\exp(D_L/4)$, $B=2L-D_L$, and retain the closed height cutoff and exact zero multiplicities. The remaining discrepancy is
+$$
+(\mu_T-\nu_L)(P)=-2\Re\sum_{\lambda_m>B}a_m R_A(T,\lambda_m)+o(V_L).
+$$
+The sum uses actual primes in disjoint intervals centered at $x_m=\exp(\lambda_m)$. With $\Theta(x)=\sum_{p\le x}\log p$, $J_1(s)=\int_0^1e^{isv}\,dv$, and $K_A(v)=F(v/A)J_1(-v)$, its terms are
+$$
+ R_A(T,u)=\frac{-T}{2\pi N(T)\sqrt{x_0}}\int_{-A}^A K_A'(v)
+  \left[\Theta(x_0+x_0v/T)-\Theta(x_0)-x_0v/T\right]\,dv,\qquad x_0=e^u.
+$$
+Here $F$ is the compact cubic spline from the signed prime-window identity. These are ordinary prime intervals with relative half-width $A/T=T^{-1+o(1)}$.
+
+First, smooth the height indicator $1_{(0,1]}$ in $\gamma/T$ with the positive normalized kernel $A\phi(A\cdot)$ whose angular transform is $F(\cdot/A)$. Denote the result by $W_A$. The dyadic envelopes give a positive trigonometric majorant for $|P|$ in the frozen Fejér box. Each Fourier coefficient is $O(V_L)$. For any signed interval $I\subset[-T^2,T^2]$, the sharp Landau estimate at both endpoints and Riemann–von Mangoldt give
+$$
+ \frac{1}{N(T)}\sum_{\gamma\in I}m_\gamma |P(\gamma\log p)|\ll
+ V_L\left(|I|/T+T^{-1/2}\right).
+$$
+In the frozen box the nonexact logarithmic gap to a prime power is $\gg T^{-1/4}$ since the log mode is $\log(a/b)$ with $a,b\le T^{1/8}$. The resulting Landau errors are summable with a power saving. The exact pure-prime main terms add only a bounded multiple of $|I|/T$, since their weights decrease geometrically. Integrating the two cubic tails of the height smoothing, centered at $\gamma/T=0,1$, costs $O(V_L/A)+o(V_L)$. Outside $[-T^2,T^2]$ the unit-interval zero count and cubic decay suffice. The smoothed constant mode tends to one, still with the sharp denominator $N(T)$.
+
+For the test $W_A(t/T)e^{iut}$ with $u>0$, the angular Fourier transform at $r$ is $T K_A(T(r-u))$. The explicit formula subtracts the continuous prime density through the pole at $-i/2$. The other pole and the archimedean integral contribute $O((Ae^{-u/2}+L/u)/N(T))$ after normalization. In the frozen box the exact prime-power terms match the comparison density, while the tiny packet excludes nonexact prime powers. In the added frequency band $u\gg L$, proper powers can be removed with exponentially small total error by counting the integer roots of each power in its packet.
+
+For the added modes up to $3L/2$, counting the integers in the logarithmic packet gives an exponentially small bound. For $3L/2<u\le B$, split the scaled packet coordinate $T(\log x-u)$ into unit intervals. Their original lengths are comparable to $e^u/T$. The ordinary interval upper bound for primes gives $O(e^u/(TL))$ primes per interval, and $J_1$ supplies a harmonic weight. The normalized coefficient is therefore $O(\log(2+A)e^{u/2}/(TL))$. Per slab there are $O_R(L)$ broad frequency pairs, and at each pair the short frequencies form a progression of step $\log p_{\rm short}$. The coefficient sum up to $B$ costs $O_R(\log(2+A)e^{-D_L/2})=o(1)$ per slab. Each slab polynomial has Fourier coefficients of size $O(L^{-2})$. Thus the strip contributes $o(V_L)$.
+
+Finally replace $T\log(x/x_0)$ by $v=T(x/x_0-1)$ and $x^{-1/2}$ by $x_0^{-1/2}$ inside the prime discrepancy packet. In $v$ the derivative of the difference of the two test kernels is $O(x_0^{-1/2}A^2/T)$ on a set of length $O(A)$. Integration by parts against the RH bound $\Theta(x)-x=O(\sqrt{x}\log^2(2x))$ makes the normalized replacement error $O_R(A^3L/T)$ per mode, which is summable with a power saving. One more integration by parts yields $R_A(T,u)$. Distinct positive $\lambda_m$ are separated by a negative power of $L$ by the fixed-prime logarithm bound. This exceeds their logarithmic interval widths at large $T$. The signed sum of these centered local prime counts is the remaining estimate for the actual zero law.
+
+#### One-sided Möbius sums at the packet centers
+
+Use a nonnegative mass-one Gevrey height kernel $\phi$ with angular Fourier support $[-1,1]$ and tail $O(e^{-c\sqrt{|t|}})$. For example, normalize the square of the inverse Fourier transform of $e^{-1/(1-4r^2)}1_{|r|<1/2}$. The bump has derivative bounds $C^{n+1}(n!)^2$ by Cauchy's estimate on disks whose radii are proportional to the distance to the endpoint. Optimizing the number of Fourier integrations by parts gives the stated tail. Set $a=L^{-1}$, $A=L^8$, $w=1_{(a,1]}*(A\phi(A\,\cdot))$, and retain $\lambda_m>2L-4\log\log L$. Trimming the initial heights costs $O(aV_L+V_LT^{-1/2})$ by the frozen majorant. The altered pure-prime coefficients cost $O(aV_L/L)$. The smoothing and strip estimates still cost $o(V_L)$ because $\log(2+A)e^{-2\log\log L}=o(1)$. Proper powers can be restored with the same power-saving count. The additive test $K(v)=F(v/A)\int_a^1e^{-ivt}\,dt$ now has angular transform $\widehat K(r)=2\pi w(-r)$.
+
+For $x=e^{\lambda_m}$ and $H=x/T$, define $X=\lfloor x+AH\rfloor$, $Y=\lfloor 2\pi H/(1+1/L)\rfloor$, $B_*=\lfloor (1+2/L)T/(2\pi)\rfloor$, and
+$$
+ S_m=\frac{\sqrt{x}}{N(T)}\sum_{Y<d\le X}\frac{-\mu(d)\log d}{d}
+        \sum_{1\le k\le B_*} e^{2\pi i kx/d}\,w(2\pi kH/d).
+$$
+The discrepancy is $-2\Re\sum_{\lambda_m>2L-4\log\log L}a_m S_m+o(V_L)$. To obtain this equality, insert $\Lambda(n)=-\sum_{d\mid n}\mu(d)\log d$ into the additive packet and apply Poisson summation to $n=d\ell$. The zero harmonic after continuous subtraction is proportional to $w(0)$ times the finite sum $-1-\sum_{d\le X}\mu(d)\log(d)/d$. Its size is smaller than every fixed inverse power of $T$. The dual terms before reflection have weight $w(-2\pi kH/d)$ and phase $e^{-2\pi i kx/d}$. Discard the positive $k$, the terms $d\le Y$, and the terms $|k|>B_*$, since their dual arguments lie at distance at least $1/L$ from $[a,1]$. For the infinite tails this distance also grows by $\gg 1/T$ for each additional harmonic. The Gevrey bound sums to $O(T e^{-c'L^{7/2}})$ on each such tail and absorbs all polynomial normalization factors. Reflect the surviving harmonics to obtain $S_m$.
+
+For each fixed $0<\epsilon<1$, removing terms with $|qkx/d-\ell|\le 1/(T\sqrt{x})$ for some $1\le q\le T^{1-\epsilon}$ and $\ell\in\mathbb Z$ costs $O(T^{-\epsilon/2})$ in the entire weighted sum. Indeed, outside a superpolynomial Gevrey tail, the positive dual argument lies in $[a/2,1+1/L]$, so $d\gg kx/T$, $d\le 2x$, and $\ell>0$. Write the reduced fixed-prime ratio as $x=A_0/B_0$, with $A_0,B_0\le T^C$. For fixed $q,k$, the integer $j=qkA_0-\ell B_0d$ lies in one residue class modulo $B_0$ and satisfies $|j|\le 2B_0\sqrt{x}/T$. There are $O(1+\sqrt{x}/T)$ choices. For each, $d$ divides the positive integer $(qkA_0-j)/B_0\le T^{C'}$, leaving $O_\eta(T^\eta)$ choices for every $\eta>0$ by the divisor bound. The normalized term has magnitude $O(1/(k\sqrt{x}))$. Summing in $q,k$ and using $x\ge T^2/(\log L)^4$ and $\sum_m|a_m|=O(\log L)$ gives the result with $\eta=\epsilon/4$. The signed sum outside these neighborhoods is the remaining cancellation problem.
+
+#### A smaller harmonic margin and a coherent prime block
+
+For any fixed $0<\eta<1/2$ the common upper harmonic endpoint can be taken as $T/(2\pi)+O(T^{1/2+\eta})$. Set $A=T^{1/2-\eta/2}$, $\delta=T^{-1/2+\eta}$, and retain $\lambda_m>2L-4\log L$. Replace $Y$ by $\lfloor 2\pi H/(1+\delta)\rfloor$ and $B_*$ by $\lfloor (1+2\delta)T/(2\pi)\rfloor$. For the additive replacement, the first two derivatives of $K$ and $K$ itself are $O((1+|v|)^{-1})$ by integration by parts in the height integral. With $s=T\log(1+v/T)$, the derivative of $K(s)-K(v)$ due to the change in the evaluation point is $O(v^2/(T(1+|v|)))$. The Jacobian correction and the factor $(1+v/T)^{-1/2}$ have total derivative error $O(A/T)$. The $L^1$ derivative error is therefore $O(A^2/T)$, and the normalized RH replacement costs $O(A^2L/T)$ per mode. In the added range up to $3L/2$, the number of integers in each unit bin of the scaled logarithmic coordinate is $O(1+x/T)$. The harmonic weights sum to $O(\log(2+A))$, so the normalized contribution is $O(\log(2+A)(x^{-1/2}+\sqrt{x}/T))$. Above $3L/2$ use the prime bin bound from the preceding proof. The strip costs $o(V_L)$ because $\log(2+A)L^{-2}=o(1)$. The dropped dual terms now have distance at least $\delta$ from $[a,1]$, since $A/T=o(\delta)$, and their tails are superpolynomially small since $\sqrt{A\delta}=T^{\eta/4}$. The near-rational count still applies with $\sqrt{x}\ge T/L^2$.
+
+The prime divisors $d$ in $J=(x+H/8,x+H/4]$ give a coherent block $P_x$ of the same sum. Their coefficient is $+\log d/d$, and for every retained $k$ their reflected phase lies between $-1/3$ and $0$ after subtracting the integer turn. The phase has exact order at least $d$ because $x$ is an exact rational fixed-prime ratio and the large prime $d$ is prime to its numerator and to $k$. To bound the prime mass of $J$, choose a fixed smooth lower test $f$ supported in $(1/8,1/4)$. At $s=1/2+i\gamma$ the Mellin transform of $f((t-x)/H)$ is $x^s T^{-1}\int f(v)(1+v/T)^{s-1}dv$. Changing variables to $T\log(1+v/T)$ and integrating by parts bounds it by $O_f(\sqrt{x}T^{-1}(1+|\gamma|/T)^{-3})$. The smooth explicit formula and the zero count give prime mass $\gg H$ for $x\ge C T^2 L^2$ with sufficiently large fixed $C$. The proper powers cost $O(L^2+HL/\sqrt{x})$, which is absorbed. A fixed positive fraction of the harmonics have $w\ge 1/2$. Thus $\Re P_x\gg\sqrt{x}/(TL)$ at those centers.
+
+This lower bound survives the near-rational exclusion and even the wider neighborhoods $|qkx/d-\ell|\le 1/(QTL^2)$ with $q\le Q=\lfloor T^{1-\epsilon}\rfloor$. In the integer-numerator count each resulting positive integer is smaller than $x^2$, so it has at most one prime divisor $d>x$. For radius $\rho$ either exclusion costs $O(Q(x^{-1/2}+\rho\sqrt{x}))$ by counting the residue class without a divisor-factor loss. In fact for $x\ge T^2L^{2+\beta}$ with fixed $\beta>0$, the surviving block satisfies
+$$
+ \frac{2\pi N(T)}{\sqrt{x}}P_x^{\mathrm{out}}\longrightarrow
+ \int_{1/8}^{1/4}\int_0^1 e^{-irv}\,dr\,dv.
+$$
+For $v=T(d-x)/x$ the phase is exactly $e^{-irv}$ on the mesh of step $2\pi x/(Td)$. The mesh factor cancels $1/d$. The total variation of $w(r)e^{-irv}$ is bounded uniformly and $w$ tends in $L^1$ to $1_{(0,1]}$. The same smooth explicit formula now gives convergence of the normalized prime measure to Lebesgue measure in $v$, using smooth bounds at the interval endpoints. The excluded terms tend to zero after scaling. This block requires compensation from the complementary divisors with the original complex coefficients $a_m$ in the fixed-slope law.
+
+#### Pointwise compensation at low height
+
+Use the same reduction with initial height $a_0=L^{-6}$. Take $A=L^{12}$ with the first harmonic margin above, or retain the power width with the smaller margin. The initial trimming costs $o(V_L)$ and the Gevrey tail remains superpolynomial because $\sqrt{Aa_0}/L\to\infty$. Put $U=L^4$ and restrict the prime block to $d\in (x+UH/8,x+UH/4]$ and $T/(4\pi U)\le k\le T/(3\pi U)$. In the variables $v=(d-x)/(UH)$ and $r=2\pi kUx/(Td)$, the phase is exactly $e^{-irv}$ with $1/8<v\le1/4$ and the mesh endpoints tending to $1/2,2/3$. The weight $w(r/U)$ tends uniformly to one there. The same Mellin argument with $UH$ in place of $H$ gives convergence of the prime measure uniformly over the retained centers, because $UH/(\sqrt{x}L)\ge L$ even at $x=T^2/L^4$. After scaling by $2\pi N(T)/\sqrt{x}$, the new coherent block tends to $\int_{1/8}^{1/4}\int_{1/2}^{2/3}e^{-irv}\,dr\,dv$. The thin-arc deletion remains negligible, with at most $O(T/U)$ choices for $k$ in the prime divisor count.
+
+Now use the low height weight $w_{\rm lo}=1_{(a_0,L^{-7/2}]}*(A\phi(A\,\cdot))$ in the complete reciprocal sum at one retained center. The same Poisson cutoffs and explicit formula express that sum, up to sign and a power-saving error, as the normalized zero sum with weight $w_{\rm lo}(\gamma/T)$. Its absolute value is $O(L^{-7/2})$ by the zero count and integrable smoothing tails. The low height weight still tends uniformly to one on the new block's reciprocal arguments. Thus the complementary terms of this low-height sum compensate that block pointwise, with absolute error $O(L^{-7/2})$. In the original weighted aggregate the frozen positive majorant gives an $O(L^{-7/2}V_L)$ contribution from this height range. The fixed-slope cancellation question remains for the upper height range.
+
+### Azimuth parity of the transverse frequencies {#ou-native-prime-normalizer-azimuth-parity}
+
+Choose the same dyadic cutoff and convolution kernels for the corners, spinors, and opposite half-axes within each long-axis family. Both outer Fourier indices are then multiples of four. The azimuth index $j$ splits the coefficients into the shear average at $j\equiv0\pmod4$, a vanishing sector at $j\equiv2\pmod4$, and the shear difference at odd $j$. The odd sector requires both outer indices to be nonzero. A translation by $\pi/4$ in the azimuth makes all the Fourier coefficients real.
+
+Let $U$ be the two-variable Fourier transform of $F_0$, which is real and even in each variable. Write $\xi=m_{\rm short}/L$, $\eta=j/(Lt)$, and let $\ell=m_{\rm long}$. The positive and negative long signs give, for the spinor of positive-long shear $\kappa_H$,
+$$
+ \cos(\ell t)[U(\xi+\eta,\eta)+U(\xi-\eta,\eta)]
+ -i\kappa_H\sin(\ell t)[U(\xi+\eta,\eta)-U(\xi-\eta,\eta)].
+$$
+The two quarter-turn sums over outer centers vanish off the indicated multiples of four. The four azimuth centers give $\sum_H e^{-ijb_H}=4\,1_{j\equiv0\pmod4}$, and in both long-axis families
+$$
+ D_j=\sum_H\kappa_H e^{-ijb_H}=(-1)^j-1-i^j+(-i)^j.
+$$
+This vanishes at even $j$. For odd $j$, the sine vanishes at $\ell=0$, and the transform difference vanishes at $\xi=0$. Both $e^{ij\pi/4}1_{j\equiv0\pmod4}$ and $e^{ij\pi/4}(-iD_j)$ are real. Thus the real contribution of an actual logarithmic mode is a real amplitude times $\Re(e^{-ij\pi/4}A_T(\lambda_m))$, where $A_T$ counts the positive zeros through $T$ with multiplicity. The even-sector prime-window centers are fourth powers of rational numbers supported on the three fixed primes.
+
+For fixed $\varepsilon>0$, the odd sector can moreover be confined, per dyadic scale $s$, to $|\ell|\ge c\varepsilon/s$ and $|j|\ge c\varepsilon Ls$, at cost $O(\varepsilon V_L)$ in both expectations. To prove this, project by the difference under azimuth translation by $\pi$. This pairs opposite shears at each center. Joining opposite long signs then yields a constant times
+$$
+ \operatorname{sgn}(u)\chi_s(|u|)
+ [F_+(Ly,L|u|\beta)-F_-(Ly,L|u|\beta)]
+$$
+in each chart. It has mean zero in the long variable $u$ by oddness and in $\beta$ because the two shears differ by translation. A long primitive is supported in $|u|\le2s$ and bounded by $O(s)$ times the dyadic transverse decay envelope. The azimuth primitive has the same envelope with prefactor $O((Ls)^{-1})$, using the zero integral to write it as a decaying tail. Uniform translated envelope estimates give their absolute expected sizes $O(sL^{-2})$ and $O((Ls)^{-1}L^{-2})$.
+
+Take the difference of twice the normalized Fejér kernel of degree parameter $2M$ and the one of parameter $M$. Its multiplier is one on $|q|\le M$ and zero on $|q|\ge2M$. Its $L^1$ norm is bounded, and its derivative has $L^1$ norm $O(M)$ by Bernstein's inequality. Moving the derivative from each primitive to this kernel shows that the low-pass parts for $M=\lfloor\varepsilon/s\rfloor$ and $M=\lfloor\varepsilon Ls\rfloor$ each cost $O(\varepsilon L^{-2})$ per scale. The product of the two complementary multipliers removes both low ranges at the summed cost, since the other bounded $L^1$ cutoff and the original convolution preserve the translated estimates. The odd-sector arithmetic can therefore be restricted to broad pairs satisfying $|\ell j|\ge c\varepsilon^2 L$.
+
+In the additive prime windows, write $K_A=E_A-iO_A$, where $E_A(v)=F(v/A)\sin(v)/v$ is even and $O_A(v)=F(v/A)(1-\cos(v))/v$ is odd. Pairing $v$ and $-v$ gives
+$$
+\begin{aligned}
+\Re R_A &=-C\int_0^A E_A'(v)
+ [\Theta(x_0+h_v)-\Theta(x_0-h_v)-2h_v]\,dv,\\
+\Im R_A &= C\int_0^A O_A'(v)
+ [\Theta(x_0+h_v)+\Theta(x_0-h_v)-2\Theta(x_0)]\,dv,
+\qquad C=\frac{T}{2\pi N(T)\sqrt{x_0}},\quad h_v=\frac{x_0v}{T}.
+\end{aligned}
+$$
+The real part tests the centered count in the whole interval. The imaginary part compares the two half-interval counts and cancels the continuous linear background. The even azimuth sector uses the real part at fourth-power centers. The odd sector uses the indicated cosine and sine combination of both counts.
+
+### Removing the entire prime-divisor contribution {#ou-native-prime-normalizer-prime-divisor-reduction}
+
+In either one-sided reciprocal-phase representation above, restrict the divisor sum to prime $d$. Uniformly for retained centers $T^2/L^4\le x\le T^C$, this entire contribution is $O(T^{-1/3}L^4)$ before pairing with the coefficients $a_m$. Deleting the narrow rational neighborhoods still leaves a power saving. Hence the signed fixed-slope estimate reduces to squarefree composite divisors.
+
+Apply the same Poisson identity in reverse to the prime-divisor terms. The Gevrey tails permit restoring the omitted divisors and harmonics, and the zero harmonic is negligible. The resulting coefficient, up to a superpolynomially small error, is
+$$
+ \frac{T}{2\pi N(T)\sqrt{x}}\sum_n K((n-x)/H)\log\operatorname{rad}(n),
+ \qquad H=x/T.
+$$
+Here $\log\operatorname{rad}(n)=\sum_{p\mid n}\log p$ and
+$\log n-\log\operatorname{rad}(n)=\sum_{p^j\mid n,,j\ge2}\log p$ exactly. The test with $\log n$ is itself superpolynomially small. Expand $\log x+\log(1+v/T)$ to a sufficiently high fixed order on the compact window $|v|\le A$. The remainder is negligible since $A/T$ is at most a fixed negative power of $T$ and the absolute integer-window sum of $|K|$ is $O(H\log(2+A))$. For each monomial $v^jK(v)$ apply Poisson summation over all integers. Its Fourier transform is a fixed derivative of $2\pi w(-r)$, and the samples at $r=0$ and $r=2\pi H\ell$ for $\ell\ne0$ are in the Gevrey tails.
+
+For the prime-power remainder, powers $d=p^j\le Y$ are negligible by Poisson on $d\mathbb Z$. Put $D=x/T^{2/3}$. For $Y<d\le D$ the scaled spacing $d/H$ is bounded below, so the absolute $K$ sum on each progression is $O(\log(2+A))$. The total log weight of the powers is $O(\sqrt{D}L^2)$, giving $O(T^{-1/3}L\log(2+A))$ after normalization.
+
+If $d>D$, then $n=d\ell$ in the packet implies $\ell\le2T^{2/3}$. For each $\ell$ and each unit bin of the additive coordinate, count the integer bases of the possible powers in the $d$ interval of relative width $O(1/T)$. This gives $O(L+\sqrt{x/\ell}/T)$ powers per bin, each of log weight $O(L)$. The harmonic envelope of $K$, followed by summation over $\ell$, gives the normalized bound
+$$
+ O\big(\log(2+A)[T^{2/3}L/\sqrt{x}+T^{-2/3}]\big)=O(T^{-1/3}L^4).
+$$
+Thus the prime-divisor contribution is negligible after multiplying by the $O(\log L)$ coefficient sum. The narrow neighborhoods have the previous absolute bound. Every nonsquarefree divisor has zero Möbius weight.
+
+### Removing divisors supported on the smallest primes {#ou-native-prime-normalizer-small-prime-support}
+
+Fix $0<c<e^{-2}$ and set $z=cL^2$. All terms with greatest prime factor of $d$ at most $z$ have total absolute mass $O(\exp(-c_1 L/\log L))$ at each retained center, for some $c_1>0$. To see this, remove reciprocal arguments $2\pi kH/d>2$ by the Gevrey tail. The remaining $O(d/H)$ harmonics give absolute normalized mass $O(x^{-1/2})$ per divisor. For $\sigma=1/2-1/(2\log L)$ the count of squarefree divisors supported on primes at most $z$ is at most $X^\sigma\prod_{p\le z}(1+p^{-\sigma})$.
+
+Since $\log x\ge2L-4\log L$ and $X/x=1+O(A/T)$, the quotient $X^\sigma/\sqrt{x}$ is at most $\exp(-(1+o(1))L/\log L)$. Partial summation with the prime number theorem gives $\sum_{p\le z}p^{-\sigma}=(1+o(1))z^{1-\sigma}/[(1-\sigma)\log z]=(e\sqrt c+o(1))L/\log L$. This bounds the logarithm of the Euler product, and $e\sqrt c<1$ leaves a strict saving. The estimate survives the narrow rational exclusion because it uses absolute values. The squarefree composite remainder may therefore be restricted to divisors with largest prime factor exceeding $cL^2$.
+
+### A signed bilinear sum with small cofactors {#ou-native-prime-normalizer-small-cofactor}
+
+Let $M=\lfloor\min(x^{1/4},T)/L^{18}\rfloor$ and $Z=X/(M+1)$ at a retained center. With the same cutoffs and height weight,
+$$
+ S_x=-\frac{\sqrt{x}}{N(T)}\sum_{m\le M}\frac{\mu(m)}m
+   \sum_{\substack{p\ \mathrm{prime},\ p\le Z\\Y<mp\le X}}
+       \frac{\log p}{p}\sum_{k\le B_*} e^{2\pi i kx/(mp)}w(2\pi kH/(mp))
+   +O(L^{-3}).
+$$
+To prove this, split $\log d$ by its prime factors. For each $p\mid n$, the coefficient $-\sum_{d\mid n,\,p\mid d}\mu(d)$ is one if $n$ is a power of $p$ and zero otherwise. Thus the part of $\log d$ supplied by $p\le Z$ becomes a sum over proper prime powers after reversing Poisson, since $Z<x-AH$. Its normalized contribution is power-small by the same unit-bin count. In the part with $p>Z$, write $d=mp$. Then $m\le M$, $p>m$, and $-\mu(mp)=\mu(m)$. Completing the inner prime sum at each $m$ and subtracting the added terms gives the displayed sign.
+
+For the completion estimate apply the prime-divisor proof at $y=x/m$ with $J=ML^{10}$ and a proper-power split at $y/J$. Its normalized error is
+$$
+ O\big(J^{-1/2} L\log(2+A)+\log(2+A)(JL/\sqrt y+\sqrt J/T)\big).
+$$
+Indeed the high-power multiples number at most $2J$ and their unit-bin count is as above. The rescaled lower divisor cutoff is below the split since $J\le T/L^8$. Multiplying by $m^{-1/2}$ and summing gives respectively $O(L^{-3})$, $O(JML^2/\sqrt{x})$ and $O(\sqrt{JM}L/T)$, which are $O(L^{-3})$ in total. Throughout the completion $Y/M^2$ grows at least as $L^{34}$, so $p>m$ and the product $mp$ determines the pair. The narrow rational neighborhoods therefore have their earlier absolute saving. This equivalence retains the original coefficients $a_m$. The resulting bilinear sum still needs a signed cancellation estimate.
+
+### Discarding exceptionally many prime factors {#ou-native-prime-normalizer-large-factor-count}
+
+For fixed $0<\varepsilon<1/2$, put $J=\lceil(1/2+\varepsilon)\log X/\log\log X\rceil$. Integers up to $X$ with at least $J$ distinct prime factors number at most $X( e\sum_{p\le X}p^{-1}/J)^J$, by counting distinct $J$-prime subsets and their multiples. Mertens' estimate makes this $X^{1/2-\varepsilon+o(1)}$. The absolute normalized bound $O(x^{-1/2})$ per divisor then gives $O(x^{-\varepsilon/2})$ for this entire part, even with the large-prime and rational-arc restrictions. The cutoff is on the number of prime factors of the divisor $d$.
