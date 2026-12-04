@@ -102,6 +102,35 @@ $$
 
 这两次曝光的洁净功率在该标定下约为 $(0.90110951,0.36899916)$ 和 $(0.36901226,0.90107751)$。相位随延迟扫过整周期，两种符号的极值都能取到。在 $\varepsilon_*$ 处，各曝光的增益比区间均包含 $1$，任意有限个到达后读数便可共报。区间计算给出 $0.41893404<\varepsilon_*<0.41893405$。因而共钟标定下，即使再选更多曝光时刻，能保证分离的误差上限也只能略高于上述两次曝光的保证。[比值判据、区间界与双模标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7303462251)
 
+## 右闭带与开带的相干端点读数 {#ou-coherent-landau-endpoint-multiplicity}
+
+`MODEL` 沿用[登记高度箱](appendix-a-window-cutoffs-and-path-memory.md#ou-registered-height-four-shutters)的共端点直达、折线路线，分别独立标定为升权 $f_+(u)=2u$ 和降权 $f_-(u)=2(1-u)$。现在取 $H\ge2^{40}$ 的高度带，令 $u=(\gamma-H)/H$、$\ell=\log2$、$a_2=\ell/(2\pi\sqrt2)$。在载频 $\ell+t/H$（$|t|\le1$）下制备复场。$C=(H,2H]$ 为右闭带，$O=(H,2H)$ 为开带。两臂用同一零点目录、解析重数 $m_\gamma$ 和中心相位约定，在校准相对相位后以单位系数相减：
+
+$$
+A_{I,f}(t)=-\frac{1}{a_2H}\sum_{\gamma\in I}m_\gamma f(u)e^{i\ell\gamma+it(u-1/2)},
+\qquad D=A_{C,f}(t)-A_{O,f}(t).
+$$
+
+`ARGUED` 共同载频使所有带内项抵消。令 $m$ 为 $2H$ 处的解析重数（无零点时为零），$\kappa=2/a_2$、$\phi=2H\ell$。升权场差精确等于 $-(\kappa m/H)e^{i(\phi+t/2)}$，降权场差为零。参考场 $P=A_{C,f_P}(t)$ 取三角权 $f_P(u)=2-4|u-1/2|$，两端皆为零。
+
+四个相位的干涉功率为 $Y_k=g|P+i^kD|^2+b$（$k=0,1,2,3$），另读参考 $Y_P=g|P|^2+b$ 与暗场 $Y_\varnothing=b$。$g>0$、$b$ 在一组内固定，可随路线变化。四个交叉项给出 $gD\overline P$，参考减暗场给出 $g|P|^2$，所以
+
+$$
+ Z=-\frac{He^{-i\phi}}{\kappa}\,
+ \frac{Y_0-Y_2+i(Y_3-Y_1)}{4(Y_P-Y_\varnothing)}
+ =-\frac{He^{-i\phi}}{\kappa}\frac{D}{P}.
+$$
+
+公共场相位、增益和偏置均消去。理想报告在 $P\ne0$ 时完整保留 $D/P$，两路无误差报告等价恰在 $m=0$ 时成立。
+
+把临界线定理 [@thm-ou-ch03-imported-rh] 代入带符号陆道和，取 $x=2e^{t/H}$、$L=\log(16H)$。对 $H\le V\le2H$，从 $-(2\pi/H\ell)\sum_{0<\gamma\le V}m_\gamma x^\rho$ 扣除共振主项 $H^{-1}\int_0^V e^{ity/H}\,dy$，余差不超过 $5000L^2/H$，这里使用系数 $216,180$ 的显式界。分部求和使参考窗的余差由总变差 $4$ 控制。于是 $|P-F(t)|\le\varepsilon=21000L^2/H<1/50000$，其中 $F(t)=\operatorname{sinc}^2(t/4)$、$\operatorname{sinc}(y)=\sin(y)/y$（零处取一）。在 $|t|\le1$ 时 $0.97<F(t)\le1$、$0.97<|P|<1.001$，且 $|F'|\le1/24$。单位高度计数给出 $m\le50L$。[尖截断公式](appendix-c.md#尖截断的陆道和) · [显式误差常数](appendix-c.md#带限夹逼和求和常数)
+
+设六次功率的加性误差向量满足 $r=\|e\|_2/(\sqrt8\,g)\le1/(4H)$，以带误差功率所得报告记为 $\widehat Z$。把 $\arg\widehat Z$ 截到 $[-1/2,1/2]$ 后乘二得到 $\widehat t$（$\arg0=0$），再取 $\widehat m=F(\widehat t)|\widehat Z|$。升权的连续参考目标是 $Z_*=me^{it/2}/F(t)$，降权的目标是零。参考峰形误差使匹配载频的 $Z$ 离其目标不到 $0.032$。功率误差对复交叉项除以 $g$ 的扰动至多为 $r$，对分母除以 $g$ 的扰动至多为 $4r$。比值扰动因此不到 $0.012$，分母仍为正。若 $|\widehat Z-Z_*|\le\eta\le0.06$，则有原子时 $|\widehat t-t|\le2\arcsin(\eta/m)\le3\eta/m$，从而质量误差至多 $\eta(1+1/(8\cdot0.97))$。零目标时估计至多为 $\eta$。两臂匹配时误差不到 $0.06$，取最近整数便读出升权的 $m$ 或降权的零。
+
+两臂可以各有 $|t_C|,|t_O|\le1$ 的失谐，参考跟随右闭臂。差场还包含 $\int_{t_O}^{t_C}A'_{O,f}(s)\,ds$。对导数权 $(u-1/2)f(u)$ 应用同一分部求和界，再扣除开带所略去的上端点，得 $|A'_{O,f}(s)-F_f'(s)|\le\varepsilon$，其中 $F_f(s)=\int_0^1 f(u)e^{is(u-1/2)}\,du$ 且 $|F_f'|\le1/4$。若 $|t_C-t_O|\le1/H$，包括该失配后的重数误差不到 $0.07$，仍可精确取整。共同频偏可达 $1/H$，两臂频差的此项保证对应 $1/H^2$。
+
+若 $m=0$，取升权、$t_O=0$、$t_C=120/H$。在这段扫频中，由 $F_{f_+}'(0)=i/6$ 和导数余差可得 $\operatorname{Im}A'_{O,f_+}>4/25$。即使功率无误差，残留带内场也使 $|Z|>0.70$、估计重数大于 $0.68$，并被取整为非零。这个反例给出此解码器对两臂频差的限制。[一般重数的误差界与反例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7308263520)
+
 ## 同端点等长腰面路线的径向快门 {#ou-waist-radial-shutters}
 
 在圆形全测地腰球上，等长路线还可用一个固定门沿途读出。取 $\tan e=1/5$、$w=\arctan((1+\sqrt2)\tan e)$、$P=e+w$。两转路线的中腿沿赤道走过角长 $2w$，两端各接一条同侧经弧，角长均为 $e$。端点内积为 $1-2\cos^2e\sin^2w=\cos^2 P$，因此可在同一对端点间构造两腿角长均为 $P$ 的直角折线。两路总角长都是 $2P$，按理想瞬时直角转向、同一恒定亚光速行进，在超静态乘积时空中具有相同的坐标历时与固有历时。[腰面的末端输运读数](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)

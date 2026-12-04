@@ -3653,6 +3653,118 @@ def verify_path_exposure():
         d=1-l*capped
         assert l*c[m+1]*t**(m+1)<=d<=c[m+1]*t**(m+1)/l
         print('cap',m,'worst residual',str(d) if m<=4 else float(d))
+def verify_purity_gates():
+    from collections import Counter
+    from fractions import Fraction as F
+    from itertools import product
+
+
+    def multiply(p, q):
+        a, b, c, d = p
+        w, x, y, z = q
+        return (a*w-b*x-c*y-d*z, a*x+b*w+c*z-d*y,
+                a*y-b*z+c*w+d*x, a*z+b*y-c*x+d*w)
+
+
+    def conjugate(q):
+        w, x, y, z = q
+        return w, -x, -y, -z
+
+
+    def verify():
+        signs = tuple(product((-1, 1), repeat=3))
+        fast = frozenset(x for x in signs if x.count(-1) == 1)
+        rotors = [tuple(F(c, 2) for c in (1, *x)) for x in signs]
+        real_unit = (1, 0, 0, 0)
+
+        def image(q):
+            return frozenset(multiply(multiply(q, (0, *x)), conjugate(q))[1:] for x in fast)
+
+        def weight(x, selected):
+            return F(1) if x in selected else F(3, 5)
+
+        attempts = {x: F(1, 8) for x in signs}
+        success = sum(attempts[x]*weight(x, fast)**2 for x in signs)
+        probabilities = {x: attempts[x]*weight(x, fast)**2/success for x in signs}
+        assert success == F(3, 5)
+        assert sum(probabilities[x] for x in fast) == F(5, 8)
+        assert sum(abs(probabilities[x]-attempts[x]) for x in signs)/2 == F(1, 4)
+        assert sum(p*p for p in probabilities.values()) == F(19, 120)
+        for eta in [F(0), F(1, 3), F(1)]:
+            def purity(measure):
+                diagonal = sum(p*p for p in measure.values())
+                return diagonal + (1-eta)**2*(1-diagonal)
+            assert purity(probabilities)-purity(attempts) == eta*(2-eta)/30
+
+        masks = [image(q) for q in rotors]
+        assert sorted(Counter(masks).values()) == [2]*4
+        tally = Counter()
+        for L, R in product(rotors, repeat=2):
+            anchor = multiply(L, conjugate(R))
+            left_mask, right_mask = image(R), image(L)
+            fixed = anchor[1:] == (0, 0, 0)
+            assert fixed == (L == R)
+            for sign in signs:
+                state = (0, *sign)
+                output = multiply(multiply(L, state), conjugate(R))
+                assert multiply(conjugate(anchor), output) == multiply(multiply(R, state), conjugate(R))
+                assert multiply(output, conjugate(anchor)) == multiply(multiply(L, state), conjugate(L))
+            tally['fixed plane'] += fixed
+            tally['fixed plane and clock'] += fixed and left_mask == fast
+            tally['left convention'] += left_mask == fast
+            tally['right convention'] += right_mask == fast
+            tally['both preserve clock'] += left_mask == right_mask == fast
+            tally['same transported mask'] += left_mask == right_mask
+        assert list(tally.values()) == [8, 2, 16, 16, 4, 16]
+        for changed in set(masks)-{fast}:
+            assert len(changed & fast) == 2
+            tv = sum(abs(weight(x, changed)**2-weight(x, fast)**2) for x in signs)/(16*success)
+            overlap = sum(weight(x, fast)*weight(x, changed) for x in signs)/(8*success)
+            assert (tv, overlap) == (F(2, 15), F(29, 30))
+        print('success', success, 'fast-group increase', F(1, 4), 'dephased purity', F(19, 120))
+        for label, count in tally.items():
+            print(label, count)
+        print('changed masks: total variation', tv, 'pure overlap', overlap)
+    verify()
+
+
+def verify_prime_port():
+    from flint import acb
+
+    with ctx.workprec(144):
+        edge = (arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        def fast(mean):
+            plus = arb(3)/4 - mean/2
+            routed = (5*plus + 9*(1-plus))/16
+            assert (routed - (3+mean)/8).contains(0)
+            return routed
+        def selected(p):
+            return 25*p/(9+16*p)
+        def changed(p):
+            return (1+0*p)/5 + 7*p/15
+        reference = acb.integral(lambda g, analytic: mark(g), 1, edge).real/(edge-1)
+        for scale in (4096, 65536):
+            weights = arb(0)
+            marked = arb(0)
+            for n, logp in prime_power_atoms(scale, floor_certified(scale*edge)):
+                weighted_atom = n*logp
+                weights += weighted_atom
+                marked += weighted_atom*mark(arb(n)/scale)
+            mean = marked/weights
+            actual = selected(fast(mean))
+            smooth = selected(fast(reference))
+            gain = 1800/((120+16*mean)*(120+16*reference))
+            assert (actual-smooth-gain*(mean-reference)).contains(0)
+            assert ((120*actual-75)/(25-16*actual)-mean).contains(0)
+            assert 1800/arb(124)**2 < gain < arb(1)/8
+            moved = selected(changed(fast(mean)))-selected(changed(fast(reference)))
+            assert actual < smooth and moved < 0
+            print('clock fast', scale, 'prime', actual.str(15), 'smooth', smooth.str(15),
+                  'gap', (actual-smooth).str(13), 'rotated gap', moved.str(13))
+
+
 def verify_corrected_prime():
     from flint import acb
 
@@ -4036,6 +4148,8 @@ def verify_split_rotors():
     verify_clock_prime()
     verify_path_exposure()
     verify_corrected_prime()
+    verify_purity_gates()
+    verify_prime_port()
     certify_acceptance_kernel()
 
 

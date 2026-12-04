@@ -108,15 +108,7 @@ $$
 
 ## 怎样从九圈后的点击奇偶性读出素数幂？ {#ou-waist-odd-count-single-cutoff}
 
-**只保留点击总数，怎样在同一截高读出素数幂？** `MODEL` 沿用配对零点读数的[闭路与探测方向](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-unlabeled-native-spectral-probe)，取增益 $1,r$，其中 $r=11379757/30460357$。每槽从同一切指针复位，按带号指令 $t=\pm1$ 走 $(3+t)/2$ 圈并测一次，再补走 $(3-t)/2$ 圈。三个槽共九圈。共同恒定亚光速、理想接合与相同辅助耗时使两路的坐标时和固有时分别相同。给定圈数指令，各槽独立点击，带号点击 $Y=2X-1$ 的条件均值为 $gt$，其中 $g=1$ 或 $r$。
-
-每条记录按 $(1+\gamma^2)^{-1}$ 抽取一个 $|\gamma|\le H$ 的带符号零点纵标，计入重数，记总权重为 $Z_H$。取 $d=\log(9/8)$，令 $J$ 为两个独立均匀 $[0,\tfrac12\log(33/32)]$ 变量之和，独立于纵标。在设置 $(m,\sigma)$（$\sigma=\pm1$）取 $s=\log m+\sigma J$。以 $D=\cos(\gamma(s-d))+\cos(\gamma(s+d))-2\cosh(d)\cos(\gamma s)$ 的五分之一作随机符号 $S$ 的条件均值，因为 $|D|<5$。取两个相互独立的公平符号 $A,B$，且令符号对 $(A,B)$ 独立于 $(\gamma,J,S)$。令三个圈数指令为 $(A,B,ABS)$。随机平移用于算术滞后，实际总时长由九圈和复位开销决定。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [三点窗与背景](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-`ARGUED` 若 $\beta=\mathbb E S$，则 $\Pr_g(Y=y)=(1+g^3\beta y_1y_2y_3)/8$。任一槽和任意两槽的边缘均匀。点击总数 $C$ 为奇数恰在 $y_1y_2y_3=1$ 时成立，故奇数概率差 $G_m^\sigma=(1-r^3)\beta/2$（一转减两转）的绝对值就是原有序记录的全变差。保留计数或只保留奇偶性都达到这个值。合并 $C=k$ 和 $C=3-k$ 时，反号项等权抵消，两路整个读数同分布。
-
-取宽度一的泊松权所对应的窗 $W_d(x)=\sinh(d-|x|)$（$|x|\le d$，窗外为零）。令 $I_m^\sigma=\mathbb E\int W_d(x)B(\log m+\sigma J+x)\,dx$，其中 $B$ 为 G.5.2 的解析背景。记 $C_m^\sigma(H)=\sum_{|\gamma|\le H}\mathbb E_J D/(1+\gamma^2)$，则 $G_m^\sigma=(1-r^3)C_m^\sigma(H)/(10Z_H)$。全谱显式公式给出 $C_m^\sigma(\infty)=A_m^\sigma-I_m^\sigma$，$A_m^\sigma$ 是相应的平移平均素数幂权。两种移向的 $\log6$ 窗都为空，故同一截高、同一移向可用 $Q_m^\sigma=I_m^\sigma-I_6^\sigma G_m^\sigma/G_6^\sigma$ 消去未知 $Z_H$，估计 $A_m^\sigma$。 在下述截高，区间计算给出 $G_6^\sigma<-1/20$。正移时 $3,9$ 各是对应窗口内唯一的素数幂。同一衰减 $\kappa=\mathbb E\sinh(d-J)$ 乘在原权重 $\Lambda(m)/\sqrt m$ 上，故理论比值为 $1/\sqrt3$。反移不改变中心的因子，却在 $\log9$ 窗纳入 $8$，多出 $(\log2/\sqrt8)\mathbb E\sinh J$。
-
-`CERT` 三角平移的特征函数额外衰减 $O(|\gamma|^{-2})$，配合泊松权和单位窗零点计数，未归一化尾和为 $O(H^{-3}\log H)$。在 $H=32768$ 且每项奇数点击概率差的绝对误差至多 $10^{-6}$ 时，正移所得 $9$ 对 $3$ 的权重比落在 $(0.5771,0.5776)$，各衰减权重的误差小于 $0.000002756$。计入背景与尾界后，$\log9$ 处未扣背景的概率差正移小于 $-0.0089$，反移大于 $0.000073$。这些界针对标定模型中的总体概率差及其读数误差。由有限次点击估计总体概率时，须另控制抽样误差。[空窗标定、截断界与概率证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337615074)
+在九圈三槽模型中，点击总数的奇偶保有整条记录的总变差距离。在同一截止高度以空窗标定后，可以从奇数计数的总体概率差估计素数幂权重。[奇偶读数、窗口与截断误差](appendix-g-two-route-arrival-and-proper-time.md#ou-nine-lap-prime-power-contrast)
 
 ## 五个素数钟相位的多信号读数 {#ou-prime-stations-with-shared-phase}
 
@@ -147,6 +139,10 @@ $$
 独立于安装置换，均匀抽取延迟槽。再独立地按同一律抽取延迟量 $\tau$，随后擦去槽位标签。对行字 $r=(0,2,1,3,0,2)$、列字 $c=(2,1,3,0,2,0)$，末两槽沿同一条边往返。在四种安装中，环的符号依次为 $(-,+,+,-)$，往返边的频差绝对值依次为 $(S,D,D,S)$。均匀平均六个延迟位置时，四个环位置的贡献相消。另两个位置的贡献给出矩阵元 $2i\,\mathbb E[4(\cos(D\tau)-\cos(S\tau))]/(4\cdot6\cdot16^6)=2iF/(3\cdot16^6)$。置换平均后的态对槽位排列不变，把效应 $(I+i\lvert r\rangle\langle c\rvert-i\lvert c\rangle\langle r\rvert)/2$ 对槽位排列再平均仍有点击差 $2|F|/(3\cdot16^6)$。该固定二元读数也给出六份全态迹距离的下界。
 
 槽数公式在六份时只容许一圈加两个对角槽，或一圈加一条往返边。前者仍由安装平均抵消。换环向或换往返边只改变符号或互换 $S,D$，故后者的大小相同。两种环向、四条往返边各给出 $6!/2!$ 种槽序，因为六条有向边中恰有一条出现两次。因此 $F\ne0$ 时差矩阵共有 $2880$ 个同模非零元。故在这两种单槽延迟安排下，四份带标签与六份无标签各自的全态重合条件恰为 $F=0$。`NUM` 若 $\tau$ 支撑在 $[0.08,0.09]$，两正弦为正，乘积的对数严格凹，区间计算在两端验证 $F>0.898$。保留延迟标签至少需要四份，隐藏标签至少需要六份，两界均可达到。按固定采集律独立重复整组制备时，点击频率收敛到相应的总体概率。 [环路计数、全态差与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337101770)
+
+## 同一批零点怎样支持三槽钟的反馈判路？ {#ou-adaptive-three-slot-prime-tails}
+
+直达和折行路线虽有相同的霍普夫端点，在给定误差范围内，比较标定的三槽时钟上下两个相邻间隙的尾概率，仍能判别路线。对所有可能查询的阈值同时控制误差，就可以重复使用同一批谱样本。[带反馈的阈值估计与样本数](appendix-g-two-route-arrival-and-proper-time.md#ou-three-slot-adaptive-clock-sampling)
 
 ## 相位孔径下两次谱抽样的联合读数 {#ou-app-prime-fresnel-pairing}
 
@@ -240,7 +236,7 @@ $$
 
 ## 三次跨端口功率能否恢复八点制备？ {#ou-eight-ordinate-cross-port-powers}
 
-在已知各端口对角权重且前五个混合矩为零的八点模型中，三个指定时刻的功率把混合谱权重确定到共同相位。只取两个时刻时，有相同报告的制备。[双端口反演与误差界](appendix-a-waist-design-corrections.md#ou-coherent-eight-ordinate-inversion)
+用前八个正纵标标定频率 $x_j=\gamma_j/44$ 并减去它们的均值后，设每个端口谱原子均为秩至多为一的半正定矩阵，对角权重已知，零至四阶混合矩为零。在时刻 $1,2,3$ 测得的跨端口功率把混合谱权重确定到共同相位。对任何预定的两个时刻，都存在一组容许的共同对角权重，使两种相差不止一个共同相位的制备给出相同的功率。[双端口反演与误差界](appendix-a-waist-design-corrections.md#ou-coherent-eight-ordinate-inversion)
 
 ## 三点相关能恢复多少相干相位？ {#ou-determinantal-phase-recovery}
 
@@ -287,7 +283,14 @@ $$
 
 **首次可辨阶数上的探针间距。** 对严格递增且满足 $u_{m-1}-u_0<L$ 的探针 $u_0<\cdots<u_{m-1}$，令 $g_i=u_{i+1}-u_i$（$i<m-1$），并令 $g_{m-1}=L+u_0-u_{m-1}$。这些间隙均为正，和为 $L$。当 $H$ 为偶函数时，以上差值公式中的 $H(d)^m$ 改为 $\prod_iH(g_i)$ 即得这组探针的精确差值。若带中心指标之和非零，由 $(m-1)w\le L$ 知每条带内偏差都必须严格同号。沿任一方向恰有一次跨越首尾，其余步都走向该方向的下一个探针。任一间隙达到或超过 $w$ 时差值为零。若 $\log H$ 在 $(0,w)$ 上凹，Jensen 不等式给出乘积上界 $H(L/m)^m$。当 $\log H$ 严格凹且两相位余弦不同时，等号要求全部间隙相等。 [冻结圆周间隙恒等式与差值上界](https://github.com/the-omega-institute/trureturing/blob/475a38b718862c9b16c011a6a80d67961504f457/D5/S3/Analytic/MomentMinors/ThreeBandPhase.lean#L800)
 
-本例轮廓满足对数凹性。把区间示性函数归一化为密度，再与各中心均匀分布卷积。有限次卷积保留对数凹性，而各宽度可求和，故这些卷积有弱极限。将该极限与其反射卷积，所得分布具有连续密度。将此密度除以它在零点的值即得 $H$，因此上面的四点读数差满足等距最优结论。此界适用于位于一个宽度为 $L$ 的半开区间内的探针，点过程解释沿用前述占据条件。 [Saumard 与 Wellner，命题 3.5–3.6](https://arxiv.org/abs/1404.5886)
+本例轮廓满足对数凹性。把区间示性函数归一化为密度，再与各中心均匀分布卷积。有限次卷积保留对数凹性，而各宽度可求和，故这些卷积有弱极限。将该极限与其反射卷积，所得分布具有连续密度。将此密度除以它在零点的值即得 $H$，因此上面的四点读数差满足等距最优结论。前述等间距界适用于位于一个宽度为 $L$ 的半开区间内的探针，点过程解释沿用前述占据条件。 [Saumard 与 Wellner，命题 3.5–3.6](https://arxiv.org/abs/1404.5886)
+
+**实轴上的探针。** 对任意 $m$ 个实数探针，先将各位置模 $L$ 化到同一周期，再将余数排序。带有相位差的项仍只能沿两个循环方向之一取值。整数倍平移在带中心指标求和时相消，却能改变使用侧带的因子数 $b$。指标总和为 $\pm1$，所以 $b$ 为奇数且至多为 $m$。取 $w>0$，设 $H$ 为偶函数，在 $|x|\ge w$ 时为零，在 $(0,w)$ 上为正且 $\log H$ 在该区间上为凹函数。当 $m=\lfloor L/w\rfloor+1\ge3$ 且 $r\ge0$ 时，任意实数探针所能达到的差值绝对值最大为
+$$
+  2\max(r,r^{b_\star})|\cos\phi-\cos\psi|H(L/m)^m,
+  \qquad b_\star=2\lfloor (m-1)/2\rfloor+1 .
+$$
+若余数重复，所有带有相位差的项都消失。若余数互异，环形间隔之和为 $L$。任一间隔达到 $w$，乘积即为零。各间隔均在 $(0,w)$ 内时，由凹性得乘积至多为 $H(L/m)^m$。当 $r\le1$ 时，未平移的等距探针取得最大值。当 $r\ge1$ 时，取相同余数，并将奇数下标的探针平移 $-L$，下标从零起算。这使相邻边都落入侧带，首尾的闭合边恰在 $m$ 为奇数时落入侧带。故本例 $r=1/4$ 时，在整条实轴上可取得的四点读数差仍以 $H(7/16)^4/2$ 为最大值。行列式结论使用所述滞后轮廓，解释为点过程相关仍需满足占据条件。 [冻结的全实轴最优定理](https://github.com/the-omega-institute/trureturing/blob/0b59a634d630ca6276e5e1faf548bde69ce600c2/D5/S3/Analytic/MomentMinors/ThreeBandProbeLifts.lean#L492)
 
 **紧支撑时的误差界（NUM）。** 先在 $|p|\le R_N=128N(N+1)$ 截断，再分别归一化和中心化。对 $|p|\ge R_N$，$\widehat u$ 的前 $N$ 个均匀卷积因子各至多为 $1/6$，故可逐带求和控制截去的质量和二阶矩。前者控制 Gram 矩阵元，二者通过合拢公式控制 $D$，并约束中心化引起的相位变化。取 $N=48$（$R_N=301056$），有理误差界给出所有探针组的二、三点读数之差小于 $10^{-20}$，所有滞后处的 $D$ 之差小于 $10^{-10}$，而两条中心化的核在 $L$ 处仍相差超过 $1/4$。令 $N$ 增大，三个输入差界趋于零，相干差保持正下界。因此，只要求每个占据各自紧支撑，不能得到随输入误差一起趋零的统一反演误差界。这是人为选取的占据模型。蒙哥马利极限的近原点标尺仍由第三章的零点配对统计给出。 [第三章的占据集模型](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [三带构造、尾界与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
@@ -817,7 +820,7 @@ if __name__ == "__main__":
 
 ## 登记高度箱的功率读数与素数 2 附近的相位读数 {#ou-registered-height-four-shutters-details}
 
-直达与折行路径的端点份额相同。用上升和下降的权重分别标定两路后，登记高度箱的四个功率读数可在给定误差范围内分开两路；素数 $2$ 附近的半整数相位另给一种读法。[四道快门及半整数频移的推导](appendix-g-octant-path-clock-readouts.md#ou-octant-registered-height-prime-phase)
+直达与折行路径的端点份额相同。用上升和下降的权重分别标定两路后，登记高度箱的四个功率读数可在给定误差范围内分开两路；在素数 $2$ 附近增加半整数频移标签 $j=1/2$，可再读取该档的相位。[三道快门的四次功率读数与半档频移的相位](appendix-g-octant-path-clock-readouts.md#ou-octant-registered-height-prime-phase)
 
 ## 移窗后的配对零点、单素数项与全谱误差
 
