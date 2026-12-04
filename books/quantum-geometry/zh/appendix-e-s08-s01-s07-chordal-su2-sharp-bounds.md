@@ -182,7 +182,7 @@ $$
 
 第一段由 $\cos V>k_0+.00021$ 得 $k\ge k_0-\epsilon$，第二段由余弦的 $1$-Lipschitz 性得到同一条件。两个起点分别有 $\cos(CU)<.002405$、$\cos(CV)<.00186$。在每段内，只要 $CE\le\pi/2$，余弦单调性就给出 $\arccos m\le CE$，而 $CE>\pi/2$ 时该不等式由 $m>0$ 即得。对于 $E\ge b+.00063$，每次可取垂直于至多三个候选中心的单位向量，使半径至多为 $\pi/2$。最后的接缝由 $C(.00063)>(2-C)(22/7)/4>(2-C)b$ 保证。
 
-两组分隔三角形参数的有限数值条件可用 Python 3 复算，包括泰勒上下界、缺陷区间衔接、零投影排除和七行旋转不等式。所有判定均采用精确分数，打印的十进制裕量便于阅读。[核验脚本](../replay/chordal-separator-bound.py)
+两组分隔三角形参数的有限数值条件可用 Python 3 复算，包括泰勒上下界、缺陷区间衔接、零投影排除和七行旋转不等式。所有判定均采用精确分数，打印的十进制裕量便于阅读。[核验脚本](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/chordal-separator-bound.py)
 
 ::: {.theorem #thm-appe-chordal-su2-clique-five title="团大小至多为五的闭半球重构界" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ChordalSU2SharpBounds.SimpleGraph.IsChordal.exists_cliqueFive_su2_gain_potential_half_pi"}
 设 $V$ 为有限类型，$G$ 为 $V$ 上的简单弦图，$g:V\times V\to U$ 在 $G$ 上反对称。若每个在 $G$ 中成团的有限顶点集至多有 $5$ 个元素，则存在势 $p:V\to U$，在 $G$ 上以误差至多 $\pi/2$ 拟合 $g$。

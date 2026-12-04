@@ -48,8 +48,8 @@ The certified real analytic branch near direct transport in each mounting projec
 The finite rational transports with curve fibres can also be located. A common factor of positive $s$ degree in a fixed $\tau$ fibre forces its Sylvester determinant in $s$ to vanish identically in $t$. Evaluate at two rational $t$ values retaining the elimination degrees, and take the gcd of the two univariate resultants in $\tau$. Exchange $t$ and $s$ to cover factors depending only on $t$. The rational candidates in the four mountings, in order, are $(-5499/1141,1141/5499)$, $(-7/23,23/7)$, $(-218/97,97/218)$ and $(-138/247,247/138)$. Specializing at these transports gives common factors of bidegree $(2,2)$ after removing factors supported on the forbidden denominators. These terminal lines come from reflected reversal, where the Cassels obstructions exclude a rational first arm. At every other rational transport the admissible first-angle fibre is finite. Rational points over varying transport remain open.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-dimension.py
-python3 books/omega-unification/replay/waist-four-four-rational-fibres.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-dimension.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-rational-fibres.py
 ~~~
 
 ## Rational matched routes at arbitrarily small lengths {#ou-waist-rational-matched-small}
@@ -185,10 +185,10 @@ Completing the square gives the cubic $Y_E^2=X_E^3+c_1X_E^2+(b_1d_1-4q_0^2a_1)X_
 
 Translates of even multiples now give positive $t$ arbitrarily close to zero on the comparison branch. For every $n$, choose $\gamma$ sufficiently small and positive that the three legs are acute and $\gamma<\beta$. Mount the one-turn joint as the reflection of $B$ in the plane of $A,C$ in the limit $\gamma\to0$. This joint tends to $X_0=bC+U$ with $U=B\times C$, and $[A,B,X_0]>0$ ensures different initial planes. If an acute comparison joint lay in the terminal plane $\operatorname{span}(C,U)$, the right-angle condition in that plane would force it to be parallel to $D$ or to the projection of $A$ onto the plane. The nonzero terminal leg excludes the first. The second gives $X_0$ since the projection is $aX_0$. Its final angle would be $\beta-\gamma$, giving too little total length. Hence both end planes differ. By choosing $\gamma$ sufficiently small relative to each $\beta$, one may also make the signed relative reading asymptotic to $\beta^2$ and the total physical length asymptotic to $2r_0\beta$. This follows from the two reflected right triangles at the limit and $\tau=a(1-b)/(1+a)\sim\beta^2/4$.
 
-Run the exact rational replay from the repository root.
+Run the exact rational replay from the experiment repository root.
 
 ```sh
-python3 books/omega-unification/replay/waist-equal-length-closure.py
+python3 experiments/ch39-omega-research/replay/waist-equal-length-closure.py
 ```
 
 ### Strict spin separation over the entire acute matching branch {#ou-waist-pinned-full-spin-separation}
@@ -255,5 +255,5 @@ This is Chebotarev in the product group. For each prime in this set, a first-con
 Put $\delta=D_{48}/48!$. Among positive integers at most $X$, only $O(X/(\log X)^\delta)$ can occur as reduced transport denominators. To see this, let $f(n)$ indicate that $n$ avoids all the forbidden primes given by $B$. The function is completely multiplicative. The identity $\log n=\sum_{p^k\mid n}\log p$ and the Chebyshev bound give $\sum_{n\le X}f(n)\log n\ll X\sum_{m\le X}f(m)/m$. The last sum is at most $\prod_{p\le X,\, f(p)=1}(1-1/p)^{-1}\ll (\log X)^{1-\delta}$ by partial summation of the prime counts for this fixed Chebotarev set and ordinary Mertens. Splitting off $n\le\sqrt X$ gives the bound. Thus the number of height-$X$ rational transports eligible under just this boundary test is $O(X^2/(\log X)^\delta)$.
 
 ~~~sh
-python3 books/omega-unification/replay/waist-four-four-boundary-density.py
+python3 experiments/ch39-omega-research/replay/waist-four-four-boundary-density.py
 ~~~

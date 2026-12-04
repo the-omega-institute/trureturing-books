@@ -235,10 +235,10 @@ For example, use $t_1=1/4,t_2=1/2$, giving $x_1/x_2=3/4$. Implement each slot wi
 
 At half duty and $k=5$, the minimum is $48$ slots. The divisibility condition leaves $8,16,24,32,40$ below $48$. For each candidate the exact computation splits the indices into halves and represents a subset by its six integer power sums. Enumerate and sort all right-half sums, then check each left-half subset for the required complement. There are no matches at any of the five lengths. For $48$ slots use positive centered indices $1,3,\ldots,47$ and activate $\{1,3,9,11,13,19,31,33,37,39,41,43\}$ and their negative reflections. Symmetry cancels the odd moments. The selected positive-side sums of degrees zero, two, and four are $12,9212,12721772$, exactly half the full positive-side sums.
 
-Replay the integer exclusions and witness from the repository root.
+Replay the integer exclusions and witness from the experiment repository root.
 
 ```sh
-c++ -std=c++20 -O2 books/omega-unification/replay/half-duty-five-moment-certificate.cpp -o /tmp/half-duty-five-moment
+c++ -std=c++20 -O2 experiments/ch39-omega-research/replay/half-duty-five-moment-certificate.cpp -o /tmp/half-duty-five-moment
 /tmp/half-duty-five-moment
 ```
 

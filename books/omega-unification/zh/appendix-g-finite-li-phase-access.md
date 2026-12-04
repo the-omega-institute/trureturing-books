@@ -1,6 +1,8 @@
 # 有限李系数估计与相位访问
 
-沿用原持续零点条目分布，让每批原生双弧实验共用同一个带符号条目，在下述有限谐波制备条件下，固定阶李系数可以由有界评分估计。有限谐波展开精确消去原出现律的逆平方权重；有限份相位态提供衰减谐波，评分补偿该衰减。下面先给出固定探测器与完整均值证明，再算明副本、查询及评分费用，最后定位精确原生相位仍需满足的制备条件。数学推导标为 `ARGUED`，实验制备与读出保留 `MODEL` 身份。
+固定阶李系数可以在完整原持续零点条目分布下，由有界原生辨路评分估计。有限 Fejér 恒等式精确消去逆平方出现权重；纯相位副本给出精确衰减谐波，每个固定 $0<v<1$ 可见度所需副本数为谐波阶的二次阶。对未知但有已知正下界的混合半径，有限设置的局部测量则给一致近似：谐波误差 $\epsilon$ 与相位误差 $\delta_\phi$ 产生至多 $(S_n\epsilon+L_n\delta_\phi)/(2A)$ 的李均值偏差。下文给出效应、实际矩与独立完整批次的有限 RMS 保证，保留所有正负条目、重数及事后评分记录。
+
+固定原生 $30^3$ 环怎样提供输入？明定的全分支受控投影模型在同一路径上给有限混合副本，分离模长与辐角后，在固定半径下界上每份相位误差 $\delta_\phi$ 的充分调用数为 $O(\delta_\phi^{-2})$。原有近纯坐标证书及其三次调用预算仍有效。另一条路线若另有保留共同参考的完整水平四元数载体，则任意圆周目标的角误差小于 $\varepsilon/2$，所需环数小于 $672/\varepsilon$，再用两个固定原生地址转换到相位态。两种制备的[完整证明与来源边界](appendix-g-fixed-loop-phase-production.md)单列成同一专题；原始端点、单个霍普夫射线、普通 READ 与经典 WRITE 各自保留其实际权限。数学推导标为 `ARGUED`，实际制备、参考与读出保留 `MODEL` 身份。
 
 ## 李系数与原生辨路亏额
 
@@ -169,7 +171,7 @@ $$
 
 **实际 RH 支撑为何足够？** 正纵标给出 $\theta_\gamma=2\arctan(1/(2\gamma))$。黎曼—冯·曼戈尔特计数保证正零点高度无界；解析零点在紧集内孤立且重数有限，故存在无穷多个不同高度，给出趋于零的不同相位。每个原条目都有 $p_o>0$，所以原分布下几乎处处的逐条目恒等式在每个条目成立。若有限 Laurent 多项式在这些 $z_o=e^{i\theta_o}$ 上消失，乘以足够高次的 $z$ 就得到有无穷多个不同根的普通多项式，因此它恒为零。后面在 $0$ 和 $\pi/j$ 检验固定效应的公式，由这个代数延拓支持，并未把这些测试角当作实际可制备的零点相位。
 
-任一 $N$ 副本有限仪器的事件都可拉回为输入上的效应 $0\le E\le I$。归一化对称重量态 $|D_k\rangle$ 将输入写为
+任一 $N$ 副本有限仪器的事件都可拉回为输入上的效应 $0\le E\le I$。明确取归一化 Dicke 态 $|D_k\rangle=\binom{N}{k}^{-1/2}\sum_{x\in\{0,1\}^N:|x|=k}|x\rangle$，其中 $|x|$ 为汉明重量，输入写为
 
 $$
 |\Psi_N(\theta)\rangle
@@ -217,6 +219,141 @@ $$
 $$
 
 取 $|G_\pm\rangle=(|0^j\rangle\pm|1^j\rangle)/\sqrt2$ 的两个投影作成功效应，得到未归一化概率 $2^{-j}(1\pm\cos(j\theta))$，达到这个上界。失败也保留并返回公平符号，整体效应就恢复为 $(I\pm A_j)/2$，可见度仍为 $2^{1-j}$。若最多尝试 $K$ 个新鲜 $j$ 副本块、首个成功后停止、全部失败时公平输出，则可见度为 $1-(1-2^{1-j})^K$，最多耗用 $jK$ 份；$j\ge2$ 时有限 $K$ 仍小于一。无限重试的平均副本数为 $j2^{j-1}$，最坏数目无界。一般成功率 $s(o,J)$ 会把保留样本的原联合权重 $p_ow_J$ 改为正比于 $p_ow_Js(o,J)$；即使这里成功率与条目无关，每次失败后重抽 $J$ 仍会按 $2^{1-J}$ 重加权谐波。下面的全运行评分不作这种修改。
+
+### 二次阶副本与固定可见度
+
+<a id="mirror-arc-qomega-route-quadratic-phase-copies"></a>
+
+**指数衰减是所有有限副本预算的限制吗？** `ARGUED / MODEL` 不是。仍以 $S$ 的同条目、共同参考、条件独立纯副本为唯一带相位输入，允许与相位无关的集体二值效应。对每个固定 $0<v<1$，精确符号均值 $v\cos(j\theta_o)$ 所需副本数的必要与充分阶都是 $\Theta(j^2)$。这里固定 $v$；充分常数不声称最优。机制是在对称重量空间中同时读取所有相隔 $j$ 的相干项。
+
+对整数 $N\ge j\ge1$，记 $p_k=2^{-N}\binom Nk$，在 $0\le k\le N$ 外补零。定义在整个 $N$ 比特空间上的算子
+
+$$
+\begin{aligned}
+L_{N,j}&=\sum_{k=0}^{N-j}|D_k\rangle\langle D_{k+j}|,\\
+H_{N,j}&=(L_{N,j}+L_{N,j}^\dagger)/2,\\
+\beta_{N,j}&=\sum_{k=0}^{N-j}\sqrt{p_kp_{k+j}}.
+\end{aligned}
+$$
+
+$L_{N,j}$ 在非对称补空间上为零，$L_{N,j}^\dagger L_{N,j}$ 是到 $D_j,\ldots,D_N$ 的投影，故 $\|L_{N,j}\|=1$、$\|H_{N,j}\|\le1$。直接代入 $\Psi_N$ 得 $\langle L_{N,j}\rangle=\beta_{N,j}e^{ij\theta}$。因此 $(I\pm H_{N,j})/2$ 是全空间上和为 $I$ 的正效应，输出符号的均值精确为 $\beta_{N,j}\cos(j\theta)$，没有其他谐波；补空间返回公平符号。效应的正平方根就是有限仪器的 Kraus 算子，每次运行均保留。有限和满足 $0<\beta_{N,j}<1$：正性显然，上界由两个补零单位振幅序列的 Cauchy–Schwarz 不等式给出，取等将要求有限非零支撑在非零平移下不变，不可能。
+
+这一效应属于成熟的协变相位测量框架。D’Ariano、Macchiavello 与 Perinotti，*Optimal phase estimation for qubits in mixed states*，Phys. Rev. A **72**, 042327 (2005)，[DOI:10.1103/PhysRevA.72.042327](https://doi.org/10.1103/PhysRevA.72.042327)，[原文第二节，式 (4)、(9)–(10)、(16)–(20)](https://ar5iv.labs.arxiv.org/html/quant-ph/0411133#S2) 给出协变种子 POVM 及其余弦矩。这里的纯对称空间实例可直接写成 $M(d\phi)=(|e_\phi\rangle\langle e_\phi|+P_{\rm sym}^{\perp})d\phi/(2\pi)$，其中 $|e_\phi\rangle=\sum_{k=0}^Ne^{ik\phi}|D_k\rangle$，$P_{\rm sym}^{\perp}$ 投影到非对称补空间。Fourier 正交性给 $\int M=I$ 和 $\int\cos(j\phi)M(d\phi)=H_{N,j}$。以下有限副本界及李评分推论在此证明，不从该文的渐近数值结果借界。
+
+**有限可见度界。** 令 $q_k=\sqrt{p_k}$、$q\in\ell^2(\mathbb Z)$，$U$ 为单位平移。由 $\langle q,U^jq\rangle=\beta_{N,j}$ 及伸缩和，
+
+$$
+2(1-\beta_{N,j})=\|q-U^jq\|^2
+\le j^2\|q-Uq\|^2=2j^2(1-\beta_{N,1}).
+$$
+
+相邻项满足 $p_{k+1}/p_k=(N-k)/(k+1)$，且 $\sqrt{ab}\ge2ab/(a+b)$。所以
+
+$$
+\begin{aligned}
+\beta_{N,1}&\ge\sum_{k=0}^{N-1}\frac{2p_kp_{k+1}}{p_k+p_{k+1}}\\
+&=\frac2{N+1}\sum_{k=0}^Np_k(N-k)=\frac N{N+1},\\
+\beta_{N,j}&\ge1-\frac{j^2}{N+1}.
+\end{aligned}
+$$
+
+末步用二项均值 $\sum kp_k=N/2$。给定已知 $0<v<1$，取 $N=\max\{j,\lceil j^2/(1-v)\rceil-1\}$，则 $\beta_{N,j}\ge v$。将 $H_{N,j}$ 乘已知数 $v/\beta_{N,j}\le1$，得到收缩 $G$，效应 $(I\pm G)/2$ 精确给出 $(1\pm v\cos(j\theta))/2$。这是保留全部运行的衰减，不是成功归一化。特别地 $N=2j^2-1$ 足以给 $v=1/2$，参数只用有限二项和与根式。
+
+**为何二次阶也是必要的？** 任意允许的二值仪器，包括固定辅助态、随机性和有限反馈，都拉回为固定自伴收缩 $B$；至多 $N$ 份的协议可补齐未用副本。前面的[实际支撑延拓](#mirror-arc-qomega-route-finite-phase-access)把逐条目精确均值延拓到所有实角。令 $K=\sum_{\ell=1}^N|1\rangle\langle1|_\ell$、$f(\theta)=\langle\Psi_N|B|\Psi_N\rangle$。条件纯乘积输入给 $\Psi_N'=iK\Psi_N$、$\langle K\rangle=N/2$ 和 $\operatorname{Var}K=N/4$。微分后减去两个标量均值，Cauchy–Schwarz 给
+
+$$
+|f'(\theta)|\le2\|(K-N/2)\Psi_N\|\,\|(B-f)\Psi_N\|
+\le\sqrt N\sqrt{1-f(\theta)^2}.
+$$
+
+这里用 $B^2\le I$。在 $\theta=\pi/(2j)$，精确的 $f=v\cos(j\theta)$ 有 $f=0$、$|f'|=vj$，故 $N\ge v^2j^2$；还须满足已证的次数界 $N\ge j$。这些是对全部允许集体效应的下界，依赖纯独立输入，而非重复相位门或额外带相位纠缠输入。连同充分构造即得固定 $0<v<1$ 的二次阶结论。
+
+$v=0$ 可不用副本返回公平符号，$|v|>1$ 违反二值概率，负可见度可反号。$j=1$ 仍可一份测 $X$ 得 $v=1$；$j\ge2$ 的有限全可见度障碍仍成立。$N=j$ 时此处 $H_{j,j}=A_j/2$、$\beta_{j,j}=2^{-j}$，不替代原来达到 $2^{1-j}$ 的最少副本最优算子。固定 $j$ 令 $N\to\infty$ 时 $\beta_{N,j}\to1$，并不产生有限全可见度仪器。精确纯相位源与精确集体效应实现是两项独立的 `MODEL` 输入；对称空间的有限矩阵不提供原生编译、门数、总运行时间或硬件加速。
+
+### 未知混合半径上的一致有限读数
+
+<a id="mirror-arc-qomega-route-mixed-radius-effect"></a>
+
+**半径固定地远离零，却不知道它是多少，还能读取高阶相位吗？** `ARGUED / MODEL` 可以一致近似。给定已知有理下界 $0<r_*<1$、整数 $j\ge1$ 和有理 $0<\epsilon_j<1$，下述有限效应只接收同一条目、共同参考下的条件张量副本
+
+$$
+\rho(r,\phi)^{\otimes N_j},\qquad
+\rho(r,\phi)=\frac{I+r\cos\phi\,X+r\sin\phi\,Y}{2},\qquad r_*\le r\le1.
+$$
+
+它不读取条目、真实半径、相位或生产者的选择记录，不获授未知相位门或额外带相位辅助态。每次均返回并保留一个符号，其精确均值为 $h_j(r)\cos(j\phi)$，其中 $1-\epsilon_j\le h_j(r)\le1$。评分不除以未知的 $h_j(r)$；有限误差保留为偏差。已知实数正下界的副本接口可先提供一个不大于它的认证有理正下界。
+
+**为何不能要求半径无关的精确非零可见度？** 有限仪器的事件拉回为 $0\le E\le I$，符号拉回为收缩 $B=2E-I$；至多 $N$ 份的分支可补齐未使用副本。对二进串 $a,b$，直接乘矩阵得
+
+$$
+\langle a|\rho(r,\phi)^{\otimes N}|b\rangle
+=2^{-N}r^{d(a,b)}e^{i(|a|-|b|)\phi},\qquad
+c_k(r)=r^{|k|}P_k(r^2).
+$$
+
+这里 $d(a,b)$ 为汉明距离，$c_k$ 是均值的第 $k$ 个 Fourier 系数，$|k|\le N$，且 $\deg P_k\le\lfloor(N-|k|)/2\rfloor$；理由是 $d(a,b)\ge||a|-|b||$ 且差为偶数。若均值在半径的非退化区间上对所有相位均与半径无关，每个 $c_k$ 都在区间上为常数，多项式恒等性使它处处为常数；$k\ne0$ 时在 $r=0$ 的值为零。因此这样的均值只能是相位常数，精确的 $v\cos(j\phi)$ 必有 $v=0$。若对区间中每个半径都要求在全部实际零点相位成立，前面的实际支撑延拓仍适用；每个相位只配一个未知半径的曲线不在此结论内。
+
+单个已知 $r>0$ 时，原来的 $A_j$ 均值为 $2^{1-j}r^j\cos(j\phi)$，所以非零精确可见度仍可用。$N<j$ 没有非零精确第 $j$ 模；$0\le r<1$ 时输入满秩，概率一迫使 $E=I$，不能在另一相位给概率零，故有限全可见度不可能。纯态的 $j\ge2$ 障碍及 $j=1$ 例外已在上节证明。$N=0$ 只能给常数；包含零半径或半径可趋零时，连续性使一致逼近 $\cos(j\phi)$ 的误差不能小于一，公平符号达到一。$j=0$ 为常数，$v=0$ 无需副本，负可见度可反号；单点承诺 $r_*=1$ 回到纯态接口。
+
+**有限设置如何只留下所需谐波？** 置
+
+$$
+k_j=\left\lceil\frac{4j^2}{r_*^2\epsilon_j}\right\rceil,
+\quad N_j=2k_j,\quad
+Q_j=\min\{2^q:2^q>N_j+j\},\quad \alpha_\ell=2\pi\ell/Q_j.
+$$
+
+均匀抽 $0\le\ell<Q_j$。前 $k_j$ 份测 $X_\alpha=\cos\alpha X+\sin\alpha Y$，后 $k_j$ 份测 $Y_\alpha=-\sin\alpha X+\cos\alpha Y$。两组正号计数为 $a,b$ 时，定义
+
+$$
+\begin{aligned}
+W_{ab}&=(2a-k_j+i(2b-k_j))/k_j,\\
+u(w)&=w/|w|\ (w\ne0),\qquad u(0)=1,\\
+b_{\ell ab}&=\operatorname{Re}[e^{ij\alpha_\ell}u(W_{ab})^j],\qquad
+q_{\ell ab}=(1+b_{\ell ab})/2.
+\end{aligned}
+$$
+
+按已知概率 $q_{\ell ab}$ 返回正号。零估计也保留，用 $(1+\cos(j\alpha_\ell))/2$，不凭它推断真实相位。令 $\Pi_{\alpha,a,b}$ 为对应计数的局部张量本征投影之和；对固定 $\alpha$ 它们正交且和为 $I$。因 $|b_{\ell ab}|\le1$，
+
+$$
+E_+=Q_j^{-1}\sum_{\ell,a,b}q_{\ell ab}\Pi_{\alpha_\ell,a,b},
+\qquad E_-=I-E_+,\qquad B_j^{\rm mix}=2E_+-I
+$$
+
+是合法固定二值效应和自伴收缩；其正平方根也给出保留全部运行的有限仪器。
+
+在未旋转坐标中令 $F(r,\psi)=\mathbb E_{r,\psi}u(W)^j$。计数概率是参数 $(1+r\cos\psi)/2$、$(1+r\sin\psi)/2$ 的两个二项概率之积，故 $F=\sum_{d=-N_j}^{N_j}c_d(r)e^{id\psi}$。反射 $\psi\mapsto-\psi$ 将 $b$ 换成 $k_j-b$，使 $W,u(W)^j$ 共轭，零处的实约定也如此。因此 $F(r,-\psi)=\overline{F(r,\psi)}$，逐系数比较给 $c_d(r)$ 为实数。有限旋转平均为
+
+$$
+\frac1{Q_j}\sum_{\ell=0}^{Q_j-1}e^{ij\alpha_\ell}F(r,\phi-\alpha_\ell)
+=c_j(r)e^{ij\phi}=:h_j(r)e^{ij\phi}.
+$$
+
+几何和只保留 $Q_j\mid(j-d)$ 的项；因 $|j-d|\le N_j+j<Q_j$，恰剩 $d=j$。取实部即得精确的单谐波均值。$h_j(r)=r^jP(r^2)$ 是实多项式，$h_j(0)=0$；没有从非线性角度估计的“无偏性”作推断。
+
+**一致误差界。** 对 $v=e^{i\psi}$，条件乘积律给
+
+$$
+\mathbb EW=rv,\qquad \mathbb E|W-rv|^2=(2-r^2)/k_j.
+$$
+
+三角不等式及反三角不等式给 $|u(w)-v|\le2|w-rv|/r$；$w=0$ 时右边为二，仍成立。两个单位数的幂差至多为其差的 $j$ 倍，故
+
+$$
+0\le1-\operatorname{Re}[\overline v^ju(w)^j]
+=\tfrac12|u(w)^j-v^j|^2
+\le\frac{2j^2|w-rv|^2}{r^2}.
+$$
+
+先求期望，再对 $\psi=\phi-\alpha_\ell$ 平均，左侧恰为 $1-h_j(r)$。于是
+
+$$
+0\le1-h_j(r)\le\frac{2j^2(2-r^2)}{k_jr^2}
+\le\frac{4j^2}{k_jr_*^2}\le\epsilon_j.
+$$
+
+相位上的最大误差恰为 $1-h_j(r)$，在 $j\phi\in\pi\mathbb Z$ 达到。$r<1$ 时 $h_j(r)<1$；纯态 $j\ge2$ 亦严格小于一，由全可见度障碍得出。零误差不由将 $\epsilon_j=0$ 代入得到。这里的有限 Fourier 平均证明的是乘积输入均值，不宣称任意输入上的连续协变仪器；框架归属仍为上节所引的协变相位估计，未知半径的一致常数由本段自行证明。
 
 ## 衰减补偿与资源费用
 
@@ -270,6 +407,54 @@ $$
 
 当 $m>0$，上述条件目标的最高非零谐波恰为 $m$。若唯一带相位输入是 $N$ 份 $S$ 副本，任何有界、条目无关的处理和评分的条件均值次数至多为 $N$；实际支撑延拓遂迫使 $N\ge m$。局部构造达到这个最坏副本数下界。这里要求每个条目的条件恒等式，不是容许预先把未知总体答案写成常数的无条件估计问题。若另行提供 $M$ 批相互独立的完整运行，平均评分方差至多为 $r_v^2/M$；估计 $\lambda_n$ 时仅在 $t\ge2$ 除以 $g_t$。这不是时间平均断言，也未给出相位源制备的物理耗时。
 
+**二次副本预算下的多项式评分。** 先设 $I_n\ne\varnothing$、$t\ge2$。将新效应接入同一个消费者时，先复用已足够的一、二阶局部读法。只在活动集上使用下表；$\mathcal B_j$ 表示符号的自伴收缩。
+
+| 阶 $j$ | 相位副本 $N_j$ | 可见度 $v_j$ | $\mathcal B_j$ |
+| --- | --- | --- | --- |
+| $1$ | $1$ | $1$ | 泡利 $X$ |
+| $2$ | $2$ | $1/2$ | 已有局部 $A_2$ |
+| $j\ge3$ | $2j^2-1$ | $1/2$ | $H_{N_j,j}/(2\beta_{N_j,j})$ |
+
+于是取 $T=T_v=2S_n-|a_1|$、$w_j=|a_j|/(v_jT)$，并将同一评分记为 $X_{\rm h}=X_v$、$r=T/(4A)$。仍保留全部带符号解析条目和重数、原律 $p_o$ 与同一持续标记；所有 $N_J$ 份在隐藏旋子之前供应。沿用上述一次共享切向、独立共享旋子、等先验路线、固定探测器、标签、公平平局及猜测后评分。由 $Tw_jv_j=|a_j|$，刚证明的条件均值与真实端点公式直接给
+
+$$
+\begin{aligned}
+\mathbb E[X_{\rm h}\mid o]&=g_td_n(o)/p_o,\\
+X_{\rm h}&\in\{c-r,c+r\},\qquad r\le S_n/(2A),\\
+\operatorname{Var}X_{\rm h}&=r^2-(g_t\lambda_n-c)^2\le r^2,\\
+\mathbb EX_{\rm h}^2&=r^2+2cg_t\lambda_n-c^2.
+\end{aligned}
+$$
+
+两个端点均发生，方差上界取等恰在均值为 $c$；条件方差用同式中的条件均值。有限原质量仍给 $g_t[a_0m_R+\sum_ja_j\bar C_{j,R}]/(2A)$。下节的原分布极限证明使用前述壳层估计，以此 $r$ 原样适用，故完整均值是 $g_t\lambda_n$，不截尾或重归一化。这里的半径为 $O(n^2/A)$、方差上界为 $O(n^4/A^2)$，固定 $b,A,t$。
+
+设 $m=\max I_n$。每批消耗选中行的 $N_J$ 份，最坏数为 $1$（$m=1$）、$2$（$m=2$）或 $2m^2-1$（$m\ge3$）；平均数精确为 $\sum_jw_jN_j$。令 $H_n=\sum_jj^2|a_j|=n^2(n^2-1)/6+2n^2|\delta|$，其有限和推导见[有理记录表](#mirror-arc-qomega-route-rational-record-table)，则平均数至多 $4H_n/T$，因为每行 $N_j/v_j\le4j^2$。三阶起每批还需一次跨 $N_J$ 份的集体二值效应，一、二阶保留局部测量；另有 $t$ 份原生辨路探针。矩阵有 $N_J+1$ 个对称重量层，不给出集体处理耗时或源制备费用。$M\ge1$ 批另行提供的独立完整运行，其平均评分除以 $g_t$ 后方差至多 $T^2/(16A^2g_t^2M)$；这不从批内副本独立性推出，也不是时间平均断言。表中数目是充分预算，不是最优常数。
+
+**新效应的实际制备误差。** 固定原抽样器、抽签和评分表，以 $\mathbb E_p$ 表示按完整原律平均。令实际 $N_j$ 比特态为 $\rho_{o,j}$，并认证 $D(\rho_{o,j},\tau_{\theta_o}^{\otimes N_j})\le\Gamma_j(o)\le1$，其中 $\tau_\theta=|\psi(\theta)\rangle\langle\psi(\theta)|$、$D=\|\cdot\|_1/2$。本表的 $\|\mathcal B_j\|\le1$ 直接给 $|\operatorname{Tr}(\mathcal B_j\rho_{o,j})-v_jC_j(o)|\le2\Gamma_j(o)$。令实际符号均值为 $s_j(o)$，其相对 $\operatorname{Tr}(\mathcal B_j\rho_{o,j})$ 的实施误差至多 $\nu_j(o)$；令实际原生正确率为 $q_j(o)$，并认证 $|q_j(o)-(1/2+g_ts_j(o))|\le\xi_j(o)$。定义 $\Delta_j(o)=s_j(o)-v_jC_j(o)+[q_j(o)-(1/2+g_ts_j(o))]/g_t$，则
+
+$$
+\begin{aligned}
+|\Delta_j(o)|&\le2\Gamma_j(o)+\nu_j(o)+\xi_j(o)/g_t,\\
+\mu_o:=\mathbb E[X_{\rm h}^{\rm act}\mid o]
+&=\frac{g_t}{2A}\left(a_0+\sum_ja_j[C_j(o)+\Delta_j(o)/v_j]\right),\\
+\left|\mathbb EX_{\rm h}^{\rm act}/g_t-\lambda_n\right|
+&\le\frac1{2A}\sum_j\frac{|a_j|}{v_j}\mathbb E_p[2\Gamma_j+\nu_j+\xi_j/g_t].
+\end{aligned}
+$$
+
+这是评分的线性响应与迹对偶性的新证明，未借用局部奇偶读法的乘积坐标消去。对真正的条件乘积输入，取 $N=N_j$，逐因子相减给
+
+$$
+\bigotimes_{\ell=1}^N\rho_\ell-\tau^{\otimes N}
+=\sum_{\ell=1}^N\left(\bigotimes_{k<\ell}\rho_k\right)\otimes(\rho_\ell-\tau)\otimes\tau^{\otimes(N-\ell)}.
+$$
+
+密度态迹范数为一，故单份距离 $\eta_\ell$ 允许取联合证书 $\Gamma_j\le\min(1,\sum_{\ell=1}^{N_j}\eta_\ell)$。若均至多 $\eta$ 且读出理想，李偏差至多 $\eta\sum_j|a_j|N_j/(Av_j)\le4H_n\eta/A$。条件于共同经典校准变量后的逐分支乘积证书也可先条件化再平均。
+
+任意相关输入须用联合证书；近似边缘不能当作乘积。具体地，令 $f_\ell=1-\operatorname{Tr}(\tau\rho_\ell)$，可交换目标投影给 $I-\tau^{\otimes N}\le\sum_\ell(I-\tau)_\ell$，再由[纯目标距离证明](#mirror-arc-qomega-route-correlated-precision)可取联合证书 $\Gamma_j\le\sqrt{\min(1,\sum_\ell f_\ell)}$。这条平方根界适用于任意 $N_j$，不是线性乘积界。单份边缘距离 $\eta_\ell$ 通过效应 $I-\tau$ 给 $f_\ell\le\eta_\ell$，证书仍须条件于同一 $o,j$。
+
+令实际完整均值为 $\mu$。只要 $U$ 仍二值，指定评分逐次满足 $(X_{\rm h}^{\rm act}-c)^2=r^2$，所以实际方差为 $r^2-(\mu-c)^2$、二阶矩为 $r^2+2c\mu-c^2$；条件式用 $\mu_o$。理想原生仿射读出下，即便输入有误，两个端点仍发生；任意额外原生故障可使某端点不出现，但不改变矩恒等式。有限质量均值由上述 $\mu_o$ 乘原 $p_o$ 求和，常数始终为 $a_0m_R$，误差为同权重的 $\Delta_j/v_j$ 和。$|X_{\rm h}^{\rm act}|\le c+r$ 仍给遗漏矩界。固定参数和评分表，让有界的 $\Gamma_j,\nu_j,\xi_j$ 在每个条目趋零，支配收敛给理想完整均值，再由矩恒等式给二阶矩与方差收敛。空活动集用下节的常数且无需副本；$t=1$ 用零评分，不除以 $g_1$。这些证书不修正被改变的抽样律或记录。
+
 ## 重复查询与原分布极限
 
 **重复相位门的替代费用。** 在 $Q$ 中先制备 $|+\rangle$，对同一比特调用 $V(\theta)$ 共 $j$ 次，再测 $X$，得到全可见度 $\cos(j\theta)$。每次查询的密度矩阵共轭至多增加一阶 Fourier 次数；与相位无关的信道、测量和经典分支求和保持次数界。因此最坏 $q$ 次调用的有界输出次数至多为 $q$，实际支撑延拓给 $q\ge j$，对条件李目标则给 $q\ge m$。构造分别达到这两个界。取 $v_j=1$ 即恢复 $T_v=S_n$ 的原评分，只需最多 $m$ 次查询和 $t$ 份探针。$V$ 的 $\mathrm{SU}(2)$ 代表 $e^{-i\theta Z/2}$ 只差整体相位，普通非受控调用不受影响；相干控制时的相对相位需要另外规定接口。副本源与重复查询源是分别声明的资源。
@@ -283,6 +468,334 @@ $$
 $$
 
 前段壳层证明给 $\epsilon_R=O(\log(2+R)/R)$，李尾和为 $O_n(\log(2+R)/R)$。用 $|X_v|\le c+r_v$ 控制遗漏一阶、二阶矩，分别至多为 $(c+r_v)\epsilon_R$、$(c+r_v)^2\epsilon_R$，便得到完整均值和方差，常数项始终是 $a_0m_R$。截断只用于证明，不改变采样律。$n=1,b=1/2$ 时活动集为空，直接取 $X_v=g_t/(2A)$，无需相位输入；$t=1$ 时取零评分，不除以 $g_1$。活动系数的 $v_j=0$ 不能在本抽签中求逆；只略去真正为零的系数。有限条目若 $d_n(o)=0$，仅条件均值为零；相位 $\theta=0$ 则是高处的聚点，不是有限条目，此处连续延拓的 $d_n/p$ 为 $n^2/(2A)$。
+
+## 制备精度与完整原分布
+
+<a id="mirror-arc-qomega-route-preparation-precision"></a>
+
+**相位副本稍有误差时，李均值会付出指数代价吗？** `MODEL / ARGUED` 对条件乘积制备，误差在局部奇偶读数中与信号一同衰减，因此补偿后的均值误差有显式多项式系数。实际评分半径仍为 $T_n/(4A)$。本节固定 $n,b,t,A$，取 $t\ge2$，沿用全部带符号解析条目、重数、原律 $p_o$ 和批内持续标记 $O$。仍用同一个固定探测器、标签、公平平局、等路线先验，以及整批共享的一次切向选择和一枚独立均匀八卦旋子；真实路线和 $J$ 只在猜测后评分。
+
+以下含谐波抽签的公式先设 $I_n\ne\varnothing$，空集情形在本单元末尾给出。对每个 $o,J=j$，在隐藏旋子之前提供条件乘积态
+
+$$
+\begin{aligned}
+\rho_{o,j}&=\bigotimes_{\ell=1}^j\rho_{o,j,\ell},\\
+z_{o,j,\ell}&=\operatorname{Tr}(\rho_{o,j,\ell}X)
+ +i\operatorname{Tr}(\rho_{o,j,\ell}Y),\qquad |z_{o,j,\ell}|\le1,\\
+|z_{o,j,\ell}-e^{i\theta_o}|&\le\varepsilon_{o,j,\ell},\qquad
+h_j(o)=\operatorname{Re}\prod_{\ell=1}^jz_{o,j,\ell},\qquad
+e_j(o)=\min\left(2,\sum_{\ell=1}^j\varepsilon_{o,j,\ell}\right).
+\end{aligned}
+$$
+
+$X,Y$ 是实际共同标定的正交泡利轴；各因子可混合、可不相同，第三个布洛赫分量不受额外限制。误差上界非负，针对实际发出的态。这里的联合条件乘积律比每份态的平均标定更强。
+
+前述偶子集局部读法在每个泡利串上的均值可因式分解。对全部 $2^{j-1}$ 个偶子集平均，正好取出 $\prod_\ell(x_\ell+i y_\ell)$ 的实部，故所返回的实际符号满足
+
+$$
+\mathbb E[B_j\mid o,j]=v_jh_j(o),\qquad v_j=2^{1-j}.
+$$
+
+令 $u_o=e^{i\theta_o}$。逐项替换因子给出恒等式
+
+$$
+\prod_{\ell=1}^jz_{o,j,\ell}-u_o^j
+=\sum_{\ell=1}^j(z_{o,j,\ell}-u_o)
+ \left(\prod_{k<\ell}z_{o,j,k}\right)u_o^{j-\ell}.
+$$
+
+其余因子的模均不超过一，且两端乘积的模也不超过一，遂有 $|h_j(o)-C_j(o)|\le e_j(o)$。在原有补偿评分中取 $v_j=2^{1-j}$、$T_v=T_n$，将实际评分记作 $X_{\rm p}$，其条件均值 $\mu_o$ 为
+
+$$
+\begin{aligned}
+X_{\rm p}&=c+\frac{T_n\operatorname{sgn}(a_J)}{2A}(U-1/2),
+\qquad w_j=\frac{|a_j|}{v_jT_n},\\
+\mu_o&=\frac{g_t}{2A}\left(a_0+\sum_{j\in I_n}a_jh_j(o)\right)\\
+&=\frac{g_td_n(o)}{p_o}
+ +\frac{g_t}{2A}\sum_{j\in I_n}a_j[h_j(o)-C_j(o)],\\
+\left|\frac{\mathbb EX_{\rm p}}{g_t}-\lambda_n\right|
+&\le\frac1{2A}\sum_{j\in I_n}|a_j|\mathbb E_p e_j(O).
+\end{aligned}
+$$
+
+下标 $p$ 表示按完整原律平均。这里 $w_jv_jT_n=|a_j|$ 同时消去信号和结构化制备误差的可见度。若每份坐标误差至多 $\varepsilon$，则
+
+$$
+\begin{aligned}
+L_n&=\sum_{j\in I_n}j|a_j|
+ =\frac{n(n^2-1)}3+2n|\delta|,\\
+\left|\frac{\mathbb EX_{\rm p}}{g_t}-\lambda_n\right|
+&\le\frac1{2A}\sum_{j\in I_n}|a_j|\min(2,j\varepsilon)
+ \le\frac{L_n\varepsilon}{2A}.
+\end{aligned}
+$$
+
+系数公式由 $2\sum_{j=1}^{n-1}j(n-j)=n(n^2-1)/3$ 加顶阶项得到。所有系数均由已知的 $n,b,A$ 决定，没有把未知 $\lambda_n$ 写入制备或评分。
+
+**有限质量和真实方差。** 令 $r_{\rm p}=T_n/(4A)$、$\mu=\mathbb EX_{\rm p}$。只要活动集非空，实际端点仍是 $c\pm r_{\rm p}$，且两者都可取：任一制备符号均值在 $[-1,1]$，所以原探测器的正确率在 $[1/2-g_t,1/2+g_t]\subset(0,1)$。于是
+
+$$
+\begin{aligned}
+\operatorname{Var}(X_{\rm p}\mid o)&=r_{\rm p}^2-(\mu_o-c)^2,\\
+\operatorname{Var}X_{\rm p}&=r_{\rm p}^2-(\mu-c)^2\le r_{\rm p}^2,\\
+\mathbb E[X_{\rm p}\mathbf1_{\{O\in\mathcal O_R\}}]
+&=\frac{g_t}{2A}\left(a_0m_R+
+ \sum_{j\in I_n}a_j\sum_{o\in\mathcal O_R}p_oh_j(o)\right).
+\end{aligned}
+$$
+
+前两式来自逐次恒等式 $(X_{\rm p}-c)^2=r_{\rm p}^2$，其中必须使用实际的、可能有偏的均值；方差上界取等恰在相应均值等于 $c$ 时。末式常数项仍为 $a_0m_R$，减去理想有限李和后，余项正是同一原权重下的 $h_j-C_j$ 误差和。因 $|X_{\rm p}|\le c+r_{\rm p}$，遗漏一阶、二阶矩分别至多为 $(c+r_{\rm p})\epsilon_R$、$(c+r_{\rm p})^2\epsilon_R$。用前面的壳层界令 $R\to\infty$，便得到完整原律的结论；截断不进入实际仪器。
+
+同样，若一族乘积制备在每个条目上有 $e_j(o)\to0$，由 $e_j\le2$ 和 $\sum_op_o=1$ 的支配收敛，完整均值趋于理想值。评分表固定时，$\mathbb EX_{\rm p}^2=r_{\rm p}^2+2c\mu-c^2$，且实际与理想方差之差至多 $2r_{\rm p}|\mu-g_t\lambda_n|$，所以二阶矩和方差也收敛。若制备只在原质量 $1-\eta$ 上满足给定精度、其余质量上仍是任意乘积态，则每个 $\mathbb E_pe_j$ 增加至多 $2\eta$，没有重新出现逆概率因子。
+
+本结论允许固定共同相位偏移：$z_\ell=e^{i(\theta_o+\Delta)}$ 仍是乘积，误差至多 $\min(2,j|\Delta|)$。若条件于共同校准变量后为乘积，且每个分支都满足所述坐标界，也可先条件化再平均。只标定平均边缘态不够。另若局部实际符号均值相对 $v_jh_j$ 有误差至多 $\nu_j(o)$，而原生正确率相对 $1/2+g_t\mathbb E[B_j\mid o,j]$ 有误差至多 $\xi_j(o)$，则归一化李均值的额外误差至多
+
+$$
+\frac1{2A}\sum_{j\in I_n}\frac{|a_j|}{v_j}
+ \mathbb E_p\left[\nu_j(O)+\frac{\xi_j(O)}{g_t}\right].
+$$
+
+这由原评分对符号均值和正确率的线性响应直接得到。任意读出、轴向或原生通道误差不能自动借用乘积坐标误差的消衰减结论。
+
+## 相关输入与单轴标定的边界
+
+<a id="mirror-arc-qomega-route-correlated-precision"></a>
+
+**只有每份边缘态接近目标，够不够？** 记 $\tau_\theta=|\psi(\theta)\rangle\langle\psi(\theta)|$，迹距离采用 $D(\rho,\sigma)=\|\rho-\sigma\|_1/2$。本节允许任意相关的 $j$ 比特联合态 $\rho_{o,j}$，$\rho_{o,j,\ell}$ 改指其单比特约化态。偶子集读法的均值仍为 $m_j(o)=\operatorname{Tr}(A_j\rho_{o,j})$：展开 $X+iY=2|0\rangle\langle1|$，其平均算子恰为前述范数一的 $A_j$。一般不能把这个期望替换成边缘坐标的乘积。
+
+若实际联合证书为 $D(\rho_{o,j},\tau_{\theta_o}^{\otimes j})\le\Gamma_j(o)$，迹对偶性给 $|m_j-v_jC_j|\le2\Gamma_j$。对同一个 $T_n$ 评分，因而有
+
+$$
+\left|\frac{\mathbb EX_{\rm p}}{g_t}-\lambda_n\right|
+\le\frac1A\sum_{j\in I_n}\frac{|a_j|}{v_j}\mathbb E_p\Gamma_j(O).
+$$
+
+这是充分的联合距离界，保留了 $1/v_j$，并非所有协议的最优费用断言。若只给边缘态，令 $f_\ell=1-\operatorname{Tr}(\tau_{\theta_o}\rho_{o,j,\ell})$。各单点投影可交换，在共同本征基中 $I-\tau_{\theta_o}^{\otimes j}\le\sum_\ell(I-\tau_{\theta_o})_\ell$，所以
+
+$$
+D(\rho_{o,j},\tau_{\theta_o}^{\otimes j})
+\le\sqrt{1-\operatorname{Tr}(\tau_{\theta_o}^{\otimes j}\rho_{o,j})}
+\le\sqrt{\min(1,\sum_\ell f_\ell)}.
+$$
+
+第一步也可直接证明：两纯态的差在其二维张成空间中对角化，距离为重叠平方亏额的平方根；将 $\rho$ 分解为纯态，再用迹范数凸性与平方根凹性即可。边缘迹距离至多 $\eta_\ell$ 时，由效应 $I-\tau$ 得 $f_\ell\le\eta_\ell$；边缘复坐标误差至多 $\varepsilon_\ell$ 时，$f_\ell=[1-\operatorname{Re}(e^{-i\theta_o}z_\ell)]/2\le\varepsilon_\ell/2$。这给出固定阶的平方根连续性；边缘恰为目标纯态时，联合态必为其张量积。
+
+**平方根误差确实会出现。** 取 $n=3,b=1/2$，则 $a_1=4,a_2=2$。保留所有原条目，在 $j=1$ 用精确输入。令 $R_*=1/[2\tan(\pi/12)]$，集合 $E=\{o:|\gamma_o|\ge R_*\}$ 上有 $|\theta_o|\le\pi/6$，故 $\cos(2\theta_o)\ge1/2$。在 $E$ 上，$j=2$ 改用
+
+$$
+\begin{aligned}
+|\Phi_o\rangle&=\sqrt{1-\alpha}|+_{\theta_o}\rangle^{\otimes2}
+ +\sqrt\alpha|-_{\theta_o}\rangle^{\otimes2},\qquad0<\alpha<1/17,\\
+|\pm_\theta\rangle&=(|0\rangle\pm e^{i\theta}|1\rangle)/\sqrt2.
+\end{aligned}
+$$
+
+在 $E$ 外保持精确乘积。两个局部向量正交，故每个边缘态为 $(1-\alpha)\tau_\theta+\alpha\tau_\theta^\perp$，迹距离为 $\alpha$、复坐标误差为 $2\alpha$。$A_2$ 在这两个乘积向量上的两个对角元和交叉元均为 $\cos(2\theta)/2$，故 $m_2=[1/2+\sqrt{\alpha(1-\alpha)}]\cos(2\theta)$。令 $K_E=\sum_Ep_o\cos(2\theta_o)\ge\Pr(E)/2>0$，实际完整均值偏移为
+
+$$
+\mathbb EX_{\rm p}-g_t\lambda_3
+=\frac{2g_tK_E}{A}\sqrt{\alpha(1-\alpha)}.
+$$
+
+若误用乘积界，右侧绝对值会被宣称至多 $4g_t\Pr(E)\alpha/A$；但 $\sqrt{\alpha(1-\alpha)}>4\alpha$，实际偏移严格更大。无穷多个不同真实高度保证 $\Pr(E)>0$。这是满足近纯边缘承诺、违反乘积前提的反例；其误差仍随 $\alpha\to0$ 消失。
+
+更弱的单轴承诺连零误差保证也不给当前局部 $X/Y$ 读法。仍取 $n=3,b=1/2$，在 $j=2$ 提供乘积 $\tau_{\theta_o}\otimes\tau_{-\theta_o}$。两份的 $X$ 正号概率均精确等于 $(1+\cos\theta_o)/2$，但 $m_2=1/2$，不是 $\cos(2\theta_o)/2$。$j=1$ 保持精确时，完整均值偏移为 $(g_t/A)\mathbb E_p[1-\cos(2\theta_O)]>0$：每个有限非零纵标的相位在 $(-\pi,\pi)\setminus\{0\}$ 内，故被积项严格为正。这里第二份的 $Y$ 分量符号错误。这个反例限定本局部读法；前述 Bernstein 转换仍能从条件独立的单轴记录合成衰减谐波，$j=1$ 也确实只需 $X$。
+
+## 固定正半径的制备、评分与完整费用
+
+<a id="mirror-arc-qomega-route-fixed-radius-score"></a>
+
+**有限混合输出怎样接到同一个李系数？** 取已证明的混合效应和[分离模长、辐角的生产者](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-radius-argument-certificate)。后者对全部原条目统一给 $r_o>r_*$、$d_{\rm ang}(\phi_o,\theta_o)<\delta_\phi$，共同网格为 $M_\phi$，选择环数 $m(o)<B_\phi$，每份调用数 $P(o)=m(o)M_\phi<Q_\phi$。副本在隐藏旋子之前到达，给定同一 $o,j$ 的理想联合输入为 $\rho(r_o,\phi_o)^{\otimes N_j}$。这不要求半径趋一。以下取 $t\ge2$，活动集非空，简记 $g=g_t$；$a_j,S_n,L_n,c$ 均沿用上文。
+
+也可保留任何已知标称表 $0<v_j\le1$：在混合读数后以概率 $v_j$ 保留符号，其余返回公平符号，再用原来的 $T_v,w_j,X_v$。理想有限符号均值为 $v_j f_j(o)$，其中 $f_j(o)=h_j(r_o)\cos(j\phi_o)$，故
+
+$$
+|f_j(o)-C_j(o)|\le\min(2,\epsilon_j+j\delta_\phi).
+$$
+
+相位项由沿最短提升弧积分余弦导数得到，跨切口亦有效。一个符号只选一次切向供全部 $t$ 份探针共享；同批继续共享一枚独立均匀八卦旋子，两路先验各半。保留原探测器、标签与公平核平局，探测器不接收 $O,J$、副本、符号、计数、选择记录或真实路线。猜测后才与保留的路线真值比较得 $U$，并用保留的 $J$ 评分。全部带符号解析条目与每个重数仍按完整 $p_o$ 抽样，批内不重抽标记，没有失败筛除或重加权。
+
+**实际联合误差与实际均值。** 对送入读数的实际联合态，要求
+
+$$
+D(\widehat\rho_{o,j},\rho(r_o,\phi_o)^{\otimes N_j})\le\Gamma_j(o).
+$$
+
+令 $s_j(o)$ 为实际衰减后符号均值，$q_j(o)=\Pr(U=1\mid o,j)$；以 $\nu_j$ 界定 $s_j-v_j\operatorname{Tr}(B_j^{\rm mix}\widehat\rho_{o,j})$，以 $\xi_j$ 界定 $q_j-(1/2+gs_j)$ 的绝对值。收缩的迹对偶性给混合效应误差至多 $2\Gamma_j$。定义 $y_j=(q_j-1/2)/(gv_j)$，则评分线性性及 $T_vw_jv_j=|a_j|$ 给精确的实际等式与偏差界
+
+$$
+\begin{aligned}
+\mu_o:=\mathbb E[X_v\mid o]
+&=\frac g{2A}\left(a_0+\sum_{j\in I_n}a_jy_j(o)\right),\quad \mu=\mathbb EX_v,\\
+\left|\mu/g-\lambda_n\right|&\le\mathfrak b,\\
+\mathfrak b&=\frac1{2A}\sum_{j\in I_n}|a_j|\mathbb E_p\left[
+\epsilon_j+j\delta_\phi+2\Gamma_j+\frac{\nu_j}{v_j}+\frac{\xi_j}{gv_j}\right].
+\end{aligned}
+$$
+
+无残余误差、共同 $\epsilon$ 时为 $(S_n\epsilon+L_n\delta_\phi)/(2A)$。这里补偿的是已知标称 $v_j$，从未除以未知实际半径或 $h_j(r_o)$。取 $v_j=1$ 就保留原 $H_{\rm fin}$ 抽签与半径 $S_n/(4A)$；取 $v_j=1/2$ 则为 $T_v=2S_n$，不表示有限混合输出有精确半可见度。
+
+令 $R_v=T_v/(4A)$。逐次 $X_v\in\{c-R_v,c+R_v\}$ 且 $(X_v-c)^2=R_v^2$，因此
+
+$$
+\begin{aligned}
+\operatorname{Var}(X_v\mid o)&=R_v^2-(\mu_o-c)^2,\\
+\mathbb EX_v^2&=R_v^2+2c\mu-c^2,\qquad
+\operatorname{Var}X_v=R_v^2-(\mu-c)^2\le R_v^2.
+\end{aligned}
+$$
+
+必须用有偏的实际均值；方差上界取等恰在对应均值等于 $c$。原生通道理想时，$1/2+gs_j\in(0,1)$，所以两个收益端点都有正概率，端点数值本身可为负。额外原生误差下矩恒等式仍成立；若逐设置有 $\xi_j<1/2-g$，两个端点仍有正概率，否则可缺一个。
+
+对任意有限原条目集 $F$，令 $m_F=\sum_Fp_o$。精确地，
+
+$$
+\mathbb E[X_v\mathbf1_{O\in F}]
+=\frac g{2A}\left(a_0m_F+\sum_{j\in I_n}a_j\sum_{o\in F}p_oy_j(o)\right).
+$$
+
+常数项保留 $a_0m_F$。由 $|X_v|\le B_v:=c+R_v$，遗漏绝对一阶矩、二阶矩分别至多 $B_v(1-m_F)$、$B_v^2(1-m_F)$；有限 Fejér 恒等式还给 $0\le d_n/p_o\le(a_0+S_n)/(2A)$，所以遗漏李和至多 $(a_0+S_n)(1-m_F)/(2A)$。归一化使任意有限穷尽的 $m_F\to1$，证明完整原律公式，不必操作性截尾。随后在固定评分表下让谐波、相位及加权残余误差趋零，得到 $\mu\to g\lambda_n$；逐条目趋零也由 $|y_j|\le1/(2gv_j)$ 的支配收敛保证。矩恒等式给二阶矩收敛，并由两个中心均值都在 $[-R_v,R_v]$ 得
+
+$$
+|\operatorname{Var}X_v-\operatorname{Var}X_{v,\rm ideal}|
+\le2R_v|\mu-g\lambda_n|.
+$$
+
+**为什么混合边缘证书不够？** 真正乘积的逐因子相减仍给 $\Gamma_j\le\min(1,\sum_{\ell=1}^{N_j}d_\ell)$，因为其余密度因子的迹范数为一；这里目标因子可以混合。反之，对 $0<r<1,N\ge2$，联合态
+
+$$
+\Sigma=\frac{1+r}{2}\tau_\phi^{\otimes N}
++\frac{1-r}{2}\tau_{\phi+\pi}^{\otimes N}
+$$
+
+的每份边缘恰为 $\rho(r,\phi)$，两点 $X_\phi\otimes X_\phi$ 均值却为一，乘积目标为 $r^2$，故联合距离至少为 $(1-r^2)/2$。对奇数 $j$，本混合效应在 $\Sigma$ 上的均值为 $rh_j(1)\cos(j\phi)$，在 $\phi=0$ 与目标一相差至少 $1-r$。纯目标投影的并集界不能认证混合乘积。共同经典校准变量的每个条件分支若满足半径、相位及联合误差条件，可先逐分支证明再平均；复用量子记忆须给真正联合证书。
+
+生产者的[信道误差与联合参考返回证明](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary)适用于全部 $N_j$ 次制备及旁观系统。特别地，每份有
+
+$$
+d_\ell\le d_{0,\ell}+P(o)(e_{\rm flag}+\nu_{\rm gate}+2d_P)+d_{f,\ell}.
+$$
+
+各量依次为初态迹距离、旗标替换半 diamond 误差、受控门算子误差、投影算子误差和末端对齐迹距离。$W_P-W_{\widetilde P}=(P-\widetilde P)\otimes(I-X)$ 范数至多 $2d_P$；展开两个酉共轭之差，连同任意旁观系统，半 diamond 距离至多为酉算子距离，逐步收缩与三角不等式遂给此式。量子参考复用时应在全批次及所有记忆上逐步使用联合返回合同并累加误差，不能只归还参考边缘。实际输出偏离赤道亦由联合距离涵盖。
+
+**有限 RMS 保证。** 取 $v_j=1$、$R=S_n/(4A)$。另行供应 $K\ge1$ 批同分布且相互独立的完整实验，每批重新按原完整律抽 $O$，并供应独立系统和随机性，则
+
+$$
+\widehat\lambda=(gK)^{-1}\sum_{k=1}^KX_k,\qquad
+\mathbb E(\widehat\lambda-\lambda_n)^2
+\le\mathfrak b^2+\frac{R^2}{g^2K}.
+$$
+
+若 $\beta>\mathfrak b$，取 $K\ge\max(1,\lceil R^2/[g^2(\beta^2-\mathfrak b^2)]\rceil)$ 足够。批内乘积律不推出批间独立性，增加 $K$ 也不消去偏差。具体地，选正有理 $\epsilon,\delta_\phi$ 分别在 $\min(1/2,A\beta/(2S_n))$、$\min(1/2,A\beta/(2L_n))$ 的一半至本身之间；则理想实施的偏差至多 $\beta/2$。令 $\zeta=\min(1,A\beta/(8S_n))$，若统一有 $\Gamma_j,\nu_j,\xi_j/g\le\zeta$，额外偏差至多 $\beta/4$。取
+
+$$
+K\ge\max\left(1,\left\lceil\frac{S_n^2}{4A^2g^2\beta^2}\right\rceil\right)
+$$
+
+即使含这些残余误差，均方误差也至多 $13\beta^2/16<\beta^2$。此处 $\xi_j\le g<1/2-g$，故两个端点仍有正概率。设 $N_{\max}=\max_jN_j$，一个充分乘积实施预算是 $d_{0,\ell}+d_{f,\ell}\le\zeta/(2N_{\max})$、$e_{\rm flag}+\nu_{\rm gate}+2d_P\le\zeta/(2N_{\max}Q_\phi)$；上式给 $d_\ell\le\zeta/N_{\max}$，再给所需联合界。取得这些实际证书仍须计费。
+
+**逐项计资源，而不把每份调用数当作全批费用。** 令 $\overline N=\sum_jw_jN_j$。每个选中批次恰耗 $N_J$ 份混合副本与 $N_J$ 次局部测量；每份的理想生产调用数为 $P(O)=m(O)M_\phi$，故精确生产调用总数为 $N_JP(O)$。由于 $J,O$ 独立，其期望为 $\overline N M_\phi\mathbb E_pm(O)\le\overline NQ_\phi$。$K$ 批的最坏上界为
+
+$$
+\begin{aligned}
+N_{\rm copies},N_{\rm local}&\le K N_{\max},\\
+N_{\rm calls},N_{\rm clean}&\le K N_{\max}Q_\phi,\\
+N_{\rm native}&=Kt.
+\end{aligned}
+$$
+
+期望调用数为 $K\overline N M_\phi\mathbb E_pm(O)$。固定 $n,r_*$ 时，仅生产部分仍含 $O(\epsilon^{-1}\delta_\phi^{-2})$ 的每批充分预算；完整账保留 $N_J,K$。固定 $b,A,t,r_*$ 的上述 RMS 选择使所有逻辑数目对 $n,1/\beta$ 为多项式，常数另含 $r_*^{-2}$ 与 $(1-r_*)^{-1}$；不比较它与近纯路线的总费用。
+
+这里依次计相位副本、局部测量、受控调用、清洁旗标输入和原生探针。由定义 $N_j\le8j^2/(r_*^2\epsilon_j)+2$，且最小二次幂满足 $Q_j\le2(N_j+j)$。
+
+读数另用 $\log_2Q_J$ 枚公平设置位、两个各 $\lceil\log_2(k_J+1)\rceil$ 位的计数器和一枚输出硬币。静态读数表共至多 $\sum_j Q_j(k_j+1)^2$ 个已知概率、$2\sum_jQ_j$ 个轴设置，生产采样表为共同的 $M_\phi$ 项。每个概率可由单位根、整数、平方根和整数幂有限表示，但校准代数概率的位复杂度未给。若将概率舍入到最近的分母 $2^D$ 的二进有理数，则用 $D$ 枚公平位可执行硬币，符号均值误差至多 $2^{-D}$，计入 $\nu_j$；舍入后不再宣称精确单 Fourier 模。额外标称衰减还需其保留硬币及失败时的公平符号；$v_j=1$ 无此项。原旋子、等先验路线分别用三枚、一枚公平位，核平局仍需公平猜测；$O$ 抽样器与可能非二进有理的 $J$ 抽签保留已声明费用。
+
+完整 $K$ 批还用 $\sum_{k=1}^K\log_2Q_{J_k}$ 枚设置位、$K$ 枚输出硬币（舍入实现用 $KD$ 枚公平位）、$4K$ 枚旋子与路线选择位及至多 $K$ 次公平核猜测；每批重置两个计数器并作 $N_{J_k}$ 次计数更新，抽取一次 $O,J$。两计数器可在各批间复用；可选衰减的硬币按实际每批另计。
+
+每份生产初始化一枚信号、一枚探针，使用 $P$ 个清洁旗标输入。$P>0$ 时重用一个旗标需首次准备和 $P-1$ 次无条件替换，清洁归还再加一次；$P=0$ 无旗标。逐份生成、测量并迹掉旧旗标时至多需三枚生产比特，连同原生探针可用至多 $t+3$ 枚数据比特；另计参考、读出装置和经典工作空间。先存齐全部输出则需 $N_J$ 个输出位及生产工作空间；保留全部扩张可占 $N_J(P+2)$ 枚比特，另计原生探针。两种实现的环境返回条件不同，不要求废弃且不再使用的浴恢复。
+
+流式实施的经典工作空间还包括设置索引 $\lceil\log_2Q_J\rceil$ 位、两个上述计数器、谐波标签 $\lceil\log_2|I_n|\rceil$ 位、路线/旋子/符号/猜测记录，以及生产循环的 $\lceil\log_2B_\phi\rceil$ 与 $\lceil\log_2M_\phi\rceil$ 位计数器。Pell 整数为 $O(\log(1/\delta_\phi))$ 位；原条目及其有理精度证书的长度没有一致上界。平均评分可累计两种端点的出现数，只需另加 $O(\log(K+1))$ 位计数器及已知实系数的表示或精度证书。静态表与这些工作寄存器分别计存储。
+
+在明定串行时钟上，把每次实际受控调用与每次清洁输入分别按 $\tau_U,\tau_E$ 计，则运行项为 $\sum_{k,\ell}P(O_k)(\tau_U+\tau_E)$，另加各信号/探针初始化、末端对齐、局部读数、计数、硬币、原生制备/探测与事后评分。一次性表生成和校准只在实际建立时计；$C_{\rm occ},C_{\rm select},C_{\rm sample},C_{\rm cal},C_{\rm reference}$ 按实际取得或维持证书的次数另计，只有证实可复用才跨副本或批次共付一次。$\tau_U$ 已计完整受控操作；若改用固定耦合加两次信号转动分解，应替换该项而非重复相加。若另行执行原生骨架，每份另加 $3m$ 个地址，或在原始弧速率 $w$ 下计 $2\pi m/w$，不同时收取这两个替代时钟，也不用正对数时钟替负重叠弧计时。证书、参考、校准和无界高度记录取得的费用未被逻辑调用界定价，故以上不构成物理运行时间或加速结论。
+
+**与近纯路线及边界的关系。** 原集体效应表已经允许近纯有限生产：赤道坐标误差 $E$ 给单份纯目标距离 $E/2$，真正乘积给 $\Gamma_j\le N_jE/2$，原表遂给归一化偏差至多 $E\sum_j|a_j|N_j/(2Av_j)$。其局部奇偶路线还有上文更细的坐标消衰减界。因此固定半径路线的价值是一致覆盖 $[r_*,1]$，不假定旧路线缺失或费用更差。$n=1,b=1/2$ 用常数 $g/(2A)$，无需抽签、生产或方差；$n=1,b\ne1/2$ 只用一阶，$b=1/2,n\ge2$ 仍略去真正为零的顶阶。$t=1$ 用零评分而不除以 $g_1$；理想条件均值为零不强迫每次收益或有偏均值为零。固定正半径、正误差、完整联合输入与上述实际记录是有限保证的条件。
+
+## 有限校准相位表
+
+<a id="mirror-arc-qomega-route-calibrated-phase-table"></a>
+
+**有限表能覆盖无界高度的所有原条目吗？** `MODEL / ARGUED` 可以在指定精度下覆盖。声明一张与条目无关的 $K\ge2$ 项状态表，标称相位为 $\phi_k=2\pi k/K$，$0\le k<K$。实际每份表态的复坐标距 $e^{i\phi_k}$ 至多 $\kappa$。制备侧从保留的原条目记录取得圆周相位误差至多 $h$ 的估计，按固定平局规则选择最近表项，并在 $o,j$ 条件下提供所需的 $j$ 份乘积态。表索引不交给探测器。
+
+最近网格角距至多 $\pi/K$，复弦长不超过圆周角距。三角不等式遂给每份 $\varepsilon\le\kappa+h+\pi/K$，所以
+
+$$
+\left|\frac{\mathbb EX_{\rm p}}{g_t}-\lambda_n\right|
+\le\frac{L_n}{2A}\left(\kappa+h+\frac\pi K\right).
+$$
+
+当 $L_n>0$ 且目标李均值误差 $\beta>0$ 满足 $2A\beta>L_n(\kappa+h)$ 时，充分的表长为
+
+$$
+K\ge\max\left(2,
+ \left\lceil\frac{\pi L_n}{2A\beta-L_n(\kappa+h)}\right\rceil\right).
+$$
+
+这是充分大小，不声称最小。精确选择时，所有 $|\gamma_o|>1/[2\tan(\pi/(2K))]$ 都有 $|\theta_o|<\pi/K$，共用相位零表项；等距边界按已定平局处理。正负条目和每个重数仍各自按原 $p_o$ 抽取，共用制备条目不合并原随机条目。没有尾部删除或重归一化。
+
+表长计 $K$ 个实际校准状态，单个地址需 $\lceil\log_2K\rceil$ 位。选中 $j$ 时仍消耗 $j$ 份新鲜相位输入、$j$ 次局部测量、$j-1$ 枚偶子集选择位，另有 $t$ 份原生探针；最大、平均副本数和评分半径沿用前段。实际共同标架、表态合成、重复输出的条件乘积律与相位记录精度都是 `MODEL` 义务；有限表长没有给出读取无界高度记录、取得精度证书或校准装置的统一耗时。若输出有潜在共同波动，必须逐分支给乘积坐标界，或采用前述联合距离界。固定 $n,b,t,A$，让 $K\to\infty$ 且 $h,\kappa\to0$，前面的完整原律论证给出一、二阶矩收敛。
+
+## 有理 Cayley 记录表与精确性边界
+
+<a id="mirror-arc-qomega-route-rational-record-table"></a>
+
+**直接读取保留条目时，有没有全有理的有限表？** `MODEL / ARGUED` 这是另一种明定的经典记录接口。它提供条目到表项的精度证书和校准硬币，直接近似 $H_{\rm fin}$ 的切向硬币，不消耗未知相位副本或未知相位门。
+
+令 $x_o=\cos\theta_o=(\gamma_o^2-1/4)/(\gamma_o^2+1/4)$。选整数 $D\ge0$，用 $K_D=2^{D+1}+1$ 个有理网格点 $x_k=k/2^D$，$-2^D\le k\le2^D$。制备侧提供 $|\widehat x_o-x_o|\le\chi$ 的证书，将估计裁到 $[-1,1]$ 后按固定平局规则取最近网格点。裁剪不增加误差，因此 $|x_k-x_o|\le2^{-D-1}+\chi$。对每个活动 $j$ 存储
+
+$$
+q_{j,k}=\frac{1+T_j(x_k)}2,\qquad
+T_0(x)=1,\quad T_1(x)=x,\quad
+T_{j+1}(x)=2xT_j(x)-T_{j-1}(x).
+$$
+
+前述余弦递推保证 $T_j(\cos\theta)=\cos(j\theta)$，所以 $q_{j,k}$ 是 $[0,1]$ 内的有理概率。设实际表硬币的符号均值相对 $2q_{j,k}-1$ 误差至多 $\kappa_j$，每批只抽一次供全部探针共享。对 $x=\cos\theta\in(-1,1)$，微分得 $T_j'(x)=j\sin(j\theta)/\sin\theta$；有限几何和给 $|\sin(j\theta)|\le j|\sin\theta|$，故 $|T_j'|\le j^2$，端点由多项式连续性保持此界。于是实际符号均值 $\widetilde C_j(o)$ 满足
+
+$$
+|\widetilde C_j(o)-C_j(o)|
+\le j^2(2^{-D-1}+\chi)+\kappa_j.
+$$
+
+用原全可见度抽签 $w_j=|a_j|/S_n$，以及原评分 $X_{\rm r}=c+S_n\operatorname{sgn}(a_J)(U-1/2)/(2A)$。同一个固定探测器的仿射响应给出
+
+$$
+\begin{aligned}
+H_n&=\sum_{j\in I_n}j^2|a_j|
+ =\frac{n^2(n^2-1)}6+2n^2|\delta|,\\
+\left|\frac{\mathbb EX_{\rm r}}{g_t}-\lambda_n\right|
+&\le\frac{H_n(2^{-D-1}+\chi)+\sum_{j\in I_n}|a_j|\kappa_j}{2A},\\
+X_{\rm r}&\in\{c-r_{\rm r},c+r_{\rm r}\},\qquad r_{\rm r}=\frac{S_n}{4A},\\
+\operatorname{Var}X_{\rm r}&=r_{\rm r}^2-(\mathbb EX_{\rm r}-c)^2\le r_{\rm r}^2.
+\end{aligned}
+$$
+
+系数公式由 $2\sum_{j=1}^{n-1}j^2(n-j)=n^2(n^2-1)/6$ 加顶阶项得到。已知精确记录和理想硬币时，李偏差至多 $H_n/(A2^{D+2})$；若 $H_n>0$，取 $D\ge\max(0,\lceil\log_2(H_n/(4A\beta))\rceil)$ 即足以达到指定 $\beta>0$。此处半径较小来自新增的经典记录访问权限，并未违反只给未知相位副本时的全可见度限制。
+
+**有限随机位与记录证书各付什么费用？** $T_j$ 有整数系数，所以 $q_{j,k}$ 的分母整除 $2^{Dj+1}$。令 $m$ 为前述最高活动阶，$R_D=mD+1$。标称硬币可由 $R_D$ 枚独立公平位生成均匀整数 $V\in\{0,\ldots,2^{R_D}-1\}$，当且仅当 $V<2^{R_D}q_{j,k}$ 时取正号，所有运行均计入。至多 $|I_n|K_D$ 个整数阈值，每个用 $R_D+1$ 位存储即可；这不包括既有参数、网格规则和原生装置。实际随机数或执行误差应进入 $\kappa_j$，不由名义有理数自动保证。每批增加一枚表硬币，使用 $t$ 份原生探针，不使用相位副本。原八卦旋子和等先验路线可分别用三枚、一枚公平位选择，核上仍公平猜测。原 $O$ 抽样器及精确 $J$ 抽签保持既有 `MODEL` 输入；任意实数 $b$ 可使抽签权重非二进有理，以上不是整个装置的有限最坏随机位或运行时间界。
+
+网格分界是有理数。对 $-1\le r<1$，有限比较可写成
+
+$$
+x_o\le r\quad\Longleftrightarrow\quad
+\gamma_o^2\le\frac{1+r}{4(1-r)}.
+$$
+
+精确标签本身不执行这些比较；制备侧须提供含平局处理的比较证书，或上述 $\chi$ 精度估计。若提供的是非负高度近似，误差至多 $\zeta$，则 $x(r)=(r^2-1/4)/(r^2+1/4)$ 在 $r\ge0$ 的导数为 $r/(r^2+1/4)^2$，其最大值在 $r=1/(2\sqrt3)$ 处为 $3\sqrt3/2$。由此可取证书 $\chi=(3\sqrt3/2)\zeta$；若要求预定精度 $\chi$，充分条件是 $\zeta\le2\chi/(3\sqrt3)$。选择网格项的地址需 $\lceil\log_2K_D\rceil$ 位；取得记录、比较和校准证书的实际费用仍须由生产者给出。
+
+高处 $x_o\to1$，充分高的条目可共用端点 $x_k=1$，其全部标称硬币均取正号。每个原条目仍以其原质量被抽样、保留符号和重数记录并给出一次评分。有限质量公式用 $a_0m_R+\sum_ja_j\sum_{\mathcal O_R}p_o\widetilde C_j(o)$，不是把常数项换为 $a_0$。$|X_{\rm r}|\le c+r_{\rm r}$ 给出与前面相同的遗漏矩界。因此在固定 $n,b,t,A$ 下，$D\to\infty$、$\chi\to0$、$\kappa_j\to0$ 时，完整原律的一、二阶矩趋于理想值；实际抽样始终没有截尾。
+
+**有限表为何仍不是逐条目的精确源？** 设 $t\ge2,m>0$。固定有限表、各 $(o,j)$ 的确定性表项选择，以及除此之外与条目无关的处理，只能产生有限种表项元组，因而只能产生有限种条件评分均值。然而所需目标为 $g_tP(x_o)/(2A)$，其中 $P(x)=a_0+\sum_{j\in I_n}a_jT_j(x)$。$T_m$ 的最高系数非零且 $a_m\ne0$，所以 $P$ 是非恒定的 $m$ 次多项式。实际无穷多个不同正高度给出趋于一的不同 $x_o$。若这些目标只有有限种值，其中一种必在无穷子列重复，使 $P$ 减去该常数有无穷多个根，矛盾。论证也适用于前面的有限状态表，其确定性索引元组同样有限。
+
+这条边界限定逐条目精确表示，不排除总体均值偶然相等。若让表项混合概率任意依赖原条目，便额外提供了可能有无限精度的制备硬币，已超出有限像前提。$n=1,b=1/2$ 时 $S_n=T_n=L_n=H_n=0$，无需表或抽签，已知归一化给常数 $X=g_t/(2A)$；$n=1,b\ne1/2$ 只有 $j=1$，$L_n=H_n=S_n=2|\delta|$；$b=1/2,n\ge2$ 仍只略去真正为零的顶阶系数。$t=1$ 时取零原生评分，不除以 $g_1$。这些都是固定阶的近似与边界结果，实际条目到校准状态或硬币的生产者仍须明确提供。
 
 ## 原生相位的制备义务
 
@@ -302,3 +815,27 @@ $$
 这些固定门也没有生成未知算术相位的来源。具体地，令 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$。由 $u^3=-1$ 和 $u$ 共轭循环三轴，$Q_8\cup Q_8u\cup Q_8u^2$ 是闭合的 $24$ 元赫维茨群，含全部八卦单位。两侧因子的作用核只含 $(1,1),(-1,-1)$：在 $q=1$ 取等迫使两因子相同，再与 $i,j,k$ 交换迫使其为实中心单位。因此这些字最多给 $24^2/2=288$ 个带符号实四维作用；§38.18.4 的 $g_1g_2=j,g_2g_1=i$ 和 $g_1=u$ 还说明已有手征生成元达到此群。这个有限闭包是实际矩阵的结论，不是“字母表有限”本身的结论；另行给定的参数化微环不受此闭包结论约束。固定字不能从与条目无关的重置中制造无穷多个未知凯莱相位的 $V(\theta_o)$。
 
 原生章节将 $q_h$ 写作指定制备，并另外假定新鲜副本；这里的物理义务是对同一原解析条目，在隐藏旋子之前提供上述精确 $q_{\gamma_o}$ 的条件张量副本及共同参考，或另外提供可重复 $V(\theta_o)$。有理高度代理不自动等于实际 $\gamma_o$。这项关联、重复性和标定不由 RH、$\mathrm{AXIOM}$-$\Omega$、等长 S 弧或门名推出。独立重抽八卦旋子会因 $\sum_\sigma R_\sigma=0$ 将每份相位态变成 $I/2$，多份变成 $(I/2)^{\otimes N}$；事后处理不能恢复相位。共享旋子的输出则是张量幂的平均，可能保留关联，但并非接口 $S$ 的条件纯乘积输入。所以上述资源合成保留了原生辨路实验，也把尚需实际提供的相位源精确定位在制备侧。
+
+## 固定指令环到带参考的相位态
+
+<a id="mirror-arc-qomega-route-fixed-loop-compiler"></a>
+
+固定 $30^3$ 环的原始端点为 $1$，完整水平终端却为 $h_m=e^{-imJi}$，$J=2\pi/\sqrt3$。给定这个完整载体和共同参考，固定地址 $1\to30$ 转换为 $\tau_{2mJ}$；正整数选择使角误差小于 $\varepsilon/2$，环数小于 $672/\varepsilon$。单个霍普夫射线不能执行此转换。路径、Pell 选择、有限高度读取、漂移及原律合成的[完整证明](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-fixed-loop-compiler)保留这一独立路线及其费用。
+
+## 同一固定环上的全分支受控投影制备
+
+<a id="mirror-arc-qomega-route-controlled-projector-copy"></a>
+
+另一种明定联合操作在同一路径上用每环 $M$ 个投影和 $m$ 环，输出赤道混合探针，精确坐标为
+
+$$
+z_{m,M}=(\cos(2\pi/M)+i\sin(2\pi/M)/\sqrt3)^{mM}.
+$$
+
+它读出权重一的 $mJ$，没有完整载体路线的相位加倍。所有旗标分支均保留。[完整信道、有限坐标误差与原有近纯合成](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-controlled-projector-copy)及[分离模长与辐角的固定下界证书](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-radius-argument-certificate)给出同一生产者的两种有效精度预算；后者接入本页的混合读数。
+
+## 联合操作与重置的来源边界
+
+<a id="mirror-arc-qomega-route-coherent-source-boundary"></a>
+
+生产者需要相位固定的联合受控作用，或保留秩三补空间相干性的联合二结果 READ。普通 READ、经典 WRITE 和六位原生地址尚未指定该联合扩张。局部替换重置已对任意旁观系统精确解耦；复用量子参考还须有联合返回证书。[完整来源论证](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary)给出可达输入上的相位歧义、混合边缘反例与参考返回合同。上述有限构造的物理来源和实际时钟仍由这些具体合同决定。

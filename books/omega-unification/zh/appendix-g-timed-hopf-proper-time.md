@@ -59,7 +59,7 @@ $$
 
 取两条有向正交单位输入 $u,v$，使 $u\times v=n$。输运后的两向量给出标量 $k=v\cdot\operatorname{Ad}_R u-u\cdot\operatorname{Ad}_R v=4\operatorname{Re}R\,n\cdot\operatorname{Im}R$。两腿值为零。三腿时由两条标量恒等式得 $\operatorname{Re}R>0$，故 $k\ne0$。若每个报告向量的环境欧氏误差至多 $\varepsilon$，则该标量的误差至多 $2\varepsilon$，两个误差极端都可取到。两个标量误差区间首次相交于 $\varepsilon=|k|/4$。[有向霍普夫读数及提升符号](https://github.com/the-omega-institute/trureturing-books/blob/4979205b804e097d5a65311f8bf96ae3fc5cbb2c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L13)
 
-在等角 Cayley 标定 $a=b=c=2\arctan(1/(2\gamma))$ 下，令 $t=1/(2\gamma)$。由 $\cos d=\cos^3a$ 得轴向分量绝对值 $t^2/\sqrt{3+t^4}$，实部为 $1/\sqrt{1+3t^4}$。因此 $|k|=4t^2/\sqrt{(3+t^4)(1+3t^4)}\sim1/(\sqrt3\,\gamma^2)$。经典 RH [@thm-ou-ch03-imported-rh] 给出该标定的临界线纵坐标。符号式和有理样例可用 `books/omega-unification/replay/right-join-axial-frame-certificate.py` 复算。
+在等角 Cayley 标定 $a=b=c=2\arctan(1/(2\gamma))$ 下，令 $t=1/(2\gamma)$。由 $\cos d=\cos^3a$ 得轴向分量绝对值 $t^2/\sqrt{3+t^4}$，实部为 $1/\sqrt{1+3t^4}$。因此 $|k|=4t^2/\sqrt{(3+t^4)(1+3t^4)}\sim1/(\sqrt3\,\gamma^2)$。经典 RH [@thm-ou-ch03-imported-rh] 给出该标定的临界线纵坐标。符号式和有理样例可用 `experiments/ch39-omega-research/replay/right-join-axial-frame-certificate.py` 复算。
 
 ## 谱截止何时使一次与两次检查的留存率相等？ {#ou-tapered-survival-crossing}
 

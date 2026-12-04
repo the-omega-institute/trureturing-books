@@ -346,7 +346,7 @@ To bound $d_I$ start with the following trial coefficients divided by $10^{32}$.
 
 Scripts fall into two dependency tiers: purely integer, rational, and combinatorial certificates require only the **Python 3 standard library**, whereas rigorous real/complex ball enclosures (Arb) and exact rational-matrix linear algebra (FLINT `fmpq_mat`) require **`python-flint 0.9.0`**. Selected polyhedral finite-element checks and trial-function fits additionally invoke **`NumPy 2.x`** (with final inequalities independently certified by `python-flint`), octahedral chiral operator matrices use **`SymPy 1.14`**, and `ShellProjection.lean` replays under **Lean `v4.35.0`**.
 
-The following instructions cover the certificates indexed in this archive snapshot. Where a chapter links a replay file at a specific commit, use that commit. A linked research issue supplies the derivation or supporting data described in the chapter. Two four-exposure parity-score certificates run with Python and python-flint 0.9. The first encloses the stationary point of the score range. The second encloses the endpoint-variance stationary point and checks positivity of six Bernstein coefficients. [Range](https://github.com/the-omega-institute/trureturing-books/blob/bf11a3ecd8f5e6db496b68e3ffb2e5d7daafaf97/books/omega-unification/replay/four-exposure-score-range.py) · [Variance](https://github.com/the-omega-institute/trureturing-books/blob/bf11a3ecd8f5e6db496b68e3ffb2e5d7daafaf97/books/omega-unification/replay/four-exposure-score-variance.py)
+The following instructions cover the certificates indexed in this archive snapshot. Where a chapter links a replay file at a specific commit, use that commit. A linked research issue supplies the derivation or supporting data described in the chapter. Two four-exposure parity-score certificates run with Python and python-flint 0.9. The first encloses the stationary point of the score range. The second encloses the endpoint-variance stationary point and checks positivity of six Bernstein coefficients. [Range](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/four-exposure-score-range.py) · [Variance](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/four-exposure-score-variance.py)
 
 1. For the indexed certificates, obtain the scripts and JSON reference tables from commit `ba0ac9539cdb641744054bf3a0398494f4cba1c8` or the corresponding `ch39-omega-math-replay.zip` archive.
 2. **Search separated from certification**: whenever `NumPy` discovers candidate optima or trial vectors, all final inequalities and sign tests are independently enclosed via directed-rounding `python-flint` ball arithmetic rather than trusting raw floats;
@@ -438,81 +438,9 @@ The A, B, and C reference fields in §7.3.1 are the entries of `fields` in the p
 | B | $[3.4540,3.4700]$ gives $1$ | $[3.4740,3.4745]$ gives $10$, $[3.4818,3.4823]$ gives $11$ |
 | C | $[3.4700,3.5000]$ gives $5$ | $[3.4740,3.4823]$ gives $3$ |
 
-Save the code below as `ch07-closed-box-replay.py` alongside the two pinned source files and run it with Python 3 and `python-flint 0.8.0`. It uses `fields`, `stencil`, and `positive_roots` to count roots at two cuts in each fiber. The magnitude of a cut is half the width of the mass subinterval plus the link perturbation budget, so a successful test covers the entire closed subinterval. The program also checks the finer-grid witness for A in the conjugate fundamental and the two full-box endpoints at the central mass. [`ch39-uniform-center-obstruction.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-uniform-center-obstruction.py) · [`ch39-rough-overlap-index.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-rough-overlap-index.py)
+Run `ch07-closed-box-replay.py` from the experiment replay directory with Python 3 and `python-flint 0.8.0`. It uses `fields`, `stencil`, and `positive_roots` to count roots at two cuts in each fiber. The magnitude of a cut is half the width of the mass subinterval plus the link perturbation budget, so a successful test covers the entire closed subinterval. The program also checks the finer-grid witness for A in the conjugate fundamental and the two full-box endpoints at the central mass. [`ch39-uniform-center-obstruction.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-uniform-center-obstruction.py) · [`ch39-rough-overlap-index.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-rough-overlap-index.py)
 
-```python
-from itertools import product
-from pathlib import Path
-from runpy import run_path
-
-from flint import acb, arb, arb_poly, ctx
-
-model = run_path(str(Path(__file__).with_name("ch39-uniform-center-obstruction.py")))
-base = model["base"]
-ctx.prec = 320
-model["check_cover"]()
-m0 = arb(139) / 40
-coordinates = list(product(range(0, 10, 2), repeat=4))
-phase = [acb(0, arb.pi() * k / 5).exp() for k in range(10)]
-
-def fiber(values):
-    zero, forward = base["stencil"](values)
-    phased = [[coefficient * z for z in phase] for coefficient in forward]
-
-    def at(momentum):
-        powers = (*momentum, -sum(momentum) % 10)
-        terms = [row[k] for row, k in zip(phased, powers)]
-        hopping = sum(terms[1:], terms[0])
-        return zero + hopping + base["adjoint"](hopping)
-
-    return at, zero * (arb(40) / 61)
-
-def index_with_gap(matrix, cut):
-    polynomial = arb_poly([c.real for c in matrix.charpoly().coeffs()])
-    try:
-        above = base["positive_roots"](polynomial, cut)
-        below = base["positive_roots"](polynomial, -cut)
-    except AssertionError:
-        return None
-    if above == below:
-        return matrix.nrows() // 2 - above
-    return None
-
-def cover(matrix, chirality, low, high, gap, depth=0):
-    middle = (low + high) / 2
-    index = index_with_gap(matrix - chirality * (middle - m0),
-                           gap + (high - low) / 2)
-    if index is not None:
-        return index
-    assert depth < 30, (low, high, gap)
-    left = cover(matrix, chirality, low, middle, gap, depth + 1)
-    assert left == cover(matrix, chirality, middle, high, gap, depth + 1)
-    return left
-
-for name, (rows, exponents, fundamental, exterior) in model["fields"].items():
-    transport = base["field"](rows, exponents)
-    for represent, windows, factor in (
-        (lambda u: u.conjugate(), fundamental, 8),
-        (base["wedge"], exterior, 16),
-    ):
-        at, chirality = fiber([represent(u) for u in transport])
-        matrices = [at(momentum) for momentum in coordinates]
-        for low, high, expected in windows:
-            lo, hi = arb(low) / 10000, arb(high) / 10000
-            indices = [cover(h, chirality, lo, hi, arb(factor) / 2**20) for h in matrices]
-            assert sum(indices) == expected
-            if name == "A" and factor == 8:
-                assert set(indices) == {0}
-                assert cover(at((0, 2, 9, 2)), chirality, lo, hi, arb(0)) == -1
-            print(name, factor, low, high, expected, flush=True)
-        if name == "A" and factor == 8:
-            for shift, denominator, expected in ((0, 250, 0), (1, 200, -1)):
-                indices = [index_with_gap(at((p[0] + shift, *p[1:])), arb(1) / denominator)
-                           for p in coordinates]
-                assert all(index is not None for index in indices)
-                assert sum(indices) == expected
-                print("twist", shift, denominator, expected, flush=True)
-```
+[Replay source](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/ch07-closed-box-replay.py)
 
 #### Near-zero spectral weight with a nonnegative Wilson sea {#sec-ou-appa-positive-wilson-window}
 
