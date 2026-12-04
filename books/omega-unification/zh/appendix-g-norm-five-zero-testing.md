@@ -148,3 +148,171 @@ $$
 在共用中点映射下，$K$ 个符号全部擦除的事件概率为 $(1-p_T)^K$；给定此事件，两种假设下的原始条件律相同，也包括披露的纵坐标，因为擦除概率 $1-p_T$ 不依赖 $\gamma$。因此，这种仪器也满足 $R^*_{T,K}\ge(1-p_T)^K/2$。对 $0\le p\le1/3$，有 $-\log(1-p)\le3p/2$，所以 $K_Tp_T$ 的一个有界子序列就会阻止风险趋于零。故在正质量行、$a>0$ 且轮廓不同的条件下，披露纵坐标的一致检验等价于 $K_Tp_T\to\infty$。对隐藏纵坐标的仪器，当 $\delta\ne0$ 时，亲和度与高斯极限则表明一致检验等价于 $K_Tp_T/\log^2T\to\infty$（必要性在有界子序列上应用这些极限）。同中心的两个相反非零失谐因 sinc 为偶函数而具有相等的隐藏主阶均值，但披露轮廓仍不同；披露结论适用，而隐藏情形的异 $\beta$ 定理不适用。若 $a=0$，共用信道下两种仪器的律均与假设无关，任意预算的极小极大风险都为 $1/2$。记录纵坐标是一项额外模型资源；这些统计结论并不构造物理采样器或读出装置。
 
 `CERT` **有限概率控制。** 在 $v=i,n=2,\epsilon=4/5$ 时，$p=1/15$。使用有理替代偏置 $\theta_0=-1/5$、$\theta_1=1/3$。取公分母 $450$，共用中点信道有 26 种原始记录：20 个单纤维权重 $(15,15)$、四个擦除中点权重 $(30,30)$、一个安全正符号权重 $(12,20)$、一个安全负符号权重 $(18,10)$；括号依次列出假设零／一的分子。三元权重为 $(420,420),(12,20),(18,10)$。对每个 $K=0,1,2,3,4$，枚举原始序列及三元序列，分别相乘整数权重，对两假设乘积的较小者求和，再除以 $2\cdot450^K$。另按所示二项公式中的 $(J,S)$ 分组，得到完全相同的有理风险；$K=1$ 时为 $221/450$。这个步骤说明可用整数运算复现有限控制。它检查这些替代偏置的概率约化，不把它们认作真实有限 zeta 零点名册的偏置，也不认证渐近定理。
+
+## 有限区间标签与一位相位对比标签 {#ou-general-axis-zero-height-labels}
+
+`MODEL / ARGUED` 区间标签保留各高度带内的平均相位对比；比较位则可以保留逐点对比的符号。沿用[隐藏／披露实验](#ou-general-axis-hidden-zero-testing)中独立、有放回的抽样、共用几何与噪声，包括稳健符号 $Y$ 及候选曲线 $c_i(\gamma)=\cos(\gamma\log x_{i,T})$。[守卫与相位权重模型](appendix-g-norm-five-general-axis.md#ou-general-axis-guard-and-landau)规定这些曲线；新标签是一项额外记录资源。
+
+**定理（有限标签与相位对比）。** 设 $B=B_T(\gamma)$ 为已知、确定性的有限值标签，两种假设使用同一编码。给定 $B$，前文步骤一的共用中点核在其最不利噪声映射下，从 $(B,Y)$ 恢复原始第一轴／伴轴信道，不恢复潜在纵坐标。因此，其 $K$ 次试验的 Bayes 风险等于记录 $(B,H_v(A),z)$ 的极小极大风险。
+
+对固定分割 $0=t_0<t_1<\cdots<t_m=1$，置 $I_j=(t_{j-1},t_j]$、$w_j=t_j-t_{j-1}>0$，在 $\gamma/T\in I_j$ 时记录 $B=j$。记
+
+$$
+N_j(T)=N(t_jT)-N(t_{j-1}T),\qquad
+\pi_j=\frac{N_j(T)}{N(T)},\qquad
+\theta_{i,j}=a\mathbb E[c_i(\gamma)\mid B=j],\qquad
+b_{i,j}=\frac{1+\theta_{i,j}}2.
+$$
+
+$\pi_j=0$ 时任取未使用的 $\theta_{i,j}\in[-1,1]$。由零点计数，$\pi_j\to w_j$；单次试验的精确律为
+
+$$
+P_i(B=j,Y=s)=\frac{p\pi_j}{2}(1+s\theta_{i,j})\quad(s=\pm1),\qquad
+P_i(B=j,Y=0)=\pi_j(1-p).
+$$
+
+令 $J_j$ 计数第 $j$ 区间的活跃符号，$J_{\mathrm e}$ 计数全部擦除。这些计数与假设无关：
+
+$$
+(J_1,\ldots,J_m,J_{\mathrm e})\sim
+\operatorname{Multinomial}(K;p\pi_1,\ldots,p\pi_m,1-p).
+$$
+
+给定这些计数，正符号数相互独立，$S_j\sim\operatorname{Bin}(J_j,b_{i,j})$。使用前文定义的二项质量 $B_{k,b}(s)$，精确极小极大风险为
+
+$$
+R^{*,B}_{T,K}=\frac12\mathbb E_J
+\sum_{s_1=0}^{J_1}\cdots\sum_{s_m=0}^{J_m}
+\min\left\{\prod_{j=1}^m B_{J_j,b_{0,j}}(s_j),
+\prod_{j=1}^m B_{J_j,b_{1,j}}(s_j)\right\}.
+$$
+
+这包括零权重、$p=0$、$K=0$ 及条件偏置相等的情形。擦除的区间标签不携带假设信息；给定擦除，它们有共用概率 $\pi_j$。
+
+假设相同的 RH 与 [C.1](appendix-c.md#尖截断的陆道和)。对固定素数幂 $q_i$，取 $x_{i,T}=q_i\exp(u_{i,T}/T)$，其中 $u_{i,T}\to u_i$，置 $A_i=a\Lambda(q_i)/\sqrt{q_i}$。若某候选为固定非素数幂底数，则改置 $A_i=0$，此时可令其 $u_i=0$。于是
+
+$$
+\log T\,\theta_{i,j}\longrightarrow
+-\frac{A_i}{w_j}\int_{I_j}\cos(u_i t)\,dt.
+$$
+
+定义连续的极限对比及其区间平均：
+
+$$
+f(t)=A_0\cos(u_0t)-A_1\cos(u_1t),\qquad
+d_j=\frac1{w_j}\int_{I_j}f(t)\,dt,\qquad
+E=\sum_{j=1}^m w_jd_j^2.
+$$
+
+对每个 $\kappa\in[0,\infty)$，包括 $E=0$，有
+
+$$
+\frac{K_Tp_T}{\log^2T}\longrightarrow\kappa
+\quad\Longrightarrow\quad
+R^{*,B}_{T,K_T}\longrightarrow\Phi\!\left(-\frac{\sqrt{\kappa E}}2\right).
+$$
+
+若该比值趋于无穷且 $E>0$，风险趋于零。所有区间平均在主阶相等（$E=0$）时，不对发散比值断言结论。
+
+**区间标签的证明。** 对各标签条件化步骤一的约化：安全代表与擦除原始记录仍具有同一共用条件核，只需将 $\theta_i$ 换为 $\theta_{i,j}$。未使用分支仍可任取。核输出原始信道并保持标签不变，不模拟纵坐标。对每种允许的相关噪声，稳健解码给出匹配上界。在中点映射下，共用的区间标签、位置与次序可按活跃计数及正符号计数分组，得到有限公式。
+
+对每个正的固定端点 $t_j$，在高度 $t_jT$ 对**同一个** $x_{i,T}$ 应用 C.1，在 RH 下取实部并除以 $\sqrt{x_{i,T}}$。相减端点和，主项为
+
+$$
+-\frac{a\Lambda(q_i)T}{2\pi\sqrt{x_{i,T}}}
+\int_{t_{j-1}}^{t_j}\cos(u_{i,T}t)\,dt.
+$$
+
+截断高度为零时，零点和及其积分均恰好为零，无须在高度零应用 C.1。有限个正端点在归一化前的误差为 $O(\log^2T)$。由 $N_j(T)\sim w_jT\log T/(2\pi)$，除以 $N_j(T)$ 即得条件极限，以及在固定区间间一致的 $\theta_{i,j}=O(1/\log T)$。固定非素数幂 $x$ 对应的最近素数幂频率 $\log(x/q)$ 非零，其端点积分有界，故同一极限为零。
+
+置 $\Delta_j=\theta_{1,j}-\theta_{0,j}$、$D_T=\sum_j\pi_j\Delta_j^2$，则 $\log^2T\,D_T\to E$。将步骤二中有理化的亲和度恒等式按区间求和，得到单次试验亲和度 $\mathcal A_T$：
+
+$$
+1-\mathcal A_T=\frac p8\sum_j\pi_j\Delta_j^2(1+o(1))
+=\frac p8D_T(1+o(1)).
+$$
+
+相对误差在这些固定区间及 $p$ 上一致，差为零的项贡献恰为零。前文乘积亲和度界证明：$KpD_T\to0$ 时风险趋于 $1/2$（特别包括有限 $\kappa$ 且 $E=0$）；$KpD_T\to\infty$ 时可一致检验。
+
+对 $0<\kappa E<\infty$，令 $\ell$ 为单次试验中假设一相对于假设零的对数似然：擦除时为零，$(j,s)$ 时为 $\log((1+s\theta_{1,j})/(1+s\theta_{0,j}))$。条件偏置最终均在内部。为直接核对矩，置 $h_i=\theta_{i,j}$、$d=h_1-h_0$，对另一个偏置求条件均值的导数，得
+
+$$
+\begin{aligned}
+\mathbb E_0[\ell\mid j,\mathrm{active}]
+&=-\int_{h_0}^{h_1}\frac{v-h_0}{1-v^2}\,dv
+=-\frac{d^2}{2}(1+O(\log^{-2}T)),\\
+\mathbb E_1[\ell\mid j,\mathrm{active}]
+&=\int_{h_0}^{h_1}\frac{h_1-v}{1-v^2}\,dv
+=\frac{d^2}{2}(1+O(\log^{-2}T)),\\
+\operatorname{Var}_i(\ell\mid j,\mathrm{active})
+&=(1-h_i^2)\bigl(\operatorname{arctanh}h_1-
+\operatorname{arctanh}h_0\bigr)^2
+=d^2(1+O(\log^{-2}T)).
+\end{aligned}
+$$
+
+采用定向积分时，$d<0$ 也满足这些公式。条件均值为 $O(d^2)$；跨区间及擦除的混合均值方差为 $O(p\sum_j\pi_j\Delta_j^4)=O(pD_T/\log^2T)$，因而也是 $O(p/\log^4T)$。条件化遂给出
+
+$$
+\mathbb E_i\ell=\frac{2i-1}{2}pD_T(1+o(1)),\qquad
+\operatorname{Var}_i\ell=pD_T(1+o(1)).
+$$
+
+对数的 Taylor 展开给出一致界 $|\ell-\mathbb E_i\ell|=O(1/\log T)$，包括擦除情形。总方差趋于 $\kappa E>0$，故这些中心化、独立、有界的增量满足标量 Lindeberg 条件。因此其总和的极限律为 $\mathcal N((2i-1)\kappa E/2,\kappa E)$。在零处设阈值即得所述高斯风险。这证明全部有限 $\kappa$ 情形，结合亲和度便得所断言的无穷情形。
+
+**细化区间与单次切分。** 在每个被细分的区间上应用 Cauchy--Schwarz，便知细化使 $E$ 增大：它们是 $f$ 的区间平均投影的 $L^2[0,1]$ 范数平方。由 $f$ 的一致连续性，
+
+$$
+E\longrightarrow\int_0^1 f(t)^2\,dt
+\quad\text{as the mesh of fixed partitions tends to zero}.
+$$
+
+这是先取固定分割渐近后，极限能量之间的极限，不是关于随 $T$ 变化的分割的断言。对 $r\in(0,1)$ 处的单次单调切分，置 $F(r)=\int_0^r f(t)\,dt$、$M_f=F(1)$（区别于前文的字数 $M$），则
+
+$$
+E=\frac{F(r)^2}{r}+\frac{(M_f-F(r))^2}{1-r}
+=M_f^2+\frac{[F(r)-rM_f]^2}{r(1-r)}.
+$$
+
+在同一素数幂中心，$A_0=A_1=A$、$u_0=\pi$、$u_1=2\pi$ 给出 $f(t)=A(\cos\pi t-\cos2\pi t)$、$M_f=0$ 及 $F(1/2)=A/\pi$。所以 $r=1/2$ 的切分给出 $E=4A^2/\pi^2$，而无标签时的主阶对比为零。
+
+对同一素数幂中心处的精确相反失谐 $x_\pm=q\exp(\pm u/T)$，$u$ 固定，在每个固定分割上 $f$ 均恒为零。更精确地说，两个 C.1 余弦主项在各区间上的积分相同，逆平方根前因子相差 $O(1/T)$，归一化误差为 $O(\log T/T)$。因此
+
+$$
+\Delta_j=O(\log T/T),\qquad
+\frac{K_Tp_T(\log T)^2}{T^2}\longrightarrow0
+\quad\Longrightarrow\quad R^{*,B}_{T,K_T}\longrightarrow\frac12.
+$$
+
+确实，前因子差在归一化后的贡献为 $O(1/(T\log T))$，由误差项控制；应用亲和度下界即可。这是单向的低预算结论。
+
+**一位比较标签。** 现在使用确定性、通常非单调的标签
+
+$$
+B=\boldsymbol1\{c_1(\gamma)\ge c_0(\gamma)\},\qquad
+\Delta(\gamma)=c_1(\gamma)-c_0(\gamma).
+$$
+
+这里 $\Delta$ 是逐点曲线差，不是前面的条件偏置差。在同一最不利中点模型下，它的单次总变差恰好保留完整披露高度实验的总变差：
+
+$$
+\operatorname{TV}(P_0^{B,Y},P_1^{B,Y})
+=\frac{ap}{2}\sum_{b=0}^1
+\left|\mathbb E_\gamma[\boldsymbol1\{B=b\}\Delta]\right|
+=\frac{ap}{2}\mathbb E_\gamma|\Delta|
+=\operatorname{TV}(P_0^{\gamma,Y},P_1^{\gamma,Y}).
+$$
+
+这是因为第 $b$ 类内各符号质量差为 $sap\mathbb E[\boldsymbol1\{B=b\}\Delta]/2$，擦除质量相等。绝对差求和再除以二给出第一个等号；每类内 $\Delta$ 符号固定，给出第二个等号，平局贡献为零。条件原始信道核给出相同的单次最优极小极大 Bayes 错误概率。此等式不声称多次试验的精确充分性。
+
+显式的一致规则使用 $W=(2B-1)Y$ 及其已知均值 $\mu_i=\mathbb E_iW$。于是
+
+$$
+\mu_1-\mu_0=ap_T\mathbb E_\gamma|\Delta|,\qquad
+\operatorname{Var}_i W\le\mathbb E_iW^2=p_T,\qquad
+\mathbb E_\gamma|\Delta|\ge\frac12\mathbb E_\gamma\Delta^2.
+$$
+
+末项不等式使用 $|\Delta|\le2$。将 $\sum_{k=1}^K W_k$ 与 $K(\mu_0+\mu_1)/2$ 比较，高于阈值时选假设一。Chebyshev 将任一错误概率界为 $4/[Ka^2p_T(\mathbb E|\Delta|)^2]$。对固定 $a>0$，以及步骤四已建立的 $\mathbb E\Delta^2$ 极限为正的分离轮廓，一致检验因此等价于 $K_Tp_T\to\infty$：充分性来自此界，必要性来自同一个全擦除下界 $(1-p_T)^K/2$ 及 $p_T\le1/3$。$a=0$ 时风险仍为 $1/2$。
+
+比较位编码器使用两条已知候选曲线及相位名册。与单调区间标签不同，它先分离逐点符号再平均，故相反失谐仍可区分。这是指定观测模型中的信息比较，并未构造标签编码器的物理实现。

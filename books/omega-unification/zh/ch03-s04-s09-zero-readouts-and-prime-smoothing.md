@@ -361,21 +361,25 @@ C=\mathbb E\Re(\overline Z_1Z_2)=r F(t)+(1-r)F(t)F(2t),\qquad
 r=\frac{C-F(t)F(2t)}{F(t)[1-F(2t)]}.
 $$
 
-分母非零时，配对谐波可反演出 $r$，而分开读取的两个边缘分布对每个 $r$ 都相同。若换一种耦合，$C$ 仍给出联合律的一个矩。另取热谱的三符号制备，令 $I$ 为复制指示量。若保留符号乘积 $U=X_1X_2X_3$ 与无序箱号，可用[五箱比较器](appendix-d-agreement-counts-and-height-reuse.md#ou-unordered-heat-bin-copy-moment)恢复复制对乘积矩的贡献 $\mathbb E[IU]$。若已知复制概率且其为正，除以该概率即得条件矩。
+在保留或独立重抽的模型中，分母非零时，配对谐波 $C$ 可反演出边缘读数无法识别的 $r$。对一般耦合，$C$ 只给出联合律的一个谐波矩。即使比较器精确给出带符号纵标的一致率，有限精度的谐波报告仍可能无法判定时钟是否同步。另取热谱的三符号制备，令 $I$ 为复制指示量。若保留符号乘积 $U=X_1X_2X_3$ 与无序箱号，可用[五箱比较器](appendix-d-agreement-counts-and-height-reuse.md#ou-unordered-heat-bin-copy-moment)恢复复制对乘积矩的贡献 $\mathbb E[IU]$。若已知复制概率且其为正，除以该概率即得条件矩。
 
-`MODEL` 配对也可能遮住两条路径的差别。取直达四分之一圆弧 $i\to k$ 与两段四分之一圆弧 $i\to j\to k$。提升 $q_0=(1-j)/\sqrt2$ 与 $q_1=q_0e^{i\pi/4}$ 的 Hopf 端点都是 $k$，在 $\operatorname{span}_{\mathbb R}(1,i)$ 中的平方范数份额也都是一半。以 $q_0$ 为相干参考，将两末端相位标定为载频之和 $p$ 与 $p+\delta$，其中 $\varepsilon=1/64$、$\delta=\varepsilon/4$、$p=\log4-\varepsilon/2$。[八分球面圆弧的输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
+在两条同端点、等长且以相同恒速行进的腰面路线中，进度同步与拐点对齐两种解释都可使两段带符号纵标的一致率为 $0.956$。在附录规定的标定范围内，相位坐标误差各至多为 $1/100$，均值报告的绝对误差各至多为 $1/50$，两种解释可以给出同一对排序后的均值报告。若两种解释都采用保留或独立重抽机制，一致率便唯一确定 $r$，同步解释的较小报告比拐点对齐解释的较小报告高出 $0.04703$ 以上。这个比较假定读头已将归一化进度差标定到相位上。[耦合与读数构造](appendix-g-waist-spin-calibration.md#ou-waist-aligned-corner-coincidence)
 
-由[本书引用的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点均可写作 $1/2+i\gamma$。每次试验抽取一个绝对纵标 $w=|\gamma|$。每个零点按重数计入，正负号均计，取权重 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$，其中 $\operatorname{sinc}(u)=\sin(u)/u$ 在零取一，再以总质量 $Z$ 归一化。对路径 $x=0,1$，取 $a=\sin(w/2)$、$b_x=\sin((p+\delta x-1/2)w)$。给定 $w$，以概率 $r(w)\in[1/4,1]$ 令 $\sigma,\tau$ 共用一个等概率正负号，其余情形独立抽取两个等概率正负号。另以独立开关按已知概率 $0<\lambda\le1$ 令 $\xi=\tau$，其余情形为 $\xi$ 独立抽取一个等概率正负号。给定 $w$ 及所配符号，独立抽取 $U,V,W\in\{-1,1\}$，条件均值分别为 $\sigma a,\tau b_x,\xi a$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+`MODEL` 取直达四分之一圆弧 $i\to k$ 与两段四分之一圆弧 $i\to j\to k$，分别记为路径 $x=0,1$。提升 $q_0=(1-j)/\sqrt2$ 与 $q_1=q_0e^{i\pi/4}$ 的 Hopf 端点都是 $k$，在 $\operatorname{span}_{\mathbb R}(1,i)$ 中的平方范数份额也都是一半。以 $q_0$ 为相干参考，将两路末端相位分别标定到载频和 $p$ 与 $p+\delta$，其中 $\varepsilon=1/64$、$\delta=\varepsilon/4$、$p=\log4-\varepsilon/2$。[八分球面圆弧的输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
-`ARGUED` 原来的两位给出 $\mathbb E(UV)=\mathbb E[r(w)ab_x]$，两路可以取得相同的值。第三个探测器沿用第一个的载频，却可共用第二个的符号。对每个允许的 $r(w)$ 都有 $\mathbb E(VW\mid w)=\lambda ab_x$。按同样方式对零点求和，记 $D=\sum_\gamma H(\gamma)a(b_1-b_0)$。积化和差后，$D$ 的素数幂项只来自 $4$。计入平滑项得到 $0.081<D<0.082$ 与 $2.87<Z<2.96$。
+由[本书引用的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点均可写作 $1/2+i\gamma$。每次按权重 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$ 抽取零点，再取绝对纵标 $w=|\gamma|$。正负纵标均按解析重数计入，总质量记为 $Z=\sum_\gamma H(\gamma)$。这里 $\operatorname{sinc}(u)=\sin(u)/u$，在零处取一。令 $a=\sin(w/2)$、$b_x=\sin((p+\delta x-1/2)w)$。给定 $w$，以概率 $r(w)\in[1/4,1]$ 让 $\sigma,\tau$ 共用一个公平符号，其余情形独立抽取两个公平符号。另用独立开关，以已知概率 $0<\lambda\le1$ 令 $\xi=\tau$，其余情形独立抽取公平符号 $\xi$。给定 $w$ 和这三个符号，独立抽取 $U,V,W\in\{-1,1\}$，条件均值分别为 $\sigma a,\tau b_x,\xi a$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
-以两路 $VW$ 均值的中点为阈值，总变差误差严格小于 $\lambda D/(4Z)$ 时仍可区分。这个半径在 $0.0068\lambda$ 与 $0.0072\lambda$ 之间，对 $(U,V,W)$ 的完整联合律也是锐的。存在同一个合规的共用率使两路的 $UV$ 与 $UW$ 均值相同，只有 $VW$ 均值不同。两联合律的中点到各自的距离恰等于上述半径。若开关复制 $\sigma$，同一共用率使三组两位乘积的均值全部相同，由同时反号对称性知联合律也相同。[推导与精确界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287420675) 另取四符号热谱制备，让标签通过误报通道。重新配重会改变两路之间的可分距离。[热谱的四符号算例](appendix-d-agreement-counts-and-height-reuse.md#ou-noisy-tag-refitted-height-reuse)给出精确的缩减比例。
+`ARGUED` 前两位的边缘都是公平的，其联合律由 $\mathbb E(UV)=\mathbb E[r(w)ab_x]$ 决定。存在同一个合规的 $r(w)$ 使两路的这个矩相等。第三个探测器沿用第一个的载频，并通过开关复制第二个的符号，所以对每个允许的 $r(w)$ 都有 $\mathbb E(VW\mid w)=\lambda ab_x$。记 $D=\sum_\gamma H(\gamma)a(b_1-b_0)$，求和沿用同样的重数约定。积化和差后，显式公式中的素数幂项只来自 $4$。计入平滑项后，$0.081<D<0.082$，且 $2.87<Z<2.96$。
 
-`ARGUED` 在保留或重抽模型中，可用一个比特读取原来的谐波，条件点击概率取 $(1-\Re(\overline Z_1Z_2))/2$。在全带宽中心泊松谱下令 $s=c_\eta t\log(1/t)$。当 $t\downarrow0$，共用与独立两端的点击概率分别渐近于 $s/2$、$3s/2$。在固定对称带宽下令 $s=\mu_2t^2$，其二阶矩 $\mu_2>0$，此时两种概率分别渐近于 $s/4$、$5s/4$。这是由共用时两相位相减后只剩 $t\Gamma$，独立时两个谐波的期望相乘得到的。
+两路的 $VW$ 均值相差 $\lambda D/Z$。以中点为阈值，每路报告律的总变差误差严格小于 $\lambda D/(4Z)$ 时仍可区分。这个半径介于 $0.0068\lambda$ 与 $0.0072\lambda$ 之间，对完整的 $(U,V,W)$ 联合律也是锐的。取使 $UV$ 均值相等的同一个 $r(w)$，两路的 $UW$ 均值也相等。由同时反号对称性，完整联合律的差异只来自 $VW$，两联合律的中点到各自的总变差距离都恰等于该半径。若开关改为复制 $\sigma$，这个共用率使三组两位乘积的均值全部相同，同时反号对称性随即给出相同的完整联合律。[推导与精确界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287420675) 另取四符号热谱制备，让标签通过误报通道。重新配重会改变两路之间的可分距离。[热谱的四符号算例](appendix-d-agreement-counts-and-height-reuse.md#ou-noisy-tag-refitted-height-reuse)给出精确的缩减比例。
+
+`ARGUED` 回到开头的保留或独立重抽模型。用条件点击概率 $(1-\Re(\overline Z_1Z_2))/2$ 生成一个比特，其平均点击率为 $(1-C)/2$。共用纵标时，相位差只剩 $t\Gamma$，独立抽取时，两个谐波的期望相乘。在全带宽中心泊松谱下令 $s=c_\eta t\log(1/t)$，当 $t\downarrow0$ 时，共用与独立两端的点击概率分别渐近于 $s/2$、$3s/2$。在二阶矩为 $\mu_2>0$ 的固定对称带宽下令 $s=\mu_2t^2$，两种概率分别渐近于 $s/4$、$5s/4$。
 
 对这两种频带，在等先验下达到 $(1/2,1)$ 内任一固定的目标成功率，需要 $\Theta(1/s)$ 次独立的二值读数。中点判决利用的是与 $s$ 同阶的均值差和 $O(s/M)$ 的样本均值方差。成功率超过 $1/2$ 的部分至多是两候选至少点击一次的概率之和的一半，而在 $Ms\to0$ 时两概率都趋于零。
 
 `MODEL / ARGUED` 在两条等时腰面路线的模型中，只记录两批点击计数之差的绝对值，就能在探测时钟偏移至多为全程的 $1/12$、每张直方图的总变差误差至多为 $4.45\times10^{-8}$ 时区分两路。若允许时钟偏移达到全程的 $1/6$，并把第一批固定在起点，两路的五格直方图随探测时刻的变化可以完全相同。 [探测器标定与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-waist-paired-count-difference)
+
+即使两路保持相同的子午记忆投影，三个带地址的终点点击概率也能区分两路。在等长腰面的四点谱算例中，分别拟合增益时，每项概率误差达到约 $0.4769$ 个百分点才首次允许共同报告。 [终点读数与增益拟合](appendix-g-waist-spin-calibration.md#ou-waist-marginal-click-gains)
 
 <a id="readout-native-real-echo-blind-order"></a>
 
@@ -453,6 +457,8 @@ $$
 
 由经典 RH 给出的临界线和尖截断兰道估计，对任一种擦除，若报告总次数至多为 $\lfloor\log T/(4\log 35)\rfloor$ 的全部 Laurent 矩，两种掩码的逐项矩差均为 $O(T^{-1/2}\log T)$，常数对该次数范围内的所有矩一致。两个掩码的点质量在最大范数下相差 $1$，而两份矩报告的中点到各自报告的距离至多为上述上界的一半。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断兰道估计](appendix-c.md#尖截断的陆道和) · [次数界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365674776) 以实际带符号纵坐标准备四次点击时，[三份滞后分布可完全相同](appendix-d-agreement-counts-and-height-reuse.md#ou-actual-zeros-three-lag-match)，即便两路的末端投影份额不同。第四个正滞后可区分所给总体分布。
 
+三槽复测把同一实验的两条路线校到相同的有符号均值时，分布仍可能不同。在首次容许均值相等的滑移预算下，中心化读数的三次多项式在两路上仍有不同的期望。 [三次读数与滑移标定](appendix-g-waist-spin-calibration.md#ou-waist-cubic-slip-reading)
+
 ## C.9.4 每条较短子路径都已标定，整段拼接还有自由度吗？ {#readout-ou-native-proper-route-marginals}
 
 设一条路径含 $m\geq3$ 段。即使每个真子集上的纵标联合律都相同，两种制备仍可在整段相位上分开。取两个不同的正零点纵标 $a<b$，令 $u$ 在 $a,-a$ 处分别取 $1,-1$，令 $v$ 在 $\pm b$ 处取 $1$、在 $\pm a$ 处取 $-1$，其他点均取零。记 $k=2\lfloor m/2\rfloor$。由完整独立联合律 $\prod_j p_{x_j}$ 出发，加减如下有限扰动：
@@ -471,15 +477,10 @@ $$
 
 一个四格算例保留全部三格边缘；均匀抽取两个读数作参考后，合格的四阶符号却有条件均值 $u$。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-unlabeled-quartet-reference-pairs)
 
-共用振荡钟的符号若按两态 Markov 链切换，固定偏移和线性漂移会在多次曝光中留下三个干扰项。在留态概率为 $5/16$ 的算例中，四个曝光序号的带符号权重足以同时消去三项，保留超过理想均值差的 $99.4\%$。 [转移递推与读数权重](appendix-a-transfer-spectrum.md#ou-transfer-anti-persistent-clock-drift)
+若共用振荡钟的时滞符号服从平稳、两态等概率的一阶 Markov 链，可将多次曝光的平方弦长和按曝光序号加权。在留态概率为 $5/16$、时滞偏角满足 $\cos\delta=2/5$ 的算例中，曝光从 $0$ 编号，共 $13$ 次，只在序号 $1,10,11,12$ 上取非零的带符号权重，就能同时消去固定偏移和线性漂移产生的三个干扰项。按权重绝对值之和归一化后，所得最坏情形均值差超过理想标定下最小均值差的 $99.43\%$。[转移递推与读数权重](appendix-a-transfer-spectrum.md#ou-transfer-anti-persistent-clock-drift)
 
-**参考点漂移下的折叠时钟。** `MODEL / ARGUED / CERT` 对[腰球面上的等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)，假设理想测地接合、静态乘积度量、相同的恒定亚光速及共同初始指针的平行输运。以两条不同终端指针的角平分线注册切平面，两路指针的平方分量相同。另设带符号探测器，将相反的横向分量标定为制备 $Re^{\pm ia}$。由引入的临界线定理 [@thm-ou-ch03-imported-rh]，非平凡零点为 $1/2+i\gamma$。取 [@ex-ou-first-two-ordinates-prime-certificate] 中的首两枚正纵标，设 $a=\gamma_1/24$、$b=\gamma_2/22$。用对称 theta 尾部积分 $M(z)=\int_1^\infty\sum_{n\ge1}e^{-\pi n^2t}(t^{z/2}+t^{(1-z)/2})\,dt/t$，记 $Q(t)=M(1/2+it)/M(1/2)$、$R=Q(a)$、$u=R\cos(2a)$、$v=R\sin(2a)$、$k=Q(b)\sin b$。$M$ 的反射对称性由 [Mellin 重构](lean:D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction) 给出。
 
-先固定参考点，再等概率抽取两路共用的振子相位 $\pm a$，将两种制备乘以同一个单位复相位因子。第一种制备位于 $(R,0)$ 或 $(u,v)$，第二种位于 $(R,0)$ 或 $(u,-v)$，两路在相反的时钟符号处达到实轴点。三个同时读取的参考通道为 $A=(r,s)$、$B=(j,k+h)$、$C=(l,-k+w)$，每个漂移坐标的绝对值至多为 $\eta=1/20$。每份报告将四点的全部六条平方弦长排序。两路各自的精确报告律相同，当且仅当 $s=0$、$h+w=0$ 且 $j=l$。共同的参考点间弦长在排序表的 $\ell^1$ 距离中相消。
-
-保留共用时钟符号，求两种相位下表距的平均值，并允许每份报告独立地在非负排序表内移动，$\ell^1$ 误差半径为 $\epsilon$。此标定下最坏情形的平均距离为 $2(E-\epsilon)_+$。保持镜像的漂移给出 $E=2v(k-\eta)-(R-u)\eta$，任意共同漂移给出 $E=2v(k-\eta)-(3R-u)\eta$。由纵标区间和 $1-4t^2/121\le Q(t)\le1$，分别得 $1.32<E<1.40$ 和 $1.22<E<1.302$。达到锐阈值时两种相位下的配对报告均可取中点重合。非镜像漂移可能使单个相位更早失去分辨力。
-
-有理算例取 $(R,u,v,k)=(1,5/13,12/13,4/5)$，$A=0$、$B=(1/20,k)$、$C=(-1/20,-k)$。参考点的质心为零，三张表的弦长平方和均为 $407/50$，但以排序表的 $\ell^1$ 距离为代价，两路各自的精确报告律之间的 Wasserstein-1 距离为 $1/13$。估计报告律需要独立试验。探测器、振子和 Mellin 传递均为该几何实验的额外仪器假设。[推导与有理数精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336413437) 若只保存无标号四格记录的六个特征函数读数，两路即使使用相同的逐格输入标签边缘分布，各按本路线的确定性读数函数校准并加噪后，六项报告也可完全相同。测得的单格边缘允许有差别。附录给出两套制备与误差分布，在同一解上逐项核算。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
+四通道模型中，任去掉一个通道，两路的记录律就相同。保留六条弦长，可在给定误差界内测出符号积。 [读数条件与弦长界](appendix-a-complementary-calibration-design.md#ou-waist-four-origin-free-chords) 保留共同振荡钟的符号后，可比较参考点漂移下的两路读数。 [折叠时钟与参考点漂移](appendix-a-complementary-calibration-design.md#ou-folded-clock-drifting-references)另一项实验在同一滞后量下抽取四个耦合标签，对经过标定与加噪的四个标量只保存六项条件特征函数值。在该实验中，两路即使使用相同的逐格输入标签边缘分布，各按本路线的确定性读数函数校准并加噪后，六项报告也可完全相同。测得的单格边缘允许有差别。附录给出两套制备与误差分布，在同一解上逐项核算。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
 
 ## C.9.5 已验证的 RH 对平滑后的素数余项给出什么？ {#readout-ou-rh-prime-smoothing-window}
 

@@ -224,100 +224,15 @@ Each class word has exactly $\prod_hc_{j_h}$ compatible address words. Given the
 
 At $\kappa=0$, the full row $b_j/\sum_i b_i$ still identifies weight ratios, while every $a,u$ is invisible. For $m\ge2$, $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ is strictly positive at positive gain and zero at zero gain, so exact population laws distinguish them. For $m=1$, each step is uniform within the sole duration class, and every gain and preparation is invisible. Every finite collection of realized legal records still has positive likelihood at every admissible tuple. Neither the global classification nor compact-box finite population identification therefore gives a universally error-free certificate from finite random data. Selecting a physical preparation, gain and clock unit remains separate. This classification is `ARGUED` mathematics within the stated `MODEL`, not new Lean verification or complete unification.
 
-## Exact inversion gain for affine preparations {#ou-waist-affine-exact-gain-details}
+## Exact inversion gain for affine preparations
 
-The [waist exposure model](appendix-g-waist-spin-calibration.md#ou-waist-affine-preparation-moments) identifies preparation moments from complete records. The bounds below quantify how reporting error propagates into those moments.
+The inversion bounds depend on the preparation model. <a id="ou-waist-affine-exact-gain-details"></a>[Exact inversion gain for affine preparations](appendix-a-native-calibration-inversion.md#ou-waist-affine-exact-gain-derivation)
 
-`ARGUED` Let the preparation parameter $t$ range over a subset of $\mathbb R^d$ with nonempty interior. Suppose the one-shot probability vector is $p(t)=b+At$, with $A$ of full column rank. Hold $t$ fixed for the run and draw $n\ge1$ conditionally independent exposures. Compare two preparations with matching moments of every degree below $n$. Write $\Delta M_n$ for the difference of their highest moment tensors and $\Delta R_n$ for the difference of their full $n$-shot probability tensors. Expansion of the conditional probability product cancels every lower-degree term, leaving
-
-$$
-\Delta R_n=A^{\otimes n}\Delta M_n,\qquad
-\|\Delta M_n\|_F\le\sigma_{\min}(A)^{-n}\|\Delta R_n\|_F .
-$$
-
-Two admissible preparations attain the gain exactly. Choose a unit right singular vector $v$ for the smallest singular value and place $n+1$ equally spaced points $t_j=t_*+jh v$, $0\le j\le n$, inside the preparation region. Give them weights $\binom nj/2^{n-1}$ and allocate them to the two preparations according to the sign of $(-1)^{n-j}$. The weights sum to one in each preparation. The $n$th forward difference cancels all lower moments and yields highest moment difference $(n!h^n/2^{n-1})v^{\otimes n}$, attaining the displayed norm ratio.
-
-`CERT` Take four outcomes, $b=(1,1,1,1)/4$, slope columns $(1,-1,0,0)/8$ and $(0,0,1,-1)/16$, and parameter in $[-1,1]^2$. The exact two-exposure gain is $128$. A bit that reports whether the first outcome occurred depends only on the first parameter. Equal weights on the four corners and equal weights on the two same-sign corners give the same first-parameter law, hence the same bit records at every length. Their mixed second moments are zero and one, respectively. In the full two-exposure record, the probability of the first outcome followed by the third differs by $1/128$. [Finite-difference construction and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346619912)
-
-### Exact gain on a fixed preparation list {#ou-waist-catalogue-exact-gain-details}
-
-`ARGUED` Suppose the parameter must be chosen from a nonempty list $\{t_1,\ldots,t_N\}$. The possible directions of the highest-moment difference between two preparations with matching lower moments are exactly the nonzero directions in the subspace
-
-$$
-S_n=\left\{\sum_j c_j t_j^{\otimes n}:
-          \sum_j c_j t_j^{\otimes k}=0\text{ for all }0\le k<n\right\}.
-$$
-
-Use $t_j^{\otimes0}=1$. The coefficients of any nonzero moment difference have equal positive and negative total mass. Normalizing the two parts gives admissible preparations with a difference in the same direction. If $S_n=\{0\}$, the lower moments determine the $n$th moment. Otherwise restrict $A^{\otimes n}$ to $S_n$. When this restriction is injective, its least singular value gives the exact worst-case inverse gain by taking the reciprocal. A pair of normalized preparations attains it. With a nonzero kernel, some two preparations give identical full records and different highest moments. The statement allows $A$ itself to have deficient rank because the preparation list determines the directions that need to be resolved.
-
-For $n+1$ different points on a line, let $s_j$ denote their scalar coordinates on that line. Use coefficients $c_j=1/\prod_{k\ne j}(s_j-s_k)$. These are the leading coefficients of the Lagrange basis polynomials, so $\sum_j c_j s_j^k=0$ for $k<n$, and $\sum_jc_j s_j^n=1$. Normalizing the positive and negative parts then gives two preparations with matching lower moments.
-
-`CERT` In the four-outcome model above, restrict the list to $(0,0),(1/3,0),(1,0)$. One preparation uses the endpoints with weights $2/3,1/3$. The other uses only the listed point $(1/3,0)$. Their second moments along the first axis differ by $2/9$. The attainable difference space is the line spanned by the square tensor of that axis, giving exact gain $32$. Placing the same three coordinates along the second parameter axis gives exact gain $128$ for the full record. A bit that reports whether the first outcome occurred gives the same record law everywhere on this second list. [Rational checks for fixed and unequally spaced preparations](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346881922)
-
-### Highest-moment gain when lower moments also vary {#ou-waist-affine-unmatched-moment-gain-details}
-
-`ARGUED` For a scalar preparation parameter, let the single-exposure probability vector be $p(t)=b+ta$, with $a\ne0$, $\sum_x b_x=1$, and $\sum_x a_x=0$. Choose $t$ once and take $n\ge1$ conditionally independent exposures. Suppose the preparation domain contains at least $n+1$ distinct parameters. Compare two arbitrary preparations, with lower moments allowed to vary. Write $r=(a\cdot b)^2/(\|a\|^2\|b\|^2)$. The exact Frobenius gain for recovering the $n$th moment from the full ordered probability tensor is
-
-$$
-\sup_{\Delta R_n\ne0}
-\frac{|\Delta m_n|}{\|\Delta R_n\|_F}
-=\frac{\sqrt{1-r^n}}{\|a\|^n(1-r)^{n/2}} .
-$$
-
-Let $S=\operatorname{span}\{a,b\}$ and choose a unit vector $f\in S$ perpendicular to $b$ with $f\cdot a>0$. The mass conditions make $a,b$ linearly independent, so $r<1$. Project the all-ones vector onto $S$ and normalize the result to $w$. Then $w$ is perpendicular to $a$ and $(f\cdot w)^2=r$. Symmetric record differences lie in the hyperplane of $\operatorname{Sym}^n S$ perpendicular to $w^{\otimes n}$ because their total mass is zero. The coefficients of the powers of $t$ in $(b+ta)^{\otimes n}$ form a basis of $\operatorname{Sym}^n S$. The constant moment cancels between the two preparations, and the other coefficients span that hyperplane.
-
-On the hyperplane, $\langle f^{\otimes n},\Delta R_n\rangle=(f\cdot a)^n\Delta m_n$. Projecting $f^{\otimes n}$ onto the hyperplane gives a vector of norm $\sqrt{1-r^n}$, which yields the exact functional norm. A Vandermonde system on any $n+1$ distinct admissible parameters realizes every moment-difference direction by coefficients of total mass zero. Normalizing their positive and negative parts separately gives two preparations that attain the gain.
-
-`CERT` Take $b=(3/4,1/4)$, $a=(1/8,-1/8)$ and $t\in[-1,1]$. The squared gain for general $n$ is $40^n-8^n$. For two exposures, one preparation uses weights $13/24,11/24$ at $-1,1$, and the other uses $0$. The moment differences are $(-1/12,1)$ and the ordered record differences are $(0,-1/96,-1/96,1/48)$, giving exact gain $16\sqrt6$. With matched first moments, the exact second-moment gain of the same instrument is $32$. [Rational check for two exposures](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7347644026)
-
-### Inversion gain for several preparation parameters {#ou-waist-multivariate-free-moment-gain-details}
-
-`ARGUED` Let $p(t)=b+At$, with $\mathbf1^\top b=1$, $\mathbf1^\top A=0$, $A$ of full column rank, and a preparation domain with nonempty interior. Hold $t$ fixed for a run of $n\ge1$ conditionally independent exposures. Compare two preparations with lower moments allowed to vary. Set $S=\operatorname{span}(\{b\}\cup\operatorname{im} A)$. Let $w$ be the unit direction of the all-ones vector projected onto $S$, and put
-
-$$
-D=(I-bb^\top/\|b\|^2)A,\qquad L=D^+,\qquad u=(Lw)^{\otimes n},
-$$
-
-where $D^+$ is the Moore–Penrose pseudoinverse. The mass conditions make $b$ linearly independent of the columns of $A$, so $D$ has full column rank. Since $Lb=0$ and $LA=I$, the map $L^{\otimes n}$ sends full record differences to their $n$th moment differences.
-
-Record differences lie in the hyperplane of $\operatorname{Sym}^n S$ perpendicular to $w^{\otimes n}$. A nonzero polynomial of total degree at most $n$ cannot vanish throughout a domain with interior. It follows that the probability tensors $p(t)^{\otimes n}$ span $\operatorname{Sym}^n S$. They all have unit total mass, so any direction in the hyperplane can be written as a finite combination of these tensors whose coefficients sum to zero. Normalizing the positive and negative parts separately gives two admissible preparations realizing that direction. The squared exact Frobenius gain is therefore the largest eigenvalue of the following operator on symmetric parameter tensors.
-
-$$
-\lambda_{\max}\!\left(\bigl((D^\top D)^{-1}\bigr)^{\otimes n}-u u^\top\right).
-$$
-
-The term from projection onto the mass-zero hyperplane has rank at most one. With one parameter, the formula reduces to the closed form in the previous subsection.
-
-`CERT` Take $b=(1/4,1/4,3/8,1/8)$ with slope columns $(1,-1,0,0)/8$ and $(0,0,1,-1)/16$, and $t\in[-1,1]^2$. Then $D^\top D=\operatorname{diag}(1/32,1/144)$ and $Lw=(0,-4)$. For two exposures the three symmetric directions have eigenvalues $1024,4608,20480$, giving exact gain $64\sqrt5$. One preparation puts weights $21/40,19/40$ at $-1,1$ on the second parameter axis, and the other uses the origin. The second-moment difference has norm one, and the ordered record difference has squared norm $1/20480$, attaining the bound. [Multivariate derivation and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348107619)
-
-### When does the baseline probability increase inversion gain? {#ou-waist-affine-gain-growth-details}
-
-`ARGUED` Set $G_0=(A^\top A)^{-1}$, $z=G_0 A^\top b$, $b_\perp=b-Az$, and $v=z/\|b_\perp\|$. The mass conditions give $b_\perp\ne0$. A rank-one inverse update gives $(D^\top D)^{-1}=G_0+vv^\top$. The mass direction is $w=b_\perp/\|b_\perp\|$, so $Lw=-v$. With lower moments free to vary, the squared gain operator is
-
-$$
-K_n=(G_0+vv^\top)^{\otimes n}-(vv^\top)^{\otimes n}.
-$$
-
-Let $\lambda=\lambda_{\max}(G_0)$, $\Lambda=\lambda_{\max}(G_0+vv^\top)$, and $\beta=\|v\|^2$. Matching lower moments gives squared gain $\lambda^n$. On the symmetric tensor space, $\Lambda^n-\beta^n\le\lambda_{\max}(K_n)\le\Lambda^n$. Subtracting a positive semidefinite term gives the upper bound. The Rayleigh quotient on the $n$th tensor power of a top unit eigenvector of $G_0+vv^\top$ gives the lower bound. Positive definiteness of $G_0$ gives $\Lambda>\beta$, so the $n$th root of the gain tends to $\sqrt{\Lambda}$.
-
-For every $n\ge2$, allowing lower moments to vary strictly increases gain exactly when $\Lambda>\lambda$. Let $E$ be the top eigenspace of $G_0$. If $v$ has a nonzero projection onto $E$, choose a unit $x\in E$ with $\gamma=(v\cdot x)^2>0$. The Rayleigh quotient at $x^{\otimes n}$ is $(\lambda+\gamma)^n-\gamma^n>\lambda^n$. If $v\perp E$ and $\Lambda>\lambda$, choose orthogonal unit eigenvectors $x\in E$ and $y$ of $G_0+vv^\top$ for $\lambda$ and $\Lambda$, respectively. The symmetrized tensor with one $x$ and $n-1$ copies of $y$ lies in the kernel of the correction term and gives eigenvalue $\lambda\Lambda^{n-1}>\lambda^n$. If $\Lambda=\lambda$, then $v\perp E$, and $x^{\otimes n}$ for any unit $x\in E$ attains the upper bound $\lambda^n$. For one exposure, $K_1=G_0$.
-
-When $v\perp E$, the threshold can be computed directly from $G_0$. We have $\Lambda>\lambda$ exactly when $v^\top(\lambda I-G_0)^+v>1$. On $E^\perp$, conjugating by the inverse square root of the positive definite $\lambda I-G_0$ makes the subtracted rank-one term have this value as its only possible nonzero eigenvalue.
-
-`CERT` Take slope columns $(1,-1,0,0)/8$ and $(0,0,1,-1)/9$ and parameter domain $[-1/4,1/4]^2$, so $G_0=\operatorname{diag}(32,81/2)$. The baselines $(1/2,1/8,3/16,3/16)$ and $(9/16,1/16,3/16,3/16)$ tilt only along the first parameter axis. They give $\beta=144/17$ and $\beta=256/17$, respectively, on either side of the threshold $17/2$. The second baseline increases gain for every $n\ge2$, and the first leaves the gain equal to the matched-moment value. [Threshold derivation and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348484908)
-
-### How much does the rank-one correction reduce the top eigenvalue? {#ou-waist-affine-spectral-deficit-details}
-
-`ARGUED` Put $H=G_0+vv^\top$ and $\kappa_n=\lambda_{\max}(K_n)$, with $\Lambda=\lambda_{\max}(H)$ and $\beta=\|v\|^2$ as above. If the top eigenspace of $H$ contains a unit vector $y\perp v$, its power $y^{\otimes n}$ attains $\kappa_n=\Lambda^n$. Otherwise the top eigenvalue is simple. Let $y$ be its unit eigenvector and set $a=|\langle v,y\rangle|^2>0$. Then $\kappa_n<\Lambda^n$, because the rank-one term is positive on $y^{\otimes n}$, the only top eigendirection of $H^{\otimes n}$.
-
-On the symmetric tensor space, put $e=y^{\otimes n}$ and $u=v^{\otimes n}$. Let $w$ be the projection of $u$ onto $e^\perp$ and $B$ the restriction of $H^{\otimes n}$ to $e^\perp$. For at least two parameters write $\Lambda_2$ for the second eigenvalue of $H$. The preceding lower bound shows that if $d_n=\Lambda^{n-1}(\Lambda-\Lambda_2)-\beta^n>0$, then $\kappa_n$ exceeds $\lambda_{\max}(B)=\Lambda^{n-1}\Lambda_2$. In that interval the rank-one eigenvalue equation $1=\langle u,(H^{\otimes n}-\kappa_n I)^{-1}u\rangle$ splits along $e$ and $e^\perp$, giving
-
-$$
-\Lambda^n-\kappa_n
-=\frac{a^n}{1+\langle w,(\kappa_n I-B)^{-1}w\rangle}.
-$$
-
-Since $\|w\|^2=\beta^n-a^n$, the right-hand side lies between $a^n/[1+(\beta^n-a^n)/d_n]$ and $a^n$. The inequality $\beta<\Lambda$ makes $d_n>0$ for sufficiently large $n$. Both bounds divided by $a^n$ tend to one. Thus the deficit is asymptotic to $a^n$, and the relative deficit is asymptotic to $(a/\Lambda)^n$. With a single parameter the complement is empty and the deficit is exactly $a^n$. [Rank-one spectral deficit derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351563736)
+- <a id="ou-waist-catalogue-exact-gain-details"></a>[Exact gain on a fixed preparation list](appendix-a-native-calibration-inversion.md#ou-waist-catalogue-exact-gain-derivation)
+- <a id="ou-waist-affine-unmatched-moment-gain-details"></a>[Highest-moment gain when lower moments also vary](appendix-a-native-calibration-inversion.md#ou-waist-affine-unmatched-moment-gain-derivation)
+- <a id="ou-waist-multivariate-free-moment-gain-details"></a>[Inversion gain for several preparation parameters](appendix-a-native-calibration-inversion.md#ou-waist-multivariate-free-moment-gain-derivation)
+- <a id="ou-waist-affine-gain-growth-details"></a>[When does the baseline probability increase inversion gain?](appendix-a-native-calibration-inversion.md#ou-waist-affine-gain-growth-derivation)
+- <a id="ou-waist-affine-spectral-deficit-details"></a>[How much does the rank-one correction reduce the top eigenvalue?](appendix-a-native-calibration-inversion.md#ou-waist-affine-spectral-deficit-derivation)
 
 ## What can raw durations distinguish when the initial native orbit is unknown? {#ou-population-unknown-native-orbit}
 
@@ -379,9 +294,9 @@ These weights remain positive, finite and fixed across all paths of their respec
 
 ### Can an unmarked frame shared across trials distinguish mirror images? {#ou-population-tetrahedral-orbits}
 
-Keep the six signs on the two arms, allowing the twelve proper tetrahedral rotations to act on all trials together. Let $P_T$ be the address law at the actual zeros and $S_T$ the [continuous scan law](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365477663) starting each segment at its actual zero ordinate and normalizing by total length. Write $a\in\{-1,1\}^6$ for an address and $c=(x,y)$ for the coefficients on the two arms. Classical RH [@thm-ou-ch03-imported-rh] makes $p^{\rho-1/2}$ a pure phase. Conditional on the ordinate, draw each sign independently with mean equal to the cosine of its prime phase. The fixed-frequency Landau formula gives $\log T\,[P_T(a)-S_T(a)]\to-a\cdot c/64$. The readings below are limits of normalized product contrasts for fixed bounded reports on independent draws. Averaging an unmarked direction cancels its coefficient in a single observation. With two independent draws in the same frame, one can still report the inner product of the left sign vector from the first draw and the right sign vector from the second. Choose the point or scan law for each draw, take the alternating sum of the four means, and multiply by $(\log T)^2$. The limit is $x\cdot y$. For $k$ independent draws the product contrast, scaled by $(-\log T)^k$, gives access to every tetrahedrally invariant polynomial in the components of $c$ that is homogeneous of degree $k$. Assign the coordinate signs in each monomial to distinct draws and average over the twelve common rotations.
+`MODEL` Keep the six signs on the two arms, allowing the twelve proper tetrahedral rotations to act on all trials together. Let $P_T$ be the address law obtained by drawing positive zero ordinates uniformly by analytic multiplicity in $[T,2T]$ and $S_T$ the [continuous scan law](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365477663) starting each segment at its actual zero ordinate and normalizing by total length. Each segment length differs from the gap from that ordinate to the next by a uniform $O(1/T)$. After normalization by total length, expectations of bounded reports differ from those of the continuous uniform window by $O(\log T/T)$. Write $a\in\{-1,1\}^6$ for an address and $c=(x,y)$ for the coefficients on the two arms. Classical RH [@thm-ou-ch03-imported-rh] makes $p^{\rho-1/2}$ a pure phase. Conditional on the ordinate, draw each sign independently with mean equal to the cosine of its prime phase. `ARGUED` The fixed-frequency Landau formula gives $\log T\,[P_T(a)-S_T(a)]\to-a\cdot c/64$. The readings below are limits of normalized product contrasts for fixed bounded reports on independent draws. Averaging an unmarked direction cancels its coefficient in a single observation. With two independent draws in the same frame, one can still report the inner product of the left sign vector from the first draw and the right sign vector from the second. Choose the point or scan law for each draw, take the alternating sum of the four means, and multiply by $(\log T)^2$. The limit is $x\cdot y$. For $k$ independent draws the product contrast, scaled by $(-\log T)^k$, gives access to every tetrahedrally invariant polynomial in the components of $c$ that is homogeneous of degree $k$. Assign the coordinate signs in each monomial to distinct draws and average over the twelve common rotations.
 
-Put $L_i=sx_i+ty_i$. Observations of orders two, three and four give $\sum_i L_i^2$, $\prod_i L_i$, and $\sum_i L_i^4$, determining the polynomial whose roots are the three forms $L_i^2$. Factoring it recovers the two arms up to coordinate permutations and an even number of common axis reversals. To resolve the remaining mirror choice, represent each coordinate pair by the point $(x_i^2,x_i y_i,y_i^2)$. When the arms are linearly independent and the three points are distinct, they are noncollinear. Their signed area in at least one coordinate plane gives a nonzero fourth-order reading that reverses sign if two axes are exchanged. If two points coincide, interchanging them already gives an equivalent proper frame. For the six primes $(2,3,5;7,11,13)$, interval arithmetic gives one signed fourth-order determinant of approximately $-0.00269085187961$. For one, two or three draws, these shared-frame reports have the same limiting normalized product contrasts as the mirror image. [Mirror of the actual coefficients and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366186423)
+Put $L_i=sx_i+ty_i$. Observations of orders two, three and four give $\sum_i L_i^2$, $\prod_i L_i$, and $\sum_i L_i^4$, determining the polynomial whose roots are the three forms $L_i^2$. Factoring it recovers the two arms up to coordinate permutations and an even number of common axis reversals. To resolve the remaining mirror choice, represent each coordinate pair by the point $(x_i^2,x_i y_i,y_i^2)$. When the arms are linearly independent and the three points are distinct, they are noncollinear. Their signed area in at least one coordinate plane gives a nonzero fourth-order reading that reverses sign if two axes are exchanged. If two points coincide, interchanging them already gives an equivalent proper frame. `CERT` For the six primes $(2,3,5;7,11,13)$, interval arithmetic gives one signed fourth-order determinant of approximately $-0.00269085187961$. For one, two or three draws, these shared-frame reports have the same limiting normalized product contrasts as the mirror image. [Mirror of the actual coefficients and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366186423)
 
 A uniform bound also covers degenerate inputs. If the three squared forms are distinct, $(L_1^2-L_2^2)(L_2^2-L_3^2)(L_3^2-L_1^2)$ resolves the mirror choice. For $x=(1,2,3),y=0$ and its image under exchange of the first two axes, this sixth-order reading gives $120,-120$, respectively, while all limiting normalized product contrasts through order five coincide. Thus order four suffices for linearly independent arms, and six is the sharp uniform worst-case order over all real coefficient pairs. The order counts independent draws within a group. Estimating each mean requires repeated groups. [General factorization, signed areas and a sixth-order witness](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366251920)
 
@@ -526,6 +441,66 @@ The instrument can first compare the arms at the chosen position. When they agre
 Suppose that $B$ shots share one unmarked tetrahedral frame and each group is remounted independently. All joint terms through order three agree exactly between the mirrors. The first detectable signal requires four shots. Put $a=(\log T)^2$. For $4\le B=o(a)$, reaching a fixed error rate takes a total of $\Theta(Ba^4/\binom B4)$ shots. Remounting every four shots gives a count of order $(\log T)^8$. Holding the frame for $B\asymp\log T$ shots reduces the count to order $(\log T)^5$. With a hold of $B\asymp a$, a total of $\Theta(a)$ shots is necessary and sufficient. [Binomial expansion and Gaussian limit for grouped reports](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366485711)
 
 Return to the single-position circuit that keeps one uniformly chosen sign. Its two frame protocols can be compared at a finite pair of zeros. Sample the 6,709th and 6,710th zeros with equal probability for the point preparation. For the scan start at the first and use length $\ell=M/2$, where $M$ is the normalized angular discrepancy between the two routes. Interval integration of the phases covers the full range of admissible lengths. With a fresh frame every four shots and the actual length known, reaching $10\%$ equal-prior error requires at least $1.98\times10^{36}$ independent groups. With one frame held throughout, comparing the six sample means with the two candidate orbits requires at most $1.23\times10^{12}$ shots, even when only the length interval is known. [Actual zero pair, angular discrepancy and finite sample bounds](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366547480)
+
+## Repeated readings with erased mounting labels {#ou-waist-erased-angle-risk-details}
+
+`ARGUED` In the [zero window for the equal-time waist routes](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint), fix the randomized angle selection and the angle-dependent bit flip, and retain only the output bit. Let $p$ be the first route's minimum probability of output one over the allowed heights, and $q$ the second route's maximum, with $0<q<p<1$. The height may depend on earlier bits. Choose it before drawing the current mounting independently. Draw a fresh gate address and click conditional on the height. The first route then has conditional probability at least $p$ for every past history, and the second at most $q$. The allowed preparations include independent repetitions at the heights that attain these extrema.
+
+With equal prior probabilities, the least worst-case error after $n$ exposures is
+
+$$
+\mathcal R_n=\frac12\sum_{k=0}^n
+  \min\!\left\{\binom nk p^k(1-p)^{n-k},
+               \binom nk q^k(1-q)^{n-k}\right\}.
+$$
+
+The independently repeated extreme preparations give the lower bound. Their likelihood ratio increases strictly with the count of ones, so the optimal decision uses a count threshold. Generate each conditional bit with a fresh uniform draw, and use that same draw to generate an independent baseline bit with probability $p$ or $q$. At every exposure the first route's bit is at least its baseline bit, while the second route's bit is at most its own. The same count threshold therefore achieves the upper bound. If the two routes admit a common single-bit preparation, independent repetitions of that preparation give worst-case error $1/2$ for every $n$.
+
+`CERT` In the window containing positive zero ordinates 593 through 706, the existing certificate gives $p>0.45535933942314$ and $q<0.45464121639550$. At $n=5210000$, select the first route when the count reaches $2370552$. Replacing the extreme probabilities by the stated rational bounds gives an average of the two error tails below $0.0499$. For a reproducible enclosure, normalize the weight at the binomial mode $\lfloor(n+1)p\rfloor$ or $\lfloor(n+1)q\rfloor$ to one. Compute $12000$ weights on each side by the ratio of successive weights, rounding outwards to multiples of $10^{-32}$. The last weight and the next ratio bound the omitted terms on each side by a geometric series. Divide the upper error weight by the lower total weight. [Mounting weights and certified probabilities in the zero window](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344589641)
+
+`ARGUED` For a fixed pair of independently repeated preparations, the mounting label also has an exact effect on the optimal error exponent. Let $\lambda_j$ be the probability of mounting $j$, and $p_j,q_j$ the output-one probabilities after the designated flip, both in $(0,1)$ at every mounting with positive weight. Write $\bar p=\sum_j\lambda_jp_j$ and $\bar q=\sum_j\lambda_jq_j$. For $0<s<1$, applying Hölder's inequality to each output bit shows that erasing the mounting label weakly increases the Chernoff coefficient from
+$\sum_j\lambda_j[p_j^s q_j^{1-s}+(1-p_j)^s(1-q_j)^{1-s}]$
+to $\bar p^s\bar q^{1-s}+(1-\bar p)^s(1-\bar q)^{1-s}$. If $\bar p\ne\bar q$, the erased coefficient attains its minimum at an interior $s$. The two records then have the same optimal error exponent exactly when $p_j/q_j$ and $(1-p_j)/(1-q_j)$ are both constant across the positive-weight mountings. Variation in either ratio gives a strictly larger exponent with the label retained.
+
+## Worst-case error exponent with mounting labels retained {#ou-waist-retained-angle-exponent-details}
+
+`ARGUED` Use the [equal-time routes and randomized mountings in the zero window](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint), and record the mounting together with the postprocessed bit. On either route the height may depend on the entire old record. The new mounting is drawn independently, and both the gate address and the click are drawn afresh conditional on the height. Let $\mathcal P,\mathcal Q$ be the convex hulls of the two sets of available one-shot joint distributions. Take a finite observation alphabet and assume every distribution in these compact convex hulls is positive in each coordinate. Separation of the erased records implies that the two hulls are disjoint.
+
+Define $\rho_s(P,Q)=\sum_x P(x)^sQ(x)^{1-s}$. Joint concavity in $P,Q$ and convexity in $s$ give the minimax identity
+
+$$
+\rho_*=\min_{0\le s\le1}\max_{P\in\mathcal P,Q\in\mathcal Q}\rho_s(P,Q)
+       =\max_{P\in\mathcal P,Q\in\mathcal Q}\min_{0\le s\le1}\rho_s(P,Q).
+$$
+
+Disjointness gives $\rho_*<1$ and a saddle point $(P_*,Q_*,s_*)$ with $0<s_*<1$. Differentiate at the maximum toward any feasible $P\in\mathcal P$ or $Q\in\mathcal Q$ to obtain
+
+$$
+\sum_x P(x)\!\left(\frac{Q_*(x)}{P_*(x)}\right)^{1-s_*}\le\rho_*,
+\qquad
+\sum_x Q(x)\!\left(\frac{P_*(x)}{Q_*(x)}\right)^{s_*}\le\rho_*.
+$$
+
+Apply these inequalities successively to the conditional laws given the history and use Markov's inequality. Comparing $\prod_{i=1}^n P_*(X_i)/Q_*(X_i)$ with one bounds both error probabilities by $\rho_*^n$. Conversely, take independent repetitions of $P_*$ or $Q_*$. The Chernoff error exponent for this simple pair is $-\log\rho_*$, so this is the exact worst-case exponent even with history-dependent preparations.
+
+For every $s\in(0,1)$, Hölder's inequality bounds the retained coefficient above by the coefficient after erasing the mounting. If the erased probability intervals are strictly separated, the erased minimizer lies in the interior. If some output likelihood ratio varies across mountings for every pair of preparations, compactness makes the maximum retained coefficient strictly smaller at that minimizing $s$. It suffices that the first route has two different mounting responses under every allowed preparation. Indeed, if both bit likelihood ratios were constant, say $K,L$, then $(K-L)q_j=1-L$ at every positive-weight mounting. Distinct erased probabilities force $K\ne L$, so both routes would have constant responses across mountings.
+
+`CERT` In the window containing positive zero ordinates 593 through 706, use the original positive-weight mountings $(1,0,0,-1)/\sqrt2$ and $(0,1,-1,0)/\sqrt2$. The first keeps the click and the second flips it. Over all 64 addresses on the first route, the minimum of the first mounting’s output-one probability minus the second mounting’s output-one probability is $611156544289/4972510936815$. To reproduce the calculation with unnormalized gate and mounting vectors $f,h$, put $u=(f\cdot h)^2/(\|f\|^2\|h\|^2)$ and evaluate $8(1-u)(1+4u)/15$. The same rational enumeration puts the raw click probabilities strictly between zero and one at all 20 positive-weight mountings and 64 addresses for both routes. The strict comparison thus applies to every height mixture. Retaining the mounting label strictly improves the worst-case error exponent in this actual zero window, even when each route can choose heights using the old record. [Actual paths and quartic instrument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339459547) · [Mounting distribution, bit flips, and erased separation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344589641)
+
+### Finite-sample risk with mounting labels retained {#ou-waist-retained-angle-finite-risk-details}
+
+`ARGUED / CERT` The exact equal-prior minimax error for the finite-alphabet experiment also has a recursion. Let $a,b$ be the unnormalized probabilities of reaching the same record prefix on the two routes. Set $V_0(a,b)=\min(a,b)$ and iterate
+
+$$
+V_{m+1}(a,b)=\max_{P\in\mathcal P,\,Q\in\mathcal Q}
+       \sum_x V_m(aP(x),bQ(x)).
+$$
+
+The worst-case error after $n$ observations is $V_n(1,1)/2$. The attainable full-record laws on each route form a compact convex set. Mixing two record laws takes a weighted average of their conditional laws at each prefix, with weights proportional to each law’s mixture coefficient times its prefix probability. The resulting conditional law stays in that route's one-shot hull. Apply finite-dimensional minimax to the full-record laws and randomized decisions. For fixed record laws, assigning each record to the more probable route leaves its smaller probability as error mass. Expanding the maximization over record laws one prefix at a time gives the recursion.
+
+A rational example shows the effect of choosing the preparation from the first of two observations. Draw two mountings with equal probabilities. Outcomes $0,1,2,3$ denote $(1,1),(1,0),(2,1),(2,0)$, with mounting first and bit second. The first route can choose $P(t)=(1/10+t/5,\,2/5-t/5,\,2/5-t/10,\,1/10+t/10)$, with $0\le t\le1$. The second uses $Q=(1/10,2/5,1/10,2/5)$. If both exposures use the same fixed $P(t)$, select the first route when the sorted outcome pair belongs to $\{(0,0),(0,1),(0,2),(1,2),(2,2),(2,3)\}$. Select the first route with probability $1/10$ if the sorted outcome pair is $(0,3)$, and select the second route for all remaining pairs. The two error probabilities sum to $139/250+(23/500)(t^2-t)$, with maximum $139/250$. For the matching lower bound, choose $t=0$ or $1$ once for the entire run, with probabilities $2/5,3/5$, then take two independent exposures. The mixture of record laws has overlap $139/250$ with $Q^{\otimes2}$, giving exact minimax error $139/500$ for a fixed preparation. [Matching bounds for fixed preparation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346006313)
+
+With preparations chosen from the first outcome, the exact value is $227/800$, exceeding the fixed-preparation error by $23/4000$. The first route can take $t=1/2$ initially, then use $1,1/6,1,5/6$ after the four respective outcomes. The resulting common probability mass is $227/400$. For an upper bound, write the second parameter as $u=a t_2$ after each outcome. A maximum occurs at $u=0,a$ or where some term satisfies $aP(0)(x)+u[P(1)(x)-P(0)(x)]=bQ(x)$. These candidates are affine functions of the initial parameter, and their ordering changes only at $0,1/3,1/2,1$. Between adjacent breakpoints, the overlap at each feasible candidate is affine, and its maximum over the candidates is convex there. It therefore suffices to compare the endpoints. The four worst-case errors are $11/40,17/60,227/800,27/100$, respectively. [Rational recursion and two-exposure example](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7345863179)
 
 ## Calibrating three-channel sharing from prime jumps {#ou-population-prime-jump-sharing}
 
