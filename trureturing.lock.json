@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "66269ea191254266786a24ec3cccb99aa65481c0",
-  "pinned_at": "2026-12-04T21:27:20Z",
+  "commit": "92a90952011507511db34ebf26da8c61a22a049c",
+  "pinned_at": "2026-12-04T22:23:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1141,18 +1141,26 @@
       "line": 114,
       "signature": "theorem critical_window_off_mass {a : ℝ} (ha : 1 ≤ a) {g : ℝ → ℝ} (hg : Measurable g) {M : ℝ} (hM : ∀ u, 0 ≤ u → |g u| ≤ M * exp (2*u)) : let k"
     },
-    "D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol.sharp_four_probe_symbol_floor": {
-      "module": "D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol",
-      "name": "D5.S3.Analytic.MomentMinors.FiveBandFourProbeSharpSymbol.sharp_four_probe_symbol_floor",
+    "D5/S3/Analytic/MomentMinors/FiveBandFiveProbeSharpSymbol.sharp_five_probe_symbol_floor": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandFiveProbeSharpSymbol",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandFiveProbeSharpSymbol.sharp_five_probe_symbol_floor",
       "kind": "theorem",
-      "statement_id": "sha256:e15faa10c9935c5df6c0f96029488d4cda3f974c28dad894172e89138776e2b4",
-      "line": 283,
-      "signature": "theorem sharp_four_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) : let r",
+      "statement_id": "sha256:62846eb4d66a62a9357a889b18c7740d6221f9a6ead9e84de0e2f40c3908ef56",
+      "line": 229,
+      "signature": "theorem sharp_five_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) : let r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol.sharp_four_probe_symbol_floor": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandFourProbeSharpSymbol.sharp_four_probe_symbol_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:b2f2faad317ee6a86ed9f21cf78c4319f75057ea5ae9788e9261d5d2114bea42",
+      "line": 283,
+      "signature": "theorem sharp_four_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) : let r"
     },
     "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol.sharp_symbol_floor": {
       "module": "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol",
@@ -2002,8 +2010,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.cubic_gap_balance_limit",
       "kind": "theorem",
-      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
-      "line": 199,
+      "statement_id": "sha256:bbb3c1eb571564c9b4c91e48334ddd7400db1a7bbca67e4f4006d782679d3ea5",
+      "line": 200,
       "signature": "theorem cubic_gap_balance_limit (k : ℕ) (p q z : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) (hz : ∀ᶠ t in 𝓝[>] (0 : ℝ), z t ∈ Ioo 0 (clusterDepth (q t) 1) ∧ derivative (p t) (q t) k 1 (z t) = 0) : let N (t : ℝ)",
       "axioms": [
         "Classical.choice",
@@ -2015,8 +2023,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.cubic_gap_root_displacement",
       "kind": "theorem",
-      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
-      "line": 649,
+      "statement_id": "sha256:bbb3c1eb571564c9b4c91e48334ddd7400db1a7bbca67e4f4006d782679d3ea5",
+      "line": 462,
       "signature": "theorem cubic_gap_root_displacement (k : ℕ) (p q z w : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) (hz : ∀ᶠ t in 𝓝[>] (0 : ℝ), z t ∈ Ioo 0 (clusterDepth (q t) 1) ∧ derivative (p t) (q t) k 1 (z t) = 0) (hw : ∀ᶠ t in 𝓝[>] (0 : ℝ), w t ∈ Icc (limitScale k / 2) (3 * limitScale k / 2) ∧ quadraticGapBalance k (p t) (q t) (gapScale k (p t) (q t)) (w t) = 0) : let l t",
       "axioms": [
         "Classical.choice",
@@ -2028,8 +2036,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root",
       "kind": "theorem",
-      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
-      "line": 563,
+      "statement_id": "sha256:bbb3c1eb571564c9b4c91e48334ddd7400db1a7bbca67e4f4006d782679d3ea5",
+      "line": 440,
       "signature": "theorem eventually_unique_quadratic_gap_root (k : ℕ) (p q : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) : let c",
       "axioms": [
         "Classical.choice",
@@ -2041,8 +2049,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.quadratic_gap_integral_error",
       "kind": "theorem",
-      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
-      "line": 102,
+      "statement_id": "sha256:bbb3c1eb571564c9b4c91e48334ddd7400db1a7bbca67e4f4006d782679d3ea5",
+      "line": 103,
       "signature": "theorem quadratic_gap_integral_error (k : ℕ) {p q x : ℝ} (hp : 0 < p) (hpq : p < q) (hx : x ≤ 1 / 2) : let a",
       "axioms": [
         "Classical.choice",
@@ -2249,7 +2257,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.higher_gap_recurrence",
       "kind": "theorem",
-      "statement_id": "sha256:cef0f0f1b09554e2e20bb08fdb5d680ff1e31de18d5163d24609196306390810",
+      "statement_id": "sha256:78f333b06cffa016ef7b1046e44083eb0b88d972397055a3c4513ce46e864f96",
       "line": 789,
       "signature": "theorem higher_gap_recurrence (m : ℕ) : let J",
       "axioms": [
@@ -2262,7 +2270,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.quartic_quintic_correction",
       "kind": "theorem",
-      "statement_id": "sha256:cef0f0f1b09554e2e20bb08fdb5d680ff1e31de18d5163d24609196306390810",
+      "statement_id": "sha256:78f333b06cffa016ef7b1046e44083eb0b88d972397055a3c4513ce46e864f96",
       "line": 811,
       "signature": "theorem quartic_quintic_correction (m : ℕ) : let J",
       "axioms": [
