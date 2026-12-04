@@ -5000,6 +5000,271 @@ def verify_octarcon_purity_settings():
     print('Octarcon real purity: 35 clock means, 7 diagonal and 28 off-diagonal. Within 30 Pauli contexts, five cover at most 31; six cover all 35.')
 
 
+def verify_octarcon_native_returns(hamilton):
+    from collections import Counter
+    from itertools import combinations, product
+    signs = tuple(product((-1,1), repeat=3))
+    vertices = tuple((0,)+tuple(2*s for s in triple) for triple in signs)
+    gates = tuple((1,)+triple for triple in signs)
+    identity = (2,0,0,0)
+    def conjugate(q):
+        return (q[0],-q[1],-q[2],-q[3])
+    def step(q,left,right):
+        raw = hamilton(hamilton(left,q),conjugate(right))
+        assert all(x % 4 == 0 for x in raw)
+        return tuple(x//4 for x in raw)
+    def side_product(left,right):
+        raw=hamilton(left,right)
+        assert all(x%2==0 for x in raw)
+        return tuple(x//2 for x in raw)
+    side_two = {side_product(l,r) for l,r in product(gates,repeat=2)}
+    group = side_two | {(-2,0,0,0)}
+    assert len(side_two)==23 and len(group)==24
+    assert {side_product(l,r) for l,r in product(group,repeat=2)}==group
+    def images(side):
+        return {tuple(step(q,l,r) for q in vertices) for l,r in product(side,repeat=2)}
+    one,two,all_words = (images(side) for side in (gates,side_two,group))
+    assert len(all_words) == 288 and len({m[0] for m in all_words})==96
+    def returns(collection):
+        histogram=Counter(sum(q in vertices for q in m) for m in collection)
+        assert set(histogram)=={0,8}
+        kept={tuple(vertices.index(q) for q in m) for m in collection if m[0] in vertices}
+        return histogram,kept
+    assert returns(one)[0]=={0:56,8:8} and returns(two)[0]=={0:264,8:23}
+    assert returns(all_words)[0]=={0:264,8:24}
+    intermediate={m for m in one if all(all(x%2==0 for x in q) for q in m)}
+    integral={}
+    for first in intermediate:
+        for li,left in enumerate(gates):
+            for ri,right in enumerate(gates):
+                m=tuple(step(q,left,right) for q in first)
+                if m[0] in vertices:
+                    assert all(q in vertices for q in m)
+                    integral[tuple(vertices.index(q) for q in m)]=(first,li,ri)
+    assert len(intermediate)==32 and len(integral)==23
+    def compose(perm,other):
+        return tuple(perm[x] for x in other)
+    zero=tuple(range(8))
+    opposite=tuple(vertices.index(tuple(-s for s in q)) for q in vertices)
+    side=[a*b*c for a,b,c in signs]
+    klein={p for p in integral if compose(p,p)==zero and all(side[x]==side[p[x]] for x in zero)}
+    assert len(klein)==4
+    rot=min(returns(one)[1])
+    coset={compose(rot,p) for p in klein}
+    assert len(coset)==4 and coset<=returns(one)[1]
+    design=sorted((klein-{zero}) | {compose(opposite,p) for p in coset})
+    assert len(design)==7 and all(p in integral for p in design)
+    exposures=Counter((i,j) for p in design for i,j in enumerate(p))
+    assert exposures=={(i,j):1 for i in zero for j in zero if i!=j}
+    one_masks={frozenset(tuple(sorted((i,j))) for i,j in enumerate(p) if i!=j) for p in returns(one)[1]}
+    all_pairs=set().union(*one_masks)
+    assert len(all_pairs)==12
+    assert max(len(a|b) for a,b in combinations(one_masks,2))<12
+    assert max(len(a|b|c) for a,b,c in combinations(one_masks,3))==12
+    masks={frozenset(tuple(sorted((i,j))) for i,j in enumerate(p) if i!=j) for p in returns(all_words)[1]}
+    assert max(len(set().union(*combo)) for combo in combinations(masks,6))<28
+    fg,sg = (7,1),(7,4)
+    first = tuple(step(q,gates[fg[0]],gates[fg[1]]) for q in vertices)
+    assert first in intermediate
+    second = tuple(step(q,gates[sg[0]],gates[sg[1]]) for q in first)
+    assert second[0]==vertices[7] and second[7]==vertices[0] and all(q in vertices for q in second)
+    print('Octarcon return directions: 64 single gates, 8 full returns; 23 two-step full returns, all 23 have integral witnesses.')
+    print('Seven integral two-step settings cover each ordered off-diagonal exactly once; antipode pair 0,7 uses native index pairs',fg,sg)
+    print('3 resolved one-step settings cover the 12 real within-tetrahedron pairs; even six unrestricted return words miss at least one of the 28 pairs.')
+    return design
+
+
+def verify_octarcon_directed_phase(design):
+    from fractions import Fraction as F
+    phase_real,phase_imag = F(3,5),F(4,5)
+    # An exact Hermitian sample from two rational integer vectors, normalized by its trace.
+    amplitudes = [(i-3,(-1)**i*(i+1)) for i in range(8)]
+    norm = sum(a*a+b*b for a,b in amplitudes)
+    matrix = [[(F(a*c+b*d,norm),F(b*c-a*d,norm)) for c,d in amplitudes] for a,b in amplitudes]
+    differences,sums={},{}
+    for p in design:
+        for i,j in enumerate(p):
+            real,imag=matrix[i][j]
+            differences[i,j] = phase_real*real-phase_imag*imag
+            sums[i,j] = (matrix[i][i][0]+matrix[j][j][0])/2
+    for i in range(8):
+        j,k=(i+1)%8,(i+2)%8
+        assert sums[i,j]+sums[i,k]-sums[j,k] == matrix[i][i][0]
+        for j in range(i):
+            u,w=differences[i,j],differences[j,i]
+            assert ((u+w)/(2*phase_real),(w-u)/(2*phase_imag))==matrix[i][j]
+    m,height=7,5
+    for _ in range(6):
+        k=(m-1)//2
+        assert m*m-2*height*height == -1 and k*k+(k+1)**2==height*height
+        m,height=3*m+4*height,2*m+3*height
+    print('Seven calibrated native settings recovered every complex entry; sharp 3:4-reference worst error factor 5/3.')
+
+
+def verify_octarcon_unresolved_purity():
+    from fractions import Fraction as F
+    from itertools import permutations, product
+    axes=list(range(4))
+    signs=[1,1,-1,-1]
+    state=[1]*4+signs
+    rho=[[F(a*b,8) for b in state] for a in state]
+    mixture=[[value if (i<4)==(j<4) else F(0) for j,value in enumerate(row)] for i,row in enumerate(rho)]
+    def purity(matrix):
+        return sum(x*x for row in matrix for x in row)
+    assert purity(rho)==1 and purity(mixture)==F(1,2)
+    for perm in permutations(axes):
+        if sum(perm[i]>perm[j] for i in axes for j in axes if i<j)%2:
+            continue
+        for flip in (0,1):
+            action=[4*(e^flip)+perm[i] for e in range(2) for i in axes]
+            assert sum(rho[i][j]-mixture[i][j] for i,j in enumerate(action))==0
+    # On |00>,|01>,|10>,|11>, check 2SWAP=I+XX+YY+ZZ without any floats.
+    for i,j in product(range(2),repeat=2):
+        for k,l in product(range(2),repeat=2):
+            same = int((k,l)==(i,j))
+            exchanged = int((k,l)==(j,i))
+            flipped = int((k,l)==(1-i,1-j))
+            xx, yy = flipped,-((-1)**(i+j))*flipped
+            zz = (-1)**(i+j)*same
+            assert 2*exchanged == same+xx+yy+zz
+    print('Max hidden purity 1/2 despite all pooled return words; calibrated opposite-label two-copy identity verified.')
+
+
+def verify_octarcon_native_prime(prime_power_atoms, floor_certified):
+    with ctx.workprec(148):
+        dilation = (arb(16385)/16384)**4096
+        for scale in (4096,65536):
+            mass,linear,squared=arb(0),arb(0),arb(0)
+            for n,source in prime_power_atoms(scale,floor_certified(scale*dilation)):
+                w=n*source
+                t=arb(n)/scale
+                c=(1-t*t)/(1+t*t)
+                v=2*t/(1+t*t)
+                assert (c*c+v*v-1).contains(0)
+                mass+=w
+                linear+=w*c*v
+                squared+=w*c*c*v*v
+            mean=linear/mass
+            x=squared/mass
+            variance=x-mean*mean
+            assert variance>0
+            for eta in (arb(0),arb(1)/2,arb(1)):
+                product=4*(1-eta)**2*x
+                purity_loss=2*eta*(2-eta)*x
+                assert (purity_loss+product/2-2*x).contains(0)
+            print('Native octant clock at X',scale,'common atom',(x/80).str(13),
+                  'independent atoms',(mean*mean/80).str(13),'pairing difference',(variance/80).str(13))
+            print('Window average of the linear signed amplitude',scale,mean.str(14))
+
+
+def verify_octarcon_prime_heights():
+    from fractions import Fraction as F
+    from math import gcd
+    candidates = equalities = 0
+    for b in range(1,130):
+        for a in range(b+1,(4*b)//3+1):
+            if gcd(a,b)!=1:
+                continue
+            g=gcd(a*a+b*b,2)
+            h=(a*a+b*b)//g
+            u,v=(a*a-b*b)//g,2*a*b//g
+            single=F(2*u*v,h*h)
+            double=single**2
+            bound=F(4*(h-1)**2*(2*h-1),h**4)
+            assert single.denominator==h*h and double.denominator==h**4
+            assert double.numerator%64==0 and double>=bound
+            assert (double==bound)==(a==b+1)
+            candidates+=1
+            equalities+=int(double==bound)
+    assert min(candidates,equalities)>0
+    print('Exact prime-clock heights:',candidates,'primitive rational inputs checked,',equalities,'sharp consecutive-numerator equality cases.')
+
+
+def verify_octarcon_preserved_hopf(hamilton):
+    from itertools import product
+    signs = tuple(product((-1,1),repeat=3))
+    gates = tuple((1,)+s for s in signs)
+    vertices = tuple((0,)+tuple(2*x for x in s) for s in signs)
+    identity = (2,0,0,0)
+    axis = (0,2,0,0)
+    def conjugate(p):
+        return (p[0],-p[1],-p[2],-p[3])
+    def mult(p,q):
+        out=hamilton(p,q)
+        assert all(x%2==0 for x in out)
+        return tuple(x//2 for x in out)
+    def rotate(l,p,r):
+        return mult(mult(l,p),conjugate(r))
+    def observer(r):
+        return rotate(conjugate(r),axis,conjugate(r))
+    def away(p):
+        return tuple(-x for x in p)
+    nat=[(l,r) for l in gates for r in gates]
+    assert all(observer(r) not in (axis,away(axis)) for r in gates)
+    assert sum(observer(mult(l,r)) in (axis,away(axis)) for l,r in nat)==32
+    start=(identity,identity)
+    frontier={start:()}
+    antipode=tuple(map(away,vertices))
+    best=None
+    for depth in range(1,4):
+        nxt={}
+        for (left,right),word in frontier.items():
+            for li,ri in product(range(8),repeat=2):
+                x,y=mult(gates[li],left),mult(gates[ri],right)
+                if x[0]<0 or (x[0]==0 and next(t for t in x if t)<0):
+                    x,y=away(x),away(y)
+                if (x,y) in nxt: continue
+                image=tuple(rotate(x,p,y) for p in vertices)
+                if any(t%2 for q in image for t in q): continue
+                nxt[x,y]=word+((li,ri),)
+        frontier=nxt
+        perms=set()
+        for (x,y),word in frontier.items():
+            if observer(y) not in (axis,away(axis)):continue
+            image=tuple(rotate(x,p,y) for p in vertices)
+            if all(q in vertices for q in image):
+                perms.add(tuple(vertices.index(q) for q in image))
+                if image==antipode and best is None: best=word
+        edges={(i,j) for p in perms for i,j in enumerate(p) if i<j}
+        assert (len(perms),len(edges))==((0,0),(7,24),(8,28))[depth-1]
+        print('Octarcon cube-return settings preserving the fixed Hopf fiber, depth',depth,'maps',len(perms),'pairs',len(edges))
+    assert len(best)==3
+    print('Strictly integral global antipode word',best)
+
+
+def verify_octarcon_positive_loss(prime_power_atoms, floor_certified):
+    with ctx.workprec(148):
+        dilation = (arb(16385)/16384)**4096
+        for scale in (4096,65536):
+            atoms=[]
+            for n,source in sorted(prime_power_atoms(scale,floor_certified(scale*dilation)),key=lambda entry:entry[0]):
+                weight=n*source
+                t=arb(n)/scale
+                mark=(2*t*(t*t-1)/(1+t*t)**2)**2
+                if atoms: assert mark>atoms[-1][2]
+                atoms.append((n,weight,mark))
+            mass=sum(w for _,w,_ in atoms)
+            raw=sum(w*h for _,w,h in atoms)
+            budget=raw/100
+            used=hidden=arb(0)
+            for n,weight,mark in atoms:
+                if used+weight*mark<budget:
+                    used+=weight*mark
+                    hidden+=weight
+                    continue
+                fraction=(budget-used)/(weight*mark)
+                assert 0<fraction<1
+                lost=(hidden+weight*fraction)/mass
+                assert ((used+weight*mark*fraction)/raw-arb(1)/100).contains(0)
+                # Dual certificate: 1/h_* prices a unit of the weighted loss.
+                dual=(budget/mark+sum(w*(1-h/mark) for k,w,h in atoms if k<n))/mass
+                assert (lost-dual).contains(0) and (lost-dual).abs_upper()<arb('1e-35')
+                print('One percent of the native mark may hide this source-mass fraction',scale,lost.str(13),'boundary atom',n,'fraction',fraction.str(12))
+                break
+            else:
+                raise AssertionError('Window budget had no interior boundary atom')
+
+
 def verify_octarcon_five_rational_bases():
     from itertools import combinations
     path = (0,7,1,6,2,5,3,4)
@@ -5667,6 +5932,13 @@ def verify_split_rotors():
     verify_clock_elliptic_curve()
     verify_octarcon_purity_settings()
     verify_octarcon_five_rational_bases()
+    octant_settings = verify_octarcon_native_returns(hamilton)
+    verify_octarcon_directed_phase(octant_settings)
+    verify_octarcon_unresolved_purity()
+    verify_octarcon_prime_heights()
+    verify_octarcon_preserved_hopf(hamilton)
+    verify_octarcon_native_prime(prime_power_atoms, floor_certified)
+    verify_octarcon_positive_loss(prime_power_atoms, floor_certified)
     verify_rational_clock_prime_window(prime_power_atoms, floor_certified)
     verify_matched_prime()
     verify_stationary_clock()
