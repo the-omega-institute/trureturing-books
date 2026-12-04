@@ -649,12 +649,12 @@ $$
 **界面在鞍点处的形状（手工推导）。** 设 $\eta\ne\tfrac12$，$p$ 是槽 $1$、$2$ 这条棱上恰有一个失稳方向的闭合帧（上表）：$c<\tfrac12$ 时是 $(E_{11}+E_{22})/2$，$c>\tfrac12$ 时是带相干的两个之一。记 $d=\rho_{11}-\rho_{22}$，$u_k=\rho_{1k}$，$v_k=\rho_{2k}$（$k\ge3$），
 
 $$
-\Phi(\rho)=d+\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr),\qquad \kappa=\frac{2c^2}{2-c^2}\quad\bigl(c<\tfrac12\bigr),\qquad \kappa=\frac{2c^2}{2-c+c^2}\quad\bigl(c>\tfrac12\bigr) .
+\Psi(\rho)=d+\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr),\qquad \kappa=\frac{2c^2}{2-c^2}\quad\bigl(c<\tfrac12\bigr),\qquad \kappa=\frac{2c^2}{2-c+c^2}\quad\bigl(c>\tfrac12\bigr) .
 $$
 
-则有常数 $\delta>0$ 和 $K$：$\rho$ 与 $p$ 的各元之差都不超过 $\varepsilon<\delta$ 时，$\Phi(\rho)>K\varepsilon^3$ 的态落进槽 $1$，$\Phi(\rho)<-K\varepsilon^3$ 的态落进槽 $2$。
+则有常数 $\delta>0$ 和 $K$：$\rho$ 与 $p$ 的各元之差都不超过 $\varepsilon<\delta$ 时，$\Psi(\rho)>K\varepsilon^3$ 的态落进槽 $1$，$\Psi(\rho)<-K\varepsilon^3$ 的态落进槽 $2$。
 
-所以槽 $1$ 与槽 $2$ 的吸引域的界面在 $p$ 处与超平面 $\rho_{11}=\rho_{22}$ 相切，到二阶是 $\Phi=0$：在鞍点附近，一个槽与第三方的相干按其平方的 $\kappa$ 倍折算成对角元。$\kappa$ 随 $c$ 从 $0$ 增到 $1$，两个式子在 $c=\tfrac12$ 处都等于 $\tfrac27$。$c<\tfrac12$ 时 $\kappa$ 就是有效权重在主导槽附近的展开里的系数（那里 $a=\tfrac12$）：到二阶，$\Phi$ 是去掉槽 $2$ 的主子块的有效权重减去去掉槽 $1$ 的主子块的有效权重，鞍点附近比的是两个槽各自连同第三方的有效权重。
+所以槽 $1$ 与槽 $2$ 的吸引域的界面在 $p$ 处与超平面 $\rho_{11}=\rho_{22}$ 相切，到二阶是 $\Psi=0$：在鞍点附近，一个槽与第三方的相干按其平方的 $\kappa$ 倍折算成对角元。$\kappa$ 随 $c$ 从 $0$ 增到 $1$，两个式子在 $c=\tfrac12$ 处都等于 $\tfrac27$。$c<\tfrac12$ 时 $\kappa$ 就是有效权重在主导槽附近的展开里的系数（那里 $a=\tfrac12$）：到二阶，$\Psi$ 是去掉槽 $2$ 的主子块的有效权重减去去掉槽 $1$ 的主子块的有效权重，鞍点附近比的是两个槽各自连同第三方的有效权重。
 
 证明。一拍的精确式是
 
@@ -665,16 +665,16 @@ $$
 在 $p$ 处 $\rho_{11}+\rho_{22}=1$，$\tau=\tfrac12$（$c<\tfrac12$）或 $\tau=c$（$c>\tfrac12$）；$\lambda=1/\tau$ 是上表里大于 $1$ 的那个乘子。$u'$ 与 $v'$ 的每一项都带一个 $u$ 或 $v$ 的因子；在 $p$ 处的系数，$c<\tfrac12$ 时给出 $u'=cu$、$v'=cv$，$c>\tfrac12$ 时给出 $u'=\tfrac12u+\beta v$、$v'=\tfrac12v+\beta u$，其中 $\beta=c\rho_{12}$，$\beta^2=\tfrac14(2c-1)$。两种情形都有 $\lvert u'\rvert^2-\lvert v'\rvert^2=s\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)+O(\varepsilon^3)$，$s=c^2$ 或 $s=\tfrac14-\beta^2=\tfrac12(1-c)$。$\kappa$ 是方程 $c^2\lambda+\kappa s=\lambda\kappa$ 的解，所以
 
 $$
-\Phi'=\lambda\Phi+O\bigl(\varepsilon\lvert\Phi\rvert+\varepsilon^3\bigr) .
+\Psi'=\lambda\Psi+O\bigl(\varepsilon\lvert\Psi\rvert+\varepsilon^3\bigr) .
 $$
 
-记 $w$ 为第三方各槽的权重之和。第三方的对角元一拍之后是相干与第三方块的元的平方和除以 $\tau$，所以 $w'\le C\bigl(\lvert u\rvert^2+\lvert v\rvert^2+w^2\bigr)$。先走一拍：$w$ 变成 $O(\varepsilon^2)$，其余坐标仍是 $O(\varepsilon)$，而 $\Phi>K\varepsilon^3$ 在 $K$ 大、$\delta$ 小时保持（常数换一个）。此后用
+记 $w$ 为第三方各槽的权重之和。第三方的对角元一拍之后是相干与第三方块的元的平方和除以 $\tau$，所以 $w'\le C\bigl(\lvert u\rvert^2+\lvert v\rvert^2+w^2\bigr)$。先走一拍：$w$ 变成 $O(\varepsilon^2)$，其余坐标仍是 $O(\varepsilon)$，而 $\Psi>K\varepsilon^3$ 在 $K$ 大、$\delta$ 小时保持（常数换一个）。此后用
 
 $$
 Y=\max\bigl\{\lvert\rho_{12}-p_{12}\rvert,\ \lvert u\rvert,\ \lvert v\rvert,\ \zeta\sqrt w\bigr\}
 $$
 
-量其余坐标的大小。$\rho_{12}$ 的偏差、$u$、$v$ 的乘子的模都小于 $1$（上表），$\zeta$ 取小，就有 $Y'\le\theta Y+C(Y^2+\Phi^2)$，$\theta<1$；又 $\lvert d-\Phi\rvert\le\kappa Y^2$。记 $M=\kappa+c^2/\zeta^2$，设 $\Phi>KY^3$。只要 $\Phi\le MY^2$，就有 $\Phi'\ge\lambda_1\Phi$、$Y'\le\theta_1Y$，$\lambda_1>1>\theta_1$：于是 $\Phi'>KY'^3$ 仍然成立，而 $\Phi/Y^2$ 每拍至少乘以 $\lambda_1/\theta_1^2>1$。所以有限拍之后 $\Phi>MY^2$，这时 $d\ge\Phi-\kappa Y^2>c^2Y^2/\zeta^2\ge c^2w$。这正是领先必胜的条件（$a=\rho_{11}$，$b=\rho_{22}$），轨道落进槽 $1$。$\Phi<-K\varepsilon^3$ 时交换两个槽。
+量其余坐标的大小。$\rho_{12}$ 的偏差、$u$、$v$ 的乘子的模都小于 $1$（上表），$\zeta$ 取小，就有 $Y'\le\theta Y+C(Y^2+\Psi^2)$，$\theta<1$；又 $\lvert d-\Psi\rvert\le\kappa Y^2$。记 $M=\kappa+c^2/\zeta^2$，设 $\Psi>KY^3$。只要 $\Psi\le MY^2$，就有 $\Psi'\ge\lambda_1\Psi$、$Y'\le\theta_1Y$，$\lambda_1>1>\theta_1$：于是 $\Psi'>KY'^3$ 仍然成立，而 $\Psi/Y^2$ 每拍至少乘以 $\lambda_1/\theta_1^2>1$。所以有限拍之后 $\Psi>MY^2$，这时 $d\ge\Psi-\kappa Y^2>c^2Y^2/\zeta^2\ge c^2w$。这正是领先必胜的条件（$a=\rho_{11}$，$b=\rho_{22}$），轨道落进槽 $1$。$\Psi<-K\varepsilon^3$ 时交换两个槽。
 
 浮点检验（`NUM`）：在 $c=0.2,\ 0.4,\ 0.6,\ 0.8$ 各取五个随机的偏离方向，用二分法定出界面上的 $d$，它与 $-\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)$ 之比在 $\varepsilon=3\times10^{-3}$ 时与 $1$ 相差不到百分之一，并随 $\varepsilon$ 减小而趋于 $1$。
 
