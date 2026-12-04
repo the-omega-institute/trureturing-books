@@ -69,6 +69,7 @@
     - [C.7.2 正交门路径与端点读数](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)
       - [端点标签有限时的中点报告](ch03-s04-s18-s01-midpoint-endpoint-label-budget.md)
     - [C.7.3 三次曝光、有限谱窗与时钟共享](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md)
+      - [精确四阶矩中的素数权重](ch03-s04-s19-prime-four-zero-proper-powers.md)
     - [三态母体的重逢读数](ch03-three-state-population-reunion.md)
   - [C.8 素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)
     - [混合素数幂窗口及其分辨率](ch03-mixed-prime-power-windows.md)
