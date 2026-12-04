@@ -564,6 +564,8 @@ Across Tier V, quantum mechanics, general relativity, and non-equilibrium thermo
 
    This is the purity of the unconditional state. For example, at $\eta=0$ the single-sheet basis vector remains pure along each sampled gate sequence, while the averaged state has purity $1/4$ from the first step. Both finite and asymptotic attainment of $1/8$ require $a=1/2$. With that balance, the floor is reached in finitely many steps exactly when $c=0$ or $\eta=1$, and it is approached in the limit exactly when $c=0$ or $\eta>0$. The in-phase superposition of the first coordinate on each sheet has $a=c=1/2$ and purity $[1+(1-\eta)^{2n}]/8$. It reaches the floor in one step at $\eta=1$, approaches it only in the limit for $0<\eta<1$, and stays at $1/4$ at $\eta=0$.
 
+   If preparations are restricted to rational rank-one projectors, the two-sheet outputs must also satisfy a three-square condition. See [@prop-ch39-klein64-rational-pure-reachability].
+
    **Attaching the beat to this channel.** (`MODEL` / manual derivation.) The purity $\mathcal P_n$ comes from running the channel alone, and the loop does not close. Where it closes once $\Theta$ is applied after every step depends on whether the gate labels are kept. If they are discarded, the state after one beat is exactly the product of a $2\times2$ state on the two sheets with the completely mixed state inside each sheet; from then on it is the two-slot beat with one extra sheet swap. For $a\ne\tfrac12$ the purity tends to $\tfrac14$, and for $\eta>0$ all the weight goes to the heavier sheet and swaps sheets at every beat. For $a=\tfrac12$, if $c\ne0$ and $\eta<\tfrac12$ a closed frame with cross-sheet coherence remains: the trace of the cross-sheet block converges to $\pm\sqrt{1-2\eta}/\bigl(2(1-\eta)\bigr)$ and the purity tends to $\tfrac18+\tfrac{1-2\eta}{8(1-\eta)^2}$; otherwise the state returns to the horizon. At $\eta=\tfrac38$, for example, the purity of the in-phase pure state no longer tends to $\tfrac18$ but to $\tfrac{41}{200}$. If the labels are kept, the sixty-four gates permute the vertices of the 24-cell, and a state starting from a single-sheet basis vector stays a mixture of the flat spectrum on a sheet with a pure vertex state, with a single polarization parameter. For $1-\eta<2^{-3/2}$ ($\eta>0.646\ldots$) every state with its weight on one sheet almost surely ends on a sheet with flat spectrum, the same end point as with the labels discarded; for $2^{-3/2}<1-\eta<1$ this polarization almost surely does not converge. [Derivation in Appendix J.5](appendix-j-s05-klein64-two-sheet-beat.md)
 
    **How many gates does the one-step purity require?** (Manual derivation.) Choose a fixed probability distribution on the $64$ addresses and require the formula for $\mathcal P_1$ to hold for every real density matrix with rational entries. Let $E$ replace each four-dimensional block $X$ of the output $\rho'$ by $\operatorname{Tr}(X)I_4/4$. This is an orthogonal projection for the Frobenius inner product. The sheet swap, $J$ and dephasing leave the final block traces independent of the gate distribution, so $E\rho'$ is the output under uniform sampling. The excess purity is exactly $\|\rho'-E\rho'\|_F^2$.
@@ -584,6 +586,41 @@ Across Tier V, quantum mechanics, general relativity, and non-equilibrium thermo
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="coupled-metric-horizon-and-theta-voucher-flow" height="540"}
 **Coupled metric bending, `1/8` horizon reflux, and $\theta^*$ energy voucher card (`coupled-metric-horizon-and-theta-voucher-flow`).** Activating the convex mesh and Klein throat layers together under a meridian cross-section cut exposes the internal fish-eye throat, `[1:1:1]` corner socket, and $\theta^*$ core: dragging the amber stage handle at coupled parameters $(\eta = 1,\; \nu = 1/2,\; v = 1/4)$ with throat tax $\tau_{\mathrm{tax}} = 1/8$ simultaneously verifies $(\dot{\tau}, R) = (3/5, 4/5)$ ($3^2 + 4^2 = 5^2$), the horizon purity firewall $\mathcal{P}(1) = 1/8 = \varepsilon_{\mathrm{self}}$ with $S_\Omega(1) = 7/8$, and voucher redemption lowering child entropy to $S_{\mathrm{low}} = 7/8 - 1/4 = 5/8$ against parent debit $S_{\mathrm{up}} = 1/4 + 1/8 = 3/8$ with net throat tax $\Delta S_{\mathrm{tot}} = +1/8 > 0$ (blue `LEAN ✓ · Axiom-free` anchors [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) and [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop); green `LEAN ✓` anchors [`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) and [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)).
+:::
+
+At a fixed retention factor, the preparation determines which outputs the two-sheet channel can reach exactly. A rational pure state here is a rank-one orthogonal projector with rational entries. A nonzero rational vector generates the projector, and its unit normalization may have irrational amplitudes. For example, an equal, in-phase superposition of the first coordinate on each sheet has projector entries $1/2$ wherever they are nonzero, while its nonzero unit amplitudes are $1/\sqrt{2}$.
+
+::: {.proposition #prop-ch39-klein64-rational-pure-reachability title="Reachability from rational pure states in the two-sheet channel" status="written-proof" proof="pf-ch39-klein64-rational-pure-reachability" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, rational pure-state preparations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1514"}
+Write the two-sheet marginal as $S(x,z)=\tfrac12\begin{pmatrix}1+z&x\\x&1-z\end{pmatrix}$. For rational $x,z$, the matrix $S(x,z)$ is the partial trace of a rational pure state if and only if $1-x^2-z^2$ is a sum of three rational squares.
+
+Let $r=1-\eta\in\mathbb Q\cap[0,1]$ and let $n$ be a positive integer. A rational eight-by-eight matrix $N$ is the output after $n$ uniform two-sheet channel steps from some rational pure state if and only if there are rational $X,Z$ with $N=S(X,Z)\otimes I_4/4$ satisfying the corresponding condition.
+
+- If $r>0$, then $1-(X/r^n)^2-Z^2$ must be a sum of three rational squares. The point $(X,Z)=(3r^n/4,0)$ is attainable from a rational mixed state and unattainable from any rational pure state.
+- If $r=0$, then $X=0$ and $-1\le Z\le1$. Every rational point on the vertical segment is attainable.
+:::
+
+::: {.proof #pf-ch39-klein64-rational-pure-reachability}
+Split a nonzero rational column vector $u$ into its two four-dimensional sheet components $v,w$ and regard them as rational quaternions. With $d=|v|^2+|w|^2$, the projector onto the line spanned by $u$ is $uu^\top/d$. Conversely, any nonzero column of a rational rank-one orthogonal projector is a rational vector spanning its image. The same formula recovers the original projector.
+
+Set $p=w\bar v$. Its real part is the dot product of the two sheet components. Taking the traces of the four-by-four blocks gives $x=2\operatorname{Re}p/d$ and $z=(|v|^2-|w|^2)/d$. Multiplicativity of the quaternion norm gives $|p|^2=|v|^2|w|^2$, hence
+
+$$
+1-x^2-z^2=\sum_{j=1}^3\left(\frac{2\operatorname{Im}_j p}{d}\right)^2,
+$$
+
+where $\operatorname{Im}_j p$ is the $j$th imaginary coordinate. Conversely, if $1-x^2-z^2=b_1^2+b_2^2+b_3^2$ and $z>-1$, take $v=(1+z,0,0,0)$ and $w=(x,b_1,b_2,b_3)$. Then $|w|^2=1-z^2$ and $d=2(1+z)$, so the partial trace is $S(x,z)$. The north pole $(0,1)$ is obtained with $v=1,w=0$ and the south pole $(0,-1)$ with $v=0,w=1$. The remainder vanishes on the unit circle, so every rational point on it satisfies the three-square condition.
+
+From the first step, the gate average replaces each four-by-four block by its trace times $I_4/4$. The remaining operations preserve this scalar block structure. At each step the sheet swap reverses the sign of $z$ and dephasing multiplies $x$ by $r$. Thus the full matrix at depth $n$ is
+
+$$
+N=S(r^n x,(-1)^n z)\otimes I_4/4.
+$$
+
+For $r>0$ the output determines $x=X/r^n$ and $z=(-1)^n Z$. At $(X,Z)=(3r^n/4,0)$ the criterion would require $7/16$ to be a sum of three rational squares. Clearing denominators and dividing out the common factor would give a primitive integer solution $A^2+B^2+C^2=7D^2$ with $D>0$. If $D$ is odd, the square residues $\{0,1,4\}$ cannot give a sum of $7$ modulo eight with three terms. If $D$ is even, reduction modulo four forces $A,B,C$ all to be even, contradicting primitivity. The rational mixed input $S(3/4,0)\otimes I_4/4$ has a positive definite marginal with eigenvalues $7/8$ and $1/8$, and the channel sends it to the specified output.
+
+For $r=0$ the only possible outputs have $X=0$ and $Z=(-1)^n z$, with $|Z|\le1$ by the partial trace formula. Given any rational $Z$ on the segment, set $z=(-1)^n Z$. If $z>-1$, take $v=1$ and choose a rational quaternion $w$ with $|w|^2=(1-z)/(1+z)$ to obtain the desired $z$. To construct $w$, write the nonnegative ratio as $a/b$ with integers $a\ge0$ and $b>0$. By Lagrange’s four-square theorem, $ab$ is a sum of four integer squares. Dividing each of the four integers by $b$ gives the coordinates of $w$. If $z=-1$, take $v=0,w=1$.
+
+[Original written proof](https://github.com/the-omega-institute/trureturing-books/issues/7637#issuecomment-7427450440)
 :::
 
 We now distill all six tiers of the `Octarcon` $\mathcal{Q}_\Omega$ (`Klein64`) into a formal model definition and a complete end-to-end rational audit:
