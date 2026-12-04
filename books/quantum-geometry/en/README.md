@@ -282,4 +282,4 @@ After reading the prelude, revisit its seven cards in the full laboratory. Ask w
 The prelude geometry laboratory: viewing angle, disc and shadow, coincident positions with opposite motion, latitude circles, an added normal direction, equal-weight mixing, and cosine iteration. Models, numerical computations, and literature results are labelled separately.
 :::
 
-To reproduce a calculation, run commands with `experiments/` paths from the root of the [experiment archive at this revision](https://github.com/the-omega-institute/trureturing-experiments/tree/a1f3c66b2a04cd6e06a66bf3ae6d194184de2b1b).
+To reproduce a calculation, run commands with `experiments/` paths from the root of the [experiment archive at this revision](https://github.com/the-omega-institute/trureturing-experiments/tree/978e75ff8faa2331df00ea4f3f0f33e9816b5823).
