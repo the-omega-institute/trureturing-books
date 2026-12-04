@@ -124,6 +124,106 @@ $$
 
 前 $n$ 个非五素数的最大值为 $O(n\log(n+2))$，每条规则只存一个固定字母及两个 $O(\log(n+2))$ 位标签，故完整规则表占 $O(n\log(n+2))$ 位。初态径向尺度 $p_0 5^n$ 占 $O(n)$ 位。这里用增长的不同素数表换取更短的规则存储；[四素数编译](appendix-a-arc-body-transport.md#ou-short-waist-native-replay)保留固定保护素数并适用于一般除数。宏表按指定字计算归一化算子，原生半步实现见所链接的证明。物理时钟另须[锐角守卫与时长](appendix-a-arc-body-transport.md#ou-body-acute-dense-extension)，零点采样另须[规定的概率律](#ou-general-axis-guard-and-landau)。
 
+### 固定六规则的双侧程序 {#ou-norm-five-fixed-bilateral}
+
+`MODEL` 能否把[有限顺序宏](#ou-norm-five-ordered-macros)换成一张读取任意有限字的固定规则表？沿用[二进制固定双侧程序](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran)的做法，在整数四元数上使用双侧 $\Omega$-FRACTRAN 扩充：仅当分母整除分子的每个坐标时规则才触发，每次触发后都从表首重新选择。记 $N(q)=q\bar q$，字母依次为
+
+$$
+\mathcal B=(1+2i,1-2i,1+2j,1-2j,1+2k,1-2k).
+$$
+
+下列固定标记 $X_b$ 按 $(s,x,y,z)$ 给出，范数均为七。末两列描述其模七矩阵，记 $L_t=\operatorname{span}(1,t)$、$L_\infty=\operatorname{span}(0,1)$。
+
+| $b$ | $X_b$ | $\ker X_b$ | $\operatorname{im}X_b$ |
+| :--- | :--- | :--- | :--- |
+| $1+2i$ | $(2,-1,-1,-1)$ | $L_2$ | $L_0$ |
+| $1-2i$ | $(1,2,-1,1)$ | $L_3$ | $L_0$ |
+| $1+2j$ | $(2,-1,-1,1)$ | $L_4$ | $L_1$ |
+| $1-2j$ | $(1,2,1,1)$ | $L_5$ | $L_1$ |
+| $1+2k$ | $(1,1,2,-1)$ | $L_6$ | $L_0$ |
+| $1-2k$ | $(1,-1,2,-1)$ | $L_\infty$ | $L_1$ |
+
+规则表恰含以下六条，顺序与上表相同：
+
+$$
+F_b(Q)=\frac{bQ\bar X_b}{7}.
+$$
+
+对任意字 $b_0\cdots b_{n-1}$，包括空字和紧邻共轭的情形，取满足 $7\nmid N(x)$ 的整数种子 $x$，置
+
+$$
+\begin{aligned}
+P_0&=1,&P_{k+1}&=b_kP_k,\\
+S_n&=1,&S_k&=\bar b_k S_{k+1}X_{b_k},\\
+Q_0&=xS_0,&Q_k&=P_kx\bar P_kS_k.
+\end{aligned}
+$$
+
+`ARGUED` 程序恰按指定顺序执行这 $n$ 个字母，然后停机，且
+
+$$
+Q_n=P_nx\bar P_n,\qquad \frac{Q_n}{5^n}=R_{P_n}x.
+$$
+
+完整的整除论证如下。在 $\mathbb F_7$ 上取
+
+$$
+i=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+j=\begin{pmatrix}2&3\\3&-2\end{pmatrix},\qquad k=ij.
+$$
+
+它们满足四元数关系，并给出映射
+
+$$
+s+xi+yj+zk\longmapsto
+\begin{pmatrix}s+2y+3z&x+3y-2z\\-x+3y-2z&s-2y-3z\end{pmatrix}.
+$$
+
+这是代数同构：对矩阵元素 $a,b,c,d$，先恢复 $s=(a+d)/2$、$x=(b-c)/2$，再令 $u=(a-d)/2$、$v=(b+c)/2$，得到 $y=(2u+3v)/13$、$z=(3u-2v)/13$。两个分母模七均可逆。行列式为 $s^2+x^2+y^2+z^2$，共轭对应伴随矩阵。代入即得标记表。每个标记模七非零且秩为一，由 $X_b\bar X_b=7$ 得 $\operatorname{im}(\bar X_b)=\ker X_b$。
+
+逆向归纳说明，对 $k<n$，$S_k$ 非零、秩为一，核为 $\ker X_{b_k}$。在末字母处，$\bar b_{n-1}$ 的行列式为五，故可逆，结论成立。在更早一步，$\operatorname{im}X_{b_k}$ 为 $L_0$ 或 $L_1$，与表中的 $\ker S_{k+1}$ 不同。因此 $S_{k+1}X_{b_k}$ 非零、秩为一，且核等于最右因子的核；左乘可逆的 $\bar b_k$ 不改变核。$P_k,x,\bar P_k$ 模七均可逆，故 $Q_k$ 也有同一核。由于 $b$ 可逆，字母 $b$ 的守卫等价于 $Q_k\bar X_b=0$，而这恰好等价于 $\ker Q_k=\operatorname{im}\bar X_b=\ker X_b$。六个核互不相同，所以恰有 $b_k$ 可用。
+
+在整数上，可用步骤精确消去标记：
+
+$$
+\begin{aligned}
+F_{b_k}(Q_k)
+&=\frac{b_kP_kx\bar P_k\bar b_kS_{k+1}X_{b_k}\bar X_{b_k}}7\\
+&=P_{k+1}x\bar P_{k+1}S_{k+1}=Q_{k+1}.
+\end{aligned}
+$$
+
+到 $k=n$ 时，$Q_n$ 模七可逆，不能消去任何非零的 $\bar X_b$，故全部规则失效。这也证明了空字情形，此时 $Q_0=x$。各规则的实际分母确为七：作用于 $1$ 的分子满足 $N(b\bar X_b)=35$，所以其坐标不可能全被七整除。因子 $5^n$ 用于末态读出。
+
+精确范数与存储界为
+
+$$
+N(Q_k)=25^k35^{n-k}N(x),\qquad 0\le k\le n.
+$$
+
+固定合格种子 $x$ 后，随 $n$ 增大，四个带符号输入坐标总共需要 $\Theta(n)$ 位，而六规则表保持固定。对这一种子，字的编码是单射：相同输入必有相同的唯一完整执行记录和停机时刻，因而必为同一个字，即使其归一化输出可能相同。
+
+**全局界与种子边界。** 从任意非零整数状态出发，每次触发均满足
+
+$$
+N(F_b(Q))=\frac57N(Q),\qquad
+v_7(N(F_b(Q)))=v_7(N(Q))-1.
+$$
+
+所以不论如何选择规则，每条运行至多经过 $v_7(N(Q))$ 步就停机；上述编码恰好达到此界。零被每条规则固定。一次触发保持模七本原性，即 $Q\not\equiv0\pmod7$，因为
+
+$$
+5Q=\bar b F_b(Q)X_b.
+$$
+
+本原状态若秩为二，则无规则可用；若秩为一，则只有一条核线，六个不同标记核使至多一条规则可用。更强的初始条件 $7\nmid N(x)$ 保证了指定执行记录。例如 $x=-3i+j+2k$ 的范数为 $14$；取单字母 $b_0=1+2i$，初态为 $Q_0=-14+7i-7j+14k$，此时六个守卫全部可用。
+
+**标记素数的限制。** 在分裂矩阵代数中，若使用六个核互异的秩一标记，并要求同一非零后缀归纳对所有字成立，则每个标记的像必须避开全部六个核。确实，若 $\operatorname{im}X_a=\ker X_c$，二字母顺序 $a,c$ 就给出 $S_0=\bar a\bar cX_cX_a=0$（模标记素数）。因此 $\mathbb P^1(\mathbb F_p)$ 至少需要七条线，即 $p+1\ge7$。在奇素数中，这排除了三和五，而本构造以七达到该界。这是此类秩一标记方案内的最优性。
+
+**从两列观测到执行。** 对已知约化深度 $n\ge1$，严格沿用[两列间距一节](#ou-general-axis-two-column-spacing)登记的有向 $i,j$ 两列及联合欧氏噪声模型。若 $\epsilon_2<\Delta_2/2$，就能解码唯一约化字，恢复按时间排列的执行记录，再对任意合格种子编码并执行。等号处，最近的一对字共享中点报告，阻止普遍恢复执行记录：对固定种子，不同字的编码输入互异，即使该种子的归一化读数碰巧相同。精确两列的叉积给出第三列；[精确公分母](#ou-norm-five-exact-denominator) $5^n$ 决定约化深度，再由[六核分解](#ou-general-axis-six-kernels)从 $P_n=b_{n-1}\cdots b_0$ 的右端按时间顺序恢复字母。未约化字仍是合法计算输入，但观测端点只确定其约化字：不同选择 $b,c$ 给出的二字母记录 $b,\bar b$ 和 $c,\bar c$ 都产生恒等旋转。[固定设置的零点采样器](#ou-general-axis-guard-and-landau)仍保留自身的概率律和固定参数 RH 论证。
+
+`CERT` 精确整数控制覆盖长度零至六的全部 $\sum_{r=0}^6 6^r=55\,987$ 个字，不排除相邻共轭，种子为 $1,i,j,k,1-i+2j$，共执行 $279\,935$ 条序列。检查包括每个非终态的唯一派发、所列范数、精确输出，以及终态六个守卫全部失效。另对 $[-4,4]^4$ 中 $6\,560$ 个非零状态检查全局停机界与本原性的保持；上述不合格种子边界也通过了检查。直接复算时，使用整数四元数乘法 $(s,u)(t,v)=(st-u\cdot v,sv+tu+u\times v)$，逆向构造 $S_k$，并在每个状态对六个分子逐坐标模七检验后才相除。在每个前缀核对范数公式，再把终态与 $P_nx\bar P_n$ 比较。对网格状态，反复选取首条可用规则，核对 $7N(Q')=5N(Q)$、初始赋值给出的步数界，以及输入模七非零时输出的本原性。将标记代入所列矩阵映射即可核对表中的核与像。这些有限控制支持前面对所有字和所有状态的论证，不代替证明。
+
 ### 两列同时带误差时的精确间距 {#ou-general-axis-two-column-spacing}
 
 `MODEL` 固定已知深度 $n\ge1$ 及原生标记的有向正交单位轴 $i,j$，共同法向为 $k$。记 $R_Ax=Ax\bar A/5^n$，观测两列 $F(A)=(R_Ai,R_Aj)$。报告 $Z\in\mathbb R^6$ 满足单个联合界 $\|Z-F(A)\|_2\le\epsilon_2$；此处两列都可受扰动。精确两列的叉积给出第三列，故两列决定 $R_A$，由自由性决定字 $A$。
@@ -489,6 +589,90 @@ $$
 $$
 
 此界不声称最优；它对每个固定深度都成立。这里的 RH 推断始终固定同一个深度用于截断内的全部纵坐标。若改为随截断选择深度，须另证所用归一化与极限。物理解释仍须构造路径、输运、配准及噪声读数；执行采样还须给出[原生 64 双侧规则](appendix-a-arc-body-transport.md#ou-short-waist-native-replay)的编译，不能由字母表或间距推得。
+
+## 参数随截断变化的逆质量采样 {#ou-general-axis-varying-sampler}
+
+`MODEL` 对每个截断 $T\ge2$，确定性地选择深度 $n_T\ge1$、噪声界 $\epsilon_T\ge0$、位于 $(1,\infty)$ 的同一紧子集内的底数 $x_T$，以及安全质量为正的本原轴 $v_T$：
+
+$$
+p_T=\frac{2R_{n_T,\epsilon_T}}{M_{n_T}}>0.
+$$
+
+始终固定同一个耦合 $a\in[0,1]$。同一截断行共用全部设置：沿用[伴轴噪声模型](#ou-general-axis-companion-noise)，对按解析重数计的正零点纵坐标 $0<\gamma\le T$，给定纵坐标后独立抽词。置 $Y_{T,\gamma}=f_{n_T,\epsilon_T}(A_{T,\gamma})\in\{-1,0,1\}$，其中 $f$ 隐含该行的轴。即使允许噪声相互关联，确定性解码仍保持两个矩及行内独立性。不要求不同行之间独立。定义
+
+$$
+Z_T=\frac1{Tp_T}\sum_{0<\gamma\le T}Y_{T,\gamma},\qquad \mu_T=\mathbb E Z_T.
+$$
+
+`ARGUED` **逆质量定理与 Landau 峰形。** 对此统计量，关于真实均值的均方误差趋零，当且仅当 $Tp_T/\log T\to\infty$。在同一[冻结经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 下，均值具有一致峰形
+
+$$
+\mu_T=-\frac{a\Lambda(q_T)}{2\pi\sqrt{x_T}}
+\operatorname{sinc}\!\left(T\log\frac{x_T}{q_T}\right)
++O\!\left(\frac{\log^2T}{T}\right),\qquad
+\operatorname{sinc}(u)=\begin{cases}\sin u/u,&u\ne0,\\1,&u=0.\end{cases}
+$$
+
+这里 $q_T$ 是按普通距离离 $x_T$ 最近的素数幂，距离相同任选其一，约定与 [C.1 的尖截断 Landau 估计](appendix-c.md#尖截断的陆道和)一致。特别地，对固定素数幂 $q$，若 $x_T=q\exp(u_T/T)$ 且 $u_T\to u\in\mathbb R$，则
+
+$$
+\mu_T\longrightarrow-\frac{a\Lambda(q)}{2\pi\sqrt q}\operatorname{sinc}(u).
+$$
+
+若 $x_T\to q$ 但 $|T\log(x_T/q)|\to\infty$，或者 $x_T$ 趋于大于一的非素数幂，则均值趋零。在这些情形中，只要 $Tp_T/\log T\to\infty$，$Z_T$ 就均方收敛于所述均值极限。
+
+**矩与极限的证明。** 伴轴解码给出 $\mathbb E Y_{T,\gamma}=ap_T\cos(\gamma\log x_T)$ 及 $\mathbb E Y_{T,\gamma}^2=p_T$。因此行内独立性给出精确恒等式
+
+$$
+\begin{aligned}
+\mu_T&=\frac aT\sum_{0<\gamma\le T}\cos(\gamma\log x_T),\\
+\operatorname{Var}(Z_T)&=\frac{N(T)}{T^2p_T}
+-\frac{a^2}{T^2}\sum_{0<\gamma\le T}\cos^2(\gamma\log x_T).
+\end{aligned}
+$$
+
+Riemann–von Mangoldt 公式给出 $N(T)\sim T\log T/(2\pi)$。减去的项介于零与 $a^2N(T)/T^2=O(\log T/T)$ 之间，因而趋零。故 $\mathbb E|Z_T-\mu_T|^2\to0$ 当且仅当 $Tp_T/\log T\to\infty$。在 RH 下，将 C.1 除以 $T\sqrt{x_T}$ 后取实部：$T^{-1}\operatorname{Re}J_T(v)=\operatorname{sinc}(Tv)$。其误差界在固定紧集上一致为 $O(\log^2T/T)$，从而得到峰形。在固定素数幂附近，最近选择最终就是该素数幂。在非素数幂极限附近，最近选择只落在一个有限集合中，且它们与 $x_T$ 的对数距离有一致正下界。sinc 的衰减给出所述零极限。最后，对任意固定 $\mu$，$\mathbb E|Z_T-\mu|^2=\operatorname{Var}(Z_T)+|\mu_T-\mu|^2$ 将均值与方差结论合并。
+
+**判据的几何形式。** 在每个正质量行中，令 $L=n_T-h$，$j_*$ 为首个安全可容许类，并置 $d_*=h+j_*$。这里 $h,m$ 是该行的中心化子数据，可容许指 $1\le j\le L$ 且 $m\mid2j$。由精确类计数，普通安全类 $j<L$ 的贡献为
+
+$$
+\frac{2a_{L-j}}{M_{n_T}}=\frac43\,5^{-(h+j)},
+\qquad
+\frac{2a_0}{M_{n_T}}=\frac53\,5^{-n_T}
+\quad\text{（终端类 }j=L\text{）}.
+$$
+
+仅取首个安全类就得到下界，即使它是终端类也成立。求上界时，将 $j_*$ 至 $L$ 的每一类全部纳入，不论它是否可容许或安全。完整几何尾和连同终端项给出
+
+$$
+\frac43\,5^{-d_*}\le p_T\le
+\frac43\,5^{-h}\sum_{j=j_*}^{L-1}5^{-j}+\frac53\,5^{-n_T}
+=\frac53\,5^{-d_*}.
+$$
+
+因此精确的一致性条件为
+
+$$
+\log_5(T/\log T)-d_*\longrightarrow+\infty.
+$$
+
+**高斯边界及其可达范围。** 沿任意满足 $Tp_T/\log T\to c\in(0,\infty)$ 的正质量行序列，方差恒等式给出 $\operatorname{Var}(Z_T)\to1/(2\pi c)$。$Z_T$ 中每个中心化加项的绝对值至多为 $2/(Tp_T)\to0$。因此，对任意固定的正 Lindeberg 阈值，所有加项最终均小于它；又因总方差趋于正常数，三角阵的 Lindeberg 定理给出
+
+$$
+Z_T-\mu_T\ \xrightarrow{\mathrm d}\ \mathcal N\!\left(0,\frac1{2\pi c}\right).
+$$
+
+若沿此序列还有 $\mu_T\to\mu$，则可加上该均值极限，得到 $Z_T\xrightarrow{\mathrm d}\mathcal N(\mu,1/(2\pi c))$。
+
+即使轴可以变化，正的临界比也不可能在**所有充分大的高度**上成立。事实上，所有正质量都在整数 $d$ 对应的带 $[\frac43 5^{-d},\frac53 5^{-d}]$ 内。对任意 $c>0$，选递增的 $T_r\to\infty$ 满足
+
+$$
+c\frac{\log T_r}{T_r}=\frac23\,5^{-r}.
+$$
+
+于是每个正质量至多为此目标的一半（$d\ge r+1$ 的带），或者至少为其两倍（$d\le r$ 的带）。故该比不可能在所有高度上趋于 $c$。将 $T_r$ 舍入为整数截断仍保留此障碍，因为 $\log T_r/T_r$ 的相对变化趋零。这一断言以每个充分大截断都有正质量行为前提；它不排除在选定的正质量行子序列上出现临界极限。
+
+事实上，对任意具有上述中心化子数据的固定非平凡轴，每个 $c>0$ 都可在子序列上达到。置 $b=m/\gcd(m,2)$，则可容许 $j$ 恰为 $b$ 的正倍数。若 $\phi/\pi$ 为有理数，$g$ 的旋转阶便有限，与自由性矛盾。因此无理旋转使半弦长 $|\sin(2j\phi/m)|$ 有无穷多个趋近一的严格纪录。在依次出现的纪录指标 $j_r$ 处，取 $n_r=h+j_r$，并令 $\epsilon_r$ 为此前所有可容许半弦长的最大值（没有则取零）。严格安全不等式只选中终端类，故 $p_r=(5/3)5^{-n_r}$。选 $T_r\to\infty$ 满足 $T_rp_r/\log T_r=c$，也可舍入为整数。于是得到中心化高斯极限；均值有极限时即可加上该极限，例如固定底数的情形。
 
 ## 来源与适用范围 {#ou-general-axis-sources}
 
