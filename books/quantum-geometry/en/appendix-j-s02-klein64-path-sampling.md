@@ -103,4 +103,22 @@ $$
 
 Choose increasing $T_j$ with $S_{T_j}\ge cT_j$ for some $c>0$ and $S_{T_{j-1}}/S_{T_j}\to0$. Let $E_j$ mean that the first off-diagonal report occurs in $(T_{j-1},T_j]$. The events are disjoint, so $u_0(E_j)\to0$. For fixed $K>0$ take $\theta_j^2=K/S_{T_j}$, discarding the finite prefix before $\theta_j<1$. The factor in the displayed bound is at most $\exp(2nK/(dc))$. Thus the simulator's probability of $E_j$ on $R_{\theta_j}$ also tends to zero. Under the ideal law the probability of any off-diagonal report by $T_{j-1}$ is at most $2\theta_j^2 S_{T_{j-1}}/d\to0$. The probability of none by $T_j$ is at most $\exp[-2K/(d+2)]$. Hence the supremum path error is at least $1-\exp[-2K/(d+2)]$. Taking arbitrarily large $K$ proves the claim. The witnessing inputs vary with the window, which is why the conclusion concerns the supremum over inputs.
 
+### A copy lower bound at iterated-logarithm decay
+
+Suppose the retention at step $k$ satisfies $r_k^2\sim\kappa/\log\log k$ for some $\kappa>0$. Even with arbitrary quantum memory, a device required to output at each step using at most $n$ fresh copies has supremum path error at least $1-\exp(-8\kappa/n)$ over mixed inputs. For example, when $\kappa=1$, a device seeking at most 1% error on every input needs a budget of at least **796 copies per step**. A sufficient budget at this accuracy remains open. All logarithms here are natural.
+
+Split the eight basis labels into two groups of four. Let $u,v$ be the uniform unit vectors on their respective groups, each with four nonzero entries equal to $1/2$. Use the inputs
+
+$$
+R_h=\tfrac12\bigl(uu^*+vv^*+h(uv^*+vu^*)\bigr),\qquad 0\le h<1 .
+$$
+
+Call an address a crossing if its labels belong to different groups. Every population equals $1/8$. The squared moduli sum to $h^2/2$ on crossings and to $3/8$ on off-diagonal addresses within a group. Thus the ideal crossing probability is $b_k(h)=4h^2r_k^2/[1+(3+4h^2)r_k^2]$. The input $R_0$ allows off-diagonal reports within a group and gives crossing probability zero.
+
+Set $T_j=j!$. The retention asymptotic gives $S_T\sim\kappa T/\log\log T$ by taking the ratio of the successive differences of $S_T$ and $T/\log\log T$. Hence $S_{T_{j-1}}/S_{T_j}\to0$ and $T_j/S_{T_j}\sim(\log j)/\kappa$. For fixed $s>0$ put $h_j^2=s/(4S_{T_j})$, discarding finitely many initial terms. The crossing probabilities up to $T_j$ sum to $s+o(1)$ since $r_k^2\to0$ gives $\sum_{k\le T}r_k^4=o(S_T)$. Their sum up to $T_{j-1}$ tends to zero, as does the largest single-step probability. The ideal draws are independent. Taking logarithms in the no-crossing probability $\prod_k(1-b_k(h_j))$ shows that the first crossing falls in $(T_{j-1},T_j]$ with probability tending to $1-e^{-s}$.
+
+Write $E_j$ for this window event. The simulator assigns total probability at most one to the disjoint events on $R_0$, so along a subsequence $u_0(E_j)\le1/j$. All $R_h$ share the eigenvectors $(u\pm v)/\sqrt2$, with weights $(1\pm h)/2$. Every simulated event through $N=nT_j$ copies assigns an acceptance probability in $[0,1]$ to each length-$N$ sign string, given by the diagonal of its measurement effect in the product eigenbasis. Let $L_j$ be the likelihood ratio of those strings under $R_{h_j}$ relative to $R_0$. Under $R_{h_j}$, its logarithm is a sum of $N$ independent values $\log(1\pm h_j)$. Its mean is $N(h_j^2/2+O(h_j^4))\sim (ns/(8\kappa))\log j$ and its variance is $O(Nh_j^2)=O(\log j)$.
+
+For $ns<8\kappa$ choose $ns/(8\kappa)<a<1$. Chebyshev's inequality gives $\Pr_{h_j}(L_j>j^a)\to0$. Along the selected subsequence the simulated event probability is at most $j^a u_0(E_j)+\Pr_{h_j}(L_j>j^a)\to0$. Subtract this from the ideal window probability and let $s$ increase to $8\kappa/n$ to obtain the bound. Rational matrices also suffice as witnesses by choosing rational $h_j$ with $4h_j^2S_{T_j}\to s$.
+
 Together these estimates settle power-law retention $r_k=k^{-\beta}$ for $\beta\ge0$. At each fixed positive exponent, classical records suffice for uniform approximation of the infinite path. At $\beta=0$, even unbounded quantum memory has supremum error one. Slower decay leaves a concrete question. For $r_k^2=1/\log(e k)$, the sum $U$ diverges while $S_T/T\to0$. Whether a bounded per-step budget and memory across steps can approximate this path uniformly remains open in this analysis.
