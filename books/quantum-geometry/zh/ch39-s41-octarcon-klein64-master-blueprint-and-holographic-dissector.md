@@ -144,6 +144,8 @@ $$
 
 若 RH 为假，Robin 振荡定理给出负余量足以移入指定前缀的整数。在选定标号下先补 $O(\ln t)$ 个零门，之后余量沿该射线严格上升，接下来的 $L$ 帧仍保持负号。另外两个标号分别一直读到门 $21$ 和 $42$。若其中一个标号的地址在第 $k$ 帧为 $w(k)$，则 $3w(k)+e=64^k(3w(0)+e)$，其中 $e=1$ 或 $2$。令 $M_t$ 为 $\operatorname{lcm}(1,\ldots,\lfloor(\ln(t\ln64))^3\rfloor)$ 的奇部。每个标号至多在一个模 $\operatorname{ord}_{3M_t}(64)$ 的剩余类上满足 $M_t\mid w(k)$。该乘法阶最终超过 $\ln t$ 的任意固定次幂，给出上述例外数界。对具体整数 $n>5040$，可用 $\sigma(n)/n$ 的有理下界严格超过 $e^\gamma\ln\ln n$ 的有理上界来认证负号。找到这样的整数仍是开放问题。[条件推导与证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425133846)。
 
+给定任意可计算的标号次序和所需段长，就能算出一条实际球面方向。若 RH 为假，该方向依次实现所要求的所有隔离段，各段都带有限证书。[单一可计算方向的构造](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425207579)。
+
 在这个比较中，下一帧写什么会改变答案。若三种标号分别获准追加自己的算术零门，单看原始端点时，上述最坏保证的极限系数为 $1/2$；允许一枚零门便已降至 $1/9$。物理实验也可以让三个读者继续观察同一条蓝图，各自在接下来 $K$ 帧内（含当前帧）挑选最低余量，然后比较三者中最大的值。对所有这样的共同记录取最小值，在相同标尺下，$K=0,1,2$ 的极限依次为 $1/2,1/4,1/256$。例如，第二个后续门可以让另一个标号的地址接上零，从而在同一记录的不同时刻实现不同标号所需的二进赋值。[有限算术补零与共同观测](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419285373) · [任意固定窗长的公式及其证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419320616)
 
 选择标号可以提前到哪一帧？以四帧窗口为例。先共同观察 $r$ 帧，再选一个初始标号。它须保护窗口内每个已见端点，也须保护余下 $4-r$ 帧的每个合法续写端点。对最坏的已见蓝图，所能保证的最低 Robin 余量除以 $e^\gamma\ln(t\ln64)$（$t$ 为窗口起始深度），在 $t\to\infty$ 时的极限如下。
