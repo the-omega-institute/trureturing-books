@@ -3241,6 +3241,96 @@ def verify_commuting_clock_ports():
         print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
 
 
+def verify_native_endpoint_orbit():
+    """Close the two projective endpoints under the 64 bilateral rotor gates."""
+    from collections import Counter
+    from math import gcd
+
+    endpoints = ((1, 0, 0, 0), (0, 1, 0, 0))
+    rows = [(1, *signs) for signs in product((-1, 1), repeat=3)]
+    gates = [((1, *(2*(d//2)-1 for d in word)), (1, *(1-2*(d%2) for d in word)))
+             for word in product(range(4), repeat=3)]
+
+    # Clearing the half-integral denominator gives a linear form mod 2 on each row.
+    axes = [tuple(int(i == j) for i in range(4)) for j in range(4)]
+    integer_gate_count = 0
+    for left, conjugate_right in gates:
+        columns = [hamilton(hamilton(left, q), conjugate_right) for q in axes]
+        residues = {abs(x)%4 for column in columns for x in column}
+        if residues == {0}:
+            assert all(sum(abs(x) for x in column) == 4 for column in columns)
+            assert len({tuple(abs(x) for x in column) for column in columns}) == 4
+            integer_gate_count += 1
+        else:
+            assert residues == {2}
+            assert all(abs(x) == 2 for column in columns for x in column)
+    assert integer_gate_count == 32
+
+    # The last digit selects the signs of the left and conjugated right z entries.
+    left, conjugate_right = (1, -1, -1, -1), (1, 1, 1, -1)
+    def numerator(q):
+        return hamilton(hamilton(left, q), conjugate_right)
+
+    for a, b in ((1, 1), (17, 15), (9, 8), (11, 12)):
+        first = numerator((a, -b, a, b))
+        raw = tuple(x//4 for x in first)
+        assert first == (0, 4*(a-b), 0, -4*(a+b))
+        primitive = tuple(x//gcd(*raw) for x in raw)
+        assert all(x%4 == 0 for x in numerator(raw))
+        reject = any(x%4 != 0 for x in numerator(primitive))
+        assert reject == (a%2 == b%2 == 1)
+    assert Fraction((17*9+15*8)**2, (17**2+15**2)*(9**2+8**2)) == Fraction(74529, 74530)
+
+    def projective(q):
+        divisor = gcd(*q)
+        if next(value for value in q if value) < 0:
+            divisor = -divisor
+        return tuple(value//divisor for value in q)
+
+    def rotate(pair, left, conjugate_right):
+        return tuple(projective(hamilton(hamilton(left, q), conjugate_right)) for q in pair)
+
+    def probabilities(q):
+        norm = sum(x*x for x in q)
+        return [Fraction(sum(a*b for a, b in zip(row, q))**2, 8*norm) for row in rows]
+
+    def common_mass(pair):
+        a, b = map(probabilities, pair)
+        assert all(x == y or x*y == 0 for x, y in zip(a, b))
+        return sum(min(x, y) for x, y in zip(a, b))
+
+    orbit = {endpoints}
+    unexplored = [endpoints]
+    while unexplored:
+        pair = unexplored.pop()
+        for gate in gates:
+            image = rotate(pair, *gate)
+            if image not in orbit:
+                orbit.add(image)
+                unexplored.append(image)
+    half = Fraction(1, 2)
+    first = Counter(common_mass(rotate(endpoints, *gate)) for gate in gates)
+    closed = Counter(common_mass(pair) for pair in orbit)
+    assert first == {1: 32, half: 32}
+    assert closed == {1: 12, half: 24}
+    print('octant endpoint single gates by common mass 1 and 1/2', first[1], first[half],
+          'closed orbit by common mass', closed[1], closed[half])
+
+
+def verify_signed_preparation_budget(delta_z, delta_v):
+    """Certify the necessary and sufficient balanced sign counts at this aperture."""
+    means = (delta_z/2, delta_v/2)
+    distance_squared = sum(m*m for m in means)
+    affinity = arb(1)
+    for m in means:
+        affinity *= ((1+m).sqrt()+(1-m).sqrt())/2
+    necessary = ((arb(19)/100).log()/(2*affinity.log())).ceil().unique_fmpz()
+    sufficient = (16*arb(80).log()/distance_squared).ceil().unique_fmpz()
+    assert necessary is not None and sufficient is not None and 0 < necessary <= sufficient
+    print('two native signs, samples per axis: necessary', necessary, 'sufficient', sufficient,
+          'total sufficient preparations', 2*sufficient)
+
+
 def verify_dephased_arc_readout():
     """Read both half legs and the doubled endpoint in the sign-slot basis."""
     rows = [(1, a, b, c) for a, b, c in product((-1, 1), repeat=3)]
@@ -3479,6 +3569,7 @@ def verify_clock_sheets():
     certify_single_native_port()
     verify_integer_clock_signs()
     verify_dephased_arc_readout()
+    verify_native_endpoint_orbit()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
@@ -3537,6 +3628,7 @@ def verify_clock_sheets():
         actual = frobenius(rho-limit)
         bound = 2*turn*E/mass
         delta_z,delta_v=zsum/mass-zbar,vsum/mass-vbar
+        verify_signed_preparation_budget(delta_z, delta_v)
         mean_z,mean_v=zsum/mass,vsum/mass
         walsh=(1+mean_v**2)/4
         smooth_walsh=(1+vbar**2)/4
