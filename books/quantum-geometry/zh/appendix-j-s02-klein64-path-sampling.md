@@ -102,9 +102,20 @@ $$
 
 对七个基态分别测母标签，见到一次错标即拒绝。若 $p>c\delta^4$，每个设置取 $O(\delta^{-4}\log(1/\alpha))$ 次调用就可将漏检概率压到 $\alpha/2$。对等幅输入用前述 Pauli 层析把 Frobenius 误差控制在 $c'\delta^2$ 以内，失败概率至多 $\alpha/2$。布居是输出的线性函数，平方模读数有上面的 Lipschitz 界，因此可将 $u,q$ 的估计与常数倍 $\delta^2$ 的阈值比较。适当选择小常数，使通过时 $p^{1/4}+\sqrt u+q<\delta/C_{d,h}$，即得上界。
 
-下界需要让七个基态的**整个输出**都无法区分。用前述二分量的子槽与环境表示，取 $\lambda=(2/3,1/3)$、$x_s=\sqrt{\lambda_s}$、$k=(1,-2)$ 和 $z_s=x_s(\sqrt{1-k_s^2t^2}+ik_st)$。因 $\sum_s\lambda_s k_s=0$，$\langle z,x\rangle$ 为正实数。设 $c=1/\langle z,x\rangle$、$f=cx-z$、$b=\sqrt{2-c^2}$。有 $z\perp f$ 和 $\|f\|^2=c^2-1$。等距嵌入将 $|0\rangle$ 送到 $|0\rangle z$，将 $|m\rangle$ 送到 $|0\rangle f+|m\rangle b x$，其余 $|i\rangle$ 送到 $|i\rangle x$。弃去环境后，七个基态的输出与精确信道 $R\mapsto R\otimes\operatorname{diag}(\lambda)$ 完全相同。等幅输出的子态也相同，母态纯振幅却在 $0,m$ 处分别由 $1/\sqrt d$ 变为 $c/\sqrt d,b/\sqrt d$。两种母态的重叠为 $\gamma=(d-2+c+b)/d$，且 $1-\gamma=((c-1)^2+(b-1)^2)/(2d)=\Theta(t^4)$，因为 $c=1+t^2+O(t^4)$。
+**换一组八种纯态，能否达到九设置的检验效率？** 预先固定一张至多含八种纯态的列表，随后减小容许误差 $\delta$。若列表不张成八维空间，前述子空间捏合在所有探针上产生与恒等信道相同的完整输出。若列表只给出计算基的重排和相位变换，则在计算基上捏合也无法被察觉。其余情形中列表必为一组基。选取其中一个不沿计算坐标轴的探针，令 $L$ 为沿其余基向量向它作的投影。因此 $L^2=L$，列表中每个探针 $v$ 满足 $Lv=\ell v$，$\ell=0$ 或 $1$。$L$ 的矩阵有非零的非对角元。构造下界的常数及充分小的 $\delta$ 范围都允许依赖这张固定列表。
 
-将均匀输入的第 $m$ 个振幅乘 $i$，理想读数仍均匀。第零行向量变为 $z+if$，其导数为 $((1+i)k_sx_s)_s$。该行 Gram 矩阵导数是 $D=\operatorname{diag}(2k_s\lambda_s)$，其余行的一阶导数均为零。代入前面的行概率求导式，以 $H=\operatorname{diag}\lambda$ 得 $(d-1)\operatorname{tr}(HD)/(d^2\operatorname{tr}(H^2))=7/80$。故可取 $t$ 为 $\delta$ 的固定常数倍，使此输入的误差至少为 $\delta$。对任何 $N$ 次预定乘积输入，两种量子输出的迹距离至多 $\sqrt{1-\gamma^{2N}}$。要使两类错判各至多 $\alpha$，任何最终的集体测量都需要此数至少为 $1-2\alpha$，这给出相同的调用数下界。
+引入两个可读的子标签 $s$。令 $\lambda=(2/3,1/3)$、$k=(1,-2)$、$\mu=\sum_s\lambda_s k_s^2=2$，以及
+
+$$
+ B=(I+\mu t^2L^*L)^{-1/2},\qquad A_s=\sqrt{\lambda_s}(I+ik_stL)B,\qquad
+ \Phi_t(R)=\sum_s A_s R A_s^*\otimes |s\rangle\langle s|.
+$$
+
+因 $\sum_s\lambda_s k_s=0$，有 $\sum_s A_s^*A_s=I$，而 $\Phi_0(R)=R\otimes\operatorname{diag}(\lambda)$ 精确保持母胞律。对列表中的单位特征向量 $v$ 有 $Bv=v+O_L(t^2)$。在净化的环境中对第 $s$ 个分量乘相位 $e^{-ik_st\ell}$，可使该分量与 $\sqrt{\lambda_s}v$ 只差 $O_L(t^2)$。两个单位净化向量的内积实部因此至少为 $1-C_Lt^4$。取 $N$ 次预定乘积输入，丢弃净化环境后，两种完整输出的迹距离至多 $\sqrt{1-(1-C_Lt^4)^{2N}}$。
+
+为找出一条明显不同的母胞读数，对纯态 $\psi$ 写 $p_a=|\psi_a|^2$ 及 $g_a=-2\operatorname{Im}(\bar\psi_a(L\psi)_a)$。第 $s$ 支内去掉 $\sqrt{\lambda_s}$ 的振幅给出未归一化布居 $p_{s,a}=p_a+tk_sg_a+O_L(t^2)$。母胞 $(a,b)$ 的平方权重为 $\sum_s\lambda_s^2p_{s,a}p_{s,b}$。先对 $b$ 求和再除以总权重，第 $a$ 行概率在 $t=0$ 的导数为 $\frac25(g_a-p_a\sum_b g_b)$，其中 $2/5=\sum_s\lambda_s^2k_s/\sum_s\lambda_s^2$。取 $L_{ab}\ne0$ 且 $a\ne b$，置 $\psi_a=\rho$、$\psi_b=e^{i\varphi}\sqrt{1-\rho^2}$，其余分量为零。选 $\varphi$ 使 $\operatorname{Im}(L_{ab}e^{i\varphi})=|L_{ab}|$。此时 $g_a=-2\rho |L_{ab}|+O_L(\rho^2)$ 而 $p_a\sum_b g_b=O_L(\rho^2)$。固定充分小的正 $\rho$ 即得非零导数。特别地，对七个基态加等幅态取 $L=(\sum_a|a\rangle)\langle m|$。将等幅输入的第 $m$ 个相位改为 $i$，有 $g_a=-2/d$（$a\ne m$）、$g_m=0$，第 $m$ 行导数正是 $7/80$。
+
+取 $t$ 为 $\delta$ 的适当固定倍数，上述输入就有至少 $\delta$ 的误差。若两类错判各至多 $\alpha$，两种联合输出的迹距离须至少为 $1-2\alpha$。代入净化重叠界，得到对每张这样的固定列表均须 $\Omega_L(\delta^{-4}\log(1/\alpha))$ 次调用。前述七个基态加等幅态达到了这一阶，而能以 $\delta^{-2}\log(1/\alpha)$ 阶调用数检验的预定纯态设置数最少为九。[固定列表下界与独立核对](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423500378)
 
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
 
