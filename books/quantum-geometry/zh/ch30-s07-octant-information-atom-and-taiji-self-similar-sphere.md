@@ -261,7 +261,15 @@ $$
    r\,\mathbf{e}_1\,\bar{r} \;=\; 4\mathbf{e}_2 \;\sim\; \mathbf{e}_2 \quad (\mathbf{e}_1 \mapsto \mathbf{e}_2 \mapsto \mathbf{e}_3 \mapsto \mathbf{e}_1), \qquad r^3 \;=\; (-8, 0, 0, 0) \;\sim\; [1 : 0 : 0 : 0], \qquad r^6 \;=\; (64, 0, 0, 0),
    $$
 
-   在射影球面上呈周期 $3$（$120^\circ$ 三拍闭合），在旋量双覆叠上呈周期 $6$（[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)），证明时间、空间与相位只是同一枚原胞在 $120^\circ$ 轮换下的三个平权侧面；
+   在射影球面上呈周期 $3$（$120^\circ$ 三拍闭合），在旋量双覆叠上呈周期 $6$（[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)）。时间、空间和相位这三个轴标签在三元循环下地位相同。
+
+   **八分球边上的调权算例（`MODEL`）。** 在单位球上把同一个探针 $\sqrt p\,e_1+\sqrt q\,e_2$ 从 $e_1$ 运到 $e_3$，将径向量随端点搬运，将切向量沿大圆平行移动。直达与绕经 $e_2$ 的平方坐标分别为 $(0,q,p)$ 和 $(q,0,p)$。给定共同尺度 $s>0$，用同一组概率抽取正零点纵坐标 $\gamma$，取 $d=(\gamma^2-s^2)/(\gamma^2+s^2)$、$p=(1+d)/2$、$q=1-p$。这里 $d$ 是由经典 RH 得到的单位圆 Cayley 像的实部。每次独立、等概率选取三个循环置换之一作为装架。 [经典 RH 的冻结定理](ch22-s04-critical-line-and-rh.md#conj-riemann-hypothesis)
+
+   平方坐标给出 $t=\sum_{i<j}\kappa_i\kappa_j=pq$。四阶球面矩要求 $\mathbb E[t]=1/5$，因为异轴平方坐标之积的均值是 $\mathbb E[t]/3$，球面值为 $1/15$。交换前两轴会翻转定向统计量 $D=(\kappa_1-\kappa_2)(\kappa_2-\kappa_3)(\kappa_3-\kappa_1)$，两路的 $D$ 分别为 $td$ 和 $-td$。再令 $\mathbb E[td]=\mathbb E[t^2d]=0$，即可同时消去 $D$ 及 $tD$ 的均值差。
+
+   在 $s=24$ 处，从前八个正零点中选四个满足这三条矩条件，最小调权速度约为 $3.92050$，由第 $1,2,4,8$ 个零点取得。速度按每单位 $\log(s/24)$ 的概率总变差计。把该概率分布与第 $1,3,4,8$ 个零点上的校准分布按 $1:9$ 混合，随后固定第 $3$ 个零点的概率，让其余四项随尺度维持校准，局部速度约为 $3.78807$，降低超过 $3\%$。
+
+   两路的 $t^2D$ 均值仍相差约 $0.00004295$。这是振幅十四阶的读数。若再独立、均匀地随机化各坐标的符号，则两路所有低于十四阶的振幅矩相同。每次沿末端径向和正交补的份额都是 $(p,q)$，而两路的 $\kappa_1\kappa_2\kappa_3$ 恒为零，球面均值为 $1/105$。 [调权算例与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357685827)
 
    `ARGUED` 把原胞的方向用来校准上一节的六位双侧门。保持门及读头固定，把输入旋量改为 $q=(a,bn)/N$，其中 $n$ 是单位方向，$N=\sqrt{a^2+b^2}$，$a\ge4b>0$。对完整旋量用欧氏弦长，对射影旋量取两种整体符号中较短的弦。写 $M=\max_i|n_i|$、$S=\sum_i|n_i|$，两种读法下，64 个地址中两个不同地址间的最小距离均为
    $$
