@@ -535,6 +535,22 @@ Proof. Each of the four bounds uses a quantity that is squared under $Q$.
 - Let $\Delta_R$ be the diagonal part of $R$, so $D_\eta R=cR+\eta\Delta_R$. From $0\preceq\Delta_R\preceq\lambda_{\max}(R)I$ we get $c\lambda_{\max}(R)\le\lambda_{\max}(D_\eta R)\le\lambda_{\max}(R)$, and squaring gives $c^2\lambda_{\max}(R)^2\le\lambda_{\max}(Q(R))\le\lambda_{\max}(R)^2$. Iterating $n$ times, $c^{2(2^n-1)}\lambda_{\max}^{2^n}\le\lambda_{\max}(Q^n(\rho))\le\lambda_{\max}^{2^n}$; then $\lambda_{\max}\le\operatorname{Tr}\le8\lambda_{\max}$ and taking $2^n$-th roots give $c^2\lambda_{\max}\le G\le\lambda_{\max}$.
 - Put $\mu(R)=c^2\operatorname{Tr}R+(1-c^2)\max_kR_{kk}$, $t=\operatorname{Tr}R$ and $b=\max_kR_{kk}$. From $R_{kl}^2\le R_{kk}R_{ll}$, $\operatorname{Tr}Q(R)\le c^2t^2+(1-c^2)bt$ and $Q(R)_{kk}\le c^2tR_{kk}+(1-c^2)R_{kk}^2\le c^2tb+(1-c^2)b^2$. Together these give exactly $\mu(Q(R))\le\bigl(c^2t+(1-c^2)b\bigr)^2=\mu(R)^2$. Also $\operatorname{Tr}R\le8\mu(R)$, so $G(\rho)\le\mu(\rho)=c^2+(1-c^2)\beta$.
 
+**Expansion near a dominant slot (manual derivation).** Suppose the first diagonal entry of $R$ is $a>0$ and all other entries are small relative to it: arrange the off-diagonal entries of the first row as a vector $u$, write $\tilde R$ for the principal block on the other slots, and suppose $\lvert u\rvert\le\varepsilon a$ and $\operatorname{Tr}\tilde R\le\varepsilon a$. Then for fixed $c$,
+
+$$
+G(R)=a+\frac{c^2}{2-c^2}\,\frac{\lvert u\rvert^2}{a}+O(\varepsilon^3a) .
+$$
+
+For the same $R$ the largest diagonal entry is $a$ and the largest eigenvalue is $a+\lvert u\rvert^2/a+O(\varepsilon^3a)$: the coefficient of the coherence term ranges from $0$ to $1$, and $G$ takes $c^2/(2-c^2)$.
+
+Proof. Put $g(R)=a+\kappa_0\lvert u\rvert^2/a$. The unnormalized beat turns $a$ into $a^2+c^2\lvert u\rvert^2$, $u$ into $c\bigl(au+(D_\eta\tilde R)u\bigr)$, and $\tilde R$ into $Q(\tilde R)+c^2uu^{\!\top}$. So $g(Q(R))=a^2+(1+\kappa_0)c^2\lvert u\rvert^2+O(\varepsilon^3a^2)$, while $g(R)^2=a^2+2\kappa_0\lvert u\rvert^2+O(\varepsilon^4a^2)$. With $\kappa_0=c^2/(2-c^2)$ the two differ only by $O(\varepsilon^3a^2)$. After one beat the ratio of the coherence to the dominant entry goes from at most $\varepsilon$ to at most $c\varepsilon+O(\varepsilon^2)$, and the ratio of the weight of the other slots to the dominant entry becomes $O(\varepsilon^2)$, so along the iteration of $Q$ this $\varepsilon$ shrinks geometrically. By $G(Q(R))=G(R)^2$,
+
+$$
+\log G(R)=\log g(R)+\sum_{n\ge0}2^{-(n+1)}\Bigl(\log g\bigl(Q^{n+1}(R)\bigr)-2\log g\bigl(Q^n(R)\bigr)\Bigr) ,
+$$
+
+and the terms of the series on the right are $O(\varepsilon^3)$ times a geometric sequence, so their sum is $O(\varepsilon^3)$.
+
 **Who wins in a direct sum (manual derivation).** Split the slots into groups, and suppose there is no coherence between groups: $\rho=\bigoplus_kR_k$, where $R_k$ is the block on group $k$, not necessarily normalized. The groups evolve separately, because $Q(\rho)=\bigoplus_kQ(R_k)$; after $n$ beats the weight of group $k$ is proportional to $\operatorname{Tr}Q^n(R_k)$, and
 
 $$
@@ -629,6 +645,38 @@ The proof reuses the direction from the section on linearization and the instabi
 So the closed frames with exactly one unstable direction are the $28$ states $(E_{ii}+E_{jj})/2$ for $\eta>\tfrac12$, and the $56$ two-slot frames with coherence for $\eta<\tfrac12$ (at $\eta=\tfrac12$ the two coincide, and one multiplier equals $1$ exactly). They are the saddles between two slots. On such an edge, the lead rule says that the side with the larger diagonal entry wins; when the two sides are equal, the diagonal entries stay equal, and the orbit converges to the closed frame on that edge with equal diagonal entries.
 
 Derivation of the two-slot closed frames: write the diagonal entries as $a,b$ ($a+b=1$). Subtracting the two diagonal equations gives $(a-b)(\tau-1)=0$. Now $\tau=1$ requires $c^2r^2=ab$, while $r^2\le ab$ and $c<1$, so $ab=0$, which is a diagonal slot. Hence $a=b=\tfrac12$, and the off-diagonal equation $r\tau=cr$ gives $r=0$ or $\tau=\tfrac12+2c^2r^2=c$.
+
+**The shape of the boundary at a saddle (manual derivation).** Let $\eta\ne\tfrac12$, and let $p$ be the closed frame with exactly one unstable direction on the edge of slots $1$ and $2$ (the table above): $(E_{11}+E_{22})/2$ for $c<\tfrac12$, and one of the two with coherence for $c>\tfrac12$. Write $d=\rho_{11}-\rho_{22}$, $u_k=\rho_{1k}$ and $v_k=\rho_{2k}$ ($k\ge3$), and put
+
+$$
+\Phi(\rho)=d+\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr),\qquad \kappa=\frac{2c^2}{2-c^2}\quad\bigl(c<\tfrac12\bigr),\qquad \kappa=\frac{2c^2}{2-c+c^2}\quad\bigl(c>\tfrac12\bigr) .
+$$
+
+Then there are constants $\delta>0$ and $K$ such that, when every entry of $\rho-p$ is at most $\varepsilon<\delta$ in absolute value, states with $\Phi(\rho)>K\varepsilon^3$ settle in slot $1$ and states with $\Phi(\rho)<-K\varepsilon^3$ settle in slot $2$.
+
+So the boundary between the basins of attraction of slots $1$ and $2$ is tangent at $p$ to the hyperplane $\rho_{11}=\rho_{22}$, and to second order it is $\Phi=0$: near the saddle, the coherence of a slot with the remaining slots is converted into diagonal weight at $\kappa$ times its square. As $c$ goes from $0$ to $1$, $\kappa$ increases from $0$ to $1$, and both expressions equal $\tfrac27$ at $c=\tfrac12$. For $c<\tfrac12$, $\kappa$ is exactly the coefficient in the expansion of the effective weight near a dominant slot (with $a=\tfrac12$ there): to second order, $\Phi$ is the effective weight of the principal block without slot $2$ minus that of the principal block without slot $1$, so near the saddle what is compared is the effective weight of each of the two slots together with the remaining slots.
+
+Proof. One beat gives exactly
+
+$$
+d'=\frac{d\,(\rho_{11}+\rho_{22})+c^2\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)}{\tau} .
+$$
+
+At $p$ we have $\rho_{11}+\rho_{22}=1$ and $\tau=\tfrac12$ ($c<\tfrac12$) or $\tau=c$ ($c>\tfrac12$); $\lambda=1/\tau$ is the multiplier greater than $1$ in the table above. Every term of $u'$ and $v'$ carries a factor $u$ or $v$; the coefficients at $p$ give $u'=cu$ and $v'=cv$ for $c<\tfrac12$, and $u'=\tfrac12u+\beta v$, $v'=\tfrac12v+\beta u$ for $c>\tfrac12$, where $\beta=c\rho_{12}$ and $\beta^2=\tfrac14(2c-1)$. In both cases $\lvert u'\rvert^2-\lvert v'\rvert^2=s\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)+O(\varepsilon^3)$, with $s=c^2$ or $s=\tfrac14-\beta^2=\tfrac12(1-c)$. $\kappa$ solves the equation $c^2\lambda+\kappa s=\lambda\kappa$, so
+
+$$
+\Phi'=\lambda\Phi+O\bigl(\varepsilon\lvert\Phi\rvert+\varepsilon^3\bigr) .
+$$
+
+Let $w$ be the total weight of the remaining slots. After one beat, a diagonal entry of the remaining slots is a sum of squares of coherences and of entries of the block on the remaining slots, divided by $\tau$, so $w'\le C\bigl(\lvert u\rvert^2+\lvert v\rvert^2+w^2\bigr)$. Take one beat first: $w$ becomes $O(\varepsilon^2)$, the other coordinates stay $O(\varepsilon)$, and $\Phi>K\varepsilon^3$ persists for large $K$ and small $\delta$ (with a different constant). From then on, measure the size of the other coordinates by
+
+$$
+Y=\max\bigl\{\lvert\rho_{12}-p_{12}\rvert,\ \lvert u\rvert,\ \lvert v\rvert,\ \zeta\sqrt w\bigr\} .
+$$
+
+The multipliers of the deviation of $\rho_{12}$ and of $u$ and $v$ have modulus less than $1$ (the table above), so with $\zeta$ small we get $Y'\le\theta Y+C(Y^2+\Phi^2)$ with $\theta<1$; also $\lvert d-\Phi\rvert\le\kappa Y^2$. Put $M=\kappa+c^2/\zeta^2$ and suppose $\Phi>KY^3$. As long as $\Phi\le MY^2$, we have $\Phi'\ge\lambda_1\Phi$ and $Y'\le\theta_1Y$ with $\lambda_1>1>\theta_1$: hence $\Phi'>KY'^3$ still holds, while $\Phi/Y^2$ is multiplied at every beat by at least $\lambda_1/\theta_1^2>1$. So after finitely many beats $\Phi>MY^2$, and then $d\ge\Phi-\kappa Y^2>c^2Y^2/\zeta^2\ge c^2w$. This is exactly the condition of the lead rule (with $a=\rho_{11}$ and $b=\rho_{22}$), and the orbit settles in slot $1$. For $\Phi<-K\varepsilon^3$, exchange the two slots.
+
+Numerical check (`NUM`): at $c=0.2,\ 0.4,\ 0.6,\ 0.8$, five random directions of deviation were taken for each, and bisection located the value of $d$ on the boundary; its ratio to $-\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)$ differs from $1$ by less than one percent at $\varepsilon=3\times10^{-3}$ and tends to $1$ as $\varepsilon$ decreases.
 
 **Strong dephasing: the skeleton is the simplex itself (manual derivation).** For $\eta>\eta_c(8)$, the closed frames are exactly the $255$ states $I_S/|S|$ ($S$ runs over the nonempty sets of slots, and $I_S$ is the identity on $S$ padded with zeros), one per face, at the barycenter of the face. $I_S/|S|$ has exactly $|S|-1$ unstable directions, the dimension of the face. By face dimension from zero to seven there are $8,\ 28,\ 56,\ 70,\ 56,\ 28,\ 8,\ 1$ of them: the eight slots are sinks, and the horizon $I_8/8$ is a source. At equality, $\eta=\eta_c(8)$, there are $128$ more: the eight-slot equal-amplitude closed frame with $x=\tfrac37$ and its diagonal sign conjugates, each with one multiplier exactly equal to $1$.
 
@@ -743,7 +791,7 @@ The part of the address that is read out settles; the part that is not read out 
 
 ## What is not yet proved
 
-- For which slot wins there are only sufficient conditions (the more-than-half test, the lead rule and the ladder of criteria) and an exact rule for direct sums (the effective weight), not a complete rule. In the three-slot example above, the lead rule covers $c<\tfrac12$ and the proved rung $N_2$ of the ladder of criteria covers $c<0.5885$; in floating-point experiments (`NUM`) the actual switch lies near $c\approx0.6426$: a sixty-digit floating-point iteration ends in the third slot for $c=0.1,\ 0.3,\ 0.5,\ 0.6$ and in the first slot for $c=0.65,\ 0.7,\ 0.9,\ 0.99$. The boundaries between the eight basins of attraction are not characterized; the section above determines only the closed frames on those boundaries with the fewest unstable directions (the saddles on the edges).
+- For which slot wins there are only sufficient conditions (the more-than-half test, the lead rule and the ladder of criteria) and an exact rule for direct sums (the effective weight), not a complete rule. In the three-slot example above, the lead rule covers $c<\tfrac12$ and the proved rung $N_2$ of the ladder of criteria covers $c<0.5885$; in floating-point experiments (`NUM`) the actual switch lies near $c\approx0.6426$: a sixty-digit floating-point iteration ends in the third slot for $c=0.1,\ 0.3,\ 0.5,\ 0.6$ and in the first slot for $c=0.65,\ 0.7,\ 0.9,\ 0.99$. The boundaries between the eight basins of attraction are determined to second order only near the saddles on the edges (the section on the skeleton); their global shape is not characterized.
 - In the ladder of criteria, whether $N_n$ is subadditive for $n\ge3$ has not been proved. In floating-point checks (`NUM`), forty thousand random pairs of positive semidefinite matrices (dimension at most six, various strengths) found no counterexample for $n=3,4,5$; for the limit $G$, thirty thousand random pairs and sixty hill-climbing searches found none either. If every $N_n$ is subadditive, then so is $G$, and the criterion takes its strongest form: as soon as $\rho_{ii}>G(R)$, the orbit settles in slot $i$. For direct sums this condition is already necessary and sufficient (the section on effective weight); in a direct floating-point check (`NUM`), all $3566$ random states (three to six slots) satisfying the condition settled in slot $i$. With coherence the converse fails: coherence with slot $i$ helps slot $i$, and some states with $\rho_{ii}<G(R)$ are still won by slot $i$.
 - For $\eta\le\eta_c(4)$ the census of closed frames has not been done: there are continuous families of closed frames there, and the number of unstable directions has been computed only for equal-amplitude blocks and for $I_S/|S|$.
 - For a general dephasing matrix, the stable closed frames are determined in the previous section, but the full classification of closed frames has not been done.
