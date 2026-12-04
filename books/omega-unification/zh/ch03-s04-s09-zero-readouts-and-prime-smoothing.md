@@ -359,7 +359,7 @@ C=\mathbb E\Re(\overline Z_1Z_2)=r F(t)+(1-r)F(t)F(2t),\qquad
 r=\frac{C-F(t)F(2t)}{F(t)[1-F(2t)]}.
 $$
 
-分母非零时，配对谐波可反演出 $r$，而分开读取的两个边缘分布对每个 $r$ 都相同。若换一种耦合，$C$ 仍给出联合律的一个矩。
+分母非零时，配对谐波可反演出 $r$，而分开读取的两个边缘分布对每个 $r$ 都相同。若换一种耦合，$C$ 仍给出联合律的一个矩。另取热谱的三符号制备，令 $I$ 为复制指示量。若保留符号乘积 $U=X_1X_2X_3$ 与无序箱号，可用[五箱比较器](appendix-d-agreement-counts-and-height-reuse.md#ou-unordered-heat-bin-copy-moment)恢复复制对乘积矩的贡献 $\mathbb E[IU]$。若已知复制概率且其为正，除以该概率即得条件矩。
 
 `MODEL` 配对也可能遮住两条路径的差别。取直达四分之一圆弧 $i\to k$ 与两段四分之一圆弧 $i\to j\to k$。提升 $q_0=(1-j)/\sqrt2$ 与 $q_1=q_0e^{i\pi/4}$ 的 Hopf 端点都是 $k$，在 $\operatorname{span}_{\mathbb R}(1,i)$ 中的平方范数份额也都是一半。以 $q_0$ 为相干参考，将两末端相位标定为载频之和 $p$ 与 $p+\delta$，其中 $\varepsilon=1/64$、$\delta=\varepsilon/4$、$p=\log4-\varepsilon/2$。[八分球面圆弧的输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
@@ -367,7 +367,7 @@ $$
 
 `ARGUED` 原来的两位给出 $\mathbb E(UV)=\mathbb E[r(w)ab_x]$，两路可以取得相同的值。第三个探测器沿用第一个的载频，却可共用第二个的符号。对每个允许的 $r(w)$ 都有 $\mathbb E(VW\mid w)=\lambda ab_x$。按同样方式对零点求和，记 $D=\sum_\gamma H(\gamma)a(b_1-b_0)$。积化和差后，$D$ 的素数幂项只来自 $4$。计入平滑项得到 $0.081<D<0.082$ 与 $2.87<Z<2.96$。
 
-以两路 $VW$ 均值的中点为阈值，总变差误差严格小于 $\lambda D/(4Z)$ 时仍可区分。这个半径在 $0.0068\lambda$ 与 $0.0072\lambda$ 之间，对 $(U,V,W)$ 的完整联合律也是锐的。存在同一个合规的共用率使两路的 $UV$ 与 $UW$ 均值相同，只有 $VW$ 均值不同。两联合律的中点到各自的距离恰等于上述半径。若开关复制 $\sigma$，同一共用率使三组两位乘积的均值全部相同，由同时反号对称性知联合律也相同。[推导与精确界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287420675)
+以两路 $VW$ 均值的中点为阈值，总变差误差严格小于 $\lambda D/(4Z)$ 时仍可区分。这个半径在 $0.0068\lambda$ 与 $0.0072\lambda$ 之间，对 $(U,V,W)$ 的完整联合律也是锐的。存在同一个合规的共用率使两路的 $UV$ 与 $UW$ 均值相同，只有 $VW$ 均值不同。两联合律的中点到各自的距离恰等于上述半径。若开关复制 $\sigma$，同一共用率使三组两位乘积的均值全部相同，由同时反号对称性知联合律也相同。[推导与精确界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287420675) 另取四符号热谱制备，让标签通过误报通道。重新配重会改变两路之间的可分距离。[热谱的四符号算例](appendix-d-agreement-counts-and-height-reuse.md#ou-noisy-tag-refitted-height-reuse)给出精确的缩减比例。
 
 `ARGUED` 在保留或重抽模型中，可用一个比特读取原来的谐波，条件点击概率取 $(1-\Re(\overline Z_1Z_2))/2$。在全带宽中心泊松谱下令 $s=c_\eta t\log(1/t)$。当 $t\downarrow0$，共用与独立两端的点击概率分别渐近于 $s/2$、$3s/2$。在固定对称带宽下令 $s=\mu_2t^2$，其二阶矩 $\mu_2>0$，此时两种概率分别渐近于 $s/4$、$5s/4$。这是由共用时两相位相减后只剩 $t\Gamma$，独立时两个谐波的期望相乘得到的。
 

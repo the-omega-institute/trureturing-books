@@ -337,6 +337,25 @@ $$
 $$
 取 $L=2$ 时，首个二项系数就是上文的 $n-j$。取 $L=3$ 与 $k=0$ 时，极限为 $63/4$。这个零深度积分允许间距重合或以各自速率趋零。把积分认作插值余项时，仍须满足所用差商的互异节点条件或给出合流解释。 [有限间距补偿的冻结定理](https://github.com/the-omega-institute/trureturing/blob/f130a87cb8e5ee6630f01e4048962013fce2760b/D5/S3/Analytic/ShiftedXiPoisson/NymanMultipleGapCompensation.lean#L169)
 
+**统一的二次误差界。** 固定 $n=k+3$ 与 $L\ge1$。对有限实间距向量 $p=(p_1,\ldots,p_L)$ 及 $u>0$，置 $Q_p(u)=\prod_i u^2/(u^2+p_i^2)$，并定义
+$$
+M(p)=\frac2\pi\int_0^\infty(1-Q_p(u))\,du.
+$$
+记上文的极限系数为 $C$，给定这些间距时的补偿积分为 $I(p)=(4/\pi)\int_0^\infty Q_p(u)H_L(r(u))\,du$。于是
+$$
+0\le 2\binom{n+L-1}{L}M(p)-\bigl(C-I(p)\bigr)
+\le 2\binom{n+L}{L+1}\sum_i p_i^2.
+$$
+
+乘积的缺量满足 $0\le1-Q_p(u)\le\sum_i p_i^2/(u^2+p_i^2)$，且不小于右侧的任意单项。积分和换元给出 $\max_i|p_i|\le M(p)\le\sum_i|p_i|$ 及 $M(tp)=|t|M(p)$，其中 $t$ 可以是任意实数，包括零。由 $H_L$ 的系数均为正和 $1-r^{j+1}\le(j+1)(1-r)$ 得
+$$
+0\le H_L(1)-H_L(r(u))
+\le\binom{n+L}{L+1}\frac{u^2}{1+u^2}.
+$$
+乘以 $1-Q_p(u)\le\sum_i p_i^2/u^2$ 后，可积上界中的半轴积分为 $\pi/2$，由此得到对所有间距比统一的二次误差界。
+
+对满足 $a+b>0$ 的两个非负间距，部分分式和倒二次幂矩给出 $M(a,b)=(a^2+ab+b^2)/(a+b)$。当 $a=b>0$ 时，乘积的缺量为 $2T-T^2$，其中 $T=a^2/(u^2+a^2)$，积分给出 $3a/2$。若 $a>0$，总和相同的两组间距 $(a,a)$ 与 $(3a/2,a/2)$ 分别给出质量 $3a/2$ 与 $13a/8$，故一阶项随间距形状变化。此估计适用于固定有限 $L$ 和零求值深度，允许间距重合或取零。移动深度积分和插值解释各自需要下文的对应条件。 [二次误差界](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L469) · [质量的界与缩放律](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L493) · [两间距公式](https://github.com/the-omega-institute/trureturing/blob/7cc822c84707ba61bea4c873697d27547290cc85/D5/S3/Analytic/ShiftedXiPoisson/NymanQuantitativeGapError.lean#L352)
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

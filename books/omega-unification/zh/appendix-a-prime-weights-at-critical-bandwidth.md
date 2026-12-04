@@ -163,7 +163,7 @@ $$
 
 <a id="ou-fixed-exchange-recurrent-lags"></a>
 
-**用一个固定交换设置分辨等时路线（`MODEL / ARGUED`）。** 取[等时等主角、轴向输运不同的两路](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)，在超静态时空中以同一恒定亚光速同步行进。取端点法线所定的直达切向量，在它的垂面选定共同的有向正交基 $e,f$。闭路输运 $U_R$ 在这对基上的分量为 $\chi_R=(\langle f,U_Re\rangle-\langle e,U_Rf\rangle)/2$。假设有两条 Petersson 正交归一的提升态 $e_0,e_1$ 可相干制备，共用相位基准。提升态的配对依据见 [§3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)。将路线相位 $\theta_R=g\chi_R$ 标定为相差 $\pi/3$，分析器按两相位的中点正交标定，取单位可见度。端点、两种经过时间、闭路主角及零点实部读数相同。
+**用一个固定交换设置分辨等时路线（`MODEL / ARGUED`）。** 取[等时等主角、轴向输运不同的两路](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)，在超静态时空中以同一恒定亚光速同步行进。取端点法线所定的直达切向量，在它的垂面选定共同的有向标准正交基 $e,f$。闭路输运 $U_R$ 在这对基上的分量为 $\chi_R=(\langle f,U_Re\rangle-\langle e,U_Rf\rangle)/2$。假设有两条 Petersson 正交归一的提升态 $e_0,e_1$ 可相干制备，共用相位基准。提升态的配对依据见 [§3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)。将路线相位 $\theta_R=g\chi_R$ 标定为相差 $\pi/3$，分析器按两相位的中点正交标定，取单位可见度。端点、两种经过时间、闭路主角及零点实部读数相同。
 
 沿用 [C.8 帐篷窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，取 $h=1/128$ 及 [@thm-ou-ch03-imported-rh] 的全谱，按重数赋予带符号纵坐标权 $H(\gamma)=h\operatorname{sinc}^2(h\gamma/2)$，以 $Z=\sum_\gamma H(\gamma)$ 归一化。两臂 $\Gamma_1,\Gamma_2$ 有同一边缘律，耦合任意但两路共用。设 $F(s)=\mathbb E e^{is\Gamma}$，取 $s_1=m\log2+t$、$|t|\le2^{-40}$、$s_2=\log5$，令 $a=s_1\Gamma_1,b=s_2\Gamma_2$。制备
 

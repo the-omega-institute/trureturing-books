@@ -313,6 +313,75 @@ Angles are in radians, the Frobenius distance sums over all three columns, and $
 
 This connects to retaining an [endpoint and a directed orthogonal transported tangent](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity) in the finite model: two labeled directed axes supply a frame. Interpreting the columns here as measurements requires a known common initial frame, two probes undergoing the same $R_A$, retained directions and column labels, a shared receiving reference, and the stated Euclidean error bound. Transport along prescribed curves additionally requires proving that its terminal operator is $R_A$. The norm-five alphabet also corresponds to the [six normalized $V$-basis unitaries in Bocharov, Gurevich, and Svore, §III](https://arxiv.org/pdf/1303.1411v1#page=2); this algebraic correspondence supplies no physical measurement construction by itself.
 
+### Exact recovery and spacing with an unknown bounded depth {#ou-general-axis-bounded-depth-spacing}
+
+`MODEL` Allow every reduced word of length $0\le n\le N$, including the empty word. Keep the registered directed frames and column labels. For the noise statement, use the native input axes $i,j$, set $F(A)=(R_Ai,R_Aj)$, and impose one joint closed bound $\|Z-F(A)\|_2\le\epsilon_2$ in $\mathbb R^6$, with $\epsilon_2\ge0$. The depth is unknown; only the integer cap $N$ is known. Two exact columns recover both the word and its depth. For $N\ge1$, the sharp noise threshold is determined by a finite minimum over just the last two relative lengths, $2N-1$ and $2N$.
+
+`ARGUED` **Two columns determine the exact depth.** Every pair of distinct native coordinate columns of a reduced length-$n$ word has least positive integer common denominator $5^n$, for all $n\ge0$. For $n>0$, the [exact common-denominator result](#ou-norm-five-exact-denominator) gives an integral matrix $M=5^nR_A$ nonzero modulo five. Orthogonality gives $MM^{\mathsf T}=5^{2n}I$. If two columns vanished modulo five, the remaining column $v$ would satisfy $vv^{\mathsf T}=0$ modulo five. Its diagonal entries force every $v_i=0$ in $\mathbb F_5$, contradicting $M\ne0$. Thus some entry of any selected pair has numerator prime to five, proving the claimed denominator. At $n=0$ the matrix is $I$ and the denominator is one. One column cannot replace the pair: $(1+2i)^n$ fixes $i$ at every positive depth.
+
+The depth conclusion also holds for the five-adic denominator exponent in any two columns of $LR_AP$, where the known rational orthogonal output and input frame matrices $L,P$ have common denominators prime to five. Indeed, over $\mathbb Z_{(5)}=\{a/b\in\mathbb Q:5\nmid b\}$, the matrices $L,P$ and their transpose inverses are integral and invertible modulo five. Hence $\widetilde M=LMP$ remains nonzero modulo five and satisfies $\widetilde M\widetilde M^{\mathsf T}=5^{2n}I$; the same two-column argument applies. The common denominator of the selected columns of $LR_AP$ has five-adic exponent exactly $n$ and may also contain other primes. The spacing theorem below uses the native $i,j$ directions.
+
+From two exact directed orthonormal columns, their cross product, with the sign fixed by the labeled order and known frame handedness, reconstructs the third column. Undoing known frame changes recovers $R_A$; the denominator gives $n$, and the [six-kernel factorization](#ou-general-axis-six-kernels) recovers the unique reduced word. The [fixed bilateral program](#ou-norm-five-fixed-bilateral) then provides the existing exact transcript replay for seeds satisfying $7\nmid N(x)$.
+
+**The capped spacing formula.** For $N\ge1$, define
+
+$$
+\begin{aligned}
+\mathcal C_N&=\left\{(L,s):L\in\{2N-1,2N\},\ s\in\mathbb Z_{>0}\text{ odd},\right.\\
+&\hspace{35mm}\left.H_{L,s}:=\frac{5^L-s^2}{4}>0\text{ is a sum of three integer squares}\right\},\\
+\mu(H)&=\min\{|z_3|:z\in\mathbb Z^3,\ z_1^2+z_2^2+z_3^2=H\}.
+\end{aligned}
+$$
+
+Then the minimum raw two-column distance between distinct words of depths at most $N$ satisfies the exact identity
+
+$$
+\boxed{\displaystyle
+\Delta_{\le N}^{\,2}
+=16\min_{(L,s)\in\mathcal C_N}
+\frac{H_{L,s}+\mu(H_{L,s})^2}{5^L}.}
+$$
+
+The set is finite and nonempty; no primitivity condition is imposed in $\mathcal C_N$. The three-square criterion and the finite search for $\mu$ in the [equal-depth result](#ou-general-axis-two-column-spacing) make the formula an exact finite computation. Universal zero-error decoding on the closed error balls is possible if and only if
+
+$$
+\epsilon_2<\frac{\Delta_{\le N}}2.
+$$
+
+At $N=0$ there is just the empty word, so decoding succeeds for every noise radius.
+
+**Proof of the minimum and its two-length reduction.** Every nonidentity relative reduced word of two words of depths at most $N$ has length $1\le\ell\le2N$. Conversely, split any reduced word $W=UV$ of such a length with $|U|,|V|\le N$. Taking $A=U^{-1}$ and $B=V$ gives $A^{-1}B=W$. Left multiplication by $R_A^{-1}$ is an isometry on both output columns. The [chord identity](#ou-general-axis-two-column-spacing), now with denominator $5^\ell$, therefore gives, for its primitive parity spinor,
+
+$$
+\begin{aligned}
+q&=s+2(z_1i+z_2j+z_3k),&
+s^2+4H&=5^\ell,\\
+s&>0\text{ odd},&H&=|z|^2>0,\\
+\|F(A)-F(B)\|_2^2&=\|R_qi-i\|^2+\|R_qj-j\|^2
+=\frac{16(H+z_3^2)}{5^\ell}.
+\end{aligned}
+$$
+
+Every primitive spinor with this parity and norm is supplied by the six-kernel factorization, so this is an exact minimum over all $1\le\ell\le2N$, not just a lower bound. Its positive value is attained because the codebook is finite and its distinct words give distinct frames.
+
+For each such primitive candidate, choose the unique $L\in\{2N-1,2N\}$ with $L\equiv\ell\pmod2$, and write $L=\ell+2r$. Multiplying $q$ by the scalar $5^r$ preserves the normalized rotation: the numerator of $R_q$ and its norm both acquire the factor $5^{2r}$. It also preserves odd-scalar, even-vector parity and the cost, since $H$ and $z_3^2$ acquire that same factor. Thus every shorter candidate appears at one of the last two lengths.
+
+Conversely, take any representation entering $\mathcal C_N$ and form $q=s+2(z_1i+z_2j+z_3k)$. Its positive common coordinate content is $5^r$ for some $r\ge0$: any common prime must divide its norm $5^L$. Dividing by the full content gives an integral spinor of norm $5^{L-2r}$, still with odd scalar and even vector, primitive modulo five, and with the same normalized rotation and cost. Its vector part is nonzero. Its norm cannot be one, since an integral norm-one spinor with even vector has zero vector. Consequently $1\le L-2r\le2N$, and factorization supplies an admitted nonidentity relative word. This proves equality of the two minima, including candidates attaining $\mu(H)$ that have nontrivial content; no change of a representation at fixed $z_3$ is needed.
+
+For the noise threshold, nearest-center decoding succeeds when $2\epsilon_2<\Delta_{\le N}$. A minimizing pair has a common midpoint report at radius $\Delta_{\le N}/2$, and hence at every larger radius. No decoder can return both distinct words on that report. This proves necessity, including equality, for arbitrary reports in $\mathbb R^6$.
+
+**The first change from equal depth.** At $N=1$, length one has $s=1$, $H=1$, and squared cost at least $16/5$. Length two has $s\le3$, hence $H\ge4$, with equality attained by $q=3+4i$. Thus $\Delta_{\le1}^2=64/25$. At $N=2$, the largest positive odd scalars with $H>0$ at lengths $1,2,3,4$ are respectively $1,3,11,23$. Therefore the respective lower bounds for $H$ are $1,4,1,24$. The resulting squared-cost bounds $16/5,64/25,16/125,384/625$ exclude every length except three from the minimum. With $b=1+2i$, the primitive spinor $q=11+2i=-b^3$ attains $16/125$; it is realized by $A=b^{-1}$ and $B=b^2$, of depths one and two. Hence
+
+$$
+\Delta_{\le2}^2=\frac{16}{125},\qquad
+\frac{\Delta_{\le2}}2=\frac{2}{\sqrt{125}},
+\qquad \Delta_2^2\big|_{n=2}=\frac{448}{625}.
+$$
+
+The odd relative length is why a depth cap first changes the spacing at $N=2$.
+
+`CERT` Direct integer controls compared all $21$, $666$, $17\,391$, and $438\,516$ unordered pairs for caps $N=1,2,3,4$, respectively, obtaining squared minima $64/25,16/125,16/125,4016/78125$. They also checked the native $i,j$ common denominator on all $117\,187$ reduced words through depth seven, including the identity. To reproduce, enumerate the six letters excluding adjacent conjugates and compute each product $A$ by integer quaternion multiplication. At depth $n$, compute the six coordinates of $(Ai\bar A,Aj\bar A)$ and check that their joint gcd with $5^n$ is one. For cap $N$, multiply those six integers by $5^{N-n}$, subtract each unordered pair, and sum the six squared differences; divide by $5^{2N}$ and reduce the fraction. This validates the finite values independently of the two-length reduction; the arguments above prove the all-cap statements.
+
 ## Why stabilization forces even valuation and splitting {#ou-general-axis-necessity}
 
 `ARGUED` Fixing the directed axis is equivalent to $qv=vq$. The cross-product term in quaternion multiplication makes the vector part of $q$ parallel to $v$, so the primitive spinor of a nonidentity stabilizing word has the form $q=s+tv$. Bezout's identity for the coprime coordinates of $v$ gives $t\in\mathbb Z$. At least one coordinate is odd, so $t$ is even and $s$ is odd. The case $t=0$ gives only the identity rotation. If $5\mid t$, the norm being divisible by five forces $5\mid s$, contradicting primitivity modulo five. Thus $5\nmid t$.
@@ -589,6 +658,90 @@ $$
 $$
 
 This bound is not claimed optimal; it holds at every fixed depth. The RH inference here always uses one fixed depth for all ordinates in the cutoff. Choosing depth as a function of the cutoff would require a separate normalization and limiting argument. A physical interpretation still requires constructed paths, transport, registration, and noisy readings. Executing the sampler also requires a compilation into the [native 64 dual-sided rules](appendix-a-arc-body-transport.md#ou-short-waist-native-replay); the alphabet and spacing do not supply that construction.
+
+## Inverse-mass sampling with varying settings {#ou-general-axis-varying-sampler}
+
+`MODEL` For each cutoff $T\ge2$, choose deterministic depth $n_T\ge1$, noise bound $\epsilon_T\ge0$, base $x_T$ in a fixed compact subset of $(1,\infty)$, and a primitive axis $v_T$ with positive safe mass
+
+$$
+p_T=\frac{2R_{n_T,\epsilon_T}}{M_{n_T}}>0.
+$$
+
+Fix the same coupling $a\in[0,1]$ throughout. All settings are shared by one cutoff row: draw words independently conditional on the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity, using the [companion-noise model](#ou-general-axis-companion-noise). Put $Y_{T,\gamma}=f_{n_T,\epsilon_T}(A_{T,\gamma})\in\{-1,0,1\}$, with the axis understood in $f$. The deterministic decoder preserves both moments and within-row independence even when the allowed noises correlate. No independence between different rows is required. Define
+
+$$
+Z_T=\frac1{Tp_T}\sum_{0<\gamma\le T}Y_{T,\gamma},\qquad \mu_T=\mathbb E Z_T.
+$$
+
+`ARGUED` **Inverse-mass theorem and Landau profile.** For this statistic, mean-square error about its true mean tends to zero exactly when $Tp_T/\log T\to\infty$. Under the same [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis), the mean has the uniform profile
+
+$$
+\mu_T=-\frac{a\Lambda(q_T)}{2\pi\sqrt{x_T}}
+\operatorname{sinc}\!\left(T\log\frac{x_T}{q_T}\right)
++O\!\left(\frac{\log^2T}{T}\right),\qquad
+\operatorname{sinc}(u)=\begin{cases}\sin u/u,&u\ne0,\\1,&u=0.\end{cases}
+$$
+
+Here $q_T$ is the nearest prime power to $x_T$ in ordinary distance, with either choice allowed at a tie, as in [C.1's sharp Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). In particular, for a fixed prime power $q$ and $x_T=q\exp(u_T/T)$ with $u_T\to u\in\mathbb R$,
+
+$$
+\mu_T\longrightarrow-\frac{a\Lambda(q)}{2\pi\sqrt q}\operatorname{sinc}(u).
+$$
+
+The mean tends to zero if $x_T\to q$ but $|T\log(x_T/q)|\to\infty$, or if $x_T$ tends to a non-prime-power greater than one. In each of these cases, under $Tp_T/\log T\to\infty$, $Z_T$ converges in mean square to the stated mean limit.
+
+**Proof of the moments and limits.** The companion decoder gives $\mathbb E Y_{T,\gamma}=ap_T\cos(\gamma\log x_T)$ and $\mathbb E Y_{T,\gamma}^2=p_T$. Independence within a row therefore gives the exact identities
+
+$$
+\begin{aligned}
+\mu_T&=\frac aT\sum_{0<\gamma\le T}\cos(\gamma\log x_T),\\
+\operatorname{Var}(Z_T)&=\frac{N(T)}{T^2p_T}
+-\frac{a^2}{T^2}\sum_{0<\gamma\le T}\cos^2(\gamma\log x_T).
+\end{aligned}
+$$
+
+Riemann–von Mangoldt gives $N(T)\sim T\log T/(2\pi)$. The subtracted term is between zero and $a^2N(T)/T^2=O(\log T/T)$ and hence tends to zero. Thus $\mathbb E|Z_T-\mu_T|^2\to0$ if and only if $Tp_T/\log T\to\infty$. Under RH, divide C.1 by $T\sqrt{x_T}$ and take real parts: $T^{-1}\operatorname{Re}J_T(v)=\operatorname{sinc}(Tv)$. Its bound is $O(\log^2T/T)$ uniformly on the fixed compact set, proving the profile. Near a fixed prime power the nearest choice is eventually that power. Near a non-prime-power limit, the nearest choices lie in a finite set and their logarithmic distances from $x_T$ are bounded away from zero. The decay of sinc proves the asserted zero limits. Finally, for any fixed $\mu$, $\mathbb E|Z_T-\mu|^2=\operatorname{Var}(Z_T)+|\mu_T-\mu|^2$ combines the mean and variance conclusions.
+
+**Geometric form of the criterion.** In each positive row let $L=n_T-h$, let $j_*$ be the first safe admissible class, and put $d_*=h+j_*$. Here $h,m$ are the row's centralizer data, and admissibility means $1\le j\le L$ and $m\mid2j$. From the exact class counts, an ordinary safe class $j<L$ contributes
+
+$$
+\frac{2a_{L-j}}{M_{n_T}}=\frac43\,5^{-(h+j)},
+\qquad
+\frac{2a_0}{M_{n_T}}=\frac53\,5^{-n_T}
+\quad\text{at the terminal class }j=L.
+$$
+
+The first safe class alone gives the lower bound below, also when terminal. For the upper bound include every class from $j_*$ through $L$, whether admissible or safe or not. The full geometric tail, including its terminal term, gives
+
+$$
+\frac43\,5^{-d_*}\le p_T\le
+\frac43\,5^{-h}\sum_{j=j_*}^{L-1}5^{-j}+\frac53\,5^{-n_T}
+=\frac53\,5^{-d_*}.
+$$
+
+Consequently the exact consistency condition is
+
+$$
+\log_5(T/\log T)-d_*\longrightarrow+\infty.
+$$
+
+**Gaussian boundary and its attainable scope.** Along any sequence of positive rows with $Tp_T/\log T\to c\in(0,\infty)$, the variance identity gives $\operatorname{Var}(Z_T)\to1/(2\pi c)$. Each centered summand in $Z_T$ has absolute value at most $2/(Tp_T)\to0$. For every fixed positive Lindeberg threshold all summands are therefore eventually below it; since the total variance tends to a positive constant, the triangular-array Lindeberg theorem yields
+
+$$
+Z_T-\mu_T\ \xrightarrow{\mathrm d}\ \mathcal N\!\left(0,\frac1{2\pi c}\right).
+$$
+
+If $\mu_T\to\mu$ along this sequence, we may add that mean limit to obtain $Z_T\xrightarrow{\mathrm d}\mathcal N(\mu,1/(2\pi c))$.
+
+A positive critical ratio cannot hold across **all sufficiently large heights**, even if axes vary. Indeed all positive masses lie in the bands $[\frac43 5^{-d},\frac53 5^{-d}]$ with integer $d$. For any $c>0$, choose increasing $T_r\to\infty$ solving
+
+$$
+c\frac{\log T_r}{T_r}=\frac23\,5^{-r}.
+$$
+
+Every positive mass is then at most half this target (bands $d\ge r+1$), or at least twice it (bands $d\le r$). Hence the ratio cannot converge to $c$ over all heights. Rounding $T_r$ to integer cutoffs preserves the obstruction, since the relative change of $\log T_r/T_r$ tends to zero. This assertion assumes positive rows at every sufficiently large cutoff; it does not exclude a critical limit on a selected subsequence of positive rows.
+
+In fact every $c>0$ is attainable on subsequences for any fixed nontrivial axis with the centralizer data above. Set $b=m/\gcd(m,2)$, so admissible $j$ are the positive multiples of $b$. If $\phi/\pi$ were rational, $g$ would have finite rotation order, contrary to freeness. Irrational rotation therefore makes the half-chords $|\sin(2j\phi/m)|$ have infinitely many strict records approaching one. At successive record indices $j_r$, take $n_r=h+j_r$ and let $\epsilon_r$ be the maximum earlier admissible half-chord (zero if none). The strict safety inequality selects only the terminal class, so $p_r=(5/3)5^{-n_r}$. Choose $T_r\to\infty$ solving $T_rp_r/\log T_r=c$, optionally rounding to integers. The centered Gaussian limit follows; a limiting mean may be added whenever it exists, for example at a fixed base.
 
 ## Sources and scope {#ou-general-axis-sources}
 
