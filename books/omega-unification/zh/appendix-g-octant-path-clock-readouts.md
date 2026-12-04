@@ -321,3 +321,26 @@ $$64C_x=\operatorname{Re}(s^4)=2\kappa(1,s^2)-1=1-8z^2v^2.$$
 **第几帧开始会把相距很远的原始读数压到一起？** 对独立同分布的标记，设 $\mu=\mathbb E(s^4)$，合成后的条件可见度是 $\mu^k$。若各帧实际复用同一个标记，两帧给出的是 $\mathbb E(s^8)$。在素数窗 $X=4096$，这两个两帧读数的实部分别约为 $0.47113133$ 和 $0.43066500$。当前标记弧宽约为 $0.98971361$ 弧度，介于 $2\pi/7$ 和 $2\pi/6$ 之间。至多六帧时，可从合成值连续反推出弧内的平均可见度。七帧时，即使只用有理纯态，也能让输入弦距保持在 $0.8677$ 以上，同时让输出弦距趋于零。有理输入仍可精确区分，因为两个高斯有理数的比若为单位根，只能是 $1,-1,i,-i$，而原始弧宽小于四分之一圈。[窗口边界与有理反例列](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402361956)
 
 **读数变小能否单独检验素数余项？** 对固定帧数 $k$，素数定理给出 $\mu_X\to\mu_*$，其中平滑参照满足 $0<|\mu_*|<63/64$。分解 $\mu_X^k-\mu_*^k$ 后，乘在 $\mu_X-\mu_*$ 上的因子趋于非零的 $k\mu_*^{k-1}$。因此合成后两个正交读数的全尺度双侧平方根界可以传回单帧，接上前节的兰道检验；冻结经典 RH 给出带 $\log^2 X$ 的正向界。若改取 $k(X)=\lceil32\log X\rceil$，单由素数定理已可在充分大尺度界定 $|\mu_X^k-\mu_*^k|\le2/\sqrt X$。这时可见度随深度衰减本身就能产生平方根量级。[固定深度和增长深度的推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402361956)
+
+<a id="ou-octant-repeat-program"></a>
+
+**保留奇偶结果，再给一份程序态，能补回失败的相位乘法吗？** `MODEL / ARGUED` 信号帧携带未知相位 $x$，程序帧携带独立未知的 $y$。用上一节的偶校验分支得到 $xy$。将奇校验分支解码为 $x/y$ 后，一份额外的 $y^2$ 程序可以再试一次。若依次供给 $y,y^2,\ldots,y^{2^{r-1}}$，连续 $j$ 次失败后留下 $x/y^{2^j-1}$，共 $r$ 次机会的成功率是 $1-2^{-r}$。这要求制备端能够提供倍角程序。若只给 $m$ 份相同的 $y$，并要求各角度的成功率恒定，最优值为 $1-2^{-m}\binom{m}{\lfloor m/2\rfloor}$。两份相同程序给出 $1/2$，第三份将它提高到 $5/8$。这里的资源数指已经命中端口的逻辑比特。[二项权重与奇偶操作](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402815076) · [重复程序态的原始研究](https://arxiv.org/abs/quant-ph/0505202)
+
+**只在书中规定的角度窗口操作，两份相同程序可以保证多少成功率？** 相位 $y=s(g)^4$ 的辐角落在 $[0,A]$。取中点 $c=A/2$，令 $\xi=e^{ic}=s(G)^2$。允许成功率随标记变化，同时要求每次报成功都精确输出 $xy$。最差标记上的最优成功率为 $(1+\cos c)/3\approx0.62667891$。在角度中点，成功率达到 $2/3$。证明把所有成功分支的系数放在一个二阶格拉姆矩阵里。它同时受程序态相邻汉明重量的两个对角矩阵约束。窗口的反射对称性给出上界；一个秩一操作达到同一个值。该操作逐标记的成功率为 $p(y)=(1+\operatorname{Re}(y/\xi))/3$。[最差标记的上下界与达到它的操作](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402815076)
+
+**成功样本改变了什么？** 把信号相位置为 $1$，以同一素数标记制备两份程序。$X=4096$ 时，原始输出相位的实部均值约为 $0.83487258$。只统计成功样本则约为 $0.83549188$，因为各标记的入选概率不同。若只想用成功与失败两种记录读出整个源均值，可分两批把仪器中心设为 $\xi e^{\pm i\gamma}$，其中 $e^{i\gamma}=(12+5i)/13$。两个设置在全窗的成功率均至少为 $0.54322852$。设 $P_+,P_-$ 是各设置下计入全部尝试的成功频率所估计的概率，则
+$$\operatorname{Re}(\mathbb E y/\xi)=\frac{3(P_++P_-)-2}{2\cos\gamma},\qquad
+\operatorname{Im}(\mathbb E y/\xi)=\frac{3(P_+-P_-)}{2\sin\gamma}.$$
+两个概率各有至多 $\varepsilon$ 的误差时，这两个坐标的误差分别至多为 $3.25\varepsilon$ 和 $7.8\varepsilon$。两批需要使用同一标记分布。[入选偏差、成对计数与校准](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402815076)
+
+只保留最优中心的成功标志也能作一次标量素数检验。中心化成功概率的两个端点相等，窗口内先升后降。将其梅林核在 $s=1$ 的归一化零点除去后，低频证书在 $16$ 个矩形上验证非零。中频使用 $1536$ 个矩形，高频从 $|\operatorname{Im}s|=859$ 起由端点界控制。冻结经典 RH 给出该成功率对平滑参照的正向平方根余项。固定窗口内，任一固定侧的平方根界乘固定对数幂若在所有充分大的整数尺度成立，相应的兰道论证也能从这一个计数传回临界线判据。此处读数依赖标记窗口与指定的量子操作。[成功计数的独立梅林证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402815076)
+
+<a id="ou-octant-clock-exposure"></a>
+
+**钟走慢了，还是某些标记比较容易入选？** `MODEL / ARGUED` 为 [§30.10 的时钟解释](https://github.com/the-omega-institute/trureturing-books/blob/a649d8cc7c5cd35968a34542256dc94e3d2b897a/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) 指定一次曝光实验。设实验室每单位固有时可供应 $\lambda$ 次已制备好的逻辑输入，固有时与坐标曝光之比为 $a$，于是每单位坐标时间的尝试率为 $D=\lambda a$。上一节的成功标志有方向依赖。对均值 $u+iv=\mathbb E y/\xi$，仪器参照为 $\xi e_j$ 时，每单位坐标曝光的期望成功数满足 $3r_j=D(1+u\operatorname{Re}e_j+v\operatorname{Im}e_j)$。这个实验只能辨认乘积 $D$。比较两地的 $D$ 来估计钟速比，需要独立校准两地的 $\lambda$ 及制备效率。[曝光模型与可辨认量](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+以下只使用成功计数。若另有完整尝试计数，可直接测 $D$。若只读 $D$，两个相反方向即可；若同时要读 $D,u,v$，一般混合源需要三个不同方向。取 $e_0=1$、$e_\pm=(-3\pm4i)/5$。它们按 $w=(3/8,5/16,5/16)$ 加权之和为零，故 $D=3\sum w_jr_j$。三项率各带至多 $\varepsilon$ 的绝对误差时，最坏误差为 $3\varepsilon$，达到所有精确线性估计器的下界。若用三个较亮而相近的设置 $1,(12\pm5i)/13$，同一误差会放大到 $75\varepsilon$。这是对指定绝对误差的比较。在 $a(\nu)=(1-\nu^2)/(1+\nu^2)$ 的路径模型内，$\nu=1/3$ 与 $1/2$ 的单站速率分别为 $4/5$ 与 $3/5$，等本地尝试频率时两站计数给出钟速比 $3/4$。[有理设置、路径算例与精确误差界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+**一批事件可以同时测曝光和素数源吗？** 假定尝试服从齐次泊松过程，各次尝试独立抽取路径和算术标记，并与按 $w$ 随机分派的设置独立，每次只记录成功事件及其设置。曝光 $T$ 内的总数 $N$ 服从均值 $DT/3$ 的泊松分布。若 $N=n>0$，按三种设置分别得到 $n_0,n_+,n_-$ 个事件，则 $8n_0/(3n)-1$ 与 $2(n_+-n_-)/n$ 分别是 $u,v$ 的条件无偏估计。$n=0$ 的试验仍提供曝光信息。在相同 $D,T$ 下，素数源与平滑源的总数分布相同。两源留下的设置标签比例不同，例如 $X=4096$ 时零号标签在两个源中的条件概率分别约为 $0.73515997$ 与 $0.73480645$。在入射均值与坐标源均值相等时，两项坐标经标定旋转后承接前文冻结经典 RH 的余项界。[条件计数及其方差](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
+
+**观察路径与算术标记相关时，读到的是哪一种平均？** 若局部尝试率随路径改变，入射源变成 $\mathbb E(ay)/\mathbb E a$。一个有理反例取标记 A、B 分别为 $g=1,5/4$。第一种制备所有路径取 $a=4/5$，两个标记各占一半坐标曝光。第二种制备一半曝光取 $a=1$，其中五分之一用 B；另一半取 $a=3/5$，全部用 B。两种制备中两个标记的尝试强度都各为 $2\lambda/5$。到达仪器的有标记泊松记录完全同分布，而 B 占坐标曝光的份额分别为 $1/2$ 和 $3/5$。要把冻结 RH 所控制的坐标源余项传给路径钟，需要给出路径曝光或标记与钟速的独立性。[不可辨认的两种路径制备](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403128362)
