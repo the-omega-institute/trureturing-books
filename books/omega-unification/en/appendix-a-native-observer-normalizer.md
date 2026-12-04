@@ -854,3 +854,38 @@ For distant modes $z>XL^{C_2}$ the first logarithm cutoff $m>c z/T$ follows from
 For the divisor weight at $XL^{C_2}<z\le XT^\eta$, where $0<\eta<1$ is fixed, two distinct auxiliary primes with candidate cofactors satisfy $|pk_q-qk_p|\ll R^4T^{\eta-1}L^{12}<1$. Thus their ratios are both the same integer $j$. Discard at most one exceptional prime per anchor and mode before assigning the pairs. The combined harmonic loss is negligible. Here a candidate uses the enlarged tolerance $|p(z/x)-k|\le C p(z/x)L^{12}/T$. If $m$ contributes at $j$, then $jp$ is a candidate for its assigned prime, because $jm=(jp)(m/p)$ puts the partner at precisely the same kernel argument. If $m/p$ contributes at $k$, the deletion gives $k=pj$ and $m$ gives the same product at $j$. Thus both terms are included in the estimate, even when $j$ differs from $z/x$. The divisor difference is at most $d_2(j)$, giving a normalized bound $O(L^{-1}(x/z)^{1/2-\epsilon})$ per anchor. This is again $o(V_L)$ after weighted summation for large enough $C_2$. For $z>XT^\eta$, use $\sum_{k\le y}d_2(k)=y\log y+(2\gamma_E-1)y+O(y^{8/25})$. With $y=z/m$, the smooth main integral is $(y/T)\int K(v)e^{v/T}(\log y+2\gamma_E+v/T)\,dv$. The zero-height derivatives of the Gevrey weight give arbitrary inverse-power accuracy by Taylor expansion. Partial summation costs $O(L^C(z/m)^{8/25})$ per assigned integer. The sum after normalization is $O((X/z)^{1/2-8/25}T^{o(1)})$, preserving power savings under the original weights.
 
 Thin the heights so that earlier assignments fall below $T^{13/25}$ and later assignments exceed every current product. Each block contributes at most $X^{-\gamma+o(1)}$ in absolute value to the series on $\Re s\ge1/2+\gamma$, summable along the thinned heights. The sequence satisfies the prime sign relation on every assigned pair. For a shortened band with fixed $\delta_0>0$, one can choose $b<2+\delta_0$ and take $\eta=\delta_0$. Both paired cofactors lie inside the shortened cutoff, and the unweighted cancellation then holds throughout that band. The required estimate with the true Möbius coefficients remains open.
+
+#### Complete cofactor groups with the true Möbius values
+
+Use the strengthened real cutoff $B_x$ and write $n=rv$ with $v$ the full part of $n$ supported on primes at most $B_x$. Thus $r$ has no prime factor at most $B_x$. The centered coefficient at $n$ is
+$$C_{B_x}(n)=\sum_{k\mid n,\ k\le B_x}\mu(n/k)\log(k/B_x).$$
+If $v\le B_x$, the sum runs over every divisor of $v$. Coprimality and the identities $\mu*1=\delta_1$, $\mu*\log=\Lambda$ give
+$$C_{B_x}(rv)=\mu(r)\bigl(\Lambda(v)-\log B_x\,\mathbf 1_{v=1}\bigr).$$
+In particular a complete group with two distinct primes in $v$ cancels at its integer product before applying the kernel.
+
+For $x$ in the shortened range let $Q_x^{\mathcal V}$ denote the centered packet restricted to complete groups with $v\in\mathcal V$. Define
+$$J(\mathcal V)=\log B^*\,\mathbf1_{1\in\mathcal V}
+       +\sum_{\substack{p^j\in\mathcal V\\p^j\le B^*,\,j\ge1}}\frac{\log p}{p^j},$$
+where $B^*$ is the largest cutoff of the retained modes. For any ceiling $X$ on the original centers in that range, their original azimuth coefficients $c_x$ satisfy
+$$
+\frac{T}{N(T)}
+\sum_{x\le X}\frac{|c_x|\,|Q_x^{\mathcal V}|}{\sqrt x}
+\ll \frac{\sqrt X}{T}\,\frac{(\log L)^2}{L^3}\,J(\mathcal V).
+$$
+
+To see this, fix $v\le B_x$ and put $y=x/v$. A unit bin in $T\log(r/y)$ contains an interval of length $\asymp y/T$ centered at a number comparable to $y$. Since $y\ge x/B_x$ and $B_x\le T^{1-\omega}$, throughout the shortened range $y/T$ exceeds $y^\beta$ for a sufficiently small fixed $\beta>0$. Apply Shiu's upper bound on each bin to the multiplicative indicator of integers without prime factors at most $B_x$. Its local exponential factor is bounded because $\sum_{B_x<p\le 2y}1/p=O(1)$ by the fixed polynomial ranges of $B_x$ and $y$. The bound is therefore $O(y/(TL))$. It controls the absolute Möbius weight of the rough factor even when that factor is composite. The compact kernel satisfies $|K(u)|\ll(1+|u|)^{-1}$, so summing bins to its cutoff $L^{12}$ costs $O(\log L)$. Applying the exact coefficients above gives $|Q_x^{\mathcal V}|\ll x\log L\,J(\mathcal V)/(TL)$. [Shiu's short-interval bound](https://doi.org/10.1515/crll.1980.313.161)
+
+For the outer sum, in each dyadic angular scale the coefficient of each mode is $O(L^{-2})$ by the chart's Haar $L^1$ bound. There are $O(L)$ broad index pairs. For any fixed such pair the logarithmic centers form a progression of step $\log p_{\rm short}$. Thus the sum of the weights $\sqrt{x/X}$ over retained centers $x\le X$ is bounded per pair by a geometric series. Summing the $O(\log L)$ scales proves $\sum_{x\le X}|c_x|\sqrt{x/X}\ll(\log L)/L$. This gives the displayed bound with the original signed weights available in the remaining packet.
+
+For any fixed $\eta>0$, all complete groups contribute $o(V_L)$ below $X=T^2/(\log L)^{2+2\eta}$, since $J(\mathcal V)=O(L)$ for the full family. The higher prime-power groups $v=p^j$, $j\ge2$, have $J(\mathcal V)=O(1)$ and contribute $o(V_L)$ through $X=T^2L^2/(\log L)^{2+2\eta}$. The prime groups $v=p\le \exp(L^{1-\eta})$ also contribute $o(V_L)$ through $X=T^2L^{2\eta}/(\log L)^{2+2\kappa}$ for $0<\eta<1$ and every fixed $\kappa>0$, since their $J(\mathcal V)$ is $O(L^{1-\eta})$. For higher prime powers $v\ge T^	au$ with fixed $	au>\delta_0$, their $J(\mathcal V)\ll_\epsilon T^{-	au(1/2-\epsilon)}$ by the elementary count of prime powers. This tail therefore saves a fixed power on the entire shortened range.
+
+For an incomplete group $v>B_x$, complementing the divisor sum instead gives the exact identity
+$$
+ C_{B_x}(rv)=\mu(r)\left(\Lambda(v)-
+       \sum_{d\mid v,\ d<v/B_x}\mu(d)\log\frac{v}{dB_x}\right).
+$$
+There is at most one prime factor of $r$ counted with multiplicity in this incomplete region. Indeed $B_x^3>x\exp(L^{12}/T)$ throughout the shortened range, so $r>B_x^2$ would force $v<B_x$. If $r=P>B_x$ is prime, the remaining sum has $d\ll x/B_x^2$.
+
+The term $\Lambda(v)$ can be deleted in every incomplete group to power precision on the whole shortened range. Its support is $v=p^j>B_x$ with $j\ge2$. When $r=P$ is prime, count multiples of these $v$ in the compact window of length $O(xL^{12}/T)$ with $v\ll x/B_x$. The elementary prime-power count gives a weighted total
+$$\ll_\epsilon \frac{x L^{12}}T B_x^{-1/2+\epsilon}+(x/B_x)^{1/2+\epsilon}.$$
+The first term sums $\log p/v$ and the second sums the integer endpoint errors. Dividing by $\sqrt x$ gives a power saving since $B_x\ge x^{2/5}T^\xi$ and $\sqrt{x}/T\le T^{1/6}$. When $r=1$, counting $j$th roots of the window gives $O(1+x^{1/j}L^{12}/T)$ per exponent and hence also power precision after normalization. The remaining incomplete groups retain the exact product and the complement divisor sum displayed above.
