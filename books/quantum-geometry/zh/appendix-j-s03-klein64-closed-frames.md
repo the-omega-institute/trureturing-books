@@ -6,7 +6,7 @@
 
 全页记号如下。$\rho$ 是 $8\times8$ 有理实对称半正定、迹为一的矩阵。$D_\eta$ 把计算基下每个非对角元乘以 $c=1-\eta$，$c$ 称为保留率。$\Theta(R)=R^2/\operatorname{Tr}(R^2)$，一拍是 $T_\eta=\Theta\circ D_\eta$。拍中态记为 $\sigma=D_\eta\rho$，$\tau=\operatorname{Tr}\sigma^2$，所以一拍把 $\rho$ 送到 $\sigma^2/\tau$。闭合帧是 $T_\eta$ 的不动点。$J$ 是全一矩阵；对角槽 $E_{ii}$ 是只有一个对角元为 $1$ 的态；视界态是 $I_8/8$。
 
-**制备第 $k$ 拍的相干帧需要多少份输入？** 若设备只能取得未知密度态的独立副本，任意有限份都不足以在每个输入上以正概率精确输出 $\Theta(\rho)$。[未知密度态的限制](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7418792156)
+**制备第 $k$ 拍的相干帧需要多少份输入？** 若设备只能取得未知密度态的独立副本，任意有限份都不足以在每个输入上以正概率精确输出 $\Theta(\rho)$。若允许随机制备实纯态，并让副本数随测量结果而定且无固定上限，就有协议在每个正定实态上几乎必停，所有成功记录合在一起恰好输出 $\Theta(\rho)$，而任何在整个正定域上精确的协议，在每个奇异实态上有限停止并成功的概率都是零。[随机停止的成功域](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7419334461) · [固定副本数的限制](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7418792156)
 
 若帧源提供同一个未知实纯化 $|B\rangle=\sum_{ia}B_{ia}|i,a\rangle$ 的独立副本，设备就可以相干地访问环境标签 $a$。给定每拍的去相干强度，要对每个输入都以正概率精确制备第 $k$ 拍的 $64$ 槽纯帧，单次实验最少须备 $N=2^k$ 份（$k\ge1$）。把输入两两配对，每对成功时留下一个下一拍的纯帧。逐层重复 $k$ 次，所有配对都成功时便得到目标。[§39.11.3 的一拍构造](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
 
