@@ -50,3 +50,25 @@ $m$ 为偶数时取 $m/2$ 组平面标准正交基，把 Gram 矩阵乘 $2/m$ �
 :::
 
 在这个三循环固定层，四元数的局部不变量迫使每个闭点的次数为偶，$\mathbb Q(\sqrt5)$ 给出二次点。因此固定层指数为二。上表中无对称限制的空间指数为一，其有理点的存在性仍开放。[闭点次数与完备化的论证](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425138574)
+
+一个有理例若能避开三循环，能否靠重复某些槽或保留镜面对称来构造？带符号置换既可交换重合的槽直线，也可使像空间中的整组直线发生运动。这两种简化受到同一个算术约束。
+
+::: {.proposition #prop-klein64-seven-slot-stabilizer title="七槽有理投影的重复直线与稳定子" status="written-proof" proof="pf-klein64-seven-slot-stabilizer" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7425876448" request="https://github.com/the-omega-institute/trureturing-requests/issues/1496"}
+若 $P\in X(\mathbb Q)$，则 $Pe_i$ 张成的七条槽直线中至少六条互异。所有满足 $UPU^{\mathsf T}=P$ 的带符号置换矩阵组成的群同构于 $C_2$ 或 $C_2\times C_2$。有重复时，选取重复向量同向后，稳定子由共同换号与这对标签的交换生成。七线互异时，唯一可能的非恒等射影对称是半转，其轴上没有槽直线。
+:::
+
+::: {.proof #pf-klein64-seven-slot-stabilizer}
+把像空间的内积乘 $7/3$，七个槽向量便是单位向量，帧算子为 $(7/3)I$。同一直线上三个槽的贡献已经超过 $7/3$。若有两对重复，换号后可设前两对分别相等。令 $R$ 为到满足这两对坐标相等的五维子空间的正交投影。$R-P$ 是有理秩二投影，两对槽的平方范数均为 $1/14$，其余三个均为 $4/7$。把平面内积乘十四，写成虚二次域的范数 $N$。两对中的代表 $u,v$ 与三个剩余向量的一半 $w_j$ 满足
+$$
+N(u)=N(v)=1,\qquad N(w_j)=2,\qquad u^2+v^2+2\sum_{j=1}^3w_j^2=0.
+$$
+末式给出平面两方向二阶矩相等、混合矩为零。奇分歧素数处有 $z^2\equiv N(z)$，故该素数必须整除 $14$。只剩 $\mathbb Q(\sqrt{-D})$ 的 $D=1,2,7,14$ 四种可能。当 $D=1,2,14$ 时，素数二分歧，分别由模八或模四排除。$D=7$ 时，两个二进嵌入给 $u,v$ 相反的赋值，给每个 $w_j$ 之赋值 $c_j$ 与 $1-c_j$。两式最低赋值处的奇单位平方模四均为一，抵消所需的奇偶条件彼此矛盾。[四种二进计算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425785342)
+
+射影像的阶至多为二。事实上，排除奇阶后，稳定子在七个标签上必有固定槽。占用轴上的半转与该轴方向的紧帧二阶矩及有理平方和的局部条件矛盾。在固定槽的垂面内，任何非平凡旋转子群都会含有这样的半转，故平面行列式忠实区分射影像。[射影像与占用轴](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424901893)
+
+若唯一的双线又有非平凡射影对称，以镜面反射代表该半转。双线在镜面内，沿法向的总二阶矩为 $7/3$，故恰有两对镜像向量。令镜面内的三个槽为 $e,e,f$，两对写为 $w_i\pm h_i n$，其中 $n$ 为单位法向。记 $t=e\cdot f$、$s_i=\|w_i\|^2$。水平紧帧方程的行列式使 $(4-18t^2)/(1-t^2)$ 成为有理平方。它与沿 $e$、$f-te$ 的二阶矩迫使 $t$ 与 $U=6(s_1-s_2)$ 都是二进奇单位。令 $V=12 w_1\cdot w_2$、$W=12h_1h_2$。同一方程及 $s_i+h_i^2=1$ 给出
+$$
+U^2+V^2=9+72t^2,\qquad U^2+W^2=49.
+$$
+模八得 $4\mid V,W$，而 $W^2-V^2=8(5-9t^2)$ 的二进赋值恰为五。除以十六后，两个二进整数平方之差的赋值为一，与平方模四只取零、一矛盾。这样，有双线时只剩共同换号与同线标签的交换。七线互异时，射影核仅含共同换号，而半转在七个带方向代表上诱导二阶的带符号置换。这给出了两种群型。[镜面方程与二进估值](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425876448)
+:::
