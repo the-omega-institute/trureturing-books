@@ -7,12 +7,12 @@ D5/S3/Zeros/GRH.riemannHypothesis and the Guinand-Weil formula for even windows
     G(u) = D(u) - 2 sum_{log n < B} Lambda(n) n^(-1/2) cos(u log n),   D(u) = Re psi(1/4 + iu/2) - log pi.
 Four data sets.  A, B and C each prove: (0, 21.1] holds exactly two ordinates, both simple, one in each box.
 D has an empty prime sum and another shape (one locator, two counting windows, one lower-count window).  It
-proves: (0, 15.5] holds exactly one ordinate, it is simple and lies in (12, 15.5); (15.5, 22.7] holds exactly
+proves: (0, 18] holds exactly one ordinate, it is simple and lies in (12, 15.5); (18, 22.7] holds exactly
 one ordinate, and it is simple.
   A   B = 8/5 < log 5,          prime powers 2, 3, 4,   boxes (14.1346, 14.1348) and (21.0219, 21.0221);
   B   B = 11/8 < log 4,         prime powers 2, 3,      boxes (14.12, 14.14) and (21.01, 21.03);
   C   B = 549/500 < log 3,      prime power 2 only,     boxes (13.5, 14.5) and (20, 21.1);
-  D   B <= 693/1000 < log 2,    no prime power,         box (12, 15.5), counting intervals (0, 15.5], (0, 22.7].
+  D   B <= 693/1000 < log 2,    no prime power,         box (12, 15.5), counting intervals (0, 18], (0, 22.7].
 Windows (exact rational data below):
   locators  H_j(u) = (u^2 - L_j^2)(U_j^2 - u^2) F_j(u)^2,   j = 1, 2,
             F_j(u) = sinc(c u)^3 [a_0 sinc(s u) + sum_{k=1}^{J} a_k (sinc(s u - k pi) + sinc(s u + k pi))],
@@ -42,7 +42,7 @@ are taken from ball evaluation on cells of width 1/1000.
 
 Run with Python and python-flint 0.9.0:
     python first-two-ordinates-box-width-ladder-certificate.py [A|B|C|D|all]
-Default all; it takes about fourteen minutes on one core.
+Default all; it takes about ten minutes on one core.
 """
 import sys
 import time
@@ -536,8 +536,8 @@ RUNGS = {
 -3.59104478571168667474491e-7 3.41607675821839439256570e-7 -3.24853111441515157279306e-7 3.08796247979519722346177e-7
 -2.93395391465668140653591e-7
 """.split()),
-        HC1=dict(B="693/1000", M=4, step="1/2", top="15.5", n=1, grid=(4000, 32),
-                weights={0: '440183223/500000000', 23: '1382555903/1000000000'}),
+        HC1=dict(B="693/1000", M=4, step="1/2", top="18", n=1, grid=(4000, 32),
+                weights={0: '82583383/20000000', 31: '35510503/31250000'}),
         HC2=dict(B="693/1000", M=4, step="1/2", top="22.7", n=2, grid=(4000, 32),
                 weights={8: '70479253/25000000', 38: '498087419/1000000000', 39: '190174737/250000000'}),
         HL=dict(B="693/1000", c2="1/500", step="1/8", top="22.7", grid=(4000, 32),
