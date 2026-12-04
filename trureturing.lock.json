@@ -1928,6 +1928,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_integral_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:06b197b2cb7253965d32cf3e30bd33b04d202635bc4a8b8d2b819b5ca14832c4",
+      "line": 365,
+      "signature": "theorem moving_depth_integral_limit (k : ℕ) : let I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_pole_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:06b197b2cb7253965d32cf3e30bd33b04d202635bc4a8b8d2b819b5ca14832c4",
+      "line": 412,
+      "signature": "theorem moving_depth_pole_limit (k : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.kernel_even_unique_root": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridAsymptotic.kernel_even_unique_root",
