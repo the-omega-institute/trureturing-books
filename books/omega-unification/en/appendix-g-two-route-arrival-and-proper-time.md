@@ -84,6 +84,25 @@ Which causal rankings can an observer supply on the six signed coordinate vertic
 
 These choices have different timing costs in the preceding rank-clock model. For signed projection order the components by decreasing magnitude and orient their axes so they are positive. The chain $-e_1,-e_2,e_3,e_2$ has three edges and its first and last vertices are also adjacent. With integer ranks any such shortcut jumps at least three levels. Ranks $-2,-1,0,0,1,2$ in increasing projection order attain $D=3$. For squared projection, put each opposite pair at one rank. A triangle forces a jump of at least two and the three pair ranks attain $D=2$. With the smallest rank jump equal to one, the respective infima of coordinate time per level are $5b/3$ and $5b/4$. The static rank choice and its clock interpretation are `MODEL` inputs.
 
+## What can a phase slip erase at matched clocks? {#ou-equal-clock-mask-slip}
+
+`MODEL` The direct geodesic and right-joined route on the actual boundary have different lengths, and their transport angles differ by $J$, with $0<ab/2\le J<10^{-4}$. Write their light-travel times as $\ell_D<\ell_F$. Use the static product with the boundary metric and choose the common arrival time $T>(\ell_D^2+\ell_F^2)/(2\ell_D)$. Let the folded route travel at constant speed. On the direct route, wait for $T-t$ and then travel at constant speed for $\ell_D<t\le T$. The resulting proper times fill $(T-\ell_D,\sqrt{T^2-\ell_D^2}]$, which includes the folded route's $\sqrt{T^2-\ell_F^2}$. Use the common terminal normal as the memory line. Normal and tangential amplitudes $3/5,4/5$ then give the same labelled shares $(9/25,16/25)$ on both routes. Assume the instrument transfers the oriented tangent angle $\phi$ with unit gain to a common phase reference. [Short routes and the bound on $J$](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+
+Use the critical line from [@thm-ou-ch03-imported-rh] and draw $\Gamma_1,\Gamma_2$ independently from all signed ordinates with weights proportional to analytic multiplicity times $h\operatorname{sinc}^2(h\gamma/2)$. Here $h=1/20$ and $\operatorname{sinc}(x)=\sin(x)/x$ extends continuously at zero. The same ordinate can occur twice. Put $s=\log 2$ and $X=s(\Gamma_1-\Gamma_2)\bmod 2\pi$. Take three independent uniform circle phases $U,V,Y$, independent of the ordinate pair. Record the mask label $B=\operatorname{sgn}(\cos Y)$ before the slip. Given these latent variables and the slip $\lambda$, independently record signs $x_1,x_2,x_3$ with means equal to the cosines of the following three angles.
+
+$$
+U+s\Gamma_1,\qquad V-s\Gamma_2,\qquad
+-U-V+Y+\lambda+\alpha+\phi,\qquad \alpha\in\{0,\pi/2\}.
+$$
+
+`ARGUED` Both routes and both biases share one slip rule with $|\lambda|\le\delta$. If the rule sees only the ordinate pair and independent randomness, averaging over $U,V,Y$ gives the sixteen cell probabilities $(1+B x_1x_2x_3 q_\alpha)/16$, where $q_\alpha=\operatorname{Re}(e^{i(\alpha+\phi)}C)/(2\pi)$ and $C=\mathbb E e^{i(X+\lambda)}$. For $r=|\operatorname{Arg}e^{iX}|$, moving each phase toward its antipode by at most $\delta$ minimizes the real part of $C$ at $m(\delta)=\mathbb E\cos(\min(\pi,r+\delta))$. Swapping the draws preserves their law, so the minimizing rule can cancel the imaginary part, choosing the direction fairly at $X=0$. The positive probability of a repeated ordinate makes $m$ strictly decreasing to $m(\pi)=-1$. Its unique root is the erasure threshold. Below it the better bias has total variation at least $|1-e^{iJ}|m(\delta)/(4\pi\sqrt2)$. If the routes can fit separate slip rules, opposite constant shifts of magnitude $J/2$ already match the reports.
+
+If the rule also sees the full phase $Y$, fold it into $e^{iY}=B e^{iV_0}$, with $V_0$ uniform on $[-\pi/2,\pi/2]$ and independent of $B$. Apply the antipode rule to $X+V_0$ in each label branch to minimize the tagged phase mean. Using the same rule in both branches keeps the untagged three-click product mean zero. Replace the input angle of $m$ by $|\operatorname{Arg} e^{i(X+V_0)}|$. At the new root both biases give uniform reports.
+
+`CERT` The explicit formula supplies the full-spectrum harmonics $\mathbb E\cos(nX)=|\mathbb E e^{ins\Gamma_1}|^2$. A Fourier expansion of the clipped cosine and bounds on its tail put the pair-only threshold in $(0.1062,0.109)$ radians and the full-mask threshold in $(0.06665,0.06674)$ radians. At $\delta=0.09$, the pair-only rule leaves total variation greater than $2\times10^{-8}$ at one or both biases, while a rule that sees $Y$ erases both. These are population laws for the stated preparation and instrument. [Threshold derivation and interval calculations](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311062090)
+
+`ARGUED` The first harmonic alone cannot determine the pair-only threshold. Take two independent draws from phases $(0,\pi)$ with weights $(3/4,1/4)$, or from phases $(-\pi/3,\pi/3)$ with equal weights, and form their difference. Both difference laws have $\mathbb E\cos X=1/4$. At $\delta=\pi/4$ their values of $m(\delta)$ are $5\sqrt2/16-3/8>0$ and $(\sqrt2-\sqrt6)/8<0$, respectively.
+
 ## Clock differences and interference on one path
 
 <a id="mirror-minimal-arc-time-profile"></a>
@@ -119,6 +138,22 @@ $$
 z(\omega)=2p_+(0,\omega)-1+i[1-2p_+(\pi/2,\omega)]=q e^{i\omega\delta}.
 $$
 If the memory overlap stays constant and nonzero, then $z(\omega_2)/z(\omega_1)=e^{i(\omega_2-\omega_1)\delta}$. Two distinct frequencies determine the unknown delay modulo $2\pi/|\omega_2-\omega_1|$. A prior interval narrower than that period identifies it uniquely. A frequency-dependent memory phase enters the same ratio as a clock delay. This two-history model specifies a measurable record, a basis for reading the memory and the port probabilities associated with each observation.
+
+## Separating folded routes with three phase marks and independently fitted clock rates {#ou-mellin-fold-independent-scale}
+
+**Three phase marks with independently fitted clock scales.** `MODEL` Keep the [actual right join with rational normals](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport), the common endpoints, and the total normal clock $L_*$. Mark the start, an intermediate point, and the end. The middle mark is at $L_*/2$ on the direct arc and at the join $L_*/2-d$ on the fold, where $d=\tfrac12\log(984/575)$. Reversing the route reverses the middle mark's offset. Each triple uses one signed zero ordinate $\gamma$. The phase rate per unit of normal clock is $\gamma k/2$. Each route can fit its own $k\in[k_{\min},1]$, with $k_{\min}>0$.
+
+`ARGUED` For the three unit phases $z_j$, the second-order product $I_\gamma=z_0z_2\overline{z_1}^{\,2}$ cancels any phase origin affine in the mark index. Let the effective lag error be $|e|\le h=1/128$. A record uses the same $k,e$ across its spectral average. Then $I_\gamma=e^{i\gamma s}$, with $s=e$ on the direct arc and $s=\pm kd+e$ on the fold. If $k_{\min}d\le2h$, set $k=k_{\min}$ on both routes, $e=kd/2$ on the direct arc, and $e=-kd/2$ on the forward fold. Applying each error at the middle mark as a phase correction of $-\gamma e/2$ makes the entire triple agree at every ordinate simultaneously.
+
+If $k_{\min}d>2h$, use the critical-line ordinates from [@thm-ou-ch03-imported-rh] to form a finite spectrum. Include both signs with multiplicity through $|\gamma|\le2048$. Set $w(\gamma)=\operatorname{sinc}^6(\gamma/120)$ and $Z=\sum_\gamma w(\gamma)$. The real reading is
+
+$$
+R(s)=Z^{-1}\sum_\gamma w(\gamma)\cos(\gamma\log2)\Re I_\gamma.
+$$
+
+`NUM` The sixfold uniform convolution isolates the prime $2$ in the positive-frequency explicit formula. Bounds on the smooth term and spectral tail show that $R$ increases on $[0,1/80]$, with $R'(s)>0.3558$ for $h\le s\le1/80$ and $R(s)-R(h)>0.00225$ for $1/80\le|s|\le d+h$. By evenness, the direct reading is at most $R(h)$. A folded reading exceeds it by at least $\min\{(k_{\min}d-2h)/3,1/500\}$. Thus $k_{\min}d=2h$ is the exact boundary for common reports in this model. [Prime window, cutoff, and interval bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316345692)
+
+`ARGUED` Take $k_{\min}=1/16$, for which a gap of $1/3072$ suffices. Calibrate $\tau=R(h)+1/6144$ and set the three levels to $-1$, $1/2+(R(s)-\tau)/8$, and $1$. Each record applies one unknown offset and one scalar gain $g$ with $|g|\ge g_0>0$ to the three levels. Even when the labels are lost, sorting the measurements as $y_1\le y_2\le y_3$ gives the statistic $D=|2y_2-y_1-y_3|-(y_3-y_1)/2$, whose ideal value is $|g|(R(s)-\tau)/4$. Angular error of at most $\kappa$ radians per mark moves the second-order phase by at most $4\kappa$. Absolute error of at most $\epsilon$ per level moves the sorted statistic by at most $4\epsilon$. Thus $\kappa+4\epsilon/g_0<1/24576$ keeps $D$ negative for the direct arc and positive for the fold. This bound uses calibrated reference levels and a spectral mean. A sampled mean requires its estimation error in the budget. [Unlabelled levels and error bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316345692)
 
 ## Distinguishing speed order with stations and prime clocks
 

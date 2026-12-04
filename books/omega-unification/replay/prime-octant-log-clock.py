@@ -3450,6 +3450,170 @@ def calibrate_split_rotors():
     print('worst absolute slope error per unit mean error',2/H)
     print('prime contrast ratio T/W',3*cycle/slope)
 
+def signed_quadrature(g):
+    z=2*g/(1+g*g)
+    v=(g*g-1)/(1+g*g)
+    return 4*z*v*(z*z-v*v)
+
+def certify_quadrature():
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        L=G.log()
+        assert L<arb(1)/4
+        mean=acb.integral(lambda g,analytic:signed_quadrature(g),1,G).real/(G-1)
+        end=signed_quadrature(G)-mean
+        gap=mean-G*end
+        assert gap>0 and end>0
+        cutoff=int((4*(1+G)/gap).ceil().unique_fmpz())+1
+        lip=G*L*(end+signed_quadrature(G))
+        def response(s):
+            def integrand(t,analytic):
+                z=1/t.cosh()
+                v=t.tanh()
+                return (s*t).exp()*4*z*(1-8*(z*v)**2)
+            return (s*L).exp()*end+mean-acb.integral(integrand,0,L)
+        def cover(x1,x2,y1,y2,depth):
+            x=(x1+x2)/2
+            y=(y1+y2)/2
+            radius=(arb(x2-x1)**2+arb(y2-y1)**2).sqrt()/2
+            lo=abs(response(acb(x,y)))-lip*radius
+            if lo>0:
+                return 1,lo.lower(),depth
+            assert depth<22,(x1,x2,y1,y2)
+            if x2-x1 >= y2-y1:
+                left,right=cover(x1,x,y1,y2,depth+1),cover(x,x2,y1,y2,depth+1)
+            else:
+                left,right=cover(x1,x2,y1,y,depth+1),cover(x1,x2,y,y2,depth+1)
+            return left[0]+right[0],min(left[1],right[1]),max(left[2],right[2])
+        boxes=[cover(.5,1.,float(a),float(min(a+2,cutoff)),0) for a in range(12,cutoff,2)]
+        assert boxes and min(o[1] for o in boxes)>0
+        print('imaginary-quadrature gap',gap.str(14),'cutoff',cutoff,'boxes',sum(o[0] for o in boxes),
+              'minimum lower',min(o[1] for o in boxes).str(14),'max depth',max(o[2] for o in boxes),flush=True)
+        return mean
+
+def verify_phase_origin(designs):
+    """Compare a shared Z phase with independent origins for the two triples."""
+    from flint import fmpz_mat
+
+    def weight(i):
+        return bin(i).count('1')
+
+    forward,reverse = designs[-1]
+    delta = forward - reverse
+    scale = 262144
+    common = [weight(i) for i in range(64)]
+    triples = [(weight(i>>3),weight(i&7)) for i in range(64)]
+    for groups,rank,linear in ((common,26,{32:2,16:4}),(triples,50,{16:2,8:12})):
+        def project(m):
+            return fmpz_mat([[m[i,j] if groups[i] == groups[j] else 0 for j in range(64)] for i in range(64)])
+        A,B = project(forward),project(reverse)
+        assert A.rank() == B.rank() == (A+B).rank() == rank
+        factors = (project(delta)/256).charpoly().factor()[1]
+        nonzero = {tuple(map(int,poly.coeffs())):n for poly,n in factors if int(poly[0])}
+        expected = {(-128,0,1):2}
+        for val,n in linear.items():
+            expected.update({(-val,1):n,(val,1):n})
+        assert nonzero == expected
+        print('uniform phase sectors',rank,'accuracy 9/16+sqrt(2)/128')
+    a,b = int('110000',2),int('000110',2)
+    assert common[a] == common[b] == 2 and triples[a] == (2,0) and triples[b] == (0,2)
+    assert Fraction(int(forward[a,b]),scale) == Fraction(1,64)
+    assert Fraction(int(reverse[a,b]),scale) == Fraction(1,128)
+    for matrix,hit in ((forward,Fraction(1,32)),(reverse,Fraction(1,64))):
+        assert all(Fraction(int(matrix[i,j]),scale) == hit/2 for i in (a,b) for j in (a,b))
+    print('two-word hit probabilities forward/reverse 1/32, 1/64; conditional plus (1+Re(s^4))/2')
+    z,v = Fraction(3,5),Fraction(4,5)
+    assert (2*z*z-1)**2 == Fraction(49,625)
+    assert 1-8*(z*v)**2 == 2*(2*z*z-1)**2-1 == Fraction(-527,625)
+    print('paired simultaneous reference contrast coefficient',2*Fraction(1,128)*Fraction(1,64))
+    mean_imag = certify_quadrature()
+    with ctx.workprec(144):
+        from flint import acb
+        G = (arb(16385)/16384)**4096
+        def real_response(g):
+            return (1-8*(2*g*(g*g-1)/(1+g*g)**2)**2)/64
+        real_flat = acb.integral(lambda g,analytic: real_response(g),1,G).real/(G-1)
+        for X in (4096,65536):
+            mass,real_total,imag_total = arb(0),arb(0),arb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                g = arb(k)/X
+                mass += k*w
+                real_total += k*w*real_response(g)
+                imag_total += k*w*signed_quadrature(g)/64
+            print('relative-phase contrast',X,'real prime/flat',(real_total/mass).str(16),real_flat.str(16),
+                  'imaginary prime/flat',(imag_total/mass).str(16),(mean_imag/64).str(16))
+
+
+def verify_dephased_observer(designs, spectral_blocks):
+    """Apply local Z dephasing and verify fixed joint decisions on each visibility interval."""
+    from flint import fmpz_mat
+    from itertools import product
+
+    def trace(matrix):
+        return sum(int(matrix[i,i]) for i in range(64))
+
+    scale = 262144
+    shell_weights = ((0,0,0),(0,10,5),(0,0,5),(2,26,24))
+    for (forward,reverse),expected in zip(designs,shell_weights):
+        delta = forward - reverse
+        support = {i for i in range(64) if forward[i,i] != 0}
+        assert support == {i for i in range(64) if reverse[i,i] != 0}
+        assert len(support) == (56 if expected[0] else 64)
+        shells = [fmpz_mat([[int(delta[i,j]) if bin(i^j).count('1') == distance else 0
+                             for j in range(64)] for i in range(64)]) for distance in (0,2,4)]
+        assert sum(shells,0*delta) == delta
+        norms = [Fraction(1024*trace(m*m),scale**2) for m in shells]
+        assert tuple(norms) == expected
+    # The last design reuses the whole word. Its three Hamming shells commute.
+    A,B,C = (matrix/2048 for matrix in shells)
+    assert A*B == B*A and A*C == C*A and B*C == C*B
+    x_blocks,y_blocks,z_blocks = map(spectral_blocks,(A,B,C))
+    joint = {}
+    for (a,(P,p)),(b,(Q,q)) in product(x_blocks.items(),y_blocks.items()):
+        PQ = P*Q
+        for c,(R,r) in z_blocks.items():
+            multiplicity = Fraction(trace(PQ*R),p*q*r)
+            assert multiplicity.denominator == 1 and multiplicity >= 0
+            if multiplicity:
+                joint[a,b,c] = int(multiplicity)
+    assert sum(joint.values()) == 64 and joint[0,0,0] == 24
+    totals = [[0,0,0],[0,0,0]]
+    crossers = {(1,-6,5),(1,-4,-5)}
+    for key,k in joint.items():
+        if next((x for x in key if x),0) <= 0:
+            continue
+        a,b,c = key
+        assert joint[-a,-b,-c] == k
+        if key in crossers:
+            assert k == 1
+        else:
+            endpoints = [a,a+b+c]
+            if c>0 and 0<Fraction(-b,2*c)<1:
+                endpoints.append(Fraction(4*a*c-b*b,4*c))
+            assert min(endpoints)>=0
+        for j,coefficient in enumerate(key):
+            totals[0][j] += k*coefficient
+            totals[1][j] += (-1 if key in crossers else 1)*k*coefficient
+    assert totals == [[16,16,0],[12,36,0]]
+    print('whole gate accuracy in squared visibility u: (9+u)/16, (35+9u)/64; threshold 1/5')
+    with ctx.workprec(144):
+        from flint import acb
+        G = (arb(16385)/16384)**4096
+        assert G.log().tanh() < arb(1)/4
+        def score(g):
+            t = 2*g*(g*g-1)/(1+g*g)**2
+            return (9+t*t)/16
+        flat = acb.integral(lambda g,analytic: score(g),1,G).real/(G-1)
+        for X in (4096,65536):
+            mass = arb(0)
+            total = arb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                mass += k*w
+                total += k*w*score(arb(k)/X)
+            print('dephased shared gate accuracy',X,(total/mass).str(18),flat.str(18))
+
+
 def verify_split_rotors():
     """Distinguish traversal orders for four allocations of a bilateral gate."""
     from collections import Counter, defaultdict
@@ -3461,11 +3625,12 @@ def verify_split_rotors():
     def trace(matrix):
         return sum(int(matrix[j, j]) for j in range(64))
 
-    def spectral_blocks(state):
+    def spectral_blocks(state, *, positive=False):
         factors = state.charpoly().factor()[1]
         assert all(poly.degree() == 1 and poly[1] == 1 for poly, _ in factors)
         values = [-int(poly[0]) for poly, _ in factors]
-        assert min(values) >= 0
+        if positive:
+            assert min(values) >= 0
         blocks = {}
         for value in values:
             numerator = identity
@@ -3497,6 +3662,7 @@ def verify_split_rotors():
     expected = ((Fraction(1,2),0), (Fraction(85,128),Fraction(1,8)),
                 (Fraction(39,64),0), (Fraction(11,16),Fraction(1,4)))
     differences = []
+    designs_and_densities = []
     for (name, use_left, use_right), target in zip(designs, expected):
         groups = defaultdict(lambda: (Counter(), Counter()))
         for left, right, forward, reverse in words:
@@ -3519,8 +3685,9 @@ def verify_split_rotors():
                 assert sum(matrix[8*k+i,8*k+j] for k in range(8)) == target_entry
             states.append(matrix)
         forward, reverse = states
+        designs_and_densities.append((forward,reverse))
         assert forward*reverse == reverse*forward
-        forward_blocks, reverse_blocks = map(spectral_blocks, states)
+        forward_blocks, reverse_blocks = (spectral_blocks(m,positive=True) for m in states)
         dimension = norm = unambiguous_mass = 0
         for x,(u,du) in forward_blocks.items():
             for y,(v,dv) in reverse_blocks.items():
@@ -3551,6 +3718,8 @@ def verify_split_rotors():
         assert arb('0.586041313594800464') < hidden < arb('0.586041313594800466')
         print('unreported fair choice of L or R',hidden.str(18))
     calibrate_split_rotors()
+    verify_dephased_observer(designs_and_densities, spectral_blocks)
+    verify_phase_origin(designs_and_densities)
 
 
 def verify_native_compass():
