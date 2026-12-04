@@ -210,7 +210,7 @@ $$
 
 ## 有限次读数能确定多少零点质量？ {#sec-ou-appa-finite-spectral-readings}
 
-固定已知网格的跨度，两端点的权重均严格为正。取已知指数倾斜因子 $\rho>1$，合用倾斜前后的精确滞后概率。从外层滞后逐步消去端点贡献，可以恢复网格权重。[四点算例与任意跨度的反演](appendix-d.md#sec-ou-appd-reweighted-pair-readings)若给实际零点的共轭对配权，[三对零点的短滞后算例](appendix-f-finite-cap-heat-traces.md#ou-short-lag-three-pair-heat)显示，整条短窗功率曲线几乎重合时，二次能量的热读数仍可分辨。
+固定已知网格的跨度，两端点的权重均严格为正。取已知指数倾斜因子 $\rho>1$，合用倾斜前后的精确滞后概率。从外层滞后逐步消去端点贡献，可以恢复网格权重。[四点算例与任意跨度的反演](appendix-d.md#sec-ou-appd-reweighted-pair-readings)若给实际零点的共轭对配权，[三对零点的短滞后算例](appendix-f-finite-cap-heat-traces.md#ou-short-lag-three-pair-heat)显示，整条短窗功率曲线几乎重合时，二次能量的热读数仍可分辨。 对已知迹的十九点接收器，两个乘性档位的总体绝对误差最优阶为 $\varepsilon^{2/3}$，而两种加性负载的精确谱恢复所需的最小共同停止上限为九次。详见[两档迹集中度](appendix-h-randomized-hopf-readout.md#ou-two-setting-resolvent-trace)与[停止上限和尝试预算](appendix-h-randomized-hopf-readout.md#ou-two-load-stopped-trace)。
 
 **共用偏移密度的配对读数（`MODEL / ARGUED / CERT`）。** 配对抽样若允许相关，有限李型读数相同的制备还可能需要很集中的仪器偏移才能达到同报告。由 [@thm-ou-ch03-imported-rh]，取前 $128$ 个互异正零点纵标 $\gamma_i$（假定双四元数钟数据表的逐项误差不超过 $3\times10^{-9}$）。置 $X_i=(1+4\gamma_i^2)^{-1}$，在 $I=\{2,\ldots,126\}$ 上取 $v_i=1/\prod_{j\in I,j\ne i}(X_i-X_j)$，其余取零。令 $s_i=v_i/(24\sum_j|v_j|)$，$p_i=1/128+s_i$，$q_i=1/128-s_i$。两组权重均严格为正。拉格朗日插值的最高次系数给出 $\sum_i s_i P(X_i)=0$，其中 $\deg P\le123$。故两组的制备加权李型均值与共轭对称 Toeplitz 矩阵在 $123$ 阶以内一致。
 
@@ -676,7 +676,7 @@ $$
 
 由 [@thm-ou-ch03-imported-rh] 取首两对零点的实纵坐标，以首个正纵坐标 $\gamma_1$ 为单位。令 $r=\gamma_2/\gamma_1$，在 $t=-r,-1,1,r$ 依次放权 $0.64145,1,1,0.64145$。在 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的边界核形式中，写 $K_4(x,y)=\sum_t w_t/((x-t)(y-t))$。两路用同一个支撑在 $[-0.22,0.22]$ 上的抖动律抽取 $J$。一对探针同时读取，两者共用同一 $J$。令中点 $u=\pm0.1+J$，取 $x=u-1/2$、$y=u+1/2$。擦去探针标签、各自的非零实增益与 $J$ 后，保留平方归一重叠 $R(u)=K_4(x,y)^2/[K_4(x,x)K_4(y,y)]$。对两枚纵坐标的整个标定区间，$R(u)$ 在 $0\le |u|\le0.32$ 内只依赖于 $|u|$，且随 $|u|$ 严格递增。见 [@ex-ou-first-two-ordinates-prime-certificate]。
 
-令 $J$ 在 $0.01,0.21,-0.19$ 上均匀取值。两路的绝对中点依次为 $(0.11,0.31,0.09)$ 与 $(0.09,0.11,0.29)$。比较边缘读数分布时，$0.09$ 与 $0.11$ 对应的质量相消，只剩各占 $1/3$ 的一个不同读数。抖动律与其反射的全变差为 $1$，两路读数分布的全变差为 $1/3$。若每个报告值可分别施加绝对误差，使两分布相同的最小误差半径为 $[R(0.31)-R(0.29)]/2\approx0.0004349$。此时把两个不同读数移到共同中点即可。更小的半径下，最大读数仍超出另一条路线的可报告范围。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7343606165)
+令 $J$ 在 $0.01,0.21,-0.19$ 上均匀取值。两路的绝对中点依次为 $(0.11,0.31,0.09)$ 与 $(0.09,0.11,0.29)$。比较边缘读数分布时，$0.09$ 与 $0.11$ 对应的质量相消，只剩各占 $1/3$ 的一个不同读数。抖动律与其反射的全变差为 $1$，两路读数分布的全变差为 $1/3$。若每个报告值可分别施加绝对误差，使两分布相同的最小误差半径为 $[R(0.31)-R(0.29)]/2\approx0.0004349$。此时把两个不同读数移到共同中点即可。更小的半径下，最大读数仍超出另一条路线的可报告范围。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7343606165) 若预算约束两档输入角律间的搬运量，则可用[两档复均值的共报见证](appendix-a-waist-design-corrections.md#ou-waist-heat-jitter-transport)。
 
 在实轴上，沿用 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的边界核。记 $C(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}$，原始平方读数为 $Q(x,y)=C(x,y)^2$。 边界核还可将单份制备送入两个端口。[等长腰面路线的逐平面最优读出](appendix-g-fixed-clock-shutters.md#ou-waist-cauchy-two-ports)比较任意平面混合下的报告间隙。
 
@@ -825,7 +825,7 @@ $$
 
 依次给三个上端谱点权重 $2243/13440,9237/55552,139051/833280$，每个倒数点取本组剩余的权重。预定平方刻度对 $(2,4)$ 和 $(3,5)$，其坐标按 $5/2<10/3<17/4<26/5$ 严格交错。两次校正读数分别为 $147/8388608$ 和 $403/15728640$。
 
-取 $c=805/214$、$R=28215/45796$，则两对坐标均满足 $(w-c)(v-c)=-R$。写 $Q(w)=U+(w-c)V$，两个读数相减先求出 $UV$，再代回求出 $U^2-RV^2$。这两项确定复数平方 $(U+i\sqrt R\,V)^2$，开方后得到 $Q(w)=\pm(1+w)/1024$。在三个相异极点取留数即可恢复各组内的权重差，唯一歧义是所有谱点同时换成各自的倒数。若改用共用刻度的 $(2,3)$ 和 $(3,5)$，在 $w=10/3$ 为零的非零一次多项式可给出与组内均分相同的两次读数。[两臂一致率的推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119)
+取 $c=805/214$、$R=28215/45796$，则两对坐标均满足 $(w-c)(v-c)=-R$。写 $Q(w)=U+(w-c)V$，两个读数相减先求出 $UV$，再代回求出 $U^2-RV^2$。这两项确定复数平方 $(U+i\sqrt R\,V)^2$，开方后得到 $Q(w)=\pm(1+w)/1024$。在三个相异极点取留数即可恢复各组内的权重差，唯一歧义是所有谱点同时换成各自的倒数。若改用共用刻度的 $(2,3)$ 和 $(3,5)$，在 $w=10/3$ 为零的非零一次多项式可给出与组内均分相同的两次读数。[两臂一致率的推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119) 若两臂改读按全部尝试归一的独点率之差，且输入的边缘为实际全谱逆平方律，则可借助首高度占位率与高端容量给出[容许交换偏置的总体分离保证](appendix-h-randomized-hopf-readout.md#ou-full-marginal-biased-switch)。
 
 ### 用有界时延读出第五与第六径向核 {#sec-ou-appa-bounded-radial-clock-readout}
 

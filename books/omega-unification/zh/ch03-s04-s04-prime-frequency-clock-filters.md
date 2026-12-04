@@ -790,6 +790,8 @@ $$
 
 `MODEL / CERT` 还可以让两个等时腰面读数分别采用 $\zeta^2$ 与本原三阶特征共轭乘积的零点谱。容许每个候选各有一个任意误报的素数通道后，导子不超过 $39\,199$ 时，素数取到 $31$ 已足以在两组保留读数中找到系数不同的通道。 [一个素数通道误报时的谱辨识](ch03-mixed-prime-power-windows.md#ou-cubic-prime-channel-fault)
 
+同一个素数平方窗也可在保留三个地址的同时混合两档延迟。等时腰面路线在这种读法下的首次共报由混合谱系数的极值比决定。[双延迟混合的共报阈值](appendix-a-waist-design-corrections.md#ou-waist-blended-delay-contact)
+
 **擦去差值标签与扫线归属。** `MODEL` 先看四档单线读数。取外腿角为 $\pi/8$ 的反射等时腰部路线，把秩一窗口对准一转路线的抵达切线。一转与两转的带标签份额 $\kappa$ 分别为 $1$ 与 $0$。先用该份额设定延迟，再擦去差值的标签。把上文谱权重换为 $H_*(y)=H(y)\operatorname{sinc}^6(y/1600)$，取 $T=2^{22}$，对带符号的零点纵标按重数求和，记 $S_{*,T}(t)=\sum_{|\gamma|\le T}H_*(\gamma)\cos(t\gamma)$。在 $j=0,1,2,3$ 读取 $Y_j=u+vj+G S_{*,T}(t_j)+e_j$，其中 $t_j=\log4+\eta(1-\kappa)+\delta-\eta/2+(j-3/2)9/160$，共用时偏满足 $|\delta|\le1/200$，增益满足 $G\ge g_{\min}>0$，读数误差满足 $|e_j|\le\varepsilon$。从两个内点读数中分别减去端点连线在该处的值，再按从小到大报告两项差值的绝对值。两路即使分别拟合漂移，$u+vj$ 也会被消去。[反射腰部路线](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 `ARGUED / CERT` 只取 $\log4$ 的素数幂项时，$\delta=0$ 处的两项内点读数恰好互换，共用增益时，无噪声的排序结果相同。完整公式的背景曲率随四档延迟递增。计入截断尾项后，若共用增益，两路首次可能给出相同报告时，单次原始读数的误差半宽介于 $2.58\times10^{-6}g_{\min}$ 与 $2.62\times10^{-6}g_{\min}$ 之间。若分别拟合增益，则存在介于 $1/2000$ 与 $1/800$ 之间的共用时偏，使两路无噪声报告相同。两个排序向量的行列式在该区间两端异号，过零时向量成比例，此时一转路线的增益高 $2\%$ 至 $6\%$。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369265084)
@@ -814,7 +816,7 @@ $$
 
 在共同未知正增益下，三条滞后一边与两条滞后二边形成六种可辨的两边组合。将功率按总和归一化，可计算直接路线与折路的误差半径。[双边功率与环积取向](appendix-g-octant-path-clock-readouts.md#ou-tent-two-labelled-powers-calculation)
 
-**三档相干核读数辨路（`MODEL / ARGUED / CERT`）。** 在单位球面的八分球面路线中，沿两路平行输运起点切向 $e_2$。直达的终点切向为 $e_2$，经 $e_2$ 折行的终点切向为 $-e_1$。与同一经标定的有向探头 $-(e_1+e_2)$ 取内积，依次得到中心 $c=-1,+1$。取 [@thm-ou-ch03-imported-rh] 的临界线结论为输入，取正纵坐标 $g_1,g_3$ 分别位于以 $14.134725,25.010858$ 为中心、半径 $10^{-6}$ 的区间内的零点对。两路可分别选取概率 $p_{g_1},p_{g_3}=1-p_{g_1}$ 和增益 $\mu>0$，各自给 $t=\pm g$ 赋权 $w_t=\mu p_g g^2/2$，并在三个探针上保持权重不变。权重为零的零点对贡献为零，至少有一对使三个对角元都严格为正。[八分球面路线与切向输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
+<a id="ou-octant-three-coherent-kernel-cycle"></a> **三档相干核读数辨路（`MODEL / ARGUED / CERT`）。** 在单位球面的八分球面路线中，沿两路平行输运起点切向 $e_2$。直达的终点切向为 $e_2$，经 $e_2$ 折行的终点切向为 $-e_1$。与同一经标定的有向探头 $-(e_1+e_2)$ 取内积，依次得到中心 $c=-1,+1$。取 [@thm-ou-ch03-imported-rh] 的临界线结论为输入，取正纵坐标 $g_1,g_3$ 分别位于以 $14.134725,25.010858$ 为中心、半径 $10^{-6}$ 的区间内的零点对。两路可分别选取概率 $p_{g_1},p_{g_3}=1-p_{g_1}$ 和增益 $\mu>0$，各自给 $t=\pm g$ 赋权 $w_t=\mu p_g g^2/2$，并在三个探针上保持权重不变。权重为零的零点对贡献为零，至少有一对使三个对角元都严格为正。[八分球面路线与切向输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
 共同标定有序宽度 $(b_1,b_2,b_3)=(1,16,64)$ 与复相位的取向，只读归一化的相干内积。对 $z_j=c+ib_j$，取柯西向量 $f_j(t)=\sqrt{w_t}/(t-z_j)$。内积对第一项取共轭，记
 
@@ -822,7 +824,7 @@ $$
 K_{ij}=\langle f_i,f_j\rangle,\qquad G_{ij}=\frac{K_{ij}}{\sqrt{K_{ii}K_{jj}}},\qquad J=\operatorname{Im}(G_{12}G_{23}G_{31}).
 $$
 
-归一化消去共同增益，各探针的相位因子在环积中抵消。配比相同时，反射 $c\mapsto-c$ 使 $G$ 共轭，因而保持各对的平方重叠 $|G_{ij}|^2$。把 $p_{g_1}\in[0,1]$ 等分为 $256$ 段，每段用端点处的有理区间包住仿射的 $K_{ij}$，再计算 $J$。即使两路各自拟合配比，直达仍有 $J>1/100$，折行仍有 $J<-1/100$。因此有向环积的读数间隔大于 $1/50$。独立的 128 位区间计算把第一、第三个正零点分别隔离在上述区间，并按每条路线的 256 个闭混合区间包住各个仿射核元。[零点边界与环积证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322593256) · [环积推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7308184011)
+归一化消去共同增益，各探针的相位因子在环积中抵消。配比相同时，反射 $c\mapsto-c$ 使 $G$ 共轭，因而保持各对的平方重叠 $|G_{ij}|^2$。把 $p_{g_1}\in[0,1]$ 等分为 $256$ 段，每段用端点处的有理区间包住仿射的 $K_{ij}$，再计算 $J$。即使两路各自拟合配比，直达仍有 $J>1/100$，折行仍有 $J<-1/100$。因此有向环积的读数间隔大于 $1/50$。独立的 128 位区间计算把第一、第三个正零点分别隔离在上述区间，并按每条路线的 256 个闭混合区间包住各个仿射核元。[零点边界与环积证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322593256) · [环积推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7308184011) <a id="ou-octant-three-width-component-frames"></a> 在三个宽度 $b=1,2,4$ 下，将分量比映到球面。两路可独立选择保定向的实正交归一分量架与共同相位平移。每路的三条向量构成的行列式在这些标定下不变。当归一化谱增益落在 $[1/4,1]$ 内时，两个中心的行列式异号，绝对值都超过 $16/1155$。[分量架标定与低增益碰撞](appendix-g-octant-path-clock-readouts.md#ou-octant-three-width-component-frames-calculation)
 
 `MODEL` 把上述显式公式的背景用于一个固定延迟差的实验。对[直弧与两条镜像直角折路](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)，假定已标定的装置能从输运后的标架给出延迟偏移 $\sigma d$，其中 $d=1/512$，三路分别取 $\sigma=0,+1,-1$。取 $u=1/256$，给每个带符号的零点纵坐标按 $H_u(\gamma)=\tfrac{3u}{2}[\operatorname{sinc}^4(u\gamma)+\operatorname{sinc}^4(u\gamma/\sqrt2)]$ 加权，计重后归一化为概率律 $\mu$。固定制备并扫描 $s_j=1/32+j/192$，$j=0,\ldots,12$。记 $p_\nu(s)=\int\cos^2(s\gamma/2)\,d\nu(\gamma)$，取对比 $D_\nu(s)=p_\nu(s+d)-p_\nu(s-d)$。
 

@@ -425,6 +425,108 @@ $$
 
 对任意单位圆点列 $(z_j)$ 与每个固定 $k$，代入 $\rho=\bar z_jz_\ell$ 可知：$1-F_k(\bar z_jz_\ell)\to0$ 当且仅当 $|z_j-z_\ell|\to0$（$j,\ell\to\infty$）。因此，该读数的柯西条件与弦距柯西条件相同。这项比较不赋予核任意有限阶格拉姆半正定性，也不使有理单位圆成为完备空间；有理单位点的弦距柯西列仍可趋向无理单位点。
 
+**小段凯莱圆弧上的三点格拉姆障碍。**
+
+**书面论证（ARGUMENT，未经 Lean 验证）。** 前面的锐弦距界控制点的分离。下面的局部计算依据[三弦书面论证](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7401623726)。对原来的 $k=2$ 读数，一段足够短的圆弧上任意三个不同点，已经给出负的格拉姆行列式。以下只在声明过的实圆扩张中讨论，令
+
+$$
+\begin{aligned}
+q(t)&=\frac{1+it}{1-it},\\
+f_2(x)&=\frac{11+10x-x^2}{20},\\
+K(t,s)&=f_2\!\left(\operatorname{Re}(\overline{q(t)}q(s))\right).
+\end{aligned}
+$$
+
+这里 $t,s$ 为实数。这没有把无理纵坐标识别成高斯有理数，也没有新增原生载体。
+
+先看一个点和两个点：它们的格拉姆矩阵总是半正定。对角元为 $1$，而在 $-1\le x\le1$ 上，
+
+$$
+\begin{aligned}
+f_2(x)&=\frac{(1+x)(11-x)}{20}\ge0,\\
+1-f_2(x)&=\frac{(1-x)(9-x)}{20}\ge0.
+\end{aligned}
+$$
+
+因此每个非对角元都在 $[0,1]$ 内，二点行列式非负。
+
+现取三个单位圆点 $z_0,z_1,z_2$，令 $K_{ij}=f_2(\operatorname{Re}(\overline{z_i}z_j))$，并记
+
+$$
+\begin{aligned}
+d&=|z_0-z_1|^2,\qquad &S&=d+e+f,\\
+e&=|z_0-z_2|^2,\qquad &U&=de+df+ef,\\
+f&=|z_1-z_2|^2,\qquad &T&=def.
+\end{aligned}
+$$
+
+它们的普通点积格拉姆矩阵秩至多为二。把矩阵元 $1-d/2$、$1-e/2$、$1-f/2$ 代入其零行列式，得到
+
+$$
+S^2-4U+T=0.
+$$
+
+平方弦距为 $d$ 时，比较读数为 $1-d/5-d^2/80$。令 $a=K_{01}$、$b=K_{02}$、$c=K_{12}$，按 $1+2abc-a^2-b^2-c^2$ 展开比较矩阵的行列式。在代入圆周关系之前，精确的多项式恒等式为
+
+$$
+\begin{aligned}
+256000\det K
+={}&T(36S^2+704S-1536-5T)\\
+&-(S^2-4U+T)\bigl(40(S+16)^2-4T\bigr).
+\end{aligned}
+$$
+
+所以在圆周上，
+
+$$
+\det K=\frac{T}{256000}\bigl(36S^2+704S-1536-5T\bigr).
+$$
+
+这是恒等式，不是从有限组三点算例推得的结论。
+
+多项式 $36S^2+704S-1536$ 在 $S\ge0$ 上递增。因此，$S\le32/25$ 时，
+
+$$
+36S^2+704S-1536-5T\le-\frac{359936}{625}<0.
+$$
+
+三个点互不相同时，$d,e,f>0$，故 $T>0$，格拉姆行列式严格为负。这是局部条件，并未声称整个圆周上的任意三点都给出负行列式。
+
+保证这一条件的一个显式凯莱区间是 $|t_i|\le1/5$。由精确弦距公式，
+
+$$
+|q(t_i)-q(t_j)|^2
+=\frac{4(t_i-t_j)^2}{(1+t_i^2)(1+t_j^2)}
+\le4(t_i-t_j)^2.
+$$
+
+将三个参数按 $u\le v\le w$ 排序，则
+
+$$
+\begin{aligned}
+\sum_{i<j}(t_i-t_j)^2
+&=(v-u)^2+(w-v)^2+(w-u)^2\\
+&\le2(w-u)^2\le\frac8{25}.
+\end{aligned}
+$$
+
+所以 $S\le32/25$。这个闭区间内任意三个不同参数都给出负行列式。一组具体的实权重是 $(ac-b,ab-c,1-a^2)$，其二次型等于 $(1-a^2)\det K<0$。这些权重不必是有理数。
+
+应用于零点时，另以 RH 为输入，并给定实际非平凡零点的不同正纵坐标 $\gamma_j\ge5/2$。此时 $\rho_j=1/2+i\gamma_j$，且
+
+$$
+\begin{aligned}
+\frac{\rho_j-1}{\rho_j}&=q\!\left(\frac1{2\gamma_j}\right),\\
+0<\frac1{2\gamma_j}&\le\frac15.
+\end{aligned}
+$$
+
+[RH 到临界线的引理](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZetaCore/Statement.lean#L146)在这一输入下给出上述实部；[现有凯莱恒等式](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Analytic/LiCausalTrichotomy.lean#L393)给出上述相对点公式。这里需要不同高度，重复的重数标签不能代替。因此，任何包含这样一个三点组的目录，首次格拉姆失败的最小点数都是三。在同一组实际节点上，由二次型的连续性可取有理权重近似并保留严格负值；节点和矩阵元仍不必为有理数。
+
+现有的[高处零点窗口定理](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroInfinitude/WindowZero.lean#L557)给出常数 $R>0,T_0$，使每个 $T\ge T_0$ 附近距离不超过 $R$ 的窗口内都有实际零点纵坐标。取 $H=5/2$、$B=\max(T_0,H+R+1)$，再取窗口中心 $B+j(2R+1)$，其中 $j=0,1,2,\ldots$。这些互不相交的窗口给出任意多个大于 $H$ 的不同纵坐标，无需声称首个零点的数值。这一零点供应不需要 RH；上面的 RH 输入只用于将所选零点放在临界线上。行列式结论仍由这里的书面论证负责。
+
+一般的 $2k$ 点拉格朗日插值见证属于[原构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370494500)。这里的局部三点判据只用上面显示的行列式恒等式。它讨论未经逐项平方的原读数，不给出物理识别。
+
 下面的影片把本章从维数锁定一路走到实阴影边界。
 
 ::: {.film src="four-integers-one-turn"}
