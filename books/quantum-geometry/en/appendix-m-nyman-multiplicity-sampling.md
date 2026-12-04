@@ -339,6 +339,25 @@ $$
 $$
 For $L=2$ the first binomial coefficient is $n-j$, as above. For $L=3$ and $k=0$ the limit is $63/4$. This zero-depth integral allows repeated gaps and independently varying rates of convergence. Its interpretation as an interpolation remainder requires the distinct-node or confluent conditions of the divided difference in use. [Frozen finite-gap compensation theorem](https://github.com/the-omega-institute/trureturing/blob/f130a87cb8e5ee6630f01e4048962013fce2760b/D5/S3/Analytic/ShiftedXiPoisson/NymanMultipleGapCompensation.lean#L169)
 
+**A uniform quadratic error bound.** Fix $n=k+3$ and $L\ge1$. For a finite real gap vector $p=(p_1,\ldots,p_L)$ and $u>0$, put $Q_p(u)=\prod_i u^2/(u^2+p_i^2)$ and
+$$
+M(p)=\frac2\pi\int_0^\infty(1-Q_p(u))\,du.
+$$
+Write $C$ for the limiting coefficient above and $I(p)=(4/\pi)\int_0^\infty Q_p(u)H_L(r(u))\,du$ for the compensated integral at those gaps. Then
+$$
+0\le 2\binom{n+L-1}{L}M(p)-\bigl(C-I(p)\bigr)
+\le 2\binom{n+L}{L+1}\sum_i p_i^2.
+$$
+
+The product deficit satisfies $0\le1-Q_p(u)\le\sum_i p_i^2/(u^2+p_i^2)$ and is at least each summand separately. Integrating and rescaling gives $\max_i|p_i|\le M(p)\le\sum_i|p_i|$ and $M(tp)=|t|M(p)$ for all real $t$, including $t=0$. The positive coefficients of $H_L$ and $1-r^{j+1}\le(j+1)(1-r)$ give
+$$
+0\le H_L(1)-H_L(r(u))
+\le\binom{n+L}{L+1}\frac{u^2}{1+u^2}.
+$$
+Multiplying this by $1-Q_p(u)\le\sum_i p_i^2/u^2$ leaves an integrable bound with half-line moment $\pi/2$. This gives the quadratic error uniformly over gap ratios.
+
+For two nonnegative gaps with $a+b>0$, partial fractions and the inverse-quadratic moments give $M(a,b)=(a^2+ab+b^2)/(a+b)$. At $a=b>0$, the deficit is $2T-T^2$ with $T=a^2/(u^2+a^2)$, which gives $3a/2$. The equal-sum pairs $(a,a)$ and $(3a/2,a/2)$ have masses $3a/2$ and $13a/8$ for $a>0$, so the linear term depends on gap shape. The estimate is for fixed finite $L$ and evaluation depth zero, including repeated or zero gaps. The moving-depth integral and interpolation interpretations carry the separate hypotheses given below.
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
