@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c8f2721b034ac89556e13f941c5ee418d47f81ff",
-  "pinned_at": "2026-12-04T06:16:12Z",
+  "commit": "5da8b8730cd057a63314e11336273a99861e6469",
+  "pinned_at": "2026-12-04T09:43:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1131,6 +1131,19 @@
       "line": 114,
       "signature": "theorem critical_window_off_mass {a : ℝ} (ha : 1 ≤ a) {g : ℝ → ℝ} (hg : Measurable g) {M : ℝ} (hM : ∀ u, 0 ≤ u → |g u| ≤ M * exp (2*u)) : let k"
     },
+    "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity.relative_gram_sharp": {
+      "module": "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity",
+      "name": "D5.S3.Analytic.MomentMinors.ThreeBandProbePositivity.relative_gram_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:0e7bb25a58d8fd8f354cc61a16080b68cc64d8b6944fed34247a42f31b6b923a",
+      "line": 790,
+      "signature": "theorem relative_gram_sharp {n : ℕ} (hn : 2 ≤ n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b r : ℝ} (hL : 0 < L) (hw : w < L) (hr : 0 ≤ r) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) (phase : ℂ) (hphase : ‖phase‖ = 1) : let γ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/OriginalHalfBinomialIntegral.b_le_one": {
       "module": "D5/S3/Analytic/OriginalHalfBinomialIntegral",
       "name": "D5.S3.Analytic.OriginalHalfBinomialIntegral.b_le_one",
@@ -1928,6 +1941,45 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_barycentric_sum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanExactGapMass.mass_eq_barycentric_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
+      "line": 116,
+      "signature": "theorem mass_eq_barycentric_sum (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_equal_gap_sum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanExactGapMass.mass_eq_equal_gap_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
+      "line": 190,
+      "signature": "theorem mass_eq_equal_gap_sum (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass.mass_eq_reduce_pair": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanExactGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanExactGapMass.mass_eq_reduce_pair",
+      "kind": "theorem",
+      "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
+      "line": 205,
+      "signature": "theorem mass_eq_reduce_pair (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_integral_limit",
@@ -2026,6 +2078,19 @@
       "statement_id": "sha256:06bae35a6ea6c09d4ac7a5bfb8e0f9905265600bfddae6c134b972358b27bcae",
       "line": 415,
       "signature": "theorem singular_grid_quadratic_correction (B : Finset ℝ) {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (he : Even (B.card + k)) : let data",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexGapMass.mass_eq_simplex_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:aac3662dbf8b112af15725ad0948d949d35c91d715fa7b4e3d799127df32c667",
+      "line": 379,
+      "signature": "theorem mass_eq_simplex_integral (n : ℕ) : let M",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15459,6 +15524,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity.derivative_neg": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeChordMonotonicity.derivative_neg",
+      "kind": "theorem",
+      "statement_id": "sha256:6a1613a624111127291cea70d51d61b5b0bcd31802267b4557d87e92be283ebf",
+      "line": 145,
+      "signature": "public theorem derivative_neg {a b d t x : ℝ} (ha : 0 < a) (hab : a < b) (hd : 0 < d) (ht : 0 < t) (hlo : log 2 < a*t) (hhi : b*(t+d) < log 3) (hxa : sinh (a*t-log 2) < x) (hxb : x < sinh (b*t-log 2)) : let read",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.exists_late_uniform_stable_schedule": {
       "module": "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability",
       "name": "D5.S3.Geometry.ProbabilityTransport.LateRateDelayStability.exists_late_uniform_stable_schedule",
@@ -15560,6 +15638,32 @@
       "statement_id": "sha256:6e32b2a228d77cf027ffa012cd23923be17fb036cabf413dd0c28054bc12cdb7",
       "line": 334,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockClearanceScaling.minimum_count_sqrt_bounds": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockClearanceScaling",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockClearanceScaling.minimum_count_sqrt_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:c20c0c80619232c0b7ea48385e2d143b08a93dcbc0f75dd0df74c5cbd0a14a5d",
+      "line": 757,
+      "signature": "public theorem minimum_count_sqrt_bounds : ∃ z : ℝ, maximizingOffset z ∧ ∃ c Cmax ε₀ : ℝ, 0 < c ∧ 0 < Cmax ∧ 0 < ε₀ ∧ ∀ ε ∈ Ioo 0 ε₀, let N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockExactLimit.minimum_count_exact_limit": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockExactLimit",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockExactLimit.minimum_count_exact_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:ee31973aacf616ed066d7712e8036ba427c7bddaf468bb45bddfb62f277e94db",
+      "line": 767,
+      "signature": "public theorem minimum_count_exact_limit : ∃ z : ℝ, maximizingOffset z ∧ let β",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -16657,7 +16761,8 @@
       "kind": "theorem",
       "statement_id": "sha256:22c0c023e3be721b225c67597244468f3759b7730272a9209e036ccc853f0261",
       "line": 28,
-      "signature": "theorem policy_change_implies_memory_change {Question : Type u} {Memory : Type v} {Action : Type w} (policy : Question -> Memory -> Action) (question : Question) (holonomy : Memory -> Memory) (memory : Memory) (policyChanges : policy question (holonomy memory) ≠ policy question memory) : holonomy memory ≠ memory"
+      "signature": "theorem policy_change_implies_memory_change {Question : Type u} {Memory : Type v} {Action : Type w} (policy : Question -> Memory -> Action) (question : Question) (holonomy : Memory -> Memory) (memory : Memory) (policyChanges : policy question (holonomy memory) ≠ policy question memory) : holonomy memory ≠ memory",
+      "axioms": []
     },
     "D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification.anchored_phase_classification": {
       "module": "D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification",

@@ -353,6 +353,123 @@ $$
 
 `NUM` 固定读法第一次值得交换标签发生在 $n=23$。正零点的相位 $\theta_j=2\arctan(1/(2\gamma_j))$ 随高度递减，首个相位满足 $\pi/(2\theta_1)=22.2120321\ldots$。在 $n=23$ 时 $23\theta_1<\pi$ 且 $23\theta_2<\pi/2$，故恰有最低的共轭一对要对换。取两份态，$g_2=1/8$。第 $22$ 阶两种总亏额同为 $1.31233102\ldots$，第 $23$ 阶分别为 $1.42627148\ldots$ 和 $1.39842403\ldots$。这些总量由 $\log\xi(1/(1-u))$ 的系数独立算得。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397473720)
 
+<a id="mirror-arc-qomega-route-fejer-estimator"></a>
+
+**按原来的持续零点条目分布抽样，能否用有界的原生读数估计同一个李系数？** `MODEL / ARGUED` 可以，条件是能独立选择所需的有限谐波制备，并保留设置标签和事后评分的真实路线记录。前段的李恒等式是跨标定的无权总和；按概率抽读同阶亏额，则得到带权均值。有限 Fejér 展开将这个权重精确吸收到已知系数中，每批只需制备一个谐波、读取一次固定的二值探测器。
+
+固定整数 $n\ge1,t\ge2$ 和宽度 $b>0$。以 $o$ 标记每一个非平凡零点的带符号解析条目，重零点按重数逐项保留。由前段引入的 RH，写 $\rho_o=1/2+i\gamma_o$，令随机条目 $O$ 服从原来的完整持续分布
+
+$$
+\begin{aligned}
+p_o&=\Pr(O=o)=\frac{A}{b^2+\gamma_o^2},\qquad
+A=\frac{b}{Z_b(0)}>0,\qquad \sum_o p_o=1,\\
+\theta_o&=2\arctan\frac1{2\gamma_o},\qquad
+C_j(o)=\cos(j\theta_o),\qquad d_j(o)=1-C_j(o).
+\end{aligned}
+$$
+
+这里 $A$ 是已知的原归一化常数，正负纵标及每个重数都不合并。$\lambda_n=\sum_o d_n(o)$ 沿用前段的实李系数约定，即正纵标计重数之和的两倍；下文证明此实级数收敛。
+
+把制备权限明确记为 $H_{\rm fin}$：从与 $O$ 独立的有限抽签中选一个设置 $J$；给定 $O=o,J=j$，以概率 $(1+C_j(o))/2$ 取切向 $e_2$，否则取 $e_3$。这一切向只抽一次，两路用同一制备律、先验各半；一枚独立均匀八卦旋子与切向选择一起由全部 $t$ 份自旋共享。制备侧可读取条目来设置这枚硬币。探测器固定，不获知 $O,J$ 或真实路线，先给出路线猜测；之后才用保留的真实路线计算正确性位 $U\in\{0,1\}$，用保留的 $J$ 评分。未选谐波没有测量结果，也不抽样基准路线或假定跨谐波耦合。
+
+令 $\delta=b^2-1/4$，定义完全已知的系数
+
+$$
+\begin{aligned}
+a_0&=n+2\delta,\qquad
+a_j=2(n-j)\quad(1\le j<n),\qquad a_n=-2\delta,\\
+S_n&=\sum_{j=1}^n|a_j|=n(n-1)+2|\delta|,\qquad
+c=\frac{g_t a_0}{2A}.
+\end{aligned}
+$$
+
+当 $S_n>0$ 时，只在 $a_j\ne0$ 的设置中以概率 $|a_j|/S_n$ 抽取 $J$。用[原八卦辨路实验](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-copy-count)的同一个 $g_t$，实际收益和结论是
+
+$$
+\begin{aligned}
+X&=c+\frac{S_n}{2A}\operatorname{sgn}(a_J)(U-1/2),\\
+X&\in\left\{c-\frac{S_n}{4A},\ c+\frac{S_n}{4A}\right\},\\
+\mathbb E[X\mid O=o]&=\frac{g_t d_n(o)}{p_o},\qquad
+\mathbb E X=g_t\lambda_n,\qquad
+\operatorname{Var}X\le\frac{S_n^2}{16A^2}.
+\end{aligned}
+$$
+
+所以 $X/g_t$ 估计 $\lambda_n$，方差至多 $S_n^2/(16A^2g_t^2)$。系数不使用未知的 $\lambda_n$，收益可以为负，并非成功概率。这个高度一致的界针对固定的 $n,t$。
+
+**固定探测器怎样产生评分位？** 沿用上述八卦实验的投影 $P_a$。给两条路线选定标签，使轴向输入的平均态为 $\sigma_0=(P_y+P_z)/4$、$\sigma_1=(P_x+P_y)/4$。令 $D_t=\sigma_0-\sigma_1=(P_z-P_x)/4$。前段完整的重叠奇异值计算给出 $\|D_t\|_1=4g_t$，包含奇偶份数和重叠为零或一的情形，不改变旋子分布。共享切向硬币后，两路为 $\tau_0(C)=(\sigma_0+\sigma_1)/2+CD_t/2$、$\tau_1(C)=(\sigma_0+\sigma_1)/2-CD_t/2$。取 $Q_t=\operatorname{sgn}D_t$，在核上取零；测量效应 $M=(I+Q_t)/2$ 猜路线零，$I-M$ 猜路线一。在核上这就是公平抽签。由 $\operatorname{Tr}D_t=0$ 和 $\operatorname{Tr}(Q_tD_t)=\|D_t\|_1$，
+
+$$
+\begin{aligned}
+q(C)&=\frac{\operatorname{Tr}(M\tau_0(C))+\operatorname{Tr}((I-M)\tau_1(C))}{2}\\
+&=\frac12+\frac C2\operatorname{Tr}(MD_t)=\frac12+g_t C.
+\end{aligned}
+$$
+
+因此 $\mathbb E[U\mid o,J=j]=q(C_j(o))$。若把评分记录也写进状态，令 $Z=\operatorname{diag}(1,-1)$，$\omega_t(C)=\tfrac12\sum_{r=0}^1|r\rangle\langle r|\otimes\tau_r(C)$，则成功效应为 $F_t=(I+Z\otimes Q_t)/2$。这是自旋猜测后再与经典路线比较的记账方式；真实路线没有提前交给探测器。若连评分记录也丢弃，等先验平均态 $(\tau_0(C)+\tau_1(C))/2$ 与 $C$ 无关，未标记的猜测位不能当作 $U$。
+
+**有限展开为什么恰好消去逆平方权重？** 直接相除得 $z_o=(\gamma_o^2-1/4+i\gamma_o)/(\gamma_o^2+1/4)=e^{i\theta_o}$，且 $d_1(o)=1/[2(\gamma_o^2+1/4)]$。因 $1-z^n=(1-z)\sum_{r=0}^{n-1}z^r$、$d_n=|1-z^n|^2/2$，有 $d_n=d_1 F_n$，其中未归一化的 Fejér 多项式为
+
+$$
+\begin{aligned}
+F_n(\theta)&=\left|\sum_{r=0}^{n-1}e^{ir\theta}\right|^2
+=n+2\sum_{j=1}^{n-1}(n-j)\cos(j\theta),\\
+\frac{d_n(o)}{p_o}
+&=\frac{F_n(\theta_o)+2\delta d_n(o)}{2A}
+=\frac{a_0+\sum_{j=1}^n a_jC_j(o)}{2A}.
+\end{aligned}
+$$
+
+第一式展开双重和后，差为零的项有 $n$ 个，差为 $\pm j$ 的项各有 $n-j$ 个；通常归一化的 Fejér 核是 $F_n/n$。第二式用 $b^2+\gamma_o^2=(\gamma_o^2+1/4)+\delta$。它是逐条目的有限恒等式，未交换任何无穷求和。再对唯一选中的设置平均，
+
+$$
+\begin{aligned}
+\mathbb E[X\mid o]
+&=c+\frac{S_n}{2A}\sum_{j:a_j\ne0}\frac{|a_j|}{S_n}
+ \operatorname{sgn}(a_j)g_tC_j(o)\\
+&=\frac{g_t}{2A}\left(a_0+\sum_{j=1}^n a_jC_j(o)\right).
+\end{aligned}
+$$
+
+这证明条件均值。令 $r=S_n/(4A)$，真实的二值结果满足 $(X-c)^2=r^2$，所以条件方差等于 $r^2-(g_td_n(o)/p_o-c)^2$，全分布方差等于 $r^2-(\mathbb EX-c)^2$，均不超过 $r^2$。两个端点都实际可取，因为每个已选设置都有 $0<q(C_j)<1$。特别地，$F_t$ 在公平平局处并非投影；第一矩算子的平方不能代替实际收益的第二矩。这里的方差直接来自两个数值端点。
+
+**从有限条目到完整原分布。** 黎曼—冯·曼戈尔特计数对带符号计重数的 $N(R)=\#\{o:0<|\gamma_o|\le R\}$ 给出 $N(R)=O(R\log(2+R))$，以及 $N(2R)-N(R)\sim R\log R/\pi$。有限展开的模长界给 $0\le d_n\le n^2/[2(\gamma_o^2+1/4)]$。在每个壳层 $2^\ell R<|\gamma_o|\le2^{\ell+1}R$，$p_o$ 和固定 $n$ 的 $d_n(o)$ 均为 $O((2^\ell R)^{-2})$，条目数为 $O(2^\ell R\log(2+2^\ell R))$。累加 $2^{-\ell}\log(2+2^\ell R)/R$，得到遗漏概率 $\epsilon_R=O(\log(2+R)/R)$ 及遗漏实李和 $\sum_{|\gamma_o|>R}d_n(o)=O_n(\log(2+R)/R)$。
+
+令 $\mathcal O_R=\{o:|\gamma_o|\le R\}$、$m_R=\sum_{\mathcal O_R}p_o=1-\epsilon_R$、$\bar C_{j,R}=\sum_{\mathcal O_R}p_oC_j(o)$，均保留原权重。有限等式是
+
+$$
+\begin{aligned}
+\mathbb E[X\mathbf1_{\{O\in\mathcal O_R\}}]
+&=\frac{g_t}{2A}\left(a_0m_R+\sum_{j=1}^n a_j\bar C_{j,R}\right)\\
+&=g_t\sum_{o\in\mathcal O_R}d_n(o).
+\end{aligned}
+$$
+
+常数项是 $a_0m_R$。因 $a_0>0$，令 $B=c+r$，则 $|X|\le B$，遗漏一阶矩的绝对值至多 $B\epsilon_R$，遗漏二阶矩至多 $B^2\epsilon_R$。令 $R\to\infty$ 即得完整均值与有限方差。这一截断只用于证明，既不重新归一化抽样，也不要求仪器有条目筛选器。
+
+**边界。** $S_n=0$ 恰在 $n=1,b=1/2$。此时不用抽谐波，取常数 $X=g_t/(2A)$；恒等式 $d_1/p_o=1/(2A)$ 和原分布归一化已给出 $\lambda_1=1/(2A)$，信息来自已知归一化常数。当 $n=1,b\ne1/2$ 时只用 $J=1$，收益为 $g_t(1+2\delta)/(2A)-(\delta/A)(U-1/2)$。当 $b=1/2,n\ge2$ 时顶阶系数 $a_n$ 消失，只需 $1,\ldots,n-1$ 阶。若 $t=1$，各 $P_a=I$、$D_1=0$、$g_1=0$；取 $X=0$ 表示零原生目标，不除以 $g_1$。若 $d_n(o)=0$，只是条件目标 $g_td_n(o)/p_o=0$，随机 $X$ 不必逐次为零。在 $C_n=-1$ 处固定标签的亏额为 $2g_t$，交换标签的亏额则为零；本构造始终用 $C_j$ 而非 $|C_j|$。所有界都固定 $n,t$，不提供同时对所有阶的一致界。
+
+**为何不能直接放大同阶共同读数？** 在同一 $n$ 的基准态和标定态上使用同一个自伴评分算子 $W_o$，即便容许它依赖条目，仍有 $\omega_t(1)-\omega_t(C_n)=d_n Z\otimes D_t/4$，迹为零、迹范数为 $2g_td_n$。若 $W_o$ 的谱直径为 $\ell_o$，减去谱中点后范数为 $\ell_o/2$，迹对偶性遂给
+
+$$
+\left|\operatorname{Tr}W_o[\omega_t(1)-\omega_t(C_n)]\right|
+\le \ell_o g_td_n.
+$$
+
+当 $d_n>0$，要得到 $g_td_n/p_o$，必有 $\ell_o\ge1/p_o$；$(F_t-I/2)/p_o$ 达到此谱直径与目标差。高处 $\theta_o=1/\gamma_o+O(\gamma_o^{-3})$，故 $d_n/p_o\to n^2/(2A)>0$，且充分高处 $d_n>0$、$p_o\to0$。因而，谱直径一致有界的共同评分算子族无法在每个条目上实现规定的读数差。有限谐波构造使用已知基线和另行抽取的制备，不要求这一共同读数差。
+
+**逆权的实际噪声有什么不同？** 给定同一 $o$，设基准正确性位 $U_B$、同阶位 $U_C$ 的均值分别为 $q(1)$、$q(C_n(o))$。对任意二值耦合，记 $\alpha_o=\Pr(U_B=1,U_C=0\mid o)$、$\beta_o=\Pr(U_B=0,U_C=1\mid o)$、$r_o=\alpha_o+\beta_o$。由边缘均值 $\alpha_o-\beta_o=g_td_n$，故 $r_o\ge g_td_n$。对 $Y=(U_B-U_C)/p_o$，非负求和精确给出
+
+$$
+\mathbb E|Y|=\sum_o r_o,\qquad
+\mathbb E Y^2=\sum_o\frac{r_o}{p_o}
+\ge g_t\sum_o\frac{d_n(o)}{p_o}=\infty.
+$$
+
+末式用上面的正极限及无穷多个不同高度。条件独立时，$\alpha_o=q(1)[1-q(C_n)]$、$\beta_o=[1-q(1)]q(C_n)$ 均趋于 $q(1)[1-q(1)]>0$，所以 $\mathbb EY_+=\sum_o\alpha_o=\infty$、$\mathbb EY_-=\sum_o\beta_o=\infty$，全分布带符号均值未定义。一般耦合恰在 $\sum_o r_o<\infty$ 时可积，此时才能求和条件均值而得 $\mathbb EY=g_t\lambda_n$。额外取与 $O$ 独立的 $V\sim\operatorname{Unif}[0,1]$，抽象耦合 $U_B=\mathbf1_{\{V\le q(1)\}}$、$U_C=\mathbf1_{\{V\le q(C_n)\}}$ 达到 $r_o=g_td_n$，可积但二阶矩仍无穷；原生协议没有自动提供这种耦合。
+
+**单一谐波的精确边界。** 若只制备原来的 $\omega_t(C_n(o))$，固定有界测量和数值评分不依赖条目，任何均值都因状态对 $C_n$ 仿射而形如 $\alpha+\beta C_n(o)$。当 $n\ge2,t\ge2$ 时，它不能在每个实际条目上等于 $g_td_n(o)/p_o$：否则由有限展开，两者之差这个三角多项式在无穷多个趋于零的不同正相位上消失，解析性迫使它恒为零；但其 $\cos((n-1)\theta)$ 系数为 $g_t/A\ne0$，与余弦正交性矛盾。$n=1$ 正是上面的仿射单设置或常数例外。此结论限定逐条目、单一制备的结构表示，不排除单个总体数值巧合、直接使用已记录条目的算术或有限谐波权限。这里证明的是 $H_{\rm fin}$ 下的手工数学；制备与评分仍属 `MODEL`，其物理选择并不由 RH 决定。
+
 <a id="mirror-arc-qomega-walsh-centroid-entropy"></a>
 
 **完全去相干后，观察者还能找回哪一个子胞？** `MODEL / ARGUED` 取三层整数边和细分，每个子三角的顶点和记为 $v=a+b+c$。为把它与八个符号槽相连，这里选定一种沃尔什编码：符号 $\epsilon\in\{\pm1\}^3$ 所在槽的振幅正比于 $\epsilon\cdot v$。完全去相干后，每槽概率为 $p_\epsilon=(\epsilon\cdot v)^2/(8\|v\|^2)$。求四次矩得到线性熵 $S=1-\sum_\epsilon p_\epsilon^2=5/8+\sum_i v_i^4/(4\|v\|^4)$。边界轴达到 $7/8$，中央方向 $[1:1:1]$ 给出 $17/24$。
@@ -423,6 +540,20 @@ $$
 
 取 $n=3$，有 $4^3=64$ 个面以及 $(8+1)(8+2)/2=45$ 个不同整数顶点。它们各自代表一条不同的正射影射线。因此，三级原胞的 64 个面地址共享 45 条顶点射线。
 
+<a id="mirror-arc-qomega-face-vertex-orientation"></a>
+
+**观察者若只记面内一个顶点，还要保存什么才能找回原面？** 在三级原胞中，[@thm-ou-octant-census-faces] 给出 $64$ 个面，[@thm-ou-octant-census-count] 和 [@thm-ou-octant-census-ray] 给出 $45$ 条不同的生成顶点射线。由 [@thm-ou-octant-census-primitive]，每个实际整数顶点坐标的任意公共自然因子都等于一。
+
+`MODEL` 给编码者和读者预先指定同一根母轴。取与实际扇形剖分对应的整数三角网格，深度 $n$ 的三个重心坐标之和为 $q=2^n$。细分时，旧格点的图表坐标加倍，新格点的坐标取相邻两端旧坐标之和。实际射线保留原顶点，新射线取生产规则的整数边和。
+
+`ARGUED` 在正仿射截面中，边和射线穿过原边内部，三个这样的点连接后保留相同的邻接关系，故图表可用于定位实际射线。
+
+在任一子三角形中，沿选定轴恰有一个顶点的图表坐标异于另外两个。记录它的实际射线，再用一位记录它比另外两个高还是低。反读时，设顶点的选轴坐标为 $h$，较高记 $s=1$，较低记 $s=-1$。对边两个端点是第 $h-s$ 行中与该顶点相邻的两点，原面唯一。
+
+`CERT` 三级的两种符号分别覆盖 $36$ 和 $28$ 个面。
+
+`ARGUED` $64>45$ 也说明只报告顶点不足以在所有面上无误解码。若还要求对母轴置换等变，选轴本身另有成本。中央地址 $333$ 的三个实际顶点是 $(2,3,3),(3,2,3),(3,3,2)$，坐标三循环保持该面并轮转三个顶点。只给一或两种观察者取向时，三循环在取向集上的作用必为恒等，无法等变地指定一个面内顶点。三种母轴取向足够，每次设定后只需逐面记录一位。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402085537)
+
 <a id="mirror-arc-qomega-corotating-reference"></a>
 
 **给观察者保留一根方向标尺。** `MODEL / ARGUED` 一个自旋沿弧输运，另一个留作参照，两条路径先验各半。在选路前固定同一套制备。读出时两个自旋受到同一次均匀抽样的四面体旋转，观察者不知道抽样结果。单看输运自旋，每条路径都给出 $I/2$。一起读时，两自旋的末态由落入单态的概率 $p$ 决定，三重态内部均匀。对方向为 $v,w$ 的乘积制备，沿旋转 $G$ 输运后 $p_G=(1-Gv\cdot w)/4$。两路相对旋转四分之一圈，取初始切向 $v$，令参照 $w$ 沿两条末切向之差，便达到最优联合判别成功率 $1/2+\sqrt2/8$。允许纠缠制备时，两路拉回的单态投影的平方重叠为 $1/2$，取投影之差的极值本征态，成功率提高到 $1/2+\sqrt2/4$。若两端只能分别读同轴自旋再比对符号，上述两种制备的最佳成功率分别为 $1/2+\sqrt2/12$ 与 $1/2+\sqrt2/6$，已达可分测量上限。若两自旋各自独立抽取一个对观察者隐藏的均匀四面体旋转，连联合末态也退为 $I/4$。因此，同一端点处能读出多少输运历史，取决于观察者实际保留了怎样的共同参照。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398200545)
@@ -483,9 +614,9 @@ $$
 
 <a id="mirror-arc-qomega-two-bend-one-bit-average"></a>
 
-**起步只存一位时，平均能辨认多少条排程？** 在上面的 $30$ 个镜像轨道中，每个轨道含两条相反的有向排程。编码者在起步时只观察斜率 $s$，按预先固定的规则写下一位。解码者在终点知道排程所属的镜像轨道，再用这位记录辨认轨道中的方向。设 $60$ 条有向排程等概率，每条的先验概率为 $1/60$。
+**起步只存一位时，平均能辨认多少条排程？** `MODEL` 在上面的 $30$ 个镜像轨道中，每个轨道含两条相反的有向排程。编码者在起步时只观察斜率 $s$，按预先固定的规则写下一位。解码者在终点知道排程所属的镜像轨道，再用这位记录辨认轨道中的方向。设 $60$ 条有向排程等概率，每条的先验概率为 $1/60$。
 
-取阈值编码 $b(s)=\mathbf 1_{\{s>1\}}$。逐一枚举得到 $28$ 个轨道的两斜率互为倒数，并且一个小于 $1$、另一个大于 $1$。另外两个轨道的斜率分别为 $(1/7,1)$ 和 $(1,7)$，各出现一次。阈值只在 $(1/7,1)$ 上给出相同的位，故分开 $29$ 个轨道。斜率 $1/7,1,7$ 两两都在某个镜像轨道中同时出现，任何固定二值编码都至少在一个轨道上碰撞，因此最佳轨道分离比例为 $29/30$。[整数枚举、斜率表与复算代码](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403652937)
+取阈值编码 $b(s)=\mathbf 1_{\{s>1\}}$。 `CERT` 逐一枚举得到 $28$ 个轨道的两斜率互为倒数，并且一个小于 $1$、另一个大于 $1$。另外两个轨道的斜率分别为 $(1/7,1)$ 和 $(1,7)$，各出现一次。阈值只在 $(1/7,1)$ 上给出相同的位，故分开 $29$ 个轨道。 `ARGUED` 斜率 $1/7,1,7$ 两两都在某个镜像轨道中同时出现，任何固定二值编码都至少在一个轨道上碰撞，因此最佳轨道分离比例为 $29/30$。[整数枚举、斜率表与复算代码](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403652937)
 
 | 固定起步记录 | 能分开其中两个方向的轨道数 | 等概率有向排程的最佳解码成功率 |
 | --- | ---: | ---: |
@@ -498,51 +629,11 @@ $$
 
 - <a id="mirror-arc-qomega-octant-sign-fringe"></a><a id="mirror-arc-qomega-grid-positive-phase-copy"></a><a id="mirror-arc-qomega-antipodal-proper-rotations"></a><a id="mirror-arc-qomega-common-zero-sign-threshold"></a><a id="mirror-arc-qomega-unknown-phase-pilot-threshold"></a><a id="mirror-arc-qomega-six-parity-settings"></a><a id="mirror-arc-qomega-parity-fixed-shot-minimax"></a>[探测对比与对径奇偶性](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-octant-sign-fringe)
 
-<a id="mirror-arc-qomega-paired-zero-reference"></a>
+- <a id="mirror-arc-qomega-paired-zero-reference"></a><a id="mirror-arc-qomega-charge-ladder"></a><a id="mirror-arc-qomega-six-prime-frame-harmonics"></a>[参考路径与标架谐波](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-paired-zero-reference)
 
-**观察者能用同一个零点给两条路径作内部参照吗？** 在[带素数相位的端口](#mirror-arc-qomega-prime-path-phase-bit)旁再制备一条可见度为一的参照路径。每对内，信号和参照都经历 $\phi=\gamma\log p$，给定 $\phi$ 后两个端口独立采样。余弦端口的符号乘积期望为 $\epsilon b\,\mathbb E\cos^2\phi$。若两个端口各自独立抽取零点，期望则为 $\epsilon b(\mathbb E\cos\phi)^2$。用 $\cos^2\phi=(1+\cos2\phi)/2$ 和[附录 C.1](appendix-c.md) 在 $p^2$ 的 Landau 公式，共用零点时的乘数为 $1/2-(\log p)/(2p\log T)+o(1/\log T)$。在前十万个正零点上取 $p=2$，两个乘数分别约为 $0.479348$ 和 $0.003413$。
+- <a id="mirror-arc-qomega-pure-octant-decision-tree"></a><a id="mirror-arc-qomega-pulse-observer-axis-conic"></a>[八分原胞的判别实验](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-pure-octant-decision-tree)
 
-还可以每对独立等概率同测两路的余弦或同测两路的正弦。即使两路相位分别为 $\phi_s,\phi_r$，平均乘积仍严格等于 $\epsilon b\cos(\phi_s-\phi_r)/2$。共同相位完全抵消。若将两条路径量子位保留到联合测量，分辨单激发态 $(|01\rangle\pm|10\rangle)/\sqrt2$，把其余输出记为无判定，则共同相位下三种概率恰为 $(1+\epsilon b)/4,(1-\epsilon b)/4,1/2$。保留无判定标记后，只在有效对中多数表决。若每对共享相位独立且均匀，两个平均密度矩阵在这个测量基中同时对角化，所得误判率也是任意联合测量可以达到的最小值。设 $\eta=0$，要求误判率至多 $5\%$。保向旋转信号（$b=1/3$）用正交端口乘积需 $97$ 对，保留无判定标记需 $47$ 对；允许输入掩码（$b=1/2$）时分别需 $43,20$ 对。每对消耗一份信号和一份参照。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401614408)
-
-<a id="mirror-arc-qomega-pure-octant-decision-tree"></a>
-
-**若观察者每次拿到同一纯态，能保证无误地判断其对径奇偶性吗？** 在[单比特奇偶测量](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-parity-fixed-shot-minimax)中把输入限定为同一个实等幅符号态，先取 $\eta=0$。八个卦限满足 $s_{-v}=\epsilon s_v$，除去整体符号后，每种奇偶性恰有八个候选态。每个设置的干涉系数都在 $\{-1,0,1\}$ 内。系数为零时两个端口都可能出现。若仅允许保向旋转，预定设置保证无误所需的最少制备数为八，按前次读数选取下一设置时降为六。若额外允许输入掩码 $D(x,y,z)=xy$，两数分别为八和五。若可施加任一满足 $d(-v)=d(v)$ 的实符号掩码，则分别为六和三。
-
-固定方案中，两个相反奇偶候选态的全部读数序列互不相交，当且仅当某一设置对二者给出相反的确定端口。对 $8\times8$ 对候选态求最小覆盖便得到上述三个固定数。自适应方案在每个节点保存全部仍有可能的态，系数为零的态传给两个分支。对两个分支都能在余下深度内确定奇偶的设置取最小深度，即得三个自适应数。若 $0<\eta\le1$，每个等幅态去相干后都满秩，任意有限张量幂具有同一支撑，保证零误判的制备数随即失去有限上界。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401508326)
-
-<a id="mirror-arc-qomega-pulse-observer-axis-conic"></a>
-
-**两条正交路线接受相同总曝光时，观察者把第二次脉冲的轴固定在哪里？** 在[根八分球标架实验](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-octant-sign-fringe)中，底空间两条弧预先给定，脉冲只作用在沿路携带的辅助自旋上。直达旋子取 $D=(1-j)/\sqrt2$，绕行依次取 $A=(1+k)/\sqrt2,\ B=(1+i)/\sqrt2$，故 $H=D^{-1}BA=(1+i)/\sqrt2$。取单位虚轴 $n=xi+yj+zk$、脉冲 $P=\cos(\phi/2)+n\sin(\phi/2)$。直达臂在出发前接受两次脉冲，成为 $DP^2$。绕行臂在每段出发前接受一次。若第二轴随标架转动，它为 $APA^{-1}$，总输运为 $BAP^2$，相对旋子为 $P^{-2}HP^2$，实部恒为 $1/\sqrt2$。若第二轴固定于实验室，绕行成为 $BPAP$。利用 $A^{-1}nA=yi-xj+zk$，此时完全混合自旋的实干涉系数为
-
-$$
-C=\frac{1+K+(1-K)\cos\phi+(x-y)\sin\phi}{2\sqrt2},\qquad K=z^2-z(x+y).
-$$
-
-若取 $\phi=\pm\gamma\log p$ 并等权合并共轭零点，正弦项消失。只要目录的平均余弦不等于一，实验室与随动协议读数相同的观察轴恰落在射影圆锥曲线 $X^2+Y^2+Z(X+Y)=0$ 上，其中 $[X:Y:Z]$ 是轴的齐次坐标。若分辨相位正负，并要求对所有角度的实干涉系数均相同，还须 $x=y$，仅余 $[0:0:1]$ 和 $[1:1:-1]$。若要求相对旋子本身相同，则 $A^{-1}PA=P$；对 $\sin(\phi/2)\ne0$ 的脉冲只余 $[0:0:1]$。这里把算术相位指定给自旋脉冲是一项耦合选择。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402220172)
-
-<a id="mirror-arc-qomega-charge-ladder"></a>
-
-**六十四槽都可寻址时，相位参照能跨过哪些缺口？** 在[共相位实验](#mirror-arc-qomega-paired-zero-reference)中，让信号只接受一单位相位，参照可用整数电荷集合 $S$。同一未知均匀相位 $\phi$ 在电荷 $j$ 上作用为 $e^{ij\phi}$。为每个扇区选一单位方向，其振幅模长为 $a_j$，$\sum a_j^2=1$。按总电荷分块，两候选信号的密度差仅在同块的 $|0,j\rangle$ 与 $|1,j-1\rangle$ 之间有大小为 $b a_ja_{j-1}$ 的非对角元。最优等先验成功率为 $(1+b\sum_j a_ja_{j-1})/2$。若 $S$ 中最长连续段有 $\ell$ 个电荷，该和的最大值为 $\cos(\pi/(\ell+1))$，因为它是连续链邻接矩阵的一半的瑞利商。链上最大特征向量按正弦取值。
-
-将六个二元位置指定为相位参照，若每位各有单位曝光，电荷为 $0,\ldots,6$，可见度因子最高为 $\cos(\pi/8)$。若位权为 $1,2,4,8,16,32$，可得 $\cos(\pi/65)$，总曝光为 $63$。将这些位权全数加倍，仍有六十四种不同电荷，却无相差一的电荷，故单位信号的可见度为零。若有 $k\ge1$ 个单位位置且在计算基中要求纯态有理射影振幅，最优值恰在 $k=1,2,4$ 可达。最优扇区模长满足 $a_1^2/a_0^2=2+2\cos(2\pi/(k+2))$。对有理振幅，此比值既有理又是代数整数，故须为整数。这给出上述三个 $k$；相应的扇区模方可取 $[1,1]$、$[1,2,1]$、$[1,3,4,3,1]$。最后一例在一位和三位扇区各放三个单位分量，在两位扇区放一个大小为二的分量。六位时整数振幅可逼近上确界。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401689017)
-
-<a id="mirror-arc-qomega-face-vertex-orientation"></a>
-
-**观察者若只记面内一个顶点，还要保存什么才能找回原面？** 在三级原胞中，[@thm-ou-octant-census-faces] 给出 $64$ 个面，[@thm-ou-octant-census-count] 和 [@thm-ou-octant-census-ray] 给出 $45$ 条不同的生成顶点射线。由 [@thm-ou-octant-census-primitive]，每个实际整数顶点坐标的任意公共自然因子都等于一。给编码者和读者预先指定同一根母轴。取与实际扇形剖分对应的整数三角网格，深度 $n$ 的三个重心坐标之和为 $q=2^n$。细分时，旧格点的图表坐标加倍，新格点的坐标取相邻两端旧坐标之和。实际射线保留原顶点，新射线取生产规则的整数边和。在正仿射截面中，边和射线穿过原边内部，三个这样的点连接后保留相同的邻接关系，故图表可用于定位实际射线。
-
-在任一子三角形中，沿选定轴恰有一个顶点的图表坐标异于另外两个。记录它的实际射线，再用一位记录它比另外两个高还是低。反读时，设顶点的选轴坐标为 $h$，较高记 $s=1$，较低记 $s=-1$。对边两个端点是第 $h-s$ 行中与该顶点相邻的两点，原面唯一。三级的两种符号分别覆盖 $36$ 和 $28$ 个面。$64>45$ 也说明只报告顶点不足以在所有面上无误解码。若还要求对母轴置换等变，选轴本身另有成本。中央地址 $333$ 的三个实际顶点是 $(2,3,3),(3,2,3),(3,3,2)$，坐标三循环保持该面并轮转三个顶点。只给一或两种观察者取向时，三循环在取向集上的作用必为恒等，无法等变地指定一个面内顶点。三种母轴取向足够，每次设定后只需逐面记录一位。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402085537)
-
-<a id="mirror-arc-qomega-leaf-holonomy-budget"></a>
-
-**根八分球的四分之一圈输运差，细分后还能读到多少？** 在[根胞两路实验](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-octant-sign-fringe)的实际边和剖分中，对每个叶胞 $f$ 比较一条短边直达和经另外两条短边绕行，二者端点相同。子胞沿自身短弧输运。所有叶胞取与根相同的定向。每次选路后沿同一条直达边作逆向参照输运，回到出发顶点。两种假说均沿相同连接路径作保向球面平行输运以衔接各出发标架，只测旋量。要求共边的两胞从公共边的同一顶点出发并各自返回。单位球面平行输运的相对转角等于叶胞立体角 $A_f$。取连续的自旋提升，所有相对旋子共轴。两个等先验假说分别在所有叶胞上都取直达或都取绕行，每叶只访问一次。若每组 $B$ 内相干，组间制备独立探针，组角为 $s_B=\sum_{f\in B} A_f$。赤道自旋态使两候选输出的重叠达到最小值 $\cos(s_B/2)$。允许最后联合测量，最优判对率为
-$$P=\frac{1+\sqrt{1-\prod_B\cos^2(s_B/2)}}2.$$
-单个探针相干走遍全体时 $\sum_f A_f=\pi/2$，故各深度均有 $P=(1+1/\sqrt2)/2$。在第三级每胞各制备一份，$P$ 降至约 $0.553913$。若四个生产子胞共用一个探针，$P$ 约为 $0.601030$，等于对第二级父胞逐个读出的结果。
-
-若每个探针最多串联两胞且容许任意转移，把面积最大的两胞配对，再依次配下去，得到 $P\approx0.576013$。这是因为这些组和按降序排列后，其每个前缀和都最大，而 $\log\cos(s/2)$ 为凹函数。若要求配对共边，可用 $(36,28)$ 两类三角形构成的二分图。每配一对 $f,g$，重叠对数减少 $-\log(1-\tan(A_f/2)\tan(A_g/2))$。区间计算配合整数最大权匹配的原始与对偶界，得到最优 $P\approx0.573135$，其中 $28$ 对共边，余下八胞各自读出。此处自由转移和共边转移是两种给定的探针访问条件。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402490541)
-
-<a id="mirror-arc-qomega-clifford-klein-descent"></a>
-
-**一条克莱因腰面能保留哪些双侧旋子门？** 将单位四元数写作 $q=z+w j$，取克利福德环面 $|z|=|w|$。右乘 $j$ 把 $(z,w)$ 送到 $(-w,z)$，两次作用给出对径变换。它在环面上自由交换两圆周的方向坐标。用 $\langle j\rangle$ 作商得到一条嵌入的平坦克莱因腰面，其定向双覆盖正是 $\mathbb{RP}^3$ 中的射影环面。这个四阶识别明确给出附加的喉道操作。对 §38.18 的门 $q\mapsto a q\bar b$，在右商空间 $S^3/D$ 上执行一步需要 $bD\bar b=D$。八个右旋子均将 $j$ 轴送到 $i$ 或 $k$ 轴，所以全部 $64$ 个一步门都改变固定的喉道轴。在定向双覆盖所在的射影三维空间中，$64$ 门仍两两可分。若把右侧的识别扩大到四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$，所有门都能在同一三维商空间中执行。此时八个右旋子只占两个陪集，$64$ 个地址给出 $16$ 个不同映射，每个映射有四个地址。原环面的像仍为嵌入的克莱因瓶，各门可将它送到另一条腰面。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402751414)
+- <a id="mirror-arc-qomega-leaf-holonomy-budget"></a>[叶面和乐的预算](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-leaf-holonomy-budget)
 
 <a id="mirror-arc-qomega-orientation-memory"></a>
 
@@ -550,7 +641,7 @@ $$P=\frac{1+\sqrt{1-\prod_B\cos^2(s_B/2)}}2.$$
 
 <a id="mirror-arc-qomega-bilateral-walsh-detector"></a>
 
-**八个对角地址占多大的球面积？** 取[坐标八分球的边和细分](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)。依照[§30.12 源码](https://github.com/the-omega-institute/trureturing-books/blob/cc3529b4ab1ab9f752613c68a7dc52d192a5fe3c/books/quantum-geometry/viz/quantum-prototile-chair44-klein-theta-sandbox/main.js#L206-L212)保持整数向量原长，仅把最后一个中心子胞的编号改为 $0$，逐层沿用其列顺序  $(a+b,b+c,c+a)$，角胞 $1,2,3$ 依次保留父顶点 $a,b,c$。每一深度对所有父胞沿用同一套到 $00,01,10,11$ 的双射，只有哪两个子胞的两位相同会影响异或。沿用[§38.18 的双侧卦址](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)作辅助标签，三层给出左右各三位的卦址 $\ell,r$。在八维观察寄存器上施加相对标签 $b=\ell\oplus r$ 的沃尔什相位门 $Z_b|x\rangle=(-1)^{b\cdot x}|x\rangle$。这是读卦址差的一个可交换观测模型。八个对角地址给出恒等门，其余七种差值各出现八次。依照[朝向记忆实验](#mirror-arc-qomega-orientation-memory)各胞访问一次，直达作用恒等，绕行作用为 $\exp(\pm i A_f Z_{b_f}/2)$，各符号独立且等概率。于是绕行在胞 $f$ 以 $\sin^2(A_f/2)$ 的概率触发 $Z_{b_f}$。全部门串接后一次读出，翻转标签的异或和为零的概率为 $w_0=\tfrac18\sum_k\prod_{f:\,k\cdot b_f=1}\cos A_f$。直达与绕行先验各半，从均匀叠加态作沃尔什测量可达最优正确率 $1-w_0/2$。取中央子胞为 $0$，三个角胞为 $1,2,3$。若每层把 $\{0,3\}$ 编为两位相等，八个对角胞面积和为 $0.286678$ 球面度；换作 $\{1,2\}$ 则为 $0.220840$ 球面度。两套编码的节点占比同为 $1/8$。串接后只测一次的正确率依次为 $0.504408299,0.504825329$。单独检测每个可见胞的翻转，则为 $0.504410882,0.504828833$。在能分别记录全部 $64$ 胞错误的参照实验中为 $0.505813143$。三层分别选等位对子，共有 $6^3=216$ 种，串接正确率介于 $0.504408299$ 和 $0.505533125$。若各块独立制备并分别读出，总正确率为 $1-\tfrac12\prod_B w_{0,B}$，其中 $w_{0,B}$ 是该块的零异或概率。一个块给出串接结果，细分独立读出块只会增加能识别的翻转集合。逐胞读时 $b_f=0$ 有 $w_{0,\{f\}}=1$，其余各有 $w_{0,\{f\}}=1-p_f$，其中 $p_f=\sin^2(A_f/2)$。故全部沃尔什分块的上界为 $1-\tfrac12\prod_{f:b_f\ne0}(1-p_f)$，由单胞分块达到。能够另测对角错误的全胞参照读数为 $1-\tfrac12\prod_f(1-p_f)$。串接读数漏掉对角事件及可见标签异或为零的翻转组合。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402631950)
+**八个对角地址占多大的球面积？** `MODEL` 取[坐标八分球的边和细分](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)。依照[§30.12 源码](https://github.com/the-omega-institute/trureturing-books/blob/cc3529b4ab1ab9f752613c68a7dc52d192a5fe3c/books/quantum-geometry/viz/quantum-prototile-chair44-klein-theta-sandbox/main.js#L206-L212)保持整数向量原长，仅把最后一个中心子胞的编号改为 $0$，逐层沿用其列顺序  $(a+b,b+c,c+a)$，角胞 $1,2,3$ 依次保留父顶点 $a,b,c$。每一深度对所有父胞沿用同一套到 $00,01,10,11$ 的双射，只有哪两个子胞的两位相同会影响异或。沿用[§38.18 的双侧卦址](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)作辅助标签，三层给出左右各三位的卦址 $\ell,r$。在八维观察寄存器上施加相对标签 $b=\ell\oplus r$ 的沃尔什相位门 $Z_b|x\rangle=(-1)^{b\cdot x}|x\rangle$。这是读卦址差的一个可交换观测模型。 `CERT` 八个对角地址给出恒等门，其余七种差值各出现八次。 `MODEL` 依照[朝向记忆实验](#mirror-arc-qomega-orientation-memory)各胞访问一次，直达作用恒等，绕行作用为 $\exp(\pm i A_f Z_{b_f}/2)$，各符号独立且等概率。 `ARGUED` 于是绕行在胞 $f$ 以 $\sin^2(A_f/2)$ 的概率触发 $Z_{b_f}$。全部门串接后一次读出，翻转标签的异或和为零的概率为 $w_0=\tfrac18\sum_k\prod_{f:\,k\cdot b_f=1}\cos A_f$。直达与绕行先验各半，从均匀叠加态作沃尔什测量可达最优正确率 $1-w_0/2$。 `MODEL` 取中央子胞为 $0$，三个角胞为 $1,2,3$。 `NUM` 若每层把 $\{0,3\}$ 编为两位相等，八个对角胞面积和为 $0.286678$ 球面度；换作 $\{1,2\}$ 则为 $0.220840$ 球面度。 `CERT` 两套编码的节点占比同为 $1/8$。 `NUM` 串接后只测一次的正确率依次为 $0.504408299,0.504825329$。单独检测每个可见胞的翻转，则为 $0.504410882,0.504828833$。在能分别记录全部 $64$ 胞错误的参照实验中为 $0.505813143$。 `CERT` 三层分别选等位对子，共有 $6^3=216$ 种。 `NUM` 逐一计算的串接正确率约介于 $0.504408299$ 和 $0.505533125$。 `ARGUED` 若各块独立制备并分别读出，总正确率为 $1-\tfrac12\prod_B w_{0,B}$，其中 $w_{0,B}$ 是该块的零异或概率。一个块给出串接结果，细分独立读出块只会增加能识别的翻转集合。逐胞读时 $b_f=0$ 有 $w_{0,\{f\}}=1$，其余各有 $w_{0,\{f\}}=1-p_f$，其中 $p_f=\sin^2(A_f/2)$。故全部沃尔什分块的上界为 $1-\tfrac12\prod_{f:b_f\ne0}(1-p_f)$，由单胞分块达到。能够另测对角错误的全胞参照读数为 $1-\tfrac12\prod_f(1-p_f)$。串接读数漏掉对角事件及可见标签异或为零的翻转组合。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402631950)
 
 <a id="mirror-arc-qomega-throat-walk-returns"></a>
 
@@ -580,19 +671,15 @@ $$P=\frac{1+\sqrt{1-\prod_B\cos^2(s_B/2)}}2.$$
 
 <a id="mirror-arc-qomega-clock-mean-detail"></a>
 
-**拼接两段有理圆弧后，一次平均丢了多少？** 取书中的展度 $1/3$ 与 $1/2$，两段各占半拍，其时间、空间读数为 $u=(4/5,3/5)$ 和 $v=(3/5,4/5)$。局部时长相加给出平均速率 $7/10$。要求一个母圆弧用同一有理参数表达它，会得到 $\nu^2=3/17$，无有理解。设 $m=(u+v)/2$，$d=(u-v)/2$。平均 $m=(7/10,7/10)$ 留下的平方预算为 $49/50$，次序差 $d=(1/10,-1/10)$ 带走 $1/50$。同时记录二者，$(m,d)=(7,7,1,-1)/10$ 的平方范数恰为 $1$，可由 $m\pm d$ 恢复两段。这里 $m\cdot d=0$。固定首坐标 $7/10$ 和欧氏单位范数，设另两个分量为 $a/(10c),b/(10c)$，其中 $c\ne0$，且 $\gcd(a,b,c)=1$。于是 $a^2+b^2=51c^2$。模 $3$ 得 $3\mid a,b$，代回并除以 $3$ 得 $3\mid c$，矛盾。一个分量也可补零，故上述四元向量恰达到最少三个横向分量。这些坐标记录带符号的均值和差值。对[分层时钟](#mirror-arc-qomega-scale-resolved-clock)的八个有序等时段，各取一个单位读数，逐次对半分块。二叉树的 $4+2+1$ 个内部节点给出七个向量差，连同根均值可恢复全部输入。同深度的角向四叉树有 $4^3=64$ 个面。对每个内部节点 $B$，令 $d_B$ 为其两个子块均值的半差，$|B|$ 为其包含的叶数。按各块占全帧的时间加权，$1=\|m_{\rm root}\|^2+\sum_{B\ {\rm internal}}(|B|/8)\|d_B\|^2$。这由每一对的平行四边形恒等式逐层相加得到。舍弃哪个差量，就舍弃它在和式中的那一项。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402953303)
-
-<a id="mirror-arc-qomega-second-cut-range"></a>
-
-**一次切割能约束第二次返回到什么程度？** 实环境的初态是单位向量 $e$。在卦限 $i$ 上两次使用同一个正交门 $U_i$，下述端点构造均有有理矩阵，中途保存环境，不作测量。置 $v_i=U_i e,\ w_i=U_i^2e$。给系统均匀初态，第一次读数表明所有非对角项保留一半，第二次返回原射线的概率为 $P_2=\|\sum_iw_i/8\|^2$。若还测知每个 $\langle e,v_i\rangle=3/4$，则 $\langle v_i,w_i\rangle=3/4$，由垂直于 $v_i$ 的分量得 $\langle e,w_i\rangle\ge1/8$，故 $P_2\ge1/64$。前述八维沃尔什向量取 $w_i=(3/2)v_i-e$ 达到下界，取 $w_i=e$ 达到 $1$。也可把同样的首步向量全部放在与 $e$ 垂直的子空间，再将第二步向量置于其正交补；选和为零的八个有理正则单形向量，便达到 $P_2=0$。相继作以 $e-v_i$ 和 $e-w_i$ 为法向的两次反射，（零法向量时取恒等操作），就能实现所需的同一个门 $U_i$。两个不同下界衡量了环境校准比单次系统密度多给出多少信息。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403578191)
+**拼接两段有理圆弧后，一次平均丢了多少？** `MODEL` 取书中的展度 $1/3$ 与 $1/2$，两段各占半拍，其时间、空间读数为 $u=(4/5,3/5)$ 和 $v=(3/5,4/5)$。 `ARGUED` 局部时长相加给出平均速率 $7/10$。要求一个母圆弧用同一有理参数表达它，会得到 $\nu^2=3/17$，无有理解。设 $m=(u+v)/2$，$d=(u-v)/2$。平均 $m=(7/10,7/10)$ 留下的平方预算为 $49/50$，次序差 $d=(1/10,-1/10)$ 带走 $1/50$。同时记录二者，$(m,d)=(7,7,1,-1)/10$ 的平方范数恰为 $1$，可由 $m\pm d$ 恢复两段。这里 $m\cdot d=0$。固定首坐标 $7/10$ 和欧氏单位范数，设另两个分量为 $a/(10c),b/(10c)$，其中 $c\ne0$，且 $\gcd(a,b,c)=1$。于是 $a^2+b^2=51c^2$。模 $3$ 得 $3\mid a,b$，代回并除以 $3$ 得 $3\mid c$，矛盾。一个分量也可补零，故上述四元向量恰达到最少三个横向分量。这些坐标记录带符号的均值和差值。对[分层时钟](#mirror-arc-qomega-scale-resolved-clock)的八个有序等时段，各取一个单位读数，逐次对半分块。二叉树的 $4+2+1$ 个内部节点给出七个向量差，连同根均值可恢复全部输入。同深度的角向四叉树有 $4^3=64$ 个面。对每个内部节点 $B$，令 $d_B$ 为其两个子块均值的半差，$|B|$ 为其包含的叶数。按各块占全帧的时间加权，$1=\|m_{\rm root}\|^2+\sum_{B\ {\rm internal}}(|B|/8)\|d_B\|^2$。这由每一对的平行四边形恒等式逐层相加得到。舍弃哪个差量，就舍弃它在和式中的那一项。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402953303)
 
 <a id="mirror-arc-qomega-native-second-cut"></a>
 
-**一拍与两拍在哪种读数上等价？** 把八个左卦 $a$ 与八个右卦 $b$ 一一配对，每个卦限控制 §38.18 的实际双侧门 $q\mapsto u_a q\bar u_b$。各正交系统标签共享同一相位约定，旋量提升取正实部。每次试验从环境 $q=1$ 出发。一拍指同一受控门作用一次。两拍之间系统与环境保持相干，末次读出系统时才对环境取迹。一次和两次作用的环境向量乘以 $4$ 后分别为 $(1+a\cdot b,a-b-a\times b)$ 和 $(1+a\cdot b,-a+b-a\times b)$，因为 $u_a^2=-\bar u_a$。任何双射都有 $\sum a=\sum b=0$，故两组环境向量的均值相等。对每个固定配对，以八个标签的等幅相干叠加为输入，只测返回初始系统射线与否，一拍与两拍的概率相同。两种拍数等先验时，单凭此读数的判别成功率为 $1/2$。共有 $8!=40320$ 种配对。逐项计算格拉姆矩阵，只有 $269$ 个配对的完整约化密度也相等。选取两组左右卦 $((--+),(-+-))$ 和 $((+++),(+--))$，第一次分别到达 $\mathbf k,\mathbf k$，第二次分别到达 $\mathbf j,-\mathbf j$。对含这两对地址的固定配对，只制备这两个标签的等幅叠加，以和差基读出，两种拍数各自的判准率都是 $1$，适用于任意拍数先验。将拍数换为固有时还须指定门所经过的路径与计时律。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403668716)
+**一拍与两拍在哪种读数上等价？** `MODEL` 把八个左卦 $a$ 与八个右卦 $b$ 一一配对，每个卦限控制 §38.18 的实际双侧门 $q\mapsto u_a q\bar u_b$。各正交系统标签共享同一相位约定，旋量提升取正实部。每次试验从环境 $q=1$ 出发。一拍指同一受控门作用一次。两拍之间系统与环境保持相干，末次读出系统时才对环境取迹。 `ARGUED` 一次和两次作用的环境向量乘以 $4$ 后分别为 $(1+a\cdot b,a-b-a\times b)$ 和 $(1+a\cdot b,-a+b-a\times b)$，因为 $u_a^2=-\bar u_a$。任何双射都有 $\sum a=\sum b=0$，故两组环境向量的均值相等。对每个固定配对，以八个标签的等幅相干叠加为输入，只测返回初始系统射线与否，一拍与两拍的概率相同。两种拍数等先验时，单凭此读数的判别成功率为 $1/2$。 `CERT` 共有 $8!=40320$ 种配对。逐项计算格拉姆矩阵，只有 $269$ 个配对的完整约化密度也相等。 `ARGUED` 选取两组左右卦 $((--+),(-+-))$ 和 $((+++),(+--))$，第一次分别到达 $\mathbf k,\mathbf k$，第二次分别到达 $\mathbf j,-\mathbf j$。对含这两对地址的固定配对，只制备这两个标签的等幅叠加，以和差基读出，两种拍数各自的判准率都是 $1$，适用于任意拍数先验。将拍数换为固有时还须指定门所经过的路径与计时律。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403668716)
 
 <a id="mirror-arc-qomega-native-orthogonal-lift"></a>
 
-**同一射影端点的直达与绕行。** 在单位四元数球面上，规定每对相继的带符号端点之间走短大圆弧，再投影到 $\mathbb{RP}^3$。两标签共用的直达门 $H_{(-,+,-),(+,-,-)}$ 给出 $1\to\mathbf j$。改用前述两个控制门，各执行两次，分别得到 $1\to\mathbf k\to\mathbf j$ 和 $1\to\mathbf k\to-\mathbf j$。各相邻端点正交，两种方案在两个标签上的终点都是 $[\mathbf j]$。直达的两个带符号末态为 $(\mathbf j,\mathbf j)$，绕行的为 $(\mathbf j,-\mathbf j)$；相干标签上的和差读数能确定所用方案。沿相同直达弧逆向闭合，两个绕行环分别提升至终点 $1$ 与 $-1$。用圆球的平行输运，并在第二个环终点施加对径映射的微分，初始切标架 $(\mathbf i,\mathbf j,\mathbf k)$ 在两个环上的像分别为 $(\mathbf i,-\mathbf k,\mathbf j)$ 和 $(-\mathbf i,-\mathbf k,-\mathbf j)$。沿 $\mathbf j$ 的陀螺读到同向，沿 $\mathbf i$ 的有向陀螺读到相反方向。直达长 $\pi/2$、绕行长 $\pi$；让它们同时到达还需规定速率。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403792459)
+**同一射影端点的直达与绕行。** `MODEL` 在单位四元数球面上，规定每对相继的带符号端点之间走短大圆弧，再投影到 $\mathbb{RP}^3$。两个标签在直达方案中共用门 $H_{(-,+,-),(+,-,-)}$。绕行方案在各自标签上把[两个控制门](#mirror-arc-qomega-native-second-cut)各执行两次。 `ARGUED` 直达路径为 $1\to\mathbf j$，两条绕行路径分别为 $1\to\mathbf k\to\mathbf j$ 和 $1\to\mathbf k\to-\mathbf j$。各相邻端点正交，两种方案在两个标签上的终点都是 $[\mathbf j]$。直达的两个带符号末态为 $(\mathbf j,\mathbf j)$，绕行的为 $(\mathbf j,-\mathbf j)$；相干标签上的和差读数能确定所用方案。沿相同直达弧逆向闭合，两个绕行环分别提升至终点 $1$ 与 $-1$。用圆球的平行输运，并在第二个环终点施加对径映射的微分，初始切标架 $(\mathbf i,\mathbf j,\mathbf k)$ 在两个环上的像分别为 $(\mathbf i,-\mathbf k,\mathbf j)$ 和 $(-\mathbf i,-\mathbf k,-\mathbf j)$。沿 $\mathbf j$ 的陀螺读到同向，沿 $\mathbf i$ 的有向陀螺读到相反方向。直达长 $\pi/2$、绕行长 $\pi$；让它们同时到达还需规定速率。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403792459)
 
 <a id="mirror-arc-qomega-orthogonal-clock-match"></a>
 
@@ -797,45 +884,21 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 `NUM` 前十万个零点给出的计算辨路率分别约为 $0.500000000131$ 和 $0.50000975134$。把切矢输运写成地址相位是本次实验指定的耦合。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400222711)
 
-<a id="mirror-arc-qomega-optimal-prime-launch-qubit"></a>
+<a id="mirror-arc-qomega-clifford-klein-descent"></a>
 
-**即使针对素数时钟重新选择记忆态，最困难的起步方向对还剩多少相干增益？** 沿用[三个两两可能混淆的方向](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-launch-rational-qubit)与等先验单次测量。对布洛赫球作去相干 $(x,y,z)\mapsto(rx,ry,z)$。置 $d_*(r)$ 为输出三个向量的最小两两距离在所有制备中的最大值。互为候选的三方向给出上界，按三个斜率比较结果编码即可在整张混淆图取得该三态性能。最优最坏成功率为 $P_*(r)=1/2+d_*(r)/4$。
+**一条克莱因腰面能保留哪些双侧旋子门？** `MODEL` 将单位四元数写作 $q=z+w j$，取克利福德环面 $|z|=|w|$。
 
-北极、赤道上一点与南极给出 $d_*(r)\ge\sqrt{1+r^2}$。将一个最优三态组按纵坐标排序。因横向输出距离至多 $2r$，两个相邻纵向间距都至少为 $h=\sqrt{1-3r^2}$。当 $0\le r\le1/2$，最外两态的纵坐标模至少为 $2h-1$，去相干前其横向半径至多为 $a=\sqrt{1-(2h-1)^2}=O(r)$。两个相邻纵向间距中有一个至多为 $1$，该对的输出距离至多为 $\sqrt{1+r^2(1+a)^2}$。夹逼给出 $P_*(r)=3/4+r^2/8+O(r^3)$。若按重数从共轭配对的零点纵坐标中独立均匀抽取两次，把底数二的相对相位加于第二槽，则经典 RH [@thm-ou-ch03-imported-rh] 给出 $r=(N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log2))^2$。定底数兰道公式给出 $(N(T)/T)^4(P_*(r)-3/4)$ 的极限为 $(\log2/(2\pi\sqrt2))^4/8$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400625570)
+`ARGUED` 右乘 $j$ 把 $(z,w)$ 送到 $(-w,z)$，两次作用给出对径变换。它在环面上自由交换两圆周的方向坐标。用 $\langle j\rangle$ 作商得到一条嵌入的平坦克莱因腰面，其定向双覆盖正是 $\mathbb{RP}^3$ 中的射影环面。这个四阶识别明确给出附加的喉道操作。对 §38.18 的门 $q\mapsto a q\bar b$，在右商空间 $S^3/D$ 上执行一步需要 $bD\bar b=D$。
 
-<a id="mirror-arc-qomega-exact-prime-launch-qubit"></a>
+`CERT` 八个右旋子均将 $j$ 轴送到 $i$ 或 $k$ 轴，所以全部 $64$ 个一步门都改变固定的喉道轴。在定向双覆盖所在的射影三维空间中，$64$ 门仍两两可分。
 
-**在强去相干区，[最优起步记忆](#mirror-arc-qomega-optimal-prime-launch-qubit)能否精确写出？** 令 $q=r^2$。在按纵坐标排序的三个输入态中，若中间纵坐标非负，就与最上方一态比较；否则就与最下方一态比较。记选中的外侧纵坐标模为 $z$，该对纵向距离至多 $z$，横向输出距离至多 $r(1+\sqrt{1-z^2})$。置 $u=\sqrt{1-z^2}$，任意三态的最小距离平方至多为 $1-u^2+q(1+u)^2$ 在 $0\le u\le1$ 上的最大值。对 $q\le1/2$，最大值为 $1/(1-q)$，在 $u=q/(1-q)$ 取得。用这一 $u$ 制备 $(-1,0,0)$ 与 $(u,0,\pm\sqrt{1-u^2})$ 三个布洛赫向量。前者和其余两态的输出距离平方均达上界，余下一对的距离平方为 $4(1-u^2)$，在 $q\le3/7$ 时也不低于上界。因此该区间的最优最坏成功率为 $P_*(r)=1/2+1/(4\sqrt{1-r^2})$。
+`MODEL` 若把右侧的识别扩大到四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$，所有门都能在同一三维商空间中执行。
 
-对上述独立取样的底数二零点时钟，前十万个正纵坐标给出计算值 $P_*\approx0.750001455767$。用经典 RH [@thm-ou-ch03-imported-rh] 及定底数兰道公式，在减去当次实际保留率对应的 $r^2/8$ 后，$(N(T)/T)^8(P_*(r)-3/4-r^2/8)$ 趋于 $3(\log2/(2\pi\sqrt2))^8/32$。此处二阶项使用有限截断的 $r$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7400625570)
+`CERT` 此时八个右旋子只占两个陪集，$64$ 个地址给出 $16$ 个不同映射，每个映射有四个地址。
 
-<a id="mirror-arc-qomega-prime-path-phase-bit"></a>
+`ARGUED` 原环面的像仍为嵌入的克莱因瓶，各门可将它送到另一条腰面。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402751414)
 
-**读回原胞奇偶性时，保存零点相位的哪一位最直接？** `MODEL` 在[单比特实验](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-parity-fixed-shot-minimax)的每份制备中，独立等概率抽取 $0<\gamma\le T$ 的一个正零点纵坐标，按重数计。在一臂施加参考相位 $\gamma\log p$，其中 $p$ 为固定素数。保向旋转读数取 $b=(1-\eta)/3$，允许前述掩码时取 $b=(1-\eta)/2$。
-
-`ARGUED` 给定该零点，端口符号的期望为 $\epsilon b\cos(\gamma\log p)$。只读端口时，可用目录的已知均值符号统一校正，单比特偏置为 $b|\mathbb E_T\cos(\gamma\log p)|$。若每份能额外读到余弦的符号，先乘入端口再丢去参考位，则同样只留下一个比特，其偏置为 $b\mathbb E_T|\cos(\gamma\log p)|$。
-
-`ARGUED` 用[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)和[附录 C.1](appendix-c.md) 在 $p$ 的 Landau 公式，第一种余弦均值渐近于 $-(\log p)/(\sqrt p\log T)$。对每个固定的 $p^k$ 用同一公式即得圆周均匀分布，第二种绝对均值趋于 $2/\pi$。对 $b>0$ 与固定误判上限 $0<\alpha<1/2$，因此第一种多数表决所需制备数渐近于 $[\Phi^{-1}(1-\alpha)]^2 p(\log T)^2/[b^2(\log p)^2]$，其中 $\Phi$ 为标准正态分布函数；第二种所需制备数有界。
-
-`CERT` 在前十万个正零点上，每个表值取半径 $3\cdot10^{-9}$ 的区间，设 $\eta=0,\ p=2$。用精确二项尾和的区间包络判定 $5\%$ 门槛，保向旋转在隐藏、保留符号时分别需 $7135,63$ 份，允许掩码时分别需 $3171,27$ 份。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401544880)
-
-<a id="mirror-arc-qomega-matched-filter-prime-bias"></a>
-
-**[内部参考滤波器](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-unknown-phase-pilot-threshold)的命中强度处处非负，其零点平均相对圆周均值偏向哪一侧？** `MODEL` 记 $m=M-1$，在目标地址本身代入滤波器，略去模为一的因子，得到 $P_{XY}(t)=\prod_j\prod_{d=1}^j(1-t^d)$，其中 $j$ 按重数取 $X,m-X,Y,m-Y$。
-
-`ARGUED` 未作共同测量缩放的强度为 $H=|P_{XY}|^2=h_0+\sum_{k\ge1}h_k(t^k+t^{-k})$，这里的和有限。圆周均匀平均为 $h_0$。取固定素数 $p$，用经典黎曼猜想的冻结定理 [@thm-ou-ch03-imported-rh] 给出 $t=p^{i\gamma}$，按重数平均正纵坐标 $0<\gamma\le T$。逐项对 $p^k$ 使用定底数兰道公式，则 $(N(T)/T)(\mathbb E_T H-h_0)$ 趋于 $-(\log p/\pi)\sum_{k\ge1}h_k p^{-k/2}$。去掉已知因子后，余下的符号可在 $\mathbb Q(\sqrt p)$ 中精确比较。
-
-`CERT` 将每个坐标与其关于 $m/2$ 的反射相认，再允许交换两轴。$M=27,p=2$ 的 $105$ 个地址类中，这个中心化极限有 $41$ 个为正、$64$ 个为负。$M=32,p=13$ 的 $136$ 类中有 $21$ 个为正、$115$ 个为负。
-
-`NUM` 取前十万个正零点，$27$ 阶网格上 $(0,0)$ 的 $\mathbb E_T H/h_0$ 约为 $0.72566$，$(2,10)$ 约为 $1.04931$。
-
-`ARGUED` 同一算术输入与同一种非负测量容许相反的中心化偏差。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401103902)
-
-<a id="mirror-arc-qomega-six-prime-frame-harmonics"></a>
-
-**若六个卦位直接接到六个素数寄存器，哪种路径相位能够保留？** 取 $P=\{2,3,5,7,11,13\}$，为六位地址 $a$ 指定无平方因子乘积 $m_a=\prod_j p_j^{a_j}$，在零点纵坐标 $\gamma$ 处作用为 $m_a^{i\gamma}$。信号的相位为 $s^{i\gamma}$，其中 $s>0$ 有理。将高度 $T$ 以下的共轭零点等概率配对，记 $C_T(x)=\mathbb E_T\cos(\gamma\log x)$。参照振幅为 $u_a$ 时，两个奇偶候选的密度差具有非对角块 $bK$ 及其伴随，其中 $K_{ab}=u_a\overline{u_b}C_T(m_a/(s m_b))$。故单次最佳成功率为 $(1+b\|K\|_1)/2$，$\|\cdot\|_1$ 为奇异值之和。由[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 和[附录 C.1](appendix-c.md) 的固定频率公式，极限只保留 $m_a=s m_b$ 的边。一个帧内素数有 $32$ 条互不相交的边，两个不同帧内素数之比有 $16$ 条。等幅占据一条边即得最优可见度因子 $1/2$。素数平方及帧外素数均无精确配对。作为对照，若把同六个素数用作[同一相位的整数位权](#mirror-arc-qomega-charge-ladder)，最长连续段为 $7,\ldots,34$，单位信号的最优因子是 $\cos(\pi/29)$。
-
-缺口仍有有限高度读数。对帧外素数 $\ell$，只有 $a=b$ 时频率或其倒数可为素数幂，故任何单位参照都有 $\|K\|_1\sim(\log\ell)/(\sqrt\ell\log T)$。若 $s=p^h$，其中 $p\in P,\ h\ge2$，首项按其余五位分块。除去公因子 $-(\log p)/(p^{h/2}\log T)$，每个有振幅的二阶块秩为一。写 $x=|u_0|^2,y=|u_1|^2$，其奇异值为 $\sqrt{(x+py)(x+y/p)}$，在 $x+y$ 固定时于 $x=y$ 最大。故相对于只占一个地址，首项最多放大 $(p+1)/(2\sqrt p)$ 倍，占据一对等幅地址就达到。在前十万个正零点及其共轭上，以该参照读取 $13^2$，可见度因子约为 $0.045714$，单槽参照约为 $0.023455$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401718717)
+- <a id="mirror-arc-qomega-optimal-prime-launch-qubit"></a><a id="mirror-arc-qomega-exact-prime-launch-qubit"></a><a id="mirror-arc-qomega-prime-path-phase-bit"></a><a id="mirror-arc-qomega-matched-filter-prime-bias"></a>[素数相位接收器与地址滤波](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-optimal-prime-launch-qubit)
 
 <a id="mirror-arc-qomega-rh-shared-orientation"></a>
 
@@ -889,69 +952,7 @@ $$
 
 六位寄存器因此有一种精确的算术实现。用六个素数的子集 $S$ 寻址基元 $b_S=\prod_{p\in S}\sqrt p$，保留 $64$ 个有理系数。乘法可逐项计算为 $b_Sb_T=(\prod_{p\in S\cap T}p)b_{S\triangle T}$。把六位地址拆成两个三位地址即可在八行八列中排布这些系数。若使用通常的矩阵乘法，任何保幺嵌入 $E\hookrightarrow M_d(\mathbb Q)$ 都将 $\mathbb Q^d$ 变为 $E$ 上的向量空间，故 $64\mid d$。域在自身上的乘法给出 $d=64$ 的可达表示。这样就能检验从六素数寄存器到原胞 $8\times8$ 密度算符的拟议对应保留了哪种运算。域次数描述射影转动的系数，带符号单位旋量的归一化另有平方根条件。
 
-<a id="mirror-arc-qomega-bell-return-field"></a>
-
-**一次贝尔返回测量能保留整个最短弧系数域吗？** `MODEL` 制备一对最大纠缠自旋。第一颗沿一个叶胞的最短弧边界绕行，另一颗作参照，最后投影回初始贝尔态。
-
-`ARGUED` 若 $U_f$ 是该面闭路的旋子，返回概率为 $\kappa_f=|\operatorname{tr}U_f/2|^2=\cos^2(\Omega_f/2)$，其中 $\Omega_f$ 为球面角盈。对整数顶点 $a,b,c$，置 $A=a\cdot a,B=b\cdot b,C=c\cdot c$，$D=\det[a,b,c]$，$X=\sqrt{ABC}+(a\cdot b)\sqrt C+(b\cdot c)\sqrt A+(c\cdot a)\sqrt B$。立体角公式给出 $\kappa_f=Y/(1+Y)$，其中 $Y=X^2/D^2$。第三层每个面的三个边点积均正，故 $Y$ 的根号展开具有正系数，含有生成[该面射影域](#mirror-arc-qomega-six-prime-transport-field)的三个平方类。改变其中任一生成元符号都会降低 $Y$，所有共轭值仍为非负平方，故也降低 $\kappa_f$。任取一组面并赋予严格正的有理采样概率，其平均返回概率生成各面射影域的合成域。
-
-`NUM` 对全部 $64$ 面等概率取样，该概率约为 $0.99981730880844$。`ARGUED` 单个精确值在 $\mathbb Q$ 上的次数为 $64$。
-
-`CERT` 最少三个面就能达到这个次数：按上游三角角支 $0,1,2$、中央支 $3$ 的顺序，$001,011,301$ 就是一组。一共有 $1080$ 组三面可以做到。有限次实验只给出对这一精确概率的估计。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399414202)
-
-<a id="mirror-arc-qomega-bell-field-twelve-faces"></a>
-
-**删掉哪些面会让平均返回概率的系数域变小？** `MODEL` 在[贝尔返回实验](#mirror-arc-qomega-bell-return-field)中，对保留的每个面赋予严格正的有理权重并令总和为一。
-
-`ARGUED` 一个根号符号变换固定平均概率，当且仅当它固定每个被保留的面域。
-
-`CERT` 逐一比较六个素数根号的 $63$ 种非恒等符号变换，单种变换最多固定 $52$ 个面；唯一达到上限的是仅翻转 $\sqrt{11}$。
-
-`ARGUED` 因此无论删去哪八个面，甚至任意删去十一个，剩余平均概率仍生成六素数域。
-
-`CERT` 真正能使域缩小的最少删法恰有一组十二面：按上游分支编号，删去全部 $3ij$、$i\ne j$（$i,j\in\{0,1,2,3\}$）。余下 $52$ 面的域为 $\mathbb Q(\sqrt2,\sqrt3,\sqrt5,\sqrt7,\sqrt{13})$，次数 $32$。若预先选面，只需选中特定三个面就可得到完整域；这里的 $53$ 是对任意保留集都有效的保证。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399414202)
-
-<a id="mirror-arc-qomega-bell-composed-monitoring"></a>
-
-**走完六十四个面，什么时候测量？** `MODEL` 对[短弧贝尔返回实验](#mirror-arc-qomega-bell-return-field)中的每个面，先从同一基点沿连接路径到达该面，再正向绕边一周，最后沿连接路径逆向输运回基点。
-
-`ARGUED` 每条闭路都绕同一基点法轴转过该面的球面面积 $\Omega_f$。各面铺满八分球，故 $\sum_f\Omega_f=\pi/2$。
-
-`MODEL` 制备一对最大纠缠自旋，让第一颗依次走完所有闭路，第二颗留作参照。
-
-`ARGUED` 仅在最后投影回初始贝尔态，成功率为 $\cos^2((\sum_f\Omega_f)/2)=1/2$。若每走完一面就作一次二元投影并要求每次都通过，成功率变为 $\prod_f\kappa_f\approx0.9883737138$，其中 $\kappa_f=\cos^2(\Omega_f/2)$。若同样逐面测量，但只保留最后一次的结果，则最终通过率为 $(1+\prod_f(2\kappa_f-1))/2\approx0.9884391838$。`NUM` 所列两个小数由两个有限乘积求得。
-
-`ARGUED` 原因是可达的两个正交贝尔态在每次未读测量后，以概率 $1-\kappa_f$ 交换占据。前一种事件要求全程通过，后一种还计入中途离开又返回的记录。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399682045)
-
-<a id="mirror-arc-qomega-blind-cut-inverse"></a>
-
-**切口在哪里、切得有多强，能用同一组终点读数反推吗？** `MODEL` 取总转角为 $\pi/2$ 的共轴贝尔输运。在 $m$ 个内点可分别开启未读测量，累积角 $0<t_1<\cdots<t_m<\pi/2$ 和每点可重复的去相干强度 $0<s_i\le1$ 都未知。开启时非对角元乘以 $1-s_i$，关闭时相干穿过。对开启点集 $T$，只记录终点返回概率 $P_T$，记 $Z_T=2P_T-1$。置 $x_i=\tan t_i$。
-
-`ARGUED` 只开一处给出 $G_i=Z_{\{i\}}=s_ix_i/(1+x_i^2)$。同时开启 $i<j$ 两处，利用完整投影与相干直通的概率混合可得 $H_{ij}=(G_i+G_j-Z_{\{i,j\}})/(G_iG_j)=x_i+1/x_j$，未知强度恰好约去。若 $m\ge4$，从 $H_{3m}-H_{2m}$ 得到 $x_3-x_2$，从 $H_{12}-H_{13}$ 得到 $1/x_2-1/x_3$。两者之比为 $x_2x_3$，于是两个有序正数都已确定。回代再得其余位置和 $s_i=G_i(x_i+1/x_i)$，合计只需 $m$ 次单点设置及 $m$ 次双点设置，每种设置的概率可用重复制备估计。
-
-`CERT` 三个内点时已经存在两组不同的有理切向坐标和强度，在全部八种终点设置下完全重合。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399847080)
-
-<a id="mirror-arc-qomega-partial-bell-order"></a>
-
-**绕同一根轴的三个闭路，交换前两圈能读出来吗？** `MODEL` 仍取有向面积为 $A,B,C$ 的三条共基点正向闭路，先制备前述返回实验中的贝尔对。每两圈之间在可达的两个贝尔态基底内作部分去相干：保持两个对角元，令非对角元乘以相同的 $r\in[0,1]$。最后投影回初态，记命中率为 $P$。
-
-`ARGUED` 在此二维子空间里，每一圈对应一个平面旋转，每次切割把横向分量压为原来的 $r$ 倍；相乘得
-
-$$
-P(A,B,C;r)-P(B,A,C;r)=\tfrac12r(1-r)\sin(A-B)\sin C.
-$$
-
-当 $r=0,1$ 时，两种次序的读数相同；在八分球网格的中间保留率下，只要 $A\ne B$ 就可辨。
-
-`MODEL` 用底数 $x>1$ 的黎曼零点相位作校准时，每次切割都从共轭配对的非平凡零点 $0<|\operatorname{Im}\rho|\le T$ 中按重数独立抽取两个相位，将相对相位施于第二个贝尔态，并丢弃抽样记录。各切割独立。
-
-`ARGUED` 本书的经典 RH [@thm-ou-ch03-imported-rh] 给出单位相位，故 $r=(N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log x))^2$。固定 $x=p$ 为素数时，定底数兰道公式表明两种次序的命中率之差乘以 $(N(T)/T)^2$ 后趋于 $(\log p)^2\sin(A-B)\sin C/(8\pi^2p)$。该算术系数依赖这里指定的独立抽样方式。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399682045)
-
-<a id="mirror-arc-qomega-hidden-station-order"></a>
-
-**如果连站点的先后也忘了，终点读数还保留什么？** `MODEL` 在[四分之一圈的贝尔实验](#mirror-arc-qomega-bell-composed-monitoring)中，给每个中途切割站保留一个可开关的标签。各站的损耗固定且严格为正。设第 $i$ 个标签处的累积转角为 $t_i\in(0,\pi/2)$，各角互异，置 $x_i=\tan t_i$。
-
-`ARGUED` 由单站与双站的终点概率算出的量满足 $H_{ij}=\min(x_i,x_j)+1/\max(x_i,x_j)$。从任一标签出发，向左或向右走远时，这个量各自严格减小。因此取其最小值就能找到一个端站，并列时两个都是端站。从选出的端站按 $H$ 递减排列其余标签，便得到沿途次序。设共有 $m\ge4$ 站，取齐 $m$ 个单站读数后，用至多 $2m-3$ 个双站设置排序。按新次序编号，端站与其余各站的配对已在手，再取 $(2,m),(3,m)$，即可恢复[各段转角和切割强度](#mirror-arc-qomega-blind-cut-inverse)。把所有 $t_i$ 同时换成 $\pi/2-t_i$ 则留下相同的单站读数，且每条混合差分中的相邻配对乘积只会倒序。故就算逐一查询所有开关组合，仍保留整条路线反向的自由。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399968570)
+- <a id="mirror-arc-qomega-bell-return-field"></a><a id="mirror-arc-qomega-bell-field-twelve-faces"></a><a id="mirror-arc-qomega-bell-composed-monitoring"></a><a id="mirror-arc-qomega-blind-cut-inverse"></a><a id="mirror-arc-qomega-partial-bell-order"></a><a id="mirror-arc-qomega-hidden-station-order"></a>[贝尔态的回返与连续观测](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bell-return-field)
 
 <a id="mirror-arc-qomega-bilateral-register"></a>
 

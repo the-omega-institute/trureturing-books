@@ -535,6 +535,58 @@ C\sqrt{\log((2+GS)/q)/n},
 $$
 where $n$ is the number of shots in the same batch. The sum uses $\sum_{j\ge1}2^{-j}\sqrt{A+j}=O(\sqrt A)$, and continuity extends the bound to $I$. The empirical maximizer's population deficit is at most twice that uniform bound. Thus $n$ of order $\kappa_*^{-2}\log((2+GS)/q)$ localizes $D$ within $c_b/G$. For the second batch, opposite references at one fixed ordinate still cancel the local offset and recover the angle without its unknown contrast. The same shot order and calibrated lower bound apply.
 
+### Clock orientation from two lags and two gains {#ou-lagged-clock-direction-and-erasure}
+
+The [calibrated frequency window](ch03-s04-s11-composable-smoothing-windows.md) has positive variance at its cancellation center at unit gain. Use the same window to measure correlations between zero labels at different lags.
+
+`ARGUED` If the zero label retains only partial memory between comparisons, can the observer tell whether a single relaxation rate accounts for its reading? Assume the label is stationary under the chosen Poisson law $\mu$ and evolves by a strongly continuous reversible continuous-time Markov semigroup $P_t$. Gate words and phase outcomes for the two comparisons are prepared independently conditional on their respective labels. Fix the gain and center and put $f(\gamma)=D(h\gamma)-\Delta_u(h)$ and $V=\mathbb E_\mu f^2>0$. Comparisons separated by time $t$ give normalized covariance $R(t)=\langle f,P_tf\rangle_\mu/V$. At unit gain at the cancellation center above, $V>0.45$.
+
+Comparing a delay with twice that delay measures the error of a proportional-decay prediction for the observed quantity. Reversibility gives $P_t^*=P_t$, hence
+
+$$
+R(2t)-R(t)^2=\frac{\|P_tf-R(t)f\|_{L^2(\mu)}^2}{V}\ge0 .
+$$
+
+For example, a difference at most $\epsilon^2$ bounds the relative root-mean-square error after one delay of the prediction $R(t)f$ by $\epsilon$. Equality at a single $t>0$ implies that some $\lambda\ge0$ satisfies $P_sf=e^{-\lambda s}f$ for every $s\ge0$. Indeed the spectral representation writes the reversible semigroup as $e^{-sL}$ for a nonnegative generator. The squared discrepancy is the variance of $e^{-t\lambda}$ under the normalized spectral measure of $f$. The exponential is strictly monotone on $[0,\infty)$, so zero variance concentrates that measure at one rate. Conversely a single rate gives equality at every delay. The test determines the decay of the gate contrast. Other observables of the same label process can have different rates.
+
+`ARGUED` Keeping the label marginal stationary while allowing oriented transport can reverse the sign of the doubled-delay test. Select the first three zero pairs and thin the chosen Poisson weights to make the pairs equiprobable. For each pair take its acceptance probability to be the smallest of the three original pair weights divided by its own weight, rejecting all other labels. Use $h=1$. Interval evaluation gives $D(\gamma_1)>0$, $D(\gamma_2)>1$ and $D(\gamma_3)<0$. The centered observable $f$ has positive variance.
+
+Drive the labels around the fixed cycle $\gamma_1\to\gamma_2\to\gamma_3\to\gamma_1$ at Poisson times of rate $\lambda>0$. The sign within a pair may be sampled independently and fairly because $D$ is even. The uniform marginal stays stationary. The cyclic shift has two nonconstant eigenvalues $e^{\pm2\pi i/3}$. Its continuous-time transport $P_t$ acts on the real mean-zero plane as a contraction times a rotation. Every nonzero real $f$ on this plane has normalized correlation
+
+$$
+R(t)=e^{-3\lambda t/2}\cos(\sqrt3\lambda t/2),\qquad
+R(2t)-R(t)^2=-e^{-3\lambda t}\sin^2(\sqrt3\lambda t/2).
+$$
+
+A negative doubled-delay difference therefore rules out the preceding stationary reversible preparation. Conversely, using equality to infer single-rate relaxation also requires knowing that transport is reversible within that argument. For example, at $\sqrt3\lambda t/2=2\pi$ this oriented clock gives exact equality while its oscillation is visible at other delays. The clocks can use the same single-label marginal and observable.
+
+`ARGUED` Autocorrelations at a single gain cannot distinguish the clockwise and counterclockwise three-label cycles, even at all delays. Two phase gains suffice to read their orientation. In the same uniform three-label preparation let $i$ denote the index of a zero pair. Take $v_0(i)=1$, $v_1(i)=D(\gamma_i)$ and $v_2(i)=D(\gamma_i/2)$. Set $V_{ij}=v_j(i)$, with rows in order of increasing positive ordinate and columns in the order of these three functions. For a delay $\tau$, use independent readout noise at the two times of one trial and collect the cross means $M_{ab}=\mathbb E[v_a(I_0)v_b(I_\tau)]$. The entries involving the constant can be filled from single-time means. If $P_\tau$ has initial states as rows and final states as columns, then
+
+$$
+M=V^{\mathsf T}P_\tau V/3,\qquad P_\tau=3V^{-\mathsf T}MV^{-1}.
+$$
+
+`CERT` Evaluating the first three positive ordinates gives $0.5648<\det V<0.5649$, so the formula recovers every transition probability. Two nonconstant settings are necessary in the worst case for this measurement model. For any real observable $v$, the scalar $v^{\mathsf T}P_\tau v$ is invariant under transposing $P_\tau$. The opposite cycles above therefore have the same single-gain autocorrelation at every delay.
+
+For the forward cycle of rate $\lambda$, the directed contrast between distinct settings is
+
+$$
+M_{12}-M_{21}
+=\frac{2\det V}{3\sqrt3}\,e^{-3\lambda\tau/2}\sin(\sqrt3\lambda\tau/2).
+$$
+
+A single forward shift gives cross contrast $\det V/3$. Exponentiating the shift on the centered plane gives the displayed expression. The reverse cycle changes its sign, and the absolute initial slope is $\lambda\det V/3$. At integer multiples of a half turn the contrast for that particular delay vanishes. Here the settings span the three-label state space, so the reconstructed $P_\tau$ identifies the transitions at that delay. Testing reversibility of the full continuous semigroup requires sufficient delay data or its short-time generator. When the instrument discards the delay, continuous phase readings can sometimes retain directional information.
+
+**A finite example with erased gate labels and lag (`MODEL / CERT`).** Take the larger mirror transport angle $J=2\arctan(21/220)$ of the [equal-length waist routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport), traversed at the same constant speed. The critical-line theorem [@thm-ou-ch03-imported-rh] supplies the real part $1/2$. An independent [certificate isolating and indexing the zeros](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265325656) places the first three positive ordinates in boxes of half-width $3\cdot10^{-9}$ about $14.134725142,21.022039639,25.010857580$. Weight the nine ordered gaps $d=\gamma_j-\gamma_i$ by $4/(4+d^2)$ and normalize to a law $p$. The gap $C=\gamma_3-\gamma_2$ has mass greater than $0.05545$. In the diagonal coupling of $p$ with itself, move mass $1/20$ from each of $(-C,-C),(0,0),(C,C)$ to $(0,-C),(C,0),(-C,C)$, respectively. Both marginals remain $p$. Map the pairs to $J(d_1-d_2)/100$ to obtain frequencies $f=(0,a,-2a)$ with $a=JC/100$ and probabilities $\mu=(17,2,1)/20$.
+
+Assign the one-turn route a stationary three-state continuous-time Markov clock $Q$. Its off-diagonal flows $20\mu_iQ_{ij}$ have rows $(0,w+1/2,0),(w-1/2,0,1),(1,0,0)$, with $w=1067/722$ and generator row sums zero. Assign the two-turn route its time reversal $R=\operatorname{diag}(\mu)^{-1}Q^{\mathsf T}\operatorname{diag}(\mu)$. Choose clock units so the sampling band fits within the common traversal time. Put $t_*=19\pi/(2\sqrt5)$ and sample the lags $t_*\pm1/2$ with probabilities proportional to $e^{\pm10/19}$, independently of the clock path and initial phase, using the same law for both routes. The averaged joint table of ordered endpoint labels agrees. For every real $k$, the scalar characteristic function of the integrated phase, $\mu e^{t(Q+ik\operatorname{diag}f)}\mathbf1$, also agrees upon replacing $Q$ by $R$.
+
+Assume the calibrated transported frames have a common unit memory axis $m$ and complementary orthonormal pair $u,v$. The pointer $(m+u\cos\psi+v\sin\psi)/\sqrt2$ has the same memory projection $m/\sqrt2$ on both routes. The initial phase is uniform and independent of the clock path, and the phase advances by the time integral of the frequency. At each epoch in state $r$, read $\sin\psi,\sin(\psi+J+4f_r)$ simultaneously and sort the two amplitudes as $L\le U$, keeping epoch order and discarding the realized lag. The coupling, clock assignment, frames and gate calibration are instrument assumptions.
+
+Put $M=(U+L)/2,D=(U-L)/2,b_r=J/2+2f_r$. Score zero if either epoch has $|M|>3/4$. Otherwise choose $r$ minimizing $|D^2-\sin^2 b_r(1-M^2/\cos^2 b_r)|$ and compute the folded phase $x=\arcsin(M/\cos b_r)$. Score $\max(0,\min(1,5-10|x_0|))\cos(20(x_T-x_0))$ for the ordered decoded labels $0,2$, and zero otherwise. Clean gates satisfy $M=\cos b_r\sin(\psi+b_r)$ and $D=\sin b_r|\cos(\psi+b_r)|$. The state curves remain separable within the accepted region for amplitude errors at most $10^{-4}$ per reading.
+
+On the initial phase region with nonzero score, folding can only change the sign of the integrated phase displacement with its endpoint offset, preserving its cosine. Rational bounds on the matrix exponential and on the folded-phase errors give an expectation gap greater than $0.001$ in favor of the one-turn route, hence a total variation distance greater than $0.0005$. This holds for every common lag distribution on $[t_*-1/2,t_*+1/2]$ and for bounded amplitude errors that may depend arbitrarily on path, initial phase and lag. The score measures a phase harmonic conditioned on both endpoint labels. [Finite gap coupling, folded readout and error certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335355653)
+
 ### Can reversing the comparison remove a shared phase bias? {#ou-forward-clock-binary-phase-order-reversal}
 
 `MODEL / ARGUED`. Suppose the instrument can reverse the order of the same route comparison. With order $j=\pm1$, its binary success probability is $a_j(\gamma)+\kappa_j(\gamma)\sin(j\gamma D+b(\gamma)-\phi)$. The bias $b(\gamma)$ may depend on the route pair and positive ordinate and is shared by its two orders. The offset and contrast may differ by order, with $\kappa_j(\gamma)\ge\kappa_*>0$. The preceding optimal shot order still holds in this model.
