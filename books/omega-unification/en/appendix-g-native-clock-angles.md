@@ -258,6 +258,12 @@ In table order each equality fixes a new edge. Passing all comparisons forces th
 
 A different instrument assigns a time $w_g$ to each address independently of the register. Passing all the route comparisons requires $w_g=c+\phi(T_gx)-\phi(x)$. Each $T_g$ permutes a finite set. Summing around one full cycle of that permutation gives $w_g=c$. The converse follows immediately, so all sixty-four addresses must take equal time for this instrument. Restricted to its $64$-dimensional parameter space the comparisons have a one-dimensional nullspace. A basis of $63$ independent comparisons can therefore be selected. The counts depend on which variables the clock actually registers.
 
+<a id="ou-native-residue-counter"></a>
+
+**How much observation is needed to generate the sixteen multipliers $5^i$ modulo $64$ using the gates of §38.18?** Keep the raw integer divisibility guard on quaternions and identify opposite signs. The shells of squared norm $1,2,3$ contain $4,12,16$ projective states respectively. Use squared norm $3$, the smallest shell that can hold all sixteen settings. Exactly $32$ of the $64$ gates act on every state of the shell. For each of the $496$ pairs of legal gates, their largest common orbit contains at most $12$ states. **MODEL / ARGUED**
+
+Give the controller three fixed trigram fidelity probes, each with ideal reading $1/12$ or $3/4$. A choice among three gates based only on the current readings visits all sixteen states and returns to the start. For a selector using only current readings, every pair of fixed trigram probes falls short of a full sixteen-state cycle. It repeats reliably at absolute error strictly below $1/3$ in each reading. At the threshold both values admit the report $5/12$, which can force the controller to choose the same gate throughout. Recovering an unknown phase at a single instant takes six fixed trigram probes. Four consecutive readings of the three steering probes also suffice on this cycle. Traversing a complete period evaluates the uniform arithmetic average over the sixteen multipliers. Independent draws for successive preparations require randomization. **MODEL / ARGUED** [Three-gate selector, exhaustive two-probe check and phase decoding](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7420044258)
+
 ## Native address phases, labels and closed-path calibration
 
 <a id="native-clock-native-address-flat-phase-characters"></a>
