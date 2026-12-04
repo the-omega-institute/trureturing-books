@@ -113,6 +113,12 @@ $$
 
 令 $J(t)$ 为通过这一有理比较的最大 $r$，无解时取零。有限枚举即可计算它。由 [@conj-riemann-hypothesis] 和 §22.4 的 Robin 蕴含，本书所钉声明给出每个 $t$ 都有 $J(t)=0$。反向的判据还能读出指数。若 RH 失败，记 $\Theta$ 为非平凡零点实部的上确界，则 $\limsup_{t\to\infty}\ln(1+J(t))/\ln t=\Theta$。因此逐层等待 $J(t)\ge\lceil\sqrt t\rceil$ 的验证器恰在 RH 失败时停机。下界把 Robin 强振荡整数 $n$ 放在 $j=\lceil\log_{64}n\rceil$，再用 $r=\lfloor j^u\rfloor$ 帧容纳前缀。每个固定 $0<u<\Theta$ 都使新增标尺最终小于无穷多个这类整数的超额。上界来自约数比的单侧估计。这一指数衡量一个公共因子所能覆盖的最大前缀深度。[完整推导及第三层穷举](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7406972458)
 
+**追加同一串零门，何时能让整层通过检验？（手工推导）** 设原始深度 $s\ge3$，始址 $q$ 遍历 $[64^s,2\cdot64^s)$ 内的整数。先追加 $t-s$ 个零门（$t\ge s$），再在所有 $q$ 和所有额外零帧数 $k\ge0$ 中取最小余量 $B(s,t)$。只须先求一个有理极值 $M_s=2\max D(m)$，其中 $m$ 遍历小于 $2\cdot64^s$ 的正奇数。每个这样的 $m$ 恰有一个二的幂倍数落在始址层内，而 $2D(m)$ 是该射线上约数比的极限。因此 $0\le B(s,t)-[C\ln(t\ln64)-M_s]\ll\ln(t+2)/t$。从达到最大值的奇部出发，再添 $\lceil2\log_{64}(t+1)\rceil$ 帧，就足以给出这里的另一侧估计。特别地，当 $s\to\infty$ 时，$B(s,t)=C\ln(t/s)+o(1)$ 对所有 $t\ge s$ 一致。
+
+令 $Z(s)$ 为使每个始址及其全部后继都严格为正所需的最少附加零帧数。取 $\exp(M_s/C)/\ln64$ 的有理上端 $U_s$，包围宽度小于 $1/4$，则 $\widehat Z(s)=\max(0,\lfloor U_s\rfloor+1-s)$ 是可计算的安全帧数，超出 $Z(s)$ 至多 $O(\ln(s+2))$。在第 $3$ 至第 $13$ 层，该上界给一帧；第 $14$ 至第 $64$ 层给零帧。§22.4 的逐段证书在整个有限范围给出 $Z(s)=0$。书中所钉 RH 声明和 Robin 蕴含给所有 $s\ge3$ 同一零值。在反向判据中，若 RH 失败，则 $\limsup_s\ln(1+Z(s))/\ln s=\Theta$，与上文公共因子覆盖前缀的指数相同。[统一误差、奇部计算与零点指数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408413398)
+
+还可以看出 $\widehat Z(s)$ 为何在 RH 正分支最终总会给零。置 $Y=s\ln64$，令 $n_s$ 为不超过 $e^Y$ 的最后一个巨大丰数。量 $\sqrt{Y}[B(s,t)-C\ln(t/s)]$ 与 $\sqrt{\ln n_s}\,R(n_s)$ 之差为 $O(\ln Y/\sqrt Y)$，对所有 $t\ge s$ 一致。巨大丰数之间的对数间距为 $O(\ln Y)$，而它们的定义把这段间距内约数比的增量限制为 $O(\ln Y/Y)$。由 Ramanujan–Musin 的界，对每个充分大的起点层及任意 $t\ge s$，共同最小余量都在 $C\ln(t/s)+1.393/\sqrt Y$ 与 $C\ln(t/s)+1.558/\sqrt Y$ 之间。因此仅用奇部的安全截止也终会返回零。[二阶比较、常数与文献](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408557358)固定任意共同零尾长度序列 $t_s-s\ge0$，上述归一化余量的聚点填满一个区间。正分支中，沿无穷多个起点深度可逼近左端 $e^\gamma[2(\sqrt2-1)-(2+\gamma-\ln(4\pi))]\approx1.3932$。右端是否达到约 $1.5578$ 的理论上界仍待确定。若判据失败，Robin 的约数和振荡与 Nicolas 的素数连乘欧拉函数振荡分别给出无界的下、上子列，相邻层的差趋于零使每个实数都成为聚点。 [两支的端点推导与原始文献](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408707623)
+
 **一次方向测量怎样计数？** 若读到深度 $t$ 的胞 $w$，记其八分体面积占比为 $a_w$。当且仅当其地址通过 $D(n)>b_t$ 时读出 $1/a_w$，其余读出零。最大混合态以概率 $a_w$ 命中该胞，故条件于八分体的期望恰等于通过的地址数 $K_t$。令 $N_t$ 为本层严格负原始地址数，$S_t$ 为本层零门射线上存在非正余量的起点数，则 $K_t\le N_t\le S_t$。若 RH 失败，三者有同一增长指数。对 $V_t=K_t,N_t,S_t$ 都有
 $$
 \limsup_{t\to\infty}\frac{\ln(1+\ln(1+V_t))}{\ln t}=\frac{1+\Theta}{2}.

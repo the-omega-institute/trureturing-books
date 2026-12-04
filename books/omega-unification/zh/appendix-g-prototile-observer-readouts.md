@@ -40,6 +40,30 @@ $$
 
 以所有有理输入上的保真度绝对误差上确界评价单个固定指令串，最小值为 $1/4$。输入 $1$ 的输出是 Hurwitz 单位，保真度只有 $0,1/4,1$。仅作左乘或右乘且乘子的实部为 $\pm1/2$ 时，每个输入都达到 $1/4$。若两因子的实部分别是 $\alpha,\beta$，在实单位球上有向重叠度的值域以 $\alpha\beta$ 为中心、半宽为 $\sqrt{(1-\alpha^2)(1-\beta^2)}$。两个因子都非中心时区间包含零，由有理射线稠密性，误差上确界为 $1/2$。达到最优的 $32$ 个带号算符均恰需两条指令；按整体正负认同后剩 $16$ 个。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407651273)
 
+<a id="mirror-arc-qomega-real-clock-twist"></a>
+
+**所有两两读数相同，实射影时钟能否暗藏两圈才复位的符号？** `MODEL / CERT` 对[六十五态时钟](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-clock-fidelity-compression)，另取 $b_j\in\{1,-1\}^{65}$，前 $j$ 项为负，其余为正，$0\le j<65$。内积为 $65-2|j-k|$。取单位代表 $(-1)^jb_j/\sqrt{65}$，其循环 Gram 第一行是 $(-1)^{\min(\ell,65-\ell)}g_\ell$。两两保真度与矩形窗完全一致。把末坐标移到首坐标时变号的移位 $S$ 给出 $S^{65}=-I,\ S^{130}=I$。选择相邻内积为正的提升时，这条射影路径一圈回到负向量，两圈才复位。对态 $0,22,43$ 读巴格曼乘积，两钟分别给出 $+10143/274625$ 与 $-10143/274625$。
+
+在具有 $65$ 周期的实循环 Gram 约定下，这两种第一行给出完整分类。写 $a_\ell=65g_\ell$，未知量是各滞后的符号。对 $1\le j\le27$，若三态 $(0,1,j+1)$ 的符号乘积为负，代入其三阶主子式就得负数。故前 $28$ 个滞后的符号由第一个决定，仅余 $32$ 种候选。对放大 $65$ 倍的整数矩阵，全部候选的行列式之积模 $101$ 为 $86$，故均非奇异。逐个检验顺序主子式，恰有上述两种为正定。这个分类要求实数和循环协变；[六十五态保真度压缩实验](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-clock-fidelity-compression)用复相位将秩降至至多 $64$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407244638)
+
+<a id="mirror-arc-qomega-three-clock-readout"></a>
+
+在上节两种有理时钟模型中，任选两个时刻，保真度读数都相同。若观察者能同时保存三份按指定时刻制备的时钟态，分辨翻面就有了一个直接测法。将控制位置于正叠加态，按控制位循环置换三份寄存器，再沿 $X$ 轴读控制位。对于三个纯态投影 $P_i,P_j,P_k$，读到正号的概率为 $(1+\operatorname{Re}\operatorname{Tr}(P_iP_jP_k))/2$，因为循环置换对乘积态的期望值正好将三个投影首尾相接取迹。
+
+把三个时刻在 $65$ 拍圆周上依次排开，记三个正间隔为 $a,b,c$。当且仅当三个间隔都不超过 $32$ 拍时，两种模型给出相反的三点积符号。此时正号概率之差的绝对值是 $(65-2a)(65-2b)(65-2c)/65^3$。将最长间隔的一拍移给最短间隔，只要二者原来至少相差两拍，乘积就严格上升。于是最灵敏的位置恰是按 $21,22,22$ 拍间隔分布的 $65$ 组。例如选 $0,22,43$，矩形窗口和翻面时钟的正号概率依次为 $142384/274625$ 和 $132241/274625$。这里优化的是上述循环置换测量可选的三个时刻。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407340830)
+
+<a id="mirror-arc-qomega-half-catalyst"></a>
+
+令 $J$ 为有理矩阵，$A=I+J$，$J^\top=-J,\ J^2=-I$。扩充一个二态观察者，允许它与数据共同执行有理正交操作。取 $W=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ 和 $U=(W\otimes A)/2$。这里把允许操作从数据上的原生门扩展到联合有理正交门。设 $T=A/\sqrt2$，则每一次使用都有 $U=(W/\sqrt2)\otimes T$，因而所有输入数据都经历 $\rho\mapsto A\rho A^\top/2$，任一纯有理输入与其输出的保真度均为 $1/2$。两因子的列互相正交、模方都是 $2$，于是 $U$ 正交且 $U^2=I\otimes J$。初始记忆 $[1:0]$ 第一拍到 $[1:1]$，第二拍回到 $[1:0]$，数据恰好转过一次正交。若每个输入 $x$ 在同一纯有理记忆射线 $[a]$ 上操作后都要求还回 $[a]$ 且与数据分离，则 $U(a\otimes x)=a\otimes Bx$。取 $a$ 的任一非零有理坐标，从对应输出块除以该坐标就得到有理线性 $B$。联合保范时两端的 $\|a\|^2$ 抵消，$B$ 保范，故有理数据的保真度是有理平方，无法恒为 $1/2$。
+
+若初始记忆是混态，可每拍原样返还。固定上述操作，在实对称有理密度矩阵中，恰是 $D_t=(I+tW)/2,\ t\in\mathbb Q,\ 2t^2\le1$ 满足这个条件。具体地，设 $D=\left(\begin{smallmatrix}p&q\\q&1-p\end{smallmatrix}\right)$。记忆复原等价于与 $W$ 对易，因此 $2p-1=2q=t$。此时 $\det D=(1-2t^2)/4$，给出所列正性范围。故每一次都有 $U(D_t\otimes\rho)U^\top=D_t\otimes A\rho A^\top/2$。记忆的线性熵为 $1/2-t^2$。若 $t=a/b$ 是最简分数，$b^2-2a^2$ 是正整数，所以线性熵至少为 $1/(2b^2)$。佩尔方程 $b^2-2a^2=1$ 在 $t=2/3,12/17,70/99,\ldots$ 上取等，给出可复用记忆的算术精度成本。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407695893)
+
+<a id="mirror-arc-qomega-diagonal-observer-floor"></a>
+
+若记忆只保存经典概率，增加位置能否让它以更高纯度反复执行同一半步？设记忆在固定位置基中为 $D=\operatorname{diag}(p_1,\dots,p_k)$，各 $p_i$ 为有理数。要求对任意数据 $\rho$，有理正交联合操作都将 $D\otimes\rho$ 送到 $D\otimes A\rho A^\top/2$，其中 $A=I+J$。恰当且充分的条件是每个正概率值都出现偶数次。
+
+输入最大混合数据可知，联合操作与 $D\otimes I$ 对易，因此保留每个正概率 $p$ 的坐标子空间 $E_p$ 与数据构成的子空间。接着输入坐标射线 $e$，比较变换前后的支撑。在 $E_p\otimes\mathbb Re$ 上，联合算符只能取 $h\otimes e\mapsto Ch\otimes Ae$，其中 $C$ 是有理方阵，因为输出与 $Ae$ 均有有理坐标。保范要求 $2C^\top C=I_m,\ m=\dim E_p$，故 $(\det C)^2=2^{-m}$ 的 $2$ 进赋值强制 $m$ 为偶数。反向构造将同概率位置两两配对，每一对采用上一节的联合算符，零概率部分可取恒等。于是 $p_{\max}\le1/2$，线性熵 $1-\operatorname{Tr}D^2\ge1/2$，等权的两个位置达到下界。容许位置相干后，上节的有理二态记忆 $D_{2/3}$ 只需 $1/18$ 的线性熵就能逐拍复原。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407813694)
+
 ## 连续测量与未读取的结果
 
 <a id="mirror-arc-qomega-simultaneous-cuts"></a>
@@ -151,6 +175,18 @@ $$
 `ARGUED` 三次调用足够。从标量坐标 $1$ 出发，先施 $H$ 两次，再施已知门 $M_{\mathbf i,\mathbf i}(q)=\mathbf i q\bar{\mathbf i}$，最后再施 $H$。两侧旋量均有三次方 $-1$，故 $H^3=I$，前两次合成 $H^\top$。终态为 $(HM_{\mathbf i,\mathbf i}H^\top)(1)$。两条转后坐标轴相同时终态在 $[1]$，相异时在 $[\mathbf i]$。测坐标即可逐地址确定奇偶，因此在这个单寄存器可逆模型中，最少调用次数恰为三。
 
 `CERT` 逐一生成 $64$ 个 $4\times4$ 有理门矩阵。对每组 $32$ 个矩阵，把归一化向量 $\operatorname{vec}(H)/2$ 的外积取平均，均得 $I_{16}/16$。再逐个作用上述三次调用，全部 $32$ 个偶地址到达 $[1]$，全部 $32$ 个奇地址到达 $[\mathbf i]$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405472241)
+
+<a id="mirror-arc-qomega-ordered-octant-chirality"></a>
+
+**看不到绝对方位时，观察者怎样认出八分球三顶点的取向？** 在三个带顺序的位置各制备一份量子比特，将两种等先验的三元组编码为布洛赫方向 $(e_1,e_2,\pm e_3)$。三份态共用从 $24$ 个保定向带号坐标置换中均匀抽取的一个旋转。记 $\chi=\sum_{\pi\in S_3}\operatorname{sgn}(\pi)\,\sigma_{\pi(1)}\otimes\sigma_{\pi(2)}\otimes\sigma_{\pi(3)}$，其中 $\sigma_1,\sigma_2,\sigma_3$ 为三个泡利矩阵。两个平均密度之差为 $\chi/24$；单位置与双位置读数完全相同。$\chi$ 的特征值为 $2\sqrt3,-2\sqrt3,0$，重数依次为 $2,2,4$，所以三位置联合测量的最佳判对率为 $1/2+\sqrt3/12$。
+
+若测量可分离，在归一到迹一的乘积效应上，$\chi$ 的期望是三个布洛赫向量组成的行列式，绝对值至多为一。沿三条坐标轴分别测量再读取三个正负结果的乘积，恰达到最佳判对率 $7/12$。若转动只在四面体群的 $12$ 个元素内均匀抽取，则三项偶置换泡利积两两反对易，联合与可分离的最佳判对率分别升至 $1/2+\sqrt3/6$ 和 $2/3$。回到 $24$ 个转动，把初态换成任意三个定向单位布洛赫向量并与其镜像比较，两种测量超过随机猜测的概率分别为 $\sqrt{\det G}/(4\sqrt3)$ 和 $\sqrt{\det G}/12$。这里 $G$ 是三个向量的格拉姆矩阵。把这项取向判别解释为物理空间的宇称实验，还需规定器件如何制备镜像。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7408890212)
+
+<a id="mirror-arc-qomega-parity-volume-permanent"></a>
+
+**三个共面方向的镜像也能辨认吗？** `MODEL` 仍用[三个有序量子比特](#mirror-arc-qomega-ordered-octant-chirality)，把三个单位布洛赫方向排成列矩阵 $V$，以同一坐标反射产生另一个等先验输入。对隐藏的保向坐标旋转，在轴排列的两种奇偶类内部各取均匀分布。令 $h$ 为取偶类与取奇类的概率差。记 $d=\det V$，$p=\operatorname{per}V$，后者把行列式展开中的所有排列符号换成正号。令 $E,O$ 分别为三种偶排列与三种奇排列的泡利串之和，$\chi=E-O,\ B=E+O$。
+
+`ARGUED` 对坐标符号与排列逐项平均，镜像前后的密度差为 $\Delta=(d\chi+hpB)/24$。计算得 $E^2=O^2=3I$ 且 $EO=OE$，四种联合本征值符号各出现两次，故最优联合判别成功率为 $1/2+\sqrt3(|d|+|hp|)/12$。按中央分支记为 $3$ 的编码，三级重心射线 $333,033,030$ 可取向量 $(1,1,1),(3,1,1),(5,2,2)$。三者均在 $y=z$ 平面内，分别单位化后 $d=0,\ p=26/33$。均匀使用全部 $24$ 种旋转时，成功率恰为 $1/2$。只用偶类的 $12$ 种旋转时，读数升为 $1/2+13\sqrt3/198$。这个增量测出了观察者保留的坐标参照。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7408967175)
 
 ## 地址因子之间的共相位
 
