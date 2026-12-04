@@ -153,6 +153,18 @@ Suppose the observer knows the parent address. Can one unknown transposition sti
 
 Fractions suffice to check the difference. In §22.4 the Robin threshold rises by $H(n)=e^\gamma\ln(1+\ln64/\ln n)$ on passing from $n$ to $64n$. The divisor ratio rises by $133245/130384$ at $A$ and $2079/3268$ at $B$. Both threshold increments lie between $13/20$ and $5/6$, so the margin falls at $A$ and rises at $B$. At $A$ the divisor increment divided by the threshold increment is less than $2$. Each further frame reduces this ratio to less than $1/32$ of its previous value, so the margin rises thereafter. To read the orientation, label the two possibilities and prepare a pure qubit along the sum of the three child columns as in [§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md). The root-coordinate markers are $(26,20,26)$ and $(26,26,20)$, with squared state overlap $289/292$. With equal priors and an optimal measurement, $161$ independently prepared copies of the selected state suffice for a mean error of $5\%$, while $160$ fall short.
 
+A single transposition can also be studied across a family of parent addresses. Write $D(n)=\sigma(n)/n$. To separate the divisor ratios of the two children $A=64h+21$ and $B=64h+42$, first prescribe a divisor of $A$. Among the eligible parents, look for one for which the odd part of $B$ has small divisor ratio.
+
+::: {.lemma #lem-prototile-reduced-progression-mean title="Divisor ratios in a reduced arithmetic progression" lean="D5/S3/Arith/Abundancy/ReducedProgressionMean.divisor_ratio_sum_le D5/S3/Arith/Abundancy/ReducedProgressionMean.exists_divisor_ratio_lt_two"}
+Let $a,b,N,Y$ be natural numbers with $a>0$, $\gcd(a,b)=1$, and $a+bi\le Y$ for every $0\le i<N$. Then
+$$
+\sum_{i=0}^{N-1}D(a+bi)\ \le\ N\sum_{d=1}^{Y}\frac{1}{d^2}+\sum_{d=1}^{Y}\frac{1}{d}.
+$$
+If the right-hand side is strictly less than $2N$, some $0\le i<N$ satisfies $D(a+bi)<2$.
+:::
+
+To apply the lemma to the prototile, fix $M\ge1$ coprime to $42$ and put $X=64^t$. The parents $X\le h<2X$ for which $M\mid A$ form a progression of step $M$. Each has leading base-64 digit $1$, the sentinel. Write $B=2m$. Then $m=32h+21$ is odd and $2m\equiv21\pmod M$, so the values of $m$ form a progression coprime to its step $32M$. Take $Y=64X+21$ and let $N$ count the terms. As $t$ grows, $N$ differs from $X/M$ by at most one, while $\sum_{d\le Y}1/d\le1+\ln Y$. The sum of the reciprocal squares is at most $7/4$, by comparison with $1/(d(d-1))$ for $d\ge3$. For sufficiently large $t$ the lemma thus gives a single parent with $D(B)=\tfrac32D(m)<3$ and, since $M\mid A$, $D(A)\ge D(M)$. Comparing the minimum depths along the two zero-gate rays then requires the frame increments in [§22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold). [Hand derivation of the depth gap](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7392631939)
+
 Compare $720^\circ$ uninhibited bosonic fusion against $360^\circ$ fermionic Pauli exclusion across the Klein throat parity gate in the third preset card below:
 
 ::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="klein-throat-parity-boson-fermion-split" height="540"}

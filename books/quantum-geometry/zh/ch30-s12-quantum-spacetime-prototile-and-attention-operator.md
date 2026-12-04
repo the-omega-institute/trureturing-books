@@ -153,6 +153,18 @@ $$
 
 这个一帧之差可以用分数检验。按 §22.4，从 $n$ 走到 $64n$ 时罗宾尺子的增量为 $H(n)=e^\gamma\ln(1+\ln64/\ln n)$，除数比的增量在 $A,B$ 处依次为 $133245/130384$ 和 $2079/3268$。两处都有 $13/20<H(n)<5/6$，故第一步在 $A$ 处使余量下降，在 $B$ 处使余量上升。在 $A$ 处两增量之比（除数比增量除以尺子增量）小于 $2$，每追加一帧该比值又降至原来的 $1/32$ 以下，故其后余量递增。若给两个方向加上标签，把子胞三列之和制备为 [§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) 的纯方向探针，两条射线在根坐标中的标记向量是 $(26,20,26)$ 与 $(26,26,20)$。它们的平方重叠为 $289/292$。等先验下要把平均误判率降至 $5\%$，最优测量用 $161$ 份按同一标签独立制备的探针即可，$160$ 份还不够。
 
+也可以在一整列父地址中选择一次转置。设 $D(n)=\sigma(n)/n$。要让两个子地址 $A=64h+21$ 和 $B=64h+42$ 的除数比有落差，可以先让一个指定整数整除 $A$，再从相容的父地址里挑出 $B$ 的奇数部分除数比较小的一项。
+
+::: {.lemma #lem-prototile-reduced-progression-mean title="互素等差列中的除数比" lean="D5/S3/Arith/Abundancy/ReducedProgressionMean.divisor_ratio_sum_le D5/S3/Arith/Abundancy/ReducedProgressionMean.exists_divisor_ratio_lt_two"}
+设 $a,b,N,Y$ 是自然数，$a>0$，$\gcd(a,b)=1$，且对每个 $0\le i<N$ 都有 $a+bi\le Y$。则
+$$
+\sum_{i=0}^{N-1}D(a+bi)\ \le\ N\sum_{d=1}^{Y}\frac{1}{d^2}+\sum_{d=1}^{Y}\frac{1}{d}.
+$$
+若右端严格小于 $2N$，就存在 $0\le i<N$ 使 $D(a+bi)<2$。
+:::
+
+在原胞中怎样用这个引理？固定 $M\ge1$ 且 $\gcd(M,42)=1$，取 $X=64^t$。在 $X\le h<2X$ 中，满足 $M\mid A$ 的父地址构成步长 $M$ 的一列，每个地址的六十四进制首位都是哨兵 $1$。写 $B=2m$，则 $m=32h+21$ 为奇数，且 $2m\equiv21\pmod M$。因此这些 $m$ 构成与步长 $32M$ 互素的等差列。取 $Y=64X+21$，记项数为 $N$。当 $t$ 增大时，$N$ 与 $X/M$ 相差至多 $1$，而 $\sum_{d\le Y}1/d\le1+\ln Y$。又因 $d\ge3$ 时 $1/d^2<1/(d(d-1))$，平方倒数之和至多 $7/4$。因此对充分大的 $t$，引理给出同一个父地址，使 $D(B)=\tfrac32D(m)<3$，而由 $M\mid A$ 得 $D(A)\ge D(M)$。从这一步比较两条零门射线的极小深度，还需用 [§22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold) 的逐帧增量。[极小深度差的手工推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7392631939)
+
 在第三张预设实验卡中对比克莱因喉道奇偶穿行下的 $720^\circ$ 玻色相融与 $360^\circ$ 费米泡利排斥：
 
 ::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="klein-throat-parity-boson-fermion-split" height="540"}
