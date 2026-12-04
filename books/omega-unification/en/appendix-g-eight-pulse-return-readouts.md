@@ -1,0 +1,188 @@
+# Prime phases and path order in eight-pulse returns
+
+The [common eight-pulse return](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word) fixes the transport of each block. Its [prime-divisor calculation](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-positive-spin-divisor) supplies a reference for the coherent path sums and register measurements below.
+
+## Prime phases and the memory of a return
+
+<a id="mirror-arc-eight-pulse-coherent-landau-return"></a>
+
+**If every route has the same duration and transport, can the path sum still depend on the observation?** `MODEL / ARGUED` Take the [two eight-edge loops with common rotor $H$](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word). In each round a balanced splitter prepares equal amplitudes on the two routes, the $B$ route acquires a phase $e^{i\theta}$ and a balanced recombiner reads the sum port. Retain the event that this port succeeds in each of $m$ rounds. Use the same phase throughout and introduce no other route marking. The normalized one-round success amplitude acts as $H(1+e^{i\theta})/2$. The repeated amplitude is a finite sum over $2^m$ paths. Factoring out their common transport $H^m$ gives the success probability
+
+$$
+P_m(\theta)=\left|\frac{1+e^{i\theta}}2\right|^{2m}
+=\cos^{2m}(\theta/2).
+$$
+
+If orthogonal marker states record the route in every round and are traced out, the cross terms disappear and the probability of consecutive successes is $2^{-m}$. The common transport comes from the geometry. Each probability also uses the specified operations for splitting, phase control and readout.
+
+`MODEL / ARGUED` Set $\theta=\gamma\log x$ using the same zero through all rounds, with $x>1$ fixed and rational. Put $c_k=4^{-m}\binom{2m}{m-k}$. The finite Fourier expansion is $P_m(\theta)=c_0+2\sum_{k=1}^m c_k\cos(k\theta)$, with nonnegative coefficients. By the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-base Landau formula,
+
+$$
+-\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}\bigl(P_m(\gamma\log x)-c_0\bigr)
+=\frac1\pi\sum_{k=1}^m c_k\,\frac{\Lambda(x^k)}{x^{k/2}}.
+$$
+
+Count positive ordinates with multiplicity and extend $\Lambda$ by zero away from integer prime powers. For fixed positive integer $m$ this limit is nonnegative on rational $x>1$ and is positive exactly when $x$ is an integer prime power. Normalizing by the number of zeros instead gives mean success tending to $c_0$, since the zero count divided by height diverges. The coherent path sum predicts the specified finite apparatus. [Gonek, fixed-base Landau formula](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+`CERT / NUM` Take $m=8$ and the first hundred thousand positive ordinates in the table, enclosing each line in a ball of radius $3\cdot10^{-9}$ and using the last ordinate in the denominator. At $128$-bit precision the negatively signed, baseline-subtracted height reading lies in $(0.04781291,0.04781294)$ for base $2$ and in $(0.02824815,0.02824819)$ for base $4$. Finite readings at bases $3/2$ and $6$ lie in $(0.00001928,0.00001931)$ and $(-0.00003639,-0.00003635)$ respectively. Both limits vanish, and the finite readings have opposite signs. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+[Executable calculation](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/coherent_return.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+
+<a id="mirror-arc-eight-pulse-landau-register-bank"></a>
+
+**How many signs from paired zeta zeros recover the orthogonal-turn count in concatenations with the same endpoint rotor?** `MODEL / ARGUED` Fix $m=63$ rounds of the [two eight-edge loops with the prime register](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-positive-spin-divisor). Let $a$ count uses of the one-turn loop $A$ and $63-a$ the uses of the two-turn loop $B$. Every route returns to the same starting point with rotor $H^{63}$. The auxiliary register is $N_a=2^a3^{63-a}$, and the total turn count is $126-a$. There are $64$ possible count labels for the full history, with $\binom{63}{a}$ orderings at a given label. Assume a port can compare the log phase of the actual register with that of a known reference $N_r$ and deliver six binary signs to the receiver.
+
+Use the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh). Subtract the reference phase from the actual register phase and then add $\gamma\log5$, yielding $\gamma(\log N_a-\log N_r+\log5)$. Set $x_k=5(2/3)^k$, $k=a-r$. Define $K_Y(k)=-Y^{-1}\sum_{0<\gamma\le Y}\cos(\gamma\log x_k)$, counting positive ordinates with multiplicity. Conjugate pairing gives the real part and RH supplies the factor from real part one half. The fixed-base Landau formula yields
+
+$$
+\lim_{Y\to\infty}K_Y(k)=\frac{\log5}{2\pi\sqrt5}\,\mathbf1_{\{k=0\}}.
+$$
+
+For $k\ne0$, the valuations of $x_k$ at $2$ and $3$ have opposite signs, so neither $x_k$ nor its reciprocal is an integer. If $x_k<1$, evenness of cosine allows the formula to be used at $1/x_k>1$. At $k=0$ the resonant base is $5$. [Gonek, fixed-base Landau formula](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+For each bit $j=0,\ldots,5$, weight reference $r$ by $s_j(r)=(-1)^{\lfloor r/2^j\rfloor}$ and read the sign of $D_j(a)=\sum_{r=0}^{63}s_j(r)K_Y(a-r)$. Its limit is $s_j(a)\log5/(2\pi\sqrt5)$, so the six signs give the six bits of $a$. A protocol guaranteed to distinguish $64$ possible counts from a delivered binary record needs at least six bits. This counts the delivered bits. Computing them uses multiple references and ordinates. Reading only the common boundary rotor gives one value across all orderings and counts.
+
+`CERT / NUM` Set $Y$ equal to the hundred-thousandth positive ordinate in Odlyzko's table. Enclose every input in a ball of radius $3\cdot10^{-9}$ and use the last row's ball in the denominator. At $128$-bit precision, evaluate the kernels for the $127$ differences $k$ and combine them into $64\times6$ reports. All $s_j(a)D_j(a)$ lie in $(0.07125,0.15423)$. Additional absolute error below $0.07125$ in each combined report therefore preserves the six signs for all $64$ counts at this table height. The calculation uses the stated zero table. Port preparation and measurement noise require a separate experimental specification. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+[Executable calculation](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/register_bank.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+
+<a id="mirror-arc-eight-pulse-landau-quadrature-sampler"></a>
+
+**How many preparations suffice if the six spectral signs must be inferred from binary clicks?** `MODEL / ARGUED` For the [63-round register](#mirror-arc-eight-pulse-landau-register-bank), put $d=\log(2/3)$ and $z_\gamma=e^{-i\gamma d}$. All reference phases for bit $j$ can be combined in advance:
+
+$$
+P_j(z)=\sum_{r=0}^{63}s_j(r)z^r=(1-z^{2^j})\prod_{\ell\ne j,\ 0\le\ell<6}(1+z^{2^\ell}).
+$$
+
+The factorization sums independently over the six address bits. For each fresh preparation at the same count $a$, sample a table row with probability $|P_j(z_\gamma)|/S_j$, where $S_j=\sum_\gamma|P_j(z_\gamma)|$. Skip zero-weight rows. Assume an ideal binary phase port can report $X\in\{-1,1\}$ with conditional mean $-\cos(\gamma(\log5+ad)+\arg P_j(z_\gamma))$. The unknown $ad$ is supplied by the register phase relative to $N_0$. Both the sampling probabilities and reference angles can be precomputed. Then $\mathbb E X=Y D_j(a)/S_j$, so the sign of the sample sum estimates the bit.
+
+`CERT / NUM` Use the same hundred thousand tabulated zero ordinates, enclosing each input in a ball of radius $3\cdot10^{-9}$. Evaluate $|P_j|$ as the product of six absolute sine or cosine factors, including their factors of two. All six values of $S_j/100000$ lie in $(2.66,3.84)$. For each $j$ obtain a conservative positive lower bound $\mu_j$ on $s_j(a)YD_j(a)/S_j$ over the $64$ counts. Given independent shots for each bit, fixed route count and ideal calibration, the probability of a wrong sign in $n_j$ trials, counting ties as failures, is at most $\exp(-n_j\mu_j^2/2)$. From least to most significant bit, take $n_j=31937,33096,29605,38940,42046,27270$. Each bound is below $1/600$, so all six signs are correct with probability above $99\%$ by the union bound. In total $202894$ preparations suffice for this protocol. Phase synthesis, frequency selection and repeated preparation of the same route are implementation requirements.
+
+[Executable calculation](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/quadrature_samples.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+
+<a id="mirror-arc-eight-pulse-landau-detuned-quadrature"></a>
+
+**Where does the six-bit signal go when the prime reference has a log-frequency offset of order inverse height?** `MODEL / ARGUED` In the [six-bit loop-count port](#mirror-arc-eight-pulse-landau-register-bank), put $x_k=5(2/3)^k$. Give every reference at height $Y$ a common additive log-frequency shift $c/Y$, with $c$ fixed. Form the complex kernel over positive zeros
+
+$$
+J_{Y,c}(k)=-\frac1Y\sum_{0<\gamma\le Y}
+ e^{i\gamma(\log x_k+c/Y)}.
+$$
+
+Its real part is the cosine channel. The imaginary part requires a signed sine reading referenced to positive ordinates, obtainable by rotating the port phase by a quarter turn with the appropriate sign convention. Equal-weight summation of the complex amplitudes at both positive and negative ordinates cancels this sine channel.
+
+Write $L=\log5/(2\pi\sqrt5)$. By [classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the complex fixed-base Landau formula, the undetuned negative cumulative sum $A_k(t)=-\sum_{0<\gamma\le t}e^{i\gamma\log x_k}$ satisfies $A_k(t)=L\mathbf1_{\{k=0\}}t+o(t)$. Bases below one are handled by reciprocation and conjugation. Partial summation in $\int_0^Y e^{ict/Y}\,dA_k(t)$ and division by $Y$ give
+
+$$
+\lim_{Y\to\infty} J_{Y,c}(k)
+=L\mathbf1_{\{k=0\}}\int_0^1e^{icu}\,du
+=L\mathbf1_{\{k=0\}}\frac{e^{ic}-1}{ic},
+$$
+
+using the continuous value at $c=0$. At $c=\pi$, the leading real part vanishes and the imaginary part at resonance is $2L/\pi$. At $c=2\pi$, both leading components vanish. Here $c$ is fixed and the instrumental log-frequency offset varies with the zero-table height. [Gonek, Landau's formula](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+`CERT / NUM` At the first hundred thousand tabulated positive ordinates, use $128$-bit ball arithmetic with radius $3\cdot10^{-9}$ on every input and the final row's interval for $Y$. Recompute the $127$ complex kernels and their six signed combinations at $c=\pi$. Among the $384$ real reports oriented by the expected bit sign, $220$ are positive and $164$ negative. The imaginary channel gives $384$ positive oriented reports, all in $(0.04509,0.11815)$. The quarter-turn phase adjustment thus recovers all six bits at this height with the specified calibration. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+[Executable calculation](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/detuned_quadrature.py) · [Input table, SHA-256 and commands](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+
+<a id="mirror-arc-eight-pulse-zero-memory-reset"></a>
+
+**After an eight-edge loop returns to the same base point, what can the next round reveal about a reset of its phase reference?** `MODEL / ARGUED` At the [coherent two-loop sum port](#mirror-arc-eight-pulse-coherent-landau-return), sample positive zeros uniformly by table row. The one-round success probability is $f_\gamma=(1+\cos(\gamma\log x))/2$. Start in the stationary uniform distribution. At every reset an independent coin keeps the preceding zero with probability $q$ and otherwise redraws independently, possibly hitting the same row by chance. Given the zero sequence, round outcomes are conditionally independent. Write $\mu=\mathbb E f$ and $v=\operatorname{Var}f$ over the table. The two-round success probability is
+
+$$
+P_2=\mu^2+qv.
+$$
+
+At $v>0$, exact population probabilities determine $q=(P_2-\mu^2)/v$. This is the probability of intentional retention. The probability of equal row indices also includes accidental matches. Estimate $P_2$ from a two-round calibration sample and fit $q$ using the known table moments. Hold that fit and the table mean $\mu$ fixed, and compare the predicted third moment with the empirical centered product on a separate sample of complete three-round trials. If three binary outcomes $X_1,X_2,X_3$ are available, a further test of this reset model is $\mathbb E[(X_1-\mu)(X_2-\mu)(X_3-\mu)]=q^2\mathbb E[(f-\mu)^3]$. A refresh at either join leaves an independent centered endpoint, so only two retentions contribute. This test requires all three outcomes in an independent trial, including outcomes after an earlier failure. Separately preparing the three rounds under the same reference controller is one way to obtain them.
+
+`CERT / NUM` With the same hundred thousand positive ordinates and input radius $3\cdot10^{-9}$ per row, base $x=2$ gives $\mu\in(0.47079114,0.47079116)$ and $v\in(0.11898375,0.11898377)$. Keeping one row through eight rounds gives all-success probability $\mathbb E f^8$ in $(0.16055877,0.16055879)$. Refreshing at every round gives $\mu^8$ in $(0.00241338,0.00241339)$. At $x=3/2$, whose fixed-base Landau term vanishes, the variance is still in $(0.12499881,0.12499884)$. The retention test therefore also works with this nonresonant control. Both reset protocols preserve the same geometrical law for transport around a loop while changing the correlations of the phase references.
+
+<a id="mirror-arc-eight-pulse-landau-common-phase"></a>
+
+**Can complementary turn counts be distinguished if the entire bank is rotated by an unknown phase?** `MODEL / ARGUED` Use the [six complex phase readings](#mirror-arc-eight-pulse-landau-detuned-quadrature) at zero detuning. Put $Z_{a,j}(Y)=\sum_{r=0}^{63}s_j(r)J_{Y,0}(a-r)$ and $Z_a=(Z_{a,0},\ldots,Z_{a,5})\in\mathbb C^6$. The earlier real cosine reading $D_j(a)$ is the real part of $Z_{a,j}$. Both quadratures are available, but all channels share one unknown instrumental phase $\phi$. Count $a$ therefore predicts the set $\{e^{i\phi}Z_a\}$. At exact tuning and increasing zero height, component $j$ tends to $L s_j(a)$, where $L=\log5/(2\pi\sqrt5)>0$. Since $s_j(63-a)=-s_j(a)$, counts $a$ and $63-a$ have the same limiting prediction set. Relative signs distinguish the remaining possibilities, leaving $32$ distinguishable classes.
+
+`CERT / NUM` At the first hundred thousand positive ordinates, tune to resonance and retain the complex positive-height readings. At this table height, finite remainders distinguish all $64$ counts even with unknown common phase. The minimum squared RMS distance between the phase orbits of $Z_a,Z_b$ is
+
+$$
+d_{ab}^2=\frac{\|Z_a\|^2+\|Z_b\|^2-2|\langle Z_a,Z_b\rangle|}{6}.
+$$
+
+The minimizing relative phase maximizes the cross term. Enclose each input in a ball of radius $3\cdot10^{-9}$ and check all $2016$ pairs with $128$-bit interval arithmetic. Counts $a=9,b=54$ are closest, with half-gap in $(0.0090830,0.0090927)$. Every other half-gap exceeds $0.0101986$. Allowing arbitrary complex six-tuples as noisy reports, nearest-orbit decoding guarantees discrimination for a closed RMS noise radius strictly below the smallest half-gap. At equality the midpoint of two closest predictions belongs to both error balls. A fixed positive tolerance cannot be sustained by this remainder as the height increases, since complementary orbit distances tend to zero. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+<a id="mirror-arc-eight-pulse-phase-pilot"></a>
+
+**How can all six bits survive both an unknown overall phase and an unknown inverse-height detuning?** `MODEL / ARGUED` Extend the [common-phase count readout](#mirror-arc-eight-pulse-landau-common-phase) with a reference channel $Z_{a,*}=\sum_{r=0}^{63}J_{Y,c}(a-r)$, whose weights are all $+1$. Define the six complex data channels by $Z_{a,j}(Y,c)=\sum_{r=0}^{63}s_j(r)J_{Y,c}(a-r)$. Each of the seven observed complex channels carries the same factor $e^{i\phi}$. This reference and the six data channels read the same register with the same overall phase and log-frequency shift $c/Y$. All retain both quadratures at positive ordinates. Recover bit $j$ from the sign of $\operatorname{Re}(Z_{a,j}\overline{Z_{a,*}})$. Multiplication of every channel by $e^{i\phi}$ cancels exactly. Writing $h(c)=\int_0^1e^{icu}\,du$, the signed correlation for each fixed bit and detuning satisfies
+
+$$
+s_j(a)\operatorname{Re}(Z_{a,j}\overline{Z_{a,*}})\longrightarrow L^2|h(c)|^2,\qquad L=\frac{\log5}{2\pi\sqrt5}.
+$$
+
+For $|c|\le\pi$, the right-hand side is at least $4L^2/\pi^2$. When one quadrature vanishes in the limit, the other still contributes to the decision.
+
+`CERT / NUM` For the first hundred thousand positive zeros, the oriented correlations exceed $0.00137$ for all $|c|\le\pi$ and all $64\times6$ count-bit pairs, and the moduli of all seven complex channels are below $0.164$. To cover this continuous interval, factor out the common $e^{ic/2}$ and approximate $\gamma/Y-1/2$ by the center of one of $1024$ equal-width bins. Bound the resulting error in each channel by the maximum time displacement times $|c|\sum_\gamma |P(z_\gamma)|/Y$, where $P$ is its reference polynomial. Expand the remaining unit exponential to degree sixteen, bounding the remainder by $(\pi/2)^{17}/17!$ times the same absolute weight sum. Interval evaluation on $128$ closed panels in $c/\pi$ includes both endpoints. Additional Euclidean error of at most $0.0041$ in each complex report perturbs a correlation by at most $2(0.164)(0.0041)+0.0041^2<0.00137$. All six signs survive. This is a sufficient bound for the stated table and common-phase model. [Continuous-interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7391483472)
+
+## Cyclic histories and path order
+
+<a id="mirror-arc-eight-pulse-cyclic-order-memory"></a>
+
+**What can a finite throat memory retain when the closed routes have the same total turn count?** `MODEL / ARGUED` Form words from the [two eight-edge loops with equal transport](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word). If $A$ occurs $a>0$ times and $B$ occurs $b>0$ times, every ordering returns to the base with $8(a+b)$ edges, $a+2b$ right turns and transport $H^{a+b}$. Let $z$ count ordered pairs of positions in which an $A$ precedes a $B$. Fix $g=\gcd(a,b)$. On an auxiliary $g$-state memory use the shift $X|n\rangle=|n+1\bmod g\rangle$ and clock $Z|n\rangle=\omega^n|n\rangle$ with $\omega=e^{2\pi i/g}$. Left-multiply by $X$ after each $A$ and by $Z$ after each $B$. Since $ZX=\omega XZ$, the memory transport is
+
+$$
+M(w)=\omega^z X^a Z^b=\omega^z I.
+$$
+
+Each appended $B$ crosses every earlier $A$, giving exactly the exponent $z$. Moving an initial $A$ to the end decreases $z$ by $b$, whereas moving an initial $B$ to the end increases it by $a$. Thus $z\bmod g$ survives re-choosing the time origin at any complete-loop seam. Reversing the letter sequence changes it to $ab-z\equiv-z\pmod g$. Adjacent swaps of unlike letters along a path from $B^bA^a$ to $A^aB^b$ realize every $z$ from $0$ through $ab$, so all $g$ seam-invariant memory phases occur.
+
+At $a=b=2$, the words $AABB$ and $ABAB$ have $z=4,3$. Both routes take $32$ edges and have six orthogonal turns, while their two-state memory acts by $I,-I$, respectively. Reading the final memory density matrix alone removes the scalar. With a coherent reference arm acting as the identity on the memory and other relative phases calibrated away, a balanced sum port succeeds with probabilities one and zero. Taking determinants in any invertible $d$-dimensional realization of the clock-shift relation gives $\omega^d=1$, hence $g\mid d$. The $g$-dimensional clock attains this lower bound for implementing the primitive order-$g$ commutation phase.
+
+<a id="mirror-arc-eight-pulse-fourth-signature-order"></a>
+
+**Can the order be read directly from the circular arcs themselves?** `MODEL / ARGUED` Embed the [two eight-edge loops](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word) in $S^3\subset\mathbb R^4$ along their original short great-circle arcs. Fix a common ambient coordinate frame and a starting seam. Read the Chen iterated integrals of the coordinate increments, $S_n(q)=\int_{t_1<\dots<t_n}dq(t_1)\otimes\cdots\otimes dq(t_n)$. Acquiring these readings requires coordinates along the path. Closure gives $S_1=0$, independently of traversal speed.
+
+Put $\theta=\arccos(2/3)$ and $F=\theta/(72\sin\theta)$. At level two, closure gives $S_2^{ij}=\frac12\oint(q_i\,dq_j-q_j\,dq_i)$. The integer endpoints $X,Y$ represent unit vectors after division by six. Their short arc sweeps angle $\theta$ in their plane, so its contribution is $F(X_iY_j-X_jY_i)$. Summing over the eight edges in coordinate order $01,02,03,12,13,23$ yields
+
+$$
+S_2(A)/F=(4,28,24,0,-28,20),\qquad
+S_2(B)/F=(0,28,12,-4,12,32).
+$$
+
+The six entries are the independent coordinates of an antisymmetric tensor.
+
+Partitioning the integration domain at a join multiplies the corresponding tensor series in chronological order. Since every loop has zero first level, through level three the contributions of the letters add with their multiplicities. Fix their counts $a,b$. Level four also contains terms taking level two from each of two successive selected loops. If $z$ counts pairs with $A$ earlier than $B$, the order-dependent part at level four is
+
+$$
+z\bigl(S_2(A)\otimes S_2(B)-S_2(B)\otimes S_2(A)\bigr).
+$$
+
+Its $0102$ entry is $112F^2z$. All other additive terms are common at fixed $a,b$. Thus the first three levels agree on $AABB$ and $ABAB$, and this fourth-level entry differs by exactly $112F^2$. Moving the time origin across whole-loop seams changes $z$ by multiples of $a$ or $b$. Subtracting the common term, dividing by $112F^2$ and reducing modulo $\gcd(a,b)$ retains an order label independent of which whole loop came first. This calculation uses continuous coordinates on the arcs. The common endpoint rotor alone does not determine the integral. [Kuo-Tsai Chen, iterated integrals and geometric invariants](https://doi.org/10.2307/1969671)
+
+<a id="mirror-arc-eight-pulse-seam-measures"></a>
+
+**When the observation is invariant under moving the seam, does sampling a marked word or an unmarked loop give the same ensemble?** `MODEL / ARGUED` For the [order-sensitive phase](#mirror-arc-eight-pulse-cyclic-order-memory), fix $a,b>0$, $m=a+b$ and $g=\gcd(a,b)$. Identify words related by a cyclic shift and retain their orientation. Let $F_r(a,b)$ count words with a marked seam and $z\equiv r\pmod g$. With the Ramanujan sum $c_d(r)=\sum_{1\le h\le d,\ (h,d)=1}\exp(2\pi ihr/d)$,
+
+$$
+F_r(a,b)=\frac1g\sum_{d\mid g} c_d(r)\binom{m/d}{b/d}.
+$$
+
+The sum of the zero-based positions of all $B$ letters minus $\binom b2$ is $z$. For $d\mid g$ and a primitive $d$th root $q$, the subset generating function is $\prod_{j=0}^{m-1}(1+tq^j)=(1-(-t)^d)^{m/d}$. Extract the coefficient of $t^b$ and multiply by $q^{-\binom b2}$. The signs cancel, leaving $\binom{m/d}{b/d}$. Finite Fourier inversion over the characters modulo $g$ gives the formula.
+
+Now weight each unmarked cyclic orbit equally and let $U_r$ count the orbits in phase sector $r$. A word fixed by a shift of order $d$ repeats a shorter word $d$ times, so $d\mid g$. Write $x=a/d,\ y=b/d$. If the short word has order count $s$, the full word has count $ds+\binom d2xy$, the second term coming from pairs in different copies. Counting fixed words in each phase sector, Burnside's lemma gives
+
+$$
+U_r=\frac1m\sum_{d\mid g}\varphi(d)\Bigl[
+\sum_{s=0}^{g/d-1}F_s(x,y)\,
+\mathbf1_{\{ds+\binom d2xy\equiv r\;(\mathrm{mod}\ g)\}}\Bigr],
+\qquad x=a/d,\quad y=b/d .
+$$
+
+At $a=b=2$ the six marked words give $F_0,F_1=4,2$, while the two cyclic orbits give $U_0,U_1=1,1$. The calibrated two-state sum port succeeds with certainty at positive phase and fails at negative phase. Uniformly preparing marked words and then forgetting the mark gives success $2/3$. Preparing the two cyclic orbits uniformly gives $1/2$. Both protocols randomize the preparation classically and interfere within each prepared path. The change of measure changes the outcome while preserving the transport of every individual route.
+
+<a id="mirror-arc-eight-pulse-signature-word-depth"></a>
+
+**Can one fixed finite order of integration distinguish increasingly long loop histories?** `MODEL / ARGUED` Start at a marked whole-loop seam in the [ambient coordinate signature of the native eight-edge loops](#mirror-arc-eight-pulse-fourth-signature-order). Put $U=S(A)-1,\ V=S(B)-1$, whose lowest homogeneous terms are linearly independent degree-two tensors $X,Y$. For two distinct words, let $k$ be the smallest length of a pattern whose number of occurrences as an ordered subsequence differs, allowing intervening letters to be skipped. The first level of coordinate iterated integrals that separates the paths is **exactly $2k$**.
+
+Each letter contributes a signature factor $1+U$ or $1+V$. In the chronological product the coefficient of the ordered $U,V$ product for a pattern is its subsequence count. All patterns shorter than $k$ cancel, while patterns longer than $k$ start at level $2k+2$ or higher. At level $2k$ each length-$k$ pattern contributes a distinct tensor word in $X,Y$. Taking tensor products of the two dual basis functionals on $\operatorname{span}(X,Y)$ extracts each coefficient separately, so a nonzero difference survives. If both words have length at most $m$, some $k\le m$ suffices, since the longer full word is already a test pattern. The first $2m$ levels thus identify a marked finite history in this two-loop family.
+
+No fixed order independent of length suffices. Start with $u_0=A,\ v_0=B$ and put $u_{n+1}=u_nv_n,\ v_{n+1}=v_nu_n$. The first pair differs at level two and the next gives $XY-YX$ at level four. Each subsequent difference takes the commutator of the leading difference with the common level-two term $2^{n-1}(X+Y)$, adding exactly two levels. To see nonvanishing, change to independent letters $X,T=X+Y$. The first commutator is $XT-TX$. Under repeated commutation with $T$ the coefficient of the word $XT^j$ stays nonzero. The length-$2^n$ pair therefore first separates at level $2(n+1)$.
+
+For $n\ge1$ the original $u_n,v_n$ are themselves cyclic rotations. To obtain different oriented cyclic histories as well, append the same marker $AB^K A^K B$ to both, with $K=2^n+2$. The internal transition from $K$ consecutive $B$ letters to $K$ consecutive $A$ letters occurs only once around the circle. Any oriented cyclic match would have to align it, and then would have to match the two different original words. Appending a common suffix multiplies the signature difference on the right by a series with constant term one, preserving its first unequal level. The low-order agreement here is measured from corresponding marked seams.
