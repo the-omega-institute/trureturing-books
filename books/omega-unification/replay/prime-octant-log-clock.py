@@ -3788,6 +3788,879 @@ def verify_two_cuts():
     verify()
 
 
+def verify_axis_height():
+    from fractions import Fraction as F
+    from math import gcd, isqrt
+    def best_cuts(bounds):
+        limit=max(bounds)
+        candidates=[]
+        for m in range(2,isqrt(limit)+1):
+            for n in range(1,m):
+                if (m-n)%2==0 or gcd(m,n)>1:
+                    continue
+                leg1,leg2=m*m-n*n,2*m*n
+                q, p=leg1+leg2,abs(leg1-leg2)
+                if q>limit:
+                    continue
+                candidates.append((F(p,q),q,m*m+n*n))
+        candidates.sort()
+        for bound in bounds:
+            for c,q,s in candidates:
+                if q>bound:
+                    continue
+                p=c.numerator
+                assert c.denominator==q and 2*s*s==p*p+q*q
+                residual=q*q-p*p
+                # Order both transverse coordinates to avoid checking a pair twice.
+                for y in range(isqrt(residual//2)+1):
+                    z=isqrt(residual-y*y)
+                    if y*y+z*z!=residual:
+                        continue
+                    assert (y+z)%2==0
+                    first=(p,y,z)
+                    second=(s,(y+z)//2,(z-y)//2)
+                    assert sum(a*a for a in first)==sum(a*a for a in second)==q*q
+                    yield bound,q,first,second
+                    break
+                else:
+                    continue
+                break
+            else:
+                yield bound,1,(1,0,0),(1,0,0)
+
+
+    def verify_axes():
+        for bound,q,first,second in best_cuts((48,49,128,256,512,1024,4096,16384)):
+            c,d=F(first[0],q),F(second[0],q)
+            assert (1+c*c)/2==d*d
+            print('axis height',bound,'q',q,'first',first,'second',second,'e',float(1-c*c))
+
+
+    verify_axes()
+
+
+def verify_two_cycle_power():
+    from flint import acb
+
+    with ctx.workprec(192):
+        edge=(arb(16385)/16384)**4096
+        def H(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        reference=acb.integral(lambda g,analytic:H(g),1,edge).real/(edge-1)
+        def trials(p,q):
+            # Use the Hellinger deficit in noncancelling rationalized form.
+            deficit=(p-q)**2/2*(1/(p.sqrt()+q.sqrt())**2
+                                  +1/((1-p).sqrt()+(1-q).sqrt())**2)
+            log_affinity=(-deficit).log1p()
+            d=arb(1)/20
+            lower=((4*d*(1-d)).log()/(2*log_affinity)).ceil().unique_fmpz()
+            upper=((2*d).log()/log_affinity).ceil().unique_fmpz()
+            assert lower is not None and upper is not None
+            return lower,upper
+        for X in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass+=n*w
+                weighted+=n*w*H(arb(n)/X)
+            target=weighted/mass
+            t=(1+2*target)/4
+            ts=(1+2*reference)/4
+            threshold=(ts-t)/(ts+t)
+            assert 0 < threshold < arb(18769)/18720-1
+            print('differential relative-gain tolerance',X,threshold.str(14))
+            for den,num,A,B in ((49,31,9,5),(49,31,16,0),(137,7,16,0)):
+                e=1-(arb(num)/den)**2
+                p=e*(B+(A-B)*t)/16
+                q=e*(B+(A-B)*ts)/16
+                lower,upper=trials(p,q)
+                assert p<q
+                print('return power',X,den,A,B,'rates',p.str(15),q.str(15),
+                      'signed gap',(p-q).str(13),'necessary/sufficient at .05',lower,upper)
+            for n,d,num,den in ((1440,2401,900,1861),(18720,18769,11700,11749)):
+                eta=arb(n)/d
+                assert (5*eta/(8-3*eta)-arb(num)/den).contains(0)
+                assert eta*(1-t)/(1-eta*t)>arb(num)/den
+            no_loss_lower,no_loss_upper=trials(t,ts)
+            print('direct four-sign benchmark',X,no_loss_lower,no_loss_upper)
+
+
+def verify_native_cycles():
+    from fractions import Fraction as F
+    from itertools import product
+    from collections import Counter
+    def mul(p, q):
+        a,b,c,d=p
+        w,x,y,z=q
+        return (a*w-b*x-c*y-d*z, a*x+b*w+c*z-d*y,
+                a*y-b*z+c*w+d*x, a*z+b*y-c*x+d*w)
+
+
+    def conj(q):
+        return (q[0],-q[1],-q[2],-q[3])
+
+
+    def dot(p,q):
+        return sum(a*b for a,b in zip(p,q))
+
+
+    def verify_native_word():
+        signs=list(product((1,-1),repeat=3))
+        H=[tuple(F(x,2) for x in (1,*t)) for t in signs]
+        one=(F(1),F(0),F(0),F(0))
+        # Pick the first native word with left pure coordinate and right nonreal scalar-half rotor.
+        for a,b in product(range(8),repeat=2):
+            L=mul(H[a],H[b])
+            if L[0]==0:
+                break
+        R=mul(H[0],H[0])
+        assert abs(R[0])==F(1,2)
+        def apply(q):
+            return mul(mul(L,q),conj(R))
+        q1=apply(one)
+        q2=apply(q1)
+        q4=apply(apply(q2))
+        c=dot(q1,q2)
+        b4=dot(q2,q4)
+        assert dot(q1,q4)==0 and abs(c)==abs(b4)==F(1,2)
+        # Residual of q4 after removing the components along q1 and q2.
+        v=tuple(x-b4*(z-c*y)/(1-c*c) for x,y,z in zip(q4,q1,q2))
+        assert dot(v,q1)==dot(v,q2)==0 and dot(v,v)==F(2,3)
+        assert dot(v,q4)**2/dot(v,v)==F(2,3)
+        print('native left pair indices, in + then - lexicographic order',a,b,'right',0,0)
+        print('word rotors',tuple(map(str,L)),tuple(map(str,R)))
+        for name,vector in [('q1',q1),('q2',q2),('q4',q4),('analyzer ray',v)]:
+            print(name,' '.join(map(str,vector)))
+        print('return-bit probabilities 0 0 0',F(2,3))
+
+
+
+    def verify_orbits():
+        H=[tuple(F(x,2) for x in (1,*s)) for s in product((1,-1),repeat=3)]
+        one=(F(1),F(0),F(0),F(0))
+        word=Counter(mul(L,R) for L,R in product(H,repeat=2))
+        def strength(L,R,q):
+            states=[q]
+            for _ in range(4):
+                states.append(mul(mul(L,states[-1]),conj(R)))
+            q1,q2,q4=states[1],states[2],states[4]
+            norm=dot(q,q)
+            x,y,z=dot(q1,q2)/norm,dot(q2,q4)/norm,dot(q1,q4)/norm
+            if abs(x)==1:
+                return 1-z*z
+            return 1-(z*z+y*y-2*x*y*z)/(1-x*x)
+        counts=Counter()
+        for L,w1 in word.items():
+            for R,w2 in word.items():
+                counts[strength(L,R,one)]+=w1*w2
+        assert set(counts)=={0,F(2,3)} and sum(counts.values())==4096
+        print('native words, unit-seed null probability',sorted(counts.items()))
+        L,R=mul(H[0],H[1]),mul(H[0],H[0])
+        C,A=1,0
+        for _ in range(6):
+            C,A=3*C+4*A,2*C+3*A
+            q=tuple(map(F,(A,0,0,A+C)))
+            S=dot(q,q)
+            value=strength(L,R,q)
+            assert F(3,4)-value==1/(16*S*S-4)
+            print('native word seed',int(A),int(A+C),'squared norm',S,'positive',value)
+
+
+
+    def verify_integral():
+        H=[(1,*v) for v in product((1,-1),repeat=3)]
+        def push(L,R,state):
+            raw=mul(mul(L,state),conj(R))
+            assert all(q%4==0 for q in raw)
+            return tuple(q//4 for q in raw)
+        for seed in [(1,0,1,0),(2,5,2,5),(12,29,12,29)]:
+            from math import gcd
+            S=dot(seed,seed)
+            assert S%4==2 and gcd(*seed)==1
+            for L,R in product(H,repeat=2):
+                out=push(L,R,seed)
+                assert dot(out,out)==S and gcd(*out)==1
+            record=[seed]
+            for _ in range(4):
+                q=push(H[1],H[0],record[-1])
+                q=push(H[0],H[0],q)
+                assert dot(q,q)==S and gcd(*q)==1
+                record.append(q)
+            q1,q2,q4=record[1],record[2],record[4]
+            if S==2:
+                analyzer=(1,1,3,-1)
+                assert dot(analyzer,q1)==dot(analyzer,q2)==0
+                value=F(dot(analyzer,q4)**2,S*dot(analyzer,analyzer))
+                assert value==F(2,3)
+            else:
+                c=F(dot(q1,q2),S)
+                assert abs(c)==F(1,S) and dot(q1,q4)==0
+                value=1-F(dot(q2,q4)**2,S**2)/(1-c*c)
+                assert F(3,4)-value==F(1,4*(S*S-1))
+            print('integrally admitted seed',seed,'S',S,'two-cycle positive',value)
+
+
+
+    def verify_anonymous_paths():
+        H=[tuple(F(x,2) for x in (1,*s)) for s in product((1,-1),repeat=3)]
+        law=Counter(mul(a,b) for a,b in product(H,repeat=2))
+        q=tuple(map(F,(1,0,1,0)))
+        v=(1,1,3,-1)
+        def orbit(L,R):
+            states=[q]
+            for _ in range(4):
+                states.append(mul(mul(L,states[-1]),conj(R)))
+            return states
+        def ray(p):
+            first=next(x for x in p if x)
+            return p if first>0 else tuple(-x for x in p)
+        second,fourth=Counter(),Counter()
+        distribution=Counter()
+        accepted=0
+        positive=0
+        for L,wL in law.items():
+            for R,wR in law.items():
+                multiplicity=wL*wR
+                s=orbit(L,R)
+                def response(k):
+                    return dot(v,s[k])**2/(dot(v,v)*dot(q,q))
+                triple=tuple(s[k][0]**2/dot(q,q) for k in (1,2,4))
+                distribution[triple]+=multiplicity
+                unit_flag=(mul(L,conj(R))[0] in (-1,0,1))
+                second[unit_flag,ray(s[2])]+=multiplicity
+                fourth[unit_flag,ray(s[4])]+=multiplicity
+                if response(1)==response(2)==0 and response(4)>0:
+                    accepted+=multiplicity
+                    positive+=multiplicity*response(4)
+        assert second==fourth and sum(second.values())==4096
+        half=F(1,2)
+        assert (accepted,positive/4096)==(128,F(1,48))
+        assert distribution[(0,0,half)]==distribution[(0,half,half)]==512
+        assert distribution[(half,0,half)]==768
+        assert F(distribution[(0,0,half)],4096)*half==F(1,16)
+        assert sum(n*max(0,c-a) for (a,bb,c),n in distribution.items())/4096==F(1,8)
+        print('uniform native words',4096,'flagged',accepted,'all-trial second-cycle success',positive/4096)
+        print('conditional positive given flag',positive/accepted)
+
+
+
+    def verify_coherent_phase():
+        H=[tuple(F(i,2) for i in (1,*s)) for s in product((1,-1),repeat=3)]
+        products=Counter(mul(a,b) for a,b in product(H,repeat=2))
+        scalar=Counter()
+        for q,w in products.items():
+            scalar[q[0]]+=w
+        assert scalar=={1:8,0:24,F(1,2):24,F(-1,2):8}
+        for t,expected in ((1,0),(2,0),(4,F(9,16))):
+            powers={}
+            for q in products:
+                p=(F(1),0,0,0)
+                for _ in range(t):
+                    p=mul(q,p)
+                powers[q]=p
+            def phase(u):
+                return -1 if u[0] in (0,1,-1) else 1
+            for axis in [(1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)]:
+                output=[F(0) for _ in range(4)]
+                for l,wl in products.items():
+                    for r,wr in products.items():
+                        moved=mul(mul(powers[l],axis),conj(powers[r]))
+                        factor=F(wl*wr*phase(l)*phase(r),4096)
+                        for i in range(4):
+                            output[i]+=factor*moved[i]
+                assert tuple(output)==tuple(expected*x for x in axis)
+            print('coherent class-phase power',t,'amplitude',expected,'probability',expected**2)
+
+
+
+    def verify_path_dephasing():
+        H=[tuple(F(i,2) for i in (1,*s)) for s in product((1,-1),repeat=3)]
+        for t in (1,2,4):
+            def signed(left,right):
+                q=mul(left,right)
+                sign=-1 if q[0].denominator==1 else 1
+                p=(1,0,0,0)
+                for _ in range(t):
+                    p=mul(q,p)
+                return [sign*x for x in p]
+            conditional=[]
+            for fixed in H:
+                rows=[signed(fixed,q) for q in H]
+                conditional.append(tuple(sum(row[i] for row in rows)/8 for i in range(4)))
+            mean=tuple(sum(row[i] for row in conditional)/8 for i in range(4))
+            def norm(q):
+                return sum(x*x for x in q)
+            right=norm(mean)
+            pure=right**2
+            tags=[norm(q) for q in conditional]
+            assert len(set(tags))==1
+            one_split=right*sum(tags)/64
+            left_full=right/64
+            mixed2=(sum(tags)/64)**2
+            if t in (1,2):
+                assert pure==one_split==left_full==0
+            else:
+                assert pure==F(81,256)
+            print('native phase decoherence',t,'pure',pure,'dephase left tag',one_split,
+                  'dephase left composite address',left_full,'one tag per side',mixed2,'all tags',F(1,4096),
+                  'single tag norm',tags[0])
+
+
+
+    def verify_address_effect():
+        H=[tuple(F(x,2) for x in (1,*sg)) for sg in product((1,-1),repeat=3)]
+        vectors={t:[[] for _ in range(4)] for t in (1,2,4)}
+        for a,b in product(H,repeat=2):
+            word=mul(a,b)
+            value=(1,0,0,0)
+            for t in range(1,5):
+                value=mul(word,value)
+                if t in vectors:
+                    for i in range(4):
+                        vectors[t][i].append(value[i])
+        def gram(t,u,i,j):
+            return sum(a*b for a,b in zip(vectors[t][i],vectors[u][j]))/64
+        for t,u in product(vectors,repeat=2):
+            for i,j in product(range(4),repeat=2):
+                if i!=j:
+                    assert gram(t,u,i,j)==0
+        classes=[]
+        total=F(0)
+        for i,j,repeats in ((0,0,1),(0,1,6),(1,1,9)):
+            def entry(t,u):
+                return gram(t,u,i,i)*gram(t,u,j,j)
+            a,b,c=entry(1,1),entry(1,2),entry(2,2)
+            y,z=entry(1,4),entry(2,4)
+            d=a*c-b*b
+            assert d>0
+            residual=entry(4,4)-(c*y*y-2*b*y*z+a*z*z)/d
+            total+=repeats*residual
+            classes.append(residual)
+        assert total==F(1139397,1360216) and F(207,256)<total<F(15,16)
+        print('address-only residual classes',*classes,'total',total,float(total))
+
+
+
+    def verify_curve():
+        for eta in [F(0),F(1,8),F(1,2),F(1)]:
+            R=1-F(7,8)*eta
+            purity=F(1,8)+F(7,8)*(1-eta)**2
+            assert purity==F(1,8)+(8*R-1)**2/56
+            print('one-tag purity/relative contrast',eta,purity,R)
+
+
+
+    def hadamard(values):
+        out=list(values)
+        step=1
+        while step<len(out):
+            for block in range(0,len(out),2*step):
+                for i in range(block,block+step):
+                    a,b=out[i],out[i+step]
+                    out[i],out[i+step]=a+b,a-b
+            step*=2
+        return out
+
+
+    def side_spectrum(mul):
+        H=[tuple(F(x,2) for x in (1,*signs)) for signs in product((1,-1),repeat=3)]
+        words=[mul(a,b) for a,b in product(H,repeat=2)]
+        output={}
+        for power in (1,2,4):
+            values=[]
+            for word in words:
+                q=(1,0,0,0)
+                for _ in range(power):
+                    q=mul(q,word)
+                values.append(q)
+            transformed=list(map(hadamard,zip(*values)))
+            masses=[sum(c*c for c in coeffs)/4096 for coeffs in zip(*transformed)]
+            assert sum(masses)==1
+            output[power]=masses
+        return output
+
+
+    def verify_path_walsh():
+        spectrum=side_spectrum(mul)
+        for power,vals in spectrum.items():
+            print('side spectrum',power,sorted(Counter(vals).items()))
+        laws={t:[a*b for a,b in product(vals,repeat=2)] for t,vals in spectrum.items()}
+        mask=[i for i in range(4096) if laws[1][i]==laws[2][i]==0 and laws[4][i]>0]
+        assert laws[4][4095]==F(81,256) and 4095 in mask
+        assert len(mask)==51 and all(i//64==63 or i%64==63 for i in mask)
+        assert all(spectrum[4][i]<=spectrum[2][i] for i in range(63))
+        assert sum(laws[4][i] for i in mask)==F(207,256)
+        maximum=max(laws[4][i] for i in mask)
+        total=sum(laws[4][i] for i in mask)
+        print('Walsh dark outcomes',len(mask),'largest peak',maximum,'total click',total)
+        print('unrestricted two-cycle TV',sum(abs(x-y) for x,y in zip(laws[2],laws[4]))/2)
+        print('first-cycle TV',sum(abs(x-y) for x,y in zip(laws[1],laws[2]))/2)
+        print('side masses jointly',sorted(Counter(zip(*spectrum.values())).items()))
+
+
+
+    def verify_reflection_orbits():
+        from collections import defaultdict
+        def project(q):
+            return q if next(x for x in q if x)>0 else tuple(-x for x in q)
+        trigrams=[tuple(F(j,2) for j in (1,*s)) for s in product((1,-1),repeat=3)]
+        group=sorted({project(mul(L,R)) for L,R in product(trigrams,repeat=2)})
+        assert len(group)==12
+        one=(1,0,0,0)
+        def cls(x):
+            return x[0] in (0,1)
+        for seed in [(1,0,0,0),(1,0,1,0),(2,5,2,5),(1,2,3,4)]:
+            q=tuple(map(F,seed))
+            def action(x,L,R):
+                return project(mul(mul(L,x),conj(R)))
+            orbit=defaultdict(list)
+            for L,R in product(group,repeat=2):
+                orbit[action(q,L,R)].append((L,R))
+            stabilizer=orbit[project(q)]
+            has_order3=any(not cls(L) for L,R in stabilizer)
+            print('reflection orbit',seed,'size',len(orbit),'stabilizer',len(stabilizer),
+                  'contains three-cycle',has_order3)
+            matrix={x:Counter(action(x,L,R) for L,R in product(trigrams,repeat=2)) for x in orbit}
+            assert all(sum(row.values())==64 for row in matrix.values())
+            assert all(matrix[x][y]==matrix[y][x] for x in orbit for y in orbit)
+            if not has_order3:
+                sign={}
+                for x,reps in orbit.items():
+                    values={2 if cls(L) else -1 for L,R in reps}
+                    assert len(values)==1
+                    sign[x]=values.pop()
+                assert sum(sign.values())==0
+                assert all(sum(count*sign[y] for y,count in row.items())==-32*sign[x] for x,row in matrix.items())
+                print('negative reflection form normalized',F(-sum(t*t for t in sign.values()),2*len(orbit)))
+            if len(orbit)==12:
+                def same(x,y):
+                    L,R=orbit[x][0]
+                    L2,R2=orbit[y][0]
+                    # Compare relative cosets via the actual transition mass below.
+                    return matrix[x][y]==8
+                for x,row in matrix.items():
+                    assert Counter(row.values())=={8:4,4:8}
+                    high={y for y in orbit if same(x,y)}
+                    assert len(high)==4
+                    assert all({w for w in orbit if same(y,w)}==high for y in high)
+                print('positive transfer spectra',(1,1),(F(1,4),2),(0,9))
+
+    def verify_holding():
+        eigen=[F(1),F(1,4),F(0),F(-1,2)]
+        for alpha in (F(0),F(1,4),F(1,3),F(1,2),F(1)):
+            smallest=min(alpha+(1-alpha)*x for x in eigen)
+            assert smallest==(3*alpha-1)/2 and (smallest>=0)==(alpha>=F(1,3))
+        print('minimum holding fraction',F(1,3),'negative eigenvalue after two steps',F(1,4))
+
+    def verify_positive_pell():
+        from math import gcd
+        H=[tuple(F(x,2) for x in (1,*s)) for s in product((1,-1),repeat=3)]
+        def ray(q):
+            return q if next(x for x in q if x)>0 else tuple(-x for x in q)
+        group={ray(mul(u,v)) for u,v in product(H,repeat=2)}
+        def action(l,r,q):
+            return mul(mul(l,q),conj(r))
+        R=mul(H[0],H[0])
+        L=mul(H[0],H[1])
+        a,b=2,1
+        for i in range(4):
+            q=tuple(map(F,(a+b,2*b,a-b,0)))
+            assert abs(a*a-5*b*b)==1 and gcd(*(int(x) for x in q))==1
+            S=dot(q,q)
+            assert S%4==2
+            stabilizer=[(l,r) for l,r in product(group,repeat=2) if ray(action(l,r,q))==ray(q)]
+            assert any(l[0]==F(1,2) for l,r in stabilizer)
+            q1=action(L,R,q);q2=action(L,R,q1);q4=action(L,R,action(L,R,q2))
+            c=dot(q1,q2)/S
+            assert abs(c)==1/S and dot(q1,q4)==0 and abs(dot(q2,q4))==S/2
+            s=1-F(1,4)/(1-c*c)
+            assert F(3,4)-s==F(1,4)/(S*S-1)
+            if i==0:
+                assert s==F(146,195) and len(stabilizer)==3
+            print('link-positive Pell seed',a,b,'S',S,'orbit',144//len(stabilizer),'positive-event',s)
+            a,b=9*a+20*b,4*a+9*b
+
+    def verify_transfer_traces():
+        def ray(q):
+            return q if next(v for v in q if v)>0 else tuple(-v for v in q)
+        trigrams=[tuple(F(v,2) for v in (1,*s)) for s in product((1,-1),repeat=3)]
+        group={ray(mul(a,b)) for a,b in product(trigrams,repeat=2)}
+        def images(q,letters):
+            return Counter(ray(mul(mul(a,q),conj(b))) for a,b in product(letters,repeat=2))
+        for seed,expected in (((3,2,1,0),(48,0,2)),((2,5,2,5),(72,4,4))):
+            orbit=images(seed,group)
+            rows={q:images(q,trigrams) for q in orbit}
+            count=len(rows)
+            assert all(row[r]==rows[r][q] for q,row in rows.items() for r in rows)
+            tr1=sum(F(row[q],64) for q,row in rows.items())
+            tr2=sum(F(v*v,64**2) for row in rows.values() for v in row.values())
+            # The one-dimensional stationary space and the allowed eigenvalues are proved via the two subgroup averages.
+            minus=(16*tr2-4*tr1-12)/6
+            plus=4*(tr1-1)+2*minus
+            assert (count,minus,plus)==expected
+            print('orbit and multiplicities of 1, -1/2, 1/4, 0',count,1,minus,plus,count-1-minus-plus)
+            for x in (F(0),F(207,10000),F(1,4)):
+                a=F(207,10000)
+                if count==48:
+                    t=F(1,4)+x/2
+                    assert ((1-t)*tr1+t*tr2)/count==F(15,512)-x/256
+                else:
+                    p=F(2,3)+(x-a)/6
+                    spectrum=(F(1),F(-1,2),F(1,4),F(0))
+                    def timed(lam,depth):
+                        return (1-depth)*lam+depth*lam**2
+                    repaired=max(p,F(2,3))
+                    distance=max(abs(timed(lam,p)-timed(lam,repaired)) for lam in spectrum)
+                    assert min(timed(lam,repaired) for lam in spectrum)>=0
+                    assert distance==max(F(0),a-x)/8
+                    assert timed(F(1,4),p)==F(1,8)-(x-a)/32
+
+    def verify_octants():
+        def ray(q):
+            return q if next(x for x in q if x)>0 else tuple(-x for x in q)
+        seed=(1,2,4,9)
+        H=[tuple(F(x,2) for x in (1,*s)) for s in product((1,-1),repeat=3)]
+        G={ray(mul(a,b)) for a,b in product(H,repeat=2)}
+        def act(q,a,b):
+            return ray(mul(mul(a,q),conj(b)))
+        flag={act(seed,a,b):int(a[0] in (0,1)) for a,b in product(G,repeat=2)}
+        assert len(flag)==144 and sum(flag.values())==48
+        def slot(q):
+            assert 0 not in q and q[0]>0
+            return sum((v>0)*2**i for i,v in enumerate(q[1:]))
+        def high(slot_id):
+            return bin(slot_id).count('1')%2
+        kernel={}
+        for q in flag:
+            s=slot(q)
+            row=Counter()
+            negative=0
+            for a,b in product(H,repeat=2):
+                y=act(q,a,b)
+                row[slot(y)]+=1
+                negative+=3*flag[y]-1
+            assert negative==-32*(3*flag[q]-1)
+            assert sum(row.values())==64
+            if s in kernel: assert kernel[s]==row
+            kernel[s]=row
+            for j in range(8):
+                want=8 if not high(s) else (12 if high(j) else 4)
+                assert row[j]==want
+        pi=Counter(slot(q) for q in flag)
+        assert all(pi[j]==12+12*high(j) for j in range(8))
+        for i,j in product(range(8),repeat=2):
+            assert pi[i]*kernel[i][j]==pi[j]*kernel[j][i]
+        def ret(steps):
+            ans=F(0)
+            for i in range(8):
+                if steps==1:
+                    val=F(kernel[i][i],64)
+                else:
+                    val=sum(F(kernel[i][j]*kernel[j][i],4096) for j in range(8))
+                ans+=F(pi[i],144)*val
+            return ans
+        assert (ret(1),ret(2))==(F(1,6),F(7,48))
+        a=F(207,10000)
+        for x in (F(0),a,F(1,4)):
+            p=F(2,3)+(x-a)/6
+            assert (1-p)*ret(1)+p*ret(2)==F(11,72)-(x-a)/288
+            assert (1-p)*F(-1,2)+p*F(1,4)==(x-a)/8
+        print('144 full states, sign-slot class counts and row weights',
+              [(i,pi[i],tuple(kernel[i][j] for j in range(8))) for i in (0,1)])
+        print('one-step and two-step slot returns',ret(1),ret(2),'calibrated slope',F(-1,288))
+        print('refined normalized one-step mode',F(-1,2),'extra-bit frequency',F(sum(flag.values()),144))
+
+    def verify_slot_purity():
+        def high(i):
+            return bin(i).count('1')%2
+        pi=[F(1+high(i),12) for i in range(8)]
+        base=[[F(8 if not high(i) else (12 if high(j) else 4),64) for j in range(8)] for i in range(8)]
+        def mul(A,B):
+            return [[sum(u*v for u,v in zip(row,col)) for col in zip(*B)] for row in A]
+        sq=mul(base,base)
+        floor=sum(u*u for u in pi)
+        assert floor==F(5,36) and floor-F(1,8)==sum((u-F(1,8))**2 for u in pi)==F(1,72)
+        for eta in (F(0),F(1,3),F(1)):
+            val=sum(pi[i]*pi[j]*(1 if i==j else (1-eta)**2) for i in range(8) for j in range(8))
+            assert val==floor+(1-floor)*(1-eta)**2
+        a=F(207,10000)
+        for x in (F(0),a,F(1,4)):
+            p=F(2,3)+(x-a)/6
+            K=[[(1-p)*u+p*v for u,v in zip(r,s)] for r,s in zip(base,sq)]
+            step=K
+            l=F(1,8)-(x-a)/32
+            ret=[]
+            for k in range(1,6):
+                ret.append(sum(pi[i]*step[i][i] for i in range(8)))
+                assert ret[-1]==floor+l**k/9
+                step=mul(step,K)
+            assert a+4-32*(ret[2]-ret[1])/(ret[1]-ret[0])==x
+        print('joint purity floor, maximal loss for this preparation, gap to equiprobable loss:',floor,1-floor,floor-F(1,8))
+        print('one- to five-lag stationary returns and three-lag inversion verified')
+
+    def verify_quartic():
+        from math import prod
+        one=(1,0,0,0)
+        z=(F(1,2),)*4
+        powers=[one,z,mul(z,z)]
+        axes=[tuple(int(i==j) for i in range(4)) for j in range(4)]
+        polynomials=[]
+        for power in powers:
+            matrix=list(zip(*(mul(power,e) for e in axes)))
+            coeff=Counter()
+            for choices in product(range(4),repeat=4):
+                val=prod(matrix[i][j] for i,j in enumerate(choices))
+                coeff[tuple(sorted(choices))]+=val
+            polynomials.append(coeff)
+        monomials=set.union(*(set(p) for p in polynomials))
+        assert len(monomials)==35
+        assert all(sum(p[m] for p in polynomials)==0 for m in monomials)
+        print('quartic P(q)+P(zq)+P(z²q) coefficients checked',len(monomials))
+        trigrams=[(F(1,2),*(F(i,2) for i in v)) for v in product((1,-1),repeat=3)]
+        def canon(q):
+            return q if next(x for x in q if x)>0 else tuple(-u for u in q)
+        group={canon(mul(l,r)) for l,r in product(trigrams,repeat=2)}
+        V=[u for u in group if u[0] in (0,1)]
+        for v,e in product(V,axes):
+            assert sum(abs(x) for x in mul(v,e))==1
+        for seed in ((1,2,4,9),(1,2,3,5),(1,0,1,0)):
+            q=tuple(map(F,seed))
+            for v in V:
+                assert prod(mul(v,q))==prod(mul(q,v))==prod(q)
+            assert prod(mul(mul(z,q),conj(z)))==prod(q)
+            ps=[prod(mul(v,q)) for v in powers]
+            assert sum(ps)==0
+            print('three signed products',seed,ps)
+
+    def verify_rotated_cut():
+        def ray(q):
+            return q if next(x for x in q if x)>0 else tuple(-x for x in q)
+        H=[tuple(F(v,2) for v in (1,*s)) for s in product((1,-1),repeat=3)]
+        G={ray(mul(a,b)) for a,b in product(H,repeat=2)}
+        seed=(1,2,4,9)
+        def act(x,a,b):
+            return ray(mul(mul(a,x),conj(b)))
+        orbit={act(seed,a,b) for a,b in product(G,repeat=2)}
+        def event(x):
+            u=act(x,(1,0,0,2),(1,0,0,1))
+            assert 0 not in u and sum(j*j for j in u)==10*sum(j*j for j in x)
+            return all(j<0 for j in u[1:])
+        I={x:int(event(x)) for x in orbit}
+        count={x:sum(I[act(x,a,b)] for a,b in product(H,repeat=2)) for x in orbit}
+        mu=F(sum(I.values()),len(orbit))
+        joint=sum(I[q]*count[q] for q in orbit)
+        c1=F(joint,144*64)-mu**2
+        c2=sum((F(n,64)-mu)**2 for n in count.values())/144
+        assert len(orbit)==144 and sum(I.values())==14 and joint==80
+        assert c1==F(-1,1296) and c2>0
+        assert c2==F(5,5184) and -c1/(c2-c1)==F(4,9)
+        a=F(207,10000)
+        ta=F(1,4)+a/2
+        for x in (F(0),a,F(1,4)):
+            t=F(1,4)+x/2
+            p=(1-t)*(F(4,9)-ta/3)+t*(F(7,9)-ta/3)
+            assert (1-p)*c1+p*c2==(x-a)/3456
+        print('rotated sign-slot mass, joint event pairs, link forms at lags 1 and 2',mu,joint,c1,c2)
+        print('minimal two-step fraction for this single witness',-c1/(c2-c1))
+
+    verify_native_word()
+    verify_reflection_orbits()
+    verify_holding()
+    verify_positive_pell()
+    verify_transfer_traces()
+    verify_octants()
+    verify_slot_purity()
+    verify_quartic()
+    verify_rotated_cut()
+    verify_anonymous_paths()
+    verify_coherent_phase()
+    verify_path_dephasing()
+    verify_curve()
+    verify_path_walsh()
+    verify_address_effect()
+    verify_orbits()
+    verify_integral()
+
+
+def verify_hidden_prime():
+    from flint import acb
+
+    with ctx.workprec(144):
+        edge=(arb(16385)/16384)**4096
+        def score(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        smooth=acb.integral(lambda g,analytic:score(g),1,edge).real/(edge-1)
+        for X in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass+=n*w
+                weighted+=n*w*score(arb(n)/X)
+            mean=weighted/mass
+            for label,num,den in [('phase',81,256),('one-tag loss',81,2048),('Walsh OR',207,256),
+                                  ('all address effects',1139397,1360216),('joint',15,16)]:
+                strength=arb(num)/den
+                p=strength*(1+2*mean)/4
+                r=strength*(1+2*smooth)/4
+                assert p<r and (p-r-strength*(mean-smooth)/2).contains(0)
+                print('native path sum',X,label,p.str(15),r.str(15),'gap',(p-r).str(13))
+
+
+def verify_reflection_prime():
+    from flint import acb
+    with ctx.workprec(144):
+        edge=(arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        flat=acb.integral(lambda g,analytic:mark(g),1,edge).real/(edge-1)
+        separator=arb(207)/10000
+        for X in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass+=n*w
+                weighted+=n*w*mark(arb(n)/X)
+            x=weighted/mass
+            t=(1+2*x)/4
+            ret=(1+2*((1-t)/4+t/16))/48
+            assert (ret-(arb(15)/512-x/256)).contains(0)
+            def calibrated(y):
+                td=(1+2*separator)/4
+                ty=(1+2*y)/4
+                p=(1-ty)*(2-td)/3+ty*(3-td)/3
+                eigen=-(1-p)/2+p/4
+                assert (eigen-(y-separator)/8).contains(0)
+                return eigen
+            ep,ef=calibrated(x),calibrated(flat)
+            if X==4096:
+                assert ep<0<ef
+            print('prime link',X,'48-state return',ret.str(15),'gap',((flat-x)/256).str(13),
+                  '72-state eigen',ep.str(15),'reference',ef.str(15))
+
+def verify_octant_source():
+    from flint import acb
+    with ctx.workprec(144):
+        edge=(arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        flat=acb.integral(lambda g,analytic:mark(g),1,edge).real/(edge-1)
+        a=arb(207)/10000
+        for X in (4096,65536):
+            atoms=prime_power_atoms(X,floor_certified(X*edge))
+            mass,value=arb(0),arb(0)
+            for n,w in atoms:
+                mass+=n*w
+                value+=n*w*mark(arb(n)/X)
+            x=value/mass
+            def returns(z):
+                lam=arb(1)/8-(z-a)/32
+                c=[arb(5)/36+lam**k/9 for k in (1,2,3)]
+                zhat=a+4-32*(c[2]-c[1])/(c[1]-c[0])
+                assert (zhat-z).contains(0) and (zhat-z).abs_upper()<arb('1e-30')
+                return c
+            cp,cf=returns(x),returns(flat)
+            assert ((cp[0]-cf[0])-(flat-x)/288).contains(0)
+            assert cp[0]>cf[0]
+            if X==4096:
+                assert (x-a)/8<0<(flat-a)/8
+            print('eight-slot prime',X,'lag one',cp[0].str(16),'reference',cf[0].str(16),
+                  'gap',(cp[0]-cf[0]).str(12),'lag two gap',(cp[1]-cf[1]).str(12))
+
+def verify_native_cycle_prime():
+    from flint import acb
+
+    with ctx.workprec(144):
+        edge=(arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        flat=acb.integral(lambda g,analytic:mark(g),1,edge).real/(edge-1)
+        for scale in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(scale,floor_certified(scale*edge)):
+                mass+=n*w
+                weighted+=n*w*mark(arb(n)/scale)
+            mean=weighted/mass
+            for size,strength in ((2,arb(2)/3),(58,arb(2522)/3363)):
+                prime=strength*(1+2*mean)/4
+                smooth=strength*(1+2*flat)/4
+                assert prime<smooth and (prime-smooth-strength*(mean-flat)/2).contains(0)
+                print('native two-letter frame',scale,size,prime.str(15),smooth.str(15),
+                      'gap',(prime-smooth).str(13))
+
+
+def verify_binomial_exposure():
+    from flint import acb
+    def binomial_tail(total, cut, prob, tolerance):
+        """Sum from cut up, enclosing the omitted upper tail by a geometric tail."""
+        complement = 1-prob
+        odds = prob/complement
+        remaining = total-cut
+        log_mass = ((arb(total+1).lgamma()-arb(cut+1).lgamma()-arb(remaining+1).lgamma())
+                    + cut*prob.log()+remaining*complement.log())
+        mass = log_mass.exp()
+        result = arb(0)
+        for k in range(cut, total+1):
+            ratio = odds*(total-k)/(k+1)
+            if (k-cut)%256==0:
+                assert ratio < 1
+                remainder = mass/(1-ratio)
+                if remainder < tolerance:
+                    return result.union(result+remainder)
+            result += mass
+            mass *= ratio
+        return result
+
+
+    def bayes_error(total, p, q):
+        assert p<q
+        cut = (total*((1-p)/(1-q)).log()/(q*(1-p)/(p*(1-q))).log()).ceil().unique_fmpz()
+        assert cut is not None
+        cut = int(cut)
+        tolerance = arb(1)/10**20
+        return (binomial_tail(total, cut, p, tolerance)
+                +binomial_tail(total, total-cut+1, 1-q, tolerance))/2
+
+
+    def verify_risk(search=False):
+        with ctx.workprec(256):
+            from fractions import Fraction as F
+            from math import comb
+            for n in (12,19):
+                p0,q0=F(1,4),F(1,2)
+                exact=sum(comb(n,k)*min(p0**k*(1-p0)**(n-k),q0**k*(1-q0)**(n-k))
+                          for k in range(n+1))/2
+                computed=bayes_error(n,arb(1)/4,arb(1)/2)
+                assert computed.contains(arb(exact.numerator)/exact.denominator)
+            edge = (arb(16385)/16384)**4096
+            def mark(g):
+                return (2*g*(g*g-1)/(1+g*g)**2)**2
+            ref = acb.integral(lambda g,analytic: mark(g), 1, edge).real/(edge-1)
+            mass, scored = arb(0), arb(0)
+            X = 4096
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass += n*w
+                scored += n*w*mark(arb(n)/X)
+            efficiency=arb(18720)/18769
+            p,q=[efficiency*(1+2*mean)/4 for mean in (scored/mass,ref)]
+            target=arb(1)/20
+            # Search on demand; the published replay also verifies both boundary counts.
+            low,high=(356000000,357000000) if search else (356451249,356451250)
+            if search:
+                while high-low>1:
+                    mid=(low+high)//2
+                    error=bayes_error(mid,p,q)
+                    if error < target:
+                        high=mid
+                    elif error > target:
+                        low=mid
+                    else:
+                        raise ArithmeticError('undecided comparison at '+str(mid))
+            for number in (low,high):
+                error=bayes_error(number,p,q)
+                print('finite return risk',number,error.str(24),flush=True)
+                assert (number==low and error>target) or (number==high and error<target)
+
+
+    verify_risk()
+
+
 def verify_prime_cut():
     from flint import acb
 
@@ -4236,6 +5109,14 @@ def verify_split_rotors():
     verify_prime_port()
     verify_two_cuts()
     verify_prime_cut()
+    verify_axis_height()
+    verify_two_cycle_power()
+    verify_binomial_exposure()
+    verify_native_cycles()
+    verify_native_cycle_prime()
+    verify_reflection_prime()
+    verify_octant_source()
+    verify_hidden_prime()
     certify_acceptance_kernel()
 
 

@@ -2,6 +2,40 @@
 
 以下比较采用原生霍普夫探针读数的标定盒距。[原生门校准](appendix-a-native-gate-calibration-and-clocks.md)
 
+## 限制在一条大圆时，哪些三点读数仍可见？ {#ou-great-circle-three-point-orders-details}
+
+`ARGUED` 当三个端点都在同一条大圆上时，实 Bargmann 乘积的平均值已由三个成对边缘确定。仍可在同次试验读三边的实保真度 $\kappa_{ij}=\cos^2(\theta_i-\theta_j)$，记录 $O=\prod_{i<j}(1-\kappa_{ij})$。若三条边各用一次给定端点后独立的保真度测验，则 $EO$ 就是三次全部失败的概率。这个读数不必指定哪一个端点特殊，也不必知道圆弧中心。三项 $\cos(2\theta_i+2\theta_j-4\theta_k)$ 的循环平均等于 $(16/3)O$ 加上只依赖两点的项。
+
+以半长为 $r$ 的弧上三个独立均匀端点作参考，对三项谐波的平均逐坐标中心化并用其上确界归一。取正负两种倾斜密度，强度 $0<c<1$，三组成对边缘均保持原样。全失败率分别为 $(8+c)r^6/45+O(r^8)$ 和 $(8-c)r^6/45+O(r^8)$，两率之比趋于 $(8+c)/(8-c)$。对于保持交换、共同转动与反射对称的固定光滑读数，低于六阶的项都由成对边缘决定。若制备之初选定一个端点，可保留四阶三点项。在已可交换的制备上事后指定端点，两种读法的期望仍与循环平均一致。[圆弧上的三体谐波、锐六阶与读数比](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313124445)
+
+在预先指定端点的实验中，制备时让首两点对称，并给第三点一个固定角色。参考角独立均匀分布于 $[-r,r]$，其中 $0<r\le\pi/8$。令 $m=\sin(4r)/(4r)$、$U(t)=\sin(2t)/\sin(2r)$、$V(t)=(m-\cos(4t))/(1-\cos(4r))$。由于 $U,V$ 均值均为零，密度 $1\pm c\,U(\theta_1)U(\theta_2)V(\theta_3)$ 保持每一组两点边缘。令 $d_{ij}=2\kappa_{ij}-1$，用同组三点的三个平方重叠可读得 $H=2d_{13}d_{23}-d_{12}=\cos(2\theta_1+2\theta_2-4\theta_3)$。两种制备的 $H$ 均值相差 $(256c/405)r^4+O(cr^6)$。共同转动整段圆弧保持 $H$。 [指定端点的制备与有限半径计算](https://github.com/the-omega-institute/trureturing-experiments/blob/5b049cc3516ea81048b80bd61104cfddfff0c96e/experiments/ch39-omega-research/replay/ch39-labelled-circle-arcs.md)
+
+## 两个门设置下的圆腰指针 {#ou-two-settings-round-waist-pointers}
+
+`MODEL` 在真实圆腰上，取 $c=12/13$、$s=5/13$。三腿路线依次经过 $e_1$、$(c,s,0)$、$(c^2,cs,s)$、$(c^3-s^2,c^2s+cs,cs)$，两处接合均为直角。记总角长 $A=3\arccos c$，端点内积 $H=1403/2197$。令 $D=\arccos(2H-\cos A)$，两腿路线以角长 $(A+D)/2$ 与 $(A-D)/2$ 在直角处相接。两腿角长的余弦乘积等于 $H$，故可配准到三腿路线的同一对端点。两路去程的腰面弧长同为 $f_0A$，再沿同一段短弧回到 $e_1$。在超静态乘积度规下，从同一时刻出发，以相同的恒定亚光速行进并把转向理想化为瞬时动作，两路的坐标历时相同，固有时也相同。 [真实圆腰的度量与联络](appendix-a-actual-body-transport.md#ou-waist-central-refinement) [短弧转子与接续](appendix-a-arc-body-transport.md#ou-round-frame-common-continuation)
+
+从初始指针 $e_2$ 开始，按上述短弧转子合成输运。选取两腿路线的拐点，使三腿与两腿路线返回时的指针分别为 $p_3=e_2$ 和 $p_2=C e_2+S e_3$。两指针的夹角为 $J$，其中 $S=\sin J=23/144$、$C=\cos J>0$。在名义分析轴 $w=(p_3-p_2)/\|p_3-p_2\|$ 上，两枚指针的带符号投影相反，记忆功率相同。对每条路线分别取两份末态制备，施加原生地址 $30030$ 与 $14$ 对应的门，并用同一实际单位分析轴 $a=(a_1,a_2,a_3)$ 读数。两道门均把 $e_2$ 送到 $e_3$，分别把 $e_3$ 送到 $e_1$ 与 $-e_1$。记录各档带标签的记忆功率及其互补值。
+
+两档中，三腿路线的功率均为 $a_3^2$，两腿路线的功率分别为 $(Ca_3+Sa_1)^2$ 与 $(Ca_3-Sa_1)^2$。两档功率差的绝对值取较大者，得到 $S^2|a_1^2-a_3^2|+2CS|a_1a_3|\ge S^2(1-a_2^2)$。若 $a$ 与 $w$ 的夹角至多为 $J/2$，则 $|a_2|\le S$。在这个范围内，$a=(0,S,-C)$ 达到最小间距 $S^2C^2=10689503/429981696$。若允许偏差达到 $\pi/2-J/2$，则可取 $a=e_2$，两路在两档的记忆功率均为零，而施门前的带符号读数分别为 $1$ 与 $C$。
+
+由经典 RH 的临界线结论写 $\rho=1/2+i\gamma$。把每档的记忆振幅乘以 $2^{\rho-1/2}$，再取相对于共同相位原点 $\vartheta$ 的实部并平方。两条路线与两档共用同一安装和相位原点，两者均不随零点改变。对高度 $23$ 以内的两个正零点 $\gamma_1,\gamma_2$ 等权平均时，每档功率差乘以两个 $\cos^2(\gamma_j\log 2-\vartheta)$ 的平均值。该因子在所有 $\vartheta$ 上的最小值为 $(1-|\cos((\gamma_2-\gamma_1)\log 2)|)/2$，由纵坐标区间可知它至少为 $0.46925$。在 $J/2$ 的安装偏差内，至少一档的总体均值之差的绝对值因此大于 $2\cdot0.0058$。若每条路线的每档总体均值报告的绝对误差至多为 $0.0058$，同一安装和相位原点下，两路仍无法给出相同的两档报告。 [@thm-ou-ch03-imported-rh] · [正零点证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [两档安装界与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326205247)
+
+## 四个 Gram 指标的路线读数 {#ou-four-route-gram-indices}
+
+**四个 Gram 指标保留的路径信息（`MODEL / ARGUED / CERT`）。** 在[八分体实验](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)中，直达与折线路径在定向的终点切平面上相差四分之一圈转动。以[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)为输入，带符号零点纵标的缩放凯莱相位为 $z_\gamma=(8-i\gamma)/(8+i\gamma)$。允许附加的相位制备给出反足对称的圆周概率律 $\mu$，记其矩为 $m_j=\int z^j\,d\mu(z)$，设 $m_2=\sigma u e^{i\phi}$，其中 $\sigma=\pm1$ 标记路线，$1/410\le u\le1$、$|\phi|\le\beta$，且 $(\cos\beta,\sin\beta)=(12/13,5/13)$。四分之一圈转动使 $m_2$ 反号。取已标定参照律 $\nu$，其矩为 $b_j$，并要求其平方映像反足对称。读出单项式 Gram 矩阵的行列式
+
+$$
+D_S(\mu,\nu,g)=\det\left(\frac{g m_{j-k}+b_{j-k}}2\right)_{j,k\in S}.
+$$
+
+同一制备的多次读数共用增益 $g\in[0.9899,1.0101]$，而两种假设可分别拟合增益、幅度及相位。只转动信号四分之一圈时，所有两指标行列式均看不到差异。因为奇数阶 $m_j$ 及 $b_{4j+2}$ 都为零，非对角元素的模长不变。两种概率律共同转动时，矩阵作对角酉共轭，所有主行列式均不变。辨识需要共同的参照坐标系。
+
+取 $U(v)=(1+iv)/(1-iv)$、$z=U(10^{-8})$、$\zeta=U(-7/60000)$，对 $\zeta z,\zeta iz,\zeta\bar z,\zeta\overline{iz}$ 各赋等质量。使用带标签的四个参照律 $\nu,i\nu,\bar\nu,i\bar\nu$ 以及指标集 $S=\{0,2,5,7\}$。记 $H=b_3\bar b_5+b_5\bar b_7=h+ik$、$M=\Im(b_3\bar b_7)$、$a=0.9899$、$p=1+a$、$d=a\cos\beta/410$、$y=a\sin\beta/410$。对四个行列式作带符号的线性组合，可分别读出 $gm_2$ 的实部与虚部对比。共同绝对误差的锐半径为 $d(ph+yM)/4$，落在 $(0.00055435334647814440925,0.00055435334647814440926)$ 内。取等号时，相对于 Haar 测度密度为 $1+2\Re(\bar m_2 z^2)$、满足 $gm_2=\pm d+iy$ 且 $g=a$ 的两种概率律容许同一组四次读数。
+
+这两种概率律也给出了所有四个连续指标方案的上界，即使下一次参照律依赖于以往读数。其误差半径小于 $0.000554353346478138372852$。因此，每个原始行列式读数的绝对误差为 $0.000554353346478141$ 时，非连续指标保证辨识，连续指标仍容许共同记录。这个严格改进针对所规定的参照律类别，并假定两组时滞有同样的误差预算。[锐半径与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292611804)
+
+若能重新加权并拆分质量，实际 RH 零点纵标也能实现上述矩下界。先给出非负权 $(64+\gamma^2)^2\operatorname{sinc}^{10}(\gamma/80)$，其中 $\operatorname{sinc}(t)=\sin(t)/t$，在零处取一。在[正时滞显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)中使用 $[-1/80,1/80]$ 上均匀律的十重卷积，将中心位于 $\log 2$ 的素数 2 窗与中心位于 $\log(5/2)$ 的空窗混合，使两者的极点与 Gamma 背景相消。通过随机四分之一圈转动实现两个带符号的余弦乘子，再将相位共轭和反足配对。截取 $|\gamma|\le1024$ 并计入重数，归一化保留权后，标定前得 $u>49/20000$，当时滞误差至多为 $10^{-8}$、混合概率误差至多为 $10^{-7}$ 时仍有 $u>1/410$。这些算术制备的保证来自圆周概率律的分辨界。在受限实际零点制备族中能否达到锐半径仍是开放问题。[谱权与尾项计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292611804)
+
 ## 原生探针能恢复哪些轴向校准预算？ {#ou-native-mixed-budget-inversion}
 
 `ARGUED` 在混合误差模型中令 $P=u+v$、$Q=e+2v$，其中 $2v$ 属于第一球，$2u$ 属于第二球，$e$ 为共同漂移预算。在中央严格平衡间隙附近，正号平衡见证采用独立球心偏移 $2v,-2u$ 和共同偏移 $e$。在固定的对角标架内，两个实际球心的角度为 $Q$ 和 $\pi+Q-2P$。固定这两个球心，在正号平衡邻域取极小，得到相同的值。固定球心下的每个可行对都满足原预算，混合比较的极小见证也恰好使用这两个球心。因此平衡值局部是解析函数 $\mathscr B(P,Q)$，且轴向标架导数给出 $\partial_Q\mathscr B(0,0)<0$。反射见证给出相同的值。[混合校准与平衡见证](https://github.com/the-omega-institute/trureturing-books/pull/4991)

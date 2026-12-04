@@ -371,3 +371,109 @@ $$
 This is zero for $\nu\le M_0$. Hence one may use any fixed smooth prime cutoff $g(q/Q)$ with $g=1$ on $[0,1]$, $g=0$ on $[2,\infty)$, taking $Q=x/M_0$. For every $q>Q$ in the packet, $\nu\le M_0e^{A/T}<M_0+1$ and the added coefficient vanishes.
 
 The single mollifier $M_{\rm sm}(s)=\sum_m\mu(m)(1-F_0(m/M_0))m^{-s}$ and the prime polynomial $P_Q(s)=\sum_q\Lambda(q)q^{-s}g(q/Q)$ give the same critical-line pairing with $[\zeta(s)M_{\rm sm}(s)-1]P_Q(s)$ in place of the difference of products. The $-P_Q(s)$ term pairs to zero exactly, since $q\le2x/M_0$ is outside the compact logarithmic packet. One may use $M_0=\lfloor T^{1/2}/(4L^{20})\rfloor$ for every retained center. The same mollifier therefore serves all the original signed azimuth coefficients.
+
+#### A smaller dual range at centers near $T^2$ {#ou-native-prime-normalizer-dual-slopes}
+
+Fix $0\le\delta<1/2$ and $0<\kappa<1/2-\delta$. For the part of the fixed-prime pairing with $T^2/L^4\le x\le T^{2+\delta}$, apply the balanced smooth approximate functional equation to the zeta factor. It gives a direct sum and a dual sum, both with complementary index $\ell\le T^{1/2+\epsilon}$ for fixed sufficiently small $\epsilon>0$. The free phase on the direct side is $t\log(x/(mq\ell))$. On the dual side the saddle is $t_*=2\pi x\ell/(mq)$. In the leading dual sum every reduced slope $\ell/m=a/b$ satisfying
+$$
+ \max(a^2 b,a^3)\le T^{1/2-\delta-\kappa}
+$$
+can be removed with separate error $O_\eta(T^{-\kappa/2+\eta})$ for each fixed $\eta>0$ before pairing with the original $a_m$. Here the sum over common multiples of $a,b$ is taken before applying the bound.
+
+For the functional equation, use the completed-zeta weight
+$$
+ V_s(\ell)=\frac1{2\pi i}\int_{(3)}
+ e^{z^2}\pi^{-z/2}\frac{\Gamma((s+z)/2)}{\Gamma(s/2)}
+ \ell^{-z}\frac{dz}{z}.
+$$
+Shifting this integral with zeta inserted and using the functional equation gives the weights $V_s(\ell)$ and $V_{1-s}(\ell)$. The crossed poles of the completed function contribute exponentially small terms in the supported height range. Stirling gives arbitrarily rapid decay beyond $\ell/\sqrt t\gg1$, including fixed derivatives of these weights with respect to $t$. Smoothly cutting to $T/(2L)\le t\le2T$ costs less than any power of $T^{-1}$ by the Gevrey tails. On the direct side integration by parts removes $|\log(x/(mq\ell))|>T^{-1+\epsilon}$. When $\nu=m\ell\le T^{1/2-\epsilon}$, the mollifier is on its plateau and a negative-line shift in $V_s$ makes $V_s(\nu/m)=1$ to arbitrary power precision. The sum over $m\mid\nu$ then vanishes except at $\nu=1$. That term is outside the compact logarithmic packet.
+
+On the dual side the phase is $t(1+\log(t_*/t))+\pi/4$ by Stirling. Its derivative is $\log(t_*/t)$ and its Hessian at the saddle is $-1/t_*$. The stationary factor is $\sqrt{2\pi t_*}e^{it_*}$ after the Hessian phase cancels $\pi/4$. The leading sum is
+$$
+ -\frac{\sqrt{x}}{N(T)}
+ \sum_{m,q,\ell}\frac{\mu(m)(1-F_0(m/M_0))\Lambda(q)g(qM_0/x)}{mq}
+ e^{it_*} w(t_*/T)V_{1/2-it_*}(\ell).
+$$
+Here a smooth height cutoff is understood and $t_*$ is restricted to $[T/(4L),4T]$. Integrating by parts removes other saddles. Each successive stationary coefficient costs $T^{-1}$ times powers of $L$. The total absolute prefactor after the $\ell$ cutoff is at most $(\sqrt{x}/N(T))T^{1/2+\epsilon}O(L^3)$. Hence the corrections are power-small in the displayed $x$ range for sufficiently small $\epsilon$.
+
+Write $m=br,\ \ell=ar$ with $(a,b)=1$. The phase and height now depend on $a,b,q$ only. For squarefree $b$, the sum over $r$ after factoring out $1/b$ is
+$$
+ \sum_r\frac{\mu(br)}r(1-F_0(br/M_0))V_{1/2-it_*}(ar).
+$$
+Set $R_0=\min(M_0/b,\sqrt{t_*}/a)$. Under RH this is $O_\rho(b^\rho R_0^{-1/2+\rho})$ for $R_0\ge2$ and every fixed $0<\rho<1/2$. To see this, convolve $\mu$ with the indicator of integers supported on the primes of $b$, obtaining $\mu(r)1_{(r,b)=1}$. The RH Mertens estimate bounds its partial sums by $O_\rho(b^\rho u^{1/2+\rho})$, since $\prod_{p\mid b}(1-p^{-1/2-\rho})^{-1}\ll_\rho b^\rho$. Its harmonic series converges to zero by the Euler product. Subtract this zero series and use partial summation. The smooth weight differs from one below $R_0$ by $O_D((r/R_0)^D)$ with corresponding derivative bounds, and has uniformly bounded total variation above $R_0$. These follow from the plateau of $F_0$, shifting $V_s$ left and right, and Gaussian suppression of the distant gamma poles. If $b$ is not squarefree, every summand is zero.
+
+For $a\in[U,2U)$, $b\in[B,2B)$, one has $R_0\gg T^{1/2}/(L^{20}\max(U,B))$. The sum over $a$ costs $O(U)$, the harmonic sum over $b$ is $O(1)$, and $\sum_q\Lambda(q)/q=O(L^2)$ on the finite support. The full bound for the block is therefore
+$$
+ T^{\delta/2-1/4+o(1)}(U\sqrt B+U^{3/2}).
+$$
+A block meeting the excluded set satisfies $U^2 B,U^3\le T^{1/2-\delta-\kappa}$; summing over the $O(L^2)$ blocks proves the claim. The signed pairing of the surviving slopes and direct terms is the remaining estimate.
+
+On dyadic prime blocks $q\asymp P$, write $Y=xa/(bP)=P^\beta$. Put $e(y)=e^{2\pi i y}$. If $1/2\le\beta\le7/6$, Vaughan's identity and second derivatives bound each subinterval sum of $\Lambda(q)e(xa/(bq))$ by $P^{1-\eta_2(\beta)+o(1)}$, where
+$$
+ \eta_2(\beta)=
+ \begin{cases}
+  \beta/10 & 1/2\le\beta\le5/7,\\
+  (2-\beta)/18 & 5/7\le\beta\le7/8,\\
+  (6-5\beta)/26 & 7/8\le\beta\le7/6 .
+ \end{cases}
+$$
+Take Vaughan's two cutoffs to be $P^v$ and the differencing length to be $P^h$, with a sufficiently small constant factor in the latter. The Type I phase is $C/(mn)$, $C=xa/b$, and its second derivative in $n$ is of size $Y/(P/m)^2$. For Type II first use Cauchy–Schwarz in a block $m\asymp M$ and difference with shift $j$ in $n\asymp N$, where $MN\asymp P$. The second derivative of $(C/m)(1/(n+j)-1/n)$ has size $(Yj/N)/M^2$. Summing the derivative-test bounds gives the five savings
+$$
+ 1-2v-\beta/2,\quad \beta/2,\quad h/2,\quad
+ (1+v-\beta-h)/4,\quad(v+\beta+h-1)/4.
+$$
+On the three $\beta$ intervals take respectively $(v,h)=((5-3\beta)/10,(5-3\beta)/10)$, $((4-2\beta)/9,1-\beta)$ and $((5-2\beta)/13,(6-5\beta)/13)$. Their minima give $\eta_2$.
+
+For $15/14\le\beta<3/2$, third derivatives give saving $\eta_3(\beta)=(3-2\beta)/24$. A phase with third derivative of size $Z/N^3$ on an interval of length at most $N$ has sum $O(N^{1/2}Z^{1/6}+NZ^{-1/6})$, by differencing and the second derivative test. In Type I use $Z=Y$ and $N=P/m$, which gives savings $1/2-v-\beta/6$ and $\beta/6$. In the differenced Type II sum use length $M$ and $Z=Yj/N$, giving $h/2$, $(1+2v-\beta-h)/12$ and $(v+\beta+h-1)/12$. The choice $v=3/8-\beta/12$, $h=1/4-\beta/6$ gives $\eta_3$.
+
+For a contributing block with $P=T^s$, the saddle condition gives $\beta=1/s+O(\log L/L)$. The original amplitude in $q$, after removing $1/(bq)$, has sup norm and total variation bounded by the harmonic Möbius bound above, up to powers of $L$. This follows by the same Mellin shifts after one scaled height derivative, since the derivative of the constant term vanishes. Partial summation gains the prime saving without altering the cofactor or azimuth weights. For $T^{29/30}\le q\le T^{31/30}$ the saving in $T$ is at least $2/65-o(1)$ by $\eta_2$. For any fixed $0<\sigma\le1/6$ and $q\ge T^{2/3+\sigma}$ it is at least $\sigma/8-o(1)$, using $\eta_3$ up to $s=14/15$ and $\eta_2$ above it. A gain $T^{-d+o(1)}$ enlarges the excluded slope range to $\max(a^2b,a^3)\le T^{1/2-\delta+2d-\kappa}$ by the same dyadic estimate. All common multiples stay in the amplitude.
+
+#### Prime factors and sparse complementary products {#ou-native-prime-normalizer-direct-restrictions}
+
+Both half-length sums can use ordinary primes in place of $\Lambda(q)$. The respective errors are $O(T^{-1/4+o(1)})$ and $O(L^{-11})$ per retained center. On the direct side use $\nu=m\ell$ and the product window from the functional-equation split. The number of admissible $\nu$ for fixed $q$ is $O(1+xT^{-1+\epsilon}/q)$, with at most $\tau(\nu)=T^{o(1)}$ choices of $m$ for each. The integral and its normalization give $O(1/(L\sqrt x))$ per product after removing the $\Lambda(q)$ factor. Proper prime powers have total $\Lambda$ weight $O(\sqrt P)$ on any dyadic interval $[P,2P]$, by the Chebyshev bound on ordinary primes applied to each exponent. Summing with the bounds $q\gg x/T^{1+\epsilon}$ and $q\ll x/M_0$ gives
+$$
+ T^{o(1)}\big(M_0^{-1/2}+T^{-1/2+3\epsilon/2}\big).
+$$
+
+At a dual saddle, the sum over $\ell$ of absolute weights is $O(\min(\sqrt T,Tmq/x))$. The first bound uses the rapid decay of the zeta weight and the second uses the upper height cutoff. Split the proper powers at $q=x/(m\sqrt T)$. The dyadic weight bound gives
+$$
+ \sum_{q\ {\rm proper}}\frac{\Lambda(q)}q\min(\sqrt T,Tmq/x)
+ \ll \sqrt{T^{3/2}m/x}.
+$$
+With the stationary prefactor $\sqrt x/N(T)$ and the sum of $m^{-1/2}$, this costs $O(T^{3/4}\sqrt{M_0}/N(T))=O(L^{-11})$. Each retained higher stationary term adds a negative power of $T$ times fixed powers of $L$, since its differentiated height weights retain rapid decay in $\ell/\sqrt T$.
+
+For the direct sum set $R_1=M_0\sqrt T$. For any subset of complementary products $\nu$ with weighted dyadic count $\sum_{Y\le\nu<2Y}\tau(\nu)\ll Y\log(2Y)E$, its normalized contribution is bounded by
+$$
+ O\left(E\left[\frac{R_1L}{\sqrt x}
+       +\frac{\sqrt x}{T}L^2\log(2L)\right]\right)
+$$
+up to an error smaller than any fixed inverse power of $T$. To see this, write $\lambda=\log(x/(\nu q))$ and let $I_\ell(\lambda)$ be the direct height integral. For fixed $B,J$ its bound is
+$$
+ |I_\ell(\lambda)|/T\ll_{B,J}
+ (1+\nu/R_1)^{-B}(1+T|\lambda|)^{-1}
+                  (1+T|\lambda|/L^{12})^{-J}.
+$$
+The first derivative of the smoothed height weight has bounded integral norm. Its $j$th derivative costs $(L^{12}/T)^{j-1}$ in that norm by differentiating the two endpoint kernels. For $V_{1/2+it}(\ell)$, the differentiated left and right Mellin shifts give fixed $j\ge1$ bounds of order $t^{-j}\min((\ell/\sqrt t)^B,(\ell/\sqrt t)^{-B})$, with negligible residues. Their integral over the height range is $O((L/T)^{j-1}(1+\ell/\sqrt T)^{-B})$. The product rule and integration by parts give the kernel. Outside $\nu q\asymp x$, enough derivatives give a power saving. On that range sum over $q$ on its integer lattice. The integral of the scaled kernel with $J=2$ is $O(\log(2L))$, so this costs $O(L[1+x\log(2L)/(\nu T)])$ including $\Lambda(q)$. Use $T/N(T)\asymp L^{-1}$ and sum the dyadic $\nu$ blocks with the factor $(1+\nu/R_1)^{-B}$.
+
+If $\nu$ has a square divisor $d^2$ with $d\ge D$, one may take $E\ll(\log(2D))^2/D$. Indeed $\tau(d^2k)\le\tau(d^2)\tau(k)$ and $\tau(d^2)\le d_3(d)$, and the tail of $\sum_{d\ge D}d_3(d)/d^2$ gives this bound. For $x\le T^2L^{C_1}$ with fixed $C_1\ge0$, take $D=L^{6+C_1/2}$ to obtain $o(L^{-3})$ per center.
+
+If $\nu$ has a divisor at least $D$ supported on primes at most $y$, the same argument allows
+$$
+ E=\sum_{\substack{d\ge D\\P^+(d)\le y}}\frac{\tau(d)}d
+ \le D^{-\eta}\prod_{p\le y}(1-p^{-1+\eta})^{-2}.
+$$
+With $y=L^b$ for fixed $b>0$, take $\eta=(\log\log y)/(2\log y)$. The logarithm of the product is $o(\log L)$, since $\sum_{p\le y}p^{-1+\eta}\ll\sqrt{\log y}\log\log y$. For $D=\exp(K(\log L)^2/\log\log L)$ with $K>2b(C_1/2+5)$, this again costs $o(L^{-3})$ per center. Both deletions preserve the original azimuth weights. The remaining direct prime sum still needs to be estimated jointly with the surviving dual terms.
+
+For the same range $T^2/L^4\le x\le T^2L^{C_1}$, the direct sum can be restricted to $M_0<\nu\le T/L^{18}$ and $|\log(x/(\nu q))|\le L^{13}/T$, with error $O_D(L^{-D})$ for any fixed $D$. The upper cuts use spare powers of the two rapid factors in the height-integral bound. For $\nu\le M_0$, all divisors lie on the mollifier plateau. The constant term of $V_{1/2+it}$ cancels by Möbius inversion, apart from $\nu=1$, whose $q$ lies outside the compact logarithmic packet. On the retained heights, $\ell\le M_0$ gives $\ell/\sqrt t\ll L^{-39/2}$. A negative Mellin shift therefore gives arbitrary inverse-logarithmic accuracy for $V_{1/2+it}(\ell)-1$ and its scaled derivatives. The same height-integral estimate removes this remainder.
+
+On the restricted window, $q\le x e^{L^{13}/T}/(M_0+1)<x/M_0$, so the smooth prime cutoff equals one. Also $q\gg T L^{14}>\nu$, making $q$ the unique largest prime factor of $\nu q$. For fixed $x$ the logarithmic centers $\log(x/\nu)$ at successive $\nu$ differ by $\log(1+1/\nu)\gg L^{18}/T$, so all these prime windows are disjoint at that $x$.
+
+For exact overlaps across the original prime modes, let $S$ be their fixed set of primes and choose the admissible shorter $M_0=\lfloor\sqrt T/(4L^H)\rfloor$ with $H\ge C_1+30$. The upper $\nu$ bound becomes $T/L^{H-2}$. The divisor bound for finite $S$, with $\eta=1/2$, allows restriction to $\nu=sr$ with $s<L^{C_1+12}$ supported on $S$ and $r$ coprime to $S$. Its error is $O(L^{-4}\log(2L))$ per center. Since $x$ is supported on $S$ as a rational number, equality of $x/\nu$ and $x'/\nu'$ is equivalent to $r=r'$ and $x/s=x'/s'$, by valuations outside $S$. In a group of even-azimuth modes, each $v_p(s)$ is fixed modulo four, since all the $x$ are fourth powers. The common phase permits exact addition of the original signed coefficients in such a group.
+
+More generally, if $x/x'=A/B$ in lowest terms and the two windows intersect, then $|A\nu'-B\nu|\ll B\nu L^{13}/T$. Orient the comparison so $B=\min(A,B)$. For $\min(A,B)\le L^{H-16}$ this integer must be zero. Thus two overlapping windows in this range have exactly the same center. Exact coincidences always have $A,B<L^{C_1+12}$ by the valuation criterion. The larger-ratio overlaps and the total signed estimate remain to be controlled.
+
+Windows with distinct centers can also be made disjoint across the entire band. Put $k=|S|$ and take $H\ge C_1+k+32$. For a pair of modes whose reduced ratio $r=x'/x$ has numerator and denominator above $L^{H-16}$, overlap implies $\|r\nu\|\ll L^{15-H}$, where $\|u\|$ is distance to the nearest integer. For $1\le h\le K=\lfloor L^{H-17}\rfloor$ we have $\|hr\|\ge\exp(-O((\log L)^2))$. To see this, apply Matveev's bound to the nonzero product $(h/a)\prod_{p\in S}p^{m'_p-m_p}-1$, where $a$ is the nearest positive integer to $hr$. The logarithmic height of $h/a$ is $O(\log L)$, the other bases are fixed, and the exponents are $O(L)$. When $a=0$, the lower bound on $r$ in the logarithmic band suffices. [Matveev's logarithm bound](https://doi.org/10.1070/IM2000v064n06ABEH000314)
+
+The geometric sums of $e^{2\pi i hr\nu}$ on a dyadic $\nu$ block are at most $\exp(O((\log L)^2))$. Erdős–Turán therefore bounds the overlap count on $[Y,2Y)$ by $O(Y L^{17-H})$, since $Y\gg M_0$ and the error from the harmonic sums is smaller than $Y$ times any fixed inverse power of $L$. There are $O(L^k)$ modes. After taking their union, Cauchy–Schwarz and $\sum_{\nu\le 2Y}\tau(\nu)^2\ll Y(\log(2Y))^3$ give total divisor weight $O(Y L^{(k+20-H)/2})$ among all offending $\nu$ at a given $x$. The direct kernel bound gives normalized cost $O(L^{(C_1+k+22-H)/2}\log(2L))=O(L^{-5}\log(2L))$ per center. Remove those windows and combine all exact coincidences by their common phase. The signed sum of the surviving prime counts and dual terms still needs a joint estimate.
+
+Each retained direct window may use the centered weight $(\log q)1_{q\ {\rm prime}}-1$. Replace its sharp ends by a fixed smooth function of $\log(q/q_0)/\omega$, with $q_0=x/\nu$ and $\omega=L^{13}/T$. The kernel tail bounds give arbitrary inverse-logarithmic accuracy for this change. At each retained height, the integral for the unit-density term is the Fourier transform in $y=\log(q/q_0)$ of $q_0^{1/2}e^{y/2}\psi(y/\omega)$. Integrating by parts $J$ times bounds it by $O_J(q_0^{1/2}\omega(|t|\omega)^{-J})$. The nonzero Poisson terms on the integer lattice are bounded in total by $O_J(q_0^{1/2}\omega(T/q_0)^J)$ by differentiating in $q$. Here $|t|\omega\gg L^{12}$ and $q_0/T\gg L^{H-6}$. Multiplication by the remaining height and divisor weights costs only powers of $L$, since $\sum_{\nu\le T}\tau(\nu)/\nu\ll L^2$ and $\sqrt{x}\omega\ll L^{C_1/2+13}$. Both bounds therefore give arbitrary inverse-logarithmic accuracy for the centered replacement.
