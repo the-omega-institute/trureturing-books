@@ -386,7 +386,7 @@ $$
 
    - **细分后还能读回同一张密度表吗？** 把母地址 $(i,j)$ 的末尾各添一位，四个子地址就是 $(2i+u,2j+v)$，其中 $u,v\in\{0,1\}$。要求细层态经过一次部分迹就能恢复任意未知母态。下面的全态域赋值定理说明新增比特能携带什么信息。
 
-::: {.theorem #thm-klein64-consistent-assignment title="保持所有母态的线性赋值" status="written-proof" proof="pf-klein64-consistent-assignment" doi="10.1103/PhysRevA.81.012313" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/1460"}
+::: {.theorem #thm-klein64-consistent-assignment title="保持所有母态的线性赋值" lean="D5/S3/Quantum/Decoherence/PechukasAssignment.positive_consistent_assignment_iff_product"}
 设 $S,E$ 为非零有限维复希尔伯特空间。复线性映射 $\Lambda:\mathcal L(S)\to\mathcal L(S\otimes E)$ 在所有密度矩阵 $R$ 上均满足 $\Lambda(R)\succeq0$ 与 $\operatorname{Tr}_E\Lambda(R)=R$，当且仅当存在同一个 $E$ 上的密度矩阵 $\tau$，使每个 $X\in\mathcal L(S)$ 都满足 $\Lambda(X)=X\otimes\tau$。
 :::
 

@@ -386,7 +386,7 @@ so $e\ge e_*$. To attain the bound, interchange two whole edges sharing an endpo
 
    - **Can refinement recover the same density matrix at the coarser level?** Append one bit to each index of the parent address $(i,j)$. Its four children are $(2i+u,2j+v)$ for $u,v\in\{0,1\}$. Require a single partial trace of the refined state to recover any unknown parent state. The assignment theorem on the full state space determines what information the added bit can carry.
 
-::: {.theorem #thm-klein64-consistent-assignment title="Linear assignments preserving every parent state" status="written-proof" proof="pf-klein64-consistent-assignment" doi="10.1103/PhysRevA.81.012313" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/1460"}
+::: {.theorem #thm-klein64-consistent-assignment title="Linear assignments preserving every parent state" lean="D5/S3/Quantum/Decoherence/PechukasAssignment.positive_consistent_assignment_iff_product"}
 Let $S,E$ be nonzero finite-dimensional complex Hilbert spaces. A complex-linear map $\Lambda:\mathcal L(S)\to\mathcal L(S\otimes E)$ satisfies $\Lambda(R)\succeq0$ and $\operatorname{Tr}_E\Lambda(R)=R$ for every density matrix $R$ if and only if there is a density matrix $\tau$ on $E$ such that $\Lambda(X)=X\otimes\tau$ for every $X\in\mathcal L(S)$.
 :::
 

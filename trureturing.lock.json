@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "92a90952011507511db34ebf26da8c61a22a049c",
-  "pinned_at": "2026-12-04T22:53:40Z",
+  "commit": "ce94c9b2e2417ce9e2a8117b0cda36050fecbc31",
+  "pinned_at": "2026-12-04T23:27:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18445,8 +18445,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
       "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_purity",
       "kind": "theorem",
-      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
-      "line": 144,
+      "statement_id": "sha256:fbecaacce5892ed6cfb21b5ca384076e3fd4854e24b7ca20a93741702d6479f4",
+      "line": 146,
       "signature": "theorem two_sheet_purity (r : ℚ) (M : State) (k : ℕ) : let N",
       "axioms": [
         "Classical.choice",
@@ -18458,8 +18458,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
       "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.uniform_gate_twirl",
       "kind": "theorem",
-      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
-      "line": 42,
+      "statement_id": "sha256:fbecaacce5892ed6cfb21b5ca384076e3fd4854e24b7ca20a93741702d6479f4",
+      "line": 44,
       "signature": "theorem uniform_gate_twirl (X : Mat) : gateMean X = (X.trace / 4) • (1 : Mat)",
       "axioms": [
         "Classical.choice",
@@ -26246,6 +26246,19 @@
       "statement_id": "sha256:645a742c6e7896714552969915b3f0e356a2d17c84ca74f4375ceb0b525a04bb",
       "line": 32,
       "signature": "theorem nonselective_recording_marginal {System Outcome : Type*} [Fintype System] [DecidableEq System] [Fintype Outcome] [DecidableEq Outcome] (projector : Outcome -> Matrix System System ℂ) (projectorSelfAdjoint : forall a, Matrix.conjTranspose (projector a) = projector a) (projectorOrthogonal : forall a b, projector a * projector b = if a = b then projector a else 0) (projectorComplete : ∑ a, projector a = 1) (rho : Matrix System System ℂ) : let recording : Matrix (System × Outcome) System ℂ"
+    },
+    "D5/S3/Quantum/Decoherence/PechukasAssignment.positive_consistent_assignment_iff_product": {
+      "module": "D5/S3/Quantum/Decoherence/PechukasAssignment",
+      "name": "D5.S3.Quantum.Decoherence.PechukasAssignment.positive_consistent_assignment_iff_product",
+      "kind": "theorem",
+      "statement_id": "sha256:3f31ed2c820850e03ad6af9407f2f0535d702c7caafc587bc9aaa33ce1144df9",
+      "line": 135,
+      "signature": "theorem positive_consistent_assignment_iff_product [Nonempty S] (F : Matrix S S ℂ →ₗ[ℂ] Matrix (S × E) (S × E) ℂ) : (∀ ρ, ρ.PosSemidef → ρ.trace = 1 → (F ρ).PosSemidef ∧ partialTraceRight (F ρ) = ρ) ↔ ∃ τ : Matrix E E ℂ, τ.PosSemidef ∧ τ.trace = 1 ∧ ∀ X, F X = X ⊗ₖ τ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect": {
       "module": "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect",
