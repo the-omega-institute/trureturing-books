@@ -3073,6 +3073,44 @@ def verify_native_address_controls(labels, prime_bins):
     report_prime(prime_bins)
 
 
+def certify_stability():
+    from fractions import Fraction as F
+    from itertools import combinations, product
+    from math import gcd
+    rows=[(1,*s) for s in product((-1,1), repeat=3)]
+    weights=(3,1,2,0)
+    rays=set()
+    for q in product(range(-2,3),repeat=4):
+        if not any(q):continue
+        pivot=next(i for i in q if i)
+        # Select one integral primitive representative of each ray.
+        norm_gcd=gcd(*q)
+        if pivot>0 and norm_gcd==1:rays.add(q)
+    records=[]
+    for q in sorted(rays):
+        norm=sum(k*k for k in q)
+        p=[sum(x*y for x,y in zip(q,r))**2 for r in rows]
+        weighted=sum(k*x*x for k,x in zip(weights,q))
+        records.append((q,norm,p,weighted))
+    low=high=0
+    for (q,n,p,m),(r,h,b,k) in combinations(records,2):
+        # delta^2 = 4 sum (p_i-b_i)^2 + (mu_q-mu_r)^2.
+        # Scale by 144*n^2*h^2, leaving only integers in the inner loop.
+        scale=9*sum((h*x-n*y)**2 for x,y in zip(p,b))+16*(h*m-n*k)**2
+        sin2=(n*h-sum(i*j for i,j in zip(q,r))**2)*n*h
+        assert 16*sin2<=scale<=288*sin2
+        low+=scale==16*sin2
+        high+=scale==288*sin2
+    print('pure stability',len(records),'rays',len(records)*(len(records)-1)//2,'pairs',low,'lower equalities',high,'upper equalities')
+    delta=lambda a,b:sum(w*(x-y) for w,x,y in zip(weights,a,b))/3
+    a=(F(1,2),0,0,F(1,2))
+    b=(0,F(1,2),F(1,2),0)
+    assert delta(a,b)==0 and all(x*y==0 for x,y in zip(a,b))
+    assert sum(x*x for x in a)==sum(x*x for x in b)==F(1,2)
+    print('orthogonal rank-two alias: same port 1/2, same purity 1/2')
+
+
+
 def verify_clock_sheets():
     """Compare two rational clocks on the same labelled eight-slot cell."""
     from fractions import Fraction
@@ -3116,9 +3154,33 @@ def verify_clock_sheets():
     vbar=1-2*((G-1)/(G+1)).atan()/width
     mingap=(1+2*G-G*G)/(1+G*G)
     print('uniform true clock', zbar.str(15),'mirror clock',vbar.str(15),'gap',(zbar-vbar).str(15),'smallest pointwise gap',mingap.str(15))
+    from flint import arb_mat
+    from math import prod
+    certify_stability()
+    turn = 2*(width/(G+1)).atan()
+    z2bar = (turn+1-2*G/(1+G*G))/width
+    vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
+
+    def arc_density(v, z, z2, vz):
+        return arb_mat([[1-z2, v, vz], [v, 1, z], [vz, z, z2]])/2
+
+    def frobenius(matrix):
+        return sum((matrix[i,j]**2 for i in range(3) for j in range(3)),arb(0)).sqrt()
+
+    limit = arc_density(vbar,zbar,z2bar,vzbar)
+    assert limit.det()>0
+    print('continuous prime density determinant',limit.det().str(12),'purity',(frobenius(limit)**2).str(12))
+    def margin(x):
+        error=(G*x).sqrt()*(G*x).log()**2/(8*arb.pi())
+        return x*width/5-2*error
+    assert margin(32156)<0<margin(32157)
+    print('uniform three-interval mass threshold',32157,'margin',margin(32157).str(12))
     for x in (4096,65536,1048576):
         nmax=int((x*G).floor().unique_fmpz())
         zsum,vsum,psum,mass=[arb(0) for i in range(4)]
+        z2sum, vzsum = arb(0), arb(0)
+        edges = [int((x*(1+width*i/5)).floor().unique_fmpz()) for i in range(6)]
+        groups = [arb(0) for _ in range(3)]
         count=0
         for p,ok in enumerate(prime_table(nmax)):
             if not ok: continue
@@ -3129,6 +3191,11 @@ def verify_clock_sheets():
                     z=arb(2*n*x)/denom
                     v=arb(n*n-x*x)/denom
                     weight=arb(p).log()
+                    z2sum += weight*z*z
+                    vzsum += weight*v*z
+                    for j in range(3):
+                        if edges[2*j] < n <= edges[2*j+1]:
+                            groups[j] += weight
                     assert z-v>=mingap and (z*z+v*v).contains(1)
                     purity=arb(1)/4+(z*v)**2/8
                     mass+=weight
@@ -3140,6 +3207,13 @@ def verify_clock_sheets():
         E=(G*x).sqrt()*(G*x).log()**2/(8*arb.pi())
         assert abs(zsum-x*width*zbar)<2*E and abs(vsum-x*width*vbar)<2*E
         print('x', x, 'prime powers', count, 'clock',(zsum/mass).str(13),'mirror',(vsum/mass).str(13),'common purity',(psum/mass).str(13))
+        rho = arc_density(vsum/mass,zsum/mass,z2sum/mass,vzsum/mass)
+        actual = frobenius(rho-limit)
+        bound = 2*turn*E/mass
+        rank_floor = 18*(width/(5*(1+G*G)))**6 * prod(y/mass for y in groups)
+        assert rho.det() > rank_floor > 0 and actual < bound
+        print('prime density',x,'determinant',rho.det().str(12),'three-interval lower',rank_floor.str(12),
+              'Frobenius error',actual.str(12),'RH upper',bound.str(12),'purity',(frobenius(rho)**2).str(12))
 
 
 def verify_rational_window():
