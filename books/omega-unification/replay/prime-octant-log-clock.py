@@ -3241,6 +3241,88 @@ def verify_commuting_clock_ports():
         print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
 
 
+def verify_transverse_window():
+    """Compare a terminal Hopf read, a finite mark grid and two adjacent sources."""
+    from collections import Counter
+
+    def dot(a, b):
+        return sum(x*y for x, y in zip(a,b))
+
+    def hopf(q, axis):
+        norm = dot(q,q)
+        conjugate = (q[0], -q[1], -q[2], -q[3])
+        return tuple(Fraction(x,norm) for x in hamilton(hamilton(q,axis),conjugate))
+
+    axis_i, axis_j = (0,1,0,0), (0,0,1,0)
+    gates = Counter(hopf((1,*s), axis_i) for s in product((-1,1), repeat=3))
+    assert len(gates) == 4 and all(u[1] == 0 and count == 2 for u,count in gates.items())
+    for a,b in ((1,1),(17,15),(9,8)):
+        q = (a,-b,a,b)
+        denom = a*a+b*b
+        assert hopf(q,axis_i) == (0,0,0,-1)
+        assert hopf(q,axis_j) == (0,Fraction(-2*a*b,denom),Fraction(a*a-b*b,denom),0)
+
+    # Use the same hidden rotation in both preparations of each trial.
+    words = list(product(range(4), repeat=3))
+    def z_after_gate(ray,word):
+        left = (1,*(2*(digit//2)-1 for digit in word))
+        right = (1,*(1-2*(digit%2) for digit in word))
+        return hopf(hamilton(hamilton(left,ray),right),axis_i)[3]
+
+    reference = (1,-1,1,1)
+    signs = [z_after_gate(reference,word) for word in words]
+    for a,b in ((1,1),(17,15),(9,8)):
+        q = (a,-b,a,b)
+        correlation = sum(sign*z_after_gate(q,word) for sign,word in zip(signs,words))/64
+        assert correlation == Fraction(a*b,a*a+b*b)
+
+    aperture = (arb(16385)/16384)**4096
+    x = 4096
+    means = []
+    shared = None
+    for scale in (x,x+1):
+        atoms = {n:n*w for n,w in prime_power_atoms(scale, floor_certified(scale*aperture))}
+        if shared is None:
+            shared = set(atoms)
+        assert set(atoms) == shared and len(atoms) == 136 and all(n%2 for n in atoms)
+        z_sum, v_sum = arb(0), arb(0)
+        for n, weight in atoms.items():
+            g = arb(n)/scale
+            z_sum += weight*2*g/(1+g*g)
+            v_sum += weight*(g*g-1)/(1+g*g)
+        mass = sum(atoms.values())
+        means.append((z_sum/mass, v_sum/mass))
+
+    def lift(r):
+        return (*r,(1-dot(r,r)).sqrt())
+
+    delta = tuple(a-b for a,b in zip(*means))
+    lifted_delta = tuple(a-b for a,b in zip(*(lift(r) for r in means)))
+    fidelity = 1-dot(lifted_delta,lifted_delta)/4
+    required = ((arb(19)/100).log()/fidelity.log()).ceil().unique_fmpz()
+    sufficient = (8*arb(20).log()/delta[1]**2).ceil().unique_fmpz()
+    assert (required,sufficient) == (114481764,419949536)
+    print('adjacent prime windows, identical odd atoms',len(shared),'necessary joint copies',required,
+          'sufficient native copies',sufficient)
+
+    marks = sorted({Fraction(a,b) for b in range(1,17)
+                    for a in range(b,floor_certified(aperture*b)+1)})
+    def parity(mark):
+        return (mark.numerator*mark.denominator)%2
+    def gap(first,second):
+        a,b = first.numerator,first.denominator
+        c,d = second.numerator,second.denominator
+        return Fraction((a*d-b*c)**2,(a*a+b*b)*(c*c+d*d))
+    separation, first, second = min((gap(a,b),a,b) for a,b in zip(marks,marks[1:])
+                                    if parity(a) != parity(b))
+    assert (len(marks),first,second,separation) == (23,Fraction(19,15),Fraction(14,11),Fraction(1,185762))
+    log_k = (1-arb(separation.numerator)/separation.denominator).log()
+    needed = ((arb(19)/100).log()/log_k).ceil().unique_fmpz()
+    enough = (2*(arb(1)/40).log()/log_k).ceil().unique_fmpz()
+    assert (needed,enough) == (308500,1370504)
+    print('height 16 hardest opposite flags',first,second,'necessary joint',needed,'sufficient eight-slot',enough)
+
+
 def verify_native_endpoint_orbit():
     """Close the two projective endpoints under the 64 bilateral rotor gates."""
     from collections import Counter
@@ -3570,6 +3652,7 @@ def verify_clock_sheets():
     verify_integer_clock_signs()
     verify_dephased_arc_readout()
     verify_native_endpoint_orbit()
+    verify_transverse_window()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
