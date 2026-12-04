@@ -74,7 +74,7 @@ $$
 
 <a id="mirror-arc-qomega-uncertain-second-fourth"></a>
 
-**同一个门连续走两次或四次，探针误差怎样进入回返读数？** 取前述三斜率探针的最大残差 $\varepsilon$，固定实方阵 $A$，维数为 $n\ge2$。记 $g=\|A\|_2$、$\sigma=\sigma_{\min}(A)>0$ 和 $c_n=(11n^2+59n-46)/2$。对任意非零输入 $x$，两次不中断作用后的回返保真度满足 $\kappa(x,A^2x)\le(c_n\varepsilon/\sigma^2)^2$。在维数固定、最大增益有上界且最小增益有正下界时，四次作用后的回返损失 $1-\kappa(x,A^4x)$ 至多为 $O(\varepsilon)$。这里每一步保留同一标架，中间没有测量或重抽门。
+**同一个门连续走两次或四次，探针误差怎样进入回返读数？** 固定维数 $n\ge2$ 的实方阵 $A$，令 $\varepsilon=\max_{x\in\mathcal P}|r(x)|$，其中 $\mathcal P$ 为前述三斜率探针集。记 $g=\|A\|_2$、$\sigma=\sigma_{\min}(A)>0$ 和 $c_n=(11n^2+59n-46)/2$。对任意非零输入 $x$，两次不中断作用后的回返保真度满足 $\kappa(x,A^2x)\le(c_n\varepsilon/\sigma^2)^2$。在维数固定、最大增益有上界且最小增益有正下界时，四次作用后的回返损失 $1-\kappa(x,A^4x)$ 至多为 $O(\varepsilon)$。这里每一步保留同一标架，中间没有测量或重抽门。
 
 `ARGUED` 令 $\lambda$ 为最大与最小对角项的中点，$E=(A+A^\top)/2-\lambda I$，$B=A-2\lambda I$，$H=2\lambda^2I-B^\top B$，$H'=2\lambda^2I-BB^\top$。展开即得 $\operatorname{sym}(A^2)=2E^2+(H+H')/2$。两个 $H$ 的谱相同，前节估计给出 $\|\operatorname{sym}(A^2)\|_2\le c_n\varepsilon$。四次时，$\|A^4+4\lambda^4 I\|_2=O(\sqrt{\varepsilon})$，投到 $x^\perp$ 后取平方即得回返损失界。四维有理例族能分别达到二次误差和一次误差的阶数。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410327778)
 

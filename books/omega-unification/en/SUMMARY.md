@@ -142,6 +142,7 @@
     - [Klein loops, spinor calibration and Pell reflux](appendix-g-klein-octant-loop-calibration.md)
     - [Octant gate addresses, spherical area and Landau boundaries](appendix-g-octant-gate-area.md)
       - [Section measurements and Berry phase at the prototile throat](appendix-g-prototile-throat-readouts.md)
+      - [Section measurements and Berry phase at the prototile throat (part 2)](appendix-g-prototile-throat-readouts-part-2.md)
         - [Finite Li Estimation and Phase Access](appendix-g-finite-li-phase-access.md)
         - [Phase Production on Fixed Instruction Loops](appendix-g-fixed-loop-phase-production.md)
         - [Observer settings for the bilateral prototile register](appendix-g-prototile-observer-readouts.md)
