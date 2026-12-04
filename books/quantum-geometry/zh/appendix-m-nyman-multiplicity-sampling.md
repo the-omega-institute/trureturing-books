@@ -335,7 +335,7 @@ $$
 \longrightarrow
 2\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}\frac{\binom{2j}{j}}{4^j}.
 $$
-取 $L=2$ 时，首个二项系数就是上文的 $n-j$。取 $L=3$ 与 $k=0$ 时，极限为 $63/4$。这个零深度积分允许间距重合或以各自速率趋零。把积分认作插值余项时，仍须满足所用差商的互异节点条件或给出合流解释。
+取 $L=2$ 时，首个二项系数就是上文的 $n-j$。取 $L=3$ 与 $k=0$ 时，极限为 $63/4$。这个零深度积分允许间距重合或以各自速率趋零。把积分认作插值余项时，仍须满足所用差商的互异节点条件或给出合流解释。 [有限间距补偿的冻结定理](https://github.com/the-omega-institute/trureturing/blob/f130a87cb8e5ee6630f01e4048962013fce2760b/D5/S3/Analytic/ShiftedXiPoisson/NymanMultipleGapCompensation.lean#L169)
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$

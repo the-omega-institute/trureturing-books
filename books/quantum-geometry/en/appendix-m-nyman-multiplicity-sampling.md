@@ -337,7 +337,7 @@ $$
 \longrightarrow
 2\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}\frac{\binom{2j}{j}}{4^j}.
 $$
-For $L=2$ the first binomial coefficient is $n-j$, as above. For $L=3$ and $k=0$ the limit is $63/4$. This zero-depth integral allows repeated gaps and independently varying rates of convergence. Its interpretation as an interpolation remainder requires the distinct-node or confluent conditions of the divided difference in use.
+For $L=2$ the first binomial coefficient is $n-j$, as above. For $L=3$ and $k=0$ the limit is $63/4$. This zero-depth integral allows repeated gaps and independently varying rates of convergence. Its interpretation as an interpolation remainder requires the distinct-node or confluent conditions of the divided difference in use. [Frozen finite-gap compensation theorem](https://github.com/the-omega-institute/trureturing/blob/f130a87cb8e5ee6630f01e4048962013fce2760b/D5/S3/Analytic/ShiftedXiPoisson/NymanMultipleGapCompensation.lean#L169)
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
