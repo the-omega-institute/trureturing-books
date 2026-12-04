@@ -105,7 +105,7 @@ For the equal-amplitude frames with the negative root $x<0$, the large eigenvalu
 
 ## Where pure states end up
 
-The diagonal slots are the only stable closed frames. Starting from a pure state, into which slot does the orbit fall? The largest amplitude decides: if the largest $\lvert\psi_i\rvert$ is unique, the orbit converges geometrically to slot $i$.
+The diagonal slots are the only stable closed frames. Starting from a pure state, into which slot does the orbit fall? The largest amplitude decides: if the largest $\lvert\psi_i\rvert$ is unique, the orbit converges geometrically to slot $i$. If it is tied, the orbit stops on the tied slots, and the coherence that remains is fixed by the equal-amplitude block below.
 
 **Reduction to a recursion on a positive matrix.** A diagonal sign matrix $S$ satisfies $D_\eta(SXS)=SD_\eta(X)S$, so changing the signs of $\psi$ changes no diagonal entry and we may assume $\psi\ge0$. Rows and columns with $\psi_i=0$ stay zero and can be deleted; let $d\le8$ coordinates remain. $D_\eta$ commutes with congruence by a diagonal matrix, and $\Theta$ ignores positive multiples. Put $w_i=\psi_i^2$, $W=\operatorname{diag}(w)$, and
 
@@ -171,7 +171,31 @@ Combining the two ratios, $K_{n+1}$ lies in the cone with scale $t\min\{\sqrt{1+
 
 **An example.** For $\psi=(2,1,1,1,1,1,1,1)$ and $\eta=\tfrac12$, the weight of the first slot runs $\tfrac4{11},\ \tfrac{46}{95},\ \tfrac{20512}{30389},\dots\to1$. Here $q_j=\tfrac34$ and $\varepsilon_j=\sqrt{137/128}-1\approx0.0346$.
 
-When the largest amplitude is tied, the orbit does not pick a side: swapping the tied coordinates commutes with the beat, so their diagonal entries stay equal and the gain above no longer applies. A pure state with equal amplitudes on $m$ slots and zeros elsewhere stays on the equal-amplitude line of the first section; its fate is described in the section on the critical strength below.
+**Tied largest amplitudes (manual derivation).** Let $0<\eta<1$, and suppose the largest $\lvert\psi_i\rvert$ is attained on exactly $m\ge2$ slots; call this set of slots $M$. Then the orbit converges to the equal-amplitude block supported on $M$,
+
+$$
+\rho_\infty=\frac{(1-x_*)I_m+x_*J_m}{m}\quad(\text{on }M,\ \text{zero elsewhere}),
+$$
+
+where $x_*$ is the largest fixed point of $\Phi_m$ in $[0,1]$: the larger root of the quadratic of the first section when $\eta\le\eta_c(m)$, and $0$ otherwise. If the initial state carries signs, the $(i,j)$ entry of $\rho_\infty$ is further multiplied by the sign of $\psi_i\psi_j$.
+
+- The tied slots do not pick a side: swapping two coordinates in $M$ commutes with the beat, so their diagonal entries stay equal.
+- For $\eta\le\eta_c(m)$ with $m\ge3$ or $\eta<\tfrac12$, the limit carries coherence; in particular, in the hysteresis window $\tfrac12<\eta\le\eta_c(m)$ both the flat state $I_m/m$ and the coherent closed frame attract on the equal-amplitude line, and the pure state ends at the coherent one.
+- This limit is not a diagonal slot, so it does not survive perturbation: break the tie slightly and the orbit settles in the slot with the largest amplitude. In a floating-point iteration rounding errors alone break the tie, so a numerical check must re-symmetrize the tied slots at every beat.
+
+The proof has five steps. Assume $\psi\ge0$ with the zero components deleted.
+
+1. Symmetry. Swapping two slots in $M$ leaves $\psi$ unchanged, and one beat commutes with conjugation by permutations, so every $\rho_n$ is invariant under permutations of $M$: the diagonal entries on $M$ all equal one number $d_n$, the off-diagonal entries within $M$ all equal one number $x_nd_n$, and for $l\notin M$ the entry $\rho_n(i,l)$ does not depend on the choice of $i\in M$. All entries are nonnegative, $0\le x_n\le1$, and $x_0=1$.
+2. The coherence ratio stays at least $x_*$. For $i\ne j\in M$, put $s=c^2\sum_{l\notin M}\rho_n(i,l)^2\ge0$; then
+   $$
+   (\sigma^2)_{ii}=d_n^2\bigl(1+(m-1)c^2x_n^2\bigr)+s,\qquad(\sigma^2)_{ij}=d_n^2\bigl(2cx_n+(m-2)c^2x_n^2\bigr)+s .
+   $$
+   The two differ by $d_n^2(1-cx_n)^2\ge0$, and adding the same nonnegative number to numerator and denominator does not decrease the ratio, so $x_{n+1}\ge\Phi_m(x_n)$. Since $\Phi_m$ is increasing on $[0,1]$ (see the section on the critical strength below), induction from $x_0=1\ge x_*$ gives $x_n\ge\Phi_m(x_*)=x_*$.
+3. Accumulation points vanish off $M$. Take any accumulation point $\bar\rho$ of the orbit; it is a closed frame (a consequence in the section on the quantity that only goes up, below). Take $i\in M$ and $j\notin M$. The pairwise cone above holds for $(i,j)$, and passing to the limit gives $\bar\rho(i,i)\ge(w_i/w_j)\,\bar\rho(j,j)$ and, for $k\notin\{i,j\}$, $\psi_j\,\bar\rho(i,k)\ge\psi_i\,\bar\rho(j,k)$. A closed frame commutes with its own diagonal part, that is, $\bigl(\bar\rho(i,i)-\bar\rho(j,j)\bigr)\bar\rho(i,j)=0$; since $w_i>w_j$, this gives $\bar\rho(i,j)=0$ (if $\bar\rho(j,j)=0$, positive semidefiniteness gives zero as well). By the second inequality, for two different slots $j,k$ outside $M$ we get $\bar\rho(j,k)\le(\psi_j/\psi_i)\bar\rho(i,k)=0$. So every slot outside $M$ is incoherent with all the others.
+4. No weight outside $M$. The $(i,i)$ entry of the closure equation $\tau\rho=\sigma^2$ reads $\tau\bar\rho(i,i)=\bar\rho(i,i)^2+c^2\sum_{l\ne i}\bar\rho(i,l)^2$, so every diagonal entry is at most $\tau$, and a slot with positive weight that is incoherent with all the others has diagonal entry exactly $\tau$. If there were such a slot $j$ outside $M$, then $\bar\rho(i,i)\le\tau=\bar\rho(j,j)$, contradicting $\bar\rho(i,i)\ge(w_i/w_j)\bar\rho(j,j)>\bar\rho(j,j)$.
+5. Conclusion. Hence $\bar\rho$ is an equal-amplitude block supported on $M$, and its coherence ratio $\bar x$ is a fixed point of $\Phi_m$. By step 2, $\bar x\ge x_*$, and $x_*$ is the largest fixed point, so $\bar x=x_*$. There is only this one accumulation point, so the orbit converges to it.
+
+The argument uses only the pairwise cone, the structure of closed frames and the monotone quantity; it does not use the literature result of the convergence section. Numerical check (`NUM`): for $200$ randomly chosen tied pure states ($m=2$ to $5$, various strengths, including the hysteresis window), the floating-point iteration with re-symmetrization at every beat converged to the formula above in every case, with maximal deviation $7\times10^{-15}$. [Derivation of the tied case](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7412696532)
 
 ## Symmetry protection: transitive permutation groups
 
@@ -247,7 +271,7 @@ and the double root at the critical point is $x_c=\frac{m-2}{2(m-1)}$ (the two r
 
 **Two ways to disappear.** For $m=2$ the closure condition is $c^2x^2=2c-1$, and the coherence decreases continuously to zero as $\eta\to\tfrac12$. For $m\ge3$ the coherence drops from $x_c>0$ straight to zero at $\eta_c(m)$, with a hysteresis window on $(\tfrac12,\eta_c)$.
 
-**Starting from the equal-amplitude pure state.** Take $x=1$. $\Phi_m$ is increasing on $[0,1]$, since its derivative has the sign of $(1-cx)\bigl(1+(m-1)cx\bigr)$, and $\Phi_m(1)<1$, so $x_n$ decreases monotonically. For $\eta\le\eta_c(m)$ it converges to the larger root, and otherwise to $0$. For $m=8$ and $\eta=\tfrac12$ the exact orbit is the sequence $1,\ \tfrac{10}{11},\ \tfrac{65}{74},\ \tfrac{44590}{51479},\dots\to\tfrac67$ of the main text.
+**Starting from the equal-amplitude pure state.** Take $x=1$. $\Phi_m$ is increasing on $[0,1]$, since its derivative has the sign of $(1-cx)\bigl(1+(m-1)cx\bigr)$, and $\Phi_m(1)<1$, so $x_n$ decreases monotonically. For $\eta\le\eta_c(m)$ it converges to the larger root, and otherwise to $0$. For $m=8$ and $\eta=\tfrac12$ the exact orbit is the sequence $1,\ \tfrac{10}{11},\ \tfrac{65}{74},\ \tfrac{44590}{51479},\dots\to\tfrac67$ of the main text. A pure state with smaller components besides the tied ones has the same limit; see the section on pure states above.
 
 ## A quantity that only goes up
 
@@ -320,7 +344,7 @@ $$
 \Lambda_{\max}(\eta)=\begin{cases}\dfrac{2c^3}{3c-1},&\eta\le\tfrac12,\\[2ex]\dfrac12,&\eta\ge\tfrac12,\end{cases}
 $$
 
-attained in the first case by the coherent closed frame on two slots and in the second by $I_2/2$; at $\eta=\tfrac12$ both expressions equal $\tfrac12$. The proof has three cases.
+attained in the first case by the coherent closed frame on two slots and in the second by $I_2/2$; at $\eta=\tfrac12$ both expressions equal $\tfrac12$. For $\eta\le\tfrac12$ the first expression is at least $\tfrac12$: $\dfrac{2c^3}{3c-1}-\dfrac12=\dfrac{(c+1)(2c-1)^2}{2(3c-1)}\ge0$. The proof has three cases.
 
 - A direct sum of two or more blocks: $1/\Lambda\ge2$.
 - A single flat block: $1/m\le\tfrac12$.
@@ -332,7 +356,7 @@ attained in the first case by the coherent closed frame on two slots and in the 
   $$
   2(a\nu^3+b)(a\nu+b)-\bigl(2a\nu^2-(a+b)\nu+2b\bigr)(1+\nu)^2=2a(a-1)\nu^4+(2ab-3a+b)\nu^3+(2ab-3b+a)\nu+2b(b-1),
   $$
-  and the right side is nonnegative for $a,b\ge1$ and $\nu>1$, vanishing only when $a=b=1$: for $b=1$ the first two terms combine to $(a-1)\nu^3(2a\nu-1)$; for $a=1$ the last three combine to $(b-1)(3\nu^3-\nu+2b)$; and for $a,b\ge2$ every coefficient is positive. The bracket in the second term on the left equals $(3c-1)(k\nu+m-k)(\nu+1)$, so the inequality says exactly $\Lambda\le2c^3/(3c-1)$, with equality only for $m=2$.
+  and the right side is nonnegative for $a,b\ge1$ and $\nu>1$, vanishing only when $a=b=1$: for $b=1$ the first two terms combine to $(a-1)\nu^3(2a\nu-1)$; for $a=1$ the last three combine to $(b-1)(3\nu^3-\nu+2b)$; and for $a,b\ge2$ every coefficient is positive. The bracket in the second term on the left equals $(3c-1)(k\nu+m-k)(\nu+1)$. For $\eta\le\tfrac12$ we have $3c-1>0$; dividing both sides by it, the inequality says exactly $\Lambda\le2c^3/(3c-1)$, with equality only for $m=2$.
 
 **Example.** Take $c=\tfrac9{10}$ and $\rho=\tfrac25E_{11}\oplus\tfrac35J_7/7$. After one beat the largest diagonal entry drops from $\tfrac25$ to $\tfrac{1400}{4037}$, while $\Lambda$ runs approximately $0.448,\ 0.488,\ 0.592,\ 0.724$ beat by beat, rising throughout.
 
@@ -386,7 +410,7 @@ The proof has four steps.
 
    Proof: split the space as $E_u\oplus E_{cs}$, where the first summand is the sum of the generalized eigenspaces for eigenvalues of modulus greater than $1$ and the second collects the rest; $Dg(p)=B\oplus A$. Choose adapted norms with $\lvert Bv\rvert\ge\mu\lvert v\rvert$ and $\lvert Au\rvert\le(1+\gamma)\lvert u\rvert$, where $\mu>1+\gamma$, and take the larger of the two component norms as the norm on the whole space. Choose $\varepsilon$ with $\mu-\varepsilon>1+\gamma+\varepsilon$, then $\delta$ so that the remainder $g(x)-p-Dg(p)(x-p)$ has Lipschitz constant at most $\varepsilon$ on $B_\delta(p)$. For two points $x,y$ of the ball, put $w=x-y$ and $w'=g(x)-g(y)$; then $\lvert w'_u\rvert\ge\mu\lvert w_u\rvert-\varepsilon\lVert w\rVert$ and $\lvert w'_{cs}\rvert\le(1+\gamma)\lvert w_{cs}\rvert+\varepsilon\lVert w\rVert$. If $\lvert w_u\rvert\ge\lvert w_{cs}\rvert$, then $\lvert w'_u\rvert\ge(\mu-\varepsilon)\lvert w_u\rvert$ and $\lvert w'_{cs}\rvert<\lvert w'_u\rvert$: this cone is mapped into itself, and the $u$-component grows by a factor of at least $\mu-\varepsilon>1$ at every step. So the initial points of two different orbits that stay in the ball forever cannot satisfy $\lvert w_u\rvert\ge\lvert w_{cs}\rvert$, or their distance would be unbounded. Hence these points lie in a $1$-Lipschitz graph over a subset of $E_{cs}$. Since $E_{cs}$ has dimension less than $n$, such a graph is a null set.
 2. On states with positive diagonal, one beat is a local diffeomorphism. Let $\mathcal X$ be the set of symmetric matrices of trace one with $D_\eta\rho$ positive definite. It is open, contains every state whose diagonal entries are all positive, and satisfies $T_\eta\mathcal X\subset\mathcal X$. At every point of $\mathcal X$, $DT(Y)=L(Y)-\operatorname{Tr}(L(Y))\,T_\eta\rho$. If $DT(Y)=0$, then $Z=D_\eta Y$ satisfies $\sigma Z+Z\sigma=\kappa\sigma^2$; for positive definite $\sigma$ the only solution is $Z=\kappa\sigma/2$, that is $Y=\kappa\rho/2$, and since $Y$ is traceless, $Y=0$. So $T_\eta^n$ is a local diffeomorphism at every point of $\mathcal X$, and preimages of null sets are null sets. The states with some diagonal entry equal to zero lie in eight hyperplanes and form a null set themselves.
-3. Covering. The diagonal slots are attracting isolated fixed points, so the remaining closed frames form a compact set $\mathcal F'$. Each of them has a multiplier greater than $1$ (by the instability conclusion above). Apply step 1 to it, with the map $T_\eta$ defined on the open set $\{\operatorname{Tr}(D_\eta\rho)^2\ne0\}$, which contains every state; this gives a ball and a null set. Finitely many such balls $B_1,\dots,B_M$ cover $\mathcal F'$; call the corresponding null sets $K_1,\dots,K_M$.
+3. Covering. The diagonal slots are attracting isolated fixed points, so the remaining closed frames form a compact set $\mathcal F'$. Each of them has a multiplier greater than $1$ (by the instability conclusion above). Apply step 1 to it, with the map $T_\eta$, which is defined and smooth on all symmetric matrices of trace one: there $\operatorname{Tr}\sigma=1$, so $\tau\ge\tfrac18$; this gives a ball and a null set. Finitely many such balls $B_1,\dots,B_M$ cover $\mathcal F'$; call the corresponding null sets $K_1,\dots,K_M$.
 4. Conclusion. Suppose the orbit of an initial state $\rho_0$ with all diagonal entries positive does not converge to a diagonal slot. By the convergence result, it converges to a point of $\mathcal F'$. That point lies in some $B_i$, so from some beat $n_0$ on the orbit stays in $B_i$, that is, $T_\eta^{n_0}\rho_0\in K_i$. Such a $\rho_0$ lies in the union of the countably many null sets $(T_\eta^{n})^{-1}(K_i)$.
 
 The lemma in step 1 has to be proved here. At closed frames with a zero diagonal entry (for instance $I_2/2$ padded with zeros) the linearization has a zero multiplier, so one beat is not a local diffeomorphism there; the usual statements of the center-stable manifold theorem require a local diffeomorphism and cannot be quoted directly. The lemma above keeps only the half of that theorem that concerns measure, and it needs no invertibility.
@@ -397,7 +421,6 @@ The lemma in step 1 has to be proved here. At closed frames with a zero diagonal
 
 - No general rule has been found for which slot wins. The example in the previous section shows that the answer changes with the strength; in floating-point experiments (`NUM`) the switch lies near $c\approx0.6426$: a sixty-digit floating-point iteration ends in the third slot for $c=0.1,\ 0.3,\ 0.5,\ 0.6$ and in the first slot for $c=0.65,\ 0.7,\ 0.9,\ 0.99$.
 - The convergence result gives no rate, and the exceptional null set (the initial states that end at an unstable closed frame) is not characterized. In floating-point experiments (`NUM`), $2000$ random mixed states (dimension at most eight, at most twenty thousand beats each) all converged to diagonal slots, in agreement with the result of the previous section.
-- When the largest amplitude is tied, other smaller components are present, and $\eta$ lies in the hysteresis window, the orbit converges, but it is not proved which closed frame is the limit.
 - $\Theta$ cannot be implemented exactly by measurements on finitely many copies of an unknown input, for the same reason as the selection law of [§39.11.2](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2); reading one beat as a physical process needs separate grounds.
 
 [Derivation and verification record](https://github.com/the-omega-institute/trureturing-books/issues/7381)
