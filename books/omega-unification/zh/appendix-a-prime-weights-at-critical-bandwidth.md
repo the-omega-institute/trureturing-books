@@ -161,9 +161,21 @@ $$
 
 `ARGUED` 均匀相位给 $g=0$、$J_0=4/\pi^2$。将实测的 $s$ 代入 $W=[s+(1-s)J_0]G-sH$，均匀参考在全部复用概率下均给零。五站上 $W=c(1-s)[(1-s)gJ_0+s(g+J_0-J)]$。`CERT` 用所引区间包围对两个独立站点求正权和，括号内两个系数分别约为 $0.02502656$ 与 $0.02632536$，均为正。`ARGUED` 因此恰在 $c>0,\ s<1$ 时，这三个总体均值能排除任何复用参数的均匀参考。若 $c=0$，两门位独立公平；若 $s=1$，条件门位分布与同一站点的选择无关。两种边界上，完整的两份带标签信道均相同。[配对干涉、连续参考与五站双重求和](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7332465176)
 
-<a id="ou-fixed-exchange-recurrent-lags"></a>
+### 隐去延迟位置后需要几份信号？ {#ou-waist-erased-delay-copies}
 
-**用一个固定交换设置分辨等时路线（`MODEL / ARGUED`）。** 取[等时等主角、轴向输运不同的两路](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)，在超静态时空中以同一恒定亚光速同步行进。取端点法线所定的直达切向量，在它的垂面选定共同的有向标准正交基 $e,f$。闭路输运 $U_R$ 在这对基上的分量为 $\chi_R=(\langle f,U_Re\rangle-\langle e,U_Rf\rangle)/2$。假设有两条 Petersson 正交归一的提升态 $e_0,e_1$ 可相干制备，共用相位基准。提升态的配对依据见 [§3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)。将路线相位 $\theta_R=g\chi_R$ 标定为相差 $\pi/3$，分析器按两相位的中点正交标定，取单位可见度。端点、两种经过时间、闭路主角及零点实部读数相同。
+`MODEL / ARGUED` 五站参考中，首个非零相位矩决定需要几份信号。若四个模各有独立的未知相位，则要看相干项能否沿有向环回到原模。取[两条等钟速腰面路线](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)，将首处分岔的符号编码为[占据计数算例](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count)的同一个四模态 $G_\sigma$。角频率为 $(-\alpha,\alpha,\beta,-\beta)$，取首两枚正纵标及其共轭对。给定谱时刻，各份信号独立制备并演化。全组共用一次均匀的对内置换及一组对角重相位。给定置换和谱时刻表，各模相位仍相互独立且在圆周上均匀。两路采用同一谱时刻表分布，整张时刻表独立于安装置换。保留端口身份和联合态，直到作相干 Born 测量。 [@thm-ou-ch03-imported-rh] · [@ex-ou-first-two-ordinates-prime-certificate]
+
+共同重相位只留下行字与列字中各模出现次数相同的矩阵元。沿方环选定一个方向，令第 $j$ 条边的正反次数为 $p_j,q_j$，对角槽数为 $\ell$。每个顶点进出平衡，故四条边的 $p_j-q_j$ 同为整数 $k$。标记边的总次数与 $k$ 同奇偶，只有奇数 $k$ 能区分路线。槽数满足 $n=4|k|+2\sum_j\min(p_j,q_j)+\ell$。所以三份及以下全态相同。四、五份的带符号项恰走有向方环一圈，另有零个或一个对角槽。四种安装的环频差多重集都是 $\{-S,-D,D,S\}$，其中 $S=\alpha+\beta$、$D=\beta-\alpha$。时刻可交换时，频差的排列给出同一平均相位，两种保向与两种反向安装的路线差抵消，故五份及以下仍全态相同。
+
+让一个已知槽相对其余槽的共同基准延迟 $\tau$，记 $F=\mathbb E[\sin(\alpha\tau)\sin(\beta\tau)]$。对四种安装取平均，四份带符号的平衡矩阵元大小为 $2|F|/16^4$。当 $F\ne0$，这 $48$ 项分属六个四维块，每块的交叉块为 $ikJ_2$ 或其伴随，其中 $J_2$ 是二阶全一矩阵，$k=2F/16^4$。每块的非零特征值为 $\pm2k$，故全态迹距离为 $12|k|=3|F|/8192$。
+
+独立于安装置换，均匀抽取延迟槽。再独立地按同一律抽取延迟量 $\tau$，随后擦去槽位标签。对行字 $r=(0,2,1,3,0,2)$、列字 $c=(2,1,3,0,2,0)$，末两槽沿同一条边往返。在四种安装中，环的符号依次为 $(-,+,+,-)$，往返边的频差绝对值依次为 $(S,D,D,S)$。均匀平均六个延迟位置时，四个环位置的贡献相消。另两个位置的贡献给出矩阵元 $2i\,\mathbb E[4(\cos(D\tau)-\cos(S\tau))]/(4\cdot6\cdot16^6)=2iF/(3\cdot16^6)$。置换平均后的态对槽位排列不变，把效应 $(I+i\lvert r\rangle\langle c\rvert-i\lvert c\rangle\langle r\rvert)/2$ 对槽位排列再平均仍有点击差 $2|F|/(3\cdot16^6)$。该固定二元读数也给出六份全态迹距离的下界。
+
+槽数公式在六份时只容许一圈加两个对角槽，或一圈加一条往返边。前者仍由安装平均抵消。换环向或换往返边只改变符号或互换 $S,D$，故后者的大小相同。两种环向、四条往返边各给出 $6!/2!$ 种槽序，因为六条有向边中恰有一条出现两次。因此 $F\ne0$ 时差矩阵共有 $2880$ 个同模非零元。故在这两种单槽延迟安排下，四份带标签与六份无标签各自的全态重合条件恰为 $F=0$。`NUM` 若 $\tau$ 支撑在 $[0.08,0.09]$，两正弦为正，乘积的对数严格凹，区间计算在两端验证 $F>0.898$。保留延迟标签至少需要四份，隐藏标签至少需要六份，两界均可达到。按固定采集律独立重复整组制备时，点击频率收敛到相应的总体概率。 [环路计数、全态差与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337101770)
+
+## 用一个固定交换设置分辨等时路线 {#ou-fixed-exchange-recurrent-lags}
+
+`MODEL / ARGUED` 取[等时等主角、轴向输运不同的两路](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)，在超静态时空中以同一恒定亚光速同步行进。取端点法线所定的直达切向量，在它的垂面选定共同的有向标准正交基 $e,f$。闭路输运 $U_R$ 在这对基上的分量为 $\chi_R=(\langle f,U_Re\rangle-\langle e,U_Rf\rangle)/2$。假设有两条 Petersson 正交归一的提升态 $e_0,e_1$ 可相干制备，共用相位基准。提升态的配对依据见 [§3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)。将路线相位 $\theta_R=g\chi_R$ 标定为相差 $\pi/3$，分析器按两相位的中点正交标定，取单位可见度。端点、两种经过时间、闭路主角及零点实部读数相同。
 
 沿用 [C.8 帐篷窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，取 $h=1/128$ 及 [@thm-ou-ch03-imported-rh] 的全谱，按重数赋予带符号纵坐标权 $H(\gamma)=h\operatorname{sinc}^2(h\gamma/2)$，以 $Z=\sum_\gamma H(\gamma)$ 归一化。两臂 $\Gamma_1,\Gamma_2$ 有同一边缘律，耦合任意但两路共用。设 $F(s)=\mathbb E e^{is\Gamma}$，取 $s_1=m\log2+t$、$|t|\le2^{-40}$、$s_2=\log5$，令 $a=s_1\Gamma_1,b=s_2\Gamma_2$。制备
 
@@ -178,18 +190,6 @@ $$
 保留绝对高度至多 $2^{41}$ 的正权纵标，设不同正纵标数为 $M$。把每个相位圆周等分成 $4096$ 格。两个整数倍 $\log2$ 的相位向量位于同一个乘积格时，其差 $m\log2$ 的保留相位距零至多一格。对前 $n$ 个整数倍，同格无序对至少 $(n^2/4096^M-n)/2$，每个差至多出现 $n$ 次，故良好正整数 $m$ 的下密度至少 $1/(2\cdot4096^M)$。负纵标由共轭共享此界。结合截尾与时偏，小延迟范数估计给出 $\|e^{ia}-1\|_2<69/40960$。于是点击率差超过连续锁相间隔的 $99\%$，并严格大于 $30789/716800$。
 
 回归时滞的选择有实质作用。在 $s_1=s_2=\log5$、零时偏和独立耦合时，任意固定分析角的最佳间隔至多为 $|F(\log5)|^2/4$，只保留不到 $10/19$ 的理想锁相间隔。参见 [C.7.2 单路可见度的回归](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity)。具体可用的回归时滞以及交换控制的自守实现仍是开放问题。 [回归推导与有理界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323605269)
-
-### 隐去延迟位置后需要几份信号？ {#ou-waist-erased-delay-copies}
-
-`MODEL / ARGUED` 五站参考中，首个非零相位矩决定需要几份信号。若四个模各有独立的未知相位，则要看相干项能否沿有向环回到原模。取[两条等钟速腰面路线](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)，将首处分岔的符号编码为[占据计数算例](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count)的同一个四模态 $G_\sigma$。角频率为 $(-\alpha,\alpha,\beta,-\beta)$，取首两枚正纵标及其共轭对。给定谱时刻，各份信号独立制备并演化。全组共用一次均匀的对内置换及一组对角重相位。给定置换和谱时刻表，各模相位仍相互独立且在圆周上均匀。两路采用同一谱时刻表分布，整张时刻表独立于安装置换。保留端口身份和联合态，直到作相干 Born 测量。 [@thm-ou-ch03-imported-rh] · [@ex-ou-first-two-ordinates-prime-certificate]
-
-共同重相位只留下行字与列字中各模出现次数相同的矩阵元。沿方环选定一个方向，令第 $j$ 条边的正反次数为 $p_j,q_j$，对角槽数为 $\ell$。每个顶点进出平衡，故四条边的 $p_j-q_j$ 同为整数 $k$。标记边的总次数与 $k$ 同奇偶，只有奇数 $k$ 能区分路线。槽数满足 $n=4|k|+2\sum_j\min(p_j,q_j)+\ell$。所以三份及以下全态相同。四、五份的带符号项恰走有向方环一圈，另有零个或一个对角槽。四种安装的环频差多重集都是 $\{-S,-D,D,S\}$，其中 $S=\alpha+\beta$、$D=\beta-\alpha$。时刻可交换时，频差的排列给出同一平均相位，两种保向与两种反向安装的路线差抵消，故五份及以下仍全态相同。
-
-让一个已知槽相对其余槽的共同基准延迟 $\tau$，记 $F=\mathbb E[\sin(\alpha\tau)\sin(\beta\tau)]$。对四种安装取平均，四份带符号的平衡矩阵元大小为 $2|F|/16^4$。当 $F\ne0$，这 $48$ 项分属六个四维块，每块的交叉块为 $ikJ_2$ 或其伴随，其中 $J_2$ 是二阶全一矩阵，$k=2F/16^4$。每块的非零特征值为 $\pm2k$，故全态迹距离为 $12|k|=3|F|/8192$。
-
-独立于安装置换，均匀抽取延迟槽。再独立地按同一律抽取延迟量 $\tau$，随后擦去槽位标签。对行字 $r=(0,2,1,3,0,2)$、列字 $c=(2,1,3,0,2,0)$，末两槽沿同一条边往返。在四种安装中，环的符号依次为 $(-,+,+,-)$，往返边的频差绝对值依次为 $(S,D,D,S)$。均匀平均六个延迟位置时，四个环位置的贡献相消。另两个位置的贡献给出矩阵元 $2i\,\mathbb E[4(\cos(D\tau)-\cos(S\tau))]/(4\cdot6\cdot16^6)=2iF/(3\cdot16^6)$。置换平均后的态对槽位排列不变，把效应 $(I+i\lvert r\rangle\langle c\rvert-i\lvert c\rangle\langle r\rvert)/2$ 对槽位排列再平均仍有点击差 $2|F|/(3\cdot16^6)$。该固定二元读数也给出六份全态迹距离的下界。
-
-槽数公式在六份时只容许一圈加两个对角槽，或一圈加一条往返边。前者仍由安装平均抵消。换环向或换往返边只改变符号或互换 $S,D$，故后者的大小相同。两种环向、四条往返边各给出 $6!/2!$ 种槽序，因为六条有向边中恰有一条出现两次。因此 $F\ne0$ 时差矩阵共有 $2880$ 个同模非零元。故在这两种单槽延迟安排下，四份带标签与六份无标签各自的全态重合条件恰为 $F=0$。`NUM` 若 $\tau$ 支撑在 $[0.08,0.09]$，两正弦为正，乘积的对数严格凹，区间计算在两端验证 $F>0.898$。保留延迟标签至少需要四份，隐藏标签至少需要六份，两界均可达到。按固定采集律独立重复整组制备时，点击频率收敛到相应的总体概率。 [环路计数、全态差与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337101770)
 
 ## 相位孔径下两次谱抽样的联合读数 {#ou-app-prime-fresnel-pairing}
 
