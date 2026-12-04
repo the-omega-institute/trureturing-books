@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "c7a67b64047cd1df1349d9c817197a0b54069757",
-  "pinned_at": "2026-12-04T15:38:30Z",
+  "pinned_at": "2026-12-04T16:08:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1867,6 +1867,58 @@
       "statement_id": "sha256:e92221b2a63349bb150735a2ac2b05870f0eec0cb7ffca495c0cce0749f325e6",
       "line": 199,
       "signature": "theorem confluent_fixed_tail (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (hOdd : Odd ((insert a B).card + 1)) : let D (u t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubicGapMass_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 348,
+      "signature": "theorem cubicGapMass_bound {L : ℕ} : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_fractional_moment": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubicGapMass_eq_fractional_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 219,
+      "signature": "theorem cubicGapMass_eq_fractional_moment (n : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_simplex_integral": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubicGapMass_eq_simplex_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 296,
+      "signature": "theorem cubicGapMass_eq_simplex_integral (n : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubic_quartic_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubic_quartic_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 383,
+      "signature": "theorem cubic_quartic_bound (m : ℕ) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
