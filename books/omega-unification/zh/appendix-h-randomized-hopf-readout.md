@@ -77,6 +77,18 @@ $$
 
 也可用零点钟选择壳。由临界线定理，取正纵坐标 $\gamma$，计入解析重数并以 $\gamma^{-2}/S_2$ 抽样，其中 $S_2=\sum_{\gamma>0}\gamma^{-2}$。给定 $\gamma$，两路均以 $(1+\cos(t\gamma))/2$ 的概率选 $181$ 壳，其余选 $5$ 壳。这样 $181$ 壳的边缘概率为 $1-\Psi(t)/(4S_2)$，其中 $\Psi$ 可由素数幂斜坡计算。上述等权风险和误差门槛属于指定的等权制备，整个整数壳比较独立于 RH。 [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [逆平方零点律与素数幂公式](appendix-a-shell-projection.md#ou-ch12-residue-native-count)
 
+## 两次反馈时滞怎样辨认带标签四面体的反射？ {#ou-tetrahedral-port-delay-feedback}
+
+`MODEL / ARGUED` 在固定地址之外，时滞本身也可以按首轮端口概率来选。由临界线定理 [@thm-ou-ch03-imported-rh] 取四个正纵坐标，分别位于以 $14.134725,21.022040,25.010858,30.424876$ 为中心、半径为 $10^{-6}$ 的区间。按谱标签排列四面体顶点 $v_1=(1,1,1)$、$v_2=(1,-1,-1)$、$v_3=(-1,1,-1)$、$v_4=(-1,-1,1)$。第二路将四分之一转 $R(x,y,z)=(x,-z,y)$ 与交换标签 $3,4$ 一起标定，得到 $Sv_j$，其中 $S(x,y,z)=(x,-y,z)$。两路有同一静态 Gram 矩阵。沿 $e_1$ 测归一化的第一顶点时，两路同报轴向布居 $(1+1/\sqrt3)/2$。若去掉交换，单独的 $R$ 可被拟合窗轴吸收，两路能在所有时滞下同报。
+
+对任一路顶点 $w_j$，取正效应 $E_j=I/4+w_j\cdot\sigma/8$，其中 $\sigma$ 是泡利矩阵组。四个效应和为 $I$，故可把酉钟压缩为 $A(t)=\sum_j e^{i(t+\tau)\gamma_j}E_j$。两路各自拟合区间内的谱目录、固定钟偏移 $|\tau|\le1/1000$ 和单位窗轴 $m$，每路的三项拟合跨两次设置保持固定。钟速与时间方向均已标定。端口取 $P=(I+m\cdot\sigma)/2$、$Q=I-P$。每次从各输入端口重新制备，读取四个带标签的概率 $p_{a\leftarrow b}=\operatorname{tr}(aA(t)bA(t)^*)$ 和两项逸出概率，后者是各输入列的缺量。
+
+保留生存差 $d=p_{P\leftarrow P}-p_{Q\leftarrow Q}$ 与有向转移差 $j=p_{Q\leftarrow P}-p_{P\leftarrow Q}$。每项用于求差的原始概率估计允许绝对误差 $1/100$，所以两项差各有 $1/50$ 的误差半径。先测 $103/32$，用报告的两项差算 $s_0=\sqrt{(d/(11/20))^2+(j/(53/200))^2}$。若 $s_0\ge3/5$，第二次取 $15/8$，否则取 $65/32$。第二个时滞从新的制备开始计时。
+
+`ARGUED / CERT` 泡利乘积使洁净生存差和转移差成为窗轴上的线性读数。把反射路的轴拉回原坐标后，生存行保号，转移行反号。在任意两个预定时滞上，两路可取相同谱目录和钟偏移，再取同时垂直于两道转移行的单位轴。两向转移相等，反射保持两项生存、两项转移及两项逸出概率。这也给出一次设置的精确同报。
+
+反馈上界对两个分支分别计算。若两路报告相同，把原轴与拉回轴作半和、半差，两者的范数平方和为一。相减后的报告约束使半差接近两道生存行的共同核，半和接近两道转移行的共同核。用有理区间约束两组行的最小非零奇异值及谱、钟偏移引起的扰动，再加上逐概率误差，得到共同报告在 $15/8$ 分支必须满足 $s_0<0.49$，在 $65/32$ 分支必须满足 $s_0>0.67$。两个界都会触发另一个分支，故此误差模型下两次反馈设置恰为必要且充分。[端口行、误差界与有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293739261)
+
 ## 短弧旋转读数的背景点击与试验次数 {#ou-randomized-short-arc-background-clicks}
 
 `MODEL` 取固定的零假设参数 $0<\lambda<1,\ \lambda\ne1/2$。对每个已知弧长 $c$，固定两条镜像路线的顺序和带标号的定向初始标架。在测量前将参考装置设为该参数预测的 $R_\lambda(c)$。比较器读出实际相对旋转与预设值之差，即 $R_\lambda(c)^{-1}R_{\rm actual}(c)$ 的主转角。若实际联络参数为 $\lambda$，输入的转角差为零。若为 $1-\lambda$，输入完整带标号标架与参考的距离 $\Delta=d_{\rm rot}(R_\lambda,R_{1-\lambda})\sim a c^3$，其中 $a=2\lambda(1-\lambda)|2\lambda-1|$。这个读数需要方向参考。只测两条路之间的无符号转角，会给出完全相同的结果。在[分辨缩小弧段的零点谱检测器](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-shrinking-arc-counts)中，每轮重新制备，取固定增益 $g>0$。由临界线上的三角窗尖点，备择参数产生信号点击的概率为
@@ -94,6 +106,54 @@ $$
 固定 $0<q<1$ 时还可求首项。记 $z_{1-\alpha}$ 为标准正态分布的 $1-\alpha$ 分位数。对总点击数作似然比检验，其每轮点击率的判决阈值展开为 $q+(r-q)/2+O_q((r-q)^2)$。若 $N(r-q)^2$ 趋于正的有限值，两种参数下的二项分布分别中心化并标准化后都趋于标准正态。由误判率随 $N$ 单调不增可得 $N_\alpha\sim4q z_{1-\alpha}^2/((1-q)p^2)$。在 $q=0$ 时，最优平均误判率恰为 $(1-p)^N/2$，给出 $N_\alpha\sim\log(1/(2\alpha))/p$。
 
 背景与信号相近时，还能直接求极限误判率。若 $q/p\to\kappa\ge0$ 且 $Np\to t<\infty$，则两种假设的总点击数分别在总变差意义下趋于 $\operatorname{Pois}(t\kappa)$ 与 $\operatorname{Pois}(t(\kappa+1))$。这是因为两者每轮点击率 $x=q,r$ 均有 $Nx^2\to0$，使二项分布的泊松逼近误差趋于零。总数是充分统计量，故极限最优平均误判率为这两个泊松律逐点较小概率之和的一半。单轮亲和度也有 $1-\rho\sim p(\sqrt{\kappa+1}-\sqrt\kappa)^2/2$。
+
+## 共用零点高度时怎样标定点击？ {#ou-shared-li-click-calibration}
+
+前面的背景点击发生在独立重复制备的每一次试验。若一组试验只抽一次高度，给定高度后即使各次点击独立，边缘点击仍会相关。以下三种读数都以 [@thm-ou-ch03-imported-rh] 的临界线为输入。令 $Y=\gamma^2+1/4$、$X=1/Y$，在每个互异正纵标 $\gamma$ 处赋标准概率 $\mu_*\{\gamma\}=m_\gamma X/\lambda_1$，其中 $m_\gamma$ 是解析重数，$\lambda_1$ 是第一 Li 系数。对标准谱律，配对 Li 核的均值给出 $\lambda_n/\lambda_1$。换权后仍使用同一个核。以下点击规则和路线对应关系由各自的仪器模型给定。[实际零点配对求和](lean:D5/S3/Weil/Probability/ActualCanonicalLiForwardPairedResolvent.canonicalLiCoefficient_eq_actual_pairSum) · [正纵标包围区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+### 四次点击合为一位时的辅助孔径 {#ou-li-four-click-auxiliary-aperture}
+
+`MODEL` 在共同的四元数标架中，用实部平方作点击概率。在孔径 $\sigma>1/2$ 设 $\tan^2\beta_\sigma=(\sigma^2-1/4)X$，取 $0<\beta_\sigma<\pi/2$。一转与二转端点分别为 $e^{j\beta_\sigma}$ 和 $e^{k\pi/4}e^{j\beta_\sigma}$，所以两路的概率为 $p_\sigma=Y/(Y+\sigma^2-1/4)$ 和 $p_\sigma/2$。每组在同一隐藏高度上用孔径 $a,2a,a,2a$ 各读一次，给定高度后四次独立，其中 $a>1/2$。二转用 $\mu_*$，一转可用归一的 $v\mu_*$，其中 $1/50\le v(\gamma)\le11/10$，并满足 $\mathbb E_{\mu_*}v=1$。辅助读头另以同一一转制备读取单次总体点击率。
+
+`ARGUED` 一转至少一次点击的条件概率为 $F=1-(1-p_a)^2(1-p_{2a})^2$。置 $A=a^2-1/4$、$D=4a^2-1/4$。匹配 $F$ 与 $p_\tau$ 在 $Y=0$ 的一次项，得 $\tau^2=1/4+AD/[2(A+D)]$，于是 $\tau/a\to\sqrt{2/5}$。通分得 $1\le F/p_\tau\le6/5$。令 $K_\sigma=\mathbb E_{\mu_*}p_\sigma$，辅助率允许偏离 $K_\tau$ 至多 $\delta$。此时带符号的辅助质量 $p_\tau(v-1)\mu_*$ 的正部至多为 $K_\tau/10$，正负部的质量差绝对值至多为 $\delta$。以 $F/p_\tau$ 加权，故换权至多使一转洁净点击率减少 $K_\tau/50+6\delta/5$。
+
+把正计数一律报为 $1$。在零计数上，两路各自误报 $1$ 的概率可偏离共同标称值 $u\in[0,b]$ 至多 $h$，其中 $0\le b<1$。洁净路线差被共同误报缩小为原来的 $1-u$，各自的偏差最多再侵蚀 $2h$。记 $D_a^*$ 为两路都采用 $\mu_*$ 时的洁净点击率之差（一转减二转），则最终单比特分布的全变差至少为
+
+$$
+\max\{0,(1-b)(D_a^*-K_\tau/50-6\delta/5)-2h\}.
+$$
+
+以按重数计的 Riemann–von Mangoldt 主项 $N(T)\sim T\log T/(2\pi)$ 缩放纵标，全谱积分给出 $D_a^*/K_a\to179/288$ 和 $K_\tau/K_a\to\sqrt{5/2}<19/12$。若 $\delta\le0.045K_\tau$ 且 $\limsup_{a\to\infty}2h/[(1-b)K_a]\le1/500$，全变差除以 $(1-b)K_a$ 的下极限至少为 $3617/7200>1/2$。相对辅助误差约束制备的谱权，绝对误报误差约束零计数上的报告。两者都是总体概率的条件。[有限孔径不等式、全谱积分与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291485094)
+
+`MODEL / ARGUED / NUM` 辅助率精确也只控制点击率的一个方向。在实际目录上，作为 $X$ 的有理函数，$F$ 有两个二重极点，有限个 Li 多项式与只有一个单极点的辅助核无法张成它。于是可在有限个实际节点上作微小换权，使标定读数精确相同而四次点击率仍改变。另取 $a=1$，则 $\tau=3/4$。在平方高度 $1/2,5/4,11/4,23/4$ 的合成目录上，从等权制备依次加上 $(-17/7420,29/2120,-1/40,101/7420)$。两份制备的总质量、第一和第二 Li 核均值（$1$ 和 $4-X$）及辅助率相同，但四次中至少一次点击的概率减少 $1068481/11376106560$。[精确有理数算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291485094)
+
+### 三次共抽样的孔径辨识边界 {#ou-li-three-click-aperture-identification}
+
+`MODEL` 每组只抽一次 $X$。给定 $X$ 后，在孔径 $b>0$ 上独立读三次，每次的成功率为 $r_b=(1+bX)^{-1}$。仪器保留全部八个有序词的总体概率，以及第二和第三配对 Li 核 $4-X$、$9-6X+X^2$ 的精确均值。含 $k$ 个成功的每个词的概率为 $\mathbb E[r_b^k(1-r_b)^{3-k}]$，反过来把开头 $j$ 位全为 $1$ 的词求和即可得 $R_j=\mathbb E r_b^j$。所以等价数据是 $\mathbb E X,\mathbb E X^2$ 和 $R_1,R_2,R_3$。两份拟合共用可调节点之外的全部谱权。
+
+`ARGUED` 只放开首五个经包围的正零点时，孔径和权重全局唯一。比较孔径 $a<b$，令 $t_i=r_b(X_i)$，$s_j$ 为这五个 $t_i$ 的第 $j$ 个基本对称和。三次式 $G(t)=t^3-s_1t^2+s_2t$ 在节点上等于 $s_3-s_4/t_i+s_5/t_i^2$，因而在那里是 $X_i$ 的二次式。保持总质量和两项谱矩的换权就消于 $\mathbb E G(r_b)$。包围区间给出 $\sum_{i=1}^5Y_i/Y_5>3.0221$，又有 $t_i/t_5\ge Y_i/Y_5$，故 $s_1>3t_5$、$s_2>s_1^2/3$，使 $G$ 严格递增。对同一制备，增大孔径会严格减小 $\mathbb E G(r_b)$，与三个点击矩相同矛盾。孔径固定时，将 $1,X,X^2,t,t^2$ 乘 $t^2$ 就得到次数至多为四的多项式基，五处权重由节点求值唯一确定。
+
+`ARGUED / NUM` 放开第六点后，标准制备在孔径 $1000$ 的报告可在 $1000.01$ 精确复现。加入三阶点击矩后，通分得到次数至多为五的多项式基。以新孔径的六个节点作插值，从旧孔径的五项矩和总质量求出六个权重修正。用实际纵标的有理包围和全谱上 $0\le r_a-r_b\le(b-a)/(4a)$ 的界，得到六个新权重均大于 $0.0002$，首项大于 $0.19$。同报来自插值恒等式，区间计算保证权重为正。[消权、插值与有理区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7303489330)
+
+`MODEL / ARGUED` 在带共同有向标架的圆度量单位四元数球上，置 $Q=e^{j\alpha}$、$U=e^{k\pi/4}Q$，其中 $\tan^2\alpha=bX$、$0<\alpha<\pi/2$。折行沿两段正交短弧 $1\to Q\to U$，直达走 $1\to U$ 的短弧。以 Hopf 向量的有符号 $k$ 分量 $2r_b-1$ 标定点击。平均平方轴向份额为 $1-4R_1+4R_2$，所以两组同报制备的轴向份额相等。把孔径 $1000$ 的标准制备给直达路线，孔径 $1000.01$ 的拟合制备给折行。两路都以恒定弧长速度 $v_0$ 行进。直达弧长 $\arccos(\cos\alpha\cos(\pi/4))<\pi/2$，折行弧长为 $\alpha+\pi/4$，在拟合制备的第一处零点上超过 $\pi/2$。故在 $\pi/(2v_0)$ 的时限下，两路超时概率分别为零和大于 $0.19$。[轴向份额与到达时长](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7303489330)
+
+### 参考位怎样适应协方差上限？ {#ou-li-reference-bit-covariance}
+
+`MODEL` 两路均用 $\mu_*$，置 $Z=4\gamma^2/(4\gamma^2+1)$，独立抽取均匀漂移 $j\in[-1,1]$。令 $b=1/1000$、$d=9/250000$、$p=Z(b+dj)$、$e=dZ$。四次伯努利读数分成两对。一转制备的两对均值都是 $p$，二转的两对均值为 $p+e,p-e$。组内协方差是 $e^2$ 乘一个在 $[-\kappa,\kappa]$ 内的系数，系数对的条件律可随路线及 $(Z,j)$ 改变。给定 $(Z,j)$ 和系数对，两对读数独立。两路共用参考位 $B$ 的标定 $r(Z,j)=\Pr(B=1\mid Z,j)$，且给定 $(Z,j)$ 后，$B$ 独立于四次读数和协方差系数。只报总点击数 $K$ 和 $B$。这套仪器可对应到同端点、等长的一转与二转路线。以一转终端指针所在直线作记忆轴，已标定的输运指针在轴的正交补上分别给出平方份额 $0$ 与 $85377600/2385443281$。[等长腰球面路线与输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+`ARGUED / NUM` 取 $\kappa=433/500$。若参考位采用 $r=(1+j)/2$，一转可取系数对 $(-\kappa,-\kappa)$，二转可在 $(\kappa,\kappa),(-\kappa,\kappa),(\kappa,-\kappa)$ 三个角点间混合，使联合报告完全相同。零阶和一阶二项矩本来相等。其余三阶的路间差按 $1$ 和 $j$ 加权后，在每个高度对漂移积分都为零。所用权重由二次式 $(3j^2-1)/2$ 调整，其均值和一阶漂移矩为零，二阶漂移矩为 $2/15$。这些消去关系同时配平 $B=0,1$ 两张计数表。[混合权重与联合矩的有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332705127)
+
+`ARGUED` 写 $g_m$ 为二转减一转的条件二项矩 $\mathbb E[\binom{K}{m}\mid Z,j]$ 之差，令 $C=3-4\kappa^2$。把两对计数的生成多项式相乘，对每组容许的协方差系数应用区间端点界，得到
+
+$$
+g_4-pg_3+\bigl(p^2-(1+\kappa)e^2\bigr)g_2\ \ge\ Ce^4.
+$$
+
+若能寻址一个实际零点 $Z=z_0$，可只在该点且 $|j|\le\epsilon$ 时标记 $B=1$。令 $p_0=bz_0$、$e_0=dz_0$，用报告计算 $B[\binom{K}{4}-p_0\binom{K}{3}+(p_0^2-(1+\kappa)e_0^2)\binom{K}{2}]$。在标记区间，去掉因子 $B$ 的计分均值差至少为 $e_0^4[C-4\kappa\epsilon-(4\kappa+2)\epsilon^2]$。取 $\kappa=433/500$、$\epsilon=1/100000$，方括号为 $176699317/1250000000000$。标记事件有正概率，故联合报告分离。对每个事先给定的 $0\le\kappa<\sqrt3/2$，都可选足够小的正 $\epsilon$ 保证同样的分离。
+
+若预先固定任意标定 $r$，则存在一个取决于 $r$ 的 $\kappa_0<\sqrt3/2$，使 $\kappa_0<\kappa<\sqrt3/2$ 时两路都可构造出同报。取一转的归一化协方差为 $(-\kappa,-\kappa)$。二转在 $(\kappa,\kappa),(-\kappa,\kappa),(\kappa,-\kappa)$ 三角点混合，两对比特的均值分别为 $p+e,p-e$。设 $H$ 为第二个协方差系数减第一个系数的条件均值，$a=g_2/e^2$。将两对的计数多项式相乘，得到 $g_3=2pg_2+2e^3H$。置 $Q=(1+\kappa)e^2-p^2$，此混合满足 $g_4=Qg_2+pg_3+Ce^4$。其三个权重为 $w=(1-\kappa)/\kappa+a/(2\kappa)$ 及 $(1-w)/2\pm H/(4\kappa)$。
+
+令 $P$ 为到 $V=\operatorname{span}(1,r)$ 的正交投影。取有界基 $f_i$，设 $u_i=((I-P)(Qf_i),(I-P)(pf_i))$、$G_{ij}=\langle u_i,u_j\rangle$。解 $Gc=-C(\mathbb E[f_i e^4])_i$ 并取 $(g_2,g_3)=\sum_i c_i u_i$。两个分量均与 $V$ 正交，线性方程又给出 $\mathbb E[f_i g_4]=0$，故带参考比特的所有计数格配平。即使 $V$ 为二维，这些方程仍独立。若有非零 $f\in V$ 使 $pf$ 与 $((1+\kappa)e^2-p^2)f$ 同属 $V$，连续漂移会使 $f,pf$ 张成 $V$。再用 $1\in V$ 消去 $f$，便要求后一个二次式在固定高度的漂移区间内是 $p$ 的仿射函数。它的二次项排除了这一点。取 $\kappa_*=\sqrt3/2$，逆矩阵在其邻域连续，且 $e>784d/785$。于是 $a=g_2/e^2$ 与 $H=(g_3-2pg_2)/(2e^3)$均一致为 $O(C)$。在极限处三个权重为 $w_*=(1-\kappa_*)/\kappa_*$ 与两份 $(1-w_*)/2$，均为正。有限个权重的一致收敛给出共同的严格正下界。这里的 Gram 矩阵比较的是参考位可见的概率矩。路线关联和输运仍由各自的几何模型指定。[标记界与固定标定的 Gram 论证](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332705127)
 
 ## 固定轨道、原始时钟与有限查询 {#ou-native-finite-channel-contract}
 

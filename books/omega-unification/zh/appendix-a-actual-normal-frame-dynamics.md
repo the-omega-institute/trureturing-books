@@ -513,117 +513,9 @@ $$
 
 `MODEL / ARGUED` 保持原累积法线时间和水平输运。先保留固定正则带的构造，再回答三维子午模式在两切口趋于尖端时是否保留完整归一化。答案是肯定的：其极限为唯一正偶单位基态，能量严格介于零与 $1/4$ 之间；相应奇异标量算子的本质谱从 $9/8$ 开始。下面分别证明标量定义域、原 Neumann 模式极限以及平稳内部标架上的读数，不用基过程的尖端完备化代替标架证明。
 
-记 $a(u)=\|dN\|_g^2$、$p=f^m$，使用基密度正比于 $ap$ 且条件标架为 Haar 的平稳律 $\mu_e$。其正自伴 Hamilton 算子为 $H_0=-a^{-1}\mathcal L_H$；全局三维实现的闭形式在下文给出。令 $\Pi$ 为切标架纤维上的条件 Haar 平均。实际水平输运以等距变换将进入标架送到最终标架，且基空间转移独立于进入标架，因此保持条件 Haar 并给出 $\Pi e^{-tH_0}=e^{-tH_0}\Pi$。精确有理旋子转移也直接满足此式。实际标架反射对易于这两个算子。
+完整论证见[奇异径向谱](appendix-g-singular-radial-spin.md#ou-radial-common-domain)：先给出最大有限能量形式与唯一算子域，再独立证明[子午基态及其原带归一化](appendix-g-singular-radial-spin.md#ou-radial-meridian-ground)。[原带算子比较](appendix-g-singular-radial-spin.md#ou-radial-neumann-operators)与[实际内部标架](appendix-g-singular-radial-spin.md#ou-radial-stationary-frame)把它实现为真正的单位约化模态。
 
-使用[导入的 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供的临界线零点。固定宽度 $w>0$，每个带符号纵坐标出现 $\gamma$ 保持原概率 $A/(w^2+\gamma^2)$，其中 $A$ 由完整出现律归一化，所有解析重数逐项计入。将该律按 $\lambda=|\gamma|$ 推前得到 $p_\lambda$。条件于持续标记 $\lambda$ 与独立指定的固定增益 $\kappa>0$，以每单位实际累积法线时间速率 $\kappa\lambda$ 加入标架 Haar 刷新，保持实际基路径。其转移精确为
-
-$$
-P_{\lambda,t}=e^{-tH_0}\big[e^{-\kappa\lambda t}I+(1-e^{-\kappa\lambda t})\Pi\big].
-$$
-
-对易与投影恒等式使其为保持 $\mu_e$ 的强连续对称 Markov 半群。等价地，在独立 Poisson 标架重置事件之间沿实际随机平行输运运动。各纤维的非负 Hamilton 算子为 $H_\lambda=H_0+\kappa\lambda(I-\Pi)$；记完整直积分为 $H_{\rm RH}$，它保持实际反射商。故其平稳未来商观测的截面反射配对是平方条件范数。
-
-此直积分采用最大图定义域：各 $\Psi_\lambda\in\mathcal D(H_0)$，且 $\sum_\lambda p_\lambda\|H_\lambda\Psi_\lambda\|^2<\infty$，同时 $\sum_\lambda p_\lambda\|\Psi_\lambda\|^2<\infty$。每个有限标记纤维只是有界自伴扰动，故其定义域确为 $\mathcal D(H_0)$。热与幺正演化由有界谱函数给出；对任一向量，删去标记尾部造成的演化误差至多为该尾部向量范数的两倍。因而完整概率律足够，不要求标记矩。特别地，对标记恒定的单位模式可以属于 Hilbert 空间而不属于直积分生成元定义域。
-
-有一个特定反射几何模式给出精确读数。令 $E_u$ 为单位子午场、$h_f=f'/f$。对标架观测 $F_g(x,F)=\langle g(u)E_u(x),Fe_j\rangle$（$e_j$ 为切列），实际水平生成元等于在标架上计算粗联络 Laplacian。在正交单位扭积标架中选取给定点处球面联络为零的角场 $E_i$。有 $\nabla_{E_u}E_u=\nabla_{E_u}E_i=0$、$\nabla_{E_i}E_u=h_f E_i$，且 $\nabla_{E_i}E_i$ 的子午部分为 $-h_f E_u$。对 $gE_u$，各角向二阶协变导数加方向修正贡献 $(h_f g'-h_f^2g)E_u$，径向贡献 $g''E_u$。因此 $H_0F_g=F_{\mathscr H_mg}$，其中 $\mathscr H_mg=a^{-1}(-g''-mh_fg'+mh_f^2g)$。
-
-几何特征模式方程及反射边界条件为
-
-$$
--(p g')'+m p h_f^2 g=E a p g,\qquad g'(\pm L)=0.
-$$
-
-因权在正则带上光滑且有正上下界，在质量约束 $\int ap g^2=1$ 下由紧 $H^1$ 嵌入，带权最小化存在极小者。Rayleigh 值 $E$ 为正，因为零能量要求 $g$ 恒定且 $h_fg=0$，故 $g=0$。最低特征函数为正且偶：取绝对值保持能量，ODE 唯一性排除非负解的零点，Neumann 初值唯一性给出单重性，径向系数的反射对称性给出偶性。取有向约定 $J$ 翻转的切列 $e_j$。实际反射将 $E_u$ 送至反射点的负子午场，且 $SFJ$ 的所选携带列也换号，故观测为偶。若直接反射一个物理向量，则取奇特征函数以得到同样偶性。用条件 Haar 切列协方差 $I/d$ 将 $F_g$ 归一至单位范数。其纤维均值为零且 $H_0F_g=EF_g$。
-
-**全局标量形式与结论。** 以下只取三维、$m=2$，以 $I^\circ=(-u_*,u_*)$ 区分开放内部与前节的闭区间。令 $p=f^2$、$D=ap=6f^2+4f+1$、$V=2(f')^2$。在 $\mathcal H=L^2(I^\circ,Ddu)$ 上定义
-
-$$
-\begin{aligned}
-\mathfrak q[g]&=\int_{I^\circ}(p|g'|^2+V|g|^2)du,\\
-\mathcal D(\mathfrak q)&=\{g\in AC_{\rm loc}(I^\circ):\|g\|_{\mathcal H}^2+\mathfrak q[g]<\infty\}.
-\end{aligned}
-$$
-
-这是紧支撑光滑测试形式的闭包。其唯一自伴算子是 $Hg=D^{-1}[-(pg')'+Vg]$ 的最大 $L^2$ 实现；两端均为 limit point，$pg'\to0$ 自动成立，不另施端点值或经典 Neumann 导数。其本质谱为 $[9/8,\infty)$，预解算子不紧。原切口 Neumann 最低能量 $E_L$ 严格递增到正的单重孤立特征值
-
-$$
-0<E<\frac{\pi-2}{2\pi-1}<\frac14.
-$$
-
-按 $\int_{I^\circ}Dg^2du=1$ 归一的正偶基态 $g$ 唯一，在 $0<u<u_*$ 严格递减。原正单位 $g_L$ 的零延拓在 $L^2(Ddu)$ 强收敛、在每个内部紧集上按任意有限阶 $C^k$ 收敛，并在闭区间上一致收敛到 $g$ 的零尖端延拓；常值延拓还在加权形式范数中强收敛。零延拓在有限切口有跳跃，故不冒充形式域元素。
-
-**奇异定义域。** 在任一端点令 $r$ 为向内距离。直接展开原宽度得到 $f=r/\sqrt2-r^2/2+O(r^3)$、$p=r^2/2-r^3/\sqrt2+O(r^4)$、$V=1-2\sqrt2r+O(r^2)$，而 $D=1+O(r)$。取 Liouville 坐标 $x(u)=\int_0^u\sqrt{D(v)}/f(v)\,dv$ 及因子 $s=(pD)^{1/4}$。令 $(\mathcal Ug)(x)=s(u)g(u)$，则
-
-$$
-\mathcal U H\mathcal U^{-1}=-\partial_x^2+Q(x),\qquad Q=V/D+s_{xx}/s.
-$$
-
-$x$ 将 $I^\circ$ 映到整条实线，且 $s^2dx=Ddu$，所以 $\mathcal U$ 幺正；代入 $g=y/s$ 并微分，交叉一阶项恰好抵消。两端 $|x|=-\sqrt2\log r+O(1)$、$s=c r^{1/2}(1+O(r))$，因而 $Q\to1+1/8=9/8$，且 $Q$ 为光滑有界实函数。实线上的 $-\partial_x^2$ 由 Fourier 变换在 $H^2(\mathbb R)$ 自伴；有界实乘法扰动仍自伴，截断与磨光在 $H^2$ 中稠密，故 $C_c^\infty$ 是算子核。若 $y$ 及 $-y''+Qy$ 在 $L^2$，有界 $Q$ 使 $y''\in L^2$，Fourier 变换遂给出 $y\in H^2$。所以 $\mathcal D(H)=\mathcal U^{-1}H^2(\mathbb R)$：原坐标中恰要求 $g\in\mathcal H$、$g,pg'\in AC_{\rm loc}$，且上式微分表达式 $Hg\in\mathcal H$。
-
-有界实 $Q$ 的半线端点为 limit point：两个平方可积解的局部截断能量估计给出其导数在尾部平方可积，Wronskian 沿一列趋无穷点趋零；其常值因而为零，解线性相关。这在两端排除额外自伴边界参数。原坐标中 $(pg')'=Vg-DHg\in L^1$，故通量有有限极限；若非零，由 $p\sim r^2/2$ 积分得 $g$ 有非零 $r^{-1}$ 主项，违反平方可积，故自动零通量。
-
-形式域的完备性由局部加权 $H^1$ 完备性与 Fatou 得到。取端点宽 $\epsilon$ 的截断 $\chi_\epsilon$，在其导数支撑上 $p\le C\epsilon^2$、$|\chi_\epsilon'|\le C/\epsilon$，于是新增的导数能量至多 $C\int_{r<2\epsilon}|g|^2du\to0$。其余尾能量由可积性趋零，内部磨光证明所述核闭包等于最大有限能量形式。常数 $1$ 属于算子域，因 $H1=V/D$ 有界；另一方面，靠一端取光滑截断乘 $r^{-1/4}$ 也在最大算子域中。故一般域元素无需有有限端点值。
-
-**阈值与最低模式。** 因 $Q\to9/8$，在足够远的两尾上 $Q\ge9/8-\epsilon$。于固定两点作 Neumann 分割后，中间紧区间只有有限多个低于 $9/8-\epsilon$ 的能量，两尾没有；极小极大原理排除阈值以下的本质谱。对每个 $k\ge0$，将归一光滑波包 $\ell^{-1/2}\chi((x-R)/\ell)e^{ikx}$ 放在 $R\to\infty$、$\ell\to\infty$ 的互不相交尾区，取支撑上 $Q\to9/8$，其能量残差范数趋零，且弱趋零。这给出所有 $9/8+k^2$ 的 Weyl 序列，也直接否定形式嵌入及预解算子紧性。
-
-以下直接证明最低值的取得及原带归一化，避免从预解收敛推断特征向量收敛。写 $W=V/D=(1-4f-4f^2)/(1+4f+6f^2)$。它在正半区严格从零增至一。正偶带基态满足 $(pg_L')'=D(W-E_L)g_L$，且两端通量为零。积分右侧得 $0<E_L<W(L)$；$W-E_L$ 只有一次变号，所以 $pg_L'$ 先降后升，在 $0<u<L$ 严格为负。对归一化 Rayleigh 等式随切口求导，内部项由本征方程抵消，Neumann 边界项给出
-
-$$
-\begin{aligned}
-\frac{dE_L}{dL}&=2D(L)g_L(L)^2[W(L)-E_L]>0,\\
-E_L&\le\frac{\int_{-L}^L Vdu}{\int_{-L}^L Ddu}
-<\frac{\int_{I^\circ}Vdu}{Z}=\frac{\pi-2}{2\pi-1}.
-\end{aligned}
-$$
-
-所用带本征对随 $L$ 光滑：将区间缩放为固定区间，系数光滑且最低根单重，归一化常微分方程的隐函数定理适用。严格的常数试函数比值比较来自 $W$ 随 $|u|$ 严格递增。固定 $0<u_0<u_*$，带质量及 $\int p|g_L'|^2\le1/4$ 在 $u_0$ 附近给出统一 $H^1$ 值界；严格递减性使 $g_L(u)\le C_{u_0}$ 对所有 $u_0\le u\le L$ 成立。故两端均有 $\int_{r<\epsilon,\ |u|<L}Dg_L^2du\le C\epsilon$。这是独立的双尾紧性估计。
-
-内部 ODE 估计和对角选列给出局部任意有限阶 $C^k$ 极限 $g$ 与能量极限 $\bar E$。双尾界使其完整质量为一；Fatou 给出有限形式能量，分布方程与最大域识别给出 $Hg=\bar E g$。每个紧支撑测试最终属于所有带的 Neumann 形式域，故 $\bar E\le\inf\mathfrak q/\|\cdot\|^2=E$，反向由所得单位特征向量给出，因而 $\bar E=E$。零能量会同时迫使 $g$ 为常数且 $Vg=0$，所以 $E>0$。常数的全局 Rayleigh 值是上式右端，但常数不满足本征方程，因为 $W$ 非常数，故该上界严格。阈值之下的谱离散，所得 $E$ 因而孤立。
-
-取绝对值保持极小值，内部 ODE 唯一性使非负基态处处正。两最低解的 Wronskian 恒定，limit-point 端使其为零，故单重；偶系数与正单位归一化给出偶性及唯一性，所有子列于是收敛到同一个 $g$。原端点方程是解析正则奇点方程，指标根为 $\alpha=(\sqrt{9-8E}-1)/2\in((\sqrt7-1)/2,1)$ 与 $-1-\alpha$，并给出
-
-$$
-g=c_\pm r^\alpha(1+O(r)),\qquad c_\pm>0.
-$$
-
-将 $g=r^\beta\sum_{n\ge0}a_nr^n$ 代入，首项为 $\beta(\beta+1)=2(1-E)$；两根之差在 $(\sqrt7,3)$，不是整数。递推的主分母为 $n(n+2\beta+1)$，对正整数 $n$ 非零且按 $n^2$ 增长；其余系数在零点解析，以几何级数作主级数即得正收敛半径，给出两 Frobenius 解。负根解不在 $L^2$，正解的首系数不能为零，故上式以及 $|g'|\sim c_\pm\alpha r^{\alpha-1}$ 成立。基态值趋零而经典导数发散。通量积分与 $W-E$ 的一次变号还给出 $g'<0$ 于正半区。给定接近端点的固定 $u_0$，$\sup_{u\ge u_0}g_L(u)\le g_L(u_0)\to g(u_0)$，再令 $u_0\uparrow u_*$，并在另一端反射，得到两种延拓的一致收敛。常值延拓 $\bar g_L$ 的尾导数为零，且 $\mathfrak q[\bar g_L]=E_L+\int_{|u|>L}Vg_L(L)^2du\to E$；其质量趋一。形式弱收敛及范数收敛于是给出加权形式强收敛。
-
-**原带算子的比较。** 令 $R_L$ 为限制到 $(-L,L)$、$J_L$ 为零延拓。$J_L$ 是 $L^2(Ddu)$ 空间之间的等距嵌入，$R_L=J_L^*$、$J_LR_L\to I$。对非实 $z$ 和任意 $\phi\in C_c^\infty(I^\circ)$，充分大的 $L$ 使 $\phi$ 在切口附近恒零。因而 $R_L(H-z)\phi=(H_L-z)R_L\phi$，应用带预解并零延拓即得 $J_L(H_L-z)^{-1}R_L(H-z)\phi=\phi$。
-
-$C_c^\infty$ 是 $H$ 的算子核，故 $(H-z)C_c^\infty$ 稠密；预解范数至多 $|\operatorname{Im}z|^{-1}$，上式遂推广到每个固定 Hilbert 向量的强预解收敛。在尾空间补零算子可将这些算子置于同一空间。谱截断后用连续谱函数的一致逼近，得 $J_Le^{-tH_L}R_L\to e^{-tH}$（$t\ge0$）及 $J_Le^{-itH_L}R_L\to e^{-itH}$，对每个向量在紧时间段上一致强收敛。具体地，紧支撑核向量具有一致有界的 $\|H_LR_L\phi\|$，先控制高能谱尾，再用这些向量的稠密性及演化的收缩性推广；这同时处理 $t=0$。固定有界实径向乘法 $r$ 保持同一算子核和统一谱下界，故此证明也给出 $H_L+r$ 到 $H+r$ 的上述极限。这里没有范数预解收敛结论。
-
-**实际平稳内部标架。** 取此前径向规范的紧光滑角向／标架载体，以 $\nu$ 表示球面 Haar 乘条件标架 Haar，均归一化；只在 $I^\circ$ 上考虑实际法线 $N$ 和标架。平稳测度为 $d\mu_e=Z^{-1}Ddu\,d\nu$。在紧支撑光滑函数上取水平形式
-
-$$
-\mathcal E(B)=\frac1Z\int\left(p|\partial_u B|^2+\sum_i|H_i(u)B|^2\right)du\,d\nu.
-$$
-
-各 $H_i$ 的流在基空间保持球面 Haar，在纤维上是保持 Haar 的等距输运，故对 $\nu$ 无散度。分部积分使其导数可闭，局部穷尽使上述和形式可闭；Lipschitz 截断的链式法则给出 Markov 性。常数由径向端点截断逼近，其新增能量为 $O(\epsilon)$，而质量损失趋零，故 $1$ 在闭形式域且能量零，半群保守。其局部生成元确为原 $a^{-1}\mathcal L_H$。内部光滑 SDE 的局部唯一性、前节径向对数非击中估计和紧纤维排除有限时爆炸，将闭形式扩散与实际内部随机输运识别；不存在需填入的尖端初始标架。右纤维作用与水平输运交换并保持此形式，故其闭包的预解与各右作用及其 Haar 平均 $\Pi$ 对易；实际反射也保持形式，给出同样的对易关系，随后由谱演算传给半群。
-
-对所选切列定义 $Tg=\sqrt{3Z}\langle gE_u,Fe_j\rangle$。条件 Haar 协方差 $I_3/3$ 给出 $\|Tg\|_{L^2(\mu_e)}^2=\int D|g|^2du$ 和 $\Pi Tg=0$；此前逐点联络计算在紧支撑核上给出 $H_0T\phi=TH\phi$。闭性先将它延伸到 $\mathcal D(H)$，再以 $(H-z)^{-1}$ 证明 $\operatorname{ran}T$ 在两个共轭预解下均不变，因此是约化扇区。于是 $F_g=Tg$ 是偶、单位、纤维均值零的精确能量 $E$ 模式。完整标架空间中的常数另有零能量，此处 $E$ 指子午扇区最低值。
-
-带概率空间的真实等距嵌入为 $B_LB=\sqrt{Z/Z_L}\,1_{|u|<L}B$，其中 $Z_L=\int_{-L}^LDdu$。其归一带模式 $\sqrt{3Z_L}\langle g_LE_u,Fe_j\rangle$ 恰映到 $TJ_Lg_L$，所以前述模式和算子极限在此扇区保留概率归一化。$gE_u$ 作为环境向量场在 $K$ 两尖端取零后连续；$|F_g|\le\sqrt{3Z}g$ 使标量尖端极限一致于方向、标架及规范。相反，$N$ 在正尖端沿方向 $v$ 趋于 $(1/\sqrt2,v/\sqrt2)$，不同方向不相容；这个零标量极限不选出连续的物理尖端法线或标架。
-
-对于正 Laplace 观测 $L_{\rm RH}(s)=\sum_\lambda p_\lambda e^{-s\lambda}$，该模式的平衡振幅为 $e^{-Et}L_{\rm RH}(\kappa t)$。重构的幺正振幅为
-
-$$
-\left\langle F_g,e^{-itH_{\rm RH}}F_g\right\rangle
-=e^{-iEt}\sum_\lambda p_\lambda e^{-i\kappa\lambda t}.
-$$
-
-移去已确定的几何相位取实部，精确得到原书完整带符号零点余弦 $\sum_\lambda p_\lambda\cos(\kappa\lambda t)$。模式及其特征值采用实际体几何、随机法线输运和累积时钟。谱输入为完整临界线零点律。附加的刷新规则是物理动力学条件，其精确选取可由下列测试检验。
-
-这些式子同时适用于原带模式及刚证明的全局平稳内部模式。$E_L\to E$ 与归一模式强收敛给出带振幅极限，在紧时间段上一致。对一般约化扇区乘标记空间中的向量，先保留有限标记，应用原带的热／幺正极限，再用尾向量范数界去掉截止；对上述标记恒定的单位模式，概率尾 $\epsilon_Q$ 的归一截止振幅误差至多 $2\epsilon_Q$。此界一致于时间、带宽和所有模长至多一的热或幺正因子，故两种极限可任意联合趋近。它使用完整出现律，无需任一正阶标记矩，也不由标量振幅反推全标架算子极限。
-
-在固定标记下，令法线历时中的有界非负偶局部强度 $r_\lambda(u)$ 替换均匀速率。在纤维均值为零的扇区，新 Hamilton 算子为 $H_0+r_\lambda$。对归一特征模式记 $M_\lambda(t)=\langle F_g,\exp[-t(H_0+r_\lambda)]F_g\rangle$。若 $\nu$ 为其正谱概率测度，则每个 $t>0$ 满足 $M_\lambda(2t)-M_\lambda(t)^2=\operatorname{Var}_{\nu}(e^{-t\xi})\ge0.$
-
-仅一个正 $t$ 的取等便迫使谱测度为一点，因为指数在有限非负能量上单射。故 $F_g$ 为 $H_0+r_\lambda$ 的特征向量，进而 $(r_\lambda-c)F_g=0$，其中 $c$ 为常数。全局 Haar 平均的径向概率恰为 $d\eta=Dg^2du$，在整个开放内部严格为正；在带上使用其相应归一版本。故单个 $t>0$ 的两个标记条件测试 $M_\lambda(t)=e^{-(E+\kappa\lambda)t}$、$M_\lambda(2t)=M_\lambda(t)^2$ 精确刻画 $r_\lambda=\kappa\lambda$ 于内部几乎处处，反之亦然。尖端无平稳质量且模式值零，不受此判据约束。辅助度规 Brownian 时间的正恒定速率在法线时间中正比于 $1/a(u)$，在内部非常数，故不满足第二测试。更局部地，$F_g\in\mathcal D(H_0+r_\lambda)$ 使谱二阶矩有限；用 $|e^{-tx}-1+tx|\le t^2x^2/2$ 及支配收敛 Taylor 展开得 $M_\lambda(2t)-M_\lambda(t)^2=t^2\operatorname{Var}_{\eta}(r_\lambda)+o(t^2)$。只需 $r_\lambda$ 有界可测，无需其导数。
-
-这里方差由 $\|(H_0+r_\lambda)F_g\|^2-(\langle F_g,(H_0+r_\lambda)F_g\rangle)^2=\operatorname{Var}_\eta(r_\lambda)$ 得出。相同初始斜率仍不能测出此方差。
-
-上述等号检验条件于完整的持续标记状态。即使每个纤维均已校准为常数 $\kappa\lambda$，非退化标记混合仍在 $E+\kappa\lambda$ 上有谱分散，正时间差一般严格为正；全律也可能没有展开所需的二阶矩。因此不能用无条件混合的零方差来刻画空间速率。这个平稳子午结果不转移到相干 Spin 扇区，不给出全初态物理尖端标架，也不选定物理 RH 增益、耦合或一次／两次正交的物理等价。
-
-隔离的刷新操作本身也有一次／两次作用判据。设紧致标架旋转群上的协变刷新为概率测度右卷积 $R_\nu b=\int U_g b\,d\nu(g)$。它是 Haar $L^2$ 上的收缩算子。若 $R_\nu^2=R_\nu$，Hilbert 空间的收缩投影为正交投影：对像向量 $y$ 与核向量 $z$，收缩性使任意标量 $c$ 均满足 $\|y\|\le\|y+cz\|$，故正交。对像向量 $b$，有 $\int\|b-U_g b\|^2d\nu(g)=2(\|b\|^2-\operatorname{Re}\langle b,R_\nu b\rangle)=0$。强连续性给出对每个支撑平移及支撑生成的闭子群 $G_\nu$ 的不变性。反之每个 $G_\nu$ 不变向量在像中。故 $R_\nu$ 是 $G_\nu$ 的 Haar 平均投影，在恒等元处测试连续函数即可识别测度。若支撑生成整个紧标架群，则幂等刷新精确为全 Haar。有限群载体亦适用。故完整隔离刷新一次／两次等式及生成支撑，连同模式的法线时钟一次／两次测试，给出了选取标记正动力学的显式条件。
+持续标记的原完整带符号出现律、直积分定义域及热／幺正振幅在[共同谱读数](appendix-g-singular-radial-spin.md#ou-radial-rh-calculus)中证明；[有条件速率检验](appendix-g-singular-radial-spin.md#ou-radial-meridian-rate)和[隔离 Haar 操作](appendix-g-singular-radial-spin.md#ou-radial-haar-operation)分别保留其等号范围。子午势为 $2(f')^2$，不能用其基态代替下面的 Spin 基态。
 
 ## 实际法线时钟与 RH 谱的正路径 Gram {#ou-normal-path-rh-gram}
 
@@ -858,37 +750,30 @@ $$C=\frac{n}{r(D)+r(aD)+r((1-a)D)},\qquad D=a_5-a_4.$$
 
 ## 反射偶的相干 Spin 模态与精确 RH 能量平移 {#ou-coherent-spin-rh-mode}
 
-`ARGUED` 在反射对称的三维圆弧体紧规则带上，记 $\rho=\sqrt2u$、$N=\sin\rho+v\cos\rho$、$f(u)=(\sqrt2\cos\rho-1)/2$，法线时钟速率 $a=2+2\cos^2\rho/f^2$。令 $S_v=\exp[(\pi/2-\rho)v/2]$，于是 $S_v^2=N$。每个注册的有符号标架对有唯一全局形式 $(A,B)=(S_vq,\bar qS_v)$，$q\in\operatorname{Spin}(3)$。修正定向的空间反射作用为 $(A,B)\mapsto(\bar B i,i\bar A)$，是严格对合，在此规范中为 $(u,v,q)\mapsto(-u,v,-vqi).$
+`MODEL / ARGUED` 两个原 Spin 径向扇区在整个开放圆弧体上都有正的单重孤立基态。原 Neumann 切口沿任意序列趋于两尖端时，正单位基态保留全部质量并强收敛。由它们组成的有符号单位模态给出完整持续 RH 读数，但其范数在两物理尖端都发散。以下分别证明这项平稳 $L^2$ 存在性及连续尖端读数的障碍。
 
-法线平面旋子的微分方程 $dA=(dN\bar N/2)A$ 给出 $dq=b(v\times dv)q$，$b=(1-\sin\rho)/2$。对三个坐标单位方向令 $X_i=e_i\times v$、$Y_i=e_i-v_i v$，水平场为 $H_i=(X_i,bY_iq)$。恒等式 $\sum_i X_i(Y_i)=0$、$\sum_iY_i^2=-2$、$vY_i=-X_i$、$\sum_i X_i^2(v)=-2v$ 及 $\sum_iX_iY_i=2v$（最后一项为四元数乘积）给出
+取开放内部 $I=(-\pi/(4\sqrt2),\pi/(4\sqrt2))$，仍用上述 $p=f^2$ 与 $D=6f^2+4f+1$。方向 $v\in S^2$ 和有符号纤维坐标 $q\in\operatorname{Spin}(3)$ 按[原旋子系数](appendix-g-singular-radial-spin.md#ou-radial-spin-setting)配准。
 
-$$
-\sum_iH_i^2 q=-2b^2 q,\qquad
-\sum_iH_i^2(vq)=-2(1-b)^2vq.
-$$
-
-对径向边界反射的可逆法线时间水平扩散，两正交径向扇区在 $L^2(af^2\,du)$ 中的 Hamiltonian 为
+在同一原法线时间下，两个径向算子及其共同基态能量为
 
 $$
-H_-=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2b^2}{af^2},\qquad
-H_+=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2(1-b)^2}{af^2}.
+\begin{aligned}
+H_\pm g&=D^{-1}[-(pg')'+V_\pm g],\\
+V_\pm&=\frac{(1\pm\sin(\sqrt2u))^2}{2},\\
+\frac18&<E<\frac{1307}{8100}<\frac78-\frac1{\sqrt2}.
+\end{aligned}
 $$
 
-由于 $u\mapsto-u$ 交换两算子，Neumann 条件下两正基态 $g_-,g_+$ 具有共同的严格正能量 $E$。规则紧区间的形式嵌入紧性给出基态存在性，标量常微分方程保证其正性。取 $g_+(u)=g_-(-u)$。四元数值观测量 $F_{\mathrm{spin}}=g_-q-g_+vqi$
-为反射偶，关于 $q\mapsto-q$ 为奇，Haar 纤维均值为零。它是精确能量 $E$ 的非零模态，两个扇区正交来自 $\bar qvq$ 的 Haar 均值为零。其逐点符号分辨范围也可精确给出。当 $u>0$ 时，Wronskian $W=f^2(g_-'g_+-g_-g_+')$ 满足 $W'=-2\sin\rho\,g_-g_+<0$，且正径向边界 $W(L)=0$。故 $(g_-/g_+)'=W/(f^2g_+^2)>0$，而在零点比值为一。腰部之外两项模长不同。腰部上此观测量恰在 $q^{-1}vq=-i$ 时为零，此时反射本身将两个有符号状态等同，任何反射偶的状态观测均将其混叠。
+正相位以 $\int_I Dg_\pm^2du=1$ 固定，$g_+(u)=g_-(-u)$。完整的[定义域和阈值](appendix-g-singular-radial-spin.md#ou-radial-spin-domain)、[严格束缚证明](appendix-g-singular-radial-spin.md#ou-radial-spin-ground)与[每列原 Neumann 极限](appendix-g-singular-radial-spin.md#ou-radial-spin-neumann)都使用 Spin 自身的势。
 
-给定持续的绝对纵坐标律 $\Lambda$ 及条件速率 $\kappa\Lambda$ 的全有符号 Haar 刷新，因 Haar 投影消除此模态且与水平扩散交换，其模态能量精确增加 $\kappa\Lambda$。条件欧氏标量为 $e^{-(E+\kappa\Lambda)t}$。在重建的实时间酉标量中消去几何相位即可得到完整 RH 余弦律。此结论使用指定的实际可逆法线时间扩散及独立规定的标记速率校准。
-
-同一相干模态还给出精确的速率量化检验。归一化 $F_{\mathrm{spin}}$，取有界非负偶径向刷新速率 $r\in H^1$。在它的两个约化径向扇区中置 $K=H-E\ge0$，以 $d\eta$ 表示归一径向权重 $af^2(g_-^2+g_+^2)du$。由于 $KF_{\mathrm{spin}}=rF_{\mathrm{spin}}$，对基态常微分方程使用检验函数 $r^2g_\pm$，可得平移谱矩 $S_1=\int r\,d\eta$、$S_2=\int r^2d\eta$ 及 $S_3=\int [r^3+|r'|^2/a]d\eta.$
-
-设 $M(t)$ 为未平移的归一模态振幅，$\Delta=M(2t)-M(t)^2$。用平移模态谱律的两个独立样本 $X,Y$ 表示，有 $e^{2Et}\Delta=\frac12\mathbb E(e^{-tX}-e^{-tY})^2$。比较积分斜率 $\int_Y^X e^{-ts}ds$ 与 $X-Y$ 得
+在有符号平稳载体上，单位模态为
 
 $$
-0\le \operatorname{Var}_{\eta}(r)-e^{2Et}\Delta/t^2
-\le t(S_3-S_1S_2)\le tS_3.
+F=\sqrt{Z/2}(g_-q-g_+vqi),\qquad
+Z=\frac{\pi-1/2}{\sqrt2},\qquad \Pi F=0,\quad H_0F=EF.
 $$
 
-中间误差除以 $t$ 在 $t\downarrow0$ 时由控制收敛趋于 $S_3-S_1S_2$。对 $R>0$ 按 $\max(X,Y)\le R$ 分割，又得 $\operatorname{Var}_\eta(r)\le e^{2t(E+R)}\Delta/t^2+S_3/R$。任何正时长的精确等式 $\Delta=0$ 强制点谱律及常数速率。以上矩估计在固定已记录标记或明确有限矩预算下成立。对完整未截断 Poisson 纵坐标混合，即使空间速率为正比于纵坐标的常数，高阶矩也发散。
+[载体、概率带嵌入及归一化](appendix-g-singular-radial-spin.md#ou-radial-spin-carrier)先证明强单位向量极限，再推出[完整 RH 振幅](appendix-g-singular-radial-spin.md#ou-radial-spin-rh)。[反射与尖端论证](appendix-g-singular-radial-spin.md#ou-radial-spin-symmetry)保留腰部精确别名，并证明两物理尖端没有有限连续迹。[速率等号检验](appendix-g-singular-radial-spin.md#ou-radial-spin-rates)与[全局 $H^1$ 矩估计](appendix-g-singular-radial-spin.md#ou-radial-spin-moments)均条件于记录的标记；[Hopf 商和原生门的合同](appendix-g-singular-radial-spin.md#ou-radial-spin-algebra)仍与该有符号连续动力学分别成立。
 
 ## 有限次数下的带符号精确识别 {#ou-rank-five-rational-native-counts}
 

@@ -451,7 +451,7 @@ $$
 
 <a id="ou-waist-six-click-sign-compression"></a>
 
-在等长腰面路线的六次点击实验中，计数和有向标签给出一个符号位。它保留单组的全部总变差，两组即可能给出相同的位串而支持相反的路线。在小对比极限，保留完整读数约可节省 29% 的独立组。[制备、似然比与样本数推导](appendix-a-waist-design-corrections.md#ou-waist-six-click-repeated-test)
+在等长腰面路线的六次点击实验中，计数和有向标签给出一个符号位。两路具有相同正相位矩 $m=\mathbb E\cos(4\pi d)$ 时，此位保留单组的全部总变差。当允许制备的矩下确界 $m_0>0$ 时，两组的相同位串已可能支持相反的最优判决。在 $m_0\downarrow0$、$nm_0^2\to\lambda\in(0,\infty)$ 的极限，达到相同最坏判错率所需的独立组数 $n$ 用完整读数可少约 29%。[制备、似然比与样本数推导](appendix-a-waist-design-corrections.md#ou-waist-six-click-repeated-test)
 
 也可以用一次交换实验辨认中点是否重抽纵坐标。两臂各走两种闭路一次，顺序相反，所以总钟时相等。两种闭路各自的钟时不同，产生的半程点击概率为 $p$。在共享半程参考、独立重抽概率为 $r$ 且仪器无额外相位漂移时，完整交换的点击概率为 $2r p(1-p)$。一旦 $0<p<1$，这两个读数便确定 $r$。 [交换两半程后测量中点重抽概率](appendix-g-native-phase-readouts.md#ou-midpoint-ordinate-redraw-echo)
 
