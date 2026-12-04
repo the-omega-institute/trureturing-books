@@ -53,6 +53,26 @@ $$q=1+(1-2p)u-p(1-p)u^2.$$
 取 $c=97/195$。十个可能的既约分数 $p$ 中，只有 $3/7$ 使 $(97m)^2-4k(m-k)98^2$ 为平方，其值是 $49$。这就把七槽存在性还原为该保留率下的一拍固定问题。在上述开区间，令 $y=c^{-1}-1$。有理秩一投影 $J_8/8$ 给 $p=1/8$，其判别式为平方正是 $x^2+7y^2/16=1$。过 $(1,0)$ 的有理斜率直线给出实弧上稠密的有理解。另一方面，取有理 $y\equiv24\pmod{281}$，分母与 $281$ 互素。十个既约类型的 $m^2-4k(m-k)y^2$ 模 $281$ 的 $140$ 次幂都为 $-1$，故全部非平方。这个同余类在每个实开区间均稠密。[十项平方检验与同余证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426422082)
 :::
 
+若要在指定实分支中找到有理帧，还须考察各块能否以有理质量拼在一起。沿用实分类，把布居相等的所有槽归入同一个最大组。同一布居上的相干图可以不连通。
+
+::: {.proposition #prop-klein64-rational-fixed-components title="指定固定帧分支的有理代表" status="written-proof" proof="pf-klein64-rational-fixed-components" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426608733" request="https://github.com/the-omega-institute/trureturing-requests/issues/1504"}
+若 $q$ 无理，含有有理帧的实分支只有非空支撑上的 $255$ 个均匀对角态。设 $q$ 有理。在每个非平谱组内沿用上式的 $p,u$。对 $p\ne1/2$，所给正谱隙 $u$ 须为有理数，且该组的投影分支须含有有理矩阵。对 $p=1/2$，须有 $d=1-q>0$。二槽要求 $d$ 为有理平方，四槽或六槽要求 $d$ 为两个有理平方之和，八槽允许任意正有理 $d$。平谱组总能取到有理代表。当 $c$ 有理时，逐组满足条件即充分。当 $c$ 无理时，还要求整个活跃支撑只有一个布居值。上述条件对每个带标号的实道路分支均为充要条件。
+:::
+
+::: {.proof #pf-klein64-rational-fixed-components}
+非平衡组的判据来自两种特征值的重数不等。平衡组则满足 $H^2=dI_m$。二槽的两个符号给出非对角元 $\pm\sqrt d$。四槽时，若一行的三个非对角元 $a,b,h$ 均非零，以 $x,y,z$ 表示其余三条边，行正交给 $bx+hy=ax+hz=ay+bz=0$。系数行列式非零，故这三条边都为零，与其余行正交矛盾。因此一行的平方长 $d$ 至多为两平方和。六槽时 $H^{\mathsf T}H=dI_6$ 给出有理二次型 $I_6\simeq dI_6$。四元数乘法给 $I_4\simeq dI_4$，Witt 消去给 $I_2\simeq dI_2$，故 $d$ 是两平方和。反之若 $d=a^2+b^2$，在 $m=2r$、$r=2,3$ 时取分块矩阵 $\left(\begin{smallmatrix}aI&bI\\bI&-aI\end{smallmatrix}\right)$，以 $(e_i\pm f_{i+1})/\sqrt2$ 作正交基（下标循环）。所得矩阵有理、对角为零、平方为 $dI_m$。八槽已有四元数构造。四、六、八槽的平衡投影空间均道路连通。
+
+当 $c$ 有理时，令归一块 $B$ 的质量与 $1/\operatorname{tr}(D_c(B)^2)$ 成正比。这样每个质量均有理，且一拍后恢复。若 $c$ 无理而 $q$ 有理，则 $c^2$ 无理。对于有理固定帧 $R$，把对角固定等式按 $1,c^2$ 分开，有 $(\sum_jR_{jj}^2)R_{ii}=R_{ii}^2$，故全部活跃槽布居相同。任何通过检验的单组均可按迹归一并补零。[分组证明与带标号计数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426608733)
+:::
+
+下表统计含有有理代表的实道路分支。除 $255$ 个对角态外，在 $c=3/4$ 时，四、六、八槽的平衡组分别贡献 $\binom84 2^4$、$\binom86 2^2$、$1$ 个分支。$c=5/8$ 时两槽也通过检验，两个符号另贡献 $2\binom82 2^6$。每个剩余槽可以为空，也可承载平谱布居。
+
+| 保留率 $c$ | $4/5$ | $2/3$ | $3/4$ | $5/8$ | $8/13$ | $97/195$ |
+|---|---:|---:|---:|---:|---:|---:|
+| 含有理代表的实分支数 | 256 | 258 | 1,488 | 5,072 | 256 或 288 | 255 或 287 |
+
+后两列同取较大数，当且仅当七槽秩三有理等对角投影存在。$8/13$ 有两个不同的高根重数比例 $3/7,4/7$；$97/195$ 则有 $3/7$ 的两个不同谱隙。两种情形均多出 $2\cdot8\cdot2=32$ 个分支。
+
 ## 七槽秩三的对称限制
 
 ::: {.proposition #prop-klein64-seven-slot-hasse title="七槽秩三的三循环固定层" status="written-proof" proof="pf-klein64-seven-slot-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7424813453" request="https://github.com/the-omega-institute/trureturing-requests/issues/1483"}

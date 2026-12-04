@@ -373,6 +373,20 @@ $$
 三阶换标若固定 $f$ 个基标签，只可能固定两个端点均不动的无向边。它在每条这样的边上也固定两个方向，因为三阶作用不能交换两个元素。因此恰有 $f^2$ 个不动槽。八个标签给出 $f=2,5,8$，而三级几何轮换只固定一个面。
 :::
 
+把 $(e_0+e_1)/\sqrt2$ 的选胞表与其向前平移一格的表各取一半。第零与第二个标签之间的权重为零，但它们各自与第一个标签都有正权重。母系统单独输出一个密度态时，与这张目标表至少相差多少？用平方 Hellinger 距离 $H^2(p,q)=1-\sum_{ij}\sqrt{p_{ij}q_{ij}}$，可以同时回答这个例子和任意 $64$ 胞目标。
+
+::: {.theorem #thm-klein64-hellinger-readouts title="距离目标最近的物理选胞表" status="written-proof" proof="pf-klein64-hellinger-readouts" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Nearest physical cell distribution" request="https://github.com/the-omega-institute/trureturing-requests/issues/1510"}
+给定有序胞上的概率表 $p$，令 $S_{ij}=(\sqrt{p_{ij}}+\sqrt{p_{ji}})/2$。保持 $S$ 的对角元，在每对非对角元上赋予互为共轭的单位相位，所得厄米矩阵记为 $M$。令 $M_+$ 把负特征值替换为零。遍历所有密度态 $Y$，物理读数 $q_{ij}(Y)=|Y_{ij}|^2/\operatorname{tr}(Y^2)$ 的最小平方 Hellinger 距离为 $1-\max_M\|M_+\|_F$，且最小值能取到。若目标全部落在三个母标签上，答案直接是 $1-\|S_+\|_F$。
+:::
+
+::: {.proof #pf-klein64-hellinger-readouts}
+正比例缩放不影响选胞概率，可先令 $Y\succeq0$ 且 $\|Y\|_F=1$。对给定的 $Y$ 逐对选择相位，$\operatorname{tr}(MY)$ 的最大值恰为 $\sum_{ij}S_{ij}|Y_{ij}|$，即两表的 Hellinger 亲和度。两次最大化都在紧集上进行，可以交换顺序。固定 $M$ 后，$\operatorname{tr}(MY)\le\operatorname{tr}(M_+Y)\le\|M_+\|_F$。取 $Y=M_+/\|M_+\|_F$ 即达等号。因为 $M$ 非零且迹非负，$M_+$ 非零。最后将最优输出归一化为迹一。对角幺正共轭保持谱，可沿非零边的一棵生成森林逐边消去相位。八个标签的完全图至多剩 $28-7=21$ 个相位。
+
+若目标只用三个标签，取 $Y$ 的相应三阶主块，对各项取绝对值得 $C$。一阶与二阶主子式保持非负，行列式中的三项乘积取实部后至多等于其模，所以 $C\succeq0$。其 Frobenius 范数至多为一，故亲和度 $\operatorname{tr}(SC)\le\|S_+\|_F$。一般公式中取所有相位为零即给出反向界，$S_+/\operatorname{tr}(S_+)$ 是一个最近态。四个标签时这一简化会失效。取平面中方向角依次为 $0,\pi/4,\pi/2,3\pi/4$ 的单位向量，其 Gram 矩阵经归一化就是物理态，然而逐项取模后的矩阵有负特征值 $1-\sqrt2$（归一化前）。[相位公式与四标签反例](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427058836)
+:::
+
+开头的平移例中，$S$ 的三行依次是 $(1,1,0),(1,\sqrt2,1),(0,1,1)$，公因子为 $1/(2\sqrt2)$。其唯一负特征值为 $\lambda=(1+\sqrt2-\sqrt{11-2\sqrt2})/(4\sqrt2)$。最近态的平方 Hellinger 距离恰为 $1-\sqrt{1-\lambda^2}\approx0.00309034$。总变差距离至少为此值。这个下界只用了一个输入，在成功概率任意小但为正时也成立。[单输入探针的精确误差](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427005118)
+
 **非法换标至少会偏离多少？** 以下数值允许为每个探针分别选最接近的输出密度矩阵。取全部基态和全部等幅二态，对每种非法换标求这些探针中最大的最小总变差误差。$d\ge3$ 时再对非法换标取最小，精确值为 $e_*=1-\sqrt3/2$。即使设备可以使用多份输入或按成功标志筛选，只要在见证探针上成功概率为正，归一化后的输出仍受这个下界约束。
 
 若基态目标落在非对角槽，由 $q_{ij}\le(q_{ii}+q_{jj})/2$ 以及 $q_{ij}=q_{ji}$ 可知 $q_{ij}\le1/4$，误差至少 $3/4$。否则看一个被错换的二态探针。若两个非对角目标落在两条不同的无向边上，与任何对称分布的总变差距离至少 $1/4$。若它们构成一条与目标对角端点完全不交的边，两方向之和至多等于该边两端的对角权重之和，至多为误差 $e$。目标边质量为 $1/2$，故 $e\ge1/4$。最后设错边只共用端点 $x$，外端为 $z$。对单槽 $zz$、集合 $\{xx,zz\}$ 及 $\{xz,zx\}$ 分别比较概率，得 $t=q_{zz}\le e$、$q_{xx}\le1/4+e-t$、$q_{xz}\ge1/4-e/2$。当 $e\le1/4$ 时，
