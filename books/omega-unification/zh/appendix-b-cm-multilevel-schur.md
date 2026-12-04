@@ -743,6 +743,29 @@ $
 
 截断乘子至多为 $d$。两样本的系数和均值界 $\mu,B$ 给出加回完整区间修正后的试验上界 $d-17/2-\mu(d-B)+43/10^8$，只用一个样本时 $d-B$ 的系数为 $\mu/2$。表中每行在所列上限处都严格为负，继续降低 $d$ 只会降低截断型，因此排除从 $17/2<d$ 到该上限的整个范围。这些判据作用于截断表示中的原支撑试验。完整未截断形式的 $17/2$ 谱隙仍待证明。
 
+**只周期化 Gamma 项。** 对半径 $R>0$ 的原支撑 $I=(-R,R)$，取零延拓的 $f\in L^2(\mathbb R)$，并令 $f(-x)=\sigma f(x)$ 几乎处处成立，其中 $\sigma=\pm1$。将 Gamma 项的周期取为 $2R$，边界乘子取同一个 $\sigma$。偶子空间用周期边界，奇子空间用反周期边界。取 $R=5$ 时，算术项仍是原区间上零延拓的 $V_{10}$。
+
+令 $u(s)=f(R-s)$（$s>0$），并记 $M_a=\int_{-R}^R e^{ax}f(x)\,dx$。反射给出 $M_{-a}=\sigma M_a$，而换元给出 $\int_0^\infty e^{-as}u(s)\,ds=e^{-aR}M_a$。因此对 $a=n+1/2$，两侧绕回的系数 $c_a=\sigma e^{-2Ra}/(1-\sigma e^{-2Ra})$ 给出修正 $2\sigma c_a|M_a|^2$。把这些项合起来，完整修正 $\mathcal C_\sigma(f)$ 满足
+
+$$
+\begin{aligned}
+K_\sigma(t)&=2\sum_{n=0}^\infty
+  \frac{e^{-(n+1/2)t}}{1-\sigma e^{-2R(n+1/2)}} \quad (t>0),\\
+\mathcal C_\sigma(f)&=\operatorname{Re}\int_0^\infty\int_0^\infty
+  K_\sigma(s+t)\overline{u(s)}u(t)\,ds\,dt .
+\end{aligned}
+$$
+
+令 $H(u)$ 为以 $e^{-t/2}/(1-e^{-t})$ 取代 $K_\sigma(t)$ 的半线二次型。该核分解成 Laplace 矩的平方和，因而可以逐项比较权重，得到
+
+$$
+\frac{2H(u)}{1+e^{-R}}\le\mathcal C_\sigma(f)
+\le\frac{2H(u)}{1-e^{-R}},\qquad
+0\le H(u)\le\pi\|f\|_2^2 .
+$$
+
+未经加权的核不超过 $1/t$。Carleman 算子的 $L^2$ 界给出可积控制函数，保证完整级数和二重积分可交换，端点处的核奇性也包括在内。逐个比较有限 Gamma 正项和再取极限，可知在匹配的反射子空间上，两种 Gamma 形式有相同的定义域，原区间形式较大，差为 $\mathcal C_\sigma(f)$。长度十的 $17/2$ 下界还需联合控制完整 Gamma 型与带符号算术项。[完整修正的 Lean 源码](https://github.com/the-omega-institute/trureturing-experiments/blob/ad225f5f5074575df49b8f1580e575ccfb72da8d/experiments/cm-twisted-clipping/IntervalWindingProbe.lean)
+
 具体有限精度验收与前面的 Gamma 试解类似。设
 
 $$

@@ -743,6 +743,29 @@ For the first two rows, average the signed trigonometric terms at the paired fre
 
 Since the clipped symbol is bounded by $d$, the paired sample bounds $\mu,B$ give an upper bound $d-17/2-\mu(d-B)+43/10^8$ on the shifted trial after adding the full interval correction. With one sample the coefficient of $d-B$ is $\mu/2$. Each table entry gives strict negativity throughout the stated range $17/2<d$ up to its ceiling, since decreasing $d$ decreases the clipped form. These are bounds for the interval-supported trial in the clipped representation. The original untruncated $17/2$ gap remains open.
 
+**Periodize only the Gamma term.** For the original support $I=(-R,R)$ with $R>0$, take the zero extension $f\in L^2(\mathbb R)$ and assume $f(-x)=\sigma f(x)$ almost everywhere, where $\sigma=\pm1$. Give the Gamma term period $2R$ with boundary multiplier $\sigma$. The even sector uses periodic boundaries, and the odd sector uses antiperiodic boundaries. At $R=5$ the arithmetic term is still the zero-extended operator $V_{10}$ on the original interval.
+
+Set $u(s)=f(R-s)$ for $s>0$ and write $M_a=\int_{-R}^R e^{ax}f(x)\,dx$. Reflection gives $M_{-a}=\sigma M_a$, and the change of variables gives $\int_0^\infty e^{-as}u(s)\,ds=e^{-aR}M_a$. Thus at $a=n+1/2$ the two image directions have coefficient $c_a=\sigma e^{-2Ra}/(1-\sigma e^{-2Ra})$ and give the correction $2\sigma c_a|M_a|^2$. Summing these terms gives the full correction $\mathcal C_\sigma(f)$.
+
+$$
+\begin{aligned}
+K_\sigma(t)&=2\sum_{n=0}^\infty
+  \frac{e^{-(n+1/2)t}}{1-\sigma e^{-2R(n+1/2)}} \quad (t>0),\\
+\mathcal C_\sigma(f)&=\operatorname{Re}\int_0^\infty\int_0^\infty
+  K_\sigma(s+t)\overline{u(s)}u(t)\,ds\,dt .
+\end{aligned}
+$$
+
+Let $H(u)$ be the half-line quadratic form with $e^{-t/2}/(1-e^{-t})$ in place of $K_\sigma(t)$. Its kernel gives a sum of squared Laplace moments, so termwise comparison of the weights gives
+
+$$
+\frac{2H(u)}{1+e^{-R}}\le\mathcal C_\sigma(f)
+\le\frac{2H(u)}{1-e^{-R}},\qquad
+0\le H(u)\le\pi\|f\|_2^2 .
+$$
+
+The unweighted kernel is at most $1/t$. The Carleman $L^2$ bound provides an integrable majorant for interchanging the full series and double integral, including the endpoint singularity. Comparing finite sums of the nonnegative Gamma terms and then passing to the limit gives equal Gamma form domains in each matched reflection sector. The interval form exceeds the circle form by $\mathcal C_\sigma(f)$. The length-ten $17/2$ lower bound still requires a joint estimate for the full Gamma form and the signed arithmetic term. [Lean source for the full correction](https://github.com/the-omega-institute/trureturing-experiments/blob/ad225f5f5074575df49b8f1580e575ccfb72da8d/experiments/cm-twisted-clipping/IntervalWindingProbe.lean)
+
 Finite-precision acceptance follows the preceding Gamma trial-solve argument. Suppose
 
 $$
