@@ -324,7 +324,7 @@ $$
 
 固定制备尺度。若任一点对满足 $\gamma_i\le\delta$，两球冠相交，最坏标量间距为零。若所有 $\gamma_i>\delta$，允许选择平面探测轴，且名义方向全落在宽度至多 $\pi/2$ 的圆弧上，则用比例 $\sin(\gamma_i-\delta)/\sin\gamma_i$ 缩短各有向弦。固定尺度的最佳标量间距等于这些新弦的凸包到原点的距离。任一投影的球冠间距至多是对应缩短弦的投影幅度。最近凸包点给出的方向让各点对均处于同一投影半圆，因此在同一探测轴上同时达到上界。 [球冠投影和缩短弦凸包](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294250406)
 
-七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
+七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805) <a id="ou-prime-anonymous-signed-ordinate"></a> 若擦去素数标签，仍可用三个标记相位的对称量区分第一对和第二对正负零点。[五个素数、一次替换下的符号判别](appendix-g-fixed-clock-shutters.md#ou-prime-anonymous-ordinate-sign-calculation)
 
 ## 整数角间隙何时取到首个负模的上界？ {#ou-fiber-integer-gap-endpoint}
 
@@ -959,11 +959,11 @@ $$
 
 若把本次最优猜路率直接写作下一轮强度，更新 $V_{r+1}=f(V_r)$ 在角坐标中只作反射 $\theta\mapsto\theta_0-\theta$。因此 $f^2(V)=V$；除唯一平衡点外，每个初值都形成二周期，包括 $1$ 与 $1/10$ 的交替。唯一性本身无法给出耗散或吸引的时间律。这里的平衡角取决于十条等幅路径与所选标定。§30.10 的对角目录构造规定了函数、目录和捕获条件，提供另一种可逐项比较的自指检验。把两种角或物理引力量相联系还需给出对应的观测映射。[《量子几何》对角捕获条件](https://github.com/the-omega-institute/trureturing-books/blob/acf106ed000b955adcfb7d1f075a7f7a3ad630e5/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L312)
 
+<a id="ou-eight-ordinate-cross-port-powers"></a> 固定八个零点纵标后，三个跨端口功率读数可在给定的相位制备模型内判定唯一性。[八点制备的三次跨端口功率测量](appendix-a-prime-weights-at-critical-bandwidth.md#ou-eight-ordinate-cross-port-powers)
+
 ## 无时标记忆的相位、纯度与环矩
 
-<a id="mirror-arc-octant-untimed-paired-sign-cut"></a>
-
-**若记忆窗无法保存零点纵坐标，怎样区分[同直方图的星形和链形记忆](#mirror-arc-octant-untimed-forest-memory-ranks)？** `MODEL / ARGUED` 在同一个素数时钟设置作两次端口读数，第一次按原相位得 $V$，第二次将集合 $A$ 中每条路径的相位乘 $-1$ 得 $V_A$。只需保留这两次读数的配对关系。令 $D(A)$ 为 $(V-V_A)^2$ 在正零点纵坐标上的计数平均极限。正反素数比的字符正交给出
+<a id="mirror-arc-octant-untimed-paired-sign-cut"></a> **若记忆窗无法保存零点纵坐标，怎样区分[同直方图的星形和链形记忆](#mirror-arc-octant-untimed-forest-memory-ranks)？** `MODEL / ARGUED` 在同一个素数时钟设置作两次端口读数，第一次按原相位得 $V$，第二次将集合 $A$ 中每条路径的相位乘 $-1$ 得 $V_A$。只需保留这两次读数的配对关系。令 $D(A)$ 为 $(V-V_A)^2$ 在正零点纵坐标上的计数平均极限。正反素数比的字符正交给出
 $$
 D(A)=\frac8{10^4}\sum_{j\in A,\,k\notin A}|G_{jk}|^2 .
 $$

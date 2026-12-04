@@ -84,6 +84,25 @@ $$
 
 在上述等级时钟模型中，两项选择的计时代价不同。对带符号投影，按分量绝对值从大到小排列并选轴向使分量为正。链 $-e_1,-e_2,e_3,e_2$ 有三条边，首末两点又彼此相邻，因此在整数等级下这条捷径至少跨三级。依投影递增次序取等级 $-2,-1,0,0,1,2$，即可达到 $D=3$。对投影平方，将每对对顶点置于同一等级。一个三角形迫使某条边至少跨两级，而三对顶点各占一级即可达到 $D=2$。在最小等级增量为一时，对应每级坐标时长的下确界分别为 $5b/3$ 与 $5b/4$。静态等级的选择及其计时解释都是 `MODEL` 输入。
 
+## 等钟时，相位滑移能抹去哪种路线信号？ {#ou-equal-clock-mask-slip}
+
+`MODEL` [实际边界上的直达路和直角折行](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)长短不同，输运角相差 $J$，其中 $0<ab/2\le J<10^{-4}$。记两路的光行时为 $\ell_D<\ell_F$。在边界度规的静态直积时空中，取共同到达时刻 $T>(\ell_D^2+\ell_F^2)/(2\ell_D)$。折行匀速，直达先等候 $T-t$ 再匀速行进，随 $\ell_D<t\le T$ 变化，固有时填满 $(T-\ell_D,\sqrt{T^2-\ell_D^2}]$，其中包含折行的 $\sqrt{T^2-\ell_F^2}$。在共同终点以法线为记忆窗，法向与切向振幅取 $3/5,4/5$，两路便有相同的带标签份额 $(9/25,16/25)$。另假定仪器把输运后的有向切角 $\phi$ 以单位增益送入同一相位参考。
+
+用 [@thm-ou-ch03-imported-rh] 的临界线输入，在全体带符号纵坐标上以解析重数乘 $h\operatorname{sinc}^2(h\gamma/2)$ 为权重，归一化后独立抽取 $\Gamma_1,\Gamma_2$，其中 $h=1/20$，$\operatorname{sinc}(x)=\sin(x)/x$ 在零处连续延拓。允许抽到同一纵标。置 $s=\log 2$、$X=s(\Gamma_1-\Gamma_2)\bmod 2\pi$。取独立于零点对的三个独立均匀圆周相位 $U,V,Y$。滑移前登记 $B=\operatorname{sgn}(\cos Y)$。给定这些潜变量及滑移 $\lambda$，再独立记录三个符号 $x_1,x_2,x_3$，其均值依次为下列三角的余弦。
+
+$$
+U+s\Gamma_1,\qquad V-s\Gamma_2,\qquad
+-U-V+Y+\lambda+\alpha+\phi,\qquad \alpha\in\{0,\pi/2\}.
+$$
+
+`ARGUED` 两路、两档偏置共用一条滑移规则，且 $|\lambda|\le\delta$。若规则只见零点对和独立随机量，对 $U,V,Y$ 平均后，十六种报告的概率为 $(1+B x_1x_2x_3 q_\alpha)/16$，其中 $q_\alpha=\operatorname{Re}(e^{i(\alpha+\phi)}C)/(2\pi)$、$C=\mathbb E e^{i(X+\lambda)}$。令 $r=|\operatorname{Arg}e^{iX}|$。把每个相位朝对径点移动至多 $\delta$，可使 $C$ 取到最小实部 $m(\delta)=\mathbb E\cos(\min(\pi,r+\delta))$。交换两个抽样保持其联合律，故可使最优滑移的虚部相消，在 $X=0$ 处公平选向。重复抽到同一纵标的正概率使 $m$ 严格递减至 $m(\pi)=-1$。唯一的根就是抹除阈值。根以下，两档中较大的一档总变差至少为 $|1-e^{iJ}|m(\delta)/(4\pi\sqrt2)$。若两路可分别拟合滑移，共报只需两条大小为 $J/2$、方向相反的常值偏移。
+
+若规则还见完整的 $Y$，可用标签折叠为 $e^{iY}=B e^{iV_0}$，其中 $V_0$ 在 $[-\pi/2,\pi/2]$ 均匀且独立于 $B$。两标签支都把 $X+V_0$ 朝其对径点移动，分别计算最小带标签相位均值。因两支对 $V_0$ 采用同一规则，无标签的三符号积均值仍为零。此时把 $m$ 的输入角改为 $|\operatorname{Arg} e^{i(X+V_0)}|$，其根处两档同时成为均匀报告。
+
+`CERT` 用显式公式计算全谱谐波 $\mathbb E\cos(nX)=|\mathbb E e^{ins\Gamma_1}|^2$，再对截到对径点的余弦作 Fourier 展开和尾界估计。仅见零点对的阈值在 $(0.1062,0.109)$ 弧度，能看见完整掩码相位的阈值在 $(0.06665,0.06674)$ 弧度。取 $\delta=0.09$，前一种规则至少有一档总变差大于 $2\times10^{-8}$，后一种有一条规则可同时抹去两档信号。这些是给定制备与仪器的总体报告律。[阈值推导与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311062090)
+
+`ARGUED` 只知道第一谐波无法确定零点对模型的阈值。分别用相位 $(0,\pi)$ 上的权重 $(3/4,1/4)$ 和相位 $(-\pi/3,\pi/3)$ 上的等权律作两次独立抽样，再取相位差。两种差值律都有 $\mathbb E\cos X=1/4$，但在 $\delta=\pi/4$ 时的 $m(\delta)$ 分别为 $5\sqrt2/16-3/8>0$ 和 $(\sqrt2-\sqrt6)/8<0$。
+
 ## 同一路径的钟差与干涉
 
 <a id="mirror-minimal-arc-time-profile"></a>
@@ -119,6 +138,22 @@ $$
 z(\omega)=2p_+(0,\omega)-1+i[1-2p_+(\pi/2,\omega)]=q e^{i\omega\delta}.
 $$
 若记忆重叠在两次制备间恒定且非零，则 $z(\omega_2)/z(\omega_1)=e^{i(\omega_2-\omega_1)\delta}$。由此能把未知钟差定位到模 $2\pi/|\omega_2-\omega_1|$ 的同余类；事先知道的钟差区间宽度小于该周期时可唯一恢复。若记忆相位随频率漂移，漂移量会进入同一个比值。这个两路模型为“观察者切割”指定了可记录的量、记忆读出的基底和能复算的概率。
+
+## 三次标记能否分辨分别拟合钟速的折行？ {#ou-mellin-fold-independent-scale}
+
+**各自拟合钟倍率时的三标记读数。** `MODEL` 沿用[有理法向的实际直角接头](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)、共同端点与总法线钟量 $L_*$。沿路标记起点、一个中间位置和终点。直路的中标记在 $L_*/2$，折路在接头 $L_*/2-d$，其中 $d=\tfrac12\log(984/575)$，逆行时偏离中点的符号反转。每次三个标记共用一个带符号零点纵标 $\gamma$。相位速率取每单位法线钟量 $\gamma k/2$，每条候选路线可选择自己的 $k\in[k_{\min},1]$，其中 $k_{\min}>0$。
+
+`ARGUED` 三个单位相位 $z_j$ 的二阶乘积 $I_\gamma=z_0z_2\overline{z_1}^{\,2}$ 消去随标记序号仿射变化的任意相位原点。令有效滞后误差 $|e|\le h=1/128$，每份记录中的 $k,e$ 都在整次谱平均中固定。于是 $I_\gamma=e^{i\gamma s}$，直路有 $s=e$，折路有 $s=\pm kd+e$。若 $k_{\min}d\le 2h$，给两路同取 $k=k_{\min}$，直路取 $e=kd/2$，正向折路取 $e=-kd/2$。将误差施在中标记，相位校正为 $-\gamma e/2$，便使两路的三个相位逐个相等，对每个 $\gamma$ 同时成立。
+
+若 $k_{\min}d>2h$，用 [@thm-ou-ch03-imported-rh] 给出的临界线纵标构成有限谱。在 $|\gamma|\le2048$ 内计入正负号、重数与端点，取 $w(\gamma)=\operatorname{sinc}^6(\gamma/120)$、$Z=\sum_\gamma w(\gamma)$。读取
+
+$$
+R(s)=Z^{-1}\sum_\gamma w(\gamma)\cos(\gamma\log2)\Re I_\gamma.
+$$
+
+`NUM` 六重均匀卷积在正频率的显式公式中隔离素数 $2$，用光滑项与谱尾界可知 $R$ 在 $[0,1/80]$ 递增，在 $h\le s\le1/80$ 有 $R'(s)>0.3558$，在 $1/80\le |s|\le d+h$ 有 $R(s)-R(h)>0.00225$。由偶性，直路读数至多为 $R(h)$。折路至少高出 $\min\{(k_{\min}d-2h)/3,1/500\}$。因此 $k_{\min}d=2h$ 是这个模型的精确相交边界。[素数窗、截高与区间界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316345692)
+
+`ARGUED` 取 $k_{\min}=1/16$，此时可用间距 $1/3072$。标定 $\tau=R(h)+1/6144$，设置三个电平 $-1$、$1/2+(R(s)-\tau)/8$、$1$。每份记录给三档施加同一未知偏置与同一标量增益 $g$，且 $|g|\ge g_0>0$。即使擦去标签，把实测值排序为 $y_1\le y_2\le y_3$，量 $D=|2y_2-y_1-y_3|-(y_3-y_1)/2$ 的理想值仍为 $|g|(R(s)-\tau)/4$。每标记角误差至多 $\kappa$ 弧度时，二阶相位至多移 $4\kappa$。每电平绝对误差至多 $\epsilon$ 时，排序后的 $D$ 至多变动 $4\epsilon$。因此在 $\kappa+4\epsilon/g_0<1/24576$ 下，直路的 $D$ 为负，折路的 $D$ 为正。此界使用已标定的参考电平与谱均值，抽样实现须将均值的估计误差计入预算。[无标签电平与误差界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316345692)
 
 ## 由中途站与素数钟辨别速度次序
 

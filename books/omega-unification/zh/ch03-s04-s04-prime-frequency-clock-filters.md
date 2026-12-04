@@ -225,7 +225,7 @@ $$
 
 两个定位和都为正，计数和小于 $3m$（$3m>10.52584804$）。所以 $(0,21.1]$ 内按解析重数恰有两枚零点，两个开框各占一重，依次是首枚和第二枚正纵标。将第二定位窗的半带宽降至 $2.56<\log13$ 而保留多项式和指数，定位和严格为负。这一组参数无法用正和判据认证第二框。
 
-`MODEL` 在同一右手标架中固定单位源 $v$、单位分析轴 $n$ 与两根旋转轴。规定先绕 $x$ 轴转 $\alpha(\gamma_1)$，再绕 $y$ 轴转 $\alpha(\gamma_2)$，其中 $\alpha(\gamma)=2\arctan(1/(2\gamma))$。仪器所对应的模型读数为 $n\cdot R_y(\alpha(\gamma_2))R_x(\alpha(\gamma_1))v$。用框中点 $14.134725142$、$21.022039639$ 替代真实纵标时，$|\alpha'(\gamma)|=1/(\gamma^2+1/4)$。把各框下端代入分母并乘半宽 $3\times10^{-9}$，两个误差分别小于 $1.50\times10^{-11}$ 和 $6.79\times10^{-12}$ 弧度。同轴旋转相差 $\delta$ 时，其算子范数差为 $2|\sin(\delta/2)|\le|\delta|$，因为两次旋转像在垂直平面内相差一条弦。逐项替换两个因子，其余因子范数为一，故有向投影的绝对误差小于 $2.18\times10^{-11}$。[共轭标签所用的同一角度约定](appendix-a-cayley-label-information.md#ou-cayley-four-label-information)
+`MODEL` 在同一右手标架中固定单位源 $v$、单位分析轴 $n$ 与两根旋转轴。规定先绕 $x$ 轴转 $\alpha(\gamma_1)$，再绕 $y$ 轴转 $\alpha(\gamma_2)$，其中 $\alpha(\gamma)=2\arctan(1/(2\gamma))$。仪器所对应的模型读数为 $n\cdot R_y(\alpha(\gamma_2))R_x(\alpha(\gamma_1))v$。用框中点 $14.134725142$、$21.022039639$ 替代真实纵标时，$|\alpha'(\gamma)|=1/(\gamma^2+1/4)$。把各框下端代入分母并乘半宽 $3\times10^{-9}$，两个误差分别小于 $1.50\times10^{-11}$ 和 $6.79\times10^{-12}$ 弧度。同轴旋转相差 $\delta$ 时，其算子范数差为 $2|\sin(\delta/2)|\le|\delta|$，因为两次旋转像在垂直平面内相差一条弦。逐项替换两个因子，其余因子范数为一，故有向投影的绝对误差小于 $2.18\times10^{-11}$。[共轭标签所用的同一角度约定](appendix-a-cayley-label-information.md#ou-cayley-four-label-information) 在同一对已标定的零点上，即使擦去两组记录的纵标标签，只要保留各组内的快门次序，[五次等距曝光](appendix-g-fixed-clock-shutters.md#ou-untagged-ordinate-five-shutters) 就能消去各组仿射基线，从恢复的射影相位确定共同时滞。
 
 这个预算只计纵标替代。取附录半转算例中的 $v=n=e_z$，沿 $e_z$ 的有向读数分别为 $+1$ 和 $-1$。对应的纯虚四元数 $k$ 与 $-k$ 在允许有符号整比例的 `RayEquiv` 中属于同一类。[半转算例的四种选择与射影读出](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
@@ -786,7 +786,7 @@ $$
 
 `ARGUED` 延迟误差多大时还能保住三个三角窗的原始读数符号？允许 $m=4,6,8$ 的设置各有自己的加性误差 $|\Delta_m|\le d$。记 $S_m(v)=S(\log m+v)$，仍取 $\eta=1/20$。符号序列 $(-,+,-)$ 的锐界半径 $d_*$ 是 $S_8$ 的最小正根，且 $0.02089<d_*<0.02090$。当 $d<d_*$ 时，所有允许的误差都保持这三个符号。当 $d=d_*$ 时，取 $\Delta_8=d_*$ 即可使 $8$ 窗的读数为零。在此误差范围，扣除各自背景后，$4$ 窗与 $8$ 窗的余量之比恰为 $\sqrt2$ 当且仅当 $|\Delta_4|=|\Delta_8|$。共用时偏和等幅反向时偏都满足条件。
 
-对 $t>\eta$，背景 $B(t)$ 随极点项递增及被减积分递减而严格递增。当 $|v|\le0.02090$ 时，$m=4,8$ 的素数幂减项只依赖 $|v|$，故 $S_m(-v)\le S_m(v)$（$v\ge0$），且 $S_m$ 在区间的正半轴上严格递增。$6$ 的对照值在整个区间上递增。端点界为 $S_4(0.02090)<-0.102$、$S_6(-0.02090)>0.120$、$S_8(0.02089)<-0.000021$、$S_8(0.02090)>0.000012$。复算时把帐篷函数的每半边等分成 $32$ 段，以每段的精确质量 $(r-l)g((l+r)/2)$ 乘上 $\cosh(x/2)$ 与 $A(\log m+v+x)$ 的端点界。提出 $\sqrt m$ 和 $m^{-2}$ 后，指数自变量的绝对值小于 $0.15$。对 $z\ge0$，十次泰勒和的余项至多为 $z^{11}/[11!(1-z/12)]$，负自变量用倒数处理。 固定中心 $\log8$ 而仅调节孔径也可使原始读数归零，此时算术项始终不变，见[素数立方的归零孔径](ch03-mixed-prime-power-windows.md#ou-prime-cube-zero-aperture)。
+对 $t>\eta$，背景 $B(t)$ 随极点项递增及被减积分递减而严格递增。当 $|v|\le0.02090$ 时，$m=4,8$ 的素数幂减项只依赖 $|v|$，故 $S_m(-v)\le S_m(v)$（$v\ge0$），且 $S_m$ 在区间的正半轴上严格递增。$6$ 的对照值在整个区间上递增。端点界为 $S_4(0.02090)<-0.102$、$S_6(-0.02090)>0.120$、$S_8(0.02089)<-0.000021$、$S_8(0.02090)>0.000012$。复算时把帐篷函数的每半边等分成 $32$ 段，以每段的精确质量 $(r-l)g((l+r)/2)$ 乘上 $\cosh(x/2)$ 与 $A(\log m+v+x)$ 的端点界。提出 $\sqrt m$ 和 $m^{-2}$ 后，指数自变量的绝对值小于 $0.15$。对 $z\ge0$，十次泰勒和的余项至多为 $z^{11}/[11!(1-z/12)]$，负自变量用倒数处理。 固定中心 $\log8$ 而仅调节孔径也可使原始读数归零，此时算术项始终不变，见[素数立方的归零孔径](ch03-mixed-prime-power-windows.md#ou-prime-cube-zero-aperture)。 对平顶窗，时偏与所抽纵标的耦合可以抹去单比特区分。保留带标签的实读数时，增加中点曝光能否扩大分辨半径取决于允许的重定时范围。[单比特反例](appendix-g-fixed-clock-shutters.md#ou-flat-top-bit-jitter) · [中点曝光的分辨界](appendix-g-fixed-clock-shutters.md#ou-prime-window-midpoint-retiming)
 
 `MODEL / CERT` 还可以让两个等时腰面读数分别采用 $\zeta^2$ 与本原三阶特征共轭乘积的零点谱。容许每个候选各有一个任意误报的素数通道后，导子不超过 $39\,199$ 时，素数取到 $31$ 已足以在两组保留读数中找到系数不同的通道。 [一个素数通道误报时的谱辨识](ch03-mixed-prime-power-windows.md#ou-cubic-prime-channel-fault)
 
@@ -816,7 +816,7 @@ $$
 
 在共同未知正增益下，三条滞后一边与两条滞后二边形成六种可辨的两边组合。将功率按总和归一化，可计算直接路线与折路的误差半径。[双边功率与环积取向](appendix-g-octant-path-clock-readouts.md#ou-tent-two-labelled-powers-calculation)
 
-**三档相干核读数辨路（`MODEL / ARGUED / CERT`）。** 在单位球面的八分球面路线中，沿两路平行输运起点切向 $e_2$。直达的终点切向为 $e_2$，经 $e_2$ 折行的终点切向为 $-e_1$。与同一经标定的有向探头 $-(e_1+e_2)$ 取内积，依次得到中心 $c=-1,+1$。取 [@thm-ou-ch03-imported-rh] 的临界线结论为输入，取正纵坐标 $g_1,g_3$ 分别位于以 $14.134725,25.010858$ 为中心、半径 $10^{-6}$ 的区间内的零点对。两路可分别选取概率 $p_{g_1},p_{g_3}=1-p_{g_1}$ 和增益 $\mu>0$，各自给 $t=\pm g$ 赋权 $w_t=\mu p_g g^2/2$，并在三个探针上保持权重不变。权重为零的零点对贡献为零，至少有一对使三个对角元都严格为正。[八分球面路线与切向输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
+<a id="ou-octant-three-coherent-kernel-cycle"></a> **三档相干核读数辨路（`MODEL / ARGUED / CERT`）。** 在单位球面的八分球面路线中，沿两路平行输运起点切向 $e_2$。直达的终点切向为 $e_2$，经 $e_2$ 折行的终点切向为 $-e_1$。与同一经标定的有向探头 $-(e_1+e_2)$ 取内积，依次得到中心 $c=-1,+1$。取 [@thm-ou-ch03-imported-rh] 的临界线结论为输入，取正纵坐标 $g_1,g_3$ 分别位于以 $14.134725,25.010858$ 为中心、半径 $10^{-6}$ 的区间内的零点对。两路可分别选取概率 $p_{g_1},p_{g_3}=1-p_{g_1}$ 和增益 $\mu>0$，各自给 $t=\pm g$ 赋权 $w_t=\mu p_g g^2/2$，并在三个探针上保持权重不变。权重为零的零点对贡献为零，至少有一对使三个对角元都严格为正。[八分球面路线与切向输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
 共同标定有序宽度 $(b_1,b_2,b_3)=(1,16,64)$ 与复相位的取向，只读归一化的相干内积。对 $z_j=c+ib_j$，取柯西向量 $f_j(t)=\sqrt{w_t}/(t-z_j)$。内积对第一项取共轭，记
 
@@ -824,7 +824,7 @@ $$
 K_{ij}=\langle f_i,f_j\rangle,\qquad G_{ij}=\frac{K_{ij}}{\sqrt{K_{ii}K_{jj}}},\qquad J=\operatorname{Im}(G_{12}G_{23}G_{31}).
 $$
 
-归一化消去共同增益，各探针的相位因子在环积中抵消。配比相同时，反射 $c\mapsto-c$ 使 $G$ 共轭，因而保持各对的平方重叠 $|G_{ij}|^2$。把 $p_{g_1}\in[0,1]$ 等分为 $256$ 段，每段用端点处的有理区间包住仿射的 $K_{ij}$，再计算 $J$。即使两路各自拟合配比，直达仍有 $J>1/100$，折行仍有 $J<-1/100$。因此有向环积的读数间隔大于 $1/50$。独立的 128 位区间计算把第一、第三个正零点分别隔离在上述区间，并按每条路线的 256 个闭混合区间包住各个仿射核元。[零点边界与环积证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322593256) · [环积推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7308184011)
+归一化消去共同增益，各探针的相位因子在环积中抵消。配比相同时，反射 $c\mapsto-c$ 使 $G$ 共轭，因而保持各对的平方重叠 $|G_{ij}|^2$。把 $p_{g_1}\in[0,1]$ 等分为 $256$ 段，每段用端点处的有理区间包住仿射的 $K_{ij}$，再计算 $J$。即使两路各自拟合配比，直达仍有 $J>1/100$，折行仍有 $J<-1/100$。因此有向环积的读数间隔大于 $1/50$。独立的 128 位区间计算把第一、第三个正零点分别隔离在上述区间，并按每条路线的 256 个闭混合区间包住各个仿射核元。[零点边界与环积证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322593256) · [环积推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7308184011) <a id="ou-octant-three-width-component-frames"></a> 在三个宽度 $b=1,2,4$ 下，将分量比映到球面。两路可独立选择保定向的实正交归一分量架与共同相位平移。每路的三条向量构成的行列式在这些标定下不变。当归一化谱增益落在 $[1/4,1]$ 内时，两个中心的行列式异号，绝对值都超过 $16/1155$。[分量架标定与低增益碰撞](appendix-g-octant-path-clock-readouts.md#ou-octant-three-width-component-frames-calculation)
 
 `MODEL` 把上述显式公式的背景用于一个固定延迟差的实验。对[直弧与两条镜像直角折路](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)，假定已标定的装置能从输运后的标架给出延迟偏移 $\sigma d$，其中 $d=1/512$，三路分别取 $\sigma=0,+1,-1$。取 $u=1/256$，给每个带符号的零点纵坐标按 $H_u(\gamma)=\tfrac{3u}{2}[\operatorname{sinc}^4(u\gamma)+\operatorname{sinc}^4(u\gamma/\sqrt2)]$ 加权，计重后归一化为概率律 $\mu$。固定制备并扫描 $s_j=1/32+j/192$，$j=0,\ldots,12$。记 $p_\nu(s)=\int\cos^2(s\gamma/2)\,d\nu(\gamma)$，取对比 $D_\nu(s)=p_\nu(s+d)-p_\nu(s-d)$。
 
@@ -887,7 +887,7 @@ $$
 
 `CERT` 对端点积分和第六对纵坐标区间向外取整，得到 $0.5677<P_*<0.5680$。在两个端点代入前八个表列纵坐标，除第六对在正端点外，其余 $-C_j$ 均小于 $0.068$。第九个正纵坐标大于 $48$，从此 $|C_j|\le160/48^2<0.070$。负端点的全谱读数至多为 $S_8(d)$，任何允许的分配至多把它提高 $0.070P$。正端点唯一最大的增量系数是 $-C_6>0.07353$，因此该端点的最大增量恰为 $-P C_6$。该分配取到阈值。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-接续阅读[正交弧与标架输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)。
+<a id="ou-waist-tent-delay-contact"></a> 在等时的两条腰面路线上，分别取前八对零点与全谱，用帐篷窗比较两个带独立时延偏差的档位。取偏差半径 $0.009$ 时，前八对可给出同读，全谱的两个报告区间仍分离。[首次相接与全谱误差](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-tent-delay-contact-calculation) [等长腰面路线的构造与输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
 ## 直角接缝上的相位输运 {#filter-phase-at-right-junction}
 

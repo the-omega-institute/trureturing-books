@@ -425,6 +425,190 @@ For the upper bound, discard the nonpositive term $-e_kd_k$ in the defect identi
 
 For any sequence $(z_j)$ on $S^1$ and each fixed $k$, substituting $\rho=\bar z_jz_\ell$ shows that $1-F_k(\bar z_jz_\ell)\to0$ exactly when $|z_j-z_\ell|\to0$ as $j,\ell\to\infty$. Thus the reading-Cauchy and chord-Cauchy conditions agree. This comparison grants neither positive semidefiniteness of Gram matrices of every finite size nor completeness of the rational unit circle: a chord-Cauchy sequence of rational unit points can still approach an irrational unit point.
 
+**A three-point Gram obstruction on a small Cayley arc.**
+
+**Paper argument (ARGUMENT; not Lean verified).** The preceding sharp chord bound controls separation. The local calculation below follows the [three-chord paper argument](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7401623726). For the original $k=2$ reading, three distinct points on a sufficiently short arc already give a negative Gram determinant. Work in the declared real-circle extension, with
+
+$$
+\begin{aligned}
+q(t)&=\frac{1+it}{1-it},\\
+f_2(x)&=\frac{11+10x-x^2}{20},\\
+K(t,s)&=f_2\!\left(\operatorname{Re}(\overline{q(t)}q(s))\right).
+\end{aligned}
+$$
+
+Here $t,s$ are real. An irrational ordinate is not being identified with a Gaussian rational, and the argument does not add a native carrier.
+
+First, every one- or two-point Gram matrix is positive semidefinite. Its diagonal is $1$, and for $-1\le x\le1$,
+
+$$
+\begin{aligned}
+f_2(x)&=\frac{(1+x)(11-x)}{20}\ge0,\\
+1-f_2(x)&=\frac{(1-x)(9-x)}{20}\ge0.
+\end{aligned}
+$$
+
+Thus each off-diagonal entry lies in $[0,1]$, and the two-point determinant is nonnegative.
+
+Now take three unit-circle points $z_0,z_1,z_2$, and let $K_{ij}=f_2(\operatorname{Re}(\overline{z_i}z_j))$. Write
+
+$$
+\begin{aligned}
+d&=|z_0-z_1|^2,\qquad &S&=d+e+f,\\
+e&=|z_0-z_2|^2,\qquad &U&=de+df+ef,\\
+f&=|z_1-z_2|^2,\qquad &T&=def.
+\end{aligned}
+$$
+
+Their ordinary dot-product Gram matrix has rank at most two. Substituting its entries $1-d/2$, $1-e/2$, $1-f/2$ into its zero determinant gives
+
+$$
+S^2-4U+T=0.
+$$
+
+The comparison entry at squared chord $d$ is $1-d/5-d^2/80$. Expand the comparison determinant as $1+2abc-a^2-b^2-c^2$, where $a=K_{01}$, $b=K_{02}$ and $c=K_{12}$. Before imposing the circle relation, the exact polynomial identity is
+
+$$
+\begin{aligned}
+256000\det K
+={}&T(36S^2+704S-1536-5T)\\
+&-(S^2-4U+T)\bigl(40(S+16)^2-4T\bigr).
+\end{aligned}
+$$
+
+Consequently, on the circle,
+
+$$
+\det K=\frac{T}{256000}\bigl(36S^2+704S-1536-5T\bigr).
+$$
+
+This is an identity, not an inference from sampled triples.
+
+The polynomial $36S^2+704S-1536$ increases for $S\ge0$. Hence $S\le32/25$ gives
+
+$$
+36S^2+704S-1536-5T\le-\frac{359936}{625}<0.
+$$
+
+Distinct points have $d,e,f>0$, so $T>0$ and the Gram determinant is strictly negative. This is a local condition, not a claim that every triple on the whole circle has negative determinant.
+
+An explicit Cayley interval ensuring this condition is $|t_i|\le1/5$. The exact chord formula gives
+
+$$
+|q(t_i)-q(t_j)|^2
+=\frac{4(t_i-t_j)^2}{(1+t_i^2)(1+t_j^2)}
+\le4(t_i-t_j)^2.
+$$
+
+Order the parameters as $u\le v\le w$. Then
+
+$$
+\begin{aligned}
+\sum_{i<j}(t_i-t_j)^2
+&=(v-u)^2+(w-v)^2+(w-u)^2\\
+&\le2(w-u)^2\le\frac8{25}.
+\end{aligned}
+$$
+
+Therefore $S\le32/25$. Every three distinct parameters in this closed interval give a negative determinant. A concrete real weight vector is $(ac-b,ab-c,1-a^2)$: its quadratic form equals $(1-a^2)\det K<0$. These weights need not be rational.
+
+For the zero application, assume RH separately and supply distinct positive ordinates $\gamma_j\ge5/2$ of actual nontrivial zeros. Then $\rho_j=1/2+i\gamma_j$ and
+
+$$
+\begin{aligned}
+\frac{\rho_j-1}{\rho_j}&=q\!\left(\frac1{2\gamma_j}\right),\\
+0<\frac1{2\gamma_j}&\le\frac15.
+\end{aligned}
+$$
+
+The [RH-to-line lemma](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZetaCore/Statement.lean#L146) supplies the stated real part under that input; the [existing Cayley identity](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Analytic/LiCausalTrichotomy.lean#L393) supplies the relative-point formula. Distinct heights, rather than repeated multiplicity labels, are required. Any catalogue containing such a triple therefore has least Gram-failure arity three. On the same actual nodes, continuity of the quadratic form gives rational-weight approximations retaining strict negativity; the nodes and matrix entries need not be rational.
+
+The existing [large-height zero-window theorem](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroInfinitude/WindowZero.lean#L557) supplies constants $R>0,T_0$ and an actual zero ordinate within $R$ of every $T\ge T_0$. For $H=5/2$, choose $B=\max(T_0,H+R+1)$ and centers $B+j(2R+1)$ for $j=0,1,2,\ldots$. Their disjoint windows supply arbitrarily many distinct ordinates above $H$; no numerical first-zero claim is needed. This supply does not require RH; RH is used above to put the selected zeros on the line. The determinant conclusion remains a paper argument.
+
+The general $2k$-point Lagrange-interpolation witness belongs to the [original construction](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370494500). The local three-point criterion above uses the displayed determinant identity. It concerns the original reading, without entrywise squaring, and supplies no physical identification.
+
+**Paper argument (ARGUMENT; not Lean verified).** A fixed correction on the state diagonal gives another positive kernel on the actual-zero catalogue, with different geometric consequences. Under the separate RH input, put $\rho=1/2+i\gamma$ and $z_\gamma=(\rho-1)/\rho$ for distinct positive actual ordinates. Then
+
+$$
+D=\sum_{\gamma>0}|z_\gamma-1|^2
+=\sum_{\gamma>0}\frac1{1/4+\gamma^2}<\infty.
+$$
+
+Here each distinct height occurs once. The [existing weighted inverse-square summability theorem](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L268) supplies finiteness: each multiplicity is at least one, and $1/(1/4+\gamma^2)\le1/\gamma^2$. The preceding window theorem makes this catalogue infinite; its positive summands also give $D>0$. No rationality of the zero images or value for this sum is assumed. The following [catalogue repair calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402177328) concerns the same real-circle extension of $F_k$.
+
+For $k\ge2$, set $m=k-1$, $a=e_k/(2m)$ and $b=1/(2m)$. For finitely supported real weights indexed by distinct catalogue states, put $s=\sum_iw_i$, $M_h=\sum_iw_iz_i^h$ and $U=M_k-s$. Expanding the finite Fourier formula gives
+
+$$
+\begin{aligned}
+E_k&=\sum_{i,j}w_iw_jF_k(\bar z_i z_j)\\
+&=\frac12|s-2aU|^2+b\sum_{h=1}^{m}|M_h|^2-(a+2a^2)|U|^2.
+\end{aligned}
+$$
+
+The geometric-sum bound $|z^k-1|\le k|z-1|$ and Cauchy--Schwarz imply $|U|^2\le k^2D\sum_iw_i^2$. Writing $C_k=\binom{2k}{k}-1$, we have $C_{k+1}>3C_k$ for $k\ge2$, so $e_kk^2\le1/5$ and $a\le1/40$. Consequently
+
+$$
+(a+2a^2)k^2D\le\frac{21D}{200m}\le\frac{21D}{200}.
+$$
+
+Thus the single shift $\lambda=21D/200$ works simultaneously for every $k\ge2$. On this catalogue define
+
+$$
+R_{k,\lambda}(x,y)=\frac{F_k(\bar x y)+\lambda\mathbf1_{x=y}}{1+\lambda}.
+$$
+
+This kernel has unit diagonal and positive semidefinite Gram matrices of every finite size. Repeated samples are handled by first summing their weights at each actual state: before normalization, the added energy is $\lambda\sum_x|\sum_{i:x_i=x}w_i|^2$. The indicator is equality of states. The shift is a sufficient bound; no least-shift assertion is made.
+
+There is a cost for the geometry. Fix $k$ and take $N$ distinct catalogue states. The original finite Fourier matrix has rank at most $2k+1$, hence the repaired matrix has rank at least $N-(2k+1)$. The infinite catalogue therefore gives unbounded feature rank. Moreover, for distinct $x,y$,
+
+$$
+1-R_{k,\lambda}(x,y)\ge\frac{\lambda}{1+\lambda}>0.
+$$
+
+Since $D<\infty$, any injective enumeration tends to $1$ and is chord-Cauchy, whereas repaired-reading-Cauchy sequences are exactly the eventually constant sequences. This changes the Cauchy structure; the original catalogue can already be a discrete topological subspace. The result is a finite-support PSD certificate on the stated catalogue. It supplies neither a bounded infinite Gram operator on $\ell^2$ nor a finite-rank circle or quaternion completion. The combined repair and these limits remain paper arguments.
+
+**Paper argument (ARGUMENT; not Lean verified).** The obstruction concerns the original reading. A nonlinear change of its scalar output recovers an existing positive reading. The following [paper calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402474701) independently verifies the recovery of this existing reading; it introduces no new model. This changes the Gram entries; the preceding negative determinant still applies to the unchanged original reading. For unit vectors $q,r\in\mathbb R^d$, put $c=q\cdot r\in[-1,1]$ and $y=f_2(c)$. Then
+
+$$
+\begin{aligned}
+u&=\frac{1+c}{2},\\
+y&=\frac{u(6-u)}5,\\
+\Phi(y)&=3-\sqrt{9-5y}=u.
+\end{aligned}
+$$
+
+Indeed, $9-5y=(3-u)^2$ and $2\le3-u\le3$, so the principal square root has the required sign. Define the recovered reading $K_\Phi(q,r)=\Phi(f_2(q\cdot r))$.
+
+For every finite family $q_i$ and arbitrary real weights $w_i$, write $s=\sum_iw_i$ and $A_\ell=\sum_iw_iq_{i,\ell}$. Its Gram energy is
+
+$$
+\begin{aligned}
+\sum_{i,j}w_iw_jK_\Phi(q_i,q_j)
+&=\frac12\left(s^2+\sum_{\ell=1}^d A_\ell^2\right)\\
+&\ge0.
+\end{aligned}
+$$
+
+This includes repeated sample points and proves positivity at every matrix size. The feature vector is $(1,q)/\sqrt2$, giving rank at most $d+1$.
+
+The recovery also preserves the original small-defect geometry. With $\delta=\|q-r\|^2$, the exact factorization and bounds are
+
+$$
+\begin{aligned}
+1-y&=\frac{(1-K_\Phi)(5-K_\Phi)}5,\\
+1-y&\le1-K_\Phi\le\frac54(1-y),\\
+\delta&=4(1-K_\Phi).
+\end{aligned}
+$$
+
+Thus pairwise readings approach one exactly when the chords approach zero. The original and recovered readings have the same Cauchy sequences on the given carrier. This comparison does not establish density or add states.
+
+On a circle the features reduce to $(1,\operatorname{Re}z,\operatorname{Im}z)/\sqrt2$. Any three distinct circle points are noncollinear, so their recovered Gram rank is exactly three; a catalogue containing them also has exact rank three. Here exact rank means the largest rank of its finite Gram matrices, rather than merely an upper bound from a feature map. The [existing signed quaternion model](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L54) on the full unit-quaternion sphere has the [five-coordinate feature realization](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L166). Its five states $1,-1,i,j,k$ give Gram determinant $1/8$, hence exact rank five. This is the classical real-quaternion model. Under the separate RH input, actual zero images $(\rho-1)/\rho$ remain in one complex circle: three distinct images give rank three. They do not supply the full sphere, a new action, catalogue closure or a physical identification.
+
+For native rational arithmetic, decode only the certified actual image. On that certified image, the recovered value is the unique rational $u\in[0,1]$ satisfying $5y=u(6-u)$ on this branch. The input must come from the actual rational carrier's image; rationality and membership in the interval alone do not supply that certificate. This graph does not provide a general rational square-root operation: for example, $\Phi(3/5)=3-\sqrt6$ is irrational. Actual RH ordinates need not be rational.
+
+Finally, this is the signed reading: antipodes have $K_\Phi(q,-q)=0$. The projective reading $(q\cdot r)^2=(2K_\Phi-1)^2$ identifies antipodes and is a different kernel.
+
 The film below walks through the chapter from the dimension lock to the real-shadow boundary.
 
 ::: {.film src="four-integers-one-turn"}
