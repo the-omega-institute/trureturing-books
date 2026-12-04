@@ -448,6 +448,28 @@ $$
 
 At $(0,2,4)$, the vector $(1,-3/2,1)$ gives $-1/4$. Only the second inequality fails, and testing consecutive sites alone misses the loss of positivity at this real probe tuple. The criterion addresses positivity at order three. Constructing a stationary determinantal point process also requires the occupation and local trace-class conditions above.
 
+Passing the finite test also bounds how far the full symbol can dip below zero. Band $j$ connects lattice sites $jL$ apart, and the estimate weights each band by the square of its offset.
+
+::: {.theorem #thm-ou-appa-multiband-symbol-lower title="A lower bound on the multiband symbol from finite probe positivity" lean="D5/S3/Analytic/MomentMinors/MultibandSymbolLowerBound.symbol_lower_of_all_probes"}
+Use $L,u,w,H,a,k$ from [@thm-ou-appa-multiband-finite-positivity] and take integers $0\le q<n$. If the matrix $[k(t_j-t_i)]_{i,j}$ is positive semidefinite for every tuple of $n$ real probes, then every complex $z$ with $|z|=1$ satisfies
+
+$$
+S(z)=\operatorname{Re}a_0+2\sum_{j=1}^q\operatorname{Re}(a_jz^j)
+\ \ge\
+-2\left(1-\cos\frac{\pi}{n+1}\right)\sum_{j=1}^q j^2|a_j|.
+$$
+
+For $q=0$ the sums are empty and the bound reads $a_0\ge0$.
+:::
+
+::: {.proof}
+Take consecutive lattice probes $t_i=iL$. Set $\theta=\pi/(n+1)$, normalize the vector $(\sin((i+1)\theta))_{i=0}^{n-1}$ to a unit vector $v$, and extend it by zero. Write $\rho_j=\sum_i v_i v_{i+j}$. Evaluating the positive semidefinite quadratic form on the vector with entries $v_i z^i$ gives $\operatorname{Re}a_0+2\sum_{j=1}^q \rho_j\operatorname{Re}(a_jz^j)\ge0$. The sine recurrence with zero boundary values gives $\rho_1=\cos\theta$.
+
+Let $T$ shift an integer-indexed sequence by one site. This shift preserves the norm and $2(1-\rho_j)=\|v-T^jv\|_2^2$. The triangle inequality over successive shifts gives $1-\rho_j\le j^2(1-\rho_1)$. Restoring the original weight $1$ to band $j$ can lower the sum by at most $2(1-\rho_j)|a_j|$. The full proof is checked by the Lean kernel.
+:::
+
+For fixed coefficients, $2(1-\cos\theta)\le\theta^2$, so the error is at most a constant times $(n+1)^{-2}$. If the tests pass at every finite order, taking $n$ to infinity gives $S(z)\ge0$. The finite-order bound can be attained. Take $n=2$, $q=1$, $a_0=1$, and $a_{\pm1}=-1$. The three-band threshold above permits a side coefficient of modulus $1$. Both sides equal $-1$ at $z=1$. Under the convention $k(s)=\int f(p)e^{2\pi i ps}\,dp$, shifting $H$ to $H(s-jL)$ contributes the factor $e^{-2\pi i pjL}$. Thus $f(p)=|\widehat u(p)|^2 S(e^{-2\pi i pL})/\|u\|_2^2$. The tests at all orders give nonnegativity of this density. A stationary determinantal point process also requires $f\le1$ almost everywhere and the local trace-class condition. [Classical Toeplitz spectral bounds and limits, Gray, Section 4](https://ee.stanford.edu/~gray/toeplitz.pdf)
+
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
 ## Four clicks distinguish short-window models with identical pair statistics {#ou-homometric-four-click-window}
