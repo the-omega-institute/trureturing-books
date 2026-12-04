@@ -4000,9 +4000,236 @@ def verify_native_cycles():
 
 
 
+    def verify_anonymous_paths():
+        H=[tuple(F(x,2) for x in (1,*s)) for s in product((1,-1),repeat=3)]
+        law=Counter(mul(a,b) for a,b in product(H,repeat=2))
+        q=tuple(map(F,(1,0,1,0)))
+        v=(1,1,3,-1)
+        def orbit(L,R):
+            states=[q]
+            for _ in range(4):
+                states.append(mul(mul(L,states[-1]),conj(R)))
+            return states
+        def ray(p):
+            first=next(x for x in p if x)
+            return p if first>0 else tuple(-x for x in p)
+        second,fourth=Counter(),Counter()
+        distribution=Counter()
+        accepted=0
+        positive=0
+        for L,wL in law.items():
+            for R,wR in law.items():
+                multiplicity=wL*wR
+                s=orbit(L,R)
+                def response(k):
+                    return dot(v,s[k])**2/(dot(v,v)*dot(q,q))
+                triple=tuple(s[k][0]**2/dot(q,q) for k in (1,2,4))
+                distribution[triple]+=multiplicity
+                unit_flag=(mul(L,conj(R))[0] in (-1,0,1))
+                second[unit_flag,ray(s[2])]+=multiplicity
+                fourth[unit_flag,ray(s[4])]+=multiplicity
+                if response(1)==response(2)==0 and response(4)>0:
+                    accepted+=multiplicity
+                    positive+=multiplicity*response(4)
+        assert second==fourth and sum(second.values())==4096
+        half=F(1,2)
+        assert (accepted,positive/4096)==(128,F(1,48))
+        assert distribution[(0,0,half)]==distribution[(0,half,half)]==512
+        assert distribution[(half,0,half)]==768
+        assert F(distribution[(0,0,half)],4096)*half==F(1,16)
+        assert sum(n*max(0,c-a) for (a,bb,c),n in distribution.items())/4096==F(1,8)
+        print('uniform native words',4096,'flagged',accepted,'all-trial second-cycle success',positive/4096)
+        print('conditional positive given flag',positive/accepted)
+
+
+
+    def verify_coherent_phase():
+        H=[tuple(F(i,2) for i in (1,*s)) for s in product((1,-1),repeat=3)]
+        products=Counter(mul(a,b) for a,b in product(H,repeat=2))
+        scalar=Counter()
+        for q,w in products.items():
+            scalar[q[0]]+=w
+        assert scalar=={1:8,0:24,F(1,2):24,F(-1,2):8}
+        for t,expected in ((1,0),(2,0),(4,F(9,16))):
+            powers={}
+            for q in products:
+                p=(F(1),0,0,0)
+                for _ in range(t):
+                    p=mul(q,p)
+                powers[q]=p
+            def phase(u):
+                return -1 if u[0] in (0,1,-1) else 1
+            for axis in [(1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)]:
+                output=[F(0) for _ in range(4)]
+                for l,wl in products.items():
+                    for r,wr in products.items():
+                        moved=mul(mul(powers[l],axis),conj(powers[r]))
+                        factor=F(wl*wr*phase(l)*phase(r),4096)
+                        for i in range(4):
+                            output[i]+=factor*moved[i]
+                assert tuple(output)==tuple(expected*x for x in axis)
+            print('coherent class-phase power',t,'amplitude',expected,'probability',expected**2)
+
+
+
+    def verify_path_dephasing():
+        H=[tuple(F(i,2) for i in (1,*s)) for s in product((1,-1),repeat=3)]
+        for t in (1,2,4):
+            def signed(left,right):
+                q=mul(left,right)
+                sign=-1 if q[0].denominator==1 else 1
+                p=(1,0,0,0)
+                for _ in range(t):
+                    p=mul(q,p)
+                return [sign*x for x in p]
+            conditional=[]
+            for fixed in H:
+                rows=[signed(fixed,q) for q in H]
+                conditional.append(tuple(sum(row[i] for row in rows)/8 for i in range(4)))
+            mean=tuple(sum(row[i] for row in conditional)/8 for i in range(4))
+            def norm(q):
+                return sum(x*x for x in q)
+            right=norm(mean)
+            pure=right**2
+            tags=[norm(q) for q in conditional]
+            assert len(set(tags))==1
+            one_split=right*sum(tags)/64
+            left_full=right/64
+            mixed2=(sum(tags)/64)**2
+            if t in (1,2):
+                assert pure==one_split==left_full==0
+            else:
+                assert pure==F(81,256)
+            print('native phase decoherence',t,'pure',pure,'dephase left tag',one_split,
+                  'dephase left composite address',left_full,'one tag per side',mixed2,'all tags',F(1,4096),
+                  'single tag norm',tags[0])
+
+
+
+    def verify_address_effect():
+        H=[tuple(F(x,2) for x in (1,*sg)) for sg in product((1,-1),repeat=3)]
+        vectors={t:[[] for _ in range(4)] for t in (1,2,4)}
+        for a,b in product(H,repeat=2):
+            word=mul(a,b)
+            value=(1,0,0,0)
+            for t in range(1,5):
+                value=mul(word,value)
+                if t in vectors:
+                    for i in range(4):
+                        vectors[t][i].append(value[i])
+        def gram(t,u,i,j):
+            return sum(a*b for a,b in zip(vectors[t][i],vectors[u][j]))/64
+        for t,u in product(vectors,repeat=2):
+            for i,j in product(range(4),repeat=2):
+                if i!=j:
+                    assert gram(t,u,i,j)==0
+        classes=[]
+        total=F(0)
+        for i,j,repeats in ((0,0,1),(0,1,6),(1,1,9)):
+            def entry(t,u):
+                return gram(t,u,i,i)*gram(t,u,j,j)
+            a,b,c=entry(1,1),entry(1,2),entry(2,2)
+            y,z=entry(1,4),entry(2,4)
+            d=a*c-b*b
+            assert d>0
+            residual=entry(4,4)-(c*y*y-2*b*y*z+a*z*z)/d
+            total+=repeats*residual
+            classes.append(residual)
+        assert total==F(1139397,1360216) and F(207,256)<total<F(15,16)
+        print('address-only residual classes',*classes,'total',total,float(total))
+
+
+
+    def verify_curve():
+        for eta in [F(0),F(1,8),F(1,2),F(1)]:
+            R=1-F(7,8)*eta
+            purity=F(1,8)+F(7,8)*(1-eta)**2
+            assert purity==F(1,8)+(8*R-1)**2/56
+            print('one-tag purity/relative contrast',eta,purity,R)
+
+
+
+    def hadamard(values):
+        out=list(values)
+        step=1
+        while step<len(out):
+            for block in range(0,len(out),2*step):
+                for i in range(block,block+step):
+                    a,b=out[i],out[i+step]
+                    out[i],out[i+step]=a+b,a-b
+            step*=2
+        return out
+
+
+    def side_spectrum(mul):
+        H=[tuple(F(x,2) for x in (1,*signs)) for signs in product((1,-1),repeat=3)]
+        words=[mul(a,b) for a,b in product(H,repeat=2)]
+        output={}
+        for power in (1,2,4):
+            values=[]
+            for word in words:
+                q=(1,0,0,0)
+                for _ in range(power):
+                    q=mul(q,word)
+                values.append(q)
+            transformed=list(map(hadamard,zip(*values)))
+            masses=[sum(c*c for c in coeffs)/4096 for coeffs in zip(*transformed)]
+            assert sum(masses)==1
+            output[power]=masses
+        return output
+
+
+    def verify_path_walsh():
+        spectrum=side_spectrum(mul)
+        for power,vals in spectrum.items():
+            print('side spectrum',power,sorted(Counter(vals).items()))
+        laws={t:[a*b for a,b in product(vals,repeat=2)] for t,vals in spectrum.items()}
+        mask=[i for i in range(4096) if laws[1][i]==laws[2][i]==0 and laws[4][i]>0]
+        assert laws[4][4095]==F(81,256) and 4095 in mask
+        assert len(mask)==51 and all(i//64==63 or i%64==63 for i in mask)
+        assert all(spectrum[4][i]<=spectrum[2][i] for i in range(63))
+        assert sum(laws[4][i] for i in mask)==F(207,256)
+        maximum=max(laws[4][i] for i in mask)
+        total=sum(laws[4][i] for i in mask)
+        print('Walsh dark outcomes',len(mask),'largest peak',maximum,'total click',total)
+        print('unrestricted two-cycle TV',sum(abs(x-y) for x,y in zip(laws[2],laws[4]))/2)
+        print('first-cycle TV',sum(abs(x-y) for x,y in zip(laws[1],laws[2]))/2)
+        print('side masses jointly',sorted(Counter(zip(*spectrum.values())).items()))
+
+
+
     verify_native_word()
+    verify_anonymous_paths()
+    verify_coherent_phase()
+    verify_path_dephasing()
+    verify_curve()
+    verify_path_walsh()
+    verify_address_effect()
     verify_orbits()
     verify_integral()
+
+
+def verify_hidden_prime():
+    from flint import acb
+
+    with ctx.workprec(144):
+        edge=(arb(16385)/16384)**4096
+        def score(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        smooth=acb.integral(lambda g,analytic:score(g),1,edge).real/(edge-1)
+        for X in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass+=n*w
+                weighted+=n*w*score(arb(n)/X)
+            mean=weighted/mass
+            for label,num,den in [('phase',81,256),('one-tag loss',81,2048),('Walsh OR',207,256),
+                                  ('all address effects',1139397,1360216),('joint',15,16)]:
+                strength=arb(num)/den
+                p=strength*(1+2*mean)/4
+                r=strength*(1+2*smooth)/4
+                assert p<r and (p-r-strength*(mean-smooth)/2).contains(0)
+                print('native path sum',X,label,p.str(15),r.str(15),'gap',(p-r).str(13))
 
 
 def verify_native_cycle_prime():
@@ -4556,6 +4783,7 @@ def verify_split_rotors():
     verify_binomial_exposure()
     verify_native_cycles()
     verify_native_cycle_prime()
+    verify_hidden_prime()
     certify_acceptance_kernel()
 
 
