@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e325a5ebfa65b3c3ee36f006869012c6031d1137",
-  "pinned_at": "2026-12-03T21:37:41Z",
+  "commit": "48af2df4e1dc906a51ae67e149fa3fc2d8bc9d31",
+  "pinned_at": "2026-12-03T23:02:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1666,7 +1666,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
       "kind": "theorem",
-      "statement_id": "sha256:50a6ef84c4161ba38842b724c1c595b9d7d83b6e0d23966d1c5d6f2ffc483637",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 619,
       "signature": "theorem weighted_outer_early_scale {α β γ t : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (ht : t ∈ Ioc 0 (1/2 : ℝ)) : let cost"
     },
@@ -1674,9 +1674,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion",
       "kind": "theorem",
-      "statement_id": "sha256:50a6ef84c4161ba38842b724c1c595b9d7d83b6e0d23966d1c5d6f2ffc483637",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 386,
       "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
+      "kind": "theorem",
+      "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
+      "line": 511,
+      "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
@@ -2045,6 +2058,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "line": 412,
+      "signature": "theorem pole_balance_first_correction (k : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "line": 351,
+      "signature": "theorem scaled_integral_first_correction (k : ℕ) : let I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold",
@@ -2065,6 +2104,19 @@
       "statement_id": "sha256:9b65343506449c454c7957cbf7631617f675112ad94a75d1da64d321d8d8e7b0",
       "line": 493,
       "signature": "theorem varying_threshold_scale (k : ℕ) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:7cce17002fc0bb31c627e6b15fdee96ca4b9cf7a8e934940c666a7bbc1707de1",
+      "line": 334,
+      "signature": "theorem zero_depth_resolvent_second_correction (k : ℕ) : let I",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15063,6 +15115,45 @@
       "statement_id": "sha256:b565049e35ca50352824a2da1ab58bde75213b5108879fbfd3232419e45531f6",
       "line": 132,
       "signature": "theorem adaptive_transcript_collision (coefficient : ℝ → ℝ → Fin n → ℝ) (step : List ℝ → ℝ) (budget : ℕ) (hbudget : budget < n) (p : Fin n → ℝ) (hp : ∀ j, 0 < p j) (hp1 : ∑ j, p j = 1) {b x ε : ℝ} (hb : 0 < b) (hx : |x| ≤ b) (hε : 0 < ε) (hcontinuous : budget + 1 = n → ∀ i < budget, ∀ j, ContinuousAt (fun y => coefficient (step (transcript coefficient step p x i)) y j) x) : ∃ (q : Fin n → ℝ) (y : ℝ), (∑ j, q j) = 1 ∧ |y| ≤ b ∧ |y - x| < ε ∧ (∀ j, 0 < q j ∧ |q j - p j| < ε) ∧ (q ≠ p ∨ y ≠ x) ∧ transcript coefficient step p x budget = transcript coefficient step q y budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 187,
+      "signature": "theorem midpoint_fits_iff_rationalized_tolerance {n : ℕ} (rate : Fin (n + 1) → ℝ) (b : ℝ) (hb : 0 < b) (hs : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_bounds": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_tolerance_factor_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 139,
+      "signature": "theorem midpoint_tolerance_factor_bounds {d : ℝ} (hd : 0 < d) (hsmall : d ≤ 1/1000) : (5/21) * d^3 ≤ midpointToleranceFactor d ∧ midpointToleranceFactor d ≤ ((101/100)^3/4) * d^3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_cubic_limit": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_tolerance_factor_cubic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 84,
+      "signature": "theorem midpoint_tolerance_factor_cubic_limit : Tendsto (fun d => midpointToleranceFactor d / d ^ 3) (𝓝[>] (0 : ℝ)) (𝓝 (1/4))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

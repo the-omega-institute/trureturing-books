@@ -278,6 +278,24 @@ $$
 
 `NUM` 取 $T=284$、$\epsilon=1$，目录中 128 个舍入纵标的匹配和失谐概率差分别为 $0.000880682046370391$ 和 $-0.000142560778390712$。固定设定角的失谐概率差为 $-0.000168862902638948$。这些数值对应指定重复门读出的概率差。要由它们推出两条物理路线的用时相等，仍需建立实测时钟之间的关系。[冻结的 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [尖截断估计](appendix-c.md#尖截断的陆道和) · [舍入输入](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [推导与有限窗口读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353560898)
 
+### 素数二双击读数的相对滑移 {#ou-prime-two-coincidence-slip}
+
+`MODEL` 同样取一、二阶随机相位矩为零，用信号和参考的带标签双击读出谱的取向。比较固定 Hopf 球面上的直达路 $e_1\to e_3$ 与折路 $e_1\to e_2\to e_3$，每段都是四分之一大圆。两条路线的带符号端点相同，在标定记忆轴 $(3,0,4)/5$ 上的投影为 $4/5$，两平方份额为 $(16/25,9/25)$。仪器另为两路指定互为反射的谱制备 $\beta=\pm1/2$。[带符号零点与梅林读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
+
+由 [@thm-ou-ch03-imported-rh] 取临界线上的带符号纵坐标 $\gamma$，计解析重数。令 $Z$ 为三个独立的中心均匀变量之和，半宽依次为 $d,d/2,d/2$，其中 $d=960^{-1/3}$。将 $\pi/2+Z$ 的密度偶延拓为 $W$。在 $T\ge10^{18}$ 时把 $W(\gamma/T)(1+(\beta/32)\sin(\gamma/T))$ 归一化为谱权，写 $F(t)=\mathbb E e^{it\gamma}$。完成 $\zeta$ 的反射交换纵坐标的符号并保持零点阶数。故两种制备的 $|\gamma|$ 律和单臂强度 $|F(t)|^2$ 都相同，复振幅互为共轭。[冻结的反射恒等式](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)
+
+取 $t_\pm=\log 2+(a\pm1/2)/T$，其中 $|a|\le1$。信号探测器相干混合 $F_\pm=F(t_\pm)$，参考探测器混合两个单位振幅。信号端口概率为 $g_s|F_-\pm e^{i\Theta}F_+|^2/4$，参考端口为 $g_r|1\pm e^{i(\Theta+\lambda+\Delta)}|^2/4$。各自的两端口共用正效率 $g_s,g_r\le1$，总点击率与共同相位 $\Theta$ 无关。给定相位，两探测器的输出条件独立。$\Theta$ 是残余相位加上一次独立的等权抽取 $0,2\pi/3,4\pi/3$。失谐 $a$、相对滑移 $\Delta$、残余相位和标称参考相位 $\lambda$ 均在抽取前确定。两个候选制备可分别选 $a,\Delta$。
+
+`ARGUED` 令 $w=2\overline F_-F_+/(|F_-|^2+|F_+|^2)$ 为正偏置的归一化交叉项。对共同相位平均会消去一、二次谐波。双击条件下，端口符号 $s,j\in\{-1,1\}$ 的概率为 $(1+sjc)/4$，其中 $c=\Re(we^{-i(\lambda+\Delta)})/2$。负偏置用相应失谐下的 $\bar w$。设 $\alpha(a)$ 为 $w(a)$ 到实轴的角距离，$\epsilon_*=\min_{|a|\le1}\alpha(a)$。允许 $|\Delta|\le\epsilon<\epsilon_*$ 时，正偏置的最小剩余虚部为
+
+$$
+M=\min_{|a|\le1}\bigl(\Im w(a)\cos\epsilon-|\Re w(a)|\sin\epsilon\bigr)>0 .
+$$
+
+负偏置的剩余虚部至多为 $-M$。取正交参考 $\lambda=\pi/2$，最坏条件总变差间隔为 $M/2$。在使 $M$ 最小的同一失谐处选相反的极限滑移，两交叉项互为共轭且虚部为 $\pm M$，任一参考设置下这对的间隔为 $(M/2)|\sin\lambda|$。故正交参考达到最优。达到 $\epsilon_*$ 时，选使 $\alpha(a)$ 最小的同一个失谐和两次相反滑移，把两个交叉项转到同一个实值。总点击率也相同，单击时端口符号无偏。因此含无点击在内的九项概率在任意参考设置下逐项相同。
+
+`NUM` 在素数 $2$ 处对尖截断陆道和分部求和，窗的正半轴支撑落在 $(1,2)$ 内且无边界项。将归一化前的振幅按素数主项缩放，实余弦与奇权正弦的两个连续轮廓各有不超过 $1.1\times10^{-6}$ 的误差。有理矩与三角级数界给出 $0.03116<\epsilon_*<0.03118$ 弧度。取 $\epsilon=0.03$ 时，$M/2>1/2000$。这些界约束给定探测律下的双击分布，双击发生率另由两探测器的点击总率决定。[尖截断的陆道和](appendix-c.md#尖截断的陆道和) · [双击律、相位界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288433435)
+
 ## 多个中途相位边界保留什么？ {#ou-fiber-checkpoint-report-equivalence}
 
 把各中途相位搬回制备坐标，令 $P$ 为所有允许扰动因子的有序乘积集合，$A=\{e^{i\alpha}\}$ 为初相子群。撤去已知门因子后，高度 $h$ 的完整旋子集合为 $q_hAP$。记 $\tau(u)=\tfrac12d_{S^2}(i,ui\bar u)$，即单位旋子到 $A$ 的测地距离。两个候选的比较化为相对旋子到 $APP^{-1}A$ 的距离。$PP^{-1}$ 连通且含恒等元，其横向角 $\tau$ 取遍从零到 $\Gamma=\max_{p,p'\in P}\tau(p\bar p')$ 的区间。两侧初相在同一横向角上补齐两个复坐标的相位。因此，若名义霍普夫方向的半夹角为 $\gamma$，完整旋子的清洁弦距恰为 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。各门轴与相位界的余弦为实代数数时，可在紧半代数参数域上最大化差乘积的两个横坐标平方和，先求 $\sin^2\Gamma$。 [有限边界的旋子间距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293995859)
@@ -925,23 +943,9 @@ $$
 
 若把本次最优猜路率直接写作下一轮强度，更新 $V_{r+1}=f(V_r)$ 在角坐标中只作反射 $\theta\mapsto\theta_0-\theta$。因此 $f^2(V)=V$；除唯一平衡点外，每个初值都形成二周期，包括 $1$ 与 $1/10$ 的交替。唯一性本身无法给出耗散或吸引的时间律。这里的平衡角取决于十条等幅路径与所选标定。§30.10 的对角目录构造规定了函数、目录和捕获条件，提供另一种可逐项比较的自指检验。把两种角或物理引力量相联系还需给出对应的观测映射。[《量子几何》对角捕获条件](https://github.com/the-omega-institute/trureturing-books/blob/acf106ed000b955adcfb7d1f075a7f7a3ad630e5/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L312)
 
-### 三次跨端口功率能否恢复八点制备？ {#ou-eight-ordinate-cross-port-powers}
+<a id="ou-eight-ordinate-cross-port-powers"></a>
 
-`MODEL / ARGUED` 用 [@thm-ou-ch03-imported-rh] 给出临界线位置，沿用 [H.2 的八站纵坐标](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)，在较紧的公开包围内标定 $x_j=\gamma_j/44$。置 $y_j=x_j-\sum_k x_k/8$。减去均值只给演化乘共同相位。两个端口带标签且正交归一，每个频率只有一个谱方向。第 $j$ 点的端口谱原子 $G_j$ 半正定、秩至多一，满足 $\sum_j G_j=I_2$。各点的两个对角元已知，混合元 $g_j=(G_j)_{12}$ 的零至四阶矩为零。重复相干制备，在已知有符号时刻 $s$ 读功率 $I(s)=|\sum_j g_j e^{isy_j}|^2$。
-
-令 $P(Y)=\prod_j(Y-y_j)$、$b_j=1/P'(y_j)$。由重心插值，$\sum_j b_jy_j^m=0$ 对 $m<7$ 成立。五条矩约束独立，故混合元的全部解恰为 $g_j=b_jp(y_j)$，其中 $p$ 是系数向量为 $a$ 的复二次多项式。秩与已知对角元又固定每个 $|g_j|^2$。若另一相容向量为 $a'$，则 Hermitian 差矩阵 $D=aa^*-a'a'^*$ 的二次型在实向量 $(1,Y,Y^2)$ 上恒为零，因为四次式在八点都为零。用从零开始的下标，剩余条目为 $D_{01}=iu$、$D_{02}=r+iv$、$D_{12}=iw$、$D_{11}=-2r$，且 $D_{00}=D_{22}=0$。由秩至多二，$\det D=2r(r^2+v^2-uw)=0$。
-
-把功率展开并合并 $(j,k)$ 与 $(k,j)$，记 $\Delta=y_k-y_j$。时刻 $s$ 的功率差是如下行与 $(w,r,u,v)$ 的乘积。
-
-$$
-\sum_{j<k}2b_jb_k\Delta\bigl(y_jy_k\sin(s\Delta),\ \Delta\cos(s\Delta),\ \sin(s\Delta),\ (y_j+y_k)\sin(s\Delta)\bigr).
-$$
-
-在 $s=1,2,3$ 把四列依次记为 $W,R,U,Z$。区间复算给出 $[W,U,Z]$ 与 $[W,R,U]$ 可逆，且 $\|[W,R,U]^{-1}Z\|_\infty<1/500$。若 $r=0$，直接反演前三道对 $(w,u,v)$ 的作用。若 $r\ne0$，行列式条件给 $|v|\le\max(|u|,|w|)$，于是可把 $Z$ 项吸收到反演误差界的左侧。两种情况下，从最大逐道功率差到 $\max(|w|,|r|,|u|,|v|)$ 的增益均小于 $9.42\times10^8$。精确读数因而确定 $aa^*$，只余混合元的共同相位。若两份制备均与同一报告逐道相差至多 $\epsilon$，应用的是 $2\epsilon$ 的功率差界。
-
-若同一组预设时刻要适用于所有相容的对角权重表，任意两次都可能同读。在 $r=0$ 的三维实参数空间，两个功率约束留下非零核方向。相应的纯虚 Hermitian 矩阵具有一正一负两个互为相反数的非零特征值，其特征向量可取为共轭对。把它们用作两个多项式的系数，得到相同的逐点模长。共同归一化使 $\sum_j|g_j|=1$，再把 $|g_j|$ 填入两个对角元，两套秩至多一的原子都满足条件。
-
-固定 $s=1,2$ 时可显式取 $q(Y)=1-\alpha Y^2-i(Y+\beta Y^2)$ 及其共轭，其中 $(\alpha,1,\beta)$ 与两行在 $(w,u,v)$ 三列上的叉积平行。依上述方法归一化，八点全部活跃，两道功率精确相同。第三道 $s=3$ 的差约为 $3.05\times10^{-15}$。另一对制备用 $p_\pm(Y)=Y-y_1\pm i(y_8-y_1)$ 及同样的归一化。第八点相对第一点的相位在两份制备间相差 $\pi/2$。用 $1,2,3$ 三道时，最大逐道功率差的一半是这对制备的锐共报误差半径，约为 $2.59852\times10^{-12}$，逐道中点同时达界。[纵坐标包围、反演界与两对制备的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272532605)
+固定八个零点纵标后，三个跨端口功率读数可在给定的相位制备模型内判定唯一性。[八点制备的三次跨端口功率测量](appendix-a-prime-weights-at-critical-bandwidth.md#ou-eight-ordinate-cross-port-powers)
 
 ## 无时标记忆的相位、纯度与环矩
 

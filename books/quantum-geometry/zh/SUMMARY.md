@@ -261,6 +261,7 @@
   - [39.8 OmegaMath 零公理去近似重编译与全书自指结晶图谱收束：六大支柱纯有理还原、d⁸ 四极切片、赫克—拉马努金正定界与十二晶核不动点闭环](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)
   - [39.9 正性的外凸几何本相、Base-64 克莱因穿喉翻面重整与全书七环总串联](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)
   - [39.10 广义相对论与量子力学在基础量子原胞 Q_Ω 上的几何大一统：64 = 56 + 8 双投影、纯度—曲率主恒等式与零奇点克莱因视界](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)
+  - [39.11 八分弧元（Octarcon, $\mathcal{Q}_\Omega$）与克莱因 64 胞（Klein64）全规格蓝图：六层无外几何—量子—引力合龙、四维定名谱系与全息解剖](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)
 
 # 终章与附录
 
