@@ -396,7 +396,7 @@ The lemma in step 1 has to be proved here. At closed frames with a zero diagonal
 ## What is not yet proved
 
 - No general rule has been found for which slot wins. The example in the previous section shows that the answer changes with the strength; in floating-point experiments (`NUM`) the switch lies near $c\approx0.6426$: a sixty-digit floating-point iteration ends in the third slot for $c=0.1,\ 0.3,\ 0.5,\ 0.6$ and in the first slot for $c=0.65,\ 0.7,\ 0.9,\ 0.99$.
-- The convergence result gives no rate, and the exceptional null set (the initial states that end at an unstable closed frame) is not characterized. In floating-point experiments (`NUM`), a further $2000$ random mixed states beyond those of the main text (dimension at most eight, at most twenty thousand beats each) all converged to diagonal slots, in agreement with the result of the previous section.
+- The convergence result gives no rate, and the exceptional null set (the initial states that end at an unstable closed frame) is not characterized. In floating-point experiments (`NUM`), $2000$ random mixed states (dimension at most eight, at most twenty thousand beats each) all converged to diagonal slots, in agreement with the result of the previous section.
 - When the largest amplitude is tied, other smaller components are present, and $\eta$ lies in the hysteresis window, the orbit converges, but it is not proved which closed frame is the limit.
 - $\Theta$ cannot be implemented exactly by measurements on finitely many copies of an unknown input, for the same reason as the selection law of [§39.11.2](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2); reading one beat as a physical process needs separate grounds.
 
