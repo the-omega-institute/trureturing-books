@@ -480,7 +480,7 @@ $$
 若共用振荡钟的时滞符号服从平稳、两态等概率的一阶 Markov 链，可将多次曝光的平方弦长和按曝光序号加权。在留态概率为 $5/16$、时滞偏角满足 $\cos\delta=2/5$ 的算例中，曝光从 $0$ 编号，共 $13$ 次，只在序号 $1,10,11,12$ 上取非零的带符号权重，就能同时消去固定偏移和线性漂移产生的三个干扰项。按权重绝对值之和归一化后，所得最坏情形均值差超过理想标定下最小均值差的 $99.43\%$。[转移递推与读数权重](appendix-a-transfer-spectrum.md#ou-transfer-anti-persistent-clock-drift)
 
 
-四通道模型中，任去掉一个通道，两路的记录律就相同。保留六条弦长，可在给定误差界内测出符号积。 [读数条件与弦长界](appendix-a-complementary-calibration-design.md#ou-waist-four-origin-free-chords) 保留共同振荡钟的符号后，可比较参考点漂移下的两路读数。 [折叠时钟与参考点漂移](appendix-a-complementary-calibration-design.md#ou-folded-clock-drifting-references)若只保存无标号四格记录的六个特征函数读数，两路即使使用相同的逐格输入标签边缘分布，各按本路线的确定性读数函数校准并加噪后，六项报告也可完全相同。测得的单格边缘允许有差别。附录给出两套制备与误差分布，在同一解上逐项核算。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
+四通道模型中，任去掉一个通道，两路的记录律就相同。保留六条弦长，可在给定误差界内测出符号积。 [读数条件与弦长界](appendix-a-complementary-calibration-design.md#ou-waist-four-origin-free-chords) 保留共同振荡钟的符号后，可比较参考点漂移下的两路读数。 [折叠时钟与参考点漂移](appendix-a-complementary-calibration-design.md#ou-folded-clock-drifting-references)另一项实验在同一滞后量下抽取四个耦合标签，对经过标定与加噪的四个标量只保存六项条件特征函数值。在该实验中，两路即使使用相同的逐格输入标签边缘分布，各按本路线的确定性读数函数校准并加噪后，六项报告也可完全相同。测得的单格边缘允许有差别。附录给出两套制备与误差分布，在同一解上逐项核算。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
 
 ## C.9.5 已验证的 RH 对平滑后的素数余项给出什么？ {#readout-ou-rh-prime-smoothing-window}
 

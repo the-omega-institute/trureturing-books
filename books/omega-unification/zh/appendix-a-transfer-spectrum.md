@@ -881,7 +881,7 @@ $$
 <a id="sec-ou-appa-two-arm-reciprocal-pairs"></a>
 <a id="sec-ou-appa-bounded-radial-clock-readout"></a>
 
-可先由已知纵标目录与两臂条件独立的点击读数标定共同尺度和保留效率。[矩比反演](appendix-a-complementary-calibration-design.md#ou-reference-click-scale-efficiency) 取已知且固定的平方半径目录，上端为 $2,4,8$，各与自身倒数组成一对，每对已知总质量为 $1/3$。若双臂以已知概率 $1/3$ 复用同一抽样，且制备满足 $G(2)=0$，则在平方设置 $(2,4)$、$(3,5)$ 得到的[两项一致率可确定每对内部的质量分配，允许三对同时交换倒数节点](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-two-arm-reciprocal-pairs-details)。[随机有限延迟读出径向交叉核，误差受截断项控制](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-bounded-radial-clock-readout-details)。
+参考实验中，增益已知，按重数归一的高度逆平方分布也已知，且至少两个不同的正高度具有正权重。每次为两臂共抽一个高度。给定高度，两臂的理想点击独立。将已知增益归一后，两臂的条件点击概率均为 $r_u(\gamma)=\gamma^2/(\gamma^2+u^2)$，其中 $u>0$ 为有效尺度。两臂各自以同一未知概率 $0<\eta\le1$ 保留点击，各自的保留事件独立于高度、两臂的理想点击和另一臂的保留事件。含零计数的总体分布先确定尺度，再确定 $\eta$。[矩比反演](appendix-a-complementary-calibration-design.md#ou-reference-click-scale-efficiency) 在另一项一致率实验中，取已知且固定的平方半径目录，上端为 $2,4,8$，各与自身倒数组成一对，每对已知总质量为 $1/3$。若双臂以已知概率 $1/3$ 复用同一抽样，且制备满足 $G(2)=0$，则在平方设置 $(2,4)$、$(3,5)$ 得到的[两项一致率可确定每对内部的质量分配，允许三对同时交换倒数节点](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-two-arm-reciprocal-pairs-details)。[两路单臂边缘分布对应相同时，有限随机延迟的评分差给出径向交叉核均值之差，误差由截断项控制](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-bounded-radial-clock-readout-details)。
 
 ## 十五站预定读出的格拉姆压缩 {#sec-ou-appa-blind-plane-gram}
 
