@@ -423,6 +423,36 @@ K(p)=\frac{8}{3\sqrt\pi}\,\mathbb E[Y^{3/2}]
 $$
 由 $\mathbb E[Y]=S$，$H_p(u)$ 是 $Y-u^2(1-e^{-Y/u^2})=\int_0^Y(1-e^{-t/u^2})\,dt$ 的期望。先对 $u>0$ 积分，得到 $\int_0^Y\sqrt{\pi t}\,dt$。再按径向变量分离，得到同一坐标体积下的单纯形公式，包括平方节点重合或为零的情形。同为 $S=2$ 时，$(1,1)$ 给出 $K=5$，而 $(\sqrt2,0)$ 给出 $K=4\sqrt2$。这两个数直接由有理被积函数算得，区分了二次系数相同的间距形状。把此估计用到实际零点，还需要极点平衡，并与相应深度的截断平衡根作比较。[分数阶矩](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_fractional_moment) · [单纯形公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_simplex_integral)
 
+**四次与五次修正。** 仍取有限的 $L\ge1$、$a>0$、$m\ge0$，沿用 $R_j$、$C_j$、$J_j$ 以及 $Y=\sum_i p_i^2X_i$。设 $h_k=\mathbb E[Y^k]/k!$，其中 $h_0=1$。将指数的前 $k$ 项扣除，再令
+$$
+H_k(u)=u^{2k}\mathbb E\!\left[(-1)^k\left(e^{-Y/u^2}
+             -\sum_{0\le j<k}\frac{(-Y/u^2)^j}{j!}\right)\right],
+\quad
+A_k=\frac4\pi\int_0^\infty H_k(u)R_{L+k}(a,u^2)\,du .
+$$
+这里 $H_0=Q_p$，所以 $A_0=I_L(a,p)$。在 $u>0$ 上，$0\le H_k(u)\le h_k$ 且 $u^2(h_k-H_k(u))=H_{k+1}(u)$。令 $K_k$ 为 $h_k-H_k$ 的正半轴积分乘以 $4/\pi$。当 $k\ge1$ 时，Taylor 积分余项把被积函数写成
+$$
+\mathbb E\!\left[\frac{1}{(k-1)!}\int_0^Y(Y-t)^{k-1}(1-e^{-t/u^2})\,dt\right].
+$$
+先对 $u$ 积分给出 $\sqrt{\pi t}$，再用 Beta 积分。$k=0$ 直接使用半轴亏量公式。将结果代入 $C_{L+k}(a)-R_{L+k}(a,u^2)=u^2R_{L+k+1}(a,u^2)$，得到
+$$
+\begin{aligned}
+K_k&=\frac{2}{\Gamma(k+3/2)}\mathbb E[Y^{k+1/2}],\\
+A_k&=h_kJ_{L+k}(a)-C_{L+k}(a)K_k+A_{k+1},\\
+0&\le A_{k+1}\le h_{k+1}J_{L+k+1}(a).
+\end{aligned}
+$$
+这组等式对每个非负整数 $k$ 成立，允许间距为零或平方节点重合。[高阶积分递推](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence) · [Euler 的 Beta 积分](https://dlmf.nist.gov/5.12.E1)
+
+上文三次修正后的误差 $C_{L+1}(a)K(p)-G(a,p)$ 恰为 $A_2$。两个不同指数坐标的乘积期望为一，单个坐标的平方期望为二，故 $h_2=(S^2+\sum_i p_i^4)/2$。取 $k=2$ 得
+$$
+A_2=\frac{S^2+\sum_i p_i^4}{2}J_{L+2}(a)
+    -\frac{16}{15\sqrt\pi}C_{L+2}(a)\mathbb E[Y^{5/2}]
+    +A_3,\qquad
+0\le A_3\le \frac{\mathbb E[Y^3]}6 J_{L+3}(a).
+$$
+固定 $a,m,L$，将所有间距乘以实数 $\lambda$ 时，前两项分别按 $|\lambda|^4$ 与 $|\lambda|^5$ 缩放，余项上界按 $|\lambda|^6$ 缩放。同为 $S=2$，$(1,1)$ 与 $(\sqrt2,0)$ 的四次系数分别是 $3J_{L+2}(a)$ 与 $4J_{L+2}(a)$。要把这些积分系数用于实际零点位移，还需要同一深度的极点平衡与相应截断根的比较。[四次与五次修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction)
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
