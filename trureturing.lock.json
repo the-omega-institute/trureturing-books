@@ -2467,6 +2467,14 @@
         "propext"
       ]
     },
+    "D5/S3/Arith/MoebiusLogarithmic/ReciprocalBound.abs_reciprocalSum_le_one": {
+      "module": "D5/S3/Arith/MoebiusLogarithmic/ReciprocalBound",
+      "name": "D5.S3.Arith.MoebiusLogarithmic.abs_reciprocalSum_le_one",
+      "kind": "theorem",
+      "statement_id": "sha256:f25e377db23878d738d8fbcc224b7777f115c0e4b5cae35eabe3735b2696e764",
+      "line": 40,
+      "signature": "theorem abs_reciprocalSum_le_one (x : ℝ) : |reciprocalSum x| ≤ 1"
+    },
     "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant": {
       "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
       "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalQuotient.long_division_invariant",
