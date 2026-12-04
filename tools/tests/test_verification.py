@@ -324,10 +324,10 @@ class LedgerAncestryTests(unittest.TestCase):
     def test_github_overrides_a_stale_checkout_and_a_checkout_no_stands_alone(self):
         h = self.h
         git(h.dir, "update-ref", "refs/remotes/origin/dev", h.a)  # stale: dev has moved to B since the last fetch
-        gh = self.github({**branch_answers("dev", h.b), compare_path(h.b, h.b): {"status": "identical"}})
+        gh = self.github(branch_answers("dev", h.b))
         led = lean.Ledger(TRU, checkout=h.dir)
         self.assertTrue(led.branch_contains(h.b, "dev").on_branch)
-        self.assertEqual(len(gh.requests), 2, "the head of dev, then compare")
+        self.assertEqual([r.full_url for r in gh.requests], [api(branch_path("dev"))])
         no = led.branch_contains(h.c, "dev")  # GitHub does not know C (404): the checkout's answer stands
         self.assertIs(no.on_branch, False)
         self.assertIn("not an ancestor of origin/dev", no.detail)
@@ -1292,7 +1292,8 @@ class ExportRegressionWorkflowTests(unittest.TestCase):
         self.assertEqual(browser['with']['browsers'], 'true')
         self.assertEqual(browser['with']['mdbook'], 'true')
         required, = [s for s in browser_steps if 'run.py browser ' in s.get('run', '')]
-        self.assertIn('--items-file "$RUNNER_TEMP/browser.json"', required['run'])
+        self.assertEqual(required['env']['BROWSER_SHARD'], '${{ matrix.shard }}')
+        self.assertIn('--shard "$BROWSER_SHARD"', required['run'])
         self.assertNotIn('continue-on-error', required)
         text = workflow.read_text()
         section = text.split('\n  browser:\n', 1)[1].split('\n  stills:\n', 1)[0]
@@ -1475,6 +1476,57 @@ class BuildCacheWorkflowTests(unittest.TestCase):
             self.assertFalse(gha_if(prune["if"], event=event, ref=ref,
                                     context={"inputs.mode": "save", "inputs.prune": "false"}))
 
+    def test_image_build_prepares_stills_for_the_example_tests(self):
+        image = workflow_jobs(GITHUB_DIR / "workflows/toolchain-image.yml")["image"]
+        check = next(step for step in image if step["name"] == "Check and build the example books in the container")
+        commands = [line.strip() for line in check["run"].splitlines()]
+        build = commands.index("./tbook build all")
+        self.assertLess(build, commands.index("PYTHONPATH=tools python -m unittest discover -s tools/tests"))
+        self.assertLess(build, commands.index("node tools/node/viz-test.mjs --full"))
+
+    def test_pr_toolchain_uses_a_published_digest_and_falls_back_for_missing_inputs(self):
+        jobs = workflow_jobs(self.WORKFLOWS / "ci.yml")
+        resolver = next(step for step in jobs["plan"] if step.get("id") == "pr-toolchain")
+        selected = {"steps.plan.outputs.browser": "false", "steps.plan.outputs.build": "false",
+                    "steps.plan.outputs.stills": "true"}
+        self.assertTrue(gha_if(resolver["if"], event="pull_request", ref="refs/pull/21/merge", context=selected))
+        self.assertFalse(gha_if(resolver["if"], event="push", ref="refs/heads/main", context=selected))
+        pages = workflow_jobs(self.WORKFLOWS / "pages.yml")
+        film_resolver = next(step for step in pages["plan"] if step.get("id") == "film-toolchain")
+        self.assertEqual(film_resolver["if"], "steps.plan.outputs.films == 'true'")
+        command = "bash tools/ci/resolve-toolchain.sh"
+        self.assertEqual(resolver["run"].strip(), command)
+        self.assertEqual(film_resolver["run"].strip(), command)
+        self.assertIn("    container: ${{ fromJSON(needs.plan.outputs.film_toolchain || 'null') }}",
+                      (self.WORKFLOWS / "pages.yml").read_text())
+        script = (self.WORKFLOWS.parents[1] / "tools/ci/resolve-toolchain.sh").read_text()
+        image = "ghcr.io/the-omega-institute/trureturing-books-toolchain"
+        key = "b" * 64
+        digest = "sha256:" + "a" * 64
+        mocks = """
+python3() { [[ "$*" == 'tools/container/prepare.py --image-key' ]] && echo "$KEY"; }
+docker() {
+    [[ "$*" == "buildx imagetools inspect $IMAGE:inputs-$KEY" ]] || exit 44
+    [[ "$CASE" != missing ]] || return 1
+    printf 'Name: %s\nDigest: %s\n' "$IMAGE" "$DIGEST"
+}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "output"
+            for case, value, ok in [("published", digest, True), ("missing", "", True), ("invalid", "bad", False)]:
+                with self.subTest(case=case):
+                    output.write_text("")
+                    result = subprocess.run(["bash", "-eu", "-c", mocks + script], capture_output=True,
+                                            env=dict(os.environ, GITHUB_OUTPUT=str(output), IMAGE=image, KEY=key,
+                                                     DIGEST=value, CASE=case))
+                    self.assertEqual(result.returncode == 0, ok, result.stderr)
+                    if case == "published":
+                        name, payload = output.read_text().strip().split("=", 1)
+                        self.assertEqual(name, "container")
+                        self.assertEqual(json.loads(payload)["image"], f"{image}@{digest}")
+                    else:
+                        self.assertEqual(output.read_text(), "")
+
     def test_pdf_and_epub_jobs_see_the_same_system_fonts(self):
         """PDF and EPUB keys include the font families Typst finds on the system, so every job that builds them
         installs one font set: fonts 'true', which also covers the fonts Playwright's --with-deps adds in the
@@ -1500,16 +1552,19 @@ class BuildCacheWorkflowTests(unittest.TestCase):
         text = (GITHUB_DIR / "actions" / "setup" / "action.yml").read_text(encoding="utf-8")
         block = re.search(r'if \[ "\$FONTS" = "true" \]; then\n(.*?)\n\s*fi\n', text, re.S).group(1)
         listed = set(re.findall(r"\b(x?fonts-[\w.-]+)", block))
-        deps = GITHUB_DIR.parent / "node_modules" / "playwright-core" / "lib" / "server" / "registry" / "nativeDeps.js"
-        if not deps.is_file():
+        package = GITHUB_DIR.parent / "node_modules" / "playwright-core"
+        if not package.exists():
             self.skipTest("node_modules/playwright-core is not installed")
-        r = subprocess.run(["node", "-e", "const d=require(process.argv[1]).deps['ubuntu24.04-x64'];"
-                            "console.log([...d.tools,...d.chromium].filter(p=>/^x?fonts-/.test(p)).join(' '))",
-                            str(deps)], capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        playwright = set(r.stdout.split())
+        bundle = (package / "lib" / "coreBundle.js").read_text(encoding="utf-8")
+        groups = re.search(
+            r'"ubuntu24\.04-x64":\s*\{\s*tools:\s*(\[[^\]]*\]),\s*chromium:\s*(\[[^\]]*\])',
+            bundle,
+        )
+        self.assertIsNotNone(groups, "Playwright Ubuntu 24.04 tools/chromium dependency table changed")
+        packages = json.loads(groups[1]) + json.loads(groups[2])
+        playwright = {name for name in packages if name.startswith(("fonts-", "xfonts-"))}
         self.assertTrue(playwright)
-        self.assertLessEqual(playwright, listed, "fonts 'true' installs every font Playwright's --with-deps adds")
+        self.assertFalse(playwright - listed, f"Missing Playwright fonts in setup: {sorted(playwright - listed)}")
 
     def test_chromium_install_is_bounded_and_cleans_up_on_linux(self):
         install = next(step["run"] for step in action_steps("setup")
