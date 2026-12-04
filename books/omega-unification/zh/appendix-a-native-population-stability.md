@@ -947,3 +947,32 @@ $$
 转到含重数的实际正零点时，沿用 $M\asymp\log T$ 的精确截断 Landau 频率盒。固定作用的距离对角变量满足 Lipschitz 界。对扩大到 $\varepsilon+C/M$ 的事件取 Fejér 上界，非恒等左作用的贡献为 $O((\varepsilon+1/M)^2\log(2/(\varepsilon+1/M)))$。各系数由扩大事件的体积乘常数控制，低频误差总和至多为该体积的 $O(M^3T^{-3/4})$ 倍。对 $U=I$ 的四个区间，用一维三角多项式上下界，体积误差为 $O(1/M)$，素数幂密度修正为 $O((\varepsilon+1/M)/\log T)$。因此当 $\varepsilon\to0$ 且 $\varepsilon\log T\to\infty$ 时，实际比例渐近于 $(2\sqrt2/\pi)\varepsilon$。同一估计在更小容差下给出一致上界 $O(\varepsilon+1/\log T)$。
 
 当 $\varepsilon^2\log(1/\varepsilon)\log T\to\infty$ 时，二阶系数也能传递到实际零点。此时恒等左作用的区间误差 $O(1/\log T)$ 低于二阶项。额外事件有两个 Lipschitz 条件，非恒等左作用距离小于 $\varepsilon$、恒等左作用距离至少为 $\varepsilon$。令 $h=\varepsilon(\log T)^{-1/4}$，将两个边界向外或向内移 $Ch$，再分别用支撑半径为 $h$ 的光滑非负概率核卷积所得的示性函数。两个上下界有同样的二阶均值。若 $E$ 是对应的卷积前事件，傅里叶系数为 $O_A(m(E)(1+h|k|)^{-A})$。Landau 盒内误差为 $o(m(E))$，盒外误差至多为 $O_A(m(E)h^{-3}(hM)^{3-A})$。尺度条件最终给出 $\varepsilon>(\log T)^{-3/5}$，取充分大的固定 $A$ 可使盒外误差为 $o(m(E))$。
+
+### 观察者商上只读取中间素数的观测量 {#ou-native-prime-middle-normalizer}
+
+沿用[同一零点上的 XYZ 和 XYX 配对](#ou-native-prime-paired-noncoincidence)、三个互异的固定素数、解析重数及截止区间 $(0,T]$。对转动矩阵 $R$ 记 $P(R)=\operatorname{per}(R)$、$J_4(R)=\sum_{r,s}R_{rs}^4$，定义
+
+$$
+M(R)=512\left(P(R)^2-\frac5{14}J_4(R)+\frac{109}{224}\right).
+$$
+
+该读数在旋子双侧 Hurwitz 作用的整个正交正规化子下不变。保定向正规化子的两个 Spin 因子属于二元八面体群，因为共轭须保持由 Hurwitz 群四阶元素指定的三条虚坐标轴。两个因子在转动矩阵上分别施加左、右正定向带符号置换。该置换保持 $J_4$，至多改变恒积的符号。四元数共轭给出反定向部分，并把转动矩阵转置。
+
+对 XYZ 置 $\sigma=-1$，对 XYX 置 $\sigma=+1$。角环面的归一化 Haar 测度下，$M$ 的均值为零，$a,c$ 的边际投影恒为零，$b$ 的投影为
+
+$$
+24\cos(4b)+\sigma\bigl(15\cos(2b)+9\cos(6b)\bigr).
+$$
+
+具体地，$P^2$ 的 Haar 均值为 $49/256$，中心化后的两端投影均为 $(15/256)\cos(4t)$，中间投影为 $(47/256)\cos(4b)+\sigma[(55/512)\cos(2b)+(9/512)\cos(6b)]$。这些系数来自六次式 $P=e_1^3-8e_1 e_2+48e_3$，其中 $e_\ell$ 是四个旋子坐标平方的初等对称多项式。取半角变量 $X=A,B,C$，轴 $v$ 的提升分子写作 $(X^2+1)-iv(X^2-1)$、分母为 $2X$，系数中的 $i$ 为复数单位。按 Hamilton 法则相乘三个分子四元数，再代入六次式的平方。以 $8^{12}(ABC)^{12}$ 为分母，常数项分子为 $13153337344$。读取频率 $m$ 时，将所选变量的指数置为 $12+2m$，其余两项为 $12$。两个外轴唯一的正频率为 $m=4$，分子均为 $2013265920$。中间轴 $m=2,4,6$ 的分子依次为 $\sigma\,3690987520$、$6308233216$ 与 $\sigma\,603979776$。负频率的分子与之相同。已有 $J_4$ 的均值为 $243/128$，中心化后的两端投影为 $(21/128)\cos(4t)$，中间投影为 $(49/128)\cos(4b)+\sigma(7/32)\cos(2b)$。[四次幂投影](appendix-a-native-haar-moment-denominators.md#ou-native-frame-prime-order)
+
+记 $a_T=T/(2\pi N(T))$。由冻结的临界线输入及锐截止 Landau 盒，
+
+$$
+\mathbb E_T M
+=-a_T\log(p_2)\left[\frac{24}{p_2^2}+
+                 \sigma\left(\frac{15}{p_2}+\frac9{p_2^3}\right)\right]
+  +O(T^{-3/4}).
+$$
+
+所用频率固定，混合 Fourier 系数的首个算术项为零。对 XYZ，括号为 $-3(5p_2-3)(p_2-1)/p_2^3<0$，对 XYX 则为正。故充分大的 $T$ 下，两条路线的实际均值异号，并且首项系数仅依赖 $p_2$。取原生观察者商后，两条配对路线仍有算术差异。[锐高度截止 Landau 输入](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)

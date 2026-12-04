@@ -291,6 +291,27 @@ For each $0<r<1$, the partial-fraction integral above with $a=1$ and $b=1/r$ giv
 
 At $x=pq$, the ratio $x^{k+2}/N$ tends to zero, so the derivative is eventually positive. At each fixed $x\in(0,1/2)$, $N I_\varepsilon(x)$ has a strictly positive limit and the derivative is eventually negative. Strict decrease forces the zero to tend to zero. At the zero, the normalized pole and integral tend to $4(k+1)$ and $2$, respectively. Their ratio gives the scale. Applying it to the coalescence law for the free nodes uses the error constant for each fixed $B_\varepsilon$.
 
+**First correction to the moving-gap integral.** Keep $N=pq(p+q)$ and assume $q\to0$ with $0<p<q$ eventually. Fix a natural order $k$ and let the evaluation depth $x=x(\varepsilon)$ tend to $\xi<1/2$. Then
+$$
+\frac{2(1-x)^{-(k+1)}-NI_\varepsilon(x)}{pq}
+\longrightarrow
+2\left[2(1-\xi)^{-(k+1)}+(k+1)(1-\xi)^{-(k+2)}\right].
+$$
+Here $I_\varepsilon(x)$ includes the factor $4/\pi$ in the original residual integral. [First correction to the normalized integral](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction)
+
+Subtract the smooth spectral factor at $u$ from its value at $u=0$. The difference is $u^2$ times a factor continuous at zero. A finite geometric sum for the difference of inverse powers gives the value of that factor at zero as $2(1-x)^{-(k+1)}+(k+1)(1-x)^{-(k+2)}$. Substitute $u=qw$ and keep $r=p/q$. After dividing by $pq$, the weighted kernel becomes
+$$
+\frac{(1+r)w^2}{(r^2+w^2)(1+w^2)}.
+$$
+Its half-line integral is again $\pi/2$. Partial fractions express it as the difference of two integrable inverse quadratics divided by $1-r$. For every $0<r<1$, the kernel is bounded by $2/(1+w^2)$. Subtract the limiting value of the continuous factor and use this common integrable bound to pass to the limit. The ratio $r$ can tend to zero or one, or oscillate in the interval.
+
+Take any eventual family of derivative zeros $z_\varepsilon$ in $(0,1-q^2)$. Even-order derivatives are strictly negative throughout this interval, so the existence of a zero forces $k$ to be odd. The leading scale gives $z_\varepsilon\to0$. The equality $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$ yields
+$$
+\frac{2(1-z_\varepsilon)^{-(k+1)}-NP_\varepsilon(z_\varepsilon)}{pq}
+\longrightarrow 2(k+3).
+$$
+The correction retains the actual evaluation depth and pole term at the zero. [First correction to the pole balance](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction)
+
 **The next coefficient of the zero-depth integral.** Take upper depths $1,1-p^2,1-q^2$, where $q\to0$ and eventually $0<p<q$. Fix a natural order $k$ and put $n=k+3$ and $N=pq(p+q)$. At evaluation depth $x=0$, write $A(u)=[(u^2+p^2)(u^2+q^2)]^{-1}$ and $r(u)=(1+u^2)^{-1}$. The resolvent integral is $I(0)=(4/\pi)\int_0^\infty A(u)r(u)^n\,du$.
 
 The half-line mass of $A$ is $\pi/(2N)$. The substitution $u=pq/v$ gives the mass of $u^2A(u)$ as $\pi/[2(p+q)]$. With $H_n(u)=\sum_{j=1}^n(n+1-j)r(u)^j$, the identity $r(u)^n=1-nu^2+u^4H_n(u)$ separates the first two terms exactly. It follows that
@@ -302,7 +323,26 @@ $$
 2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
 $$
 
-For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. Using this coefficient at a moving zero requires an additional estimate for the changing evaluation depth at scale $N$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
+
+**Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
+$$
+G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
+D_a=2a^{-m}+ma^{-m-1},\qquad
+H_a(s)=\frac{G_a(s)-G_a(0)+sD_a}{s^2}\quad(s>0).
+$$
+Here $D_a=-G'_a(0)$. Substituting $G_a(u^2)=G_a(0)-u^2D_a+u^4H_a(u^2)$ into $I_\varepsilon(x)$, the half-line integrals of $A$ and $u^2A$ remove the first two terms exactly. This gives
+$$
+\frac{NI_\varepsilon(x)-2(1-x)^{-m}+2pqD_{1-x}}{N}
+=\frac4\pi\int_0^\infty u^4 A(u)H_{1-x}(u^2)\,du
+\longrightarrow \frac4\pi\int_0^\infty H_{1-x_0}(u^2)\,du.
+$$
+
+For a bound uniform in the moving depth, take $B_m=2^m[6+8m+4m(m+1)]$ for $a\ge1/2$. When $0<s\le1$, Taylor's theorem gives $0\le H_a(s)\le B_m/2$ from $0\le G_a''(s)\le B_m$. When $s\ge1$, the inequality $G_a(s)\le G_a(0)$ gives $H_a(s)\le D_a/s$, with $2D_a\le B_m$. Thus $0\le H_a(u^2)\le B_m/(1+u^2)$. For each $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. Dominated convergence applies for any admissible gap ratio. [The moving-depth integral limit](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit)
+
+For actual zeros $z_\varepsilon$ at odd order $k$, the leading scale gives $z_\varepsilon\to0$, and the exact balance gives $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. Set $x=z_\varepsilon$ and replace the integral by the pole term, keeping both subtractions at the actual depth. The limiting integral then gives the finite binomial sum above. This is the second coefficient of the balance evaluated at the zero. A second correction for the position itself requires comparing the actual zero with a root of the truncated balance. [The pole balance at the actual zero](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_pole_limit)
+
+Replacing just $D_{1-x}$ by $D_{1-x_0}$ adds $2(D_{1-x_0}-D_{1-x})/(p+q)$ to the quotient. At $x_0$, the derivative of $x\mapsto D_{1-x}$ is $2m(1-x_0)^{-m-1}+m(m+1)(1-x_0)^{-m-2}>0$. The replacement preserves the limit exactly when $x-x_0=o(p+q)$. For example, at $x_0=0$ with $x=\sqrt q$ and $p=q^2$, using the fixed first coefficient makes the quotient tend to negative infinity.
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 
