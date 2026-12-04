@@ -1,5 +1,6 @@
 """Exact checks for the two-layer large-prime removal bound of Appendix C.13.4, for its lower side,
-and for the two-sided bound by multiplicative weights that closes the same section.
+for the two-sided bound by multiplicative weights that closes the same section, and for the
+ratio form of the dyadic estimates that carries that bound to every K.
 
 Notation of the appendix: c(u) is the binary depth, h_i the harmonic sum of the block
 [2^i, 2^(i+1)), q = 2^j, m_p the least m with p^q <= 2^m, w(p) = m_p/q, R = L+1, M = 2r,
@@ -94,15 +95,44 @@ with the closed forms of the appendix (function slopes below).  The run checks
         E_M(H_(n+1)) n <= E_M(H_n) (n+1),  E_(M+1)(H_(n+1)) (n+1) >= E_M(H_n) (n+2),
     the sum of (c(d)+1)^2/(d-1)^2 over all integers d >= 2 is below 12,
     k - 1 < sum of w(p)/(p-1) over p < 2^(k+1) < (1 + 1/q) k + 117/28 for q = 2, 4 and k <= 9,
-    every displayed inequality on the actual primes for q = 2, 4, K = 3, 5, 8, theta = 1, 5/2,
+    the inequalities of each step on the actual primes for q = 2, 4, K = 3, 5, 8,
+        theta = 3/4, 1, 5/2, with h, g, lambda of index j and Gamma-, Gamma+ at n1 = q, the tail
+        of the lower side of Z summed over the primes below 2^11, the three inequalities of the
+        upper side at n = K, and the final bounds of both sides wherever their conditions hold,
     for q = 2^20, J = 20, n1 = 2^20, theta = 17/2, K_0 = 512, with every division rounded to
         2^(-256) in the direction that makes the check harder:
-        a- >= 2469/2000,  b- <= 33,  a+ <= 6173/5000,  b+ <= 57,
-    for seven K >= 512 the K-dependent bounds lie between the two closed lines,
+        Gamma- > 1.781071,  Gamma+ < 1.781074,  a- > 1.23451,  b- < 32.6,  a+ < 1.23459,
+        b+ < 56.6, hence a- >= 2469/2000,  b- <= 33,  a+ <= 6173/5000,  b+ <= 57,
+    for seven K >= 512 the final bounds of the upper-side and lower-side steps lie between the
+        two closed lines,
     the closed forms with theta = 2, K_0 = 16 hold for the actual P_K, 16 <= K <= 22,
-    the inequalities that turn the two lines into 6173/5000 L + 60 and 2469/2000 L - 36, with
+    for q = n1 = K_0 = 2^j, J = theta = j, 8 <= j <= 16: the conditions of the closed forms hold
+        and a+ - a- < 2 (j+3)/2^j.
+
+Part 7 (ratios).  With c = 145/28, T the sum of 1/(p-1) over the primes 2^K <= p < 2^K' and
+Theta_K = (K+1)^2/((K+1-c)(1-2^(-K))), the appendix proves, for K' > K,
+    H_K' - H_K - c/(K+1) <= T <= H_(K'-1) - H_(K-1) + c/K                             (K >= 2),
+    (K'+1)/(K+1) (1 - c/(K+1)) (1 - 2^(-K)) <= P_K'/P_K <= (K'-1)/(K-1) / (1 - c/K)  (K >= 6),
+and, from the two lines of Part 6 with K' as large as needed,
+    2469/2000 (K-1)(1 - c/K) <= P_K <= 6173/5000 Theta_K   (K >= 6),
+    2469/2000 K - 8 < P_K < 6173/5000 K + 9            (K >= 1).
+The run checks
+    the first two displayed lines on the actual primes below 2^22, with directed rounding,
+    for q = 2, 4 and the primes below 2^10, in exact rationals: the block bounds of T, both
+        partial summations, the bound of the sum of 1/(p-1)^2, the comparison of the product with
+        E_M(T), and each step that uses E_M(a+b) <= E_M(a) E_M(b),
+    the last two displayed lines for the actual P_K, K <= 22; that Theta_K - K decreases and
+        6173/5000 Theta_K is below 6173/5000 K + 9 from K = 29 on, not at K = 28; and that
+        (5/4) K + 8, which bounds P_K for K >= 16 by Part 3, is below the same line up to K = 28,
+    the inequalities that turn the two lines into 6173/5000 L + 12 and 2469/2000 L - 11, with
         the integers n_K of the lower side built for 6 <= K <= 9,
-    for q = n1 = K_0 = 2^j, J = theta = j, 8 <= j <= 16: a+ - a- < 2 (j+3)/2^j, b-, b+ < 8 j.
+    |P_K'/K' - P_K/K| < (P_K/K) (1+c)/(K-1-c) on the actual primes, K' > K >= 7, and its
+        consequence 10/K for K >= 50,
+    the inequalities behind the family of slopes (the bound 1 + 3.41 x of the rational function
+        of x = 1/q, and additive constants 8 and 10 for every slope pair with a- <= 5/4 and
+        a+ <= 67/50) and behind the description of every slope a for which sigma_1(n)/n <= a L + b
+        holds for all n >= 16 with some b (then b = 12 serves),
+    that the first displayed line still holds on these primes with c replaced by 3/10.
 
 Run with Python, no third-party package (under a minute):
     python large-prime-removal-certificate.py"""
@@ -605,7 +635,7 @@ def truncated_exp(s, top):
 
 def harmonic_exponential(j=20, depth=20, theta=F(17, 2), first=512, top=96, shift=256,
                          a_low=F(2469, 2000), b_low=F(33), a_high=F(6173, 5000), b_high=F(57),
-                         c_low=F(36), c_high=F(60), family=range(8, 17)):
+                         family=range(8, 17)):
     one = 1 << shift
 
     def down(v):
@@ -704,10 +734,10 @@ def harmonic_exponential(j=20, depth=20, theta=F(17, 2), first=512, top=96, shif
     limit = 2 ** 11
     spf = smallest_factor(limit)
     primes = [p for p in range(2, limit) if spf[p] == p]
-    hs, gs, lams, gl, gh = constants(6, 64)
     chain_ok = True
     for small_j in (1, 2):
         q = 2 ** small_j
+        hs, gs, lams, gl, gh = constants(small_j, q)
         weight = {p: (p ** q - 1).bit_length() for p in primes}
         for k in range(1, 10):
             big_b = sum(F(weight[p], q * (p - 1)) for p in primes if p < 2 ** (k + 1))
@@ -717,7 +747,7 @@ def harmonic_exponential(j=20, depth=20, theta=F(17, 2), first=512, top=96, shif
             product = F(1)
             for p in small:
                 product *= F(p, p - 1)
-            for th in (F(1), F(5, 2)):
+            for th in (F(3, 4), F(1), F(5, 2)):
                 y = 1 - th / (q * k)
                 x = y ** q
                 x1 = y ** (q + 1)
@@ -737,7 +767,12 @@ def harmonic_exponential(j=20, depth=20, theta=F(17, 2), first=512, top=96, shif
                 tau = (1 + F(1, q)) * rho + (C + F(k - 1, q)) * x ** k / k
                 tail = sum(y ** ((p ** q - 1).bit_length()) / p for p in primes if p >= 2 ** k)
                 count = len(small)
+                e_u = truncated_exp(t_up, count)
+                e_l = truncated_exp(sum(x ** i / i for i in range(1, k + 1)), k)
+                e_h = truncated_exp(harmonic[k - 1] + rho, count + k)
                 steps = [th / (k + th) <= 1 - x <= th / k,
+                         e_u * (1 - x ** (k + 1)) / (1 - x) <= e_u * e_l <= e_h,
+                         rho >= 1 or e_h <= gh * k / (1 - rho),
                          product == z * euler,
                          z <= gs + hs / (1 - x),
                          t_low <= s1 <= (1 + F(1, q)) * t_up + C_SUM * (1 - x),
@@ -756,15 +791,20 @@ def harmonic_exponential(j=20, depth=20, theta=F(17, 2), first=512, top=96, shif
                 if tau < 1 and v < 1 and s2 < 2:
                     steps.append(product >= lams * gl * k * ((1 - x) * x1 / (1 - x1)) * (1 - tau)
                                  * (1 - C_SQUARE * (1 - x) ** 2 / 2) * (1 - v))
+                brackets = (F(q, q + 1) - th / k, 1 - tau, 1 - C_SQUARE * th ** 2 / (2 * k * k), 1 - 2 * th / k)
+                if all(b > 0 for b in brackets):
+                    steps.append(product >= lams * gl * k * brackets[0] * brackets[1] * brackets[2] * brackets[3])
                 chain_ok = chain_ok and all(steps)
     print("  k - 1 < mu_k < (1 + 1/q) k + %s for k <= 9 and every step of both chains on actual primes" % C_SUM)
-    print("    for q = 2, 4, K = 3, 5, 8, theta = 1, 5/2: %s" % chain_ok)
+    print("    for q = 2, 4, K = 3, 5, 8, theta = 3/4, 1, 5/2: %s" % chain_ok)
 
     # the stated parameters
     q = 2 ** j
     h, g, lam, gamma_low, gamma_high = constants(depth, 2 ** depth)
     (au, bu), (al, bl), valid, rho0, kappa0 = slopes(q, theta, first, h, g, lam, gamma_low, gamma_high)
-    stated = valid and a_low <= al and bl <= b_low and au <= a_high and bu <= b_high
+    stated = (valid and a_low <= al and bl <= b_low and au <= a_high and bu <= b_high
+              and F(1781071, 10 ** 6) < gamma_low and gamma_high < F(1781074, 10 ** 6)
+              and F(123451, 10 ** 5) < al and bl < F(326, 10) and au < F(123459, 10 ** 5) and bu < F(566, 10))
     print("  q = 2^%d, theta = %s, K >= %d: %.7f K - %.2f < P_K < %.7f K + %.2f" % (j, theta, first, al, bl, au, bu))
     print("    Gamma- = %.9f, Gamma+ = %.9f, lambda_J = %.9f, h_J = %.9f; within %s K - %s and %s K + %s: %s"
           % (gamma_low, gamma_high, lam, h, a_low, b_low, a_high, b_high, stated))
@@ -786,17 +826,16 @@ def harmonic_exponential(j=20, depth=20, theta=F(17, 2), first=512, top=96, shif
         p_low = down(p_low * x_low)
         p_high = up(p_high * x_high)                      # x^K
         rho = up(p_high / (k * (1 - x_high)))
-        den = (1 - rho) * (1 - t_high / q - C_SUM * theta / k)
+        den = (1 - rho) * (1 - theta / q - C_SUM * theta / k)
         upper_k = gamma_high * (h * k + g * theta) / den
-        x1_low = down(x_low * y)
-        ratio = down((1 - x_high) * x1_low / (1 - x1_low))
         tau = up((1 + F(1, q)) * rho + (C + F(k - 1, q)) * p_high / k)
-        v = (1 - x_low) + (1 - x_low * x_low) / 2
-        lower_k = lam * gamma_low * k * ratio * (1 - tau) * (1 - C_SQUARE * (1 - x_low) ** 2 / 2) * (1 - v)
+        brackets = (F(q, q + 1) - theta / k, 1 - tau, 1 - C_SQUARE * theta ** 2 / (2 * k * k), 1 - 2 * theta / k)
+        lower_k = lam * gamma_low * k * brackets[0] * brackets[1] * brackets[2] * brackets[3]
         uniform = (uniform and den > 0 and t_high <= theta and rho <= rho0 and p_high <= kappa0
                    and theta / (k + theta) <= 1 - x_high and 1 - x_low <= theta / k
-                   and upper_k <= au * k + bu and tau < 1 and v < 1 and lower_k >= al * k - bl)
-    print("  the K-dependent bounds lie inside the stated lines for seven K >= %d: %s" % (first, uniform))
+                   and upper_k <= au * k + bu and all(b > 0 for b in brackets) and lower_k >= al * k - bl)
+    print("  the final bounds of the upper-side and lower-side steps lie inside the stated lines for seven K >= %d: %s"
+          % (first, uniform))
 
     # the same closed forms with theta = 2 and K >= 16, against the actual P_K for 16 <= K <= 22
     (eu, ebu), (el, ebl), ok, _, _ = slopes(q, F(2), 16, h, g, lam, gamma_low, gamma_high)
@@ -817,13 +856,154 @@ def harmonic_exponential(j=20, depth=20, theta=F(17, 2), first=512, top=96, shif
     print("  theta = 2, K >= 16: %.4f K - %.2f < P_K < %.4f K + %.2f holds for the actual P_K, 16 <= K <= 22: %s (P_22 = %.4f)"
           % (el, ebl, eu, ebu, actual, low / one))
 
+    # the family q = n_1 = K_0 = 2^j, J = theta = j
+    fam = True
+    rows = []
+    for jj in family:
+        qq = 2 ** jj
+        consts = constants(jj, qq)
+        (fu, fbu), (fl, fbl), ok, _, _ = slopes(qq, F(jj), qq, *consts)
+        fam = fam and ok and fl < fu and fu - fl < F(2 * (jj + 3), qq)
+        rows.append("%d: %.6f, %.6f" % (jj, fl, fu))
+    print("  family q = n_1 = K_0 = 2^j, J = theta = j for %d <= j <= %d: the conditions hold and a+ - a- < 2 (j+3)/2^j: %s"
+          % (family[0], family[-1], fam))
+    print("    j: a-, a+   " + "; ".join(rows[::4]))
+    return facts and square_ok and chain_ok and stated and uniform and actual and fam
+
+def ratio_transfer(top_k=22, exact_k=10, shift=128, a_low=F(2469, 2000), a_high=F(6173, 5000), b_low=F(8), b_high=F(9),
+                   c_low=F(11), c_high=F(12), first=29, modulus=F(10), modulus_from=50, slope_cap=F(67, 50),
+                   family_high=F(10), class_from=40, far=2000):
+    one = 1 << shift
+    sieve = bytearray([1]) * 2 ** top_k
+    sieve[0] = sieve[1] = 0
+    for p in range(2, 2 ** ((top_k + 1) // 2)):
+        if sieve[p]:
+            sieve[p * p::p] = bytearray(len(sieve[p * p::p]))
+    # per block [2^k, 2^(k+1)): sums of 1/(p-1), of 1/(p-1)^2 and products of p/(p-1), rounded both ways
+    sum_low, sum_high, square_high, prod_low, prod_high = {}, {}, {}, {}, {}
+    for k in range(1, top_k):
+        sl = sh = s2 = 0
+        pl = ph = one
+        for p in range(2 ** k, 2 ** (k + 1)):
+            if sieve[p]:
+                sl += one // (p - 1)
+                sh -= (-one) // (p - 1)
+                s2 -= (-one) // ((p - 1) ** 2)
+                pl = pl * p // (p - 1)
+                ph = -((-ph * p) // (p - 1))
+        sum_low[k], sum_high[k], square_high[k] = F(sl, one), F(sh, one), F(s2, one)
+        prod_low[k], prod_high[k] = F(pl, one), F(ph, one)
+    harmonic = [F(0)]
+    for k in range(1, far + 3):
+        harmonic.append(harmonic[-1] + F(1, k))
+    width = 1 + C
+
+    def eps(k):
+        return F(1, 2 ** k)
+
+    def reach(k):                                        # Theta_K
+        return F((k + 1) ** 2) / ((k + 1 - C) * (1 - eps(k)))
+
+    # the two displayed two-sided bounds on the actual primes
+    sums = prods = True
+    slack = [F(99), F(99), F(99), F(99)]
+    for k in range(2, top_k):
+        s_low = s_high = square = F(0)
+        d_low = d_high = F(1)
+        for kk in range(k + 1, top_k + 1):
+            s_low += sum_low[kk - 1]
+            s_high += sum_high[kk - 1]
+            square += square_high[kk - 1]
+            d_low *= prod_low[kk - 1]
+            d_high *= prod_high[kk - 1]
+            left = harmonic[kk] - harmonic[k] - C / (k + 1)
+            right = harmonic[kk - 1] - harmonic[k - 1] + C / k
+            sums = sums and left <= s_low and s_high <= right and square < F(1, 2 ** k - 2) <= 2 * eps(k)
+            slack[0], slack[1] = min(slack[0], (s_low - left) * (k + 1)), min(slack[1], (right - s_high) * k)
+            if k >= 6:
+                left = F(kk + 1, k + 1) * (1 - C / (k + 1)) * (1 - eps(k))
+                right = F(kk - 1, k - 1) / (1 - C / k)
+                prods = prods and left <= d_low and d_high <= right
+                slack[2], slack[3] = min(slack[2], d_low / left), min(slack[3], right / d_high)
+    print("Part 7: H_K' - H_K - c/(K+1) <= T <= H_(K'-1) - H_(K-1) + c/K on the primes below 2^%d, 2 <= K < K' <= %d: %s"
+          % (top_k, top_k, sums))
+    narrow = min(slack[0], slack[1]) >= C - F(3, 10)
+    print("    (least slack, as a multiple of 1/(K+1) and of 1/K: %.3f, %.3f, against c = %.3f; with c replaced by 3/10: %s)"
+          % (slack[0], slack[1], C, narrow))
+    print("  (K'+1)/(K+1) (1 - c/(K+1)) (1 - 2^(-K)) <= P_K'/P_K <= (K'-1)/(K-1) / (1 - c/K), 6 <= K < K' <= %d: %s"
+          % (top_k, prods))
+    print("    (least quotient of the two sides of each: %.4f, %.4f)" % (slack[2], slack[3]))
+
+    # every intermediate inequality in exact rationals
+    primes = [p for p in range(2, 2 ** exact_k) if sieve[p]]
+    steps = True
+    for q in (2, 4):
+        weight = {p: F((p ** q - 1).bit_length(), q) for p in primes}
+        mu = [F(0)]
+        for k in range(1, exact_k):
+            here = [p for p in primes if 2 ** k <= p < 2 ** (k + 1)]
+            mu.append(mu[-1] + sum(weight[p] / (p - 1) for p in here))
+            steps = steps and k - 1 < mu[k] < (1 + F(1, q)) * k + C_SUM and all(k <= weight[p] <= k + 1 for p in here)
+        for k in range(2, exact_k):
+            delta = C + F(k - 1, q)
+            for kk in range(k + 1, exact_k + 1):
+                total = sum(F(1, p - 1) for p in primes if 2 ** k <= p < 2 ** kk)
+                above = sum((mu[i] - mu[i - 1]) / i for i in range(k, kk))
+                below = sum((mu[i] - mu[i - 1]) / (i + 1) for i in range(k, kk))
+                steps = (steps and below <= total <= above
+                         and above < (1 + F(1, q)) * (harmonic[kk - 1] - harmonic[k - 1]) + delta / k
+                         and below > harmonic[kk] - harmonic[k] - delta / (k + 1))
+    for k in range(2, exact_k):
+        for kk in range(k + 1, exact_k + 1):
+            part = [p for p in primes if 2 ** k <= p < 2 ** kk]
+            total = sum(F(1, p - 1) for p in part)
+            square = sum(F(1, (p - 1) ** 2) for p in part)
+            quotient = F(1)
+            for p in part:
+                quotient *= F(p, p - 1)
+            m = kk - k
+            span = harmonic[kk] - harmonic[k]
+            steps = (steps and square < F(1, 2 ** k - 2)
+                     and (1 - square / 2) * truncated_exp(total, m) <= quotient <= truncated_exp(total, len(part))
+                     and F(kk + 1, k + 1) <= truncated_exp(span, m))
+            if k >= 6:
+                c_up, c_down = C / k, C / (k + 1)
+                steps = steps and (truncated_exp(harmonic[kk - 1] - harmonic[k - 1] + c_up, len(part))
+                                   <= F(kk - 1, k - 1) / (1 - c_up))
+                if span >= c_down:
+                    steps = steps and truncated_exp(span - c_down, m) >= (1 - c_down) * truncated_exp(span, m)
+                else:
+                    steps = steps and F(kk + 1, k + 1) * (1 - c_down) < 1
+    print("  each intermediate inequality in exact rationals, q = 2, 4, primes below 2^%d: %s" % (exact_k, steps))
+
+    # every K: a- (K-1)(1 - c/K) <= P_K <= a+ R_K, and the two lines
+    p_low, p_high = {1: F(1)}, {1: F(1)}
+    for k in range(2, top_k + 1):
+        p_low[k], p_high[k] = p_low[k - 1] * prod_low[k - 1], p_high[k - 1] * prod_high[k - 1]
+    actual = all(a_low * k - b_low < p_low[k] and p_high[k] < a_high * k + b_high for k in range(1, top_k + 1))
+    actual = actual and all(a_low * (k - 1) * (1 - C / k) <= p_low[k] and p_high[k] <= a_high * reach(k)
+                            for k in range(6, top_k + 1))
+    lines = (a_low * width <= b_low and a_low * 6 < b_low + 1 and top_k >= 15
+             and a_high * reach(first) < a_high * first + b_high
+             and not a_high * reach(first - 1) < a_high * (first - 1) + b_high
+             and all(reach(k) - k == (width + C * C / (k + 1 - C) + k * eps(k)) / (1 - eps(k)) for k in range(5, far))
+             and all(reach(k + 1) - (k + 1) < reach(k) - k for k in range(5, far))
+             and all(F(5, 4) * k + 8 <= a_high * k + b_high for k in range(16, first)))
+    print("  %s (K-1)(1 - c/K) <= P_K <= %s Theta_K for 6 <= K <= %d, and %s K - %s < P_K < %s K + %s for K <= %d,"
+          % (a_low, a_high, top_k, a_low, b_low, a_high, b_high, top_k))
+    print("    on the actual primes: %s; the closed forms give the two lines from K = %d on: %s (P_%d = %.4f)"
+          % (actual, first, lines, top_k, p_low[top_k]))
+
     # from P_K to sigma_1(n)/n
     spare = 2 * a_high + b_high
-    upper_l = (spare + spare / (first - 2) <= c_high and F(5, 4) * (first - 2) + 11 <= a_high * (first - 2) + c_high
-               and all((a_high * (depth_l + 1) + b_high) * F(depth_l, depth_l - 1) <= a_high * depth_l + c_high
-                       for depth_l in (first - 1, first, 2 * first, 100 * first)))
-    lower_l = (2 * a_low + b_low + F(1, 2) <= c_low and 2 * a_low * (first + 2) <= 2 ** (first + 1)
-               and F(6, 5) * (first + 1) - 18 >= a_low * (first + 1) - c_low and first >= 6)
+    upper_from = next((l for l in range(3, far) if spare + spare / (l - 1) < c_high), far)
+    upper_l = (all((a_high * (l + 1) + b_high) * F(l, l - 1) < a_high * l + c_high for l in range(upper_from, far))
+               and all(F(5, 4) * l + 11 <= a_high * l + c_high for l in range(2, upper_from)))
+    lower_from = 10
+    lower_l = (all(a_high * (l - 2) + b_high <= 2 * l for l in (lower_from, far))
+               and 2 * a_low + b_low + F(2 * lower_from, 2 ** (lower_from - 1)) < c_low
+               and all(F(2 * (l + 1), 2 ** l) < F(2 * l, 2 ** (l - 1)) for l in range(2, far))
+               and all(a_low * l - c_low < 1 for l in range(2, lower_from)))
     for k in (6, 7, 8, 9):
         small = [p for p in primes if p < 2 ** k]
         n = 1
@@ -838,22 +1018,60 @@ def harmonic_exponential(j=20, depth=20, theta=F(17, 2), first=512, top=96, shif
         depth_n = (n.bit_length() - 1).bit_length() - 1
         lower_l = (lower_l and depth_n <= k + 2 and ratio >= product * (1 - F(1, 2 ** (k + 1)))
                    and len(small) <= 2 ** (k - 1) and 4 * k <= 8 * (k - 3))
-    print("  sigma_1(n)/n < %s L + %s for n >= 16, and some n on every L with sigma_1(n)/n > %s L - %s: %s"
-          % (a_high, c_high, a_low, c_low, upper_l and lower_l))
+    cross = next((l for l in range(2, far) if a_high * l + c_high < F(5, 4) * l + 11), far)
+    above = all(a_low * l - c_low > max(F(6, 5) * l - 18, F(7, 6) * l - 13) for l in (0, far))
+    print("  sigma_1(n)/n < %s L + %s for n >= 16 (directly for L >= %d), and some n on every L with sigma_1(n)/n > %s L - %s: %s"
+          % (a_high, c_high, upper_from, a_low, c_low, upper_l and lower_l))
+    print("    the upper line is below (5/4) L + 11 from L = %d on; the lower line is above (6/5) L - 18 and (7/6) L - 13: %s"
+          % (cross, above))
 
-    # the family q = n_1 = K_0 = 2^j, J = theta = j
-    fam = True
-    rows = []
-    for jj in family:
-        qq = 2 ** jj
-        consts = constants(jj, qq)
-        (fu, fbu), (fl, fbl), ok, _, _ = slopes(qq, F(jj), qq, *consts)
-        fam = fam and ok and fl < fu and fu - fl < F(2 * (jj + 3), qq) and fbu < 8 * jj and fbl < 8 * jj
-        rows.append("%d: %.6f, %.6f" % (jj, fl, fu))
-    print("  family q = n_1 = K_0 = 2^j, J = theta = j for %d <= j <= %d: a+ - a- < 2 (j+3)/2^j and b < 8 j: %s"
-          % (family[0], family[-1], fam))
-    print("    j: a-, a+   " + "; ".join(rows[::4]))
-    return facts and square_ok and chain_ok and stated and uniform and actual and upper_l and lower_l and fam
+    # the quotients P_K/K
+    def rho_up(k):
+        return F(k * k) / ((k - 1) * (k - C))
+
+    def rho_down(k):
+        return F(k * (k + 1 - C)) * (1 - eps(k)) / (k + 1) ** 2
+
+    cauchy = (all(max(rho_up(k) - 1, 1 - rho_down(k)) < width / (k - width) for k in range(7, far))
+              and a_high * width < modulus and (b_high + modulus) * width < (modulus - a_high * width) * modulus_from
+              and not (a_high + b_high / (modulus_from - 1)) * width / (modulus_from - 1 - width) < modulus / (modulus_from - 1))
+    largest = F(0)
+    for k in range(7, top_k):
+        for kk in range(k + 1, top_k + 1):
+            cauchy = (cauchy and rho_down(k) <= p_low[kk] * k / (p_high[k] * kk)
+                      and p_high[kk] * k / (p_low[k] * kk) <= rho_up(k))
+            gap = max(p_high[kk] / kk - p_low[k] / k, p_high[k] / k - p_low[kk] / kk)
+            cauchy = cauchy and gap < p_low[k] / k * width / (k - width)
+            largest = max(largest, gap * k)
+    print("  |P_K'/K' - P_K/K| < (P_K/K) (1+c)/(K-1-c) for K' > K >= 7, hence below %s/K for K >= %d: %s"
+          % (modulus, modulus_from, cauchy))
+    print("    (largest K |P_K'/K' - P_K/K| for 7 <= K < K' <= %d: %.3f)" % (top_k, largest))
+
+    # every slope pair, and the description of the admissible slopes
+    # (1+x)^2 (1+x/100) <= (1 + 3.41 x)(1-x)(1-11x/64)(1-x/5) for 0 <= x <= 1/256: coefficients of the difference
+    def times(u, v):
+        out = [F(0)] * (len(u) + len(v) - 1)
+        for i, cu in enumerate(u):
+            for k, cv in enumerate(v):
+                out[i + k] += cu * cv
+        return out
+
+    top_poly = times(times([F(1), F(1)], [F(1), F(1)]), [F(1), F(1, 100)])
+    low_poly = times(times(times([F(1), F(341, 100)], [F(1), F(-1)]), [F(1), F(-11, 64)]), [F(1), F(-1, 5)])
+    diff = [low_poly[i] - (top_poly[i] if i < len(top_poly) else 0) for i in range(len(low_poly))]
+    fam = (diff[0] == 0 and diff[1] > sum(abs(cf) * F(1, 256) ** (i - 1) for i, cf in enumerate(diff) if i >= 2)
+           and F(341, 100) * (1 + F(32, 31) * F(1, 32)) <= F(36, 10) and F(32, 31) <= F(104, 100)
+           and F(5, 4) * (1 + (F(104, 100) * 8 + F(36, 10)) / 256) < slope_cap
+           and F(5, 4) * width <= b_low and slope_cap * reach(first) < slope_cap * first + family_high)
+    spread = [reach(l + 1) * F(l, l - 1) - l for l in range(class_from, far)]
+    cls = (F(5, 4) * spread[0] <= c_high and all(spread[i + 1] < spread[i] for i in range(len(spread) - 1))
+           and (F(5, 4) - a_low) * (class_from - 1) + 11 <= c_high and 11 < c_high)
+    print("  a- K - %s < P_K < a+ K + %s for K >= %d whenever a- <= 5/4 and a+ <= %s: %s"
+          % (b_low, family_high, first, slope_cap, fam))
+    print("  a slope a < 5/4 with P_K <= a Theta_K for every K >= 6 has sigma_1(n)/n < a L + %s for n >= 16: %s" % (c_high, cls))
+    return (sums and narrow and prods and steps and actual and lines and upper_l and lower_l and above and cauchy
+            and fam and cls)
+
 
 if __name__ == "__main__":
     first = mertens()
@@ -867,4 +1085,6 @@ if __name__ == "__main__":
     fourth = lower_side()
     fifth = two_sums()
     sixth = harmonic_exponential()
-    print("RESULT:", "as stated" if first and second and third and fourth and fifth and sixth else "NOT as stated")
+    seventh = ratio_transfer()
+    print("RESULT:", "as stated" if first and second and third and fourth and fifth and sixth and seventh
+          else "NOT as stated")

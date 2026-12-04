@@ -462,27 +462,27 @@ $$
 
 这里 $\rho$ 是 Dickman 函数，推导用到 $\int_0^\infty\rho=e^\gamma$（文献结果，未在本书形式化）。右端趋于 $e^\gamma$。下侧展开到第 $s$ 层时，对 $D\le(s+1)k$ 是等式，乘法常数至少是 $\log2\cdot\int_0^{s+1}\rho$，它随 $s$ 递增并趋于 $e^\gamma\log2$。所以在这一极限下，两侧逐层加深时乘法常数都趋于 $e^\gamma\log2$。数值上（`NUM`）$c_1\log2\approx1.25074$，$c_2\log2\approx1.23490$，$\log2\cdot\int_0^2\rho\approx1.11854$，$\log2\cdot\int_0^3\rho\approx1.21961$，而 $e^\gamma\log2\approx1.23455$。一层的下界在 $D>2k$ 时不再是等式，但仍然成立：记 $u=D/k$，它的首项是 $\log2\cdot(2u-1-u\log u)$，在 $u=e$ 处最大，为 $(e-1)\log2\approx1.19102$，所以一层取不到 $\frac65$。上面的有理证明在上侧用两层取到 $\frac54$，在下侧用一层取到 $\frac76$、用两层取到 $\frac65$；更深各层的有理证明本书没有给出。
 
-逐层展开每加深一层，乘法常数只移动一小步。换一条路可以把两侧直接夹到四位小数：给每个整数乘上一个随大小几何衰减的权。欧拉乘积于是拆成两个因子，一个与带权的调和和比较，另一个与截断的指数和比较，两者都能用有限的有理事实从两侧估计。
+逐层展开每加深一层，乘法常数只移动一小步。换一条路可以把两侧直接夹到四位小数：给每个整数乘上一个随大小几何衰减的权。欧拉乘积于是拆成两个因子，一个与带权的调和和比较，另一个与截断的指数和比较，两者都能用有限的有理事实从两侧估计。同一组二进估计还给出两个不同深度上乘积之比的界，把结果传到每一个深度。
 
-**手工推导（`ARGUED`）加精确复算（`CERT`）。** 记 $P_K=\prod_{p<2^K}p/(p-1)$。对每个整数 $K\ge512$，
+**手工推导（`ARGUED`）加精确复算（`CERT`）。** 记 $P_K=\prod_{p<2^K}p/(p-1)$。对每个整数 $K\ge1$，
 
 $$
-\frac{2469}{2000}K-33<P_K<\frac{6173}{5000}K+57 .
+\frac{2469}{2000}K-8<P_K<\frac{6173}{5000}K+9 .
 $$
 
 由此，对每个整数 $n\ge16$，
 
 $$
-\frac{\sigma_1(n)}{n}<\frac{6173}{5000}L+60 ,
+\frac{\sigma_1(n)}{n}<\frac{6173}{5000}L+12 ,
 $$
 
 而对每个整数 $L\ge2$，存在整数 $n$ 满足 $c(c(n))=L$ 且
 
 $$
-\frac{\sigma_1(n)}{n}>\frac{2469}{2000}L-36 .
+\frac{\sigma_1(n)}{n}>\frac{2469}{2000}L-11 .
 $$
 
-所以任何对全部 $n\ge16$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都有 $a\ge1.2345$，而 $a=1.2346$ 可行；上面由实数给出的 $e^\gamma\log2\approx1.234545$ 落在两者之间。上侧在 $L\ge3182$ 时强于 $\frac54L+11$，下侧在 $L\ge522$ 时强于 $\frac65L-18$。证明分十四步，素数仍只通过两侧的二进估计进入。
+所以任何对全部 $n\ge16$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都有 $a\ge1.2345$，而 $a=1.2346$ 可行；上面由实数给出的 $e^\gamma\log2\approx1.234545$ 落在两者之间。上侧在 $L\ge65$ 时强于 $\frac54L+11$，下侧对每个 $L$ 都强于 $\frac76L-13$ 与 $\frac65L-18$。证明分十六步，素数仍只通过两侧的二进估计进入。
 
 *乘法权。* 取整数 $j\ge1$，$q=2^j$，再取有理数 $0<y<1$，置 $\xi=y^q$，$\xi_1=y^{q+1}$。记 $v_p(e)$ 为素数 $p$ 在整数 $e$ 中的指数，把 $w$ 延拓到正整数：$w(e)=\sum_pv_p(e)\,w(p)$。于是 $w(de)=w(d)+w(e)$，$\xi^{w(e)}=y^{qw(e)}$ 是有理数。设 $2^i\le e<2^{i+1}$。由 $p^q\le2^{m_p}$ 得 $e^q\le2^{qw(e)}$，所以 $w(e)\ge i$。由 $2^{m_p-1}<p^q$ 得 $2^{qw(e)-\Omega(e)}\le e^q<2^{q(i+1)}$，而 $\Omega(e)\le i$，所以 $qw(e)<(q+1)(i+1)$。于是
 
@@ -592,7 +592,7 @@ $$
 \nu_0=\Bigl(\frac{K_0}{K_0+\vartheta}\Bigr)^{K_0},\qquad\omega_0=\frac1{\vartheta}\Bigl(\frac{K_0}{K_0+\vartheta}\Bigr)^{K_0-1},\qquad\bar\omega_0=\Bigl(1+\frac1q\Bigr)\omega_0+\frac{\nu_0}q .
 $$
 
-上侧的第二个分母等于 $(1-\vartheta/q)(1-\chi_1/K)$，$\chi_1=\frac{117}{28}\vartheta/(1-\vartheta/q)$，而 $1/(1-\chi_1/K)\le1+\chi_2/K$，$\chi_2=\chi_1K_0/(K_0-\chi_1)$。下侧用：$0\le r_i\le1$ 时 $(1-r_1)(1-r_2)(1-r_3)\ge1-r_1-r_2-r_3$。设 $\vartheta<q$，$\omega_0<1$，$\chi_1<K_0$，且下侧的四个括号在 $K=K_0$ 处把 $\bar\omega$ 换成 $\bar\omega_0+\frac{145}{28}\cdot\frac{\nu_0}{K_0}$ 后都为正。那么对每个整数 $K\ge K_0$，
+上侧的第二个分母等于 $(1-\vartheta/q)(1-\chi_1/K)$，$\chi_1=\frac{117}{28}\vartheta/(1-\vartheta/q)$，而 $1/(1-\chi_1/K)\le1+\chi_2/K$，$\chi_2=\chi_1K_0/(K_0-\chi_1)$。下侧用：$0\le r_i\le1$ 时 $(1-r_1)(1-r_2)(1-r_3)\ge1-r_1-r_2-r_3$；右端为负时所得的下界也为负，结论照样成立。设 $\vartheta<q$，$\omega_0<1$，$\chi_1<K_0$，且下侧的四个括号在 $K=K_0$ 处把 $\bar\omega$ 换成 $\bar\omega_0+\frac{145}{28}\cdot\frac{\nu_0}{K_0}$ 后都为正。那么对每个整数 $K\ge K_0$，
 
 $$
 a^-K-b^-\le P_K\le a^+K+b^+ ,
@@ -612,45 +612,105 @@ $$
 a^->1.23451,\qquad b^-<32.6,\qquad a^+<1.23459,\qquad b^+<56.6 .
 $$
 
-所以 $K\ge512$ 时开头的两条直线成立。
+所以 $K\ge512$ 时 $\frac{2469}{2000}K-33<P_K<\frac{6173}{5000}K+57$。
 
-*回到 $L$。* 上侧：$S$ 里的素数都小于 $2^{L+1}$，所以 $\sigma_1(n)/n<P_{L+1}\cdot L/(L-1)$。记 $a=\frac{6173}{5000}$。$L\ge511$ 时
+*比值。* 这两条直线只管 $K\ge512$。把同一组二进估计用在一段素数上，可以比较任意两个 $K$。设 $K'>K\ge2$，记 $\delta_*=\frac{145}{28}$ 与 $T_{K,K'}=\sum_{2^K\le p<2^{K'}}1/(p-1)$。块 $[2^k,2^{k+1})$ 里的素数满足 $k\le w(p)\le k+1$，所以 $\frac1{k+1}\cdot\frac{w(p)}{p-1}\le\frac1{p-1}\le\frac1k\cdot\frac{w(p)}{p-1}$。按块求和，
 
 $$
-\frac{\sigma_1(n)}n<\bigl(a(L+1)+57\bigr)\frac L{L-1}=aL+2a+57+\frac{2a+57}{L-1}<aL+60 .
+\sum_{k=K}^{K'-1}\frac{\mu_k-\mu_{k-1}}{k+1}\le T_{K,K'}\le\sum_{k=K}^{K'-1}\frac{\mu_k-\mu_{k-1}}{k}.
 $$
 
-$L\le510$ 时 $\frac54L+11\le aL+60$。下侧：设 $K\ge6$，取 $n_K=\prod_{p<2^K}p^{a_p}$，$p^{a_p}<2^{2K}\le p^{a_p+1}$。小于 $2^K$ 的素数除 $2$ 以外都是奇数，所以 $\pi_K\le2^{K-1}$，
+对 $k$ 分部求和。两端的和里，$k\ge K$ 的 $\mu_k$ 系数为正，$\mu_{K-1}$ 的系数为负，各换成“素数和”一步里相应一侧的界。换完以后重新合并，只留下 $\mu_{K-1}$ 的两个界之差 $\delta_K$：
+
+$$
+H_{K'}-H_K-\frac{\delta_K}{K+1}<T_{K,K'}<\Bigl(1+\frac1q\Bigr)\bigl(H_{K'-1}-H_{K-1}\bigr)+\frac{\delta_K}K .
+$$
+
+$T_{K,K'}$ 与 $j$ 无关，而 $j$ 可以任意大，所以
+
+$$
+H_{K'}-H_K-\frac{\delta_*}{K+1}\le T_{K,K'}\le H_{K'-1}-H_{K-1}+\frac{\delta_*}K .
+$$
+
+$P_{K'}/P_K=\prod_{2^K\le p<2^{K'}}\bigl(1+\frac1{p-1}\bigr)$。“乘积与和”一步的两个不等式对任意有限多个非负有理数成立，这里用在这些 $1/(p-1)$ 上，记 $\pi$ 为它们的个数。上侧：设 $K\ge6$，则 $\delta_*/K<1$，由（i），
+
+$$
+\frac{P_{K'}}{P_K}\le E_\pi\bigl(T_{K,K'}\bigr)\le E_\pi\Bigl(\frac{\delta_*}K\Bigr)\prod_{k=K}^{K'-1}E_\pi\Bigl(\frac1k\Bigr)\le\frac1{1-\delta_*/K}\prod_{k=K}^{K'-1}\frac k{k-1}=\frac{K'-1}{K-1}\cdot\frac1{1-\delta_*/K}.
+$$
+
+下侧：$1/(p-1)^2<\frac1{p-2}-\frac1{p-1}$，所以这一段上 $1/(p-1)^2$ 之和小于 $1/(2^K-2)$，它的一半不超过 $2^{-K}$。记 $G=H_{K'}-H_K$，$M=K'-K$，$\delta'=\delta_*/(K+1)$。把 $\prod_{k=K+1}^{K'}\bigl(1+\frac1k\bigr)=\frac{K'+1}{K+1}$ 展开并逐项比较，$E_M(G)\ge\frac{K'+1}{K+1}$。$G\ge\delta'$ 时，由（i），$E_M(G)\le E_M(G-\delta')\,E_M(\delta')\le E_M(G-\delta')/(1-\delta')$，所以
+
+$$
+\frac{P_{K'}}{P_K}\ge\bigl(1-2^{-K}\bigr)E_M\bigl(T_{K,K'}\bigr)\ge\bigl(1-2^{-K}\bigr)E_M(G-\delta')\ge\bigl(1-2^{-K}\bigr)(1-\delta')\,\frac{K'+1}{K+1}.
+$$
+
+$G<\delta'$ 时 $\frac{K'+1}{K+1}\le E_M(G)\le\frac1{1-G}<\frac1{1-\delta'}$，上式右端小于 $1$，不等式照样成立。于是对 $K'>K\ge6$，
+
+$$
+\frac{K'+1}{K+1}\Bigl(1-\frac{\delta_*}{K+1}\Bigr)\bigl(1-2^{-K}\bigr)\le\frac{P_{K'}}{P_K}\le\frac{K'-1}{K-1}\cdot\frac1{1-\delta_*/K}.
+$$
+
+*传回每个 $K$。* 设 $K_0$、$a^\pm$、$b^\pm$ 满足“对 $K$ 一致”一步的结论。固定 $K\ge6$，取 $K'>\max(K,K_0)$。比值的上侧给出 $P_K\ge\frac{a^-K'-b^-}{K'-1}\,(K-1)\bigl(1-\frac{\delta_*}K\bigr)$，下侧给出 $P_K\le\frac{a^+K'+b^+}{K'+1}\,\Theta_K$，其中
+
+$$
+\Theta_K=\frac{(K+1)^2}{(K+1-\delta_*)\bigl(1-2^{-K}\bigr)},\qquad\Theta_K-K=\frac1{1-2^{-K}}\Bigl(1+\delta_*+\frac{\delta_*^2}{K+1-\delta_*}+\frac K{2^K}\Bigr).
+$$
+
+$K'$ 可以任意大，这时两个分式分别任意接近 $a^-$ 与 $a^+$。所以对每个 $K\ge6$，
+
+$$
+a^-(K-1)\Bigl(1-\frac{\delta_*}K\Bigr)\le P_K\le a^+\Theta_K ,
+$$
+
+$b^\pm$ 不再出现。左端大于 $a^-(K-1-\delta_*)$，而 $1+\delta_*=\frac{173}{28}$。取“取数”一步的 $a^->\frac{2469}{2000}$ 与 $a^+<\frac{6173}{5000}$。$K\ge7$ 时 $P_K>\frac{2469}{2000}\bigl(K-\frac{173}{28}\bigr)>\frac{2469}{2000}K-8$，$K\le6$ 时 $\frac{2469}{2000}K-8<0$。$\Theta_K-K$ 随 $K$ 递减，$K=29$ 时 $\frac{6173}{5000}(\Theta_K-K)<9$，所以 $K\ge29$ 时 $P_K<\frac{6173}{5000}K+9$。$16\le K\le28$ 时上面已证 $P_K<\frac54K+8$，它不超过 $\frac{6173}{5000}K+9$；$K\le15$ 时直接计算。开头的两条直线于是对每个 $K\ge1$ 成立。
+
+*回到 $L$。* 上侧：$S$ 里的素数都小于 $2^{L+1}$，所以 $\sigma_1(n)/n<P_{L+1}\cdot L/(L-1)$。记 $a=\frac{6173}{5000}$。$L\ge23$ 时
+
+$$
+\frac{\sigma_1(n)}n<\bigl(a(L+1)+9\bigr)\frac L{L-1}=aL+2a+9+\frac{2a+9}{L-1}<aL+12 .
+$$
+
+$L\le22$ 时 $\frac54L+11\le aL+12$。下侧：设 $K\ge6$，取 $n_K=\prod_{p<2^K}p^{a_p}$，$p^{a_p}<2^{2K}\le p^{a_p+1}$。小于 $2^K$ 的素数除 $2$ 以外都是奇数，所以 $\pi_K\le2^{K-1}$，
 
 $$
 \frac{\sigma_1(n_K)}{n_K}=\prod_{p<2^K}\frac p{p-1}\Bigl(1-\frac1{p^{a_p+1}}\Bigr)\ge P_K\bigl(1-\pi_K2^{-2K}\bigr)\ge P_K\bigl(1-2^{-K-1}\bigr).
 $$
 
-“大小”一步给出 $n_K<2^{2Ks_K}$ 与 $2Ks_K\le2K\cdot\frac{2^{K+1}}{K-3}\le2^{K+3}$，所以 $c(c(n_K))\le K+2$。设 $L\ge514$，取 $K=L-2$。同“换成 $L$”一步，必要时乘上 $2$ 的幂，得到 $c(c(n))=L$ 的 $n$，并且
+“大小”一步给出 $n_K<2^{2Ks_K}$ 与 $2Ks_K\le2K\cdot\frac{2^{K+1}}{K-3}\le2^{K+3}$，所以 $c(c(n_K))\le K+2$。设 $L\ge10$，取 $K=L-2$。同“换成 $L$”一步，必要时乘上 $2$ 的幂，得到 $c(c(n))=L$ 的 $n$。由上侧的直线，$P_{L-2}<2L$，所以
 
 $$
-\frac{\sigma_1(n)}n\ge P_{L-2}\bigl(1-2^{-L+1}\bigr)>\frac{2469}{2000}(L-2)-33-\frac{2L}{2^{L-1}}>\frac{2469}{2000}L-36 .
+\frac{\sigma_1(n)}n\ge P_{L-2}\bigl(1-2^{-L+1}\bigr)>\frac{2469}{2000}(L-2)-8-\frac{2L}{2^{L-1}}>\frac{2469}{2000}L-11 .
 $$
 
-$L\le513$ 时 $\frac65L-18\ge\frac{2469}{2000}L-36$。
+$L\le9$ 时 $\frac{2469}{2000}L-11<1$，而 $n=2^{2^L}$ 满足 $c(c(n))=L$。
 
-`CERT` 复算程序的第六部分核对：（i）（ii）（iii）里的不等式与系数在小的精确情形上成立；平方和小于 $12$；$q=2,4$ 且 $k\le9$ 时 $\mu_k$ 的两个界；$q=2,4$、$K=3,5,8$、$\vartheta=1,\frac52$ 时，在真实素数上从“拆开乘积”到“下侧”的每个不等式，其中“上侧”与“下侧”末尾的界只在其条件成立的参数上核对；上面的四个数；七个 $K\ge512$ 上，“上侧”与“下侧”两步末尾的界落在闭式给出的两条直线之间；把 $\vartheta$ 与 $K_0$ 换成 $2$ 与 $16$ 时，闭式给出的两条直线约为 $1.1291K-9.44$ 与 $1.3499K+28.32$，$16\le K\le22$ 时用 $2^{22}$ 以下的真实素数算出的 $P_K$ 落在它们之间，例如 $P_{22}\approx27.161$；“回到 $L$”里的各个不等式，以及 $6\le K\le9$ 时的 $n_K$。
+`CERT` 复算程序的第六部分核对：（i）（ii）（iii）里的不等式与系数在小的精确情形上成立；平方和小于 $12$；$q=2,4$ 且 $k\le9$ 时 $\mu_k$ 的两个界；$q=2,4$、$K=3,5,8$、$\vartheta=\frac34,1,\frac52$ 时，在真实素数上从“拆开乘积”到“下侧”各步的不等式，其中 $Z$ 的下侧把素数取到 $2^{11}$，“上侧”的三个不等式取 $n=K$，两步末尾的界只在其条件成立的参数上核对；“取数”一步的六个数；七个 $K\ge512$ 上，“上侧”与“下侧”两步末尾的界落在闭式给出的两条直线之间；把 $\vartheta$ 与 $K_0$ 换成 $2$ 与 $16$ 时，闭式给出的两条直线约为 $1.1291K-9.44$ 与 $1.3499K+28.32$，$16\le K\le22$ 时用 $2^{22}$ 以下的真实素数算出的 $P_K$ 落在它们之间，例如 $P_{22}\approx27.161$。第七部分核对：$2^{22}$ 以下的真实素数上，“比值”一步关于 $T_{K,K'}$ 与 $P_{K'}/P_K$ 的两个结论；$q=2,4$ 与 $2^{10}$ 以下的素数上，这一步的每个中间不等式；$K\le22$ 时算出的 $P_K$ 满足“传回每个 $K$”一步的两个界与开头的两条直线，以及那里在 $K=29$ 与 $16\le K\le28$ 处的两个比较；“回到 $L$”里的各个不等式，以及 $6\le K\le9$ 时的 $n_K$；下面关于收敛速度与可行斜率的各个数值比较。
 
-**手工推导（`ARGUED`）加精确复算（`CERT`）。** 这些步骤对每组参数都成立，所以两条直线的斜率可以任意接近。对每个整数 $j\ge8$ 取 $q=K_0=2^j$ 与 $\vartheta=j$。$E_M(H_q)$ 随 $M$ 不减，$M>2H_q$ 以后每一项至多是前一项的一半，所以可以取 $\Gamma^\pm$ 满足 $\Gamma^+/\Gamma^-\le\bigl(1+\frac1q\bigr)\bigl(1+\frac1{100(q+1)}\bigr)$。记这时的四个数为 $a_j^\pm$、$b_j^\pm$。那么
+**手工推导（`ARGUED`）加精确复算（`CERT`）。** 这些步骤对每组参数都成立，所以两条直线的斜率可以任意接近，而加法常数不随之增长。对每个整数 $j\ge8$ 取 $q=K_0=2^j$ 与 $\vartheta=j$。$E_M(H_q)$ 随 $M$ 不减，$M>2H_q$ 以后每一项至多是前一项的一半，所以可以取 $\Gamma^\pm$ 满足 $\Gamma^+/\Gamma^-\le\bigl(1+\frac1q\bigr)\bigl(1+\frac1{100(q+1)}\bigr)$。记这时的两个斜率为 $a_j^\pm$。那么对每个整数 $K\ge6$，
 
 $$
-a_j^-K-8j<P_K<a_j^+K+8j\quad(K\ge2^j),\qquad a_j^+-a_j^-<\frac{2j+6}{2^j}.
+a_j^-(K-1)\Bigl(1-\frac{\delta_*}K\Bigr)\le P_K\le a_j^+\Theta_K,\qquad a_j^+-a_j^-<\frac{2j+6}{2^j}.
 $$
 
-推导是逐个估计闭式里的因子。$h_j>\frac12$，所以 $h_j/\lambda_j\le1/(1-\frac1q)$。$j\ge8$ 时 $j/q\le\frac1{32}$，$j^2/q\le\frac14$。取 $s=\lceil q/j\rceil$，由 $(1+\frac1s)^s\ge2$ 得 $(1+\frac jq)^q\ge(1+\frac1s)^{j(s-1)}\ge2^j(1+\frac jq)^{-j}\ge\frac34\,2^j$，所以 $\nu_0\le\frac4{3q}$，$\omega_0\le\frac{11}{8jq}$，$\bar\omega_0\le\frac1{5q}$。于是
+第一式是“传回每个 $K$”一步，只需要“对 $K$ 一致”一步的条件成立；第二式逐个估计闭式里的因子。$h_j>\frac12$，所以 $h_j/\lambda_j\le1/(1-\frac1q)$。$j\ge8$ 时 $j/q\le\frac1{32}$，$j^2/q\le\frac14$。取 $s=\lceil q/j\rceil$，由 $(1+\frac1s)^s\ge2$ 与 $(1+\frac jq)^{-j}\ge1-\frac{j^2}q$ 得 $(1+\frac jq)^q\ge(1+\frac1s)^{j(s-1)}\ge2^j(1+\frac jq)^{-j}\ge\frac34\,2^j$，所以 $\nu_0\le\frac4{3q}$，$\omega_0\le\frac{11}{8jq}$，$\bar\omega_0\le\frac1{5q}$。条件于是都成立：$\vartheta<q$，$\omega_0<1$，$\chi_1\le\frac{117}{28}\cdot\frac{32}{31}\,j<2^j$，四个括号在 $K=K_0$ 处都大于 $\frac12$。又
 
 $$
 \frac{a_j^+}{a_j^-}=\frac{\Gamma^+}{\Gamma^-}\cdot\frac{h_j}{\lambda_j}\cdot\frac{1+1/q}{(1-\omega_0)(1-j/q)(1-\bar\omega_0)}\le1+\frac{1.04\,j+3.6}{q}.
 $$
 
-$K\ge16$ 时上面已证 $P_K<\frac54K+8$，所以 $a_j^-\le\frac54$，$a_j^+-a_j^-\le\frac54\cdot\frac{1.04j+3.6}q$。加法常数同样逐项估计：$E_M(H_n)/n$ 随 $n$ 不增，在 $n=256$ 处算出 $\Gamma^+<1.79$；$h_j\le h_8<0.6942$；$g_j<g_8+\frac1{64}+\frac1{256}<0.59$；$\chi_2<5j$。由此 $b_j^+<7.7j$，$b_j^-<4j$。复算程序对 $8\le j\le16$ 直接算出这四个数并核对两条结论，例如 $a_{16}^->1.2345$，$a_{16}^+<1.2349$。
+这里 $1/(1-j/q)\le1+\frac{32}{31}\cdot\frac jq$；其余因子合起来不超过 $(1+x)^2\bigl(1+\frac x{100}\bigr)/\bigl((1-x)(1-\frac{11}{64}x)(1-\frac x5)\bigr)$，$x=\frac1q$，而 $0\le x\le\frac1{256}$ 时这个有理函数不超过 $1+3.41x$。$K\ge16$ 时上面已证 $P_K<\frac54K+8$，所以 $a_j^-\le\frac54$，$a_j^+-a_j^-\le\frac54\cdot\frac{1.04j+3.6}q$，$a_j^+<\frac{67}{50}$。于是 $K\ge29$ 时 $a_j^-K-8<P_K<a_j^+K+10$：斜率任意接近，加法常数与 $j$ 无关。复算程序对 $8\le j\le16$ 直接算出两个斜率并核对条件与第二式，例如 $a_{16}^->1.2345$，$a_{16}^+<1.2349$。
 
-所以对 $K,K'\ge2^j$ 有 $\lvert P_K/K-P_{K'}/K'\rvert<(18j+6)/2^j$：有理数列 $P_K/K$ 的收敛带着显式的有理误差，不用实数。“回到 $L$”一步对每个 $j$ 同样适用：$L\ge2^j+2$ 时，$c(c(n))=L$ 的每个 $n$ 满足 $\sigma_1(n)/n<\bigl(a_j^+(L+1)+8j\bigr)\frac L{L-1}$，其中又有 $n$ 满足 $\sigma_1(n)/n>a_j^-(L-2)-8j-1$。因此对全部 $n\ge16$ 成立的界 $\sigma_1(n)/n\le aL+b$ 里，可行的乘法常数 $a$ 都不小于 $a_j^-$，而 $a=a_j^+$ 可行，对每个 $j\ge8$ 都如此。经典分析把可行常数的下确界认作 $e^\gamma\log2$（Mertens 第三定理，文献结果，未在本书形式化）。这一族界的加法常数随 $j$ 增长；斜率固定时加法常数能压到多小，上面的有理证明没有处理。
+“比值”一步还给出收敛的速度。$K'>K\ge7$ 时，它把 $\frac{P_{K'}/K'}{P_K/K}$ 夹在 $\frac K{K+1}\bigl(1-\frac{\delta_*}{K+1}\bigr)\bigl(1-2^{-K}\bigr)$ 与 $\frac K{K-1}\cdot\frac1{1-\delta_*/K}$ 之间，两者与 $1$ 的距离都小于 $\frac{173}{28K-173}$。所以
+
+$$
+\Bigl\lvert\frac{P_{K'}}{K'}-\frac{P_K}K\Bigr\rvert<\frac{P_K}K\cdot\frac{173}{28K-173}\qquad(K'>K\ge7),
+$$
+
+$K\ge50$ 时右端小于 $10/K$：有理数列 $P_K/K$ 的收敛带着显式的有理误差，不用实数。
+
+可行的斜率由此完全确定。对有理数 $a$，下面三条等价：（甲）存在有理数 $b$，使 $\sigma_1(n)/n\le aL+b$ 对全部 $n\ge16$ 成立；（乙）对每个整数 $K\ge6$ 有 $P_K\le a\,\Theta_K$；（丙）$\sigma_1(n)/n<aL+12$ 对全部 $n\ge16$ 成立。（丙）推出（甲）。设（乙）在某个 $K$ 处不成立，记 $a'=P_K/\Theta_K>a$。比值的下侧给出 $K'>K$ 时 $P_{K'}\ge a'(K'+1)$，“回到 $L$”的构造于是对每个 $L\ge K+3$ 给出满足 $c(c(n))=L$ 与 $\sigma_1(n)/n\ge a'(L-1)\bigl(1-2^{-L+1}\bigr)\ge a'(L-2)$ 的 $n$；$a'>a$，所以任何 $b$ 都被超过，（甲）不成立。设（乙）成立。$K\ge7$ 时 $a\,\Theta_K\ge P_K>\frac{2469}{2000}\bigl(K-\frac{173}{28}\bigr)$，而 $\bigl(K-\frac{173}{28}\bigr)/\Theta_K$ 任意接近 $1$，所以 $a\ge\frac{2469}{2000}$。$a\ge\frac54$ 时（丙）来自 $\frac54L+11$。$a<\frac54$ 时，$L\ge40$ 用 $\sigma_1(n)/n<P_{L+1}\cdot\frac L{L-1}\le a\,\Theta_{L+1}\frac L{L-1}<aL+12$，$L\le39$ 用 $\frac54L+11\le aL+12$。
+
+所以可行的斜率恰好是不小于每个 $P_K/\Theta_K$ 的有理数：$\frac{6173}{5000}$ 与每个 $a_j^+$ 可行，小于某个 $a_j^-$ 的数不可行，可行时加法常数总可以取 $12$。经典分析把这些下界的上确界认作 $e^\gamma\log2$（Mertens 第三定理，文献结果，未在本书形式化）。上面各个加法常数都随 $\delta_*=\frac{145}{28}$ 增减，它是 $\mu_k$ 的上下界之差；复算程序在 $2^{22}$ 以下的素数上给出的余量表明，对 $K<K'\le22$，“比值”一步关于 $T_{K,K'}$ 的结论把 $\delta_*$ 换成 $\frac3{10}$ 仍然成立。把这个差收窄，以及 $K\,\lvert P_{K'}/K'-P_K/K\rvert$ 是否随 $K$ 趋于零，上面的有理证明没有处理；经典分析里后者由素数定理给出（文献结果，未在本书形式化）。
 
 ## C.13.5 素数阶乘尺 {#ou-primorial-ruler}
 

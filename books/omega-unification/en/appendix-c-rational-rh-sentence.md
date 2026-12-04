@@ -462,27 +462,27 @@ $$
 
 with $\rho$ the Dickman function; the derivation uses $\int_0^\infty\rho=e^\gamma$ (literature result, not formalized in this book). The right-hand side tends to $e^\gamma$. The expansion of the lower side to layer $s$ is an equality for $D\le(s+1)k$, and its multiplicative constant is at least $\log2\cdot\int_0^{s+1}\rho$, which increases with $s$ and tends to $e^\gamma\log2$. In this limit the multiplicative constants of both sides therefore tend to $e^\gamma\log2$ as the layers deepen. Numerically (`NUM`), $c_1\log2\approx1.25074$, $c_2\log2\approx1.23490$, $\log2\cdot\int_0^2\rho\approx1.11854$ and $\log2\cdot\int_0^3\rho\approx1.21961$, while $e^\gamma\log2\approx1.23455$. For $D>2k$ the one-layer lower bound is no longer an equality, but it still holds: with $u=D/k$ its leading term is $\log2\cdot(2u-1-u\log u)$, largest at $u=e$ with value $(e-1)\log2\approx1.19102$, so one layer cannot reach $\frac65$. The rational proofs above reach $\frac54$ with two layers on the upper side, and on the lower side $\frac76$ with one layer and $\frac65$ with two; this book does not give rational proofs for deeper layers.
 
-Each further layer of the expansion moves the multiplicative constant only a little. A different route pins both sides to four decimal places at once: weight every integer by a factor that decays geometrically with its size. The Euler product then splits into two factors, one compared with a weighted harmonic sum and the other with a truncated exponential sum, and both can be estimated from the two sides by finite rational facts.
+Each further layer of the expansion moves the multiplicative constant only a little. A different route pins both sides to four decimal places at once: weight every integer by a factor that decays geometrically with its size. The Euler product then splits into two factors, one compared with a weighted harmonic sum and the other with a truncated exponential sum, and both can be estimated from the two sides by finite rational facts. The same dyadic estimates also bound the ratio of the products at two different depths, which carries the result to every depth.
 
-**Hand derivation (`ARGUED`) with exact recomputation (`CERT`).** Write $P_K=\prod_{p<2^K}p/(p-1)$. For every integer $K\ge512$,
+**Hand derivation (`ARGUED`) with exact recomputation (`CERT`).** Write $P_K=\prod_{p<2^K}p/(p-1)$. For every integer $K\ge1$,
 
 $$
-\frac{2469}{2000}K-33<P_K<\frac{6173}{5000}K+57 .
+\frac{2469}{2000}K-8<P_K<\frac{6173}{5000}K+9 .
 $$
 
 Consequently, for every integer $n\ge16$,
 
 $$
-\frac{\sigma_1(n)}{n}<\frac{6173}{5000}L+60 ,
+\frac{\sigma_1(n)}{n}<\frac{6173}{5000}L+12 ,
 $$
 
 and for every integer $L\ge2$ there is an integer $n$ with $c(c(n))=L$ and
 
 $$
-\frac{\sigma_1(n)}{n}>\frac{2469}{2000}L-36 .
+\frac{\sigma_1(n)}{n}>\frac{2469}{2000}L-11 .
 $$
 
-Hence any bound $\sigma_1(n)/n\le aL+b$ valid for all $n\ge16$ has $a\ge1.2345$, while $a=1.2346$ suffices; the value $e^\gamma\log2\approx1.234545$ obtained above with real numbers lies between the two. The upper bound is stronger than $\frac54L+11$ for $L\ge3182$, and the lower bound is stronger than $\frac65L-18$ for $L\ge522$. The proof has fourteen steps, and the primes still enter only through the two-sided dyadic estimate.
+Hence any bound $\sigma_1(n)/n\le aL+b$ valid for all $n\ge16$ has $a\ge1.2345$, while $a=1.2346$ suffices; the value $e^\gamma\log2\approx1.234545$ obtained above with real numbers lies between the two. The upper bound is stronger than $\frac54L+11$ for $L\ge65$, and the lower bound is stronger than both $\frac76L-13$ and $\frac65L-18$ for every $L$. The proof has sixteen steps, and the primes still enter only through the two-sided dyadic estimate.
 
 *Multiplicative weights.* Take an integer $j\ge1$, $q=2^j$ and a rational number $0<y<1$, and set $\xi=y^q$, $\xi_1=y^{q+1}$. Let $v_p(e)$ be the exponent of the prime $p$ in the integer $e$, and extend $w$ to the positive integers by $w(e)=\sum_pv_p(e)\,w(p)$. Then $w(de)=w(d)+w(e)$, and $\xi^{w(e)}=y^{qw(e)}$ is a rational number. Let $2^i\le e<2^{i+1}$. From $p^q\le2^{m_p}$ we get $e^q\le2^{qw(e)}$, so $w(e)\ge i$. From $2^{m_p-1}<p^q$ we get $2^{qw(e)-\Omega(e)}\le e^q<2^{q(i+1)}$, and $\Omega(e)\le i$, so $qw(e)<(q+1)(i+1)$. Therefore
 
@@ -592,7 +592,7 @@ $$
 \nu_0=\Bigl(\frac{K_0}{K_0+\vartheta}\Bigr)^{K_0},\qquad\omega_0=\frac1{\vartheta}\Bigl(\frac{K_0}{K_0+\vartheta}\Bigr)^{K_0-1},\qquad\bar\omega_0=\Bigl(1+\frac1q\Bigr)\omega_0+\frac{\nu_0}q .
 $$
 
-The second denominator of the upper side equals $(1-\vartheta/q)(1-\chi_1/K)$ with $\chi_1=\frac{117}{28}\vartheta/(1-\vartheta/q)$, and $1/(1-\chi_1/K)\le1+\chi_2/K$ with $\chi_2=\chi_1K_0/(K_0-\chi_1)$. The lower side uses $(1-r_1)(1-r_2)(1-r_3)\ge1-r_1-r_2-r_3$ for $0\le r_i\le1$. Assume $\vartheta<q$, $\omega_0<1$, $\chi_1<K_0$, and that the four brackets of the lower side are positive at $K=K_0$ after $\bar\omega$ is replaced by $\bar\omega_0+\frac{145}{28}\cdot\frac{\nu_0}{K_0}$. Then for every integer $K\ge K_0$,
+The second denominator of the upper side equals $(1-\vartheta/q)(1-\chi_1/K)$ with $\chi_1=\frac{117}{28}\vartheta/(1-\vartheta/q)$, and $1/(1-\chi_1/K)\le1+\chi_2/K$ with $\chi_2=\chi_1K_0/(K_0-\chi_1)$. The lower side uses $(1-r_1)(1-r_2)(1-r_3)\ge1-r_1-r_2-r_3$ for $0\le r_i\le1$; when the right-hand side is negative, the resulting lower bound is negative as well and the conclusion still holds. Assume $\vartheta<q$, $\omega_0<1$, $\chi_1<K_0$, and that the four brackets of the lower side are positive at $K=K_0$ after $\bar\omega$ is replaced by $\bar\omega_0+\frac{145}{28}\cdot\frac{\nu_0}{K_0}$. Then for every integer $K\ge K_0$,
 
 $$
 a^-K-b^-\le P_K\le a^+K+b^+ ,
@@ -612,45 +612,105 @@ $$
 a^->1.23451,\qquad b^-<32.6,\qquad a^+<1.23459,\qquad b^+<56.6 .
 $$
 
-So the two lines stated at the beginning hold for $K\ge512$.
+So $\frac{2469}{2000}K-33<P_K<\frac{6173}{5000}K+57$ for $K\ge512$.
 
-*Back to $L$.* Upper side: the primes in $S$ are below $2^{L+1}$, so $\sigma_1(n)/n<P_{L+1}\cdot L/(L-1)$. Write $a=\frac{6173}{5000}$. For $L\ge511$,
+*Ratios.* These two lines only cover $K\ge512$. Applying the same dyadic estimates to a stretch of primes compares any two values of $K$. Let $K'>K\ge2$, and write $\delta_*=\frac{145}{28}$ and $T_{K,K'}=\sum_{2^K\le p<2^{K'}}1/(p-1)$. The primes of the block $[2^k,2^{k+1})$ satisfy $k\le w(p)\le k+1$, so $\frac1{k+1}\cdot\frac{w(p)}{p-1}\le\frac1{p-1}\le\frac1k\cdot\frac{w(p)}{p-1}$. Summing block by block,
 
 $$
-\frac{\sigma_1(n)}n<\bigl(a(L+1)+57\bigr)\frac L{L-1}=aL+2a+57+\frac{2a+57}{L-1}<aL+60 .
+\sum_{k=K}^{K'-1}\frac{\mu_k-\mu_{k-1}}{k+1}\le T_{K,K'}\le\sum_{k=K}^{K'-1}\frac{\mu_k-\mu_{k-1}}{k}.
 $$
 
-For $L\le510$ we have $\frac54L+11\le aL+60$. Lower side: let $K\ge6$ and take $n_K=\prod_{p<2^K}p^{a_p}$ with $p^{a_p}<2^{2K}\le p^{a_p+1}$. Apart from $2$, the primes below $2^K$ are odd, so $\pi_K\le2^{K-1}$ and
+Sum by parts in $k$. In both outer sums the coefficients of $\mu_k$ for $k\ge K$ are positive and the coefficient of $\mu_{K-1}$ is negative; replace each by the bound of the prime-sum step on the appropriate side. After recombining, only the difference $\delta_K$ of the two bounds of $\mu_{K-1}$ remains:
+
+$$
+H_{K'}-H_K-\frac{\delta_K}{K+1}<T_{K,K'}<\Bigl(1+\frac1q\Bigr)\bigl(H_{K'-1}-H_{K-1}\bigr)+\frac{\delta_K}K .
+$$
+
+$T_{K,K'}$ does not depend on $j$, and $j$ can be arbitrarily large, so
+
+$$
+H_{K'}-H_K-\frac{\delta_*}{K+1}\le T_{K,K'}\le H_{K'-1}-H_{K-1}+\frac{\delta_*}K .
+$$
+
+Now $P_{K'}/P_K=\prod_{2^K\le p<2^{K'}}\bigl(1+\frac1{p-1}\bigr)$. The two inequalities of the step on product and sum hold for any finite family of non-negative rationals; apply them to these numbers $1/(p-1)$, and let $\pi$ be how many there are. Upper side: let $K\ge6$, so that $\delta_*/K<1$. By (i),
+
+$$
+\frac{P_{K'}}{P_K}\le E_\pi\bigl(T_{K,K'}\bigr)\le E_\pi\Bigl(\frac{\delta_*}K\Bigr)\prod_{k=K}^{K'-1}E_\pi\Bigl(\frac1k\Bigr)\le\frac1{1-\delta_*/K}\prod_{k=K}^{K'-1}\frac k{k-1}=\frac{K'-1}{K-1}\cdot\frac1{1-\delta_*/K}.
+$$
+
+Lower side: $1/(p-1)^2<\frac1{p-2}-\frac1{p-1}$, so the sum of $1/(p-1)^2$ over this stretch is below $1/(2^K-2)$, and half of it is at most $2^{-K}$. Write $G=H_{K'}-H_K$, $M=K'-K$ and $\delta'=\delta_*/(K+1)$. Expanding $\prod_{k=K+1}^{K'}\bigl(1+\frac1k\bigr)=\frac{K'+1}{K+1}$ and comparing term by term gives $E_M(G)\ge\frac{K'+1}{K+1}$. If $G\ge\delta'$, then by (i) $E_M(G)\le E_M(G-\delta')\,E_M(\delta')\le E_M(G-\delta')/(1-\delta')$, so
+
+$$
+\frac{P_{K'}}{P_K}\ge\bigl(1-2^{-K}\bigr)E_M\bigl(T_{K,K'}\bigr)\ge\bigl(1-2^{-K}\bigr)E_M(G-\delta')\ge\bigl(1-2^{-K}\bigr)(1-\delta')\,\frac{K'+1}{K+1}.
+$$
+
+If $G<\delta'$, then $\frac{K'+1}{K+1}\le E_M(G)\le\frac1{1-G}<\frac1{1-\delta'}$, the right-hand side above is below $1$, and the inequality holds all the same. Therefore, for $K'>K\ge6$,
+
+$$
+\frac{K'+1}{K+1}\Bigl(1-\frac{\delta_*}{K+1}\Bigr)\bigl(1-2^{-K}\bigr)\le\frac{P_{K'}}{P_K}\le\frac{K'-1}{K-1}\cdot\frac1{1-\delta_*/K}.
+$$
+
+*Transfer to every $K$.* Let $K_0$, $a^\pm$ and $b^\pm$ satisfy the conclusion of the uniformity step. Fix $K\ge6$ and take $K'>\max(K,K_0)$. The upper side of the ratio gives $P_K\ge\frac{a^-K'-b^-}{K'-1}\,(K-1)\bigl(1-\frac{\delta_*}K\bigr)$, and the lower side gives $P_K\le\frac{a^+K'+b^+}{K'+1}\,\Theta_K$, where
+
+$$
+\Theta_K=\frac{(K+1)^2}{(K+1-\delta_*)\bigl(1-2^{-K}\bigr)},\qquad\Theta_K-K=\frac1{1-2^{-K}}\Bigl(1+\delta_*+\frac{\delta_*^2}{K+1-\delta_*}+\frac K{2^K}\Bigr).
+$$
+
+Since $K'$ can be arbitrarily large, the two fractions come arbitrarily close to $a^-$ and $a^+$. Hence for every $K\ge6$,
+
+$$
+a^-(K-1)\Bigl(1-\frac{\delta_*}K\Bigr)\le P_K\le a^+\Theta_K ,
+$$
+
+and $b^\pm$ no longer appear. The left-hand side exceeds $a^-(K-1-\delta_*)$, and $1+\delta_*=\frac{173}{28}$. Take $a^->\frac{2469}{2000}$ and $a^+<\frac{6173}{5000}$ from the numbers step. For $K\ge7$ we get $P_K>\frac{2469}{2000}\bigl(K-\frac{173}{28}\bigr)>\frac{2469}{2000}K-8$, and for $K\le6$ we have $\frac{2469}{2000}K-8<0$. The difference $\Theta_K-K$ decreases in $K$, and $\frac{6173}{5000}(\Theta_K-K)<9$ at $K=29$, so $P_K<\frac{6173}{5000}K+9$ for $K\ge29$. For $16\le K\le28$ it was shown above that $P_K<\frac54K+8$, which does not exceed $\frac{6173}{5000}K+9$; for $K\le15$ compute directly. The two lines stated at the beginning therefore hold for every $K\ge1$.
+
+*Back to $L$.* Upper side: the primes in $S$ are below $2^{L+1}$, so $\sigma_1(n)/n<P_{L+1}\cdot L/(L-1)$. Write $a=\frac{6173}{5000}$. For $L\ge23$,
+
+$$
+\frac{\sigma_1(n)}n<\bigl(a(L+1)+9\bigr)\frac L{L-1}=aL+2a+9+\frac{2a+9}{L-1}<aL+12 .
+$$
+
+For $L\le22$ we have $\frac54L+11\le aL+12$. Lower side: let $K\ge6$ and take $n_K=\prod_{p<2^K}p^{a_p}$ with $p^{a_p}<2^{2K}\le p^{a_p+1}$. Apart from $2$, the primes below $2^K$ are odd, so $\pi_K\le2^{K-1}$ and
 
 $$
 \frac{\sigma_1(n_K)}{n_K}=\prod_{p<2^K}\frac p{p-1}\Bigl(1-\frac1{p^{a_p+1}}\Bigr)\ge P_K\bigl(1-\pi_K2^{-2K}\bigr)\ge P_K\bigl(1-2^{-K-1}\bigr).
 $$
 
-The size step gives $n_K<2^{2Ks_K}$ and $2Ks_K\le2K\cdot\frac{2^{K+1}}{K-3}\le2^{K+3}$, so $c(c(n_K))\le K+2$. Let $L\ge514$ and $K=L-2$. As in the step passing to $L$, multiplying by a power of $2$ if necessary gives an $n$ with $c(c(n))=L$ and
+The size step gives $n_K<2^{2Ks_K}$ and $2Ks_K\le2K\cdot\frac{2^{K+1}}{K-3}\le2^{K+3}$, so $c(c(n_K))\le K+2$. Let $L\ge10$ and $K=L-2$. As in the step passing to $L$, multiplying by a power of $2$ if necessary gives an $n$ with $c(c(n))=L$. By the upper line, $P_{L-2}<2L$, so
 
 $$
-\frac{\sigma_1(n)}n\ge P_{L-2}\bigl(1-2^{-L+1}\bigr)>\frac{2469}{2000}(L-2)-33-\frac{2L}{2^{L-1}}>\frac{2469}{2000}L-36 .
+\frac{\sigma_1(n)}n\ge P_{L-2}\bigl(1-2^{-L+1}\bigr)>\frac{2469}{2000}(L-2)-8-\frac{2L}{2^{L-1}}>\frac{2469}{2000}L-11 .
 $$
 
-For $L\le513$ we have $\frac65L-18\ge\frac{2469}{2000}L-36$.
+For $L\le9$ we have $\frac{2469}{2000}L-11<1$, and $n=2^{2^L}$ satisfies $c(c(n))=L$.
 
-`CERT` Part 6 of the verification program checks: the inequalities and coefficients of (i), (ii) and (iii) on small exact cases; that the sum of squares is below $12$; the two bounds for $\mu_k$ for $q=2,4$ and $k\le9$; for $q=2,4$, $K=3,5,8$ and $\vartheta=1,\frac52$, every inequality from the splitting of the product to the lower side on actual primes, the final bounds of the upper-side and lower-side steps being checked for the parameters that meet their conditions; the four numbers above; that for seven values $K\ge512$ the bounds at the end of the upper-side and lower-side steps lie between the two lines given by the closed forms; that with $\vartheta$ and $K_0$ replaced by $2$ and $16$ the closed forms give two lines close to $1.1291K-9.44$ and $1.3499K+28.32$, and that for $16\le K\le22$ the value of $P_K$ computed from the actual primes below $2^{22}$ lies between them, for instance $P_{22}\approx27.161$; the inequalities of the step back to $L$, and the integers $n_K$ for $6\le K\le9$.
+`CERT` Part 6 of the verification program checks: the inequalities and coefficients of (i), (ii) and (iii) on small exact cases; that the sum of squares is below $12$; the two bounds for $\mu_k$ for $q=2,4$ and $k\le9$; for $q=2,4$, $K=3,5,8$ and $\vartheta=\frac34,1,\frac52$, the inequalities of each step from the splitting of the product to the lower side on actual primes, where the lower side of $Z$ takes the primes up to $2^{11}$, the three inequalities of the upper side are taken at $n=K$, and the final bounds of the two steps are checked for the parameters that meet their conditions; the six numbers of the numbers step; that for seven values $K\ge512$ the bounds at the end of the upper-side and lower-side steps lie between the two lines given by the closed forms; that with $\vartheta$ and $K_0$ replaced by $2$ and $16$ the closed forms give two lines close to $1.1291K-9.44$ and $1.3499K+28.32$, and that for $16\le K\le22$ the value of $P_K$ computed from the actual primes below $2^{22}$ lies between them, for instance $P_{22}\approx27.161$. Part 7 checks: on the actual primes below $2^{22}$, the two conclusions of the ratio step about $T_{K,K'}$ and $P_{K'}/P_K$; for $q=2,4$ and the primes below $2^{10}$, every intermediate inequality of that step; that the values $P_K$ computed for $K\le22$ satisfy the two bounds of the transfer step and the two lines stated at the beginning, together with the two comparisons used there at $K=29$ and for $16\le K\le28$; the inequalities of the step back to $L$, and the integers $n_K$ for $6\le K\le9$; and the numerical comparisons behind the statements below on the rate of convergence and on the admissible slopes.
 
-**Hand derivation (`ARGUED`) with exact recomputation (`CERT`).** These steps hold for every choice of the parameters, so the slopes of the two lines can be brought arbitrarily close. For every integer $j\ge8$ take $q=K_0=2^j$ and $\vartheta=j$. The sums $E_M(H_q)$ are non-decreasing in $M$, and beyond $M>2H_q$ every term is at most half of the previous one, so $\Gamma^\pm$ can be chosen with $\Gamma^+/\Gamma^-\le\bigl(1+\frac1q\bigr)\bigl(1+\frac1{100(q+1)}\bigr)$. Write $a_j^\pm$ and $b_j^\pm$ for the resulting four numbers. Then
+**Hand derivation (`ARGUED`) with exact recomputation (`CERT`).** These steps hold for every choice of the parameters, so the slopes of the two lines can be brought arbitrarily close without any growth of the additive constants. For every integer $j\ge8$ take $q=K_0=2^j$ and $\vartheta=j$. The sums $E_M(H_q)$ are non-decreasing in $M$, and beyond $M>2H_q$ every term is at most half of the previous one, so $\Gamma^\pm$ can be chosen with $\Gamma^+/\Gamma^-\le\bigl(1+\frac1q\bigr)\bigl(1+\frac1{100(q+1)}\bigr)$. Write $a_j^\pm$ for the two resulting slopes. Then for every integer $K\ge6$,
 
 $$
-a_j^-K-8j<P_K<a_j^+K+8j\quad(K\ge2^j),\qquad a_j^+-a_j^-<\frac{2j+6}{2^j}.
+a_j^-(K-1)\Bigl(1-\frac{\delta_*}K\Bigr)\le P_K\le a_j^+\Theta_K,\qquad a_j^+-a_j^-<\frac{2j+6}{2^j}.
 $$
 
-The derivation estimates the factors of the closed forms one by one. Since $h_j>\frac12$, we have $h_j/\lambda_j\le1/(1-\frac1q)$. For $j\ge8$ we have $j/q\le\frac1{32}$ and $j^2/q\le\frac14$. With $s=\lceil q/j\rceil$, the inequality $(1+\frac1s)^s\ge2$ gives $(1+\frac jq)^q\ge(1+\frac1s)^{j(s-1)}\ge2^j(1+\frac jq)^{-j}\ge\frac34\,2^j$, so $\nu_0\le\frac4{3q}$, $\omega_0\le\frac{11}{8jq}$ and $\bar\omega_0\le\frac1{5q}$. Therefore
+The first statement is the transfer step, which only needs the conditions of the uniformity step; the second estimates the factors of the closed forms one by one. Since $h_j>\frac12$, we have $h_j/\lambda_j\le1/(1-\frac1q)$. For $j\ge8$ we have $j/q\le\frac1{32}$ and $j^2/q\le\frac14$. With $s=\lceil q/j\rceil$, the inequalities $(1+\frac1s)^s\ge2$ and $(1+\frac jq)^{-j}\ge1-\frac{j^2}q$ give $(1+\frac jq)^q\ge(1+\frac1s)^{j(s-1)}\ge2^j(1+\frac jq)^{-j}\ge\frac34\,2^j$, so $\nu_0\le\frac4{3q}$, $\omega_0\le\frac{11}{8jq}$ and $\bar\omega_0\le\frac1{5q}$. The conditions therefore hold: $\vartheta<q$, $\omega_0<1$, $\chi_1\le\frac{117}{28}\cdot\frac{32}{31}\,j<2^j$, and each of the four brackets exceeds $\frac12$ at $K=K_0$. Moreover
 
 $$
 \frac{a_j^+}{a_j^-}=\frac{\Gamma^+}{\Gamma^-}\cdot\frac{h_j}{\lambda_j}\cdot\frac{1+1/q}{(1-\omega_0)(1-j/q)(1-\bar\omega_0)}\le1+\frac{1.04\,j+3.6}{q}.
 $$
 
-It was shown above that $P_K<\frac54K+8$ for $K\ge16$, so $a_j^-\le\frac54$ and $a_j^+-a_j^-\le\frac54\cdot\frac{1.04j+3.6}q$. The additive constants are estimated term by term in the same way: $E_M(H_n)/n$ is non-increasing in $n$, and its value at $n=256$ gives $\Gamma^+<1.79$; $h_j\le h_8<0.6942$; $g_j<g_8+\frac1{64}+\frac1{256}<0.59$; $\chi_2<5j$. This gives $b_j^+<7.7j$ and $b_j^-<4j$. For $8\le j\le16$ the verification program computes the four numbers directly and checks both conclusions; for instance $a_{16}^->1.2345$ and $a_{16}^+<1.2349$.
+Here $1/(1-j/q)\le1+\frac{32}{31}\cdot\frac jq$; the remaining factors together are at most $(1+x)^2\bigl(1+\frac x{100}\bigr)/\bigl((1-x)(1-\frac{11}{64}x)(1-\frac x5)\bigr)$ with $x=\frac1q$, and for $0\le x\le\frac1{256}$ this rational function is at most $1+3.41x$. It was shown above that $P_K<\frac54K+8$ for $K\ge16$, so $a_j^-\le\frac54$, $a_j^+-a_j^-\le\frac54\cdot\frac{1.04j+3.6}q$ and $a_j^+<\frac{67}{50}$. Hence $a_j^-K-8<P_K<a_j^+K+10$ for $K\ge29$: the slopes come arbitrarily close, and the additive constants do not depend on $j$. For $8\le j\le16$ the verification program computes the two slopes directly and checks the conditions and the second statement; for instance $a_{16}^->1.2345$ and $a_{16}^+<1.2349$.
 
-Hence $\lvert P_K/K-P_{K'}/K'\rvert<(18j+6)/2^j$ for $K,K'\ge2^j$: the rational sequence $P_K/K$ converges with an explicit rational error, and no real number is needed. The step back to $L$ applies to every $j$ as well: for $L\ge2^j+2$, every $n$ with $c(c(n))=L$ satisfies $\sigma_1(n)/n<\bigl(a_j^+(L+1)+8j\bigr)\frac L{L-1}$, and some such $n$ satisfies $\sigma_1(n)/n>a_j^-(L-2)-8j-1$. So in a bound $\sigma_1(n)/n\le aL+b$ valid for all $n\ge16$, every admissible multiplicative constant $a$ is at least $a_j^-$, while $a=a_j^+$ is admissible, for every $j\ge8$. Classical analysis identifies the infimum of the admissible constants as $e^\gamma\log2$ (Mertens' third theorem; literature result, not formalized in this book). In this family the additive constants grow with $j$; how small the additive constant can be made for a fixed slope is not addressed by the rational proofs above.
+The ratio step also gives the rate of convergence. For $K'>K\ge7$ it places $\frac{P_{K'}/K'}{P_K/K}$ between $\frac K{K+1}\bigl(1-\frac{\delta_*}{K+1}\bigr)\bigl(1-2^{-K}\bigr)$ and $\frac K{K-1}\cdot\frac1{1-\delta_*/K}$, and both differ from $1$ by less than $\frac{173}{28K-173}$. Hence
+
+$$
+\Bigl\lvert\frac{P_{K'}}{K'}-\frac{P_K}K\Bigr\rvert<\frac{P_K}K\cdot\frac{173}{28K-173}\qquad(K'>K\ge7),
+$$
+
+and the right-hand side is below $10/K$ for $K\ge50$: the rational sequence $P_K/K$ converges with an explicit rational error, and no real number is needed.
+
+This determines the admissible slopes completely. For a rational number $a$ the following three statements are equivalent: (A) there is a rational $b$ such that $\sigma_1(n)/n\le aL+b$ for all $n\ge16$; (B) $P_K\le a\,\Theta_K$ for every integer $K\ge6$; (C) $\sigma_1(n)/n<aL+12$ for all $n\ge16$. Clearly (C) implies (A). Suppose (B) fails at some $K$, and put $a'=P_K/\Theta_K>a$. The lower side of the ratio gives $P_{K'}\ge a'(K'+1)$ for $K'>K$, so the construction of the step back to $L$ yields, for every $L\ge K+3$, an $n$ with $c(c(n))=L$ and $\sigma_1(n)/n\ge a'(L-1)\bigl(1-2^{-L+1}\bigr)\ge a'(L-2)$; since $a'>a$, every $b$ is exceeded and (A) fails. Suppose (B) holds. For $K\ge7$ we have $a\,\Theta_K\ge P_K>\frac{2469}{2000}\bigl(K-\frac{173}{28}\bigr)$, and $\bigl(K-\frac{173}{28}\bigr)/\Theta_K$ comes arbitrarily close to $1$, so $a\ge\frac{2469}{2000}$. If $a\ge\frac54$, then (C) follows from $\frac54L+11$. If $a<\frac54$, use $\sigma_1(n)/n<P_{L+1}\cdot\frac L{L-1}\le a\,\Theta_{L+1}\frac L{L-1}<aL+12$ for $L\ge40$ and $\frac54L+11\le aL+12$ for $L\le39$.
+
+So the admissible slopes are exactly the rationals that are at least every $P_K/\Theta_K$: $\frac{6173}{5000}$ and every $a_j^+$ are admissible, no number below some $a_j^-$ is, and an admissible slope always works with the additive constant $12$. Classical analysis identifies the supremum of these lower bounds as $e^\gamma\log2$ (Mertens' third theorem; literature result, not formalized in this book). All additive constants above scale with $\delta_*=\frac{145}{28}$, the difference between the upper and lower bounds of $\mu_k$; the margins that the verification program finds on the primes below $2^{22}$ show that, for $K<K'\le22$, the conclusion of the ratio step about $T_{K,K'}$ still holds with $\delta_*$ replaced by $\frac3{10}$. Narrowing this difference, and whether $K\,\lvert P_{K'}/K'-P_K/K\rvert$ tends to zero as $K$ grows, are not addressed by the rational proofs above; in classical analysis the latter follows from the prime number theorem (literature result, not formalized in this book).
 
 ## C.13.5 The primorial ruler {#ou-primorial-ruler}
 
