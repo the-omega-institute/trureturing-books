@@ -16134,6 +16134,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/HurwitzClosedTransferTraces.closed_transfer_traces": {
+      "module": "D5/S3/Geometry/UnitQuaternions/HurwitzClosedTransferTraces",
+      "name": "D5.S3.Geometry.UnitQuaternions.HurwitzClosedTransferTraces.closed_transfer_traces",
+      "kind": "theorem",
+      "statement_id": "sha256:fec85eca2353abe4e0cc9242b38c5c43e869f6ad70d4fd8664be9680e275be27",
+      "line": 208,
+      "signature": "theorem closed_transfer_traces : ClosedTraceLaw closedTrace",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/HurwitzClosedTransferTraces.scaled_transfer_multiplicities": {
+      "module": "D5/S3/Geometry/UnitQuaternions/HurwitzClosedTransferTraces",
+      "name": "D5.S3.Geometry.UnitQuaternions.HurwitzClosedTransferTraces.scaled_transfer_multiplicities",
+      "kind": "theorem",
+      "statement_id": "sha256:fec85eca2353abe4e0cc9242b38c5c43e869f6ad70d4fd8664be9680e275be27",
+      "line": 237,
+      "signature": "theorem scaled_transfer_multiplicities : MultiplicityLaw scaledEigenvalueMultiplicity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment.native_coincidence_iff": {
       "module": "D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment",
       "name": "D5.S3.Geometry.UnitQuaternions.HurwitzEndpointMoment.native_coincidence_iff",
@@ -16141,6 +16167,45 @@
       "statement_id": "sha256:543186071db0cc0eef579cbd4969a4847cf4e44ff72fca5e2b0079c21d4973b2",
       "line": 155,
       "signature": "theorem native_coincidence_iff (length : Option ℕ) (a : ℝ) (ha : 0<a) (hb : a<Real.pi/4) : coincides length (Real.tan a) ↔ a=Real.pi/8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/HurwitzTransferKernel.certify_transfer": {
+      "module": "D5/S3/Geometry/UnitQuaternions/HurwitzTransferKernel",
+      "name": "D5.S3.Geometry.UnitQuaternions.HurwitzTransferKernel.certify_transfer",
+      "kind": "theorem",
+      "statement_id": "sha256:0f963ee3263a760970f6861a727111984fa9588245903e0b27adcaf48cb75cf0",
+      "line": 390,
+      "signature": "theorem certify_transfer {n : ℕ} (B : Matrix (Fin n) (Fin n) ℚ) (t₁ t₂ : ℤ) (C D : Matrix (Fin n) (Fin n) ℤ) (h : TransferChecks B t₁ t₂ C D) : TransferLaw B t₁ t₂",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/HurwitzTransferKernel.endpoint_certificate": {
+      "module": "D5/S3/Geometry/UnitQuaternions/HurwitzTransferKernel",
+      "name": "D5.S3.Geometry.UnitQuaternions.HurwitzTransferKernel.endpoint_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:0f963ee3263a760970f6861a727111984fa9588245903e0b27adcaf48cb75cf0",
+      "line": 461,
+      "signature": "theorem endpoint_certificate : TransferLaw endpointScaled 24 288",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/HurwitzTransferKernel.tangent_certificate": {
+      "module": "D5/S3/Geometry/UnitQuaternions/HurwitzTransferKernel",
+      "name": "D5.S3.Geometry.UnitQuaternions.HurwitzTransferKernel.tangent_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:0f963ee3263a760970f6861a727111984fa9588245903e0b27adcaf48cb75cf0",
+      "line": 465,
+      "signature": "theorem tangent_certificate : TransferLaw tangentScaled 144 1728",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -25904,6 +25969,14 @@
       "statement_id": "sha256:db9e9bb4430d3e35135dc296dee377f026345059326d011ef77987478f8eeea8",
       "line": 32,
       "signature": "theorem environment_marginal_channel {d e : Nat} (record : Fin d -> Fin e -> ℂ) (rho : Matrix (Fin d) (Fin d) ℂ) : let recording : Matrix (Fin d × Fin e) (Fin d) ℂ"
+    },
+    "D5/S3/Quantum/Decoherence/LabelResetSupport.pure_marginal_factors": {
+      "module": "D5/S3/Quantum/Decoherence/LabelResetSupport",
+      "name": "LabelResetBandwidth.pure_marginal_factors",
+      "kind": "theorem",
+      "statement_id": "sha256:ae35e6ed97b8c5808fd7d986c30729825be35e0fe9497de55f574347391e753f",
+      "line": 232,
+      "signature": "theorem pure_marginal_factors (w : X → ℂ) (hw : star w ⬝ᵥ w = 1) {A : Matrix (X × D) (X × D) ℂ} (hA : A.PosSemidef) (hwA : partialTraceRight A = pure w) : A = pure w ⊗ₖ partialTraceLeft A"
     },
     "D5/S3/Quantum/Decoherence/NonselectiveMarginalization.nonselective_recording_marginal": {
       "module": "D5/S3/Quantum/Decoherence/NonselectiveMarginalization",

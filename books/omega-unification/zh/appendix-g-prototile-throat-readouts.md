@@ -517,9 +517,51 @@ $$
 
 <a id="mirror-arc-qomega-closed-transport-spectrum"></a>
 
-**走回同一点时，随身携带的标架平均转了多少？** `MODEL` 从十二条射影赫尔维茨射线中等概率选一条出发，每拍独立等概率选 §38.18 的一枚双侧门。让 $P$ 累加终点概率，让 $K$ 沿带符号短弧作圆度规平行输运再平均切向量。在每条射线选取单位四元数代表 $x$，切空间用有向正交标架 $(x\mathbf i,x\mathbf j,x\mathbf k)$。改用 $-x$ 时，按对径微分 $-I$ 变换整个标架。 `CERT` 由门表得到的 $P$ 是 $12$ 阶实对称矩阵，特征值 $1,1/4,0$ 的重数依次为 $1,2,9$。$K$ 是 $36$ 阶实对称矩阵，特征值 $1/2,1/8,0$ 的重数依次为 $6,12,18$。在所选四元数标架下，$16P$ 与 $32K$ 均有整数矩阵表示。对 $B=16P$ 与 $B=32K$ 各有 $B^3-20B^2+64B=0$，二者的 $(\operatorname{Tr}B,\operatorname{Tr}B^2)$ 分别为 $(24,288),(144,1728)$。 `ARGUED` 在各射线分别更换正交标架会使 $K$ 作分块正交相似变换，因此三次恒等式与谱对任意这样的标架均成立。每条路径保持切向量长度，在所有射线上取平方和范数时，平均场每拍至多保留原范数的一半。六个左右旋转场达到该界。
+**走回同一点时，随身携带的标架平均转了多少？** `MODEL` 从十二条射影赫尔维茨射线中等概率选一条出发，每拍独立等概率选 §38.18 的一枚双侧门。让 $P$ 累加终点概率，让 $K$ 沿带符号短弧作圆度规平行输运再平均切向量。在每条射线选取单位四元数代表 $x$，切空间用有向正交标架 $(x\mathbf i,x\mathbf j,x\mathbf k)$。改用 $-x$ 时，按对径微分 $-I$ 变换整个标架。
 
-`ARGUED` 走 $n\ge1$ 拍，返回出发射线的概率是 $\operatorname{Tr}(P^n)/12=(1+2\,4^{-n})/12$。只取已经返回的路线，令 $R$ 为所携带三维标架的终点转动。按顺序乘上各边的输运再对闭路求和，得 $\mathbb E[\operatorname{tr}R\mid\text{返回}]=\operatorname{Tr}(K^n)/\operatorname{Tr}(P^n)=6\,2^{-n}$。由 $\operatorname{tr}R=1+2\cos\phi$，一拍、两拍、三拍闭路的平均转角余弦分别为 $1,1/4,-1/8$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404330825)
+::: {.theorem #thm-ou-hurwitz-transfer-checker title="整数表怎样校验有理矩阵" lean="D5/S3/Geometry/UnitQuaternions/HurwitzTransferKernel.certify_transfer"}
+设 $B$ 是有限阶有理方阵，$C,D$ 是同阶整数方阵。若 $B=C$ 逐项成立，$C^\mathsf{T}=C$、$C^2=D$、$DC=20D-64C$，且 $C,D$ 的迹分别为 $t_1,t_2$，则 $B$ 对称，$B^3=20B^2-64B$，且 $(\operatorname{Tr}B,\operatorname{Tr}B^2)=(t_1,t_2)$。
+:::
+
+::: proof
+把整数矩阵逐项嵌入有理数。有限行列乘积与对角和在嵌入下保持，因此可用 $C,D$ 分别代入 $B,B^2$。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-hurwitz-transfer-endpoint title="终点概率矩阵的三次恒等式" lean="D5/S3/Geometry/UnitQuaternions/HurwitzTransferKernel.endpoint_certificate"}
+十二条射线的终点矩阵 $B_P=16P$ 对称，满足 $B_P^3=20B_P^2-64B_P$，且 $(\operatorname{Tr} B_P,\operatorname{Tr} B_P^2)=(24,288)$。
+:::
+
+::: proof
+从每条起始射线枚举全部 $64$ 个门地址，按终点射线累计权重。把缩放后的权重及其平方填入整数表，应用上述校验。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-hurwitz-transfer-tangent title="切向输运矩阵的三次恒等式" lean="D5/S3/Geometry/UnitQuaternions/HurwitzTransferKernel.tangent_certificate"}
+十二条射线各取三个切向坐标，所得 $36$ 阶矩阵 $B_K=32K$ 对称，满足 $B_K^3=20B_K^2-64B_K$，且 $(\operatorname{Tr} B_K,\operatorname{Tr} B_K^2)=(144,1728)$。
+:::
+
+::: proof
+在每个门的带符号终点计算短弧输运，按代表的符号施加对径微分，再取目标标架的坐标。逐项求和与缩放给出 $B_K$ 的整数校验表。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-hurwitz-transfer-powers title="正步数的闭路迹" lean="D5/S3/Geometry/UnitQuaternions/HurwitzClosedTransferTraces.closed_transfer_traces"}
+对任意整数 $n\ge1$，记 $s_n=16^n+2\cdot4^n$。则 $\operatorname{Tr}(B_P^n)=s_n$，$\operatorname{Tr}(B_K^n)=6s_n$。因此 $\operatorname{Tr}(P^n)=1+2\cdot4^{-n}>0$，$\operatorname{Tr}(K^n)=6\cdot2^{-n}\operatorname{Tr}(P^n)$，故 $\operatorname{Tr}(K^n)/\operatorname{Tr}(P^n)=6\cdot2^{-n}$，且 $\operatorname{Tr}(P^n)/12=(1+2\cdot4^{-n})/12$。
+:::
+
+::: proof
+将三次恒等式乘以矩阵幂，再取迹。所得二阶递推和前两项的值确定全部正步数的迹。最后除去各自的缩放因子。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-hurwitz-transfer-spectra title="两个缩放矩阵的实谱重数" lean="D5/S3/Geometry/UnitQuaternions/HurwitzClosedTransferTraces.scaled_transfer_multiplicities"}
+按实特征值 $0,4,16$ 排列，$B_P$ 的重数为 $(9,2,1)$，$B_K$ 的重数为 $(18,12,6)$。
+:::
+
+::: proof
+对称性给出实正交对角化，三次多项式 $t(t-4)(t-16)$ 限定特征值。维数、迹与平方迹给出三个独立方程，分别解出两组重数。 完整证明由 Lean 内核检查。
+:::
+
+`ARGUED` 除去缩放因子，$P$ 的谱为 $1,1/4,0$，重数依次为 $1,2,9$。$K$ 的谱为 $1/2,1/8,0$，重数依次为 $6,12,18$。在各射线分别更换正交标架会使 $K$ 作分块正交相似变换，因此三次恒等式与谱对任意这样的标架均成立。每条路径保持切向量长度，在所有射线上取平方和范数时，平均场每拍至多保留原范数的一半。六个左右旋转场达到该界。
+
+`ARGUED` 矩阵乘法按顺序拼接路径。从等概率的起点出发，令 $E_n$ 表示第 $n$ 拍结束时回到起始射线，允许较早经过该处。则 $\Pr(E_n)=\operatorname{Tr}(P^n)/12$。令 $R$ 为这条闭路的标架转动，条件平均迹为 $\mathbb E[\operatorname{tr}R\mid E_n]=\operatorname{Tr}(K^n)/\operatorname{Tr}(P^n)=6\cdot2^{-n}$。由 $\operatorname{tr}R=1+2\cos\phi$，一拍、两拍、三拍闭路的平均转角余弦分别为 $1,1/4,-1/8$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404330825)
 
 <a id="mirror-arc-qomega-signed-tangent-blind"></a>
 
@@ -679,6 +721,35 @@ $$
 
 令 $D_n=\det(I-B^n)=\#E_1(\mathbb F_{2^n})$。由 $t_0=2,\ t_1=1,\ t_{n+2}=t_{n+1}-2t_n$ 得 $D_n=2^n+1-t_n$。若 $n\mid m$，矩阵几何级数给出 $D_n\mid D_m$。反过来看，$D_9=518$，$D_{12}=4144=8D_9$，但在同一代数闭包里，这两个有理点群的交集只有 $D_3=14$ 个点。素数 $37$ 同时出现在两个群阶中：模 $37$ 的 Frobenius 特征值 $9,29$ 的乘法阶分别为 $9,12$。这样，知道群阶能否整除，与知道两次观察共同保留哪些方向，给出的信息量不同。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7406374302)
 
+<a id="mirror-arc-qomega-six-observer-windows"></a>
+
+**只允许在部分时刻留存记忆，什么时候能读回全部 $64$ 条路线？** `MODEL` 在[六次等概率择面](#mirror-arc-qomega-two-face-spin)中，初态已知，终点必读。中途可在一圈完成后保存实际路线的精确切标架。这里记录经典标架，并假定记录动作不扰动后续输运。观测策略可以用拍号和此前记录选择下次读取时刻。它不能回读跳过的状态，也没有随路径变化的额外信号。另设一种理想读法，已知初始旋量和提升的符号约定，并在实际路线的每个所选时刻读出带号旋量。相邻两次记录 $g,h$ 决定间隔中的回路乘积 $hg^{-1}$。
+
+`ARGUED / CERT` 长度二的四个乘积互异，长度三却有 $xyx=yxy=(k-j)/\sqrt2$，连旋量符号也相同。设当前读取时刻为 $t$（已知初态计为 $t=0$），下次读取时刻为 $u$。若 $u-t\ge3$，就可在同一前缀后分别接 $xyx$ 与 $yxy$，再接相同字母直到此次读取。下次读数相同，之后取相同后缀，策略的全部读数和选择也相同。故保证逐词正确的每一分支上，两个读数间至多两圈。该条件也足够，标架与理想带号旋量都可逐段解码。在第 $2,4$ 圈各记一次，再读取第 $6$ 圈的终态，就能恢复全部单词；这是恰用两个中途窗口时唯一可行的时刻组合。若只在第 $a=1,2,3,4,5$ 圈记一次，分别有 $22,40,49,40,22$ 种完整标架记录对，带号旋量则有 $32,44,49,44,32$ 种记录对。每个词等概率，最优猜对整条路线的概率等于记录对数除以 $64$，两种读法只开一个窗均在第 $3$ 圈取得 $49/64$。若把每次读数缩减成初始方向 $[i]$ 的坐标射线，则从任何一条坐标射线开始，$XX$ 和 $YY$ 都将其送回同一条无向坐标射线。把这两个块接在同一前缀后，自适应策略也必须逐圈读取。每条轴在 $X,Y$ 下的下一条轴都不同，逐圈读取也确实足够。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7406838093)
+
+<a id="mirror-arc-qomega-operational-unit-budget"></a>
+
+**有理单位圆预算能用同一装置的两种读数检验吗？** `MODEL / ARGUED` 在[六拍相干出口](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-coherent-word-recombination)保留终点标架指针，并给两种旋量附加纯标记 $(1,0),(s,d)$，其中 $s,d\ge0,\ s^2+d^2=1$。第一种实验相干制备路径，留下标记，出口概率为 $P_{\rm port}=(78-17s)/1024$。第二种实验发送一个等概率隐藏词，读取同一标架和标记。两个纯标记的密度之差有特征值 $\pm d$，迹距离为 $d$。完整词的最优恢复率因而为 $P_{\rm word}=(12+9d)/64$。直接可检验的关系是
+
+$$
+\left(\frac{78-1024P_{\rm port}}{17}\right)^2+
+\left(\frac{64P_{\rm word}-12}{9}\right)^2=1.
+$$
+
+取 $\nu\in\mathbb Q\cap[0,1]$，将[赤道时空预算](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget)的两个有理坐标标定为此装置的重叠度和可分辨度，即 $s=(1-\nu^2)/(1+\nu^2),\ d=2\nu/(1+\nu^2)$。$\nu=1/2$ 时，两个概率精确为 $339/5120$ 和 $3/10$。扫描相对相位 $\theta$ 时，出口率为 $(78-17s\cos\theta)/1024$。条纹可见度 $(P_{\max}-P_{\min})/(P_{\max}+P_{\min})=17s/78$，除以仪器因子 $17/78$ 即恢复 $s$。这里 $s$ 是由复合端口读回的标记重叠度，$d$ 是标记的可分辨度。对全部条件标记都可读的纯态装置，上式取等；若另有不可读的标记自由度，丢弃它们会使可分辨度至多维持原值，左边可降到 $1$ 以下。若要再把 $s$ 读作钟的固有时速率，需要指定钟与标记之间的耦合。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7406948511)
+
+<a id="mirror-arc-qomega-rectangular-proper-clock"></a>
+
+**若把单位预算的第一项同时当作钟速和相干重叠，需要怎样的钟？** `MODEL / ARGUED` 在[两种可校准的读数](#mirror-arc-qomega-operational-unit-budget)中写 $s=(1-\nu^2)/(1+\nu^2)$。另设轴上钟在实验室时段 $T$ 内积累固有时 $T$，被比较的钟积累 $Ts$，钟差为 $\delta=T(1-s)$。固定能隙 $\hbar\omega$ 的平衡双能级钟给出重叠模 $|\cos(\omega\delta/2)|$。近零钟差时损失为二次，而目标 $1-s=\delta/T$ 为一次。一般地，固定频率分布若有有限方差 $\sigma^2$，重叠模为 $1-\sigma^2\delta^2/2+o(\delta^2)$。
+
+在周长 $2T$ 的圆上用宽度 $T$ 的归一化矩形记忆窗，平移 $0\le\delta\le T$ 就给出重叠 $1-\delta/T$。单个有理参数也有有限版本。这里选取[归一化二分时钟尺度](#mirror-arc-qomega-scale-resolved-clock)校准无量纲展度 $\nu=2^{-L}$。第 $L=3$ 层给出 $\nu=1/8$，对应重复时差 $\delta=2T/65$，在 $130$ 个格点的环上给连续 $65$ 个格点等振幅，每次移动两格。相邻窗重叠为 $63/65$，正是所需的 $s$。连续应用这个钟差会走遍 $65$ 个偶平移窗，它们线性无关。事实上，第 $2j$ 格起始的未归一化窗作循环一阶差分，得到 $\delta_{2j}-\delta_{2j+65}$；每个正项各占一个独有的偶格。因此重现全部这些带符号内积至少需要 $65$ 维。只比较初态和第一次平移时，两态在二维已能实现。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407053176)
+
+<a id="mirror-arc-qomega-clock-fidelity-compression"></a>
+
+**只保留两两保真度，六十五个时钟态能否装入六十四维？** `ARGUED` 对[移动两格的矩形钟](#mirror-arc-qomega-rectangular-proper-clock)，设原 Gram 矩阵为 $G_{ij}=g_{j-i}$，其中 $g_\ell=1-2\min(\ell,65-\ell)/65$，下标模 $65$。改变循环矩阵第一行中滞后 $1$ 的相位为 $\alpha$，滞后 $64$ 的相位为 $-\alpha$。所有保真度和对角元保持原值。$\alpha=0$ 时矩阵正定；$\alpha=\pi$ 时，行列 $0,1,3$ 的主子式为 $-904964/274625$。由最小特征值连续性，途中存在一个半正定且奇异的矩阵。它给出至多 $64$ 个复维度的单位态实现。循环平移保持内积，因而由同一幺正算子推进各态，第 $65$ 次回到原位。
+
+要检验遗漏的相位，可把任意候选循环 Gram 矩阵的第一行写成 $g_j e^{i\phi_j}$。若 $1\le j\le32$ 的三态组 $(0,1,j+1)$ 都有原来的正实巴格曼乘积，就有 $\phi_{j+1}=\phi_1+\phi_j\bmod2\pi$。由 $\phi_{33}=-\phi_{32}$ 得 $65\phi_1=0\bmod2\pi$。于是所有相位都可由逐态调整整体相位消去，秩必须为 $65$。这给出两类观察任务的具体界限：全套两两保真度已有较小复空间的实现，补测这 $32$ 个三态相位则可排除该压缩。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407137045)
+
 ## 对照黎曼零点的校准
 
 [已冻结的黎曼猜想定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)给出非平凡零点的临界线位置。下面的闭弧测量指定如何将这些零点用于滤波。
@@ -808,21 +879,7 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 **素数输入怎样改变一拍与两拍的返回率？** `MODEL` 沿用[一拍与两拍实验](#mirror-arc-qomega-native-second-cut)的固定双射 $b=\pi(a)$，各标签共享正实部旋量的相位约定。制备各卦概率 $p_a=(1+\lambda a_1)/8$ 的纯态，在同一受控门相干作用一次或两次后，把系统投影回其制备射线。写 $D=\sum p_a(a-b)$、$C=\sum p_a(a\times b)$。`ARGUED` 两次实验的返回概率之差为 $\Delta=P_1-P_2=-D\cdot C/4$。均匀时 $D=0$，故每种配对都有 $\Delta=\lambda(A+B\lambda)$。在两个端点 $\lambda=\pm1$，概率之差的绝对值至多为一，于是整个区间都有 $|\Delta|\le|\lambda|$。配对 $(x,y,z)\mapsto(-x,-z,y)$ 在每一点都取到上界，两种返回率分别是 $(1-\lambda)^2/4,(1+\lambda)^2/4$。由书中引用的[经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点在临界线上。固定素数 $p$，令 $\lambda=\lambda_p(T)=N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log p)$，其中零点按重数计，$N(T)>0$ 为所计零点数。由[固定频率兰道公式](appendix-c.md)，当 $T\to\infty$ 时带符号的平均值渐近于 $-(\log p)/(\sqrt p\log T)$，最优绝对差为其绝对值。`MODEL` 这里允许实数制备。`NUM` 前十万正纵坐标给出的最大差异在 $p=2$ 时约为 $0.058418$，在 $p=13$ 时约为 $0.084813$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403716103)
 
-<a id="mirror-arc-qomega-frame-prime-squares"></a>
-
-**素数一次项能看出闭路标架的转动吗？** 取[闭路平均](#mirror-arc-qomega-closed-transport-spectrum)中的 $t_k=\operatorname{Tr}K^k=6/2^k+12/8^k$、$r_k=\operatorname{Tr}P^k=1+2/4^k$。定义一个算术观测：在每个素数 $p$ 放同一局部因子 $\det(I-p^{-s}K)^{-1}$，在 $\Re s>1$ 将所有因子相乘得到 $F_K$，对终点算子同样定义 $F_P$。把三个方向与三次终点读数相较，素数幂 $p^k$ 的迹权差为 $d_k=t_k-3r_k=(6\,2^{-k}-3)r_k$。于是 $d_1=0$，$d_2=-27/16$，以后每项都严格为负。写 $\Delta\Psi(X)=\sum_{p^k\le X}d_k\log p$。第 15 章引用的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给[冻结的 Schoenfeld 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)提供参数 `hRH`。对实数 $y\ge5000$，该界给出 $|\psi(y)-y|\le(7/8)\sqrt y\log^2 y$。 `ARGUED` 定义 $\theta(y)=\sum_{p\le y}\log p$。在 $\psi(y)$ 中减去 $j\ge2$ 的素数幂，每个 $j$ 的和至多为 $y^{1/j}\log y$，指数个数至多为 $\log_2 y$，故 $\theta(y)=y+O(\sqrt y\log^2 y)$。取 $y=\sqrt X$，平方项是 $-(27/16)\theta(\sqrt X)$，其误差为 $O(X^{1/4}\log^2X)$。权重 $d_k$ 一致有界，用同一计数从 $k=3$ 起求和得尾项 $O(X^{1/3}\log^2X)$。于是 $\Delta\Psi(X)=-(27/16)\sqrt X+O(X^{1/3}\log^2X)$。 [第 15 章的两步引用](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47)
-
-这项消去还可直接在零点上检验。因 $t_1=9/2,\ t_2=27/16$，欧拉乘积的对数逐项给出
-
-$$F_K^{32}=\zeta(s)^{144}\zeta(2s)^{-45}E_K(s),\qquad (F_K/F_P^3)^{32}=\zeta(2s)^{-27}E_\Delta(s).$$
-
-余因子的对数均从 $p^{-3s}$ 起，系数有界，所以 $E_K,E_\Delta$ 在 $\Re s>1/3$ 全纯且无零点。由上述冻结定理，$\zeta(2s)$ 的非平凡零点实部为 $1/4$，故在 $\Re s>1/3$ 的所有有限值均非零。第一式中每个重数为 $m$ 的非实经典零点具有重数 $144m$，第二式中这些零点全部消去。因 $\zeta(1/2)\ne0$，$\zeta(2s)$ 在 $s=1/2$ 的一阶极点分别在 $F_K^{32}$ 与 $(F_K/F_P^3)^{32}$ 留下 $45$ 阶和 $27$ 阶实零点。给每个素数配置同一输运算子，是这项比较所选的定义。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404367955)
-
-<a id="mirror-arc-qomega-prime-cube-frame"></a>
-
-**能构造一个在素数与素数平方上都读零的标架观测吗？** 沿用上述门与素数幂的对应。令 $P,K,Q$ 分别输运端点质量、三维切向量、五维实对称无迹偏振张量，张量沿闭路按 $X\mapsto R X R^\top$ 变换。记 $h_k=\operatorname{Tr}Q^k-\operatorname{Tr}K^k-2\operatorname{Tr}P^k$。若一条闭路的标架转角为 $\phi$，三个表示的迹之差逐路便是 $(1+2\cos\phi+2\cos2\phi)-(1+2\cos\phi)-2=-4\sin^2\phi$。一拍或两拍返回时只能转零圈或半圈，因此 $h_1=h_2=0$。三拍已有四分之一圈，之后可在起点追加静止门，故所有 $k\ge3$ 都有 $h_k<0$。
-
-对三拍闭路，记 $z=\operatorname{tr}R$。此路的差为 $(z+1)(z-3)$。逐项累加[一门与双门的标架计数](#mirror-arc-qomega-full-frame)，反转直达门即闭合第三条边。固定起点的 $22528$ 个返回字按十二个起点与门权重乘 $12/64^3$，给出 $h_3=-157/192$。第 15 章引用的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给[冻结的 Schoenfeld 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)提供参数 `hRH`。对 $y\ge5000$，$|\psi(y)-y|\le(7/8)\sqrt y\log^2y$。 `ARGUED` 在 $\psi(y)$ 中减去 $j\ge2$ 的素数幂，它们合计为 $O(\sqrt y\log^2y)$，故 $\theta(y)=\sum_{p\le y}\log p=y+O(\sqrt y\log^2y)$。取 $y=X^{1/3}$，立方项 $h_3\theta(X^{1/3})$ 的误差为 $O(X^{1/6}\log^2X)$。各 $h_k$ 一致有界，逐指数用 $X^{1/k}\log X$ 估计从 $k=4$ 开始的尾和，得 $O(X^{1/4}\log^2 X)$。因此 $\sum_{p^k\le X}h_k\log p=-(157/192)X^{1/3}+O(X^{1/4}\log^2 X)$。系数的符号来自各闭路的几何量。 [第 15 章的两步引用](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47) [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404542689)
+- <a id="mirror-arc-qomega-frame-prime-squares"></a> [素数一次项能看出闭路标架的转动吗？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-frame-prime-squares) · [同一标架中的素数幂](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-frame-prime-squares) <details><summary>逐项链接</summary><a id="mirror-arc-qomega-prime-cube-frame"></a> [能构造一个在素数与素数平方上都读零的标架观测吗？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-prime-cube-frame)</details>
 
 <a id="mirror-arc-qomega-prime-route-cancellation"></a>
 
