@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "43038b96aafad893d9e6dc1ffe348c92fbc7acde",
-  "pinned_at": "2026-12-04T10:09:00Z",
+  "commit": "21bddd6c853ad9cfaa61ce6b4b30ec680ceeed09",
+  "pinned_at": "2026-12-04T11:39:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -644,7 +644,12 @@
       "kind": "theorem",
       "statement_id": "sha256:73452cca2519671f0aac9172804b037d4893debaea39150d42b302516ea39ac3",
       "line": 223,
-      "signature": "theorem three_gap_card_le_three (a : ℝ) (N : ℕ) : (gaps a N).toFinset.card ≤ 3"
+      "signature": "theorem three_gap_card_le_three (a : ℝ) (N : ℕ) : (gaps a N).toFinset.card ≤ 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Phase/ThreeGap/Main.three_gap_lengths_eq": {
       "module": "D5/S1/Phase/ThreeGap/Main",
@@ -652,7 +657,12 @@
       "kind": "theorem",
       "statement_id": "sha256:73452cca2519671f0aac9172804b037d4893debaea39150d42b302516ea39ac3",
       "line": 237,
-      "signature": "theorem three_gap_lengths_eq (a : ℝ) {N : ℕ} (h3 : (gaps a N).toFinset.card = 3) : (gaps a N).toFinset = ({etaPos a N, etaNeg a N, etaPos a N + etaNeg a N} : Finset ℝ)"
+      "signature": "theorem three_gap_lengths_eq (a : ℝ) {N : ℕ} (h3 : (gaps a N).toFinset.card = 3) : (gaps a N).toFinset = ({etaPos a N, etaNeg a N, etaPos a N + etaNeg a N} : Finset ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Recurrence/NormOneTraceAddition.trace_recurrence": {
       "module": "D5/S1/Recurrence/NormOneTraceAddition",
@@ -15294,6 +15304,19 @@
       "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
       "line": 679,
       "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization": {
+      "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
+      "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelity.characterization",
+      "kind": "theorem",
+      "statement_id": "sha256:50616cd44630b681df7720edb30ccae913d8e1b898106a7821d2dfae4f12267b",
+      "line": 301,
+      "signature": "theorem characterization : HalfFidelityLaw (quadraticProbe (ι",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
