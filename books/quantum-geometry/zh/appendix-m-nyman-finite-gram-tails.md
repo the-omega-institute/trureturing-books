@@ -713,3 +713,157 @@ $$
 幂基积分与直接有理求逆，以及分圆递归、二项倒数展开、插值、移位矩与无分数正 LDL 求解，精确匹配全部 $50$ 个分量矩、$211$ 个正质量、$44521$ 个核项及两个完整端点夹逼，求解残差均为零。这是同一工作者的两种大型算法；短证书也由同一工作者计算。另行独立评审核对解析推导、全部 $325$ 个 CRT 均值、原生秩与有限 Abel 边界项，共 $358$ 个小恒等式检查；没有独立重放大型矩、核枚举或数值端点。[推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7406)。
 
 结论只排除这一固定包络、中点和首截止的统一保证。它不下界实际误差，不排除全部候选、更大截止或更紧包络，也不推翻上节二十五函数的全截止证书。增长维数的 Nyman 稠密性仍需另外证明；这里不产生零点单重性、Hecke／Dedekind／Artin GRH 或独立 RH 证明。
+
+### 三次倒数修复：从首截止到无限尾部 {#sec-appm-nyman-k26-cubic-certificate}
+
+上述失败定位在固定的一阶包络与中点。只提高 $\Phi_{26}$ 的倒数精度，重新计算中点和全部质量，便可证明
+
+$$
+\mathcal F_M^{(3)}(e)<\frac{49991871}{50000000}=0.99983742<1
+\qquad(M\ge26,\ e\in\mathcal B_{26}^{(3)}).
+$$
+
+截止仍为整数；这是**手工推导，未在 Lean 中形式化**。下标或上标 $3$ 专指本小节的三次包络，不覆盖前述一阶输入。原生 $A_M,A,\mathsf J_M,Q,Z,B$ 不变，保留七阶 $\Phi_{25}$、六十三阶 $P_{23}$、三次 $\Phi_{20},\Phi_{21},\Phi_{22}$ 及其他倒数因子。写 $z=z_{26}$，定义
+
+$$
+\begin{aligned}
+h_{26,3}^-&=1+z+z^2+z^3,&h_{26,3}^+&=h_{26,3}^-+2z^4,\\
+\Phi_{26}h_{26,3}^-&=1-z^4,&
+\Phi_{26}h_{26,3}^+-1&=z^4(1-2z)\ge0,\\
+h_{26,3}^--h_{26}^-&=z^2+z^3,&
+h_{26}^+-h_{26,3}^+&=z^2(1+z)(1-2z)\ge0,\\
+H_{26,3}^{\pm}&=H_{25,7}^{\pm}h_{26,3}^{\pm},&
+H_{26,3}^-&\le1/S_{26}\le H_{26,3}^+.
+\end{aligned}
+$$
+
+因 $0\le z\le1/2$，这些残差同时证明倒数界与嵌套；嵌套本身不控制改变中点后的完整误差。以 $H_{26,3}^{\pm}$ 代入前述求积，明确写成
+
+$$
+\begin{aligned}
+L_3&=\tfrac12t(1+t+2t^2)G^-(t)H_{26,3}^-(t^4),&
+U_3&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{26,3}^+(t^4),\\
+D_3&=(U_3-L_3)/2,&m_3&=(U_3+L_3)/2,\\
+b_3&=\int_0^1 4t^3D_3(t)Q(t^4)\,dt,&
+\widehat q_3&=\int_0^1 4t^3m_3(t)Q(t^4)\,dt,\\
+\omega_{3,i}&=\int_0^1 4t^3D_3(t)\beta_i(t^4)\,dt,&b_3&=Z\omega_3.
+\end{aligned}
+$$
+
+倒数乘积次数变为 $2891,3102$，$D_3,m_3$ 次数均为 $12423$，全部 $50$ 个分量被积式次数至多 $13266$。保留完整 Jacobian $4t^3$，重算全部 $25$ 个中点坐标和 $211$ 个 Bernstein 质量；不沿用旧中点。定义
+
+$$
+\begin{aligned}
+\mathcal C_{26}^{(3)}&=\left\{\int_0^1 4t^3D_3(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{26}^{(3)}&=\{Z\eta:|\eta_i|\le\omega_{3,i}\},&
+q-\widehat q_3&\in\mathcal C_{26}^{(3)}\subseteq\mathcal B_{26}^{(3)},\qquad
+\pm b_3\in\mathcal C_{26}^{(3)}.
+\end{aligned}
+$$
+
+归属证明仍取 $(K(t^4)/S_{26}(t^4)-m_3)/D_3$，分母为零处取零。$D_3\ge0$、$D_3(0)=1/16$ 和内部 Bernstein 正性使全部新质量严格正。对 $y_M^{(3)}=\mathsf J_M\widehat q_3$，完成平方给出
+
+$$
+\begin{aligned}
+\mathcal F_M^{(3)}(e)&=(Ay_M^{(3)}-\widehat q_3-e)^{\top}
+ A^{-1}(Ay_M^{(3)}-\widehat q_3-e),\\
+\mathcal F_M^{(3)}(q-\widehat q_3)&=
+ \left\lVert T(e_1-Z_0y_M^{(3)})-w_*\right\rVert_2^2,&
+w_*&=T(e_1-Z_0A^{-1}q),\\
+e^{\top}Je&\le W_3(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{3,i}\omega_{3,j}
+ \quad(e\in\mathcal B_{26}^{(3)}).
+\end{aligned}
+$$
+
+首截止核不变，仍有 $50$ 个负有序项，最小值 $-629274360$；新的有理界为 $0.93181424<b_3^{\top}\mathsf J_{26}b_3<0.93181425$、$0.93181430<W_3(\mathsf J_{26})<0.93181431$。这仍只是锚能量。沿用 $N=4096$ 的完整逆序夹逼，重算端点得到
+
+$$
+\begin{aligned}
+0.99978444&<\mathcal F_{26}^{(3)}(-b_3)<0.99985690,\\
+0.83651707&<\mathcal F_{26}^{(3)}(b_3)<0.83673069.
+\end{aligned}
+$$
+
+两个端点成功仍不代替整盒证明。将[模数对的 CRT／Abel 论证](#sec-appm-nyman-k25-seventh-order-certificate)用于本节全部 $325$ 对，短周期至多 $650$，得到
+
+$$
+\begin{aligned}
+R_{8192}&=\frac{2624340467057}{37182145000},&
+R_{\mathrm{glob}}&=\frac{179589606389}{1859107250}<97,&
+U_\mu&=\frac{309370873937}{55870214400}<\frac{277}{50}.
+\end{aligned}
+$$
+
+这里 $R_N$ 使用相位 $N$ 的部分和，$R_{\mathrm{glob}}$ 使用循环移位不变的原始部分和极差；两者都保留有限 Abel 边界项，再令边界项趋零。它们给出相同形式的 Loewner 夹逼与相位统一尾界，无须枚举完整共同周期。
+
+**有限截止保留每个混合项。** 取 $N=8192$、$d_M=y_M^{(3)}-y_N^{(3)}$。前述完整展开适用于新的中点和质量：
+
+$$
+\begin{aligned}
+\mathcal F_M^{(3)}(e)&\le e^{\top}\mathsf J_Ne-2d_M^{\top}e
+ +d_M^{\top}A_Nd_M+(y_M^{(3)})^{\top}(A-A_N)y_M^{(3)}\\
+ &\le W_3(\mathsf J_N)+2\sum_i\omega_{3,i}|(Z^{\top}d_M)_i|
+ +d_M^{\top}A_Nd_M\\
+ &\qquad+\frac{(y_M^{(3)})^{\top}\mu y_M^{(3)}}N
+ +\frac{R_N\lVert y_M^{(3)}\rVert^2}{N(N+1)}.
+\end{aligned}
+$$
+
+逐一精确计算 $26\le M\le511$ 的全部 $486$ 个有理预算，唯一最大值在 $M=26$，位于 $(0.99983741,0.99983742)$。参考核有 $14$ 个负有序项，尾部所用 $\mathsf J_{512}$ 核有 $16$ 个；上述绝对代价保留了它们。粗各向同性充分预算的峰值反而在 $M=28$，位于 $(1.02275613,1.02275614)$，但直接完整端点夹逼为 $0.99940824<\mathcal F_{28}^{(3)}(-b_3)<0.99949252$。粗上界越过一没有证明障碍，也没有定位实际误差的最大处。
+
+**一个中心逆区间控制所有剩余截止。** 重算
+
+$$
+\begin{aligned}
+L_0&=(A_{16384}+(B/16384)I)^{-1},&\mathcal D_0&=\mathsf J_{512}-L_0,\\
+R_0&=\max_k\sum_l|\mathcal D_{0,kl}|,&
+y_c&=(\mathsf J_{512}-\mathcal D_0/2)\widehat q_3.
+\end{aligned}
+$$
+
+对 $M\ge512$，逆序给出 $0\preceq\Delta_M=\mathsf J_{512}-\mathsf J_M\preceq\mathcal D_0\preceq R_0I$。复用前述标量极化证明，令 $T_0=\mathcal D_0/2-\Delta_M$，则 $-\mathcal D_0/2\preceq T_0\preceq\mathcal D_0/2$，并对任意 $w$、$t>0$ 有
+
+$$
+4t|w^{\top}T_0\widehat q_3|
+ \le w^{\top}\mathcal D_0w+t^2\widehat q_3^{\top}\mathcal D_0\widehat q_3,
+\qquad
+\lVert y_M^{(3)}-y_c\rVert^2
+ \le\frac{R_0}{4}\widehat q_3^{\top}\mathcal D_0\widehat q_3.
+$$
+
+优化 $t$ 后取 $w=T_0\widehat q_3$ 即得后一式；零情形由极限处理，不要求矩阵可交换或 $\mathcal D_0$ 可逆。精确向外舍入给出
+
+$$
+\begin{aligned}
+W_3(\mathsf J_{512})&<\frac{44957583}{50000000},&R_0&<695,&
+\widehat q_3^{\top}\mathcal D_0\widehat q_3&<\frac{583747}{100000000},\\
+\lVert y_c\rVert&<\frac{921}{500},&
+\sqrt{695\cdot\frac{583747}{100000000}}&<\frac{20143}{10000},&
+\lVert y_M^{(3)}\rVert&<\frac{56983}{20000}.
+\end{aligned}
+$$
+
+完整误差恒等式仍保留所有混合项：
+
+$$
+e^{\top}\mathsf J_Me+(y_M^{(3)})^{\top}(A-A_M)y_M^{(3)}-\mathcal F_M^{(3)}(e)
+ =(\widehat q_3+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q_3+e)\ge0.
+$$
+
+因此，对每个 $M\ge512$、$e\in\mathcal B_{26}^{(3)}$，
+
+$$
+\begin{aligned}
+\mathcal F_M^{(3)}(e)&<\frac{44957583}{50000000}
+ +\left(\frac{56983}{20000}\right)^2
+ \left(\frac{277}{50M}+\frac{97}{M(M+1)}\right)\\
+ &\le\frac{5200510618610039}{5253120000000000}<0.98998512<1.
+\end{aligned}
+$$
+
+这里只使用两个标量倒数因子随 $M$ 递减，不假设完整误差单调。合并 $486$ 个有限预算，便得到本小节开头对所有可逆截止与整盒误差的界；实际误差归属给出同样的实际方向保证。
+
+两种精确算法匹配全部 $50$ 个分量矩、$211$ 个正质量、$44521$ 个首截止核项、全部有限预算和中心逆区间输入。幂基积分与秩一逆更新，对照分圆递归、二项展开、节点插值、移位矩和逐截止重新进行的无分数正 LDL 求解；求解残差均为零。这是同一工作者的两种大型算术算法。另行独立解析评审核对倒数残差、原生秩、CRT／Abel 与中心逆区间论证，并通过 $5026$ 个小型精确断言；它没有独立重放大型矩、质量、核或全部数值预算，也不构成 Lean 验证。[推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7446)。
+
+三次修复保留一阶包络原有的中点及失败证明。新旧中点不同，不能由包络嵌套排序实际误差；两个合成端点也没有被认定为真实误差。这个固定二十六函数空间的界不证明增长维数的 Nyman 稠密性、零点单重性、Hecke／Dedekind／Artin GRH 或独立 RH 证明，推导不使用另行冻结的经典 RH 定理。

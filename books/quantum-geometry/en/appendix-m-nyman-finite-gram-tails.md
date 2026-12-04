@@ -713,3 +713,157 @@ This needs only the first-cutoff solve and $255$ native row sums, already provin
 Power-basis integration and direct rational inversion agree exactly with cyclotomic recursion, binomial reciprocal expansions, interpolation, shifted moments and fraction-free positive LDL solves on all $50$ component moments, $211$ positive masses, $44521$ kernel entries and both complete endpoint sandwiches, with zero solve residuals. These are two large algorithms by the same worker; the short certificate is also by that worker. Separate independent review checked the analytic derivation, all $325$ CRT means, native rank and finite Abel boundary terms, with $358$ small-identity checks; it did not independently replay the large moments, kernel enumeration or numerical endpoints. [Derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7406).
 
 The conclusion excludes only this uniform guarantee for the fixed enclosure, midpoint and first cutoff. It does not lower-bound actual error, exclude every candidate, larger cutoffs or tighter enclosures, or invalidate the preceding twenty-five-function all-cutoff certificate. Growing-dimensional Nyman density needs a further argument; no zero simplicity, Hecke/Dedekind/Artin GRH or independent RH proof follows here.
+
+### Cubic reciprocal repair: from the first cutoff to the infinite tail {#sec-appm-nyman-k26-cubic-certificate}
+
+The failure above concerns a fixed first-order enclosure and midpoint. Increasing only the reciprocal precision for $\Phi_{26}$, then recomputing the midpoint and every mass, gives
+
+$$
+\mathcal F_M^{(3)}(e)<\frac{49991871}{50000000}=0.99983742<1
+\qquad(M\ge26,\ e\in\mathcal B_{26}^{(3)}).
+$$
+
+Cutoffs are again integers; this is a **manual derivation, not formalized in Lean**. The subscript or superscript $3$ denotes this subsection's cubic enclosure and does not replace the preceding first-order inputs. The native $A_M,A,\mathsf J_M,Q,Z,B$ remain unchanged, retaining seventh-order $\Phi_{25}$, order-sixty-three $P_{23}$, cubic $\Phi_{20},\Phi_{21},\Phi_{22}$ and every other reciprocal factor. Write $z=z_{26}$ and define
+
+$$
+\begin{aligned}
+h_{26,3}^-&=1+z+z^2+z^3,&h_{26,3}^+&=h_{26,3}^-+2z^4,\\
+\Phi_{26}h_{26,3}^-&=1-z^4,&
+\Phi_{26}h_{26,3}^+-1&=z^4(1-2z)\ge0,\\
+h_{26,3}^--h_{26}^-&=z^2+z^3,&
+h_{26}^+-h_{26,3}^+&=z^2(1+z)(1-2z)\ge0,\\
+H_{26,3}^{\pm}&=H_{25,7}^{\pm}h_{26,3}^{\pm},&
+H_{26,3}^-&\le1/S_{26}\le H_{26,3}^+.
+\end{aligned}
+$$
+
+Since $0\le z\le1/2$, these residuals prove both the reciprocal bounds and nesting; nesting alone does not control the complete error after changing the midpoint. Substitute $H_{26,3}^{\pm}$ into the preceding quadrature, explicitly:
+
+$$
+\begin{aligned}
+L_3&=\tfrac12t(1+t+2t^2)G^-(t)H_{26,3}^-(t^4),&
+U_3&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{26,3}^+(t^4),\\
+D_3&=(U_3-L_3)/2,&m_3&=(U_3+L_3)/2,\\
+b_3&=\int_0^1 4t^3D_3(t)Q(t^4)\,dt,&
+\widehat q_3&=\int_0^1 4t^3m_3(t)Q(t^4)\,dt,\\
+\omega_{3,i}&=\int_0^1 4t^3D_3(t)\beta_i(t^4)\,dt,&b_3&=Z\omega_3.
+\end{aligned}
+$$
+
+The reciprocal products now have degrees $2891,3102$, both $D_3,m_3$ have degree $12423$, and all $50$ component integrands have degree at most $13266$. Keep the full Jacobian $4t^3$ and recompute all $25$ midpoint coordinates and $211$ Bernstein masses; the old midpoint is not reused. Define
+
+$$
+\begin{aligned}
+\mathcal C_{26}^{(3)}&=\left\{\int_0^1 4t^3D_3(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{26}^{(3)}&=\{Z\eta:|\eta_i|\le\omega_{3,i}\},&
+q-\widehat q_3&\in\mathcal C_{26}^{(3)}\subseteq\mathcal B_{26}^{(3)},\qquad
+\pm b_3\in\mathcal C_{26}^{(3)}.
+\end{aligned}
+$$
+
+Membership again uses $(K(t^4)/S_{26}(t^4)-m_3)/D_3$, set to zero where the denominator vanishes. Nonnegativity of $D_3\ge0$, its value $D_3(0)=1/16$ and interior Bernstein positivity make every new mass strictly positive. For $y_M^{(3)}=\mathsf J_M\widehat q_3$, square completion gives
+
+$$
+\begin{aligned}
+\mathcal F_M^{(3)}(e)&=(Ay_M^{(3)}-\widehat q_3-e)^{\top}
+ A^{-1}(Ay_M^{(3)}-\widehat q_3-e),\\
+\mathcal F_M^{(3)}(q-\widehat q_3)&=
+ \left\lVert T(e_1-Z_0y_M^{(3)})-w_*\right\rVert_2^2,&
+w_*&=T(e_1-Z_0A^{-1}q),\\
+e^{\top}Je&\le W_3(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{3,i}\omega_{3,j}
+ \quad(e\in\mathcal B_{26}^{(3)}).
+\end{aligned}
+$$
+
+The first-cutoff kernel is unchanged, retaining $50$ negative ordered entries and minimum $-629274360$; the new rational bounds are $0.93181424<b_3^{\top}\mathsf J_{26}b_3<0.93181425$ and $0.93181430<W_3(\mathsf J_{26})<0.93181431$. These are still only anchor energies. Reuse the complete inverse-order sandwich at $N=4096$ and recompute the endpoints:
+
+$$
+\begin{aligned}
+0.99978444&<\mathcal F_{26}^{(3)}(-b_3)<0.99985690,\\
+0.83651707&<\mathcal F_{26}^{(3)}(b_3)<0.83673069.
+\end{aligned}
+$$
+
+Success at two endpoints still does not replace a whole-box proof. Apply the [pairwise CRT/Abel argument](#sec-appm-nyman-k25-seventh-order-certificate) to all $325$ pairs here, with short periods at most $650$, obtaining
+
+$$
+\begin{aligned}
+R_{8192}&=\frac{2624340467057}{37182145000},&
+R_{\mathrm{glob}}&=\frac{179589606389}{1859107250}<97,&
+U_\mu&=\frac{309370873937}{55870214400}<\frac{277}{50}.
+\end{aligned}
+$$
+
+Here $R_N$ uses partial sums at phase $N$, whereas $R_{\mathrm{glob}}$ uses the primitive prefix range, invariant under cyclic shifts; both retain the finite Abel boundary term before passing to its zero limit. They give the same forms of Loewner sandwich and phase-uniform tail bound without enumerating the full common period.
+
+**Finite cutoffs retain every mixed term.** Take $N=8192$ and $d_M=y_M^{(3)}-y_N^{(3)}$. The preceding complete expansion applies to the new midpoint and masses:
+
+$$
+\begin{aligned}
+\mathcal F_M^{(3)}(e)&\le e^{\top}\mathsf J_Ne-2d_M^{\top}e
+ +d_M^{\top}A_Nd_M+(y_M^{(3)})^{\top}(A-A_N)y_M^{(3)}\\
+ &\le W_3(\mathsf J_N)+2\sum_i\omega_{3,i}|(Z^{\top}d_M)_i|
+ +d_M^{\top}A_Nd_M\\
+ &\qquad+\frac{(y_M^{(3)})^{\top}\mu y_M^{(3)}}N
+ +\frac{R_N\lVert y_M^{(3)}\rVert^2}{N(N+1)}.
+\end{aligned}
+$$
+
+Exact evaluation of all rational budgets for $26\le M\le511$, $486$ in total, gives a unique maximum at $M=26$, in $(0.99983741,0.99983742)$. The reference kernel has $14$ negative ordered entries, and the tail kernel at $\mathsf J_{512}$ has $16$; the absolute costs above retain them all. The coarse isotropic sufficient budget instead peaks at $M=28$, in $(1.02275613,1.02275614)$, yet a direct complete endpoint sandwich gives $0.99940824<\mathcal F_{28}^{(3)}(-b_3)<0.99949252$. A coarse upper bound above one establishes no obstruction and does not locate the maximum actual error.
+
+**One centered inverse interval controls every remaining cutoff.** Recompute
+
+$$
+\begin{aligned}
+L_0&=(A_{16384}+(B/16384)I)^{-1},&\mathcal D_0&=\mathsf J_{512}-L_0,\\
+R_0&=\max_k\sum_l|\mathcal D_{0,kl}|,&
+y_c&=(\mathsf J_{512}-\mathcal D_0/2)\widehat q_3.
+\end{aligned}
+$$
+
+For $M\ge512$, inverse order gives $0\preceq\Delta_M=\mathsf J_{512}-\mathsf J_M\preceq\mathcal D_0\preceq R_0I$. Reuse the preceding scalar polarization proof, putting $T_0=\mathcal D_0/2-\Delta_M$. Then $-\mathcal D_0/2\preceq T_0\preceq\mathcal D_0/2$, and for any $w$ and $t>0$,
+
+$$
+4t|w^{\top}T_0\widehat q_3|
+ \le w^{\top}\mathcal D_0w+t^2\widehat q_3^{\top}\mathcal D_0\widehat q_3,
+\qquad
+\lVert y_M^{(3)}-y_c\rVert^2
+ \le\frac{R_0}{4}\widehat q_3^{\top}\mathcal D_0\widehat q_3.
+$$
+
+Optimize over $t$, then take $w=T_0\widehat q_3$ to obtain the second inequality; zero cases follow by a limit, without matrix commutation or invertibility of $\mathcal D_0$. Exact outward rounding gives
+
+$$
+\begin{aligned}
+W_3(\mathsf J_{512})&<\frac{44957583}{50000000},&R_0&<695,&
+\widehat q_3^{\top}\mathcal D_0\widehat q_3&<\frac{583747}{100000000},\\
+\lVert y_c\rVert&<\frac{921}{500},&
+\sqrt{695\cdot\frac{583747}{100000000}}&<\frac{20143}{10000},&
+\lVert y_M^{(3)}\rVert&<\frac{56983}{20000}.
+\end{aligned}
+$$
+
+The complete-error identity again retains all mixed terms:
+
+$$
+e^{\top}\mathsf J_Me+(y_M^{(3)})^{\top}(A-A_M)y_M^{(3)}-\mathcal F_M^{(3)}(e)
+ =(\widehat q_3+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q_3+e)\ge0.
+$$
+
+Thus, for every $M\ge512$ and $e\in\mathcal B_{26}^{(3)}$,
+
+$$
+\begin{aligned}
+\mathcal F_M^{(3)}(e)&<\frac{44957583}{50000000}
+ +\left(\frac{56983}{20000}\right)^2
+ \left(\frac{277}{50M}+\frac{97}{M(M+1)}\right)\\
+ &\le\frac{5200510618610039}{5253120000000000}<0.98998512<1.
+\end{aligned}
+$$
+
+Only the two scalar reciprocal factors decrease with $M$; complete-error monotonicity is unnecessary. Together with the $486$ finite budgets, this proves the bound at the start of this subsection for every invertible cutoff and every box error; actual-error membership gives the same guarantee for the actual direction.
+
+Two exact algorithms match all $50$ component moments, $211$ positive masses, $44521$ first-cutoff kernel entries, every finite budget and the centered inverse-interval inputs. Power-basis integration and rank-one inverse updates agree with cyclotomic recursion, binomial expansion, node interpolation, shifted moments and fresh fraction-free positive LDL solves at every cutoff; all solve residuals are zero. These are two large arithmetic algorithms by the same worker. Separate independent analytic review checked the reciprocal residuals, native rank, CRT/Abel and centered inverse arguments, passing $5026$ small exact assertions; it did not independently replay the large moments, masses, kernels or all numerical budgets, and is not Lean verification. [Derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7446).
+
+The cubic repair preserves the first-order enclosure's original midpoint and failure proof. Since the midpoints differ, enclosure nesting cannot order actual errors; neither synthetic endpoint is identified with the actual error. This bound in a fixed twenty-six-function space proves neither growing-dimensional Nyman density, zero simplicity, Hecke/Dedekind/Artin GRH nor an independent RH proof; the separate frozen classical RH theorem is not used.
