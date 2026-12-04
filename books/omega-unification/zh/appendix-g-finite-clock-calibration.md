@@ -82,8 +82,7 @@ $$
 
 ## 正交绕行的钟差、单增益与重构阈值
 
-<a id="mirror-arc-orthogonal-octant-clock-matching"></a>
-<a id="schedule-orthogonal-octant-clock-matching"></a>
+<a id="mirror-arc-orthogonal-octant-clock-matching"></a><a id="schedule-orthogonal-octant-clock-matching"></a>
 
 **在 $S^3$ 上，直接走一个正交弧段与经另一个方向走两个正交弧段，何时能在同一终点对时？** `MODEL` 取超静态时空 $ds^2=-dt^2+R^2d\Omega_3^2$，光速为一。在单位旋子坐标中令 $p=1,\ q=i,\ m=j$。比较直达 $p\to q$ 与绕行 $p\to m\to q$，各腿均沿短大圆弧。每一腿连接内积为零的两点，长 $L=\pi R/2$；绕行在 $m$ 处的两切向也正交。这里的端点互相正交。两钟从同一事件出发，在坐标时间 $T$ 时抵达 $q$。允许原地等待和理想瞬时变速，沿导轨单向行进，速限为 $0<w\le1$。
 
@@ -361,7 +360,7 @@ $$
 \{80,180,288\}.
 $$
 
-逐对核验，每个边界类的两条候选均落在不同组，余下只含一种转数的类直接由边界解码。因此在这个霍普夫商空间上，第三拍一次精确保真度加两位存储就够。此前第二拍的实标幅一位协议使用了纤维内的信息；将其用于两能级系统时，须先明确实验能否读取这个相位参考。
+逐对核验，每个边界类的两条候选均落在不同组，余下只含一种转数的类直接由边界解码。因此在这个霍普夫商空间上，第三拍一次精确保真度加两位存储就够。[第二拍的分母五实标幅一位协议](#mirror-arc-six-segment-denominator-five-one-bit-probe)使用了纤维内的信息；将其用于两能级系统时，须先明确实验能否读取这个相位参考。
 
 <a id="mirror-arc-six-segment-hopf-exceptional-fibres"></a>
 
@@ -727,6 +726,8 @@ $$
 
 若固定零点后各次抽字相互独立，则 $T^{-1}\sum Y_\gamma$ 的方差不超过 $N(T)/(3T^2)=O(\log T/T)$，其中 $N(T)$ 按重数计正纵坐标。方差趋零，配合期望的上述极限，同一结论在均方意义下成立。特别地，$x=5$ 时有符号记录给出 $-a\log5/(6\pi\sqrt5)$，$x=6$ 时给出零，而两种设置的方向分布相同。抽字概率与角度耦合是这里规定的 `MODEL`，纤维解码与极限为书面推导 `ARGUED`。以[原生 64 条规则](appendix-a-arc-body-transport.md#ou-short-waist-native-replay)执行这个抽样器仍是另行编译的实现命题；[单弧与双正交弧的钟匹配](#mirror-arc-orthogonal-octant-clock-matching)也保留其自身的几何路线与计时假设。
 
+任意本原整数轴的稳定子、首次碰撞与各深度的精确纤维数，见[一般轴的范数五 Hopf 碰撞](appendix-g-norm-five-general-axis.md#ou-general-axis-classification)。
+
 <a id="mirror-arc-two-prime-gate-positive-cubature"></a>
 
 **若观察者只要整个球面的平均钟速，同样的两枚素数门能测到多高的次数？** `MODEL` 对[两步可达的 150 个钟点](appendix-g-finite-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography)，在每一类带符号排列中均匀选点，用一组固定正权在类间选取。目标是单位圆球上归一化面积测度的积分。采用发射钟作单位，所积函数为各接收钟的周期比。
@@ -981,3 +982,9 @@ $$
 `ARGUED` 可以用区间算术复算这张表。python-flint 0.8.0 取 128 位工作精度，调用 `acb.zeta_zeros(1, 129)`。相邻纵标的包围区间严格分离，第 128、129 个纵标分别位于 $(283.21,283.22)$ 和 $(284.83,284.84)$；高度 284 将样本截在两者之间。对每个相位 $u$，先确认取小数部分之前的整数部唯一，再确认 $k=\lfloor10^{10}u\rfloor$ 唯一，取 $[l,r]=[k,k+1]/10^{10}$。这一做法直接包围零点及其相位。[FLINT 函数说明](https://python-flint.readthedocs.io/en/latest/acb.html#flint.acb.zeta_zeros)
 
 一次快照对所有误差都有保证，当且仅当 $u\in(s+\eta,s+b-\eta)$。故这只钟保证命中的真实起点集合，包含 $(r-b+\eta,l-\eta)$，又包含于 $(l-b+\eta,r-\eta)$。分别用内外区间对同一行的两只钟取并，再统计覆盖每个起点的行数。同一行的两个误差可以独立选取，这使取并恰好给出逐行保证。内区间的覆盖数只会在端点改变，故在 $0,4/9$ 和域内全部内区间端点取最小值即可，开端点仍按严格不等式计数。在表中各个有理起点，外区间的行数与这个下界相等。仅使用素数 $2$ 或 $3$ 且 $\eta=0$ 时，同一算法分别给出 $71$ 和 $70$。这些整数描述给定有限样本的观测能力。将快门时刻与实际观测装置对应，是模型另需检验的一步。
+
+## 前 128 个零点的快门容差阈值
+
+<a id="mirror-arc-zero-index-at-shutter-threshold"></a>
+
+[前 128 个零点的快门容差推导与临界行](appendix-g-fixed-clock-shutters.md#mirror-arc-zero-index-at-shutter-threshold).

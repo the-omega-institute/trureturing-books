@@ -82,8 +82,7 @@ If either batch is absent, these constructions make the observed laws equal for 
 
 ## Clock gaps, single gain and reconstruction thresholds on orthogonal detours
 
-<a id="mirror-arc-orthogonal-octant-clock-matching"></a>
-<a id="schedule-orthogonal-octant-clock-matching"></a>
+<a id="mirror-arc-orthogonal-octant-clock-matching"></a><a id="schedule-orthogonal-octant-clock-matching"></a>
 
 **When can one orthogonal great-circle step and a detour of two orthogonal steps on $S^3$ finish with matching clocks?** `MODEL` Take the ultrastatic metric $ds^2=-dt^2+R^2d\Omega_3^2$ with unit light speed. In unit rotor coordinates put $p=1$, $q=i$ and $m=j$. Compare $p\to q$ with $p\to m\to q$ along minor great-circle arcs. Each leg joins orthogonal endpoints and has length $L=\pi R/2$. The two detour tangents at $m$ are also perpendicular. The common endpoints here are orthogonal to one another. The clocks leave the same event and arrive at $q$ at coordinate time $T$. Allow waiting and ideal speed changes, with forward travel along the guides and speed cap $0<w\le1$.
 
@@ -361,7 +360,7 @@ $$
 \{80,180,288\}.
 $$
 
-Each candidate pair falls in distinct sets, as checked on every shared boundary class. Other classes determine the turn count from the boundary report alone. One exact tick-three fidelity and two stored bits therefore suffice on this Hopf quotient. The earlier real-amplitude bit at tick two used information within the fibre. Applying it to a two-level system requires an experimentally accessible reference for that phase.
+Each candidate pair falls in distinct sets, as checked on every shared boundary class. Other classes determine the turn count from the boundary report alone. One exact tick-three fidelity and two stored bits therefore suffice on this Hopf quotient. The [denominator-five real-amplitude bit at tick two](#mirror-arc-six-segment-denominator-five-one-bit-probe) used information within the fibre. Applying it to a two-level system requires an experimentally accessible reference for that phase.
 
 <a id="mirror-arc-six-segment-hopf-exceptional-fibres"></a>
 
@@ -727,6 +726,8 @@ $$
 
 If the word draws are independent conditional on the ordinates, the variance of $T^{-1}\sum Y_\gamma$ is at most $N(T)/(3T^2)=O(\log T/T)$, where $N(T)$ counts positive ordinates with multiplicity. The variance tends to zero, and convergence of the expectation to the displayed limit gives the same limit in mean square. In particular, the signed record yields $-a\log5/(6\pi\sqrt5)$ at $x=5$ and zero at $x=6$, with identical direction laws at the two settings. The word probabilities and angular coupling specify the `MODEL`; fiber decoding and the limit are written deductions, `ARGUED`. Executing this sampler with the [native 64-rule list](appendix-a-arc-body-transport.md#ou-short-waist-native-replay) remains a separate compilation claim; [clock matching on one arc and two orthogonal arcs](#mirror-arc-orthogonal-octant-clock-matching) retains its own geometric routes and timing assumptions.
 
+For the stabilizer, first collision, and exact fibers at every depth for any primitive integral axis, see [General axes and norm-five Hopf collisions](appendix-g-norm-five-general-axis.md#ou-general-axis-classification).
+
 <a id="mirror-arc-two-prime-gate-positive-cubature"></a>
 
 **If the observer wants only the mean clock rate over the sphere, which degrees can the same two prime gates measure?** `MODEL` On the [150 clock sites reachable in two steps](appendix-g-finite-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography), sample uniformly within each signed-permutation class and assign fixed positive probabilities to the classes. The target is integration against normalized area on the unit sphere. Using the transmitter clock as unit makes the integrand the receiver period ratio.
@@ -981,3 +982,9 @@ For $b=5/9$ and $e=1/20$, the two worst limiting frequencies are $5699/8100$ and
 `ARGUED` To reproduce the counts, call `acb.zeta_zeros(1, 129)` in python-flint 0.8.0 with 128-bit working precision. The enclosures of successive ordinates are strictly separated. Ordinates 128 and 129 lie in $(283.21,283.22)$ and $(284.83,284.84)$ respectively, so height 284 cuts the sample between them. For each phase $u$, certify the integer part before reducing modulo one, then certify the unique integer $k=\lfloor10^{10}u\rfloor$ and use $[l,r]=[k,k+1]/10^{10}$. This encloses the actual ordinates and their phases. [FLINT routine](https://python-flint.readthedocs.io/en/latest/acb.html#flint.acb.zeta_zeros)
 
 A shutter succeeds for all errors exactly when $u\in(s+\eta,s+b-\eta)$. Its true set of successful starts therefore contains $(r-b+\eta,l-\eta)$ and lies inside $(l-b+\eta,r-\eta)$. Take the union for the two clocks within each row, once for the inner intervals and once for the outer intervals, and count the rows covering each start. Independence of the allowed error choices makes this union exact for a row with known phases. The inner count is constant between endpoints and can only drop at an open endpoint. Its minimum is attained among $0,4/9$ and all inner endpoints in that domain, using strict inequalities throughout. At each rational start in the table the outer count equals that lower bound. With zero error, using only prime $2$ or only prime $3$ gives minima of $71$ and $70$, respectively. These integers quantify the resolving power of the specified finite sample. Identifying its shutters with physical detectors would require a separate observational test.
+
+## Shutter tolerance for the first 128 zeros
+
+<a id="mirror-arc-zero-index-at-shutter-threshold"></a>
+
+[Shutter tolerances and limiting rows for the first 128 zeros](appendix-g-fixed-clock-shutters.md#mirror-arc-zero-index-at-shutter-threshold).
