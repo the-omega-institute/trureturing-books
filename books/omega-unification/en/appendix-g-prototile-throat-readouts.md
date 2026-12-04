@@ -45,6 +45,199 @@ $$
 
 The fresh root gives $1$ and the third central descendant gives $32/79475$. Reversing the comparison reverses the phase and preserves this squared reading. Carrying the parent section reproduces the full address distribution. Carrying the parent metric allows an observer to measure the angles between the inherited rays. In a Hamiltonian interferometer, cancel or calibrate and subtract the relative dynamical and instrumental phases to identify the geometric holonomy in the measured fringe.
 
+<a id="mirror-arc-qomega-zero-phase-density"></a>
+
+**If paired Riemann zeros set the observer's azimuth, which reading retains the prime-power signal?** `MODEL / ARGUED` Start with the [two-slot rational arc instrument](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-arc-purity-clock) and use the book's classical RH input. Fix $x>1$. Draw one of the $N=N(Y)>0$ positive ordinates $0<\gamma\le Y$ uniformly with multiplicity, then choose either sign with equal probability. Put $\phi=\pm\gamma\log x$. The factors $x^{\rho-1/2}$ lie on the unit circle. Set the second Bloch axis to $(R\cos\phi,R\sin\phi,c)$, with the same initial coordinate state. Write $M_k=N^{-1}\sum_\gamma\cos(k\gamma\log x)$. Discard the measurement outcomes and the phase label. The resulting two-slot state has Bloch vector $(cRM_1,0,c^2)$, hence
+
+$$
+\langle X\rangle=cRM_1,\qquad \mathcal P=\tfrac12(1+c^4+c^2R^2M_1^2).
+$$
+
+The transverse measurement gives a signed response. Purity retains its square. Landau's fixed-base formula gives $NM_k/Y\to-\Lambda(x^k)/(2\pi x^{k/2})$, while $N/Y\to\infty$. For $cR\ne0$ the observable $(N/Y)\langle X\rangle$ thus retains a signed prime-power term. Subtracting the purity baseline $(1+c^4)/2$ and scaling by $(N/Y)^2$ gives the limit $c^2R^2\Lambda(x)^2/(8\pi^2 x)$. Both endpoints have $cR=0$. At $\kappa=1$ ($\nu=0$) the axes coincide, the output remains the coordinate pure state, and the purity is $1$. At $\kappa=1/2$ ($\nu=1$) the output is $I_2/2$ with purity $1/2$. The transverse reading vanishes at both ends. RH supplies the unit phase, the fixed-base formula supplies its mean, and the observer axis and phase sampling specify the experiment. [Instrument and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394170778)
+
+<a id="mirror-arc-qomega-common-zero-phase"></a>
+
+**What can the eight-slot cell remember when three local observers see the same density matrices?** `MODEL / ARGUED / CERT` Factor the eight slots into the three labeled two-slot systems of address bits $b_1,b_2,b_3$. Apply the [paired-zero azimuth cut](#mirror-arc-qomega-zero-phase-density) on each, with a product preparation conditional on the phases. Compare independent phase draws with a single shared draw. Every one-factor reduced state agrees across protocols. Set $A=1+c^4$ and $B=c^2R^2$. The trace overlap of two conditional states is $(A+B\cos(\phi-\phi'))/2$. The independent eight-slot purity is consequently $(A+B M_1^2)^3/8$. The shared purity is $\mathbb E[(A+B\cos(\phi-\phi'))^3]/8$, where the expectation uses two independent draws of the common phase. Conjugate pairing gives $\mathbb E\cos(k(\phi-\phi'))=M_k^2$. At fixed $x>1$, widening the zero window gives $M_1,M_2,M_3\to0$ by Landau's formula. Expanding the cube leaves a shared-minus-independent purity difference of $3AB^2/16$. At $\nu=1/2$ its value is $2744928/244140625$.
+
+Two of the three factors distinguish the finite-window protocols whenever $B>0$ and $|M_1|<1$. Measure the Pauli observable $(X\otimes X+Y\otimes Y)\otimes I_2$ on $b_1,b_2$, with the identity on $b_3$. Exchangeability gives the same result for either other pair. For this measurement, the shared-minus-independent expectation is $B(1-M_1^2)$. Take $\nu=1/2$ and the first $100\,000$ positive ordinates with their negative partners. At $128$-bit ball precision and input radius $3\cdot10^{-9}$ per ordinate, the eight-slot purity differences for $x=2,6,13$ lie in $(0.01126638,0.01126639)$, $(0.01124322,0.01124323)$ and $(0.01125650,0.01125652)$, respectively. The common draw produces a classical mixture of product states. This gives a joint phase record that coexists with identical local readings. [Parameters, input table and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394170778)
+
+<a id="mirror-arc-qomega-three-corner-fixed-metric"></a>
+
+**After three returns through one corner, can a fixed observer still recognize an orthogonal pair?** `MODEL / ARGUED` In the [integer edge-sum subdivision](#mirror-arc-qomega-prototile-inherited-cut), retaining the vertex $e_i$ a total of $n$ times takes child coordinates to parent coordinates by $U_i=I+n e_i u_i^\top$, where $\mathbf1=(1,1,1)^\top$ and $u_i=\mathbf1-e_i$. Give all three branches the same symmetric positive definite metric $G$. The overlap of two rays is $\kappa_G(x,y)=(x^\top G y)^2/[(x^\top Gx)(y^\top Gy)]$. For branch $i$ choose the frame directions $x_i=e_i$ and $y_i=G^{-1}u_i$. These probes can have signed coordinates. Each pair begins orthogonal. The worst overlap among the three pairs has a sharp lower bound,
+
+$$
+\min_{G\succ0}\ \max_{i=1,2,3}\ \kappa_G(U_ix_i,U_i y_i)
+=\frac{16n^2}{9+16n^2}.
+$$
+
+Put $a_i=e_i^\top G e_i$ and $b_i=u_i^\top G^{-1}u_i$. Since $U_i x_i=x_i$ and $U_i y_i=y_i+n b_i x_i$, the overlap is $n^2a_ib_i/(1+n^2a_ib_i)$. To compare the three branches, take the half-turn about $\mathbf1$ in the metric $G$, namely $H=2\mathbf1\mathbf1^\top G/(\mathbf1^\top G\mathbf1)-I$. It fixes $\mathbf1$, has trace $-1$, and preserves the $G$-norm. Thus $\sum_i u_i^\top H e_i=\mathbf1^\top H\mathbf1-\operatorname{Tr}H=4$. Cauchy's inequality gives $u_i^\top H e_i\le\sqrt{a_i b_i}$, so at least one product reaches $16/9$ or more. The rational metric with diagonal entries $1$ and off-diagonal entries $1/4$ gives $a_i b_i=16/9$ for every branch and attains the bound.
+
+Among the 64 depth-three addresses this test uses the three words that always retain the same corner. For the minimizing metric, the first probe pair has representatives $e_1$ and $(-1,2,2)$. The latter becomes $(11,2,2)$ under $U_1$, changing the overlap from $0$ to $16/17$ in the fixed metric. An observer carrying the metric $U_i^{-\top}GU_i^{-1}$ into parent coordinates reads exactly the original angle. These measurements concern frame directions. Relating them to proper time or gravity requires a clock dynamics.
+
+<a id="mirror-arc-qomega-corner-fibonacci-height"></a>
+
+**How close can orthogonal directions look to a rational observer?** `MODEL / ARGUED` Use the [fixed metric for the depth-three corners](#mirror-arc-qomega-three-corner-fixed-metric) with diagonal entries $1$ and off-diagonal entries $1/4$. On the rational frame plane for the first corner, $e=(1,0,0)$ and $f=(-1,2,2)/3$ are orthonormal in this metric. The three-step map $U$ fixes $e$ and takes $f$ to $4e+f$. For coprime integers $p,q$, use the orthogonal rays represented by $x=qe+pf$ and $y=-pe+qf$ as probes. Write $H=p^2+q^2$ for their arithmetic height and $\kappa$ for the overlap of the two images in the fixed metric. With $A=q^2+4pq-p^2$ and $d=p^2+pq-q^2$, we have
+
+$$
+\kappa=\frac{16A^2}{H^2+16A^2},\qquad
+5H^2-A^2=4d^2,\qquad
+\frac{80}{81}-\kappa=\frac{64d^2}{81(81H^2-64d^2)} .
+$$
+
+In the $(e,f)$ basis the image vectors have coordinates $(q+4p,p)$ and $(4q-p,q)$. Their dot product is $4A$ and their determinant is $H$, giving the first identity. Expanding the second and substituting it into the first gives the third.
+
+The rational probes in this plane have overlap supremum $80/81$. Every finite integer address has $d\ne0$, since for $q\ne0$ a zero would force $p/q$ to solve $t^2+t-1=0$. An address of height at most $H_0$ therefore misses the supremum by at least $64/[81(81H_0^2-64)]$. Starting from $(p,q)=(0,1)$, iterate $(p,q)\mapsto(q,p+q)$. At each step $d$ changes sign and its magnitude stays $1$. At the resulting Fibonacci heights $H_0=1,2,5,13,\dots$ the gap bound is attained. The first three optimal readings are $16/17,\ 64/65,\ 1936/1961$. Every finite comparison uses integers, and the error along this sequence is known exactly.
+
+Transport the calibration with the branch by setting $G_{\rm tr}=U^{-\top}GU^{-1}$. The same image vectors satisfy $(Ux)^\top G_{\rm tr}(Uy)=x^\top Gy=0$, and both squared norms in this metric equal the original squared norms. Every admissible probe pair therefore has zero overlap under the transported calibration.
+
+<a id="mirror-arc-qomega-corner-height-staircase"></a>
+
+**Does every additional unit of integer address budget improve the observer's resolution?** `MODEL / ARGUED` In the [rational frame plane of the depth-three corner](#mirror-arc-qomega-corner-fibonacci-height), fix an integer height budget $B\ge1$. Generate addresses from $(0,1)$ by iterating $(p,q)\mapsto(q,p+q)$, and let $h$ be the largest height $p^2+q^2$ in this sequence that fits within $B$. Among all admissible orthogonal probe pairs the greatest overlap is
+
+$$
+\kappa_{\max}(B)=\frac{80}{81}-\frac{64}{81(81h^2-64)}.
+$$
+
+For instance, raising the budget from $5$ through $12$ leaves the best reading at $1936/1961$. At $13$ it rises to $13456/13625$.
+
+The preceding identities make the overlap strictly increasing in $H/|d|$, where $H=p^2+q^2$ and $d=p^2+pq-q^2$. Modulo $5$, the identity $4d\equiv(2p+q)^2$ restricts $d$ to residues $0,1,4$. The defect of a nonzero finite address is nonzero, so $|d|=1$ or $|d|\ge4$. To list the heights with $|d|=1$, use a simultaneous sign flip or a quarter-turn $(p,q)\mapsto(-q,p)$. Both operations preserve $H$ and $|d|$, allowing a representative with $p\ge0$ and $q>0$. If $p=0$, then $q=1$. If $p>0$, then $p\le q$ since $p>q$ would give $d>1$. The inverse step $(p,q)\mapsto(q-p,p)$ preserves $|d|$ and strictly reduces the sum of the coordinates. It must reach $(0,1)$, which accounts for every unit-defect height.
+
+Successive heights $h,h'$ satisfy $h'<3h$ since $3(p^2+q^2)-[q^2+(p+q)^2]=p^2+(p-q)^2>0$. Whenever $h\le B<h'$, a probe with $|d|\ge4$ has $H/|d|\le B/4<h$, whereas the address of height $h$ attains $h$. The reading therefore changes precisely at $1,2,5,13,34,89,\dots$. This budget measures the size of integer probe coordinates. Relating it to elapsed time calls for a separate clock protocol.
+
+<a id="mirror-arc-qomega-corner-prime-gates"></a>
+
+**Which primes can detect departure from an optimal corner address?** `MODEL / ARGUED` Take coprime probe coordinates $p,q$ in the [rational depth-three frame](#mirror-arc-qomega-corner-fibonacci-height). For a modulus $m\ge1$ let the detector record $m\mid d$, where $d=p^2+pq-q^2$. Whenever the detector fires, $q$ is coprime to $m$, since any common prime factor would divide $p$ as well. The event is therefore equivalent to $r=pq^{-1}\pmod m$ satisfying $r^2+r-1=0\pmod m$. Conversely, each root is realized by $(p,q)=(r,1)$. Write $a(m)$ for the number of admissible slope residues and put $a(1)=1$. For example, $(3,1)$ and $(14,1)$ give the same root modulo $11$, with integer defects $11$ and $209$. Allowing nonprimitive coordinates gives defect $4$ at $(2,2)$, while $a(4)=0$.
+
+For primes $\ell\ne2,5$, the identity $4(r^2+r-1)=(2r+1)^2-5$ and quadratic reciprocity give two cases. Primes $\ell\equiv1,4\pmod5$ have two simple roots. Each lifts uniquely to every higher prime power since $2r+1$ is invertible. Primes $\ell\equiv2,3\pmod5$ have no root. Direct substitution also rules out $2$. The only root modulo $5$ is $2$, and $r=2+5k$ gives $r^2+r-1\equiv5\pmod{25}$, excluding all higher powers of $5$. The Chinese remainder theorem gives multiplicativity on coprime arguments. If $m$ is a product of positive powers of $k$ distinct primes congruent to $1$ or $4$ modulo $5$, optionally multiplied by a single factor $5$, then $a(m)=2^k$. All remaining moduli have $a(m)=0$. For all $m,n$ this yields
+
+$$
+a(mn)\le a(m)a(n).
+$$
+
+When $a(m)$ and $a(n)$ are positive, independently chosen roots must agree at every shared split prime. Each such prime contributes an extra factor of two on the right. If both moduli contain $5$, the combined count vanishes.
+
+Let $\chi_5$ be the real quadratic character modulo $5$ and put $x=\ell^{-s}$. The local series for split, inert and ramified primes are $(1+x)/(1-x),\,1,\,1+x$, respectively. In the half-plane of absolute convergence $\Re s>1$ their product gives
+
+$$
+D(s)=\sum_{m\ge1}\frac{a(m)}{m^s}=\frac{\zeta(s)L(s,\chi_5)}{\zeta(2s)} .
+$$
+
+This spectral function with nonnegative coefficients comes from a specified divisibility measurement. It counts slope residues. Individual finite addresses in the same residue class can still have different heights and overlaps.
+
+<a id="mirror-arc-qomega-corner-finite-heat-signs"></a>
+
+**Can the divisibility readout cross its linear term at finite scales?** `CERT` For the [corner slope counts](#mirror-arc-qomega-corner-prime-gates) $a(m)$, take $E(X)=\sum_{m\ge1}a(m)\exp(-m/X)-cX$, with $c=L(1,\chi_5)/\zeta(2)$. Grouping the character series modulo $5$ gives $L(1,\chi_5)=-\sum_{j=1}^4\chi_5(j)\psi(j/5)/5$, where $\psi(z)=\Gamma'(z)/\Gamma(z)$ is the digamma function. The constant terms cancel because the character values sum to zero. Interval evaluation gives $0.26165726009230781751<c<0.26165726009230781752$.
+
+| Smoothing scale $X$ | Enclosure for $E(X)$ |
+| ---: | ---: |
+| $15\,000$ | $(0.00062105,\,0.00062106)$ |
+| $20\,000$ | $(-0.00007029,\,-0.00007027)$ |
+| $30\,000$ | $(0.00048974,\,0.00048975)$ |
+| $50\,000$ | $(-0.00034323,\,-0.00034321)$ |
+
+At each scale take $N=70X$, generate the integer coefficients from the prime-power root counts, and evaluate the finite sum in 128-bit ball arithmetic. There are at most $m$ slope residues modulo $m$. Writing $r=e^{-1/X}$, the omitted positive tail is therefore at most $r^{N+1}[(N+1)-Nr]/(1-r)^2$. The same bound gives uniform convergence on each compact subinterval of the positive real axis, so the residual is continuous. Each open interval between consecutive scales in the table contains at least one zero of $E(X)$. [Finite intervals and full replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396172715)
+
+<a id="mirror-arc-qomega-corner-three-local-zeros"></a>
+
+**Can a unit-width interval locate a crossing of the linear term?** `CERT` For the [four finite-scale corner readings](#mirror-arc-qomega-corner-finite-heat-signs), each of the following open intervals contains exactly one residual zero. The derivative enclosure covers the whole interval.
+
+| Scale interval | Left residual sign | Right residual sign | Enclosure for $E'(X)$ |
+| --- | --- | --- | --- |
+| $(19234,19235)$ | $+$ | $-$ | $(-1.17,-0.83)\times10^{-7}$ |
+| $(24548,24549)$ | $-$ | $+$ | $(0.70,0.90)\times10^{-7}$ |
+| $(43369,43370)$ | $+$ | $-$ | $(-0.87,-0.73)\times10^{-7}$ |
+
+Put $M_j(X)=\sum_{m\ge1}m^j a(m)e^{-m/X}$. The exponential tail on compact intervals permits termwise differentiation, giving $E'=M_1/X^2-c$ and $E''=M_2/X^4-2M_1/X^3$. Each moment increases with $X$. On a unit interval $[\ell,u]$, the second derivative lies between $M_2(\ell)/u^4-2M_1(u)/\ell^3$ and $M_2(u)/\ell^4-2M_1(\ell)/u^3$. Applying this bound to the first derivative at the left endpoint establishes its sign over the full interval. Opposite endpoint signs ensure existence and strict monotonicity gives local uniqueness. [Endpoint enclosures, moment tails and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396224721)
+
+<a id="mirror-arc-qomega-corner-landau-zero-poles"></a>
+
+**Can the smoothed prime readout of the corner stay on one side of its linear term?** `MODEL / ARGUED` For the nonnegative slope counts $a(m)$ from the [corner divisibility gates](#mirror-arc-qomega-corner-prime-gates), take the exponentially weighted reading $S(X)=\sum_{m\ge1}a(m)e^{-m/X}$, $X>0$. Its Dirichlet series is $D(s)=\zeta(s)L(s,\chi_5)/\zeta(2s)$. The residue at $s=1$ is $c=L(1,\chi_5)/\zeta(2)>0$. The sign also follows by grouping the character series modulo $5$, since $1/(5k+1)-1/(5k+2)-1/(5k+3)+1/(5k+4)>0$ for each $k\ge0$.
+
+Invoke the book's frozen results [@thm-ou-ch03-imported-rh]. Classical RH places each nontrivial zeta zero $\rho$ on the line $\Re\rho=1/2$. The denominator consequently vanishes at $s=\rho/2$, and the numerator's zeta factor has no zero on this line of real part $1/4$. For the factor $L(s,\chi_5)$ we use the separate Dirichlet zero-line result cited in the same theorem. Thus $D$ has a pole at every $\rho/2$ of exactly the multiplicity of $\rho$. On the positive real axis $\zeta(2s)$ has no zero, and its pole at $2s=1$ gives a removable continuation for the quotient.
+
+Set $E(X)=S(X)-cX$. For $\Re s>1$,
+
+$$
+\int_1^\infty E(X)X^{-s-1}\,dX
+=\Gamma(s)D(s)-\frac{c}{s-1}-\int_0^1 S(X)X^{-s-1}\,dX .
+$$
+
+The last term is entire because $S(X)$ decays exponentially at zero. The principal parts at $s=1$ cancel. The right side is analytic on the real axis for $s\ge1/4$ and retains the nonreal poles at $\rho/2$. Fix any real $\beta<1/4$ and $C>0$. If $E(X)+CX^\beta$ is eventually nonnegative, its Mellin transform over $[1,\infty)$ adds $C/(s-\beta)$ to the displayed expression. A nonreal pole places its abscissa of convergence at or to the right of $1/4$. Landau's theorem for an eventually nonnegative integrand then requires a singularity at that real abscissa, contradicting the real-axis analyticity. Apply the same reasoning to $CX^\beta-E(X)$. For each such $\beta,C$, there are arbitrarily large $X$ with $E(X)>CX^\beta$ and, separately, arbitrarily large $X$ with $E(X)<-CX^\beta$. The linear term $cX$ and the signed residual belong to the same specified smoothing protocol.
+
+<a id="mirror-arc-qomega-corner-heat-pole-residue"></a>
+
+**How much two-sided variation does the first pair of zeros force in the measured error?** `MODEL / ARGUED` Use the [corner heat-readout residual](#mirror-arc-qomega-corner-landau-zero-poles) $E(X)=S(X)-cX$. Let $\rho_1$ be the first nontrivial zeta zero of positive ordinate and put $s_1=\rho_1/2=\sigma+i\omega$, where $\sigma=1/4$. The Mellin residue at $s_1$ is
+
+$$
+R=\frac{\Gamma(s_1)\zeta(s_1)L(s_1,\chi_5)}{2\zeta'(\rho_1)} .
+$$
+
+The factor two comes from differentiating $\zeta(2s)$. Evaluating the first zero and then $\zeta'$ on its enclosure at 160-bit ball precision puts the real part of the derivative in $(0.7832,0.7834)$. Four Hurwitz zeta evaluations give $L(s_1,\chi_5)=5^{-s_1}\sum_{j=1}^4\chi_5(j)\zeta(s_1,j/5)$. The resulting bounds are $1.58461199198\times10^{-5}<|R|<1.58461199200\times10^{-5}$. [Interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396126747)
+
+Fix $A>0$. If $E(X)\le AX^\sigma$ eventually, the Mellin transform $F$ of $AX^\sigma-E(X)$ converges throughout $\Re s>\sigma$. Indeed, put $H_E(s)=\Gamma(s)D(s)-c/(s-1)-\int_0^1 S(X)X^{-s-1}\,dX$. The [Mellin transform of the corner count](#mirror-arc-qomega-corner-landau-zero-poles) continues the transform of $E$ on $[1,\infty)$. Subtraction of the main term cancels the pole at $s=1$, so $H_E$ and hence $F(s)=A/(s-\sigma)-H_E(s)$ are analytic at every real $s>\sigma$. Eventual nonnegativity now rules out an abscissa of convergence in that interval by Landau's theorem. As real $t$ decreases to zero, $tF(\sigma+t)\to A$ and $tF(\sigma+t+i\omega)\to-R$. Removing a fixed initial interval changes these expressions by $O(t)$. Multiplication by $X^{-i\omega}$ in the remaining integral bounds its modulus by the real-axis integral, so $A\ge|R|$. Applying the same argument to the opposite sign gives
+
+$$
+\limsup_{X\to\infty}\frac{E(X)}{X^{1/4}}\ge |R|,\qquad
+\liminf_{X\to\infty}\frac{E(X)}{X^{1/4}}\le -|R|.
+$$
+
+The bound uses a single pole. Other zeros can still affect individual readings and the scale of the first excursion.
+
+<a id="mirror-arc-qomega-native-cut-prime-label"></a>
+
+**How can a prime distinguish one right turn from two on the same pair of eight-edge loops?** `MODEL / ARGUED` The frozen [@thm-ou-eight-loop-native-word] gives blocks $A,B$ with the same signed base vertex, edge count and spin transport, and cyclic right-turn counts $1,2$. Give the observer a coprime integer register $v=(p,q)$. At each right turn, including the closing join, update it by $J(p,q)=(-q,p)$. This independent register has no feedback into the native spin. Block $A$ writes $Jv$ and block $B$ writes $J^2v=-v$. Both preserve the integer height $p^2+q^2$. For the [corner defect](#mirror-arc-qomega-corner-prime-gates) $d(p,q)=p^2+pq-q^2$, expansion gives $d(Jv)=-d(v)$. An observer recording only whether $m\mid d$ therefore gets identical answers at every modulus.
+
+A labeled slope gives a finer readout. Suppose $m>1$ passes the divisibility gate and put $r=pq^{-1}\pmod m$. Then $r(r+1)=1\pmod m$. Block $B$ keeps slope $r$ and block $A$ yields $-r^{-1}=-1-r$. They coincide exactly when $2r+1=0\pmod m$. Since $(2r+1)^2\equiv5\pmod m$, coincidence forces $m\mid5$; the unique root $2$ modulo $5$ is indeed fixed. Thus every passing modulus other than $1,5$ distinguishes the blocks by their labeled residues. The smallest witness is $m=11$ with $v=(3,1)$, giving $7$ for $A$ and $3$ for $B$. An observer who combines the conjugate roots $\{3,7\}$ into one label loses the distinction. Interpreting the register as a proper clock requires a separate coupling law.
+
+A composite modulus identifies the factor at which the labels collide. For each passing $m$, the relation $(2r+1)^2\equiv5\pmod m$ and $25\nmid m$ give $\gcd(2r+1,m)=\gcd(5,m)$. Take $m=55$ and incident slope $r=47$. The outputs $7,47$ both reduce to $2$ modulo $5$ and reduce to $7,3$ modulo $11$.
+
+<a id="mirror-arc-qomega-native-root-memory"></a>
+
+**Can the same apparatus identify the route after discarding the incident slope?** `MODEL / ARGUED` Take the [native one- and two-turn loops](#mirror-arc-qomega-native-cut-prime-label) with equal route priors. Fix $X>0$ and prepare each legal pair $(m,r)$ with probability $e^{-m/X}/S(X)$, where $S(X)=\sum_m a(m)e^{-m/X}$. Each modulus contributes once per root. The observer reads the modulus and final slope. An observer who remembers the incident slope identifies the route on every trial except at $m=1,5$. Each of these moduli has a single root and entails error probability $1/2$. The minimum error is consequently
+
+$$
+P_{\rm ref}(X)=\frac{e^{-1/X}+e^{-5/X}}{2S(X)}.
+$$
+
+After the incident slope is discarded, route $B$ leaves the uniform root distribution at each modulus intact, and route $A$ permutes the same root set by $r\mapsto-1-r$. Their final distributions agree term for term. The minimum error then equals $1/2$ at every scale. Both experiments use the same preparation and spin transport.
+
+Calibrate the denominator with the linear term $cX$ and call the resulting prediction $P_{\rm lin}$. With $E(X)=S(X)-cX$,
+
+$$
+P_{\rm ref}-P_{\rm lin}=-\frac{(e^{-1/X}+e^{-5/X})E(X)}{2cXS(X)}.
+$$
+
+The [three enclosed zeros of the corner residual](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396224721) therefore also locate crossings of the true route error and the linear prediction. Each crossing reverses direction.
+
+<a id="mirror-arc-qomega-native-cut-order-bracket"></a>
+
+**What can record the order of two blocks with one and two right turns?** `MODEL / ARGUED` Compare the chronological words $AB$ and $BA$ in the [right-turn register for the native loops](#mirror-arc-qomega-native-cut-prime-label). By [@thm-ou-eight-loop-native-word], they start and close at the same base and both have $16$ edges, three cyclic right turns, and signed transport $H^2$, where $H$ is the native spin of one block. In both experiments add the same observer operation at the join. Update the integer register by $F(p,q)=(q,p+q)$ a total of $n$ times. Each block still counts its incoming turn according to the original convention. The operation acts on the observer coordinates. Since $A$ writes $J$ and $B$ writes $J^2=-I$, with $J(p,q)=(-q,p)$, the two outputs are $-x,-y$ for $x=F^nJv$ and $y=JF^nv$.
+
+Put $h=p^2+q^2$, $d=p^2+pq-q^2$, and let $f_0=0,f_1=1,f_{k+2}=f_{k+1}+f_k$. For every $n\ge0$,
+
+$$
+x\cdot y=(-1)^n h,\qquad \det[x,y]=f_{2n}d,\qquad
+x-y=f_n(2p+q,p-2q).
+$$
+
+The rows of $F^n$ are $(f_{n+1}-f_n,f_n)$ and $(f_n,f_{n+1})$. Substitution gives the identities using $\det F^n=(-1)^n$ and $f_n(2f_{n+1}-f_n)=f_{2n}$. The common minus sign leaves the dot product, determinant and projective reading unchanged. The squared overlap in the register frame is therefore
+
+$$
+\kappa(x,y)=\frac{h^2}{h^2+f_{2n}^2 d^2}.
+$$
+
+Starting from $(3,1)$ and updating once at the join gives $x=(3,2)$ and $y=(-4,1)$. Their determinant is $11$. The rational rays differ and have squared overlap $100/221$, yet the two rays agree modulo $11$. Equal native signed transport, edge and turn counts, and even this modular ray reading can thus coexist with an exact coordinate record of the block order.
+
+More generally, take a primitive input and any prime $\ell$. The two output vectors remain nonzero modulo $\ell$ because $F$ and $J$ are unimodular. Their rays coincide modulo $\ell$ exactly when $\ell\mid f_{2n}d$. The signed coordinate pairs agree modulo $\ell$ if and only if $\ell\mid f_n\gcd(5,d)$. Indeed, a common divisor of the linear factors $2p+q,p-2q$ in $x-y$ divides $5p$ and $5q$, so their gcd is $1$ or $5$. Both factors vanish modulo $5$ precisely when $p\equiv2q\pmod5$, equivalently $5\mid d$ by $(2p+q)^2=4d+5q^2$.
+
+<a id="mirror-arc-qomega-six-block-records"></a>
+
+**How many final register readings do 64 six-block paths produce?** `MODEL / ARGUED` Use the observer register of the [two-block order experiment](#mirror-arc-qomega-native-cut-order-bracket). Apply $F(p,q)=(q,p+q)$ after each block. The final update is common and invertible. On projective coordinates, blocks $A,B$ together with the update act by $FJ,F$, respectively. Since $JFJ^{-1}=-F^{-1}$, each word of length $n\ge1$ acts projectively by $F^kJ^e$. Write $a_i=1$ for $A$ and $a_i=0$ for $B$. Let $s_j=\sum_{i>j}a_i\bmod2$ for $0\le j\le n$ be the suffix parities. Then $e=s_0$ and $s_n=0$. Moving the quarter turns through the successive updates gives $k=n-2m$ where $m=s_1+\cdots+s_{n-1}$. Since $a_i=s_{i-1}\mathbin{\mathrm{xor}}s_i$, each pair $(m,e)$ represents exactly $\binom{n-1}{m}$ words.
+
+All $2n$ endpoint rays are distinct for every nonzero rational input ray. For the same $e$, equality at different exponents would give a rational eigenline of a nonzero power of $F$. Its eigenvalues have distinct absolute values, and both eigenlines have irrational slopes. For different $e$, the exponents differ by an even integer. Equality would require a real eigenline of $F^{2j}J$, whose square equals $-I$.
+
+At $n=6$ all 64 paths have 48 native edges and signed transport $H^6$. The register has 12 rational projective endpoints. A signed representative can acquire a word-dependent overall sign. For each parity the six projective multiplicities are $1,5,10,10,5,1$. Restricting to three $A$ blocks leaves 20 paths with the same nine right turns. Now $s_0=1,s_6=0$, and the suffix string has two runs of ones and two runs of zeros. For $m=1,2,3,4$, splitting the $m+1$ ones and $6-m$ zeros into two nonempty runs each gives $m(5-m)$ choices. The four multiplicities are $4,6,6,4$. Under the uniform prior on these 20 paths, a single final reading gives optimal success $4/20$ for guessing the entire word. The 64 paths here are six-letter words. A correspondence with the bilateral gates of §38.18 would require an explicit encoding.
+
 ## Calibration against the Riemann zeros
 
 The [frozen Riemann hypothesis](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) places each nontrivial zero on the critical line. The closed-arc measurement below specifies how those zeros enter the filter.
@@ -105,3 +298,17 @@ This gives the six prime registers an exact arithmetic interpretation. Address a
 **How can the six prime generators act exactly on one eight-by-eight table?** `MODEL / ARGUED` In the subset basis of the [common coefficient field](#mirror-arc-qomega-six-prime-transport-field), assign the address bits for $2,3,5$ to rows and those for $7,11,13$ to columns. For the bit associated with $p$, let $B_p$ take $e_j$ to the bit-flipped $e_{j'}$ when that bit is zero and to $p e_{j'}$ when it is one. Thus $B_p^2=pI$. On a rational coefficient table $X$, multiplication by $\sqrt p$ acts as $X\mapsto B_pX$ for a row bit and as $X\mapsto XB_p^\top$ for a column bit. The six maps commute and their subset products take the unit address to every basis element. These bilateral maps realize faithful regular multiplication on the $64$-dimensional coefficient space.
 
 An observer retaining only the eight row slots can take the marginal $\rho_L(X)=XX^\top/\operatorname{Tr}(XX^\top)$ for $X\ne0$. Compare $X=I$ to $X'=U$, where $U$ swaps each adjacent pair of columns. Both initially give $I/8$. After the right-side $\sqrt7$ update, $B_7^\top B_7$ has alternating diagonal entries $1,49$ on zero-based addresses. The total trace is $200$. The total probability of even rows is $1/50$ in the first preparation and $49/50$ in the second. The initial row marginal therefore cannot determine the subsequent row distribution under this same update. A quantum-filter realization can use the contraction $B_7/7$ and condition on success. Both preparations have success probability $25/49$. Predictions for the full measurement also require the other outcome.
+
+<a id="mirror-arc-qomega-frozen-nonsquare-edge"></a>
+
+The [projective spin calculation](#mirror-arc-qomega-rational-spin-holonomy) uses the product $\|u\|^2\|v\|^2$ at adjacent integer vertices. On the octant grid produced by three edge-sum subdivisions, the following frozen result identifies an obstruction with an explicit address.
+
+::: {.theorem #thm-ou-octant-depth-three-not-all-square title="A nonsquare product of squared norms in the depth-three octant grid" lean="D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame.result"}
+Start from the ordered triangle $(e_1,e_2,e_3)$ and apply the following split three times. For $(a,b,c)$ take the unreduced integer sums $U=a+b,V=b+c,W=c+a$. Its ordered children are $(a,U,W),(U,b,V),(W,V,c),(U,V,W)$. In each child follow the edges from the first vertex to the second, the second to the third, and the third back to the first. Some resulting triangle has an edge for which the product of the squared endpoint norms is not a square in the natural numbers.
+:::
+
+::: proof
+At each level choose the first child $(a,b,c)\mapsto(a,a+b,c+a)$. The third-level vertices are $(1,0,0),(3,1,0),(3,0,1)$. The edge $(1,0,0)\to(3,1,0)$ has squared endpoint norms $1$ and $10$. Since $3^2<10<4^2$, the product is not a square in the natural numbers. The full proof is checked by the Lean kernel.
+:::
+
+The square root for this edge introduces $\sqrt{10}$. This tests the normalization factor on one edge. The minimal coefficient field of the entire spin loop also depends on the Hamilton product of the three oriented edge factors and on projective scaling.
