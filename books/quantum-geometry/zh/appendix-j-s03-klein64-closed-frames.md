@@ -1,0 +1,812 @@
+# J.3 逐拍穿喉的闭合帧：分类、失稳与对称保护 {#sec-klein64-closed-frames}
+
+[§39.11.3](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3) 把一拍定义为先去相干、再穿喉。哪些态一拍之后回到自身？回到自身以后，一点小偏差是被抹平，还是被放大？这两个问题决定了那里的平衡闭合帧 $\rho^*$ 能不能当作回路的稳定归宿。
+
+答案可以先用一句话说出：闭合帧很多，但除了八个对角槽，没有一个经得起任意小的扰动；有一个只用有理运算的量每拍严格上升，由此每条轨道都收敛到单独一个闭合帧，而且按勒贝格测度几乎所有初态都落进八个对角槽之一，领先够多的槽一定胜出；闭合帧排成一个以八个槽为顶点的单纯形骨架，带 $m$ 个槽权重的闭合帧至少有 $m-1$ 个失稳方向；一组彼此相干、与外面没有相干的槽，凭一个介于最大对角元与最大本征值之间的有效权重参加竞争；两个槽的吸引域的界面在棱上的鞍点处与“两个对角元相等”的超平面相切，偏离由它们与第三方的相干的平方定出；平衡闭合帧只在对称保护下才稳定，保护它的恰是在八个槽上可迁的置换群；去相干强过一个临界强度，带相干的闭合帧整个消失。换成任意的去相干矩阵，结论的形状不变：稳定的闭合帧恰是去相干分不开的那一类槽里的纯态，几乎所有初态落到其中之一。一拍映射本身是 `MODEL`，本页的结论都是由它出发的手工推导，其中用到两条文献结果：收敛一节的 Łojasiewicz 梯度不等式，和带符号的计数里布劳威尔度的性质；最后一节列出只有浮点证据（`NUM`）或尚未证明的部分。
+
+全页记号如下。$\rho$ 是 $8\times8$ 有理实对称半正定、迹为一的矩阵。$D_\eta$ 把计算基下每个非对角元乘以 $c=1-\eta$，$c$ 称为保留率。$\Theta(R)=R^2/\operatorname{Tr}(R^2)$，一拍是 $T_\eta=\Theta\circ D_\eta$。拍中态记为 $\sigma=D_\eta\rho$，$\tau=\operatorname{Tr}\sigma^2$，所以一拍把 $\rho$ 送到 $\sigma^2/\tau$。闭合帧是 $T_\eta$ 的不动点。$J$ 是全一矩阵；对角槽 $E_{ii}$ 是只有一个对角元为 $1$ 的态；视界态是 $I_8/8$。
+
+**制备第 $k$ 拍的相干帧需要多少份输入？** 若设备只能取得未知密度态的独立副本，任意有限份都不足以在每个输入上以正概率精确输出 $\Theta(\rho)$。若允许随机制备实纯态，并让副本数随测量结果而定且无固定上限，就有协议在每个正定实态上几乎必停，所有成功记录合在一起恰好输出 $\Theta(\rho)$，而任何在整个正定域上精确的协议，在每个奇异实态上有限停止并成功的概率都是零。[随机停止的成功域](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7419334461) · [固定副本数的限制](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7418792156)
+
+若帧源提供同一个未知实纯化 $|B\rangle=\sum_{ia}B_{ia}|i,a\rangle$ 的独立副本，设备就可以相干地访问环境标签 $a$。给定每拍的去相干强度，要对每个输入都以正概率精确制备第 $k$ 拍的 $64$ 槽纯帧，单次实验最少须备 $N=2^k$ 份（$k\ge1$）。把输入两两配对，每对成功时留下一个下一拍的纯帧。逐层重复 $k$ 次，所有配对都成功时便得到目标。[§39.11.3 的一拍构造](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
+
+两槽就能看出为什么少一份也不够。取 $|B\rangle=x|0,0\rangle+y|1,1\rangle$，其中 $x,y$ 为实数，$x^2+y^2=1$。去相干保留对角元，每拍把这两个振幅平方再归一，所以最终振幅正比于 $(x^N,y^N)$。对 $n$ 份输入，每个成功 Kraus 算子线性作用于 $|B\rangle^{\otimes n}$，给这两槽的振幅 $q_0,q_1$ 都是 $n$ 次齐次多项式。成功时输出为指定的纯态，每个这样的算子都须满足 $y^N q_0=x^N q_1$。齐次性把单位圆上的等式延拓到整个实平面。因 $x^N,y^N$ 互素，$x^N$ 整除 $q_0$，$y^N$ 整除 $q_1$。若 $n<N$，两者只能全为零，在这族输入上成功概率便是零。[副本下界与最优联合成功率](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7419132508)
+
+## 闭合帧长什么样
+
+闭合帧满足一个矩阵方程 $\tau\rho=\sigma^2$。这个方程看起来宽松，其实把闭合帧限制得很紧：对角元决定分块，每块上至多两个特征值，两个特征值的比由一个二次方程定出。下面设 $0<\eta<1$，$\rho$ 是闭合帧，$\Delta$ 是 $\rho$ 的对角部分。
+
+**对角元决定分块。** 去相干只缩非对角元，所以 $\sigma=c\rho+\eta\Delta$。把 $\rho=(\sigma-\eta\Delta)/c$ 代入 $\tau\rho=\sigma^2$，解出
+
+$$
+\Delta=\frac{\sigma(\tau-c\sigma)}{\tau\eta}.
+$$
+
+于是 $\Delta$ 是 $\sigma$ 的多项式，与 $\sigma$ 交换，也与 $\rho=(\sigma-\eta\Delta)/c$ 交换。把 $\rho\Delta=\Delta\rho$ 逐元写出，就是 $\rho_{ij}(\rho_{ii}-\rho_{jj})=0$：对角元不同的两个指标之间没有相干。闭合帧因此按对角元的等值集分块。
+
+**每块至多两个特征值。** 在对角元同为 $\delta$ 的一块上，$\sigma=c\rho+\eta\delta I$ 与 $\rho$ 同时对角化，$\rho$ 的每个特征值 $\lambda$ 都满足
+
+$$
+\tau\lambda=(c\lambda+\eta\delta)^2 .
+$$
+
+这是 $\lambda$ 的二次方程，所以至多两个根。有两个时，根与系数的关系给出 $\lambda_+\lambda_-=\bigl(\tfrac{\eta}{c}\bigr)^2\delta^2$，因而 $\lambda_->0$。只有一个特征值时它等于对角值，该块是平谱的，$\rho=\delta I$。
+
+**二次方程定出比值。** 设块的大小为 $m$，$\lambda_+$ 的重数为 $k$，记 $\mu=\lambda_+/\delta$，则 $\lambda_-/\delta=\eta^2/(c^2\mu)$。块的迹为 $k\lambda_++(m-k)\lambda_-=m\delta$，化为
+
+$$
+k\mu^2-m\mu+(m-k)\frac{\eta^2}{c^2}=0 .
+$$
+
+**反过来，这些条件也够用。** 任取互不相交的指标块，块外的元全取零。在每块上取一个对角元恒为 $k/m$ 的秩 $k$ 正交投影 $\Pi$，再取上式的一个根 $\mu$，令块上 $\rho=\delta\bigl[\mu\Pi+\tfrac{\eta^2}{c^2\mu}(I-\Pi)\bigr]$，其中 $\delta=\tau\mu/(c\mu+\eta)^2$；平谱块与单点块取 $\delta=\tau$；最后由总迹为一定出 $\tau$。这样拼出的态都是闭合帧。验算分两步。块上的对角元是 $\delta\bigl[\mu\tfrac km+\tfrac{\eta^2}{c^2\mu}\tfrac{m-k}{m}\bigr]$，由上面的二次式恰为 $\delta$。块上 $\sigma$ 的两个特征值是 $\delta(c\mu+\eta)$ 与 $\eta\delta(c\mu+\eta)/(c\mu)$，由 $\delta$ 的取法，平方后分别等于 $\tau\lambda_+$ 与 $\tau\lambda_-$。
+
+**强度一半时的维数—权重互换。** $\eta=\tfrac12$ 时 $\eta/c=1$，二次式分解为 $(\mu-1)\bigl(k\mu-(m-k)\bigr)$：两个特征值关于对角值互为反演，$\lambda_+\lambda_-=\delta^2$。整块 $m=8$、$\delta=\tfrac18$ 时
+
+$$
+\lambda_+=\frac{8-k}{8k},\qquad \lambda_-=\frac{k}{8(8-k)},\qquad k=1,2,3 .
+$$
+
+$k$ 维子空间共占权重 $(8-k)/8$，补空间占 $k/8$：维数与权重互换。三组数值为：$k=1$ 时 $\tfrac78,\ \tfrac1{56}$；$k=2$ 时 $\tfrac38,\ \tfrac1{24}$；$k=3$ 时 $\tfrac5{24},\ \tfrac3{40}$。对角元恒为 $k/8$ 的投影可取 $k$ 个 Walsh 特征（见下文对称保护一节）的投影之和。$k=1$ 且取平凡特征，就得到正文的 $\rho^*=(I_8+6J_8)/56$。
+
+**等幅块。** 在 $m$ 个槽上取 $\rho=(1-x)I_m/m+xJ_m/m$，其余元为零。一拍保持这个形状：
+
+$$
+x\mapsto\Phi_m(x)=\frac{2cx+(m-2)c^2x^2}{1+(m-1)c^2x^2} .
+$$
+
+平谱态（$x=0$）以外的闭合帧满足
+
+$$
+(m-1)c^2x^2-(m-2)c^2x+(1-2c)=0 .
+$$
+
+$m=8$ 时即 $7c^2x^2-6c^2x+(2\eta-1)=0$。$\lambda_+$ 单重的单块闭合帧都是这种形状，只差一个对角符号矩阵的共轭：对角元恒为 $1/m$ 的秩一投影，其向量的分量只能是 $\pm1/\sqrt m$。
+
+**秩二的块：闭合的等边多边形（手工推导）。** $\lambda_+$ 二重时，要取对角元恒为 $2/m$ 的秩二投影。这样的投影可以全部写出：取 $m$ 个角 $\theta_1,\dots,\theta_m$，令
+
+$$
+\Pi_{ij}=\frac2m\cos(\theta_i-\theta_j),\qquad \sum_{l=1}^m e^{2\mathrm i\theta_l}=0 .
+$$
+
+右边的条件说的是：$m$ 个单位向量 $e^{2\mathrm i\theta_l}$ 首尾相接，围成一个闭合的等边 $m$ 边形。验算：$\Pi=\tfrac2mFF^{\!\top}$，$F$ 的第 $l$ 行是 $(\cos\theta_l,\sin\theta_l)$；$\Pi^2=\Pi$ 当且仅当 $F^{\!\top}F=\tfrac m2I_2$，即 $\sum_l\cos2\theta_l=\sum_l\sin2\theta_l=0$。反过来，对角元恒为 $2/m$ 的秩二投影都是这样：把它写成 $UU^{\!\top}$，$U$ 的两列标准正交，各行的长度就都是 $\sqrt{2/m}$。把所有的角同时转动不改变 $\Pi$；把某一个 $\theta_l$ 加上 $\pi$ 相当于对角符号共轭。
+
+所以这一类块带着 $m-3$ 个连续参数。$m=3$ 时只有正三角形，块是孤立的；$m=4$ 时闭合的等边四边形是菱形，有一个参数，即菱形的夹角；$m=8$ 时有五个参数。这是闭合帧里连续族的来源。二次式对 $k=2$ 有实根的条件是 $\eta/c\le m/\bigl(2\sqrt{2(m-2)}\bigr)$：$m=8$ 时是 $\eta\le2/(2+\sqrt3)\approx0.536$（即下文的 $\eta_c(4)$），$m=4$ 时是 $\eta\le\tfrac12$（等号处两个特征值相等，块退化成平谱块，所以真正的秩二块出现在 $\eta<\tfrac12$）。菱形压扁成两条重合的边时（$\theta=(0,\tfrac\pi2,0,\tfrac\pi2)$），块分成两个带相干的两槽帧；所以 $\eta<\tfrac12$ 时，两个带相干的两槽帧的直和不是孤立的闭合帧，它在一条连续的闭合帧曲线上。一般的 $k$ 同理：$\Pi=\tfrac kmFF^{\!\top}$，$F$ 的各行是 $\mathbb R^k$ 里的单位向量，$F^{\!\top}F=\tfrac mkI_k$。
+
+### 六种读法共用的闭合帧 {#klein64-common-readout-fixed-points}
+
+以 $A$ 表示六种行列读法共用的实密度表。先取 $\eta=0$，闭合帧 $A=P/k$，其中 $P$ 是秩 $k$ 的正交投影。共读条件 $A_{0i}=A_{ii}$ 给出 $\sum_i P_{0i}=k$。记 $s=\sum_{i=0}^7 e_i$，由于 $2P-I$ 是正交矩阵，$2k-1=\langle s,(2P-I)e_0\rangle\le\sqrt8$，故 $k=1$。十六个子空间等幅纯态都在平方归一化下不变。[子空间纯态的分类](ch14-s02-pauli-syndromes.md#sec-pauli-syndrome-parity)
+
+在 $0<\eta<1$ 时，由本节的对角分块结论，$A$ 与自己的对角部分交换。$\eta=1$ 时闭合帧本身已经对角化。写 $d_i=A_{ii}$，共读条件把交换子的 $0i$ 项化为 $d_i(d_i-d_0)=0$。每个非零 Gram 向量与原点向量的内积和两者的模平方都等于 $d_0$，因此它们相同，$A$ 是秩一态。若有 $h$ 个正对角元，$D_\eta A$ 在该支撑上至少为 $\eta I_h/h$，平方后仍有秩 $h$。闭合要求 $h=1$，只有 $E_{00}$ 符合。例如从八槽等幅纯态出发，取 $\eta=1/2$，一拍后每个 $ii$ 槽比 $0i$ 槽大 $1/88$（$i\ne0$）。[共读闭合帧的手工推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7413572038)
+
+## 线性化与失稳判据
+
+闭合帧精确地回到自身。可是初态一旦偏开一点，偏差每拍乘以多少？在闭合帧处对无迹对称扰动 $Y$ 求导：
+
+$$
+DT(Y)=L(Y)-\operatorname{Tr}\bigl(L(Y)\bigr)\rho,\qquad L(Y)=\frac{\sigma\,D_\eta Y+D_\eta Y\,\sigma}{\tau}.
+$$
+
+$DT$ 的特征值称为乘子；$8\times8$ 无迹对称矩阵有 $35$ 维，乘子按重数共 $35$ 个。因为 $L(\rho)=2\sigma^2/\tau=2\rho$，在“$\rho$ 的倍数加无迹部分”的分解下 $L$ 是块三角的，所以 $L$ 在全体对称矩阵上的谱等于 $DT$ 的谱添上一个 $2$。$L$ 是两个自伴算子的复合：$A(Z)=(\sigma Z+Z\sigma)/\tau$ 半正定；$D_\eta$ 正定，在对角矩阵上是 $1$，在零对角矩阵上是 $c$。所以 $L=A\circ D_\eta$ 相似于对称半正定算子 $D_\eta^{1/2}AD_\eta^{1/2}$，乘子全是非负实数。
+
+先看三个闭合帧。
+
+| 闭合帧 | 乘子（重数） | 结论 |
+|---|---|---|
+| 对角槽 $E_{ii}$ | $c$（7），$0$（28） | $\eta>0$ 时吸引 |
+| 视界 $I_8/8$ | $2$（7，对角方向），$2c$（28，相干方向） | 从不吸引 |
+| $\rho^*$（$\eta=\tfrac12$） | $\tfrac7{16}$（1），$\tfrac{27\pm\sqrt{217}}{32}$（各 7），$\tfrac14$（20） | 鞍点，$\tfrac{27+\sqrt{217}}{32}\approx1.304$ |
+
+一般的闭合帧不必逐个算谱。下面的判据只要找到一个扰动方向。
+
+**判据。** 若有对称矩阵 $Z$ 满足 $\operatorname{Tr}(Z\rho)=0$ 且
+
+$$
+2\operatorname{Tr}(Z\sigma Z)>\tau\Bigl(\lVert Z_{\rm diag}\rVert^2+\tfrac1c\lVert Z_{\rm off}\rVert^2\Bigr),
+$$
+
+则 $DT$ 有大于 $1$ 的乘子。这里 $Z_{\rm diag}$、$Z_{\rm off}$ 是 $Z$ 的对角与非对角部分，范数是各元平方和的平方根。
+
+证明如下。记二次型 $q(Z)=\langle Z,AZ\rangle-\langle Z,D_\eta^{-1}Z\rangle$，它正是判据两边之差除以 $\tau$。由 $\sigma^3=\tau\rho\sigma$ 得 $q(\sigma)=2\operatorname{Tr}(\rho\sigma)-\operatorname{Tr}(\rho\sigma)=\operatorname{Tr}(\rho\sigma)>0$；$\sigma$ 与 $Z$ 的交叉项是 $\langle A\sigma,Z\rangle-\langle\rho,Z\rangle=\operatorname{Tr}(\rho Z)=0$。所以 $q$ 在 $\sigma$ 与 $Z$ 张成的二维空间上正定。换元 $Z=D_\eta^{1/2}V$ 后，这说明对称算子 $D_\eta^{1/2}AD_\eta^{1/2}$ 在一个二维子空间上的瑞利商大于 $1$，由极小极大原理它至少有两个大于 $1$ 的特征值。$L$ 与它相似，去掉一个 $2$ 之后，$DT$ 还剩一个大于 $1$ 的乘子。
+
+**结论（手工推导）。** $0<\eta<1$ 时，除八个对角槽外，每个闭合帧都至少有一个大于 $1$ 的乘子。
+
+证明不需要第一节的分类，只要一个扰动方向：把两个带权重的槽一个放大、一个缩小。记 $B_{kl}=\sigma_{kl}\rho_{kl}$，它的对角元是 $\rho_{kk}^2$，非对角元是 $c\rho_{kl}^2$；再记 $b_k=\sum_lB_{kl}=(\rho\sigma)_{kk}$。对实向量 $z$，令 $W=\operatorname{diag}(z)$，$Z=W\sigma+\sigma W$，即 $Z_{kl}=(z_k+z_l)\sigma_{kl}$。用 $\sigma^2=\tau\rho$ 直接算得
+
+$$
+\operatorname{Tr}(Z\rho)=2\sum_kz_kb_k,\qquad 2\operatorname{Tr}(Z\sigma Z)-\tau\Bigl(\lVert Z_{\rm diag}\rVert^2+\tfrac1c\lVert Z_{\rm off}\rVert^2\Bigr)=4\tau\,z^{\!\top}Bz .
+$$
+
+算法是：括号里的量等于 $\sum_{k,l}(z_k+z_l)^2B_{kl}=2\sum_kz_k^2b_k+2z^{\!\top}Bz$；而 $\operatorname{Tr}(Z\sigma Z)=3\operatorname{Tr}(W\sigma W\sigma^2)+\operatorname{Tr}(W^2\sigma^3)=\tau\bigl(3z^{\!\top}Bz+\sum_kz_k^2b_k\bigr)$。
+
+闭合帧不是对角槽，就至少有两个槽 $i\ne j$ 的权重为正。取 $z=e_i/b_i-e_j/b_j$，则 $\sum_kz_kb_k=0$，并且
+
+$$
+z^{\!\top}Bz=\frac{\rho_{ii}^2}{b_i^2}+\frac{\rho_{jj}^2}{b_j^2}-\frac{2c\rho_{ij}^2}{b_ib_j}\ \ge\ \frac{2\bigl(\rho_{ii}\rho_{jj}-c\rho_{ij}^2\bigr)}{b_ib_j}>0 .
+$$
+
+前一步是两个平方项的算术—几何平均不等式；后一步因为半正定给出 $\rho_{ij}^2\le\rho_{ii}\rho_{jj}$，而 $c<1$。所以判据成立。
+
+这个方向还给出乘子的下界。$Z$ 与 $\sigma$ 在判据证明的二次型下没有交叉项，而 $\sigma$ 对应特征值 $2$，所以最大的乘子不小于 $Z$ 的瑞利商，即
+
+$$
+\lambda_{\max}\ \ge\ 1+\frac{2q}{q+1/b_i+1/b_j},\qquad q=z^{\!\top}Bz .
+$$
+
+右边不超过 $2$，因为 $B$ 各元非负给出 $z^{\!\top}Bz\le\sum_kz_k^2b_k$；所以去掉 $L$ 的那个特征值 $2$ 之后，这个下界仍然落在 $DT$ 的谱里。对 $\eta=\tfrac12$ 的 $\rho^*$，右边是 $\tfrac{134}{103}\approx1.3010$，真值是 $\tfrac{27+\sqrt{217}}{32}\approx1.3041$。
+
+**各类闭合帧上的乘子（手工推导）。** 对第一节的各类闭合帧，失稳的乘子可以算出来，或者估得更准。
+
+- 支撑上的对角元取两个以上的值。每个块的 $\rho_B$ 都满足 $L(\rho_B)=2\rho_B$，所以 $L$ 的特征值 $2$ 至少二重，$DT$ 有乘子 $2$。
+- 支撑上的对角元恒为 $\delta=1/m$（$m\ge2$），且平谱，$\rho=I_m/m$。取支撑上对角、无迹的 $Z$，判据左边是 $(2/m)\lVert Z\rVert^2$，右边是 $(1/m)\lVert Z\rVert^2$。
+- 两个特征值，$\lambda_+$ 的重数至少为二。设 $\Pi$ 为 $\lambda_+$ 的特征投影，取无迹的 $Z=\Pi Z\Pi\ne0$。这时 $\operatorname{Tr}(Z\rho)=\lambda_+\operatorname{Tr}Z=0$；判据左边为 $2(c\lambda_++\eta\delta)\lVert Z\rVert^2$，右边至多 $\tau\lVert Z\rVert^2/c$。由 $\tau\lambda_+=(c\lambda_++\eta\delta)^2$，判据化为 $c\lambda_+>\eta\delta$，而 $\lambda_+\lambda_-=(\eta\delta/c)^2$ 与 $\lambda_+>\lambda_-$ 正好给出它。乘子至少为 $2c\lambda_+/(c\lambda_++\eta\delta)$。
+- 两个特征值，$\lambda_+$ 单重。这是 $x>0$ 的等幅块，记 $y=cx$。$m=2$ 时乘子为 $2/(1+y^2)=1/c$。$m\ge3$ 时，取分量和为零的向量 $v$，在 $Y_1=\operatorname{diag}(v)$ 与 $Y_2=v\mathbf 1^{\!\top}+\mathbf 1v^{\!\top}-2\operatorname{diag}(v)$ 张成的空间上
+  $$
+  L=\frac{1}{1+(m-1)y^2}\begin{pmatrix}2&2c(m-2)y\\ y&c\bigl(2+(m-4)y\bigr)\end{pmatrix}.
+  $$
+  闭合条件等价于 $1+(m-1)y^2=c\bigl(2+(m-2)y\bigr)$。代入后，特征多项式在 $1$ 处的值为
+  $$
+  -\frac{2y(1-c)}{c\bigl(2+(m-2)y\bigr)}<0,
+  $$
+  两个特征值都是实数，所以有一个大于 $1$。$m=8$、$\eta=\tfrac12$、$y=\tfrac37$ 时矩阵为 $\bigl(\begin{smallmatrix}7/8&9/8\\3/16&13/16\end{smallmatrix}\bigr)$，特征方程 $16\lambda^2-27\lambda+8=0$，这就是表中 $\rho^*$ 的七重鞍方向。
+
+负根 $x<0$ 的等幅帧，大特征值落在 $m-1$ 维补空间上：$m\ge3$ 时属于第三种情形，$m=2$ 时与正根只差符号共轭。闭合可以精确成立，但在全空间里只有八个对角槽稳得住。
+
+## 纯态的归宿
+
+对角槽是唯一的稳定闭合帧，那么从一个纯态出发，轨道会落进哪一个槽？答案由最大的振幅决定：最大 $\lvert\psi_i\rvert$ 唯一时，轨道几何收敛到第 $i$ 个槽。并列时，轨道停在并列的那几个槽上，留下的相干由下文的等幅块决定。
+
+**化为正矩阵的递推。** 对角符号矩阵 $S$ 满足 $D_\eta(SXS)=SD_\eta(X)S$，所以改变 $\psi$ 的符号不改变任何对角元，可设 $\psi\ge0$。$\psi_i=0$ 的行与列始终为零，可以去掉；设剩下 $d\le8$ 个坐标。$D_\eta$ 与对角矩阵的合同变换交换，$\Theta$ 对正倍数不敏感。记 $w_i=\psi_i^2$，$W=\operatorname{diag}(w)$，令
+
+$$
+K_0=J,\qquad A_n=D_\eta K_n,\qquad K_{n+1}=A_nWA_n ,
+$$
+
+则对 $n$ 归纳得 $\rho_n\propto\operatorname{diag}(\psi)\,K_n\,\operatorname{diag}(\psi)$。记 $a_l=w_lK_n(l,l)$，则 $\rho_n(l,l)=a_l/\sum_k a_k$。每个 $K_n$ 半正定，各元严格为正，因而 $K(a,b)^2\le K(a,a)K(b,b)$。下面反复用到 $K'=AWA$ 的元：$K'(a,b)=\sum_lw_lA(a,l)A(l,b)$，其中 $A(l,l)=K(l,l)$，$A(a,l)=cK(a,l)$（$a\ne l$）。
+
+**成对锥。** 取 $w_i\ge w_j$。若 $K$ 半正定、各元非负，$K(i,i)\ge K(j,j)$，且对每个 $k\notin\{i,j\}$ 有 $K(i,k)\ge K(j,k)$，则 $K'=(D_\eta K)W(D_\eta K)$ 仍满足这些条件，并有余量
+
+$$
+K'(i,i)-K'(j,j)\ge(1-c^2)(w_i-w_j)K(i,i)^2,\qquad K'(i,k)-K'(j,k)\ge c(1-c)(w_i-w_j)K(i,k)K(i,i).
+$$
+
+证明先由半正定性与 $K(i,i)\ge K(j,j)$ 得 $0\le K(i,j)\le K(i,i)$。对角一式：$l\notin\{i,j\}$ 的项是 $c^2w_l\bigl(K(i,l)^2-K(j,l)^2\bigr)\ge0$；$l=i,j$ 两项合计 $w_iK(i,i)^2-w_jK(j,j)^2-c^2(w_i-w_j)K(i,j)^2$，把 $K(j,j)$ 与 $K(i,j)$ 都换成更大的 $K(i,i)$，得到 $(1-c^2)(w_i-w_j)K(i,i)^2$。非对角一式：$K'(i,k)-K'(j,k)=\sum_lw_lA(l,k)\bigl(A(i,l)-A(j,l)\bigr)$，$l\notin\{i,j\}$ 的项都非负；$l=i$ 项是 $w_icK(i,k)\bigl(K(i,i)-cK(i,j)\bigr)$，$l=j$ 项是 $w_jcK(j,k)\bigl(cK(i,j)-K(j,j)\bigr)$。按 $K(j,j)-cK(i,j)$ 的符号分两种情形。若 $cK(i,j)\ge K(j,j)$，$l=j$ 项非负，$l=i$ 项至少 $c(1-c)w_iK(i,k)K(i,i)$。若 $cK(i,j)<K(j,j)$，在 $l=j$ 项中用 $K(j,k)\le K(i,k)$，两项之和至少 $cK(i,k)\bigl[w_iK(i,i)-w_jK(j,j)-c(w_i-w_j)K(i,j)\bigr]\ge c(1-c)(w_i-w_j)K(i,k)K(i,i)$。余量非负，所以条件保持。
+
+$K_0=J$ 满足每一对 $(1,l)$ 的条件。设 $\lvert\psi_1\rvert$ 最大，则对所有 $n$ 与 $l\ne1$ 有
+
+$$
+K_n(1,1)\ge K_n(l,l),\qquad K_n(1,k)\ge K_n(l,k)\ (k\notin\{1,l\}),\qquad a_1\ge a_l .
+$$
+
+正文所说的排序性质是它的直接推论：$\rho_n(i,i)/\rho_n(j,j)=(w_i/w_j)\,K_n(i,i)/K_n(j,j)\ge w_i/w_j$。特别地 $\rho_n(1,1)$ 是最大的对角元，$\rho_n(1,1)\ge1/d$。
+
+**结论（手工推导）。** 设 $\lvert\psi_1\rvert$ 严格最大，$q_j=1-w_j/w_1$，
+
+$$
+\varepsilon_j=\min\Bigl\{\sqrt{1+\tfrac{(1-c^2)q_j}{8}}-1,\ \frac{(1-c)q_j}{2+6c}\Bigr\}.
+$$
+
+则对每个 $j\ne1$ 和每个 $n$，
+
+$$
+\rho_n(j,j)\le\frac{w_j}{w_1}(1+\varepsilon_j)^{-2n},
+$$
+
+所以 $\rho_n\to E_{11}$，收敛是几何的。下面的证明给出把 $8$ 换成支撑大小 $d$、把 $2+6c$ 换成 $2+(d-2)c$ 的常数；两项都随 $d$ 递减，所以上式成立。
+
+证明的想法是追踪一对坐标 $(1,j)$ 的比例。对 $t>0$，带比例的锥要求 $K(1,1)\ge t^2K(j,j)$ 且 $K(1,k)\ge tK(j,k)$（$k\notin\{1,j\}$）。设 $\theta_n$ 是使 $K_n$ 落在其中的最大 $t$，则 $\theta_0=1$，由上面的排序 $\theta_n\ge1$。只需证明 $\theta_{n+1}\ge\theta_n(1+\varepsilon_j)$，因为 $\rho_n(j,j)/\rho_n(1,1)=(w_j/w_1)K_n(j,j)/K_n(1,1)\le(w_j/w_1)\theta_n^{-2}$。全部估计都在原坐标里做。记 $K=K_n$，$t=\theta_n$，$K'=K_{n+1}$，$q_j(t)=1-w_j/(t^2w_1)\ge q_j$。锥与半正定性给出
+
+$$
+K(j,j)\le K(1,1)/t^2,\qquad K(1,j)\le K(1,1)/t,\qquad K(j,k)\le K(1,k)/t .
+$$
+
+**对角比。** $K'(1,1)=w_1K(1,1)^2+c^2\sum_{l\ne1}w_lK(1,l)^2$，$K'(j,j)=w_jK(j,j)^2+c^2w_1K(1,j)^2+c^2\sum_{k\notin\{1,j\}}w_kK(j,k)^2$。由 $t^2K(j,k)^2\le K(1,k)^2$，后一和式被前一和式的对应项抵消，再用上面三式，
+
+$$
+K'(1,1)-t^2K'(j,j)\ge w_1K(1,1)^2-w_jt^2K(j,j)^2-c^2K(1,j)^2(t^2w_1-w_j)\ge(1-c^2)\,q_j(t)\,a_1K(1,1).
+$$
+
+另一方面，半正定性给出 $w_lK(1,l)^2\le K(1,1)a_l$，所以 $K'(1,1)\le K(1,1)\sum_la_l$，即 $a_1K(1,1)\ge\rho_n(1,1)K'(1,1)$。合起来，$K'(1,1)-t^2K'(j,j)\ge\delta K'(1,1)$，其中 $\delta=(1-c^2)q_j(t)\rho_n(1,1)\ge(1-c^2)q_j/d$。于是 $K'(1,1)/K'(j,j)\ge t^2/(1-\delta)\ge t^2(1+\delta)$。
+
+**非对角比。** 取 $k\notin\{1,j\}$。$K'(1,k)-tK'(j,k)=\sum_lw_lA(l,k)\bigl(A(1,l)-tA(j,l)\bigr)$ 中 $l\notin\{1,j\}$ 的项都非负。$l=1$ 项是 $w_1cK(1,k)\bigl(K(1,1)-tcK(1,j)\bigr)$，括号至少 $(1-c)K(1,1)$；$l=j$ 项是 $w_jcK(j,k)\bigl(cK(1,j)-tK(j,j)\bigr)$。若 $cK(1,j)\ge tK(j,j)$，丢掉 $l=j$ 项即可。否则用 $K(j,k)\le K(1,k)/t$，两项之和至少 $cK(1,k)\bigl[w_1K(1,1)-w_jK(j,j)-cK(1,j)(tw_1-w_j/t)\bigr]$，方括号至少 $(1-c)(w_1-w_j/t^2)K(1,1)$。两种情形都给出
+
+$$
+K'(1,k)-tK'(j,k)\ge c(1-c)\,q_j(t)\,a_1K(1,k).
+$$
+
+再估计 $K'(1,k)=c\,a_1K(1,k)+c\,a_kK(1,k)+c^2\sum_{m\notin\{1,k\}}w_mK(1,m)K(m,k)$。这里 $a_k\le a_1$；对每一对 $(1,m)$ 用不带比例的锥得 $K(m,k)\le K(1,k)$；半正定性与 $w_m\le w_1$ 给出 $w_mK(1,m)\le\sqrt{a_m\,w_1K(1,1)}\le a_1$。和式共 $d-2$ 项，所以 $K'(1,k)\le c\bigl(2+(d-2)c\bigr)a_1K(1,k)$。合起来，$K'(1,k)/K'(j,k)\ge t/(1-\varepsilon')\ge t(1+\varepsilon')$，其中 $\varepsilon'=(1-c)q_j(t)/\bigl(2+(d-2)c\bigr)\ge(1-c)q_j/\bigl(2+(d-2)c\bigr)$。
+
+两个比合起来，$K_{n+1}$ 落在比例为 $t\min\{\sqrt{1+\delta},\,1+\varepsilon'\}\ge\theta_n(1+\varepsilon_j)$ 的锥里，这就是所要的增益。最后，半正定性给出 $\lvert\rho_n(k,l)\rvert\le\sqrt{\rho_n(k,k)\rho_n(l,l)}$，所以 $(1,1)$ 以外的元都几何地趋于零。
+
+**一个例子。** $\psi=(2,1,1,1,1,1,1,1)$、$\eta=\tfrac12$ 时，第一槽权重依次为 $\tfrac4{11},\ \tfrac{46}{95},\ \tfrac{20512}{30389},\dots\to1$。这里 $q_j=\tfrac34$，$\varepsilon_j=\sqrt{137/128}-1\approx0.0346$。
+
+**最大振幅并列（手工推导）。** 设 $0<\eta<1$，最大的 $\lvert\psi_i\rvert$ 恰在 $m\ge2$ 个槽上取到，这些槽的集合记为 $M$。则轨道收敛到支在 $M$ 上的等幅块（$M$ 之外的元为零）
+
+$$
+\rho_\infty=\frac{(1-x_*)I_m+x_*J_m}{m},
+$$
+
+其中 $x_*$ 是 $\Phi_m$ 在 $[0,1]$ 里最大的不动点：$\eta\le\eta_c(m)$ 时是第一节二次方程的较大根，否则是 $0$。初态带符号时，$\rho_\infty$ 的 $(i,j)$ 元再乘以 $\psi_i\psi_j$ 的符号。
+
+- 并列的槽之间不选边：交换 $M$ 中两个坐标与一拍交换，所以它们的对角元始终相等。
+- $\eta\le\eta_c(m)$ 且（$m\ge3$ 或 $\eta<\tfrac12$）时，极限带相干；特别在滞后窗口 $\tfrac12<\eta\le\eta_c(m)$ 里，平谱态 $I_m/m$ 与带相干的闭合帧在等幅线上都吸引，纯态落到带相干的那一个。
+- 这个极限不是对角槽，所以它经不起扰动：稍微打破并列，轨道就落进振幅最大的那个槽。浮点迭代里舍入误差就足以打破并列，检验时要每拍把并列的槽重新对称化。
+
+证明分五步。设 $\psi\ge0$，零分量已去掉。
+
+1. 对称。交换 $M$ 中两个槽不改变 $\psi$，而一拍与置换的共轭交换，所以每个 $\rho_n$ 在 $M$ 的置换下不变：$M$ 上的对角元都等于同一个 $d_n$，$M$ 内的非对角元都等于同一个 $x_nd_n$，对 $l\notin M$，$\rho_n(i,l)$ 与 $i\in M$ 的选取无关。各元非负，$0\le x_n\le1$，$x_0=1$。
+2. 相干比不低于 $x_*$。对 $i\ne j\in M$，记 $s=c^2\sum_{l\notin M}\rho_n(i,l)^2\ge0$，则
+   $$
+   (\sigma^2)_{ii}=d_n^2\bigl(1+(m-1)c^2x_n^2\bigr)+s,\qquad(\sigma^2)_{ij}=d_n^2\bigl(2cx_n+(m-2)c^2x_n^2\bigr)+s .
+   $$
+   两式之差是 $d_n^2(1-cx_n)^2\ge0$，分子、分母同加一个非负数不会使比值变小，所以 $x_{n+1}\ge\Phi_m(x_n)$。$\Phi_m$ 在 $[0,1]$ 上递增（见下文临界强度一节），由 $x_0=1\ge x_*$ 归纳得 $x_n\ge\Phi_m(x_*)=x_*$。
+3. 聚点在 $M$ 外为零。取轨道的任一聚点 $\bar\rho$；它是闭合帧（下文单调量一节的推论）。取 $i\in M$、$j\notin M$。上面的成对锥对 $(i,j)$ 成立，取极限得 $\bar\rho(i,i)\ge(w_i/w_j)\,\bar\rho(j,j)$，以及对 $k\notin\{i,j\}$ 有 $\psi_j\,\bar\rho(i,k)\ge\psi_i\,\bar\rho(j,k)$。闭合帧与自己的对角部分交换，即 $\bigl(\bar\rho(i,i)-\bar\rho(j,j)\bigr)\bar\rho(i,j)=0$；$w_i>w_j$，所以 $\bar\rho(i,j)=0$（$\bar\rho(j,j)=0$ 时由半正定性同样得零）。再由第二个不等式，$M$ 外两个不同的槽 $j,k$ 之间 $\bar\rho(j,k)\le(\psi_j/\psi_i)\bar\rho(i,k)=0$。所以 $M$ 外的每个槽都与别的槽不相干。
+4. $M$ 外没有权重。闭合方程 $\tau\rho=\sigma^2$ 的 $(i,i)$ 元是 $\tau\bar\rho(i,i)=\bar\rho(i,i)^2+c^2\sum_{l\ne i}\bar\rho(i,l)^2$，所以每个对角元都不超过 $\tau$；不与别的槽相干而权重为正的槽，对角元恰是 $\tau$。若 $M$ 外有这样一个槽 $j$，则 $\bar\rho(i,i)\le\tau=\bar\rho(j,j)$，与 $\bar\rho(i,i)\ge(w_i/w_j)\bar\rho(j,j)>\bar\rho(j,j)$ 矛盾。
+5. 收尾。于是 $\bar\rho$ 是支在 $M$ 上的等幅块，相干比 $\bar x$ 是 $\Phi_m$ 的不动点；由第 2 步 $\bar x\ge x_*$，而 $x_*$ 是最大的不动点，所以 $\bar x=x_*$。聚点只有这一个，轨道收敛到它。
+
+这个论证只用到成对锥、闭合帧的结构和单调量，不用收敛一节的文献结果。数值检验（`NUM`）：$200$ 个随机取的并列纯态（$m=2$ 至 $5$，各种强度，含滞后窗口），每拍对称化后的浮点迭代都收敛到上式，最大偏差 $7\times10^{-15}$。[并列情形的推导](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7412696532)
+
+## 对称保护：可迁的置换群
+
+$\rho^*$ 在全空间里是鞍点。它失稳的七个方向有什么共同点？答案是它们都把某些槽和另一些槽区别对待；只要一个对称群不区别任何槽，$\rho^*$ 在它守住的态里就是吸引的。三位地址的平移群是这样的群里最顺手的一个，下面先给一般判据，再在平移群里把一拍算到底。
+
+**协变性。** 一拍与带符号置换矩阵的共轭交换。置换把对角元换到对角元，符号矩阵把 $(i,j)$ 元乘以 $s_is_j$、不动对角元，所以它们与 $D_\eta$ 交换；$\Theta$ 与任何正交共轭交换。因此带符号置换的任一子群的不变态构成一拍下的不变集。在不变集内吸引的闭合帧，对保持该对称的扰动是稳定的。
+
+**保护的精确条件（手工推导）。** 设 $G$ 是八个槽的一个置换群，$0<\eta<\eta_c(8)$，$\rho_+$ 是等幅线上较大根对应的闭合帧（$\eta=\tfrac12$ 时就是 $\rho^*$）。则 $\rho_+$ 在 $G$ 不变的态里的失稳方向恰有“$G$ 的轨道数减一”个。所以 $\rho_+$ 在 $G$ 不变的态里吸引，当且仅当 $G$ 在八个槽上可迁。
+
+证明如下。对称矩阵在全体置换下分成三类：$I$ 与 $J$ 张成的两维；每个和为零的向量 $v$ 给出的 $Y_1(v)=\operatorname{diag}(v)$ 与 $Y_2(v)=v\mathbf 1^{\!\top}+\mathbf 1v^{\!\top}-2\operatorname{diag}(v)$，共 $7+7$ 维；对角元为零、每行和为零的矩阵，共 $20$ 维。$L$ 保持每一类，所以可以逐类看乘子。第一类里无迹的方向就是等幅线，较大根处的乘子小于 $1$（$\eta<\eta_c$ 时严格）。第三类里的 $Z$ 满足 $Z\mathbf 1=0$，两边都落在 $\lambda_-$ 的本征空间里，乘子是 $2c\lambda_-/(c\lambda_-+\eta/8)$，小于 $1$。第二类里，对每个 $v$，$L$ 在 $Y_1(v),Y_2(v)$ 上是同一个二阶矩阵，就是上文各类闭合帧乘子里第四种情形的那个；它有一个大于 $1$ 的本征值和一个小于 $1$ 的本征值，大于 $1$ 的本征方向是 $aY_1(v)+bY_2(v)$，系数 $a,b$ 与 $v$ 无关。置换 $g$ 把它送到 $aY_1(gv)+bY_2(gv)$，所以它是 $G$ 不变的，当且仅当 $v$ 是 $G$ 不变的。$G$ 不变且和为零的向量，就是在 $G$ 的每条轨道上取常值、总和为零的向量，共“轨道数减一”维。
+
+例如，三位地址的平移群与八阶循环群都可迁，所以都保护 $\rho_+$。只平移后两位的四元群有两条轨道（首位为 $0$ 的四个槽与首位为 $1$ 的四个槽），留下一个失稳方向：两组槽之间的权重差每拍放大，$\eta=\tfrac12$ 时放大约 $1.304$ 倍。
+
+**Walsh 对角化。** 取三位地址的平移群 $\mathbb Z_2^3$：$x\mapsto x\oplus a$。不变的对称矩阵形如 $\rho_{xy}=f(x\oplus y)$，在 Walsh 特征 $\chi_a(x)=(-1)^{a\cdot x}$ 下对角化：
+
+$$
+\rho=\frac18\sum_a\lambda_a\,\chi_a\chi_a^{\!\top},\qquad\sum_a\lambda_a=1,\quad\lambda_a\ge0 ,
+$$
+
+对角元恒为 $\tfrac18$。等幅线是其中平凡特征一档、其余七个特征另一档的那一条线。
+
+**扇区内的一拍。** 本节记拍中谱为 $\mu_a=c\lambda_a+\tfrac{\eta}{8}$，其和为一。一拍化为谱上的映射
+
+$$
+\mu_a'=c\,\frac{\mu_a^2}{\sum_b\mu_b^2}+\frac{\eta}{8},\qquad \mu_a'-\mu_b'=\frac{c(\mu_a+\mu_b)}{\sum_d\mu_d^2}\,(\mu_a-\mu_b).
+$$
+
+第二式是间隙律：次序与并列都被保持；两对间隙之比每拍乘以两对之和的比，和较大的一对间隙相对长得更快。
+
+**扇区内的闭合帧。** 闭合帧的谱只有两档（上档 $k$ 个特征）或者平谱（视界）。上档 $k\ge2$ 的在扇区内也不稳定：把上档内部拉开的扰动，乘子为 $2c\lambda_+/(c\lambda_++\eta/8)>1$。上档单重、取等幅线较大根的那一个在扇区内吸引：沿等幅线的乘子小于 $1$，把下档内部拉开的乘子是 $2c\lambda_-/(c\lambda_-+\eta/8)<1$。视界在扇区内的乘子是 $2c$（七个对角方向不在扇区里），所以恰在 $\eta>\tfrac12$ 时吸引。
+
+$\eta=\tfrac12$ 的 $\rho^*$ 在扇区内的乘子为 $\tfrac7{16}$（一个）与 $\tfrac14$（六个）。按上面的判据，平移群可迁，所以七个失稳方向（乘子约 $1.304$）全都不在扇区里。闭合是靠对称守住的。
+
+**收敛（手工推导）。** 设平移不变态的最大 Walsh 权重唯一。则轨道收敛，极限要么是视界，要么是以该特征为上档的两档闭合帧；$\eta\le\tfrac12$ 时极限不是视界。
+
+证明如下。把八个拍中权重按大小编号，$\mu_1$ 最大，$\mu_8$ 最小。记 $d=\mu_1-\mu_8>0$，$r_j=(\mu_j-\mu_8)/(\mu_1-\mu_8)\in[0,1)$（$j\ge2$）。由间隙律
+
+$$
+r_j'=r_j\,\frac{\mu_j+\mu_8}{\mu_1+\mu_8}\le r_j\bigl(1-\kappa_jd\bigr),\qquad\kappa_j=1-r_j(0)>0,
+$$
+
+所以 $r_j$ 不增。若 $\sum_nd_n<\infty$，则 $d_n\to0$，轨道趋于视界。否则每个 $r_j\to0$。记 $R=1+\sum_{j\ge2}r_j$，$Q=1+\sum_{j\ge2}r_j^2$，直接计算得
+
+$$
+d'=\frac{c\,d\,\bigl(2+(8-2R)d\bigr)}{1+(8Q-R^2)d^2}.
+$$
+
+$R=Q=1$ 时右边是等幅线上的映射 $\phi(d)=cd(2+6d)/(1+7d^2)$（此时 $d=cx$）。于是 $d_{n+1}=\phi(d_n)+e_n$，$e_n\to0$。$\phi$ 连续，不动点只有有限个。若 $d_n$ 不收敛，取上下极限之间的一个非不动点 $p$。$\phi(p)>p$ 时，$n$ 充分大后，从 $p$ 以上不能一步落到 $p$ 以下（用 $\phi$ 递增）；$\phi(p)<p$ 时反过来。这与无穷次往返矛盾，所以 $d_n$ 收敛到 $\phi$ 的不动点。
+
+再排除视界。$\eta<\tfrac12$ 时 $2c>1$，$d$ 很小时 $d'>d$。$\eta=\tfrac12$ 时，若 $d_n\to0$，由 $d'/d=1-O(d)$ 知 $\sum d_n=\infty$，于是 $R\to1$，此后 $d'/d=(1+3d)/(1+7d^2)>1$（$d$ 小），矛盾。
+
+下表按 $m=8$ 汇总，$\eta_c$ 见下一节。
+
+| 每拍强度 | 平移不变扇区内 | 全空间 |
+|---|---|---|
+| $\eta<\tfrac12$ | 视界排斥，八个单特征闭合帧吸引 | 只有八个对角槽吸引 |
+| $\tfrac12<\eta<\eta_c$ | 视界与闭合帧都吸引 | 同上 |
+| $\eta>\eta_c$ | 只剩视界 | 同上 |
+
+## 临界强度与跃变
+
+去相干越强，带相干的闭合帧越难维持。它在多强的去相干下消失，消失时是连续地淡出，还是一下子掉下去？
+
+**临界强度。** 等幅块的二次方程有实根，当且仅当 $(m-2)^2c^2+8(m-1)c-4(m-1)\ge0$，即
+
+$$
+\eta\le\eta_c(m)=\frac{m}{\bigl(1+\sqrt{m-1}\bigr)^2},
+$$
+
+临界处的重根是 $x_c=\frac{m-2}{2(m-1)}$（两根之和为 $(m-2)/(m-1)$）。$m=8$ 时 $\eta_c=(16-4\sqrt7)/9\approx0.602$，$x_c=\tfrac37$。$m=5$、$m=10$ 时 $\eta_c$ 是有理数 $\tfrac59$、$\tfrac58$。$m=2,\dots,8$ 的 $\eta_c$ 依次约为 $0.5000,\ 0.5147,\ 0.5359,\ 0.5556,\ 0.5729,\ 0.5883,\ 0.6019$：块越大，带相干的闭合帧撑得住越强的去相干。
+
+**根的位置。** $\eta<\tfrac12$ 时一正一负，负根大于 $-1/(m-1)$，仍是合法的态。$\eta=\tfrac12$ 时两根为 $0$ 与 $(m-2)/(m-1)$。$\tfrac12<\eta<\eta_c(m)$（$m\ge3$）时有两个正根，线上较大的吸引、较小的排斥，平谱态也吸引，是双稳。$\eta>\eta_c(m)$ 时只剩平谱态。
+
+**两种消失方式。** $m=2$ 时闭合条件是 $c^2x^2=2c-1$，相干在 $\eta\to\tfrac12$ 时连续地降到零。$m\ge3$ 时，相干在 $\eta_c(m)$ 处从 $x_c>0$ 直接掉到零，并在 $(\tfrac12,\eta_c)$ 上有滞后窗口。
+
+**从等幅纯态出发。** 取 $x=1$。$\Phi_m$ 在 $[0,1]$ 上递增，其导数的符号同 $(1-cx)\bigl(1+(m-1)cx\bigr)$；又 $\Phi_m(1)<1$，所以 $x_n$ 单调下降。$\eta\le\eta_c(m)$ 时它收敛到较大根，否则收敛到 $0$。$m=8$、$\eta=\tfrac12$ 的精确轨道就是正文的 $1,\ \tfrac{10}{11},\ \tfrac{65}{74},\ \tfrac{44590}{51479},\dots\to\tfrac67$。并列之外还有较小分量的纯态，极限相同，见上文纯态一节。
+
+## 一个只升不降的量
+
+最大对角元、纯度都可以在一拍里下降，对角纯度也是。那么一般初态的轨道会不会一直绕圈、永不落定？不会：有一个量每拍都上升，只在闭合帧上停住。
+
+**定义。** 对态 $\rho$，记 $\sigma=D_\eta\rho$，
+
+$$
+\Lambda(\rho)=\frac{\bigl(\operatorname{Tr}\sigma^3\bigr)^2}{\bigl(\operatorname{Tr}\rho\sigma\bigr)^3}.
+$$
+
+分母为正，因为 $\operatorname{Tr}\rho\sigma=c\operatorname{Tr}\rho^2+\eta\sum_i\rho_{ii}^2$。有理的态给出有理的 $\Lambda$。
+
+**结论（手工推导）。** 设 $0<\eta<1$。则 $\Lambda(T_\eta\rho)\ge\Lambda(\rho)$，等号成立当且仅当 $\rho$ 是闭合帧。
+
+证明分三步。
+
+第一步是一个恒等式。对任意对称矩阵 $X,Y$，
+
+$$
+\operatorname{Tr}Y^3-\operatorname{Tr}X^3-3\operatorname{Tr}\bigl(X^2(Y-X)\bigr)=\operatorname{Tr}\bigl[(Y-X)(Y+2X)(Y-X)\bigr].
+$$
+
+展开两边即可验证。$X,Y$ 半正定时右边非负。
+
+第二步是一个内积。$D_\eta$ 在对称矩阵上自伴且正定（对角矩阵上乘 $1$，零对角矩阵上乘 $c$），所以 $\langle U,V\rangle_\eta=\operatorname{Tr}\bigl(U\,D_\eta^{-1}V\bigr)$ 是内积，记其范数为 $\lVert\cdot\rVert_\eta$。于是 $\lVert\sigma\rVert_\eta^2=\operatorname{Tr}\rho\sigma$，$\Lambda(\rho)^{1/2}=\operatorname{Tr}\sigma^3/\lVert\sigma\rVert_\eta^3$。
+
+第三步是比较。下一拍的拍中态是 $\sigma'=D_\eta(\sigma^2)/\tau$。取
+
+$$
+X=\frac{\sigma}{\lVert\sigma\rVert_\eta},\qquad Y=\frac{D_\eta(\sigma^2)}{\lVert D_\eta(\sigma^2)\rVert_\eta},
+$$
+
+两者都半正定，且 $\operatorname{Tr}X^3=\Lambda(\rho)^{1/2}$，$\operatorname{Tr}Y^3=\Lambda(T_\eta\rho)^{1/2}$。直接计算，
+
+$$
+\operatorname{Tr}(X^2Y)=\frac{\lVert D_\eta(\sigma^2)\rVert_\eta}{\lVert\sigma\rVert_\eta^2},\qquad \operatorname{Tr}X^3=\frac{\langle D_\eta(\sigma^2),\sigma\rangle_\eta}{\lVert\sigma\rVert_\eta^3}\le\frac{\lVert D_\eta(\sigma^2)\rVert_\eta}{\lVert\sigma\rVert_\eta^2},
+$$
+
+后一步是柯西–施瓦茨不等式。所以 $\operatorname{Tr}\bigl(X^2(Y-X)\bigr)\ge0$，由恒等式得 $\operatorname{Tr}Y^3\ge\operatorname{Tr}X^3$。等号要求柯西–施瓦茨取等，即 $D_\eta(\sigma^2)$ 与 $\sigma$ 成比例；两者归一到迹为一后相等，即 $\sigma'=\sigma$，也就是 $\rho$ 是闭合帧。
+
+**推论（手工推导）。**
+
+- 没有周期大于一的轨道。
+- 换标号也回不来。带符号置换的共轭与 $D_\eta$ 交换，也不改变迹，所以 $\Lambda$ 在这类共轭下不变。如果一拍之后的态与原态只差一次槽的重排或变号，那么 $\Lambda$ 没有上升，原态已经是闭合帧，一拍之后与原态完全相同。
+- 每条轨道的聚点都是闭合帧，相邻两拍之差趋于零。理由是 $\Lambda$ 连续、有界、沿轨道单调，在聚点处它不再上升。下一节把它加强为收敛。
+- $\Lambda\le1$，等号只在八个对角槽上取到。理由是 $\operatorname{Tr}\rho\sigma-\operatorname{Tr}\sigma^2=c\eta\bigl(\operatorname{Tr}\rho^2-\sum_i\rho_{ii}^2\bigr)\ge0$，且 $\operatorname{Tr}\sigma^3\le(\operatorname{Tr}\sigma^2)^{3/2}$。
+- $\Lambda\ge c^3/8$。理由是赫尔德不等式给出 $(\operatorname{Tr}\sigma^2)^3\le 8(\operatorname{Tr}\sigma^3)^2$，而 $\operatorname{Tr}\sigma^2\ge c\operatorname{Tr}\rho\sigma$，因为 $\operatorname{Tr}\sigma^2-c\operatorname{Tr}\rho\sigma=\eta\sum_i\rho_{ii}^2\ge0$。
+- 几个取值：$m$ 个槽上的平谱态 $I_m/m$ 取 $1/m$，与 $\eta$ 无关；视界取 $\tfrac18$；$\eta=\tfrac12$ 的 $\rho^*$ 取 $\tfrac{32}{175}$；对角槽取 $1$。
+
+**一种读法。** 一拍是三次型 $\operatorname{Tr}\sigma^3$ 在椭球 $\lVert\sigma\rVert_\eta=1$ 上的幂迭代：取梯度 $\sigma^2$，用 $D_\eta$ 换成该内积下的梯度，再归一。闭合帧恰是这个三次型在椭球上（半正定矩阵范围内）的临界点，对角槽是它的最大值点。
+
+**闭合帧上的取值（手工推导）。** 闭合帧满足 $\sigma^3=\tau\rho\sigma$，所以在闭合帧上
+
+$$
+\Lambda=\frac{\tau^2}{\operatorname{Tr}\rho\sigma}=\frac{(\operatorname{Tr}\sigma^2)^3}{\operatorname{Tr}\sigma^3}.
+$$
+
+如果一个闭合帧是几块的直和 $\rho=\bigoplus_bw_b\rho_b$（各块占据互不相交的槽，$\rho_b$ 迹为一），那么每个 $\rho_b$ 自己也是闭合帧，权重是 $w_b=\tau/\tau_b$，并且
+
+$$
+\frac1{\Lambda(\rho)}=\sum_b\frac1{\Lambda(\rho_b)} .
+$$
+
+推导只有两步：按块比较 $\tau\rho=\sigma^2$ 得 $\tau w_b\rho_b=w_b^2\sigma_b^2$，取迹得 $w_b=\tau/\tau_b$；再把 $\operatorname{Tr}\rho\sigma=\sum_bw_b^2\operatorname{Tr}\rho_b\sigma_b=\tau^2\sum_b1/\Lambda(\rho_b)$ 代入。平谱态 $I_m/m$ 是 $m$ 个单槽的直和，所以取 $1/m$。
+
+由此可以求出对角槽以外的闭合帧里 $\Lambda$ 的最大值：
+
+$$
+\Lambda_{\max}(\eta)=\begin{cases}\dfrac{2c^3}{3c-1},&\eta\le\tfrac12,\\[2ex]\dfrac12,&\eta\ge\tfrac12,\end{cases}
+$$
+
+前者由两个槽上带相干的闭合帧取到，后者由 $I_2/2$ 取到；$\eta=\tfrac12$ 时两式都是 $\tfrac12$。$\eta\le\tfrac12$ 时前一式不小于 $\tfrac12$：$\dfrac{2c^3}{3c-1}-\dfrac12=\dfrac{(c+1)(2c-1)^2}{2(3c-1)}\ge0$。证明分三种情形。
+
+- 两块以上的直和：$1/\Lambda\ge2$。
+- 单独一块且平谱：$1/m\le\tfrac12$。
+- 单独一块且有两个本征值。设大本征值 $k$ 重、小本征值 $m-k$ 重，$\nu>1$ 是 $\sigma$ 的两个本征值之比。则 $\sigma$ 的本征值是 $\nu/(k\nu+m-k)$ 与 $1/(k\nu+m-k)$，
+  $$
+  \Lambda=\frac{c^3(1+\nu)^3}{k\nu^3+m-k},\qquad c=\frac{k\nu^2+m-k}{(k\nu+m-k)(\nu+1)} .
+  $$
+  一方面 $\Lambda\le\tau=c\,\frac{\nu+1}{k\nu+m-k}\le c$，第一步是柯西–施瓦茨不等式 $(\operatorname{Tr}\sigma^2)^2\le\operatorname{Tr}\sigma^3$，所以 $\eta>\tfrac12$ 时 $\Lambda<\tfrac12$。另一方面，记 $a=k$、$b=m-k$，直接展开得
+  $$
+  2(a\nu^3+b)(a\nu+b)-\bigl(2a\nu^2-(a+b)\nu+2b\bigr)(1+\nu)^2=2a(a-1)\nu^4+(2ab-3a+b)\nu^3+(2ab-3b+a)\nu+2b(b-1),
+  $$
+  右边在 $a,b\ge1$、$\nu>1$ 时非负，且只在 $a=b=1$ 时为零：$b=1$ 时前两项合成 $(a-1)\nu^3(2a\nu-1)$；$a=1$ 时后三项合成 $(b-1)(3\nu^3-\nu+2b)$；$a,b\ge2$ 时各系数都为正。左边第二项里的括号等于 $(3c-1)(k\nu+m-k)(\nu+1)$。$\eta\le\tfrac12$ 时 $3c-1>0$，两边除以它，这个不等式就是 $\Lambda\le2c^3/(3c-1)$，等号只在 $m=2$ 取到。
+
+**例。** 取 $c=\tfrac9{10}$、$\rho=\tfrac25E_{11}\oplus\tfrac35J_7/7$。最大对角元一拍后从 $\tfrac25$ 降到 $\tfrac{1400}{4037}$，而 $\Lambda$ 逐拍约为 $0.448,\ 0.488,\ 0.592,\ 0.724$，一直上升。
+
+## 每条轨道都落定，几乎都落进对角槽
+
+上一节只说聚点是闭合帧。闭合帧可以成连续的一族，轨道会不会沿着这一族一直滑下去？不会。再问：既然除对角槽外的闭合帧都不稳，一般的初态是不是一定落进对角槽？几乎一定。
+
+**每条轨道都收敛（手工推导，用到一条文献结果）。** 设 $0<\eta<1$。从任何态出发，$T_\eta^n\rho$ 收敛到单独一个闭合帧。
+
+证明。沿用上一节的记号：$X_n=\sigma_n/\lVert\sigma_n\rVert_\eta$ 是椭球 $\lVert X\rVert_\eta=1$ 上的半正定点，$G_n=D_\eta(X_n^2)$，$X_{n+1}=G_n/\lVert G_n\rVert_\eta$，$f(X)=\operatorname{Tr}X^3$。证明分三步。
+
+1. 上升量控制步长。上一节的恒等式连同 $\operatorname{Tr}(X_n^2X_{n+1})=\lVert G_n\rVert_\eta$、$\operatorname{Tr}X_n^3=\langle G_n,X_n\rangle_\eta$ 给出
+   $$
+   f(X_{n+1})-f(X_n)\ \ge\ 3\lVert G_n\rVert_\eta\bigl(1-\langle X_{n+1},X_n\rangle_\eta\bigr)=\tfrac32\lVert G_n\rVert_\eta\,\lVert X_{n+1}-X_n\rVert_\eta^2 ,
+   $$
+   而 $\lVert G_n\rVert_\eta\ge\langle G_n,X_n\rangle_\eta=f(X_n)\ge f(X_0)>0$。记 $\kappa=\tfrac32f(X_0)$。
+2. 步长控制梯度。把 $f$ 延拓成零次齐次函数 $F(X)=\operatorname{Tr}X^3/\lVert X\rVert_\eta^3$，它在原点以外实解析，在椭球上等于 $f$。它在椭球上一点的梯度（按内积 $\langle\cdot,\cdot\rangle_\eta$）是 $3\bigl(G-\langle G,X\rangle_\eta X\bigr)$，范数是 $3\lVert G\rVert_\eta\sin\theta$，其中 $\theta$ 是 $G$ 与 $X$ 的夹角。而 $\lVert X_{n+1}-X_n\rVert_\eta=2\sin(\theta/2)\ge\sin\theta$，并且 $\lVert G\rVert_\eta\le1$，因为 $\lVert G\rVert_\eta^2=\operatorname{Tr}\bigl(X^2D_\eta(X^2)\bigr)\le\lVert X^2\rVert^2\le\lVert X\rVert^4\le\lVert X\rVert_\eta^4$，这里不带下标的范数是各元平方和的平方根。所以 $\lVert\nabla F(X_n)\rVert_\eta\le3\lVert X_{n+1}-X_n\rVert_\eta$。
+3. 有限长度。取 $X_n$ 的一个聚点 $X^*$。由上一节，它是不动点，$f(X_n)$ 单调升到 $f^*=f(X^*)$。若某一拍 $f(X_n)=f^*$，由第 1 步，序列从此不动。否则记 $r_n=f^*-f(X_n)>0$。Łojasiewicz 梯度不等式（文献结果）说：实解析函数 $F$ 在 $X^*$ 附近满足 $\lvert F(X)-F(X^*)\rvert^{1-\vartheta}\le C\lVert\nabla F(X)\rVert_\eta$，其中 $C>0$、$\vartheta\in(0,1)$ 是常数（换一种内积只改变 $C$）。只要 $X_n$ 在这个邻域里，由 $t\mapsto t^\vartheta$ 的凹性和前两步，
+   $$
+   r_n^\vartheta-r_{n+1}^\vartheta\ \ge\ \vartheta\,r_n^{\vartheta-1}\bigl(f(X_{n+1})-f(X_n)\bigr)\ \ge\ \frac{\vartheta\kappa\lVert X_{n+1}-X_n\rVert_\eta^2}{C\lVert\nabla F(X_n)\rVert_\eta}\ \ge\ \frac{\vartheta\kappa}{3C}\lVert X_{n+1}-X_n\rVert_\eta .
+   $$
+   取 $N$ 使 $X_N$ 离 $X^*$ 足够近、$r_N$ 足够小，使 $\lVert X_N-X^*\rVert_\eta+\tfrac{3C}{\vartheta\kappa}r_N^\vartheta$ 小于邻域半径。归纳可知此后轨道不出这个邻域，并且 $\sum_{n\ge N}\lVert X_{n+1}-X_n\rVert_\eta\le\tfrac{3C}{\vartheta\kappa}r_N^\vartheta<\infty$。所以 $X_n$ 收敛到 $X^*$，$\rho_{n+1}=X_n^2/\operatorname{Tr}X_n^2$ 随之收敛，极限是闭合帧。
+
+这里用到的 Łojasiewicz 梯度不等式是文献结果，未在本书形式化。出处是 S. Łojasiewicz，*Sur la géométrie semi- et sous-analytique*（1993），第 IV 节第 9 段（第 1592 页），[10.5802/aif.1384](https://doi.org/10.5802/aif.1384)；带常数 $C$ 的写法见 K. Kurdyka，*On gradients of functions definable in o-minimal structures*（1998），第 2 节（第 775 页），[10.5802/aif.1638](https://doi.org/10.5802/aif.1638)。用它证明幂迭代收敛到单独一点的做法，见 A. Uschmajew，*A new convergence proof for the higher-order power method and generalizations*（2015），第 3.1 节式 (15)，[arXiv:1407.4586v2](https://arxiv.org/abs/1407.4586v2)。
+
+这个论证不给出速度；指数 $\vartheta$ 取决于极限点附近闭合帧的形状。落进对角槽的轨道最终按乘子 $c$ 几何收敛。
+
+**过半必胜（手工推导）。** 设 $0<\eta<1$。如果某个槽的权重 $a=\rho_{ii}$ 超过 $\tfrac12$，那么它此后每拍都增大，并且几何地趋于 $1$：
+
+$$
+\rho'_{ii}-a\ \ge\ (2a-1)(1-c^2)\,a(1-a),\qquad 1-a_n\le(1-a_0)\bigl(1-(2a_0-1)(1-c^2)a_0\bigr)^n .
+$$
+
+证明。记 $\beta=\sum_{k\ne i}\rho_{ik}^2$。半正定给出 $\rho_{ik}^2\le a\rho_{kk}$，所以 $\beta\le a(1-a)$；去掉第 $i$ 行第 $i$ 列后剩下的块迹为 $1-a$，各元平方和至多 $(1-a)^2$。于是 $(\sigma^2)_{ii}=a^2+c^2\beta$，$\tau\le a^2+2c^2\beta+(1-a)^2\le1$，
+
+$$
+\rho'_{ii}-a\ \ge\ \frac{(a^2+c^2\beta)-a\bigl(a^2+2c^2\beta+(1-a)^2\bigr)}{\tau}=\frac{(2a-1)\bigl(a(1-a)-c^2\beta\bigr)}{\tau}\ \ge\ (2a-1)(1-c^2)a(1-a).
+$$
+
+$a$ 增大后 $(2a-1)a$ 不减，所以 $1-a_{n+1}\le(1-a_n)\bigl(1-(2a_0-1)(1-c^2)a_0\bigr)$。
+
+门槛 $\tfrac12$ 不能再降：$I_2/2$ 的两个槽各占 $\tfrac12$，而它是闭合帧。用法也很直接：对有理初态做精确迭代，一旦某个对角元超过 $\tfrac12$，就证明了轨道落进那个槽。
+
+**领先必胜（手工推导）。** 过半是很强的要求。其实领先得够多就行，而“够多”有一个明确的尺度：对手还能从其余的槽借到多少相干。设 $0<\eta<1$。记 $a=\rho_{ii}$，$b$ 为其余对角元里最大的一个，$w=1-a-b$ 为剩下各槽的总权重，
+
+$$
+\ell(\rho)=(a-b)-c^2w .
+$$
+
+若 $\ell(\rho)>0$，则轨道收敛到 $E_{ii}$，并且 $\ell$ 沿轨道不降：
+
+$$
+\ell(T_\eta\rho)\ \ge\ \ell(\rho)\,\frac{c^2+(1-c^2)(a+b)}{\tau}\ \ge\ \ell(\rho)\bigl(1+(1-c^2)\,a(1-a)\bigr).
+$$
+
+三个特例说明它管多宽。
+
+- $a>\tfrac12$ 时 $\ell=(2a-1)+(1-c^2)w>0$，所以它包含过半必胜。
+- 只有两个槽带权重时 $w=0$，条件就是 $a>b$：两个槽之间，对角元大的一定赢，不论去相干强弱、相干多大。
+- $c$ 很小时条件接近 $a>b$：去相干很强，最大的对角元胜出。
+
+证明。固定另一个槽 $j$，记 $b_j=\rho_{jj}$，$w_j=1-a-b_j$，$R$ 为 $i$、$j$ 以外的槽，$s_1=\sum_{k\in R}\rho_{ik}^2$，$s_2=\sum_{k\in R}\rho_{jk}^2$，$t=\sum_{k\in R}\rho_{kk}^2+2c^2\sum_{k<l,\ k,l\in R}\rho_{kl}^2$。这时 $(\sigma^2)_{ii}=a^2+c^2(\rho_{ij}^2+s_1)$，$(\sigma^2)_{jj}=b_j^2+c^2(\rho_{ij}^2+s_2)$，$\tau=a^2+b_j^2+2c^2(\rho_{ij}^2+s_1+s_2)+t$。直接计算，$\rho_{ij}^2$ 的系数恰好消掉：
+
+$$
+\tau\bigl[(1+c^2)\rho'_{ii}-(1-c^2)\rho'_{jj}-c^2\bigr]=a^2-b_j^2+c^2(1-c^2)s_1-c^2(1+c^2)s_2-c^2t .
+$$
+
+半正定给出 $s_2\le b_jw_j$；又 $R$ 里的对角元都不超过 $b$，所以 $t\le c^2w_j^2+(1-c^2)bw_j$。于是右边不小于 $a^2-f(b_j)$，其中
+
+$$
+f(x)=x^2+c^2(1+c^2)\,x(1-a-x)+c^4(1-a-x)^2+c^2(1-c^2)\,b(1-a-x).
+$$
+
+$f'(x)=(1-c^2)\bigl(2x+c^2w\bigr)\ge0$，所以 $f(b_j)\le f(b)=(b+c^2w)^2$。因此对每个 $j\ne i$，
+
+$$
+(1+c^2)\rho'_{ii}-(1-c^2)\rho'_{jj}-c^2\ \ge\ \frac{a^2-(b+c^2w)^2}{\tau}=\ell(\rho)\,\frac{a+b+c^2w}{\tau}.
+$$
+
+左边对 $j$ 取最小就是 $\ell(T_\eta\rho)$，因为 $\ell=(1+c^2)a-(1-c^2)b-c^2$；而 $a+b+c^2w=c^2+(1-c^2)(a+b)$。这是第一个不等式。再估计 $\tau$：
+
+$$
+\tau\le\sum_k\rho_{kk}^2+c^2\sum_{k\ne l}\rho_{kk}\rho_{ll}=c^2+(1-c^2)\sum_k\rho_{kk}^2\le c^2+(1-c^2)\bigl(a^2+b(1-a)\bigr)\le1 ,
+$$
+
+所以 $\bigl(c^2+(1-c^2)(a+b)\bigr)/\tau\ge1+(1-c^2)\bigl(a(1-a)+ab\bigr)$。这是第二个不等式。
+
+收敛。$\ell_n$ 不降，所以 $\ell_n\ge\ell_0>0$，槽 $i$ 始终领先。又 $\ell\le(1+c^2)a-c^2\le1$，所以 $a_n\ge a_*=(\ell_0+c^2)/(1+c^2)>0$。有界的 $\ell_n$ 每拍至少乘以 $1+(1-c^2)a_n(1-a_n)$，所以 $\sum_na_n(1-a_n)<\infty$，于是 $a_n\to1$。这个证明不用单调量 $\Lambda$，也不用文献结果。
+
+它还给出过渡期的上界。只要第 $0$ 拍到第 $N$ 拍槽 $i$ 都没有过半，就有 $a_*\le a_n\le\tfrac12$（$0\le n\le N$）和 $\ell_N\le\tfrac{1-c^2}2$，于是 $\ell_0\bigl(1+\tfrac12(1-c^2)a_*\bigr)^N\le\tfrac{1-c^2}2$。过半之后的速度由过半必胜给出。
+
+例：下面三个槽的例子里 $a=\tfrac{10}{23}$（第三槽），$b=\tfrac9{23}$，$w=\tfrac4{23}$，$\ell=\tfrac{1-4c^2}{23}$。$\eta=\tfrac7{10}$ 时 $\ell=\tfrac{16}{575}>0$，第零拍就判定落进第三槽；$\eta=\tfrac12$ 时 $\ell$ 恰为零，要靠那里的两拍迭代。
+
+**落进哪个槽随强度而变（手工推导）。** 取三个槽上的 $\rho=\tfrac1{23}\bigl(\begin{smallmatrix}9&6&3\\6&4&2\\3&2&10\end{smallmatrix}\bigr)$。$\eta=\tfrac12$ 时，两拍后的对角元是 $\tfrac{146691}{341344},\ \tfrac{9373}{170672},\ \tfrac{175907}{341344}$，第三槽过半，所以落进第三槽。$\eta=\tfrac3{10}$ 时，四拍后的对角元约为 $0.5168,\ 0.0605,\ 0.4227$（由精确分数计算），第一槽过半，所以落进第一槽。同一个初态，强度不同，归宿不同。直观上，去相干强时一拍几乎只看对角元，最大的对角元（第三槽，$\tfrac{10}{23}$）胜出；去相干弱时轨道先贴近最大本征矢对应的纯态，再由它的最大分量（第一槽）决定。领先必胜在 $c<\tfrac12$ 时从第零拍就判定第三槽；$c$ 更大时它不再适用，两种归宿的分界见本页末尾。
+
+**几乎所有初态落进对角槽（手工推导，依赖上面的收敛结论）。** 设 $0<\eta<1$。按态空间上的勒贝格测度，几乎所有初态的轨道都收敛到八个对角槽之一；这里的态空间是迹为一的对称矩阵构成的 $35$ 维仿射空间里的半正定部分。八个吸引域都是开集，它们的并是满测度的开集。
+
+证明分四步。
+
+1. 一条引理，不需要可逆性。设 $g$ 是 $\mathbb R^n$ 的一个开集到 $\mathbb R^n$ 的连续可微映射，$p$ 是不动点，$Dg(p)$ 有一个模大于 $1$ 的本征值。则存在 $\delta>0$，使得轨道永远留在球 $B_\delta(p)$ 里的那些点构成零测集。
+
+   证明：把空间分成 $E_u\oplus E_{cs}$，前者是模大于 $1$ 的本征值的广义本征空间之和，后者是其余的；$Dg(p)=B\oplus A$。取适配范数使 $\lvert Bv\rvert\ge\mu\lvert v\rvert$、$\lvert Au\rvert\le(1+\gamma)\lvert u\rvert$，其中 $\mu>1+\gamma$；整体范数取两个分量范数的较大者。取 $\varepsilon$ 满足 $\mu-\varepsilon>1+\gamma+\varepsilon$，再取 $\delta$ 使余项 $g(x)-p-Dg(p)(x-p)$ 在 $B_\delta(p)$ 上的利普希茨常数不超过 $\varepsilon$。对球里两点 $x,y$，记 $w=x-y$、$w'=g(x)-g(y)$，则 $\lvert w'_u\rvert\ge\mu\lvert w_u\rvert-\varepsilon\lVert w\rVert$，$\lvert w'_{cs}\rvert\le(1+\gamma)\lvert w_{cs}\rvert+\varepsilon\lVert w\rVert$。若 $\lvert w_u\rvert\ge\lvert w_{cs}\rvert$，则 $\lvert w'_u\rvert\ge(\mu-\varepsilon)\lvert w_u\rvert$ 且 $\lvert w'_{cs}\rvert<\lvert w'_u\rvert$：这个锥被映进自身，$u$ 分量每步至少放大 $\mu-\varepsilon>1$ 倍。所以两条永远留在球里的不同轨道，其初始点不可能满足 $\lvert w_u\rvert\ge\lvert w_{cs}\rvert$，否则它们的距离无界。于是这些点落在 $E_{cs}$ 的一个子集上的 $1$-利普希茨图像里。$E_{cs}$ 的维数小于 $n$，这样的图像是零测集。
+2. 在正对角元的态上，一拍是局部微分同胚。记 $\mathcal X$ 为迹为一、$D_\eta\rho$ 正定的对称矩阵全体。它是开集，包含所有对角元全为正的态，并且 $T_\eta\mathcal X\subset\mathcal X$。在 $\mathcal X$ 的每一点，$DT(Y)=L(Y)-\operatorname{Tr}(L(Y))\,T_\eta\rho$。若 $DT(Y)=0$，则 $Z=D_\eta Y$ 满足 $\sigma Z+Z\sigma=\kappa\sigma^2$；$\sigma$ 正定时这个方程只有解 $Z=\kappa\sigma/2$，即 $Y=\kappa\rho/2$，而 $Y$ 无迹，所以 $Y=0$。于是 $T_\eta^n$ 在 $\mathcal X$ 上处处是局部微分同胚，零测集的原像是零测集。有某个对角元为零的态落在八个超平面里，本身是零测集。
+3. 覆盖。对角槽是吸引的孤立不动点，所以其余闭合帧构成紧集 $\mathcal F'$。其中每一个都有大于 $1$ 的乘子（上文失稳结论）。对它用第 1 步，映射取 $T_\eta$，它在迹为一的对称矩阵全体上都有定义并且光滑：那里 $\operatorname{Tr}\sigma=1$，所以 $\tau\ge\tfrac18$，得到一个球和一个零测集。有限个这样的球 $B_1,\dots,B_M$ 盖住 $\mathcal F'$，相应的零测集记为 $K_1,\dots,K_M$。
+4. 收尾。设对角元全为正的初态 $\rho_0$ 的轨道不收敛到对角槽。由收敛结论，它收敛到 $\mathcal F'$ 中一点。这一点在某个 $B_i$ 里，所以从某一拍 $n_0$ 起轨道留在 $B_i$ 里，即 $T_\eta^{n_0}\rho_0\in K_i$。这样的 $\rho_0$ 落在可数个零测集 $(T_\eta^{n})^{-1}(K_i)$ 的并里。
+
+第 1 步的引理需要自己证。有零对角元的闭合帧（例如 $I_2/2$ 补零）处，线性化有零乘子，一拍在那里不是局部微分同胚；常见的中心稳定流形定理的陈述要求局部微分同胚，不能直接引用。上面的引理只取其中与测度有关的一半，用不着可逆。
+
+**一个有理证书（手工推导）。** 由收敛结论和 $\Lambda$ 的单调性，轨道的极限 $\rho_\infty$ 满足 $\Lambda(\rho_\infty)\ge\Lambda(\rho_n)$。所以只要某一拍 $\Lambda(\rho_n)>\Lambda_{\max}(\eta)$，极限就只能是对角槽。例：$\eta=\tfrac12$ 时 $\Lambda_{\max}=\tfrac12$；上面三个槽的例子逐拍的 $\Lambda$ 约为 $0.368,\ 0.424,\ 0.477,\ 0.526$，第三拍后越过 $\tfrac12$。这个证书不指明是哪一个槽；过半必胜指明。
+
+## 有效权重：一组相干的槽顶得上多大的对角元
+
+领先必胜的尺度是 $c^2w$：对手至多能从其余的槽借到这么多。这个尺度从哪里来，还能不能再小？答案在一个量里：把一拍不归一化地迭代下去，看迹按什么速度增长。这个量夹在最大对角元与最大本征值之间，去相干越强越靠近前者；一组与外面没有相干的槽，就凭它参加竞争。本节设 $0<\eta<1$。
+
+**定义。** 对半正定的 $R\ne0$，记 $Q(R)=(D_\eta R)^2$，这是不归一化的一拍：$T_\eta\rho=Q(\rho)/\operatorname{Tr}Q(\rho)$，并且 $Q(pR)=p^2Q(R)$。令
+
+$$
+G(R)=\lim_{n\to\infty}\bigl(\operatorname{Tr}Q^n(R)\bigr)^{1/2^n} .
+$$
+
+称 $G(R)$ 为 $R$ 的有效权重。极限存在：由 $Q(pR)=p^2Q(R)$，$\operatorname{Tr}Q^{n+1}(\rho)=\bigl(\operatorname{Tr}Q^n(\rho)\bigr)^2\,\tau(T_\eta^n\rho)$，所以对迹为一的 $\rho$，
+
+$$
+G(\rho)=\prod_{n\ge0}\tau\bigl(T_\eta^n\rho\bigr)^{1/2^{n+1}} ,
+$$
+
+而 $\tfrac18\le\tau\le1$，乘积收敛。由定义，$G(pR)=pG(R)$，$G(Q(R))=G(R)^2$；对迹为一的态，后一条就是 $G(\rho)^2=\tau(\rho)\,G(T_\eta\rho)$。闭合帧上 $\tau$ 逐拍不变，所以 $G=\tau$：对角槽是 $1$，$I_S/m$ 是 $1/m$，$\eta=\tfrac12$ 的 $\rho^*$ 是 $\tfrac27$。
+
+**夹在最大对角元与最大本征值之间（手工推导）。** 对迹为一的 $\rho$，记 $\beta=\max_k\rho_{kk}$，$\lambda_{\max}$ 为最大本征值，则
+
+$$
+\max\{\beta,\ c^2\lambda_{\max}\}\ \le\ G(\rho)\ \le\ \min\{\lambda_{\max},\ c^2+(1-c^2)\beta\} .
+$$
+
+对角态的两端相等，$G=\beta$。$c\to1$ 时两端挤向 $\lambda_{\max}$，$c\to0$ 时挤向 $\beta$：没有去相干，竞争比的是最大本征值；去相干彻底，比的是最大对角元；中间的强度由 $G$ 插值。
+
+证明。四条界各用一个在 $Q$ 下平方的量。
+
+- $Q(R)_{kk}=\sum_l(D_\eta R)_{kl}^2\ge R_{kk}^2$，所以 $\operatorname{Tr}Q^n(\rho)\ge\rho_{kk}^{2^n}$，$G\ge\beta$。
+- 记 $\Delta_R$ 为 $R$ 的对角部分，$D_\eta R=cR+\eta\Delta_R$。由 $0\preceq\Delta_R\preceq\lambda_{\max}(R)I$，$c\lambda_{\max}(R)\le\lambda_{\max}(D_\eta R)\le\lambda_{\max}(R)$，平方得 $c^2\lambda_{\max}(R)^2\le\lambda_{\max}(Q(R))\le\lambda_{\max}(R)^2$。迭代 $n$ 次，$c^{2(2^n-1)}\lambda_{\max}^{2^n}\le\lambda_{\max}(Q^n(\rho))\le\lambda_{\max}^{2^n}$；再用 $\lambda_{\max}\le\operatorname{Tr}\le8\lambda_{\max}$ 开 $2^n$ 次方，得 $c^2\lambda_{\max}\le G\le\lambda_{\max}$。
+- 记 $\mu(R)=c^2\operatorname{Tr}R+(1-c^2)\max_kR_{kk}$，$t=\operatorname{Tr}R$，$b=\max_kR_{kk}$。由 $R_{kl}^2\le R_{kk}R_{ll}$，$\operatorname{Tr}Q(R)\le c^2t^2+(1-c^2)bt$，$Q(R)_{kk}\le c^2tR_{kk}+(1-c^2)R_{kk}^2\le c^2tb+(1-c^2)b^2$。两式合起来正好是 $\mu(Q(R))\le\bigl(c^2t+(1-c^2)b\bigr)^2=\mu(R)^2$。又 $\operatorname{Tr}R\le8\mu(R)$，所以 $G(\rho)\le\mu(\rho)=c^2+(1-c^2)\beta$。
+
+**主导槽附近的展开（手工推导）。** 设 $R$ 的第一个对角元是 $a>0$，其余各元相对它都小：第一行的非对角元排成向量 $u$，其余各槽上的主子块记为 $\tilde R$，$\lvert u\rvert\le\varepsilon a$，$\operatorname{Tr}\tilde R\le\varepsilon a$。则对固定的 $c$，
+
+$$
+G(R)=a+\frac{c^2}{2-c^2}\,\frac{\lvert u\rvert^2}{a}+O(\varepsilon^3a) .
+$$
+
+同一个 $R$ 的最大对角元是 $a$，最大本征值是 $a+\lvert u\rvert^2/a+O(\varepsilon^3a)$：相干项的系数从 $0$ 到 $1$，$G$ 取的是 $c^2/(2-c^2)$。
+
+证明。记 $g(R)=a+\kappa_0\lvert u\rvert^2/a$。不归一化的一拍把 $a$ 变成 $a^2+c^2\lvert u\rvert^2$，把 $u$ 变成 $c\bigl(au+(D_\eta\tilde R)u\bigr)$，把 $\tilde R$ 变成 $Q(\tilde R)+c^2uu^{\!\top}$。所以 $g(Q(R))=a^2+(1+\kappa_0)c^2\lvert u\rvert^2+O(\varepsilon^3a^2)$，而 $g(R)^2=a^2+2\kappa_0\lvert u\rvert^2+O(\varepsilon^4a^2)$。取 $\kappa_0=c^2/(2-c^2)$，两者只差 $O(\varepsilon^3a^2)$。一拍之后，相干与主导元之比从至多 $\varepsilon$ 变成至多 $c\varepsilon+O(\varepsilon^2)$，其余各槽的权重与主导元之比变成 $O(\varepsilon^2)$，所以沿着 $Q$ 的迭代，这个 $\varepsilon$ 按几何级数缩小。由 $G(Q(R))=G(R)^2$，
+
+$$
+\log G(R)=\log g(R)+\sum_{n\ge0}2^{-(n+1)}\Bigl(\log g\bigl(Q^{n+1}(R)\bigr)-2\log g\bigl(Q^n(R)\bigr)\Bigr) ,
+$$
+
+右边级数的各项依次是 $O(\varepsilon^3)$ 乘以一个几何级数，和是 $O(\varepsilon^3)$。
+
+**直和的胜负（手工推导）。** 把槽分成几组，设各组之间没有相干：$\rho=\bigoplus_kR_k$，$R_k$ 是第 $k$ 组上的块，不必归一。各组各自演化，因为 $Q(\rho)=\bigoplus_kQ(R_k)$；$n$ 拍后第 $k$ 组的权重正比于 $\operatorname{Tr}Q^n(R_k)$，而
+
+$$
+\operatorname{Tr}Q^n(R_k)=\frac{G(R_k)^{2^n}}{G(\rho_k^{(n)})},\qquad \rho_k^{(n)}=\frac{Q^n(R_k)}{\operatorname{Tr}Q^n(R_k)} ,
+$$
+
+分母在 $\tfrac18$ 与 $1$ 之间。所以有效权重最大的一组拿走全部权重：若 $G(R_k)>G(R_j)$，$n$ 拍后第 $j$ 组与第 $k$ 组的权重之比不超过 $8\bigl(G(R_j)/G(R_k)\bigr)^{2^n}$，按双指数衰减。胜出的一组内部再按它自己的一拍落定；$G(\rho)=\max_kG(R_k)$。两组的有效权重相等时两组都留下：第 $k$ 组与第 $j$ 组的权重之比趋于 $\tau_j/\tau_k$，这里 $\tau_k$ 是第 $k$ 组自己那条轨道的极限（一个闭合帧）处的 $\tau$。
+
+所以组与组之间比的是有效权重 $p_kG(\rho_k)$（$R_k=p_k\rho_k$），既不是总权重 $p_k$，也不是组里最大的对角元。各组都只有一个槽时 $G(R_k)=\rho_{kk}$，就是“最大的对角元胜出”。
+
+例（有理，可以手验）：$c=\tfrac58$。两个槽上的 $\rho_B=\bigl(\begin{smallmatrix}1/2&2/5\\2/5&1/2\end{smallmatrix}\bigr)$ 是带相干的两槽闭合帧（$\sigma=\bigl(\begin{smallmatrix}1/2&1/4\\1/4&1/2\end{smallmatrix}\bigr)$，$\sigma^2=\tfrac58\rho_B$），所以 $G(\rho_B)=\tau=\tfrac58$。取三个槽上的 $\rho=\tfrac38E_{11}\oplus\tfrac58\rho_B$，对角元是 $\tfrac38,\ \tfrac5{16},\ \tfrac5{16}$：第一槽的对角元最大。但有效权重是 $\tfrac38$ 对 $\tfrac58\cdot\tfrac58=\tfrac{25}{64}$，第一槽输。逐拍看，第一槽与那一组的权重之比是 $\tfrac58\bigl(\tfrac{24}{25}\bigr)^{2^n}$：一拍后第一槽的权重是 $\tfrac{72}{197}$，已经低于 $\tfrac38$。分界在 $a=\tfrac58(1-a)$，即 $a=\tfrac5{13}$；对角元 $a$ 在 $\tfrac13$ 与 $\tfrac5{13}$ 之间的槽，对角元最大却输给相干的一对。
+
+**领先必胜的尺度，和它的极限。** 设槽 $i$ 与其余的槽没有相干，权重为 $a$，其余的槽上是 $(1-a)\rho_B$。胜负恰由 $a$ 与 $(1-a)G(\rho_B)$ 的大小决定。上界给出 $(1-a)G(\rho_B)\le c^2(1-a)+(1-c^2)b=b+c^2w$（$b$、$w$ 如领先必胜中所记），所以 $\ell>0$ 时槽 $i$ 赢。这就是领先必胜在没有相干时的内容；领先必胜本身还管槽 $i$ 与其余的槽有相干的情形。
+
+反过来，$c^2$ 不能换成一个对任意多个槽都成立的更小的常数。领先必胜的证明不依赖槽数；取 $\rho_B$ 为 $m$ 个槽上的等幅纯态，它的最大本征值是 $1$，下界给出 $G(\rho_B)\ge c^2$，所以 $a<c^2(1-a)$ 的槽必输。这时 $b=(1-a)/m$，$w=(1-a)(m-1)/m$，
+
+$$
+\frac{a-b}{w}=\frac{m\,a/(1-a)-1}{m-1} ,
+$$
+
+$m$ 增大时它趋于 $a/(1-a)$，可以任意接近 $c^2$。只有八个槽时对手至多七个槽，常数可以略小：浮点计算（`NUM`）里七个槽上等幅纯态的有效权重在 $c=0.3,\ 0.5,\ 0.7,\ 0.9$ 时约为 $0.1915,\ 0.3314,\ 0.5525,\ 0.8359$，对应的 $(a-b)/w$ 的分界约为 $0.0567,\ 0.2199,\ 0.4779,\ 0.8086$，而 $c^2$ 是 $0.09,\ 0.25,\ 0.49,\ 0.81$；对八个槽的随机搜索（`NUM`）没有找到超过这些分界仍然输掉的态。
+
+**判据的阶梯（手工推导）。** 领先必胜可以写成 $\rho_{ii}>\mu(R)$：$R$ 是 $\rho$ 在其余各槽上的主子块，$\mu$ 是上面证上界时用的那个量。它的证明其实只用到 $\mu$ 的三条性质，所以同一个论证给出一族判据。设 $N$ 是半正定矩阵上的连续函数，满足
+
+1. $N(pR)=pN(R)$（$p\ge0$），$N(X+Y)\le N(X)+N(Y)$；
+2. $N(Q(R))\le N(R)^2$；
+3. $N(R)\ge c^2\lambda_{\max}(R)$，并且对每个向量 $v$ 有 $N(vv^{\!\top})\le\lvert v\rvert^2$。
+
+那么只要 $\rho_{ii}>N(R)$，轨道就落进槽 $i$，并且比值 $\rho_{ii}/N(R)$ 每拍不降。
+
+证明。记 $a=\rho_{ii}$，$v$ 为槽 $i$ 与其余各槽的相干排成的向量，$x=c^2\lvert v\rvert^2$。不归一化的一拍把 $a$ 变成 $a^2+x$，把 $R$ 变成 $Q(R)+c^2vv^{\!\top}$。由三条性质，
+
+$$
+N\bigl(Q(R)+c^2vv^{\!\top}\bigr)\le N(R)^2+x .
+$$
+
+$\rho$ 半正定给出 $vv^{\!\top}\preceq aR$，所以 $\lvert v\rvert^2\le a\lambda_{\max}(R)$，$x\le aN(R)$。当 $a>N(R)$ 且 $x\le aN(R)$ 时
+
+$$
+\frac{a^2+x}{N(R)^2+x}\ \ge\ \frac a{N(R)} ,
+$$
+
+而比值不受归一化影响，所以它每拍不降。（若某一拍 $N(R)=0$，由 3 得 $R=0$，$\rho$ 已经是 $E_{ii}$。）记初始的比值为 $r>1$。取轨道的一个聚点 $\rho^*$，它是闭合帧（“一个只升不降的量”一节），由连续性 $\rho^*_{ii}\ge r\,N(R^*)$。另一方面，由 2 和 3，$\operatorname{Tr}Q^n(R)\le\tfrac7{c^2}N(R)^{2^n}$，所以 $G\le N$。这时 $\rho^*_{ii}>0$（否则 $N(R^*)=0$，$R^*=0$，与迹为一矛盾）。而闭合帧里只要 $R^*\ne0$ 就有 $\rho^*_{ii}\le G(R^*)$：槽 $i$ 与别的槽有相干时，那个槽的对角元与它相同，而 $G(R^*)$ 不小于 $R^*$ 的最大对角元；槽 $i$ 与别的槽都没有相干时，$\rho^*=aE_{ii}\oplus R^*$，闭合帧条件给出 $\tau=a$ 和 $Q(R^*)=\tau R^*$，所以 $G(R^*)=\tau=a$。两种情形都与 $\rho^*_{ii}\ge rG(R^*)$ 矛盾，所以 $R^*=0$，$\rho^*=E_{ii}$。聚点只有这一个，轨道收敛到它。
+
+这一族里已经证明的有三级。
+
+- $N=\mu$。$\mu$ 是几个线性函数的最大值，满足 1；2 是上面证过的 $\mu(Q(R))\le\mu(R)^2$；$\mu(R)\ge c^2\operatorname{Tr}R$，$\mu(vv^{\!\top})\le\lvert v\rvert^2$。条件 $\rho_{ii}>\mu(R)$ 就是 $a>c^2(1-a)+(1-c^2)b$，即 $\ell>0$：这是领先必胜。
+- $N_1(R)=\mu(Q(R))^{1/2}$。展开，
+  $$
+  N_1(R)^2=\max_k\Bigl(c^2\sum_{j,l}(D_\eta R)_{jl}^2+(1-c^2)\sum_l(D_\eta R)_{kl}^2\Bigr) .
+  $$
+  括号里是 $R$ 的各元的一个半正定二次型，所以 $N_1$ 是几个范数的最大值，满足 1。$N_1(Q(R))^2=\mu(Q^2(R))\le\mu(Q(R))^2=N_1(R)^4$，满足 2。$N_1\le\mu$ 给出 3 的后一半；$N_1(R)^2\ge c^2\operatorname{Tr}Q(R)\ge c^2\lambda_{\max}(Q(R))\ge c^4\lambda_{\max}(R)^2$ 给出前一半。所以 $\rho_{ii}>N_1(R)$ 时轨道落进槽 $i$。因为 $N_1\le\mu$，这条判据包含领先必胜。
+- $N_2(R)=\mu(Q^2(R))^{1/4}$。记 $A=D_\eta R$，$d_j=c^2+(1-c^2)\delta_{jk}$。因为 $Q^2(R)=\bigl(D_\eta(A^2)\bigr)^2$，
+  $$
+  N_2(R)^4=\max_k\sum_{j,l}w^{(k)}_{jl}\,(A^2)_{jl}^2,\qquad w^{(k)}_{jl}=\tfrac12(d_j+d_l)\,c^2\ (j\ne l),\quad w^{(k)}_{jj}=d_j .
+  $$
+  取各分量非负的向量 $\gamma=c^2\mathbf 1+\tfrac{1-c^2}2e_k$，则 $j\ne l$ 时 $w^{(k)}_{jl}=\gamma_j\gamma_l$，而 $w^{(k)}_{jj}-\gamma_j^2\ge0$（$j\ne k$ 时是 $c^2(1-c^2)$，$j=k$ 时是 $\tfrac14(1-c^2)(3+c^2)$）。记 $\Gamma=\operatorname{diag}(\gamma)$，于是
+  $$
+  N_2(R)^4=\max_k\Bigl(\operatorname{Tr}\bigl(\Gamma^{1/2}A^2\Gamma^{1/2}\bigr)^2+\sum_j\bigl(w^{(k)}_{jj}-\gamma_j^2\bigr)\lvert Ae_j\rvert^4\Bigr) .
+  $$
+  第一项是 $A\Gamma^{1/2}$ 的沙滕四范数的四次方，第二项是各列长度的四次方的非负组合；两者都是 $R$ 的线性函数的范数的四次方，所以括号的四次方根是范数，$N_2$ 是几个范数的最大值，满足 1。2 和 3 对每个 $N_n$ 都成立（见下一段）。所以 $\rho_{ii}>N_2(R)$ 时轨道落进槽 $i$，这条判据包含前两条。
+
+一般地令 $N_n(R)=\mu(Q^n(R))^{1/2^n}$，$N_0=\mu$。由 $\mu(Q(R))\le\mu(R)^2$，$N_0\ge N_1\ge N_2\ge\cdots$；由 $\tfrac18\operatorname{Tr}R\le\mu(R)\le\operatorname{Tr}R$，极限是 $G(R)$。每个 $N_n$ 都满足 2 和 3：$N_n(Q(R))=N_{n+1}(R)^2\le N_n(R)^2$，$N_n\ge G\ge c^2\lambda_{\max}$，$N_n(vv^{\!\top})\le\mu(vv^{\!\top})\le\lvert v\rvert^2$。缺的只是 1 里的次可加：$n\ge3$ 时它没有证明（见本页末尾）。
+
+把 $\mu$ 换成最大本征值，得到另一条阶梯 $S_n(R)=\lambda_{\max}(Q^n(R))^{1/2^n}$。由 $\lambda_{\max}(Q(R))\le\lambda_{\max}(R)^2$ 和 $\lambda_{\max}\le\operatorname{Tr}\le8\lambda_{\max}$，它同样单调降到 $G(R)$；$S_n(Q(R))=S_{n+1}(R)^2\le S_n(R)^2$，$S_n\ge G\ge c^2\lambda_{\max}$，$S_n(vv^{\!\top})\le\lvert v\rvert^2$，所以同样满足 2 和 3。其中 $S_2$ 也是范数：$S_2(R)^2=\lambda_{\max}\bigl(D_\eta(A^2)\bigr)$，而对单位向量 $z$，
+
+$$
+z^{\!\top}D_\eta(A^2)\,z=c\,\lvert Az\rvert^2+(1-c)\sum_kz_k^2\,\lvert Ae_k\rvert^2 ,
+$$
+
+右边是 $R$ 的各元的半正定二次型，所以 $S_2$ 是一族范数的上确界。$N_2$ 与 $S_2$ 互不包含：$R$ 是对角矩阵时 $S_2(R)$ 就是最大对角元，等于 $G(R)$，而 $N_2(R)$ 更大；下面的例子里则是 $N_2$ 更小。所以已经证明的判据合起来是 $\rho_{ii}>\min\{N_2(R),\,S_2(R)\}$。
+
+例：“落进哪个槽随强度而变”里三个槽的 $\rho$，看第三槽，$a=\tfrac{10}{23}$，$R=\tfrac1{23}\bigl(\begin{smallmatrix}9&6\\6&4\end{smallmatrix}\bigr)$。领先必胜管到 $c<\tfrac12$。算出 $23^2N_1(R)^2=81+52c^2+36c^4$，$N_1$ 的判据是 $36c^4+52c^2<19$，即 $c<0.5497$。$23^4N_2(R)^4=6561+6088c^2+8532c^4+7380c^6$，$N_2$ 的判据是 $7380c^6+8532c^4+6088c^2<3439$，即 $c<0.5885$。$S_2$ 的判据是 $399c^4+309c^2<133$，即 $c<0.5549$。浮点计算（`NUM`）里，没有证明的 $N_3$ 到 $N_5$ 给出的分界依次约为 $0.6021$、$0.6053$、$0.6058$，极限 $G$ 约为 $0.6059$；真正的分界约在 $0.6426$。
+
+## 骨架：以八个槽为顶点的单纯形
+
+闭合帧很多，各有各的乘子。它们之间有没有一张总图？有。把八个槽看成一个七维单纯形的八个顶点：每个闭合帧住在某一个面里，它的失稳方向不少于那个面的维数；去相干够强时，每个面里恰好一个闭合帧，失稳方向的个数恰好是面的维数。本节的失稳方向指大于 $1$ 的乘子，按重数计；设 $0<\eta<1$。
+
+**面是不变集。** 取槽的一个非空子集 $S$。支在 $S$ 上的态（$S$ 以外的行与列为零）一拍之后仍支在 $S$ 上，面内的一拍就是 $|S|$ 个槽上的同一个映射。所以前面各节的结论在每个面里照样成立；$|S|=2$ 的面称为棱。
+
+**失稳方向不少于面的维数（手工推导）。** 恰有 $m$ 个槽带权重的闭合帧，至少有 $m-1$ 个失稳方向。
+
+证明沿用线性化与失稳判据一节的方向。设带权重的槽的集合为 $S$。对支在 $S$ 上、满足 $\sum_kz_kb_k=0$ 的实向量 $z$，取 $Z=W\sigma+\sigma W$（$W=\operatorname{diag}(z)$），那里算出 $\operatorname{Tr}(Z\rho)=0$，判据两边之差是 $4\tau\,z^{\!\top}Bz$，$B=\sigma\circ\rho$。$B$ 在 $S$ 上正定：$\sigma$ 在 $S$ 上的块是 $c\rho+\eta\Delta$，不小于 $\eta\min_{k\in S}\rho_{kk}$ 乘以单位阵；舒尔乘积定理给出 $B\succeq\eta\min_{k\in S}\rho_{kk}\cdot\Delta$（在 $S$ 上），而 $\Delta$ 在 $S$ 上正定。$z\mapsto Z$ 是单射（看 $Z$ 的对角元 $2z_k\rho_{kk}$），所以这些 $Z$ 张成 $m-1$ 维空间；连同 $\sigma$，判据证明里的二次型 $q$ 在一个 $m$ 维空间上正定（$\sigma$ 与每个 $Z$ 没有交叉项）。由极小极大原理，对称算子 $D_\eta^{1/2}AD_\eta^{1/2}$ 至少有 $m$ 个大于 $1$ 的特征值；去掉 $L$ 的那个特征值 $2$，$DT$ 至少还剩 $m-1$ 个。
+
+**顶点与棱。** $m=1$ 就是对角槽，没有失稳方向。恰有一个失稳方向的闭合帧只能有两个槽带权重。两个槽 $i,j$ 上的闭合帧可以全部写出：对角元必须相等，相干 $r=\rho_{ij}$ 满足 $r=0$ 或 $c^2(2r)^2=2c-1$。
+
+| 棱上的闭合帧 | 乘子（重数） | 失稳方向的个数 |
+|---|---|---|
+| $(E_{ii}+E_{jj})/2$ | $2$（1），$2c$（1），$c$（12），$0$（21） | $\eta>\tfrac12$ 时 $1$，$\eta<\tfrac12$ 时 $2$ |
+| 带相干的两个（$\eta<\tfrac12$），$r=\pm\tfrac x2$，$c^2x^2=2c-1$ | $\tfrac1c$（1），$\tfrac{1-c}c$（1），$\tfrac{1\pm cx}2$（各 6），$0$（21） | $1$ |
+
+所以恰有一个失稳方向的闭合帧，$\eta>\tfrac12$ 时是 $28$ 个 $(E_{ii}+E_{jj})/2$，$\eta<\tfrac12$ 时是 $56$ 个带相干的两槽帧（$\eta=\tfrac12$ 时两者重合，有一个乘子恰为 $1$）。它们是两个槽之间的鞍点。在这条棱上，领先必胜说对角元大的一方胜出；两边相等时对角元一直相等，轨道收敛到这条棱上对角元相等的闭合帧。
+
+两槽闭合帧的推导：记对角元 $a,b$（$a+b=1$）。两个对角方程相减得 $(a-b)(\tau-1)=0$。$\tau=1$ 要求 $c^2r^2=ab$，而 $r^2\le ab$、$c<1$，只能 $ab=0$，那是对角槽。所以 $a=b=\tfrac12$；非对角方程 $r\tau=cr$ 给出 $r=0$ 或 $\tau=\tfrac12+2c^2r^2=c$。
+
+**界面在鞍点处的形状（手工推导）。** 设 $\eta\ne\tfrac12$，$p$ 是槽 $1$、$2$ 这条棱上恰有一个失稳方向的闭合帧（上表）：$c<\tfrac12$ 时是 $(E_{11}+E_{22})/2$，$c>\tfrac12$ 时是带相干的两个之一。记 $d=\rho_{11}-\rho_{22}$，$u_k=\rho_{1k}$，$v_k=\rho_{2k}$（$k\ge3$），
+
+$$
+\Psi(\rho)=d+\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr),\qquad \kappa=\frac{2c^2}{2-c^2}\quad\bigl(c<\tfrac12\bigr),\qquad \kappa=\frac{2c^2}{2-c+c^2}\quad\bigl(c>\tfrac12\bigr) .
+$$
+
+则有常数 $\delta>0$ 和 $K$：$\rho$ 与 $p$ 的各元之差都不超过 $\varepsilon<\delta$ 时，$\Psi(\rho)>K\varepsilon^3$ 的态落进槽 $1$，$\Psi(\rho)<-K\varepsilon^3$ 的态落进槽 $2$。
+
+所以槽 $1$ 与槽 $2$ 的吸引域的界面在 $p$ 处与超平面 $\rho_{11}=\rho_{22}$ 相切，到二阶是 $\Psi=0$：在鞍点附近，一个槽与第三方的相干按其平方的 $\kappa$ 倍折算成对角元。$\kappa$ 随 $c$ 从 $0$ 增到 $1$，两个式子在 $c=\tfrac12$ 处都等于 $\tfrac27$。$c<\tfrac12$ 时 $\kappa$ 就是有效权重在主导槽附近的展开里的系数（那里 $a=\tfrac12$）：到二阶，$\Psi$ 是去掉槽 $2$ 的主子块的有效权重减去去掉槽 $1$ 的主子块的有效权重，鞍点附近比的是两个槽各自连同第三方的有效权重。
+
+证明。一拍的精确式是
+
+$$
+d'=\frac{d\,(\rho_{11}+\rho_{22})+c^2\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)}{\tau} .
+$$
+
+在 $p$ 处 $\rho_{11}+\rho_{22}=1$，$\tau=\tfrac12$（$c<\tfrac12$）或 $\tau=c$（$c>\tfrac12$）；$\lambda=1/\tau$ 是上表里大于 $1$ 的那个乘子。$u'$ 与 $v'$ 的每一项都带一个 $u$ 或 $v$ 的因子；在 $p$ 处的系数，$c<\tfrac12$ 时给出 $u'=cu$、$v'=cv$，$c>\tfrac12$ 时给出 $u'=\tfrac12u+\beta v$、$v'=\tfrac12v+\beta u$，其中 $\beta=c\rho_{12}$，$\beta^2=\tfrac14(2c-1)$。两种情形都有 $\lvert u'\rvert^2-\lvert v'\rvert^2=s\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)+O(\varepsilon^3)$，$s=c^2$ 或 $s=\tfrac14-\beta^2=\tfrac12(1-c)$。$\kappa$ 是方程 $c^2\lambda+\kappa s=\lambda\kappa$ 的解，所以
+
+$$
+\Psi'=\lambda\Psi+O\bigl(\varepsilon\lvert\Psi\rvert+\varepsilon^3\bigr) .
+$$
+
+记 $w$ 为第三方各槽的权重之和。第三方的对角元一拍之后是相干与第三方块的元的平方和除以 $\tau$，所以 $w'\le C\bigl(\lvert u\rvert^2+\lvert v\rvert^2+w^2\bigr)$。先走一拍：$w$ 变成 $O(\varepsilon^2)$，其余坐标仍是 $O(\varepsilon)$，而 $\Psi>K\varepsilon^3$ 在 $K$ 大、$\delta$ 小时保持（常数换一个）。此后用
+
+$$
+Y=\max\bigl\{\lvert\rho_{12}-p_{12}\rvert,\ \lvert u\rvert,\ \lvert v\rvert,\ \zeta\sqrt w\bigr\}
+$$
+
+量其余坐标的大小。$\rho_{12}$ 的偏差、$u$、$v$ 的乘子的模都小于 $1$（上表），$\zeta$ 取小，就有 $Y'\le\theta Y+C(Y^2+\Psi^2)$，$\theta<1$；又 $\lvert d-\Psi\rvert\le\kappa Y^2$。记 $M=\kappa+c^2/\zeta^2$，设 $\Psi>KY^3$。只要 $\Psi\le MY^2$，就有 $\Psi'\ge\lambda_1\Psi$、$Y'\le\theta_1Y$，$\lambda_1>1>\theta_1$：于是 $\Psi'>KY'^3$ 仍然成立，而 $\Psi/Y^2$ 每拍至少乘以 $\lambda_1/\theta_1^2>1$。所以有限拍之后 $\Psi>MY^2$，这时 $d\ge\Psi-\kappa Y^2>c^2Y^2/\zeta^2\ge c^2w$。这正是领先必胜的条件（$a=\rho_{11}$，$b=\rho_{22}$），轨道落进槽 $1$。$\Psi<-K\varepsilon^3$ 时交换两个槽。
+
+浮点检验（`NUM`）：在 $c=0.2,\ 0.4,\ 0.6,\ 0.8$ 各取五个随机的偏离方向，用二分法定出界面上的 $d$，它与 $-\kappa\bigl(\lvert u\rvert^2-\lvert v\rvert^2\bigr)$ 之比在 $\varepsilon=3\times10^{-3}$ 时与 $1$ 相差不到百分之一，并随 $\varepsilon$ 减小而趋于 $1$。
+
+**强去相干：骨架就是单纯形本身（手工推导）。** $\eta>\eta_c(8)$ 时，闭合帧恰是 $255$ 个 $I_S/|S|$（$S$ 取遍槽的非空子集，$I_S$ 是 $S$ 上的单位阵补零），每个面一个，位于面的重心。$I_S/|S|$ 恰有 $|S|-1$ 个失稳方向，等于面的维数。按面的维数从零到七，它们有 $8,\ 28,\ 56,\ 70,\ 56,\ 28,\ 8,\ 1$ 个：八个槽是汇，视界 $I_8/8$ 是源。等号 $\eta=\eta_c(8)$ 处多出 $128$ 个：$x=\tfrac37$ 的八槽等幅闭合帧及其对角符号共轭，它们各有一个乘子恰为 $1$。
+
+证明。第一节的二次式 $k\mu^2-m\mu+(m-k)\eta^2/c^2=0$ 有实根，当且仅当 $\eta/c\le m/\bigl(2\sqrt{k(m-k)}\bigr)$。右边在 $m\le8$、$1\le k\le m-1$ 上的最大值是 $4/\sqrt7$，在 $m=8$、$k=1$ 或 $7$ 处取到；而 $\eta/c>4/\sqrt7$ 正是 $\eta>\eta_c(8)$。这时每一块都只有一个特征值，闭合帧是对角矩阵；对角的闭合帧满足 $\rho_{kk}^2=\tau\rho_{kk}$，在支撑上取常值。乘子直接算：对任何 $\eta$，$I_S/|S|$（$|S|=m$）的乘子是
+
+| 方向 | 乘子 | 个数 |
+|---|---|---|
+| $S$ 内的对角方向（无迹） | $2$ | $m-1$ |
+| $S$ 内的相干方向 | $2c$ | $m(m-1)/2$ |
+| $S$ 与外面之间的相干方向 | $c$ | $m(8-m)$ |
+| 其余 | $0$ | $(8-m)(9-m)/2$ |
+
+$\eta\ge\tfrac12$ 时只有第一行大于 $1$（$\eta=\tfrac12$ 时第二行恰为 $1$）。
+
+**带符号的计数（手工推导，用到一条文献结果）。** 设 $0<\eta<1$，并且每个闭合帧都没有等于 $1$ 的乘子。那么闭合帧只有有限个，把失稳方向数为 $u$ 的闭合帧记作 $(-1)^u$，总和是
+
+$$
+\sum_{\rho}(-1)^{u(\rho)}=1 .
+$$
+
+强去相干时这就是 $8-28+56-70+56-28+8-1=1$。它说明 $\eta$ 变动时闭合帧不能单个地出现或消失：新的闭合帧只能成对出生，一对里的失稳方向数差一个奇数。
+
+证明。一拍对任何迹为一的实对称矩阵 $X$ 都有定义，不要求半正定：$\sigma=D_\eta X$ 的迹是 $1$，所以 $\tau=\operatorname{Tr}\sigma^2\ge\tfrac18$，而 $\sigma^2/\tau$ 总是态。于是 $T_\eta$ 把迹为一的实对称矩阵构成的 $35$ 维仿射空间光滑地映进态的集合 $K$，不动点都在 $K$ 里。取以 $I_8/8$ 为心、把 $K$ 包在内部的闭球 $B$。对 $0\le s\le1$，映射 $X\mapsto X-\tfrac18I_8-s\bigl(T_\eta X-\tfrac18I_8\bigr)$ 在 $B$ 的边界上没有零点，因为 $\tfrac18I_8+s\bigl(T_\eta X-\tfrac18I_8\bigr)$ 属于 $K$。由同伦不变性，$X\mapsto X-T_\eta X$ 在 $B$ 上的布劳威尔度等于 $s=0$ 时的度，即 $1$。零点就是闭合帧；没有等于 $1$ 的乘子时，每个零点都是正则的，因而孤立，$K$ 紧，所以只有有限个，度等于各零点处 $\det(I-DT)$ 的符号之和。$\det(I-DT)=\prod_i(1-\lambda_i)$，乘积取遍 $35$ 个乘子，按重数计。乘子都是实数，每个大于 $1$ 的乘子贡献一个负号，所以它的符号是 $(-1)^u$；这里 $u$ 按重数计。
+
+这里用到的布劳威尔度的两条性质（同伦不变性；零点都正则时，度等于各零点处雅可比行列式的符号之和）是文献结果，未在本书形式化。出处是 K. Deimling，*Nonlinear Functional Analysis*（1985），第 1 章第 1 至 3 节，[10.1007/978-3-662-00547-7_1](https://doi.org/10.1007/978-3-662-00547-7_1)。
+
+**闭合帧成对出生（手工推导）。** 设 $\eta_c(4)<\eta<\eta_c(8)$，并且 $\eta$ 不等于 $\eta_c(5)$、$\eta_c(6)$、$\eta_c(7)$；这里 $\eta_c(4)=2/(2+\sqrt3)\approx0.536$。这时闭合帧可以全部列出。除了 $255$ 个 $I_S/|S|$，其余的每一个都由一个带相干的等幅块和一个平谱部分拼成：在 $m$ 个槽上（$m\ge5$ 且 $\eta<\eta_c(m)$）取等幅块，$x$ 取两个正根 $x_+>x_-$ 之一，再取一个对角符号共轭；在其余 $8-m$ 个槽里任取 $f$ 个放平谱部分，$f$ 可以是零；两部分的对角元由第一节的 $\delta=\tau\mu/(c\mu+\eta)^2$ 与 $\tau$ 定出。闭合帧共
+
+$$
+255+256\sum_{m\ge5,\ \eta<\eta_c(m)}\binom8m
+$$
+
+个；它的失稳方向数是
+
+$$
+u=m-1+2f\quad(x=x_+),\qquad u=m+2f\quad(x=x_-).
+$$
+
+| $\eta$ 的范围 | 闭合帧的个数 |
+|---|---|
+| $\eta>\eta_c(8)\approx0.602$ | $255$ |
+| $\eta_c(7)<\eta<\eta_c(8)$，$\eta_c(7)\approx0.588$ | $511$ |
+| $\eta_c(6)<\eta<\eta_c(7)$，$\eta_c(6)\approx0.573$ | $2559$ |
+| $\eta_c(5)<\eta<\eta_c(6)$，$\eta_c(5)=\tfrac59$ | $9727$ |
+| $\eta_c(4)<\eta<\eta_c(5)$ | $24063$ |
+
+每个临界强度 $\eta_c(m)$ 处，$x_+$ 与 $x_-$ 两支从重根 $x=(m-2)/\bigl(2(m-1)\bigr)$ 分开，失稳方向数差一，在带符号的计数里相消；所以总和一直是 $1$，与上一段一致。
+
+证明。先看有哪些块。$\eta>\eta_c(4)$ 即 $\eta/c>2/\sqrt3$。第一节的二次式对较大特征值重数 $k$、块的大小 $m$ 有实根，当且仅当 $\eta/c\le m/\bigl(2\sqrt{k(m-k)}\bigr)$；$m\le8$、$2\le k\le m-2$ 时右边至多是 $2/\sqrt3$（在 $m=8$、$k=2$ 或 $6$ 处取到），所以这样的块不出现。$k=m-1$ 的块要求较大特征值与对角值之比 $\mu>\eta/c$，而 $\eta>\tfrac12$ 时 $(m-1)\mu^2-m\mu+\eta^2/c^2=0$ 的两个根都小于 $\eta/c$，也不出现。剩下 $k=1$，即等幅块，要求 $\eta\le\eta_c(m)$；$\eta>\eta_c(4)$ 时只有 $m\ge5$ 可以，两个这样的块放不进八个槽。平谱块与单点的对角元都是 $\tau$，合成一个平谱部分。个数是 $\binom8m\cdot2\cdot2^{m-1}\cdot2^{8-m}=256\binom8m$：选槽、选根、选符号、选平谱部分。
+
+再数失稳方向。$L$ 保持以下各类方向，逐类看乘子。
+
+- 等幅块内部：对称保护一节的第二类给出 $m-1$ 个大于 $1$ 的乘子；等幅线方向在 $x_+$ 处小于 $1$，在 $x_-$ 处大于 $1$；第三类小于 $1$。
+- 平谱部分内部与两部分之间搬权重：$L$ 在这些方向上的特征值 $2$ 共 $f+1$ 重（等幅块的 $\rho_B$、平谱部分的单位阵、平谱部分里的无迹对角方向），去掉 $\rho$ 本身那一个，$f\ge1$ 时剩 $f$ 个；平谱部分内的相干方向乘子是 $2c<1$。
+- 平谱槽与等幅块之间的相干：设 $\xi$ 是块内 $\sigma$ 的本征矢，本征值为 $s$，方向 $e_k\xi^{\!\top}+\xi e_k^{\!\top}$ 的乘子是 $c(1+s/\tau)$。$\xi$ 取等幅方向时它等于 $c\bigl(1+\mu/(c\mu+\eta)\bigr)$，大于 $1$ 当且仅当 $\mu>\eta^2/c^2$；$\eta>\tfrac12$ 时两个根都满足，共 $f$ 个。$\xi$ 与等幅方向正交时它等于 $c+\eta/(c\mu+\eta)$，因 $\mu>1$ 而小于 $1$。
+- 涉及没有权重的槽的方向：乘子是 $c$、$c\lambda_\pm/(c\lambda_\pm+\eta\delta)$ 或 $0$，都小于 $1$。
+
+合计 $m-1+2f$，取 $x_-$ 时多一个。各类乘子在所设的 $\eta$ 上都不等于 $1$，所以上一段的条件成立。
+
+**去相干变弱时。** $\eta$ 降到 $\eta_c(m)$ 以下，$m$ 个槽的面里出现带相干的闭合帧；降到 $\tfrac12$ 以下，$2c>1$，$I_S/|S|$ 多出 $m(m-1)/2$ 个失稳方向。这时失稳方向恰为 $m-1$ 个的位置由带相干的等幅帧接手：等幅块取较大根的闭合帧，连同它的对角符号共轭（共 $2^{m-1}$ 个），在 $\eta<\eta_c(m)$ 时恰有 $m-1$ 个失稳方向。原因是：对称保护一节的三类方向里，只有第二类的 $m-1$ 个方向失稳；块与外面之间的相干方向的乘子是 $c\lambda_\pm/(c\lambda_\pm+\eta\delta)$，小于 $1$。$m=8$、$\eta=\tfrac12$ 时就是 $\rho^*$ 的七个失稳方向。$\tfrac12<\eta<\eta_c(m)$ 时等幅线上还有较小的正根，它给出的闭合帧有 $m$ 个失稳方向，多出的一个沿等幅线。$\eta$ 降到 $\eta_c(4)$ 以下，出现连续的闭合帧族（第一节的秩二块，由闭合的等边八边形参数化），闭合帧不再是有限个，上面带符号的计数要换成对连续族成立的形式，本页没有做。
+
+## 一般的去相干：分不开的才留得住
+
+前面各节的去相干对所有非对角元一视同仁，结果是相干全部丢掉，归宿只剩对角槽。如果各对槽的保留率不同，比如三位地址各有各的保留率，或者有一位根本没有读出，结论怎样变？答案只看一件事：去相干分不开哪些槽。分不开的槽之间相干留得住，归宿是它们那一类里的纯态；分得开的槽之间，哪怕只分开一点，相干最终丢掉。
+
+**设定（`MODEL` 的一个变体）。** 去相干由一个矩阵 $C$ 给出：$C$ 实对称、半正定、对角元为一、各元非负；$\sigma=C\circ\rho$ 是按元相乘，$C_{ij}$ 是槽 $i$、$j$ 之间相干的保留率；一拍仍是 $\rho\mapsto\sigma^2/\operatorname{Tr}\sigma^2$。舒尔乘积定理保证 $\sigma$ 半正定。$C_{ij}=0$ 表示这一对槽之间的相干一拍就被抹掉。各元非负不能去掉：$C=\bigl(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\bigr)$ 半正定、对角元为一，它把纯态 $(v_1,v_2)$ 送到 $(v_1,-v_2)$，两个振幅都不为零时轨道以两拍为周期来回，不收敛。四个例子：
+
+- 均匀：$C_{ij}=c$（$i\ne j$），即前面各节。
+- 逐位：三位地址各有保留率 $c_1,c_2,c_3\in[0,1]$，$C_{xy}$ 是 $x$、$y$ 不同的那些位的保留率之积。
+- 平移不变：保留率只依赖两个地址的异或，$C_{xy}=\hat p(x\oplus y)$，其中 $\hat p(z)=\sum_ap_a(-1)^{a\cdot z}$，$p$ 是三位串 $a$ 上的概率分布。这样的去相干是以概率 $p_a$ 把 $\rho_{xy}$ 乘以符号 $(-1)^{a\cdot(x\oplus y)}$ 的混合；只依赖异或、半正定、对角元为一的 $C$ 都是这个形状。各元非负的要求是 $\hat p\ge0$，$p_0\ge\tfrac12$ 时一定成立。逐位情形是三位各自独立地翻号。在平移不变的态上（上文 Walsh 对角化），它把谱 $\lambda$ 换成卷积 $(p*\lambda)_a=\sum_bp_b\lambda_{a\oplus b}$，一拍是 $\lambda_a'=\frac{(p*\lambda)_a^2}{\sum_b(p*\lambda)_b^2}$：先按 $p$ 在八个特征上走一步，再平方归一。均匀情形是 $p_0=c+\tfrac\eta8$、其余 $p_a=\tfrac\eta8$，这时 $(p*\lambda)_a=c\lambda_a+\tfrac\eta8$，就是上文扇区内的一拍。
+- 分类：把槽分成若干类，类内取 $1$，类间取 $c$。逐位情形取 $c_1=c$、$c_2=c_3=1$ 就是只分辨首位：两类，各四个槽。
+
+**类。** 把 $C_{ij}=1$ 的槽归为一类。这是等价关系：$C$ 半正定、对角元为一，所以 $C_{ij}=\langle g_i,g_j\rangle$，其中 $g_i$ 是单位向量，$C_{ij}=1$ 当且仅当 $g_i=g_j$。于是 $C_{ij}$ 只依赖 $i$、$j$ 所在的类；不同类之间的保留率都小于一，其中最大的记为 $c_{\max}$。同一类里的槽，去相干完全分不开。支在单独一类里的纯态称为类内纯态。均匀情形每类一个槽；逐位情形里，一类就是读出的各位都相同的那些地址。平移不变情形里，$H=\{z:\hat p(z)=1\}$ 由对 $p$ 的支集里每个 $a$ 都满足 $a\cdot z=0$ 的那些 $z$ 组成，是 $\mathbb Z_2^3$ 的一个子群，类就是 $H$ 的陪集。一类张成的子空间在这种去相干下原样不动，文献里称为无退相干子空间（decoherence-free subspace）。
+
+**协变性。** 一拍与类内的正交变换的共轭交换：$U$ 是分块对角的正交矩阵（每块作用在一类上）时，$C\circ(U\rho U^{\!\top})=U\,(C\circ\rho)\,U^{\!\top}$，因为 $C$ 在每个“类乘类”的块上是常数；而 $\Theta$ 与任何正交共轭交换。所以每一类内部的基可以任意转动，类的大小大于一时对角槽不再特殊。
+
+**结论（手工推导）。**
+
+1. $\Lambda(\rho)=(\operatorname{Tr}\sigma^3)^2/(\operatorname{Tr}\rho\sigma)^3$（$\sigma=C\circ\rho$）每拍不降；它在某一拍不升，当且仅当下一拍的态已是闭合帧（$C$ 各元为正时，这等价于当前的态已是闭合帧）。每条轨道都收敛到单独一个闭合帧。
+2. 失稳。闭合帧里如果有两个带权重的槽 $i\ne j$ 满足 $C_{ij}\rho_{ij}^2<\rho_{ii}\rho_{jj}$，它就有大于 $1$ 的乘子。两个槽不同类时，这个条件自动成立。
+3. 稳定的闭合帧。没有大于 $1$ 的乘子的闭合帧恰是类内纯态。它们的乘子是 $1$（沿该类纯态构成的球面，共“类的大小减一”个）、$C_{ij}$（每个类外的槽 $j$ 一个，$i$ 取该类的任一槽）和 $0$。类的大小大于一时，类内纯态不是孤立的不动点：它们连成一片球面，乘子 $1$ 就是沿这片球面的方向；轨道被吸到球面上的某一点。
+4. 过半必胜。如果 $\rho$ 在某一类上的对角块有一个本征值 $a>\tfrac12$，那么该块的最大本征值每拍至少增加 $(2a-1)(1-c_{\max}^2)a(1-a)$，几何地趋于 $1$，轨道收敛到这一类里的一个纯态。（只有一类时没有类间保留率，$c_{\max}$ 取 $0$。）每类一个槽时，上一节的领先必胜也照样成立，$c$ 换成 $c_{\max}$。
+5. 按勒贝格测度，几乎所有初态的轨道都收敛到某一类里的一个纯态。特别地，所有非对角的 $C_{ij}$ 都小于一时，每类一个槽，几乎所有初态落进对角槽；逐位情形只要三位都被读出（各 $c_b<1$）就是这样，不论三个保留率是否相等。
+
+证明逐条给出。
+
+- 第 1 条：前两节的证明只用到三件事：$D$ 在对称矩阵上自伴正定，把半正定矩阵送到半正定矩阵，并且不放大各元平方和。$C$ 各元为正时，按元乘以 $C$ 三条都满足；内积换成 $\langle U,V\rangle_C=\sum_{i,j}U_{ij}V_{ij}/C_{ij}$，则 $\lVert\sigma\rVert_C^2=\operatorname{Tr}\rho\sigma$，单调性与收敛的证明逐字成立，收敛仍用到 Łojasiewicz 梯度不等式。$C$ 有零元时，把证明放在按元乘以 $C$ 的像里做，即在 $C_{ij}=0$ 处为零的对称矩阵构成的子空间里：$\sigma_n$ 与 $G_n$ 都在其中，按元乘以 $C$ 在这个子空间上自伴正定，内积只对 $C_{ij}>0$ 的位置求和。这样得到 $\sigma_n$ 收敛，于是 $\rho_{n+1}=\sigma_n^2/\tau_n$ 收敛。等号条件是 $\sigma_{n+1}=\sigma_n$；半正定矩阵的半正定平方根唯一，所以它等价于 $\rho_{n+1}$ 是闭合帧。
+- 第 2 条：第二节判据的证明对任何自伴正定的 $D$ 都成立，判据右边换成 $\tau\langle Z,Z\rangle_C$。第二节的计算也原样成立，只是 $B_{kl}=C_{kl}\rho_{kl}^2$：取 $z=e_i/b_i-e_j/b_j$，得 $z^{\!\top}Bz\ge2\bigl(\rho_{ii}\rho_{jj}-C_{ij}\rho_{ij}^2\bigr)/(b_ib_j)>0$。不同类的两个槽有 $C_{ij}<1$，而 $\rho_{ij}^2\le\rho_{ii}\rho_{jj}$。$C$ 有零元时同样在上面那个子空间里论证：$\sigma$ 与 $Z=W\sigma+\sigma W$ 都在其中，而 $L=A\circ D$ 的非零本征值与对称算子 $D^{1/2}AD^{1/2}$ 的相同。
+- 第 3 条：类内纯态 $\rho=vv^{\!\top}$ 满足 $\sigma=\rho$、$\rho^2=\rho$，所以是闭合帧。在该类里转动基，使 $v$ 成为第一个槽；线性化 $L(Y)=\sigma\,(C\circ Y)+(C\circ Y)\,\sigma$ 在 $E_{1j}+E_{j1}$ 上的本征值是 $C_{1j}$（$j$ 同类时为 $1$），在其余无迹方向上是 $0$。反过来，设闭合帧没有大于 $1$ 的乘子。由第 2 条，任何两个带权重的槽都同类，并且 $\rho_{ij}^2=\rho_{ii}\rho_{jj}$。半正定矩阵写成格拉姆矩阵后，这说明各槽的向量两两平行，所以秩为一：它是类内纯态。
+- 第 4 条：在那一类里转动基，使该对角块成为对角矩阵，$a$ 在第 $i$ 个位置。此时第 $i$ 行在类内的非对角元为零。记 $\gamma=\sum_kC_{ik}^2\rho_{ik}^2$，只对类外的 $k$ 求和；半正定给出 $\gamma\le c_{\max}^2\,a(1-a)$。于是 $(\sigma^2)_{ii}=a^2+\gamma$，$\tau\le a^2+2\gamma+(1-a)^2\le1$，与过半必胜同样的计算给出 $\rho'_{ii}-a\ge(2a-1)\bigl(a(1-a)-\gamma\bigr)/\tau\ge(2a-1)(1-c_{\max}^2)a(1-a)$。新对角块的最大本征值不小于它的对角元 $\rho'_{ii}$。每拍重新转动一次基，界每拍都成立。最大本征值趋于 $1$ 时，态趋于类内纯态的集合；由第 1 条，轨道收敛到其中一个。领先必胜的证明也照旧：把 $\ell$ 与那里的恒等式中的 $c^2$ 换成 $c_{\max}^2$，各相干项 $c^2\rho_{kl}^2$ 换成 $C_{kl}^2\rho_{kl}^2$；$\rho_{ij}^2$ 的系数仍然消掉，其余各步只用到 $C_{kl}^2\le c_{\max}^2$。
+- 第 5 条：照搬上一节的四步，引理不变，只是改在拍中态上做，这样 $C$ 有零元时也成立。记 $V$ 为迹为一、在 $C_{ij}=0$ 处为零的对称矩阵全体。$\rho\mapsto C\circ\rho$ 把迹为一的对称矩阵线性地映满 $V$，所以 $V$ 里零测集的原像是零测集。拍中态自己满足一个递推：$\sigma_{n+1}=S(\sigma_n)$，$S(\sigma)=C\circ\sigma^2/\operatorname{Tr}\sigma^2$。$S$ 的不动点与闭合帧一一对应（$\sigma=C\circ\rho$，$\rho=\sigma^2/\tau$），$\rho_n$ 收敛当且仅当 $\sigma_n$ 收敛；$S$ 与一拍在对应的不动点处有相同的非零乘子，因为两者的线性化是同一对线性映射按两种次序的复合。上一节的集合 $\mathcal X$ 换成 $V$ 里正定的 $\sigma$ 全体；$I_8/8$ 在其中，所以它的余集落在 $\det\sigma=0$ 这个零测集里。在这个集合上 $S$ 是局部微分同胚。对 $V$ 的切向量 $Z$，即无迹、在 $C_{ij}=0$ 处为零的对称矩阵，
+  $$
+  DS(Z)=\frac1\tau\,\mathcal A\Bigl(Z-\frac{\operatorname{Tr}(\sigma Z)}{\tau}\,\sigma\Bigr),\qquad \mathcal A(Z)=C\circ(\sigma Z+Z\sigma),
+  $$
+  而 $\langle Z,\mathcal A(Z)\rangle_C=2\operatorname{Tr}(Z\sigma Z)>0$（$Z\ne0$），所以 $DS(Z)=0$ 推出 $Z$ 是 $\sigma$ 的倍数；$Z$ 无迹而 $\operatorname{Tr}\sigma=1$，只能 $Z=0$。这个集合在 $S$ 下不变：$\sigma$ 正定时 $C\circ\sigma^2\succeq\lambda_{\min}(\sigma^2)\,(C\circ I)=\lambda_{\min}(\sigma^2)\,I$，这里又用了一次舒尔乘积定理。由第 4 条，有某个类上的对角块本征值超过 $\tfrac12$ 的闭合帧只能是类内纯态，所以其余闭合帧构成紧集；由第 3 条它们各有大于 $1$ 的乘子。有奇异 $\sigma$ 的不稳定闭合帧（例如某一类里的 $I_2/2$ 补零）处，$S$ 不是局部微分同胚，所以覆盖一步仍用上一节那条不需要可逆性的引理。
+
+**两值情形的闭合帧（手工推导）。** 分类情形（类内 $1$、类间 $c=1-\eta$）里闭合帧可以全部写出。记 $P(\rho)$ 为 $\rho$ 的分块对角部分（各类之内的块留下，类与类之间的块清零），则 $\sigma=c\rho+\eta P(\rho)$，与第一节同样的代数给出 $P(\rho)=\sigma(\tau-c\sigma)/(\tau\eta)$，是 $\sigma$ 的多项式，所以闭合帧与自己的分块对角部分交换。在每一类里转动基，使 $\rho$ 的各对角块成为对角矩阵，则 $P(\rho)=\operatorname{diag}(\rho)$，$\rho$ 就是前面各节（均匀去相干）的一个闭合帧，并且类内没有相干。反过来，这样的态连同它们的类内转动都是闭合帧。
+
+有效权重一节的定义和结论对任意的 $C$ 照搬，$Q(R)=(C\circ R)^2$：$\beta\le G\le\lambda_{\max}$ 仍然成立（上界用舒尔乘积定理，$C\circ R\preceq\lambda_{\max}(R)\,I$），直和的胜负也照旧。特别地，各类之间没有相干的态，块的最大本征值最大的那一类胜出（这样的类唯一时），归宿是那个块的最大本征矢对应的纯态（该本征值单重时）。
+
+**几个例子。**
+
+- 每类一个槽：归宿是对角槽。均匀情形是前面各节；逐位而三个保留率不等时也一样。
+- 只有一类：一拍是 $\rho\mapsto\rho^2/\operatorname{Tr}\rho^2$，本征矢不动，本征值按平方再归一；最大本征值唯一时，轨道收敛到它的本征矢对应的纯态。
+- 只分辨首位（两类，各四个槽），$\eta=\tfrac12$：取 $\rho=\tfrac12\rho_A\oplus\tfrac12\rho_B$，$\rho_A=\operatorname{diag}(\tfrac7{10},\tfrac1{10},\tfrac1{10},\tfrac1{10})$，$\rho_B=I_4/4$。两类之间没有相干，所以一拍分别把两块平方再归一：$\operatorname{Tr}(\tfrac12\rho_A)^2=\tfrac{13}{100}$，$\operatorname{Tr}(\tfrac12\rho_B)^2=\tfrac1{16}$，一拍后第一类的权重是 $\tfrac{52}{77}$，其中最大本征值是 $\tfrac{49}{77}=\tfrac7{11}>\tfrac12$。由第 4 条，轨道收敛到第一类里的纯态 $E_{11}$。（这个例子里各块始终对角；一般的态收敛到的类内纯态带相干。）这里 $\rho$ 分块对角，$\sigma=\rho$，所以结论与 $\eta$ 无关；初始的最大块本征值是 $\tfrac7{20}$，第 4 条从第一拍之后才用得上。用有效权重一节的有效权重看更直接：类内没有去相干，一类上的块的有效权重就是它的最大本征值，这里是 $\tfrac12\cdot\tfrac7{10}=\tfrac7{20}$ 对 $\tfrac12\cdot\tfrac14=\tfrac18$。
+- 平移不变的去相干只有十六种归宿。$\mathbb Z_2^3$ 有 $16$ 个子群（阶为 $1,2,4,8$ 的各有 $1,7,7,1$ 个），每个子群 $H$ 给出一种：稳定的闭合帧恰是支在 $H$ 的某个陪集上的纯态。用 [§39.11.3](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3) 的三个地址 $(x,y,z)$、$z=x\oplus y$ 来说：保留率只看第三个地址 $z$，稳定的闭合帧只在 $z\in H$ 的胞上有振幅，并且行与列同属 $H$ 的一个陪集。$H$ 只含零时是八个对角槽；$H$ 是全群时没有去相干。
+- 数值检验（`NUM`）：逐位去相干（三个保留率随机取在 $0.2$ 与 $0.97$ 之间）和随机取的去相干矩阵各 $200$ 个随机初态，全部落进对角槽；逐位去相干而有一位不读出时，$300$ 个随机初态全部落到那一位上带相干的两槽纯态。
+
+读出的那部分地址落定，没有读出的那部分保持相干，并且逐拍变纯。保留率的大小只改变快慢和落到哪一个，不改变归宿的类型；归宿的类型只由哪些槽分不开决定。
+
+**$C$ 有零元时**，以上结论照样成立，只有第 1 条的等号条件要按上面的写法读：例如 $C_{01}=0$、$\rho=I_8/8+\tfrac1{10}(E_{01}+E_{10})$ 不是闭合帧，但一拍之后就是 $I_8/8$，$\Lambda$ 两拍都是 $\tfrac18$。完全去相干（$C=I$，即 $\eta=1$）是最简单的例子：一拍是 $\rho\mapsto\operatorname{diag}(\rho)^2/\tau$，只看对角元，最大的对角元唯一时落进那个槽。数值检验（`NUM`）：七种含零元的去相干矩阵，各 $120$ 个随机初态，全部落到类内纯态。
+
+## 尚未证明的部分
+
+- 落进哪一个槽，只有充分条件（过半必胜、领先必胜和判据的阶梯）和直和态的精确规则（有效权重），没有完整的规则。上文三个槽的例子里，领先必胜管到 $c<\tfrac12$，判据的阶梯里已经证明的 $N_2$ 管到 $c<0.5885$；浮点实验（`NUM`）里真正的分界约在 $c\approx0.6426$：六十位浮点迭代在 $c=0.1,\ 0.3,\ 0.5,\ 0.6$ 落到第三槽，在 $c=0.65,\ 0.7,\ 0.9,\ 0.99$ 落到第一槽。八个吸引域之间的界面只在棱上的鞍点附近定到了二阶（骨架一节），整体的形状没有刻画。
+- 判据的阶梯里，$N_n$ 在 $n\ge3$ 时是否次可加，没有证明。浮点检验（`NUM`）里，四万对随机取的半正定矩阵（维数至多六，各种强度）对 $n=3,4,5$ 都没有找到反例；对极限 $G$，三万对随机矩阵和六十次爬山搜索也没有。如果每个 $N_n$ 都次可加，$G$ 就次可加，判据取到最强的形式：只要 $\rho_{ii}>G(R)$，轨道就落进槽 $i$。对直和态这个条件已经是充要的（有效权重一节）；直接的浮点检验（`NUM`）里，$3566$ 个满足条件的随机态（三到六个槽）全部落进槽 $i$。有相干时反过来不成立：与槽 $i$ 的相干对槽 $i$ 有利，有的态 $\rho_{ii}<G(R)$ 而槽 $i$ 仍然胜出。
+- $\eta\le\eta_c(4)$ 时闭合帧的普查没有做：那里有连续的闭合帧族，失稳方向数只对等幅块与 $I_S/|S|$ 算出。
+- 一般的去相干矩阵下，稳定的闭合帧已在上一节定出，但闭合帧的完整分类没有做。
+- 收敛结论不给出过渡期的长短：初态越靠近不稳定的闭合帧，停留的拍数越多，没有统一的上界。满足领先必胜条件的初态例外，上文给了显式上界。过渡期之后的速度是知道的：某个槽过半以后，过半必胜给出 $1-a_{n+1}\le(1-a_n)\bigl(1-(2a_n-1)(1-c^2)a_n\bigr)$，括号里的因子随 $a_n\to1$ 趋于 $c^2$，所以对任何 $\kappa>c^2$，从某一拍起 $1-a_{n+1}\le\kappa(1-a_n)$。零测的例外集（落到不稳定闭合帧的初态）没有刻画。浮点实验（`NUM`）里，$2000$ 个随机混合态（维数至多八，每个至多两万拍）全部收敛到对角槽，与上文几乎所有初态落进对角槽的结论一致。
+
+[推导与复核记录](https://github.com/the-omega-institute/trureturing-books/issues/7381)

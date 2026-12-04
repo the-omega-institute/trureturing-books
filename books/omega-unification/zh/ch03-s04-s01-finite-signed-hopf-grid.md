@@ -433,23 +433,7 @@ $$
 
 `CERT` 取精确十进制有理数 $a=14.1347251417346$ 与 $b=14.1347251417348$。用 FLINT 3.6.0 以 128 位精度对 $t=a,b$ 复算 $Z(t)=\operatorname{Re}(e^{i\theta(t)}\zeta(1/2+it))$，其中 $\theta(t)=\operatorname{Im}\log\Gamma(1/4+it/2)-(t/2)\log\pi$，取解析对数 Gamma 函数。两值分别为负、正。再用 Python-FLINT 0.9.0 的 `arb.zeta_nzeros()` 在高度 $a$ 与 $b$ 求按重数计的零点数，分别为 $0$ 与 $1$。由此将首个正零点纵坐标包围在 $(a,b)$ 内。[FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
 
-~~~python
-from flint import acb, arb, ctx, fmpq
-ctx.prec = 128
-
-def check_height(numerator):
-    t = arb(fmpq(numerator, 10**13))
-    theta = acb(arb(1)/4, t/2).lgamma().imag - t * arb.pi().log()/2
-    value = (acb(0, theta).exp() * acb(arb(1)/2, t).zeta()).real
-    return value, t.zeta_nzeros()
-
-za, na = check_height(141347251417346)
-zb, nb = check_height(141347251417348)
-assert za < 0 < zb and (na, nb) == (0, 1)
-assert 2 * arb.pi() < 3 * arb(fmpq(141347251417347, 10**13))
-budget = fmpq(1, 64) + fmpq(1, 128) + fmpq(1, 10**13)
-assert budget == fmpq(234375000001, 10**13) < fmpq(11, 404)
-~~~
+[复算源码](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/first-zero-signed-hopf-budget.py)
 
 `CERT` 取中点 $\widehat\gamma=(a+b)/2$，得到 $d_\gamma\le10^{-13}$ 且 $2\pi/(3\widehat\gamma)<1$。（`MODEL`）取尺度 $N=64$，仪器逐项误差至多为 $1/128$。（`CERT`）舍入、定时与仪器三项合计的逐读数误差界为 $234375000001/10^{13}<11/404$。（`ARGUED`）在此整数标定种子、三个等分目标相位和十二项读数的模型下，该预算满足唯一分辨门类的条件。[首个正零点的区间复算](#ou-hopf-first-ordinate-certificate)
 

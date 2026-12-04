@@ -868,30 +868,4 @@ The remaining freedom aligns the third charge. Let $F,B$ be the two source and t
 
 On the whole input interval $I$, Arb interval arithmetic (`CERT`) bounds the charge-$-4$ leakage amplitudes $\sqrt{1-s^2}$ strictly below $0.671680$, $0.246989$ and $0.420772$ in character order $0,1,2$. For charges $1,2$, the amplitudes in characters $1,2$ are strictly below $0.218384$ and $0.260207$, respectively. The same calculation gives $e>0.671680$, so all five amplitudes lie below the value $e$ attained by charges $1,2$ in the trivial character. Under these conditions the direct sum is a unitary commuting with $S$ whose worst leakage attains the analytic lower bound. For every $g\in I$ the exact minimax leakage probability is $\sin^2((\psi-\theta)/2)$, enclosed by $0.4589387041351790002957666\pm4\times10^{-26}$. This is an optimization on the internal nineteen-site fiber. Realizing this unitary with one of the 64 native gates and extending it to full four-dimensional lattice dynamics are separate open problems (`OPEN`). The replay labels characters using $S^{-1}$, which exchanges rows $1$ and $2$ relative to the forward convention here.
 
-To reproduce both certificates, replace the line `h = acb.zeta_zero(8359).imag` in `run(prec)` of the cited replay with the following five lines at the same indentation.
-
-```python
-lo = arb("8462.06988642754236983937499373538")
-hi = arb("8462.06988642754236983937499373540")
-assert lo.zeta_nzeros() == 8358
-assert hi.zeta_nzeros() == 8359
-h = lo.union(hi)
-```
-
-The ball `h` encloses the whole of $I$. In the `for x,dst` loop, insert the following immediately after the strict-order assertion, at the same indentation. The output lists the one-based Laplacian ranks in increasing two-step mass order for each charge.
-
-```python
-if dst is P:
-    laplacian_ranks = {i: rank for rank, i in enumerate(perm, start=1)}
-else:
-    print("charge, two-step ranks", q,
-          tuple(laplacian_ranks[i] for i in perm[:3]))
-```
-
-After the assertion that both largest angles occur in the trivial character, insert the following at the assertion’s indentation. The replay calls $\psi$ `phi`.
-
-```python
-print("theta, psi (radians)", theta[0].str(20), phi[0].str(20))
-```
-
-Replace the final probability assertion with `assert abs(e**2 - arb("0.4589387041351790002957666")) < arb("4e-26")` and run at both 256 and 320 bits. [Character-by-character derivation and point replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
+The interval replay counts the zeros at both endpoints of $I$, then uses the whole interval to enclose the three-charge minimax probability. From the experiment repository root, run `python3 experiments/ch39-omega-research/replay/three-charge-minimax-interval.py` with `python-flint==0.9.0`. The program checks the ranks and leakage bounds at 256 and 320 bits. [Interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/978e75ff8faa2331df00ea4f3f0f33e9816b5823/experiments/ch39-omega-research/replay/three-charge-minimax-interval.py) · [Character-by-character derivation and point replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)

@@ -192,7 +192,7 @@ $$
 m\in M=[-5/16,-9/32],\qquad p\in T=[7/32,9/32]
 $$
 
-内，其中 $m$ 是瓶颈截面的参数，$p$ 是瓶壁截面的参数。可将证书文件保存为 `klein-bottle-crossing-gap.py`，用 Python 3.7 或更新版本运行 `python3 klein-bottle-crossing-gap.py` 复算区间覆盖与以下界限。[固定版本的精确区间证书](https://github.com/the-omega-institute/trureturing-books/blob/286d735e24b32677ee77043d1ebcf59cb0a9f9e3/books/quantum-geometry/replay/klein-bottle-crossing-gap.py)
+内，其中 $m$ 是瓶颈截面的参数，$p$ 是瓶壁截面的参数。可将证书文件保存为 `klein-bottle-crossing-gap.py`，用 Python 3.7 或更新版本运行 `python3 klein-bottle-crossing-gap.py` 复算区间覆盖与以下界限。[固定版本的精确区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/klein-bottle-crossing-gap.py)
 
 **匹配两叶。** 证书在 $M\times T$ 上验证整条瓶颈椭圆位于 $x<0$，瓶壁截面中心位于 $x>0$，且 $h_x(p)<0$，所以瓶壁截面角的余弦必须为正。证书还验证 $R(p)^2>R(m)^2$。取有符号的瓶颈角 $v_-$，令 $k=\cos v_-$，匹配原始 $z$ 坐标后，$(m,p)$ 满足两个水平坐标方程
 
@@ -271,7 +271,7 @@ $$
 V(k)=(X(k),Y(k))=(W(k),\cos(2u_+)-\cos(2u_-)).
 $$
 
-其沿 $(\cos\phi,\sin\phi)$ 的投影 $L_\phi(k)=X(k)\cos\phi+Y(k)\sin\phi$ 给出单位振幅的壁减颈有符号差。对匹配方程作隐函数微分后，精确区间证书在整个余弦区间上给出 $X,Y>0$、$X'<0<Y'$ 及 $\det(V',V'')<0$。因此弧线作为 $X$ 的函数严格凸，因为 $d^2Y/dX^2=\det(V',V'')/(X')^3>0$。[固定版本的精确区间证书](https://github.com/the-omega-institute/trureturing-books/blob/4ae84fc8bd41df3584f185e1f5f71e13407935a6/books/quantum-geometry/replay/klein-bottle-crossing-gap.py)
+其沿 $(\cos\phi,\sin\phi)$ 的投影 $L_\phi(k)=X(k)\cos\phi+Y(k)\sin\phi$ 给出单位振幅的壁减颈有符号差。对匹配方程作隐函数微分后，精确区间证书在整个余弦区间上给出 $X,Y>0$、$X'<0<Y'$ 及 $\det(V',V'')<0$。因此弧线作为 $X$ 的函数严格凸，因为 $d^2Y/dX^2=\det(V',V'')/(X')^3>0$。[固定版本的精确区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/eb02cb182f78402636dee9a7f0d646702d929cbb/experiments/quantum-geometry/replay/klein-bottle-crossing-gap.py)
 
 沿投影方向从两侧移入垂直于该方向的直线，首次接触处给出有符号极值。记 $X_\pm=X(\pm1)$、$Y_\pm=Y(\pm1)$，令 $r=Y'/(-X')$。由 $r'=-\det(V',V'')/(X')^2>0$，当 $0<\phi<\pi$ 时，$L_\phi'=(-X')\sin\phi\,(r-\cot\phi)$ 至多由负变正一次。$\phi=0$ 时，$L_0=X$ 严格递减。两个端点的切线和连接端点的弦分别确定
 

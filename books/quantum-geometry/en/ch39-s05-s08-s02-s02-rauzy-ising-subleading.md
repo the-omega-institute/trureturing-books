@@ -90,7 +90,7 @@ For a cyclic component of cardinality $k\ge3$, pick a realized initial prefix se
 
 To lift such a path, write $q_1$ for the appended word at the anchor and $q_j$ for the appended word at any additional prefix initially at relative position $\delta_j$. The terminal pair cutoff implies $|\delta_j+q_j-q_1|\le C r^N$. The legal length-$N$ words $q_j$ have projected separation at least $(4/5)r^N$. Only a fixed number of choices fit in that disk, independent of $N$. The target run of each labelled prefix determines its appended digit, zero exactly when the new run is zero. Thus the labelled triple path fixes the anchor word. The appended words determine all internal arcs from the realized initial set. This bounds the number of lifts by a constant depending on $k$ times the triple-path count, and gives spectral radius at most $1$ in each component of cardinality at least three.
 
-The script accompanying this section verifies the folded graph, the triple counts, and the row identity used below. Consequently, the only eigenvalues of $T$ above modulus $\gamma=1.01$ are $\beta,\rho,\lambda,\bar\lambda$, each simple, or a subset of these. Each occurs in at most one diagonal component and is simple there. In fact $1.8<\beta<1.85,\ 1.39<\rho<1.40,\ -0.48<\nu<-0.47$ and $|\lambda|^2=1/(\rho|\nu|)$, so $1<\gamma<\rho r$ and $r<|\omega|<1$. The roots $\alpha,\bar\alpha,\nu$ have modulus less than one. [Finite integer certificate](../replay/rauzy-entropy-subleading.py)
+The script accompanying this section verifies the folded graph, the triple counts, and the row identity used below. Consequently, the only eigenvalues of $T$ above modulus $\gamma=1.01$ are $\beta,\rho,\lambda,\bar\lambda$, each simple, or a subset of these. Each occurs in at most one diagonal component and is simple there. In fact $1.8<\beta<1.85,\ 1.39<\rho<1.40,\ -0.48<\nu<-0.47$ and $|\lambda|^2=1/(\rho|\nu|)$, so $1<\gamma<\rho r$ and $r<|\omega|<1$. The roots $\alpha,\bar\alpha,\nu$ have modulus less than one. [Finite integer certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/rauzy-entropy-subleading.py)
 
 Here is an explicit coefficient bound that is uniform in the block size. Suppose $|E_f(n;t,\psi)|\le M$ for every $n\ge b$. Use the characteristic polynomial $\chi$ of $T/\rho$ as an annihilator of the sequence $v_j=E_f(b+j;t,\psi)$. For $d=\deg\chi$, let $Y_0=(v_0,\ldots,v_{d-1})^\top$ and $C_\chi$ be the companion matrix that shifts this vector of successive samples one step, filling the last coordinate by $\chi$. For a simple eigenvalue $\zeta$, the component is obtained by
 
@@ -231,9 +231,9 @@ F(e)/a_0\le
 \tag{15}
 $$
 
-The last inequality is checked with integers. Enlarge each deficit interval by this amount per replaced direction before multiplying by $\beta^n$, and apply the two signed filters using interval products. For $Q_{\mathbb R}$, the quotient $p_4(X)/(X-\rho)$ is $X^3+\rho X^2+\rho^2 X+\rho^3-2$. This gives (14) using only Python's standard library, with no floating-point choices or numerical entropy computations. [Replay script](../replay/rauzy-entropy-subleading.py)
+The last inequality is checked with integers. Enlarge each deficit interval by this amount per replaced direction before multiplying by $\beta^n$, and apply the two signed filters using interval products. For $Q_{\mathbb R}$, the quotient $p_4(X)/(X-\rho)$ is $X^3+\rho X^2+\rho^2 X+\rho^3-2$. This gives (14) using only Python's standard library, with no floating-point choices or numerical entropy computations. [Replay script](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/rauzy-entropy-subleading.py)
 
-    python3 books/quantum-geometry/replay/rauzy-entropy-subleading.py
+    python3 experiments/quantum-geometry/replay/rauzy-entropy-subleading.py
 
 The first enclosure gives $B_m(1,0)\ne0$, and the second gives $A_m(1,0)<A_m(1,\pi/4)$. By (2) both conclusions persist for the corresponding Ising profiles at every sufficiently small fixed positive $g$.
 

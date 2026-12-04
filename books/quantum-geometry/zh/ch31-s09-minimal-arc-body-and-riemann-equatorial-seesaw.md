@@ -278,7 +278,7 @@ $$
 
 在 $\gamma\ge2$ 时有 $0<g<a<1$。等权的 $a$ 为 $B(B-1/2)/P$，四次权修正为 $0\le\tau\alpha\gamma/P\le4/(3P)$，小于等权到一的差 $(B/2-\alpha^2)/P$。另有 $P\ge\gamma^4$、$|\tau|\le4/3$。在 $(a,b)$ 的 $\ell^\infty$ 度量中，到半正定区域的精确距离是 $(4a+1)\epsilon-2\epsilon^2=g$ 的较小非负根。由于 $g<a$ 且 $b+g<1$，误差方形最先接触区域的角点是 $(a-\epsilon,b+\epsilon)$。距离首项为 $(2/5)\alpha^2\gamma^{-6}$。
 
-光学距离取两条欧氏弦距的最大值。在克利福德—霍普夫坐标中，将原始矩对编码为 $p=1+ai+bj$，并读出它对 $i,j$ 的归一化共轭。两轴保留两个原坐标，因为反演用带号横向分量除以 $2/(1+a^2+b^2)$。沿 $(v,w)$ 的微分最大弦速为 $2\sqrt{\max(v^2,w^2)+(bv-aw)^2}/(1+a^2+b^2)$。半正定下边界在 $(a,b)=(1,1)$ 的梯度为 $(-4,1)$。在此弦速度量下，其对偶范数是 $3\sqrt{10}/2$，由对 $-3v-(v-w)$ 使用柯西–施瓦茨不等式得到，方向 $(-3,-2)$ 取等。此方向也使上边界保持松弛。在 $(1,1)$ 的邻域中，坐标光滑且反演有界，最近比较的参数位移为 $O(g)$，故光学距离为 $2g/(3\sqrt{10})(1+O(\gamma^{-2}))$。这个编码模型中的两条有向读数对原始两矩亏量的分辨尺度为 $\alpha^2\gamma^{-6}$。原本的单位相位投影在进入此坐标前便合并四元组。代数和有理样例可用 `books/quantum-geometry/replay/two-lag-cayley-quartet-resolution.py` 复算。[克利福德—霍普夫读数](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-1)
+光学距离取两条欧氏弦距的最大值。在克利福德—霍普夫坐标中，将原始矩对编码为 $p=1+ai+bj$，并读出它对 $i,j$ 的归一化共轭。两轴保留两个原坐标，因为反演用带号横向分量除以 $2/(1+a^2+b^2)$。沿 $(v,w)$ 的微分最大弦速为 $2\sqrt{\max(v^2,w^2)+(bv-aw)^2}/(1+a^2+b^2)$。半正定下边界在 $(a,b)=(1,1)$ 的梯度为 $(-4,1)$。在此弦速度量下，其对偶范数是 $3\sqrt{10}/2$，由对 $-3v-(v-w)$ 使用柯西–施瓦茨不等式得到，方向 $(-3,-2)$ 取等。此方向也使上边界保持松弛。在 $(1,1)$ 的邻域中，坐标光滑且反演有界，最近比较的参数位移为 $O(g)$，故光学距离为 $2g/(3\sqrt{10})(1+O(\gamma^{-2}))$。这个编码模型中的两条有向读数对原始两矩亏量的分辨尺度为 $\alpha^2\gamma^{-6}$。原本的单位相位投影在进入此坐标前便合并四元组。代数和有理样例可用 `experiments/quantum-geometry/replay/two-lag-cayley-quartet-resolution.py` 复算。[克利福德—霍普夫读数](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-1)
 
 ### 逐滞后误差与 Cayley 最小特征值 {#sec-ch31-9-cayley-lag-eigenvalue-ratio}
 
