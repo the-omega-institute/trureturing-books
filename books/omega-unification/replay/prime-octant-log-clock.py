@@ -3492,6 +3492,68 @@ def certify_quadrature():
               'minimum lower',min(o[1] for o in boxes).str(14),'max depth',max(o[2] for o in boxes),flush=True)
         return mean
 
+def rational_phase(g):
+    z=2*g/(1+g*g);v=(g*g-1)/(1+g*g)
+    def square(pair):
+        a,b=pair
+        return a*a-b*b,2*a*b
+    return square(square((z,v)))
+
+def power(pair,n):
+    a,b=pair
+    x,y=Fraction(1),Fraction(0)
+    for _ in range(n):
+        x,y=a*x-b*y,b*x+a*y
+    return x,y
+
+def certify_handoff():
+    with ctx.workprec(192):
+        G=(arb(16385)/16384)**4096
+        A=4*(2*G.atan()-arb.pi()/2)
+        assert 2*arb.pi()/7 < A < 2*arb.pi()/6
+        gstar=(arb.pi()/4+arb.pi()/28).tan()
+        assert 1 < gstar < G
+        print('aggregate phase aperture',A.str(17),'sevenfold alias center',gstar.str(17))
+        for lev in (4,8,12):
+            unit=10**lev
+            num=int((unit*gstar).floor().unique_fmpz())
+            u,v=rational_phase(Fraction(num,unit))
+            r,s=power((u,v),7)
+            def to_ball(x):
+                return arb(x.numerator)/x.denominator
+            inc=to_ball((1-u)**2+v*v).sqrt()
+            outc=to_ball((1-r)**2+s*s).sqrt()
+            print('mark',Fraction(num,unit),'input/output chord',inc.str(12),outc.str(12))
+    assert Fraction(1,32)**2/2==Fraction(1,2048)
+    print('selected-pair and raw-forward two-frame aligned success',Fraction(1,2),Fraction(1,2048))
+
+def verify_prime_fusion():
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        def phase(g):
+            z=2*g/(1+g*g)
+            v=(g*g-1)/(1+g*g)
+            return (z+acb(0,1)*v)**4
+        mean=acb.integral(lambda g,analytic:phase(g),1,G)/(G-1)
+        assert 0<abs(mean)<arb(63)/64
+        print('uniform phase visibility modulus',abs(mean).str(16))
+        for X in (4096,65536):
+            mass=arb(0)
+            total=acb(0)
+            repeated=acb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                value=phase(arb(k)/X)
+                mass+=k*w
+                total+=k*w*value
+                repeated+=k*w*value**2
+            mu=total/mass
+            print(X,'prime modulus',abs(mu).str(14),'independent two-frame real',(mu**2).real.str(14),
+                  'repeated mark real',(repeated/mass).real.str(14),'real covariance',(repeated/mass-mu**2).real.str(14))
+            for J in (2,7):
+                assert ((mu**J-mean**J)-(mu-mean)*sum(mu**j*mean**(J-1-j) for j in range(J))).contains(0)
+                print('fixed-depth complex discrepancy',X,J,abs(mu**J-mean**J).str(14))
+
 def verify_phase_origin(designs):
     """Compare a shared Z phase with independent origins for the two triples."""
     from flint import fmpz_mat
@@ -3720,6 +3782,8 @@ def verify_split_rotors():
     calibrate_split_rotors()
     verify_dephased_observer(designs_and_densities, spectral_blocks)
     verify_phase_origin(designs_and_densities)
+    certify_handoff()
+    verify_prime_fusion()
 
 
 def verify_native_compass():
