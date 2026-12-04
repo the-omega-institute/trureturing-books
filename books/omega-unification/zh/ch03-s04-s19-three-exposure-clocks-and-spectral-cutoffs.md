@@ -162,6 +162,32 @@ $$
 
 `CERT` 取 $H=20$ 时，$512$ 个相邻间距中最小的是第 $453$、$454$ 个高度之间的间距，满足 $0.31043070452<s<0.31043070454$，给出 $d>0.8962177$。再由 $\tau<0.04896728$，若总体读数经核验满足 $M_{20}\le0.01$，则 $p<0.06013$。[增益平均与间距计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342051020) · [完整边际分布的尾质量计算](https://github.com/the-omega-institute/trureturing-experiments/blob/c194e86aaf7e10f6ee4ba2bd1e9bbef14ce5c41b/experiments/ch39-omega-research/replay/native-axis-order/equal-gain-magnitude-mismatch.py)
 
+<a id="ou-marked-swap-lag"></a>
+
+**用随机增益分辨两份相干样本的时延。** `MODEL` 上面的增益扫描统计抽到不同幅值的概率。若要辨认相干样本之间的时延，可在每份样本上把纵坐标模与单位标记 $\chi_\gamma$ 耦合，再丢弃各自的标记寄存器。两份样本从同一制备出发，各有一半权重在正模。令 $p_\gamma$ 为给定正模后的高度概率。两份样本的相位时间为 $s$ 和 $s+Gq$，其中 $q$ 是名义时延。每对样本共用一次增益 $G$，取三次 $[0,4]$ 均匀独立抽样的最小值，独立于路线、制备与标记。仅当两份样本都落在正模且换位测量给出反对称结果才记一次点击。
+
+`ARGUED` 对不同正高度 $\gamma,\mu$，交换两模的振幅有相同的总起始相位，故 $s$ 在干涉项中消去。丢弃标记只留下重叠因子 $K_{\gamma\mu}=|\langle\chi_\gamma,\chi_\mu\rangle|^2$。以全部记录为分母，点击率为
+
+$$
+P(q)=\frac{1-\sum_{\gamma,\mu>0}p_\gamma p_\mu K_{\gamma\mu}\,\phi(q(\gamma-\mu))}{8},
+\qquad \phi(x)=\mathbb E\cos(Gx).
+$$
+
+最小值的密度为 $(3/4)(1-g/4)^2$，积分给出 $\phi(x)=6(y-\sin y)/y^3$，其中 $y=4x$，且 $\phi(0)=1$。对 $y>0$，导数的符号与 $y(2+\cos y)-3\sin y$ 相反。该表达式从零开始，在 $0<y\le3$ 上严格递增，因为其导数为 $4\sin(y/2)[\sin(y/2)-(y/2)\cos(y/2)]>0$。在 $y>3$ 时它至少为 $y-3$。因此只要有一对不同的带权高度的标记不正交，$P(q)$ 就随 $|q|$ 严格递增。若给每个高度各配一条互相正交的标记射线，点击率恒定。
+
+`ARGUED / NUM` 取等权合成谱 $\pm1,\pm2,\pm3$，令高度 $1,3$ 共用标记，高度 $2$ 用正交标记。一段弧的光行时记为 $b$。在坐标时刻 $5b/3$，直达路仍在等待，折路已到转角，两路的固有时为 $5b/3,4b/3$。以 $\pi/(3b)$ 共用标定，名义时延为 $5\pi/9,4\pi/9$。固定 $G=1$ 时，唯一随时延变化的交换项来自高度 $1,3$，而 $\cos(10\pi/9)=\cos(8\pi/9)$，两路精确同报。改用随机增益后，直达减折路的平均点击率为 $[\phi(8\pi/9)-\phi(10\pi/9)]/36$，介于 $0.00065894$ 与 $0.00065895$ 之间。共同终点的固有时都是 $8b/3$，所以终点仍同读。[固有时与速度安排](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
+
+`ARGUED` 对实际全谱，经典 RH 定理 [@thm-ou-ch03-imported-rh] 给出正负纵坐标，取 $p_\gamma=m_\gamma/(Z\gamma^2)$，其中 $m_\gamma$ 为解析重数，$Z=\sum_{\gamma>0}m_\gamma/\gamma^2$。无限多个高度在有限维标记空间内必有一对标记不正交，因此总体点击率可辨认绝对时延。固定 $0<r<1$，令 $k_r(v)=\phi(rv)-\phi(v)$。由计重零点计数律，$\sum_\gamma p_\gamma k_r(q\gamma)\sim (1-r)q\log(1/q)/(4Z)$。其积分常数来自 $\int_0^\infty k_r(v)\,dv/v^2=\pi(1-r)/2$ 和 $\mathbb E G=1$。在成对求和中，用 $k_r(q\gamma)+k_r(q\mu)$ 替换 $k_r(q(\gamma-\mu))$ 的总误差为 $O(q^2\log^4(1/q))$。于是标记的作用是以 $\langle\chi_\gamma,M\chi_\gamma\rangle$ 加权该单和，其中 $M=\sum_\mu p_\mu\chi_\mu\chi_\mu^*$。在固定标记的张成空间上，$M$ 的最小特征值 $\lambda_{\min}$ 为正，因此
+
+$$
+\frac{\lambda_{\min}(1-r)}{16Z}
+\le\liminf_{q\downarrow0}\frac{P(q)-P(rq)}{q\log(1/q)}
+\le\limsup_{q\downarrow0}\frac{P(q)-P(rq)}{q\log(1/q)}
+\le\frac{1-r}{16Z}.
+$$
+
+下界常数依赖标记分配。例如在三维标记空间中，把某个高度以上的标记全放在与有限前缀正交的同一射线上，极限系数就按该尾部的质量缩小。若两个名义时延各偏离至多 $\eta q$ 且 $2\eta<1-r$，单调性保留至少 $P((1-\eta)q)-P((r+\eta)q)$ 的概率差。若每个总体概率的报告还有绝对误差半径 $e$，两个闭报告区间恰在实际概率差大于 $2e$ 时分离。有限样本的抽样误差另计。[计重零点计数](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [有限算例与全谱推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315154145)
+
 ## 三次曝光能否消去随时间漂移的相位零点？ {#ou-exposure-affine-phase-calibration}
 
 `MODEL` 对同一种联络重复制备三次正交折路，首段方向依次取 $+i,-i,+i$，角长均为 $h$，第二段角长相同。设 $\theta=(1-2\lambda)h$。对于曝光时刻 $0,rT,T$，其中 $0<r<1$，仪器的理想单位相位 $z_0,z_1,z_2$ 分别有几何相位 $\theta,-\theta,\theta$，另叠加零点漂移 $\chi(t)$。先让 $\chi(t)=\alpha+vt$，截距和斜率都未知，拟合每个候选联络时均可选取。
