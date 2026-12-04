@@ -201,6 +201,8 @@ $$
 
 将首尾读数的距离减去两段相邻距离中的较大者。素数 $2$ 对应的局部凹谷使直达记录的这个差为负，两种折行记录的差为正。即使每次读数的欧氏误差达到 $g_0/(200Z)$，符号也保持。若改用满足 $X(m+s/2)=X(m-s/2)$ 的校准中心 $m\in(\log 2-1/500,\log 2)$，无噪声时任何小于 $s/2$ 的原点误差预算都可辨路。预算达到 $s/2$ 时，直达和正向折行分别取原点误差 $s/2$ 和 $-s/2$，所有滞后上的读数就相同。[割线界与有限谱复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320148533)
 
+<a id="ou-mellin-fold-independent-scale"></a> 三次相位标记的二阶乘积消去线性相位漂移。若两路独立拟合钟速，则折返点造成的最小滞后 $k_{\min}d$ 超过 $2h$ 时，误差半径 $h$ 内仍可辨路。 [三次标记能否分辨分别拟合钟速的折行？](appendix-g-two-route-arrival-and-proper-time.md#ou-mellin-fold-independent-scale)
+
 另一个实验同时读取相位均值的两个正交分量。若共同的未知滞后满足 $t=\log 2+x/16$ 且 $29/64\le x\le37/64$，三次读数采用相同的截高（含端点的 $T\ge8192$ 或完整谱 $T=\infty$）并共用保定向的仿射探测器，两个带标签的参考读数和路线读数形成的有向面积就可辨路。[同一滞后的参考读数与误差界](appendix-a-window-cutoffs-and-path-memory.md#ou-app-labelled-common-delay-area)
 
 ### 两档参考光与四个端口功率 {#ou-labelled-port-power-radius}
@@ -991,9 +993,7 @@ $$
 
 三档差值的概率加权平方和为 $(D\kappa)^2(x^2+y^2)/3$，因此能反演任意谱方向，反演范数为 $\sqrt3/(D\kappa)$。在四等概率标签到三个输出的所有随机信道中，该例的最小方向平方增益最大。确定性合并相邻两标签只给归一化平方增益 $1/4$，合并相对两标签则丢失一个方向。[随机压缩的最优界与等号情形](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341494691)
 
-取 $H=2^{40}$、$\beta_H=H/(4\pi Z_H)$。应用[附录 C.1 的带符号 Landau 估计](appendix-c.md#尖截断的陆道和)，对高度积分得到三角加权均值。在 $m=4$ 时 $|M/\beta_H+\log(2)/2|<1/40$，在 $m=6$ 时 $|M/\beta_H|<1/25$。若每路每档的同号频率误差至多 $D\kappa\beta_H/100$，反演后的 $\Re(M/\beta_H)$ 误差至多 $3/100$，阈值 $-1/5$ 足以区分这两个地址。这里零点制备、时钟与检测标定均为模型输入，有限高度界使用附录中的书面估计。
-
-<a id="ou-waist-odd-count-single-cutoff"></a> 三次点击只保留总数的奇偶性，仍能读出三阶相关。配合空窗扣去背景后，同一截高的前向读数可分辨 $3$ 和 $9$ 的素数幂权重。 [九圈奇偶读数与截尾界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-odd-count-single-cutoff)
+取 $H=2^{40}$、$\beta_H=H/(4\pi Z_H)$。应用[附录 C.1 的带符号 Landau 估计](appendix-c.md#尖截断的陆道和)，对高度积分得到三角加权均值。在 $m=4$ 时 $|M/\beta_H+\log(2)/2|<1/40$，在 $m=6$ 时 $|M/\beta_H|<1/25$。若每路每档的同号频率误差至多 $D\kappa\beta_H/100$，反演后的 $\Re(M/\beta_H)$ 误差至多 $3/100$，阈值 $-1/5$ 足以区分这两个地址。这里零点制备、时钟与检测标定均为模型输入，有限高度界使用附录中的书面估计。 <a id="ou-waist-odd-count-single-cutoff"></a> 另取三次点击，只保留总数的奇偶性便能读出三阶相关。用空窗扣去背景后，同一截高的前向读数可分辨 $3$ 和 $9$ 的素数幂权重。 [九圈奇偶读数与截尾界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-odd-count-single-cutoff)
 
 ## G.5.9 两条路线的抵达时刻与固有时 {#clock-ou-proper-time-spacetime-routes}
 
