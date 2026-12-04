@@ -1,6 +1,6 @@
 # Encoding Order for a Mixture of Native Addresses and Randomized Preparation {#ou-native-random-mixture}
 
-**MODEL / ARGUED** When preparation usually follows the deterministic address and occasionally uses the randomized law, observation order still changes the compression rate. At zero mixing the two orders are exactly equivalent. In a positive-rate Haar–Poisson experiment, every fixed positive proportion retains the pre-address orders $L^{-2/3}$ on one side and $L^{-1/3}$ bilaterally, and the common post-address order $L^{-2}$. More generally, when $\Pr(J=1)>0$, a coefficient uniformly quadratic in the mixing proportion requires preserving the optimal one-mark decision first. This page supplies that threshold, complete bounds, and the finite-height transfer. The record table, counts, and risk bounds for the original [purely randomized preparation](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-address-rank-risk) continue to apply.
+**MODEL / ARGUED** When preparation usually follows the deterministic address and occasionally uses the randomized law, observation order still changes the compression rate. At zero mixing the two orders are exactly equivalent. Exact one-sided and bilateral records have a quadratic mixing coefficient above the one-mark sign threshold, while the seed-fidelity record has a linear native direction. This page first proves these concrete cases, then gives a complete classification for [arbitrary address partitions](#ou-native-mixture-partitions). Native scores are nonnegative everywhere exactly when every coordinate in each fiber is fixed or exactly balanced. Otherwise every fixed finite budget has linear loss under Haar phases with fixed positive two-mark mass. Within the nonnegative class, the exact one-bit record has a cubic coefficient. The classification uses probability-aware bins and requires no globally bounded score density. The record table, counts, and risk bounds for the original [purely randomized preparation](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-address-rank-risk) continue to apply.
 
 ## The mixture experiment and its zero endpoint {#ou-native-mixture-experiment}
 
@@ -424,3 +424,216 @@ L\le c\max\{\log T,t^{5/2}(\log T)^6\}\quad\text{before the address},
 $$
 
 where $c>0$ is sufficiently small and can be independent of $t$. These conditions account jointly for fixed amplitude, actual count and resolution, without asserting necessity. At a fixed finite $T$, enough labels to record every distinct ordinate give gap zero, consistently with the lower bound containing $-Ct\rho_T^2$.
+
+## Native sign criterion and risk classification for every address partition {#ou-native-mixture-partitions}
+
+**MODEL / ARGUED** Fix any partition $f:\{-1,1\}^6\to\mathcal Y$, retaining only nonempty fibers $F_y=f^{-1}(y)$. Keep this page's common hidden coin, uniform affine randomized branch, six-prime phases, actual visible $Y=f(s)$, and full benchmark with the same $Y$. The observed count remains independent of the iid marks and belongs to the stated Binomial or Poisson family with mean at most $\Lambda$. Encoding still uses the same common kernel independently at each mark. Define
+
+$$
+\pi_y=|F_y|/64,\quad b_y=|F_y|^{-1}\sum_{s\in F_y}s,\quad
+V=\operatorname{span}\{b_y\},\quad d=\dim V,\quad
+K=\sum_y\pi_yb_yb_y^\top.
+$$
+
+Then $\sum_y\pi_yb_y=0$, and $K$ is positive definite on $V$. Here $x$ always denotes the full six-dimensional cosine vector, $y_0=f(\operatorname{sign}x)$, and $z_y=\beta b_y\cdot x$. For $t>0$, summing over addresses gives
+
+$$
+\begin{aligned}
+w_y&=(1-t)\boldsymbol1_{\{y=y_0\}}+t\pi_y,\qquad P_1(Y=y\mid x)=w_y+t\pi_yz_y,\\
+r_y&=1+h_yz_y\quad(y=y_0),\qquad r_y=1+z_y\quad(y\ne y_0),\\
+h_y&=t\pi_y/(1-t+t\pi_y),\qquad \pi_yt\le h_y\le t.
+\end{aligned}
+$$
+
+Conditional averaging reduces kernels to $Q(\ell\mid x)$ or $Q(\ell\mid x,y)$. A further reduction to the projection on $V$ is generally unavailable because the native fiber may depend on signs of inactive coordinates. The pre-address construction below records the six-dimensional orthant first and counts cells in $V$ within each orthant. If $d=0$, every $b_y=0$, the hypotheses agree exactly, and every gap is zero. Henceforth $d\ge1$. A zero-score row always has ratio exactly one.
+
+### The fiber criterion and the unique one-bit exception {#ou-native-mixture-sign-criterion}
+
+**Native sign criterion.** The following conditions are equivalent.
+
+1. At every point of the cosine cube, $z_{f(\operatorname{sign}x)}(x)\ge0$.
+2. For every $s\in F_y$ and every coordinate $j$, $b_{y,j}s_j\ge0$.
+3. In each fiber, each coordinate is either fixed to one sign or has equally many positive and negative signs.
+4. Every component of every $b_y$ belongs to $\{0,-1,1\}$.
+
+For the proof fix a strict orthant and write $x=s\odot v$, $0<v_j<1$. The native score divided by $\beta$ is $\sum_jb_{y,j}s_jv_j$. This is nonnegative for every such $v$ exactly when each coefficient is nonnegative. If a coordinate varies within a fiber without balancing, select an address with its minority sign, keep that coordinate's magnitude fixed, and make all other magnitudes sufficiently small. This gives a strictly negative score. Choosing a majority sign and letting the same coordinate dominate gives a strictly positive score in the same fiber. Both witnesses admit positive-mass boxes inside strict orthants, which need not be the same orthant. The converse follows by summing nonnegative terms. Limits from the assigned strict orthant cover zero coordinates with the positive tie convention. A mean of $\pm1$ says exactly that the coordinate is fixed, proving all four equivalences. Checking one scalar sum at binary vertices cannot replace the coefficient conditions.
+
+Call these partitions native nonnegative, and call all other partitions native signed. Every informative partition has a strict negative nonmatch patch. Indeed, choose a nonzero mean coordinate and an address with its aligned sign, then let that coordinate dominate to obtain a positive native score. The identity $\sum_y\pi_yz_y=0$ supplies a negative nonmatch.
+
+An informative partition has no positive nonmatch patch exactly when its fibers are the two halfcubes of a single bit $s_j$, up to relabeling. To prove necessity, a negative native score would force a positive nonmatch by balance, so the nonnegative criterion already holds. If a nonzero $b_y$ has at least two nonzero coordinates, choose a strict orthant disagreeing with one of its fixed signs and agreeing with another. This lies outside the fiber, and letting the aligned term dominate gives a positive nonmatch, a contradiction. Thus each nonzero row has one-coordinate support. If an address in its aligned halfcube were outside $F_y$, that address's strict orthant would again give a positive nonmatch. Hence $F_y$ is that entire halfcube. Weighted mean zero requires at least two nonzero rows, while halfcubes on different coordinates intersect. Only the complementary halves of the same coordinate remain, and these exhaust all addresses. Conversely their nonmatch score is $-\beta|x_j|$. Every other informative partition therefore has both positive and negative nonmatch patches.
+
+### Exact sign budgets and uniform quantifiers {#ou-native-mixture-partition-rates}
+
+Let $N(f)$ count the open chambers of the nonzero-row hyperplanes $b_y\cdot v=0$ in $V$, counting repeated hyperplanes once. Define
+
+$$
+L_*^{\rm pre}=N(f),\quad L_*^{\rm post}=2,\quad
+q_{\rm pre}=2/d,\quad q_{\rm post}=2,\quad
+\alpha_{\rm pre}=\max\{L^{-1},t^{(d-1)/(2d)}L^{-1/d}\},\quad
+\alpha_{\rm post}=L^{-1}.
+$$
+
+These $L_*^o$ are the exact minimum alphabets preserving Haar one-mark risk. Equality of the total risk requires equality in the absolute-value averaging for every visible row and label cell, since the loss in each cell is nonnegative. Retaining all nonzero score signs proves sufficiency. Before the address, report the projected point's chamber, choosing an incident chamber closure on a boundary. Nonzero signs remain unchanged, and zero scores do not affect one-mark decisions. In the native nonnegative class, perturb inside the assigned native orthant while avoiding every nonzero-row hyperplane, then choose a chamber incident along this perturbation. Its nonzero native row becomes strictly positive, so even a zero native score is reported nonnegative. Ignore zero rows.
+
+For necessity use the preceding box argument in the six-dimensional cube preimages of $L+1$ distinct chambers. Choose one positive-mass box in each, with all nonzero scores separated from zero. Assign each box a label receiving at least $1/L$ of its mass. Two boxes share a label and have opposite signs in some row, giving positive and negative signed masses at least $c_{f,a,L}t$. After the address, one label fails for any fixed nonzero row. Consequently, for each fixed $L<L_*^o$,
+
+$$
+c_{f,a,L}\Pr(J=1)t\le\Delta^o_{h,L}(t)\le Ct.
+$$
+
+The same lower bound holds at sufficiently large finite height. It requires no two-mark mass.
+
+The table defines $A_o(t,L)$ and an error scale $E(t)$. Positive constants $c,C,T_0$ may depend on $f,a,\Lambda$ and the fixed primes, but not on $t,L$, kernels, or count parameters. Simultaneously for all $0<t\le1$, allowed count laws, and the indicated budgets,
+
+$$
+c\Pr(J=2)A_o\le\Delta^o_{h,L}(t)\le CA_o,\qquad
+\Pr(J=2)(cA_o-CE\rho_T^2)\le\Delta^o_{T,L}(t)\le CU_o,
+\quad T\ge T_0.
+$$
+
+| Partition | Budget | $A_{\rm pre}$ | $A_{\rm post}$ | $E$ | $U_o$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| Native nonnegative, other than exact one bit | $L\ge L_*^o$ | $t^2L^{-2/d}$ | $t^2L^{-2}$ | $t^2$ | $A_o$ |
+| Native signed | $L\ge1$ | $t\alpha_{\rm pre}^2$ | $tL^{-2}$ | $t$ | $A_o$ |
+| Exact one bit | $L\ge2$ | $t^3L^{-2}$ | $t^3L^{-2}$ | $t$ | $t^2(t+\rho_T)L^{-2}$ |
+
+The first two upper bounds hold for every phase distribution, including atoms, and allow encoders to use that actual phase law. The third uses $\Pr(|x_j|\le v)\le Cv$ under Haar, or $C(v+\rho_T)$ under bounded jitter. All lower bounds use the strict patches and reciprocal-likelihood curvature proved below. A fixed positive Poisson rate has $\Pr(J=2)>0$, so the Haar bounds give exactly the orders in the table. For varying count families, a uniform positive lower bound on the corresponding actual $\Pr(J=2)$ suffices to extract matching uniform orders from the displayed Haar bounds; a uniform positive lower bound on the actual $\Pr(J=1)$ suffices to extract a uniform linear order from the preceding low-budget bounds. These conditions are sufficient, not necessary. A mean bound for an arbitrary count law cannot replace the exponential moments and count masses used here.
+
+In particular, at any fixed finite $L$ and a fixed count law with $\Pr(J=2)>0$, native signed partitions have a genuine $\Theta_L(t)$ gap in both orders, even after retaining one-mark signs. Above their sign thresholds, native nonnegative partitions have $O(t^2)$ loss for every phase law. At $t=0$ the gap is still exactly zero.
+
+Rank alone does not determine the mixing coefficient. Both $f(s)=s_1$ and $f(s)=(s_1,s_2s_3)$ satisfy the nonnegative criterion and have $K=e_1e_1^\top$. The former has no positive nonmatch. The latter has a positive nonmatch with the same first bit and a different parity label, as well as negative nonmatches. Both thresholds are two labels, but their Haar orders are respectively $t^3L^{-2}$ and $t^2L^{-2}$. Parity $s_2s_3$ alone has zero conditional means and is exactly blind.
+
+### Probability-aware bins and the conditional Jensen telescope {#ou-native-mixture-quantile-proof}
+
+First record a binning fact that handles atoms and unbounded densities together. A finite measure $\sigma$ on a bounded interval, with uniformly bounded total mass, admits $O(1+e^{-1})$ generalized quantile cuts such that every intervening open interval has $\sigma$ mass at most $Ce$. Make every cut and endpoint a singleton cell, and add a cut at zero. Large atoms become singleton cells, where likelihood has no Jensen loss. If $\sigma$ includes Lebesgue measure, every open interval also has length at most $Ce$. To construct the cuts, take a generalized inverse at every increment $e$ of cumulative mass and discard repeated points.
+
+For each nonzero row let $\mu_y^n$ be the phase marginal law of the fixed formula $u=t^{-1}\log(1+h_yz_y)$, and let $\mu_y^r$ be the law of $v=\log(1+z_y)$. Take both marginals before restricting to matches or nonmatches. Their ranges are bounded uniformly in $t$. Bin native values using measure $du+d\mu_y^n$ and mesh $\varepsilon$. Bin nonmatch values using
+
+$$
+dv+d\mu_y^r(v)+t^{-1}\omega_t(v)\,dv,\qquad
+\omega_t(v)=(1+|v|/t)^{-2}
+$$
+
+with mesh $\delta$. The last term has bounded total mass since $\int_{\mathbb R}t^{-1}\omega_t(v)\,dv=2$. Monotone inversion makes every cut an affine hyperplane in $V$.
+
+Take $\delta\ge\varepsilon$. Before the address, first separate the 64 sign orthants and their boundaries. In each fixed orthant the $O(1+\delta^{-1})$ nonmatch hyperplanes give $O((1+\delta^{-1})^d)$ faces. The unique native row adds $O(1+\varepsilon^{-1})$ parallel cuts, each divided into $O((1+\delta^{-1})^{d-1})$ faces by the existing cuts. Including all equality faces, the total alphabet is at most
+
+$$
+C(1+\varepsilon^{-1})(1+\delta^{-1})^{d-1}.
+$$
+
+Inactive signs cost a fixed factor. After the address, retain the match flag and pertinent row bin, with at most $C(1+\varepsilon^{-1}+\delta^{-1})$ labels. A zero row uses one neutral bin.
+
+Estimate optimal compressed risk directly. Given $J=m$, write $R_i$ for full ratios and $\bar R_i=\mathbb E_0(R_i\mid Y_i,\ell_i)$ for compressed ratios. Independence of marks makes the final compressed likelihood exactly $\prod_i\bar R_i$. Replacing $R_i$ by $\bar R_i$ one at a time expresses $\mathbb E_0|\prod_iR_i-1|-\mathbb E_0|\prod_i\bar R_i-1|$ as a conditional Jensen telescope. Every term is nonnegative, and the risk difference is one quarter of this sum.
+
+Fix all other full or replaced ratios, let their product be $A$, and put $v=1/A$. Within the pivot output cell the absolute-value Jensen gap is exactly
+
+$$
+2A\min\{\mathbb E_0[(R-v)_+\mid\text{cell}],
+\mathbb E_0[(v-R)_+\mid\text{cell}]\}.
+$$
+
+Only the scalar open bin containing $\log v$ in its interior can contribute. Equality at a cut contributes nothing. Subdivision into output cells does not increase total marginal mass, so all cells in that scalar bin can be estimated together. Ratios stay in a fixed positive interval, making product and change-of-variable factors at most $C^m$.
+
+A native bin has normalized length and marginal mass at most $C\varepsilon$, giving cost at most $C^m t\varepsilon^2$ per replacement. In the nonnegative class, every native ratio and its conditional mean are at least one. A threshold inside a native bin therefore requires an informative nonmatch at another position. Its probability is at most $(m-1)t$, improving this cost to $C^m\operatorname{poly}(m)t^2\varepsilon^2$.
+
+A nonmatch bin has ordinary log length and marginal mass at most $C\delta$, and its row has weight $t\pi_y$. If there is another informative nonmatch, its probability is at most $(m-1)t$, giving $C^m\operatorname{poly}(m)t^2\delta^2$. Otherwise all other ratios are native or neutral, so $|\log v|\le Cmt$. Because bins are split at zero, the side of the threshold toward zero lies entirely in $|v'|\le Cmt$. There $\omega_t(v')\ge c(m+1)^{-2}$, so the weighted Lebesgue term bounds that side's length by $Ct(m+1)^2\delta$. Use this side to bound the smaller expectation above, together with the entire bin's marginal mass $C\delta$. The result is again $C^m\operatorname{poly}(m)t^2\delta^2$. Only informative nonmatches must be counted, since zero rows have ratio one.
+
+Sum over pivot positions and counts using $\mathbb E e^{bJ}\le\exp\{\Lambda(e^b-1)\}$. This gives
+
+$$
+\Delta\le C(t\varepsilon^2+t^2\delta^2)\quad\text{native signed},\qquad
+\Delta\le Ct^2(\varepsilon^2+\delta^2)\quad\text{native nonnegative}.
+$$
+
+For signed partitions take $\varepsilon=C_1\alpha_{\rm pre}$ and $\delta=\varepsilon/\sqrt t$ before the address, and $\varepsilon=\delta=C_1/L$ after it. The alphabet bound follows from $\varepsilon^{-1}\le L/C_1$ and $t^{(d-1)/2}\varepsilon^{-d}\le L/C_1^d$. For nonnegative partitions take $\varepsilon=\delta=C_1L^{-1/d}$ before the address and $\varepsilon=\delta=C_1/L$ after it. Fixing a sufficiently large $C_1$ makes all $L\ge L_0$ admissible, with $L_0$ independent of $t$. For signed partitions total variation's bound $Ct$ covers smaller budgets.
+
+For nonnegative partitions at $L_*^o\le L<L_0$, retain only score signs. Choose $H_0$ if any reported sign is negative and $H_1$ otherwise, using the incident-chamber convention to report native zeros nonnegative. Two or more informative nonmatches have mass $O(m^2t^2)$. With exactly one and an erroneous decision, that nonmatch has nonpositive score and the full log product's positive margin is at most $Cmt$. Multiplying by its mass at most $t$ gives $C^m\operatorname{poly}(m)t^2$. With no informative nonmatch the decision is exact. Absorb the finitely many budgets into the constant. This also proves the $O(t^2)$ assertion for arbitrary atoms.
+
+### Why one bit gains another mixing factor {#ou-native-mixture-bit-proof}
+
+For an exact one-bit partition, $\pi_+=\pi_-=1/2$ and $h=t/(2-t)$. Put $u=|x_j|$. Native log ratios are $\log(1+h\beta u)\ge0$ and nonmatch log ratios are $-B=\log(1-\beta u)\le0$. Under Haar the law $\mu$ of $B$ satisfies $\mu([0,v])\le Cv$. Under bounded jitter it satisfies $C(v+\rho_T)$. Near zero this follows from bounded density of cosine magnitude and Lipschitz transport, and away from zero an enlarged constant suffices. Write $\rho=0$ or $\rho_T$ below.
+
+Let $\mu^-$ be the law of $-B$ and add $\omega_t(v)d\mu^-(v)/(t+\rho)$ to the nonmatch binning measure. Its total mass remains bounded. Separate $|v|\le t$ and $2^kt<|v|\le2^{k+1}t$. Each annular contribution is bounded by a constant times $2^{-2k}(2^{k+1}t+\rho)/(t+\rho)$, a summable series. Leave native bins unchanged.
+
+If a nonmatch pivot loses information, its threshold must be nonpositive and at least $-Cmt$, since all other nonmatch logs are nonpositive and native logs sum to at most $Cmt$. The side toward zero has length at most $Ct\operatorname{poly}(m)\delta$. The added measure also bounds that side's $\mu^-$ mass by $C(t+\rho)\operatorname{poly}(m)\delta$. Multiplying by nonmatch weight $t/2$ gives cost $C^m\operatorname{poly}(m)t^2(t+\rho)\delta^2$.
+
+If a native pivot loses information, there is another nonmatch and every such position has full or compressed ratio at least $e^{-Cmt}$. Indeed, nonmatch ratios are at most one, while all native ratios have product at most $e^{Cmt}$. For an unreplaced nonmatch, the relevant event has phase mass at most $C(mt+\rho)$. On a compressed nonmatch output cell, put $D=1-R\ge0$ under the full-mark $H_0$ law, so $\mathbb E_0(D\mid\text{cell})=1-\bar R$. If this conditional mean is at most $Cmt$, conditional Markov gives $\Pr_0(D\le2Cmt\mid\text{cell})\ge1/2$. Thus the combined $H_0$ mass of these cells is at most twice the full-mark mass of $\{\text{nonmatch},D\le2Cmt\}$. The nonmatch weight is $t/2$; dropping the sign restriction bounds this mass using the phase law. Summing positions bounds the relevant event by $C\operatorname{poly}(m)t(t+\rho)$. Multiply this by the ordinary native-bin cost $Ct\varepsilon^2$ to obtain the same order.
+
+Take $\varepsilon=\delta=C_1/L$. Both orders need only one-dimensional cuts, giving $Ct^2(t+\rho)L^{-2}$. For fixed small budgets $2\le L<L_0$, retain the bit sign and choose $H_0$ whenever any nonmatch occurs. An error requires at least one nonmatch and $B\le Cmt$ for every nonmatch, with margin at most $C^m mt$. The bound is again $Ct^2(t+\rho)$. This proves the third upper bound.
+
+### Curvature on strict patches and genuine lower bounds {#ou-native-mixture-partition-lower}
+
+Use only $J=2$ for lower bounds. Define $\eta_t=\mathcal L_1(1/R_2)$ for the second full mark and $\Phi_t(r)=\int|r-v|d\eta_t(v)$ as before. We establish the needed curvature directly.
+
+First consider an informative partition other than exact one bit. It has strict positive and negative nonmatch patches. Scaling along each strict-orthant ray realizes every sufficiently small score of the corresponding sign. In a compact box around the ray, vary one nonzero coefficient coordinate and restrict the others to interior intervals. This gives a positive density lower bound on any chosen sufficiently small compact score interval of that sign. The six Haar cosine densities have positive lower bounds on these interior boxes. The nonmatch $H_1$ weight is $t\pi_y(1+z_y)$, so reciprocal change of variable makes $\eta_t$ dominate $ct$ times Lebesgue measure on the corresponding reciprocal interval.
+
+For a native signed partition, first select a fiber $F_0$ with a coordinate that varies without balancing, and let $b_0$ be its mean row. The sign criterion's proof supplies positive and negative native patches in two strict orthants of this fiber. Choose the first-mark box $P$ along a generic ray through the positive witness patch; for a nonnegative partition, choose a generic ray in any strict orthant. Then shrink the box toward the origin along the chosen ray, so every nonzero $z_y$ has constant sign and stays away from zero. Every reciprocal target score $-z_y/(1+z_y)$ for a nonmatching first row can then be covered by a compact interval on the opposite-sign ray just constructed. The second mark may use a different visible row from the first. Its reciprocal-ratio distribution pools all rows, so finitely many such second patches give curvature $ct$ on every nonmatch first-ratio interval, using the smallest positive constant. No interval crossing zero with a continuous density is needed.
+
+For signed native curvature use the negative witness orthant of that same fiber $F_0$. Write the first box's positive score range as $0<m\le z_1\le M$. Varying the imbalanced coordinate in the negative witness box supplies a negative score interval, and scaling along its ray preserves that interval's relative width. Thus, after taking $M$ small enough and $m/M$ sufficiently close to one, choose a scaled, fixed negative native second box whose score image contains the compact interval $[-M,-m/(1+M)]$ in its interior. It then covers
+
+$$
+z_2=-z_1/(1+h_0z_1),\qquad 0\le h_0\le1,
+$$
+
+for every positive first-box score $z_1$, since $-M\le z_2\le-m/(1+M)<0$ for every $0\le h_0\le1$. The second box and covering compact interval are independent of $t$, with endpoints a fixed distance from zero; constants may depend on the partition and chosen boxes. The second native row's $H_1$ weight stays uniformly positive, and the reciprocal map has derivative $\Theta(t)$. Hence $\eta_t$ dominates $(c/t)\,dv$ on the first native ratio interval. Further shrinking the first box preserves all nonmatch curvature intervals simultaneously.
+
+Reveal the whole second mark, reveal whether the first mark belongs to $P$, and reveal the full first mark outside $P$. This refines the compressed experiment, so its loss lower-bounds the original loss. Within $P$ every row's $H_0$ weight is constant. Even for randomized pre-address kernels, a label's conditional mean $c_\ell=\mathbb E_0[x\mid x\in P,\ell]$ is therefore common to all rows. Choose a supporting slope of $\Phi_t$ and integrate, canceling its linear term. Curvature times first-row weight times squared likelihood slope gives
+
+$$
+ct^2\sum_{y\ne y_0}\pi_y(b_y\cdot(x-c_\ell))^2,
+\qquad ct(b_0\cdot(x-c_\ell))^2\quad\text{for the signed native term}.
+$$
+
+The native coefficient is indeed $w_0(c/t)h_0^2\beta^2\ge c't$, since $w_0h_0=t\pi_0$ and $\pi_0\le w_0\le1$. The nonmatch matrix is nondegenerate on $V$. For every vector $v$, weighted mean zero and Cauchy–Schwarz give
+
+$$
+\pi_0^2(b_0\cdot v)^2
+\le(1-\pi_0)\sum_{y\ne y_0}\pi_y(b_y\cdot v)^2,
+\qquad K_{\rm off}=K-\pi_0b_0b_0^\top\succeq\pi_0K.
+$$
+
+The six-dimensional interior box projects to a measure with a positive Lebesgue density lower bound on a smaller ball in $V$. This follows from the original density lower bound and positive-volume transverse sections over interior projection points. Use $t^2I_V$ in the nonnegative case, and in the signed case use
+
+$$
+D_t=t b_0b_0^\top+t^2I_V,\qquad
+\det_V D_t\asymp t^{2d-1},\qquad \|D_t\|\le Ct.
+$$
+
+The total volume of $L$ ellipsoids of $D_t$ radius $r$ is at most $LC_dr^d/\sqrt{\det_VD_t}$. Set this equal to half the fixed projected ball's volume. Its uncovered part gives $ct^2L^{-2/d}$ for nonnegative partitions and $ct^{2-1/d}L^{-2/d}$ for signed partitions. Applying one-dimensional half-length covering separately to $b_0\cdot x$ gives $ctL^{-2}$. Randomized label distances are bounded below by distance to the nearest center. After the address, fix a nonmatch row for a nonnegative partition or the native row for a signed partition. One-dimensional covering on an interior score interval gives respectively $ct^2L^{-2}$ and $ctL^{-2}$.
+
+For one bit choose the first native magnitude $u\in[1/8,1/4]$, putting $r_1=1+h\beta u$ above one at distance $\Theta(t)$. The second nonmatch reciprocal $1/(1-\beta u_2)$ has $H_1$ density at least $ct$ there. The required magnitude is $u_2=h u/(1+h\beta u)\in(0,1/4)$, and $t/2\le h\le t$ gives the uniform bounds $t/[16(1+\beta/4)]\le u_2\le t/4$. Thus the target remains valid and has order $t$, and cosine magnitude density has a uniform positive lower bound on the needed interval. The first-row mass has constant order and its likelihood slope is $\Theta(t)$, giving squared-distortion weight $t^3$. One-dimensional covering in either order gives $ct^3L^{-2}$. Other counts have nonnegative losses, so multiply every lower bound by the actual $\Pr(J=2)$.
+
+### Joint finite-height ranges {#ou-native-mixture-partition-height}
+
+The arithmetic input is precisely [this page's existing bounded jitter](#ou-native-mixture-height), obtained from frozen classical RH, the C.1 Landau estimate, and the original six-prime frequency box. Use the same $U,V$ with $c h_6\le\nu_T\le C h_6$ and angular displacement at most $\rho_T=C_0/\log T$. For the first two classes, probability-aware bins apply directly to the actual law, so their upper bounds have no jitter error. The one-bit upper bound already uses $\mu([0,v])\le C(v+\rho_T)$.
+
+For lower bounds shrink each fixed second patch into its strict orthant. Nonmatch reciprocals move by at most $C\rho_T$, and native reciprocals by at most $Ct\rho_T$. Haar lower domination and interval trimming give respectively
+
+$$
+\eta_{T,t}(B)\ge ct(|B|-C\rho_T)_+,\qquad
+\eta_{T,t}(B)\ge(c/t)(|B|-Ct\rho_T)_+,
+$$
+
+for every subinterval $B$ of the corresponding protected reciprocal range, using the second bound only on signed native intervals. For $r,b$ in these protected ranges, each knot in the middle half between the two endpoints contributes at least half their distance to the absolute-value Bregman remainder. Completing the square gives respectively $ct|r-b|^2-Ct\rho_T^2$ and $(c/t)|r-b|^2-Ct\rho_T^2$. This holds with knot atoms and arbitrary supporting slopes. First nonmatches have mass at most $t$, and native first marks have mass at most one. Thus total curvature error is $Ct^2\rho_T^2$ in the nonnegative class and $Ct\rho_T^2$ in the signed class. Shrink the first box once more. For any set $\mathcal B$ of at most $L$ actual conditional means,
+
+$$
+\operatorname{dist}_{D}(x(U),\mathcal B)^2
+\ge\tfrac12\operatorname{dist}_{D}(x(V),\mathcal B)^2-C\|D\|\rho_T^2.
+$$
+
+Take $D=t^2I_V$ or $D_t$ and apply Haar lower domination and the same covering bound. This gives the table's finite-height lower bounds without an error factor counting labels.
+
+For one bit the second nonmatch window is at distance $\Theta(t)$ from the zero-sign cut. When $t\ge C\rho_T$, trimming the window preserves its sign, and the first interval-mass estimate gives curvature error $Ct\rho_T^2$. The first projection's distortion weight is $t^3$, so its transport error is smaller. If $t<C\rho_T$, then $ct^3L^{-2}-Ct\rho_T^2\le0$ after enlarging constants, and nonnegativity proves the bound directly. Thus $T_0$ remains independent of $t,L$.
+
+When actual two-mark mass is bounded below, sufficient joint ranges retaining the Haar orders in the table are
+
+$$
+\begin{aligned}
+\rho_T&\le cL^{-q_o/2}&&\text{native nonnegative, other than one bit},\\
+\rho_T&\le c\alpha_o&&\text{native signed},\\
+\rho_T&\le ct/L&&\text{exact one bit}.
+\end{aligned}
+$$
+
+The last condition also controls the upper-bound error $\rho_T/t$. Explicitly, nonnegative partitions allow $L\le c(\log T)^d$ before the address and $L\le c\log T$ after it. Signed partitions allow $L\le c\max\{\log T,t^{(d-1)/2}(\log T)^d\}$ before the address and $L\le c\log T$ after it. One bit allows $L\le ct\log T$ in either order, still subject to $L\ge2$. These are sufficient ranges. Enough labels record any fixed finite roster exactly, consistent with the table's lower bounds containing negative error terms. All additional conclusions are written arguments within this mixture experiment.

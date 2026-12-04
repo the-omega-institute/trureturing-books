@@ -343,3 +343,110 @@ $$
  2^{1-m}(L_b^m f)(x_0)\,a^\mathsf{T}R_i u .
 $$
 For fixed $m$, $b\asymp h$ and $v\asymp h^2$, the original signed route gap is still of order $h$ in the raw units. The full-zero and full-prime gain mismatch relative to the prime peak improves to $O_m(h^{2m+1})$. Every coefficient arises from the displayed positive conditional delay laws.
+
+### Signed cutoff at the prime-two peak {#ou-actual-signed-zero-landau-cutoff}
+
+At the matched scale $b=\beta\sqrt v$, take $\beta$ in a fixed compact subinterval of $(0,\infty)$ and let $m$ be fixed. Put $R=H\sqrt v$ and
+$$
+ G_m(R,\beta)=\mathbb E\!\left[(1-\cos(\beta Z))^m{\bf1}_{\{|Z|\le R\}}\right],
+ \qquad Z\sim N(0,1).
+$$
+The finite-height signed-zero calibration, with multiplicities and the inclusive upper endpoint, satisfies
+$$
+ \frac{(L_b^m R_{v,H})(\log 2)}{A_v}
+   =G_m(R,\beta)+O_m\!\big(\sqrt v\log(2+1/v)\big),
+$$
+uniformly in $H\ge0$. The constants below may depend on the compact range of $\beta$. In particular, if $H\sqrt v$ converges to any positive finite value, the calibration stays bounded below in units of $A_v$. With the finite-height identity preparation, the signed raw gap of the original two routes is still of order $h$ when $v\asymp h^2$.
+
+Under RH, the fixed-frequency Landau formula at $2$ gives
+$$
+ S(t)=\sum_{0<\gamma\le t}m_\gamma\cos(\gamma\log 2)
+     =-a t+E(t),
+ \qquad a=\frac{\log 2}{2\pi\sqrt2},\qquad E(t)=O(\log(2+t)).
+$$
+[Landau's fixed-frequency formula, equation (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1) · [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+Use $W(t)=e^{-vt^2/2}(1-\cos(bt))^m$. The finite zero gain is $-2\int_{(0,H]} W\,dS$. Partial summation gives $2a\int_0^HW(t)\,dt$ plus an error bounded by
+$$
+ 2|E(H)W(H)|+2\int_0^H |E(t)W'(t)|\,dt .
+$$
+After $u=t\sqrt v$ and division by $A_v$, the main term has coefficient $\sqrt{2/\pi}$ on the positive half-line. The scaled weight is bounded by $C_m e^{-u^2/2}$ and its derivative by $C_m(1+u)e^{-u^2/2}$. The endpoint and integral bounds give the uniform error.
+
+If $H\to\infty$ and $R\to0$, a sharper relative estimate follows on the same interval:
+$$
+ \frac{(L_b^m R_{v,H})(\log 2)}{A_v}
+ =\frac{\sqrt{2/\pi}\,\beta^{2m}R^{2m+1}}{2^m(2m+1)}
+ \left[1+O_m\!\left(R^2+\frac{\log(2+H)}{H}\right)\right].
+$$
+On $[0,H]$ the weight is $2^{-m}(bt)^{2m}(1+O_m(R^2))$. Its derivative is bounded by $C_m b^{2m}(t^{2m-1}+vt^{2m+1})$, so the relative Landau error is $O_m(\log(2+H)/H)$. The finite calibration remains positive. Its raw route gap is of order $hR^{2m+1}$ in the matched geometry.
+
+For $R\ge1$, partial summation on $(H,\infty)$ instead gives the peak-normalized difference between the full-zero and finite-zero gains as
+$$
+ \sqrt{\frac2\pi}\int_R^\infty e^{-u^2/2}(1-\cos(\beta u))^m\,du
+  +O_m\!\left(\sqrt v\,\log(2+H)e^{-R^2/2}\right).
+$$
+Indeed for $u\ge R$ the logarithm in the Landau remainder is bounded by $\log(2+H)+(u^2-R^2)/(2R^2)$. Substitute $(u^2-R^2)/2$ in the derivative integral. The main term is $O_m(e^{-R^2/2}/R)$. Thus $H\sqrt v\to\infty$ suffices to recover the full gain to relative $o(1)$, and with $\ell=\log(1/v)$ the choice $R^2=2\ell-(1-\varepsilon)\log\ell$ gives relative $o(v)$ for fixed $\varepsilon>0$. The full prime and zero gain difference is already $o(v)$ relative to $A_v$.
+
+One can lower the second cutoff further by tuning the delay. Choose $\beta$ with $\beta R\in2\pi\mathbb Z$ and within $O(R^{-1})$ of any prescribed positive limiting value. Near the endpoint the cosine defect is bounded above by $C_m(u-R)^{2m}$, and $e^{-u^2/2}\le e^{-R^2/2}e^{-R(u-R)}$. The main term is then $O_m(e^{-R^2/2}R^{-(2m+1)})$. Hence the tuned choice
+$$
+ R^2=2\ell-(2m+1-\varepsilon)\log\ell
+$$
+gives relative $o(v)$ at any fixed $\varepsilon>0$. The Landau remainder is smaller in this range.
+
+The coefficient $2m+1$ is sharp at the indicated logarithmic order when the delay stays in a compact matched range. On $[R,R+1/R]$ the Gaussian is bounded below by a constant times $e^{-R^2/2}$. The phase interval has length comparable to $1/R$. At least a fixed fraction of it lies a distance comparable to $1/R$ or greater from $2\pi\mathbb Z$. This gives a lower bound of order $e^{-R^2/2}R^{-(2m+1)}$ for the main tail uniformly in $\beta$. When $R^2=2\ell-\alpha\log\ell+O(1)$, the error in the Landau tail is smaller than that lower bound. For $\alpha\ge2m+1$, the finite gain therefore cannot approximate the full prime gain to relative $o(v)$ along that height scale.
+
+At the transition $R^2=2\ell+O(\log\ell)$, the leading tail constant can also be minimized. Fix a limiting $\beta_*>0$ and let $d_R\in[-\pi,\pi]$ be the phase of $\beta R$ modulo $2\pi$. Put $c_R=-Rd_R/\beta$. If $c_R\to c$ and $\beta\to\beta_*$, substituting $z=R(u-R)$ gives the main integral above, before its factor $\sqrt{2/\pi}$, asymptotic to
+$$
+ \frac{\beta_*^{2m}}{2^m}e^{-R^2/2}R^{-(2m+1)}
+ J_m(c),\qquad
+ J_m(c)=\int_0^\infty (z-c)^{2m}e^{-z}\,dz.
+$$
+Dominated convergence uses the bound by $e^{-z}$ times a fixed polynomial in $z$ for bounded $c_R$. If $|c_R|\to\infty$, the integral divided by $e^{-R^2/2}R^{-(2m+1)}$ diverges. On $0\le z\le1$, the distance to the nearest $2\pi$ multiple is at least $|d_R|-\beta/R$, which is larger than the phase scale $R^{-1}$ by an unbounded factor.
+
+The strictly convex polynomial $J_m$ has a unique minimizer $c_m>0$ with $\int_0^\infty (z-c_m)^{2m-1}e^{-z}\,dz=0$. Integration by parts gives $J_m(c_m)=c_m^{2m}$. The choice $\beta=2\pi k/(R+c_m/R)$ with $k$ rounded to make $\beta\to\beta_*$ attains this constant. For $m=1$ this puts the nearest phase zero at $R+1/R$. The Landau remainder is smaller than the common tail scale in this range, so the same minimum applies to the signed finite-height loss.
+
+### Moving the window within the prime-two peak {#ou-actual-signed-zero-moving-window}
+
+Move the common window center from $\log2$ to $\log2+\alpha\sqrt v$ while keeping the same positive delay protocol. At $b=\beta\sqrt v$, the finite-zero gain in units of $A_v$ becomes
+$$
+ \mathbb E\!\left[(1-\cos(\beta Z))^m\cos(\alpha Z)
+                      {\bf1}_{\{|Z|\le R\}}\right]
+       +O_m\!\big(\sqrt v\log(2+1/v)\big).
+$$
+The error and its first $\alpha$ derivative have this bound uniformly for $\alpha,\beta$ in compact ranges and $H\ge0$. Use the complex Landau sum at $\log2$ and include $e^{i\alpha t\sqrt v}$ in the partial summation weight. Differentiating in $\alpha$ introduces one factor $u=t\sqrt v$ and preserves the scaled derivative bounds after multiplication by a fixed Gaussian-integrable polynomial.
+
+The full prime and full zero limiting gain is
+$$
+ F_m(\alpha,\beta)
+ =\mathbb E[(1-\cos(\beta Z))^m\cos(\alpha Z)]
+ =L_\beta^m e^{-\alpha^2/2}.
+$$
+For every fixed $\beta>0$ it has exactly $2m$ real zeros, all simple. To see the upper bound, multiply the translated Gaussian combination by $e^{\alpha^2/2}$. The result is a sum of $2m+1$ exponentials with distinct real exponents and nonzero coefficients. Dividing by the first exponential, differentiating and applying Rolle's theorem inductively gives at most $2m$ zeros counted with multiplicity. For the lower bound the shift operator is self-adjoint under Lebesgue integration and annihilates every polynomial of degree below $2m$ after taking its $m$th power. Therefore $\int_{\mathbb R}\alpha^jF_m(\alpha,\beta)\,d\alpha=0$ for $j<2m$. If there were fewer than $2m$ sign changes, the polynomial formed from their locations, with its overall sign chosen appropriately, would have a nonzero integral against $F_m$. This contradicts those moments. Symmetry places $m$ zeros on either side of the center. For $m=1$ the positive zero is $\beta^{-1}\operatorname{arcosh}(e^{\beta^2/2})$.
+
+The off-peak Gaussian and smooth explicit-formula background estimates also hold in the first $\alpha$ derivative. Thus on compact intervals the full prime gain has exponentially small errors in the displayed profile, and the full zero gain has $O_m(v^{m+1/2})$ errors. Near each limiting node the full prime and full zero gains each have a nearby simple node, with displacement bounded by their respective errors. On compact intervals away from the nodes their raw signed route gap still has order $h$ in the matched geometry. The geometry uses the same registered rotations when the window passes through a node.
+
+The two nearby nodes differ at leading order. Let $B_v=P_v-R_v$. On a fixed interval about $\log2$ the gamma split above gives $B_v\to B_0$ with all fixed derivatives, where
+$$
+ B_0(t)=2\cosh(t/2)-\frac{e^{-t/2}}{1-e^{-2t}}.
+$$
+In the smoothed gamma term the cut part near frequency zero is exponentially small on this interval, as are the reflected Gaussian and the Gaussian centered at zero. The remaining integral is the Gaussian convolution of a smooth cutoff of the displayed density. [Explicit-formula background density](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel)
+
+Consequently the normalized prime gain minus the full-zero gain equals $K_m(\beta)v^{m+1/2}+o(v^{m+1/2})$ uniformly on compact $\alpha$ intervals, with
+$$
+ K_m(\beta)=\frac{2\sqrt\pi}{\log 2}\left(-\frac{\beta^2}{2}\right)^m
+                    B_0^{(2m)}(\log 2).
+$$
+The iterated centered difference formula gives this limit by integrating the derivative over the shrinking delay support. Expanding the density into exponentials gives
+$$
+ B_0^{(2m)}(\log 2)
+  =\frac{2^{-2m}}{\sqrt2}\left[3-\sum_{k\ge0}(4k+1)^{2m}4^{-k}\right]<0.
+$$
+The terms $k=0,1$ already exceed $3$ for $m\ge1$. At a simple limiting node $\alpha_*$, the difference $\alpha_{\rm zero}-\alpha_{\rm prime}$ is therefore asymptotic to $K_m(\beta)v^{m+1/2}/\partial_\alpha F_m(\alpha_*,\beta)$. At the exact prime node the full-zero gain has sign $(-1)^m$ and magnitude of order $v^m$ before normalization. In the common registered frame its raw path gap there is of order $h^{2m+2}$ when $v\asymp h^2$.
+
+A finite height can preserve the sign at the full-prime node. The moving phase in the Landau remainder has bounded derivative in the scaled variable for bounded $\alpha$. It gives the same tail error bound as at the center. The main tail with $\cos(\alpha u)$ is bounded by the unmodulated tail. Choose $\beta R\in2\pi\mathbb Z$ with $\beta$ tending to a fixed positive value and set $R^2=(2m+1)\ell-(2m+1-\varepsilon)\log\ell$ for fixed $\varepsilon>0$. The prime-node loss from truncating the zero sum is then $o(v^{m+1/2})$ in units of $A_v$. The finite-zero readout retains the sign $(-1)^m$ of the full-zero gain and the raw gap of order $h^{2m+2}$ at that node.
+
+For comparison at fixed $0<R<\infty$, the limiting truncated profile has infinitely many sign changes as a function of $\alpha$. Write it as $\sqrt{2/\pi}\int_0^R w(u)\cos(\alpha u)\,du$ with $w(u)=e^{-u^2/2}(1-\cos(\beta u))^m$. Let $j=0$ when $\beta R\notin2\pi\mathbb Z$ and $j=2m$ when $\beta R\in2\pi\mathbb Z$. Then $w^{(j)}(R)>0$ and all lower derivatives there vanish for $j=2m$. Since $w$ is even at zero, integration by parts gives the leading term $\sqrt{2/\pi}(-1)^{j/2}w^{(j)}(R)\sin(\alpha R)/\alpha^{j+1}$, with error $O(\alpha^{-j-2})$. Thus an abrupt height cutoff changes the limiting calibration nodes.
+
+Two delays are sufficient to keep a common live calibration on any compact interval of moving centers at fixed $0<R<\infty$. Fix the first scaled delay $\beta_1>0$. The union of the full and truncated limiting gain zeros for this delay is finite on the interval, since each profile is entire in $\alpha$ and positive at $\alpha=0$. At any such $\alpha$, neither gain is identically zero as a function of $\beta$. For the full profile, let $\beta\to\infty$ in the finite combination of translated Gaussians. Only the nonzero central coefficient remains. For the truncated profile, the coefficients of $(1-\cos z)^m$ at every even order $2k\ge2m$ are nonzero. Substitute $z=iy$. The coefficients of $(\cosh y-1)^m$ at even orders $2k\ge2m$ are strictly positive. An identically zero truncated gain would therefore force $\int_0^R u^{2k}e^{-u^2/2}\cos(\alpha u)\,du=0$ for every $k\ge m$. Polynomial approximation in $u^2$ applied to the measure with density $u^{2m}e^{-u^2/2}$ then forces $\cos(\alpha u)=0$ on $(0,R)$, a contradiction.
+
+Choose a second $\beta_2$ arbitrarily close to $\beta_1$ outside the discrete exceptional sets for both profiles at the finitely many nodes. At each center at least one of these two delays has both limiting gains nonzero. By compactness, the larger over the two delays of the smaller absolute gain has a positive uniform minimum. The actual full-prime, full-zero and finite-zero gains inherit the common live delay for small $v$, by their uniform convergence. The two identity preparations can use the same center and the same registered path frames.
