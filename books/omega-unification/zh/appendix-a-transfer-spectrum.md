@@ -678,7 +678,7 @@ $$
 
 令 $J$ 在 $0.01,0.21,-0.19$ 上均匀取值。两路的绝对中点依次为 $(0.11,0.31,0.09)$ 与 $(0.09,0.11,0.29)$。比较边缘读数分布时，$0.09$ 与 $0.11$ 对应的质量相消，只剩各占 $1/3$ 的一个不同读数。抖动律与其反射的全变差为 $1$，两路读数分布的全变差为 $1/3$。若每个报告值可分别施加绝对误差，使两分布相同的最小误差半径为 $[R(0.31)-R(0.29)]/2\approx0.0004349$。此时把两个不同读数移到共同中点即可。更小的半径下，最大读数仍超出另一条路线的可报告范围。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7343606165) 若预算约束两档输入角律间的搬运量，则可用[两档复均值的共报见证](appendix-a-waist-design-corrections.md#ou-waist-heat-jitter-transport)。
 
-在实轴上，沿用 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的边界核。记 $C(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}$，原始平方读数为 $Q(x,y)=C(x,y)^2$。附录中两条等时腰面路线具有不同的标定失谐幅值。精确保留零失谐起点射线后，当两路在失谐漂移及装架、报告角误差下的报告区间分离时，一道角度比较就能辨路。[零失谐参考](appendix-g-native-relative-rotation.md#ou-waist-stored-boundary-ray) 边界核还可将单份制备送入两个端口。[等长腰面路线的逐平面最优读出](appendix-g-fixed-clock-shutters.md#ou-waist-cauchy-two-ports)比较任意平面混合下的报告间隙。
+在实轴上，沿用 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的边界核。记 $C(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}$，原始平方读数为 $Q(x,y)=C(x,y)^2$。附录中两条等时腰面路线具有不同的标定失谐幅值。精确保留零失谐起点射线后，当两路在失谐漂移及装架、报告角误差下的报告区间分离时，一道角度比较就能辨路。[零失谐参考](appendix-g-native-relative-rotation.md#ou-waist-stored-boundary-ray) 另一个有限边界核实验取角长为 $3\pi/4$ 的两条腰面路线，用起点和闭合后的曝光标定地址。[双端口读出](appendix-g-fixed-clock-shutters.md#ou-waist-cauchy-two-ports)在每个平面选择测量效应，使任意平面混合下的最坏报告间隙最大。
 
 **固定噪声下的六道腰球面读数（模型算例，手工推导与区间复算）。** 取同端点、等长的一转与二转路线，在静态乘积时空中以相同的恒定亚光速行进，固有时间相同。用 Levi–Civita 联络输运同一根腰面单位指针，得到不同的方向 $w_1,w_2$。取共同的平行单位法向 $e_3$，则抵达指针 $v_i=(3w_i+4e_3)/5$ 在这根法线上的投影均为 $4e_3/5$。令 $\Delta=\|w_2-w_1\|$，有符号读头 $(w_2-w_1)\cdot v/(3\Delta^2)$ 依次读出 $-1/10,1/10$。[腰球面上的等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
