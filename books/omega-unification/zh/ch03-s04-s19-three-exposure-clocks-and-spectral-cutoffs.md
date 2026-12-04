@@ -105,6 +105,8 @@ $$
 
 若精确取 $Hh=L/(\pi\log2)$，首项相消。将 $\log H=L+\log L-\log(\pi\log2)$ 代回带外质量，可得 $L^2\rho_H/\log L\to\log2$，故临界设定最终也给出锐角。这些比较共用相同的采集时长和滤波前的终点相位律，增量夹角测出了选择不同零点高度的效应。
 
+当每条路径都能拟合自己的原点分布时，两条标定读数仍可用差值的符号区分路径。所需的截断高度由要保证的增益前裕量决定。[两行读数的高度界与构造](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height)
+
 从仪器读数反推钟速分布，需要测多少种截断？在任意开区间内精确扫描 $C(\lambda)=\mathbb E[UK(\lambda U)]$，即可由其导数恢复速率的余弦变换，进而确定有界正速率的分布。只在预先选定的有限多个截断处取值，仍有不同的均值为一的速率分布给出相同读数。[反演推导与四速率算例](appendix-c.md#sec-ou-cutoff-rate-inversion)
 
 ## 共用纵标与独立重抽 {#cutoff-shared-ordinate}
@@ -142,9 +144,7 @@ $$
 
 手工推导（`ARGUED`）。取秩五的 Ω 比量 $(1+\Re q)/2$，怎样比较一段直行与两段直角转动？在同一正零点纵坐标 $\gamma$ 上，两段分别给出 $e^{i\gamma t}$ 和 $e^{j\gamma t}$，乘积的实部是 $\cos^2(\gamma t)$。把直行转角标定为 $\sqrt2\gamma t$，两条路线的一阶位移相同。在固定 $\gamma$ 上，折线路线的读数比直行高 $(\gamma t)^4/12+O((\gamma t)^6)$。若每个正零点按 $1/[W(\gamma^2+1/4)]$ 加权，$W$ 取归一化常数，则平均差渐近为 $(\sqrt2-1)t\log(1/t)/(8W)$。任意固定的一张有限零点表都保留四次律。全谱中不断增加的高频项改变了短时读数的阶。[谱尾推导与有限表复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266865342)
 
-要检验四时隙的相位差是否来自分块共享，可同时读取两时隙相关。在一个有限制备例中，设固定滞后 $t$ 处的相位因子 $Z_j=e^{it\Gamma_j}$ 各自服从分布 $\nu$，在 $(1,i,-1,-i)$ 上的概率依次为 $(33,3,2,1)/39$。记 $Y_j=Z_j-\mathbb E_\nu Z$、$R=\Re\mathbb E[Y_1\overline{Y_2}]$，以及 $D=\Re\mathbb E[Y_1Y_3\overline{Y_2Y_4}-Y_1Y_2\overline{Y_3Y_4}]$。若制备先随机选取一个分割，再在各块间从 $\nu$ 独立抽取、块内共享，则枚举四时隙的分割给出 $D\le\kappa R$，其中 $\kappa=492/1807$。另取联合分布 $\nu^{\otimes4}+(396/39^4)(\delta_i-\delta_1)^{\otimes2}\otimes(\delta_{-1}-\delta_1)^{\otimes2}$，其中 $\delta_z$ 是位于 $z$ 的点质量。对任一时隙求和都会消去修正项，因此任意三个时隙相互独立，$R=0$，但 $D=d=3168/39^4$。若边缘均值已精确校准，且展开式所用的各个未中心化复相位均值的绝对误差至多为 $d/100$，则以 $d/2$ 为阈值可区分这两种制备：测得的 $D-\kappa R$ 高于阈值时排除分块共享，至多等于阈值时排除上述指定耦合。
-
-在[共用高度的批次校准](appendix-d-agreement-counts-and-height-reuse.md#ou-reset-calibration-hidden-height)中，同一批现场读数共用一次未观测的高度抽样，校准读数则各自重抽。两个高度的算例给出了共同的预备记录，并算出了两路校准均值之差。
+要检验四时隙的相位差是否来自分块共享，可同时读取两时隙相关。在一个有限制备例中，设固定滞后 $t$ 处的相位因子 $Z_j=e^{it\Gamma_j}$ 各自服从分布 $\nu$，在 $(1,i,-1,-i)$ 上的概率依次为 $(33,3,2,1)/39$。记 $Y_j=Z_j-\mathbb E_\nu Z$、$R=\Re\mathbb E[Y_1\overline{Y_2}]$，以及 $D=\Re\mathbb E[Y_1Y_3\overline{Y_2Y_4}-Y_1Y_2\overline{Y_3Y_4}]$。若制备先随机选取一个分割，再在各块间从 $\nu$ 独立抽取、块内共享，则枚举四时隙的分割给出 $D\le\kappa R$，其中 $\kappa=492/1807$。另取联合分布 $\nu^{\otimes4}+(396/39^4)(\delta_i-\delta_1)^{\otimes2}\otimes(\delta_{-1}-\delta_1)^{\otimes2}$，其中 $\delta_z$ 是位于 $z$ 的点质量。对任一时隙求和都会消去修正项，因此任意三个时隙相互独立，$R=0$，但 $D=d=3168/39^4$。若边缘均值已精确校准，且展开式所用的各个未中心化复相位均值的绝对误差至多为 $d/100$，则以 $d/2$ 为阈值可区分这两种制备：测得的 $D-\kappa R$ 高于阈值时排除分块共享，至多等于阈值时排除上述指定耦合。 在[共用高度的批次校准](appendix-d-agreement-counts-and-height-reuse.md#ou-reset-calibration-hidden-height)中，同一批现场读数共用一次未观测的高度抽样，校准读数则各自重抽。两个高度的算例给出了共同的预备记录，并算出了两路校准均值之差。
 
 ### 两路抽到不同零点幅值的概率是多少？ {#ou-random-gain-magnitude-mismatch}
 
