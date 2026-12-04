@@ -313,6 +313,75 @@ Angles are in radians, the Frobenius distance sums over all three columns, and $
 
 This connects to retaining an [endpoint and a directed orthogonal transported tangent](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity) in the finite model: two labeled directed axes supply a frame. Interpreting the columns here as measurements requires a known common initial frame, two probes undergoing the same $R_A$, retained directions and column labels, a shared receiving reference, and the stated Euclidean error bound. Transport along prescribed curves additionally requires proving that its terminal operator is $R_A$. The norm-five alphabet also corresponds to the [six normalized $V$-basis unitaries in Bocharov, Gurevich, and Svore, §III](https://arxiv.org/pdf/1303.1411v1#page=2); this algebraic correspondence supplies no physical measurement construction by itself.
 
+### Exact recovery and spacing with an unknown bounded depth {#ou-general-axis-bounded-depth-spacing}
+
+`MODEL` Allow every reduced word of length $0\le n\le N$, including the empty word. Keep the registered directed frames and column labels. For the noise statement, use the native input axes $i,j$, set $F(A)=(R_Ai,R_Aj)$, and impose one joint closed bound $\|Z-F(A)\|_2\le\epsilon_2$ in $\mathbb R^6$, with $\epsilon_2\ge0$. The depth is unknown; only the integer cap $N$ is known. Two exact columns recover both the word and its depth. For $N\ge1$, the sharp noise threshold is determined by a finite minimum over just the last two relative lengths, $2N-1$ and $2N$.
+
+`ARGUED` **Two columns determine the exact depth.** Every pair of distinct native coordinate columns of a reduced length-$n$ word has least positive integer common denominator $5^n$, for all $n\ge0$. For $n>0$, the [exact common-denominator result](#ou-norm-five-exact-denominator) gives an integral matrix $M=5^nR_A$ nonzero modulo five. Orthogonality gives $MM^{\mathsf T}=5^{2n}I$. If two columns vanished modulo five, the remaining column $v$ would satisfy $vv^{\mathsf T}=0$ modulo five. Its diagonal entries force every $v_i=0$ in $\mathbb F_5$, contradicting $M\ne0$. Thus some entry of any selected pair has numerator prime to five, proving the claimed denominator. At $n=0$ the matrix is $I$ and the denominator is one. One column cannot replace the pair: $(1+2i)^n$ fixes $i$ at every positive depth.
+
+The depth conclusion also holds for the five-adic denominator exponent in any two columns of $LR_AP$, where the known rational orthogonal output and input frame matrices $L,P$ have common denominators prime to five. Indeed, over $\mathbb Z_{(5)}=\{a/b\in\mathbb Q:5\nmid b\}$, the matrices $L,P$ and their transpose inverses are integral and invertible modulo five. Hence $\widetilde M=LMP$ remains nonzero modulo five and satisfies $\widetilde M\widetilde M^{\mathsf T}=5^{2n}I$; the same two-column argument applies. The common denominator of the selected columns of $LR_AP$ has five-adic exponent exactly $n$ and may also contain other primes. The spacing theorem below uses the native $i,j$ directions.
+
+From two exact directed orthonormal columns, their cross product, with the sign fixed by the labeled order and known frame handedness, reconstructs the third column. Undoing known frame changes recovers $R_A$; the denominator gives $n$, and the [six-kernel factorization](#ou-general-axis-six-kernels) recovers the unique reduced word. The [fixed bilateral program](#ou-norm-five-fixed-bilateral) then provides the existing exact transcript replay for seeds satisfying $7\nmid N(x)$.
+
+**The capped spacing formula.** For $N\ge1$, define
+
+$$
+\begin{aligned}
+\mathcal C_N&=\left\{(L,s):L\in\{2N-1,2N\},\ s\in\mathbb Z_{>0}\text{ odd},\right.\\
+&\hspace{35mm}\left.H_{L,s}:=\frac{5^L-s^2}{4}>0\text{ is a sum of three integer squares}\right\},\\
+\mu(H)&=\min\{|z_3|:z\in\mathbb Z^3,\ z_1^2+z_2^2+z_3^2=H\}.
+\end{aligned}
+$$
+
+Then the minimum raw two-column distance between distinct words of depths at most $N$ satisfies the exact identity
+
+$$
+\boxed{\displaystyle
+\Delta_{\le N}^{\,2}
+=16\min_{(L,s)\in\mathcal C_N}
+\frac{H_{L,s}+\mu(H_{L,s})^2}{5^L}.}
+$$
+
+The set is finite and nonempty; no primitivity condition is imposed in $\mathcal C_N$. The three-square criterion and the finite search for $\mu$ in the [equal-depth result](#ou-general-axis-two-column-spacing) make the formula an exact finite computation. Universal zero-error decoding on the closed error balls is possible if and only if
+
+$$
+\epsilon_2<\frac{\Delta_{\le N}}2.
+$$
+
+At $N=0$ there is just the empty word, so decoding succeeds for every noise radius.
+
+**Proof of the minimum and its two-length reduction.** Every nonidentity relative reduced word of two words of depths at most $N$ has length $1\le\ell\le2N$. Conversely, split any reduced word $W=UV$ of such a length with $|U|,|V|\le N$. Taking $A=U^{-1}$ and $B=V$ gives $A^{-1}B=W$. Left multiplication by $R_A^{-1}$ is an isometry on both output columns. The [chord identity](#ou-general-axis-two-column-spacing), now with denominator $5^\ell$, therefore gives, for its primitive parity spinor,
+
+$$
+\begin{aligned}
+q&=s+2(z_1i+z_2j+z_3k),&
+s^2+4H&=5^\ell,\\
+s&>0\text{ odd},&H&=|z|^2>0,\\
+\|F(A)-F(B)\|_2^2&=\|R_qi-i\|^2+\|R_qj-j\|^2
+=\frac{16(H+z_3^2)}{5^\ell}.
+\end{aligned}
+$$
+
+Every primitive spinor with this parity and norm is supplied by the six-kernel factorization, so this is an exact minimum over all $1\le\ell\le2N$, not just a lower bound. Its positive value is attained because the codebook is finite and its distinct words give distinct frames.
+
+For each such primitive candidate, choose the unique $L\in\{2N-1,2N\}$ with $L\equiv\ell\pmod2$, and write $L=\ell+2r$. Multiplying $q$ by the scalar $5^r$ preserves the normalized rotation: the numerator of $R_q$ and its norm both acquire the factor $5^{2r}$. It also preserves odd-scalar, even-vector parity and the cost, since $H$ and $z_3^2$ acquire that same factor. Thus every shorter candidate appears at one of the last two lengths.
+
+Conversely, take any representation entering $\mathcal C_N$ and form $q=s+2(z_1i+z_2j+z_3k)$. Its positive common coordinate content is $5^r$ for some $r\ge0$: any common prime must divide its norm $5^L$. Dividing by the full content gives an integral spinor of norm $5^{L-2r}$, still with odd scalar and even vector, primitive modulo five, and with the same normalized rotation and cost. Its vector part is nonzero. Its norm cannot be one, since an integral norm-one spinor with even vector has zero vector. Consequently $1\le L-2r\le2N$, and factorization supplies an admitted nonidentity relative word. This proves equality of the two minima, including candidates attaining $\mu(H)$ that have nontrivial content; no change of a representation at fixed $z_3$ is needed.
+
+For the noise threshold, nearest-center decoding succeeds when $2\epsilon_2<\Delta_{\le N}$. A minimizing pair has a common midpoint report at radius $\Delta_{\le N}/2$, and hence at every larger radius. No decoder can return both distinct words on that report. This proves necessity, including equality, for arbitrary reports in $\mathbb R^6$.
+
+**The first change from equal depth.** At $N=1$, length one has $s=1$, $H=1$, and squared cost at least $16/5$. Length two has $s\le3$, hence $H\ge4$, with equality attained by $q=3+4i$. Thus $\Delta_{\le1}^2=64/25$. At $N=2$, the largest positive odd scalars with $H>0$ at lengths $1,2,3,4$ are respectively $1,3,11,23$. Therefore the respective lower bounds for $H$ are $1,4,1,24$. The resulting squared-cost bounds $16/5,64/25,16/125,384/625$ exclude every length except three from the minimum. With $b=1+2i$, the primitive spinor $q=11+2i=-b^3$ attains $16/125$; it is realized by $A=b^{-1}$ and $B=b^2$, of depths one and two. Hence
+
+$$
+\Delta_{\le2}^2=\frac{16}{125},\qquad
+\frac{\Delta_{\le2}}2=\frac{2}{\sqrt{125}},
+\qquad \Delta_2^2\big|_{n=2}=\frac{448}{625}.
+$$
+
+The odd relative length is why a depth cap first changes the spacing at $N=2$.
+
+`CERT` Direct integer controls compared all $21$, $666$, $17\,391$, and $438\,516$ unordered pairs for caps $N=1,2,3,4$, respectively, obtaining squared minima $64/25,16/125,16/125,4016/78125$. They also checked the native $i,j$ common denominator on all $117\,187$ reduced words through depth seven, including the identity. To reproduce, enumerate the six letters excluding adjacent conjugates and compute each product $A$ by integer quaternion multiplication. At depth $n$, compute the six coordinates of $(Ai\bar A,Aj\bar A)$ and check that their joint gcd with $5^n$ is one. For cap $N$, multiply those six integers by $5^{N-n}$, subtract each unordered pair, and sum the six squared differences; divide by $5^{2N}$ and reduce the fraction. This validates the finite values independently of the two-length reduction; the arguments above prove the all-cap statements.
+
 ## Why stabilization forces even valuation and splitting {#ou-general-axis-necessity}
 
 `ARGUED` Fixing the directed axis is equivalent to $qv=vq$. The cross-product term in quaternion multiplication makes the vector part of $q$ parallel to $v$, so the primitive spinor of a nonidentity stabilizing word has the form $q=s+tv$. Bezout's identity for the coprime coordinates of $v$ gives $t\in\mathbb Z$. At least one coordinate is odd, so $t$ is even and $s$ is odd. The case $t=0$ gives only the identity rotation. If $5\mid t$, the norm being divisible by five forces $5\mid s$, contradicting primitivity modulo five. Thus $5\nmid t$.
