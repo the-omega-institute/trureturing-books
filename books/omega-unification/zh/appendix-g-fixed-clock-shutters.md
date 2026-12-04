@@ -62,7 +62,7 @@ $$
 
 `MODEL / ARGUED` 在圆腰球面取一转、两转的等长短弧路线，令两转路的腿角为 $(\alpha,\beta,\alpha)$，两次转向反号，并取 $(\cos\alpha,\sin\alpha)=(15,8)/17$、$(\cos\beta,\sin\beta)=(63,16)/65$。端点内积 $B=\cos^2\alpha\cos\beta-\sin^2\alpha=2003/3757$。写总角长 $s=2\alpha+\beta$，取 $\cos\theta=2B-\cos s$ 及 $\beta<\theta<s$。一转路的腿角 $(s-\theta)/2,(s+\theta)/2$ 使端点内积同为 $B$，可用保定向旋转配准有序端点。两路以同一恒定亚光速行进、瞬时转弯，在超静态度规下同时到达且固有时相同。第一腿角不同，另以共同仿射标定将首折点的法向钟读数分别变为名义时滞 $\log2,\log4$。[等长构造与法向钟](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
-取[首两枚简单正纵标的区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)，记纵标为 $a<b$。每组保留一枚，所有快门共用有效时滞 $d$。保留组内快门次序，擦去两组的纵标标签及组序。写 $\ell=\log2$、$x=d-3\ell/2$，两路的 $x$ 分别落在以 $-\ell/2$、$\ell/2$ 为中心、半宽为 $J$ 的区间。纵标为 $\gamma$ 的一组在偏移 $z_j$ 的读数为 $y_j=g_\gamma\cos(\gamma(x+z_j))+u_\gamma+v_\gamma z_j$。每组可各选固定的仿射基线与非零有符号增益。
+取[首两枚简单正纵标的区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)，记纵标为 $a<b$。两组从 $a,b$ 中无放回地各取一枚，因此两枚纵标各出现一次。所有快门共用有效时滞 $d$。保留组内快门次序，擦去两组的纵标标签及组序。写 $\ell=\log2$、$x=d-3\ell/2$，两路的 $x$ 分别落在以 $-\ell/2$、$\ell/2$ 为中心、半宽为 $J$ 的区间。纵标为 $\gamma$ 的一组在偏移 $z_j$ 的读数为 $y_j=g_\gamma\cos(\gamma(x+z_j))+u_\gamma+v_\gamma z_j$。每组可各选固定的仿射基线与非零有符号增益。
 
 取 $z_j=jh$（$j=-2,\ldots,2$，$h=1/10$）。连续三项的二阶差分 $q_-,q_0,q_+$ 消去基线，满足 $q_-+q_+=2\cos(\gamma h)q_0$。在 $x=\pi/(2a)$ 时，$a$ 组的 $q_0$ 为零，$b$ 组的中央余弦介于 $-0.70$ 与 $-0.68$，故可先认出 $b$。一般地，在 $|x|\le\ell$ 上，纵标区间给出 $\max(|\cos(ax)|,|\cos(bx)|)>1/6$，至少一组可由递推系数定标签。向量 $(q_0,(q_--q_+)/(2\sin(\gamma h)))$ 正比于 $(\cos(\gamma x),\sin(\gamma x))$，非零有符号增益只保留其射影方向。两组方向在 $[-\ell,\ell]$ 联合确定 $x$，因为该区间内没有非零的共同射影周期。
 
