@@ -219,6 +219,24 @@ Each phase probe has uniform cell probabilities. All shifts preserve that distri
 
 For Klein64, mixing two distinct cyclic shifts needs one retained qubit. Mixing all eight needs three. Even with ten copies, the basis input and 21 phase inputs suffice to impose this dimension bound on exact probabilities.
 
+### Which tables admit a fixed child dimension? {#klein64-retained-gram-tables}
+
+Start with one proposed table and ask whether any joint state produces it. At $h=1$ each parent block contains a single complex number. A larger child lets the same block contain several orthogonal contributions.
+
+::: {.theorem #thm-klein64-retained-gram title="Cell tables with a finite retained child" status="written-proof" proof="pf-klein64-retained-gram" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Gram description of retained child levels" request="https://github.com/the-omega-institute/trureturing-requests/issues/1511"}
+Fix $d$ parent labels and $h\ge1$ retained child levels. A probability table $p$ is the reading $p_{ij}=\|Y_{ij}\|_F^2/\operatorname{tr}(Y^2)$ of a joint density matrix $Y$ if and only if there are complex positive semidefinite matrices $G_i$ of a common size with $p_{ij}=\operatorname{tr}(G_iG_j)$ and each $G_i$ of rank at most $h$. Their common size can be taken at most $dh$. For fixed $d,h$ the set of attainable tables is compact and semialgebraic.
+:::
+
+::: {.proof #pf-klein64-retained-gram}
+Scale $Y$ to Frobenius norm one and write it as $BB^*$. Split $B$ by parent label into blocks $B_i$ with $h$ rows. Taking $G_i=B_i^*B_i$ gives $\|B_iB_j^*\|_F^2=\operatorname{tr}(G_iG_j)$ by cyclicity of trace. Conversely, compress the $G_i$ to the sum of their ranges, of dimension at most the sum of their ranks. Choose $h$-row factors $B_i$ with $B_i^*B_i=G_i$ and stack them to obtain $B$. Since $\sum_{ij}p_{ij}=1$, the matrix $BB^*$ has Frobenius norm one. Trace normalization gives the desired density matrix. The continuous readout maps the compact set of density matrices to a compact image. The fixed factor size gives finitely many real polynomial equalities and inequalities, and projection onto the table entries preserves semialgebraicity.
+
+To mix two tables with weights $\alpha,1-\alpha$, take direct sums of their factors scaled by $\sqrt\alpha,\sqrt{1-\alpha}$. The sum of their child dimensions suffices. Allowing all finite child dimensions gives the slice of the completely positive semidefinite cone whose entries sum to one. The usual cpsd rank minimizes the common factor size. The minimum retained child dimension minimizes the largest individual factor rank over all factorizations. [Gram factorization and reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427149480) · [Definition of cpsd rank](https://www.sciencedirect.com/science/article/pii/S0024379516304888)
+:::
+
+**Rational probabilities can require a complex phase.** Trace-normalize the Gram matrix of $e_0,e_1,e_0+e_1,e_0+i e_1$. Its table has rows $(1,0,1,1),(0,1,1,1),(1,1,4,2),(1,1,2,4)$, all divided by $22$. If a real density matrix gave this table, rescale its Gram vectors so the first two are orthonormal. The projections of each remaining vector onto those two directions already use its entire squared norm of two. Both vectors thus have coordinates $(\pm1,\pm1)$, whose inner product has magnitude zero or two. The table requires $\sqrt2$. On three parents the entrywise absolute value of a positive semidefinite matrix stays positive semidefinite, so four is the minimum number of labels for this distinction.
+
+Replace each complex entry $a+ib$ by the real matrix with rows $(a,-b),(b,a)$. Applying this to the joint state and dividing by two gives a real density matrix. Each squared block norm and the global purity are halved together. This state-by-state construction takes $h$ complex child levels to $2h$ real levels and preserves the parent table. The four-label example attains the factor two at $h=1$. [Rational example and distance to real readouts](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427200291)
+
 ### One table for three mirrors {#klein64-common-readout-probabilities}
 
 The label agreement test also distinguishes ways of preparing two input registers. We first determine which real density tables each register can represent, then examine the joint reading.
