@@ -141,6 +141,7 @@
     - [Klein loops, spinor calibration and Pell reflux](appendix-g-klein-octant-loop-calibration.md)
     - [Octant gate addresses, spherical area and Landau boundaries](appendix-g-octant-gate-area.md)
       - [Section measurements and Berry phase at the prototile throat](appendix-g-prototile-throat-readouts.md)
+        - [Finite Li Estimation and Phase Access](appendix-g-finite-li-phase-access.md)
         - [Observer settings for the bilateral prototile register](appendix-g-prototile-observer-readouts.md)
         - [Reference frames, memory and rational clocks](appendix-g-prototile-reference-clocks.md)
     - [Recovering axial budgets from native transverse probes](appendix-a-native-calibration-inversion.md)
