@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5cf15b192c195cd3d06f06873992231ecb4b385f",
-  "pinned_at": "2026-12-04T15:40:42Z",
+  "commit": "c7a67b64047cd1df1349d9c817197a0b54069757",
+  "pinned_at": "2026-12-04T15:38:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15671,6 +15671,19 @@
       "statement_id": "sha256:c1b905bea83f3f54ddd2be9838c861df5c79c9b55c9c36e1b299e62c2bdaf8ac",
       "line": 99,
       "signature": "public theorem lower_boundary {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a * t₀) (hhi : b * (t₁ + d) ≤ log 3) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeTwoIntervalCertificate.exactly_two": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeTwoIntervalCertificate",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeTwoIntervalCertificate.exactly_two",
+      "kind": "theorem",
+      "statement_id": "sha256:7196af63d93c5f920546ac2c9fd09178444420789b15053974a33d6ec08a3fb2",
+      "line": 60,
+      "signature": "public theorem exactly_two {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : convexHull ℝ (sweptVertices rates d t₀ t₁) \\ commonOffsetSet rates d t₀ t₁ = certificateRegion rates b d t₀ t₁",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

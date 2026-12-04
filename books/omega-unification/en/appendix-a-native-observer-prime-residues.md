@@ -111,3 +111,110 @@ In each other nonsquarefree term, write $n=p^a m$ with $a\ge2$, $m>1$ and $p\nmi
 For squarefree $n=pq$ the paired coefficient is $-8\sin(u\log p)\sin(u\log q)$, so the integral has modulus at most $8U\log p\log q$.
 
 Put $W_1=L^{\epsilon/2}/(\log L)^{2+\kappa+\eta}$ for any fixed $\eta>0$. For $p\le q$ the same Shiu estimate deletes $p\le e^{W_1}$ using the harmonic sum $\sum_{p\le e^{W_1}}\log p/p=O(W_1)$. At the other endpoint $p\ge T e^{-W_1}$, the reciprocal Selberg bound above gives $O(x/(TL^2))$ pairs per unit bin and dyadic block, uniformly for $p\ge T^{2/3}$. There are $O(1+W_1+\log L)$ blocks. The integrated weight, kernel bins and original angular progression give $O(V_L U R_X(1+W_1+\log L)\log L)=o(V_L)$. The remaining signed sums have squarefree support. They consist of semiprimes with an intermediate smaller factor and products of an even number of distinct primes at least four.
+
+### Deletions from the logarithms of marked prime factors
+
+Keep the original coefficients, kernel and normalization on $T^2/L^4\le x\le X\le T^2L^{2-\epsilon}$, with $0<\epsilon<2$, $R_X=\sqrt X/T$ and $V_L=L^{-2}\log L$. The retained interval satisfies $U\ll L^{-1}(\log L)^{1+\kappa}$ and $|W(u)|\le1$. On the squarefree support write $f_u(p^a)=2|\sin(u\log p)|$ multiplicatively, so $|2\Re b_u(n)|\le2f_u(n)$.
+
+Fix $r\ge1$ and $0<\eta<1$. Let $\mathcal P_i$ be prime sets with $H_i=\sum_{p\in\mathcal P_i}(\log p)/p$. Consider integers admitting a tuple of distinct prime factors $p_i\in\mathcal P_i$ whose product $d$ satisfies $d\le T^{1-\eta}$. The original normalized sum over this class is
+$$
+ O_{r,\eta}\!\left(V_L R_X\log L\,(1+UL)^{r-1+4/\pi}
+                      \prod_{i=1}^r\frac{H_i}{L}\right).
+$$
+For each representation $n=dm$ the cofactor $m>1$ is coprime to $d$. In a unit logarithmic bin its interval is at $y\asymp x/d$ with length $\asymp y/T$, at least a fixed power of $y$ since $y\gg T^{1+\eta}/L^4$. Thus Shiu's estimate is uniform in the marked tuple. For $u\le1/L$ use $f_u(m)\le (uL)f_L(m)$, where $f_L(p^a)=\min(8,2\log p/L)$ has bounded prime harmonic sum. For $u\ge1/L$, the prime harmonic sum of $f_u$ is at most $(4/\pi)\log(1+uL)+O(1)$. Primes up to $e^{1/u}$ cost $O(1)$ by the logarithm-weighted prime harmonic bound. On the interval above $e^{1/u}$, the RH prime-counting estimate and partial summation replace the sum by $\int_{1/u}^{\log(2y)}2|\sin(uv)|\,dv/v$ with uniformly bounded error. The periodic function $2|\sin t|$ has mean $4/\pi$ and its mean-zero part has a bounded primitive.
+
+For each marked factor, sum $f_u(p_i)/p_i\le2u(\log p_i)/p_i$. Multiplicativity and Shiu bound the total mass in one bin by $(x/(TL))u^r\prod H_i$ times $O_r(uL)$ on the lower shift interval or $O_r((1+uL)^{4/\pi})$ on the upper one. Integrating against $|W(u)|du/u^2$ costs $O_r(L^{1-r}(1+UL)^{r-1+4/\pi})$ after the $u^r$ factor. The kernel bins cost $O(\log L)$. Division by $\sqrt x$, the original $T/N(T)$ normalization and the progression bound for $c_x$ give the displayed estimate. The absolute upper bound can count multiple representations of the same integer.
+
+The conclusion yields a deletion criterion using the logarithms alone. For every fixed $r$ and $\delta>0$, a squarefree integer containing $r$ distinct prime factors satisfying
+$$
+ \prod_{i=1}^r\log p_i\le Z,\qquad
+ 1\le Z\ll \frac{L^{r-1+\epsilon/2}}
+                  {(\log L)^{\,r+(r-1+4/\pi)(1+\kappa)+\delta}}
+$$
+belongs to a class of contribution $o(V_L)$. First impose the marking cap $d\le T^{1-\eta}$ and divide each $\log p_i$ into dyadic bins starting at $\log 2$. The prime harmonic mass of the $k$th bin is $O(2^k)$. Summing products of these masses over the boxes with product at most a fixed multiple of $Z$ gives $O_r(Z(1+\log(2Z))^{r-1})$ by grouping the bin indices by their sum. The bound above then saves $(\log L)^{-\delta}$. To treat a tuple above the cap, discard its largest logarithm. For a tuple of size $k$ this logarithm is at least $(1-\eta)L/k$. Repeat while the cap fails. At size one the remaining logarithm would be $O_r(Z/L^{r-1})=o(L)$, so the process stops with at least one factor. At the stopping size $k$ the normalized threshold is $O_r(Z/L^{r-k})/L^k$, and both logarithmic losses are at most those for $r$. The sum over the possible stopping sizes proves the criterion.
+
+In particular, two distinct prime factors below $\exp(L^{1/2+\epsilon/4-\delta})$ suffice for deletion for fixed $0<\delta<1/2+\epsilon/4$. The single-marked-factor bound also deletes a collection of thin intermediate factor ranges if their total prime harmonic mass satisfies the $r=1$ threshold and the marked primes are at most $T^{1-\eta}$.
+
+### Exact midpoint weight for four primes
+
+For a squarefree product of four primes let $a\le b\le c\le d$ be their logarithms. Its complete sharp midpoint coefficient is
+$$
+ C_{\sqrt n}(n)=\min\{2a,\max(0,a+b+c-d)\}.
+$$
+To verify it, write $B_\ell=\mathbf 1_{[-\ell,\ell]}$, $F=B_a*B_b$, $G=B_c*B_d$ and $H=F*G$. With the angular Fourier convention $\widehat B_\ell(u)=2\sin(\ell u)/u$, one has $2\Re b_u(n)=2u^4\widehat H(u)$. The midpoint identity and Fourier inversion give $C_{\sqrt n}(n)=-H''(0)/2$. The derivatives $F'$ and $G'$ are odd and equal to $-1$ on the respective positive intervals $(b-a,b+a)$ and $(d-c,d+c)$, vanishing elsewhere on the positive axis. Their convolution is the continuous second derivative $H''$. At zero it is negative twice the intersection length of the intervals, which is the stated formula. The coefficient is positive precisely when the largest prime is smaller than the product of the other three.
+
+The same Fourier inversion for any even number $r$ of distinct primes gives $C_{\sqrt n}(n)=-H^{(r-2)}(0)/2$, where $H$ is the convolution of their $r$ indicator intervals. The four-prime sign is specific to that count. At six primes the weights for $(2,3,5,7,11,13)$ and $(2,3,5,7,11,2297)$ are $\tfrac12\log(13^4/(2^8 3^4 5^4))<0$ and $\log(2310/2297)>0$, respectively. The two values follow by including exactly the divisors $k$ with $k^2\le n$ in the defining finite sum.
+
+For the four-prime class complete midpoint smoothing by an even probability density on $[-h,h]$ changes each weight by at most $4h$. This follows by applying the $h$ bound for smoothing the absolute value to the sixteen divisor terms. Unit-bin counting and the original angular normalization give total error $O(V_LhR_X\log L)$. Identifying the independently truncated shift integral of this class requires its own tail bound. The formula evaluates the exact complete arithmetic coefficient.
+
+The weight is also the length of the set of $\lambda\ge0$ for which all four primes lie in $[e^{\lambda/2},\sqrt n\,e^{-\lambda/2}]$. In a packet at $x$, replacing $\sqrt n$ by $\sqrt x$ changes this length by at most $|\log(n/x)|$ and gives a power-small total error. Set $P_j(x,\lambda;t)=\sum_{e^{\lambda/2}\le p\le\sqrt x e^{-\lambda/2}} p^{-ijt}$. Newton's identities express the sum over distinct four-prime products as
+$$
+ E_4(x,\lambda;t)=\frac{P_1^4-6P_1^2P_2+3P_2^2+8P_1P_3-6P_4}{24}.
+$$
+For the original symbol $K(v)=\int w(r)e^{-irv}\,dr$, the complete four-prime packet at $x$ is $T^{-1}\int_0^{(\log x)/2}\int_{\mathbb R}w(t/T)x^{it}E_4(x,\lambda;t)\,dt\,d\lambda$ to the stated freezing error before summing the original angular coefficients. Each product is counted once. The signed sum retains the exact center in both the prime interval and the height phase.
+
+### Complementary divisor gaps
+
+For an even squarefree product with prime logarithms $\ell_i$, let $a,b$ be any pair. For each choice of the other signs let $H$ be their signed log sum and let $\epsilon_*$ be their sign product. The exact sharp midpoint formula is
+$$
+ C_{\sqrt n}(n)=-\frac12\sum_{\rm complement}\epsilon_*
+       \left|[-a,a]\cap[-H-b,-H+b]\right|.
+$$
+Indeed the coefficient is $-1/4$ times the signed sum of $|\log(d^2/n)|$ over all divisors. At fixed complement signs, the second centered difference of $|H|$ of widths $2a,2b$ equals twice the interval intersection. This follows by integrating the distributional second derivative $2\delta_0$. A nonzero sharp coefficient therefore requires, for every pair, a complementary divisor $d$ of $R=n/(p_ip_j)$ with $|\log(d^2/R)|<a+b$. At a given pair the overlap is at most $(a+b-|H|)_+$.
+
+The same test gives a deletion for the retained shifts with a gap. Fix the Gevrey order $1<s<1+\kappa$ and take $B=L/(\log L)^\theta$ with $0<\theta<1+\kappa-s$. Suppose some pair satisfies $|H|\ge a+b+B$ for every complementary choice. Then the sharp coefficient vanishes and every divisor phase has modulus at least $B$. The complete smoothing on $[-h,h]$ preserves these absolute values. On each dyadic omitted scale $U_j\ge U\asymp L^{-1}(\log L)^{1+\kappa}$, the uniform Gevrey bound gives $O(U_j^{-1}e^{-c(U_jB)^{1/s}})$ per divisor phase. It sums to arbitrary inverse-logarithmic accuracy even after the compact $d_2$ bound and the original angular sum. The gap condition requires at least four factors. At $0\le u\le1/L$ the sine product is bounded by $(uL)^4 f_L(n)$ with bounded prime harmonic sum for $f_L$. Shiu and integration to $u_0$ bound the normalized lower tail by $O(V_L R_X\log L\,(u_0L)^3)$. For $u_0\le L^{-2+\epsilon/2-\nu}$ and fixed $\nu>0$ this is $o(V_L)$. The whole deletion uses the original shift interval and its angular weights.
+
+For six prime factors with logarithms within bounded errors of $(0.01,0.01,0.22,0.31,0.62,0.83)L$, the first pair has sum $0.02L+O(1)$. The closest subset sums of the four remaining logarithms to their half-total are $0.93L$ and $1.05L$ up to bounded errors. Hence their signed log gaps are at least $0.12L+O(1)$. All prime logarithms have order $L$ and the largest is below the half-total. Such sizes can be realized by distinct primes in fixed-ratio intervals. This gives a gap deletion beyond the dominant-prime and small-log conditions.
+
+### Joint mean square for the intermediate prime factors
+
+Keep the original compact kernel $K(v)=\int w(r)e^{-irv}\,dr$, with $0\le w\le1$, $A=L^{12}$, $a_0=L^{-6}$, and $K$ supported on $[-A,A]$. In one shell $X\le x_m<2X$ of the original centers put $A_a(t)=\sum_m a_m x_m^{-1/2+it}$ and $\sigma(a)^2=\sum_m|a_m|^2$. Take the actual smaller and larger prime intervals inside $[M,2M)$ and $[Q,2Q)$, with $MQ\asymp X$. Assume $e^W\ll M\ll T e^{-W}$, where $W/\log L\to\infty$ and $W=o(L)$. This includes the remaining intermediate factors. Let $P'_M$ and $Q'_Q$ be the physical-height derivatives of the corresponding unweighted prime polynomials.
+
+Expanding $\int w(t/T)|A_a(t)P'_M(t+\alpha)|^2\,dt$ leaves only pairs whose center and prime ratios agree to logarithmic precision $A/T$. For distinct centers and a ratio $k=x_n/x_m$ or its reciprocal, this requires $|p'-kp|\le\delta=CMA/T$. Choose a coprime approximation $f/q$ with $1\le q\le D=\lfloor\sqrt{T/A}\rfloor$ and $\theta=qk-f$ of modulus at most $1/D$. If $q\ge e^{W/4}$, split the possible $p$ into blocks of at most $q$ consecutive integers. In each block the progression has rational step $f/q$ up to displacement at most $1/D$ from its offset. The distinct rational residues give $O(q\delta+q/D+1)$ candidates per block. The total is $O(M e^{-cW})$ for some fixed $c>0$, using $q\delta\le D\delta\ll M\sqrt{A/T}$ and $M\gg e^W$.
+
+For $q<e^{W/4}$, put $j=qp'-fp$. Then $|j-\theta p|\le q\delta=o(1)$. If $j=0$, primality and $p>q$ force $q=f=1$ and $p'=p$. The original fixed-frame separation $|\log(x_m/x_n)|\gg L^{-C_0}$ excludes $|k-1|\le1/D$ for distinct centers. Thus $j\ne0$, and any candidate gives $M|\theta|\gg1$. There are $O(M|\theta|)$ possible $j$. Each imposes one residue class modulo $q$ and an interval for $p$ of length $O(q\delta/|\theta|)$. Summing gives $O(M|\theta|+M\delta)=O(M e^{-cW})$. For equal centers the only surviving terms have $p=p'$. Since the center count and prime logarithmic weights are bounded by powers of $L$, the joint norm is
+$$
+ T(1-a_0)\left(\sum_m\frac{|a_m|^2}{x_m}\right)
+             \left(\sum_{p}(\log p)^2\right)
+ +O\!\left(\frac{TM}X e^{-c'W}\sigma(a)^2\right)
+$$
+for a fixed $c'>0$. The shifts and sharp prime subintervals preserve this bound.
+
+Under RH the long factor has $\int w(t/T)|Q'_Q(t+\beta)|^2\,dt\ll TQL^2$. To prove this, on the logarithmic line restrict the signed measure with atoms $\Lambda(n)$ at $\log n$ and density $-e^y$ to the chosen long box. Convolving by the indicator of a symmetric interval of radius $s=c_1/T$, with a small fixed $c_1>0$, multiplies the transform by a factor of modulus at least a constant times $T^{-1}$ for $|t|\le3T$. Plancherel bounds the height integral by $T^2$ times the integral of the squared short multiplicative increments. In the interior the explicit formula expresses these increments as zero terms $e^{y/2}m_\gamma e^{i\gamma y}(e^{s\rho}-e^{-s\rho})/\rho$ and a negligible trivial contribution. Their coefficient bound is $O(\min(s,(1+|\gamma|)^{-1}))$ before multiplicity. A smooth majorant in $y$ has a summable Fourier kernel between unit ordinate intervals. Thus the interior squared integral is bounded by
+$$
+ O\!\left(Q\sum_{k\in\mathbb Z}\log^2(2+|k|)
+                    \min(s,(1+|k|)^{-1})^2\right)
+      =O(QL^2/T).
+$$
+This bound also justifies the mean-square convergence of the zero expansion. The two clipped interval edges contribute $O(Q^2L^2/T^3)$ by counting integers. The restored density has squared norm $O(Q^2L^6/T)$ in $a_0T/2\le t\le2T$, absorbed since $Q/T^2\ll L^2e^{-W}$. Higher prime powers cost $O(\sqrt Q)$ pointwise by Chebyshev and summation over their exponents. The Gevrey weight deals with all exterior heights by $T e^{-c_2L^3}$ times the trivial square bound. All these estimates are uniform for $|\alpha|,|\beta|\le U_*$ on the retained shift interval.
+
+The original angular coefficients also have a sharper square bound within each logarithmic interval. In a fixed chart family, every dyadic scale $s$ has coefficient size $O(L^{-2})$ and the broad frequency bounds $|m_{\rm long}|\ll 1/s$, $|j|\ll Ls$. For two scales $s\le v$, the number of common broad pairs is $O((1+1/v)(1+Ls))=O(Ls/v)$ by the fixed trim. With the broad pair fixed, $\log x_m$ progresses by the fixed short-axis prime logarithm. A logarithmic interval of length $H$ contains $O(1+H)$ such indices. The absolute inner product of the two restricted coefficient arrays is therefore $O((1+H)s/(vL^3))$. Sum over dyadic ratios and apply Cauchy–Schwarz across the fixed number of chart families to get
+$$
+ \sum_{\log x_m\in I}|a_m|^2\ll \frac{(1+|I|)\log L}{L^3}
+$$
+for an interval $I$ in the logarithmic center. In particular $\sigma(a)^2\ll(\log L)/L^3$ on one shell.
+
+Cauchy–Schwarz between the two prime norms now gives
+$$
+ \left|\int w(t/T)A_a(t)P'_M(t+\alpha)Q'_Q(t+\beta)\,dt\right|
+ \ll T L\sqrt{\log(2M)}\,\sigma(a)
+ \ll T\sqrt{\frac{\log(2M)\log L}{L}}
+ \ll T\sqrt{\log L}.
+$$
+The signed aggregate across boxes at the original centers still requires further cancellation to reach $o(V_L)$.
+
+#### Signed deletion at the small end
+
+Take $Z=o(L^{1/3})$. In the original center band through $T^2L^{2-\epsilon}$, the semiprimes $n=pq$, $p<q$, with $\log p\le Z$, contribute $o(V_L)$. The exact sharp midpoint weight of this class is $-\log p$, by summing the divisors $1,p$ up to $\sqrt n$. First take $W=(\log L)^2$. Shiu at $x/p$ for $p\le e^W$ gives $O(x/(pTL))$ primes in every unit logarithmic bin. Summing $\log p/p$, applying the original kernel and angular progression, and multiplying by $T/N(T)$ give $O(V_L R_X W\log L/L)=o(V_L)$.
+
+For $e^W<p\le e^Z$, group the larger prime in absolute dyadic intervals $[Q,2Q)$. At each actual center $x_m$, restrict $p$ to the primes $\mathcal P_m(Q)$ in $[x_m e^{-A/T}/(2Q),x_m e^{A/T}/Q]$ that satisfy these endpoints. This keeps every supported product. Use the short polynomial
+$$
+ F_Q(t)=\sum_m\frac{a_m}{\sqrt{x_m}}
+               \sum_{p\in\mathcal P_m(Q)}\log p\,
+               e^{it(\log x_m-\log p)}.
+$$
+For a nonempty interval put $M_m=x_m/Q$. The mixed matching condition for distinct centers is the one above with tolerance $\delta_n=C M_nA/T$ and a $p$ interval of length $O(M_m)$. Since $M_n/M_m$ is at most a fixed power of $L$, the large-denominator residual block term $D\delta_n$ is $O(M_m L^6\sqrt{A/T})$. The small-denominator count is $O(M_m/D+M_m\delta_n)$ by the same exclusion of a zero integer difference. Thus the number of mixed matches is $O(M_m e^{-cW})$. In the weighted norm their normalization is $T/Q$ times polynomial powers of $L$, absorbed by the exponential. On the diagonal, Chebyshev gives $\sum_{p\in\mathcal P_m(Q)}(\log p)^2\ll M_m Z$. Writing $\sigma_{\rm all}^2=\sum_m |a_m|^2$ over the entire center band gives $\int w(t/T)|F_Q(t)|^2\,dt\ll (TZ/Q)\sigma_{\rm all}^2$.
+
+Abel summation by $1/\log q$ and the RH long-factor bound on every subinterval of $[Q,2Q)$ give the unweighted prime polynomial norm $O(\sqrt{TQ})$, since $\log Q\asymp L$. Each $Q$ box therefore costs $O((T/N(T))\sqrt Z\,\sigma_{\rm all})$ in the actual signed sum. The logarithmic center band has width $O(\log L)$, so the angular square estimate gives $\sigma_{\rm all}^2\ll(\log L)^2/L^3$. There are $O(Z+\log L)$ absolute $Q$ boxes. If $Z\ge W$, the resulting total is $O(V_L Z^{3/2}/\sqrt L)=o(V_L)$. The case $Z<W$ is already covered by the preceding Shiu bound.
+
+This deletion also applies to the smoothly retained shift representation on this subfamily. Each of the four divisor arguments $\log(d^2/n)$ has modulus $\gg L$, so convolution by the even midpoint density supported in $[-h,h]$ preserves the complete sharp absolute value there. On a dyadic upper-tail scale $U_j\ge U\asymp L^{-1}(\log L)^{1+\kappa}$, the original uniform Gevrey estimate of order $1<s<1+\kappa$ gives error $O(U_j^{-1}e^{-c(U_jL)^{1/s}})$ for each cosine. Summing gives arbitrary inverse-logarithmic accuracy, including the original center and angular sum. If the lower end is truncated at $u_0$, the pointwise bound by $O(u_0 L\log p)$ for the integrated omitted weight gives total $O(V_L R_X u_0 Z\log L)$ by Shiu. This is $o(V_L)$ at the prescribed lower cutoff $u_0\le L^{-2+\epsilon/2-\nu}$ for every fixed $\nu>0$.
