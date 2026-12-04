@@ -1,6 +1,6 @@
 # M.8.7 Integrated absolute-coefficient certificates for signed Nyman kernels {#sec-appm-nyman-k14-signed-kernel}
 
-[The thirteen-function precision repair](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction) controls complete direction error by tightening the reciprocal enclosure. Adding the fourteenth function makes the shared kernel genuinely change sign at the first invertible cutoff. Geometrically, two local error directions can form an obtuse angle in the inverse Gram metric; a constant error sign need not maximize the energy. Integrating the mass of each nonnegative Bernstein basis function before taking absolute coefficient values retains the full cost of this sign change. The resulting certificate bounds squared direction error below $9991/10000<1$ for every integer $M\ge14$. Everything below is a **manual derivation, not formalized in Lean**. The fifteen-function extension recomputes the midpoint and explains why budgets beyond the first cutoff must also be checked. The sixteen- to nineteen-function positive kernels, precision obstructions and complete inverse sandwiches are developed in the [positive-kernel study](appendix-m-nyman-positive-kernel-certificates.md); this page retains the fourteen- and fifteen-function signed-kernel proofs and compares the twenty-one-function complete endpoint obstruction with its cubic reciprocal repair within the integrated signed-cost discussion.
+[The thirteen-function precision repair](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction) controls complete direction error by tightening the reciprocal enclosure. Adding the fourteenth function makes the shared kernel genuinely change sign at the first invertible cutoff. Geometrically, two local error directions can form an obtuse angle in the inverse Gram metric; a constant error sign need not maximize the energy. Integrating the mass of each nonnegative Bernstein basis function before taking absolute coefficient values retains the full cost of this sign change. The resulting certificate bounds squared direction error below $9991/10000<1$ for every integer $M\ge14$. Everything below is a **manual derivation, not formalized in Lean**. The fifteen-function extension recomputes the midpoint and explains why budgets beyond the first cutoff must also be checked. The sixteen- to nineteen-function positive kernels, precision obstructions and complete inverse sandwiches are developed in the [positive-kernel study](appendix-m-nyman-positive-kernel-certificates.md); this page retains the fourteen- and fifteen-function signed-kernel proofs and compares the twenty-one-function complete endpoint obstruction and cubic reciprocal repair with the new twenty-two-function endpoint obstruction within the integrated signed-cost discussion.
 
 ## M.8.7.1 The actual Gram form and complete error
 
@@ -488,7 +488,168 @@ Thus $491+64=555$ finite budgets and the infinite tail cover every integer $M\ge
 
 Two exact algorithms checked all forty moments, one hundred thirty-nine power moments and positive masses, all $19321$ first-cutoff kernel coefficients, the complete kernels at $512$ and $8192$, all $555$ finite budgets and the centered tail inputs. Power-basis integration, native rational Gram sums, inversion and rank-one inverse updates agree with cyclotomic recursion, binomial reciprocal sums, interpolation and shifted moments, common-denominator Gram sums and fresh fraction-free positive LDL solves at every cutoff. Every Bareiss division is exact, every pivot positive and every solve residual zero. These are two algorithms by the same worker, neither independent arithmetic review nor Lean verification; the analytic identities, measurable membership and matrix inequalities are supplied by the manual proof above.
 
-This certificate in a fixed twenty-one-function affine space supplies no growing-dimensional density limit and makes no comparison between the actual errors of the two midpoints. The earlier first-order enclosure retains its endpoint obstruction; the cubic repair obtains complete error control by redefining the enclosure and midpoint, without removing the first-cutoff kernel sign change. We now return to the fourteen-function objects to finish their finite-budget and infinite-tail argument.
+This certificate in a fixed twenty-one-function affine space supplies no growing-dimensional density limit and makes no comparison between the actual errors of the two midpoints. The earlier first-order enclosure retains its endpoint obstruction; the cubic repair obtains complete error control by redefining the enclosure and midpoint, without removing the first-cutoff kernel sign change.
+
+### M.8.7.3.5 Twenty-two functions: an unchanged period still requires forty-two new moments {#sec-appm-nyman-k22-signed-obstruction}
+
+Control of all cutoffs in a fixed dimension need not survive adding another function. Retain the cubic reciprocals for the twenty- and twenty-one-function constructions, then add a first-order reciprocal for $\Phi_{22}$. The entire new error box still has subunit anchor energy, yet one allowed shared endpoint exceeds one in complete error at the first cutoff. Redefine the objects below in the twenty-two-function space, preserving every earlier proof at its own midpoint. This remains a **manual derivation, not formalized in Lean**.
+
+Let $Tc=\sum_{k=1}^{22}c_k\rho_k$, $a_k=1/k$, and give $Z_0$ the columns $e_k-e_1/k$, $2\le k\le22$. The constraint $a^{\top}c=1$ is affine, not unit Hilbert norm. Redefine
+
+$$
+\begin{aligned}
+v_j&=\left(\frac{j\bmod k}{k}\right)_{k=2}^{22},&
+A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&A&=\lim_M A_M,\\
+q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),&
+\mathsf J_M&=A_M^{-1},\\
+B&=\sum_{k=2}^{22}\left(\frac{k-1}{k}\right)^2,&
+0&\preceq A-A_N\preceq\frac BN I.
+\end{aligned}
+$$
+
+Bounded residues and telescoping prove convergence and the tail bound. Descending elimination again proves independence of the first twenty-one residue rows: coordinate twenty-two gives $\sum_{j=1}^{21}jc_j=0$, the others give $\sum_j\lfloor j/k\rfloor c_j=0$, and elimination descends from $k=21$ to $2$. Thus $A_M$ is positive definite exactly when $M\ge22$, and $A$ is positive definite.
+
+Retain the preceding $P_k,R_k,K,G^{\pm}$, and let $H_{21,3}^{\pm}$ be the entire reciprocal product specified in the preceding subsection. The new factor is bounded using $(1+x)\Phi_{22}=1+x^{11}$: on $[0,1]$, the inequalities $1+x\le2$ and $x^{11}\le x$ give $1/2\le\Phi_{22}\le1$. Hence
+
+$$
+\begin{aligned}
+\Phi_{22}&=\sum_{r=0}^{10}(-x)^r,&z&=1-\Phi_{22}\in[0,1/2],\\
+h_{22}^-&=1+z,&h_{22}^+&=1+z+2z^2,\\
+\Phi_{22}h_{22}^-&=1-z^2,&\Phi_{22}h_{22}^+-1&=z^2(1-2z)\ge0,\\
+S_{22}&=S_{21}\Phi_{22}=\prod_{d=2}^{22}\Phi_d,&
+H_{22}^{\pm}&=H_{21,3}^{\pm}h_{22}^{\pm},\\
+H_{22}^-&\le1/S_{22}\le H_{22}^+,&Q_k&=R_kS_{22}/P_k\quad(2\le k\le22).
+\end{aligned}
+$$
+
+All twenty factor pairs are nonnegative; the coefficient $11/5$ for $\Phi_{21}$ is retained. Every $P_k$ divides $S_{22}$, $Q_k>0$, $\deg S_{22}=149$, $\deg Q_k=148$, $S_{22}(1)=232792560$, and $H_{22}^-,H_{22}^+$ have degrees $1301,1450$. The residue period remains $\operatorname{lcm}(1,\ldots,22)=232792560$, but the integral inputs change. The same generating identity gives $q=\int_0^1Q(x)K(x)/S_{22}(x)\,dx$. Redefine
+
+$$
+\begin{aligned}
+L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{22}^-(t^4),\\
+U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{22}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,&
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt.
+\end{aligned}
+$$
+
+The pointwise enclosure gives $L\le K(t^4)/S_{22}(t^4)\le U$. Both $D,m$ have degree $5815$, and all forty-two component moment integrands have degree at most $6410$. Retain the full Jacobian $4t^3$ and integrate every monomial exactly. All twenty preceding midpoint coordinates change, and one is added. No nesting of error sets or ordering of actual errors across dimensions is asserted.
+
+Redefine the shared error and its box in the degree-one-hundred-forty-eight Bernstein basis:
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{148}{i}x^i(1-x)^{148-i}\quad(0\le i\le148),&Q&=Z\beta,\\
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0,&b&=Z\omega,\\
+\mathcal C_{22}&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
+\mathcal B_{22}&=\{Z\eta:|\eta_i|\le\omega_i\},&
+q-\widehat q&\in\mathcal C_{22}\subseteq\mathcal B_{22},&\pm b&\in\mathcal C_{22}.
+\end{aligned}
+$$
+
+The inequality $D(0)>0$, continuity and interior positivity of the basis prove strict positivity of all $149$ masses. Coordinatewise integration gives box inclusion; constant $\xi=\pm1$ gives the endpoints. The measurable ratio for the actual error remains $(K(t^4)/S_{22}(t^4)-m)/D$, set to zero where $D=0$, where its numerator also vanishes.
+
+### M.8.7.3.6 Finite Moebius inversion reads off the negative corner
+
+Put $\mathsf H=Z^{\top}\mathsf J_{22}Z$. Exactly $94$ of its $22201$ coefficients are negative, with minimum at the corner:
+
+$$
+\begin{aligned}
+\Gamma_{22}(x,y)&=Q(x)^{\top}\mathsf J_{22}Q(y),\\
+\Gamma_{22}(0,1)&=\mathsf H_{0,148}=-14751528,\\
+\Gamma_{22}(1/1024,1023/1024)&<0,&\Gamma_{22}(x,x)&>0\quad(0\le x\le1).
+\end{aligned}
+$$
+
+The continuous kernel therefore changes sign while remaining a positive semidefinite Gram kernel; pointwise nonnegativity is what fails. Its corner also has an arithmetic proof independent of quadrature precision. Give $V$ the rows $v_1,\ldots,v_{21}$, set $W=\operatorname{diag}(1/[j(j+1)])$, and solve $V^{\top}\gamma=Q(1)$. Since $A_{22}=V^{\top}WV$ and $Q(0)=v_1$, the corner is $\Gamma_{22}(0,1)=2\gamma_1$.
+
+Multiply residue coordinate $k$ by $k$, then eliminate $\sum_jj\gamma_j$ using coordinate twenty-two. Set $C_k=\sum_{j=k}^{21}\gamma_j$, $C_{22}=0$ and $\mathcal L=232792560$. Then
+
+$$
+\begin{aligned}
+G(k)&:=\sum_{j=1}^{21}\lfloor j/k\rfloor\gamma_j
+ =\frac{\mathcal L}{2}(22/k-1)
+ =\sum_{r\le\lfloor21/k\rfloor}C_{rk}\quad(1\le k\le21),\\
+C_k&=\frac{\mathcal L}{2}
+ \sum_{r\le\lfloor21/k\rfloor}\mu(r)\left(\frac{22}{kr}-1\right),\\
+C_1&=224862528,&C_2&=232238292,\\
+\gamma_j&=C_j-C_{j+1},&\gamma_1&=-7375764,&2\gamma_1&=-14751528.
+\end{aligned}
+$$
+
+At $k=1$ the first line is the coordinate-twenty-two identity itself. The second line follows by finite divisor Moebius inversion, and every original residue-coordinate residual is zero. It uses no polynomial quadrature or matrix inverse. Refining reciprocals cannot change this fixed kernel's negative corner.
+
+For any $e=Z\eta\in\mathcal B_{22}$, take absolute values termwise and retain the cost of all ordered negative entries:
+
+$$
+\begin{aligned}
+E&=b^{\top}\mathsf J_{22}b,&
+W_{\mathrm{abs}}&=\sum_{i,j}|\mathsf H_{ij}|\omega_i\omega_j
+ =E+2\sum_{\mathsf H_{ij}<0}(-\mathsf H_{ij})\omega_i\omega_j,\\
+e^{\top}\mathsf J_{22}e&\le W_{\mathrm{abs}},\\
+0.95212673&<E<0.95212674,\\
+0.00000184&<W_{\mathrm{abs}}-E<0.00000185,\\
+0.95212857&<W_{\mathrm{abs}}<0.95212858<1.
+\end{aligned}
+$$
+
+Every finite decimal denotes an exact rational. This sufficient anchor bound for the entire box claims no attainment and does not yet control complete direction error.
+
+### M.8.7.3.7 Complete error exceeds one: inverse sandwiches and a short vector certify the same obstruction
+
+For this new midpoint define
+
+$$
+\begin{aligned}
+y_M&=\mathsf J_M\widehat q,&r_M&=e_1-Z_0y_M,&w_*&=T(e_1-Z_0A^{-1}q),\\
+\mathcal F_M(e)&=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),\\
+\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q).
+\end{aligned}
+$$
+
+Completing the affine square proves that $w_*$ is the unique minimum-norm direction in this fixed twenty-two-function space. The final line identifies only the actual error; other $e$ compare with the synthetic direction $T(e_1-Z_0A^{-1}(\widehat q+e))$.
+
+Set $N=4096$, $A_+=A_N+(B/N)I$, $y=\mathsf J_{22}\widehat q$ and $u_\sigma=\widehat q+\sigma b$. Expand the entire quadratic, then use $A_N\preceq A\preceq A_+$ and inverse order:
+
+$$
+\begin{aligned}
+\lambda_\sigma&=y^{\top}A_Ny-2y^{\top}u_\sigma+u_\sigma^{\top}A_+^{-1}u_\sigma,\\
+\upsilon_\sigma&=y^{\top}A_+y-2y^{\top}u_\sigma+u_\sigma^{\top}\mathsf J_Nu_\sigma,\\
+\lambda_\sigma&\le\mathcal F_{22}(\sigma b)\le\upsilon_\sigma.
+\end{aligned}
+$$
+
+Both sides retain exactly the same mixed term. Exact outward intervals are
+
+| $\sigma$ | Interval for $\lambda_\sigma$ | Interval for $\upsilon_\sigma$ |
+| --- | --- | --- |
+| $-1$ | $(1.03454144,1.03454145)$ | $(1.06109192,1.06109193)$ |
+| $+1$ | $(0.77857390,0.77857391)$ | $(0.85079336,0.85079337)$ |
+
+Thus $-b\in\mathcal C_{22}$ and $\mathcal F_{22}(-b)>31/30>1$. This refutes complete error below one for every integer $M\ge22$ and every $e\in\mathcal C_{22}$, and the corresponding box claim. Box enlargement does not cause the obstruction. A deeper Gram sandwich cannot repair this strict lower bound with the midpoint and error set unchanged.
+
+A shallower certificate needs only a short rational vector. A positive square gives $u^{\top}A^{-1}u\ge2u^{\top}s-s^{\top}As$. For $u=\widehat q-b$, the tail bound implies
+
+$$
+\mathcal F_{22}(-b)\ge
+y^{\top}A_Ny-2y^{\top}u+2u^{\top}s-s^{\top}(A_N+(B/N)I)s.
+$$
+
+Choose
+
+$$
+s=\frac1{1000}(-6,-10,-10,-10,-4,-20,3,2,-1,-19,28,
+25,32,32,33,35,38,43,56,78,131)^{\top}.
+$$
+
+At $N=256$ the right side lies in $(1.02633467,1.02633468)$, already above $41/40>1$; at $N=1024$ it lies in $(1.03289714,1.03289715)$. Direct summation of squared residue-row pairings reproduces exactly the same value at the latter cutoff. This lower bound needs no deep-cutoff inverse-matrix certificate: given the new moments, it replays with the first-cutoff solve and twenty-one small rational coordinates. The vector comes from rounding $A_+^{-1}u$ to thousandths; at $N=4096$ its rounding loss is exactly $(s-A_+^{-1}u)^{\top}A_+(s-A_+^{-1}u)\ge0$ and has not been omitted.
+
+Two exact algorithms checked all forty-two moments, one hundred forty-nine power moments and positive masses, all $22201$ kernel coefficients and both complete endpoint sandwiches. Power-basis integration, native rational Gram sums and inversion agree with cyclotomic recursion, binomial reciprocal sums, rational-node interpolation, shifted moment integration, common-denominator Gram sums and fraction-free positive LDL solves. Every Bareiss division is exact, every pivot positive and every solve residual zero. Signed costs, interior negativity, the short vector and finite Moebius inversion were replayed separately. These are two algorithms by the same worker, neither independent arithmetic review nor Lean verification; the analytic identities, measurable membership and matrix inequalities are supplied by the manual proof above.
+
+The synthetic endpoint is not the actual analytic error. This supplies no actual-error lower bound, optimal endpoint, comparison of actual errors across midpoints, growing-dimensional Nyman density, zero simplicity or independent RH proof. The derivation does not use the separate frozen classical RH theorem. We now return to the fourteen-function objects to finish their finite-budget and infinite-tail argument.
+
 
 ## M.8.7.4 Finite Gram blocks and the entire infinite tail
 
