@@ -297,3 +297,114 @@ $$
 $$
 
 This transfer compares the phase-interval counts of the initial histories directly and requires no stationarity assumption on the finite ordinate sample. The predictive-memory distinction at a fixed interior return rate therefore remains observable in finite histories growing with height.
+
+## One orientation bit recovers the two-update record {#ou-one-zero-axis-order-bit}
+
+`MODEL / ARGUED` Keep the native gates, preparation from one zero phase and unsigned axis labels above. Adding one orientation bit to each paired projective product recovers all $2m$ consumed fine axes from $m$ readings, pointwise and conversely. This adds a readout channel. The existing ordered preparation controller can compute the bit without more phases; we give geometric realizations using an intermediate Hopf reading and a prescribed minimizing circular arc.
+
+First fix the signs of the representatives. The [pinned address encoding](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py) groups the twelve bits into three-bit blocks $L_1,L_2,R_1,R_2$, with a set bit selecting a minus sign. Put
+
+$$
+h_t=(1,1-2\operatorname{bit}_0(t),1-2\operatorname{bit}_1(t),1-2\operatorname{bit}_2(t)).
+$$
+
+Under the [bilateral gate convention](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3), two beats compose as
+
+$$
+q\longmapsto\frac{(h_{L_2}h_{L_1})q\,\overline{h_{R_2}h_{R_1}}}{16},\qquad
+\overline{h_{R_2}h_{R_1}}=\bar h_{R_1}\bar h_{R_2}.
+$$
+
+Direct integer multiplication gives $h_0h_2=4i$, $h_0h_4=4j$, $h_0h_1=4k$ and $h_0h_7=4$. Thus the blocks $(2,0,7,0)$, $(4,0,7,0)$, $(1,0,7,0)$, at addresses $450,452,449$, act after positive normalization by left multiplication by positive $i,j,k$, respectively. Each such axis update still consumes two beats; a pair consumes four.
+
+Represent the three unsigned axes by positive $i,j,k$. Let $B_j=A_{2j}A_{2j-1}$ be the signed product and $C_j$ its unsigned axis label. The complete inverse table is
+
+$$
+\begin{array}{c|rrrrrr}
+(a,b)&(i,j)&(i,k)&(j,i)&(j,k)&(k,i)&(k,j)\\ \hline
+ba&-k&+j&+k&-i&-j&+i
+\end{array}
+$$
+
+Each fiber $C_j=c$ contains exactly two opposite orders, and $ab=-ba$. Writing $B_j=\epsilon_j C_j$, the sign $\epsilon_j\in\{-1,1\}$ is the required bit. The six outputs are distinct, so decoding each pair recovers all $2m$ fine axes; pairwise multiplication gives the inverse map. This holds for every prepared phase and every $r\in[0,1]$, including finite actual-zero samples.
+
+The endpoint projective quaternion ray satisfies $[baQ]=[abQ]$. For every purely imaginary unit pole $p$, the terminal Hopf reading $H_p(u)=up\bar u/\lVert u\rVert^2$ satisfies $H_p(-u)=H_p(u)$; retaining any number of poles simultaneously still cannot distinguish these endpoint representatives. Independently chosen lifts of the incoming and outgoing rays leave the relative sign ambiguous. If coherent representatives satisfying $Q_{\rm out}=B Q_{\rm in}$ are supplied, then
+
+$$
+B=\frac{Q_{\rm out}\overline{Q_{\rm in}}}{\lVert Q_{\rm in}\rVert^2}.
+$$
+
+Flipping both representatives leaves $B$ unchanged, whereas flipping just one reverses it. This coherence is the additional readout information being used.
+
+In the Haar-phase model fix $0<r<1$ and put $s=1-r$. The current $B_j=ba$ determines the ordered hidden pair $(a,b)$ and its third axis $c$. The preceding two-decision table gives the next coarse label's probability vector on $(a,b,c)$ as $p_+=(rs,s,r^2)$; exchanging $a,b$ gives $p_-=(s,rs,r^2)$. Hence
+
+$$
+\lVert p_+-p_-\rVert_{\rm TV}=s^2,\qquad
+\inf_{q\in\mathcal P(\{a,b,c\})}\max_{\sigma\in\{+,-\}}
+\lVert q-p_\sigma\rVert_{\rm TV}=\frac{s^2}{2}.
+$$
+
+The triangle inequality gives the second lower bound, and $q=(p_++p_-)/2$ attains equality. This is the controlled worst-case error over the two orientations in one fiber when the predictor receives only the fiber label. Any deterministic instantaneous extra symbol sufficient for next-coarse-label prediction under every prior on that fiber must distinguish the orientations: sufficiency here means that the next coarse label and the hidden pair are conditionally independent given the current readout. Take a prior positive on both orientations. If their readouts coincided, its conditional prediction would have to equal both distinct vectors $p_+,p_-$. One bit suffices. Since the current signed product identifies the hidden pair, whose Haar transition is $T=P^2$, the process $(B_j)$ is first-order Markov.
+
+`MODEL / ARGUED` The first geometric realization reads the Hopf direction between the two axis updates. Normalize the incoming quaternion to $\lVert Q\rVert=1$, fix a purely imaginary unit probe pole $p$, and independently calibrate the incoming direction $n=Qp\bar Q$. In the fiber with known coarse label $c$, the first axis is one of the other two axes $a,b$. The directions after the first update and their separation are
+
+$$
+\begin{aligned}
+h_a=R_an&=2(n\cdot a)a-n,\qquad h_b=R_bn=2(n\cdot b)b-n,\\
+\Delta_c=\lVert h_a-h_b\rVert
+&=2\sqrt{(n\cdot a)^2+(n\cdot b)^2}
+=2\sqrt{1-(n\cdot c)^2}.
+\end{aligned}
+$$
+
+Thus the noiseless reading distinguishes the order exactly when $n\ne\pm c$. Classify an observation $z$ as $a$ or $b$ according to the positive or negative sign of $(h_a-h_b)\cdot(z-(h_a+h_b)/2)$. Allow arbitrary error in ambient Euclidean space, with $\lVert z-h_a\rVert\le\eta$ or $\lVert z-h_b\rVert\le\eta$, where $\eta\ge0$. A single reading guarantees strict correctness for both orientations and every such error if and only if
+
+$$
+\eta<\frac{\Delta_c}{2}=\sqrt{1-(n\cdot c)^2}.
+$$
+
+Indeed, the error's projection onto the unit separation direction is at most $\eta$, and both centers are at distance $\Delta_c/2$ from the midpoint hyperplane. At equality the common midpoint belongs to both closed error balls, so no classifier can guarantee distinction; the same obstruction holds for larger errors. When $\Delta_c=0$, the noiseless centers already coincide.
+
+A known initial or independently calibrated $n$ can be tracked from earlier unsigned coarse labels alone, since $\operatorname{Ad}(\epsilon c)=\operatorname{Ad}(c)$. These coordinate half-turns change only component signs. Writing $n_c=n\cdot c$, we have
+
+$$
+\min_{c\in\{i,j,k\}}(1-n_c^2)=1-\max_c n_c^2\le\frac23,
+$$
+
+because $n_i^2+n_j^2+n_k^2=1$, with equality exactly when all three squares equal $1/3$. A body diagonal is therefore maximin over the three coarse axes and retains this property under tracking: its worst separation is $2\sqrt{2/3}$ and its strict error threshold is $\sqrt{2/3}$.
+
+`MODEL / ARGUED` The second realization explicitly prescribes the unit round spinor paths
+
+$$
+Q_\pm(t)=(\cos t\pm c\sin t)Q,\qquad 0\le t\le\pi/2.
+$$
+
+This is a separate prescription for arc observation; it does not specify interpolation between primitive native beats. On $S^3$, the unit vectors $Q,cQ$ are orthogonal, so both paths traverse great-circle arcs at unit speed, of length $\pi/2$, minimizing between their respective endpoint representatives $Q,\pm cQ$. In the projective quotient they join the same rays, with
+
+$$
+d_{\mathbb{RP}^3}([Q],[cQ])=\arccos|\langle Q,cQ\rangle|=\pi/2.
+$$
+
+Both projected arcs attain this distance. Their interior points have positive $Q$ component and opposite signs of the $cQ$ component, so the arcs are distinct. Expanding $(\cos t\pm c\sin t)n(\cos t\mp c\sin t)$ gives
+
+$$
+H_p(Q_\pm(t))=n\cos(2t)+c(n\cdot c)(1-\cos(2t))
+\pm(c\times n)\sin(2t).
+$$
+
+This is the quaternion half-angle rotation formula. At $t=\pi/4$ the two images under the fixed Hopf pole $p$ are
+
+$$
+h_\pm=c(n\cdot c)\pm c\times n,\qquad
+(c\times n)\cdot h_\pm=\pm\lVert c\times n\rVert^2.
+$$
+
+The sign of this scalar recovers the orientation bit. The images have separation $2\lVert c\times n\rVert=\Delta_c$, so the blind set is again exactly $n=\pm c$ and the strict one-sample guarantee against arbitrary ambient Euclidean error is again exactly $\eta<\sqrt{1-(n\cdot c)^2}$, with the same common-midpoint obstruction at equality.
+
+Finally, let $F$ be the displayed bijection from fine-axis words to signed-product words, restricted to their attainable records. For any phase law or family of phase laws $\Pr_\theta$ and every attainable fine word $w$,
+
+$$
+\Pr_\theta(B_{1:m}=F(w))=\Pr_\theta(A_{1:2m}=w).
+$$
+
+Thus, at the same $2m$ consumed axis updates, the full records have identical event probabilities and likelihood ratios wherever defined; the empirical law of actual zeros at finite height satisfies this equivalence pointwise as well. There is no arithmetic transfer error here. The frozen classical RH theorem continues to supply the arithmetic source for the existing zero-phase catalogue and its discrepancy estimates. The first-order Markov assertion and prediction minimax value above belong to the Haar-phase model; under the actual finite-height phase law, the record bijection alone does not supply those conditional prediction laws.

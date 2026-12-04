@@ -297,3 +297,114 @@ $$
 $$
 
 即可。这个转移直接比较各初始历史的相位区间计数，不需要给有限零点样本附加平稳性假设。因而，固定内点回返率的预测记忆差别在随高度增长的有限观测历史中仍然可见。
+
+## 一个朝向位恢复两更新记录 {#ou-one-zero-axis-order-bit}
+
+`MODEL / ARGUED` 保持上述原生门、单零点相位制备和无符号轴标签。在每对更新的射影乘积之外增加一个朝向位，就能从 $m$ 个读数逐点恢复已经消耗的 $2m$ 个细轴，反向也成立。这里增加的是读出通道。朝向位可由已有的有序制备控制器计算，不需要更多相位；下文分别给出中间 Hopf 读数与指定极小圆弧上的几何实现。
+
+先固定代表元的符号。[钉定的地址编码](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py) 将十二位分为三位块 $L_1,L_2,R_1,R_2$，置位表示负号。令
+
+$$
+h_t=(1,1-2\operatorname{bit}_0(t),1-2\operatorname{bit}_1(t),1-2\operatorname{bit}_2(t)).
+$$
+
+按[双侧门约定](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)，两拍复合为
+
+$$
+q\longmapsto\frac{(h_{L_2}h_{L_1})q\,\overline{h_{R_2}h_{R_1}}}{16},\qquad
+\overline{h_{R_2}h_{R_1}}=\bar h_{R_1}\bar h_{R_2}.
+$$
+
+整数乘法直接给出 $h_0h_2=4i$、$h_0h_4=4j$、$h_0h_1=4k$ 和 $h_0h_7=4$。因此块 $(2,0,7,0)$、$(4,0,7,0)$、$(1,0,7,0)$，即地址 $450,452,449$，在正归一化后确实分别左乘正的 $i,j,k$。一次这样的轴更新仍消耗两拍；一对轴更新消耗四拍。
+
+用正代表元 $i,j,k$ 表示三个无符号轴。令 $B_j=A_{2j}A_{2j-1}$ 为带符号乘积，$C_j$ 为它的无符号轴标签。完整的逆表是
+
+$$
+\begin{array}{c|rrrrrr}
+(a,b)&(i,j)&(i,k)&(j,i)&(j,k)&(k,i)&(k,j)\\ \hline
+ba&-k&+j&+k&-i&-j&+i
+\end{array}
+$$
+
+每个 $C_j=c$ 的纤维恰有两种相反次序，且 $ab=-ba$。写 $B_j=\epsilon_j C_j$，则 $\epsilon_j\in\{-1,1\}$ 是所需的一位。表的六个输出互异，所以逐对解码即恢复全部 $2m$ 个细轴，逐对相乘给出逆映射。这对每个制备相位、每个 $r\in[0,1]$ 都成立，包括有限实际零点样本。
+
+终点射影四元数射线满足 $[baQ]=[abQ]$。对任意纯虚单位极点 $p$，终端 Hopf 读数 $H_p(u)=up\bar u/\lVert u\rVert^2$ 满足 $H_p(-u)=H_p(u)$；同时保留任意多个极点也不能区分这两个终点代表元。独立选择入射与出射射线的提升仍会留下相对符号歧义。若另行给定满足 $Q_{\rm out}=B Q_{\rm in}$ 的相干代表元，则
+
+$$
+B=\frac{Q_{\rm out}\overline{Q_{\rm in}}}{\lVert Q_{\rm in}\rVert^2}.
+$$
+
+同时翻转这两个代表元不改变 $B$，只翻转其中一个则会翻转 $B$。因而这里使用的相干性正是额外的读出信息。
+
+在 Haar 相位模型中固定 $0<r<1$，令 $s=1-r$。当前 $B_j=ba$ 确定有序隐藏对 $(a,b)$ 及第三轴 $c$。由前节的两决策表，下一粗标签在 $(a,b,c)$ 上的概率向量为 $p_+=(rs,s,r^2)$；交换 $a,b$ 后为 $p_-=(s,rs,r^2)$。于是
+
+$$
+\lVert p_+-p_-\rVert_{\rm TV}=s^2,\qquad
+\inf_{q\in\mathcal P(\{a,b,c\})}\max_{\sigma\in\{+,-\}}
+\lVert q-p_\sigma\rVert_{\rm TV}=\frac{s^2}{2}.
+$$
+
+第二式的下界来自三角不等式，$q=(p_++p_-)/2$ 达到等号。这是在同一纤维两种朝向之间取最坏情形、预测器仅获纤维标签时的受控误差。若一个确定性的即时附加符号要对该纤维上所有先验都足以预测下一粗标签，即给定当前读数后下一粗标签与隐藏对条件独立，它必须区分两种朝向。取对两者都赋正质量的先验；若读数相同，其条件预测律就必须同时等于不同的 $p_+,p_-$。一位恰好足够。当前带符号乘积已识别隐藏对，而 Haar 模型中对的转移为 $T=P^2$，所以 $(B_j)$ 是一阶 Markov 过程。
+
+`MODEL / ARGUED` 第一种几何实现读出两次轴更新之间的 Hopf 方向。将入射四元数归一化为 $\lVert Q\rVert=1$，固定纯虚单位探针极点 $p$，并独立校准入射方向 $n=Qp\bar Q$。在已知粗标签 $c$ 的纤维内，第一轴只有其余两轴 $a,b$ 两种可能。第一更新后的方向及其间距为
+
+$$
+\begin{aligned}
+h_a=R_an&=2(n\cdot a)a-n,\qquad h_b=R_bn=2(n\cdot b)b-n,\\
+\Delta_c=\lVert h_a-h_b\rVert
+&=2\sqrt{(n\cdot a)^2+(n\cdot b)^2}
+=2\sqrt{1-(n\cdot c)^2}.
+\end{aligned}
+$$
+
+所以无噪声读数能区分次序，当且仅当 $n\ne\pm c$。对观测值 $z$，按 $(h_a-h_b)\cdot(z-(h_a+h_b)/2)$ 的正负判为 $a,b$。若误差是在环境欧氏空间中任意满足 $\lVert z-h_a\rVert\le\eta$ 或 $\lVert z-h_b\rVert\le\eta$ 的向量，$\eta\ge0$，则一次读数对两种朝向和所有这类误差都严格正确，当且仅当
+
+$$
+\eta<\frac{\Delta_c}{2}=\sqrt{1-(n\cdot c)^2}.
+$$
+
+确实，沿单位分离方向的误差投影至多为 $\eta$，而两个中心距中分超平面均为 $\Delta_c/2$。在等号处共同中点属于两个闭误差球，任何分类器都无法保证区分；更大误差同样如此。若 $\Delta_c=0$，两个无噪声中心已经相同。
+
+已知初始方向或独立校准的 $n$ 可以仅凭先前无符号粗标签继续跟踪，因为 $\operatorname{Ad}(\epsilon c)=\operatorname{Ad}(c)$。这些坐标半周旋转只改变分量符号。若 $n_c=n\cdot c$，则
+
+$$
+\min_{c\in\{i,j,k\}}(1-n_c^2)=1-\max_c n_c^2\le\frac23,
+$$
+
+因为 $n_i^2+n_j^2+n_k^2=1$；等号当且仅当三个平方都为 $1/3$。因此体对角线方向是面对三种粗轴的最大最小选择，且在跟踪中保持这一性质：最坏间距为 $2\sqrt{2/3}$，严格误差阈值为 $\sqrt{2/3}$。
+
+`MODEL / ARGUED` 第二种实现显式指定单位圆球旋子路径
+
+$$
+Q_\pm(t)=(\cos t\pm c\sin t)Q,\qquad 0\le t\le\pi/2.
+$$
+
+这是一项独立的圆弧观测规定，原生门的各拍之间并未因此指定插值。在 $S^3$ 中，$Q,cQ$ 正交且都是单位向量，两条路径均以单位速率走过长为 $\pi/2$ 的大圆弧，分别在其端点代表元 $Q,\pm cQ$ 之间极小。在射影商中，它们连接同一对射线，且
+
+$$
+d_{\mathbb{RP}^3}([Q],[cQ])=\arccos|\langle Q,cQ\rangle|=\pi/2.
+$$
+
+两条投影弧也达到该距离；内部点的 $Q$ 分量为正、$cQ$ 分量符号相反，故两弧不同。展开 $(\cos t\pm c\sin t)n(\cos t\mp c\sin t)$ 得
+
+$$
+H_p(Q_\pm(t))=n\cos(2t)+c(n\cdot c)(1-\cos(2t))
+\pm(c\times n)\sin(2t).
+$$
+
+这正是四元数共轭的半角旋转式。在 $t=\pi/4$，固定极点 $p$ 的两个像为
+
+$$
+h_\pm=c(n\cdot c)\pm c\times n,\qquad
+(c\times n)\cdot h_\pm=\pm\lVert c\times n\rVert^2.
+$$
+
+这个标量的符号恢复朝向位。两像相距 $2\lVert c\times n\rVert=\Delta_c$，因此盲集仍恰为 $n=\pm c$，任意环境欧氏误差的一次严格保证仍恰为 $\eta<\sqrt{1-(n\cdot c)^2}$，等号处仍由共同中点阻碍区分。
+
+最后，令 $F$ 为上述细轴词到带符号乘积词的双射，限制在各自可达记录上。对任意相位律或相位律族 $\Pr_\theta$ 以及每个可达细词 $w$，都有
+
+$$
+\Pr_\theta(B_{1:m}=F(w))=\Pr_\theta(A_{1:2m}=w).
+$$
+
+所以同样消耗 $2m$ 次轴更新时，两种完整记录的事件概率与定义处的似然比完全相同；有限高度的实际零点经验律也逐点满足这个等价。这里没有算术转移误差。经典 RH 冻结定理在本章中的用途仍是为既有零点相位目录及其差异度估计提供算术来源。上面的一阶 Markov 断言与预测极小极大值属于 Haar 相位模型；在实际有限高度相位律下，记录双射本身不赋予这些条件预测律。
