@@ -325,6 +325,20 @@ $$
 
 For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
 
+The same factorization extends to any fixed number $L\ge1$ of gaps. Let each $p_i=p_i(\varepsilon)$ tend to zero as $\varepsilon\downarrow0$ and keep $n=k+3$. For $s=u^2$, write $T_{n,L}(s)=\sum_{h=0}^{L-1}(-1)^h\binom{n+h-1}{h}s^h$ and $v=(1+s)^{-1}$. The signed remainder has a positive expansion
+$$
+(-1)^L\bigl[v^n-T_{n,L}(s)\bigr]
+=s^L H_L(v),\qquad
+H_L(v)=\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}v^{j+1}.
+$$
+For $L=1$ this is a finite geometric sum. Pascal's identity and $sv=1-v$ give the telescoping sum $sH_{L+1}+H_L=\binom{n+L-1}{L}$, which removes the next Taylor term. Put $A_\varepsilon(u)=\prod_i(u^2+p_i^2)^{-1}$. The factor $s^L$ supplies one $u^2$ to each denominator, giving $0\le u^{2L}A_\varepsilon(u)\le1$. This product tends to one for every $u>0$. Since $H_L(r(u))$ is a positive finite combination of integrable inverse powers, dominated convergence gives
+$$
+\frac4\pi\int_0^\infty u^{2L}A_\varepsilon(u)H_L(r(u))\,du
+\longrightarrow
+2\sum_{j=0}^{n-1}\binom{n+L-2-j}{L-1}\frac{\binom{2j}{j}}{4^j}.
+$$
+For $L=2$ the first binomial coefficient is $n-j$, as above. For $L=3$ and $k=0$ the limit is $63/4$. This zero-depth integral allows repeated gaps and independently varying rates of convergence. Its interpretation as an interpolation remainder requires the distinct-node or confluent conditions of the divided difference in use.
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
