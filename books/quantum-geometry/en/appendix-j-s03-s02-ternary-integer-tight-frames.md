@@ -1,0 +1,47 @@
+# J.3.2 Three-dimensional integer tight frames and seven-slot rational projections {#sec-ternary-integer-tight-frames}
+
+Each of the seven slots must carry weight $3/7$ in the three-dimensional image of the projection. A rational projection gives its image a rational basis. The Gram matrix of that basis determines how to measure lengths. We first classify the sizes of integer frames for the ordinary dot product, then use the seven equal weights to determine which other metric to consider. [Origin of the seven-slot problem](appendix-j-s03-s01-klein64-arithmetic-index.md#sec-klein64-arithmetic-index)
+
+## How many slots can the standard dot product support?
+
+Put $m$ integer columns $u_j$ in a matrix $U$ and let their common squared length be $n>0$. Every direction receives the same sum of squared projections precisely when $UU^{\mathsf T}=(mn/3)I_3$. The three rows must therefore be orthogonal and have the same length. For example, the four tetrahedral columns $(\pm1,\pm1,\pm1)$ with sign product one give second moment $4I_3$. At seven columns the obstruction already appears in the row sums of squares modulo eight.
+
+::: {.theorem #thm-ternary-integer-frame-cardinalities title="Cardinalities of three-dimensional integer tight frames" status="written-proof" proof="pf-ternary-integer-frame-cardinalities" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426221522" request="https://github.com/the-omega-institute/trureturing-requests/issues/1499"}
+For $m\ge3$, a tight frame of $m$ nonzero integer vectors of equal length exists in standard Euclidean three-space if and only if $m\notin\{5,7,10,13\}$. Columns may repeat.
+:::
+
+::: {.proof #pf-ternary-integer-frame-cardinalities}
+Divide out every power of two common to all entries. If $4\mid n$, every coordinate would be even, since three squares can sum to zero modulo four only when all are even. This leaves three residue classes.
+
+Suppose $n\equiv1\pmod4$. Each column has one odd entry. Write $G_i$ for the columns whose odd entry lies in row $i$, set $K_i=|G_i|$, and put $k=(n-1)/4\bmod2$. For $i\ne j$ set $e_{ij}=\sum_{a\in G_j}u_{ia}/2\bmod2$. Dividing the dot product of rows $i,j$ by two and reducing modulo two gives $e_{ij}=e_{ji}$. An odd square is one modulo eight, so the two even entries in a column, after division by two, sum to $k$ modulo two. Summing over $G_i$ gives $\sum_{j\ne i}e_{ji}=kK_i\bmod2$. The squared length of row $i$ is therefore $K_i+4\sum_{j\ne i}e_{ij}\equiv nK_i\pmod8$. Tightness and oddness of $n$ give $K_i\equiv3m\pmod8$. For $m=5,7,10,13$ the respective lower bounds on the sum of the three $K_i$ are $21,15,18,21$, each greater than $m$.
+
+Suppose $n\equiv2\pmod4$. Each column has one even entry. Let $N_i$ count the columns whose even entry lies in row $i$. Orthogonality of the other two rows makes $N_i$ even, so $m$ is even. For $m=10$ the even entries in all columns have the same square modulo eight, either zero or four, as determined by $n$. Thus row $i$ gives $10-N_i\equiv10n/3\equiv4\pmod8$. Each $N_i$ is at least six, too many for ten columns. Finally, if $n\equiv3\pmod4$, all three coordinates $x,y,z$ are odd, whence $xy+xz+yz\equiv3\pmod4$ for each column. Summing the three row dot products gives $4\mid m$, excluding all four exceptional sizes.
+
+For the constructions, repeat the standard orthogonal basis for multiples of three and take one or two tetrahedra for four or eight. For eleven columns use the following multiplicities.
+
+| Column | $(3,0,0)$ | $(1,2,-2)$ | $(1,-2,2)$ | $(1,-2,-2)$ | $(2,1,2)$ | $(2,2,1)$ |
+|---|---:|---:|---:|---:|---:|---:|
+| Multiplicity | 2 | 2 | 2 | 3 | 1 | 1 |
+
+Multiplication gives $n=9$ and $UU^{\mathsf T}=33I_3$. For sixteen, take each of the four sign choices $(1,\pm2,\pm2)$ three times and take $(3,0,0)$ four times. This gives $n=9$ and $UU^{\mathsf T}=48I_3$. Appending any number of copies of the triple $3e_1,3e_2,3e_3$ covers every $11+3r$ and $16+3r$ for $r\ge0$. [Complete proof](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426221522)
+:::
+
+Casazza, Lynch, Tremain and Woodland excluded five columns in Corollary 4.13 of *Integer Frames*. Problem 4.14 asks about sizes including seven, ten and eleven, and separately about the requirement that any three columns be linearly independent. The classification above answers the first question. [Original paper, page 10](https://arxiv.org/pdf/1307.4328#page=10)
+
+## Which rational metric remains for seven slots?
+
+::: {.proposition #prop-seven-slot-ternary-metric title="An integer metric for unrestricted seven-slot projections" status="written-proof" proof="pf-seven-slot-ternary-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426116584" request="https://github.com/the-omega-institute/trureturing-requests/issues/1500"}
+Let $Q=\operatorname{diag}(1,7,7)$. A rational orthogonal projection of size seven with constant diagonal $3/7$ exists if and only if there are a positive integer $n$ and an integer matrix $U$ with seven columns satisfying
+$$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
+Such columns give a projection $P=3U^{\mathsf T}QU/(7n)$.
+:::
+
+::: {.proof #pf-seven-slot-ternary-metric}
+Given $P$, its trace gives rank three. Multiply the dot product on its rational image by $7/3$ to obtain a positive definite ternary form $q$. Each $Pe_j$ has unit length for this form. In any rational basis let $V$ be their coordinate matrix and $G$ the matrix of $q$. Since $P^2=P=P^{\mathsf T}$, the frame operator for the original dot product is the identity on the image, giving $VV^{\mathsf T}=(7/3)G^{-1}$.
+
+If $q$ is anisotropic at an odd prime $p$, diagonalize it locally into a unit block and a block with coefficients $p$ times units. Each nonempty block must remain anisotropic on reduction, since Hensel's lemma would lift any nonzero zero of its nondegenerate residue form. A nondegenerate ternary form over the residue field always has a nonzero zero, so the $p$-multiple block is nonempty. The valuation of the first block on a nonzero input is twice the minimum valuation of its coordinates. For the second block, add one. The different parities imply that every unit vector has integral coordinates. For a diagonal coefficient $p\epsilon$, tightness makes the row sum of squares $7/(3p\epsilon)$, which is integral only when $p=7$.
+
+The even Clifford quaternion algebra determines the similarity class of a ternary form and ramifies exactly where the form is anisotropic. Positive definiteness and parity of the ramification set leave $\{\infty,2\}$ and $\{\infty,7\}$. The corresponding quaternion algebras are $(-1,-1)$ and $(-1,-7)$, with pure quaternion norms $I_3$ and $Q$, respectively. Change rational basis by this similarity and clear one common denominator for all columns. The scale enters the common squared norm $n$. The preceding theorem excludes the standard metric for seven columns. Conversely, substitution in the displayed formula gives $P^{\mathsf T}=P$, $P^2=P$, and diagonal entries $3/7$. [Ternary forms and quaternions](https://doi.org/10.1007/978-3-030-56694-4_5) · [Ramification classification](https://doi.org/10.1007/978-3-030-56694-4_14) · [Reduction to integer frames](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426116584)
+:::
+
+The reduction allows arbitrary angles and labels for the seven slots. Constructing integer columns for $Q$, or proving that none exist, will determine how many real components at half retention have rational representatives. [Real components and rational representatives](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-half-retention-field)

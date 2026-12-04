@@ -35,6 +35,24 @@ $m$ 为偶数时取 $m/2$ 组平面标准正交基，把 Gram 矩阵乘 $2/m$ �
 半保留率的谱比与特征值有理，只需求各等对角投影的代表。把单位紧标架的 Gram 矩阵乘 $k/m$ 即得投影。五槽和七槽秩二用正三角形与一组或两组正交基，六槽和八槽秩二用正交基的并。七槽秩三用三维标准基与正四面体的四个单位顶点 $(\pm1,\pm1,\pm1)/\sqrt3$（符号乘积为正）。八槽秩三用八阶 Walsh 矩阵任取三列的列空间投影。这覆盖所有正维类型。五槽秩二的有理障碍排除次数一。带标号计数中，$49\,791$ 个孤点和 $114$ 个正维分支已含有理帧，$688$ 个正维分支无有理帧。剩下 $16$ 个只差七个槽的支撑及第八槽取空或平谱，共用同一个七槽秩三存在性问题。[代表构造与带标号计数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424594861)
 :::
 
+## 哪些保留率允许有理相干固定帧？
+
+半保留率普查中的最后十六个分支也控制着另一个动力学问题。让保留率 $c$ 连续变化，问哪些拍映射有矩阵元全有理、且至少一个非对角元非零的固定密度矩阵。
+
+::: {.proposition #prop-klein64-rational-retention title="有理相干固定帧的保留率判据" status="written-proof" proof="pf-klein64-rational-retention" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426422082" request="https://github.com/the-omega-institute/trureturing-requests/issues/1502"}
+令 $0<c<1$，$q=(c^{-1}-1)^2$。当 $c>1/2$ 时，存在有理相干固定帧当且仅当 $q\in\mathbb Q$。当 $c<1/2$ 时，还须且只须有一组整数 $2\le m\le8$、$1\le k<m/2$，使 $p=k/m$ 为某个 $m$ 阶有理秩 $k$ 正交投影的常对角元，且 $1-4p(1-p)q$ 是有理平方（可为零）。特别地，$c=97/195$ 时存在这样的帧，当且仅当七槽秩三有理等对角投影存在。在 $\sqrt7/(4+\sqrt7)<c<1/2$ 内，有理相干固定帧存在的有理保留率与所有有理固定帧均对角的有理保留率各自稠密。
+:::
+
+::: {.proof #pf-klein64-rational-retention}
+取一个含非零非对角元的连通块。[固定帧谱方程](appendix-j-s03-klein64-closed-frames.md#sec-klein64-closed-frames) 使块内布居相同。把该块除以其迹得到 $(I+H)/m$，其中 $H$ 有理、对称、对角为零。令 $b=\operatorname{tr}(H^2)/m>0$。归一化后的固定条件为 $(I+cH)^2=(1+c^2b)(I+H)$，即 $H^2=aH+bI$。取任一 $H_{ij}\ne0$ 的非对角位置可得 $a=(H^2)_{ij}/H_{ij}\in\mathbb Q$，比较系数得 $q=1+a-b$。当 $0<q<1$ 且 $q$ 有理时，四平方定理给范数为 $1-q$ 的有理四元数。其左乘矩阵 $L$ 满足 $LL^{\mathsf T}=L^{\mathsf T}L=(1-q)I_4$。以 $L,L^{\mathsf T}$ 为两块非对角块、其余为零构成八阶 $H$，则 $(I+H)/8$ 正定，并由 $1+c^2(1-q)=2c$ 满足固定方程。
+
+若 $q>1$，则 $a>b>0$。$H$ 迹为零，两特征值异号，较大者的重数 $k<m/2$。有理矩阵的共轭特征值重数相同，故此处两根均有理。写 $H=u(P-pI)$，其中 $u>0$ 为谱隙，$P$ 为常对角 $p$ 的有理上谱投影。于是
+$$q=1+(1-2p)u-p(1-p)u^2.$$
+关于 $u$ 的判别式恰为 $1-4p(1-p)q$。反之，若它是有理平方，两根都满足 $0<u<1/p$；$(I+u(P-pI))/m$ 正定且固定，将它补零到八阶即可。
+
+取 $c=97/195$。十个可能的既约分数 $p$ 中，只有 $3/7$ 使 $(97m)^2-4k(m-k)98^2$ 为平方，其值是 $49$。这就把七槽存在性还原为该保留率下的一拍固定问题。在上述开区间，令 $y=c^{-1}-1$。有理秩一投影 $J_8/8$ 给 $p=1/8$，其判别式为平方正是 $x^2+7y^2/16=1$。过 $(1,0)$ 的有理斜率直线给出实弧上稠密的有理解。另一方面，取有理 $y\equiv24\pmod{281}$，分母与 $281$ 互素。十个既约类型的 $m^2-4k(m-k)y^2$ 模 $281$ 的 $140$ 次幂都为 $-1$，故全部非平方。这个同余类在每个实开区间均稠密。[十项平方检验与同余证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426422082)
+:::
+
 ## 七槽秩三的对称限制
 
 ::: {.proposition #prop-klein64-seven-slot-hasse title="七槽秩三的三循环固定层" status="written-proof" proof="pf-klein64-seven-slot-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7424813453" request="https://github.com/the-omega-institute/trureturing-requests/issues/1483"}
