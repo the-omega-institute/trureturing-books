@@ -382,6 +382,27 @@ $$
 
 对于 $t\ge0$，$f^{(d)}(t)=2\Gamma(d+3/2)\sqrt{t}/\sqrt{\pi}$，零点也满足该式。令 $Y=\sum_{i=1}^L p_i^2 X_i$，其中 $X_i$ 为相互独立、速率为 $1$ 的指数变量。有理乘积是 $Q_p(u)=\mathbb E[e^{-Y/u^2}]$。沿半轴积分 $1-Q_p(u)$ 给出 $M(p)=(2/\sqrt{\pi})\mathbb E[\sqrt Y]$。径向换元将这个矩分成伽马矩与单纯形平均。节点可以任意重合或取零。$L=1$ 时单纯形积分在唯一节点求值，得 $|p_1|$。将所得 $M(p)$ 乘以上文的 $2\binom{n+L-1}{L}$，即得零求值深度的一阶项。 [单纯形公式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral) · [Carl de Boor，*Divided Differences*（2005），式 (52)](https://arxiv.org/pdf/math/0502036v1)
 
+**变化深度下任意有限间距的二次系数。** 固定非负整数 $m$ 和间距数 $L\ge1$，令 $a=1-x>0$。对核 $G_a(s)=(1+s)^{-2}(a+s)^{-m}$，取带符号的余项 $R_j$ 与系数 $C_j(a)=R_j(a,0)$，使
+$$
+G_a(s)=\sum_{j<L}(-s)^j C_j(a)+(-s)^L R_L(a,s),
+\qquad C_L(a)-R_L(a,s)=sR_{L+1}(a,s).
+$$
+把 $G_a$ 写成正系数乘以有限个 $(1+rs)^{-1}$ 的积，逐个加入因子可得到非负且连续的余项。[混合速率余项展开](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.depth_remainder_expansion)
+
+沿用上文的 $Q_p$ 和 $M(p)$，写 $S=\sum_i p_i^2$，并令
+$$
+J_L(a)=\frac4\pi\int_0^\infty R_L(a,u^2)\,du,\qquad
+I_L(a,p)=\frac4\pi\int_0^\infty Q_p(u)R_L(a,u^2)\,du.
+$$
+从一阶项 $2C_L(a)M(p)$ 扣去实际积分损失 $J_L(a)-I_L(a,p)$，所得 $F(a,p)$ 满足
+$$
+0\le F(a,p)\le J_{L+1}(a)S,\qquad
+\frac{F(a,p)}{S}\longrightarrow J_{L+1}(a_0).
+$$
+上界对每个 $a>0$ 和实间距向量成立。极限取 $a\to a_0>0$、各 $p_i\to0$ 且最终 $S>0$，可沿任意有可数滤子基的滤子取极限。允许间距重合、取零或以任意相对速率收缩。[二次误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_bound) · [二次系数](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_limit)
+
+余项递推把 $F$ 写成 $(4/\pi)\int_0^\infty u^2(1-Q_p(u))R_{L+1}(a,u^2)\,du$。令 $h=S/u^2$，则 $h/(1+h)\le 1-Q_p(u)\le h$，故在每个 $u>0$ 处，归一化因子 $u^2(1-Q_p(u))/S$ 趋于一且有界于 $[0,1]$。在 $a_0$ 的紧正邻域内，$R_{L+1}(a,u^2)$ 被常数倍的 $(1+u^2)^{-1}$ 控制。以 $m=L=1$、$a_0=1$ 为例，$R_2(1,u^2)=3r+2r^2+r^3$，其中 $r=(1+u^2)^{-1}$。代入前文的 Beta 积分得 $J_2(1)=35/4$。要把积分系数用于实际零点位移，还需相应的极点平衡与截断根比较。
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
