@@ -15628,6 +15628,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Orthogonality/RationalHalfFidelityPlanarOptimality.optimality": {
+      "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelityPlanarOptimality",
+      "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelityPlanarOptimality.optimality",
+      "kind": "theorem",
+      "statement_id": "sha256:19c28772dc4d673d6e903f0b6e59bfed31cfcc2515ec47442cece3bf70406414",
+      "line": 308,
+      "signature": "theorem optimality : PlanarProbeLaw (quadraticProbe (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/RationalHalfFidelityProbeSlopes.finite_test": {
+      "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelityProbeSlopes",
+      "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelityProbeSlopes.finite_test",
+      "kind": "theorem",
+      "statement_id": "sha256:349b1535984eec95af0c07ee079a806a3eaf4142e148c1e82ad5f8f2cc99249e",
+      "line": 176,
+      "signature": "theorem finite_test : ProbeSlopeLaw (quadraticProbe (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Orthogonality/RationalSixAxisCover.rational_six_axis_open_cover": {
       "module": "D5/S3/Geometry/Orthogonality/RationalSixAxisCover",
       "name": "D5.S3.Geometry.Orthogonality.RationalSixAxisCover.rational_six_axis_open_cover",
