@@ -789,7 +789,22 @@ For the layout $1,2,3$, write $\delta_i$ for the raw mixed-trace differences in 
 
 ### Optimal positive phase compression at small bandwidth {#ou-appa-li-cayley-positive-compression}
 
-For an even probability spectrum of infinite support, approximation by at most $m$ positively weighted nodes has error of order $b^{2m}$ at small bandwidth. Gaussian quadrature gives this order. The first unmatched even moment and a finite-dimensional operator approximation determine the leading constant. [Optimal constant and restriction to actual zeros](appendix-a-prime-weights-at-critical-bandwidth.md#ou-appa-positive-phase-compression-details) To match a fixed list of readings exactly, see the [reweighting of actual pairs for five phases and a second moment](appendix-a-prime-weights-at-critical-bandwidth.md#ou-five-phase-exact-zero-pair-compression).
+For an even probability spectrum of infinite support, approximation by at most $m$ positively weighted nodes has error of order $b^{2m}$ at small bandwidth. Gaussian quadrature gives this order. The first unmatched even moment and a finite-dimensional operator approximation determine the leading constant.
+
+**Hand derivation.** Let $\mu$ be an even probability measure with infinite support in $[-1,1]$. The limiting frequency distribution of a high Li–Cayley zero tail gives one example. For $b>0$ use the operator $K_{\mu,b}$ on $L^2[-1/2,1/2]$ with kernel $\int e^{\mathrm{i}b(x-y)u}\,d\mu(u)$. Approximate it by $K_{\nu,b}$, where $\nu$ is a probability measure on at most $m$ nodes in $[-1,1]$ with nonnegative weights. The nodes and weights may depend on $b$. Write $h_m(\mu)$ for the squared norm of the monic degree-$m$ orthogonal polynomial and $H_k$ for the operator with kernel $(x-y)^k$. Then
+
+$$
+\lim_{b\downarrow0}b^{-2m}\inf_\nu\|K_{\mu,b}-K_{\nu,b}\|_{\rm op}
+=\frac{h_m(\mu)}{(2m)!}
+\min_{c_1,\ldots,c_{m-1}\in\mathbb R}
+\left\|H_{2m}+\sum_{j=1}^{m-1}c_jH_{2j}\right\|_{\rm op}.
+$$
+
+An $m$-point Gaussian rule matches moments up to degree $2m-1$, so its error is $O(b^{2m})$. For any family with that order of error, expand the kernel through degree $2m-1$. The operators $H_k$ in this finite sum are linearly independent because a zero continuous kernel vanishes everywhere. Coefficient extraction on their span is bounded in the operator norm. It follows that the moment differences of degree $k<2m$ are $O(b^{2m-k})$. The probability measures with at most $m$ atoms form a weakly compact set, and any limit matches the first $2m-1$ moments of $\mu$. Fewer than $m$ nodes would contradict the strictly positive $\mu$ integral of the squared monic node polynomial. With $m$ nodes, the node polynomial is orthogonal to all polynomials of degree below $m$ by moment matching. Its roots and the weights therefore give the unique $m$-point Gaussian rule. The degree-$2m$ moment difference tends to $h_m(\mu)$, by evaluating the square of this monic polynomial.
+
+For a lower bound on the constant, divide the error kernel by $b^{2m}$ and take a subsequence of the bounded rescaled coefficients. The highest coefficient is $(-1)^m h_m(\mu)/(2m)!$ and the constant term is zero because both measures have mass one. Averaging with the reflection of the time coordinate removes the odd coefficients and cannot increase the operator norm. For attainment, vary the nodes and weights near the Gaussian rule. The Jacobian of the moments of degrees $0,\ldots,2m-1$ is invertible. A polynomial of degree below $2m$ annihilating its columns would have double zeros at all $m$ distinct nodes, by positivity of the weights and Hermite interpolation. Fixing the mass therefore allows independent changes in the other moments. Changes of size $b^{2m-2j}$ realize any prescribed lower even coefficients in the limit. The nodes stay internal, the weights stay positive, and symmetry of the moments gives a symmetric fitted measure. The minimum is attained and positive by finite-dimensional norm equivalence.
+
+[One- and two-node constants and restriction to actual zeros](appendix-a-prime-weights-at-critical-bandwidth.md#ou-appa-positive-phase-compression-details) To match a fixed list of readings exactly, see the [reweighting of actual pairs for five phases and a second moment](appendix-a-prime-weights-at-critical-bandwidth.md#ou-five-phase-exact-zero-pair-compression).
 
 
 ### How many stored signals can identify one hidden phase? {#ou-five-prime-station-registers}

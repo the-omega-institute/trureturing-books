@@ -790,7 +790,22 @@ $$
 
 ### 小频带内的最优正权相位压缩 {#ou-appa-li-cayley-positive-compression}
 
-对支撑无限的偶概率谱，以至多 $m$ 个正权节点逼近低带宽算子的误差为 $b^{2m}$ 阶。Gauss 求积给出该阶，首项常数由首个未匹配偶矩及有限维算子逼近决定。 [最优常数与实际零点约束](appendix-a-prime-weights-at-critical-bandwidth.md#ou-appa-positive-phase-compression-details)若指定有限组读数并要求精确匹配，可用实际零点对的[五相位与二阶矩配重](appendix-a-prime-weights-at-critical-bandwidth.md#ou-five-phase-exact-zero-pair-compression)。
+对支撑无限的偶概率谱，以至多 $m$ 个正权节点逼近低带宽算子的误差为 $b^{2m}$ 阶。Gauss 求积给出该阶，首项常数由首个未匹配偶矩及有限维算子逼近决定。
+
+**手工推导。** 令 $\mu$ 为 $[-1,1]$ 上具有无限支撑的偶概率测度。高位 Li–Cayley 零点尾部的极限频率分布给出一例。取 $b>0$，在 $L^2[-1/2,1/2]$ 上用积分核 $\int e^{\mathrm{i}b(x-y)u}\,d\mu(u)$ 定义 $K_{\mu,b}$。用 $K_{\nu,b}$ 近似它，其中 $\nu$ 是 $[-1,1]$ 上至多 $m$ 个节点的非负权概率测度，节点和权重均可随 $b$ 变化。记 $\mu$ 的首一 $m$ 次正交多项式范数平方为 $h_m(\mu)$，记核为 $(x-y)^k$ 的算子为 $H_k$。则
+
+$$
+\lim_{b\downarrow0}b^{-2m}\inf_\nu\|K_{\mu,b}-K_{\nu,b}\|_{\rm op}
+=\frac{h_m(\mu)}{(2m)!}
+\min_{c_1,\ldots,c_{m-1}\in\mathbb R}
+\left\|H_{2m}+\sum_{j=1}^{m-1}c_jH_{2j}\right\|_{\rm op}.
+$$
+
+$m$ 点 Gauss 规则匹配到 $2m-1$ 阶矩，所以误差为 $O(b^{2m})$。对达到该阶的任意一族，把核展开至 $2m-1$ 阶。连续核若给出零算子就处处为零，所以这个有限和中的 $H_k$ 线性独立，在它们张成空间中取系数对算子范数是有界的。因此每个 $k<2m$ 的矩差为 $O(b^{2m-k})$。至多 $m$ 个原子的概率测度构成弱紧集，任一极限都匹配 $\mu$ 的前 $2m-1$ 阶矩。若节点不足 $m$ 个，其消去的首一节点多项式的平方在 $\mu$ 下有严格正的积分，产生矛盾。恰有 $m$ 个节点时，矩匹配使节点多项式与所有低于 $m$ 次的多项式正交。它的根与相应权重于是给出唯一的 $m$ 点 Gauss 规则。计算该首一多项式平方的积分可知，$2m$ 阶矩差趋于 $h_m(\mu)$。
+
+为证明常数下界，把误差核除以 $b^{2m}$，对有界的放缩系数取子列。最高系数为 $(-1)^m h_m(\mu)/(2m)!$，常数项因质量相同而为零。与时间反射后的算子取平均可消去奇项，且算子范数不增。为取等，在 Gauss 规则附近变动节点与权重。零到 $2m-1$ 阶矩的雅可比可逆。因为权重严格正，若有低于 $2m$ 次的多项式消去所有列，则由 Hermite 插值条件而在 $m$ 个互异节点上均有重零。固定质量后可独立改变其余各矩。以 $b^{2m-2j}$ 阶改变第 $2j$ 阶矩，便能在极限中指定所有低阶偶项。节点仍在区间内部，权重保持正，矩的对称性使这一近似测度保持对称。有限维范数等价也保证极小值存在且严格正。
+
+[一、二节点的常数与实际零点限制](appendix-a-prime-weights-at-critical-bandwidth.md#ou-appa-positive-phase-compression-details)若指定有限组读数并要求精确匹配，可用实际零点对的[五相位与二阶矩配重](appendix-a-prime-weights-at-critical-bandwidth.md#ou-five-phase-exact-zero-pair-compression)。
 
 
 ### 几份储存信号能辨认同一个隐藏相位？ {#ou-five-prime-station-registers}

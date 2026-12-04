@@ -106,6 +106,10 @@ $$
 
 [素数频率与时钟筛选中的主结论](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
 
+## 固定纬度上的四个高斯读数 {#ou-four-gaussian-latitude-inverse}
+
+在固定纬度上，已知热尺度 $s$ 充分小时，取共同截止 $T\ge4/s$，并将漂移和背景限制在给定范围内。此时四道高斯谱读数将带符号坐标的误差控制在与读数误差同阶。横向坐标互为反射的两个端点在漂移与背景相同时给出相同的理想读数。[四道热读数的稳定性估计](appendix-f-finite-cap-heat-traces.md#ou-heat-four-gaussian-latitude)
+
 ## 怎样从九圈后的点击奇偶性读出素数幂？ {#ou-waist-odd-count-single-cutoff}
 
 在九圈三槽模型中，点击总数的奇偶保有整条记录的总变差距离。在同一截止高度以空窗标定后，可以从奇数计数的总体概率差估计素数幂权重。[奇偶读数、窗口与截断误差](appendix-g-two-route-arrival-and-proper-time.md#ou-nine-lap-prime-power-contrast)
@@ -128,9 +132,9 @@ $$
 
 `ARGUED` 均匀相位给 $g=0$、$J_0=4/\pi^2$。将实测的 $s$ 代入 $W=[s+(1-s)J_0]G-sH$，均匀参考在全部复用概率下均给零。五站上 $W=c(1-s)[(1-s)gJ_0+s(g+J_0-J)]$。`CERT` 用所引区间包围对两个独立站点求正权和，括号内两个系数分别约为 $0.02502656$ 与 $0.02632536$，均为正。`ARGUED` 因此恰在 $c>0,\ s<1$ 时，这三个总体均值能排除任何复用参数的均匀参考。若 $c=0$，两门位独立公平；若 $s=1$，条件门位分布与同一站点的选择无关。两种边界上，完整的两份带标签信道均相同。[配对干涉、连续参考与五站双重求和](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7332465176)
 
-### 隐去延迟位置后需要几份信号？ {#ou-waist-erased-delay-copies}
+## 隐去延迟位置后需要几份信号？ {#ou-waist-erased-delay-copies}
 
-`MODEL / ARGUED` 五站参考中，首个非零相位矩决定需要几份信号。若四个模各有独立的未知相位，则要看相干项能否沿有向环回到原模。取[两条等钟速腰面路线](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)，将首处分岔的符号编码为[占据计数算例](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count)的同一个四模态 $G_\sigma$。角频率为 $(-\alpha,\alpha,\beta,-\beta)$，取首两枚正纵标及其共轭对。给定谱时刻，各份信号独立制备并演化。全组共用一次均匀的对内置换及一组对角重相位。给定置换和谱时刻表，各模相位仍相互独立且在圆周上均匀。两路采用同一谱时刻表分布，整张时刻表独立于安装置换。保留端口身份和联合态，直到作相干 Born 测量。 [@thm-ou-ch03-imported-rh] · [@ex-ou-first-two-ordinates-prime-certificate]
+`MODEL / ARGUED` 在这个四模实验中，全组信号共用一次安装和四个相互独立的均匀模相位。沿有向环回到原模的相干项可以保留下来。取[两条等钟速腰面路线](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)，将首处分岔的符号编码为[占据计数算例](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count)的同一个四模态 $G_\sigma$。角频率为 $(-\alpha,\alpha,\beta,-\beta)$，取首两枚正纵标及其共轭对。给定谱时刻，各份信号独立制备并演化。全组共用一次均匀的对内置换及一组对角重相位。给定置换和谱时刻表，各模相位仍相互独立且在圆周上均匀。两路采用同一谱时刻表分布，整张时刻表独立于安装置换。保留端口身份和联合态，直到作相干 Born 测量。 [@thm-ou-ch03-imported-rh] · [@ex-ou-first-two-ordinates-prime-certificate]
 
 共同重相位只留下行字与列字中各模出现次数相同的矩阵元。沿方环选定一个方向，令第 $j$ 条边的正反次数为 $p_j,q_j$，对角槽数为 $\ell$。每个顶点进出平衡，故四条边的 $p_j-q_j$ 同为整数 $k$。标记边的总次数与 $k$ 同奇偶，只有奇数 $k$ 能区分路线。槽数满足 $n=4|k|+2\sum_j\min(p_j,q_j)+\ell$。所以三份及以下全态相同。四、五份的带符号项恰走有向方环一圈，另有零个或一个对角槽。四种安装的环频差多重集都是 $\{-S,-D,D,S\}$，其中 $S=\alpha+\beta$、$D=\beta-\alpha$。时刻可交换时，频差的排列给出同一平均相位，两种保向与两种反向安装的路线差抵消，故五份及以下仍全态相同。
 
@@ -143,6 +147,10 @@ $$
 ## 同一批零点怎样支持三槽钟的反馈判路？ {#ou-adaptive-three-slot-prime-tails}
 
 直达和折行路线虽有相同的霍普夫端点，在给定误差范围内，比较标定的三槽时钟上下两个相邻间隙的尾概率，仍能判别路线。对所有可能查询的阈值同时控制误差，就可以重复使用同一批谱样本。[带反馈的阈值估计与样本数](appendix-g-two-route-arrival-and-proper-time.md#ou-three-slot-adaptive-clock-sampling)
+
+## 用一个固定交换设置分辨等时路线 {#ou-fixed-exchange-recurrent-lags}
+
+在给定的全谱三角窗和共用时延扰动范围内，选择回归时滞后，同一个交换分析器保留逾 $99\%$ 的连续锁相间隔。[回归时滞与读数界](appendix-g-two-route-arrival-and-proper-time.md#ou-recurrent-exchange-phase-estimate)
 
 ## 相位孔径下两次谱抽样的联合读数 {#ou-app-prime-fresnel-pairing}
 
@@ -461,18 +469,7 @@ $C>0$ 来自 $g$ 的严格凹性和 $g(0)=0$。在 $\kappa=DA/(2\pi C)$ 与 $2DA
 
 ## 小频带内的最优正权相位压缩 {#ou-appa-positive-phase-compression-details}
 
-**手工推导。** 令 $\mu$ 为 $[-1,1]$ 上具有无限支撑的偶概率测度。高位 Li–Cayley 零点尾部的极限频率分布给出一例。取 $b>0$，在 $L^2[-1/2,1/2]$ 上用积分核 $\int e^{\mathrm{i}b(x-y)u}\,d\mu(u)$ 定义 $K_{\mu,b}$。用 $K_{\nu,b}$ 近似它，其中 $\nu$ 是 $[-1,1]$ 上至多 $m$ 个节点的非负权概率测度，节点和权重均可随 $b$ 变化。记 $\mu$ 的首一 $m$ 次正交多项式范数平方为 $h_m(\mu)$，记核为 $(x-y)^k$ 的算子为 $H_k$。则
-
-$$
-\lim_{b\downarrow0}b^{-2m}\inf_\nu\|K_{\mu,b}-K_{\nu,b}\|_{\rm op}
-=\frac{h_m(\mu)}{(2m)!}
-\min_{c_1,\ldots,c_{m-1}\in\mathbb R}
-\left\|H_{2m}+\sum_{j=1}^{m-1}c_jH_{2j}\right\|_{\rm op}.
-$$
-
-$m$ 点 Gauss 规则匹配到 $2m-1$ 阶矩，所以误差为 $O(b^{2m})$。对达到该阶的任意一族，把核展开至 $2m-1$ 阶。连续核若给出零算子就处处为零，所以这个有限和中的 $H_k$ 线性独立，在它们张成空间中取系数对算子范数是有界的。因此每个 $k<2m$ 的矩差为 $O(b^{2m-k})$。至多 $m$ 个原子的概率测度构成弱紧集，任一极限都匹配 $\mu$ 的前 $2m-1$ 阶矩。若节点不足 $m$ 个，其消去的首一节点多项式的平方在 $\mu$ 下有严格正的积分，产生矛盾。恰有 $m$ 个节点时，矩匹配使节点多项式与所有低于 $m$ 次的多项式正交。它的根与相应权重于是给出唯一的 $m$ 点 Gauss 规则。计算该首一多项式平方的积分可知，$2m$ 阶矩差趋于 $h_m(\mu)$。
-
-为证明常数下界，把误差核除以 $b^{2m}$，对有界的放缩系数取子列。最高系数为 $(-1)^m h_m(\mu)/(2m)!$，常数项因质量相同而为零。与时间反射后的算子取平均可消去奇项，且算子范数不增。为取等，在 Gauss 规则附近变动节点与权重。零到 $2m-1$ 阶矩的雅可比可逆。因为权重严格正，若有低于 $2m$ 次的多项式消去所有列，则由 Hermite 插值条件而在 $m$ 个互异节点上均有重零。固定质量后可独立改变其余各矩。以 $b^{2m-2j}$ 阶改变第 $2j$ 阶矩，便能在极限中指定所有低阶偶项。节点仍在区间内部，权重保持正，矩的对称性使这一近似测度保持对称。有限维范数等价也保证极小值存在且严格正。
+小带宽的[一般首项公式与证明](appendix-a-transfer-spectrum.md#ou-appa-li-cayley-positive-compression)把逼近误差的首项常数写成正交多项式的平方范数除以 $(2m)!$，再乘以有限维算子的最小范数。先看一、两个节点时的明式，再要求节点必须取自实际零点。
 
 当 $m=1$ 时，锐常数为 $h_1(\mu)(1/24+1/(8\sqrt5))$。在常数及二次归一 Legendre 多项式组成的偶块中，$H_2$ 的对角条目为 $1/6,0$，非对角项为 $1/\sqrt{180}$。奇块特征值为 $-1/6$。当 $m\ge2$ 时，移动节点可严格减小固定 Gauss 规则的领先常数。$H_{2m}$ 的核在对角线之外为正，取绝对值的二次型不等式给出简单的最大正特征值，正的特征函数，且其模严格超过其余特征值。沿 $-H_{2m-2}$ 微扰，这个最大特征值的一阶导数严格为负。
 
@@ -972,6 +969,8 @@ $$
 若每个可见度读数的绝对误差不超过 $\eta$，高度归一化的测量误差至多为 $4\eta N(X)/(XA^2)$。取 $A=1/\log X$，$N(X)=O(X\log X)$ 给出充分条件 $\eta=o((\log X)^{-3})$。
 
 `CERT` 将高度取为 284、$A=1/4$，以 128 位球算术求首 129 个正零点，验证第 128 和 129 个纵标夹住 284。对前 128 个纵标逐一代入 $Q_\gamma$、求和除以 284，在 $m=2,4,6$ 时分别得到 $-0.01186,-0.02936,-0.06213$（保留五位小数）。这一高度上，含素因子 2 与 3 的 $m=6$ 给出的绝对读数最大，提供了有限高度幅值排序与素数幂极限判据分离的实例。
+
+<a id="ou-four-click-calibration-thresholds"></a> 四次点击只报总数时，固定每个带标签的三点击边缘律仍允许改变四阶奇偶项。共同和各自拟合的标定给出不同的首次重合阈值。[两种标定下的计数律](appendix-a-waist-design-corrections.md#ou-four-click-population-and-calibration)
 
 <a id="mirror-arc-four-route-fourth-order-prime-harmonic"></a>
 

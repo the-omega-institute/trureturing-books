@@ -106,6 +106,10 @@ The biases reverse order by size between $H=512$ and $1024$.
 
 [Main result in Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
 
+## Four Gaussian readings at a fixed latitude {#ou-four-gaussian-latitude-inverse}
+
+On the fixed latitude, take a sufficiently small known heat scale $s$, a common cutoff $T\ge4/s$ and the specified drift and background bounds. The four Gaussian spectral readings then control the signed coordinate to within a constant times the reading error. Endpoints related by reflection in the transverse coordinate give the same ideal readings at matched drift and background. [Stability estimate for the four heat readings](appendix-f-finite-cap-heat-traces.md#ou-heat-four-gaussian-latitude)
+
 ## Reading prime powers from click parity after nine laps {#ou-waist-odd-count-single-cutoff}
 
 In the nine-lap, three-slot model, the parity of the click count retains the total variation distance of the full record. An empty window at the same height cutoff calibrates the population odd-count gaps for estimating prime-power weights. [Parity readout, window and cutoff error](appendix-g-two-route-arrival-and-proper-time.md#ou-nine-lap-prime-power-contrast)
@@ -128,9 +132,9 @@ In the nine-lap, three-slot model, the parity of the click count retains the tot
 
 `ARGUED` Uniform phases give $g=0$ and $J_0=4/\pi^2$. Substitute the measured $s$ into $W=[s+(1-s)J_0]G-sH$. The uniform reference gives zero for every pair of reuse probabilities. At the five stations $W=c(1-s)[(1-s)gJ_0+s(g+J_0-J)]$. `CERT` Summing over two independent station draws with the cited interval enclosures gives approximately $0.02502656$ and $0.02632536$ for the two coefficients in brackets. Both are positive. `ARGUED` The three population means exclude every uniform-reference reuse model precisely when $c>0,\ s<1$. At $c=0$ the flags are independent and fair. At $s=1$ their conditional distribution is independent of the chosen common station. The full two-signal channels with flags coincide at either boundary. [Paired interference, the continuous reference and the five-station double sum](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7332465176)
 
-### How many copies are needed once the delayed slot is hidden? {#ou-waist-erased-delay-copies}
+## How many copies are needed once the delayed slot is hidden? {#ou-waist-erased-delay-copies}
 
-`MODEL / ARGUED` For the five-station reference, the first nonzero phase moment determines how many copies are needed. With four independent unknown mode phases, a coherence can survive by following a directed cycle back to its starting mode. Use the [equal-clock waist routes](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics) and encode the first fork's outgoing sign in the four-mode state $G_\sigma$ of the [occupation-count example](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count). The angular frequencies $(-\alpha,\alpha,\beta,-\beta)$ come from the first two positive ordinates and their conjugates. Conditional on the spectral times, prepare and evolve the copies independently. Apply one uniform within-port permutation and one diagonal rephasing to the entire block. Conditional on the permutation and the spectral schedule, the phases are independent and uniform on the circle across modes. Both routes use the same law for the entire spectral schedule, drawn independently of the mounting permutation. Retain port identities and store the joint state coherently for a Born measurement. [@thm-ou-ch03-imported-rh] · [@ex-ou-first-two-ordinates-prime-certificate]
+`MODEL / ARGUED` The four-mode experiment uses one mounting and four independent uniform mode phases shared by all copies. A coherence can survive by following a directed cycle back to its starting mode. Use the [equal-clock waist routes](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics) and encode the first fork's outgoing sign in the four-mode state $G_\sigma$ of the [occupation-count example](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count). The angular frequencies $(-\alpha,\alpha,\beta,-\beta)$ come from the first two positive ordinates and their conjugates. Conditional on the spectral times, prepare and evolve the copies independently. Apply one uniform within-port permutation and one diagonal rephasing to the entire block. Conditional on the permutation and the spectral schedule, the phases are independent and uniform on the circle across modes. Both routes use the same law for the entire spectral schedule, drawn independently of the mounting permutation. Retain port identities and store the joint state coherently for a Born measurement. [@thm-ou-ch03-imported-rh] · [@ex-ou-first-two-ordinates-prime-certificate]
 
 The shared rephasing keeps entries whose row and column words have the same mode counts. Fix an orientation of the square. Let $p_j,q_j$ count traversals of edge $j$ in the two directions and let $\ell$ count diagonal slots. Balance at each vertex makes $p_j-q_j$ the same integer $k$ on every edge. The total number of marked factors has the parity of $k$, so only odd $k$ can distinguish the routes. The number of slots is $n=4|k|+2\sum_j\min(p_j,q_j)+\ell$. The full states therefore agree through three copies. A signed term at four or five copies consists of one oriented square and at most one diagonal slot. Its cycle frequencies have multiset $\{-S,-D,D,S\}$ in every mounting, where $S=\alpha+\beta$ and $D=\beta-\alpha$. Exchangeable times give the same averaged phase for every ordering. The two orientation-preserving mountings cancel the two orientation-reversing ones, so the full states agree through five copies.
 
@@ -143,6 +147,10 @@ At six copies the slot count allows one square with two diagonal slots, which st
 ## How can one pool of zeros support feedback on a three-slot clock? {#ou-adaptive-three-slot-prime-tails}
 
 The direct and broken routes give the same Hopf endpoint. Within the stated error budget, comparing the tail probabilities of the lower and upper gaps in the calibrated three-slot clock identifies the route. Bounding every possible threshold query at once allows the feedback test to reuse the same spectral sample. [Adaptive thresholds and sample counts](appendix-g-two-route-arrival-and-proper-time.md#ou-three-slot-adaptive-clock-sampling)
+
+## One fixed exchange setting for equal-time routes {#ou-fixed-exchange-recurrent-lags}
+
+For the specified full-spectrum tent window and common lag offsets, recurrent lags allow a fixed exchange analyzer to retain over $99\%$ of the continuously locked gap. [Recurrence and readout bounds](appendix-g-two-route-arrival-and-proper-time.md#ou-recurrent-exchange-phase-estimate)
 
 ## Reading two spectral draws through a phase aperture {#ou-app-prime-fresnel-pairing}
 
@@ -461,18 +469,7 @@ Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. A
 
 ## Optimal positive phase compression at small bandwidth {#ou-appa-positive-phase-compression-details}
 
-**Hand derivation.** Let $\mu$ be an even probability measure with infinite support in $[-1,1]$. The limiting frequency distribution of a high Li–Cayley zero tail gives one example. For $b>0$ use the operator $K_{\mu,b}$ on $L^2[-1/2,1/2]$ with kernel $\int e^{\mathrm{i}b(x-y)u}\,d\mu(u)$. Approximate it by $K_{\nu,b}$, where $\nu$ is a probability measure on at most $m$ nodes in $[-1,1]$ with nonnegative weights. The nodes and weights may depend on $b$. Write $h_m(\mu)$ for the squared norm of the monic degree-$m$ orthogonal polynomial and $H_k$ for the operator with kernel $(x-y)^k$. Then
-
-$$
-\lim_{b\downarrow0}b^{-2m}\inf_\nu\|K_{\mu,b}-K_{\nu,b}\|_{\rm op}
-=\frac{h_m(\mu)}{(2m)!}
-\min_{c_1,\ldots,c_{m-1}\in\mathbb R}
-\left\|H_{2m}+\sum_{j=1}^{m-1}c_jH_{2j}\right\|_{\rm op}.
-$$
-
-An $m$-point Gaussian rule matches moments up to degree $2m-1$, so its error is $O(b^{2m})$. For any family with that order of error, expand the kernel through degree $2m-1$. The operators $H_k$ in this finite sum are linearly independent because a zero continuous kernel vanishes everywhere. Coefficient extraction on their span is bounded in the operator norm. It follows that the moment differences of degree $k<2m$ are $O(b^{2m-k})$. The probability measures with at most $m$ atoms form a weakly compact set, and any limit matches the first $2m-1$ moments of $\mu$. Fewer than $m$ nodes would contradict the strictly positive $\mu$ integral of the squared monic node polynomial. With $m$ nodes, the node polynomial is orthogonal to all polynomials of degree below $m$ by moment matching. Its roots and the weights therefore give the unique $m$-point Gaussian rule. The degree-$2m$ moment difference tends to $h_m(\mu)$, by evaluating the square of this monic polynomial.
-
-For a lower bound on the constant, divide the error kernel by $b^{2m}$ and take a subsequence of the bounded rescaled coefficients. The highest coefficient is $(-1)^m h_m(\mu)/(2m)!$ and the constant term is zero because both measures have mass one. Averaging with the reflection of the time coordinate removes the odd coefficients and cannot increase the operator norm. For attainment, vary the nodes and weights near the Gaussian rule. The Jacobian of the moments of degrees $0,\ldots,2m-1$ is invertible. A polynomial of degree below $2m$ annihilating its columns would have double zeros at all $m$ distinct nodes, by positivity of the weights and Hermite interpolation. Fixing the mass therefore allows independent changes in the other moments. Changes of size $b^{2m-2j}$ realize any prescribed lower even coefficients in the limit. The nodes stay internal, the weights stay positive, and symmetry of the moments gives a symmetric fitted measure. The minimum is attained and positive by finite-dimensional norm equivalence.
+The [general leading-term formula](appendix-a-transfer-spectrum.md#ou-appa-li-cayley-positive-compression) expresses the leading constant as the squared norm of the monic orthogonal polynomial divided by $(2m)!$, times a minimum operator norm. The one- and two-node cases give explicit constants. Restricting the nodes to actual zeros requires a further approximation.
 
 For $m=1$, the sharp constant is $h_1(\mu)(1/24+1/(8\sqrt5))$. In the even block of $H_2$, the matrix on the constant and the degree-two normalized Legendre polynomial has diagonal entries $1/6,0$ and off-diagonal entry $1/\sqrt{180}$. The odd eigenvalue is $-1/6$. For $m\ge2$, moving the nodes strictly improves the fixed Gaussian rule's leading constant. The kernel of $H_{2m}$ is positive away from the diagonal. Its largest positive eigenvalue is simple, with a positive eigenfunction, and strictly dominates the other eigenvalues in modulus. This follows by applying the absolute-value inequality to its quadratic form, with equality only at functions of constant sign. Differentiating the largest eigenvalue along $-H_{2m-2}$ gives a strictly negative derivative.
 
@@ -972,6 +969,8 @@ Since $N(X)=O(X\log X)$, using $A=1/\log X$ gives the fixed-$m$ limit with a fin
 If each visibility has absolute error at most $\eta$, the height-normalized measurement error is at most $4\eta N(X)/(XA^2)$. For $A=1/\log X$, the bound $N(X)=O(X\log X)$ gives the sufficient condition $\eta=o((\log X)^{-3})$.
 
 `CERT` For height 284 and $A=1/4$, evaluate the first 129 positive zeros with 128-bit ball arithmetic and check that ordinates 128 and 129 bracket 284. Summing $Q_\gamma$ over the first 128 ordinates and dividing by 284 gives $-0.01186,-0.02936,-0.06213$ for $m=2,4,6$ respectively, rounded to five decimal places. At this height the two-prime integer $m=6$ gives the largest magnitude of the three, an explicit distinction between finite-height amplitude ranking and the prime-power limit criterion.
+
+<a id="ou-four-click-calibration-thresholds"></a> When only the total of four clicks is reported, fixing every labelled three-click marginal still allows a fourth-order parity term to vary. Common and separately fitted calibrations give different thresholds for coincidence. [Count laws under the two calibrations](appendix-a-waist-design-corrections.md#ou-four-click-population-and-calibration)
 
 <a id="mirror-arc-four-route-fourth-order-prime-harmonic"></a>
 

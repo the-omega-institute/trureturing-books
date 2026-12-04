@@ -292,3 +292,50 @@ $$
 \end{aligned}
 $$
 The real part tests the centered count in the whole interval. The imaginary part compares the two half-interval counts and cancels the continuous linear background. The even azimuth sector uses the real part at fourth-power centers. The odd sector uses the indicated cosine and sine combination of both counts.
+
+### Removing the entire prime-divisor contribution {#ou-native-prime-normalizer-prime-divisor-reduction}
+
+In either one-sided reciprocal-phase representation above, restrict the divisor sum to prime $d$. Uniformly for retained centers $T^2/L^4\le x\le T^C$, this entire contribution is $O(T^{-1/3}L^4)$ before pairing with the coefficients $a_m$. Deleting the narrow rational neighborhoods still leaves a power saving. Hence the signed fixed-slope estimate reduces to squarefree composite divisors.
+
+Apply the same Poisson identity in reverse to the prime-divisor terms. The Gevrey tails permit restoring the omitted divisors and harmonics, and the zero harmonic is negligible. The resulting coefficient, up to a superpolynomially small error, is
+$$
+ \frac{T}{2\pi N(T)\sqrt{x}}\sum_n K((n-x)/H)\log\operatorname{rad}(n),
+ \qquad H=x/T.
+$$
+Here $\log\operatorname{rad}(n)=\sum_{p\mid n}\log p$ and
+$\log n-\log\operatorname{rad}(n)=\sum_{p^j\mid n,,j\ge2}\log p$ exactly. The test with $\log n$ is itself superpolynomially small. Expand $\log x+\log(1+v/T)$ to a sufficiently high fixed order on the compact window $|v|\le A$. The remainder is negligible since $A/T$ is at most a fixed negative power of $T$ and the absolute integer-window sum of $|K|$ is $O(H\log(2+A))$. For each monomial $v^jK(v)$ apply Poisson summation over all integers. Its Fourier transform is a fixed derivative of $2\pi w(-r)$, and the samples at $r=0$ and $r=2\pi H\ell$ for $\ell\ne0$ are in the Gevrey tails.
+
+For the prime-power remainder, powers $d=p^j\le Y$ are negligible by Poisson on $d\mathbb Z$. Put $D=x/T^{2/3}$. For $Y<d\le D$ the scaled spacing $d/H$ is bounded below, so the absolute $K$ sum on each progression is $O(\log(2+A))$. The total log weight of the powers is $O(\sqrt{D}L^2)$, giving $O(T^{-1/3}L\log(2+A))$ after normalization.
+
+If $d>D$, then $n=d\ell$ in the packet implies $\ell\le2T^{2/3}$. For each $\ell$ and each unit bin of the additive coordinate, count the integer bases of the possible powers in the $d$ interval of relative width $O(1/T)$. This gives $O(L+\sqrt{x/\ell}/T)$ powers per bin, each of log weight $O(L)$. The harmonic envelope of $K$, followed by summation over $\ell$, gives the normalized bound
+$$
+ O\big(\log(2+A)[T^{2/3}L/\sqrt{x}+T^{-2/3}]\big)=O(T^{-1/3}L^4).
+$$
+Thus the prime-divisor contribution is negligible after multiplying by the $O(\log L)$ coefficient sum. The narrow neighborhoods have the previous absolute bound. Every nonsquarefree divisor has zero Möbius weight.
+
+### Removing divisors supported on the smallest primes {#ou-native-prime-normalizer-small-prime-support}
+
+Fix $0<c<e^{-2}$ and set $z=cL^2$. All terms with greatest prime factor of $d$ at most $z$ have total absolute mass $O(\exp(-c_1 L/\log L))$ at each retained center, for some $c_1>0$. To see this, remove reciprocal arguments $2\pi kH/d>2$ by the Gevrey tail. The remaining $O(d/H)$ harmonics give absolute normalized mass $O(x^{-1/2})$ per divisor. For $\sigma=1/2-1/(2\log L)$ the count of squarefree divisors supported on primes at most $z$ is at most $X^\sigma\prod_{p\le z}(1+p^{-\sigma})$.
+
+Since $\log x\ge2L-4\log L$ and $X/x=1+O(A/T)$, the quotient $X^\sigma/\sqrt{x}$ is at most $\exp(-(1+o(1))L/\log L)$. Partial summation with the prime number theorem gives $\sum_{p\le z}p^{-\sigma}=(1+o(1))z^{1-\sigma}/[(1-\sigma)\log z]=(e\sqrt c+o(1))L/\log L$. This bounds the logarithm of the Euler product, and $e\sqrt c<1$ leaves a strict saving. The estimate survives the narrow rational exclusion because it uses absolute values. The squarefree composite remainder may therefore be restricted to divisors with largest prime factor exceeding $cL^2$.
+
+### A signed bilinear sum with small cofactors {#ou-native-prime-normalizer-small-cofactor}
+
+Let $M=\lfloor\min(x^{1/4},T)/L^{18}\rfloor$ and $Z=X/(M+1)$ at a retained center. With the same cutoffs and height weight,
+$$
+ S_x=-\frac{\sqrt{x}}{N(T)}\sum_{m\le M}\frac{\mu(m)}m
+   \sum_{\substack{p\ \mathrm{prime},\ p\le Z\\Y<mp\le X}}
+       \frac{\log p}{p}\sum_{k\le B_*} e^{2\pi i kx/(mp)}w(2\pi kH/(mp))
+   +O(L^{-3}).
+$$
+To prove this, split $\log d$ by its prime factors. For each $p\mid n$, the coefficient $-\sum_{d\mid n,\,p\mid d}\mu(d)$ is one if $n$ is a power of $p$ and zero otherwise. Thus the part of $\log d$ supplied by $p\le Z$ becomes a sum over proper prime powers after reversing Poisson, since $Z<x-AH$. Its normalized contribution is power-small by the same unit-bin count. In the part with $p>Z$, write $d=mp$. Then $m\le M$, $p>m$, and $-\mu(mp)=\mu(m)$. Completing the inner prime sum at each $m$ and subtracting the added terms gives the displayed sign.
+
+For the completion estimate apply the prime-divisor proof at $y=x/m$ with $J=ML^{10}$ and a proper-power split at $y/J$. Its normalized error is
+$$
+ O\big(J^{-1/2} L\log(2+A)+\log(2+A)(JL/\sqrt y+\sqrt J/T)\big).
+$$
+Indeed the high-power multiples number at most $2J$ and their unit-bin count is as above. The rescaled lower divisor cutoff is below the split since $J\le T/L^8$. Multiplying by $m^{-1/2}$ and summing gives respectively $O(L^{-3})$, $O(JML^2/\sqrt{x})$ and $O(\sqrt{JM}L/T)$, which are $O(L^{-3})$ in total. Throughout the completion $Y/M^2$ grows at least as $L^{34}$, so $p>m$ and the product $mp$ determines the pair. The narrow rational neighborhoods therefore have their earlier absolute saving. This equivalence retains the original coefficients $a_m$. The resulting bilinear sum still needs a signed cancellation estimate.
+
+### Discarding exceptionally many prime factors {#ou-native-prime-normalizer-large-factor-count}
+
+For fixed $0<\varepsilon<1/2$, put $J=\lceil(1/2+\varepsilon)\log X/\log\log X\rceil$. Integers up to $X$ with at least $J$ distinct prime factors number at most $X( e\sum_{p\le X}p^{-1}/J)^J$, by counting distinct $J$-prime subsets and their multiples. Mertens' estimate makes this $X^{1/2-\varepsilon+o(1)}$. The absolute normalized bound $O(x^{-1/2})$ per divisor then gives $O(x^{-\varepsilon/2})$ for this entire part, even with the large-prime and rational-arc restrictions. The cutoff is on the number of prime factors of the divisor $d$.

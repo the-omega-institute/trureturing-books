@@ -336,6 +336,50 @@ $$
 
 `NUM` 令 $C=5/2+\alpha_1-\beta_1$。在固定的 $\delta$ 下，只将圈距小于 $C$ 的两相位连边。两个曝光配对中，只要有一种使两个三元图都满足 Hall 完全匹配条件，该候选对的距离就小于 $C$，反之亦然。把未加偏移的相位差 $x$ 约化为两份 $[0,1)$ 读数之差。边状态只会在 $x+m\delta=k\pm C$ 变化，其中 $m\in\{-1,0,1\}$ 且 $-2\le k\le2$。对随 $\delta$ 变化的边，用有理区间将 46 个分界点排序，计入 0 和 1。对 64 对奇偶相反的候选，逐一检查每个分界点和 45 个相邻开区间的中点，得到 $D(\delta)<C$ 恰发生在闭最优区间 $[C+1/2,\beta_2-2\alpha_1-3/2]$ 之外。区间内，首个纵标上的 $110$ 与 $001$ 可交叉配对两次曝光。将 $110$ 的端口依次按 $6,10,15$ 读取，第一次与 $001$ 第二次曝光的 $15,6,10$ 配对，第二次与其第一次曝光的 $10,15,6$ 配对。两组最大圈距均为 $C$，相应中点给出锐界处的共报。偏移 $5/6$ 圈落在此区间，达到最优半宽 $C/2\approx0.100840866$ 圈。偏移 $1/3$ 圈时半宽为 $(\beta_2-6)/2\approx0.065690274$ 圈，低于只读一次的 $(\beta_2-\alpha_1-\beta_1)/2\approx0.092253301$ 圈。偏移半圈时，$000$ 与 $001$ 的两次曝光恰好互换，因而在零误差下共报。[两层配对、有理区间与共报构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7374654310)
 
+### 逆平方高度律下的曝光标定 {#ou-inverse-square-exposure-calibration}
+
+第十二章的单位尺度 $\xi$ 逆平方参考律在每个不同的正零点纵坐标 $\gamma$ 处取质量 $m_\gamma/(S_2\gamma^2)$，其中 $m_\gamma$ 为解析重数，$S_2=\sum_{\gamma>0}m_\gamma/\gamma^2$。经典 RH 的冻结定理给出临界线上的零点，正纵坐标证书给出 $\gamma>14$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [第十二章参考律及归一化](ch12-shared-arithmetic-clock.md#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening) · [正零点纵坐标证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+**三档曝光标定（模型算例）。** 令 $x=\gamma^2$，从这套完整参考律抽样。设曝光量 $E\in[1,6]$，在三档 $z=a,b,c$（依次为 $25/4,49/4,81/4$）分别测量点击均值 $p_z$。给定 $x$ 时，点击概率为 $q(x)+\eta Ez/(x+Ez)\in[0,1]$。偏移 $q(x)$ 可随 $x$ 变动，但三档共用同一函数和抽样律。增益 $\eta>0$ 在所有高度和档位上固定。每档只保留点击总数和试验总数。
+
+相邻两档相减时，平均偏移消失。令 $\Delta_{uv}=(p_v-p_u)/(v-u)$，$A_J(E)=\sum_\gamma m_\gamma/\prod_{z\in J}(\gamma^2+Ez)$，则 $\Delta_{ab}=\eta E A_{\{a,b\}}/S_2$，$\Delta_{bc}=\eta E A_{\{b,c\}}/S_2$。两条斜率的比值再消去增益，得到
+
+$$
+D(E)=1-\frac{\Delta_{bc}}{\Delta_{ab}}
+     =(c-a)E\frac{A_{\{a,b,c\}}(E)}{A_{\{a,b\}}(E)}.
+$$
+
+由于 $\gamma^2\ge196$，三因子和的对数导数 $d\log A_{\{a,b,c\}}/d\log E$ 至少为 $-\sum_{z\in\{a,b,c\}}zE/(196+zE)$，分母的对数导数非正。于是 $d\log D/d\log E\ge600194/3261995$，三档总体均值在这段区间内唯一确定 $E$。在 $E=1$，配对 $\xi$ 乘积给出的预解式在参数 $25/4,49/4,81/4$ 的值对应实轴上的 $\xi'/\xi$ 在 $3,4,5$ 的值。用级数余项界核得 $0.04906233<D(1)<0.04906235$。作为两档比较，取合成平方高度 $196,289,400$，重数为 $1,2,1$，仍按质量与 $m/x$ 成正比的概率律抽样。曝光量 $2$ 和 $4$ 可通过分别拟合增益和常数偏移使前两档均值完全相同。以曝光量 $2$ 下的增益和偏移均为 $1/4$ 作基准，第三档均值相差 $0.0009$ 至 $0.001$。[三档标定推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320808786)
+
+**球腰上的双指令标定（模型算例）。** 取经典 RH 为输入 [@thm-ou-ch03-imported-rh]，沿用上面的全谱逆平方律。给定平方高度 $x=\gamma^2$，曝光量为 $H$ 的路线在指令 $z$ 下以概率 $q_H(x)+g_H(x)z\lambda H/(x+z\lambda H)$ 点击。独立参考臂的曝光量 $P$ 已标定。每次制备中，两臂共用同一谱律和未知尺度 $\lambda\in[1/2,2]$。每臂 $i$ 的剖面在各指令间固定，并且逐点满足 $1/4\le g_i\le3/4$、$0\le q_i\le1-g_i$ 及 $|g_H/g_P-1|\le\eta$。观察者保留两臂各两道带标签均值、带符号端点与用时记录。
+
+在诱导体度规的圆球腰上取 $\beta=\arctan(1/10)$、$\chi=2\arctan((1+\sqrt2)/10)$、$\alpha=\beta+\chi/2$。沿大圆分别走 $(\alpha,\alpha)$ 和 $(\beta,\chi,\beta)$，各直角转向取同一手性。两路等长，固定起点的旋转可对齐终点。在超静态度规下同时出发，并以同一恒定亚光速行进，两路的坐标时间与固有时间分别相同。将终点向量投影到起点切平面并归一化，所得单位向量就是直达短弧在起点的切向量。以它为共同指针，沿两条路线分别平行输运。在终点的角向切平面内，取输运后的指针垂直于直达短弧的分量，记其平方为 $h$。按给定标定 $H=16(1+64h)$，一次、两次转向的曝光量分别为 $E\approx19.40611147$、$G\approx18.36096121$。[诱导体度规](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+
+取 $\eta=(E-G)/(E+G)-10^{-4}$，选指令 $0,0.0096$，参考曝光量取 $P=2EG/(E+G)\approx18.86907481$。先在每臂内对均值作差，再用路线臂的增量减去参考臂的增量。与指令无关的偏置随之消去。各谱原子的贡献同号，仅首个原子给出的绝对值就超过 $8\times10^{-10}$。一次转向的对比量为正，两次转向的为负。故四道原始均值各有至多 $2\times10^{-10}$ 的误差时，符号仍保持。
+
+在这一漂移额度下，$[0,1]$ 内任意双指令设计都有一对可行报告，其逐坐标中点到两份报告的最大范数距离均小于 $3.1\times10^{-8}$。若两道指令都在 $[1/2,1]$，漂移额度取 $2.62\%$，对任何已标定的 $P>0$ 都存在完全相同的报告。在尺度 $\lambda=2$ 下，取常数路线增益使两条路线的增量相等，再取常数偏置使两条路线各自的一对均值以 $1/4$ 为中心。配上相同的参考均值即得到同一记录，而两路的角向溢出读数仍有差别。[双指令误差界与可复算推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324898444)
+
+### 四次点击合计与标定阈值 {#ou-four-click-population-and-calibration}
+
+**只保留四次点击的总数（`MODEL / ARGUED`）。** [等长有理腰路](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)在静态乘积时空中以同一恒速同步行进，以二转路注册终点标架。取一转路的相对转角 $J$ 使指针弦距平方为 $1764/48841$，故 $h=\sin^2(J/2)=441/48841$。由 [@thm-ou-ch03-imported-rh]，取 $0<\gamma\le32\log2$ 的正纵坐标，按重数和 $e^{-\gamma^2/32}$ 归一化。窗内恰有两个单零点，概率记为 $p,q$。[首两枚纵标](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [高度 $23$ 内的计数](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+共用制备令 $G_1=G_2$，重抽制备独立抽取 $G_1,G_2$。整组四份探针共用纵标对。在两种安装中相对转动的轴坐标为 $(0,1,\pm1)/\sqrt2$，各用分析相移 $\alpha=0,\pi/2$。每份独立均匀抽取 $\theta\in\{0,2\pi/3,4\pi/3\}$，再以 $\cos(G_1\log4+\theta)$ 与 $\cos(G_2\log4+\theta+\alpha)$ 为均值独立抽取符号 $S,T$。令 $u=(1,S,T)/\sqrt3$，将 $Pu$ 投影到记忆线 $\operatorname{span}(u)$ 的正交补，点击概率为 $1-(u\cdot Pu)^2$。理想点击在给定纵标对后独立，只保留总数 $K$。
+
+设 $X=(G_2-G_1)\log4$、$U=\cos4X$、$b=8h/3-20h^2/9$、$a=(2h/3)(1-4h/3)$、$A=a^4$。四档率为 $b\pm a\cos X,b\pm a\sin X$。以 $t=z-1$ 写计数生成函数
+
+$$
+\mathbb E(z^K\mid G_1,G_2)
+=(1+bt)^4-a^2(1+bt)^2t^2+\frac{A}{8}(1-U)t^4.
+$$
+
+相位项在计数律中为 $A(1-U)W$，其中 $W_k=(-1)^k\binom4k/8$ 的总变差范数（绝对值和的一半）为一，偶数概率正好增加 $A(1-U)$。
+
+要求给定纵标对时每组三次点击的带标签边缘律精确不变。若四位字 $x$ 的概率改变量为 $f(x)$，则翻转任一位必使 $f$ 换号，故 $f(x)=d(G_1,G_2)(-1)^{\sum x_i}/8$。条件总变差为 $|d(G_1,G_2)|$，计数律改变量为 $d(G_1,G_2)W$。共同标定另要求系数只依赖相位 $U$，即 $d(G_1,G_2)=d(U)$，并满足给定的 Lipschitz 界。预算 $|d|\le\epsilon\le A$ 可实现，因为 $0<h\le3/8$ 时每个理想四位字的概率至少为 $a^4$。
+
+令 $D=1-\cos(4(\gamma_2-\gamma_1)\log4)$。重抽时非零位差 $D$ 的概率为 $2pq$，理想总体计数距离为 $G=2pqAD$。若两制备共用同一函数 $d$，且其 Lipschitz 常数至多 $A$，最小总体距离为 $[G-2pq\min(2\epsilon,AD)]_+$。函数 $d(u)=\epsilon-\min(2\epsilon,A(1-u))$ 取到最大抵消量，必要时缩放即可精确配平。各自拟合时用反向常量偏移，锐距离为 $[G-2\epsilon]_+$。因此首次同读的两个条件预算分别为 $AD/2$ 与 $2pqAD/2$。
+
+`NUM` 两界分别位于 $(7.42621,7.42622)\times10^{-11}$ 与 $(7.67634,7.67635)\times10^{-14}$。预算 $10^{-12}$ 允许各自拟合后完全同读，共用校准仍保留理想距离的至少 $98.653\%$。二转路的相对输运为恒等，三次边缘校准迫使 $K=0$，一转路的均值仍为 $4b$，故和二转路的总变差至少为 $b$。保持低阶校准并不意味着保留完整的四次总体计数信息。参见[有序点击的滞后读数](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)及[计数推导与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329379458)。
+
 ### 一次最优的符号位，重复读出时还够用吗？ {#ou-waist-six-click-repeated-test}
 
 `MODEL` 仍用弦距平方为 $1764/48841$ 的等长腰面路线，将单转与双转的抵达指针登记在同一有向平面的 $\pm J/2$。由经典 RH [@thm-ou-ch03-imported-rh]，在 $(H,2H]$ 内按解析重数均匀抽取正纵坐标 $\gamma$。每臂取 $4(\log 2)\gamma\bmod 2\pi$，再加与本臂零点独立的偏移，偏移密度相对于圆周均匀测度正比于 $\lvert\sum_{\ell=0}^{M-1}e^{i\ell\eta}\rvert^4$，其中 $M=1+\lfloor\log H/(16\log 2)\rfloor$。所得相位 $(\Phi,\Psi)$ 可交换，短弧差 $d$ 至多为 $1/6$ 周，每个独立组同步的概率为 $\Pr(d=0)=1/3$。同步条件下的相位律距共同边缘律的总变差至多为 $\delta$。两路可分别选取满足这些限制的制备。

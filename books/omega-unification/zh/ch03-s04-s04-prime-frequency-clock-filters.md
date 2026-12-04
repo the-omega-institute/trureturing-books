@@ -42,7 +42,7 @@
 
 每台仪器若能在两次观测之间保持同一窗心偏差，就能把漂移和真实位移概率分开。将两处名义读点取为 $\log3\pm\sigma/2$。记 $q$ 为两侧活动端点的总概率，$r$ 为本机偏差除以 $\sigma$，$V(q,r)$ 为两处原始平均读数。对 $0\le q\le1$、$|r|\le1/8$ 及同范围内的另一组参数，两坐标最大差满足 $\|V(q,r)-V(q',r')\|_\infty\ge0.42|q-q'|+16|r-r'|$。两窗随 $q$ 增大都变暗，窗心右移时左窗变亮、右窗变暗。因此总有一侧的两项变化同号。对端点轴配准准确的上述实际路线，即使各自独立漂移，每个原始均值的闭误差小于 $0.00022627686$ 就足以分辨。[两窗的导数界与有限误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309724503)
 
-在已知同一高斯方差 $v>0$ 和带符号的读数坐标 $t$ 时，任一开区间上的精确完整读数唯一确定满足 $\int e^{|x|/2}\,d\mu(x)<\infty$ 的增量律（手工推导，`ARGUED`）。指数矩保证读数延拓为整函数。对读数差施加 $\partial_t^2-1/4$ 消去极点项后，傅里叶变换中的离散零点质量与连续伽马密度可由测度分解分开。伽马乘子在稠密开集上非零，特征函数连续，因此区间同读迫使两种律相同。这个等价条件适用于指定制备。把极小圆弧体上的一次与两次正交同它联系起来，还需要由共同联络和实际读钟规则给出各自的增量律。由带噪有限读数反演的稳定界仍待确定。[完整热迹的唯一性证明](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7277186014)
+在已知同一高斯方差 $v>0$ 和带符号的读数坐标 $t$ 时，任一开区间上的精确完整读数唯一确定满足 $\int e^{|x|/2}\,d\mu(x)<\infty$ 的增量律（手工推导，`ARGUED`）。指数矩保证读数延拓为整函数。对读数差施加 $\partial_t^2-1/4$ 消去极点项后，傅里叶变换中的离散零点质量与连续伽马密度可由测度分解分开。伽马乘子在稠密开集上非零，特征函数连续，因此区间同读迫使两种律相同。这个等价条件适用于指定制备。把极小圆弧体上的一次与两次正交同它联系起来，还需要由共同联络和实际读钟规则给出各自的增量律。由带噪有限读数反演的稳定界仍待确定。[完整热迹的唯一性证明](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7277186014) 在固定纬度，取充分小的已知 $s>0$ 和包含上端点的共同截高 $T\ge4/s$。在背景振幅和时钟漂移有界的有限维模型中，[零时滞与两个素数幂附近的四档高斯读数](appendix-a-prime-weights-at-critical-bandwidth.md#ou-four-gaussian-latitude-inverse)足以把有向坐标的歧义控制在逐档误差的一阶量级。另一横向坐标的符号仍不可见。
 
 连续扫完整段窗心，读数误差能有多大？独立均匀抽取 $m$ 个原生门地址，令 $n=6m$，统计这批六位地址标签中负号的总数。一种制备只收偶数计数 $K$，另一种只收奇数。把窗心移动 $h(2K/n-1)$，取 $h=1/1024$。每个实际位移都能唯一指认制备。两种位移律的总变差距离为一，在各格间距上累加两组累积概率之差的绝对值，可得一阶 Wasserstein 距离 $2h/n$。
 
@@ -225,7 +225,7 @@ $$
 
 两个定位和都为正，计数和小于 $3m$（$3m>10.52584804$）。所以 $(0,21.1]$ 内按解析重数恰有两枚零点，两个开框各占一重，依次是首枚和第二枚正纵标。将第二定位窗的半带宽降至 $2.56<\log13$ 而保留多项式和指数，定位和严格为负。这一组参数无法用正和判据认证第二框。
 
-`MODEL` 在同一右手标架中固定单位源 $v$、单位分析轴 $n$ 与两根旋转轴。规定先绕 $x$ 轴转 $\alpha(\gamma_1)$，再绕 $y$ 轴转 $\alpha(\gamma_2)$，其中 $\alpha(\gamma)=2\arctan(1/(2\gamma))$。仪器所对应的模型读数为 $n\cdot R_y(\alpha(\gamma_2))R_x(\alpha(\gamma_1))v$。用框中点 $14.134725142$、$21.022039639$ 替代真实纵标时，$|\alpha'(\gamma)|=1/(\gamma^2+1/4)$。把各框下端代入分母并乘半宽 $3\times10^{-9}$，两个误差分别小于 $1.50\times10^{-11}$ 和 $6.79\times10^{-12}$ 弧度。同轴旋转相差 $\delta$ 时，其算子范数差为 $2|\sin(\delta/2)|\le|\delta|$，因为两次旋转像在垂直平面内相差一条弦。逐项替换两个因子，其余因子范数为一，故有向投影的绝对误差小于 $2.18\times10^{-11}$。[共轭标签所用的同一角度约定](appendix-a-cayley-label-information.md#ou-cayley-four-label-information) 在同一对已标定的零点上，即使擦去两组记录的纵标标签，只要保留各组内的快门次序，[五次等距曝光](appendix-g-fixed-clock-shutters.md#ou-untagged-ordinate-five-shutters) 就能消去各组仿射基线，从恢复的射影相位确定共同时滞。
+`MODEL` 在同一右手标架中固定单位源 $v$、单位分析轴 $n$ 与两根旋转轴。规定先绕 $x$ 轴转 $\alpha(\gamma_1)$，再绕 $y$ 轴转 $\alpha(\gamma_2)$，其中 $\alpha(\gamma)=2\arctan(1/(2\gamma))$。仪器所对应的模型读数为 $n\cdot R_y(\alpha(\gamma_2))R_x(\alpha(\gamma_1))v$。用框中点 $14.134725142$、$21.022039639$ 替代真实纵标时，$|\alpha'(\gamma)|=1/(\gamma^2+1/4)$。把各框下端代入分母并乘半宽 $3\times10^{-9}$，两个误差分别小于 $1.50\times10^{-11}$ 和 $6.79\times10^{-12}$ 弧度。同轴旋转相差 $\delta$ 时，其算子范数差为 $2|\sin(\delta/2)|\le|\delta|$，因为两次旋转像在垂直平面内相差一条弦。逐项替换两个因子，其余因子范数为一，故有向投影的绝对误差小于 $2.18\times10^{-11}$。[共轭标签所用的同一角度约定](appendix-a-cayley-label-information.md#ou-cayley-four-label-information) 对这两个已标定的零点，每个纵标各取一条记录，擦去纵标标签但保留组内快门次序。每组增益可正可负且非零，中心化共同时滞在 $[-\log2,\log2]$ 内时，以 $h=1/10$ 为间距的[五次精确曝光读数](appendix-g-fixed-clock-shutters.md#ou-untagged-ordinate-five-shutters) 足以消去各组仿射基线，从恢复的射影相位确定共同时滞。
 
 这个预算只计纵标替代。取附录半转算例中的 $v=n=e_z$，沿 $e_z$ 的有向读数分别为 $+1$ 和 $-1$。对应的纯虚四元数 $k$ 与 $-k$ 在允许有符号整比例的 `RayEquiv` 中属于同一类。[半转算例的四种选择与射影读出](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
@@ -420,6 +420,8 @@ $$
 
 这个全角域算例是合成制备。若 $a,b>0$、两臂相位均落在 $[-\pi/2,\pi/2]$，且 $X$ 非恒定，两臂正弦严格同向单调，故有向的 $e_y\to e_x$ 投影已能区分共享与重抽。若改取 $X=\gamma/T$（$T>0$），经典 RH 给出零点的实部条件。每个满足 $\zeta(s)=0$、$s\ne1$ 且排除负偶整数的 $s$ 都有 $\operatorname{Re}s=1/2$。归一化窗、联合抽样和读轴仍由模型指定。
 
+若保留排序后的三路平方分数与双钟过线位，误差范围内的总体同读还需要联合质量的配对容量。[等时腰路的拉普拉斯钟算例](appendix-g-fixed-clock-shutters.md#ou-waist-and-clock-sorted-fejer)给出两端分别可配对、合计却无法配对的反例。
+
 若按高斯权抽取实际正纵标，只用前两枚正纵标的认证区间和高斯总质量，就能用两个固定的平方读头区分两种制备。
 
 ::: {.example #ex-ou-centered-gaussian-mirror-readout title="用零频素数读数认证镜像平方差"}
@@ -543,6 +545,8 @@ $$
 
 用 Python 和 python-flint 0.9.0 运行 `three-axis-gaussian-count-certificate.py`。程序另从光谱端直接展开八个有标签事件。第 $14,15$ 枚正零点夹住 $T=64$，而 $\gamma^2e^{-\gamma^2/128}$ 在 $\gamma\ge64$ 递减。用 $1/\gamma^2$ 求和上界乘 $T^2e^{-T^2/128}$，未归一化的高斯尾权小于 $4.60\times10^{-13}$。这个独立包围覆盖表中每格，较窄的区间来自素数侧。三次点击的联合律和组间独立都是制备条件。原生门的有向平均值标定只约束一阶读数，实现这里的试验还需标定联合点击和同一钟时。[证书程序](../assets/three-axis-gaussian-count-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [Brent、Platt 和 Trudgian，引理 1 与例 1](https://doi.org/10.1090/mcom/3652) · [原生门的一阶标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
 :::
+
+对于给定纵标对的四次点击，即使每组三次带标签边缘律完全准确，第四阶相位信号仍可被校准误差抹去。[四次点击的计数锐界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-four-click-calibration-thresholds)区分共用校准函数和两种制备各自拟合的条件总变差预算。
 
 回到上文抹去中心标签的四因子接受律，取有符号零点纵坐标 $X=\gamma$，两臂增益为 $a=b=\omega/2$。无偏移径向探针 $v=n=e_z$ 的共享减独立平方均值差 $S_{00}$ 是 $\cos(\omega X)$ 方差的四分之一，只用到前两阶时钟谐波的实部。代入上文同一接受律的正交回路界，得到 $0.1239949994<S_{00}<0.1240050006$。固定接受归一化，只去掉 $\log 2$ 项，完整读数减去去项后的读数介于 $-0.001005$ 和 $-0.000995$ 之间。附录还给出仅由谐波模长推出的四组探针最大绝对差的下界。 [径向区间与四组读轴](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
@@ -742,9 +746,7 @@ $$
 
 若只问三支规范耦合是否相交，两只钟的相位仍须能从读数中恢复。固定第 $35$ 枚实际零点的参考塔和上述物质模型，在 $-0.45\le w\le-0.40$、$10^{15}\le Q/\mathrm{GeV}\le10^{16}$ 的整个参数窗内寻找交点。设对目标相位只读取完整的复谐波 $Z_1^{a_j}Z_2^{b_j}$，其中 $a_j,b_j$ 为整数。仅据这些读数就能对环面上的每一组目标相位正确判定窗内有无交点，当且仅当指数行 $(a_j,b_j)$ 生成 $\mathbb Z^2$。生成全格时，读数的整数次幂及其乘积可恢复两只钟，上述 $27$ 与 $41$ 给出的两行正是一组基。若只生成真子群，则存在保持所有读数不变的相位平移。结合字符格推导和模型的区间证书，总能选到由这种平移相连的两组目标相位，其中一组在窗内有交点，另一组在整个窗内都无交点。 [字符格推导与全窗区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/e97d5cb96b9bcaff2e21927c1d6caf51b13eb349/experiments/ch39-omega-research/replay/%E5%88%A4%E5%AE%9A%E5%85%A8%E7%9B%B8%E4%BD%8D%E7%8E%AF%E9%9D%A2%E7%9A%84%E8%A7%84%E8%8C%83%E4%BA%A4%E7%82%B9%E6%81%B0%E9%9C%80%E7%94%9F%E6%88%90%E6%95%B4%E4%B8%AA%E5%8F%8C%E9%92%9F%E5%AD%97%E7%AC%A6%E6%A0%BC.md)
 
-<a id="ou-prime-frequency-triangular-window"></a>
-
-`ARGUED` 平滑之后，[旋子三角形](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)两路输运的读数能分辨素数幂吗？记两路在切平面上的非零相对转角为 $E$，令 $K=1-\cos E$。由[已冻结的经典黎曼猜想定理](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)，每个非平凡零点均可写作 $1/2+i\gamma$。取 $\eta=1/20$、$g(x)=(1-|x|/\eta)_+$，令
+<a id="ou-prime-frequency-triangular-window"></a> `ARGUED` 平滑之后，[旋子三角形](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)两路输运的读数能分辨素数幂吗？记两路在切平面上的非零相对转角为 $E$，令 $K=1-\cos E$。由[已冻结的经典黎曼猜想定理](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)，每个非平凡零点均可写作 $1/2+i\gamma$。取 $\eta=1/20$、$g(x)=(1-|x|/\eta)_+$，令
 $$
 H(y)=\int_{\mathbb R}g(x)e^{ixy}\,dx=\eta\,\operatorname{sinc}^2(\eta y/2),\qquad Z=\sum_\gamma H(\gamma),
 $$
@@ -760,9 +762,7 @@ R(t)=-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,g(\log n-t).
 $$
 在 $t=\log4,\log6,\log8$ 三处，余量依次为 $-(\log2)/2$、$0$、$-(\log2)/\sqrt8$。三个中心与其他整数对数的距离都至少为 $\log(9/8)>2\eta$。若三个延迟共有一个加性偏差 $\Delta$，且 $|\Delta|<\eta$，则两处非零余量同乘 $1-|\Delta|/\eta$，其比值仍为 $\sqrt2$，$\log6$ 的对照值仍为零。两个未经缩放的探测器均方之和在三个窗口都等于 $2K$。素数幂的信息由二者之差经上述背景扣除后读出。[吉南–韦伊显式公式，命题 5](https://doi.org/10.1007/s00209-021-02820-9)
 
-<a id="ou-prime-frequency-background-kernel"></a>
-
-`ARGUED` 尚未扣除背景时，读数能区分这些窗口吗？对 $t>\eta$，令 $S(t)=\sum_\gamma H(\gamma)\cos(t\gamma)$、$A(x)=e^{-x/2}/(1-e^{-2x})$。此处背景的显式表达式为
+<a id="ou-prime-frequency-background-kernel"></a> `ARGUED` 尚未扣除背景时，读数能区分这些窗口吗？对 $t>\eta$，令 $S(t)=\sum_\gamma H(\gamma)\cos(t\gamma)$、$A(x)=e^{-x/2}/(1-e^{-2x})$。此处背景的显式表达式为
 $$
 B(t)=2H(i/2)\cosh(t/2)-\int_{t-\eta}^{t+\eta}g(x-t)A(x)\,dx .
 $$
@@ -799,7 +799,10 @@ $$
 给上文的 $H(y)$ 乘上 $\operatorname{sinc}^{16}(y/8192)$，记为 $W(y)$。取 $T=2^{16}$，定义 $C_T(x)=\sum_{|\gamma|\le T}W(\gamma)\cos(\gamma\log4)\cos(\gamma x)$，按重数保留两个符号的纵标。在六档 $u=(-70,-35,-15,15,35,70)/1000$，端口 $p=\pm1$ 沿反向扫线，读数模型为 $a_p+b_pu+G_p C_T(pu+\delta+p(2\kappa-1)/500)$。每种拟合分别选取两组仿射系数和增益 $G_p\ge g_0>0$，同一拟合中的两端口共用时偏 $|\delta|\le1/250$。路线和六档既定后，每种拟合均可自选十二格中的一格任意误报。保留档位，只报告每档的无序数对。
 
 `ARGUED / CERT` 令一转与两转拟合中的共用时偏分别为 $1/250$ 和 $-1/250$，按正、负端口的顺序，两路扫线分别记为 $A,B$ 与 $C,D$。取增益 $g_0(a,a+2,1,2a+1)$，其中 $a=1105255429971/10^{12}$。以显式公式所给有限读数区间的中心求三条弦，再用仿射响应分别从 $A-C$、$A-D$、$A+B-C-D$ 中减去它们。三条弦的端点档位依次为 $(-70,35)$、$(-35,70)$、$(-70,70)$，单位均为千分之一。于 $-70,15,35$ 配对 $A,C$，于 $-35,70$ 配对 $A,D$，另一对由剩下的端口组成，各取中点作为共同报告。正常格的误差按最终报告与该格预测之差计算。于 $-15$ 报告 $B,C$ 两个正常格的读数，一转拟合把 $A$ 记为坏格，两转拟合把 $D$ 记为坏格。两路可在每个正常格的绝对误差小于 $2.16\times10^{-10}g_0$ 时同报。在相同的拟合与坏格条件下，若报告还保留读数属于哪一整条扫线，两路同报所需误差大于 $0.005869g_0$。[有限读数区间、同报构造与整线下界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7381809235)
-**四重交叠的有向读数（`MODEL`，手工推导）。** 同一帐篷窗还能让一条相干边在素数幂附近恰好读零。沿用上面的经典 RH 零点权重，记 $\kappa(u)=S(u)/Z$。在 $I=[\log4+27/800,\log4+3/80]$ 内，$S$ 严格递增且恰有一根 $d_4$，而 $S(d/3)>1/40$。用八分球面上直达与折行输运的有向夹角标定 $E=0,\pi/2$。下述模型假设仪器把这个角写入各臂的相位，并可独立调节谱延迟。若另用所引的等钟安排，两路可共享抵达事件与固有时。[八分球面输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) · [等钟安排](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
+
+**复现时滞下的相干交换（`MODEL / ARGUED`）。** 取半宽 $1/128$ 的全谱无附加衰减帐篷权，可构造[等时路线的固定交换读头](appendix-a-prime-weights-at-critical-bandwidth.md#ou-fixed-exchange-recurrent-lags)。在正下密度的一组回归时滞上，这一读头对两臂任意共用耦合均保留超过 $99\%$ 的连续锁相间隔。
+
+**四重交叠的有向读数（`MODEL`，手工推导）。** 半宽为 $1/20$ 的帐篷窗还能让一条相干边在素数幂附近恰好读零。沿用上面的经典 RH 零点权重，记 $\kappa(u)=S(u)/Z$。在 $I=[\log4+27/800,\log4+3/80]$ 内，$S$ 严格递增且恰有一根 $d_4$，而 $S(d/3)>1/40$。用八分球面上直达与折行输运的有向夹角标定 $E=0,\pi/2$。下述模型假设仪器把这个角写入各臂的相位，并可独立调节谱延迟。若另用所引的等钟安排，两路可共享抵达事件与固有时。[八分球面输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) · [等钟安排](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
 
 另设四条臂 $a_j$，各态在正交参考 $s,t$ 所张平面内的分量为 $\sqrt m(s+e^{-ijE}t)$，其中 $m=13/30$。剩余分量在正交补内，平方范数为 $2/15$。用全部带重数的有号零点定义各端口共用的概率测度 $\mu=Z^{-1}\sum_\gamma H(\gamma)\delta_\gamma$。空间态为 $u_v$、延迟为 $\tau_v$ 的端口 $v$ 相干制备纯态 $\gamma\mapsto e^{i\tau_v\gamma}u_v$。内积对第二个变量线性，故 $C_{uv}=\langle u_u,u_v\rangle\kappa(\tau_v-\tau_u)$，其中 $\kappa(0)=1$、$\kappa(-t)=\overline{\kappa(t)}$。取四臂延迟 $(0,d/3,2d/3,d)$，两参考与首臂同步。记录八个参考到臂的功率及沿环四个相邻臂之间的功率。按 $(s,a_1,t,a_0)$ 的次序独立制备四个纯态，以左循环移位 $P$ 的厄米观测量 $(P-P^*)/(2i)$ 测下式的虚部。
 
@@ -811,9 +814,7 @@ $$
 
 允许两路各自在 $I$ 中拟合 $d$。因 $\kappa(d/3)$ 为正且递增，虚部差至少为 $m^2|\kappa(d_-/3)|^2$，其中 $d_-=\log4+27/800$。两路都取 $d_-$ 并沿用上述余项时，唯一的功率差是闭边的 $(13/80)|\kappa(d_-)|^2$。区间界 $|S(d)|<1/50$ 与 $S(d/3)>1/40$ 使该功率差小于虚部差。若报告的十三项均值同时具有闭误差界，各项绝对误差至多为 $\varepsilon$，两路首次可给出同一记录的误差半径便是 $m^2|\kappa(d_-/3)|^2/2$，由两组记录的逐项中点达到。[显式公式界、锐界推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301620208)
 
-<a id="ou-tent-two-labelled-powers"></a>
-
-在共同未知正增益下，三条滞后一边与两条滞后二边形成六种可辨的两边组合。将功率按总和归一化，可计算直接路线与折路的误差半径。[双边功率与环积取向](appendix-g-octant-path-clock-readouts.md#ou-tent-two-labelled-powers-calculation)
+<a id="ou-tent-two-labelled-powers"></a> 在共同未知正增益下，三条滞后一边与两条滞后二边形成六种可辨的两边组合。将功率按总和归一化，可计算直接路线与折路的误差半径。[双边功率与环积取向](appendix-g-octant-path-clock-readouts.md#ou-tent-two-labelled-powers-calculation)
 
 <a id="ou-octant-three-coherent-kernel-cycle"></a> **三档相干核读数辨路（`MODEL / ARGUED / CERT`）。** 在单位球面的八分球面路线中，沿两路平行输运起点切向 $e_2$。直达的终点切向为 $e_2$，经 $e_2$ 折行的终点切向为 $-e_1$。与同一经标定的有向探头 $-(e_1+e_2)$ 取内积，依次得到中心 $c=-1,+1$。取 [@thm-ou-ch03-imported-rh] 的临界线结论为输入，取正纵坐标 $g_1,g_3$ 分别位于以 $14.134725,25.010858$ 为中心、半径 $10^{-6}$ 的区间内的零点对。两路可分别选取概率 $p_{g_1},p_{g_3}=1-p_{g_1}$ 和增益 $\mu>0$，各自给 $t=\pm g$ 赋权 $w_t=\mu p_g g^2/2$，并在三个探针上保持权重不变。权重为零的零点对贡献为零，至少有一对使三个对角元都严格为正。[八分球面路线与切向输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
