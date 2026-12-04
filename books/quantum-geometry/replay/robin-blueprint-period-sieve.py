@@ -1,7 +1,9 @@
 """Certify strict Robin positivity for rooted blueprint periods of at most five frames.
 
 Run python3 robin-blueprint-period-sieve.py. The sentinel is 1, the initial
-vertex offset is 0, and only raw endpoints greater than 5040 are considered.
+vertex offset is 0. The raw-endpoint certificate covers periods up to five.
+For periods one and two it also covers all arithmetic zero extensions. In
+both cases the strict Robin inequality is asserted for addresses above 5040.
 Hertlein's Theorems 1 and 2 and Axler's Theorem 3 give the necessary divisors.
 """
 
@@ -68,12 +70,14 @@ def intersect(left, right):
     return a + m * offset, m * scale
 
 
-def certify(length):
-    words = candidate_words(length)
-    survivors = [0] * len(PRIMES)
+def certify(length, words, primes, *, zero_extensions=False):
+    word_count = phase_count = 0
+    survivors = [0] * len(primes)
     for word in words:
+        word_count += 1
         gates = arithmetic_period(word)
         size = len(gates)
+        phase_count += size
         multiplier = 64**size
         addresses = [1]
         for digit in gates + gates:
@@ -82,15 +86,15 @@ def certify(length):
         for phase in range(size):
             start = addresses[phase]
             following = addresses[phase + size]
-            # Since size >= 4, all positive iterations have the same last
+            # In the raw-endpoint scan size >= 4, so iterations have the same last
             # 20 bits. The initial endpoint either shares those bits (phase
             # >= 4) or is smaller than 2**20, and hence cannot be divisible.
-            if following % TWO_POWER:
+            if not zero_extensions and following % TWO_POWER:
                 assert start % TWO_POWER
                 continue
             increment = following - multiplier * start
             indices = (0, 1)
-            for i, prime in enumerate(PRIMES):
+            for i, prime in enumerate(primes):
                 hits = zero_hits(start, multiplier, increment, prime)
                 if hits is None:
                     break
@@ -98,7 +102,9 @@ def certify(length):
                 if indices is None:
                     break
                 survivors[i] += 1
-    print(f"period={length}  rooted_words={len(words)}  surviving_phases={survivors}")
+    scope = "zero_extensions" if zero_extensions else "raw_endpoints"
+    print(f"{scope}  period={length}  rooted_words={word_count}  phases={phase_count}"
+          f"  primes={primes}  surviving_phases={survivors}")
     if survivors[-1]:
         raise ArithmeticError("some phases still pass every necessary divisor")
 
@@ -108,5 +114,10 @@ if __name__ == "__main__":
     # Its arithmetic digits are all zero, so every endpoint is a power of 2.
     assert arithmetic_period((21,)) == [0]
     print(f"periods=1..3  only_candidate=all-21  missing_prime=3  primes={PRIMES}")
-    certify(4)
-    certify(5)
+    for length in (4, 5):
+        certify(length, candidate_words(length), PRIMES)
+
+    # Multiplication by 64 preserves each odd divisibility condition. Include
+    # every word and phase, even those with small 2-adic valuation.
+    for length, primes in ((1, PRIMES[:5]), (2, PRIMES + (29,))):
+        certify(length, product(range(64), repeat=length), primes, zero_extensions=True)
