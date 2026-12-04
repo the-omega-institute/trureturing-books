@@ -127,6 +127,10 @@ $$
 
 在每路、每个与高度独立的斜坡分支内，令与高度无关的正载波概率 $p$ 满足 $|2p-1|\le1/512$，两载波实际失谐各偏离标称值至多 $1/32$ 弧度。端点调时表与恒等表的最大偏差至多 $2^{-13}$，倍相位滑移以 $\kappa e_\kappa$ 加到相位差中，其中 $|e_\kappa|\le\pi/2048$、$|e_+-e_-|\le2^{-12}$。在给定标称设置下，每个载波有与高度和命令无关的倍相位差偏置，绝对值至多 $1/512$。给定制备后，两端命令独立，各自分布离均匀律的总变差至多 $10^{-6}$。给定制备与两端命令后，两次点击独立，且各自只依赖本端命令，点击概率偏差至多 $10^{-6}$。在整个 $0\le\delta\le4\pi$ 上，单转得分低于 $-2.2\times10^{-5}$，双转高于 $2.2\times10^{-5}$。两个均值组成的向量即使有至多 $2.2\times10^{-5}$ 的欧氏误差，仍可按得分符号判别。最终报告保留两个均值和粗读数，擦去逐次标签。两路粗读数相同，包括有序端点、两种历时以及零点测度在实轴上的推前 $\delta_{1/2}$。[截断余项与独立验算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7355416008)
 
+## 宽窗内四个素数读数的标定 {#ou-wide-window-four-prime-calibration}
+
+四个素数地址的读数可能在同一标定规则下给出相同的路线分布。取共同的大高度窗，先展开三个相对相位，再把它们的条件分布依次映到均匀分布，即可估计每档平方份额所需的改动。[四素数条件分布构造与误差界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-wide-window-four-prime-calibration-calculation)
+
 ## 共用纵标与独立重抽 {#cutoff-shared-ordinate}
 
 `MODEL` 对同一总延迟 $t\ne0$，沿整条路共用一次抽到的有符号零点时，相位均值始终是 $F(t)$。若在每段独立重采样原生四中心泊松分布，令正的段长占比为 $\alpha_j$，其和为 $1$，则均值为 $\prod_j F(t\alpha_j)$。上述尖点给出一个依赖分割的读数。令 $H=\sum_j\alpha_j\log(1/\alpha_j)$ 为分割的熵，采用自然对数。`ARGUED` 当最大占比趋零时，
@@ -265,6 +269,15 @@ $$
 
 `ARGUED` 对上述实际零点带，在 $y\to\infty$、$\delta\to0$、$e^{-y/2}=o(\delta)$ 时，以 $R_\psi$ 记最坏绝对估计误差的最小值，互补角是使 $\liminf R_\psi/\delta$ 最小的唯一角度（模 $\pi$）。先在固定 $\psi$ 下取极限，再将角度偏离互补角 $\epsilon$ 弧度。该系数增加 $A|\epsilon|+o(|\epsilon|)$，其中 $0.3151<A<0.3172$。 [读数模型、最优角推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370753499)
 
+`MODEL` 上面的两个零和条件也能消去按素数地址变化的相位偏移。取同端点、等时的一次与两次直角转向路线，在共同标架中把运输后的两条正交线分别标定为角度 $b\pi/2$（$b=0,1$）。共同旋子走一步后，两路的归一化平方分量分别为 $(9/25,16/25)$ 和 $(16/25,9/25)$，无序喉道分数同为 $1/2+\sqrt{(9/25)(16/25)}=49/50$。另设一台可相干相乘各路相位的仪器，以共同的相位约定报告复子式。素数地址 $P=(3,5,7,11,13,19)$ 对应谐波 $h=(2,2,2,1,1,1)$。每次试验在参考与信号档之间等概率选择，所有地址共用这一次选择，且仪器不记录档位。参考档取 $X_p^2=1$，信号档取 $X_p^2=\exp(2\mathrm i(\alpha+\beta p+2\gamma\log p+h_pb\pi/2))$。由 [@thm-ou-ch03-imported-rh]，实际零点写作 $1/2+\mathrm i\gamma$。
+
+对递增三元组 $T=(p,q,r)$，令 $a=(q-r,r-p,p-q)/\gcd(q-p,r-p)$，$L_T=\sum_{s\in T}a_s\log s$，$K_T=\sum_{s\in T}a_sh_s$。由 $\sum a_s=\sum s a_s=0$ 消去 $\alpha,\beta$，而只用平方让 $X_s$ 的符号无关。于是 $Y=\prod_{s\in T}(X_s^2)^{a_s}$ 等概率取 $1$ 或 $c=\exp(\mathrm i(4\gamma L_T+\pi bK_T))$。从矩阵 $G_{jk}=\mathbb E Y^{j-k}$ 取第 $0,1$ 行与第 $0,2$ 列的子式。写 $c=x+\mathrm i y$，则这项复读数为
+$$
+M=G_{12}-G_{02}G_{10}=\frac{y^2}{2}+\mathrm i\,\frac{y(x-1)}{2}.
+$$
+
+`CERT` 保留 $K_T$ 为奇数的三元组，删去 $(3,5,11),(3,7,19),(3,11,13)$，共报告十二项，每项保留实部与虚部。每个候选允许一个素数通道故障，触及该素数的子式可任意失真。取前两个正零点及其共轭零点，两条路线共八个标签。若两个候选分别把故障归于 $7$ 和 $13$，双方共同无故障的三元组仅有 $(3,5,19)$ 和 $(3,11,19)$。一次转向路线在 $+\gamma_2$ 的两项读数分别约为 $0.00263+0.00010\mathrm i$ 和 $0.10038-0.02375\mathrm i$。改取 $-\gamma_2$ 时，两项读数各自取共轭，因此只保留实部会把这两个标签合在一起。允许每项有复模误差时，两个候选可以各自移到这两对读数的中点。较宽的一对决定首次共同报告的容差。用[前两个正纵标的区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)遍历八个标签的配对及共同无故障的四素数组，得到最小容差 $0.02374824<R<0.02374826$，由这对候选达到。[子式公式、故障模型与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7360304699)
+
 ### 未知高度截断下的三次实读数 {#ou-three-exposure-hidden-height-cutoff}
 
 `MODEL` 等时距三读数也可消去实值报告上的加性仿射项。在[共用首弧的八分体标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294833904)中，比较 $e_3\to e_1$ 的四分之一大圆与续行到 $e_2$ 的两段大圆。两路等速，在拐点不停留。按同一比例把用时标成延迟 $s=0.29635$ 与 $t=0.59270$。由 [@thm-ou-ch03-imported-rh] 取临界线，并以目录区间、单性及前六枚的计数完备性为独立输入。截断高度 $32.9$ 和 $37$ 分别保留前四、五对共轭零点。对正纵坐标 $\gamma_j$ 取 $w_j=2\operatorname{sinc}^4(0.062\gamma_j)\operatorname{sinc}^4(0.005\gamma_j)$，其中 $\operatorname{sinc}(u)=\sin(u)/u$。截断后保留原权重，定义 $F_n(x)=\sum_{j\le n}w_j\cos(\gamma_j x)$。同样的窗权也可用于归一化的功率读数。[纵坐标区间与三窗功率](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [Platt 的有限高度计数与单性](https://research-information.bris.ac.uk/ws/files/78836669/platt_zeta_submitted.pdf#page=9)
@@ -281,7 +294,7 @@ $$
 
 严格递减，且其上端在整个区间为正。故允许各自拟合截断时，恰在 $q<q_*$ 两路可分，其中 $G(q_*)=8\varepsilon$，且 $-0.004491<q_*<-0.004488$。等号处用上述半修正可构造同一份原始报告。$q=0$ 时，直达四对与折路五对即使都取 $d=0$，差分之差也小于 $8\varepsilon$。$q=-a$ 时，折路五对、直达四对、折路四对、直达五对的差分区间依次排列，计入误差后的两路间隔仍大于 $0.00011245$。$q=a$ 时，允许的漂移可使差分完全相等，仿射项就足以对齐报告。这是有限谱的确定性辨识界。[单调性、区间界与共报构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294833904)
 
-<a id="ou-exposure-signed-window"></a> `MODEL` 三次曝光也能检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。两次抽取使用相同的边缘分布，其权重来自[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)。由 [@thm-ou-ch03-imported-rh]，将每个非平凡零点写成 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
+<a id="ou-exposure-signed-window"></a> `MODEL` 在另一项计时实验中，三次曝光可检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。两次抽取使用相同的边缘分布，其权重来自[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)。由 [@thm-ou-ch03-imported-rh]，将每个非平凡零点写成 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
 
 `ARGUED` 设扫描 $s$ 时两次抽取的联合分布固定，归一化因子的均值记为 $G(s)$。将 $\operatorname{Re}G(s)$ 在 $0\le s\le R$ 上积分并除以 $R$。对于每个非零差 $d$，对应的平均为 $\sin(Rd)/(Rd)$，在 $d=0$ 时为一。由有界收敛，极限恰为 $\Pr(\Gamma_1=\Gamma_2)$。若以概率 $\rho$ 沿用原抽样，其余情况独立重抽，写 $F(s)=\sum_\gamma\pi_\gamma e^{\mathrm is\gamma}$，则 $G(s)=\rho+(1-\rho)|F(s)|^2$，平均的极限为 $\rho+(1-\rho)Q$，其中 $Q=\sum_\gamma\pi_\gamma^2$ 是独立抽样偶然取到相同值的概率。
 
@@ -607,19 +620,7 @@ $$
 
 ## 下偏差事件与剩余混合能量估计 {#ou-three-clock-residual-mixed-energy}
 
-对三钟下偏差事件，取两个固定的不同钟素数 $p,q$。置 $L=\log T$、$n=\lceil D^{1+\epsilon}\rceil-1$ 与 $\lambda=k\log p+\ell\log q$，记 $\mu_T(k,\ell)$ 为同一零点纵坐标在该频率的经验 Fourier 系数。临界尺度为 $D^{1-2\epsilon}\asymp L$，其中 $0<\epsilon<1/2$。令 $S$ 为 $1\le |k|,|\ell|\le n$ 且 $|\lambda|>L$ 时 $|\mu_T|^2$ 的总和。半径 $D^{-1-\epsilon}$ 的有理相位邻域有一个有界 Fejér 上方多项式，其均值与 Fourier 系数平方和均为 $O(D^{-\epsilon})$。对两钟取乘积，在高频部分用 Cauchy–Schwarz，得贡献为 $O(D^{-\epsilon}\sqrt S)$。低条带混合频率由方向 Landau 估计给出可忽略贡献。因此 $S=o(D^{2\epsilon})$ 足以使下偏差事件比例趋于零。[精确高度截断的 Landau 公式](appendix-c.md#尖截断的陆道和)
-
-同一个精确高度的 Landau 公式还控制所需能量中较宽的一段。对 $L<|\lambda|\le W_A=2L-A\log L$，有
-$$
-|\mu_T(k,\ell)|^2\ll e^{-|\lambda|}+L^2 e^{|\lambda|}/T^2.
-$$
-第一项直接界住素数幂主项，允许频率接近素数幂。固定 $k$，正负两段频率分别落在公差为 $\log q$ 的等差数列。用等比求和分别把第一项和第二项界为 $O_q(e^{-L})$ 与 $O_q(L^2e^{W_A}/T^2)$。故 $L<|\lambda|\le W_A$ 的总能量为 $O(n/T+nL^{2-A})$。
-
-余下部分可由零点差检验。对各不相同的纵坐标 $t_1<\cdots<t_J$，设 $K_{ij}=\exp(-|t_i-t_j|/h)$，$r_j=\exp(-(t_{j+1}-t_j)/h)$。逆二次型为
-$$
-v^*K^{-1}v=|v_1|^2+\sum_{j<J}\frac{|v_{j+1}-r_jv_j|^2}{1-r_j^2}.
-$$
-这由递推 $Y_{j+1}=r_jY_j+\sqrt{1-r_j^2}\,Z_{j+1}$ 的协方差分解得出，其中创新项相互独立且方差为一。在此协方差内积中作 Cauchy–Schwarz，可得 $|\sum_j u_j|^2\le C_h u^*Ku$，最优常数为 $C_h=1+\sum_{j<J}(1-r_j)/(1+r_j)\le 1+T/(2h)$。取 $u_j=m_j e^{it_j\lambda}$，令 $B_h$ 为其余混合频率上 $u^*Ku/N(T)$ 的均值。当 $h\le T$ 时，未受控的能量为 $O(n^2 B_h/(hL))$。若对任一固定 $\eta>0$，在 $h=D^{1+2\epsilon+\eta}$ 处有 $B_h=O(1)$，下偏差事件比例就为 $O(D^{-\epsilon}+D^{-\eta/2})$。真实零点在这个增长尺度上的平均量仍待估计。
+取三个固定的不同素数作为钟的标签。记 $L=\log T$，取 $0<\epsilon<1/2$ 及 $D^{1-2\epsilon}\asymp L$，令 $\delta=D^{-1-\epsilon}$、$n=\lceil1/\delta\rceil-1$。对每个 $0<\gamma\le T$ 的正零点纵坐标，钟 $r$ 的相位以圈计为 $x_r=\gamma\log r/(2\pi)\bmod 1$。在读取纵坐标前，为每只钟预设一个至多有 $CD$ 个中心的集合，常数 $C$ 与 $D$ 无关。下偏差事件 $E_{\rm lower}$ 是三只钟的相位都在各自中心集合的闭 $\delta$ 邻域内，距离为 $\|x-y\|=\min_{j\in\mathbb Z}|x-y-j|$。 对任意一对素数钟 $p,q$，将混合频率 $\lambda=k\log p+\ell\log q$（$1\le |k|,|\ell|\le n$）按 $L$ 和 $W_A=2L-A\log L$ 分段。精确高度截断的 Landau 公式控制较低的频段。余下能量可由零点差在增长尺度上的协方差均值估计。实际零点是否满足所需均值界仍然开放。[Fejér 上界、Landau 估计与协方差逆式](appendix-a-prime-weights-at-critical-bandwidth.md#ou-three-clock-residual-mixed-energy-calculation)
 
 ### 用三次 Montgomery 读数控制一条素数轴 {#ou-three-clock-montgomery-three-point}
 
@@ -687,7 +688,7 @@ $$
 B_h=\frac1{N|R_A|}\sum_{(k,l)\in R_A}z_{v_{k,l}}^*E_h z_{v_{k,l}}.
 $$
 
-将前文的逆二次型用于这些互异节点的 $E_h$，得 $\mathbf1^*E_h^{-1}\mathbf1\le1+T/(2h)$。用 Cauchy–Schwarz 界住 $|\mathbf1^*z_v|^2$，除以 $N^2$ 再求和。因为 $N\asymp TL$、$|R_A|\le4n^2$，得到下式。[指数协方差界](#ou-three-clock-residual-mixed-energy)
+将前文的逆二次型用于这些互异节点的 $E_h$，得 $\mathbf1^*E_h^{-1}\mathbf1\le1+T/(2h)$。用 Cauchy–Schwarz 界住 $|\mathbf1^*z_v|^2$，除以 $N^2$ 再求和。因为 $N\asymp TL$、$|R_A|\le4n^2$，得到下式。[指数协方差界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-three-clock-residual-mixed-energy-calculation)
 
 $$
 \sum_{R_A}|\mu_T|^2\le \left(1+\frac{T}{2h}\right)\frac{|R_A|B_h}{N}
@@ -716,7 +717,7 @@ $$\left(\int e^{-2|u-v|}|M_j(u)|^2du\right)^{1/2}\ll L_j+\sqrt{2^j L_j}+2^{j/2}L
 $$
 -\frac{T\log p_j}{2\pi N(T)}p_j^{-m/2}+\text{误差}.
 $$
-所有混合主项为零。条带内的绝对误差和对每个固定 $M$ 均为 $O_M(L^{-M})$。因此带符号低方向矩和锐计数容许下事件比例不消失。高频 Montgomery 控制及实际 ζ 零点分布仍各需相应输入。
+所有混合主项为零。条带内的绝对误差和对每个固定 $M$ 均为 $O_M(L^{-M})$。因此带符号低方向矩和锐计数容许这些有理中心对应的下偏差比例不趋零。高频 Montgomery 控制及实际 ζ 零点分布仍各需相应输入。
 
 #### 有理相位集的短时加厚
 

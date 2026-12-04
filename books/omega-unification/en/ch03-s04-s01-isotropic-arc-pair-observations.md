@@ -199,6 +199,8 @@ Choose $t\approx0.05512084$, the unique delay in $(0.05,0.06)$ for which $(w_1+w
 
 Take three sign readings after the common continuation. In the two-point example, reporting zero for a unanimous vote and the majority sign for a split preserves the full total variation distance $3/160$. [Three signs after a common continuation](appendix-g-fixed-clock-shutters.md#ou-three-signs-common-continuation)
 
+When each group gives just three possible labels, a two-point preparation shows how the joint third moment of the gains enters the count law. [Three-label counts with heat weights](appendix-g-fixed-clock-shutters.md#ou-heat-weighted-three-label-counts)
+
 When the height stays hidden, bearing labels can still distinguish a direct route from a broken route with the same endpoint. [Anonymous shutters for the terminal plane](appendix-g-fixed-clock-shutters.md#ou-anonymous-plane-shutter-counts) give a sharp exposure-ratio threshold, and [calibration by independent draws](appendix-d-agreement-counts-and-height-reuse.md#ou-reset-calibration-hidden-height) uses a reference channel to distinguish batches that share a single height.
 
 ## Comparing Parallel Transport at Two Bearings {#ou-right-route-variance}

@@ -1,5 +1,7 @@
 # G.8.4 原生门间相位与有限目录读数
 
+<a id="ou-shared-clock-six-records"></a><a id="ou-two-detuned-registers"></a><a id="ou-five-probe-clock-origin"></a> 共用谱钟时，六笔联合记录、两个失谐寄存器和五个探针分别约束钟的尺度与原点。 [共用钟的记录与原点](appendix-g-fixed-clock-shutters.md#ou-shared-clock-six-records)
+
 ## 两道门之间的相位误差会留下什么读数？ {#ou-fiber-intergate-phase-drift-details}
 
 用六爻门 $1\to1001$ 从未知初相 $q_he^{i\alpha}$ 制备。若两门之间多出相位 $q\mapsto qe^{i\beta}$，且 $|\beta|\le\eta$，则有效输入轴在以 $i$ 为中心、半径 $\delta=\min\{2\eta,\pi\}$ 的闭球冠上取遍。第一道门的右因子把中途转轴搬回 $i$ 的横轴，转角 $2\beta$ 给出极角，未知初相补齐方位。令 $s=\lambda/2$、$\Theta(h)=2\arctan(s/h)$。在临界线校准下，名义终点标量是 $W_k=\cos\Theta$。闭球冠在实验室轴上的投影区间为
@@ -28,6 +30,8 @@ $$
 若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
 <a id="ou-right-corner-quartic-echo"></a>直角回声也能由实际零点驱动。 [直角回声的四次读数](appendix-g-native-clock-angles.md#ou-right-corner-quartic-echo)
+
+<a id="ou-oriented-three-station-reading"></a> 擦去端口次序会抹平两条腰面路线的双站读数。保留三站的次序后，三重投影迹的虚部可以区分路线。[第一正零点的三站有向读数](appendix-g-native-relative-rotation.md#ou-oriented-three-station-reading)
 
 ## 分界种子上的同纤维复测 {#ou-divider-hopf-fiber-repeat-timing}
 
@@ -575,19 +579,15 @@ $$
 
 这些零点由第三章的冻结 RH 定理定位于临界线 [@thm-ou-ch03-imported-rh]。
 
-## 只测两端会错过哪一段素数相位？ {#ou-four-multiple-endpoint-only}
+## 怎样用三值反馈判别反射谱相位？ {#ou-reflected-three-report-phase}
 
-`MODEL` 固定一个素数 $p$，从黎曼 $\zeta$ 函数的非平凡零点高度 $0<\gamma\le T$ 中按重数均匀取样，读出相位 $x=\{\gamma\log p/(2\pi)\}$。当 $|mx-j|>t$ 对 $m=1,2,3,4$ 和所有整数 $j$ 都成立时，相位才通过。仪器把同一个起始相位向前平移预设的 $d$ 圈。比较两端都通过与闭线段上每一点都通过。若 $x+d>1$，两种实验都判未通过，分母始终为按重数计的 $N(T)$。[上游 `clearance_volume` 的连续扫描及零位移长度](https://github.com/the-omega-institute/trureturing/blob/7e4de48a511d408669e5e0ffe7256794091e932f/D5/S3/Observer/Conditioning/FourMultiplePhaseClearance.lean#L196-L203)
+在[反射谱制备与时钟模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)中，三份系统的第 $j$ 份有振幅 $(1/2,z_j/\sqrt2,e^{i\sigma\phi_\sigma}z_j^2/2)$，其中 $\sigma=\pm1$ 标记路线，$\phi_\sigma$ 取该路线两处截断给出的相位组合，$z_j=e^{i(\beta+j\delta)}$。外侧先后报告，中间最后决定路线。
 
-`ARGUED` 当 $0<t<1/7$ 且 $0\le d\le t/2+\min(t/6,(1-7t)/12)$，两端通过而整段未通过的起点总长度为 $2\max(0,d-t/2)$。把 $j/m$ 化为既约分数 $a/q$ 后，同心禁区中最宽的一条半宽为 $t/q$。四阶 Farey 邻点 $a/q,b/r$ 之间便留下长度 $(1-(q+r)t)/(qr)$ 的开放窗口。六个窗口的最短长度是 $(1-7t)/12$。内部禁区中，只有 $1/4$ 和 $3/4$ 附近的两条宽为 $t/2$，其余宽至少 $2t/3$，所以 $d\le2t/3$ 时跨不过它们。跨过闭禁区 $[u,v]$ 要有 $v-d<x<u$。相邻窗口各长至少 $d-t/2$，所以在所给步长范围内，这两条窄带各贡献 $\max(0,d-t/2)$，对应起点互不相交。于是步长不超过 $t/2$ 时两种判定一致，刚超过便会在正测度的起点上分歧。[原始区间推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7377421891) · [有理参数复算](#ou-four-multiple-endpoint-only-exact)
+写 $v_r(z)=(1,z,rz^2)^{\mathsf T}$，$J=\lvert2\rangle\langle0\rvert$。第一处以 $v_1(u)v_1(u)^*/6$ 为六个测量效应，其中 $u^6=1$，并报告 $u$。收到 $u$ 后，第二处以 $v_{-1}(w)v_{-1}(w)^*/3$ 为三个效应，其中 $w^3=u^2$，并报告 $w$ 在该分支内的序号。举例说，$u=1$ 时取通常的三个三次单位根，$u=e^{i\pi/3}$ 时将它们同转 $2\pi/9$。中间实验室测二值得分 $i(uwJ-\overline{uw}J^*)$，以正得分判为 $\sigma=+1$。该得分在模式 $1$ 上为零，对应等概率的两种输出。
 
-`ARGUED` 固定 $p,t,d$。由冻结定理 [@thm-ou-ch03-imported-rh]，非平凡零点写成 $\rho=1/2+i\gamma$。对每个固定整数 $k>0$，在尖截断的 Landau 公式中取底数 $p^k$，再除以 $p^{k/2}$，得到 $\sum_{0<\gamma\le T}e^{ik\gamma\log p}=O_{p,k}(T)$。负频取共轭。按重数计的 $N(T)\sim T\log T/(2\pi)$ 使每个非零频率的平均趋零。Weyl 判据将这些边界有限的通过集及漏检集的长度转为以所有 $N(T)$ 为分母的极限频率。[附录 C.1 的尖截断公式](appendix-c.md#尖截断的陆道和) · [固定频率推导](https://github.com/the-omega-institute/trureturing/issues/38714#issuecomment-7361978540)
+以 $w$ 加权求和时，第二处的效应在矩阵元 $(2,0)$ 留下 $-u^2$。得分还带一个 $u$，第一处效应的三次加权和为零，恰好消去这一项。留下的期望得分为 $\sigma\sin\phi_\sigma/8$。该谱制备的显式公式在这组磨光窗中只采到素数 $2$，结合截断尾界给出 $\sin\phi_\sigma>0.99999$，所以两路的判对概率都超过 $0.562499$。在两路共用一对使 $\sin\phi$ 最小的截断、等概率选路线且对仿射钟角均匀平均时，联合最优判对率为 $1/2+\min\sin\phi/16$。这给出允许两路独立选截断时的最坏情形上界，局域得分对每一路都达到这个保证。第二处限为三个报告时，第一处要达到该值至少需要六个。 [局域效应、相位围界与报告数下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296782089)
 
-### 指定步长的有理复算 {#ou-four-multiple-endpoint-only-exact}
-
-`CERT` 取 $t=1/40$、$d=1/64$ 圈。六个开放窗口的长度按对称性成对，分别是 $7/32$、$11/160$、$7/48$。每个窗口都长于 $d$，整段通过的长度为 $2(7/32+11/160+7/48)-6/64=371/480$。两条窄带各增加 $1/64-1/80=1/320$ 的端点通过起点，所以两端均通过的长度是 $371/480+1/160=187/240$。三个数都以一整圈为分母，适用于这组容差和步长。
-
-`ARGUED` 用同一组参数和任一固定素数 $p$，由上面的 Landau 与 Weyl 推导，按重数计的正零点上，两端和整段通过比例分别趋于 $187/240$ 和 $371/480$，漏检比例趋于 $1/160$。
+<a id="ou-four-multiple-endpoint-only"></a><a id="ou-four-multiple-endpoint-only-exact"></a> 对一个素数相位同时检查前四个倍角时，两个端点均通过，区段内部仍可能越界。[端点与整段的判据和精确步长](appendix-a-prime-weights-at-critical-bandwidth.md#ou-four-multiple-endpoint-only)
 
 ## 有限零点高度下的两次对称相位测量 {#ou-native-two-symmetric-finite-phase-tests-detail}
 
