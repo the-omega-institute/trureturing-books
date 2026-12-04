@@ -137,6 +137,8 @@ $$
 
 固定非自适应资格列表读取同一完整门址时，多素数探针不能降低最坏纠错预算。允许至多 $e$ 次翻转与 $f$ 个标记擦除，令 $q=2e+f+1=2h+o$、$o\in\{0,1\}$，无奇偶需 $6q$ 次标量读数，额外可靠奇偶使之降为 $6h+5o$ 次，可损坏奇偶也按次计费时最优普通总数为 $7h+6o$。[附录 G 的尖锐读数预算](appendix-g-native-random-mixture.md#ou-native-mixture-probe-budget)证明混合翻转与擦除的全部边界，并给出具体背景整数及只保留解码地址时的原风险比较转移。
 
+根据此前回复自适应选择查询时，无奇偶的精确预算为 $7e+6+f$，额外可靠奇偶的两类各为 $6e+5+f$。可选且可损坏的普通模四读数也逐次计费时，最优总数仍为 $7e+6+f$。[附录 G 的自适应读数证明](appendix-g-native-random-mixture.md#ou-native-mixture-adaptive-probe-budget)给出达到预算的策略与固定真地址的对抗下界，并保留解码后的原相位风险比较。
+
 ## 同一零点制备的一次与两次正交更新 {#ou-one-zero-native-axis-ticks}
 
 `MODEL` 固定非零整数四元数的射线 $[q]$。采用 12 位小端门表，依次以四组三位分别控制左第一拍、左第二拍、右第一拍、右第二拍，置位表示负号。只用原生双拍门址 $450,452,449$，它们的右因子是实单位射线，左因子依次是 $i,j,k$ 的射线。每次更新都把选中的坐标单位乘在当前代表元左边。用一个正零点的素数 2 相位 $x=\{\gamma\log 2/(2\pi)\}$ 制备整条轨迹。将圆分为六个等长半开区间，依字典序选定不同轴的有序对 $(a,b)$。此后每个区间的前一份比例 $r$ 选回上上拍用过的轴，后一份比例 $1-r$ 选第三轴，并在所得子区间继续。均匀相位给出独立的回返决策，其中 $0\le r\le1$。[双侧门址编码](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)[门址、条件区间和乘法约定](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/phase-word-horizon.md)
