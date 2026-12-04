@@ -3073,6 +3073,75 @@ def verify_native_address_controls(labels, prime_bins):
     report_prime(prime_bins)
 
 
+def verify_clock_sheets():
+    """Compare two rational clocks on the same labelled eight-slot cell."""
+    from fractions import Fraction
+    from itertools import product
+    scale = lambda value: Fraction(value)
+    def state(g):
+        v = (g*g-1)/(g*g+1)
+        z = 2*g/(g*g+1)
+        return v,z
+    def slots(g):
+        v,z = state(g)
+        return [((v+b+c*z)**2/16, b, c)
+                for a,b,c in product((-1,1),repeat=3)]
+    for g in (scale(1),scale(2),scale(3)):
+        v,z = state(g)
+        record = slots(g)
+        v_obs = sum(b*p for p,b,c in record)
+        z_obs = sum(b*c*p for p,b,c in record)
+        height = sum(c*p for p,b,c in record)/2
+        purity = sum(p*p for p,b,c in record)
+        assert (v_obs,z_obs) == (v,z) and g == (1+v_obs)/z_obs
+        assert height == v*z/2 and purity == Fraction(1,4)+height**2/2
+        assert 9-32*purity == (z*z-v*v)**2
+        print('clock sheet',g,'space',v,'time',z,'purity',purity,'label (+,+,-)',record[6][0])
+    first, second = state(scale(2)), state(scale(3))
+    r = sum(a*b for a,b in zip(first,second))
+    c = (1+r)/2
+    fp = (first[0],0,scale(1),first[1])
+    sp = (second[0],0,scale(1),second[1])
+    proj = tuple(2*c*b-a for a,b in zip(fp,sp))
+    plane = (2*r*second[0]-first[0],0,scale(1),2*r*second[1]-first[1])
+    assert tuple(125*v for v in proj) == (121,0,120,47)
+    assert tuple(125*v for v in plane) == (117,0,125,44)
+    assert (1+plane[0])/plane[-1] == Fraction(11,2)
+    assert sum(a*b for a,b in zip(proj,plane))/2 == Fraction(1249,1250)
+    assert sorted(p for p,_,_ in slots(scale(2))) == sorted(p for p,_,_ in slots(scale(3)))
+    print('planar double',(117,0,125,44),'projective double',(121,0,120,47),'signed overlap',Fraction(1249,1250))
+    G=(arb(16385)/16384)**4096
+    width=G-1
+    zbar=((1+G*G)/2).log()/width
+    vbar=1-2*((G-1)/(G+1)).atan()/width
+    mingap=(1+2*G-G*G)/(1+G*G)
+    print('uniform true clock', zbar.str(15),'mirror clock',vbar.str(15),'gap',(zbar-vbar).str(15),'smallest pointwise gap',mingap.str(15))
+    for x in (4096,65536,1048576):
+        nmax=int((x*G).floor().unique_fmpz())
+        zsum,vsum,psum,mass=[arb(0) for i in range(4)]
+        count=0
+        for p,ok in enumerate(prime_table(nmax)):
+            if not ok: continue
+            n=p
+            while n<=nmax:
+                if n>x:
+                    denom=n*n+x*x
+                    z=arb(2*n*x)/denom
+                    v=arb(n*n-x*x)/denom
+                    weight=arb(p).log()
+                    assert z-v>=mingap and (z*z+v*v).contains(1)
+                    purity=arb(1)/4+(z*v)**2/8
+                    mass+=weight
+                    zsum+=weight*z
+                    vsum+=weight*v
+                    psum+=weight*purity
+                    count+=1
+                n*=p
+        E=(G*x).sqrt()*(G*x).log()**2/(8*arb.pi())
+        assert abs(zsum-x*width*zbar)<2*E and abs(vsum-x*width*vbar)<2*E
+        print('x', x, 'prime powers', count, 'clock',(zsum/mass).str(13),'mirror',(vsum/mass).str(13),'common purity',(psum/mass).str(13))
+
+
 def verify_rational_window():
     """Read a rational S arc and a fixed Chebyshev window on the same register."""
     from bisect import bisect_left
@@ -3408,6 +3477,7 @@ def verify_coherent_order(walsh):
 
     report(hamilton,walsh,prime_table,comparison)
     verify_rational_window()
+    verify_clock_sheets()
     keys=[classify(l,r) for l,r in labels(hamilton)]
     basis={(i,j): entry(hamilton,i,j) for i in range(1,4) for j in range(1,4)}
     bridge(hamilton,keys,basis,prime_table)
