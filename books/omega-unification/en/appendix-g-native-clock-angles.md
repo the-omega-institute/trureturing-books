@@ -189,6 +189,12 @@ The oriented angle from the direct vector to the folded vector cancels the commo
 
 The $Y_j$ are limiting population means. Finite-height address weights and finite-sample errors in the means require separate bounds. Active vector queries on a fixed gate word instead use a per-query Euclidean error. [Exact bin calculation and quaternion arithmetic](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295446229)
 
+<a id="ou-octant-loop-sign-readout"></a>
+
+**Can an observer who sees only a line tell when its tangent has reversed direction?** Fix an initial frame on triangle $000$ in the level-three octant. Parallel transport along its three short great-circle arcs gives a rotation with $\sin\theta=1/19$. A controller draws a prime power $n$, sets $j=n\bmod 64$, and follows the same oriented circuit $12j$ times. After 60 circuits the signed overlap with the initial tangent is about $-0.999842$. An observer measuring the line reads a squared overlap of about $0.99968455$. The observer knows the calibration and the sampling window. Both the traversal count and the elapsed time are hidden. **MODEL**
+
+Set $G=(16385/16384)^{4096}$ and draw $n$ from $(X,GX]$ with von Mangoldt weights of total mass $W=\psi(GX)-\psi(X)$. With absolute error at most $1/5000$ in the squared reading, the observer can recover every overlap sign in the window starting at $X=4096$. Moving the left endpoint to $4095$ admits $2^{12}$, which calls for zero circuits and can give the same report as the negative overlap after 60 circuits. With worst-case perturbations for each tag, the least attainable weighted error probability is exactly $\log(2)/W$, about $0.06105\%$. In sufficiently large windows this term occurs precisely when the window contains a power of two. The prime number theorem modulo $64$ supplies enough weight at the conflicting odd tag. The repository's frozen classical Riemann hypothesis supplies the square-root remainder with logarithmic factors for the denominator $W$ via the Schoenfeld bound. **ARGUED** [Opposite-sign thresholds, optimal decoder and arithmetic remainder](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7418712180)
+
 ## Finite calibration and stability of native path clocks
 
 <a id="native-clock-hurwitz-finite-path-clock-condition"></a>
