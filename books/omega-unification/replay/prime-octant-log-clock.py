@@ -3073,6 +3073,365 @@ def verify_native_address_controls(labels, prime_bins):
     report_prime(prime_bins)
 
 
+def certify_stability():
+    from fractions import Fraction as F
+    from itertools import combinations, product
+    from math import gcd
+    rows=[(1,*s) for s in product((-1,1), repeat=3)]
+    weights=(3,1,2,0)
+    rays=set()
+    for q in product(range(-2,3),repeat=4):
+        if not any(q):continue
+        pivot=next(i for i in q if i)
+        # Select one integral primitive representative of each ray.
+        norm_gcd=gcd(*q)
+        if pivot>0 and norm_gcd==1:rays.add(q)
+    records=[]
+    for q in sorted(rays):
+        norm=sum(k*k for k in q)
+        p=[sum(x*y for x,y in zip(q,r))**2 for r in rows]
+        weighted=sum(k*x*x for k,x in zip(weights,q))
+        records.append((q,norm,p,weighted))
+    low=high=0
+    for (q,n,p,m),(r,h,b,k) in combinations(records,2):
+        # delta^2 = 4 sum (p_i-b_i)^2 + (mu_q-mu_r)^2.
+        # Scale by 144*n^2*h^2, leaving only integers in the inner loop.
+        scale=9*sum((h*x-n*y)**2 for x,y in zip(p,b))+16*(h*m-n*k)**2
+        sin2=(n*h-sum(i*j for i,j in zip(q,r))**2)*n*h
+        assert 16*sin2<=scale<=288*sin2
+        low+=scale==16*sin2
+        high+=scale==288*sin2
+    print('pure stability',len(records),'rays',len(records)*(len(records)-1)//2,'pairs',low,'lower equalities',high,'upper equalities')
+    delta=lambda a,b:sum(w*(x-y) for w,x,y in zip(weights,a,b))/3
+    a=(F(1,2),0,0,F(1,2))
+    b=(0,F(1,2),F(1,2),0)
+    assert delta(a,b)==0 and all(x*y==0 for x,y in zip(a,b))
+    assert sum(x*x for x in a)==sum(x*x for x in b)==F(1,2)
+    print('orthogonal rank-two alias: same port 1/2, same purity 1/2')
+
+
+
+def verify_commuting_clock_ports():
+    """Read the four compatible pairs from the original signed quaternion gates."""
+    from fractions import Fraction
+    from itertools import product
+    from math import lcm
+
+    def gate(word, ray):
+        digits = tuple(map(int, word))
+        left = (1, *(2*(d//2)-1 for d in digits))
+        right = (1, *(1-2*(d%2) for d in digits))
+        return tuple(Fraction(x,4) for x in hamilton(hamilton(left,ray),right))
+
+    def outcome(word, ray, sign, used):
+        def follow(words, state):
+            for w in words:
+                state = gate(w,state)
+                used.append(state)
+            return state
+        u = follow(('000',word),ray)
+        v = follow((word,'000'),ray)
+        joint = tuple((x+sign*y)/2 for x,y in zip(u,v))
+        used.append(joint)
+        return follow((word,word,'000','000'),joint)
+
+    def squared(ray):
+        return sum(x*x for x in ray)
+
+    for d,c in ((2,1),(5,2),(12,5),(29,12)):
+        ray = (d+c,c-d,d+c,d-c)
+        scores = []
+        used = []
+        for a,b in product(('003','012'),('120','300')):
+            expectation = 0
+            mass = 0
+            for s,t in product((1,-1),repeat=2):
+                ab = outcome(b,outcome(a,ray,s,used),t,used)
+                ba = outcome(a,outcome(b,ray,t,used),s,used)
+                assert ab == ba
+                probability = squared(ab)/squared(ray)
+                mass += probability
+                expectation += s*t*probability
+            assert mass == 1
+            scores.append(expectation)
+        total = sum(scores[:3])-scores[3]
+        assert total == Fraction(2*(d*d-c*c+2*d*c),d*d+c*c)
+        guard = lcm(*(x.denominator for state in used for x in state))
+        assert guard == 2
+        print('joint native clock ports',ray,'correlations',*(str(q) for q in scores),
+              'CHSH',total,'integer scale',guard)
+
+    def signed(word, ray):
+        plus = outcome(word,ray,1,[])
+        minus = outcome(word,ray,-1,[])
+        return tuple(p-m for p,m in zip(plus,minus))
+
+    def controlled(control,target,ray):
+        positive = outcome(control,ray,1,[])
+        negative = signed(target,outcome(control,ray,-1,[]))
+        return tuple(p+n for p,n in zip(positive,negative))
+
+    def swap(ray):
+        first = controlled('003','300',ray)
+        second = controlled('120','012',first)
+        return controlled('003','300',second)
+
+    normal = (1,-1,-1,-1)
+    for i in range(4):
+        axis = tuple(int(i==j) for j in range(4))
+        expected = tuple(x-Fraction(normal[i]*h,2) for x,h in zip(axis,normal))
+        assert swap(axis)==expected
+    origin = (1,-1,0,0)
+    endpoint = swap(origin)
+    midpoint = tuple(i+j for i,j in zip(origin,endpoint))
+    conjugate = (origin[0], *(-i for i in origin[1:]))
+    double = hamilton(hamilton(midpoint,conjugate),midpoint)
+    assert midpoint==(1,-1,1,1) and endpoint==(0,0,1,1)
+    assert double==tuple(squared(midpoint)*j for j in endpoint)
+    print('observer swap midpoint',*(int(i) for i in midpoint),'ternary double',*(int(i) for i in double))
+
+    from flint import acb
+    G = (arb(16385)/16384)**4096
+    length = G.log()
+    slope = 4*(1+2*G-G*G)/(1+G*G)**2
+    def excess_transform(s):
+        def integrand(v, analytic):
+            g = v.exp()
+            return (s*v).exp()*4*(g-1)/(1+g*g)
+        return acb.integral(integrand,0,length)
+    for index in (1,10,100,1000):
+        root = acb.zeta_zeros(index,1)[0]
+        gamma = root.imag
+        lower = slope*(length-(gamma*length).sin()/gamma)/gamma
+        response = abs(excess_transform(root))
+        assert response > lower > 0
+        print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
+
+
+def verify_clock_sheets():
+    """Compare two rational clocks on the same labelled eight-slot cell."""
+    from fractions import Fraction
+    from itertools import product
+    scale = lambda value: Fraction(value)
+    def state(g):
+        v = (g*g-1)/(g*g+1)
+        z = 2*g/(g*g+1)
+        return v,z
+    def slots(g):
+        v,z = state(g)
+        return [((v+b+c*z)**2/16, b, c)
+                for a,b,c in product((-1,1),repeat=3)]
+    for g in (scale(1),scale(2),scale(3)):
+        v,z = state(g)
+        record = slots(g)
+        v_obs = sum(b*p for p,b,c in record)
+        z_obs = sum(b*c*p for p,b,c in record)
+        height = sum(c*p for p,b,c in record)/2
+        purity = sum(p*p for p,b,c in record)
+        assert (v_obs,z_obs) == (v,z) and g == (1+v_obs)/z_obs
+        assert height == v*z/2 and purity == Fraction(1,4)+height**2/2
+        assert 9-32*purity == (z*z-v*v)**2
+        print('clock sheet',g,'space',v,'time',z,'purity',purity,'label (+,+,-)',record[6][0])
+    first, second = state(scale(2)), state(scale(3))
+    r = sum(a*b for a,b in zip(first,second))
+    c = (1+r)/2
+    fp = (first[0],0,scale(1),first[1])
+    sp = (second[0],0,scale(1),second[1])
+    proj = tuple(2*c*b-a for a,b in zip(fp,sp))
+    plane = (2*r*second[0]-first[0],0,scale(1),2*r*second[1]-first[1])
+    assert tuple(125*v for v in proj) == (121,0,120,47)
+    assert tuple(125*v for v in plane) == (117,0,125,44)
+    assert (1+plane[0])/plane[-1] == Fraction(11,2)
+    assert sum(a*b for a,b in zip(proj,plane))/2 == Fraction(1249,1250)
+    assert sorted(p for p,_,_ in slots(scale(2))) == sorted(p for p,_,_ in slots(scale(3)))
+    print('planar double',(117,0,125,44),'projective double',(121,0,120,47),'signed overlap',Fraction(1249,1250))
+    G=(arb(16385)/16384)**4096
+    width=G-1
+    zbar=((1+G*G)/2).log()/width
+    vbar=1-2*((G-1)/(G+1)).atan()/width
+    mingap=(1+2*G-G*G)/(1+G*G)
+    print('uniform true clock', zbar.str(15),'mirror clock',vbar.str(15),'gap',(zbar-vbar).str(15),'smallest pointwise gap',mingap.str(15))
+    from flint import arb_mat
+    from math import prod
+    certify_stability()
+    verify_commuting_clock_ports()
+    turn = 2*(width/(G+1)).atan()
+    z2bar = (turn+1-2*G/(1+G*G))/width
+    vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
+
+    def arc_density(v, z, z2, vz):
+        return arb_mat([[1-z2, v, vz], [v, 1, z], [vz, z, z2]])/2
+
+    def frobenius(matrix):
+        return sum((matrix[i,j]**2 for i in range(3) for j in range(3)),arb(0)).sqrt()
+
+    limit = arc_density(vbar,zbar,z2bar,vzbar)
+    assert limit.det()>0
+    print('continuous prime density determinant',limit.det().str(12),'purity',(frobenius(limit)**2).str(12))
+    def margin(x):
+        error=(G*x).sqrt()*(G*x).log()**2/(8*arb.pi())
+        return x*width/5-2*error
+    assert margin(32156)<0<margin(32157)
+    print('uniform three-interval mass threshold',32157,'margin',margin(32157).str(12))
+    for x in (4096,65536,1048576):
+        nmax=int((x*G).floor().unique_fmpz())
+        zsum,vsum,psum,mass=[arb(0) for i in range(4)]
+        z2sum, vzsum = arb(0), arb(0)
+        pass_mass, pass_score = arb(0), arb(0)
+        edges = [int((x*(1+width*i/5)).floor().unique_fmpz()) for i in range(6)]
+        groups = [arb(0) for _ in range(3)]
+        count=0
+        for p,ok in enumerate(prime_table(nmax)):
+            if not ok: continue
+            n=p
+            while n<=nmax:
+                if n>x:
+                    denom=n*n+x*x
+                    z=arb(2*n*x)/denom
+                    v=arb(n*n-x*x)/denom
+                    weight=arb(p).log()
+                    z2sum += weight*z*z
+                    success = (1+v)/2
+                    pass_mass += weight*success
+                    pass_score += weight*success*2*(z+v)
+                    vzsum += weight*v*z
+                    for j in range(3):
+                        if edges[2*j] < n <= edges[2*j+1]:
+                            groups[j] += weight
+                    assert z-v>=mingap and (z*z+v*v).contains(1)
+                    purity=arb(1)/4+(z*v)**2/8
+                    mass+=weight
+                    zsum+=weight*z
+                    vsum+=weight*v
+                    psum+=weight*purity
+                    count+=1
+                n*=p
+        E=(G*x).sqrt()*(G*x).log()**2/(8*arb.pi())
+        assert abs(zsum-x*width*zbar)<2*E and abs(vsum-x*width*vbar)<2*E
+        print('x', x, 'prime powers', count, 'clock',(zsum/mass).str(13),'mirror',(vsum/mass).str(13),'common purity',(psum/mass).str(13))
+        rho = arc_density(vsum/mass,zsum/mass,z2sum/mass,vzsum/mass)
+        actual = frobenius(rho-limit)
+        bound = 2*turn*E/mass
+        rank_floor = 18*(width/(5*(1+G*G)))**6 * prod(y/mass for y in groups)
+        assert rho.det() > rank_floor > 0 and actual < bound
+        print('prime density',x,'determinant',rho.det().str(12),'three-interval lower',rank_floor.str(12),
+              'Frobenius error',actual.str(12),'RH upper',bound.str(12),'purity',(frobenius(rho)**2).str(12))
+        score = 2*(vsum+zsum)/mass
+        smooth = 2*(vbar+zbar)
+        span = 4*width/(1+G*G)
+        assert 2 < score < pass_score/pass_mass and abs(score-smooth) < 2*span*E/mass
+        print('intrinsic prime clock',x,'CHSH',score.str(13),'limit',smooth.str(13),
+              'RH error bound',(2*span*E/mass).str(12),'pass fraction',(pass_mass/mass).str(12),
+              'pooled successful CHSH',(pass_score/pass_mass).str(13))
+
+
+def verify_rational_window():
+    """Read a rational S arc and a fixed Chebyshev window on the same register."""
+    from bisect import bisect_left
+    from fractions import Fraction
+    from flint import acb
+
+    span = 4096
+    denominator = 16384
+    step = Fraction(denominator + 1, denominator)
+    ratio = arb(step.numerator) / step.denominator
+    parity = [(-1) ** j.bit_count() for j in range(span)]
+    assert 2 + 2 * sum(a != b for a, b in zip(parity, parity[1:])) == 5462
+
+    def decimal(value):
+        return arb(value.numerator) / value.denominator
+
+    def gate(word, q):
+        left = (1, *(2 * (digit // 2) - 1 for digit in word))
+        right = (1, *(1 - 2 * (digit % 2) for digit in word))
+        return hamilton(hamilton(left, q), right)
+
+    inverse = 1 / step
+    a, b = (step + inverse)/2, (step - inverse)/2
+    assert a*a - b*b == 1
+    complement = [Fraction(k, step.numerator) for k in (128, 128, 1)]
+    assert sum(v*v for v in complement) == 1 - inverse**2
+    for j in (0, 1, 2, 3, 16, 64, 512, 4096):
+        g = step**j
+        height, radius = (g-1/g)/2, (g+1/g)/2
+        assert a*height+b*radius == (g*step-1/(g*step))/2
+        assert b*height+a*radius == (g*step+1/(g*step))/2
+        # Integer homogeneous coordinates avoid repeated gcds on large fractions.
+        top, bottom = g.numerator, g.denominator
+        ray = (top*top-bottom*bottom, 0, top*top+bottom*bottom, 2*top*bottom)
+        norm = sum(v*v for v in ray)
+        def read(word):
+            first = gate(word, gate((0,0,0), ray))
+            second = gate((0,0,0), gate(word, ray))
+            return Fraction(sum(x*y for x,y in zip(first,second)), 256*norm)
+        u = (1 + read((3,0,0)))/2
+        y = -read((2,1,0))/2
+        sine, cosine = read((2,0,1)), read((0,2,1))
+        assert (1+sine)/cosine == g and (u-Fraction(1,4))**2+y*y == Fraction(1,16)
+        assert u == Fraction(ray[0]**2, norm) and y == Fraction(ray[0]*ray[3], norm)
+        joint = (1+1/g**2)**2/4
+        if j in (0,1,4096):
+            speed = 1/(2*radius)
+            print('S-arc step', j, 'scale', decimal(g).str(14), 'port', decimal(u).str(14),
+                  'ordinate', decimal(y).str(14), 'joint pass', decimal(joint).str(14),
+                  'arclength per log scale', decimal(speed).str(14))
+
+    def kernel(s):
+        z = (s*ratio.log()).exp()
+        value = z - 1
+        for _ in range(12):
+            value *= 1 - z
+            z *= z
+        return value
+
+    with ctx.workprec(384):
+        main = kernel(arb(1))
+        floor = abs(kernel(acb(arb(1)/2)))
+        print('center coefficient', main.str(14), 'sharp critical-line multiplier floor', floor.str(15))
+        for index in (1,10,100,1000):
+            zero = acb.zeta_zeros(index,1)[0]
+            gain = abs(kernel(zero))
+            assert gain > floor > 0
+            print('zero', index, 'absolute multiplier', gain.str(14))
+
+    def read_bins(x, endpoints, prime_flags):
+        masses = [arb(0) for _ in parity]
+        for prime, is_prime in enumerate(prime_flags):
+            if not is_prime:
+                continue
+            power = prime
+            while power <= endpoints[-1]:
+                if power > x:
+                    slot = bisect_left(endpoints, power) - 1
+                    masses[slot] += arb(prime).log()
+                power *= prime
+        total = sum(masses, arb(0))
+        raw = sum((h*y for h,y in zip(parity,masses)), arb(0))
+        assert abs(raw) <= total
+        return total, raw, sum(not mass.is_zero() for mass in masses)
+
+    for x in (4096,65536,1048576):
+        # floor(x (16385/16384)^j) by integer multiplication and binary shifts.
+        endpoints = [x]
+        numerator = x
+        for j in range(1, span+1):
+            numerator *= step.numerator
+            endpoints.append(numerator >> (14*j))
+        flags = prime_table(endpoints[-1])
+        total, raw, occupied = read_bins(x, endpoints, flags)
+        print('multiplicative window', x, 'last integer', endpoints[-1], 'occupied', occupied,
+              'total', total.str(12), 'raw', raw.str(12), 'contrast', (raw/total).str(12))
+        if x == 4096:
+            linear = [x*(denominator+j)//denominator for j in range(span+1)]
+            lt, lr, _ = read_bins(x, linear, flags)
+            print('linearized window', x, 'last integer', linear[-1], 'raw', lr.str(12),
+                  'contrast', (lr/lt).str(12))
+    defect = ratio**span - 1 - arb(span)/denominator
+    lower = arb(span*(span-1))/(2*denominator**2)
+    assert lower < defect < lower*(arb(span)/denominator).exp()
+    print('window endpoint truncation', defect.str(14))
+
+
 def verify_coherent_order(walsh):
     """Compare the two gate orders with an explicit phase reference."""
     from flint import arb_mat
@@ -3300,6 +3659,8 @@ def verify_coherent_order(walsh):
             print('cross-state calibrated fidelity',calibrated.str(12))
 
     report(hamilton,walsh,prime_table,comparison)
+    verify_rational_window()
+    verify_clock_sheets()
     keys=[classify(l,r) for l,r in labels(hamilton)]
     basis={(i,j): entry(hamilton,i,j) for i in range(1,4) for j in range(1,4)}
     bridge(hamilton,keys,basis,prime_table)
