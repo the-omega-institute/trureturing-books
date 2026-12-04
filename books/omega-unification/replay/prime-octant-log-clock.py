@@ -3506,6 +3506,191 @@ def power(pair,n):
         x,y=a*x-b*y,b*x+a*y
     return x,y
 
+def certify_acceptance_kernel():
+    import math
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096; L=G.log()
+        zg=2*G/(1+G*G);vg=(G*G-1)/(1+G*G)
+        C=zg*zg-vg*vg;S=2*zg*vg
+        def angle_data(z,v):
+            return 1-8*(z*v)**2,4*z*v*(z*z-v*v)
+        def accept(g):
+            z=2*g/(1+g*g);v=(g*g-1)/(1+g*g)
+            cp,sp=angle_data(z,v)
+            return (1+C*cp+S*sp)/3
+        mean=acb.integral(lambda g,a:accept(g),1,G).real/(G-1)
+        endpoint=(1+C)/3-mean
+        assert endpoint<0 and 0<L<arb(1)/4 and C>arb(4)/5
+        spread=(1-C)/3
+        gap=(G.sqrt()-1)*abs(endpoint)
+        deriv0=4*S/3; absolute_end=deriv0*zg
+        cutoff=int(((deriv0+G*absolute_end+G*(deriv0+absolute_end))/gap).ceil().unique_fmpz())+1
+        lip=G*L*(abs(endpoint)+2*spread)
+        # For low frequencies remove the exact zero analytically before enclosing the strip.
+        degree=20
+        coef=[acb.integral(lambda g,a:(accept(g)-mean)*g.log()**(j+1),1,G).real/math.factorial(j+1) for j in range(degree+1)]
+        abs_w=arb(13)
+        remainder=(G-1)*spread*L*(abs_w*L)**(degree+1)*(abs_w*L).exp()/math.factorial(degree+2)
+        def low_bound(a,b,c,d):
+            w=acb(arb((a+b)/2,(b-a)/2)-1,arb((c+d)/2,(d-c)/2))
+            val=acb(coef[-1])
+            for x in reversed(coef[:-1]):
+                val=val*w+x
+            return abs(val)-remainder
+        def middle_bound(a,b,c,d):
+            w=acb((a+b)/2,(c+d)/2)
+            def fun(t,analytic):
+                z,v=1/t.cosh(),t.tanh()
+                cp,sp=angle_data(z,v)
+                return (t*w).exp()*4*z*(S*cp-C*sp)/3
+            value=((L*w).exp()-1)*endpoint-acb.integral(fun,0,L)
+            radius=(arb(b-a)**2+arb(d-c)**2).sqrt()/2
+            return abs(value)-lip*radius
+        def box(a,b,c,d,depth,bound):
+            lo=bound(a,b,c,d)
+            if lo>0:return 1,lo.lower(),depth
+            assert depth<23,(a,b,c,d)
+            if b-a>d-c:
+                m=(a+b)/2
+                left,right=box(a,m,c,d,depth+1,bound),box(m,b,c,d,depth+1,bound)
+            else:
+                m=(c+d)/2
+                left,right=box(a,b,c,m,depth+1,bound),box(a,b,m,d,depth+1,bound)
+            return left[0]+right[0],min(left[1],right[1]),max(left[2],right[2])
+        low=box(.5,1.,0.,12.,0,low_bound)
+        print('low J boxes',low[0],'minimum',low[1].str(14),'depth',low[2],'Taylor remainder',remainder.str(12),flush=True)
+        boxes=[box(.5,1.,float(y),float(min(y+2,cutoff)),0,middle_bound) for y in range(12,cutoff,2)]
+        print('acceptance gap',gap.str(14),'high cutoff',cutoff,'middle boxes',sum(b[0] for b in boxes),
+              'minimum',min(b[1] for b in boxes).str(14),'max depth',max(b[2] for b in boxes),flush=True)
+        return mean
+
+def verify_program_rates():
+    from math import comb
+    for m in range(1,13):
+        masses=[Fraction(comb(m,j),2**m) for j in range(m+1)]
+        rate=sum(min(a,b) for a,b in zip(masses,masses[1:]))
+        assert rate==1-max(masses)
+        if m<=4:
+            print('identical programs, uniform success',m,rate)
+    for depth in range(1,9):
+        failed=0
+        for k in range(depth):
+            assert failed+2**k==1
+            failed-=2**k
+        assert failed==1-2**depth
+    print('binary-power program all-failure exponent at depth 8',failed)
+
+def verify_exposure():
+    from fractions import Fraction as F
+    nominal_clock = F(4,5)
+    center_mean = (F(24,25),F(1,25))
+    # This example lies in the convex hull of the centered aperture.
+    balanced = [(F(1),F(0)),(F(-3,5),F(4,5)),(F(-3,5),F(-4,5))]
+    bright = [(F(1),F(0)),(F(12,13),F(5,13)),(F(12,13),F(-5,13))]
+    for tag,settings in [('balanced',balanced),('bright',bright)]:
+        u,v=center_mean
+        rates=[nominal_clock*(1+a*u+b*v)/3 for a,b in settings]
+        c,s=settings[1]
+        weights=(-3*c/(1-c),3/(2*(1-c)),3/(2*(1-c)))
+        recovered=sum(w*f for w,f in zip(weights,rates))
+        assert recovered==nominal_clock and (3*rates[0]-recovered)/recovered==u
+        assert 3*(rates[1]-rates[2])/(2*s*recovered)==v
+        print(tag,'sharp lapse-rate amplification',sum(map(abs,weights)),'example rates',*rates)
+    one=[(F(1,2),F(4,5),0),(F(1,2),F(4,5),1)]
+    two=[(F(2,5),F(1),0),(F(1,10),F(1),1),(F(1,2),F(3,5),1)]
+    for law in (one,two):
+        by_mark=[sum(w*a for w,a,b in law if b==tag) for tag in (0,1)]
+        assert by_mark==[F(2,5),F(2,5)]
+        print('coordinate/time-weighted fractions of B',sum(w*b for w,a,b in law),by_mark[1]/sum(by_mark))
+def check_conditional_counts():
+    from fractions import Fraction as F
+    from math import factorial
+    u,v = F(24,25),F(1,25)
+    probs=(F(3,8)*(1+u),F(5,16)*(1-F(3,5)*u+F(4,5)*v),F(5,16)*(1-F(3,5)*u-F(4,5)*v))
+    assert sum(probs)==1 and min(probs)>0
+    for n in (1,4,9):
+        moments=[F(0)]*6
+        for a in range(n+1):
+            for b in range(n-a+1):
+                c=n-a-b
+                prob=F(factorial(n),factorial(a)*factorial(b)*factorial(c))*probs[0]**a*probs[1]**b*probs[2]**c
+                x=F(8*a,3*n)-1
+                y=F(2*(b-c),n)
+                for i,term in enumerate((1,x,y,x*x,y*y,x*y)):
+                    moments[i]+=prob*term
+        assert moments[:3]==[1,u,v]
+        assert n*(moments[3]-u*u)==(1+u)*(F(5,3)-u)
+        assert n*(moments[4]-v*v)==F(5,2)-F(3,2)*u-v*v
+        assert n*(moments[5]-u*v)==-(1+u)*v
+        print('conditional clock label moments exact',n)
+def verify_clock_prime():
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        def s(g):return (2*g+acb(0,1)*(g*g-1))/(1+g*g)
+        center=s(G)**2
+        flat=acb.integral(lambda g,analytic:s(g)**4,1,G)/(G-1)
+        for X in (4096,65536):
+            mass=arb(0);total=acb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                mass+=k*w;total+=k*w*s(arb(k)/X)**4
+            for name,mean in (('prime',total/mass),('flat',flat)):
+                u,v=(mean/center).real,(mean/center).imag
+                q0=3*(1+u)/8
+                qp=(5-3*u+4*v)/16
+                qm=(5-3*u-4*v)/16
+                assert (q0+qp+qm-1).contains(0)
+                assert ((acb(8*q0/3-1,2*(qp-qm))*center)-mean).contains(0)
+                print(X,name,'conditional label vector',*(q.str(14) for q in (q0,qp,qm)))
+def verify_program_counters():
+    """Check mark selection, inversion from paired flags and the exact success instrument."""
+    from flint import acb
+    with ctx.workprec(144):
+        G = (arb(16385)/16384)**4096
+        def rotor(g):
+            return (2*g+acb(0,1)*(g*g-1))/(1+g*g)
+        center = rotor(acb(G))**2
+        shift = acb(arb(12)/13,arb(5)/13)
+        minimum = (1+center.real)/3
+        paired_minimum = (1+(center*shift).real)/3
+        assert arb('0.62667890') < minimum < arb('0.62667892')
+        assert arb('0.54322852') < paired_minimum < arb('0.54322854')
+        print('single and shifted guarantees',minimum.str(15),paired_minimum.str(15))
+        # The two rows are normalized and supported on disjoint signal sectors.
+        assert (abs(center)**2-1).contains(0)
+        for mark in (1,arb(5)/4,G):
+            y = rotor(acb(mark))**4
+            ket0 = 2+2*y/center
+            ket1 = 2*y+2*y*y/center
+            assert (ket1-y*ket0).contains(0)
+            assert (abs(ket0)**2/24-(1+(y/center).real)/3).contains(0)
+        flat = [acb.integral(lambda g,analytic:rotor(g)**(4*q),1,G)/(G-1) for q in (1,2)]
+        for X in (4096,65536):
+            mass,success = arb(0),arb(0)
+            first,second,retained = acb(0),acb(0),acb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                y = rotor(acb(arb(k)/X))**4
+                weight = k*w
+                p = (1+(y/center).real)/3
+                mass += weight
+                success += weight*p
+                first += weight*y
+                second += weight*y*y
+                retained += weight*p*y
+            for label,(a,b) in (('prime',(first/mass,second/mass)),('smooth',flat)):
+                rate = (1+(a/center).real)/3
+                biased = (a+(b/center+center)/2)/(3*rate)
+                if label == 'prime':
+                    assert (rate-success/mass).contains(0) and (biased-retained/success).contains(0)
+                plus = (1+(a/(center*shift)).real)/3
+                minus = (1+(a*shift/center).real)/3
+                recovered = acb((3*(plus+minus)-2)/(2*shift.real),3*(plus-minus)/(2*shift.imag))*center
+                assert (recovered-a).contains(0)
+                print('program flags',X,label,'rate',rate.str(15),'postselected real',biased.real.str(15),
+                      'raw real',a.real.str(15),'shifted',plus.str(15),minus.str(15))
+
+
 def certify_handoff():
     with ctx.workprec(192):
         G=(arb(16385)/16384)**4096
@@ -3784,6 +3969,12 @@ def verify_split_rotors():
     verify_phase_origin(designs_and_densities)
     certify_handoff()
     verify_prime_fusion()
+    verify_program_rates()
+    verify_program_counters()
+    verify_exposure()
+    check_conditional_counts()
+    verify_clock_prime()
+    certify_acceptance_kernel()
 
 
 def verify_native_compass():
