@@ -4853,6 +4853,189 @@ def verify_matched_prime():
                   'smooth',(15*tag(flat)/32).str(15),'smooth minus prime',paired.str(13),
                   'all-phase gap range', (3*gap/16).str(12),(gap/4).str(12))
 
+def verify_rational_clock_refinements():
+    # Pairs are (speed, local clock), in units of one fifth.
+    alphabet = ((0, 5), (3, 4), (4, 3), (5, 0))
+    assert all(speed**2 + clock**2 == 25 for speed, clock in alphabet)
+
+    def totals(counts):
+        return tuple(sum(n * pair[k] for n, pair in zip(counts, alphabet))
+                     for k in (0, 1))
+
+    direct = (39, 0, 0, 25)
+    first_leg = (0, 4, 27, 1)
+    other_leg = (0, 3, 29, 0)
+    assert sum(direct) == 64 and sum(first_leg) == sum(other_leg) == 32
+    assert totals(direct) == (125, 195)
+    assert totals(first_leg) == (125, 97) and totals(other_leg) == (125, 99)
+    displacements = (totals(first_leg)[0], totals(other_leg)[0])
+    assert displacements == (125, 125)
+    for blocks in (1, 2, 3, 4, 17, 64, 257):
+        ticks = 64 * blocks
+        for high in {blocks // 2, (blocks + 1) // 2}:
+            low = blocks - high
+            direct_clock = totals(direct)[1] * blocks
+            detour_clock = totals(first_leg)[1] * blocks + totals(first_leg)[1] * low + totals(other_leg)[1] * high
+            deficit = Fraction(detour_clock - direct_clock, 5 * ticks)
+            assert deficit == Fraction(2 * high - blocks, 5 * ticks)
+            assert abs(deficit) == Fraction(blocks % 2, 5 * ticks)
+    print('64 ticks, detour minus direct = -1/320 or +1/320; 128 ticks = 0; odd J gives 1/(320 J) in the denominator-five alphabet.')
+
+
+def clock_curve_add(p, q):
+    if p is None:
+        return q
+    if q is None:
+        return p
+    x, y = p
+    u, v = q
+    if x == u:
+        if y == -v:
+            return None
+        slope = (3*x*x + 4*x - 2499)/(2*y)
+    else:
+        slope = (v-y)/(u-x)
+    w = slope*slope-2-x-u
+    return w, slope*(x-w)-y
+
+
+def clock_curve_speeds(point):
+    x, y = point
+    assert y*y == x*(x-49)*(x+51) and x < 0
+    square = -x/49
+    k = Fraction(isqrt(square.numerator),isqrt(square.denominator))
+    assert k*k == square and k != 0
+    t = abs(y/(49*k))/(5*(1+k*k))
+    s = Fraction(7,5)
+    pair = (((s+t*k)/2, (t-s*k)/2), ((s-t*k)/2, (t+s*k)/2))
+    assert sum(v for v,c in pair) == s and sum(c for v,c in pair) == t
+    assert all(v*v+c*c == 1 for v,c in pair)
+    return t, pair
+
+
+def verify_clock_elliptic_curve():
+    p = (Fraction(-1),Fraction(-50))
+    twice = clock_curve_add(p,p)
+    four = clock_curve_add(twice,twice)
+    assert twice == (625,-15600)
+    assert (9*four[0]+6).denominator != 1
+    target=Fraction(57,40)
+    assert (4-Fraction(7,5)**2-target**2)/(Fraction(7,5)**2+target**2)==Fraction(3,1277)
+    # Eight identical adjustable pairs, four inside each of the two detour legs.
+    q = p
+    samples = []
+    for n in range(1,40,2):
+        t,pair=clock_curve_speeds(q)
+        if all(0<=v<=1 and 0<=c<=1 for v,c in pair):
+            difference=(8*t-8*target)/64
+            samples.append((n,float(difference)))
+        q = clock_curve_add(q,twice)
+    print('2P',twice,'4P short-form X',9*four[0]+6)
+    print('target pair clock sum 57/40; irrational slope squared 3/1277; sample odd multiples',samples)
+
+
+def verify_rational_clock_prime_window(prime_power_atoms, floor_certified):
+    with ctx.workprec(148):
+        ratio = (arb(16385) / 16384) ** 4096
+        threshold = arb(207) / 10000
+        for scale in (4096, 65536):
+            mass, marked, signed = arb(0), arb(0), arb(0)
+            for atom, source in prime_power_atoms(scale, floor_certified(scale * ratio)):
+                weight = atom * source
+                t = arb(atom) / scale
+                marker = (2 * t * (t*t - 1) / (1 + t*t)**2)**2
+                higher_clock = (1 + (marker - threshold) / 2) / 2
+                assert 0 < higher_clock < 1
+                mass += weight
+                marked += weight * marker
+                signed += weight * (higher_clock - (1 - higher_clock)) / 320
+            clock = signed / mass
+            delta = clock - (marked / mass - threshold) / 640
+            assert delta.contains(0) and delta.abs_upper() < arb('1e-38')
+            assert (clock < 0 if scale == 4096 else clock > 0)
+            print('Rational detour signed clock',scale,clock.str(13),'absolute discrepancy 1/320')
+
+
+def verify_octarcon_purity_settings():
+    labels = [8*a+b for a in range(8) for b in range(8)
+              if bin(a & b).count('1') % 2 == 0]
+    def transform(label, x):
+        a, b = divmod(label, 8)
+        return x ^ a, (-1) ** bin(b & x).count('1')
+
+    def signal(label, matrix):
+        return sum(sign * matrix[x][target] for x in range(8)
+                   for target, sign in [transform(label, x)])
+
+    def purity(matrix):
+        return sum(value**2 for row in matrix for value in row)
+
+    for eta in (Fraction(0), Fraction(2, 5), Fraction(1)):
+        matrix = [[(1 if i == j else 1-eta) / Fraction(8)
+                   for i in range(8)] for j in range(8)]
+        clocks = [signal(label, matrix) / 320 for label in labels if label]
+        assert (1+320**2*sum(value**2 for value in clocks))/8 == purity(matrix)
+        assert purity(matrix) == (1+7*(1-eta)**2)/8
+    for label in labels[1:]:
+        matrix = [[Fraction(i == j, 8) for i in range(8)] for j in range(8)]
+        for x in range(8):
+            target, sign = transform(label,x)
+            matrix[target][x] += Fraction(sign,16)
+        assert purity(matrix) == Fraction(5,32)
+        assert all(signal(other,matrix)==Fraction(label==other,2) for other in labels[1:])
+
+    from itertools import combinations
+    bits = {label: 1 << i for i,label in enumerate(labels[1:])}
+    contexts = set()
+    for x,y,z in combinations(bits,3):
+        span = tuple(sorted({x,y,z,x^y,x^z,y^z,x^y^z}))
+        if len(span) == 7 and all(v in bits for v in span):
+            contexts.add(span)
+    contexts = sorted(contexts)
+    masks = [sum(bits[v] for v in context) for context in contexts]
+    assert len(contexts) == 30 and len(bits) == 35
+    coverage = max(bin(a|b|c|d|e).count('1') for a,b,c,d,e in combinations(masks,5))
+    chosen = [contexts[i] for i in (0,4,8,13,27,29)]
+    assert coverage == 31 and set().union(*chosen) == set(bits)
+    print('Octarcon real purity: 35 clock means, 7 diagonal and 28 off-diagonal. Within 30 Pauli contexts, five cover at most 31; six cover all 35.')
+
+
+def verify_octarcon_five_rational_bases():
+    from itertools import combinations
+    path = (0,7,1,6,2,5,3,4)
+    pairs = tuple(combinations(range(8), 2))
+    rows = []
+    edges = set()
+    for shift in range(4):
+        order = [(label + shift) % 8 for label in path]
+        basis = [[Fraction(i==j) for j in range(8)] for i in range(8)]
+        for i,j in zip(order,order[1:]):
+            edges.add(tuple(sorted((i,j))))
+            row_i,row_j = basis[i],basis[j]
+            basis[i] = [(3*x-4*y)/5 for x,y in zip(row_i,row_j)]
+            basis[j] = [(4*x+3*y)/5 for x,y in zip(row_i,row_j)]
+        columns = list(zip(*basis))
+        assert all(sum(x*y for x,y in zip(columns[i],columns[j])) == (i==j)
+                   for i in range(8) for j in range(8))
+        rows.extend([[2*col[i]*col[j] for i,j in pairs] for col in columns[:7]])
+    assert edges == set(pairs)
+    prime = 101
+    table = [[v.numerator*pow(v.denominator,-1,prime)%prime for v in row] for row in rows]
+    det = 1
+    for i in range(len(table)):
+        pivot = next(j for j in range(i,len(table)) if table[j][i])
+        if pivot != i:
+            table[i],table[pivot] = table[pivot],table[i]
+            det = -det
+        value = table[i][i]
+        det = det*value%prime
+        for j in range(i+1,len(table)):
+            factor = table[j][i]*pow(value,-1,prime)%prime
+            table[j] = [(x-factor*y)%prime for x,y in zip(table[j],table[i])]
+    assert det == 5
+    print('Five real rational bases: the standard axes and 4 rotated paths give full rank; off-diagonal determinant mod',prime,'=',det)
+
+
 def verify_crt_window():
     from math import gcd
     from fractions import Fraction as F
@@ -5480,6 +5663,11 @@ def verify_split_rotors():
     verify_native_cycles()
     verify_native_cycle_prime()
     verify_crt_window()
+    verify_rational_clock_refinements()
+    verify_clock_elliptic_curve()
+    verify_octarcon_purity_settings()
+    verify_octarcon_five_rational_bases()
+    verify_rational_clock_prime_window(prime_power_atoms, floor_certified)
     verify_matched_prime()
     verify_stationary_clock()
     verify_optimal_stationary()
