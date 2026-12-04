@@ -237,6 +237,18 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 每个复数 $a+ib$ 都可换成行向量分别为 $(a,-b),(b,a)$ 的实二阶矩阵。对一个复联合态作此替换再除以二，便得到迹一的实联合态，母胞块的范数平方与全局纯度同时减半。这个逐态构造把子系统从 $h$ 个复能级增至 $2h$ 个实能级，并保留同一张母胞表。上述四标签例在 $h=1$ 时达到这个倍数。[有理反例与最近实态距离](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427200291)
 
+::: {.proposition #prop-klein64-unbounded-child title="八个母标签所需的精确子系统维数无上界" status="written-proof" proof="pf-klein64-unbounded-child" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Unbounded exact child dimension on eight labels" request="https://github.com/the-omega-institute/trureturing-requests/issues/1512"}
+对每个整数 $k\ge1$，同一组 $64$ 个胞上都有一张有理概率表 $p_k$，使精确实现所需的最小子系统维数为 $k+1$。存在一张单用母系统即可得到的表 $p_\infty$，满足 $\operatorname{TV}(p_k,p_\infty)=\delta+\delta^2$，其中 $\delta=1/(4k+2)$。取 $k=100$，精确实现需要 $101$ 个能级，但与 $p_\infty$ 的总变差距离仅为 $403/161604<0.0025$。
+:::
+
+::: {.proof #pf-klein64-unbounded-child}
+记 $n=2k+1$，$\lambda=4k/n$。使用 Mančinska、Prakash 与 Schafhauser 的奇数维四投影族。四个秩 $k$ 的投影 $P_i$ 作用在 $n$ 维空间上，和为 $\lambda I$，对指标置换对称。可从 $k=0$ 时一维空间上的四个零投影出发构造它们。令 $Q_i=I-P_i$、$\beta=4-\lambda$，用 $Vv=(Q_iv)_i/\sqrt\beta$ 把原空间等距嵌入四个值域的直和。将每个坐标分量投影至 $V$ 的像的正交补。该分量中的向量在 $V$ 的像上的投影消耗原平方范数的 $1/\beta$，故余下的平方范数比例均为 $1-1/\beta$。缩放后得到四个等距嵌入。它们的值域投影作用在 $2k+3$ 维正交补上，秩均为 $k+1$，总和为该空间恒等算子的 $\beta/(\beta-1)$ 倍。这就给出下一项，且构造保持四指标的置换对称。[四投影族，§7.1](https://arxiv.org/abs/2103.01729)
+
+将八个因子标成 $(i,+),(i,-)$，分别取 $P_i,Q_i$。因子之和为 $4I$，故迹 Gram 矩阵除以 $16n$ 就是概率表 $p_k$。除法前的二阶对角块为 $\operatorname{diag}(k,k+1)$。其余各块的两行为 $(t,k-t),(k-t,1+t)$，其中 $t=k(\lambda-1)/3$，由指标对称及对 $j\ne i$ 求和 $\operatorname{tr}(P_iP_j)$ 得到。对这张表的任一正半定 Gram 分解，每对因子的和都是同一个 $T$，四个正号因子的和为 $\lambda T$。这是因为上述各线性关系的差的平方范数都由 Gram 表确定。每对因子之间的读数为零，故支撑正交。在 $T$ 的支撑上，正号因子可写为 $TE_i$，其中 $E_i$ 是与 $T$ 可交换的投影，且 $\sum_i E_i=\lambda I$。取迹并利用 $\gcd(4k,n)=1$，得 $n\mid\operatorname{rank}T$。每对因子的秩之和为 $\operatorname{rank}T$，较大者至少为 $k+1$。原构造达到了这个下界。
+
+取 Bloch 球上正四面体四个方向的秩一投影及其四个补投影。不同正号投影的迹内积为 $1/3$，因子的 Gram 表除以 $32$ 后给出子系统维数为一的极限表 $p_\infty$。在 $16(p_k-p_\infty)$ 中，各对角块的对角元为 $-\delta,+\delta$。其余十二块各有两个对角元 $-\delta+4\delta^2/3,\delta+4\delta^2/3$，两个非对角元均为 $-4\delta^2/3$。将各项取绝对值，加总再除以 $32$ 即得总变差距离。[有理表的显式条目与维数证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427339256)
+:::
+
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
 
 上述相等检验还可用来比较两个输入寄存器的制备。先确定每个寄存器单独容许哪些实密度表，再看它们合在一起可以产生怎样的读数。
