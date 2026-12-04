@@ -110,7 +110,7 @@ $$
 
 **只保留点击总数，怎样在同一截高读出素数幂？** `MODEL` 沿用配对零点读数的[闭路与探测方向](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-unlabeled-native-spectral-probe)，取增益 $1,r$，其中 $r=11379757/30460357$。每槽从同一切指针复位，按带号指令 $t=\pm1$ 走 $(3+t)/2$ 圈并测一次，再补走 $(3-t)/2$ 圈。三个槽共九圈。共同恒定亚光速、理想接合与相同辅助耗时使两路的坐标时和固有时分别相同。给定圈数指令，各槽独立点击，带号点击 $Y=2X-1$ 的条件均值为 $gt$，其中 $g=1$ 或 $r$。
 
-每条记录按 $(1+\gamma^2)^{-1}$ 抽取一个 $|\gamma|\le H$ 的带符号零点纵标，计入重数，记总权重为 $Z_H$。取 $d=\log(9/8)$，令 $J$ 为两个独立均匀 $[0,\tfrac12\log(33/32)]$ 变量之和，独立于纵标。在设置 $(m,\sigma)$（$\sigma=\pm1$）取 $s=\log m+\sigma J$。以 $D=\cos(\gamma(s-d))+\cos(\gamma(s+d))-2\cosh(d)\cos(\gamma s)$ 的五分之一作随机符号 $S$ 的条件均值，因为 $|D|<5$。另取两个独立公平符号 $A,B$，令三个圈数指令为 $(A,B,ABS)$。随机平移用于算术滞后，实际总时长由九圈和复位开销决定。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [三点窗与背景](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+每条记录按 $(1+\gamma^2)^{-1}$ 抽取一个 $|\gamma|\le H$ 的带符号零点纵标，计入重数，记总权重为 $Z_H$。取 $d=\log(9/8)$，令 $J$ 为两个独立均匀 $[0,\tfrac12\log(33/32)]$ 变量之和，独立于纵标。在设置 $(m,\sigma)$（$\sigma=\pm1$）取 $s=\log m+\sigma J$。以 $D=\cos(\gamma(s-d))+\cos(\gamma(s+d))-2\cosh(d)\cos(\gamma s)$ 的五分之一作随机符号 $S$ 的条件均值，因为 $|D|<5$。取两个相互独立的公平符号 $A,B$，且令符号对 $(A,B)$ 独立于 $(\gamma,J,S)$。令三个圈数指令为 $(A,B,ABS)$。随机平移用于算术滞后，实际总时长由九圈和复位开销决定。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [三点窗与背景](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
 `ARGUED` 若 $\beta=\mathbb E S$，则 $\Pr_g(Y=y)=(1+g^3\beta y_1y_2y_3)/8$。任一槽和任意两槽的边缘均匀。点击总数 $C$ 为奇数恰在 $y_1y_2y_3=1$ 时成立，故奇数概率差 $G_m^\sigma=(1-r^3)\beta/2$（一转减两转）的绝对值就是原有序记录的全变差。保留计数或只保留奇偶性都达到这个值。合并 $C=k$ 和 $C=3-k$ 时，反号项等权抵消，两路整个读数同分布。
 
@@ -781,6 +781,20 @@ $$
 前两个频率是素数幂，第三个含两个不同素因子，余项逐元成立。于是 $G_{13}=O_{p,q}(\log T/T)$；对独立重抽的读数，相乘后留下 $ABh_T^2$ 的主项。因 $h_T\log T\to1$，有 $(\log T)^2(G_{13}-G_{12}G_{23})\to-AB$。同一个正矩阵还给出一个可校准的不敏感方向：将标签 $1,pq$ 分别以 $B,-A$ 加权，中间标签的权重取零，一阶频移矩阵就把这个组合送到零。另两条正交方向的特征值偏移为 $\pm h_T\sqrt{A^2+B^2}+O_{p,q}(\log T/T)$。
 
 当 $p=2,q=3,T=284$ 时，对 128 个正纵标的包围区间计算给出 $G_{13}\in(0.00779,0.00780)$，而 $G_{12}G_{23}\in(0.01427,0.01428)$。两种观测使用相同的素数与零点表，拼接时是否保留同一行和同一相位符号决定了可观测差。
+
+## 用空窗标定紧致提升的相位 {#ou-compact-lift-empty-window-calculation}
+
+`MODEL / ARGUED` 空窗也能校准紧致提升的背景。沿用第三章的 $L$，在固定霍普夫标架中把 $v_3i+v_1j+v_2k$ 编成单位向量 $y=(v_3,v_1+iv_2)$，以第一坐标线为记忆窗。若能给第二坐标施加已标定相位 $\alpha$，提升范数平方为 $N_\alpha(y)=1+\operatorname{Re}(e^{i\alpha}z)$，其中 $z=\bar y_1y_2$。一次倾转及其后再转四分之一圈方位的端点分别为 $(4i+3j)/5$、$(4i+3k)/5$。二者的记忆份额同为 $16/25$，在 $\alpha=-\pi/4$ 的读数 $\sqrt2(N_\alpha-1)$ 也同为 $12/25$。 [紧致提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
+
+取 $\delta=1/20$，将四份 $[-1/80,1/80]$ 上的均匀概率密度卷积，再除以卷积在零处的值，得半宽为 $\delta$ 的偶窗 $g$，其余弦变换为 $H(\gamma)=(3\delta/4)\operatorname{sinc}^4(\delta\gamma/4)$，这里 $\operatorname{sinc}(x)=\sin(x)/x$。由经典 RH，零点写为 $1/2+i\gamma$。在每个纵标将相位 $-\pi/2\pm t\gamma$ 的两次范数平方取平均后减去 $1$，以 $H(\gamma)$ 加权，对正负纵标按解析重数求和，得 $Q_t=(\operatorname{Im}z)\sum_\gamma H(\gamma)\cos(t\gamma)$。 [@thm-ou-ch03-imported-rh]
+
+对 $t>\delta$，显式公式给出 $Q_t=(\operatorname{Im}z)(B_t-A_t)$。这里 $A_t=\sum_{n\ge2}\Lambda(n)g(\log n-t)/\sqrt n$，而 $B_t$ 是极点与 Gamma 背景，即在正半轴上将 $2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$ 对 $g(u-t)\,\mathrm du$ 积分。参照窗 $v=\log6$ 没有素数幂且 $B_v>0$，故 $(B_t/B_v)Q_v-Q_t=A_t\operatorname{Im}z$。 [紧支撑二阶连续可微测试的显式公式](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) · [归一化](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+在 $t=\log4$，窗只采到 $2^2$，后一个端点的完整读数比前一个大 $6\log(2)/25$。由 $H(\gamma)\le192\delta^{-3}|\gamma|^{-4}$ 与双侧 Li 和 $\sum_\gamma(\gamma^2+1/4)^{-1}=2+\gamma_{\rm E}-\log(4\pi)<1/20$，两窗共用截高 $|\gamma|\le2500$ 时，乘在 $\operatorname{Im}z$ 上的系数偏差小于 $1/40$，端点差仍大于 $37/250$。在 $t=\log10$，完整读数相同，同一截高的绝对差小于 $9/500$。这里的误差来自遗漏谱项，平衡系数使用完整背景。 [完整 Li 和](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum) · [Li 和上界](https://github.com/the-omega-institute/trureturing/blob/97be6150ea27d5693f8c9d93a1d5976565afedad/D5/S3/Weil/Mertens/IntegratedExplicit/RobinActualWeightedBound.lean#L277) · [平衡推导与尾界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290684048)
+
+相位 $0,-\pi/2$ 已足以恢复 $z$。所有对角相位的范数仍只给出 $z$，而记忆份额 $p=|y_1|^2$ 满足 $p(1-p)=|z|^2$。单位射线上的同读由 $[y_1,y_2]\mapsto[\bar y_2,\bar y_1]$ 给出。例如 $(4/5,3i/5)$ 与 $(3/5,4i/5)$ 同读，份额分别为 $16/25$、$9/25$。若可先作已标定的 Hadamard 混合 $(y_1,y_2)\mapsto(y_1+y_2,y_1-y_2)/\sqrt2$，范数平方变成 $1/2+p$，这两态分别给出 $57/50$、$43/50$。
+
+把算例用于自守提升时，须核定所选窗口的 Petersson Gram 矩阵，并实现相干制备、相位驱动与混合。这里的 Hermitian Gram 矩阵决定提升范数。对另一个问题，固定实参照下的 Gram 秩即使在同一旋子轨道内也可改变，同秩的指针也可分属不同轨道。 [两种方向的精确反例](appendix-g-waist-spin-calibration.md#ou-waist-real-gram-rotor-orbits)
 
 ## 互补可见度与有限高度素数幂响应
 
