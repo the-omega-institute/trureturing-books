@@ -128,6 +128,7 @@
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)
       - [Segmented Octant Clocks and Prime Readouts](appendix-g-octant-path-clock-readouts.md)
     - [G.8.2 Stability of native population calibration](appendix-a-native-population-stability.md)
+      - [Paired Tolerance on the Full Observer Quotient](appendix-a-native-observer-normalizer.md)
     - [G.8.3 Calibrating Native Clock Gain and Weights from Population Records](appendix-g-native-population-clock-calibration.md)
       - [Denominators, frequencies and signed readings of rational clock gaps](appendix-g-rational-clock-gap-readouts.md)
     - [G.8.4 Intermediate Native Phases and Finite-Catalogue Readouts](appendix-g-native-phase-readouts.md)

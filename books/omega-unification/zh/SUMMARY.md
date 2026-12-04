@@ -128,6 +128,7 @@
     - [G.8.1 S 弧与外半圆的同耗时原生读数](appendix-g-s-arc-common-native-readout.md)
       - [八分球路径的分段时钟与素数读数](appendix-g-octant-path-clock-readouts.md)
     - [G.8.2 原生总体校准的稳定性](appendix-a-native-population-stability.md)
+      - [完整观察者商上的配对锐容差](appendix-a-native-observer-normalizer.md)
     - [G.8.3 从总体记录标定原生钟的增益与权重](appendix-g-native-population-clock-calibration.md)
       - [有理钟差的分母、出现频率与带符号读数](appendix-g-rational-clock-gap-readouts.md)
     - [G.8.4 原生门间相位与有限目录读数](appendix-g-native-phase-readouts.md)
