@@ -291,3 +291,49 @@ $$
 \end{aligned}
 $$
 实部测量全区间的中心化计数，虚部比较左右半区间的计数并消去连续线性背景。偶方位只在四次幂中心取实部，奇方位按上述余弦和正弦相位组合两项。
+
+### 去除全部素因子贡献 {#ou-native-prime-normalizer-prime-divisor-reduction}
+
+在上面的任一种单侧倒数相位表示中，将因子 $d$ 限为素数。对保留中心 $T^2/L^4\le x\le T^C$，这整类项在与 $a_m$ 配对前一致为 $O(T^{-1/3}L^4)$。删去窄小分母邻域后仍有幂次节省。因此固定斜率的带符号估计可化到无平方因子的合数。
+
+对素因子项逆用同一 Poisson 恒等式。Gevrey 尾界允许恢复删去的因子和谐波，零谐波仍可忽略。除小于任意固定负幂的误差外，所得系数为
+$$
+ \frac{T}{2\pi N(T)\sqrt{x}}\sum_n K((n-x)/H)\log\operatorname{rad}(n),
+ \qquad H=x/T.
+$$
+这里 $\log\operatorname{rad}(n)=\sum_{p\mid n}\log p$，且 $\log n-\log\operatorname{rad}(n)=\sum_{p^j\mid n,\,j\ge2}\log p$。带 $\log n$ 的测试本身小于任意固定负幂。在紧窗 $|v|\le A$ 中把 $\log x+\log(1+v/T)$ 展开到足够高的固定阶。由于 $A/T$ 至多为某个固定负幂，且整数窗上 $|K|$ 之和为 $O(H\log(2+A))$，余项可忽略。对每项 $v^jK(v)$ 在所有整数上用 Poisson 求和。其变换是 $2\pi w(-r)$ 的固定阶导数，在 $r=0$ 和非零 $r=2\pi H\ell$ 的读数都落入 Gevrey 尾部。
+
+对完全幂余项，先在 $d\mathbb Z$ 上用 Poisson 求和去除 $d=p^j\le Y$。令 $D=x/T^{2/3}$。在 $Y<d\le D$ 时，归一化步长 $d/H$ 有正下界，每条等差数列上 $|K|$ 之和为 $O(\log(2+A))$。这些幂的总对数权重为 $O(\sqrt{D}L^2)$，归一化后为 $O(T^{-1/3}L\log(2+A))$。
+
+若 $d>D$，窗中的 $n=d\ell$ 满足 $\ell\le2T^{2/3}$。固定 $\ell$，对加法坐标的每个单位格统计相对宽度 $O(1/T)$ 的 $d$ 区间中各指数对应的整数底数。每格有 $O(L+\sqrt{x/\ell}/T)$ 个完全幂，每个对数权重为 $O(L)$。使用 $K$ 的调和包络再对 $\ell$ 求和，归一化上界为
+$$
+ O\big(\log(2+A)[T^{2/3}L/\sqrt{x}+T^{-2/3}]\big)=O(T^{-1/3}L^4).
+$$
+乘上 $O(\log L)$ 的系数绝对和后，素因子项仍可忽略。窄小分母邻域沿用此前的绝对界。含平方因子的 $d$ 的 Möbius 权重均为零。
+
+### 去除仅含最小素数的因子 {#ou-native-prime-normalizer-small-prime-support}
+
+固定 $0<c<e^{-2}$，令 $z=cL^2$。每个保留中心处，最大素因子不超过 $z$ 的全部因子项的绝对和为 $O(\exp(-c_1 L/\log L))$，其中 $c_1>0$。先利用 Gevrey 尾界删去倒数参数 $2\pi kH/d>2$ 的谐波。余下的 $O(d/H)$ 个谐波使每个因子的归一化绝对贡献为 $O(x^{-1/2})$。取 $\sigma=1/2-1/(2\log L)$，仅由不超过 $z$ 的素因子组成的平方自由因子数至多为 $X^\sigma\prod_{p\le z}(1+p^{-\sigma})$。
+
+由 $\log x\ge2L-4\log L$、$X/x=1+O(A/T)$，商 $X^\sigma/\sqrt{x}$ 至多为 $\exp(-(1+o(1))L/\log L)$。素数定理和分部求和给出 $\sum_{p\le z}p^{-\sigma}=(1+o(1))z^{1-\sigma}/[(1-\sigma)\log z]=(e\sqrt c+o(1))L/\log L$。这上界控制欧拉乘积的对数，且 $e\sqrt c<1$，故得到严格节省。由于用了绝对值，窄有理邻域排除后仍成立。平方自由合数余项可进一步限制为最大素因子超过 $cL^2$ 的因子。
+
+### 小余因子的带符号双线性和 {#ou-native-prime-normalizer-small-cofactor}
+
+对每个保留中心令 $M=\lfloor\min(x^{1/4},T)/L^{18}\rfloor$、$Z=X/(M+1)$。沿用相同的截断和高度权重，
+$$
+ S_x=-\frac{\sqrt{x}}{N(T)}\sum_{m\le M}\frac{\mu(m)}m
+   \sum_{\substack{p\ \mathrm{为素数},\ p\le Z\\Y<mp\le X}}
+       \frac{\log p}{p}\sum_{k\le B_*} e^{2\pi i kx/(mp)}w(2\pi kH/(mp))
+   +O(L^{-3}).
+$$
+按素因子拆开 $\log d$。对 $p\mid n$，系数 $-\sum_{d\mid n,\,p\mid d}\mu(d)$ 在 $n$ 是 $p$ 的幂时为一，其余时为零。因此逆用 Poisson 后，来自 $p\le Z$ 的对数只出现在完全幂上，因为 $Z<x-AH$。用同一单位格计数，其归一化贡献有幂次节省。对 $p>Z$ 的部分写 $d=mp$，则 $m\le M$，$p>m$，且 $-\mu(mp)=\mu(m)$。固定 $m$ 补全内层素数和，再扣回加入的项，得到上式的符号。
+
+为估计补全误差，在 $y=x/m$ 使用素因子证明，并令 $J=ML^{10}$，以 $y/J$ 切开完全幂。归一化误差为
+$$
+ O\big(J^{-1/2} L\log(2+A)+\log(2+A)(JL/\sqrt y+\sqrt J/T)\big).
+$$
+大完全幂的互补因子至多为 $2J$，单位格计数沿用上文。由 $J\le T/L^8$，缩放后的下截断低于切点。乘 $m^{-1/2}$ 后求和，三项分别为 $O(L^{-3})$、$O(JML^2/\sqrt{x})$ 和 $O(\sqrt{JM}L/T)$，合计 $O(L^{-3})$。补全时 $Y/M^2$ 至少为 $L^{34}$ 阶，所以 $p>m$ 且乘积 $mp$ 唯一确定这一对。窄有理邻域沿用原绝对界。这个等价式保留原系数 $a_m$，剩余双线性和仍需带符号相消估计。
+
+### 去除素因子数特别多的因子 {#ou-native-prime-normalizer-large-factor-count}
+
+固定 $0<\varepsilon<1/2$，令 $J=\lceil(1/2+\varepsilon)\log X/\log\log X\rceil$。数出由 $J$ 个互异素数组成的子集及其倍数，得到不超过 $X$ 且至少含 $J$ 个互异素因子的整数至多有 $X(e\sum_{p\le X}p^{-1}/J)^J$ 个。Mertens 估计给出 $X^{1/2-\varepsilon+o(1)}$。由每个因子的归一化绝对贡献为 $O(x^{-1/2})$，这部分合计为 $O(x^{-\varepsilon/2})$。大素因子和窄有理邻域限制均可保留。这里截断的是因子 $d$ 的素因子个数。
