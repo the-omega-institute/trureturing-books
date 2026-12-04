@@ -110,6 +110,10 @@ The biases reverse order by size between $H=512$ and $1024$.
 
 On the fixed latitude, take a sufficiently small known heat scale $s$, a common cutoff $T\ge4/s$ and the specified drift and background bounds. The four Gaussian spectral readings then control the signed coordinate to within a constant times the reading error. Endpoints related by reflection in the transverse coordinate give the same ideal readings at matched drift and background. [Stability estimate for the four heat readings](appendix-f-finite-cap-heat-traces.md#ou-heat-four-gaussian-latitude)
 
+## Three prime pairs for a Gaussian waist clock {#ou-waist-gaussian-clock-prime-pairs}
+
+The [three-pair Gaussian clock calculation](appendix-g-waist-spin-calibration.md#ou-waist-gaussian-clock-prime-pairs) gives the common error radius for distinguishing the equal-length routes when one prime may fail in each preparation.
+
 ## Reading prime powers from click parity after nine laps {#ou-waist-odd-count-single-cutoff}
 
 In the nine-lap, three-slot model, the parity of the click count retains the total variation distance of the full record. An empty window at the same height cutoff calibrates the population odd-count gaps for estimating prime-power weights. [Parity readout, window and cutoff error](appendix-g-two-route-arrival-and-proper-time.md#ou-nine-lap-prime-power-contrast)
