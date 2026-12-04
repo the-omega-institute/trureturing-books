@@ -195,6 +195,7 @@
     - [固定原生轨道的统一负反射证书](appendix-h-native-uniform-reflection-certificate.md)
     - [H.2.2 具有正反射型的随机化 Hopf 读数](appendix-h-randomized-hopf-readout.md)
     - [H.2.3 圆弧体内在度量上的正转移](appendix-h-actual-guarded-intrinsic-epoch.md)
+      - [实际 θ 素数幂钟的精确误差](appendix-h-actual-theta-clock-errors.md)
     - [半圆停向的固定时延检验](appendix-h-stopped-semicircle-test.md)
     - [四谱共同截止的两次时钟读数](appendix-h-four-spectrum-clock-readings.md)
     - [单态连续提升的轻谱 CP 时间窗](appendix-a-light-spectrum-cp-window.md)
