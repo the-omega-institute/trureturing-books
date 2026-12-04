@@ -18357,6 +18357,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_purity",
+      "kind": "theorem",
+      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
+      "line": 144,
+      "signature": "theorem two_sheet_purity (r : ℚ) (M : State) (k : ℕ) : let N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.uniform_gate_twirl": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.uniform_gate_twirl",
+      "kind": "theorem",
+      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
+      "line": 42,
+      "signature": "theorem uniform_gate_twirl (X : Mat) : gateMean X = (X.trace / 4) • (1 : Mat)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/NonobtuseFamilyFixedVector.exists_fixed_ne_zero_of_pairwise_inner_nonneg": {
       "module": "D5/S3/Quantum/AURICOmega/NonobtuseFamilyFixedVector",
       "name": "D5.S3.Quantum.AURICOmega.NonobtuseFamilyFixedVector.exists_fixed_ne_zero_of_pairwise_inner_nonneg",
