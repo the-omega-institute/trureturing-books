@@ -308,7 +308,7 @@ t^{k(k-1)}
 \prod_{\ell=0}^{k-1}H_\ell .
 $$
 
-有界带宽保证展开在均方下成立。最后一个乘积是幂函数的 Gram 行列式，可由逐次减去低次多项式的正交投影得到。所有 $k$ 阶主子式之和与最大的 $k$ 个特征值的乘积同阶，因此按递减次序排列的第 $k$ 个特征值具有 $t^{2(k-1)}$ 阶。各阶互异，故最小特征值渐近等于完整行列式除以所有 $d$ 阶主子式之和。从连续指标 $0,\dots,d$ 删去指标 $r$，上式的 Vandermonde 比变成 $\binom{d}{r}$，再用平方和 $\sum_r\binom dr^2=\binom{2d}d$ 即得常数。如果只有 $s<m$ 个带符号纵标，所有滞后的秩都至多为 $s$。七个相位探针可以线性无关，投影后的功率却仍会抹去第四滞后的符号。附录的[五个记忆探针算例](appendix-a-transfer-spectrum.md#ou-app-seven-probe-memory)给出两种具有相同投影功率的制备，直接读取记忆分块可以区分它们。有限清单还有另一种分辨极限。在同一原生门和同一总时长下，两种短弧分割可在高度 128 以下的 42 枚正零点上逐项同读，折路增量律之间仍有正的搬运距离。[附录 I.3 给出这对制备及分辨率界](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-parity-split-finite-ordinates)。
+有界带宽保证展开在均方下成立。最后一个乘积是幂函数的 Gram 行列式，可由逐次减去低次多项式的正交投影得到。所有 $k$ 阶主子式之和与最大的 $k$ 个特征值的乘积同阶，因此按递减次序排列的第 $k$ 个特征值具有 $t^{2(k-1)}$ 阶。各阶互异，故最小特征值渐近等于完整行列式除以所有 $d$ 阶主子式之和。从连续指标 $0,\dots,d$ 删去指标 $r$，上式的 Vandermonde 比变成 $\binom{d}{r}$，再用平方和 $\sum_r\binom dr^2=\binom{2d}d$ 即得常数。如果只有 $s<m$ 个带符号纵标，所有滞后的秩都至多为 $s$。七个相位探针可以线性无关，投影后的功率却仍会抹去第四滞后的符号。附录的[五个记忆探针算例](appendix-a-transfer-spectrum.md#ou-app-seven-probe-memory)给出两种具有相同投影功率的制备，直接读取记忆分块可以区分它们。有限清单还有另一种分辨极限。在同一原生门和同一总时长下，两种短弧分割可在高度 128 以下的 42 枚正零点上逐项同读，折路增量律之间仍有正的搬运距离。[附录 I.3 给出这对制备及分辨率界](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-parity-split-finite-ordinates)。 `ARGUED` 若改用全谱 $\operatorname{sinc}^4$ 权，取 $0<t<1/512$，则在这个区间内除至多可数个 $t$ 外，同时精确保留五相位 Gram 的四个余弦滞后与二阶矩恰需六对实际零点。六对来自五维矩凸包，五对的障碍来自全谱的三次对数项。[实际零点对的精确压缩](appendix-a-prime-weights-at-critical-bandwidth.md#ou-five-phase-exact-zero-pair-compression)
 
 若随弧缩短而扩大带宽，需要扩多快？令 $B\to\infty$，把中心泊松谱限制到 $|\Gamma|\leq B$ 后重新归一化，沿用[截断谱的归一化](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-spectrum-cutoff-refinement) $A_{\rm P}$。记三通道矩阵的最小特征值为 $\sigma(B,t)$。
 
@@ -862,7 +862,7 @@ $$
 
 因此将 $zG_0(z)$ 求导即可由均匀标架测出 $\Re F$。谱律与其符号反射在该扫描下给出相同读数。取向偏置则给出 $\Im F(z)=(z^2\Im G_\eta(z))'/(\eta z)$。如果扫描覆盖每个正的 $z$，即可恢复完整特征函数。对于上述积分反演，连续性已经足够。若仪器直接读取绝对距离，取支撑中点 $0$ 和第二原点 $a>0$也能恢复支撑在 $[-S,S]$ 的有符号时钟律。两路距离律各有总变差误差 $\eta$ 时，最坏误差增益为 $2\lceil S/a\rceil-1$。[双原点的反射推导与输运界](appendix-c.md#ou-appc-folded-clock-origins)
 
-在零附近，[泊松制备的全谱尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出 $1-G_0(z)=(A/4)z[\log(1/z)+B+1/2]+O(z^2\log^2(1/z))$。配对纵标的导数 $\mu$ 给出 $\Im G_\eta(z)=\eta\mu z/3+o(z)$。这些结论比较同一几何弧角和同一带符号谱律。观测依靠经过标定的标架标签和几何相位的实数提升，由取向偏置提供符号信息。
+在零附近，[泊松制备的全谱尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出 $1-G_0(z)=(A/4)z[\log(1/z)+B+1/2]+O(z^2\log^2(1/z))$。配对纵标的导数 $\mu$ 给出 $\Im G_\eta(z)=\eta\mu z/3+o(z)$。这些结论比较同一几何弧角和同一带符号谱律。观测依靠经过标定的标架标签和几何相位的实数提升，由取向偏置提供符号信息。附录的[素数二双击实验](appendix-g-native-phase-readouts.md#ou-prime-two-coincidence-slip)在随机化共同相位后也能分辨一对反射谱制备。
 
 `MODEL / ARGUED` 如果仪器只保留每对曝光的无序喉道读数，怎样找回零点的符号并辨认路线？在单位三球的圆腰面上，从 $(e_1+e_3)/\sqrt2$ 到 $\cos C\,e_2-\sin C\,e_3$，取 $0<C<\pi/4$。两条大圆弧路线分别经 $e_3$ 和经 $e_1,e_2$，等长且同速。沿各路平行输运各自的初始切向量，所得终端方向 $u_1,u_2$ 正交。给两根指针配上共同的单位法向 $n$，使终端指针为 $(n+u_j)/\sqrt2$。第一档直接读数，第二档在终点施加同一个保向旋转。在有序横向标架 $(u_1,u_2)$ 中，把第二档方向定在 $(\pi/2-a)/4$ 与 $\pi/2+(\pi/2+a)/4$，其中 $a=2\arcsin(1/19)$。两根指针在 $n$ 上的平方投影都从 $1/2$ 升到 $21/40$。这一制备保持两根指针的内积，因而可用同一个保向旋转实现。
 

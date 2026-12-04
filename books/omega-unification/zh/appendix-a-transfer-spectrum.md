@@ -792,7 +792,8 @@ $$
 
 ### 小频带内的最优正权相位压缩 {#ou-appa-li-cayley-positive-compression}
 
-对支撑无限的偶概率谱，以至多 $m$ 个正权节点逼近低带宽算子的误差为 $b^{2m}$ 阶。Gauss 求积给出该阶，首项常数由首个未匹配偶矩及有限维算子逼近决定。 [最优常数与实际零点约束](appendix-a-prime-weights-at-critical-bandwidth.md#ou-appa-positive-phase-compression-details)
+对支撑无限的偶概率谱，以至多 $m$ 个正权节点逼近低带宽算子的误差为 $b^{2m}$ 阶。Gauss 求积给出该阶，首项常数由首个未匹配偶矩及有限维算子逼近决定。 [最优常数与实际零点约束](appendix-a-prime-weights-at-critical-bandwidth.md#ou-appa-positive-phase-compression-details)若指定有限组读数并要求精确匹配，可用实际零点对的[五相位与二阶矩配重](appendix-a-prime-weights-at-critical-bandwidth.md#ou-five-phase-exact-zero-pair-compression)。
+
 
 ### 几份储存信号能辨认同一个隐藏相位？ {#ou-five-prime-station-registers}
 

@@ -791,7 +791,8 @@ For the layout $1,2,3$, write $\delta_i$ for the raw mixed-trace differences in 
 
 ### Optimal positive phase compression at small bandwidth {#ou-appa-li-cayley-positive-compression}
 
-For an even probability spectrum of infinite support, approximation by at most $m$ positively weighted nodes has error of order $b^{2m}$ at small bandwidth. Gaussian quadrature gives this order. The first unmatched even moment and a finite-dimensional operator approximation determine the leading constant. [Optimal constant and restriction to actual zeros](appendix-a-prime-weights-at-critical-bandwidth.md#ou-appa-positive-phase-compression-details)
+For an even probability spectrum of infinite support, approximation by at most $m$ positively weighted nodes has error of order $b^{2m}$ at small bandwidth. Gaussian quadrature gives this order. The first unmatched even moment and a finite-dimensional operator approximation determine the leading constant. [Optimal constant and restriction to actual zeros](appendix-a-prime-weights-at-critical-bandwidth.md#ou-appa-positive-phase-compression-details) To match a fixed list of readings exactly, see the [reweighting of actual pairs for five phases and a second moment](appendix-a-prime-weights-at-critical-bandwidth.md#ou-five-phase-exact-zero-pair-compression).
+
 
 ### How many stored signals can identify one hidden phase? {#ou-five-prime-station-registers}
 

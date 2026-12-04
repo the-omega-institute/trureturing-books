@@ -4,7 +4,7 @@ The [smoothing-window experiments](ch03-s04-s11-composable-smoothing-windows.md#
 
 ## The truncated zero spectrum near critical bandwidth {#ou-app-window-tail}
 
-[Prime-power weights at critical spectral bandwidth](appendix-a-prime-weights-at-critical-bandwidth.md).
+[Prime-power weights at critical spectral bandwidth](appendix-a-prime-weights-at-critical-bandwidth.md). The cutoff also affects sequential clock projections, as in the [last-pass waist reading](appendix-a-prime-weights-at-critical-bandwidth.md#ou-unread-waist-terminal-pass) and the [arrival filter for matching binary records](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-binary-tie-arrival-filter).
 
 <a id="ou-appc-pooled-direction-bins"></a>
 

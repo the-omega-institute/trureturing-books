@@ -212,7 +212,7 @@ $$
 
 ## 平滑计数如何辨认分割的动量区间？ {#ou-finite-band-variance-gap}
 
-取傅里叶窗 $\widehat g(h)=[1-(8h/7)^2]_+^2$。对按重数计入的正零点，把原点均匀取在归一化后的高度窗内，用 $g$ 作平滑计数，方差趋于 $49/320$。在强度为 $1$ 的平稳标量行列式点过程模型中，长度为 $1$ 的完全占据动量集 $E$ 给出结构因子 $S_E(h)=1-|E\cap(E+h)|$，相应方差为 $V(E)=\int|\widehat g(h)|^2 S_E(h)\,dh$。比较 $I=[0,1]$ 与 $E_\delta=[0,1-\delta]\cup[1,1+\delta]$，其中 $0<\delta\le1/8$。当 $2\delta\le|h|\le7/8$ 时，两个结构因子都等于 $|h|$。它们在近原点处的差是底宽 $2\delta$、峰高 $\delta$ 的三角形（取正频率）。因此 $V(I)=49/320$，方差差随 $\delta$ 趋零以 $2\delta^2$ 为首项，而到最近单位区间的 $L^1$ 距离是 $2\delta$。在分割 $\delta=1/8$ 处，方差差为 $4816531/169414560$。[带限方差推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294519185)
+取傅里叶窗 $\widehat g(h)=[1-(8h/7)^2]_+^2$。由经典黎曼猜想 [@thm-ou-ch03-imported-rh] 的临界线输入，对按重数计入的正零点，在 $[0,T\log T/(2\pi)]$ 上均匀抽取展开坐标的原点，用 $g$ 作平滑计数，方差趋于 $49/320$。在强度为 $1$ 的平稳标量行列式点过程模型中，长度为 $1$ 的完全占据动量集 $E$ 给出结构因子 $S_E(h)=1-|E\cap(E+h)|$，相应方差为 $V(E)=\int|\widehat g(h)|^2 S_E(h)\,dh$。比较 $I=[0,1]$ 与 $E_\delta=[0,1-\delta]\cup[1,1+\delta]$，其中 $0<\delta\le1/8$。当 $2\delta\le|h|\le7/8$ 时，两个结构因子都等于 $|h|$。它们在近原点处的差是底宽 $2\delta$、峰高 $\delta$ 的三角形（取正频率）。因此 $V(I)=49/320$，方差差随 $\delta$ 趋零以 $2\delta^2$ 为首项，而到最近单位区间的 $L^1$ 距离是 $2\delta$。在分割 $\delta=1/8$ 处，方差差为 $4816531/169414560$。[带限方差推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294519185)
 
 ## 三点相关能恢复多少相干相位？ {#ou-determinantal-phase-recovery}
 
@@ -313,6 +313,36 @@ $$
 
 `CERT` 采用同高度配对，名义时延 $h_0=1/20$ 时，两路的同号概率相差约 $0.33171$。同号与异号各自等分为两种有序记录，所以只留同号判定位就保留了全部总变差距离。若两路的时延各自偏离名义值至多 $0.001$，且时延的选取与第一次测量的符号无关，距离仍大于 $0.29938$。余弦在所用的相位范围严格递减，两个相位区间最早在 $2\gamma_1(h_0+\varepsilon)=2\gamma_2(h_0-\varepsilon)$ 时相接。因此首次容许两路分布重合的时延误差半径为 $h_0(\gamma_2-\gamma_1)/(\gamma_2+\gamma_1)\approx0.00979515$。在时延误差半径为 $0.001$ 时，每路同号概率的报告绝对误差达到最小概率差的一半时首次容许共用报告，约为 $0.14969017$。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346198927)
 
+<a id="ou-unread-waist-terminal-pass"></a>
+
+**只读末次投影时的腰面路线差。** `MODEL` 若中间的投影照常进行，但只报告最后一位，先离开制备直线、后来返回的试验也能贡献一次通过。取有理腰球面上的等长一转与两转路线，两路以同一恒定亚光速从同一点出发，瞬时转向且无停留，故有共同的到达事件和固有时。两路平行输运同一个初始指针，选择给出较小终端夹角 $\Delta$ 的折点，弦距平方为 $17056900/1895470369$，故 $u=\sin^2(\Delta/2)=4264225/1895470369$。[等长腰面路线与有理弦距](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+以一转路线的到达方位为零，共用分析器把方位 $\varphi$ 编码为 $e^{i\varphi J/2}\psi_H$，其中 $J$ 乘以纵坐标的符号，$\psi_H$ 是上述按重数赋倒平方权、截高为 $H$ 的单位制备态。令 $P$ 投到此直线，$Q=I-P$。仪器在到达时和随后每隔 $h=T/n$ 个相位时间施加二值吕德斯投影，共 $n+1$ 次。到达后的相位演化由同一生成元 $G$ 乘以带符号纵坐标，单步演化为 $W=e^{ihG}$。每次忽略结果的投影将 $\rho$ 更新为 $P\rho P+Q\rho Q$。有限维记录寄存器的偏迹恒等式给出该分块公式。[未读记录的边缘态恒等式](lean:D5/S3/Quantum/Decoherence/NonselectiveMarginalization.nonselective_recording_marginal)
+
+`ARGUED` 由于 $J\psi_H\perp\psi_H$，到达时的未读投影给两条初始方向 $\psi_H,J\psi_H$ 分配权重 $\cos^2(\varphi/2),\sin^2(\varphi/2)$。令 $p_P,p_Q$ 分别为从这两个方向继续测量得到的末次通过概率，以所有发射为分母，则一转减两转的末次差为 $g_n=u(p_P-p_Q)$。要求每次都通过时，差为 $u|a|^{2n}$，其中 $a=\langle\psi_H,W\psi_H\rangle$。若两个报告各有绝对误差半径 $\eta$，末次报告的闭区间恰在 $|g_n|>2\eta$ 时分离。
+
+`NUM` 取 $H=23$ 和四个 $1/50$ 间隔。窗内两个正纵坐标分别在 $[14.134724,14.134726]$ 和 $[21.022039,21.022041]$，均为单零点。可将各复振幅除以相应的制备振幅，此时 $P$ 取带权均值，$Q$ 扣除该均值。逐步乘相位并作这两个投影，把末次通过的各历史的范数平方相加，得到末次差 $[0.000913154,0.000913179]$，全通过差 $[0.001437473,0.001437481]$。两种读法都区分路线，数值差不同。[双纵坐标窗](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time) · [区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342420795)
+
+`ARGUED` 固定总相位时间 $T>0$，令非空截高 $H_n$ 满足 $H_n\log n/n\to\lambda\in[0,\infty)$。在经典 RH 与计重零点计数律下，
+
+$$
+g_n\ \longrightarrow\ u\exp\!\left(-\frac{\lambda T^2}{2\pi Z}\right),
+\qquad Z=\sum_{\gamma>0}\frac{m_\gamma}{\gamma^2}.
+$$
+
+由正负对称，$a$ 为实数。用 $hH_n\to0$ 对余弦展开，一步离开制备直线的概率 $\ell=1-a^2$ 渐近由 $h^2N(H_n)/Z_{H_n}$ 给出，故 $n\ell\to\lambda T^2/(2\pi Z)$，全通过差趋于上式。末次差还需控制返回。对 $0<a<1$，令 $x=QW^*\psi_H/\sqrt{\ell}$，将 $QWQ$ 在补空间写成极分解 $V(I_Q-(1-a)xx^*)$。由 $V$ 的幂构成的 Gram 矩阵控制首次进入制备直线的振幅之和，给出从任意补空间单位向量在 $n$ 步内首次通过的概率上界
+
+$$
+B_n=\min\!\left(1,\frac{n\ell\|A_n\|}{(1-(1-a)/2)^2}\right),
+\qquad A_n=\frac1n\sum_{j=0}^{n-1}(V^*)^jxx^*V^j .
+$$
+
+从 $P$ 出发的返回贡献和从 $Q$ 出发的末次通过概率都至多为 $B_n$，所以 $|g_n-ua^{2n}|\le u B_n$。若 $\ell=0$，两个子空间都不变。若 $\lambda=0$，由 $n\ell\to0$ 得 $B_n\to0$。
+
+若 $\lambda>0$，把 $V$ 在 $P$ 上延拓为恒等。从分块矩阵可见延拓与 $W$ 的算子范数差为 $O(\sqrt{\ell})=o(hH_n)$，因为 $\sqrt{N(H_n)/Z_{H_n}}/H_n\to0$。对接近零的相角，正弦与相角的差是更高阶，故除以 $hH_n$ 后，两个相角算子的范数差为 $o(1)$。又因 $x$ 渐近为归一化的 $-iG\psi_H$，乘上 $G$ 恰消去倒平方权，使缩放后的高度分布由 $N(yH)/N(H)\to y$ 控制。由此，$V$ 的归一化相角在向量 $x$ 中的谱分布趋于 $[-1,1]$ 上的均匀分布。计算 $A_n$ 的平方 Hilbert–Schmidt 范数时，若两个归一化相角相距至少 $d>0$，归一化几何和的模至多为 $\pi/(TH_n d)$。靠近对角线的贡献可用极限分布无原子性任意压小。因此 $\|A_n\|\to0$，末次差和全通过差有相同极限。[零点计数](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [补空间返回估计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342420795)
+
+单对正负模给出一个对照。另取相位步长使 $n\ell\to1$，例如 $n=m^2$、单模步角为 $2\arctan(1/(2m))$。此时两状态以概率 $\ell$ 互换，从两个初态出发的末次通过率之差为 $(1-2\ell)^n\to e^{-2}$，全通过率为 $(1-\ell)^n\to e^{-1}$。只控制累计离开量不足以令两种读法具有同一极限。固定 $T$ 的实际零点谱论证还用到了补空间中的谱扩展，范围是上述有限 $\lambda$。[单对模的计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342420795)
+
 **共用起点的两次保真度读数（模型内算例）。** 在折路到达转角的同一个坐标时刻比较两路的前缀。以一段弧长除以光速为时间单位，直达路仍在等待，两路此时的固有时依次为 $5/3$ 和 $4/3$。令相干钟的相位时间随固有时按 $3q/5$ 的比例增长，得到时延 $q$ 和 $4q/5$。从同一全谱初态分别制备出发态和两个前缀态，每个带符号模的权重为 $m_\gamma/(2Z\gamma^2)$。在 $|\gamma|\le 12/(5q)$ 内选一个正交投影，两对状态共用它。要求三种制备各有至少一半的接受概率，读数为每对两次都接受后归一化态的平方重叠。
 
 设 $a_1=1$、$a_2=4/5$。从各带内前缀态扣除沿带内出发态的分量，再除以对应全谱缺差（$1$ 减平方重叠）的平方根。在零点计数公式中令 $u=q\gamma$，截取频带后得到 $0\le u\le12/5$ 的积分。全谱归一化使用 $1-\cos(a_i u)$ 的权重，其除以 $u^2$ 后在零点附近有界、在无穷远可积。由此两条余量的归一化 Gram 矩阵随 $q\downarrow0$ 趋于 $B$。若令 $f_i(u)=(e^{ia_i u}-1)/(u\sqrt{a_i})$，则 $B_{ij}=\pi^{-1}\int_0^{12/5}\Re(\overline{f_i(u)}f_j(u))\,du$。分部积分可用 $J(s)=s\operatorname{Si}(sR)-(1-\cos(sR))/R$、$R=12/5$ 计算各元，$B_{ij}=[J(a_i)+J(a_j)-J(|a_i-a_j|)]/(\pi\sqrt{a_i a_j})$，其中 $\operatorname{Si}(v)=\int_0^v(\sin u)/u\,du$。区间复算给出 $B_{12}\simeq0.59637448$，两个对角元约为 $0.65481$ 和 $0.55298$，各自超过 $1/2$，所以分别标定时各对都能精确保留。共用投影还须控制余量的线性组合。记第 $i$ 个前缀的接受概率为 $r_i$。完全保真时，投影后去掉所接受起点的方向，归一化余量的范数平方就是 $r_i$。由于两个输入前缀都趋近出发态，二者的接受概率之差趋于零。输出端的归一化余量范数均至少为 $1/\sqrt{2}$，两者的范数之差趋于零，因而第一条乘 $3$ 减第二条乘 $4$ 的范数平方下极限至少为 $1/2$。正交投影与去除出发方向的操作都不放大范数，而带内同一组合的极限平方范数小于 $0.428$，故共用投影无法同时精确保留两项。
@@ -320,6 +350,29 @@ $$
 `ARGUED` 现在求最优通过率，允许它低于前例要求的 $1/2$。固定 $R>0$ 和两个相异的正时延比例，取频带 $|\gamma|\le R/q$，把前述积分的上限换为 $R$ 来定义 $B$。允许对每个 $q$、指定的频带与时延重新标定同一个正交投影。以起点和两个前缀中最低的通过率衡量这次标定。记 $B$ 的对角元为 $x,y$，交叉项的模为 $h$，且 $m=\min(x,y)$。在 $q\downarrow0$ 时，秩至多二的投影精确保留两项保真度的最优通过率趋于 $\rho_2=(xy-h^2)/(x+y-2h)$。秩至多三时，若 $h\le m$，极限是 $m$，否则仍是 $\rho_2$。为看出维数的作用，取通过率收敛的子列。三个输入态彼此趋近，因此通过率有共同极限 $r$，两个归一化输出余量的极限 Gram 矩阵 $C$ 的对角元同为 $r$，且 $0\preceq C\preceq B$。扣除起点所占的一维后，秩二要求两个余量共线，故 $|C_{12}|=r$。秩三容许 $0\le |C_{12}|\le r$。把相位对齐 $B_{12}$ 后，$B-C$ 的行列式条件分别为 $(h-r)^2\le(x-r)(y-r)$ 与 $\max(0,h-r)^2\le(x-r)(y-r)$。结合 $r\le m$ 即得两种上界。将最优 $C$ 略微缩小以留出余量，再按实际全谱缺差调整两条余量的长度，就得到精确保真的压缩映射，可利用带内的空余维数实现为正交投影。更高秩亦受上述秩三界约束。取本例的时延比例，$R=12/5$ 时两种极限均约为 $0.42772310$，$R=6$ 时分别约为 $0.87908581$ 和 $0.89118549$。[压缩映射、秩约束与带宽积分](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320360319) · [多个时延的投影极限](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-coherent-prefix-many-delays)
 
 回到 $a_1=1$、$a_2=4/5$ 和 $R=12/5$，保留整个频带的谱投影仍能辨路。记 $b(q)=q\log(1/q)/(2Z)$。当 $q$ 充分小时，即使两个时延各偏离至多 $q/20$，且每个平方重叠读数各有至多 $b(q)/100$ 的绝对误差，直达路的报告缺差仍比折路大 $b(q)/16$ 以上。事实上，在归一化时延 $a$ 的这个闭区间上，零点计数渐近式给整带缺差 $b(q)\,2J(a)/\pi+O(q)$，余项一致。由于 $J'(a)=\operatorname{Si}(aR)>0$，噪声前的最差首项差由 $a=19/20,17/20$ 取得，其系数在 $(0.10641304,0.10641306)$ 内。取 $q$ 充分小可把两项余差之和控制在 $b(q)/100$ 内，再扣除两次报告误差便得上述界。两路仍有相同的终点旋量、到达事件和总固有时。[数值系数的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320470020) · [联合带宽、误差界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307680602)
+
+同一对前缀也可用[带标记的换位测量](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-marked-swap-lag)分辨。那项测量以全部记录为分母读取单比特点击率。
+
+<a id="ou-waist-binary-tie-arrival-filter"></a>
+
+**二值记录同报时的到达滤波。** `MODEL` 上面的保真度比较分别制备的状态。若在同一次行程中先触发投影，再让两个分支各自走到终点，二值记录可以精确同报，但还可在投影的补空间里读出方向。取实际边界上深度 $1/100$ 的一转、两转路线，用该处的长度比 $h=L_2/L_1$、时间单位 $\ell=L_1/c$ 和共用到达时刻 $T_{\rm arr}=\ell(h^2+1/4)$。原速度安排保持不变，把一转路线的等待 $W=\ell(h^2-1)$ 移到第一段，先行进 $m=5\ell(9/4-h^2)/18$ 再停。长度积分给 $1.99<h^2<2.01$，故共用触发 $4T_{\rm arr}/9$ 严格落在这段等待内。扣去运动段的钟速亏量 $2m/5$，一转在触发时已走过总固有时的 $r=5/9$，匀速的两转则读 $s=4/9$。测量不改变预定运动。[实际腰部的路线与钟速标定](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)
+
+另带一个相干钟，固有时分数为 $t$ 时的状态为 $x(t)=U(t)x(0)$，其中 $U(t)$ 在纵坐标 $\gamma$ 上乘以 $e^{i\varepsilon t\gamma}$。用经典 RH 的带符号纵坐标 [@thm-ou-ch03-imported-rh]，按重数取第一 Li 权 $1/(1/4+\gamma^2)$，以 $w(|\gamma|/H)$ 渐消后归一化为平方振幅。窗 $w(v)$ 在 $v\le1/2$ 为一、在 $v\ge1$ 为零，中间为 $1-3z^2+2z^3$，其中 $z=2v-1$。触发与到达都用同一对投影 $P,Q$，其中 $P$ 投到 $\operatorname{span}\{x(0),x(1)\}$，$Q=I-P$。两个触发分支都相干续演，无重置。
+
+`ARGUED` 写 $F(t)=\langle x(0),x(t)\rangle$、$k=F(1)$。正负对称使 $F$ 实而偶。将 $Px(t)$ 写成 $\alpha_t x(0)+\beta_t x(1)$，由平面的 Gram 矩阵得到 $\alpha_t=[F(t)-kF(1-t)]/(1-k^2)$、$\beta_t=\alpha_{1-t}$。触发通过的分支到达时是 $y_t=U(1-t)Px(t)$，另一分支是 $x(1)-y_t$。两路的触发通过率 $p=\|Px(t)\|^2$ 相同，因为反转谱符号再施加 $U(1)$ 会交换 $x(r),x(s)$，并保持端点平面。在以 $x(1)$ 为首向量的标准正交基中，$Py_t$ 的坐标为 $(p,N_t/\sqrt{1-k^2})$，其中 $N_t=\alpha_t F(1-t)+\beta_t F(2-t)-kp$。因此两项到达通过的联合概率为 $p^2+N_t^2/(1-k^2)$、$(1-p)^2+N_t^2/(1-k^2)$，其余两项由共同的触发边际补足。
+
+记 $M=\sum_\gamma m_{|\gamma|}/(1/4+\gamma^2)$ 为按正负号和重数计的全谱第一 Li 质量，$S=\varepsilon/M$、$L=\log(1/\varepsilon)$、$b=SL$。取 $H=\kappa L/\varepsilon$。在所用的固定正时延上，中心泊松钟的短时展开给 $1-F(t)=\nu t-(S/2)t\log t-B_H+o(S)$，其中 $\nu=b/2+O(S)$，去掉的质量比例满足 $B_H/S\to A/(\pi\kappa)$，$A=18-24\log 2$。振荡尾部是 $o(S)$。将此式代入上面的坐标，两个标签都是通过的概率之差除以 $S$ 趋于 $C-DA/(\pi\kappa)$，其中
+
+$$
+g(t)=(1+t)\log(1+t)-t\log t,\qquad
+C=rs[rg(s)-sg(r)]>0,\qquad D=2rs(r-s)>0.
+$$
+
+$C>0$ 来自 $g$ 的严格凹性和 $g(0)=0$。在 $\kappa=DA/(2\pi C)$ 与 $2DA/(\pi C)$ 两端，极限分别为 $-C$ 和 $C/2$。充分小的 $\varepsilon$ 保留这两个符号，连续渐消窗允许在中间选一个共用截高，使四格有序二值记录精确相同。此时 $N_r,N_s=b rs+O(S)>0$，平方相等便给出 $Py_r=Py_s$。给定任一触发标签，到达态在端点平面中的条件态都相同，补空间的总质量也相同。[中心泊松钟的短时展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) · [截高存在性推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326786509)
+
+在 $Q$ 内沿 $Qx(13/9)$ 滤波，参考态用同一标定和截高另行制备。去除端点平面后，$\langle Qx(t),Qx(v)\rangle/b$ 的首项为 $\min(t,v)-\min(t,1)\min(v,1)$，误差为 $O(1/L)$。它是区间指示函数去掉 $[0,1]$ 方向后的内积。参考方向对应区间 $[1,13/9]$，触发通过分支在该直线上的点击系数分别为 $100/729$ 和 $64/729$。另一分支的补空间向量为 $-Qy_t$，给出同样的系数。以全部发射为分母，一转与两转的点击率分别为 $(200/729)b+O(S)$ 和 $(128/729)b+O(S)$，差为 $(8/81)b+O(S)$。
+
+若滤波效应在 $Q$ 内的算子范数偏差至多 $1/20$，每一路的点击率改变量由补空间总概率乘以 $1/20$ 控制。该总概率的首项为 $2b(1220/6561)$。再容许每路至多 $b/100$ 的绝对报告误差，充分小增益下，一转的报告仍比两转高 $b/25$ 以上。截高论证给出小增益下的存在性，实际全谱的有限增益起效点仍无数值界。方向读数依赖共同的相干制备、相位标定和滤波参考。[滤波系数及误差界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326786509)
 
 `ARGUED` 有限谱也可以重新配重以保留指定读数。冻结的经典 RH 定理给出每个非平凡零点的实部为 $1/2$。其纵坐标 $\gamma=\operatorname{Im}\rho$ 按重数计，用 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$ 归一化成概率律 $\mu$，其中 $\varepsilon=1/64$、$\operatorname{sinc} u=\sin(u)/u$，并合并共轭纵坐标。令 $\ell_x=\log 4-\varepsilon/2+x\varepsilon/4$，取 $f_x(\gamma)=\sin(\gamma/2)\sin((\ell_x-1/2)\gamma)$，$x=0,1$。这两个载波的均值各由时延 $\ell_x-1$ 与 $\ell_x$ 的余弦读数给出。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [配对谐波读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-paired-harmonic-memory)
 
@@ -363,6 +416,34 @@ $$
 计数公式保证高处每个足够大的固定长度高度窗至少有一个零点。拟合所得的各非零频率统一远离零和区间端点，所以在同一符号支路均有距离 $O(T^{-1})$ 的实际频率。若 $m=2k$，用这类实际频率替换 $k$ 个正节点，再取对应负节点。调整各对的总权重，使偶矩与连续拟合规则匹配至 $2k-2$ 阶。平方节点的极限互异，Vandermonde 矩阵的逆一致有界，故权重改动为 $O(T^{-1})$ 且仍为正。低于 $d=m$ 的偶矩均相同，奇矩均消失。若 $m=2k+1$，取 $d=m+1$。以单个正实际频率 $u_*$ 替换中央零节点，并令 $0<u_*\le b^{d-1}/T$，这可由零点高度无上界实现。其余节点仍取正负对。包含 $u_*^2$ 的平方节点 Vandermonde 矩阵的逆仍然一致有界，故匹配至 $2k$ 阶偶矩的权重改动仍为 $O(T^{-1})$。未配对中央节点的奇部核由 $b u_*\le b^d/T$ 控制。
 
 在两种情形中，由节点与权重界及 $u^\ell$ 在 $[-1,1]$ 上的导数界，各阶未匹配偶矩的差为 $O((1+\ell)/T)$。从第 $d$ 阶起求和 Taylor 级数，额外算子误差为 $O(b^d/T)$。因此条件 $Tb^{2m-d}\to\infty$ 使额外误差成为 $o(b^{2m})$，取真实零点仍保留连续节点的最优首常数。
+
+<a id="ou-five-phase-exact-zero-pair-compression"></a>
+
+**五相位与二阶矩的精确配重（`ARGUED`）。** 沿用上面的全谱权重 $H(\gamma)=3u\,\operatorname{sinc}^4(u\gamma)$，其中 $u=1/256$。由临界线定理 [@thm-ou-ch03-imported-rh]，对实纵标的两个符号按解析重数求和，记归一化常数为 $Z=\sum_\gamma H(\gamma)$。零点计数 $O(T\log T)$ 和 $H(\gamma)=O(|\gamma|^{-4})$ 保证总权重及二阶矩收敛。$\zeta(1/2)\ne0$，这也可由交错 $\eta(1/2)$ 级数看出。设归一化纵标为 $\Gamma$，记 $F(s)=\mathbb E\cos(s\Gamma)$、$\mu_2=\mathbb E\Gamma^2$。五相位 Gram 的条目为 $G_{jk}=F((j-k)t)$，$0\le j,k\le4$。
+
+在每个 $0<t<1/512$，从 $H(x)>0$ 的实际共轭对 $\pm x$（$x>0$）中选点。非负对权之和为一，每对平分给两符号，选点与配权均可随 $t$ 改变。报告向量 $(x^2,\cos(tx),\cos(2tx),\cos(3tx),\cos(4tx))$ 的期望落在实际取值的凸包。由五维 Carathéodory 定理，至多六对即可精确保持 $G$ 与 $\mu_2$。[积分落在实际凸包的冻结声明](https://github.com/the-omega-institute/trureturing/blob/d5c400a96791976b4bef6048c6db3339564687db/D5/S3/Analytic/Convexity/MeasurableFiniteMoments.lean#L108)
+
+五对的障碍来自伽马项。取变换约定 $\widehat g(\gamma)=\int g(v)e^{i\gamma v}\,dv$。$H$ 的逆变换是四重盒卷积 $g=3u(\mathbf1_{[-u,u]}/(2u))^{*4}$，也即
+
+$$
+g(v)=\frac1{32u^3}\sum_{j=0}^4(-1)^j\binom4j(v-(2j-4)u)_+^3 .
+$$
+
+用 $g_s(v)=[g(v+s)+g(v-s)]/2$ 代入显式公式。下文的分段多项式测试也可先以光滑偶概率密度卷积，再取极限。其变换至少二阶衰减，足以控制零点和及伽马积分。$0<s<2u$ 时支集半径 $4u+s<\log2$，素数项消失。极点项是 $2H(i/2)\cosh(s/2)$。伽马背景的积分核为 $K(v)=2e^{-v/2}/(1-e^{-2v})$，在正半轴积分 $K(v)[g_s(0)-g_s(v)]$，另有乘 $g_s(0)$ 的常数项。对任一内部 $s$，靠近 $v=0$ 的积分可在同一三次多项式片内展开，差量含因子 $v^2$。其余部分对每个平移项分别在移动结点处分段积分，此时核在正半轴解析，且尾部指数衰减。这给出 $F$ 在 $0<s<2u$ 的实解析性。[经典显式公式的冻结声明](https://github.com/the-omega-institute/trureturing/blob/d5c400a96791976b4bef6048c6db3339564687db/D5/S3/Weil/ZetaBridge/ClassicExplicitFormula.lean#L138)
+
+对余项 $r_s=g_s-g-s^2g''/2$，每个截断三次项在其结点 $\kappa$ 贡献 $(s-|v-\kappa|)_+^3/2$，仍乘原系数。所以近零时 $r_s(0)=c s^3$，$c=3/(32u^3)$。由于 $K(v)=1/v+O(1)$，从 $v=s$ 积起的常数差量给出 $c s^3\log(1/s)$，而 $0<v<s$ 的差量和常数背景合计为 $O(s^3)$，远离零的凸起和极点余项均为 $O(s^4)$。有限个有效零点对只能给出 $O(s^4)$，因此有效支撑无限且 $Z>0$。于是
+
+$$
+F(s)=1-\frac{\mu_2s^2}{2}+a s^3\log(1/s)+O(s^3),\qquad a=c/Z>0 .
+$$
+
+给各报告添上质量坐标，令 $\Delta(t)$ 为五个不同候选对的列 $(1,x_i^2,\cos(tx_i),\ldots,\cos(4tx_i))^{\mathsf T}$ 后接全谱列 $(1,\mu_2,F(t),\ldots,F(4t))^{\mathsf T}$ 的行列式。从四个余弦行消去常数和二次项。按全谱列展开，候选列的首项取互异的偶次数 $4,6,8$，给出 $t^{18}$ 和平方纵标的 Vandermonde 因子。全谱列给出 $t^3\log(1/t)$，频率系数是行 $(k^4/4!,-k^6/6!,k^8/8!,k^3)$（$k=1,2,3,4$）组成的行列式，等于 $1/14$。直接从质量和二阶矩两行取全谱项则为 $O(t^{28})$。因此
+
+$$
+\Delta(t)\sim \frac{a}{14}t^{21}\log(1/t)\prod_{i<j}(x_j^2-x_i^2).
+$$
+
+每组五对只能在该非零解析行列式的孤立零点处匹配，即使允许有符号权重也是如此。用零权补足更小支撑，遍历可数个五元组，就得到除至多可数个滞后外恰需六对。每个固定有限目录在区间内部的紧子区间上只有有限个候选例外。若某组五对的 $\Delta(t)\ne0$，全谱列到该组候选列所张空间的欧氏距离为 $|\Delta(t)|/\|n\|_2$，其中 $n$ 是按全谱列展开所得的带符号余子式向量。固定有限目录在例外之外可对这些距离取正的最小值。若要在无界目录上统一控制近似误差，须另证误差下界。[样条推导、行列式及复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296361411)
 
 返回[截断谱的实验](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)。
 
