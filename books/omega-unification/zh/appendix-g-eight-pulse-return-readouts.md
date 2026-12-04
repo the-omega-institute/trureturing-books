@@ -26,7 +26,7 @@ $$
 
 `CERT / NUM` 取 $m=8$、表中最初十万个正纵坐标，每行半径 $3\cdot10^{-9}$，用末行纵坐标作分母。$128$ 位区间算术给出上述带负号的去基线高度读数，底数 $2$ 时在 $(0.04781291,0.04781294)$，底数 $4$ 时在 $(0.02824815,0.02824819)$。底数 $3/2$ 的有限读数在 $(0.00001928,0.00001931)$，底数 $6$ 的在 $(-0.00003639,-0.00003635)$。后两者的极限均为零，有限高度可以给出不同符号。[奥德里兹科零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/coherent_return.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[可执行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/coherent_return.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-landau-register-bank"></a>
 
@@ -44,7 +44,7 @@ $$
 
 `CERT / NUM` 令 $Y$ 为奥德里兹科表中第十万个正纵坐标，各输入行用半径 $3\cdot10^{-9}$ 的区间，末行区间也用于分母。以 $128$ 位区间算术计算 $127$ 个差值 $k$ 的核，再合成 $64\times6$ 个报告。全部 $s_j(a)D_j(a)$ 均在 $(0.07125,0.15423)$ 内。因此每个合成报告的附加绝对误差小于 $0.07125$ 时，六个符号仍能无误读回表中这 $64$ 种计数。此数值使用指定零点表，端口的制备与噪声另由实验规定。[奥德里兹科零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/register_bank.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[可执行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/register_bank.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-landau-quadrature-sampler"></a>
 
@@ -58,7 +58,7 @@ $$
 
 `CERT / NUM` 用同一份十万行零点表及各行 $3\cdot10^{-9}$ 的输入半径，以六因子的绝对正弦、余弦乘积计算 $|P_j|$。六个 $S_j/100000$ 都在 $(2.66,3.84)$ 内。对每个 $j$ 先取 $\mu_j$ 为 $64$ 种计数中 $s_j(a)YD_j(a)/S_j$ 的保守正下界。在每位的制备独立、路线计数固定且相位标定理想的条件下，使用 $n_j$ 次、将零和也计作失败，单个位的错误概率至多为 $\exp(-n_j\mu_j^2/2)$。按从低位到高位取 $n_j=31937,33096,29605,38940,42046,27270$，每项上界均小于 $1/600$；并集界给出六位同时读对的概率大于 $99\%$。合计 $202894$ 次是这个采样方案的充分制备数。参考相位计算、选频与同一路线的重复制备都是实现条件。
 
-[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/quadrature_samples.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[可执行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/quadrature_samples.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-landau-detuned-quadrature"></a>
 
@@ -83,7 +83,7 @@ $c=0$ 时按连续性取值。于是 $c=\pi$ 时，实部主项消失，虚部�
 
 `CERT / NUM` 对表中前十万个正纵坐标取 $128$ 位区间算术，每行半径 $3\cdot10^{-9}$，用末行区间作 $Y$，在 $c=\pi$ 时重算 $127$ 个复核及其六位加权和。$384$ 个按应有位号定向的实部中有 $220$ 个为正、$164$ 个为负。改取虚部则 $384$ 个全部为正，并都落在 $(0.04509,0.11815)$ 中。因而在这一表高与标定下，四分之一圈相移足以恢复全部六位读数。[奥德里兹科零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/detuned_quadrature.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+[可执行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/detuned_quadrature.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/route-readout-certificates/README.md)
 
 <a id="mirror-arc-eight-pulse-zero-memory-reset"></a>
 

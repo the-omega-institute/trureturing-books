@@ -524,7 +524,7 @@ $$
 
 `ARGUED` 以 $Y_3X_3Y_2X_2Y_1X_1$ 排列六个量子位，$Y_i$ 为输出，$X_i$ 为输入。令 $\Delta$ 是两种制备的平均**未归一化** Choi 算子之差，轴点积之积为正的制备列在前。判决器的两个正算子 $E,F$ 满足 $E+F=I_{Y_3}\otimes S_2$、$\operatorname{Tr}_{X_3}S_2=I_{Y_2}\otimes S_1$、$\operatorname{Tr}_{X_2}S_1=I_{Y_1}\otimes S_0$ 和 $\operatorname{Tr}S_0=1$。每个这样的判决器均可实现，成功率为 $(1+\operatorname{Tr}E\Delta)/2$。取 $U\succeq0,\ U\succeq\Delta$、$\operatorname{Tr}_{Y_3}U\preceq I_{X_3}\otimes V$、$\operatorname{Tr}_{Y_2}V\preceq I_{X_2}\otimes W$ 和 $\operatorname{Tr}_{Y_1}W\preceq uI_{X_1}$，沿三个约束依次取迹即得成功率上界 $(1+u)/2$。[判决器的实现与归一化，定理 12](https://arxiv.org/abs/0904.4483)
 
-在书库中运行 `python3 books/omega-unification/replay/three-axis-comb-certificate.py` 即可复算。程序用六个轴指标 $(a,a,b,b,c,c)$ 的十五种配对构造 $\Delta$。若三对都连接不同轴，配对张量与两种制备的轴矩之差收缩得 $2/27$，其余为零。Haar 平均给出偶阶各向同性张量，位于这些配对张量的线性张成空间，故各收缩值决定该张量。对两个转向取平均后，每个门的单位四元数虚部扇区权重为 $3/4$，故三门因子为 $27/64$。程序以整数消元核查有理判决算子及对偶约束余量的正定性。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
+在实验仓中运行 `python3 experiments/ch39-omega-research/replay/three-axis-comb-certificate.py` 即可复算。程序用六个轴指标 $(a,a,b,b,c,c)$ 的十五种配对构造 $\Delta$。若三对都连接不同轴，配对张量与两种制备的轴矩之差收缩得 $2/27$，其余为零。Haar 平均给出偶阶各向同性张量，位于这些配对张量的线性张成空间，故各收缩值决定该张量。对两个转向取平均后，每个门的单位四元数虚部扇区权重为 $3/4$，故三门因子为 $27/64$。程序以整数消元核查有理判决算子及对偶约束余量的正定性。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/three-axis-comb-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/three-axis-comb-witness.json)
 
 <a id="mirror-serial-bell-prime-aliases"></a>
 
@@ -616,7 +616,7 @@ $$
 $$
 故最大点击差至多为 $5/96$。制备 $P_m/4$ 的一个纯化。在除以四之前，压缩算子 $(I_{\rm out}\otimes P_m)\Delta(I_{\rm out}\otimes P_m)$ 的正本征值为 $1/240,1/36,1/12$，重数分别为 $10,3,1$。加权和除以四恰为 $5/96$，投影至正本征空间即达到此值。等先验成功率为 $(1+5/96)/2=101/192$。
 
-有理复算可取 $\Delta$ 的不同本征值集合 $S=\{-1/24,-1/420,0,1/120,1/30,1/12\}$。对每个 $a\in S$，将 $\prod_{b\in S\setminus\{a\}}(\Delta-bI)/(a-b)$ 作用于单位矩阵，所得投影按 $\max(a,0)$ 加权求和，即得 $\Delta_+$，其输出偏迹如上。压缩矩阵另有两个本征值 $-5/144$ 和 $0$，重数为 $6$ 和 $44$，用同一插值对各投影取迹可得重数。[精确 Choi 矩阵的构造](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py)
+有理复算可取 $\Delta$ 的不同本征值集合 $S=\{-1/24,-1/420,0,1/120,1/30,1/12\}$。对每个 $a\in S$，将 $\prod_{b\in S\setminus\{a\}}(\Delta-bI)/(a-b)$ 作用于单位矩阵，所得投影按 $\max(a,0)$ 加权求和，即得 $\Delta_+$，其输出偏迹如上。压缩矩阵另有两个本征值 $-5/144$ 和 $0$，重数为 $6$ 和 $44$，用同一插值对各投影取迹可得重数。[精确 Choi 矩阵的构造](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/three-axis-comb-certificate.py)
 
 <a id="mirror-three-axis-two-stages"></a>
 
@@ -631,7 +631,7 @@ $$
 
 两个并行门先行，成功率严格高出 $0.00291459$ 以上。这种调度可在 $8\times10^{-8}$ 以内逼近一般[三阶段上界](#mirror-three-axis-adaptive-success)。两门先行的最优值与允许三个阶段的最优值是否严格相等，仍待确定。
 
-`ARGUED` 将每批量子位合成一个输入寄存器和一个输出寄存器。依时间先后，两批寄存器维数 $(d_1,d_2)$ 分别为 $(4,2)$ 或 $(2,4)$。按 $Y_2X_2Y_1X_1$ 排列，判决算子及辅助算子满足 $E+F=I_{Y_2}\otimes S$、$\operatorname{Tr}_{X_2}S=I_{Y_1}\otimes R$、$\operatorname{Tr}R=1$。对偶上界采用 $U\succeq0,\ U\succeq\Delta$、$\operatorname{Tr}_{Y_2}U\preceq I_{X_2}\otimes V$ 和 $\operatorname{Tr}_{Y_1}V\preceq uI_{X_1}$。两个算例只需更换寄存器分组。在书库中运行 `python3 books/omega-unification/replay/three-axis-two-stage-certificate.py`，即可用整数消元核验两种可行判决器及两个上界。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-two-stage-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-two-stage-witness.json)
+`ARGUED` 将每批量子位合成一个输入寄存器和一个输出寄存器。依时间先后，两批寄存器维数 $(d_1,d_2)$ 分别为 $(4,2)$ 或 $(2,4)$。按 $Y_2X_2Y_1X_1$ 排列，判决算子及辅助算子满足 $E+F=I_{Y_2}\otimes S$、$\operatorname{Tr}_{X_2}S=I_{Y_1}\otimes R$、$\operatorname{Tr}R=1$。对偶上界采用 $U\succeq0,\ U\succeq\Delta$、$\operatorname{Tr}_{Y_2}U\preceq I_{X_2}\otimes V$ 和 $\operatorname{Tr}_{Y_1}V\preceq uI_{X_1}$。两个算例只需更换寄存器分组。在实验仓中运行 `python3 experiments/ch39-omega-research/replay/three-axis-two-stage-certificate.py`，即可用整数消元核验两种可行判决器及两个上界。[复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/three-axis-two-stage-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/three-axis-two-stage-witness.json)
 
 <a id="mirror-serial-bell-three-prime-readings"></a>
 
