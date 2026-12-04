@@ -63,7 +63,9 @@ $$
 
 若两个寄存器可以相关，只要求各自的边缘表在六种读法下相容，标签相等的概率就能低于独立制备的 $2/17$。对联合态 $\tau$，这个概率是 $q=\sum_{i=0}^7\langle i,i|\tau|i,i\rangle$，双零事件只占其中一项。在所有可分态中，最小值是实代数数 $q_*\approx0.00957308561833$。取等只需共享经典随机数。均匀选一个非零标签 $j$，按原点、$j$ 和其余六点排列振幅，两端分别制备射线 $(a,b,1,1,1,1,1,1)$、$(c,d,1,1,1,1,1,1)$ 的归一化态，再以一半概率交换两端。精确参数由有理多项式方程的一个隔离根给出，其近似值为 $(a,b,c,d)\approx(1.3288,12.9930,3.60133,0.137652)$。于是 $q_*=(a^2c^2+b^2d^2+6)/[(a^2+b^2+6)(c^2+d^2+6)]$。
 
-允许任意部分转置半正定（PPT）的联合态，最小值仍是 $q_*$。证明把对称平均后的矩阵元归为 $17$ 个轨道，对偶证书逐轨道将 $q-q_*$ 写为非负项之和，取等制备使各项全为零。用有理区间隔离方程组的根并验证证书矩阵在整个区间盒内正定，便得到精确下界（手工推导与有理证书）。对条目均为有理数的可分态和 PPT 态，$q_*$ 仍是下确界，有理取等尚未确定。因此在这些边缘条件下，测得 $q<q_*$ 就能检出负部分转置纠缠。三级还有一个秩二有理联合态达到 $q=0$。[全标签碰撞证明与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7414073908) · [根隔离与对偶证书](https://github.com/the-omega-institute/trureturing-experiments/tree/20b2b2aa30712a05a4b69bbb8a842ab1dcac6d55/experiments/octarcon-ppt-total-collision) · [零碰撞联合态与深度门槛](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7413416386)
+允许任意部分转置半正定（PPT）的联合态，最小值仍是 $q_*$。证明把对称平均后的矩阵元归为 $17$ 个轨道，对偶证书逐轨道将 $q-q_*$ 写为非负项之和，取等制备使各项全为零。用有理区间隔离方程组的根并验证证书矩阵在整个区间盒内正定，便得到精确下界（手工推导与有理证书）。对条目均为有理数的可分态和 PPT 态，$q_*$ 是不能达到的下确界。因此在这些边缘条件下，测得 $q<q_*$ 就能检出负部分转置纠缠。三级还有一个秩二有理联合态达到 $q=0$。[全标签碰撞证明与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7414073908) · [根隔离与对偶证书](https://github.com/the-omega-institute/trureturing-experiments/tree/20b2b2aa30712a05a4b69bbb8a842ab1dcac6d55/experiments/octarcon-ppt-total-collision) · [零碰撞联合态与深度门槛](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7413416386)
+
+有理性可以通过分母来检验。有理密度矩阵的八个相同标签对角元之和必为有理数。在上述取等制备中，对边缘约束下的四个振幅求一阶驻点，再引入一个拉格朗日乘子和目标值，得到六个整系数方程。取等点的雅可比矩阵在隔离盒内可逆。将方程齐次化并扰动后，行列式给出一个在 $q_*$ 消失的非零整系数多项式，其系数绝对值至多为 $225^{42504}<2^{340032}$。若 $q_*$ 是有理数，其既约分母必小于这一界。另一方面，区间运算把 $q_*$ 夹在两个行列式为一的法里邻分数之间，两分母之和有 $340041$ 个二进制位。中间每个有理数的分母都至少为这个和，故 $q_*$ 为无理数。[分母界、法里区间与可复算证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7419363735)
 
 ## 能同时达到各拍上界的输入
 
