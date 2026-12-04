@@ -284,6 +284,24 @@ $$
 **太极克莱因单侧流形 $\mathcal{K}_\Omega$、$\frac{1}{2}$ 腰环奇偶自旋门与 `64 → 64` 穿喉回流实验卡（`taiji-klein-waist-parity-and-throat-reflux`）。** 三维舞台开启第二图层「`太极克莱因流形与喉道`」并叠合八分球线框：阴阳双莫比乌斯带沿青色 $\kappa^* = 1/2$ 赤道 S 腰环无折痕缝合（$\chi = 0$），喉道流线展示 `[1:k] ↔ [k:1]` 与 `64 → 64` 翻面回流；拖动舞台琥珀色手柄遍历穿喉世代 $p_{\mathrm{throat}} \in \{1, 2, 3, 4\}$，奇数次（$360^\circ$，相位 $-1$）显现紫色费米泡利相消与 $30{,}030$ 无平方因子物质晶格，偶数次（$720^\circ$，相位 $+1$）显现青色玻色同相倍增 $2^6 = 64$（绿色 `LEAN ✓` 锚定 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) 与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
 :::
 
+沿球面闭路展平后，八个象限的坐标可能被重排。若要求密度帧在这些重标号下保持相同，几何读者还能分辨哪些地址？把八个振幅标签取为三个坐标的符号。标架群置换坐标并翻转偶数个符号，所以符号乘积为正的四个标签是一组。用对顶映射为另外四个配上相同的四面体顶点编号。这时每个标架变换对两组施加同一个 $S_4$ 置换。[球面展开与标架群](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425087033)
+
+::: {.proposition #prop-klein64-octant-invariant-frames title="标架重标号下的十二个闭合帧" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
+在这两组各四个带标号的槽上，取实对称、迹为一的半正定密度矩阵。要求它在上述同时置换下不变。将非对角项乘以 $c$，再将矩阵平方并除以平方的迹，这一拍封闭在五维状态空间中。保留率 $c=1/2$ 时恰有十二个闭合帧，矩阵元全部有理。
+:::
+
+::: {.proof #pf-klein64-octant-invariant-frames}
+同一组有序轨道对内，两个顶点编号相同的四个地址彼此等价，编号不同的十二个地址也彼此等价。令 $L=J_4/4$ 为常数方向投影（$J_4$ 为全一矩阵），$S=I_4-L$。因此不变帧唯一写为 $\rho=U\otimes L+V\otimes S$，其中 $U,V$ 为二阶实对称半正定矩阵，$\operatorname{tr}U+3\operatorname{tr}V=1$。令 $d=\operatorname{diag}((U_{11}+3V_{11})/4,(U_{22}+3V_{22})/4)$，置 $U_c=cU+(1-c)d$、$V_c=cV+(1-c)d$。由于 $LS=0$，下一拍的两个矩阵为
+$$
+U'=U_c^2/Z,\qquad V'=V_c^2/Z,\qquad Z=\operatorname{tr}(U_c^2)+3\operatorname{tr}(V_c^2).
+$$
+在有序轨道对 $(\alpha,\beta)$ 中，顶点编号相同或不同时，单个地址的振幅分别为 $(U_c+3V_c)_{\alpha\beta}/4$ 或 $(U_c-V_c)_{\alpha\beta}/4$。各自平方后除以 $Z$，即得全部 $64$ 个地址的概率。
+
+在 $c=1/2$ 的闭合帧上，不同对角布居之间的非对角元为零。若两轨道布居不同，每个四槽块可为空、平谱，或以 $L$ 为高谱投影；对应布居分别为 $0,Z,3Z/4$。两个不同类型按轨道有序放置，迹为一定出 $Z$，共六态。若布居相等，先有 $I_8/8$。其余帧的高谱投影形如 $M\otimes L+N\otimes S$，其中 $M,N$ 是二阶正交投影，高谱重数 $k=\operatorname{rank}M+3\operatorname{rank}N<4$。等对角条件给出 $k=1$ 时的 $C_\pm\otimes L$，$k=2$ 时的 $I_2\otimes L$，以及 $k=3$ 时的 $C_\pm\otimes S$，这里 $C_\pm=\tfrac12\left(\begin{smallmatrix}1&\pm1\\ \pm1&1\end{smallmatrix}\right)$。高、低两个特征值分别为 $(8-k)/(8k)$ 和 $k/[8(8-k)]$，故这五个投影各给一个有理闭合帧。[闭合帧的谱方程](appendix-j-s03-klein64-closed-frames.md) · [完整分类](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425268036)
+:::
+
+当 $1/2<c<1$ 时，同一个五维空间里有二十三个孤立闭合帧和两条由秩四高谱投影给出的圆。两条圆上的有理帧在 $c=2/3$ 时均为空，在 $c=5/9$ 时各有两个，在 $c=11/20$ 时各自稠密。[固定圆的有理点判据](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425342948)
+
 2. **第四层——代数与组合内核：`64 = 56 + 8` 有理密度矩阵与 `Chair44`（`7 + 1 = 8`）幺模非周期生时引擎**：在量子代数层，八卦限整态幅 $\boldsymbol{\psi} = (\psi_1, \dots, \psi_8)^\top \in \mathbb{Z}^8 \setminus \{\mathbf{0}\}$（$N^2 = \sum_{i=1}^8 \psi_i^2$）张成 $8 \times 8 = 64$ 维有理密度矩阵 $\boldsymbol{\rho}_0 = \frac{\boldsymbol{\psi}\boldsymbol{\psi}^\top}{N^2}$。将二阶原型 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean) 与 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) 按有限维线性代数推广至 $8 \times 8$ 正交基（配合对任意有限维 `Fintype n` 直接成立的 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)），其自由度拆分与三维强非周期单砖 **`Chair44`**（Tsiokos 2026，$2\times 2\times 2$ 母体挖空 $\frac{1}{8}$ 角胞的 L 形七连方体，[§30.9](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)）及二维手性单砖 **`Spectre`**（Smith 等 2023，`Tile(1,1)` 太极 S 弧边）精确对位（`MODEL` + `NUM`）：
 
    $$
