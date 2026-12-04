@@ -95,4 +95,4 @@ This monograph reads linearly from Volume I to Volume V, yet it also supports th
 
 [Appendix A](appendix-a.md) indexes the computational certificates, replay scripts, and verification commands in the pinned `ba0ac953` snapshot, while [Appendix B.5](appendix-b-known-physics-atlas.md) maps all five volumes and nine appendices onto ten pillars of known physics. Let us now set aside every preconception of how grand unification "ought" to look, and start with a single small sphere carrying exactly nineteen nonnegative integer points in [Chapter 1](ch01-behrend-shell-and-frequencies.md).
 
-To reproduce a calculation, run commands with `experiments/` paths from the root of the [experiment archive at this revision](https://github.com/the-omega-institute/trureturing-experiments/tree/e76aa14c7808db1318750f6f131a5f559489ed02).
+To reproduce a calculation, run commands with `experiments/` paths from the root of the [experiment archive at this revision](https://github.com/the-omega-institute/trureturing-experiments/tree/815c80146c81a4ca4ab1e89093edbd73758866b6).

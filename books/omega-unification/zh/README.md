@@ -95,4 +95,4 @@
 
 [附录 A](appendix-a.md)索引固定快照 `ba0ac953` 中的计算证书、复算脚本和校验命令，[附录 B.5](appendix-b-known-physics-atlas.md)给出全书与十大已知物理支柱的全景对照。现在，让我们卸下一切关于“大统一理应如此”的先验幻想，从一颗在非负卦限恰有十九个整数坐标点的小球出发，步入[第一章 十九点贝伦德球壳与二十二独立频率](ch01-behrend-shell-and-frequencies.md)。
 
-如需复算，书中的 `experiments/` 命令从[实验仓固定版本](https://github.com/the-omega-institute/trureturing-experiments/tree/e76aa14c7808db1318750f6f131a5f559489ed02)的根目录运行。
+如需复算，书中的 `experiments/` 命令从[实验仓固定版本](https://github.com/the-omega-institute/trureturing-experiments/tree/815c80146c81a4ca4ab1e89093edbd73758866b6)的根目录运行。
