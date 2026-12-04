@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "648ee39f5fcc5d1106b5d333d0bd7e912d084983",
-  "pinned_at": "2026-12-03T23:39:06Z",
+  "commit": "c5cf6da488be96e0dc130da8ec95b3533610cbfc",
+  "pinned_at": "2026-12-04T00:58:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15193,6 +15193,19 @@
       "statement_id": "sha256:8f1614a17c6d315b4b8206edf73f3170d86df6a930d684d5338eb42cbeaf69b5",
       "line": 200,
       "signature": "theorem endpoint_midpoint_sharp_tolerance {n : ℕ} (rate : Fin (n + 1) → ℝ) (b : ℝ) (hb : 0 < b) (hr : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockOffsetHull.attainable_hull_and_uniform_separation": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockOffsetHull",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockOffsetHull.attainable_hull_and_uniform_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:2abd58e94c9cba9eedf5c4c837fc0c9a5082854911a77e2587a31594fb45e0ec",
+      "line": 128,
+      "signature": "theorem attainable_hull_and_uniform_separation (J : ℝ) {d : ℝ} (hd : 0 < d) : let K",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
