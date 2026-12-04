@@ -2959,6 +2959,387 @@ def summarize_edge_returns(orbits):
               "scaled error", (height*error).str(14))
 
 
+def verify_native_address_controls(labels, prime_bins):
+    """Measure six-bit gate addresses using bounded reversible classical controls."""
+    from collections import Counter
+    from flint import arb, fmpz_mat
+    def contrasts(labels, raw):
+        return [[int((group, ray) == (basis, slot)) - int((group, ray) == (basis, 3))
+                 for group, ray in labels] for basis in range(int(raw), 3) for slot in range(3)]
+    def parity(x):
+        return (-1)**x.bit_count()
+    def frequencies(rows):
+        return {s for s in range(1,64)
+                if any(sum(v*parity(a&s) for a,v in enumerate(row)) for row in rows)}
+    def covered_by_degree(support):
+        weights={s.bit_count() for s in support}
+        return {s for s in range(1,64) if s.bit_count() in weights}
+    def next_reach(previous):
+        # Pulling back a Walsh character toggles the control index if its target is present.
+        return previous | {m^(1<<c) for m in previous for t in range(6) if m&(1<<t)
+                           for c in range(6) if c!=t}
+    def readdress(index, circuit):
+        wires, flip, xors = circuit
+        result=sum(((index>>w)&1)<<k for k,w in enumerate(wires))
+        for c,t in xors:
+            result ^= ((result>>c)&1)<<t
+        return result^flip
+    def control_matrix(labels, raw, circuits):
+        matrix=[[1]*64]
+        for circuit in circuits:
+            matrix.extend(contrasts([labels[readdress(j,circuit)] for j in range(64)], raw))
+        return matrix
+    def report_geometry(labels):
+        for raw in (False,True):
+            rows=contrasts(labels,raw)
+            support=frequencies(rows)
+            reachable=covered_by_degree(support)
+            sizes=[len(reachable)]
+            for _ in range(2):
+                reachable=next_reach(reachable)
+                sizes.append(len(reachable))
+            assert sizes==[50,62,63]
+            print('raw',raw,'flips alone',len(support),'Walsh degrees',sorted(Counter(m.bit_count() for m in support).items()),'ranks',sizes)
+        cols=lambda j: sum(((j>>(2*k))&1)<<k for k in range(3))
+        rows=lambda j: cols(j>>1)
+        for raw in (False,True):
+            for row in contrasts(labels,raw):
+                assert all(sum(x for j,x in enumerate(row) if f(j)==outer)==0 for outer in range(8) for f in (cols,rows))
+    def report_prime(prime_bins):
+        for x in (64,4096,65536):
+            mass=prime_bins(x)
+            total=sum(mass)
+            weight=[v/total for v in mass]
+            parity_mean=sum(parity(j)*v for j,v in enumerate(weight))
+            lower=parity_mean-64*min(v for j,v in enumerate(weight) if parity(j)==1)
+            upper=parity_mean+64*min(v for j,v in enumerate(weight) if parity(j)==-1)
+            empty=[sum(v.is_zero() for j,v in enumerate(weight) if parity(j)==sign) for sign in (1,-1)]
+            expected={64:([25,22],'-0.231656555444','0'), 4096:([0,0],'0.0134601146747','1.15883130576'), 65536:([0,0],'-0.00939734446345','1.82277558989')}
+            zero_counts,center,width=expected[x]
+            assert empty==zero_counts
+            assert abs(parity_mean-arb(center))<arb("1e-11") and abs((upper-lower)-arb(width))<arb("1e-11")
+            print('dyadic start',x,'parity',parity_mean.str(12),'zeros (+,-)',empty,'eligible parity interval',lower.str(12),upper.str(12),'width',(upper-lower).str(12))
+
+
+    def verify_circuits(labels):
+        controls = (
+            (False, -135182755611803648, [
+                ((1, 5, 2, 4, 0, 3), 44, ((5, 4), (4, 0))),
+                ((2, 3, 4, 1, 5, 0), 2, ((5, 4), (3, 0))),
+                ((4, 3, 5, 1, 2, 0), 35, ((0, 2), (2, 1))),
+                ((2, 0, 1, 5, 4, 3), 23, ((2, 4), (4, 2))),
+                ((2, 1, 0, 3, 5, 4), 27, ((0, 5), (3, 5))),
+                ((5, 4, 1, 3, 0, 2), 6, ((3, 2), (2, 4))),
+                ((0, 4, 1, 5, 3, 2), 46, ((0, 2), (1, 2))),
+            ]),
+            (True, 138678525293224519631865118720, [
+                ((1, 4, 0, 5, 3, 2), 56, ((2, 3), (1, 4))),
+                ((3, 5, 2, 4, 0, 1), 26, ((2, 3), (5, 0))),
+                ((3, 4, 2, 5, 0, 1), 53, ((2, 0), (2, 5))),
+                ((1, 3, 2, 4, 0, 5), 3, ((3, 2), (4, 5))),
+                ((3, 0, 1, 2, 5, 4), 21, ((1, 0), (1, 2))),
+                ((0, 3, 1, 5, 4, 2), 55, ((2, 0), (5, 2))),
+                ((3, 0, 2, 1, 4, 5), 27, ((1, 5), (1, 0))),
+                ((5, 4, 3, 1, 0, 2), 4, ((3, 0), (2, 4))),
+                ((3, 2, 0, 1, 4, 5), 30, ((2, 1), (5, 2))),
+                ((0, 4, 2, 3, 1, 5), 13, ((3, 0), (0, 4))),
+                ((5, 0, 2, 1, 3, 4), 36, ((0, 5), (1, 2))),
+            ]),
+        )
+        for raw,determinant,circuits in controls:
+            for wires,flip,operations in circuits:
+                assert sorted(wires) == list(range(6)) and 0 <= flip < 64
+                assert len(operations) <= 2 and all(0 <= c < 6 and 0 <= t < 6 and c != t for c,t in operations)
+            matrix=fmpz_mat(control_matrix(labels,raw,circuits))
+            product=matrix.transpose()*matrix if raw else matrix
+            assert product.det()==determinant and determinant!=0
+            print("Controlled-XOR address settings",len(circuits),"certificate",determinant)
+        # Extract only the missing six-way parity from four settings of the raw instrument.
+        # Bit numbers run from the least significant bit at zero.
+        coefficients=[0]*64
+        for offset in range(4):
+            circuit=(range(6),offset,((2,0),(5,1)))
+            decoded=[labels[readdress(j,circuit)] for j in range(64)]
+            first,second,third=contrasts(decoded,True)[:3]
+            for j in range(64):
+                coefficients[j]+=parity(offset)*(first[j]-second[j]-third[j])
+        assert coefficients==[parity(j) for j in range(64)]
+        changes=sum(a!=b for a,b in zip(coefficients,coefficients[1:]))
+        assert changes==42 and 2+2*changes==86
+        print("Four raw settings return all 64 parity coefficients exactly; endpoint error factor",2+2*changes)
+
+    report_geometry(labels)
+    verify_circuits(labels)
+    report_prime(prime_bins)
+
+
+def verify_two_frame_observer(bases,canon):
+    """Reconstruct interactions and sparse prime tables after the two-frame endpoint reading."""
+    def walsh(values):
+        transformed=list(values)
+        stride=1
+        while stride<len(transformed):
+            for start in range(0,len(transformed),2*stride):
+                for k in range(start,start+stride):
+                    x,y=transformed[k],transformed[k+stride]
+                    transformed[k],transformed[k+stride]=x+y,x-y
+            stride*=2
+        return transformed
+    def two_frame_labels(bases,canonical,mul):
+        gates=[]
+        for word in product(range(4),repeat=3):
+            left=(1,*(2*(v//2)-1 for v in word))
+            right=(1,*(1-2*(v%2) for v in word))
+            gates.append((left,right))
+        classify={ray:(group,i) for group,basis in enumerate(bases) for i,ray in enumerate(basis)}
+        def act(g,ray):
+            l,r=g
+            return canonical(mul(mul(l,ray),r))
+        starts=[act(g,(1,0,0,0)) for g in gates]
+        return [classify[act(g,ray)] for ray in starts for g in gates]
+    def local_masks(mask,n):
+        degree=mask.bit_count()
+        if not degree:return {0}
+        return {v for v in range(1,64) if abs(v.bit_count()-degree)<=n}
+    def compare_memory(bases,canonical,mul):
+        labels=two_frame_labels(bases,canonical,mul)
+        for raw in (False,True):
+            available=set()
+            for group in range(int(raw),3):
+                for k in range(3):
+                    values=[int(label==(group,k))-int(label==(group,3)) for label in labels]
+                    coeff=walsh(values)
+                    available.update(i for i,x in enumerate(coeff) if x)
+            assert all(s%64 and s//64 for s in available)
+            degrees=sorted({((s//64).bit_count(),(s%64).bit_count()) for s in available})
+            ranks=[]
+            for n in range(3):
+                reach=set()
+                for a,b in degrees:
+                    for l in local_masks((1<<a)-1,n):
+                        for r in local_masks((1<<b)-1,n):
+                            reach.add((l,r))
+                ranks.append(len(reach))
+            print('endpoint raw',raw,'Fourier support',len(available),'bidegrees',degrees,'one-frame-local depth 0,1,2',ranks)
+        return labels
+
+    def assignment(cost):
+        """Shortest augmenting path algorithm for a square integer cost matrix."""
+        n=len(cost)
+        u=[0]*(n+1)
+        v=[0]*(n+1)
+        match=[0]*(n+1)
+        pred=[0]*(n+1)
+        for row in range(1,n+1):
+            match[0]=row
+            column=0
+            remaining=[None]*(n+1)
+            visited=set()
+            while True:
+                visited.add(column)
+                i=match[column]
+                for j in range(1,n+1):
+                    if j in visited:
+                        continue
+                    price=cost[i-1][j-1]-u[i]-v[j]
+                    if remaining[j] is None or price<remaining[j]:
+                        remaining[j],pred[j]=price,column
+                next_col=min((j for j in range(1,n+1) if j not in visited), key=remaining.__getitem__)
+                delta=remaining[next_col]
+                for j in visited:
+                    u[match[j]]+=delta
+                    v[j]-=delta
+                for j in range(1,n+1):
+                    if j not in visited:
+                        remaining[j]-=delta
+                column=next_col
+                if match[column]==0:
+                    break
+            while column:
+                previous=pred[column]
+                match[column]=match[previous]
+                column=previous
+        result=[0]*n
+        for j in range(1,n+1):
+            result[match[j]-1]=j-1
+        return result
+    def arithmetic(x,prime_table):
+        n=64
+        bins=[arb(0) for _ in range(n*n)]
+        expected=[1]*(n*n)
+        for prime,is_prime in enumerate(prime_table(2*x)):
+            if not is_prime:continue
+            power=prime
+            while power<=2*x:
+                if power>x:
+                    index=((power-x)*n*n-1)//x
+                    bins[index]+=arb(prime).log()
+                    if x==4096:expected[index]=prime
+                power*=prime
+        total=sum(bins)
+        p=[m/total for m in bins]
+        rows=[sum(p[i*n:(i+1)*n]) for i in range(n)]
+        cols=[sum(p[j::n]) for j in range(n)]
+        centered=[[p[i*n+j]-(rows[i]+cols[j])/n+arb(1)/(n*n) for j in range(n)] for i in range(n)]
+        parent=sum((-1)**i.bit_count()*v for i,v in enumerate(rows))
+        joint=sum((-1)**k.bit_count()*v for k,v in enumerate(p))
+        zero=sum(z.is_zero() for z in p)
+        print('x',x,'empty',zero,'parent parity',parent.str(13),'joint parity',joint.str(13))
+        if x!=4096:
+            # Transfer identical per-column mass from all other rows to the first one.
+            scaled=rows[0]+n*sum(min(p[i*n:(i+1)*n]) for i in range(1,n))
+            print('row zero actual',rows[0].str(12),'alternative mass with same ideal final readings',scaled.str(12))
+            return
+        # Search with centered observations only; arbitrary costs on ties yield valid proposals.
+        costs=[[int(((centered[i][j]+centered[(i+1)%n][j])*10**14).mid().floor().unique_fmpz()) for j in range(n)] for i in range(n)]
+        perm=assignment(costs)
+        assert sorted(perm)==list(range(n))
+        # For any compatible normalized nonnegative table each sum is fixed by the measured interactions.
+        residuals=[sum(centered[(i+offset)%n][j] for i,j in enumerate(perm))+arb(1)/n for offset in (0,1)]
+        assert all(r.contains(0) and abs(r)<arb('1e-44') for r in residuals)
+        # Ground-truth check establishes the exact zero pattern of this finite arithmetic example.
+        assert all(bins[((i+offset)%n)*n+j].is_zero() for i,j in enumerate(perm) for offset in (0,1))
+        u=[arb(0)]
+        for i,j in enumerate(perm[:-1]):
+            u.append(u[-1]+centered[i][j]-centered[i+1][j])
+        v=[arb(0)]*n
+        for i,j in enumerate(perm):
+            v[j]=-centered[i][j]-u[i]
+        decoded=[centered[i][j]+u[i]+v[j] for i in range(n) for j in range(n)]
+        assert all(abs(a-b)<arb('1e-43') for a,b in zip(decoded,p))
+        # Each nonnegative edge is at most the sum of both matching masses. An open
+        # path uses at most 63 row differences and one edge to set the column offset.
+        uncertainty=65*sum(abs(r).abs_upper() for r in residuals)
+        certified=[a+arb(0,uncertainty.abs_upper()) for a in decoded]
+        read=[(arb(2).log()*a/certified[-1]).exp() for a in certified]
+        assert all(z.unique_fmpz()==q and abs(z-q)<arb('1e-30') for z,q in zip(read,expected))
+        print('cycle',perm,'edge sum bounds',[r.str(5) for r in residuals], 'occupied',sum(q>1 for q in expected))
+        print('largest prime-base enclosure error',max(abs(z-q).abs_upper() for z,q in zip(read,expected)).str(6))
+
+    def verify_transfer(labels,walsh,prime_table):
+        # A sign-basis difference requires only raw eight-slot data.
+        f=[int(v==(1,0))-int(v==(1,3)) for v in labels]
+        native=walsh(f)
+        target=next(s for s,v in enumerate(native) if v and (s>>6).bit_count()==4 and (s%64).bit_count()==4)
+        def wire_to_full(mask,address):
+            retained=next(bit for bit in range(6) if mask&(1<<bit))
+            for bit in range(6):
+                if not mask&(1<<bit):address^=((address>>bit)&1)<<retained
+            return address
+        def wire(index):
+            return 64*wire_to_full(target>>6,index>>6)+wire_to_full(target%64,index%64)
+        f=[f[wire(j)] for j in range(4096)]
+        coeff=walsh(f)
+        assert coeff[-1]==native[target]!=0
+        x=4096
+        weights=[arb(0) for _ in range(x)]
+        for prime,yes in enumerate(prime_table(2*x)):
+            if not yes:continue
+            power=prime
+            while power<=2*x:
+                if power>x:weights[power-x-1]=arb(prime).log()
+                power*=prime
+        T=sum(weights)
+        # Each of the 4096 addresses is translated by b before the two gates.
+        # XOR correlation in the Walsh domain computes the complete translation experiment.
+        transform=walsh(weights)
+        readings=[v/(4096*T) for v in walsh([a*b for a,b in zip(transform,coeff)])]
+        for b in (0,1,65,2048,4095):
+            direct=sum(v*f[i^b] for i,v in enumerate(weights))/T
+            assert abs(readings[b]-direct)<arb('1e-40')
+        measured=sum(((-1)**b.bit_count())*v for b,v in enumerate(readings))/coeff[-1]
+        assert abs(measured-transform[-1]/T)<arb('1e-40')
+        print('Native raw mask',target,'coefficient',coeff[-1],'joint parity from translated final readings',measured.str(13))
+        support={(a,b) for a in range(1,64) for b in range(1,64)}
+        def cross(a,b,forward):
+            if not forward:
+                for y,x in cross(b,a,True):
+                    yield x,y
+                return
+            for target_bit in range(6):
+                if b&(1<<target_bit):
+                    for ctrl in range(6):
+                        yield a^(1<<ctrl),b
+        forward=support|{v for a,b in support for v in cross(a,b,True)}
+        reverse=support|{v for a,b in support for v in cross(a,b,False)}
+        assert forward=={(a,b) for a in range(64) for b in range(1,64)}
+        assert reverse=={(a,b) for a in range(1,64) for b in range(64)}
+        print('Endpoint ranks, independent / forward / either direction',len(support),len(forward),len(forward|reverse))
+
+    def marginal_fiber(x,prime_table):
+        n=64
+        bins=[arb(0) for _ in range(n*n)]
+        for prime,is_prime in enumerate(prime_table(2*x)):
+            if not is_prime:continue
+            power=prime
+            while power<=2*x:
+                if power>x:bins[((power-x)*n*n-1)//x]+=arb(prime).log()
+                power*=prime
+        total=sum(bins)
+        p=[v/total for v in bins]
+        row=[sum(p[i*n:(i+1)*n]) for i in range(n)]
+        col=[sum(p[j::n]) for j in range(n)]
+        C=[[p[i*n+j]-(row[i]+col[j])/n+arb(1)/(n*n) for j in range(n)] for i in range(n)]
+        # For every matching, adding arbitrary row and column potentials changes
+        # its total cost by the same amount. Select solely from observed interactions.
+        factor=10**16
+        cost=[[int((v*factor).mid().floor().unique_fmpz()) for v in r] for r in C]
+        pi=assignment(cost)
+        null=all(bins[i*n+j].is_zero() for i,j in enumerate(pi))
+        print('x',x,'zero matching',null,'empty',sum(b.is_zero() for b in bins),flush=True)
+        if not null:return
+        def reach(rev):
+            seen={0}; path=[0]
+            while path:
+                i=path.pop()
+                for k in range(n):
+                    idx=k*n+pi[i] if rev else i*n+pi[k]
+                    if k not in seen and bins[idx].is_zero():
+                        seen.add(k);path.append(k)
+            return sorted(seen)
+        sizes=[len(reach(rev)) for rev in (False,True)]
+        print('component reach',sizes,flush=True)
+        D=[[C[k][pi[i]]-C[i][pi[i]] for i in range(n)] for k in range(n)]
+        def dist(reverse):
+            # Distances for rounded costs generate certificate paths. Evaluate
+            # the selected paths with original interval costs and independent
+            # reverse paths to bracket each potential without a floating minimizer.
+            edges=[[int((D[i][j]*factor).mid().floor().unique_fmpz()) for j in range(n)] for i in range(n)]
+            paths=[[0]]+[None]*(n-1); values=[0]+[None]*(n-1)
+            for _ in range(n-1):
+                next_paths=paths.copy(); next_values=values.copy();changed=False
+                for i,path in enumerate(paths):
+                    if path is None:continue
+                    for j in range(n):
+                        if j in path:continue
+                        price=values[i]+(edges[j][i] if reverse else edges[i][j])
+                        if next_values[j] is None or price<next_values[j]:
+                            next_paths[j]=path+[j];next_values[j]=price;changed=True
+                paths,values=next_paths,next_values
+                if not changed:break
+            return [sum((D[j][i] if reverse else D[i][j] for i,j in zip(path,path[1:])),arb(0)) for path in paths]
+        high=dist(False); rev=dist(True)
+        # For nonzero matching masses bounded by R, matching row errors along a
+        # simple path have total at most R, since each row occurs at most once.
+        R=abs(sum(C[i][j] for i,j in enumerate(pi))+arb(1)/n).abs_upper()
+        interval=[hi.union(-r)+arb(0,R) for hi,r in zip(high,rev)]
+        errors=[]
+        for k in range(n):
+            for i,j in enumerate(pi):
+                q=D[k][i]+interval[k]-interval[i]+arb(0,R)
+                assert q.overlaps(p[k*n+j])
+                errors.append(abs(q-p[k*n+j]).abs_upper())
+        print('width reconstruction error bound',max(errors).str(8))
+        return sizes
+
+    labels=compare_memory(bases,canon,hamilton)
+    verify_transfer(labels,walsh,prime_table)
+    for x in (4096,1048576):
+        arithmetic(x,prime_table)
+    for x in (4096,65536):
+        assert marginal_fiber(x,prime_table)==[64,64]
+
+
 def verify_gate_tomography(spectral):
     """Compare Hurwitz frames and recover prime-power bins from scheduled gate readings."""
     from collections import Counter
@@ -3120,6 +3501,9 @@ def verify_gate_tomography(spectral):
 
     maps=gates()
     labels=[r[2] for r in maps]
+    if not spectral:
+        verify_native_address_controls(labels, prime_bins)
+        verify_two_frame_observer(bases,canon)
     word=endpoint_extrema()
     assert word=="000101121222"
     if not spectral:
