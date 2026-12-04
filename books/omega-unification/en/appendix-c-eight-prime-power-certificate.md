@@ -1,6 +1,6 @@
 # C.14 Calibrating the First Two Positive Ordinates with Eight Prime Powers {#sec-ou-appc-eight-prime-power-certificate}
 
-[@ex-ou-first-two-ordinates-prime-certificate] calibrates the first two positive ordinates with three windows of half-bandwidth $68/25$; its prime sum uses nine prime powers, the largest being $13$. Its last row also shows that lowering the half-bandwidth of the second localization window to $2.56$ while keeping the polynomial makes the localization sum negative. This section changes the polynomials and carries out the same certification at half-bandwidth $64/25<\log13$, where the prime sum contains only $2,3,4,5,7,8,9,11$. [C.14.3](#ou-five-prime-power-certificate) then replaces the kernel by a product of several widths and lowers the half-bandwidth to $41/20<\log8$, where only five prime powers remain. [C.14.4](#ou-four-prime-power-certificate) builds the localization windows from a sampling series instead and lowers the half-bandwidth to $15/8<\log7$, where only $2,3,4,5$ remain. [C.14.5](#ou-first-two-ordinates-band-lower-bound) proves that no such certification is possible when the half-bandwidth is at most $0.802$, so the support of the second localization window must reach beyond $\log2$. The notation $S(H)$, $D$, $\widehat H$, the two open boxes $(L_j,U_j)$ and the Guinand–Weil formula are those of that example, and so is the dependence on [@thm-ou-ch03-imported-rh].
+[@ex-ou-first-two-ordinates-prime-certificate] calibrates the first two positive ordinates with three windows of half-bandwidth $68/25$; its prime sum uses nine prime powers, the largest being $13$. Its last row also shows that lowering the half-bandwidth of the second localization window to $2.56$ while keeping the polynomial makes the localization sum negative. This section changes the polynomials and carries out the same certification at half-bandwidth $64/25<\log13$, where the prime sum contains only $2,3,4,5,7,8,9,11$. [C.14.3](#ou-five-prime-power-certificate) then replaces the kernel by a product of several widths and lowers the half-bandwidth to $41/20<\log8$, where only five prime powers remain. [C.14.4](#ou-four-prime-power-certificate) builds the localization windows from a sampling series instead and lowers the half-bandwidth to $15/8<\log7$, where only $2,3,4,5$ remain. [C.14.5](#ou-first-two-ordinates-band-lower-bound) proves that for these two boxes no such certification is possible when the half-bandwidth is at most $0.802$, so the support of their second localization window must reach beyond $\log2$. [C.14.6](#ou-first-two-ordinates-box-width-ladder) widens the boxes: for boxes of half-width $10^{-4}$ the prime sum needs only $2,3,4$, for half-width $10^{-2}$ only $2,3$, and for boxes of length about $1$ only $2$. The notation $S(H)$, $D$, $\widehat H$, the two open boxes $(L_j,U_j)$ and the Guinand–Weil formula are those of that example, and so is the dependence on [@thm-ou-ch03-imported-rh].
 
 ## C.14.1 Windows, Support and the Counting Floor {#ou-eight-prime-power-windows}
 
@@ -106,7 +106,7 @@ Both localization sums are positive, and the counting sum is below $3m$. So the 
 
 ## C.14.5 A Lower Bound for the Half-Bandwidth {#ou-first-two-ordinates-band-lower-bound}
 
-`ARGUED / CERT` The half-bandwidth cannot be arbitrarily small. Let $B\le0.802$ and let $H$ be an even window satisfying all conditions of the second localization window: it meets the test-function hypotheses of Lemma 5, is real-valued on the real axis, has Fourier support in $[-B,B]$, is non-positive on the positive half-line outside the open box $(L_2,U_2)$, and vanishes at its endpoints. Then $S(H)\le0$, so this half-bandwidth cannot certify the second ordinate. Since $0.802>\log2$, the Fourier support of a second localization window must reach beyond $\log2$: the prime term with $n=2$ cannot be removed by the support condition.
+`ARGUED / CERT` The half-bandwidth cannot be arbitrarily small. Let $B\le0.802$ and let $H$ be an even window satisfying all conditions of the second localization window: it meets the test-function hypotheses of Lemma 5, is real-valued on the real axis, has Fourier support in $[-B,B]$, is non-positive on the positive half-line outside the open box $(L_2,U_2)$, and vanishes at its endpoints. Then $S(H)\le0$, so this half-bandwidth cannot certify the second ordinate on this box. Since $0.802>\log2$, the Fourier support of a second localization window for this box must reach beyond $\log2$: the prime term with $n=2$ cannot be removed by the support condition.
 
 Write $q(u)=(u^2-L_2^2)(U_2^2-u^2)$ and $w=U_2-L_2$. Then $K=H/q$ is an even entire function of exponential type at most $B$ that is non-negative outside the two boxes $\pm(L_2,U_2)$. Once $\pm\gamma_2$ are removed, the zero ordinates leave one gap between $-\gamma_1$ and $\gamma_1$ and one between $\gamma_1$ and $\gamma_3$. To fill them, take $a=7$, $b=39/2$, $\varepsilon=1/1600$ and
 
@@ -130,4 +130,44 @@ $$
 
 The numerical inputs are as follows. By the certificate of C.14.2 the interval $(0,21.1]$ contains only $\gamma_1,\gamma_2$, so every other positive ordinate lies in the union of the first box and $[21.1,\infty)$, and $\rho$ is taken as an upper bound for $\Theta/|q|$ on this union: ball arithmetic on pieces of width $1/20$ over $[21.1,6400]$, and beyond $6400$ the bounds $\Theta\le u^{10}(\varepsilon u)^{-6}$ and $|q|\ge u^4(1-U_2^2/u^2)^2$, give $\rho<1.6782\times10^{19}$. Further $\Theta_{\min}>2.594\times10^{11}$ and $q_{\max}<1.6\times10^{-14}$. The four lowest gaps of $\Lambda$ on the positive half-line are at most $7$, $7.135$, $5.366$ and $5.6$. Hardy's $Z$ function has $1718425$ sign changes, decided in ball arithmetic, at the grid points of step $1/4$ in $[21.1,1020000]$; consecutive ones are less than $5.75$ apart, and the last lies above height $1019999.6$. The gaps higher up are controlled by the zero-counting bound $|N(T)-F(T)|<0.137\log T+0.443\log\log T+4.350$ ($T\ge200$, $F(T)=\tfrac{T}{2\pi}\log\tfrac{T}{2\pi}-\tfrac{T}{2\pi}+\tfrac78$; Backlund 1918, literature result, not formalized in this book): every interval of length $389/50$ whose left endpoint is at least $1019999.6$ contains a zero ordinate. So one may take $\delta=389/50$. The cells have length at most $\delta$, and $\varphi$ is at most the sum of the two unimodal functions $c_0\min\{1,(4/(B_\Theta|u\mp m_2|))^4\}$, so $\Phi\le2c_0(2\delta+32/(3B_\Theta))<57.6$. At $B=0.802$ one has $\delta B_\Theta/2\pi<0.99771$ and $A'<24246$, the left side of the inequality is below $1.01\times10^{11}$ and the right side is above $2.57\times10^{11}$. [Verification program](../assets/first-two-ordinates-band-lower-bound-certificate.py)
 
-The argument needs $\delta B_\Theta<2\pi$. Two things limit $\delta$. The low gaps can be filled by giving $\Theta$ more zeros, but each added pair raises the degree of $\Theta$ by four and with it $\rho/\Theta_{\min}$, while the inequality has only a margin of size $q_{\max}^{-1}$. The high gaps are controlled by the zero-counting bound, which near height $10^6$ yields no more than $389/50$. Nothing is known between $0.802$ and $15/8$; see [@prob-ou-first-two-ordinates-smaller-band].
+The argument needs $\delta B_\Theta<2\pi$. Two things limit $\delta$. The low gaps can be filled by giving $\Theta$ more zeros, but each added pair raises the degree of $\Theta$ by four and with it $\rho/\Theta_{\min}$, while the inequality has only a margin of size $q_{\max}^{-1}$. The high gaps are controlled by the zero-counting bound, which near height $10^6$ yields no more than $389/50$. For these two boxes nothing is known between $0.802$ and $15/8$; see [@prob-ou-first-two-ordinates-smaller-band].
+
+## C.14.6 Wider Boxes: Three, Two, One and No Prime Powers {#ou-first-two-ordinates-box-width-ladder}
+
+The preceding subsections certify the same two open boxes, each of half-width $3\times10^{-9}$. How much half-bandwidth is needed depends on how wide the boxes are.
+
+`ARGUED` For an open box $(L,U)$ put $m=(L^2+U^2)/2$ and $d=(U^2-L^2)/2$, so that $(u^2-L^2)(U^2-u^2)=d^2-(u^2-m)^2$. Let $F$ be an entire function of exponential type at most $B/2$ that is real on the real axis, with $F^2$ even, such that $H=(u^2-L^2)(U^2-u^2)F^2$ satisfies the test-function conditions of Lemma 5; these conditions concern only the decay of $F$ and do not involve $L,U$. Summing over the positive ordinates with multiplicity,
+
+$$
+S(H)=d^2\sum_{\gamma>0}F(\gamma)^2-\sum_{\gamma>0}(\gamma^2-m)^2F(\gamma)^2 .
+$$
+
+Hence $S(H)>0$ is equivalent to
+
+$$
+\frac{\sum_{\gamma>0}(\gamma^2-m)^2F(\gamma)^2}{\sum_{\gamma>0}F(\gamma)^2}<d^2 .
+$$
+
+The left side depends on the box only through $m$. Let $\mu_B(m)$ be its infimum over this class of $F$. A localization window of this shape exists when $d^2>\mu_B(m)$ and does not exist when $d^2<\mu_B(m)$. The class grows with $B$, so $\mu_B(m)$ is non-increasing in $B$. A larger $d$ therefore needs less half-bandwidth: precision of localization can be traded for bandwidth. The left side is a weighted mean of the numbers $(\gamma^2-m)^2$, so $\mu_B(m)$ is at least the squared distance from $m$ to the nearest $\gamma^2$; this only says that the box must contain an ordinate.
+
+`CERT` The four sets of windows below keep the shape of C.14.4. The localization windows take $c=11/6000$, $s=B/2-3c$, $J_1=60$ and $J_2=100$; the counting window is a non-negative combination of translates of $\operatorname{sinc}(Bu/M)^M$ with step $1/2$, where $M=6$ for sets A, B, C and $M=4$ for set D. All coefficients are exact rationals listed in the verification program. The sign conditions, the Fourier supports and the decay are argued as in C.14.4.
+
+| Set | Half-bandwidth $B$ | Prime sum | First box | Second box | Counting interval |
+| --- | --- | --- | --- | --- | --- |
+| A | $8/5<\log5$ | $2,3,4$ | $(14.1346,14.1348)$ | $(21.0219,21.0221)$ | $(0,21.1]$ |
+| B | $11/8<\log4$ | $2,3$ | $(14.12,14.14)$ | $(21.01,21.03)$ | $(0,21.1]$ |
+| C | $549/500<\log3$ | $2$ | $(13.5,14.5)$ | $(20,21.1)$ | $(0,21.1]$ |
+| D | $69/100<\log2$ | empty | $(12,15.5)$ | $(15.6,24)$ | $(0,22]$ |
+
+The verification program uses $256$-bit Arb/Acb ball arithmetic with the error control of C.14.4. The trapezoid sums have step $1/32$, except for the second localization window of set A, which uses $1/64$; they are truncated on the positive half-line at $R=4000$, and at $R=8000$ for the second localization windows. Here $m$ is a floor of $H_C$ on the counting interval, taken piece by piece on cells of width $1/1000$.
+
+| Set | $S(H_1)$ | $S(H_2)$ | $S(H_C)$ | Lower bound for $3m$ |
+| --- | --- | --- | --- | --- |
+| A | $[1.62495,1.62535]\times10^{-8}$ | $[9.55927,9.55964]\times10^{-11}$ | $[2.07740252,2.07740253]$ | $3.00431426$ |
+| B | $[2.18929,2.18930]\times10^{-4}$ | $[3.18292,3.18315]\times10^{-6}$ | $[2.11266435,2.11266436]$ | $3.00501878$ |
+| C | $[1.47651,1.47653]$ | $[1.10154,1.10200]\times10^{-2}$ | $[2.27051039,2.27051040]$ | $3.00507869$ |
+| D | $[98.7868,98.8592]$ | $[450.382,450.442]$ | $[2.75939875,2.75939891]$ | $3.00534937$ |
+
+In every set both localization sums are positive and the counting sum is below $3m$. In sets A, B and C both boxes lie inside the counting interval, so each of them proves that $(0,21.1]$ contains exactly two ordinates with multiplicity, one in each box. With only the term $n=2$ left in the formula, the first two ordinates are each confined to an interval of length at most $1.1$; adding $n=3$ confines them to $\pm10^{-2}$, and adding $n=4$ to $\pm10^{-4}$. At run time the program checks that the prime powers entering the prime sum are exactly those in the table. The certificates use no numerical value of any zero. [Coefficients and full verification program](../assets/first-two-ordinates-box-width-ladder-certificate.py)
+
+In set D the prime sum is empty, and the right side of the formula consists of $H(i/2)$ and the gamma term alone. It proves that each of $(12,15.5)$ and $(15.6,24)$ contains at least one ordinate and that $(0,22]$ contains at most two with multiplicity. The second box reaches beyond the counting interval, so this set does not prove that $(0,22]$ contains exactly two. The lower bound of C.14.5 concerns boxes of half-width $3\times10^{-9}$; set D shows that for a wide enough box the support of the second localization window need not reach beyond $\log2$. For the infimum of the half-bandwidth at given boxes, and for whether an empty prime sum can complete the whole certification, see [@prob-ou-first-two-ordinates-smaller-band].
