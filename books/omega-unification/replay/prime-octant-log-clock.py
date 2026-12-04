@@ -4563,6 +4563,91 @@ def verify_octant_source():
             print('eight-slot prime',X,'lag one',cp[0].str(16),'reference',cf[0].str(16),
                   'gap',(cp[0]-cf[0]).str(12),'lag two gap',(cp[1]-cf[1]).str(12))
 
+def verify_stationary_clock():
+    from fractions import Fraction as F
+    states=list(product(range(3),repeat=2))
+    def tr(f):
+        return {a:sum(f[b] for b in states if b[0]!=a[0] and b[1]!=a[1])/4 for a in states}
+    u={a:F(3*(a[0]==0)-1) for a in states}
+    v={a:F(3*(a[0]==a[1])-1) for a in states}
+    f={a:(u[a]+2*v[a])/6 for a in states}
+    def inner(f,h):
+        return sum(f[a]*h[a] for a in states)/9
+    assert inner(u,v)==0 and inner(u,u)==inner(v,v)==2
+    assert all(tr(u)[a]==-u[a]/2 and tr(v)[a]==v[a]/4 for a in states)
+    assert set(f.values())=={F(-1,2),F(0),F(1,2),F(1)}
+    assert sum(f.values())==0
+    h=f.copy();cs=[]
+    for depth in range(1,5):
+        h=tr(h);cs.append(inner(f,h))
+    assert cs[0]==cs[1]==F(1,36) and cs[3]==F(5,1152)
+    assert cs[1]-cs[3]==F(3,128)
+    for power in (1,2,4):
+        h=f.copy()
+        for _ in range(power):h=tr(h)
+        for L,R in product((-1,1),repeat=2):
+            mass=sum((1+L*f[a])*(1+R*h[a]) for a in states)/36
+            assert mass==(1+L*R*cs[power-1])/4
+    print('bounded clock correlations at 1,2,4 gates',cs[0],cs[1],cs[3])
+    print('second-interval all-trial same-bit gap',(cs[1]-cs[3])/2)
+
+def verify_optimal_stationary():
+    from fractions import Fraction as F
+    from collections import Counter
+    cells=list(product(range(3),repeat=2))
+    def tr(f):
+        return [sum(y for (a,b),y in zip(cells,f) if i!=a and j!=b)/4 for i,j in cells]
+    freq=Counter()
+    top=[]
+    for mask in range(512):
+        f=[F((mask>>i)&1) for i in range(9)]
+        m=sum(f)/9
+        row=[sum(f[3*i+r] for r in range(3))/3 for i in range(3)]
+        col=[sum(f[3*r+j] for r in range(3))/3 for j in range(3)]
+        u=[row[i]+col[j]-2*m for i,j in cells]
+        A=sum(v*v for v in u)/9
+        B=sum((v-m-w)**2 for v,w in zip(f,u))/9
+        if B!=4*A: continue
+        h=f[:]
+        joint=[]
+        for t in range(4):
+            h=tr(h)
+            joint.append(sum((1-p)*(1-q)+p*q for p,q in zip(f,h))/9)
+        assert joint[0]==joint[1]
+        gap=joint[1]-joint[3]
+        assert gap==F(27,32)*A and gap<=F(1,24)
+        if gap==F(1,24): top.append(mask)
+        freq[int(9*m),gap]+=1
+    witness=sum(1<<k for k in (0,1,3,8))
+    assert witness in top and max(g for _,g in freq)==F(1,24)
+    k=F(5,9);b=F(37,72)
+    assert k-b==F(1,24)
+    print('qualifying patterns by count and same-bit gap',sorted(freq.items()))
+    print('optimal 3x3 bit mask',witness,'all optimal labeled masks',len(top),
+          'common first interval',k,'double clock at second interval',b)
+
+def verify_stationary_clock_prime():
+    from flint import acb
+    with ctx.workprec(144):
+        edge=(arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        flat=acb.integral(lambda g,analytic:mark(g),1,edge).real/(edge-1)
+        for X in (4096,65536):
+            mass,weighted=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*edge)):
+                mass+=n*w
+                weighted+=n*w*mark(arb(n)/X)
+            x=weighted/mass
+            def same(x):
+                t=(1+2*x)/4
+                direct=(1-t)*arb(5)/9+t*arb(37)/72
+                assert (direct-(arb(157)/288-x/48)).contains(0)
+                return direct
+            observed=same(x)-same(flat)
+            assert (observed-(flat-x)/48).contains(0) and observed>0
+            print('stationary clock prime',X,'same bit',same(x).str(15),'reference',same(flat).str(15),'gap',observed.str(12))
+
 def verify_native_cycle_prime():
     from flint import acb
 
@@ -5114,6 +5199,9 @@ def verify_split_rotors():
     verify_binomial_exposure()
     verify_native_cycles()
     verify_native_cycle_prime()
+    verify_stationary_clock()
+    verify_optimal_stationary()
+    verify_stationary_clock_prime()
     verify_reflection_prime()
     verify_octant_source()
     verify_hidden_prime()
