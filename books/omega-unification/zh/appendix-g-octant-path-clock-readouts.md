@@ -623,3 +623,13 @@ S=\sqrt{ABV}+(a\cdot b)\sqrt V+(b\cdot v)\sqrt A+(v\cdot a)\sqrt B,\qquad y=\tan
 所选深度也可进入单侧判据。若所有充分大的实数 $X$ 都取 $r(X)\ge cX^\epsilon$，$c,\epsilon>0$，则 $r^3 b_r(t)$ 连同一阶导数以 $O(1/r)$ 趋近 $t/(24\sqrt6)$。在深度自己的主项处，归一化方向信号只要有平方根乘对数平方的单侧余项，便可转移到这一固定极限权。每次转移把已有的素数余项幂指数 $q$ 改进为 $\max(1/2,q-\epsilon)$。固定权的梅林乘子在右半平面无零点，有限次使用兰道判据与截断显式公式即可到达临界线。**ARGUED** [变深度估计、非负性与指数迭代](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7414917225)
 
 观测成本随实验输入改变。独立制备方向态时，达到固定辨向优势需 $r^6$ 量级的副本。若仪器可让同一素数幂的带符号回路保持相干并连续运行 $10r^3$ 次，两臂累积相位，辨向优势可保持在常数量级。对 $X=4096,r=27320$，两种模型的窗口平均优势分别约为 $9.52\times10^{-16}$ 和 $0.18921966$。后者要求通行期间保持相位并消去动力学相位。若由已知地址作经典标量模拟，还可让 $F_r$ 与 $1/2$ 共用一个均匀随机数，两者输出不同的概率恰为 $b_r$。**MODEL / ARGUED / CERT** [独立副本、相干回路与共用随机数的成本](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7414917225)
+
+<a id="ou-octarcon-sparse-prime-frames"></a>
+
+**素数幂样本有多常给出条目全为有理数的贝里方向态？** 保留八分原胞的有向标架和继承度规。在整数尺度 $X$ 上取枢轴的整数代表 $v=Xu+(2rX+n)c$，其中 $r\ge0$ 是沿同一角连续切割的次数，$X<n\le GX$。在这族观测中，方向密度矩阵的条目全为有理数，要求枢轴长度为整数。[第五帧原胞](#ou-octarcon-pell-frames)的两个锚点长度都是有理数，因此这个条件也充分。取 $X=180007$，整个窗口内只有素数 $193261$ 满足条件，约占窗口原始冯·曼戈尔特权重的 0.00023730。沿同一条射线取 $X_k=180007\cdot193261^{k-1}$，就得到素数幂 $193261^k$，每个样本的权重均为 $\log 193261$。**CERT** [整数窗口重放与锚点条件](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7415349173)
+
+记 $A=c\cdot c$、$B=c\cdot u$、$\Delta=A(u\cdot u)-B^2>0$、$x=A(2rX+n)+BX$。整数长度 $z$ 满足 $x^2-Az^2=-\Delta X^2$。利用理想因子的个数和实二次单位的间距，得到窗口内候选整数的数量对每个 $\epsilon>0$ 至多为 $O_\epsilon(X^\epsilon)$，常数与 $r$ 无关。$A$ 为平方数时可直接在整数中分解。全窗权重渐近为 $(G-1)X$。即使允许上述整数代表的长度平方距完全平方数最多 $L\le X^{1-\delta}$，对每个固定 $\delta>0$，筛选后保留的权重占比仍趋于零。**ARGUED** [范数方程、统一计数与容差单位](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7415349173)
+
+若奇素数 $p\mid X$ 且 $A$ 是模 $p$ 的二次非剩余，$z^2\equiv An^2\bmod p$ 就迫使 $p\mid n$。只要 $X$ 有两个不同的这类素因子，各切割深度都没有符合条件的素数幂。第五帧的 $A=19794$ 对 $7$ 和 $13$ 都是非剩余，因此每个 $91$ 的倍数都可直接排除。对每个固定的非平方 $A$，含有至少两个这类素因子的正整数尺度集合，自然密度为一。若用有理区间包住各样本的密度，所有样本仍可携原权重参与测量。局部筛选只用到同余关系。冻结的经典 RH 在全窗对照中给出平方根余项。**ARGUED** [整除障碍与密度论证](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7415349173)
+
+基础量子几何原胞的 $8\times8$ 密度矩阵为同一个枢轴提供了另一种观测。把八个读数分成两组，每组四个位置等幅相干，两组总权重取 $1/2+b$ 和 $1/2-b$，其中 $b=y/(1+y^2)$、$y=\tan\beta$。圆弧反向时两组权重互换。把 $56$ 个非对角项都乘以 $1-\eta$，两个方向的线性熵都等于 $1-\operatorname{Tr}(\rho_\eta^2)=\eta(2-\eta)(7/8-b^2/2)$。即使完全去相干，两组权重之差仍分别为 $+2b$ 和 $-2b$。同一批八路读数算出的纯度对方向不敏感，保留组标签的观察者却能从中读出方向。这一构造给出了观测基；将读数换算成钟面经过的时间，还需要独立校准。**MODEL / CERT** [八路观测与有理矩阵重放](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7415349173)
