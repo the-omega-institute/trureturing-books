@@ -121,6 +121,46 @@ For $|c|\le\pi$, the right-hand side is at least $4L^2/\pi^2$. When one quadratu
 
 `CERT / NUM` For the first hundred thousand positive zeros, the oriented correlations exceed $0.00137$ for all $|c|\le\pi$ and all $64\times6$ count-bit pairs, and the moduli of all seven complex channels are below $0.164$. To cover this continuous interval, factor out the common $e^{ic/2}$ and approximate $\gamma/Y-1/2$ by the center of one of $1024$ equal-width bins. Bound the resulting error in each channel by the maximum time displacement times $|c|\sum_\gamma |P(z_\gamma)|/Y$, where $P$ is its reference polynomial. Expand the remaining unit exponential to degree sixteen, bounding the remainder by $(\pi/2)^{17}/17!$ times the same absolute weight sum. Interval evaluation on $128$ closed panels in $c/\pi$ includes both endpoints. Additional Euclidean error of at most $0.0041$ in each complex report perturbs a correlation by at most $2(0.164)(0.0041)+0.0041^2<0.00137$. All six signs survive. This is a sufficient bound for the stated table and common-phase model. [Continuous-interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7391483472)
 
+<a id="mirror-arc-eight-pulse-landau-two-prime-inverse"></a>
+
+**Why does changing one boundary reading alter noise amplification so much in a linear inversion using the same primes?** `MODEL / ARGUED` On the [63-loop register](#mirror-arc-eight-pulse-landau-register-bank), prepare count $a=0,\ldots,63$ with probability $p_a$. Use the one-turn letter's existing prime $2$ for the additional phase $\gamma\log 2$. Apply the [imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-base Landau formula. Define $K_Y^{(2)}(k)=-Y^{-1}\sum_{0<\gamma\le Y}\cos(\gamma(\log 2+k\log(2/3)))$, counting positive zero ordinates with multiplicity. The finite certificate takes $Y$ to be the last ordinate of the hundred-thousand-entry table. The population mean is $\sum_{a=0}^{63}p_a K_Y^{(2)}(a-r)$. Reference values remain $N_r=3^{63}(2/3)^r$. A known rational phase reference can extend to $r=64$, although prepared counts end at $63$. Report the population mean of the spectral reading separately at each $r$. The fixed base $2(2/3)^{a-r}$ is an integer prime power or its reciprocal only for $a-r=0,-1$, yielding bases $2,3$ respectively. Write $A=\log2/(2\pi\sqrt2)$ and $B=\log3/(2\pi\sqrt3)>A$. The paired-zero Landau formula gives limiting readings
+
+$$
+y_r=A p_r+B p_{r-1},\qquad p_a=0\quad(a<0\text{ or }a>63).
+$$
+
+With $r=0,\ldots,63$ the recursion starts at the left and carries errors with multiplier $-B/A$. With $r=1,\ldots,64$ it starts at the right with multiplier $-A/B$. For direct inversion and arbitrary input errors in the maximum norm the sharp gains are $A^{-1}\sum_{j=0}^{63}(B/A)^j$ and $B^{-1}\sum_{j=0}^{63}(A/B)^j$, approximately $6.3921\cdot10^8$ and just below $43.5864$. Each is the largest absolute row sum of the corresponding inverse matrix, attained by choosing the error signs from a maximizing row. When comparing two normalized probability distributions, the differences of the count distributions have zero total mass. The corresponding report differences $h$ satisfy $\mathbf1^\mathsf T M^{-1}h=0$, allowing a smaller gain on that constraint.
+
+`CERT / NUM` Build the finite-height matrix $M_{ra}=K_Y^{(2)}(a-r)$ directly from the cosines at the first hundred thousand zeros, assigning each tabulated zero ordinate an absolute error radius of $3\cdot10^{-9}$ and using $128$-bit interval arithmetic. Take a numerical inverse $P$ of the midpoint matrix and enclose $\delta=\|I-PM\|_\infty$. Its upper bounds for the two choices are $0.02905,0.000231$, both below one. From $PM=I-E$ it follows that $\|P\|_\infty/(1+\delta)\le\|M^{-1}\|_\infty\le\|P\|_\infty/(1-\delta)$. The finite-height inverse gains lie respectively in $(17148,18175)$ and $(150.67,150.75)$. The two windows shift the boundary references for the same register. Each finite-table inversion uses the full matrix computed at that height.
+
+<a id="mirror-arc-eight-pulse-landau-mass-constraint"></a>
+
+**Does the exponential gain persist when the observer knows that the probabilities of the histories sum to one?** `MODEL / ARGUED` In the [two-prime readout windows](#mirror-arc-eight-pulse-landau-two-prime-inverse), let $u$ be the difference of two admissible distributions, so $\sum_a u_a=0$. For the left-hand limiting window put $e_r=Au_r+Bu_{r-1}$, $0\le r\le m$. Then $\sum_r e_r=-Bu_m$, furnishing a right endpoint estimate $|u_m|\le(m+1)\|e\|_\infty/B$. Propagating backward from this endpoint has multiplier $-A/B$ of magnitude below one. The same measurements, with the known mass constraint, now give an upper bound growing at most linearly in $m$.
+
+For an invertible readout matrix $M$, write $R=M^{-1}$, $w^\mathsf T=\mathbf1^\mathsf T R$, and let $r_i$ be row $i$ of $R$. The sharp maximum-norm gain between admissible distributions is
+
+$$
+\kappa_0(M)=\sup_{\mathbf1^\mathsf T u=0,\ u\ne0}
+ \frac{\|u\|_\infty}{\|Mu\|_\infty}
+ =\max_i\min_{\lambda\in\mathbb R}\|r_i-\lambda w^\mathsf T\|_1.
+$$
+
+Indeed the report difference $e$ satisfies $w^\mathsf T e=0$. Maximizing each row functional over the intersection of this hyperplane with $\|e\|_\infty\le1$ gives the scalar minimization on the right by linear programming duality. A minimizing $\lambda$ is a weighted median of the ratios $R_{ij}/w_j$ for nonzero $w_j$, with weights $|w_j|$. Any nonzero zero-sum direction can be rescaled to the difference of two probability distributions, so the constant is sharp on feasible differences.
+
+`CERT / NUM` For $m=63$ the two limiting matrices have $\kappa_0$ in $(628.3927,628.3928)$ and $(43.58630,43.58631)$, respectively. For the finite matrices at the first hundred thousand positive ordinates, form the midpoint matrix $C$, set $R=C^{-1}$ and $w^\mathsf T=\mathbf1^\mathsf T R$. For each row $i$ of $R$, list the candidates $R_{ij}/w_j$ over $j$ with $w_j\ne0$, weighting each by $|w_j|$. Evaluate the row minimum at a weighted median and take the maximum over rows to obtain $\kappa_0(C)$. If $\eta\ge\|M-C\|_\infty$ and $\eta\kappa_0(C)<1$, the triangle inequality bounds the actual gain between $\kappa_0(C)/(1+\eta\kappa_0(C))$ and $\kappa_0(C)/(1-\eta\kappa_0(C))$. With an absolute error radius of $3\cdot10^{-9}$ for each tabulated zero ordinate, the finite gains lie in $(539.76,541.08)$ and $(150.14,150.26)$ for the two windows. These numbers control resolution between admissible ensembles. Direct inversion of arbitrary report errors has the gains given in the preceding calculation.
+
+<a id="mirror-arc-eight-pulse-landau-turn-clock"></a>
+
+**Can a nonnegative corner clock reverse the arrival order as its Riemann-zero window grows?** `MODEL / ARGUED / CERT` In the [native-loop angular clock](#mirror-arc-eight-pulse-angle-clock), write $v_{\rm in},v_{\rm out}$ for the real unit forward tangents at a join. Use the classical RH cited in the book to obtain the unit multiplier $z=x^{\rho-1/2}$ for fixed $x>1$ and nontrivial zero $\rho=1/2+i\gamma$. Charge each join the nonnegative dwell $\|v_{\rm out}-zv_{\rm in}\|^2=2-2\cos(\gamma\log x)\cos\alpha$, taking the norm in the complexified tangent space. Average uniformly over the $N(Y)>0$ positive ordinates $0<\gamma\le Y$, counted with multiplicity. Flight times and the eight constant terms cancel between the loops. Their $A-B$ difference of cosine sums is $-3/5$, giving the total difference
+
+$$
+D_x(Y)=T_A-T_B=\frac{6}{5N(Y)}\sum_{0<\gamma\le Y}\cos(\gamma\log x).
+$$
+
+Use Odlyzko's first hundred thousand positive ordinates with input radii $3\cdot10^{-9}$ and $128$-bit ball arithmetic. For base $13$ the first positive ordinate alone gives $0.15144<D_{13}<0.15145$, whereas the full table yields $-0.10178<D_{13}<-0.10177$. Enlarging the zero window in this same nonnegative clock reverses the arrival order. Base $6$ gives $0.0000193<D_6<0.0000195$ on the full table.
+
+For fixed $x>1$, Landau's fixed-base explicit formula gives $N(Y)D_x(Y)/Y\to-3\Lambda(x)/(5\pi\sqrt x)$, where $\Lambda(p^k)=\log p$ and the value is zero at other real bases. The zero-counting asymptotic gives $N(Y)/Y\to\infty$, so each per-zero mean $D_x(Y)$ tends to zero. Height normalization retains a difference of clock readings. The nonnegative constant background on either individual route grows as $N(Y)/Y$ on that scale. This specifies the statistic in which the limiting prime-power signal appears.
+
 ## Cyclic histories and path order
 
 <a id="mirror-arc-eight-pulse-cyclic-order-memory"></a>
@@ -186,3 +226,70 @@ Each letter contributes a signature factor $1+U$ or $1+V$. In the chronological 
 No fixed order independent of length suffices. Start with $u_0=A,\ v_0=B$ and put $u_{n+1}=u_nv_n,\ v_{n+1}=v_nu_n$. The first pair differs at level two and the next gives $XY-YX$ at level four. Each subsequent difference takes the commutator of the leading difference with the common level-two term $2^{n-1}(X+Y)$, adding exactly two levels. To see nonvanishing, change to independent letters $X,T=X+Y$. The first commutator is $XT-TX$. Under repeated commutation with $T$ the coefficient of the word $XT^j$ stays nonzero. The length-$2^n$ pair therefore first separates at level $2(n+1)$.
 
 For $n\ge1$ the original $u_n,v_n$ are themselves cyclic rotations. To obtain different oriented cyclic histories as well, append the same marker $AB^K A^K B$ to both, with $K=2^n+2$. The internal transition from $K$ consecutive $B$ letters to $K$ consecutive $A$ letters occurs only once around the circle. Any oriented cyclic match would have to align it, and then would have to match the two different original words. Appending a common suffix multiplies the signature difference on the right by a series with constant term one, preserving its first unequal level. The low-order agreement here is measured from corresponding marked seams.
+
+<a id="mirror-arc-eight-pulse-area-count-classification"></a>
+
+**Can the actual arcs reveal the turn count without knowing the orientation of the ambient frame?** `MODEL / ARGUED` In the [four-dimensional embedding of the two spherical loops](#mirror-arc-eight-pulse-fourth-signature-order), concatenate $m>0$ loops, $a$ of them of type $A$. The edge count supplies the depth $m$. Write the second-level area tensor of the closed path, divided by the common factor $F$, as a skew matrix $W$. Each loop is closed, so the contributions add with their multiplicities. The result is independent of the ordering and of the chosen whole-loop seam. Put $N=\sum_{i<j}W_{ij}^2$ and let $P=W_{01}W_{23}-W_{02}W_{13}+W_{03}W_{12}$ be its Pfaffian. Substitution of the six area coordinates gives
+
+$$
+N=1920a^2-1472ma+2112m^2,\qquad P=96m(13a-4m).
+$$
+
+An orientation-preserving orthogonal transformation preserves $P$. With known handedness, this scalar gives $a=(P/(96m)+4m)/13$ and hence the turn count $2m-a$. If the frame may also be reflected, $P$ can change sign while $N,|P|$ remain invariant. Two distinct counts $a,a'$ with equal $N$ must satisfy $a+a'=23m/30$. Equal $|P|$ instead requires $a+a'=8m/13$. For $m>0$ both cannot hold at once. The two scalars therefore identify every count even under an arbitrary change of orthonormal frame. At $m=63$ the first right-hand side is nonintegral, so the squared area norm alone suffices. The readout uses the whole path on the three-sphere embedded in Euclidean four-space, with a consistent frame along that path.
+
+For fixed positive length $m$, subtraction factors as $N_m(a)-N_m(a')=64(a-a')[30(a+a')-23m]$. Distinct counts have equal squared norms precisely if $a+a'=23m/30$. A collision therefore occurs precisely at $m=30k$ for a positive integer $k$. The complete list of unordered collision pairs is $\{a,23k-a\}$ for integers $0\le a<23k/2$, and both entries lie in $[0,m]$.
+
+<a id="mirror-arc-eight-pulse-frozen-transport"></a>
+
+Use the integer coordinates of the [eight-edge loops](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word). The base $p=(-2,4,4,0)$ is given in units of one sixth. Each valid edge comes from the specified bilateral gate, with squared endpoint norms $36$ and adjacent dot product $24$. Each normalized signed spin factor acts on the left in chronological order. The last-to-first join contributes to the cyclic right-turn count, and the empty walk has count zero.
+
+::: {.theorem #thm-ou-eight-loop-native-word title="Arbitrary concatenations of the two native eight-edge loops" lean="D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.word_correctness"}
+For every finite Boolean word $w$, replace its false and true letters by the prescribed loops $A,B$, respectively. The resulting edge list is a native walk from $p$ back to $p$ with $8|w|$ edges, signed transport $H^{|w|}$ and cyclic right-turn count $|w|+\#\{i:w_i=\mathrm{true}\}$, where $H=(137,51,13,-31)/150$.
+:::
+
+::: proof
+Check the eight edges and the signed product for each of $A$ and $B$. Both blocks run from $p$ to $p$ and have product $H$. They share their first and last edges, so the turn entering an appended block agrees with the initial turn in its cyclic count. Induction on word length adds eight edges and one factor of $H$ per block. The count increases by one for $A$ and two for $B$. The empty word has product $1$ and count zero. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-eight-loop-transport-counterexample title="Equal edge counts and signed transport with different cyclic right-turn counts" lean="D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.result"}
+There exist two closed native walks at the same signed base vertex with equal edge counts and equal signed transport but different cyclic right-turn counts.
+:::
+
+::: proof
+Apply the preceding theorem to the one-letter words $[\mathrm{false}]$ and $[\mathrm{true}]$. Both native loops have the same base vertex, eight edges and signed transport $H$. Their cyclic right-turn counts are $1$ and $2$, so the edge count and signed transport together cannot determine that count. The full proof is checked by the Lean kernel.
+:::
+
+The one-letter words give eight-edge witnesses with one and two turns. Converting edge count to a clock duration in the constant-speed arc model or assigning coherent amplitudes to paths requires additional timing and readout rules.
+
+<a id="mirror-arc-eight-pulse-angle-clock"></a>
+
+**Does an additional right turn necessarily delay a spherical clock?** `MODEL / ARGUED` Follow the [two native eight-edge loops](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word) at unit speed on each short arc of the round unit sphere. Every edge has length $\theta=\arccos(2/3)$. At each join, including the closing seam, dwell for $f(\alpha)\ge0$, where $\alpha$ is the angle from the incoming to the outgoing forward tangent. Three successive integer vertices $x,y,z$ have norm $6$ and adjacent dot product $24$. Projecting the directions onto the tangent space at $y$ and normalizing gives $\cos\alpha=(16-x\cdot z)/20$. In traversal order, the values of $5\cos\alpha$ are $(-3,-2,4,0,-2,3,1,-4)$ for loop $A$ and $(-3,4,-2,0,4,0,1,-4)$ for loop $B$.
+
+Cancel the common entries. The remaining cosines are $-2/5,3/5$ in $A$ and $0,4/5$ in $B$. Write $\alpha_c=\arccos c$. The total time difference is
+
+$$
+T_A-T_B=f(\alpha_{-2/5})-f(\alpha_0)+f(\alpha_{3/5})-f(\alpha_{4/5}).
+$$
+
+A constant dwell yields equal arrival times. For any nondecreasing angular dwell both differences are nonnegative. The arrivals coincide precisely when $f$ is constant on each of $[\alpha_0,\alpha_{-2/5}]$ and $[\alpha_{4/5},\alpha_{3/5}]$. For $f(\alpha)=\alpha$, loop $A$, with one right turn, takes about $0.695311$ time units longer than loop $B$, with two right turns. A detector that charges $\tau>0$ only at an exact right turn instead makes $B$ take $\tau$ longer. These two calibrated instruments give opposite arrival orders. Both letters share their first and last edges, so dwell and flight times add letter by letter in every concatenation of complete loops.
+
+<a id="mirror-arc-eight-pulse-reflected-clock"></a>
+
+**Which observer slice makes the two different loops equivalent for an entire family of clocks?** `MODEL / ARGUED` Use the coordinates of the [eight-edge loops and angular clocks](#mirror-arc-eight-pulse-angle-clock). Set $u=(1,0,1,0)$ and let $J(x_0,x_1,x_2,x_3)=(-x_2,x_1,-x_0,x_3)$ reflect in the hyperplane perpendicular to $u$. The loops coincide pointwise on their shared first edge and final three edges. On their differing middle four edges, reflect the five vertices of $A$ and reverse their order. These are precisely the corresponding vertices of $B$. For instance $J(-4,4,0,-2)=(0,4,4,-2)$ exchanges the two joins. An orthogonal reflection carries each short great-circle arc to the short arc between the reflected endpoints. With arclength measured from the beginning of the middle segment, $B(s)=J A(4\theta-s)$ there.
+
+Sample each forward arc by arclength. For any continuous positive clock rate $g(q)$ satisfying $g(Jq)=g(q)$, the readings $\int g(q)\,ds$ coincide. This includes every clock depending on the full three-dimensional projection $\Pi_{u^\perp}q$. For an instrument on projective rays one may also require $g(-q)=g(q)$. Reflection and reversal preserve occupation time in this slice. A time-ordered record of intermediate positions can still distinguish the loops.
+
+For a signed one-dimensional reader there is a converse. On a single edge $\int q\,ds=\tan(\theta/2)(x+y)/6$ with integer endpoints $x,y$. Summing both integer endpoints of each of the eight edges gives a difference of $(32,0,32,0)$ between the loops. The resulting first moment on $A$ minus that on $B$ is $\tfrac{16}{3}\tan(\theta/2)u$. For fixed $n\ne0$, every continuous positive clock of the form $g(q)=h(n\cdot q)$ therefore agrees on the two loops precisely when $n\cdot u=0$. When the pairing is nonzero, $h(t)=1+\varepsilon t$ with $0<\varepsilon<1/\|n\|$ detects a difference. This specifies both the spatial information retained by the observer and the time sampling.
+
+<a id="mirror-arc-eight-pulse-quadratic-clock"></a>
+
+**Which directions give equal times for a rational ray clock?** `MODEL / ARGUED` On the [two loops with reflected middle segments](#mirror-arc-eight-pulse-reflected-clock), let a clock accumulate $1+(n\cdot q)^2$ per unit arclength for nonzero $n$. Antipodal representatives $q,-q$ give the same rate. The scale of $n$ can be calibrated separately, since equality depends only on $[n]$. Put $M=\int_Aqq^\top ds-\int_Bqq^\top ds$, $s=\sin\theta$, and $d=n_0-n_2$. The clock difference is
+
+$$
+n^\top M n=\frac{n_0+n_2}{15}
+\big[(4d+2n_1-14n_3)\theta+(-16d+27n_1-19n_3)s\big].
+$$
+
+For integer edge endpoints $x,y$ the unit midpoint $m=(x+y)/\sqrt{120}$ and forward direction $v=(y-x)/\sqrt{24}$ are orthogonal. Measured from the midpoint, $q=m\cos t+v\sin t$. Symmetric integration along an edge gives coefficients $(\theta+s)/2,(\theta-s)/2$ for $mm^\top,vv^\top$; the cross term integrates to zero. Summing over the edges gives the displayed factorization. For $n=e_0$ the time difference is $4(\theta-4s)/15$. For $n=e_2$ it has the opposite value, approximately $+0.570761$.
+
+The two displayed linear factors give the real equal-time hyperplanes. For rational directions the second factor obeys an arithmetic restriction. The number $e^{i\theta}=(2+i\sqrt5)/3$ is algebraic and $\theta\ne0$, so the Hermite–Lindemann theorem makes $\theta$ transcendental while $s=\sqrt5/3$ is nonzero and algebraic. Thus both rational coefficients in the second factor have to vanish. The rational equal-time directions are exactly $n_0+n_2=0$, or $7(n_0-n_2)=17n_3$ and $7n_1=15n_3$ together. For instance $(17,15,0,7)$ lies outside the reflection hyperplane yet gives equal quadratic readings.
