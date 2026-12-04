@@ -237,6 +237,18 @@ $$
 
    现在把水平门 $B$ 限于单步原生门，即 $u,v\in S\subset H$，其中 $S$ 由实部为 $1/2$ 的八个单位组成。取 $A=C$ 时，$v=\pm u^{-1}$ 中只有 $v=u^{-1}$ 属于 $S$，故恰有八个水平门 $B=T_{u,u^{-1}}$。由 $u^3=-1$ 得 $B^3=T_{-1,-1}=I$，而 $B(1)=u^2\ne1$。因此每个门的阶都是三，反向绕行给出不同的门 $B^{-1}$。取 $A=J$ 时，$xy=-i$ 的共轭翻转 $u\in S$ 的 $j,k$ 分量，同时保留其实部，故没有原生单门满足射影关系。在闭包中则可取 $B=T_{j,j}$，此时 $JBJ^{-1}=-B^{-1}$。它的射影类满足回路关系，两种带符号提升都保留这个负号。
 
+::: {.theorem #thm-klein64-octant-holonomy title="八块球面八分片的展开" status="written-proof" proof="pf-klein64-octant-holonomy" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Spherical development of the eight-octant Klein bottle" request="https://github.com/the-omega-institute/trureturing-requests/issues/1488"}
+在上述配边得到的克莱因瓶上，取去掉四个锥点的曲面。把一块面画在单位球面上，跨边连续展开，沿闭路回来时，初始面片的坐标标架恰有 $24$ 种可能。它们构成正四面体的全等距群 $S_4$。使展开成为单值映射的最小连通覆盖有 $24$ 层，补回锥点后是亏格 $25$ 的定向闭曲面。它到单位球面的展开是 $24$ 次分支覆盖。
+:::
+
+::: {.proof #pf-klein64-octant-holonomy}
+先给初始面片的三个顶点贴上 $+e_1,+e_2,+e_3$。跨过其中一条边时，两个公共顶点不动，对面的顶点换到原轴的另一端。每条边都把方格对角线下方的三角形接到上方的三角形，两条接缝也如此。因此闭合面路跨过偶数条边，标架的三个符号之积为 $+1$。
+
+再把方形坐标放大两倍，让格点坐标 $x,y$ 取整数，按 $c=x+y\bmod 3$ 给顶点着色。每面三色俱全。在切开的方形内，相邻两面的对顶点同色，因而颜色标记的是同一条无向轴。左右粘合使 $c\mapsto c+2$，从上边穿到下边使 $c\mapsto 1-c$。两条缝都可以单独跨一次，再沿方形内部避开顶点回到起点。这两个置换生成 $S_3$。绕一个锥点一周经过六个直角，展开后的标架绕该顶点所在轴转过 $3\pi\equiv\pi\pmod{2\pi}$，另两轴同时变号。用颜色三循环共轭便得到三个双变号。因此闭路给出所有偶数次变号的带符号置换，共 $4\cdot6=24$ 个。它们忠实置换四个正四面体顶点 $(\pm1,\pm1,\pm1)/\sqrt3$（取符号积为 $+1$），故群同构于 $S_4$。
+
+闭路作用的核给出 $24$ 层覆盖。任何允许单值展开的连通覆盖，其闭路都属于这个核，故必经由该覆盖分解。每个锥点附近的小圈的作用阶为 $2$，所以补点时原来每点上方有 $12$ 点，到克莱因瓶的局部次数为 $2$，新锥角为 $6\pi$。补齐的曲面有 $48$ 个顶点、$288$ 条边、$192$ 个面，球面展开诱导的定向延伸过补点。由 $2-2g=48-288+192=-48$ 得 $g=25$。到球面的映射在补点处局部绕三周，在其余处是局部等距。用总面积 $192(\pi/2)$ 除以 $4\pi$ 得到次数 $24$。六个有符号的轴端点构成群的同一轨道，各有八个局部次数为三的原像。
+:::
+
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="taiji-klein-waist-parity-and-throat-reflux" height="540"}
 **太极克莱因单侧流形 $\mathcal{K}_\Omega$、$\frac{1}{2}$ 腰环奇偶自旋门与 `64 → 64` 穿喉回流实验卡（`taiji-klein-waist-parity-and-throat-reflux`）。** 三维舞台开启第二图层「`太极克莱因流形与喉道`」并叠合八分球线框：阴阳双莫比乌斯带沿青色 $\kappa^* = 1/2$ 赤道 S 腰环无折痕缝合（$\chi = 0$），喉道流线展示 `[1:k] ↔ [k:1]` 与 `64 → 64` 翻面回流；拖动舞台琥珀色手柄遍历穿喉世代 $p_{\mathrm{throat}} \in \{1, 2, 3, 4\}$，奇数次（$360^\circ$，相位 $-1$）显现紫色费米泡利相消与 $30{,}030$ 无平方因子物质晶格，偶数次（$720^\circ$，相位 $+1$）显现青色玻色同相倍增 $2^6 = 64$（绿色 `LEAN ✓` 锚定 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) 与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
 :::
