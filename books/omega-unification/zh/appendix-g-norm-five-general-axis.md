@@ -90,6 +90,95 @@ $$
 
 最后，非空约化字不可能是恒等旋转：整数标量若范数为 $5^L$，则 $L$ 偶且标量为 $\pm5^{L/2}$，与模五本原性矛盾。两个表示同一旋转的本原整数旋量只差符号；消去两个字的公共部分后，也就证明了 $\Gamma$ 是三生成元自由群。特别地，任何满足上述范数、奇偶性与本原性的旋量，其范数指数就是字长。
 
+### 两列同时带误差时的精确间距 {#ou-general-axis-two-column-spacing}
+
+`MODEL` 固定已知深度 $n\ge1$ 及原生标记的有向正交单位轴 $i,j$，共同法向为 $k$。记 $R_Ax=Ax\bar A/5^n$，观测两列 $F(A)=(R_Ai,R_Aj)$。报告 $Z\in\mathbb R^6$ 满足单个联合界 $\|Z-F(A)\|_2\le\epsilon_2$；此处两列都可受扰动。精确两列的叉积给出第三列，故两列决定 $R_A$，由自由性决定字 $A$。
+
+`ARGUED` 置 $X=5^n$，并定义
+
+$$
+\begin{aligned}
+H_*&=\begin{cases}
+X-1,&X-1\notin\{4^a(8b+7):a,b\in\mathbb Z_{\ge0}\},\\
+2(X-2),&\text{其余情形},
+\end{cases}\\
+s_*&=\sqrt{X^2-4H_*},\\
+\mu_*&=\min\{|z_3|:z\in\mathbb Z^3,\ z_1^2+z_2^2+z_3^2=H_*\}.
+\end{aligned}
+$$
+
+在 $M_n$ 个同深度字中，非相同字之间的主旋转角、完整三列 Frobenius 距离及原始两列欧氏距离的最小值分别为
+
+$$
+\begin{aligned}
+\theta_{\min}&=2\arccos(s_*/X),\\
+\Delta_{\rm frame}&=\frac{4\sqrt{2H_*}}X,\\
+\Delta_2&=\frac{4\sqrt{H_*+\mu_*^2}}X.
+\end{aligned}
+$$
+
+因此，所有字均可对闭误差球作零错误解码，当且仅当 $\epsilon_2<\Delta_2/2$。充分性由最近中心解码给出；达到最小距离的一对中心在等号处共享中点报告，故必要性也包含边界。报告处于环境空间，不要求仍为正交单位两列。
+
+**间距的推导。** 两个长度 $n$ 的字约化相对字后，其非零长度恰为 $2r$，其中 $1\le r\le n$：消去相邻逆元每次去掉两个字母。反之，每个长度 $2r$ 的约化字均能从中间分成 $U V$，成为长度 $r$ 的字 $U^{-1},V$ 的相对字；共同左加长度 $n-r$ 的约化前缀而避开两个禁用首字母，即得到同深度 $n$ 的一对。因此必须比较全部这些偶长度。
+
+由上述分解，选总符号使本原相对旋量为 $q=s+2(z_1i+z_2j+z_3k)$，其中 $s>0$ 为奇数，且
+
+$$
+s^2+4H=5^{2r},\qquad H=|z|^2>0.
+$$
+
+对任一单位向量 $e$，展开四元数共轭得
+
+$$
+\|R_qe-e\|^2=\frac{16\bigl(H-(z\cdot e)^2\bigr)}{5^{2r}},
+\qquad R_qe=\frac{qe\bar q}{5^{2r}}.
+$$
+
+相对单位旋量的实部为 $s/5^r=\cos(\theta/2)$；将弦长恒等式分别对三个轴及前两个轴求和，得到
+
+$$
+\begin{aligned}
+\theta(q)&=2\arccos(s/5^r),\\
+\|R_A-R_B\|_{\rm F}^2&=\frac{32H}{5^{2r}},\\
+\|F(A)-F(B)\|_2^2&=\frac{16(H+z_3^2)}{5^{2r}}.
+\end{aligned}
+$$
+
+顶层 $r=n$ 的最大候选实部为 $X-2$，对应 $H=X-1$。Legendre 三平方定理说，正整数可写成三个整数平方之和，当且仅当它不是 $4^a(8b+7)$。可核对 Aka、Einsiedler、Shapira 的 [§1，三平方的本原判据](https://arxiv.org/pdf/1411.1272v2#page=3)：三平方和被四整除时三坐标均偶，逐次除四便得到这里的通常判据。若第一候选被排除，下一实部 $X-4$ 给出 $H=2(X-2)\equiv6\pmod8$，总可表示。这两个实部均不被五整除，故所得旋量模五本原，分解保证其确实来自字。于是 $s_*=X-2$ 或 $X-4$ 是顶层所允许的最大实部。
+
+对原始两列，还须最小化法向代价 $z_3^2$。可以按 $u=0,1,\ldots,\lfloor\sqrt{H_*}\rfloor$ 搜索，首次使 $H_*-u^2$ 是两平方和的 $u$ 就是 $\mu_*$；逐一检查 $H_*-u^2-a^2$ 是否为非负整数平方即可。这保留了固定的原生法向 $k$。对任意一种表示，置换坐标可使法向平方不超过 $H_*/3$，因而最优两列代价至多为 $4H_*/3$。第一壳层可用时，下一实部的代价至少为 $2(X-2)$，而
+
+$$
+\frac43(X-1)<2(X-2)\qquad(X\ge5).
+$$
+
+第一壳层例外时 $n\ge2$；下一实部的代价至少为 $3(X-3)$，且
+
+$$
+\frac83(X-2)<3(X-3)\qquad(X\ge25).
+$$
+
+任何较短层 $r<n$ 都有 $s\le5^r-2$、$H\ge5^r-1$。由于 $(t-1)/t^2$ 在 $t\ge5$ 上递减，其归一化代价满足
+
+$$
+\frac{H+z_3^2}{5^{2r}}\ge\frac{H}{5^{2r}}\ge\frac{5X-25}{X^2}
+>\frac{8(X-2)}{3X^2}\qquad(n\ge2).
+$$
+
+相同下界也严格大于 $H_*/X^2$，故同时排除了角度与完整框架距离由较短层取到的可能性。$n=1$ 没有较短非零偶长度。至此三个最小值均已证明。
+
+角度以弧度计，Frobenius 距离对完整三列求和，$\Delta_2$ 对两列求和。若把距离归一到最大值一，使用 $d_{\rm frame}=\|R_A-R_B\|_{\rm F}/(2\sqrt2)$、$d_2=\|F(A)-F(B)\|_2/(2\sqrt2)$，其最小值为 $2\sqrt{H_*}/X$、$\sqrt{2(H_*+\mu_*^2)}/X$；归一角为 $\theta/\pi$。上面的误差半径使用原始两列距离。下表包含第一壳层与两个例外壳层；完整框架和角度值由同一行的 $H_*,s_*$ 代入上式。
+
+| $n$ | $X$ | $s_*$ | $H_*$ | $\mu_*$ | $\Delta_2$ |
+| --- | --- | --- | --- | --- | --- |
+| $1$ | $5$ | $3$ | $4$ | $0$ | $8/5$ |
+| $2$ | $25$ | $23$ | $24$ | $2$ | $8\sqrt7/25$ |
+| $3$ | $125$ | $121$ | $246$ | $1$ | $4\sqrt{247}/125$ |
+| $4$ | $625$ | $621$ | $1246$ | $3$ | $4\sqrt{1255}/625$ |
+| $5$ | $3125$ | $3123$ | $3124$ | $6$ | $8\sqrt{790}/3125$ |
+
+这与有限模型中保留[端点及有向正交输运切向量](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity)的做法相接：两条已标记有向轴给出一个框架。要把这里的列解释为测量，须制备同一已知初始框架，使两探针经历同一个 $R_A$，保留方向、列标记及共同接收参考，并验证所用欧氏误差界。沿指定曲线的输运还须证明其终端算子就是 $R_A$。范数五字母表也对应 Bocharov、Gurevich、Svore 的 [$V$ 基六个归一酉元，§III](https://arxiv.org/pdf/1303.1411v1#page=2)；这一代数对应本身不提供物理测量构造。
+
 ## 稳定条件为何迫使偶赋值与分裂 {#ou-general-axis-necessity}
 
 `ARGUED` 固定有向轴等价于 $qv=vq$。四元数乘法的叉积项表明其虚部平行于 $v$，所以非恒等稳定字的本原旋量必为 $q=s+tv$。$v$ 的坐标互素，由贝祖等式得 $t\in\mathbb Z$；至少一个坐标为奇数，故 $t$ 为偶数，而 $s$ 为奇数。$t=0$ 只给恒等旋转。若 $5\mid t$，范数被五整除又迫使 $5\mid s$，违背模五本原性。因此 $5\nmid t$。
@@ -233,6 +322,27 @@ for n = 0,...,7:
 
 这组有限控制核对奇偶条件、前缀偏移和计数边界；所有深度的结论来自前面的证明。
 
+`CERT` 另用整数穷举深度 $1\le n\le5$ 的全部 $7\,321\,875$ 个无序同深度字对，核对两列及完整框架的距离恒等式，得到上表的五组 $(H_*,\mu_*)$。对六个表中分裂轴在 $1\le n\le6$ 的全部 $10\,021$ 个双纤维，独立核对纤维重数及伴轴弦长恒等式。取任一非零整数 $w_\perp\perp v$，置 $q=\bar A B$、$V=|\operatorname{vec}q|^2$；始终保留 $q$ 的公共因子，距离的分母仍用 $5^{2n}$。复算步骤可接在上面的逐层枚举之后：
+
+```text
+for n = 1,...,5:
+    for unordered distinct A,B in words_at_depth(n):
+        q = conjugate(A)*B                 # do not divide out powers of five
+        V = q.i^2 + q.j^2 + q.k^2
+        assert sum_axis |A*axis*conjugate(A)-B*axis*conjugate(B)|^2 == 8*V
+        assert sum_axis_i_j |A*axis*conjugate(A)-B*axis*conjugate(B)|^2 == 4*(V+q.k^2)
+    assert min(V) == 4*H_star[n]
+    assert min(V+q.k^2) == 4*(H_star[n]+mu_star[n]^2)
+for v in six_split_axes, n = 1,...,6:
+    group words by A*v*conjugate(A)
+    assert double_fiber_count == expected(v,n)
+    for each double fiber {A,B}:
+        q = conjugate(A)*B
+        assert |A*w_perp*conjugate(A)-B*w_perp*conjugate(B)|^2 == 4*|vec(q)|^2*|w_perp|^2
+```
+
+首个断言对 $i,j,k$ 求和，第二个只对 $i,j$ 求和；上表的 $\mu_*$ 另按两平方条件作整数搜索。$i$ 轴在 $n=2$ 的两类弦长及重数为 $(8/5,4)$、$(48/25,1)$。这些有限证据不替代上面的全深度证明。
+
 ## 一个整数判据与零点采样的连接 {#ou-general-axis-guard-and-landau}
 
 `MODEL / ARGUED` 在存在双纤维的情形，固定一个定向生成元 $g=u w u^{-1}$，令 $S$ 为 $u$ 后接 $w$ 的首字母，长度为 $h+1$。在求逆字的 Schreier 路径中，一对同深度代表先共走长度 $h$ 的路径，再沿循环核的相反两方向分开。因此一条路径以 $S$ 开始，另一条不以它开始。
@@ -260,6 +370,91 @@ $$
 $$
 
 这里 $\Lambda(x)=\log p$ 当 $x$ 为素数 $p$ 的正整数幂，其余 $x>1$ 取零。条件独立抽词时，实测和除以 $T$ 的方差至多为 $(2C_n/M)N(T)/T^2=O(\log T/T)$，故同一极限在均方意义下成立。若 $C_n=0$，符号变量恒为零。模型指定这些抽词权重；算术分类使其中的系数可以从 $v$ 精确计算。它保留有限范数五旋转模型的几何范围；物理钟的路径与计时假设、原生 64 规则的编译仍须各自的论证。
+
+### 一个精确有向轴与带噪声的垂直伴轴 {#ou-general-axis-companion-noise}
+
+`MODEL` 固定已知深度 $n\ge1$，精确读取 $H_v(A)$，另制备一个有标记的单位向量 $e_\perp\perp v$，使其经历同一个 $R_A$。伴轴的真实读数为 $W(A)=R_Ae_\perp$，报告 $z\in\mathbb R^3$ 满足闭界 $\|z-W(A)\|_2\le\epsilon$，其中 $\epsilon\ge0$。方向、伴轴标记及接收参考均已配准。噪声可任意依赖真实字；报告不必为单位向量。与前面的联合误差问题相比，这里第一轴是精确的，先用它识别纤维。
+
+`ARGUED` 稳定子非平凡时，写 $\alpha/5^{m/2}=e^{i\phi}$，其中将 $\tau$ 映到 $i\sqrt{D'}$；并沿用 $\alpha^k=s'_k+t_k\tau$。在纤维计数中的类 $j$，$k=2j/m$ 为正整数。相对旋转为 $g^{\pm k}$，故两个单位伴轴中心的精确距离为
+
+$$
+\delta_j=2|\sin(k\phi)|
+=\frac{2|t_k|\sqrt{D'}}{5^j}.
+$$
+
+这是绕 $v$ 旋转 $2k\phi$ 时垂直单位向量的弦长，与伴轴在垂直平面中的选择无关。已知精确纤维后，其两个判据符号均可对所有允许报告正确恢复，当且仅当 $\delta_j>2\epsilon$。球不相交时取唯一允许中心；$\delta_j\le2\epsilon$ 时，两中心的中点对两个真实字都是允许报告，等号也如此。这个构造允许噪声动作使用真实字，证明的是每个纤维上的零错误存在性与不可能性。
+
+因而可安全恢复符号的双纤维数及相应的字数恰为
+
+$$
+\begin{aligned}
+R_{n,\epsilon}
+&=\sum_{\substack{1\le j\le n-h\\m\mid2j}}
+a_{n-h-j}\,
+\boldsymbol1\{|t_{2j/m}|\sqrt{D'}>\epsilon5^j\},\\
+\#\{\text{安全符号字}\}&=2R_{n,\epsilon}.
+\end{aligned}
+$$
+
+单纤维中的字由第一轴直接恢复。若 $C_n=0$，包括稳定子平凡或深度尚不足的情形，直接取 $R_{n,\epsilon}=0$，所有字已由第一轴确定，无须定义 $\phi$。$\epsilon=0$ 时 $R_{n,0}=C_n$；$\epsilon\ge1$ 时 $R_{n,\epsilon}=0$。在均匀字先验及可依赖真实字的最坏允许噪声下，最优错误率恰为 $(C_n-R_{n,\epsilon})/M$：每个被擦除的纤维可由共同中点迫使至少错一个等权字，而固定猜其一个代表就达到此界。
+
+**读回零点采样的符号。** 沿用上面的抽词权重，在安全双纤维输出解出的 $2B_v(A)-1$，在其余纤维输出零，记为 $\widehat Y_\gamma$。权重非负，每个双纤维总质量为 $2/M$，总质量为 $(M-2C_n)/M+2C_n/M=1$。对每个允许噪声，解码后变量恰等于只由字决定的函数
+
+$$
+f_{n,\epsilon}(A)=
+\begin{cases}
+2B_v(A)-1,&A\text{ 属于安全双纤维},\\
+0,&\text{其余情形}.
+\end{cases}
+$$
+
+因此任意有界伴轴噪声不会给它增加随机性；只须抽词在给定纵坐标后条件独立，无须假设噪声独立、均值为零或有固定分布。直接逐对相加得
+
+$$
+\begin{aligned}
+\mathbb E(\widehat Y_\gamma\mid\gamma)
+&=\frac{2aR_{n,\epsilon}}M\cos(\gamma\log x),\\
+\mathbb E(\widehat Y_\gamma^2\mid\gamma)
+&=\frac{2R_{n,\epsilon}}M.
+\end{aligned}
+$$
+
+已有的[冻结经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)在这里用于 $x^\rho=\sqrt{x}e^{i\gamma\log x}$。将[固定 $x$ 的 Landau 估计](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)除以 $T\sqrt{x}$ 后取实部，得到 $T^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log x)\to-\Lambda(x)/(2\pi\sqrt{x})$。所以在固定 $n,x,\epsilon$ 下，按解析重数抽词，
+
+$$
+\begin{aligned}
+\frac1T\sum_{0<\gamma\le T}\widehat Y_\gamma
+&\longrightarrow-\frac{aR_{n,\epsilon}\Lambda(x)}{\pi\sqrt{x}\,M}
+\quad\text{（均方收敛）},\\
+\operatorname{Var}\left(\frac1T\sum_{0<\gamma\le T}\widehat Y_\gamma\right)
+&\le\frac{2R_{n,\epsilon}}M\frac{N(T)}{T^2}
+=O(\log T/T).
+\end{aligned}
+$$
+
+这是同一个确定函数在独立字样本上的和；方差界与期望的 Landau 极限一起证明均方结论，不需要深度极限。几何数据决定 $R_{n,\epsilon}$；零点纵坐标、角耦合和抽词权重仍属于指定的模型。
+
+**精确小深度例子。** $v=i,n=2$ 时 $M=30$，五个双纤维中四个的弦长为 $8/5$，另一个为 $48/25$。前四个对应尾长一；后一个是尾长二，$(1+2i)^4=-7-24i$ 给出 $48/25$。在 $\epsilon=4/5$，前四个在边界被擦除，只有后一个安全，故 $R_{2,4/5}=1$，采样系数为 $-a\Lambda(x)/(30\pi\sqrt{x})$。均匀先验下的最坏最优错误率为 $4/30=2/15$。
+
+**对所有深度的损失界。** 设稳定子非平凡且 $\epsilon>0$，置 $L=n-h$ 及
+
+$$
+J=\max\left(1,\left\lceil\log_5\frac{2\sqrt{D'}}\epsilon\right\rceil\right).
+$$
+
+因为 $t_k$ 为非零偶数，$|\sin(k\phi)|=|t_k|\sqrt{D'}/5^j\ge2\sqrt{D'}/5^j$；被擦除必有 $j\ge J$。若 $L<J$ 则无擦除。若 $L\ge J$，忽略 $m\mid2j$ 的限制，只扩大擦除数。对 $j<L$ 使用 $a_{L-j}=4\cdot5^{L-j-1}$，对 $j=L$ 使用 $a_0=1$，得到
+
+$$
+\begin{aligned}
+\frac{C_n-R_{n,\epsilon}}{M_n}
+&\le\frac23\,5^{-h}\sum_{j=J}^{L-1}5^{-j}
++\frac56\,5^{-n}\\
+&=\frac56\,5^{-h-J}
+\le\frac{5\epsilon}{12\sqrt D}.
+\end{aligned}
+$$
+
+此界不声称最优；它对每个固定深度都成立。这里的 RH 推断始终固定同一个深度用于截断内的全部纵坐标。若改为随截断选择深度，须另证所用归一化与极限。物理解释仍须构造路径、输运、配准及噪声读数；执行采样还须给出[原生 64 双侧规则](appendix-a-arc-body-transport.md#ou-short-waist-native-replay)的编译，不能由字母表或间距推得。
 
 ## 来源与适用范围 {#ou-general-axis-sources}
 
