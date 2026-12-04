@@ -86,6 +86,8 @@ $$
 $$
 只计起点为唯一最低点的帧，首项也相同。取 $M=1$，首项系数约为 $0.56184394$。相邻余量差把这类帧夹在两道末零门槛之间，两道门槛都是约 $\ln t/\ln4$ 个连续四进位零。对实测方向逐串计数便得到上式。遇到这样的帧，检验 $R(q_t)$ 的符号就能判断整条射线上是否有严格负余量。[计数的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421733466)。
 
+若每帧独立制备最大混合态 $I_8/8$，64 个门等概率，连续末零出现得较少。记 $N_M(T)$ 为上式所计的帧数。固定奇数 $M\ge1$，对每个奇素数 $p$ 独立取非负整数 $V_p$，其中 $\Pr(V_p=j)=(1-1/p)p^{-j}$。令 $Y=\prod_{p\text{ 为奇素数}}D(p^{V_p})$，令 $E_M$ 表示所有 $p\mid M$ 都满足 $V_p\ge v_p(M)$。沿几乎每条公平门流，$N_M(T)/\ln T$ 趋于 $\frac{32e^\gamma}{63\ln2}\,\mathbb E[\mathbf1_{E_M}/Y]$；其期望也趋于同一常数。要求起点为唯一最低点仍得同一极限。$M=1$ 时常数约为 $1.09296994$，所以把深度上限从 $T$ 改为 $T^2$，累计计数的首项会加倍。在预先指定的深度，记 $P_t$ 为起点极小的概率（$M=1$）。此时 $tP_t=B(\log_2t)+o(1)$，其中 $B$ 是连续的一周期函数，峰谷差大于 $0.13452$，周期均值就是上述累计系数。[公平门的计数证明与 Euler 乘积](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7423129422) · [定深相位的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7423558074)
+
 平均要补多少个零帧才能到达最低点？记 $k_t$ 为从 $q_t$ 起首次达到最低点所需的补零帧数，起点已最低时 $k_t=0$。对上述同一组方向与奇数 $M$，
 $$
 \frac{1}{T}\sum_{\substack{3\le t\le T\\ M\mid q_t}}\bigl(\log_{64}t-k_t\bigr)
