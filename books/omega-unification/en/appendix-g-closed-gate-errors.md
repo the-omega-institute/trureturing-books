@@ -380,6 +380,69 @@ It is therefore a signed half-turn. In particular the continuous optimal four-er
 
 [Native unit algebra and one rational extension](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
 
+#### Equal-clock square controls on the actual normal connection {#ou-actual-equal-clock-square-controls}
+
+The continuous square extremizers admit an actual path realization at the waist, with exactly the same ordered normal-edge clock and elapsed time as an identity control. Use the state-dependent bilateral normal-arc rotors in the actual body's inverse Gauss chart.
+
+At base normal $i$, choose a positive parameter $x\le1/4$ and put $c=(1-x^2)/(1+x^2)$, $d=2x/(1+x^2)$. Use the two based triangles with normal vertices
+$$
+ (i,ci+d,ci+dj),\qquad (i,ci+d,ci+dk).
+$$
+All sides are minor normal arcs. The three adjacent dots are $c,c^2,c$, so every vertex is in the regular belt and every normalized positive chord has absolute scalar coordinate at most
+$$
+ \frac{d}{\sqrt{(1+c^2)/2}}\le\frac8{\sqrt{257}}<\frac1{\sqrt2}.
+$$
+Their inverse Gauss paths consequently exist along the whole triangle.
+
+The signed loop products follow directly from the normal connection. For a leg from $N$ to $P$, the tangent spin factor in the gauge $X=NY$ is $(1+\bar P N)/\sqrt{2+2N\cdot P}$. Multiplying the three numerators in chronological order gives $8(1-x^2j)/(1+x^2)^2$ and $8(1-x^2k)/(1+x^2)^2$, respectively. Thus their unit lifts are
+$$
+ q_j=(1-x^2j)/\sqrt{1+x^4},\qquad
+ q_k=(1-x^2k)/\sqrt{1+x^4}.
+$$
+The loop rotation angles both equal $2\arctan(x^2)$ and their axes are perpendicular. A rotation of the two angular coordinates about the waist base sends either triangle to the other, and to the variant with its angular vertex negated about the $i$ axis. These are isometries of the actual body. The signed lifts of the latter triangles are the corresponding inverses, as also follows from the three-factor formula.
+
+For a block of two loops, choose either a triangle and its inverse variant, or the same oriented triangle twice. The neutral block has return one, while an active block has signed return $q_a^{\pm2}$ with $a=j,k$. Repeat each block $n$ times. Four active blocks in the order $j,k,-j,-k$ have strictly zero sum of their transported angle vectors relative to the four neutral blocks, and the total budget equals
+$$
+ \rho=16n\arctan(x^2).
+$$
+Their signed scalar is exactly $1-2\sin^4(\rho/8)$. All the blocks traverse the same three ordered overlap values $c,c^2,c$ twice per repetition. More strongly, each triangle variant is obtained by an isometry fixing the base and the meridian coordinate. With a common speed as a function of arclength, each corresponding leg has identical length, elapsed time, and partial overlap clock measured from its leg start. The active and neutral paths retain equality of these clocks at every block boundary and throughout the corresponding legs. The full log clock of the added eight-$n$-triangle sequence is
+$$
+ \mathcal C=-32n\log c=64n\operatorname{artanh}(\tan(\rho/(16n)))
+           =4\rho+O_n(\rho^3).
+$$
+The total added elapsed time is also common at a fixed physical speed, and the proper times agree with a common speed conversion.
+
+For $n=9$ the maximum allowed $x$ gives $144\arctan(1/16)>8$. Every budget through eight is therefore realized by some real $x$ and can be approached by rational $x$. At rational $x$ all normal coordinates and ambient plane-rotation matrices are rational. The doubled signed factor is exactly rational, since $q_a^2=(1-x^4-2x^2a)/(1+x^4)$. A rational square of this form approaches the first half-turn but cannot reach it exactly. Indeed its scalar would be zero only if the rational imaginary magnitude of its block factor had fourth power $1/2$.
+
+At small budgets use $n=1$. Write $\lambda=1/\sqrt2$ and $\mu=(\sqrt2-1)/2$ for the inverse Gauss scales at the waist. In the common normal angle parameter $\alpha=2\arctan x$, each triangle has physical length
+$$
+ \alpha(\lambda+\mu+\sqrt{\lambda^2+\mu^2})+O(\alpha^2).
+$$
+This follows by linearizing the inverse Gauss map at the common base for its two orthogonal legs and the straight diagonal in the tangent chart. The eight loops therefore cost
+$$
+ 4(\lambda+\mu+\sqrt{\lambda^2+\mu^2})\sqrt\rho+O(\rho)
+$$
+in added physical length. The optimal holonomy in this four-block realization has order $\rho^2$, while the elapsed path cost has order $\sqrt\rho$ at fixed speed.
+
+For a closed-loop base off the waist, take the common meridian connector to its waist projection and its inverse after the control. Rotate the angular coordinates so that the projection is $i$. The connector transports every square factor by the same conjugation, preserving zero sum and the scalar extremum. In this choice the original anchor normal has the form $N_*=a+b i$, with $|a|<1/\sqrt2$ and $b=\sqrt{1-a^2}>1/\sqrt2$. Every angular isometry used for the triangles fixes this original anchor itself. Hence the overlap $N_*\cdot N(s)$ also agrees at every corresponding control-path instant, without a reference reset. These overlaps are positive along the connector and triangles. At the vertices their lower bound is $\min(b,bc-|a|d)>(c-d)/\sqrt2>0$, and the positive chord combinations preserve positivity. The common connector and the appended controls thus preserve the exact matched elapsed time and the anchored overlap profile between the two alternatives for the added control. They are added after closing the original routes. The signed rational construction uses state-dependent normal rotors and the corresponding block angular budget.
+
+[Actual bilateral normal transport and equal-clock rational controls](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+For the same four-block double-loop architecture, one can minimize the leading added arclength by using the anisotropic waist curvature. Let $K_t=12+8\sqrt2$ be the curvature of the angular plane and $K_m=4+2\sqrt2$ that of a meridian-angular plane. We allow each active block to traverse its small based loop twice, with the neutral control using the opposite orientation on its second traversal. The four prescribed block angle vectors have equal magnitudes $\rho/4$ and follow the square order, so their two unsigned axes are orthonormal.
+
+In physical normal coordinates, the signed tangent holonomy angle vector of a based loop of length $l$ is $\mathcal R A+O(l^3)$, where $A=\tfrac12\int x\times dx$ and $\mathcal R$ is the curvature map. At the waist the principal frame gives its positive eigenvalues $K_t,K_m,K_m$, with $K_t$ on the meridian axis. To see the uniform remainder, take a radial parallel frame. The connection one-form has its linear part given by one half of the curvature contraction with $x$ and has remainder bounded by $O(|x|^2)|dx|$. Along a based loop of length $l$, $|x|=O(l)$, so the integral remainder is $O(l^3)$ and higher ordered products cost $O(l^4)$. Choose the orientation identifying the leading curvature map with the stated positive diagonal values. A Euclidean loop in the chart has vector area bounded by its squared length divided by $4\pi$. This follows by projecting onto the plane normal to $A$ and applying the signed planar isoperimetric inequality, or by applying Wirtinger and Cauchy–Schwarz to the translated periodic projected coordinates. The chart length differs from physical length by $O(l^3)$.
+
+A constituent loop of the block must have angle $\rho/8$ on the block axis $u$ for small $\rho$. If $l=O(\sqrt\rho)$, the expansion gives the lower bound
+$$
+ l\ge\sqrt{\pi\rho/2}\,|\mathcal R^{-1}u|^{1/2}+o(\sqrt\rho).
+$$
+Larger lengths cannot attain a lower leading cost. With the other square axis $v\perp u$, the eight-loop leading length is at least $4\sqrt{\pi\rho/2}(|\mathcal R^{-1}u|^{1/2}+|\mathcal R^{-1}v|^{1/2})$. Put $z=(u\cdot e)^2$ for the meridian unit axis $e$. Each summand is $[K_m^{-2}(1-z)+K_t^{-2}z]^{1/4}$, a decreasing concave function. The values of $z$ for $u,v$ have sum at most one. Their sum of costs is minimized at the two extreme projections $1,0$ by concavity. This gives the asymptotically sharp minimal length in this architecture,
+$$
+ 4\sqrt{\pi/2}\,(K_t^{-1/2}+K_m^{-1/2})\sqrt\rho+o(\sqrt\rho).
+$$
+
+For attainment use small based circles in physical charts of the waist angular surface and a meridian-angular surface. These are totally geodesic surfaces, as follows by reflection or from the warped metric. The inverse Gauss map sends each to a portion of a great two-sphere, so holonomy is a rotation about the corresponding fixed based axis with angle equal to the normal spherical area. In each chart the discs of circles through the base and with radius $R$ and center $R$ along a fixed tangent ray are nested as $R$ increases. Their holonomy angle is $K\pi R^2+O(R^3)$ for the appropriate curvature $K$, strictly increasing for small positive $R$ by positive curvature. Vary the two radii to obtain exactly equal angles $\rho/8$. Reflection in an angular direction fixing the original meridian connector gives inverse variants with identical clock profiles within each pair. Traversing the two circles and their corresponding variants in square order yields the lower coefficient. The block lengths for the two axes need not coincide with each other. Both alternatives use the same order and the same duration of each corresponding block. If polygonal normal arcs are required, inscribe increasingly fine polygons in the two chart circles, adjust their radii to obtain the angles, and approximate their vertices with rational normal coordinates in their respective two-spheres. Ordered equality of the clocks between active and neutral variants is exact under reflection, and their attainable budgets and physical length coefficients converge to the continuous values.
+
 ## The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
 
 `ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
