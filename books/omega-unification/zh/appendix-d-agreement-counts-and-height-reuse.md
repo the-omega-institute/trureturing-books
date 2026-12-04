@@ -444,6 +444,28 @@ $$
 
 在 $(0,2,4)$ 上，向量 $(1,-3/2,1)$ 给出 $-1/4$。此时仅第二条约束失败，单检连续格点会漏掉这一组实探针的负性。判据适用于固定的三探针阶数。构造平稳行列式点过程还须核对前述占据范围与局部迹类条件。
 
+有限检验通过后，还可以估计完整频谱最低能低于零多少。第 $j$ 带连接格点序列中相距 $jL$ 的两个采样点，下面的界按带位的平方加权。
+
+::: {.theorem #thm-ou-appa-multiband-symbol-lower title="有限探针正性给出的多带频谱下界" lean="D5/S3/Analytic/MomentMinors/MultibandSymbolLowerBound.symbol_lower_of_all_probes"}
+沿用 [@thm-ou-appa-multiband-finite-positivity] 的 $L,u,w,H,a,k$，取整数 $0\le q<n$。若任意 $n$ 个实数探针的矩阵 $[k(t_j-t_i)]_{i,j}$ 半正定，则对每个 $|z|=1$ 的复数 $z$ 都有
+
+$$
+S(z)=\operatorname{Re}a_0+2\sum_{j=1}^q\operatorname{Re}(a_jz^j)
+\ \ge\
+-2\left(1-\cos\frac{\pi}{n+1}\right)\sum_{j=1}^q j^2|a_j|.
+$$
+
+当 $q=0$ 时，空和取零，结论为 $a_0\ge0$。
+:::
+
+::: {.proof}
+取连续格点 $t_i=iL$。令 $\theta=\pi/(n+1)$，将 $n$ 项向量 $(\sin((i+1)\theta))_{i=0}^{n-1}$ 归一化为单位向量 $v$，并在区间外补零。记 $\rho_j=\sum_i v_i v_{i+j}$。把 $v_i z^i$ 代入半正定矩阵的二次型，得到 $\operatorname{Re}a_0+2\sum_{j=1}^q \rho_j\operatorname{Re}(a_jz^j)\ge0$。零边界正弦递推给出 $\rho_1=\cos\theta$。
+
+设 $T$ 是整数序列上的一步平移。平移保持范数，且 $2(1-\rho_j)=\|v-T^jv\|_2^2$。逐步平移并用三角不等式，得 $1-\rho_j\le j^2(1-\rho_1)$。恢复各带原本的权重 $1$ 时，第 $j$ 带对下界的损失至多为 $2(1-\rho_j)|a_j|$。完整证明由 Lean 内核检查。
+:::
+
+固定系数时，$2(1-\cos\theta)\le\theta^2$，所以误差至多为常数乘 $(n+1)^{-2}$。若每个有限阶都通过检验，令 $n$ 趋于无穷即得 $S(z)\ge0$。有限阶的误差可以达到。取 $n=2$、$q=1$、$a_0=1$、$a_{\pm1}=-1$。上文的三带门槛允许模为 $1$ 的侧带系数。在 $z=1$ 时两端同为 $-1$。按 $k(s)=\int f(p)e^{2\pi i ps}\,dp$ 的约定，每项平移 $H(s-jL)$ 给出因子 $e^{-2\pi i pjL}$，因此 $f(p)=|\widehat u(p)|^2 S(e^{-2\pi i pL})/\|u\|_2^2$。全阶检验控制这个密度的非负性。将核用于平稳行列式点过程还需 $f\le1$ 几乎处处成立，以及局部迹类条件。 [Toeplitz 谱的经典界与极限，Gray 第 4 节](https://ee.stanford.edu/~gray/toeplitz.pdf)
+
 **紧支撑时的误差界（NUM）。** 先在 $|p|\le R_N=128N(N+1)$ 截断，再分别归一化和中心化。对 $|p|\ge R_N$，$\widehat u$ 的前 $N$ 个均匀卷积因子各至多为 $1/6$，故可逐带求和控制截去的质量和二阶矩。前者控制 Gram 矩阵元，二者通过合拢公式控制 $D$，并约束中心化引起的相位变化。取 $N=48$（$R_N=301056$），有理误差界给出所有探针组的二、三点读数之差小于 $10^{-20}$，所有滞后处的 $D$ 之差小于 $10^{-10}$，而两条中心化的核在 $L$ 处仍相差超过 $1/4$。令 $N$ 增大，三个输入差界趋于零，相干差保持正下界。因此，只要求每个占据各自紧支撑，不能得到随输入误差一起趋零的统一反演误差界。这是人为选取的占据模型。蒙哥马利极限的近原点标尺仍由第三章的零点配对统计给出。 [第三章的占据集模型](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [三带构造、尾界与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
 ## 同二点统计的短窗如何用四击分辨？ {#ou-homometric-four-click-window}
