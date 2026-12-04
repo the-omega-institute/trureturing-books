@@ -3450,6 +3450,75 @@ def calibrate_split_rotors():
     print('worst absolute slope error per unit mean error',2/H)
     print('prime contrast ratio T/W',3*cycle/slope)
 
+def verify_dephased_observer(designs, spectral_blocks):
+    """Apply local Z dephasing and verify fixed joint decisions on each visibility interval."""
+    from flint import fmpz_mat
+    from itertools import product
+
+    def trace(matrix):
+        return sum(int(matrix[i,i]) for i in range(64))
+
+    scale = 262144
+    shell_weights = ((0,0,0),(0,10,5),(0,0,5),(2,26,24))
+    for (forward,reverse),expected in zip(designs,shell_weights):
+        delta = forward - reverse
+        support = {i for i in range(64) if forward[i,i] != 0}
+        assert support == {i for i in range(64) if reverse[i,i] != 0}
+        assert len(support) == (56 if expected[0] else 64)
+        shells = [fmpz_mat([[int(delta[i,j]) if bin(i^j).count('1') == distance else 0
+                             for j in range(64)] for i in range(64)]) for distance in (0,2,4)]
+        assert sum(shells,0*delta) == delta
+        norms = [Fraction(1024*trace(m*m),scale**2) for m in shells]
+        assert tuple(norms) == expected
+    # The last design reuses the whole word. Its three Hamming shells commute.
+    A,B,C = (matrix/2048 for matrix in shells)
+    assert A*B == B*A and A*C == C*A and B*C == C*B
+    x_blocks,y_blocks,z_blocks = map(spectral_blocks,(A,B,C))
+    joint = {}
+    for (a,(P,p)),(b,(Q,q)) in product(x_blocks.items(),y_blocks.items()):
+        PQ = P*Q
+        for c,(R,r) in z_blocks.items():
+            multiplicity = Fraction(trace(PQ*R),p*q*r)
+            assert multiplicity.denominator == 1 and multiplicity >= 0
+            if multiplicity:
+                joint[a,b,c] = int(multiplicity)
+    assert sum(joint.values()) == 64 and joint[0,0,0] == 24
+    totals = [[0,0,0],[0,0,0]]
+    crossers = {(1,-6,5),(1,-4,-5)}
+    for key,k in joint.items():
+        if next((x for x in key if x),0) <= 0:
+            continue
+        a,b,c = key
+        assert joint[-a,-b,-c] == k
+        if key in crossers:
+            assert k == 1
+        else:
+            endpoints = [a,a+b+c]
+            if c>0 and 0<Fraction(-b,2*c)<1:
+                endpoints.append(Fraction(4*a*c-b*b,4*c))
+            assert min(endpoints)>=0
+        for j,coefficient in enumerate(key):
+            totals[0][j] += k*coefficient
+            totals[1][j] += (-1 if key in crossers else 1)*k*coefficient
+    assert totals == [[16,16,0],[12,36,0]]
+    print('whole gate accuracy in squared visibility u: (9+u)/16, (35+9u)/64; threshold 1/5')
+    with ctx.workprec(144):
+        from flint import acb
+        G = (arb(16385)/16384)**4096
+        assert G.log().tanh() < arb(1)/4
+        def score(g):
+            t = 2*g*(g*g-1)/(1+g*g)**2
+            return (9+t*t)/16
+        flat = acb.integral(lambda g,analytic: score(g),1,G).real/(G-1)
+        for X in (4096,65536):
+            mass = arb(0)
+            total = arb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                mass += k*w
+                total += k*w*score(arb(k)/X)
+            print('dephased shared gate accuracy',X,(total/mass).str(18),flat.str(18))
+
+
 def verify_split_rotors():
     """Distinguish traversal orders for four allocations of a bilateral gate."""
     from collections import Counter, defaultdict
@@ -3461,11 +3530,12 @@ def verify_split_rotors():
     def trace(matrix):
         return sum(int(matrix[j, j]) for j in range(64))
 
-    def spectral_blocks(state):
+    def spectral_blocks(state, *, positive=False):
         factors = state.charpoly().factor()[1]
         assert all(poly.degree() == 1 and poly[1] == 1 for poly, _ in factors)
         values = [-int(poly[0]) for poly, _ in factors]
-        assert min(values) >= 0
+        if positive:
+            assert min(values) >= 0
         blocks = {}
         for value in values:
             numerator = identity
@@ -3497,6 +3567,7 @@ def verify_split_rotors():
     expected = ((Fraction(1,2),0), (Fraction(85,128),Fraction(1,8)),
                 (Fraction(39,64),0), (Fraction(11,16),Fraction(1,4)))
     differences = []
+    designs_and_densities = []
     for (name, use_left, use_right), target in zip(designs, expected):
         groups = defaultdict(lambda: (Counter(), Counter()))
         for left, right, forward, reverse in words:
@@ -3519,8 +3590,9 @@ def verify_split_rotors():
                 assert sum(matrix[8*k+i,8*k+j] for k in range(8)) == target_entry
             states.append(matrix)
         forward, reverse = states
+        designs_and_densities.append((forward,reverse))
         assert forward*reverse == reverse*forward
-        forward_blocks, reverse_blocks = map(spectral_blocks, states)
+        forward_blocks, reverse_blocks = (spectral_blocks(m,positive=True) for m in states)
         dimension = norm = unambiguous_mass = 0
         for x,(u,du) in forward_blocks.items():
             for y,(v,dv) in reverse_blocks.items():
@@ -3551,6 +3623,7 @@ def verify_split_rotors():
         assert arb('0.586041313594800464') < hidden < arb('0.586041313594800466')
         print('unreported fair choice of L or R',hidden.str(18))
     calibrate_split_rotors()
+    verify_dephased_observer(designs_and_densities, spectral_blocks)
 
 
 def verify_native_compass():
