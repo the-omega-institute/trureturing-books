@@ -249,7 +249,7 @@ $$
  \rho_m^{(\phi)}-\rho_m^{(\psi)}
  =2(-1)^{m-1}rH(d)^m(\cos\phi-\cos\psi).
 $$
-这是滞后支撑条件下的行列式恒等式。把它解释为点过程相关时需要符合条件的占据轮廓。 [诱导环行列式方法，Urschel 等，式 (1)](https://proceedings.mlr.press/v70/urschel17a.html)
+对一般实轮廓，两个方向分别带有权重 $H(-d)^m$ 与 $H(d)^m$。当 $d\ge w$ 时，两个权重均为零。这是滞后支撑条件下的行列式恒等式。把它解释为点过程相关时需要符合条件的占据轮廓。 [诱导环行列式方法，Urschel 等，式 (1)](https://proceedings.mlr.press/v70/urschel17a.html) · [冻结相消定理](https://github.com/the-omega-institute/trureturing/blob/6c501c786254dc4186dcd3aa81a694ae0f0c7b67/D5/S3/Analytic/MomentMinors/ThreeBandPhase.lean#L101) · [冻结定向公式](https://github.com/the-omega-institute/trureturing/blob/6c501c786254dc4186dcd3aa81a694ae0f0c7b67/D5/S3/Analytic/MomentMinors/ThreeBandPhase.lean#L450)
 
 上面的三带占据取 $w=1/2$、$L=7/4$、$r=1/4$。在探针 $0,7/16,7/8,21/16$ 处，$\pi/2$ 相位的四点相关比零相位大 $H(7/16)^4/2$。均匀卷积因子的总宽度为 $1/64$，所以卷积轮廓 $u$ 在 $|y|<15/64$ 上等于一。这个区间与其平移 $7/16$ 后的区间交叠长度为 $1/32$。又因 $0\le u\le1$、$\int u=31/64$，得 $H(7/16)\ge 2/31$，因此四点读数差至少为 $8/31^4$。
 

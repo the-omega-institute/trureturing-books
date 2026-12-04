@@ -249,7 +249,7 @@ $$
  \rho_m^{(\phi)}-\rho_m^{(\psi)}
  =2(-1)^{m-1}rH(d)^m(\cos\phi-\cos\psi).
 $$
-This is a determinant identity under the lag-support assumptions. The point-process interpretation uses an admissible occupation profile. [Induced-cycle determinant method, Urschel et al., Equation (1)](https://proceedings.mlr.press/v70/urschel17a.html)
+For a general real profile, the two oriented terms have separate weights $H(-d)^m$ and $H(d)^m$. Both weights vanish when $d\ge w$. This is a determinant identity under the lag-support assumptions. The point-process interpretation uses an admissible occupation profile. [Induced-cycle determinant method, Urschel et al., Equation (1)](https://proceedings.mlr.press/v70/urschel17a.html) · [Frozen cancellation theorem](https://github.com/the-omega-institute/trureturing/blob/6c501c786254dc4186dcd3aa81a694ae0f0c7b67/D5/S3/Analytic/MomentMinors/ThreeBandPhase.lean#L101) · [Frozen oriented formula](https://github.com/the-omega-institute/trureturing/blob/6c501c786254dc4186dcd3aa81a694ae0f0c7b67/D5/S3/Analytic/MomentMinors/ThreeBandPhase.lean#L450)
 
 For the three-band occupations above, $w=1/2$, $L=7/4$ and $r=1/4$. At probes $0,7/16,7/8,21/16$, the phase-$\pi/2$ four-point correlation exceeds the phase-zero correlation by $H(7/16)^4/2$. The convolution profile $u$ equals one on $|y|<15/64$, because the total width of the uniform convolution factors is $1/64$. This interval overlaps its shift by $7/16$ in length $1/32$. Since $0\le u\le 1$ and $\int u=31/64$, it follows that $H(7/16)\ge 2/31$, and the four-point difference is at least $8/31^4$.
 
