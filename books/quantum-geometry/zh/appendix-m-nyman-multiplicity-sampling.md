@@ -492,19 +492,26 @@ B_{2,\varepsilon}(x)=B_\varepsilon(x)+N[J_2(a)-2C_2(a)M(p,q)+J_3(a)S],
 \qquad
 F_{2,\varepsilon}(y)=y^dB_{2,\varepsilon}(\lambda y)-\widetilde P_\varepsilon(\lambda y).
 $$
-当 $0\le p<q$ 时，部分分式给出 $K(p,q)=2(q^5-p^5)/(q^2-p^2)\ge2q^3$，故 $S^2/K(p,q)\le2q$。设 $z_\varepsilon\in(0,1-q^2)$ 最终为固定阶 $k$ 的残商导数的实际零点。这样的零点存在便迫使 $k$ 为奇数，且在零点处极点项等于积分项。由四次误差界及 $J_4(a)$ 在 $a=1$ 附近有界，得到
+在 $0<p<q$、$x\le 1/2$ 时，实积分 $I_\varepsilon(x)$ 满足
+$$
+0\le C_3(a)K(p,q)-\frac{B_{2,\varepsilon}(x)-NI_\varepsilon(x)}{N}
+\le J_4(a)S^2 .
+$$
+[二次截断的四次误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.quadratic_gap_integral_error)
+
+当 $0\le p<q$ 时，部分分式给出 $K(p,q)=2(q^5-p^5)/(q^2-p^2)\ge2q^3$，故 $S^2/K(p,q)\le2q$。设 $z_\varepsilon\in(0,1-q^2)$ 最终为固定阶 $k$ 的残商导数的实际零点。合格零点的存在推出 $k$ 为奇数。首项尺度给出 $z_\varepsilon\to0$，且在零点处 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$。由四次误差界及 $J_4(a)$ 在 $a=1$ 附近有界，得到
 $$
 \frac{B_{2,\varepsilon}(z_\varepsilon)-N P_\varepsilon(z_\varepsilon)}{N K(p,q)}
 \longrightarrow C_3(1).
 $$
 [实际零点处的三次不平衡量](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_balance_limit)
 
-深度比较给出了新增修正项在 $y\in[c/2,3c/2]$ 上乘以 $N$ 之前的一致 Lipschitz 界。因 $N\to0$，修正后的平衡函数最终在该区间严格递增，且保留两端的异号。用 $c$ 两侧固定点上的符号夹逼，得唯一根 $w_{2,\varepsilon}\to c$。原平衡函数在 $w_{2,\varepsilon}$ 和 $z_\varepsilon/\lambda$ 之间的割线斜率趋于 $2dc^{d-1}$，新增项对割线斜率的贡献趋于零。再乘上归一化分子中的因子 $(z_\varepsilon/\lambda)^d\to c^d$，得到
+深度比较给出了新增修正项在 $y\in[c/2,3c/2]$ 上乘以 $N$ 之前的一致 Lipschitz 界。因 $N\to0$，修正后的平衡函数最终在该区间严格递增，且保留两端的异号。根位于开区间，并在闭区间内唯一。由 $c$ 两侧固定点上的符号夹逼，得 $w_{2,\varepsilon}\to c$。两项截断平衡函数在 $w_{2,\varepsilon}$ 和 $z_\varepsilon/\lambda$ 之间的割线斜率趋于 $2dc^{d-1}$，新增项对割线斜率的贡献趋于零。再乘上归一化分子中的因子 $(z_\varepsilon/\lambda)^d\to c^d$，得到
 $$
 \frac{z_\varepsilon-\lambda w_{2,\varepsilon}}{\lambda N K(p,q)}
 \longrightarrow \frac{c C_3(1)}{2d}.
 $$
-当 $a=1$ 时，核为 $(1+s)^{-(m+2)}$，带符号的三次系数是 $C_3(1)=\binom{m+4}{3}>0$。因此在原坐标中，实际零点最终位于二次截断根的上方。比较适用于三个采样深度 $1,1-p^2,1-q^2$，以及 $q\to0$ 且最终 $0<p<q$ 的任意路径，包括 $p/q$ 不收敛的路径。[二次截断的唯一根](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root) · [三次位移极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement)
+当 $a=1$ 时，核为 $(1+s)^{-(m+2)}$，带符号的三次系数是 $C_3(1)=\binom{m+4}{3}>0$。因此在原坐标中，实际零点最终位于二次截断根的上方。比较适用于三个采样深度 $1,1-p^2,1-q^2$，以及 $q\to0$ 且最终 $0<p<q$ 的任意路径，包括 $p/q$ 不收敛的路径。[二次截断的唯一根](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root) · [三次位移极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement) · [上游 Blueprint](https://github.com/the-omega-institute/trureturing/blob/090ab3ae3aa0e1b0279acaa16811ba108acb69b3/Blueprint/D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.md)
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 

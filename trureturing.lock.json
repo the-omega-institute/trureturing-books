@@ -1985,6 +1985,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.quadratic_gap_integral_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.quadratic_gap_integral_error",
+      "kind": "theorem",
+      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
+      "line": 102,
+      "signature": "theorem quadratic_gap_integral_error (k : ℕ) {p q x : ℝ} (hp : 0 < p) (hpq : p < q) (hx : x ≤ 1 / 2) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.early_threshold_derivative_pos": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.early_threshold_derivative_pos",

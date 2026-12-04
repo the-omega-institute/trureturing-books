@@ -494,19 +494,26 @@ B_{2,\varepsilon}(x)=B_\varepsilon(x)+N[J_2(a)-2C_2(a)M(p,q)+J_3(a)S],
 \qquad
 F_{2,\varepsilon}(y)=y^dB_{2,\varepsilon}(\lambda y)-\widetilde P_\varepsilon(\lambda y).
 $$
-For $0\le p<q$, partial fractions give $K(p,q)=2(q^5-p^5)/(q^2-p^2)\ge2q^3$. Thus $S^2/K(p,q)\le2q$. Let $z_\varepsilon\in(0,1-q^2)$ be an eventual family of actual zeros of the residual derivative of fixed order $k$. The existence of such a zero forces $k$ to be odd, and the pole equals the integral there. The quartic bound and boundedness of $J_4(a)$ near $a=1$ then give
+For $0<p<q$ and $x\le 1/2$, the integral $I_\varepsilon(x)$ satisfies
+$$
+0\le C_3(a)K(p,q)-\frac{B_{2,\varepsilon}(x)-NI_\varepsilon(x)}{N}
+\le J_4(a)S^2 .
+$$
+[Quartic error of the quadratic truncation](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.quadratic_gap_integral_error)
+
+For $0\le p<q$, partial fractions give $K(p,q)=2(q^5-p^5)/(q^2-p^2)\ge2q^3$. Thus $S^2/K(p,q)\le2q$. Let $z_\varepsilon\in(0,1-q^2)$ be an eventual family of actual zeros of the residual derivative of fixed order $k$. An eligible zero forces $k$ to be odd. The leading scale gives $z_\varepsilon\to0$, and the exact balance at the zero gives $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. The quartic bound and boundedness of $J_4(a)$ near $a=1$ then give
 $$
 \frac{B_{2,\varepsilon}(z_\varepsilon)-N P_\varepsilon(z_\varepsilon)}{N K(p,q)}
 \longrightarrow C_3(1).
 $$
 [Cubic imbalance at the actual zero](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_balance_limit)
 
-The depth bounds make the added correction uniformly Lipschitz in $y\in[c/2,3c/2]$ before multiplication by $N$. The corrected balance is therefore eventually strictly increasing on that interval and keeps opposite endpoint signs. Its unique zero $w_{2,\varepsilon}$ converges to $c$ by the signs at fixed points on either side of $c$. The secant of the original balance between $w_{2,\varepsilon}$ and $z_\varepsilon/\lambda$ tends to $2dc^{d-1}$, and the added correction changes it by a quantity tending to zero. The rescaled numerator acquires the factor $(z_\varepsilon/\lambda)^d\to c^d$, which gives
+The depth bounds make the added correction uniformly Lipschitz in $y\in[c/2,3c/2]$ before multiplication by $N$. The corrected balance is therefore eventually strictly increasing on that interval and keeps opposite endpoint signs. The root lies in the open band and is unique on the closed band. The zero $w_{2,\varepsilon}$ converges to $c$ by the signs at fixed points on either side of $c$. The secant of the two-term balance between $w_{2,\varepsilon}$ and $z_\varepsilon/\lambda$ tends to $2dc^{d-1}$, and the added correction changes it by a quantity tending to zero. The rescaled numerator acquires the factor $(z_\varepsilon/\lambda)^d\to c^d$, which gives
 $$
 \frac{z_\varepsilon-\lambda w_{2,\varepsilon}}{\lambda N K(p,q)}
 \longrightarrow \frac{c C_3(1)}{2d}.
 $$
-At depth $a=1$, the kernel is $(1+s)^{-(m+2)}$, whose signed cubic coefficient is $C_3(1)=\binom{m+4}{3}>0$. Thus the actual zero eventually lies above the quadratic-truncation root in the original coordinate. The comparison applies to the three sampling depths $1,1-p^2,1-q^2$ along any path with $q\to0$ and eventually $0<p<q$, including paths on which $p/q$ has no limit. [Unique quadratic-truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root) · [Cubic displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement)
+At depth $a=1$, the kernel is $(1+s)^{-(m+2)}$, whose signed cubic coefficient is $C_3(1)=\binom{m+4}{3}>0$. Thus the actual zero eventually lies above the quadratic-truncation root in the original coordinate. The comparison applies to the three sampling depths $1,1-p^2,1-q^2$ along any path with $q\to0$ and eventually $0<p<q$, including paths on which $p/q$ has no limit. [Unique quadratic-truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root) · [Cubic displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement) · [Upstream Blueprint](https://github.com/the-omega-institute/trureturing/blob/090ab3ae3aa0e1b0279acaa16811ba108acb69b3/Blueprint/D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.md)
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 
