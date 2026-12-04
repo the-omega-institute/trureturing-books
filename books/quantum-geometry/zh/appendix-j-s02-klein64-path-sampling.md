@@ -111,7 +111,7 @@ $$
 
 为找出一条明显不同的母胞读数，对纯态 $\psi$ 写 $p_a=|\psi_a|^2$ 及 $g_a=-2\operatorname{Im}(\bar\psi_a(L\psi)_a)$。第 $s$ 支内去掉 $\sqrt{\lambda_s}$ 的振幅给出未归一化布居 $p_{s,a}=p_a+tk_sg_a+O_L(t^2)$。母胞 $(a,b)$ 的平方权重为 $\sum_s\lambda_s^2p_{s,a}p_{s,b}$。先对 $b$ 求和再除以总权重，第 $a$ 行概率在 $t=0$ 的导数为 $\frac25(g_a-p_a\sum_b g_b)$，其中 $2/5=\sum_s\lambda_s^2k_s/\sum_s\lambda_s^2$。取 $L_{ab}\ne0$ 且 $a\ne b$，置 $\psi_a=\rho$、$\psi_b=e^{i\varphi}\sqrt{1-\rho^2}$，其余分量为零。选 $\varphi$ 使 $\operatorname{Im}(L_{ab}e^{i\varphi})=|L_{ab}|$。此时 $g_a=-2\rho |L_{ab}|+O_L(\rho^2)$ 而 $p_a\sum_b g_b=O_L(\rho^2)$。固定充分小的正 $\rho$ 即得非零导数。特别地，对七个基态加等幅态取 $L=(\sum_a|a\rangle)\langle m|$。将等幅输入的第 $m$ 个相位改为 $i$，有 $g_a=-2/d$（$a\ne m$）、$g_m=0$，第 $m$ 行导数正是 $7/80$。
 
-取 $t$ 为 $\delta$ 的适当固定倍数，上述输入就有至少 $\delta$ 的误差。若两类错判各至多 $\alpha$，两种联合输出的迹距离须至少为 $1-2\alpha$。代入净化重叠界，得到对每张这样的固定列表均须 $\Omega_L(\delta^{-4}\log(1/\alpha))$ 次调用。前述七个基态加等幅态达到了这一阶，而能以 $\delta^{-2}\log(1/\alpha)$ 阶调用数检验的预定纯态设置数最少为九。
+取 $t$ 为 $\delta$ 的适当固定倍数，上述输入就有至少 $\delta$ 的误差。若两类错判各至多 $\alpha$，两种联合输出的迹距离须至少为 $1-2\alpha$。代入净化重叠界，得到对每张这样的固定列表均须 $\Omega_L(\delta^{-4}\log(1/\alpha))$ 次调用。前述七个基态加等幅态达到了这一阶，而能以 $\delta^{-2}\log(1/\alpha)$ 阶调用数检验的预定纯态设置数最少为九。[固定列表下界与独立核对](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7423500378)
 
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
 
