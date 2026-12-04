@@ -625,6 +625,8 @@ $$
 
 对更长的无序记录，也只须逐槽累积最小、最大相容地址。同一深度的地址位长相同，最低下标随截断点不减，并且最多取相邻两值，因此两个极端就决定整份记录可取的下标集合。离线读者用有理区间检验这两个地址；当判别区间接触换帧边界时报告“未定”。若总长度已知，剩余任意合法补全都将给出同一答案时即可停读。在上述 $85$ 帧例子中，只读首槽就能返回 $\{1,2\}$。若已知每槽的真实行标记，按低数字标记及其正交方向逐槽测量，还能以零误报的方式签发较深下标。[可重放的整数算法](https://github.com/the-omega-institute/trureturing-books/blob/dc011c01a6cd84ccc5fb8d8c3edb7e9a4e1201f9/books/quantum-geometry/replay/robin-lcm-endpoint-reader.py) · [误差界与量子测量的最优性](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7397368595)
 
+要保证提前停读，可以直接用总帧长 $t$ 选前缀。取 $64^j<6t\le64^{j+1}$。对一个极端地址，读完前 $j$ 槽后把所有后缀的换帧位置圈在同一个区间内。以总帧长为变量，这个区间宽不到 $3$（手工推导）。例如 $683\le t\le43690$ 时 $j=2$。若槽取自立方体的四根体对角轴，枚举前两槽只留下 $51$ 个可能需要继续读的帧长。其余每个帧长上，前两槽对任何记录都确定 $J(L_q)$ 的可取集合。一般地，到 $T$ 为止，这样的例外帧长至多有 $O(T^{1/3})$ 个，因为每端每位只有四种数字。允许任意无序槽时每端有 $36$ 种数字，上界变为 $O(T^{\log_{64}36})$。若读者取到完整有序地址，它的快速判别在任一条流上至深度 $T$ 至多弃权 $O(1+\log^* T)$ 次，其中 $\log^* T$ 是反复取二进制对数直至不超过 $1$ 的次数。每个指定前缀都能可计算地延伸出达到这个增长阶的流。无穷次弃权的流在前缀距离下只有零 Hausdorff 维。[前缀区间与整数枚举](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7399515093) · [迭代对数上界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7399614253) · [逐前缀达到此阶的构造](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7399644025)
+
 下式中的 $q$ 遍历上述素数幂，$N$ 遍历整数。
 
 $$

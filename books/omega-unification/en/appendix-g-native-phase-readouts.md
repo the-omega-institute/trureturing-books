@@ -243,6 +243,22 @@ Start with $p=012$ and squared weights $(0,1/4,3/4)$. In units of $L$ the bands 
 
 At $\epsilon=L/8$, the first report $(0,5L/8,5L/8)$ admits four gates. The two ending in $2$ can retain the address sequence $022$ at $A=L$, and the two ending in $1$ can retain $011$ at $A=2L$. For any second continuation, at least two candidates share the last address. Keeping $M$ and the final two slots at the same gain $A=L$ gives those two gates identical second reports. At each fixed gate the two routes give identical folded reports throughout. [Exact error thresholds and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7378103259)
 
+## Recovering an oriented phase from three right-trigram means {#ou-fiber-three-right-bit-means}
+
+Which labels from the square law suffice to distinguish the direction of a turn with a scalar detector? [The square law with labels erased](appendix-a-hopf-fiber-clocks.md#ou-fiber-hidden-native-phase) **MODEL / ARGUED.** Use classical RH [@thm-ou-ch03-imported-rh] to take zeros on the critical line. Draw a positive ordinate $\gamma$ uniformly with analytic multiplicity from $(T,2T]$. Load the signs of $\cos(\gamma\log p)$ into the left and right trigrams in order $p=2,3,5\mid 7,11,13$, treating ties as positive. Use the product Haar limit of the six bits. The direct arc runs from $i$ to $k$. The two folded arcs through $\pm j$ add a positive or negative quarter turn at the same endpoint. Write the terminal spinor as $q_\phi=(1-j)e^{i\phi/2}/\sqrt2$ in an oriented frame shared by both routes, with an unknown common reference phase. On each shot use the newly drawn left trigram $a=(x,y,z)$ and right trigram $b=(u,v,w)$ to apply $L_a q_\phi\bar R_b$, where $L_a=(1+xi+yj+zk)/2$ and $R_b$ has the same form. Read the signed component of $H_i$ along $zj$, set by the left bit at prime $5$. Both routes and all bins share an unknown offset $o$ and positive gain $g$. [Six-prime gate-word law](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+The pulled-back axis $V=\bar R_b iR_b$ has $j,k$ components $(uv-w)/2$ and $(uw+v)/2$. The phase rotation changes the $k$ component to $V_k\cos\phi+V_j\sin\phi$. Conjugation by $(1-j)/\sqrt2$ sends $k$ to $-i$ and fixes $j$. After conjugation by $L_a$, the $j$ components of the images of $i,j$ are $(xy+z)/2$ and zero, respectively. The geometric score is therefore $-(1+xyz)(V_k\cos\phi+V_j\sin\phi)/2$. Put $U=g(\cos\phi,\sin\phi)$. Averaging over the left trigram and $u$ gives the mean $o+(-vU_x+wU_y)/4$ conditional on bits $(v,w)$ at primes $11,13$.
+
+Use the bins $v=-1$, $(v,w)=(1,1)$ and $(v,w)=(1,-1)$, with masses $1/2,1/4,1/4$. The means $Y_1,Y_2,Y_3$ are $o+U_x/4$, $o-U_x/4+U_y/4$ and $o-U_x/4-U_y/4$, so
+
+$$
+U_x=2Y_1-Y_2-Y_3,\qquad U_y=2(Y_2-Y_3).
+$$
+
+The oriented angle from the direct vector to the folded vector cancels the common reference phase. For $o=1/2$, $g=1/8$ and direct phase zero, the direct, positive-fold and negative-fold means are $(17,15,15)/32$, $(16,17,15)/32$ and $(16,15,17)/32$, respectively. Merging the last two bins gives the same pair $(1/2,1/2)$ for both folds. For any exhaustive partition of the right trigrams into two bins, the two coefficient vectors have weighted sum zero and lie on a line through the origin. Reflecting both route vectors $U$ across that line preserves the means, offset and gain and reverses the direction of the quarter turn.
+
+The $Y_j$ are limiting population means. Finite-height address weights and finite-sample errors in the means require separate bounds. Active vector queries on a fixed gate word instead use a per-query Euclidean error. [Exact bin calculation and quaternion arithmetic](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295446229)
+
 ## One binary agreement reading isolates a shared prime phase {#ou-shared-phase-cycle-agreement}
 
 `MODEL` Apply the same depth-two bilateral word twice. Let $[x]$ be one of the twelve starting rays represented by $1,i,j,k$ and $1\pm i\pm j\pm k$ with independent signs. Let $Y_x$ record mutual orthogonality of this ray and its two successive images. Draw the six offsets with density $1+\epsilon\cos(v_2+v_3-v_7-v_{11}-\phi)$ relative to normalized Haar measure on the six-torus, $0<\epsilon\le1$. All six clocks share a positive zero ordinate $g$ on each trial. Set $A=g\log(77/6)$. For the carrier phases $\theta_p=g\log p$, the signed sum $\theta_2+\theta_3-\theta_7-\theta_{11}$ equals $-A$. The gate uses the total phases $t_p=\theta_p+v_p$. Substituting $v=t-\theta$ into the density gives $\cos(t_2+t_3-t_7-t_{11}+A-\phi)$. The event is even in each actual phase. The constant and first Fourier terms therefore give
@@ -943,15 +959,11 @@ Indeed $\cos\theta_0=1/\sqrt{10}$ and $\sin\theta_0=3/\sqrt{10}$, while $\cos^2$
 
 Feeding the optimal route success back as the next intensity gives $V_{r+1}=f(V_r)$. In angle coordinates this is the reflection $\theta\mapsto\theta_0-\theta$. Hence $f^2(V)=V$. Every initial value other than the unique balance point lies on a two-cycle, including the alternating endpoints $1$ and $1/10$. A unique fixed point alone supplies no dissipative or attracting time law. This balance angle depends on the ten equal-amplitude paths and the chosen calibration. The diagonal catalog construction of §30.10 specifies a map, a catalog, and a capture condition for its self-reference test. Connecting these constructions to each other or to a physical gravitational observable would require a corresponding measurement map. [Diagonal capture condition in *Quantum Geometry*](https://github.com/the-omega-institute/trureturing-books/blob/acf106ed000b955adcfb7d1f075a7f7a3ad630e5/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L312)
 
-<a id="ou-eight-ordinate-cross-port-powers"></a>
-
-With eight ordinates fixed, three cross-port powers can determine uniqueness in the specified phase-preparation model. [Three cross-port power measurements of an eight-point preparation](appendix-a-prime-weights-at-critical-bandwidth.md#ou-eight-ordinate-cross-port-powers)
+<a id="ou-eight-ordinate-cross-port-powers"></a> With eight ordinates fixed, three cross-port powers can determine uniqueness in the specified phase-preparation model. [Three cross-port power measurements of an eight-point preparation](appendix-a-prime-weights-at-critical-bandwidth.md#ou-eight-ordinate-cross-port-powers)
 
 ## Phase, purity, and cycle moments without clock labels
 
-<a id="mirror-arc-octant-untimed-paired-sign-cut"></a>
-
-**How can an observer without space for the zero ordinates distinguish the [equal-histogram star and chain memories](#mirror-arc-octant-untimed-forest-memory-ranks)?** `MODEL / ARGUED` Take two port readings at the same prime-clock setting. Measure $V$ with the original phases and $V_A$ after multiplying every phase in a set of paths $A$ by $-1$. Keep their pairing. Let $D(A)$ be the zero-count-normalized limiting mean of $(V-V_A)^2$ over the positive ordinates. Orthogonality of the oriented prime-ratio characters gives
+<a id="mirror-arc-octant-untimed-paired-sign-cut"></a> **How can an observer without space for the zero ordinates distinguish the [equal-histogram star and chain memories](#mirror-arc-octant-untimed-forest-memory-ranks)?** `MODEL / ARGUED` Take two port readings at the same prime-clock setting. Measure $V$ with the original phases and $V_A$ after multiplying every phase in a set of paths $A$ by $-1$. Keep their pairing. Let $D(A)$ be the zero-count-normalized limiting mean of $(V-V_A)^2$ over the positive ordinates. Orthogonality of the oriented prime-ratio characters gives
 $$
 D(A)=\frac8{10^4}\sum_{j\in A,\,k\notin A}|G_{jk}|^2 .
 $$
