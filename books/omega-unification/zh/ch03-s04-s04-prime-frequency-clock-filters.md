@@ -225,14 +225,12 @@ $$
 
 两个定位和都为正，计数和小于 $3m$（$3m>10.52584804$）。所以 $(0,21.1]$ 内按解析重数恰有两枚零点，两个开框各占一重，依次是首枚和第二枚正纵标。将第二定位窗的半带宽降至 $2.56<\log13$ 而保留多项式和指数，定位和严格为负。这一组参数无法用正和判据认证第二框。
 
-`MODEL` 在同一右手标架中固定单位源 $v$、单位分析轴 $n$ 与两根旋转轴。规定先绕 $x$ 轴转 $\alpha(\gamma_1)$，再绕 $y$ 轴转 $\alpha(\gamma_2)$，其中 $\alpha(\gamma)=2\arctan(1/(2\gamma))$。仪器所对应的模型读数为 $n\cdot R_y(\alpha(\gamma_2))R_x(\alpha(\gamma_1))v$。用框中点 $14.134725142$、$21.022039639$ 替代真实纵标时，$|\alpha'(\gamma)|=1/(\gamma^2+1/4)$。把各框下端代入分母并乘半宽 $3\times10^{-9}$，两个误差分别小于 $1.50\times10^{-11}$ 和 $6.79\times10^{-12}$ 弧度。同轴旋转相差 $\delta$ 时，其算子范数差为 $2|\sin(\delta/2)|\le|\delta|$，因为两次旋转像在垂直平面内相差一条弦。逐项替换两个因子，其余因子范数为一，故有向投影的绝对误差小于 $2.18\times10^{-11}$。[共轭标签所用的同一角度约定](appendix-a-cayley-label-information.md#ou-cayley-four-label-information)
+`MODEL` 在同一右手标架中固定单位源 $v$、单位分析轴 $n$ 与两根旋转轴。规定先绕 $x$ 轴转 $\alpha(\gamma_1)$，再绕 $y$ 轴转 $\alpha(\gamma_2)$，其中 $\alpha(\gamma)=2\arctan(1/(2\gamma))$。仪器所对应的模型读数为 $n\cdot R_y(\alpha(\gamma_2))R_x(\alpha(\gamma_1))v$。用框中点 $14.134725142$、$21.022039639$ 替代真实纵标时，$|\alpha'(\gamma)|=1/(\gamma^2+1/4)$。把各框下端代入分母并乘半宽 $3\times10^{-9}$，两个误差分别小于 $1.50\times10^{-11}$ 和 $6.79\times10^{-12}$ 弧度。同轴旋转相差 $\delta$ 时，其算子范数差为 $2|\sin(\delta/2)|\le|\delta|$，因为两次旋转像在垂直平面内相差一条弦。逐项替换两个因子，其余因子范数为一，故有向投影的绝对误差小于 $2.18\times10^{-11}$。[共轭标签所用的同一角度约定](appendix-a-cayley-label-information.md#ou-cayley-four-label-information) 在同一对已标定的零点上，即使擦去两组记录的纵标标签，只要保留各组内的快门次序，[五次等距曝光](appendix-g-fixed-clock-shutters.md#ou-untagged-ordinate-five-shutters) 就能消去各组仿射基线，从恢复的射影相位确定共同时滞。
 
 这个预算只计纵标替代。取附录半转算例中的 $v=n=e_z$，沿 $e_z$ 的有向读数分别为 $+1$ 和 $-1$。对应的纯虚四元数 $k$ 与 $-k$ 在允许有符号整比例的 `RayEquiv` 中属于同一类。[半转算例的四种选择与射影读出](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
 《OMEGA MATH》§1.3 的三元比较迁移与有理保真核有各自的定义。《量子几何》§38.18 中，对单位旋子 $q$ 和单位纯虚轴 $n$，单轴 Hopf 读数为 $H_n(q)=qn\bar q$。令 $T_n$ 为与 $n$ 对易的单位旋子圆群。经过 $q$ 的纤维是右乘轨道 $qT_n$，在群论术语中是 $T_n$ 的左陪集。将这两个转角用于圆弧路线等价、共同恒速的 S 弧时钟或双侧原生门，仍须指定相应的共同制备与输运联络，并校准时钟和原生门可实现的转角。仪器误差须由观测给出。
 :::
-
-若保留每组快门的次序，只擦去整组的纵标标签，这两枚已标定的零点仍可用来恢复共同时滞。五个等距快门足以消去各组仿射基线并恢复射影相位。[两组无标签记录的快门判别](appendix-g-fixed-clock-shutters.md#ou-untagged-ordinate-five-shutters)
 
 ::: {.problem #prob-ou-first-two-ordinates-smaller-band title="能否只用八个素数幂？"}
 能否使两个定位窗和计数窗的半带宽都严格小于 $\log13$，仍认证同样的两个开框以及 $(0,21.1]$ 内恰有两重？在这个带宽下，素数和至多用到 $2,3,4,5,7,8,9,11$。
@@ -790,9 +788,7 @@ $$
 
 对 $t>\eta$，背景 $B(t)$ 随极点项递增及被减积分递减而严格递增。当 $|v|\le0.02090$ 时，$m=4,8$ 的素数幂减项只依赖 $|v|$，故 $S_m(-v)\le S_m(v)$（$v\ge0$），且 $S_m$ 在区间的正半轴上严格递增。$6$ 的对照值在整个区间上递增。端点界为 $S_4(0.02090)<-0.102$、$S_6(-0.02090)>0.120$、$S_8(0.02089)<-0.000021$、$S_8(0.02090)>0.000012$。复算时把帐篷函数的每半边等分成 $32$ 段，以每段的精确质量 $(r-l)g((l+r)/2)$ 乘上 $\cosh(x/2)$ 与 $A(\log m+v+x)$ 的端点界。提出 $\sqrt m$ 和 $m^{-2}$ 后，指数自变量的绝对值小于 $0.15$。对 $z\ge0$，十次泰勒和的余项至多为 $z^{11}/[11!(1-z/12)]$，负自变量用倒数处理。 固定中心 $\log8$ 而仅调节孔径也可使原始读数归零，此时算术项始终不变，见[素数立方的归零孔径](ch03-mixed-prime-power-windows.md#ou-prime-cube-zero-aperture)。
 
-平顶窗可以让背景扣除后的素数幂分值在整个时偏区间保持恒定。不过，若将该分值编码成一个比特，时偏与抽样纵标的耦合仍可使两路同读。[同一时偏边缘律下的单比特反例](appendix-g-fixed-clock-shutters.md#ou-flat-top-bit-jitter)
-
-若仪器保留多个带标签的实读数，还可通过消去背景矩来比较基准、参考与终点。独立窗偏与共用系数误差下，增加一次沿程中点读数只在一定重定时范围内扩大分辨半径。[中点读数的锐界](appendix-g-fixed-clock-shutters.md#ou-prime-window-midpoint-retiming)
+平顶窗可以让背景扣除后的素数幂分值在整个时偏区间保持恒定。不过，若将该分值编码成一个比特，时偏与抽样纵标的耦合仍可使两路同读。[同一时偏边缘律下的单比特反例](appendix-g-fixed-clock-shutters.md#ou-flat-top-bit-jitter) 若仪器保留多个带标签的实读数，还可通过消去背景矩来比较基准、参考与终点。独立窗偏与共用系数误差下，增加一次沿程中点读数只在一定重定时范围内扩大分辨半径。[中点读数的锐界](appendix-g-fixed-clock-shutters.md#ou-prime-window-midpoint-retiming)
 
 `MODEL / CERT` 还可以让两个等时腰面读数分别采用 $\zeta^2$ 与本原三阶特征共轭乘积的零点谱。容许每个候选各有一个任意误报的素数通道后，导子不超过 $39\,199$ 时，素数取到 $31$ 已足以在两组保留读数中找到系数不同的通道。 [一个素数通道误报时的谱辨识](ch03-mixed-prime-power-windows.md#ou-cubic-prime-channel-fault)
 
@@ -815,6 +811,10 @@ $$
 空间部分只用参考平面上的分量。谱因子为一对共轭值，端口各自的相位沿环相消。取 $d=d_4$，直达与折行的余项分别沿同一条单位正交方向取系数 $\sqrt{2/15}(-1)^j$ 与 $\sqrt{2/15}r^j$，其中 $r=(1-i)(5+i\sqrt7)/8$。八个参考功率和前三个相邻功率逐项相等，闭边因 $\kappa(d_4)=0$ 也相等。两路共用谱律，两次独立抽样所得的完整有向频差分布也相同。有向读数在直达时为零，在折行时为正。[二维的投影乘积迹公式](lean:D5/S3/Quantum/Information/BargmannImaginaryMaximizers.bargmann_path_product)
 
 允许两路各自在 $I$ 中拟合 $d$。因 $\kappa(d/3)$ 为正且递增，虚部差至少为 $m^2|\kappa(d_-/3)|^2$，其中 $d_-=\log4+27/800$。两路都取 $d_-$ 并沿用上述余项时，唯一的功率差是闭边的 $(13/80)|\kappa(d_-)|^2$。区间界 $|S(d)|<1/50$ 与 $S(d/3)>1/40$ 使该功率差小于虚部差。若报告的十三项均值同时具有闭误差界，各项绝对误差至多为 $\varepsilon$，两路首次可给出同一记录的误差半径便是 $m^2|\kappa(d_-/3)|^2/2$，由两组记录的逐项中点达到。[显式公式界、锐界推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301620208)
+
+<a id="ou-tent-two-labelled-powers"></a>
+
+在共同未知正增益下，三条滞后一边与两条滞后二边形成六种可辨的两边组合。将功率按总和归一化，可计算直接路线与折路的误差半径。[双边功率与环积取向](appendix-g-octant-path-clock-readouts.md#ou-tent-two-labelled-powers-calculation)
 
 **三档相干核读数辨路（`MODEL / ARGUED / CERT`）。** 在单位球面的八分球面路线中，沿两路平行输运起点切向 $e_2$。直达的终点切向为 $e_2$，经 $e_2$ 折行的终点切向为 $-e_1$。与同一经标定的有向探头 $-(e_1+e_2)$ 取内积，依次得到中心 $c=-1,+1$。取 [@thm-ou-ch03-imported-rh] 的临界线结论为输入，取正纵坐标 $g_1,g_3$ 分别位于以 $14.134725,25.010858$ 为中心、半径 $10^{-6}$ 的区间内的零点对。两路可分别选取概率 $p_{g_1},p_{g_3}=1-p_{g_1}$ 和增益 $\mu>0$，各自给 $t=\pm g$ 赋权 $w_t=\mu p_g g^2/2$，并在三个探针上保持权重不变。权重为零的零点对贡献为零，至少有一对使三个对角元都严格为正。[八分球面路线与切向输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 

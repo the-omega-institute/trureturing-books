@@ -3241,6 +3241,26 @@ def verify_commuting_clock_ports():
         print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
 
 
+def verify_dephased_arc_readout():
+    """Read both half legs and the doubled endpoint in the sign-slot basis."""
+    rows = [(1, a, b, c) for a, b, c in product((-1, 1), repeat=3)]
+    def dot(a, b):
+        return sum(x*y for x, y in zip(a, b))
+    def slot_fidelity(a, b):
+        overlap = sum(abs(dot(row, a)*dot(row, b)) for row in rows)
+        return Fraction(overlap**2, 64*dot(a,a)*dot(b,b))
+    q, m, r = (1,0,0,0), (1,1,0,0), (0,1,0,0)
+    scores = [slot_fidelity(i,j) for i,j in ((q,m),(m,r),(q,r))]
+    assert scores == [Fraction(1,2), Fraction(1,2), 1]
+    print('dephased doubling, slot leg and endpoint fidelities', *scores)
+    for g in (Fraction(1), Fraction(9,8), Fraction(5,4), Fraction(2)):
+        ray = (g,-1,g,1)
+        slot = [dot(row,ray)**2/(8*dot(ray,ray)) for row in rows]
+        z, v = 2*g/(1+g*g), (g*g-1)/(1+g*g)
+        assert sorted(slot) == sorted([0,0,(1+v)/8,(1+v)/8,(1-v)/8,(1-v)/8,(1+z)/4,(1-z)/4])
+        assert sum(p*p for p in slot) == (3+v*v+2*z*z)/16
+
+
 def certify_single_native_port():
     """Exclude every off-line zero of each sensor multiplier on the closed half strip."""
     from flint import acb
@@ -3458,6 +3478,7 @@ def verify_clock_sheets():
     verify_centered_clock_residues(G,zbar,vbar)
     certify_single_native_port()
     verify_integer_clock_signs()
+    verify_dephased_arc_readout()
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
@@ -3516,6 +3537,15 @@ def verify_clock_sheets():
         actual = frobenius(rho-limit)
         bound = 2*turn*E/mass
         delta_z,delta_v=zsum/mass-zbar,vsum/mass-vbar
+        mean_z,mean_v=zsum/mass,vsum/mass
+        walsh=(1+mean_v**2)/4
+        smooth_walsh=(1+vbar**2)/4
+        same_mark=(2-z2sum/mass)/4
+        octant=(3+mean_v**2+2*mean_z**2)/16
+        assert (8*octant+2*walsh-2-mean_z**2-mean_v**2).contains(0)
+        assert same_mark>walsh and (walsh-smooth_walsh-(mean_v+vbar)*delta_v/4).contains(0)
+        print('dephased clock collisions',x,'independent Walsh',walsh.str(14),
+              'smooth Walsh',smooth_walsh.str(14),'same mark',same_mark.str(14),'octant',octant.str(14))
         distance=(delta_z**2+delta_v**2).sqrt()/2
         native_success=arb(1)/2+max(abs(delta_z),abs(delta_v))/4
         assert 0 < distance < turn*E/mass and native_success < (1+distance)/2

@@ -1,0 +1,199 @@
+"""Enclose the LCM-endpoint Robin step using exact prime power sums.
+
+For an integer cutoff z >= 64, return bounds on log Q at the smaller
+of the two candidate indices. Positive log Q certifies a descending
+step. The program uses only the standard library and the neighboring
+endpoint reader's directed logarithm.
+"""
+
+from fractions import Fraction
+from math import comb, isqrt
+from pathlib import Path
+from runpy import run_path
+
+log_interval = run_path(str(Path(__file__).with_name("robin-lcm-endpoint-reader.py")))["log_interval"]
+
+
+def prime_moments(z, degree):
+    """Return sums of p**k for p <= v on the distinct quotient grid."""
+    root = isqrt(z)
+    nodes = sorted(set(range(root + 1)) | {z // i for i in range(1, root + 1)}, reverse=True)
+    coefficients = [[comb(k + 1, i) for i in range(k)] for k in range(degree + 1)]
+    table = {}
+    for v in nodes:
+        # Telescoping (n+1)**(k+1) - n**(k+1) gives sums over 1..v.
+        sums = []
+        for k, row in enumerate(coefficients):
+            remainder = (v + 1)**(k + 1) - 1 - sum(c * a for c, a in zip(row, sums))
+            sums.append(remainder // (k + 1))
+        table[v] = [a - 1 for a in sums] if v else sums
+
+    small_primes = []
+    for p in range(2, root + 1):
+        prior = table[p - 1]
+        if table[p][0] == prior[0]:
+            continue
+        small_primes.append(p)
+        powers = [p**k for k in range(degree + 1)]
+        for v in nodes:
+            if v < p*p:
+                break
+            current, multiples = table[v], table[v // p]
+            for k, factor in enumerate(powers):
+                current[k] -= factor * (multiples[k] - prior[k])
+    return table, small_primes
+
+
+def log_bounds(x, precision):
+    """Bound ln(x), rounding the result outward to a common binary grid."""
+    if x < 1:
+        lo, hi = log_bounds(1 / x, precision)
+        return -hi, -lo
+    numerator, denominator = x.numerator, x.denominator
+    shift = numerator.bit_length() - denominator.bit_length()
+    if numerator < denominator << shift:
+        shift -= 1
+    unit = log_interval(numerator, denominator << shift, precision)
+    two = log_interval(2, 1, precision)
+    scale = 1 << (4 * precision)
+    lo = (unit[0] + shift * two[0]) * scale
+    hi = (unit[1] + shift * two[1]) * scale
+    return Fraction(lo.__floor__(), scale), Fraction(hi.__ceil__(), scale)
+
+
+def prime_logs(z, table, degree, precision):
+    """Enclose the sums of ln p and ln(1+1/p) over all primes up to z."""
+    theta_lo = theta_hi = base_lo = base_hi = Fraction(0)
+    rows = [[(-1)**i * comb(k, i) for i in range(k + 1)] for k in range(degree + 1)]
+    upper = z
+    while upper >= 2:
+        lower = upper // 2
+        moments = [a - b for a, b in zip(table[upper], table[lower])]
+        count = moments[0]
+        if count:
+            lo, hi = log_bounds(Fraction(upper), precision)
+            theta_lo += count * lo
+            theta_hi += count * hi
+            lo, hi = log_bounds(Fraction(upper + 1, upper), precision)
+            base_lo += count * lo
+            base_hi += count * hi
+
+            powers = [upper**k for k in range(degree + 1)]
+            for k in range(1, degree + 1):
+                # Sum (upper-p)**k exactly before forming its rational weight.
+                centered = sum(c * powers[k-i] * moments[i] for i, c in enumerate(rows[k]))
+                term = Fraction(centered, k * powers[k])
+                theta_lo -= term
+                theta_hi -= term
+                difference = term * (1 - Fraction(powers[k], (upper + 1)**k))
+                base_lo += difference
+                base_hi += difference
+        upper = lower
+
+    tail = Fraction(z, (degree + 1) * 2**degree)
+    return theta_lo - tail, theta_hi, base_lo, base_hi + tail
+
+
+def gamma_bounds(m, precision):
+    """Enclose gamma from a harmonic sum and the Euler--Maclaurin remainder."""
+    scale = 1 << (4 * precision)
+    lower_sum = Fraction(sum(scale // n for n in range(1, m + 1)), scale)
+    lo, hi = log_bounds(Fraction(m), precision)
+    center = lower_sum - Fraction(1, 2*m) + Fraction(1, 12*m*m)
+    return center - hi - Fraction(1, 120*m**4), center - lo + Fraction(m, scale)
+
+
+def approximate_endpoint(z, refinement):
+    bits = z.bit_length()
+    degree = (4 * bits + 8) * refinement
+    precision = (bits + 12) * refinement
+    table, primes = prime_moments(z, degree)
+    psi_lo, psi_hi, d_lo, d_hi = prime_logs(z, table, degree, precision)
+    lo, hi = log_bounds(Fraction(3, 2), precision)
+    d_lo, d_hi = d_lo - hi, d_hi - lo
+    count = table[z][0]
+    for p in primes:
+        power, extra = p, 0
+        while power <= z // p:
+            power *= p
+            extra += 1
+        count += extra
+        lo, hi = log_bounds(Fraction(p), precision)
+        psi_lo, psi_hi = psi_lo + extra * lo, psi_hi + extra * hi
+        if p != 2:
+            correction = Fraction(p * (p*power - 1), (p*p-1) * power)
+            lo, hi = log_bounds(correction, precision)
+            d_lo, d_hi = d_lo + lo, d_hi + hi
+
+    s = bits - 1
+    j = ((s - 1).bit_length() - 1) // 6
+    h_lo, h_hi = log_bounds(Fraction(64), precision)
+    ruler_lo = log_bounds(1 + h_lo / (psi_hi + j*h_hi), precision)[0]
+    ruler_hi = log_bounds(1 + h_hi / (psi_lo + j*h_lo), precision)[1]
+    gamma_lo, gamma_hi = gamma_bounds((isqrt(z - 1) + 1) * refinement, precision)
+    constant_lo, constant_hi = log_bounds(Fraction(63, 64 << (s+6*j)), precision)
+    lo = constant_lo + d_lo - gamma_hi - log_bounds(ruler_hi, precision)[1]
+    hi = constant_hi + d_hi - gamma_lo - log_bounds(ruler_lo, precision)[0]
+    return count, j, lo, hi
+
+
+def endpoint_bounds(z):
+    """Return prime-power count, candidate index, and certified bounds on log Q."""
+    if type(z) is not int or z < 64:
+        raise ValueError("The cutoff must be an integer of at least 64")
+    width = Fraction(1, 8 << (z.bit_length() - 1))
+    refinement = 1
+    while True:
+        result = approximate_endpoint(z, refinement)
+        if result[3] - result[2] <= width:
+            return result
+        refinement *= 2
+
+
+def first_at_least(left, stop, meets):
+    """Find the first integer satisfying a monotone predicate, or return stop."""
+    while left < stop:
+        mid = (left + stop) // 2
+        if meets(mid):
+            stop = mid
+        else:
+            left = mid + 1
+    return left
+
+
+def isolate_band(s):
+    """Return the first possibly and the first certainly descending cutoff.
+
+    Their half-open interval is the single unresolved plateau, if any.
+    Cutoffs before the interval ascend, and cutoffs from its end descend.
+    """
+    if type(s) is not int or s < 6:
+        raise ValueError("The bit-length exponent must be an integer of at least 6")
+    start = 1 << s
+    stop = 2 * start
+    left, right = start, stop
+    while left < right:
+        mid = (left + right) // 2
+        count, _, lo, hi = endpoint_bounds(mid)
+        if hi < 0:
+            left = mid + 1
+        elif lo > 0:
+            right = mid
+        else:
+            # Counting prime powers locates both ends even if the true sign is zero.
+            first = first_at_least(start, mid, lambda n: endpoint_bounds(n)[0] >= count)
+            end = first_at_least(mid + 1, stop, lambda n: endpoint_bounds(n)[0] > count)
+            return first, end
+    return left, left
+
+
+if __name__ == "__main__":
+    for cutoff in (361, 367, 4139, 4152, 4153):
+        jumps, index, lower, upper = endpoint_bounds(cutoff)
+        # Integer endpoints in millionths, rounded outward.
+        left = (lower * 10**6).__floor__()
+        right = (upper * 10**6).__ceil__()
+        print(f"{cutoff}: {jumps} prime powers, j={index}, 10^6 log Q in [{left}, {right}]")
+    for exponent in (8, 12):
+        first, end = isolate_band(exponent)
+        print(f"Band 2^{exponent}: first possible descent {first}, first certain descent {end}")

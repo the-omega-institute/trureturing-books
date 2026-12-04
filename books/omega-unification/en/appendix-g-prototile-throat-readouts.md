@@ -149,6 +149,164 @@ At each scale take $N=70X$, generate the integer coefficients from the prime-pow
 
 Put $M_j(X)=\sum_{m\ge1}m^j a(m)e^{-m/X}$. The exponential tail on compact intervals permits termwise differentiation, giving $E'=M_1/X^2-c$ and $E''=M_2/X^4-2M_1/X^3$. Each moment increases with $X$. On a unit interval $[\ell,u]$, the second derivative lies between $M_2(\ell)/u^4-2M_1(u)/\ell^3$ and $M_2(u)/\ell^4-2M_1(\ell)/u^3$. Applying this bound to the first derivative at the left endpoint establishes its sign over the full interval. Opposite endpoint signs ensure existence and strict monotonicity gives local uniqueness. [Endpoint enclosures, moment tails and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396224721)
 
+<a id="mirror-arc-qomega-corner-landau-zero-poles"></a>
+
+**Can the smoothed prime readout of the corner stay on one side of its linear term?** `MODEL / ARGUED` For the nonnegative slope counts $a(m)$ from the [corner divisibility gates](#mirror-arc-qomega-corner-prime-gates), take the exponentially weighted reading $S(X)=\sum_{m\ge1}a(m)e^{-m/X}$, $X>0$. Its Dirichlet series is $D(s)=\zeta(s)L(s,\chi_5)/\zeta(2s)$. The residue at $s=1$ is $c=L(1,\chi_5)/\zeta(2)>0$. The sign also follows by grouping the character series modulo $5$, since $1/(5k+1)-1/(5k+2)-1/(5k+3)+1/(5k+4)>0$ for each $k\ge0$.
+
+Invoke the book's frozen results [@thm-ou-ch03-imported-rh]. Classical RH places each nontrivial zeta zero $\rho$ on the line $\Re\rho=1/2$. The denominator consequently vanishes at $s=\rho/2$, and the numerator's zeta factor has no zero on this line of real part $1/4$. For the factor $L(s,\chi_5)$ we use the separate Dirichlet zero-line result cited in the same theorem. Thus $D$ has a pole at every $\rho/2$ of exactly the multiplicity of $\rho$. On the positive real axis $\zeta(2s)$ has no zero, and its pole at $2s=1$ gives a removable continuation for the quotient.
+
+Set $E(X)=S(X)-cX$. For $\Re s>1$,
+
+$$
+\int_1^\infty E(X)X^{-s-1}\,dX
+=\Gamma(s)D(s)-\frac{c}{s-1}-\int_0^1 S(X)X^{-s-1}\,dX .
+$$
+
+The last term is entire because $S(X)$ decays exponentially at zero. The principal parts at $s=1$ cancel. The right side is analytic on the real axis for $s\ge1/4$ and retains the nonreal poles at $\rho/2$. Fix any real $\beta<1/4$ and $C>0$. If $E(X)+CX^\beta$ is eventually nonnegative, its Mellin transform over $[1,\infty)$ adds $C/(s-\beta)$ to the displayed expression. A nonreal pole places its abscissa of convergence at or to the right of $1/4$. Landau's theorem for an eventually nonnegative integrand then requires a singularity at that real abscissa, contradicting the real-axis analyticity. Apply the same reasoning to $CX^\beta-E(X)$. For each such $\beta,C$, there are arbitrarily large $X$ with $E(X)>CX^\beta$ and, separately, arbitrarily large $X$ with $E(X)<-CX^\beta$. The linear term $cX$ and the signed residual belong to the same specified smoothing protocol.
+
+<a id="mirror-arc-qomega-corner-heat-pole-residue"></a>
+
+**How much two-sided variation does the first pair of zeros force in the measured error?** `MODEL / ARGUED` Use the [corner heat-readout residual](#mirror-arc-qomega-corner-landau-zero-poles) $E(X)=S(X)-cX$. Let $\rho_1$ be the first nontrivial zeta zero of positive ordinate and put $s_1=\rho_1/2=\sigma+i\omega$, where $\sigma=1/4$. The Mellin residue at $s_1$ is
+
+$$
+R=\frac{\Gamma(s_1)\zeta(s_1)L(s_1,\chi_5)}{2\zeta'(\rho_1)} .
+$$
+
+The factor two comes from differentiating $\zeta(2s)$. Evaluating the first zero and then $\zeta'$ on its enclosure at 160-bit ball precision puts the real part of the derivative in $(0.7832,0.7834)$. Four Hurwitz zeta evaluations give $L(s_1,\chi_5)=5^{-s_1}\sum_{j=1}^4\chi_5(j)\zeta(s_1,j/5)$. The resulting bounds are $1.58461199198\times10^{-5}<|R|<1.58461199200\times10^{-5}$. [Interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396126747)
+
+Fix $A>0$. If $E(X)\le AX^\sigma$ eventually, the Mellin transform $F$ of $AX^\sigma-E(X)$ converges throughout $\Re s>\sigma$. Indeed, put $H_E(s)=\Gamma(s)D(s)-c/(s-1)-\int_0^1 S(X)X^{-s-1}\,dX$. The [Mellin transform of the corner count](#mirror-arc-qomega-corner-landau-zero-poles) continues the transform of $E$ on $[1,\infty)$. Subtraction of the main term cancels the pole at $s=1$, so $H_E$ and hence $F(s)=A/(s-\sigma)-H_E(s)$ are analytic at every real $s>\sigma$. Eventual nonnegativity now rules out an abscissa of convergence in that interval by Landau's theorem. As real $t$ decreases to zero, $tF(\sigma+t)\to A$ and $tF(\sigma+t+i\omega)\to-R$. Removing a fixed initial interval changes these expressions by $O(t)$. Multiplication by $X^{-i\omega}$ in the remaining integral bounds its modulus by the real-axis integral, so $A\ge|R|$. Applying the same argument to the opposite sign gives
+
+$$
+\limsup_{X\to\infty}\frac{E(X)}{X^{1/4}}\ge |R|,\qquad
+\liminf_{X\to\infty}\frac{E(X)}{X^{1/4}}\le -|R|.
+$$
+
+The bound uses a single pole. Other zeros can still affect individual readings and the scale of the first excursion.
+
+<a id="mirror-arc-qomega-native-cut-prime-label"></a>
+
+**How can a prime distinguish one right turn from two on the same pair of eight-edge loops?** `MODEL / ARGUED` The frozen [@thm-ou-eight-loop-native-word] gives blocks $A,B$ with the same signed base vertex, edge count and spin transport, and cyclic right-turn counts $1,2$. Give the observer a coprime integer register $v=(p,q)$. At each right turn, including the closing join, update it by $J(p,q)=(-q,p)$. This independent register has no feedback into the native spin. Block $A$ writes $Jv$ and block $B$ writes $J^2v=-v$. Both preserve the integer height $p^2+q^2$. For the [corner defect](#mirror-arc-qomega-corner-prime-gates) $d(p,q)=p^2+pq-q^2$, expansion gives $d(Jv)=-d(v)$. An observer recording only whether $m\mid d$ therefore gets identical answers at every modulus.
+
+A labeled slope gives a finer readout. Suppose $m>1$ passes the divisibility gate and put $r=pq^{-1}\pmod m$. Then $r(r+1)=1\pmod m$. Block $B$ keeps slope $r$ and block $A$ yields $-r^{-1}=-1-r$. They coincide exactly when $2r+1=0\pmod m$. Since $(2r+1)^2\equiv5\pmod m$, coincidence forces $m\mid5$; the unique root $2$ modulo $5$ is indeed fixed. Thus every passing modulus other than $1,5$ distinguishes the blocks by their labeled residues. The smallest witness is $m=11$ with $v=(3,1)$, giving $7$ for $A$ and $3$ for $B$. An observer who combines the conjugate roots $\{3,7\}$ into one label loses the distinction. Interpreting the register as a proper clock requires a separate coupling law.
+
+A composite modulus identifies the factor at which the labels collide. For each passing $m$, the relation $(2r+1)^2\equiv5\pmod m$ and $25\nmid m$ give $\gcd(2r+1,m)=\gcd(5,m)$. Take $m=55$ and incident slope $r=47$. The outputs $7,47$ both reduce to $2$ modulo $5$ and reduce to $7,3$ modulo $11$.
+
+<a id="mirror-arc-qomega-native-root-memory"></a>
+
+**Can the same apparatus identify the route after discarding the incident slope?** `MODEL / ARGUED` Take the [native one- and two-turn loops](#mirror-arc-qomega-native-cut-prime-label) with equal route priors. Fix $X>0$ and prepare each legal pair $(m,r)$ with probability $e^{-m/X}/S(X)$, where $S(X)=\sum_m a(m)e^{-m/X}$. Each modulus contributes once per root. The observer reads the modulus and final slope. An observer who remembers the incident slope identifies the route on every trial except at $m=1,5$. Each of these moduli has a single root and entails error probability $1/2$. The minimum error is consequently
+
+$$
+P_{\rm ref}(X)=\frac{e^{-1/X}+e^{-5/X}}{2S(X)}.
+$$
+
+After the incident slope is discarded, route $B$ leaves the uniform root distribution at each modulus intact, and route $A$ permutes the same root set by $r\mapsto-1-r$. Their final distributions agree term for term. The minimum error then equals $1/2$ at every scale. Both experiments use the same preparation and spin transport.
+
+Calibrate the denominator with the linear term $cX$ and call the resulting prediction $P_{\rm lin}$. With $E(X)=S(X)-cX$,
+
+$$
+P_{\rm ref}-P_{\rm lin}=-\frac{(e^{-1/X}+e^{-5/X})E(X)}{2cXS(X)}.
+$$
+
+The [three enclosed zeros of the corner residual](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396224721) therefore also locate crossings of the true route error and the linear prediction. Each crossing reverses direction.
+
+<a id="mirror-arc-qomega-native-cut-order-bracket"></a>
+
+**What can record the order of two blocks with one and two right turns?** `MODEL / ARGUED` Compare the chronological words $AB$ and $BA$ in the [right-turn register for the native loops](#mirror-arc-qomega-native-cut-prime-label). By [@thm-ou-eight-loop-native-word], they start and close at the same base and both have $16$ edges, three cyclic right turns, and signed transport $H^2$, where $H$ is the native spin of one block. In both experiments add the same observer operation at the join. Update the integer register by $F(p,q)=(q,p+q)$ a total of $n$ times. Each block still counts its incoming turn according to the original convention. The operation acts on the observer coordinates. Since $A$ writes $J$ and $B$ writes $J^2=-I$, with $J(p,q)=(-q,p)$, the two outputs are $-x,-y$ for $x=F^nJv$ and $y=JF^nv$.
+
+Put $h=p^2+q^2$, $d=p^2+pq-q^2$, and let $f_0=0,f_1=1,f_{k+2}=f_{k+1}+f_k$. For every $n\ge0$,
+
+$$
+x\cdot y=(-1)^n h,\qquad \det[x,y]=f_{2n}d,\qquad
+x-y=f_n(2p+q,p-2q).
+$$
+
+The rows of $F^n$ are $(f_{n+1}-f_n,f_n)$ and $(f_n,f_{n+1})$. Substitution gives the identities using $\det F^n=(-1)^n$ and $f_n(2f_{n+1}-f_n)=f_{2n}$. The common minus sign leaves the dot product, determinant and projective reading unchanged. The squared overlap in the register frame is therefore
+
+$$
+\kappa(x,y)=\frac{h^2}{h^2+f_{2n}^2 d^2}.
+$$
+
+Starting from $(3,1)$ and updating once at the join gives $x=(3,2)$ and $y=(-4,1)$. Their determinant is $11$. The rational rays differ and have squared overlap $100/221$, yet the two rays agree modulo $11$. Equal native signed transport, edge and turn counts, and even this modular ray reading can thus coexist with an exact coordinate record of the block order.
+
+More generally, take a primitive input and any prime $\ell$. The two output vectors remain nonzero modulo $\ell$ because $F$ and $J$ are unimodular. Their rays coincide modulo $\ell$ exactly when $\ell\mid f_{2n}d$. The signed coordinate pairs agree modulo $\ell$ if and only if $\ell\mid f_n\gcd(5,d)$. Indeed, a common divisor of the linear factors $2p+q,p-2q$ in $x-y$ divides $5p$ and $5q$, so their gcd is $1$ or $5$. Both factors vanish modulo $5$ precisely when $p\equiv2q\pmod5$, equivalently $5\mid d$ by $(2p+q)^2=4d+5q^2$.
+
+<a id="mirror-arc-qomega-six-block-records"></a>
+
+**How many final register readings do 64 six-block paths produce?** `MODEL / ARGUED` Use the observer register of the [two-block order experiment](#mirror-arc-qomega-native-cut-order-bracket). Apply $F(p,q)=(q,p+q)$ after each block. The final update is common and invertible. On projective coordinates, blocks $A,B$ together with the update act by $FJ,F$, respectively. Since $JFJ^{-1}=-F^{-1}$, each word of length $n\ge1$ acts projectively by $F^kJ^e$. Write $a_i=1$ for $A$ and $a_i=0$ for $B$. Let $s_j=\sum_{i>j}a_i\bmod2$ for $0\le j\le n$ be the suffix parities. Then $e=s_0$ and $s_n=0$. Moving the quarter turns through the successive updates gives $k=n-2m$ where $m=s_1+\cdots+s_{n-1}$. Since $a_i=s_{i-1}\mathbin{\mathrm{xor}}s_i$, each pair $(m,e)$ represents exactly $\binom{n-1}{m}$ words.
+
+All $2n$ endpoint rays are distinct for every nonzero rational input ray. For the same $e$, equality at different exponents would give a rational eigenline of a nonzero power of $F$. Its eigenvalues have distinct absolute values, and both eigenlines have irrational slopes. For different $e$, the exponents differ by an even integer. Equality would require a real eigenline of $F^{2j}J$, whose square equals $-I$.
+
+At $n=6$ all 64 paths have 48 native edges and signed transport $H^6$. The register has 12 rational projective endpoints. A signed representative can acquire a word-dependent overall sign. For each parity the six projective multiplicities are $1,5,10,10,5,1$. Restricting to three $A$ blocks leaves 20 paths with the same nine right turns. Now $s_0=1,s_6=0$, and the suffix string has two runs of ones and two runs of zeros. For $m=1,2,3,4$, splitting the $m+1$ ones and $6-m$ zeros into two nonempty runs each gives $m(5-m)$ choices. The four multiplicities are $4,6,6,4$. Under the uniform prior on these 20 paths, a single final reading gives optimal success $4/20$ for guessing the entire word. The 64 paths here are six-letter words. A correspondence with the bilateral gates of §38.18 would require an explicit encoding.
+
+<a id="mirror-arc-qomega-six-native-reading-cost"></a>
+
+**How many join updates recover the order of six blocks from a single endpoint?** `MODEL / ARGUED / CERT` In the [six-block register](#mirror-arc-qomega-six-block-records), apply $F$ a positive integer number $c_j$ of times at join $j$, for $j=1,\dots,5$. Use the same schedule for every candidate path and read the register immediately after the last block. Put $C=\sum_jc_j$ and $M=\sum_jc_js_j$, where $s_j$ is the parity of the number of $A$ blocks after join $j$. The endpoint ray is $F^{C-2M}J^{s_0}[v]$. On a nonzero rational input, two endpoint rays agree exactly when $(M,s_0)$ agrees. The five suffix bits vary independently, so recovery of all 64 words requires 32 distinct subset sums at either parity. Those integer sums lie between $0$ and $C$, forcing at least 31 updates. The schedule $(1,2,4,8,16)$ attains 31.
+
+If exactly three blocks are $A$, all native readings give 48 edges, signed transport $H^6$, and nine right turns. The minimum cost to distinguish all 20 routes falls to 26 updates. For example, $(1,2,4,12,7)$ gives the 20 distinct scores $2,4,5,6,7,8,10,12,13,14,15,16,17,18,19,20,22,23,24,25$. For a finite check of the lower bound, subtract one from each positive weight. Cost at most 25 corresponds to five nonnegative integers summing to at most 20, giving $\binom{25}{5}=53130$ schedules. List the 20 words with three $A$ blocks in lexicographic order and compute the scores from their suffix parities. Each schedule in the bounded search has a repeated score. The Lean kernel checked the exhaustion, its relation to the twenty scores, and the witness of cost 26. This cost counts updates to the observer register. [Score list and kernel replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396754336)
+
+<a id="mirror-arc-qomega-six-finite-resolution"></a>
+
+**Can a finite register still distinguish the same paths?** `MODEL / ARGUED / CERT` Use the [six-block update schedules](#mirror-arc-qomega-six-native-reading-cost) and read a primitive integer endpoint projectively modulo $m$, up to multiplication by a unit. Two endpoint readings agree exactly when $m$ divides their determinant. Indeed, complete the first vector to an integral unimodular basis. The second coordinate of the other vector in this basis is the determinant. If this coordinate vanishes modulo $m$, primitivity makes the first coordinate invertible.
+
+For preparation $v=(p,q)$ put $d=p^2+pq-q^2$. Two words of matching $A$-count parity and seam scores $M,M'$ have determinant of magnitude $|d|f_{2|M-M'|}$, with $f_k$ the Fibonacci numbers. This follows from $\det(v,F^kv)=d f_k$ and $\det F=-1$. On $Jv$ the defect changes only in sign. Put $u=m/\gcd(m,d)$. If $u=1$, all scores of that parity coincide. Otherwise let $z(u)$ be the smallest positive index with $u\mid f_z$. Since $F^k=f_kF+f_{k-1}I$, the zero residues occur precisely when $F^k$ is scalar modulo $u$. These indices are the multiples of $z(u)$. The reading therefore retains the score modulo $z(u)/\gcd(2,z(u))$.
+
+| Candidate paths | Updates | Smallest integer modulus | Smallest prime |
+| --- | ---: | ---: | ---: |
+| 20 with nine right turns | 26 | 25, seed $(3,1)$ | 53, same seed |
+| All 64 | 31 | 50, seed $(0,1)$ | 67, every primitive seed |
+
+For the 20 paths, every modulus below 25 has score period below 20. Modulo 25 the scores of $(1,2,4,12,7)$ are all distinct. Among primes below 53 only 43 has a score period of at least 20. Its period is 22, and enumerating five weights in that cyclic group forces two scores to coincide. Modulo 53 the period is 27. For all 64 paths each parity needs 32 scores, beyond the period of every modulus below 50. Modulo 50 the seed $(0,1)$ and weights $1,2,4,8,16$ give 64 different endpoints. The projective line of a prime below 67 has at most 62 points. Modulo 67 the score period is 34 and $(F^{2j}J)^2=-I$. Since $-1$ is a nonsquare there, the two parities have disjoint rays. These minima concern one final projective reading with a chosen preparation. [Periods, enumeration and witnesses](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396970189)
+
+<a id="mirror-arc-qomega-six-prime-preparation-cost"></a>
+
+**How much does changing the incident direction cost when identifying the same paths?** `MODEL / ARGUED` Take the $N=20$ nine-turn paths of the [finite-modulus experiment](#mirror-arc-qomega-six-finite-resolution), with equal path probabilities and the same five join weights $(1,2,4,12,7)$. For a fixed primitive preparation $v=(p,q)$, let $b_m(v)$ count the different projective endpoints modulo $m$. Each distinct reading permits one correct guess among its words, giving optimal error $1-b_m(v)/N$. Take $v_*=(0,1)$ as reference and set $b_1=1$. For a prime $\ell$ and $h=v_\ell(|p^2+pq-q^2|)$, every $j\ge1$ satisfies
+
+$$
+b_{\ell^j}(v)=b_{\ell^{\max(0,j-h)}}(v_*).
+$$
+
+This follows from the pairwise collision criterion. All determinants for these words of the same parity carry the same defect factor. For $j\le h$ the words fall in a single class. Above those $h$ levels the entire partition reproduces the successive reference partitions.
+
+Choose the modulus independently with weight $\Lambda(m)e^{-m/X}$, where $\Lambda$ is the von Mangoldt function. The prime number theorem and partial summation give total weight asymptotic to $X$. The nonzero integer determinant of two different rational rays has finitely many divisors, so only finitely many moduli contribute to the error numerator. The optimal error $P_v(X)$ in this sampling protocol therefore satisfies
+
+$$
+\lim_{X\to\infty}XP_v(X)=K(v)
+=\frac1N\sum_\ell\log\ell\sum_{j\ge1}\bigl(N-b_{\ell^j}(v)\bigr)
+=K(v_*)+\frac{N-1}{N}\log|p^2+pq-q^2|.
+$$
+
+The last equality counts $h$ additional full-collision levels at each prime, each contributing $N-1$. For example, $K(0,1)\simeq47.84723987$ and $K(3,1)\simeq50.12524038$ differ by exactly $(19/20)\log11$. All unit-defect preparations minimize the error at each modulus and hence under every nonnegative weighting of the moduli. The logarithmic term measures a loss of route information due to the incident frame. [Counts and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397086134)
+
+<a id="mirror-arc-qomega-six-octant-cut"></a>
+
+**Which bits survive when the observer splits a six-block path in half?** `MODEL / ARGUED` In the [six-block register](#mirror-arc-qomega-six-finite-resolution), prepare $(0,1)$ and apply $1,2,4,8,16$ updates at successive seams. Write the six chronological choices as $(x_1x_2x_3,y_1y_2y_3)$ and read the projective endpoint modulo seven. The recorded address is exactly
+
+$$
+(x_1,\ x_2,\ x_3\mathbin\oplus y_1\mathbin\oplus y_2\mathbin\oplus y_3).
+$$
+
+In binary order the eight labels correspond to slopes $\infty,0,2,3,6,1,5,4$. Indeed $F^8=-I\bmod7$, so the last two seams are scalar in the projective reading. The parity of the last three blocks decides whether to apply one extra quarter-turn. Evaluating the eight prefixes gives the listed slopes.
+
+With a known prefix the eight suffixes split into two parity classes of four. With a known suffix the eight prefixes give distinct readings. Prepare an equal superposition of the eight alternatives, copy the terminal label into orthogonal records, and discard the records. Each class of size $k$ contributes one eigenvalue $k/8$. In the first cut the purity is $1/2$ and the best guessing probability is $1/4$. In the second they are $1/8$ and one. Both experiments use the same native loops and the same terminal instrument. Assigning the six chronological bits to two octant labels is a coding choice, and the readout depends on the stated seam operations. [Reproducible finite certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397220615)
+
+<a id="mirror-arc-qomega-six-prime-smoothing-crossings"></a>
+
+**In which direction does linear normalization bias the prime-weighted observation?** `MODEL / ARGUED` Take the twenty paths of the [nine-turn experiment](#mirror-arc-qomega-six-prime-preparation-cost) with seed $(3,1)$. Give modulus $m$ weight $\Lambda(m)g(m/X)$, with $g(t)=t^4e^{-t}/24$. Write $b_m$ for the number of distinguishable classes and set
+
+$$
+ A(X)=\sum_m(1-b_m/20)\Lambda(m)g(m/X),\qquad Z(X)=\sum_m\Lambda(m)g(m/X).
+$$
+
+Distinct rational rays can collide at only finitely many moduli, so the numerator is a finite sum. The exact error probability is $A/Z$. Replacing the normalizer with its prime-number-theorem main term gives $A/X$. At $X=70,80,90$ the exact probability minus the linear estimate is approximately $+5.87\cdot10^{-9},-2.98\cdot10^{-9},+8.50\cdot10^{-10}$, respectively. Interval arithmetic sums the prime powers and bounds the omitted terms by a positive geometric tail. All three intervals exclude zero, so the bias changes sign at least once in each of $(70,80)$ and $(80,90)$.
+
+The geometry determines which moduli can confuse two paths. The arithmetic assigns the weights. The Mellin inversion factor for $Z(X)$ is $-\Gamma(s+4)\zeta'(s)/(24\zeta(s))$. The book's frozen classical RH locates the poles corresponding to nontrivial zeros on $\operatorname{Re}s=1/2$. The interval computation determines the signs at these three finite scales. [Exact replay and tail bound](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397309042)
+
+<a id="mirror-arc-qomega-bilateral-hopf-cuts"></a>
+
+**What does it matter which octant label the observer already knows?** `MODEL / ARGUED` Prepare the projective quaternion $q=[1:2:3:4]$ in the bilateral gates of *Quantum Geometry* §38.18. Each label selects one of the eight rotors $u_\sigma=(1+\sigma_1 i+\sigma_2 j+\sigma_3 k)/2$. Read the oriented Hopf vector $g n\bar g/\|g\|^2$ of $g=u_\sigma q\bar u_\tau$ along the same unit pole $n$. At $n=i$, holding the left label fixed partitions the eight right labels into four pairs. Holding the right label fixed gives eight different outputs. Prepare the eight candidates with equal amplitudes, copy distinct outputs to orthogonal environment records, and discard the records. Each class of size $k$ leaves a square block with every entry $1/8$, whose sole nonzero eigenvalue is $k/8$. The two cuts therefore give purities $1/4$ and $1/8$. Eight of the 56 ordered off-diagonal entries survive the first cut and none survive the second. Mixing the recording channel with the identity at strength $\eta$ gives linear entropies $\tfrac34\eta(2-\eta)$ and $\tfrac78\eta(2-\eta)$, respectively.
+
+Two addresses $g,h$ give the same reading precisely when $\bar h g$ commutes with $n$. All 64 output rotors are projectively distinct at this preparation. Each pair thus contributes one exceptional pole line $\mathbb R\,\operatorname{Im}(\bar h g)$. Reducing integer coordinates for all 2016 pairs gives 367 lines. On 272 of them the instrument distinguishes 60 outputs, on 88 it distinguishes 56, and on seven it distinguishes 32. Along $(1,1,0)$ every row and every column resolves its own eight addresses, yet eight pairs remain ambiguous when both labels are hidden. Along $(1,2,0)$ all 64 addresses are distinguishable in one reading. Their minimum squared chord distance on the unit sphere is $2/375$. Coupling such records to proper time or gravity requires a separate dynamical law. [Exact replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397249297)
+
 ## Calibration against the Riemann zeros
 
 The [frozen Riemann hypothesis](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) places each nontrivial zero on the critical line. The closed-arc measurement below specifies how those zeros enter the filter.
