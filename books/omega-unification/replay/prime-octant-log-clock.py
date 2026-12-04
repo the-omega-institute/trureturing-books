@@ -3696,6 +3696,36 @@ def verify_purity_gates():
                 return diagonal + (1-eta)**2*(1-diagonal)
             assert purity(probabilities)-purity(attempts) == eta*(2-eta)/30
 
+        def verify_clock_parity():
+            mul, conj = multiply, conjugate
+            signs = tuple(product((-1,1),repeat=3))
+            def parity(x):
+                return x[0]*x[1]*x[2]
+            classes = {p:{x for x in signs if parity(x)==p} for p in (-1,1)}
+            rotations = [tuple(F(c,2) for c in (1,*s)) for s in signs]
+            for x in signs:
+                images = {mul(mul(q,(0,*x)),conj(q))[1:] for q in rotations}
+                assert images == classes[parity(x)]
+            passed = 0
+            for e,f in product(signs,repeat=2):
+                raw = mul((1,*e),conj((1,*f)))
+                integral = all(c%4==0 for c in raw)
+                assert integral==(parity(e)==parity(f))
+                passed += integral
+            assert passed==32
+            probs = [F(25,136)]*4+[F(9,136)]*4
+            assert sum(probs)==1 and sum(probs[:4])-F(1,2)==F(4,17)
+            assert sum(p*p for p in probs)==F(353,2312)
+            for eta in (F(0),F(1,3),F(1)):
+                diagonal=(4-3*eta)/17
+                mixing=-(1-eta)/17
+                assert diagonal**2+mixing**2==((4-3*eta)**2+(1-eta)**2)/289
+                assert diagonal+3*eta/17==F(4,17)
+            print('orbit sizes', [len(c) for c in classes.values()], 'passing pairs',passed,'fast share',sum(probs[:4]),'dephased purity',sum(p*p for p in probs))
+
+
+        verify_clock_parity()
+
         masks = [image(q) for q in rotors]
         assert sorted(Counter(masks).values()) == [2]*4
         tally = Counter()
@@ -3726,6 +3756,60 @@ def verify_purity_gates():
             print(label, count)
         print('changed masks: total variation', tv, 'pure overlap', overlap)
     verify()
+
+
+def verify_two_cuts():
+    from fractions import Fraction as F
+    def rotate(p):
+        x,y,z=p
+        return x,-z,y
+
+
+    def fidelity(p,q):
+        return (1+sum(x*y for x,y in zip(p,q)))/2
+
+
+    def verify():
+        first = tuple(F(a,49) for a in (31,12,36))
+        second = tuple(F(a,49) for a in (41,12,24))
+        assert fidelity(first,first)==fidelity(second,second)==1
+        x,y=first,second
+        for times in range(1,5):
+            x=rotate(x)
+            y=rotate(rotate(y))
+            reads = fidelity(first,x),fidelity(second,y)
+            if times == 1:
+                assert reads == (F(1681,2401),)*2
+            if times == 2:
+                assert reads == (F(961,2401),1)
+            print(times, *reads)
+
+
+    verify()
+
+
+def verify_prime_cut():
+    from flint import acb
+
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        def mark(g):
+            return (2*g*(g*g-1)/(1+g*g)**2)**2
+        def score(H):
+            plus=arb(3)/4-H/2
+            one=(5*plus+9*(1-plus))/16
+            return 1440*one/2401
+        flat=acb.integral(lambda g,analytic:mark(g),1,G).real/(G-1)
+        for X in (4096,65536):
+            mass,value=arb(0),arb(0)
+            for n,w in prime_power_atoms(X,floor_certified(X*G)):
+                mass+=n*w
+                value+=n*w*mark(arb(n)/X)
+            mean=value/mass
+            gap=score(mean)-score(flat)
+            assert (gap-180*(mean-flat)/2401).contains(0) and gap<0
+            print('return test',X,'one-cycle gap 0','two-cycle orthogonal',score(mean).str(15),
+                  'reference',score(flat).str(15),'gap',gap.str(15))
 
 
 def verify_prime_port():
@@ -4150,6 +4234,8 @@ def verify_split_rotors():
     verify_corrected_prime()
     verify_purity_gates()
     verify_prime_port()
+    verify_two_cuts()
+    verify_prime_cut()
     certify_acceptance_kernel()
 
 

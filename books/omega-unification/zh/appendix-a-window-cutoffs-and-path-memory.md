@@ -275,7 +275,7 @@ $$
 
 ### 登记高度箱的四次功率 {#ou-registered-height-four-shutters}
 
-绝对高度登记使两组功率读数能区分上升与下降权重。两对交点中点之差还能消去共同的失谐偏置。 [测量条件与误差界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-height-four-shutters-details) 若只问零点是否恰在右端，以及在那里有多少重，可以把[同频的右闭与开带相干相减](appendix-g-fixed-clock-shutters.md#ou-coherent-landau-endpoint-multiplicity)，再用六项功率恢复端点重数。
+绝对高度登记使两组功率读数能区分上升与下降权重。两对交点中点之差还能消去共同的失谐偏置。 [测量条件与误差界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-height-four-shutters-details) 若只问零点是否恰在右端，以及在那里有多少重，可以把[同频的右闭与开带相干相减](appendix-g-fixed-clock-shutters.md#ou-coherent-landau-endpoint-multiplicity)，若取经典 RH，采用上升锥窗并分别制备以上段右端为共同上端的右闭带与开带，在截断配准、端点相位已知且参考场、功率误差、载波失配都满足所引计算的条件时，六项功率便可恢复端点重数。
 
 ## 正高度 Li 权的双轴读数 {#ou-app-li-two-axis}
 
