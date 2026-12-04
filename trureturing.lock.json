@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "72bc770942d201874b2173c6311f5477fcf8e1fc",
-  "pinned_at": "2026-12-04T07:16:47Z",
+  "commit": "89f4968e847ce66ac9cf71ce82223319b938491c",
+  "pinned_at": "2026-12-04T08:22:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15492,6 +15492,19 @@
       "statement_id": "sha256:02140319d81bda03e6a5fbb50762886cbf6530f1c8a520edac47df04d35ee4be",
       "line": 582,
       "signature": "theorem three_clock_uniform_stability : ∃ C : ℝ, 0 < C ∧ ∀ (p q : Fin 64 → ℝ) (x y η : ℝ), (∑ i, p i) = 1 → |x| ≤ offsetBound → |y| ≤ offsetBound → (∀ i, |mean p x (threeClockCommand i) - mean q y (threeClockCommand i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity.derivative_neg": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeChordMonotonicity",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeChordMonotonicity.derivative_neg",
+      "kind": "theorem",
+      "statement_id": "sha256:6a1613a624111127291cea70d51d61b5b0bcd31802267b4557d87e92be283ebf",
+      "line": 145,
+      "signature": "public theorem derivative_neg {a b d t x : ℝ} (ha : 0 < a) (hab : a < b) (hd : 0 < d) (ht : 0 < t) (hlo : log 2 < a*t) (hhi : b*(t+d) < log 3) (hxa : sinh (a*t-log 2) < x) (hxb : x < sinh (b*t-log 2)) : let read",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
