@@ -758,6 +758,20 @@ $$
 
 当 $p=2,q=3,T=284$ 时，对 128 个正纵标的包围区间计算给出 $G_{13}\in(0.00779,0.00780)$，而 $G_{12}G_{23}\in(0.01427,0.01428)$。两种观测使用相同的素数与零点表，拼接时是否保留同一行和同一相位符号决定了可观测差。
 
+## 用空窗标定紧致提升的相位 {#ou-compact-lift-empty-window-calculation}
+
+`MODEL / ARGUED` 空窗也能校准紧致提升的背景。沿用第三章的 $L$，在固定霍普夫标架中把 $v_3i+v_1j+v_2k$ 编成单位向量 $y=(v_3,v_1+iv_2)$，以第一坐标线为记忆窗。若能给第二坐标施加已标定相位 $\alpha$，提升范数平方为 $N_\alpha(y)=1+\operatorname{Re}(e^{i\alpha}z)$，其中 $z=\bar y_1y_2$。一次倾转及其后再转四分之一圈方位的端点分别为 $(4i+3j)/5$、$(4i+3k)/5$。二者的记忆份额同为 $16/25$，在 $\alpha=-\pi/4$ 的读数 $\sqrt2(N_\alpha-1)$ 也同为 $12/25$。 [紧致提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
+
+取 $\delta=1/20$，将四份 $[-1/80,1/80]$ 上的均匀概率密度卷积，再除以卷积在零处的值，得半宽为 $\delta$ 的偶窗 $g$，其余弦变换为 $H(\gamma)=(3\delta/4)\operatorname{sinc}^4(\delta\gamma/4)$，这里 $\operatorname{sinc}(x)=\sin(x)/x$。由经典 RH，零点写为 $1/2+i\gamma$。在每个纵标将相位 $-\pi/2\pm t\gamma$ 的两次范数平方取平均后减去 $1$，以 $H(\gamma)$ 加权，对正负纵标按解析重数求和，得 $Q_t=(\operatorname{Im}z)\sum_\gamma H(\gamma)\cos(t\gamma)$。 [@thm-ou-ch03-imported-rh]
+
+对 $t>\delta$，显式公式给出 $Q_t=(\operatorname{Im}z)(B_t-A_t)$。这里 $A_t=\sum_{n\ge2}\Lambda(n)g(\log n-t)/\sqrt n$，而 $B_t$ 是极点与 Gamma 背景，即在正半轴上将 $2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$ 对 $g(u-t)\,\mathrm du$ 积分。参照窗 $v=\log6$ 没有素数幂且 $B_v>0$，故 $(B_t/B_v)Q_v-Q_t=A_t\operatorname{Im}z$。 [紧支撑二阶连续可微测试的显式公式](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) · [归一化](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+在 $t=\log4$，窗只采到 $2^2$，后一个端点的完整读数比前一个大 $6\log(2)/25$。由 $H(\gamma)\le192\delta^{-3}|\gamma|^{-4}$ 与双侧 Li 和 $\sum_\gamma(\gamma^2+1/4)^{-1}=2+\gamma_{\rm E}-\log(4\pi)<1/20$，两窗共用截高 $|\gamma|\le2500$ 时，乘在 $\operatorname{Im}z$ 上的系数偏差小于 $1/40$，端点差仍大于 $37/250$。在 $t=\log10$，完整读数相同，同一截高的绝对差小于 $9/500$。这里的误差来自遗漏谱项，平衡系数使用完整背景。 [完整 Li 和](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum) · [Li 和上界](https://github.com/the-omega-institute/trureturing/blob/97be6150ea27d5693f8c9d93a1d5976565afedad/D5/S3/Weil/Mertens/IntegratedExplicit/RobinActualWeightedBound.lean#L277) · [平衡推导与尾界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290684048)
+
+相位 $0,-\pi/2$ 已足以恢复 $z$。所有对角相位的范数仍只给出 $z$，而记忆份额 $p=|y_1|^2$ 满足 $p(1-p)=|z|^2$。单位射线上的同读由 $[y_1,y_2]\mapsto[\bar y_2,\bar y_1]$ 给出。例如 $(4/5,3i/5)$ 与 $(3/5,4i/5)$ 同读，份额分别为 $16/25$、$9/25$。若可先作已标定的 Hadamard 混合 $(y_1,y_2)\mapsto(y_1+y_2,y_1-y_2)/\sqrt2$，范数平方变成 $1/2+p$，这两态分别给出 $57/50$、$43/50$。
+
+把算例用于自守提升时，须核定所选窗口的 Petersson Gram 矩阵，并实现相干制备、相位驱动与混合。这里的 Hermitian Gram 矩阵决定提升范数。对另一个问题，固定实参照下的 Gram 秩即使在同一旋子轨道内也可改变，同秩的指针也可分属不同轨道。 [两种方向的精确反例](appendix-g-waist-spin-calibration.md#ou-waist-real-gram-rotor-orbits)
+
 ## 互补可见度与有限高度素数幂响应
 
 <a id="mirror-arc-prime-square-one-two-turn-holonomy"></a>
