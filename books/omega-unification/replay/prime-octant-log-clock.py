@@ -3241,6 +3241,36 @@ def verify_commuting_clock_ports():
         print('native positive window zero',index,'response',response.str(14),'lower',lower.str(14))
 
 
+def verify_centered_clock_residues(aperture, zmean, vmean):
+    """Certify residues of the same centered means used by the decision test."""
+    from flint import acb
+    width = aperture-1
+    log_end = aperture.log()
+    def integrate(root):
+        def component(t, real_axis):
+            g=t.exp()
+            coordinate=2*g/(1+g*g) if real_axis else (g*g-1)/(1+g*g)
+            return (root*t).exp()*(coordinate-(zmean if real_axis else vmean))
+        return tuple(acb.integral(lambda t, analytic: component(t,axis),0,log_end)
+                     for axis in (True,False))
+
+    assert all(value.contains(0) for value in integrate(acb(1)))
+    squared_norm=arb(0)
+    last_ordinate=arb(0)
+    for index,root in enumerate(acb.zeta_zeros(1,16),1):
+        assert root.imag > last_ordinate
+        last_ordinate=root.imag
+        kz,kv=integrate(root)
+        squared_norm += 2*(abs(kz)**2+abs(kv)**2)
+        if index==1:
+            determinant=kz.real*kv.imag-kz.imag*kv.real
+            assert abs(determinant)>arb('0.00000313678')
+            print('first centered clock response determinant',determinant.str(14))
+    lower=squared_norm.sqrt()/(2*width)
+    assert lower>arb('0.0637483')
+    print('32 centered zero modes, limsup of sqrt(X) times trace distance exceeds',lower.lower().str(14))
+
+
 def verify_clock_sheets():
     """Compare two rational clocks on the same labelled eight-slot cell."""
     from fractions import Fraction
@@ -3288,6 +3318,7 @@ def verify_clock_sheets():
     from math import prod
     certify_stability()
     verify_commuting_clock_ports()
+    verify_centered_clock_residues(G,zbar,vbar)
     turn = 2*(width/(G+1)).atan()
     z2bar = (turn+1-2*G/(1+G*G))/width
     vzbar = (((1+G*G)/2).log()+2/(1+G*G)-1)/width
@@ -3345,6 +3376,13 @@ def verify_clock_sheets():
         rho = arc_density(vsum/mass,zsum/mass,z2sum/mass,vzsum/mass)
         actual = frobenius(rho-limit)
         bound = 2*turn*E/mass
+        delta_z,delta_v=zsum/mass-zbar,vsum/mass-vbar
+        distance=(delta_z**2+delta_v**2).sqrt()/2
+        native_success=arb(1)/2+max(abs(delta_z),abs(delta_v))/4
+        assert 0 < distance < turn*E/mass and native_success < (1+distance)/2
+        print('source discrimination',x,'trace distance',distance.str(13),
+              'explicit RH upper',(turn*E/mass).str(13),'single native success',native_success.str(13),
+              'one-bit calibrated success',((1+distance)/2).str(14))
         rank_floor = 18*(width/(5*(1+G*G)))**6 * prod(y/mass for y in groups)
         assert rho.det() > rank_floor > 0 and actual < bound
         print('prime density',x,'determinant',rho.det().str(12),'three-interval lower',rank_floor.str(12),
