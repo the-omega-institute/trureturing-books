@@ -143,6 +143,7 @@
     - [八分球门地址、球面面积与兰道边界](appendix-g-octant-gate-area.md)
       - [原胞喉道的截面测量与贝里相位](appendix-g-prototile-throat-readouts.md)
         - [有限李系数估计与相位访问](appendix-g-finite-li-phase-access.md)
+        - [固定指令环的相位制备](appendix-g-fixed-loop-phase-production.md)
         - [双侧原胞寄存器的观测设置](appendix-g-prototile-observer-readouts.md)
     - [由原生横向探针恢复轴向预算](appendix-a-native-calibration-inversion.md)
   - [G.9 实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md)
