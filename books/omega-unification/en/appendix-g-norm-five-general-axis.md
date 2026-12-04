@@ -124,6 +124,106 @@ The data are $x_0=5^nx$ and $x_i=5^{n-i}B_{i-1}\cdots B_0x$ for $1\le i\le n$, w
 
 The largest of the first $n$ non-five primes is $O(n\log(n+2))$. Each rule stores one fixed letter and two tags of $O(\log(n+2))$ bits, giving $O(n\log(n+2))$ bits for the complete rule list. The initial radial scale $p_0 5^n$ has $O(n)$ bits. This uses a growing list of distinct primes to shorten rule storage; the [four-prime compiler](appendix-a-arc-body-transport.md#ou-short-waist-native-replay) keeps fixed guard primes and handles general divisors. The macros compute the prescribed normalized operator; the linked proof gives its native half-step realization. The physical clock additionally requires its [acute guards and durations](appendix-a-arc-body-transport.md#ou-body-acute-dense-extension), and zero sampling requires the [specified probability laws](#ou-general-axis-guard-and-landau).
 
+### A fixed six-rule bilateral program {#ou-norm-five-fixed-bilateral}
+
+`MODEL` Can the [finite ordered macros](#ou-norm-five-ordered-macros) be replaced by one fixed list that reads every finite word? As in the [binary fixed bilateral program](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran), use a bilateral $\Omega$-FRACTRAN extension on integer quaternions: a rule fires only when its denominator divides every coordinate of its numerator, and execution restarts at the beginning of the list after each firing. Let $N(q)=q\bar q$ and order the alphabet as
+
+$$
+\mathcal B=(1+2i,1-2i,1+2j,1-2j,1+2k,1-2k).
+$$
+
+The following fixed markers $X_b$, in coordinates $(s,x,y,z)$, all have norm seven. The last two columns describe their matrices modulo seven, with $L_t=\operatorname{span}(1,t)$ and $L_\infty=\operatorname{span}(0,1)$.
+
+| $b$ | $X_b$ | $\ker X_b$ | $\operatorname{im}X_b$ |
+| :--- | :--- | :--- | :--- |
+| $1+2i$ | $(2,-1,-1,-1)$ | $L_2$ | $L_0$ |
+| $1-2i$ | $(1,2,-1,1)$ | $L_3$ | $L_0$ |
+| $1+2j$ | $(2,-1,-1,1)$ | $L_4$ | $L_1$ |
+| $1-2j$ | $(1,2,1,1)$ | $L_5$ | $L_1$ |
+| $1+2k$ | $(1,1,2,-1)$ | $L_6$ | $L_0$ |
+| $1-2k$ | $(1,-1,2,-1)$ | $L_\infty$ | $L_1$ |
+
+Use exactly six rules, in this order:
+
+$$
+F_b(Q)=\frac{bQ\bar X_b}{7}.
+$$
+
+For an arbitrary word $b_0\cdots b_{n-1}$, including the empty word and adjacent conjugates, choose an integer seed $x$ with $7\nmid N(x)$ and set
+
+$$
+\begin{aligned}
+P_0&=1,&P_{k+1}&=b_kP_k,\\
+S_n&=1,&S_k&=\bar b_k S_{k+1}X_{b_k},\\
+Q_0&=xS_0,&Q_k&=P_kx\bar P_kS_k.
+\end{aligned}
+$$
+
+`ARGUED` The program executes exactly the prescribed $n$ letters and then halts, with
+
+$$
+Q_n=P_nx\bar P_n,\qquad \frac{Q_n}{5^n}=R_{P_n}x.
+$$
+
+Here is the full divisibility argument. Over $\mathbb F_7$, put
+
+$$
+i=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+j=\begin{pmatrix}2&3\\3&-2\end{pmatrix},\qquad k=ij.
+$$
+
+They satisfy the quaternion relations and give
+
+$$
+s+xi+yj+zk\longmapsto
+\begin{pmatrix}s+2y+3z&x+3y-2z\\-x+3y-2z&s-2y-3z\end{pmatrix}.
+$$
+
+This is an algebra isomorphism: for matrix entries $a,b,c,d$, recover $s=(a+d)/2$, $x=(b-c)/2$, then $u=(a-d)/2$, $v=(b+c)/2$ give $y=(2u+3v)/13$, $z=(3u-2v)/13$. Both denominators are units modulo seven. The determinant is $s^2+x^2+y^2+z^2$, and conjugation is the adjugate. Substitution gives the marker table. Each marker is nonzero of rank one, and $\operatorname{im}(\bar X_b)=\ker X_b$ by $X_b\bar X_b=7$.
+
+Backward induction shows that, for $k<n$, $S_k$ is nonzero of rank one with kernel $\ker X_{b_k}$. At the last letter this follows from invertibility of $\bar b_{n-1}$, whose determinant is five. At an earlier letter, $\operatorname{im}X_{b_k}$ is $L_0$ or $L_1$, so it intersects $\ker S_{k+1}$ only at zero. Thus $S_{k+1}X_{b_k}$ is nonzero of rank one with the same kernel as its rightmost factor; invertible left multiplication by $\bar b_k$ preserves that kernel. Since $P_k,x,\bar P_k$ are all invertible modulo seven, $Q_k$ has that same kernel. The guard for $b$ is equivalent to $Q_k\bar X_b=0$, because $b$ is invertible. This holds exactly when $\ker Q_k=\operatorname{im}\bar X_b=\ker X_b$, so exactly $b_k$ is enabled.
+
+Over the integers, the enabled step cancels exactly:
+
+$$
+\begin{aligned}
+F_{b_k}(Q_k)
+&=\frac{b_kP_kx\bar P_k\bar b_kS_{k+1}X_{b_k}\bar X_{b_k}}7\\
+&=P_{k+1}x\bar P_{k+1}S_{k+1}=Q_{k+1}.
+\end{aligned}
+$$
+
+At $k=n$, $Q_n$ is invertible modulo seven, so it cannot annihilate any nonzero $\bar X_b$; all rules fail. This also proves the empty-word case, where $Q_0=x$. The rule denominators really are seven: the numerator on $1$ has norm $N(b\bar X_b)=35$, so its coordinates cannot all be divisible by seven. The factor $5^n$ appears in the terminal readout.
+
+The exact norms and storage bound are
+
+$$
+N(Q_k)=25^k35^{n-k}N(x),\qquad 0\le k\le n.
+$$
+
+For fixed admissible $x$, the four signed input coordinates therefore require $\Theta(n)$ bits as $n$ grows, while the six-rule list stays fixed. The encoding of words is injective for that seed: identical inputs would have the same unique full transcript and halt time, hence the same word, even when their normalized outputs coincide.
+
+**A global bound and the seed boundary.** From any nonzero integer state, every firing satisfies
+
+$$
+N(F_b(Q))=\frac57N(Q),\qquad
+v_7(N(F_b(Q)))=v_7(N(Q))-1.
+$$
+
+Thus every run halts within $v_7(N(Q))$ steps, regardless of rule choices, with equality on the encodings above. Zero is fixed by every rule. Primitivity modulo seven, meaning $Q\not\equiv0\pmod7$, is preserved by a firing because
+
+$$
+5Q=\bar b F_b(Q)X_b.
+$$
+
+At a primitive state, rank two enables no rule; rank one has a single kernel line, so the six distinct marker kernels enable at most one rule. The stronger initial condition $7\nmid N(x)$ ensures the prescribed transcript. For example, $x=-3i+j+2k$ has norm $14$; the one-letter input for $b_0=1+2i$ is $Q_0=-14+7i-7j+14k$, and all six guards are enabled.
+
+**The marker-prime restriction.** In a split rank-one construction with six distinct marker kernels and the same nonzero-suffix induction for all words, every marker image must avoid all six kernels. Indeed, if $\operatorname{im}X_a=\ker X_c$, the length-two ordering $a,c$ gives $S_0=\bar a\bar cX_cX_a=0$ modulo the marker prime. Consequently $\mathbb P^1(\mathbb F_p)$ needs at least seven lines: $p+1\ge7$. Among odd primes this excludes three and five, and seven attains the bound here. This is an optimum within this rank-one marker scheme.
+
+**From two observed columns to execution.** For known reduced depth $n\ge1$, retain exactly the registered directed $i,j$ columns and joint Euclidean noise model of the [two-column spacing section](#ou-general-axis-two-column-spacing). If $\epsilon_2<\Delta_2/2$, decode the unique reduced word, recover its chronological transcript, and then encode and execute it for any admissible seed. At equality a closest pair shares a midpoint report, obstructing universal transcript recovery: distinct words have distinct encoded inputs for a fixed seed, even if that seed happens to give equal normalized readings. With exact columns, their cross product supplies the third column; the [exact common denominator](#ou-norm-five-exact-denominator) $5^n$ determines reduced depth, and the [six-kernel factorization](#ou-general-axis-six-kernels) recovers letters chronologically from the right of $P_n=b_{n-1}\cdots b_0$. Unreduced words remain valid computational inputs, but their observed endpoints determine only their reduced words: for distinct choices of $b,c$, the two-letter transcripts $b,\bar b$ and $c,\bar c$ both give the identity rotation. The [fixed-setting zero sampler](#ou-general-axis-guard-and-landau) retains its own probability law and fixed-parameter RH argument.
+
+`CERT` Exact integer controls covered all $\sum_{r=0}^6 6^r=55\,987$ words of lengths zero through six, without removing conjugate neighbors, with seeds $1,i,j,k,1-i+2j$: $279\,935$ executed sequences. They checked unique dispatch at every nonterminal state, the displayed norms, exact output, and terminal failure of all six guards. A further $6\,560$ nonzero states in $[-4,4]^4$ checked the global halting bound and preservation of primitivity; the explicit inadmissible-seed boundary also passed. To reproduce the numerics directly, use integer quaternion multiplication $(s,u)(t,v)=(st-u\cdot v,sv+tu+u\times v)$, build $S_k$ backwards, and at each state test all six numerators coordinate by coordinate modulo seven before dividing. Check the norm formula at every prefix and compare the final state with $P_nx\bar P_n$. For the grid, repeatedly select the first enabled rule, checking $7N(Q')=5N(Q)$, the initial valuation bound, and primitivity whenever the input is nonzero modulo seven. Substitution into the displayed matrix map checks each table kernel and image. The preceding arguments establish the claims for every word and nonzero state in their stated domains.
+
 ### Exact spacing when both columns have error {#ou-general-axis-two-column-spacing}
 
 `MODEL` Fix known depth $n\ge1$ and the native labeled directed orthogonal unit axes $i,j$, with normal $k$. Write $R_Ax=Ax\bar A/5^n$ and observe the two columns $F(A)=(R_Ai,R_Aj)$. A report $Z\in\mathbb R^6$ satisfies one joint bound $\|Z-F(A)\|_2\le\epsilon_2$; both columns may be perturbed. The cross product of the exact columns supplies the third, so the pair determines $R_A$ and, by freeness, the word $A$.
