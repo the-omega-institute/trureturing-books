@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e256b01e7fed3a415777acf28c113c26e0d3971b",
-  "pinned_at": "2026-12-04T12:51:08Z",
+  "pinned_at": "2026-12-04T12:58:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1984,6 +1984,45 @@
       "statement_id": "sha256:1e0914e7873c15f4d965fb55c5950aa5b523b58565728e401a9ca41a05784146",
       "line": 205,
       "signature": "theorem mass_eq_reduce_pair (r : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.depth_remainder_expansion": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
+      "kind": "theorem",
+      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "line": 547,
+      "signature": "theorem depth_remainder_expansion (m : ℕ) : let R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "line": 489,
+      "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:db09dabb7300b07f3447c6e9fdea6ec9511aecde24113f9f4f2ed17615cd009c",
+      "line": 465,
+      "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
