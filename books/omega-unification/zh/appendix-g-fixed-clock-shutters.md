@@ -159,6 +159,38 @@ $$
 
 在这一漂移额度下，$[0,1]$ 内任意双指令设计都有一对可行报告，其逐坐标中点到两份报告的最大范数距离均小于 $3.1\times10^{-8}$。若两道指令都在 $[1/2,1]$，漂移额度取 $2.62\%$，对任何已标定的 $P>0$ 都存在完全相同的报告。在尺度 $\lambda=2$ 下，取常数路线增益使两条路线的增量相等，再取常数偏置使两条路线各自的一对均值以 $1/4$ 为中心。配上相同的参考均值即得到同一记录，而两路的角向溢出读数仍有差别。[双指令误差界与可复算推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324898444)
 
+## 两档无序相位共用带噪参考时的辨路阈值。 {#ou-reused-noisy-reference-thresholds}
+
+`MODEL` 取[实际弧体的直达与折行路线](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)，在二维截面内输运同一个单位切向量，以直路的末端方向为投影轴。两路的平方投影为 $1$ 与 $\cos^2 J$。若该读数的绝对误差小于 $\sin^2 J/2$，以两值的中点作比较，分别编码为 $q=0^\circ$ 与 $180^\circ$。以下误差是编码之后的圆周角误差。
+
+取两对临界线零点的正纵标 $g<h$，令 $L=2\pi/h$，把总质量 $k=(\sqrt3\tan32.5^\circ-1)/2$ 分给 $\pm g$，其余分给 $\pm h$，各对内平分。以概率 $1/3$ 保留抽到的 $\Gamma$ 为 $\Gamma'$，否则独立重抽。写 $X=\sin(L\Gamma/2)$、$Y=\sin(L\Gamma'/2)$，则高纵标的响应为零。允许与纵标对相关的 $|\beta_j|\le30^\circ$，载相为 $c_j=\arg\mathbb E[XYe^{i\beta_j}]$。以 $\mathbb E X^2$ 归一化后，$XY$ 的正质量及负质量的绝对值分别为 $(1+k)/3$、$k/3$。上下极值由 $\beta_j=\pm\operatorname{sgn}(XY)30^\circ$ 达到，故 $|c_j|\le32.5^\circ$，中间相位也可连续取到。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [载相的扇形界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320387184)
+
+两档有标签，额外要求 $|c_1+c_2|\le15^\circ$。第 $j$ 档的原始标记为 $(q+c_j+u_j,q-c_j)$，滑移满足 $|u_j|\le60^\circ$、$|u_1-u_2|\le80^\circ$。理想参考 $\delta_j$ 满足 $|\delta_1|\le22.5^\circ$、$|\delta_2-\delta_1|\le15^\circ$。允许每个标记偏移至多 $a$，每条参考偏移至多 $7.5^\circ$。从带噪标记减去本档的带噪参考 $R_j$，报告每档的无序相位对及同两条参考的有向差 $R_2-R_1$，都按一周取模。
+
+`ARGUED` 有向差相等迫使两档的跨路线参考偏移是同一个 $e$，两路分别拟合理想参考时，第一档参考之差至多 $2\cdot22.5^\circ$，两笔参考误差另给出至多 $2\cdot7.5^\circ$，故可取 $|e|\le60^\circ$ 的代表元。固定参考后，两路标记能同读，当且仅当每档可配对使所有圆周距离均至多 $2a$，等号由最短圆弧中点达到。记折路的载相与滑移为 $f_j,v_j$。去掉半转后，同序匹配的两个偏移是 $e-(c_j-f_j)$ 和 $e+(c_j-f_j)+u_j-v_j$，交叉匹配则是 $e+(c_j+f_j)+u_j$ 和 $e-(c_j+f_j)-v_j$。
+
+以下比较用度数。记 $D_j=c_j-f_j$、$S_j=c_j+f_j$，两者的绝对值均至多 $65$。设四个偏移的普通绝对值都大于 $120$。每档两项的和为 $2e+u_j-v_j$，绝对值至多 $240$，故两项异号。同序档的 $|e-D_j|>120$ 要求 $|e|>55$，且 $D_j$ 与 $e$ 异号、$|D_j|>60$。交叉档若第一项为正，则 $S_j>60-e$ 且 $S_j>60+e$；若第一项为负，相同推导给出 $-S_j>60+|e|$。故交叉档要求 $|e|<5$，排除了混合配对。两档同序会给出同号的 $D_1,D_2$，与 $|D_1+D_2|\le30$ 矛盾。两档交叉时，$|S_1+S_2|\le30$ 迫使 $S_1,S_2$ 异号，四个绝对值之和至多 $2(|S_1|+|S_2|)+|u_1-u_2|+|v_1-v_2|\le420$，又与总和大于 $480$ 矛盾。故至少一个偏移的绝对值至多 $120$，恢复半转后，这对标记的圆周距离至少为 $60^\circ$。
+
+分别拟合时，这个下界在两档都取载相零时达到。直路与折路的滑移分别恒为 $+60^\circ,-60^\circ$，理想参考恒为 $-22.5^\circ,+22.5^\circ$，再分别加参考误差 $-7.5^\circ,+7.5^\circ$。两档实际参考在直路均为 $-30^\circ$，在折路均为 $+30^\circ$。两路原始标记分别为 $(60^\circ,0^\circ)$ 与 $(120^\circ,180^\circ)$。直路两标记各加 $30^\circ$，折路各减 $30^\circ$，两档都报告 $\{60^\circ,120^\circ\}$，参考有向差为零。首次重合的逐标记误差是 $30^\circ$。
+
+两路共用理想参考时，同档参考差只来自各自至多 $7.5^\circ$ 的偏移，故 $|e|\le15^\circ$。再共用载相、滑移，同序配对的偏移就是 $e$。若两档都交叉，置 $w_j=2c_j+u_j$，每档小的绝对值为 $\bigl||w_j|-|e|\bigr|$。两 $w_j$ 同号时 $\min|w_j|\le |w_1+w_2|/2\le(30+120)/2=75$；异号时 $\min|w_j|\le |w_1-w_2|/2\le(130+80)/2=105$。取较小的 $|w_j|$ 所在档，其中一个偏移至多 $\max(105,15)=105$，半转后的距离至少为 $75^\circ$。两路均取 $(c_1,c_2)=(32.5^\circ,-32.5^\circ)$、$(u_1,u_2)=(40^\circ,-40^\circ)$，两档理想参考及参考误差均为零，两个交叉配对的每对距离都是 $75^\circ$。取圆弧中点，共用标定首次在 $a=37.5^\circ$ 时同读。
+
+若改在报告端各自加独立误差，给归一化标记半径 $a+7.5^\circ$、给有向差半径 $15^\circ$，则分别拟合的阈值成为 $27.5^\circ$。例如取直路与折路的载相分别为 $(-32.5^\circ,32.5^\circ)$ 和其负值，滑移为 $(-45^\circ,35^\circ)$ 和其负值，理想参考为 $(-22.5^\circ,-37.5^\circ)$ 和其负值。两档配对距离均为 $70^\circ$，有向差 $-15^\circ$ 与 $15^\circ$ 可独立调到零。若用原始参考误差实现同一个零差，顺序配对的两项距离为 $(85^\circ,55^\circ)$，交换配对的两项距离为 $(85^\circ,85^\circ)$。两种误差模型的差别来自参考在每档相位对和有向差中的重复使用。[两种误差模型的阈值推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320387184)
+
+## 素数标签丢失后怎样辨认纵标的符号？ {#ou-prime-anonymous-ordinate-sign-calculation}
+
+`MODEL` 在等时的一转与两转腰球路线上，两个指针各有一半的平方范数留在子午记忆中。读取归一化角向分量，将它们视为方位 $\alpha_1,\alpha_2$ 的两条平面直线。一次实验固定同一个带符号纵标 $\gamma$ 和未知的共同相位原点 $t$。对每个预定素数 $p$，在探针方位 $t+\gamma\log p+\theta_j$ 处测得三个无序平方重叠对 $\{A_j,B_j\}$，其中 $\theta_j=0,\pi/6,\pi/3$ 按固定手性标定。报告保留档位与组内配对，擦去所属素数。由经典 RH，所用归一化 Mellin 乘子为 $p^{4(\rho-1/2)}=p^{4i\gamma}$。这两条腰球路线的角向内积为 $47959/48841$，每份理想报告中至少有一档的两项重叠相差超过 $0.16$。[等时腰球输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [@thm-ou-ch03-imported-rh]
+
+`ARGUED` 令 $\bar\alpha=(\alpha_1+\alpha_2)/2$、$q_j=e^{4i\theta_j}$。将两个倍角余弦相乘，得到 $P_j=(2A_j-1)(2B_j-1)=\cos^2(\alpha_1-\alpha_2)-1/2+\Re(z_pq_j)/2$，其中 $z_p=e^{4i(t-\bar\alpha)}p^{4i\gamma}$。三个 $q_j$ 为单位根，故 $z_p=(4/3)\sum_j P_j\overline{q_j}$。任取三份报告，写$\mathcal T(z_1,z_2,z_3)=\frac{((z_1+z_2+z_3)/3)^3}{z_1z_2z_3}$。
+
+共同转动和置换保持 $\mathcal T$，纵标反号使其共轭。固定探针手性给出了这一符号比较的方向。对单位相位，第二个基本对称式等于相位乘积乘以相位和的共轭。若两个 $\mathcal T$ 相等，先以共同转动对齐两组三相位的和与积（和为零时用积之比的任一立方根），就对齐了以三相位为根的三次多项式。
+
+`NUM` 用首两枚正纵标的区间及其负像作为四项目录，预定素数 $2,11,13,17,19$。第一枚正纵标在 $2,11,13$ 上给出 $\Im\mathcal T\approx-0.035068$。四个目录项各有十种三素数组合，跨目录共 $600$ 次比较，区间界给出每次 $\mathcal T$ 距离均大于 $0.006040$。[§C.8 首两枚正纵标的区间证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [三相位区间计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359186456)
+
+`ARGUED` 设至多整份替换一份报告，其余原始重叠逐项误差至多 $e=47\times10^{-6}$。先把重叠截入 $[0,1]$，则 $P_j$ 误差至多 $4e$。三个实误差乘 $q_j$ 的向量和，在误差盒顶点取最大模 $8e$，故估计相位的弦误差至多 $32e/3$。用同一个相位原点，将每个候选拟合到至少四份报告上的不同素数。两个候选至少共用三份，理想相位在每份至多相差 $64e/3$。对单位相位，逐项替换三次幂和共轭乘积中的因子，得到 $\mathcal T$ 的变化至多为最大弦误差的六倍。于是两个拟合的 $\mathcal T$ 至多相差 $128e=0.006016$，四项目录中只有真项可行。
+
+只有两份报告时，反号仍可同读。置 $w_p=e^{2i\gamma\log p}$、$w_q=e^{2i\gamma\log q}$，把共轭后的两相位共同乘以 $w_pw_q$ 就会交换两者。变更共同原点可实现这次转动，两份原始报告也随之互换。因此这个目录中恰需三份完整报告。若预知哪一份缺失，安排四份就够。若可能有一份任意替换，安排四份时可将两份共同报告与两种符号各自的一份额外报告拼在一起，两种符号便各能解释其中三份，所以恰需五份。[带素数标签的四素数读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations) · [反号同读构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359186456)
+
 ## 双高度素数钟的曝光设计
 
 带标签的四射线读数用来比较腰面路线的两根末端指针。固定组与旋转组的横向长度平方分别为 $u$ 与 $v$，两根指针的投影矩阵之差的 Frobenius 范数平方为 $2s^2$，其中 $s=6840/32761$。六只钟分别使用素数 $2,3,5,7,11,13$。 [射线几何与归一化增益](appendix-g-finite-clock-calibration.md#ou-two-height-prime-intensity)
@@ -276,7 +308,7 @@ $$
 
 ## 高度无关的相角误差与共享窗缘 {#ou-shared-edge-paired-phase-laws}
 
-**MODEL / ARGUED / CERT。** 沿用同一圆腰路线、窗设置范围及一窗和三窗的高度律 $P,Q$。每份记录仍在同一抽样高度读两次相对四倍相位。这里实验室将两次斜率标定为 $+s,-s$，其中 $s\in[0.045,0.055]$，并选 $|\mu-(\gamma_1+\gamma_6)/2|\le0.001$。共同居中后，洁净相角为 $d_j\pm s(\gamma-\mu)$，其中 $d_P=-d,d_Q=d$。固定单拐终点参考取 $d=2\delta$，各臂采用随路参考取 $d=0$。在所用误差范围内，两种记录的主值相角可共同提升到实数。每路可各选可交换的加性误差对 $(E_1,E_2)$，与抽到的高度独立且 $|E_i|\le\eta$。令 $X_j$ 是 $s(\gamma-\mu)$ 等概率变号后的变量，$\Delta=\operatorname{Var}(X_P)-\operatorname{Var}(X_Q)>0$，要求 $|\operatorname{Cov}(E_1,E_2)|\le\Delta/2$。
+**MODEL / ARGUED / CERT。** 沿用[单次抽高的配对相位实验](#ou-prime-erasure-paired-window-phases)的圆腰路线、窗设置范围，以及一窗和三窗的高度律 $P,Q$。每份记录仍在同一抽样高度读两次相对四倍相位。这里实验室将两次斜率标定为 $+s,-s$，其中 $s\in[0.045,0.055]$，并选 $|\mu-(\gamma_1+\gamma_6)/2|\le0.001$。共同居中后，洁净相角为 $d_j\pm s(\gamma-\mu)$，其中 $d_P=-d,d_Q=d$。固定单拐终点参考取 $d=2\delta$，各臂采用随路参考取 $d=0$。在所用误差范围内，两种记录的主值相角可共同提升到实数。每路可各选可交换的加性误差对 $(E_1,E_2)$，与抽到的高度独立且 $|E_i|\le\eta$。令 $X_j$ 是 $s(\gamma-\mu)$ 等概率变号后的变量，$\Delta=\operatorname{Var}(X_P)-\operatorname{Var}(X_Q)>0$，要求 $|\operatorname{Cov}(E_1,E_2)|\le\Delta/2$。
 
 擦去次序后，中点 $S=d_j+(E_1+E_2)/2$ 与绝对半差 $W=|X_j+Z|$ 的联合律等价于原报告，其中 $Z=(E_1-E_2)/2$。给定 $S$ 时，$Z$ 的律因可交换性而对称，故这里可用独立的公平符号定义 $X_j$。误差盒等价于 $|S-d_j|+|Z|\le\eta$，协方差等于 $\operatorname{Var}(S)-\mathbb E Z^2$。
 

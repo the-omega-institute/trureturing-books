@@ -111,6 +111,8 @@ $$
 
 若精确取 $Hh=L/(\pi\log2)$，首项相消。将 $\log H=L+\log L-\log(\pi\log2)$ 代回带外质量，可得 $L^2\rho_H/\log L\to\log2$，故临界设定最终也给出锐角。这些比较共用相同的采集时长和滤波前的终点相位律，增量夹角测出了选择不同零点高度的效应。
 
+当每条路径都能拟合自己的原点分布时，两条标定读数仍可用差值的符号区分路径。所需的截断高度由要保证的增益前裕量决定。[两行读数的高度界与构造](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height)
+
 从仪器读数反推钟速分布，需要测多少种截断？在任意开区间内精确扫描 $C(\lambda)=\mathbb E[UK(\lambda U)]$，即可由其导数恢复速率的余弦变换，进而确定有界正速率的分布。只在预先选定的有限多个截断处取值，仍有不同的均值为一的速率分布给出相同读数。[反演推导与四速率算例](appendix-c.md#sec-ou-cutoff-rate-inversion)
 
 ## 两条高度带的正交分量 {#ou-two-height-band-quadratures}
@@ -245,7 +247,7 @@ $$
 
 例如取 $r=(\sqrt5-1)/2$、$h=\pi/6$。三种候选输运的成对差异可取 $D/\pi=j/6$，$j=1,2$。取最近的 $m$，令 $b=6kr-6m-j$，则 $|b|\le3$。它与二次共轭 $b'$ 的积为非零整数，且 $|b'|\le3+6\sqrt5N$，所以每对都有 $\delta_N\ge\pi/[12(3+6\sqrt5N)]$。反向上界可由 $r$ 的斐波那契连分数收敛分数 $p/q$ 求出。取 $q\le N+1$ 最大的斐波那契分母，$kp/q$（$0\le k<q$）在圆周上遍历间距 $1/q$ 的格点，且 $|r-p/q|<1/q^2$，于是 $\delta_N\le3\pi/(4q)$。`CERT` 对 $N=20$ 枚举整周，$j=1,2$ 的半径分别为 $0.021478$ 与 $0.011145$ 弧度（取六位小数）。有限斜率使理想记录保持正距离，允许的相对绕数增大时该距离趋于零。
 
-把相对斜率固定为零，三次曝光只剩两个不同目标。改用周数，目标是 $0,c,0$，其中 $c=-D/\pi$ 按一周取模。把公共原点放在两目标之间一条最短弧的中点，最远残差就是弧长的一半。若 $D=\pi/6$，一次拟合至少相差 $1/12$ 周，即 $\pi/6$ 弧度。两份原始记录各自分担一半差异，首次歧义的角误差半径为 $\pi/12$，与上式的 $N=0$ 一致。哪些可调的预测形状仍服从同一中点公式？
+把相对斜率固定为零，三次曝光只剩两个不同目标。改用周数，目标是 $0,c,0$，其中 $c=-D/\pi$ 按一周取模。把公共原点放在两目标之间一条最短弧的中点，最远残差就是弧长的一半。若 $D=\pi/6$，一次拟合至少相差 $1/12$ 周，即 $\pi/6$ 弧度。两份原始记录各自分担一半差异，首次歧义的角误差半径为 $\pi/12$，与上式的 $N=0$ 一致。哪些可调的预测形状仍服从同一中点公式？ <a id="ou-two-settings-reused-noisy-references"></a> 在直达和折行两路上，一个带噪参考既校正同档的两项标记，也决定两档参考的有向差。在所设误差和载相范围内，若两路可各自拟合校准，原始标记误差到 $30^\circ$ 时首次同读。共用理想参考、载相和滑移则要到 $37.5^\circ$。[参考复用如何决定首次同读阈值](appendix-g-fixed-clock-shutters.md#ou-reused-noisy-reference-thresholds)
 
 ::: {.theorem #thm-ou-two-level-circle-fit title="两水平相位拟合的输运与端点判据" lean="D5/S3/Observer/Conditioning/TwoLevelContrastRadius.two_level_fit_radius_endpoints"}
 在单位周长圆上记 $\|s\|_{\mathbb T}=\min_{k\in\mathbb Z}|s-k|$。一次试验 $t$ 有有限个地址，各自的角色选择目标 $0$ 或 $c\bmod 1$，其中 $c\in\mathbb R$。各地址的预测相位等于公共原点加上该处的形状值。记 $E(t)$ 为保留地址处的最大圆距离，空集取零。将目标间隔改为实数 $d$，并将原点增加 $(d-c)/2$，所得试验记为 $U_d t$。则 $|E(U_d t)-E(t)|\le\|(d-c)/2\|_{\mathbb T}$。对每对 $c,d$，都有一个初始误差为零的单地址试验，使误差的增量取到右端。
@@ -279,9 +281,7 @@ $$
 
 严格递减，且其上端在整个区间为正。故允许各自拟合截断时，恰在 $q<q_*$ 两路可分，其中 $G(q_*)=8\varepsilon$，且 $-0.004491<q_*<-0.004488$。等号处用上述半修正可构造同一份原始报告。$q=0$ 时，直达四对与折路五对即使都取 $d=0$，差分之差也小于 $8\varepsilon$。$q=-a$ 时，折路五对、直达四对、折路四对、直达五对的差分区间依次排列，计入误差后的两路间隔仍大于 $0.00011245$。$q=a$ 时，允许的漂移可使差分完全相等，仿射项就足以对齐报告。这是有限谱的确定性辨识界。[单调性、区间界与共报构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294833904)
 
-<a id="ou-exposure-signed-window"></a>
-
-`MODEL` 三次曝光也能检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。两次抽取使用相同的边缘分布，其权重来自[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)。由 [@thm-ou-ch03-imported-rh]，将每个非平凡零点写成 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
+<a id="ou-exposure-signed-window"></a> `MODEL` 三次曝光也能检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。两次抽取使用相同的边缘分布，其权重来自[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)。由 [@thm-ou-ch03-imported-rh]，将每个非平凡零点写成 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
 
 `ARGUED` 设扫描 $s$ 时两次抽取的联合分布固定，归一化因子的均值记为 $G(s)$。将 $\operatorname{Re}G(s)$ 在 $0\le s\le R$ 上积分并除以 $R$。对于每个非零差 $d$，对应的平均为 $\sin(Rd)/(Rd)$，在 $d=0$ 时为一。由有界收敛，极限恰为 $\Pr(\Gamma_1=\Gamma_2)$。若以概率 $\rho$ 沿用原抽样，其余情况独立重抽，写 $F(s)=\sum_\gamma\pi_\gamma e^{\mathrm is\gamma}$，则 $G(s)=\rho+(1-\rho)|F(s)|^2$，平均的极限为 $\rho+(1-\rho)Q$，其中 $Q=\sum_\gamma\pi_\gamma^2$ 是独立抽样偶然取到相同值的概率。
 
@@ -327,9 +327,9 @@ $$
 \operatorname{Var}_{\rho=0}(U_n)=\frac{1+|F(2s_*)|^4}{n(n-1)} .
 $$
 
-<a id="ou-exposure-double-delay"></a>
+<a id="ou-exposure-double-delay"></a> `CERT` 这个方差可由素数侧核算。令 $t=2s_*=\log 64+v$，其中 $0.04178<v<0.04180$。窗内仅有两个素数幂 $64$ 与 $67$。取[三角窗 $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，则 $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$。取 $\eta=1/20$、$H(i/2)=8(\cosh(\eta/2)-1)/\eta$，用 $\eta A(t+\eta)$ 与 $\eta A(t-\eta)$ 夹住背景的积分项，再用上面的截断质量及尾界夹住 $Z$，得到 $-0.0471<F(t)<-0.0466$。故方差分子小于 $1.000005$。例如做 $100$ 次独立试验，若以 $U_{100}\ge0.04382$ 判定有复用，单侧切比雪夫不等式给出纯重抽下误报概率至多 $5\%$。这个判据使用准确的窗零点以及三次曝光的理想复读数。
 
-`CERT` 这个方差可由素数侧核算。令 $t=2s_*=\log 64+v$，其中 $0.04178<v<0.04180$。窗内仅有两个素数幂 $64$ 与 $67$。取[三角窗 $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，则 $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$。取 $\eta=1/20$、$H(i/2)=8(\cosh(\eta/2)-1)/\eta$，用 $\eta A(t+\eta)$ 与 $\eta A(t-\eta)$ 夹住背景的积分项，再用上面的截断质量及尾界夹住 $Z$，得到 $-0.0471<F(t)<-0.0466$。故方差分子小于 $1.000005$。例如做 $100$ 次独立试验，若以 $U_{100}\ge0.04382$ 判定有复用，单侧切比雪夫不等式给出纯重抽下误报概率至多 $5\%$。这个判据使用准确的窗零点以及三次曝光的理想复读数。
+在[镜像谱实验](appendix-d-agreement-counts-and-height-reuse.md#ou-exposure-mirror-sampling)中，等距的三个时隙消去共同的仿射相位漂移。三个独立抽样块的乘积均值可以分辨镜像谱，三个时隙共用一次抽样时乘积恒为一。
 
 <a id="ou-two-folded-exposures-independent-origin"></a>[同一零位下的两次折叠曝光及误差界](appendix-g-fixed-clock-shutters.md#ou-two-folded-exposures-independent-origin)
 

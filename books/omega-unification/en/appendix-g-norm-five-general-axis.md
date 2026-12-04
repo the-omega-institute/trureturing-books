@@ -124,6 +124,106 @@ The data are $x_0=5^nx$ and $x_i=5^{n-i}B_{i-1}\cdots B_0x$ for $1\le i\le n$, w
 
 The largest of the first $n$ non-five primes is $O(n\log(n+2))$. Each rule stores one fixed letter and two tags of $O(\log(n+2))$ bits, giving $O(n\log(n+2))$ bits for the complete rule list. The initial radial scale $p_0 5^n$ has $O(n)$ bits. This uses a growing list of distinct primes to shorten rule storage; the [four-prime compiler](appendix-a-arc-body-transport.md#ou-short-waist-native-replay) keeps fixed guard primes and handles general divisors. The macros compute the prescribed normalized operator; the linked proof gives its native half-step realization. The physical clock additionally requires its [acute guards and durations](appendix-a-arc-body-transport.md#ou-body-acute-dense-extension), and zero sampling requires the [specified probability laws](#ou-general-axis-guard-and-landau).
 
+### A fixed six-rule bilateral program {#ou-norm-five-fixed-bilateral}
+
+`MODEL` Can the [finite ordered macros](#ou-norm-five-ordered-macros) be replaced by one fixed list that reads every finite word? As in the [binary fixed bilateral program](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran), use a bilateral $\Omega$-FRACTRAN extension on integer quaternions: a rule fires only when its denominator divides every coordinate of its numerator, and execution restarts at the beginning of the list after each firing. Let $N(q)=q\bar q$ and order the alphabet as
+
+$$
+\mathcal B=(1+2i,1-2i,1+2j,1-2j,1+2k,1-2k).
+$$
+
+The following fixed markers $X_b$, in coordinates $(s,x,y,z)$, all have norm seven. The last two columns describe their matrices modulo seven, with $L_t=\operatorname{span}(1,t)$ and $L_\infty=\operatorname{span}(0,1)$.
+
+| $b$ | $X_b$ | $\ker X_b$ | $\operatorname{im}X_b$ |
+| :--- | :--- | :--- | :--- |
+| $1+2i$ | $(2,-1,-1,-1)$ | $L_2$ | $L_0$ |
+| $1-2i$ | $(1,2,-1,1)$ | $L_3$ | $L_0$ |
+| $1+2j$ | $(2,-1,-1,1)$ | $L_4$ | $L_1$ |
+| $1-2j$ | $(1,2,1,1)$ | $L_5$ | $L_1$ |
+| $1+2k$ | $(1,1,2,-1)$ | $L_6$ | $L_0$ |
+| $1-2k$ | $(1,-1,2,-1)$ | $L_\infty$ | $L_1$ |
+
+Use exactly six rules, in this order:
+
+$$
+F_b(Q)=\frac{bQ\bar X_b}{7}.
+$$
+
+For an arbitrary word $b_0\cdots b_{n-1}$, including the empty word and adjacent conjugates, choose an integer seed $x$ with $7\nmid N(x)$ and set
+
+$$
+\begin{aligned}
+P_0&=1,&P_{k+1}&=b_kP_k,\\
+S_n&=1,&S_k&=\bar b_k S_{k+1}X_{b_k},\\
+Q_0&=xS_0,&Q_k&=P_kx\bar P_kS_k.
+\end{aligned}
+$$
+
+`ARGUED` The program executes exactly the prescribed $n$ letters and then halts, with
+
+$$
+Q_n=P_nx\bar P_n,\qquad \frac{Q_n}{5^n}=R_{P_n}x.
+$$
+
+Here is the full divisibility argument. Over $\mathbb F_7$, put
+
+$$
+i=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+j=\begin{pmatrix}2&3\\3&-2\end{pmatrix},\qquad k=ij.
+$$
+
+They satisfy the quaternion relations and give
+
+$$
+s+xi+yj+zk\longmapsto
+\begin{pmatrix}s+2y+3z&x+3y-2z\\-x+3y-2z&s-2y-3z\end{pmatrix}.
+$$
+
+This is an algebra isomorphism: for matrix entries $a,b,c,d$, recover $s=(a+d)/2$, $x=(b-c)/2$, then $u=(a-d)/2$, $v=(b+c)/2$ give $y=(2u+3v)/13$, $z=(3u-2v)/13$. Both denominators are units modulo seven. The determinant is $s^2+x^2+y^2+z^2$, and conjugation is the adjugate. Substitution gives the marker table. Each marker is nonzero of rank one, and $\operatorname{im}(\bar X_b)=\ker X_b$ by $X_b\bar X_b=7$.
+
+Backward induction shows that, for $k<n$, $S_k$ is nonzero of rank one with kernel $\ker X_{b_k}$. At the last letter this follows from invertibility of $\bar b_{n-1}$, whose determinant is five. At an earlier letter, $\operatorname{im}X_{b_k}$ is $L_0$ or $L_1$, so it intersects $\ker S_{k+1}$ only at zero. Thus $S_{k+1}X_{b_k}$ is nonzero of rank one with the same kernel as its rightmost factor; invertible left multiplication by $\bar b_k$ preserves that kernel. Since $P_k,x,\bar P_k$ are all invertible modulo seven, $Q_k$ has that same kernel. The guard for $b$ is equivalent to $Q_k\bar X_b=0$, because $b$ is invertible. This holds exactly when $\ker Q_k=\operatorname{im}\bar X_b=\ker X_b$, so exactly $b_k$ is enabled.
+
+Over the integers, the enabled step cancels exactly:
+
+$$
+\begin{aligned}
+F_{b_k}(Q_k)
+&=\frac{b_kP_kx\bar P_k\bar b_kS_{k+1}X_{b_k}\bar X_{b_k}}7\\
+&=P_{k+1}x\bar P_{k+1}S_{k+1}=Q_{k+1}.
+\end{aligned}
+$$
+
+At $k=n$, $Q_n$ is invertible modulo seven, so it cannot annihilate any nonzero $\bar X_b$; all rules fail. This also proves the empty-word case, where $Q_0=x$. The rule denominators really are seven: the numerator on $1$ has norm $N(b\bar X_b)=35$, so its coordinates cannot all be divisible by seven. The factor $5^n$ appears in the terminal readout.
+
+The exact norms and storage bound are
+
+$$
+N(Q_k)=25^k35^{n-k}N(x),\qquad 0\le k\le n.
+$$
+
+For fixed admissible $x$, the four signed input coordinates therefore require $\Theta(n)$ bits as $n$ grows, while the six-rule list stays fixed. The encoding of words is injective for that seed: identical inputs would have the same unique full transcript and halt time, hence the same word, even when their normalized outputs coincide.
+
+**A global bound and the seed boundary.** From any nonzero integer state, every firing satisfies
+
+$$
+N(F_b(Q))=\frac57N(Q),\qquad
+v_7(N(F_b(Q)))=v_7(N(Q))-1.
+$$
+
+Thus every run halts within $v_7(N(Q))$ steps, regardless of rule choices, with equality on the encodings above. Zero is fixed by every rule. Primitivity modulo seven, meaning $Q\not\equiv0\pmod7$, is preserved by a firing because
+
+$$
+5Q=\bar b F_b(Q)X_b.
+$$
+
+At a primitive state, rank two enables no rule; rank one has a single kernel line, so the six distinct marker kernels enable at most one rule. The stronger initial condition $7\nmid N(x)$ ensures the prescribed transcript. For example, $x=-3i+j+2k$ has norm $14$; the one-letter input for $b_0=1+2i$ is $Q_0=-14+7i-7j+14k$, and all six guards are enabled.
+
+**The marker-prime restriction.** In a split rank-one construction with six distinct marker kernels and the same nonzero-suffix induction for all words, every marker image must avoid all six kernels. Indeed, if $\operatorname{im}X_a=\ker X_c$, the length-two ordering $a,c$ gives $S_0=\bar a\bar cX_cX_a=0$ modulo the marker prime. Consequently $\mathbb P^1(\mathbb F_p)$ needs at least seven lines: $p+1\ge7$. Among odd primes this excludes three and five, and seven attains the bound here. This is an optimum within this rank-one marker scheme.
+
+**From two observed columns to execution.** For known reduced depth $n\ge1$, retain exactly the registered directed $i,j$ columns and joint Euclidean noise model of the [two-column spacing section](#ou-general-axis-two-column-spacing). If $\epsilon_2<\Delta_2/2$, decode the unique reduced word, recover its chronological transcript, and then encode and execute it for any admissible seed. At equality a closest pair shares a midpoint report, obstructing universal transcript recovery: distinct words have distinct encoded inputs for a fixed seed, even if that seed happens to give equal normalized readings. With exact columns, their cross product supplies the third column; the [exact common denominator](#ou-norm-five-exact-denominator) $5^n$ determines reduced depth, and the [six-kernel factorization](#ou-general-axis-six-kernels) recovers letters chronologically from the right of $P_n=b_{n-1}\cdots b_0$. Unreduced words remain valid computational inputs, but their observed endpoints determine only their reduced words: for distinct choices of $b,c$, the two-letter transcripts $b,\bar b$ and $c,\bar c$ both give the identity rotation. The [fixed-setting zero sampler](#ou-general-axis-guard-and-landau) retains its own probability law and fixed-parameter RH argument.
+
+`CERT` Exact integer controls covered all $\sum_{r=0}^6 6^r=55\,987$ words of lengths zero through six, without removing conjugate neighbors, with seeds $1,i,j,k,1-i+2j$: $279\,935$ executed sequences. They checked unique dispatch at every nonterminal state, the displayed norms, exact output, and terminal failure of all six guards. A further $6\,560$ nonzero states in $[-4,4]^4$ checked the global halting bound and preservation of primitivity; the explicit inadmissible-seed boundary also passed. To reproduce the numerics directly, use integer quaternion multiplication $(s,u)(t,v)=(st-u\cdot v,sv+tu+u\times v)$, build $S_k$ backwards, and at each state test all six numerators coordinate by coordinate modulo seven before dividing. Check the norm formula at every prefix and compare the final state with $P_nx\bar P_n$. For the grid, repeatedly select the first enabled rule, checking $7N(Q')=5N(Q)$, the initial valuation bound, and primitivity whenever the input is nonzero modulo seven. Substitution into the displayed matrix map checks each table kernel and image. The preceding arguments establish the claims for every word and nonzero state in their stated domains.
+
 ### Exact spacing when both columns have error {#ou-general-axis-two-column-spacing}
 
 `MODEL` Fix known depth $n\ge1$ and the native labeled directed orthogonal unit axes $i,j$, with normal $k$. Write $R_Ax=Ax\bar A/5^n$ and observe the two columns $F(A)=(R_Ai,R_Aj)$. A report $Z\in\mathbb R^6$ satisfies one joint bound $\|Z-F(A)\|_2\le\epsilon_2$; both columns may be perturbed. The cross product of the exact columns supplies the third, so the pair determines $R_A$ and, by freeness, the word $A$.
@@ -212,6 +312,174 @@ Angles are in radians, the Frobenius distance sums over all three columns, and $
 | $5$ | $3125$ | $3123$ | $3124$ | $6$ | $8\sqrt{790}/3125$ |
 
 This connects to retaining an [endpoint and a directed orthogonal transported tangent](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity) in the finite model: two labeled directed axes supply a frame. Interpreting the columns here as measurements requires a known common initial frame, two probes undergoing the same $R_A$, retained directions and column labels, a shared receiving reference, and the stated Euclidean error bound. Transport along prescribed curves additionally requires proving that its terminal operator is $R_A$. The norm-five alphabet also corresponds to the [six normalized $V$-basis unitaries in Bocharov, Gurevich, and Svore, §III](https://arxiv.org/pdf/1303.1411v1#page=2); this algebraic correspondence supplies no physical measurement construction by itself.
+
+### Exact recovery and spacing with an unknown bounded depth {#ou-general-axis-bounded-depth-spacing}
+
+`MODEL` Allow every reduced word of length $0\le n\le N$, including the empty word. Keep the registered directed frames and column labels. For the noise statement, use the native input axes $i,j$, set $F(A)=(R_Ai,R_Aj)$, and impose one joint closed bound $\|Z-F(A)\|_2\le\epsilon_2$ in $\mathbb R^6$, with $\epsilon_2\ge0$. The depth is unknown; only the integer cap $N$ is known. Two exact columns recover both the word and its depth. For $N\ge1$, the sharp noise threshold is determined by a finite minimum over just the last two relative lengths, $2N-1$ and $2N$.
+
+`ARGUED` **Two columns determine the exact depth.** Every pair of distinct native coordinate columns of a reduced length-$n$ word has least positive integer common denominator $5^n$, for all $n\ge0$. For $n>0$, the [exact common-denominator result](#ou-norm-five-exact-denominator) gives an integral matrix $M=5^nR_A$ nonzero modulo five. Orthogonality gives $MM^{\mathsf T}=5^{2n}I$. If two columns vanished modulo five, the remaining column $v$ would satisfy $vv^{\mathsf T}=0$ modulo five. Its diagonal entries force every $v_i=0$ in $\mathbb F_5$, contradicting $M\ne0$. Thus some entry of any selected pair has numerator prime to five, proving the claimed denominator. At $n=0$ the matrix is $I$ and the denominator is one. One column cannot replace the pair: $(1+2i)^n$ fixes $i$ at every positive depth.
+
+The depth conclusion also holds for the five-adic denominator exponent in any two columns of $LR_AP$, where the known rational orthogonal output and input frame matrices $L,P$ have common denominators prime to five. Indeed, over $\mathbb Z_{(5)}=\{a/b\in\mathbb Q:5\nmid b\}$, the matrices $L,P$ and their transpose inverses are integral and invertible modulo five. Hence $\widetilde M=LMP$ remains nonzero modulo five and satisfies $\widetilde M\widetilde M^{\mathsf T}=5^{2n}I$; the same two-column argument applies. The common denominator of the selected columns of $LR_AP$ has five-adic exponent exactly $n$ and may also contain other primes. The spacing theorem below uses the native $i,j$ directions.
+
+From two exact directed orthonormal columns, their cross product, with the sign fixed by the labeled order and known frame handedness, reconstructs the third column. Undoing known frame changes recovers $R_A$; the denominator gives $n$, and the [six-kernel factorization](#ou-general-axis-six-kernels) recovers the unique reduced word. The [fixed bilateral program](#ou-norm-five-fixed-bilateral) then provides the existing exact transcript replay for seeds satisfying $7\nmid N(x)$.
+
+**The capped spacing formula.** For $N\ge1$, define
+
+$$
+\begin{aligned}
+\mathcal C_N&=\left\{(L,s):L\in\{2N-1,2N\},\ s\in\mathbb Z_{>0}\text{ odd},\right.\\
+&\hspace{35mm}\left.H_{L,s}:=\frac{5^L-s^2}{4}>0\text{ is a sum of three integer squares}\right\},\\
+\mu(H)&=\min\{|z_3|:z\in\mathbb Z^3,\ z_1^2+z_2^2+z_3^2=H\}.
+\end{aligned}
+$$
+
+Then the minimum raw two-column distance between distinct words of depths at most $N$ satisfies the exact identity
+
+$$
+\boxed{\displaystyle
+\Delta_{\le N}^{\,2}
+=16\min_{(L,s)\in\mathcal C_N}
+\frac{H_{L,s}+\mu(H_{L,s})^2}{5^L}.}
+$$
+
+The set is finite and nonempty; no primitivity condition is imposed in $\mathcal C_N$. The three-square criterion and the finite search for $\mu$ in the [equal-depth result](#ou-general-axis-two-column-spacing) make the formula an exact finite computation. Universal zero-error decoding on the closed error balls is possible if and only if
+
+$$
+\epsilon_2<\frac{\Delta_{\le N}}2.
+$$
+
+At $N=0$ there is just the empty word, so decoding succeeds for every noise radius.
+
+**Proof of the minimum and its two-length reduction.** Every nonidentity relative reduced word of two words of depths at most $N$ has length $1\le\ell\le2N$. Conversely, split any reduced word $W=UV$ of such a length with $|U|,|V|\le N$. Taking $A=U^{-1}$ and $B=V$ gives $A^{-1}B=W$. Left multiplication by $R_A^{-1}$ is an isometry on both output columns. The [chord identity](#ou-general-axis-two-column-spacing), now with denominator $5^\ell$, therefore gives, for its primitive parity spinor,
+
+$$
+\begin{aligned}
+q&=s+2(z_1i+z_2j+z_3k),&
+s^2+4H&=5^\ell,\\
+s&>0\text{ odd},&H&=|z|^2>0,\\
+\|F(A)-F(B)\|_2^2&=\|R_qi-i\|^2+\|R_qj-j\|^2
+=\frac{16(H+z_3^2)}{5^\ell}.
+\end{aligned}
+$$
+
+Every primitive spinor with this parity and norm is supplied by the six-kernel factorization, so this is an exact minimum over all $1\le\ell\le2N$, not just a lower bound. Its positive value is attained because the codebook is finite and its distinct words give distinct frames.
+
+For each such primitive candidate, choose the unique $L\in\{2N-1,2N\}$ with $L\equiv\ell\pmod2$, and write $L=\ell+2r$. Multiplying $q$ by the scalar $5^r$ preserves the normalized rotation: the numerator of $R_q$ and its norm both acquire the factor $5^{2r}$. It also preserves odd-scalar, even-vector parity and the cost, since $H$ and $z_3^2$ acquire that same factor. Thus every shorter candidate appears at one of the last two lengths.
+
+Conversely, take any representation entering $\mathcal C_N$ and form $q=s+2(z_1i+z_2j+z_3k)$. Its positive common coordinate content is $5^r$ for some $r\ge0$: any common prime must divide its norm $5^L$. Dividing by the full content gives an integral spinor of norm $5^{L-2r}$, still with odd scalar and even vector, primitive modulo five, and with the same normalized rotation and cost. Its vector part is nonzero. Its norm cannot be one, since an integral norm-one spinor with even vector has zero vector. Consequently $1\le L-2r\le2N$, and factorization supplies an admitted nonidentity relative word. This proves equality of the two minima, including candidates attaining $\mu(H)$ that have nontrivial content; no change of a representation at fixed $z_3$ is needed.
+
+For the noise threshold, nearest-center decoding succeeds when $2\epsilon_2<\Delta_{\le N}$. A minimizing pair has a common midpoint report at radius $\Delta_{\le N}/2$, and hence at every larger radius. No decoder can return both distinct words on that report. This proves necessity, including equality, for arbitrary reports in $\mathbb R^6$.
+
+**The first change from equal depth.** At $N=1$, length one has $s=1$, $H=1$, and squared cost at least $16/5$. Length two has $s\le3$, hence $H\ge4$, with equality attained by $q=3+4i$. Thus $\Delta_{\le1}^2=64/25$. At $N=2$, the largest positive odd scalars with $H>0$ at lengths $1,2,3,4$ are respectively $1,3,11,23$. Therefore the respective lower bounds for $H$ are $1,4,1,24$. The resulting squared-cost bounds $16/5,64/25,16/125,384/625$ exclude every length except three from the minimum. With $b=1+2i$, the primitive spinor $q=11+2i=-b^3$ attains $16/125$; it is realized by $A=b^{-1}$ and $B=b^2$, of depths one and two. Hence
+
+$$
+\Delta_{\le2}^2=\frac{16}{125},\qquad
+\frac{\Delta_{\le2}}2=\frac{2}{\sqrt{125}},
+\qquad \Delta_2^2\big|_{n=2}=\frac{448}{625}.
+$$
+
+The odd relative length is why a depth cap first changes the spacing at $N=2$.
+
+`CERT` Direct integer controls compared all $21$, $666$, $17\,391$, and $438\,516$ unordered pairs for caps $N=1,2,3,4$, respectively, obtaining squared minima $64/25,16/125,16/125,4016/78125$. They also checked the native $i,j$ common denominator on all $117\,187$ reduced words through depth seven, including the identity. To reproduce, enumerate the six letters excluding adjacent conjugates and compute each product $A$ by integer quaternion multiplication. At depth $n$, compute the six coordinates of $(Ai\bar A,Aj\bar A)$ and check that their joint gcd with $5^n$ is one. For cap $N$, multiply those six integers by $5^{N-n}$, subtract each unordered pair, and sum the six squared differences; divide by $5^{2N}$ and reduce the fraction. This validates the finite values independently of the two-length reduction; the arguments above prove the all-cap statements.
+
+### Sign, label, and in-plane calibration loss {#ou-general-axis-plane-calibration}
+
+`MODEL` Keep the native input axes and registered output frame of the [bounded-depth model](#ou-general-axis-bounded-depth-spacing), with $F(A)=[R_Ai,R_Aj]\in\mathbb R^{3\times2}$. A permitted calibration group $G\le O(2)$ acts by right multiplication on every real report matrix, including reports whose columns are not orthonormal. Write $[X]_G$ for its orbit and use one joint closed noise bound
+
+$$
+d_G([X]_G,[Y]_G)=\min_{U\in G}\|X-YU\|_F,
+\qquad d_G([Z]_G,[F(A)]_G)\le\epsilon.
+$$
+
+The five choices are $\{I\}$ (directed labeled columns), diagonal signs (labeled lines), signed permutation matrices (unordered lines), $SO(2)$ (oriented plane), and $O(2)$ (unoriented plane). Words have reduced depths $0\le n\le N$; exact identifiability below also applies without a cap.
+
+`ARGUED` **What remains identifiable.** Either finite sign or permutation group still determines the entire reduced word. If $F(A)=F(B)U$, completing both frames by their cross products gives $R_B^{-1}R_A=\operatorname{diag}(U,\det U)$. These lifts form a finite rotation group, whereas the [free norm-five group](#ou-general-axis-six-kernels) is torsion-free. The relative rotation is therefore identity. For any fixed rotated orthonormal input frame, the lifts are conjugated by that frame, so the same argument applies. In the native frame, signs and permutations also preserve the common denominator $5^n$ of the two columns and hence their exact depth.
+
+The $SO(2)$ orbit determines the directed normal $R_Ak$; the $O(2)$ orbit determines its line. A rotation taking $k$ to $-k$ is a half-turn: its axis is perpendicular to $k$, as follows from the axial component and Rodrigues' formula. Such a rotation has order two and cannot lie in $\Gamma$. Consequently both plane groups have exactly the fibers of the directed normal, even though their noisy metrics differ.
+
+Native exact data also give a direct decoder. The odd scalar and even vector of a primitive spinor give diagonal rotation numerators congruent to $1$ modulo four and off-diagonal numerators congruent to $0$. As $5^n\equiv1\pmod4$, one has $R_A\equiv I_3\pmod4$ in the rationals with odd denominator. The top two rows of a signed-permuted representative $F(A)U$ therefore recover $U$ modulo four. In an exact plane frame $F(A)U$ with $U\in O(2)$, the cross product is $\det(U)R_Ak$. Its third coordinate is congruent to $\det(U)$ modulo four and selects the directed normal.
+
+**Distances and sharp noise radii.** Set $R=R_A^{-1}R_B=R_q$, $q=(s,x,y,z)$, and $D=N(q)$. Denote the five squared costs by $c_{\rm dir},c_{\rm lab},c_{\rm unord},c_{SO},c_O$. Direct trace maximization gives
+
+$$
+\begin{aligned}
+c_{\rm dir}&=4-2(R_{11}+R_{22}),\\
+c_{\rm lab}&=4-2(|R_{11}|+|R_{22}|),\\
+c_{\rm unord}&=4-2\max\{|R_{11}|+|R_{22}|,|R_{12}|+|R_{21}|\}.
+\end{aligned}
+$$
+
+Indeed $\|F(A)-F(B)U\|_F^2=4-2\operatorname{tr}(F(A)^{\mathsf T}F(B)U)$; independent signs maximize the diagonal sum, and exchanging labels supplies the off-diagonal sum. In quaternion coordinates these last two costs are
+
+$$
+\begin{aligned}
+c_{\rm lab}&=4\left(1-\frac{\max\{|s^2-z^2|,|x^2-y^2|\}}D\right),\\
+c_{\rm unord}&=4\left(1-\frac{\max\{|s^2-z^2|,|x^2-y^2|,2|xy|,2|sz|\}}D\right).
+\end{aligned}
+$$
+
+For $SO(2)$ the maximum trace is
+$\sqrt{(R_{11}+R_{22})^2+(R_{12}-R_{21})^2}=2(s^2+z^2)/D=1+R_{33}$.
+The determinant-minus-one family gives
+$\sqrt{(R_{11}-R_{22})^2+(R_{12}+R_{21})^2}=2(x^2+y^2)/D=1-R_{33}$.
+Thus
+
+$$
+c_{SO}=2(1-R_{33})=\frac{4(x^2+y^2)}D,
+\qquad c_O=2(1-|R_{33}|)
+=\frac{4\min\{x^2+y^2,s^2+z^2\}}D.
+$$
+
+These are respectively the squared chord distances of directed normals and normal lines; the latter uses the absolute inner product.
+
+For each group and $N\ge1$, let $\delta_{G,N}^2$ be the minimum of its displayed cost on the [last two parity shells](#ou-general-axis-bounded-depth-spacing):
+
+$$
+L\in\{2N-1,2N\},\quad s>0\text{ odd},\quad x,y,z\text{ even},
+\quad s^2+x^2+y^2+z^2=5^L,\quad x^2+y^2+z^2>0.
+$$
+
+For either plane group, additionally require $x^2+y^2>0$. This excludes exactly the zero-distance comparisons: $R_{33}=1$ means an axial spinor, while $R_{33}=-1$ would require $s=z=0$, impossible here. No primitivity restriction is needed. Scalar padding by $5^r$ and removal of the full common content preserve all five costs and the exclusion; the predecessor's two-shell proof therefore gives the exact minimum over distinct admitted outputs. The finite groups recover words, and the plane groups recover their fibers, precisely when $\epsilon<\delta_{G,N}/2$.
+
+To justify this threshold for orbit-valued reports, all five groups are compact and act isometrically. Minima are attained, zero distance means equal orbits, and composing minimizing alignments gives the triangle inequality: $\|X-ZVU\|_F\le\|X-YU\|_F+\|(Y-ZV)U\|_F$. Hence disjoint closed noise balls are guaranteed below half the minimum. For a minimizing pair of representatives $X,YU$, the orbit of $(X+YU)/2$ lies in both balls at equality and at every larger radius. At cap zero there is a single output and recovery succeeds for every radius.
+
+**Cap one by exhaustive parity spinors.** Up to total sign, shell five has $s=1$ and exactly one vector component $\pm2$. In shell twenty-five, nonzero vector part forces either $s=3$ and one component $\pm4$, or $s=1$ and vector magnitudes $4,2,2$ in any order. This exhausts the possibilities by subtracting the odd scalar square and writing the remainder as three even squares. Substitution gives the following shell minima; plane columns omit coincident outputs.
+
+| $D$ | $c_{\rm dir}$ | $c_{\rm lab}$ | $c_{\rm unord}$ | $c_{SO}$ | $c_O$ |
+| --- | --- | --- | --- | --- | --- |
+| $5$ | $16/5$ | $4/5$ | $4/5$ | $16/5$ | $4/5$ |
+| $25$ | $64/25$ | $36/25$ | $4/25$ | $32/25$ | $4/5$ |
+
+Thus the five cap-one squared distances are $64/25,4/5,4/25,32/25,4/5$. The unordered minimum has relative witness $q=\pm(1+2k)^2$ or its conjugate, with $|s|=3,|z|=4$. For $SO(2)$ the least positive $x^2+y^2$ is eight in shell twenty-five. For $O(2)$, $1+2i$ attains $4/5$ in shell five; shell twenty-five ties it with $s=1,|z|=2$ and the other magnitudes $4,2$.
+
+**Exact capped plane fibers.** Put $B=R_{1+2k}$. The [native-axis diagnostic](#ou-general-axis-examples), with coordinates permuted, has $h=0,m=1$ and stabilizer $\langle B\rangle$: $1+2k$ already has the shortest positive length one. Equivalently, a stabilizing primitive spinor commutes with $k$, has only an axial vector part, and the six-kernel factorization gives these powers. Remove the maximal trailing block of $B^{\pm1}$ from a reduced word. Its unique core $W$ is empty or ends in one of the other four letters. If $d=|W|$, its entire capped fiber is
+
+$$
+\{WB^t:|t|\le N-d\},\qquad
+c_0=1,\quad c_d=4\cdot5^{d-1}\ (d\ge1).
+$$
+
+There is no cancellation at that last junction, so the fiber size is $2(N-d)+1$. The $c_d$ count cores by choosing their last letter and the preceding reduced letters. Consequently there are $\sum_{d=0}^Nc_d=5^N$ plane outputs and $\sum_{d=0}^Nc_d[2(N-d)+1]=(3\cdot5^N-1)/2$ capped words. The number of coincident unordered word pairs is
+
+$$
+P_N=\sum_{d=0}^Nc_d\binom{2(N-d)+1}{2}=5^N-N-1.
+$$
+
+For a quick check of the sum, $P_0=0$ and extending each old fiber by two gives
+$P_N-P_{N-1}=\sum_{d=0}^{N-1}c_d[4(N-d)-1]
+=4\sum_{t=0}^{N-1}5^t-5^{N-1}=4\cdot5^{N-1}-1$.
+This proves the count for every cap.
+
+`CERT` Exact integer pair enumeration for caps one through four gave the following squared minima and coincident-plane counts.
+
+| $N$ | Word pairs | Directed | Labeled lines | Unordered lines | $SO(2)$ | $O(2)$ | Coincident planes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $1$ | $21$ | $64/25$ | $4/5$ | $4/25$ | $32/25$ | $4/5$ | $3$ |
+| $2$ | $666$ | $16/125$ | $16/125$ | $68/625$ | $32/625$ | $32/625$ | $22$ |
+| $3$ | $17\,391$ | $16/125$ | $1012/15625$ | $4/625$ | $16/3125$ | $36/15625$ | $121$ |
+| $4$ | $438\,516$ | $4016/78125$ | $4996/390625$ | $4/625$ | $16/78125$ | $68/390625$ | $620$ |
+
+To reproduce, enumerate reduced words through $N$ by integer quaternion multiplication, scale both column numerators to denominator $5^N$, and compute all four column dot products for each unordered word pair. Maximize the signed diagonal and exchanged sums for the two finite quotients. Cross products supply normal numerators at denominator $5^{2N}$. Their signed and absolute dot products give the $SO(2)$ and $O(2)$ costs. Count zero plane costs separately and minimize only positive costs, reducing fractions exactly.
 
 ## Why stabilization forces even valuation and splitting {#ou-general-axis-necessity}
 
@@ -489,6 +757,90 @@ $$
 $$
 
 This bound is not claimed optimal; it holds at every fixed depth. The RH inference here always uses one fixed depth for all ordinates in the cutoff. Choosing depth as a function of the cutoff would require a separate normalization and limiting argument. A physical interpretation still requires constructed paths, transport, registration, and noisy readings. Executing the sampler also requires a compilation into the [native 64 dual-sided rules](appendix-a-arc-body-transport.md#ou-short-waist-native-replay); the alphabet and spacing do not supply that construction.
+
+## Inverse-mass sampling with varying settings {#ou-general-axis-varying-sampler}
+
+`MODEL` For each cutoff $T\ge2$, choose deterministic depth $n_T\ge1$, noise bound $\epsilon_T\ge0$, base $x_T$ in a fixed compact subset of $(1,\infty)$, and a primitive axis $v_T$ with positive safe mass
+
+$$
+p_T=\frac{2R_{n_T,\epsilon_T}}{M_{n_T}}>0.
+$$
+
+Fix the same coupling $a\in[0,1]$ throughout. All settings are shared by one cutoff row: draw words independently conditional on the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity, using the [companion-noise model](#ou-general-axis-companion-noise). Put $Y_{T,\gamma}=f_{n_T,\epsilon_T}(A_{T,\gamma})\in\{-1,0,1\}$, with the axis understood in $f$. The deterministic decoder preserves both moments and within-row independence even when the allowed noises correlate. No independence between different rows is required. Define
+
+$$
+Z_T=\frac1{Tp_T}\sum_{0<\gamma\le T}Y_{T,\gamma},\qquad \mu_T=\mathbb E Z_T.
+$$
+
+`ARGUED` **Inverse-mass theorem and Landau profile.** For this statistic, mean-square error about its true mean tends to zero exactly when $Tp_T/\log T\to\infty$. Under the same [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis), the mean has the uniform profile
+
+$$
+\mu_T=-\frac{a\Lambda(q_T)}{2\pi\sqrt{x_T}}
+\operatorname{sinc}\!\left(T\log\frac{x_T}{q_T}\right)
++O\!\left(\frac{\log^2T}{T}\right),\qquad
+\operatorname{sinc}(u)=\begin{cases}\sin u/u,&u\ne0,\\1,&u=0.\end{cases}
+$$
+
+Here $q_T$ is the nearest prime power to $x_T$ in ordinary distance, with either choice allowed at a tie, as in [C.1's sharp Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). In particular, for a fixed prime power $q$ and $x_T=q\exp(u_T/T)$ with $u_T\to u\in\mathbb R$,
+
+$$
+\mu_T\longrightarrow-\frac{a\Lambda(q)}{2\pi\sqrt q}\operatorname{sinc}(u).
+$$
+
+The mean tends to zero if $x_T\to q$ but $|T\log(x_T/q)|\to\infty$, or if $x_T$ tends to a non-prime-power greater than one. In each of these cases, under $Tp_T/\log T\to\infty$, $Z_T$ converges in mean square to the stated mean limit.
+
+**Proof of the moments and limits.** The companion decoder gives $\mathbb E Y_{T,\gamma}=ap_T\cos(\gamma\log x_T)$ and $\mathbb E Y_{T,\gamma}^2=p_T$. Independence within a row therefore gives the exact identities
+
+$$
+\begin{aligned}
+\mu_T&=\frac aT\sum_{0<\gamma\le T}\cos(\gamma\log x_T),\\
+\operatorname{Var}(Z_T)&=\frac{N(T)}{T^2p_T}
+-\frac{a^2}{T^2}\sum_{0<\gamma\le T}\cos^2(\gamma\log x_T).
+\end{aligned}
+$$
+
+Riemann–von Mangoldt gives $N(T)\sim T\log T/(2\pi)$. The subtracted term is between zero and $a^2N(T)/T^2=O(\log T/T)$ and hence tends to zero. Thus $\mathbb E|Z_T-\mu_T|^2\to0$ if and only if $Tp_T/\log T\to\infty$. Under RH, divide C.1 by $T\sqrt{x_T}$ and take real parts: $T^{-1}\operatorname{Re}J_T(v)=\operatorname{sinc}(Tv)$. Its bound is $O(\log^2T/T)$ uniformly on the fixed compact set, proving the profile. Near a fixed prime power the nearest choice is eventually that power. Near a non-prime-power limit, the nearest choices lie in a finite set and their logarithmic distances from $x_T$ are bounded away from zero. The decay of sinc proves the asserted zero limits. Finally, for any fixed $\mu$, $\mathbb E|Z_T-\mu|^2=\operatorname{Var}(Z_T)+|\mu_T-\mu|^2$ combines the mean and variance conclusions.
+
+**Geometric form of the criterion.** In each positive row let $L=n_T-h$, let $j_*$ be the first safe admissible class, and put $d_*=h+j_*$. Here $h,m$ are the row's centralizer data, and admissibility means $1\le j\le L$ and $m\mid2j$. From the exact class counts, an ordinary safe class $j<L$ contributes
+
+$$
+\frac{2a_{L-j}}{M_{n_T}}=\frac43\,5^{-(h+j)},
+\qquad
+\frac{2a_0}{M_{n_T}}=\frac53\,5^{-n_T}
+\quad\text{at the terminal class }j=L.
+$$
+
+The first safe class alone gives the lower bound below, also when terminal. For the upper bound include every class from $j_*$ through $L$, whether admissible or safe or not. The full geometric tail, including its terminal term, gives
+
+$$
+\frac43\,5^{-d_*}\le p_T\le
+\frac43\,5^{-h}\sum_{j=j_*}^{L-1}5^{-j}+\frac53\,5^{-n_T}
+=\frac53\,5^{-d_*}.
+$$
+
+Consequently the exact consistency condition is
+
+$$
+\log_5(T/\log T)-d_*\longrightarrow+\infty.
+$$
+
+**Gaussian boundary and its attainable scope.** Along any sequence of positive rows with $Tp_T/\log T\to c\in(0,\infty)$, the variance identity gives $\operatorname{Var}(Z_T)\to1/(2\pi c)$. Each centered summand in $Z_T$ has absolute value at most $2/(Tp_T)\to0$. For every fixed positive Lindeberg threshold all summands are therefore eventually below it; since the total variance tends to a positive constant, the triangular-array Lindeberg theorem yields
+
+$$
+Z_T-\mu_T\ \xrightarrow{\mathrm d}\ \mathcal N\!\left(0,\frac1{2\pi c}\right).
+$$
+
+If $\mu_T\to\mu$ along this sequence, we may add that mean limit to obtain $Z_T\xrightarrow{\mathrm d}\mathcal N(\mu,1/(2\pi c))$.
+
+A positive critical ratio cannot hold across **all sufficiently large heights**, even if axes vary. Indeed all positive masses lie in the bands $[\frac43 5^{-d},\frac53 5^{-d}]$ with integer $d$. For any $c>0$, choose increasing $T_r\to\infty$ solving
+
+$$
+c\frac{\log T_r}{T_r}=\frac23\,5^{-r}.
+$$
+
+Every positive mass is then at most half this target (bands $d\ge r+1$), or at least twice it (bands $d\le r$). Hence the ratio cannot converge to $c$ over all heights. Rounding $T_r$ to integer cutoffs preserves the obstruction, since the relative change of $\log T_r/T_r$ tends to zero. This assertion assumes positive rows at every sufficiently large cutoff; it does not exclude a critical limit on a selected subsequence of positive rows.
+
+In fact every $c>0$ is attainable on subsequences for any fixed nontrivial axis with the centralizer data above. Set $b=m/\gcd(m,2)$, so admissible $j$ are the positive multiples of $b$. If $\phi/\pi$ were rational, $g$ would have finite rotation order, contrary to freeness. Irrational rotation therefore makes the half-chords $|\sin(2j\phi/m)|$ have infinitely many strict records approaching one. At successive record indices $j_r$, take $n_r=h+j_r$ and let $\epsilon_r$ be the maximum earlier admissible half-chord (zero if none). The strict safety inequality selects only the terminal class, so $p_r=(5/3)5^{-n_r}$. Choose $T_r\to\infty$ solving $T_rp_r/\log T_r=c$, optionally rounding to integers. The centered Gaussian limit follows; a limiting mean may be added whenever it exists, for example at a fixed base.
 
 ## Sources and scope {#ou-general-axis-sources}
 

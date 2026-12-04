@@ -361,7 +361,7 @@ C=\mathbb E\Re(\overline Z_1Z_2)=r F(t)+(1-r)F(t)F(2t),\qquad
 r=\frac{C-F(t)F(2t)}{F(t)[1-F(2t)]}.
 $$
 
-分母非零时，配对谐波可反演出 $r$，而分开读取的两个边缘分布对每个 $r$ 都相同。若换一种耦合，$C$ 仍给出联合律的一个矩。
+分母非零时，配对谐波可反演出 $r$，而分开读取的两个边缘分布对每个 $r$ 都相同。若换一种耦合，$C$ 仍给出联合律的一个矩。另取热谱的三符号制备，令 $I$ 为复制指示量。若保留符号乘积 $U=X_1X_2X_3$ 与无序箱号，可用[五箱比较器](appendix-d-agreement-counts-and-height-reuse.md#ou-unordered-heat-bin-copy-moment)恢复复制对乘积矩的贡献 $\mathbb E[IU]$。若已知复制概率且其为正，除以该概率即得条件矩。
 
 `MODEL` 配对也可能遮住两条路径的差别。取直达四分之一圆弧 $i\to k$ 与两段四分之一圆弧 $i\to j\to k$。提升 $q_0=(1-j)/\sqrt2$ 与 $q_1=q_0e^{i\pi/4}$ 的 Hopf 端点都是 $k$，在 $\operatorname{span}_{\mathbb R}(1,i)$ 中的平方范数份额也都是一半。以 $q_0$ 为相干参考，将两末端相位标定为载频之和 $p$ 与 $p+\delta$，其中 $\varepsilon=1/64$、$\delta=\varepsilon/4$、$p=\log4-\varepsilon/2$。[八分球面圆弧的输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
@@ -369,7 +369,7 @@ $$
 
 `ARGUED` 原来的两位给出 $\mathbb E(UV)=\mathbb E[r(w)ab_x]$，两路可以取得相同的值。第三个探测器沿用第一个的载频，却可共用第二个的符号。对每个允许的 $r(w)$ 都有 $\mathbb E(VW\mid w)=\lambda ab_x$。按同样方式对零点求和，记 $D=\sum_\gamma H(\gamma)a(b_1-b_0)$。积化和差后，$D$ 的素数幂项只来自 $4$。计入平滑项得到 $0.081<D<0.082$ 与 $2.87<Z<2.96$。
 
-以两路 $VW$ 均值的中点为阈值，总变差误差严格小于 $\lambda D/(4Z)$ 时仍可区分。这个半径在 $0.0068\lambda$ 与 $0.0072\lambda$ 之间，对 $(U,V,W)$ 的完整联合律也是锐的。存在同一个合规的共用率使两路的 $UV$ 与 $UW$ 均值相同，只有 $VW$ 均值不同。两联合律的中点到各自的距离恰等于上述半径。若开关复制 $\sigma$，同一共用率使三组两位乘积的均值全部相同，由同时反号对称性知联合律也相同。[推导与精确界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287420675)
+以两路 $VW$ 均值的中点为阈值，总变差误差严格小于 $\lambda D/(4Z)$ 时仍可区分。这个半径在 $0.0068\lambda$ 与 $0.0072\lambda$ 之间，对 $(U,V,W)$ 的完整联合律也是锐的。存在同一个合规的共用率使两路的 $UV$ 与 $UW$ 均值相同，只有 $VW$ 均值不同。两联合律的中点到各自的距离恰等于上述半径。若开关复制 $\sigma$，同一共用率使三组两位乘积的均值全部相同，由同时反号对称性知联合律也相同。[推导与精确界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287420675) 另取四符号热谱制备，让标签通过误报通道。重新配重会改变两路之间的可分距离。[热谱的四符号算例](appendix-d-agreement-counts-and-height-reuse.md#ou-noisy-tag-refitted-height-reuse)给出精确的缩减比例。
 
 `ARGUED` 在保留或重抽模型中，可用一个比特读取原来的谐波，条件点击概率取 $(1-\Re(\overline Z_1Z_2))/2$。在全带宽中心泊松谱下令 $s=c_\eta t\log(1/t)$。当 $t\downarrow0$，共用与独立两端的点击概率分别渐近于 $s/2$、$3s/2$。在固定对称带宽下令 $s=\mu_2t^2$，其二阶矩 $\mu_2>0$，此时两种概率分别渐近于 $s/4$、$5s/4$。这是由共用时两相位相减后只剩 $t\Gamma$，独立时两个谐波的期望相乘得到的。
 
@@ -866,7 +866,7 @@ $$
 
 `MODEL / ARGUED` 如果仪器只保留每对曝光的无序喉道读数，怎样找回零点的符号并辨认路线？在单位三球的圆腰面上，从 $(e_1+e_3)/\sqrt2$ 到 $\cos C\,e_2-\sin C\,e_3$，取 $0<C<\pi/4$。两条大圆弧路线分别经 $e_3$ 和经 $e_1,e_2$，等长且同速。沿各路平行输运各自的初始切向量，所得终端方向 $u_1,u_2$ 正交。给两根指针配上共同的单位法向 $n$，使终端指针为 $(n+u_j)/\sqrt2$。第一档直接读数，第二档在终点施加同一个保向旋转。在有序横向标架 $(u_1,u_2)$ 中，把第二档方向定在 $(\pi/2-a)/4$ 与 $\pi/2+(\pi/2+a)/4$，其中 $a=2\arcsin(1/19)$。两根指针在 $n$ 上的平方投影都从 $1/2$ 升到 $21/40$。这一制备保持两根指针的内积，因而可用同一个保向旋转实现。
 
-取 [@thm-ou-ch03-imported-rh] 为临界线输入，从 $\pm\gamma_1,\pm\gamma_2$ 中选一个纵坐标，整组读数固定使用它。在每个素数 $p$ 上，将横向角度增加 $\alpha+\gamma\log p$，所得角度记为 $\theta$，并记 $x_p=4(\alpha+\gamma\log p)$。安装角 $\alpha$ 未知且整组共用。在角度 $\theta\pm\lambda$ 曝光，取 $\cos(4\lambda)=4/5$。把每个喉道读数 $F(\theta')=1/2+|\cos\theta'\sin\theta'|$ 变换为 $1-8(F-1/2)^2$，取两次的均值再除以 $4/5$。两档读数便是 $\cos x_p$ 与 $\cos(x_p+\pi/2\mp a)$。保留素数 $2,71,73,157$ 及档位的标签。一个素数上的两档读数可以任意失真，其余各个解码余弦的绝对误差至多为 $0.02595$ 时，即使两个候选可以各选安装角，仍可同时判定路线和带符号的纵坐标。首个歧义所需误差介于 $0.02595$ 与 $0.02597$，两个候选使用同一个绝对值为 $\gamma_2$ 的纵坐标，共同可信的素数为 $2$ 和 $157$。若只用三个素数，两个候选可只共用一个可信素数，并在该处调到两档读数完全相等。[四素数算例、误差界与歧义构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7363961150)
+取 [@thm-ou-ch03-imported-rh] 为临界线输入，从 $\pm\gamma_1,\pm\gamma_2$ 中选一个纵坐标，整组读数固定使用它。在每个素数 $p$ 上，将横向角度增加 $\alpha+\gamma\log p$，所得角度记为 $\theta$，并记 $x_p=4(\alpha+\gamma\log p)$。安装角 $\alpha$ 未知且整组共用。在角度 $\theta\pm\lambda$ 曝光，取 $\cos(4\lambda)=4/5$。把每个喉道读数 $F(\theta')=1/2+|\cos\theta'\sin\theta'|$ 变换为 $1-8(F-1/2)^2$，取两次的均值再除以 $4/5$。两档读数便是 $\cos x_p$ 与 $\cos(x_p+\pi/2\mp a)$。保留素数 $2,71,73,157$ 及档位的标签。一个素数上的两档读数可以任意失真，其余各个解码余弦的绝对误差至多为 $0.02595$ 时，即使两个候选可以各选安装角，仍可同时判定路线和带符号的纵坐标。首个歧义所需误差介于 $0.02595$ 与 $0.02597$，两个候选使用同一个绝对值为 $\gamma_2$ 的纵坐标，共同可信的素数为 $2$ 和 $157$。若只用三个素数，两个候选可只共用一个可信素数，并在该处调到两档读数完全相等。[四素数算例、误差界与歧义构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7363961150) 若改用三个经定向标定的档位，即使去掉素数标签，仍可由五份无序报告辨认首两对零点的带符号纵标，容许其中一份被任意替换。[三相位不变量与原始重叠误差界](appendix-g-native-phase-readouts.md#ou-prime-anonymous-signed-ordinate)
 
 `MODEL / ARGUED` 同一组档位也可用于梅林相位的差分读数。将探针 $\mathbf 1_{(0,1)}$ 按尺度 $A$ 膨胀并乘以 $A^{-1/2}$，在 $\rho=1/2+i\gamma$ 处除以原梅林响应，所得比值为 $A^{i\gamma}$。设仪器将其辐角相干地加到横向角度上。取 $k=1,3,5,7$，正向臂用 $A=2^k$ 并固定在第一档，互反臂用 $A=2^{-k}$ 并在两档分别读取。用正向臂的四倍相位减去每档互反臂的四倍相位，得到 $2\pi k(h+\delta)+q$ 及这个值减去 $\pi/2\mp a$，其中 $h=4\gamma\log 2/\pi$，$q$ 为常数截距，$\delta$ 以每指数的圈数计。每个指数上三臂共用的任意相位都在差分中消去。记录这八个差相之间的 $28$ 个带标签圆周距离。[前两个正纵坐标的区间证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
