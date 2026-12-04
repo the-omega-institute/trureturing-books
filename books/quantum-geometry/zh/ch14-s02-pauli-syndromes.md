@@ -12,6 +12,8 @@
 
 独立制备 $|H\rangle$ 和 $|J\rangle$，只测量两组计算基标签是否相等。成功算子 $K=\sum_{i\in V}|i\rangle\langle i,i|$ 把相等项的共同标签保留在一个量子寄存器中，仪器只记录相等标志。保留下来的每个 $i\in H\cap J$ 振幅相同，故成功后的态恰为 $|H\cap J\rangle$，其成功概率是 $|H\cap J|/(|H||J|)=1/|H+J|$。若先把两个输入都变到 Walsh 基，比较后再将成功态变回来，得到的则是 $|(H^\perp\cap J^\perp)^\perp\rangle=|H+J\rangle$。零空间、七条直线、七个平面和全空间对应的十六个态，在这两种有成功标志的操作下实现子空间格的交与和。它们也恰是 Klein64 的六种有序行列读法共用同一张实密度表时的全部纯态。 [§39.11.3 的相容条件](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3) · [分类与合成推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7412609747)
 
+若已知每份输入是这十六种三比特态中的同一个 $|H\rangle$，三份便可在宣布成功时无误识别 $H$。随机猜一个维数 $r\in\{0,1,2,3\}$，四种猜测都给正概率。测 $r$ 份的计算基，从 $H$ 中均匀取样，再测其余 $3-r$ 份的 Walsh 基，从 $H^\perp$ 中均匀取样。仅当两组样本的秩分别为 $r$ 和 $3-r$ 时接受。此时两个正交的生成空间维数之和为三，第一组必张成 $H$。每个 $H$ 都有正概率通过。知道 $H$ 后，可按经典说明在任意给定的有限深度反馈树上逐拍抽取正确地址，并按记录制备指定末帧。这项联合交付的最小固定批次通常就是三份，唯一例外是只做一拍且完全去相干，只须两份便可确定性交付。测第一份得地址 $(x,x)$，对第二份施等距映射 $|y\rangle\mapsto|y,y\rangle$ 留下末帧。[J.2 的地址反馈任务](appendix-j-s02-klein64-path-sampling.md#klein64-addresses-and-feedback-frame) · [识别方法与副本下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7421610022)
+
 为了在任意有限模式数 $N \in \mathbb{N}$ 与任意局部能级数 $p \in \mathbb{N}$（满足非零条件 `[NeZero p]`；注意此处 **$p$ 未要求是素数，且 $N$ 允许为 $0$**）的一般框架下刻画这套代数，源码模块 `StabilizerGenuineEntanglementCommutationRank` 定义了 $N$ 模式模 $p$ 泡利字结构 `PauliWord N p`，包含三个字段：
 
 - 离散相位指标 $\mathrm{phase} : \mathrm{ZMod}\,p$；
