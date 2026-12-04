@@ -69,7 +69,7 @@ T=5\ell/4+W=\ell(h^2+1/4),\qquad
 \tau=3\ell/4+W=\sqrt{T^2-(L_2/c)^2}=\ell(h^2-1/4).
 $$
 
-若两路都匀速且不停留，同时抵达将给出不同的 $\sqrt{T^2-(L_i/c)^2}$。这里的等价涵盖端点、到达事件、总固有时及用相同端点输入计算的 AXIOM-Ω 输出（例如端点堆平移）。太极 S 分界弧的恒速律有其自己的弧长标定。[S 弧的恒速标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)
+若两路都匀速且不停留，同时抵达将给出不同的 $\sqrt{T^2-(L_i/c)^2}$。这里的等价涵盖端点、到达事件、总固有时及用相同端点输入计算的 AXIOM-Ω 输出（例如端点堆平移）。太极 S 分界弧的恒速律有其自己的弧长标定。[S 弧的恒速标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration) 沿途钟速仍可通过[随机双时标的窗外点击](appendix-g-two-route-arrival-and-proper-time.md#ou-waist-click-frequency-crossing)或[中点参照的三次相干重叠](appendix-g-two-route-arrival-and-proper-time.md#ou-waist-prime-midpoint-overlap)比较。
 
 令 $t=\sqrt2\,a$、$x=b/2$。端点法线给出 $N_A\cdot N_C=N_C\cdot N_B=\cos t\cos x$ 及 $N_A\cdot N_B=\sin^2 t+\cos^2 t\cos(2x)$，故 $N_A\cdot N_B-(N_A\cdot N_C)(N_C\cdot N_B)=\sin^2 t-\cos^2 t\sin^2 x.$
 
@@ -100,7 +100,7 @@ $$
 
 沿实际走过的每一腿平行输运出发单位切向，再与抵达单位切向取内积。一转路线在拐角处正交，读数为零。三腿路线上，输运向量到 $B$ 时为 $-k$，沿中腿保持不变，最后一腿从 $C$ 沿 $\sigma k$ 出发，故读数为 $-\sigma$。即使只读取绝对值，闭加性误差半径小于 $1/2$ 时仍能辨别两条路线。若腰球面切平面中每个直角的角误差至多为 $\epsilon$，且各腿仍是测地线，则在 $0\le\epsilon\le\pi/4$ 时，一转读数绝对值至多为 $\sin\epsilon$，二转至少为 $\cos(2\epsilon)$。在平行标架中相加各次有向转角即得这两个界。当 $\epsilon<\pi/6$ 时，两类读数分离。仪器若改读沿途的径向法线，可在另一对同端点等长路线中比较[单个阈值位被抹去的界](appendix-g-fixed-clock-shutters.md#ou-waist-radial-bit-erasure)与[五次曝光解除配对后的判别界](appendix-g-fixed-clock-shutters.md#ou-waist-radial-unpaired-five-shutters)。
 
-还可以让两次实验从同一根指针出发。在腰球面的同一起始切平面中选定一个单位向量，比较它沿两路抵达同一端点后的方向。将每条路线沿同一条直达测地线闭合，按 Gauss–Bonnet 公式，围成的有向球面面积除以 $r_0^2$ 就是指针的额外转角。更一般地，设二转路三腿的角长 $A_1,B_1,C_1$ 均正，总和 $L<\pi$，并且存在同端点、同总长的一转路。依次记一转、二转路额外转角的绝对值为 $E_1,E_2$，则严格有 $E_1>E_2$。记端点张角为 $D$，取 $F(E)=\cos(D/2)[\cos(E/2)-\sin(E/2)]$。两腿的旋子乘积给出 $F(E_1)=\cos(L/2)$。三腿乘积给出的差 $F(E_2)-\cos(L/2)$ 有两种取值，分别是 $2\cos(B_1/2)\sin(A_1/2)\sin(C_1/2)$ 和 $\sin(B_1/2)[\sin((A_1+C_1)/2)-|\sin((A_1-C_1)/2)|]$。两式均严格为正，而 $F$ 在这些转角的范围内严格递减。将一转路取镜像，指针可得的两种夹角为 $E_1-E_2$ 与 $E_1+E_2$。在上例中，较小夹角在 $\sigma=+1$ 时为 $b^2+O(b^4)$，在 $\sigma=-1$ 时为 $5b^2+O(b^4)$。[旋子乘积推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313026427) · [独立球面面积计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313113855)
+还可以让两次实验从同一根指针出发。在腰球面的同一起始切平面中选定一个单位向量，比较它沿两路抵达同一端点后的方向。将每条路线沿同一条直达测地线闭合，按 Gauss–Bonnet 公式，围成的有向球面面积除以 $r_0^2$ 就是指针的额外转角。更一般地，设二转路三腿的角长 $A_1,B_1,C_1$ 均正，总和 $L<\pi$，并且存在同端点、同总长的一转路。依次记一转、二转路额外转角的绝对值为 $E_1,E_2$，则严格有 $E_1>E_2$。记端点张角为 $D$，取 $F(E)=\cos(D/2)[\cos(E/2)-\sin(E/2)]$。两腿的旋子乘积给出 $F(E_1)=\cos(L/2)$。三腿乘积给出的差 $F(E_2)-\cos(L/2)$ 有两种取值，分别是 $2\cos(B_1/2)\sin(A_1/2)\sin(C_1/2)$ 和 $\sin(B_1/2)[\sin((A_1+C_1)/2)-|\sin((A_1-C_1)/2)|]$。两式均严格为正，而 $F$ 在这些转角的范围内严格递减。将一转路取镜像，指针可得的两种夹角为 $E_1-E_2$ 与 $E_1+E_2$。在上例中，较小夹角在 $\sigma=+1$ 时为 $b^2+O(b^4)$，在 $\sigma=-1$ 时为 $5b^2+O(b^4)$。[旋子乘积推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313026427) · [独立球面面积计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313113855) 将这一夹角写入相干谱相位后，[二维记忆的切换阈值](appendix-a-waist-design-corrections.md#ou-waist-two-arm-memory-switch)决定路线差首项出现在哪个通道。
 
 把每段角长除以二，可把上述转角比较写成两个实分量的不等式。记 $\Phi(x,y)=2\arctan(y/x)$，$S=(\cos p\cos q,\sin p\sin q)$。二转路同向转弯时取 $\sigma=+1$、$T=(\cos b\cos(a-c),\sin b|\sin(a+c)|)$，异向转弯时取 $\sigma=-1$、$T=(\cos b\cos(a+c),\sin b|\sin(a-c)|)$。
 
@@ -713,7 +713,7 @@ $$
 
 其中 Hilbert–Schmidt 范数平方除以 $d$。该不等式仅保留截至 $Q$ 的正纵坐标出现。固定数估计保证对每个固定有限时间集总有某有限 $Q$ 使方括号为正。再由每组输运列映射单独验明的最小非零奇异值可得对应系数空间界，将时钟分离与标架校准条件数量化。
 
-若截断完整带符号零点律并重新归一，遗漏概率为 $\epsilon_Q$，任一 Gram 元改变至多 $2\epsilon_Q$，因为各被积量的模至多为一。截断矩阵作为有限特征和仍半正定。由零点计数及分部求和，固定 Poisson 宽度下带权尾为 $O(\log Q/Q)$。在等时钟实时直达／折行实例中，每个保留零点的谱因子精确为一，故归一后的谱截断不会改变 $1565/1577$。路径到制备的映射、共同校准及携带标记规定所测量的谱或几何比较。
+若截断完整带符号零点律并重新归一，遗漏概率为 $\epsilon_Q$，任一 Gram 元改变至多 $2\epsilon_Q$，因为各被积量的模至多为一。截断矩阵作为有限特征和仍半正定。由零点计数及分部求和，固定 Poisson 宽度下带权尾为 $O(\log Q/Q)$。在等时钟实时直达／折行实例中，每个保留零点的谱因子精确为一，故归一后的谱截断不会改变 $1565/1577$。路径到制备的映射、共同校准及携带标记规定所测量的谱或几何比较。 沿用第 12.1 节的逆平方制备时，[有限带宽的最优记忆与中点弦长](appendix-a-waist-design-corrections.md#ou-normal-clock-bandwidth-and-memory-rank)刻画窗口内标量钟读数的损失。
 
 原始出现律上的实时分离还有锐的统一首项系数。对跨度至多为固定 $B$ 的 $j\ge2$ 个不同有效时钟 $b_i=\kappa t_i$，令 $\delta=\min_{i\ne k}|b_i-b_k|\downarrow0$，保持 $j,B$ 固定。定义 $\beta(u)=(\sin(u/2)/(u/2))^2$、$\tau(x)=(1-|x|)_+$。则 $\beta(u)=\int_{-1}^1\tau(x)e^{iux}dx$ 且 $0\le\beta\le1$、$u^2\beta(u)\le4$。令 $Q_H(\nu)=\sum_\gamma\beta(\gamma/H)\cos(\nu\gamma)$。每个 Poisson 出现权至少为 $A\beta(\gamma/H)/(b^2+4H^2)$，故对标量或 Hilbert 值分组系数均有正形式比较
 
