@@ -21,6 +21,206 @@ $$
 
 以下子午部分的 $E,g$ 指子午算子；进入 Spin 部分后，$E,g_\pm$ 指两个 Spin 算子。它们共用 $p,D$，势与基态不同。[基过程的两尖端完备化](appendix-a-actual-normal-frame-dynamics.md#ou-global-normal-time-base)保留其独立的路径与全初态范围。
 
+## 保留有符号标架的有限时域极限 {#ou-retained-signed-limit}
+
+`MODEL / ARGUED` 实际体位置在尖端压掉了方向和标架。若保留实际法线与相干双侧旋子，原网格还能否同时趋近两尖端？答案是：在已规定的共同精度下，水平路径与 Brownian 微闭路对全部当前初态都有连续路径极限；Haar 完成记录还须满足下文的精确初始字条件。这里给出书面论证，不把基路径或径向谱定理当作标架路径的证明。
+
+令 $\bar I=[-u_*,u_*]$，并定义保留载体及实际体商
+
+$$
+\begin{aligned}
+\mathsf E&=\bar I\times S^2\times\operatorname{Spin}(3),\\
+\mathsf Q(u,v,q)&=\left((1+\sqrt2\sin\rho)/2,fv\right),\\
+S_v&=\exp[(\pi/2-\rho)v/2],\qquad (A,B)=(S_vq,\bar qS_v).
+\end{aligned}
+$$
+
+取三个欧氏坐标距离的和为 $d_{\mathsf E}$。实际法线为 $N=\sin\rho+v\cos\rho$。映射 $\Theta=(\mathsf Q,A,B)$ 在闭载体上连续且单射：$AB=N$ 给出 $u=\arcsin(\operatorname{Re}N)/\sqrt2$、$v=\operatorname{Im}N/|\operatorname{Im}N|$，再由 $q=\bar S_vA$ 恢复符号。因 $|\operatorname{Im}N|\ge1/\sqrt2$，这些比较映射及所用导数一致有界。$q$ 与 $-q$ 始终不同；$\mathsf Q$ 则把每个端点的整个 $S^2\times\operatorname{Spin}(3)$ 压成一个物理尖端。
+
+**共同精度与结论。** 使用[原网格与原钟](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion)，固定同一个 $C<\infty$：顶点误差至多 $Ch^5$，质量、电导和角速率的相对误差至多 $Ch^4$，且 $c_\delta h\le\delta\le C_\delta h$；保留完整球面、精确反向和反射匹配。对每列 $L\to u_*$、$n\to\infty$、$h=L/n$ 以及满足这些界的每种选择，不限制 $h/(u_*-L)$。初态可在顶点，或在任一已选非零水平边上，带任意进入有符号标架和原实际年龄。只要其**当前保留状态**律趋于 $\eta$，原连续水平路径就在每个有限 $[0,T]$ 上于 $C([0,T],\mathsf E)$ 弱收敛。此结论包括奇异角向、任意标架、端点质量及其混合。仅有体位置律不足以指定 $\eta$。
+
+记 $\beta=(1-\sin\rho)/2$、$X_i=e_i\times v$、$Y_i=e_i-v_iv$，$H_i=(X_i,\beta Y_iq)$。极限生成元及其 Itô 方程为
+
+$$
+\begin{aligned}
+\mathcal G&=D^{-1}\left[\partial_u(p\partial_u)+\sum_{i=1}^3H_i^2\right],\\
+dU&=(p'/D)dt+\sqrt{2p/D}\,dB_0,\\
+dV&=\sqrt{2/D}\sum_iX_i\,dB_i-2V D^{-1}dt,\\
+dq&=\sqrt{2/D}\,\beta\sum_iY_iq\,dB_i-2\beta^2qD^{-1}dt.
+\end{aligned}
+$$
+
+四个 $B_i$ 独立，但 $V,q$ 使用**同一组** $B_1,B_2,B_3$。恒等式 $\sum X_i(Y_i)=0$、$\sum Y_i^2=-2$ 给出所列漂移；径向平行输运恰保持 $q$，无额外径向规范项。完整角向／标架括号为
+
+$$
+\begin{aligned}
+d\langle(V,q)\rangle_t&=\frac2D\sum_i(X_i,\beta Y_iq)\otimes(X_i,\beta Y_iq)dt,\\
+d\langle V,q\rangle_t&=\frac{2\beta}{D}\sum_iX_i\otimes(Y_iq)dt,\\
+d\langle U,V\rangle_t&=d\langle U,q\rangle_t=0.
+\end{aligned}
+$$
+
+交叉括号一般非零。独立添加一组标架噪声会改变此水平过程。
+
+这些系数在紧载体上光滑，$D\ge1$。在环境邻域作光滑截断后，Picard、鞅最大值估计及 Gronwall 给出全局强解、路径唯一性和平方最大值稳定性。Itô 范数恒等式保持 $|V|=|q|=1$。径向系数在端点为零；连续性与唯一性使 $U$ 留在 $\bar I$，端点起步时 $U$ 恒定而 $(V,q)$ 仍演化。内部的停止对数距离具有有界漂移和括号，按[原非击中证明](appendix-a-actual-normal-frame-dynamics.md#ou-global-normal-time-base)排除有限时击中。故所得律保守、连续、Feller 且强 Markov。其物理尖端投影恒定；保留的端点律以指定的 $(v,q)$ 为输入。
+
+原连续 Neumann 带也收敛到它。同步耦合带解与全局解，以 $\epsilon=u_*-L$、$Z=U^L-U$ 及 $\psi(Z)=(|Z|-\epsilon)_+^2$ 比较。上切口 $Z\ge-\epsilon$，下切口 $Z\le\epsilon$，故两个调节项对 $\psi$ 均非正；$\psi'$ 连续，广义 Itô 公式没有局部时原子。原漂移／括号界与 Gronwall 得 $\mathbb E\sup_{t\le T}|U_t^L-U_t|^2\le C_T\epsilon^2$。对共同噪声下光滑的 $(V,q)$ 再用同一估计，得整个 $d_{\mathsf E}$ 的平方界。初始点的稳定性随后把它推广到任意弱收敛的保留初始律，包括切口和端点制备。
+
+## 从原钟到全初态有符号极限 {#ou-retained-signed-clock-proof}
+
+全初态微观结论需要直接检查有符号特征。沿用[共同精度的基证明](appendix-a-actual-normal-frame-dynamics.md#ou-global-normal-time-base)中的标称中心 $u_j$、实际纬度 $\widehat u_j$、原辅助速率 $G_n$、目的地钟 $\sigma_{xy}$，令 $\epsilon=u_*-L$。该处逐边计算给出
+
+$$
+\begin{aligned}
+f(u_j)&\ge c(\epsilon+h/2),\qquad 0<\sigma_{xy}\le C_1h^2,\\
+a_n(x)&=\sum_yG_n(x,y)\sigma_{xy},\qquad D_n=p(u_j)a_n,\\
+D_n&=D-p(L)1_{\rm outer}+O(h^2),\\
+\|D_n-D\|_\infty&\le C(h^2+\epsilon^2),\qquad c\le D_n\le C.
+\end{aligned}
+$$
+
+角向项用精确内积 $N_x\cdot N_y=1-\cos^2(\sqrt2\widehat u_j)(1-\cos\delta)(1-v_i^2)$ 求和；$\sum_i(1-v_i^2)=2$ 消去角向奇性。径向中点通量给出 $2p$，外行恰缺 $p(L)$。这解释了分母估计为何一致至尖端，而非使用发散的 $a_n$ 上界。
+
+在同一原辅助路径上取 $A_n(s)=\int_0^sa_n(X_r)dr$、$Y_t=X_{A_n^{-1}(t)}$，及原累计目的地钟 $R_n(t)=\sum_{r\le A_n^{-1}(t)}\sigma_{X_{r-}X_r}$。证明坐标 $Y$ 的生成元是 $B_n=G_n/a_n$；实际选边仍是原 $P_n=G_n/\sum_yG_n$，没有给物理路径添加指数等待。精确补偿给出
+
+$$
+\mathbb E\sup_{t\le H}|R_n(t)-t|^2\le4C_1h^2H,
+\qquad \frac{d\langle R_n-\operatorname{id}\rangle_t}{dt}
+=\sum_yB_n(Y_t,y)\sigma_{Y_ty}^2\le C_1h^2.
+$$
+
+坐标／钟的交叉括号为 $O(h)$，仍保留原边与其钟的相关性。固定网格上的二进时段最大值界及 Borel–Cantelli 给出 $R_n(t)/t\to1$，排除原累计时间的 Zeno 累积。
+
+在此坐标中，径向速率为 $p(u_j\pm h/2)(1+O(h^4))/(h^2D_n)$，角向速率为 $(1+O(h^4))/(\delta^2D_n)$，总速率至多 $Ch^{-2}$。实际法线短旋子与光滑 $S_v$ 的二阶展开，一致给出角向步的 $H_i$ 流二阶射流，余项 $O(\delta^3)$。因此配对步给出 $D_n^{-1}\sum H_i^2$，误差 $O(h)$。相对 $O(h^4)$ 的非光滑近似误差乘一次差分也只有 $O(h^3)$；不对误差求导。径向边严格保持 $v,q$，故两个径向交叉括号恰为零；角向漂移与所有坐标乘积的特征一致趋于上式，特别包括 $V/q$ 的交叉项。外行径向括号缺项仅为 $p(L)/D_n=O(\epsilon^2)$。
+
+保留移动切口调节，令 $\ell_h=L-h/2$、$k_n^\pm=p(L)/(hD_n)$ 于相应外行、其余为零，$K_n^\pm(t)=\int_0^tk_n^\pm(Y_s)ds$。径向分解为
+
+$$
+U_t=U_0+\int_0^tb_n(Y_s)ds+M_t^u+K_n^-(t)-K_n^+(t),
+\qquad b_n\longrightarrow p'/D
+$$
+
+一致成立，因补回缺项后是中心差分。$p(L)/h$ 未必趋零，不能预先删除 $K_n^\pm$。驱动和 $(V,q)$ 有有界漂移／括号及 $O(h)$ 跳长；其鞅增量满足 $\mathbb E\sup_{s\le r\le s+\zeta}|M_r-M_s|^4\le C(\zeta^2+h^2\zeta)$。分割并作并集界给出连续极限紧性。原区间 Skorokhod 映射把它传给 $U$ 与净调节。宽度趋于 $2u_*>0$；在驱动振幅小于半宽的时段不能交替触及两端，每个单侧调节增量由驱动振幅控制，故两者分别紧。$U^2$ 恒等式的调节项为 $-2\ell_h(dK_n^++dK_n^-)$，又给出 $\mathbb E(K_n^+(T)+K_n^-(T))\le C_T$。由 $\int(\ell_h\mp U)dK_n^\pm=0$ 传递各端点支撑。
+
+四阶界使鞅及乘积鞅一致可积，全部联合特征因而传到极限。角向噪声映射的核是 $\operatorname{span}(v)$；取其伪逆并在核内补独立 Brownian 分量，径向零系数处亦补独立分量，便表示出上述共享噪声 SDE，加向内调节。同步径向平方差中的调节项非正，Lipschitz 估计给出反射解唯一性，继而给出 $(V,q)$ 唯一性。无调节解本已留在区间内，故两个极限调节都为零。这一识别包含任意保留端点质量。
+
+钟的一致界使其单调广义逆在有限时段趋于恒等；实际弧与对应端点的 $\mathsf E$ 距离为 $O(h)$，连续极限模量遂恢复原连续路径。已选初始边的剩余时间至多 $C_1h^2$、当前到目的地距离 $O(h)$；走完原剩余弧后耦合原未来抽样，趋零时间平移不改变极限。紧载体上的弱初态收敛与已证路径稳定性完成全初态结论。
+
+原平稳边／年龄律未归一为 $\widehat w_xG_n(x,dy)ds$、$0\le s<\sigma_{xy}$，并条件取有符号 Haar。其起点质量为 $\widehat w_xa_n=hD_n(1+O(h^4))$。Riemann 和及弧直径界给出当前律趋于
+
+$$
+d\nu=Z^{-1}Ddu\,d\sigma\,d\mathrm{Haar},\qquad
+Z=(\pi-1/2)/\sqrt2.
+$$
+
+两 Haar 因子都为概率，不另乘双覆盖的二。反射为 $\mathcal R(u,v,q)=(-u,v,-vqi)$；每个 $H_i$ 对球面乘 Haar 无散度，原带对称性及路径收敛给出全局平稳可逆性。普通时间反射是条件平方范数；复合 $\mathcal R$ 只在其不变未来代数上有此正性，完整代数的测试 $u$ 给 $-\int u^2d\nu<0$。有限物理相位的反向还需原弧剖面交织，不能从辅助图可逆性推得。
+
+共同常数是现行联合结论的一部分。历史上若只要求固定 $L$ 的 $O_L(h^4)$，把角速率再乘 $1+(h/(u_*-L))^4$ 仍满足那个较弱合同；沿 $L=nu_*/(n+1)$、$h=u_*/(n+1)$，因子为二。取同样合法弧和更细有理逼近，内部极限却为 $D_2^{-1}[\partial_u(p\partial_u)+2\sum H_i^2]$、$D_2=2p+4\cos^2\rho$，在测试 $u^2$ 上已与 $\mathcal G$ 不同。它只反驳无共同精度的旧读法，不满足本节的共同 $C$，也不反驳现行基定理。
+
+若极限初始律没有保留端点质量，还可采用较弱的局部精度：在每个固定内部紧带上，顶点误差 $e_K$ 与相对速率／质量误差 $\eta_K$ 满足 $e_K/h^2+\eta_K/h\to0$，角步比较常数固定，并满足下文对应的合法性、累计钟／舍入与初始相位条件。停止的有符号测试误差为 $O_K(h+e_K/h^2+\eta_K/h)$；原钟在该带有正下界和有限上界，其鞅括号为 $O_K(h^2)$。故停止路径和钟联合收敛，逆钟给出同一停止水平律；微闭路按下文预算通过。再用内部对数非击中界和两层嵌套切口，使有限时段进入尖端小邻域的概率趋零，最后去掉初始小邻域的任意小质量。由此得局部精度下的内部联合定理，不把它扩成全端点初态定理。原平稳制备若采用此局部版本，还需其通量归一化及尖端质量紧性；共同 $C$ 已由上式直接保证这些条件。
+
+## 合法微闭路与 Brownian 全当前初态 {#ou-retained-literal-brownian}
+
+使用[原三角形、正根及精确钟](appendix-a-actual-normal-frame-dynamics.md#ou-actual-microloop-spin-limits)。每条实际法线短弧都须锐角且严格留在 $|\operatorname{Re}N|<1/\sqrt2$；对 $N\cos t+V\sin t$ 的实部分量，在端点及导数零点检验极值即可。三角形的三弧均在以基点为中心、半径 $2\arctan r<\pi/2$ 的凸球帽内；此半径加舍入裕量小于 $\pi/4-|\rho|$ 是所有平面／方向的充分条件。它不是必要条件。外行中心有 $h/2$ 后退量，水平角弧仅鼓出 $O(h^2)$，故对任意网格／尖端比均存在合法选择，例如足够小的有理 $r\asymp h^3$ 配更细舍入。
+
+保持 $\mathbb Q^4$ 与 $(\mathbb Q/\sqrt2)^4$ 图分别相容，固定精确基点、闭合、反向与反射符号。稠密图只给有理初态弱逼近；它不把可数有理律变成精确 Haar。实 Haar 标架可由有理旋子矩阵作用。轴上的恒等角边有零钟可省去，惰性双三角字虽终点恒等却有正钟，必须完整保留。严格法线边界只能作为极限保留面，不能成为有限弧。
+
+固定有限 $\lambda>0$、$\kappa>0$、$0<\alpha<1$。令 $d_\lambda=\kappa\lambda/[3(1-\alpha)]$，保持原 $M=\max(1,\lceil48d_\lambda/r^2\rceil)$，则 $\phi_r=\arctan r^2$、$\tau\sim r^4/(6d_\lambda)$、$\phi_r^2/(6\tau)\to d_\lambda$。要求 $r\to0$、$\tau=o(h^2)$ 及每圈实际旋子和钟误差为 $o(\tau)$。逐顶点误差 $\varepsilon_r\le r^8$ 给 $O(M\varepsilon_r)/\tau=O(d_\lambda^2r^2)\to0$；也允许更细舍入。所有受支持方向均须合法，不删选或重抽方向。
+
+原选边核的平均目的地钟有一致下界。辅助总离开率 $\lambda_n\le C/(ph^2)$，而 $a_n\ge c/p$，故 $\mathbb E[\sigma_{j+1}\mid\text{当前顶点}]=a_n/\lambda_n\ge ch^2$。将此式累加到首次越过水平时段 $H$，用超调至多 $C_1h^2$，先截断停止指标再单调收敛，得
+
+$$
+\mathbb E N_h(H)\le C(1+H/h^2).
+$$
+
+此处使用角向好轴及速率比较；尖端附近径向选择概率本身没有统一正下界。原分配 $\lfloor(1-\alpha)\sigma_j/(\alpha\tau)\rfloor$ 的总取整损失至多 $\tau N_h$，故趋零。独立对称六选闭路的 Taylor 余项为 $O(\phi_r^4/\tau)\to0$，漂移和括号为 $O(1)$，故其右乘游走在竖直时间中趋于 $d_\lambda\Delta_{\rm Spin}$。水平左输运与这些右增量精确交换；等距乘积的逐项误差由累计实际误差控制。钟分配于是给出
+
+$$
+\mathcal G_{B,\lambda}=\alpha\mathcal G+(\kappa\lambda/3)\Delta_{\rm Spin}.
+$$
+
+它把全部水平漂移和括号（包括 $V/q$ 交叉项）乘 $\alpha$；竖直独立噪声另加漂移 $-\kappa\lambda q$ 与括号 $2\kappa\lambda(I_4-qq^{\mathsf T})/3$。
+
+初态还可在已选单圈、其任意原子弧／年龄，或一条水平边所原分配的剩余块内。未抽取的后续闭路保持原独立六选律。已选单圈的剩余时间 $O(\tau)$、位移 $O(r)$；剩余原分配块总时间 $O(h^2)$，其新鲜对称选择的总漂移和括号也是 $O(h^2)$，最大值估计使其操作趋于恒等。走完该块再用全初态水平定理，证明全部这些当前初态在 $C([0,T],\mathsf E)$ 中收敛到 $\mathcal G_{B,\lambda}$。任意预先条件化的长同向字不属于这种新鲜选择初态。
+
+每个有限构造都有限；极限不提供固定物理弧长速率。在内部紧集，每圈长 $\asymp r$、钟 $\asymp r^4/d_\lambda$，故正竖直时段的总变差为 $d_\lambda r^{-3}$ 阶，微边数为 $d_\lambda^2r^{-6}$ 阶。
+
+## Haar 完成字与精确初始层 {#ou-retained-haar-initial-layer}
+
+保持原惰性双三角分布
+
+$$
+\mu_r=\tfrac12\delta_1+\tfrac1{12}\sum_{j=1}^3
+\left(\delta_{\exp(2\phi_re_j)}+\delta_{\exp(-2\phi_re_j)}\right).
+$$
+
+对 $r\to0$，$k$ 个独立字母弱趋于**有符号** Haar，当且仅当 $kr^4\to\infty$。基本表示乘子精确为 $(\cos^2\phi_r)^k=(1+r^4)^{-k}$，给出必要性。在每个固定次数 $m\ge1$，单步 Fourier 矩阵为 $I-m(m+2)\phi_r^2I/3+O_m(\phi_r^4)$，故小 $r$ 时其范数至多 $1-c_mr^4$。取幂消去每个非平凡固定表示，Peter–Weyl 一致逼近连续测试给出充分性，不需要全表示统一谱隙。所有有限卷积仍有可数支集，此处不作全变差 Haar 收敛断言。
+
+每个完整字还须有总钟 $\vartheta_n\to0$ 和总舍入误差趋零。共同细分数为 $M_H$ 时，总钟 $2k\tau(r,M_H)\sim16kr^2/M_H$；逐顶点误差 $\varepsilon$ 可用 $kM_H\varepsilon\to0$ 控制。$k$ 增长时，单独 $\varepsilon\le r^8$ 未必够，须按完整字选更细舍入。每个三角形回到同一基点，故法线／体位置偏移始终为 $O(r)$。
+
+在内部紧集，完整字的实际弧长为 $kr$ 阶，$kr^4\to\infty$ 迫使它发散。细分保持原弧迹及输运而减小对数钟，并未消除这项物理变差。
+
+从完成字或顶点起步，保留水平时间中强度 $\kappa\lambda$ 的每次 Poisson 到达及顺序，吸附到下一个原水平顶点，延误至多 $C_1h^2$。有限时段到达数几乎必然有限；全部追加钟、舍入与吸附误差遂趋零。将有限列表的增量耦合到 Haar 并对齐完成时间，得完成记录于 $J_1$ 中收敛到
+
+$$
+\mathcal G_{J,\lambda}=\mathcal G+\kappa\lambda(\Pi-I),
+$$
+
+其中 $\Pi$ 只平均有符号纤维。不同到达若在有限网格吸附到同一顶点仍按原序执行；连续 Poisson 列表最终分离，允许上述 $J_1$ 对齐。
+
+**初始未完成字。** 令 $z_n^-$ 为完成记录保存的字前状态，$z_n^c$ 为实际当前状态，$z_n^+$ 为执行原剩余字后的状态，剩余钟 $\varrho_n\le\vartheta_n+o(1)\to0$。在真正部分完成的情形，原记录先保持 $z_n^-$，在 $\varrho_n$ 跳到 $z_n^+$；恰已完成时记录就是 $z_n^+$。三者的法线／体坐标相差 $O(r)$，有符号标架却可相差一阶。
+
+对这个单字、完成后恢复原新鲜未来律的初始层，在每个固定 $T>0$ 上精确条件如下：
+
+- 原完成记录在 $[0,T]$ 上从 $\eta$ 收敛于目标 $J_1$ 律，当且仅当 $\mathcal L(z_n^-)\Rightarrow\eta$ 且 $d_{\mathsf E}(z_n^-,z_n^+)\to0$ 依概率。
+- 若 $\mathcal L(z_n^c)\Rightarrow\eta$，包含零时刻及正时刻的实际物理有限维观测从该当前态收敛于目标律，当且仅当 $d_{\mathsf E}(z_n^c,z_n^+)\to0$ 依概率。
+- 要让原记录与同一**联合当前制备**同时相容，还须 $d_{\mathsf E}(z_n^-,z_n^c)\to0$；单独的记录边际只需第一条，不要求这个更强耦合。
+
+第一条的必要性是 $J_1$ 在零点的紧性：趋零完成时刻处的非消失跳跃不能被固定零点的时间同胚移走。充分性由删除趋零大小的初始跳跃、趋零时间平移及新鲜未来的初态连续性得到。第二条的充分性由在 $z_n^+$ 重启得到；为证必要性，取 $(z_n^c,z_n^+)$ 的任一联合极限。其两时刻测试为 $\int f(c)P_tg(b)d\Gamma(c,b)$；若等于所称当前态律，令 $t\downarrow0$，强连续性迫使 $\Gamma$ 在对角线上。只相同的边际律不足以替代此条件。一般初态的正时间层由 $z_n^+$ 边际启动；这不改变其零时刻仍为 $z_n^c$ 的事实。
+
+若剩余 $m_n$ 个完整字母在已观测前缀条件下仍独立且服从 $\mu_r$，未完成的单个字母只有 $O(r)$ 偏移，那么实际剩余操作趋于恒等恰当 $m_nr^4\to0$ 依概率。充分性用 $\mathbb E|R-1|^2=2[1-(1+r^4)^{-m_n}]$ 及截断，必要性用相同基本表示。$m_nr^4\to s\in(0,\infty)$ 时，固定表示展开给出生成元 $\Delta_{\rm Spin}/3$ 的时间 $s$ 热律；趋无穷时为 Haar。若初始已条件化整串，字数本身不足：约 $r^{-2}$ 个同向字母已有非零极限转角，虽 $m_nr^4\to0$。此时仍应使用实际端点距离条件。
+
+**合法反例。** 在趋腰部的有理顶点取方向 $e_1$、字前 $q=1$，选有理 $r\asymp h^2$、$k=\lceil r^{-6}\rceil$、$M_H=\lceil r^{-10}\rceil$，逐顶点舍入至多 $r^{24}$。所有方向的球帽半径远小于 $ch$ 后退量；精确根、反向和同图条件均满足。完整字钟 $O(r^6)\to0$，总舍入误差 $O(r^8)\to0$，而 $kr^4\to\infty$。初始化在第一字母完成之后，第一字母按原律抽样，其因子趋于一；余下 $k-1$ 个字母仍按原独立律。因此 $z_n^c,z_n^-\to z_0=(0,e_1,1)$，剩余字却趋于 Haar。实际 $\operatorname{Re}q$ 在零时刻趋于一，在任意固定正时刻均值趋零；目标当前态半群满足 $P_t\operatorname{Re}q(z_0)\to1$ 当 $t\downarrow0$。完成记录也有趋零时刻的一阶跳跃。这直接反驳无条件的 Haar 全当前初态结论，未改未来到达律、未使用非法弧或旧 $O_L$ 误差。
+
+若初始还储存已经到达的字队列，不得删除它们。须对整个剩余队列要求总剩余钟趋零；完成记录另要求所有中间完成状态相对初始记录的最大偏移趋零，仅最终乘积抵消不够。普通未经条件化的 Poisson 过去在长度 $O(h^2)$ 的剩余水平边中留下待处理到达的概率是 $O_\lambda(h^2)$，任意初态条件化不自动继承此界。
+
+原平稳历时制备在每个固定标记下处于未完成字内的概率为 $O(\kappa\lambda\vartheta_n)\to0$，故是满足初始条件的一类制备。对满足相应条件的制备，物理连续标架有确定时刻有限维、按序前后态／时间和有界时间积分极限：用完成记录替换字内读数，积分误差至多为常数乘以总字内时间。物理体投影仍一致收敛，因为每字为闭合 $O(r)$ 偏移。连续物理标架不在 $J_1$ 中趋于真正跳跃律：$J_1$ 时间同胚下连续函数的一致极限仍连续。即使端点残差消失，也不能据此控制字内全部标架振幅。
+
+## 完整持续 RH 律与有界谱读数 {#ou-retained-rh-bounded-calculus}
+
+冻结的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)仍提供同一临界线输入。保持所有带符号纵坐标出现及解析重数的原权 $A/(w^2+\gamma^2)$，推前为 $\lambda=|\gamma|$ 的概率 $p_\lambda$；$\kappa$ 独立指定。先对每个有限标记证明以上初态、合法性和误差条件，再归一每个条件历时律，最后按原 $p_\lambda$ 混合。跨标记直接用未归一通量／屋顶重赋权，会改变甚至破坏该概率律。
+
+Riemann–von Mangoldt 计数与二进壳层给出 $q_R=\Pr(\lambda>R)=O(\log R/R)$。任一有界适用路径测试 $F$ 满足
+
+$$
+|\mathbb E F-\mathbb E[F\mid\lambda\le R]|
+\le2\|F\|_\infty q_R.
+$$
+
+有限截高只含有限出现，先传递各条件极限，再去尾，便证明完整律，亦允许任何趋无穷的归一截高与所述合法分辨率／切口联合趋近。标记相关制备须保留各条件初态及剩余字条件；在离散标记载体上的联合弱收敛给出有限截高要求。此论证不用统一 $\lambda$ 误差或高度矩。实际一阶高度矩发散，故不将条件到达数平均成有限期望；每个标记下有限率 Poisson 列表仍几乎必然有限。标记保持在 Markov 载体中，擦除持续标记一般不再是半群。
+
+在 $L^2(\nu)$ 中记 $H_0=-\mathcal G$、$C_{\rm S}=-\Delta_{\rm Spin}$。水平左输运与右纤维作用交换，故与条件 Haar 投影 $\Pi$ 及双不变 Casimir 强对易。两种平稳非负 Hamilton 算子为
+
+$$
+H_{B,\lambda}=\alpha H_0+(\kappa\lambda/3)C_{\rm S},\qquad
+H_{J,\lambda}=H_0+\kappa\lambda(I-\Pi).
+$$
+
+次数 $m$ 的附加能量分别为 $\kappa\lambda m(m+2)/3$ 与 $\kappa\lambda1_{m\ge1}$。$m=0$ 均为零，$m=1$ 相等，$m=2$ 已是 $8\kappa\lambda/3$ 与 $\kappa\lambda$；水平项也分别乘 $\alpha$ 与一。基本模式的一致不能推出整个算子相同。
+
+原连续带概率空间的嵌入为 $\mathcal J_Lb=\sqrt{Z/Z_L}1_{|u|<L}b$。同步路径比较先给连续测试的强热极限，收缩与稠密性推广至所有 $L^2$ 向量；在缩小的补空间加恒等半群后，Laplace 积分给强预解极限。预解谱演算给紧支撑连续能量函数的极限；逐向量谱截断控制高能尾，再得每个有界连续能量函数，包括幺正指数的强极限。相同证明适用于上述两种带扩展，标记方向以尾向量范数控制。任意不连续 Borel 能量函数的跨带极限需谱连续集条件；固定算子的有界 Borel 演算与标记去尾则分别成立。这里没有为原有限弧相位插值指定位置态 Hamilton 算子。
+
+一个无需基态或尖端发散读数的有界全局测试是 $F_0=(q-vqi)/\sqrt2$。Haar 消去交叉项使 $\|F_0\|_{L^2(\nu)}=1$；它中心奇、反射偶、$\Pi F_0=0$ 且 $C_{\rm S}F_0=3F_0$，但未必是 $H_0$ 本征向量。逐分量复化后，对独立的完整标记制备，令 $c_B=\alpha,c_J=1$，则
+
+$$
+\langle F_0,e^{-tH_X}F_0\rangle
+=\langle F_0,e^{-tc_XH_0}F_0\rangle L_{\rm RH}(\kappa t),\qquad t\ge0.
+$$
+
+几何热因子在有限时间严格正，因为是非零向量正谱测度对严格正指数的积分。实谱时间则在基本扇区使用有界恒等式 $e^{itc_XH_0}e^{-itH_{X,\lambda}}=e^{-i\kappa\lambda t}I$，积分后取实部得到完整带符号 RH 余弦；不除以可能为零的幺正相关。此交互绘景恒等式是谱演算，不是已导出的物理操作。下文原 Spin 基态的严格束缚、双尾紧性和单位模态仍各由其完整谱证明负责；不能由本节有界因子反推。
+
+保留端点的数学完备化、共同改号的 Hopf 状态商、双侧操作数的共同符号核及 64 个有限门地址各有不同观测合同。以上有限时域定理不选择物理尖端制备、$\alpha,\kappa$、度量／能量耦合或一次／两次正交的物理等价。接下来回到内部平稳载体，证明原径向谱及其可归一模式。
+
 ## 法线输运与持续 RH 标记 {#ou-radial-rh-setting}
 
 在固定正则带上先取 $d=2,3$、$m=d-1$，记 $a(u)=\|dN\|_g^2$、$p=f^m$，使用基密度正比于 $ap$ 且条件标架为 Haar 的平稳律 $\mu_e$。其正自伴 Hamilton 算子为 $H_0=-a^{-1}\mathcal L_H$；全局三维实现的闭形式在下文给出。令 $\Pi$ 为切标架纤维上的条件 Haar 平均。

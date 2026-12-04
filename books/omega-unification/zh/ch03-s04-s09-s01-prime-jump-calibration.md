@@ -397,6 +397,8 @@ $$
 
 即使 $\phi$ 在实轴处处非零，卷积根条件仍有内容。例如 $X=J-p$，其中 $J$ 以概率 $p$ 取一、以概率 $1-p$ 取零，$0<p<1/2$。它满足 $|\phi(\xi)|\ge1-2p>0$。若 $X$ 是两个独立同分布增量之和，增量支撑中的任意两点 $x<y$ 都会让和的支撑包含 $2x,x+y,2y$，与 $X$ 的两点支撑矛盾；单点增量也只给单点和。这只钟的单时长读数可以准确辨认，但无法延拓为任意时长的独立增量钟。
 
+实际零点的完整差分律给出另一种边界情形。它恰好允许一段或两个独立同分布的等时段，在有限精度下也能用两处频率排除全时长延拓。[素数平方附近的两段标定](ch03-s04-s09-two-leg-clock-sharing.md#ou-zero-difference-two-clock-steps)
+
 ### 整条延迟曲线、短区间与有限采样 {#jump-what-delay-data-identify}
 
 [整条延迟曲线、短区间与有限采样](ch03-s04-s09-prime-power-local-recovery.md#prime-local-what-delay-data-identify)

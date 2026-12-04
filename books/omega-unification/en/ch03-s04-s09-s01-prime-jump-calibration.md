@@ -397,6 +397,8 @@ If each sample can have its own unrecorded timing error, these three values can 
 
 The root condition matters even when $\phi$ is nowhere zero. Take $X=J-p$, where $J$ equals one with probability $p$ and zero with probability $1-p$, with $0<p<1/2$. Then $|\phi(\xi)|\ge1-2p>0$. If $X$ were the sum of two independent, identically distributed increments, any two points $x<y$ in their support would put $2x,x+y,2y$ in the support of the sum. The two-point law of $X$ rules this out, and a single-point increment also gives a single-point sum. The observed law at this duration is identifiable, yet it admits no independent-increment extension to all durations.
 
+The complete difference law of actual zero ordinates gives another boundary case. It allows exactly one or two equal-duration segments with independent, identically distributed increments. Two frequencies can rule out an all-duration extension even at finite precision. [Two-increment calibration near a prime square](ch03-s04-s09-two-leg-clock-sharing.md#ou-zero-difference-two-clock-steps)
+
 ### Complete delay curves, short intervals and finite samples {#jump-what-delay-data-identify}
 
 [Complete delay curves, short intervals and finite samples](ch03-s04-s09-prime-power-local-recovery.md#prime-local-what-delay-data-identify)
