@@ -106,6 +106,14 @@ $$
 
 `NUM` 取表中前十万条正纵坐标，按最后一条表值设 $T$。在 $p=13$ 的正调谐 $\omega_+$ 上得 $\Im M_+\approx-0.0540072$，相应单次判准率约 $0.527004$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404910416)
 
+<a id="mirror-arc-qomega-relative-phase-zero"></a>
+
+**实仪器怎样读出两路的相对相位？** `MODEL` 一路相位 $\theta$ 表示制备 $(e_1+e^{i\theta}e_2)/\sqrt2$。等概率比较 $(\theta,\varphi)$ 与 $(\theta,-\varphi)$ 两种制备，抽出的相位标签对观察者不可见。令 $Y$ 为泡利矩阵 $\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$。算子 $Y\otimes Y$ 有实矩阵元，两种结果的投影 $(I\pm Y\otimes Y)/2$ 均为有理矩阵。
+
+`ARGUED` 记 $U=\mathbb E[\sin\theta\sin\varphi]$。用 $(I+\cos\theta\,X+\sin\theta\,Y)/2$ 展开单路密度，其中 $X$ 为泡利翻转矩阵。两个联合态之差在实测量可见的部分为 $(U/2)Y\otimes Y$，所以最优单次判准率为 $(1+|U|)/2$，测量上述两个投影即可达到。取 $\theta=\gamma\log p$，在 $0<\gamma\le T$ 的非平凡零点上按重数抽取，其中 $p$ 是固定素数。两路独立抽取时 $U=(\mathbb E\sin\theta)^2$；共享同一个零点时 $U=\mathbb E\sin^2\theta$。后一种判准率为 $3/4-\mathbb E[\cos(\gamma\log(p^2))]/4$。由[书中冻结的经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)与[尖截断兰道和](appendix-c.md#尖截断的陆道和)，其渐近值为 $3/4+(\log p)/(4p\log T)+o_p(1/\log T)$。两种采样的判准率之差恰为 $\operatorname{Var}(\sin\theta)/2$。
+
+`NUM` 在表列的前十万个正纵坐标上，$p=2$ 时独立与共享两种判准率分别约为 $0.50000000$ 和 $0.76032617$；$p=13$ 时分别约为 $0.50000000$ 和 $0.75586367$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404979520)
+
 <a id="mirror-arc-qomega-native-query-parity"></a>
 
 **同一隐藏卦门的一次与两次调用分别能读出什么？** `MODEL` 在有序基 $(1,\mathbf i,\mathbf j,\mathbf k)$ 中，令 $a,b\in\{-1,1\}^3$ 为按 $(\mathbf i,\mathbf j,\mathbf k)$ 排列的左右卦符号，采用[本章的门](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-native-second-cut) $H(q)=u_a q\bar u_b$。记 $\epsilon=\prod_{t=1}^3a_tb_t$，六个符号中的负号有偶数个时为 $+1$，有奇数个时为 $-1$。两类等先验，每类内均匀抽取地址。每次试验只抽一次，两个并行寄存器调用同一个地址。观察者只可相干调用四维寄存器上的信道，可自带辅助参考寄存器。
@@ -113,6 +121,24 @@ $$
 `ARGUED` 约定 $\mathrm{vec}(M)=\sum_{r,s}M_{rs}|r,s\rangle$。对 $|\Phi_4\rangle=\sum_{t=0}^3|t,t\rangle/2$ 的第一半使用信道，一枚门对归一化 Choi 矩阵的贡献是 $|\mathrm{vec}(H)\rangle\langle\mathrm{vec}(H)|/4$。门矩阵元对左右符号各至多一次，信道项对每侧各至多二次。乘以六符号的积后在全部地址上平均，每项都因有符号未成对而消去。两类平均信道完全相同，逐项复算其 Choi 矩阵均为 $I_{16}/16$。即便带参考寄存器，一次输出也相同，最优判准率为 $1/2$。若每次都在同一奇偶类内独立重抽地址，任意多次调用这个退极化信道的判准率仍为 $1/2$。
 
 `ARGUED` 写 $M_{r,s}(q)=r q\bar s$，$v_{r,s}=\mathrm{vec}(M_{r,s})/2$。制备 $v_{\mathbf i,\mathbf i}$，其中 $M_{\mathbf i,\mathbf i}=\mathrm{diag}(1,1,-1,-1)$。两个寄存器各作用一次相同的 $H$，输出 $\mathrm{vec}(HM_{\mathbf i,\mathbf i}H^\top)/2$。因 $HM_{\mathbf i,\mathbf i}H^\top=M_{u_a\mathbf i\bar u_a,u_b\mathbf i\bar u_b}$，左符号积为正时第一轴到带符号的 $\mathbf j$，为负时到带符号的 $\mathbf k$；右侧同理。四条 $v_{r,s}$（$r,s\in\{\mathbf j,\mathbf k\}$）两两正交。测量它们各自的秩一投影及十六维空间中余下的正交补，每条射线对应 $16$ 个地址，补空间概率为零。两轴相同给偶、不同给奇，所有地址均可判准。每个单独寄存器的边缘密度都是 $I_4/4$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405115791)
+
+<a id="mirror-arc-qomega-minimal-pair-probe"></a>
+
+**这两次调用可以用多简单的仪器判读？** `MODEL` 沿用[隐藏门实验](#mirror-arc-qomega-native-query-parity)，以 $(0,1,2,3)$ 标记四元数坐标 $(1,\mathbf i,\mathbf j,\mathbf k)$。在两个寄存器制备 $(|00\rangle-|33\rangle)/\sqrt2$，各通过一次同一隐藏地址，两台检测器分别读出坐标编号。
+
+`ARGUED` 偶地址给带符号的置换矩阵，奇地址给每项绝对值皆为 $1/2$ 的实正交矩阵。对标量输入，这从两组三个符号的差异位数直接得到。其余坐标列只需用四元数坐标单位共轭右旋量，翻转偶数个符号，故同一判据适用于每列。一般地，给实系数 $s,t\ge0$ 且 $s^2+t^2=1$，态 $s|00\rangle-t|33\rangle$ 的输出系数矩阵是 $H\operatorname{diag}(s,0,0,-t)H^\top$。偶地址使两个坐标必然相同。奇地址使四个对角系数皆为 $(s-t)/4$。猜相同为偶、不同为奇，等先验成功率为 $1-(s-t)^2/8$。取 $s=t=1/\sqrt2$，全部 $64$ 个地址判准。
+
+`ARGUED` 若跨两次调用只制备乘积态，把每个偶地址和只翻转第一个左符号的奇地址配成一对。其相对门 $W$ 满足 $(W+W^\top)/2=I/2$，因相应左旋量内积为 $1/2$。任何单次纯输入的两个可能输出的内积实部皆为 $1/2$，加局部参考寄存器也如此。两次乘积输入的输出重叠幅绝对值至少 $1/4$，两态不正交。故纯并行输入达到确定判别所需的最小施密特秩为二。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405253149)
+
+<a id="mirror-arc-qomega-serial-three-query"></a>
+
+**只有一个持续演化的寄存器，几次调用能判准卦门奇偶？** `MODEL` 保留[隐藏门实验](#mirror-arc-qomega-native-query-parity)的等先验和类内均匀选址，每轮保持同一地址。给观察者一个四维寄存器，可制备任意初态、在调用之间施行已知的幺正控制、最后作任意测量。本实验中没有额外的量子存储或中途测量记录。
+
+`ARGUED` 两次串行调用之间插入任一复幺正矩阵 $C$。对单位初态 $x$，终态向量为 $HCHx$。[一次调用隐藏门实验中各奇偶类的归一化 Choi 恒等式](#mirror-arc-qomega-native-query-parity)给出，两个奇偶类分别都满足 $\mathbb E[H_{ik}H_{\ell j}\mid\epsilon]=\delta_{i\ell}\delta_{kj}/4$。逐项收缩后，两个终态系综有相同的向量均值 $v=C^\top x/4$，平方长度为 $1/16$。由于协方差半正定，两个平均密度都含有公共正半定部分 $vv^\dagger$。各自减去它后，剩余迹均为 $15/16$，故等先验时两次串行调用的判准率至多 $1/2+(15/16)/2=31/32$。混合初态按纯态分解也满足此界。
+
+`ARGUED` 三次调用足够。从标量坐标 $1$ 出发，先施 $H$ 两次，再施已知门 $M_{\mathbf i,\mathbf i}(q)=\mathbf i q\bar{\mathbf i}$，最后再施 $H$。两侧旋量均有三次方 $-1$，故 $H^3=I$，前两次合成 $H^\top$。终态为 $(HM_{\mathbf i,\mathbf i}H^\top)(1)$。两条转后坐标轴相同时终态在 $[1]$，相异时在 $[\mathbf i]$。测坐标即可逐地址确定奇偶，因此在这个单寄存器可逆模型中，最少调用次数恰为三。
+
+`CERT` 逐一生成 $64$ 个 $4\times4$ 有理门矩阵。对每组 $32$ 个矩阵，把归一化向量 $\operatorname{vec}(H)/2$ 的外积取平均，均得 $I_{16}/16$。再逐个作用上述三次调用，全部 $32$ 个偶地址到达 $[1]$，全部 $32$ 个奇地址到达 $[\mathbf i]$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7405472241)
 
 ## 地址因子之间的共相位
 
