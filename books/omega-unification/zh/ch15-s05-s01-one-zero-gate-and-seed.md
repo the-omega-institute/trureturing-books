@@ -115,7 +115,19 @@ $$
 \quad 0<\lambda<\infty.
 $$
 
-固定预算低于门槛时，$t\downarrow0$ 的风险差为 $\Theta(t)$。两标记中，第一非匹配地址的质量和第二标记提供的判别曲率各贡献一个 $t$，给出平方系数。有限高度保留一致上下界及原有充分标签增长范围。完整实验、门槛证明、上下界和有界抖动转移见[附录 G 的混合制备分析](appendix-g-native-random-mixture.md#ou-native-random-mixture)。已证可逆的有向 Hopf 双侧记录同样适用，种子保真度粗化的混合风险阶仍需另行分析。
+固定预算低于门槛时，$t\downarrow0$ 的风险差为 $\Theta(t)$。两标记中，第一非匹配地址的质量和第二标记提供的判别曲率各贡献一个 $t$，给出平方系数。有限高度保留一致上下界及原有充分标签增长范围。完整实验、门槛证明、上下界和有界抖动转移见[附录 G 的混合制备分析](appendix-g-native-random-mixture.md#ou-native-random-mixture)。已证可逆的有向 Hopf 双侧记录同样适用。
+
+**一侧连同种子保真度。** 若可见记录改为 $Y=(A,C)$，$C=(1-d_H(A,B)/2)^2$，仍以相同 $Y$ 的完整 $(\gamma,Y)$ 为基准，则原生匹配得分可能为负。具体地，在 $x=(e,e,e,9/10,-e,-e)$ 且 $0<e<1$ 时，原生单元恒为 $((+,+,+),0)$，其得分是 $\beta(11e/3-3/10)$，在 $e=9/110$ 穿过零。这个有符号的原生方向改变了混合比例系数。固定 $0<a<1$ 和任意正率 Poisson 计数，对所有 $0<t\le1$、整数 $L\ge1$ 一致有
+
+$$
+\begin{aligned}
+\Delta^{\rm post}_{h,L}(t)&=\Theta_{a,\lambda}(tL^{-2}),\\
+\Delta^{\rm pre}_{h,L}(t)&=\Theta_{a,\lambda}
+\bigl(\max\{tL^{-2},t^{11/6}L^{-1/3}\}\bigr).
+\end{aligned}
+$$
+
+两项在 $L\asymp t^{-1/2}$ 交叉。两标记损失在原生方向的平方误差权重为 $t$，在其余五个方向为 $t^2$，所得六维失真矩阵的行列式为 $\Theta(t^{11})$。先看 $Y$ 后只需编码一个标量。右侧连同 $C$ 的记录有相同结论，$t=0$ 时风险差精确为零。[附录 G 的保真度混合证明](appendix-g-native-random-mixture.md#ou-native-mixture-fidelity)给出构造性上界、含实际 $\Pr(J=2)$ 的下界及全部依赖。它还对均值有界的独立 Binomial 或 Poisson 计数给出有限高度估计。若两标记质量有正下界，后置 $L\le c\log T$、前置 $L\le c\max\{\log T,t^{5/2}(\log T)^6\}$ 是保留同阶的充分范围。新增结论为本制备模型内的书面证明，算术部分沿用前述冻结 RH 与 Landau 输入。
 
 ## 同一零点制备的一次与两次正交更新 {#ou-one-zero-native-axis-ticks}
 

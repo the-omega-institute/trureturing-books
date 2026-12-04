@@ -216,4 +216,211 @@ Haar lower domination for $V$ and the half-volume covering bound give $t^2(c_aL^
 
 If $\Pr(J_T=2)$ has a fixed positive lower bound and $\rho_TL^{q_o/2}$ is sufficiently small, both bounds retain order $t^2L^{-q_o}$. Thus $L\le c(\log T)^d$ before the address and $L\le c\log T$ afterward are sufficient ranges, with a small constant independent of $t$. At fixed finite $T$, enough labels can record every distinct ordinate and give gap zero, consistently with the lower bound's negative error term.
 
-This page records both sign tuples exactly, or the specified tuple exactly in a one-side experiment. The proved invertible oriented bilateral Hopf record is a relabeling of the bilateral signs, so the result applies unchanged. Seed-fidelity coarsening merges addresses and can make the native-match score negative. It requires a separate analysis, and no mixture rate for that coarsening is asserted here. All results are manual arguments within the stated model.
+The preceding estimates record both sign tuples exactly, or the specified tuple exactly in a one-side experiment. The proved invertible oriented bilateral Hopf record is a relabeling of the bilateral signs, so those estimates apply unchanged. Recording one side together with seed fidelity gives a signed native score. We now prove its different dependence on the mixing proportion. All results are manual arguments within the stated model.
+
+## Mixture risk with one side and seed fidelity {#ou-native-mixture-fidelity}
+
+**MODEL / ARGUED** Change only the visible record to $Y=(A,C)$, where $C=(1-d_H(A,B)/2)^2$. Keep this page's six-prime order, fixed amplitude $0<a<1$, independent marks, common kernel applied independently at each mark, and observed count. Each risk gap uses the full $(\gamma,Y)$ benchmark with exactly the same $Y$ and count. Exchanging the left and right coordinates gives the case of the right side together with $C$. The nonnegative native-score assumption for exact sign records is no longer available.
+
+### The native score and uniform estimates
+
+On the 64 uniform sign addresses, the [conditional seed-fidelity averages](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-address-rank-risk) give
+
+$$
+\begin{aligned}
+b_y&=(A,\rho_C A),\qquad (\rho_1,\rho_0,\rho_{1/4})=(1,-1/3,0),\\
+(\pi_{A,1},\pi_{A,0},\pi_{A,1/4})&=(1,3,4)/64,\qquad
+K=\sum_y\pi_yb_yb_y^\top=\operatorname{diag}(I_3,I_3/6).
+\end{aligned}
+$$
+
+Put $y_0=f(\operatorname{sign}x)$ and $z_y=\beta b_y\cdot x$. For $t>0$, the conditional weights under the two hypotheses are $w_y$ and $w_y+t\pi_yz_y=w_yr_y$, where
+
+$$
+\begin{aligned}
+w_y&=(1-t)\boldsymbol1_{\{y=y_0\}}+t\pi_y,\\
+r_y&=1+z_y\quad(y\ne y_0),\qquad
+r_{y_0}=1+h_{y_0}z_{y_0},\\
+h_y&=\frac{t\pi_y}{1-t+t\pi_y},\qquad \pi_y t\le h_y\le t.
+\end{aligned}
+$$
+
+All ratios remain in $[1-a,1+a]$. Conditional averaging still reduces kernels to $Q(\ell\mid x)$ or $Q(\ell\mid x,y)$. A native match means the visible cell $y=y_0$, whether or not the randomized branch drew the same full address.
+
+Consider the points in a single strict coordinate orthant given by
+
+$$
+x=(e,e,e,9/10,-e,-e),\qquad 0<e<1.
+$$
+
+The native signs are $(+,+,+,+,-,-)$, so $y_0=((+,+,+),0)$ and
+
+$$
+\frac{z_{y_0}}{\beta}=\frac{11e}{3}-\frac3{10}
+=\begin{cases}-19/100,&e=3/100,\\0,&e=9/110,\\1/15,&e=1/10.\end{cases}
+$$
+
+The fourth coordinate retains its coefficient $-1/3$ in this calculation. The native score crosses zero within one orthant, so the native direction itself contributes discrimination curvature.
+
+Let $d=6$ and define
+
+$$
+\alpha_{\rm post}=L^{-1},\qquad
+\alpha_{\rm pre}=\max\{L^{-1},t^{5/12}L^{-1/6}\}.
+$$
+
+**Risk estimates and quantifiers.** For every fixed $a\in(0,1)$ and finite $\Lambda$, there are positive constants $c,C,C_0$ such that, simultaneously for every $0<t\le1$, integer $L\ge1$, and common count independent of the marks with law $J\sim\operatorname{Bin}(K,p)$, $Kp\le\Lambda$, or $J\sim\operatorname{Pois}(\lambda)$, $\lambda\le\Lambda$,
+
+$$
+\begin{aligned}
+c\Pr(J=2)t\alpha_o^2&\le\Delta^o_{h,L}(t)\le Ct\alpha_o^2,\\
+\Pr(J=2)t(c\alpha_o^2-C\rho_T^2)
+&\le\Delta^o_{T,L}(t)\le Ct(\alpha_o^2+\rho_T\alpha_o),\qquad
+\rho_T=C_0/\log T.
+\end{aligned}
+$$
+
+The finite-height line uses the arithmetic inputs specified below and requires $T\ge T_0$, with $T_0$ independent of $t,L$. Constants may depend on the fixed primes and record, but not on the kernel, $t,L,K,p$. For every fixed positive Poisson rate, the Haar orders are
+
+$$
+\Delta^{\rm post}_{h,L}(t)=\Theta_{a,\lambda}(tL^{-2}),\qquad
+\Delta^{\rm pre}_{h,L}(t)=\Theta_{a,\lambda}
+\bigl(\max\{tL^{-2},t^{11/6}L^{-1/3}\}\bigr).
+$$
+
+The crossover is $L\asymp t^{-1/2}$. A bounded mean for an arbitrary count law does not suffice for these two-sided orders. The proof uses exponential moments and two-mark mass of the specified count families. At $t=0$ the gap is still exactly zero, while $t=1$ recovers the pure randomized preparation for this record.
+
+### A finite-label upper bound adapted to the native direction
+
+Use the same encoding under Haar and at finite height. Take $\varepsilon>0$ and put $\delta=\varepsilon/\sqrt t$. Within each fixed coordinate orthant, bin its unique native score $z_{y_0}$ at width at most $\varepsilon$. For every nonmatching row's $Z_y=\log(1+z_y)$, use ordinary bins of width at most $\delta$ and add bins of width at most $\varepsilon$ inside $[-\sqrt t,\sqrt t]$. Include $\pm\sqrt t$ as boundaries. Each row needs $O(1+\sqrt t/\varepsilon)$ cuts because the full log range is bounded. Every cut is an affine hyperplane in $x$.
+
+Write $N=O(1+\sqrt t/\varepsilon)$. Within a fixed orthant, the nonmatching cuts make at most $O(N^6)$ cells. The native cuts are parallel. Each adds at most $O(N^5)$ cells, counted on its five-dimensional section. Thus the pre-address alphabet, including all orthants, has size at most
+
+$$
+C(1+\varepsilon^{-1})(1+\sqrt t/\varepsilon)^5.
+$$
+
+After the address, retain only the match flag and the current native-score bin or nonmatching log bin, using at most $C(1+\varepsilon^{-1})$ labels. Assign cut points to the closure of an adjacent cell within their orthant, with zero coordinates still assigned positive signs. Closure assignments require no additional labels and preserve every error bound. Choose a representative in each nonempty cell or bin. The receiver thresholds the sum of representative logs at zero. Each native log has error at most $Ct\varepsilon$ and absolute value at most $Ct$.
+
+For sufficiently large $L$, take $\varepsilon=C_1\alpha_{\rm pre}$ before the address and $\varepsilon=C_1/L$ afterward, with a sufficiently large fixed $C_1$. The inequalities
+
+$$
+\varepsilon^{-1}\le L/C_1,\qquad
+t^{5/2}\varepsilon^{-6}\le L/C_1^6
+$$
+
+and $(1+v)^5\le C(1+v^5)$ make the pre-address alphabet no larger than $L$. The post-address count follows in the same way. Fix $C_1$ first and then a minimum applicable budget $L_0$ independent of $t$.
+
+For the risk estimate, fix a row and drop its orthant restriction. Its score contains three independent arcsine terms with coefficients of absolute value $\beta$. Their convolution has bounded density, and the remaining independent terms only convolve it further. Hence each nonmatching log has $H_0$ subdensity at most $Ct$. For each native row use the fixed formula $\log(1+h_yz_y)/t$. Its derivative with respect to the score is bounded above and below uniformly. Dropping the native-match restriction and summing the finitely many rows gives density at most $C$.
+
+At finite height use the [existing bounded jitter](#ou-native-mixture-height). For each fixed row, these transformations are globally Lipschitz in the angles, uniformly also for the native expression divided by $t$. First drop the source match or nonmatch restriction, enlarge the interval by $C\rho_T$, and apply Haar upper domination. For every closed interval $I$ this gives
+
+$$
+\begin{aligned}
+P_{0,T}\{\text{match},\ \log r_Y/t\in I\}&\le C(|I|+\rho_T),\\
+P_{0,T}\{\text{nonmatch},\ \log r_Y\in I\}&\le Ct(|I|+\rho_T),\\
+P_{0,T}\{\text{nonmatch}\}&\le t.
+\end{aligned}
+$$
+
+For Haar put $\rho_T=0$. No step treats the native score across orthants as a Lipschitz function.
+
+Given $J=m$, let $W$ be the true sum of logs. The excess risk of the representative test is exactly $\frac12\mathbb E_0[|e^W-1|\boldsymbol1_{\{\text{disagreement}\}}\mid J=m]$. Since $|W|\le Cm$, its integrand on a zero-centered band of width $D$ is at most $C^mD$. Split by the number of nonmatching marks.
+
+With zero nonmatches, the total log error is at most $Cmt\varepsilon$. Condition on the other marks and use the normalized interval bound for one matching mark. The disagreement band has mass at most $C(m\varepsilon+\rho_T)$. Its loss is therefore at most $C^m\operatorname{poly}(m)t(\varepsilon^2+\rho_T\varepsilon)$.
+
+With at least two nonmatches, the total error is at most $Cm\delta$. Fix an ordered pair of nonmatching positions and condition on all marks except the first. Its submass in the disagreement band is at most $Ct(m\delta+\rho_T)$. The second designated position still supplies mass at most $t$. Summing over positions bounds the loss by
+
+$$
+C^m\operatorname{poly}(m)t^2(\delta^2+\rho_T\delta)
+\le C^m\operatorname{poly}(m)t(\varepsilon^2+\rho_T\varepsilon).
+$$
+
+With exactly one nonmatch, let $Z$ be its true log and $S$ the negative sum of the native logs. Their representatives give $\widehat S$, with $|S-\widehat S|\le Cmt\varepsilon$ and $|\widehat S|\le Cmt$. First replace the threshold $S$ by $\widehat S$, then replace $Z$ by its representative. A decision change at the first step requires $|W|\le Cmt\varepsilon$. At the second step, the closed nonmatching bin must contain $\widehat S$. If $|\widehat S|<\sqrt t$, that bin has width at most $\varepsilon$. Otherwise $m\ge c/\sqrt t$, so even an ordinary bin has width $\delta\le Cm\varepsilon$. Either disagreement thus has $|W|\le Cm\varepsilon$. Given the native marks, the nonmatching interval bound gives band submass at most $Ct(m\varepsilon+\rho_T)$, yielding the same loss bound. Closed bins cover both $|\widehat S|=\sqrt t$ and finite-roster atoms.
+
+At $m=0$ the test is exact. For all other $m$, the Binomial and Poisson bound $\mathbb E e^{bJ}\le\exp\{\Lambda(e^b-1)\}$ sums the exponential times polynomial estimates, giving $Ct(\varepsilon^2+\rho_T\varepsilon)$. For $L<L_0$, use $P_1-P_0=t\pi_yz_y$ and total-variation tensorization to obtain $C\mathbb E[J]t$. Since $\alpha_o\ge L^{-1}\ge L_0^{-1}$, increasing the constant covers these budgets. This proves the upper bounds for every integer $L\ge1$.
+
+### Two curvatures and a weighted distortion lower bound
+
+Again let $\eta_t$ be the law of the second full mark's $1/R_2$ under $H_1$, with $\Phi_t(r)=\int|r-v|\,d\eta_t(v)$. The native zero-score witness lies inside a strict orthant. Restrict five coordinates to small intervals and vary one coordinate through $z_{y_0}=0$. This gives a positive lower score density near zero. The matching $H_1$ weight $w_{y_0}r_{y_0}$ is bounded below uniformly, and $h_{y_0}\asymp t$. The reciprocal change of variable gives
+
+$$
+d\eta_t(v)\ge(c/t)\,dv\quad\text{on }|v-1|\le c_1t.
+$$
+
+For a second patch take the nonmatching row $y_*=((+,-,+),1)$ in the all-positive orthant. Its score is $\beta(x_1-x_2+x_3+x_4-x_5+x_6)$, which vanishes at $(q,2q,q,q,2q,q)$ for fixed $0<q<1/2$. The same box variation and reciprocal change of variable, now with $H_1$ weight $t\pi_{y_*}(1+z_{y_*})$, give $d\eta_t(v)\ge ct\,dv$ on a fixed interval $I\ni1$. Thus the Bregman remainder of $\Phi_t$ is at least $(c/t)(r-b)^2$ in the native narrow band and at least $ct(r-b)^2$ in $I$.
+
+Scale the native zero-score witness toward the origin, preserving its orthant and zero score, and take a fixed small box $P$ around it. We can put $r_{y_0}(P)$ inside the native narrow band and every nonmatching $r_y(P)$ inside $I$, uniformly over $0<t\le1$. Reveal the second mark fully and disclose whether the first mark lies in $P$. Outside $P$ reveal the first mark fully too. Inside $P$ retain only its original $Y$ and label. The loss of this refined experiment lower-bounds the original label loss.
+
+Each row has constant $H_0$ weight on $P$. For a pre-address kernel the label's conditional coordinate mean $c_\ell$ is therefore common to all rows, including for randomized kernels. One quarter of the two-mark Jensen gap gives excess risk. Write $v=x-c_\ell$. The native weight, curvature and squared likelihood slope multiply explicitly to
+
+$$
+w_{y_0}\frac{c}{t}h_{y_0}^2\beta^2(b_{y_0}\cdot v)^2
+=\frac{c\beta^2t\pi_{y_0}^2}{w_{y_0}}(b_{y_0}\cdot v)^2
+\ge c't(b_{y_0}\cdot v)^2.
+$$
+
+Nonmatching rows contribute at least $c\beta^2t^2\sum_{y\ne y_0}\pi_y(b_y\cdot v)^2$. The sign-antipodal row $(-A,C)$ has the same mass, remains nonmatching, and has vector $-b_{y_0}$. Consequently
+
+$$
+\sum_{y\ne y_0}\pi_yb_yb_y^\top
+=K-\pi_{y_0}b_{y_0}b_{y_0}^\top\succeq K/2.
+$$
+
+The Haar coordinate density is bounded below on $P$. Thus the pre-address loss is at least a constant times $\int_P\min_{\ell\le L}(x-c_\ell)^\top D_t(x-c_\ell)\,dx$, where
+
+$$
+D_t=t b_{y_0}b_{y_0}^\top+t^2I_6,\qquad
+\det D_t=t^{11}(\|b_{y_0}\|^2+t)\asymp t^{11},\qquad
+\|D_t\|\le Ct.
+$$
+
+A $D_t$-distance ellipsoid of radius $r$ has volume $v_6r^6/\sqrt{\det D_t}$. Choose $r$ so that $L$ such ellipsoids have total volume $|P|/2$. The uncovered portion gives $ct^{11/6}L^{-1/3}$. Keeping the native term alone, the projection $b_{y_0}\cdot x$ has a density bounded below on a fixed interior interval, so one-dimensional covering also gives $ctL^{-2}$. A randomized kernel's weighted distance is at least the distance to its nearest center, so both bounds hold simultaneously. After the address fix the native row and use this same scalar covering, allowing centers to depend on $y$. This still gives $ctL^{-2}$. Other counts have nonnegative loss. Multiplying by the actual $\Pr(J=2)$ proves the Haar lower bounds.
+
+### Finite-height sign cuts, atoms and resolution
+
+The arithmetic inputs remain the [frozen classical RH statement](lean:D5/S3/Zeros/GRH.riemannHypothesis), the [sharp-cutoff Landau estimate in C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff), and the [six-prime frequency-box and truncated squared-Fejér proof](appendix-g-norm-five-zero-testing.md#ou-six-prime-address-cutoff-proof). For the original order $(2,3,5,7,11,13)$, the latter gives $U\sim\mu_T$ and $V\sim\nu_T$ with $c h_6\le\nu_T\le C h_6$ and $\|U-V\|_\infty\le\rho_T$. The fixed-row interval estimates have already transferred the upper bound. The lower transfer requires the following additional steps. Neither the Haar lower bound nor an average displacement bound suffices by itself for a finite roster.
+
+Shrink both second-mark witness neighborhoods inside their strict orthants. If $V$ lies in the smaller neighborhood, then $U$ remains in the original neighborhood for sufficiently large $T$, preserving the matching type. The fixed native row's reciprocal ratio moves by at most $Ct\rho_T$, and the fixed nonmatching row's by at most $C\rho_T$. Shrink each interval at both endpoints by the corresponding amount. Haar lower domination for $\nu_T$ and the local density bounds then give
+
+$$
+\begin{aligned}
+\eta_{T,t}(B)&\ge(c/t)(|B|-Ct\rho_T)_+
+&&\bigl(B\subset[1-c_1t,1+c_1t]\bigr),\\
+\eta_{T,t}(B)&\ge ct(|B|-C\rho_T)_+
+&&\bigl(B\subset I\bigr).
+\end{aligned}
+$$
+
+Intervals may be closed. Put $\Phi_{T,t}(r)=\int|r-v|\,d\eta_{T,t}(v)$ and take any supporting slope $d_b$ at $b$. Every knot in the middle half between $r$ and $b$ contributes at least $|r-b|/2$ to the Bregman remainder. All other contributions are nonnegative. Applying the interval estimates and completing the square gives, respectively,
+
+$$
+\begin{aligned}
+\Phi_{T,t}(r)-\Phi_{T,t}(b)-d_b(r-b)
+&\ge(c/t)|r-b|^2-Ct\rho_T^2
+&&\text{in the native narrow band},\\
+\Phi_{T,t}(r)-\Phi_{T,t}(b)-d_b(r-b)
+&\ge ct|r-b|^2-Ct\rho_T^2
+&&\text{in }I.
+\end{aligned}
+$$
+
+If a knot has an atom at $b$, choose its corresponding supporting slope in $[-1,1]$, preserving nonnegativity. Use actual $H_0$ conditional means in the label cells so that the linear terms integrate to zero. The native first-mark mass is at most one and the nonmatching first-mark mass is at most $t$. The total curvature error is therefore at most $Ct\rho_T^2$, with no factor counting labels.
+
+Choose $P'\Subset P$ for the first mark. When $x(V)\in P'$, we have $x(U)\in P$ and a fixed native row. For any set $\mathcal B$ of at most $L$ actual label means, the bound $\|D_t\|\le Ct$ gives
+
+$$
+\operatorname{dist}_{D_t}(x(U),\mathcal B)^2
+\ge\tfrac12\operatorname{dist}_{D_t}(x(V),\mathcal B)^2-Ct\rho_T^2.
+$$
+
+Haar lower domination for $V$ and ellipsoid covering on $P'$ give $ct^{11/6}L^{-1/3}-Ct\rho_T^2$. The same squared-distance inequality for the native projection gives $ctL^{-2}-Ct\rho_T^2$ in either order. Take the larger pre-address bound and multiply by $\Pr(J=2)$ to obtain the stated finite-height lower bound. Every transfer either uses a fixed row or remains inside a strict orthant. Sign cuts and roster atoms require no extra continuity assumption.
+
+If the actual $\Pr(J_T=2)$ has a fixed positive lower bound, taking $\rho_T/\alpha_o$ sufficiently small preserves the Haar orders. Explicit sufficient ranges are
+
+$$
+L\le c\log T\quad\text{after the address},\qquad
+L\le c\max\{\log T,t^{5/2}(\log T)^6\}\quad\text{before the address},
+$$
+
+where $c>0$ is sufficiently small and can be independent of $t$. These conditions account jointly for fixed amplitude, actual count and resolution, without asserting necessity. At a fixed finite $T$, enough labels to record every distinct ordinate give gap zero, consistently with the lower bound containing $-Ct\rho_T^2$.
