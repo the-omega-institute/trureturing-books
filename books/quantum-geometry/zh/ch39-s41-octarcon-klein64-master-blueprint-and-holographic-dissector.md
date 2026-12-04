@@ -49,7 +49,21 @@ $$
 \mathcal{K}_{64} \;:=\; \bigl(\boldsymbol{\psi} \in \mathbb{Z}^8 \setminus \{\mathbf{0}\},\;\; p_{\mathrm{throat}} \in \mathbb{N},\;\; \eta \in \mathbb{Q} \cap [0, 1]\bigr),
 $$
 
-其中 `state8` $\boldsymbol{\psi}$ 为八卦限齐次整态幅（张成 $56$ 个非对角相融项与 $8$ 个对角槽），`throatPasses` $p_{\mathrm{throat}}$ 记录克莱因鱼眼喉道累积穿行次数（奇次反转定向，偶次恢复定向），`etaDecoh` $\eta$ 为观察者注意力去相干切割强度（驱动局域时间与 $\frac{7}{8}$ 熵账）。顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
+其中 `state8` $\boldsymbol{\psi}$ 为八卦限齐次整态幅（张成 $56$ 个非对角相融项与 $8$ 个对角槽），`throatPasses` $p_{\mathrm{throat}}$ 记录克莱因鱼眼喉道累积穿行次数（奇次反转定向，偶次恢复定向），`etaDecoh` $\eta$ 为观察者注意力去相干切割强度（驱动局域时间与 $\frac{7}{8}$ 熵账）。
+
+若只测第一比特，须先给八个计算基矢选定三比特标签。按最高位把 $\boldsymbol\psi$ 分为 $a,b\in\mathbb Z^4$，写 $N=\|a\|^2+\|b\|^2$。在全计算基以强度 $\eta$ 去相干，再对末两比特取部分迹，第一比特的布洛赫向量为
+$$
+(x,0,z)=\frac{1}{N}\bigl(2(1-\eta)\,a\cdot b,\;0,\;\|a\|^2-\|b\|^2\bigr).
+$$
+这里 $z$ 读出两组概率之差，$x$ 读出四对振幅剩余的相干之和。例如八维基矢 $e_0=|000\rangle$ 和 $e_1=|001\rangle$ 都给北极。三元组中的喉道计数 $p_{\mathrm{throat}}$ 独立指定，同一比特读数容许任意计数。
+
+固定有理 $0\le\eta<1$，给定有理 $x,z$，令 $u=x/(1-\eta)$。对 $z\ne-1$，这次读数可实现，当且仅当 $1-u^2-z^2$ 是三个有理数的平方和。把 $a,b$ 看作四元数，$q=b\bar a/\|a\|^2$ 的实部为 $u/(1+z)$，虚部的模方为 $(1-u^2-z^2)/(1+z)^2$。反过来，用三个平方构造虚部，取 $(a,b)=(1,q)$ 后清分母即可。南极由 $a=0$ 给出，是 $z=-1$ 时唯一的读数。在 $\eta=0$ 时，$(x,z)=(1/4,0)$ 需要把 $15/16$ 写成三个有理平方之和，清分母并约去公共因子 $2$ 后，模 $8$ 的余数 $7$ 排除了这种表示。
+
+若允许调节有理 $\eta$，则实布洛赫圆盘的每个有理点都可实现。上例取 $a=b=1,\eta=3/4$ 即可。对盘内的 $x\ne0$，四平方定理给出球面 $\|q\|^2=(1-z)/(1+z)$ 上的一个有理点，过该点的有理方向直线再给出稠密的有理点。于是可令 $u=(1+z)\Re q$ 与 $x$ 同号且 $|u|>|x|$，再取 $\eta=1-x/u$。圆周取 $\eta=0$，三平方条件的右侧余量为零。固定 $\eta=1$ 时，四平方构造给出整条有理直径 $x=0$。对固定的 $x\ne0$，同一稠密性给出可实现有理强度的闭包 $[0,1-|x|/\sqrt{1-z^2}]$。[推导与整数算例](https://github.com/the-omega-institute/trureturing-books/issues/7349#issuecomment-7410823245)
+
+这个比特还可用同态重制的两个设置读出。条件于方向落在正八分球，分别只擦去三帧蓝图地址的中帧或末帧，各记录一次“可补成 Robin 余量低于 $17/100$ 的射线”。两种设置的精确条件概率唯一确定 $(x,z)$，因为恢复矩阵相应的两行与 $x,z$ 两列的子行列式在 $(6.3811,6.3813)\times10^{-11}$ 内。[两种擦除设置及其积分界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410868081)
+
+顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
 
 1. **第一层——几何底座：有理射影空间 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$、$\mathcal{E}_{1/8}$ 极小圆弧原胞与外凸正性**：$\mathcal{Q}_\Omega$ 摒弃平直欧氏连续统 $\mathbb{R}^n$ 与无穷远容器边界，立于三条零无理数、零实无穷的几何约束之上：
    - **无内外射影载体流形**：底层状态由互素四元齐次整数规范射影三元数 $[w : x : y : z]$（$\gcd(w,x,y,z) = 1$）编码，天然服从对径正反全同律 $[w : x : y : z] \equiv [-w : -x : -y : -z]$（[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)）；任意两态重叠度由纯有理二次保真度 $\kappa(\mathbf{a}, \mathbf{b}) = \frac{\langle\mathbf{a}, \mathbf{b}\rangle^2}{\lVert\mathbf{a}\rVert^2 \lVert\mathbf{b}\rVert^2} \in \mathbb{Q} \cap [0, 1]$ 度量（缩放不变性见下文 [`kappa_scale`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale)），全程无需引入 $\pi, e, \sqrt{2}$ 或极限逼近；
