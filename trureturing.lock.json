@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "648ee39f5fcc5d1106b5d333d0bd7e912d084983",
-  "pinned_at": "2026-12-03T23:39:06Z",
+  "commit": "122b406f7b109494b5a4d1e1f95150bfc9c429f6",
+  "pinned_at": "2026-12-04T00:21:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2321,6 +2321,32 @@
       "statement_id": "sha256:9253e2b863db0dac4dbd6deccbcec201ace84620d3cbd413467d1290ce2ee6e7",
       "line": 24,
       "signature": "theorem rational_absolute_value_classification (f : AbsoluteValue ℚ ℝ) (hf : f.IsNontrivial) : f ≈ Rat.AbsoluteValue.real ∨ ∃! p : ℕ, ∃ (_ : Fact p.Prime), f ≈ Rat.AbsoluteValue.padic p"
+    },
+    "D5/S3/Arith/Abundancy/ReducedProgressionMean.divisor_ratio_sum_le": {
+      "module": "D5/S3/Arith/Abundancy/ReducedProgressionMean",
+      "name": "D5.S3.Arith.Abundancy.ReducedProgressionMean.divisor_ratio_sum_le",
+      "kind": "theorem",
+      "statement_id": "sha256:6c433b3e8646ddc0b8e3add1c87b681fee3a396311ffe3d7c01b258b69592cea",
+      "line": 41,
+      "signature": "theorem divisor_ratio_sum_le {a b N Y : ℕ} (ha : 0 < a) (hab : a.Coprime b) (hY : ∀ i < N, a + b * i ≤ Y) : ∑ i ∈ range N, divisorRatio (a + b * i) ≤ (N : ℝ) * ∑ d ∈ Icc 1 Y, ((d : ℝ)⁻¹) ^ 2 + ∑ d ∈ Icc 1 Y, (d : ℝ)⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Arith/Abundancy/ReducedProgressionMean.exists_divisor_ratio_lt_two": {
+      "module": "D5/S3/Arith/Abundancy/ReducedProgressionMean",
+      "name": "D5.S3.Arith.Abundancy.ReducedProgressionMean.exists_divisor_ratio_lt_two",
+      "kind": "theorem",
+      "statement_id": "sha256:6c433b3e8646ddc0b8e3add1c87b681fee3a396311ffe3d7c01b258b69592cea",
+      "line": 76,
+      "signature": "theorem exists_divisor_ratio_lt_two {a b N Y : ℕ} (ha : 0 < a) (hab : a.Coprime b) (hY : ∀ i < N, a + b * i ≤ Y) (hbound : (N : ℝ) * ∑ d ∈ Icc 1 Y, ((d : ℝ)⁻¹) ^ 2 + ∑ d ∈ Icc 1 Y, (d : ℝ)⁻¹ < 2 * N) : ∃ i < N, divisorRatio (a + b * i) < 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective": {
       "module": "D5/S3/Arith/ChineseRemainder",
@@ -15676,6 +15702,19 @@
       "statement_id": "sha256:f3727ac218c16c70b66fdafe5f935e4c4b0efb6126710225868664aa385d2e35",
       "line": 502,
       "signature": "theorem triple_margin (a b c : Gate) : ((∀ n : Triple ℝ, margin*(mass n)^2 ≤ calibrated a b c n) ↔ wins (formClass a) (formClass b) (formClass c)=true) ∧ (∃ n : Triple ℝ, 0<mass n ∧ calibrated a b c n ≤ margin*(mass n)^2) ∧ Fintype.card OptimalSchedules=256",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantEdgeSumFrame.result",
+      "kind": "theorem",
+      "statement_id": "sha256:fc122f35f7f6c8ba1c5a6652ddd25df1b3c3dd56356ef5fcc56d97630eaaccd7",
+      "line": 104,
+      "signature": "theorem result : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

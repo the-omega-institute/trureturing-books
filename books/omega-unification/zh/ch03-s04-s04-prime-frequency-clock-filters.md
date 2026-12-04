@@ -810,6 +810,8 @@ $$
 
 允许两路各自在 $I$ 中拟合 $d$。因 $\kappa(d/3)$ 为正且递增，虚部差至少为 $m^2|\kappa(d_-/3)|^2$，其中 $d_-=\log4+27/800$。两路都取 $d_-$ 并沿用上述余项时，唯一的功率差是闭边的 $(13/80)|\kappa(d_-)|^2$。区间界 $|S(d)|<1/50$ 与 $S(d/3)>1/40$ 使该功率差小于虚部差。若报告的十三项均值同时具有闭误差界，各项绝对误差至多为 $\varepsilon$，两路首次可给出同一记录的误差半径便是 $m^2|\kappa(d_-/3)|^2/2$，由两组记录的逐项中点达到。[显式公式界、锐界推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301620208)
 
+<a id="ou-octant-three-coherent-kernel-cycle"></a>
+
 **三档相干核读数辨路（`MODEL / ARGUED / CERT`）。** 在单位球面的八分球面路线中，沿两路平行输运起点切向 $e_2$。直达的终点切向为 $e_2$，经 $e_2$ 折行的终点切向为 $-e_1$。与同一经标定的有向探头 $-(e_1+e_2)$ 取内积，依次得到中心 $c=-1,+1$。取 [@thm-ou-ch03-imported-rh] 的临界线结论为输入，取正纵坐标 $g_1,g_3$ 分别位于以 $14.134725,25.010858$ 为中心、半径 $10^{-6}$ 的区间内的零点对。两路可分别选取概率 $p_{g_1},p_{g_3}=1-p_{g_1}$ 和增益 $\mu>0$，各自给 $t=\pm g$ 赋权 $w_t=\mu p_g g^2/2$，并在三个探针上保持权重不变。权重为零的零点对贡献为零，至少有一对使三个对角元都严格为正。[八分球面路线与切向输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
 共同标定有序宽度 $(b_1,b_2,b_3)=(1,16,64)$ 与复相位的取向，只读归一化的相干内积。对 $z_j=c+ib_j$，取柯西向量 $f_j(t)=\sqrt{w_t}/(t-z_j)$。内积对第一项取共轭，记
@@ -822,7 +824,7 @@ $$
 
 <a id="ou-octant-three-width-component-frames"></a>
 
-在三个宽度 $b=1,2,4$ 下，将分量比映到球面。以三条向量为行的行列式在独立选取的保定向分量架内不变。当归一化谱增益落在 $[1/4,1]$ 内时，两个中心的行列式异号，绝对值都超过 $16/1155$。[分量架标定与低增益碰撞](appendix-g-octant-path-clock-readouts.md#ou-octant-three-width-component-frames-calculation)
+在三个宽度 $b=1,2,4$ 下，将分量比映到球面。两路可独立选择保定向的实正交归一分量架与共同相位平移。每路的三条向量构成的行列式在这些标定下不变。当归一化谱增益落在 $[1/4,1]$ 内时，两个中心的行列式异号，绝对值都超过 $16/1155$。[分量架标定与低增益碰撞](appendix-g-octant-path-clock-readouts.md#ou-octant-three-width-component-frames-calculation)
 
 `MODEL` 把上述显式公式的背景用于一个固定延迟差的实验。对[直弧与两条镜像直角折路](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)，假定已标定的装置能从输运后的标架给出延迟偏移 $\sigma d$，其中 $d=1/512$，三路分别取 $\sigma=0,+1,-1$。取 $u=1/256$，给每个带符号的零点纵坐标按 $H_u(\gamma)=\tfrac{3u}{2}[\operatorname{sinc}^4(u\gamma)+\operatorname{sinc}^4(u\gamma/\sqrt2)]$ 加权，计重后归一化为概率律 $\mu$。固定制备并扫描 $s_j=1/32+j/192$，$j=0,\ldots,12$。记 $p_\nu(s)=\int\cos^2(s\gamma/2)\,d\nu(\gamma)$，取对比 $D_\nu(s)=p_\nu(s+d)-p_\nu(s-d)$。
 
