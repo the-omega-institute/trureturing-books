@@ -47,7 +47,7 @@ The fresh root gives $1$ and the third central descendant gives $32/79475$. Reve
 
 <a id="mirror-arc-qomega-zero-phase-density"></a>
 
-**If paired Riemann zeros set the observer's azimuth, which reading retains the prime-power signal?** `MODEL / ARGUED` Start with the [two-slot rational arc instrument](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-arc-purity-clock) and use the book's classical RH input. Fix $x>1$. Draw one of the $N=N(Y)>0$ positive ordinates $0<\gamma\le Y$ uniformly with multiplicity, then choose either sign with equal probability. Put $\phi=\pm\gamma\log x$. The factors $x^{\rho-1/2}$ lie on the unit circle. Set the second Bloch axis to $(R\cos\phi,R\sin\phi,c)$, with the same initial coordinate state. Write $M_k=N^{-1}\sum_\gamma\cos(k\gamma\log x)$. Discard the measurement outcomes and the phase label. The resulting two-slot state has Bloch vector $(cRM_1,0,c^2)$, hence
+**If paired Riemann zeros set the observer's azimuth, which reading retains the prime-power signal?** `MODEL / ARGUED` Start with the [two-slot rational arc instrument](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-arc-purity-clock). The [frozen classical RH statement](lean:D5/S3/Zeros/GRH.riemannHypothesis) in [@thm-ou-ch03-imported-rh] gives the paired nontrivial zeros $\rho=1/2\pm i\gamma$. Fix $x>1$. Draw one of the $N=N(Y)>0$ positive ordinates $0<\gamma\le Y$ uniformly with multiplicity, then choose either sign with equal probability. Put $\phi=\pm\gamma\log x$. Then $x^{\rho-1/2}=e^{i\phi}$ has unit modulus. Set the second Bloch axis to $(R\cos\phi,R\sin\phi,c)$, with the same initial coordinate state. Write $M_k=N^{-1}\sum_\gamma\cos(k\gamma\log x)$. Discard the measurement outcomes and the phase label. The resulting two-slot state has Bloch vector $(cRM_1,0,c^2)$, hence
 
 $$
 \langle X\rangle=cRM_1,\qquad \mathcal P=\tfrac12(1+c^4+c^2R^2M_1^2).
@@ -237,6 +237,93 @@ More generally, take a primitive input and any prime $\ell$. The two output vect
 All $2n$ endpoint rays are distinct for every nonzero rational input ray. For the same $e$, equality at different exponents would give a rational eigenline of a nonzero power of $F$. Its eigenvalues have distinct absolute values, and both eigenlines have irrational slopes. For different $e$, the exponents differ by an even integer. Equality would require a real eigenline of $F^{2j}J$, whose square equals $-I$.
 
 At $n=6$ all 64 paths have 48 native edges and signed transport $H^6$. The register has 12 rational projective endpoints. A signed representative can acquire a word-dependent overall sign. For each parity the six projective multiplicities are $1,5,10,10,5,1$. Restricting to three $A$ blocks leaves 20 paths with the same nine right turns. Now $s_0=1,s_6=0$, and the suffix string has two runs of ones and two runs of zeros. For $m=1,2,3,4$, splitting the $m+1$ ones and $6-m$ zeros into two nonempty runs each gives $m(5-m)$ choices. The four multiplicities are $4,6,6,4$. Under the uniform prior on these 20 paths, a single final reading gives optimal success $4/20$ for guessing the entire word. The 64 paths here are six-letter words. A correspondence with the bilateral gates of §38.18 would require an explicit encoding.
+
+<a id="mirror-arc-qomega-six-native-reading-cost"></a>
+
+**How many join updates recover the order of six blocks from a single endpoint?** `MODEL / ARGUED / CERT` In the [six-block register](#mirror-arc-qomega-six-block-records), apply $F$ a positive integer number $c_j$ of times at join $j$, for $j=1,\dots,5$. Use the same schedule for every candidate path and read the register immediately after the last block. Put $C=\sum_jc_j$ and $M=\sum_jc_js_j$, where $s_j$ is the parity of the number of $A$ blocks after join $j$. The endpoint ray is $F^{C-2M}J^{s_0}[v]$. On a nonzero rational input, two endpoint rays agree exactly when $(M,s_0)$ agrees. The five suffix bits vary independently, so recovery of all 64 words requires 32 distinct subset sums at either parity. Those integer sums lie between $0$ and $C$, forcing at least 31 updates. The schedule $(1,2,4,8,16)$ attains 31.
+
+If exactly three blocks are $A$, all native readings give 48 edges, signed transport $H^6$, and nine right turns. The minimum cost to distinguish all 20 routes falls to 26 updates. For example, $(1,2,4,12,7)$ gives the 20 distinct scores $2,4,5,6,7,8,10,12,13,14,15,16,17,18,19,20,22,23,24,25$. For a finite check of the lower bound, subtract one from each positive weight. Cost at most 25 corresponds to five nonnegative integers summing to at most 20, giving $\binom{25}{5}=53130$ schedules. List the 20 words with three $A$ blocks in lexicographic order and compute the scores from their suffix parities. Each schedule in the bounded search has a repeated score. The Lean kernel checked the exhaustion, its relation to the twenty scores, and the witness of cost 26. This cost counts updates to the observer register. [Score list and kernel replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396754336)
+
+<a id="mirror-arc-qomega-six-finite-resolution"></a>
+
+**Can a finite register still distinguish the same paths?** `MODEL / ARGUED / CERT` Use the [six-block update schedules](#mirror-arc-qomega-six-native-reading-cost) and read a primitive integer endpoint projectively modulo $m$, up to multiplication by a unit. Two endpoint readings agree exactly when $m$ divides their determinant. Indeed, complete the first vector to an integral unimodular basis. The second coordinate of the other vector in this basis is the determinant. If this coordinate vanishes modulo $m$, primitivity makes the first coordinate invertible.
+
+For preparation $v=(p,q)$ put $d=p^2+pq-q^2$. Two words of matching $A$-count parity and seam scores $M,M'$ have determinant of magnitude $|d|f_{2|M-M'|}$, with $f_k$ the Fibonacci numbers. This follows from $\det(v,F^kv)=d f_k$ and $\det F=-1$. On $Jv$ the defect changes only in sign. Put $u=m/\gcd(m,d)$. If $u=1$, all scores of that parity coincide. Otherwise let $z(u)$ be the smallest positive index with $u\mid f_z$. Since $F^k=f_kF+f_{k-1}I$, the zero residues occur precisely when $F^k$ is scalar modulo $u$. These indices are the multiples of $z(u)$. The reading therefore retains the score modulo $z(u)/\gcd(2,z(u))$.
+
+| Candidate paths | Updates | Smallest integer modulus | Smallest prime |
+| --- | ---: | ---: | ---: |
+| 20 with nine right turns | 26 | 25, seed $(3,1)$ | 53, same seed |
+| All 64 | 31 | 50, seed $(0,1)$ | 67, every primitive seed |
+
+For the 20 paths, every modulus below 25 has score period below 20. Modulo 25 the scores of $(1,2,4,12,7)$ are all distinct. Among primes below 53 only 43 has a score period of at least 20. Its period is 22, and enumerating five weights in that cyclic group forces two scores to coincide. Modulo 53 the period is 27. For all 64 paths each parity needs 32 scores, beyond the period of every modulus below 50. Modulo 50 the seed $(0,1)$ and weights $1,2,4,8,16$ give 64 different endpoints. The projective line of a prime below 67 has at most 62 points. Modulo 67 the score period is 34 and $(F^{2j}J)^2=-I$. Since $-1$ is a nonsquare there, the two parities have disjoint rays. These minima concern one final projective reading with a chosen preparation. [Periods, enumeration and witnesses](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396970189)
+
+<a id="mirror-arc-qomega-six-prime-preparation-cost"></a>
+
+**How much does changing the incident direction cost when identifying the same paths?** `MODEL / ARGUED` Take the $N=20$ nine-turn paths of the [finite-modulus experiment](#mirror-arc-qomega-six-finite-resolution), with equal path probabilities and the same five join weights $(1,2,4,12,7)$. For a fixed primitive preparation $v=(p,q)$, let $b_m(v)$ count the different projective endpoints modulo $m$. Each distinct reading permits one correct guess among its words, giving optimal error $1-b_m(v)/N$. Take $v_*=(0,1)$ as reference and set $b_1=1$. For a prime $\ell$ and $h=v_\ell(|p^2+pq-q^2|)$, every $j\ge1$ satisfies
+
+$$
+b_{\ell^j}(v)=b_{\ell^{\max(0,j-h)}}(v_*).
+$$
+
+This follows from the pairwise collision criterion. All determinants for these words of the same parity carry the same defect factor. For $j\le h$ the words fall in a single class. Above those $h$ levels the entire partition reproduces the successive reference partitions.
+
+Choose the modulus independently with weight $\Lambda(m)e^{-m/X}$, where $\Lambda$ is the von Mangoldt function. The prime number theorem and partial summation give total weight asymptotic to $X$. The nonzero integer determinant of two different rational rays has finitely many divisors, so only finitely many moduli contribute to the error numerator. The optimal error $P_v(X)$ in this sampling protocol therefore satisfies
+
+$$
+\lim_{X\to\infty}XP_v(X)=K(v)
+=\frac1N\sum_\ell\log\ell\sum_{j\ge1}\bigl(N-b_{\ell^j}(v)\bigr)
+=K(v_*)+\frac{N-1}{N}\log|p^2+pq-q^2|.
+$$
+
+The last equality counts $h$ additional full-collision levels at each prime, each contributing $N-1$. For example, $K(0,1)\simeq47.84723987$ and $K(3,1)\simeq50.12524038$ differ by exactly $(19/20)\log11$. All unit-defect preparations minimize the error at each modulus and hence under every nonnegative weighting of the moduli. The logarithmic term measures a loss of route information due to the incident frame. [Counts and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397086134)
+
+<a id="mirror-arc-qomega-six-octant-cut"></a>
+
+**Which bits survive when the observer splits a six-block path in half?** `MODEL / ARGUED` In the [six-block register](#mirror-arc-qomega-six-finite-resolution), prepare $(0,1)$ and apply $1,2,4,8,16$ updates at successive seams. Write the six chronological choices as $(x_1x_2x_3,y_1y_2y_3)$ and read the projective endpoint modulo seven. The recorded address is exactly
+
+$$
+(x_1,\ x_2,\ x_3\mathbin\oplus y_1\mathbin\oplus y_2\mathbin\oplus y_3).
+$$
+
+In binary order the eight labels correspond to slopes $\infty,0,2,3,6,1,5,4$. Indeed $F^8=-I\bmod7$, so the last two seams are scalar in the projective reading. The parity of the last three blocks decides whether to apply one extra quarter-turn. Evaluating the eight prefixes gives the listed slopes.
+
+With a known prefix the eight suffixes split into two parity classes of four. With a known suffix the eight prefixes give distinct readings. Prepare an equal superposition of the eight alternatives, copy the terminal label into orthogonal records, and discard the records. Each class of size $k$ contributes one eigenvalue $k/8$. In the first cut the purity is $1/2$ and the best guessing probability is $1/4$. In the second they are $1/8$ and one. Both experiments use the same native loops and the same terminal instrument. Assigning the six chronological bits to two octant labels is a coding choice, and the readout depends on the stated seam operations. [Reproducible finite certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397220615)
+
+<a id="mirror-arc-qomega-six-prime-smoothing-crossings"></a>
+
+**In which direction does linear normalization bias the prime-weighted observation?** `MODEL / ARGUED` Take the twenty paths of the [nine-turn experiment](#mirror-arc-qomega-six-prime-preparation-cost) with seed $(3,1)$. Give modulus $m$ weight $\Lambda(m)g(m/X)$, with $g(t)=t^4e^{-t}/24$. Write $b_m$ for the number of distinguishable classes and set
+
+$$
+ A(X)=\sum_m(1-b_m/20)\Lambda(m)g(m/X),\qquad Z(X)=\sum_m\Lambda(m)g(m/X).
+$$
+
+Distinct rational rays can collide at only finitely many moduli, so the numerator is a finite sum. The exact error probability is $A/Z$. Replacing the normalizer with its prime-number-theorem main term gives $A/X$. At $X=70,80,90$ the exact probability minus the linear estimate is approximately $+5.87\cdot10^{-9},-2.98\cdot10^{-9},+8.50\cdot10^{-10}$, respectively. Interval arithmetic sums the prime powers and bounds the omitted terms by a positive geometric tail. All three intervals exclude zero, so the bias changes sign at least once in each of $(70,80)$ and $(80,90)$.
+
+The geometry determines which moduli can confuse two paths. The arithmetic assigns the weights. The Mellin inversion factor for $Z(X)$ is $-\Gamma(s+4)\zeta'(s)/(24\zeta(s))$. The book's frozen classical RH locates the poles corresponding to nontrivial zeros on $\operatorname{Re}s=1/2$. The interval computation determines the signs at these three finite scales. [Exact replay and tail bound](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397309042)
+
+<a id="mirror-arc-qomega-bilateral-hopf-cuts"></a>
+
+**What does it matter which octant label the observer already knows?** `MODEL / ARGUED` Prepare the projective quaternion $q=[1:2:3:4]$ in the bilateral gates of *Quantum Geometry* §38.18. Each label selects one of the eight rotors $u_\sigma=(1+\sigma_1 i+\sigma_2 j+\sigma_3 k)/2$. Read the oriented Hopf vector $g n\bar g/\|g\|^2$ of $g=u_\sigma q\bar u_\tau$ along the same unit pole $n$. At $n=i$, holding the left label fixed partitions the eight right labels into four pairs. Holding the right label fixed gives eight different outputs. Prepare the eight candidates with equal amplitudes, copy distinct outputs to orthogonal environment records, and discard the records. Each class of size $k$ leaves a square block with every entry $1/8$, whose sole nonzero eigenvalue is $k/8$. The two cuts therefore give purities $1/4$ and $1/8$. Eight of the 56 ordered off-diagonal entries survive the first cut and none survive the second. Mixing the recording channel with the identity at strength $\eta$ gives linear entropies $\tfrac34\eta(2-\eta)$ and $\tfrac78\eta(2-\eta)$, respectively.
+
+Two addresses $g,h$ give the same reading precisely when $\bar h g$ commutes with $n$. All 64 output rotors are projectively distinct at this preparation. Each pair thus contributes one exceptional pole line $\mathbb R\,\operatorname{Im}(\bar h g)$. Reducing integer coordinates for all 2016 pairs gives 367 lines. On 272 of them the instrument distinguishes 60 outputs, on 88 it distinguishes 56, and on seven it distinguishes 32. Along $(1,1,0)$ every row and every column resolves its own eight addresses, yet eight pairs remain ambiguous when both labels are hidden. Along $(1,2,0)$ all 64 addresses are distinguishable in one reading. Their minimum squared chord distance on the unit sphere is $2/375$. Coupling such records to proper time or gravity requires a separate dynamical law. [Exact replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397249297)
+
+<a id="mirror-arc-qomega-bilateral-ray-readout"></a>
+
+**What changes if the detector identifies opposite directions?** `MODEL / ARGUED` Keep the [bilateral preparation](#mirror-arc-qomega-bilateral-hopf-cuts) $q=[1:2:3:4]$ and read only the line $[d]$, equivalently the projector $dd^\top/(d^\top d)$. Its entries are rational whenever the probe pole has rational homogeneous coordinates. Equal records now allow a relative rotation to send the probe pole $n$ either to $n$ or to $-n$. The second case requires a half-turn about an axis perpendicular to the pole. Thus the bad set on the real projective plane of poles is the union of the previous 367 points with projective lines. Of the 2016 unordered pairs, 192 have relative half-turns about exactly 27 different axes, contributing 27 lines. Some exceptional points can lie on those lines.
+
+Along $(1,2,0)$ the oriented detector resolved all 64 addresses. Recording the projector instead gives 32 pairs. At $(1,2,1)$ the same projector-valued instrument again resolves every address. Define integer height as the largest absolute coordinate of a primitive pole. Every height-one pole has collisions. Among all 49 pole lines of height at most two, eight already distinguish every address. The sign of a rotor disappears when it acts by conjugation. Whether a detector keeps the sign of the resulting vector is a separate, experimentally specified choice. [Integer replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397291038)
+
+<a id="mirror-arc-qomega-bilateral-single-qubit"></a>
+
+**How well can an observer guess the address from one qubit?** `MODEL / ARGUED` The [oriented Hopf reading](#mirror-arc-qomega-bilateral-hopf-cuts) supplies three exact coordinates. Give the observer a single pure spin-$1/2$ system encoding a uniform address and allow any quantum measurement. When either octant label is known, the optimal probability of guessing the other is $1/4$. With both labels hidden, the probability of correctly guessing the pair is $1/32$. Both values hold for every initial rotor and every unit probe pole.
+
+Write $R_\sigma$ for the rotations of the eight octant rotors. Their diagonal entries vanish. Each off-diagonal entry is a signed half-sum of one coordinate sign and a product of two different signs. Both terms average to zero over the cube, giving $\sum_\sigma R_\sigma=0$. Averaging either free label in $R_\sigma R_q R_\tau^\top n$ therefore gives zero mean Bloch vector. For $N=8$ or $64$ candidate states, $\sum_j\rho_j=NI/2$. Any measurement $\{M_j\}$ succeeds with probability at most $\sum_j\operatorname{Tr}(M_j)/N=2/N$, since $\rho_j\le I$. The effects $M_j=2\rho_j/N$ sum to the identity and attain the bound because $\operatorname{Tr}\rho_j^2=1$. The purity of the eight-dimensional path register is the sum of squared class sizes divided by 64. Identifying the surviving matrix entries also requires the membership of each class. The resources available for guessing a label from one qubit enter through the dimension of the measured system. [Derivation and finite geometry certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397346399)
+
+<a id="mirror-arc-qomega-octant-second-copy"></a>
+
+**At which copy do the left and right cuts become distinguishable as address-reading tasks?** `MODEL / ARGUED` Both cuts gave a one-copy guessing probability of $1/4$. Keep $q=[1:2:3:4]$ and the axial pole $i$. Prepare two identical copies with the same hidden address and allow a joint measurement. With the left octant known, the right addresses give four equally spaced equatorial directions, each used twice. The two-copy state occupies three quarter-turn character components of weights $1/4,1/2,1/4$. Averaging the measurement over those rotations fixes the diagonal of its seed effect at $1/4$ on each component. Positivity bounds the off-diagonal magnitudes by $1/4$, attained when all phases agree. Guessing the original address thus succeeds with probability $(3+2\sqrt2)/16\simeq0.364277$.
+
+With the right octant known, the left addresses comprise two orbits of four under diagonal sign rotations. In Cartesian spin-one coordinates their representative weights are $A_i=(1-v_{i+1}^2)/2$ and $B_i=(1-v_{i+2}^2)/2$, with cyclic indices. The known address selects $v=\pm(2,-5,14)/15$ or $\pm(11,10,2)/15$. Averaging the measurement dual gives three positive variables $y_i$ minimizing $\sum_i y_i/8$ subject to $\sum_i A_i/y_i,\sum_i B_i/y_i\le1$. For $m_i=tA_i+(1-t)B_i$, Cauchy–Schwarz gives a lower bound $(\sum_i\sqrt{m_i})^2/8$. Its maximum on $0\le t\le1$ occurs in the interior in both cases. Taking $y_i=\sqrt{m_i}\sum_j\sqrt{m_j}$ there saturates both constraints by stationarity. The two known-right success probabilities are $0.3678436711$ and $0.3721259232$. The second copy is the first at which the two cuts differ in this task. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397473281)
 
 ## Calibration against the Riemann zeros
 

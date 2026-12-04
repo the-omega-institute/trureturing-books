@@ -90,6 +90,129 @@ Exactly $L$ divisions reach a norm-one endpoint of the same parity, necessarily 
 
 Finally, no nonempty reduced word represents the identity rotation: an integral scalar of norm $5^L$ would require even $L$ and scalar $\pm5^{L/2}$, contradicting primitivity modulo five. Primitive integral spinors for the same rotation differ only by sign. Applying this to the reduced relative word proves that $\Gamma$ is free on the three generators. In particular, the norm exponent of every spinor with the stated norm, parity, and primitivity is its word length.
 
+### Exact common denominators and the minimum half-step count {#ou-norm-five-exact-denominator}
+
+`ARGUED` For every nonempty reduced $n$-word, the rotation matrix $R_A$ has least positive integer common denominator exactly $5^n$. This is also the least positive integer common scale making the outputs of all three coordinate seeds $i,j,k$ integral. Among normalized actions over the [half-step alphabets](appendix-a-arc-body-transport.md#ou-body-acute-dense-extension), the minimum number of occurrences of $E$ realizing this operator in $\mathcal A_{65}$ is exactly $n$; in $\mathcal A_{66}$ the minimum total number of $E,E^{-1}$ occurrences is also $n$.
+
+Write $A=s+xi+yj+zk$ and $N=5^n$. Expanding $R_A$ gives an integer matrix divided by $N$, with three diagonal numerators
+
+$$
+2(s^2+x^2)-N,\qquad 2(s^2+y^2)-N,\qquad 2(s^2+z^2)-N.
+$$
+
+If all vanish modulo five, then $x^2=y^2=z^2=-s^2$, and the norm identity gives $-2s^2=0$. All four coordinates would vanish modulo five, contradicting the primitivity from the six-kernel factorization. Thus at least one diagonal numerator is coprime to five and has reduced denominator $5^n$; all entries have denominators dividing $5^n$. This proves both common-denominator and common-scale claims. A single axis can require much less: $(1+2i)^n$ fixes $i$ for every $n\ge1$, whereas $R_{1+2i}j=(-3j+4k)/5$. The lower bound concerns the operator and a uniform scale.
+
+Every native bilateral gate has its four-dimensional matrix entries in $\mathbb Z[1/2]$, while the entries of $E^{\pm1}$ have denominators dividing five. Any word with $r$ half-step occurrences therefore has entries in $5^{-r}\mathbb Z[1/2]$, including words with intermediate nondiagonal bilateral gates. Comparing the diagonal entries on the three imaginary axes gives $r\ge n$.
+
+The bound is attained with 65 addresses. For a unit quaternion $u$ put $D_u(Z)=uZ\bar u$, and set $s_0=(1+i+j+k)/2$, $C=D_{s_0}$, $I_i=D_i$, and $J=D_j$. Each of $s_0,\bar s_0i,\bar s_0j$ has scalar coordinate $1/2$ and vector coordinates $\pm1/2$, so its $D_u$ is a native diagonal gate, and $I_i=CD_{\bar s_0i}$, $J=CD_{\bar s_0j}$. Conjugation preserves the eight trigram letters, so these gates also have native inverses. Put $T=I_iE$. Then
+
+$$
+T=\operatorname{Ad}_{(-1+2i)/\sqrt5}=R_{1-2i},\qquad
+R_{1-2e_r}=C^rTC^{-r},\qquad R_{1+2e_r}=C^rJTJ^{-1}C^{-r},\quad
+(e_0,e_1,e_2)=(i,j,k).
+$$
+
+Here $J$ sends $i$ to $-i$, and $C$ cycles $i,j,k$. Each of the six expressions uses one $E$ and a bounded number of native gates. Substitution letter by letter gives an exact operator word with $n$ occurrences of $E$, proving optimality with the lower bound. The [ordered integer macros](#ou-norm-five-ordered-macros) give a separate finite rule-list execution. The physical clock's acute guards and durations, and the zero sampler's probability laws, retain their respective model hypotheses.
+
+`CERT` Exact integer controls covered all $6\sum_{r=0}^6 5^r=117\,186$ nonempty reduced words at depths $1$–$7$, and $3\cdot6\sum_{r=0}^4 5^r=14\,058$ complete tagged executions on the three coordinate seeds at depths $1$–$5$. To reproduce, extend words recursively over the six letters, excluding adjacent conjugates, compute the three diagonal numerators, and check that their joint greatest common divisor with $5^n$ is one. For each shorter word and seed, execute the linked rules from the initial state, testing every rule at each step: the enabled index must be exactly the current step, the terminal state must enable none, and the output divided by $5^n$ must equal the seed reading under $R_A$. These finite controls support the all-depth proofs above.
+
+### Finite ordered macros for norm-five words {#ou-norm-five-ordered-macros}
+
+`ARGUED` For $n\ge1$, prescribe the application sequence $b_0,\ldots,b_{n-1}$ of norm-five letters, so the quaternion product is $A=b_{n-1}\cdots b_0$, with the rightmost factor acting first. Put $B_j(Y)=b_jY\bar b_j$. In coordinates $1,i,j,k$, the numerator matrix for $b=1+2i$ is $\operatorname{diag}(5,5,\bigl(\begin{smallmatrix}-3&-4\\4&-3\end{smallmatrix}\bigr))$; the others follow by changing axes and signs. All are integer matrices with $\det B_j=5^4$. Let $p_0,\ldots,p_{n-1}$ be the first $n$ distinct primes other than five, and set $p_n=1$. For any nonzero primitive seed $x\in\mathbb Z^4$, start at $Q_0=p_0 5^n x$ and list the rules $F_j(Q)=p_{j+1}B_jQ/(5p_j)$ in order $j=0,\ldots,n-1$. A rule is enabled exactly when all four output coordinates are integral; each step selects the first enabled rule from the start of the list.
+
+The data are $x_0=5^nx$ and $x_i=5^{n-i}B_{i-1}\cdots B_0x$ for $1\le i\le n$, with states $Q_i=p_ix_i$. These data are integral and $F_i(Q_i)=Q_{i+1}$. Modulo any tag prime, $5$ is a unit and every $B_j$ is invertible. Primitivity makes the seed nonzero modulo that prime, so every $x_i$ remains nonzero. If $j\ne i$, neither $p_i$ nor $p_{j+1}$ is divisible by $p_j$, and $B_jx_i\not\equiv0\pmod{p_j}$. Some numerator coordinate of the wrong rule therefore fails divisibility by its denominator's $p_j$. Exactly rule $i$ is enabled at each nonterminal state. At $Q_n=x_n$ the same argument excludes every $j<n$, forcing a halt. The output satisfies $Q_n/5^n=Ax\bar A/5^n=R_Ax$. For a reduced word, the [common-denominator proof](#ou-norm-five-exact-denominator) also makes the initial data scale $5^n$ optimal uniformly over the three imaginary coordinate seeds; tags are additional.
+
+The largest of the first $n$ non-five primes is $O(n\log(n+2))$. Each rule stores one fixed letter and two tags of $O(\log(n+2))$ bits, giving $O(n\log(n+2))$ bits for the complete rule list. The initial radial scale $p_0 5^n$ has $O(n)$ bits. This uses a growing list of distinct primes to shorten rule storage; the [four-prime compiler](appendix-a-arc-body-transport.md#ou-short-waist-native-replay) keeps fixed guard primes and handles general divisors. The macros compute the prescribed normalized operator; the linked proof gives its native half-step realization. The physical clock additionally requires its [acute guards and durations](appendix-a-arc-body-transport.md#ou-body-acute-dense-extension), and zero sampling requires the [specified probability laws](#ou-general-axis-guard-and-landau).
+
+### Exact spacing when both columns have error {#ou-general-axis-two-column-spacing}
+
+`MODEL` Fix known depth $n\ge1$ and the native labeled directed orthogonal unit axes $i,j$, with normal $k$. Write $R_Ax=Ax\bar A/5^n$ and observe the two columns $F(A)=(R_Ai,R_Aj)$. A report $Z\in\mathbb R^6$ satisfies one joint bound $\|Z-F(A)\|_2\le\epsilon_2$; both columns may be perturbed. The cross product of the exact columns supplies the third, so the pair determines $R_A$ and, by freeness, the word $A$.
+
+`ARGUED` Put $X=5^n$ and define
+
+$$
+\begin{aligned}
+H_*&=\begin{cases}
+X-1,&X-1\notin\{4^a(8b+7):a,b\in\mathbb Z_{\ge0}\},\\
+2(X-2),&\text{otherwise},
+\end{cases}\\
+s_*&=\sqrt{X^2-4H_*},\\
+\mu_*&=\min\{|z_3|:z\in\mathbb Z^3,\ z_1^2+z_2^2+z_3^2=H_*\}.
+\end{aligned}
+$$
+
+Among the $M_n$ words of equal depth, the minimum principal rotation angle, full three-column Frobenius distance, and raw two-column Euclidean distance between distinct words are respectively
+
+$$
+\begin{aligned}
+\theta_{\min}&=2\arccos(s_*/X),\\
+\Delta_{\rm frame}&=\frac{4\sqrt{2H_*}}X,\\
+\Delta_2&=\frac{4\sqrt{H_*+\mu_*^2}}X.
+\end{aligned}
+$$
+
+Thus every word can be decoded with zero error on its closed error ball if and only if $\epsilon_2<\Delta_2/2$. Nearest-center decoding proves sufficiency. A minimizing pair shares its midpoint report at equality, proving necessity including the boundary. Reports lie in the ambient space and need not remain orthonormal unit columns.
+
+**Derivation of the spacing.** Reducing the relative word of two length-$n$ words gives a nonzero length $2r$, where $1\le r\le n$: each inverse cancellation removes two letters. Conversely, split any reduced length-$2r$ word at its midpoint as $UV$. It is the relative word of $U^{-1},V$, both of length $r$. A common reduced left prefix of length $n-r$, avoiding the two forbidden first letters, extends them to depth $n$. All these even lengths must therefore be compared.
+
+By the factorization above, choose the total sign so the primitive relative spinor is $q=s+2(z_1i+z_2j+z_3k)$, with $s>0$ odd and
+
+$$
+s^2+4H=5^{2r},\qquad H=|z|^2>0.
+$$
+
+For any unit vector $e$, expanding quaternion conjugation gives
+
+$$
+\|R_qe-e\|^2=\frac{16\bigl(H-(z\cdot e)^2\bigr)}{5^{2r}},
+\qquad R_qe=\frac{qe\bar q}{5^{2r}}.
+$$
+
+The relative unit spinor has scalar $s/5^r=\cos(\theta/2)$. Summing the chord identity over all three axes or the first two gives
+
+$$
+\begin{aligned}
+\theta(q)&=2\arccos(s/5^r),\\
+\|R_A-R_B\|_{\rm F}^2&=\frac{32H}{5^{2r}},\\
+\|F(A)-F(B)\|_2^2&=\frac{16(H+z_3^2)}{5^{2r}}.
+\end{aligned}
+$$
+
+At the top level $r=n$, the largest candidate scalar is $X-2$, giving $H=X-1$. Legendre's three-square theorem says that a positive integer is a sum of three integer squares exactly when it is not $4^a(8b+7)$. See Aka, Einsiedler, and Shapira, [§1, the primitive three-square criterion](https://arxiv.org/pdf/1411.1272v2#page=3): whenever four divides a sum of three squares all coordinates are even, so repeatedly dividing by four gives the usual criterion used here. If the first candidate is excluded, the next scalar $X-4$ gives $H=2(X-2)\equiv6\pmod8$, always representable. Both scalars are nonzero modulo five, making the spinors primitive modulo five; factorization therefore supplies actual words. Thus $s_*=X-2$ or $X-4$ is the largest permitted scalar at the top level.
+
+For the raw pair we must also minimize the normal cost $z_3^2$. Scan $u=0,1,\ldots,\lfloor\sqrt{H_*}\rfloor$: the first $u$ for which $H_*-u^2$ is a sum of two squares is $\mu_*$. This can be tested by checking whether $H_*-u^2-a^2$ is a nonnegative integer square for each possible $a$. This retains the fixed native normal $k$. Permuting any representation puts a coordinate of square at most $H_*/3$ on that normal, so the optimal pair cost is at most $4H_*/3$. When the first shell is permitted, the next scalar costs at least $2(X-2)$, and
+
+$$
+\frac43(X-1)<2(X-2)\qquad(X\ge5).
+$$
+
+When the first shell is exceptional, $n\ge2$; the next scalar costs at least $3(X-3)$, and
+
+$$
+\frac83(X-2)<3(X-3)\qquad(X\ge25).
+$$
+
+Every shorter level $r<n$ has $s\le5^r-2$ and $H\ge5^r-1$. Since $(t-1)/t^2$ decreases for $t\ge5$, its normalized cost satisfies
+
+$$
+\frac{H+z_3^2}{5^{2r}}\ge\frac{H}{5^{2r}}\ge\frac{5X-25}{X^2}
+>\frac{8(X-2)}{3X^2}\qquad(n\ge2).
+$$
+
+The same lower bound also strictly exceeds $H_*/X^2$, excluding shorter levels for the angle and full-frame distance as well. At $n=1$ there is no shorter positive even length. This proves all three minima.
+
+Angles are in radians, the Frobenius distance sums over all three columns, and $\Delta_2$ sums over two. For distances normalized to maximum one, use $d_{\rm frame}=\|R_A-R_B\|_{\rm F}/(2\sqrt2)$ and $d_2=\|F(A)-F(B)\|_2/(2\sqrt2)$; their minima are $2\sqrt{H_*}/X$ and $\sqrt{2(H_*+\mu_*^2)}/X$. The normalized angle is $\theta/\pi$. The error radius above uses the raw pair distance. The table includes first and exceptional shells; substituting each row's $H_*,s_*$ gives its full-frame and angle values.
+
+| $n$ | $X$ | $s_*$ | $H_*$ | $\mu_*$ | $\Delta_2$ |
+| --- | --- | --- | --- | --- | --- |
+| $1$ | $5$ | $3$ | $4$ | $0$ | $8/5$ |
+| $2$ | $25$ | $23$ | $24$ | $2$ | $8\sqrt7/25$ |
+| $3$ | $125$ | $121$ | $246$ | $1$ | $4\sqrt{247}/125$ |
+| $4$ | $625$ | $621$ | $1246$ | $3$ | $4\sqrt{1255}/625$ |
+| $5$ | $3125$ | $3123$ | $3124$ | $6$ | $8\sqrt{790}/3125$ |
+
+This connects to retaining an [endpoint and a directed orthogonal transported tangent](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity) in the finite model: two labeled directed axes supply a frame. Interpreting the columns here as measurements requires a known common initial frame, two probes undergoing the same $R_A$, retained directions and column labels, a shared receiving reference, and the stated Euclidean error bound. Transport along prescribed curves additionally requires proving that its terminal operator is $R_A$. The norm-five alphabet also corresponds to the [six normalized $V$-basis unitaries in Bocharov, Gurevich, and Svore, §III](https://arxiv.org/pdf/1303.1411v1#page=2); this algebraic correspondence supplies no physical measurement construction by itself.
+
 ## Why stabilization forces even valuation and splitting {#ou-general-axis-necessity}
 
 `ARGUED` Fixing the directed axis is equivalent to $qv=vq$. The cross-product term in quaternion multiplication makes the vector part of $q$ parallel to $v$, so the primitive spinor of a nonidentity stabilizing word has the form $q=s+tv$. Bezout's identity for the coprime coordinates of $v$ gives $t\in\mathbb Z$. At least one coordinate is odd, so $t$ is even and $s$ is odd. The case $t=0$ gives only the identity rotation. If $5\mid t$, the norm being divisible by five forces $5\mid s$, contradicting primitivity modulo five. Thus $5\nmid t$.
@@ -233,6 +356,27 @@ for n = 0,...,7:
 
 These finite controls check the parity condition, prefix offset, and counting boundaries. The preceding proof establishes the conclusions at all depths.
 
+`CERT` A further integer enumeration checked all $7\,321\,875$ unordered equal-depth word pairs at $1\le n\le5$, including the pair and full-frame distance identities, and obtained the five $(H_*,\mu_*)$ rows above. For the six tabulated split axes at $1\le n\le6$, all $10\,021$ double fibers independently checked the fiber multiplicities and companion chord identity. Choose any nonzero integral $w_\perp\perp v$, and put $q=\bar A B$, $V=|\operatorname{vec}q|^2$. Retain every common factor of $q$; the distance denominator remains $5^{2n}$. Append these steps to the enumeration above:
+
+```text
+for n = 1,...,5:
+    for unordered distinct A,B in words_at_depth(n):
+        q = conjugate(A)*B                 # do not divide out powers of five
+        V = q.i^2 + q.j^2 + q.k^2
+        assert sum_axis |A*axis*conjugate(A)-B*axis*conjugate(B)|^2 == 8*V
+        assert sum_axis_i_j |A*axis*conjugate(A)-B*axis*conjugate(B)|^2 == 4*(V+q.k^2)
+    assert min(V) == 4*H_star[n]
+    assert min(V+q.k^2) == 4*(H_star[n]+mu_star[n]^2)
+for v in six_split_axes, n = 1,...,6:
+    group words by A*v*conjugate(A)
+    assert double_fiber_count == expected(v,n)
+    for each double fiber {A,B}:
+        q = conjugate(A)*B
+        assert |A*w_perp*conjugate(A)-B*w_perp*conjugate(B)|^2 == 4*|vec(q)|^2*|w_perp|^2
+```
+
+The first assertion sums over $i,j,k$ and the second over $i,j$. An integer search using the two-square condition separately checks $\mu_*$ in the table. At $v=i,n=2$, the chord and multiplicity pairs are $(8/5,4)$ and $(48/25,1)$. These finite checks support the all-depth proofs above without replacing them.
+
 ## One integer guard and the zero sampler {#ou-general-axis-guard-and-landau}
 
 `MODEL / ARGUED` When double fibers exist, fix an oriented generator $g=u w u^{-1}$ and let $S$ be $u$ followed by the first letter of $w$, of length $h+1$. In the Schreier paths for inverse words, a pair of equal-depth representatives first shares the length-$h$ path and then separates along opposite directions of the cyclic core. Thus one path starts with $S$ and the other does not.
@@ -260,6 +404,91 @@ $$
 $$
 
 Here $\Lambda(x)=\log p$ when $x$ is a positive integral power of a prime $p$, and is zero at other $x>1$. For conditionally independent word draws, the variance of the observed sum divided by $T$ is at most $(2C_n/M)N(T)/T^2=O(\log T/T)$, giving the same limit in mean square. If $C_n=0$, the signed variable is identically zero. The model prescribes the word weights; arithmetic classification makes their coefficient exactly computable from $v$. This retains the geometric scope of the finite norm-five rotation model; physical clock paths and timing assumptions, and compilation into the native 64 rules, require their respective arguments.
+
+### One exact directed axis and a noisy perpendicular companion {#ou-general-axis-companion-noise}
+
+`MODEL` Fix known depth $n\ge1$, read $H_v(A)$ exactly, and prepare a labeled unit vector $e_\perp\perp v$ undergoing the same $R_A$. Its true companion reading is $W(A)=R_Ae_\perp$; the report $z\in\mathbb R^3$ satisfies the closed bound $\|z-W(A)\|_2\le\epsilon$, where $\epsilon\ge0$. Register the directions, companion label, and receiving reference. Noise may depend arbitrarily on the true word, and reports need not be unit vectors. Here the first axis is exact and identifies the fiber before the companion is used.
+
+`ARGUED` For a nontrivial stabilizer, write $\alpha/5^{m/2}=e^{i\phi}$ under $\tau\mapsto i\sqrt{D'}$, and retain $\alpha^k=s'_k+t_k\tau$. In class $j$ of the fiber count, $k=2j/m$ is a positive integer. The relative rotation is $g^{\pm k}$, so the exact distance between the two unit companion centers is
+
+$$
+\delta_j=2|\sin(k\phi)|
+=\frac{2|t_k|\sqrt{D'}}{5^j}.
+$$
+
+This is the chord of a perpendicular unit vector rotated by $2k\phi$ about $v$, independent of its choice in the perpendicular plane. Given the exact fiber, both guard signs can be recovered correctly for every allowed report if and only if $\delta_j>2\epsilon$. Disjoint balls give a unique allowed center. If $\delta_j\le2\epsilon$, their midpoint is an allowed report for either true word, including at equality. This action may use the true word; the conclusion is zero-error existence or impossibility within each fiber.
+
+The exact number of double fibers with safely recoverable signs, and the corresponding number of words, are therefore
+
+$$
+\begin{aligned}
+R_{n,\epsilon}
+&=\sum_{\substack{1\le j\le n-h\\m\mid2j}}
+a_{n-h-j}\,
+\boldsymbol1\{|t_{2j/m}|\sqrt{D'}>\epsilon5^j\},\\
+\#\{\text{safe sign words}\}&=2R_{n,\epsilon}.
+\end{aligned}
+$$
+
+Singleton words are recovered from the first axis. If $C_n=0$, including a trivial stabilizer or a depth before the first collision, set $R_{n,\epsilon}=0$ directly: the first axis already determines every word, and no $\phi$ is needed. At $\epsilon=0$, $R_{n,0}=C_n$; at $\epsilon\ge1$, $R_{n,\epsilon}=0$. Under a uniform word prior and worst allowed noise that may depend on the true word, the optimal error is exactly $(C_n-R_{n,\epsilon})/M$. A common midpoint forces an error on at least one equal-weight word per erased fiber; always guessing one representative attains this bound.
+
+**Recovering the signed zero sampler.** Keep the word weights above. Output the decoded $2B_v(A)-1$ on safe double fibers and zero on all other fibers, calling this $\widehat Y_\gamma$. The weights are nonnegative, each double fiber has mass $2/M$, and the total mass is $(M-2C_n)/M+2C_n/M=1$. For every allowed noise, the decoded variable equals the function of the word alone
+
+$$
+f_{n,\epsilon}(A)=
+\begin{cases}
+2B_v(A)-1,&A\text{ lies in a safe double fiber},\\
+0,&\text{otherwise}.
+\end{cases}
+$$
+
+Arbitrary bounded companion noise therefore adds no randomness to this variable. Word draws need only be conditionally independent given the ordinates; noise need not be independent, centered, or drawn from a fixed distribution. Summing within pairs gives
+
+$$
+\begin{aligned}
+\mathbb E(\widehat Y_\gamma\mid\gamma)
+&=\frac{2aR_{n,\epsilon}}M\cos(\gamma\log x),\\
+\mathbb E(\widehat Y_\gamma^2\mid\gamma)
+&=\frac{2R_{n,\epsilon}}M.
+\end{aligned}
+$$
+
+The existing [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) enters through $x^\rho=\sqrt{x}e^{i\gamma\log x}$. Divide the [fixed-$x$ Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) by $T\sqrt{x}$ and take real parts to obtain $T^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log x)\to-\Lambda(x)/(2\pi\sqrt{x})$. Thus, with $n,x,\epsilon$ fixed and word draws counted with analytic multiplicity,
+
+$$
+\begin{aligned}
+\frac1T\sum_{0<\gamma\le T}\widehat Y_\gamma
+&\longrightarrow-\frac{aR_{n,\epsilon}\Lambda(x)}{\pi\sqrt{x}\,M}
+\quad\text{in mean square},\\
+\operatorname{Var}\left(\frac1T\sum_{0<\gamma\le T}\widehat Y_\gamma\right)
+&\le\frac{2R_{n,\epsilon}}M\frac{N(T)}{T^2}
+=O(\log T/T).
+\end{aligned}
+$$
+
+This is a sum of the same deterministic function on independent word samples. The variance bound and the Landau limit of its expectation prove the mean-square conclusion without a depth limit. Geometry determines $R_{n,\epsilon}$; the zero ordinates, angular coupling, and word weights remain part of the specified model.
+
+**An exact small-depth example.** At $v=i,n=2$, $M=30$. Four of the five double fibers have chord $8/5$, and the fifth has chord $48/25$. The first four have tail length one; the fifth has tail length two, where $(1+2i)^4=-7-24i$ gives $48/25$. At $\epsilon=4/5$ the first four are erased at the boundary and only the fifth is safe. Hence $R_{2,4/5}=1$, the sampler coefficient is $-a\Lambda(x)/(30\pi\sqrt{x})$, and the worst-noise optimal error under the uniform prior is $4/30=2/15$.
+
+**A noise-loss bound at every depth.** For a nontrivial stabilizer and $\epsilon>0$, put $L=n-h$ and
+
+$$
+J=\max\left(1,\left\lceil\log_5\frac{2\sqrt{D'}}\epsilon\right\rceil\right).
+$$
+
+Since $t_k$ is nonzero and even, $|\sin(k\phi)|=|t_k|\sqrt{D'}/5^j\ge2\sqrt{D'}/5^j$. Erasure therefore requires $j\ge J$. If $L<J$ there is no erasure. If $L\ge J$, ignoring $m\mid2j$ only increases the erased count. Use $a_{L-j}=4\cdot5^{L-j-1}$ for $j<L$ and $a_0=1$ at $j=L$ to obtain
+
+$$
+\begin{aligned}
+\frac{C_n-R_{n,\epsilon}}{M_n}
+&\le\frac23\,5^{-h}\sum_{j=J}^{L-1}5^{-j}
++\frac56\,5^{-n}\\
+&=\frac56\,5^{-h-J}
+\le\frac{5\epsilon}{12\sqrt D}.
+\end{aligned}
+$$
+
+This bound is not claimed optimal; it holds at every fixed depth. The RH inference here always uses one fixed depth for all ordinates in the cutoff. Choosing depth as a function of the cutoff would require a separate normalization and limiting argument. A physical interpretation still requires constructed paths, transport, registration, and noisy readings. Executing the sampler also requires a compilation into the [native 64 dual-sided rules](appendix-a-arc-body-transport.md#ou-short-waist-native-replay); the alphabet and spacing do not supply that construction.
 
 ## Sources and scope {#ou-general-axis-sources}
 

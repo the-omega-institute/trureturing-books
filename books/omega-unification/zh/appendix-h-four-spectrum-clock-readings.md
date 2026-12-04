@@ -172,6 +172,18 @@ $$
 
 若 $|\phi|\le\arctan(1/2)$，真实读数的实部离零超过 $3/5$。两道同步取 $512$ 个间隔为 $1/32$ 的延迟点，以纵坐标区间中点拟合九个带符号频率。各道在每个延迟点的概率估计误差至多为 $1/200$ 时，$\Re J$ 的符号仍可辨。参考振幅与端口对应均由仪器标定。[差频参考的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7375181127)
 
+<a id="ou-six-zero-three-swap-phase-settings"></a>
+
+**六个零点高度下的双交换配平。** `MODEL` 取实际边界上的两条双钟匹配路线，在 $f(a)=181r/199$ 处用共同回程和比较环，使每圈转角分别为 $J,2J$，其中 $h=e^{iJ}=(32039+6840i)/32761$。从六个已包围的正零点纵标中等权抽取一个，其整数部分 $n$ 给出圈数 $14,21,25,30,32,37$。[双钟与比较环](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration) · [有理转角](appendix-g-two-route-arrival-and-proper-time.md#ou-ordered-three-packet-cycle) · [六个纵标的包围区间](appendix-a-transfer-spectrum.md#ou-finite-spectral-ordinate-boxes)
+
+把两个二能级信号制备为 Bell 态 $(|01\rangle+|10\rangle)/\sqrt2$，每个信号配独立参考 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$。只让第一个信号沿路线输运，假设转角 $\theta$ 在其基底上作用为 $\operatorname{diag}(1,e^{i\theta})$。两路都补偿 $nJ$，再施加相同的圈数控制 $q_n$（$|q_n|=1$）和登记相位 $\Phi$。同时测各信号与其参考的交换符号 $s,t\in\{-1,1\}$，然后擦去圈数。$q_n$ 是预先标定的确定性函数。
+
+`ARGUED` 消去参考后，单个交换结果 $s$ 在信号上的测量算子为 $[(2+s)I+s\sigma_x]/4$。Bell 态的单臂均值 $\langle\sigma_x\rangle$ 为零，双臂乘积均值是相对相位的余弦。因此给定圈数时，符号格 $(s,t)$ 的两路概率之差为 $st\operatorname{Re}[e^{i\Phi}q_n(1-h^n)]/16$。擦去圈数后，复量 $q_n(1-h^n)$ 换成其均值。在 $\Phi=0,\pi/2$ 下，偶校验概率差分别读出均值的实部与负虚部，各缩小八倍。
+
+取圈数组 $G_1=(30,32,37),\ G_2=(14),\ G_3=(21,25)$，令 $M_j=\sum_{n\in G_j}(1-h^n)/6$。置 $q_3=(115+252i)/277$，在复平面作三角形 $U+V=-q_3M_3$，边长 $|U|=|M_1|,\ |V|=|M_2|$，取 $\operatorname{Im}(\bar U V)>0$ 的一支。令 $q_1=U/M_1,\ q_2=V/M_2$。三个单位相位的幅角绝对值均小于 $\arctan(9/4)$，且 $\sum_jq_jM_j=0$，所以所有登记相位下的四格分布都精确相同。两档若要在两个正交登记相位下同时相消，两个组和必须等长。有理平方模比较排除了全部 $32$ 个无序二分，包括一组为空。即使不限转角幅度，这个确定性控制也至少需要三档。
+
+若保留第 $14$ 圈的标签，两正交相位下的条件偶校验概率差形成的向量范数为 $|1-h^{14}|/8\approx0.248789$（`NUM`）。这里按圈数选择同一仪器的条件相位。下面的四次谐波算例则使用独立于信号的随机设置。[三角形构造、精确枚举与交换读数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335552082)
+
 **用两档相位抵消四次谐波（模型算例）。** 对同一对等时路线，互补功率排序后均为 $(9/25,16/25)$。另用上述四频仪器，将一次、两次转弯分别相干标定到 $Y,X$。每组制备同一路线的两份信号，只保留混合符号频带的标记与各带内的升序能级标签。混合标记的概率为 $1/2$，其余情形随机判决。混合块将负频带排在前面并擦去原顺序，对共同的上能级相位及两能级标签的同步翻转取平均，丢弃随机化记录。然后对负频带施加 $\operatorname{diag}(z,1)$，其中 $z=e^{i\nu t_0}$，取零相对滑移。余下的 $01,10$ 相干矩阵元为 $\pm qz/2$，其中 $q=288/625$，正号对应 $X$。给定任意原点 $t_0$，独立于信号制备三个与信号同速率的参考槽，每槽以首两枚正零点纵坐标 $a,b$ 为能级。置 $\mu=(5-\sqrt5)/20$、$\beta=(5+\sqrt5)/20$，在 $000,100,011,111$ 上依次取振幅 $\sqrt\mu,\sqrt\beta z,\sqrt\beta z^2,\sqrt\mu z^3$。
 
 令 $u_j=s_j e^{i(\varphi_j+\tau)}$，其中 $s_j=\pm1$ 为槽 $j$ 在基 $(|0\rangle\pm e^{i(\varphi_j+\tau)}|1\rangle)/\sqrt2$ 中的测量符号。第二、三槽取 $\varphi_2=0,\varphi_3=\pi/2$，第一槽独立等概率选 $\varphi_1=0,\varphi_1=\pi/2$。置 $S=2\sqrt{\mu\beta}$、$R=\sqrt{S^2+\beta^2}$，按结果选择交换读出的系数 $f=(S\bar u_1+\beta u_1\bar u_2\bar u_3)/R$，使混合块的有符号决策均值为 $\pm q\Re(zf)$。给定三个测量基，符号三元组的玻恩概率为 $|\sqrt\mu+\sqrt\beta z\bar u_1+\sqrt\beta z^2\bar u_2\bar u_3+\sqrt\mu z^3\bar u_1\bar u_2\bar u_3|^2/8$。用此概率对 $f$ 求和，再平均第一槽的两种基，得到 $z\,\mathbb E[f]=R-(\beta\mu/R)(ze^{-i\tau})^4$。三槽在测量前共用一枚私下抛出的公平硬币，从 $0,\pi/4$ 中选 $\tau$，四次谐波反号相消，参考态的时间 Gram 保持相同。于是任意原点的判对偏差 $2P(\text{判对})-1$ 都约为 $0.13253542$。若只取 $\tau=0$，把系数里的 $\beta$ 换成 $\beta-\mu$ 并重新归一化，可得到最坏原点偏差 $0.1152$。[玻恩概率计算与测量界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7382512965)
