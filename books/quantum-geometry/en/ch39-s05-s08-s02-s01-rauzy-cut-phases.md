@@ -86,7 +86,7 @@ $$
 
 Fix $t=1$. The polynomial $B$ has no rational root and is irreducible over $\mathbb Q$. If $\phi/\pi$ were rational, $\alpha^k=\bar\alpha^k$ for some integer $k\ge1$. An automorphism of the splitting field sends $\alpha$ to $\beta$ and must send the distinct root $\bar\alpha$ to a nonreal root. Applying it to the power identity and taking moduli would give $\beta^k=r^k$, a contradiction. Irrational rotation makes each tail of $(\psi_n)$ dense on the circle. For every fixed $\theta$, choose two increasing subsequences of integers along which $\psi_n$ tends to $0$ and $\arg(3+4i)$, respectively. Continuity gives two realized limits.
 
-The two limits lie in the following certified intervals. [Integer interval certificate](../replay/rauzy-entropy-phases.py)
+The two limits lie in the following certified intervals. [Integer interval certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/rauzy-entropy-phases.py)
 
 $$
 I_0=[1.12957,1.12966],\qquad I_1=[1.14920,1.14927].
@@ -104,7 +104,7 @@ $$
 
 The first-zero pieces of $K_1$ and $K_2$ use only the contractions $\alpha$ and $\alpha^2$, and their squared contraction ratios sum to at most $1$. Apply the bound directly to $K_0$. For $|e|<r^{72}$, subadditivity of the symmetric difference over the pieces gives the same upper bound for $F_{K_j}(e)/|\mathcal R|$. Shifting the second set in an intersection changes the area by at most half the symmetric difference of that set with its translate, since the two sets have equal area. The certificate checks $\|e_0^\top P_\rho\|_1<44$ and uses the computed norm and displacement bounds to verify a replacement error below $7.73\times10^{-6}$ for each $L(w)$. With the overlap enclosures, this bounds $L(1)+L(i)$ and $L((3+4i)/5)+L((-4+3i)/5)$ in the stated intervals. The calculation uses only the Python 3 standard library and outward-rounded integer arithmetic.
 
-    python3 books/quantum-geometry/replay/rauzy-entropy-phases.py
+    python3 experiments/quantum-geometry/replay/rauzy-entropy-phases.py
 
 ## Which entropy limits separate at fixed positive coupling?
 

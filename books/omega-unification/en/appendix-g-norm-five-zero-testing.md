@@ -1,6 +1,6 @@
 # Testing two spectral preparations with hidden or disclosed ordinates {#ou-general-axis-hidden-zero-testing}
 
-`MODEL / ARGUED` How many fresh observations distinguish two known spectral preparations? With the ordinate hidden, the exact experiment is a ternary sign experiment with erasures; its critical risk is Gaussian on the scale $K_Tp_T/\log^2T$. Recording the ordinate changes the consistency scale to $K_Tp_T$. In the [rare-retention limit below](#ou-general-axis-zero-poisson-risks), we give exact Poisson risk series for the disclosed ordinate and the specified comparison bit. For fixed prime powers over different primes, $a>0$, $p_T\to0$ and $K_Tp_T\to\lambda>0$, every fixed finite alphabet has a uniform positive asymptotic risk gap from the full ordinate, even for encoders varying with $T$ and using independent private randomness on each trial. For fixed $0<a<1$ and $0<\lambda<\infty$, the [sharp alphabet rate](#ou-general-axis-zero-label-rate) further identifies the optimal gap as order $L^{-1}$, with the label count $L$ fixed before the cutoff $T\to\infty$. The [prime calibration in Appendix A](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran) already gives the hidden-ordinate sign risk, and [growing-prime calibration](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration) gives sharp call constants in its preparation class. Here we use the norm-five fibers of the [companion-noise section](appendix-g-norm-five-general-axis.md#ou-general-axis-companion-noise) and the Landau profile of the [varying-settings section](appendix-g-norm-five-general-axis.md#ou-general-axis-varying-sampler) to compare two bases in one fixed observation contract.
+`MODEL / ARGUED` How many fresh observations distinguish two known spectral preparations? With the ordinate hidden, the exact experiment is a ternary sign experiment with erasures; its critical risk is Gaussian on the scale $K_Tp_T/\log^2T$. Recording the ordinate changes the consistency scale to $K_Tp_T$. In the [rare-retention limit below](#ou-general-axis-zero-poisson-risks), we give exact Poisson risk series for the disclosed ordinate and the specified comparison bit. For fixed prime powers over different primes, $a>0$, $p_T\to0$ and $K_Tp_T\to\lambda>0$, every fixed finite alphabet has a uniform positive asymptotic risk gap from the full ordinate, even for encoders varying with $T$ and using independent private randomness on each trial. For fixed $0<a<1$ and $0<\lambda<\infty$, the [sharp alphabet rate](#ou-general-axis-zero-label-rate) is $L^{-1}$ when encoding precedes the robust sign; [observing the sign first](#ou-general-axis-zero-sign-aware-labels) reduces the optimal gap to order $L^{-2}$ and gives actual fixed-$L$ limits for both experiments and a deterministic interval optimum conditional on the sign. An [endpoint extension](#ou-general-axis-zero-sign-aware-endpoint) establishes both rates at $a=1$. These results fix $L$ first; the final [uniform cutoff comparison](#ou-general-axis-zero-joint-cutoff) proves the sharp phase transport rate $1/\log T$ and sufficient ranges in which growing $L$ preserves the risk orders. The [prime calibration in Appendix A](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran) already gives the hidden-ordinate sign risk, and [growing-prime calibration](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration) gives sharp call constants in its preparation class. Here we use the norm-five fibers of the [companion-noise section](appendix-g-norm-five-general-axis.md#ou-general-axis-companion-noise) and the Landau profile of the [varying-settings section](appendix-g-norm-five-general-axis.md#ou-general-axis-varying-sampler) to compare two bases in one fixed observation contract.
 
 **Sampling and recorded data.** Fix $T$ with $N(T)>0$, where $N(T)$ counts positive zero ordinates through $T$ with analytic multiplicity. One unknown hypothesis $i\in\{0,1\}$ is fixed for all $K\ge0$ trials, with equal prior probabilities. The two known hypotheses differ only in $x_{i,T}>1$. They share the primitive axis, depth $n\ge1$, companion, registered receiving frame, closed noise radius $\epsilon$, and coupling $a\in[0,1]$. Write
 
@@ -447,7 +447,7 @@ $$
 \le\frac{C(a,\lambda)}L.
 $$
 
-A deterministic phase partition fixed across cutoffs achieves the upper estimate. The lower bound allows encoders varying with $T$ and independent private randomness on each trial. The order of limits fixes $L$ before $T\to\infty$ and then compares these bounds as $L$ increases. A budget of order $\varepsilon^{-1}$ is necessary and sufficient to make the limiting superior of the optimal risk gap at most $\varepsilon$ as $\varepsilon\downarrow0$, with constants depending on $a,\lambda$. The sharp rate at $a=1$ lies outside this proposition; the preceding positive-gap result still covers that endpoint.
+A deterministic phase partition fixed across cutoffs achieves the upper estimate. The lower bound allows encoders varying with $T$ and independent private randomness on each trial. The order of limits fixes $L$ before $T\to\infty$ and then compares these bounds as $L$ increases. A budget of order $\varepsilon^{-1}$ is necessary and sufficient to make the limiting superior of the optimal risk gap at most $\varepsilon$ as $\varepsilon\downarrow0$, with constants depending on $a,\lambda$. The sharp rate at $a=1$ lies outside this proposition; the [endpoint extension below](#ou-general-axis-zero-sign-aware-endpoint) proves it separately.
 
 **Proof. Limit transfer at fixed alphabet size.** Reuse the preceding common-midpoint minimax reduction and retained-count decomposition. Write $r_{m,T}^{Q_T}$ and $r_{m,T}^{\gamma}$ for the label and full risks conditional on $J_T=m$. Data processing makes the gap nonnegative at every count, so
 
@@ -589,3 +589,407 @@ $$
 $$
 
 Together with the deterministic upper bound, this proves the stated rate.
+
+## Labels after the robust sign: limits and interval optimization {#ou-general-axis-zero-sign-aware-labels}
+
+`MODEL / ARGUED` **Proposition (sharp sign-first rate and fixed-alphabet limits).** Keep the [preceding proposition's](#ou-general-axis-zero-label-rate) distinct base primes, fixed $0<a<1$, $0<\lambda<\infty$, $0<p_T\to0$ and $K_Tp_T\to\lambda$. Now obtain the robust decoding $Y$ first. On $Y=s\in\{-1,1\}$, output $\ell\in\{1,\ldots,L\}$ using a common kernel $Q_T(\ell\mid\gamma,s)$; on $Y=0$, output only fixed erasure metadata. The kernel uses only the ordinate and robust sign, with independent use of the same kernel and fresh private randomness on every trial at each cutoff, without adaptation. No latent unsafe-fiber sign is used on an erasure. The raw record still includes $(H_v(A),z)$, hence still reveals $Y$: $L$ counts labels available for either sign, with the already visible sign counted separately.
+
+Write the optimal raw equal-prior minimax risks of the preceding and new experiments as
+
+$$
+\mathsf P_{T,L}=\inf_{Q_T(\ell\mid\gamma)}R^{*,Q_T}_{T,K_T},\qquad
+\mathsf A_{T,L}=\inf_{Q_T(\ell\mid\gamma,s)}R^{*,Q_T}_{T,K_T}.
+$$
+
+To specify their limits, for Haar kernels $q_{s,\ell}(u)\ge0$, $\sum_\ell q_{s,\ell}=1$, define
+
+$$
+\alpha_i(s,\ell)=\int g_i(u,s)q_{s,\ell}(u)\,dh(u),\qquad
+\mathcal F_\lambda(\alpha)=\frac{e^{-\lambda}}2
+\sum_{m=0}^{\infty}\frac{\lambda^m}{m!}
+\sum_{(s_j,\ell_j)_{j=1}^m}
+\min\left\{\prod_{j=1}^m\alpha_0(s_j,\ell_j),
+\prod_{j=1}^m\alpha_1(s_j,\ell_j)\right\}.
+$$
+
+Use the same empty-product convention. Let $\mathsf A_L$ be the minimum over these kernels, and $\mathsf P_L$ the minimum with the additional constraint $q_{+,\ell}=q_{-,\ell}$. Both minima are attained, and for every fixed $L\ge1$ the actual limits exist:
+
+$$
+\mathsf A_{T,L}\longrightarrow\mathsf A_L,\qquad
+\mathsf P_{T,L}\longrightarrow\mathsf P_L.
+$$
+
+Relative to the same fully disclosed limit $\mathcal R_\gamma(\lambda)$, put $d_L^{\rm post}=\mathsf A_L-\mathcal R_\gamma(\lambda)$ and $d_L^{\rm pre}=\mathsf P_L-\mathcal R_\gamma(\lambda)$. For all sufficiently large $L$, positive constants depending only on $a,\lambda$ give
+
+$$
+\frac{c}{L^2}\le d_L^{\rm post}\le\frac{C}{L^2},\qquad
+\frac{c'}L\le d_L^{\rm pre}\le\frac{C'}L.
+$$
+
+The lower bounds are uniform over arbitrary cutoff-dependent stochastic kernels. There is also an exact comparison at every cutoff and in the limit:
+
+$$
+\mathsf P_{T,L^2}\le\mathsf A_{T,L}\le\mathsf P_{T,L},\qquad
+d_{L^2}^{\rm pre}\le d_L^{\rm post}\le d_L^{\rm pre}.
+$$
+
+The new experiment's Haar optimum can be chosen as deterministic scalar interval encoding. Specifically, put $Z_s(u)=\log(g_1(u,s)/g_0(u,s))$ and use the preceding $D=\log((1+a)/(1-a))$. Choose ordered thresholds separately for each sign:
+
+$$
+-D=t_{s,0}\le t_{s,1}\le\cdots\le t_{s,L}=D,\qquad
+\alpha_i^{\boldsymbol t}(s,\ell)
+=\int_{\{t_{s,\ell-1}<Z_s\le t_{s,\ell}\}}g_i(u,s)\,dh(u).
+$$
+
+Fix an endpoint convention; all these boundaries are Haar null. The finite-dimensional formula is
+
+$$
+\mathsf A_L=\min_{\boldsymbol t_+,\boldsymbol t_-}
+\mathcal F_\lambda(\alpha^{\boldsymbol t}).
+$$
+
+The two signs may use different threshold sets; repeated thresholds give empty cells.
+
+**Proof. Raw records and retention.** Under the same midpoint noise map already used on this page, conditional on each ordinate $\gamma$, hypothesis $i$ and safe sign $s$, the raw safe report is uniform on that sign's $R$ representatives. This conditional law is the same for every $\gamma,i$. Since the new label uses only $(\gamma,s)$ and independent randomness, conditioning additionally on the label leaves the same uniform law. Erasure has probability $1-p_T$, independent of the ordinate and hypothesis; its common conditional raw law has the singleton masses $(1/M)/(1-p_T)$ and unsafe midpoint masses $(2/M)/(1-p_T)$ from step 1. The new encoder writes only fixed metadata there. Define zero-mass branches arbitrarily. Thus one common reverse kernel recovers the raw reports under this map from $(Y,\ell)$, without recovering an ordinate or a latent unsafe sign.
+
+For arbitrary admissible correlated noise, robust decoding and independent encoding give the same independent trial law and hence a minimax upper bound. The fixed midpoint map and reverse kernel give the matching lower bound. This proves equality of raw minimax and reduced Bayes risks. Retention remains independent of the ordinate, with $J_T\sim\operatorname{Bin}(K_T,p_T)$. Given $J_T=m$, retained marks are iid with one-mark masses $\mathbb E_\gamma[g_i(U,s)Q_T(\ell\mid\gamma,s)]$. Erased data and retention positions are ancillary. The preceding pre-sign experiment's random labels on erasures also have a common conditional law and can be discarded.
+
+**Compactness, recovery and actual limits.** For any sequence of new encoders define the phase submeasures
+
+$$
+\mu_{s,\ell,T}(E)=\mathbb E_\gamma[
+\boldsymbol1_{\{U\in E\}}Q_T(\ell\mid\gamma,s)],\qquad
+\sum_{\ell=1}^L\mu_{s,\ell,T}=\mu_T\quad(s=\pm1).
+$$
+
+Weak compactness on the compact torus gives a jointly convergent subsequence. For each sign the limiting submeasures sum to $h$, so they are $q_{s,\ell}h$. The pre-sign experiment uses the same submeasures for both signs and retains $q_{+,\ell}=q_{-,\ell}$ in the limit. Continuity of $g_i$ gives convergence of all one-mark masses. Independence makes fixed-count sequence masses their products and the risks finite sums of minima. The uniform tail bound $\Pr(J_T>M)/2\le\mathbb E J_T/[2(M+1)]$ then upgrades convergence to the whole Poisson risk. Extracting from near-minimizers gives the lower limits of both optimal risks at least their Haar infima. The same compactness argument applies directly to Haar submeasures summing to $h$. Uniform control of the risk-series tails shows that both Haar infima are attained.
+
+For recovery, an arbitrary measurable kernel cannot simply be assumed to converge when evaluated on the discrete roster. Take finite torus partitions with mesh tending to zero and Haar-null boundaries, and replace each $q_{s,\ell}$ by its Haar average on each cell. These averages remain probability kernels and converge in $L^1(h)$: first approximate by continuous functions and then use their uniform continuity to control the mesh error. Boundedness of $g_i$ gives convergence of the one-mark masses and Poisson risks. For each fixed partition, use this cell-constant kernel on the roster phases. Haar-null boundaries and $\mu_T\Rightarrow h$ give convergence of all its one-mark masses, followed by the same count-tail argument. First let $T\to\infty$ and then refine the partition. The upper limits of the optimal risks are at most the Haar minima. Cell averaging preserves the pre-sign equality constraint. This proves the actual fixed-$L$ limits; RH enters only through the established $\mu_T\Rightarrow h$.
+
+**Exact paired-label simulation and the lower bound.** Every pre-sign kernel is a post-sign kernel ignoring $s$, so $\mathsf A_{T,L}\le\mathsf P_{T,L}$. For the converse comparison, given $\gamma$ independently pre-draw one label for each possible sign before observing it, using the common $L^2$-label kernel
+
+$$
+\widetilde Q_T((\ell_+,\ell_-)\mid\gamma)
+=Q_T(\ell_+\mid\gamma,+)Q_T(\ell_-\mid\gamma,-).
+$$
+
+After observing a safe sign $s$, retain only $\ell_s$. On erasure discard both labels and output fixed metadata. This simulates the new encoder exactly and uses independent fresh randomness on each trial. The reduced experiment and its raw reverse kernel agree, so $\mathsf P_{T,L^2}\le\mathsf A_{T,L}$. This explicitly pays an $L^2$ alphabet budget to simulate one post-sign label. Take fixed-$L$ limits and apply the preceding proposition's $d_N^{\rm pre}\ge c'/N$ at $N=L^2$ to obtain $d_L^{\rm post}\ge c'/L^2$. The compactness proof also shows that every cutoff-dependent encoder sequence has limiting inferior risk gap at least $d_L^{\rm post}$.
+
+**Scalar grid upper bound.** Put $n=\lfloor L/2\rfloor$ and divide each of $[-D,0]$ and $[0,D]$ into $n$ equal intervals. The label records the interval of the actual $Z_s$ and uses a representative preserving its sign. At most $2n\le L$ labels are needed. Fix a zero convention; at $Z_s=0$ either decision has zero excess loss. There is no loss at $m=0$, and at $m=1$ the label preserves the optimal likelihood decision. For $m\ge2$ the representative sum differs from the true $W_m$ by at most $mD/n$. The preceding proof's $\|f_{W_m}\|_\infty\le B_a$ and excess-risk identity give
+
+$$
+0\le r_m^Q-r_m^\gamma
+\le C_a\frac{m^2}{n^2}e^{mD/n}.
+$$
+
+Its Poisson-weighted sum is $O_{a,\lambda}(n^{-2})$. These fixed phase cells have Haar-null boundaries and so also admit direct cutoff recovery. Together with the paired-simulation lower bound this proves the sharp post-sign $L^{-2}$ rate. The pre-sign $L^{-1}$ rate follows from the preceding proposition and the actual limits just proved.
+
+**Why deterministic intervals are optimal.** Fix a sign and, under the Haar $H_0$ conditional law, write $X=R_s=e^{Z_s}$. Its distribution is continuous and $\mathbb E_0(X\mid S=s)=1$. For an arbitrary randomized label let $w_\ell$ be its conditional mass and $b_\ell$ its conditional mean on positive-mass labels. Renumber so that $b_1\le\cdots\le b_L$, omitting zero masses. Put $A_k=\sum_{\ell\le k}w_\ell$ and assign successive increasing quantile intervals of $X$ masses $w_\ell$, with means $c_\ell$. Each new prefix takes the smallest $A_k$ mass, whence
+
+$$
+E_k:=\sum_{\ell\le k}w_\ell(c_\ell-b_\ell)\le0,
+\qquad E_L=0.
+$$
+
+Indeed the old prefix has selection weight between zero and one with integral $A_k$. On either side of the corresponding quantile $v$, the product of $(X-v)$ and the difference between this weight and the smallest-value interval indicator is nonnegative. Integration proves the prefix inequality. For a convex function $\phi$, choose nondecreasing subgradients $d_\ell$ at the old means $b_\ell$. Convexity and summation by parts give
+
+$$
+\sum_\ell w_\ell[\phi(c_\ell)-\phi(b_\ell)]
+\ge\sum_\ell d_\ell w_\ell(c_\ell-b_\ell)
+=\sum_{k<L}(d_k-d_{k+1})E_k\ge0.
+$$
+
+Thus the new conditional means dominate the old ones in convex order. The sign is fair under both hypotheses, so the likelihood ratio of $(s,\ell)$ is exactly this conditional mean. Conditional on the product $V\ge0$ of all other independent mark likelihood ratios, $t\mapsto|tV-1|$ is convex. Replacing the marks independently one at a time, and rearranging separately for each sign, cannot decrease $\mathbb E_0|\prod_jR_j-1|$ at any $m$. The equal-prior risk $1/2-\mathbb E_0|\prod_jR_j-1|/4$ therefore cannot increase. The same rearrangement works at every count and hence in the Poisson sum. Quantile intervals are precisely threshold intervals of $Z_s$. The threshold simplices are compact, atomless boundaries make the one-mark masses continuous, and the risk series converges uniformly. Its minimum is consequently attained in the displayed finite-dimensional domain.
+
+Fixing $L$ before the cutoff limit and then taking a tolerance $\varepsilon\downarrow0$, the necessary and sufficient label orders are $\varepsilon^{-1/2}$ after the sign and $\varepsilon^{-1}$ before it. These are information costs in this observation model; they give neither a physical encoder construction nor joint $T,L$ growth assertions.
+
+### Endpoint $a=1$: unbounded log likelihood {#ou-general-axis-zero-sign-aware-endpoint}
+
+`MODEL / ARGUED` **Extension.** At fixed $a=1$ and $0<\lambda<\infty$, both actual fixed-$L$ limits, attainment, the paired simulation, and the sharp rates above remain valid. The post-sign optimum still has deterministic thresholds separately for each sign, now with outer endpoints $-\infty,+\infty$.
+
+**Density and local lower bound.** Under $H_0,S=+$ the densities of $\log(1+y)$ and $\log(1+x)$ are respectively
+
+$$
+p(t)=\frac{e^{t/2}}{\pi\sqrt{2-e^t}},\qquad
+k(t)=e^tp(t),\qquad t<\log2.
+$$
+
+Extend by zero outside this interval. The upper-end singularities are inverse square roots, and the lower tails decay as $e^{t/2}$ and $e^{3t/2}$, so $p,k\in L^{4/3}$. Hence $f_Z=p*\check k\in L^2$ and the sum densities remain uniformly bounded for $m\ge2$. On any compact $z$ interval, restrict the convolution to a common interior $t$ interval where both factors have positive lower bounds. Thus $f_Z$ is uniformly positive on every compact interval. For $r\ge1$ and $t<\log2$,
+
+$$
+p(t-r)\le C e^{(t-r)/2},\qquad
+k(t-r)\le C e^{3(t-r)/2}.
+$$
+
+Apply these to $f_Z(-r)=\int p(t-r)k(t)\,dt$ and $f_Z(r)=\int p(t)k(t-r)\,dt$. The remaining exponential moments are finite, giving $f_Z(-r)\le Ce^{-r/2}$ and $f_Z(r)\le Ce^{-3r/2}$. Exchanging $x,y$ changes $H_0$ to $H_1$ and negates $Z$. Thus both hypotheses satisfy $\Pr_i(|Z|>M)\le Ce^{-M/2}$, and the $H_0$ one-mark density is bounded on $|z|\ge1$.
+
+The pre-sign two-mark lower bound needs only the preceding proof's fixed interior patch $P$ off the diagonal: $g_0(u,s)\ge(1-\max_P|x|)/2>0$, both ratio ranges are finite and positive, and the Jacobian is nonzero. The density lower bound just proved still makes $\Phi$ uniformly strongly convex there. All subsequent change-of-variable and area estimates apply, giving $d_L^{\rm pre}\ge c/L$. Paired simulation then gives $d_L^{\rm post}\ge c/L^2$.
+
+**Nonuniform scalar grid upper bound.** For sufficiently large $L$, put
+
+$$
+n=\lfloor L/2\rfloor,\quad b=\lceil\sqrt n\rceil,\quad
+K=n-b,\quad M=n/b-1,\quad z_k=\frac{k}{n-k}\ (0\le k\le K).
+$$
+
+On each half-axis use $K$ finite intervals with endpoints $z_0,\ldots,z_K=M$ and one terminal interval beyond $M$, reflecting on the negative half-axis. There are $2(K+1)\le L$ labels, with representatives preserving sign. The width $d(z)$ of the finite cell containing $z$ satisfies
+
+$$
+d(z)\le1,\qquad d(z)\le\frac{2(1+|z|)^2}{n},\qquad
+\mathbb E_0[d(Z)^2\boldsymbol1_{\{|Z|<M\}}]\le Cn^{-2}.
+$$
+
+The first two bounds follow from $z_{k+1}-z_k=n/[(n-k-1)(n-k)]$ and $b^2\ge n$; the last uses the finite fourth moment from the exponential tails. Without terminal marks, disagreement requires $|W_m|\le\sum_jd(Z_j)$, so $|W_m|\le m d(Z_j)$ for some $j$. For $m\ge3$, condition on that mark. The sum of the other $m-1$ log likelihoods has density at most the same constant $B$. In the excess loss, $|e^{W_m}-1|\le e^m|W_m|$, whose integral on each such band is at most $C e^m m^2\mathbb E_0d(Z)^2$. Summing over the $m$ candidate marks gives $Cm^3e^m/n^2$.
+
+At $m=2$, if both $|Z_j|\le3$, the total width is $O(1/n)$ and the bounded full $W_2$ density gives $O(n^{-2})$. If some $|Z_j|>3$, disagreement and $d\le1$ imply $|W_2|\le2$, hence both $|Z_j|>1$. In either candidate band, condition on one mark and use the bounded density of the other restricted to $|Z|>1$. Integrating $|W_2|$ and then the squared width again gives $O(n^{-2})$. Terminal events cost at most half the sum of their probabilities under the two hypotheses, hence at most $Cm e^{-M/2}$. At $m=0,1$ sign preservation gives no loss. Since $M$ is comparable to $\sqrt n$, Poisson summation gives $d_L^{\rm post}\le C_\lambda/L^2$. Paired simulation with $\lfloor\sqrt L\rfloor$ post-sign labels then gives $d_L^{\rm pre}\le C_\lambda/L$.
+
+Finally, the fixed-$L$ compactness and recovery proof uses only bounded continuous $g_i$, so it remains valid at $a=1$. Ratios zero or infinite form Haar-null sets. On the cutoff roster define finite threshold cells by the sign of $g_1-e^t g_0$, assign infinite ratios to the corresponding terminal cell, and assign labels arbitrarily when both densities vanish. Phase-cell boundaries are Haar null, so no boundedness assumption on singular roster log likelihoods is needed. The interval rearrangement requires only integrable positive ratios and their means and therefore still applies. Parameterizing thresholds by cumulative quantile probabilities gives compact simplices; integrability of $g_i$ makes cell masses continuous and yields an attained threshold optimum. At $a=0$ or $\lambda=0$ the zero-gap degeneracies remain as stated earlier.
+
+## Uniform cutoff comparison and growing alphabets {#ou-general-axis-zero-joint-cutoff}
+
+`MODEL / ARGUED` We now allow the label budget to grow with the roster cutoff. Fix $q_i=p_i^{e_i}>1$, where $p_0\ne p_1$ are primes and $e_i\ge1$ are integers, and keep $x_{i,T}=q_i$, this page's raw norm-five noise contract, common independent randomized encoders, and robust sign. Write $\lambda_T=K_Tp_T$ and $J_T\sim\operatorname{Bin}(K_T,p_T)$. Every comparison below gives the cutoff and Haar experiments **the same actual binomial count**. Let $\mathsf H_{T,L}^{\rm pre},\mathsf H_{T,L}^{\rm post},\mathsf H_T^{\rm full}$ denote the three optimal risks after replacing the retained phase law $\mu_T$ by $h$; on the cutoff side write $\mathsf P_{T,L},\mathsf A_{T,L},\mathsf G_T=R^{*,\gamma}_{T,K_T}$. For $o\in\{\mathrm{pre},\mathrm{post}\}$, set $\mathsf R_{T,L}^{o}=\mathsf P_{T,L},\mathsf A_{T,L}$ respectively, and define
+
+$$
+\Delta_{T,L}^{o}=\mathsf R_{T,L}^{o}-\mathsf G_T,\qquad
+\Delta_{h,T,L}^{o}=\mathsf H_{T,L}^{o}-\mathsf H_T^{\rm full},\qquad
+\alpha_{\rm pre}=1,\quad\alpha_{\rm post}=2.
+$$
+
+Take the torus metric $d$ to be the $\ell^1$ or sup norm of shortest angular distances in radians, and let $W_1$ be the minimum expected distance. Constants below may depend on these two fixed prime powers and the metric. Frozen [classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and [C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) give
+
+$$
+w_T:=W_1(\mu_T,h)=\Theta_{q_0,q_1}(1/\log T).
+$$
+
+For every $L\ge1$, $K_T\ge0$, $a\in[0,1]$, and either encoding order, uniformly,
+
+$$
+\begin{aligned}
+|\mathsf R_{T,L}^{o}-\mathsf H_{T,L}^{o}|&\le a\lambda_Tw_T/2,&
+|\mathsf G_T-\mathsf H_T^{\rm full}|&\le a\lambda_Tw_T/2,\\
+|\Delta_{T,L}^{o}-\Delta_{h,T,L}^{o}|&\le a\lambda_Tw_T.
+\end{aligned}
+$$
+
+If $0<p_T\to0$ and $\lambda_T\to\lambda\in(0,\infty)$, then for fixed $a\in(0,1]$ both gaps are $\Theta_{a,\lambda}(L^{-\alpha_o})$ whenever $L^{\alpha_o}=o(\log T)$; a sufficiently small fixed multiple $L^{\alpha_o}\le c\log T$ also suffices. No quantitative rate of convergence of $p_T$ or $\lambda_T$ is required. For fixed $0<a<1$ there is a stronger finite-resolution estimate: with $\rho_T=C_{q_0,q_1}/\log T$, for each finite $\Lambda$, $\lambda_T\le\Lambda$, and sufficiently large $L,T$,
+
+$$
+\begin{aligned}
+\Delta_{T,L}^{o}&\le C_{a,\Lambda}
+ \left(L^{-\alpha_o}+\rho_TL^{-\alpha_o/2}\right),\\
+\Delta_{T,L}^{o}&\ge\Pr(J_T=2)
+ \left(c_aL^{-\alpha_o}-C_a\rho_T^2\right).
+\end{aligned}
+$$
+
+Thus in the stated rare-retention limit, for $0<a<1$ the sharp risk orders persist for $L\le c(\log T)^2$ before the sign and $L\le c\log T$ after it, with sufficiently small $c>0$. The phase order $1/\log T$ is sharp; these alphabet ranges are sufficient conditions, with no necessity assertion. At $a=1$ the first transport comparison and its smaller growth range apply. At $a=0$ all risks are exactly $1/2$ and all gaps vanish.
+
+**Landau estimates throughout the frequency box, with summation.** Take $H=\lfloor c_0\log T\rfloor$, where $c_0>0$ is small enough that $H(\log q_0+\log q_1)\le\frac14\log T$. For $0<\|k\|_\infty\le H$, invert $q_0^{k_0}q_1^{k_1}$ if necessary and write it as a reduced fraction $x=A/B>1$. Then the integers $A,B\le T^{1/4}$ and $\log x\ge(A-B)/A\ge1/A$. A positive power of $2$ lies in $[x,2x]$, so the nearest prime power $Q\le2x$. Denote C.1's oscillatory integral by $\mathcal J_T(v)=\int_0^T e^{ivt}\,dt$. If $x\ne Q$, then
+
+$$
+|\log(x/Q)|\ge\frac{|A-QB|}{\max(A,QB)}\ge\frac1{2A},\qquad
+|\mathcal J_T(\log(x/Q))|\le4A.
+$$
+
+For every real $x>1$ and $T\ge2$, the error in the C.1 sum with the nearest prime power $Q$ is bounded by $10^6[x\log^2(3xT)+\log(2T)/\log x]$. Here $x\le A\le T^{1/4}$ and $1/\log x\le A$, so this error is $O(T^{1/4}\log^2T)$. The nonresonant integral above is $O(A)$, with $\Lambda(Q)\le\log(2x)$. Apply RH and divide by $\sqrt xN(T)$ to get the formula uniformly over the box.
+
+$$
+\widehat\mu_T(k)=
+-\frac{T}{2\pi N(T)}
+\begin{cases}
+(\log p_0)q_0^{-|k_0|/2},&k_1=0,\\
+(\log p_1)q_1^{-|k_1|/2},&k_0=0,\\
+0,&k_0k_1\ne0
+\end{cases}
++O_{q_0,q_1}(T^{-3/4}\log T).
+$$
+
+Unique factorization puts exact prime-power resonances only on the two coordinate axes. Conjugation handles the inverted frequencies. Here $\widehat\mu_T(k)=\int e^{ik\cdot u}\,d\mu_T(u)$. Individual convergence of characters alone would not control a density: there are $O(H^2)$ frequencies, and their absolute remainders sum to $O(H^2T^{-3/4}\log T)$; the axial main terms sum to $O(T/N(T))$ because $\sum_{j\ge1}q_i^{-j/2}<\infty$.
+
+**Smoothing and the sharp $W_1$ order.** With circle Haar measure, put
+
+$$
+F_n(t)=\frac1n\left|\sum_{j=0}^{n-1}e^{ijt}\right|^2,\qquad
+k_n=F_n^2/\int F_n^2,\qquad n=\lfloor H/2\rfloor.
+$$
+
+The identity $F_n(t)=\sin^2(nt/2)/(n\sin^2(t/2))$, the inequality $|\sin(t/2)|\ge d(t,0)/\pi$, and $F_n\le n$ give $F_n\le Cn(1+nd(t,0))^{-2}$; also $F_n\ge cn$ when $d(t,0)\le1/n$. Integration gives $cn\le\int F_n^2\le Cn$, hence
+
+$$
+k_n(t)\le Cn(1+nd(t,0))^{-4},\qquad
+k_n(t)\ge cn\ (d(t,0)\le1/n),\qquad
+\int d(t,0)k_n(t)\,dt/(2\pi)\le C/n.
+$$
+
+The product kernel $\mathcal K_n(u)=k_n(u_0)k_n(u_1)$ is nonnegative, integrates to one, has Fourier support in $\|k\|_\infty\le2(n-1)\le H$, and has every Fourier coefficient bounded in absolute value by one. The absolute summation above therefore gives the smoothed density
+
+$$
+f_T=\mu_T*\mathcal K_n,\qquad
+\|f_T-1\|_\infty
+\le C\left(T/N(T)+H^2T^{-3/4}\log T\right)=O(1/\log T).
+$$
+
+Add independent product-kernel jitter to $U\sim\mu_T$, at expected distance $O(1/n)$. Couple the common part of $f_Th$ and Haar identically, and transport the remaining mass at cost at most the torus diameter times $\operatorname{TV}(f_Th,h)\le\|f_T-1\|_\infty/2$. This constructs a coupling of cost $O(1/\log T)$. For the matching lower bound, $\cos u_0$ is $1$-Lipschitz in either metric, and the fixed-frequency formula and zero count give
+
+$$
+\int\cos u_0\,d\mu_T
+=-\frac{\log p_0}{\sqrt{q_0}\log T}+o(1/\log T),\qquad
+\int\cos u_0\,dh=0.
+$$
+
+Every coupling costs at least the absolute difference of these expectations.
+
+**Risk transport independent of the label budget.** First average any ordinate encoder conditional on the phase, obtaining $Q_s(\ell\mid u)$ without changing the experiment, since $g_i$ depends only on phase and sign. The pre-sign constraint is $Q_+=Q_-$. For a coupling $(U,V)$ of any two reference phase laws, define the common target encoder $\overline Q_s(\ell\mid V)=\mathbb E[Q_s(\ell\mid U)\mid V]$; it preserves that constraint. Under $H_i$, the one-mark output laws differ in total variation by at most
+
+$$
+\frac12\mathbb E\sum_{s,\ell}
+|g_i(U,s)-g_i(V,s)|Q_s(\ell\mid U)
+=\frac a2\mathbb E|\cos U_i-\cos V_i|
+\le\frac a2\mathbb E d(U,V).
+$$
+
+For full disclosure, augment each observation to $(U,V,S)$ using the coupling conditional on its disclosed phase, independently of the sign. The enlarged experiment and its original have the same risk because each generates the other by a common kernel. The two enlarged laws have densities $g_i(U,s)$ and $g_i(V,s)$ relative to the coupling times counting measure on $s$. Integrating their absolute difference gives the same bound. Conditional on the observed common count $m$, independent tensorization multiplies it by at most $m$; averaging gives $a\lambda_T\mathbb E d(U,V)/2$. The change in equal-prior risk is at most the average of the two hypotheses' total-variation errors. Reverse the coupling's conditional kernels and take infima over encoders and couplings to prove the three risk bounds; subtract to obtain the gap bound. The [raw-record reductions above](#ou-general-axis-zero-sign-aware-labels) apply at each cutoff. Robust decoding precedes any use of the raw reports in the reduced decision rule. Under the admissible midpoint map, conditional on a safe sign the raw report is uniform over its $R$ representatives at each ordinate and under both hypotheses. Conditioning on either type of label preserves that law. Erasure has a common conditional report law and supplies no hypothesis information. These reductions give the stated equal-prior raw minimax risks.
+
+If one additionally compares to a fixed $\operatorname{Pois}(\lambda)$ count, add at most $\frac12\operatorname{TV}(\operatorname{Bin}(K_T,p_T),\operatorname{Pois}(\lambda))$ to each risk error, where
+
+$$
+\operatorname{TV}(\operatorname{Bin}(K_T,p_T),\operatorname{Pois}(\lambda))
+\le K_Tp_T^2+|\lambda_T-\lambda|.
+$$
+
+The first term follows by coupling individual Bernoulli and Poisson variables and tensorizing; the second follows by adding an independent Poisson count with the difference of the means. Conditional risks lie in $[0,1/2]$, giving the factor $1/2$. Growing alphabets do not require this step: the preceding Haar conditional upper bounds hold simultaneously for one encoder, and the actual binomial count satisfies
+
+$$
+\mathbb E e^{tJ_T}=(1+p_T(e^t-1))^{K_T}
+\le\exp(\lambda_T(e^t-1))\quad(t\ge0).
+$$
+
+Thus the preceding polynomial-times-exponential bounds in $m$ remain summable, giving $CL^{-\alpha_o}$; the two-mark lower bound is $c_a\Pr(J_T=2)L^{-\alpha_o}$. The nonuniform grid at $a=1$ also satisfies this summability condition. Under rare retention with mean tending to a positive finite value, $\Pr(J_T=2)\to e^{-\lambda}\lambda^2/2>0$. The risk transport bound now gives the smaller growth range for every $a\in(0,1]$, including sufficiently small fixed multiples.
+
+**A finite-resolution law with bounded displacement.** Fix $0<a<1$ for the rest of the proof. The lower bound on $\mathcal K_n$ near zero and $f_T\le2$ imply that every square of side $1/n$ has $\mu_T$ mass at most $C/n^2$: evaluate the convolution at its center. Cover the torus by a grid of such squares relative to any center $v$, shortening the cells at the seam. The product decay estimate gives
+
+$$
+\int_{\|u-v\|_\infty>K_0/n}\mathcal K_n(v-u)\,d\mu_T(u)
+\le C\sum_{\max(|j_0|,|j_1|)>K_0-2}
+\prod_{i=0}^1(1+|j_i|)^{-4}\le CK_0^{-3}.
+$$
+
+Choose a sufficiently large fixed $K_0$, truncate the kernel to $\|u\|_\infty\le K_0/n$, and normalize. Its normalizing mass has a positive constant lower bound. Since $f_T\ge1/2$, the tail estimate bounds the truncated convolution density above and below by positive constants. Adding this independent truncated jitter to $U$ gives $V$ with law $\nu_T$ satisfying
+
+$$
+c h\le\nu_T\le C h,\qquad d(U,V)\le\rho_T=C_{q_0,q_1}/\log T.
+$$
+
+This couples to a measure comparable to Haar. Since $g_i\ge(1-a)/2$, lifting the coupling under $H_i$, by multiplying it by $g_i(U,s)$, makes the marginal law of $(V,S)$ bounded above and below by positive constant multiples of the Haar marked law $g_i(v,s)h(dv)$. Both the log ratio $Z_s$ and reciprocal ratio $1/R_s$ are globally Lipschitz on the torus.
+
+**Finite-resolution upper bound.** After the sign, use the preceding uniform $Z_s$ grid with a boundary at zero, giving one-mark error at most $C_a/L$ and no loss at $m=0,1$. Write $W_m(U,S)=\sum_jZ_{s_j}(U_j)$. For $m\ge2$, disagreement of the representative and full tests requires $|W_m(U,S)|\le C_am/L$, while $|W_m(V,S)-W_m(U,S)|\le C_am\rho_T$. The lifted law is at most $C_a^m$ times the product of the Haar $H_0$ marked law. Under that law the [log-likelihood density bound above](#ou-general-axis-zero-label-rate) applies to every count $m\ge2$, including $m=2$, with the same constant $B_a$. Consequently
+
+$$
+\Pr_0\{|W_m(U,S)|\le C_am/L\}
+\le C_a^m B_a C_am(\rho_T+L^{-1}).
+$$
+
+On the disagreement band the excess-risk integrand $|e^{W_m(U,S)}-1|/2$ is at most $C_amL^{-1}e^{C_am/L}$. Multiply the two bounds and sum using the binomial exponential moments to obtain the post-sign bound $C_{a,\Lambda}(L^{-2}+\rho_T/L)$. Exact paired simulation with $\lfloor\sqrt L\rfloor$ post-sign labels gives the pre-sign bound $C_{a,\Lambda}(L^{-1}+\rho_T/\sqrt L)$.
+
+**Curvature for two discrete marks.** Choose the preceding fixed interior cosine-coordinate patch $P$, off $x=y$, with nonzero Jacobian. Disclose the second mark fully and the first mark's membership in $P$; outside $P$ disclose the first mark fully, and inside retain only its sign and label. Let $V_2=R_{S_2}(U_2)$ be the second mark's likelihood ratio, and let $\eta_T$ be the law of $1/V_2$ under $H_1$. Changing measure by $dP_1=V_2dP_0$ gives exactly
+
+$$
+\Phi_T(r)=\mathbb E_0|rV_2-1|=\int|r-t|\,d\eta_T(t).
+$$
+
+Choose a compact interval $I\subset(e^{-D},e^D)$ containing both ranges $R_s(P)$ and every cell mean, with room at the endpoints. Under Haar $H_1$, exchanging the two phase coordinates sends the reciprocal likelihood ratio to the likelihood ratio under Haar $H_0$. The preceding $H_0$ density of $Z_S$ is bounded below on the compact set $\log I\subset(-D,D)$, and exponentiation therefore gives a positive lower density on $I$. With the Lipschitz bound and domination of the Haar marked law this gives, for every subinterval $A\subset I$,
+
+$$
+\eta_T(A)\ge c_a(|A|-C_a\rho_T)_+.
+$$
+
+Indeed, shrink each end of $A$ by $C_a\rho_T$. A reciprocal ratio at phase $V$ in this smaller interval forces the ratio at phase $U$ into $A$; integrate the Haar density lower bound over the smaller interval.
+
+For $r,b\in I$, take any supporting slope $d_b\in\partial\Phi_T(b)$. Each absolute-value Bregman remainder is nonnegative; knots $t$ in the middle half between $r$ and $b$ contribute at least $|r-b|/2$. The interval-mass estimate yields
+
+$$
+\Phi_T(r)-\Phi_T(b)-(r-b)d_b
+\ge c_a|r-b|^2-C_a\rho_T^2.
+$$
+
+This includes an atom at $t=b$: choose its slope in $[-1,1]$ to represent the supporting slope, and its remainder stays nonnegative. More explicitly, the initial bound is $c|r-b|(|r-b|/2-C\rho_T)_+$, and completing the square gives the displayed estimate.
+
+For each sign and label take the mean $b_{s,\ell}$ under the cutoff $H_0$ submeasure $d\nu_{s,\ell}=g_0(u,s)Q(\ell\mid u)\boldsymbol1_P\,d\mu_T$; choose any value in $I$ for zero-mass cells. Integration cancels the linear terms. The errors are weighted by cell masses summing to at most one, giving no factor $L\rho_T^2$. The preceding exact risk-gap formula and $g_0\ge(1-a)/2$ therefore bound the pre-sign two-mark gap below by
+
+$$
+c_a\int_P\min_{\ell\le L}
+\|\mathcal F(u)-b_\ell\|^2\,d\mu_T(u)-C_a\rho_T^2,
+\quad \mathcal F=(R_+,R_-),\quad b_\ell=(b_{+,\ell},b_{-,\ell}).
+$$
+
+Take a smaller fixed interior patch $P'\subset\operatorname{int}P$. If the cosine coordinates of $V$ lie in $P'$, then $U$ lies in $P$ for large $T$. The Lipschitz bound on $\mathcal F$ and $\operatorname{dist}(z,B)^2\ge\frac12\operatorname{dist}(z',B)^2-\|z-z'\|^2$ bound the integral below by $c\int_{P'}\min_\ell\|\mathcal F(v)-b_\ell\|^2\,dh(v)-C_a\rho_T^2$. The preceding Jacobian and disk-covering argument on $P'$ gives $c_a/L$. Thus the pre-sign two-mark lower bound is $c_a/L-C_a\rho_T^2$; exact paired simulation at $L^2$ gives the post-sign bound $c_a/L^2-C_a\rho_T^2$. Every other count contributes a nonnegative gap. Multiplying by the actual $\Pr(J_T=2)$ proves the stated lower bound. Finally, making $\rho_TL^{\alpha_o/2}$ a sufficiently small constant controls both bounds and gives the larger sufficient growth ranges.
+
+## Finite-height proof for the six-prime gate addresses {#ou-six-prime-address-cutoff-proof}
+
+Use the randomized preparation, visible record $Y$, active dimension $d$, and observed count $J_T$ of the six-prime chapter. The active cosine vector is $X(u)$ and the likelihood ratio of one mark is $r_y(X(u))$. The chapter proves the bounded Haar log-likelihood density and the Haar grid upper bound. [Preparation and risk bounds](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-address-rank-risk)
+
+For the two-mark lower bound use convexity. Let $R_2$ be the second full mark's likelihood ratio and $\eta$ the law of $1/R_2$ under $H_1$. Changing measure gives
+
+$$
+\Phi(r)=\mathbb E_0|rR_2-1|=\int|r-t|\,d\eta(t).
+$$
+
+If $R_2$ has density $g$ under $H_0$, then $\eta$ has density $g(1/t)/t^3$, bounded below near $1$. Choose a compact interval $I$ containing $1$ in this neighborhood. Thus $\Phi''\ge c_a>0$ in the distributional sense. The two-mark Bayes risk is $1/2-\mathbb E_0|R_1R_2-1|/4$; replacing the first ratio by its cell mean loses exactly one quarter of the corresponding Jensen gap for $\Phi$.
+
+Choose a sufficiently small central cosine box $P\subset(-1,1)^d$ such that every $r_y(P)$ lies in $\operatorname{int}I$. Reveal the second mark fully and the first mark's membership in $P$. Outside $P$ reveal the first mark fully as well; inside retain its $Y$ and label. This refines the label experiment, so its gap lower bounds the original gap. Before the address, each label's $H_0$ cosine mean $c_\ell$ inside $P$ is independent of $y$. Consequently
+
+$$
+\sum_y\pi_y|r_y(x)-r_y(c_\ell)|^2
+=\beta^2(x-c_\ell)^\top K(x-c_\ell).
+$$
+
+Choose arbitrary centers for empty cells. The least active eigenvalue of $K$ is positive, and the Haar cosine density is bounded below on $P$. Even for randomized encoders, the loss is therefore at least $c_a\int_P\min_{\ell\le L}\|x-c_\ell\|^2\,dx$. The union of $L$ balls of radius $r$ has volume at most $Lv_dr^d$. Set this equal to $|P|/2$; the uncovered half contributes at least $r^2|P|/2$, giving $c_aL^{-2/d}$. After the address, fix one positive-mass first-mark cell $y$ and make the same refinement on a small interval of $r_y$. Its scalar density is bounded below, so the one-dimensional covering argument gives $c_aL^{-2}$. Data processing gives nonnegative loss at every other count. Multiplying by $\Pr(J_T=2)$ proves the Haar lower bound.
+
+**Phase control at finite height.** For the $d=3$ or $6$ active primes let $\mu_T$ be the actual angular law, $h_d$ torus Haar, and $N(T)$ the positive-ordinate count with analytic multiplicity. Use the sup norm of shortest coordinate angular distances as the torus metric. Take $H=\lfloor c_0\log T\rfloor$ with $H\sum\log p_j\le\frac14\log T$. Each nonzero frequency $\|k\|_\infty\le H$ gives a prime product; invert it if necessary to write $z=A_0/B_0>1$ with $A_0,B_0\le T^{1/4}$. Then $\log z\ge1/A_0$. If $Q$ is C.1's nearest prime power and $z\ne Q$,
+
+$$
+|\log(z/Q)|\ge(2A_0)^{-1},\qquad
+\left|\int_0^T e^{it\log(z/Q)}\,dt\right|\le4A_0.
+$$
+
+For every real $z>1$ and $T\ge2$, C.1 gives the uniform remainder $10^6[z\log^2(3zT)+\log(2T)/\log z]$ for the nearest prime power. Here $z\le A_0\le T^{1/4}$ and $1/\log z\le A_0$, so the remainder is $O(T^{1/4}\log^2T)$. Applying RH and dividing by $\sqrt zN(T)$ gives remainder $O(T^{-3/4}\log T)$ per mode. Unique factorization confines resonance to the individual prime axes; the main term on axis $j$ is $-T(\log p_j)p_j^{-|k_j|/2}/(2\pi N(T))$. Absolute summation over $O(H^d)$ remainders and the geometric axial series gives
+
+$$
+O\bigl(H^dT^{-3/4}\log T+1/\log T\bigr)=O(1/\log T).
+$$
+
+Use Appendix G's normalized squared Fejér kernel $k_n=F_n^2/\int F_n^2$, $n=\lfloor H/2\rfloor$, and its $d$-fold product. Its Fourier coefficients have absolute value at most one and support in the frequency box. Hence $f_T=\mu_T*k_n^{\otimes d}$ satisfies $\|f_T-1\|_\infty=O(1/\log T)$. The one-dimensional bounds $k_n(t)\le Cn(1+n|t|)^{-4}$, $k_n(t)\ge cn$ for $|t|\le1/n$, and first moment $O(1/n)$ apply in every coordinate. They give $W_1(\mu_T,h_d)=O(1/\log T)$. The mean of $\cos u_j$ along a fixed prime axis is $-(\log p_j)/(\sqrt{p_j}\log T)+o(1/\log T)$, supplying the matching lower bound.
+
+We also need bounded displacement. The kernel lower bound near zero and $f_T\le2$ bound the mass of every box of side $1/n$ by $C/n^d$. Summing over such boxes bounds the product-kernel convolution tail outside $\|\cdot\|_\infty>M/n$ by
+
+$$
+C\sum_{\max|j_k|>M-2}\prod_{k=1}^d(1+|j_k|)^{-4}\le CM^{-3}.
+$$
+
+Choose fixed $M$ so that $CM^{-3}\le1/4$. Before normalization the truncated convolution lies between $1/4$ and $2$, since $1/2\le f_T\le2$. The mass of the truncated kernel is bounded below by its mass on the cube of radius $1/n$. Normalize this truncated kernel. This couples $(U,V)$ with $U\sim\mu_T$, $V\sim\nu_T$, $c h_d\le\nu_T\le C h_d$, and $\|U-V\|_\infty\le\rho_T$. Lift the coupling under the hypotheses by $r_y(U)$ or $1$. The bounds $r_y\in[1-a,1+a]$ make the resulting marked law at $V$ comparable above and below to the corresponding Haar law.
+
+Put $W_m(U,Y)=\sum_{j=1}^m\log r_{Y_j}(X(U_j))$. For the grids defined in the chapter, actual test disagreement still requires $|W_m(U,Y)|\le C_am\delta$. Jitter changes the log score by at most $C_am\rho_T$, so this event has probability at most $C_a^m m(\delta+\rho_T)$. The excess-risk integrand remains at most $C_a^m m\delta$. Summing with the same binomial exponential moments proves the finite-height upper bound $C_{a,\Lambda}(\delta^2+\rho_T\delta)$.
+
+For the lower bound let $\eta_T$ be the actual second mark's inverse likelihood ratio law under $H_1$. The reciprocal map is Lipschitz; domination of the lifted laws and the positive Haar density give, for every subinterval $B\subset I$,
+
+$$
+\eta_T(B)\ge c_a(|B|-C_a\rho_T)_+.
+$$
+
+Indeed, shrink both endpoints by $C_a\rho_T$. An inverse ratio at $V$ in that smaller interval forces the inverse ratio at $U$ into $B$. Put $\Phi_T(r)=\int|r-t|\,d\eta_T(t)$. For $r,b\in I$ and any supporting slope $d_b\in\partial\Phi_T(b)$, every absolute-value Bregman remainder is nonnegative. Knots in the middle half between $r$ and $b$ contribute at least $|r-b|/2$, giving
+
+$$
+\Phi_T(r)-\Phi_T(b)-(r-b)d_b
+\ge c_a|r-b|^2-C_a\rho_T^2.
+$$
+
+This includes atoms: at $t=b$ choose the corresponding slope in $[-1,1]$, leaving a nonnegative remainder. Take each label's actual $H_0$ cell mean and integrate, cancelling the linear terms. The errors are weighted by cell masses totaling at most one, with no factor $L\rho_T^2$. Before the address use the same $K$ identity. Choose a smaller central box $P'\Subset P$; $X(V)\in P'$ forces $X(U)\in P$ for large $T$. For any center set $\mathcal B$,
+
+$$
+\operatorname{dist}(X(U),\mathcal B)^2
+\ge\tfrac12\operatorname{dist}(X(V),\mathcal B)^2-C_a\rho_T^2.
+$$
+
+The domination $\nu_T\ge c h_d$ and the box-covering lower bound give $c_aL^{-2/d}-C_a\rho_T^2$. After the address fix a positive-mass $y$ and a positive-length interval $I'$ strictly inside the refinement interval. If $Y=y$ and $r_y(X(V))\in I'$, the Lipschitz bound puts $r_y(X(U))$ in the refinement interval for large $T$. Apply the scalar squared-distance bound and the positive Haar ratio density on $I'$, obtaining $c_aL^{-2}-C_a\rho_T^2$. This proves the actual two-mark bound; multiply by the actual $\Pr(J_T=2)$.
+
+Finally, convergence of a fixed encoder does not alone establish convergence of optimal risks. For a phase coupling transport any source encoder to $\overline Q(\ell\mid V)=\mathbb E[Q(\ell\mid U)\mid V]$, separately for each $y$ after the address. This preserves the pre-address constraint. The $H_0$ output laws agree, while the $H_1$ one-mark total-variation error is at most $C_a\mathbb E\|U-V\|$. Full observations can be commonly augmented to $(U,V,Y)$ with the same estimate. Independent tensorization and averaging the count bound each optimal-risk error by $C_a\lambda_T W_1(\mu_T,h_d)$, uniformly in $L$; reverse transport and take infima for both inequalities. The count total variation from $\operatorname{Pois}(\lambda)$ is at most $K_Tp_T^2+|\lambda_T-\lambda|$, changing each risk by at most half this amount. Thus the actual optimal values converge for fixed $L$. Also $\Pr(J_T=2)\to e^{-\lambda}\lambda^2/2>0$; taking $\rho_TL^{q_o/2}$ sufficiently small gives the stated joint ranges.
