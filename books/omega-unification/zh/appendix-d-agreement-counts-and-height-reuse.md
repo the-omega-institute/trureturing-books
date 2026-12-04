@@ -492,6 +492,26 @@ $$
 
 当 $n=2$、$a_0=1$、$a_{\pm1}=-1$ 时，两种下界在 $z=1$ 仍同为 $-1$。当 $q=0$ 时，两种误差都为零。
 
+在 $n=3$、$q=2$ 时，五带判据 [@thm-ou-appa-five-band-triple-positivity] 给出全部可用的系数。把连续和隔点探针的条件合在一起，可以求出统一的最优下界。
+
+::: {.theorem #thm-ou-appa-five-band-sharp-symbol title="五带三探针频谱的最优下界" lean="D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol.sharp_symbol_floor"}
+固定前述满足支撑条件的非零平方可积生成元和带间距 $L>0$。在所有 $a_0=1$、$a_{-j}=\overline{a_j}$ 且 $|j|>2$ 时 $a_j=0$ 的系数中，要求每一组实三探针的 Gram 矩阵半正定。取 $r=1/\sqrt{2}$、$s=\sqrt{(1-r)/2}$，则每个 $|z|=1$ 都满足
+
+$$
+S(z)=1+2\operatorname{Re}(a_1z+a_2z^2)\ \ge\ 1-2(r+s).
+$$
+
+对同一生成元和间距，$a_1=-s$、$a_2=-r$ 满足三探针条件，并在 $z=1$ 处取等。
+:::
+
+::: {.proof}
+令 $x=a_1z$、$y=a_2z^2$。单位相位保持 $|x|$ 和 $|y-x^2|$，故连续探针的条件给出 $|y-x^2|\le 1-|x|^2$。由 $\operatorname{Re}(x^2)+|x|^2=2(\operatorname{Re}x)^2$ 得到 $\operatorname{Re}y\ge 2(\operatorname{Re}x)^2-1$。隔点探针给出 $\operatorname{Re}y\ge -r$。
+
+当 $\operatorname{Re}x\ge -s$ 时，直接相加得到下界。当 $p=-\operatorname{Re}x>s$ 时，连续探针把 $\operatorname{Re}y$ 的下界从 $-r$ 提高了 $2(p-s)(p+s)$。因为 $s\ge 1/4$，这项增益至少抵消 $p-s$。取实系数 $-s,-r$ 时，连续与隔点约束均取等，混合间距约束由 $s^2+r^2\le 1$ 给出。完整证明由 Lean 内核检查。
+:::
+
+下界在三探针阶可取负值。若要得到平稳行列式点过程，仍须核验全频谱占据几乎处处落在 $[0,1]$，以及局部迹类条件。
+
 **紧支撑时的误差界（NUM）。** 先在 $|p|\le R_N=128N(N+1)$ 截断，再分别归一化和中心化。对 $|p|\ge R_N$，$\widehat u$ 的前 $N$ 个均匀卷积因子各至多为 $1/6$，故可逐带求和控制截去的质量和二阶矩。前者控制 Gram 矩阵元，二者通过合拢公式控制 $D$，并约束中心化引起的相位变化。取 $N=48$（$R_N=301056$），有理误差界给出所有探针组的二、三点读数之差小于 $10^{-20}$，所有滞后处的 $D$ 之差小于 $10^{-10}$，而两条中心化的核在 $L$ 处仍相差超过 $1/4$。令 $N$ 增大，三个输入差界趋于零，相干差保持正下界。因此，只要求每个占据各自紧支撑，不能得到随输入误差一起趋零的统一反演误差界。这是人为选取的占据模型。蒙哥马利极限的近原点标尺仍由第三章的零点配对统计给出。 [第三章的占据集模型](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [三带构造、尾界与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
 ## 同二点统计的短窗如何用四击分辨？ {#ou-homometric-four-click-window}
