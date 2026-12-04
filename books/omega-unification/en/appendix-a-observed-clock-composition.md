@@ -269,3 +269,31 @@ Choose $\theta=2^{1/(d+1)}$ and target shifts $\omega_i=\theta^i-1$. Eisenstein'
 Take $m_0$ a power of two comparable to $A/\epsilon$ and round $m_0 2^{\omega_i}$ to the nearest integers. With $A$ large enough, $|\widetilde\omega_i-\omega_i|\le c_0\epsilon$ for small fixed $c_0$. For $k\le\epsilon^{-d/(d+1)}$, the resulting error of at most $k c_0\epsilon$ preserves half the simultaneous lower bound. Larger $k$ are controlled by the $1/k$ term in the modulus. For the lower bound, choose a frequency by simultaneous approximation and use the preceding sinusoidal perturbation. It leaves doubling and the power-of-two reference map unchanged exactly. The raw defect for the other counts is bounded by $C a\|k\widetilde\omega_i\|$ because $m_i y\le1$ in the unsaturated part and the saturation bound is evaluated at $y=1/m_i$. This gives the matching rate with constants independent of the count sizes.
 
 For prime counts, classical RH gives $|\psi(x)-x|=O(\sqrt x\log^2 x)$. The total weight of proper prime powers up to $3x$ is $O(\sqrt x\log^2 x)$ by counting integer bases for each exponent. Thus an interval extending a sufficiently large constant times $\sqrt x\log^2 x$ above $x$ contains a prime. Using this at each $x=m_0 2^{\omega_i}$ gives logarithmic displacement $O(\log^2m_0/\sqrt{m_0})$. The stated power-of-two scale makes this at most $c_0\epsilon$, preserving the same error bound. [Conditional Chebyshev estimate](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
+
+## Rational turn times and missing phase windows
+
+<a id="mirror-arc-three-turn-rational-band-calibration"></a>
+
+**Which even harmonics can three right-angle turns reveal when their timings are rational?** `MODEL` In the [three-turn Clifford-torus experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-clock-and-phase-sufficiency), put $H=T/2$ and take the first-axis set $S=[0,a]\cup[a+c,H+c]$ with $0<a,c<H$. Drive the metric by $d(t)=\epsilon\cos(\omega_k t+\phi)$, where $\omega_k=2\pi k/H$ and $k$ is a positive integer. Compare the three-turn route to the one-turn route with first-axis set $[0,H]$ under the same input. Prepare $\phi=0$ and $\phi=\pi/2$, take the Euclidean norm of the two phase differences and divide by $\epsilon s/\sqrt2$ to define the response $G_k$. Use a sufficiently small known amplitude to unwrap the readout. Two input phases cover the case where one real component vanishes.
+
+`ARGUED` The one-turn route gives zero correction at these frequencies. The complex integral on the three-turn route is $\int_S e^{i\omega_k t}dt=(e^{i\omega_k a}-1)(1-e^{i\omega_k c})/(i\omega_k)$. Subtracting the route readings doubles this integral, giving
+
+$$
+G_k=\frac{4H}{\pi k}\left|\sin(\pi k a/H)\sin(\pi k c/H)\right| .
+$$
+
+Any finite collection of rational timings has a common blind frequency. Taking $k$ to be a common multiple of their denominators makes every response zero. For a specified band $1\le k\le K$, however, a single rational schedule gives an explicit positive lower bound throughout the band. Put $\alpha=(\sqrt5-1)/2$, take the first Fibonacci number $q\ge4K$ and let $p$ be the preceding Fibonacci number. Set $a=c=Hp/q$. For example, $K=64$ uses a duration of $233/377$ of a half-run.
+
+Let $m$ be a nearest integer to $k\alpha$, and let $\alpha'=(-1-\sqrt5)/2$ be its algebraic conjugate. Then $|(k\alpha-m)(k\alpha'-m)|=|m^2+km-k^2|\ge1$ and $|k\alpha'-m|\le\sqrt5 k+1/2<3k$. Hence $\|k\alpha\|\ge1/(3k)$, where $\|\cdot\|$ is distance to the nearest integer. Consecutive Fibonacci numbers satisfy $|\alpha-p/q|<1/q^2$, since for $q=F_n$ one has $|F_n\alpha-F_{n-1}|=\alpha^n<1/F_n$. For $k\le K$ it follows that $\|kp/q\|\ge1/(3k)-k/q^2>1/(4k)$. Using $|\sin(\pi x)|\ge2\|x\|$ gives $G_k\ge H/(\pi k^3)$. The laboratory timings are rational fractions of a half-run. Detectability near the top of the band still depends on the instrument's sensitivity at this gain.
+
+<a id="mirror-arc-complement-recovers-missing-phase-bin"></a>
+
+**When can a missing route record be recovered with its full terminal phase?** `MODEL` The [missing-arc question in §30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s06-information-generability-and-missing-arc-gaps.md) has a test in the [finite-bin common-endpoint experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-finite-grid-three-turn-reconstruction). Pair every allowed first-axis time set $S$ with its complement $S^c=[0,T]\setminus S$. Both routes turn at the same times and spend half the run on each axis, with the two axes interchanged. Write the circle-valued dial reading as $z_S=e^{ib}\exp(i\lambda\int_0^T(2\mathbf1_S-1)d(t)\,dt)$, with the same history $d$ on each repetition. Here $b$ is a common unknown phase origin and $\lambda$ includes the speed factor and the dial orientation.
+
+`ARGUED` Complementing the time set reverses the sign of the integrand pointwise, so every pair satisfies $z_Sz_{S^c}=e^{2ib}$. If another complete pair $z_P,z_{P^c}$ and the missing route's partner $z_{S^c}$ survive, then
+
+$$
+z_S=z_Pz_{P^c}\,\overline{z_{S^c}} .
+$$
+
+This recovers the missing value directly on the circle even when phase wraps by a full turn. If each surviving record has angular error at most $\eta$, the triangle inequality for circle distance bounds the reconstructed error by $3\eta$. Measure each finite-bin setting and its complement. All original settings can then be recovered whenever at least one member of every pair and both members of at least one pair survive. Starting with the 64 settings of the 64-bin design gives at most 126 distinct settings because the first and last sliding half-windows already form a complementary pair. This reconstruction uses redundant observations with a single history and calibration. Removing a physical arc changes the evolution and requires checking the product identity for that new evolution.

@@ -127,7 +127,9 @@ $$
 
 若能寻址一个实际零点 $Z=z_0$，可只在该点且 $|j|\le\epsilon$ 时标记 $B=1$。令 $p_0=bz_0$、$e_0=dz_0$，用报告计算 $B[\binom{K}{4}-p_0\binom{K}{3}+(p_0^2-(1+\kappa)e_0^2)\binom{K}{2}]$。在标记区间，去掉因子 $B$ 的计分均值差至少为 $e_0^4[C-4\kappa\epsilon-(4\kappa+2)\epsilon^2]$。取 $\kappa=433/500$、$\epsilon=1/100000$，方括号为 $176699317/1250000000000$。标记事件有正概率，故联合报告分离。对每个事先给定的 $0\le\kappa<\sqrt3/2$，都可选足够小的正 $\epsilon$ 保证同样的分离。
 
-若预先固定任意标定 $r$，则存在一个取决于 $r$ 的 $\kappa_0<\sqrt3/2$，使 $\kappa_0<\kappa<\sqrt3/2$ 时两路都可构造出同报。角点混合将上式的不等式取为等式。令 $V=\operatorname{span}(1,r)$，配平只需使 $g_2,g_3,g_4$ 与 $V$ 正交。先从 $V^\perp$ 选 $g_2,g_3$，再用 $p$ 与 $(1+\kappa)e^2-p^2$ 乘上 $V$ 的基并投影至 $V^\perp$，解相应的 Gram 方程来消去 $g_4$ 在 $V$ 上的投影。即使 $V$ 为二维，这些方程仍独立。若有非零 $f\in V$ 使 $pf$ 与 $((1+\kappa)e^2-p^2)f$ 同属 $V$，连续漂移会使 $f,pf$ 张成 $V$。再用 $1\in V$ 消去 $f$，便要求后一个二次式在固定高度的漂移区间内是 $p$ 的仿射函数。它的二次项排除了这一点。于是当 $C$ 趋零时，混合权只需作一致的小修正，仍保持为正。这里的 Gram 矩阵比较的是参考位可见的概率矩。路线关联和输运仍由各自的几何模型指定。[标记界与固定标定的 Gram 论证](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332705127)
+若预先固定任意标定 $r$，则存在一个取决于 $r$ 的 $\kappa_0<\sqrt3/2$，使 $\kappa_0<\kappa<\sqrt3/2$ 时两路都可构造出同报。取一转的归一化协方差为 $(-\kappa,-\kappa)$。二转在 $(\kappa,\kappa),(-\kappa,\kappa),(\kappa,-\kappa)$ 三角点混合，两对比特的均值分别为 $p+e,p-e$。设 $H$ 为第二个协方差系数减第一个系数的条件均值，$a=g_2/e^2$。将两对的计数多项式相乘，得到 $g_3=2pg_2+2e^3H$。置 $Q=(1+\kappa)e^2-p^2$，此混合满足 $g_4=Qg_2+pg_3+Ce^4$。其三个权重为 $w=(1-\kappa)/\kappa+a/(2\kappa)$ 及 $(1-w)/2\pm H/(4\kappa)$。
+
+令 $P$ 为到 $V=\operatorname{span}(1,r)$ 的正交投影。取有界基 $f_i$，设 $u_i=((I-P)(Qf_i),(I-P)(pf_i))$、$G_{ij}=\langle u_i,u_j\rangle$。解 $Gc=-C(\mathbb E[f_i e^4])_i$ 并取 $(g_2,g_3)=\sum_i c_i u_i$。两个分量均与 $V$ 正交，线性方程又给出 $\mathbb E[f_i g_4]=0$，故带参考比特的所有计数格配平。即使 $V$ 为二维，这些方程仍独立。若有非零 $f\in V$ 使 $pf$ 与 $((1+\kappa)e^2-p^2)f$ 同属 $V$，连续漂移会使 $f,pf$ 张成 $V$。再用 $1\in V$ 消去 $f$，便要求后一个二次式在固定高度的漂移区间内是 $p$ 的仿射函数。它的二次项排除了这一点。取 $\kappa_*=\sqrt3/2$，逆矩阵在其邻域连续，且 $e>784d/785$。于是 $a=g_2/e^2$ 与 $H=(g_3-2pg_2)/(2e^3)$均一致为 $O(C)$。在极限处三个权重为 $w_*=(1-\kappa_*)/\kappa_*$ 与两份 $(1-w_*)/2$，均为正。有限个权重的一致收敛给出共同的严格正下界。这里的 Gram 矩阵比较的是参考位可见的概率矩。路线关联和输运仍由各自的几何模型指定。[标记界与固定标定的 Gram 论证](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332705127)
 
 ## 固定轨道、原始时钟与有限查询 {#ou-native-finite-channel-contract}
 
@@ -379,6 +381,25 @@ $$
 对位作独立逐曝光后处理，若某个输出标签的两行概率 $q_y(1),q_y(-1)$ 不同，令 $a_y=(q_y(1)+q_y(-1))/2$、$d_y=(q_y(1)-q_y(-1))/2\ne0$。其中心化指标 $Z_t=\mathbf1_{\{Y_t=y\}}-a_y$ 的互异时间相关为 $d_y^2R_B(r)$，上面的负值相应乘 $d_y^2$。在 $\eta>0$ 时仍为负；所有输出标签的两行均相同时才擦除该位信息。原素数得分的非零方向均值间隙因此不能提供保留该信息的原始时间正性桥梁；其 epoch 后处理正性仍按原契约成立。
 
 在单一时刻平均掉一条均匀臂会使位公平，但平均其整条持久路径仍留下上述时间相关。每次曝光重新抽取一条均匀臂会改变联合律，不能用单时刻平均替代。此处所有时间仍用 $-\log u$ 的原单位，未同步两臂、重置相位或改换时钟。
+
+## 一阶最优扰动何时将质量分配到远层？ {#ou-li-first-reading-support-threshold}
+
+`ARGUED` 采用凯莱相位的实部作轴向坐标 $y=1-2/(1+4g^2)$，固定六个合成层位 $(x,\ell,s_1,s_2,s_3,r)=(-12/13,0.995,0.996,0.997,0.998,0.999)$。给共轭点对非负权重 $a_y$，原始读数为 $L_j=2\sum_y a_y(1-T_j(y))$，$1\le j\le6$，其中 $T_j$ 为第一类切比雪夫多项式。以参考 $M=L_1>0$ 为单位，质量 $2a_y(1-y)/M$ 在 $s_1,s_2,s_3$ 上各为 $1/3$，其余为零。比较时允许全部权重及总质量改变。目标是归一化后 $x,\ell$ 两层的合计质量。[凯莱映射](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) · [轴向记忆的原始 Li 型读数](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+令 $\delta_j=(L'_j-L_j)/M$，采用确定性预算 $\delta_1^2/t+\sum_{j=2}^6\delta_j^2\le\varepsilon^2$，其中 $t=0$ 表示固定第一道。若 $v$ 是以 $M$ 为单位的质量增量，记 $A_{j,y}=(1-T_j(y))/(1-y)$，则 $Av=\delta$。这些多项式次数依次为 $0$ 至 $5$，故在六个不同层位上的取值矩阵可逆。令 $c=(1,1,0,0,0,0)^{\mathsf T}$。由于 $A$ 首行为一，目标质量恰为 $c^{\mathsf T}v/(1+\delta_1)$。在固定 $t$、$\varepsilon\downarrow0$ 时，一阶问题是在椭球内最大化 $c^{\mathsf T}v$，并在三个原为空的层位要求 $v_x,v_\ell,v_r\ge0$。
+
+$$
+\begin{aligned}
+B&=A^{-1},\
+K_t&=B\operatorname{diag}(t,1,1,1,1,1)B^{\mathsf T},\
+F&=K_t c,\
+N&=F-K_te_x F_x/(K_t)_{xx}.
+\end{aligned}
+$$
+
+这里 $e_x$ 是远层的坐标向量。由柯西–施瓦茨，忽略三个非负约束时，最大方向与 $F$ 平行。若 $F_x\le0$，把目标向量改为 $c-e_xF_x/(K_t)_{xx}$，所得线性目标在 $v_x\ge0$ 上给出上界，并在 $v_x=0$ 的方向 $N$ 上取等。这里 $(K_t)_{xx}>0$，包括 $t=0$。有理计算给出 $F_\ell,F_r$ 的截距和斜率都为正，$(K_t)_{xx}N_r$ 的截距和斜率也都为正。后一式为仿射函数，因为 $K_t$ 随 $t$ 改变的部分秩为一，二次项抵消。$N_\ell=c^{\mathsf T}N$ 是在远层为零的截面上的锐斜率平方，其值至少为 $t=0$ 时的正值。
+
+$F_x(t)$ 的截距为负，斜率为正。零点 $t_*=-F_x(0)/(F_x(1)-F_x(0))$ 满足 $2.320889<t_*<2.320890$。故最坏一阶方向在 $t\le t_*$ 时沿 $N$，在 $t>t_*$ 时沿 $F$，仅在后一情形给远层正增量。远层可用时，锐斜率平方在两区间分别为 $c^{\mathsf T}N$ 和 $c^{\mathsf T}F$。强制排除远层则始终为 $c^{\mathsf T}N$，在 $t=16$ 两者之比约为 $1.527946$。原有正质量在足够小的扰动下仍为正，而 $|\delta_1|\le\varepsilon\sqrt t$，故目标的锐上界为 $C_t\varepsilon+O_t(\varepsilon^2)$，其中 $C_t$ 是上述斜率。此阈值针对合成目录和小误差极限。[推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267408939)
 
 ## 与内禀素数钟正目标的对应条件 {#ou-native-finite-channel-positive-target}
 
