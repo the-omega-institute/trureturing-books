@@ -472,7 +472,7 @@ $$
 
 收敛。$\ell_n$ 不降，所以 $\ell_n\ge\ell_0>0$，槽 $i$ 始终领先。又 $\ell\le(1+c^2)a-c^2\le1$，所以 $a_n\ge a_*=(\ell_0+c^2)/(1+c^2)>0$。有界的 $\ell_n$ 每拍至少乘以 $1+(1-c^2)a_n(1-a_n)$，所以 $\sum_na_n(1-a_n)<\infty$，于是 $a_n\to1$。这个证明不用单调量 $\Lambda$，也不用文献结果。
 
-它还给出过渡期的上界。只要前 $N$ 拍都没有过半，就有 $a_*\le a_n\le\tfrac12$ 和 $\ell_N\le\tfrac{1-c^2}2$，于是 $\ell_0\bigl(1+\tfrac12(1-c^2)a_*\bigr)^N\le\tfrac{1-c^2}2$。过半之后的速度由过半必胜给出。
+它还给出过渡期的上界。只要第 $0$ 拍到第 $N$ 拍槽 $i$ 都没有过半，就有 $a_*\le a_n\le\tfrac12$（$0\le n\le N$）和 $\ell_N\le\tfrac{1-c^2}2$，于是 $\ell_0\bigl(1+\tfrac12(1-c^2)a_*\bigr)^N\le\tfrac{1-c^2}2$。过半之后的速度由过半必胜给出。
 
 例：下面三个槽的例子里 $a=\tfrac{10}{23}$（第三槽），$b=\tfrac9{23}$，$w=\tfrac4{23}$，$\ell=\tfrac{1-4c^2}{23}$。$\eta=\tfrac7{10}$ 时 $\ell=\tfrac{16}{575}>0$，第零拍就判定落进第三槽；$\eta=\tfrac12$ 时 $\ell$ 恰为零，要靠那里的两拍迭代。
 
