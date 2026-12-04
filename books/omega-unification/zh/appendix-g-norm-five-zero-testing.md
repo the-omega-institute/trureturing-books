@@ -1,6 +1,6 @@
 # 隐藏或披露纵坐标时检验两种谱制备 {#ou-general-axis-hidden-zero-testing}
 
-`MODEL / ARGUED` 区分两种已知谱制备需要多少次全新观测？隐藏纵坐标时，精确实验化为带擦除的三元符号实验，其临界风险在 $K_Tp_T/\log^2T$ 尺度上服从高斯极限。记录纵坐标后，一致检验的尺度变为 $K_Tp_T$。在下文的[稀疏保留极限](#ou-general-axis-zero-poisson-risks)中，我们给出披露纵坐标与指定比较位的精确 Poisson 风险级数，并证明对不同素数上的固定素数幂，当 $a>0$、$p_T\to0$、$K_Tp_T\to\lambda>0$ 时，每个固定有限字母表相对完整纵坐标都有一致的正渐近风险差距。标签逐次独立编码，允许随 $T$ 变化及使用独立私有随机性。[附录 A 的素数校准](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran)已给出隐藏纵坐标的符号风险，[增长素数集校准](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration)则给出其制备类中的尖锐调用常数。这里结合[伴轴噪声一节](appendix-g-norm-five-general-axis.md#ou-general-axis-companion-noise)的范数五纤维与[变设置一节](appendix-g-norm-five-general-axis.md#ou-general-axis-varying-sampler)的 Landau 轮廓，在同一固定观测约定下比较两个底数。
+`MODEL / ARGUED` 区分两种已知谱制备需要多少次全新观测？隐藏纵坐标时，精确实验化为带擦除的三元符号实验，其临界风险在 $K_Tp_T/\log^2T$ 尺度上服从高斯极限。记录纵坐标后，一致检验的尺度变为 $K_Tp_T$。在下文的[稀疏保留极限](#ou-general-axis-zero-poisson-risks)中，我们给出披露纵坐标与指定比较位的精确 Poisson 风险级数，并证明对不同素数上的固定素数幂，当 $a>0$、$p_T\to0$、$K_Tp_T\to\lambda>0$ 时，每个固定有限字母表相对完整纵坐标都有一致的正渐近风险差距。标签逐次独立编码，允许随 $T$ 变化及使用独立私有随机性。对固定 $0<a<1$、$0<\lambda<\infty$，[尖锐字母表速率](#ou-general-axis-zero-label-rate)进一步将最优差距定为 $L^{-1}$ 阶，先固定标签数 $L$，再令截断 $T\to\infty$。[附录 A 的素数校准](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran)已给出隐藏纵坐标的符号风险，[增长素数集校准](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration)则给出其制备类中的尖锐调用常数。这里结合[伴轴噪声一节](appendix-g-norm-five-general-axis.md#ou-general-axis-companion-noise)的范数五纤维与[变设置一节](appendix-g-norm-five-general-axis.md#ou-general-axis-varying-sampler)的 Landau 轮廓，在同一固定观测约定下比较两个底数。
 
 **采样与仪器记录。** 固定满足 $N(T)>0$ 的 $T$；$N(T)$ 按解析重数计数高度不超过 $T$ 的正零点纵坐标。未知假设 $i\in\{0,1\}$ 在全部 $K\ge0$ 次试验中保持不变，两种假设的先验概率相等。两个已知假设仅在 $x_{i,T}>1$ 上不同，共用本原轴、深度 $n\ge1$、伴轴、已配准接收坐标架、闭噪声半径 $\epsilon$ 及耦合 $a\in[0,1]$。记
 
@@ -429,3 +429,163 @@ $$
 取 $L=2$ 即得指定比较位的严格 Poisson 差距，无须重复另一套严格性证明。该位确实在同一个 $B_1=B_2=1$、$S_1=+,S_2=-$ 单元内将不同幅度混合。$m=0$ 的风险为 $1/2$；$a=0$ 时所有 $g_i$ 相等，这也证明所有退化情形。
 
 **正保留质量的几何实现。** [变设置一节的终端类别构造](appendix-g-norm-five-general-axis.md#ou-general-axis-varying-sampler)在相继严格正弦纪录处，只保留终端类别，给出 $p_T=(5/3)5^{-n_T}$。沿一个固定非平凡轴选择递增纪录深度 $n_T\to\infty$，并以较早半弦最大值为半径，就有正的 $p_T\to0$。对任意有限 $\lambda>0$，取 $K_T=\operatorname{round}(\lambda/p_T)$ 即可，取整使 $K_Tp_T$ 的误差至多为 $p_T/2$；$\lambda=0$ 可取 $K_T=0$。这里调整的是可选试验预算，不要求几何质量本身逼近任意连续目标。
+
+## 有限标签观测的尖锐风险速率 {#ou-general-axis-zero-label-rate}
+
+`MODEL / ARGUED` **命题（尖锐有限字母表速率）。** 沿用[上一节](#ou-general-axis-zero-poisson-risks)的观测实验，固定不同素数上的两个素数幂、$0<a<1$ 与 $0<\lambda<\infty$，并令 $0<p_T\to0$、$K_Tp_T\to\lambda$。冻结的经典 RH 在此仅通过上一节已经建立的截断相位极限 $\mu_T\Rightarrow h$ 使用。在每个截断处，对观察稳健符号之前、逐次独立使用的共用 $L$ 标签编码核取下确界，定义
+
+$$
+\Delta_{T,L}=\inf_Q\left(R^{*,Q}_{T,K_T}-R^{*,\gamma}_{T,K_T}\right).
+$$
+
+存在 $0<c(a,\lambda)\le C(a,\lambda)<\infty$，使所有充分大的固定整数 $L$ 满足
+
+$$
+\frac{c(a,\lambda)}L
+\le\liminf_{T\to\infty}\Delta_{T,L}
+\le\limsup_{T\to\infty}\Delta_{T,L}
+\le\frac{C(a,\lambda)}L.
+$$
+
+采用一个不随截断变化的确定性相位分割即可得到上界。下界允许编码器随 $T$ 变化，并允许各次试验使用独立私有随机性。极限次序是先固定 $L$ 再令 $T\to\infty$，随后比较这些界随 $L$ 的变化。当 $\varepsilon\downarrow0$ 时，要使最优风险差距的上极限至多为 $\varepsilon$，标签预算的必要阶与充分阶均为 $\varepsilon^{-1}$，常数依赖 $a,\lambda$。端点 $a=1$ 的尖锐速率不在本命题内；上一节的正差距结论仍覆盖它。
+
+**证明。固定标签数下的极限转移。** 复用上一节的共用中点极小极大约化及保留数分解。记给定 $J_T=m$ 的标签风险与完整风险为 $r_{m,T}^{Q_T}$、$r_{m,T}^{\gamma}$。数据处理给出每个计数的非负差距，故
+
+$$
+R^{*,Q_T}_{T,K_T}-R^{*,\gamma}_{T,K_T}
+\ge\Pr(J_T=2)\left(r_{2,T}^{Q_T}-r_{2,T}^{\gamma}\right),
+\qquad
+\Pr(J_T=2)\longrightarrow e^{-\lambda}\frac{\lambda^2}{2}.
+$$
+
+对任意截断与编码器序列，考虑上一节定义的 $L$ 个相位子测度 $\mu_{\ell,T}$。紧环面上的有限测度弱紧性允许取共同子列，使每个子测度收敛到 $\mu_\ell$。由 $\sum_\ell\mu_{\ell,T}=\mu_T\Rightarrow h$，有 $\sum_\ell\mu_\ell=h$，因而
+
+$$
+d\mu_\ell=q_\ell\,dh,\qquad q_\ell\ge0,\qquad
+\sum_{\ell=1}^Lq_\ell=1\quad h\text{-几乎处处}.
+$$
+
+单标记的标签／符号质量为 $\int g_i(u,s)\,d\mu_{\ell,T}(u)$；$g_i$ 连续，故这些质量收敛。独立编码使两标记质量为其乘积，有限求和与取最小值便给出标签两标记风险的收敛；完整两标记风险按上一节收敛。因此，只需对所有这样的 Haar 核证明一致的两标记下界。对下确界，沿实现 $\liminf_T\Delta_{T,L}$ 的截断子列，选取距下确界 $o_T(1)$ 的编码器，再作上述子列提取即可。对下面固定的确定性分割，其单元边界为 Haar 零测集，故每个固定计数的风险均收敛；均值有界的二项保留数满足上一节的尾界，允许随后作 Poisson 求和。
+
+**对数似然的密度。** 以下均在 Haar 极限的 $H_0$ 下计算。置 $x=\cos u_0$、$y=\cos u_1$。符号 $S$ 公平；给定 $S=s$，$x$ 的密度为 $(1+sax)$ 乘以反正弦密度 $[\pi\sqrt{1-x^2}]^{-1}$，而 $y$ 为独立的反正弦变量。定义
+
+$$
+R_s(x,y)=\frac{1+say}{1+sax},\qquad Z=\log R_S(x,y),
+\qquad D=\log\frac{1+a}{1-a}.
+$$
+
+当 $s=+$ 时，$\log(1+ay)$ 的密度为
+
+$$
+p(t)=\frac{e^t}{a\pi\sqrt{1-((e^t-1)/a)^2}},
+\qquad \log(1-a)<t<\log(1+a),
+$$
+
+区间外取零；$\log(1+ax)$ 的倾斜密度为 $k(t)=e^tp(t)$。当 $s=-$ 时同时反射 $x,y$，得到相同的 $Z$ 分布。由于 $a<1$，两个端点均有限，$p,k$ 在端点只有平方根倒数型奇性，故均属于 $L^{4/3}(\mathbb R)$。Young 卷积不等式给出
+
+$$
+f_Z=p*\check k\in L^2(\mathbb R),\qquad \check k(t)=k(-t).
+$$
+
+在支撑内部 $(-D,D)$ 的每个紧子区间，$f_Z$ 都有一致正下界：$p,k$ 在各自支撑内部有正下界，而卷积中两个区间的交叠长度在该紧子区间上一致为正。对 $m\ge2$ 个独立标记的对数似然和 $W_m=Z_1+\cdots+Z_m$，Cauchy--Schwarz 给出
+
+$$
+\|f_{W_m}\|_\infty\le\|f_Z*f_Z\|_\infty
+\le\|f_Z\|_2^2=:B_a<\infty,
+$$
+
+因为继续与概率分布卷积不会增加 $L^\infty$ 范数。
+
+**确定性上界与低计数。** 取 $n=\lfloor\sqrt{L/2}\rfloor$，将 $[-1,1]^2$ 等分成 $n^2$ 个正方形，再沿比较对角线 $x=y$ 切分。使用半开单元并固定边界归属，至多需要 $2n^2\le L$ 个标签，不足的标签留空。每个标签记录 $y-x$ 的符号，平局按固定约定处理。$m=0$ 时风险恰为 $1/2$；$m=1$ 时，最优似然判决的符号为 $\operatorname{sign}(S(y-x))$，标签与已知符号已保留它，故风险与完整观测完全相等。
+
+在每个非空单元的闭包内固定一个代表点。由
+
+$$
+\left|\frac{d}{dz}\log(1\pm az)\right|\le\frac{a}{1-a}
+\qquad(-1\le z\le1),
+$$
+
+每个可能符号对应的对数比率在真实点与代表点间相差至多 $C_a/n$，其中 $C_a$ 仅依赖 $a$。对 $m\ge2$，用各标签代表点及实际符号计算对数比率之和，再在零处设阈值。它与完整似然检验的判决不同时，必有 $|W_m|\le C_am/n$。任一判决与完整最优检验不同的事件 $E$ 所产生的等先验超额风险恰为
+
+$$
+\frac12\mathbb E_0\left[|e^{W_m}-1|\boldsymbol1_E\right].
+$$
+
+用 $|e^w-1|\le |w|e^{|w|}$ 及上面的密度界积分，标签最优判决不劣于该代表点检验，故
+
+$$
+0\le r_m^Q-r_m^\gamma
+\le C_a'\left(\frac mn\right)^2e^{C_am/n}
+\le\frac{C_a'}{n^2}m^2e^{C_am}\qquad(m\ge2).
+$$
+
+$\sum_{m\ge2}e^{-\lambda}\lambda^m m^2e^{C_am}/m!$ 有限，而 $n$ 与 $\sqrt L$ 可比。这给出 Haar Poisson 风险差距的 $C(a,\lambda)/L$ 上界；固定分割的计数收敛与二项尾界将它转移到 $\limsup_T\Delta_{T,L}$。
+
+**两标记下界的正曲率。** 任取 Haar 核 $q_1,\ldots,q_L$。在 $(-1,1)^2$ 内选择一个与 $x=y$ 分离的小闭矩形 $P$。将实验加细为：完整披露第二个标记，披露第一个标记是否属于 $P$ 的一位信息；在 $P$ 外完整披露第一个标记，在 $P$ 内保留其符号与标签。这里相位属于 $P$ 指其余弦坐标属于 $P$。这个实验比两个标签更有信息：在已披露相位处可按 $q_\ell$ 用独立私有抽样补出缺失标签；同时它可由两个完整标记生成。因此它相对完整观测的风险差距是双标签差距的下界。
+
+对每个符号与标签，在 $P$ 上定义 $H_0$ 子测度、质量及均值
+
+$$
+d\nu_{s,\ell}(u)=g_0(u,s)q_\ell(u)\boldsymbol1_P(u)\,dh(u),
+\qquad w_{s,\ell}=\nu_{s,\ell}(\mathbb T^2),\qquad
+b_{s,\ell}=\frac1{w_{s,\ell}}\int R_s\,d\nu_{s,\ell}
+\quad(w_{s,\ell}>0).
+$$
+
+零质量时，将 $b_{s,\ell}$ 任取为下面同一紧区间内的固定值。令 $V$ 为独立的第二个完整标记在 $H_0$ 下的似然比，则 $V=e^Z$。加细后，$P$ 内给定 $(s,\ell)$ 的条件似然比为 $b_{s,\ell}V$。置 $\Phi(t)=\mathbb E_0|tV-1|$。由等先验风险公式，加细实验相对完整实验的差距恰为
+
+$$
+\frac14\sum_{s,\ell}\left[
+\int\Phi(R_s)\,d\nu_{s,\ell}
+-w_{s,\ell}\Phi(b_{s,\ell})\right].
+$$
+
+前面的密度下界给出 $f_V(v)=f_Z(\log v)/v$ 在 $(e^{-D},e^D)$ 的每个紧子区间上一致为正。$P$ 位于坐标正方形内部，所以存在紧区间 $I\subset(e^{-D},e^D)$ 同时包含两个 $R_s(P)$ 及全部均值。对阈值积分求导得到几乎处处的公式
+
+$$
+\Phi''(t)=\frac{2f_V(1/t)}{t^3}\ge\kappa_a>0\qquad(t\in I).
+$$
+
+这里 $1/I$ 也是 $(e^{-D},e^D)$ 内的紧区间；同一积分公式给出局部绝对连续的 $\Phi'$，故该下界确实推出 $I$ 上的一致强凸性。对各均值应用强凸性，线性项积分为零，差距因此至少为
+
+$$
+c_a\sum_{s,\ell}\int(R_s-b_{s,\ell})^2\,d\nu_{s,\ell}.
+$$
+
+由于 $g_0\ge(1-a)/2$，两个符号的权重都控制同一个 $q_\ell h$。记 $\mathcal F=(R_+,R_-)$、$b_\ell=(b_{+,\ell},b_{-,\ell})$，再用 $\sum_\ell q_\ell=1$，可将下界进一步写为
+
+$$
+c_a'\int_P\sum_{\ell=1}^Lq_\ell(u)
+\|\mathcal F(x,y)-b_\ell\|^2\,dh(u)
+\ge c_a'\int_P\min_{1\le\ell\le L}
+\|\mathcal F(x,y)-b_\ell\|^2\,dh(u).
+$$
+
+**二维面积与统一下界。** 直接微分得到
+
+$$
+\det\frac{\partial(R_+,R_-)}{\partial(x,y)}
+=\frac{2a^3(y-x)}{(1-a^2x^2)^2}.
+$$
+
+在任意一个内部非对角点附近，可将上述 $P$ 取得足够小，使映射及其逆在该闭片上光滑，Jacobian 的绝对值有正下界与有限上界。Haar 测度的余弦坐标密度为
+
+$$
+\frac1{\pi^2\sqrt{1-x^2}\sqrt{1-y^2}},
+$$
+
+它在 $P$ 上也有正下界。换元后，$\mathcal F$ 将 $h$ 限制在 $P$ 上所得的推前测度，在像内部的某个圆盘 $D_0$ 上控制正数倍的面积测度。将 $P,D_0$ 只按 $a$ 固定，记 $A=|D_0|>0$。对任意 $L$ 个重建点 $b_\ell$，以它们为中心、半径 $\rho=\sqrt{A/(2\pi L)}$ 的 $L$ 个圆盘在 $D_0$ 内至多覆盖 $A/2$ 的面积。其余至少 $A/2$ 的面积与每个重建点的距离都至少为 $\rho$，所以
+
+$$
+\int_{D_0}\min_\ell\|z-b_\ell\|^2\,dz
+\ge\frac A2\rho^2=\frac{A^2}{4\pi L}.
+$$
+
+由此 $r_2^Q-r_2^\gamma\ge\widetilde c_a/L$，对全部随机核一致成立，零质量标签也已包含。固定 $L$ 的弱极限转移与非负的其余计数贡献遂给出
+
+$$
+\liminf_{T\to\infty}\Delta_{T,L}
+\ge e^{-\lambda}\frac{\lambda^2}{2}\frac{\widetilde c_a}{L}.
+$$
+
+这与确定性上界一起证明所述速率。

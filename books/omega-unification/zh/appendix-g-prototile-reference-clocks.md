@@ -185,6 +185,12 @@ $$
 
 带号循环移位满足 $S^{65}=-I$，在它的傅里叶基中，初态系数的模为 $a_k=\csc((2k+1)\pi/130)/65$。取每个时刻的系数相位并将模都调为 $1/\sqrt{65}$，便得到一组正交测量向量。其成功率为 $(\sum_k a_k)^2/65$。加权柯西不等式给出 $\bigl(\sum_k a_k\bigr)\operatorname{diag}(a_k)\succeq P_j$，对每个拍号都成立。该算符除以 $65$ 后的迹恰等于测量成功率，所以这个读数达到单份最优。 对任何完备测量 $(M_j)$，取 $Y=(\sum a_k)\operatorname{diag}(a_k)/65$，则 $\sum_j\operatorname{Tr}(M_jP_j)/65\le\sum_j\operatorname{Tr}(M_jY)=\operatorname{Tr}Y$，上述投影测量达到上界。 [推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407473601)
 
+<a id="mirror-arc-qomega-octarcon64-memory-crossing"></a>
+
+**同一个八分弧元，两拍以后，回到起始槽的概率相同就足以认定路径等价吗？** `MODEL` 取[《量子几何》§39.11 的八分弧元](https://github.com/the-omega-institute/trureturing-books/blob/03e01e63d49d9c258fb7c53342ff51c737c1ed70/books/quantum-geometry/zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)。它以八个整态幅、穿喉次数和有理去相干强度 $\eta$ 记录一帧。固定输入为第零槽、两拍的外部时钟和穿喉计数，在两拍之间施加书中的去相干操作 $D_\eta(\rho)=(1-\eta)\rho+\eta\,\mathrm{diag}(\rho)$。为检验观察者是否复用第一次选中的带符号地址，另行指定 $64$ 个等概率整数射影门。每个门的单拍保真度均为 $1/2$。这套检验门的地址映射由下述构造给出。§38.18 的双侧四元数门有自己的指令表。
+
+`ARGUED` 按顺序取整矩阵 $IIY,IYX,XYZ,YIZ,YXX,YZX,ZYZ$ 为 $J_1,\ldots,J_7$，并置表示克罗内克积。$I=I_2$，$X$ 交换两个坐标，$Y(x,y)=(-y,x)$，$Z(x,y)=(x,-y)$。 输入 $e_0$、两拍间的对角去相干和输出读数均使用这一张量积的字典序坐标基。给定四行整数 $(1,2,2,2,2,4,4)$、$(1,2,2,4,4,2,2)$、$(1,4,4,2,2,2,2)$、$(5,2,2,2,2,2,2)$，任选一行 $b$、三位字 $t$ 和符号 $s$。令 $a_j=s(-1)^{t\cdot j}b_j/7$，其中 $j=1,\dots,7$ 用三位二进制表示，内积模二。门取 $7(I+\sum_j a_j J_j)$。每行平方和为 $49$，每列平方和为 $28$，沃尔什正交性给出 $\mathbb E[aa^\top]=I_7/7$。独立重抽地址时，回返概率恒为 $2/7$；保留同一带符号地址时，回返概率为 $1507\eta/4802$。两者在 $\eta=1372/1507$ 精确相交。采用复算中列出的张量基，以零起编号，此时读到第 $3,5,7$ 槽中任一槽的概率，在保留地址时仍多出 $810/73843$。因此，同一次观察可用另外三个槽检验单个回返端口遗漏的路径记忆。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410703509)
+
 ## 圆弧的有理等分
 
 <a id="mirror-arc-qomega-quarter-rational-divisions"></a>

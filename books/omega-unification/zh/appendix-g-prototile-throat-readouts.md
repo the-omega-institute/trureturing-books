@@ -268,7 +268,11 @@ $$
 
 六份的最优辨路率为 $1/2+\sqrt{15}|W|/16$。在六次张量积展开中，所有变化的矩都正比于 $W$。代入 $(3/5,4/5)$，在七维对称空间把密度矩阵之差除以 $W$，其特征多项式为 $x(x^2-5/192)^3$，于是由迹范数得到上式。能达到的最大值是 $1/2+\sqrt5/96$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397635848)
 
-- <a id="mirror-arc-qomega-route-li-deficit"></a> [在两条原生弧上，可以把黎曼零点的正性具体读成什么？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-li-deficit) · [从费耶尔谱测量路径亏量](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-li-deficit) <details><summary>逐项链接</summary><a id="mirror-arc-qomega-route-fejer-estimator"></a> [按原来的持续零点条目分布抽样，能否用有界的原生读数估计同一个李系数？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-fejer-estimator)</details>
+**李系数的有界读数。** 固定探测器的跨零点亏额给出李系数；按原持续出现律抽样时，有限谐波展开和可见度补偿给出有限方差评分。完整论证与制备条件见下列专题入口。
+
+- <a id="mirror-arc-qomega-route-li-deficit"></a>[双弧亏额与李系数](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-li-deficit)
+- <a id="mirror-arc-qomega-route-fejer-estimator"></a>[原出现律下的有限 Fejér 估计器](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fejer-estimator)
+- <a id="mirror-arc-qomega-route-finite-phase-access"></a>[有限相位副本、查询与原生制备义务](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-finite-phase-access)
 
 <a id="mirror-arc-qomega-walsh-centroid-entropy"></a>
 
@@ -360,7 +364,7 @@ $$
 
 <a id="mirror-arc-qomega-adaptive-li-asymptotic"></a>
 
-**如果每个零点都用最佳标签，整项李系数还留下多少？** `MODEL / ARGUED` 在[双弧标定](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-li-deficit)中取 $t\ge2$，把固定和最佳读法的总亏额均除以 $g_t$。固定读法给出 $\lambda_n$。令 $\theta_\gamma=2\arctan(1/(2\gamma))$，最佳读法给出
+**如果每个零点都用最佳标签，整项李系数还留下多少？** `MODEL / ARGUED` 在[双弧标定](#mirror-arc-qomega-route-li-deficit)中取 $t\ge2$，把固定和最佳读法的总亏额均除以 $g_t$。固定读法给出 $\lambda_n$。令 $\theta_\gamma=2\arctan(1/(2\gamma))$，最佳读法给出
 
 $$
 B_n=\lambda_n+4\sum_{\gamma>0:\,\cos(n\theta_\gamma)<0}\cos(n\theta_\gamma).
@@ -745,12 +749,6 @@ $$
 **只保留两两保真度，六十五个时钟态能否装入六十四维？** `ARGUED` 对[移动两格的矩形钟](#mirror-arc-qomega-rectangular-proper-clock)，设原 Gram 矩阵为 $G_{ij}=g_{j-i}$，其中 $g_\ell=1-2\min(\ell,65-\ell)/65$，下标模 $65$。改变循环矩阵第一行中滞后 $1$ 的相位为 $\alpha$，滞后 $64$ 的相位为 $-\alpha$。所有保真度和对角元保持原值。$\alpha=0$ 时矩阵正定；$\alpha=\pi$ 时，行列 $0,1,3$ 的主子式为 $-904964/274625$。由最小特征值连续性，途中存在一个半正定且奇异的矩阵。它给出至多 $64$ 个复维度的单位态实现。循环平移保持内积，因而由同一幺正算子推进各态，第 $65$ 次回到原位。
 
 要检验遗漏的相位，可把任意候选循环 Gram 矩阵的第一行写成 $g_j e^{i\phi_j}$。若 $1\le j\le32$ 的三态组 $(0,1,j+1)$ 都有原来的正实巴格曼乘积，就有 $\phi_{j+1}=\phi_1+\phi_j\bmod2\pi$。由 $\phi_{33}=-\phi_{32}$ 得 $65\phi_1=0\bmod2\pi$。于是所有相位都可由逐态调整整体相位消去，秩必须为 $65$。这给出两类观察任务的具体界限：全套两两保真度已有较小复空间的实现，补测这 $32$ 个三态相位则可排除该压缩。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407137045)
-
-<a id="mirror-arc-qomega-octarcon64-memory-crossing"></a>
-
-**同一个八分弧元，两拍以后，回到起始槽的概率相同就足以认定路径等价吗？** `MODEL` 取[《量子几何》§39.11 的八分弧元](https://github.com/the-omega-institute/trureturing-books/blob/03e01e63d49d9c258fb7c53342ff51c737c1ed70/books/quantum-geometry/zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)。它以八个整态幅、穿喉次数和有理去相干强度 $\eta$ 记录一帧。固定输入为第零槽、两拍的外部时钟和穿喉计数，在两拍之间施加书中的去相干操作 $D_\eta(\rho)=(1-\eta)\rho+\eta\,\mathrm{diag}(\rho)$。为检验观察者是否复用第一次选中的带符号地址，另行指定 $64$ 个等概率整数射影门。每个门的单拍保真度均为 $1/2$。这套检验门的地址映射由下述构造给出。§38.18 的双侧四元数门有自己的指令表。
-
-`ARGUED` 按顺序取整矩阵 $IIY,IYX,XYZ,YIZ,YXX,YZX,ZYZ$ 为 $J_1,\ldots,J_7$，并置表示克罗内克积。$I=I_2$，$X$ 交换两个坐标，$Y(x,y)=(-y,x)$，$Z(x,y)=(x,-y)$。 输入 $e_0$、两拍间的对角去相干和输出读数均使用这一张量积的字典序坐标基。给定四行整数 $(1,2,2,2,2,4,4)$、$(1,2,2,4,4,2,2)$、$(1,4,4,2,2,2,2)$、$(5,2,2,2,2,2,2)$，任选一行 $b$、三位字 $t$ 和符号 $s$。令 $a_j=s(-1)^{t\cdot j}b_j/7$，其中 $j=1,\dots,7$ 用三位二进制表示，内积模二。门取 $7(I+\sum_j a_j J_j)$。每行平方和为 $49$，每列平方和为 $28$，沃尔什正交性给出 $\mathbb E[aa^\top]=I_7/7$。独立重抽地址时，回返概率恒为 $2/7$；保留同一带符号地址时，回返概率为 $1507\eta/4802$。两者在 $\eta=1372/1507$ 精确相交。采用复算中列出的张量基，以零起编号，此时读到第 $3,5,7$ 槽中任一槽的概率，在保留地址时仍多出 $810/73843$。因此，同一次观察可用另外三个槽检验单个回返端口遗漏的路径记忆。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7410703509)
 
 ## 对照黎曼零点的校准
 
