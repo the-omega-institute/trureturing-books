@@ -105,6 +105,8 @@ For $j=1,2$, the smooth tail integral with factor $\cos(jh x)$ is $O(\log H/(hH^
 
 At the exact choice $Hh=L/(\pi\log2)$ the leading coefficients cancel. Keeping $\log H=L+\log L-\log(\pi\log2)$ in the rejected mass then gives $L^2\rho_H/\log L\to\log2$. Thus the critical setting is eventually acute. The acquisition time and the terminal phase law before filtering are common to these comparisons. The angle measures the effect of admitting different zero heights.
 
+When each route can fit its own origin law, the sign of the difference between two calibrated readings can still distinguish the routes. The required cutoff depends on the margin guaranteed before gain. [Height bound and construction for two readings](appendix-a-prime-weights-at-critical-bandwidth.md#ou-registered-two-row-height)
+
 How many cutoff settings determine the clock-rate distribution? An exact scan of $C(\lambda)=\mathbb E[UK(\lambda U)]$ on any open interval gives the cosine transform of the rate through its derivative and hence identifies the bounded positive rate law. At any finite set of prescribed cutoffs, distinct mean-one rate laws can still agree. [Inverse calculation and four-rate example](appendix-c.md#sec-ou-cutoff-rate-inversion)
 
 ## Shared and independently redrawn ordinates {#cutoff-shared-ordinate}
@@ -309,9 +311,7 @@ $$
 \operatorname{Var}_{\rho=0}(U_n)=\frac{1+|F(2s_*)|^4}{n(n-1)} .
 $$
 
-<a id="ou-exposure-double-delay"></a>
-
-`CERT` The prime side determines the variance factor. Put $t=2s_*=\log 64+v$, where $0.04178<v<0.04180$. The only prime powers in the window are $64$ and $67$. With the [tent $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window), $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$. Use $\eta=1/20$ and $H(i/2)=8(\cosh(\eta/2)-1)/\eta$. Enclose the integral in the background between $\eta A(t+\eta)$ and $\eta A(t-\eta)$, and bound $Z$ by its retained mass and tail bound above. This gives $-0.0471<F(t)<-0.0466$, so the variance numerator is below $1.000005$. For example, with $100$ independent trials, declaring reuse when $U_{100}\ge0.04382$ has a false-positive probability of at most $5\%$ under pure redraw by the one-sided Chebyshev inequality. This test uses the exact window zero and ideal complex readings from the three exposures.
+<a id="ou-exposure-double-delay"></a> `CERT` The prime side determines the variance factor. Put $t=2s_*=\log 64+v$, where $0.04178<v<0.04180$. The only prime powers in the window are $64$ and $67$. With the [tent $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window), $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$. Use $\eta=1/20$ and $H(i/2)=8(\cosh(\eta/2)-1)/\eta$. Enclose the integral in the background between $\eta A(t+\eta)$ and $\eta A(t-\eta)$, and bound $Z$ by its retained mass and tail bound above. This gives $-0.0471<F(t)<-0.0466$, so the variance numerator is below $1.000005$. For example, with $100$ independent trials, declaring reuse when $U_{100}\ge0.04382$ has a false-positive probability of at most $5\%$ under pure redraw by the one-sided Chebyshev inequality. This test uses the exact window zero and ideal complex readings from the three exposures.
 
 In the [mirror-spectrum experiment](appendix-d-agreement-counts-and-height-reuse.md#ou-exposure-mirror-sampling), three equally spaced exposures cancel a common affine phase drift. The mean product can distinguish mirror spectra with three independent draws. Sharing one draw across all three slots gives a product of one.
 
