@@ -516,6 +516,26 @@ If $\operatorname{Re}x\ge -s$, adding the two lower bounds suffices. If $p=-\ope
 
 The sharp floor at three probes is negative. A stationary determinantal point process also requires the full spectral occupation to lie in $[0,1]$ almost everywhere and the local trace-class condition.
 
+At four probes the consecutive and doubled-gap constraints still control the optimal value. A symmetric vector reads the joint restriction on the two bands in the consecutive section, and the mixed patterns must admit the same attaining coefficients.
+
+::: {.theorem #thm-ou-appa-five-band-four-probe-sharp-symbol title="The sharp five-band symbol floor at four probes" lean="D5/S3/Analytic/MomentMinors/FiveBandFourProbeSharpSymbol.sharp_four_probe_symbol_floor"}
+Fix a nonzero complex square-integrable generator and a band period $L>0$ satisfying the support condition above. Take coefficients with $a_0=1$, $a_{-j}=\overline{a_j}$, and $a_j=0$ for $|j|>2$. Suppose every real four-probe Gram matrix is positive semidefinite. Set
+
+$$
+r=\frac{\sqrt{5}-1}{2},\qquad m=\frac{\sqrt{5+4r}-1}{2}.
+$$
+
+For every $|z|=1$, $S(z)=1+2\operatorname{Re}(a_1z+a_2z^2)\ge 1-2m$. For the same generator and period, the coefficients $a_1=-(m-r)$ and $a_2=-r$ satisfy the four-probe condition and attain equality at $z=1$.
+:::
+
+::: {.proof}
+Write $x=\operatorname{Re}(a_1z)$ and $y=\operatorname{Re}(a_2z^2)$. In the consecutive section, modulating $(p,1,1,p)$ by the unit phase gives the quadratic-form inequality $p^2+1+(2p+1)x+2py\ge0$. The doubled-gap section retains only the second band. The same test with $p=r$ and $r^2+r=1$ gives $y\ge-r$. With $p=-(x+y)$ in the consecutive inequality, this gives $p^2+p\le1+r=m^2+m$, hence $p\le m$.
+
+For attainment, the bounded lattice reduction leaves the 27 gap patterns in $\{1,2,3\}^3$. Each candidate section has the form $I-A$ with $A$ symmetric and entrywise nonnegative. A strictly positive weight vector $v$ with $Av\le v$ gives positivity by applying $2ab\le a^2+b^2$ to the scaled variables. The consecutive and doubled-gap sections use $(m,1,1,m)$ and $(r,1,1,r)$, respectively. Integer weights certify the remaining patterns even with the entries in the first and second bands bounded above by $1/4$ and $5/8$. The full proof is checked by the Lean kernel.
+:::
+
+The sharp floor remains negative. A stationary determinantal point process requires the full spectral occupation to lie in $[0,1]$ almost everywhere and the local trace-class condition.
+
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
 ## Four clicks distinguish short-window models with identical pair statistics {#ou-homometric-four-click-window}

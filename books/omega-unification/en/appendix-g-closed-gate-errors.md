@@ -316,6 +316,70 @@ After equalizing the long pair, apply the same inequality to the short pair with
 
 After equalization the consecutive lengths are $(s/2,s/2,t/2,t/2)$. Recut one edge later. Both new pair sums are $(s+t)/2\le2$, and their common internal difference is $(s-t)/2$. The already established equal-sum inequality gives the square bound, strictly if $s>t$. A cyclic recut preserves the quaternion scalar. The only equality cases have equal sums and equal individual halves, and then the previous equality argument gives exactly the square. This proves the full signed minimum for every $0<\rho\le8$. The interval replay in the preceding subsection is an independent check of that conclusion.
 
+#### Exact four-error budget for indistinguishable signed returns {#ou-actual-closed-spin-four-error-budget}
+
+Take the signed lifts $g_2,g_3$ of the actual matched one-join and two-join routes closed by the same minor arc, in a registered Spin(3) frame. For the transported error model, allow four pure vector perturbations on each route, with zero sum after transport by their respective ideal suffixes, and total angular length at most $\rho_i\le\rho_*=8\arcsin(2^{-1/4})$. Directions and magnitudes may vary continuously in this model. Use the signed angle metric $d_s(q,p)=2\arccos\operatorname{Re}(q\bar p)$ on unit quaternions.
+
+By the four-edge square theorem the reachable return from $g_i$ is exactly the closed metric ball of radius
+$$
+ \Theta(\rho_i)=4\arcsin(\sin^2(\rho_i/8)).
+$$
+The upper bound follows from the signed scalar minimum. Conversely, for every angle from zero through this radius use a square of a suitable smaller budget and conjugate its quaternion product to the prescribed axis. The local error vectors are obtained by pulling each transported vector back through its ideal suffix.
+
+Put $\Psi=d_s(g_3,g_2)$. Bi-invariance and the triangle inequality give a lower bound on the perturbed angular gap. It is attained by moving the two returns along a minimizing great circle joining them, which also proves attainability at antipodal endpoints. The minimum Euclidean quaternion gap is therefore exactly
+$$
+ \Delta_{\rm err}=2\sin\left(\frac{[\Psi-\Theta(\rho_2)-\Theta(\rho_3)]_+}{4}\right).
+$$
+Here $[x]_+=\max(x,0)$. Equal per-route error budgets first allow identical signed returns at $\rho=8\arcsin\sqrt{\sin(\Psi/8)}$. If the two based frames may rotate independently, minimize $\Psi$ over conjugates of the returns. Writing their signed angles as $\omega_i=2\arccos\operatorname{Re}g_i$, this minimum is $|\omega_2-\omega_3|$, attained by aligning imaginary axes. The same metric-ball result then holds after taking this minimum.
+
+For the actual small equal-clock family with normal leg scales $t(A,B,C)$, put $e=AB+AC+BC$ and $q=A^2B^2+A^2C^2+B^2C^2$. The lifts continued from zero have positive real parts. Their principal angles satisfy $\Omega_2=et^2/2+O(t^4)$, $\Omega_3=\sqrt q\,t^2/2+O(t^4)$. Hence even with independently rotated based frames the exact equal-budget threshold in this error model is
+$$
+ 2\sqrt{e-\sqrt q}\,t+O(t^3).
+$$
+The stipulated four canceling transported errors are an additional model of route perturbation. The sharp attainment uses independent unconstrained real error directions.
+
+If independent frame rotations must also preserve the oriented common closing chord $V_0$, the pair axis is perpendicular to $V_0$ and the triple axis has normalized chord component $\kappa$ from the actual closed transport formula. Aligning the perpendicular projections by a rotation about $V_0$ minimizes the remaining angle. The exact minimum signed angle is
+$$
+ 2\arccos\left(
+ \cos(\Omega_2/2)\cos(\Omega_3/2)
+ +\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2)
+ \right).
+$$
+This also bounds the original registered angle from below. At short scales $\kappa=\kappa_0+O(t^2)$ with $\kappa_0=ABC/(\sqrt q\sqrt{A^2+B^2+C^2})$. The leading coefficient of this minimum angle is $t^2/2$ times
+$$
+ \sqrt{e^2+q-2e\sqrt q\sqrt{1-\kappa_0^2}}.
+$$
+It is strictly larger than the coefficient obtained with freely chosen frames. Substituting the actual chord-preserving minimum into the error radius formula gives the corresponding exact budget for the permitted frame rotations. For the original fixed common frame use its actual $\Psi$.
+
+A common positive clock response with smallest eigenvalue $a$ gives a coherent one-input raw gap at least $a\Delta_{\rm err}$ for any unit quaternion input. Two full matrix readings with operator errors at most $\eta_i$ can be independently polar-calibrated when their responses have smallest eigenvalues $a_i>\eta_i$. Apply each recovered orthogonal factor to the unit quaternion $1$. Its chord error per route is at most $2\eta_i/(2a_i-\eta_i)$ from the polar estimate in the actual theta-clock protocol. If the sum of these two bounds is less than $\Delta_{\rm err}$, the two signed estimates remain distinct even in separate graph samples.
+
+[The actual equal-clock signed returns and closing chord](appendix-a-arc-body-transport.md#ou-short-orthogonal-signed-spin-clock) · [Polar recovery for the positive two-mesh clock](appendix-h-actual-theta-clock-errors.md#ou-actual-theta-clock-polar-return)
+
+The geometry also supplies a gain bound for the existing signed prime-power calibration under random route errors. Let $R=g_3\bar g_2$, $\beta=\Theta(\rho_2)+\Theta(\rho_3)<\Psi$, and $v=(R-1)/|R-1|$. For any perturbed relative return $Q$, bi-invariance gives $d_s(Q,R)\le\beta$. In the quaternion sphere, $\langle v,R\rangle=\sin(\Psi/4)$ and $\langle v,1\rangle=-\sin(\Psi/4)$. The spherical triangle inequality between $v,R,Q$ therefore gives
+$$
+ \langle v,Q-1\rangle\ge
+ \sin(\Psi/4)+\sin(\Psi/4-\beta/2)>0 .
+$$
+The inequality holds pointwise even when the errors are random, and is attained by moving $Q$ away from $v$ on a shortest great circle through $R$. Thus if the original signed binary calibration retains its common right mark, a common coherent reference for the route-2 baseline, and an error law giving the same mean $\overline Q$ independently of the ordinate in the pure and mixed exposures, the signed gain $\langle v,\overline Q-1\rangle$ has this lower bound. Under those assumptions the two complementary mixed exposures have conditional difference $(\overline Q-1)\cos(\gamma\log n)$. Their normalized fixed-$n$ Landau recovery continues with the perturbed mean gain, which can be estimated in the pure trials. If $\beta\le (1-\xi)\Psi$ for fixed $\xi>0$, the bound is of order $t^2$ in the actual small-route family. Thus the calibrated shot-count scale $t^{-4}$ at fixed cutoff and fixed accuracy is preserved.
+
+The two route means also separate directly. Put $\theta=\Psi/2$ and $r_i=\Theta(\rho_i)/2$, with $r_2+r_3<\theta$ and $\theta+|r_2-r_3|\le\pi$. The latter holds in the small actual family. On a minimizing spherical geodesic from $g_2$ to $g_3$, let $p_2,p_3$ be the nearest endpoints of the two caps. Put $D=|p_3-p_2|=\Delta_{\rm err}$ and $w=(p_3-p_2)/D$. The angle from $w$ to $g_2$ is $\pi/2+(\theta-r_2-r_3)/2+r_2\le\pi$. The analogous angle from $-w$ to $g_3$ uses $r_3$. Every possible perturbed return $U_i$ in the corresponding cap consequently obeys $\langle w,U_2\rangle\le-D/2$ and $\langle w,U_3\rangle\ge D/2$. It follows that $\langle w,\mathbb E U_3-\mathbb E U_2\rangle\ge D$, sharply, for arbitrary coupling of the errors. For complementary prime preparations one can use the two pure-route means as the reference contrast while retaining the common coherent right mark. When each route has the same conditional mean $\mu_i$ after removal of the right mark, independent of the ordinate and exposure, the conditional difference is $(\mu_3-\mu_2)\cos(\gamma\log n)$. The same gain and signed Landau normalization therefore apply with these separately calibrated means.
+
+For the remaining signed angle range $\theta+|r_2-r_3|>\pi$, put $r_b=\max(r_2,r_3)$ and $r_s=\min(r_2,r_3)$. The exact minimum of the distance between the two means is $\cos r_b-\cos(\theta-r_s)$. Indeed the projection along the center of the bigger cap separates the two means by at least this value. Take the point of the smaller cap nearest that center. Its transverse norm is $\sin(\theta-r_s)\le\sin r_b$, so its transverse projection can be matched by a mean of two points on the boundary of the bigger cap. The longitudinal gap attains the bound. If $\theta\le r_2+r_3$, the two caps intersect and the minimum distance of means is zero.
+
+#### Literal native unit perturbations
+
+There is a discrete bound when every transported perturbation factor lies in the 24-element Hurwitz quaternion unit group. This holds for native unit errors whose ideal suffixes also belong to that group in the common spin frame. Take each local logarithm with signed angle in $[0,2\pi]$ and impose exact transported zero sum. A four-factor error word first attains any nonidentity signed return at budget $8\pi/3$, and at this same budget it can reach a half-turn.
+
+Indeed the positive angles available for a unit are $2\pi/3,\pi,4\pi/3,2\pi$. Below $8\pi/3$ at most three of the four factors are nonidentity. Two canceling vectors give inverse exponentials. For three nonidentity factors the only possible angle lists are three $2\pi/3$, or $2\pi/3,2\pi/3,\pi$. For the first list the axes are among the eight vectors $(\pm1,\pm1,\pm1)/\sqrt3$, and each sum of three coordinates is an odd multiple of $1/\sqrt3$. For the second list, the two $2\pi/3$ vectors have coordinate sums in $(2\pi/(3\sqrt3))\mathbb Z$ and cannot cancel a vector of angle $\pi$ on a coordinate axis. Zero sum is impossible for either list.
+
+At $8\pi/3$, choose $u=(i+j+k)/\sqrt3$ and $v=(i+j-k)/\sqrt3$, and the consecutive full angle vectors $(2\pi/3)(u,v,-u,-v)$. Their exponentials are Hurwitz units, their sum is zero, and the product is a quaternion commutator. Its scalar is
+$$
+ 1-2\sin^4(\pi/3)(1-(u\cdot v)^2)=0.
+$$
+It is therefore a signed half-turn. In particular the continuous optimal four-error ball has nontrivial radii unavailable to a literal four-unit error word. This result uses the given discrete suffix hypothesis. The separately proved dense extension with one rational gate supplies an approximation family: powers of $(3+4i)^2/25$ are dense on the $i$ circle, and conjugation by the cyclic native unit maps the same factor to the $j$ circle. Use these factors and their inverses as four prescribed blocks. Their resultant logarithms at any common half-angle in $(0,\pi/2)$ have exactly canceling square directions. The four-block holonomies approach the continuous square family, with the block angular budget converging to the specified value. Equality of their physical traversal clocks would require an additional constraint on the internal words.
+
+[Native unit algebra and one rational extension](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
 ## The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
 
 `ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
