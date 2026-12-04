@@ -259,19 +259,7 @@ $$
 
    在等权叠加态视界极限 $\eta = 1$ 处，$S_\Omega(1)$ 饱和于 $S_{\max} = \frac{56}{64} = \mathbf{\frac{7}{8}}$，残余纯度永不跌入奇点 $0$，而是停靠在硬底线 **$\mathcal{P}_{\min} = \mathbf{\frac{1}{8}} \equiv \varepsilon_{\mathrm{self}}$** 触发穿喉回流，消解黑洞 $r = 0$ 奇点；同时时间与熵严格相对于观察者投影基（如零 $\sqrt{2}$ 整沃尔什—阿达马共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$，对照二阶原型 [`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff) 与有限指标沃尔什矩 [`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments)）及维格纳朋友嵌套包络（对照 [`objective_claim_requires_invariant_common_factor`](lean:D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor)）——面对同一本体态，基对齐或外层包络观察者读出 $(S = 0, \Delta\tau = 0)$，正交旋转切面观察者读出满额 $(S = \frac{7}{8}, \Delta\tau = \frac{7}{8})$；
 
-   这个 $1/8$ 在一套给定的行列坐标中取到。若固定每个胞上的实系数，让三面镜各自选行列，同一张表还能有多混合？将三级地址写成三个三位二进制数 $(x,y,z)$，其中 $z=x\mathbin{\oplus}y$。任取两个坐标作行列。要使每种读法都是实密度矩阵，交换任意两个坐标就必须保持胞的系数，因而六种读法给出同一个数值矩阵 $A$。例如 $I_8/8$ 的八个权重都在 $x=y$ 上，改用 $y,z$ 读时就全在第零列，这张表失去了对称性。
-
-   在这项附加条件下，纯度的下界为 $(47-24\sqrt2)/42\approx0.31093$（手工推导）。对三个指标同时作可逆的二进制线性换标并取平均，保持相容性且不会增大纯度。平均后只剩三个数：原点系数 $a$，三元组 $(0,i,i)$ 及其置换的系数 $b$，以及三个指标互异时的系数 $c$。其中 $a+7b=1$。若 $b=0$，态集中在原点。若 $b>0$，记 $u=a/b$、$v=c/b$，正半定性要求 $v\le1$、$u>0$ 和 $u(1+6v)\ge7$。在这一范围内极小化 $(u^2+21+42v^2)/(u+7)^2$，得到 $u=1+\sqrt8$、$v=(7/u-1)/6$。这给出一个秩七的实密度矩阵。取有理数 $u$ 趋近此值可以任意逼近下界。有理矩阵的纯度本身有理，故对一般相容有理密度表，它是下确界。
-
-   对蓝图给定的制备方式，还要从整数振幅 $\psi$ 出发，以 $r=1-\eta$ 保留非对角系数。同一胞可读作 $(i,i,0)$ 或 $(i,0,i)$，故每个非零指标上的振幅满足 $\psi_i^2=r\psi_i\psi_0$。当 $r>0$ 时，非零振幅的支撑在异或下闭合，构成子空间，其上除原点外的振幅都等于 $r\psi_0$。适当选择这些整数振幅，纯度最低可逼近 $0.37680616$。具体取 $r=p/q$ 和振幅 $(q,p,p,p,p,p,p,p)$，让 $r^2$ 趋近 $21t^3+9t^2+3t-1=0$ 的唯一正根即可。[推导与相容整数纯态的分类](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7412341309)
-
-   两份这样的表能以多小的概率读到相同标签？独立制备两个六种行列读法都相容的实密度态 $A,B$，在计算基上只读出标签是否相等，成功率为 $q=\sum_x A_{xx}B_{xx}$。若两端都从上述整数振幅制备再去相干，其对角分布都是原点与子空间均匀分布的概率混合。两个子空间 $H,J$ 的均匀标签相遇的概率为 $1/|H+J|$，故这类制备至少有 $1/8$ 的成功率。
-
-   在所有相容实密度态中，最小成功率是 $2/17$（手工推导与精确有理证书）。取 $\mathbb F_2^3$ 中任一二维子空间 $H$。一端取 $H$ 上的等幅纯态，另一端可取秩五有理态，其对角权重在原点、面内另外三点、面外四点上依次为 $20/68,4/68,9/68$，于是 $q=(20+3\cdot4)/(4\cdot68)=2/17$。证明先选对角总权重最小的平面，比较各点权重与面内平均值。若面内三个非原点权重都不高于平均值且面外四点都不低于平均值，平方和给出下界并唯一确定取等态。剩余的权重排列由对三位指标作可逆二进制线性换标和交换输入归为 17 类，每类都有严格超过 $2/17$ 的有理证书。七个平面各给出一对取等态，交换输入顺序便是全部十四个有序配对。[取等矩阵与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7413246915) · [有理证书与复核器](https://github.com/the-omega-institute/trureturing-experiments/tree/22d7126ffe82fe1395adf401e7a93d12f2176fd4/experiments/octarcon-compatible-state-collision)
-
-   若两个寄存器可以相关，只要求各自的边缘表在六种读法下相容，标签相等的概率就能低于独立制备的 $2/17$。对联合态 $\tau$，这个概率是 $q=\sum_{i=0}^7\langle i,i|\tau|i,i\rangle$，双零事件只占其中一项。在所有可分态中，最小值是实代数数 $q_*\approx0.00957308561833$。取等只需共享经典随机数。均匀选一个非零标签 $j$，按原点、$j$ 和其余六点排列振幅，两端分别制备射线 $(a,b,1,1,1,1,1,1)$、$(c,d,1,1,1,1,1,1)$ 的归一化态，再以一半概率交换两端。精确参数由有理多项式方程的一个隔离根给出，其近似值为 $(a,b,c,d)\approx(1.3288,12.9930,3.60133,0.137652)$。于是 $q_*=(a^2c^2+b^2d^2+6)/[(a^2+b^2+6)(c^2+d^2+6)]$。
-
-   允许任意部分转置半正定（PPT）的联合态，最小值仍是 $q_*$。证明把对称平均后的矩阵元归为 $17$ 个轨道，对偶证书逐轨道将 $q-q_*$ 写为非负项之和，取等制备使各项全为零。用有理区间隔离方程组的根并验证证书矩阵在整个区间盒内正定，便得到精确下界（手工推导与有理证书）。对条目均为有理数的可分态和 PPT 态，$q_*$ 仍是下确界，有理取等尚未确定。因此在这些边缘条件下，测得 $q<q_*$ 就能检出负部分转置纠缠。三级还有一个秩二有理联合态达到 $q=0$。[全标签碰撞证明与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7414073908) · [根隔离与对偶证书](https://github.com/the-omega-institute/trureturing-experiments/tree/20b2b2aa30712a05a4b69bbb8a842ab1dcac6d55/experiments/octarcon-ppt-total-collision) · [零碰撞联合态与深度门槛](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7413416386)
+   视界态 $I_8/8$ 在给定的行列坐标中达到这个纯度。若要求同一张 $64$ 胞表在三面镜的六种行列读法下都表示实密度态，最低纯度升到约 $0.31093$。用两个这样的寄存器在计算基上检验标签是否相等，还能区分制备方式：独立输入时相等概率至少为 $2/17$，允许相关时，相等概率低于临界值 $q_*$（约 $0.00957309$）就能检出负部分转置纠缠。[单寄存器纯度、两端取等制备与精确阈值](appendix-j-s02-klein64-path-sampling.md#klein64-common-readout-probabilities)
 
    **穿喉之后，密度态怎样回到下一拍？**（`MODEL` / 手工推导）设 $\rho$ 为 $8\times8$ 有理实对称半正定、迹为一的矩阵，记 $D_\eta$ 为把八维计算基下每个非对角元乘以 $1-\eta$ 的去相干。只施 $D_\eta$ 时纯度从不上升，视界态 $I_8/8$ 原地不动，所以在密度态上回路尚未闭合。[§39.11.2](#sec-ch39-11-2) 的平方模选胞律把 $R$ 的 $64$ 个矩阵元读作 $64$ 个有序矩阵槽 $(i,j)$ 上的振幅，抽中概率为 $q_{ij}$。若抽中一槽后只留下行标 $i$，列标留在镜像一侧，则行标上剩下的态是
 
@@ -281,7 +269,7 @@ $$
 
    其对角元 $\sum_j q_{ij}$ 正是行标的分布。这里只用有理运算，不取 $R$ 的平方根。一拍定义为先以强度 $\eta$ 去相干、再施 $\Theta$，即 $\rho\mapsto\Theta(D_\eta\rho)$。单独的 $\Theta$ 恰以平谱态 $\Pi/k$ 为不动点（$\Pi$ 是秩 $k$ 的正交投影），其纯度为 $1/k$，$k=1,\dots,8$；纯态与视界态是两端。$\Theta$ 从不降低纯度，$D_\eta$ 从不升高纯度，所以一拍是两者的较量。
 
-   一拍之后回到自身的态称为闭合帧。若还要求上面的六种行列读法共用同一张密度表，则 $\eta=0$ 时恰有十六个闭合帧，都是子空间上的等幅纯态（手工推导）。事实上，令 $A=P/k$ 为上面的平谱不动点。共读条件 $A_{0i}=A_{ii}$ 给出 $\sum_i P_{0i}=k$。记 $s=\sum_{i=0}^7 e_i$，由于 $2P-I$ 是正交矩阵，$2k-1=\langle s,(2P-I)e_0\rangle\le\sqrt{8}$，故 $k\le(1+\sqrt{8})/2<2$。这就归结为 §14.2 的纯态分类。对 $0<\eta\le1$，唯一的共读闭合帧是 $E_{00}$。因为 $A=\Theta(D_\eta A)$ 与 $D_\eta A=(1-\eta)A+\eta\operatorname{diag}A$ 交换，故 $A$ 与自己的对角部分交换。写 $d_i=A_{ii}$，交换子的 $0i$ 项给出 $d_i(d_i-d_0)=0$。每个非零 Gram 向量与原点向量的内积和两者的模平方都等于 $d_0$，因此这些向量相同，$A$ 的秩为一。若有 $h$ 个正对角元，$D_\eta A$ 在该支撑上至少为 $\eta I_h/h$，平方后仍有秩 $h$。闭合迫使 $h=1$，只剩全中心态，它在每一拍都固定。例如从八槽等幅纯态出发，取 $\eta=1/2$，一拍后每个 $ii$ 槽比 $0i$ 槽大 $1/88$（$i\ne0$）。[子空间纯态](ch14-s02-pauli-syndromes.md#sec-pauli-syndrome-parity) · [共读闭合帧的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7413572038)
+   一拍之后回到自身的态称为闭合帧。要求六种读法共用一张表时，$\eta=0$ 恰有十六个子空间等幅纯态满足闭合条件。正去相干时，闭合帧与自己的对角部分交换，共读性进一步选出唯一的全中心态 $E_{00}$。[对角分块与共读闭合帧的证明](appendix-j-s03-klein64-closed-frames.md#klein64-common-readout-fixed-points)
 
    若只固定一种行列编址，则在 $\eta=\tfrac12$ 时，等幅态 $\rho^*=(I_8+6J_8)/56$ 是闭合帧：
 
