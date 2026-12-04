@@ -466,6 +466,32 @@ $$
 
 固定系数时，$2(1-\cos\theta)\le\theta^2$，所以误差至多为常数乘 $(n+1)^{-2}$。若每个有限阶都通过检验，令 $n$ 趋于无穷即得 $S(z)\ge0$。有限阶的误差可以达到。取 $n=2$、$q=1$、$a_0=1$、$a_{\pm1}=-1$。上文的三带门槛允许模为 $1$ 的侧带系数。在 $z=1$ 时两端同为 $-1$。按 $k(s)=\int f(p)e^{2\pi i ps}\,dp$ 的约定，每项平移 $H(s-jL)$ 给出因子 $e^{-2\pi i pjL}$，因此 $f(p)=|\widehat u(p)|^2 S(e^{-2\pi i pL})/\|u\|_2^2$。全阶检验控制这个密度的非负性。将核用于平稳行列式点过程还需 $f\le1$ 几乎处处成立，以及局部迹类条件。 [Toeplitz 谱的经典界与极限，Gray 第 4 节](https://ee.stanford.edu/~gray/toeplitz.pdf)
 
+正弦向量在每个偏移处的配对权重还可以精确求出。写 $\theta=\pi/(n+1)$。对 $0\le j<n$，令
+
+$$
+\rho_{n,j}=\frac{(n-j)\cos(j\theta)+\sin((j+1)\theta)/\sin\theta}{n+1},
+\qquad
+E_{\mathrm{exact}}=2\sum_{j=1}^q(1-\rho_{n,j})|a_j|.
+$$
+
+::: {.theorem #thm-ou-appa-multiband-symbol-exact title="用精确正弦权重给出的多带频谱下界" lean="D5/S3/Analytic/MomentMinors/MultibandExactSine.symbol_lower_exact"}
+沿用 [@thm-ou-appa-multiband-symbol-lower] 的生成元、核、系数和探针假设。若 $q<n$ 且所有 $n$ 个实数探针的 Gram 矩阵均半正定，则每个 $|z|=1$ 都满足 $S(z)\ge-E_{\mathrm{exact}}$。
+:::
+
+::: {.proof}
+将两项正弦的乘积写成余弦之差的一半。对 $n-j$ 个重叠位置求和，其中随位置变化的余弦级数以 $\pi$ 为中心。用等差角余弦和公式得到 $\rho_{n,j}$ 的分子的一半。取 $j=0$ 得到未归一化向量的平方范数 $(n+1)/2$。因此归一化后各项的配对恰为 $\rho_{n,j}$。代回前述相位调制二次型，用 $|a_j|$ 控制移除每个权重带来的损失。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-appa-multiband-exact-error title="高阶带的严格误差改进" lean="D5/S3/Analytic/MomentMinors/MultibandExactSine.exact_error_comparison"}
+对任意复系数和 $0\le q<n$，记 $E_{\mathrm{quad}}=2(1-\cos\theta)\sum_{j=1}^q j^2|a_j|$。则 $0\le E_{\mathrm{exact}}\le E_{\mathrm{quad}}$，且严格不等式成立当且仅当某个 $2\le j\le q$ 的系数 $a_j$ 非零。
+:::
+
+::: {.proof}
+把归一化正弦向量补零后放入长 $2n$ 的循环空间。一步位移差和它的平移在一个补零边界坐标上不同。平行四边形恒等式给出两步位移的范数严格小于一步位移范数的两倍。再逐步应用三角不等式，便得到每个 $2\le j<n$ 的严格位移估计。第一滞后的配对为 $\cos\theta$，故首带误差相等。对各带用非负的系数模加权，严格性恰随非零高阶带出现。完整证明由 Lean 内核检查。
+:::
+
+当 $n=2$、$a_0=1$、$a_{\pm1}=-1$ 时，两种下界在 $z=1$ 仍同为 $-1$。当 $q=0$ 时，两种误差都为零。
+
 **紧支撑时的误差界（NUM）。** 先在 $|p|\le R_N=128N(N+1)$ 截断，再分别归一化和中心化。对 $|p|\ge R_N$，$\widehat u$ 的前 $N$ 个均匀卷积因子各至多为 $1/6$，故可逐带求和控制截去的质量和二阶矩。前者控制 Gram 矩阵元，二者通过合拢公式控制 $D$，并约束中心化引起的相位变化。取 $N=48$（$R_N=301056$），有理误差界给出所有探针组的二、三点读数之差小于 $10^{-20}$，所有滞后处的 $D$ 之差小于 $10^{-10}$，而两条中心化的核在 $L$ 处仍相差超过 $1/4$。令 $N$ 增大，三个输入差界趋于零，相干差保持正下界。因此，只要求每个占据各自紧支撑，不能得到随输入误差一起趋零的统一反演误差界。这是人为选取的占据模型。蒙哥马利极限的近原点标尺仍由第三章的零点配对统计给出。 [第三章的占据集模型](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [三带构造、尾界与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
 ## 同二点统计的短窗如何用四击分辨？ {#ou-homometric-four-click-window}
