@@ -98,6 +98,78 @@ $$
 $$
 Since $\sin a\sin b=\sin^2(s/2)-\sin^2(d/2)$, this proves $R^2<\sin^4(s/2)$ when $d>0$. If $d=0$, the transverse formula gives equality only when the first two axes are perpendicular. Equality for the complete scalar additionally requires the two transverse cross products to align. With opposite pair sums this forces the opposite axes to be the negatives of the first two, giving the square. Finally $\sin 1>2^{-1/4}$ follows from the alternating Taylor lower bound of degree seven, so $\rho_0<8$ and the signed lower bound covers the full range before the first half-turn.
 
+#### Local square optimality at the four-edge half-turn threshold
+
+For every budget \(0<\rho\le8\), the square is a strict local minimum, modulo common spatial rotations, of the signed quaternion scalar among all closed spatial four-edge error words at that budget. In particular, the threshold square at \(\rho_0=8\arcsin(2^{-1/4})\) has a neighborhood of normalized shapes containing no half-turn at nearby smaller budgets.
+
+Write \(x=\rho/8\) and \(S=\sin^2 x\). Split the word into two consecutive pairs with half-edge lengths
+$$
+ (a,b)=(x+h+t_1,x+h-t_1),\qquad
+ (c,d)=(x-h+t_2,x-h-t_2).
+$$
+The Euclidean diagonal in the half-edge vectors has length \(D\), and \(D=\sqrt2 x\) at the square. The pair products have scalar coefficients \(\alpha_1,\alpha_2\), axial coefficients \(\beta_1,\beta_2\) along their own sums, and transverse lengths \(R_1,R_2\). With \(\phi\) the angle from alignment of the transverse vectors, the signed scalar is
+$$
+ F=\alpha_1\alpha_2+\beta_1\beta_2-R_1R_2\cos\phi .
+$$
+These five variables \(h,t_1,t_2,D,\phi\) are smooth shape coordinates near the square. Align the first pair sum to a fixed axis and its nonzero transverse quaternion coefficient to a fixed direction around that axis. Both triangles are nondegenerate, and their sides determine each pair up to a rotation about its sum. The remaining relative rotation is \(\phi\).
+
+The first four coordinate derivatives vanish at the square by symmetry in each length difference, exchange of the two pairs, and the stationary diagonal calculation below. The twist derivative vanishes at \(\phi=0\). The Hessian is diagonal in these coordinates. The pair invariants are even in each \(t_i\), exchange sends \(h\) to \(-h\) with \(t_1=t_2=0\), and the twist enters through its cosine.
+
+With \(h=t_1=t_2=\phi=0\), put \(C_D=D^2/(2x^2)-1\). Then \(F=1-2S^2(1-C_D^2)\), so the quadratic coefficient in \(D-\sqrt2 x\) is \(4S^2/x^2\). The twist coefficient is \(S^2/2\).
+
+For either length-difference coefficient, first vary \(t_1=t_2=t\) and keep \(h=0,D=\sqrt2 x,\phi=0\). The matched-pair identity gives \(F=1-2R_1^2\). Write \(f(y)=\log(\operatorname{sinc} y)\) and \(j(y)=-\frac{d}{dy}(y\cot y)\). The transverse formula gives
+$$
+ R_1^2=S^2\left(1+\left[2f''(x)+\frac{4(j(x)^2-1)}{D^2}\right]t^2+O(t^4)\right).
+$$
+Indeed, the squared sinc-product contributes \(2f''(x)\), and the two remaining factors are \(1-4t^2/D^2\) and \(1+4j(x)^2t^2/D^2+O(t^4)\). Here \(f''(x)=1/x^2-\csc^2x<0\). Also \(j>0\) and \(j'=2\csc^2x(1-x\cot x)>0\) on \(0<x\le1\), with \(j(1)<1\) by \(\tan 1>1\). Therefore both identical length-difference coefficients of \(F\) are positive.
+
+For the pair-sum imbalance \(h\), fix \(D=\sqrt2x\) and \(t_1=t_2=\phi=0\). At either equal pair length \(y=x\pm h\), the three coefficients are
+$$
+ \alpha(y)=1-\frac{D^2\sin^2 y}{2y^2},\qquad
+ \beta(y)=\frac{D\sin(2y)}{2y},\qquad
+ R(y)=\frac{D\sqrt{4y^2-D^2}\sin^2 y}{2y^2}.
+$$
+The identity \(\alpha^2+\beta^2+R^2=1\) gives the quadratic coefficient of \(F\) in \(h\) as \(-2(\alpha'^2+\beta'^2+RR'')\) at \(y=x\). Differentiation at fixed \(D\) gives \(R''(x)=2\cos(2x)-4S/x^2\) and
+$$
+ \alpha'^2+\beta'^2+RR''
+ =2\cos x\left(\cos x(1+(\sin x/x)^2)-2\sin x/x\right)<0 .
+$$
+For \(0<x\le1\) one has \(0<\cos x<\sin x/x\le1\), which gives the strict sign. This proves positivity in the remaining mode.
+
+The Hessian is therefore positive definite on the five shape coordinates. Its coefficients vary continuously near \(\rho_0\), so one can choose a common neighborhood of the normalized square shapes for all nearby budgets. Below \(\rho_0\) the square scalar \(1-2\sin^4(\rho/8)\) is positive, hence every shape in that neighborhood has positive scalar as well. A global lower bound in the unmatched-length class still requires control away from the square.
+
+#### The three-edge threshold and a short-edge exclusion
+
+A closed three-edge error word first attains a half-turn at total budget $3\pi$. At budget at most $8$, its signed scalar is strictly larger than $1/18$. This supplies a uniform exclusion for four-edge words with a full edge angle at most $1/18$.
+
+For a nondegenerate triangle, cyclically put a shortest half-edge of length $c>0$ last. Write $s=a+b$ and $e=|a-b|$ for the first pair, so $e\le c\le s$, $s\ge2c$. Its diagonal has length $c$. With $\lambda=(c^2-e^2)/(s^2-e^2)$, the first pair's scalar and axial coefficients satisfy
+$$
+ \alpha=\lambda\cos s+(1-\lambda)\cos e,\qquad
+ \beta=\frac{\lambda s\sin s+(1-\lambda)e\sin e}{c}.
+$$
+This is obtained by using the product-to-sum identities in the two-factor scalar and axial formulas with diagonal $D=c$. The last half-edge lies opposite the pair sum, and its product with the pair has scalar $\alpha\cos c+\beta\sin c$. Write
+$$
+ P(y)=\cos y\cos c+\frac{y}{c}\sin y\sin c.
+$$
+The scalar is $\lambda P(s)+(1-\lambda)P(e)$. If the total half-length is at most $3\pi/2$ and $c<\pi/2$, then $P$ is increasing on $[0,c]$. Indeed
+$$
+ P'(y)=\sin y\left(\frac{\sin c}{c}-\cos c\right)
+             +y\cos y\,\frac{\sin c}{c}\ge0 .
+$$
+Thus $P(e)\ge\cos c$. If $P(s)\ge\cos c$ this already bounds the scalar below by $\cos c$. Otherwise $0\le\lambda\le(c/s)^2$, and with $q=c/s$ the scalar is at least
+$$
+ \cos c\,[1-q^2(1-\cos s)]+q\sin s\sin c .
+$$
+For $s\le\pi$ this is at least $\cos c/2$. If $s=\pi+t>\pi$, the budget gives $c\le\pi/2-t$. Then $\tan c\sin t\le\cos t\le1$ and $q<1/2$. The lower bound is at least $\cos c(1-2q^2-q)>0$. At $c=\pi/2$ all three lengths equal $\pi/2$, so the half-edge axes lie in a plane and the product of the three pure quaternions has zero scalar. This realizes the threshold. Collinear or zero-edge triangles give the identity.
+
+With total half-length at most $4$, in the first case $s\le\pi$ the lower bound is at least $\cos(4/3)/2>1/18$. In the second case $c<4-\pi<1$, $q<1/3$, and $\cos c>1/2$. The first term is greater than $7/18$ and the magnitude of the negative term is less than $1/3$, again giving the claimed margin.
+
+In a four-edge word, merge a shortest half-edge $X$ into its following half-edge $Y$. Closure survives and the budget weakly decreases. The change in the pair product is bounded by
+$$
+ \|e^Y e^X-e^{Y+X}\|\le \|e^X-1\|+\|e^Y-e^{Y+X}\|\le 2|X|.
+$$
+The last inequality is the integral derivative formula for exponentials of pure quaternions, whose intervening exponentials are unitary. Other factors preserve this norm bound. Hence if the full edge angle $2|X|\le1/18$ and the budget is at most $8$, the original scalar remains strictly positive.
+
 ## The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
 
 `ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
