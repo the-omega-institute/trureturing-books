@@ -183,6 +183,8 @@ G_W=\frac8{\pi^2}\sum_{j=0}^{\infty}\frac{(6W-5)^{-(2j+1)}}{(2j+1)^2}
 $$
 在这些实测窗口中，两伴随标号各至少一次被 $M$ 整除的比例为 $B=9\lfloor w^2/3\rfloor/M^2$，至少一条被整除的比例为 $2w/M-B$，其中 $w=\min(W,\operatorname{ord}_{3M}(64))$。这是因为伴随标号的两个命中位置（按每帧分别读 $21,42$ 排序）相差 $1\bmod3$，而起点的余数与随后角胞在平稳测度下独立。因此按全部深度计，出现实测窗口且两伴随标号均命中的频率是 $G_W B/M$。例如 $M=9,W=2$ 时，$G_2\simeq0.11606016$，$B=1/9$，全部深度中约 $0.143284\%$ 开始这样的窗口。[实测窗口、角胞积分与相位计数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425613924)
 
+从每个合格起点数到实际零段末尾，连起点和同一标号的重复整除命中一并计入，平均命中数发散。若只从上一门非零、下一门为零的合格起点计数，均值有限，在 $M=9$ 时约为 $0.70279439$。这里统计的是整除筛的触发次数。[两种抽样的均值](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425646719)
+
 固定一个标号并要求 $9\mid q_i(t)$，还可让末零数随深度 $t$ 增长。对几乎每个根方向，末 $\lceil\sqrt{t\ln t}\rceil$ 个四进位都是零且满足该整除条件的深度有无穷多个；改为 $\lceil\sqrt t\,\ln t\rceil$ 个末零，两项条件都满足的深度只有有限多个。[增长阈值的级数判据](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7420929781)
 
 蓝图的末门还给出一个无条件的算术筛。若写完这帧的整数 $m=64q+g>5040$ 具有非正 Robin 余量，则末门必须为 $21$，且入门偏移 $c=0$。确实，$g\ne0$ 时 $m$ 中因子 $2$ 的指数至多为 $5$；$g=0$ 而 $c\ne0$ 时，前缀最后一次选择的角是 $1$ 或 $2$，其后只可能选中央 $3$，所以 $q$ 中因子 $2$ 的指数至多为 $1$，$m$ 中至多为 $7$。Hertlein 对指数至多 $19$ 的整数已证明 Robin 严格不等式，剩余情形只有从 $c=0$ 写 $111_4$。同一文献界还要求非正端点末尾至少有十个四进零；第一次选角 $0$ 后偏移归零，故末三个完整蓝图帧必为 $21\mid21\mid21$。实际触发严格负停机仍需对端点的余量给出负上界。[Hertlein，定理 1](https://math.colgate.edu/~integers/s71/s71.pdf) · [末门筛的量词与证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410945139)
