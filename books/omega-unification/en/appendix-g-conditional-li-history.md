@@ -1,0 +1,706 @@
+# Conditional Li Scores and Reusable Memory
+
+When calibration depends on history or an apparatus is reused, what replaces independence of complete batches? The same [finite Li score](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fixed-radius-score) has a finite deterministic-horizon RMS and confidence guarantee if its actual conditional mean is calibrated at each reached history. Error splits into predictable drift and martingale noise. Later drift can depend on earlier noise, so the general bound retains their cross terms. A separate sufficient route certifies joint memory return for a fully specified ideal process and transfers risk with a whole-horizon distance penalty. Correct single-batch marginals and an unchanged reference marginal supply neither condition.
+
+Quantitatively, let the unchanged score have endpoints $c\pm R$, native gain $g>0$, and deterministic finite batch count $K\ge1$. If $|\mathbb E[X_k\mid\mathcal F_{k-1}]/g-\lambda_n|\le\mathfrak b_k$ and $K^{-1}\sum_k\mathfrak b_k\le\mathfrak b_*$ almost surely, then $\widehat\lambda_K=(gK)^{-1}\sum_kX_k$ satisfies
+
+$$
+\begin{aligned}
+\operatorname{RMS}(\widehat\lambda_K-\lambda_n)&\le\mathfrak b_*+\frac R{g\sqrt K},\\
+\Pr\!\left\{|\widehat\lambda_K-\lambda_n|>
+\mathfrak b_*+\frac Rg\sqrt{\frac{2\log(2/\alpha)}K}\right\}&\le\alpha,\qquad0<\alpha<1.
+\end{aligned}
+$$
+
+The argument below derives $\mathfrak b_k$ from the original sampler and actual route experiment, proves both bounds and sufficient batch counts, and retains the stronger iid complete-batch formula. Finite native examples exhibit a persistent reference's variance floor, iid recovery with fresh configurations, and the adaptive cross term under an actual conditional budget.
+
+The statistical results and examples here are `ARGUED` written deductions. The arithmetic input remains the [classical RH frozen declaration cited by the finite Fejer estimator](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fejer-estimator). Preparation, actual conditional calibration, native interfaces, reference processes and their costs must each satisfy the explicit `MODEL` contracts. No physical apparatus is instantiated here. The mathematics and source boundaries of phase production remain in [Phase Production on Fixed Instruction Loops](appendix-g-fixed-loop-phase-production.md).
+
+## Original occurrences, native readings and the unchanged score
+
+<a id="conditional-li-score"></a>
+
+Fix $n\geq1$, $b>0$, $t\geq2$. Every signed analytic zero occurrence has its own label $o$, including multiplicity. Using the classical RH input, write
+
+$$
+\begin{aligned}
+\rho_o&=\tfrac12+i\gamma_o,\quad p_o=\frac A{b^2+\gamma_o^2},\quad
+A=\frac b{Z_b(0)}>0,\quad\sum_op_o=1,\\
+\theta_o&=2\arctan\frac1{2\gamma_o}.
+\end{aligned}
+\tag{1}
+$$
+
+Here $Z_b(0)=\sum_o b/(b^2+\gamma_o^2)$, and $A$ is the known normalizer of the original persistent occurrence law, not an estimate of the unknown Li coefficient. The support (with $\gamma_o\ne0$) and normalization in (1) are the [original arithmetic preparation input](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fejer-estimator). Set $C_j(o)=\cos(j\theta_o)$, $d_n(o)=1-C_n(o)$, and $\lambda_n=\sum_o d_n(o)$. This real, signed-occurrence convention counts both conjugate signs and every multiplicity.
+
+Let $\delta=b^2-1/4$ and
+
+$$
+\begin{aligned}
+a_0&=n+2\delta,\quad a_j=2(n-j)\ (1\le j<n),\quad a_n=-2\delta,\\
+I_n&=\{1\le j\le n:a_j\ne0\}.
+\end{aligned}
+\tag{2}
+$$
+
+Define $S_n=\sum_{I_n}|a_j|=n(n-1)+2|\delta|$ and $L_n=\sum_{I_n}j|a_j|$. Notice $a_0>0$, also at $n=1$. Initially assume $I_n\ne\varnothing$; the empty case is treated under [boundaries](#conditional-li-boundaries).
+
+The finite Fejer identity is
+
+$$
+\frac{d_n(o)}{p_o}
+=\frac{a_0+\sum_{I_n}a_jC_j(o)}{2A}.
+\tag{3}
+$$
+
+Indeed, $z_o=1-1/\rho_o=e^{i\theta_o}$, $d_1(o)=1/[2(\gamma_o^2+1/4)]$, and
+
+$$
+d_n=d_1\left|\sum_{r=0}^{n-1}e^{ir\theta_o}\right|^2,\qquad
+\left|\sum_{r=0}^{n-1}e^{ir\theta}\right|^2
+=n+2\sum_{j=1}^{n-1}(n-j)\cos(j\theta).
+$$
+
+In the double sum there are $n$ zero differences and $n-j$ of each difference $j,-j$. If that polynomial is $F_n$, multiplication by $b^2+\gamma_o^2=(\gamma_o^2+1/4)+\delta$ gives
+$d_n/p_o=(F_n+2\delta d_n)/(2A)$, proving (3) with the coefficients (2). In particular
+
+$$
+0\leq d_n(o)\leq p_o\frac{a_0+S_n}{2A}.
+\tag{4}
+$$
+
+Normalization alone now proves convergence of this real Li sum. Summing (3) with the original weights is justified by boundedness and gives
+
+$$
+\lambda_n=\frac{a_0+\sum_{I_n}a_j\mathbb E_p C_j(O)}{2A},
+\qquad
+\left|\lambda_n-\frac{a_0}{2A}\right|\leq\frac{S_n}{2A}.
+\tag{5}
+$$
+
+There is no unknown $\lambda_n$ in any preparation or coefficient.
+
+Write $g=g_t$ for the original native detector advantage:
+
+$$
+g_t=
+\begin{cases}
+\tfrac14\sqrt{1-2^{1-t}},&t\text{ odd},\\
+\tfrac18(1+\sqrt{1-2^{2-t}}),&t\text{ even}.
+\end{cases}
+\qquad 0<g<\tfrac14,\quad g_2=\tfrac18.
+\tag{6}
+$$
+
+One retained sign selects a single tangent $e_2$ or $e_3$ for the whole batch. All $t$ native probes share that tangent and one independent uniform eight-octant rotor; the two routes have equal prior probabilities. Labels and the fixed detector are those of the [finite Fejer estimator](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fejer-estimator), with fair ties on its kernel. The detector receives none of the occurrence, harmonic label, phase copies, sign, local counts, selection record or true route. After the detector guesses, the retained true route is compared with that guess to give $U\in\{0,1\}$; the retained harmonic label is then used for scoring. Every run is kept.
+
+For completeness, the native affine relation follows from the actual detector, not a replacement Bernoulli model. Let $P_a$ project onto the two axial $t$-spin states, $\sigma_0=(P_y+P_z)/4$, $\sigma_1=(P_x+P_y)/4$, $D_t=\sigma_0-\sigma_1$, and $Q_t=\operatorname{sgn}D_t$, zero on its kernel. The detector effect for guessing route zero is $M=(I+Q_t)/2$. The overlap matrix between the $z$- and $x$-axis bases is, up to phases,
+
+$$
+2^{-t/2}\begin{pmatrix}1&1\\1&(-1)^t\end{pmatrix}.
+$$
+
+Its singular values are $2^{(1-t)/2},2^{(1-t)/2}$ for odd $t$ and $2^{1-t/2},0$ for even $t$. On each principal-angle plane the projector difference has eigenvalues $\pm\sqrt{1-s^2}$; hence $\|D_t\|_1=4g_t$, giving (6). A tangent sign of mean $s$ produces route states $\tau_0=(\sigma_0+\sigma_1)/2+sD_t/2$ and $\tau_1=(\sigma_0+\sigma_1)/2-sD_t/2$. Consequently its scored correctness is
+
+$$
+q(s)=\tfrac12[\operatorname{Tr}(M\tau_0)+
+\operatorname{Tr}((I-M)\tau_1)]
+=\tfrac12+\tfrac{s}{2}\operatorname{Tr}(MD_t)
+=\tfrac12+gs.
+\tag{7}
+$$
+
+The averaging includes the shared rotor and the equal route prior. The route is available to the scorer after guessing, not to the detector. Discarding it before forming $U$ would remove the information needed for (7).
+
+Fix a known nominal table $0<v_j\leq1$ on $I_n$, unchanged throughout the horizon, and put
+
+$$
+\begin{aligned}
+T_v&=\sum_{I_n}\frac{|a_j|}{v_j},\quad w_j=\frac{|a_j|}{v_jT_v},\quad
+c=\frac{ga_0}{2A},\quad R=R_v=\frac{T_v}{4A},\\
+X_k&=c+\frac{T_v\operatorname{sgn}(a_{J_k})}{2A}(U_k-\tfrac12).
+\end{aligned}
+\tag{8}
+$$
+
+Thus $X_k\in\{c-R,c+R\}$ and $(X_k-c)^2=R^2$ on every run, including faulty runs with a binary $U_k$. The score is a signed numerical payoff, not a probability.
+
+## Calibration at actual histories
+
+<a id="conditional-li-calibration"></a>
+
+Let $K\geq1$ be a deterministic finite integer. Use a nested classical filtration $\mathcal F_0\subseteq\cdots\subseteq\mathcal F_K$ containing the complete retained past transcript and the calibration policy's apparatus configuration already chosen for the next batch. The prebatch history excludes that batch's fresh occurrence, harmonic lottery and in-batch randomness. Private policy randomness may be revealed before the next batch and included there. Each $X_k$ is $\mathcal F_k$-measurable. A mathematical history register gives the detector no new access. Unobserved quantum memory is described by its actual conditional state; it is not assigned fictitious simultaneous classical values.
+
+The following contracts hold for every $1\leq k\leq K$, for almost every reached $\mathcal F_{k-1}$-history $h$, and every original $o$ and active $j$:
+
+1. **Original conditional law and records.**
+   $\Pr(O_k=o,J_k=j\mid h)=p_ow_j$.
+   The same occurrence is persistent throughout that batch, all signs and multiplicities retain their original labels, and all runs retain a postguess score. The fixed detector and the [unchanged experiment](#conditional-li-score) are preserved. The original shared-rotor, equal-prior route and fair-tie kernels are fresh conditional kernels at this history when they are used to establish (7). Any additional deviation in correctness must instead be explicitly included in the $\xi$ certificate below.
+
+2. **Actual scalar calibration.** Define the actual correctness $q_{k,j}(o,h)=\Pr(U_k=1\mid h,o,j)$ and $y_{k,j}=(q_{k,j}-1/2)/(gv_j)$. Predictable nonnegative functions $e_{k,j}(o,h)$ satisfy $|y_{k,j}-C_j(o)|\leq e_{k,j}$. The functions and the fixed score are finite or integrable as used below.
+
+This direct scalar contract is sufficient for the statistical theorem. Its proof must concern the actual posterior apparatus at the specified history; correct calibration averaged over histories is a different promise. Admissible preparation and policy inputs are the known parameters, occurrence records, calibration/precision certificates and past data; they do not include an unknown Li answer supplied as a constant or encoded into an initial state. For a policy-uniform claim these hypotheses and the declared budgets must hold for every policy in the stated admissible class, not just one chosen history.
+
+**From operational certificates to the scalar contract.** Use the [finite mixed-radius effect and its complete count/Fourier proof](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-mixed-radius-effect). For rational $0<r_*<1$, $0<\epsilon_j<1$, it uses
+
+$$
+k_j=\left\lceil\frac{4j^2}{r_*^2\epsilon_j}\right\rceil,\quad N_j=2k_j,\quad
+Q_j=\min\{2^q:2^q>N_j+j\}.
+$$
+
+At a uniform setting $\alpha=2\pi\ell/Q_j$, two groups of $k_j$ copies are measured along $X_\alpha,Y_\alpha$. Their plus counts $a,b$ give $W=(2a-k_j+i(2b-k_j))/k_j$, $u(W)=W/|W|$, $u(0)=1$, and plus output probability $(1+\operatorname{Re}[e^{ij\alpha}u(W)^j])/2$.
+
+The cited proof is interpreted conditionally on the selected setting. On $\rho(r,\phi)^{\otimes N_j}$, with $\rho(r,\phi)=(I+r\cos\phi X+r\sin\phi Y)/2$, the count center is $re^{i(\phi-\alpha)}$ and its centered second moment is $(2-r^2)/k_j$. At $r=1,\phi=0,\alpha=\pi$, the center is $-1$, giving $1/k_j$; centering at $+1$ would give $4+1/k_j$. Count polynomials have degree at most $N_j$, reflection makes their Fourier coefficients real, and $|j-d|\le N_j+j<Q_j$ excludes aliases. The finite average therefore retains exactly $h_j(r)\cos(j\phi)$. The unit-power difference bound and this conditional count moment give
+
+$$
+0\le1-h_j(r)\le\frac{2j^2(2-r^2)}{k_jr^2}\le\epsilon_j
+\quad(r\ge r_*).
+$$
+
+The effect is a fixed contraction on the full copy space; the harmonic statement concerns the stated product input, without asserting a covariant action on arbitrary nonproduct inputs.
+
+At history $h$, suppose the intended input for $o,j$ is
+$\rho(r_{k,o,h},\phi_{k,o,h})^{\otimes N_j}$, with
+$r_{k,o,h}\geq r_*$ and circular phase error at most
+$\delta_{\phi,k}(o,h)$. The [finite producer](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-radius-argument-certificate) supplies the stricter $r>r_*$. Let the actual conditional copy state be $\widehat\rho_{k,o,j,h}$, with trace distance at most $\Gamma_{k,j}(o,h)$ from that intended product, where $D=\|\cdot\|_1/2$. After the nominal attenuation (keep the mixed-effect sign with probability $v_j$, otherwise return a fair sign), let the actual sign mean be $s_{k,j}$. Require
+
+$$
+\left|s_{k,j}-v_j\operatorname{Tr}(B_j^{\rm mix}\widehat\rho_{k,o,j,h})\right|
+\leq\nu_{k,j},\qquad
+\left|q_{k,j}-(\tfrac12+gs_{k,j})\right|\leq\xi_{k,j}.
+$$
+
+These are conditional mean promises, including any actual interaction with reused readout systems. A reduced copy-state certificate alone does not certify a memory-dependent measurement; the $\nu$ bound must cover its actual action.
+
+Trace duality gives an effect-mean error at most $2\Gamma$. Integrating the derivative of cosine along a shortest circular lift gives
+$|\cos(j\phi)-C_j(o)|\leq j\delta_\phi$, also across the seam. Division by the known $gv_j$ therefore proves the scalar contract with
+
+$$
+\begin{aligned}
+e_{k,j}&=\epsilon_j+j\delta_{\phi,k}+2\Gamma_{k,j}
++\frac{\nu_{k,j}}{v_j}+\frac{\xi_{k,j}}{gv_j},\\
+\mathfrak b_k(h)&=\frac1{2A}\sum_{I_n}|a_j|\sum_op_oe_{k,j}(o,h).
+\end{aligned}
+\tag{9}
+$$
+
+One can cap individual bounds using the bounded actual $y$, but no such improvement is needed. The compensation uses the known nominal $v_j$, never an unknown radius or $h_j(r)$. For the direct scalar version, use the same definition of $\mathfrak b_k$ with its certified $e_{k,j}$. The hypotheses, including the conditional sampler, remain added **MODEL** conditions until established for an apparatus.
+
+## Conditional means, drift and finite risk
+
+<a id="conditional-li-risk"></a>
+
+Let $\mu_{k,o}(h)=\mathbb E[X_k\mid h,O_k=o]$ and
+$\mu_k=\mathbb E[X_k\mid\mathcal F_{k-1}]$.
+The conditional $J$-law and $T_vw_jv_j=|a_j|$ give, exactly,
+
+$$
+\begin{aligned}
+\mu_{k,o}(h)&=\frac g{2A}\left(a_0+\sum_{I_n}a_jy_{k,j}(o,h)\right),\\
+\mu_k&=\sum_op_o\mu_{k,o}(h),\qquad
+\left|\frac{\mu_k}{g}-\lambda_n\right|\le\mathfrak b_k.
+\end{aligned}
+\tag{10}
+$$
+
+For the last inequality subtract (5) and sum the [actual scalar calibration bounds](#conditional-li-calibration). This calculation uses the actual $q$, not an intended sign mean in place of an actual one.
+
+For every finite original-occurrence set $F$, with $m_F=\sum_Fp_o$,
+
+$$
+\mathbb E[X_k\mathbf1_{\{O_k\in F\}}\mid h]
+=\frac g{2A}\left(a_0m_F+
+\sum_{I_n}a_j\sum_{o\in F}p_oy_{k,j}(o,h)\right).
+\tag{11}
+$$
+
+In particular the constant is $a_0m_F$. Since $c>0$, $|X_k|\leq B_{\rm score}:=c+R$. The omitted absolute first moment and second moment are bounded conditionally by $B_{\rm score}(1-m_F)$ and $B_{\rm score}^2(1-m_F)$. Along any finite exhaustion, normalization gives $m_F\to1$. Equation (4) bounds the omitted Li sum by $(a_0+S_n)(1-m_F)/(2A)$. These facts justify every full-law sum in (10), uniformly in $h$; finite sets are proof devices, not operational filters or renormalized samplers.
+
+The literal endpoint identity gives actual conditional moments
+
+$$
+\begin{aligned}
+\mathbb E[X_k^2\mid\mathcal F_{k-1}]&=R^2+2c\mu_k-c^2,\\
+V_k:=\operatorname{Var}(X_k\mid\mathcal F_{k-1})
+&=R^2-(\mu_k-c)^2\leq R^2.
+\end{aligned}
+\tag{12}
+$$
+
+Conditioning further on $O_k=o$ gives the same formulas with $\mu_{k,o}$. The unconditional single-batch formulas use $\mathbb E X_k$. The upper variance bound is an equality exactly when its corresponding actual mean is $c$. Under an ideal native channel both endpoints have positive probability, since $q\in[1/2-g,1/2+g]\subset(0,1)$. With additional faults, $\xi_{k,j}<1/2-g$ suffices for this positivity. Endpoint membership and (12) survive even if an endpoint disappears.
+
+Set
+
+$$
+\begin{aligned}
+\widehat\lambda_K&=\frac1{gK}\sum_{k=1}^KX_k,\quad d_k=\mu_k-g\lambda_n,\quad D_k=X_k-\mu_k,\\
+H_K&=\sum_kd_k,\quad M_K=\sum_kD_k,\quad
+\overline{\mathfrak b}_K=\frac1K\sum_k\mathfrak b_k.
+\end{aligned}
+\tag{13}
+$$
+
+All variables used in second moments are bounded except possibly the loose certificate, for which the following $L^2$ bound is asserted when its right side is finite. We have
+
+$$
+\begin{aligned}
+\widehat\lambda_K-\lambda_n&=\frac{H_K+M_K}{gK},\qquad |H_K|\le gK\overline{\mathfrak b}_K,\\
+\mathbb EM_K^2&=\mathcal V_K:=\sum_k\mathbb EV_k\le KR^2.
+\end{aligned}
+\tag{14}
+$$
+
+To prove the last equality, for $i<j$ use $D_i\in\mathcal F_{j-1}$ and $\mathbb E[D_j\mid\mathcal F_{j-1}]=0$, obtaining $\mathbb E D_iD_j=0$. The exact MSE expansion is
+
+$$
+\mathbb E(\widehat\lambda_K-\lambda_n)^2
+=\frac{\mathbb E H_K^2+\mathcal V_K+
+2\sum_{i<j}\mathbb E[D_i d_j]}{g^2K^2}.
+\tag{15}
+$$
+
+Indeed in $\mathbb E[M_KH_K]$, terms $\mathbb E[D_i d_j]$ vanish for $j\leq i$, because $d_j$ is $\mathcal F_{i-1}$-measurable. The remaining terms need not vanish: a later predictable calibration may depend on an earlier score.
+
+Applying the $L^2$ triangle inequality to (14) proves
+
+$$
+\sqrt{\mathbb E(\widehat\lambda_K-\lambda_n)^2}
+\leq \left\|\frac{H_K}{gK}\right\|_2+
+\frac{\sqrt{\mathcal V_K}}{gK}
+\leq\|\overline{\mathfrak b}_K\|_2+\frac{R}{g\sqrt K}.
+\tag{16}
+$$
+
+Thus for a certified deterministic horizon budget
+$\overline{\mathfrak b}_K\leq\mathfrak b_*$ almost surely,
+RMS is at most $\mathfrak b_*+R/(g\sqrt K)$. For any
+$\beta>\mathfrak b_*$, the finite sufficient count is
+
+$$
+K\geq\max\left(1,\left\lceil
+\frac{R^2}{g^2(\beta-\mathfrak b_*)^2}\right\rceil\right).
+\tag{17}
+$$
+
+The budget must hold for the chosen $K$; if it depends on $K$, (17) is a joint requirement, not a claim that increasing $K$ always improves the apparatus.
+
+For every $u>0$ there is also the fixed-horizon tail bound
+
+$$
+\Pr\!\left\{|\widehat\lambda_K-\lambda_n|
+>\overline{\mathfrak b}_K+u\right\}
+\leq2\exp\!\left(-\frac{g^2Ku^2}{2R^2}\right).
+\tag{18}
+$$
+
+Here the predictable budget may be random. To prove the constants, condition on the past and let
+$\ell(s)=\log\mathbb E[e^{sD_k}\mid\mathcal F_{k-1}]$.
+The centered law is supported on an interval of length $2R$. It is bounded, so differentiation is justified; $\ell(0)=\ell'(0)=0$, and $\ell''(s)$ is the variance of its exponential tilt. A law on endpoints separated by $2R$ has variance $4R^2p(1-p)\leq R^2$, also after tilting. Integrating twice, for either sign of $s$, yields $\ell(s)\leq s^2R^2/2$. Iterated conditioning therefore gives
+$\mathbb E e^{sM_K}\leq e^{Ks^2R^2/2}$.
+Markov's inequality, optimized at $s=z/(KR^2)$, bounds each tail at $z>0$ by $e^{-z^2/(2KR^2)}$. Apply it to $M_K,-M_K$ and use
+$\{|\widehat\lambda_K-\lambda_n|>\overline{\mathfrak b}_K+u\}
+\subseteq\{|M_K|>gKu\}$, which follows pointwise from (14).
+This proves (18).
+
+For $0<\alpha<1$, a deterministic budget gives error radius
+
+$$
+\mathfrak b_*+\frac Rg\sqrt{\frac{2\log(2/\alpha)}K}
+\quad\text{with probability at least }1-\alpha.
+$$
+
+In particular error at most $\beta>\mathfrak b_*$ follows from
+
+$$
+K\geq\max\left(1,\left\lceil
+\frac{2R^2\log(2/\alpha)}
+{g^2(\beta-\mathfrak b_*)^2}\right\rceil\right).
+\tag{19}
+$$
+
+This proof asserts neither a stopping-time guarantee nor simultaneous validity over every $K$.
+
+### Recovery at the original iid strength
+
+<a id="conditional-li-iid"></a>
+
+If complete batches are iid, their scores $X_1,\ldots,X_K$ are iid. Put $\mu=\mathbb EX_1$ and let $\mathfrak b$ bound $|\mu/g-\lambda_n|$. This is an unconditional mean and bias bound; for example, the tower property in (10) gives this bound whenever $\mathbb E\mathfrak b_k\leq\mathfrak b$. Taking the unconditional expectation of the endpoint identity gives $\operatorname{Var}(X_1)=R^2-(\mu-c)^2$. Independence gives $\operatorname{Var}(\sum_kX_k)=K\operatorname{Var}(X_1)$, while the estimator has mean $\mu/g$. The elementary bias-variance identity therefore proves directly that
+
+$$
+\mathbb E(\widehat\lambda_K-\lambda_n)^2
+=\left(\frac\mu g-\lambda_n\right)^2+
+\frac{R^2-(\mu-c)^2}{g^2K}
+\leq\mathfrak b^2+\frac{R^2}{g^2K}.
+\tag{20}
+$$
+
+This argument holds for every permitted prebatch filtration: it does not identify $\mu_k=\mathbb E[X_k\mid\mathcal F_{k-1}]$ with $\mu$. Revealing an independent random configuration before each batch can make $\mu_k$ and $H_K$ random even when complete batches are iid. Equation (15) remains valid for that filtration, but deterministic drift is not needed to prove (20). For $v_j=1$, (20) recovers the [existing iid guarantee](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fixed-radius-score), with $R=S_n/(4A)$, including its sharper sufficient count
+$K\geq\max(1,\lceil R^2/[g^2(\beta^2-\mathfrak b^2)]\rceil)$ for $\beta>\mathfrak b$. It has not been replaced by (17).
+
+The concrete original iid choice also remains valid. Choose the source's positive rational common $\epsilon,\delta_\phi$ between one half and the whole of
+$\min(1/2,A\beta/(2S_n))$ and
+$\min(1/2,A\beta/(2L_n))$, respectively. The upper bounds give ideal bias at most $\beta/2$; the lower choices preserve the published sufficient cost scaling. With
+$\zeta=\min(1,A\beta/(8S_n))$ and uniform
+$\Gamma_j,\nu_j,\xi_j/g\leq\zeta$, the additional bias is at most
+$(S_n/(2A))4\zeta\leq\beta/4$. Hence
+
+$$
+K\geq\max\left(1,\left\lceil
+\frac{S_n^2}{4A^2g^2\beta^2}\right\rceil\right)
+\quad\Longrightarrow\quad
+\mathbb E(\widehat\lambda_K-\lambda_n)^2\leq13\beta^2/16.
+\tag{21}
+$$
+
+This uses iid complete batches as originally stated. Its $\xi_j\leq g\zeta\leq g<1/2-g$ also preserves both endpoint probabilities. Under a general conditional budget $3\beta/4$, the safe sufficient RMS choice from (17) is $K\geq16R^2/(g^2\beta^2)$, not (21).
+
+More generally deterministic total signed drift, or separately proved $\mathbb E[M_KH_K]=0$, restores the additive formula. If $H_K$ is merely random and orthogonal, its contribution is $\mathbb E H_K^2$, not the square of $\mathbb E H_K$. Conditional unbiasedness $d_k=0$ gives MSE $\mathcal V_K/(g^2K^2)\leq R^2/(g^2K)$ without independence. Predictability alone supplies neither of these extra cancellations.
+
+## Whole-horizon joint return and risk transfer
+
+<a id="conditional-li-process"></a>
+
+Specify an ideal finite-horizon process $Q$, including its conditional original $p_ow_j$ sampler, its policy, phase preparations, all readout and attenuation randomness, shared within-batch rotors, route priors, fixed detector, ties, retained truth and postguess scoring. It may be adaptive or iid; say which before transferring a bound. Let $P_{\rm act}$ be the actual process using that same policy on its own history.
+
+Extend the [producer joint-return contract](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary) to the entire $K$-batch process. Let $R_{\rm mem}$ contain **all** reused apparatus memory, references, random-source state and baths which can feed back. Systems deliberately retained by the ideal protocol, including its adaptive controller and any relevant spectators, are explicit ideal input/output registers. The ideal state of the extra memory is a fixed $\eta$; write
+$\mathcal I_\eta(\sigma)=\sigma\otimes\eta$.
+Initially the actual total state is within trace distance $e_0$ of $\mathcal I_\eta(\sigma_0^Q)$.
+
+Index the entire $K$-batch circuit by a deterministic finite cap $L_{\rm proc}$ of primitive slots. Variable bounded words may be padded by identities. On each ideal-reached classical history $h$ before slot $a$, require the insertion/return comparison
+
+$$
+\frac12\left\|
+\widehat{\mathcal G}_{a,h}\circ\mathcal I_\eta
+-\mathcal I_\eta\circ\mathcal G_{a,h}
+\right\|_\diamond\leq e_a(h).
+\tag{22}
+$$
+
+All actual and ideal maps are completely positive and trace preserving, and are defined at every permitted control history. The actual channel includes the corresponding memory action; the ideal channel includes required preparation, replacement and retained outputs. The comparison domain includes arbitrary retained spectators and the full history register. Full diamond-domain control suffices. A restricted version suffices when a proved invariant domain contains all relevant reached inputs, their controls and spectator correlations, and (22) holds there; absence of such an invariant cannot be replaced by marginal testing. Omitted environments may be traced only when they will never feed back.
+
+Every actual sampling, readout, rotor, route, tie and scoring operation belongs to this complete-process comparison. A separately supplied exact operation may be assigned zero error only when (22) with $e_a=0$ is established on its full retained-system/memory/spectator domain. For example, truly fresh external randomness independent of all those systems realizes the ideal randomization tensored with the identity on unused memory. Equality of classical conditional output probabilities alone does not establish this joint statement: an operation may still correlate its output with hidden memory. A producer-only certificate does not compare those other mechanisms. For this channel statement take finite or countable classical record alphabets, as supplied by the original occurrence labels, finite readout outcomes and finite rational/integer certificates. Histories may therefore be countably infinite in range even at a finite horizon; sums below are full-law sums, not cutoff computations. Finite caps count logical operations and do not assert finite uniform time to acquire unbounded-height records.
+
+The retained-output domain must match the certificate. A comparison for a reduced producer channel does not by itself compare an instrument which also releases flag histories or other records. Include any such retained records in the compared channels, or separately certify the full joint record/output instrument on that domain. Correct record marginals do not suffice.
+
+**Hybrid proof.** Trace distance contracts under a completely positive trace-preserving map: its variational formula is a supremum over effects $0\leq E\leq I$, and the adjoint unital positive map sends effects to effects. This also proves measurement/data processing and applies with all retained spectators. Let $\widehat\sigma_a$ be the actual joint state and $\sigma_a^Q$ the ideal retained state. Apply the same actual controlled channel to $\widehat\sigma_{a-1}$ and $\mathcal I_\eta(\sigma_{a-1}^Q)$; contraction bounds their distance by the preceding distance. On the second input, the spectator-inclusive half-diamond bound (22) bounds its difference from $\mathcal I_\eta(\sigma_a^Q)$. The classical history blocks are orthogonal. The trace norm of a block diagonal operator is the sum of its block trace norms, so this second error is at most $\sum_h Q(h)e_a(h)$. Thus induction gives
+
+$$
+D(\widehat\sigma_{L_{\rm proc}},
+\mathcal I_\eta(\sigma_{L_{\rm proc}}^Q))
+\leq e_0+\sum_{a=1}^{L_{\rm proc}}\mathbb E_Q[e_a(H_{a-1})].
+\tag{23}
+$$
+
+This argument never assumes the actual memory is product after an imperfect use, or that stepwise errors are independent. It also covers history-dependent controls, since controlled policies are channels on the retained history. Restricting to the complete classical transcript and using measurement/data processing gives
+
+$$
+\operatorname{TV}(P_{\rm act},Q)\leq
+\Delta:=\min\left(1,e_0+\sum_a\mathbb E_Q e_a(H_{a-1})\right).
+\tag{24}
+$$
+
+This transcript includes $O,J$, all retained preparation/readout/control records, rotor and route records, guesses, ties when used, $U$ and scores. Retention for analysis does not disclose hidden records to the detector. A uniform deterministic bound on the summed errors also bounds $\Delta$, with no expectation estimate required.
+
+For reference, total variation bounds the change of the expectation of any measurable $0\leq f\leq C$ by $C\Delta$: use
+$\mathbb E f=\int_0^C\Pr(f>s)\,ds$.
+By (5) and (8), on every possible score transcript
+
+$$
+|\widehat\lambda_K-\lambda_n|
+\leq L_{\rm loss}:=\frac Rg+\frac{S_n}{2A}.
+\tag{25}
+$$
+
+Consequently
+
+$$
+\mathbb E_{P_{\rm act}}(\widehat\lambda_K-\lambda_n)^2
+\leq\mathbb E_Q(\widehat\lambda_K-\lambda_n)^2+
+\Delta L_{\rm loss}^2,
+\tag{26}
+$$
+
+and every failure probability increases by at most $\Delta$. If $Q$ is the published iid calibrated process with actual mean $\mu_Q$ and bias bound $\mathfrak b_0$, (20) gives
+
+$$
+\mathbb E_{P_{\rm act}}(\widehat\lambda_K-\lambda_n)^2
+\leq\mathfrak b_0^2+
+\frac{R^2-(\mu_Q-c)^2}{g^2K}
++\Delta L_{\rm loss}^2.
+\tag{27}
+$$
+
+For $\Delta<\alpha<1$, confidence at least $1-\alpha$ follows with radius
+
+$$
+\mathfrak b_0+\frac Rg
+\sqrt{\frac{2\log(2/(\alpha-\Delta))}{K}}.
+\tag{28}
+$$
+
+Thus a sufficient count for error $\beta>\mathfrak b_0$ has numerator
+$2R^2\log(2/(\alpha-\Delta))$ and denominator
+$g^2(\beta-\mathfrak b_0)^2$. For MSE $\beta^2$, the coarser (27) suffices when
+$\beta^2>\mathfrak b_0^2+\Delta L_{\rm loss}^2$ and
+$K\geq\max(1,\lceil R^2/[g^2(\beta^2-\mathfrak b_0^2-\Delta L_{\rm loss}^2)]\rceil)$.
+The $\Delta$ certificate is for that same horizon; fixed per-use error can grow with $K$. If $Q$ is adaptive and satisfies the [actual-history contract](#conditional-li-calibration), use its (16) and (18) instead of iid (20). An arbitrary uncalibrated comparator supplies no such risk bound. Intrinsic finite phase/readout errors in $Q$ are in its bias; actual-to-$Q$ deviations are in $\Delta$.
+
+Global closeness is not a uniform conditional theorem. For a history event $H$ of positive probability under both laws, division and the triangle inequality only give
+
+$$
+\operatorname{TV}(P_{\rm act}(\text{future}\mid H),
+Q(\text{future}\mid H))
+\leq\min(1,2\Delta/P_{\rm act}(H)).
+\tag{29}
+$$
+
+For an event $E$, bound the numerator difference on $E\cap H$ by $\Delta$, and the difference of the two normalizing probabilities by $\Delta$; this proves (29). For example, let both laws give $H$ probability $\varepsilon$, let $Q$'s future bit be zero, and let the actual bit be one exactly on $H$. Joint TV is $\varepsilon$, but conditional TV on $H$ is one. This is a probability illustration of the conditioning limitation, not a new native witness. When $\Delta=0$, the common transcript laws and their conditional kernels agree almost surely. For $\Delta>0$, use the unconditional transfer (26)–(28), or separately establish the [actual-history calibration](#conditional-li-calibration).
+
+## Persistent references and fresh native configurations
+
+<a id="conditional-li-memory-witness"></a>
+
+The assertion refuted is: **“Correct complete single-batch native marginals, genuine within-batch product phase inputs, fresh original-law occurrence draws, and an unchanged reference marginal suffice for the iid MSE bound.”** Complete single-batch marginal here means the reduced experiment, including every retained record, after tracing the reusable reference. The joint relation to that reference is precisely the missing premise.
+
+Take $n=2,b=1/2,t=2$. Then $a_0=a_1=2,a_2=0$, $J=1$ deterministically, $g=1/8$. Use the allowed nominal visibility $v_1=1/2$, so $T_v=4,c=g/A,R=1/A$.
+Choose the source's finite mixed construction with $r_*=1/2$ and
+$\epsilon_1=\delta_\phi=1/20$. It has $k_1=320$, $N_1=640$, $Q_1=1024$.
+The producer is exactly the [finite fixed-floor model](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-radius-argument-certificate), with
+
+$$
+\begin{aligned}
+B_\phi&=1280,\quad M_\phi=\left\lceil\frac{(4(22/7)^2/3)B_\phi}{1/2}\right\rceil=33716,\\
+P(o)&=m(o)M_\phi<Q_\phi=B_\phi M_\phi=43156480.
+\end{aligned}
+$$
+
+It supplies fresh genuine product copies at every new batch and occurrence. Let the mixed-reading sign $Z_k$ have mean
+$f(o)=h_1(r_o)\cos\phi_o$. Its finite bound is
+$|f(o)-C_1(o)|\leq e:=1/10$, $|f|\leq1$.
+There are no source or native implementation residuals in this mathematical model.
+
+Initially draw one fair reference bit $B\in\{-1,+1\}$ and keep it unchanged. Draw $O_k$ independently from the **full** original $p$ for each batch, independently also of $B$. All phase preparations, local setting/output coins, keep coins, native rotors, route choices and detector ties are otherwise fresh. On the nominal attenuation keep branch, probability $1/2$, use $Z_k$. On its replacement branch output $B$.
+
+For each individual batch the replacement sign is fair and independent of that batch's copy/readout/keep records. Hence the whole reduced single-batch experiment, including all its retained records and its product inputs, is exactly the nominal finite-radius experiment. The reference marginal stays fair and unchanged. The hidden $B$, like the returned sign, is never disclosed to the detector. The only failed nominal promise is freshness/decoupling of the replacement sign across uses. No occurrence is discarded, merged, reweighted or redrawn within a batch, and no preparation uses $\lambda_2$.
+
+Let $\bar f=\mathbb E_p f(O)$ and $\mu=g(1+\bar f)/A$. Conditional on $B$, complete batches are iid, and (7)–(8) give
+
+$$
+\mathbb E[X_k\mid B]=\mu+\frac gA B,\qquad
+\operatorname{Cov}(X_i,X_j)=\frac{g^2}{A^2}\quad(i\ne j).
+\tag{30}
+$$
+
+The covariance follows either from conditional independence or by multiplying these conditional means and subtracting $\mu^2$. Writing
+$\sigma_B^2=\operatorname{Var}(X_1\mid B)$, total variance and the conditional iid mean give the exact formulas
+
+$$
+\begin{aligned}
+\operatorname{Var}(\widehat\lambda_K)
+&=\frac1{A^2}+\frac{\mathbb E\sigma_B^2}{g^2K},\\
+\mathbb E(\widehat\lambda_K-\lambda_2)^2
+&=\left(\frac\mu g-\lambda_2\right)^2+
+\frac1{A^2}+\frac{\mathbb E\sigma_B^2}{g^2K}.
+\end{aligned}
+\tag{31}
+$$
+
+These hold for every finite $K\geq1$; $\sigma_B^2\geq0$. Thus the variance floor is at least $1/A^2$, and its limit is exactly $1/A^2$. Each marginal bias is at most $\mathfrak b_0=e/A=1/(10A)$. At the finite count $K=256=4/g^2$, the unsupported marginal-only iid upper bound would be
+
+$$
+\mathfrak b_0^2+\frac{R^2}{g^2K}
+=\frac{13}{50A^2}<\frac1{A^2}
+\leq\mathbb E(\widehat\lambda_K-\lambda_2)^2.
+\tag{32}
+$$
+
+This is a strict finite falsifier as well as a variance-floor construction. It does not contradict (20), whose independent-complete-batch premise fails.
+
+Joint return also fails visibly before the native stage. If $S_k$ is the returned tangent sign, $\mathbb E[B S_k]=1/2$, since the keep sign is independent of fair $B$ and on replacement $S_k=B$. The product of the same sign marginal and the unchanged fair reference has $\mathbb E[B S_k]=0$. Testing the norm-one classical observable $B S_k$ gives joint trace distance at least $1/4$ from that product. If $B$ is included in the analysis history, nominal conditional attenuation is already false initially; if it is unobserved, past outputs update its posterior. Either description locates the missing conditional certificate. This is a stochastic reference model using the published attenuation interface and native route instrument, not a supplied hardware port.
+
+For comparison, replace this single reused bit by independent fair bits $B_k$, drawing each before its batch and revealing it only to the calibration policy. All other complete-batch randomness, including each full-law $O_k$, remains independent across batches and of these bits. The complete batch records, including their own $B_k$, are now iid. Choose the permitted filtration with $\mathcal F_{k-1}$ containing all preceding batch records and the already chosen $B_k$, and with $\mathcal F_k$ additionally containing batch $k$'s records and the independent next configuration $B_{k+1}$ when $k<K$. This is nested and excludes batch $k$'s fresh occurrence and in-batch randomness. The native calculation of (30) now yields
+
+$$
+\mu_k=\mu+\frac gA B_k,\qquad
+H_K=K(\mu-g\lambda_2)+\frac gA\sum_{k=1}^KB_k,\qquad
+\operatorname{Var}(H_K)=\frac{Kg^2}{A^2}>0.
+$$
+
+The actual conditional attenuation error is $\nu_k=1/2$, with $\Gamma=\xi=0$, so (9) supplies the finite uniform conditional bias budget $(1/10+(1/2)/(1/2))/A=11/(10A)$. Thus this filtration is admissible under the [actual-history contract](#conditional-li-calibration). Nevertheless its unconditional single-batch marginal bias is at most $1/(10A)$, and independence gives exactly (20), with $\operatorname{Var}(X_1)=R^2-(\mu-c)^2$. The persistent-reference floor (31) does not apply to these fresh bits. This comparison uses one fresh fair configuration bit per batch, retained in its policy record, in addition to the unchanged keep coins. It verifies iid recovery without a deterministic-predictable-drift premise and leaves the original iid theorem unchanged.
+
+## An adaptive counterexample under its actual conditional budget
+
+<a id="conditional-li-adaptive-witness"></a>
+
+The previous example concerns marginal promises. There is also a finite native obstruction even when an explicit **conditional error budget** is supplied: predictability does not preserve the iid form.
+
+Use exactly the finite $n=2,b=1/2,t=2,v_1=1/2$ product preparation above. Let
+
+$$
+Y_k=\frac{X_k-c}{R}=2U_k-1,\quad
+x=g\mathbb E_p f,\quad
+\vartheta=\frac{g\lambda_2-c}{R}=g\mathbb E_p C_1,\quad z=x-\vartheta.
+$$
+
+The arithmetic equality for $\vartheta$ is (5), used in analysis only.
+We know $|x|\leq1/8$, $|z|\leq1/80$.
+
+Batch one uses the nominal fresh fair replacement sign. After its route truth and score have been retained, batch two draws a fresh independent keep coin with the same keep probability, but on the replacement branch returns a sign of mean $(4/5)Y_1$. Its plus probability is $9/10$ or $1/10$, chosen using the known prior score sign. All original occurrence draws and other within-batch randomness are fresh, and the detector, labels, route priors, common tangent/rotor and postguess scoring are unchanged.
+
+Conditionally on the full past and $O_2=o$, the actual tangent-sign mean is
+$s_2=f(o)/2+(2/5)Y_1$. The actual attenuation error is exactly
+$\nu_2=2/5$, while $\nu_1=0$, $\Gamma=\xi=0$.
+Consequently (9) certifies a uniform conditional Li-bias bound for both batches of
+
+$$
+\mathfrak b=\frac{\epsilon_1+\delta_\phi+\nu_2/v_1}{A}
+=\frac9{10A}=\frac9{10}R.
+\tag{33}
+$$
+
+This is a deliberately generous bound for batch one; no uncharged sign bias is used. Formula (7) gives
+
+$$
+\mathbb E Y_1=x,\quad
+\mathbb E[Y_2\mid\mathcal F_1]=x+\tfrac1{10}Y_1,\quad
+\mathbb E Y_1Y_2=x^2+\tfrac1{10},\quad
+\mathbb E Y_2=\tfrac{11}{10}x.
+$$
+
+Since $(g/R)(\widehat\lambda_2-\lambda_2)=(Y_1+Y_2)/2-\vartheta$, expanding its square yields
+
+$$
+\frac{g^2}{R^2}\mathbb E(\widehat\lambda_2-\lambda_2)^2
+=\frac{11}{20}-\frac35x^2+\frac1{10}xz+z^2
+\geq\frac{3459}{6400}.
+\tag{34}
+$$
+
+The inequality uses only
+$(3/5)x^2\leq3/320=60/6400$,
+$|xz|/10\leq1/6400$, $z^2\geq0$, and
+$11/20=3520/6400$.
+In contrast, the iid-style upper bound under that same actual uniform budget, in the same units, is
+
+$$
+\frac{g^2}{R^2}
+\left(\mathfrak b^2+\frac{R^2}{2g^2}\right)
+=\frac{81}{6400}+\frac12=\frac{3281}{6400}
+<\frac{3459}{6400}.
+\tag{35}
+$$
+
+The strict gap is at least $89/3200$. There is no hypothetical arbitrary endpoint coin here: the tangent sign goes through the actual native detector (7). Feedback uses a completed past score, no hidden record is leaked to that detector, and no unknown mean is used to select a coin. The fresh original conditional $p_ow_j$ law and genuine product copies hold. The construction obeys the [actual-history contract](#conditional-li-calibration) with (33), so (16)–(19) apply; it falsifies the unjustified iid-form replacement. In (15), the future drift $d_2$ depends on $Y_1$, providing exactly the cross term that the invalid argument deletes.
+
+**The sampler remains a separate obligation.** Producer return alone says nothing about redrawing $O$. To see this at the same native interface, draw $O_*\sim p$ once, use $O_k=O_*$ thereafter, and keep all other preparations/readout/native randomness fresh conditional on that occurrence. Every single-batch marginal retains $p$, but the conditional sampler contract fails. For a sufficiently accurate finite table,
+
+$$
+\operatorname{Var}(\widehat\lambda_K)
+=\frac{\operatorname{Var}_p f(O_*)}{A^2}
++\frac{\mathbb E_p\operatorname{Var}(X_1\mid O_*)}{g^2K}
+$$
+
+has a positive floor. Here one may take $v_1=1$ and otherwise the same order-one native consumer. For completeness, choose two actual positive occurrences with distinct absolute heights. Their $C_1=(\gamma^2-1/4)/(\gamma^2+1/4)$ values differ, because its derivative is positive for $\gamma>0$. The [unbounded actual zero support](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-finite-phase-access) guarantees such a pair. Choose positive finite $\epsilon_1,\delta_\phi$ with their sum less than one fourth of that difference. Then the corresponding $f$ values still differ by at least half that difference. The pairwise identity
+$\operatorname{Var}_p f=\tfrac12\sum_{o,o'}p_op_{o'}(f(o)-f(o'))^2$, justified by boundedness, supplies the strict positive lower bound from this pair. This last example isolates sampling; no strict finite error-bound violation is claimed for it.
+
+## Finite-horizon resources, errors and boundaries
+
+<a id="conditional-li-costs"></a>
+
+The preceding theorems use a fixed $n,b,t,A,r_*,\epsilon_j,v_j$ and finite deterministic $K$. The conditional calibration policy can change its producer selection/certificates with history; it does not change the score or the nominal lottery. For a finite source implementation, require a common finite producer cap
+$P_k(o,h)=m_k(o,h)M_\phi<Q_\phi$, independent of $j$ for the factorization below. A fixed common phase tolerance $0<\delta_\phi\leq1$, the common mesh
+
+$$
+B_\phi=\lceil64/\delta_\phi\rceil,\quad
+M_\phi=\left\lceil\frac{4(22/7)^2B_\phi}{3(1-r_*)}\right\rceil,\quad
+Q_\phi=B_\phi M_\phi
+$$
+
+give one such design. The [separate radius/argument proof](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-radius-argument-certificate) gives the exact coordinate
+
+$$
+z_{m,M}=(\cos(2\pi/M)+i\sin(2\pi/M)/\sqrt3)^{mM},
+$$
+
+with $r>r_*$, circular phase error below $\delta_\phi$, and
+$Q_\phi\leq(4225[4(22/7)^2/3]/(1-r_*)+65)\delta_\phi^{-2}$.
+This uses the bounded selected $m<B_\phi$, not a fixed-$m$ limit after allowing $m$ to grow. Acquiring the required rational signed-height certificate, of sufficient error $\delta_\phi/128$, has its own cost.
+
+For the actual selected schedule, the exact logical totals are
+
+$$
+\begin{aligned}
+N_{\rm copies}=N_{\rm local}&=\sum_{k=1}^KN_{J_k},\\
+N_{\rm calls}=N_{\rm clean}&=\sum_{k=1}^KN_{J_k}P_k(O_k,\mathcal F_{k-1}),\\
+N_{\rm native}&=Kt.
+\end{aligned}
+\tag{36}
+$$
+
+The clean count denotes clean flag inputs; literal replacement counts are specified below. Put $N_{\max}=\max_{I_n}N_j$ and $\overline N=\sum_jw_jN_j$. Worst counts are $KN_{\max}$, $KN_{\max}Q_\phi$, and $Kt$, respectively. The exact conditional $p_ow_j$ law, not temporal independence, implies
+
+$$
+\begin{aligned}
+\mathbb E N_{\rm copies}&=K\overline N,\\
+\mathbb E N_{\rm calls}
+&=\overline N\sum_{k=1}^K
+\mathbb E\!\left[\sum_o p_oP_k(o,\mathcal F_{k-1})\right].
+\end{aligned}
+\tag{37}
+$$
+
+The second equality conditions before drawing $O,J$ and uses the source's $j$-independent selection. If the selection also depends on $j$, replace its right side by
+$\sum_k\mathbb E\sum_{o,j}p_ow_jN_jP_{k,j}(o,h)$.
+For the original stationary selection, (37) reduces to
+$K\overline N M_\phi\mathbb E_pm(O)$.
+For a process known only through (24), actual expected totals require its actual law, or a bounded-total transfer with an additional range-times-$\Delta$ term; ideal expectations cannot silently be substituted. Pathwise caps still hold if the actual apparatus obeys them.
+
+The finite expectation in (37) concerns bounded logical call counts. A finite expected total acquisition/runtime cost additionally requires integrability of the actual occurrence, calibration and reference costs; no such integrability or uniform bound is supplied here.
+
+Retain the [finite consumer resource account](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fixed-radius-score) at every use in this horizon:
+
+* $N_j\leq8j^2/(r_*^2\epsilon_j)+2$, $Q_j\leq2(N_j+j)$. Each selected readout uses $\log_2Q_J$ fair setting bits, two counters of $\lceil\log_2(k_J+1)\rceil$ bits, $N_J$ local count updates and one output coin. Static tables have at most $\sum_{I_n}Q_j(k_j+1)^2$ probabilities and $2\sum_{I_n}Q_j$ axis settings; the producer has one common $M_\phi$-entry schedule. Algebraic table entries are finite expressions; no calibration bit-complexity bound is supplied.
+* Across $K$ batches, setting bits sum to $\sum_k\log_2Q_{J_k}$, and there are $K$ output coins. Nearest-dyadic rounding at denominator $2^D$ uses $D$ fair bits per output coin and incurs sign-mean error at most $2^{-D}$, charged to $\nu_j$; exact single-harmonic structure is then not asserted for the rounded implementation. Optional nominal attenuation needs its keep coin and a fair replacement sign. The memory witness retains one fair bit across replacement branches; its individual branch coins are fair marginally, not conditionally fresh. The fresh-configuration comparison uses one additional fair configuration bit per batch, distinct from its keep coins. The adaptive witness uses the additional actual $9/10$ or $1/10$ sign coin, charged by (33); its calibration/random-bit cost is a separate model input.
+* The original rotor and route consume $3+1$ fair bits per batch, with at most one fair kernel guess per batch. The full original occurrence sampler and the possibly nondyadic $J$ lottery retain their declared costs. Finite logical coin count is not a worst-case random-bit or runtime bound for every such sampler.
+* Each produced copy initializes a signal and a probe. For $P>0$, reusing a flag requires one initial clean preparation and $P-1$ unconditional replacements; returning it clean adds one replacement. At $P=0$ no flag is needed. Streaming local preparation and measurement while tracing spent flags needs at most three production qubits, or $t+3$ data qubits with the native probes, plus reference/readout apparatus and classical workspace. Storing all outputs adds $N_J$ output qubits; retaining every dilation can occupy $N_J(P+2)$ qubits, with native probes additional. These are different memory models. A bath never used again may be discarded; a bath which returns must be covered.
+* Classical workspace also retains the $\lceil\log_2Q_J\rceil$-bit setting index, the $\lceil\log_2|I_n|\rceil$-bit harmonic label, the sign/route/rotor/guess records, producer loop counters of $\lceil\log_2B_\phi\rceil$ and $\lceil\log_2M_\phi\rceil$ bits, and $O(\log(K+1))$ bits to count the two score endpoints, with representations or certificates for the known real coefficients. Pell-selection integers require $O(\log(1/\delta_\phi))$ bits as in the same finite producer proof. The occurrence and its precision certificate have no supplied uniform length bound. Storing the full transcript needed by an arbitrary adaptive policy or spectator certificate may require the sum of record lengths; a streaming score counter does not replace it. Static tables, live work registers, retained records and reused memory have separate costs.
+* Under separately declared sequential clocks $\tau_U,\tau_E$, the call/clean-input term is $\sum_kN_{J_k}P_k(O_k,h)(\tau_U+\tau_E)$. Add signal/probe initialization, flag return when required, final alignment, local measurements, count updates, coins, native probe preparation/detection and postguess scoring. Charge $C_{\rm occ},C_{\rm select},C_{\rm sample},C_{\rm cal},C_{\rm reference}$ for actual acquisition and maintenance. Share a table/reference/calibration cost only with certified reuse. Decomposing a controlled call into fixed coupling and rotations replaces its full-call clock, rather than double-counting it. A separately executed native scaffold adds $3m$ addresses per copy or $2\pi m/w$ on its declared raw-arc clock; these do not price the extra joint operations. The positive logarithmic clock does not price the negative-overlap arcs.
+
+The source copy error
+
+$$
+d_\ell\leq d_{0,\ell}
++P(o)(e_{\rm flag}+\nu_{\rm gate}+2d_P)+d_{f,\ell}
+\tag{38}
+$$
+
+comes from the [spectator-valid initialization/replacement/gate/alignment proof](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fixed-radius-score), using $\|W_P-W_{\widetilde P}\|\le2d_P$, unitary-conjugation differences, contraction and triangle inequalities. For genuine product implementations it yields
+$\Gamma_j\leq\min(1,\sum_{\ell=1}^{N_j}d_\ell)$ by a tensor telescoping identity and trace-norm multiplicativity on density factors. For reused memory it must be replaced or supported by a joint/spectator certificate, not by per-copy marginals. The original concrete iid allocation is
+$d_{0,\ell}+d_{f,\ell}\leq\zeta/(2N_{\max})$ and
+$e_{\rm flag}+\nu_{\rm gate}+2d_P\leq\zeta/(2N_{\max}Q_\phi)$, which implies $d_\ell\leq\zeta/N_{\max}$. Its apparatus and certificate costs are still model inputs.
+
+For whole-horizon use, sum every charged primitive error, including all $N_{J_k}P_k(O_k,h)$ calls and all relevant readout/sampling/reference operations. A uniform bound $e$ over $M$ charged uses gives only
+$\Delta\leq\min(1,e_0+Me)$. Neither a per-copy marginal bound nor return over just one batch establishes the $K$-batch contract. The [local replacement proof](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary) already decouples spectators: for
+$\mathcal R_0(A)=\operatorname{Tr}(A)|0\rangle\langle0|$,
+$(\operatorname{id}\otimes\mathcal R_0)(\omega_{AE})
+=\operatorname{Tr}_E\omega_{AE}\otimes|0\rangle\langle0|$.
+This follows by expanding in the replaced subsystem's matrix units. It does not reset a different correlated reference.
+
+<a id="conditional-li-boundaries"></a>
+
+All limits invoked in the score argument are controlled. Finite original-mass exhaustion is justified in (11) before any accuracy limit. At fixed $n,b,t,A,v_j$, convergence $y_{k,j}(o,h)\to C_j(o)$ pointwise at a specified history gives full conditional mean convergence by dominated convergence, since
+$|y_{k,j}|\leq1/(2gv_j)$ and the active set is finite. The endpoint identities then give second-moment and variance convergence. Both actual means and $g\lambda_n$ lie in $[c-R,c+R]$: for the latter, (5) gives $|g\lambda_n-c|\leq gS_n/(2A)\leq R$. Taking the difference of their squared centered means therefore gives
+$|\operatorname{Var}X-\operatorname{Var}X_{\rm ideal}|\leq2R|\mathbb EX-g\lambda_n|$.
+For a moving adaptive history law, pointwise convergence at separately named histories gives no uniform or integrated guarantee: use the explicit horizon-averaged drift budget or process-distance certificate. No such additional limit is needed for the fixed finite statements.
+
+Boundary cases are as follows.
+
+* $K=1$ is already covered, and (15) has no adaptive cross term. There is no averaging claim at $K=0$.
+* Exactly $n=1,b=1/2$ makes the active set empty. The known normalization and $d_1/p_o=1/(2A)$ give $\lambda_1=1/(2A)$. Use constant $X=g/(2A)$, with no lottery, phase production, native guessing or variance needed for this constant estimator. The $R>0$ formulas are unnecessary.
+* For $t=1$, $P_a=I,D_1=0,g_1=0$. Use zero native score for the zero native target, and never divide by $g_1$; it supplies no Li estimator by this procedure.
+* At $n=1,b\ne1/2$, only order one is active. At $b=1/2,n\geq2$, omit the truly zero top coefficient. Omit exactly zero coefficients, not inconvenient occurrences or failures. An active $v_j=0$ cannot be inverted in (8); arbitrarily small positive $v_j$ are allowed with their actual larger radius/cost. Negative visibility can first be reversed; $|v|>1$ is not a sign visibility.
+* A zero ideal occurrencewise Li target does not force either literal payoff to be zero or an imperfect conditional mean to vanish. The score always retains $C_j$, not $|C_j|$; relabeling after seeing the phase would change the experiment. The high-height phase-zero limit is not a finite analytic occurrence.
+* The mixed readout requires a known positive radius floor and positive finite tolerances. Including radius zero, or radii approaching zero without a positive floor, cannot retain uniform harmonic error below one: a finite effect is continuous at the phase-independent maximally mixed input. At $r_*=1$ one returns to the distinct pure interface; the finite nonempty nonalias producer output has radius below one. Zero angular tolerance or $\epsilon_j=0$ is outside the finite producer/readout construction.
+* No assertion is uniform over all $n,t$, no unconditional fresh classical sampling is inferred from a quantum producer certificate, and no physical runtime or hardware speedup is inferred from logical operation counts.
+
+The actual native tensor port, phase-fixed joint coupling or joint READ, reference acquisition and maintenance, conditional classical randomness, and unbounded-height record acquisition remain explicit physical `MODEL` obligations of the existing source. No supplied apparatus establishes the actual-history calibration or the complete all-memory comparison over this horizon. The finite statistical results and memory boundaries do not assume that physical instantiation has been completed.
