@@ -1141,6 +1141,19 @@
       "line": 114,
       "signature": "theorem critical_window_off_mass {a : ℝ} (ha : 1 ≤ a) {g : ℝ → ℝ} (hg : Measurable g) {M : ℝ} (hM : ∀ u, 0 ≤ u → |g u| ≤ M * exp (2*u)) : let k"
     },
+    "D5/S3/Analytic/MomentMinors/MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandProbePositivity",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns",
+      "kind": "theorem",
+      "statement_id": "sha256:6e64a82e3312473e76bb8977e45e578582501e030bc748254fdc6658c06e7561",
+      "line": 444,
+      "signature": "theorem all_probes_posSemidef_iff_bounded_patterns {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (q : ℕ) (a : ℤ → ℂ) (ha : ∀ j, (q : ℤ) < |j| → a j = 0) (hconj : ∀ j, a (-j) = conj (a j)) : (∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) ↔ (∀ p : Fin n → ℤ, p ⟨0, hn⟩ = 0 → StrictMono p → (∀ i j : Fin n, j.val = i.val + 1 → p j - p i ≤ (q : ℤ) + 1) → (sectionMatrix a p).PosSemidef)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity.relative_gram_sharp": {
       "module": "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity",
       "name": "D5.S3.Analytic.MomentMinors.ThreeBandProbePositivity.relative_gram_sharp",
