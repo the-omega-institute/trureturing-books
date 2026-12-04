@@ -552,6 +552,166 @@ $$
 $$
 这给出了实际曲面正则弧体上的尖锐指数族。退化面积阻碍既描述欧氏极限，也描述实际长度和终点均精确匹配的物理测地线路径。
 
+#### 离腰部退化尺度上的精确带号等价 {#ou-actual-geodesic-one-two-offwaist-equivalence}
+
+在任一固定的离腰部正则点，存在任意短而每段均为正长的诱导测地线路径对，分别具有一次和两次直角连接，具有共同终点、相同实际总长及完全相同的带号旋量输运。三段的短边占比以实际总长的二次阶退化。曲率算子随位置的变化在这个尺度上提供额外项。
+
+取角向单位矢量 $e_1,e_2$，及定向标架的子午单位矢量 $e_3=U=\partial_u$。写 $\lambda=f'(u)/f(u)\ne0$、$\Delta=K_t-K_m>0$，在定向向量坐标中局部曲率映射为 $\mathcal R=K_mI+\Delta U\otimes U$，共同整体符号由前面的回返约定确定。我们将构造最短三段占比 $m$ 满足
+$$
+ \frac{m}{L^2}\longrightarrow\left(\frac{\Delta\lambda}{3K_m}\right)^2.
+$$
+
+令 $m=t^2$，将前述欧氏路径变为邻近的参数族。取三段长度 $(A,B,C)=(1-3t^2,t^2,2t^2)$，首尾段夹角满足 $\sin\gamma=gt$、$\cos\gamma=\sqrt{1-g^2t^2}$，其中 $g$ 在 $2$ 或 $-2$ 附近。令 $Z=2A_3$、$M=BP+AC(1-\cos\gamma)$、$d=u+v+w$，并取 $s^2-s+M=0$ 的大根 $a$ 及小根 $b$。将两段的有向面积从对齐选择出发，按右手约定绕 $\widehat d$ 旋转角 $\tau t^2$。两段面积向量是旋转后的 $MZ_\perp/|Z_\perp|$ 的一半。在前面的 $X$ 公式中使用该旋转向量，令第二段位移为 $Y=d-X$。由 $Z_\perp/t^2\to e_3$、$b/t^2\to1$，整个构造光滑延拓经过 $t=0$。
+
+在这些邻近参数下仍有
+$$
+ a=1-t^2+O(t^4),\qquad X/a=e_1+O(t^4),\qquad Y/b=e_2+2gt e_3+O(t^2).
+$$
+用同一终点展开和隐函数论证，可给出与指定实际三段精确配对的曲面两段，并关于 $(L,t,g,\tau)$ 光滑。匹配校正量为 $O(L^2t^4)$。由于短尾段截至 $t^3$ 阶的径向垂直位移相同，对每个小的 $L$，两个旋转对数截至 $t^3$ 阶也相同。由此得到相对旋转向量，经基点曲率校正后为光滑量
+$$
+ D(L,t,g,\tau)=\mathcal R_p^{-1}\frac{\omega_{\mathrm{rel}}(L,t,g,\tau)}{L^2},
+$$
+且光滑地含有因子 $t^4$。此处 $\omega_{\mathrm{rel}}$ 是相对带号旋量提升的完整旋转对数。在 $L=0$，$D$ 即归一欧氏多边形的 $A_3-A_2$。
+
+欧氏首项可直接求出。未扭转时有 $M=t^2+(g^2-1)t^4+O(t^6)$、$|Z_\perp|=t^2+(2g^2-5)t^4+O(t^6)$。扭转 $\tau t^2$ 使首项方向 $e_3$ 变为 $e_3-\tau t^2e_2+O(t^4)$。由行列式恒等式，$A_3$ 沿 $\widehat d$ 的分量为 $gt^5+O(t^7)$，而 $A_2$ 垂直于 $d$。利用 $\widehat d-e_1=O(t^2)$ 及 $A_3-A_2=O(t^4)$，得到
+$$
+ \begin{aligned}
+ (D(0,t,g,\tau))_2&=\tfrac12\tau t^4+O(t^5),\\
+ (D(0,t,g,\tau))_3&=\tfrac12(g^2-4)t^4+O(t^5),\\
+ (D(0,t,g,\tau))_1&=gt^5+O(t^6).
+ \end{aligned}
+$$
+
+下求 $D/t^4$ 的轴向分量在 $L=t=0$、$g=\pm2$、$\tau=0$ 的 $L$ 导数。使用法坐标及径向标架，测地线多边形旋转的 $L^3$ 阶曲率项是曲率的空间线性变化在欧氏扇形多边形上的积分。具体而言，径向规范的曲率联络展开为 $A_j(x)=\tfrac12 x^iR_{ij}(p)+\tfrac13 x^ix^k(\nabla_kR_{ij})(p)+O(|x|^3)$，其中共同符号按回返约定选取。对顶点为 $0,P,Q$ 的三角形，径向两边的联络积分为零。沿 $P$ 至 $Q$ 的有向边，若用线性位置参数 $s$，则 $x\times dx=(P\times Q)\,ds$。曲率的常值项给出向量面积，空间导数在三角形重心取值。有序回返的交换子从 $L^4$ 阶开始，法坐标测地线与标架校正、以及光滑曲面终点匹配校正对旋转的贡献也从 $L^4$ 阶开始。顶点为 $0,P,Q$、向量面积为 $T$ 的定向欧氏三角形的一阶矩为 $(P+Q)\otimes T/3$。
+
+三段令 $P=u$、$Q=u+v$、$T_1=u\times v/2$、$T_2=(u+v)\times w/2$。三段扇形和两段三角形使用共同终点 $d$，一阶矩差为
+$$
+ J_3-J_2=\frac13\big[(P+Q-X-d)\otimes T_1+(Q-X)\otimes T_2+(X+d)\otimes(A_3-A_2)\big].
+$$
+在 $g=\pm2,\tau=0$，向量面积差为 $O(t^5)$。并有 $P+Q-X-d=-4t^2e_1+O(t^3)$、$T_1=t^2e_3/2+O(t^4)$、$Q-X=O(t^2)$ 及 $T_2=O(t^3)$。所以
+$$
+ J_3-J_2=-\frac23t^4e_1\otimes e_3+O(t^5).
+$$
+要求的导数系数为
+$$
+ c_p=-\frac23\left\langle e_1,\mathcal R_p^{-1}(\nabla_{e_1}\mathcal R)_pe_3\right\rangle
+     =-\frac{2\Delta\lambda}{3K_m}.
+$$
+第二个等式来自翘曲积度量中角向方向的 $\nabla_{e_1}U=\lambda e_1$，及 $K_m,K_t$ 沿该方向的一阶导数为零。因此主方向的导数贡献 $(\nabla_{e_1}\mathcal R)e_3=\Delta\lambda e_1$，共同整体符号与 $\mathcal R$ 一致。
+
+令 $L=ht$，考虑三个函数
+$$
+ \mathcal F_2=\frac{D_2(ht,t,g,\tau)}{t^4},\qquad
+ \mathcal F_3=\frac{D_3(ht,t,g,\tau)}{t^4},\qquad
+ \mathcal F_1=\frac{D_1(ht,t,g,\tau)}{t^5}.
+$$
+三者都能光滑延拓经过 $t=0$。对最后一个，先利用尾段抵消将 $D_1$ 除以 $t^4$。由欧氏展开，对所有邻近 $(g,\tau)$，所得函数在 $L=t=0$ 为零，故代入 $L=ht$ 后又含有因子 $t$。在 $t=0$，前两个函数分别为 $\tau/2$、$(g^2-4)/2$。在 $g=\pm2,\tau=0$ 最后一个为 $g+hc_p$。选择满足 $g_0/c_p<0$ 的 $g_0\in\{2,-2\}$，令 $h_0=-g_0/c_p>0$。在 $(g_0,0,h_0)$ 三者均为零。它们对 $(\tau,g,h)$ 的 Jacobian 为下三角形，对角元为 $1/2,g_0,c_p$，均非零。
+
+由隐函数定理，存在光滑的 $\tau(t),g(t),h(t)$，使所有充分小的 $t>0$ 都精确满足三个方程。实际总长 $L=h(t)t>0$，实际三段均为正长。校正后的两段短边占比为 $t^2+O(t^4)$，也严格为正。按构造，两路径具有共同终点和精确的直角连接。相对带号旋转向量的三个分量全部消失。由于采用的提升在共同旋量图中从单位元连续选取，它们的带号旋量输运精确相等。最后 $m/L^2=1/h(t)^2\to1/h_0^2=(\Delta\lambda/(3K_m))^2$，得到所述结论。整个构造使用正则诱导度量上的实际弧长与实际直角。
+
+逐段叠加的法向对数重叠时钟能够区分这一精确带号等价族中的两条路径。令 $C_i$ 为相应开放路径各相邻顶点的 $-\log(N(x)\cdot N(y))$ 之和，其中 $N$ 为实际弧体的外单位法向。则
+$$
+ C_3-C_2=-2|dN_p(e_1)|^2L^2m+O(L^3m+L^2m^2).
+$$
+对从 $p$ 出发的单段，设 $B(\ell,e)=-\log(N(p)\cdot N(\exp_p(\ell e)))$。单位法向恒等式 $1-N(p)\cdot N(q)=|N(q)-N(p)|^2/2$ 给出 $\partial_\ell B=\ell|dN_p(e)|^2+O(\ell^2)$，且在光滑角坐标图中 $\partial_e B=O(\ell^2)$。三段首边长为 $(1-3m)L$，两段首边长为 $(1-m+O(m^2))L$，其起步方向为 $e_1+O(m^2)$。固定方向积分 $\partial_\ell B$ 来比较两边长度，使三次余项保留因子 $m$。方向变化贡献 $O(L^2m^2)$。其余各边的长均为 $O(Lm)$，故时钟代价之和为 $O(L^2m^2)$。这些估计给出上式。此处 $|dN_p(e_1)|^2=K_t(p)>0$，故该族充分短的路径具有严格不同的读数。共同闭合边对两个读数的贡献相同。
+
+#### 腰部反射阻止角向安装中的抵消 {#ou-actual-geodesic-one-two-waist-reflection}
+
+基点位于腰部时，保持退化族中的角向矢量 $e_1,e_2$ 与子午方向 $e_3$。在 $(g,\tau)=(2,0)$ 和 $(-2,0)$ 的邻域中，存在 $c>0$，使该路径族对所有充分小的 $L,m>0$ 一致满足 $\Psi\ge cL^2m^{5/2}$。此安装下 $L$ 和 $\sqrt m$ 的比例可以任意。
+
+腰部反射是固定基点的等距变换，切映射为 $S=\operatorname{diag}(1,1,-1)$，把 $t$ 处的三段映为 $-t$ 处的三段。它对有向面积与旋转向量的作用为 $-S=\operatorname{diag}(-1,-1,1)$。于是欧氏两段绕终点方向的面积扭角从 $\tau t^2$ 变为 $-\tau t^2$。使用叉积的两段公式把两条边均按 $S$ 变换。实际两段的双倾角用 $(e_1,e_2)$ 与 $(e_1,e_3)$ 两平面中无穷小旋转之和的指数映射参数化。反射保持第一个参数，使第二个参数变号。实际终点隐函数解的唯一性遂保证 $(-t,g,-\tau)$ 处精确匹配的两段就是 $(t,g,\tau)$ 处两段的反射。腰部曲率算子与 $-S$ 交换，故光滑校正向量 $H=D/t^4$ 满足
+$$
+ H(L,-t,g,-\tau)=(-S)H(L,t,g,\tau).
+$$
+
+在 $g_0=2,-2$ 任一选择附近，以 $(\tau,g)$ 求解两个横向方程 $H_2=H_3=0$，保留自由参数 $L,t$。在 $L=t=0$，其 Jacobian 为对角阵，对角元为 $1/2,g_0$。局部解 $\tau_*(L,t),g_*(L,t)$ 光滑存在。由反射性及唯一性，$\tau_*$ 对 $t$ 为奇函数，而 $g_*$ 为偶函数。该解上的轴向分量对 $t$ 为奇函数，故为 $t$ 乘以一个光滑系数。由欧氏轴向展开，该系数在 $L=t=0$ 等于 $g_0$，其模对于分别取小的 $L,t$ 一致有正下界。
+
+为在每个分支附近取得一致界，记 $w=(\tau,g)$、$w_*=(\tau_*,g_*)$ 及 $H_\perp=(H_2,H_3)$。在充分小的凸参数球中，横向导数与极限矩阵 $\operatorname{diag}(1/2,g_0)$ 的差一致小于其最小奇异值的一半。沿 $w_*$ 至 $w$ 的线段积分给出 $|w-w_*|\le C|H_\perp(L,t,w)|$。轴向分量对 $w$ 一致 Lipschitz，因而存在 $c_0>0$ 使
+$$
+ c_0|t|\le |H_1(L,t,w_*)|
+ \le |H_1(L,t,w)|+C'|H_\perp(L,t,w)|.
+$$
+乘以 $L^2t^4$ 及腰部曲率映射的最小奇异值，得所述带号角下界。由于 $e_1,e_2$ 都是角向的，反射作用于此安装族。腰部其他起步方向仍需分析。
+
+#### 用同一带号零点相位读出剩余时钟差 {#ou-actual-geodesic-one-two-rh-phase}
+
+沿用离腰部的精确路径族，令
+$$
+ \beta_p=\left(\frac{(K_t-K_m)f'}{3K_m f}\right)^2_p>0.
+$$
+在逐段叠加的法向重叠时钟下，已有 $m/L^2\to\beta_p$ 和 $C_2-C_3\sim 2K_t(p)\beta_p L^4$。
+
+观测者采用书中的临界线相位制备，并对累积曝光作如下规定。每段乘上辅助相位 $\exp(i\kappa\gamma B)$，其中 $B$ 为该段端点法向重叠的负对数，$\kappa>0$ 为校准增益，每次比较沿两条路径都保留同一带号纵坐标 $\gamma$。因此两个辅助相位分别为 $\exp(i\kappa\gamma C_2)$ 和 $\exp(i\kappa\gamma C_3)$。该规定在连接处重置测量下一段重叠所用的参考法向，并保留已累积的相位。 [逐段叠加的对数时钟](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-rational-tangent) · [实际单段上的临界线相位读数](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-physical-leg-interior-clock)
+
+在谱宽 $1/2$ 的泊松律下，写 $Z=(2+\gamma_{\rm E}-\log(4\pi))/2$。令 $\delta=\kappa(C_2-C_3)>0$，两相位比较的实部期望为
+$$
+ F(\delta)=\mathbb E\cos(\delta\gamma).
+$$
+对 $0<\delta<\log2$，用 RH 归一的积分显式公式没有非零的 Mangoldt 折线项。常数项和平凡零点求和给出
+$$
+ F(\delta)=
+ \frac{e^{-\delta/2}}{2Z}
+ \left[e^\delta(1+\gamma_{\rm E}-\delta)-\log(2\pi)+1+
+ \frac{e^\delta-1}{2}\log(1-e^{-\delta})-
+ \frac{e^\delta+1}{2}\log(1+e^{-\delta})\right].
+$$
+展开得到
+$$
+ F(\delta)=1+
+ \frac{\delta}{4Z}\bigl(\log\delta+\gamma_{\rm E}+\log(2\pi)-1\bigr)
+ +O(\delta^2).
+$$
+提取共同指数因子后，对数项来自
+$\sinh(\delta/2)\log(1-e^{-\delta})=(\delta/2)\log\delta+O(\delta^2)$。其余各项从右侧光滑，给出所示常数项及一次项。 [积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)
+
+代入实际时钟差，得到相位比较的定量公式
+$$
+ 1-\mathbb E\cos\!\bigl(\kappa\gamma(C_2-C_3)\bigr)
+ \sim \frac{2\kappa K_t(p)\beta_p}{Z}\,L^4\log(1/L).
+$$
+对充分小的 $L$，该读数严格为正。按构造，共同闭合后的相对几何带号旋量恰为单位元。因此，逐段重叠的累积曝光给出一个素数谱观测量，可区分具有共同端点和等实际总长、且属于同一带号输运类的这两个成员。
+
+记 $a=2\kappa K_t(p)\beta_p$。在固定长度单位下，光滑隐函数构造给出 $\delta=aL^4+O(L^5)$。同一公式还给出第二项
+$$
+ 1-F(\delta)=\frac{a}{Z}L^4\log(1/L)
+ +\frac{a}{4Z}\bigl(1-\gamma_{\rm E}-\log(2\pi a)\bigr)L^4
+ +O(L^5\log(1/L)).
+$$
+在留有正质量的固定有限高度 $H$ 下，记条件期望为 $\mathbb E_H$，相位读数差具有展开
+$$
+ 1-\mathbb E_H\cos(\delta\gamma)
+ =\frac{a^2}{2}\mathbb E_H[\gamma^2]L^8+O_H(L^9).
+$$
+当截断高度增长时，完整与条件读数差之差的绝对值至多为 $2(1-q_H)$，因为二者均为 $[0,2]$ 中的变量的期望。由预解式估计 $1-q_H=O(\log H/H)$，在 $HL^4\to\infty$ 时恢复完整谱的首项系数。此处使用的正延迟小于首个素数幂原子的位置。
+
+更精确地，当 $HL^4\to h\in(0,\infty)$ 时，过渡系数为
+$$
+ \frac{1-\mathbb E_H\cos(\delta\gamma)}{L^4\log(1/L)}
+ \longrightarrow \frac{2a}{\pi Z}\int_0^{ah}\frac{1-\cos y}{y^2}\,dy.
+$$
+由正纵坐标计重的 Riemann–von Mangoldt 计数及泊松权，作分部求和得 $\Pr(|\gamma|>T)\sim(\log T)/(2\pi Z T)$。两个符号合并后，正纵坐标权为 $1/[Z(1/4+\gamma^2)]$。于是将 $\delta|\gamma|$ 的概率律除以 $\delta\log(1/\delta)$，在 $(0,\infty)$ 的紧子集上收敛到 $dy/(2\pi Z y^2)$。对每对正端点相减其缩放尾数即可得到该结论。利用 $1-\cos y\le y^2/2$ 与截断二阶矩界 $O(T\log T)$，在此归一化下 $y<\varepsilon$ 的贡献为 $O(\varepsilon)$。这里沿用单段重叠相位的截断估计。上端点趋于无原子的 $ah$，且 $q_H\to1$。代入 $\delta\sim aL^4$ 即得所示系数。若 $H\to\infty$ 且 $HL^4\to0$，则一致的小相位 Taylor 展开与截断二阶矩渐近式表明，读数差渐近于 $a^2L^8 H\log H/(4\pi Z)$。
+
+同一构造允许离腰部基点的一般出发标架。令 $G=K_m(p)$，$U$ 为子午单位方向，对任一定向标准正交标架写 $a_1=\langle e_1,U\rangle$、$a_3=\langle e_3,U\rangle$。终点展开与面积矩是欧氏标架下的结果，继续成立。缩放后的轴向方程的曲率系数为
+$$
+ c_p(e_1,e_3)=-\frac{(G-2)\lambda}{3}\,
+ a_3\left(1-\left(1+\frac4G\right)a_1^2\right).
+$$
+因此，只要 $a_3\ne0$ 且 $a_1^2\ne G/(G+4)$，同一方法就能得到精确带号等价，且退化边长占比满足 $m/L^2\to c_p(e_1,e_3)^2/4$。
+
+计算时写 $T=K_t$、$\Delta=T-G$，撇号表示沿 $U$ 求导。因 $\nabla_{e_1}U=\lambda(e_1-a_1U)$，曲率映射 $\mathcal R=GI+\Delta U\otimes U$ 满足
+$$
+ (\nabla_{e_1}\mathcal R)e_3
+ =G'a_1e_3+\Delta\lambda a_3e_1
+   +(\Delta'-2\Delta\lambda)a_1a_3U.
+$$
+乘以 $\mathcal R^{-1}$ 后与 $e_1$ 配对，得
+$$
+ a_3\left[\frac{\Delta\lambda}{G}
+  +a_1^2\left(\frac{T'}{T}-\frac{G'}G
+                 -\Delta\lambda\left(\frac1G+\frac1T\right)\right)\right].
+$$
+将 $T=G^2/2$、$G'=-(G-2)\lambda$、$\Delta=G(G-2)/2$ 代入，再乘同一扇形面积矩的系数 $-2/3$，得到所述公式。缩放后隐函数 Jacobian 的对角元为 $1/2$、$g_0$ 及此系数，仍如前选取 $g_0=\pm2$。三段减两段的对数重叠时钟差仍以 $-2|dN_p(e_1)|^2L^2m$ 为首项。由主曲率，在此标架中 $|dN_p(e_1)|^2=2a_1^2+T(1-a_1^2)$。
+
 ## 闭合误差转动标架所需的累计角长 {#ou-closed-error-exact-holonomy}
 
 `ARGUED` 考虑已输运门误差的连续旋转模型。以 $u(t)$ 表示实验室角扰动，$R'(t)=[u(t)]_\times R(t)$，$R(0)=I$。要求一阶抵消 $\int_0^1u(t)\,dt=0$，累计角长记为 $L=\int_0^1|u(t)|\,dt$。给定末端主转角 $0<\phi\le\pi$，最短累计角长为
