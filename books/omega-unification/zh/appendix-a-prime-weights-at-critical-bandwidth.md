@@ -219,7 +219,28 @@ D(x)=\lim_{h\to0}\frac{\rho_3(0,x-h/2,x+h/2)}{h^2}
     =v(1-P(x))-|k'(x)|^2,\qquad v=-P''(0)/2.
 $$
 
-把第三个 Gram 向量换成末两个向量之差除以 $h$。极限向量组为 $1,e^{2\pi ixp},2\pi ip e^{2\pi ixp}$，后两项因中心化而正交，末项的平方范数为 $v$。在原点附近写 $k=\sqrt P e^{i\theta}$，则 $P(\theta')^2=v(1-P)-D-(P')^2/(4P)$。若两种占据各有一个有限指数矩 $\int e^{a|p|}f(p)\,dp$（$a>0$），核在包含实轴的条带内全纯。于是局部相位导数是实解析的，其平方相等迫使两条导数在原点附近恒等或恒反。以 $\theta(0)=0$ 积分，再用解析延拓与傅里叶唯一性，得出完整的精确 $P,D$ 将谱确定到平移与反射。紧支撑占据满足此矩条件。
+令 $a=k(x-h/2)$、$b=k(x+h/2)$、$c=k(h)$。展开同一矩阵可得
+$$
+\rho_3(0,x-h/2,x+h/2)=(1-|a|^2)(1-|c|^2)-|b-ac|^2.
+$$
+对每个固定的、二阶绝对矩有限的实概率律，非零间隔 $h$ 从两侧趋于零时，极限在全体实滞后 $x$ 上一致成立。若动量均值 $m$ 尚未移至零，同一极限可写为
+$$
+D(x)=(2\pi)^2\operatorname{Var}(p)(1-P(x))-
+       |k'(x)-2\pi im,k(x)|^2.
+$$
+原点处的泰勒展开给出 $(1-|c|^2)/h^2\to(2\pi)^2\operatorname{Var}(p)$。混合差商 $(b-ac)/h$ 等于对称差商 $(b-a)/h$ 减去 $a(c-1)/h$。矩条件使 $k'$ 和 $k''$ 在实线上有界，所以 $(b-a)/h$ 一致趋于 $k'$，$a$ 一致趋于 $k$。差商 $(c-1)/h$ 趋于 $2\pi im$。设 $m=0$ 就得到上面的中心化表达式。把行列式解释为点过程的三点相关仍沿用本节的占据条件。 [行列式点过程存在判据，Soshnikov，定理 3](https://doi.org/10.1070/RM2000v055n05ABEH000321) · [冻结 Lean 证明](https://github.com/the-omega-institute/trureturing/blob/3bfc26fdf8a956179f5b730366b715c492355510/D5/S3/Analytic/MomentMinors/SpectralCoalescence.lean#L334)
+
+一阶绝对矩有限还不足以保证有限极限。对每个整数 $n\ge1$，让 $\pm(2n+1)$ 这对原子的总质量正比于 $n^{-3}$，两边平分。这个中心化概率律满足 $k(1/4)=0$。对 $(1-\cos(2\pi ph))/h^2$ 应用 Fatou 引理，得到 $(1-|k(h)|^2)/h^2\to+\infty$。一阶绝对矩仍能约束混合差商，因此在 $x=1/4$，归一化行列式发散。
+
+在原点附近写 $k=\sqrt P e^{i\theta}$，则 $P(\theta')^2=v(1-P)-D-(P')^2/(4P)$。若两种占据各有一个有限指数矩 $\int e^{a|p|}f(p)\,dp$（$a>0$），核在包含实轴的条带内全纯。于是局部相位导数是实解析的，其平方相等迫使两条导数在原点附近恒等或恒反。以 $\theta(0)=0$ 积分，再用解析延拓与傅里叶唯一性，得出完整的精确 $P,D$ 将谱确定到平移与反射。紧支撑占据满足此矩条件。
+
+**局部功率与合拢曲率的矩恢复。** 令 $P,D$ 分别为上述功率和合拢公式给出的曲率。对两个已经中心化的实概率律，若二者具有全阶绝对矩，且 $P,D$ 在零附近一致，则全部普通矩一致，或在同一个律做反射后全部一致。如果其中一个律由其 Hamburger 矩序列确定，数据便唯一确定中心化后的律至反射。 [冻结 Lean 证明](https://github.com/the-omega-institute/trureturing/blob/698626ee77efe6daf561cddbe849db6cd95abcb8/D5/S3/Analytic/MomentMinors/SpectralMomentRecovery.lean#L362)
+
+恢复未中心化的律需要另给平移量。
+
+令 $q=\operatorname{Im}(k'\overline{k})$，则 $q^2=P[v(1-P)-D]-(P'/2)^2$。两个候选的 $q$ 之差与和的乘积在零附近恒为零。若差与和分别在 $m,n$ 阶首次有非零导数，乘积的 $m+n$ 阶导数由莱布尼茨公式得到一个非零项，矛盾。因此可以选一个统一符号，使两个 $q$ 在零处的各阶导数一致。反射对应 $k\mapsto\overline{k}$ 和 $q\mapsto-q$。利用 $Pk'=k(P'/2+iq)$ 与 $P(0)=k(0)=1$，逐阶求导即得同一符号下 $k$ 在零处的各阶导数，从而读出全部矩。若 Lean 的特征函数写作 $\chi$，本节使用 $k(t)=\chi(2\pi t)$，故功率为 $P_\chi(2\pi t)$，曲率为 $(2\pi)^2 D_\chi(2\pi t)$。
+
+Hamburger 的 Carleman 条件是可检验的充分条件。例取速率一的指数变量 $Z$，令 $X=Z\log(e+Z)$ 并中心化。这个变换的导数至少为一，因此平移后的密度仍不超过一。对整数 $k\ge1$，$\log(e+Z)\le \log(e+k)+Z/k$ 且 $\lVert Z\rVert_k=(k!)^{1/k}\le k$，故 $\lVert X\rVert_k\le k[\log(e+k)+4]$。中心化至多将此上界乘二，偶阶矩根的倒数之和发散。另一方面，任意 $a>0$ 的 $E[e^{aX}]$ 都发散。这给出满足占据约束、可由矩确定性恢复而超出指数矩条件的例子。 [Lin，Hamburger 矩问题，定理 1](https://doi.org/10.1186/s40488-017-0059-2)
 
 **三带反例（ARGUED）。** 令 $u$ 为宽 $31/64$ 的中心区间的指示函数与独立中心均匀变量之和的分布的卷积，第 $j$ 项的区间宽为 $1/[64j(j+1)]$。取 $g=|\widehat u|^2/\int u^2$、$L=7/4$，比较 $f_\phi(p)=g(p)[1+\cos(2\pi Lp-\phi)/2]$ 的 $\phi=0,\pi/2$。两种占据均为质量一、均值零，且由 Cauchy–Schwarz 得 $f_\phi\le3/4$。核是归一化自相关 $H(t)=\int u(y)u(y+t)\,dy/\int u^2$ 与位于 $\pm L$ 的两个平移之和，平移项的系数为 $e^{\pm i\phi}/4$。核在滞后轴上有三段支撑，每段半宽为 $1/2$。非零行列式循环中的每条滞后等于带中心加带内偏差。二、三阶循环的滞后和为零，偏差总量小于 $L$，所以带中心也必须加到零，带相位随之相消。两种占据的二、三点行列式及 $D$ 完全相同，而 $k(L)$ 分别为 $1/4,i/4$。第一种占据关于零偶对称，反射也不能消去两者的差。
 
@@ -737,6 +758,20 @@ $$
 
 当 $p=2,q=3,T=284$ 时，对 128 个正纵标的包围区间计算给出 $G_{13}\in(0.00779,0.00780)$，而 $G_{12}G_{23}\in(0.01427,0.01428)$。两种观测使用相同的素数与零点表，拼接时是否保留同一行和同一相位符号决定了可观测差。
 
+## 用空窗标定紧致提升的相位 {#ou-compact-lift-empty-window-calculation}
+
+`MODEL / ARGUED` 空窗也能校准紧致提升的背景。沿用第三章的 $L$，在固定霍普夫标架中把 $v_3i+v_1j+v_2k$ 编成单位向量 $y=(v_3,v_1+iv_2)$，以第一坐标线为记忆窗。若能给第二坐标施加已标定相位 $\alpha$，提升范数平方为 $N_\alpha(y)=1+\operatorname{Re}(e^{i\alpha}z)$，其中 $z=\bar y_1y_2$。一次倾转及其后再转四分之一圈方位的端点分别为 $(4i+3j)/5$、$(4i+3k)/5$。二者的记忆份额同为 $16/25$，在 $\alpha=-\pi/4$ 的读数 $\sqrt2(N_\alpha-1)$ 也同为 $12/25$。 [紧致提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
+
+取 $\delta=1/20$，将四份 $[-1/80,1/80]$ 上的均匀概率密度卷积，再除以卷积在零处的值，得半宽为 $\delta$ 的偶窗 $g$，其余弦变换为 $H(\gamma)=(3\delta/4)\operatorname{sinc}^4(\delta\gamma/4)$，这里 $\operatorname{sinc}(x)=\sin(x)/x$。由经典 RH，零点写为 $1/2+i\gamma$。在每个纵标将相位 $-\pi/2\pm t\gamma$ 的两次范数平方取平均后减去 $1$，以 $H(\gamma)$ 加权，对正负纵标按解析重数求和，得 $Q_t=(\operatorname{Im}z)\sum_\gamma H(\gamma)\cos(t\gamma)$。 [@thm-ou-ch03-imported-rh]
+
+对 $t>\delta$，显式公式给出 $Q_t=(\operatorname{Im}z)(B_t-A_t)$。这里 $A_t=\sum_{n\ge2}\Lambda(n)g(\log n-t)/\sqrt n$，而 $B_t$ 是极点与 Gamma 背景，即在正半轴上将 $2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$ 对 $g(u-t)\,\mathrm du$ 积分。参照窗 $v=\log6$ 没有素数幂且 $B_v>0$，故 $(B_t/B_v)Q_v-Q_t=A_t\operatorname{Im}z$。 [紧支撑二阶连续可微测试的显式公式](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) · [归一化](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+在 $t=\log4$，窗只采到 $2^2$，后一个端点的完整读数比前一个大 $6\log(2)/25$。由 $H(\gamma)\le192\delta^{-3}|\gamma|^{-4}$ 与双侧 Li 和 $\sum_\gamma(\gamma^2+1/4)^{-1}=2+\gamma_{\rm E}-\log(4\pi)<1/20$，两窗共用截高 $|\gamma|\le2500$ 时，乘在 $\operatorname{Im}z$ 上的系数偏差小于 $1/40$，端点差仍大于 $37/250$。在 $t=\log10$，完整读数相同，同一截高的绝对差小于 $9/500$。这里的误差来自遗漏谱项，平衡系数使用完整背景。 [完整 Li 和](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum) · [Li 和上界](https://github.com/the-omega-institute/trureturing/blob/97be6150ea27d5693f8c9d93a1d5976565afedad/D5/S3/Weil/Mertens/IntegratedExplicit/RobinActualWeightedBound.lean#L277) · [平衡推导与尾界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290684048)
+
+相位 $0,-\pi/2$ 已足以恢复 $z$。所有对角相位的范数仍只给出 $z$，而记忆份额 $p=|y_1|^2$ 满足 $p(1-p)=|z|^2$。单位射线上的同读由 $[y_1,y_2]\mapsto[\bar y_2,\bar y_1]$ 给出。例如 $(4/5,3i/5)$ 与 $(3/5,4i/5)$ 同读，份额分别为 $16/25$、$9/25$。若可先作已标定的 Hadamard 混合 $(y_1,y_2)\mapsto(y_1+y_2,y_1-y_2)/\sqrt2$，范数平方变成 $1/2+p$，这两态分别给出 $57/50$、$43/50$。
+
+把算例用于自守提升时，须核定所选窗口的 Petersson Gram 矩阵，并实现相干制备、相位驱动与混合。这里的 Hermitian Gram 矩阵决定提升范数。对另一个问题，固定实参照下的 Gram 秩即使在同一旋子轨道内也可改变，同秩的指针也可分属不同轨道。 [两种方向的精确反例](appendix-g-waist-spin-calibration.md#ou-waist-real-gram-rotor-orbits)
+
 ## 互补可见度与有限高度素数幂响应
 
 <a id="mirror-arc-prime-square-one-two-turn-holonomy"></a>
@@ -770,7 +805,7 @@ $$
 
 <a id="mirror-arc-complementary-visibility-prime-frequency"></a>
 
-**对互补路线平均后，单条路线相位的符号消失，怎样还能读出素数幂？** `MODEL` 在[用经典 RH 零点设定路线输入的实验](#mirror-arc-prime-square-one-two-turn-holonomy)中，固定整数 $m\ge2$，令 $\theta=2\gamma\log m$。第一轴时间集取 $S=[0,T/4]\cup[T/2,3T/4]$ 或其补集，两路线等权。输入 $d(t)=\epsilon\sin(4\pi t/T+\theta+\phi)$ 时，积分给出相对于圆球输运的相位 $\pm A\cos(\theta+\phi)$，其中 $A=\sqrt2s\epsilon T/\pi$。用同一参照读取归一化相干和的实部 $V_\phi=\cos(A\cos(\theta+\phi))$。为每个正零点各制备 $\phi=0,\pi/2$ 两次。
+**对互补路线平均后，单条路线相位的符号消失，怎样还能读出素数幂？** `MODEL` 在[用黎曼 ζ 函数零点的正纵标设定路线输入的实验](#mirror-arc-prime-square-one-two-turn-holonomy)中，固定整数 $m\ge2$，令 $\theta=2\gamma\log m$。第一轴时间集取 $S=[0,T/4]\cup[T/2,3T/4]$ 或其补集，两路线等权。输入 $d(t)=\epsilon\sin(4\pi t/T+\theta+\phi)$ 时，积分给出相对于圆球输运的相位 $\pm A\cos(\theta+\phi)$，其中 $A=\sqrt2s\epsilon T/\pi$。用同一参照读取归一化相干和的实部 $V_\phi=\cos(A\cos(\theta+\phi))$。为每个正零点各制备 $\phi=0,\pi/2$ 两次。
 
 `ARGUED` 令 $Q_\gamma(A)=2(V_{\pi/2}-V_0)/A^2$。由余弦在零点的二阶展开及余项界 $|x|^4/24$，两项合计给出
 
@@ -809,6 +844,6 @@ $$
 
 这里对每个余弦用六阶余项界 $|x|^6/720$，再用 $\cos^6\theta+\sin^6\theta\le1$。每个归一化相干和的读数若有误差 $\eta$，所得差分的附加误差至多 $192\eta/B^4$。
 
-令 $\theta=2\gamma\log m$，其中 $m\ge2$ 是固定整数，按解析重数取 $0<\gamma\le X$。在[书中核验的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，[附录 C.1 的显式公式](appendix-c.md)在 $x=m^8$ 给出 $\cos4\theta$ 之和除以 $X$ 的极限 $-\Lambda(m)/(2\pi m^4)$。四路线差分的归一化总误差至多 $2N(X)B^2/(15X)$，取 $B=1/\log X$ 时也趋于零。若每次相干读数的绝对误差不超过 $\eta$，高度归一化的测量误差至多为 $192\eta N(X)/(XB^4)$。取 $B=1/\log X$ 且 $\eta=o((\log X)^{-5})$，这项误差也趋于零。
+令 $\theta=2\gamma\log m$，其中 $m\ge2$ 是固定整数，按解析重数取 $0<\gamma\le X$。在[书中核验的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，[附录 C.1 的显式公式](appendix-c.md)在 $x=m^8$ 给出 $\cos4\theta$ 之和除以 $X$ 的极限 $-\Lambda(m)/(2\pi m^4)$。四路线差分的泰勒截断误差经高度归一化后至多 $2N(X)B^2/(15X)$，取 $B=1/\log X$ 时也趋于零。若每次相干读数的绝对误差不超过 $\eta$，高度归一化的测量误差至多为 $192\eta N(X)/(XB^4)$。取 $B=1/\log X$ 且 $\eta=o((\log X)^{-5})$，这项误差也趋于零。
 
 `CERT` 以 $B=1/4$、高度 284、首 128 个正零点作 128 位球算术验证，$m=2,4,6$ 的四路线差分和各除以 284 后分别为 $-0.02942,-0.05601,-0.00105$（五位小数）。同样的端点预算允许不同的角向谐波成为首个可见项，这里由四条路径的制备对称性决定。

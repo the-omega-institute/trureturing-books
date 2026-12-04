@@ -1,0 +1,23 @@
+# Prime Weights in the Exact Fourth Moment
+
+**Removing proper prime powers from the residual endpoint sum.** Keep $B=T^{1/8}L^K$, the original progression average, both clipped windows, and the inclusive zero cutoff. Write $c(n)=\Lambda(n)-1$, $a(n)=(\log n)1_{\{n\ \mathrm{prime}\}}-1$, and $r(n)=c(n)-a(n)$. Let $\mathcal A(f)$ be the complete normalized two-window fourth moment with increments $D_f(x,s)=\sum_{x<n\le e^{s/T}x}f(n)$. It includes repeated indices. Then
+
+$$|\mathcal A(c)-\mathcal A(a)|\ll L^C.$$
+
+For $x\asymp X$, write $h=sX/T$ and $Z=\log(2X)$. At any exponent $j\ge2$, the interval of $j$-th roots has length $O(h/\sqrt X)$. Summing the number of integer roots and their weights over $O(Z)$ exponents gives $0\le D_r\ll (h/\sqrt X+1)Z^2$. On a translated block of $M$ integers the same argument gives a bound $(M/\sqrt X+1)Z^2$ for every subinterval sum of $r$. Summing the squared maxima over the $O(X)$ translations gives $O(XM Z^4)$ for $1\le M\le O(X)$. Thus the RH maximal-variance bound for $c$ also holds for $a$.
+
+For $h\ge1$ use the classical RH bound $|D_c|\ll\sqrt X Z^2$ and the local second moment $\int |D_c|^2\ll Xh Z^C$ in either window. The inequality $|z^4-(z-v)^4|\ll v|z|^3+v^4$ for $v\ge0$ shows that
+
+$$X^{-3}\int |D_c^4-D_a^4|\ll Z^C\bigl[(s/T)^2+(s/T)/\sqrt X\bigr].$$
+
+For $h<1$ at most a bounded number of integers are in each interval, and the total measure of intervals that contain integers is $O(Xh)$. The normalized bound becomes $O(Z^C(s/T)/X)$. Multiplication by $T^2/[B(1+s)^2]$ and integration gives respectively the factors $1$, $T\log(1+B)/(B\sqrt X)$, and $T\log(1+B)/(BX)$. All are polylogarithmically bounded through the original progression because $X>T^2L^{-A}$.
+
+For a residual region $\Omega$ retain the original removed pair, triple and total-span terms and additionally remove a pair gap at most $H=T^{5/8-\nu}$ or two incident edges at most $E=T^{3/4-\nu}$ whenever the total span is at most $D=T^{1-\nu}$. Use integer floors and $0<\nu<1/32$. For $n<m$, put $S^f_{j,\ell}(n,m)=\sum_{n+j<u<v<m-j,\ v-u>\ell}f(u)f(v)$. In the surviving range of spans at most $D$, the middle coefficient is exactly $S^f_{H,E}+S^f_{E,H}-S^f_{E,E}$. This counts both admissible alternatives in the three consecutive gaps, with the overlap subtracted. Beyond $D$ the original coefficient applies. Below the original total-span cutoff the coefficient is zero.
+
+For the mixed-cut bound fix a labeled edge of length at most $P$, its endpoints, and a total span at most $D$. For a specified incident edge of length at most $Q$, the two free offsets lie in $[-Q,Q]\times[-D,D]$. Use $Q=D$ if there is only the fixed edge. Constraints involving either fixed endpoint and the window clip each coordinate interval. Any remaining upper-gap constraint between the two free positions cuts out a diagonal band. Partition this band into a full-width rectangle and dyadic squares in its two boundary regions of length $O(Q+1)$. The fixed straight boundaries meet $O(1+(Q+1)/m)$ squares of side $m$. The accepted rectangles satisfy $\sum\sqrt{|I||J|}\ll\sqrt{(Q+1)(D+1)}\log(2D+2)$. On each rectangle the two free sums factor with their signs, and Cauchy–Schwarz with translated maximal variance bounds the sum of products over the anchor by $X\sqrt{|I||J|}L^C$. The second fixed endpoint has $O(P+1)$ choices, and each anchor is covered by $O(h)$ of the window parameter. Division by $X^3$ and the exact step average give $O((P+1)\sqrt{(Q+1)(D+1)}T^{-9/8}L^C)$. For $h<1$ the integer counting estimate gives the same adequate bound. Further upper-gap constraints just clip the rectangles or reduce the one diagonal-band width, so the estimate applies to the intersections in the finite inclusion-exclusion expansion.
+
+Write $N_\Omega(f)$ for the signed sum using this coefficient, the literal $J_B$ in both windows, and prefactor $(T/|\mathcal R|)\sum_k X_k^{-3}$. Finite expansion gives $\mathcal A(f)=U(f)+24(T/B)N_\Omega(f)$, with $U(f)$ the signed removed union. The original cluster bounds and the mixed-cut estimate apply to both sequences by maximal variance and the coefficient bound $O(Z)$. The new cuts use $(P,Q)=(H,D)$ and $(E,E)$, both of cost $O(T^{1/2-2\nu}L^C)$. The original removals cost $O(T^{1/2-\nu}L^C)$. Hence
+
+$$|N_\Omega(c)-N_\Omega(a)|\ll T^{-3/8-\nu}L^C.$$
+
+A strict signed saving below $-3/8$ for either coefficient is therefore equivalent to one for the other, after decreasing the saving if needed. The remaining estimate concerns the actual centered $a(n)$ and the entire weighted residual sum, including the finite-span jump and lower-order centered terms.
