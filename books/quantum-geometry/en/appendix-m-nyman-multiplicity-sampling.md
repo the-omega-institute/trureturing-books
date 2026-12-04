@@ -405,6 +405,56 @@ The bound holds for every $a>0$ and every real gap vector. The limit takes $a\to
 
 The remainder recurrence writes $F$ as $(4/\pi)\int_0^\infty u^2(1-Q_p(u))R_{L+1}(a,u^2)\,du$. With $h=S/u^2$, the bounds $h/(1+h)\le 1-Q_p(u)\le h$ put the normalized factor $u^2(1-Q_p(u))/S$ in $[0,1]$ and give its limit as one for each $u>0$. On a compact positive neighborhood of $a_0$, a constant multiple of $(1+u^2)^{-1}$ dominates $R_{L+1}(a,u^2)$. For $m=L=1$ at $a_0=1$, the remainder is $R_2(1,u^2)=3r+2r^2+r^3$, where $r=(1+u^2)^{-1}$. The Beta integrals above give $J_2(1)=35/4$. Applying the integral coefficient to an actual root displacement also requires the corresponding pole balance and a comparison with a truncated root.
 
+**The cubic correction and a quartic error bound.** The difference between the quadratic bound $J_{L+1}(a)S$ and $F(a,p)$ comes from the part of the rational deficit that its squared-gap approximation misses. Put
+$$
+H_p(u)=S-u^2(1-Q_p(u)),\qquad
+K(p)=\frac4\pi\int_0^\infty H_p(u)\,du .
+$$
+For $u>0$, the two rational bounds above give $0\le H_p(u)\le S^2/(u^2+S)$. The half-line Cauchy integral yields $0\le K(p)\le 2S\sqrt S$, including $S=0$. [Bound for the cubic mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_bound)
+
+For $G(a,p)=J_{L+1}(a)S-F(a,p)$, the same recurrence gives the sharper estimate
+$$
+0\le C_{L+1}(a)K(p)-G(a,p)\le J_{L+2}(a)S^2 .
+$$
+Indeed, $G$ is the integral of $H_p(u)R_{L+1}(a,u^2)$ with prefactor $4/\pi$. Subtracting it from $C_{L+1}(a)K(p)$ replaces the factor $R_{L+1}$ by $u^2R_{L+2}$. The inequality $0\le u^2H_p(u)\le S^2$ gives the quartic bound. It holds at every $a>0$ and for any fixed finite $L\ge1$, with no separation condition on the gaps. [Quartic error bound](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubic_quartic_bound)
+
+With the independent rate-one exponentials and the simplex coordinates above, put $Y=\sum_i p_i^2 X_i$, $d=L-1$, and $f_3(t)=\max(t,0)^{d+3/2}$. Then
+$$
+K(p)=\frac{8}{3\sqrt\pi}\,\mathbb E[Y^{3/2}]
+=2\int_{\Delta_d} f_3^{(d)}\!\left(\sum_i w_i p_i^2\right)\,dw .
+$$
+Since $\mathbb E[Y]=S$, the integrand $H_p(u)$ is the mean of $Y-u^2(1-e^{-Y/u^2})=\int_0^Y(1-e^{-t/u^2})\,dt$. Integrating first over $u>0$ gives $\int_0^Y\sqrt{\pi t}\,dt$. The radial change of variables then gives the simplex formula, with the same coordinate volume and at coincident or zero squared gaps. For equal $S=2$, the pair $(1,1)$ gives $K=5$, while $(\sqrt2,0)$ gives $K=4\sqrt2$. These values follow directly from the rational integrand and distinguish gap shapes that share the same quadratic coefficient. Applying this estimate to a zero still requires a pole balance and a comparison with a root of the balance truncated at the corresponding depth. [Fractional moment](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_fractional_moment) · [Simplex formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_simplex_integral)
+
+**The quartic and quintic corrections.** Keep $L\ge1$, $a>0$ and $m\ge0$, and use the same $R_j$, $C_j$, $J_j$ and $Y=\sum_i p_i^2X_i$. Write $h_k=\mathbb E[Y^k]/k!$, with $h_0=1$. Subtract the first $k$ exponential terms and put
+$$
+H_k(u)=u^{2k}\mathbb E\!\left[(-1)^k\left(e^{-Y/u^2}
+              -\sum_{0\le j<k}\frac{(-Y/u^2)^j}{j!}\right)\right],
+\quad
+A_k=\frac4\pi\int_0^\infty H_k(u)R_{L+k}(a,u^2)\,du .
+$$
+Here $H_0=Q_p$, so $A_0=I_L(a,p)$. For $u>0$, $0\le H_k(u)\le h_k$ and $u^2(h_k-H_k(u))=H_{k+1}(u)$. Let $K_k$ be $4/\pi$ times the half-line integral of $h_k-H_k$. At $k\ge1$, Taylor's integral remainder writes this integrand as
+$$
+\mathbb E\!\left[\frac{1}{(k-1)!}\int_0^Y(Y-t)^{k-1}(1-e^{-t/u^2})\,dt\right].
+$$
+Integrating first in $u$ gives $\sqrt{\pi t}$, and the remaining integral is a beta integral. At $k=0$, use the half-line deficit formula directly. The identity $C_{L+k}(a)-R_{L+k}(a,u^2)=u^2R_{L+k+1}(a,u^2)$ gives
+$$
+\begin{aligned}
+K_k&=\frac{2}{\Gamma(k+3/2)}\mathbb E[Y^{k+1/2}],\\
+A_k&=h_kJ_{L+k}(a)-C_{L+k}(a)K_k+A_{k+1},\\
+0&\le A_{k+1}\le h_{k+1}J_{L+k+1}(a).
+\end{aligned}
+$$
+The formulas hold for every nonnegative integer $k$, including zero gaps and coincident squared gaps. [Higher-order integral recurrence](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence) · [Euler's beta integral](https://dlmf.nist.gov/5.12.E1)
+
+The error $C_{L+1}(a)K(p)-G(a,p)$ after the cubic correction above is $A_2$. The mixed moment of two distinct exponential coordinates is one, and the second moment of one coordinate is two. Thus $h_2=(S^2+\sum_i p_i^4)/2$. Taking $k=2$ gives
+$$
+A_2=\frac{S^2+\sum_i p_i^4}{2}J_{L+2}(a)
+    -\frac{16}{15\sqrt\pi}C_{L+2}(a)\mathbb E[Y^{5/2}]
+    +A_3,\qquad
+0\le A_3\le \frac{\mathbb E[Y^3]}6 J_{L+3}(a).
+$$
+For fixed $a,m,L$, scaling every gap by a real $\lambda$ scales the first two terms by $|\lambda|^4$ and $|\lambda|^5$ and the error bound by $|\lambda|^6$. With $S=2$, $(1,1)$ and $(\sqrt2,0)$ give quartic coefficients $3J_{L+2}(a)$ and $4J_{L+2}(a)$ respectively. An actual root displacement also requires the corresponding pole balance at the same depth and comparison with a root of the truncated balance. [Quartic and quintic corrections](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction)
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

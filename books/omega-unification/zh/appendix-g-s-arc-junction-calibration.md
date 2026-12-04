@@ -17,7 +17,7 @@ $$
 
 若在 $0,eh,2eh$ 采样且 $s(t)=v t+o(t)$、$v>0$，当 $R,v$ 在正紧范围内，向量噪声不超过 $\delta\le c_0 h^2$ 时，$R$ 和 $\Phi$ 的最优确定误差量级分别为 $\delta/h^2$、$\delta h$。单侧导数为 $V=4Rj$、$A_e=-16R^2i-16eRk$，故 $W=\tfrac12s_1s_2(s_2-s_1)V\times A_e+o(h^3)$ 的长度与 $h^3$ 可比。噪声使其改变 $O(\delta h+\delta^2)$，归一化方向及 $R$ 因而改变 $O(\delta/h^2)$。相位也可写成 $\int_0^\rho w^2/((1+w^2)\sqrt{R^2-w^2})\,dw$，所以它对 $R,\rho$ 的偏导分别为 $O(h^3),O(h^2)$。用钟 $s_R(t)=v_{\rm obs}t/(4R)$ 固定观测的切向速度。改变 $R$ 后，三点的变化为 $O(|\Delta R|h^2)$，而相位变化与 $|\Delta R|h^3$ 可比。取中点作共同带噪数据即给出两个下界。若只观测接点和一个近点，可通过选取 $s=e\arcsin(\rho/R)/2$ 并绕接点旋转，在不同 $R$ 取得同一弦，故两点不足。
 
-已知侧别时，五个未标接点的读数还能恢复接点本身。由一侧的三个读数求单位法向 $n_+$ 和正偏距 $c$。对另一侧的两点 $Y_1,Y_2$，解 $n_-\cdot Y_1=n_-\cdot Y_2=c$、$n_-\cdot n_+=2c^2-1$。最后一个等式来自两个旋转后的法向 $(i\mp Rk)/\sqrt{1+R^2}$。在接点充分近处，该线性系统可逆。从前两行相减并除以弧长差，其极限行向量为旋转后的 $i,4Rj,n_+$，第三行有非零 $k$ 分量。求得 $n_-$ 后由 $(n_++n_-)/(2c)$ 精确读出接点，并应用同一径向相位公式。[有理平面和弦长复算](../replay/zero-pi-join-exact-three-vector-calibration.py)
+已知侧别时，五个未标接点的读数还能恢复接点本身。由一侧的三个读数求单位法向 $n_+$ 和正偏距 $c$。对另一侧的两点 $Y_1,Y_2$，解 $n_-\cdot Y_1=n_-\cdot Y_2=c$、$n_-\cdot n_+=2c^2-1$。最后一个等式来自两个旋转后的法向 $(i\mp Rk)/\sqrt{1+R^2}$。在接点充分近处，该线性系统可逆。从前两行相减并除以弧长差，其极限行向量为旋转后的 $i,4Rj,n_+$，第三行有非零 $k$ 分量。求得 $n_-$ 后由 $(n_++n_-)/(2c)$ 精确读出接点，并应用同一径向相位公式。[有理平面和弦长复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/zero-pi-join-exact-three-vector-calibration.py)
 
 在每侧各有两个带侧标的读数时，四个未标接点读数已经足够。设其缩放切向偏移趋于 $a,b,-c,-d$，其中 $0<a<b$、$0<c<d$，可能尺度位于一个固定的正紧区间。真坐标中，侧别 $e$ 的读数展开为 $i+vj+(-i-e k/R_0)v^2/2+O(v^3)$。对候选尺度 $|u|$，每侧两条平面约束与半径 $\sqrt{1+u^2}$ 的法向球面相交，给出两支。由第一行和两行的差商趋于 $i,j$，两支趋于 $i\pm |u|k$ 且交点一致横截。相容的两侧必须取相反支，因为点积应为 $1-u^2$。用带符号 $u$ 指定趋于 $i-euk$ 的法向 $M_e$。
 
@@ -36,7 +36,7 @@ $$
 \big[A^2+B^2U_+-U_-(C^2+E^2U_+)\big]^2
 -4U_+(AB-U_-CE)^2=0 .
 $$
-在候选根上逐一检验带符号等式和侧别约束。局部唯一性给出精确重建。[有理四次式复算](../replay/zero-pi-join-exact-three-vector-calibration.py)
+在候选根上逐一检验带符号等式和侧别约束。局部唯一性给出精确重建。[有理四次式复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/ch39-omega-research/replay/zero-pi-join-exact-three-vector-calibration.py)
 
 在未知单调钟模型下，四点接点误差的量级也是最优的。将整条轨迹在 $i,j$ 平面旋转 $\tau$，并将每个已观测切向弧长坐标 $v$ 替换为同侧的 $v-\tau$。当 $|\tau|\le c h$ 时，侧标与各侧顺序仍成立。若 $K$ 为旋转生成元，则 $KN_e(0)=N_e'(0)$，所以近接点读数对 $\tau$ 的导数为 $O(h)$，接点自身却移动 $|\tau|$ 量级。取 $|\tau|$ 为 $\delta/h$ 量级并用中点作噪声共同数据，得到下界。
 
