@@ -4853,6 +4853,81 @@ def verify_matched_prime():
                   'smooth',(15*tag(flat)/32).str(15),'smooth minus prime',paired.str(13),
                   'all-phase gap range', (3*gap/16).str(12),(gap/4).str(12))
 
+def verify_crt_window():
+    from math import gcd
+    from fractions import Fraction as F
+    units=[i for i in range(1,40) if gcd(i,40)==1]
+
+
+    def predicate(u):
+        return int((u%5==1)!=(u%8==1))
+
+
+    def bank():
+        return [[predicate(a*u) for u in units] for a in units]
+
+
+    def verify_crt_bank():
+        A=bank()
+        dot=lambda x,y:sum(a*b for a,b in zip(x,y))
+        H=[[1-2*w for w in row] for row in A]
+        assert len(units)==16
+        assert {u for u in units if predicate(u)}=={i for i in units if (i-1)%5==0 and (i-1)%8!=0 or (i-1)%5!=0 and (i-1)%8==0}
+        for i,j in product(range(16),repeat=2):
+            assert dot(A[i],A[j])==2+4*(i==j)
+            assert dot(H[i],H[j])==16*(i==j)
+        samples=[[int(i==j) for j in range(16)] for i in range(16)]+[list(range(16))]
+        for w in samples:
+            D=[dot(row,w) for row in A]
+            M=sum(w)
+            assert sum(D)==6*M
+            for j in range(16):
+                assert sum(row[j]*p for row,p in zip(A,D))-2*M==4*w[j]
+        # The normalized Fourier expansion of an indicator of one residue on either four-element factor is 1/4 on each factor character.
+        print('six residues giving a dark port',[u for u in units if predicate(u)])
+        print('all 16 setting rows: row size 6, distinct-row intersections 2, signed Hadamard Gram 16I')
+
+
+    verify_crt_bank()
+    A=bank()
+    with ctx.workprec(148):
+        edge=(arb(16385)/16384)**4096
+        for X in (4096,65536):
+            w=[arb(0) for _ in units]
+            marked=[arb(0) for _ in units]
+            exceptional,total=arb(0),arb(0)
+            excl_mark,all_mark=arb(0),arb(0)
+            for k,mu in prime_power_atoms(X,floor_certified(X*edge)):
+                weight=k*mu
+                total+=weight
+                v=arb(k)/X
+                H=(2*v*(v*v-1)/(1+v*v)**2)**2
+                all_mark+=weight*H
+                if gcd(k,40)==1:
+                    j=units.index(k%40)
+                    w[j]+=weight
+                    marked[j]+=weight*H
+                else:
+                    exceptional+=weight
+                    excl_mark+=weight*H
+            mass=sum(w)
+            assert (total-mass-exceptional).contains(0)
+            D=[sum(val*t for val,t in zip(row,w)) for row in A]
+            errs=[]
+            for i,value in enumerate(w):
+                rec=(sum(row[i]*d for row,d in zip(A,D))-2*mass)/4
+                errs.append((rec-value).abs_upper())
+                assert (rec-value).contains(0) and (rec-value).abs_upper()<arb('1e-33')
+            marked_ports=[sum(val*t for val,t in zip(row,marked)) for row in A]
+            recovered=(sum(marked_ports)/6+excl_mark)/total
+            assert (recovered-all_mark/total).contains(0) and (recovered-all_mark/total).abs_upper()<arb('1e-36')
+            print('CRT classical pooled mark',X,recovered.str(16),'unit-only pooled dark mark',(sum(marked_ports)/(16*mass)).str(16))
+            prob=D[0]/mass
+            print('CRT matched detour',X,'unit-weight dark probability',prob.str(16),
+                  'minus 3/8',(prob-arb(3)/8).str(12),'exceptional mass',exceptional.str(10))
+            print('CRT max progression bias',max(abs(t/mass-arb(1)/16) for t in w).str(12),
+                  'max certified absolute reconstruction error',max(errs).str(7))
+
 def verify_native_cycle_prime():
     from flint import acb
 
@@ -5404,6 +5479,7 @@ def verify_split_rotors():
     verify_binomial_exposure()
     verify_native_cycles()
     verify_native_cycle_prime()
+    verify_crt_window()
     verify_matched_prime()
     verify_stationary_clock()
     verify_optimal_stationary()
