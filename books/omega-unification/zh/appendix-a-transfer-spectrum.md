@@ -222,7 +222,7 @@ $$
 
 将每个 $p_i$ 或 $q_i$ 平分给带符号的凯莱相位 $\pm2\arctan(1/(2\gamma_i))$。以所得概率律 $W$ 为边缘，作交换对称的配对抽样，要求每个有序格（含对角格）的概率满足 $J_{ab}\ge\alpha W_aW_b$。两臂在同一标定平面内将相位编码为有向向量。仪器只保留两相位在圆上的短弧距离。共用零位即使随抽样变化，也会在距离中抵消。
 
-允许每臂相位误差随抽样变化，绝对值至多 $6.4\times10^{-10}$ 弧度。使两种总体概率律可以完全重合的最大 $\alpha$ 在 $[0.221862254,0.221862320]$ 内。取 $\alpha=1/4$，涉及第 $98$ 个纵标的各个非零距离区间仍可逐一辨认。记 $P=p_{98}/2$、$Q=q_{98}/2$。在这些区间的并集上，第一种制备的逐格下限给出概率下界，第二种制备的边缘质量与对角格下限给出概率上界。两界相差 $P-\tfrac32P^2-4Q+\tfrac32Q^2$。取零探测误差并选取相应的耦合可达到此差，故最小总变差介于 $0.0006965602$ 与 $0.0006965621$ 之间。[模型假设、锐界推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376791432) 若逐臂折叠再读取，[两次曝光的总变差界](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-two-folded-exposures-independent-origin)取决于零位是否独立于抽样。
+允许每臂相位误差随抽样变化，绝对值至多 $6.4\times10^{-10}$ 弧度。使两种总体概率律可以完全重合的最大 $\alpha$ 在 $[0.221862254,0.221862320]$ 内。取 $\alpha=1/4$，涉及第 $98$ 个纵标的各个非零距离区间仍可逐一辨认。记 $P=p_{98}/2$、$Q=q_{98}/2$。在这些区间的并集上，第一种制备的逐格下限给出概率下界，第二种制备的边缘质量与对角格下限给出概率上界。两界相差 $P-\tfrac32P^2-4Q+\tfrac32Q^2$。取零探测误差并选取相应的耦合可达到此差，故最小总变差介于 $0.0006965602$ 与 $0.0006965621$ 之间。[模型假设、锐界推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376791432) 设两臂在同一次给出无标签的精确余弦值 $\{\cos U,\cos(U+X)\}$。若给定实际相位差 $X$ 时，第一臂计入误差与共用偏移后的相位 $U$ 在圆周上均匀，则[可反演折叠相位律](appendix-h-randomized-hopf-readout.md#ou-shared-origin-cosine-pair-inversion)。 若逐臂折叠再读取，[两次曝光的总变差界](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-two-folded-exposures-independent-origin)取决于零位是否独立于抽样。
 
 若仪器只给出有限个延时读数，设各道采用同一标定时间步长，读数为 $y_n=(1-\eta)b_n+\eta a_n$，其中 $0\le\eta\le1$。每条序列的背景始终使用同一个正自伴收缩 $0\le T\le I$ 和同一个单位制备 $v$，故 $b_n=\langle v,T^n v\rangle=\int_0^1 t^n\,d\nu(t)$，其中 $\nu$ 是概率测度。设相干读数为 $a_n=k_n\mathbb E_\mu[\Re(z^n)]$，其中 $\mu$ 是共轭对称的相位概率律。泰卦双侧门 $q\mapsto uqu$ 取 $u=(1+i+j+k)/2$、$q_0=1$，故 $q_n=u^{2n}$。由 $u^2=u-1$ 和 $u^3=-1$，第 $2,3,4$ 步依次得到 $-u,1,u^2$。它们在 $1,i$ 张成的实平面上的投影范数平方，就是与初态的旋子重叠平方，故 $(k_2,k_3,k_4)=(1/2,1,1/2)$。
 
@@ -678,7 +678,7 @@ $$
 
 令 $J$ 在 $0.01,0.21,-0.19$ 上均匀取值。两路的绝对中点依次为 $(0.11,0.31,0.09)$ 与 $(0.09,0.11,0.29)$。比较边缘读数分布时，$0.09$ 与 $0.11$ 对应的质量相消，只剩各占 $1/3$ 的一个不同读数。抖动律与其反射的全变差为 $1$，两路读数分布的全变差为 $1/3$。若每个报告值可分别施加绝对误差，使两分布相同的最小误差半径为 $[R(0.31)-R(0.29)]/2\approx0.0004349$。此时把两个不同读数移到共同中点即可。更小的半径下，最大读数仍超出另一条路线的可报告范围。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7343606165) 若预算约束两档输入角律间的搬运量，则可用[两档复均值的共报见证](appendix-a-waist-design-corrections.md#ou-waist-heat-jitter-transport)。
 
-在实轴上，沿用 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的边界核。记 $C(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}$，原始平方读数为 $Q(x,y)=C(x,y)^2$。
+在实轴上，沿用 [§3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的边界核。记 $C(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}$，原始平方读数为 $Q(x,y)=C(x,y)^2$。 边界核还可将单份制备送入两个端口。[等长腰面路线的逐平面最优读出](appendix-g-fixed-clock-shutters.md#ou-waist-cauchy-two-ports)比较任意平面混合下的报告间隙。
 
 **固定噪声下的六道腰球面读数（模型算例，手工推导与区间复算）。** 取同端点、等长的一转与二转路线，在静态乘积时空中以相同的恒定亚光速行进，固有时间相同。用 Levi–Civita 联络输运同一根腰面单位指针，得到不同的方向 $w_1,w_2$。取共同的平行单位法向 $e_3$，则抵达指针 $v_i=(3w_i+4e_3)/5$ 在这根法线上的投影均为 $4e_3/5$。令 $\Delta=\|w_2-w_1\|$，有符号读头 $(w_2-w_1)\cdot v/(3\Delta^2)$ 依次读出 $-1/10,1/10$。[腰球面上的等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
@@ -775,7 +775,7 @@ $$
 
 ### 几份储存信号能辨认同一个隐藏相位？ {#ou-five-prime-station-registers}
 
-`ARGUED` 每批信号共用一个隐藏相位。在素数 $2$ 的五个零点相位上，若选取文中给出的正权使前两阶矩消失，则一份或两份信号给出与均匀圆周相位相同的通道。第三份信号使三阶矩可读；再保留一个半圆门位，还能检查方向及相位的沿用。 [详细推导与测量条件](appendix-a-prime-weights-at-critical-bandwidth.md#ou-prime-stations-with-shared-phase)
+`ARGUED` 每批信号共用一个隐藏相位。在素数 $2$ 的五个零点相位上，若选取文中给出的正权使前两阶矩消失，则一份或两份信号给出与均匀圆周相位相同的通道。第三份信号使三阶矩可读；再保留一个半圆门位，还能检查方向及相位的沿用。 [详细推导与测量条件](appendix-a-prime-weights-at-critical-bandwidth.md#ou-prime-stations-with-shared-phase) 在四模环中，[隐藏延迟槽](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-erased-delay-copies)可把首次可辨的份数从四提高到六。
 
 ### 固定四谱截止的有序两拍矩像 {#sec-ou-appa-ordered-gravity-clock}
 

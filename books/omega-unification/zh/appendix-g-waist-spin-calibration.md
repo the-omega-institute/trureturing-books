@@ -384,8 +384,8 @@ $$
 
 在共同的终点标架中，将等速腰面路线的末端指针登记为 $j$ 与 $(32039j-6840k)/32761$。两根指针在共同法线 $i$ 上的投影平方都为零。以同一组射线比较两根指针的强度时，可用两个零点高度的素数钟设定安装方位。在六个候选素数中，$p=11$ 对这对指针给出最大的最坏安装分辨率。[射线、曝光与误差半径](appendix-g-finite-clock-calibration.md#ou-two-height-prime-intensity)若两高度曝光不等，或须在读高度前分配多只钟的曝光，可保证的分辨率取决于哪些权重和安装方位由各钟共用。[两高度的曝光误差与配额](appendix-g-fixed-clock-shutters.md#ou-two-height-exposure-weights)
 
-<a id="ou-waist-gram-rank-and-rotor-orbits"></a><a id="ou-waist-real-gram-rotor-orbits"></a>
-`MODEL / ARGUED` 固定记忆线 $\mathbb Ri$，并以同一对 $i,j$ 为实 Gram 秩的参照。对单位指针 $v=(a,b,c)$，记忆报告是 $(a^2,1-a^2)$，而 $(i,j,v)$ 的 Gram 行列式是 $c^2$。$j$、$u=(0,-3,4)/5$ 与 $w=(0,32039,-6840)/181^2$ 的报告均为 $(0,1)$，行列式依次为 $0,16/25,46785600/1073283121$，秩依次为 $2,3,3$。用 $1+2i$ 共轭一步就从 $j$ 到 $u$，故同轨可以异秩。这套门用 $1\pm2i,1\pm2j,1\pm2k$ 作共轭，每次只在分母引入因子 $5$，从坐标极点出发的任意有限门词分母都整除某个 $5^n$。$w$ 的最简分母为 $181^2$，故 $u,w$ 同秩却异轨。固定记忆时，实 Gram 秩与这套旋子门的轨道等价不可比。[模方五的冻结恒等式](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five) · [两个精确反例](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320)
+<a id="ou-waist-gram-rank-and-rotor-orbits"></a><a id="ou-waist-memory-gram-orbits"></a><a id="ou-waist-real-gram-rotor-orbits"></a>
+`MODEL / ARGUED` 固定记忆线 $\mathbb Ri$，并以同一对 $i,j$ 为实 Gram 秩的参照。对单位指针 $v=(a,b,c)$，记忆报告是 $(a^2,1-a^2)$，而 $(i,j,v)$ 的 Gram 行列式是 $c^2$。$j$、$u=(0,-3,4)/5$ 与 $w=(0,32039,-6840)/181^2$ 的报告均为 $(0,1)$，行列式依次为 $0,16/25,46785600/1073283121$，秩依次为 $2,3,3$。用 $1+2i$ 共轭一步就从 $j$ 到 $u$，故同轨可以异秩。这套门用 $1\pm2i,1\pm2j,1\pm2k$ 作共轭，每次只在分母引入因子 $5$，从坐标极点出发的任意有限门词分母都整除某个 $5^n$。$w$ 的最简分母为 $181^2$，故 $u,w$ 同秩却异轨。固定记忆时，实 Gram 秩与这套旋子门的轨道等价不可比。[模方五的冻结恒等式](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five) · [两个精确反例](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320) 具体地，$(1+2i)j(1-2i)/5=u$。
 
 **用成对曝光匹配四次相位（`MODEL / ARGUED`）。** 将第二根指针记为 $w$。对单位指针 $u=(a,b,c)$，每次曝光沿 $j,k,(3j+4k)/5$ 读取三个带标签的投影平方，由此恢复复横坐标 $b+ic$ 的平方。将同一指针的两个副本绕 $i$ 分别转过 $\alpha+\gamma_1\log181$ 与 $-(\alpha+\gamma_2\log181)$。半数曝光对共用同一次零点出现，其余允许任意可交换配对，两臂各自都从截至高度 $T$ 的正零点按解析重数均匀抽取。先将同一对恢复出的平方相乘，再取总体均值。共同原点 $\alpha$ 消去，读数为 $g(b+ic)^4$，其中 $g=(1+\mathbb E\cos(2(\gamma_1-\gamma_2)\log181))/2$，期望取在可自由配对的那一半。 [经典 RH 输入 $\rho=1/2+i\gamma$](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
@@ -519,7 +519,7 @@ $$
 
 令 $d=\beta-\alpha$、$s=\beta+\alpha$。改变模态 $0$ 计数的信号块须与反向改变该计数的参考块配对。用信号块虚部的极因子作匹配，实迹配对消去依赖 $b$ 的实部。令 $v=(\mathbb E\cos(dt),\mathbb E\cos(st))$，取 $w=(4.1519,-1)/5.1519$，固定二值探测器的点击概率为 $1/2+\sigma(\sqrt6/50)w\cdot v$。对所有允许的时延分布，两路点击概率分别在 $1/2$ 的两侧，各自离 $1/2$ 超过 $0.0005154$，两路相隔超过 $0.0010308$。因此，总体点击概率的报告若有严格小于 $0.0005154$ 的绝对误差，仍可用 $1/2$ 判路。
 
-为给出最坏情形差值的上界，让两路共用一个对称时延分布，在 $\pm0.205254$ 上均分总质量 $0.6103704$，在 $\pm0.26$ 上均分其余质量。对两个记忆窗取平均，再用两路平均态之差的半迹范数控制点击概率差，若两路共用同一参考态且该态与信号独立，则对同一五槽读出下的所有固定二值探测器，最坏情形差值都在 $0.0010320$ 以下。[固定探测器的上下界与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7321147826)
+为给出最坏情形差值的上界，让两路共用一个对称时延分布，在 $\pm0.205254$ 上均分总质量 $0.6103704$，在 $\pm0.26$ 上均分其余质量。对两个记忆窗取平均，再用两路平均态之差的半迹范数控制点击概率差，若两路共用同一参考态且该态与信号独立，则对同一五槽读出下的所有固定二值探测器，最坏情形差值都在 $0.0010320$ 以下。[固定探测器的上下界与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7321147826) 在同一组四频上，[两份信号自身的零总谱能配对](appendix-h-four-spectrum-clock-readings.md#ou-waist-zero-energy-spin)也能保留相位。[窗内占据计数](appendix-h-four-spectrum-clock-readings.md#ou-waist-occupation-count)则直接改变这两份信号的相干。
 
 ## 擦去安装标签后的重复读数 {#ou-waist-erased-angle-risk}
 
