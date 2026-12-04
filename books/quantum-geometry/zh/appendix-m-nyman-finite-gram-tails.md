@@ -737,44 +737,22 @@ H_{26,3}^-&\le1/S_{26}\le H_{26,3}^+.
 \end{aligned}
 $$
 
-因 $0\le z\le1/2$，这些残差同时证明倒数界与嵌套；嵌套本身不控制改变中点后的完整误差。以 $H_{26,3}^{\pm}$ 代入前述求积，明确写成
+因 $0\le z\le1/2$，这些残差证明倒数界与嵌套；嵌套本身不控制改变中点后的完整误差。在本节前述求积及误差体定义中，以 $H_{26,3}^{\pm}$ 替换 $H_{26}^{\pm}$，给 $L,U,D,m,b,\widehat q,\omega$ 加下标 $3$，得到 $\mathcal C_{26}^{(3)},\mathcal B_{26}^{(3)}$。具体地，
 
 $$
-\begin{aligned}
-L_3&=\tfrac12t(1+t+2t^2)G^-(t)H_{26,3}^-(t^4),&
-U_3&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{26,3}^+(t^4),\\
-D_3&=(U_3-L_3)/2,&m_3&=(U_3+L_3)/2,\\
-b_3&=\int_0^1 4t^3D_3(t)Q(t^4)\,dt,&
-\widehat q_3&=\int_0^1 4t^3m_3(t)Q(t^4)\,dt,\\
-\omega_{3,i}&=\int_0^1 4t^3D_3(t)\beta_i(t^4)\,dt,&b_3&=Z\omega_3.
-\end{aligned}
+b_3=\int_0^1 4t^3D_3Q(t^4)\,dt,\quad
+\widehat q_3=\int_0^1 4t^3m_3Q(t^4)\,dt,\quad
+\omega_{3,i}=\int_0^1 4t^3D_3\beta_i(t^4)\,dt,\quad b_3=Z\omega_3.
 $$
 
-倒数乘积次数变为 $2891,3102$，$D_3,m_3$ 次数均为 $12423$，全部 $50$ 个分量被积式次数至多 $13266$。保留完整 Jacobian $4t^3$，重算全部 $25$ 个中点坐标和 $211$ 个 Bernstein 质量；不沿用旧中点。定义
+倒数乘积次数为 $2891,3102$，$D_3,m_3$ 次数均为 $12423$，全部 $50$ 个分量被积式次数至多 $13266$。保留完整 Jacobian $4t^3$，重算全部 $25$ 个中点坐标和 $211$ 个质量，不沿用旧中点。相同的可测比值 $(K(t^4)/S_{26}(t^4)-m_3)/D_3$ 在分母为零处取零，证明
 
 $$
-\begin{aligned}
-\mathcal C_{26}^{(3)}&=\left\{\int_0^1 4t^3D_3(t)Q(t^4)\xi(t)\,dt:
- \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
-\mathcal B_{26}^{(3)}&=\{Z\eta:|\eta_i|\le\omega_{3,i}\},&
-q-\widehat q_3&\in\mathcal C_{26}^{(3)}\subseteq\mathcal B_{26}^{(3)},\qquad
+q-\widehat q_3\in\mathcal C_{26}^{(3)}\subseteq\mathcal B_{26}^{(3)},\qquad
 \pm b_3\in\mathcal C_{26}^{(3)}.
-\end{aligned}
 $$
 
-归属证明仍取 $(K(t^4)/S_{26}(t^4)-m_3)/D_3$，分母为零处取零。$D_3\ge0$、$D_3(0)=1/16$ 和内部 Bernstein 正性使全部新质量严格正。对 $y_M^{(3)}=\mathsf J_M\widehat q_3$，完成平方给出
-
-$$
-\begin{aligned}
-\mathcal F_M^{(3)}(e)&=(Ay_M^{(3)}-\widehat q_3-e)^{\top}
- A^{-1}(Ay_M^{(3)}-\widehat q_3-e),\\
-\mathcal F_M^{(3)}(q-\widehat q_3)&=
- \left\lVert T(e_1-Z_0y_M^{(3)})-w_*\right\rVert_2^2,&
-w_*&=T(e_1-Z_0A^{-1}q),\\
-e^{\top}Je&\le W_3(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{3,i}\omega_{3,j}
- \quad(e\in\mathcal B_{26}^{(3)}).
-\end{aligned}
-$$
+$D_3\ge0$、$D_3(0)=1/16$ 与内部 Bernstein 正性使全部新质量严格正。沿用完整平方误差与有符号代价的定义，置 $y_M^{(3)}=\mathsf J_M\widehat q_3$，并将 $\widehat q,e,\omega$ 分别代入 $\widehat q_3,e,\omega_3$，即得 $\mathcal F_M^{(3)},W_3$。仍有 $\mathcal F_M^{(3)}(q-\widehat q_3)=\lVert T(e_1-Z_0y_M^{(3)})-w_*\rVert_2^2$，其中 $w_*=T(e_1-Z_0A^{-1}q)$。
 
 首截止核不变，仍有 $50$ 个负有序项，最小值 $-629274360$；新的有理界为 $0.93181424<b_3^{\top}\mathsf J_{26}b_3<0.93181425$、$0.93181430<W_3(\mathsf J_{26})<0.93181431$。这仍只是锚能量。沿用 $N=4096$ 的完整逆序夹逼，重算端点得到
 
@@ -797,18 +775,7 @@ $$
 
 这里 $R_N$ 使用相位 $N$ 的部分和，$R_{\mathrm{glob}}$ 使用循环移位不变的原始部分和极差；两者都保留有限 Abel 边界项，再令边界项趋零。它们给出相同形式的 Loewner 夹逼与相位统一尾界，无须枚举完整共同周期。
 
-**有限截止保留每个混合项。** 取 $N=8192$、$d_M=y_M^{(3)}-y_N^{(3)}$。前述完整展开适用于新的中点和质量：
-
-$$
-\begin{aligned}
-\mathcal F_M^{(3)}(e)&\le e^{\top}\mathsf J_Ne-2d_M^{\top}e
- +d_M^{\top}A_Nd_M+(y_M^{(3)})^{\top}(A-A_N)y_M^{(3)}\\
- &\le W_3(\mathsf J_N)+2\sum_i\omega_{3,i}|(Z^{\top}d_M)_i|
- +d_M^{\top}A_Nd_M\\
- &\qquad+\frac{(y_M^{(3)})^{\top}\mu y_M^{(3)}}N
- +\frac{R_N\lVert y_M^{(3)}\rVert^2}{N(N+1)}.
-\end{aligned}
-$$
+**有限截止保留每个混合项。** 取 $N=8192$、$d_M=y_M^{(3)}-y_N^{(3)}$，在[整盒有限预算公式](#sec-appm-nyman-k25-seventh-order-certificate)中以本节 $y_M^{(3)},\omega_3,W_3$ 代入 $y_M,\omega,W$；完整保留 $-2d_M^{\top}e$、Gram 位移及周期尾部。
 
 逐一精确计算 $26\le M\le511$ 的全部 $486$ 个有理预算，唯一最大值在 $M=26$，位于 $(0.99983741,0.99983742)$。参考核有 $14$ 个负有序项，尾部所用 $\mathsf J_{512}$ 核有 $16$ 个；上述绝对代价保留了它们。粗各向同性充分预算的峰值反而在 $M=28$，位于 $(1.02275613,1.02275614)$，但直接完整端点夹逼为 $0.99940824<\mathcal F_{28}^{(3)}(-b_3)<0.99949252$。粗上界越过一没有证明障碍，也没有定位实际误差的最大处。
 
@@ -868,112 +835,157 @@ $$
 
 三次修复保留一阶包络原有的中点及失败证明。新旧中点不同，不能由包络嵌套排序实际误差；两个合成端点也没有被认定为真实误差。这个固定二十六函数空间的界不证明增长维数的 Nyman 稠密性、零点单重性、Hecke／Dedekind／Artin GRH 或独立 RH 证明，推导不使用另行冻结的经典 RH 定理。
 
-## 二十七函数空间：首截止失败与极限中心成功 {#sec-appm-nyman-k27-first-cutoff-classification}
+## 二十七函数空间：首截止失败与最终整盒控制 {#sec-appm-nyman-k27-first-cutoff-classification}
 
-扩大原生空间会同时改变 Gram 位移和中点。下面的一阶新包络给出一个对照：首截止完整误差超过一，同一个误差盒却允许极限中心统一小于一。这是**手工推导，未在 Lean 中形式化**；上一节各包络保留自己的原中点与失败或成功证明。
+扩大原生空间会同时改变 Gram 位移和中点。一阶与三次 $\Phi_{27}$ 包络在首截止都失败，却各有统一小于一的极限中心；三次包络还能给出充分数值截止。这是**手工推导，未在 Lean 中形式化**。以下用 $r=1,3$ 并列保留两组中点；不覆盖先前各包络的失败或成功证明。
 
-将[原生模型](#sec-appm-nyman-k26-first-cutoff-obstruction)中的函数范围扩至 $1\le k\le27$，坐标范围改为 $2\le k\le27$；相应重定义 $T,Z_0,v_j,A_M,A,\mathsf J_M,q,B$，仍在实 $L^2(0,\infty)$ 中满足 $\sum_kc_k/k=1$。首 $26$ 行独立：行关系的第二十七坐标先给出加权和为零，再按 $k=26,\ldots,2$ 下降消去，最后消去第一行系数。因此 $A_M$ 恰在整数 $M\ge27$ 正定，且 $0\preceq A-A_N\preceq(B/N)I$。
+将[原生模型](#sec-appm-nyman-k26-first-cutoff-obstruction)扩至函数 $1\le k\le27$、坐标 $2\le k\le27$，重定义 $T,Z_0,v_j,A_M,A,\mathsf J_M,q,B$，仍在实 $L^2(0,\infty)$ 中满足 $\sum_kc_k/k=1$。行关系的第二十七坐标给出加权和为零，再按 $k=26,\ldots,2$ 下降消元，最后消去第一行系数。因此首 $26$ 行独立，$A_M$ 恰在整数 $M\ge27$ 正定，且 $0\preceq A-A_N\preceq(B/N)I$。
 
-保留三次 $\Phi_{26}$、七阶 $\Phi_{25}$、六十三阶 $P_{23}$ 及所有已用倒数因子，只乘入
+保留三次 $\Phi_{26}$、七阶 $\Phi_{25}$、六十三阶 $P_{23}$ 及所有已用倒数因子，只改变新增因子的阶数：
 
 $$
 \begin{aligned}
 \Phi_{27}(x)&=1+x^9+x^{18},&z&=1-\Phi_{27}/3\in[0,2/3],\\
-h^-&=(1+z)/3,&h^+&=h^-+z^2,\\
-\Phi_{27}h^-&=1-z^2,&\Phi_{27}h^+-1&=(\Phi_{27}-1)z^2\ge0,\\
+h_r^-&=\tfrac13\sum_{j=0}^r z^j,&h_r^+&=h_r^-+z^{r+1},\\
+\Phi_{27}h_r^-&=1-z^{r+1},&\Phi_{27}h_r^+-1&=(\Phi_{27}-1)z^{r+1}\ge0,\\
+h_3^--h_1^-&=z^2(1+z)/3,&h_1^+-h_3^+&=z^2(1+z)(2/3-z)\ge0,\\
 S_{27}&=S_{26}\Phi_{27}=\prod_{d=2}^{27}\Phi_d,&Q_k&=R_kS_{27}/P_k,\\
-H_{27}^{\pm}&=H_{26,3}^{\pm}h^{\pm},&H_{27}^-&\le1/S_{27}\le H_{27}^+.
+H_{27,r}^{\pm}&=H_{26,3}^{\pm}h_r^{\pm},&H_{27,r}^-&\le1/S_{27}\le H_{27,r}^+.
 \end{aligned}
 $$
 
-在 $[0,1]$ 上 $1\le\Phi_{27}\le3$，各因子非负。分母次数为 $229$，每个非负 $Q_k$ 次数为 $228$，且 $S_{27}(1)=80313433200$；所有 $P_k$ 均整除分母，$P_4$ 中的两个分圆因子没有重复。原生生成级数仍给出 $q=\int_0^1QK/S_{27}\,dx$。以此前的求积因子 $G^{\pm}$ 重建
+在 $[0,1]$ 上 $1\le\Phi_{27}\le3$，所有因子非负；残差同时证明倒数界与嵌套。分母次数为 $229$，每个非负 $Q_k$ 次数为 $228$，且 $S_{27}(1)=80313433200$。所有 $P_k$ 均整除分母，$P_4$ 的分圆因子没有重复。生成级数给出 $q=\int_0^1QK/S_{27}\,dx$。以此前求积因子 $G^{\pm}$ 对每个 $r$ 重建
 
 $$
 \begin{aligned}
-L&=\tfrac12t(1+t+2t^2)G^-(t)H_{27}^-(t^4),&
-U&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{27}^+(t^4),\\
-D&=(U-L)/2,&m&=(U+L)/2,\\
-b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
-\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt.
+L_r&=\tfrac12t(1+t+2t^2)G^-(t)H_{27,r}^-(t^4),&
+U_r&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{27,r}^+(t^4),\\
+D_r&=(U_r-L_r)/2,&m_r&=(U_r+L_r)/2,\\
+b_r&=\int_0^1 4t^3D_r(t)Q(t^4)\,dt,&
+\widehat q_r&=\int_0^1 4t^3m_r(t)Q(t^4)\,dt.
 \end{aligned}
 $$
 
-倒数乘积次数为 $2909,3138$；$D,m$ 次数均为 $12567$，分量被积式次数至多 $13482$。全部 $52$ 个上下分量矩重算，原有 $25$ 个中点坐标全部改变，不能沿用二十六函数输入。写 $\beta_i(x)=\binom{228}{i}x^i(1-x)^{228-i}$、$Q=Z\beta$，定义
+完整 Jacobian 是 $4t^3$。各组均重算全部 $52$ 个分量矩；一阶时原有 $25$ 个中点坐标全部改变，三次时全部 $26$ 个中点坐标再次改变。次数为
+
+| 阶数 $r$ | $H_{27,r}^-,H_{27,r}^+$ | $D_r,m_r$ | 分量被积式至多 |
+| --- | --- | --- | --- |
+| $1$ | $2909,3138$ | $12567$ | $13482$ |
+| $3$ | $2945,3174$ | $12711$ | $13626$ |
+
+写 $\beta_i(x)=\binom{228}{i}x^i(1-x)^{228-i}$、$Q=Z\beta$，定义
 
 $$
 \begin{aligned}
-\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt\quad(0\le i\le228),&b&=Z\omega,\\
-\mathcal C_{27}&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+\omega_{r,i}&=\int_0^1 4t^3D_r(t)\beta_i(t^4)\,dt\quad(0\le i\le228),&b_r&=Z\omega_r,\\
+\mathcal C_{27}^{(r)}&=\left\{\int_0^1 4t^3D_r(t)Q(t^4)\xi(t)\,dt:
  \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},\\
-\mathcal B_{27}&=\{Z\eta:|\eta_i|\le\omega_i\},&
-q-\widehat q&\in\mathcal C_{27}\subseteq\mathcal B_{27},\qquad\pm b\in\mathcal C_{27}.
+\mathcal B_{27}^{(r)}&=\{Z\eta:|\eta_i|\le\omega_{r,i}\},&
+q-\widehat q_r&\in\mathcal C_{27}^{(r)}\subseteq\mathcal B_{27}^{(r)},\qquad\pm b_r\in\mathcal C_{27}^{(r)}.
 \end{aligned}
 $$
 
-求积和倒数残差给出 $L\le K(t^4)/S_{27}(t^4)\le U$；同一个可测比值 $(K(t^4)/S_{27}(t^4)-m)/D$ 在分母为零处置零，证明实际误差归属。常值选择给出两端点。$D\ge0$、$D(0)=1/16$ 与内部 Bernstein 正性使全部 $229$ 个质量严格正。
+求积与倒数界给出 $L_r\le K(t^4)/S_{27}(t^4)\le U_r$；取可测比值 $(K(t^4)/S_{27}(t^4)-m_r)/D_r$，在分母为零处置零，即证归属。常值选择给出合成端点。$D_r\ge0$、$D_r(0)=1/16$ 和内部 Bernstein 正性使每组 $229$ 个质量严格正。嵌套不排序不同中点的完整误差。
 
-**完整误差和锚能量的分离。** 对 $y_M=\mathsf J_M\widehat q$、$u=\widehat q+e$，完成平方给出
+**完整误差与锚能量分开比较。** 对 $y_M^{(r)}=\mathsf J_M\widehat q_r$、$u=\widehat q_r+e$，完成平方给出
 
 $$
 \begin{aligned}
-\mathcal F_M(e)&=(Ay_M-u)^{\top}A^{-1}(Ay_M-u)\\
- &=y_M^{\top}Ay_M-2y_M^{\top}u+u^{\top}A^{-1}u,\\
-e^{\top}Je&\le W(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_i\omega_j
- \quad(J\succ0,\ e\in\mathcal B_{27}).
+\mathcal F_M^{(r)}(e)&=(Ay_M^{(r)}-u)^{\top}A^{-1}(Ay_M^{(r)}-u)\\
+ &=(y_M^{(r)})^{\top}Ay_M^{(r)}-2(y_M^{(r)})^{\top}u+u^{\top}A^{-1}u,\\
+e^{\top}Je&\le W_r(J):=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{r,i}\omega_{r,j}
+ \quad(J\succ0,\ e\in\mathcal B_{27}^{(r)}).
 \end{aligned}
 $$
 
-第一式是 $T(e_1-Z_0y_M)$ 与 $T(e_1-Z_0A^{-1}u)$ 的平方距离；仅在实际误差处，后者才是实际仿射极小方向。所有有序核项均计入绝对代价。首截止核的 $52441$ 个条目最小值为 $2$，没有负项，故 $W(\mathsf J_{27})=b^{\top}\mathsf J_{27}b$，且 $0.98073308<W(\mathsf J_{27})<0.98073309<1$。
+这是 $T(e_1-Z_0y_M^{(r)})$ 与 $T(e_1-Z_0A^{-1}u)$ 的平方距离；仅在实际误差处，后者才是实际仿射极小方向。首截止核不随包络改变，其 $52441$ 个有序条目最小值为 $2$，没有负项。因此 $W_r(\mathsf J_{27})=b_r^{\top}\mathsf J_{27}b_r$，但它不控制完整首截止误差。
 
-但完整端点仍会失败。将此前的 CRT 均值与含边界项的有限 Abel 证明用于全部 $351$ 对新留数，短周期至多 $702$。重新计算相位部分和后，置
+复用全部 $351$ 个留数对的 CRT 均值及含边界项的有限 Abel 证明，短周期至多 $702$。重算相位部分和得到
 
 $$
 \begin{aligned}
-R_{4096}&=\frac{627099354029}{7967602500},&
-R_{8192}&=\frac{22692416845961}{295699458600},\\
-A_{\pm,N}&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,&
-0&\prec A_{-,N}\preceq A\preceq A_{+,N}.
+R_{4096}&=\frac{627099354029}{7967602500},&R_{8192}&=\frac{22692416845961}{295699458600},\\
+A_{\pm,N}&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,&0&\prec A_{-,N}\preceq A\preceq A_{+,N}.
 \end{aligned}
 $$
 
-对 $y=y_{27}$、$u=\widehat q+\sigma b$，$\sigma\in\{-1,1\}$，在 $N=4096,8192$ 的正定逆序给出
+正 LDL 检查和逆序给出完整端点夹逼；对 $y=y_{27}^{(r)}$、$u=\widehat q_r+\sigma b_r$、$\sigma\in\{-1,1\}$，在 $N=4096,8192$ 有
 
 $$
 y^{\top}A_{-,N}y-2y^{\top}u+u^{\top}A_{+,N}^{-1}u
- \le\mathcal F_{27}(\sigma b)\le
+ \le\mathcal F_{27}^{(r)}(\sigma b_r)\le
 y^{\top}A_{+,N}y-2y^{\top}u+u^{\top}A_{-,N}^{-1}u.
 $$
 
-两种精确算法匹配的有理夹逼为
+| 阶数 $r$ | $W_r(\mathsf J_{27})$ 的严格区间 | $\mathcal F_{27}^{(r)}(-b_r)$ 的严格区间 | $\mathcal F_{27}^{(r)}(b_r)$ 的严格区间 |
+| --- | --- | --- | --- |
+| $1$ | $(0.98073308,0.98073309)$ | $(1.05245626,1.05253648)$ | $(0.88120080,0.88142447)$ |
+| $3$ | $(0.94714133,0.94714134)$ | $(1.01617484,1.01625496)$ | $(0.85505813,0.85528120)$ |
+
+**两个短原生见证。** 以下坐标按 $k=2,\ldots,27$ 排列，各自只需同组已接受的矩及 $255$ 行。固定
 
 $$
 \begin{aligned}
-1.05245626&<\mathcal F_{27}(-b)<1.05253648,\\
-0.88120080&<\mathcal F_{27}(b)<0.88142447.
+\zeta_1&=\tfrac1{1000}(-6,-7,-5,-16,-4,-8,-5,-37,16,-5,8,-34,-3,
+27,21,20,30,29,16,33,31,27,29,40,62,197)^{\top},\\
+\zeta_3&=\tfrac1{1000}(-6,-8,-5,-17,-3,-8,-4,-37,19,-3,10,-33,-1,
+31,23,24,32,34,17,37,34,31,30,44,65,206)^{\top}.
 \end{aligned}
 $$
 
-**短原生见证。** 更直接的下界只用 $255$ 行及同一组已接受的矩。令 $u=\widehat q-b$，按 $k=2,\ldots,27$ 排列，固定
-
-$$
-\zeta=\frac1{1000}(-6,-7,-5,-16,-4,-8,-5,-37,16,-5,8,-34,-3,
-27,21,20,30,29,16,33,31,27,29,40,62,197)^{\top}.
-$$
-
-由 $u^{\top}A^{-1}u\ge2\zeta^{\top}u-\zeta^{\top}A\zeta$ 和原生尾界，保留完整交叉项和尾项扣除后得到
+令 $y=y_{27}^{(r)}$、$u=\widehat q_r-b_r$。由 $u^{\top}A^{-1}u\ge2\zeta_r^{\top}u-\zeta_r^{\top}A\zeta_r$ 和原生尾界，保留完整交叉项和尾项扣除后得到
 
 $$
 \begin{aligned}
-\mathcal F_{27}(-b)&\ge L_{\mathrm{short}},\\
-L_{\mathrm{short}}&=\sum_{j=1}^{255}
- \frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta)^2}{j(j+1)}
- -2(y-\zeta)^{\top}u-\frac B{256}\lVert\zeta\rVert^2,\\
-1.04158105&<L_{\mathrm{short}}<1.04158106.
+\mathcal F_{27}^{(r)}(-b_r)&\ge L_{\mathrm{short},r}
+ :=\sum_{j=1}^{255}\frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta_r)^2}{j(j+1)}
+ -2(y-\zeta_r)^{\top}u-\frac B{256}\lVert\zeta_r\rVert^2,\\
+1.04158105&<L_{\mathrm{short},1}<1.04158106,&
+1.00506057&<L_{\mathrm{short},3}<1.00506058.
 \end{aligned}
 $$
 
-**极限中心却能控制整个误差盒。** 取 $y_\infty=A^{-1}\widehat q$，则 $\mathcal F_\infty(e)=e^{\top}A^{-1}e\le e^{\top}\mathsf J_{27}e<0.98073309$ 对全部 $e\in\mathcal B_{27}$ 成立。因 $A_M\to A\succ0$，逆连续性使 $y_M\to y_\infty$；固定误差盒紧致，完整二次式遂一致收敛。因此所有足够大截止也有整盒小于一的控制，这里没有给出数值截止或最早截止。
+**极限中心成功不等于首截止成功。** 对每个 $r$ 取 $y_\infty^{(r)}=A^{-1}\widehat q_r$，则 $\mathcal F_\infty^{(r)}(e)=e^{\top}A^{-1}e\le e^{\top}\mathsf J_{27}e\le W_r(\mathsf J_{27})<1$ 在各自整盒上成立。因此不存在全候选障碍。逆连续性和固定盒的紧致性证明所有足够大截止也统一成功；一阶包络尚无数值截止。
 
-幂基积分与直接有理求逆，对照分圆递归、二项倒数、节点插值、移位矩与无分数正 LDL 求解，匹配全部 $52$ 个矩、$229$ 个正质量及 $52441$ 个核项，求解残差均为零。这是同一工作者的两种大型算法。另行独立解析评审通过 $6974$ 个小型精确断言；短见证的独立条件重放通过 $3334$ 个断言，以已接受的大型矩为输入，没有独立重建它们，也不是 Lean 核验。[推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7467)。
+**三次包络的充分截止。** 完整误差恒等式保留所有混合项：
 
-失败见证是共同可测选择体内的合成端点，不是实际矩误差的下界。极限中心成功排除了每个候选都失败的结论，也不能把首截止失败外推到所有后续截止。这一固定空间比较不提供增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH；没有使用另行冻结的经典 RH 定理。
+$$
+e^{\top}\mathsf J_Me+(y_M^{(3)})^{\top}(A-A_M)y_M^{(3)}-\mathcal F_M^{(3)}(e)
+ =(\widehat q_3+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q_3+e)\ge0.
+$$
+
+逆序使已计算的首截止有符号代价控制全部后续锚能量：$e^{\top}\mathsf J_Me\le e^{\top}\mathsf J_{27}e\le W_3(\mathsf J_{27})$。无须重算后续核。按[中心逆区间证明](#sec-appm-nyman-k25-seventh-order-certificate)重算
+
+$$
+\begin{aligned}
+L_0&=(A_{4096}+(B/4096)I)^{-1},&\mathcal D_0&=\mathsf J_{512}-L_0,\\
+R_0&=\max_k\sum_l|\mathcal D_{0,kl}|,&y_c&=(\mathsf J_{512}-\mathcal D_0/2)\widehat q_3.
+\end{aligned}
+$$
+
+对 $M\ge512$，$L_0\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512}$。同一标量极化给出 $\lVert y_M^{(3)}-y_c\rVert^2\le(R_0/4)\widehat q_3^{\top}\mathcal D_0\widehat q_3$，不要求矩阵交换或 $\mathcal D_0$ 可逆。相位不变的原始部分和极差与向外有理界给出
+
+$$
+\begin{aligned}
+W_3(\mathsf J_{27})&<\frac{47357067}{50000000},&R_0&<1120,&\widehat q_3^{\top}\mathcal D_0\widehat q_3&<\frac{185321}{12500000},\\
+\lVert y_c\rVert&<\frac{829}{500},&\sqrt{1120\cdot\frac{185321}{12500000}}&<\frac{40749}{10000},&\lVert y_M^{(3)}\rVert&<\frac{73909}{20000},\\
+R_{\mathrm{glob}}&=\frac{5245504131073}{50195895750}<105,&U_\mu&=\frac{2900863474633}{502831929600}<\frac{577}{100}.
+\end{aligned}
+$$
+
+故对每个整数 $M\ge1509$、每个 $e\in\mathcal B_{27}^{(3)}$，完整周期尾界给出
+
+$$
+\begin{aligned}
+\mathcal F_M^{(3)}(e)&<\frac{47357067}{50000000}
+ +\left(\frac{73909}{20000}\right)^2
+ \left(\frac{577}{100M}+\frac{105}{M(M+1)}\right)\\
+ &\le\frac{9114257558000137}{9114360000000000}<0.99998877<1.
+\end{aligned}
+$$
+
+这里只用两个标量倒数随 $M$ 递减；没有断言完整误差单调。实际误差归属给出同样的实际方向保证。$1509$ 是充分截止，未证明最小；整数 $28\le M\le1508$ 尚未分类，$1508$ 处的充分上界大于一不构成失败证明。
+
+每组均由幂基积分与直接有理求逆，对照分圆递归、二项倒数、节点插值、移位矩与无分数正 LDL 求解，匹配全部 $52$ 个矩、$229$ 个正质量和 $52441$ 个核项；三次组另匹配中心逆区间输入。求解残差均为零。这是同一工作者的两种大型算法。一阶组的独立解析评审通过 $6974$ 个小型断言，三次组通过 $10084$ 个；每个短见证的独立条件重放均通过 $3334$ 个断言，以已接受的大型矩为输入，没有独立重建它们，也不是 Lean 核验。[一阶推导与证据](https://github.com/the-omega-institute/trureturing-books/issues/7467) · [三次推导与证据](https://github.com/the-omega-institute/trureturing-books/issues/7493)。
+
+失败见证是共同可测选择体中的合成端点，不是实际矩误差的下界；首截止失败不能外推到所有后续截止。两组比较保留各自的原中点与结论。这一固定空间计算不证明增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH；没有使用另行冻结的经典 RH 定理。

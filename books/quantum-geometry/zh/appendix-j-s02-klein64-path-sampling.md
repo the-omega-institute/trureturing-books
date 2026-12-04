@@ -53,6 +53,33 @@ $$
 
 因此每次尝试至少以 $1/[d(1+b)]$ 的概率成功。若要求更高的固定门槛 $a<1$，可把独立尝试分为每组 $m$ 次，输出组内第一次成功，仅在全组失败时拒绝。因 $1+b\le d+2$，选择 $m$ 使 $1-(1-1/[d(d+2)])^m\ge a$ 即可。每组预算增为 $mn$，接受后的选胞律相同。
 
+### 九个探针有误差时的母胞读数 {#sec-klein64-noisy-parent-probes}
+
+固定一个完全正保迹细分信道 $\Phi$，输入维数 $d=8$，每个母标签有 $h=2$ 个子标签。把输出按母标签写成 $h\times h$ 块 $Y_{ab}(R)$。理想母胞律为 $q_{ab}(R)=|R_{ab}|^2/\operatorname{tr}(R^2)$，实测模型的母胞律为 $\|Y_{ab}(R)\|_F^2/\operatorname{tr}(\Phi(R)^2)$。记二者的总变差为 $E_\Phi(R)$。给定误差预算 $e_B,e_U$，在所有满足八个基态误差至多 $e_B$、等幅纯态误差至多 $e_U$ 的信道及一切输入态上，取 $E_\Phi(R)$ 的上确界。下面的手工推导说明，当两预算趋零，这个上确界为 $\Theta_{d,h}(\sqrt{e_B}+e_U)$。这些预算约束的是分布本身的总变差。
+
+**基态读数控制哪些项？** 令 $B_{ai}$ 的第 $\alpha$ 列为第 $\alpha$ 个 Kraus 算子把输入 $i$ 送到输出母标签 $a$ 的子空间振幅。则 $Y_{ab}(R)=\sum_{ij}R_{ij}B_{ai}B_{bj}^*$。写 $D_i=B_{ii}$、$G_i=D_i^*D_i$。保迹性给出 $\sum_a\|B_{ai}\|_F^2=1$。在第 $i$ 个基态上，理想分布集中于 $(i,i)$，其余块的平方范数之和至多 $e_B\operatorname{tr}(\Phi(|i\rangle\langle i|)^2)\le e_B$。故对 $a\ne i$ 有 $\|B_{ai}D_i^*\|_F\le\sqrt{e_B}$，以及 $\|B_{ai}B_{ai}^*\|_F\le\sqrt{e_B}$。后者与秩至多为 $h$ 给出 $\|B_{ai}\|_F\le s=(he_B)^{1/4}$。以下取 $s\le1$。
+
+**等幅读数如何补上交叉项？** 记等幅态为 $U=|+\rangle\langle+|$，$p=\operatorname{tr}(\Phi(U)^2)$，$X_a=\sum_i B_{ai}$，$H_a=X_a^*X_a$。输出块是 $X_aX_b^*/d$。逐个母胞的概率偏差至多 $e_U$，故 $|\operatorname{tr}(H_aH_b)-p|\le d^2e_U$，从而 $\|H_a-H_b\|_F\le2d\sqrt{e_U}$。由 $\|X_a-D_a\|_F\le(d-1)s$ 得 $\|H_a-G_a\|_F\le2(d-1)s+(d-1)^2s^2$。因此
+
+$$
+ M=\max_{a,b}\|G_a-G_b\|_F\le C_d s+2d\sqrt{e_U}.
+$$
+
+对任意输入，把 $Y_{ab}=R_{ab}D_aD_b^*+Z$。因 $\sum_{ij}|R_{ij}|\le d$ 且余项每项至少有一个错位因子，$\|Z\|_F\le ds$。对于仅左侧错位的 $F=B_{ai}$，$i\ne a$，与主项的 Frobenius 内积为 $\operatorname{tr}(G_bD_a^*F)$。将 $G_b$ 换成 $G_i$ 的代价至多 $Ms$。换过后用迹的循环性写成 $\operatorname{tr}((FD_i^*)(D_iD_a^*))$，其绝对值至多 $\sqrt{e_B}$。右侧错位由取伴随得到同一界，两侧错位时乘积范数至多 $s^2$。用 $sM\le C_d(s^2+e_U)$ 展开平方范数，即得对各块一致的估计
+
+$$
+ \left|\|Y_{ab}(R)\|_F^2-|R_{ab}|^2\operatorname{tr}(G_aG_b)\right|
+ \le C_d(s^2+e_U).
+$$
+
+将此式用于等幅态，并用其逐胞概率界，得 $|\operatorname{tr}(G_aG_b)-p|\le C'_d(s^2+e_U)$。所以对任意态，实际未归一化的块权重与 $p|R_{ab}|^2$ 相差至多 $C''_d(s^2+e_U)$。对两个非负向量归一化，其总变差至多为未归一化的 $\ell^1$ 差除以第一个向量的总和。本处该总和是输出纯度，至少为 $1/(dh)$。对 $d^2$ 个块求和即得所述上界。
+
+**两种误差分别能达到什么量级？** 令 $|-\rangle=(|0\rangle-|1\rangle)/\sqrt2$，以 $W_t=\exp(it|-\rangle\langle-|)$ 共轭并附加纯子态。等幅态完全不变，最大基态误差是 $1-\cos^4(t/2)$。输入 $(|0\rangle+i|1\rangle)/\sqrt2$ 时，纯态的平方模地址律在行上的边缘分布就是基底布居。第零行事件的概率差绝对值为 $|\sin t|/2$。小 $t$ 时它与基态误差的平方根同阶。另一方面，取 $(1-\lambda)R+\lambda\operatorname{diag}(R)$ 再附加纯子态。所有基态读数完全精确，$\lambda$ 从零增至一时，等幅态误差连续地从零走到 $1-1/d$。所以对每个足够小的 $e_U$ 都能使该态的误差恰为 $e_U$。在满足同一对预算的信道中分别取这两组例子，取两条下界的较大者，即得与上界同阶的下界。[双误差的推导与数值见证](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7421108132)
+
+**实验需要多少次信道调用？** 预先选定独立制备的九种探针，每次取得一份 $16$ 维量子输出。区分全部母胞读数精确与某个输入误差至少为 $\delta$，当 $0<\delta$ 足够小、两类错判概率各至多 $0<\alpha\le1/4$ 时，所需调用数的量级是 $\delta^{-2}\log(1/\alpha)$。对九个输出分别测量四比特 Pauli 基，由样本均值重建矩阵并作 Frobenius 最近密度矩阵投影。Pauli 系数个数固定，由 Hoeffding 不等式与联合界，用常数倍的上述次数，就能以概率至少 $1-\alpha$ 把九个 Frobenius 误差都控制在 $c\delta$ 以内。对任一输出 $\sigma$ 写 $V=\sigma/\|\sigma\|_F$，因 $\|\sigma\|_F\ge1/\sqrt{16}$，归一化映射是 $2\sqrt{16}$-Lipschitz 的。对基态 $i$，将 $V$ 的 $(i,i)$ 块置零后的范数就是 $\sqrt{E_\Phi(|i\rangle\langle i|)}$。等幅态的误差也有同一 Lipschitz 常数，因为两个单位矩阵向量的块平方范数分布的总变差至多为它们的 Frobenius 距离。取足够小的 $c$，用上界中的常数 $C$，便能以阈值 $\delta/(2C)$ 对估计的 $\sqrt{e_B}+e_U$ 作出判别。[Pauli 测量与投影最小二乘层析](https://arxiv.org/abs/1809.11162)
+
+为证此数量级必要，比较恒等信道附加纯子态与上面的 $W_t$ 旋转附加同一子态。取 $|\sin t|/2=\delta$ 且 $t=O(\delta)$。在每个允许的探针上，两种纯输出的重叠模至少为 $\cos(t/2)$。对任意预定的 $N$ 次乘积输入，两种联合输出的迹距离至多 $\sqrt{1-\cos^{2N}(t/2)}$。最终即使允许集体测量，两种错判各至多 $\alpha$ 仍要求迹距离至少为 $1-2\alpha$。于是 $N\ge\log(1/[4\alpha(1-\alpha)])/[-2\log\cos(t/2)]$，给出同阶下界。
+
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
 
 上述相等检验还可用来比较两个输入寄存器的制备。先确定每个寄存器单独容许哪些实密度表，再看它们合在一起可以产生怎样的读数。

@@ -133,6 +133,8 @@ $$
 
 满足非负判据且划分非盲时，令 $V=\operatorname{span}\{b_y\}$、$d=\dim V\ge1$。对任意相位法则，前置预算 $L\ge N(f)$、后置预算 $L\ge2$ 时都有 $O(t^2)$ 上界，其中 $N(f)$ 是 $V$ 中非零行超平面的开腔室数；这正是各自的精确符号门槛。在这些预算下，除精确单比特外，正率 Haar–Poisson 的尖锐阶为前置 $t^2L^{-2/d}$、后置 $t^2L^{-2}$。精确单比特 $f(s)=s_1$ 则两种顺序均为 $\Theta(t^3L^{-2})$，$L\ge2$。它与 $f(s)=(s_1,s_2s_3)$ 具有同一个 $K=e_1e_1^\top$，但后者有正非匹配记录，因而恢复平方系数。仅看奇偶 $s_2s_3$ 完全盲化，$d=0$ 且所有风险差为零。[附录 G 的全划分分类](appendix-g-native-random-mixture.md#ou-native-mixture-partitions)给出精确腔室门槛、有符号类联合阶、依概率分箱证明和有限高度范围。那里逐项保留实际计数因子，不要求全局得分密度有界。
 
+**两个整除标志合读。** 单位种子的模四通行标志单独盲化，但可与同一六素数地址上的固定背景单指令 $[1/D(s)]$ 资格合读。背景 $n=13$ 恰缺其余五枚素数：资格单独只读出五个缺失相位的合方向，合读则再显露素数 $13$ 的方向，秩由一升为二。恰缺一枚素数时，秩仍为一，原生混合风险却从单比特的 $t^3L^{-2}$ 变为联合记录的 $t^2L^{-2}$，$L\ge2$。[附录 G 的整除标志分类](appendix-g-native-random-mixture.md#ou-native-mixture-divisibility-flags)给出全部缺失情形的守卫语义、纤维、得分、符号预算和有限高度条件；各实验均使用自身相同记录的完整基准。
+
 ## 同一零点制备的一次与两次正交更新 {#ou-one-zero-native-axis-ticks}
 
 `MODEL` 固定非零整数四元数的射线 $[q]$。采用 12 位小端门表，依次以四组三位分别控制左第一拍、左第二拍、右第一拍、右第二拍，置位表示负号。只用原生双拍门址 $450,452,449$，它们的右因子是实单位射线，左因子依次是 $i,j,k$ 的射线。每次更新都把选中的坐标单位乘在当前代表元左边。用一个正零点的素数 2 相位 $x=\{\gamma\log 2/(2\pi)\}$ 制备整条轨迹。将圆分为六个等长半开区间，依字典序选定不同轴的有序对 $(a,b)$。此后每个区间的前一份比例 $r$ 选回上上拍用过的轴，后一份比例 $1-r$ 选第三轴，并在所得子区间继续。均匀相位给出独立的回返决策，其中 $0\le r\le1$。[双侧门址编码](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)[门址、条件区间和乘法约定](https://github.com/the-omega-institute/trureturing-experiments/blob/97258fb7332f8ea9608dfd5c3cd873b54fefa52e/experiments/ch39-omega-research/replay/native-axis-order/phase-word-horizon.md)

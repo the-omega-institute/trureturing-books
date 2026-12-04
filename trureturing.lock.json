@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6ddd885066e4dd32ef807d57e2387a9b4b66193d",
-  "pinned_at": "2026-12-04T19:14:02Z",
+  "commit": "090ab3ae3aa0e1b0279acaa16811ba108acb69b3",
+  "pinned_at": "2026-12-04T18:59:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1972,6 +1972,58 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_balance_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.cubic_gap_balance_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
+      "line": 199,
+      "signature": "theorem cubic_gap_balance_limit (k : ℕ) (p q z : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) (hz : ∀ᶠ t in 𝓝[>] (0 : ℝ), z t ∈ Ioo 0 (clusterDepth (q t) 1) ∧ derivative (p t) (q t) k 1 (z t) = 0) : let N (t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.cubic_gap_root_displacement",
+      "kind": "theorem",
+      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
+      "line": 649,
+      "signature": "theorem cubic_gap_root_displacement (k : ℕ) (p q z w : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) (hz : ∀ᶠ t in 𝓝[>] (0 : ℝ), z t ∈ Ioo 0 (clusterDepth (q t) 1) ∧ derivative (p t) (q t) k 1 (z t) = 0) (hw : ∀ᶠ t in 𝓝[>] (0 : ℝ), w t ∈ Icc (limitScale k / 2) (3 * limitScale k / 2) ∧ quadraticGapBalance k (p t) (q t) (gapScale k (p t) (q t)) (w t) = 0) : let l t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root",
+      "kind": "theorem",
+      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
+      "line": 563,
+      "signature": "theorem eventually_unique_quadratic_gap_root (k : ℕ) (p q : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.quadratic_gap_integral_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicRootDisplacement.quadratic_gap_integral_error",
+      "kind": "theorem",
+      "statement_id": "sha256:80bf32759fab3e83510bb36ae40a0623a4da1da96d5e58f7e0e713876b4c80da",
+      "line": 102,
+      "signature": "theorem quadratic_gap_integral_error (k : ℕ) {p q x : ℝ} (hp : 0 < p) (hpq : p < q) (hx : x ≤ 1 / 2) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.early_threshold_derivative_pos": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.early_threshold_derivative_pos",
@@ -2132,7 +2184,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
       "kind": "theorem",
-      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
+      "statement_id": "sha256:0922d9d3400ece7775e4dc81f47aa20e6fea6716b4ed4df53a1ae91129cad2e6",
       "line": 547,
       "signature": "theorem depth_remainder_expansion (m : ℕ) : let R",
       "axioms": [
@@ -2145,7 +2197,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
       "kind": "theorem",
-      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
+      "statement_id": "sha256:0922d9d3400ece7775e4dc81f47aa20e6fea6716b4ed4df53a1ae91129cad2e6",
       "line": 489,
       "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J",
       "axioms": [
@@ -2158,7 +2210,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
+      "statement_id": "sha256:0922d9d3400ece7775e4dc81f47aa20e6fea6716b4ed4df53a1ae91129cad2e6",
       "line": 465,
       "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
       "axioms": [
@@ -2197,7 +2249,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_integral_limit",
       "kind": "theorem",
-      "statement_id": "sha256:06b197b2cb7253965d32cf3e30bd33b04d202635bc4a8b8d2b819b5ca14832c4",
+      "statement_id": "sha256:b5d5d74cf040859a48743cafa10a08d30f3d2cbe33714249683d84839fc808ab",
       "line": 365,
       "signature": "theorem moving_depth_integral_limit (k : ℕ) : let I",
       "axioms": [
@@ -2210,7 +2262,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_pole_limit",
       "kind": "theorem",
-      "statement_id": "sha256:06b197b2cb7253965d32cf3e30bd33b04d202635bc4a8b8d2b819b5ca14832c4",
+      "statement_id": "sha256:b5d5d74cf040859a48743cafa10a08d30f3d2cbe33714249683d84839fc808ab",
       "line": 412,
       "signature": "theorem moving_depth_pole_limit (k : ℕ) : let P",
       "axioms": [
@@ -2366,7 +2418,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "statement_id": "sha256:595e716b687e42bf4011d40abe4e9b42237cbc40d353bcdb792fa7b0814e364e",
       "line": 412,
       "signature": "theorem pole_balance_first_correction (k : ℕ) : let P",
       "axioms": [
@@ -2379,7 +2431,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "statement_id": "sha256:595e716b687e42bf4011d40abe4e9b42237cbc40d353bcdb792fa7b0814e364e",
       "line": 351,
       "signature": "theorem scaled_integral_first_correction (k : ℕ) : let I",
       "axioms": [
