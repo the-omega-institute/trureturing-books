@@ -3581,6 +3581,68 @@ def verify_program_rates():
         assert failed==1-2**depth
     print('binary-power program all-failure exponent at depth 8',failed)
 
+def verify_exposure():
+    from fractions import Fraction as F
+    nominal_clock = F(4,5)
+    center_mean = (F(24,25),F(1,25))
+    # This example lies in the convex hull of the centered aperture.
+    balanced = [(F(1),F(0)),(F(-3,5),F(4,5)),(F(-3,5),F(-4,5))]
+    bright = [(F(1),F(0)),(F(12,13),F(5,13)),(F(12,13),F(-5,13))]
+    for tag,settings in [('balanced',balanced),('bright',bright)]:
+        u,v=center_mean
+        rates=[nominal_clock*(1+a*u+b*v)/3 for a,b in settings]
+        c,s=settings[1]
+        weights=(-3*c/(1-c),3/(2*(1-c)),3/(2*(1-c)))
+        recovered=sum(w*f for w,f in zip(weights,rates))
+        assert recovered==nominal_clock and (3*rates[0]-recovered)/recovered==u
+        assert 3*(rates[1]-rates[2])/(2*s*recovered)==v
+        print(tag,'sharp lapse-rate amplification',sum(map(abs,weights)),'example rates',*rates)
+    one=[(F(1,2),F(4,5),0),(F(1,2),F(4,5),1)]
+    two=[(F(2,5),F(1),0),(F(1,10),F(1),1),(F(1,2),F(3,5),1)]
+    for law in (one,two):
+        by_mark=[sum(w*a for w,a,b in law if b==tag) for tag in (0,1)]
+        assert by_mark==[F(2,5),F(2,5)]
+        print('coordinate/time-weighted fractions of B',sum(w*b for w,a,b in law),by_mark[1]/sum(by_mark))
+def check_conditional_counts():
+    from fractions import Fraction as F
+    from math import factorial
+    u,v = F(24,25),F(1,25)
+    probs=(F(3,8)*(1+u),F(5,16)*(1-F(3,5)*u+F(4,5)*v),F(5,16)*(1-F(3,5)*u-F(4,5)*v))
+    assert sum(probs)==1 and min(probs)>0
+    for n in (1,4,9):
+        moments=[F(0)]*6
+        for a in range(n+1):
+            for b in range(n-a+1):
+                c=n-a-b
+                prob=F(factorial(n),factorial(a)*factorial(b)*factorial(c))*probs[0]**a*probs[1]**b*probs[2]**c
+                x=F(8*a,3*n)-1
+                y=F(2*(b-c),n)
+                for i,term in enumerate((1,x,y,x*x,y*y,x*y)):
+                    moments[i]+=prob*term
+        assert moments[:3]==[1,u,v]
+        assert n*(moments[3]-u*u)==(1+u)*(F(5,3)-u)
+        assert n*(moments[4]-v*v)==F(5,2)-F(3,2)*u-v*v
+        assert n*(moments[5]-u*v)==-(1+u)*v
+        print('conditional clock label moments exact',n)
+def verify_clock_prime():
+    from flint import acb
+    with ctx.workprec(144):
+        G=(arb(16385)/16384)**4096
+        def s(g):return (2*g+acb(0,1)*(g*g-1))/(1+g*g)
+        center=s(G)**2
+        flat=acb.integral(lambda g,analytic:s(g)**4,1,G)/(G-1)
+        for X in (4096,65536):
+            mass=arb(0);total=acb(0)
+            for k,w in prime_power_atoms(X,floor_certified(X*G)):
+                mass+=k*w;total+=k*w*s(arb(k)/X)**4
+            for name,mean in (('prime',total/mass),('flat',flat)):
+                u,v=(mean/center).real,(mean/center).imag
+                q0=3*(1+u)/8
+                qp=(5-3*u+4*v)/16
+                qm=(5-3*u-4*v)/16
+                assert (q0+qp+qm-1).contains(0)
+                assert ((acb(8*q0/3-1,2*(qp-qm))*center)-mean).contains(0)
+                print(X,name,'conditional label vector',*(q.str(14) for q in (q0,qp,qm)))
 def verify_program_counters():
     """Check mark selection, inversion from paired flags and the exact success instrument."""
     from flint import acb
@@ -3909,6 +3971,9 @@ def verify_split_rotors():
     verify_prime_fusion()
     verify_program_rates()
     verify_program_counters()
+    verify_exposure()
+    check_conditional_counts()
+    verify_clock_prime()
     certify_acceptance_kernel()
 
 
