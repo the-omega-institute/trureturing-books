@@ -243,6 +243,22 @@ $$
 
 达到 $\epsilon=L/8$ 时，首组报告 $(0,5L/8,5L/8)$ 同时容许四个门。末地址为 $2$ 的两个门可保留地址序列 $022$ 并取 $A=L$，末地址为 $1$ 的两个门可保留 $011$ 并取 $A=2L$。无论第二组如何选择右续接，四个候选中至少两个会落到同一个末地址。保留 $M$ 和末尾两项，取相同的 $A=L$，就能让这两个门再次同读。对每个固定门，两条路线的折叠报告始终相同。 [精确误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7378103259)
 
+## 从三组右卦均值恢复有向相位 {#ou-fiber-three-right-bit-means}
+
+在[擦去标签的方形分布](appendix-a-hopf-fiber-clocks.md#ou-fiber-hidden-native-phase)中，保留哪几个标签便能用一个标量读头辨别转向？**MODEL / ARGUED。** 由经典 RH [@thm-ou-ch03-imported-rh] 取临界线零点，在 $(T,2T]$ 内按解析重数等权抽取正纵坐标 $\gamma$，把 $\cos(\gamma\log p)$ 的符号依 $p=2,3,5\mid 7,11,13$ 写入左右卦，零值记正。以下用六位的乘积 Haar 极限。直达弧从 $i$ 到 $k$，经 $\pm j$ 的折行弧在同一末端分别多出正、负四分之一转。写末端旋子为 $q_\phi=(1-j)e^{i\phi/2}/\sqrt2$，两路共用有向标架和一个未知的参考相位。每次用新抽取的左卦 $a=(x,y,z)$、右卦 $b=(u,v,w)$ 施加 $L_a q_\phi\bar R_b$，其中 $L_a=(1+xi+yj+zk)/2$，$R_b$ 同式。沿素数 $5$ 的左位选定的 $zj$ 读取 $H_i$ 的有号分量。两路和各组共用未知偏置 $o$ 和正增益 $g$。[六素数门词律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+拉回的轴 $V=\bar R_b iR_b$ 的 $j,k$ 分量分别为 $(uv-w)/2$ 和 $(uw+v)/2$。相位转动后，$k$ 分量变为 $V_k\cos\phi+V_j\sin\phi$。接着 $(1-j)/\sqrt2$ 的共轭作用将 $k$ 送到 $-i$，保持 $j$。在 $L_a$ 的共轭作用下，$i,j$ 的 $j$ 分量分别是 $(xy+z)/2$ 和零。因此几何分数为 $-(1+xyz)(V_k\cos\phi+V_j\sin\phi)/2$。置 $U=g(\cos\phi,\sin\phi)$，平均左卦和 $u$ 后，给定素数 $11,13$ 的两位 $(v,w)$，读数均值为 $o+(-vU_x+wU_y)/4$。
+
+把 $v=-1$、$(v,w)=(1,1)$、$(v,w)=(1,-1)$ 分为三组，质量依次为 $1/2,1/4,1/4$。三组均值 $Y_1,Y_2,Y_3$ 依次为 $o+U_x/4$、$o-U_x/4+U_y/4$、$o-U_x/4-U_y/4$，所以
+
+$$
+U_x=2Y_1-Y_2-Y_3,\qquad U_y=2(Y_2-Y_3).
+$$
+
+取从直达向量到折行向量的有向夹角，共同参考相位随之消去。以 $o=1/2$、$g=1/8$、直达相位为零为例，直达、正折行、负折行的均值分别为 $(17,15,15)/32$、$(16,17,15)/32$、$(16,15,17)/32$。合并后两组，正负折行所得两组均值同为 $(1/2,1/2)$。任意穷尽右卦的两组划分，其两个系数向量的加权和均为零，因而同在一条过原点的直线上。将两路的 $U$ 同时关于这条线反射，均值、偏置与增益保持，四分之一转的方向颠倒。
+
+这里的 $Y_j$ 是极限总体均值。有限高度的地址权重和有限抽样的均值误差须另行计入。固定门字的主动向量查询采用逐次欧氏误差，属于另一种仪器。[精确分组推导与四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295446229)
+
 ## 用一次符号比较读出共同素数相位 {#ou-shared-phase-cycle-agreement}
 
 `MODEL` 在同一试验内，将同一深度二双侧门字作用两次。初始射线 $[x]$ 取十二条射线之一，其代表元为 $1,i,j,k$ 和 $1\pm i\pm j\pm k$，三个符号独立选取。用 $Y_x$ 表示这条射线与两个后继射线两两正交的事件。取 $0<\epsilon\le1$，将六个门偏移相对于六维环面上归一化 Haar 测度的密度设为 $1+\epsilon\cos(v_2+v_3-v_7-v_{11}-\phi)$。六个时钟共用正零点纵标 $g$，令 $A=g\log(77/6)$。载波相位为 $\theta_p=g\log p$，故 $\theta_2+\theta_3-\theta_7-\theta_{11}=-A$。以实际相位 $t=\theta+v$ 换元，密度中的余弦成为 $\cos(t_2+t_3-t_7-t_{11}+A-\phi)$。正交事件关于各个相位是偶函数，故
@@ -308,21 +324,7 @@ $$
 
 固定制备尺度。若任一点对满足 $\gamma_i\le\delta$，两球冠相交，最坏标量间距为零。若所有 $\gamma_i>\delta$，允许选择平面探测轴，且名义方向全落在宽度至多 $\pi/2$ 的圆弧上，则用比例 $\sin(\gamma_i-\delta)/\sin\gamma_i$ 缩短各有向弦。固定尺度的最佳标量间距等于这些新弦的凸包到原点的距离。任一投影的球冠间距至多是对应缩短弦的投影幅度。最近凸包点给出的方向让各点对均处于同一投影半圆，因此在同一探测轴上同时达到上界。 [球冠投影和缩短弦凸包](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294250406)
 
-七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
-
-## 素数标签丢失后怎样辨认纵标的符号？ {#ou-prime-anonymous-signed-ordinate}
-
-`MODEL` 在等时的一转与两转腰球路线上，两个指针各有一半的平方范数留在子午记忆中。读取归一化角向分量，将它们视为方位 $\alpha_1,\alpha_2$ 的两条平面直线。一次实验固定同一个带符号纵标 $\gamma$ 和未知的共同相位原点 $t$。对每个预定素数 $p$，在探针方位 $t+\gamma\log p+\theta_j$ 处测得三个无序平方重叠对 $\{A_j,B_j\}$，其中 $\theta_j=0,\pi/6,\pi/3$ 按固定手性标定。报告保留档位与组内配对，擦去所属素数。由经典 RH，所用归一化 Mellin 乘子为 $p^{4(\rho-1/2)}=p^{4i\gamma}$。这两条腰球路线的角向内积为 $47959/48841$，每份理想报告中至少有一档的两项重叠相差超过 $0.16$。[等时腰球输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [@thm-ou-ch03-imported-rh]
-
-`ARGUED` 令 $\bar\alpha=(\alpha_1+\alpha_2)/2$、$q_j=e^{4i\theta_j}$。将两个倍角余弦相乘，得到 $P_j=(2A_j-1)(2B_j-1)=\cos^2(\alpha_1-\alpha_2)-1/2+\Re(z_pq_j)/2$，其中 $z_p=e^{4i(t-\bar\alpha)}p^{4i\gamma}$。三个 $q_j$ 为单位根，故 $z_p=(4/3)\sum_j P_j\overline{q_j}$。任取三份报告，写$\mathcal T(z_1,z_2,z_3)=\frac{((z_1+z_2+z_3)/3)^3}{z_1z_2z_3}$。
-
-共同转动和置换保持 $\mathcal T$，纵标反号使其共轭。固定探针手性给出了这一符号比较的方向。对单位相位，第二个基本对称式等于相位乘积乘以相位和的共轭。若两个 $\mathcal T$ 相等，先以共同转动对齐两组三相位的和与积（和为零时用积之比的任一立方根），就对齐了以三相位为根的三次多项式。
-
-`NUM` 用首两枚正纵标的区间及其负像作为四项目录，预定素数 $2,11,13,17,19$。第一枚正纵标在 $2,11,13$ 上给出 $\Im\mathcal T\approx-0.035068$。四个目录项各有十种三素数组合，跨目录共 $600$ 次比较，区间界给出每次 $\mathcal T$ 距离均大于 $0.006040$。[§C.8 首两枚正纵标的区间证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [三相位区间计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359186456)
-
-`ARGUED` 设至多整份替换一份报告，其余原始重叠逐项误差至多 $e=47\times10^{-6}$。先把重叠截入 $[0,1]$，则 $P_j$ 误差至多 $4e$。三个实误差乘 $q_j$ 的向量和，在误差盒顶点取最大模 $8e$，故估计相位的弦误差至多 $32e/3$。用同一个相位原点，将每个候选拟合到至少四份报告上的不同素数。两个候选至少共用三份，理想相位在每份至多相差 $64e/3$。对单位相位，逐项替换三次幂和共轭乘积中的因子，得到 $\mathcal T$ 的变化至多为最大弦误差的六倍。于是两个拟合的 $\mathcal T$ 至多相差 $128e=0.006016$，四项目录中只有真项可行。
-
-只有两份报告时，反号仍可同读。置 $w_p=e^{2i\gamma\log p}$、$w_q=e^{2i\gamma\log q}$，把共轭后的两相位共同乘以 $w_pw_q$ 就会交换两者。变更共同原点可实现这次转动，两份原始报告也随之互换。因此这个目录中恰需三份完整报告。若预知哪一份缺失，安排四份就够。若可能有一份任意替换，安排四份时可将两份共同报告与两种符号各自的一份额外报告拼在一起，两种符号便各能解释其中三份，所以恰需五份。[带素数标签的四素数读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations) · [反号同读构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359186456)
+七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805) <a id="ou-prime-anonymous-signed-ordinate"></a> 若擦去素数标签，仍可用三个标记相位的对称量区分第一对和第二对正负零点。[五个素数、一次替换下的符号判别](appendix-g-fixed-clock-shutters.md#ou-prime-anonymous-ordinate-sign-calculation)
 
 ## 整数角间隙何时取到首个负模的上界？ {#ou-fiber-integer-gap-endpoint}
 
