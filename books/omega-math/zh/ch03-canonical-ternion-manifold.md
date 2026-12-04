@@ -527,6 +527,48 @@ $$
 
 一般的 $2k$ 点拉格朗日插值见证属于[原构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370494500)。这里的局部三点判据只用上面显示的行列式恒等式。它讨论未经逐项平方的原读数，不给出物理识别。
 
+**书面论证（ARGUMENT，未经 Lean 验证）。** 之前的障碍针对原读数。对其标量输出作非线性变换，可以恢复一个已有的正读数。下面的[书面计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402474701)独立核验这一已有读数的恢复，不引入新模型。这里改变了格拉姆矩阵的条目；先前的负行列式仍适用于未改变的原读数。对单位向量 $q,r\in\mathbb R^d$，令 $c=q\cdot r\in[-1,1]$、$y=f_2(c)$，则
+
+$$
+\begin{aligned}
+u&=\frac{1+c}{2},\\
+y&=\frac{u(6-u)}5,\\
+\Phi(y)&=3-\sqrt{9-5y}=u.
+\end{aligned}
+$$
+
+事实上，$9-5y=(3-u)^2$ 且 $2\le3-u\le3$，所以主平方根的符号正确。定义恢复后的读数 $K_\Phi(q,r)=\Phi(f_2(q\cdot r))$。
+
+对任意有限组 $q_i$ 和任意实权重 $w_i$，记 $s=\sum_iw_i$、$A_\ell=\sum_iw_iq_{i,\ell}$。其格拉姆能量为
+
+$$
+\begin{aligned}
+\sum_{i,j}w_iw_jK_\Phi(q_i,q_j)
+&=\frac12\left(s^2+\sum_{\ell=1}^d A_\ell^2\right)\\
+&\ge0.
+\end{aligned}
+$$
+
+这包括重复采样点，并在任意矩阵大小上证明半正定性。特征向量为 $(1,q)/\sqrt2$，故秩至多为 $d+1$。
+
+恢复也保留原来的小缺陷几何。令 $\delta=\|q-r\|^2$，则精确分解与界为
+
+$$
+\begin{aligned}
+1-y&=\frac{(1-K_\Phi)(5-K_\Phi)}5,\\
+1-y&\le1-K_\Phi\le\frac54(1-y),\\
+\delta&=4(1-K_\Phi).
+\end{aligned}
+$$
+
+所以，两两读数趋于一，当且仅当弦距趋于零。原读数与恢复后的读数在给定载体上有相同的柯西序列。这一比较并不证明稠密性，也不添加状态。
+
+在圆周上，特征缩为 $(1,\operatorname{Re}z,\operatorname{Im}z)/\sqrt2$。圆周上任意三个不同点都不共线，故它们恢复后的格拉姆秩恰为三；包含它们的目录的核秩也恰为三。这里的精确秩指各个有限格拉姆矩阵的秩的最大值，而不只是特征映射给出的上界。整个单位四元数球面上的[现有有符号四元数模型](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L54)具有[五坐标特征实现](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L166)。其中五个状态 $1,-1,i,j,k$ 给出格拉姆行列式 $1/8$，所以精确秩为五。这是经典实四元数模型。另以 RH 为输入时，实际零点像 $(\rho-1)/\rho$ 仍在一个复单位圆上：三个不同的像给出秩三。它们不供应整个球面、新作用、目录闭合性或物理识别。
+
+在原生有理算术中，只对已认证的实际像解码。在这一已认证的像上，恢复值是在此分支上满足 $5y=u(6-u)$ 的唯一有理数 $u\in[0,1]$。输入必须来自实际有理载体的像；仅有有理性和区间归属并不能供应这份证书。这一关系图不提供一般的有理平方根运算；例如 $\Phi(3/5)=3-\sqrt6$ 是无理数。实际 RH 纵坐标也不必为有理数。
+
+最后，这里恢复的是有符号读数：对跖点满足 $K_\Phi(q,-q)=0$。射影读数 $(q\cdot r)^2=(2K_\Phi-1)^2$ 会识别对跖点，是另一个核。
+
 下面的影片把本章从维数锁定一路走到实阴影边界。
 
 ::: {.film src="four-integers-one-turn"}

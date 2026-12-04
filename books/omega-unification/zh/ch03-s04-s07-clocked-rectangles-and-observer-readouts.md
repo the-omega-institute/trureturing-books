@@ -993,7 +993,7 @@ $$
 
 三档差值的概率加权平方和为 $(D\kappa)^2(x^2+y^2)/3$，因此能反演任意谱方向，反演范数为 $\sqrt3/(D\kappa)$。在四等概率标签到三个输出的所有随机信道中，该例的最小方向平方增益最大。确定性合并相邻两标签只给归一化平方增益 $1/4$，合并相对两标签则丢失一个方向。[随机压缩的最优界与等号情形](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341494691)
 
-取 $H=2^{40}$、$\beta_H=H/(4\pi Z_H)$。应用[附录 C.1 的带符号 Landau 估计](appendix-c.md#尖截断的陆道和)，对高度积分得到三角加权均值。在 $m=4$ 时 $|M/\beta_H+\log(2)/2|<1/40$，在 $m=6$ 时 $|M/\beta_H|<1/25$。若每路每档的同号频率误差至多 $D\kappa\beta_H/100$，反演后的 $\Re(M/\beta_H)$ 误差至多 $3/100$，阈值 $-1/5$ 足以区分这两个地址。这里零点制备、时钟与检测标定均为模型输入，有限高度界使用附录中的书面估计。 <a id="ou-waist-odd-count-single-cutoff"></a> 另取三次点击，只保留总数的奇偶性便能读出三阶相关。用空窗扣去背景后，同一截高的前向读数可分辨 $3$ 和 $9$ 的素数幂权重。 [九圈奇偶读数与截尾界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-odd-count-single-cutoff)
+取 $H=2^{40}$、$\beta_H=H/(4\pi Z_H)$。应用[附录 C.1 的带符号 Landau 估计](appendix-c.md#尖截断的陆道和)，对高度积分得到三角加权均值。在 $m=4$ 时 $|M/\beta_H+\log(2)/2|<1/40$，在 $m=6$ 时 $|M/\beta_H|<1/25$。若每路每档的同号频率误差至多 $D\kappa\beta_H/100$，反演后的 $\Re(M/\beta_H)$ 误差至多 $3/100$，阈值 $-1/5$ 足以区分这两个地址。这里零点制备、时钟与检测标定均为模型输入，有限高度界使用附录中的书面估计。 <a id="ou-waist-odd-count-single-cutoff"></a> 另取三次点击，只保留总数的奇偶性便能读出三阶相关。这套九圈实验取截高 $H=32768$；用同一截高的空窗扣去背景后，前向读数可分辨 $3$ 和 $9$ 的素数幂权重。 [九圈奇偶读数与截尾界](appendix-a-prime-weights-at-critical-bandwidth.md#ou-waist-odd-count-single-cutoff)
 
 ## G.5.9 两条路线的抵达时刻与固有时 {#clock-ou-proper-time-spacetime-routes}
 

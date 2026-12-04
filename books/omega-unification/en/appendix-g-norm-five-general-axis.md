@@ -481,6 +481,76 @@ This proves the count for every cap.
 
 To reproduce, enumerate reduced words through $N$ by integer quaternion multiplication, scale both column numerators to denominator $5^N$, and compute all four column dot products for each unordered word pair. Maximize the signed diagonal and exchanged sums for the two finite quotients. Cross products supply normal numerators at denominator $5^{2N}$. Their signed and absolute dot products give the $SO(2)$ and $O(2)$ costs. Count zero plane costs separately and minimize only positive costs, reducing fractions exactly.
 
+### Arithmetical recognition of native planes and optimal capped tags {#ou-general-axis-plane-core}
+
+`MODEL` Keep the native input plane, registered output frame, and $SO(2)$ or $O(2)$ plane observation of the [preceding section](#ou-general-axis-plane-calibration). There are two questions: recognize whether an exact plane comes from this model and recover its reduced core; then, with known depth cap $N\ge0$, select the complete reduced word using a finite tag. The arithmetic criterion concerns a unit normal; an arbitrary plane with a rational equation need not be an attainable output.
+
+`ARGUED` **Exact recognition with a fixed starting axis.** For a directed unit normal $v$,
+
+$$
+v\in\Gamma k
+\quad\Longleftrightarrow\quad
+v\in\mathbb Z[1/5]^3,\qquad
+v\cdot v=1,\qquad v\equiv k\pmod4.
+$$
+
+Reduction modulo four takes place in the rationals with odd denominator, by inverting that denominator modulo four. Necessity follows from the power-of-five rotation denominators and the preceding section's $R_A\equiv I_3\pmod4$. For sufficiency, use this edition's [unique denominator descent](appendix-g-finite-clock-calibration.md#mirror-arc-prime-gate-exact-denominator-depth), which takes every rational unit vector with power-of-five denominator to a signed integral coordinate axis. Each inverse rotation is still $I_3$ modulo four, so the terminal axis is congruent to $k$. Among the six integral unit axes, only $k$ has that residue; reversing the descent gives the required word. For an unoriented plane, the criterion is that one of its two unit normals satisfies these conditions; that sign, when it exists, is unique. The cross product of an exact plane frame selects it by the preceding section's modulo-four rule. A plane whose unit normals are irrational, or fail the criterion, lies outside this model.
+
+**A finite-field form of descent.** To implement the construction directly, write $v=a/5^d$, where $d>0$ is the least denominator exponent, $a=(x,y,z)\in\mathbb Z^3$ has at least one coordinate prime to five, and $a\cdot a=5^{2d}$. Regard $a$ as a pure quaternion and use the [six-kernel split matrices](#ou-general-axis-six-kernels). Its matrix modulo five is nonzero with trace and determinant zero, hence rank one and nilpotent; its image is one of the six projective lines. The six letters also have distinct images exhausting these lines, since $\operatorname{im}(b)=\ker(\bar b)$. Selecting the unique letter $b$ with
+
+$$
+\operatorname{im}(b)=\operatorname{im}(a),\qquad
+R_b^{-1}v=\frac{a'}{5^{d-1}},\qquad
+ a'=\frac{\bar b a b}{25}\in\mathbb Z^3
+$$
+
+is the finite-field selector for the existing unique descent. To check divisibility, signed cyclic coordinate changes preserving quaternion multiplication reduce to $b=1+2i$. Then $\operatorname{im}(b)=\operatorname{span}(e_2)$ gives $x=0$ and $y+2z=0\pmod5$, with $z$ a unit modulo five. Since $25\mid x^2+y^2+z^2$, we have $(y+7z)(y-7z)\equiv0\pmod{25}$; the second factor is nonzero modulo five, so $y\equiv-7z\pmod{25}$. Consequently
+
+$$
+\bar b a b=(5x,-3y+4z,-4y-3z)\equiv(0,0,0)\pmod{25}.
+$$
+
+The new denominator exponent is at most $d-1$; the inverse step raises it by at most one, so it is exactly $d-1$. This includes the last step $d=1$, while at $d=0$ the modulo-four condition directly identifies the endpoint $k$.
+
+Each step peels the leftmost product factor. Recording them until reaching $k$ recovers the core $W$ of length exactly $d$. Uniqueness and shortest length of this core are the existing [Hopf word-fiber and shortest-core result](appendix-g-finite-clock-calibration.md#ou-norm-five-hopf-word-fibers), with starting axis $i$ cyclically changed to $k$; the preceding section already identifies the same core and fibers for planes. Reverse the recovered product factors for chronological execution. Given a chosen word and a separately supplied seed satisfying the admissibility conditions of the [fixed six-rule bilateral program](#ou-norm-five-fixed-bilateral), that construction encodes a valid exact execution. The plane and core identify a fiber of reduced words; they do not determine an arbitrary unreduced transcript, seed, or original encoded input.
+
+**The exact cost of a finite tag.** Fix cap $N$ and put $B=R_{1+2k}$. The exact plane supplies $W$ and $d$, and the complete reduced words are precisely the preceding section's
+
+$$
+WB^t,\qquad t\in[-(N-d),N-d]\cap\mathbb Z,\qquad
+L_d=2(N-d)+1.
+$$
+
+Thus exactly $L_d$ distinct tags are necessary and sufficient for exact recovery within this fiber. The smallest fixed alphabet shared across all fibers has size $2N+1$, requiring exactly $\lceil\log_2(2N+1)\rceil$ bits in a fixed-length binary tag. Necessity follows by the pigeonhole principle on the largest fiber, whose core is empty. For sufficiency, use $t\bmod m$: residues are distinct on any consecutive integer interval of length at most $m$, so $t$ is reconstructed uniquely. Taking $m=2N+1$ gives uniform exact recovery. If the exact total depth $n$ is known instead, then $|t|=n-d$ leaves just the tail sign, with $t=0$ when $n=d$; this is the single-bit conclusion already established in the cited Hopf word-fiber result.
+
+`MODEL / ARGUED` Now give all reduced words of depth at most $N$ equal probability, and observe the exact plane together with one of at most $m\ge1$ tags. Reuse the preceding section's core counts and total word count
+
+$$
+c_0=1,\qquad c_d=4\cdot5^{d-1}\ (d\ge1),\qquad
+W_N=\frac{3\cdot5^N-1}{2}.
+$$
+
+Over arbitrary encoders and decoders, the optimal success probability is
+
+$$
+\mathcal S_{N,m}
+=\frac{\displaystyle\sum_{d=0}^N c_d\min\{m,2(N-d)+1\}}{W_N}.
+$$
+
+Count within each fiber. In a fiber of size $L$, each deterministic tag lets the decoder select at most one correct candidate, giving at most $\min(m,L)$ successes. Randomization cannot improve this bound: if candidate $t$ produces tag $\ell$ with probability $p(\ell\mid t)$, the fiber's optimal success contribution before division by $W_N$ is $\sum_\ell\max_t p(\ell\mid t)\le m$, and is also at most $\sum_{\ell,t}p(\ell\mid t)=L$. Any randomized decoding is a convex combination of deterministic choices. Conversely, the deterministic tag $t\bmod m$ has exactly $\min(m,L)$ nonempty classes; choosing one candidate per class attains the bound. Summing over cores proves the formula. Since $\sum_{d=0}^s c_d=5^s$, for example, when $N\ge1$,
+
+$$
+\mathcal S_{N,1}=\frac{2\cdot5^N}{3\cdot5^N-1},\qquad
+\mathcal S_{N,2}=\frac{12\cdot5^{N-1}}{3\cdot5^N-1},\qquad
+\mathcal S_{N,m}=1\quad(m\ge2N+1).
+$$
+
+With two tags, each fiber with $d<N$ contributes two successful candidates and each singleton fiber with $d=N$ contributes one. Thus the unnormalized success count is $2\sum_{d=0}^{N-1}c_d+c_N=2\cdot5^{N-1}+4\cdot5^{N-1}=6\cdot5^{N-1}$; dividing by $W_N=(3\cdot5^N-1)/2$ gives the numerator $12\cdot5^{N-1}$ above. In particular, $N=1$ gives $(2+4)/7=6/7$, and $N=2$ gives $(2+8+20)/37=30/37$.
+
+At $N=0$, every $m\ge1$ succeeds. When a plane measurement satisfies the preceding section's sharp half-spacing condition, first decode its exact fiber and then apply these additional-information statements; modulo-four recognition acts on the decoded exact data.
+
+`CERT` An independent Rust integer control covered all $117\,187$ reduced words at depths zero through seven, checking denominator exponent, core, left peeling, axial-tail cancellation, and exact replay. A separate exhaustive enumeration of all primitive congruence sphere shells at depths zero through five reconstructed $[1,4,20,100,500,2500]$ normals, totaling $3125$. To reproduce, recursively enumerate six-letter products excluding adjacent conjugates, compute $Ak\bar A$, cancel its common powers of five, descend using the image-line selector above, and multiply the recovered factors to check the numerator. Independently enumerate $x^2+y^2+z^2=5^{2d}$ with $(x,y,z)\equiv(0,0,1)\pmod4$ and at least one coordinate prime to five, taking only $k$ at $d=0$; check division by $25$, exact depth decrease, and the replay identity at every step. These are finite controls; the preceding arguments and cited descent and fiber results establish the all-parameter statements.
+
 ## Why stabilization forces even valuation and splitting {#ou-general-axis-necessity}
 
 `ARGUED` Fixing the directed axis is equivalent to $qv=vq$. The cross-product term in quaternion multiplication makes the vector part of $q$ parallel to $v$, so the primitive spinor of a nonidentity stabilizing word has the form $q=s+tv$. Bezout's identity for the coprime coordinates of $v$ gives $t\in\mathbb Z$. At least one coordinate is odd, so $t$ is even and $s$ is odd. The case $t=0$ gives only the identity rotation. If $5\mid t$, the norm being divisible by five forces $5\mid s$, contradicting primitivity modulo five. Thus $5\nmid t$.
@@ -569,6 +639,67 @@ Conversely, each such $j,d$ supplies a pair: at the point $j$ steps in the posit
 There is no third representative at the same depth. In a single orbit, axial projection coordinates form an arithmetic progression of step $m$. At nonzero coordinate $t$, the distance to $o$ is $h+d+|t|$, admitting at most two coordinates at a prescribed distance. A vertex projecting exactly to $z$ has distance at most $h+d$, whereas every other orbit representative has distance strictly greater than $h+d$. This also excludes a third path when a hanging branch overlaps the initial path. Summing over $j$ gives $C_n$, and the least admissible positive $j$ is $m/\gcd(m,2)$.
 
 If instead words of length **at most** $N$ are allowed, the first collision budget is $h+\lceil m/2\rceil$. Necessity follows because a relative word has length at least $2h+m$ and at most $2N$; sufficiency follows by splitting a shortest stabilizing word as $FG$ and comparing $F^{-1}$ with $G$. This differs from first collision at a fixed depth, especially when $m$ is odd.
+
+## The arithmetic denominator graph at every integral norm {#ou-general-axis-denominator-graph}
+
+`MODEL` For any positive integer $D$, put
+
+$$
+X(D)=\{v\in\mathbb Z[1/5]^3:v\cdot v=D\},\qquad
+d(v)=\min\{r\ge0:5^rv\in\mathbb Z^3\}.
+$$
+
+Here $\mathcal B=\{1\pm2i,1\pm2j,1\pm2k\}$. Join $v$ to $R_cv=cv\bar c/5$ by a directed arc tagged $c\in\mathcal B$. Pair $(v,c)$ with $(R_cv,\bar c)$ to obtain an undirected edge; retain loops and parallel edges. A chronological list $c_1,\ldots,c_r$ acts by the product $c_r\cdots c_1$, and reversing a route reverses the list and conjugates every tag. This concrete graph extends the [six-kernel factorization](#ou-general-axis-six-kernels), [stabilizer ideal period](#ou-general-axis-parity-order) and [abstract Schreier graph](#ou-general-axis-fiber-count) already present in [Books revision 94eda1ac7](https://github.com/the-omega-institute/trureturing-books/blob/94eda1ac7/books/omega-unification/en/appendix-g-norm-five-general-axis.md). The local calculation below extends the [unit-direction denominator-depth proof](appendix-g-finite-clock-calibration.md#mirror-arc-prime-gate-exact-denominator-depth) to every $D$.
+
+`ARGUED` **Exact local rule.** Every vertex of positive height has exactly one gate lowering its height by one and five gates raising it by one. The five children are distinct, and every child has a unique parent with a unique inverse tag. Indeed, write $a=5^dv=(x,y,z)$ with $d>0$. In the displayed $M_2(\mathbb F_5)$ model, $a$ is nonzero, trace zero and has determinant $5^{2d}D\equiv0$; hence it is nilpotent of rank one. Its unique invariant line is $\operatorname{im}a=\ker a$. For every letter $c$, the identity $\operatorname{im}\bar c=\ker c$ gives
+
+$$
+c a\bar c=0\pmod5
+\quad\Longleftrightarrow\quad
+a(\ker c)\subseteq\ker c.
+$$
+ The six distinct kernels therefore give exactly one candidate descending letter $c=\bar b$. A signed cyclic change of coordinates reduces it to $b=1+2i$; the congruence becomes $x=0$, $y=-2z\pmod5$, with $z$ a unit. Since $25\mid x^2+y^2+z^2$ and $5\mid x$,
+
+$$
+(y+7z)(y-7z)=0\pmod{25}.
+$$
+
+The second factor is a unit, so $y+7z=0\pmod{25}$, and
+
+$$
+\bar b a b=(5x,-3y+4z,-4y-3z)\equiv(0,0,0)\pmod{25}.
+$$
+
+Thus $R_{\bar b}v$ has height at most $d-1$. A gate and its inverse each have denominator five, forcing height exactly $d-1$. Each other numerator is nonzero modulo five and has height exactly $d+1$. If two children coincided, their unique descending tag would identify both the inverse letter and the parent, proving distinctness.
+
+**Finite orbit test.** Repeated descent terminates at an integral root. Enumerate the finite sphere $I(D)=\{a\in\mathbb Z^3:|a|^2=D\}$ and retain exactly the tagged arcs for which every coordinate of $ca\bar c$ is divisible by five. Two vertices of $X(D)$ belong to the same $\Gamma$-orbit if and only if their descended roots are connected in this finite induced graph. To see sufficiency, concatenate descent, an integral path, and reversed descent. For necessity, any positive-height peak of a path with integral endpoints has two descending edges; uniqueness forces immediate reversal. Cancelling these peaks leaves an integral path. Thus all nonintegral vertices form trees attached to the integral components. Within one attached tree the path is unique; between different roots use a finite integral path. This test allows imprimitive roots. If $I(D)$ is empty, descent shows that $X(D)$ is empty too.
+
+**Normalized cores and shell counts.** Write
+
+$$
+H=\left\lfloor\frac{\nu_5(D)}2\right\rfloor,\qquad
+D_0=D/5^{2H},\qquad v_*=v/5^H.
+$$
+
+Scaling identifies the tagged graphs $X(D)$ and $X(D_0)$, with
+$d(v)=\max(0,d(v_*)-H)$. Since $\nu_5(D_0)\in\{0,1\}$, every normalized integral vertex is nonzero modulo five. Its characteristic polynomial is $T^2+D_0$, so the same invariant-line criterion gives respectively zero, one or two integral outgoing arcs in the nonsplit, nilpotent or split case. After pairing inverse arcs, the normalized integral components and their height shells are
+
+| Condition | Integral component | Level zero | Level $r\ge1$ |
+| --- | --- | ---: | ---: |
+| $-D_0$ nonsquare modulo five | Isolated vertex | $1$ | $6\cdot5^{r-1}$ |
+| $\nu_5(D_0)=1$ | Single nonloop edge | $2$ | $10\cdot5^{r-1}$ |
+| $-D_0$ nonzero square modulo five | Cycle of length $m$ | $m$ | $4m\cdot5^{r-1}$ |
+
+The nonsplit row has $5\nmid D_0$. In the middle row a loop would require both inverse tags, contradicting degree one. A finite connected graph of degree two is a cycle, including a loop ($m=1$) or two parallel edges ($m=2$). At level zero there are respectively six, five or four outward gates per vertex; thereafter each vertex has five children, proving the counts per component. In the original graph, the integral component is the normalized core together with its first $H$ tree levels. Heights above it are shifted by $H$; one must not apply the normalized level-zero degrees directly to arbitrary imprimitive roots.
+
+**Fixing words and the arithmetic period.** In a split component let a seed have normalized height $h$, its distance from the cycle. Every nonempty reduced fixing route must take the unique $h$-edge route to the cycle, make $|j|$ complete circuits in one direction for some $j\in\mathbb Z\setminus\{0\}$, and return. Its length is exactly $2h+|j|m$; the identity has length zero. The two other component types are trees and have no nonempty reduced fixing route. For a primitive integral seed, $v/5^H$ has height exactly $H$. In the split case the [existing ideal-period and power-length calculation](#ou-general-axis-length-bridge), with period $p$, gives generator and square lengths $2H+p$ and $2H+2p$. The graph gives $2h+m$ and $2h+2m$; subtraction identifies $h=H$ and $m=p$. This identifies the arithmetic cycle with the cited abstract Schreier core, without imposing primitivity on the orbit test. For example, $D_0=11$ has the chronological triangle
+
+$$
+(1,1,3)\xrightarrow{1+2i}(1,-3,-1)
+\xrightarrow{1-2k}(-3,1,-1)\xrightarrow{1+2j}(1,1,3).
+$$
+
+`CERT` Exact integer controls covered all $96$ norms $1\le D_0\le100$ with $25\nmid D_0$, including empty spheres: $3968$ integral roots and $598424$ distinct states through height three. They checked inverse tags, norm preservation, integral degrees and component sizes, unique descent, distinct children and shell counts. Independent full lattice enumeration agreed at heights one and two. To reproduce, enumerate $x,y$ between $-\lfloor\sqrt{D_0}\rfloor$ and $\lfloor\sqrt{D_0}\rfloor$ and retain both signs of $z$ whenever $D_0-x^2-y^2=z^2$; deduplicate. Represent a state by $(d,a)$ with $v=a/5^d$. Apply each integer numerator $ca\bar c$, increase $d$ by one, and divide all coordinates by five while $d>0$ and division is exact. Expand shells to height three and, for $r=1,2$, independently enumerate $|a|^2=25^rD_0$, $a\not\equiv0\pmod5$. Pair inverse arcs before counting core edges. These bounded controls support the calculations; the preceding argument supplies the all-norm proof.
 
 ## Axes that can be checked by hand {#ou-general-axis-examples}
 

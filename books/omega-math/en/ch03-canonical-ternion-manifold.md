@@ -527,6 +527,48 @@ The existing [large-height zero-window theorem](https://github.com/the-omega-ins
 
 The general $2k$-point Lagrange-interpolation witness belongs to the [original construction](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370494500). The local three-point criterion above uses the displayed determinant identity. It concerns the original reading, without entrywise squaring, and supplies no physical identification.
 
+**Paper argument (ARGUMENT; not Lean verified).** The obstruction concerns the original reading. A nonlinear change of its scalar output recovers an existing positive reading. The following [paper calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7402474701) independently verifies the recovery of this existing reading; it introduces no new model. This changes the Gram entries; the preceding negative determinant still applies to the unchanged original reading. For unit vectors $q,r\in\mathbb R^d$, put $c=q\cdot r\in[-1,1]$ and $y=f_2(c)$. Then
+
+$$
+\begin{aligned}
+u&=\frac{1+c}{2},\\
+y&=\frac{u(6-u)}5,\\
+\Phi(y)&=3-\sqrt{9-5y}=u.
+\end{aligned}
+$$
+
+Indeed, $9-5y=(3-u)^2$ and $2\le3-u\le3$, so the principal square root has the required sign. Define the recovered reading $K_\Phi(q,r)=\Phi(f_2(q\cdot r))$.
+
+For every finite family $q_i$ and arbitrary real weights $w_i$, write $s=\sum_iw_i$ and $A_\ell=\sum_iw_iq_{i,\ell}$. Its Gram energy is
+
+$$
+\begin{aligned}
+\sum_{i,j}w_iw_jK_\Phi(q_i,q_j)
+&=\frac12\left(s^2+\sum_{\ell=1}^d A_\ell^2\right)\\
+&\ge0.
+\end{aligned}
+$$
+
+This includes repeated sample points and proves positivity at every matrix size. The feature vector is $(1,q)/\sqrt2$, giving rank at most $d+1$.
+
+The recovery also preserves the original small-defect geometry. With $\delta=\|q-r\|^2$, the exact factorization and bounds are
+
+$$
+\begin{aligned}
+1-y&=\frac{(1-K_\Phi)(5-K_\Phi)}5,\\
+1-y&\le1-K_\Phi\le\frac54(1-y),\\
+\delta&=4(1-K_\Phi).
+\end{aligned}
+$$
+
+Thus pairwise readings approach one exactly when the chords approach zero. The original and recovered readings have the same Cauchy sequences on the given carrier. This comparison does not establish density or add states.
+
+On a circle the features reduce to $(1,\operatorname{Re}z,\operatorname{Im}z)/\sqrt2$. Any three distinct circle points are noncollinear, so their recovered Gram rank is exactly three; a catalogue containing them also has exact rank three. Here exact rank means the largest rank of its finite Gram matrices, rather than merely an upper bound from a feature map. The [existing signed quaternion model](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L54) on the full unit-quaternion sphere has the [five-coordinate feature realization](https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L166). Its five states $1,-1,i,j,k$ give Gram determinant $1/8$, hence exact rank five. This is the classical real-quaternion model. Under the separate RH input, actual zero images $(\rho-1)/\rho$ remain in one complex circle: three distinct images give rank three. They do not supply the full sphere, a new action, catalogue closure or a physical identification.
+
+For native rational arithmetic, decode only the certified actual image. On that certified image, the recovered value is the unique rational $u\in[0,1]$ satisfying $5y=u(6-u)$ on this branch. The input must come from the actual rational carrier's image; rationality and membership in the interval alone do not supply that certificate. This graph does not provide a general rational square-root operation: for example, $\Phi(3/5)=3-\sqrt6$ is irrational. Actual RH ordinates need not be rational.
+
+Finally, this is the signed reading: antipodes have $K_\Phi(q,-q)=0$. The projective reading $(q\cdot r)^2=(2K_\Phi-1)^2$ identifies antipodes and is a different kernel.
+
 The film below walks through the chapter from the dimension lock to the real-shadow boundary.
 
 ::: {.film src="four-integers-one-turn"}
