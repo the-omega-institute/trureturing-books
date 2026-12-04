@@ -523,6 +523,29 @@ $$
 
 一个有限圆周上的精确类比是模 $45$ 的九个等权相位 $0,5,\ldots,40$ 和它们统一平移 $2$ 后的相位，折叠到距圆周原点的距离后支撑互斥。两组各加独立的离散均匀偏移 $\{-2,-1,0,1,2\}$，折叠之前就都成为圆周上的均匀分布。实际零点窗的结论由上述陆道余项和相位抖动界给出。[折叠律推导与有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342876938)
 
+### 三档共用偏移留下奇数点击差 {#ou-waist-shared-offset-odd-clicks}
+
+`MODEL / ARGUED` 在有理等长腰面路线中，选较大的镜像夹角 $J$，其半角正弦为 $21/221$。每次把起点指针重置到同一方向。预备一圈沿二转路线去、逆一转路线回。在待测路线前走 $n=0,1,2$ 个预备圈，用输运相消的往返补足两圈的长度。假设接点理想衔接，在静态乘积时空中以同一恒定亚光速行进，两路的坐标时和固有时均相同。以未经预备的二转终点指针为探测线，选择切平面定向后，两路到达角分别为 $(n-1)J,nJ$。两条正交线的较小平方投影超过 $9J^2/16$ 时记一击。到达角误差至多 $J/8$ 且较小平方份额的加性误差至多 $J^2/16$ 时，三种圈数在一转、二转路线上的点击对仍依次是 $(1,0),(0,1),(1,1)$。轴上扰动的份额至多为 $J^2/64$，离轴角的绝对值在 $[7J/8,17J/8]\subset(0,\pi/4)$，给出了阈值两侧的余量。交换探测线保留这张点击表。固定记忆份额时，实 Gram 秩和原生旋子轨道仍可各自变化。[Gram 秩与旋子轨道的两个精确反例](appendix-g-waist-spin-calibration.md#ou-waist-real-gram-rotor-orbits) · [有理路线与两种镜像](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+每条记录含三次试验，共用一个输入相位 $\theta$ 和一个独立均匀偏移 $V\in\{0,2\pi/3,4\pi/3\}$。令 $t=\theta+V$。给定 $t$，独立抽取三个圈数。第一次给 $0,1,2$ 圈的概率为 $((1+\cos t)/2,(1-\cos t)/2,0)$，后两次各用 $((1-\sin t)/4,(1-\sin t)/4,(1+\sin t)/2)$。两路只在第一击的条件概率上相差 $\cos t$。平均后，$\cos t$ 和 $\cos t\sin t$ 消失，因此对每个 $\theta$，所有一位及两位边缘都相同。用 $z$ 标记点击数，由 $\cos t\sin^2t=(\cos t-\cos 3t)/4$ 得一转减二转的生成多项式
+
+$$
+-\frac{\cos(3\theta)}{64}(z-1)^3.
+$$
+
+奇数点击的概率差为 $-\cos(3\theta)/16$。完整的三位记录、点击总数与奇偶位给出同一个总变差，即这个概率差的绝对值。再对输入相位混合时，同样的系数结构仍成立。
+
+以 $H=2^{96}$、$L=2^{84}$ 为窗中心和半宽，按解析重数乘以帐篷权 $(1-|\gamma-H|/L)_+$ 抽取实际正零点纵坐标，记总权为 $W$。两路及所有失谐 $u$ 用同一抽样律。仪器在预先标定的相位原点下接收 $\theta=[\gamma\log2+u(\gamma-H)/L]/3$，偏移 $V$ 独立于高度和失谐。由 [@thm-ou-ch03-imported-rh]，$x^\rho/\sqrt x=e^{i\gamma\log x}$。取 $x=2e^{u/L}$，用 C.1 的两个右闭累积和作带差，再对带的半宽从 $0$ 到 $L$ 取平均，得到帐篷和。最近的素数幂 $2$ 给出负的相位主项。帐篷的傅里叶变换贡献 $\operatorname{sinc}^2(u/2)$，其中 $\operatorname{sinc}v=\sin v/v$ 且 $\operatorname{sinc}0=1$。[带符号尖截断](appendix-c.md#尖截断的陆道和) · [显式零点计数](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)
+
+`NUM` 一转减二转的总体奇数点击概率差为
+
+$$
+\Delta(u)=\frac{\log 2}{32\pi\sqrt 2\,(W/L)}\operatorname{sinc}^2(u/2)+R(u),
+\qquad |R(u)|<10^{-17}\quad (|u|\le 2\pi).
+$$
+
+余项计入两个截断端点以及用 $\sqrt{2}$ 代替 $\sqrt x$ 的误差。$|u|\le\pi$ 时有 $\Delta(u)>0.000191$，因而两路共用的任意失谐混合也保留此下界。若在加偏移前共用的记录相位还有至多 $\eta$ 的误差，且给定记录后误差与 $V$ 独立，一位和两位边缘仍相同，奇偶差最多改变 $3\eta/16$。这些是指定控制、抽样和探测条件下的总体概率。[三阶相位平均与有限高度界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339187206)
+
 ## 同一时偏边缘律可使单比特同读 {#ou-flat-top-bit-jitter}
 
 `MODEL / ARGUED` 沿用[首折点的 $\log2,\log4$ 标定](#ou-untagged-ordinate-five-shutters)。两路有相同的归一化端点弦，沿起点径向的平方份额为 $(1-B)/2=877/3757$，正交补份额为 $2880/3757$。这次每条记录只报告第二圈是否触发。令 $t_i=\log2,\log4$ 分别为两路名义时滞，实际时滞为 $t=t_i+J$，其中 $|J|\le0.09$。

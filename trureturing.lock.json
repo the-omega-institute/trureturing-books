@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3a6f7f0177fd104b4092f977f3c7b294699b7a38",
-  "pinned_at": "2026-12-04T03:45:06Z",
+  "commit": "e957e5d9b71cc7003e7d15f482b06f9dcad9843b",
+  "pinned_at": "2026-12-04T04:45:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15482,6 +15482,19 @@
       "statement_id": "sha256:6e32b2a228d77cf027ffa012cd23923be17fb036cabf413dd0c28054bc12cdb7",
       "line": 334,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockUnboundedCover.result": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/TwoActiveClockUnboundedCover",
+      "name": "D5.S3.Geometry.ProbabilityTransport.TwoActiveClockUnboundedCover.result",
+      "kind": "theorem",
+      "statement_id": "sha256:edf5cdde37ad2f3f63f1cfb10b05c5f127413740937361d0e10781850bfa5dd3",
+      "line": 586,
+      "signature": "public theorem result : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
