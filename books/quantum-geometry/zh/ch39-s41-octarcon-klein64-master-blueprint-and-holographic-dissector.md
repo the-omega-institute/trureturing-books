@@ -141,6 +141,12 @@ $$
 
    将穿喉在四元数载荷上建模为 $J(q)=\bar q i$。共轭 $C(q)=\bar q$ 把 $T_{u,v}$ 变为 $T_{v,u}$，而 $J=T_{1,-i}C$。$C$ 翻转三个虚轴，故 $\det J=-1$。两次穿喉给出 $J^2(q)=-iqi=T_{i,i}(q)$，回到双侧门群。加入 $J$ 后，闭包由原来的 $288$ 个保定向算子及其反定向陪集组成，共 $576$ 个带符号算子，或 $288$ 个射影算子。$J^2$ 在子午平面 $\operatorname{span}_{\mathbb{R}}(1,i)$ 上恒等，而 $J^2(1+j)=1-j$，与 $1+j$ 的射影方向也不同。
 
+   **哪些水平回路与一次穿喉相容？**（模型内手工推导）共轭 $C$ 的平方为恒等，且它交换左右因子。因此带符号门群是 $((H\times H)/\{(1,1),(-1,-1)\})\rtimes C_2$，其中 $C_2$ 由 $C$ 生成。射影化后可独立改变两因子的符号。因 $H/\{\pm1\}$ 是正四面体旋转群 $A_4$，射影门群为 $(A_4\times A_4)\rtimes C_2$。用反定向门 $A=T_{x,y}C$ 表示竖直回路 $a$，用 $B=T_{u,v}$ 表示水平回路 $b$，其中 $x,y,u,v\in H$。曲面的关系 $aba^{-1}=b^{-1}$ 要求这两个门满足同一关系。这一步选取的是基本群在载荷上的一个有限像，曲面上的水平绕数仍可取任意整数。
+
+   由于 $ABA^{-1}=T_{xvx^{-1},yuy^{-1}}$，比较 $B^{-1}=T_{u^{-1},v^{-1}}$ 的两因子即可判定。保留符号时，两对因子须相差同一符号，等价于 $v=\pm x^{-1}u^{-1}x$ 且 $u(xy)=(xy)u$。在射影群中，第二项放宽为 $(xy)u(xy)^{-1}=\pm u$。固定 $A$，依次统计带符号的 $B$、射影的 $B$、其中能提升为带符号解的射影 $B$。当 $xy$ 为中心元 $\pm1$、纯虚坐标单位 $\pm i,\pm j,\pm k$、半整数单位时，这三个数分别为 $(24,12,12)$、$(4,4,2)$、$(6,3,3)$。带符号解数等于 $H$ 中与 $xy$ 交换的单位数。对非中心元，交换条件要求两者的虚部共线。射影解数等于 $A_4$ 中对应的中心化子阶。后者对恒等元、两对换之积、三循环依次为 $12,4,3$。一对相反的带符号解给出一个可提升的射影解。
+
+   取 $A=C$ 时，原生因子的实部都是 $1/2$，故 $v=\pm u^{-1}$ 中只有 $v=u^{-1}$ 可用，恰有八个水平门 $B=T_{u,u^{-1}}$。由 $u^3=-1$ 得 $B^3=T_{-1,-1}=I$，而 $B(1)=u^2\ne1$。因此每个门的阶都是三，反向绕行给出不同的门 $B^{-1}$。取 $A=J$ 时，$xy=-i$ 的共轭翻转 $u\in S$ 的 $j,k$ 分量，同时保留其实部，故没有原生单门满足射影关系。在闭包中则可取 $B=T_{j,j}$，此时 $JBJ^{-1}=-B^{-1}$。它的射影类满足回路关系，两种带符号提升都保留这个负号。
+
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="taiji-klein-waist-parity-and-throat-reflux" height="540"}
 **太极克莱因单侧流形 $\mathcal{K}_\Omega$、$\frac{1}{2}$ 腰环奇偶自旋门与 `64 → 64` 穿喉回流实验卡（`taiji-klein-waist-parity-and-throat-reflux`）。** 三维舞台开启第二图层「`太极克莱因流形与喉道`」并叠合八分球线框：阴阳双莫比乌斯带沿青色 $\kappa^* = 1/2$ 赤道 S 腰环无折痕缝合（$\chi = 0$），喉道流线展示 `[1:k] ↔ [k:1]` 与 `64 → 64` 翻面回流；拖动舞台琥珀色手柄遍历穿喉世代 $p_{\mathrm{throat}} \in \{1, 2, 3, 4\}$，奇数次（$360^\circ$，相位 $-1$）显现紫色费米泡利相消与 $30{,}030$ 无平方因子物质晶格，偶数次（$720^\circ$，相位 $+1$）显现青色玻色同相倍增 $2^6 = 64$（绿色 `LEAN ✓` 锚定 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) 与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
 :::
