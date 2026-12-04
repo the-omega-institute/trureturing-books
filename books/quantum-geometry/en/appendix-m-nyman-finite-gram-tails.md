@@ -837,7 +837,7 @@ The cubic repair preserves the first-order enclosure's original midpoint and fai
 
 ## Twenty-seven functions: first-cutoff failure and eventual whole-box control {#sec-appm-nyman-k27-first-cutoff-classification}
 
-Enlarging the native space changes both Gram displacement and midpoint. Both first-order and cubic $\Phi_{27}$ enclosures fail at the first cutoff, yet each admits a limiting center with uniform subunit error; the cubic enclosure also gives a sufficient numerical cutoff. This is a **manual derivation, not formalized in Lean**. The index $r=1,3$ keeps both original midpoints and preserves every preceding failure or success proof.
+Enlarging the native space changes both Gram displacement and midpoint. First-order, cubic and seventh-order $\Phi_{27}$ enclosures all fail at the first cutoff, yet each admits a limiting center with uniform subunit error; cubic and seventh-order enclosures give sufficient cutoffs $1509$ and $1196$, respectively. This is a **manual derivation, not formalized in Lean**. The index $r=1,3,7$ keeps all three original midpoints and preserves every preceding failure or success proof.
 
 Extend the [native model](#sec-appm-nyman-k26-first-cutoff-obstruction) to functions $1\le k\le27$ and coordinates $2\le k\le27$, redefining $T,Z_0,v_j,A_M,A,\mathsf J_M,q,B$ in real $L^2(0,\infty)$ with $\sum_kc_k/k=1$. Coordinate twenty-seven of a row relation gives a vanishing weighted sum; descending elimination for $k=26,\ldots,2$ kills the remaining coefficients, followed by the first row coefficient. Thus the first $26$ rows are independent, $A_M$ is positive definite exactly at integers $M\ge27$, and $0\preceq A-A_N\preceq(B/N)I$.
 
@@ -849,6 +849,7 @@ $$
 h_r^-&=\tfrac13\sum_{j=0}^r z^j,&h_r^+&=h_r^-+z^{r+1},\\
 \Phi_{27}h_r^-&=1-z^{r+1},&\Phi_{27}h_r^+-1&=(\Phi_{27}-1)z^{r+1}\ge0,\\
 h_3^--h_1^-&=z^2(1+z)/3,&h_1^+-h_3^+&=z^2(1+z)(2/3-z)\ge0,\\
+h_7^--h_3^-&=z^4(1+z+z^2+z^3)/3,&h_3^+-h_7^+&=z^4(1+z+z^2+z^3)(2/3-z)\ge0,\\
 S_{27}&=S_{26}\Phi_{27}=\prod_{d=2}^{27}\Phi_d,&Q_k&=R_kS_{27}/P_k,\\
 H_{27,r}^{\pm}&=H_{26,3}^{\pm}h_r^{\pm},&H_{27,r}^-&\le1/S_{27}\le H_{27,r}^+.
 \end{aligned}
@@ -866,12 +867,13 @@ b_r&=\int_0^1 4t^3D_r(t)Q(t^4)\,dt,&
 \end{aligned}
 $$
 
-The full Jacobian is $4t^3$. Recompute all $52$ component moments for each group: the first-order enclosure changes all $25$ inherited midpoint coordinates, and the cubic enclosure changes all $26$ coordinates again. The degrees are
+The full Jacobian is $4t^3$. Recompute all $52$ component moments for each group: the first-order enclosure changes all $25$ inherited midpoint coordinates, and both cubic and seventh-order enclosures change all $26$ coordinates again. The degrees are
 
 | Order $r$ | $H_{27,r}^-,H_{27,r}^+$ | $D_r,m_r$ | Component integrands at most |
 | --- | --- | --- | --- |
 | $1$ | $2909,3138$ | $12567$ | $13482$ |
 | $3$ | $2945,3174$ | $12711$ | $13626$ |
+| $7$ | $3017,3246$ | $12999$ | $13914$ |
 
 Write $\beta_i(x)=\binom{228}{i}x^i(1-x)^{228-i}$ and $Q=Z\beta$, and define
 
@@ -909,7 +911,7 @@ A_{\pm,N}&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,&0&\prec A_{-,N}\preceq A\preceq A_{+
 \end{aligned}
 $$
 
-Positive LDL checks and inverse order give complete endpoint sandwiches: for $y=y_{27}^{(r)}$, $u=\widehat q_r+\sigma b_r$, $\sigma\in\{-1,1\}$ and $N=4096,8192$,
+Positive LDL checks and inverse order give complete endpoint sandwiches: for $y=y_{27}^{(r)}$, $u=\widehat q_r+\sigma b_r$, $\sigma\in\{-1,1\}$ and $N=4096,8192$, with the seventh-order table intervals evaluated at $N=4096$:
 
 $$
 y^{\top}A_{-,N}y-2y^{\top}u+u^{\top}A_{+,N}^{-1}u
@@ -921,15 +923,18 @@ $$
 | --- | --- | --- | --- |
 | $1$ | $(0.98073308,0.98073309)$ | $(1.05245626,1.05253648)$ | $(0.88120080,0.88142447)$ |
 | $3$ | $(0.94714133,0.94714134)$ | $(1.01617484,1.01625496)$ | $(0.85505813,0.85528120)$ |
+| $7$ | $(0.93336735,0.93336736)$ | $(1.00142131,1.00150130)$ | $(0.84379156,0.84401384)$ |
 
-**Two short native witnesses.** Coordinates below follow $k=2,\ldots,27$; each witness needs only its own accepted moments and $255$ rows. Fix
+**Native dual witnesses.** Coordinates follow $k=2,\ldots,27$; each witness needs its own accepted moments. First-order and cubic witnesses use $255$ rows; the seventh-order witness uses $1023$ rows and a periodic tail bound. Fix
 
 $$
 \begin{aligned}
 \zeta_1&=\tfrac1{1000}(-6,-7,-5,-16,-4,-8,-5,-37,16,-5,8,-34,-3,
 27,21,20,30,29,16,33,31,27,29,40,62,197)^{\top},\\
 \zeta_3&=\tfrac1{1000}(-6,-8,-5,-17,-3,-8,-4,-37,19,-3,10,-33,-1,
-31,23,24,32,34,17,37,34,31,30,44,65,206)^{\top}.
+31,23,24,32,34,17,37,34,31,30,44,65,206)^{\top},\\
+\zeta_7&=\tfrac1{100000}(-617,-771,-445,-1531,-94,-627,-295,-3086,1858,55,1037,-3183,503,
+3108,2547,2555,2951,3372,2068,3539,3228,3349,3000,4147,7877,17844)^{\top}.
 \end{aligned}
 $$
 
@@ -937,55 +942,54 @@ Put $y=y_{27}^{(r)}$ and $u=\widehat q_r-b_r$. The inequality $u^{\top}A^{-1}u\g
 
 $$
 \begin{aligned}
-\mathcal F_{27}^{(r)}(-b_r)&\ge L_{\mathrm{short},r}
- :=\sum_{j=1}^{255}\frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta_r)^2}{j(j+1)}
- -2(y-\zeta_r)^{\top}u-\frac B{256}\lVert\zeta_r\rVert^2,\\
-1.04158105&<L_{\mathrm{short},1}<1.04158106,&
-1.00506057&<L_{\mathrm{short},3}<1.00506058.
+\mathcal F_{27}^{(r)}(-b_r)&\ge L_{\mathrm{dual},r}
+ :=\sum_{j=1}^{N_r-1}\frac{(v_j^{\top}y)^2-(v_j^{\top}\zeta_r)^2}{j(j+1)}-2(y-\zeta_r)^{\top}u+\tau_r,\\
+N_1=N_3&=256,&\tau_r&=-\frac B{256}\lVert\zeta_r\rVert^2\quad(r=1,3),\\
+N_7&=1024,&R_{1024}&=\frac{7722234894029}{100391791500},\\
+\tau_7&=\frac{y^{\top}\mu y-\zeta_7^{\top}\mu\zeta_7}{1024}
+ -\frac{R_{1024}(\lVert y\rVert^2+\lVert\zeta_7\rVert^2)}{1024\cdot1025},\\
+1.04158105&<L_{\mathrm{dual},1}<1.04158106,&1.00506057&<L_{\mathrm{dual},3}<1.00506058,\\
+1.00084200&<L_{\mathrm{dual},7}<1.00084201.
 \end{aligned}
 $$
 
 **Limiting-center success differs from first-cutoff success.** For each $r$, take $y_\infty^{(r)}=A^{-1}\widehat q_r$. Then $\mathcal F_\infty^{(r)}(e)=e^{\top}A^{-1}e\le e^{\top}\mathsf J_{27}e\le W_r(\mathsf J_{27})<1$ throughout its own box, excluding an every-candidate obstruction. Inverse continuity and compactness of each fixed box give eventual uniform success; no numerical cutoff is supplied for the first-order enclosure.
 
-**A sufficient cutoff for the cubic enclosure.** The complete-error identity retains every mixed term:
-
-$$
-e^{\top}\mathsf J_Me+(y_M^{(3)})^{\top}(A-A_M)y_M^{(3)}-\mathcal F_M^{(3)}(e)
- =(\widehat q_3+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q_3+e)\ge0.
-$$
-
-Inverse order lets the certified first-cutoff signed cost control every later anchor: $e^{\top}\mathsf J_Me\le e^{\top}\mathsf J_{27}e\le W_3(\mathsf J_{27})$. No later kernel is needed. Following the [centered inverse-interval proof](#sec-appm-nyman-k25-seventh-order-certificate), recompute
+**Sufficient cutoffs for cubic and seventh-order enclosures.** For $r=3,7$, the complete-error identity and common inverse interval are
 
 $$
 \begin{aligned}
-L_0&=(A_{4096}+(B/4096)I)^{-1},&\mathcal D_0&=\mathsf J_{512}-L_0,\\
-R_0&=\max_k\sum_l|\mathcal D_{0,kl}|,&y_c&=(\mathsf J_{512}-\mathcal D_0/2)\widehat q_3.
+e^{\top}\mathsf J_Me+(y_M^{(r)})^{\top}(A-A_M)y_M^{(r)}-\mathcal F_M^{(r)}(e)
+ &=(\widehat q_r+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q_r+e)\ge0,\\
+L_0&=(A_{4096}+(B/4096)I)^{-1},\quad\mathcal D_0=\mathsf J_{512}-L_0,\\
+R_0&=\max_k\sum_l|\mathcal D_{0,kl}|<1120,\quad y_{c,r}=(\mathsf J_{512}-\mathcal D_0/2)\widehat q_r.
 \end{aligned}
 $$
 
-For $M\ge512$, $L_0\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512}$. The same scalar polarization gives $\lVert y_M^{(3)}-y_c\rVert^2\le(R_0/4)\widehat q_3^{\top}\mathcal D_0\widehat q_3$ without commutation or invertibility of $\mathcal D_0$. Phase-invariant primitive prefix ranges and outward rational bounds give
+Inverse order gives $e^{\top}\mathsf J_Me\le e^{\top}\mathsf J_{27}e\le W_r(\mathsf J_{27})$; no later kernel is needed. For $M\ge512$, $L_0\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512}$. Scalar polarization in the [centered inverse-interval proof](#sec-appm-nyman-k25-seventh-order-certificate) gives $\lVert y_M^{(r)}-y_{c,r}\rVert^2\le(R_0/4)\widehat q_r^{\top}\mathcal D_0\widehat q_r$ without commutation or invertibility of $\mathcal D_0$. Outward rational bounds satisfy $W_r(\mathsf J_{27})<\alpha_r$, $\widehat q_r^{\top}\mathcal D_0\widehat q_r<\varepsilon_r$, $\lVert y_{c,r}\rVert<c_r$, $\sqrt{1120\varepsilon_r}<d_r$, hence $\lVert y_M^{(r)}\rVert<\nu_r=c_r+d_r/2$:
+
+| $r$ | $\alpha_r$ | $\varepsilon_r$ | $c_r$ | $d_r$ | $\nu_r$ |
+| --- | --- | --- | --- | --- | --- |
+| $3$ | $47357067/50000000$ | $185321/12500000$ | $829/500$ | $40749/10000$ | $73909/20000$ |
+| $7$ | $2916773/3125000$ | $737753/50000000$ | $331/200$ | $10163/2500$ | $9219/2500$ |
+
+Phase-invariant primitive prefix ranges give the common periodic tail bound $y^{\top}(A-A_M)y\le(U_\mu/M+R_{\mathrm{glob}}/[M(M+1)])\lVert y\rVert^2$. Therefore
 
 $$
 \begin{aligned}
-W_3(\mathsf J_{27})&<\frac{47357067}{50000000},&R_0&<1120,&\widehat q_3^{\top}\mathcal D_0\widehat q_3&<\frac{185321}{12500000},\\
-\lVert y_c\rVert&<\frac{829}{500},&\sqrt{1120\cdot\frac{185321}{12500000}}&<\frac{40749}{10000},&\lVert y_M^{(3)}\rVert&<\frac{73909}{20000},\\
-R_{\mathrm{glob}}&=\frac{5245504131073}{50195895750}<105,&U_\mu&=\frac{2900863474633}{502831929600}<\frac{577}{100}.
+R_{\mathrm{glob}}&=\frac{5245504131073}{50195895750}<105,&U_\mu&=\frac{2900863474633}{502831929600}<\frac{577}{100},\\
+\mathcal F_M^{(r)}(e)&<\alpha_r+\nu_r^2\left(\frac{577}{100M}+\frac{105}{M(M+1)}\right)
+ \quad(e\in\mathcal B_{27}^{(r)},\ M\ge512).
 \end{aligned}
 $$
 
-Thus for every integer $M\ge1509$ and every $e\in\mathcal B_{27}^{(3)}$, the complete periodic tail bound gives
+| $r$ | Sufficient cutoff $M_r$ | Budget at $M_r$ | Strictly below |
+| --- | --- | --- | --- |
+| $3$ | $1509$ | $9114257558000137/9114360000000000$ | $0.99998877<1$ |
+| $7$ | $1196$ | $14202059866343/14202500000000$ | $0.99996902<1$ |
 
-$$
-\begin{aligned}
-\mathcal F_M^{(3)}(e)&<\frac{47357067}{50000000}
- +\left(\frac{73909}{20000}\right)^2
- \left(\frac{577}{100M}+\frac{105}{M(M+1)}\right)\\
- &\le\frac{9114257558000137}{9114360000000000}<0.99998877<1.
-\end{aligned}
-$$
+Only the two scalar reciprocals decrease with $M$; no complete-error monotonicity is asserted. Actual-error membership supplies the same actual-direction guarantee. Throughout each respective box, every integer $M\ge M_r$ obeys the tabulated strict bound. Both $1509$ and $1196$ are sufficient, not proved minimal; integers $28\le M\le1508$ for the cubic group and $28\le M\le1195$ for the seventh-order group remain unclassified. An upper budget above one at $1508$ or $1195$ is not a failure proof.
 
-Only the two scalar reciprocals decrease with $M$; no complete-error monotonicity is asserted. Actual-error membership supplies the same actual-direction guarantee. The cutoff $1509$ is sufficient, not proved minimal; integers $28\le M\le1508$ remain unclassified, and an upper budget above one at $1508$ is not a failure proof.
+For each group, power-basis integration and direct rational inversion agree with cyclotomic recursion, binomial reciprocals, node interpolation, shifted moments and fraction-free positive LDL solves on all $52$ moments, $229$ positive masses and $52441$ kernel entries; cubic and seventh-order groups also match centered inverse inputs. Every solve residual is zero. These are two large algorithms by the same worker. Independent analytic review passed $6974$ small assertions for the first-order group and $10084$ for the cubic group; seventh-order independent analytic and endpoint review passed $16717$ and $1537$ small assertions. Independent conditional witness replays passed $3334$ assertions each for first-order and cubic witnesses, and $3128$ for the seventh-order periodic witness, using accepted large moments; they did not independently reconstruct them. This is not Lean verification. [First-order derivation and evidence](https://github.com/the-omega-institute/trureturing-books/issues/7467) · [Cubic derivation and evidence](https://github.com/the-omega-institute/trureturing-books/issues/7493) · [Seventh-order derivation and evidence](https://github.com/the-omega-institute/trureturing-books/issues/7524).
 
-For each group, power-basis integration and direct rational inversion agree with cyclotomic recursion, binomial reciprocals, node interpolation, shifted moments and fraction-free positive LDL solves on all $52$ moments, $229$ positive masses and $52441$ kernel entries; the cubic group also matches centered inverse inputs. Every solve residual is zero. These are two large algorithms by the same worker. Independent analytic review passed $6974$ small assertions for the first-order group and $10084$ for the cubic group; each independent conditional short-witness replay passed $3334$ assertions using accepted large moments and did not independently reconstruct them. This is not Lean verification. [First-order derivation and evidence](https://github.com/the-omega-institute/trureturing-books/issues/7467) · [Cubic derivation and evidence](https://github.com/the-omega-institute/trureturing-books/issues/7493).
-
-Each failure witness is a synthetic endpoint in the common measurable-selection enclosure, not a lower bound for the actual moment error; first-cutoff failure cannot be extended to every later cutoff. Both groups retain their original midpoints and conclusions. This fixed-space calculation proves neither growing-dimensional density, an independent RH proof, zero simplicity nor Hecke/Dedekind/Artin GRH; the separate frozen classical RH theorem is unused.
+Each failure witness is a synthetic endpoint in the common measurable-selection enclosure, not a lower bound for the actual moment error; first-cutoff failure cannot be extended to every later cutoff. All three groups retain their original midpoints and conclusions. This fixed-space calculation proves neither growing-dimensional density, an independent RH proof, zero simplicity nor Hecke/Dedekind/Artin GRH; the separate frozen classical RH theorem is unused.
