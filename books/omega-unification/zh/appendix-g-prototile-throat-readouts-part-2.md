@@ -39,3 +39,13 @@
 **一条实标记最多能把八面体转动的两种置换奇偶性分开多远？** `MODEL` 在[同一步搬运两根标记](#mirror-arc-qomega-octarcon-native-round-joint)的实验中，让原生搬运 $N$ 与圆球平行搬运 $P$ 沿同一回路作用于同一单位实标记 $v$ 的两个副本。单独看时，$N$ 有 $12$ 种作用，$P$ 有 $8$ 种。它们的相对作用 $R=P^{-1}N$ 遍历全部 $24$ 个保向带符号置换矩阵。两枚返回标记的保真度为 $F_R=((Pv)^\top Nv)^2=(v^\top Rv)^2$。把坐标置换为偶、奇的各十二个转动分作两类，考察两类保真度读数之间的最小绝对差。`ARGUED` 它在所有实射线上的最大值是 $1/8$。取等射线恰为 $(0,1,\sqrt3)$ 的带符号坐标置换像。有理射线可任意逼近此值。
 
 把标记写成与 $(x,y,1)$ 成比例，$0\le x\le y\le1$。`ARGUED` 在 $y-x-xy\ge y^2$ 的区域，比较一个偶三循环与绕中轴的奇四分之一转。未归一化的内积分别为 $y-x-xy$、$y^2$，故归一化后的平方差至多 $y^2(1-y^2)/(1+x^2+y^2)^2\le1/8$，取等要求 $x=0$、$3y^2=1$。`CERT` 将有序区域按二进中点细分，最深四层，六个盒满足上述解析条件，另二十个盒各有一对读数的区间距离严格小于 $1/8$。最优射线上偶类读数为 $\{1,1/4,3/16\}$，奇类为 $\{0,1/16,9/16,3/4\}$。整数标记 $(0,1,2)$ 的跨类最小间距为 $3/25$。`ARGUED` 若保真度估计值的绝对误差严格小于 $3/50$，它保证判对奇偶类；误差等于该值时两个容许区间相交。最优实标记的对应门限为 $1/16$。只作一次成功概率为 $F_R$ 的伯努利测量时，两类可以产生同一个二元结果。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7424683989)
+
+<a id="mirror-arc-qomega-octarcon-six-curvature-directions"></a>
+
+**模型 · 观察者能从等端点、等长、等旋量输运的路径对读出当地曲率吗？** 在[等输运路径对的几何构造](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-offwaist-equivalence)中，取弧体离腰部的正则点，沿单位方向 $v$ 安装一次和两次正交的[等输运短程路径对](https://github.com/the-omega-institute/trureturing-books/pull/7607)。设物理总长为 $L$，三段路径中最短一段占比为 $m$，且 $\beta_v=\lim m/L^2>0$。$L$、半径 $f$ 和曲率均按书中同一固定长度单位取数值。$C_2,C_3$ 分别是两段、三段路径上 $-\log(N_{\rm start}\cdot N_{\rm end})$ 的逐段累加，每到接点便重置参考法向。[谱实验](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-rh-phase)在两条完整路径上共用一次带号零点抽样，按解析重数给每个 $\gamma$ 配置以零为中心、宽度 $1/2$ 的权重 $1/[2Z(1/4+\gamma^2)]$，所有安装共用未知增益 $\kappa>0$。记 $D_v$ 为 $1-\mathbb E\cos(\kappa\gamma(C_2-C_3))$ 除以 $L^4\log(1/L)$ 后的极限。路径构造给出累计钟差 $C_2-C_3\sim 2\beta_v |dN_p(v)|^2L^4$。用书中[积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)，可将观测归一化为
+
+$$
+Y(v)=\frac{Z D_v}{2\beta_v}=\kappa\bigl[T-(T-2)(v\cdot U)^2\bigr],\qquad Z=(2+\gamma_{\rm E}-\log(4\pi))/2 .
+$$
+
+其中 $U$ 为单位子午方向，$T=K_t$ 为角向截面曲率。书中定标给出 $|dN_p(U)|^2=2$ 和 $T=(2+1/f)^2/2$。选一组正交轴 $v_i$ 及三个两轴和的平分方向，使六次安装均满足 $\beta_v>0$。对称矩阵的对角元为 $M_{ii}=Y(v_i)$，非对角元为 $M_{ij}=Y((v_i+v_j)/\sqrt2)-(M_{ii}+M_{jj})/2$。最小特征值给出 $2\kappa$，相应的特征直线给出子午轴。二重最大特征值给出 $\kappa T$，于是当地球面纤维半径为 $f=1/(\sqrt{2T}-2)$。每项归一化读数若误差至多为 $\epsilon$，则三个特征值各自的误差至多为 $5\epsilon$。令 $\eta=5\epsilon$、$g=\kappa(T-2)$。当 $\eta<\min(2\kappa,g/2)$ 时，以最小特征值的一半估计增益，以最大与最小特征值之比的两倍估计 $T$，两项绝对误差分别至多为 $\eta/2$ 和 $(T+2)\eta/(2\kappa-\eta)$。估计子午轴与真轴夹角的正弦至多为 $\eta/(g-\eta)$。原始数据若满足 $|\widehat D-D|\le d$、$|\widehat\beta-\beta|\le b<\beta$，则归一化误差至多为 $Z(d+|D|b/\beta)/[2(\beta-b)]$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426414338)
