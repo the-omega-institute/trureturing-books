@@ -325,7 +325,19 @@ $$
 
 第一响应为正时，可按有效时间与速率分别比较两条响应的比值。令 $u=st-\log 2$、$v=s(t+d)-\log 2$。固定速率时，该比值写成 $\sinh(u+sd)/\sinh(u)$，随正数 $u$ 增大而减小。在终点时刻，比值对速率的导数分子为 $d\cosh(v)\sinh(u)-t_1\sinh(sd)$，分母为正数 $\sinh^2(u)$。在首素数窗内，$\cosh(v)\sinh(u)\le 65/144<\log 2<st$，而 $\sinh(sd)\ge sd$，所以速率导数为负。最快活动速率在终点的响应取得最小比值，对各顶点与零点的所有凸组合都有同一条线性下界。
 
-若按原读数单位表述，射线斜率保持不变，横坐标范围为 $[0,JF_x]$。在此范围内，低于射线的观测可与整个扫掠凸包分离。归一化公式的下边界也涵盖上界取等 $b(t_1+d)=\log 3$ 的情形。若要在这一端点接入完整素数核，仍需核对素数 3 的贡献。[首素数窗的扫掠凸包下边界](lean:D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptLowerBoundary.lower_boundary)
+若按原读数单位表述，射线斜率保持不变，横坐标范围为 $[0,JF_x]$。在此范围内，低于射线的观测可与整个扫掠凸包分离。归一化公式的下边界也涵盖上界取等 $b(t_1+d)=\log 3$ 的情形，此时素数 3 的贡献仍为零。[首素数窗的扫掠凸包下边界](lean:D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptLowerBoundary.lower_boundary)
+
+<a id="ou-actual-two-prime-poisson-response"></a>
+
+**实际零点谱越过第二个素数时，读数怎样改变？** 对宽度 $\eta>0$，令 $Y_\eta(t)$ 为未归一化余弦迹。每个纵坐标为 $\gamma$ 的非平凡零点以 $(\eta^2+\gamma^2)^{-1}$ 加权，求和保留正负纵坐标和解析重数。冻结的经典黎曼猜想定理 [@thm-ou-ch03-imported-rh] 将这些零点置于临界线上，从而可用完整算术公式得到宽度 $1/2$ 的基准迹。在 $0<t<\log 4$ 上，有一个光滑背景函数 $B_\eta$ 满足
+$$
+Y_\eta(t)-B_\eta(t)=
+\frac{\log 2}{\sqrt{2}}\frac{\sinh\bigl(\eta(t-\log 2)_+\bigr)}{\eta}
++\frac{\log 3}{\sqrt{3}}\frac{\sinh\bigl(\eta(t-\log 3)_+\bigr)}{\eta}.
+$$
+利用可求和的权重界，余弦迹与宽度 $1/2$ 基准迹之差可以逐项求导两次。对每个素数，两种宽度的响应之差在启用点两侧具有相同的函数值和前两阶导数。减去这些响应之差后，余项满足一个强迫项光滑的二阶微分方程，因此同一个背景在两个启用点处也光滑。[光滑背景和精确系数](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth.exists_background)
+
+每个素数项在 $t\le\log p$ 时为零，在启用点的右导数比左导数大 $\log p/\sqrt p$。对速率为 $s$、共同偏移为 $u$ 的宽度一时钟，取 $\eta=1$，将 $t$ 分别换成实际滞后 $s(T+u)$ 和 $s(T+u+d)$。各速率与两次指令都在相应滞后上使用同一个函数 $B_1$。公式适用于小于 $\log 4$ 的正滞后。用它解释观测均值时，须经标定给出背景贡献。若读数来自有限谱截断或采样，分离证书还需要相对于全谱总体均值的已核验误差界。
 
 **四个顶点生成整个扫掠凸包。** 保留正命令间距和首素数窗的两条严格界。速率集合落在 $a$ 到 $b$ 的闭区间内，并包含两端点。记 $A=(X_a(t_0),Y_a(t_0))$、$B=(X_b(t_0),Y_b(t_0))$、$F=(X_b(t_1),Y_b(t_1))$，扫掠凸包恰为 $\operatorname{conv}\{0,A,B,F\}$。两条速率界可以重合，时间区间也可以仅含一点。
 

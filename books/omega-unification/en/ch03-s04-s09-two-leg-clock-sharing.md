@@ -325,7 +325,19 @@ For readings in the original units, use the line $J L(x/J)$ on $[JA_x,JB_x]$. Th
 
 For a positive first response, compare the ratio of the two readings over time and over the rate. Put $u=st-\log 2$ and $v=s(t+d)-\log 2$. At a fixed rate this ratio is $\sinh(u+sd)/\sinh(u)$, which decreases as positive $u$ increases. At the final time the rate derivative has numerator $d\cosh(v)\sinh(u)-t_1\sinh(sd)$ and positive denominator $\sinh^2(u)$. Within the first-prime window, $\cosh(v)\sinh(u)\le 65/144<\log 2<st$, and $\sinh(sd)\ge sd$. The rate derivative is therefore negative. The fastest final response minimizes the ratio, and the resulting linear lower bound holds for every convex combination of the vertices and zero.
 
-With gain $J$, the ray in the original units has the same slope and horizontal range $[0,JF_x]$. An observation below it in that range is separated from the entire swept convex hull. The normalized formula and the lower boundary also hold at the upper cap $b(t_1+d)=\log 3$. A link to the full prime kernel at that cap requires checking the contribution of 3. [Swept lower boundary in the first-prime window](lean:D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptLowerBoundary.lower_boundary)
+With gain $J$, the ray in the original units has the same slope and horizontal range $[0,JF_x]$. An observation below it in that range is separated from the entire swept convex hull. The normalized formula and the lower boundary also hold at the upper cap $b(t_1+d)=\log 3$, where the contribution from 3 still has value zero. [Swept lower boundary in the first-prime window](lean:D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptLowerBoundary.lower_boundary)
+
+<a id="ou-actual-two-prime-poisson-response"></a>
+
+**What changes at the second prime in the actual spectrum?** For width $\eta>0$, let $Y_\eta(t)$ be the unnormalized cosine trace, with weight $(\eta^2+\gamma^2)^{-1}$ for each nontrivial zero occurrence of ordinate $\gamma$. The sum retains both signs and analytic multiplicities. The frozen classical RH theorem [@thm-ou-ch03-imported-rh] puts those zeros on the critical line, so the complete arithmetic formula gives the baseline trace at width $1/2$. On $0<t<\log 4$, there is one smooth background function $B_\eta$ with
+$$
+Y_\eta(t)-B_\eta(t)=
+\frac{\log 2}{\sqrt{2}}\frac{\sinh\bigl(\eta(t-\log 2)_+\bigr)}{\eta}
++\frac{\log 3}{\sqrt{3}}\frac{\sinh\bigl(\eta(t-\log 3)_+\bigr)}{\eta}.
+$$
+The difference from width $1/2$ admits two termwise derivatives by summable weight bounds. Each difference of the two widths' ramps has matching values and first two derivatives at activation. After removing those ramp differences, the residual satisfies a second-order differential equation with smooth forcing, so the same background is smooth across both activation times. [Smooth background and exact coefficients](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth.exists_background)
+
+Each prime's term vanishes through $t=\log p$ and adds $\log p/\sqrt p$ to the right derivative there. For a width-one clock of rate $s$ at common offset $u$, substitute $\eta=1$ and the effective lags $s(T+u)$ and $s(T+u+d)$. The same function $B_1$ is evaluated at both lags for every rate. The formula applies at positive effective lags below $\log 4$. Calibration must supply the background contribution to the observed means. A separation certificate for truncated or sampled data also needs a verified bound on its error relative to the full-spectrum population means.
 
 **Four vertices give the entire swept convex hull.** Keep positive spacing and the two strict first-prime bounds. Suppose the rate set lies in the closed interval from $a$ to $b$ and contains both endpoints. With $A=(X_a(t_0),Y_a(t_0))$, $B=(X_b(t_0),Y_b(t_0))$ and $F=(X_b(t_1),Y_b(t_1))$, the swept convex hull is exactly $\operatorname{conv}\{0,A,B,F\}$. The two rate bounds can coincide, and the time interval can consist of one point.
 
