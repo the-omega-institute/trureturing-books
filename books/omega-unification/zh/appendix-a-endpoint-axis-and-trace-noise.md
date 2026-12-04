@@ -47,7 +47,7 @@ $$
 
 精确有限分类使用如下几何检验。令 $E=\operatorname{span}\{1,i\}$，将参照分成正交补为 $U,W$ 的两组。若两个单位提升报告相同，其差与和正交并分别落入这样一对 $U,W$。反过来，两补空间中的任意非零正交向量可用同一比例缩放，作为两个单位提升的差与和，并给出相同报告。当且仅当这两个向量在 $E$ 上的投影均非零时，两个端点轴等价类不同。这是因为平面投影只模共同符号，而投影后的差与和正是这两个向量的投影。
 
-任一投影秩为零时，该切分无此歧义。两秩均正且有一个为二时存在歧义。在另一空间取一个投影非零的向量。它的内积泛函之核的余维至多为一，无法包含于秩二投影之核。两秩均为一时，令 $\alpha,\beta$ 为 $U,W$ 投影的非零线性坐标。当且仅当 $U\times W$ 的内积是 $\alpha\otimes\beta$ 的非零倍数时，无此歧义。为证必要性，任取满足 $\alpha(u)\ne0$ 的 $u$，$W$ 上的泛函 $\langle u,\cdot\rangle$ 必须是 $\beta$ 的非零倍数，否则其核含有 $\beta$ 非零的向量。线性使倍数关系延伸到全部 $u$，且倍数泛函本身须为 $\alpha$ 的非零倍数。反向由该乘积直接得出。在仓库根目录运行 `python3 books/omega-unification/replay/native-endpoint-quotient-certificate.py`，按此检验穷举至七个参照的全部子集。成功的七参照组为四个最小构造各添一条参照，或使用相同四个半单位配坐标参照 $1,j,k$ 或 $i,j,k$。
+任一投影秩为零时，该切分无此歧义。两秩均正且有一个为二时存在歧义。在另一空间取一个投影非零的向量。它的内积泛函之核的余维至多为一，无法包含于秩二投影之核。两秩均为一时，令 $\alpha,\beta$ 为 $U,W$ 投影的非零线性坐标。当且仅当 $U\times W$ 的内积是 $\alpha\otimes\beta$ 的非零倍数时，无此歧义。为证必要性，任取满足 $\alpha(u)\ne0$ 的 $u$，$W$ 上的泛函 $\langle u,\cdot\rangle$ 必须是 $\beta$ 的非零倍数，否则其核含有 $\beta$ 非零的向量。线性使倍数关系延伸到全部 $u$，且倍数泛函本身须为 $\alpha$ 的非零倍数。反向由该乘积直接得出。在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/native-endpoint-quotient-certificate.py`，按此检验穷举至七个参照的全部子集。成功的七参照组为四个最小构造各添一条参照，或使用相同四个半单位配坐标参照 $1,j,k$ 或 $i,j,k$。
 
 为作噪声下界，从 $E$ 内的单位提升出发，加入长度为 $t$ 的横向分量，并将其平面分量乘以 $\sqrt{1-t^2}$。所有坐标参照的变化均为 $t^2$ 阶。若半单位组固定 $s_1$，在 $E$ 中选取垂直于公共参照投影的初始提升。若还有一条半单位参照，再使横向方向垂直于该参照的横向投影。若半单位组固定 $s_2s_3$，则选垂直于公共横向直线的横向方向。若另有半单位参照，可使初始提升垂直于该参照在 $E$ 中的投影。两类的所有报告一阶改变量都为零，而商空间弦距至少为 $t$。这证明即使使用各条原始数值，下界仍为 $\sqrt\eta$ 阶。前述仿射组合给出同阶上界，七参照组遗漏的平面平方可用已知单位范数恢复。
 
@@ -871,10 +871,10 @@ $$
 
 在较大正规表示中，向末尾 Hurwitz 单位的投影是同态，因为原生内共轭只置换有向轴。将 $q_0$ 取 $24$ 次幂消去该末尾单位，记所得自由词为 $w=a u a^{-1}$，其中 $u$ 循环约化。若 $u$ 具有多个轴段，则两个外接缝及每个内部 $u$ 与 $u$ 接缝在所有 $k\ge2$ 的 $w^k$ 中形态相同。若 $u$ 只有一个有向轴，则约化的外词不与中央段合并，只有中央段的长度乘 $k$。故若有任何正幂的所有轴段为偶，$w$ 或 $w^2$ 已满足。检查两词，再将成功者平方得到偶的双侧奇偶，即可判定该圆能否制备非挠元。成功时所得旋子的幂在特定圆上稠密。分裂而受阻的例子是 $r/s=2$。范数方程允许单位 $(1,2,4,-2)/5$，但首连接检验排除整个非挠圆。这里 $5\nmid D$，故正五进指数的原始提升中，$v$ 的虚系数是模五单位。乘 $3-4\eta$ 后垂直于 $\eta$ 的分量须模 $25$ 为零。对 $\eta=\pm j$ 要求 $s\equiv0\pmod{25}$，对 $\eta=\pm i,\pm k$ 要求 $r\equiv7s$ 或 $18s\pmod{25}$。所取斜率均无一满足。
 
-精确重放检查范数五约化、普通连接归约、最优双侧分解，以及一组自由词的有限幂判定。从仓库根目录运行。
+精确重放检查范数五约化、普通连接归约、最优双侧分解，以及一组自由词的有限幂判定。从实验仓库根目录运行。
 
 ```sh
-python3 books/omega-unification/replay/two-sided-connector-normal-form.py
+python3 experiments/ch39-omega-research/replay/two-sided-connector-normal-form.py
 ```
 
 ### 可达轴向圆的精确门字深度 {#ou-body-fixed-axis-minimal-depth}
@@ -905,7 +905,7 @@ $$
 整数复跑检查前五层的全部 $56{,}232$ 个墙上旋子，并将显式斜率公式核到第三十二层。
 
 ```bash
-python3 books/omega-unification/replay/fixed-wall-axis-depth-spectrum.py
+python3 experiments/ch39-omega-research/replay/fixed-wall-axis-depth-spectrum.py
 ```
 
 ### 同一纵坐标的实际路线出现两种算术结果 {#ou-body-intrinsic-tip-physical-axis-slopes}
@@ -966,10 +966,10 @@ $$
 $$
 对与同一带噪报告相容的两组状态，有向配对的差给出 $\|\Delta V/2\|_1\le\eta$，而 $\|\Delta V/2\|_2\le1$。取可行有向量区间的中点给上界。反过来，上述交集中每个 $v$ 都是某一单位提升的反对称向量，取相同实部和相反虚部的提升，得到反对称向量 $-v$。两组坐标参照迹一致，各半单位迹差为 $2s\cdot v$。取共同中点使误差至多 $\eta$，给相同下界。若 $0\le\eta\le1$，该值为 $\|\ell\|_\infty\eta$，上述最少参照数的方案已能达到。
 
-从仓库根目录运行碰撞空间枚举。
+从实验仓库根目录运行碰撞空间枚举。
 
 ```sh
-python3 books/omega-unification/replay/native-skew-collision-spaces.py
+python3 experiments/ch39-omega-research/replay/native-skew-collision-spaces.py
 ```
 
 ### 带噪迹对精确轴向门制备的判别障碍 {#ou-body-native-arithmetic-observation}

@@ -417,7 +417,7 @@ $$
  n\cdot a>0,\qquad (n\cdot a)^2-h^2|n|^2>0.
 $$
 
-通过后一个检查的定向三元组有 32 个，平方余量的最小认证下界为 $9562248506/10^{14}$。每个面都含一个不共线的三元组，故各面的平面到原点的距离均严格大于 $h$。多面体包含一个半径严格大于 $h$ 的球。在每个方向上于是有一页的响应 $g=\max(-t\cdot U,t\cdot V)>h$。在 $2\arcsin(1/3)\le v\le r(e_b)$ 上，E.8.1.16.7 节的环带估计给出 $f(v)\le h$，而 $g>f(v)$ 使其中一对中心的均值模长严格小于 $u$。与内区覆盖结合，排除了整个 $0<v\le r(e_b)$。[区间证书](../replay/two-page-quaternion-check.py)
+通过后一个检查的定向三元组有 32 个，平方余量的最小认证下界为 $9562248506/10^{14}$。每个面都含一个不共线的三元组，故各面的平面到原点的距离均严格大于 $h$。多面体包含一个半径严格大于 $h$ 的球。在每个方向上于是有一页的响应 $g=\max(-t\cdot U,t\cdot V)>h$。在 $2\arcsin(1/3)\le v\le r(e_b)$ 上，E.8.1.16.7 节的环带估计给出 $f(v)\le h$，而 $g>f(v)$ 使其中一对中心的均值模长严格小于 $u$。与内区覆盖结合，排除了整个 $0<v\le r(e_b)$。[区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/two-page-quaternion-check.py)
 
 **临界点下方的各个位移尺度。** 公共势取 $x_0=1$、$x_1=W$，各页私有势取 $x_2=yP^{-1}$、$x_3=zS^{-1}$。记 $F_i(W)$ 为五个私有余弦 $y\cdot P,y\cdot WQ,z\cdot S,z\cdot WT,y\cdot z$ 的最小值在单位点 $y,z$ 上的最大值。公共边和私有边余弦给出
 

@@ -433,23 +433,7 @@ $$
 
 `CERT` At 128-bit precision with FLINT 3.6.0, take the exact decimal rationals $a=14.1347251417346$ and $b=14.1347251417348$. At each $t=a,b$, compute $Z(t)=\operatorname{Re}(e^{i\theta(t)}\zeta(1/2+it))$, with $\theta(t)=\operatorname{Im}\log\Gamma(1/4+it/2)-(t/2)\log\pi$ and analytic log gamma. The signs are negative and positive, respectively. Call `arb.zeta_nzeros()` in Python-FLINT 0.9.0 at heights $a$ and $b$. The respective counts with multiplicity are $0$ and $1$. This encloses the first positive ordinate in $(a,b)$. [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
 
-~~~python
-from flint import acb, arb, ctx, fmpq
-ctx.prec = 128
-
-def check_height(numerator):
-    t = arb(fmpq(numerator, 10**13))
-    theta = acb(arb(1)/4, t/2).lgamma().imag - t * arb.pi().log()/2
-    value = (acb(0, theta).exp() * acb(arb(1)/2, t).zeta()).real
-    return value, t.zeta_nzeros()
-
-za, na = check_height(141347251417346)
-zb, nb = check_height(141347251417348)
-assert za < 0 < zb and (na, nb) == (0, 1)
-assert 2 * arb.pi() < 3 * arb(fmpq(141347251417347, 10**13))
-budget = fmpq(1, 64) + fmpq(1, 128) + fmpq(1, 10**13)
-assert budget == fmpq(234375000001, 10**13) < fmpq(11, 404)
-~~~
+[Replay source](https://github.com/the-omega-institute/trureturing-experiments/blob/5ac313da070123180eb671f3d267ca5cb0395221/experiments/ch39-omega-research/replay/first-zero-signed-hopf-budget.py)
 
 `CERT` Take the midpoint $\widehat\gamma=(a+b)/2$. Then $d_\gamma\le10^{-13}$ and $2\pi/(3\widehat\gamma)<1$. (`MODEL`) Take scale $N=64$ and per-reading instrument error at most $1/128$. (`CERT`) The combined per-reading bound for rounding, timing and instrument error is $234375000001/10^{13}<11/404$. (`ARGUED`) For this integer calibration seed, the three target phases and the twelve modeled readings, that budget satisfies the criterion for unique gate-class identification. [First-ordinate certificate](#ou-hopf-first-ordinate-certificate)
 

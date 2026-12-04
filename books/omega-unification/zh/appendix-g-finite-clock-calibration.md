@@ -759,7 +759,7 @@ $$
 
 对每个非零坐标把定频公式用于 $m^k>1$ 即得上式，求和只有八项。若改用连续球面，整个归一化读数趋于零，因为 $\sum_{0<\gamma\le T}1/\gamma=O(\log^2(2+T))$，由 $N(T)=O(T\log(2+T))$ 分部求和可得。扣除赤道项后的离散余量在 $m$ 是素数幂时严格为负，在 $m$ 含两个不同素因子时为零。直接读 $A_2(T)-A_6(T)$ 可消去公共的赤道项，所得极限位于 $(-0.001934025,-0.001934024)$。这里连续平均对每一个 $m$ 都给零极限；剩下的素数幂读数来自固定有理观测方向与谱频率的配合。
 
-在书库根目录运行 `python3 books/omega-unification/replay/two-gate-clock-sampling.py` 可复算这三个实验。程序只使用 Python 标准库。它枚举全部 150 个制备点，给出八次与九次取值矩阵的秩、五个轨道的有理权重，以及扣除赤道项后 $m=2$ 和 $m=6$ 的固定频率极限。
+在实验仓库根目录运行 `python3 experiments/ch39-omega-research/replay/two-gate-clock-sampling.py` 可复算这三个实验。程序只使用 Python 标准库。它枚举全部 150 个制备点，给出八次与九次取值矩阵的秩、五个轨道的有理权重，以及扣除赤道项后 $m=2$ 和 $m=6$ 的固定频率极限。
 
 <a id="mirror-arc-conformal-wave-propagation-and-cut"></a>
 

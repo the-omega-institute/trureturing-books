@@ -281,3 +281,5 @@ $$
 ::: {.viz src="prelude-dimensions" height="620"}
 序曲几何实验室：观看角度、圆盘与影子、同位反向、纬圈、增加法向、等权混合与余弦迭代。页面中的模型、数值计算与文献结果分别标注。
 :::
+
+如需复算，书中的 `experiments/` 命令从[实验仓固定版本](https://github.com/the-omega-institute/trureturing-experiments/tree/931ae465d626bbb0ab098250eecdbbe4afaa32a2)的根目录运行。
