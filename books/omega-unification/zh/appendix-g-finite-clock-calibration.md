@@ -726,6 +726,8 @@ $$
 
 若固定零点后各次抽字相互独立，则 $T^{-1}\sum Y_\gamma$ 的方差不超过 $N(T)/(3T^2)=O(\log T/T)$，其中 $N(T)$ 按重数计正纵坐标。方差趋零，配合期望的上述极限，同一结论在均方意义下成立。特别地，$x=5$ 时有符号记录给出 $-a\log5/(6\pi\sqrt5)$，$x=6$ 时给出零，而两种设置的方向分布相同。抽字概率与角度耦合是这里规定的 `MODEL`，纤维解码与极限为书面推导 `ARGUED`。以[原生 64 条规则](appendix-a-arc-body-transport.md#ou-short-waist-native-replay)执行这个抽样器仍是另行编译的实现命题；[单弧与双正交弧的钟匹配](#mirror-arc-orthogonal-octant-clock-matching)也保留其自身的几何路线与计时假设。
 
+任意本原整数轴的稳定子、首次碰撞与各深度的精确纤维数，见[一般轴的范数五 Hopf 碰撞](appendix-g-norm-five-general-axis.md#ou-general-axis-classification)。
+
 <a id="mirror-arc-two-prime-gate-positive-cubature"></a>
 
 **若观察者只要整个球面的平均钟速，同样的两枚素数门能测到多高的次数？** `MODEL` 对[两步可达的 150 个钟点](appendix-g-finite-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography)，在每一类带符号排列中均匀选点，用一组固定正权在类间选取。目标是单位圆球上归一化面积测度的积分。采用发射钟作单位，所积函数为各接收钟的周期比。

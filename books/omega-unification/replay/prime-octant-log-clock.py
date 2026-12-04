@@ -3073,6 +3073,347 @@ def verify_native_address_controls(labels, prime_bins):
     report_prime(prime_bins)
 
 
+def verify_rational_window():
+    """Read a rational S arc and a fixed Chebyshev window on the same register."""
+    from bisect import bisect_left
+    from fractions import Fraction
+    from flint import acb
+
+    span = 4096
+    denominator = 16384
+    step = Fraction(denominator + 1, denominator)
+    ratio = arb(step.numerator) / step.denominator
+    parity = [(-1) ** j.bit_count() for j in range(span)]
+    assert 2 + 2 * sum(a != b for a, b in zip(parity, parity[1:])) == 5462
+
+    def decimal(value):
+        return arb(value.numerator) / value.denominator
+
+    def gate(word, q):
+        left = (1, *(2 * (digit // 2) - 1 for digit in word))
+        right = (1, *(1 - 2 * (digit % 2) for digit in word))
+        return hamilton(hamilton(left, q), right)
+
+    inverse = 1 / step
+    a, b = (step + inverse)/2, (step - inverse)/2
+    assert a*a - b*b == 1
+    complement = [Fraction(k, step.numerator) for k in (128, 128, 1)]
+    assert sum(v*v for v in complement) == 1 - inverse**2
+    for j in (0, 1, 2, 3, 16, 64, 512, 4096):
+        g = step**j
+        height, radius = (g-1/g)/2, (g+1/g)/2
+        assert a*height+b*radius == (g*step-1/(g*step))/2
+        assert b*height+a*radius == (g*step+1/(g*step))/2
+        # Integer homogeneous coordinates avoid repeated gcds on large fractions.
+        top, bottom = g.numerator, g.denominator
+        ray = (top*top-bottom*bottom, 0, top*top+bottom*bottom, 2*top*bottom)
+        norm = sum(v*v for v in ray)
+        def read(word):
+            first = gate(word, gate((0,0,0), ray))
+            second = gate((0,0,0), gate(word, ray))
+            return Fraction(sum(x*y for x,y in zip(first,second)), 256*norm)
+        u = (1 + read((3,0,0)))/2
+        y = -read((2,1,0))/2
+        sine, cosine = read((2,0,1)), read((0,2,1))
+        assert (1+sine)/cosine == g and (u-Fraction(1,4))**2+y*y == Fraction(1,16)
+        assert u == Fraction(ray[0]**2, norm) and y == Fraction(ray[0]*ray[3], norm)
+        joint = (1+1/g**2)**2/4
+        if j in (0,1,4096):
+            speed = 1/(2*radius)
+            print('S-arc step', j, 'scale', decimal(g).str(14), 'port', decimal(u).str(14),
+                  'ordinate', decimal(y).str(14), 'joint pass', decimal(joint).str(14),
+                  'arclength per log scale', decimal(speed).str(14))
+
+    def kernel(s):
+        z = (s*ratio.log()).exp()
+        value = z - 1
+        for _ in range(12):
+            value *= 1 - z
+            z *= z
+        return value
+
+    with ctx.workprec(384):
+        main = kernel(arb(1))
+        floor = abs(kernel(acb(arb(1)/2)))
+        print('center coefficient', main.str(14), 'sharp critical-line multiplier floor', floor.str(15))
+        for index in (1,10,100,1000):
+            zero = acb.zeta_zeros(index,1)[0]
+            gain = abs(kernel(zero))
+            assert gain > floor > 0
+            print('zero', index, 'absolute multiplier', gain.str(14))
+
+    def read_bins(x, endpoints, prime_flags):
+        masses = [arb(0) for _ in parity]
+        for prime, is_prime in enumerate(prime_flags):
+            if not is_prime:
+                continue
+            power = prime
+            while power <= endpoints[-1]:
+                if power > x:
+                    slot = bisect_left(endpoints, power) - 1
+                    masses[slot] += arb(prime).log()
+                power *= prime
+        total = sum(masses, arb(0))
+        raw = sum((h*y for h,y in zip(parity,masses)), arb(0))
+        assert abs(raw) <= total
+        return total, raw, sum(not mass.is_zero() for mass in masses)
+
+    for x in (4096,65536,1048576):
+        # floor(x (16385/16384)^j) by integer multiplication and binary shifts.
+        endpoints = [x]
+        numerator = x
+        for j in range(1, span+1):
+            numerator *= step.numerator
+            endpoints.append(numerator >> (14*j))
+        flags = prime_table(endpoints[-1])
+        total, raw, occupied = read_bins(x, endpoints, flags)
+        print('multiplicative window', x, 'last integer', endpoints[-1], 'occupied', occupied,
+              'total', total.str(12), 'raw', raw.str(12), 'contrast', (raw/total).str(12))
+        if x == 4096:
+            linear = [x*(denominator+j)//denominator for j in range(span+1)]
+            lt, lr, _ = read_bins(x, linear, flags)
+            print('linearized window', x, 'last integer', linear[-1], 'raw', lr.str(12),
+                  'contrast', (lr/lt).str(12))
+    defect = ratio**span - 1 - arb(span)/denominator
+    lower = arb(span*(span-1))/(2*denominator**2)
+    assert lower < defect < lower*(arb(span)/denominator).exp()
+    print('window endpoint truncation', defect.str(14))
+
+
+def verify_coherent_order(walsh):
+    """Compare the two gate orders with an explicit phase reference."""
+    from flint import arb_mat
+    from fractions import Fraction
+    from itertools import permutations
+    from collections import Counter
+
+    def dual_sign(x):return (x[0],-x[1],-x[2],-x[3])
+    def labels(mul):
+        units=[(1,*sign) for sign in product((-1,1),repeat=3)]
+        # A normalized unit is h/2. The product of four unnormalized factors
+        # has scale 16. Both lifted commutators lie on integral unit axes.
+        def comm(a,b):
+            v=mul(dual_sign(mul(b,a)),mul(a,b))
+            assert all(x%16==0 for x in v)
+            return tuple(x//16 for x in v)
+        lifted=[[comm(a,b) for b in units] for a in units]
+        print('one-side commutators',sorted(Counter(x for row in lifted for x in row).values()))
+        gates=[]
+        for word in product(range(4),repeat=3):
+            gates.append((sum((x//2)<<(2-k) for k,x in enumerate(word)),
+                          sum((x%2)<<(2-k) for k,x in enumerate(word))))
+        return [(lifted[L][K],lifted[R][S]) for L,R in gates for K,S in gates]
+    def classify(l,r):
+        if l[0] and r[0]:return (0,0,1)
+        if l[0] or r[0]:return (0,0,0)
+        i=next(i for i,x in enumerate(l) if x)
+        j=next(i for i,x in enumerate(r) if x)
+        return i,j,l[i]*r[j]
+    def entry(mul,i,j):
+        basis=tuple(tuple(int(t==s) for t in range(4)) for s in range(4))
+        return tuple(tuple(mul(mul(basis[i],basis[k]),dual_sign(basis[j]))[t] for k in range(4)) for t in range(4))
+    def comparison(mul,walsh):
+        coeffs=[classify(l,r) for l,r in labels(mul)]
+        counts=Counter(coeffs)
+        assert counts[(0,0,1)]==256 and counts[(0,0,0)]==1536
+        assert all(counts[(i,j,s)]==128 for i,j,s in product(range(1,4),range(1,4),(-1,1)))
+        E={(i,j):entry(mul,i,j) for i,j in product(range(1,4),repeat=2)}
+        for key,A in E.items():
+            for other,B in E.items():
+                assert sum(A[i][j]*B[j][i] for i,j in product(range(4),repeat=2))==4*int(key==other)
+            assert sum(A[i][i] for i in range(4))==0
+        print('classification',counts[(0,0,1)],counts[(0,0,0)],sum(n for (i,j,s),n in counts.items() if i))
+        native=[s if i==0 else s*E[i,j][0][0] for i,j,s in coeffs]
+        print('identity-seed visibility counts',sorted(Counter(native).items()))
+        readouts={}
+        masks=set()
+        for i,j in [(0,0),*E]:
+            y=[s*int((a,b)==(i,j)) for a,b,s in coeffs]
+            cols=sorted(set(sum(y[k::64]) for k in range(64)))
+            rows=sorted(set(sum(y[64*k:64*k+64]) for k in range(64)))
+            spec=walsh(y)
+            degree=sorted(set((int(s//64).bit_count(),int(s%64).bit_count()) for s,x in enumerate(spec) if x and s))
+            masks.update(s for s,x in enumerate(spec) if x and s)
+            if i: readouts[i,j]=divmod(coeffs.index((i,j,1)),64)
+            if i<=1: print('class',i,j,'row/col sums',rows,cols,'degrees',degree)
+        print('nine state-tomography settings',readouts)
+        print('combined Walsh degree support',sorted(set(((s//64).bit_count(),(s%64).bit_count()) for s in masks)))
+        return coeffs,E,native
+
+    def resolved_matrix(x,coeffs,E,prime_table):
+        w=[arb(0) for _ in range(4096)]
+        for p,prime in enumerate(prime_table(2*x)):
+            if not prime:continue
+            n=p
+            while n<=2*x:
+                if n>x:w[((n-x)*4096-1)//x]+=arb(p).log()
+                n*=p
+        total=sum(w)
+        moment={(a,b):arb(0) for a,b,s in coeffs}
+        for weight,(a,b,s) in zip(w,coeffs):
+            moment[a,b]+=s*weight/total
+        A=arb_mat([[moment[0,0]*int(i==j)+sum(moment[a,b]*m[i][j] for (a,b),m in E.items())
+                    for j in range(4)] for i in range(4)])
+        return A,moment
+    def direct_lift_test(mul,coeffs,E):
+        from itertools import product
+        unit=((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1))
+        words=list(product(range(4),repeat=3))
+        gates=[((1,*(2*(d//2)-1 for d in w)),(1,*(1-2*(d%2) for d in w))) for w in words]
+        def act(g,q):
+            l,r=g
+            return mul(mul(l,q),r)
+        # Four basis states and all six pairwise sums identify every symmetric matrix.
+        tests=list(unit)+[tuple(x+y for x,y in zip(a,b)) for i,a in enumerate(unit) for b in unit[i+1:]]
+        for q in tests:
+            first=[act(g,q) for g in gates]
+            ends=[act(g,t) for t in first for g in gates]
+            for k,(a,b,s) in enumerate(coeffs):
+                left,right=ends[k],ends[(k%64)*64+k//64]
+                direct=sum(x*y for x,y in zip(left,right))
+                expect=s*(sum(x*x for x in q) if not a else sum(q[i]*q[j]*E[a,b][i][j] for i,j in product(range(4),repeat=2)))
+                assert direct==256*expect
+    def ranks(coeffs,E,walsh):
+        from math import comb
+        m=(1,2,3,4)
+        total=sum(x*x for x in m)
+        vis=[s*(total if not a else sum(m[i]*m[j]*E[a,b][i][j] for i,j in product(range(4),repeat=2))) for a,b,s in coeffs]
+        H=walsh(vis)
+        degrees={((s//64).bit_count(),(s%64).bit_count()) for s,x in enumerate(H) if x and s}
+        endpoint=set(product((2,3,4),repeat=2))
+        def reach(a,depth):
+            if not a:return [0]
+            return range(max(1,a-depth),min(6,a+depth)+1)
+        allr=[]
+        for d in range(5):
+            covered={(i,j) for a,b in degrees|endpoint for i in reach(a,d) for j in reach(b,d)}
+            rank=sum(comb(6,i)*comb(6,j) for i,j in covered)
+            allr.append(rank)
+        print('rational seed',m,'endpoint + coherent-sign contrast ranks',allr)
+        assert allr[2:]==[4081,4093,4095]
+        return vis
+    def prime_extrema(A):
+        # Certify one distinct real root in each bracket by sign change.
+        eye=arb_mat([[int(i==j) for j in range(4)] for i in range(4)])
+        def det(t):
+            return (A-eye*t).det()
+        def sign(x):
+            if x>0:return 1
+            if x<0:return -1
+            raise ArithmeticError('unresolved determinant')
+        bracket=[]
+        previous=arb(-1)
+        sig=sign(det(previous))
+        for k in range(-999,1001):
+            end=arb(k)/1000
+            next_sign=sign(det(end))
+            if sig!=next_sign:
+                lo,hi=previous,end
+                for _ in range(43):
+                    mid=(lo+hi)/2
+                    if sign(det(mid))==sig:lo=mid
+                    else:hi=mid
+                bracket.append((lo+1).union(hi+1)/2)
+            previous,sig=end,next_sign
+        assert len(bracket)==4
+        return bracket
+    def report(mul,walsh,prime_table,comparison):
+        coeffs,E,_=comparison(mul,walsh)
+        direct_lift_test(mul,coeffs,E)
+        ranks(coeffs,E,walsh)
+        for x in (4096,65536,1048576):
+            A,_=resolved_matrix(x,coeffs,E,prime_table)
+            p=(1+A[0,0])/2
+            eigen=prime_extrema(A)
+            print('x',x,'q0 coherent port',p.str(14),'pure port eigenvalues',[b.str(13) for b in eigen])
+
+    def bridge(mul,coeffs,E,prime_table):
+        e=E[1,1]
+        assert e==((1,0,0,0),(0,1,0,0),(0,0,-1,0),(0,0,0,-1))
+        def dot(q,r):return sum(x*y for x,y in zip(q,r))
+        for q in ((2,0,1,0),(1,0,2,0),(1,0,1,0)):
+            t=tuple(sum(x*y for x,y in zip(row,q)) for row in e)
+            mid=tuple(x+y for x,y in zip(q,t))
+            triad=mul(mul(mid,(q[0],-q[1],-q[2],-q[3])),mid)
+            assert triad==tuple(dot(mid,mid)*z for z in t)
+            k=Fraction(dot(q,mid)**2,dot(q,q)*dot(mid,mid))
+            vis=Fraction(dot(q,t),dot(q,q))
+            assert vis==2*k-1
+            print('Clifford balance',q,'midpoint fidelity',k,'order visibility',vis,'order fidelity',vis**2)
+        words=list(product(range(4),repeat=3))
+        gates=[((1,*(2*(d//2)-1 for d in w)),(1,*(1-2*(d%2) for d in w))) for w in words]
+        unit=tuple(tuple(int(t==k) for t in range(4)) for k in range(4))
+        enabled=[]
+        for l,r in gates:
+            columns=[mul(mul(l,q),r) for q in unit]
+            nums=[x for col in columns for x in col]
+            is_monomial=all(x%4==0 for x in nums)
+            assert (sorted(abs(x) for x in nums)==[0]*12+[4]*4 if is_monomial else all(abs(x)==2 for x in nums))
+            enabled.append(is_monomial)
+        assert sum(enabled)==32
+        i1,i2=words.index((0,1,1)),words.index((0,1,2))
+        def act(k,q):
+            l,r=gates[k]
+            p=mul(mul(l,q),r)
+            assert all(x%4==0 for x in p)
+            return tuple(x//4 for x in p)
+        assert act(i2,act(i1,unit[0]))==(-1,0,0,0)
+        assert act(i1,act(i2,unit[0]))==(1,0,0,0)
+        x=4096
+        mass=[arb(0) for _ in range(x)]
+        for p,yes in enumerate(prime_table(2*x)):
+            if not yes:continue
+            n=p
+            while n<=2*x:
+                if n>x:mass[n-x-1]=arb(p).log()
+                n*=p
+        accepted=arb(0); vis=arb(0);counts={}
+        for k,(i,j,s) in enumerate(coeffs):
+            if enabled[k//64] and enabled[k%64]:
+                overlap=s if not i else s*E[i,j][0][0]
+                accepted+=mass[k];vis+=overlap*mass[k]
+                counts[overlap]=counts.get(overlap,0)+1
+        assert counts=={-1:96,0:768,1:160}
+        print('Both integer orders accepted on unit seed',counts,'prime mass',(accepted/sum(mass)).str(13),'conditional positive port',((1+vis/accepted)/2).str(13))
+
+    def second_moment(coeffs,E,prime_table):
+        classes=[(a,b) if a else ('fixed',s) for a,b,s in coeffs]
+        for x in (4096,65536,1048576):
+            mass=[arb(0) for j in range(4096)]
+            for p,yes in enumerate(prime_table(2*x)):
+                if not yes:continue
+                n=p
+                while n<=2*x:
+                    if n>x:mass[((n-x)*4096-1)//x]+=arb(p).log()
+                    n*=p
+            total=sum(mass)
+            w={k:arb(0) for k in set(classes)}
+            for key,z in zip(classes,mass):w[key]+=z/total
+            assert all(weight>0 for weight in w.values())
+            values=[(w['fixed',1]+sum(w[i,j] for i,j in enumerate(pi,1)),pi) for pi in permutations(range(1,4))]
+            low,p1=min(values); high,p2=max(values)
+            print('x',x,'sharp prime pure-state second moment',low.str(12),high.str(12),'at permutations',p1,p2)
+            qa=(2,0,1,0);qb=(1,0,2,0)
+            # Keep rational overlaps exact until conversion to a real interval.
+            from fractions import Fraction
+            def v(q,a,b,s):
+                return s if not a else Fraction(s*sum(q[i]*q[j]*E[a,b][i][j] for i in range(4) for j in range(4)),sum(t*t for t in q))
+            calibrated=arb(0)
+            for z,(a,b,s),category in zip(mass,coeffs,classes):
+                if not a and s==0:continue
+                value=v(qa,a,b,s)*v(qb,a,b,s)
+                calibrated+=(z/total)*(arb(value.numerator)/value.denominator)/(4*w[category])
+            assert abs(calibrated-arb(16)/25)<arb('1e-40')
+            print('cross-state calibrated fidelity',calibrated.str(12))
+
+    report(hamilton,walsh,prime_table,comparison)
+    verify_rational_window()
+    keys=[classify(l,r) for l,r in labels(hamilton)]
+    basis={(i,j): entry(hamilton,i,j) for i in range(1,4) for j in range(1,4)}
+    bridge(hamilton,keys,basis,prime_table)
+    second_moment(keys,basis,prime_table)
+
+
 def verify_two_frame_observer(bases,canon):
     """Reconstruct interactions and sparse prime tables after the two-frame endpoint reading."""
     def walsh(values):
@@ -3333,6 +3674,7 @@ def verify_two_frame_observer(bases,canon):
         return sizes
 
     labels=compare_memory(bases,canon,hamilton)
+    verify_coherent_order(walsh)
     verify_transfer(labels,walsh,prime_table)
     for x in (4096,1048576):
         arithmetic(x,prime_table)

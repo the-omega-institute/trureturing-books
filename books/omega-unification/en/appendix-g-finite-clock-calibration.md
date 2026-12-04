@@ -726,6 +726,8 @@ $$
 
 If the word draws are independent conditional on the ordinates, the variance of $T^{-1}\sum Y_\gamma$ is at most $N(T)/(3T^2)=O(\log T/T)$, where $N(T)$ counts positive ordinates with multiplicity. The variance tends to zero, and convergence of the expectation to the displayed limit gives the same limit in mean square. In particular, the signed record yields $-a\log5/(6\pi\sqrt5)$ at $x=5$ and zero at $x=6$, with identical direction laws at the two settings. The word probabilities and angular coupling specify the `MODEL`; fiber decoding and the limit are written deductions, `ARGUED`. Executing this sampler with the [native 64-rule list](appendix-a-arc-body-transport.md#ou-short-waist-native-replay) remains a separate compilation claim; [clock matching on one arc and two orthogonal arcs](#mirror-arc-orthogonal-octant-clock-matching) retains its own geometric routes and timing assumptions.
 
+For the stabilizer, first collision, and exact fibers at every depth for any primitive integral axis, see [General axes and norm-five Hopf collisions](appendix-g-norm-five-general-axis.md#ou-general-axis-classification).
+
 <a id="mirror-arc-two-prime-gate-positive-cubature"></a>
 
 **If the observer wants only the mean clock rate over the sphere, which degrees can the same two prime gates measure?** `MODEL` On the [150 clock sites reachable in two steps](appendix-g-finite-clock-calibration.md#mirror-arc-two-prime-gate-lapse-tomography), sample uniformly within each signed-permutation class and assign fixed positive probabilities to the classes. The target is integration against normalized area on the unit sphere. Using the transmitter clock as unit makes the integrand the receiver period ratio.
