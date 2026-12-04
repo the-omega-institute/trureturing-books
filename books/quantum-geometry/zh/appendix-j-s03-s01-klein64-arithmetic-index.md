@@ -53,8 +53,8 @@ $m$ 为偶数时取 $m/2$ 组平面标准正交基，把 Gram 矩阵乘 $2/m$ �
 
 一个有理例若能避开三循环，能否靠重复某些槽或保留镜面对称来构造？带符号置换既可交换重合的槽直线，也可使像空间中的整组直线发生运动。这两种简化受到同一个算术约束。
 
-::: {.proposition #prop-klein64-seven-slot-stabilizer title="七槽有理投影的重复直线与稳定子" status="written-proof" proof="pf-klein64-seven-slot-stabilizer" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7425876448" request="https://github.com/the-omega-institute/trureturing-requests/issues/1496"}
-若 $P\in X(\mathbb Q)$，则 $Pe_i$ 张成的七条槽直线中至少六条互异。所有满足 $UPU^{\mathsf T}=P$ 的带符号置换矩阵组成的群同构于 $C_2$ 或 $C_2\times C_2$。有重复时，选取重复向量同向后，稳定子由共同换号与这对标签的交换生成。七线互异时，唯一可能的非恒等射影对称是半转，其轴上没有槽直线。
+::: {.proposition #prop-klein64-seven-slot-stabilizer title="七槽有理投影的重复直线与稳定子" status="written-proof" proof="pf-klein64-seven-slot-stabilizer" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426033988" request="https://github.com/the-omega-institute/trureturing-requests/issues/1496"}
+若 $P\in X(\mathbb Q)$，则 $Pe_i$ 张成至少六条不同的槽直线，且这组带重数的直线在三维射影正交群中的稳定子平凡。七线互异时，所有满足 $UPU^{\mathsf T}=P$ 的带符号置换矩阵恰组成共同换号群 $C_2$。若恰有一对重合，选该对向量同向后，稳定子为共同换号与这对标签的交换生成的 $C_2\times C_2$。
 :::
 
 ::: {.proof #pf-klein64-seven-slot-stabilizer}
@@ -64,11 +64,11 @@ N(u)=N(v)=1,\qquad N(w_j)=2,\qquad u^2+v^2+2\sum_{j=1}^3w_j^2=0.
 $$
 末式给出平面两方向二阶矩相等、混合矩为零。奇分歧素数处有 $z^2\equiv N(z)$，故该素数必须整除 $14$。只剩 $\mathbb Q(\sqrt{-D})$ 的 $D=1,2,7,14$ 四种可能。当 $D=1,2,14$ 时，素数二分歧，分别由模八或模四排除。$D=7$ 时，两个二进嵌入给 $u,v$ 相反的赋值，给每个 $w_j$ 之赋值 $c_j$ 与 $1-c_j$。两式最低赋值处的奇单位平方模四均为一，抵消所需的奇偶条件彼此矛盾。[四种二进计算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425785342)
 
-射影像的阶至多为二。事实上，排除奇阶后，稳定子在七个标签上必有固定槽。占用轴上的半转与该轴方向的紧帧二阶矩及有理平方和的局部条件矛盾。在固定槽的垂面内，任何非平凡旋转子群都会含有这样的半转，故平面行列式忠实区分射影像。[射影像与占用轴](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424901893)
+若有非平凡射影对称，排除奇阶后，稳定子在七个标签上必有固定槽。占用轴上的半转与该轴方向的紧帧二阶矩及有理平方和的局部条件矛盾。在固定槽的垂面内，任何非平凡旋转子群都会含有这样的半转，故平面行列式忠实区分射影像。于是只须考察一个镜面反射，其法线上没有槽。法向二阶矩为 $7/3$，每对镜像槽贡献至多二。由此得到两种轨型。[射影像与占用轴](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424901893)
 
-若唯一的双线又有非平凡射影对称，以镜面反射代表该半转。双线在镜面内，沿法向的总二阶矩为 $7/3$，故恰有两对镜像向量。令镜面内的三个槽为 $e,e,f$，两对写为 $w_i\pm h_i n$，其中 $n$ 为单位法向。记 $t=e\cdot f$、$s_i=\|w_i\|^2$。水平紧帧方程的行列式使 $(4-18t^2)/(1-t^2)$ 成为有理平方。它与沿 $e$、$f-te$ 的二阶矩迫使 $t$ 与 $U=6(s_1-s_2)$ 都是二进奇单位。令 $V=12 w_1\cdot w_2$、$W=12h_1h_2$。同一方程及 $s_i+h_i^2=1$ 给出
-$$
-U^2+V^2=9+72t^2,\qquad U^2+W^2=49.
-$$
-模八得 $4\mid V,W$，而 $W^2-V^2=8(5-9t^2)$ 的二进赋值恰为五。除以十六后，两个二进整数平方之差的赋值为一，与平方模四只取零、一矛盾。这样，有双线时只剩共同换号与同线标签的交换。七线互异时，射影核仅含共同换号，而半转在七个带方向代表上诱导二阶的带符号置换。这给出了两种群型。[镜面方程与二进估值](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425876448)
+若面内一槽、面外三对，沿面内单位槽取三对的坐标 $x_i$，沿另一个面内方向和法向的两行取本原有理方向 $y,v$。写 $d_i(y)=2y_i^2/\sum y_j^2$。紧性与单位长度给出 $\sum x_i^2=2/3$、$x\cdot y=0$ 及 $7(d_i(y)+d_i(v))=12(1-x_i^2)$。在二进处重排后 $x_1,x_2$ 为奇单位，$x_3$ 为二乘奇单位，故 $d(y)+d(v)\equiv(0,0,4)\pmod{32}$。枚举三个平方模 $64$ 的余数，其中至少一个为奇，得到 $d$ 的 $88$ 种模 $32$ 余数。唯一能与另一种相加得到目标的为 $(0,0,2)$。于是 $4\mid y_1,y_2$ 且 $y_3$ 为奇，推出 $x\cdot y\equiv2\pmod4$。[模 32 证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425995530)
+
+若面内三槽、面外两对，将有理镜面写成 $E=\mathbb Q(\sqrt{-D})$ 的范数平面。三个单位槽记为 $z_1=1,z_2,z_3$，两对的面内分量记为 $w_1,w_2$。置 $C=\sum z_j^2$，令 $q$ 为 $w_1,w_2$ 在基 $1,\sqrt{-D}$ 下的坐标行列式。水平紧性给出 $C+2(w_1^2+w_2^2)=0$ 与 $25-9N(C)=144Dq^2$。奇分歧素数 $p$ 处有 $N(C)\equiv9\pmod p$，故 $p\mid56$。只剩 $D=1,2,7,14$。两对高度的比为互素整数 $v_1,v_2$ 之比，故 $N(w_i)=1-7v_i^2/[6(v_1^2+v_2^2)]$。在三进处至少一项有赋值 $-1$，排除惰性的 $D=1,7$。对 $D=2,14$，单位范数给 $N(C)\equiv9\pmod{32}$。行列式等式除八后，左端模四余一，右端为 $9(D/2)(2q)^2$ 且 $2q$ 是奇单位，排除 $D=14$。
+
+最后，在 $D=2$ 的七进惰性处，七个面内分量都约化为 $\mathbb F_{49}$ 的范数一元素。其平方落在 $\{1,-1,i,-i\}$ 中且总和为零。因 $i\notin\mathbb F_7$，两对相反元素的个数之差都被七整除。七项数量为奇数，且 $z_1^2=1$，故七项平方全为一。各分量沿 $\sqrt{-2}$ 的坐标都被七整除，而水平紧性给这些坐标的平方和为 $7/6$，其七进赋值仅一。至此两种镜面都已排除。射影作用平凡时，带符号稳定子只剩共同换号与同线标签的交换，得到所述两种群。[镜面内的范数与七进矛盾](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426033988)
 :::
