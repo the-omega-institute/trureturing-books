@@ -60,6 +60,40 @@ A conjugate pair of height $\gamma$ contributes $-8\cos(c\gamma)\sin^2(d\gamma/2
 
 Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
 
+### Four cosine readings with unknown gain and baseline {#ou-mellin-four-affine-lags}
+
+**MODEL.** Use four labeled delays with nominal step $\log 2$. A finite zero spectrum can recover both the effective log-dilation $x$ and the delay error per step $h$. Write $s_k=k(\log 2+h)-d+x$ for $k=1,2,3,4$ and restrict the parameters to $|x|\le1/128$ and $|h|\le1/1024$.
+
+Let $U_j$ be the uniform probability density on $[-j,j]$ and set $(a,b,w,d)=(34,1,9,102)/2048$. Put $f(u)=[U_a(u)+U_b(u-d)]/2$ and $\check f(u)=f(-u)$. The even window $K=(3/50)(f*\check f)*U_{w/22}^{*22}$ has angular Fourier transform
+
+$$
+W(\gamma)=\frac{3}{200}
+\big|\operatorname{sinc}(a\gamma)+e^{id\gamma}\operatorname{sinc}(b\gamma)\big|^2
+\operatorname{sinc}^{22}(w\gamma/22)\ge0,
+$$
+
+where $\operatorname{sinc}(v)=\sin(v)/v$ takes the value $1$ at zero. By classical RH, use a single fixed cutoff $T\ge12544$ and set $Y_T(s)=\sum_{|\gamma|\le T}m_\gamma W(\gamma)\cos(s\gamma)$, counting both signs with analytic multiplicity $m_\gamma$. The ideal values are $y_k=Y_T(s_k)$ and the instrument reports $z_k=g y_k+\beta+e_k$. The positive gain $g$ and constant baseline $\beta$ are shared across the four channels and may vary from one record to another. [@thm-ou-ch03-imported-rh]
+
+**ARGUED.** Put $D=y_4-y_1$. When $D>0$, the two ratios $R_i=(y_i-y_1)/D$ for $i=2,3$ completely characterize the readings up to a positive gain and constant baseline. For the reported data, form $(z_i-z_1)/(z_4-z_1)$. Subtracting cancels the baseline, and division cancels the common gain.
+
+The support radius is $L=146/2048$, and $K(-d+v)=192/425$ for $|v|\le24/2048$. Here $|x+kh|\le24/2048$. Exponentiating the endpoints of each shifted window puts them between $7/8$ and $17/16$ times $2^k$. The only prime power in that range is $2^k$. Write $M(t)=\int K(u)e^{tu}\,du$. Testing the positive-lag explicit formula above against $K(u-s_k)$ gives
+
+$$
+Y_\infty(s_k)=2M(1/2)\cosh(s_k/2)
+-\sum_{j\ge0}M(2j+1/2)e^{-(2j+1/2)s_k}
+-\frac{(\log 2)K(-d)}{2^{k/2}}.
+$$
+
+The prime term has zero lag derivative throughout the rectangle. The estimate $M(t)\le(3/50)e^{Lt}$ for $t\ge0$ gives geometric bounds for the omitted archimedean terms and their derivatives. To control the zero tail, use the sinc envelope of $|W(\gamma)|$ and the first Li mass $2+\gamma_{\rm E}-\log(4\pi)<1/16$. The tighter mass bound follows from a harmonic-sum bound for Euler's constant and rational enclosures of the logarithms. At any of the specified cutoffs the omitted zeros change each reading by less than $10^{-10}$ and its lag derivative by less than $3\cdot10^{-6}$. [Frozen bound for the first Li mass](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one) · [Tighter bound and both tail estimates](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289957313)
+
+**CERT.** Enclose the first $16$ archimedean terms and both tail bounds by rational interval arithmetic on $32\times16$ subrectangles. This gives $0.310569\le D\le0.311785$, $0<R_2<R_3<1$, and entrywise bounds on the Jacobian of the ratio map. The segment between any two parameter points stays inside the rectangle. Integrating the Jacobian along it gives $\Delta R=\overline{J}(\Delta x,\Delta h)^{\mathsf T}$. Every such average lies in the same entrywise interval box, and its determinant is at least $0.007951$. Cramer's rule gives $|\Delta x|\le90\|\Delta R\|_\infty$ and $|\Delta h|\le31\|\Delta R\|_\infty$. The exact ratios thus determine $x,h$ uniquely on the entire closed rectangle. [Interval calculation and inverse bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289957313)
+
+If each report satisfies $|e_k|\le g\eta$ and $2\eta<D$, the reported denominator stays positive. Since $0<R_i<1$, each ratio changes by at most $2\eta/(D-2\eta)$. The errors may be correlated. Fit the two reported ratios in maximum norm over the rectangle. The ratio vector of any minimizer differs from the true one by at most twice that bound. At $\eta=1/3000000$ this gives $|\hat x-x|<1/2500$ and $|\hat h-h|<1/7000$. The step error $h$ is shared across the delays and $\eta$ bounds individual report errors. Separate timing errors must be converted into reading errors.
+
+For example, let an independent clock assign $c=\pm3/512$ to the two routes, with drift bounded by $|x-c|\le1/1024$. Then $|x|\ge5/1024$, so the fitted $\hat x$ keeps the sign of $c$. The readings recover the effective dilation including drift. Identifying the route also uses the independent calibration.
+
+Dropping the third channel leaves only $R_2$. The same interval calculation gives $|\partial_x R_2|<0.131$ and $\partial_hR_2<-0.325$. Take $x=\pm1/1024$ and vary $h$ over $[-1/1024,1/1024]$ for each choice. Moving $h$ from zero to either end changes the ratio by more than changing $x$ alone from $(0,0)$. Each choice of $x$ therefore admits an $h$ with $R_2=R_2(0,0)$. A positive gain and constant baseline can align the first and fourth channels, at which point the second also agrees exactly.
+
 <a id="ou-native-rh-area-cosine-inversion"></a>
 
 **Can a zero-weighted cosine recover the legs of a right triangle?** `MODEL` On the unit Bloch sphere take two short arcs of lengths $0<a,b<\pi/2$ meeting at right angles. Compare the endpoint rays by the §38.18 rule and set $q=2\kappa_{\rm ray}-1=\cos a\cos b$. This is the ray comparison used by the 64-gate readout, with gate addresses $11$ and $2$ furnishing calibrated coordinate references. Let $E$ be the unsigned spherical excess, so the magnitude of the Hopf fiber phase around the closed triangle is $\theta=E/2$. The instrument converts the principal angle $\theta$ to a real delay $s=g\theta$ at known gain $g>0$, then probes it with the selected zeta ordinates. This gain is a separate instrument calibration. For a single positive ordinate $\gamma$, the reading $\cos(\gamma s)$ decreases strictly on $[0,\pi/\gamma]$ and the principal arccosine recovers $s$ there. For nonnegative weights on a finite band $0<\gamma\le H$, each active cosine decreases on $[0,\pi/H]$, so their normalized mean does as well. [Native ray comparison and gate addresses](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-four-clock-branches-native-readouts)
@@ -167,21 +201,25 @@ Subtract the larger adjacent distance from the distance between the first and la
 
 <a id="ou-mellin-fold-independent-scale"></a>
 
-**Three phase marks with independently fitted clock scales.** `MODEL` Keep the [actual right join with rational normals](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport), the common endpoints, and the total normal clock $L_*$. Mark the start, an intermediate point, and the end. The middle mark is at $L_*/2$ on the direct arc and at the join $L_*/2-d$ on the fold, where $d=\tfrac12\log(984/575)$. Reversing the route reverses the middle mark's offset. Each triple uses one signed zero ordinate $\gamma$. The phase rate per unit of normal clock is $\gamma k/2$. Each route can fit its own $k\in[k_{\min},1]$, with $k_{\min}>0$.
-
-`ARGUED` For the three unit phases $z_j$, the second-order product $I_\gamma=z_0z_2\overline{z_1}^{\,2}$ cancels any phase origin affine in the mark index. Let the effective lag error be $|e|\le h=1/128$. A record uses the same $k,e$ across its spectral average. Then $I_\gamma=e^{i\gamma s}$, with $s=e$ on the direct arc and $s=\pm kd+e$ on the fold. If $k_{\min}d\le2h$, set $k=k_{\min}$ on both routes, $e=kd/2$ on the direct arc, and $e=-kd/2$ on the forward fold. Applying each error at the middle mark as a phase correction of $-\gamma e/2$ makes the entire triple agree at every ordinate simultaneously.
-
-If $k_{\min}d>2h$, use the critical-line ordinates from [@thm-ou-ch03-imported-rh] to form a finite spectrum. Include both signs with multiplicity through $|\gamma|\le2048$. Set $w(\gamma)=\operatorname{sinc}^6(\gamma/120)$ and $Z=\sum_\gamma w(\gamma)$. The real reading is
-
-$$
-R(s)=Z^{-1}\sum_\gamma w(\gamma)\cos(\gamma\log2)\Re I_\gamma.
-$$
-
-`NUM` The sixfold uniform convolution isolates the prime $2$ in the positive-frequency explicit formula. Bounds on the smooth term and spectral tail show that $R$ increases on $[0,1/80]$, with $R'(s)>0.3558$ for $h\le s\le1/80$ and $R(s)-R(h)>0.00225$ for $1/80\le|s|\le d+h$. By evenness, the direct reading is at most $R(h)$. A folded reading exceeds it by at least $\min\{(k_{\min}d-2h)/3,1/500\}$. Thus $k_{\min}d=2h$ is the exact boundary for common reports in this model. [Prime window, cutoff, and interval bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316345692)
-
-`ARGUED` Take $k_{\min}=1/16$, for which a gap of $1/3072$ suffices. Calibrate $\tau=R(h)+1/6144$ and set the three levels to $-1$, $1/2+(R(s)-\tau)/8$, and $1$. Each record applies one unknown offset and one scalar gain $g$ with $|g|\ge g_0>0$ to the three levels. Even when the labels are lost, sorting the measurements as $y_1\le y_2\le y_3$ gives the statistic $D=|2y_2-y_1-y_3|-(y_3-y_1)/2$, whose ideal value is $|g|(R(s)-\tau)/4$. Angular error of at most $\kappa$ radians per mark moves the second-order phase by at most $4\kappa$. Absolute error of at most $\epsilon$ per level moves the sorted statistic by at most $4\epsilon$. Thus $\kappa+4\epsilon/g_0<1/24576$ keeps $D$ negative for the direct arc and positive for the fold. This bound uses calibrated reference levels and a spectral mean. A sampled mean requires its estimation error in the budget. [Unlabelled levels and error bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316345692)
+The second-order product of three phase marks cancels linear phase drift. With separate clock-rate fits, the minimum lag $k_{\min}d$ from the fold distinguishes the routes precisely when it exceeds twice the lag error $h$. [Separating folded routes with three phase marks and independently fitted clock rates](appendix-g-two-route-arrival-and-proper-time.md#ou-mellin-fold-independent-scale)
 
 A separate experiment reads both quadratures of each phase mean. When the common unknown delay satisfies $t=\log 2+x/16$ with $29/64\le x\le37/64$ and all three readings use the same inclusive cutoff $T\ge8192$ or the full spectrum $T=\infty$, a common orientation-preserving affine detector preserves the sign of the area. The signed area formed by two labelled references and the route reading distinguishes the routes. [Common-delay references and error bound](appendix-a-window-cutoffs-and-path-memory.md#ou-app-labelled-common-delay-area)
+
+### Two pilot settings and four port powers {#ou-labelled-port-power-radius}
+
+`MODEL` Use the same signed tilt $h(\gamma)[1-\sigma\sin(B\gamma)/2]$ as in the three-point area calculation, with $B=1/16$. The two preparation labels can also be assigned to the unit-quaternion path $1\to q_1=(3+j)/\sqrt{10}$ and its continuation along a $k$-arc to $q_2=e^{k\pi/4}q_1$. Both give the squared Hopf shares $(16/25,9/25)$ along the fixed axis $k$. The instrument separately calibrates the preparation sign $\sigma=\pm1$. Use [@thm-ou-ch03-imported-rh] and conjugate symmetry, counting the multiplicities of the signed ordinates in the full spectrum or at any symmetric inclusive cutoff $T\ge8192$. At $t=\log2+610889/(16\cdot10^6)$, the explicit formula with the fourth-power sinc window and its cutoff bound put the phase of the complex mean within $0.00003315$ radians of $\sigma i$. Estimate that mean coherently, then match its amplitude to the pilot.
+
+Switch the pilot between $+i$ and $-i$. At setting $\tau=\pm1$ the two port powers are $P_{1\tau}=G_\tau(1+\tau D_\tau)/2$ and $P_{2\tau}=G_\tau(1-\tau D_\tau)/2$, where $D_\tau$ is the imaginary part of the relative unit phasor after slip. Detector $j$ reports $Y_{j\tau}=o_j+g_jP_{j\tau}$ without saturation. Its offset $o_j\ge0$ and gain $g_j\in[a,b]$, with $0<a\le b$, stay fixed across settings. Each route may fit its own detector parameters, cutoff, slips and incident powers. The mean power is $K=(G_++G_-)/2\ge G_0>0$. The imbalance $d=(G_+-G_-)/(G_++G_-)$ satisfies $|d|\le\kappa<1$.
+
+`ARGUED` Let $\alpha$ bound the absolute phase slip and let $\eta_*$ be the greatest phase deviation over the allowed cutoffs. Set $c=\cos(\alpha+\eta_*)$ when $\alpha+\eta_*<\pi/2$. The separation radius is zero if slip can bring the phase to the real axis. For $\Delta_j=Y_{j+}-Y_{j-}$ the oriented differences are $\sigma(\Delta_1,-\Delta_2)=K(g_1(C+\sigma d),g_2(C-\sigma d))$, where $C=\sigma(G_+D_++G_-D_-)/(2K)\ge c$. Their sum is at least $K[2ac-(b-a)(\kappa-c)_+]$. When each of the four reports can incur its own absolute error, the sharp separation radius is
+
+$$
+R=\frac{G_0}{4}[\,2ac-(b-a)(\kappa-c)_+\,]_+,\qquad x_+=\max(x,0).
+$$
+
+When $R>0$, errors strictly below $R$ permit classification by the sign of $\Delta_1-\Delta_2$. To attain the minimum distance between difference records, take $K=G_0$ and $C=c$ on both routes. Use balanced powers and gains $(a,a)$ for $\kappa\le c$, or use $d=\kappa$ and the swapped gains $(a,b),(b,a)$ for $\kappa>c$. When the margin is nonpositive, lowering the higher gain to $a(c+\kappa)/(\kappa-c)$ makes the differences coincide. The offsets can align each detector's two-setting center, making the raw record distance half the difference record distance. The entrywise midpoint of the two raw records then attains the report-error radius.
+
+`CERT` Take $[a,b]=[1,4]$ and $\alpha=\pi/3$. At $\kappa=3/4$ absolute errors up to $0.06245G_0$ per report still allow discrimination, and the sharp radius is at most $G_0/16$. At $\kappa=7/8$, take $G_0=1$, $D_\tau=\sigma/2$ and $(G_+,G_-)=(11/6,1/6)$. Use gains $(1,4),(4,1)$ and offsets $(11/24,0),(0,11/24)$ for the two fits. Both detectors report $(11/6,1/2)$ in switching order under either fit. This error model bounds each raw power report. The area test uses one Frobenius error bound across three complex means. [Phase enclosure, sharp radius and exact collision](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294662726)
 
 `MODEL` Can the first prime power reveal which stages of a four-leg route reuse a draw of a zero ordinate? Suppose each preparation chooses a random partition $\Pi$ of the four positions. Each block independently draws a signed zero ordinate from the same centered Poisson-weighted law above, with all positions in that block reusing its draw. For a nonempty subset $S$, apply an equal delay $s/|S|$ at its positions and read the mean total-phase cosine $R_S(s)$. Conditional on $\Pi$, the characteristic function is $\prod_C F_\eta(|C\cap S|s/|S|)$ over blocks meeting $S$. Sign symmetry makes the reading real. If $S$ is contained in one block, its derivative jumps at $s=\log 2$ by $J=(\eta/Z)\log(2)/\sqrt2$. Otherwise every factor has argument strictly between $0$ and $\log 2$ at the scan point and is smooth nearby. Dividing the slope jump of the mixed reading by $J$ therefore gives the probability that $S$ lies in one block. This uses the explicit formula above. Independent draws in separate blocks are an instrument assumption. Two draws that happen to return the same ordinate still count as separate draws.
 
