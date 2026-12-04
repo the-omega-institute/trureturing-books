@@ -108,7 +108,7 @@ $$
 
 ## 固定纬度上的四个高斯读数 {#ou-four-gaussian-latitude-inverse}
 
-在固定纬度和规定的漂移、背景与截断范围内，四道高斯谱读数将带符号坐标的误差控制在与读数误差同阶。横向坐标互为反射的两个端点给出相同的理想读数。[四道热读数的稳定性估计](appendix-f-finite-cap-heat-traces.md#ou-heat-four-gaussian-latitude)
+在固定纬度上，已知热尺度 $s$ 充分小时，取共同截止 $T\ge4/s$，并将漂移和背景限制在给定范围内。此时四道高斯谱读数将带符号坐标的误差控制在与读数误差同阶。横向坐标互为反射的两个端点在漂移与背景相同时给出相同的理想读数。[四道热读数的稳定性估计](appendix-f-finite-cap-heat-traces.md#ou-heat-four-gaussian-latitude)
 
 ## 怎样从九圈后的点击奇偶性读出素数幂？ {#ou-waist-odd-count-single-cutoff}
 
@@ -152,23 +152,37 @@ $$
 
 槽数公式在六份时只容许一圈加两个对角槽，或一圈加一条往返边。前者仍由安装平均抵消。换环向或换往返边只改变符号或互换 $S,D$，故后者的大小相同。两种环向、四条往返边各给出 $6!/2!$ 种槽序，因为六条有向边中恰有一条出现两次。因此 $F\ne0$ 时差矩阵共有 $2880$ 个同模非零元。故在这两种单槽延迟安排下，四份带标签与六份无标签各自的全态重合条件恰为 $F=0$。`NUM` 若 $\tau$ 支撑在 $[0.08,0.09]$，两正弦为正，乘积的对数严格凹，区间计算在两端验证 $F>0.898$。保留延迟标签至少需要四份，隐藏标签至少需要六份，两界均可达到。按固定采集律独立重复整组制备时，点击频率收敛到相应的总体概率。 [环路计数、全态差与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337101770)
 
+## 同一批零点怎样支持三槽钟的反馈判路？ {#ou-adaptive-three-slot-prime-tails}
+
+`MODEL` 取单位四元数球面上的直达弧 $1\to Q$ 和折路 $1\to(1+i)/\sqrt2\to Q$，其中 $Q=(1+i+j+k)/2$。两路的霍普夫终点读数皆为 $QkQ^{-1}=i$。以 $\mathbb Ri$ 为记忆轴，弦 $Q-1$ 的轴向与余向能量是 $(1/4,3/4)$。另行把三槽钟律标定到两条路线。直达路每槽抽取 $DJ$，折路抽取 $-DJ$，其中 $D=1/128$、$J=2X_1-X_2-X_3$，独立的 $X_i$ 在 $-2,1,3$ 上的概率分别为 $4/10,5/10,1/10$。名义槽和名义块各自独立。每槽可受绝对值至多为 $D(1-h)/2$ 的扰动，$0<h<1$。扰动可以依赖所有名义块，也可以彼此相关。排序后仍保留较低两槽与较高两槽的相邻间距标签，再以当次共用的未知尺幅 $a\in[\alpha,1]$ 缩放，$0<\alpha<1$。每路可有自己的 $a$，记录和尺幅在谱抽样前固定。
+
+`ARGUED` 令 $w=\alpha Dh/2$、$\ell=\log2$、$m_2=\ell/\sqrt2$。把 $[\theta,22D]$ 的指示函数与两个 $[-w/2,w/2]$ 上的均匀概率密度卷积成 $K_\theta$。对缩放后间距 $G$，以 $\varphi(u)=K_\theta(\ell+G-u)$ 测试。支撑在 $[1/2,1]$，只有素数幂地址 $\ell$。由 [@thm-ou-ch03-imported-rh] 和正时延 Guinand–Weil 公式，已知背景积分减去 $2\operatorname{Re}\sum_{\gamma>0}\widehat\varphi(\gamma)$ 即为 $m_2K_\theta(G)$，其中 $\widehat\varphi(\gamma)=\int\varphi(u)e^{i\gamma u}\,du$，按解析重数求和。参考窗取半宽 $D$、中心分别为 $\ell-2D$、$\ell$ 的区间，以相同两次卷积平滑，理想读数为 $0,m_2$。各窗背景均可在保存的记录上计算。[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+在高度档 $(2^j,2^{j+1}]$ 内，单枚正纵标的配对实数项（包括对记录取平均的项）绝对值不超过
+
+$$
+b_j=2\min(1/4,2/2^j)\min(1,4/(w2^j)^2).
+$$
+
+它来自区间指示函数的傅里叶界与两个均匀核的平方 sinc 因子。令 $n_j$ 为按重数计的档内数目。由正纵标大于 $6$，$j<2$ 的档皆空。单位高计数 $64\log(k+3)$（$k\ge4$）给 $n_j\le64\log(2)(j+2)2^j$。截到 $H=2^{J_0}$ 时，令 $K=\max(J_0,2)$。低于第二档的各档为空，故从 $j=K$ 起对 $n_jb_j$ 求和得到绝对尾界
+
+$$
+e_*=\frac{1024\log(2)}{(w2^K)^2}\left[\frac{4(K+2)}3+\frac49\right].
+$$
+
+可以取更大的 $e_*$ 作为尾误差预算。固定该预算时，取足够大的二次幂 $H=O(w^{-1}\sqrt{\log(1/w)})$ 即可。令 $B=\sum_{j<J_0}n_jb_j$，若 $B=0$，截断谱和为零，可直接取该值。若 $B>0$，先以概率 $n_jb_j/B$ 选档，再均匀抽取档内一个按重数编号的位置。每次出现的概率 $p_i=b_j/B$，单次贡献为该项除以 $p_i$，绝对值至多 $B$，条件期望恰为截断后的谱和。每个抽中纵标只须存两种标签各自的经验均值 $\operatorname{avg} e^{i\gamma G}$。改动阈值时给均值换傅里叶系数，沿用同一批抽样。此预算以认证计数、档内索引及相位正交分量可用为前提，计数和相位的取得成本另计。[单位高度计数界](appendix-c.md#尖截断的陆道和)
+
+直达路的上间距是强标签，折路的下间距是强标签。名义强间距至少为 $16D$ 的概率为 $q_s=0.001001088$，名义弱间距至少为 $15D$ 的概率为 $q_w=0.000726528$。两个相邻次序统计量各最多移动一个槽误差。记 $t=15Da$，由于 $aDh\ge2w$，强事件在 $\theta\le t+w$ 时强制 $K_\theta=1$，弱事件之外在 $\theta\ge t-w$ 时强制 $K_\theta=0$。对 $n$ 个独立名义块，单侧 Bernstein 界使这两道经验界 $q_s-d$、$q_w+d$ 同时成立，失败概率至多 $2\exp[-nd^2/(2(q_s+d/3))]$。这两道界容许任意满足槽误差上限的扰动。
+
+令每个输出的加性误差至多为 $\eta g_0$，且所有输出和参考共用增益 $g\ge g_0>0$ 与偏置。以 $(R-R_0)/(R_1-R_0)$ 归一化。若谱抽样误差至多为 $s$，置 $\tau=\eta+e_*+s$，归一化误差至多 $E=2\tau/(m_2-2\tau)$。要求 $m_2>2\tau$ 及 $d+E<(q_s-q_w)/2$。在 $t$ 的当前区间中点 $\theta$，将两项读数与 $(q_s+q_w)/2$ 比较。一高一低时，高者就是强标签。两项都高则把下界改为 $\theta+w$，两项都低则把上界改为 $\theta-w$。区间宽 $W$ 加上 $2w$ 后每次减半，到 $W\le2w$ 时下一读必判。由 $[15D\alpha,15D]$ 起步，至多用 $L=1+\max(0,\lceil\log_2((15D(1-\alpha)+2w)/(4w))\rceil)$ 个阈值。
+
+当 $B=0$ 时，精确的空谱和使谱抽样失败概率为零。当 $B>0$ 时，同一批谱样本上的反馈读数相关。固定钟记录后，对所有可能查询的预定阈值分别应用 Hoeffding 界。整棵二叉树连同两项参考最多有 $Q_0=2^{L+1}$ 个候选标量报告，故 $N$ 次独立有放回谱抽样的失败概率至多 $2Q_0\exp[-Ns^2/(2B^2)]$。与钟块的失败界相加即可控制总失败概率。固定置信度、尺幅范围和可用误差预算时，$L=O(\log(1/h))$，由分档和得 $B=O(\log^2(1/h))$，因此 $O(\log^5(1/h))$ 次谱抽样足够，钟块预算可保持不变。
+
+`NUM` 取 $\alpha=1/2$、$h=2^{-20}$、$\eta=10^{-5}$、$d=1/25000$、$s=10^{-5}$，截高 $H=2^{47}$ 时可用 $e_*=5/2097152$。代入两项失败界，$5\,600\,000$ 个名义块、至多 $24$ 个阈值设置和 $\lceil4.4\times10^{11}B^2\rceil$ 次谱抽样给出至少 $95\%$ 的成功概率。[推导、整数计数与误差预算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305212795)
+
 ## 用一个固定交换设置分辨等时路线 {#ou-fixed-exchange-recurrent-lags}
 
-`MODEL / ARGUED` 取[等时等主角、轴向输运不同的两路](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)，在超静态时空中以同一恒定亚光速同步行进。取端点法线所定的直达切向量，在它的垂面选定共同的有向标准正交基 $e,f$。闭路输运 $U_R$ 在这对基上的分量为 $\chi_R=(\langle f,U_Re\rangle-\langle e,U_Rf\rangle)/2$。假设有两条 Petersson 正交归一的提升态 $e_0,e_1$ 可相干制备，共用相位基准。提升态的配对依据见 [§3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)。将路线相位 $\theta_R=g\chi_R$ 标定为相差 $\pi/3$，分析器按两相位的中点正交标定，取单位可见度。端点、两种经过时间、闭路主角及零点实部读数相同。
-
-沿用 [C.8 帐篷窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，取 $h=1/128$ 及 [@thm-ou-ch03-imported-rh] 的全谱，按重数赋予带符号纵坐标权 $H(\gamma)=h\operatorname{sinc}^2(h\gamma/2)$，以 $Z=\sum_\gamma H(\gamma)$ 归一化。两臂 $\Gamma_1,\Gamma_2$ 有同一边缘律，耦合任意但两路共用。设 $F(s)=\mathbb E e^{is\Gamma}$，取 $s_1=m\log2+t$、$|t|\le2^{-40}$、$s_2=\log5$，令 $a=s_1\Gamma_1,b=s_2\Gamma_2$。制备
-
-$$
-\frac{(e_0+r_Re^{ia}e_1)\otimes(e_0+e^{ib}e_1)}2,
-$$
-
-其中单位路线因子满足 $r_2-r_1=1$。向 $(e_1\otimes e_0+e_0\otimes e_1)/\sqrt2$ 投影，其他结果合并为一位。点击率差的绝对值为 $|\mathbb E\cos(a-b)|/4$，连续锁定第一臂时为 $|F(\log5)|/4$。任意共用耦合下，解除锁相引起的余弦均值改变量至多 $\|e^{ia}-1\|_2$。
-
-由帐篷显式公式，$19/10<Z<7/2$，且 $-1<\sum_\gamma H(\gamma)\cos(\gamma\log5)<-311/512$，故 $|F(\log5)|>311/1792$。小延迟满足 $1-F(t)\le(5/3)(|t|/h)(\log(1/|t|)+9)$（$0<|t|\le h/2$）。对 $0\le t\le2^{-40}$ 平均后利用 sinc 尾部界，在 $|\gamma|>2^{41}$ 的质量小于 $185/12884901888$。
-
-保留绝对高度至多 $2^{41}$ 的正权纵标，设不同正纵标数为 $M$。把每个相位圆周等分成 $4096$ 格。两个整数倍 $\log2$ 的相位向量位于同一个乘积格时，其差 $m\log2$ 的保留相位距零至多一格。对前 $n$ 个整数倍，同格无序对至少 $(n^2/4096^M-n)/2$，每个差至多出现 $n$ 次，故良好正整数 $m$ 的下密度至少 $1/(2\cdot4096^M)$。负纵标由共轭共享此界。结合截尾与时偏，小延迟范数估计给出 $\|e^{ia}-1\|_2<69/40960$。于是点击率差超过连续锁相间隔的 $99\%$，并严格大于 $30789/716800$。
-
-回归时滞的选择有实质作用。在 $s_1=s_2=\log5$、零时偏和独立耦合时，任意固定分析角的最佳间隔至多为 $|F(\log5)|^2/4$，只保留不到 $10/19$ 的理想锁相间隔。参见 [C.7.2 单路可见度的回归](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity)。具体可用的回归时滞以及交换控制的自守实现仍是开放问题。 [回归推导与有理界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323605269)
+在给定的全谱三角窗和共用时延扰动范围内，选择回归时滞后，同一个交换分析器保留逾 $99\%$ 的连续锁相间隔。[回归时滞与读数界](appendix-g-two-route-arrival-and-proper-time.md#ou-recurrent-exchange-phase-estimate)
 
 ## 相位孔径下两次谱抽样的联合读数 {#ou-app-prime-fresnel-pairing}
 
@@ -319,7 +333,14 @@ $$
 
 **首次可辨阶数上的探针间距。** 对严格递增且满足 $u_{m-1}-u_0<L$ 的探针 $u_0<\cdots<u_{m-1}$，令 $g_i=u_{i+1}-u_i$（$i<m-1$），并令 $g_{m-1}=L+u_0-u_{m-1}$。这些间隙均为正，和为 $L$。当 $H$ 为偶函数时，以上差值公式中的 $H(d)^m$ 改为 $\prod_iH(g_i)$ 即得这组探针的精确差值。若带中心指标之和非零，由 $(m-1)w\le L$ 知每条带内偏差都必须严格同号。沿任一方向恰有一次跨越首尾，其余步都走向该方向的下一个探针。任一间隙达到或超过 $w$ 时差值为零。若 $\log H$ 在 $(0,w)$ 上凹，Jensen 不等式给出乘积上界 $H(L/m)^m$。当 $\log H$ 严格凹且两相位余弦不同时，等号要求全部间隙相等。 [冻结圆周间隙恒等式与差值上界](https://github.com/the-omega-institute/trureturing/blob/475a38b718862c9b16c011a6a80d67961504f457/D5/S3/Analytic/MomentMinors/ThreeBandPhase.lean#L800)
 
-本例轮廓满足对数凹性。把区间示性函数归一化为密度，再与各中心均匀分布卷积。有限次卷积保留对数凹性，而各宽度可求和，故这些卷积有弱极限。将该极限与其反射卷积，所得分布具有连续密度。将此密度除以它在零点的值即得 $H$，因此上面的四点读数差满足等距最优结论。此界适用于位于一个宽度为 $L$ 的半开区间内的探针，点过程解释沿用前述占据条件。 [Saumard 与 Wellner，命题 3.5–3.6](https://arxiv.org/abs/1404.5886)
+本例轮廓满足对数凹性。把区间示性函数归一化为密度，再与各中心均匀分布卷积。有限次卷积保留对数凹性，而各宽度可求和，故这些卷积有弱极限。将该极限与其反射卷积，所得分布具有连续密度。将此密度除以它在零点的值即得 $H$，因此上面的四点读数差满足等距最优结论。前述等间距界适用于位于一个宽度为 $L$ 的半开区间内的探针，点过程解释沿用前述占据条件。 [Saumard 与 Wellner，命题 3.5–3.6](https://arxiv.org/abs/1404.5886)
+
+**实轴上的探针。** 对任意 $m$ 个实数探针，先将各位置模 $L$ 化到同一周期，再将余数排序。带有相位差的项仍只能沿两个循环方向之一取值。整数倍平移在带中心指标求和时相消，却能改变使用侧带的因子数 $b$。指标总和为 $\pm1$，所以 $b$ 为奇数且至多为 $m$。取 $w>0$，设 $H$ 为偶函数，在 $|x|\ge w$ 时为零，在 $(0,w)$ 上为正且 $\log H$ 在该区间上为凹函数。当 $m=\lfloor L/w\rfloor+1\ge3$ 且 $r\ge0$ 时，任意实数探针所能达到的差值绝对值最大为
+$$
+  2\max(r,r^{b_\star})|\cos\phi-\cos\psi|H(L/m)^m,
+  \qquad b_\star=2\lfloor (m-1)/2\rfloor+1 .
+$$
+若余数重复，所有带有相位差的项都消失。若余数互异，环形间隔之和为 $L$。任一间隔达到 $w$，乘积即为零。各间隔均在 $(0,w)$ 内时，由凹性得乘积至多为 $H(L/m)^m$。当 $r\le1$ 时，未平移的等距探针取得最大值。当 $r\ge1$ 时，取相同余数，并将奇数下标的探针平移 $-L$，下标从零起算。这使相邻边都落入侧带，首尾的闭合边恰在 $m$ 为奇数时落入侧带。故本例 $r=1/4$ 时，在整条实轴上可取得的四点读数差仍以 $H(7/16)^4/2$ 为最大值。行列式结论使用所述滞后轮廓，解释为点过程相关仍需满足占据条件。 [冻结的全实轴最优定理](https://github.com/the-omega-institute/trureturing/blob/0b59a634d630ca6276e5e1faf548bde69ce600c2/D5/S3/Analytic/MomentMinors/ThreeBandProbeLifts.lean#L492)
 
 **紧支撑时的误差界（NUM）。** 先在 $|p|\le R_N=128N(N+1)$ 截断，再分别归一化和中心化。对 $|p|\ge R_N$，$\widehat u$ 的前 $N$ 个均匀卷积因子各至多为 $1/6$，故可逐带求和控制截去的质量和二阶矩。前者控制 Gram 矩阵元，二者通过合拢公式控制 $D$，并约束中心化引起的相位变化。取 $N=48$（$R_N=301056$），有理误差界给出所有探针组的二、三点读数之差小于 $10^{-20}$，所有滞后处的 $D$ 之差小于 $10^{-10}$，而两条中心化的核在 $L$ 处仍相差超过 $1/4$。令 $N$ 增大，三个输入差界趋于零，相干差保持正下界。因此，只要求每个占据各自紧支撑，不能得到随输入误差一起趋零的统一反演误差界。这是人为选取的占据模型。蒙哥马利极限的近原点标尺仍由第三章的零点配对统计给出。 [第三章的占据集模型](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [三带构造、尾界与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
@@ -951,26 +972,7 @@ $$
 
 `CERT` 将高度取为 284、$A=1/4$，以 128 位球算术求首 129 个正零点，验证第 128 和 129 个纵标夹住 284。对前 128 个纵标逐一代入 $Q_\gamma$、求和除以 284，在 $m=2,4,6$ 时分别得到 $-0.01186,-0.02936,-0.06213$（保留五位小数）。这一高度上，含素因子 2 与 3 的 $m=6$ 给出的绝对读数最大，提供了有限高度幅值排序与素数幂极限判据分离的实例。
 
-<a id="ou-four-click-calibration-thresholds"></a>
-
-**只保留四次点击的总数（`MODEL / ARGUED`）。** [等长有理腰路](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)在静态乘积时空中以同一恒速同步行进，以二转路注册终点标架。取一转路的相对转角 $J$ 使指针弦距平方为 $1764/48841$，故 $h=\sin^2(J/2)=441/48841$。由 [@thm-ou-ch03-imported-rh]，取 $0<\gamma\le32\log2$ 的正纵坐标，按重数和 $e^{-\gamma^2/32}$ 归一化。窗内恰有两个单零点，概率记为 $p,q$。[首两枚纵标](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [高度 $23$ 内的计数](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
-
-共用制备令 $G_1=G_2$，重抽制备独立抽取 $G_1,G_2$。整组四份探针共用纵标对。在两种安装中相对转动的轴坐标为 $(0,1,\pm1)/\sqrt2$，各用分析相移 $\alpha=0,\pi/2$。每份独立均匀抽取 $\theta\in\{0,2\pi/3,4\pi/3\}$，再以 $\cos(G_1\log4+\theta)$ 与 $\cos(G_2\log4+\theta+\alpha)$ 为均值独立抽取符号 $S,T$。令 $u=(1,S,T)/\sqrt3$，将 $Pu$ 投影到记忆线 $\operatorname{span}(u)$ 的正交补，点击概率为 $1-(u\cdot Pu)^2$。理想点击在给定纵标对后独立，只保留总数 $K$。
-
-设 $X=(G_2-G_1)\log4$、$U=\cos4X$、$b=8h/3-20h^2/9$、$a=(2h/3)(1-4h/3)$、$A=a^4$。四档率为 $b\pm a\cos X,b\pm a\sin X$。以 $t=z-1$ 写计数生成函数
-
-$$
-\mathbb E(z^K\mid G_1,G_2)
-=(1+bt)^4-a^2(1+bt)^2t^2+\frac{A}{8}(1-U)t^4.
-$$
-
-相位项在计数律中为 $A(1-U)W$，其中 $W_k=(-1)^k\binom4k/8$ 的总变差范数（绝对值和的一半）为一，偶数概率正好增加 $A(1-U)$。
-
-要求给定纵标对时每组三次点击的带标签边缘律精确不变。若四位字 $x$ 的概率改变量为 $f(x)$，则翻转任一位必使 $f$ 换号，故 $f(x)=d(G_1,G_2)(-1)^{\sum x_i}/8$。条件总变差为 $|d(G_1,G_2)|$，计数律改变量为 $d(G_1,G_2)W$。共同标定另要求系数只依赖相位 $U$，即 $d(G_1,G_2)=d(U)$，并满足给定的 Lipschitz 界。预算 $|d|\le\epsilon\le A$ 可实现，因为 $0<h\le3/8$ 时每个理想四位字的概率至少为 $a^4$。
-
-令 $D=1-\cos(4(\gamma_2-\gamma_1)\log4)$。重抽时非零位差 $D$ 的概率为 $2pq$，理想总体计数距离为 $G=2pqAD$。若两制备共用同一函数 $d$，且其 Lipschitz 常数至多 $A$，最小总体距离为 $[G-2pq\min(2\epsilon,AD)]_+$。函数 $d(u)=\epsilon-\min(2\epsilon,A(1-u))$ 取到最大抵消量，必要时缩放即可精确配平。各自拟合时用反向常量偏移，锐距离为 $[G-2\epsilon]_+$。因此首次同读的两个条件预算分别为 $AD/2$ 与 $2pqAD/2$。
-
-`NUM` 两界分别位于 $(7.42621,7.42622)\times10^{-11}$ 与 $(7.67634,7.67635)\times10^{-14}$。预算 $10^{-12}$ 允许各自拟合后完全同读，共用校准仍保留理想距离的至少 $98.653\%$。二转路的相对输运为恒等，三次边缘校准迫使 $K=0$，一转路的均值仍为 $4b$，故和二转路的总变差至少为 $b$。保持低阶校准并不意味着保留完整的四次总体计数信息。参见[有序点击的滞后读数](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)及[计数推导与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329379458)。
+<a id="ou-four-click-calibration-thresholds"></a> 四次点击只报总数时，固定每个带标签的三点击边缘律仍允许改变四阶奇偶项。共同和各自拟合的标定给出不同的首次重合阈值。[两种标定下的计数律](appendix-a-waist-design-corrections.md#ou-four-click-population-and-calibration)
 
 <a id="mirror-arc-four-route-fourth-order-prime-harmonic"></a>
 

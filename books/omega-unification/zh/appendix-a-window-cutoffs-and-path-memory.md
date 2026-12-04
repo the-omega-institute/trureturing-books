@@ -291,7 +291,7 @@ $$
 S=D_0L\,\frac{\max_j|Y_{j,+}-Y_{j,-}|}{|Y_{1,-}-Y_{2,-}|}.
 $$
 
-在误差预算 $\eta+(101/100)d\le1/(5L)$ 下，由经典临界线结果 [@thm-ou-ch03-imported-rh] 与上面的带符号截断估计，实测分母非零。此时上升权重给出 $S>8/13$，下降权重给出 $S<41/74$。即使两种解释各自拟合标定参数，阈值 $3/5$ 也能区分两条路线。快门差只涉及六单位高的支撑区间，上升权重在那里接近 $2$，下降权重则至多为 $12/L$。[有限高度估计与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299824208)
+在误差预算 $\eta+(101/100)d\le1/(5L)$ 下，由经典临界线结果 [@thm-ou-ch03-imported-rh] 与上面的带符号截断估计，实测分母非零。此时上升权重给出 $S>8/13$，下降权重给出 $S<41/74$。即使两种解释各自拟合标定参数，阈值 $3/5$ 也能区分两条路线。快门差只涉及六单位高的支撑区间，上升权重在那里接近 $2$，下降权重则至多为 $12/L$。[有限高度估计与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299824208) 若只问零点是否恰在右端，以及在那里有多少重，可以把[同频的右闭与开带相干相减](appendix-g-fixed-clock-shutters.md#ou-coherent-landau-endpoint-multiplicity)，再用六项功率恢复端点重数。
 
 ## 正高度 Li 权的双轴读数 {#ou-app-li-two-axis}
 
