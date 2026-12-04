@@ -455,7 +455,7 @@ $$
 
 掩码 $7$ 的两个三槽组各用一次不同的抽取，掩码 $63$ 的两组共用一次抽取。末槽在两种掩码下都用 $\Gamma_0$。取前两组各自的首槽之积，记 $\varphi_T(t)=\mathbb E e^{it\Gamma_0}$。掩码 $7$ 给出 $\varphi_T(4\log(p/q))\varphi_T(4\log(q/r))$，掩码 $63$ 给出 $\varphi_T(4\log(p/r))$。当单次抽取的两条边相位在二维环面上取 Haar 均匀分布时，二者的整条记录同分布。
 
-由经典 RH 给出的临界线和尖截断兰道估计，对任一种擦除，若报告总次数至多为 $\lfloor\log T/(4\log 35)\rfloor$ 的全部 Laurent 矩，两种掩码的逐项矩差均为 $O(T^{-1/2}\log T)$，常数对该次数范围内的所有矩一致。两个掩码的点质量在最大范数下相差 $1$，而两份矩报告的中点到各自报告的距离至多为上述上界的一半。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断兰道估计](appendix-c.md#尖截断的陆道和) · [次数界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365674776)
+由经典 RH 给出的临界线和尖截断兰道估计，对任一种擦除，若报告总次数至多为 $\lfloor\log T/(4\log 35)\rfloor$ 的全部 Laurent 矩，两种掩码的逐项矩差均为 $O(T^{-1/2}\log T)$，常数对该次数范围内的所有矩一致。两个掩码的点质量在最大范数下相差 $1$，而两份矩报告的中点到各自报告的距离至多为上述上界的一半。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断兰道估计](appendix-c.md#尖截断的陆道和) · [次数界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365674776) 以实际带符号纵坐标准备四次点击时，[三份滞后分布可完全相同](appendix-d-agreement-counts-and-height-reuse.md#ou-actual-zeros-three-lag-match)，即便两路的末端投影份额不同。第四个正滞后可区分所给总体分布。
 
 三槽复测把同一实验的两条路线校到相同的有符号均值时，分布仍可能不同。在首次容许均值相等的滑移预算下，中心化读数的三次多项式在两路上仍有不同的期望。 [三次读数与滑移标定](appendix-g-waist-spin-calibration.md#ou-waist-cubic-slip-reading)
 
@@ -480,7 +480,7 @@ $$
 若共用振荡钟的时滞符号服从平稳、两态等概率的一阶 Markov 链，可将多次曝光的平方弦长和按曝光序号加权。在留态概率为 $5/16$、时滞偏角满足 $\cos\delta=2/5$ 的算例中，曝光从 $0$ 编号，共 $13$ 次，只在序号 $1,10,11,12$ 上取非零的带符号权重，就能同时消去固定偏移和线性漂移产生的三个干扰项。按权重绝对值之和归一化后，所得最坏情形均值差超过理想标定下最小均值差的 $99.43\%$。[转移递推与读数权重](appendix-a-transfer-spectrum.md#ou-transfer-anti-persistent-clock-drift)
 
 
-四通道模型中，任去掉一个通道，两路的记录律就相同。保留六条弦长，可在给定误差界内测出符号积。 [读数条件与弦长界](appendix-a-complementary-calibration-design.md#ou-waist-four-origin-free-chords) 保留共同振荡钟的符号后，可比较参考点漂移下的两路读数。 [折叠时钟与参考点漂移](appendix-a-complementary-calibration-design.md#ou-folded-clock-drifting-references)
+四通道模型中，任去掉一个通道，两路的记录律就相同。保留六条弦长，可在给定误差界内测出符号积。 [读数条件与弦长界](appendix-a-complementary-calibration-design.md#ou-waist-four-origin-free-chords) 保留共同振荡钟的符号后，可比较参考点漂移下的两路读数。 [折叠时钟与参考点漂移](appendix-a-complementary-calibration-design.md#ou-folded-clock-drifting-references)若只保存无标号四格记录的六个特征函数读数，两路即使使用相同的逐格输入标签边缘分布，各按本路线的确定性读数函数校准并加噪后，六项报告也可完全相同。测得的单格边缘允许有差别。附录给出两套制备与误差分布，在同一解上逐项核算。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
 
 ## C.9.5 已验证的 RH 对平滑后的素数余项给出什么？ {#readout-ou-rh-prime-smoothing-window}
 

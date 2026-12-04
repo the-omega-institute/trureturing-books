@@ -38,6 +38,8 @@ $$
 
 ## 仿射制备反演的精确误差增益 {#ou-waist-affine-exact-gain-derivation}
 
+[腰面曝光模型](appendix-g-waist-spin-calibration.md#ou-waist-affine-preparation-moments)由完整记录辨认制备矩。以下误差界量化报告误差如何传到这些矩。
+
 `ARGUED` 令制备参数 $t$ 取在 $\mathbb R^d$ 中一个含内点的区域。若单次报告的概率向量为 $p(t)=b+At$，并且 $A$ 满列秩，便可用奇异值标定反演。整轮保持同一 $t$，条件独立曝光 $n\ge1$ 次。比较两份制备，假设其次数低于 $n$ 的各矩都相等。记最高矩的差为 $\Delta M_n$，完整 $n$ 次记录概率张量的差为 $\Delta R_n$。展开条件概率乘积，所有低次项抵消，故
 
 $$

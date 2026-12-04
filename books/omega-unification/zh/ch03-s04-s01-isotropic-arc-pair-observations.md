@@ -199,6 +199,8 @@ $$
 
 同一仪器在共同续接后读出三个符号。把一致票记零、分裂票记多数的符号，在所构造的两点制备中仍保留全部总变差距离 $3/160$。 [共同续接后的三票读数](appendix-g-fixed-clock-shutters.md#ou-three-signs-common-continuation)
 
+每组只记三个标签时，两点制备表明联合增益的三阶矩也进入计数律。 [热权下的三标签计数](appendix-g-fixed-clock-shutters.md#ou-heat-weighted-three-label-counts)
+
 若谱高始终隐藏，两处方位的标签仍可帮助辨认同端点的直达与折行。[末段平面的匿名快门](appendix-g-fixed-clock-shutters.md#ou-anonymous-plane-shutter-counts)给出曝光比的锐阈值，[独立重抽校准](appendix-d-agreement-counts-and-height-reuse.md#ou-reset-calibration-hidden-height)则用参考通道辨认共用一个谱高的批次。
 
 ## 两个方位下的平行输运比较 {#ou-right-route-variance}

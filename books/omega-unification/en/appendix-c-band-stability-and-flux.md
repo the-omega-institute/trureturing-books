@@ -1,16 +1,32 @@
 # C.12 First-Band Stability, Second-Band Hit Minimum, and Directional Flux {#sec-ou-appc-band2-and-flux}
 
-This continuation records the sharpened directional flux enclosure and the first- and second-band sampling theorems extending [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) and [Appendix C.4](appendix-c.md#sec-ou-appc-first-band-samples).
+This continuation records the sharpened directional flux enclosure and the first- and second-band sampling theorems extending [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) and [the sharp first-band bound](#sec-ou-appc-first-band-samples-details).
 
 ## Directional slab flux enclosure {#sec-ou-appc-directional-flux-enclosure}
 
 **Directional flux enclosure (CERT).** Analytic averaging in the third base coordinate followed by directed integration of the equal-weight average of the two cross-term signs, each over a full first-quadrant square, gives $\mathcal J/(8\pi)\in(0.05926775416,0.05926775994)$. The integration uses a pointwise bound on cells meeting the amplitude threshold and a fourth-derivative Simpson bound on smooth cells. [#3886](https://github.com/the-omega-institute/trureturing-books/issues/3886#issuecomment-7338752383)
 
+## Sharpness of the first-band rectangle bound {#sec-ou-appc-first-band-rectangle-details}
+
+The rectangle, the mode tolerance $\delta$ and the constants $A$, $B$, $r_A$, $r_B$, and $R$ are defined in [Section 3.4.3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4-3).
+
+To see sharpness, center the rectangle and average the measure over independent coordinate reflections. With $X=\cos(2\pi t_1)$ and $Y=\cos(2\pi t_2)$, the mode bounds reduce to the bounds on $\mathbb E X$, $\mathbb E Y$, and $\mathbb E(XY)$. Put $x=(1+X)/2$ and $y=(1+Y)/2$. The bilinear polynomial $xy-r_A(1-x)y-r_Bx(1-y)$ is at most $\mathbf 1_W$. On each rectangle outside $W$ this follows by checking the corners, and on the whole square the polynomial is at most one. In $X,Y$ coordinates its constant is $(1-R)/4$. When $R<1$, the three other coefficients are positive and sum to $(3+R)/4$, which gives the bound.
+
+In cosine coordinates, put masses $1/(3+R)$, $(1+r_A)/(3+R)$, and $(1+r_B)/(3+R)$ at $(-1,-1)$, $(A,1)$, and $(1,B)$. Independent signs of the inverse cosine angles lift this law to the torus. These points avoid the open rectangle and the three moments equal $-e$, where $e=(1-R)/(3+R)$. If $e\ge0$ and $0\le\delta\le e$, mixing in mass $(e-\delta)/(1+e)$ at $(1,1)$ attains the bound. For $\delta\ge e\ge0$ the avoiding law suffices. If $e<0$, retain weight $1/(1-3e)$ on this law and put the rest on the uniform law over $(-1,-1),(-1,1),(1,-1)$. This makes all three moments zero. The lower bound applies to empirical measures of every sample size. Exact equality at a prescribed sample size also requires compatible atom weights.
+
+### Equal-weight samples in the side-$2/3$ square {#sec-ou-appc-first-band-samples-details}
+
+For the centered open square of side $2/3$, boundary points are excluded. At zero first-band Fourier error, an equal-weight sample of size $N$ can attain mass $1/12$ if and only if $N$ is divisible by twelve and repeated points are allowed. Equality in the bilinear bound forces every sample point into the torus preimages of $(1,1),(-1,-1),(-1/2,1),(1,-1/2)$ in cosine coordinates. These four cosine pairs give only six distinct points, so a distinct sample cannot attain $1/12$. The twelve-point extremizer uses one origin, three copies of $(1/2,1/2)$, and two copies of each of the four axis points with nonzero coordinate $\pm1/3$.
+
+For $4\le N\le11$ the least hit count is one when repeats are allowed. Requiring distinct points raises it to two for $N=11$. The parameter table, the complete eleven-point equality family and its stability are given in [the detailed calculation](#first-band-small-samples-calculations).
+
+**All sample sizes and stability.** Zero first-band error is possible exactly for $N\ge4$. The repeated minimum is $\lceil N/12\rceil$, and the distinct minimum is $\lceil N/12\rceil+\mathbf1_{N\bmod12\in\{0,11\}}$. In particular two distinct hits suffice through $N=22$ and three are necessary at $N=23$. At $N=12k-1$ with zero Fourier error, the three corner inequalities force every $k$-hit sample to repeat the corner. Rational interval certificates supply the final two-hit seeds, and an invertible Fourier Jacobian lets these seeds absorb arbitrarily small distinct perturbations of the extremal blocks. For $N=12k$ with exactly $k$ hits and normalized first-band error at most $\delta$, the angular bottleneck distance to the unique extremal multiset is $O_N(\sqrt\delta)$. Splitting two corner copies in opposite directions shows the exponent $1/2$ is sharp. [#3747](https://github.com/the-omega-institute/trureturing-books/issues/3747#issuecomment-7258450369)
+
 <a id="appc-equal-weight-square-samples"></a>
 
 ## Equality and stability for small equal-weight samples {#first-band-small-samples-calculations}
 
-Take the open centered square of side $2/3$ on the two-dimensional torus. Begin with all eight nonconstant first-band Fourier coefficients zero, then allow small error for samples with one hit. [Sampling and hit counts](appendix-c.md#sec-ou-appc-first-band-samples)
+Take the open centered square of side $2/3$ on the two-dimensional torus. Begin with all eight nonconstant first-band Fourier coefficients zero, then allow small error for samples with one hit. [Sampling and hit counts](#sec-ou-appc-first-band-samples-details)
 
 More generally, for $4\le N\le11$ the minimum number of hits is one if repetitions are allowed. It remains one for distinct samples through $N=10$ and becomes two at $N=11$. For one-hit constructions, write $G_{n,s}=\{(j/n,sj/n)\bmod 1:0\le j<n\}$. The grids $G_{4,2},G_{5,2},G_{6,2},G_{9,3}$ have exactly one hit and their eight sums vanish by geometric summation. In the following cases each listed cosine pair contributes all its distinct preimages on the torus. The repeated pair at $N=11$ is counted twice. The three cosine moments sum to zero in every row.
 

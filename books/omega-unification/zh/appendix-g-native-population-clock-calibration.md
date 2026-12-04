@@ -224,6 +224,16 @@ $$
 
 在 $\kappa=0$，完整行 $b_j/\sum_i b_i$ 仍识别权重比，任意 $a,u$ 则完全不可见。$m\ge2$ 时 $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ 在正增益严格正、零增益为零，故两者被精确总体律区分。$m=1$ 时每步在唯一时长类中均匀选择，任何增益和制备都不可见。任意有限组实际合法记录在每组允许参数下仍有正似然，故全域分类或紧盒有限总体识别都不给出普遍零错误的有限随机数据证书。物理制备、增益及钟单位的选择仍是独立问题；这里的新分类是既定 `MODEL` 中的 `ARGUED` 数学，不是新的 Lean 验证或完整统一。
 
+## 仿射制备反演的精确误差增益
+
+各项增益的推导按制备模型排列。 <a id="ou-waist-affine-exact-gain-details"></a>[仿射制备反演的精确误差增益](appendix-a-native-calibration-inversion.md#ou-waist-affine-exact-gain-derivation)
+
+- <a id="ou-waist-catalogue-exact-gain-details"></a>[固定制备表上的精确增益](appendix-a-native-calibration-inversion.md#ou-waist-catalogue-exact-gain-derivation)
+- <a id="ou-waist-affine-unmatched-moment-gain-details"></a>[低阶矩同时变化时的最高矩增益](appendix-a-native-calibration-inversion.md#ou-waist-affine-unmatched-moment-gain-derivation)
+- <a id="ou-waist-multivariate-free-moment-gain-details"></a>[多参数制备的误差增益](appendix-a-native-calibration-inversion.md#ou-waist-multivariate-free-moment-gain-derivation)
+- <a id="ou-waist-affine-gain-growth-details"></a>[基准概率何时提高反演增益？](appendix-a-native-calibration-inversion.md#ou-waist-affine-gain-growth-derivation)
+- <a id="ou-waist-affine-spectral-deficit-details"></a>[秩一修正造成多大的谱缺口？](appendix-a-native-calibration-inversion.md#ou-waist-affine-spectral-deficit-derivation)
+
 ## 起始原生轨道未知时，原始时长能分辨什么？ {#ou-population-unknown-native-orbit}
 
 `MODEL` 每条独立路径在普通指令历元从同一个未知但确定的有理单位种子 $q$ 开始，沿完整原生轨道 $O_q=Gq$ 运行，其中 $G=(H\times H)/\{(1,1),(-1,-1)\}$，$H$ 是 24 元 Hurwitz 单位群。只观察每次完成的原始时长，擦去地址与射线。保留全部 64 个双侧地址、严格有符号守卫 $0<u_\alpha<1$、时长 $-\log u_\alpha$、全部重数及正有限权重；每条路径从上一节的同一有符号、计重数的单中心完整 Poisson 族抽一次绝对纵坐标标记，并一直保留。增益、宽度、有限中心与权重在路径间共用，没有种子或轨道的随机混合。

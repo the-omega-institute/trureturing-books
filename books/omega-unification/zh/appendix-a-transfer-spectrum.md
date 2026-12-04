@@ -344,6 +344,8 @@ $$
 
 在归一化端口 Gram 模型的一条非极点纬线上，绕轴转四分之一圈，带标记的轴向布居保持不变。共用相位参考与实际因子设置时，两个正交分量合成的复振幅从 $g$ 变为 $-ig$，相距 $\sqrt2|g|$。上述增益界要求有限生成元已标定，并能读取这两个分量。在[互补功率的三窗算例](appendix-h-four-spectrum-clock-readings.md#ou-three-window-complementary-power)中，一个贯穿三窗的标架让窗外功率保有取向。 [因子数推导、区间界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270441655) 若八个频点的正半定端口谱原子各自秩至多为一，已知逐点对角权与五个零混合矩时，三个跨端口功率读数就可恢复有效频点间的相对相位。[八点功率反演](appendix-a-prime-weights-at-critical-bandwidth.md#ou-eight-ordinate-cross-port-powers) 共用谱时钟的情形也可借助相干读数辨路。以前两个正零点及其负值为四个谱模，等总纵标的矩阵元使标定后的双槽点击在零时滞处相差 $2/25$。把同一四模编码用于同端点、同用时的一转与二转腰面路线时，另取独立制备的双槽参考。只要参考时滞律支撑在 $[-0.26,0.26]$，固定的五槽仪器就能区分这一对腰面路线。[共用谱时钟下的安装与时滞](appendix-g-waist-spin-calibration.md#ou-waist-synchronized-register-mountings)
 
+在指定的共同钟模型中，前五次读数可以被尺度与原点的有限混合同时抹平。第六次读数的相干矩阵元消去了尺度偏移。 [设置与推导](appendix-g-native-phase-readouts.md#ou-shared-clock-six-records)
+
 **用两对零点的相干峰值辨路（`MODEL / ARGUED / CERT`）。** 取前两对零点的有符号纵坐标 $g\in\{p,-p,q,-q\}$，其中 $p,q$ 的包围区间分别以 $p_0=14.134725$、$q_0=21.022040$ 为中心，半径均为 $10^{-6}$。从 $e_1$ 出发，初始切向量为 $e_2$。到达后用 $I,\operatorname{Ad}(i)$ 两个装架沿 $e_2$ 读取有符号分量，增益取一。平行输运给出直达的末端切向量 $e_2$ 和折行的末端切向量 $-e_1$，两路的中心对 $(c,c')$ 分别为 $(1,-1)$ 和 $(0,0)$。中心为 $c$ 的臂采用宽度为一的制备 $v_c(g)=\sqrt{w_g}/(c+i-g)$。正权重计入重数和效率，在一次扫描内固定。对 $r=p,q$ 要求 $1/2\le w_r/w_{-r}\le2$，两对的总权重之比可以任取。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [纵坐标证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [八分球面上的平行输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
 在延迟 $t_j=7j/125$（$j=0,\ldots,15$）处，给第二臂施加对角相位 $e^{ig(t_j+\tau)}$，再读它与第一臂的归一化重叠平方。未知偏移 $\tau$ 在扫描中固定。相干和的模方包含九个频率 $0,\pm2p,\pm2q,\pm(p+q),\pm(q-p)$。用区间中心 $p_0,q_0$ 对九项指数的系数作最小二乘拟合，再将拟合多项式中的 $p_0t,q_0t$ 换成两个独立相位。得分取多项式在 $256\times256$ 网格上的最大实值，每个坐标取 $2\pi k/256$（$0\le k<256$）。时钟偏移只平移精确的相位曲面。直达时，两臂中心相反，每对谱线在两臂中的幅度模之比不同，权重比的限制使全相位峰值低于 $1-0.0079812$。折行时两臂中心相同，峰值可达 $1$。
@@ -358,7 +360,9 @@ $$
 
 取 $\alpha=0.50$ 时，最近的折行拟合仍保留前七枚，此时 $b=10^{-5}$，而 $v$ 介于 $0.29632$ 和 $0.29636$ 之间。继续提高 $\alpha$，折行时钟先将 $v$ 降至下限，再在长度介于 $0.000031$ 和 $0.000034$ 之间的 $\alpha$ 区间内只改变 $b$。这些功率读数使用归一化后的谱权。若按原始质量比例抽取零点，逐次记录通过与否还可估计归一化前三窗共同透过的质量比例。[最近拟合的推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301395653) 若两路共用同一制备与谱钟，另可用两次到达后功率的比值消去未知增益。 [共钟读数的相对误差界](appendix-g-fixed-clock-shutters.md#ou-common-clock-two-power-readings)
 
-**三道功率共用逐道增益（算例，`MODEL / NUM`）。** 沿用上述原始质量、名义窗和遗漏上限。各上缘斜坡的半宽取 $h=0.001$，端点移动上限取 $46-\gamma_2+h(2-1.10/\theta_0)$，其中 $\theta_0$ 是用印出的纵坐标中心算得的 $\theta$。在出发、到达及出发后第 $3$ 单位时各读一次，到达后谱演化继续。每条路线分别拟合制备和相位时钟 $t\mapsto\rho\varepsilon t+\beta\varepsilon^2$，其中 $0.995\le\rho\le1.005$、$|\beta|\le1$。
+按零点纵坐标决定指针要走的整圈数时，第六枚零点的部分透射能改变两路的相位差分布。上述八个纵坐标区间给出一个三次读数的例子，对 $7\le L\le7.008$ 的每个共同钟长，总变差都超过 $0.05496$。 [三次整圈读数与相位误差](appendix-g-waist-spin-calibration.md#ou-waist-three-integer-laps)
+
+**三指针的窗口标定（`MODEL / ARGUED / CERT`）。** 沿用上述八枚正零点的包围区间。另设三个同时作用的高度窗，名义区间均为 $[14.134038,37.586865]$。各窗两端采用半宽 $0.001$ 的截断线性坡，端点各可移动至多 $10^{-6}$。三个透射率相乘，按零点顺序得到 $(a,1,1,1,1,b,0,0)$，其中 $a,b\in[0.8425^3,0.8445^3]$。每次独立均匀抽取三个零点标签，各自按对应透射率独立通过。三个标签都透过才记录指针，否则记一次未通过。标定时，第一枚零点再乘已知透过率 $\kappa$。
 
 第 $s$ 道报告的功率为 $C+Gg_sF(\rho\varepsilon t_s+\beta\varepsilon^2)$。两条路线共用各道的 $g_s\in[1-d,1+d]$，各自可选 $G\ge G_{\min}>0$ 和实数背景 $C$。若出发至末道的功率降量至少为扣除背景后的出发功率的 $75\varepsilon^2$ 倍，报告便通过筛选。两份通过筛选的报告能经正比例缩放和背景平移重合，当且仅当它们的出发至到达降量与出发至末道降量之比相等。
 
@@ -402,7 +406,9 @@ $$
 
 **用倾斜记忆窗辨别转动。**　在同一校准正交坐标系中，令 $r=4g/(1+4g^2)$，一次转动与两次转动的端点分别为 $v_1=(r,0,y)$ 和 $v_2=(0,r,y)$。窗轴前两个分量相等时，同一高度在两路上的投影相同。　**带标签（合成算例，`MODEL`）。**　取一个满足 $g\ge\sqrt{23}/2$ 的合成高度目录，其中 $3$ 和 $4$ 相邻。给高度 $3$ 分配权重 $5476/11053$，其余权重给高度 $4$，平均高度平方为 $H=19788/1579$。同一制备下，两者的轴向及配对 Li 型读数完全相同。现允许两个阶段分别在目录上重新分配归一化非负谱权，但都保持 $H$。
 
-**ARGUED**　固定这个高度矩后，沿单位方向 $n$ 的带标签投影窗读取 $(n\cdot v_i)^2$ 的均值。横向窗口 $e_1$ 保证读数至少相差 $3264/39475$，把窗轴倾斜至 $n=(49,-32,56)/81$，最小差值提高到 $15552/39475$。把两道平方投影视为 $g^2$ 的函数，它们在目录各点分别位于通过 $9,16$ 两点的割线的上方与下方。同一双高度制备同时达到这两个界，其端点二阶矩之差的矩阵特征值为 $0,\pm15552/39475$，故此差值在带标签的秩一投影窗中最优。每道均值读数的绝对误差达到 $7776/39475$ 时，两种转动才首次可能给出同一报告。 **CERT**　[给定权重和轴向的有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270660455)
+**ARGUED**　固定这个高度矩后，沿单位方向 $n$ 的带标签投影窗读取 $(n\cdot v_i)^2$ 的均值。横向窗口 $e_1$ 保证读数至少相差 $3264/39475$，把窗轴倾斜至 $n=(49,-32,56)/81$，最小差值提高到 $15552/39475$。把两道平方投影视为 $g^2$ 的函数，它们在目录各点分别位于通过 $9,16$ 两点的割线的上方与下方。同一双高度制备同时达到这两个界，其端点二阶矩之差的矩阵特征值为 $0,\pm15552/39475$，故此差值在带标签的秩一投影窗中最优。每道均值读数的绝对误差达到 $7776/39475$ 时，两种转动才首次可能给出同一报告。 均值分开之后，还可考察单次配对点击的错报概率。 **CERT**　[给定权重和轴向的有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270660455)
+
+同一触发律作用于两条路线时，能否逐个高度选择暗计数水平会改变恰有一次点击条件下的误判概率。 [设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-waist-common-trigger)
 
 **过闸后保留钟相位（算例，`MODEL / ARGUED / CERT`）。**　取同端点、等长的一次与两次直角腰面路线。在超静态乘积度规中以同一恒定次光速行进，转弯瞬时且无停留，两路的坐标时与固有时相同。取前八个正纵坐标。由 [@thm-ou-ch03-imported-rh] 知相应零点均在临界线上。两路共用同一组纵坐标。第 $1$ 至 $4$ 个和第 $6$ 个用半宽 $3\times10^{-9}$ 的细包围，其余用上文半宽 $10^{-6}$ 的包围。仪器把两路编码为上面的 $v_1,v_2$，其中 $g=\gamma_i$、$y=(4g^2-1)/(1+4g^2)$。用轴 $n(u)=(2u,2u,1-2u^2)/(1+2u^2)$ 及其正交补作记忆投影，两路分别取 $u=-0.001,0.001$。记忆份额的正平方根为 $n(u)\cdot v_j$。[等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [前四个纵坐标](appendix-a-cayley-label-information.md#ou-cayley-full-spectrum-gain) · [第六个纵坐标](ch03-s04-s04-prime-frequency-clock-filters.md)
 
@@ -434,6 +440,8 @@ $$
 
 对准共同自旋平面，校去无钟路线输运，从实秩一记忆窗的窗线出发，连续施加两次 $\arg C$ 转动。上述两组制备的平均窗内投影平方 $\mathbb E[(\Re C^2)^2]$ 相差约 $7.24\times10^{-28}$。把这一投影解释为时间份额属于时空模型。即使谱权可唯一恢复，采用同一制备及报告规则的等时腰面两路仍会因共同相位被消去而给出同一记录。[纵标表、门槛推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7360308846)
 
+给十五个实际零点配置四个快门时，可通过转动加权读数向量并拟合钟函数，让不同的条件点击概率给出相同的边缘与配对读数。 [设置与推导](appendix-g-fixed-clock-shutters.md#ou-four-shutters-fitted-clock)
+
 **保留共同阈值能多快辨路？（`MODEL / ARGUED / CERT`）** 对[同钟的一次、两次直角转弯](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)规定每次转弯做一次谱更新。由 [@thm-ou-ch03-imported-rh]，非平凡零点有 $\rho=1/2+i\gamma$。把共轭对折到正纵坐标，以 $P(Y)=m_\gamma/(\lambda_1Y)$ 给 $Y=\gamma^2+1/4$ 赋权，其中 $m_\gamma$ 为解析重数，$\lambda_1=\sum_{\gamma>0}m_\gamma/Y$。用前三枚正零点划出两个相邻谱对，采用[纵坐标包围区间](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，并取这三枚为单零点。实验只激活其中一对 $(x,y)$，整场固定，观察者不知道是哪一对。
 
 每条记录从 $P$ 重新抽取初值。一次更新通常按 $P$ 重抽，唯有当前值 $u$ 与候选值 $v$ 同属激活对时，要给转移概率加上 $\theta(\mathbf 1_{u=v}-P(v)/(P(x)+P(y)))$，其中 $\theta=1/16$。这个修正保持 $P$，所以所有单高度 Li 读数相同。用一个独立且在 $[0,1]$ 上均匀分布的阈值 $U$ 同时与起、终高度的 $Y/(Y+a)$ 比较得到两次点击，两端可选不同的正孔径 $a$。两端都设为 $525$ 时，只在激活对的两个阈值断点之间，深度才会改变点击分布。在这个区间内，按 $(11,10,01,00)$ 排列的四项概率相对独立重抽增加 $c\theta^r(1,-1,-1,1)$，其中 $r=1,2$ 与 $c=P(x)P(y)/(P(x)+P(y))$。
@@ -453,6 +461,8 @@ $$
 洁净校验均值为 $a_1>a_2>0$。复测掩码变奇的概率至多为 $6d$，因此 $V(-1)^{C(X\oplus Z)}$ 的均值在 $d<d_*=[1-(a_2/a_1)^2]/12$ 时分开两路。在 $d=d_*$ 时，若每路的奇偶变化概率各自在给定原掩码后保持常数，匹配报告需要 $p\ge71/512$。允许该概率随原来的两个掩码而变，取 $p=(639/256)d_*$ 就能使全部 $32$ 格概率相等。全谱计算给出 $d_*\approx3.68942\times10^{-9}$，构造所用的 $p<1.23\times10^{-8}$。[掩码构造、阈值证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7321796859)
 
 把这两种谱制备分别配给同钟的一转、二转路线。固定端点轴上的独立输运读头仍分别给出记忆份额 $0$ 和 $405317/30313442$。[同钟路线的端点切向与标架输运](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) 若全批共用一枚零点，[双方位的配对点击](ch03-s04-s17-paired-first-click-detectors.md#ou-shared-ordinate-two-bearing-clicks)可消去单击方向中的高度参数。
+
+若读到两个失谐寄存器的联合相干性并登记相对相位，即使两路独立拟合给定区间中的钟中心与时滞，仍能通过二元选择区分。 [设置与推导](appendix-g-native-phase-readouts.md#ou-two-detuned-registers)
 
 **四次测量只保留一比特（标定模型，`MODEL / ARGUED / CERT`）。** 以 [@thm-ou-ch03-imported-rh] 中的经典 RH 为输入。每次测量都从完整正纵标分布 $\Pr(Y=\gamma^2+1/4)=m_\gamma/(\lambda_1Y)$ 重新抽样，其中 $m_\gamma$ 为解析重数，$\lambda_1$ 为第一 Li 系数。一次转弯路线重置高度。两次转弯路线在前三个高度的相邻对上各作一次保分布更新，可任选一种更新顺序。在档位 $H$，用同一均匀阈值比较两个端点是否触发，两端孔径依次为 $y/(y+750)$ 和 $y/(y+1000)$。在 $L$ 档交换孔径。恰有一端触发时，原始比特记为 1。两端都保留完整的起始分布。[实际零点配对求和给出的 Li 系数](lean:D5/S3/Weil/Probability/ActualCanonicalLiForwardPairedResolvent.canonicalLiCoefficient_eq_actual_pairSum)
 
@@ -694,7 +704,9 @@ $$
 
 **固定黎曼零点谱时的标架转动（MODEL / CERT）。** 两端点沿用同一完成函数 $F(z)=\xi(1/2+iz)$。由临界线定理 [@thm-ou-ch03-imported-rh]，其零点全在实轴上。记 $A=F$、$B=\lambda F'$，其中 $\lambda>0$ 是共同增益，令 $E=A+iB$。指定一套已校准的标架，使端点 $(3/5,0,4/5)$ 的方位角为 $\alpha=0$，绕竖轴转过四分之一圈后的端点 $(0,3/5,4/5)$ 的方位角为 $\alpha=\pi/2$。仪器令分量对作角度为 $\alpha$ 的实平面转动，得到 $E_\alpha=e^{i\alpha}E$。记 $E^\#(z)=\overline{E(\bar z)}$，则比值 $\Theta_\alpha=E_\alpha^\#/E_\alpha$ 与 $\Theta_0$ 相差一个标量因子 $e^{-2i\alpha}$。所以在相同的上半平面探针上，全部乘积 $\Theta_\alpha(z)\overline{\Theta_\alpha(w)}$ 都相同。对归一化分量对的第一坐标作带标签的投影，可保留这些乘积消去的信息。
 
-取 $a=7/2$，记 $H=-F'/F$ 与 $H(ia)=ih$，此处 $B/A=-i\lambda h$。配对 Hadamard 乘积与实轴 $s=4$ 处的欧拉乘积给出 $h=B_0-\sum_{n\ge2}\Lambda(n)n^{-4}$，其中 $B_0=13/12-(\log\pi+\gamma_{\rm E})/2$ 含边界项与伽马项。通过完成函数的对数导数，这一算术表达式对应以泊松权重 $(7/2)/((7/2)^2+\gamma^2)$ 平滑整个按重数计的带符号零点谱。两端点共同取 $\lambda=1/B_0$，记 $b=\lambda h$，第一坐标读数依次为 $1/(1+b^2)$ 与 $b^2/(1+b^2)$。仅用边界项与伽马项校准时，$b=1$，读数相同。被减去的素数和仅加入 $\log 2/16$ 一项时，差值就超过 $1/5$。完整零点谱给出的精确有理数界为 $0.71359<b<0.71371$，差值 $(1-b^2)/(1+b^2)$ 超过 $8/25$。带标签的校准读数在绝对误差不超过 $4/25$ 时便能区分两个端点。四分之一圈转动交换两端口，擦去标签后，两组无序读数相同。几何方位与标架的耦合及投影窗均是指定的仪器输入。[推导与独立精确界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278072376)
+取 $a=7/2$，记 $H=-F'/F$ 与 $H(ia)=ih$，此处 $B/A=-i\lambda h$。由配对 Hadamard 乘积，若 $X_j=\gamma_j^2$ 遍历不同的正纵坐标平方，$\mu_j$ 为解析重数，记 $M(u)=\sum_j\mu_j/(X_j+u)$，则 $h=2aM(a^2)$。在实轴 $s=4$ 处用欧拉乘积展开完成函数的对数导数，得到 $h=B_0-\sum_{n\ge2}\Lambda(n)n^{-4}$，其中 $B_0=13/12-(\log\pi+\gamma_{\rm E})/2$ 含边界项与伽马项。通过完成函数的对数导数，这一算术表达式对应以泊松权重 $(7/2)/((7/2)^2+\gamma^2)$ 平滑整个按重数计的带符号零点谱。两端点共同取 $\lambda=1/B_0$，记 $b=\lambda h$，第一坐标读数依次为 $1/(1+b^2)$ 与 $b^2/(1+b^2)$。仅用边界项与伽马项校准时，$b=1$，读数相同。被减去的素数和仅加入 $\log 2/16$ 一项时，差值就超过 $1/5$。完整零点谱给出的精确有理数界为 $0.71359<b<0.71371$，差值 $(1-b^2)/(1+b^2)$ 超过 $8/25$。带标签的校准读数在绝对误差不超过 $4/25$ 时便能区分两个端点。四分之一圈转动交换两端口，擦去标签后，两组无序读数相同。几何方位与标架的耦合及投影窗均是指定的仪器输入。[推导与独立精确界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278072376)
+
+在给定的双否决窗模型中，同一组阈值固定后，每项率误差至多 $0.00085$ 时两路仍可区分。 [设置与推导](appendix-g-fixed-clock-shutters.md#ou-two-veto-filter-settings)
 
 **抹去零点符号后的双高度读数（`MODEL / ARGUED / CERT`）。** 沿[八分球面上的直达与折行路线](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)平行输运切向量 $e_2$。在共同终点，按 $x(v)=-(e_1+e_2)\cdot v$ 将所得切向量标定为 $x=-1$ 与 $x=1$。由 [@thm-ou-ch03-imported-rh]，每个非平凡零点都可写成 $1/2+i\gamma$。仍取 $a=7/2$，在完整的带符号零点谱上制备振幅 $h_x(\gamma)=\sqrt{m_{|\gamma|}}/(\gamma-x-ia)$，再将向量归一化。这里 $m_g$ 是正纵坐标 $g$ 的解析重数。仪器把两种符号下的 $g^2$ 对到同一个基向量 $e_g$，并可给负号分量乘以 $e^{i\theta_g}$。将两个符号各自的密度矩阵相加，就得到抹去符号后的态 $R_x$。由 $h_{-1}(-\gamma)=-\overline{h_1(\gamma)}$，两路在每个平方高度上的布居都相同。
 
@@ -739,6 +751,8 @@ $$
 两种走法使用同一对失谐 $(T_1,T_2)$ 的分布。取 $[-1,1]$ 上的均匀边缘，要求幅值独立、联合律可交换且中心对称、协方差为零，密度在 $[-1,1]^2$ 上至少为 $1/8$。给定两幅值的平方，要求符号乘积的条件均值在 $\ell^1$ 距离下为 $1$-Lipschitz。核的镜像对称性使混合路线等效于把第一份失谐变号并交换它的后两道读数。三道平方读数有次数至多为 $18$ 的公共分母，因而用 $688$ 个分段线性帽函数满足至多 $344$ 条线性约束，即可消去每次行走的高斯位移展开至总次数 $19$ 的项。在两枚纵标的整个包围区间内，每组固定极点都可这样使原失谐律与单坐标反射律的总变差恰为 $1/176128$，六道报告律的总变差小于 $7\times10^{-60}$。
 
 无噪声时三条读数带彼此分离。中带两数之差与中、低两带的和之差确定无序的中心对，两个差值都不受共用偏移影响。随机置换排序后的读数可还原对称化的报告律。居中高斯的特征函数在零和子空间上处处非零，故可在分布层面消去噪声，得到两种报告律严格不同。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7340032470)
+
+对固定的五探针模板，若各路线各自拥有一个全组共用的未知时钟平移，两组读数首次能在半径 $0.05935$ 处完全相同。 [设置与推导](appendix-g-native-phase-readouts.md#ou-five-probe-clock-origin)
 
 **等时腰面路线的六项无标签读数（`MODEL / ARGUED / CERT`）。** 仍取等长、同端点的一转与二转路线，在静态乘积时空中以同一恒定亚光速行进，坐标时间与固有时间分别相等。用 Levi–Civita 联络平行输运同一根指针 $(3j+4e_3)/5$，其中 $j$ 是单位切向指针，$e_3$ 是平行的腰面单位法向。两路的法向与切向平方份额分别为 $16/25$ 和 $9/25$。令 $w_1,w_2$ 为两路末端输运所得的单位切向，取 $\ell=\|w_2-w_1\|>0$。将完整指针在 $(w_2-w_1)/\ell$ 上的有符号投影除以 $3\ell$，得到两路的标称钟心 $-b,b$，其中 $b=0.1$。[等长腰面路线与共同指针](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
@@ -843,7 +857,9 @@ $$
 
 `ARGUED` 即使七个相位探针满秩，投影也可能丢掉一个读数的符号。取 $z_j=e^{2\pi i j/8}$（$0\le j<8$），赋予概率 $(1+a(-1)^j)/8$，其中 $a=\pm1/4$。单位根求和给出 $c_\ell=\mathbb E[z^\ell]$，有 $c_0=1$、$c_4=a$，其余一至六阶矩为零。探针为 $1,z,\ldots,z^6$。将两端 $1,z^6$ 投到记忆子空间 $\operatorname{span}(z,\ldots,z^5)$ 的正交补，得到 $1-az^4$ 和 $z^6-az^2$。这两个残向量正交，平方范数均为 $1-a^2=15/16$。两种制备的窗内和窗外平方范数因而对任意相干端点组合都相同。直接读取记忆块中的 $\langle z,z^5\rangle=c_4$ 则相差 $1/2$，绝对误差小于 $1/4$ 时仍可判出符号。
 
-由临界线定理 [@thm-ou-ch03-imported-rh]，非平凡零点具有形式 $1/2+i\gamma$。若允许自由选取正权重，并给每对共轭零点等重，足够小的共同间距 $t>0$ 下也可在同一组实际零点上用 $z=e^{it\gamma}$ 实现这两组矩。`MODEL` 若仪器用两组权重分别标定两条路线，第四滞后的符号就区分这两个标签。[投影复算与实际零点制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288687483)
+由临界线定理 [@thm-ou-ch03-imported-rh]，非平凡零点具有形式 $1/2+i\gamma$。若允许自由选取正权重，并给每对共轭零点等重，足够小的共同间距 $t>0$ 下也可在同一组实际零点上用 $z=e^{it\gamma}$ 实现这两组矩。`MODEL` 若仪器用两组权重分别标定两条路线，第四滞后的符号就区分这两个标签。这个读法可以直接取得内积本身。若逐对只记录无序的端口概率，可用三站的有向环读取符号。[投影复算与实际零点制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288687483)
+
+在第一个正零点处，四个已知素数测站即使有一个已标明的故障，余下三站的有序重叠乘积仍可通过虚部符号分辨路线。 [设置与推导](appendix-g-native-relative-rotation.md#ou-oriented-three-station-reading)
 
 **用时延干涉比较等时路线（模型内算例）。** 取同端点、同到达时刻且固有时相等的一次与两次直角折行。两条输运线的夹角是 $J=\arcsin(1/10000)$。取首两枚正零点纵标 $a,b$ 及其相反数，令 $G=\operatorname{diag}(a,b,-a,-b)$、$U_v=e^{ivG}$，其中 $v$ 是经标定的无量纲时延。假定仪器将方位为 $\beta$ 的输运线编码为两个谱块内各一条实直线，线的方位分别为 $\beta/2$ 和 $\pi/4-\beta/2$。两线张成端口 $P$，正交补为另一端口。[实际边界路线](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration) · [首两枚纵标的包围](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
@@ -862,31 +878,10 @@ $$
 
 另设两条路线均正反向平分、同号转移，各正标签边的总质量分别为 $(1,1,1,1)/8$ 与 $(3,1,3,1)/16$。两者仍各有八点均匀边缘，四线正增益之比 $(3/2,1/2,3/2,1/2)$ 可使全部 32 档报告相同。两种残余秩都为 $4$，但在正负两组绝对标签上都取值 $(1,1,-1,-1)$ 的第二段单位探针，其投影残余能量分别为 $1$ 与 $3/4$。这些比较需要所指定的路线到联合律的标定规则。相位报告可以保留秩而省去识别残余能量所需的校准功率。[四环支撑恢复的推导与独立区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316231587)
 
-### 用两臂读数标定共同尺度与恢复倒数谱对 {#sec-ou-appa-two-arm-reciprocal-pairs}
+<a id="sec-ou-appa-two-arm-reciprocal-pairs"></a>
+<a id="sec-ou-appa-bounded-radial-clock-readout"></a>
 
-在已知的正纵坐标目录上登记倍率 $\sqrt{18}$，待标定的有效尺度为 $u=\sqrt{18}A$。给定高度后独立点击并独立保留，两个臂的计数分布先确定 $u$，继而确定共用效率。采用至少两个不同的正权高度时，关键矩比对 $u$ 严格递增。保留事件相关时，不同尺度可给出同一分布。完成[矩比反演](appendix-a-complementary-calibration-design.md#ou-reference-click-scale-efficiency)后，另用两臂的一致率恢复未知谱权（手工推导，`ARGUED`）。用平方半径 $\rho=r^2$ 表示谱点，在零点处 $r=\gamma/A$。取上端为 $2,4,8$ 的三组合成倒数谱点 $\{\rho,\rho^{-1}\}$，每组总权已知且为 $1/3$。每对记录以已知概率 $1/3$ 共用一个谱点，其余时候从同一制备独立抽取两个谱点。每臂独立等概率选正、负通道。给定谱点与通道后，两臂独立点击，在平方刻度 $z$ 的点击概率分别为 $a_z(\rho)=\rho/(\rho+z)$ 与 $b_z(\rho)=1/(1+z\rho)$。保留两臂都点击时的通道一致率 $h$。
-
-记 $w=z+z^{-1}$、$G(w)=\mathbb E_p[a_z-b_z]$ 与 $P(w)=\prod_{\rho\in\{2,4,8\}}(w+\rho+\rho^{-1})$。制备的谱点概率律为 $p$，并满足 $G(2)=0$。因此可写成 $G(w)=(w-2)Q(w)/P(w)$，其中 $Q$ 的次数至多为一。第二臂用平方刻度 $t$，记 $v=t+t^{-1}$。在 $w,v>2$ 时，用组内均分的制备计算基准一致率 $h_0$ 与双点击率 $\beta_0$。两项都由标定值给出。减去基准后，共抽样项抵消，校正读数为
-
-$$
-m(w,v)=\frac{12\beta_0(h-h_0)P(w)P(v)}{(w-2)(v-2)}=Q(w)Q(v).
-$$
-
-依次给三个上端谱点权重 $2243/13440,9237/55552,139051/833280$，每个倒数点取本组剩余的权重。预定平方刻度对 $(2,4)$ 和 $(3,5)$，其坐标按 $5/2<10/3<17/4<26/5$ 严格交错。两次校正读数分别为 $147/8388608$ 和 $403/15728640$。取 $c=805/214$、$R=28215/45796$，则两对坐标均满足 $(w-c)(v-c)=-R$。写 $Q(w)=U+(w-c)V$，两个读数相减先求出 $UV$，再代回求出 $U^2-RV^2$。这两项确定复数平方 $(U+i\sqrt R\,V)^2$，开方后得到 $Q(w)=\pm(1+w)/1024$。在三个相异极点取留数即可恢复各组内的权重差，唯一歧义是所有谱点同时换成各自的倒数。若改用共用刻度的 $(2,3)$ 和 $(3,5)$，在 $w=10/3$ 为零的非零一次多项式可给出与组内均分相同的两次读数。[两臂一致率的推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119) 若两臂改读按全部尝试归一的独点率之差，且输入的边缘为实际全谱逆平方律，则可借助首高度占位率与高端容量给出[容许交换偏置的总体分离保证](appendix-h-randomized-hopf-readout.md#ou-full-marginal-biased-switch)。
-
-### 用有界时延读出第五与第六径向核 {#sec-ou-appa-bounded-radial-clock-readout}
-
-**手工推导（ARGUED）。** [第十二章](ch12-shared-arithmetic-clock.md#sec-ch12)的径向核在高度坐标下为 $k_j(g)=g^2/(g^2+j^2A^2)$，其中 $A>0$、$g>0$。取两臂高度 $G_1,G_2$，分别独立抽取速率为 $5A$、$6A$ 的指数时延 $T_5,T_6$，并使时延与高度对独立。以 $e_z$ 为源和探测方向，先绕 $x$ 轴转过 $T_5G_1$，再绕 $y$ 轴转过 $T_6G_2$。第一次旋转后的 $x$ 分量为零，所以第二次旋转后的 $z$ 分量是 $\cos(T_5G_1)\cos(T_6G_2)$。
-
-给定高度 $g$，取 $jA/(jA-ig)$ 的实部，得到
-
-$$
-\mathbb E[\cos(T_jg)]=\int_0^\infty jA e^{-jAt}\cos(tg)\,dt=1-k_j(g).
-$$
-
-因此读数均值为 $\mathbb E[(1-k_5(G_1))(1-k_6(G_2))]$。比较单臂边缘相同的两种联合制备时，常数项与两个单臂项相消。特别地，若比较两臂共用同一个高度 $G$ 和两臂从同一分布独立重抽，前者的均值减去后者的均值恰为 $\operatorname{Cov}(k_5(G),k_6(G))$。
-
-把两臂时延分别封顶于 $16/(5A)$ 和 $16/(6A)$。预抽的任一时延超界时，本次记零并计入平均分母。两时延独立，故超界概率为 $p_{\rm tail}=1-(1-e^{-16})^2=2e^{-16}-e^{-32}$。原读数的绝对值至多为一，每种制备的均值改变至多 $p_{\rm tail}$，所以两种制备的均值差改变至多 $2p_{\rm tail}<4.502\times10^{-7}$。这个推导适用于任意正高度分布。若按临界线上的实际零点来解释高度，则由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)（$H_{\rm RH}$）确定这些零点的位置。[有向读数与有界时延的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7293687660)
+可先由已知纵标目录与两臂条件独立的点击读数标定共同尺度和保留效率。[矩比反演](appendix-a-complementary-calibration-design.md#ou-reference-click-scale-efficiency) 取已知且固定的平方半径目录，上端为 $2,4,8$，各与自身倒数组成一对，每对已知总质量为 $1/3$。若双臂以已知概率 $1/3$ 复用同一抽样，且制备满足 $G(2)=0$，则在平方设置 $(2,4)$、$(3,5)$ 得到的[两项一致率可确定每对内部的质量分配，允许三对同时交换倒数节点](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-two-arm-reciprocal-pairs-details)。[随机有限延迟读出径向交叉核，误差受截断项控制](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-bounded-radial-clock-readout-details)。
 
 ## 十五站预定读出的格拉姆压缩 {#sec-ou-appa-blind-plane-gram}
 

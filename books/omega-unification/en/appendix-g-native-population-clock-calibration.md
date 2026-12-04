@@ -224,6 +224,16 @@ Each class word has exactly $\prod_hc_{j_h}$ compatible address words. Given the
 
 At $\kappa=0$, the full row $b_j/\sum_i b_i$ still identifies weight ratios, while every $a,u$ is invisible. For $m\ge2$, $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ is strictly positive at positive gain and zero at zero gain, so exact population laws distinguish them. For $m=1$, each step is uniform within the sole duration class, and every gain and preparation is invisible. Every finite collection of realized legal records still has positive likelihood at every admissible tuple. Neither the global classification nor compact-box finite population identification therefore gives a universally error-free certificate from finite random data. Selecting a physical preparation, gain and clock unit remains separate. This classification is `ARGUED` mathematics within the stated `MODEL`, not new Lean verification or complete unification.
 
+## Exact inversion gain for affine preparations
+
+The inversion bounds depend on the preparation model. <a id="ou-waist-affine-exact-gain-details"></a>[Exact inversion gain for affine preparations](appendix-a-native-calibration-inversion.md#ou-waist-affine-exact-gain-derivation)
+
+- <a id="ou-waist-catalogue-exact-gain-details"></a>[Exact gain on a fixed preparation list](appendix-a-native-calibration-inversion.md#ou-waist-catalogue-exact-gain-derivation)
+- <a id="ou-waist-affine-unmatched-moment-gain-details"></a>[Highest-moment gain when lower moments also vary](appendix-a-native-calibration-inversion.md#ou-waist-affine-unmatched-moment-gain-derivation)
+- <a id="ou-waist-multivariate-free-moment-gain-details"></a>[Inversion gain for several preparation parameters](appendix-a-native-calibration-inversion.md#ou-waist-multivariate-free-moment-gain-derivation)
+- <a id="ou-waist-affine-gain-growth-details"></a>[When does the baseline probability increase inversion gain?](appendix-a-native-calibration-inversion.md#ou-waist-affine-gain-growth-derivation)
+- <a id="ou-waist-affine-spectral-deficit-details"></a>[How much does the rank-one correction reduce the top eigenvalue?](appendix-a-native-calibration-inversion.md#ou-waist-affine-spectral-deficit-derivation)
+
 ## What can raw durations distinguish when the initial native orbit is unknown? {#ou-population-unknown-native-orbit}
 
 `MODEL` Each independent path begins at an ordinary instruction epoch from the same unknown deterministic rational unit seed $q$ and evolves on the complete native orbit $O_q=Gq$, where $G=(H\times H)/\{(1,1),(-1,-1)\}$ and $H$ is the 24-element Hurwitz unit group. Observe each completed raw duration, erasing addresses and rays. Retain all 64 bilateral addresses, the strict signed guard $0<u_\alpha<1$, durations $-\log u_\alpha$, every multiplicity and positive finite weights. Each path draws one absolute-ordinate mark from the preceding section's same signed, multiplicity-counted, single-center full Poisson family and retains it throughout. Gain, width, finite center and weights are common across paths; there is no random mixture of seeds or orbits.

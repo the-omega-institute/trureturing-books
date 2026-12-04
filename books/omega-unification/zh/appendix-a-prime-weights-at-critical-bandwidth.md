@@ -246,65 +246,59 @@ $$
 
 取傅里叶窗 $\widehat g(h)=[1-(8h/7)^2]_+^2$。由经典黎曼猜想 [@thm-ou-ch03-imported-rh] 的临界线输入，对按重数计入的正零点，在 $[0,T\log T/(2\pi)]$ 上均匀抽取展开坐标的原点，用 $g$ 作平滑计数，方差趋于 $49/320$。在强度为 $1$ 的平稳标量行列式点过程模型中，长度为 $1$ 的完全占据动量集 $E$ 给出结构因子 $S_E(h)=1-|E\cap(E+h)|$，相应方差为 $V(E)=\int|\widehat g(h)|^2 S_E(h)\,dh$。比较 $I=[0,1]$ 与 $E_\delta=[0,1-\delta]\cup[1,1+\delta]$，其中 $0<\delta\le1/8$。当 $2\delta\le|h|\le7/8$ 时，两个结构因子都等于 $|h|$。它们在近原点处的差是底宽 $2\delta$、峰高 $\delta$ 的三角形（取正频率）。因此 $V(I)=49/320$，方差差随 $\delta$ 趋零以 $2\delta^2$ 为首项，而到最近单位区间的 $L^1$ 距离是 $2\delta$。在分割 $\delta=1/8$ 处，方差差为 $4816531/169414560$。[带限方差推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294519185)
 
+## 时钟抖动下的双区间点击探测器 {#ou-detector-split-band-click-jitter}
+
+**模型算例。** 在等长腰球面的一转路与二转路上，分别制备占据集 $E=[0,1]$ 与 $E=[0,1/2]\cup[1,3/2]$ 的平稳标量行列式点击流，核为 $k_E(r)=\int_E e^{2\pi i u r}\,du$。位移前，结构因子 $1-|E\cap(E+h)|$ 加上原点单位质量，以帐篷 $W(h)=(1-2|h|)_+$ 积分，依次读得 $13/12$ 与 $7/6$。在同一标定时间单位下，每次试验独立地以概率 $q$ 开启时钟抖动，开启时每个点击独立等概率移前或移后 $7/16$，静默时保持原时刻。各点击另以概率 $0<p\le1$ 独立保留，位移后在 $[0,1/2]$ 内收集时间戳，擦除时钟设置。用二点密度 $1-|k_E(r)|^2$ 对位移后两点均落在窗内的原始点对位置积分，再按位移与保留概率平均，可得唯一的 $q\approx0.948135666439$ 使全窗有序对数的期望 $\mathbb E[N(N-1)]$ 相等。此时一转路在开头 $1/16$ 内至少出现两次点击的概率仍高出 $p^2/6144$ 以上。频带归属是探测器的制备条件。用真实零点验证该制备还需建立到读出端口的标定关系。[蒙哥马利配对主定理](https://doi.org/10.1090/pspum/024/9944) · [等长腰球面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342633269)
+
+## 只测两端会错过哪一段素数相位？ {#ou-four-multiple-endpoint-only}
+
+`MODEL` 固定一个素数 $p$，从黎曼 $\zeta$ 函数的非平凡零点高度 $0<\gamma\le T$ 中按重数均匀取样，读出相位 $x=\{\gamma\log p/(2\pi)\}$。当 $|mx-j|>t$ 对 $m=1,2,3,4$ 和所有整数 $j$ 都成立时，相位才通过。仪器把同一个起始相位向前平移预设的 $d$ 圈。比较两端都通过与闭线段上每一点都通过。若 $x+d>1$，两种实验都判未通过，分母始终为按重数计的 $N(T)$。[上游 `clearance_volume` 的连续扫描及零位移长度](https://github.com/the-omega-institute/trureturing/blob/7e4de48a511d408669e5e0ffe7256794091e932f/D5/S3/Observer/Conditioning/FourMultiplePhaseClearance.lean#L210-L215)
+
+`ARGUED` 当 $0<t<1/7$ 且 $0\le d\le t/2+\min(t/6,(1-7t)/12)$，两端通过而整段未通过的起点总长度为 $2\max(0,d-t/2)$。把 $j/m$ 化为既约分数 $a/q$ 后，同心禁区中最宽的一条半宽为 $t/q$。四阶 Farey 邻点 $a/q,b/r$ 之间便留下长度 $(1-(q+r)t)/(qr)$ 的开放窗口。六个窗口的最短长度是 $(1-7t)/12$。内部禁区中，只有 $1/4$ 和 $3/4$ 附近的两条宽为 $t/2$，其余宽至少 $2t/3$，所以 $d\le2t/3$ 时跨不过它们。跨过闭禁区 $[u,v]$ 要有 $v-d<x<u$。相邻窗口各长至少 $d-t/2$，所以在所给步长范围内，这两条窄带各贡献 $\max(0,d-t/2)$，对应起点互不相交。于是步长不超过 $t/2$ 时两种判定一致，刚超过便会在正测度的起点上分歧。[原始区间推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7377421891) · [有理参数复算](#ou-four-multiple-endpoint-only-exact)
+
+`ARGUED` 固定 $p,t,d$。由冻结定理 [@thm-ou-ch03-imported-rh]，非平凡零点写成 $\rho=1/2+i\gamma$。对每个固定整数 $k>0$，在尖截断的 Landau 公式中取底数 $p^k$，再除以 $p^{k/2}$，得到 $\sum_{0<\gamma\le T}e^{ik\gamma\log p}=O_{p,k}(T)$。负频取共轭。按重数计的 $N(T)\sim T\log T/(2\pi)$ 使每个非零频率的平均趋零。Weyl 判据将这些边界有限的通过集及漏检集的长度转为以所有 $N(T)$ 为分母的极限频率。[附录 C.1 的尖截断公式](appendix-c.md#尖截断的陆道和) · [固定频率推导](https://github.com/the-omega-institute/trureturing/issues/38714#issuecomment-7361978540)
+
+### 指定步长的有理复算 {#ou-four-multiple-endpoint-only-exact}
+
+`CERT` 取 $t=1/40$、$d=1/64$ 圈。六个开放窗口的长度按对称性成对，分别是 $7/32$、$11/160$、$7/48$。每个窗口都长于 $d$，整段通过的长度为 $2(7/32+11/160+7/48)-6/64=371/480$。两条窄带各增加 $1/64-1/80=1/320$ 的端点通过起点，所以两端均通过的长度是 $371/480+1/160=187/240$。三个数都以一整圈为分母，适用于这组容差和步长。
+
+`ARGUED` 用同一组参数和任一固定素数 $p$，由上面的 Landau 与 Weyl 推导，按重数计的正零点上，两端和整段通过比例分别趋于 $187/240$ 和 $371/480$，漏检比例趋于 $1/160$。
+
+## 下偏差事件与剩余混合能量估计 {#ou-three-clock-residual-mixed-energy-calculation}
+
+取三个固定的不同素数作为钟的标签。记 $L=\log T$，取 $0<\epsilon<1/2$ 及 $D^{1-2\epsilon}\asymp L$，令 $\delta=D^{-1-\epsilon}$、$n=\lceil1/\delta\rceil-1$。对每个 $0<\gamma\le T$ 的正零点纵坐标，钟 $r$ 的相位以圈计为 $x_r=\gamma\log r/(2\pi)\bmod 1$。在读取纵坐标前，为每只钟预设一个至多有 $CD$ 个中心的集合，常数 $C$ 与 $D$ 无关。下偏差事件 $E_{\rm lower}$ 是三只钟的相位都在各自中心集合的闭 $\delta$ 邻域内，距离为 $\|x-y\|=\min_{j\in\mathbb Z}|x-y-j|$。
+
+例如，可为每只钟预先选定一个分母 $d_r\le D$，取网格 $\{a/d_r:0\le a<d_r\}$。[有理匹配构造](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-three-clock-infinite-directional-obstruction)使用的是有理单位圆点：取 $e^{2\pi i x}$ 的两个坐标可共用分母 $q\le D$ 的中心。用既约斜率 $a/b$ 参数化圆点时，约分前的分母为 $a^2+b^2$，公因子至多为 $2$。因此只需计数 $a^2+b^2\le 2D$ 的整数对，并另计参数化漏掉的一个点，共有 $O(D)$ 个中心。对圆点改用弦距半径 $\delta$ 也适用以下估计，因为弦距不超过 $\delta$ 的点位于圆周距离 $\delta$ 的邻域内。若允许普通相位分数 $x=a/q$ 遍历所有 $q\le D$，则不满足这里的中心数条件。
+
+对任一中心集合，令 $V$ 为其闭 $2\delta$ 邻域。取单位积分的 Fejér 核 $F_m$，其中 $m=n+1$。在 $\|y\|\le 1/(2m)$ 上，正弦界给出 $F_m(y)\ge4m/\pi^2$。若 $x$ 在闭 $\delta$ 邻域，则 $x-y$ 在 $V$ 内对所有这些 $y$ 都成立，因为 $1/(2m)\le\delta$。于是 $P(x)=(\pi^2/4)(\mathbf 1_V*F_m)(x)$ 在该邻域上至少为一，处处介于 $0$ 与 $\pi^2/4$ 之间，次数至多为 $n$。其均值为 $O(D\delta)=O(D^{-\epsilon})$，由 Parseval 恒等式和同一个上界，Fourier 系数平方和也是 $O(D^{-\epsilon})$。
+
+取三钟中任意两个不同素数 $p,q$。记 $\lambda=k\log p+\ell\log q$、$\mu_T(k,\ell)=N(T)^{-1}\sum_{0<\gamma\le T} e^{i\gamma\lambda}$，其中零点按重数计入。对两个上界多项式的积求经验均值。常数项与两条频率轴的贡献合计为 $O(D^{-\epsilon})$。每条轴上的贡献等于一只钟的上界多项式的常数系数，乘以另一只钟的上界多项式的经验均值减常数系数。经验均值受多项式的一致上界控制。混合高频部分满足 $O(D^{-\epsilon}\sqrt S)$，其中 $S$ 是 $1\le|k|,|\ell|\le n$ 且 $|\lambda|>L$ 时 $|\mu_T(k,\ell)|^2$ 的总和。
+
+低频混合项满足 $\sum_{1\le|k|,|\ell|\le n,\ |\lambda|\le L}|\mu_T(k,\ell)|=O_M(L^{-M})$，其中 $M>0$ 任意固定。由经典 RH，在精确高度截断的 Landau 公式中除以 $\sqrt{x}N(T)$，其中 $x=e^{|\lambda|}$。利用两固定素数的对数线性形式下界 $|\lambda|^{-1}\le L^{O(1)}$，公式的余项至多为 $O(L/\sqrt T+T^{-1}L^{O(1)})$。对 $|\lambda|\le C\log L$，最近的素数幂 $Q\le 2x$，且 $|\lambda|-\log Q\ne0$，因为 $k,\ell$ 都非零。Baker–Wüstholz 下界给出 $\bigl\lvert|\lambda|-\log Q\bigr\rvert\ge\exp[-O((\log L)^2)]$。用 $|J_T(v)|\le 2/|v|$，归一化后的素数幂项小于 $L$ 的任意固定负幂。对 $C\log L<|\lambda|\le L$，用 $|J_T(v)|\le T$ 得到 $O(e^{-|\lambda|/2})$。因 $n=L^{O(1)}$，取足够大的固定 $C$ 即得所需的求和界。因此，下偏差事件的比例至多为 $O(D^{-\epsilon}+D^{-\epsilon}\sqrt S)$。若 $S=o(D^{2\epsilon})$，该比例便趋于零。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [精确高度截断的 Landau 公式](appendix-c.md#尖截断的陆道和) · [Baker–Wüstholz 对数线性形式下界](https://doi.org/10.1515/crll.1993.442.19)
+
+同一个精确高度的 Landau 公式还控制所需能量中较宽的一段。对 $L<|\lambda|\le W_A=2L-A\log L$，有
+$$
+|\mu_T(k,\ell)|^2\ll e^{-|\lambda|}+L^2 e^{|\lambda|}/T^2.
+$$
+第一项直接界住素数幂主项，允许频率接近素数幂。固定 $k$，正负两段频率分别落在公差为 $\log q$ 的等差数列。用等比求和分别把第一项和第二项界为 $O_q(e^{-L})$ 与 $O_q(L^2e^{W_A}/T^2)$。故 $L<|\lambda|\le W_A$ 的总能量为 $O(n/T+nL^{2-A})$。
+
+余下部分可由零点差检验。对各不相同的纵坐标 $t_1<\cdots<t_J$，设 $K_{ij}=\exp(-|t_i-t_j|/h)$，$r_j=\exp(-(t_{j+1}-t_j)/h)$。逆二次型为
+$$
+v^*K^{-1}v=|v_1|^2+\sum_{j<J}\frac{|v_{j+1}-r_jv_j|^2}{1-r_j^2}.
+$$
+这由递推 $Y_{j+1}=r_jY_j+\sqrt{1-r_j^2}\,Z_{j+1}$ 的协方差分解得出，其中创新项相互独立且方差为一。在此协方差内积中作 Cauchy–Schwarz，可得 $|\sum_j u_j|^2\le C_h u^*Ku$，最优常数为 $C_h=1+\sum_{j<J}(1-r_j)/(1+r_j)\le 1+T/(2h)$。取 $u_j=m_j e^{it_j\lambda}$，其中 $m_j$ 是 $t_j$ 处的重数。令 $B_h$ 为 $|\lambda|>W_A$ 的混合频率上 $u^*Ku/N(T)$ 的均值。当 $0<h\le T$ 时，剩余能量为 $O(n^2 B_h/(hL))$。固定 $\eta>0$，取足够大的 $A$，使中间条带的能量为 $O(D^{2\epsilon-\eta})$。若在 $h=D^{1+2\epsilon+\eta}$ 处有 $B_h=O(1)$，则剩余能量也是 $O(D^{2\epsilon-\eta})$。代入上面的事件界，得比例为 $O(D^{-\epsilon}+D^{-\eta/2})$。真实零点在这个增长尺度上的平均量仍待估计。
+
+## 宽窗内四个素数读数的标定 {#ou-wide-window-four-prime-calibration-calculation}
+
+同端点、等长的两条腰面路线用同一组素数标定四个通道。固定真实高度时，比较不同素数的相位可排除精确碰撞。若仪器按宽窗抽取零点高度并允许规定的相关标定修正，则两路的完整报告可以同分布。[四通道模型、窗宽和修正界](appendix-a-waist-design-corrections.md#ou-waist-wide-window-prime-share-calibration)
+
 ## 三次跨端口功率能否恢复八点制备？ {#ou-eight-ordinate-cross-port-powers}
 
 用前八个正纵标标定频率 $x_j=\gamma_j/44$ 并减去它们的均值后，设每个端口谱原子均为秩至多为一的半正定矩阵，对角权重已知，零至四阶混合矩为零。在时刻 $1,2,3$ 测得的跨端口功率把混合谱权重确定到共同相位。对任何预定的两个时刻，都存在一组容许的共同对角权重，使两种相差不止一个共同相位的制备给出相同的功率。[双端口反演与误差界](appendix-a-waist-design-corrections.md#ou-coherent-eight-ordinate-inversion)
 
 ## 三点相关能恢复多少相干相位？ {#ou-determinantal-phase-recovery}
 
-**精确恢复（MODEL / ARGUED）。** 沿用第三章的强度一平稳标量行列式模型，允许部分占据 $0\le f\le1$，且 $\int f=1$。令 $k(t)=\int e^{2\pi i pt}f(p)\,dp$、$P=|k|^2$，记 $\rho_j$ 为 $[k(t_b-t_a)]_{a,b=1}^j$ 的行列式。二点读数是 $1-P$。平移动量只给矩阵施加对角酉共轭，因此可先将动量均值移至零。若二阶矩有限，从三点读数可作合拢极限
-
-$$
-D(x)=\lim_{h\to0}\frac{\rho_3(0,x-h/2,x+h/2)}{h^2}
-    =v(1-P(x))-|k'(x)|^2,\qquad v=-P''(0)/2.
-$$
-
-令 $a=k(x-h/2)$、$b=k(x+h/2)$、$c=k(h)$。展开同一矩阵可得
-$$
-\rho_3(0,x-h/2,x+h/2)=(1-|a|^2)(1-|c|^2)-|b-ac|^2.
-$$
-对每个固定的、二阶绝对矩有限的实概率律，非零间隔 $h$ 从两侧趋于零时，极限在全体实滞后 $x$ 上一致成立。若动量均值 $m$ 尚未移至零，同一极限可写为
-$$
-D(x)=(2\pi)^2\operatorname{Var}(p)(1-P(x))-
-       |k'(x)-2\pi i m\,k(x)|^2.
-$$
-原点处的泰勒展开给出 $(1-|c|^2)/h^2\to(2\pi)^2\operatorname{Var}(p)$。混合差商 $(b-ac)/h$ 等于对称差商 $(b-a)/h$ 减去 $a(c-1)/h$。矩条件使 $k'$ 和 $k''$ 在实线上有界，所以 $(b-a)/h$ 一致趋于 $k'$，$a$ 一致趋于 $k$。差商 $(c-1)/h$ 趋于 $2\pi im$。设 $m=0$ 就得到上面的中心化表达式。把行列式解释为点过程的三点相关仍沿用本节的占据条件。 [行列式点过程存在判据，Soshnikov，定理 3](https://doi.org/10.1070/RM2000v055n05ABEH000321) · [冻结 Lean 证明](https://github.com/the-omega-institute/trureturing/blob/3bfc26fdf8a956179f5b730366b715c492355510/D5/S3/Analytic/MomentMinors/SpectralCoalescence.lean#L334)
-
-一阶绝对矩有限还不足以保证有限极限。对每个整数 $n\ge1$，让 $\pm(2n+1)$ 这对原子的总质量正比于 $n^{-3}$，两边平分。这个中心化概率律满足 $k(1/4)=0$。对 $(1-\cos(2\pi ph))/h^2$ 应用 Fatou 引理，得到 $(1-|k(h)|^2)/h^2\to+\infty$。一阶绝对矩仍能约束混合差商，因此在 $x=1/4$，归一化行列式发散。
-
-在原点附近写 $k=\sqrt P e^{i\theta}$，则 $P(\theta')^2=v(1-P)-D-(P')^2/(4P)$。若两种占据各有一个有限指数矩 $\int e^{a|p|}f(p)\,dp$（$a>0$），核在包含实轴的条带内全纯。于是局部相位导数是实解析的，其平方相等迫使两条导数在原点附近恒等或恒反。以 $\theta(0)=0$ 积分，再用解析延拓与傅里叶唯一性，得出完整的精确 $P,D$ 将谱确定到平移与反射。紧支撑占据满足此矩条件。
-
-**局部功率与合拢曲率的矩恢复。** 令 $P,D$ 分别为上述功率和合拢公式给出的曲率。对两个已经中心化的实概率律，若二者具有全阶绝对矩，且 $P,D$ 在零附近一致，则全部普通矩一致，或在同一个律做反射后全部一致。如果其中一个律由其 Hamburger 矩序列确定，数据便唯一确定中心化后的律至反射。 [冻结 Lean 证明](https://github.com/the-omega-institute/trureturing/blob/698626ee77efe6daf561cddbe849db6cd95abcb8/D5/S3/Analytic/MomentMinors/SpectralMomentRecovery.lean#L362)
-
-恢复未中心化的律需要另给平移量。
-
-令 $q=\operatorname{Im}(k'\overline{k})$，则 $q^2=P[v(1-P)-D]-(P'/2)^2$。两个候选的 $q$ 之差与和的乘积在零附近恒为零。若差与和分别在 $m,n$ 阶首次有非零导数，乘积的 $m+n$ 阶导数由莱布尼茨公式得到一个非零项，矛盾。因此可以选一个统一符号，使两个 $q$ 在零处的各阶导数一致。反射对应 $k\mapsto\overline{k}$ 和 $q\mapsto-q$。利用 $Pk'=k(P'/2+iq)$ 与 $P(0)=k(0)=1$，逐阶求导即得同一符号下 $k$ 在零处的各阶导数，从而读出全部矩。若 Lean 的特征函数写作 $\chi$，本节使用 $k(t)=\chi(2\pi t)$，故功率为 $P_\chi(2\pi t)$，曲率为 $(2\pi)^2 D_\chi(2\pi t)$。
-
-Hamburger 的 Carleman 条件是可检验的充分条件。例取速率一的指数变量 $Z$，令 $X=Z\log(e+Z)$ 并中心化。这个变换的导数至少为一，因此平移后的密度仍不超过一。对整数 $k\ge1$，$\log(e+Z)\le \log(e+k)+Z/k$ 且 $\lVert Z\rVert_k=(k!)^{1/k}\le k$，故 $\lVert X\rVert_k\le k[\log(e+k)+4]$。中心化至多将此上界乘二，偶阶矩根的倒数之和发散。另一方面，任意 $a>0$ 的 $E[e^{aX}]$ 都发散。这给出满足占据约束、可由矩确定性恢复而超出指数矩条件的例子。 [Lin，Hamburger 矩问题，定理 1](https://doi.org/10.1186/s40488-017-0059-2)
-
-**三带反例（ARGUED）。** 令 $u$ 为宽 $31/64$ 的中心区间的指示函数与独立中心均匀变量之和的分布的卷积，第 $j$ 项的区间宽为 $1/[64j(j+1)]$。取 $g=|\widehat u|^2/\int u^2$、$L=7/4$，比较 $f_\phi(p)=g(p)[1+\cos(2\pi Lp-\phi)/2]$ 的 $\phi=0,\pi/2$。两种占据均为质量一、均值零，且由 Cauchy–Schwarz 得 $f_\phi\le3/4$。核是归一化自相关 $H(t)=\int u(y)u(y+t)\,dy/\int u^2$ 与位于 $\pm L$ 的两个平移之和，平移项的系数为 $e^{\pm i\phi}/4$。核在滞后轴上有三段支撑，每段半宽为 $1/2$。非零行列式循环中的每条滞后等于带中心加带内偏差。二、三阶循环的滞后和为零，偏差总量小于 $L$，所以带中心也必须加到零，带相位随之相消。两种占据的二、三点行列式及 $D$ 完全相同，而 $k(L)$ 分别为 $1/4,i/4$。第一种占据关于零偶对称，反射也不能消去两者的差。
-
-**首次可辨的相关阶数。** 更一般地，设偶的中央轮廓 $H$ 在 $|t|<w$ 时为正，在 $|t|\ge w$ 时为零。半带宽满足 $w>0$，侧带的中心是 $\pm L$，其中 $L\ge 2w$，系数是 $r e^{\pm i\phi}$，其中 $r>0$。若两个相位的余弦不同，首次可辨的行列式阶数为 $m=\lfloor L/w\rfloor+1$。当 $1\le n<m$ 时，行列式每个非零项的 $n$ 条滞后之和为零。带内偏差之和的绝对值小于 $nw$，故带中心指标之和只能为零。在间距为 $d=L/m$ 的 $m$ 个等距探针上，非对角项只可能出现在相邻边与两个角项。只用一个角项的置换必须沿完整的环走完，两个方向给出
-$$
- \rho_m^{(\phi)}-\rho_m^{(\psi)}
- =2(-1)^{m-1}rH(d)^m(\cos\phi-\cos\psi).
-$$
-对一般实轮廓，两个方向分别带有权重 $H(-d)^m$ 与 $H(d)^m$。当 $d\ge w$ 时，两个权重均为零。这是滞后支撑条件下的行列式恒等式。把它解释为点过程相关时需要符合条件的占据轮廓。 [诱导环行列式方法，Urschel 等，式 (1)](https://proceedings.mlr.press/v70/urschel17a.html) · [冻结相消定理](https://github.com/the-omega-institute/trureturing/blob/6c501c786254dc4186dcd3aa81a694ae0f0c7b67/D5/S3/Analytic/MomentMinors/ThreeBandPhase.lean#L101) · [冻结定向公式](https://github.com/the-omega-institute/trureturing/blob/6c501c786254dc4186dcd3aa81a694ae0f0c7b67/D5/S3/Analytic/MomentMinors/ThreeBandPhase.lean#L450)
-
-上面的三带占据取 $w=1/2$、$L=7/4$、$r=1/4$。在探针 $0,7/16,7/8,21/16$ 处，$\pi/2$ 相位的四点相关比零相位大 $H(7/16)^4/2$。均匀卷积因子的总宽度为 $1/64$，所以卷积轮廓 $u$ 在 $|y|<15/64$ 上等于一。这个区间与其平移 $7/16$ 后的区间交叠长度为 $1/32$。又因 $0\le u\le1$、$\int u=31/64$，得 $H(7/16)\ge 2/31$，因此四点读数差至少为 $8/31^4$。
-
-**首次可辨阶数上的探针间距。** 对严格递增且满足 $u_{m-1}-u_0<L$ 的探针 $u_0<\cdots<u_{m-1}$，令 $g_i=u_{i+1}-u_i$（$i<m-1$），并令 $g_{m-1}=L+u_0-u_{m-1}$。这些间隙均为正，和为 $L$。当 $H$ 为偶函数时，以上差值公式中的 $H(d)^m$ 改为 $\prod_iH(g_i)$ 即得这组探针的精确差值。若带中心指标之和非零，由 $(m-1)w\le L$ 知每条带内偏差都必须严格同号。沿任一方向恰有一次跨越首尾，其余步都走向该方向的下一个探针。任一间隙达到或超过 $w$ 时差值为零。若 $\log H$ 在 $(0,w)$ 上凹，Jensen 不等式给出乘积上界 $H(L/m)^m$。当 $\log H$ 严格凹且两相位余弦不同时，等号要求全部间隙相等。 [冻结圆周间隙恒等式与差值上界](https://github.com/the-omega-institute/trureturing/blob/475a38b718862c9b16c011a6a80d67961504f457/D5/S3/Analytic/MomentMinors/ThreeBandPhase.lean#L800)
-
-本例轮廓满足对数凹性。把区间示性函数归一化为密度，再与各中心均匀分布卷积。有限次卷积保留对数凹性，而各宽度可求和，故这些卷积有弱极限。将该极限与其反射卷积，所得分布具有连续密度。将此密度除以它在零点的值即得 $H$，因此上面的四点读数差满足等距最优结论。前述等间距界适用于位于一个宽度为 $L$ 的半开区间内的探针，点过程解释沿用前述占据条件。 [Saumard 与 Wellner，命题 3.5–3.6](https://arxiv.org/abs/1404.5886)
-
-**实轴上的探针。** 对任意 $m$ 个实数探针，先将各位置模 $L$ 化到同一周期，再将余数排序。带有相位差的项仍只能沿两个循环方向之一取值。整数倍平移在带中心指标求和时相消，却能改变使用侧带的因子数 $b$。指标总和为 $\pm1$，所以 $b$ 为奇数且至多为 $m$。取 $w>0$，设 $H$ 为偶函数，在 $|x|\ge w$ 时为零，在 $(0,w)$ 上为正且 $\log H$ 在该区间上为凹函数。当 $m=\lfloor L/w\rfloor+1\ge3$ 且 $r\ge0$ 时，任意实数探针所能达到的差值绝对值最大为
-$$
-  2\max(r,r^{b_\star})|\cos\phi-\cos\psi|H(L/m)^m,
-  \qquad b_\star=2\lfloor (m-1)/2\rfloor+1 .
-$$
-若余数重复，所有带有相位差的项都消失。若余数互异，环形间隔之和为 $L$。任一间隔达到 $w$，乘积即为零。各间隔均在 $(0,w)$ 内时，由凹性得乘积至多为 $H(L/m)^m$。当 $r\le1$ 时，未平移的等距探针取得最大值。当 $r\ge1$ 时，取相同余数，并将奇数下标的探针平移 $-L$，下标从零起算。这使相邻边都落入侧带，首尾的闭合边恰在 $m$ 为奇数时落入侧带。故本例 $r=1/4$ 时，在整条实轴上可取得的四点读数差仍以 $H(7/16)^4/2$ 为最大值。行列式结论使用所述滞后轮廓，解释为点过程相关仍需满足占据条件。 [冻结的全实轴最优定理](https://github.com/the-omega-institute/trureturing/blob/0b59a634d630ca6276e5e1faf548bde69ce600c2/D5/S3/Analytic/MomentMinors/ThreeBandProbeLifts.lean#L492)
-
-**紧支撑时的误差界（NUM）。** 先在 $|p|\le R_N=128N(N+1)$ 截断，再分别归一化和中心化。对 $|p|\ge R_N$，$\widehat u$ 的前 $N$ 个均匀卷积因子各至多为 $1/6$，故可逐带求和控制截去的质量和二阶矩。前者控制 Gram 矩阵元，二者通过合拢公式控制 $D$，并约束中心化引起的相位变化。取 $N=48$（$R_N=301056$），有理误差界给出所有探针组的二、三点读数之差小于 $10^{-20}$，所有滞后处的 $D$ 之差小于 $10^{-10}$，而两条中心化的核在 $L$ 处仍相差超过 $1/4$。令 $N$ 增大，三个输入差界趋于零，相干差保持正下界。因此，只要求每个占据各自紧支撑，不能得到随输入误差一起趋零的统一反演误差界。这是人为选取的占据模型。蒙哥马利极限的近原点标尺仍由第三章的零点配对统计给出。 [第三章的占据集模型](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [三带构造、尾界与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
+在平稳标量行列式模型中，二点读数给出核的模方。三个探针中的两个靠拢时，得到的曲率又约束核的相位。设各候选分布的各阶绝对矩均有限。局部读数给出各阶中心矩，所有阶共用一次反射选择。若该矩列唯一确定分布，则中心化分布也确定到同一次反射。恢复原分布的均值还需要一项独立的位置读数。三频带构造给出了需要更多探针的例子。[相位恢复、三频带反例与探针间距](appendix-d-agreement-counts-and-height-reuse.md#ou-determinantal-phase-recovery-derivation)
 
 ## 欧拉因子与零点高度截断
 

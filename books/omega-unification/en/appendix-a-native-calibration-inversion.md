@@ -38,6 +38,8 @@ The moment floor can also be realized using actual RH ordinates if one can rewei
 
 ## Exact inversion gain for affine preparations {#ou-waist-affine-exact-gain-derivation}
 
+The [waist exposure model](appendix-g-waist-spin-calibration.md#ou-waist-affine-preparation-moments) identifies preparation moments from complete records. The bounds below quantify how reporting error propagates into those moments.
+
 `ARGUED` Let the preparation parameter $t$ range over a subset of $\mathbb R^d$ with nonempty interior. Suppose the one-shot probability vector is $p(t)=b+At$, with $A$ of full column rank. Hold $t$ fixed for the run and draw $n\ge1$ conditionally independent exposures. Compare two preparations with matching moments of every degree below $n$. Write $\Delta M_n$ for the difference of their highest moment tensors and $\Delta R_n$ for the difference of their full $n$-shot probability tensors. Expansion of the conditional probability product cancels every lower-degree term, leaving
 
 $$
