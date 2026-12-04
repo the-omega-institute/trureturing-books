@@ -329,6 +329,7 @@
 - [附录 I 量子信息散度、逆测试可达性、子熵与近似恢复对偶](appendix-i.md)
 - [附录 J 有限环境退相干历史实现与饱和障碍](appendix-j.md)
   - [J.1 有限环境的历史实现与饱和障碍](ch04-s02-s02-finite-environment-histories.md)
+  - [J.2 独立选胞的整条历史与副本预算](appendix-j-s02-klein64-path-sampling.md)
 - [附录 K Shor 有限周期采样、连分数观察事件与可执行取阶证书](appendix-k.md)
   - [K.1 实际计数分布与相位采样](ch15-s04-s01-phase-sampling.md)
   - [K.2 连分数候选与观察事件](ch15-s04-s02-continued-fraction-candidates.md)
