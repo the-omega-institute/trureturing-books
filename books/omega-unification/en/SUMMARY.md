@@ -132,6 +132,7 @@
       - [Exact Calibration at the S-Arc Junction](appendix-g-s-arc-junction-calibration.md)
     - [G.8.2 Stability of native population calibration](appendix-a-native-population-stability.md)
       - [Paired Tolerance on the Full Observer Quotient](appendix-a-native-observer-normalizer.md)
+      - [Prime residues for the observer quotient](appendix-a-native-observer-prime-residues.md)
     - [G.8.3 Calibrating Native Clock Gain and Weights from Population Records](appendix-g-native-population-clock-calibration.md)
       - [Denominators, frequencies and signed readings of rational clock gaps](appendix-g-rational-clock-gap-readouts.md)
     - [G.8.4 Intermediate Native Phases and Finite-Catalogue Readouts](appendix-g-native-phase-readouts.md)
