@@ -199,6 +199,33 @@ $$
 $$
 沿满足激活间隔条件的正半径让 $d$ 趋于零，$\tau_* /(Jd^3)$ 趋于 $1/4$。当 $0<d\le 1/1000$ 时，除以增益的阈值介于 $(5/21)d^3$ 与 $(101/100)^3 d^3/4$ 之间。代入原有钟率 $s=387/512$ 和半径 $b=10^{-10}$，得到 $5\cdot10^{-32}<\tau_*<6\cdot10^{-32}$。在整个共用偏移窗口内，固定首对命令的有效时刻都严格位于 $\log 2$ 与 $\log 3$ 之间。$\tau_*$ 的这组界适用于用非负单位质量表拟合两条精确扣背景总体均值时的逐坐标误差。若用抽样读数作比较，需要同单位的观测误差界。 [精确公式](lean:D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance) · [立方极限](lean:D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_cubic_limit) · [有限半径界](lean:D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_bounds)
 
+**固定的首对命令怎样拟合任意误差矩形？** 设两条均值允许落在 $[x_l,x_h]$ 和 $[y_l,y_h]$。沿用至少 $4b$ 的激活间隔，并留至少一个休眠格承接首格以外的质量。记 $c_i=\sinh((i+1)d)/\sinh(id)$，其中 $i=1,3$，并置
+$$
+a=\max(0,x_l),\qquad q=\min(J\sinh(3d),x_h),\qquad
+U(x)=\min\!\left(c_1 x,\ \cosh(d)x+\sinh(d)\sqrt{J^2+x^2}\right).
+$$
+存在一个共同偏移和一张非负单位质量表恰好拟合矩形，当且仅当 $a\le q$、$c_3a\le y_h$ 且 $y_l\le U(q)$。固定第一均值 $x$ 后，第二均值恰可在闭区间 $[c_3x,U(x)]$ 内取值。两条响应之比随偏移递减。固定 $x$ 后，每个偏移所需的首格质量随之确定，从而能达到 $x$ 的最早偏移给出上端点，最晚偏移给出下端点。三个不等式成立时，取 $x=\min(q,y_h/c_3)$、$y=\max(y_l,c_3x)$，这个点落在观测矩形内，且由同一个允许偏移和同一张表实现。判据涵盖单点矩形、首格零质量和首格承接全部质量。若矩形来自抽样，需要核验其中同时包含两条扣除背景后的总体均值。 [矩形拟合判据](lean:D5/S3/Geometry/ProbabilityTransport/ClockReadoutBox.first_activation_box_iff)
+
+**何时能用同一组带符号权重排除所有偏移？** 沿用上述首激活条件。写 $t=s(2b+u)$、$V(t)=J(\sinh t,\sinh(t+d))$，其中 $J=\log(2)/\sqrt{2}$、$d=sb>0$。每个精确均值可用一个 $t\in[d,3d]$ 和一个 $p\in[0,1]$ 写成 $pV(t)$。这些均值的凸包是以 $0,V(d),V(3d)$ 为顶点的三角形 $K$。
+
+双曲函数加法公式给出窗口内每个 $t$ 的插值
+$$
+V(t)=\alpha(t)V(d)+\beta(t)V(3d),\qquad
+\alpha(t)=\frac{\sinh(3d-t)}{\sinh(2d)},\qquad
+\beta(t)=\frac{\sinh(t-d)}{\sinh(2d)}.
+$$
+两个系数都非负。令 $a=3d-t\ge0$、$c=t-d\ge0$，由加法公式及 $\cosh\ge1$ 得 $\sinh(a+c)\ge\sinh a+\sinh c$，故 $\alpha+\beta\le1$。于是 $pV(t)$ 对两个非零端点和原点的凸组合权重分别为 $p\alpha,p\beta,1-p(\alpha+\beta)$。三个顶点各自都能用一个允许偏移和一张表实现。
+
+对非空闭读数矩形 $C$，存在同一个权重向量 $w$，使每个允许的 $t,p$ 和每个 $r\in C$ 都满足 $w\cdot pV(t)<w\cdot r$，当且仅当 $C\cap K=\varnothing$。紧致三角形和闭凸矩形不相交时可严格分离。反过来，对每个 $r\in C$，取加权和小于 $w\cdot r$ 的开半空间。它包含可达均值，因此也包含其凸包。要检验指定的 $w$，比较加权和在三个顶点的最大值与在矩形的最小值。求最小值时，非负权重坐标取下端点，负权重坐标取上端点。
+
+两种判据的差异恰好落在可达上界上方的一条带内。写 $V(d)=(x_1,y_1)$、$V(3d)=(x_3,y_3)$。在 $0\le x\le x_3$ 上，三角形的下界仍是 $c_3x$，上界为
+$$
+T(x)=\min\!\left(c_1x,\ y_1+\frac{y_3-y_1}{x_3-x_1}(x-x_1)\right).
+$$
+上下界都单调不减。沿用精确拟合判据中的 $a,q,U$，非空矩形与三角形相交当且仅当 $a\le q$、$c_3a\le y_h$ 且 $y_l\le T(q)$。取 $x=\min(q,y_h/c_3)$ 的构造也适用于该三角形。因此，矩形与三角形相交而无法精确拟合，当且仅当 $a\le q$、$c_3a\le y_h$ 且 $U(q)<y_l\le T(q)$。
+
+上文的端点中点位于 $K$ 内，又在单个偏移和一张表的可达均值集之外。它的单点矩形因而无法精确拟合，也不存在能统一严格分离的权重。判据适用于固定的首对命令，且每个非首格的激活时刻都至少晚 $4b$。这些格在整个偏移窗口内休眠，其中至少一格可承接剩余质量。若读数来自有限抽样，矩形须在经核验的误差事件上同时包含两条扣除背景后的总体均值。 [端点凸包与统一分离](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetHull.attainable_hull_and_uniform_separation)
+
 首素数窗口中，每个配对系数随偏移的变化量至多为偏移差的两倍。把判据中的 $\tau$ 换成 $\tau+2h$，同一组权重便排除所有满足 $|v|\le 10^{-10}$ 且 $|v-u|\le h$ 的偏移 $v$，其中 $|u|\le 10^{-10}$ 且 $h\ge0$。若中心无相容表，取原不等式的最小严格余量 $g>0$，可用 $h=g/(1+2\sum_i|y_i|)$。这里允许零格和允许区间的端点。有限样本读数须满足前述均值误差事件。要对具体历史计算排除区间，还需对系数和读数有足以核对严格不等式的数值界。 [偏移排除](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.separates_excludes_near) · [正半径](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_has_radius) · [配对系数界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.paired_command_bounds) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/be8512baba27d9f8e25fe03e0a50b884775c5661/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.md)
 
 **能否用同一组权重直接检验整个区间？** 固定各配对命令与权重。对某格 $j$，每条命令在整个允许窗口内要么始终激活该格，要么恒给零。把激活项的双曲正弦展开后，该格的带符号总响应是 $A_j e^{s_j u}+B_j e^{-s_j u}$，其中系数由命令与权重确定。要在闭区间上验证同一证据，逐格检查两端点。若 $A_j,B_j<0$，且 $\log(B_j/A_j)/(2s_j)$ 在区间内，还要检查该驻点。这些候选点包含该格的最大响应，因此逐格最大值加上误差盒项小于带符号观测，就是这组权重在整个区间严格分离的充要条件。 [指数响应的最大值](lean:D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.exp_score_has_endpoint_or_stationary_max) · [整段判据](lean:D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.paired_certificate_iff_candidates)

@@ -149,6 +149,18 @@ Indeed the report difference $e$ satisfies $w^\mathsf T e=0$. Maximizing each ro
 
 `CERT / NUM` For $m=63$ the two limiting matrices have $\kappa_0$ in $(628.3927,628.3928)$ and $(43.58630,43.58631)$, respectively. For the finite matrices at the first hundred thousand positive ordinates, form the midpoint matrix $C$, set $R=C^{-1}$ and $w^\mathsf T=\mathbf1^\mathsf T R$. For each row $i$ of $R$, list the candidates $R_{ij}/w_j$ over $j$ with $w_j\ne0$, weighting each by $|w_j|$. Evaluate the row minimum at a weighted median and take the maximum over rows to obtain $\kappa_0(C)$. If $\eta\ge\|M-C\|_\infty$ and $\eta\kappa_0(C)<1$, the triangle inequality bounds the actual gain between $\kappa_0(C)/(1+\eta\kappa_0(C))$ and $\kappa_0(C)/(1-\eta\kappa_0(C))$. With an absolute error radius of $3\cdot10^{-9}$ for each tabulated zero ordinate, the finite gains lie in $(539.76,541.08)$ and $(150.14,150.26)$ for the two windows. These numbers control resolution between admissible ensembles. Direct inversion of arbitrary report errors has the gains given in the preceding calculation.
 
+<a id="mirror-arc-eight-pulse-landau-turn-clock"></a>
+
+**Can a nonnegative corner clock reverse the arrival order as its Riemann-zero window grows?** `MODEL / ARGUED / CERT` In the [native-loop angular clock](#mirror-arc-eight-pulse-angle-clock), write $v_{\rm in},v_{\rm out}$ for the real unit forward tangents at a join. Use the classical RH cited in the book to obtain the unit multiplier $z=x^{\rho-1/2}$ for fixed $x>1$ and nontrivial zero $\rho=1/2+i\gamma$. Charge each join the nonnegative dwell $\|v_{\rm out}-zv_{\rm in}\|^2=2-2\cos(\gamma\log x)\cos\alpha$, taking the norm in the complexified tangent space. Average uniformly over the $N(Y)>0$ positive ordinates $0<\gamma\le Y$, counted with multiplicity. Flight times and the eight constant terms cancel between the loops. Their $A-B$ difference of cosine sums is $-3/5$, giving the total difference
+
+$$
+D_x(Y)=T_A-T_B=\frac{6}{5N(Y)}\sum_{0<\gamma\le Y}\cos(\gamma\log x).
+$$
+
+Use Odlyzko's first hundred thousand positive ordinates with input radii $3\cdot10^{-9}$ and $128$-bit ball arithmetic. For base $13$ the first positive ordinate alone gives $0.15144<D_{13}<0.15145$, whereas the full table yields $-0.10178<D_{13}<-0.10177$. Enlarging the zero window in this same nonnegative clock reverses the arrival order. Base $6$ gives $0.0000193<D_6<0.0000195$ on the full table.
+
+For fixed $x>1$, Landau's fixed-base explicit formula gives $N(Y)D_x(Y)/Y\to-3\Lambda(x)/(5\pi\sqrt x)$, where $\Lambda(p^k)=\log p$ and the value is zero at other real bases. The zero-counting asymptotic gives $N(Y)/Y\to\infty$, so each per-zero mean $D_x(Y)$ tends to zero. Height normalization retains a difference of clock readings. The nonnegative constant background on either individual route grows as $N(Y)/Y$ on that scale. This specifies the statistic in which the limiting prime-power signal appears.
+
 ## Cyclic histories and path order
 
 <a id="mirror-arc-eight-pulse-cyclic-order-memory"></a>
@@ -226,3 +238,90 @@ $$
 An orientation-preserving orthogonal transformation preserves $P$. With known handedness, this scalar gives $a=(P/(96m)+4m)/13$ and hence the turn count $2m-a$. If the frame may also be reflected, $P$ can change sign while $N,|P|$ remain invariant. Two distinct counts $a,a'$ with equal $N$ must satisfy $a+a'=23m/30$. Equal $|P|$ instead requires $a+a'=8m/13$. For $m>0$ both cannot hold at once. The two scalars therefore identify every count even under an arbitrary change of orthonormal frame. At $m=63$ the first right-hand side is nonintegral, so the squared area norm alone suffices. The readout uses the whole path on the three-sphere embedded in Euclidean four-space, with a consistent frame along that path.
 
 For fixed positive length $m$, subtraction factors as $N_m(a)-N_m(a')=64(a-a')[30(a+a')-23m]$. Distinct counts have equal squared norms precisely if $a+a'=23m/30$. A collision therefore occurs precisely at $m=30k$ for a positive integer $k$. The complete list of unordered collision pairs is $\{a,23k-a\}$ for integers $0\le a<23k/2$, and both entries lie in $[0,m]$.
+
+<a id="mirror-arc-eight-pulse-frozen-transport"></a>
+
+Use the integer coordinates of the [eight-edge loops](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word). The base $p=(-2,4,4,0)$ is given in units of one sixth. Each valid edge comes from the specified bilateral gate, with squared endpoint norms $36$ and adjacent dot product $24$. Each normalized signed spin factor acts on the left in chronological order. The last-to-first join contributes to the cyclic right-turn count, and the empty walk has count zero.
+
+::: {.theorem #thm-ou-eight-loop-native-word title="Arbitrary concatenations of the two native eight-edge loops" lean="D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.word_correctness"}
+For every finite Boolean word $w$, replace its false and true letters by the prescribed loops $A,B$, respectively. The resulting edge list is a native walk from $p$ back to $p$ with $8|w|$ edges, signed transport $H^{|w|}$ and cyclic right-turn count $|w|+\#\{i:w_i=\mathrm{true}\}$, where $H=(137,51,13,-31)/150$.
+:::
+
+::: proof
+Check the eight edges and the signed product for each of $A$ and $B$. Both blocks run from $p$ to $p$ and have product $H$. They share their first and last edges, so the turn entering an appended block agrees with the initial turn in its cyclic count. Induction on word length adds eight edges and one factor of $H$ per block. The count increases by one for $A$ and two for $B$. The empty word has product $1$ and count zero. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-eight-loop-transport-counterexample title="Equal edge counts and signed transport with different cyclic right-turn counts" lean="D5/S3/Geometry/UnitQuaternions/NativeEightLoopTransport.result"}
+There exist two closed native walks at the same signed base vertex with equal edge counts and equal signed transport but different cyclic right-turn counts.
+:::
+
+::: proof
+Apply the preceding theorem to the one-letter words $[\mathrm{false}]$ and $[\mathrm{true}]$. Both native loops have the same base vertex, eight edges and signed transport $H$. Their cyclic right-turn counts are $1$ and $2$, so the edge count and signed transport together cannot determine that count. The full proof is checked by the Lean kernel.
+:::
+
+The one-letter words give eight-edge witnesses with one and two turns. Converting edge count to a clock duration in the constant-speed arc model or assigning coherent amplitudes to paths requires additional timing and readout rules.
+
+<a id="mirror-arc-eight-pulse-angle-clock"></a>
+
+**Does an additional right turn necessarily delay a spherical clock?** `MODEL / ARGUED` Follow the [two native eight-edge loops](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word) at unit speed on each short arc of the round unit sphere. Every edge has length $\theta=\arccos(2/3)$. At each join, including the closing seam, dwell for $f(\alpha)\ge0$, where $\alpha$ is the angle from the incoming to the outgoing forward tangent. Three successive integer vertices $x,y,z$ have norm $6$ and adjacent dot product $24$. Projecting the directions onto the tangent space at $y$ and normalizing gives $\cos\alpha=(16-x\cdot z)/20$. In traversal order, the values of $5\cos\alpha$ are $(-3,-2,4,0,-2,3,1,-4)$ for loop $A$ and $(-3,4,-2,0,4,0,1,-4)$ for loop $B$.
+
+Cancel the common entries. The remaining cosines are $-2/5,3/5$ in $A$ and $0,4/5$ in $B$. Write $\alpha_c=\arccos c$. The total time difference is
+
+$$
+T_A-T_B=f(\alpha_{-2/5})-f(\alpha_0)+f(\alpha_{3/5})-f(\alpha_{4/5}).
+$$
+
+A constant dwell yields equal arrival times. For any nondecreasing angular dwell both differences are nonnegative. The arrivals coincide precisely when $f$ is constant on each of $[\alpha_0,\alpha_{-2/5}]$ and $[\alpha_{4/5},\alpha_{3/5}]$. For $f(\alpha)=\alpha$, loop $A$, with one right turn, takes about $0.695311$ time units longer than loop $B$, with two right turns. A detector that charges $\tau>0$ only at an exact right turn instead makes $B$ take $\tau$ longer. These two calibrated instruments give opposite arrival orders. Both letters share their first and last edges, so dwell and flight times add letter by letter in every concatenation of complete loops.
+
+<a id="mirror-arc-eight-pulse-reflected-clock"></a>
+
+**Which observer slice makes the two different loops equivalent for an entire family of clocks?** `MODEL / ARGUED` Use the coordinates of the [eight-edge loops and angular clocks](#mirror-arc-eight-pulse-angle-clock). Set $u=(1,0,1,0)$ and let $J(x_0,x_1,x_2,x_3)=(-x_2,x_1,-x_0,x_3)$ reflect in the hyperplane perpendicular to $u$. The loops coincide pointwise on their shared first edge and final three edges. On their differing middle four edges, reflect the five vertices of $A$ and reverse their order. These are precisely the corresponding vertices of $B$. For instance $J(-4,4,0,-2)=(0,4,4,-2)$ exchanges the two joins. An orthogonal reflection carries each short great-circle arc to the short arc between the reflected endpoints. With arclength measured from the beginning of the middle segment, $B(s)=J A(4\theta-s)$ there.
+
+Sample each forward arc by arclength. For any continuous positive clock rate $g(q)$ satisfying $g(Jq)=g(q)$, the readings $\int g(q)\,ds$ coincide. This includes every clock depending on the full three-dimensional projection $\Pi_{u^\perp}q$. For an instrument on projective rays one may also require $g(-q)=g(q)$. Reflection and reversal preserve occupation time in this slice. A time-ordered record of intermediate positions can still distinguish the loops.
+
+For a signed one-dimensional reader there is a converse. On a single edge $\int q\,ds=\tan(\theta/2)(x+y)/6$ with integer endpoints $x,y$. Summing both integer endpoints of each of the eight edges gives a difference of $(32,0,32,0)$ between the loops. The resulting first moment on $A$ minus that on $B$ is $\tfrac{16}{3}\tan(\theta/2)u$. For fixed $n\ne0$, every continuous positive clock of the form $g(q)=h(n\cdot q)$ therefore agrees on the two loops precisely when $n\cdot u=0$. When the pairing is nonzero, $h(t)=1+\varepsilon t$ with $0<\varepsilon<1/\|n\|$ detects a difference. This specifies both the spatial information retained by the observer and the time sampling.
+
+<a id="mirror-arc-eight-pulse-quadratic-clock"></a>
+
+**Which directions give equal times for a rational ray clock?** `MODEL / ARGUED` On the [two loops with reflected middle segments](#mirror-arc-eight-pulse-reflected-clock), let a clock accumulate $1+(n\cdot q)^2$ per unit arclength for nonzero $n$. Antipodal representatives $q,-q$ give the same rate. The scale of $n$ can be calibrated separately, since equality depends only on $[n]$. Put $M=\int_Aqq^\top ds-\int_Bqq^\top ds$, $s=\sin\theta$, and $d=n_0-n_2$. The clock difference is
+
+$$
+n^\top M n=\frac{n_0+n_2}{15}
+\big[(4d+2n_1-14n_3)\theta+(-16d+27n_1-19n_3)s\big].
+$$
+
+For integer edge endpoints $x,y$ the unit midpoint $m=(x+y)/\sqrt{120}$ and forward direction $v=(y-x)/\sqrt{24}$ are orthogonal. Measured from the midpoint, $q=m\cos t+v\sin t$. Symmetric integration along an edge gives coefficients $(\theta+s)/2,(\theta-s)/2$ for $mm^\top,vv^\top$; the cross term integrates to zero. Summing over the edges gives the displayed factorization. For $n=e_0$ the time difference is $4(\theta-4s)/15$. For $n=e_2$ it has the opposite value, approximately $+0.570761$.
+
+The two displayed linear factors give the real equal-time hyperplanes. For rational directions the second factor obeys an arithmetic restriction. The number $e^{i\theta}=(2+i\sqrt5)/3$ is algebraic and $\theta\ne0$, so the Hermite–Lindemann theorem makes $\theta$ transcendental while $s=\sqrt5/3$ is nonzero and algebraic. Thus both rational coefficients in the second factor have to vanish. The rational equal-time directions are exactly $n_0+n_2=0$, or $7(n_0-n_2)=17n_3$ and $7n_1=15n_3$ together. For instance $(17,15,0,7)$ lies outside the reflection hyperplane yet gives equal quadratic readings.
+
+<a id="mirror-arc-eight-pulse-even-clock"></a>
+
+**How high an order is needed to test equality for all even clocks on one rational projection?** `MODEL / ARGUED` Fix a nonzero rational direction $n$. In the reflection hyperplane of the [quadratic clock](#mirror-arc-eight-pulse-quadratic-clock), reflection and reversal give equal arclength integrals for all positive continuous even responses $h(n\cdot q)$. Along the normal $u=(1,0,1,0)$ the same conclusion holds because reflection changes only the sign of the projection. To test other directions, first measure $1+(n\cdot q)^2$. If this agrees and $n_0+n_2\ne0$, the rational constraints give $n=a(1,0,1,0)+b(17,30,-17,14)$ with $a,b\in\mathbb Q$.
+
+On this plane measure $1+(n\cdot q)^4$. Write its $A-B$ difference as $U\theta+V\sin\theta$, with $s=\sin\theta,c=\cos\theta=2/3$. Each edge is $m\cos t+v\sin t$ in the orthonormal midpoint and difference directions for $-\theta/2\le t\le\theta/2$. The integrals of the three even terms $\cos^4t,\cos^2t\sin^2t,\sin^4t$ are $(3\theta+(4+c)s)/8,(\theta-cs)/8,(3\theta+(c-4)s)/8$, respectively. Substituting the integer vertices of the two loops and using the middle reflection to make the contrast odd in $a$ gives
+
+$$
+\binom UV=ab\begin{pmatrix}228/5&-74628/5\\-136/15&60312/5\end{pmatrix}\binom{a^2}{b^2}.
+$$
+
+The matrix has determinant $414720$. As $\theta/\sin\theta$ is transcendental, equal readings require both rational coefficients to vanish, so $ab=0$. Thus for a rational projection every positive continuous even clock agrees precisely when $n\perp u$ or $n\parallel u$. Comparing the quadratic and quartic clocks decides this question. These clocks integrate along the arcs with their oriented seams available for other measurements.
+
+<a id="mirror-arc-eight-pulse-hopf-clock"></a>
+
+**Can a reader distinguish the loops without leaving their common observer slice?** `MODEL / ARGUED` The clock protocol supplies the common round-arclength baseline $8\theta$. On the slice it records the ordered coordinates $q_1,q_3$. The [reflection slice](#mirror-arc-eight-pulse-reflected-clock) retains both $q_1$ and $q_3$. Use the clock increment $ds+\varepsilon(q_1\,dq_3-q_3\,dq_1)$ with $|\varepsilon|<1$. On the unit sphere the absolute value of the directional term is at most $ds$, so the rate is positive at every nonzero forward speed and is invariant under $(q,dq)\mapsto(-q,-dq)$. On an edge from $x/6$ to $y/6$ the directional integral equals $(x_1y_3-x_3y_1)C$ for $C=\theta/(36\sin\theta)$. The integer sums on $A,B$ are $-28,12$, giving $T_A-T_B=-40\varepsilon C$, which distinguishes the routes for every nonzero $\varepsilon$. Occupation and direction-sensitive clocks thus read different information from the same slice.
+
+For the six full contact components fix the Hamilton basis $(1,i,j,k)$ with $ij=k$ and write the ordered unit-quaternion path as $q=(q_0,q_1,q_2,q_3)$. All six forms are invariant under simultaneous sign reversal, so a full framed projective path lifted continuously up to overall sign suffices. For a unit imaginary axis $n$ use the right contact form $\langle qn,dq\rangle$ or the left form $\langle nq,dq\rangle$. Each serves as a connection for the corresponding Hopf circle action. The three integrals for axes $i,j,k$ on the right are $C(-16,0,24)$ on $A$ and $C(-32,40,16)$ on $B$. On the left they are $C(24,56,24)$ and $C(32,16,8)$. For example the right $i$ component is $q_0dq_1-q_1dq_0-q_2dq_3+q_3dq_2$. The combination accessible on the common slice is $(\alpha_{R,j}-\alpha_{L,j})/2=q_1dq_3-q_3dq_1$, where $R,L$ label the contact forms and the round arclength $ds$ is supplied by the preceding clock law. The right and left directional contrasts are $8C(2,-5,1)\cdot n$ and $8C(-1,5,2)\cdot n$, respectively. These integrals use the specified circle connections or enter as corrections to a forward clock. The [frozen signed spin transport](#mirror-arc-eight-pulse-frozen-transport) is the chronological product of normalized half-angle factors and equals $H=(137,51,13,-31)/150$ on both loops. The chosen connection integrals distinguish them by the differences above.
+
+<a id="mirror-arc-eight-pulse-rational-hopf-axes"></a>
+
+**Can a rational observer tune away the difference between the two Hopf readings?** `MODEL / ARGUED` For the [right Hopf connection](#mirror-arc-eight-pulse-hopf-clock) the signed difference of integrals is $8C(2,-5,1)\cdot n$, with $C>0$ as above. The axes with zero difference form a great circle on the real unit sphere. The projective direction $[1:0:-2]$ belongs to its plane and requires division by $\sqrt5$ to acquire unit length. Suppose the instrument instead specifies the unit vector by rational coordinates. Write $n=(x,y,z)/d$ in primitive integers, $d>0$. A zero reading gives $z=5y-2x$ and hence $d^2=5(x-2y)^2+6y^2$. Reduction modulo $3$ forces both $d$ and $x-2y$ to be multiples of $3$. Reduction modulo $9$ then forces $3\mid y$. All four integers have a common factor, a contradiction. The difference vector for the left connection is a signed permutation of the right one, giving the same conclusion.
+
+At denominator at most $D$, the absolute unwrapped difference is therefore at least $8C/D$. Equality occurs for infinitely many choices of $D$. Set $n=(a,0,1-2a)/d$. Its unit-length equation is $(5a-2)^2-5d^2=-1$. Start with $(5a-2,d)=(-2,1)$ and multiply repeatedly by the norm-one unit $161+72\sqrt5$, which preserves $5a-2\equiv3\bmod 5$. The first axes are $(0,0,1)$, $(8,0,-15)/17$ and $(2448,0,-4895)/5473$. Each numerator pairs to $1$ with $(2,-5,1)$. The instrument can approach a zero signal as denominator grows, with a computable lower bound at each finite height. These readings concern the chosen connection on the two eight-edge loops.
+
+<a id="mirror-arc-eight-pulse-hopf-winding-count"></a>
+
+**How many two-right-turn loops can a phase meter count modulo one turn?** `MODEL / ARGUED` Fix the total depth $m$ and calibrate the meter on $m$ copies of $A$. By the [rational-axis calculation](#mirror-arc-eight-pulse-rational-hopf-axes), each replacement of $A$ by $B$ adds the same signed increment in turns, of magnitude $\beta=|(2,-5,1)\cdot n|\,\theta/(3\sqrt5\,\pi)$. If $\theta/\pi$ were rational, $e^{i\theta}$ would be a root of unity and its sum with its conjugate, $4/3$, would be an algebraic integer. If $\theta/\pi$ were algebraic irrational, the Gelfond–Schneider theorem applied to the principal value of $(-1)^{\theta/\pi}$ would contradict the algebraicity of $e^{i\theta}=(2+i\sqrt5)/3$. Thus $\beta$ is transcendental for every rational unit axis. The exact phase determines the count of $B$ blocks. Additivity of the connection integral makes this reading invariant under permutations of the blocks.
+
+The six-bit gate at $L=3$ can assign one address to each of the $64$ possible counts at $m=63$. Their closest separation in turns is $\min_{1\le k\le63}\|k\beta\|_{\mathbb R/\mathbb Z}$. The gaps around the circle add to one, so the minimum is at most $1/64$. A real axis attains $\beta=1/64$ because its absolute dot product ranges over $[0,\sqrt{30}]$. Rational unit axes are dense and approach the same supremum. Equality would require equal spacing throughout and hence a rational $\beta$.
+
+`CERT` For rational unit axes of reduced denominator at most $64$, enumeration gives $6\,822$ oriented axes and $1\,673$ distinct absolute dot products. Interval arithmetic comparing all $63$ differences gives an optimal separation of $0.01556784366126434$ turns, rounded. Two witnesses are $(-19,8,4)/21$ and $(-37,-10,-50)/63$, with closest counts differing by $7$ and $21$, respectively. A circular measurement error strictly below half the minimum separation allows nearest-neighbor recovery of the count. [Finite enumeration and replay certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394008163)
