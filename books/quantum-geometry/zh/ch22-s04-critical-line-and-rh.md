@@ -603,7 +603,7 @@ $$
 $$
 每个地址有概率 $64^{-t}$，所以这一层至多有 $\exp(O(t/(\ln t)^2))$ 个地址满足条件。对各层求和可知，$W$ 几乎必然有限，且每个 $0<\lambda<\ln64$ 都有 $\mathbb E[e^{\lambda W}]<\infty$。若黎曼猜想为真，$W=0$。若为假，则无穷多个深度各有至少一个严格负地址，每次都给出 $\Pr(W\ge t)\ge64^{-t}$。因此 $t^{-1}\ln\Pr(W\ge t)$ 的上极限恰为 $-\ln64$，临界矩 $\mathbb E[64^W]$ 发散。[有限层矩与末次深度的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7402541919)
 
-若两条有序门流共有 $r$ 帧前缀就首次分歧，令它们的距离为 $64^{-r}$。每个满足 $E_t$ 的地址给出一个直径 $64^{-t}$ 的前缀柱。上述计数使无穷次满足 $E_t$ 的路径集具有零 Hausdorff 维数。若黎曼猜想为假，任意前缀都能继续到任意大的严格负地址。于是无穷次访问严格负地址的路径在每个前缀柱中构成稠密的 $G_\delta$ 集，其 packing 维数为 $1$。这解释了为什么自由搜索能在任一子树中继续寻找见证，而公平抽样几乎必然会遇到最后一个可能的深度。[公平抽样下的除数比上界与取等行为](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7396041687)
+若两条有序门流共有 $r$ 帧前缀就首次分歧，令它们的距离为 $64^{-r}$。每个满足 $E_t$ 的地址给出一个直径 $64^{-t}$ 的前缀柱。上述计数使无穷次满足 $E_t$ 的路径集具有零 Hausdorff 维数。若黎曼猜想为假，任意前缀都能继续到任意大的严格负地址。于是无穷次访问严格负地址的路径在每个前缀柱中构成稠密的 $G_\delta$ 集，其 packing 维数为 $1$。这解释了为什么自由搜索能在任一子树中继续寻找见证，而公平抽样几乎必然存在一个有限深度，此后追加零门的所有余量都严格为正。[公平抽样下的除数比上界与取等行为](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7396041687)
 
 **尺子从哪里来。** 罗宾尺子 $e^{\gamma}\ln\ln n$ 的形状与常数，在所钉仓库中也有冻结的依据。格朗沃尔定理（T. H. Gronwall, 1913）的两条包络冻结为 [`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes)：对每个实数 $\varepsilon > 0$，
 
