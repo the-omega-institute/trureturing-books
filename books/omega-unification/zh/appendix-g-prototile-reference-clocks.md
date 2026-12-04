@@ -410,3 +410,23 @@ $$b_{uv}=\tfrac{b^4}{8}[(1+u^2x^2)^2+4u^2v^2x^2],\qquad y_{uv}=\tfrac{b^4}{2}uvx
 令 $K=\mathbb Q(i,\sqrt2,\sqrt5)$，$F_k=\mathbb Q(i\sqrt{k^2+1})$，$w_k=z_k^2\in F_k$。固定 $F_k$ 的四个自同构对其余每一 $w_j$ 恰有两个保持、两个取倒数，故 $N_{K/F_k}(Z^2)=w_k^{4n_k}$。在 $p=3,3,19$（分别对应 $k=1,2,3$）处选取 $i\sqrt{k^2+1}\equiv k\bmod p$ 的分裂素理想，赋值按 $v(p)=1$ 归一。$w_k$ 的分母为 $(2k^2+1)^2$，分子在该处余 $-4$；三个范数的赋值因而分别是 $-8n_1,-16n_2,-8n_3$。这说明净绕数不同必然得到不同的精确标架；净绕数相同的不同顺序则给出同一标架。
 
 如果两条候选路线的绕数差是 $h\ne0$，记 $D=3^{|h_1|}9^{|h_2|}19^{|h_3|}$，$U=\prod z_k^{h_k}$。$D(U-1)$ 为非零代数整数，$U$ 的八个共轭的模均为一。把 $U$ 与复共轭的一对从范数中提出，得到弦距 $|U-1|\ge1/(8D^4)$。对于这对候选路线，弦距误差严格小于 $1/(16D^4)$ 即可辨别；无界绕数之间没有统一的正间距。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7419310976)
+
+<a id="mirror-arc-qomega-octarcon-64-face-transport"></a>
+
+把[三层角胞的有向输运](#mirror-arc-qomega-octarcon-three-loop-readout)推广到三级八分球网格中的任意两条同端点边路。沿第一条走、再沿第二条逆行，所得闭路围出一个整数面链。按坐标置换把 $64$ 个正向面分成 $15$ 类，逐类累加有向次数得 $u\in\mathbb Z^{15}$。按 §30.10 的子胞编号，各类最小地址依次为 $000,001,003,010,011,012,013,030,031,033,300,301,303,330,333$，类大小向量为 $m=(3,6,3,6,6,6,6,3,6,3,3,6,3,3,1)$。两路的切向输运完全一致当且仅当 $u\in4\mathbb Zm$。取旋量贝里因子 $e^{-i\Omega/2}$ 时，条件变成 $u\in8\mathbb Zm$，其中 $\Omega$ 为绕行的有向立体角。
+
+证书从每个面的三个顶角恢复角盈。对整数方向 $a,b,c$，置 $A=a\cdot a$、$V=|\det(a,b,c)|$、$s=A(b\cdot c)-(a\cdot b)(a\cdot c)$。角 $a$ 的因子 $e^{2i\alpha_a}=(s+i\sqrt A\,V)/(s-i\sqrt A\,V)$ 位于虚二次域，三角因子相乘便得 $e^{2i\Omega}$。按 $A$ 的平方自由部分分组，对域内各分裂素理想计算赋值。取各域合成域到指定二次域的相对范数时，其余二次域中的因子成对互逆。于是任何乘为单位根的关系，其各组赋值均为零。计算所得 $18$ 行赋值表中，前 $14$ 个类有一个行列式为 $-1024$ 的子式，故这类关系至多张成一条有理直线。全部面恰铺满八分球，角盈合计为 $\pi/2$，因此这条线由 $m$ 张成。它的末项为一，线上整点全是 $m$ 的整数倍。这样，切向闭路读数组为 $\mathbb Z^{14}\oplus\mathbb Z/4$，所述旋量读数组为 $\mathbb Z^{14}\oplus\mathbb Z/8$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7419499070)
+
+<a id="mirror-arc-qomega-octarcon-all-corner-depths"></a>
+
+延续[嵌套角胞的切向输运](#mirror-arc-qomega-octarcon-three-loop-readout)，保留原球面的度规。对每个正整数 $x$，角胞 $(1,0,0),(x,1,0),(x,0,1)$ 的相位为 $z_x=(2x\sqrt{x^2+1}+i)/(2x^2+1)$。任取有限多个不同的 $x$，它们的相位在模单位根意义下乘法独立。沿连续的 $000$ 帧，§30.10 给出的深度是 $x=3j$；因此只取素数帧 $j=p\le X$ 时，生成群的自由秩恰为 $\pi(X)$。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 使这个计数具有平滑估计 $\operatorname{Li}(X)+O(\sqrt X\log X)$。
+
+令 $d$ 为 $x^2+1$ 的平方自由部分。在同一个 $d$ 内，负 Pell 方程的正解 $x+y\sqrt d$ 是 $\mathbb Z[\sqrt d]$ 中最小的大于一的单位 $\alpha=a+b\sqrt d$ 的正奇数次幂。正单位离散，除以最小单位的幂即得此分类。置 $h=2a^2+1$，$\rho=\alpha^2=h+\sqrt{h^2-1}$，奇指数 $n$ 对应的相位分母为 $D_n=T_n(h)=(\rho^n+\rho^{-n})/2$。每个正奇数 $n$ 都有素因子首次出现在 $D_n$。在 $n=1$ 时任选 $h$ 的素因子。对 $n>1$ 取 $C_n=\prod_{j\mid n}D_j^{\mu(n/j)}$。若奇素数 $\ell$ 首现于 $D_f$，剩余域中 $\rho^{2f}=-1$ 的最小正指数为 $f$，所以被整除的奇下标恰为 $f$ 的奇数倍。由 $T_{uv}=T_u\circ T_v$ 以及奇素数 $s$ 时 $T_s(Y)=\pm sY+O(Y^3)$ 的整数系数展开，得到 $v_\ell(D_{ft})=v_\ell(D_f)+v_\ell(t)$。莫比乌斯消去表明旧素因子只会在 $n/f$ 是 $\ell$ 的正次幂时贡献一次。若没有新素因子，便有 $C_n\le n$。但 $\log C_n\ge\varphi(n)\log\rho-1/(\rho^2-1)>\log n$，其中奇数 $n$ 有 $\varphi(n)\ge\sqrt n$，而 $\rho\ge3+\sqrt8$。
+
+在 $\mathbb Q(\sqrt{-d})$ 中取 $y\sqrt{-d}\equiv x\bmod\ell$ 的分裂素理想。在这个位置，$z_x^2$ 的分子模 $\ell$ 余 $-4$，赋值是 $-2v_\ell(D_n)$，同域较早各层的相位平方都是单位。对一个有限关系，先用相对范数消去其他二次域的相位，再由每个域中最大的下标倒推，即可逐个确定有向绕数。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7420213618)
+
+<a id="mirror-arc-qomega-octarcon-prime-subsum"></a>
+
+在[保留球面度规的素数帧](#mirror-arc-qomega-octarcon-all-corner-depths)上，让每个素数位置 $p$ 至多正向绕一次，单次切向角为 $a_p=\arcsin(1/(18p^2+1))$ 弧度。每个有限二元记录给出不同的精确相位。所有有限读数的闭包却恰好是四个不相交的闭区间。令 $S=\sum_{p\ge5}a_p$，四个区间为 $b_2a_2+b_3a_3+[0,S]$，其中 $b_2,b_3\in\{0,1\}$。总展度不足一弧度，取模一整圈不改变这些区间。
+
+由反正弦导数得 $1/(18p^2+1)\le a_p<1/(18p^2)$。对 $p>25$，两次使用[名倉的素数区间定理](https://doi.org/10.3792/pja/1195570997)，后面两个素数分别小于 $6p/5$、$(6/5)^2p$。它们的角度之和大于 $[(5/6)^2+(5/6)^4]/(19p^2)>1/(18p^2)$。对 $5$ 至 $23$ 的七个素数，累加后面不超过 $200$ 的素数角度下界也得到尾和严格大于当前项。因此从 $5$ 开始，每次选取零或一，都能把尚待表示的角度保持在零与剩余尾和之间；逐项选择可逼近 $[0,S]$ 中任一点。对 $p=2,3$，把 $200$ 以上的素数改用全整数积分上界 $1/(18\cdot200)$，可核验当前角超过整个尾和的间距分别大于 $0.00222$ 和 $0.000835$ 弧度。因而这两次决定具有统一的读数余量。从 $5$ 开始，即使给定所有前面的决定，当前位相反的有限记录也能给出任意接近的读数。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7420534418)
