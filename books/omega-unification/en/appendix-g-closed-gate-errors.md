@@ -443,6 +443,115 @@ $$
 
 For attainment use small based circles in physical charts of the waist angular surface and a meridian-angular surface. These are totally geodesic surfaces, as follows by reflection or from the warped metric. The inverse Gauss map sends each to a portion of a great two-sphere, so holonomy is a rotation about the corresponding fixed based axis with angle equal to the normal spherical area. In each chart the discs of circles through the base and with radius $R$ and center $R$ along a fixed tangent ray are nested as $R$ increases. Their holonomy angle is $K\pi R^2+O(R^3)$ for the appropriate curvature $K$, strictly increasing for small positive $R$ by positive curvature. Vary the two radii to obtain exactly equal angles $\rho/8$. Reflection in an angular direction fixing the original meridian connector gives inverse variants with identical clock profiles within each pair. Traversing the two circles and their corresponding variants in square order yields the lower coefficient. The block lengths for the two axes need not coincide with each other. Both alternatives use the same order and the same duration of each corresponding block. If polygonal normal arcs are required, inscribe increasingly fine polygons in the two chart circles, adjust their radii to obtain the angles, and approximate their vertices with rational normal coordinates in their respective two-spheres. Ordered equality of the clocks between active and neutral variants is exact under reflection, and their attainable budgets and physical length coefficients converge to the continuous values.
 
+#### A uniform obstruction for arbitrary short one-join and two-join geodesics {#ou-actual-geodesic-one-two-area-obstruction}
+
+In a compact regular region of the actual arc body, consider a pair of sufficiently short induced-metric geodesic routes with the same start, endpoint and total physical length $L$. The first has two legs with one right join, and the second has three legs with two right joins. Suppose each of the three legs of the latter uses at least a fixed fraction $m>0$ of $L$. Close both routes by the same short geodesic from their endpoint to their start and register the tangent frames at that start. For their continuous-from-identity signed spin lifts, the relative signed angle $\Psi$ satisfies
+$$
+ \liminf_{L\to0}\frac{\Psi}{L^2}\ge\frac{(4+2\sqrt2)m^3}{12}.
+$$
+The assertion concerns arbitrary right-join directions, with or without additional equal clocks. It is a local statement on the regular body.
+
+First take a Euclidean pair normalized to total leg length one. Write its consecutive displacements as $x,y$ and $u,v,w$ with $x\perp y$, $u\perp v$ and $v\perp w$. The common endpoint displacement is $d=x+y=u+v+w$. Put $A=|u|$, $B=|v|$, $C=|w|$, so $A+B+C=1$, $A,B,C\ge m$. The Euclidean vector areas after closing by the chord are
+$$
+ A_2=\tfrac12 x\times y,\qquad
+ A_3=\tfrac12(u\times v+u\times w+v\times w).
+$$
+Here $A_2\cdot d=0$ while $2A_3\cdot d=\det(u,v,w)$. Also, writing $\gamma$ for the angle between $u$ and $w$, equality of lengths and endpoints gives
+$$
+ 2|A_2|=|x||y|=B(A+C)+AC(1-\cos\gamma).
+$$
+
+The following estimates prove a quantitative separation of the areas, including independently rotated frames aligned with the chord. If $|\sin\gamma|\ge m/2$, the projection along $d$ gives a gap at least
+$$
+ |A_3\cdot d|/|d|
+ =\frac{ABC|\sin\gamma|}{2|d|}
+ \ge m^3/12.
+$$
+Use $|d|\le1$ and $ABC\ge m^2/3$. Otherwise assume $A\le C$ by interchanging the first and last triple legs in the scalar estimates. Replace $u$ by $u_0=\operatorname{sgn}(\cos\gamma)Aw/C$. Then $|u-u_0|\le\sqrt2 A|\sin\gamma|$, so the change in $A_3$ has norm at most $\sqrt2 A (B+C)|\sin\gamma|/2$.
+
+For the parallel replacement the planar comparator has $2|A_3^0|=B|A-C|$ and $2|A_2^0|=B(A+C)$. The actual pair's area magnitude is at least that of this comparator. Its gap from the actual triple area magnitude is at least $BA-\sqrt2 A m/4\ge BA/2$. For the antiparallel replacement the corresponding magnitudes satisfy $2|A_3^0|=B(A+C)$ and $2|A_2^0|=B(A+C)+2AC$. The actual pair magnitude can decrease from this comparator by at most $AC(1+\cos\gamma)/2\le AC\sin^2\gamma/2$. Hence its gap is at least $AC(1-m^2/8-\sqrt2/4)\ge AC/2$, using $m\le1/3$. Thus in every case the two scalar invariants $(|A_i|,|A_i\cdot d|/|d|)$ differ by at least $m^3/12$ in the maximum norm. In particular $|A_3-A_2|\ge m^3/12$.
+
+To transfer the argument to the actual body, use geodesic normal coordinates at the common start. For total length $L$ the routes and closing chord lie inside an $O(L)$ neighborhood. In these coordinates the metric equals its central value up to $O(L^2)$. Each short geodesic leg, parametrized on a unit interval, differs from its straight coordinate chord by $O(L^3)$ in position and velocity, by the geodesic equation with Christoffel symbols $O(L)$ and coordinate velocity $O(L)$. The normalized leg lists therefore have subsequential limits satisfying all the Euclidean constraints above, including the right joins and exact total lengths. The lower bound on the three lengths persists. The Euclidean pair cannot have zero endpoint displacement, since its two perpendicular leg lengths sum to one and hence $|d|\ge1/\sqrt2$.
+
+Use the radial parallel frame at the common start. For each closed route its full rotation vector $\omega_i$ has the expansion $\mathcal R_p A_i^{(L)}+O(L^3)$, where $A_i^{(L)}$ is the actual coordinate polygon's vector area and $\mathcal R_p$ is the curvature map on oriented tangent bivectors identified with vectors. This follows by integrating the linear curvature term of the radial-gauge connection around the loop, with the integrated quadratic coordinate remainder $O(L^3)$. Replacing the geodesic coordinate paths by their chords changes the area by $O(L^4)$. The ordered products and relative logarithm add errors of order $O(L^4)$ since each closed rotation is $O(L^2)$. All estimates are uniform on compact regular charts. In the actual principal frame the curvature eigenvalues in magnitude are $K_t=(2+1/f)^2/2$ and $K_m=2+1/f$ twice. Their smallest magnitude is at least $4+2\sqrt2$ throughout the regular body, since $f\le(\sqrt2-1)/2$. Invertibility and the Euclidean limit bound now give the stated signed relative angle inequality. The relative quaternion chord is $2\sin(\Psi/4)$, so it has at least half that leading coefficient.
+
+One can also compare two scalar readings after correcting the full based rotation vector by the local curvature. Use
+$$
+ \left(|\mathcal R_p^{-1}\omega_i|,       |\langle \mathcal R_p^{-1}\omega_i,\widehat d\rangle|\right),
+$$
+where $\widehat d$ is the unit direction of their common closing chord at the start, oriented toward the endpoint. The signs of $\omega_i$ are fixed by the small continuous lifts. These readings have an asymptotic maximum-norm separation at least $(m^3/12)L^2$. They are unchanged by independent proper frame changes if the curvature tensor and chord are registered in each frame. Thus curvature and the common endpoint direction give a separation beyond a scalar trace-only test. The result does not require an observed angular momentum profile or any particular choice of the two-join orthogonal directions.
+
+[Actual body's sectional curvature](appendix-a-arc-body-transport.md#ou-body-radial-clock-curvature) · [Induced geodesic equal-clock constructions](appendix-a-induced-geodesic-orthogonal-clocks.md)
+
+The same estimate applies when the lower length fraction depends on $L$. On a fixed compact regular patch one has
+$$
+ \Psi\ge(4+2\sqrt2)L^2\left(\frac{m(L)^3}{12}-C L\right)
+$$
+for a patch-dependent finite $C$, where $m(L)$ is the shortest actual triple leg divided by $L$. To obtain a uniform error, normalize the coordinate displacements by $L$. Each chord has length equal to its physical leg fraction times $1+O(L^2)$, and each right-join dot product is bounded by $O(L^2)$ times the product of the two chord lengths. The latter follows directly from the geodesic equation on each segment: its velocity differs from its constant coordinate chord velocity by $O(L l_j^2)$ in unit-interval parametrization, where $l_j$ is the segment's physical length. This relative bound remains uniform for a short leg.
+
+Normalize the middle chord to its physical length fraction and project the first and last chords perpendicular to its axis before normalizing each to its own physical length fraction. These changes cost $O(L^2)$ times the respective fractions. The resulting triple has exactly perpendicular adjacent edges, sum of lengths one, and endpoint displacement $d'$ within $O(L^2)$ of the original normalized endpoint. Its area and the chord projection of that area change by $O(L^2)$. For the actual pair, the area magnitude is $(1-|d|^2)/4+O(L^2)$ since its normalized lengths sum to $1+O(L^2)$ and its dot product is $O(L^2)$. Thus it differs from the comparator $[B(A+C)+AC(1-\cos\gamma)]/2$ for the corrected triple by $O(L^2)$. Moreover its area is always perpendicular to the common endpoint. All these errors are uniform even as a leg fraction tends to zero, and the lower bound on $|d|$ stays positive. Applying the Euclidean estimate to these two scalar quantities yields the same $m(L)^3/12$ gap up to $O(L^2)$ on the normalized areas. The uniform radial-gauge rotation remainder gives the displayed inequality. In particular if $m(L)^3/L\to\infty$, the normalized leading separation persists while the shortest triple leg fraction tends to zero.
+
+The optimal uniform Euclidean exponent in the shortest triple-leg fraction is $5/2$. In the normalized Euclidean problem above, the two area invariants always differ in maximum norm by at least $m^{5/2}/10$. To prove this stronger bound set $P=A+C$, $r=AC$, $q=\cos\gamma$, $D=r(1-q)$, $M=2|A_2|=BP+D$ and $Z=2A_3$. Orthogonality at the triple joins gives
+$$
+ |Z|^2=B^2(A^2+C^2-2rq)+D(2r-D),\qquad
+ M^2-|Z|^2=2[B^2r(1+q)+D(BP-rq)].
+$$
+The magnitude of the longitudinal area component is $B\sqrt{D(2r-D)}/(2|d|)$.
+
+If $q\le0$, the squared difference is at least $2rBP$ and $M\le BP+2r$. Since $M\ge|Z|$, the area magnitude gap is at least $rBP/[2(BP+2r)]\ge m^2/6$. Here both $r$ and $BP$ are at least $m^2$. If $q\ge0$ and $BP\ge r$, the squared difference is at least $2B^2r$ and $M\le2BP$. The area gap is at least $Br/(4P)\ge m^2/8$.
+
+It remains to take $q\ge0$ and $BP<r$. Since $r\le P^2/4$, we have $B<1/5$ and $r\ge2m/5$. When $D\le B^2/2$, the squared difference is at least $B^2r$ and $M\le B$. The area magnitude gap is at least $Br/4\ge m^2/10$. For $D>B^2/2$, use the longitudinal component, with $D\le r$ and $|d|\le1$. It is at least $B^2\sqrt{r/2}/2\ge m^{5/2}/(2\sqrt5)$. These cases prove the strengthened bound.
+
+For sharpness of its exponent, take $B=m$, $C=2m$, $A=1-3m$ and $D=4m^2$ as $m\downarrow0$. Choose the outer leg angle by $q=1-D/r$. The common endpoint length squared is $1-2m-6m^2$, and $M=m+3m^2<1/4$, so the two-leg lengths are the positive roots of $x^2-x+M=0$. Their orthogonal displacement vectors can realize the given endpoint and any area direction perpendicular to it. Align $A_2$ with the projection of $A_3$ to that plane. Exact substitution gives
+$$
+ M^2-|Z|^2=40m^4,\qquad
+ |Z\cdot\widehat d|^2=\frac{16m^5(1-4m)}{1-2m-6m^2}.
+$$
+The transverse magnitude difference is $O(m^3)$, since $M\sim m$, and the longitudinal magnitude of $A_3$ is asymptotic to $2m^{5/2}$. Thus the vector area gap of these matched polygons is asymptotic to $2m^{5/2}$. The exponent is sharp for the Euclidean problem at fixed normalized length.
+
+Applying the corrected-chord argument to this improved Euclidean bound gives the uniform actual-body estimate
+$$
+ \Psi\ge(4+2\sqrt2)L^2\left(\frac{m(L)^{5/2}}{10}-CL\right).
+$$
+In particular, the strict separation now holds for a collapsing triple-leg fraction whenever $m(L)^{5/2}/L\to\infty$. The Euclidean construction establishes the sharp order of the area separation. The following lift matches the curved endpoint and arclength constraints exactly.
+
+The Euclidean sharp family also lifts to exact induced-geodesic routes on every regular chart, with a stronger joint limit. Fix a regular base $p$ and an oriented orthonormal frame $(e_1,e_2,e_3)$ there. Write $m=t^2$ and choose the positive sine of the outer-leg angle for $t>0$. The Euclidean triple is
+$$
+ u=Ae_1,\quad v=Be_2,\quad w=C(qe_1+\sqrt{1-q^2}e_3),
+ \qquad (A,B,C)=(1-3t^2,t^2,2t^2),\quad q=1-4t^4/(AC).
+$$
+For smooth extension across $t=0$, use the signed sine $t\sqrt{(1-q^2)/t^2}$. Construct the pair by choosing the larger root $a$ and smaller root $b$ of $s^2-s+M=0$. If $Z_\perp=Z-(Z\cdot\widehat d)\widehat d$, put
+$$
+ X=\frac{a^2d+d\times(MZ_\perp/|Z_\perp|)}{|d|^2},\qquad Y=d-X.
+$$
+Then $|X|=a$, $|Y|=b$, $X\perp Y$, and $X\times Y=MZ_\perp/|Z_\perp|$. The unit directions $E=X/a$, $F=Y/b$ extend smoothly to $t=0$. Indeed $Z_\perp/t^2\to e_3$, $b/t^2\to1$, and the formula gives the expansions
+$$
+ a=1-t^2+O(t^4),\quad E=e_1+O(t^4),\quad F=e_2+4te_3+O(t^2).
+$$
+For the second expansion one uses $d=(1-t^2+O(t^4),t^2,4t^3+O(t^5))$, $Z=(4t^5+O(t^7),-4t^3+O(t^5),t^2+O(t^4))$, and $M/|Z_\perp|=1+O(t^4)$. In particular the third component of $E$ is $O(t^5)$, so dividing $Y$ by $b$ gives the displayed coefficient $4t$.
+
+Construct the actual triple by following geodesic legs of physical lengths $LA,LB,LC$ in the indicated directions of the successively parallel-transported frame starting at $p$. This gives both right joins exactly. For the actual pair use physical lengths $L\alpha,L(1-\alpha)$, starting in directions $RE,RF$ of a frame successively parallel-transported from $p$, where $R$ is a two-parameter proper rotation near the identity. Its parameters $\theta=(\theta_2,\theta_3)$ are chosen so the first-order changes of $Re_1$ are $\theta_2e_2+\theta_3e_3$.
+
+Divide each endpoint's normal-coordinate vector at $p$ by $L$. These normalized endpoint maps extend smoothly through $L=0$, where they are exactly the Euclidean endpoint maps, since geodesic flow and parallel transport are smooth including zero and signed leg lengths. The first derivative in $L$ at zero vanishes: the Christoffel symbols in normal coordinates are $O(L)$ along the rescaled routes and parallel frame components change by $O(L^2)$. At $L=t=0$, $\alpha=1$, $\theta=0$, the pair endpoint derivative in $(\alpha,\theta_2,\theta_3)$ has columns $e_1-e_2,e_2,e_3$. Thus the implicit function theorem matches the triple endpoint exactly with smooth $\alpha(L,t),\theta(L,t)$, having $\alpha(0,t)=a(t)$ and $\theta(0,t)=0$.
+
+For a finer uniform estimate, write $p_L=\exp_p(Le_1)$ and let $J_L=(d\log_p)_{p_L}\circ P_{p\to p_L}$, with radial parallel transport $P$. It is smooth at $L=0$, there equal to the identity, and $J_Le_1=e_1$. For any small fixed $L$, expand the normalized endpoints in $t$ at the unperturbed pair parameters $(a(t),0)$ and at the prescribed triple. The triple first radial leg ends at $(1-3t^2)e_1$ in normalized coordinates. Its remaining legs, to order $t^3$, add
+$$
+ t^2J_Le_2+2t^2e_1+4t^3J_Le_3.
+$$
+The pair first radial leg ends at $(1-t^2)e_1+O(t^4)$, and its last leg adds $t^2J_Le_2+4t^3J_Le_3+O(t^4)$. These expansions follow by linearizing the short tail geodesic flows at $p_L$. Quadratic tail terms are $O(t^4)$ after normalization. Consequently the unperturbed normalized endpoint mismatch is $O(t^4)$ for every small $L$, vanishes at $L=0$, and has zero first $L$ derivative there. Smoothness gives the joint bound $O(L^2t^4)$ by Taylor's formula in each variable. The uniformly invertible pair derivative transfers this to the corrections $(\alpha-a,\theta)=O(L^2t^4)$. Hence the actual two leg lengths are strictly positive for all sufficiently small $L,t>0$, and both routes have exactly length $L$, exactly the same endpoint, and their prescribed numbers of right joins.
+
+Close by the common radial geodesic. In the radial parallel frame, the connection one-form annihilates radial velocities exactly. The two first legs and closing chord therefore contribute no connection integral. For either route the short tails have length $O(Lt^2)$, so the full based rotation logarithm has size $O(L^2t^2)$. The terms up to degree three in $t$ can be computed by evaluating the connection at $p_L$ and applying it to the tail coordinate displacements. The error is $O(t^4)$ for each fixed $L$ because the tail position changes by $O(t^2)$, the tail velocity is $O(t^2)$, and ordered-product commutators are quadratic in the tail integrals. The displacement difference to this order is $2Lt^2e_1$, annihilated by the connection at the radial point. Thus the two signed rotation logarithms agree through degree three in $t$ for all small $L$. This argument includes the matched pair, since its parameter corrections are $O(L^2t^4)$.
+
+Let $G(L,t)$ be the relative signed full rotation vector divided by $L^2$ in the common based frame. Smoothness of the small signed lifts and the radial connection shows that $G$ extends smoothly through $L=0$, with $G(0,t)=\mathcal R_p(A_3-A_2)$ for the Euclidean areas. The agreement of the logarithms through degree three implies the same agreement for their relative logarithm, so $G(L,t)$ is smoothly divisible by $t^4$. Taylor expansion in $L$ gives
+$$
+ G(L,t)=\mathcal R_p(A_3-A_2)+O(Lt^4).
+$$
+With the chosen orientation $(A_3-A_2)/t^5\to 2e_1$ by the earlier axial and transverse area formulas. Thus for any joint sequence $L\downarrow0$, $m=t^2\downarrow0$ with $L/\sqrt m\to0$, these exactly matched actual routes satisfy
+$$
+ \frac{\Psi}{L^2m^{5/2}}\longrightarrow 2|\mathcal R_pe_1|.
+$$
+This supplies a sharp-exponent family on the actual curved regular body. In particular the degenerating area obstruction describes physical geodesic paths with exactly matched lengths and endpoints, in addition to their Euclidean limits.
+
 ## The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
 
 `ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
