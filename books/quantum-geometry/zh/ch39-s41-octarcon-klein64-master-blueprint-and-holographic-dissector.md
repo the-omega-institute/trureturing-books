@@ -211,9 +211,9 @@ $$
 U_i(t)=\frac{C\ln(t\ln64)-m_i(t)}{C\ln\ln t},\qquad i=0,1,2,\quad t\ge3.
 $$
 
-预先给定非减整数窗宽 $1\le w(T)\le T$，观察 $T$ 至 $T+w(T)$ 的所有三元组。对几乎每个根方向，当 $\sum_{T\ge3}w(T)^{-2}$ 收敛时，这些读数与集合 $\{u\in[0,1]^3:\min_i u_i\le8/9\}$ 的 Hausdorff 距离随 $T\to\infty$ 趋零。每个充分晚的窗口都能在给定误差内看到 $(1,1,8/9)$。模九不变量使至少一个地址至多含一个因子 $3$，给出 $8/9$ 的上界。当级数发散时，无穷多个窗口整个落在某一标号的末零串内。该地址的奇部恒定，对应坐标只变动 $o(1)$，按最大坐标距离计算的 Hausdorff 距离在这些窗中至少为 $1/2-o(1)$。
+预先给定非减整数窗宽 $1\le w(T)\le T$，观察 $T$ 至 $T+w(T)$ 的所有三元组。对几乎每个根方向，当 $\sum_{T\ge3}w(T)^{-2}$ 收敛时，这些读数与集合 $\{u\in[0,1]^3:\min_i u_i\le8/9\}$ 的 Hausdorff 距离随 $T\to\infty$ 趋零。每个充分晚的窗口都能在给定误差内看到 $(1,1,8/9)$。模九不变量使至少一个地址至多含一个因子 $3$，给出 $8/9$ 的上界。当级数发散时，可以预先指定一个标号，找到无穷多个窗口，使该标号的坐标在整个窗口内一致趋零。这些窗口落在末零串内，地址的奇部恒定，且可使它避开任意给定的有限批小奇素数。允许集合包含该坐标为 $1$、另两项为 $0$ 的点，故按最大坐标距离计算的 Hausdorff 距离的上极限恰为 $1$。
 
-取 $w(T)=\lceil T^\beta\rceil$，$0\le\beta\le1$，每个充分晚的窗口能以任意给定精度看到整个集合，当且仅当 $\beta>1/2$。在临界的对数尺度，取 $w(T)=\lceil\sqrt{T\ln T}(\ln\ln T)^a\rceil$（从充分大的 $T$ 开始），相应条件恰为 $a>1/2$。[幂窗证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427144994) · [一般窗宽的级数判据](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427186340)
+取 $w(T)=\lceil T^\beta\rceil$，$0\le\beta\le1$，每个充分晚的窗口能以任意给定精度看到整个集合，当且仅当 $\beta>1/2$。在临界的对数尺度，取 $w(T)=\lceil\sqrt{T\ln T}(\ln\ln T)^a\rceil$（从充分大的 $T$ 开始），相应条件恰为 $a>1/2$。[幂窗证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427144994) · [一般窗宽的级数判据](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427186340) · [遗漏预选目标](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427228284)
 
 蓝图的末门还给出一个无条件的算术筛。若写完这帧的整数 $m=64q+g>5040$ 具有非正 Robin 余量，则末门必须为 $21$，且入门偏移 $c=0$。确实，$g\ne0$ 时 $m$ 中因子 $2$ 的指数至多为 $5$；$g=0$ 而 $c\ne0$ 时，前缀最后一次选择的角是 $1$ 或 $2$，其后只可能选中央 $3$，所以 $q$ 中因子 $2$ 的指数至多为 $1$，$m$ 中至多为 $7$。Hertlein 对指数至多 $19$ 的整数已证明 Robin 严格不等式，剩余情形只有从 $c=0$ 写 $111_4$。同一文献界还要求非正端点末尾至少有十个四进零；第一次选角 $0$ 后偏移归零，故末三个完整蓝图帧必为 $21\mid21\mid21$。实际触发严格负停机仍需对端点的余量给出负上界。[Hertlein，定理 1](https://math.colgate.edu/~integers/s71/s71.pdf) · [末门筛的量词与证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410945139)
 
