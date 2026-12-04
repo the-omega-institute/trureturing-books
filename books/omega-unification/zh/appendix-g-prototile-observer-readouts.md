@@ -277,6 +277,20 @@ $$
 
 保留八个有向卦限，将 $H$ 表为置换 $P$。它在 $x>0$ 和 $x<0$ 的卦限上各作一个四循环。取实符号 $s_i=\pm1$，初始密度元为 $\rho_{ij}=s_i s_j/8$。取去相干强度 $0\le\eta\le1$，卦限基去相干后 $\rho_\eta=(1-\eta)\rho+\eta I/8$。所有符号态都有相同的[线性熵](#mirror-arc-qomega-arc-purity-clock) $1-\operatorname{Tr}\rho_\eta^2=(7/8)\eta(2-\eta)$。将两臂等幅同相制备并重新合束，加号输出端概率为 $(1+C)/2$，其中 $C=\operatorname{Re}\operatorname{Tr}(\rho_\eta P)=(1-\eta)\sum_i s_i s_{Hi}/8$。这项读数取用 $56$ 个有序非对角元中的八个。一个四循环的相邻符号乘积和只能为 $4,0,-4$，各有 $2,12,2$ 种选法。合并两个循环并除去整体符号后，$0\le\eta<1$ 时 $C/(1-\eta)$ 的五档 $-1,-1/2,0,1/2,1$ 各有 $2,24,76,24,2$ 个不同的密度态。$\eta=0$ 时，同样的端点和纯度容许加号端从全暗到全亮。$\eta=1$ 时，五档都回到 $1/2$。这里的五档来自所选置换表示和干涉测量。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401288557)
 
+<a id="mirror-arc-qomega-pulse-observer-axis-conic"></a>
+
+**两条正交路线接受相同总曝光时，观察者把第二次脉冲的轴固定在哪里？** `MODEL` 在[根八分球标架实验](#mirror-arc-qomega-octant-sign-fringe)中，底空间两条弧预先给定，脉冲只作用在沿路携带的辅助自旋上。直达旋子取 $D=(1-j)/\sqrt2$，绕行依次取 $A=(1+k)/\sqrt2,\ B=(1+i)/\sqrt2$，故 $H=D^{-1}BA=(1+i)/\sqrt2$。取单位虚轴 $n=xi+yj+zk$、脉冲 $P=\cos(\phi/2)+n\sin(\phi/2)$。直达臂在出发前接受两次脉冲，成为 $DP^2$。绕行臂在每段出发前接受一次。
+
+`ARGUED` 若第二轴随标架转动，它为 $APA^{-1}$，总输运为 $BAP^2$，相对旋子为 $P^{-2}HP^2$，实部恒为 $1/\sqrt2$。若第二轴固定于实验室，绕行成为 $BPAP$。利用 $A^{-1}nA=yi-xj+zk$，此时完全混合自旋的实干涉系数为
+
+$$
+C=\frac{1+K+(1-K)\cos\phi+(x-y)\sin\phi}{2\sqrt2},\qquad K=z^2-z(x+y).
+$$
+
+`MODEL` 若取 $\phi=\pm\gamma\log p$ 并等权合并共轭零点，正弦项消失。
+
+`ARGUED` 只要目录的平均余弦不等于一，实验室与随动协议读数相同的观察轴恰落在射影圆锥曲线 $X^2+Y^2+Z(X+Y)=0$ 上，其中 $[X:Y:Z]$ 是轴的齐次坐标。若分辨相位正负，并要求对所有角度的实干涉系数均相同，还须 $x=y$，仅余 $[0:0:1]$ 和 $[1:1:-1]$。若要求相对旋子本身相同，则 $A^{-1}PA=P$；对 $\sin(\phi/2)\ne0$ 的脉冲只余 $[0:0:1]$。这里把算术相位指定给自旋脉冲是一项耦合选择。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402220172)
+
 <a id="mirror-arc-qomega-grid-positive-phase-copy"></a>
 
 **把[两轴整数记录](#mirror-arc-qomega-streaming-frame-writes)写进相位，哪些历史能被无误地认出？** 对 $0\le X,Y<M$，另行制备三能级纯态 $(|0\rangle+q^X|1\rangle+q^Y|2\rangle)/\sqrt3$。观察者知道单位相位 $q$，并取得同一未知地址的 $n$ 份独立制备。允许回答“无法判定”，要求每个地址都有严格正的正确报告概率，且绝无错报。若 $1,q,\dots,q^{M-1}$ 互异，$n$ 份态的占据数行正比于 $(q^X)^a(q^Y)^b$，其中 $a+b\le n$。用多项式 $\prod_{j=0}^{M-1}(Z-q^j)$ 分别对两个变量降幂，总次数不会增加。剩余矩形中的单项式由两个范德蒙德矩阵的张量积保证线性无关。因此秩恰为满足 $0\le a,b<M$、$a+b\le n$ 的整数对数，全体地址可无误辨认的门槛为 $n=2M-2$。
@@ -327,6 +341,16 @@ $$
 
 `ARGUED` 两半转之和是 $J+F_x$，其中 $F_x$ 只翻转第一坐标。由于 $DJD=J$、$DF_xD=-F_x$，四种设置的平均为 $J/2$，比特均值增至 $\epsilon r/2$。这也达到最优：均匀扇区混态 $(I+\epsilon J)/8$ 去相干后成为 $(I+\epsilon rJ)/8$，任何保持奇偶性的对角掩码都保持它。只有六个棱轴半转依赖其奇偶性，均给出偏置 $r/2$。若可直接作奇偶投影，偏置为 $r$。在三种协议中，累计独立比特后按多数决策，平局时等概率选取。由二项分布的精确尾和，使最坏误判率不超过 $5\%$ 的最小制备数依次为：$\eta=0$ 时 $23,9,1$；$\eta=1/2$ 时 $97,43,9$；$\eta=3/4$ 时 $389,173,43$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401464012)
 
+<a id="mirror-arc-qomega-pure-octant-decision-tree"></a>
+
+**若观察者每次拿到同一纯态，能保证无误地判断其对径奇偶性吗？** `MODEL` 在[单比特奇偶测量](#mirror-arc-qomega-parity-fixed-shot-minimax)中把输入限定为同一个实等幅符号态，先取 $\eta=0$。
+
+`ARGUED` 八个卦限满足 $s_{-v}=\epsilon s_v$，除去整体符号后，每种奇偶性恰有八个候选态。每个设置的干涉系数都在 $\{-1,0,1\}$ 内。系数为零时两个端口都可能出现。
+
+`CERT` 若仅允许保向旋转，预定设置保证无误所需的最少制备数为八，按前次读数选取下一设置时降为六。若额外允许输入掩码 $D(x,y,z)=xy$，两数分别为八和五。若可施加任一满足 $d(-v)=d(v)$ 的实符号掩码，则分别为六和三。
+
+`ARGUED` 固定方案中，两个相反奇偶候选态的全部读数序列互不相交，当且仅当某一设置对二者给出相反的确定端口。对 $8\times8$ 对候选态求最小覆盖便得到上述三个固定数。自适应方案在每个节点保存全部仍有可能的态，系数为零的态传给两个分支。对两个分支都能在余下深度内确定奇偶的设置取最小深度，即得三个自适应数。若 $0<\eta\le1$，每个等幅态去相干后都满秩，任意有限张量幂具有同一支撑，保证零误判的制备数随即失去有限上界。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401508326)
+
 ## 贝尔态的回返与连续观测
 
 <a id="mirror-arc-qomega-bell-return-field"></a>
@@ -362,6 +386,22 @@ $$
 `ARGUED` 仅在最后投影回初始贝尔态，成功率为 $\cos^2((\sum_f\Omega_f)/2)=1/2$。若每走完一面就作一次二元投影并要求每次都通过，成功率变为 $\prod_f\kappa_f\approx0.9883737138$，其中 $\kappa_f=\cos^2(\Omega_f/2)$。若同样逐面测量，但只保留最后一次的结果，则最终通过率为 $(1+\prod_f(2\kappa_f-1))/2\approx0.9884391838$。`NUM` 所列两个小数由两个有限乘积求得。
 
 `ARGUED` 原因是可达的两个正交贝尔态在每次未读测量后，以概率 $1-\kappa_f$ 交换占据。前一种事件要求全程通过，后一种还计入中途离开又返回的记录。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399682045)
+
+<a id="mirror-arc-qomega-leaf-holonomy-budget"></a>
+
+**根八分球的四分之一圈输运差，细分后还能读到多少？** `MODEL` 在[根胞两路实验](#mirror-arc-qomega-octant-sign-fringe)的实际边和剖分中，对每个叶胞 $f$ 比较一条短边直达和经另外两条短边绕行，二者端点相同。子胞沿自身短弧输运。所有叶胞取与根相同的定向。每次选路后沿同一条直达边作逆向参照输运，回到出发顶点。两种假说均沿相同连接路径作保向球面平行输运以衔接各出发标架，只测旋量。要求共边的两胞从公共边的同一顶点出发并各自返回。
+
+`ARGUED` 单位球面平行输运的相对转角等于叶胞立体角 $A_f$。取连续的自旋提升，所有相对旋子共轴。两个等先验假说分别在所有叶胞上都取直达或都取绕行，每叶只访问一次。若每组 $B$ 内相干，组间制备独立探针，组角为 $s_B=\sum_{f\in B} A_f$。赤道自旋态使两候选输出的重叠达到最小值 $\cos(s_B/2)$。允许最后联合测量，最优判对率为
+$$P=\frac{1+\sqrt{1-\prod_B\cos^2(s_B/2)}}2.$$
+单个探针相干走遍全体时 $\sum_f A_f=\pi/2$，故各深度均有 $P=(1+1/\sqrt2)/2$。
+
+`NUM` 在第三级每胞各制备一份，$P$ 降至约 $0.553913$。若四个生产子胞共用一个探针，$P$ 约为 $0.601030$，等于对第二级父胞逐个读出的结果。
+
+`ARGUED` 若每个探针最多串联两胞且容许任意转移，把面积最大的两胞配对，再依次配下去，得到 $P\approx0.576013$。这是因为这些组和按降序排列后，其每个前缀和都最大，而 $\log\cos(s/2)$ 为凹函数。若要求配对共边，可用 $(36,28)$ 两类三角形构成的二分图。每配一对 $f,g$，重叠对数减少 $-\log(1-\tan(A_f/2)\tan(A_g/2))$。
+
+`CERT` 区间计算配合整数最大权匹配的原始与对偶界，得到最优 $P\approx0.573135$，其中 $28$ 对共边，余下八胞各自读出。
+
+`MODEL` 此处自由转移和共边转移是两种给定的探针访问条件。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7402490541)
 
 <a id="mirror-arc-qomega-blind-cut-inverse"></a>
 
@@ -417,6 +457,38 @@ $$
 `ARGUED` 用[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)和[附录 C.1](appendix-c.md) 在 $p$ 的 Landau 公式，第一种余弦均值渐近于 $-(\log p)/(\sqrt p\log T)$。对每个固定的 $p^k$ 用同一公式即得圆周均匀分布，第二种绝对均值趋于 $2/\pi$。对 $b>0$ 与固定误判上限 $0<\alpha<1/2$，因此第一种多数表决所需制备数渐近于 $[\Phi^{-1}(1-\alpha)]^2 p(\log T)^2/[b^2(\log p)^2]$，其中 $\Phi$ 为标准正态分布函数；第二种所需制备数有界。
 
 `CERT` 在前十万个正零点上，每个表值取半径 $3\cdot10^{-9}$ 的区间，设 $\eta=0,\ p=2$。用精确二项尾和的区间包络判定 $5\%$ 门槛，保向旋转在隐藏、保留符号时分别需 $7135,63$ 份，允许掩码时分别需 $3171,27$ 份。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401544880)
+
+<a id="mirror-arc-qomega-paired-zero-reference"></a>
+
+**观察者能用同一个零点给两条路径作内部参照吗？** `MODEL` 在[带素数相位的端口](#mirror-arc-qomega-prime-path-phase-bit)旁再制备一条可见度为一的参照路径。每对内，信号和参照都经历 $\phi=\gamma\log p$，给定 $\phi$ 后两个端口独立采样。
+
+`ARGUED` 余弦端口的符号乘积期望为 $\epsilon b\,\mathbb E\cos^2\phi$。若两个端口各自独立抽取零点，期望则为 $\epsilon b(\mathbb E\cos\phi)^2$。用 $\cos^2\phi=(1+\cos2\phi)/2$ 和[附录 C.1](appendix-c.md) 在 $p^2$ 的 Landau 公式，共用零点时的乘数为 $1/2-(\log p)/(2p\log T)+o(1/\log T)$。
+
+`NUM` 在前十万个正零点上取 $p=2$，两个乘数分别约为 $0.479348$ 和 $0.003413$。
+
+`MODEL` 还可以每对独立等概率同测两路的余弦或同测两路的正弦。
+
+`ARGUED` 即使两路相位分别为 $\phi_s,\phi_r$，平均乘积仍严格等于 $\epsilon b\cos(\phi_s-\phi_r)/2$。共同相位完全抵消。若将两条路径量子位保留到联合测量，分辨单激发态 $(|01\rangle\pm|10\rangle)/\sqrt2$，把其余输出记为无判定，则共同相位下三种概率恰为 $(1+\epsilon b)/4,(1-\epsilon b)/4,1/2$。保留无判定标记后，只在有效对中多数表决。若每对共享相位独立且均匀，两个平均密度矩阵在这个测量基中同时对角化，所得误判率也是任意联合测量可以达到的最小值。
+
+`CERT` 设 $\eta=0$，要求误判率至多 $5\%$。保向旋转信号（$b=1/3$）用正交端口乘积需 $97$ 对，保留无判定标记需 $47$ 对；允许输入掩码（$b=1/2$）时分别需 $43,20$ 对。每对消耗一份信号和一份参照。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401614408)
+
+<a id="mirror-arc-qomega-charge-ladder"></a>
+
+**六十四槽都可寻址时，相位参照能跨过哪些缺口？** `MODEL` 在[共相位实验](#mirror-arc-qomega-paired-zero-reference)中，让信号只接受一单位相位，参照可用整数电荷集合 $S$。同一未知均匀相位 $\phi$ 在电荷 $j$ 上作用为 $e^{ij\phi}$。为每个扇区选一单位方向，其振幅模长为 $a_j$，$\sum a_j^2=1$。
+
+`ARGUED` 按总电荷分块，两候选信号的密度差仅在同块的 $|0,j\rangle$ 与 $|1,j-1\rangle$ 之间有大小为 $b a_ja_{j-1}$ 的非对角元。最优等先验成功率为 $(1+b\sum_j a_ja_{j-1})/2$。若 $S$ 中最长连续段有 $\ell$ 个电荷，该和的最大值为 $\cos(\pi/(\ell+1))$，因为它是连续链邻接矩阵的一半的瑞利商。链上最大特征向量按正弦取值。
+
+将六个二元位置指定为相位参照，若每位各有单位曝光，电荷为 $0,\ldots,6$，可见度因子最高为 $\cos(\pi/8)$。若位权为 $1,2,4,8,16,32$，可得 $\cos(\pi/65)$，总曝光为 $63$。将这些位权全数加倍，仍有六十四种不同电荷，却无相差一的电荷，故单位信号的可见度为零。若有 $k\ge1$ 个单位位置且在计算基中要求纯态有理射影振幅，最优值恰在 $k=1,2,4$ 可达。最优扇区模长满足 $a_1^2/a_0^2=2+2\cos(2\pi/(k+2))$。对有理振幅，此比值既有理又是代数整数，故须为整数。这给出上述三个 $k$；相应的扇区模方可取 $[1,1]$、$[1,2,1]$、$[1,3,4,3,1]$。最后一例在一位和三位扇区各放三个单位分量，在两位扇区放一个大小为二的分量。六位时整数振幅可逼近上确界。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401689017)
+
+<a id="mirror-arc-qomega-six-prime-frame-harmonics"></a>
+
+**若六个卦位直接接到六个素数寄存器，哪种路径相位能够保留？** `MODEL` 取 $P=\{2,3,5,7,11,13\}$，为六位地址 $a$ 指定无平方因子乘积 $m_a=\prod_j p_j^{a_j}$，在零点纵坐标 $\gamma$ 处作用为 $m_a^{i\gamma}$。信号的相位为 $s^{i\gamma}$，其中 $s>0$ 有理。从满足 $0<|\gamma|\le T$ 的全部非平凡零点纵坐标中按重数等概率抽取一个带符号纵坐标。信号与参照共用这次抽取，记 $C_T(x)=\mathbb E_T\cos(\gamma\log x)$。
+
+`ARGUED` 参照振幅为 $u_a$ 时，两个奇偶候选的密度差具有非对角块 $bK$ 及其伴随，其中 $K_{ab}=u_a\overline{u_b}C_T(m_a/(s m_b))$。故单次最佳成功率为 $(1+b\|K\|_1)/2$，$\|\cdot\|_1$ 为奇异值之和。由[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 和[附录 C.1](appendix-c.md) 的固定频率公式，极限只保留 $m_a=s m_b$ 的边。一个帧内素数有 $32$ 条互不相交的边，两个不同帧内素数之比有 $16$ 条。等幅占据一条边即得最优可见度因子 $1/2$。素数平方及帧外素数均无精确配对。作为对照，若把同六个素数用作[同一相位的整数位权](#mirror-arc-qomega-charge-ladder)，最长连续段为 $7,\ldots,34$，单位信号的最优因子是 $\cos(\pi/29)$。
+
+缺口仍有有限高度读数。对帧外素数 $\ell$，只有 $a=b$ 时频率或其倒数可为素数幂，故任何单位参照都有 $\|K\|_1\sim(\log\ell)/(\sqrt\ell\log T)$。若 $s=p^h$，其中 $p\in P,\ h\ge2$，首项按其余五位分块。除去公因子 $-(\log p)/(p^{h/2}\log T)$，每个有振幅的二阶块秩为一。写 $x=|u_0|^2,y=|u_1|^2$，其奇异值为 $\sqrt{(x+py)(x+y/p)}$，在 $x+y$ 固定时于 $x=y$ 最大。故相对于只占一个地址，首项最多放大 $(p+1)/(2\sqrt p)$ 倍，占据一对等幅地址就达到。
+
+`NUM` 在前十万个正零点及其共轭上，以该参照读取 $13^2$，可见度因子约为 $0.045714$，单槽参照约为 $0.023455$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7401718717)
 
 <a id="mirror-arc-qomega-matched-filter-prime-bias"></a>
 

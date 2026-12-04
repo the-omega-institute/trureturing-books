@@ -39,7 +39,7 @@ $$
 E_L=\frac{\sqrt{2L}}v\left[\frac{s}{2}+\frac{s^2}{12}L+O(L^2)\right].
 $$
 
-Substituting $x=tL$ and expanding $\arccos(e^{-x})$ gives the leading objective $(\sqrt t-t)/(1+t)$, whose maximum at $t=s^2$ stays nondegenerate. The first correction there is $s^2/12$. Since $\varepsilon_L\sim s\sqrt{2L}/v$, the ratio $E_L/\varepsilon_L$ tends to one half. [Attaining slope and asymptotic coefficients](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291074910)
+Substituting $x=tL$ and expanding $\arccos(e^{-x})$ gives the leading objective $(\sqrt t-t)/(1+t)$, whose maximum at $t=s^2$ stays nondegenerate. The first correction there is $s^2/12$. Since $\varepsilon_L\sim s\sqrt{2L}/v$, the ratio $E_L/\varepsilon_L$ tends to one half. [Attaining slope and asymptotic coefficients](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291074910) <a id="ou-waist-signed-batch-calibration-details"></a>In the [calibration against a labeled reference batch](appendix-g-waist-spin-calibration.md#ou-waist-signed-batch-calibration), a shared reference height also yields the threshold for clock wraparound.
 
 ## Gain and exposure laws of a circle shutter
 
@@ -53,7 +53,7 @@ Every full-travel shutter requires a gain bound of at least $2$. A bound of $2$ 
 Cut the phase circle at a zero reading and a unit reading. Each of the two arcs covers the full interval. On each arc, $L$ times the length of the preimage of $E$ is at least $|E|$. Taking $E=[0,1]$ gives $L\ge2$. At gain $2$ each arc must cover half the circle at constant slope. For the converse, the measure lower bound gives the generalized quantile of $\mu$ a Lipschitz bound of $L/2$. Apply the quantile to the uniform output of a triangular shutter to obtain $\mu$. An atom gives a flat segment of the quantile. The full proof is checked by the Lean kernel.
 :::
 
-For example, at $L>2$ a shutter may produce a uniform value with weight $2/L$ and spend the remaining weight at zero. The phases and empirical output law of a finite catalogue still depend on its calibration.
+For example, at $L>2$ a shutter may produce a uniform value with weight $2/L$ and spend the remaining weight at zero. The phases and empirical output law of a finite catalogue still depend on its calibration. [Uneven illumination](appendix-g-fixed-clock-shutters.md#ou-weighted-critical-shutter) derives the folded output density from the incident phase density and gives an optimal mounting for two harmonics.
 
 ## Reference readings with an unknown noise law {#ou-orthogonal-unknown-noise-reference}
 

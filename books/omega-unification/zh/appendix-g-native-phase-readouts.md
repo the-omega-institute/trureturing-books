@@ -1,5 +1,7 @@
 # G.8.4 原生门间相位与有限目录读数
 
+<a id="ou-shared-clock-six-records"></a><a id="ou-two-detuned-registers"></a><a id="ou-five-probe-clock-origin"></a> 共用谱钟时，六笔联合记录、两个失谐寄存器和五个探针分别约束钟的尺度与原点。 [共用钟的记录与原点](appendix-g-fixed-clock-shutters.md#ou-shared-clock-six-records)
+
 ## 两道门之间的相位误差会留下什么读数？ {#ou-fiber-intergate-phase-drift-details}
 
 用六爻门 $1\to1001$ 从未知初相 $q_he^{i\alpha}$ 制备。若两门之间多出相位 $q\mapsto qe^{i\beta}$，且 $|\beta|\le\eta$，则有效输入轴在以 $i$ 为中心、半径 $\delta=\min\{2\eta,\pi\}$ 的闭球冠上取遍。第一道门的右因子把中途转轴搬回 $i$ 的横轴，转角 $2\beta$ 给出极角，未知初相补齐方位。令 $s=\lambda/2$、$\Theta(h)=2\arctan(s/h)$。在临界线校准下，名义终点标量是 $W_k=\cos\Theta$。闭球冠在实验室轴上的投影区间为
@@ -26,6 +28,10 @@ $$
 对六爻门词，令 $R^{(m)}=R_m\cdots R_1$。在第 $m$ 道门后插入的右相位搬回制备坐标，其轴为 $\overline{R^{(m)}}iR^{(m)}$。若每个重置边界的轴都平行于 $i$，重置相位可合并到初相。若某处横轴允许任意重置，则根据 $i$ 轴、该横轴、$i$ 轴的三因子分解，任意两个高度都可产生同一个完整终点旋子。要容纳 $r$ 个任意重置边界并使终点输入轴返回 $\pm i$，每个非空区段至少需要两门。互逆右因子配对给出 $2(r+1)$ 道门，其中最后一对可用 $1\to1001$ 保留 $W_k$ 读数。 [边界条件与最短门数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293764411)
 
 若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
+
+<a id="ou-right-corner-quartic-echo"></a>直角回声也能由实际零点驱动。 [直角回声的四次读数](appendix-g-native-clock-angles.md#ou-right-corner-quartic-echo)
+
+<a id="ou-oriented-three-station-reading"></a> 擦去端口次序会抹平两条腰面路线的双站读数。保留三站的次序后，三重投影迹的虚部可以区分路线。[第一正零点的三站有向读数](appendix-g-native-relative-rotation.md#ou-oriented-three-station-reading)
 
 ## 分界种子上的同纤维复测 {#ou-divider-hopf-fiber-repeat-timing}
 
@@ -216,6 +222,14 @@ $$
 
 三个相位差来自跨接触选择同一探针或交换探针。若探针夹角也可校准，取 $\delta$ 为 $2\alpha$ 模 $\pi/2$ 在 $[\pi/4,3\pi/4)$ 内的代表，便达到系数一，并有 $\sin\delta\ge1/\sqrt2$。若两旋转的相对转角为 $\theta$，两组报告的盒距 $D$ 满足 $6D^2\ge4\sin^2(\theta/2)(1-|\cos\delta|)$，所以该探针选择同时给出统一的旋转恢复误差界。 [非正交探针和条件数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297876739)
 
+<a id="ou-waist-separate-frame-four-gates"></a>
+
+**分别拟合标架时的相位反馈（算例）。** 从单位球面北极 $\mathbf e_3$ 沿四分之一大圆到 $\mathbf e_1$。第一路在此停止，第二路再绕 $\mathbf e_3$ 走四分之一圈至 $\mathbf e_2$。允许每种解释各选一副固定的有向探测标架 $(a,b,n)$。每次查询都从重新制备的端点出发。令 $C$ 将 $(\mathbf e_1,\mathbf e_2,\mathbf e_3)$ 依次送到 $(\mathbf e_3,\mathbf e_1,\mathbf e_2)$，令 $D$ 固定 $\mathbf e_1$ 并反转其余两轴。控制限于 $I,C,D,CD$，其中 $CD$ 先施行 $D$。对应的两路端点依次为 $(\mathbf e_1,\mathbf e_3,\mathbf e_1,\mathbf e_3)$ 与 $(\mathbf e_2,\mathbf e_1,-\mathbf e_2,-\mathbf e_1)$。
+
+以 [@thm-ou-ch03-imported-rh] 提供临界线输入。取 $H=2^{100}$，在 $(H/2,3H]$ 内按重数给正零点纵坐标加权，权重为 $\lvert t/H-2\rvert\le 3/16384$ 的指标函数与正比于 $\operatorname{sinc}^{12}(t/(12\sqrt H))$ 的单位质量核的卷积。在受控端点 $v$，独立于纵坐标抽取参数为 $z=a\cdot v+i b\cdot v$ 的圆周泊松相位，再从 $0,2\pi/3,4\pi/3$ 中均匀抽取一个偏移并加到相位上，且不记录这个偏移。四个中心费耶尔门共用掩蔽后的相位和同一纵坐标，阶数为 $(2,3,2,3)$，宽度为 $(\pi/3,\pi/3,\pi,\pi/3)$。载波相位为 $(3\theta_6,2\theta_6,3\theta_5,2\theta_5)$，其中 $\theta_6=(\log 2+1/1024)\gamma/6$，$\theta_5=(\log 2)\gamma/5$。前两门另加所选偏移 $x$，后两门另加 $y$。读数取门值乘积的平均。若用点击实现，同一次查询的四门点击须在给定共用纵坐标和掩蔽相位时独立。
+
+保留的模态给出读数 $1/432+2\operatorname{Re}(Bz^3e^{i(x+2y)})+E$，其中 $\lvert B\rvert<2.219503826\times10^{-7}$，$\lvert E\rvert<3.322\times10^{-17}$。第一副标架的横轴取 $(\mathbf e_1-\mathbf e_3)/\sqrt2$ 和 $\mathbf e_2$，第二副取 $-\mathbf e_3$ 和 $(\mathbf e_2-\mathbf e_1)/\sqrt2$。法向取相应的有向叉积。四种控制下，第一路的 $z$ 为实数，第二路的 $z$ 为纯虚数，模均为 $1/\sqrt2$。两个立方项复系数之差的模为 $\lvert B\rvert/2$，所以在任意设置下，两路精确实读数的中点离各自读数均不超过 $\lvert B\rvert/2+3.322\times10^{-17}<1.10975192\times10^{-7}$。在这个对所有查询同时适用的逐项误差额度内，每次都报告该中点，两种解释便有同一份反馈记录。在单位球面上，两路弧长为 $\pi/2$ 与 $\pi$，以相同正速率行进时，独立计时仍可将它们区分。[四门推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296196149)
+
 ## 怎样核定有限次自适应曝光的闭误差阈值？ {#ou-fiber-finite-adaptive-threshold}
 
 固定两个候选高度和制备尺度，用四种经符号校正的原生单门设置分别读出矩阵 $uW(h)^{\mathsf T}$ 的各项。这里 $u$ 是单位相位向量，$W(h)$ 使用[四项读数的临界线坐标](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)。每个候选至多有 $r$ 个隐藏重置，区段内保持单位右相位。对实际零点，[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出临界线坐标。有限曝光上限记为 $n$，逐项闭误差半径记为 $\epsilon$。
@@ -243,21 +257,11 @@ $$
 
 达到 $\epsilon=L/8$ 时，首组报告 $(0,5L/8,5L/8)$ 同时容许四个门。末地址为 $2$ 的两个门可保留地址序列 $022$ 并取 $A=L$，末地址为 $1$ 的两个门可保留 $011$ 并取 $A=2L$。无论第二组如何选择右续接，四个候选中至少两个会落到同一个末地址。保留 $M$ 和末尾两项，取相同的 $A=L$，就能让这两个门再次同读。对每个固定门，两条路线的折叠报告始终相同。 [精确误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7378103259)
 
-## 从三组右卦均值恢复有向相位 {#ou-fiber-three-right-bit-means}
+<a id="ou-eight-marked-spectral-weights-calculation"></a><a id="ou-coherent-eight-spectral-scores-calculation"></a>
 
-在[擦去标签的方形分布](appendix-a-hopf-fiber-clocks.md#ou-fiber-hidden-native-phase)中，保留哪几个标签便能用一个标量读头辨别转向？**MODEL / ARGUED。** 由经典 RH [@thm-ou-ch03-imported-rh] 取临界线零点，在 $(T,2T]$ 内按解析重数等权抽取正纵坐标 $\gamma$，把 $\cos(\gamma\log p)$ 的符号依 $p=2,3,5\mid 7,11,13$ 写入左右卦，零值记正。以下用六位的乘积 Haar 极限。直达弧从 $i$ 到 $k$，经 $\pm j$ 的折行弧在同一末端分别多出正、负四分之一转。写末端旋子为 $q_\phi=(1-j)e^{i\phi/2}/\sqrt2$，两路共用有向标架和一个未知的参考相位。每次用新抽取的左卦 $a=(x,y,z)$、右卦 $b=(u,v,w)$ 施加 $L_a q_\phi\bar R_b$，其中 $L_a=(1+xi+yj+zk)/2$，$R_b$ 同式。沿素数 $5$ 的左位选定的 $zj$ 读取 $H_i$ 的有号分量。两路和各组共用未知偏置 $o$ 和正增益 $g$。[六素数门词律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+八个阈值处的带标记碰撞得分可以分开两段谱权重。[谱权重区间与相干得分读出](appendix-d-agreement-counts-and-height-reuse.md#ou-eight-marked-spectral-weights-calculation)
 
-拉回的轴 $V=\bar R_b iR_b$ 的 $j,k$ 分量分别为 $(uv-w)/2$ 和 $(uw+v)/2$。相位转动后，$k$ 分量变为 $V_k\cos\phi+V_j\sin\phi$。接着 $(1-j)/\sqrt2$ 的共轭作用将 $k$ 送到 $-i$，保持 $j$。在 $L_a$ 的共轭作用下，$i,j$ 的 $j$ 分量分别是 $(xy+z)/2$ 和零。因此几何分数为 $-(1+xyz)(V_k\cos\phi+V_j\sin\phi)/2$。置 $U=g(\cos\phi,\sin\phi)$，平均左卦和 $u$ 后，给定素数 $11,13$ 的两位 $(v,w)$，读数均值为 $o+(-vU_x+wU_y)/4$。
-
-把 $v=-1$、$(v,w)=(1,1)$、$(v,w)=(1,-1)$ 分为三组，质量依次为 $1/2,1/4,1/4$。三组均值 $Y_1,Y_2,Y_3$ 依次为 $o+U_x/4$、$o-U_x/4+U_y/4$、$o-U_x/4-U_y/4$，所以
-
-$$
-U_x=2Y_1-Y_2-Y_3,\qquad U_y=2(Y_2-Y_3).
-$$
-
-取从直达向量到折行向量的有向夹角，共同参考相位随之消去。以 $o=1/2$、$g=1/8$、直达相位为零为例，直达、正折行、负折行的均值分别为 $(17,15,15)/32$、$(16,17,15)/32$、$(16,15,17)/32$。合并后两组，正负折行所得两组均值同为 $(1/2,1/2)$。任意穷尽右卦的两组划分，其两个系数向量的加权和均为零，因而同在一条过原点的直线上。将两路的 $U$ 同时关于这条线反射，均值、偏置与增益保持，四分之一转的方向颠倒。
-
-这里的 $Y_j$ 是极限总体均值。有限高度的地址权重和有限抽样的均值误差须另行计入。固定门字的主动向量查询采用逐次欧氏误差，属于另一种仪器。[精确分组推导与四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295446229)
+<a id="ou-fiber-three-right-bit-means"></a>[从三组右卦均值恢复有向相位](appendix-g-native-clock-angles.md#ou-fiber-three-right-bit-means)
 
 ## 用一次符号比较读出共同素数相位 {#ou-shared-phase-cycle-agreement}
 
@@ -575,19 +579,15 @@ $$
 
 这些零点由第三章的冻结 RH 定理定位于临界线 [@thm-ou-ch03-imported-rh]。
 
-## 只测两端会错过哪一段素数相位？ {#ou-four-multiple-endpoint-only}
+## 怎样用三值反馈判别反射谱相位？ {#ou-reflected-three-report-phase}
 
-`MODEL` 固定一个素数 $p$，从黎曼 $\zeta$ 函数的非平凡零点高度 $0<\gamma\le T$ 中按重数均匀取样，读出相位 $x=\{\gamma\log p/(2\pi)\}$。当 $|mx-j|>t$ 对 $m=1,2,3,4$ 和所有整数 $j$ 都成立时，相位才通过。仪器把同一个起始相位向前平移预设的 $d$ 圈。比较两端都通过与闭线段上每一点都通过。若 $x+d>1$，两种实验都判未通过，分母始终为按重数计的 $N(T)$。[上游 `clearance_volume` 的连续扫描及零位移长度](https://github.com/the-omega-institute/trureturing/blob/7e4de48a511d408669e5e0ffe7256794091e932f/D5/S3/Observer/Conditioning/FourMultiplePhaseClearance.lean#L196-L203)
+在[反射谱制备与时钟模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)中，三份系统的第 $j$ 份有振幅 $(1/2,z_j/\sqrt2,e^{i\sigma\phi_\sigma}z_j^2/2)$，其中 $\sigma=\pm1$ 标记路线，$\phi_\sigma$ 取该路线两处截断给出的相位组合，$z_j=e^{i(\beta+j\delta)}$。外侧先后报告，中间最后决定路线。
 
-`ARGUED` 当 $0<t<1/7$ 且 $0\le d\le t/2+\min(t/6,(1-7t)/12)$，两端通过而整段未通过的起点总长度为 $2\max(0,d-t/2)$。把 $j/m$ 化为既约分数 $a/q$ 后，同心禁区中最宽的一条半宽为 $t/q$。四阶 Farey 邻点 $a/q,b/r$ 之间便留下长度 $(1-(q+r)t)/(qr)$ 的开放窗口。六个窗口的最短长度是 $(1-7t)/12$。内部禁区中，只有 $1/4$ 和 $3/4$ 附近的两条宽为 $t/2$，其余宽至少 $2t/3$，所以 $d\le2t/3$ 时跨不过它们。跨过闭禁区 $[u,v]$ 要有 $v-d<x<u$。相邻窗口各长至少 $d-t/2$，所以在所给步长范围内，这两条窄带各贡献 $\max(0,d-t/2)$，对应起点互不相交。于是步长不超过 $t/2$ 时两种判定一致，刚超过便会在正测度的起点上分歧。[原始区间推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7377421891) · [有理参数复算](#ou-four-multiple-endpoint-only-exact)
+写 $v_r(z)=(1,z,rz^2)^{\mathsf T}$，$J=\lvert2\rangle\langle0\rvert$。第一处以 $v_1(u)v_1(u)^*/6$ 为六个测量效应，其中 $u^6=1$，并报告 $u$。收到 $u$ 后，第二处以 $v_{-1}(w)v_{-1}(w)^*/3$ 为三个效应，其中 $w^3=u^2$，并报告 $w$ 在该分支内的序号。举例说，$u=1$ 时取通常的三个三次单位根，$u=e^{i\pi/3}$ 时将它们同转 $2\pi/9$。中间实验室测二值得分 $i(uwJ-\overline{uw}J^*)$，以正得分判为 $\sigma=+1$。该得分在模式 $1$ 上为零，对应等概率的两种输出。
 
-`ARGUED` 固定 $p,t,d$。由冻结定理 [@thm-ou-ch03-imported-rh]，非平凡零点写成 $\rho=1/2+i\gamma$。对每个固定整数 $k>0$，在尖截断的 Landau 公式中取底数 $p^k$，再除以 $p^{k/2}$，得到 $\sum_{0<\gamma\le T}e^{ik\gamma\log p}=O_{p,k}(T)$。负频取共轭。按重数计的 $N(T)\sim T\log T/(2\pi)$ 使每个非零频率的平均趋零。Weyl 判据将这些边界有限的通过集及漏检集的长度转为以所有 $N(T)$ 为分母的极限频率。[附录 C.1 的尖截断公式](appendix-c.md#尖截断的陆道和) · [固定频率推导](https://github.com/the-omega-institute/trureturing/issues/38714#issuecomment-7361978540)
+以 $w$ 加权求和时，第二处的效应在矩阵元 $(2,0)$ 留下 $-u^2$。得分还带一个 $u$，第一处效应的三次加权和为零，恰好消去这一项。留下的期望得分为 $\sigma\sin\phi_\sigma/8$。该谱制备的显式公式在这组磨光窗中只采到素数 $2$，结合截断尾界给出 $\sin\phi_\sigma>0.99999$，所以两路的判对概率都超过 $0.562499$。在两路共用一对使 $\sin\phi$ 最小的截断、等概率选路线且对仿射钟角均匀平均时，联合最优判对率为 $1/2+\min\sin\phi/16$。这给出允许两路独立选截断时的最坏情形上界，局域得分对每一路都达到这个保证。第二处限为三个报告时，第一处要达到该值至少需要六个。 [局域效应、相位围界与报告数下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296782089)
 
-### 指定步长的有理复算 {#ou-four-multiple-endpoint-only-exact}
-
-`CERT` 取 $t=1/40$、$d=1/64$ 圈。六个开放窗口的长度按对称性成对，分别是 $7/32$、$11/160$、$7/48$。每个窗口都长于 $d$，整段通过的长度为 $2(7/32+11/160+7/48)-6/64=371/480$。两条窄带各增加 $1/64-1/80=1/320$ 的端点通过起点，所以两端均通过的长度是 $371/480+1/160=187/240$。三个数都以一整圈为分母，适用于这组容差和步长。
-
-`ARGUED` 用同一组参数和任一固定素数 $p$，由上面的 Landau 与 Weyl 推导，按重数计的正零点上，两端和整段通过比例分别趋于 $187/240$ 和 $371/480$，漏检比例趋于 $1/160$。
+<a id="ou-four-multiple-endpoint-only"></a><a id="ou-four-multiple-endpoint-only-exact"></a> 对一个素数相位同时检查前四个倍角时，两个端点均通过，区段内部仍可能越界。[端点与整段的判据和精确步长](appendix-a-prime-weights-at-critical-bandwidth.md#ou-four-multiple-endpoint-only)
 
 ## 有限零点高度下的两次对称相位测量 {#ou-native-two-symmetric-finite-phase-tests-detail}
 
@@ -685,7 +685,7 @@ $$
 
 只要 $0<p<1$，这两项记录率就能在模型中确定 $r$。同一纵坐标在两半程产生的相位严格抵消，独立重抽则给特征函数的模平方。这个检验要求两臂共享半程参考，并假定仪器没有额外相位漂移。
 
-`CERT` 取 $H=25,\ m=1805$，则 $t=1805\log(1+16/673^2)$。由临界线定理 [@thm-ou-ch03-imported-rh]，采用宽度 $1/2$ 的中心泊松制备时，$|F(t)|<0.0015$。对前 $100000$ 个表列正纵坐标 $g$ 使用半宽 $0.000000003$ 和配对质量下界 $w_g=[0.023096(1/4+(g+0.000000003)^2)]^{-1}$。将区间余弦的加权和取绝对值，再加全部未分配质量 $1-\sum_gw_g$，即得上述界。在每个中点都重抽时，$10$ 个独立记录全部没有点击的概率小于 $0.001$。全程保留同一参考时，理想仪器的点击概率严格为零。
+`CERT` 取 $H=25,\ m=1805$，则 $t=1805\log(1+16/673^2)$。由临界线定理 [@thm-ou-ch03-imported-rh]，采用宽度 $1/2$ 的中心泊松制备时，$|F(t)|<0.0015$。取 [Odlyzko 首 $100000$ 个正纵坐标表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1) 的各项 $g$，按[表目录标明的精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)使用半宽 $0.000000003$ 和配对质量下界 $w_g=[0.023096(1/4+(g+0.000000003)^2)]^{-1}$。将区间余弦的加权和取绝对值，再加全部未分配质量 $1-\sum_gw_g$，即得上述界。在每个中点都重抽时，$10$ 个独立记录全部没有点击的概率小于 $0.001$。全程保留同一参考时，理想仪器的点击概率严格为零。
 
 ## 三段回波能辨认平稳转移的方向吗？ {#ou-midpoint-stationary-direction-echo}
 
@@ -699,7 +699,7 @@ $$
 
 反向转移给出相反符号。对角质量对两组余弦均值的贡献相同，因而在相减时完全抵消。
 
-`CERT` 在上述全谱与精度下，$F(600d_H)>0.43$，方括号之和大于 $1.97$，故两个设置的理想点击概率相差超过 $0.025$。前一界可用同一张 $100000$ 对零点表和所有未分配质量计算，后一界只涉及前三对。每个设置各做 $7500$ 个独立记录，按两组点击率之差的符号判方向，由有界独立读数的 Hoeffding 不等式，判错概率至多 $\exp[-7500(0.025)^2]<0.01$。这检验的是所构造的两种转移方向；第三段的独立重抽是一项可单独标定的观测假设。
+`CERT` 在上述全谱与精度下，$F(600d_H)>0.43$，方括号之和大于 $1.97$，故两个设置的理想点击概率相差超过 $0.025$。前一界用同一份 [Odlyzko 正纵坐标表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)，将各项与其负值配对并计入所有未分配质量，后一界只涉及前三对。每个设置各做 $7500$ 个独立记录，按两组点击率之差的符号判方向，由有界独立读数的 Hoeffding 不等式，判错概率至多 $\exp[-7500(0.025)^2]<0.01$。这检验的是所构造的两种转移方向；第三段的独立重抽是一项可单独标定的观测假设。
 
 两组各取 $a,b$ 个独立读数，把点击率相等也计入误判。若两组点击概率之差的绝对值超过 $\Delta$，则两个方向的误判率均至多为 $\exp[-2\Delta^2ab/(a+b)]$。固定总数 $N=a+b$ 时，两组大小相差至多 $1$ 即使此界最小。取 $\Delta=0.025$，在 $N=14736,14737$ 时最优上界分别约为 $0.01000170,0.00999858$。由点击概率 $(1-C)/2$ 与两项谱界可取 $\Delta=0.06\cdot0.43\cdot1.97/2=0.025413$。正向循环在第一组的余弦均值较大，点击概率较小。反向循环的次序相反。用较大的 $\Delta$，在 $N=14261,14262$ 时最优上界分别约为 $0.01000147,0.00999824$。因此，把这一误判上界压到百分之一以下所需的最少读数由 $14737$ 降至 $14262$，后者两组各取 $7131$ 个。
 
@@ -959,11 +959,11 @@ $$
 
 若把本次最优猜路率直接写作下一轮强度，更新 $V_{r+1}=f(V_r)$ 在角坐标中只作反射 $\theta\mapsto\theta_0-\theta$。因此 $f^2(V)=V$；除唯一平衡点外，每个初值都形成二周期，包括 $1$ 与 $1/10$ 的交替。唯一性本身无法给出耗散或吸引的时间律。这里的平衡角取决于十条等幅路径与所选标定。§30.10 的对角目录构造规定了函数、目录和捕获条件，提供另一种可逐项比较的自指检验。把两种角或物理引力量相联系还需给出对应的观测映射。[《量子几何》对角捕获条件](https://github.com/the-omega-institute/trureturing-books/blob/acf106ed000b955adcfb7d1f075a7f7a3ad630e5/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L312)
 
+<a id="ou-eight-ordinate-cross-port-powers"></a> 固定八个零点纵标后，三个跨端口功率读数可在给定的相位制备模型内判定唯一性。[八点制备的三次跨端口功率测量](appendix-a-prime-weights-at-critical-bandwidth.md#ou-eight-ordinate-cross-port-powers)
+
 ## 无时标记忆的相位、纯度与环矩
 
-<a id="mirror-arc-octant-untimed-paired-sign-cut"></a>
-
-**若记忆窗无法保存零点纵坐标，怎样区分[同直方图的星形和链形记忆](#mirror-arc-octant-untimed-forest-memory-ranks)？** `MODEL / ARGUED` 在同一个素数时钟设置作两次端口读数，第一次按原相位得 $V$，第二次将集合 $A$ 中每条路径的相位乘 $-1$ 得 $V_A$。只需保留这两次读数的配对关系。令 $D(A)$ 为 $(V-V_A)^2$ 在正零点纵坐标上的计数平均极限。正反素数比的字符正交给出
+<a id="mirror-arc-octant-untimed-paired-sign-cut"></a> **若记忆窗无法保存零点纵坐标，怎样区分[同直方图的星形和链形记忆](#mirror-arc-octant-untimed-forest-memory-ranks)？** `MODEL / ARGUED` 在同一个素数时钟设置作两次端口读数，第一次按原相位得 $V$，第二次将集合 $A$ 中每条路径的相位乘 $-1$ 得 $V_A$。只需保留这两次读数的配对关系。令 $D(A)$ 为 $(V-V_A)^2$ 在正零点纵坐标上的计数平均极限。正反素数比的字符正交给出
 $$
 D(A)=\frac8{10^4}\sum_{j\in A,\,k\notin A}|G_{jk}|^2 .
 $$
